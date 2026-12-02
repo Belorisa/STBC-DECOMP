@@ -39,14 +39,14 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00581dd0 _$E502
-// FUNCTION: STBC 0x00581df0 _$E501
+// FUNCTION: STBC 0x00581dd0 _$E503
+// FUNCTION: STBC 0x00581df0 _$E502
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0057e930 _$E62
-// FUNCTION: STBC 0x0057e940 _$E61
-// FUNCTION: STBC 0x0057e950 _$E297
-// FUNCTION: STBC 0x0057e960 _$E296
+// FUNCTION: STBC 0x0057e930 _$E69
+// FUNCTION: STBC 0x0057e940 _$E68
+// FUNCTION: STBC 0x0057e950 _$E210
+// FUNCTION: STBC 0x0057e960 _$E209
 // FUNCTION: STBC 0x0057e970 _$E73
 // FUNCTION: STBC 0x0057e980 _$E72
 // FUNCTION: STBC 0x0057e990 _$E77
@@ -55,18 +55,18 @@
 // FUNCTION: STBC 0x0057e9c0 _$E80
 // FUNCTION: STBC 0x0057e9d0 _$E85
 // FUNCTION: STBC 0x0057e9e0 _$E84
-// FUNCTION: STBC 0x0057e9f0 _$E204
-// FUNCTION: STBC 0x0057ea00 _$E203
-// FUNCTION: STBC 0x0057f270 _$E146
-// FUNCTION: STBC 0x0057f280 _$E145
-// FUNCTION: STBC 0x0057f560 _$E159
-// FUNCTION: STBC 0x0057f570 _$E158
-// FUNCTION: STBC 0x0057f7c0 _$E209
-// FUNCTION: STBC 0x0057f7d0 _$E208
+// FUNCTION: STBC 0x0057e9f0 _$E102
+// FUNCTION: STBC 0x0057ea00 _$E101
+// FUNCTION: STBC 0x0057f270 _$E217
+// FUNCTION: STBC 0x0057f280 _$E216
+// FUNCTION: STBC 0x0057f560 _$E230
+// FUNCTION: STBC 0x0057f570 _$E229
+// FUNCTION: STBC 0x0057f7c0 _$E107
+// FUNCTION: STBC 0x0057f7d0 _$E106
 // FUNCTION: STBC 0x005808f0 _$E302
 // FUNCTION: STBC 0x00580900 _$E301
-// FUNCTION: STBC 0x00580d50 _$E213
-// FUNCTION: STBC 0x00580d60 _$E212
+// FUNCTION: STBC 0x00580d50 _$E111
+// FUNCTION: STBC 0x00580d60 _$E110
 // FUNCTION: STBC 0x00581530 _$E306
 // FUNCTION: STBC 0x00581540 _$E305
 // FUNCTION: STBC 0x00581690 _$E313
@@ -75,20 +75,20 @@
 // FUNCTION: STBC 0x005816c0 _$E353
 // FUNCTION: STBC 0x005816d0 _$E358
 // FUNCTION: STBC 0x005816e0 _$E357
-// FUNCTION: STBC 0x005816f0 _$E104
-// FUNCTION: STBC 0x00581700 _$E103
-// FUNCTION: STBC 0x00581710 _$E221
-// FUNCTION: STBC 0x00581720 _$E220
-// FUNCTION: STBC 0x00581730 _$E228
-// FUNCTION: STBC 0x00581740 _$E227
-// FUNCTION: STBC 0x00581750 _$E232
-// FUNCTION: STBC 0x00581760 _$E231
-// FUNCTION: STBC 0x00581770 _$E236
-// FUNCTION: STBC 0x00581780 _$E235
-// FUNCTION: STBC 0x00581790 _$E240
-// FUNCTION: STBC 0x005817a0 _$E239
-// FUNCTION: STBC 0x005817b0 _$E246
-// FUNCTION: STBC 0x005817c0 _$E245
+// FUNCTION: STBC 0x005816f0 _$E235
+// FUNCTION: STBC 0x00581700 _$E234
+// FUNCTION: STBC 0x00581710 _$E124
+// FUNCTION: STBC 0x00581720 _$E123
+// FUNCTION: STBC 0x00581730 _$E128
+// FUNCTION: STBC 0x00581740 _$E127
+// FUNCTION: STBC 0x00581750 _$E132
+// FUNCTION: STBC 0x00581760 _$E131
+// FUNCTION: STBC 0x00581770 _$E139
+// FUNCTION: STBC 0x00581780 _$E138
+// FUNCTION: STBC 0x00581790 _$E143
+// FUNCTION: STBC 0x005817a0 _$E142
+// FUNCTION: STBC 0x005817b0 _$E149
+// FUNCTION: STBC 0x005817c0 _$E148
 // FUNCTION: STBC 0x005817d0 _$E340
 // FUNCTION: STBC 0x005817e0 _$E339
 // FUNCTION: STBC 0x005817f0 _$E362
@@ -101,20 +101,20 @@
 // FUNCTION: STBC 0x00581860 _$E373
 // FUNCTION: STBC 0x00581870 _$E378
 // FUNCTION: STBC 0x00581880 _$E377
-// FUNCTION: STBC 0x00581890 _$E250
-// FUNCTION: STBC 0x005818a0 _$E249
+// FUNCTION: STBC 0x00581890 _$E153
+// FUNCTION: STBC 0x005818a0 _$E152
 // FUNCTION: STBC 0x005818b0 _$E382
 // FUNCTION: STBC 0x005818c0 _$E381
 // FUNCTION: STBC 0x005818d0 _$E386
 // FUNCTION: STBC 0x005818e0 _$E385
 // FUNCTION: STBC 0x005818f0 _$E390
 // FUNCTION: STBC 0x00581900 _$E389
-// FUNCTION: STBC 0x00581910 _$E109
-// FUNCTION: STBC 0x00581920 _$E108
+// FUNCTION: STBC 0x00581910 _$E240
+// FUNCTION: STBC 0x00581920 _$E239
 // FUNCTION: STBC 0x00581930 _$E394
 // FUNCTION: STBC 0x00581940 _$E393
-// FUNCTION: STBC 0x00581950 _$E114
-// FUNCTION: STBC 0x00581960 _$E113
+// FUNCTION: STBC 0x00581950 _$E245
+// FUNCTION: STBC 0x00581960 _$E244
 // FUNCTION: STBC 0x00581970 _$E398
 // FUNCTION: STBC 0x00581980 _$E397
 // FUNCTION: STBC 0x00581990 _$E402
@@ -123,42 +123,42 @@
 // FUNCTION: STBC 0x005819c0 _$E405
 // FUNCTION: STBC 0x005819d0 _$E410
 // FUNCTION: STBC 0x005819e0 _$E409
-// FUNCTION: STBC 0x005819f0 _$E123
-// FUNCTION: STBC 0x00581a00 _$E122
+// FUNCTION: STBC 0x005819f0 _$E201
+// FUNCTION: STBC 0x00581a00 _$E200
 // FUNCTION: STBC 0x00581a10 _$E414
 // FUNCTION: STBC 0x00581a20 _$E413
 // FUNCTION: STBC 0x00581a30 _$E418
 // FUNCTION: STBC 0x00581a40 _$E417
 // FUNCTION: STBC 0x00581a50 _$E422
 // FUNCTION: STBC 0x00581a60 _$E421
-// FUNCTION: STBC 0x00581a70 _$E129
-// FUNCTION: STBC 0x00581a80 _$E128
-// FUNCTION: STBC 0x00581a90 _$E134
-// FUNCTION: STBC 0x00581aa0 _$E133
-// FUNCTION: STBC 0x00581ab0 _$E164
-// FUNCTION: STBC 0x00581ac0 _$E163
+// FUNCTION: STBC 0x00581a70 _$E251
+// FUNCTION: STBC 0x00581a80 _$E250
+// FUNCTION: STBC 0x00581a90 _$E256
+// FUNCTION: STBC 0x00581aa0 _$E255
+// FUNCTION: STBC 0x00581ab0 _$E266
+// FUNCTION: STBC 0x00581ac0 _$E265
 // FUNCTION: STBC 0x00581ad0 _$E344
 // FUNCTION: STBC 0x00581ae0 _$E343
-// FUNCTION: STBC 0x00581af0 _$E169
-// FUNCTION: STBC 0x00581b00 _$E168
+// FUNCTION: STBC 0x00581af0 _$E271
+// FUNCTION: STBC 0x00581b00 _$E270
 // FUNCTION: STBC 0x00581b10 _$E426
 // FUNCTION: STBC 0x00581b20 _$E425
 // FUNCTION: STBC 0x00581b30 _$E430
 // FUNCTION: STBC 0x00581b40 _$E429
-// FUNCTION: STBC 0x00581b50 _$E174
-// FUNCTION: STBC 0x00581b60 _$E173
+// FUNCTION: STBC 0x00581b50 _$E276
+// FUNCTION: STBC 0x00581b60 _$E275
 // FUNCTION: STBC 0x00581b70 _$E434
 // FUNCTION: STBC 0x00581b80 _$E433
-// FUNCTION: STBC 0x00581b90 _$E139
-// FUNCTION: STBC 0x00581ba0 _$E138
+// FUNCTION: STBC 0x00581b90 _$E261
+// FUNCTION: STBC 0x00581ba0 _$E260
 // FUNCTION: STBC 0x00581bb0 _$E438
 // FUNCTION: STBC 0x00581bc0 _$E437
 // FUNCTION: STBC 0x00581bd0 _$E442
 // FUNCTION: STBC 0x00581be0 _$E441
-// FUNCTION: STBC 0x00581bf0 _$E179
-// FUNCTION: STBC 0x00581c00 _$E178
-// FUNCTION: STBC 0x00581c10 _$E184
-// FUNCTION: STBC 0x00581c20 _$E183
+// FUNCTION: STBC 0x00581bf0 _$E281
+// FUNCTION: STBC 0x00581c00 _$E280
+// FUNCTION: STBC 0x00581c10 _$E286
+// FUNCTION: STBC 0x00581c20 _$E285
 // FUNCTION: STBC 0x00581c30 _$E446
 // FUNCTION: STBC 0x00581c40 _$E445
 // FUNCTION: STBC 0x00581c50 _$E450
@@ -175,14 +175,14 @@
 // FUNCTION: STBC 0x00581d00 _$E469
 // FUNCTION: STBC 0x00581d10 _$E474
 // FUNCTION: STBC 0x00581d20 _$E473
-// FUNCTION: STBC 0x00581d30 _$E189
-// FUNCTION: STBC 0x00581d40 _$E188
+// FUNCTION: STBC 0x00581d30 _$E291
+// FUNCTION: STBC 0x00581d40 _$E290
 // FUNCTION: STBC 0x00581d50 _$E478
 // FUNCTION: STBC 0x00581d60 _$E477
-// FUNCTION: STBC 0x00581d70 _$E194
-// FUNCTION: STBC 0x00581d80 _$E193
-// FUNCTION: STBC 0x00581d90 _$E199
-// FUNCTION: STBC 0x00581da0 _$E198
+// FUNCTION: STBC 0x00581d70 _$E196
+// FUNCTION: STBC 0x00581d80 _$E195
+// FUNCTION: STBC 0x00581d90 _$E296
+// FUNCTION: STBC 0x00581da0 _$E295
 // FUNCTION: STBC 0x00581e00 _$E482
 // FUNCTION: STBC 0x00581e10 _$E481
 // FUNCTION: STBC 0x00581e20 _$E487
@@ -191,14 +191,14 @@
 // FUNCTION: STBC 0x00581e50 _$E328
 
 // Standard streams, handler tables and other file-scope statics.
-// FUNCTION: STBC 0x0057e8b0 _$E276
-// FUNCTION: STBC 0x0057e8c0 _$E273
-// FUNCTION: STBC 0x0057e8d0 _$E275
-// FUNCTION: STBC 0x0057e8e0 _$E274
-// FUNCTION: STBC 0x0057e8f0 _$E282
-// FUNCTION: STBC 0x0057e900 _$E279
-// FUNCTION: STBC 0x0057e910 _$E281
-// FUNCTION: STBC 0x0057e920 _$E280
+// FUNCTION: STBC 0x0057e8b0 _$E179
+// FUNCTION: STBC 0x0057e8c0 _$E176
+// FUNCTION: STBC 0x0057e8d0 _$E178
+// FUNCTION: STBC 0x0057e8e0 _$E177
+// FUNCTION: STBC 0x0057e8f0 _$E185
+// FUNCTION: STBC 0x0057e900 _$E182
+// FUNCTION: STBC 0x0057e910 _$E184
+// FUNCTION: STBC 0x0057e920 _$E183
 // FUNCTION: STBC 0x0057ea10 _$E493
 // FUNCTION: STBC 0x0057ea20 _$E489
 // FUNCTION: STBC 0x0057ea30 _$E492
@@ -212,7 +212,7 @@ The object as a TractorBeamProjector; NULL when it is none.
 */
 // FUNCTION: STBC 0x0057ea60
 TractorBeamProjector *TractorBeamProjector::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( TRACTORBEAMPROJECTOR_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_TRACTOR_BEAM_PROJECTOR ) ) {
 		return (TractorBeamProjector *)object;
 	}
 	return NULL;
@@ -338,7 +338,7 @@ TractorBeamProjector::TractorBeamProjector
 */
 // FUNCTION: STBC 0x0057ec70
 TractorBeamProjector::TractorBeamProjector( long id ) : EnergyWeapon( id ) {
-	unknownFC = true;
+	couldCollide = true;
 }
 
 /*
@@ -348,7 +348,7 @@ TractorBeamProjector::GetObjType
 */
 // FUNCTION: STBC 0x0057ecd0
 int TractorBeamProjector::GetObjType( void ) {
-	return TRACTORBEAMPROJECTOR_TYPE;
+	return CT_TRACTOR_BEAM_PROJECTOR;
 }
 
 // DATA: STBC 0x0098cf58
@@ -477,7 +477,7 @@ void TractorBeamProjector::StopFiring( void ) {
 		firing = false;
 
 		DamageableObject *targetObject = DamageableObject::Cast( GetTGObjectPtr( GetTargetID() ) );
-		if ( targetObject != NULL && ship != NULL && unknownFC && ( mode == 4 || mode == 5 ) ) {
+		if ( targetObject != NULL && ship != NULL && couldCollide && ( mode == 4 || mode == 5 ) ) {
 			ship->EnableCollisionsWith( targetObject, true );
 		}
 
@@ -533,7 +533,7 @@ bool TractorBeamProjector::CanFire( void ) {
 	if ( ship == NULL || ship->IsCloaked() != true ) {
 		// The original reads the power subsystem even without a ship.
 		PowerSubsystem *power = ship->GetPowerSubsystem();
-		if ( power != NULL && parentSubsystem->GetConditionPercentage() * conditionPercentage >= GetDisabledPercentage() ) {
+		if ( power != NULL && GetOverallConditionPercentage() >= GetDisabledPercentage() ) {
 			if ( firing ) {
 				float battery = power->GetMainBatteryPower();
 				if ( battery >= power->GetMainBatteryLimit() * TRACTOR_KEEP_FIRING_BATTERY ) {
@@ -587,7 +587,7 @@ has to be inside the arcs.
 bool TractorBeamProjector::CanReach( NiPoint3 offset ) {
 	float distanceSquared = offset.SqrLength();
 	float charge = GetChargeLevel();
-	float range = charge / Unknown581010() * FULL_CHARGE_RANGE;
+	float range = charge / GetFullCharge() * FULL_CHARGE_RANGE;
 	float maxDistance = GetMaxDamageDistance();
 	if ( distanceSquared <= range * range && maxDistance * maxDistance >= distanceSquared ) {
 		return IsInArc( offset ) ? true : false;
@@ -682,7 +682,7 @@ void TractorBeamProjector::UpdateBeam( const NiPoint3 &start, const NiPoint3 &ta
 	DamageableObject *targetObject = DamageableObject::Cast( GetTGObjectPtr( GetTargetID() ) );
 	int mode = TractorBeamSystem::Cast( parentSubsystem )->GetMode();
 	if ( ( mode == TractorBeamSystem::TBS_DOCK_STAGE_1 || mode == TractorBeamSystem::TBS_DOCK_STAGE_2 ) && targetObject != NULL && ship != NULL ) {
-		unknownFC = ship->CanCollide( targetObject );
+		couldCollide = ship->CanCollide( targetObject );
 		ship->EnableCollisionsWith( targetObject, false );
 	}
 
@@ -815,11 +815,11 @@ DamageableObject *TractorBeamProjector::FindHitObject( const NiPoint3 *start, co
 	DamageableObject *nearest = NULL;
 	float nearestSquared = NI_INFINITY;
 	for ( ObjectClass *object = proximity->GetNextObject( iterator ); object != NULL; object = proximity->GetNextObject( iterator ) ) {
-		if ( object != parentShip && object->IsTypeOf( DAMAGEABLEOBJECT_TYPE ) ) {
+		if ( object != parentShip && object->IsTypeOf( CT_DAMAGEABLE_OBJECT ) ) {
 			NiPoint3 hitPoint;
 			NiPoint3 hitNormal;
 			DamageableObject *damageable = (DamageableObject *)object;
-			if ( damageable->VirtualSlot80( start, end, &hitPoint, &hitNormal, false ) ) {
+			if ( damageable->TestLineHit( start, end, &hitPoint, &hitNormal, false ) ) {
 				float distanceSquared = ( hitPoint - *start ).SqrLength();
 				if ( distanceSquared < nearestSquared ) {
 					nearestSquared = distanceSquared;
@@ -1047,8 +1047,9 @@ float TractorBeamProjector::DockTarget( PhysicsObjectClass *target, float damage
 	}
 
 	TractorBeamSystem *system = TractorBeamSystem::Cast( parentSubsystem );
+	NiPoint3 dockingPoint = system->GetDockingPoint();
 	NiPoint3 position = target->GetWorldLocation();
-	NiPoint3 offset = position - system->GetDockingPoint();
+	NiPoint3 offset = position - dockingPoint;
 	bool moving = false;
 	bool docked = false;
 	float distance = offset.Length();
@@ -1073,7 +1074,7 @@ float TractorBeamProjector::DockTarget( PhysicsObjectClass *target, float damage
 		damage -= cost;
 	}
 	if ( !moving || docked == true ) {
-		system->VirtualSlot38( target );
+		system->StopFiringAtTargetNotify( target );
 		TGObjPtrEvent *event = new TGObjPtrEvent;
 		event->SetSource( this );
 		event->SetDestination( GetParentShip() );
@@ -1138,7 +1139,7 @@ float TractorBeamProjector::CalculateDamage( float time, float distance ) {
 		reach = 1.0f;
 	}
 	ImpulseEngineSubsystem *engines = ( (TractorBeamSystem *)parentSubsystem )->GetImpulseEngineSubsystem();
-	float condition = parentSubsystem->GetConditionPercentage() * conditionPercentage;
+	float condition = GetOverallConditionPercentage();
 	float damage = GetMaxDamage() * condition * reach;
 	if ( engines != NULL ) {
 		damage = engines->GetCombinedConditionPercentage() * damage;
@@ -1159,7 +1160,7 @@ the maximum damage).
 */
 // FUNCTION: STBC 0x00580fc0
 float TractorBeamProjector::Unknown580FC0( float damage, float time ) {
-	damage = damage / time / ( parentSubsystem->GetConditionPercentage() * conditionPercentage );
+	damage = damage / time / GetOverallConditionPercentage();
 	float reach = EnergyWeapon::GetMaxDamageDistance() / payload.length;
 	if ( reach < 1.0 ) {
 		return damage / reach;
@@ -1169,11 +1170,11 @@ float TractorBeamProjector::Unknown580FC0( float damage, float time ) {
 
 /*
 ================
-TractorBeamProjector::Unknown581010
+TractorBeamProjector::GetFullCharge
 ================
 */
 // FUNCTION: STBC 0x00581010
-float TractorBeamProjector::Unknown581010( void ) {
+float TractorBeamProjector::GetFullCharge( void ) {
 	return FULL_CHARGE;
 }
 
@@ -1199,7 +1200,7 @@ the height angle.
 ================
 */
 // FUNCTION: STBC 0x00581040
-// DRAFT: inline budget: PulseWeapon's and PhaserBank's spelling gives retail's call set but for the second Unitize, which retail expands with the operator= copy before it (161 units needed where 49 are left: the late-rejected UnitCross charges 224); retail's frame is 0x18 larger
+// DRAFT: inline budget: retail expands the second Unitize (104 units needed where none are left after operator=: the late-undone UnitCross and four property getters charge 420); retail's frame is 0x18 smaller
 TGPoint3 TractorBeamProjector::CalculateRoughDirection( void ) {
 	// BUG: the centre of the arc is the minimum plus half the maximum, not the
 	// mean of the two (the same in the height angle below), as in PulseWeapon's.
@@ -1210,7 +1211,7 @@ TGPoint3 TractorBeamProjector::CalculateRoughDirection( void ) {
 
 	float height = GetArcHeightAngleMin() + GetArcHeightAngleMax() * 0.5f;
 	float heightSin = sinf( height );
-	direction = direction * cosf( height ) + GetProperty()->GetOrientationUp() * heightSin;
+	direction = cosf( height ) * direction + heightSin * GetProperty()->GetOrientationUp();
 	direction.Unitize();
 
 	return TGPoint3( GetParentShip()->GetWorldRotation() * TGPoint3( direction ) );
@@ -1250,17 +1251,17 @@ TractorBeamPayload::~TractorBeamPayload( void ) {
 
 /*
 ================
-TractorBeamProjector::WriteToStream
+TractorBeamProjector::Serialize
 ================
 */
 // FUNCTION: STBC 0x005814f0
-bool TractorBeamProjector::WriteToStream( TGStream *stream ) {
-	if ( !EnergyWeapon::WriteToStream( stream ) ) {
+bool TractorBeamProjector::Serialize( TGStream *stream ) {
+	if ( !EnergyWeapon::Serialize( stream ) ) {
 		return false;
 	}
 
-	stream->WriteBool( unknownFC );
-	if ( !payload.WriteToStream( stream ) ) {
+	stream->WriteBool( couldCollide );
+	if ( !payload.Serialize( stream ) ) {
 		return false;
 	}
 	return true;
@@ -1268,17 +1269,17 @@ bool TractorBeamProjector::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TractorBeamProjector::ReadFromStream
+TractorBeamProjector::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00581550
-bool TractorBeamProjector::ReadFromStream( TGStream *stream ) {
-	if ( !EnergyWeapon::ReadFromStream( stream ) ) {
+bool TractorBeamProjector::UnSerialize( TGStream *stream ) {
+	if ( !EnergyWeapon::UnSerialize( stream ) ) {
 		return false;
 	}
 
-	unknownFC = stream->ReadBool();
-	if ( !payload.ReadFromStream( stream ) ) {
+	couldCollide = stream->ReadBool();
+	if ( !payload.UnSerialize( stream ) ) {
 		return false;
 	}
 	return true;
@@ -1286,12 +1287,12 @@ bool TractorBeamProjector::ReadFromStream( TGStream *stream ) {
 
 /*
 ================
-TractorBeamPayload::WriteToStream
+TractorBeamPayload::Serialize
 ================
 */
 // FUNCTION: STBC 0x00581590
-bool TractorBeamPayload::WriteToStream( TGStream *stream ) {
-	if ( !WeaponPayload::WriteToStream( stream ) ) {
+bool TractorBeamPayload::Serialize( TGStream *stream ) {
+	if ( !WeaponPayload::Serialize( stream ) ) {
 		return false;
 	}
 
@@ -1308,12 +1309,12 @@ bool TractorBeamPayload::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TractorBeamPayload::ReadFromStream
+TractorBeamPayload::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00581610
-bool TractorBeamPayload::ReadFromStream( TGStream *stream ) {
-	if ( !WeaponPayload::ReadFromStream( stream ) ) {
+bool TractorBeamPayload::UnSerialize( TGStream *stream ) {
+	if ( !WeaponPayload::UnSerialize( stream ) ) {
 		return false;
 	}
 

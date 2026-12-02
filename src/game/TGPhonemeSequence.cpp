@@ -3,19 +3,24 @@
 
 	TGPhonemeSequence.cpp
 
-	TGPhonemeSequence and TGPhonemeAction.
+	TGPhonemeSequence, TGPhonemeAction and TGOverlayAction. Retail keeps
+	TGOverlayAction's code (0x709140-0x70963F) in this object, after
+	TGPhonemeSequence's and before the locale-id pair (0x709640) that
+	closes the object's one .CRT$XCU list (entries 23967-23981).
 
 ===============================================================================
 */
 
 #include <iostream>
 #include <windows.h>
+#include <string.h>
 
 // <windows.h>'s ANSI/wide macro would rename TGObject's method.
 #undef GetClassName
 
 #include "TGPhonemeSequence.h"
 #include "TGPhonemeAction.h"
+#include "TGOverlayAction.h"
 #include "TGPhoneme.h"
 #include "TGAnimNode.h"
 #include "TGPointerMap.h"
@@ -23,6 +28,11 @@
 #include "TGObjPtrEvent.h"
 #include "TGActionManager.h"
 #include "TGStream.h"
+// Retail's run registers the image and texture property classes (0x7080A0-
+// 0x7080D0, 0x708160), as TGPhoneme's does; the header that brought them is
+// unknown.
+#include "renderer/NiImage.h"
+#include "NiTextureProperty.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00708000 _$E32
@@ -34,13 +44,17 @@
 // FUNCTION: STBC 0x00708060 _$E37
 // FUNCTION: STBC 0x00708070 _$E36
 
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x00709640 _$E154
+// FUNCTION: STBC 0x00709660 _$E153
+
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00708080 _$E52
-// FUNCTION: STBC 0x00708090 _$E51
-// FUNCTION: STBC 0x007080a0 _$E144
-// FUNCTION: STBC 0x007080b0 _$E143
-// FUNCTION: STBC 0x007080c0 _$E157
-// FUNCTION: STBC 0x007080d0 _$E156
+// FUNCTION: STBC 0x00708080 _$E59
+// FUNCTION: STBC 0x00708090 _$E58
+// FUNCTION: STBC 0x007080a0 _$E123
+// FUNCTION: STBC 0x007080b0 _$E122
+// FUNCTION: STBC 0x007080c0 _$E136
+// FUNCTION: STBC 0x007080d0 _$E135
 // FUNCTION: STBC 0x007080e0 _$E66
 // FUNCTION: STBC 0x007080f0 _$E65
 // FUNCTION: STBC 0x00708100 _$E70
@@ -49,18 +63,22 @@
 // FUNCTION: STBC 0x00708130 _$E73
 // FUNCTION: STBC 0x00708140 _$E78
 // FUNCTION: STBC 0x00708150 _$E77
-// FUNCTION: STBC 0x00708160 _$E177
-// FUNCTION: STBC 0x00708170 _$E176
-// FUNCTION: STBC 0x00708180 _$E202
-// FUNCTION: STBC 0x00708190 _$E201
-// FUNCTION: STBC 0x007081c0 _$E211
-// FUNCTION: STBC 0x007081d0 _$E210
+// FUNCTION: STBC 0x00708160 _$E141
+// FUNCTION: STBC 0x00708170 _$E140
+// FUNCTION: STBC 0x00708180 _$E100
+// FUNCTION: STBC 0x00708190 _$E99
+// FUNCTION: STBC 0x007081c0 _$E109
+// FUNCTION: STBC 0x007081d0 _$E108
 
 // The playing sequences' list: its dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x007081e0 _$E224
-// FUNCTION: STBC 0x007081f0 _$E220
-// FUNCTION: STBC 0x00708220 _$E223
-// FUNCTION: STBC 0x00708230 _$E221
+// FUNCTION: STBC 0x007081e0 _$E147
+// FUNCTION: STBC 0x007081f0 _$E143
+// FUNCTION: STBC 0x00708220 _$E146
+// FUNCTION: STBC 0x00708230 _$E144
+
+// Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
+// FUNCTION: STBC 0x007081a0 _$E105
+// FUNCTION: STBC 0x007081b0 _$E104
 
 // DATA: STBC 0x0099b698
 NiTList<TGPhonemeSequence *> TGPhonemeSequence::sequences( 2 );
@@ -158,16 +176,16 @@ bool TGPhonemeAction::PlaysOn( TGAnimNode *node ) {
 
 /*
 ================
-TGPhonemeAction::WriteToStream
+TGPhonemeAction::Serialize
 ================
 */
 // FUNCTION: STBC 0x007085d0
-bool TGPhonemeAction::WriteToStream( TGStream *stream ) {
-	if ( !TGTimedAction::WriteToStream( stream ) ) {
+bool TGPhonemeAction::Serialize( TGStream *stream ) {
+	if ( !TGTimedAction::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot17( (long)(TGOverlayManager *)manager );
-	if ( !phoneme->WriteToStream( stream ) ) {
+	stream->WritePointer( (long)(TGOverlayManager *)manager );
+	if ( !phoneme->Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteLong( PHONEME_ACTION_MARKER );
@@ -176,17 +194,17 @@ bool TGPhonemeAction::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGPhonemeAction::ReadFromStream
+TGPhonemeAction::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00708620
-bool TGPhonemeAction::ReadFromStream( TGStream *stream ) {
-	if ( !TGTimedAction::ReadFromStream( stream ) ) {
+bool TGPhonemeAction::UnSerialize( TGStream *stream ) {
+	if ( !TGTimedAction::UnSerialize( stream ) ) {
 		return false;
 	}
-	savedManager = stream->VirtualSlot16();
+	savedManager = stream->ReadPointer();
 	phoneme = new TGPhoneme;
-	if ( !phoneme->ReadFromStream( stream ) ) {
+	if ( !phoneme->UnSerialize( stream ) ) {
 		return false;
 	}
 	stream->ReadLong();
@@ -372,15 +390,15 @@ bool TGPhonemeSequence::PlaysOn( TGAnimNode *node ) {
 
 /*
 ================
-TGPhonemeSequence::WriteToStream
+TGPhonemeSequence::Serialize
 ================
 */
 // FUNCTION: STBC 0x00708D90
-bool TGPhonemeSequence::WriteToStream( TGStream *stream ) {
-	if ( !TGTimedAction::WriteToStream( stream ) ) {
+bool TGPhonemeSequence::Serialize( TGStream *stream ) {
+	if ( !TGTimedAction::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot17( (long)(TGOverlayManager *)manager );
+	stream->WritePointer( (long)(TGOverlayManager *)manager );
 	stream->WriteFloat( elapsed );
 	entries.Compact();
 	int count = entries.GetSize();
@@ -396,17 +414,17 @@ bool TGPhonemeSequence::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGPhonemeSequence::ReadFromStream
+TGPhonemeSequence::UnSerialize
 
 A sequence saved while playing (elapsed time set) is played on.
 ================
 */
 // FUNCTION: STBC 0x00708e90
-bool TGPhonemeSequence::ReadFromStream( TGStream *stream ) {
-	if ( !TGTimedAction::ReadFromStream( stream ) ) {
+bool TGPhonemeSequence::UnSerialize( TGStream *stream ) {
+	if ( !TGTimedAction::UnSerialize( stream ) ) {
 		return false;
 	}
-	savedManager = stream->VirtualSlot16();
+	savedManager = stream->ReadPointer();
 	elapsed = stream->ReadFloat();
 	int count = stream->ReadInt();
 	for ( int i = 0; i < count; i++ ) {
@@ -447,6 +465,110 @@ TGPhonemeSequence::PostFixUp
 */
 // FUNCTION: STBC 0x007090c0
 void TGPhonemeSequence::PostFixUp( void ) {
+	TGAction::PostFixUp();
+	if ( savedManager != 0 ) {
+		manager = (TGOverlayManager *)pointerMap.Find( savedManager );
+	}
+}
+
+/*
+================
+TGOverlayAction::TGOverlayAction
+================
+*/
+// FUNCTION: STBC 0x00709140
+TGOverlayAction::TGOverlayAction( TGOverlayManager *manager_, char *controller_, char *overlay_, float duration_ ) {
+	manager = manager_;
+	overlay = new char[strlen( overlay_ ) + 1];
+	strcpy( overlay, overlay_ );
+	controller = new char[strlen( controller_ ) + 1];
+	strcpy( controller, controller_ );
+	duration = duration_;
+}
+
+/*
+================
+TGOverlayAction::~TGOverlayAction
+================
+*/
+// FUNCTION: STBC 0x00709240
+TGOverlayAction::~TGOverlayAction( void ) {
+	if ( manager != NULL && controller != NULL && overlay != NULL ) {
+		manager->RemoveOverlay( controller, overlay );
+	}
+	delete [] overlay;
+	delete [] controller;
+	manager = NULL;
+}
+
+/*
+================
+TGOverlayAction::Play
+================
+*/
+// FUNCTION: STBC 0x00709310
+void TGOverlayAction::Play( void ) {
+	manager->AddOverlay( controller, overlay );
+	TGTimedAction::Play();
+}
+
+/*
+================
+TGOverlayAction::Serialize
+================
+*/
+// FUNCTION: STBC 0x00709330
+bool TGOverlayAction::Serialize( TGStream *stream ) {
+	if ( !TGTimedAction::Serialize( stream ) ) {
+		return false;
+	}
+	stream->WritePointer( (long)(TGOverlayManager *)manager );
+	stream->WriteAllocatedString( controller );
+	stream->WriteAllocatedString( overlay );
+	return true;
+}
+
+/*
+================
+TGOverlayAction::UnSerialize
+================
+*/
+// FUNCTION: STBC 0x00709370
+bool TGOverlayAction::UnSerialize( TGStream *stream ) {
+	if ( !TGTimedAction::UnSerialize( stream ) ) {
+		return false;
+	}
+	savedManager = stream->ReadPointer();
+	controller = stream->ReadAllocatedString( -1 );
+	overlay = stream->ReadAllocatedString( -1 );
+	return true;
+}
+
+/*
+================
+TGOverlayAction::FixUpPointers
+
+Fails while the saved manager has not been loaded.
+================
+*/
+// FUNCTION: STBC 0x007093b0
+bool TGOverlayAction::FixUpPointers( void ) {
+	if ( !TGAction::FixUpPointers() ) {
+		return false;
+	}
+	if ( savedManager != 0 && pointerMap.Find( savedManager ) == NULL ) {
+		return false;
+	}
+	return true;
+}
+
+/*
+================
+TGOverlayAction::PostFixUp
+================
+*/
+// FUNCTION: STBC 0x00709420
+void TGOverlayAction::PostFixUp( void ) {
 	TGAction::PostFixUp();
 	if ( savedManager != 0 ) {
 		manager = (TGOverlayManager *)pointerMap.Find( savedManager );

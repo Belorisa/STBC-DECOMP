@@ -18,7 +18,7 @@
 #include "TGStream.h"
 #include "TGNetwork.h"
 #include "UtopiaModule.h"
-#include "OBBModel.h"
+#include "OBBForest.h"
 #include "ModelHelpers.h"
 #include "ModelMerge.h"
 #include "SpecularPass.h"
@@ -74,10 +74,10 @@
 // FUNCTION: STBC 0x0044f370 _$E332
 // FUNCTION: STBC 0x0044f400 _$E340
 // FUNCTION: STBC 0x0044f410 _$E339
-// FUNCTION: STBC 0x0044f420 _$E47
-// FUNCTION: STBC 0x0044f430 _$E46
-// FUNCTION: STBC 0x0044f440 _$E51
-// FUNCTION: STBC 0x0044f450 _$E50
+// FUNCTION: STBC 0x0044f420 _$E54
+// FUNCTION: STBC 0x0044f430 _$E53
+// FUNCTION: STBC 0x0044f440 _$E58
+// FUNCTION: STBC 0x0044f450 _$E57
 // FUNCTION: STBC 0x00450560 _$E62
 // FUNCTION: STBC 0x00450570 _$E61
 // FUNCTION: STBC 0x00451330 _$E66
@@ -86,14 +86,14 @@
 // FUNCTION: STBC 0x00451360 _$E69
 // FUNCTION: STBC 0x00451370 _$E74
 // FUNCTION: STBC 0x00451380 _$E73
-// FUNCTION: STBC 0x00451480 _$E198
-// FUNCTION: STBC 0x00451490 _$E197
-// FUNCTION: STBC 0x004536f0 _$E140
-// FUNCTION: STBC 0x00453700 _$E139
-// FUNCTION: STBC 0x00453710 _$E153
-// FUNCTION: STBC 0x00453720 _$E152
-// FUNCTION: STBC 0x00453730 _$E237
-// FUNCTION: STBC 0x00453740 _$E236
+// FUNCTION: STBC 0x00451480 _$E96
+// FUNCTION: STBC 0x00451490 _$E95
+// FUNCTION: STBC 0x004536f0 _$E142
+// FUNCTION: STBC 0x00453700 _$E141
+// FUNCTION: STBC 0x00453710 _$E155
+// FUNCTION: STBC 0x00453720 _$E154
+// FUNCTION: STBC 0x00453730 _$E160
+// FUNCTION: STBC 0x00453740 _$E159
 // FUNCTION: STBC 0x00453750 _$E242
 // FUNCTION: STBC 0x00453760 _$E241
 // FUNCTION: STBC 0x00453770 _$E281
@@ -106,20 +106,20 @@
 // FUNCTION: STBC 0x004537e0 _$E357
 // FUNCTION: STBC 0x004537f0 _$E362
 // FUNCTION: STBC 0x00453800 _$E361
-// FUNCTION: STBC 0x00453810 _$E98
-// FUNCTION: STBC 0x00453820 _$E97
-// FUNCTION: STBC 0x00453830 _$E207
-// FUNCTION: STBC 0x00453840 _$E206
-// FUNCTION: STBC 0x00453890 _$E214
-// FUNCTION: STBC 0x004538a0 _$E213
-// FUNCTION: STBC 0x004538b0 _$E218
-// FUNCTION: STBC 0x004538c0 _$E217
-// FUNCTION: STBC 0x004538d0 _$E222
-// FUNCTION: STBC 0x004538e0 _$E221
-// FUNCTION: STBC 0x004538f0 _$E226
-// FUNCTION: STBC 0x00453900 _$E225
-// FUNCTION: STBC 0x00453910 _$E232
-// FUNCTION: STBC 0x00453920 _$E231
+// FUNCTION: STBC 0x00453810 _$E165
+// FUNCTION: STBC 0x00453820 _$E164
+// FUNCTION: STBC 0x00453830 _$E110
+// FUNCTION: STBC 0x00453840 _$E109
+// FUNCTION: STBC 0x00453890 _$E114
+// FUNCTION: STBC 0x004538a0 _$E113
+// FUNCTION: STBC 0x004538b0 _$E118
+// FUNCTION: STBC 0x004538c0 _$E117
+// FUNCTION: STBC 0x004538d0 _$E125
+// FUNCTION: STBC 0x004538e0 _$E124
+// FUNCTION: STBC 0x004538f0 _$E129
+// FUNCTION: STBC 0x00453900 _$E128
+// FUNCTION: STBC 0x00453910 _$E135
+// FUNCTION: STBC 0x00453920 _$E134
 // FUNCTION: STBC 0x00453930 _$E261
 // FUNCTION: STBC 0x00453940 _$E260
 // FUNCTION: STBC 0x00453950 _$E366
@@ -140,12 +140,12 @@
 // FUNCTION: STBC 0x00453a40 _$E393
 // FUNCTION: STBC 0x00453ac0 _$E398
 // FUNCTION: STBC 0x00453ad0 _$E397
-// FUNCTION: STBC 0x00453b50 _$E103
-// FUNCTION: STBC 0x00453b60 _$E102
+// FUNCTION: STBC 0x00453b50 _$E170
+// FUNCTION: STBC 0x00453b60 _$E169
 // FUNCTION: STBC 0x00453ba0 _$E402
 // FUNCTION: STBC 0x00453bb0 _$E401
-// FUNCTION: STBC 0x00453bc0 _$E108
-// FUNCTION: STBC 0x00453bd0 _$E107
+// FUNCTION: STBC 0x00453bc0 _$E175
+// FUNCTION: STBC 0x00453bd0 _$E174
 // FUNCTION: STBC 0x00453bf0 _$E406
 // FUNCTION: STBC 0x00453c00 _$E405
 // FUNCTION: STBC 0x00453c40 _$E410
@@ -154,42 +154,42 @@
 // FUNCTION: STBC 0x00453c70 _$E343
 // FUNCTION: STBC 0x00453c80 _$E414
 // FUNCTION: STBC 0x00453c90 _$E413
-// FUNCTION: STBC 0x00453ca0 _$E117
-// FUNCTION: STBC 0x00453cb0 _$E116
+// FUNCTION: STBC 0x00453ca0 _$E180
+// FUNCTION: STBC 0x00453cb0 _$E179
 // FUNCTION: STBC 0x00453cc0 _$E418
 // FUNCTION: STBC 0x00453cd0 _$E417
 // FUNCTION: STBC 0x00453ce0 _$E422
 // FUNCTION: STBC 0x00453cf0 _$E421
 // FUNCTION: STBC 0x00453d00 _$E348
 // FUNCTION: STBC 0x00453d10 _$E347
-// FUNCTION: STBC 0x00453d20 _$E123
-// FUNCTION: STBC 0x00453d30 _$E122
-// FUNCTION: STBC 0x00453d40 _$E128
-// FUNCTION: STBC 0x00453d50 _$E127
-// FUNCTION: STBC 0x00453d60 _$E158
-// FUNCTION: STBC 0x00453d70 _$E157
+// FUNCTION: STBC 0x00453d20 _$E186
+// FUNCTION: STBC 0x00453d30 _$E185
+// FUNCTION: STBC 0x00453d40 _$E191
+// FUNCTION: STBC 0x00453d50 _$E190
+// FUNCTION: STBC 0x00453d60 _$E201
+// FUNCTION: STBC 0x00453d70 _$E200
 // FUNCTION: STBC 0x00453e10 _$E426
 // FUNCTION: STBC 0x00453e20 _$E425
-// FUNCTION: STBC 0x00453e30 _$E163
-// FUNCTION: STBC 0x00453e40 _$E162
+// FUNCTION: STBC 0x00453e30 _$E206
+// FUNCTION: STBC 0x00453e40 _$E205
 // FUNCTION: STBC 0x00453e50 _$E430
 // FUNCTION: STBC 0x00453e60 _$E429
 // FUNCTION: STBC 0x00453e70 _$E434
 // FUNCTION: STBC 0x00453e80 _$E433
-// FUNCTION: STBC 0x00453e90 _$E168
-// FUNCTION: STBC 0x00453ea0 _$E167
+// FUNCTION: STBC 0x00453e90 _$E211
+// FUNCTION: STBC 0x00453ea0 _$E210
 // FUNCTION: STBC 0x00453eb0 _$E438
 // FUNCTION: STBC 0x00453ec0 _$E437
-// FUNCTION: STBC 0x00453ed0 _$E133
-// FUNCTION: STBC 0x00453ee0 _$E132
+// FUNCTION: STBC 0x00453ed0 _$E196
+// FUNCTION: STBC 0x00453ee0 _$E195
 // FUNCTION: STBC 0x00453ef0 _$E442
 // FUNCTION: STBC 0x00453f00 _$E441
 // FUNCTION: STBC 0x00453f10 _$E446
 // FUNCTION: STBC 0x00453f20 _$E445
-// FUNCTION: STBC 0x00453f30 _$E173
-// FUNCTION: STBC 0x00453f40 _$E172
-// FUNCTION: STBC 0x00454060 _$E178
-// FUNCTION: STBC 0x00454070 _$E177
+// FUNCTION: STBC 0x00453f30 _$E216
+// FUNCTION: STBC 0x00453f40 _$E215
+// FUNCTION: STBC 0x00454060 _$E221
+// FUNCTION: STBC 0x00454070 _$E220
 // FUNCTION: STBC 0x004541b0 _$E450
 // FUNCTION: STBC 0x004541c0 _$E449
 // FUNCTION: STBC 0x004541d0 _$E454
@@ -206,14 +206,14 @@
 // FUNCTION: STBC 0x00454560 _$E473
 // FUNCTION: STBC 0x00454570 _$E478
 // FUNCTION: STBC 0x00454580 _$E477
-// FUNCTION: STBC 0x00454590 _$E183
-// FUNCTION: STBC 0x004545a0 _$E182
+// FUNCTION: STBC 0x00454590 _$E226
+// FUNCTION: STBC 0x004545a0 _$E225
 // FUNCTION: STBC 0x004545b0 _$E482
 // FUNCTION: STBC 0x004545c0 _$E481
-// FUNCTION: STBC 0x004545d0 _$E188
-// FUNCTION: STBC 0x004545e0 _$E187
-// FUNCTION: STBC 0x004545f0 _$E193
-// FUNCTION: STBC 0x00454600 _$E192
+// FUNCTION: STBC 0x004545d0 _$E231
+// FUNCTION: STBC 0x004545e0 _$E230
+// FUNCTION: STBC 0x004545f0 _$E236
+// FUNCTION: STBC 0x00454600 _$E235
 // FUNCTION: STBC 0x00454fa0 _$E486
 // FUNCTION: STBC 0x00454fb0 _$E485
 // FUNCTION: STBC 0x00454fc0 _$E491
@@ -342,30 +342,30 @@ texture directory takes its alternative, else the default.
 ================
 */
 // FUNCTION: STBC 0x0044f800 ??0LODModelPart@@QAE@PADHMMMMM0000000000@Z
-LODModelPart::LODModelPart( char *file_, int unknown4C_, float distance_, float unknown38_, float unknown3C_,
-							float unknown40_, float unknown44_, char *glowSuffix_, char *unknown0C_,
-							char *specularSuffix_, char *damageTexture_, char *unknown18_, char *damageMap_,
-							char *unknown24_, char *damageTextures_, char *unknown2C_, char *unknown30_ ) {
+LODModelPart::LODModelPart( char *file_, int obbLeafSize_, float distance_, float surfaceDamageRes_, float voxelCellSize_,
+							float surfaceScorchLevel_, float surfaceDamageLevel_, char *glowSuffix_, char *specularFilter_,
+							char *specularSuffix_, char *damageTexture_, char *damageTextureGroup_, char *damageMap_,
+							char *damageMapGroup_, char *insideTexture_, char *insideTextureGroup_, char *unknown30_ ) {
 	loaded = false;
-	unknown38 = unknown38_;
-	unknown3C = unknown3C_;
-	unknown40 = unknown40_;
+	surfaceDamageRes = surfaceDamageRes_;
+	voxelCellSize = voxelCellSize_;
+	surfaceScorchLevel = surfaceScorchLevel_;
 	file = NULL;
 	voxelFile = NULL;
 	glowSuffix = NULL;
-	unknown0C = NULL;
+	specularFilter = NULL;
 	specularSuffix = NULL;
 	damageTexture = NULL;
-	unknown18 = NULL;
+	damageTextureGroup = NULL;
 	damageMap = NULL;
-	unknown24 = NULL;
-	damageTextures = NULL;
-	unknown2C = NULL;
+	damageMapGroup = NULL;
+	insideTexture = NULL;
+	insideTextureGroup = NULL;
 	unknown30 = NULL;
 	textureSharePath = NULL;
-	unknown44 = unknown44_;
+	surfaceDamageLevel = surfaceDamageLevel_;
 	distance = distance_;
-	unknown4C = unknown4C_;
+	obbLeafSize = obbLeafSize_;
 
 	if ( file_ == NULL ) {
 		return;
@@ -379,9 +379,9 @@ LODModelPart::LODModelPart( char *file_, int unknown4C_, float distance_, float 
 		glowSuffix = new char[strlen( glowSuffix_ ) + 1];
 		strcpy( glowSuffix, glowSuffix_ );
 	}
-	if ( unknown0C_ != NULL ) {
-		unknown0C = new char[strlen( unknown0C_ ) + 1];
-		strcpy( unknown0C, unknown0C_ );
+	if ( specularFilter_ != NULL ) {
+		specularFilter = new char[strlen( specularFilter_ ) + 1];
+		strcpy( specularFilter, specularFilter_ );
 	}
 	if ( specularSuffix_ != NULL ) {
 		specularSuffix = new char[strlen( specularSuffix_ ) + 1];
@@ -391,9 +391,9 @@ LODModelPart::LODModelPart( char *file_, int unknown4C_, float distance_, float 
 	if ( damageTexture_ != NULL ) {
 		damageTexture = new char[strlen( damageTexture_ ) + 1];
 		strcpy( damageTexture, damageTexture_ );
-	} else if ( unknown18_ != NULL ) {
-		unknown18 = new char[strlen( unknown18_ ) + 1];
-		strcpy( unknown18, unknown18_ );
+	} else if ( damageTextureGroup_ != NULL ) {
+		damageTextureGroup = new char[strlen( damageTextureGroup_ ) + 1];
+		strcpy( damageTextureGroup, damageTextureGroup_ );
 	} else {
 		damageTexture = new char[strlen( "data/Textures/Effects/Damage.tga" ) + 1];
 		strcpy( damageTexture, "data/Textures/Effects/Damage.tga" );
@@ -402,23 +402,23 @@ LODModelPart::LODModelPart( char *file_, int unknown4C_, float distance_, float 
 	if ( damageMap_ != NULL ) {
 		damageMap = new char[strlen( damageMap_ ) + 1];
 		strcpy( damageMap, damageMap_ );
-	} else if ( unknown24_ != NULL ) {
-		unknown24 = new char[strlen( unknown24_ ) + 1];
-		strcpy( damageTexture, unknown24_ );	// BUG: copies into damageTexture, not the new unknown24
+	} else if ( damageMapGroup_ != NULL ) {
+		damageMapGroup = new char[strlen( damageMapGroup_ ) + 1];
+		strcpy( damageTexture, damageMapGroup_ );	// BUG: copies into damageTexture, not the new damageMapGroup
 	} else {
 		damageMap = new char[strlen( "data/Damage1.tga" ) + 1];
 		strcpy( damageMap, "data/Damage1.tga" );
 	}
 
-	if ( damageTextures_ != NULL ) {
-		damageTextures = new char[strlen( damageTextures_ ) + 1];
-		strcpy( damageTextures, damageTextures_ );
-	} else if ( unknown2C_ != NULL ) {
-		unknown2C = new char[strlen( unknown2C_ ) + 1];
-		strcpy( unknown2C, unknown2C_ );
+	if ( insideTexture_ != NULL ) {
+		insideTexture = new char[strlen( insideTexture_ ) + 1];
+		strcpy( insideTexture, insideTexture_ );
+	} else if ( insideTextureGroup_ != NULL ) {
+		insideTextureGroup = new char[strlen( insideTextureGroup_ ) + 1];
+		strcpy( insideTextureGroup, insideTextureGroup_ );
 	} else {
-		unknown2C = new char[strlen( "DamageTextures" ) + 1];
-		strcpy( unknown2C, "DamageTextures" );
+		insideTextureGroup = new char[strlen( "DamageTextures" ) + 1];
+		strcpy( insideTextureGroup, "DamageTextures" );
 	}
 
 	if ( unknown30_ != NULL ) {
@@ -431,7 +431,7 @@ LODModelPart::LODModelPart( char *file_, int unknown4C_, float distance_, float 
 ================
 LODModelPart::LODModelPart
 
-An empty level, for ReadFromStream to fill.
+An empty level, for UnSerialize to fill.
 ================
 */
 // FUNCTION: STBC 0x0044fb70 ??0LODModelPart@@QAE@XZ
@@ -441,14 +441,14 @@ LODModelPart::LODModelPart() {
 	file = NULL;
 	voxelFile = NULL;
 	glowSuffix = NULL;
-	unknown0C = NULL;
+	specularFilter = NULL;
 	specularSuffix = NULL;
 	damageTexture = NULL;
-	unknown18 = NULL;
+	damageTextureGroup = NULL;
 	damageMap = NULL;
-	unknown24 = NULL;
-	damageTextures = NULL;
-	unknown2C = NULL;
+	damageMapGroup = NULL;
+	insideTexture = NULL;
+	insideTextureGroup = NULL;
 	unknown30 = NULL;
 }
 
@@ -470,16 +470,16 @@ LODModelPart::~LODModelPart() {
 	delete file;
 	delete voxelFile;
 	delete glowSuffix;
-	delete unknown0C;
+	delete specularFilter;
 	delete specularSuffix;
-	delete unknown18;
-	delete unknown24;
+	delete damageTextureGroup;
+	delete damageMapGroup;
 	delete damageTexture;
-	delete unknown18;		// BUG: redundant: unknown18 was deleted above
+	delete damageTextureGroup;		// BUG: redundant: damageTextureGroup was deleted above
 	delete damageMap;
-	delete unknown24;		// BUG: redundant: unknown24 was deleted above
-	delete damageTextures;
-	delete unknown2C;
+	delete damageMapGroup;		// BUG: redundant: damageMapGroup was deleted above
+	delete insideTexture;
+	delete insideTextureGroup;
 	delete unknown30;
 }
 
@@ -499,7 +499,7 @@ void LODModelPart::Load() {
 	g_kModelManager.LoadModel( file, NULL, texturePath );
 	delete texturePath;
 
-	if ( unknown3C > 0.0f ) {
+	if ( voxelCellSize > 0.0f ) {
 		NiFile voxels( voxelFile, NiFile::READ_ONLY, 0 );
 		if ( voxels ) {
 			g_kModelManager.LoadModel( voxelFile, NULL, NULL );
@@ -526,7 +526,7 @@ void LODModelPart::LoadIncremental() {
 	g_kModelManager.LoadModelIncremental( file, NULL, texturePath );
 	delete texturePath;
 
-	if ( unknown3C > 0.0f ) {
+	if ( voxelCellSize > 0.0f ) {
 		NiFile voxels( voxelFile, NiFile::READ_ONLY, 0 );
 		if ( voxels ) {
 			g_kModelManager.LoadModelIncremental( voxelFile, NULL, NULL );
@@ -591,7 +591,7 @@ void AddGlowPasses( NiAVObject *object, const char *suffix, NiImage *image ) {
 												 NiTextureModeProperty::FILTER_BILERP ) );
 			pass->properties.AddHead( (NiMultiTextureProperty *)multiTexture );
 
-			shape->AddExtraData( pass );
+			shape->PrependExtraData( pass );
 		}
 	} else {
 		NiNode *node = NiDynamicCast( NiNode, object );
@@ -609,11 +609,11 @@ void EnableSpecularMaps( NiAVObject *object, const char *filter, const char *spe
 
 /*
 ================
-LODModelPart::Unknown450580
+LODModelPart::BuildModel
 
-Builds the level: its collision model when 0x4C is positive (the model's
+Builds the level: its collision model when obbLeafSize is positive (the model's
 first child merged into one shape first, unless the model already has
-OBB roots), its voxel data when 0x3C is positive (from the voxel file, or
+OBB roots), its voxel data when voxelCellSize is positive (from the voxel file, or
 voxelized from the model and saved to a new voxel file when there is
 none), and its visible damage with the damage textures; then a clone of
 the model with a specular and a motion blur pass. The float is not used.
@@ -621,26 +621,26 @@ the model with a specular and a motion blur pass. The float is not used.
 */
 // FUNCTION: STBC 0x00450580
 // DRAFT: calls and branches as retail but for the inline budget: retail calls NiObject::DecRefCount out of line once more than this build (eight against seven, with the single-statement bodies unbraced) in the merge block's smart pointer destructors (DetachChild's result, merged, child); child and merged share one slot in retail; ~NiPointer<NiAVObject> resolves to no address (retail takes LoadEpisodeAction's 0x401EA0)
-void LODModelPart::Unknown450580( NiPointer<NiAVObject> &model, NiPointer<OBBModel> &collisionModel, VisibleDamage *&damage,
+void LODModelPart::BuildModel( NiPointer<NiAVObject> &model, NiPointer<OBBForest> &collisionModel, Damage *&damage,
 								  float unknown, NiTArray<char *> &glowNames, NiTArray< NiPointer<NiImage> > &glowImages ) {
 	model = NULL;
 	collisionModel = NULL;
 	damage = NULL;
-	NiPointer<OBBModel> obbModel;
+	NiPointer<OBBForest> obbModel;
 
-	bool hasCollision = unknown4C > 0;
+	bool hasCollision = obbLeafSize > 0;
 	TGAnimNode *source = NULL;
 	if ( hasCollision ) {
 		source = g_kModelManager.GetModel( file );
-		if ( !OBBModel::HasOBBRoots( source ) ) {
+		if ( !OBBForest::HasOBBRoots( source ) ) {
 			{
-				NiPointer<NiNode> child = (NiNode *)source->GetAt( 0 );
+				NiPointer<NiAVObject> child = source->GetAt( 0 );
 				NiPointer<NiAVObject> merged = ModelMerge_Merge( child );
 				source->DetachChild( child );
 				source->AttachChild( merged, true );
 			}
-			EnableSpecularMaps( source, unknown0C, specularSuffix, glowSuffix );
-			obbModel = new OBBModel( source, unknown4C );
+			EnableSpecularMaps( source, specularFilter, specularSuffix, glowSuffix );
+			obbModel = new OBBForest( source, obbLeafSize );
 			if ( glowSuffix != NULL && glowNames.GetSize() != 0 ) {
 				for ( unsigned int i = 0; i < glowNames.GetSize(); i++ )
 					AddGlowPasses( source, glowNames.GetAt( i ), glowImages.GetAt( i ) );
@@ -648,7 +648,7 @@ void LODModelPart::Unknown450580( NiPointer<NiAVObject> &model, NiPointer<OBBMod
 		}
 	}
 
-	bool hasVoxels = unknown3C > 0.0f;
+	bool hasVoxels = voxelCellSize > 0.0f;
 	if ( hasVoxels ) {
 		if ( source == NULL )
 			source = g_kModelManager.GetModel( file );
@@ -682,18 +682,18 @@ void LODModelPart::Unknown450580( NiPointer<NiAVObject> &model, NiPointer<OBBMod
 							break;
 					}
 				}
-				source->AddExtraData( voxels );
+				source->PrependExtraData( voxels );
 			} else {
 				// voxelized now, and saved for the next time
 				if ( obbModel == NULL )
-					obbModel = new OBBModel( source, unknown4C );
+					obbModel = new OBBForest( source, obbLeafSize );
 				BinaryVoxelizer *voxelizer = new BinaryVoxelizer;
-				voxelizer->SetOBBModel( obbModel );
+				voxelizer->SetOBBForest( obbModel );
 				voxelizer->SetModel( source );
-				voxelizer->SetCellSize( unknown3C );
+				voxelizer->SetCellSize( voxelCellSize );
 				voxelizer->SetFileName( file );
 				float progress = 0.0f;
-				while ( voxelizer->Step( &progress ) ) {
+				while ( voxelizer->Build( progress ) ) {
 				}
 
 				NiBinaryVoxelExtraData *newVoxels = new NiBinaryVoxelExtraData;
@@ -702,14 +702,14 @@ void LODModelPart::Unknown450580( NiPointer<NiAVObject> &model, NiPointer<OBBMod
 				{
 					NiPointer<NiNode> root = new NiNode;
 					root->SetName( "Scene Root" );
-					root->AddExtraData( newVoxels );
+					root->PrependExtraData( newVoxels );
 					NiStream stream;
 					stream.InsertObject( root );
 					voxelFile = GetVoxelFileName();
 					stream.Save( voxelFile );
 					root->RemoveExtraData( newVoxels );
 				}
-				source->AddExtraData( newVoxels );
+				source->PrependExtraData( newVoxels );
 				delete voxelizer;
 			}
 		}
@@ -723,7 +723,7 @@ void LODModelPart::Unknown450580( NiPointer<NiAVObject> &model, NiPointer<OBBMod
 	if ( g_kLODModelManager.AreGlowMapsEnabled() && glowSuffix != NULL )
 		EnableGlowAlphaMaps( clone, glowSuffix );
 	if ( hasCollision )
-		collisionModel = new OBBModel( clone, unknown4C );
+		collisionModel = new OBBForest( clone, obbLeafSize );
 
 	NiBinaryVoxelExtraData *cloneVoxels = NULL;
 	if ( hasVoxels ) {
@@ -741,46 +741,46 @@ void LODModelPart::Unknown450580( NiPointer<NiAVObject> &model, NiPointer<OBBMod
 		}
 	}
 
-	if ( unknown38 <= 0.0f ) {
-		damage = new VisibleDamage;
-		damage->SetBuilderUnknown10( unknown38 );
-		damage->SetBuilderUnknown0C( unknown40 );
-		damage->SetBuilderUnknown08( unknown44 );
-		damage->SetUnknown00( unknown40 * 0.75f );
+	if ( surfaceDamageRes <= 0.0f ) {
+		damage = new Damage;
+		damage->SetSurfaceDamageRes( surfaceDamageRes );
+		damage->SetSurfaceScorchLevel( surfaceScorchLevel );
+		damage->SetSurfaceDamageLevel( surfaceDamageLevel );
+		damage->SetVolumeIsoLevel( surfaceScorchLevel * 0.75f );
 	} else {
-		damage = new VisibleDamage;
-		damage->SetBuilderUnknown10( unknown38 );
-		damage->SetBuilderUnknown0C( unknown40 );
-		damage->SetBuilderUnknown08( unknown44 );
-		damage->SetUnknown00( unknown40 * 0.75f );
-		damage->SetBuilderUnknown19( !DamageableObject::IsVolumeDamageGeometryEnabled() );
+		damage = new Damage;
+		damage->SetSurfaceDamageRes( surfaceDamageRes );
+		damage->SetSurfaceScorchLevel( surfaceScorchLevel );
+		damage->SetSurfaceDamageLevel( surfaceDamageLevel );
+		damage->SetVolumeIsoLevel( surfaceScorchLevel * 0.75f );
+		damage->SetSurfaceGenerateHoleGeometry( !DamageableObject::IsVolumeDamageGeometryEnabled() );
 		if ( cloneVoxels != NULL )
-			damage->SetVoxelData( cloneVoxels );
+			damage->SetVolumeClipper( cloneVoxels );
 		if ( damageTexture != NULL ) {
 			NiPointer<NiTextureProperty> texture = new NiTextureProperty;
 			texture->SetImage( g_kImageManager.GetImage( damageTexture, true, true ) );
-			damage->SetUnknown14( texture );
+			damage->SetSurfaceDamageTexture( texture );
 		}
 		if ( damageMap != NULL ) {
 			NiPointer<NiTextureProperty> texture = new NiTextureProperty;
 			texture->SetImage( g_kImageManager.GetImage( damageMap, true, true ) );
-			damage->SetUnknown18( texture );
+			damage->SetSurfaceHoleTexture( texture );
 		}
-		if ( damageTextures != NULL ) {
+		if ( insideTexture != NULL ) {
 			NiPointer<NiTextureProperty> texture = new NiTextureProperty;
-			texture->SetImage( g_kImageManager.GetImage( damageTextures, true, true ) );
-			damage->SetUnknown10( texture );
-		} else if ( unknown2C != NULL ) {
+			texture->SetImage( g_kImageManager.GetImage( insideTexture, true, true ) );
+			damage->SetInsideTexture( texture );
+		} else if ( insideTextureGroup != NULL ) {
 			// the icon group's textures flipped through, five a second
 			NiTextureProperty *texture = new NiTextureProperty;
-			damage->SetUnknown10( texture );
+			damage->SetInsideTexture( texture );
 			NiFlipController *controller = new NiFlipController;
-			TGIconGroup *group = g_kIconManager.GetIconGroup( unknown2C );
+			TGIconGroup *group = g_kIconManager.GetIconGroup( insideTextureGroup );
 			unsigned int count = group->GetTextures()->GetSize();
 			for ( unsigned int i = 0; i < count; i++ )
-				controller->SetImage( group->GetIconTexture( i )->GetImage(), i );
+				controller->AttachImage( group->GetIconTexture( i )->GetImage(), i );
 			controller->SetAnimType( NiTimeController::APP_INIT );
-			controller->SetSecondsPerFrame( 0.2f );
+			controller->SetSecsPerFrame( 0.2f );
 			controller->SetCycleType( NiTimeController::LOOP );
 			controller->SetTarget( texture );
 			controller->SetStartTime( 0.0f );
@@ -788,8 +788,8 @@ void LODModelPart::Unknown450580( NiPointer<NiAVObject> &model, NiPointer<OBBMod
 			controller->SetBeginKeyTime( 0.0f );
 			controller->SetEndKeyTime( controller->GetImageCount() * controller->GetSecondsPerFrame() );
 		}
-		damage->SetOBBModel( collisionModel );
-		damage->SetModel( NiDynamicCast( NiNode, clone->GetAt( 0 ) ) );
+		damage->SetSurfaceOBBs( collisionModel );
+		damage->SetSurfaceGeometry( NiDynamicCast( NiNode, clone->GetAt( 0 ) ) );
 		collisionModel->callback = damage;
 	}
 
@@ -800,56 +800,56 @@ void LODModelPart::Unknown450580( NiPointer<NiAVObject> &model, NiPointer<OBBMod
 
 /*
 ================
-LODModelPart::WriteToStream
+LODModelPart::Serialize
 ================
 */
 // FUNCTION: STBC 0x00451390
-bool LODModelPart::WriteToStream( TGStream *stream ) {
-	stream->VirtualSlot11( file );
-	stream->VirtualSlot11( glowSuffix );
-	stream->VirtualSlot11( unknown0C );
-	stream->VirtualSlot11( specularSuffix );
-	stream->VirtualSlot11( damageTexture );
-	stream->VirtualSlot11( unknown18 );
-	stream->VirtualSlot11( damageMap );
-	stream->VirtualSlot11( unknown24 );
-	stream->VirtualSlot11( damageTextures );
-	stream->VirtualSlot11( unknown2C );
-	stream->VirtualSlot11( unknown30 );
-	stream->WriteFloat( unknown38 );
-	stream->WriteFloat( unknown3C );
-	stream->WriteFloat( unknown40 );
-	stream->WriteFloat( unknown44 );
+bool LODModelPart::Serialize( TGStream *stream ) {
+	stream->WriteAllocatedString( file );
+	stream->WriteAllocatedString( glowSuffix );
+	stream->WriteAllocatedString( specularFilter );
+	stream->WriteAllocatedString( specularSuffix );
+	stream->WriteAllocatedString( damageTexture );
+	stream->WriteAllocatedString( damageTextureGroup );
+	stream->WriteAllocatedString( damageMap );
+	stream->WriteAllocatedString( damageMapGroup );
+	stream->WriteAllocatedString( insideTexture );
+	stream->WriteAllocatedString( insideTextureGroup );
+	stream->WriteAllocatedString( unknown30 );
+	stream->WriteFloat( surfaceDamageRes );
+	stream->WriteFloat( voxelCellSize );
+	stream->WriteFloat( surfaceScorchLevel );
+	stream->WriteFloat( surfaceDamageLevel );
 	stream->WriteFloat( distance );
-	stream->WriteLong( unknown4C );
+	stream->WriteLong( obbLeafSize );
 	return true;
 }
 
 /*
 ================
-LODModelPart::ReadFromStream
+LODModelPart::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x004514a0
-bool LODModelPart::ReadFromStream( TGStream *stream ) {
-	file = stream->VirtualSlot10( -1 );
+bool LODModelPart::UnSerialize( TGStream *stream ) {
+	file = stream->ReadAllocatedString( -1 );
 	voxelFile = GetVoxelFileName();
-	glowSuffix = stream->VirtualSlot10( -1 );
-	unknown0C = stream->VirtualSlot10( -1 );
-	specularSuffix = stream->VirtualSlot10( -1 );
-	damageTexture = stream->VirtualSlot10( -1 );
-	unknown18 = stream->VirtualSlot10( -1 );
-	damageMap = stream->VirtualSlot10( -1 );
-	unknown24 = stream->VirtualSlot10( -1 );
-	damageTextures = stream->VirtualSlot10( -1 );
-	unknown2C = stream->VirtualSlot10( -1 );
-	unknown30 = stream->VirtualSlot10( -1 );
-	unknown38 = stream->ReadFloat();
-	unknown3C = stream->ReadFloat();
-	unknown40 = stream->ReadFloat();
-	unknown44 = stream->ReadFloat();
+	glowSuffix = stream->ReadAllocatedString( -1 );
+	specularFilter = stream->ReadAllocatedString( -1 );
+	specularSuffix = stream->ReadAllocatedString( -1 );
+	damageTexture = stream->ReadAllocatedString( -1 );
+	damageTextureGroup = stream->ReadAllocatedString( -1 );
+	damageMap = stream->ReadAllocatedString( -1 );
+	damageMapGroup = stream->ReadAllocatedString( -1 );
+	insideTexture = stream->ReadAllocatedString( -1 );
+	insideTextureGroup = stream->ReadAllocatedString( -1 );
+	unknown30 = stream->ReadAllocatedString( -1 );
+	surfaceDamageRes = stream->ReadFloat();
+	voxelCellSize = stream->ReadFloat();
+	surfaceScorchLevel = stream->ReadFloat();
+	surfaceDamageLevel = stream->ReadFloat();
 	distance = stream->ReadFloat();
-	unknown4C = stream->ReadLong();
+	obbLeafSize = stream->ReadLong();
 	return true;
 }
 
@@ -902,13 +902,13 @@ LODModel::AddLOD
 ================
 */
 // FUNCTION: STBC 0x00451720
-void LODModel::AddLOD( char *file, int unknown4C, float distance, float unknown38, float unknown3C, float unknown40,
-					   float unknown44, char *glowSuffix, char *unknown0C, char *specularSuffix, char *damageTexture,
-					   char *unknown18, char *damageMap, char *unknown24, char *damageTextures, char *unknown2C,
+void LODModel::AddLOD( char *file, int obbLeafSize, float distance, float surfaceDamageRes, float voxelCellSize, float surfaceScorchLevel,
+					   float surfaceDamageLevel, char *glowSuffix, char *specularFilter, char *specularSuffix, char *damageTexture,
+					   char *damageTextureGroup, char *damageMap, char *damageMapGroup, char *insideTexture, char *insideTextureGroup,
 					   char *unknown30 ) {
-	LODModelPart *part = new LODModelPart( file, unknown4C, distance, unknown38, unknown3C, unknown40, unknown44,
-										   glowSuffix, unknown0C, specularSuffix, damageTexture, unknown18, damageMap,
-										   unknown24, damageTextures, unknown2C, unknown30 );
+	LODModelPart *part = new LODModelPart( file, obbLeafSize, distance, surfaceDamageRes, voxelCellSize, surfaceScorchLevel, surfaceDamageLevel,
+										   glowSuffix, specularFilter, specularSuffix, damageTexture, damageTextureGroup, damageMap,
+										   damageMapGroup, insideTexture, insideTextureGroup, unknown30 );
 	part->textureSharePath = textureSharePath;
 	parts.Add( part );
 }
@@ -980,20 +980,20 @@ void LODModel::AddGlowPassTexture( char *name, char *file ) {
 
 /*
 ================
-LODModel::Unknown451AC0
+LODModel::BuildModel
 
 Builds an NiLODNode of the levels, skipping the manager's dropped levels
 (at most maxDropLODLevel, and never every level), each level's model
 under it with its collision model and visible damage appended to the
 arrays, sized to the levels first. The switch distances are the levels'
-distances over the model's scale. unknown1B0 receives unknown58 or the
-last level, unknown1B4 unknown54.
+distances over the model's scale. refreshLevel receives damageRefreshLevel or the
+last level, testDepth boxTestDepth.
 ================
 */
 // FUNCTION: STBC 0x00451ac0
-// DRAFT: inline budget: the level model's release in the level loop expands DecRefCount (share 71) where retail calls it (needs under 68); retail's NiPointer<OBBModel> destructor call goes to 0x436D40 (an identity-TODO copy); the loader 0x450580 is a claim
-void LODModel::Unknown451AC0( NiPointer<NiAVObject> &model, NiTArray< NiPointer<OBBModel> > &collisionModels,
-							  NiTArray<VisibleDamage *> &damages, int &unknown1B0, int &unknown1B4, float unknown ) {
+// DRAFT: inline budget: the level model's release in the level loop expands DecRefCount (share 71) where retail calls it (needs under 68); retail's NiPointer<OBBForest> destructor call goes to 0x436D40 (an identity-TODO copy); the loader 0x450580 is a claim
+void LODModel::BuildModel( NiPointer<NiLODNode> &model, NiTArray< NiPointer<OBBForest> > &collisionModels,
+							  NiTArray<Damage *> &damages, int &refreshLevel, int &testDepth, float unknown ) {
 	Refer();
 	if ( parts.GetSize() == 0 ) {
 		return;
@@ -1014,9 +1014,9 @@ void LODModel::Unknown451AC0( NiPointer<NiAVObject> &model, NiTArray< NiPointer<
 
 	for ( int i = drop; i < (int)parts.GetSize(); i++ ) {
 		NiPointer<NiAVObject> levelModel;
-		NiPointer<OBBModel> collisionModel;
-		VisibleDamage *damage;
-		parts.GetAt( i )->Unknown450580( levelModel, collisionModel, damage, unknown, glowNames, glowImages );
+		NiPointer<OBBForest> collisionModel;
+		Damage *damage;
+		parts.GetAt( i )->BuildModel( levelModel, collisionModel, damage, unknown, glowNames, glowImages );
 		if ( g_kUtopiaModule.GetNetwork() != NULL ) {
 			g_kUtopiaModule.GetNetwork()->Update();
 		}
@@ -1030,26 +1030,26 @@ void LODModel::Unknown451AC0( NiPointer<NiAVObject> &model, NiTArray< NiPointer<
 	unsigned int level = 0;
 	float nearDistance = 0.0f;
 	for ( ; (int)level < (int)GetNumLevels() - 1 - drop; level++ ) {
-		float scale = 1.0f / unknown04;
+		float scale = 1.0f / modelScale;
 		float farDistance = GetLevel( level )->distance;
 		lod->SetRange( scale * nearDistance, scale * farDistance, level );
 		nearDistance = farDistance;
 	}
-	float scale = 1.0f / unknown04;
+	float scale = 1.0f / modelScale;
 	lod->SetRange( scale * nearDistance, GetLevel( GetNumLevels() - 1 )->distance * scale, level );
 
-	lod->SetScale( unknown04 > 0.0f ? unknown04 : -unknown04 );
+	lod->SetScale( modelScale > 0.0f ? modelScale : -modelScale );
 	lod->Update( 0.0f );
 	lod->UpdateProperties();
 	lod->UpdateEffects();
 
 	int levels = GetNumLevels() - drop;
-	if ( unknown58 < levels ) {
-		unknown1B0 = unknown58;
+	if ( damageRefreshLevel < levels ) {
+		refreshLevel = damageRefreshLevel;
 	} else {
-		unknown1B0 = levels - 1;
+		refreshLevel = levels - 1;
 	}
-	unknown1B4 = unknown54;
+	testDepth = boxTestDepth;
 }
 
 /*
@@ -1086,43 +1086,43 @@ void LODModel::Refer( void ) {
 
 /*
 ================
-LODModel::WriteToStream
+LODModel::Serialize
 ================
 */
 // FUNCTION: STBC 0x00451f10
-bool LODModel::WriteToStream( TGStream *stream ) {
-	stream->WriteFloat( unknown04 );
-	stream->WriteInt( unknown54 );
-	stream->WriteLong( unknown58 );
+bool LODModel::Serialize( TGStream *stream ) {
+	stream->WriteFloat( modelScale );
+	stream->WriteInt( boxTestDepth );
+	stream->WriteLong( damageRefreshLevel );
 	stream->WriteLong( maxDropLODLevel );
-	stream->VirtualSlot11( textureSharePath );
+	stream->WriteAllocatedString( textureSharePath );
 	stream->WriteLong( parts.GetSize() );
 	for ( unsigned int i = 0; i < parts.GetSize(); i++ ) {
-		parts.GetAt( i )->WriteToStream( stream );
+		parts.GetAt( i )->Serialize( stream );
 	}
 	return true;
 }
 
 /*
 ================
-LODModel::ReadFromStream
+LODModel::UnSerialize
 
 Reads the settings and the levels, then loads the levels.
 ================
 */
 // FUNCTION: STBC 0x00451f80
-bool LODModel::ReadFromStream( TGStream *stream ) {
-	unknown04 = stream->ReadFloat();
-	unknown54 = stream->ReadInt();
-	unknown58 = stream->ReadLong();
+bool LODModel::UnSerialize( TGStream *stream ) {
+	modelScale = stream->ReadFloat();
+	boxTestDepth = stream->ReadInt();
+	damageRefreshLevel = stream->ReadLong();
 	maxDropLODLevel = stream->ReadLong();
-	textureSharePath = stream->VirtualSlot10( -1 );
+	textureSharePath = stream->ReadAllocatedString( -1 );
 	int count = stream->ReadLong();
 	if ( count > 0 ) {
 		parts.SetSize( count );
 		for ( int i = 0; i < count; i++ ) {
 			LODModelPart *part = new LODModelPart;
-			part->ReadFromStream( stream );
+			part->UnSerialize( stream );
 			part->textureSharePath = textureSharePath;
 			parts.SetAt( i, part );
 		}
@@ -1250,9 +1250,9 @@ LODModelManager::Create
 ================
 */
 // FUNCTION: STBC 0x00452880
-LODModel *LODModelManager::Create( char *name, int unknown54, int maxDropLODLevel, int unknown58, float unknown04,
+LODModel *LODModelManager::Create( char *name, int boxTestDepth, int maxDropLODLevel, int damageRefreshLevel, float modelScale,
 								   char *unused ) {
-	LODModel *model = new LODModel( unknown04, unknown54, maxDropLODLevel, unknown58 );
+	LODModel *model = new LODModel( modelScale, boxTestDepth, maxDropLODLevel, damageRefreshLevel );
 	models.SetAt( name, model );
 	return model;
 }
@@ -1356,7 +1356,7 @@ void LODModelManager::UpdateGlowMaps( bool enabled ) {
 		long id;
 		TGObject *object;
 		objects->GetNext( pos, id, object );
-		if ( object != NULL && object->IsTypeOf( DAMAGEABLEOBJECT_TYPE ) ) {
+		if ( object != NULL && object->IsTypeOf( CT_DAMAGEABLE_OBJECT ) ) {
 			if ( enabled ) {
 				( (DamageableObject *)object )->EnableGlowAlphaMaps();
 			} else {
@@ -1368,11 +1368,11 @@ void LODModelManager::UpdateGlowMaps( bool enabled ) {
 
 /*
 ================
-LODModelManager::WriteToStream
+LODModelManager::Serialize
 ================
 */
 // FUNCTION: STBC 0x00452b70
-bool LODModelManager::WriteToStream( TGStream *stream ) {
+bool LODModelManager::Serialize( TGStream *stream ) {
 	const char *name;
 	LODModel *model;
 
@@ -1380,8 +1380,8 @@ bool LODModelManager::WriteToStream( TGStream *stream ) {
 	while ( pos != NULL ) {
 		stream->WriteBool( true );
 		models.GetNext( pos, name, model );
-		stream->VirtualSlot11( (char *)name );
-		model->WriteToStream( stream );
+		stream->WriteAllocatedString( (char *)name );
+		model->Serialize( stream );
 	}
 	stream->WriteBool( false );
 
@@ -1389,8 +1389,8 @@ bool LODModelManager::WriteToStream( TGStream *stream ) {
 	while ( pos != NULL ) {
 		stream->WriteBool( true );
 		unusedModels.GetNext( pos, name, model );
-		stream->VirtualSlot11( (char *)name );
-		model->WriteToStream( stream );
+		stream->WriteAllocatedString( (char *)name );
+		model->Serialize( stream );
 	}
 	stream->WriteBool( false );
 	return true;
@@ -1398,21 +1398,21 @@ bool LODModelManager::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-LODModelManager::ReadFromStream
+LODModelManager::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00452cb0
-bool LODModelManager::ReadFromStream( TGStream *stream ) {
+bool LODModelManager::UnSerialize( TGStream *stream ) {
 	while ( stream->ReadBool() == true ) {
-		char *name = stream->VirtualSlot10( -1 );
+		char *name = stream->ReadAllocatedString( -1 );
 		LODModel *model = new LODModel;
-		model->ReadFromStream( stream );
+		model->UnSerialize( stream );
 		models.SetAt( name, model );
 	}
 	while ( stream->ReadBool() == true ) {
-		char *name = stream->VirtualSlot10( -1 );
+		char *name = stream->ReadAllocatedString( -1 );
 		LODModel *model = new LODModel;
-		model->ReadFromStream( stream );
+		model->UnSerialize( stream );
 		unusedModels.SetAt( name, model );
 	}
 	return true;
@@ -1427,7 +1427,7 @@ filter in it (every one for NULL) a gloss (specular) map, in a multi-texture
 property it gets when it has none. The map's image is the texture's file
 with the specular suffix before the extension; failing that, the file with
 the glow suffix replaced by the specular suffix; failing both, the texture's
-own image. The LOD loader (0x450580) passes its part's 0x0C, specular and
+own image. LODModelPart::BuildModel passes its specularFilter, specular and
 glow suffixes. The name is invented, after DisableSpecularMaps.
 ================
 */

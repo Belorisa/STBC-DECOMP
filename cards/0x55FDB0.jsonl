@@ -1,0 +1,2 @@
+{"date": "2026-11-25", "kind": "try", "lane": "orphans", "by": "opus", "from": null, "to": 100.0, "how": "annotated ~NiPointer<NiAmbientLight> @CloakingSubsystem (ehcompare.py --names, 1 funclet); NiPointer<NiDynamicEffect> (BridgeObjectClass AddTail) and NiPointer<NiLight> (NiD3DLightManager) funclets reach it too: those locals' types are suspects", "wall": "referent"}
+{"date": "2026-11-25", "kind": "score", "lane": "orphans", "commit": "6d371e7c45", "from": null, "to": 100.0, "status": "MATCH"}

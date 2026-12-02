@@ -20,8 +20,8 @@
 // FUNCTION: STBC 0x00795760 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00795770 _$E30
-// FUNCTION: STBC 0x00795780 _$E29
+// FUNCTION: STBC 0x00795770 _$E37
+// FUNCTION: STBC 0x00795780 _$E36
 // FUNCTION: STBC 0x00795790 _$E46
 // FUNCTION: STBC 0x007957a0 _$E45
 // FUNCTION: STBC 0x007957b0 _$E50
@@ -36,10 +36,10 @@ const NiRTTI NiFloatData::rtti( "NiFloatData", &NiObject::rtti );
 
 /*
 ================
-NiFloatData::Register
+NiFloatData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x795010 ?Register@NiFloatData@@SAHXZ
+// FUNCTION: STBC 0x795010 ?RegisterLoader@NiFloatData@@SAHXZ
 NiImplementRegister( NiFloatData )
 
 /*
@@ -95,13 +95,13 @@ NiObject *NiFloatData::CreateClone() {
 
 /*
 ================
-NiFloatData::CreateObject
+NiFloatData::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x795250
-void NiFloatData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiFloatData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiFloatData *data = new NiFloatData;
-	stream.SetLoadRecord( new NiFloatDataLoadRecord );
+	stream.SetLoadRecord( new NiFloatData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }

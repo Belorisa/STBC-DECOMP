@@ -42,20 +42,20 @@ public:
 	// TGNetwork
 	virtual char *	GetLocalIPAddress( void );
 	virtual int		GetIPPacketHeaderSize( void );
-	virtual bool	VirtualSlot23( int );
-	virtual int		VirtualSlot24( char *address, bool isHost, TGString *password );
-	virtual int		VirtualSlot25( void );
-	virtual bool	VirtualSlot26( int );
-	virtual char *	VirtualSlot27( int *length, int *address );
-	virtual bool	VirtualSlot28( int address, char *data, int length );
-	virtual void	VirtualSlot29( int playerID );
+	virtual bool	IsBanned( int );
+	virtual int		OpenConnection( char *address, bool isHost, TGString *password );
+	virtual int		CloseConnection( void );
+	virtual bool	CanSend( int );
+	virtual char *	ReceivePacket( int *length, int *address );
+	virtual bool	SendPacket( int address, char *data, int length );
+	virtual void	DeletePlayer( int playerID );
 
 	bool	SetPortNumber( int, bool );
 	static void	BanPlayerByIP( int );
 	static void	BanPlayerByName( char * );
 
 protected:
-	// A received packet waiting for VirtualSlot27 (invented name).
+	// A received packet waiting for ReceivePacket (invented name).
 	struct Packet {
 		char *			data;			// 0x00 owned
 		Packet *		next;			// 0x04
@@ -108,15 +108,16 @@ protected:
 	void			RemovePlayerPort( int address );
 
 	TGSocket		socket;				// 0x190 (invented name)
-	int				unknown198;			// 0x198
-	in_addr			unknown19C;			// 0x19C the address SetLocalAddress found last
-	int				unknown1A0;			// 0x1A0
-	int				unknown1A4;			// 0x1A4
+	// 0x198 the address SetLocalAddress found last (name invented). A
+	// sockaddr_in by its layout: 16 bytes whose in_addr sits at +4
+	// (0x19C); only sin_addr is read or written (0x6B94D4, 0x6B9A27,
+	// 0x6B9A59, 0x6B9D8E, 0x6B9DF9), the family, port and padding never.
+	sockaddr_in		resolvedAddress;
 	WSADATA			wsaData;			// 0x1A8 what WSAStartup fills (invented name)
 	int				portNumber;			// 0x338 the port the game listens on (invented name; SetPortNumber stores it)
 	Packet *		packetHead;			// 0x33C (invented name)
 	Packet *		packetTail;			// 0x340 (invented name)
-	bool			unknown344;			// 0x344 flips on each VirtualSlot27: when set, a packet to the local address goes first
+	bool			localPacketFirst;			// 0x344 flips on each ReceivePacket: when set, a packet to the local address goes first (name invented)
 	PortEntry *		ports;				// 0x348 (invented name)
 };
 

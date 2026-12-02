@@ -11,7 +11,7 @@
 	GetRTTI, CreateClone and the six streaming slots replaced); the
 	constructor (0x7FACB0) passes its six arguments on to NiTriShapeData's
 	with no texture coordinates, then creates one uninitialised set; the
-	default constructor (0x7FAD30) adds no members, and CreateObject
+	default constructor (0x7FAD30) adds no members, and CreateFromStream
 	allocates 0x48 bytes, NiTriShapeData's size; the NiRTTI (0x9A1F88) is
 	named "NiEnvMappedTriShapeData" with NiTriShapeData's as its base. The
 	destructor is the implicit one: its copy (0x7FB070, emitted with the
@@ -27,21 +27,21 @@
 #include "NiTriShapeData.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiEnvMappedTriShapeDataLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a
-vtable of its own (0x899B00). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x007FAE00 ??_GNiEnvMappedTriShapeDataLoadRecord@@UAEPAXI@Z
-class NiEnvMappedTriShapeDataLoadRecord : public NiObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x007FB050 ??_GNiEnvMappedTriShapeData@@UAEPAXI@Z
 class NiEnvMappedTriShapeData : public NiTriShapeData {
 public:
+	/*
+	================
+	NiEnvMappedTriShapeData::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a
+	vtable of its own (0x899B00). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x007FAE00 ??_GLinkRecord@NiEnvMappedTriShapeData@@UAEPAXI@Z
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x7FB040 ?GetRTTI@NiEnvMappedTriShapeData@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -60,8 +60,8 @@ public:
 							NiEnvMappedTriShapeData();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

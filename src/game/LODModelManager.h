@@ -43,8 +43,8 @@ public:
 
 	// The models and their names, for the game's saves: each with a true
 	// flag, then a false flag after each map (names invented).
-	bool	WriteToStream( TGStream *stream );
-	bool	ReadFromStream( TGStream *stream );
+	bool	Serialize( TGStream *stream );
+	bool	UnSerialize( TGStream *stream );
 	int	GetDropLODLevel( void );
 
 private:
@@ -66,7 +66,7 @@ public:
 	// Declared for the SWIG wrappers that call them.
 	// Makes a model and files it under the name (the SWIG wrapper's
 	// defaults: 0, 10000, 10000, 0.01, NULL); the last argument is unused.
-	LODModel *	Create( char *name, int unknown54, int maxDropLODLevel, int unknown58, float unknown04, char *unused );
+	LODModel *	Create( char *name, int boxTestDepth, int maxDropLODLevel, int damageRefreshLevel, float modelScale, char *unused );
 };
 
 extern LODModelManager	g_kLODModelManager;

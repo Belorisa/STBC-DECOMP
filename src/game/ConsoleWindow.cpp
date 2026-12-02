@@ -38,7 +38,7 @@ ConsoleWindow::GetObjType
 */
 // FUNCTION: STBC 0x0050ecd0
 int ConsoleWindow::GetObjType( void ) {
-	return CONSOLEWINDOW_TYPE;
+	return CT_CONSOLE_WINDOW;
 }
 
 /*
@@ -48,7 +48,7 @@ ConsoleWindow::IsTypeOf
 */
 // FUNCTION: STBC 0x0050ece0
 bool ConsoleWindow::IsTypeOf( int type ) {
-	if ( type == CONSOLEWINDOW_TYPE ) {
+	if ( type == CT_CONSOLE_WINDOW ) {
 		return true;
 	}
 	return MainWindow::IsTypeOf( type );

@@ -28,6 +28,10 @@
 // FUNCTION: STBC 0x006ff6c0 _$E37
 // FUNCTION: STBC 0x006ff6d0 _$E36
 
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x006ffb50 _$E72
+// FUNCTION: STBC 0x006ffb70 _$E71
+
 /*
 ================
 TGScriptAction::TGScriptAction
@@ -168,24 +172,24 @@ extern "C" PyObject *_wrap_TGScriptAction_Create( PyObject *self, PyObject *args
 	}
 
 	// The shadow is a new reference already: this one leaks.
-	PyObject *shadow = PyEmbed::Unknown6F9920( action, "TGScriptAction" );
+	PyObject *shadow = PyEmbed::NewShadowInstance( action, "TGScriptAction" );
 	Py_INCREF( shadow );
 	return shadow;
 }
 
 /*
 ================
-TGScriptAction::WriteToStream
+TGScriptAction::Serialize
 ================
 */
 // FUNCTION: STBC 0x006ffa90
-bool TGScriptAction::WriteToStream( TGStream *stream ) {
-	if ( !TGAction::WriteToStream( stream ) ) {
+bool TGScriptAction::Serialize( TGStream *stream ) {
+	if ( !TGAction::Serialize( stream ) ) {
 		return false;
 	}
 
-	stream->VirtualSlot11( module );
-	stream->VirtualSlot11( function );
+	stream->WriteAllocatedString( module );
+	stream->WriteAllocatedString( function );
 	if ( arguments != NULL ) {
 		stream->WriteBool( true );
 		PyEmbed::SerializePython( arguments, stream, 0 );
@@ -197,17 +201,17 @@ bool TGScriptAction::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGScriptAction::ReadFromStream
+TGScriptAction::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x006ffb00
-bool TGScriptAction::ReadFromStream( TGStream *stream ) {
-	if ( !TGAction::ReadFromStream( stream ) ) {
+bool TGScriptAction::UnSerialize( TGStream *stream ) {
+	if ( !TGAction::UnSerialize( stream ) ) {
 		return false;
 	}
 
-	module = stream->VirtualSlot10( -1 );
-	function = stream->VirtualSlot10( -1 );
+	module = stream->ReadAllocatedString( -1 );
+	function = stream->ReadAllocatedString( -1 );
 	if ( stream->ReadBool() == true ) {
 		arguments = PyEmbed::UnserializePython( stream, 0 );
 	}

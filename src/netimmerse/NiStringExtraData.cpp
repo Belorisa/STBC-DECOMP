@@ -1,6 +1,7 @@
 // NiStringExtraData.cpp -- string extra data
 
 #include "NiRTLib.h"
+#include <assert.h>
 #include <string.h>
 
 #include "NiStream.h"
@@ -25,10 +26,10 @@ const NiRTTI NiStringExtraData::rtti( "NiStringExtraData", &NiExtraData::rtti );
 
 /*
 ================
-NiStringExtraData::Register
+NiStringExtraData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x8081F0 ?Register@NiStringExtraData@@SAHXZ
+// FUNCTION: STBC 0x8081F0 ?RegisterLoader@NiStringExtraData@@SAHXZ
 NiImplementRegister( NiStringExtraData )
 
 /*
@@ -39,22 +40,23 @@ NiStringExtraData::NiStringExtraData
 // FUNCTION: STBC 0x808340 ??0NiStringExtraData@@QAE@PBD@Z
 NiStringExtraData::NiStringExtraData( const char *string_ ) {
 	string = 0;
-	SetValue( string_ );
+	SetString( string_ );
 }
 
 /*
 ================
-NiStringExtraData::SetValue
+NiStringExtraData::SetString
 
 The size is the string's size in a file: its length, then the
 characters.
 ================
 */
 // FUNCTION: STBC 0x8083F0
-void NiStringExtraData::SetValue( const char *string_ ) {
+void NiStringExtraData::SetString( const char *string_ ) {
 	delete [] string;
 	if ( string_ ) {
 		string = new char[strlen( string_ ) + 1];
+		assert( string );
 		strcpy( string, string_ );
 		size = strlen( string ) + sizeof( int );
 	} else {
@@ -93,15 +95,15 @@ void NiStringExtraData::CopyMembers( NiStringExtraData *dest ) {
 
 /*
 ================
-NiStringExtraData::CreateObject
+NiStringExtraData::CreateFromStream
 
 Creates the data and loads it.
 ================
 */
 // FUNCTION: STBC 0x8085A0
-void NiStringExtraData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiStringExtraData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiStringExtraData *data = new NiStringExtraData;
-	stream.SetLoadRecord( new NiStringExtraDataLoadRecord );
+	stream.SetLoadRecord( new NiStringExtraData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }

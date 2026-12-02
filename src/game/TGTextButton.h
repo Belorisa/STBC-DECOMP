@@ -85,8 +85,8 @@ public:
 	// FUNCTION: STBC 0x00726a90 ?GetObjType@TGTextButton@@UAEHXZ
 	virtual int		GetObjType( void ) { return TGTEXTBUTTON_TYPE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00726b00 ?GetClassName@TGTextButton@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "TGTextButton"; }
 	// FUNCTION: STBC 0x00726b10 ?GetSwigTypeName@TGTextButton@@UAEPADXZ
@@ -103,9 +103,9 @@ public:
 	virtual void	SetEnabled( bool layout = true );
 	virtual void	SetDisabled( bool layout = true );
 	virtual void	Layout( void );
-	virtual void	VirtualSlot60( void );
-	virtual void	VirtualSlot61( NiPoint2 *offset );
-	virtual void	VirtualSlot62( TGRect *clipRect );
+	virtual void	ReleasePolys( void );
+	virtual void	MovePolys( NiPoint2 *offset );
+	virtual void	ClipPolys( TGRect *clipRect );
 
 	virtual void	SetText( char *text );
 	virtual void	SetTextW( TGString *text );

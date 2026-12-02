@@ -39,9 +39,9 @@ public:
 
 	virtual void			CreateTarget( char *textureName );
 
-	virtual bool			VirtualSlot36( float time );
-	virtual void			VirtualSlot37( int index );
-	virtual void			VirtualSlot38();
+	virtual bool			EmitParticle( float time );
+	virtual void			RemoveParticle( int index );
+	virtual void			RemoveAllParticles();
 
 							PointParticleController( float lifeTime_, float emitLife_, float emitFrequency_, float emitVelocity_, float angleVariance_, NiAVObject *emitFrom_ );
 

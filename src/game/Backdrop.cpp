@@ -26,10 +26,10 @@
 // FUNCTION: STBC 0x0058cd40 _$E464
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0058c430 _$E66
-// FUNCTION: STBC 0x0058c440 _$E65
-// FUNCTION: STBC 0x0058c450 _$E234
-// FUNCTION: STBC 0x0058c460 _$E233
+// FUNCTION: STBC 0x0058c430 _$E73
+// FUNCTION: STBC 0x0058c440 _$E72
+// FUNCTION: STBC 0x0058c450 _$E146
+// FUNCTION: STBC 0x0058c460 _$E145
 // FUNCTION: STBC 0x0058c470 _$E77
 // FUNCTION: STBC 0x0058c480 _$E76
 // FUNCTION: STBC 0x0058c490 _$E81
@@ -38,44 +38,44 @@
 // FUNCTION: STBC 0x0058c4c0 _$E84
 // FUNCTION: STBC 0x0058c4d0 _$E89
 // FUNCTION: STBC 0x0058c4e0 _$E88
-// FUNCTION: STBC 0x0058c4f0 _$E206
-// FUNCTION: STBC 0x0058c500 _$E205
-// FUNCTION: STBC 0x0058c510 _$E148
-// FUNCTION: STBC 0x0058c520 _$E147
-// FUNCTION: STBC 0x0058c530 _$E161
-// FUNCTION: STBC 0x0058c540 _$E160
-// FUNCTION: STBC 0x0058c550 _$E211
-// FUNCTION: STBC 0x0058c560 _$E210
+// FUNCTION: STBC 0x0058c4f0 _$E104
+// FUNCTION: STBC 0x0058c500 _$E103
+// FUNCTION: STBC 0x0058c510 _$E153
+// FUNCTION: STBC 0x0058c520 _$E152
+// FUNCTION: STBC 0x0058c530 _$E166
+// FUNCTION: STBC 0x0058c540 _$E165
+// FUNCTION: STBC 0x0058c550 _$E109
+// FUNCTION: STBC 0x0058c560 _$E108
 // FUNCTION: STBC 0x0058c570 _$E239
 // FUNCTION: STBC 0x0058c580 _$E238
-// FUNCTION: STBC 0x0058c590 _$E215
-// FUNCTION: STBC 0x0058c5a0 _$E214
+// FUNCTION: STBC 0x0058c590 _$E113
+// FUNCTION: STBC 0x0058c5a0 _$E112
 // FUNCTION: STBC 0x0058c5b0 _$E243
 // FUNCTION: STBC 0x0058c5c0 _$E242
 // FUNCTION: STBC 0x0058c5d0 _$E250
 // FUNCTION: STBC 0x0058c5e0 _$E249
-// FUNCTION: STBC 0x0058c5f0 _$E273
-// FUNCTION: STBC 0x0058c600 _$E272
-// FUNCTION: STBC 0x0058c610 _$E277
-// FUNCTION: STBC 0x0058c620 _$E276
-// FUNCTION: STBC 0x0058c630 _$E106
-// FUNCTION: STBC 0x0058c640 _$E105
+// FUNCTION: STBC 0x0058c5f0 _$E270
+// FUNCTION: STBC 0x0058c600 _$E269
+// FUNCTION: STBC 0x0058c610 _$E274
+// FUNCTION: STBC 0x0058c620 _$E273
+// FUNCTION: STBC 0x0058c630 _$E171
+// FUNCTION: STBC 0x0058c640 _$E170
 // FUNCTION: STBC 0x0058c650 _$E259
 // FUNCTION: STBC 0x0058c660 _$E258
-// FUNCTION: STBC 0x0058c670 _$E266
-// FUNCTION: STBC 0x0058c680 _$E265
-// FUNCTION: STBC 0x0058c690 _$E289
-// FUNCTION: STBC 0x0058c6a0 _$E288
+// FUNCTION: STBC 0x0058c670 _$E263
+// FUNCTION: STBC 0x0058c680 _$E262
+// FUNCTION: STBC 0x0058c690 _$E286
+// FUNCTION: STBC 0x0058c6a0 _$E285
 // FUNCTION: STBC 0x0058c760 _$E293
 // FUNCTION: STBC 0x0058c770 _$E292
 // FUNCTION: STBC 0x0058c910 _$E333
 // FUNCTION: STBC 0x0058c920 _$E332
 // FUNCTION: STBC 0x0058c930 _$E339
 // FUNCTION: STBC 0x0058c940 _$E338
-// FUNCTION: STBC 0x0058c950 _$E281
-// FUNCTION: STBC 0x0058c960 _$E280
-// FUNCTION: STBC 0x0058c970 _$E285
-// FUNCTION: STBC 0x0058c980 _$E284
+// FUNCTION: STBC 0x0058c950 _$E278
+// FUNCTION: STBC 0x0058c960 _$E277
+// FUNCTION: STBC 0x0058c970 _$E282
+// FUNCTION: STBC 0x0058c980 _$E281
 // FUNCTION: STBC 0x0058c990 _$E297
 // FUNCTION: STBC 0x0058c9a0 _$E296
 // FUNCTION: STBC 0x0058c9b0 _$E301
@@ -92,12 +92,12 @@
 // FUNCTION: STBC 0x0058ca60 _$E320
 // FUNCTION: STBC 0x0058ca70 _$E325
 // FUNCTION: STBC 0x0058ca80 _$E324
-// FUNCTION: STBC 0x0058cb60 _$E111
-// FUNCTION: STBC 0x0058cb70 _$E110
+// FUNCTION: STBC 0x0058cb60 _$E176
+// FUNCTION: STBC 0x0058cb70 _$E175
 // FUNCTION: STBC 0x0058cb80 _$E329
 // FUNCTION: STBC 0x0058cb90 _$E328
-// FUNCTION: STBC 0x0058cba0 _$E116
-// FUNCTION: STBC 0x0058cbb0 _$E115
+// FUNCTION: STBC 0x0058cba0 _$E181
+// FUNCTION: STBC 0x0058cbb0 _$E180
 // FUNCTION: STBC 0x0058cbc0 _$E343
 // FUNCTION: STBC 0x0058cbd0 _$E342
 // FUNCTION: STBC 0x0058cbe0 _$E347
@@ -106,42 +106,42 @@
 // FUNCTION: STBC 0x0058cc10 _$E350
 // FUNCTION: STBC 0x0058cc20 _$E355
 // FUNCTION: STBC 0x0058cc30 _$E354
-// FUNCTION: STBC 0x0058cc40 _$E125
-// FUNCTION: STBC 0x0058cc50 _$E124
+// FUNCTION: STBC 0x0058cc40 _$E134
+// FUNCTION: STBC 0x0058cc50 _$E133
 // FUNCTION: STBC 0x0058cc60 _$E359
 // FUNCTION: STBC 0x0058cc70 _$E358
 // FUNCTION: STBC 0x0058cc80 _$E363
 // FUNCTION: STBC 0x0058cc90 _$E362
 // FUNCTION: STBC 0x0058cca0 _$E367
 // FUNCTION: STBC 0x0058ccb0 _$E366
-// FUNCTION: STBC 0x0058ccc0 _$E131
-// FUNCTION: STBC 0x0058ccd0 _$E130
-// FUNCTION: STBC 0x0058cce0 _$E136
-// FUNCTION: STBC 0x0058ccf0 _$E135
-// FUNCTION: STBC 0x0058cd00 _$E166
-// FUNCTION: STBC 0x0058cd10 _$E165
+// FUNCTION: STBC 0x0058ccc0 _$E187
+// FUNCTION: STBC 0x0058ccd0 _$E186
+// FUNCTION: STBC 0x0058cce0 _$E192
+// FUNCTION: STBC 0x0058ccf0 _$E191
+// FUNCTION: STBC 0x0058cd00 _$E202
+// FUNCTION: STBC 0x0058cd10 _$E201
 // FUNCTION: STBC 0x0058cd50 _$E371
 // FUNCTION: STBC 0x0058cd60 _$E370
-// FUNCTION: STBC 0x0058cd70 _$E171
-// FUNCTION: STBC 0x0058cd80 _$E170
+// FUNCTION: STBC 0x0058cd70 _$E207
+// FUNCTION: STBC 0x0058cd80 _$E206
 // FUNCTION: STBC 0x0058cd90 _$E375
 // FUNCTION: STBC 0x0058cda0 _$E374
 // FUNCTION: STBC 0x0058cdb0 _$E379
 // FUNCTION: STBC 0x0058cdc0 _$E378
-// FUNCTION: STBC 0x0058cdd0 _$E176
-// FUNCTION: STBC 0x0058cde0 _$E175
+// FUNCTION: STBC 0x0058cdd0 _$E212
+// FUNCTION: STBC 0x0058cde0 _$E211
 // FUNCTION: STBC 0x0058cdf0 _$E383
 // FUNCTION: STBC 0x0058ce00 _$E382
-// FUNCTION: STBC 0x0058ce10 _$E141
-// FUNCTION: STBC 0x0058ce20 _$E140
+// FUNCTION: STBC 0x0058ce10 _$E197
+// FUNCTION: STBC 0x0058ce20 _$E196
 // FUNCTION: STBC 0x0058ce30 _$E387
 // FUNCTION: STBC 0x0058ce40 _$E386
 // FUNCTION: STBC 0x0058ce50 _$E391
 // FUNCTION: STBC 0x0058ce60 _$E390
-// FUNCTION: STBC 0x0058ce70 _$E181
-// FUNCTION: STBC 0x0058ce80 _$E180
-// FUNCTION: STBC 0x0058ce90 _$E186
-// FUNCTION: STBC 0x0058cea0 _$E185
+// FUNCTION: STBC 0x0058ce70 _$E217
+// FUNCTION: STBC 0x0058ce80 _$E216
+// FUNCTION: STBC 0x0058ce90 _$E222
+// FUNCTION: STBC 0x0058cea0 _$E221
 // FUNCTION: STBC 0x0058ceb0 _$E395
 // FUNCTION: STBC 0x0058cec0 _$E394
 // FUNCTION: STBC 0x0058ced0 _$E399
@@ -158,14 +158,14 @@
 // FUNCTION: STBC 0x0058cf80 _$E418
 // FUNCTION: STBC 0x0058cf90 _$E423
 // FUNCTION: STBC 0x0058cfa0 _$E422
-// FUNCTION: STBC 0x0058cfb0 _$E191
-// FUNCTION: STBC 0x0058cfc0 _$E190
+// FUNCTION: STBC 0x0058cfb0 _$E227
+// FUNCTION: STBC 0x0058cfc0 _$E226
 // FUNCTION: STBC 0x0058cfd0 _$E427
 // FUNCTION: STBC 0x0058cfe0 _$E426
-// FUNCTION: STBC 0x0058cff0 _$E196
-// FUNCTION: STBC 0x0058d000 _$E195
-// FUNCTION: STBC 0x0058d010 _$E201
-// FUNCTION: STBC 0x0058d020 _$E200
+// FUNCTION: STBC 0x0058cff0 _$E125
+// FUNCTION: STBC 0x0058d000 _$E124
+// FUNCTION: STBC 0x0058d010 _$E232
+// FUNCTION: STBC 0x0058d020 _$E231
 // FUNCTION: STBC 0x0058d030 _$E431
 // FUNCTION: STBC 0x0058d040 _$E430
 // FUNCTION: STBC 0x0058d050 _$E436
@@ -211,7 +211,7 @@ base classes.
 // FUNCTION: STBC 0x0058b0c0
 void Backdrop::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, BACKDROP_TYPE );
+		set->objectTable.Add( this, CT_BACKDROP );
 		ObjectClass::AddToSet( set );
 	}
 }
@@ -224,7 +224,7 @@ Backdrop::RemoveFromSet
 // FUNCTION: STBC 0x0058b0f0
 void Backdrop::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, BACKDROP_TYPE );
+		set->objectTable.Remove( this, CT_BACKDROP );
 		ObjectClass::RemoveFromSet( set );
 	}
 }
@@ -240,7 +240,7 @@ are none.
 // FUNCTION: STBC 0x0058b120
 Backdrop **Backdrop::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return (Backdrop **)set->objectTable.GetObjects( BACKDROP_TYPE, count );
+		return (Backdrop **)set->objectTable.GetObjects( CT_BACKDROP, count );
 	}
 	*count = 0;
 	return NULL;
@@ -256,7 +256,7 @@ The number of the set's objects of the class.
 // FUNCTION: STBC 0x0058b150
 int Backdrop::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( BACKDROP_TYPE );
+		return set->objectTable.GetNumObjects( CT_BACKDROP );
 	}
 	return 0;
 }
@@ -273,12 +273,12 @@ set is NULL; NULL when it is none or not a Backdrop.
 Backdrop *Backdrop::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( BACKDROP_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_BACKDROP ) ) {
 			return (Backdrop *)object;
 		}
 		return NULL;
 	}
-	return (Backdrop *)set->GetClassObject( BACKDROP_TYPE, id );
+	return (Backdrop *)set->GetClassObject( CT_BACKDROP, id );
 }
 
 /*
@@ -296,11 +296,11 @@ Backdrop *Backdrop::GetObject( SetClass *set, char *name ) {
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( BACKDROP_TYPE, name );
+			object = sets[i]->GetClassObject( CT_BACKDROP, name );
 		}
 		return (Backdrop *)object;
 	}
-	return (Backdrop *)set->GetClassObject( BACKDROP_TYPE, name );
+	return (Backdrop *)set->GetClassObject( CT_BACKDROP, name );
 }
 
 /*
@@ -312,7 +312,7 @@ The object as a Backdrop; NULL when it is none.
 */
 // FUNCTION: STBC 0x0058b240
 Backdrop *Backdrop::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( BACKDROP_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_BACKDROP ) ) {
 		return (Backdrop *)object;
 	}
 	return NULL;
@@ -356,7 +356,7 @@ Backdrop::GetObjType
 */
 // FUNCTION: STBC 0x0058b4f0
 int Backdrop::GetObjType( void ) {
-	return BACKDROP_TYPE;
+	return CT_BACKDROP;
 }
 
 /*
@@ -536,7 +536,7 @@ the drawing order.
 void Backdrop::MoveForward( void ) {
 	SetClass *set = GetContainingSet();
 	if ( set != NULL ) {
-		set->Unknown40E6A0( this );
+		set->MoveBackdropForward( this );
 		for ( unsigned int i = 1; i < backdrops.GetSize(); i++ ) {
 			Backdrop *current = backdrops.GetAt( i );
 			if ( current == this ) {
@@ -561,7 +561,7 @@ drawing order.
 void Backdrop::MoveBack( void ) {
 	SetClass *set = GetContainingSet();
 	if ( set != NULL ) {
-		set->Unknown40E810( this );
+		set->MoveBackdropBack( this );
 		for ( unsigned int i = 0; i < backdrops.GetSize() - 1; i++ ) {
 			Backdrop *current = backdrops.GetAt( i );
 			if ( current == this ) {
@@ -578,7 +578,7 @@ void Backdrop::MoveBack( void ) {
 ================
 Backdrop::SaveToFile
 
-Writes the backdrop's script lines to the file by calling its virtual slots 67, 68, and 69 in sequence.
+Writes the backdrop's script lines to the file by calling WriteScriptCreate, WriteScriptProperties and WriteScriptEnd in sequence.
 Returns true if all slots succeed, false otherwise.
 ================
 */
@@ -586,11 +586,11 @@ Returns true if all slots succeed, false otherwise.
 bool Backdrop::SaveToFile( FILE *file ) {
 	bool result = file != NULL;
 	if ( result ) {
-		result = VirtualSlot67( file );
+		result = WriteScriptCreate( file );
 		if ( result ) {
-			result = VirtualSlot68( file );
+			result = WriteScriptProperties( file );
 			if ( result ) {
-				result = VirtualSlot69( file );
+				result = WriteScriptEnd( file );
 			}
 		}
 	}
@@ -599,13 +599,13 @@ bool Backdrop::SaveToFile( FILE *file ) {
 
 /*
 ================
-Backdrop::VirtualSlot67
+Backdrop::WriteScriptCreate
 
 The first lines of the backdrop's script: its name and its creation.
 ================
 */
 // FUNCTION: STBC 0x0058bf50
-bool Backdrop::VirtualSlot67( FILE *file ) {
+bool Backdrop::WriteScriptCreate( FILE *file ) {
 	fprintf( file, "\t# Backdrop \"%s\"\n", name );
 	fprintf( file, "\tkThis = App.Backdrop_Create()\n" );
 	return true;
@@ -613,13 +613,13 @@ bool Backdrop::VirtualSlot67( FILE *file ) {
 
 /*
 ================
-Backdrop::VirtualSlot68
+Backdrop::WriteScriptProperties
 
 The lines that give the backdrop its name, model and placement.
 ================
 */
 // FUNCTION: STBC 0x0058bf80
-bool Backdrop::VirtualSlot68( FILE *file ) {
+bool Backdrop::WriteScriptProperties( FILE *file ) {
 	fprintf( file, "\tkThis.SetName(\"%s\")\n", name );
 	if ( modelName != NULL ) {
 		fprintf( file, "\tkThis.SetModelName(\"%s\")\n", modelName );
@@ -640,13 +640,13 @@ bool Backdrop::VirtualSlot68( FILE *file ) {
 
 /*
 ================
-Backdrop::VirtualSlot69
+Backdrop::WriteScriptEnd
 
 The lines that put the backdrop in the set and close its script.
 ================
 */
 // FUNCTION: STBC 0x0058c0b0
-bool Backdrop::VirtualSlot69( FILE *file ) {
+bool Backdrop::WriteScriptEnd( FILE *file ) {
 	fprintf( file, "\tpSet.AddBackdropToSet(kThis,\"%s\")\n", name );
 	fprintf( file, "\tkThis.Update(0)\n" );
 	fprintf( file, "\tkThis = None\n" );
@@ -780,30 +780,30 @@ Backdrop *Backdrop::GetByName( char *name ) {
 
 /*
 ================
-Backdrop::WriteToStream
+Backdrop::Serialize
 ================
 */
 // FUNCTION: STBC 0x0058c330
-bool Backdrop::WriteToStream( TGStream *stream ) {
-	if ( !ObjectClass::WriteToStream( stream ) ) {
+bool Backdrop::Serialize( TGStream *stream ) {
+	if ( !ObjectClass::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot11( modelName );
+	stream->WriteAllocatedString( modelName );
 	return true;
 }
 
 /*
 ================
-Backdrop::ReadFromStream
+Backdrop::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x0058c360
-bool Backdrop::ReadFromStream( TGStream *stream ) {
-	if ( !ObjectClass::ReadFromStream( stream ) ) {
+bool Backdrop::UnSerialize( TGStream *stream ) {
+	if ( !ObjectClass::UnSerialize( stream ) ) {
 		return false;
 	}
 	modelName = NULL;
-	char *model = stream->VirtualSlot10( -1 );
+	char *model = stream->ReadAllocatedString( -1 );
 	if ( model != NULL ) {
 		SetModelName( model );
 		delete [] model;

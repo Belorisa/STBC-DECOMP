@@ -36,7 +36,7 @@ TGCondition::Cast
 */
 // FUNCTION: STBC 0x00700ff0
 TGCondition *TGCondition::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( TGCONDITION_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_TG_CONDITION ) ) {
 		return (TGCondition *)object;
 	}
 	return NULL;
@@ -63,7 +63,7 @@ TGCondition::GetObjType
 */
 // FUNCTION: STBC 0x00701090
 int TGCondition::GetObjType( void ) {
-	return TGCONDITION_TYPE;
+	return CT_TG_CONDITION;
 }
 
 /*
@@ -168,12 +168,12 @@ void TGCondition::RemoveHandler( TGConditionHandler *handler ) {
 
 /*
 ================
-TGCondition::WriteToStream
+TGCondition::Serialize
 ================
 */
 // FUNCTION: STBC 0x00701260
-bool TGCondition::WriteToStream( TGStream *stream ) {
-	if ( !TGObject::WriteToStream( stream ) ) {
+bool TGCondition::Serialize( TGStream *stream ) {
+	if ( !TGObject::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteBool( status );
@@ -183,13 +183,13 @@ bool TGCondition::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGCondition::ReadFromStream
+TGCondition::UnSerialize
 
 The handlers add themselves again when they are fixed up.
 ================
 */
 // FUNCTION: STBC 0x007012a0
-bool TGCondition::ReadFromStream( TGStream *stream ) {
+bool TGCondition::UnSerialize( TGStream *stream ) {
 	status = stream->ReadBool();
 	active = stream->ReadBool();
 	numHandlers = 0;
@@ -214,14 +214,14 @@ bool TGCondition::SaveConditions( TGStream *stream ) {
 		long id;
 		TGObject *object;
 		objects->GetNext( pos, id, object );
-		if ( object->IsTypeOf( TGCONDITION_TYPE ) ) {
+		if ( object->IsTypeOf( CT_TG_CONDITION ) ) {
 			conditions.AddTail( object );
 		}
 	}
 
 	stream->WriteInt( conditions.GetSize() );
 	while ( !conditions.IsEmpty() && saved ) {
-		saved &= conditions.RemoveHead()->WriteToStream( stream );
+		saved &= conditions.RemoveHead()->Serialize( stream );
 	}
 	return saved;
 }

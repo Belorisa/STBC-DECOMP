@@ -14,10 +14,10 @@
 #include "NiMain.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006df380 _$E75
-// FUNCTION: STBC 0x006df390 _$E74
-// FUNCTION: STBC 0x006df3a0 _$E79
-// FUNCTION: STBC 0x006df3b0 _$E78
+// FUNCTION: STBC 0x006df380 _$E82
+// FUNCTION: STBC 0x006df390 _$E81
+// FUNCTION: STBC 0x006df3a0 _$E86
+// FUNCTION: STBC 0x006df3b0 _$E85
 // FUNCTION: STBC 0x006df3c0 _$E90
 // FUNCTION: STBC 0x006df3d0 _$E89
 // FUNCTION: STBC 0x006df3e0 _$E94
@@ -26,14 +26,14 @@
 // FUNCTION: STBC 0x006df410 _$E97
 // FUNCTION: STBC 0x006df420 _$E102
 // FUNCTION: STBC 0x006df430 _$E101
-// FUNCTION: STBC 0x006df440 _$E226
-// FUNCTION: STBC 0x006df450 _$E225
-// FUNCTION: STBC 0x006df460 _$E168
-// FUNCTION: STBC 0x006df470 _$E167
-// FUNCTION: STBC 0x006df480 _$E181
-// FUNCTION: STBC 0x006df490 _$E180
-// FUNCTION: STBC 0x006df4a0 _$E231
-// FUNCTION: STBC 0x006df4b0 _$E230
+// FUNCTION: STBC 0x006df440 _$E124
+// FUNCTION: STBC 0x006df450 _$E123
+// FUNCTION: STBC 0x006df460 _$E131
+// FUNCTION: STBC 0x006df470 _$E130
+// FUNCTION: STBC 0x006df480 _$E144
+// FUNCTION: STBC 0x006df490 _$E143
+// FUNCTION: STBC 0x006df4a0 _$E149
+// FUNCTION: STBC 0x006df4b0 _$E148
 // FUNCTION: STBC 0x006df4c0 _$E236
 // FUNCTION: STBC 0x006df4d0 _$E235
 // FUNCTION: STBC 0x006df4e0 _$E240
@@ -42,28 +42,28 @@
 // FUNCTION: STBC 0x006df510 _$E243
 // FUNCTION: STBC 0x006df520 _$E251
 // FUNCTION: STBC 0x006df530 _$E250
-// FUNCTION: STBC 0x006df540 _$E276
-// FUNCTION: STBC 0x006df550 _$E275
-// FUNCTION: STBC 0x006df560 _$E280
-// FUNCTION: STBC 0x006df570 _$E279
-// FUNCTION: STBC 0x006df580 _$E126
-// FUNCTION: STBC 0x006df590 _$E125
+// FUNCTION: STBC 0x006df540 _$E273
+// FUNCTION: STBC 0x006df550 _$E272
+// FUNCTION: STBC 0x006df560 _$E277
+// FUNCTION: STBC 0x006df570 _$E276
+// FUNCTION: STBC 0x006df580 _$E154
+// FUNCTION: STBC 0x006df590 _$E153
 // FUNCTION: STBC 0x006df5a0 _$E262
 // FUNCTION: STBC 0x006df5b0 _$E261
-// FUNCTION: STBC 0x006df5c0 _$E269
-// FUNCTION: STBC 0x006df5d0 _$E268
-// FUNCTION: STBC 0x006df5e0 _$E292
-// FUNCTION: STBC 0x006df5f0 _$E291
+// FUNCTION: STBC 0x006df5c0 _$E266
+// FUNCTION: STBC 0x006df5d0 _$E265
+// FUNCTION: STBC 0x006df5e0 _$E289
+// FUNCTION: STBC 0x006df5f0 _$E288
 // FUNCTION: STBC 0x006df600 _$E296
 // FUNCTION: STBC 0x006df610 _$E295
 // FUNCTION: STBC 0x006df620 _$E336
 // FUNCTION: STBC 0x006df630 _$E335
 // FUNCTION: STBC 0x006df640 _$E342
 // FUNCTION: STBC 0x006df650 _$E341
-// FUNCTION: STBC 0x006df660 _$E284
-// FUNCTION: STBC 0x006df670 _$E283
-// FUNCTION: STBC 0x006df680 _$E288
-// FUNCTION: STBC 0x006df690 _$E287
+// FUNCTION: STBC 0x006df660 _$E281
+// FUNCTION: STBC 0x006df670 _$E280
+// FUNCTION: STBC 0x006df680 _$E285
+// FUNCTION: STBC 0x006df690 _$E284
 // FUNCTION: STBC 0x006df6a0 _$E300
 // FUNCTION: STBC 0x006df6b0 _$E299
 // FUNCTION: STBC 0x006df6c0 _$E304
@@ -80,12 +80,12 @@
 // FUNCTION: STBC 0x006df770 _$E323
 // FUNCTION: STBC 0x006df780 _$E328
 // FUNCTION: STBC 0x006df790 _$E327
-// FUNCTION: STBC 0x006df7a0 _$E131
-// FUNCTION: STBC 0x006df7b0 _$E130
+// FUNCTION: STBC 0x006df7a0 _$E159
+// FUNCTION: STBC 0x006df7b0 _$E158
 // FUNCTION: STBC 0x006df7c0 _$E332
 // FUNCTION: STBC 0x006df7d0 _$E331
-// FUNCTION: STBC 0x006df7e0 _$E136
-// FUNCTION: STBC 0x006df7f0 _$E135
+// FUNCTION: STBC 0x006df7e0 _$E164
+// FUNCTION: STBC 0x006df7f0 _$E163
 // FUNCTION: STBC 0x006df800 _$E346
 // FUNCTION: STBC 0x006df810 _$E345
 // FUNCTION: STBC 0x006df820 _$E350
@@ -94,42 +94,42 @@
 // FUNCTION: STBC 0x006df850 _$E353
 // FUNCTION: STBC 0x006df860 _$E358
 // FUNCTION: STBC 0x006df870 _$E357
-// FUNCTION: STBC 0x006df880 _$E145
-// FUNCTION: STBC 0x006df890 _$E144
+// FUNCTION: STBC 0x006df880 _$E173
+// FUNCTION: STBC 0x006df890 _$E172
 // FUNCTION: STBC 0x006df8a0 _$E362
 // FUNCTION: STBC 0x006df8b0 _$E361
 // FUNCTION: STBC 0x006df8c0 _$E366
 // FUNCTION: STBC 0x006df8d0 _$E365
 // FUNCTION: STBC 0x006df8e0 _$E370
 // FUNCTION: STBC 0x006df8f0 _$E369
-// FUNCTION: STBC 0x006df900 _$E151
-// FUNCTION: STBC 0x006df910 _$E150
-// FUNCTION: STBC 0x006df920 _$E156
-// FUNCTION: STBC 0x006df930 _$E155
-// FUNCTION: STBC 0x006df940 _$E186
-// FUNCTION: STBC 0x006df950 _$E185
+// FUNCTION: STBC 0x006df900 _$E179
+// FUNCTION: STBC 0x006df910 _$E178
+// FUNCTION: STBC 0x006df920 _$E184
+// FUNCTION: STBC 0x006df930 _$E183
+// FUNCTION: STBC 0x006df940 _$E194
+// FUNCTION: STBC 0x006df950 _$E193
 // FUNCTION: STBC 0x006df960 _$E374
 // FUNCTION: STBC 0x006df970 _$E373
-// FUNCTION: STBC 0x006df980 _$E191
-// FUNCTION: STBC 0x006df990 _$E190
+// FUNCTION: STBC 0x006df980 _$E199
+// FUNCTION: STBC 0x006df990 _$E198
 // FUNCTION: STBC 0x006df9a0 _$E378
 // FUNCTION: STBC 0x006df9b0 _$E377
 // FUNCTION: STBC 0x006df9c0 _$E382
 // FUNCTION: STBC 0x006df9d0 _$E381
-// FUNCTION: STBC 0x006df9e0 _$E196
-// FUNCTION: STBC 0x006df9f0 _$E195
+// FUNCTION: STBC 0x006df9e0 _$E204
+// FUNCTION: STBC 0x006df9f0 _$E203
 // FUNCTION: STBC 0x006dfa00 _$E386
 // FUNCTION: STBC 0x006dfa10 _$E385
-// FUNCTION: STBC 0x006dfa20 _$E161
-// FUNCTION: STBC 0x006dfa30 _$E160
+// FUNCTION: STBC 0x006dfa20 _$E189
+// FUNCTION: STBC 0x006dfa30 _$E188
 // FUNCTION: STBC 0x006dfa40 _$E390
 // FUNCTION: STBC 0x006dfa50 _$E389
 // FUNCTION: STBC 0x006dfa60 _$E394
 // FUNCTION: STBC 0x006dfa70 _$E393
-// FUNCTION: STBC 0x006dfa80 _$E201
-// FUNCTION: STBC 0x006dfa90 _$E200
-// FUNCTION: STBC 0x006dfaa0 _$E206
-// FUNCTION: STBC 0x006dfab0 _$E205
+// FUNCTION: STBC 0x006dfa80 _$E209
+// FUNCTION: STBC 0x006dfa90 _$E208
+// FUNCTION: STBC 0x006dfaa0 _$E214
+// FUNCTION: STBC 0x006dfab0 _$E213
 // FUNCTION: STBC 0x006dfac0 _$E398
 // FUNCTION: STBC 0x006dfad0 _$E397
 // FUNCTION: STBC 0x006dfae0 _$E402
@@ -146,18 +146,18 @@
 // FUNCTION: STBC 0x006dfb90 _$E421
 // FUNCTION: STBC 0x006dfba0 _$E426
 // FUNCTION: STBC 0x006dfbb0 _$E425
-// FUNCTION: STBC 0x006dfbc0 _$E211
-// FUNCTION: STBC 0x006dfbd0 _$E210
+// FUNCTION: STBC 0x006dfbc0 _$E219
+// FUNCTION: STBC 0x006dfbd0 _$E218
 // FUNCTION: STBC 0x006dfbe0 _$E430
 // FUNCTION: STBC 0x006dfbf0 _$E429
-// FUNCTION: STBC 0x006dfc00 _$E216
-// FUNCTION: STBC 0x006dfc10 _$E215
-// FUNCTION: STBC 0x006dfc20 _$E221
-// FUNCTION: STBC 0x006dfc30 _$E220
+// FUNCTION: STBC 0x006dfc00 _$E224
+// FUNCTION: STBC 0x006dfc10 _$E223
+// FUNCTION: STBC 0x006dfc20 _$E229
+// FUNCTION: STBC 0x006dfc30 _$E228
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x006df2d0 _$E444
-// FUNCTION: STBC 0x006df2f0 _$E443
+// FUNCTION: STBC 0x006e0070 _$E444
+// FUNCTION: STBC 0x006e0090 _$E443
 // FUNCTION: STBC 0x006df300 _$E32
 // FUNCTION: STBC 0x006df310 _$E29
 // FUNCTION: STBC 0x006df320 _$E31
@@ -194,7 +194,7 @@ PyObject *TGPythonInstanceWrapper_SetPyWrapper( PyObject *self, PyObject *args )
 	}
 
 	TGPythonInstanceWrapper *wrapper = NULL;
-	PyEmbed::Unknown6F98E0( wrapperInstance, (void **)&wrapper, "TGPythonInstanceWrapper *" );
+	PyEmbed::GetTypedObjectPointer( wrapperInstance, (void **)&wrapper, "TGPythonInstanceWrapper *" );
 	if ( wrapper != NULL ) {
 		wrapper->instance = instance;	// BUG: no reference is taken on the instance
 	}
@@ -205,12 +205,12 @@ PyObject *TGPythonInstanceWrapper_SetPyWrapper( PyObject *self, PyObject *args )
 
 /*
 ================
-TGPythonInstanceWrapper::WriteToStream
+TGPythonInstanceWrapper::Serialize
 ================
 */
 // FUNCTION: STBC 0x006dfd40
-bool TGPythonInstanceWrapper::WriteToStream( TGStream *stream ) {
-	return TGEventHandlerObject::WriteToStream( stream );
+bool TGPythonInstanceWrapper::Serialize( TGStream *stream ) {
+	return TGEventHandlerObject::Serialize( stream );
 }
 
 
@@ -283,9 +283,9 @@ bool TGPythonInstanceWrapper::WriteWrapper( PyObject *instance, TGStream *stream
 		PyObject_SetAttrString( instance, "pContainingInstance", NULL );
 
 		TGPythonInstanceWrapper *wrapper = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&wrapper, "TGPythonInstanceWrapper" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&wrapper, "TGPythonInstanceWrapper" );
 		if ( wrapper != NULL ) {
-			return wrapper->WriteToStream( stream );
+			return wrapper->Serialize( stream );
 		}
 	}
 	return false;
@@ -304,7 +304,7 @@ bool TGPythonInstanceWrapper::ReadWrapper( PyObject *containingInstance, TGStrea
 	bool result = true;
 
 	TGObject *object = TGObject::LoadObject( stream, 0 );
-	if ( object != NULL && object->IsTypeOf( TGPYTHONINSTANCEWRAPPER_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_TG_PYTHON_INSTANCE_WRAPPER ) ) {
 		( (TGPythonInstanceWrapper *)object )->instance = containingInstance;
 	} else {
 		result = false;

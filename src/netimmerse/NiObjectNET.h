@@ -24,37 +24,39 @@
 #include "NiStream.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiObjectNETLoadRecord
-
-The link IDs of the heads of the extra data and controller lists, read by
-LoadBinary (0x7DB5F0) and resolved by LinkObject (0x7DB630). The class name
-is invented. The copies its vtable (0x88B918) keeps come from
-TGFuzzyTriShape's unit.
-================
-*/
-// FUNCTION: STBC 0x456E00 ??_GNiObjectNETLoadRecord@@UAEPAXI@Z @game/TGFuzzyTriShape
-// FUNCTION: STBC 0x456E20 ??1NiObjectNETLoadRecord@@UAE@XZ @game/TGFuzzyTriShape
-class NiObjectNETLoadRecord : public NiObjectLoadRecord {
-public:
-						// FUNCTION: STBC 0x7F7C50 ??0NiObjectNETLoadRecord@@QAE@XZ @netimmerse/NiBone
-						NiObjectNETLoadRecord() { extraLinkID = 0; controllersLinkID = 0; }
-
-	unsigned int		extraLinkID;
-	unsigned int		controllersLinkID;
-};
-
 // FUNCTION: STBC 0x007dba50 ??_GNiObjectNET@@UAEPAXI@Z @netimmerse/NiObjectNET
 class NiObjectNET : public NiObject {
 public:
+	/*
+	================
+	NiObjectNET::LinkRecord
+
+	The link IDs of the heads of the extra data and controller lists, read by
+	LoadBinary (0x7DB5F0) and resolved by LinkObject (0x7DB630). The class name
+	is DamageTool.exe's. The copies its vtable (0x88B918) keeps come from
+	TGFuzzyTriShape's unit.
+	================
+	*/
+	// FUNCTION: STBC 0x456E00 ??_GLinkRecord@NiObjectNET@@UAEPAXI@Z @game/TGFuzzyTriShape
+	// FUNCTION: STBC 0x456E20 ??1LinkRecord@NiObjectNET@@UAE@XZ @game/TGFuzzyTriShape
+	class LinkRecord : public NiObject::LinkRecord {
+	public:
+							// FUNCTION: STBC 0x7F7C50 ??0LinkRecord@NiObjectNET@@QAE@XZ @netimmerse/NiBone
+							LinkRecord() { extraLinkID = 0; controllersLinkID = 0; }
+
+		unsigned int		extraLinkID;
+		unsigned int		controllersLinkID;
+	};
+
 	// FUNCTION: STBC 0x7DBA40 ?GetRTTI@NiObjectNET@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
 	virtual NiObject *		CreateClone();
+protected:
 	virtual void			ProcessClone( NiObject *clone );
-	virtual void			VirtualSlot03();
+	virtual void			CleanupClone();
+public:
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -66,18 +68,20 @@ public:
 
 	virtual					~NiObjectNET();
 
+protected:
 							NiObjectNET();
+public:
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	// name
 	void					SetName( const char *name_ );
 	const char *			GetName() const;
 
 	// extra data
-	void					AddExtraData( NiExtraData *extraData );
+	void					PrependExtraData( NiExtraData *extraData );
 	void					SetExtraData( NiExtraData *extraData );
 	NiExtraData *			GetExtraData() const;
 	void					RemoveExtraData( NiExtraData *extraData );

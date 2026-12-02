@@ -33,12 +33,12 @@
 #include "TGConditionHandler.h"
 
 // GetObjType's value for a TGConditionAction.
-#define TGCONDITIONACTION_TYPE	0x706
+#define CT_TG_CONDITION_ACTION	0x706
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x006fd210 ??_GTGConditionAction@@UAEPAXI@Z @game/TGActionModule
-// FUNCTION: STBC 0x006fdb20 ?WriteToStream@TGConditionAction@@WCA@AE_NPAVTGStream@@@Z @game/TGActionModule
-// FUNCTION: STBC 0x006fdb30 ?ReadFromStream@TGConditionAction@@WCA@AE_NPAVTGStream@@@Z @game/TGActionModule
+// FUNCTION: STBC 0x006fdb20 ?Serialize@TGConditionAction@@WCA@AE_NPAVTGStream@@@Z @game/TGActionModule
+// FUNCTION: STBC 0x006fdb30 ?UnSerialize@TGConditionAction@@WCA@AE_NPAVTGStream@@@Z @game/TGActionModule
 // FUNCTION: STBC 0x006fdb40 ?FixUpPointers@TGConditionAction@@WCA@AE_NXZ @game/TGActionModule
 // FUNCTION: STBC 0x006fdb50 ?PostFixUp@TGConditionAction@@WCA@AEXXZ @game/TGActionModule
 class TGConditionAction : public TGAction, public TGConditionHandler {
@@ -58,10 +58,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006fd1a0 ?GetObjType@TGConditionAction@@UAEHXZ @game/TGActionModule
-	virtual int		GetObjType( void ) { return TGCONDITIONACTION_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_CONDITION_ACTION; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x006fd1e0 ?GetClassName@TGConditionAction@@UAEPADXZ @game/TGActionModule
@@ -103,7 +103,7 @@ TGConditionAction::IsTypeOf
 */
 // FUNCTION: STBC 0x006fd1b0 @game/TGActionModule
 inline bool TGConditionAction::IsTypeOf( int type ) {
-	if ( type == TGCONDITIONACTION_TYPE ) {
+	if ( type == CT_TG_CONDITION_ACTION ) {
 		return true;
 	}
 	return TGAction::IsTypeOf( type );

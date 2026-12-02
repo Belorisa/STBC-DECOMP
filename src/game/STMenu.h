@@ -14,7 +14,7 @@
 	(93 to 102), Set/Clear/SendActivationEvent (103 to 105), SetName and
 	GetName (106, 107), ResetColorScheme (108), Open (109), Close (110)
 	and ResizeToContents (111). The flag values are the SWIG constants
-	STMenu_STMF_*. Slots 112 to 114 are not named yet.
+	STMenu_STMF_*. Slots 112 to 114 have invented names.
 
 ===============================================================================
 */
@@ -35,7 +35,7 @@ class TGIntEvent;
 class TGObject;
 
 // GetObjType's value for an STMenu.
-#define STMENU_TYPE				0x80E3
+#define CT_ST_MENU				0x80E3
 
 // The menu's flags, above the TGUIO_* flags (the SWIG constants
 // STMenu_STMF_*).
@@ -76,7 +76,7 @@ class TGObject;
 #define STMENU_ICON_CLOSED_ARROW	0xBCD
 
 // The menu's colour states: the index of the colours a menu shows in
-// its colour scheme (STMenu::Unknown5273F0 picks it from the menu's
+// its colour scheme (STMenu::UpdateStateColors picks it from the menu's
 // flags). States 6 to 8 are not picked by anything seen yet.
 #define STMENU_STATE_NORMAL				0
 #define STMENU_STATE_HIGHLIGHTED		1
@@ -116,10 +116,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00525670 ?GetObjType@STMenu@@UAEHXZ
-	virtual int		GetObjType( void ) { return STMENU_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_MENU; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x005256e0 ?GetClassName@STMenu@@UAEPADXZ
@@ -147,7 +147,7 @@ public:
 	virtual void	SetHighlighted( bool layout = true );
 	virtual void	SetNotHighlighted( bool layout = true );
 	virtual void	Layout( void );
-	virtual void	VirtualSlot59( void );
+	virtual void	UpdateCompletelyVisible( void );
 
 	// TGPane
 	virtual void	InsertChild( int index, TGUIObject *child, float x = 0.0f, float y = 0.0f, bool layout = true );
@@ -159,16 +159,19 @@ public:
 	virtual float	GetActualHeight( void );
 	virtual float	GetTitleBarHeight( void );
 	virtual float	GetDesiredHeight( void );
+	// The submenu with the given name (GetSubmenuW on a TGString of it).
 	// FUNCTION: STBC 0x00516ce0 ?GetSubmenu@STMenu@@UAEPAV1@PAD@Z @game/SortedRegionMenu
 	virtual STMenu *	GetSubmenu( char *name ) {
 		return GetSubmenuW( &TGString( name ) );
 	}
 	virtual STMenu *	GetSubmenuW( TGString *name );
+	// The button with the given name (GetButtonW on a TGString of it).
 	// FUNCTION: STBC 0x00516d50 ?GetButton@STMenu@@UAEPAVSTButton@@PAD@Z @game/SortedRegionMenu
 	virtual STButton *	GetButton( char *name ) {
 		return GetButtonW( &TGString( name ) );
 	}
 	virtual STButton *	GetButtonW( TGString *name );
+	// Removes the item with the given name (RemoveItemW on a TGString of it).
 	// FUNCTION: STBC 0x00516dc0 ?RemoveItem@STMenu@@UAEXPAD@Z @game/SortedRegionMenu
 	virtual void	RemoveItem( char *name ) {
 		RemoveItemW( &TGString( name ) );
@@ -204,9 +207,11 @@ public:
 	virtual void	Open( bool layout = true );
 	virtual void	Close( bool layout = true );
 	virtual void	ResizeToContents( bool layout = true );
-	virtual void	VirtualSlot112( int state );	// colours the title and icons for the state
-	virtual void	VirtualSlot113( void );
-	virtual void	VirtualSlot114( void );
+	// Colour the title and icons for the state; size and place the title row
+	// (names invented).
+	virtual void	SetStateColors( int state );	// colours the title and icons for the state
+	virtual void	SizeTitleRow( void );
+	virtual void	PlaceTitleRow( void );
 
 	static STMenu *	Cast( TGObject * );
 	// The title's text: the first child of the menu's own second child.
@@ -249,7 +254,7 @@ public:
 	static STMenu *	CreateW( TGString *name, unsigned int menuFlags, TGEvent *event ) { return new STMenu( name, menuFlags, event, NULL ); }	// the SWIG wrapper STMenu_CreateW expands it
 	static STMenu *	CreateNull( void ) { return NULL; }
 
-	float			Unknown5260B0( void );		// the indent of the menu's items
+	float			GetItemIndent( void );		// the indent of the menu's items (invented name)
 
 	// The horizontal offset of the arrows, from the LCARS module (invented name).
 	static float	GetArrowOffsetX( bool reload );
@@ -268,10 +273,12 @@ public:
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
-	void			Unknown527480( void );
+	// Sends the activation event, then opens or closes the menu (invented
+	// name; the mouse, keyboard and select handlers call it).
+	void			Activate( void );
 	// Takes the colours of the scheme for the menu's state (invented name;
 	// STTargetMenu::ResetAffiliationColors calls it on its menus).
-	void			Unknown5273F0( void );
+	void			UpdateStateColors( void );
 
 protected:
 	// Builds the title and the icons; the constructors' common part
@@ -308,7 +315,7 @@ STMenu::IsTypeOf
 */
 // FUNCTION: STBC 0x00525680
 inline bool STMenu::IsTypeOf( int type ) {
-	if ( type == STMENU_TYPE ) {
+	if ( type == CT_ST_MENU ) {
 		return true;
 	}
 	return TGWindow::IsTypeOf( type );

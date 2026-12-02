@@ -28,8 +28,8 @@
 // FUNCTION: STBC 0x00733f00 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00733f10 _$E45
-// FUNCTION: STBC 0x00733f20 _$E44
+// FUNCTION: STBC 0x00733f10 _$E52
+// FUNCTION: STBC 0x00733f20 _$E51
 // FUNCTION: STBC 0x00733f30 _$E101
 // FUNCTION: STBC 0x00733f40 _$E100
 // FUNCTION: STBC 0x00733f50 _$E56
@@ -40,14 +40,14 @@
 // FUNCTION: STBC 0x00733fa0 _$E63
 // FUNCTION: STBC 0x00733fb0 _$E68
 // FUNCTION: STBC 0x00733fc0 _$E67
-// FUNCTION: STBC 0x00733fd0 _$E200
-// FUNCTION: STBC 0x00733fe0 _$E199
+// FUNCTION: STBC 0x00733fd0 _$E123
+// FUNCTION: STBC 0x00733fe0 _$E122
 // FUNCTION: STBC 0x00733ff0 _$E75
 // FUNCTION: STBC 0x00734000 _$E74
 // FUNCTION: STBC 0x00734010 _$E88
 // FUNCTION: STBC 0x00734020 _$E87
-// FUNCTION: STBC 0x00734030 _$E205
-// FUNCTION: STBC 0x00734040 _$E204
+// FUNCTION: STBC 0x00734030 _$E128
+// FUNCTION: STBC 0x00734040 _$E127
 // FUNCTION: STBC 0x00734050 _$E210
 // FUNCTION: STBC 0x00734060 _$E209
 // FUNCTION: STBC 0x00734070 _$E214
@@ -56,28 +56,28 @@
 // FUNCTION: STBC 0x007340a0 _$E217
 // FUNCTION: STBC 0x007340b0 _$E225
 // FUNCTION: STBC 0x007340c0 _$E224
-// FUNCTION: STBC 0x007340d0 _$E267
-// FUNCTION: STBC 0x007340e0 _$E266
-// FUNCTION: STBC 0x007340f0 _$E271
-// FUNCTION: STBC 0x00734100 _$E270
-// FUNCTION: STBC 0x00734110 _$E125
-// FUNCTION: STBC 0x00734120 _$E124
+// FUNCTION: STBC 0x007340d0 _$E264
+// FUNCTION: STBC 0x007340e0 _$E263
+// FUNCTION: STBC 0x007340f0 _$E268
+// FUNCTION: STBC 0x00734100 _$E267
+// FUNCTION: STBC 0x00734110 _$E133
+// FUNCTION: STBC 0x00734120 _$E132
 // FUNCTION: STBC 0x00734130 _$E253
 // FUNCTION: STBC 0x00734140 _$E252
-// FUNCTION: STBC 0x00734150 _$E260
-// FUNCTION: STBC 0x00734160 _$E259
-// FUNCTION: STBC 0x00734170 _$E283
-// FUNCTION: STBC 0x00734180 _$E282
+// FUNCTION: STBC 0x00734150 _$E257
+// FUNCTION: STBC 0x00734160 _$E256
+// FUNCTION: STBC 0x00734170 _$E280
+// FUNCTION: STBC 0x00734180 _$E279
 // FUNCTION: STBC 0x00734190 _$E287
 // FUNCTION: STBC 0x007341a0 _$E286
 // FUNCTION: STBC 0x007341b0 _$E327
 // FUNCTION: STBC 0x007341c0 _$E326
 // FUNCTION: STBC 0x007341d0 _$E333
 // FUNCTION: STBC 0x007341e0 _$E332
-// FUNCTION: STBC 0x007341f0 _$E275
-// FUNCTION: STBC 0x00734200 _$E274
-// FUNCTION: STBC 0x00734210 _$E279
-// FUNCTION: STBC 0x00734220 _$E278
+// FUNCTION: STBC 0x007341f0 _$E272
+// FUNCTION: STBC 0x00734200 _$E271
+// FUNCTION: STBC 0x00734210 _$E276
+// FUNCTION: STBC 0x00734220 _$E275
 // FUNCTION: STBC 0x00734230 _$E291
 // FUNCTION: STBC 0x00734240 _$E290
 // FUNCTION: STBC 0x00734250 _$E295
@@ -94,12 +94,12 @@
 // FUNCTION: STBC 0x00734300 _$E314
 // FUNCTION: STBC 0x00734310 _$E319
 // FUNCTION: STBC 0x00734320 _$E318
-// FUNCTION: STBC 0x00734330 _$E130
-// FUNCTION: STBC 0x00734340 _$E129
+// FUNCTION: STBC 0x00734330 _$E138
+// FUNCTION: STBC 0x00734340 _$E137
 // FUNCTION: STBC 0x00734350 _$E323
 // FUNCTION: STBC 0x00734360 _$E322
-// FUNCTION: STBC 0x00734370 _$E135
-// FUNCTION: STBC 0x00734380 _$E134
+// FUNCTION: STBC 0x00734370 _$E143
+// FUNCTION: STBC 0x00734380 _$E142
 // FUNCTION: STBC 0x00734390 _$E337
 // FUNCTION: STBC 0x007343a0 _$E336
 // FUNCTION: STBC 0x007343b0 _$E341
@@ -108,42 +108,42 @@
 // FUNCTION: STBC 0x007343e0 _$E344
 // FUNCTION: STBC 0x007343f0 _$E349
 // FUNCTION: STBC 0x00734400 _$E348
-// FUNCTION: STBC 0x00734410 _$E144
-// FUNCTION: STBC 0x00734420 _$E143
+// FUNCTION: STBC 0x00734410 _$E152
+// FUNCTION: STBC 0x00734420 _$E151
 // FUNCTION: STBC 0x00734430 _$E353
 // FUNCTION: STBC 0x00734440 _$E352
 // FUNCTION: STBC 0x00734450 _$E357
 // FUNCTION: STBC 0x00734460 _$E356
 // FUNCTION: STBC 0x00734470 _$E361
 // FUNCTION: STBC 0x00734480 _$E360
-// FUNCTION: STBC 0x00734490 _$E150
-// FUNCTION: STBC 0x007344a0 _$E149
-// FUNCTION: STBC 0x007344b0 _$E155
-// FUNCTION: STBC 0x007344c0 _$E154
-// FUNCTION: STBC 0x007344d0 _$E165
-// FUNCTION: STBC 0x007344e0 _$E164
+// FUNCTION: STBC 0x00734490 _$E158
+// FUNCTION: STBC 0x007344a0 _$E157
+// FUNCTION: STBC 0x007344b0 _$E163
+// FUNCTION: STBC 0x007344c0 _$E162
+// FUNCTION: STBC 0x007344d0 _$E173
+// FUNCTION: STBC 0x007344e0 _$E172
 // FUNCTION: STBC 0x007344f0 _$E365
 // FUNCTION: STBC 0x00734500 _$E364
-// FUNCTION: STBC 0x00734510 _$E170
-// FUNCTION: STBC 0x00734520 _$E169
+// FUNCTION: STBC 0x00734510 _$E178
+// FUNCTION: STBC 0x00734520 _$E177
 // FUNCTION: STBC 0x00734530 _$E369
 // FUNCTION: STBC 0x00734540 _$E368
 // FUNCTION: STBC 0x00734550 _$E373
 // FUNCTION: STBC 0x00734560 _$E372
-// FUNCTION: STBC 0x00734570 _$E175
-// FUNCTION: STBC 0x00734580 _$E174
+// FUNCTION: STBC 0x00734570 _$E183
+// FUNCTION: STBC 0x00734580 _$E182
 // FUNCTION: STBC 0x00734590 _$E377
 // FUNCTION: STBC 0x007345a0 _$E376
-// FUNCTION: STBC 0x007345b0 _$E160
-// FUNCTION: STBC 0x007345c0 _$E159
+// FUNCTION: STBC 0x007345b0 _$E168
+// FUNCTION: STBC 0x007345c0 _$E167
 // FUNCTION: STBC 0x007345d0 _$E381
 // FUNCTION: STBC 0x007345e0 _$E380
 // FUNCTION: STBC 0x007345f0 _$E385
 // FUNCTION: STBC 0x00734600 _$E384
 // FUNCTION: STBC 0x00734610 _$E93
 // FUNCTION: STBC 0x00734620 _$E92
-// FUNCTION: STBC 0x00734630 _$E180
-// FUNCTION: STBC 0x00734640 _$E179
+// FUNCTION: STBC 0x00734630 _$E188
+// FUNCTION: STBC 0x00734640 _$E187
 // FUNCTION: STBC 0x00734650 _$E389
 // FUNCTION: STBC 0x00734660 _$E388
 // FUNCTION: STBC 0x00734670 _$E393
@@ -160,20 +160,24 @@
 // FUNCTION: STBC 0x00734720 _$E412
 // FUNCTION: STBC 0x00734730 _$E417
 // FUNCTION: STBC 0x00734740 _$E416
-// FUNCTION: STBC 0x00734750 _$E185
-// FUNCTION: STBC 0x00734760 _$E184
+// FUNCTION: STBC 0x00734750 _$E193
+// FUNCTION: STBC 0x00734760 _$E192
 // FUNCTION: STBC 0x00734770 _$E421
 // FUNCTION: STBC 0x00734780 _$E420
-// FUNCTION: STBC 0x00734790 _$E190
-// FUNCTION: STBC 0x007347a0 _$E189
-// FUNCTION: STBC 0x007347b0 _$E195
-// FUNCTION: STBC 0x007347c0 _$E194
+// FUNCTION: STBC 0x00734790 _$E198
+// FUNCTION: STBC 0x007347a0 _$E197
+// FUNCTION: STBC 0x007347b0 _$E203
+// FUNCTION: STBC 0x007347c0 _$E202
 
 // The class handler table's initialiser and exit-time destructor.
 // FUNCTION: STBC 0x007347d0 _$E426
 // FUNCTION: STBC 0x007347e0 _$E423
 // FUNCTION: STBC 0x007347f0 _$E425
 // FUNCTION: STBC 0x00734800 _$E424
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x00735b70 _$E435
+// FUNCTION: STBC 0x00735b90 _$E434
 // DATA: STBC 0x0099d8e0
 TGFontManager g_kFontManager;
 
@@ -518,58 +522,58 @@ void TGFontFamily::RemoveGroup( TGFontGroup *group ) {
 
 /*
 ================
-TGFontManager::WriteToStream
+TGFontManager::Serialize
 
 The families, then the default font's name and size.
 ================
 */
 // FUNCTION: STBC 0x00735410
-bool TGFontManager::WriteToStream( TGStream *stream ) {
+bool TGFontManager::Serialize( TGStream *stream ) {
 	stream->WriteLong( families.GetSize() );
 	NiTListIterator pos = families.GetHeadPos();
 	while ( pos != NULL ) {
-		families.GetNext( pos )->WriteToStream( stream );
+		families.GetNext( pos )->Serialize( stream );
 	}
-	stream->VirtualSlot11( defaultFontName );
+	stream->WriteAllocatedString( defaultFontName );
 	stream->WriteFloat( defaultFontSize );
 	return true;
 }
 
 /*
 ================
-TGFontFamily::WriteToStream
+TGFontFamily::Serialize
 
 The name, the registrations and the groups.
 ================
 */
 // FUNCTION: STBC 0x00735460
-bool TGFontFamily::WriteToStream( TGStream *stream ) {
-	stream->VirtualSlot11( name );
+bool TGFontFamily::Serialize( TGStream *stream ) {
+	stream->WriteAllocatedString( name );
 	stream->WriteLong( registrations.GetSize() );
 	NiTListIterator pos = registrations.GetHeadPos();
 	while ( pos != NULL ) {
-		registrations.GetNext( pos )->WriteToStream( stream );
+		registrations.GetNext( pos )->Serialize( stream );
 	}
 	stream->WriteLong( fontGroups.GetSize() );
 	pos = fontGroups.GetHeadPos();
 	while ( pos != NULL ) {
-		fontGroups.GetNext( pos )->WriteToStream( stream );
+		fontGroups.GetNext( pos )->Serialize( stream );
 	}
 	return true;
 }
 
 /*
 ================
-TGFontRegistration::WriteToStream
+TGFontRegistration::Serialize
 
 The registration, then the size.
 ================
 */
 // FUNCTION: STBC 0x007354d0
-bool TGFontRegistration::WriteToStream( TGStream *stream ) {
+bool TGFontRegistration::Serialize( TGStream *stream ) {
 	// BUG: reads the registration's strings from the stream it should
-	// write them to (TGIconGroupRegistration::ReadFromStream).
-	if ( !TGIconGroupRegistration::ReadFromStream( stream ) ) {
+	// write them to (TGIconGroupRegistration::UnSerialize).
+	if ( !TGIconGroupRegistration::UnSerialize( stream ) ) {
 		return false;
 	}
 	stream->WriteFloat( size );
@@ -578,45 +582,45 @@ bool TGFontRegistration::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGFontManager::ReadFromStream
+TGFontManager::UnSerialize
 
-Reads what WriteToStream wrote.
+Reads what Serialize wrote.
 ================
 */
 // FUNCTION: STBC 0x00735500
-bool TGFontManager::ReadFromStream( TGStream *stream ) {
+bool TGFontManager::UnSerialize( TGStream *stream ) {
 	int count = stream->ReadLong();
 	for ( int i = count; i > 0; i-- ) {
 		TGFontFamily *family = new TGFontFamily( NULL );
-		family->ReadFromStream( stream );
+		family->UnSerialize( stream );
 		families.AddTail( family );
 	}
-	defaultFontName = stream->VirtualSlot10( -1 );
+	defaultFontName = stream->ReadAllocatedString( -1 );
 	defaultFontSize = stream->ReadFloat();
 	return true;
 }
 
 /*
 ================
-TGFontFamily::ReadFromStream
+TGFontFamily::UnSerialize
 
-Reads what WriteToStream wrote.
+Reads what Serialize wrote.
 ================
 */
 // FUNCTION: STBC 0x00735660
-bool TGFontFamily::ReadFromStream( TGStream *stream ) {
-	name = stream->VirtualSlot10( -1 );
+bool TGFontFamily::UnSerialize( TGStream *stream ) {
+	name = stream->ReadAllocatedString( -1 );
 	int count = stream->ReadLong();
 	int i;
 	for ( i = count; i > 0; i-- ) {
 		TGFontRegistration *registration = new TGFontRegistration;
-		registration->ReadFromStream( stream );
+		registration->UnSerialize( stream );
 		registrations.AddTail( registration );
 	}
 	count = stream->ReadLong();
 	for ( i = count; i > 0; i-- ) {
 		TGFontGroup *group = new TGFontGroup;
-		group->ReadFromStream( stream );
+		group->UnSerialize( stream );
 		fontGroups.AddTail( group );
 	}
 	return true;
@@ -624,14 +628,14 @@ bool TGFontFamily::ReadFromStream( TGStream *stream ) {
 
 /*
 ================
-TGFontRegistration::ReadFromStream
+TGFontRegistration::UnSerialize
 
-Reads what WriteToStream should have written.
+Reads what Serialize should have written.
 ================
 */
 // FUNCTION: STBC 0x007358e0
-bool TGFontRegistration::ReadFromStream( TGStream *stream ) {
-	if ( !TGIconGroupRegistration::ReadFromStream( stream ) ) {
+bool TGFontRegistration::UnSerialize( TGStream *stream ) {
+	if ( !TGIconGroupRegistration::UnSerialize( stream ) ) {
 		return false;
 	}
 	size = stream->ReadFloat();

@@ -19,7 +19,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type ObjectEmitterProperty::Cast (0x684A80) checks.
-#define OBJECTEMITTERPROPERTY_TYPE		0x8146
+#define CT_OBJECT_EMITTER_PROPERTY		0x8146
 
 // FUNCTION: STBC 0x00684ca0 ??_GObjectEmitterProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -30,10 +30,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00684b20 ?GetObjType@ObjectEmitterProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return OBJECTEMITTERPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_OBJECT_EMITTER_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00684b70 ?GetClassName@ObjectEmitterProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "ObjectEmitterProperty"; }
 	// FUNCTION: STBC 0x00684b80 ?GetSwigTypeName@ObjectEmitterProperty@@UAEPADXZ
@@ -72,7 +72,7 @@ ObjectEmitterProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x00684b30
 inline bool ObjectEmitterProperty::IsTypeOf( int type ) {
-	if ( type == OBJECTEMITTERPROPERTY_TYPE ) {
+	if ( type == CT_OBJECT_EMITTER_PROPERTY ) {
 		return true;
 	}
 	return PositionOrientationProperty::IsTypeOf( type );

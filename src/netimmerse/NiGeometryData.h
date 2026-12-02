@@ -58,11 +58,14 @@ public:
 	// FUNCTION: STBC 0x007EDA80 ?GetActiveVertexCount@NiGeometryData@@UBEGXZ
 	virtual unsigned short	GetActiveVertexCount() const { return vertexCount; }
 	virtual void			CalculateNormals() = 0;	// Gamebryo lineage name: NiTriShapeData's (0x821440) builds the normals from the triangles
-	// FUNCTION: STBC 0x4FB450 ?VirtualSlot15@NiGeometryData@@UAEXXZ
-	virtual void			VirtualSlot15() {}
+	// (name: DamageTool.exe 0x445BC0)
+	// FUNCTION: STBC 0x4FB450 ?UpdateModelData@NiGeometryData@@UAEXXZ
+	virtual void			UpdateModelData() {}
 
-							NiGeometryData( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_ );
+protected:
+							NiGeometryData( unsigned short vertexCount_, NiPoint3 *vertex_, NiPoint3 *normal_, NiColorA *color_, NiPoint2 *texture_ );
 							NiGeometryData();
+public:
 
 	unsigned short			GetVertexCount() const;
 	unsigned short			GetTextureSets() const;
@@ -97,13 +100,13 @@ public:
 	void					CreateTextures( bool initialize, unsigned short sets );
 
 	// replaces the arrays, freeing the old ones
-	void					Replace( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_ );
+	void					Replace( unsigned short vertexCount_, NiPoint3 *vertex_, NiPoint3 *normal_, NiColorA *color_, NiPoint2 *texture_ );
 	// takes the arrays without freeing the old ones (name invented)
-	void					SetData( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_ );
+	void					SetData( unsigned short vertexCount_, NiPoint3 *vertex_, NiPoint3 *normal_, NiColorA *color_, NiPoint2 *texture_ );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
@@ -120,10 +123,13 @@ protected:
 	unsigned short			vertexCount;
 	unsigned short			textureSets;	// texture coordinate sets: vertexCount coordinates each
 	NiBound					bound;			// model bound of the positions
-	NiPoint3 *				vertices;		// heap arrays of vertexCount elements, owned
-	NiPoint3 *				normals;
-	NiColorA *				colors;
-	NiPoint2 *				textures;		// the sets one after another
+	// heap arrays of vertexCount elements, owned (the original's m_pVertex,
+	// m_pNormal, m_pColor and m_pTexture: AnimOnly.exe 0x42D4A6's asserts,
+	// NiClodData's agree)
+	NiPoint3 *				vertex;
+	NiPoint3 *				normal;
+	NiColorA *				color;
+	NiPoint2 *				texture;		// the sets one after another
 	unsigned short			id;				// unique, from nextID
 	unsigned short			revisionID;		// 0 (after construction): the data never changes; the renderer optimises only such data (Gamebryo lineage name)
 
@@ -147,7 +153,7 @@ NiGeometryData::GetVertices
 ================
 */
 inline NiPoint3 *NiGeometryData::GetVertices() const {
-	return vertices;
+	return vertex;
 }
 
 /*
@@ -156,7 +162,7 @@ NiGeometryData::GetNormals
 ================
 */
 inline NiPoint3 *NiGeometryData::GetNormals() const {
-	return normals;
+	return normal;
 }
 
 /*
@@ -192,7 +198,7 @@ NiGeometryData::GetColors
 ================
 */
 inline NiColorA *NiGeometryData::GetColors() const {
-	return colors;
+	return color;
 }
 
 /*
@@ -210,7 +216,7 @@ NiGeometryData::GetTextures
 ================
 */
 inline NiPoint2 *NiGeometryData::GetTextures() const {
-	return textures;
+	return texture;
 }
 
 /*

@@ -27,8 +27,12 @@ enum genus_t {
 	GENUS_ASTEROID
 };
 
+// The species of no known ship class (the SWIG constant SPECIES_UNKNOWN; the
+// others, SPECIES_GALAXY 101 to SPECIES_BORG 715, only the scripts use).
+#define SPECIES_UNKNOWN		0
+
 // The type ShipProperty::Cast (0x691190) checks.
-#define SHIPPROPERTY_TYPE		0x812E
+#define CT_SHIP_PROPERTY		0x812E
 
 // FUNCTION: STBC 0x00691470 ??_GShipProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -39,10 +43,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00691300 ?GetObjType@ShipProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return SHIPPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_SHIP_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00691340 ?GetClassName@ShipProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "ShipProperty"; }
 	// FUNCTION: STBC 0x00691350 ?GetSwigTypeName@ShipProperty@@UAEPADXZ
@@ -53,7 +57,7 @@ public:
 	// TGModelProperty
 	virtual void	WriteScript( TGStream *stream );
 	virtual void	WriteInit( TGStream *stream, char *variableName );
-	virtual void	VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent );
+	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
 
 	static ShipProperty *	Cast( TGModelProperty * );
@@ -105,7 +109,7 @@ ShipProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x00691310
 inline bool ShipProperty::IsTypeOf( int type ) {
-	if ( type == SHIPPROPERTY_TYPE ) {
+	if ( type == CT_SHIP_PROPERTY ) {
 		return true;
 	}
 	return TGModelProperty::IsTypeOf( type );

@@ -22,7 +22,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type ShieldProperty::Cast (0x6900F0) checks.
-#define SHIELDPROPERTY_TYPE		0x8137
+#define CT_SHIELD_PROPERTY		0x8137
 
 // FUNCTION: STBC 0x00690360 ??_GShieldProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -33,10 +33,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006901e0 ?GetObjType@ShieldProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return SHIELDPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_SHIELD_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00690230 ?GetClassName@ShieldProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "ShieldProperty"; }
 	// FUNCTION: STBC 0x00690240 ?GetSwigTypeName@ShieldProperty@@UAEPADXZ
@@ -78,7 +78,7 @@ ShieldProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x006901f0
 inline bool ShieldProperty::IsTypeOf( int type ) {
-	if ( type == SHIELDPROPERTY_TYPE ) {
+	if ( type == CT_SHIELD_PROPERTY ) {
 		return true;
 	}
 	return PoweredSubsystemProperty::IsTypeOf( type );

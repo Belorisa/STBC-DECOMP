@@ -23,23 +23,23 @@
 #include "NiStream.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiSequenceStreamHelperLoadRecord
-
-The record CreateObject hands the stream: NiObjectNET's link IDs under a
-vtable of its own (0x898848). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x7B46F0 ??_GNiSequenceStreamHelperLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7B4710 ??1NiSequenceStreamHelperLoadRecord@@UAE@XZ
-class NiSequenceStreamHelperLoadRecord : public NiObjectNETLoadRecord {
-};
-
 // FUNCTION: STBC 0x7B48B0 ??_GNiSequenceStreamHelper@@UAEPAXI@Z
 // FUNCTION: STBC 0x7B48D0 ??1NiSequenceStreamHelper@@UAE@XZ
 class NiSequenceStreamHelper : public NiObjectNET {
 public:
+	/*
+	================
+	NiSequenceStreamHelper::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObjectNET's link IDs under a
+	vtable of its own (0x898848). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x7B46F0 ??_GLinkRecord@NiSequenceStreamHelper@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7B4710 ??1LinkRecord@NiSequenceStreamHelper@@UAE@XZ
+	class LinkRecord : public NiObjectNET::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x7B48A0 ?GetRTTI@NiSequenceStreamHelper@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -51,8 +51,8 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 };

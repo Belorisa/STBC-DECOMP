@@ -35,7 +35,7 @@ struct _object;
 typedef _object PyObject;
 
 // GetObjType's value for a MetaNebula (the type its Cast checks).
-#define METANEBULA_TYPE		0x800F
+#define CT_META_NEBULA		0x800F
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00440930 ??_GMetaNebula@@UAEPAXI@Z @game/UtopiaModule
@@ -48,16 +48,16 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00440890 ?GetObjType@MetaNebula@@UAEHXZ @game/UtopiaModule
-	virtual int		GetObjType( void ) { return METANEBULA_TYPE; }
+	virtual int		GetObjType( void ) { return CT_META_NEBULA; }
 	// FUNCTION: STBC 0x004408a0 ?IsTypeOf@MetaNebula@@UAE_NH@Z @game/UtopiaModule
 	virtual bool	IsTypeOf( int type ) {
-		if ( type == METANEBULA_TYPE ) {
+		if ( type == CT_META_NEBULA ) {
 			return true;
 		}
 		return Nebula::IsTypeOf( type );
 	}
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00440900 ?GetClassName@MetaNebula@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "MetaNebula"; }
 	// FUNCTION: STBC 0x00440910 ?GetSwigTypeName@MetaNebula@@UAEPADXZ @game/UtopiaModule
@@ -68,13 +68,13 @@ public:
 	// Nebula
 	// the fog distance for the camera, from the spheres it is in or looks
 	// into; sets the fog of the set
-	virtual float	VirtualSlot68( NiCamera *camera );
+	virtual float	GetFogDistance( NiCamera *camera );
 	// whether the way between the points runs through less nebula than one
 	// can see through
-	virtual int		VirtualSlot69( NiPoint3 *end, NiPoint3 *start );
-	virtual float	VirtualSlot70( NiPoint3 *point );
-	virtual float	VirtualSlot71( NiBound *bound );
-	virtual bool	VirtualSlot72( NiPoint3 *start, NiPoint3 *end, NiPoint3 *entry );
+	virtual bool	CanSee( NiPoint3 *end, NiPoint3 *start );
+	virtual float	GetDistanceToPoint( NiPoint3 *point );
+	virtual float	GetDistanceToBound( NiBound *bound );
+	virtual bool	GetEntryPoint( NiPoint3 *start, NiPoint3 *end, NiPoint3 *entry );
 	virtual void	AttachToSet( void );
 	virtual bool	IsObjectInside( ObjectClass *object );
 

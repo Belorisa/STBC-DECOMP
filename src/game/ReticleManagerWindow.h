@@ -31,7 +31,7 @@ class TGEventHandlerTable;
 class TGStream;
 
 // GetObjType's value for the reticle manager (App's CT_RETICLE_MANAGER_WINDOW).
-#define RETICLEMANAGERWINDOW_TYPE		0x810A
+#define CT_RETICLE_MANAGER_WINDOW		0x810A
 
 // The type and name slots and the destructor are inline: retail keeps the
 // copies of the game's start-up unit (0x4426A0-0x442780).
@@ -45,10 +45,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x004426a0 ?GetObjType@ReticleManagerWindow@@UAEHXZ
-	virtual int		GetObjType( void ) { return RETICLEMANAGERWINDOW_TYPE; }
+	virtual int		GetObjType( void ) { return CT_RETICLE_MANAGER_WINDOW; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00442710 ?GetClassName@ReticleManagerWindow@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "ReticleManagerWindow"; }
 	// FUNCTION: STBC 0x00442720 ?GetSwigTypeName@ReticleManagerWindow@@UAEPADXZ
@@ -70,8 +70,9 @@ public:
 	// menu or has the cinematic window in focus (invented name).
 	void			UpdateVisibility( void );
 
-	// Passes the time on to each reticle (the manager's slot 82; invented name).
-	virtual void	VirtualSlot82( float time );
+	// Passes the time on to each reticle (the manager's slot 82, ReticleWindow::
+	// UpdateReticle on each; name invented).
+	virtual void	UpdateReticles( float time );
 
 	// Register the handler method by name; the class adds no handlers.
 	static void		RegisterHandlerNames( void );		// invented name
@@ -91,7 +92,9 @@ public:
 
 	// TODO identity: Unknown5152A0, VirtualSlot84 and Unknown515F70 on each reticle
 	void			Unknown513F30( void );
-	void			Unknown514310( void );
+	// ReticleWindow::RecalcTextBounds and FitArrowPane on each reticle (names
+	// invented, after the reticle's)
+	void			RecalcTextBounds( void );
 	// Gives the icon manager back the camera and screen size it had before
 	// the view screen zoomed the reticles in (the view screen's draw,
 	// 0x678A80, calls it; invented name).
@@ -100,7 +103,7 @@ public:
 	// camera's frustum and port (the view screen's draw, 0x678A80, calls
 	// it; invented name).
 	void			SetZoom( NiCamera *sourceCamera, NiCamera *camera, float left, float right, float top, float bottom, const NiRect<float> &port );
-	void			Unknown514350( void );
+	void			FitArrowPanes( void );
 
 	// The map window zoomed the reticles in (invented name).
 	bool			IsZoomed( void ) { return zoomed; }
@@ -136,7 +139,7 @@ ReticleManagerWindow::IsTypeOf
 */
 // FUNCTION: STBC 0x004426b0 ?IsTypeOf@ReticleManagerWindow@@UAE_NH@Z
 inline bool ReticleManagerWindow::IsTypeOf( int type ) {
-	if ( type == RETICLEMANAGERWINDOW_TYPE ) {
+	if ( type == CT_RETICLE_MANAGER_WINDOW ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );

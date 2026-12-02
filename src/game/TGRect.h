@@ -69,8 +69,8 @@ public:
 	TGRect			operator+( NiPoint2 offset );
 	void			operator+=( NiPoint2 offset );
 
-	bool			WriteToStream( TGStream *stream );		// invented name
-	bool			ReadFromStream( TGStream *stream );		// invented name
+	bool			Serialize( TGStream *stream );		// invented name
+	bool			UnSerialize( TGStream *stream );		// invented name
 
 	float			left;					// 0x00
 	float			top;					// 0x04

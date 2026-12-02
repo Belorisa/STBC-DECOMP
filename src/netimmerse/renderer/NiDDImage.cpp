@@ -6,7 +6,7 @@
 
 #include "NiDDImage.h"
 #include "NiD3DPixelFormat.h"
-#include "NiD3DRender.h"
+#include "NiDirect3D.h"
 #include "NiRawImageData.h"
 #include "NiFile.h"
 
@@ -18,7 +18,7 @@
 // FUNCTION: STBC 0x007c7320 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007c7510 _$E30
+// FUNCTION: STBC 0x007c7510 _$E37
 // FUNCTION: STBC 0x007c75a0 _$E44
 // FUNCTION: STBC 0x007c75b0 _$E57
 // FUNCTION: STBC 0x007c7b40 _$E67
@@ -26,8 +26,8 @@
 // FUNCTION: STBC 0x007c7b60 _$E75
 // FUNCTION: STBC 0x007c7b70 _$E79
 // FUNCTION: STBC 0x007c7b80 _$E83
-// FUNCTION: STBC 0x007c7b90 _$E187
-// FUNCTION: STBC 0x007c7ba0 _$E192
+// FUNCTION: STBC 0x007c7b90 _$E105
+// FUNCTION: STBC 0x007c7ba0 _$E110
 // FUNCTION: STBC 0x007c7bb0 _$E197
 
 // FUNCTION: STBC 0x007c4cc0 _$E221
@@ -40,14 +40,14 @@ const NiRTTI NiDDImage::rtti( "NiDDImage", &NiImage::rtti );
 // DATA: STBC 0x9A1230 ?rtti@NiDDBufferImage@@2VNiRTTI@@B
 const NiRTTI NiDDBufferImage::rtti( "NiDDBufferImage", &NiDDImage::rtti );
 
-// DATA: STBC 0x9A123C ?instances@NiDDImage@@1IA
-unsigned int NiDDImage::instances;
+// DATA: STBC 0x9A123C ?numAllocated@NiDDImage@@1IA
+unsigned int NiDDImage::numAllocated;
 
 /*
 ================
 NiDDImage::NiDDImage
 
-Counts the image and adds it to the list of images. Defined here, out of
+Counts the image and adds it to the list of allImages. Defined here, out of
 line: retail keeps the copy (0x7C4DF0) first in the unit, and the unit's
 creation functions expand it.
 ================
@@ -57,9 +57,9 @@ NiDDImage::NiDDImage() : surfaces( 2 ) {
 	surfacePos = NULL;
 	entries.entryId = 0;
 	entries.next = NULL;
-	unknown58 = NULL;
-	instances++;
-	images.AddTail( this );
+	formatted = NULL;
+	numAllocated++;
+	allImages.AddTail( this );
 }
 
 /*
@@ -67,15 +67,15 @@ NiDDImage::NiDDImage() : surfaces( 2 ) {
 NiDDImage::~NiDDImage
 
 Releases the surfaces, lets the texture managers drop the image, frees
-the image's blocks and leaves the list of images.
+the image's blocks and leaves the list of allImages.
 ================
 */
 // FUNCTION: STBC 0x7C4F50
-// FUNCTION: STBC 0x7C4F30 ??_GNiDDImage@@UAEPAXI@Z
+// FUNCTION: STBC 0x7C4F30 ??_GNiDDImage@@MAEPAXI@Z
 NiDDImage::~NiDDImage() {
-	NiDDImage::VirtualSlot13( NULL );
-	NiD3DRender::Unknown7C2EB0( this );
-	instances--;
+	NiDDImage::ClearImages( NULL );
+	NiD3DRender::PurgeImage( this );
+	numAllocated--;
 
 	NiDDImageBlock *block = entries.next;
 	while ( block ) {
@@ -83,30 +83,30 @@ NiDDImage::~NiDDImage() {
 		block = block->next;
 		delete dead;
 	}
-	delete unknown58;
+	delete formatted;
 
-	images.Remove( this );
+	allImages.Remove( this );
 }
 
 // The list's guard byte is not the NiRTTIs' (0x9A11E5, not 0x9A11E4), so
 // a function definition separates them.
 // FUNCTION: STBC 0x007c4d40 _$E232
 // FUNCTION: STBC 0x007c4d80 _$E229
-// DATA: STBC 0x9A11E8 ?images@NiDDImage@@1V?$NiTList@PAVNiDDImage@@@@A
-NiTList<NiDDImage *> NiDDImage::images( 2 );
+// DATA: STBC 0x9A11E8 ?allImages@NiDDImage@@1V?$NiTList@PAVNiDDImage@@@@A
+NiTList<NiDDImage *> NiDDImage::allImages( 2 );
 
 /*
 ================
-NiDDImage::ReleaseAllSurfaces
+NiDDImage::ClearAllDDImages
 
 Releases the surfaces of every image; false when an image fails.
 ================
 */
 // FUNCTION: STBC 0x7C50E0
-bool NiDDImage::ReleaseAllSurfaces( IDirectDraw7 *directDraw ) {
-	NiTListIterator pos = images.GetHeadPos();
+bool NiDDImage::ClearAllDDImages( IDirectDraw7 *directDraw ) {
+	NiTListIterator pos = allImages.GetHeadPos();
 	while ( pos ) {
-		if ( !images.GetNext( pos )->VirtualSlot13( directDraw ) ) {
+		if ( !allImages.GetNext( pos )->ClearImages( directDraw ) ) {
 			return false;
 		}
 	}
@@ -115,17 +115,17 @@ bool NiDDImage::ReleaseAllSurfaces( IDirectDraw7 *directDraw ) {
 
 /*
 ================
-NiDDImage::RemoveAllEntries
+NiDDImage::ClearAllRenderData
 
 Drops the texture entry of a manager table from every image. An image whose
 first entry goes takes the next one of the chain in its place.
 ================
 */
 // FUNCTION: STBC 0x7C5120
-void NiDDImage::RemoveAllEntries( unsigned int id ) {
-	NiTListIterator pos = images.GetHeadPos();
+void NiDDImage::ClearAllRenderData( unsigned int id ) {
+	NiTListIterator pos = allImages.GetHeadPos();
 	while ( pos ) {
-		NiDDImage *image = images.GetNext( pos );
+		NiDDImage *image = allImages.GetNext( pos );
 		if ( image->entries.entryId == id ) {
 			NiDDImageBlock *block = image->entries.next;
 			if ( block ) {
@@ -153,17 +153,17 @@ void NiDDImage::RemoveAllEntries( unsigned int id ) {
 
 /*
 ================
-NiDDImage::VirtualSlot13
+NiDDImage::ClearImages
 
 Releases every surface made from the image.
 ================
 */
 // FUNCTION: STBC 0x7C51A0
-bool NiDDImage::VirtualSlot13( void *unknown ) {
+bool NiDDImage::ClearImages( void *unknown ) {
 	while ( surfaces.GetSize() ) {
 		NiDDImageSurface *entry = surfaces.RemoveHead();
-		if ( entry->surface ) {
-			entry->surface->Release();
+		if ( entry->surf ) {
+			entry->surf->Release();
 		}
 		delete entry;
 	}
@@ -172,17 +172,17 @@ bool NiDDImage::VirtualSlot13( void *unknown ) {
 
 /*
 ================
-NiDDImage::CreateSurface
+NiDDImage::CreateDDSurf
 
 Makes a texture surface in system memory for the image's size and a
 format; a palettized format gets no mipmaps. The last argument is unused.
 ================
 */
 // FUNCTION: STBC 0x7C5200
-bool NiDDImage::CreateSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc &format,
+bool NiDDImage::CreateDDSurf( IDirectDraw7 *directDraw, const NiDDPixelDesc &format,
 							   IDirectDrawSurface7 *&surface, bool unused ) {
 	if ( !directDraw ) {
-		error = 12;
+		lastError = 12;
 		return false;
 	}
 
@@ -202,7 +202,7 @@ bool NiDDImage::CreateSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc &fo
 	desc.dwWidth = width;
 
 	if ( directDraw->CreateSurface( &desc, &surface, NULL ) != DD_OK ) {
-		error = 11;
+		lastError = 11;
 		surface = NULL;
 		return false;
 	}
@@ -211,14 +211,16 @@ bool NiDDImage::CreateSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc &fo
 
 /*
 ================
-NextMipmapLevel
+GetNextMipmapLevel
+
+The name is DamageTool.exe's (0x49C1E0, a file-local function in its symbol table).
 
 Steps a surface reference to the surface's next mipmap level, NULL after
-the last, and releases the surface it held (name invented).
+the last, and releases the surface it held.
 ================
 */
 // FUNCTION: STBC 0x7C5960
-static void NextMipmapLevel( IDirectDrawSurface7 *&surface ) {
+static void GetNextMipmapLevel( IDirectDrawSurface7 *&surface ) {
 	DDSCAPS2 caps;
 	memset( &caps, 0, sizeof( caps ) );
 	caps.dwCaps = DDSCAPS_TEXTURE | DDSCAPS_MIPMAP;
@@ -239,9 +241,14 @@ CopyToSurface
 
 Copies raw pixels, converted to a pixel format, into a surface; false when
 the surface cannot be locked or unlocked (name invented).
+
+It takes the caller's own NiDDPixelDesc: converting it to an NiPixelDesc at
+the four call sites costs CopyExtRawDataToDDSurface the inline budget that
+keeps its swap's ~NiPointer out of line, as retail and DamageTool.exe
+(0x49BBB0) both have it under the const NiRawImageData::Halve.
 ================
 */
-static bool CopyToSurface( NiRawImageData *raw, const NiPixelDesc *format, IDirectDrawSurface7 *surface ) {
+static bool CopyToSurface( NiRawImageData *raw, const NiDDPixelDesc *format, IDirectDrawSurface7 *surface ) {
 	DDSURFACEDESC2 desc;
 	memset( &desc, 0, sizeof( desc ) );
 	desc.dwSize = sizeof( desc );
@@ -251,7 +258,7 @@ static bool CopyToSurface( NiRawImageData *raw, const NiPixelDesc *format, IDire
 	if ( result != DD_OK ) {
 		return false;
 	}
-	if ( !raw->Unknown7DEEE0( *format, desc.lPitch, (unsigned char *)desc.lpSurface ) ) {
+	if ( !raw->ConvertToFormattedData( *format, desc.lPitch, (unsigned char *)desc.lpSurface ) ) {
 		return false;
 	}
 	result = surface->Unlock( NULL );
@@ -263,7 +270,7 @@ static bool CopyToSurface( NiRawImageData *raw, const NiPixelDesc *format, IDire
 
 /*
 ================
-NiDDImage::Unknown7C5330
+NiDDImage::CopyExtRawDataToDDSurface
 
 Copies raw pixels of the image's size into a surface in a format, and
 into each of the surface's mipmap levels a copy of the pixels reduced to
@@ -272,13 +279,13 @@ reduced images take turns as the source and the result.
 ================
 */
 // FUNCTION: STBC 0x7C5330
-bool NiDDImage::Unknown7C5330( NiRawImageData *raw, const NiDDPixelDesc &format, IDirectDrawSurface7 *surface ) {
+bool NiDDImage::CopyExtRawDataToDDSurface( NiRawImageData *raw, const NiDDPixelDesc &format, IDirectDrawSurface7 *surface ) {
 	if ( !surface ) {
-		error = 17;
+		lastError = 17;
 		return false;
 	}
 	if ( raw->GetWidth() != width || raw->GetHeight() != height ) {
-		error = 15;
+		lastError = 15;
 		return false;
 	}
 
@@ -287,7 +294,7 @@ bool NiDDImage::Unknown7C5330( NiRawImageData *raw, const NiDDPixelDesc &format,
 	if ( !CopyToSurface( raw, &format, level ) ) {
 		return false;
 	}
-	NextMipmapLevel( level );
+	GetNextMipmapLevel( level );
 	if ( !level ) {
 		return true;
 	}
@@ -299,25 +306,25 @@ bool NiDDImage::Unknown7C5330( NiRawImageData *raw, const NiDDPixelDesc &format,
 	NiPointer<NiRawImageData> reduced[2];
 
 	reduced[0] = new NiRawImageData( reducedFormat, raw->GetWidth() >> 1, raw->GetHeight() >> 1 );
-	reduced[0]->Unknown7DE990( raw );
+	reduced[0]->Halve( raw );
 	if ( !CopyToSurface( reduced[0], &format, level ) ) {
 		return false;
 	}
-	NextMipmapLevel( level );
+	GetNextMipmapLevel( level );
 	if ( !level ) {
 		return true;
 	}
 
 	reduced[1] = new NiRawImageData( reducedFormat, raw->GetWidth() >> 2, raw->GetHeight() >> 2 );
-	reduced[1]->Unknown7DE990( reduced[0] );
+	reduced[1]->Halve( reduced[0] );
 	if ( !CopyToSurface( reduced[1], &format, level ) ) {
 		return false;
 	}
-	NextMipmapLevel( level );
+	GetNextMipmapLevel( level );
 
 	while ( level ) {
-		reduced[0]->Unknown7DE640( reduced[1]->GetWidth() >> 1, reduced[1]->GetHeight() >> 1 );
-		reduced[0]->Unknown7DE990( reduced[1] );
+		reduced[0]->Downsize( reduced[1]->GetWidth() >> 1, reduced[1]->GetHeight() >> 1 );
+		reduced[0]->Halve( reduced[1] );
 		if ( !CopyToSurface( reduced[0], &format, level ) ) {
 			return false;
 		}
@@ -325,16 +332,16 @@ bool NiDDImage::Unknown7C5330( NiRawImageData *raw, const NiDDPixelDesc &format,
 		NiPointer<NiRawImageData> swap = reduced[0];
 		reduced[0] = reduced[1];
 		reduced[1] = swap;
-		NextMipmapLevel( level );
+		GetNextMipmapLevel( level );
 	}
 	return true;
 }
 
 /*
 ================
-NiDDImage::Unknown7C59E0
+NiDDImage::CreateDDFromFormatted
 
-Makes the image's surface from its buffer (unknown58), in the buffer's own
+Makes the image's surface from its buffer (formatted), in the buffer's own
 format: the single format when no list of formats is given, else the
 first format of the list that is the buffer's. The surface and each of its
 mipmap levels take the buffer's pixels in place. Statements as the debug
@@ -342,14 +349,14 @@ copy has them (AnimOnly.exe 0x516532, NiDDImage.cpp).
 ================
 */
 // FUNCTION: STBC 0x7C59E0
-bool NiDDImage::Unknown7C59E0( IDirectDraw7 *directDraw, const NiDDPixelDesc *&format, bool unknown3,
+bool NiDDImage::CreateDDFromFormatted( IDirectDraw7 *directDraw, const NiDDPixelDesc *&format, bool unknown3,
 							   IDirectDrawSurface7 *&surface, const NiDDPixelDesc *single,
 							   const NiDDPixelDesc **formats ) {
 	assert( width && height );
-	assert( unknown58 );
+	assert( formatted );
 	if ( !formats ) {
 		assert( single );
-		if ( single->GetIndex() != unknown58->format ) {
+		if ( single->GetIndex() != formatted->format ) {
 			return false;
 		}
 		format = single;
@@ -358,7 +365,7 @@ bool NiDDImage::Unknown7C59E0( IDirectDraw7 *directDraw, const NiDDPixelDesc *&f
 		format = NULL;
 		for ( unsigned int i = 0; i < 7; i++ ) {
 			// the original reads every entry, though the list may hold NULLs
-			if ( formats[i]->GetIndex() == unknown58->format ) {
+			if ( formats[i]->GetIndex() == formatted->format ) {
 				format = formats[i];
 				break;
 			}
@@ -368,14 +375,14 @@ bool NiDDImage::Unknown7C59E0( IDirectDraw7 *directDraw, const NiDDPixelDesc *&f
 		}
 	}
 
-	if ( !format || !CreateSurface( directDraw, *format, surface, unknown3 ) ) {
+	if ( !format || !CreateDDSurf( directDraw, *format, surface, unknown3 ) ) {
 		return false;
 	}
 
 	NiDDImageSurface *entry = new NiDDImageSurface;
 	entry->format = format->GetIndex();
-	entry->unknown0C = false;
-	entry->surface = surface;
+	entry->needsReload = false;
+	entry->surf = surface;
 	entry->directDraw = directDraw;
 
 	DDSURFACEDESC2 desc;
@@ -383,7 +390,7 @@ bool NiDDImage::Unknown7C59E0( IDirectDraw7 *directDraw, const NiDDPixelDesc *&f
 	desc.dwSize = sizeof( desc );
 	surface->AddRef();
 
-	unsigned char *pixels = unknown58->buffer;
+	unsigned char *pixels = formatted->buffer;
 	unsigned int levelWidth = width;
 	unsigned int levelHeight = height;
 	unsigned int bytesPerPixel = format->bitsPerPixel >> 3;
@@ -401,11 +408,11 @@ bool NiDDImage::Unknown7C59E0( IDirectDraw7 *directDraw, const NiDDPixelDesc *&f
 		pixels += levelWidth * levelHeight * pitch;
 		levelWidth >>= 1;
 		levelHeight >>= 1;
-		NextMipmapLevel( surface );
+		GetNextMipmapLevel( surface );
 	}
 
 	surfaces.AddTail( entry );
-	surface = entry->surface;
+	surface = entry->surf;
 	AddFlags( 1 );
 	return true;
 }
@@ -523,7 +530,7 @@ static const NiDDPixelDesc *ChooseFormat( int kind, bool mipmapped, bool deep, c
 
 /*
 ================
-NiDDImage::Unknown7C5C60
+NiDDImage::CreateDDFromSource
 
 Makes the image's surface from the pixels of its file, else its raw
 pixels, which give the image its size. With no list of formats the single
@@ -535,13 +542,13 @@ gets a palette of the pixels' entries.
 ================
 */
 // FUNCTION: STBC 0x7C5C60
-bool NiDDImage::Unknown7C5C60( IDirectDraw7 *directDraw, const NiDDPixelDesc *&format, bool unknown3,
+bool NiDDImage::CreateDDFromSource( IDirectDraw7 *directDraw, const NiDDPixelDesc *&format, bool unknown3,
 							   IDirectDrawSurface7 *&surface, const NiDDPixelDesc *single,
-							   const NiDDPixelDesc **formats, bool unknown7 ) {
+							   const NiDDPixelDesc **formats, bool trueColor ) {
 	NiPointer<NiRawImageData> pixels = raw;
 	if ( url ) {
-		if ( !( pixels = Unknown7E15A0( url ) ) ) {
-			error = 7;
+		if ( !( pixels = ReadImageFile( url ) ) ) {
+			lastError = 7;
 			return false;
 		}
 	}
@@ -549,7 +556,7 @@ bool NiDDImage::Unknown7C5C60( IDirectDraw7 *directDraw, const NiDDPixelDesc *&f
 	width = pixels->GetWidth();
 	height = pixels->GetHeight();
 	assert( width && height );
-	mipLevels = ComputeMipmapLevels( width, height );
+	mipLevels = ComputeNumMipmapLevels( width, height );
 	mipLevels = mipLevels ? mipLevels : 1;
 
 	NiRawImageData::Format pixelsFormat = pixels->GetFormat();
@@ -558,55 +565,55 @@ bool NiDDImage::Unknown7C5C60( IDirectDraw7 *directDraw, const NiDDPixelDesc *&f
 		format = single;
 	} else {
 		assert( !single );
-		format = ChooseFormat( pixelsFormat, TestFlags( 2 ), unknown7, formats, prefTexFormat );
+		format = ChooseFormat( pixelsFormat, TestFlags( 2 ), trueColor, formats, prefTexFormat );
 	}
-	if ( !format || !CreateSurface( directDraw, *format, surface, unknown3 ) ) {
+	if ( !format || !CreateDDSurf( directDraw, *format, surface, unknown3 ) ) {
 		return false;
 	}
 
 	NiDDImageSurface *entry = new NiDDImageSurface;
 	entry->format = format->GetIndex();
-	entry->unknown0C = false;
-	entry->surface = surface;
+	entry->needsReload = false;
+	entry->surf = surface;
 	entry->directDraw = directDraw;
 
 	if ( format->palettized ) {
 		if ( pixelsFormat == NiRawImageData::FORMAT_PALETTIZED ) {
-			if ( !Unknown7C5330( pixels, *format, entry->surface ) ) {
+			if ( !CopyExtRawDataToDDSurface( pixels, *format, entry->surf ) ) {
 				goto fail;
 			}
 			if ( !directDraw ) {
-				error = 12;
+				lastError = 12;
 				goto fail;
 			}
 			IDirectDrawPalette *palette = NULL;
 			if ( directDraw->CreatePalette( DDPCAPS_8BIT | DDPCAPS_ALLOW256, (LPPALETTEENTRY)pixels->GetPalette(),
 											&palette, NULL ) != DD_OK ) {
-				error = 11;
+				lastError = 11;
 				goto fail;
 			}
 			// the original keeps its reference to the palette
-			if ( entry->surface->SetPalette( palette ) != DD_OK ) {
-				error = 11;
+			if ( entry->surf->SetPalette( palette ) != DD_OK ) {
+				lastError = 11;
 				goto fail;
 			}
 		} else {
-			error = 3;
+			lastError = 3;
 			goto fail;
 		}
-	} else if ( !Unknown7C5330( pixels, *format, entry->surface ) ) {
+	} else if ( !CopyExtRawDataToDDSurface( pixels, *format, entry->surf ) ) {
 		goto fail;
 	}
 
 	surfaces.AddTail( entry );
-	surface = entry->surface;
+	surface = entry->surf;
 	AddFlags( 1 );
 	return true;
 
 fail:
 	if ( entry ) {
-		if ( entry->surface ) {
-			entry->surface->Release();
+		if ( entry->surf ) {
+			entry->surf->Release();
 		}
 		delete entry;
 	}
@@ -638,7 +645,7 @@ static bool SetSurfacePalette( void *entries, IDirectDrawSurface7 *surface ) {
 
 /*
 ================
-NiDDImage::Unknown7C6080
+NiDDImage::ReloadDDFromSource
 
 Fills a surface again from the image's pixels: the raw pixels in memory
 when asked to prefer them, else those of the image file. The image takes
@@ -648,7 +655,7 @@ NiDDImage.cpp).
 ================
 */
 // FUNCTION: STBC 0x7C6080
-bool NiDDImage::Unknown7C6080( const NiDDPixelDesc *format, IDirectDrawSurface7 *surface, bool unknown ) {
+bool NiDDImage::ReloadDDFromSource( const NiDDPixelDesc *format, IDirectDrawSurface7 *surface, bool unknown ) {
 	if ( !format || !surface ) {
 		return false;
 	}
@@ -657,14 +664,14 @@ bool NiDDImage::Unknown7C6080( const NiDDPixelDesc *format, IDirectDrawSurface7 
 	if ( unknown ) {
 		pixels = raw;
 		if ( !pixels ) {
-			if ( !( pixels = Unknown7E15A0( url ) ) ) {
-				error = 7;
+			if ( !( pixels = ReadImageFile( url ) ) ) {
+				lastError = 7;
 				return false;
 			}
 		}
 	} else if ( url ) {
-		if ( !( pixels = Unknown7E15A0( url ) ) ) {
-			error = 7;
+		if ( !( pixels = ReadImageFile( url ) ) ) {
+			lastError = 7;
 			return false;
 		}
 	} else {
@@ -676,22 +683,22 @@ bool NiDDImage::Unknown7C6080( const NiDDPixelDesc *format, IDirectDrawSurface7 
 	unsigned int pixelsHeight = pixels->GetHeight();
 	assert( pixelsWidth && pixelsHeight );
 	if ( pixelsWidth != width || pixelsHeight != height ) {
-		error = 15;
+		lastError = 15;
 		return false;
 	}
 	width = pixelsWidth;
 	height = pixelsHeight;
-	mipLevels = ComputeMipmapLevels( width, height );
+	mipLevels = ComputeNumMipmapLevels( width, height );
 	mipLevels = mipLevels ? mipLevels : 1;
 
 	if ( format->palettized && pixels->GetFormat() != NiRawImageData::FORMAT_PALETTIZED ) {
 		return false;
 	}
-	if ( !Unknown7C5330( pixels, *format, surface ) ) {
+	if ( !CopyExtRawDataToDDSurface( pixels, *format, surface ) ) {
 		return false;
 	}
 	if ( format->palettized && !SetSurfacePalette( pixels->GetPalette(), surface ) ) {
-		error = 11;
+		lastError = 11;
 		return false;
 	}
 	return true;
@@ -699,14 +706,14 @@ bool NiDDImage::Unknown7C6080( const NiDDPixelDesc *format, IDirectDrawSurface7 
 
 /*
 ================
-NiDDImage::Unknown7C6270
+NiDDImage::GetDDSurface
 
 The image's surface for a DirectDraw object in a pixel format, made when
 there is none; false when there is none.
 ================
 */
-// FUNCTION: STBC 0x7C6270
-bool NiDDImage::Unknown7C6270( IDirectDraw7 *directDraw, const NiDDPixelDesc *format, bool unknown3,
+// FUNCTION: STBC 0x7C6270 ?GetDDSurface@NiDDImage@@QAE_NPAUIDirectDraw7@@PBVNiDDPixelDesc@@_NAAPAUIDirectDrawSurface7@@@Z
+bool NiDDImage::GetDDSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc *format, bool unknown3,
 							   IDirectDrawSurface7 *&surface ) {
 	surface = NULL;
 	if ( !format ) {
@@ -718,12 +725,12 @@ bool NiDDImage::Unknown7C6270( IDirectDraw7 *directDraw, const NiDDPixelDesc *fo
 		while ( pos ) {
 			NiDDImageSurface *entry = surfaces.GetNext( pos );
 			if ( entry && entry->format == format->GetIndex() && entry->directDraw == directDraw ) {
-				surface = entry->surface;
-				if ( entry->unknown0C ) {
-					if ( !Unknown7C6080( format, surface, false ) ) {
+				surface = entry->surf;
+				if ( entry->needsReload ) {
+					if ( !ReloadDDFromSource( format, surface, false ) ) {
 						return false;
 					}
-					entry->unknown0C = false;
+					entry->needsReload = false;
 				}
 				break;
 			}
@@ -731,18 +738,18 @@ bool NiDDImage::Unknown7C6270( IDirectDraw7 *directDraw, const NiDDPixelDesc *fo
 	}
 
 	if ( !surface ) {
-		if ( unknown58 ) {
+		if ( formatted ) {
 			const NiDDPixelDesc *made = NULL;
-			if ( !Unknown7C59E0( directDraw, made, unknown3, surface, format, NULL ) ) {
+			if ( !CreateDDFromFormatted( directDraw, made, unknown3, surface, format, NULL ) ) {
 				return false;
 			}
 		} else {
 			if ( !url && !raw ) {
-				error = 8;
+				lastError = 8;
 				return false;
 			}
 			const NiDDPixelDesc *made = NULL;
-			if ( !Unknown7C5C60( directDraw, made, unknown3, surface, format, NULL, false ) ) {
+			if ( !CreateDDFromSource( directDraw, made, unknown3, surface, format, NULL, false ) ) {
 				return false;
 			}
 		}
@@ -752,14 +759,14 @@ bool NiDDImage::Unknown7C6270( IDirectDraw7 *directDraw, const NiDDPixelDesc *fo
 
 /*
 ================
-NiDDImage::Unknown7C6370
+NiDDImage::GetDDSurface
 
 The image's surface for a DirectDraw object in the first of the manager's
 pixel formats that has one, made when there is none, and its format.
 ================
 */
-// FUNCTION: STBC 0x7C6370
-bool NiDDImage::Unknown7C6370( IDirectDraw7 *directDraw, const NiDDPixelDesc **formats, bool unknown3, bool unknown4,
+// FUNCTION: STBC 0x7C6370 ?GetDDSurface@NiDDImage@@QAE_NPAUIDirectDraw7@@PAPBVNiDDPixelDesc@@_N2AAPAUIDirectDrawSurface7@@AAPBV3@@Z
+bool NiDDImage::GetDDSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc **formats, bool trueColor, bool unknown4,
 							   IDirectDrawSurface7 *&surface, const NiDDPixelDesc *&format ) {
 	surface = NULL;
 	if ( !formats ) {
@@ -776,12 +783,12 @@ bool NiDDImage::Unknown7C6370( IDirectDraw7 *directDraw, const NiDDPixelDesc **f
 			while ( pos ) {
 				NiDDImageSurface *entry = surfaces.GetNext( pos );
 				if ( entry && entry->format == format->GetIndex() && entry->directDraw == directDraw ) {
-					surface = entry->surface;
-					if ( entry->unknown0C ) {
-						if ( !Unknown7C6080( format, surface, false ) ) {
+					surface = entry->surf;
+					if ( entry->needsReload ) {
+						if ( !ReloadDDFromSource( format, surface, false ) ) {
 							return false;
 						}
-						entry->unknown0C = false;
+						entry->needsReload = false;
 					}
 					i = 7;	// ends the search
 					break;
@@ -791,16 +798,16 @@ bool NiDDImage::Unknown7C6370( IDirectDraw7 *directDraw, const NiDDPixelDesc **f
 	}
 
 	if ( !surface ) {
-		if ( unknown58 ) {
-			if ( !Unknown7C59E0( directDraw, format, unknown4, surface, NULL, formats ) ) {
+		if ( formatted ) {
+			if ( !CreateDDFromFormatted( directDraw, format, unknown4, surface, NULL, formats ) ) {
 				return false;
 			}
 		} else if ( url || raw ) {
-			if ( !Unknown7C5C60( directDraw, format, unknown4, surface, NULL, formats, unknown3 ) ) {
+			if ( !CreateDDFromSource( directDraw, format, unknown4, surface, NULL, formats, trueColor ) ) {
 				return false;
 			}
 		} else {
-			error = 8;
+			lastError = 8;
 			return false;
 		}
 	}
@@ -809,72 +816,74 @@ bool NiDDImage::Unknown7C6370( IDirectDraw7 *directDraw, const NiDDPixelDesc **f
 
 /*
 ================
-NiDDImage::Create
+NiDDImage::CreateDDImage
 
 NiImage's creation function for this renderer.
 ================
 */
 // FUNCTION: STBC 0x7C6490
-NiImage *NiDDImage::Create() {
+NiImage *NiDDImage::CreateDDImage() {
 	return new NiDDImage;
 }
 
 /*
 ================
-NiDDImage::VirtualSlot12
+NiDDImage::ReloadFromSource
 
 Marks every surface.
 ================
 */
 // FUNCTION: STBC 0x7C65F0
-bool NiDDImage::VirtualSlot12() {
+bool NiDDImage::ReloadFromSource() {
 	NiTListIterator pos = surfaces.GetHeadPos();
 	while ( pos ) {
-		surfaces.GetNext( pos )->unknown0C = true;
+		surfaces.GetNext( pos )->needsReload = true;
 	}
 	return true;
 }
 
 /*
 ================
-NiDDImage::Unknown7C6610
+NiDDImage::FirstDDSurface
 
 The first surface.
 ================
 */
 // FUNCTION: STBC 0x7C6610
-IDirectDrawSurface7 *NiDDImage::Unknown7C6610() {
+IDirectDrawSurface7 *NiDDImage::FirstDDSurface() {
 	surfacePos = surfaces.GetHeadPos();
 	if ( surfacePos ) {
 		NiDDImageSurface *entry = surfaces.GetNext( surfacePos );
 		if ( entry ) {
-			return entry->surface;
+			return entry->surf;
 		}
+		return 0;
 	}
 	return 0;
 }
 
 /*
 ================
-NiDDImage::Unknown7C6630
+NiDDImage::NextDDSurface
 
 The next surface.
 ================
 */
 // FUNCTION: STBC 0x7C6630
-IDirectDrawSurface7 *NiDDImage::Unknown7C6630() {
+IDirectDrawSurface7 *NiDDImage::NextDDSurface() {
 	if ( surfacePos ) {
 		NiDDImageSurface *entry = surfaces.GetNext( surfacePos );
 		if ( entry ) {
-			return entry->surface;
+			return entry->surf;
 		}
+		return 0;
 	}
 	return 0;
 }
 
 /*
 ================
-NiDDImage::Save
+NiDDImage::WriteFormattedData
 
 Writes the first surface and its mipmap chain to a file: the size, the
 level count, the DirectDraw pixel format and the byte count of the
@@ -884,12 +893,12 @@ format is not registered.
 ================
 */
 // FUNCTION: STBC 0x7C6650
-bool NiDDImage::Save( const char *name ) {
+bool NiDDImage::WriteFormattedData( const char *name ) {
 	NiDDImageSurface *entry = surfaces.GetHead();
 	if ( !entry ) {
 		return false;
 	}
-	IDirectDrawSurface7 *surface = entry->surface;
+	IDirectDrawSurface7 *surface = entry->surf;
 	if ( !surface ) {
 		return false;
 	}
@@ -961,7 +970,7 @@ bool NiDDImage::Save( const char *name ) {
 
 /*
 ================
-NiDDImage::CreateFromRawFile
+NiDDImage::CreateFromFormattedData
 
 An image read from a file of raw pixels: the width, height and mipmap
 level count, the DirectDraw pixel format, the byte count and the bytes.
@@ -969,7 +978,7 @@ Nothing in the game calls it (name invented).
 ================
 */
 // FUNCTION: STBC 0x7C6980
-NiDDImage *NiDDImage::CreateFromRawFile( const char *filename ) {
+NiDDImage *NiDDImage::CreateFromFormattedData( const char *filename ) {
 	NiDDImage *image = new NiDDImage;
 
 	FILE *file = fopen( filename, "rb" );
@@ -985,14 +994,14 @@ NiDDImage *NiDDImage::CreateFromRawFile( const char *filename ) {
 	unsigned int size = 0;
 	fread( &size, sizeof( size ), 1, file );
 
-	image->unknown58 = new NiDDImageBuffer;
+	image->formatted = new NiDDImageBuffer;
 	NiDDPixelDesc format( &pixelFormat );
-	image->unknown58->format = NiDDPixelDescTable::Register( format );
-	image->unknown58->buffer = new unsigned char[size];
-	fread( image->unknown58->buffer, size, 1, file );
+	image->formatted->format = NiDDPixelDescTable::Register( format );
+	image->formatted->buffer = new unsigned char[size];
+	fread( image->formatted->buffer, size, 1, file );
 	fclose( file );
 
-	if ( !image->Unknown7E0EF0() ) {
+	if ( !image->PreloadImage() ) {
 		delete image;
 		return NULL;
 	}
@@ -1023,18 +1032,18 @@ NiDDBufferImage *NiDDBufferImage::Create( IDirectDrawSurface7 *surface, IDirectD
 		return NULL;
 	}
 
-	image->unknown5C = new NiDDImageSurface;
+	image->bufferSurface = new NiDDImageSurface;
 	NiDDPixelDesc format( &desc.ddpfPixelFormat );
-	image->unknown5C->surface = surface;
-	image->unknown5C->format = NiDDPixelDescTable::Register( format );
-	image->unknown5C->unknown0C = false;
-	image->unknown5C->directDraw = directDraw;
+	image->bufferSurface->surf = surface;
+	image->bufferSurface->format = NiDDPixelDescTable::Register( format );
+	image->bufferSurface->needsReload = false;
+	image->bufferSurface->directDraw = directDraw;
 	surface->AddRef();
 
 	image->width = desc.dwWidth;
 	image->height = desc.dwHeight;
 	image->mipLevels = 1;
-	image->surfaces.AddHead( image->unknown5C );
+	image->surfaces.AddHead( image->bufferSurface );
 	image->AddFlags( 1 );
 	return image;
 }
@@ -1047,21 +1056,21 @@ Releases the surfaces, the frame buffer's among them.
 ================
 */
 // FUNCTION: STBC 0x7C6F00
-// FUNCTION: STBC 0x7C75E0 ??_GNiDDBufferImage@@UAEPAXI@Z
+// FUNCTION: STBC 0x7C75E0 ??_GNiDDBufferImage@@MAEPAXI@Z
 NiDDBufferImage::~NiDDBufferImage() {
-	NiDDImage::VirtualSlot13( NULL );
-	unknown5C = NULL;
+	NiDDImage::ClearImages( NULL );
+	bufferSurface = NULL;
 }
 
 /*
 ================
-NiDDBufferImage::Unknown7C70C0
+NiDDBufferImage::GetDDSourceSurface
 ================
 */
 // FUNCTION: STBC 0x7C70C0
-bool NiDDBufferImage::Unknown7C70C0( IDirectDrawSurface7 **surface ) {
-	if ( unknown5C ) {
-		*surface = unknown5C->surface;
+bool NiDDBufferImage::GetDDSourceSurface( IDirectDrawSurface7 **surface ) {
+	if ( bufferSurface ) {
+		*surface = bufferSurface->surf;
 	} else {
 		*surface = 0;
 	}
@@ -1070,47 +1079,47 @@ bool NiDDBufferImage::Unknown7C70C0( IDirectDrawSurface7 **surface ) {
 
 /*
 ================
-NiDDBufferImage::VirtualSlot13
+NiDDBufferImage::ClearImages
 
 Releases the surfaces and forgets the buffer.
 ================
 */
 // FUNCTION: STBC 0x7C70F0
-bool NiDDBufferImage::VirtualSlot13( void *unknown ) {
-	if ( !NiDDImage::VirtualSlot13( unknown ) ) {
+bool NiDDBufferImage::ClearImages( void *unknown ) {
+	if ( !NiDDImage::ClearImages( unknown ) ) {
 		return false;
 	}
-	unknown5C = 0;
+	bufferSurface = 0;
 	return true;
 }
 
 /*
 ================
-NiDDBufferImage::Unknown7C7160
+NiDDBufferImage::CopyBufferToRawData
 
 Locks the frame buffer surface and hands its pixels, in the surface's own
 pixel format, to the raw image.
 ================
 */
 // FUNCTION: STBC 0x7C7160
-bool NiDDBufferImage::Unknown7C7160( NiRawImageData *raw ) {
-	if ( !raw || !unknown5C || !unknown5C->surface ) {
+bool NiDDBufferImage::CopyBufferToRawData( NiRawImageData *raw ) {
+	if ( !raw || !bufferSurface || !bufferSurface->surf ) {
 		return false;
 	}
 
-	NiDDPixelDesc format( unknown5C->surface );
+	NiDDPixelDesc format( bufferSurface->surf );
 
 	DDSURFACEDESC2 desc;
 	memset( &desc, 0, sizeof( desc ) );
 	desc.dwSize = sizeof( desc );
-	if ( unknown5C->surface->Lock( NULL, &desc, DDLOCK_WAIT, NULL ) != DD_OK ) {
+	if ( bufferSurface->surf->Lock( NULL, &desc, DDLOCK_WAIT, NULL ) != DD_OK ) {
 		return false;
 	}
-	if ( !raw->Unknown7DF9A0( format, desc.lPitch, desc.dwWidth, desc.dwHeight, (const unsigned char *)desc.lpSurface ) ) {
-		unknown5C->surface->Unlock( NULL );
+	if ( !raw->ConvertFromFormattedData( format, desc.lPitch, desc.dwWidth, desc.dwHeight, (const unsigned char *)desc.lpSurface ) ) {
+		bufferSurface->surf->Unlock( NULL );
 		return false;
 	}
-	unknown5C->surface->Unlock( NULL );
+	bufferSurface->surf->Unlock( NULL );
 	return true;
 }
 

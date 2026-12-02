@@ -46,8 +46,8 @@ public:
 	TGLocalizationDatabase *	GetIfRegistered( char *file, bool addUser );
 	void	RegisterDatabase( TGLocalizationDatabase *database );
 
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// Forgets the databases without deleting them, before a saved game is
 	// loaded (invented name, after TGEventManager::ForgetAll).
 	void	ForgetAll( void );

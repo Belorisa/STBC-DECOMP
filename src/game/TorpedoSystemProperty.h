@@ -20,7 +20,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type TorpedoSystemProperty::Cast (0x693ED0) checks.
-#define TORPEDOSYSTEMPROPERTY_TYPE		0x8133
+#define CT_TORPEDO_SYSTEM_PROPERTY		0x8133
 
 // FUNCTION: STBC 0x00694170 ??_GTorpedoSystemProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -31,10 +31,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00693fe0 ?GetObjType@TorpedoSystemProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return TORPEDOSYSTEMPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TORPEDO_SYSTEM_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00694040 ?GetClassName@TorpedoSystemProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "TorpedoSystemProperty"; }
 	// FUNCTION: STBC 0x00694050 ?GetSwigTypeName@TorpedoSystemProperty@@UAEPADXZ
@@ -45,7 +45,7 @@ public:
 	// TGModelProperty
 	virtual void	WriteScript( TGStream *stream );
 	virtual void	WriteInit( TGStream *stream, char *variableName );
-	virtual void	VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent );
+	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
 
 	static TorpedoSystemProperty *	Cast( TGModelProperty * );
@@ -71,7 +71,7 @@ TorpedoSystemProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x00693ff0
 inline bool TorpedoSystemProperty::IsTypeOf( int type ) {
-	if ( type == TORPEDOSYSTEMPROPERTY_TYPE ) {
+	if ( type == CT_TORPEDO_SYSTEM_PROPERTY ) {
 		return true;
 	}
 	return WeaponSystemProperty::IsTypeOf( type );

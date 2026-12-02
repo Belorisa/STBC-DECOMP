@@ -22,26 +22,26 @@
 #include "NiVisData.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiVisControllerLoadRecord
-
-The record CreateObject hands the stream: NiTimeController's link IDs and
-the data's, under a vtable of its own (0x8988D0). The class name is
-invented.
-================
-*/
-// FUNCTION: STBC 0x007b6c40 ??_GNiVisControllerLoadRecord@@UAEPAXI@Z @netimmerse/NiVisController
-class NiVisControllerLoadRecord : public NiTimeControllerLoadRecord {
-public:
-							NiVisControllerLoadRecord() { dataLinkID = 0; }
-
-	unsigned int			dataLinkID;
-};
-
 // FUNCTION: STBC 0x007b6c20 ??_GNiVisController@@UAEPAXI@Z @netimmerse/NiVisController
 class NiVisController : public NiTimeController {
 public:
+	/*
+	================
+	NiVisController::LinkRecord
+
+	The record CreateFromStream hands the stream: NiTimeController's link IDs and
+	the data's, under a vtable of its own (0x8988D0). The class name follows
+	DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x007b6c40 ??_GLinkRecord@NiVisController@@UAEPAXI@Z @netimmerse/NiVisController
+	class LinkRecord : public NiTimeController::LinkRecord {
+	public:
+								LinkRecord() { dataLinkID = 0; }
+
+		unsigned int			dataLinkID;
+	};
+
 	// FUNCTION: STBC 0x7B6C10 ?GetRTTI@NiVisController@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -82,11 +82,11 @@ public:
 	void					ReplaceKeys( NiVisKey **keys, unsigned int numKeys, bool resetTimes );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	// the first NiVisController of the target's list (name invented)
-	static NiVisController *	FindController( NiObjectNET *target );
+	static NiVisController *	GetController( NiObjectNET *target );
 
 	static const NiRTTI		rtti;
 

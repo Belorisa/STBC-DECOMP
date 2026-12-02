@@ -35,10 +35,10 @@
 // FUNCTION: STBC 0x0047a270 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0047a280 _$E81
-// FUNCTION: STBC 0x0047a290 _$E80
-// FUNCTION: STBC 0x0047a2a0 _$E85
-// FUNCTION: STBC 0x0047a2b0 _$E84
+// FUNCTION: STBC 0x0047a280 _$E88
+// FUNCTION: STBC 0x0047a290 _$E87
+// FUNCTION: STBC 0x0047a2a0 _$E92
+// FUNCTION: STBC 0x0047a2b0 _$E91
 // FUNCTION: STBC 0x0047a2c0 _$E96
 // FUNCTION: STBC 0x0047a2d0 _$E95
 // FUNCTION: STBC 0x0047a2e0 _$E100
@@ -47,14 +47,14 @@
 // FUNCTION: STBC 0x0047a310 _$E103
 // FUNCTION: STBC 0x0047a320 _$E108
 // FUNCTION: STBC 0x0047a330 _$E107
-// FUNCTION: STBC 0x0047a340 _$E232
-// FUNCTION: STBC 0x0047a350 _$E231
-// FUNCTION: STBC 0x0047a360 _$E174
-// FUNCTION: STBC 0x0047a370 _$E173
-// FUNCTION: STBC 0x0047a380 _$E187
-// FUNCTION: STBC 0x0047a390 _$E186
-// FUNCTION: STBC 0x0047a3a0 _$E237
-// FUNCTION: STBC 0x0047a3b0 _$E236
+// FUNCTION: STBC 0x0047a340 _$E130
+// FUNCTION: STBC 0x0047a350 _$E129
+// FUNCTION: STBC 0x0047a360 _$E137
+// FUNCTION: STBC 0x0047a370 _$E136
+// FUNCTION: STBC 0x0047a380 _$E150
+// FUNCTION: STBC 0x0047a390 _$E149
+// FUNCTION: STBC 0x0047a3a0 _$E155
+// FUNCTION: STBC 0x0047a3b0 _$E154
 // FUNCTION: STBC 0x0047a3c0 _$E242
 // FUNCTION: STBC 0x0047a3d0 _$E241
 // FUNCTION: STBC 0x0047a3e0 _$E246
@@ -63,28 +63,28 @@
 // FUNCTION: STBC 0x0047a410 _$E249
 // FUNCTION: STBC 0x0047a420 _$E257
 // FUNCTION: STBC 0x0047a430 _$E256
-// FUNCTION: STBC 0x0047a440 _$E282
-// FUNCTION: STBC 0x0047a450 _$E281
-// FUNCTION: STBC 0x0047a460 _$E286
-// FUNCTION: STBC 0x0047a470 _$E285
-// FUNCTION: STBC 0x0047a480 _$E132
-// FUNCTION: STBC 0x0047a490 _$E131
+// FUNCTION: STBC 0x0047a440 _$E279
+// FUNCTION: STBC 0x0047a450 _$E278
+// FUNCTION: STBC 0x0047a460 _$E283
+// FUNCTION: STBC 0x0047a470 _$E282
+// FUNCTION: STBC 0x0047a480 _$E160
+// FUNCTION: STBC 0x0047a490 _$E159
 // FUNCTION: STBC 0x0047a4a0 _$E268
 // FUNCTION: STBC 0x0047a4b0 _$E267
-// FUNCTION: STBC 0x0047a510 _$E275
-// FUNCTION: STBC 0x0047a520 _$E274
-// FUNCTION: STBC 0x0047a6d0 _$E298
-// FUNCTION: STBC 0x0047a6e0 _$E297
+// FUNCTION: STBC 0x0047a510 _$E272
+// FUNCTION: STBC 0x0047a520 _$E271
+// FUNCTION: STBC 0x0047a6d0 _$E295
+// FUNCTION: STBC 0x0047a6e0 _$E294
 // FUNCTION: STBC 0x0047a6f0 _$E302
 // FUNCTION: STBC 0x0047a700 _$E301
 // FUNCTION: STBC 0x0047a710 _$E342
 // FUNCTION: STBC 0x0047a720 _$E341
 // FUNCTION: STBC 0x0047a730 _$E348
 // FUNCTION: STBC 0x0047a740 _$E347
-// FUNCTION: STBC 0x0047a750 _$E290
-// FUNCTION: STBC 0x0047a760 _$E289
-// FUNCTION: STBC 0x0047a770 _$E294
-// FUNCTION: STBC 0x0047a780 _$E293
+// FUNCTION: STBC 0x0047a750 _$E287
+// FUNCTION: STBC 0x0047a760 _$E286
+// FUNCTION: STBC 0x0047a770 _$E291
+// FUNCTION: STBC 0x0047a780 _$E290
 // FUNCTION: STBC 0x0047a790 _$E306
 // FUNCTION: STBC 0x0047a7a0 _$E305
 // FUNCTION: STBC 0x0047a7b0 _$E310
@@ -101,12 +101,12 @@
 // FUNCTION: STBC 0x0047a860 _$E329
 // FUNCTION: STBC 0x0047a910 _$E334
 // FUNCTION: STBC 0x0047a920 _$E333
-// FUNCTION: STBC 0x0047a930 _$E137
-// FUNCTION: STBC 0x0047a940 _$E136
+// FUNCTION: STBC 0x0047a930 _$E165
+// FUNCTION: STBC 0x0047a940 _$E164
 // FUNCTION: STBC 0x0047a950 _$E338
 // FUNCTION: STBC 0x0047a960 _$E337
-// FUNCTION: STBC 0x0047a970 _$E142
-// FUNCTION: STBC 0x0047a980 _$E141
+// FUNCTION: STBC 0x0047a970 _$E170
+// FUNCTION: STBC 0x0047a980 _$E169
 // FUNCTION: STBC 0x0047a990 _$E352
 // FUNCTION: STBC 0x0047a9a0 _$E351
 // FUNCTION: STBC 0x0047a9b0 _$E356
@@ -115,42 +115,42 @@
 // FUNCTION: STBC 0x0047a9e0 _$E359
 // FUNCTION: STBC 0x0047a9f0 _$E364
 // FUNCTION: STBC 0x0047aa00 _$E363
-// FUNCTION: STBC 0x0047aa10 _$E151
-// FUNCTION: STBC 0x0047aa20 _$E150
+// FUNCTION: STBC 0x0047aa10 _$E179
+// FUNCTION: STBC 0x0047aa20 _$E178
 // FUNCTION: STBC 0x0047aa30 _$E368
 // FUNCTION: STBC 0x0047aa40 _$E367
 // FUNCTION: STBC 0x0047aa50 _$E372
 // FUNCTION: STBC 0x0047aa60 _$E371
 // FUNCTION: STBC 0x0047aa70 _$E376
 // FUNCTION: STBC 0x0047aa80 _$E375
-// FUNCTION: STBC 0x0047aa90 _$E157
-// FUNCTION: STBC 0x0047aaa0 _$E156
-// FUNCTION: STBC 0x0047aab0 _$E162
-// FUNCTION: STBC 0x0047aac0 _$E161
-// FUNCTION: STBC 0x0047aad0 _$E192
-// FUNCTION: STBC 0x0047aae0 _$E191
+// FUNCTION: STBC 0x0047aa90 _$E185
+// FUNCTION: STBC 0x0047aaa0 _$E184
+// FUNCTION: STBC 0x0047aab0 _$E190
+// FUNCTION: STBC 0x0047aac0 _$E189
+// FUNCTION: STBC 0x0047aad0 _$E200
+// FUNCTION: STBC 0x0047aae0 _$E199
 // FUNCTION: STBC 0x0047acb0 _$E380
 // FUNCTION: STBC 0x0047acc0 _$E379
-// FUNCTION: STBC 0x0047acd0 _$E197
-// FUNCTION: STBC 0x0047ace0 _$E196
+// FUNCTION: STBC 0x0047acd0 _$E205
+// FUNCTION: STBC 0x0047ace0 _$E204
 // FUNCTION: STBC 0x0047ad30 _$E384
 // FUNCTION: STBC 0x0047ad40 _$E383
 // FUNCTION: STBC 0x0047ad50 _$E388
 // FUNCTION: STBC 0x0047ad60 _$E387
-// FUNCTION: STBC 0x0047ad70 _$E202
-// FUNCTION: STBC 0x0047ad80 _$E201
+// FUNCTION: STBC 0x0047ad70 _$E210
+// FUNCTION: STBC 0x0047ad80 _$E209
 // FUNCTION: STBC 0x0047ad90 _$E392
 // FUNCTION: STBC 0x0047ada0 _$E391
-// FUNCTION: STBC 0x0047adb0 _$E167
-// FUNCTION: STBC 0x0047adc0 _$E166
+// FUNCTION: STBC 0x0047adb0 _$E195
+// FUNCTION: STBC 0x0047adc0 _$E194
 // FUNCTION: STBC 0x0047add0 _$E396
 // FUNCTION: STBC 0x0047ade0 _$E395
 // FUNCTION: STBC 0x0047adf0 _$E400
 // FUNCTION: STBC 0x0047ae00 _$E399
-// FUNCTION: STBC 0x0047ae10 _$E207
-// FUNCTION: STBC 0x0047ae20 _$E206
-// FUNCTION: STBC 0x0047ae30 _$E212
-// FUNCTION: STBC 0x0047ae40 _$E211
+// FUNCTION: STBC 0x0047ae10 _$E215
+// FUNCTION: STBC 0x0047ae20 _$E214
+// FUNCTION: STBC 0x0047ae30 _$E220
+// FUNCTION: STBC 0x0047ae40 _$E219
 // FUNCTION: STBC 0x0047ae50 _$E404
 // FUNCTION: STBC 0x0047ae60 _$E403
 // FUNCTION: STBC 0x0047ae70 _$E408
@@ -167,14 +167,14 @@
 // FUNCTION: STBC 0x0047af20 _$E427
 // FUNCTION: STBC 0x0047af30 _$E432
 // FUNCTION: STBC 0x0047af40 _$E431
-// FUNCTION: STBC 0x0047af50 _$E217
-// FUNCTION: STBC 0x0047af60 _$E216
+// FUNCTION: STBC 0x0047af50 _$E225
+// FUNCTION: STBC 0x0047af60 _$E224
 // FUNCTION: STBC 0x0047af70 _$E436
 // FUNCTION: STBC 0x0047af80 _$E435
-// FUNCTION: STBC 0x0047af90 _$E222
-// FUNCTION: STBC 0x0047afa0 _$E221
-// FUNCTION: STBC 0x0047afb0 _$E227
-// FUNCTION: STBC 0x0047afc0 _$E226
+// FUNCTION: STBC 0x0047af90 _$E230
+// FUNCTION: STBC 0x0047afa0 _$E229
+// FUNCTION: STBC 0x0047afb0 _$E235
+// FUNCTION: STBC 0x0047afc0 _$E234
 // FUNCTION: STBC 0x0047afd0 _$E440
 // FUNCTION: STBC 0x0047afe0 _$E439
 // FUNCTION: STBC 0x0047aff0 _$E445
@@ -198,12 +198,12 @@ ConditionalAI::ConditionalAI( PhysicsObjectClass *object, char *name_ ) : Artifi
 
 /*
 ================
-ConditionalAI::VirtualSlot15
+ConditionalAI::CreatePythonInstance
 ================
 */
 // FUNCTION: STBC 0x00478b10
-PyObject *ConditionalAI::VirtualSlot15( void ) {
-	return PyEmbed::Unknown6F9920( this, "ConditionalAI" );
+PyObject *ConditionalAI::CreatePythonInstance( void ) {
+	return PyEmbed::NewShadowInstance( this, "ConditionalAI" );
 }
 
 /*
@@ -218,11 +218,11 @@ int ConditionalAI::GetAIType( void ) {
 
 /*
 ================
-ConditionalAI::VirtualSlot20
+ConditionalAI::IsAIType
 ================
 */
 // FUNCTION: STBC 0x00478b30
-bool ConditionalAI::VirtualSlot20( int type ) {
+bool ConditionalAI::IsAIType( int type ) {
 	return type == AI_TYPE_CONDITIONAL ? true : false;
 }
 
@@ -319,7 +319,7 @@ void ConditionalAI::AddCondition( TGCondition *condition ) {
 	if ( script != NULL ) {
 		PyObject *instance = script->GetScriptInstance();
 		if ( instance != NULL && PyObject_HasAttrString( instance, "RegisterExternalFunctions" ) ) {
-			PyObject *self = VirtualSlot15();
+			PyObject *self = CreatePythonInstance();
 			PyEmbed::CallMethod( instance, "RegisterExternalFunctions", "", NULL, "(O)", self );
 			Py_DECREF( self );
 			PyErr_Print();
@@ -718,7 +718,7 @@ PyObject *ConditionalAI_SetEvaluationFunction( PyObject *self, PyObject *args ) 
 	PyObject *instance = NULL;
 	if ( PyArg_ParseTuple( args, "OO", &instance, &function ) != -1 ) {
 		ConditionalAI *ai;
-		PyEmbed::Unknown6F98E0( instance, (void **)&ai, "ConditionalAI *" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&ai, "ConditionalAI *" );
 		ai->SetEvaluationFunction( function );
 	}
 	Py_INCREF( Py_None );
@@ -727,21 +727,21 @@ PyObject *ConditionalAI_SetEvaluationFunction( PyObject *self, PyObject *args ) 
 
 /*
 ================
-ConditionalAI::WriteToStream
+ConditionalAI::Serialize
 ================
 */
-// FUNCTION: STBC 0x00479c70 ?WriteToStream@ConditionalAI@@UAE_NPAVTGStream@@@Z
-bool ConditionalAI::WriteToStream( TGStream *stream ) {
-	if ( !ArtificialIntelligence::WriteToStream( stream ) ) {
+// FUNCTION: STBC 0x00479c70 ?Serialize@ConditionalAI@@UAE_NPAVTGStream@@@Z
+bool ConditionalAI::Serialize( TGStream *stream ) {
+	if ( !ArtificialIntelligence::Serialize( stream ) ) {
 		return false;
 	}
-	if ( !TGConditionHandler::WriteToStream( stream ) ) {
+	if ( !TGConditionHandler::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteLong( status );
 	if ( containedAI != NULL ) {
 		stream->WriteBool( true );
-		if ( !containedAI->WriteToStream( stream ) ) {
+		if ( !containedAI->Serialize( stream ) ) {
 			return false;
 		}
 	} else {
@@ -759,7 +759,7 @@ bool ConditionalAI::WriteToStream( TGStream *stream ) {
 		const char *functionName;
 		NiTList<PyObject *> *functions;
 		functionLists.GetNext( pos, functionName, functions );
-		stream->VirtualSlot11( (char *)functionName );
+		stream->WriteAllocatedString( (char *)functionName );
 		stream->WriteInt( functions->GetSize() );
 		NiTListIterator functionPos = functions->GetHeadPos();
 		while ( functionPos != NULL ) {
@@ -775,14 +775,14 @@ bool ConditionalAI::WriteToStream( TGStream *stream ) {
 ================
 ConditionalAI::ConditionalAI
 
-Reads what WriteToStream wrote, after the AI's part; ok is cleared on a
+Reads what Serialize wrote, after the AI's part; ok is cleared on a
 failure.
 ================
 */
 // FUNCTION: STBC 0x00479de0 ??0ConditionalAI@@QAE@PAVTGStream@@PA_N@Z
 ConditionalAI::ConditionalAI( TGStream *stream, bool *ok ) : ArtificialIntelligence( stream, ok ),
 	status( US_INVALID ), numTableConditions( 0 ), table( NULL ), containedAI( NULL ) {
-	*ok &= TGConditionHandler::ReadFromStream( stream );
+	*ok &= TGConditionHandler::UnSerialize( stream );
 	if ( !*ok ) {
 		return;
 	}
@@ -808,7 +808,7 @@ ConditionalAI::ConditionalAI( TGStream *stream, bool *ok ) : ArtificialIntellige
 	}
 
 	for ( int i = stream->ReadInt() - 1; i >= 0; i-- ) {
-		char *functionName = stream->VirtualSlot10( -1 );
+		char *functionName = stream->ReadAllocatedString( -1 );
 		NiTList<PyObject *> *functions = new NiTList<PyObject *>( 2 );
 		for ( int j = stream->ReadInt() - 1; j >= 0; j-- ) {
 			PyObject *function = PyEmbed::UnserializePython( stream, 0 );

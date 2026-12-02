@@ -25,27 +25,27 @@
 #include "NiDynamicEffect.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiLightLoadRecord
-
-The record level of the light classes: NiDynamicEffect's, adding nothing.
-The class name is invented.
-
-Evidence: the load records mirror the object classes (NiAVObject's derives
-from NiObjectNET's), and the light creation functions expand their records'
-constructors one level less deep than an NiDynamicEffect record would allow
-(NiSpotLight::CreateObject, 0x806F10, calls the effect array's constructor
-out of line); the vtable stores of this level are dead in every inlined
-constructor.
-================
-*/
-class NiLightLoadRecord : public NiDynamicEffectLoadRecord {
-};
-
 // FUNCTION: STBC 0x007f3db0 ??_GNiLight@@UAEPAXI@Z @netimmerse/NiLight
 class NiLight : public NiDynamicEffect {
 public:
+	/*
+	================
+	NiLight::LinkRecord
+
+	The record level of the light classes: NiDynamicEffect's, adding nothing.
+	The class name follows DamageTool.exe's records (no build shows this one).
+
+	Evidence: the load records mirror the object classes (NiAVObject's derives
+	from NiObjectNET's), and the light creation functions expand their records'
+	constructors one level less deep than an NiDynamicEffect record would allow
+	(NiSpotLight::CreateFromStream, 0x806F10, calls the effect array's constructor
+	out of line); the vtable stores of this level are dead in every inlined
+	constructor.
+	================
+	*/
+	class LinkRecord : public NiDynamicEffect::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x7F3DA0 ?GetRTTI@NiLight@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -74,8 +74,8 @@ public:
 	void					SetSpecularColor( const NiColor &color ) { specular = color; IncRevisionID(); }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

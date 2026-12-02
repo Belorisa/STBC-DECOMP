@@ -36,15 +36,15 @@
 class TGFontGroup : public TGIconGroup {
 public:
 					TGFontGroup( char *fontName, float fontSize );
-					// For a group read from a stream (TGFontFamily::ReadFromStream).
+					// For a group read from a stream (TGFontFamily::UnSerialize).
 					TGFontGroup( void ) {}
 	virtual			~TGFontGroup( void );
 
 	// TGIconGroup
 	virtual void	SetIconLocation( int iconNum, long textureNum, float x, float y, float width, float height, int rotation = 0, int mirror = 0 );
 	virtual _object *	GetPyWrapper( void );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 
 	int		MapChar( int );
 	// Makes group a copy of this font at another size: the icons, textures

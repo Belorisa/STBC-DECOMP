@@ -10,27 +10,30 @@
 #include "NiTextureEffect.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00821390 _$E31
+// FUNCTION: STBC 0x00821390 _$E38
 // FUNCTION: STBC 0x008213a0 _$E42
 // FUNCTION: STBC 0x008213b0 _$E46
 // FUNCTION: STBC 0x008213c0 _$E50
 // FUNCTION: STBC 0x008213d0 _$E54
-// FUNCTION: STBC 0x008213e0 _$E177
-// FUNCTION: STBC 0x008213f0 _$E182
-// FUNCTION: STBC 0x00821400 _$E119
-// FUNCTION: STBC 0x00821410 _$E132
-// FUNCTION: STBC 0x00821420 _$E107
-// FUNCTION: STBC 0x00821430 _$E186
+// FUNCTION: STBC 0x008213e0 _$E76
+// FUNCTION: STBC 0x008213f0 _$E81
+// FUNCTION: STBC 0x00821400 _$E93
+// FUNCTION: STBC 0x00821410 _$E106
+// FUNCTION: STBC 0x00821420 _$E86
+// FUNCTION: STBC 0x00821430 _$E110
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00821310 _$E204
+// FUNCTION: STBC 0x00821310 _$E128
 // FUNCTION: STBC 0x00821330 _$E17
 // FUNCTION: STBC 0x00821350 _$E15
 // FUNCTION: STBC 0x00821360 _$E23
 // FUNCTION: STBC 0x00821380 _$E21
 
+// Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
+// FUNCTION: STBC 0x00820e00 _$E116
+
 // cachedState's exit-time release
-// FUNCTION: STBC 0x00820e20 _$E189
+// FUNCTION: STBC 0x00820e20 _$E113
 // DATA: STBC 0x9A2C98
 NiPointer<NiDynamicEffectState> NiDynamicEffectState::cachedState;
 
@@ -43,8 +46,8 @@ public:
 	~NiDynamicEffectStateShutdown() { NiDynamicEffectState::cachedState = 0; }
 };
 
-// FUNCTION: STBC 0x00820e60 _$E197
-// FUNCTION: STBC 0x00820e70 _$E195
+// FUNCTION: STBC 0x00820e60 _$E121
+// FUNCTION: STBC 0x00820e70 _$E119
 static NiDynamicEffectStateShutdown effectStateShutdown;
 
 /*

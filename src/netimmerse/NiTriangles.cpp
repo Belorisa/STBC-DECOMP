@@ -7,23 +7,23 @@
 #include "NiTriangles.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080c0d0 _$E37
+// FUNCTION: STBC 0x0080c0d0 _$E44
 // FUNCTION: STBC 0x0080c0e0 _$E52
 // FUNCTION: STBC 0x0080c0f0 _$E56
 // FUNCTION: STBC 0x0080c100 _$E60
 // FUNCTION: STBC 0x0080c110 _$E64
-// FUNCTION: STBC 0x0080c120 _$E181
-// FUNCTION: STBC 0x0080c130 _$E41
-// FUNCTION: STBC 0x0080c140 _$E123
-// FUNCTION: STBC 0x0080c150 _$E136
-// FUNCTION: STBC 0x0080c160 _$E186
+// FUNCTION: STBC 0x0080c120 _$E79
+// FUNCTION: STBC 0x0080c130 _$E48
+// FUNCTION: STBC 0x0080c140 _$E86
+// FUNCTION: STBC 0x0080c150 _$E99
+// FUNCTION: STBC 0x0080c160 _$E104
 // FUNCTION: STBC 0x0080c170 _$E191
 // FUNCTION: STBC 0x0080c180 _$E195
 // FUNCTION: STBC 0x0080c190 _$E199
 // FUNCTION: STBC 0x0080c1a0 _$E206
 // FUNCTION: STBC 0x0080c1b0 _$E214
-// FUNCTION: STBC 0x0080c1c0 _$E221
-// FUNCTION: STBC 0x0080c1d0 _$E225
+// FUNCTION: STBC 0x0080c1c0 _$E218
+// FUNCTION: STBC 0x0080c1d0 _$E222
 // FUNCTION: STBC 0x0080c1e0 _$E229
 // FUNCTION: STBC 0x0080c1f0 _$E233
 // FUNCTION: STBC 0x0080c240 _$E237
@@ -42,10 +42,10 @@ const NiRTTI NiTriangles::rtti( "NiTriangles", &NiTriBasedGeom::rtti );
 
 /*
 ================
-NiTriangles::Register
+NiTriangles::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x80B8C0 ?Register@NiTriangles@@SAHXZ
+// FUNCTION: STBC 0x80B8C0 ?RegisterLoader@NiTriangles@@SAHXZ
 NiImplementRegister( NiTriangles )
 
 /*
@@ -80,13 +80,13 @@ NiTriangles::NiTriangles() {
 
 /*
 ================
-NiTriangles::GetTriangleIndices
+NiTriangles::GetPickInfo
 
 Triangle i is made of the vertices 3i, 3i+1 and 3i+2.
 ================
 */
 // FUNCTION: STBC 0x80BAE0
-void NiTriangles::GetTriangleIndices( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 ) const {
+void NiTriangles::GetPickInfo( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 ) {
 	index0 = 3 * index;
 	index1 = index0 + 1;
 	index2 = index1 + 1;
@@ -141,10 +141,10 @@ Draws the triangles unless the camera's sorter takes them, and counts them.
 void NiTriangles::Display( NiCamera *camera ) {
 	NiRender *renderer = camera->GetRenderer();
 	assert( renderer );
-	if ( !renderer->RegisterObject( this ) ) {
-		camera->UpdateActivePlanes();
-		renderer->VirtualSlot42( worldTranslate, worldRotate, worldScale );
-		renderer->VirtualSlot46( NiSmartPointerCast( NiTrianglesData, modelData ), GetWorldBound() );
+	if ( !renderer->SortObject( this ) ) {
+		camera->UpdateRenderClipPlanes();
+		renderer->SetModelTransform( worldTranslate, worldRotate, worldScale );
+		renderer->RenderTriangles( NiSmartPointerCast( NiTrianglesData, modelData ), GetWorldBound() );
 		shapesDrawn++;
 		trianglesDrawn += GetActiveTriangleCount();
 		verticesDrawn += GetActiveVertexCount();
@@ -153,7 +153,7 @@ void NiTriangles::Display( NiCamera *camera ) {
 
 /*
 ================
-NiTriangles::VirtualSlot23
+NiTriangles::CreateOBB
 
 Builds the bounding box tree once, over the model and world vertices,
 from a temporary index list of the vertices in order.
@@ -163,7 +163,7 @@ NiTriBasedGeom's accessors, as the SDK's debug NetImmerse 3.1 reads them
 ================
 */
 // FUNCTION: STBC 0x80BC90
-void NiTriangles::VirtualSlot23( int unknown ) {
+void NiTriangles::CreateOBB( int unknown ) {
 	unsigned short indexCount = 3 * GetTriangleCount();
 	unsigned short *triList = new unsigned short[indexCount];
 	assert( triList );
@@ -203,15 +203,15 @@ void NiTriangles::CopyMembers( NiTriangles *dest ) {
 
 /*
 ================
-NiTriangles::CreateObject
+NiTriangles::CreateFromStream
 
 Creates the triangles and loads them.
 ================
 */
 // FUNCTION: STBC 0x80BDE0
-void NiTriangles::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiTriangles::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiTriangles *triangles = new NiTriangles;
-	stream.SetLoadRecord( new NiTrianglesLoadRecord );
+	stream.SetLoadRecord( new NiTriangles::LinkRecord );
 	triangles->LoadBinary( stream );
 	object = triangles;
 }

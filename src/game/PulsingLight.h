@@ -48,7 +48,7 @@ class NiNode;
 class TGEventHandlerTable;
 
 // IsTypeOf's value for a pulsing light (App's CT_PULSING_LIGHT).
-#define PULSINGLIGHT_TYPE		0x80BD
+#define CT_PULSING_LIGHT		0x80BD
 
 // FUNCTION: STBC 0x00441750 ??_GPulsingLight@@UAEPAXI@Z @game/UtopiaModule
 class PulsingLight : public LightObjectClass {
@@ -120,7 +120,7 @@ PulsingLight::GetObjType
 */
 // FUNCTION: STBC 0x004416a0 @game/UtopiaModule
 inline int PulsingLight::GetObjType( void ) {
-	return PULSINGLIGHT_TYPE;
+	return CT_PULSING_LIGHT;
 }
 
 /*
@@ -130,7 +130,7 @@ PulsingLight::IsTypeOf
 */
 // FUNCTION: STBC 0x004416b0 @game/UtopiaModule
 inline bool PulsingLight::IsTypeOf( int type ) {
-	if ( type == PULSINGLIGHT_TYPE ) {
+	if ( type == CT_PULSING_LIGHT ) {
 		return true;
 	}
 	return LightObjectClass::IsTypeOf( type );

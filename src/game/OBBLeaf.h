@@ -32,15 +32,15 @@ public:
 								 const NiPoint3 *centroids, int i0, int i1, const unsigned short *order,
 								 unsigned short *indices_, NiPlane *planes_ );
 	virtual bool		FindRayIntersections( NiTriShape *shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection,
-								const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, VisibleDamage *callback, VisibleDamagePiece *&piece );
+								const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, VisibleDamagePiece *&piece );
 	virtual bool		FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection,
-								const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, VisibleDamage *callback, VisibleDamagePiece *&piece );
-	virtual bool		FindSphereIntersections( NiTriShape *shape, const NiPoint3 &localCenter, float radius, float radiusSquared, NiTArray<OBBTriangleList *> *lists );
+								const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, VisibleDamagePiece *&piece );
+	virtual bool		FindSphereIntersections( NiTriShape *shape, const NiPoint3 &localCenter, float radius, float radiusSquared, NiTArray<TriCollection *> *lists );
 	// appends the leaf's triangles to the list
-	virtual void		VirtualSlot04( OBBTriangleList *list );
-	virtual bool		FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBNode *other, CollisionRecorder *recorder, VisibleDamage *damage, VisibleDamage *otherDamage );
-	virtual bool		FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<OBBTriangleList *> *lists, int depth,
-								VisibleDamage *callback, VisibleDamagePiece *&piece );
+	virtual void		VirtualSlot04( TriCollection *list );
+	virtual bool		FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBNode *other, CollisionRecorder *recorder, Damage *damage, Damage *otherDamage );
+	virtual bool		FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> *lists, int depth,
+								Damage *callback, VisibleDamagePiece *&piece );
 
 protected:
 	// The helpers are protected, as DamageTool.exe's symbols have them

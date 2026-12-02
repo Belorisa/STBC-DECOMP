@@ -50,15 +50,17 @@ public:
 	// FUNCTION: STBC 0x007EF090 ?GetActiveTriangleCount@NiTriBasedGeomData@@UBEGXZ
 	virtual unsigned short	GetActiveTriangleCount() const { return triangleCount; }
 
+protected:
 							NiTriBasedGeomData( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_, unsigned short triangleCount_ );
 							NiTriBasedGeomData();
+public:
 
 	unsigned short			GetTriangleCount() const;
 	void					SetTriangleCount( unsigned short count );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

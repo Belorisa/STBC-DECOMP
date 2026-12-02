@@ -35,7 +35,7 @@ class TGKeyboardEvent;
 class TGObject;
 
 // GetObjType's value for an STToggle.
-#define STTOGGLE_TYPE			0x80EF
+#define CT_ST_TOGGLE			0x80EF
 
 // The states a toggle holds.
 #define STTOGGLE_MAX_STATES		4
@@ -73,10 +73,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0053b740 ?GetObjType@STToggle@@UAEHXZ
-	virtual int		GetObjType( void ) { return STTOGGLE_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_TOGGLE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x0053b7c0 ?GetClassName@STToggle@@UAEPADXZ
@@ -101,7 +101,7 @@ public:
 	// The caption before the state's text, with the space that separates them.
 	void			SetPrimaryCaption( char *caption ) {
 		primaryCaption.AssignC( caption );
-		primaryCaption.Unknown6F54A0( primaryCaption.GetLength(), ' ' );
+		primaryCaption.InsertCharC( primaryCaption.GetLength(), ' ' );
 	}
 	// FUNCTION: STBC 0x0062bc20 ?SetPrimaryCaptionW@STToggle@@QAEXPAVTGString@@@Z @game/AppWrap
 	void			SetPrimaryCaptionW( TGString *caption ) {
@@ -111,7 +111,7 @@ public:
 		} else {
 			primaryCaption = *caption;
 		}
-		primaryCaption.Unknown6F54A0( primaryCaption.GetLength(), ' ' );
+		primaryCaption.InsertCharC( primaryCaption.GetLength(), ' ' );
 	}
 	// FUNCTION: STBC 0x00533a00 ?GetPrimaryCaption@STToggle@@QAE?AVTGString@@XZ
 	TGString		GetPrimaryCaption( void ) { return primaryCaption; }
@@ -169,7 +169,7 @@ public:
 protected:
 	TGString		primaryCaption;						// 0x114 the name before the state's text
 	TGString		stateValues[STTOGGLE_MAX_STATES];	// 0x124 the text of each state
-	TGEvent *		stateEvents[STTOGGLE_MAX_STATES];	// 0x164 the activation event of each state, a reference held; an ID between ReadFromStream and PostFixUp
+	TGEvent *		stateEvents[STTOGGLE_MAX_STATES];	// 0x164 the activation event of each state, a reference held; an ID between UnSerialize and PostFixUp
 	int				state;								// 0x174
 
 	static TGEventHandlerTable	classHandlers;		// invented name
@@ -182,7 +182,7 @@ STToggle::IsTypeOf
 */
 // FUNCTION: STBC 0x0053b750
 inline bool STToggle::IsTypeOf( int type ) {
-	if ( type == STTOGGLE_TYPE ) {
+	if ( type == CT_ST_TOGGLE ) {
 		return true;
 	}
 	return STButton::IsTypeOf( type );

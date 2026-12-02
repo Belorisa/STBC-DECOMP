@@ -26,14 +26,14 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00514d60 _$E483
-// FUNCTION: STBC 0x00514d80 _$E482
+// FUNCTION: STBC 0x00514d60 _$E484
+// FUNCTION: STBC 0x00514d80 _$E483
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00513d90 _$E33
-// FUNCTION: STBC 0x00513da0 _$E32
-// FUNCTION: STBC 0x00513db0 _$E37
-// FUNCTION: STBC 0x00513dc0 _$E36
+// FUNCTION: STBC 0x00513d90 _$E40
+// FUNCTION: STBC 0x00513da0 _$E39
+// FUNCTION: STBC 0x00513db0 _$E44
+// FUNCTION: STBC 0x00513dc0 _$E43
 // FUNCTION: STBC 0x005144e0 _$E48
 // FUNCTION: STBC 0x005144f0 _$E47
 // FUNCTION: STBC 0x00514500 _$E52
@@ -42,14 +42,14 @@
 // FUNCTION: STBC 0x00514530 _$E55
 // FUNCTION: STBC 0x00514540 _$E60
 // FUNCTION: STBC 0x00514550 _$E59
-// FUNCTION: STBC 0x00514560 _$E184
-// FUNCTION: STBC 0x00514570 _$E183
-// FUNCTION: STBC 0x00514580 _$E126
-// FUNCTION: STBC 0x00514590 _$E125
-// FUNCTION: STBC 0x005145a0 _$E139
-// FUNCTION: STBC 0x005145b0 _$E138
-// FUNCTION: STBC 0x005145c0 _$E189
-// FUNCTION: STBC 0x005145d0 _$E188
+// FUNCTION: STBC 0x00514560 _$E82
+// FUNCTION: STBC 0x00514570 _$E81
+// FUNCTION: STBC 0x00514580 _$E89
+// FUNCTION: STBC 0x00514590 _$E88
+// FUNCTION: STBC 0x005145a0 _$E102
+// FUNCTION: STBC 0x005145b0 _$E101
+// FUNCTION: STBC 0x005145c0 _$E107
+// FUNCTION: STBC 0x005145d0 _$E106
 // FUNCTION: STBC 0x005145e0 _$E194
 // FUNCTION: STBC 0x005145f0 _$E193
 // FUNCTION: STBC 0x00514600 _$E198
@@ -62,14 +62,14 @@
 // FUNCTION: STBC 0x00514670 _$E318
 // FUNCTION: STBC 0x00514680 _$E323
 // FUNCTION: STBC 0x00514690 _$E322
-// FUNCTION: STBC 0x005146a0 _$E84
-// FUNCTION: STBC 0x005146b0 _$E83
+// FUNCTION: STBC 0x005146a0 _$E112
+// FUNCTION: STBC 0x005146b0 _$E111
 // FUNCTION: STBC 0x005146c0 _$E253
 // FUNCTION: STBC 0x005146d0 _$E252
-// FUNCTION: STBC 0x005146e0 _$E260
-// FUNCTION: STBC 0x005146f0 _$E259
-// FUNCTION: STBC 0x00514700 _$E264
-// FUNCTION: STBC 0x00514710 _$E263
+// FUNCTION: STBC 0x005146e0 _$E257
+// FUNCTION: STBC 0x005146f0 _$E256
+// FUNCTION: STBC 0x00514700 _$E261
+// FUNCTION: STBC 0x00514710 _$E260
 // FUNCTION: STBC 0x00514720 _$E268
 // FUNCTION: STBC 0x00514730 _$E267
 // FUNCTION: STBC 0x00514740 _$E272
@@ -96,12 +96,12 @@
 // FUNCTION: STBC 0x00514890 _$E358
 // FUNCTION: STBC 0x005148a0 _$E363
 // FUNCTION: STBC 0x005148b0 _$E362
-// FUNCTION: STBC 0x005148c0 _$E89
-// FUNCTION: STBC 0x005148d0 _$E88
+// FUNCTION: STBC 0x005148c0 _$E117
+// FUNCTION: STBC 0x005148d0 _$E116
 // FUNCTION: STBC 0x005148e0 _$E367
 // FUNCTION: STBC 0x005148f0 _$E366
-// FUNCTION: STBC 0x00514900 _$E94
-// FUNCTION: STBC 0x00514910 _$E93
+// FUNCTION: STBC 0x00514900 _$E122
+// FUNCTION: STBC 0x00514910 _$E121
 // FUNCTION: STBC 0x00514920 _$E371
 // FUNCTION: STBC 0x00514930 _$E370
 // FUNCTION: STBC 0x00514940 _$E375
@@ -110,42 +110,42 @@
 // FUNCTION: STBC 0x00514970 _$E378
 // FUNCTION: STBC 0x00514980 _$E383
 // FUNCTION: STBC 0x00514990 _$E382
-// FUNCTION: STBC 0x005149a0 _$E103
-// FUNCTION: STBC 0x005149b0 _$E102
+// FUNCTION: STBC 0x005149a0 _$E131
+// FUNCTION: STBC 0x005149b0 _$E130
 // FUNCTION: STBC 0x005149c0 _$E387
 // FUNCTION: STBC 0x005149d0 _$E386
 // FUNCTION: STBC 0x005149e0 _$E391
 // FUNCTION: STBC 0x005149f0 _$E390
 // FUNCTION: STBC 0x00514a00 _$E395
 // FUNCTION: STBC 0x00514a10 _$E394
-// FUNCTION: STBC 0x00514a20 _$E109
-// FUNCTION: STBC 0x00514a30 _$E108
-// FUNCTION: STBC 0x00514a40 _$E114
-// FUNCTION: STBC 0x00514a50 _$E113
-// FUNCTION: STBC 0x00514a60 _$E144
-// FUNCTION: STBC 0x00514a70 _$E143
+// FUNCTION: STBC 0x00514a20 _$E137
+// FUNCTION: STBC 0x00514a30 _$E136
+// FUNCTION: STBC 0x00514a40 _$E142
+// FUNCTION: STBC 0x00514a50 _$E141
+// FUNCTION: STBC 0x00514a60 _$E152
+// FUNCTION: STBC 0x00514a70 _$E151
 // FUNCTION: STBC 0x00514a80 _$E399
 // FUNCTION: STBC 0x00514a90 _$E398
-// FUNCTION: STBC 0x00514aa0 _$E149
-// FUNCTION: STBC 0x00514ab0 _$E148
+// FUNCTION: STBC 0x00514aa0 _$E157
+// FUNCTION: STBC 0x00514ab0 _$E156
 // FUNCTION: STBC 0x00514ac0 _$E403
 // FUNCTION: STBC 0x00514ad0 _$E402
 // FUNCTION: STBC 0x00514ae0 _$E407
 // FUNCTION: STBC 0x00514af0 _$E406
-// FUNCTION: STBC 0x00514b00 _$E154
-// FUNCTION: STBC 0x00514b10 _$E153
+// FUNCTION: STBC 0x00514b00 _$E162
+// FUNCTION: STBC 0x00514b10 _$E161
 // FUNCTION: STBC 0x00514b20 _$E411
 // FUNCTION: STBC 0x00514b30 _$E410
-// FUNCTION: STBC 0x00514b40 _$E119
-// FUNCTION: STBC 0x00514b50 _$E118
+// FUNCTION: STBC 0x00514b40 _$E147
+// FUNCTION: STBC 0x00514b50 _$E146
 // FUNCTION: STBC 0x00514b60 _$E415
 // FUNCTION: STBC 0x00514b70 _$E414
 // FUNCTION: STBC 0x00514b80 _$E419
 // FUNCTION: STBC 0x00514b90 _$E418
-// FUNCTION: STBC 0x00514ba0 _$E159
-// FUNCTION: STBC 0x00514bb0 _$E158
-// FUNCTION: STBC 0x00514bc0 _$E164
-// FUNCTION: STBC 0x00514bd0 _$E163
+// FUNCTION: STBC 0x00514ba0 _$E167
+// FUNCTION: STBC 0x00514bb0 _$E166
+// FUNCTION: STBC 0x00514bc0 _$E172
+// FUNCTION: STBC 0x00514bd0 _$E171
 // FUNCTION: STBC 0x00514be0 _$E423
 // FUNCTION: STBC 0x00514bf0 _$E422
 // FUNCTION: STBC 0x00514c00 _$E427
@@ -162,14 +162,14 @@
 // FUNCTION: STBC 0x00514cb0 _$E446
 // FUNCTION: STBC 0x00514cc0 _$E451
 // FUNCTION: STBC 0x00514cd0 _$E450
-// FUNCTION: STBC 0x00514ce0 _$E169
-// FUNCTION: STBC 0x00514cf0 _$E168
+// FUNCTION: STBC 0x00514ce0 _$E177
+// FUNCTION: STBC 0x00514cf0 _$E176
 // FUNCTION: STBC 0x00514d00 _$E455
 // FUNCTION: STBC 0x00514d10 _$E454
-// FUNCTION: STBC 0x00514d20 _$E174
-// FUNCTION: STBC 0x00514d30 _$E173
-// FUNCTION: STBC 0x00514d40 _$E179
-// FUNCTION: STBC 0x00514d50 _$E178
+// FUNCTION: STBC 0x00514d20 _$E182
+// FUNCTION: STBC 0x00514d30 _$E181
+// FUNCTION: STBC 0x00514d40 _$E187
+// FUNCTION: STBC 0x00514d50 _$E186
 // FUNCTION: STBC 0x00514d90 _$E459
 // FUNCTION: STBC 0x00514da0 _$E458
 // FUNCTION: STBC 0x00514db0 _$E464
@@ -251,7 +251,7 @@ void ReticleManagerWindow::Unknown513F30( void ) {
 	NiTListIterator pos = children.GetHeadPos();
 	while ( pos != NULL ) {
 		TGUIObject *child = children.GetNext( pos );
-		if ( child->IsTypeOf( RETICLEWINDOW_TYPE ) ) {
+		if ( child->IsTypeOf( CT_RETICLE_WINDOW ) ) {
 			((ReticleWindow *)child)->Unknown5152A0();
 		}
 	}
@@ -259,16 +259,16 @@ void ReticleManagerWindow::Unknown513F30( void ) {
 
 /*
 ================
-ReticleManagerWindow::VirtualSlot82
+ReticleManagerWindow::UpdateReticles
 ================
 */
 // FUNCTION: STBC 0x00513f70
-void ReticleManagerWindow::VirtualSlot82( float time ) {
+void ReticleManagerWindow::UpdateReticles( float time ) {
 	NiTListIterator pos = children.GetHeadPos();
 	while ( pos != NULL ) {
 		TGUIObject *child = children.GetNext( pos );
-		if ( child->IsTypeOf( RETICLEWINDOW_TYPE ) ) {
-			((ReticleWindow *)child)->VirtualSlot82( time );
+		if ( child->IsTypeOf( CT_RETICLE_WINDOW ) ) {
+			((ReticleWindow *)child)->UpdateReticle( time );
 		}
 	}
 }
@@ -283,7 +283,7 @@ void ReticleManagerWindow::RemoveReticles( long id ) {
 	NiTListIterator pos = children.GetHeadPos();
 	while ( pos != NULL ) {
 		TGUIObject *child = children.GetNext( pos );
-		if ( child->IsTypeOf( RETICLEWINDOW_TYPE ) && !child->IsTypeOf( PLAYERRETICLEWINDOW_TYPE ) && ((ReticleWindow *)child)->GetTargetID() == id ) {
+		if ( child->IsTypeOf( CT_RETICLE_WINDOW ) && !child->IsTypeOf( CT_PLAYER_RETICLE_WINDOW ) && ((ReticleWindow *)child)->GetTargetID() == id ) {
 			DeleteChild( child );
 		}
 	}
@@ -299,7 +299,7 @@ void ReticleManagerWindow::RemoveAllReticles( void ) {
 	NiTListIterator pos = children.GetHeadPos();
 	while ( pos != NULL ) {
 		TGUIObject *child = children.GetNext( pos );
-		if ( child->IsTypeOf( RETICLEWINDOW_TYPE ) && !child->IsTypeOf( PLAYERRETICLEWINDOW_TYPE ) ) {
+		if ( child->IsTypeOf( CT_RETICLE_WINDOW ) && !child->IsTypeOf( CT_PLAYER_RETICLE_WINDOW ) ) {
 			DeleteChild( child );
 		}
 	}
@@ -313,14 +313,14 @@ ReticleManagerWindow::ShipDestroyedHandler
 // FUNCTION: STBC 0x00514060
 void ReticleManagerWindow::ShipDestroyedHandler( TGEvent *event ) {
 	// BUG: the destination is tested for NULL only after its IsTypeOf call
-	if ( !event->GetDestination()->IsTypeOf( SHIPCLASS_TYPE ) || event->GetDestination() == NULL ) {
+	if ( !event->GetDestination()->IsTypeOf( CT_SHIP ) || event->GetDestination() == NULL ) {
 		return;
 	}
 	long id = event->GetDestination()->GetObjID();
 	NiTListIterator pos = children.GetHeadPos();
 	while ( pos != NULL ) {
 		TGUIObject *child = children.GetNext( pos );
-		if ( child->IsTypeOf( RETICLEWINDOW_TYPE ) && !child->IsTypeOf( PLAYERRETICLEWINDOW_TYPE ) && ((ReticleWindow *)child)->GetTargetID() == id ) {
+		if ( child->IsTypeOf( CT_RETICLE_WINDOW ) && !child->IsTypeOf( CT_PLAYER_RETICLE_WINDOW ) && ((ReticleWindow *)child)->GetTargetID() == id ) {
 			DeleteChild( child );
 		}
 	}
@@ -338,7 +338,7 @@ object's own NiCamera is passed but not used.
 */
 // FUNCTION: STBC 0x005140e0
 void ReticleManagerWindow::SetZoom( NiCamera *sourceCamera, NiCamera *camera, float left, float right, float top, float bottom, const NiRect<float> &port ) {
-	VirtualSlot60();
+	ReleasePolys();
 	savedCamera = g_kIconManager.GetCamera();
 	g_kIconManager.SetCamera( camera );
 	viewportWidth = port.right - port.left;
@@ -352,7 +352,7 @@ void ReticleManagerWindow::SetZoom( NiCamera *sourceCamera, NiCamera *camera, fl
 	frustumBottom = bottom;
 	viewport = port;
 	zoomed = true;
-	VirtualSlot82( g_kUtopiaModule.GetGameTime() );
+	UpdateReticles( g_kUtopiaModule.GetGameTime() );
 	Layout();
 }
 
@@ -363,7 +363,7 @@ ReticleManagerWindow::RestoreZoom
 */
 // FUNCTION: STBC 0x00514260
 void ReticleManagerWindow::RestoreZoom( void ) {
-	VirtualSlot60();
+	ReleasePolys();
 	g_kIconManager.SetCamera( savedCamera );
 	savedCamera = NULL;
 	g_kIconManager.SetScreenWidth( savedScreenWidth );
@@ -375,38 +375,38 @@ void ReticleManagerWindow::RestoreZoom( void ) {
 	viewportWidth = 1.0f;
 	viewportHeight = 1.0f;
 	zoomed = false;
-	Unknown514310();
-	VirtualSlot82( 0.0f );
+	RecalcTextBounds();
+	UpdateReticles( 0.0f );
 }
 
 /*
 ================
-ReticleManagerWindow::Unknown514310
+ReticleManagerWindow::RecalcTextBounds
 ================
 */
 // FUNCTION: STBC 0x00514310
-void ReticleManagerWindow::Unknown514310( void ) {
+void ReticleManagerWindow::RecalcTextBounds( void ) {
 	NiTListIterator pos = children.GetHeadPos();
 	while ( pos != NULL ) {
 		TGUIObject *child = children.GetNext( pos );
-		if ( child->IsTypeOf( RETICLEWINDOW_TYPE ) ) {
-			((ReticleWindow *)child)->VirtualSlot84();
+		if ( child->IsTypeOf( CT_RETICLE_WINDOW ) ) {
+			((ReticleWindow *)child)->RecalcTextBounds();
 		}
 	}
 }
 
 /*
 ================
-ReticleManagerWindow::Unknown514350
+ReticleManagerWindow::FitArrowPanes
 ================
 */
 // FUNCTION: STBC 0x00514350
-void ReticleManagerWindow::Unknown514350( void ) {
+void ReticleManagerWindow::FitArrowPanes( void ) {
 	NiTListIterator pos = children.GetHeadPos();
 	while ( pos != NULL ) {
 		TGUIObject *child = children.GetNext( pos );
-		if ( child->IsTypeOf( RETICLEWINDOW_TYPE ) ) {
-			((ReticleWindow *)child)->Unknown515F70();
+		if ( child->IsTypeOf( CT_RETICLE_WINDOW ) ) {
+			((ReticleWindow *)child)->FitArrowPane();
 		}
 	}
 }
@@ -424,7 +424,7 @@ ReticleWindow *ReticleManagerWindow::FindReticle( ObjectClass *object ) {
 	NiTListIterator pos = children.GetHeadPos();
 	while ( pos != NULL ) {
 		TGUIObject *child = children.GetNext( pos );
-		if ( child->IsTypeOf( RETICLEWINDOW_TYPE ) && !child->IsTypeOf( PLAYERRETICLEWINDOW_TYPE ) && ((ReticleWindow *)child)->GetTargetID() == object->GetObjID() ) {
+		if ( child->IsTypeOf( CT_RETICLE_WINDOW ) && !child->IsTypeOf( CT_PLAYER_RETICLE_WINDOW ) && ((ReticleWindow *)child)->GetTargetID() == object->GetObjID() ) {
 			return (ReticleWindow *)child;
 		}
 	}
@@ -463,12 +463,12 @@ void ReticleManagerWindow::UpdateVisibility( void ) {
 
 /*
 ================
-ReticleManagerWindow::WriteToStream
+ReticleManagerWindow::Serialize
 ================
 */
 // FUNCTION: STBC 0x00514480
-bool ReticleManagerWindow::WriteToStream( TGStream *stream ) {
-	if ( !TGPane::WriteToStream( stream ) ) {
+bool ReticleManagerWindow::Serialize( TGStream *stream ) {
+	if ( !TGPane::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteBool( zoomed );
@@ -477,14 +477,14 @@ bool ReticleManagerWindow::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-ReticleManagerWindow::ReadFromStream
+ReticleManagerWindow::UnSerialize
 
 The loaded manager is the one.
 ================
 */
 // FUNCTION: STBC 0x005144b0
-bool ReticleManagerWindow::ReadFromStream( TGStream *stream ) {
-	if ( !TGPane::ReadFromStream( stream ) ) {
+bool ReticleManagerWindow::UnSerialize( TGStream *stream ) {
+	if ( !TGPane::UnSerialize( stream ) ) {
 		return false;
 	}
 	zoomed = stream->ReadBool();

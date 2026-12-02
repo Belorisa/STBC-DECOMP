@@ -105,10 +105,10 @@
 // FUNCTION: STBC 0x00555930 _$E604
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00555400 _$E63
-// FUNCTION: STBC 0x00555410 _$E62
-// FUNCTION: STBC 0x00555420 _$E67
-// FUNCTION: STBC 0x00555430 _$E66
+// FUNCTION: STBC 0x00555400 _$E70
+// FUNCTION: STBC 0x00555410 _$E69
+// FUNCTION: STBC 0x00555420 _$E74
+// FUNCTION: STBC 0x00555430 _$E73
 // FUNCTION: STBC 0x00555440 _$E78
 // FUNCTION: STBC 0x00555450 _$E77
 // FUNCTION: STBC 0x00555460 _$E82
@@ -117,14 +117,14 @@
 // FUNCTION: STBC 0x00555490 _$E85
 // FUNCTION: STBC 0x005554a0 _$E90
 // FUNCTION: STBC 0x005554b0 _$E89
-// FUNCTION: STBC 0x005554c0 _$E210
-// FUNCTION: STBC 0x005554d0 _$E209
-// FUNCTION: STBC 0x005554e0 _$E152
-// FUNCTION: STBC 0x005554f0 _$E151
-// FUNCTION: STBC 0x00555500 _$E165
-// FUNCTION: STBC 0x00555510 _$E164
-// FUNCTION: STBC 0x00555520 _$E215
-// FUNCTION: STBC 0x00555530 _$E214
+// FUNCTION: STBC 0x005554c0 _$E112
+// FUNCTION: STBC 0x005554d0 _$E111
+// FUNCTION: STBC 0x005554e0 _$E119
+// FUNCTION: STBC 0x005554f0 _$E118
+// FUNCTION: STBC 0x00555500 _$E132
+// FUNCTION: STBC 0x00555510 _$E131
+// FUNCTION: STBC 0x00555520 _$E137
+// FUNCTION: STBC 0x00555530 _$E136
 // FUNCTION: STBC 0x00555540 _$E220
 // FUNCTION: STBC 0x00555550 _$E219
 // FUNCTION: STBC 0x00555560 _$E224
@@ -133,28 +133,28 @@
 // FUNCTION: STBC 0x00555590 _$E227
 // FUNCTION: STBC 0x005555a0 _$E235
 // FUNCTION: STBC 0x005555b0 _$E234
-// FUNCTION: STBC 0x005555c0 _$E438
-// FUNCTION: STBC 0x005555d0 _$E437
-// FUNCTION: STBC 0x005555e0 _$E442
-// FUNCTION: STBC 0x005555f0 _$E441
-// FUNCTION: STBC 0x00555600 _$E114
-// FUNCTION: STBC 0x00555610 _$E113
+// FUNCTION: STBC 0x005555c0 _$E435
+// FUNCTION: STBC 0x005555d0 _$E434
+// FUNCTION: STBC 0x005555e0 _$E439
+// FUNCTION: STBC 0x005555f0 _$E438
+// FUNCTION: STBC 0x00555600 _$E142
+// FUNCTION: STBC 0x00555610 _$E141
 // FUNCTION: STBC 0x00555620 _$E424
 // FUNCTION: STBC 0x00555630 _$E423
-// FUNCTION: STBC 0x00555640 _$E431
-// FUNCTION: STBC 0x00555650 _$E430
-// FUNCTION: STBC 0x00555660 _$E454
-// FUNCTION: STBC 0x00555670 _$E453
+// FUNCTION: STBC 0x00555640 _$E428
+// FUNCTION: STBC 0x00555650 _$E427
+// FUNCTION: STBC 0x00555660 _$E451
+// FUNCTION: STBC 0x00555670 _$E450
 // FUNCTION: STBC 0x00555680 _$E458
 // FUNCTION: STBC 0x00555690 _$E457
 // FUNCTION: STBC 0x005556a0 _$E498
 // FUNCTION: STBC 0x005556b0 _$E497
 // FUNCTION: STBC 0x005556c0 _$E504
 // FUNCTION: STBC 0x005556d0 _$E503
-// FUNCTION: STBC 0x005556e0 _$E446
-// FUNCTION: STBC 0x005556f0 _$E445
-// FUNCTION: STBC 0x00555700 _$E450
-// FUNCTION: STBC 0x00555710 _$E449
+// FUNCTION: STBC 0x005556e0 _$E443
+// FUNCTION: STBC 0x005556f0 _$E442
+// FUNCTION: STBC 0x00555700 _$E447
+// FUNCTION: STBC 0x00555710 _$E446
 // FUNCTION: STBC 0x00555720 _$E462
 // FUNCTION: STBC 0x00555730 _$E461
 // FUNCTION: STBC 0x00555740 _$E466
@@ -171,12 +171,12 @@
 // FUNCTION: STBC 0x005557f0 _$E485
 // FUNCTION: STBC 0x00555800 _$E490
 // FUNCTION: STBC 0x00555810 _$E489
-// FUNCTION: STBC 0x00555820 _$E119
-// FUNCTION: STBC 0x00555830 _$E118
+// FUNCTION: STBC 0x00555820 _$E147
+// FUNCTION: STBC 0x00555830 _$E146
 // FUNCTION: STBC 0x00555840 _$E494
 // FUNCTION: STBC 0x00555850 _$E493
-// FUNCTION: STBC 0x00555860 _$E124
-// FUNCTION: STBC 0x00555870 _$E123
+// FUNCTION: STBC 0x00555860 _$E152
+// FUNCTION: STBC 0x00555870 _$E151
 // FUNCTION: STBC 0x00555880 _$E508
 // FUNCTION: STBC 0x00555890 _$E507
 // FUNCTION: STBC 0x005558a0 _$E512
@@ -185,42 +185,42 @@
 // FUNCTION: STBC 0x005558d0 _$E515
 // FUNCTION: STBC 0x005558e0 _$E520
 // FUNCTION: STBC 0x005558f0 _$E519
-// FUNCTION: STBC 0x00555ac0 _$E129
-// FUNCTION: STBC 0x00555ad0 _$E128
+// FUNCTION: STBC 0x00555ac0 _$E157
+// FUNCTION: STBC 0x00555ad0 _$E156
 // FUNCTION: STBC 0x00555e60 _$E524
 // FUNCTION: STBC 0x00555e70 _$E523
 // FUNCTION: STBC 0x00555e80 _$E528
 // FUNCTION: STBC 0x00555e90 _$E527
 // FUNCTION: STBC 0x00556030 _$E532
 // FUNCTION: STBC 0x00556040 _$E531
-// FUNCTION: STBC 0x00556270 _$E135
-// FUNCTION: STBC 0x00556280 _$E134
-// FUNCTION: STBC 0x005565f0 _$E140
-// FUNCTION: STBC 0x00556600 _$E139
-// FUNCTION: STBC 0x00559110 _$E170
-// FUNCTION: STBC 0x00559120 _$E169
+// FUNCTION: STBC 0x00556270 _$E163
+// FUNCTION: STBC 0x00556280 _$E162
+// FUNCTION: STBC 0x005565f0 _$E168
+// FUNCTION: STBC 0x00556600 _$E167
+// FUNCTION: STBC 0x00559110 _$E178
+// FUNCTION: STBC 0x00559120 _$E177
 // FUNCTION: STBC 0x005593d0 _$E536
 // FUNCTION: STBC 0x005593e0 _$E535
-// FUNCTION: STBC 0x005593f0 _$E175
-// FUNCTION: STBC 0x00559400 _$E174
+// FUNCTION: STBC 0x005593f0 _$E183
+// FUNCTION: STBC 0x00559400 _$E182
 // FUNCTION: STBC 0x00559410 _$E540
 // FUNCTION: STBC 0x00559420 _$E539
 // FUNCTION: STBC 0x00559430 _$E544
 // FUNCTION: STBC 0x00559440 _$E543
-// FUNCTION: STBC 0x00559450 _$E180
-// FUNCTION: STBC 0x00559460 _$E179
+// FUNCTION: STBC 0x00559450 _$E188
+// FUNCTION: STBC 0x00559460 _$E187
 // FUNCTION: STBC 0x00559470 _$E548
 // FUNCTION: STBC 0x00559480 _$E547
-// FUNCTION: STBC 0x00559490 _$E145
-// FUNCTION: STBC 0x005594a0 _$E144
+// FUNCTION: STBC 0x00559490 _$E173
+// FUNCTION: STBC 0x005594a0 _$E172
 // FUNCTION: STBC 0x005594b0 _$E552
 // FUNCTION: STBC 0x005594c0 _$E551
 // FUNCTION: STBC 0x005594d0 _$E556
 // FUNCTION: STBC 0x005594e0 _$E555
-// FUNCTION: STBC 0x005594f0 _$E185
-// FUNCTION: STBC 0x00559500 _$E184
-// FUNCTION: STBC 0x00559510 _$E190
-// FUNCTION: STBC 0x00559520 _$E189
+// FUNCTION: STBC 0x005594f0 _$E193
+// FUNCTION: STBC 0x00559500 _$E192
+// FUNCTION: STBC 0x00559510 _$E198
+// FUNCTION: STBC 0x00559520 _$E197
 // FUNCTION: STBC 0x00559530 _$E560
 // FUNCTION: STBC 0x00559540 _$E559
 // FUNCTION: STBC 0x00559550 _$E564
@@ -237,14 +237,14 @@
 // FUNCTION: STBC 0x00559600 _$E583
 // FUNCTION: STBC 0x00559610 _$E588
 // FUNCTION: STBC 0x00559620 _$E587
-// FUNCTION: STBC 0x00559630 _$E195
-// FUNCTION: STBC 0x00559640 _$E194
+// FUNCTION: STBC 0x00559630 _$E203
+// FUNCTION: STBC 0x00559640 _$E202
 // FUNCTION: STBC 0x00559650 _$E592
 // FUNCTION: STBC 0x00559660 _$E591
-// FUNCTION: STBC 0x00559670 _$E200
-// FUNCTION: STBC 0x00559680 _$E199
-// FUNCTION: STBC 0x00559690 _$E205
-// FUNCTION: STBC 0x005596a0 _$E204
+// FUNCTION: STBC 0x00559670 _$E208
+// FUNCTION: STBC 0x00559680 _$E207
+// FUNCTION: STBC 0x00559690 _$E213
+// FUNCTION: STBC 0x005596a0 _$E212
 // FUNCTION: STBC 0x00559790 _$E596
 // FUNCTION: STBC 0x005597a0 _$E595
 // FUNCTION: STBC 0x005597b0 _$E601
@@ -275,14 +275,14 @@ InterfaceModule::InterfaceModule( void ) : TGModule( INTERFACE_MODULE_PRIORITY )
 
 /*
 ================
-InterfaceModule::VirtualSlot00
+InterfaceModule::Initialize
 
 The startup: the handler names and the classes, the LoadInterface script's
 sounds, then the default key bindings and the player's over them.
 ================
 */
 // FUNCTION: STBC 0x00555970
-void InterfaceModule::VirtualSlot00( void ) {
+void InterfaceModule::Initialize( void ) {
 	RegisterHandlerNames();
 	RegisterClasses();
 	PyEmbed::CallFunction( "LoadInterface", "LoadSounds", "", NULL, "()" );
@@ -293,14 +293,14 @@ void InterfaceModule::VirtualSlot00( void ) {
 
 /*
 ================
-InterfaceModule::VirtualSlot01
+InterfaceModule::Load
 
 The class handlers, then the module's broadcast handlers, which slot 4
 removes.
 ================
 */
 // FUNCTION: STBC 0x005559c0
-void InterfaceModule::VirtualSlot01( void ) {
+void InterfaceModule::Load( void ) {
 	RegisterHandlers();
 	muted = false;
 	playClickSound = false;
@@ -311,13 +311,13 @@ void InterfaceModule::VirtualSlot01( void ) {
 
 /*
 ================
-InterfaceModule::VirtualSlot04
+InterfaceModule::Unload
 
 Removes the interface's broadcast handlers.
 ================
 */
 // FUNCTION: STBC 0x00555a40
-void InterfaceModule::VirtualSlot04( void ) {
+void InterfaceModule::Unload( void ) {
 	g_kEventManager.RemoveBroadcastHandler( ET_UI_SWITCH_ICON_GROUPS, NULL, "InterfaceModule::HandleUISwitchIconGroups" );
 	g_kEventManager.RemoveBroadcastHandler( ET_UI_RESIZE, NULL, "InterfaceModule::HandleUIResize" );
 	g_kEventManager.RemoveBroadcastHandler( ET_UI_REPOSITION, NULL, "InterfaceModule::HandleUIReposition" );
@@ -325,20 +325,20 @@ void InterfaceModule::VirtualSlot04( void ) {
 
 /*
 ================
-InterfaceModule::VirtualSlot05
+InterfaceModule::Terminate
 
 The LoadInterface script unloads its sounds.
 ================
 */
 // FUNCTION: STBC 0x00555ae0
-void InterfaceModule::VirtualSlot05( void ) {
+void InterfaceModule::Terminate( void ) {
 	PyEmbed::CallFunction( "LoadInterface", "UnloadSounds", "", NULL, "()" );
 	PyErr_Print();
 }
 
 /*
 ================
-InterfaceModule::VirtualSlot02
+InterfaceModule::Update
 
 Updates every fill gauge, refreshes the tactical control window while it
 is visible, and plays "UIBeep" once when playClickSound is set and muted is
@@ -346,7 +346,7 @@ not, then clears playClickSound.
 ================
 */
 // FUNCTION: STBC 0x00555B10
-void InterfaceModule::VirtualSlot02( void ) {
+void InterfaceModule::Update( void ) {
 	NiTListIterator pos = STFillGauge::gauges.GetHeadPos();
 	while ( pos != NULL ) {
 		STFillGauge *gauge = STFillGauge::gauges.GetNext( pos );
@@ -356,7 +356,7 @@ void InterfaceModule::VirtualSlot02( void ) {
 	}
 	TacticalControlWindow *tacticalControlWindow = TacticalControlWindow::GetTacticalControlWindow();
 	if ( tacticalControlWindow != NULL && tacticalControlWindow->IsVisible() ) {
-		tacticalControlWindow->VirtualSlot83();
+		tacticalControlWindow->Update();
 	}
 	if ( !muted && playClickSound ) {
 		g_kSoundManager.StopSound( "UIBeep" );
@@ -461,7 +461,7 @@ void InterfaceModule::DoTheRightThing( void ) {
 			}
 			if ( options != NULL && UtopiaApp::GetApp()->IsGamePaused() && !options->IsCompletelyVisible() ) {
 				TGUIObject *focus = topWindow->GetFocus();
-				if ( focus == NULL || focus->IsTypeOf( MAINWINDOW_TYPE ) ) {
+				if ( focus == NULL || focus->IsTypeOf( CT_MAIN_WINDOW ) ) {
 					cursor->SetNotVisible();
 					return;
 				}
@@ -545,17 +545,17 @@ void InterfaceModule::HandleUIResize( TGEventHandlerObject *object, TGEvent *eve
 		}
 		STMenu *menu = STMenu::Cast( candidate );
 		if ( menu != NULL ) {
-			menu->VirtualSlot60();
+			menu->ReleasePolys();
 			menu->ForceUpdate( true );
 		}
 		STButton *button = STButton::Cast( candidate );
 		if ( button != NULL ) {
-			button->VirtualSlot60();
+			button->ReleasePolys();
 			button->Layout();
 		}
 		STRoundedButton *roundedButton = STRoundedButton::Cast( candidate );
 		if ( roundedButton != NULL ) {
-			roundedButton->VirtualSlot60();
+			roundedButton->ReleasePolys();
 			roundedButton->Layout();
 		}
 		STStylizedWindow *window = STStylizedWindow::Cast( candidate );
@@ -725,7 +725,7 @@ button, a numeric bar or an engineering power control.
 // FUNCTION: STBC 0x00556570
 bool InterfaceModule::IsUIElement( TGUIObject *object, int flags ) {
 	if ( object != NULL && ( object->GetFlags() & flags ) == flags ) {
-		if ( object->IsTypeOf( STMENU_TYPE ) || object->IsTypeOf( STROUNDEDBUTTON_TYPE ) || object->IsTypeOf( STBUTTON_TYPE ) || object->IsTypeOf( TGBUTTON_TYPE ) || object->IsTypeOf( STNUMERICBAR_TYPE ) || object->IsTypeOf( ENGPOWERCTRL_TYPE ) ) {
+		if ( object->IsTypeOf( CT_ST_MENU ) || object->IsTypeOf( CT_ST_ROUNDED_BUTTON ) || object->IsTypeOf( CT_ST_BUTTON ) || object->IsTypeOf( TGBUTTON_TYPE ) || object->IsTypeOf( CT_ST_NUMERIC_BAR ) || object->IsTypeOf( CT_ENG_POWER_CTRL ) ) {
 			return true;
 		}
 	}
@@ -864,33 +864,33 @@ TGPane.
 */
 // FUNCTION: STBC 0x00556820
 void InterfaceModule::RegisterClasses( void ) {
-	TGObject::RegisterCreator( STBUTTON_TYPE, CreateSTButton );
-	TGObject::RegisterCreator( STROUNDEDBUTTON_TYPE, CreateSTRoundedButton );
-	TGObject::RegisterCreator( STREPAIRBUTTON_TYPE, CreateSTRepairButton );
-	TGObject::RegisterCreator( STTOGGLE_TYPE, CreateSTToggle );
-	TGObject::RegisterCreator( STMENU_TYPE, CreateSTMenu );
-	TGObject::RegisterCreator( STTOPLEVELMENU_TYPE, CreateSTTopLevelMenu );
-	TGObject::RegisterCreator( STCHARACTERMENU_TYPE, CreateSTCharacterMenu );
-	TGObject::RegisterCreator( STSUBPANE_TYPE, CreateSTSubPane );
-	TGObject::RegisterCreator( STTARGETMENUSUBPANE_TYPE, CreateSTTargetMenuSubPane );
-	TGObject::RegisterCreator( STFILLGAUGE_TYPE, CreateSTFillGauge );
-	TGObject::RegisterCreator( STNUMERICBAR_TYPE, UtopiaModule::CreateSTNumericBar );
-	TGObject::RegisterCreator( STFILEMENU_TYPE, CreateSTFileMenu );
-	TGObject::RegisterCreator( STFILEDIALOG_TYPE, CreateSTFileDialog );
-	TGObject::RegisterCreator( STLOADDIALOG_TYPE, CreateSTLoadDialog );
-	TGObject::RegisterCreator( STSAVEDIALOG_TYPE, CreateSTSaveDialog );
-	TGObject::RegisterCreator( STTARGETMENU_TYPE, CreateSTTargetMenu );
-	TGObject::RegisterCreator( STSUBSYSTEMMENU_TYPE, CreateSTSubsystemMenu );
-	TGObject::RegisterCreator( STCOMPONENTMENU_TYPE, CreateSTComponentMenu );
-	TGObject::RegisterCreator( STCOMPONENTMENUITEM_TYPE, CreateSTComponentMenuItem );
-	TGObject::RegisterCreator( ENGREPAIRPANE_TYPE, CreateEngRepairPane );
-	TGObject::RegisterCreator( SORTEDREGIONMENU_TYPE, CreateSortedRegionMenu );
-	TGObject::RegisterCreator( STWARPBUTTON_TYPE, CreateSTWarpButton );
-	TGObject::RegisterCreator( STCHECKBOX_TYPE, CreateSTCheckbox );
-	TGObject::RegisterCreator( STSTYLIZEDWINDOW_TYPE, CreateSTStylizedWindow );
-	TGObject::RegisterCreator( STMISSIONLOG_TYPE, CreateSTMissionLog );
-	TGObject::RegisterCreator( STTILEDICON_TYPE, CreateSTTiledIcon );
-	TGObject::RegisterCreator( SUBTITLEACTION_TYPE, UtopiaModule::CreateSubtitleAction );
+	TGObject::RegisterCreator( CT_ST_BUTTON, CreateSTButton );
+	TGObject::RegisterCreator( CT_ST_ROUNDED_BUTTON, CreateSTRoundedButton );
+	TGObject::RegisterCreator( CT_ST_REPAIR_BUTTON, CreateSTRepairButton );
+	TGObject::RegisterCreator( CT_ST_TOGGLE, CreateSTToggle );
+	TGObject::RegisterCreator( CT_ST_MENU, CreateSTMenu );
+	TGObject::RegisterCreator( CT_ST_TOP_LEVEL_MENU, CreateSTTopLevelMenu );
+	TGObject::RegisterCreator( CT_ST_CHARACTER_MENU, CreateSTCharacterMenu );
+	TGObject::RegisterCreator( CT_ST_SUB_PANE, CreateSTSubPane );
+	TGObject::RegisterCreator( CT_ST_TARGET_MENU_SUB_PANE, CreateSTTargetMenuSubPane );
+	TGObject::RegisterCreator( CT_ST_FILL_GAUGE, CreateSTFillGauge );
+	TGObject::RegisterCreator( CT_ST_NUMERIC_BAR, UtopiaModule::CreateSTNumericBar );
+	TGObject::RegisterCreator( CT_ST_FILE_MENU, CreateSTFileMenu );
+	TGObject::RegisterCreator( CT_ST_FILE_DIALOG, CreateSTFileDialog );
+	TGObject::RegisterCreator( CT_ST_LOAD_DIALOG, CreateSTLoadDialog );
+	TGObject::RegisterCreator( CT_ST_SAVE_DIALOG, CreateSTSaveDialog );
+	TGObject::RegisterCreator( CT_ST_TARGET_MENU, CreateSTTargetMenu );
+	TGObject::RegisterCreator( CT_ST_SUBSYSTEM_MENU, CreateSTSubsystemMenu );
+	TGObject::RegisterCreator( CT_ST_COMPONENT_MENU, CreateSTComponentMenu );
+	TGObject::RegisterCreator( CT_ST_COMPONENT_MENU_ITEM, CreateSTComponentMenuItem );
+	TGObject::RegisterCreator( CT_ENG_REPAIR_PANE, CreateEngRepairPane );
+	TGObject::RegisterCreator( CT_SORTED_REGION_MENU, CreateSortedRegionMenu );
+	TGObject::RegisterCreator( CT_ST_WARP_BUTTON, CreateSTWarpButton );
+	TGObject::RegisterCreator( CT_ST_CHECKBOX, CreateSTCheckbox );
+	TGObject::RegisterCreator( CT_ST_STYLIZED_WINDOW, CreateSTStylizedWindow );
+	TGObject::RegisterCreator( CT_ST_MISSION_LOG, CreateSTMissionLog );
+	TGObject::RegisterCreator( CT_ST_TILED_ICON, CreateSTTiledIcon );
+	TGObject::RegisterCreator( CT_SUBTITLE_ACTION, UtopiaModule::CreateSubtitleAction );
 
 	STButton::GetClassTable()->SetParent( TGButtonBase::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( STButton::GetClassTable() );
@@ -941,19 +941,19 @@ void InterfaceModule::RegisterClasses( void ) {
 	STMissionLog::GetClassTable()->SetParent( TGPane::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( STMissionLog::GetClassTable() );
 
-	TGObject::RegisterCreator( TOPWINDOW_TYPE, CreateTopWindow );
-	TGObject::RegisterCreator( MAINWINDOW_TYPE, CreateMainWindow );
-	TGObject::RegisterCreator( BRIDGEWINDOW_TYPE, CreateBridgeWindow );
-	TGObject::RegisterCreator( TACTICALWINDOW_TYPE, CreateTacticalWindow );
-	TGObject::RegisterCreator( TACTICALCONTROLWINDOW_TYPE, CreateTacticalControlWindow );
-	TGObject::RegisterCreator( CONSOLEWINDOW_TYPE, CreateConsoleWindow );
-	TGObject::RegisterCreator( OPTIONSWINDOW_TYPE, CreateOptionsWindow );
-	TGObject::RegisterCreator( SUBTITLEWINDOW_TYPE, CreateSubtitleWindow );
-	TGObject::RegisterCreator( MAPWINDOW_TYPE, UtopiaModule::CreateMapWindow );
-	TGObject::RegisterCreator( CINEMATICWINDOW_TYPE, CreateCinematicWindow );
-	TGObject::RegisterCreator( GRAPHICSMENU_TYPE, CreateGraphicsMenu );
-	TGObject::RegisterCreator( CDCHECKWINDOW_TYPE, CreateCDCheckWindow );
-	TGObject::RegisterCreator( MODALDIALOGWINDOW_TYPE, CreateModalDialogWindow );
+	TGObject::RegisterCreator( CT_TOP_WINDOW, CreateTopWindow );
+	TGObject::RegisterCreator( CT_MAIN_WINDOW, CreateMainWindow );
+	TGObject::RegisterCreator( CT_BRIDGE_WINDOW, CreateBridgeWindow );
+	TGObject::RegisterCreator( CT_TACTICAL_WINDOW, CreateTacticalWindow );
+	TGObject::RegisterCreator( CT_TACTICAL_CONTROL_WINDOW, CreateTacticalControlWindow );
+	TGObject::RegisterCreator( CT_CONSOLE_WINDOW, CreateConsoleWindow );
+	TGObject::RegisterCreator( CT_OPTIONS_WINDOW, CreateOptionsWindow );
+	TGObject::RegisterCreator( CT_SUBTITLE_WINDOW, CreateSubtitleWindow );
+	TGObject::RegisterCreator( CT_MAP_MODE_WINDOW, UtopiaModule::CreateMapWindow );
+	TGObject::RegisterCreator( CT_CINEMATIC_WINDOW, CreateCinematicWindow );
+	TGObject::RegisterCreator( CT_GRAPHICS_MENU_MANAGER, CreateGraphicsMenu );
+	TGObject::RegisterCreator( CT_CD_CHECK_WINDOW, CreateCDCheckWindow );
+	TGObject::RegisterCreator( CT_MODAL_DIALOG_WINDOW, CreateModalDialogWindow );
 
 	TopWindow::GetClassTable()->SetParent( TGPane::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( TopWindow::GetClassTable() );
@@ -982,17 +982,17 @@ void InterfaceModule::RegisterClasses( void ) {
 	ModalDialogWindow::GetClassTable()->SetParent( MainWindow::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( ModalDialogWindow::GetClassTable() );
 
-	TGObject::RegisterCreator( SHIPDISPLAY_TYPE, CreateShipDisplay );
-	TGObject::RegisterCreator( SHIELDSDISPLAY_TYPE, CreateShieldsDisplay );
-	TGObject::RegisterCreator( DAMAGEDISPLAY_TYPE, CreateDamageDisplay );
-	TGObject::RegisterCreator( DAMAGEICON_TYPE, CreateDamageIcon );
-	TGObject::RegisterCreator( WEAPONSDISPLAY_TYPE, CreateWeaponsDisplay );
-	TGObject::RegisterCreator( RADARDISPLAY_TYPE, CreateRadarDisplay );
-	TGObject::RegisterCreator( RADARSCOPE_TYPE, CreateRadarScope );
-	TGObject::RegisterCreator( RADARBLIP_TYPE, CreateRadarBlip );
-	TGObject::RegisterCreator( TACWEAPONSCTRL_TYPE, CreateTacWeaponsCtrl );
-	TGObject::RegisterCreator( ENGPOWERCTRL_TYPE, CreateEngPowerCtrl );
-	TGObject::RegisterCreator( ENGPOWERDISPLAY_TYPE, CreateEngPowerDisplay );
+	TGObject::RegisterCreator( CT_SHIP_DISPLAY, CreateShipDisplay );
+	TGObject::RegisterCreator( CT_SHIELDS_DISPLAY, CreateShieldsDisplay );
+	TGObject::RegisterCreator( CT_DAMAGE_DISPLAY, CreateDamageDisplay );
+	TGObject::RegisterCreator( CT_DAMAGE_ICON, CreateDamageIcon );
+	TGObject::RegisterCreator( CT_WEAPONS_DISPLAY, CreateWeaponsDisplay );
+	TGObject::RegisterCreator( CT_RADAR_DISPLAY, CreateRadarDisplay );
+	TGObject::RegisterCreator( CT_RADAR_SCOPE, CreateRadarScope );
+	TGObject::RegisterCreator( CT_RADAR_BLIP, CreateRadarBlip );
+	TGObject::RegisterCreator( CT_TAC_WEAPONS_CTRL, CreateTacWeaponsCtrl );
+	TGObject::RegisterCreator( CT_ENG_POWER_CTRL, CreateEngPowerCtrl );
+	TGObject::RegisterCreator( CT_ENG_POWER_DISPLAY, CreateEngPowerDisplay );
 
 	ShipDisplay::GetClassTable()->SetParent( STStylizedWindow::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( ShipDisplay::GetClassTable() );
@@ -1017,9 +1017,9 @@ void InterfaceModule::RegisterClasses( void ) {
 	EngPowerDisplay::GetClassTable()->SetParent( TGPane::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( EngPowerDisplay::GetClassTable() );
 
-	TGObject::RegisterCreator( RETICLEWINDOW_TYPE, CreateReticleWindow );
-	TGObject::RegisterCreator( NAMEDRETICLEWINDOW_TYPE, CreateNamedReticleWindow );
-	TGObject::RegisterCreator( PLAYERRETICLEWINDOW_TYPE, CreatePlayerReticleWindow );
+	TGObject::RegisterCreator( CT_RETICLE_WINDOW, CreateReticleWindow );
+	TGObject::RegisterCreator( CT_NAMED_RETICLE_WINDOW, CreateNamedReticleWindow );
+	TGObject::RegisterCreator( CT_PLAYER_RETICLE_WINDOW, CreatePlayerReticleWindow );
 
 	ReticleWindow::GetClassTable()->SetParent( TGPane::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( ReticleWindow::GetClassTable() );
@@ -1028,7 +1028,7 @@ void InterfaceModule::RegisterClasses( void ) {
 	PlayerReticleWindow::GetClassTable()->SetParent( NamedReticleWindow::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( PlayerReticleWindow::GetClassTable() );
 
-	TGObject::RegisterCreator( MULTIPLAYERWINDOW_TYPE, CreateMultiplayerWindow );
+	TGObject::RegisterCreator( CT_MULTIPLAYER_WINDOW, CreateMultiplayerWindow );
 	MultiplayerWindow::GetClassTable()->SetParent( MainWindow::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( MultiplayerWindow::GetClassTable() );
 }
@@ -1658,11 +1658,11 @@ void InterfaceModule::RegisterHandlers( void ) {
 
 /*
 ================
-InterfaceModule::WriteToStream
+InterfaceModule::Serialize
 ================
 */
 // FUNCTION: STBC 0x00559360
-bool InterfaceModule::WriteToStream( TGStream *stream ) {
+bool InterfaceModule::Serialize( TGStream *stream ) {
 	STMenu::WriteColorSchemes( stream );
 	SortedRegionMenu::WriteMenus( stream );
 	STTopLevelMenu::WriteOpenMenu( stream );
@@ -1671,11 +1671,11 @@ bool InterfaceModule::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-InterfaceModule::ReadFromStream
+InterfaceModule::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00559380
-bool InterfaceModule::ReadFromStream( TGStream *stream ) {
+bool InterfaceModule::UnSerialize( TGStream *stream ) {
 	STMenu::ReadColorSchemes( stream );
 	SortedRegionMenu::ReadMenus( stream );
 	STTopLevelMenu::ReadOpenMenu( stream );

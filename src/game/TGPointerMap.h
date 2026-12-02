@@ -4,7 +4,7 @@
 	TGPointerMap.h
 
 	The objects of a game being loaded, by the address they had when the
-	game was saved. An object's ReadFromStream files itself under the
+	game was saved. An object's UnSerialize files itself under the
 	address it reads, and FixUpPointers and PostFixUp turn the saved
 	addresses of the objects it points to back into pointers. The objects
 	module clears it once the load is over.

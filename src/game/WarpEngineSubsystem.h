@@ -34,7 +34,7 @@ class PlacementObject;
 class TGObject;
 
 // GetObjType's value for a WarpEngineSubsystem.
-#define WARPENGINESUBSYSTEM_TYPE	0x8025
+#define CT_WARP_ENGINE_SUBSYSTEM	0x8025
 
 // The ship's warp sequence is set (the SWIG constant ET_SET_WARP_SEQUENCE).
 #define ET_SET_WARP_SEQUENCE		0x8000EE
@@ -60,8 +60,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -99,10 +99,10 @@ public:
 	static void		SetWarpSpeed( float speed ) { warpSpeed = speed; }
 
 	// Clears the AI the engines set on the ship, as ShipClass::ClearAI does (invented name).
-	void	ClearAI( bool unknown = true, ArtificialIntelligence *ai = NULL );
+	void	ClearAI( bool deleteAI = true, ArtificialIntelligence *ai = NULL );
 	// While a warp is under way, keeps the AI to set on the ship afterwards;
 	// otherwise sets it on the ship at once (invented name).
-	void	SetAI( ArtificialIntelligence *ai, bool unknown1, bool unknown2 );
+	void	SetAI( ArtificialIntelligence *ai, bool keepOldAI, bool unknown2 );
 
 	// Register the class's handler methods by name, and add them to its table.
 	static void		RegisterHandlerNames( void );		// invented name
@@ -113,14 +113,14 @@ public:
 protected:
 	bool			shipInvincible;			// 0xA8 ShipClass::SetInvincible (0x5AE090) copies the ship's flag here while a warp is under way (invented name)
 	long			warpSequenceID;			// 0xAC the ID of the warp sequence (invented name)
-	float			unknownB0;				// 0xB0
+	float			stateTimeLeft;			// 0xB0 the time left of the warp effect's current state (invented name)
 	int				warpState;				// 0xB4
-	int				unknownB8;				// 0xB8
+	int				stretchSteps;			// 0xB8 the steps the model is stretched along its flight, up to 6 (invented name)
 	PlacementObject *	placement;			// 0xBC
 	NiPoint3		exitPoint;				// 0xC0
 	long			aiID;					// 0xCC the ID of the AI the engines set (invented name)
-	bool			unknownD0;				// 0xD0 set with the AI
-	bool			unknownD1;				// 0xD1 set with the AI
+	bool			pendingKeepOldAI;		// 0xD0 SetAI's keepOldAI for the AI kept until the warp ends (invented name)
+	bool			unknownD1;				// 0xD1 set with the AI: SetAI's third argument, unnamed in ShipClass::SetAI too
 
 	static float	warpEffectTime;			// seconds
 	static float	warpSpeed;
@@ -134,7 +134,7 @@ WarpEngineSubsystem::IsTypeOf
 */
 // FUNCTION: STBC 0x0056df00
 inline bool WarpEngineSubsystem::IsTypeOf( int type ) {
-	if ( type == WARPENGINESUBSYSTEM_TYPE ) {
+	if ( type == CT_WARP_ENGINE_SUBSYSTEM ) {
 		return true;
 	}
 	return PoweredSubsystem::IsTypeOf( type );

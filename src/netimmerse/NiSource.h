@@ -10,7 +10,7 @@
 	Evidence: the NiRTTI (0x99FDF4) is named "NiSource" with NiAVObject's as
 	its base; the vtable at 0x898060 (NiAVObject's 39 slots, overriding
 	GetRTTI, CreateClone, the streaming slots, the destructor and slot 26).
-	CreateObject (0x7904C0) allocates 0x100 bytes. The constructor
+	CreateFromStream (0x7904C0) allocates 0x100 bytes. The constructor
 	(0x78F380) sets the type at 0xD0 to "none" (3), clears the file name
 	(0xC8), the block at 0xCC, the provider (0xD8), the file image (0xDC)
 	and the Miles handle (0xE0), faces the cone down -x (0xE4) with y up
@@ -38,22 +38,22 @@
 
 class NiProvider_Info;
 
-/*
-================
-NiSourceLoadRecord
-
-The record CreateObject hands the stream: NiAVObject's, under a vtable of
-its own (0x898134). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x7905A0 ??_GNiSourceLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7905C0 ??1NiSourceLoadRecord@@UAE@XZ
-class NiSourceLoadRecord : public NiAVObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x790C50 ??_GNiSource@@UAEPAXI@Z
 class NiSource : public NiAVObject {
 public:
+	/*
+	================
+	NiSource::LinkRecord
+
+	The record CreateFromStream hands the stream: NiAVObject's, under a vtable of
+	its own (0x898134). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x7905A0 ??_GLinkRecord@NiSource@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7905C0 ??1LinkRecord@NiSource@@UAE@XZ
+	class LinkRecord : public NiAVObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x790C40 ?GetRTTI@NiSource@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -69,8 +69,8 @@ public:
 
 	virtual					~NiSource();
 
-	// FUNCTION: STBC 0x790C90 ?VirtualSlot26@NiSource@@UAE_NXZ
-	virtual bool			VirtualSlot26() { return false; }
+	// FUNCTION: STBC 0x790C90 ?IsVisualObject@NiSource@@UAE_NXZ
+	virtual bool			IsVisualObject() { return false; }
 
 							NiSource();
 
@@ -176,8 +176,8 @@ public:
 	bool					GetLoop() const { return ( flags & LOOP_MASK ) != 0; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

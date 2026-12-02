@@ -57,6 +57,24 @@
 #define TGTRACE( args )
 #endif
 
+// The log file's name: a std::string of a type of its own (name invented).
+// Evidence: ~TGTraceOptions's unwind funclet destroys logFileName through
+// 0x720B50, a destructor of its own placed right after ~TGTraceOptions, with
+// the bytes of ~basic_string<char> (whose copy in this unit is 0x720E20): the
+// implicit destructor of a class derived from std::string. ReadOptions
+// assigns it from text through the same basic_string::assign and _Grow as
+// std::string. Holding the string as a member instead costs ReadOptions four
+// units of its own (the member accesses), which spends its inline budget
+// otherwise (_Grow inlined at the last assign); assigning with assign() at
+// the call sites does too, one inline level short. The assignment from text
+// is the derived class's own operator= (VC6 rejects a qualified call of
+// basic_string's operator= here: C2352).
+// FUNCTION: STBC 0x00720b50 ??1TGTraceFileName@@QAE@XZ
+class TGTraceFileName : public std::string {
+public:
+	TGTraceFileName &	operator=( const char *text ) { assign( text ); return *this; }
+};
+
 // The trace options, read once.
 // FUNCTION: STBC 0x007209c0 ??_GTGTraceOptions@@UAEPAXI@Z
 class TGTraceOptions {
@@ -71,7 +89,7 @@ public:
 
 	int				state;				// 0x04 0 not read yet, 1 on, -1 off
 	FILE *			logFile;			// 0x08
-	std::string		logFileName;		// 0x0C
+	TGTraceFileName	logFileName;		// 0x0C
 	unsigned int	outputs;			// 0x1C TGTRACE_*
 	unsigned int	types;				// 0x20 the types let through
 };

@@ -74,8 +74,8 @@ public:
 	// FUNCTION: STBC 0x00488670 ?GetObjType@OSTEventHandler@@UAEHXZ @game/OptimizedSelectTarget
 	virtual int		GetObjType( void ) { return CT_OST_EVENT_HANDLER; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x004886c0 ?GetClassName@OSTEventHandler@@UAEPADXZ @game/OptimizedSelectTarget
@@ -133,8 +133,8 @@ public:
 					OSTEventHandlerModule( void ) : TGModule( 0x20000000 ) {}
 
 	// TGModule
-	virtual void	VirtualSlot00( void );		// the startup
-	virtual void	VirtualSlot05( void );
+	virtual void	Initialize( void );		// the startup
+	virtual void	Terminate( void );
 
 	static TGObject *	CreateOSTEventHandler( long id );
 };
@@ -148,12 +148,12 @@ public:
 	virtual					~OptimizedSelectTarget( void );
 
 	// ArtificialIntelligence
-	virtual PyObject *		VirtualSlot15( void );
-	virtual bool			WriteToStream( TGStream *stream );
+	virtual PyObject *		CreatePythonInstance( void );
+	virtual bool			Serialize( TGStream *stream );
 	virtual bool			FixUpPointers( void );
 	virtual void			PostFixUp( void );
 	virtual int				GetAIType( void );
-	virtual bool			VirtualSlot20( int type );
+	virtual bool			IsAIType( int type );
 
 	// PreprocessingAI
 	virtual PyObject *		GetPreprocessingInstance( void );

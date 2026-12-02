@@ -21,7 +21,7 @@
 #include "TGEvent.h"
 
 // GetObjType's value for a TGFloatEvent.
-#define TGFLOATEVENT_TYPE		0x108
+#define CT_TG_FLOAT_EVENT		0x108
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x004a0f30 ??_GTGFloatEvent@@UAEPAXI@Z @game/PlacementEditor
@@ -32,10 +32,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x004a0ec0 ?GetObjType@TGFloatEvent@@UAEHXZ @game/PlacementEditor
-	virtual int		GetObjType( void ) { return TGFLOATEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_FLOAT_EVENT; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x004a0f00 ?GetClassName@TGFloatEvent@@UAEPADXZ @game/PlacementEditor
 	virtual char *	GetClassName( void ) { return "TGFloatEvent"; }
 	// FUNCTION: STBC 0x004a0f10 ?GetSwigTypeName@TGFloatEvent@@UAEPADXZ @game/PlacementEditor
@@ -75,7 +75,7 @@ TGFloatEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x004a0ed0 @game/PlacementEditor
 inline bool TGFloatEvent::IsTypeOf( int type ) {
-	if ( type == TGFLOATEVENT_TYPE ) {
+	if ( type == CT_TG_FLOAT_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );

@@ -19,23 +19,23 @@
 #include <iostream>
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x007045b0 _$E235
-// FUNCTION: STBC 0x007045c0 _$E232
-// FUNCTION: STBC 0x007045d0 _$E234
-// FUNCTION: STBC 0x007045e0 _$E233
-// FUNCTION: STBC 0x007045f0 _$E241
-// FUNCTION: STBC 0x00704600 _$E238
-// FUNCTION: STBC 0x00704610 _$E240
-// FUNCTION: STBC 0x00704620 _$E239
+// FUNCTION: STBC 0x007045b0 _$E133
+// FUNCTION: STBC 0x007045c0 _$E130
+// FUNCTION: STBC 0x007045d0 _$E132
+// FUNCTION: STBC 0x007045e0 _$E131
+// FUNCTION: STBC 0x007045f0 _$E139
+// FUNCTION: STBC 0x00704600 _$E136
+// FUNCTION: STBC 0x00704610 _$E138
+// FUNCTION: STBC 0x00704620 _$E137
 
 // The unit's static initialisers and exit-time registrations (<iostream> and header statics).
 
-// FUNCTION: STBC 0x00704a20 _$E248
-// FUNCTION: STBC 0x00704a40 _$E247
+// FUNCTION: STBC 0x00704a20 _$E146
+// FUNCTION: STBC 0x00704a40 _$E145
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00704630 _$E28
-// FUNCTION: STBC 0x00704640 _$E27
+// FUNCTION: STBC 0x00704630 _$E35
+// FUNCTION: STBC 0x00704640 _$E34
 // FUNCTION: STBC 0x00704650 _$E39
 // FUNCTION: STBC 0x00704660 _$E38
 // FUNCTION: STBC 0x00704670 _$E43
@@ -44,10 +44,14 @@
 // FUNCTION: STBC 0x007046a0 _$E46
 // FUNCTION: STBC 0x007046b0 _$E51
 // FUNCTION: STBC 0x007046c0 _$E50
-// FUNCTION: STBC 0x007046d0 _$E175
-// FUNCTION: STBC 0x007046e0 _$E174
-// FUNCTION: STBC 0x00704710 _$E184
-// FUNCTION: STBC 0x00704720 _$E183
+// FUNCTION: STBC 0x007046d0 _$E73
+// FUNCTION: STBC 0x007046e0 _$E72
+// FUNCTION: STBC 0x00704710 _$E82
+// FUNCTION: STBC 0x00704720 _$E81
+
+// Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
+// FUNCTION: STBC 0x007046f0 _$E78
+// FUNCTION: STBC 0x00704700 _$E77
 
 /*
 ================
@@ -93,31 +97,31 @@ void TGAnimPosition::Play( void ) {
 
 /*
 ================
-TGAnimPosition::WriteToStream
+TGAnimPosition::Serialize
 ================
 */
 // FUNCTION: STBC 0x007048a0
-bool TGAnimPosition::WriteToStream( TGStream *stream ) {
-	if ( !TGAction::WriteToStream( stream ) ) {
+bool TGAnimPosition::Serialize( TGStream *stream ) {
+	if ( !TGAction::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot17( (long)(TGAnimNode *)node );
-	stream->VirtualSlot11( animation );
+	stream->WritePointer( (long)(TGAnimNode *)node );
+	stream->WriteAllocatedString( animation );
 	return true;
 }
 
 /*
 ================
-TGAnimPosition::ReadFromStream
+TGAnimPosition::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x007048e0
-bool TGAnimPosition::ReadFromStream( TGStream *stream ) {
-	if ( !TGAction::ReadFromStream( stream ) ) {
+bool TGAnimPosition::UnSerialize( TGStream *stream ) {
+	if ( !TGAction::UnSerialize( stream ) ) {
 		return false;
 	}
-	savedNode = stream->VirtualSlot16();
-	animation = stream->VirtualSlot10( -1 );
+	savedNode = stream->ReadPointer();
+	animation = stream->ReadAllocatedString( -1 );
 	return true;
 }
 

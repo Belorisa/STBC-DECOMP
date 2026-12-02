@@ -38,10 +38,10 @@
 // FUNCTION: STBC 0x004997a0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004997b0 _$E66
-// FUNCTION: STBC 0x004997c0 _$E65
-// FUNCTION: STBC 0x004997d0 _$E254
-// FUNCTION: STBC 0x004997e0 _$E253
+// FUNCTION: STBC 0x004997b0 _$E73
+// FUNCTION: STBC 0x004997c0 _$E72
+// FUNCTION: STBC 0x004997d0 _$E169
+// FUNCTION: STBC 0x004997e0 _$E168
 // FUNCTION: STBC 0x004997f0 _$E77
 // FUNCTION: STBC 0x00499800 _$E76
 // FUNCTION: STBC 0x00499810 _$E81
@@ -50,44 +50,44 @@
 // FUNCTION: STBC 0x00499840 _$E84
 // FUNCTION: STBC 0x00499850 _$E89
 // FUNCTION: STBC 0x00499860 _$E88
-// FUNCTION: STBC 0x00499870 _$E206
-// FUNCTION: STBC 0x00499880 _$E205
-// FUNCTION: STBC 0x00499890 _$E148
-// FUNCTION: STBC 0x004998a0 _$E147
-// FUNCTION: STBC 0x004998b0 _$E161
-// FUNCTION: STBC 0x004998c0 _$E160
-// FUNCTION: STBC 0x004998d0 _$E211
-// FUNCTION: STBC 0x004998e0 _$E210
-// FUNCTION: STBC 0x004998f0 _$E259
-// FUNCTION: STBC 0x00499900 _$E258
-// FUNCTION: STBC 0x00499910 _$E215
-// FUNCTION: STBC 0x00499920 _$E214
-// FUNCTION: STBC 0x00499930 _$E263
-// FUNCTION: STBC 0x00499940 _$E262
-// FUNCTION: STBC 0x00499950 _$E270
-// FUNCTION: STBC 0x00499960 _$E269
-// FUNCTION: STBC 0x00499970 _$E280
-// FUNCTION: STBC 0x00499980 _$E279
-// FUNCTION: STBC 0x00499990 _$E284
-// FUNCTION: STBC 0x004999a0 _$E283
-// FUNCTION: STBC 0x004999b0 _$E106
-// FUNCTION: STBC 0x004999c0 _$E105
-// FUNCTION: STBC 0x004999d0 _$E235
-// FUNCTION: STBC 0x004999e0 _$E234
-// FUNCTION: STBC 0x004999f0 _$E242
-// FUNCTION: STBC 0x00499a00 _$E241
-// FUNCTION: STBC 0x00499a10 _$E296
-// FUNCTION: STBC 0x00499a20 _$E295
+// FUNCTION: STBC 0x00499870 _$E104
+// FUNCTION: STBC 0x00499880 _$E103
+// FUNCTION: STBC 0x00499890 _$E176
+// FUNCTION: STBC 0x004998a0 _$E175
+// FUNCTION: STBC 0x004998b0 _$E189
+// FUNCTION: STBC 0x004998c0 _$E188
+// FUNCTION: STBC 0x004998d0 _$E109
+// FUNCTION: STBC 0x004998e0 _$E108
+// FUNCTION: STBC 0x004998f0 _$E256
+// FUNCTION: STBC 0x00499900 _$E255
+// FUNCTION: STBC 0x00499910 _$E113
+// FUNCTION: STBC 0x00499920 _$E112
+// FUNCTION: STBC 0x00499930 _$E260
+// FUNCTION: STBC 0x00499940 _$E259
+// FUNCTION: STBC 0x00499950 _$E267
+// FUNCTION: STBC 0x00499960 _$E266
+// FUNCTION: STBC 0x00499970 _$E277
+// FUNCTION: STBC 0x00499980 _$E276
+// FUNCTION: STBC 0x00499990 _$E281
+// FUNCTION: STBC 0x004999a0 _$E280
+// FUNCTION: STBC 0x004999b0 _$E194
+// FUNCTION: STBC 0x004999c0 _$E193
+// FUNCTION: STBC 0x004999d0 _$E153
+// FUNCTION: STBC 0x004999e0 _$E152
+// FUNCTION: STBC 0x004999f0 _$E157
+// FUNCTION: STBC 0x00499a00 _$E156
+// FUNCTION: STBC 0x00499a10 _$E293
+// FUNCTION: STBC 0x00499a20 _$E292
 // FUNCTION: STBC 0x00499a30 _$E300
 // FUNCTION: STBC 0x00499a40 _$E299
 // FUNCTION: STBC 0x00499a50 _$E340
 // FUNCTION: STBC 0x00499a60 _$E339
 // FUNCTION: STBC 0x00499a70 _$E346
 // FUNCTION: STBC 0x00499a80 _$E345
-// FUNCTION: STBC 0x00499a90 _$E288
-// FUNCTION: STBC 0x00499aa0 _$E287
-// FUNCTION: STBC 0x00499ab0 _$E292
-// FUNCTION: STBC 0x00499ac0 _$E291
+// FUNCTION: STBC 0x00499a90 _$E285
+// FUNCTION: STBC 0x00499aa0 _$E284
+// FUNCTION: STBC 0x00499ab0 _$E289
+// FUNCTION: STBC 0x00499ac0 _$E288
 // FUNCTION: STBC 0x00499ad0 _$E304
 // FUNCTION: STBC 0x00499ae0 _$E303
 // FUNCTION: STBC 0x00499af0 _$E308
@@ -104,12 +104,12 @@
 // FUNCTION: STBC 0x00499ba0 _$E327
 // FUNCTION: STBC 0x00499bb0 _$E332
 // FUNCTION: STBC 0x00499bc0 _$E331
-// FUNCTION: STBC 0x00499bd0 _$E111
-// FUNCTION: STBC 0x00499be0 _$E110
+// FUNCTION: STBC 0x00499bd0 _$E199
+// FUNCTION: STBC 0x00499be0 _$E198
 // FUNCTION: STBC 0x00499bf0 _$E336
 // FUNCTION: STBC 0x00499c00 _$E335
-// FUNCTION: STBC 0x00499c10 _$E116
-// FUNCTION: STBC 0x00499c20 _$E115
+// FUNCTION: STBC 0x00499c10 _$E204
+// FUNCTION: STBC 0x00499c20 _$E203
 // FUNCTION: STBC 0x00499c30 _$E350
 // FUNCTION: STBC 0x00499c40 _$E349
 // FUNCTION: STBC 0x00499c50 _$E354
@@ -118,42 +118,42 @@
 // FUNCTION: STBC 0x00499c80 _$E357
 // FUNCTION: STBC 0x00499c90 _$E362
 // FUNCTION: STBC 0x00499ca0 _$E361
-// FUNCTION: STBC 0x00499cb0 _$E125
-// FUNCTION: STBC 0x00499cc0 _$E124
-// FUNCTION: STBC 0x00499cd0 _$E246
-// FUNCTION: STBC 0x00499ce0 _$E245
-// FUNCTION: STBC 0x00499cf0 _$E250
-// FUNCTION: STBC 0x00499d00 _$E249
+// FUNCTION: STBC 0x00499cb0 _$E132
+// FUNCTION: STBC 0x00499cc0 _$E131
+// FUNCTION: STBC 0x00499cd0 _$E161
+// FUNCTION: STBC 0x00499ce0 _$E160
+// FUNCTION: STBC 0x00499cf0 _$E165
+// FUNCTION: STBC 0x00499d00 _$E164
 // FUNCTION: STBC 0x00499d10 _$E366
 // FUNCTION: STBC 0x00499d20 _$E365
-// FUNCTION: STBC 0x00499d30 _$E131
-// FUNCTION: STBC 0x00499d40 _$E130
-// FUNCTION: STBC 0x00499d50 _$E136
-// FUNCTION: STBC 0x00499d60 _$E135
-// FUNCTION: STBC 0x00499d70 _$E166
-// FUNCTION: STBC 0x00499d80 _$E165
+// FUNCTION: STBC 0x00499d30 _$E210
+// FUNCTION: STBC 0x00499d40 _$E209
+// FUNCTION: STBC 0x00499d50 _$E147
+// FUNCTION: STBC 0x00499d60 _$E146
+// FUNCTION: STBC 0x00499d70 _$E220
+// FUNCTION: STBC 0x00499d80 _$E219
 // FUNCTION: STBC 0x00499dc0 _$E370
 // FUNCTION: STBC 0x00499dd0 _$E369
-// FUNCTION: STBC 0x00499de0 _$E171
-// FUNCTION: STBC 0x00499df0 _$E170
+// FUNCTION: STBC 0x00499de0 _$E225
+// FUNCTION: STBC 0x00499df0 _$E224
 // FUNCTION: STBC 0x00499e00 _$E374
 // FUNCTION: STBC 0x00499e10 _$E373
 // FUNCTION: STBC 0x00499e20 _$E378
 // FUNCTION: STBC 0x00499e30 _$E377
-// FUNCTION: STBC 0x00499e40 _$E176
-// FUNCTION: STBC 0x00499e50 _$E175
+// FUNCTION: STBC 0x00499e40 _$E230
+// FUNCTION: STBC 0x00499e50 _$E229
 // FUNCTION: STBC 0x00499e60 _$E382
 // FUNCTION: STBC 0x00499e70 _$E381
-// FUNCTION: STBC 0x00499e80 _$E141
-// FUNCTION: STBC 0x00499e90 _$E140
+// FUNCTION: STBC 0x00499e80 _$E215
+// FUNCTION: STBC 0x00499e90 _$E214
 // FUNCTION: STBC 0x00499ea0 _$E386
 // FUNCTION: STBC 0x00499eb0 _$E385
 // FUNCTION: STBC 0x00499ec0 _$E390
 // FUNCTION: STBC 0x00499ed0 _$E389
-// FUNCTION: STBC 0x00499ee0 _$E181
-// FUNCTION: STBC 0x00499ef0 _$E180
-// FUNCTION: STBC 0x00499f00 _$E186
-// FUNCTION: STBC 0x00499f10 _$E185
+// FUNCTION: STBC 0x00499ee0 _$E235
+// FUNCTION: STBC 0x00499ef0 _$E234
+// FUNCTION: STBC 0x00499f00 _$E240
+// FUNCTION: STBC 0x00499f10 _$E239
 // FUNCTION: STBC 0x00499f20 _$E394
 // FUNCTION: STBC 0x00499f30 _$E393
 // FUNCTION: STBC 0x00499f40 _$E398
@@ -170,14 +170,14 @@
 // FUNCTION: STBC 0x00499ff0 _$E417
 // FUNCTION: STBC 0x0049a000 _$E422
 // FUNCTION: STBC 0x0049a010 _$E421
-// FUNCTION: STBC 0x0049a020 _$E191
-// FUNCTION: STBC 0x0049a030 _$E190
+// FUNCTION: STBC 0x0049a020 _$E245
+// FUNCTION: STBC 0x0049a030 _$E244
 // FUNCTION: STBC 0x0049a040 _$E426
 // FUNCTION: STBC 0x0049a050 _$E425
-// FUNCTION: STBC 0x0049a060 _$E196
-// FUNCTION: STBC 0x0049a070 _$E195
-// FUNCTION: STBC 0x0049a080 _$E201
-// FUNCTION: STBC 0x0049a090 _$E200
+// FUNCTION: STBC 0x0049a060 _$E123
+// FUNCTION: STBC 0x0049a070 _$E122
+// FUNCTION: STBC 0x0049a080 _$E250
+// FUNCTION: STBC 0x0049a090 _$E249
 // FUNCTION: STBC 0x0049a0a0 _$E430
 // FUNCTION: STBC 0x0049a0b0 _$E429
 // FUNCTION: STBC 0x0049a0c0 _$E435
@@ -205,7 +205,7 @@ base classes.
 // FUNCTION: STBC 0x00498ca0
 void GridClass::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, GRIDCLASS_TYPE );
+		set->objectTable.Add( this, CT_GRID );
 		ObjectClass::AddToSet( set );
 	}
 }
@@ -218,7 +218,7 @@ GridClass::RemoveFromSet
 // FUNCTION: STBC 0x00498cd0
 void GridClass::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, GRIDCLASS_TYPE );
+		set->objectTable.Remove( this, CT_GRID );
 		ObjectClass::RemoveFromSet( set );
 	}
 }
@@ -233,7 +233,7 @@ The set's grids and their number; NULL and 0 when there are none.
 // FUNCTION: STBC 0x00498d00
 GridClass **GridClass::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return (GridClass **)set->objectTable.GetObjects( GRIDCLASS_TYPE, count );
+		return (GridClass **)set->objectTable.GetObjects( CT_GRID, count );
 	}
 	*count = 0;
 	return NULL;
@@ -249,7 +249,7 @@ The number of the set's objects of the class.
 // FUNCTION: STBC 0x00498d30
 int GridClass::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( GRIDCLASS_TYPE );
+		return set->objectTable.GetNumObjects( CT_GRID );
 	}
 	return 0;
 }
@@ -266,12 +266,12 @@ NULL; NULL when it is not a grid.
 GridClass *GridClass::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( GRIDCLASS_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_GRID ) ) {
 			return (GridClass *)object;
 		}
 		return NULL;
 	}
-	return (GridClass *)set->GetClassObject( GRIDCLASS_TYPE, id );
+	return (GridClass *)set->GetClassObject( CT_GRID, id );
 }
 
 /*
@@ -289,11 +289,11 @@ GridClass *GridClass::GetObject( SetClass *set, char *name ) {
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( GRIDCLASS_TYPE, name );
+			object = sets[i]->GetClassObject( CT_GRID, name );
 		}
 		return (GridClass *)object;
 	}
-	return (GridClass *)set->GetClassObject( GRIDCLASS_TYPE, name );
+	return (GridClass *)set->GetClassObject( CT_GRID, name );
 }
 
 /*
@@ -320,7 +320,7 @@ GridClass::GetObjType
 */
 // FUNCTION: STBC 0x00498e90
 int GridClass::GetObjType( void ) {
-	return GRIDCLASS_TYPE;
+	return CT_GRID;
 }
 
 /*
@@ -330,7 +330,7 @@ GridClass::IsTypeOf
 */
 // FUNCTION: STBC 0x00498ea0
 bool GridClass::IsTypeOf( int type ) {
-	if ( type == GRIDCLASS_TYPE ) {
+	if ( type == CT_GRID ) {
 		return true;
 	}
 	return ObjectClass::IsTypeOf( type );
@@ -582,12 +582,12 @@ NiPoint3 GridClass::Unknown499590( NiPoint3 origin, NiPoint3 direction ) {
 
 /*
 ================
-GridClass::WriteToStream
+GridClass::Serialize
 ================
 */
 // FUNCTION: STBC 0x004996b0
-bool GridClass::WriteToStream( TGStream *stream ) {
-	if ( !ObjectClass::WriteToStream( stream ) ) {
+bool GridClass::Serialize( TGStream *stream ) {
+	if ( !ObjectClass::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteLong( lineLength );
@@ -597,14 +597,14 @@ bool GridClass::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-GridClass::ReadFromStream
+GridClass::UnSerialize
 
 Reads the line length and step and builds the lines again.
 ================
 */
 // FUNCTION: STBC 0x004996f0
-bool GridClass::ReadFromStream( TGStream *stream ) {
-	if ( !ObjectClass::ReadFromStream( stream ) ) {
+bool GridClass::UnSerialize( TGStream *stream ) {
+	if ( !ObjectClass::UnSerialize( stream ) ) {
 		return false;
 	}
 	lineLength = stream->ReadLong();

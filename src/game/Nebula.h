@@ -38,7 +38,7 @@ class TGObject;
 class TGStream;
 
 // GetObjType's value for a Nebula (the vtable 0x88A268's slot 1, 0x440660).
-#define NEBULA_TYPE		0x800E
+#define CT_NEBULA		0x800E
 
 // An object came into a nebula, or left one (the App constants); the nebula
 // is the source and the object the destination.
@@ -56,16 +56,16 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00440660 ?GetObjType@Nebula@@UAEHXZ @game/UtopiaModule
-	virtual int		GetObjType( void ) { return NEBULA_TYPE; }
+	virtual int		GetObjType( void ) { return CT_NEBULA; }
 	// FUNCTION: STBC 0x00440670 ?IsTypeOf@Nebula@@UAE_NH@Z @game/UtopiaModule
 	virtual bool	IsTypeOf( int type ) {
-		if ( type == NEBULA_TYPE ) {
+		if ( type == CT_NEBULA ) {
 			return true;
 		}
 		return ObjectClass::IsTypeOf( type );
 	}
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x004406d0 ?GetClassName@Nebula@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "Nebula"; }
 	// FUNCTION: STBC 0x004406e0 ?GetSwigTypeName@Nebula@@UAEPADXZ @game/UtopiaModule
@@ -79,26 +79,27 @@ public:
 	virtual void	AddToSet( SetClass *set );
 	virtual void	RemoveFromSet( SetClass *set );
 
-	// TODO identity: slots 67 to 72. A plain nebula fills its whole set, so
-	// its answers are constants; MetaNebula overrides 68 to 72 with tests
-	// against its spheres.
+	// Slots 67 to 72 (names of 68 to 72 invented, from what MetaNebula's
+	// overrides compute; TODO identity: slot 67, which nothing shows the use
+	// of). A plain nebula fills its whole set, so its answers are constants;
+	// MetaNebula overrides 68 to 72 with tests against its spheres.
 	// FUNCTION: STBC 0x00440700 ?VirtualSlot67@Nebula@@UAE_NXZ @game/UtopiaModule
 	virtual bool	VirtualSlot67( void ) { return false; }
 	// how far the camera sees; MetaNebula sets the fog of the set from it
-	virtual float	VirtualSlot68( NiCamera *camera );
+	virtual float	GetFogDistance( NiCamera *camera );
 	// whether the points are within sight of each other
-	// FUNCTION: STBC 0x00440710 ?VirtualSlot69@Nebula@@UAEHPAVNiPoint3@@0@Z @game/UtopiaModule
-	virtual int		VirtualSlot69( NiPoint3 *end, NiPoint3 *start ) {
+	// FUNCTION: STBC 0x00440710 ?CanSee@Nebula@@UAE_NPAVNiPoint3@@0@Z @game/UtopiaModule
+	virtual bool	CanSee( NiPoint3 *end, NiPoint3 *start ) {
 		return ( *end - *start ).Length() < visibility;
 	}
 	// the distance from the point (70) or the sphere (71) to the nebula
-	// FUNCTION: STBC 0x00440770 ?VirtualSlot70@Nebula@@UAEMPAVNiPoint3@@@Z @game/UtopiaModule
-	virtual float	VirtualSlot70( NiPoint3 *point ) { return 0.0f; }
-	// FUNCTION: STBC 0x00440760 ?VirtualSlot71@Nebula@@UAEMPAVNiBound@@@Z @game/UtopiaModule
-	virtual float	VirtualSlot71( NiBound *bound ) { return 0.0f; }
+	// FUNCTION: STBC 0x00440770 ?GetDistanceToPoint@Nebula@@UAEMPAVNiPoint3@@@Z @game/UtopiaModule
+	virtual float	GetDistanceToPoint( NiPoint3 *point ) { return 0.0f; }
+	// FUNCTION: STBC 0x00440760 ?GetDistanceToBound@Nebula@@UAEMPAVNiBound@@@Z @game/UtopiaModule
+	virtual float	GetDistanceToBound( NiBound *bound ) { return 0.0f; }
 	// where a line from start to end comes into the nebula
-	// FUNCTION: STBC 0x00440780 ?VirtualSlot72@Nebula@@UAE_NPAVNiPoint3@@00@Z @game/UtopiaModule
-	virtual bool	VirtualSlot72( NiPoint3 *start, NiPoint3 *end, NiPoint3 *entry ) {
+	// FUNCTION: STBC 0x00440780 ?GetEntryPoint@Nebula@@UAE_NPAVNiPoint3@@00@Z @game/UtopiaModule
+	virtual bool	GetEntryPoint( NiPoint3 *start, NiPoint3 *end, NiPoint3 *entry ) {
 		*entry = *start;
 		return true;
 	}

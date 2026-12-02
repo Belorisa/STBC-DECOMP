@@ -37,7 +37,7 @@
 class TGSound;
 
 // GetObjType's value for a ScriptObject.
-#define SCRIPTOBJECT_TYPE		0x80CD
+#define CT_SCRIPT_OBJECT		0x80CD
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class ScriptObject : public TGEventHandlerObject {
@@ -49,8 +49,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -120,7 +120,7 @@ Derived classes inline it into their own IsTypeOf.
 */
 // FUNCTION: STBC 0x00409de0 @game/ScriptObject
 inline bool ScriptObject::IsTypeOf( int type ) {
-	if ( type == SCRIPTOBJECT_TYPE ) {
+	if ( type == CT_SCRIPT_OBJECT ) {
 		return true;
 	}
 	return TGEventHandlerObject::IsTypeOf( type );

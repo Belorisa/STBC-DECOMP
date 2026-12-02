@@ -25,22 +25,22 @@
 #include "NiTextKey.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiTextKeyExtraDataLoadRecord
-
-The record CreateObject hands the stream, under a vtable of its own
-(0x8982B8). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x796FB0 ??_GNiTextKeyExtraDataLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x796FD0 ??1NiTextKeyExtraDataLoadRecord@@UAE@XZ
-class NiTextKeyExtraDataLoadRecord : public NiExtraDataLoadRecord {
-};
-
 // FUNCTION: STBC 0x7974F0 ??_GNiTextKeyExtraData@@UAEPAXI@Z
 class NiTextKeyExtraData : public NiExtraData {
 public:
+	/*
+	================
+	NiTextKeyExtraData::LinkRecord
+
+	The record CreateFromStream hands the stream, under a vtable of its own
+	(0x8982B8). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x796FB0 ??_GLinkRecord@NiTextKeyExtraData@@UAEPAXI@Z
+	// FUNCTION: STBC 0x796FD0 ??1LinkRecord@NiTextKeyExtraData@@UAE@XZ
+	class LinkRecord : public NiExtraData::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x7974E0 ?GetRTTI@NiTextKeyExtraData@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -66,8 +66,8 @@ public:
 	NiTextKey *				GetKeys( unsigned int &numKeys_ ) const { numKeys_ = numKeys; return keys; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

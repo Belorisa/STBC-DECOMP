@@ -1,6 +1,7 @@
 // NiBezierPatch.cpp -- Bezier surface patches of an NiBezierMesh
 
 #include "NiRTLib.h"
+#include <assert.h>
 #include "NiStream.h"
 #include "NiBezierPatch.h"
 #include "NiTriShapeData.h"
@@ -16,38 +17,38 @@
 #include "NiTriBasedGeom.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00834c00 _$E275
+// FUNCTION: STBC 0x00834c00 _$E274
 // FUNCTION: STBC 0x008321e0 _$E17
 // FUNCTION: STBC 0x00832200 _$E15
 // FUNCTION: STBC 0x00832210 _$E23
 // FUNCTION: STBC 0x00832230 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00832320 _$E255
-// FUNCTION: STBC 0x00832340 _$E252
-// FUNCTION: STBC 0x008324b0 _$E260
-// FUNCTION: STBC 0x008324d0 _$E258
+// FUNCTION: STBC 0x00832320 _$E252
+// FUNCTION: STBC 0x00832340 _$E249
+// FUNCTION: STBC 0x008324b0 _$E257
+// FUNCTION: STBC 0x008324d0 _$E255
 // FUNCTION: STBC 0x00832170 _$E37
 // FUNCTION: STBC 0x00832180 _$E41
 // FUNCTION: STBC 0x00832190 _$E45
 // FUNCTION: STBC 0x008321a0 _$E49
 // FUNCTION: STBC 0x008321b0 _$E53
-// FUNCTION: STBC 0x008321c0 _$E177
-// FUNCTION: STBC 0x008321d0 _$E209
-// FUNCTION: STBC 0x00832240 _$E119
-// FUNCTION: STBC 0x00832250 _$E132
-// FUNCTION: STBC 0x00832260 _$E214
-// FUNCTION: STBC 0x00832270 _$E219
-// FUNCTION: STBC 0x00832280 _$E223
-// FUNCTION: STBC 0x00832290 _$E227
-// FUNCTION: STBC 0x008322a0 _$E234
-// FUNCTION: STBC 0x008322b0 _$E185
-// FUNCTION: STBC 0x008322c0 _$E245
-// FUNCTION: STBC 0x008322d0 _$E189
-// FUNCTION: STBC 0x008322e0 _$E249
-// FUNCTION: STBC 0x008322f0 _$E193
-// FUNCTION: STBC 0x00832300 _$E197
-// FUNCTION: STBC 0x00832310 _$E205
+// FUNCTION: STBC 0x008321c0 _$E75
+// FUNCTION: STBC 0x008321d0 _$E108
+// FUNCTION: STBC 0x00832240 _$E115
+// FUNCTION: STBC 0x00832250 _$E128
+// FUNCTION: STBC 0x00832260 _$E133
+// FUNCTION: STBC 0x00832270 _$E216
+// FUNCTION: STBC 0x00832280 _$E220
+// FUNCTION: STBC 0x00832290 _$E224
+// FUNCTION: STBC 0x008322a0 _$E231
+// FUNCTION: STBC 0x008322b0 _$E87
+// FUNCTION: STBC 0x008322c0 _$E239
+// FUNCTION: STBC 0x008322d0 _$E91
+// FUNCTION: STBC 0x008322e0 _$E246
+// FUNCTION: STBC 0x008322f0 _$E95
+// FUNCTION: STBC 0x00832300 _$E99
+// FUNCTION: STBC 0x00832310 _$E104
 
 // DATA: STBC 0x9B2F98 ?rtti@NiBezierPatch@@2VNiRTTI@@B
 const NiRTTI NiBezierPatch::rtti( "NiBezierPatch", &NiAVObject::rtti );
@@ -55,34 +56,34 @@ const NiRTTI NiBezierPatch::rtti( "NiBezierPatch", &NiAVObject::rtti );
 // the evaluator for each combination of SETS_ bits
 // DATA: STBC 0x979904 ?evaluators@NiBezierPatch@@1PAP81@AEIMM@ZA
 unsigned int ( NiBezierPatch::*NiBezierPatch::evaluators[16] )( float u, float v ) = {
-	&NiBezierPatch::Unknown851330,
-	&NiBezierPatch::Unknown851400,
-	&NiBezierPatch::Unknown851620,
-	&NiBezierPatch::Unknown851840,
-	&NiBezierPatch::Unknown851B80,
-	&NiBezierPatch::Unknown851D90,
-	&NiBezierPatch::Unknown852130,
-	&NiBezierPatch::Unknown8524D0,
-	&NiBezierPatch::Unknown852980,
-	&NiBezierPatch::Unknown852A80,
-	&NiBezierPatch::Unknown852CD0,
-	&NiBezierPatch::Unknown852F00,
-	&NiBezierPatch::Unknown853260,
-	&NiBezierPatch::Unknown8534B0,
-	&NiBezierPatch::Unknown853870,
-	&NiBezierPatch::Unknown853C20,
+	&NiBezierPatch::EvaluateP,
+	&NiBezierPatch::EvaluatePT,
+	&NiBezierPatch::EvaluatePC,
+	&NiBezierPatch::EvaluatePTC,
+	&NiBezierPatch::EvaluatePN,
+	&NiBezierPatch::EvaluatePNT,
+	&NiBezierPatch::EvaluatePNC,
+	&NiBezierPatch::EvaluatePNTC,
+	&NiBezierPatch::EvaluateIndexedP,
+	&NiBezierPatch::EvaluateIndexedPT,
+	&NiBezierPatch::EvaluateIndexedPC,
+	&NiBezierPatch::EvaluateIndexedPTC,
+	&NiBezierPatch::EvaluateIndexedPN,
+	&NiBezierPatch::EvaluateIndexedPNT,
+	&NiBezierPatch::EvaluateIndexedPNC,
+	&NiBezierPatch::EvaluateIndexedPNTC,
 };
 
 /*
 ================
-NiBezierPatch::Register
+NiBezierPatch::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x832360 ?Register@NiBezierPatch@@SAHXZ
+// FUNCTION: STBC 0x832360 ?RegisterLoader@NiBezierPatch@@SAHXZ
 NiImplementRegister( NiBezierPatch )
 
-// DATA: STBC 0x9B2F80 ?vertexCache@@3VNiBezierVertexCacheOwner@@A
-NiBezierVertexCacheOwner vertexCache;
+// DATA: STBC 0x9B2F80 ?vertexCache@@3VNiBezierHashOwner@@A
+NiBezierHashOwner vertexCache;
 
 /*
 ================
@@ -92,38 +93,35 @@ A patch on the mesh's arrays, which it does not own.
 ================
 */
 // FUNCTION: STBC 0x8324F0 ??0NiBezierPatch@@QAE@GGPAVNiPoint3@@PAVNiPoint2@@PAVNiColorA@@_N@Z
-NiBezierPatch::NiBezierPatch( unsigned short degree_, unsigned short controlPointCount_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool unknown08 ) {
+NiBezierPatch::NiBezierPatch( unsigned short degree_, unsigned short controlPointCount_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool computeNormals ) {
+	assert( degree_ >= 2 && controlPointCount_ >= 3 && vertices_ );
 	degree = degree_;
 	controlPointCount = controlPointCount_;
-	unknownD6 = controlPointCount_;
-	unknownE4 = 0;
-	vertices = vertices_;
-	textures = textures_;
+	ctrlArraySize = controlPointCount_;
+	ctrlIndex = 0;
+	ctrlPoint = vertices_;
+	ctrlTexture = textures_;
 	if ( textures_ ) {
 		textureSets = 1;
 	} else {
 		textureSets = 0;
 	}
-	colors = colors_;
-	if ( unknown08 ) {
-		flags |= UNKNOWN_08_MASK;
-	} else {
-		flags &= ~UNKNOWN_08_MASK;
-	}
-	SetUnknown10( 0 );
+	ctrlColor = colors_;
+	SetComputeNormals( computeNormals );
+	SetAdaptive( 0 );
 	level = 0;
-	unknownF8 = 0.1f;
-	unknownFC = 4.0f;
+	flatnessTolerance = 0.1f;
+	screenTolerance = 4.0f;
 	weights = new float[controlPointCount];
-	uDerivatives = new float[controlPointCount];
-	vDerivatives = new float[controlPointCount];
-	unknown128 = 0;
+	duWeight = new float[controlPointCount];
+	dvWeight = new float[controlPointCount];
+	lodCamera = 0;
 	positions = 0;
 	normals = 0;
 	textureCoordinates = 0;
 	vertexColors = 0;
 	triangles = 0;
-	unknown11C = 0;
+	setFlags = 0;
 	worldPositions = 0;
 	worldNormals = 0;
 	worldSetsStale = false;
@@ -133,42 +131,39 @@ NiBezierPatch::NiBezierPatch( unsigned short degree_, unsigned short controlPoin
 ================
 NiBezierPatch::NiBezierPatch
 
-A patch that owns unknownE4 (TODO identity).
+A patch that owns ctrlIndex (TODO identity).
 ================
 */
 // FUNCTION: STBC 0x8326D0 ??0NiBezierPatch@@QAE@GGPAGPAVNiPoint3@@PAVNiPoint2@@PAVNiColorA@@_NG@Z
-NiBezierPatch::NiBezierPatch( unsigned short degree_, unsigned short controlPointCount_, unsigned short *unknownE4_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool unknown08, unsigned short unknownD6_ ) {
+NiBezierPatch::NiBezierPatch( unsigned short degree_, unsigned short controlPointCount_, unsigned short *ctrlIndex_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool computeNormals, unsigned short ctrlArraySize_ ) {
+	assert( degree_ >= 2 && controlPointCount_ >= 3 && vertices_ && ctrlIndex_ );
 	degree = degree_;
 	controlPointCount = controlPointCount_;
-	unknownD6 = unknownD6_;
-	unknownE4 = unknownE4_;
-	vertices = vertices_;
-	textures = textures_;
+	ctrlArraySize = ctrlArraySize_;
+	ctrlIndex = ctrlIndex_;
+	ctrlPoint = vertices_;
+	ctrlTexture = textures_;
 	if ( textures_ ) {
 		textureSets = 1;
 	} else {
 		textureSets = 0;
 	}
-	colors = colors_;
-	if ( unknown08 ) {
-		flags |= UNKNOWN_08_MASK;
-	} else {
-		flags &= ~UNKNOWN_08_MASK;
-	}
-	SetUnknown10( 0 );
+	ctrlColor = colors_;
+	SetComputeNormals( computeNormals );
+	SetAdaptive( 0 );
 	level = 0;
-	unknownF8 = 0.1f;
-	unknownFC = 4.0f;
+	flatnessTolerance = 0.1f;
+	screenTolerance = 4.0f;
 	weights = new float[controlPointCount];
-	uDerivatives = new float[controlPointCount];
-	vDerivatives = new float[controlPointCount];
-	unknown128 = 0;
+	duWeight = new float[controlPointCount];
+	dvWeight = new float[controlPointCount];
+	lodCamera = 0;
 	positions = 0;
 	normals = 0;
 	textureCoordinates = 0;
 	vertexColors = 0;
 	triangles = 0;
-	unknown11C = 0;
+	setFlags = 0;
 	worldPositions = 0;
 	worldNormals = 0;
 	worldSetsStale = false;
@@ -183,29 +178,29 @@ NiBezierPatch::NiBezierPatch
 NiBezierPatch::NiBezierPatch() {
 	degree = 0;
 	controlPointCount = 0;
-	unknownD6 = 0;
+	ctrlArraySize = 0;
 	textureSets = 0;
-	unknownE4 = 0;
-	vertices = 0;
-	textures = 0;
-	colors = 0;
+	ctrlIndex = 0;
+	ctrlPoint = 0;
+	ctrlTexture = 0;
+	ctrlColor = 0;
+	SetComputeNormals( false );
 	weights = 0;
-	uDerivatives = 0;
-	vDerivatives = 0;
-	flags &= ~UNKNOWN_08_MASK;
-	SetUnknown10( 0 );
+	duWeight = 0;
+	dvWeight = 0;
+	SetAdaptive( 0 );
 	level = 0;
-	unknownF8 = 0.1f;
-	unknownFC = 4.0f;
+	flatnessTolerance = 0.1f;
+	screenTolerance = 4.0f;
 	vertexCount = 0;
-	unknown128 = 0;
+	lodCamera = 0;
 	positions = 0;
 	normals = 0;
 	textureCoordinates = 0;
 	vertexColors = 0;
 	triangleCount = 0;
 	triangles = 0;
-	unknown11C = 0;
+	setFlags = 0;
 	worldSetsStale = false;
 	worldPositions = 0;
 	worldNormals = 0;
@@ -215,18 +210,18 @@ NiBezierPatch::NiBezierPatch() {
 ================
 NiBezierPatch::~NiBezierPatch
 
-The patch owns unknownE4 when it has one, else the control arrays; the
+The patch owns ctrlIndex when it has one, else the control arrays; the
 triangle data gives up the tessellated sets before it is released.
 ================
 */
 // FUNCTION: STBC 0x8329C0
 NiBezierPatch::~NiBezierPatch() {
-	if ( unknownE4 ) {
-		delete [] unknownE4;
+	if ( ctrlIndex ) {
+		delete [] ctrlIndex;
 	} else {
-		delete [] vertices;
-		delete [] textures;
-		delete [] colors;
+		delete [] ctrlPoint;
+		delete [] ctrlTexture;
+		delete [] ctrlColor;
 	}
 
 	delete positions;
@@ -238,8 +233,8 @@ NiBezierPatch::~NiBezierPatch() {
 	delete worldNormals;
 
 	delete [] weights;
-	delete [] uDerivatives;
-	delete [] vDerivatives;
+	delete [] duWeight;
+	delete [] dvWeight;
 
 	if ( data ) {
 		data->SetData( 0 );
@@ -255,21 +250,22 @@ NiBezierPatch::SetArrays
 */
 // FUNCTION: STBC 0x832BC0
 void NiBezierPatch::SetArrays( NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_ ) {
-	vertices = vertices_;
-	textures = textures_;
-	colors = colors_;
+	assert( ctrlIndex );
+	ctrlPoint = vertices_;
+	ctrlTexture = textures_;
+	ctrlColor = colors_;
 }
 
 /*
 ================
-NiBezierPatch::SetUnknown10
+NiBezierPatch::SetAdaptive
 ================
 */
 // FUNCTION: STBC 0x832BF0
-void NiBezierPatch::SetUnknown10( int unknown10 ) {
-	if ( unknown10 != ( ( flags >> UNKNOWN_10_POS ) & 1 ) ) {
-		flags = ( flags & ~UNKNOWN_10_MASK ) | ( unknown10 << UNKNOWN_10_POS );
-		Unknown8330E0( level );
+void NiBezierPatch::SetAdaptive( int adaptive ) {
+	if ( adaptive != ( ( flags >> ADAPTIVE_POS ) & 1 ) ) {
+		flags = ( flags & ~ADAPTIVE_MASK ) | ( adaptive << ADAPTIVE_POS );
+		Tessellate( level );
 	}
 }
 
@@ -290,66 +286,66 @@ void NiBezierPatch::CreateSets() {
 	delete worldPositions;
 	delete worldNormals;
 
-	positions = new NiTSet<NiPoint3>( vertexCount, 2 );
-	worldPositions = new NiTSet<NiPoint3>( vertexCount, 2 );
+	positions = new NiTSimpleArray<NiPoint3>( vertexCount, 2 );
+	worldPositions = new NiTSimpleArray<NiPoint3>( vertexCount, 2 );
 
-	unknown11C = 0;
-	if ( textures ) {
-		unknown11C |= SETS_TEXTURES;
-		textureCoordinates = new NiBezierTextureSets( textureSets, vertexCount, 2 );
+	setFlags = 0;
+	if ( ctrlTexture ) {
+		setFlags |= SETS_TEXTURES;
+		textureCoordinates = new NiTSimpleMultArray<NiPoint2>( textureSets, vertexCount, 2 );
 	} else {
 		textureCoordinates = 0;
 	}
-	if ( colors ) {
-		unknown11C |= SETS_COLORS;
-		vertexColors = new NiTSet<NiColorA>( vertexCount, 2 );
+	if ( ctrlColor ) {
+		setFlags |= SETS_COLORS;
+		vertexColors = new NiTSimpleArray<NiColorA>( vertexCount, 2 );
 	} else {
 		vertexColors = 0;
 	}
-	if ( GetUnknown08() ) {
-		unknown11C |= SETS_NORMALS;
-		normals = new NiTSet<NiPoint3>( vertexCount, 2 );
-		worldNormals = new NiTSet<NiPoint3>( vertexCount, 2 );
+	if ( GetComputeNormals() ) {
+		setFlags |= SETS_NORMALS;
+		normals = new NiTSimpleArray<NiPoint3>( vertexCount, 2 );
+		worldNormals = new NiTSimpleArray<NiPoint3>( vertexCount, 2 );
 	} else {
 		normals = 0;
 		worldNormals = 0;
 	}
-	if ( unknownE4 ) {
-		unknown11C |= SETS_UNKNOWN_E4;
+	if ( ctrlIndex ) {
+		setFlags |= SETS_INDEXED;
 	}
-	unknown120 = evaluators[unknown11C];
+	evaluator = evaluators[setFlags];
 
 	unsigned short indexCount = triangleCount * 3;
-	triangles = new NiTSet<unsigned short>( indexCount, 2 );
+	triangles = new NiTSimpleArray<unsigned short>( indexCount, 2 );
 }
 
 /*
 ================
-NiBezierPatch::VirtualSlot39
+NiBezierPatch::SetLevel
 ================
 */
 // FUNCTION: STBC 0x8330A0
-void NiBezierPatch::VirtualSlot39( unsigned char level_ ) {
-	if ( level == level_ || level_ > VirtualSlot40() ) {
+void NiBezierPatch::SetLevel( unsigned char level_ ) {
+	if ( level == level_ || level_ > GetMaxLevel() ) {
 		return;
 	}
 
-	Unknown8330E0( level_ );
+	Tessellate( level_ );
 	level = level_;
 }
 
 /*
 ================
-NiBezierPatch::VirtualSlot43
+NiBezierPatch::ComputeWeights
 ================
 */
 // FUNCTION: STBC 0x8330D0
-void NiBezierPatch::VirtualSlot43( float, float ) {
+void NiBezierPatch::ComputeWeights( float, float ) {
 }
 
 /*
 ================
-NiBezierPatch::Unknown8330E0
+NiBezierPatch::Tessellate
 
 Tessellates at the level by the tessellator the patch's flag picks, then
 hands the sets to the triangle data: a new one on the first call, else the
@@ -357,11 +353,11 @@ arrays of the one the patch has.
 ================
 */
 // FUNCTION: STBC 0x8330E0
-void NiBezierPatch::Unknown8330E0( unsigned char level_ ) {
-	if ( !( flags & UNKNOWN_10_MASK ) ) {
-		VirtualSlot44( level_ );
+void NiBezierPatch::Tessellate( unsigned char level_ ) {
+	if ( !( flags & ADAPTIVE_MASK ) ) {
+		TessellateUniform( level_ );
 	} else {
-		VirtualSlot45( level_ );
+		TessellateAdaptive( level_ );
 	}
 
 	if ( !data ) {
@@ -412,39 +408,39 @@ void NiBezierPatch::Unknown8330E0( unsigned char level_ ) {
 
 /*
 ================
-NiBezierPatch::VirtualSlot44
+NiBezierPatch::TessellateUniform
 ================
 */
 // FUNCTION: STBC 0x8332F0
-void NiBezierPatch::VirtualSlot44( unsigned char ) {
+void NiBezierPatch::TessellateUniform( unsigned char ) {
 }
 
 /*
 ================
-NiBezierPatch::VirtualSlot45
+NiBezierPatch::TessellateAdaptive
 ================
 */
 // FUNCTION: STBC 0x833300
-void NiBezierPatch::VirtualSlot45( unsigned char ) {
+void NiBezierPatch::TessellateAdaptive( unsigned char ) {
 }
 
 /*
 ================
-NiBezierPatch::VirtualSlot46
+NiBezierPatch::ExceedsFlatnessTolerance
 ================
 */
 // FUNCTION: STBC 0x833310
-bool NiBezierPatch::VirtualSlot46( unsigned short, unsigned short, unsigned short, unsigned short ) {
+bool NiBezierPatch::ExceedsFlatnessTolerance( unsigned short, unsigned short, unsigned short, unsigned short ) {
 	return false;
 }
 
 /*
 ================
-NiBezierPatch::VirtualSlot42
+NiBezierPatch::IsEdgeSplit
 ================
 */
 // FUNCTION: STBC 0x833320
-bool NiBezierPatch::VirtualSlot42( unsigned short, unsigned short, unsigned char, unsigned char, unsigned char, short ) {
+bool NiBezierPatch::IsEdgeSplit( unsigned short, unsigned short, unsigned char, unsigned char, unsigned char, short ) {
 	return false;
 }
 
@@ -504,7 +500,7 @@ void NiBezierPatch::UpdateWorldData() {
 
 /*
 ================
-NiBezierPatch::VirtualSlot35
+NiBezierPatch::OnPreDisplay
 
 Passes the call on to the controllers, keeps the first camera, brings the
 world sets up to date and hands the patch's properties and lights to the
@@ -512,10 +508,10 @@ camera's renderer.
 ================
 */
 // FUNCTION: STBC 0x8333E0
-void NiBezierPatch::VirtualSlot35( NiCamera *camera ) {
-	NiAVObject::VirtualSlot35( camera );
-	if ( !unknown128 ) {
-		unknown128 = camera;
+void NiBezierPatch::OnPreDisplay( NiCamera *camera ) {
+	NiAVObject::OnPreDisplay( camera );
+	if ( !lodCamera ) {
+		lodCamera = camera;
 	}
 	if ( worldSetsStale ) {
 		UpdateWorldSets();
@@ -541,10 +537,10 @@ void NiBezierPatch::Display( NiCamera *camera ) {
 	assert( renderer );
 	// BUG: registers the camera with the sorter, not the patch; it compiles
 	// because RegisterObject takes any NiAVObject
-	if ( !renderer->RegisterObject( camera ) ) {
-		camera->UpdateActivePlanes();
-		renderer->VirtualSlot42( GetWorldTranslate(), GetWorldRotate(), GetWorldScale() );
-		renderer->VirtualSlot45( data, GetWorldBound() );
+	if ( !renderer->SortObject( camera ) ) {
+		camera->UpdateRenderClipPlanes();
+		renderer->SetModelTransform( GetWorldTranslate(), GetWorldRotate(), GetWorldScale() );
+		renderer->RenderShape( data, GetWorldBound() );
 	}
 }
 
@@ -609,7 +605,7 @@ NiBezierPatch::VirtualSlot32
 ================
 */
 // FUNCTION: STBC 0x8336F0
-bool NiBezierPatch::TestCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
+bool NiBezierPatch::TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
 	assert( 0 );
 	return false;
 }
@@ -641,7 +637,7 @@ bool NiBezierPatch::FindIntersections( const NiPoint3 &origin, const NiPoint3 &d
 	if ( pick.GetObserveAppCullFlag() && GetAppCulled() ) {
 		return false;
 	}
-	if ( !TestRayBound( origin, dir ) ) {
+	if ( !FindBoundIntersect( origin, dir ) ) {
 		return false;
 	}
 
@@ -739,7 +735,7 @@ NiObject *NiBezierPatch::CreateClone() {
 ================
 NiBezierPatch::CopyMembers
 
-The clone gets its own copies of the control arrays: of unknownE4 alone
+The clone gets its own copies of the control arrays: of ctrlIndex alone
 when the patch owns it, else of the vertex, texture coordinate and color
 arrays, and always of the three word arrays.
 ================
@@ -751,43 +747,50 @@ void NiBezierPatch::CopyMembers( NiBezierPatch *dest ) {
 	dest->degree = degree;
 	dest->controlPointCount = controlPointCount;
 	dest->textureSets = textureSets;
-	dest->unknownD6 = unknownD6;
+	dest->ctrlArraySize = ctrlArraySize;
 	dest->level = level;
 
-	if ( unknownE4 ) {
-		dest->unknownE4 = new unsigned short[controlPointCount];
-		memcpy( dest->unknownE4, unknownE4, controlPointCount * sizeof( unsigned short ) );
+	if ( ctrlIndex ) {
+		dest->ctrlIndex = new unsigned short[controlPointCount];
+		assert( dest->ctrlIndex );
+		memcpy( dest->ctrlIndex, ctrlIndex, controlPointCount * sizeof( unsigned short ) );
 	} else {
-		dest->vertices = new NiPoint3[controlPointCount];
-		memcpy( dest->vertices, vertices, controlPointCount * sizeof( NiPoint3 ) );
-		if ( textures ) {
-			dest->textures = new NiPoint2[controlPointCount];
-			memcpy( dest->textures, textures, controlPointCount * sizeof( NiPoint2 ) );
+		dest->ctrlPoint = new NiPoint3[controlPointCount];
+		assert( dest->ctrlPoint );
+		memcpy( dest->ctrlPoint, ctrlPoint, controlPointCount * sizeof( NiPoint3 ) );
+		if ( ctrlTexture ) {
+			dest->ctrlTexture = new NiPoint2[controlPointCount];
+			assert( dest->ctrlTexture );
+			memcpy( dest->ctrlTexture, ctrlTexture, controlPointCount * sizeof( NiPoint2 ) );
 		}
-		if ( colors ) {
-			dest->colors = new NiColorA[controlPointCount];
-			memcpy( dest->colors, colors, controlPointCount * sizeof( NiColorA ) );
+		if ( ctrlColor ) {
+			dest->ctrlColor = new NiColorA[controlPointCount];
+			assert( dest->ctrlColor );
+			memcpy( dest->ctrlColor, ctrlColor, controlPointCount * sizeof( NiColorA ) );
 		}
 	}
 
 	dest->weights = new float[controlPointCount];
+	assert( dest->weights );
 	memcpy( dest->weights, weights, controlPointCount * sizeof( float ) );
-	dest->uDerivatives = new float[controlPointCount];
-	memcpy( dest->uDerivatives, uDerivatives, controlPointCount * sizeof( float ) );
-	dest->vDerivatives = new float[controlPointCount];
-	memcpy( dest->vDerivatives, vDerivatives, controlPointCount * sizeof( float ) );
+	dest->duWeight = new float[controlPointCount];
+	assert( dest->duWeight );
+	memcpy( dest->duWeight, duWeight, controlPointCount * sizeof( float ) );
+	dest->dvWeight = new float[controlPointCount];
+	assert( dest->dvWeight );
+	memcpy( dest->dvWeight, dvWeight, controlPointCount * sizeof( float ) );
 }
 
 /*
 ================
-NiBezierPatch::CreateObject
+NiBezierPatch::CreateFromStream
 
 A patch is created only through its derived classes; the stream gets
 nothing from this one.
 ================
 */
 // FUNCTION: STBC 0x834570
-void NiBezierPatch::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiBezierPatch::CreateFromStream( NiStream &stream, NiObject *&object ) {
 }
 
 /*
@@ -795,7 +798,7 @@ void NiBezierPatch::CreateObject( NiStream &stream, NiObject *&object ) {
 NiBezierPatch::LoadBinary
 
 The texture coordinates and colors are read as arrays of floats. The
-pointers are read as presence flags: unknownE4 alone when it was
+pointers are read as presence flags: ctrlIndex alone when it was
 saved, else the vertex array and the optional texture coordinates and
 colors. The three word arrays are allocated, not read.
 ================
@@ -807,34 +810,34 @@ void NiBezierPatch::LoadBinary( NiStream &stream ) {
 	NiStreamLoadBinary( stream, degree );
 	NiStreamLoadBinary( stream, controlPointCount );
 	NiStreamLoadBinary( stream, textureSets );
-	NiStreamLoadBinary( stream, unknownD6 );
+	NiStreamLoadBinary( stream, ctrlArraySize );
 	NiStreamLoadBinary( stream, level );
 
-	NiStreamLoadBinary( stream, unknownE4 );
-	if ( unknownE4 ) {
-		unknownE4 = new unsigned short[controlPointCount];
-		NiStreamLoadBinary( stream, unknownE4, controlPointCount );
+	NiStreamLoadBinary( stream, ctrlIndex );
+	if ( ctrlIndex ) {
+		ctrlIndex = new unsigned short[controlPointCount];
+		NiStreamLoadBinary( stream, ctrlIndex, controlPointCount );
 	} else {
-		vertices = new NiPoint3[controlPointCount];
-		NiStreamLoadBinary( stream, &vertices->x, controlPointCount * 3 );
+		ctrlPoint = new NiPoint3[controlPointCount];
+		NiStreamLoadBinary( stream, &ctrlPoint->x, controlPointCount * 3 );
 
-		NiStreamLoadBinary( stream, textures );
-		if ( textures ) {
+		NiStreamLoadBinary( stream, ctrlTexture );
+		if ( ctrlTexture ) {
 			textureSets = 1;
-			textures = new NiPoint2[controlPointCount];
-			NiStreamLoadBinary( stream, &textures->x, controlPointCount * 2 );
+			ctrlTexture = new NiPoint2[controlPointCount];
+			NiStreamLoadBinary( stream, &ctrlTexture->x, controlPointCount * 2 );
 		}
 
-		NiStreamLoadBinary( stream, colors );
-		if ( colors ) {
-			colors = new NiColorA[controlPointCount];
-			NiStreamLoadBinary( stream, &colors->r, controlPointCount * 4 );
+		NiStreamLoadBinary( stream, ctrlColor );
+		if ( ctrlColor ) {
+			ctrlColor = new NiColorA[controlPointCount];
+			NiStreamLoadBinary( stream, &ctrlColor->r, controlPointCount * 4 );
 		}
 	}
 
 	weights = new float[controlPointCount];
-	uDerivatives = new float[controlPointCount];
-	vDerivatives = new float[controlPointCount];
+	duWeight = new float[controlPointCount];
+	dvWeight = new float[controlPointCount];
 }
 
 /*
@@ -871,25 +874,25 @@ void NiBezierPatch::SaveBinary( NiStream &stream ) {
 	NiStreamSaveBinary( stream, degree );
 	NiStreamSaveBinary( stream, controlPointCount );
 	NiStreamSaveBinary( stream, textureSets );
-	NiStreamSaveBinary( stream, unknownD6 );
+	NiStreamSaveBinary( stream, ctrlArraySize );
 	NiStreamSaveBinary( stream, level );
 
-	NiStreamSaveBinary( stream, unknownE4 );
-	if ( unknownE4 ) {
-		NiStreamSaveBinary( stream, unknownE4, controlPointCount );
+	NiStreamSaveBinary( stream, ctrlIndex );
+	if ( ctrlIndex ) {
+		NiStreamSaveBinary( stream, ctrlIndex, controlPointCount );
 		return;
 	}
 
-	NiStreamSaveBinary( stream, (float *)vertices, controlPointCount * 3 );
+	NiStreamSaveBinary( stream, (float *)ctrlPoint, controlPointCount * 3 );
 
-	NiStreamSaveBinary( stream, textures );
-	if ( textures ) {
-		NiStreamSaveBinary( stream, (float *)textures, controlPointCount * 2 );
+	NiStreamSaveBinary( stream, ctrlTexture );
+	if ( ctrlTexture ) {
+		NiStreamSaveBinary( stream, (float *)ctrlTexture, controlPointCount * 2 );
 	}
 
-	NiStreamSaveBinary( stream, colors );
-	if ( colors ) {
-		NiStreamSaveBinary( stream, (float *)colors, controlPointCount * 4 );
+	NiStreamSaveBinary( stream, ctrlColor );
+	if ( ctrlColor ) {
+		NiStreamSaveBinary( stream, (float *)ctrlColor, controlPointCount * 4 );
 	}
 }
 
@@ -897,7 +900,7 @@ void NiBezierPatch::SaveBinary( NiStream &stream ) {
 ================
 NiBezierPatch::IsEqual
 
-When the patches own unknownE4, only it is compared; otherwise the control
+When the patches own ctrlIndex, only it is compared; otherwise the control
 vertices and the optional texture coordinates and colors.
 ================
 */
@@ -909,51 +912,51 @@ bool NiBezierPatch::IsEqual( NiObject *object ) {
 
 	NiBezierPatch *patch = (NiBezierPatch *)object;
 	if ( degree != patch->degree
-		|| ( flags & UNKNOWN_10_MASK ) != ( patch->flags & UNKNOWN_10_MASK )
+		|| ( flags & ADAPTIVE_MASK ) != ( patch->flags & ADAPTIVE_MASK )
 		|| controlPointCount != patch->controlPointCount
-		|| GetUnknown08() != patch->GetUnknown08()
+		|| GetComputeNormals() != patch->GetComputeNormals()
 		|| textureSets != patch->textureSets
-		|| unknownD6 != patch->unknownD6
+		|| ctrlArraySize != patch->ctrlArraySize
 		|| level != patch->level ) {
 		return false;
 	}
 
-	if ( ( unknownE4 && !patch->unknownE4 ) || ( !unknownE4 && patch->unknownE4 ) ) {
+	if ( ( ctrlIndex && !patch->ctrlIndex ) || ( !ctrlIndex && patch->ctrlIndex ) ) {
 		return false;
 	}
 
 	unsigned short i;
-	if ( unknownE4 ) {
+	if ( ctrlIndex ) {
 		for ( i = 0; i < controlPointCount; i++ ) {
-			if ( unknownE4[i] != patch->unknownE4[i] ) {
+			if ( ctrlIndex[i] != patch->ctrlIndex[i] ) {
 				return false;
 			}
 		}
 		return true;
 	}
 
-	if ( ( textures && !patch->textures ) || ( !textures && patch->textures ) ) {
+	if ( ( ctrlTexture && !patch->ctrlTexture ) || ( !ctrlTexture && patch->ctrlTexture ) ) {
 		return false;
 	}
-	if ( ( colors && !patch->colors ) || ( !colors && patch->colors ) ) {
+	if ( ( ctrlColor && !patch->ctrlColor ) || ( !ctrlColor && patch->ctrlColor ) ) {
 		return false;
 	}
 
 	for ( i = 0; i < controlPointCount; i++ ) {
-		if ( vertices[i] != patch->vertices[i] ) {
+		if ( ctrlPoint[i] != patch->ctrlPoint[i] ) {
 			return false;
 		}
 	}
-	if ( textures ) {
+	if ( ctrlTexture ) {
 		for ( i = 0; i < controlPointCount; i++ ) {
-			if ( textures[i] != patch->textures[i] ) {
+			if ( ctrlTexture[i] != patch->ctrlTexture[i] ) {
 				return false;
 			}
 		}
 	}
-	if ( colors ) {
+	if ( ctrlColor ) {
 		for ( i = 0; i < controlPointCount; i++ ) {
-			if ( colors[i] != patch->colors[i] ) {
+			if ( ctrlColor[i] != patch->ctrlColor[i] ) {
 				return false;
 			}
 		}

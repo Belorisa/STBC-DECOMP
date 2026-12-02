@@ -32,8 +32,8 @@
 // FUNCTION: STBC 0x004ddc20 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004ddc60 _$E45
-// FUNCTION: STBC 0x004ddc70 _$E44
+// FUNCTION: STBC 0x004ddc60 _$E52
+// FUNCTION: STBC 0x004ddc70 _$E51
 // FUNCTION: STBC 0x004ddc80 _$E56
 // FUNCTION: STBC 0x004ddc90 _$E55
 // FUNCTION: STBC 0x004ddca0 _$E60
@@ -42,38 +42,38 @@
 // FUNCTION: STBC 0x004ddcd0 _$E63
 // FUNCTION: STBC 0x004ddce0 _$E68
 // FUNCTION: STBC 0x004ddcf0 _$E67
-// FUNCTION: STBC 0x004ddd00 _$E192
-// FUNCTION: STBC 0x004ddd10 _$E191
-// FUNCTION: STBC 0x004ddd20 _$E200
-// FUNCTION: STBC 0x004ddd30 _$E199
-// FUNCTION: STBC 0x004ddd40 _$E207
-// FUNCTION: STBC 0x004ddd50 _$E206
-// FUNCTION: STBC 0x004ddd60 _$E211
-// FUNCTION: STBC 0x004ddd70 _$E210
-// FUNCTION: STBC 0x004ddd80 _$E215
-// FUNCTION: STBC 0x004ddd90 _$E214
-// FUNCTION: STBC 0x004ddda0 _$E219
-// FUNCTION: STBC 0x004dddb0 _$E218
-// FUNCTION: STBC 0x004dddc0 _$E225
-// FUNCTION: STBC 0x004dddd0 _$E224
-// FUNCTION: STBC 0x004dddf0 _$E134
-// FUNCTION: STBC 0x004dde00 _$E133
-// FUNCTION: STBC 0x004dde10 _$E147
-// FUNCTION: STBC 0x004dde20 _$E146
-// FUNCTION: STBC 0x004dde30 _$E167
-// FUNCTION: STBC 0x004dde40 _$E166
-// FUNCTION: STBC 0x004dde50 _$E122
-// FUNCTION: STBC 0x004dde60 _$E121
-// FUNCTION: STBC 0x004dde70 _$E177
-// FUNCTION: STBC 0x004dde80 _$E176
-// FUNCTION: STBC 0x004dde90 _$E187
-// FUNCTION: STBC 0x004ddea0 _$E186
-// FUNCTION: STBC 0x004ddeb0 _$E92
-// FUNCTION: STBC 0x004ddec0 _$E91
-// FUNCTION: STBC 0x004dded0 _$E117
-// FUNCTION: STBC 0x004ddee0 _$E116
-// FUNCTION: STBC 0x004ddef0 _$E111
-// FUNCTION: STBC 0x004ddf00 _$E110
+// FUNCTION: STBC 0x004ddd00 _$E90
+// FUNCTION: STBC 0x004ddd10 _$E89
+// FUNCTION: STBC 0x004ddd20 _$E103
+// FUNCTION: STBC 0x004ddd30 _$E102
+// FUNCTION: STBC 0x004ddd40 _$E107
+// FUNCTION: STBC 0x004ddd50 _$E106
+// FUNCTION: STBC 0x004ddd60 _$E111
+// FUNCTION: STBC 0x004ddd70 _$E110
+// FUNCTION: STBC 0x004ddd80 _$E118
+// FUNCTION: STBC 0x004ddd90 _$E117
+// FUNCTION: STBC 0x004ddda0 _$E122
+// FUNCTION: STBC 0x004dddb0 _$E121
+// FUNCTION: STBC 0x004dddc0 _$E128
+// FUNCTION: STBC 0x004dddd0 _$E127
+// FUNCTION: STBC 0x004dddf0 _$E161
+// FUNCTION: STBC 0x004dde00 _$E160
+// FUNCTION: STBC 0x004dde10 _$E174
+// FUNCTION: STBC 0x004dde20 _$E173
+// FUNCTION: STBC 0x004dde30 _$E225
+// FUNCTION: STBC 0x004dde40 _$E224
+// FUNCTION: STBC 0x004dde50 _$E200
+// FUNCTION: STBC 0x004dde60 _$E199
+// FUNCTION: STBC 0x004dde70 _$E135
+// FUNCTION: STBC 0x004dde80 _$E134
+// FUNCTION: STBC 0x004dde90 _$E140
+// FUNCTION: STBC 0x004ddea0 _$E139
+// FUNCTION: STBC 0x004ddeb0 _$E145
+// FUNCTION: STBC 0x004ddec0 _$E144
+// FUNCTION: STBC 0x004dded0 _$E195
+// FUNCTION: STBC 0x004ddee0 _$E194
+// FUNCTION: STBC 0x004ddef0 _$E150
+// FUNCTION: STBC 0x004ddf00 _$E149
 
 // The NiRTTI's dynamic initialiser, the registration of its exit-time destructor and the guarded destructor.
 // FUNCTION: STBC 0x004dd1f0 _$E408
@@ -113,20 +113,22 @@ DisruptorGraphic::DisruptorGraphic( TGColorA *shellColor, TGColorA *coreColor, i
 	unsigned short *triangles = data->GetTriList();
 
 	float halfLength = length * 0.5f;
-	// tip, rings, tail
+	// tip, rings, tail: the rings 0.4, 1.5, 4 and 15 back from the tip of a
+	// 55-long beam, and radii 0.5, 1 and 0.85 of 1.3 (retail's folded
+	// constants are these quotients, not 54.6 / 55 or 8.5 / 13, one ulp away)
 	float profileY[PROFILE_COUNT];
 	profileY[0] = length - halfLength;
-	profileY[1] = length * ( 54.6f / 55.0f ) - halfLength;
-	profileY[2] = length * ( 53.5f / 55.0f ) - halfLength;
-	profileY[3] = length * ( 51.0f / 55.0f ) - halfLength;
-	profileY[4] = length * ( 40.0f / 55.0f ) - halfLength;
+	profileY[1] = length * ( 1.0f - 0.4f / 55.0f ) - halfLength;
+	profileY[2] = length * ( 1.0f - 1.5f / 55.0f ) - halfLength;
+	profileY[3] = length * ( 1.0f - 4.0f / 55.0f ) - halfLength;
+	profileY[4] = length * ( 1.0f - 15.0f / 55.0f ) - halfLength;
 	profileY[5] = -halfLength;
 	float profileRadius[PROFILE_COUNT];
 	profileRadius[0] = 0.0f;
-	profileRadius[1] = radius * ( 5.0f / 13.0f );
-	profileRadius[2] = radius * ( 10.0f / 13.0f );
+	profileRadius[1] = radius * ( 0.5f / 1.3f );
+	profileRadius[2] = radius * ( 1.0f / 1.3f );
 	profileRadius[3] = radius;
-	profileRadius[4] = radius * ( 8.5f / 13.0f );
+	profileRadius[4] = radius * ( 0.85f / 1.3f );
 	profileRadius[5] = 0.0f;
 	float coreOffset = ( 1.0f - coreLengthScale ) * halfLength;
 

@@ -8,9 +8,9 @@
 	Evidence: the SWIG wrappers TGKeyboardEvent_GetUnicode, GetKeyData and
 	GetKeyState read 0x28, 0x2C and 0x30. The load constructor (0x6E3DA0,
 	built by TGInputModule's creator 0x6E3D70 in 0x34 bytes) stores the
-	vtable 0x89460C; it overrides Copy (0x6E8740), WriteToStream (0x6E8770)
-	and ReadFromStream (0x6E87B0). The destructor is implicit. The
-	character is a 32-bit member: ReadFromStream stores the 16-bit
+	vtable 0x89460C; it overrides Copy (0x6E8740), Serialize (0x6E8770)
+	and UnSerialize (0x6E87B0). The destructor is implicit. The
+	character is a 32-bit member: UnSerialize stores the 16-bit
 	character it reads as a dword, Copy copies a dword, and the SWIG
 	getter passes the whole dword to PyInt_FromLong.
 
@@ -23,7 +23,7 @@
 #include "TGIEvent.h"
 
 // GetObjType's value for a TGKeyboardEvent (its slot 1, 0x5C9E30).
-#define TGKEYBOARDEVENT_TYPE	0x404
+#define CT_TG_KEYBOARD_EVENT	0x404
 
 // The event type of keyboard events (the SWIG constant ET_KEYBOARD).
 #define ET_KEYBOARD				0x30002
@@ -76,10 +76,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x005c9e30 ?GetObjType@TGKeyboardEvent@@UAEHXZ @game/AppWrap
-	virtual int		GetObjType( void ) { return TGKEYBOARDEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_KEYBOARD_EVENT; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x005c9e80 ?GetClassName@TGKeyboardEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetClassName( void ) { return "TGKeyboardEvent"; }
 	// FUNCTION: STBC 0x005c9e90 ?GetSwigTypeName@TGKeyboardEvent@@UAEPADXZ @game/AppWrap
@@ -109,7 +109,7 @@ TGKeyboardEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x005c9e40 ?IsTypeOf@TGKeyboardEvent@@UAE_NH@Z @game/AppWrap
 inline bool TGKeyboardEvent::IsTypeOf( int type ) {
-	if ( type == TGKEYBOARDEVENT_TYPE ) {
+	if ( type == CT_TG_KEYBOARD_EVENT ) {
 		return true;
 	}
 	return TGIEvent::IsTypeOf( type );

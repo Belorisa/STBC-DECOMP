@@ -35,7 +35,7 @@ class TGObject;
 class TGString;
 
 // GetObjType's value for an STRoundedButton.
-#define STROUNDEDBUTTON_TYPE		0x80ED
+#define CT_ST_ROUNDED_BUTTON		0x80ED
 
 // The children, in the order the button holds them (invented names).
 #define STROUNDEDBUTTON_TEXT		0
@@ -57,10 +57,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0052dd70 ?GetObjType@STRoundedButton@@UAEHXZ
-	virtual int		GetObjType( void ) { return STROUNDEDBUTTON_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_ROUNDED_BUTTON; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x0052dde0 ?GetClassName@STRoundedButton@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STRoundedButton"; }
 	// FUNCTION: STBC 0x0052ddf0 ?GetSwigTypeName@STRoundedButton@@UAEPADXZ
@@ -142,7 +142,7 @@ STRoundedButton::IsTypeOf
 */
 // FUNCTION: STBC 0x0052dd80
 inline bool STRoundedButton::IsTypeOf( int type ) {
-	if ( type == STROUNDEDBUTTON_TYPE ) {
+	if ( type == CT_ST_ROUNDED_BUTTON ) {
 		return true;
 	}
 	return TGButtonBase::IsTypeOf( type );

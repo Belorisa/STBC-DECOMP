@@ -22,16 +22,17 @@
 #include "NiPosKey.h"
 #include "NiStreamMacros.h"
 
-// FUNCTION: STBC 0x004d3560 ??1NiLinPosKey@@QAE@XZ @game/TexturedSparksController
-// FUNCTION: STBC 0x004d38c0 ??_ENiLinPosKey@@QAEPAXI@Z @game/TexturedSparksController
+// FUNCTION: STBC 0x004d3560 ??1NiLinPosKey@@QAE@XZ @game/SparkParticleController
+// FUNCTION: STBC 0x004d38c0 ??_ENiLinPosKey@@QAEPAXI@Z @game/SparkParticleController
 class NiLinPosKey : public NiPosKey {
 public:
+							// FUNCTION: STBC 0x004d3550 ??0NiLinPosKey@@QAE@XZ @game/SparkParticleController
 							NiLinPosKey() {}
 							NiLinPosKey( float time_, const NiPoint3 &pos_ ) : NiPosKey( time_, pos_ ) {}
 
 	// fills in the LINKEY entries of the tables, once; 1 on the first call
 	// (name invented)
-	static int				Register();
+	static int				RegisterLoader();
 
 	// the LINKEY entries (names invented)
 	static NiPosKey *		Create( NiStream &stream );

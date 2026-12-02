@@ -48,7 +48,7 @@ struct AsteroidTileSlot {
 // and GetTileSize 0x70, GetNumAsteroidsPerTile 0xC8 and
 // GetAsteroidSizeFactor 0xCC; the setters (0x41A9D0-0x41AA20) write them.
 // GetObjType's value for an AsteroidField (the type its Cast checks).
-#define ASTEROIDFIELD_TYPE		0x8014
+#define CT_ASTEROID_FIELD		0x8014
 
 // The event type that fires the field's proximity handler (the SWIG table's name).
 #define ET_PROXIMITY_ASTEROID_FIELD		0x800062
@@ -63,8 +63,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -117,7 +117,7 @@ protected:
 	ProximityCheck *	proximityCheck;		// 0x74 its radius follows the outer radius; built by the event handler 0x419F00 (invented name)
 	NiTArray<AsteroidTileEntry *>	tiles;	// 0x78 every tile made, placed or not (invented name)
 	NiTArray<AsteroidTileSlot *>	slots;	// 0x90 (invented name)
-	NiTList<ShipClass *>	unknownA8;		// 0xA8 the ships inside the proximity check (HandleProximityEvent); each is tested against the slots (IsShipNearSlot). Its AddTail/AddHead call NewItem 0x417BF0, SetClass::Unknown413CB0's NiTList<ShipClass *> copy
+	NiTList<ShipClass *>	unknownA8;		// 0xA8 the ships inside the proximity check (HandleProximityEvent); each is tested against the slots (IsShipNearSlot). Its AddTail/AddHead call AllocNode 0x417BF0, SetClass::UpdateEngineSounds's NiTList<ShipClass *> copy
 	int				unknownC0;				// 0xC0
 	int				tilesAcross;			// 0xC4 tiles across the inner field: GetTileSize divides its width by it (invented name)
 	int				numAsteroidsPerTile;	// 0xC8

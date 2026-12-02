@@ -26,7 +26,7 @@ class TGObject;
 class TGStream;
 
 // GetObjType's value for a ZoomCameraObjectClass (the type Cast checks, 0x679E20).
-#define ZOOMCAMERAOBJECTCLASS_TYPE		0x80C0
+#define CT_ZOOM_CAMERA_OBJECT		0x80C0
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // The destructor is the implicit one (a bare jump to CameraObjectClass's).
@@ -39,8 +39,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );

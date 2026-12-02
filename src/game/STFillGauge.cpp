@@ -28,10 +28,10 @@
 #include "NiMain.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005233c0 _$E33
-// FUNCTION: STBC 0x005233d0 _$E32
-// FUNCTION: STBC 0x005233e0 _$E37
-// FUNCTION: STBC 0x005233f0 _$E36
+// FUNCTION: STBC 0x005233c0 _$E40
+// FUNCTION: STBC 0x005233d0 _$E39
+// FUNCTION: STBC 0x005233e0 _$E44
+// FUNCTION: STBC 0x005233f0 _$E43
 // FUNCTION: STBC 0x00523400 _$E48
 // FUNCTION: STBC 0x00523410 _$E47
 // FUNCTION: STBC 0x00523420 _$E52
@@ -40,14 +40,14 @@
 // FUNCTION: STBC 0x00523450 _$E55
 // FUNCTION: STBC 0x00523460 _$E60
 // FUNCTION: STBC 0x00523470 _$E59
-// FUNCTION: STBC 0x00523480 _$E184
-// FUNCTION: STBC 0x00523490 _$E183
-// FUNCTION: STBC 0x005234a0 _$E126
-// FUNCTION: STBC 0x005234b0 _$E125
-// FUNCTION: STBC 0x005234c0 _$E139
-// FUNCTION: STBC 0x005234d0 _$E138
-// FUNCTION: STBC 0x005234e0 _$E189
-// FUNCTION: STBC 0x005234f0 _$E188
+// FUNCTION: STBC 0x00523480 _$E82
+// FUNCTION: STBC 0x00523490 _$E81
+// FUNCTION: STBC 0x005234a0 _$E89
+// FUNCTION: STBC 0x005234b0 _$E88
+// FUNCTION: STBC 0x005234c0 _$E102
+// FUNCTION: STBC 0x005234d0 _$E101
+// FUNCTION: STBC 0x005234e0 _$E107
+// FUNCTION: STBC 0x005234f0 _$E106
 // FUNCTION: STBC 0x00523500 _$E194
 // FUNCTION: STBC 0x00523510 _$E193
 // FUNCTION: STBC 0x00523520 _$E198
@@ -60,14 +60,14 @@
 // FUNCTION: STBC 0x00523590 _$E328
 // FUNCTION: STBC 0x005235a0 _$E333
 // FUNCTION: STBC 0x005235b0 _$E332
-// FUNCTION: STBC 0x005235c0 _$E84
-// FUNCTION: STBC 0x005235d0 _$E83
+// FUNCTION: STBC 0x005235c0 _$E112
+// FUNCTION: STBC 0x005235d0 _$E111
 // FUNCTION: STBC 0x005235e0 _$E250
 // FUNCTION: STBC 0x005235f0 _$E249
-// FUNCTION: STBC 0x00523600 _$E257
-// FUNCTION: STBC 0x00523610 _$E256
-// FUNCTION: STBC 0x00523620 _$E261
-// FUNCTION: STBC 0x00523630 _$E260
+// FUNCTION: STBC 0x00523600 _$E254
+// FUNCTION: STBC 0x00523610 _$E253
+// FUNCTION: STBC 0x00523620 _$E258
+// FUNCTION: STBC 0x00523630 _$E257
 // FUNCTION: STBC 0x00523640 _$E265
 // FUNCTION: STBC 0x00523650 _$E264
 // FUNCTION: STBC 0x00523660 _$E269
@@ -94,12 +94,12 @@
 // FUNCTION: STBC 0x005237b0 _$E368
 // FUNCTION: STBC 0x005237c0 _$E373
 // FUNCTION: STBC 0x005237d0 _$E372
-// FUNCTION: STBC 0x005237e0 _$E89
-// FUNCTION: STBC 0x005237f0 _$E88
+// FUNCTION: STBC 0x005237e0 _$E117
+// FUNCTION: STBC 0x005237f0 _$E116
 // FUNCTION: STBC 0x00523800 _$E377
 // FUNCTION: STBC 0x00523810 _$E376
-// FUNCTION: STBC 0x00523820 _$E94
-// FUNCTION: STBC 0x00523830 _$E93
+// FUNCTION: STBC 0x00523820 _$E122
+// FUNCTION: STBC 0x00523830 _$E121
 // FUNCTION: STBC 0x00523840 _$E381
 // FUNCTION: STBC 0x00523850 _$E380
 // FUNCTION: STBC 0x00523860 _$E385
@@ -108,42 +108,42 @@
 // FUNCTION: STBC 0x00523890 _$E388
 // FUNCTION: STBC 0x005238a0 _$E393
 // FUNCTION: STBC 0x005238b0 _$E392
-// FUNCTION: STBC 0x005238c0 _$E103
-// FUNCTION: STBC 0x005238d0 _$E102
+// FUNCTION: STBC 0x005238c0 _$E131
+// FUNCTION: STBC 0x005238d0 _$E130
 // FUNCTION: STBC 0x005238e0 _$E397
 // FUNCTION: STBC 0x005238f0 _$E396
 // FUNCTION: STBC 0x00523900 _$E401
 // FUNCTION: STBC 0x00523910 _$E400
 // FUNCTION: STBC 0x00523920 _$E405
 // FUNCTION: STBC 0x00523930 _$E404
-// FUNCTION: STBC 0x00523940 _$E109
-// FUNCTION: STBC 0x00523950 _$E108
-// FUNCTION: STBC 0x00523a20 _$E114
-// FUNCTION: STBC 0x00523a30 _$E113
-// FUNCTION: STBC 0x00523a70 _$E144
-// FUNCTION: STBC 0x00523a80 _$E143
+// FUNCTION: STBC 0x00523940 _$E137
+// FUNCTION: STBC 0x00523950 _$E136
+// FUNCTION: STBC 0x00523a20 _$E142
+// FUNCTION: STBC 0x00523a30 _$E141
+// FUNCTION: STBC 0x00523a70 _$E152
+// FUNCTION: STBC 0x00523a80 _$E151
 // FUNCTION: STBC 0x00523a90 _$E409
 // FUNCTION: STBC 0x00523aa0 _$E408
-// FUNCTION: STBC 0x00523ab0 _$E149
-// FUNCTION: STBC 0x00523ac0 _$E148
+// FUNCTION: STBC 0x00523ab0 _$E157
+// FUNCTION: STBC 0x00523ac0 _$E156
 // FUNCTION: STBC 0x00523ad0 _$E413
 // FUNCTION: STBC 0x00523ae0 _$E412
 // FUNCTION: STBC 0x00523af0 _$E417
 // FUNCTION: STBC 0x00523b00 _$E416
-// FUNCTION: STBC 0x00523b10 _$E154
-// FUNCTION: STBC 0x00523b20 _$E153
+// FUNCTION: STBC 0x00523b10 _$E162
+// FUNCTION: STBC 0x00523b20 _$E161
 // FUNCTION: STBC 0x00523b30 _$E421
 // FUNCTION: STBC 0x00523b40 _$E420
-// FUNCTION: STBC 0x00523b50 _$E119
-// FUNCTION: STBC 0x00523b60 _$E118
+// FUNCTION: STBC 0x00523b50 _$E147
+// FUNCTION: STBC 0x00523b60 _$E146
 // FUNCTION: STBC 0x00523b70 _$E425
 // FUNCTION: STBC 0x00523b80 _$E424
 // FUNCTION: STBC 0x00523b90 _$E429
 // FUNCTION: STBC 0x00523ba0 _$E428
-// FUNCTION: STBC 0x00523bb0 _$E159
-// FUNCTION: STBC 0x00523bc0 _$E158
-// FUNCTION: STBC 0x00523bd0 _$E164
-// FUNCTION: STBC 0x00523be0 _$E163
+// FUNCTION: STBC 0x00523bb0 _$E167
+// FUNCTION: STBC 0x00523bc0 _$E166
+// FUNCTION: STBC 0x00523bd0 _$E172
+// FUNCTION: STBC 0x00523be0 _$E171
 // FUNCTION: STBC 0x00523bf0 _$E433
 // FUNCTION: STBC 0x00523c00 _$E432
 // FUNCTION: STBC 0x00523c10 _$E437
@@ -160,14 +160,14 @@
 // FUNCTION: STBC 0x00523cc0 _$E456
 // FUNCTION: STBC 0x00523cd0 _$E461
 // FUNCTION: STBC 0x00523ce0 _$E460
-// FUNCTION: STBC 0x00523cf0 _$E169
-// FUNCTION: STBC 0x00523d00 _$E168
+// FUNCTION: STBC 0x00523cf0 _$E177
+// FUNCTION: STBC 0x00523d00 _$E176
 // FUNCTION: STBC 0x00523d10 _$E465
 // FUNCTION: STBC 0x00523d20 _$E464
-// FUNCTION: STBC 0x00523d30 _$E174
-// FUNCTION: STBC 0x00523d40 _$E173
-// FUNCTION: STBC 0x00523d50 _$E179
-// FUNCTION: STBC 0x00523d60 _$E178
+// FUNCTION: STBC 0x00523d30 _$E182
+// FUNCTION: STBC 0x00523d40 _$E181
+// FUNCTION: STBC 0x00523d50 _$E187
+// FUNCTION: STBC 0x00523d60 _$E186
 // FUNCTION: STBC 0x00523d70 _$E299
 // FUNCTION: STBC 0x00523d80 _$E298
 // FUNCTION: STBC 0x00523d90 _$E304
@@ -176,8 +176,8 @@
 // FUNCTION: STBC 0x00523dc0 _$E307
 
 // Further static initialisers of the unit.
-// FUNCTION: STBC 0x00521c30 _$E486
-// FUNCTION: STBC 0x00521c50 _$E485
+// FUNCTION: STBC 0x00523a40 _$E486
+// FUNCTION: STBC 0x00523a60 _$E485
 // Further static initialisers of the unit.
 
 // The functions a saved gauge names by their place; the first place is
@@ -225,7 +225,7 @@ The object as a fill gauge; NULL when it is none.
 */
 // FUNCTION: STBC 0x00522070
 STFillGauge *STFillGauge::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( STFILLGAUGE_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_ST_FILL_GAUGE ) ) {
 		return (STFillGauge *)object;
 	}
 	return NULL;
@@ -620,15 +620,15 @@ void STFillGauge::UpdateGauge( void ) {
 
 /*
 ================
-STFillGauge::WriteToStream
+STFillGauge::Serialize
 
 The object functions are saved by their place in the table; the Python
 names only when there are no object functions.
 ================
 */
 // FUNCTION: STBC 0x00522e20
-bool STFillGauge::WriteToStream( TGStream *stream ) {
-	if ( !TGPane::WriteToStream( stream ) ) {
+bool STFillGauge::Serialize( TGStream *stream ) {
+	if ( !TGPane::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( objectID );
@@ -648,25 +648,25 @@ bool STFillGauge::WriteToStream( TGStream *stream ) {
 		stream->WriteBool( true );
 		if ( pythonModule != NULL ) {
 			stream->WriteBool( true );
-			stream->VirtualSlot11( pythonModule );
+			stream->WriteAllocatedString( pythonModule );
 		} else {
 			stream->WriteBool( false );
 		}
 		if ( pythonValueFunction != NULL ) {
 			stream->WriteBool( true );
-			stream->VirtualSlot11( pythonValueFunction );
+			stream->WriteAllocatedString( pythonValueFunction );
 		} else {
 			stream->WriteBool( false );
 		}
 		if ( pythonMaxFunction != NULL ) {
 			stream->WriteBool( true );
-			stream->VirtualSlot11( pythonMaxFunction );
+			stream->WriteAllocatedString( pythonMaxFunction );
 		} else {
 			stream->WriteBool( false );
 		}
 		if ( pythonAlternateFunction != NULL ) {
 			stream->WriteBool( true );
-			stream->VirtualSlot11( pythonAlternateFunction );
+			stream->WriteAllocatedString( pythonAlternateFunction );
 		} else {
 			stream->WriteBool( false );
 		}
@@ -698,16 +698,16 @@ bool STFillGauge::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-STFillGauge::ReadFromStream
+STFillGauge::UnSerialize
 
 The object functions come back as their places; PostFixUp turns them into
 functions.
 ================
 */
 // FUNCTION: STBC 0x00523070
-bool STFillGauge::ReadFromStream( TGStream *stream ) {
+bool STFillGauge::UnSerialize( TGStream *stream ) {
 	ClearSource();
-	if ( !TGPane::ReadFromStream( stream ) ) {
+	if ( !TGPane::UnSerialize( stream ) ) {
 		return false;
 	}
 	savedValueFunction = 0;
@@ -744,22 +744,22 @@ bool STFillGauge::ReadFromStream( TGStream *stream ) {
 		}
 	} else {
 		if ( stream->ReadBool() == true ) {
-			pythonModule = stream->VirtualSlot10( -1 );
+			pythonModule = stream->ReadAllocatedString( -1 );
 		} else {
 			pythonModule = NULL;
 		}
 		if ( stream->ReadBool() == true ) {
-			pythonValueFunction = stream->VirtualSlot10( -1 );
+			pythonValueFunction = stream->ReadAllocatedString( -1 );
 		} else {
 			pythonValueFunction = NULL;
 		}
 		if ( stream->ReadBool() == true ) {
-			pythonMaxFunction = stream->VirtualSlot10( -1 );
+			pythonMaxFunction = stream->ReadAllocatedString( -1 );
 		} else {
 			pythonMaxFunction = NULL;
 		}
 		if ( stream->ReadBool() == true ) {
-			pythonAlternateFunction = stream->VirtualSlot10( -1 );
+			pythonAlternateFunction = stream->ReadAllocatedString( -1 );
 		} else {
 			pythonAlternateFunction = NULL;
 		}

@@ -18,31 +18,31 @@
 // FUNCTION: STBC 0x007b8960 _$E398
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007b8920 _$E34
-// FUNCTION: STBC 0x007b8930 _$E190
+// FUNCTION: STBC 0x007b8920 _$E41
+// FUNCTION: STBC 0x007b8930 _$E92
 // FUNCTION: STBC 0x007b8940 _$E45
 // FUNCTION: STBC 0x007b8950 _$E49
 // FUNCTION: STBC 0x007b8980 _$E53
 // FUNCTION: STBC 0x007b8990 _$E57
-// FUNCTION: STBC 0x007b89a0 _$E177
-// FUNCTION: STBC 0x007b89b0 _$E119
-// FUNCTION: STBC 0x007b89c0 _$E132
-// FUNCTION: STBC 0x007b89d0 _$E182
+// FUNCTION: STBC 0x007b89a0 _$E79
+// FUNCTION: STBC 0x007b89b0 _$E99
+// FUNCTION: STBC 0x007b89c0 _$E112
+// FUNCTION: STBC 0x007b89d0 _$E84
 // FUNCTION: STBC 0x007b89e0 _$E195
-// FUNCTION: STBC 0x007b89f0 _$E186
+// FUNCTION: STBC 0x007b89f0 _$E88
 // FUNCTION: STBC 0x007b8a00 _$E199
 // FUNCTION: STBC 0x007b8a10 _$E206
-// FUNCTION: STBC 0x007b8a20 _$E236
-// FUNCTION: STBC 0x007b8a30 _$E240
-// FUNCTION: STBC 0x007b8a40 _$E81
+// FUNCTION: STBC 0x007b8a20 _$E233
+// FUNCTION: STBC 0x007b8a30 _$E237
+// FUNCTION: STBC 0x007b8a40 _$E117
 // FUNCTION: STBC 0x007b8a50 _$E222
-// FUNCTION: STBC 0x007b8a60 _$E229
-// FUNCTION: STBC 0x007b8a70 _$E252
+// FUNCTION: STBC 0x007b8a60 _$E226
+// FUNCTION: STBC 0x007b8a70 _$E249
 // FUNCTION: STBC 0x007b8a80 _$E256
 // FUNCTION: STBC 0x007b8a90 _$E296
 // FUNCTION: STBC 0x007b8aa0 _$E302
-// FUNCTION: STBC 0x007b8ab0 _$E244
-// FUNCTION: STBC 0x007b8ac0 _$E248
+// FUNCTION: STBC 0x007b8ab0 _$E241
+// FUNCTION: STBC 0x007b8ac0 _$E245
 // FUNCTION: STBC 0x007b8ad0 _$E260
 // FUNCTION: STBC 0x007b8ae0 _$E264
 // FUNCTION: STBC 0x007b8af0 _$E268
@@ -51,31 +51,31 @@
 // FUNCTION: STBC 0x007b8b20 _$E280
 // FUNCTION: STBC 0x007b8b30 _$E284
 // FUNCTION: STBC 0x007b8b40 _$E288
-// FUNCTION: STBC 0x007b8b50 _$E86
+// FUNCTION: STBC 0x007b8b50 _$E122
 // FUNCTION: STBC 0x007b8b60 _$E292
-// FUNCTION: STBC 0x007b8b70 _$E91
+// FUNCTION: STBC 0x007b8b70 _$E127
 // FUNCTION: STBC 0x007b8b80 _$E306
 // FUNCTION: STBC 0x007b8b90 _$E310
 // FUNCTION: STBC 0x007b8ba0 _$E314
 // FUNCTION: STBC 0x007b8bb0 _$E318
-// FUNCTION: STBC 0x007b8bc0 _$E96
+// FUNCTION: STBC 0x007b8bc0 _$E132
 // FUNCTION: STBC 0x007b8bd0 _$E322
 // FUNCTION: STBC 0x007b8be0 _$E326
 // FUNCTION: STBC 0x007b8bf0 _$E330
-// FUNCTION: STBC 0x007b8c00 _$E102
-// FUNCTION: STBC 0x007b8c10 _$E107
-// FUNCTION: STBC 0x007b8c20 _$E137
+// FUNCTION: STBC 0x007b8c00 _$E138
+// FUNCTION: STBC 0x007b8c10 _$E143
+// FUNCTION: STBC 0x007b8c20 _$E153
 // FUNCTION: STBC 0x007b8c30 _$E334
-// FUNCTION: STBC 0x007b8c40 _$E142
+// FUNCTION: STBC 0x007b8c40 _$E158
 // FUNCTION: STBC 0x007b8c50 _$E338
 // FUNCTION: STBC 0x007b8c60 _$E342
-// FUNCTION: STBC 0x007b8c70 _$E147
+// FUNCTION: STBC 0x007b8c70 _$E163
 // FUNCTION: STBC 0x007b8c80 _$E346
-// FUNCTION: STBC 0x007b8c90 _$E112
+// FUNCTION: STBC 0x007b8c90 _$E148
 // FUNCTION: STBC 0x007b8ca0 _$E350
 // FUNCTION: STBC 0x007b8cb0 _$E354
-// FUNCTION: STBC 0x007b8cc0 _$E152
-// FUNCTION: STBC 0x007b8cd0 _$E157
+// FUNCTION: STBC 0x007b8cc0 _$E168
+// FUNCTION: STBC 0x007b8cd0 _$E173
 // FUNCTION: STBC 0x007b8ce0 _$E358
 // FUNCTION: STBC 0x007b8cf0 _$E362
 // FUNCTION: STBC 0x007b8d00 _$E366
@@ -84,10 +84,10 @@
 // FUNCTION: STBC 0x007b8d30 _$E378
 // FUNCTION: STBC 0x007b8d40 _$E382
 // FUNCTION: STBC 0x007b8d50 _$E386
-// FUNCTION: STBC 0x007b8d60 _$E162
+// FUNCTION: STBC 0x007b8d60 _$E178
 // FUNCTION: STBC 0x007b8d70 _$E390
-// FUNCTION: STBC 0x007b8d80 _$E167
-// FUNCTION: STBC 0x007b8d90 _$E172
+// FUNCTION: STBC 0x007b8d80 _$E183
+// FUNCTION: STBC 0x007b8d90 _$E188
 
 /*
 ================
@@ -95,7 +95,7 @@ NiApplication::OnHighLevelEvent
 ================
 */
 // FUNCTION: STBC 0x7B8400
-bool NiApplication::OnHighLevelEvent( unsigned int unknown ) {
+bool NiApplication::OnHighLevelEvent( unsigned int event ) {
 	return false;
 }
 
@@ -105,7 +105,7 @@ NiApplication::OnOSEvent
 ================
 */
 // FUNCTION: STBC 0x7B8410
-bool NiApplication::OnOSEvent( unsigned int unknown ) {
+bool NiApplication::OnOSEvent( unsigned int event ) {
 	return false;
 }
 
@@ -115,7 +115,7 @@ NiApplication::OnDiskEvent
 ================
 */
 // FUNCTION: STBC 0x7B8420
-bool NiApplication::OnDiskEvent( unsigned int unknown ) {
+bool NiApplication::OnDiskEvent( unsigned int message ) {
 	return false;
 }
 
@@ -125,7 +125,7 @@ NiApplication::OnCommand
 ================
 */
 // FUNCTION: STBC 0x7B8430
-bool NiApplication::OnCommand( unsigned int unknown1, unsigned int unknown2, unsigned int unknown3 ) {
+bool NiApplication::OnCommand( unsigned int param1, unsigned int param2, unsigned int control ) {
 	return false;
 }
 
@@ -155,7 +155,7 @@ NiApplication::OnWindowActivate
 ================
 */
 // FUNCTION: STBC 0x7B8460
-bool NiApplication::OnWindowActivate( unsigned int unknown1, unsigned int unknown2 ) {
+bool NiApplication::OnWindowActivate( unsigned int drawContext, unsigned int activate ) {
 	return false;
 }
 
@@ -167,7 +167,7 @@ The window may be created.
 ================
 */
 // FUNCTION: STBC 0x7B8470
-bool NiApplication::OnWindowCreate( unsigned int unknown ) {
+bool NiApplication::OnWindowCreate( unsigned int createStruct ) {
 	return true;
 }
 
@@ -231,7 +231,7 @@ NiApplication::OnWindowZoom
 ================
 */
 // FUNCTION: STBC 0x7B8660
-bool NiApplication::OnWindowZoom( unsigned int unknown1, unsigned int unknown2 ) {
+bool NiApplication::OnWindowZoom( unsigned int window, unsigned int zoomDir ) {
 	return false;
 }
 
@@ -243,7 +243,7 @@ The renderer goes with the window.
 ================
 */
 // FUNCTION: STBC 0x7B8670
-bool NiApplication::OnWindowDestroy( HWND window, bool unknown ) {
+bool NiApplication::OnWindowDestroy( HWND window, bool option ) {
 	renderer = 0;
 	return true;
 }
@@ -254,147 +254,147 @@ NiApplication::OnWindowMove
 ================
 */
 // FUNCTION: STBC 0x7B86A0
-bool NiApplication::OnWindowMove( unsigned int unknown1, unsigned int unknown2, unsigned int unknown3 ) {
+bool NiApplication::OnWindowMove( unsigned int xPos, unsigned int yPos, unsigned int window ) {
 	return false;
 }
 
 /*
 ================
-NiApplication::VirtualSlot16
+NiApplication::GetKeyboardModifiers
 ================
 */
 // FUNCTION: STBC 0x7B86B0
-short NiApplication::VirtualSlot16( NiEventRecord *event ) {
+short NiApplication::GetKeyboardModifiers( NiEventRecord *event ) {
 	return 0;
 }
 
 /*
 ================
-NiApplication::VirtualSlot17
+NiApplication::OnSystemCharPress
 ================
 */
 // FUNCTION: STBC 0x7B86C0
-bool NiApplication::VirtualSlot17( char key, unsigned int modifiers ) {
+bool NiApplication::OnSystemCharPress( char key, unsigned int modifiers ) {
 	return false;
 }
 
 /*
 ================
-NiApplication::VirtualSlot18
+NiApplication::OnSystemKeyPress
 ================
 */
 // FUNCTION: STBC 0x7B86D0
-bool NiApplication::VirtualSlot18( unsigned int key, unsigned int modifiers ) {
+bool NiApplication::OnSystemKeyPress( unsigned int key, unsigned int modifiers ) {
 	return false;
 }
 
 /*
 ================
-NiApplication::VirtualSlot19
+NiApplication::OnSystemKeyRelease
 ================
 */
 // FUNCTION: STBC 0x7B86E0
-bool NiApplication::VirtualSlot19( unsigned int key, unsigned int modifiers ) {
+bool NiApplication::OnSystemKeyRelease( unsigned int key, unsigned int modifiers ) {
 	return false;
 }
 
 /*
 ================
-NiApplication::VirtualSlot20
+NiApplication::OnCharPress
 ================
 */
 // FUNCTION: STBC 0x7B86F0
-bool NiApplication::VirtualSlot20( char key, unsigned int modifiers ) {
+bool NiApplication::OnCharPress( char key, unsigned int modifiers ) {
 	return false;
 }
 
 /*
 ================
-NiApplication::VirtualSlot21
+NiApplication::OnKeyPress
 ================
 */
 // FUNCTION: STBC 0x7B8700
-bool NiApplication::VirtualSlot21( unsigned int unknown1, unsigned int unknown2 ) {
+bool NiApplication::OnKeyPress( unsigned int key, unsigned int modifiers ) {
 	return false;
 }
 
 /*
 ================
-NiApplication::VirtualSlot22
+NiApplication::OnKeyRelease
 ================
 */
 // FUNCTION: STBC 0x7B8710
-bool NiApplication::VirtualSlot22( unsigned int unknown1, unsigned int unknown2 ) {
+bool NiApplication::OnKeyRelease( unsigned int key, unsigned int modifiers ) {
 	return false;
 }
 
 /*
 ================
-NiApplication::VirtualSlot23
+NiApplication::GetMouseModifiers
 ================
 */
 // FUNCTION: STBC 0x7B8720
-short NiApplication::VirtualSlot23( NiEventRecord *event ) {
+short NiApplication::GetMouseModifiers( NiEventRecord *event ) {
 	return 0;
 }
 
 /*
 ================
-NiApplication::VirtualSlot24
+NiApplication::OnMousePress
 ================
 */
 // FUNCTION: STBC 0x7B8730
-bool NiApplication::VirtualSlot24( unsigned int unknown1, unsigned int unknown2, unsigned int unknown3, unsigned int unknown4 ) {
+bool NiApplication::OnMousePress( unsigned int x, unsigned int y, unsigned int button, unsigned int modifiers ) {
 	return false;
 }
 
 /*
 ================
-NiApplication::VirtualSlot25
+NiApplication::OnMouseRelease
 ================
 */
 // FUNCTION: STBC 0x7B8740
-bool NiApplication::VirtualSlot25( unsigned int unknown1, unsigned int unknown2, unsigned int unknown3, unsigned int unknown4 ) {
+bool NiApplication::OnMouseRelease( unsigned int x, unsigned int y, unsigned int button, unsigned int modifiers ) {
 	return false;
 }
 
 /*
 ================
-NiApplication::VirtualSlot26
+NiApplication::OnMouseMove
 ================
 */
 // FUNCTION: STBC 0x7B8750
-bool NiApplication::VirtualSlot26( unsigned int unknown1, unsigned int unknown2, unsigned int unknown3 ) {
+bool NiApplication::OnMouseMove( unsigned int x, unsigned int y, unsigned int modifiers ) {
 	return false;
 }
 
 /*
 ================
-NiApplication::VirtualSlot27
+NiApplication::GetGamePadModifiers
 ================
 */
 // FUNCTION: STBC 0x7B8760
-unsigned short NiApplication::VirtualSlot27( unsigned int unknown ) {
+unsigned short NiApplication::GetGamePadModifiers( unsigned int unknown ) {
 	return 0;
 }
 
 /*
 ================
-NiApplication::VirtualSlot28
+NiApplication::OnPadButtonPress
 ================
 */
 // FUNCTION: STBC 0x7B8770
-bool NiApplication::VirtualSlot28( unsigned int unknown1, unsigned int unknown2 ) {
+bool NiApplication::OnPadButtonPress( unsigned int button, unsigned int modifiers ) {
 	return false;
 }
 
 /*
 ================
-NiApplication::VirtualSlot29
+NiApplication::OnPadButtonRelease
 ================
 */
 // FUNCTION: STBC 0x7B8780
-bool NiApplication::VirtualSlot29( unsigned int unknown1, unsigned int unknown2 ) {
+bool NiApplication::OnPadButtonRelease( unsigned int button, unsigned int modifiers ) {
 	return false;
 }
 
@@ -460,7 +460,7 @@ void NiApplication::OnIdle() {
 		}
 		camera->Clear( 5 );
 		camera->Click();
-		camera->Unknown7E81B0();
+		camera->SwapBuffers();
 		if ( appWindow->GetStatusBarCreated() && appWindow->GetNumStatusPanes() ) {
 			DrawFrameRate();
 		}

@@ -20,7 +20,7 @@
 class TGModelProperty;
 
 // The type PulseWeaponProperty::Cast (0x68C0F0) checks.
-#define PULSEWEAPONPROPERTY_TYPE		0x8135
+#define CT_PULSE_WEAPON_PROPERTY		0x8135
 
 // FUNCTION: STBC 0x0068c460 ??_GPulseWeaponProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -31,10 +31,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0068c2d0 ?GetObjType@PulseWeaponProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return PULSEWEAPONPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_PULSE_WEAPON_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x0068c330 ?GetClassName@PulseWeaponProperty@@UAEPADXZ
@@ -47,7 +47,7 @@ public:
 	// TGModelProperty
 	virtual void	WriteScript( TGStream *stream );
 	virtual void	WriteInit( TGStream *stream, char *variableName );
-	virtual void	VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent );
+	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
 
 	static PulseWeaponProperty *	Cast( TGModelProperty * );
@@ -73,13 +73,13 @@ public:
 	TGPoint3		GetOrientationRight( void );
 
 protected:
-	// Builds the display model's geometry under the root node (unidentified).
-	void			Unknown68C980( NiNode *root );
-	// The display model's pieces and their updates (unidentified).
-	NiAVObject *	Unknown68CBE0( float radius );
-	NiAVObject *	Unknown68D040( float size );
-	void			Unknown68CDF0( float radius );
-	void			Unknown68D460( float size );
+	// Builds the display model's geometry under the root node (invented name, as PhaserProperty's).
+	void			UpdateDisplayModel( NiNode *root );
+	// The display model's pieces and their updates (invented name, as PhaserProperty's).
+	NiAVObject *	CreateAxisLines( float radius );
+	NiAVObject *	CreateArcLines( float size );
+	void			UpdateAxisLines( float radius );
+	void			UpdateArcLines( float size );
 
 	NiNode *		debugNode;				// 0x90 built by slot 15, as SubsystemProperty's; NULL until then; saved as its address and resolved on load (invented name)
 	float			arcWidthAngleMin;		// 0x94
@@ -130,7 +130,7 @@ PulseWeaponProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x0068c2e0
 inline bool PulseWeaponProperty::IsTypeOf( int type ) {
-	if ( type == PULSEWEAPONPROPERTY_TYPE ) {
+	if ( type == CT_PULSE_WEAPON_PROPERTY ) {
 		return true;
 	}
 	return EnergyWeaponProperty::IsTypeOf( type );

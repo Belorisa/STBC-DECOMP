@@ -21,7 +21,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type EngineProperty::Cast (0x6821C0) checks.
-#define ENGINEPROPERTY_TYPE		0x813D
+#define CT_ENGINE_PROPERTY		0x813D
 
 // FUNCTION: STBC 0x006823e0 ??_GEngineProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -32,10 +32,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00682260 ?GetObjType@EngineProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return ENGINEPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ENGINE_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x006822b0 ?GetClassName@EngineProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "EngineProperty"; }
 	// FUNCTION: STBC 0x006822c0 ?GetSwigTypeName@EngineProperty@@UAEPADXZ
@@ -46,7 +46,7 @@ public:
 	// TGModelProperty
 	virtual void	WriteScript( TGStream *stream );
 	virtual void	WriteInit( TGStream *stream, char *variableName );
-	virtual void	VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent );
+	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
 
 	static EngineProperty *	Cast( TGModelProperty * );
@@ -73,7 +73,7 @@ EngineProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x00682270
 inline bool EngineProperty::IsTypeOf( int type ) {
-	if ( type == ENGINEPROPERTY_TYPE ) {
+	if ( type == CT_ENGINE_PROPERTY ) {
 		return true;
 	}
 	return SubsystemProperty::IsTypeOf( type );

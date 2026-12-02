@@ -42,10 +42,10 @@
 // FUNCTION: STBC 0x0059de90 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0059dea0 _$E87
-// FUNCTION: STBC 0x0059deb0 _$E86
-// FUNCTION: STBC 0x0059dec0 _$E258
-// FUNCTION: STBC 0x0059ded0 _$E257
+// FUNCTION: STBC 0x0059dea0 _$E94
+// FUNCTION: STBC 0x0059deb0 _$E93
+// FUNCTION: STBC 0x0059dec0 _$E170
+// FUNCTION: STBC 0x0059ded0 _$E169
 // FUNCTION: STBC 0x0059dee0 _$E98
 // FUNCTION: STBC 0x0059def0 _$E97
 // FUNCTION: STBC 0x0059df00 _$E102
@@ -54,44 +54,44 @@
 // FUNCTION: STBC 0x0059df30 _$E105
 // FUNCTION: STBC 0x0059df40 _$E110
 // FUNCTION: STBC 0x0059df50 _$E109
-// FUNCTION: STBC 0x0059df60 _$E227
-// FUNCTION: STBC 0x0059df70 _$E226
-// FUNCTION: STBC 0x0059df80 _$E169
-// FUNCTION: STBC 0x0059df90 _$E168
-// FUNCTION: STBC 0x0059dfa0 _$E182
-// FUNCTION: STBC 0x0059dfb0 _$E181
-// FUNCTION: STBC 0x0059dfc0 _$E232
-// FUNCTION: STBC 0x0059dfd0 _$E231
+// FUNCTION: STBC 0x0059df60 _$E125
+// FUNCTION: STBC 0x0059df70 _$E124
+// FUNCTION: STBC 0x0059df80 _$E177
+// FUNCTION: STBC 0x0059df90 _$E176
+// FUNCTION: STBC 0x0059dfa0 _$E190
+// FUNCTION: STBC 0x0059dfb0 _$E189
+// FUNCTION: STBC 0x0059dfc0 _$E130
+// FUNCTION: STBC 0x0059dfd0 _$E129
 // FUNCTION: STBC 0x0059dfe0 _$E263
 // FUNCTION: STBC 0x0059dff0 _$E262
-// FUNCTION: STBC 0x0059e000 _$E236
-// FUNCTION: STBC 0x0059e010 _$E235
+// FUNCTION: STBC 0x0059e000 _$E134
+// FUNCTION: STBC 0x0059e010 _$E133
 // FUNCTION: STBC 0x0059e020 _$E267
 // FUNCTION: STBC 0x0059e030 _$E266
 // FUNCTION: STBC 0x0059e040 _$E274
 // FUNCTION: STBC 0x0059e050 _$E273
-// FUNCTION: STBC 0x0059e060 _$E296
-// FUNCTION: STBC 0x0059e070 _$E295
-// FUNCTION: STBC 0x0059e080 _$E300
-// FUNCTION: STBC 0x0059e090 _$E299
-// FUNCTION: STBC 0x0059e0a0 _$E127
-// FUNCTION: STBC 0x0059e0b0 _$E126
+// FUNCTION: STBC 0x0059e060 _$E293
+// FUNCTION: STBC 0x0059e070 _$E292
+// FUNCTION: STBC 0x0059e080 _$E297
+// FUNCTION: STBC 0x0059e090 _$E296
+// FUNCTION: STBC 0x0059e0a0 _$E195
+// FUNCTION: STBC 0x0059e0b0 _$E194
 // FUNCTION: STBC 0x0059e0c0 _$E282
 // FUNCTION: STBC 0x0059e0d0 _$E281
-// FUNCTION: STBC 0x0059e0e0 _$E289
-// FUNCTION: STBC 0x0059e0f0 _$E288
-// FUNCTION: STBC 0x0059e120 _$E312
-// FUNCTION: STBC 0x0059e130 _$E311
+// FUNCTION: STBC 0x0059e0e0 _$E286
+// FUNCTION: STBC 0x0059e0f0 _$E285
+// FUNCTION: STBC 0x0059e120 _$E309
+// FUNCTION: STBC 0x0059e130 _$E308
 // FUNCTION: STBC 0x0059e140 _$E316
 // FUNCTION: STBC 0x0059e150 _$E315
 // FUNCTION: STBC 0x0059e160 _$E356
 // FUNCTION: STBC 0x0059e170 _$E355
 // FUNCTION: STBC 0x0059e180 _$E362
 // FUNCTION: STBC 0x0059e190 _$E361
-// FUNCTION: STBC 0x0059e1a0 _$E304
-// FUNCTION: STBC 0x0059e1b0 _$E303
-// FUNCTION: STBC 0x0059e1c0 _$E308
-// FUNCTION: STBC 0x0059e1d0 _$E307
+// FUNCTION: STBC 0x0059e1a0 _$E301
+// FUNCTION: STBC 0x0059e1b0 _$E300
+// FUNCTION: STBC 0x0059e1c0 _$E305
+// FUNCTION: STBC 0x0059e1d0 _$E304
 // FUNCTION: STBC 0x0059e1e0 _$E320
 // FUNCTION: STBC 0x0059e1f0 _$E319
 // FUNCTION: STBC 0x0059e200 _$E324
@@ -108,12 +108,12 @@
 // FUNCTION: STBC 0x0059e2b0 _$E343
 // FUNCTION: STBC 0x0059e2c0 _$E348
 // FUNCTION: STBC 0x0059e2d0 _$E347
-// FUNCTION: STBC 0x0059e2e0 _$E132
-// FUNCTION: STBC 0x0059e2f0 _$E131
+// FUNCTION: STBC 0x0059e2e0 _$E200
+// FUNCTION: STBC 0x0059e2f0 _$E199
 // FUNCTION: STBC 0x0059e300 _$E352
 // FUNCTION: STBC 0x0059e310 _$E351
-// FUNCTION: STBC 0x0059e320 _$E137
-// FUNCTION: STBC 0x0059e330 _$E136
+// FUNCTION: STBC 0x0059e320 _$E205
+// FUNCTION: STBC 0x0059e330 _$E204
 // FUNCTION: STBC 0x0059e340 _$E366
 // FUNCTION: STBC 0x0059e350 _$E365
 // FUNCTION: STBC 0x0059e360 _$E370
@@ -122,42 +122,42 @@
 // FUNCTION: STBC 0x0059e390 _$E373
 // FUNCTION: STBC 0x0059e3a0 _$E378
 // FUNCTION: STBC 0x0059e3b0 _$E377
-// FUNCTION: STBC 0x0059e3c0 _$E146
-// FUNCTION: STBC 0x0059e3d0 _$E145
+// FUNCTION: STBC 0x0059e3c0 _$E156
+// FUNCTION: STBC 0x0059e3d0 _$E155
 // FUNCTION: STBC 0x0059e3e0 _$E382
 // FUNCTION: STBC 0x0059e3f0 _$E381
 // FUNCTION: STBC 0x0059e400 _$E386
 // FUNCTION: STBC 0x0059e410 _$E385
 // FUNCTION: STBC 0x0059e420 _$E390
 // FUNCTION: STBC 0x0059e430 _$E389
-// FUNCTION: STBC 0x0059e440 _$E152
-// FUNCTION: STBC 0x0059e450 _$E151
-// FUNCTION: STBC 0x0059e460 _$E157
-// FUNCTION: STBC 0x0059e470 _$E156
-// FUNCTION: STBC 0x0059e480 _$E187
-// FUNCTION: STBC 0x0059e490 _$E186
+// FUNCTION: STBC 0x0059e440 _$E211
+// FUNCTION: STBC 0x0059e450 _$E210
+// FUNCTION: STBC 0x0059e460 _$E216
+// FUNCTION: STBC 0x0059e470 _$E215
+// FUNCTION: STBC 0x0059e480 _$E226
+// FUNCTION: STBC 0x0059e490 _$E225
 // FUNCTION: STBC 0x0059e4d0 _$E394
 // FUNCTION: STBC 0x0059e4e0 _$E393
-// FUNCTION: STBC 0x0059e4f0 _$E192
-// FUNCTION: STBC 0x0059e500 _$E191
+// FUNCTION: STBC 0x0059e4f0 _$E231
+// FUNCTION: STBC 0x0059e500 _$E230
 // FUNCTION: STBC 0x0059e510 _$E398
 // FUNCTION: STBC 0x0059e520 _$E397
 // FUNCTION: STBC 0x0059e530 _$E402
 // FUNCTION: STBC 0x0059e540 _$E401
-// FUNCTION: STBC 0x0059e550 _$E197
-// FUNCTION: STBC 0x0059e560 _$E196
+// FUNCTION: STBC 0x0059e550 _$E236
+// FUNCTION: STBC 0x0059e560 _$E235
 // FUNCTION: STBC 0x0059e570 _$E406
 // FUNCTION: STBC 0x0059e580 _$E405
-// FUNCTION: STBC 0x0059e590 _$E162
-// FUNCTION: STBC 0x0059e5a0 _$E161
+// FUNCTION: STBC 0x0059e590 _$E221
+// FUNCTION: STBC 0x0059e5a0 _$E220
 // FUNCTION: STBC 0x0059e5b0 _$E410
 // FUNCTION: STBC 0x0059e5c0 _$E409
 // FUNCTION: STBC 0x0059e5d0 _$E414
 // FUNCTION: STBC 0x0059e5e0 _$E413
-// FUNCTION: STBC 0x0059e5f0 _$E202
-// FUNCTION: STBC 0x0059e600 _$E201
-// FUNCTION: STBC 0x0059e610 _$E207
-// FUNCTION: STBC 0x0059e620 _$E206
+// FUNCTION: STBC 0x0059e5f0 _$E241
+// FUNCTION: STBC 0x0059e600 _$E240
+// FUNCTION: STBC 0x0059e610 _$E246
+// FUNCTION: STBC 0x0059e620 _$E245
 // FUNCTION: STBC 0x0059e630 _$E418
 // FUNCTION: STBC 0x0059e640 _$E417
 // FUNCTION: STBC 0x0059e650 _$E422
@@ -174,14 +174,14 @@
 // FUNCTION: STBC 0x0059e700 _$E441
 // FUNCTION: STBC 0x0059e710 _$E446
 // FUNCTION: STBC 0x0059e720 _$E445
-// FUNCTION: STBC 0x0059e730 _$E212
-// FUNCTION: STBC 0x0059e740 _$E211
+// FUNCTION: STBC 0x0059e730 _$E251
+// FUNCTION: STBC 0x0059e740 _$E250
 // FUNCTION: STBC 0x0059e750 _$E450
 // FUNCTION: STBC 0x0059e760 _$E449
-// FUNCTION: STBC 0x0059e770 _$E217
-// FUNCTION: STBC 0x0059e780 _$E216
-// FUNCTION: STBC 0x0059e790 _$E222
-// FUNCTION: STBC 0x0059e7a0 _$E221
+// FUNCTION: STBC 0x0059e770 _$E147
+// FUNCTION: STBC 0x0059e780 _$E146
+// FUNCTION: STBC 0x0059e790 _$E256
+// FUNCTION: STBC 0x0059e7a0 _$E255
 // FUNCTION: STBC 0x0059e7b0 _$E454
 // FUNCTION: STBC 0x0059e7c0 _$E453
 // FUNCTION: STBC 0x0059e7d0 _$E459
@@ -236,6 +236,66 @@ ObjectGroup::~ObjectGroup( void ) {
 	while ( names.GetSize() != 0 ) {
 		delete names.RemoveEnd();
 	}
+}
+
+/*
+================
+ObjectGroup::SetEventFlag
+
+Sets the flag; the exited-set flag also has the group hear of objects
+leaving a set.
+================
+*/
+// FUNCTION: STBC 0x0059c900 ?SetEventFlag@ObjectGroup@@QAEXH@Z
+void ObjectGroup::SetEventFlag( int flag ) {
+	if ( ( eventFlags & flag ) == 0 ) {
+		eventFlags |= flag;
+		if ( flag == EVENTFLAG_EXITED_SET ) {
+			g_kEventManager.AddBroadcastMethodHandler( ET_EXITED_SET, this, "ObjectGroup::ExitedSet", ANY_TARGET );
+		}
+	}
+}
+
+/*
+================
+ObjectGroup::ClearEventFlag
+================
+*/
+// FUNCTION: STBC 0x0059c940 ?ClearEventFlag@ObjectGroup@@QAEXH@Z
+void ObjectGroup::ClearEventFlag( int flag ) {
+	if ( eventFlags & flag ) {
+		eventFlags &= ~flag;
+		if ( flag == EVENTFLAG_EXITED_SET ) {
+			g_kEventManager.RemoveBroadcastHandler( ET_EXITED_SET, this, "ObjectGroup::ExitedSet", ANY_TARGET );
+		}
+	}
+}
+
+/*
+================
+ObjectGroup::AddName
+
+Adds the name to the group, with the object of that name if it exists now.
+================
+*/
+// FUNCTION: STBC 0x0059c990 ?AddName@ObjectGroup@@QAEXPAD@Z
+void ObjectGroup::AddName( char *name ) {
+	if ( name == NULL ) {
+		return;
+	}
+	for ( unsigned int i = 0; i < names.GetSize(); i++ ) {
+		if ( strcmp( name, names.GetAt( i ) ) == 0 ) {
+			return;
+		}
+	}
+	char *copy = new char[strlen( name ) + 1];
+	strcpy( copy, name );
+	names.Add( copy );
+	ObjectClass *object = ObjectClass::GetObject( NULL, copy );
+	if ( object != NULL ) {
+		AddActiveObject( object );
+	}
+	PostCountChanged();
 }
 
 /*
@@ -298,135 +358,6 @@ bool ObjectGroup::RemoveAllNames( void ) {
 
 /*
 ================
-ObjectGroup::WriteToStream
-
-The names, the IDs of the objects present, the change stamp and the event
-flags.
-================
-*/
-// FUNCTION: STBC 0x0059d820
-bool ObjectGroup::WriteToStream( TGStream *stream ) {
-	if ( !TGEventHandlerObject::WriteToStream( stream ) ) {
-		return false;
-	}
-
-	int count = names.GetSize();
-	stream->WriteLong( count );
-	int i;
-	for ( i = 0; i < count; i++ ) {
-		stream->VirtualSlot11( names.GetAt( i ) );
-	}
-
-	count = activeObjects.GetSize();
-	stream->WriteLong( count );
-	for ( i = 0; i < count; i++ ) {
-		stream->WriteID( GetSavedID( (TGObject *)activeObjects.GetAt( i ) ) );
-	}
-
-	stream->WriteLong( unknown44 );
-	stream->WriteChar( eventFlags );
-	return true;
-}
-
-/*
-================
-ObjectGroup::ReadFromStream
-
-Reads what WriteToStream wrote; the objects stay IDs until PostFixUp.
-================
-*/
-// FUNCTION: STBC 0x0059d8b0
-bool ObjectGroup::ReadFromStream( TGStream *stream ) {
-	if ( !TGEventHandlerObject::ReadFromStream( stream ) ) {
-		return false;
-	}
-
-	int count;
-	for ( count = stream->ReadLong(); count > 0; count-- ) {
-		names.Add( stream->VirtualSlot10( -1 ) );
-	}
-	for ( count = stream->ReadLong(); count > 0; count-- ) {
-		activeObjects.Add( (ObjectClass *)stream->ReadID() );
-	}
-
-	unknown44 = stream->ReadLong();
-	eventFlags = stream->ReadChar();
-	return true;
-}
-
-/*
-================
-ObjectGroup::FixUpPointers
-
-Fails until every object present is loaded.
-================
-*/
-// FUNCTION: STBC 0x0059dac0
-bool ObjectGroup::FixUpPointers( void ) {
-	if ( !TGEventHandlerObject::FixUpPointers() ) {
-		return false;
-	}
-	int count = activeObjects.GetSize();
-	for ( int i = 0; i < count; i++ ) {
-		ObjectClass *object = activeObjects.GetAt( i );
-		if ( object != NULL && TGObject::GetTGObjectPtr( (long)object ) == NULL ) {
-			return false;
-		}
-	}
-	return true;
-}
-
-/*
-================
-ObjectGroup::PostFixUp
-
-Turns the saved IDs of the objects present back into the objects.
-================
-*/
-// FUNCTION: STBC 0x0059db00
-void ObjectGroup::PostFixUp( void ) {
-	TGEventHandlerObject::PostFixUp();
-	int count = activeObjects.GetSize();
-	for ( int i = 0; i < count; i++ ) {
-		activeObjects.SetAt( i, (ObjectClass *)GetSavedObject( (long)activeObjects.GetAt( i ) ) );
-	}
-}
-
-/*
-================
-ObjectGroup::SetEventFlag
-
-Sets the flag; the exited-set flag also has the group hear of objects
-leaving a set.
-================
-*/
-// FUNCTION: STBC 0x0059c900 ?SetEventFlag@ObjectGroup@@QAEXH@Z
-void ObjectGroup::SetEventFlag( int flag ) {
-	if ( ( eventFlags & flag ) == 0 ) {
-		eventFlags |= flag;
-		if ( flag == EVENTFLAG_EXITED_SET ) {
-			g_kEventManager.AddBroadcastMethodHandler( ET_EXITED_SET, this, "ObjectGroup::ExitedSet", ANY_TARGET );
-		}
-	}
-}
-
-/*
-================
-ObjectGroup::ClearEventFlag
-================
-*/
-// FUNCTION: STBC 0x0059c940 ?ClearEventFlag@ObjectGroup@@QAEXH@Z
-void ObjectGroup::ClearEventFlag( int flag ) {
-	if ( eventFlags & flag ) {
-		eventFlags &= ~flag;
-		if ( flag == EVENTFLAG_EXITED_SET ) {
-			g_kEventManager.RemoveBroadcastHandler( ET_EXITED_SET, this, "ObjectGroup::ExitedSet", ANY_TARGET );
-		}
-	}
-}
-
-/*
-================
 ObjectGroup::GetNameTuple
 
 The group's names, as a new tuple of Python strings.
@@ -454,7 +385,7 @@ PyObject *ObjectGroup_GetNameTuple( PyObject *self, PyObject *args ) {
 	PyObject *instance = NULL;
 	if ( PyArg_ParseTuple( args, "O", &instance ) != -1 ) {
 		ObjectGroup *group;
-		PyEmbed::Unknown6F98E0( instance, (void **)&group, "ObjectGroup *" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&group, "ObjectGroup *" );
 		return group->GetNameTuple();
 	}
 	Py_INCREF( Py_None );
@@ -490,7 +421,7 @@ PyObject *ObjectGroup_GetActiveObjectTuple( PyObject *self, PyObject *args ) {
 	PyObject *instance = NULL;
 	if ( PyArg_ParseTuple( args, "O", &instance ) != -1 ) {
 		ObjectGroup *group;
-		PyEmbed::Unknown6F98E0( instance, (void **)&group, "ObjectGroup *" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&group, "ObjectGroup *" );
 		return group->GetActiveObjectTuple();
 	}
 	Py_INCREF( Py_None );
@@ -542,9 +473,9 @@ PyObject *ObjectGroup_GetActiveObjectTupleInSet( PyObject *self, PyObject *args 
 	PyObject *setInstance = NULL;
 	if ( PyArg_ParseTuple( args, "OO", &instance, &setInstance ) != -1 ) {
 		SetClass *set = NULL;
-		PyEmbed::Unknown6F98E0( setInstance, (void **)&set, "SetClass *" );
+		PyEmbed::GetTypedObjectPointer( setInstance, (void **)&set, "SetClass *" );
 		ObjectGroup *group;
-		PyEmbed::Unknown6F98E0( instance, (void **)&group, "ObjectGroup *" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&group, "ObjectGroup *" );
 		return group->GetActiveObjectTupleInSet( set );
 	}
 	Py_INCREF( Py_None );
@@ -570,129 +501,6 @@ bool ObjectGroup::IsNameInGroup( char *name ) {
 
 /*
 ================
-ObjectGroup::AddName
-
-Adds the name to the group, with the object of that name if it exists now.
-================
-*/
-// FUNCTION: STBC 0x0059c990 ?AddName@ObjectGroup@@QAEXPAD@Z
-void ObjectGroup::AddName( char *name ) {
-	if ( name == NULL ) {
-		return;
-	}
-	for ( unsigned int i = 0; i < names.GetSize(); i++ ) {
-		if ( strcmp( name, names.GetAt( i ) ) == 0 ) {
-			return;
-		}
-	}
-	char *copy = new char[strlen( name ) + 1];
-	strcpy( copy, name );
-	names.Add( copy );
-	ObjectClass *object = ObjectClass::GetObject( NULL, copy );
-	if ( object != NULL ) {
-		AddActiveObject( object );
-	}
-	PostCountChanged();
-}
-
-/*
-================
-ObjectGroup::AddActiveObject
-
-Adds the object to those present, if it is not among them, and has the
-group hear when it is deleted.
-================
-*/
-// FUNCTION: STBC 0x0059d4b0 ?AddActiveObject@ObjectGroup@@QAEXPAVObjectClass@@@Z
-void ObjectGroup::AddActiveObject( ObjectClass *object ) {
-	for ( unsigned int i = 0; i < activeObjects.GetSize(); i++ ) {
-		if ( activeObjects.GetAt( i ) == object ) {
-			return;
-		}
-	}
-	activeObjects.Add( object );
-	g_kEventManager.AddBroadcastMethodHandler( ET_DELETE_ME_STAGE_1, this, "ObjectGroup::ObjectDeleted", object );
-}
-
-/*
-================
-_wrap_ObjectGroup_ForceToGroup
-
-The Python function App.ObjectGroup_ForceToGroup: makes a group of its
-argument. A name gives a new group of that name, a group is returned as it
-is, a sequence of one is forced through its item, and a longer sequence
-gives a new group of its names and of the names of the groups its other
-items force to. A new group is returned owned by Python; None when the
-argument is none of these.
-================
-*/
-// FUNCTION: STBC 0x0059d5b0 __wrap_ObjectGroup_ForceToGroup
-// PARKED: declaration-sensitive frame slots: exact, or with the slots of group and created swapped, depending on the NetImmerse declarations the unit sees; source unchanged
-extern "C" PyObject *_wrap_ObjectGroup_ForceToGroup( PyObject *self, PyObject *args ) {
-	ObjectGroup *group = NULL;
-	bool created = false;
-
-	if ( PyTuple_Size( args ) == 1 ) {
-		PyObject *object = PyTuple_GetItem( args, 0 );
-		if ( object != NULL ) {
-			int length = PyObject_Length( object );
-			PyErr_Clear();
-			if ( PyString_Check( object ) ) {
-				group = new ObjectGroup;
-				group->AddName( PyString_AsString( object ) );
-				created = true;
-			} else if ( length != -1 ) {
-				if ( length == 1 ) {
-					PyObject *itemArgs = PyTuple_New( 1 );
-					// BUG: the index integer is never released
-					PyTuple_SetItem( itemArgs, 0, PyObject_GetItem( object, PyInt_FromLong( 0 ) ) );
-					PyObject *result = _wrap_ObjectGroup_ForceToGroup( NULL, itemArgs );
-					Py_DECREF( itemArgs );
-					return result;
-				}
-				group = new ObjectGroup;
-				for ( int i = 0; i < length; i++ ) {
-					// BUG: the index integer is never released, nor is a name item
-					PyObject *item = PyObject_GetItem( object, PyInt_FromLong( i ) );
-					if ( PyString_Check( item ) ) {
-						group->AddName( PyString_AsString( item ) );
-					} else {
-						PyObject *itemArgs = PyTuple_New( 1 );
-						PyTuple_SetItem( itemArgs, 0, item );
-						PyObject *itemInstance = _wrap_ObjectGroup_ForceToGroup( NULL, itemArgs );
-						ObjectGroup *itemGroup = NULL;
-						PyEmbed::Unknown6F98E0( itemInstance, (void **)&itemGroup, "ObjectGroup" );
-						if ( itemGroup != NULL ) {
-							for ( int j = 0; j < itemGroup->GetNumNames(); j++ ) {
-								group->AddName( itemGroup->GetNthName( j ) );
-							}
-						}
-						Py_DECREF( itemInstance );
-						Py_DECREF( itemArgs );
-					}
-				}
-				created = true;
-			} else if ( PyEmbed::IsInstance( object, "ObjectGroup" ) ) {
-				Py_INCREF( object );
-				return object;
-			}
-		}
-	}
-
-	PyObject *result = Py_None;
-	if ( group != NULL ) {
-		result = group->VirtualSlot08();
-		if ( created ) {
-			PyObject_SetAttrString( result, "thisown", PyInt_FromLong( 1 ) );
-		}
-	} else {
-		Py_INCREF( Py_None );
-	}
-	return result;
-}
-
-/*
-================
 ObjectGroup::FromModule
 
 The group the script module holds under the name; NULL, with the Python
@@ -707,7 +515,7 @@ ObjectGroup *ObjectGroup::FromModule( char *moduleName, char *name ) {
 		PyObject *object = PyObject_GetAttrString( module, name );
 		if ( object != NULL ) {
 			group = NULL;
-			PyEmbed::Unknown6F98E0( object, (void **)&group, "ObjectGroup" );
+			PyEmbed::GetTypedObjectPointer( object, (void **)&group, "ObjectGroup" );
 			Py_DECREF( object );
 			if ( group != NULL ) {
 				return group;
@@ -863,6 +671,198 @@ void ObjectGroup::PostCountChanged( void ) {
 
 /*
 ================
+ObjectGroup::AddActiveObject
+
+Adds the object to those present, if it is not among them, and has the
+group hear when it is deleted.
+================
+*/
+// FUNCTION: STBC 0x0059d4b0 ?AddActiveObject@ObjectGroup@@QAEXPAVObjectClass@@@Z
+void ObjectGroup::AddActiveObject( ObjectClass *object ) {
+	for ( unsigned int i = 0; i < activeObjects.GetSize(); i++ ) {
+		if ( activeObjects.GetAt( i ) == object ) {
+			return;
+		}
+	}
+	activeObjects.Add( object );
+	g_kEventManager.AddBroadcastMethodHandler( ET_DELETE_ME_STAGE_1, this, "ObjectGroup::ObjectDeleted", object );
+}
+
+/*
+================
+_wrap_ObjectGroup_ForceToGroup
+
+The Python function App.ObjectGroup_ForceToGroup: makes a group of its
+argument. A name gives a new group of that name, a group is returned as it
+is, a sequence of one is forced through its item, and a longer sequence
+gives a new group of its names and of the names of the groups its other
+items force to. A new group is returned owned by Python; None when the
+argument is none of these.
+================
+*/
+// FUNCTION: STBC 0x0059d5b0 __wrap_ObjectGroup_ForceToGroup
+// PARKED: declaration-sensitive frame slots: exact, or with the slots of group and created swapped, depending on the NetImmerse declarations the unit sees; source unchanged
+extern "C" PyObject *_wrap_ObjectGroup_ForceToGroup( PyObject *self, PyObject *args ) {
+	ObjectGroup *group = NULL;
+	bool created = false;
+
+	if ( PyTuple_Size( args ) == 1 ) {
+		PyObject *object = PyTuple_GetItem( args, 0 );
+		if ( object != NULL ) {
+			int length = PyObject_Length( object );
+			PyErr_Clear();
+			if ( PyString_Check( object ) ) {
+				group = new ObjectGroup;
+				group->AddName( PyString_AsString( object ) );
+				created = true;
+			} else if ( length != -1 ) {
+				if ( length == 1 ) {
+					PyObject *itemArgs = PyTuple_New( 1 );
+					// BUG: the index integer is never released
+					PyTuple_SetItem( itemArgs, 0, PyObject_GetItem( object, PyInt_FromLong( 0 ) ) );
+					PyObject *result = _wrap_ObjectGroup_ForceToGroup( NULL, itemArgs );
+					Py_DECREF( itemArgs );
+					return result;
+				}
+				group = new ObjectGroup;
+				for ( int i = 0; i < length; i++ ) {
+					// BUG: the index integer is never released, nor is a name item
+					PyObject *item = PyObject_GetItem( object, PyInt_FromLong( i ) );
+					if ( PyString_Check( item ) ) {
+						group->AddName( PyString_AsString( item ) );
+					} else {
+						PyObject *itemArgs = PyTuple_New( 1 );
+						PyTuple_SetItem( itemArgs, 0, item );
+						PyObject *itemInstance = _wrap_ObjectGroup_ForceToGroup( NULL, itemArgs );
+						ObjectGroup *itemGroup = NULL;
+						PyEmbed::GetTypedObjectPointer( itemInstance, (void **)&itemGroup, "ObjectGroup" );
+						if ( itemGroup != NULL ) {
+							for ( int j = 0; j < itemGroup->GetNumNames(); j++ ) {
+								group->AddName( itemGroup->GetNthName( j ) );
+							}
+						}
+						Py_DECREF( itemInstance );
+						Py_DECREF( itemArgs );
+					}
+				}
+				created = true;
+			} else if ( PyEmbed::IsInstance( object, "ObjectGroup" ) ) {
+				Py_INCREF( object );
+				return object;
+			}
+		}
+	}
+
+	PyObject *result = Py_None;
+	if ( group != NULL ) {
+		result = group->VirtualSlot08();
+		if ( created ) {
+			PyObject_SetAttrString( result, "thisown", PyInt_FromLong( 1 ) );
+		}
+	} else {
+		Py_INCREF( Py_None );
+	}
+	return result;
+}
+
+/*
+================
+ObjectGroup::Serialize
+
+The names, the IDs of the objects present, the change stamp and the event
+flags.
+================
+*/
+// FUNCTION: STBC 0x0059d820
+bool ObjectGroup::Serialize( TGStream *stream ) {
+	if ( !TGEventHandlerObject::Serialize( stream ) ) {
+		return false;
+	}
+
+	int count = names.GetSize();
+	stream->WriteLong( count );
+	int i;
+	for ( i = 0; i < count; i++ ) {
+		stream->WriteAllocatedString( names.GetAt( i ) );
+	}
+
+	count = activeObjects.GetSize();
+	stream->WriteLong( count );
+	for ( i = 0; i < count; i++ ) {
+		stream->WriteID( GetSavedID( (TGObject *)activeObjects.GetAt( i ) ) );
+	}
+
+	stream->WriteLong( unknown44 );
+	stream->WriteChar( eventFlags );
+	return true;
+}
+
+/*
+================
+ObjectGroup::UnSerialize
+
+Reads what Serialize wrote; the objects stay IDs until PostFixUp.
+================
+*/
+// FUNCTION: STBC 0x0059d8b0
+bool ObjectGroup::UnSerialize( TGStream *stream ) {
+	if ( !TGEventHandlerObject::UnSerialize( stream ) ) {
+		return false;
+	}
+
+	int count;
+	for ( count = stream->ReadLong(); count > 0; count-- ) {
+		names.Add( stream->ReadAllocatedString( -1 ) );
+	}
+	for ( count = stream->ReadLong(); count > 0; count-- ) {
+		activeObjects.Add( (ObjectClass *)stream->ReadID() );
+	}
+
+	unknown44 = stream->ReadLong();
+	eventFlags = stream->ReadChar();
+	return true;
+}
+
+/*
+================
+ObjectGroup::FixUpPointers
+
+Fails until every object present is loaded.
+================
+*/
+// FUNCTION: STBC 0x0059dac0
+bool ObjectGroup::FixUpPointers( void ) {
+	if ( !TGEventHandlerObject::FixUpPointers() ) {
+		return false;
+	}
+	int count = activeObjects.GetSize();
+	for ( int i = 0; i < count; i++ ) {
+		ObjectClass *object = activeObjects.GetAt( i );
+		if ( object != NULL && TGObject::GetTGObjectPtr( (long)object ) == NULL ) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/*
+================
+ObjectGroup::PostFixUp
+
+Turns the saved IDs of the objects present back into the objects.
+================
+*/
+// FUNCTION: STBC 0x0059db00
+void ObjectGroup::PostFixUp( void ) {
+	TGEventHandlerObject::PostFixUp();
+	int count = activeObjects.GetSize();
+	for ( int i = 0; i < count; i++ ) {
+		activeObjects.SetAt( i, (ObjectClass *)GetSavedObject( (long)activeObjects.GetAt( i ) ) );
+	}
+}
+
+/*
+================
 ObjectGroup::SaveGroups
 
 Writes every group there is: the count, then each group. The name is
@@ -880,14 +880,14 @@ bool ObjectGroup::SaveGroups( TGStream *stream ) {
 		long id;
 		TGObject *object;
 		objects->GetNext( pos, id, object );
-		if ( object->IsTypeOf( OBJECTGROUP_TYPE ) ) {
+		if ( object->IsTypeOf( CT_OBJECT_GROUP ) ) {
 			groups.AddTail( object );
 		}
 	}
 
 	stream->WriteInt( groups.GetSize() );
 	while ( !groups.IsEmpty() && result ) {
-		result &= groups.RemoveHead()->WriteToStream( stream );
+		result &= groups.RemoveHead()->Serialize( stream );
 	}
 	return result;
 }
@@ -905,7 +905,7 @@ bool ObjectGroup::LoadGroups( TGStream *stream ) {
 	bool result = true;
 	for ( int i = stream->ReadInt() - 1; i >= 0 && result; i-- ) {
 		TGObject *object = TGObject::LoadObject( stream, 0 );
-		if ( object == NULL || !object->IsTypeOf( OBJECTGROUP_TYPE ) ) {
+		if ( object == NULL || !object->IsTypeOf( CT_OBJECT_GROUP ) ) {
 			result = false;
 		}
 	}
@@ -928,7 +928,7 @@ void ObjectGroup::DeleteAllGroups( void ) {
 		long id;
 		TGObject *object;
 		objects->GetNext( pos, id, object );
-		if ( object->IsTypeOf( OBJECTGROUP_TYPE ) ) {
+		if ( object->IsTypeOf( CT_OBJECT_GROUP ) ) {
 			delete object;
 		}
 	}

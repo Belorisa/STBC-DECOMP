@@ -10,3 +10,4 @@
 {"date": "2026-11-18", "kind": "score", "lane": "register-97", "commit": "529b74fe05", "from": 97.2, "to": 98.2, "status": "DIFF"}
 {"date": "2026-11-18", "kind": "try", "lane": "small-items", "by": "opus", "from": 98.2, "to": 98.2, "how": "ship parameter retyped ShipClass * with unknownA8 as NiTList<ShipClass *> (evidence: NewItem 0x417BF0); the cast dropped: 98.2 unchanged, the esi-pop schedule wall stays", "wall": "register"}
 {"date": "2026-11-22", "kind": "try", "lane": "c2-schedule", "by": "opus", "from": 98.2, "to": 98.2, "how": "c2order: reorder, NOT the input order (retail's node ready a cycle or more earlier)", "wall": "register", "group": "schedule-only"}
+{"date": "2026-12-01", "kind": "try", "lane": "near-97", "by": "opus", "from": 98.2, "to": 98.2, "how": "permute --mode full (reader-safe rewrites, 1-2 min, 2026-12-01 source): no variant above the base", "wall": "register"}

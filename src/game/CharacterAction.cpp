@@ -53,10 +53,10 @@
 // FUNCTION: STBC 0x00672090 _$E543
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00670fd0 _$E67
-// FUNCTION: STBC 0x00670fe0 _$E66
-// FUNCTION: STBC 0x00670ff0 _$E250
-// FUNCTION: STBC 0x00671000 _$E249
+// FUNCTION: STBC 0x00670fd0 _$E74
+// FUNCTION: STBC 0x00670fe0 _$E73
+// FUNCTION: STBC 0x00670ff0 _$E162
+// FUNCTION: STBC 0x00671000 _$E161
 // FUNCTION: STBC 0x00671480 _$E78
 // FUNCTION: STBC 0x00671490 _$E77
 // FUNCTION: STBC 0x00671810 _$E82
@@ -65,44 +65,44 @@
 // FUNCTION: STBC 0x00671840 _$E85
 // FUNCTION: STBC 0x00671850 _$E90
 // FUNCTION: STBC 0x00671860 _$E89
-// FUNCTION: STBC 0x00671870 _$E207
-// FUNCTION: STBC 0x00671880 _$E206
-// FUNCTION: STBC 0x00671890 _$E149
-// FUNCTION: STBC 0x006718a0 _$E148
-// FUNCTION: STBC 0x006718b0 _$E162
-// FUNCTION: STBC 0x006718c0 _$E161
-// FUNCTION: STBC 0x006718d0 _$E212
-// FUNCTION: STBC 0x006718e0 _$E211
+// FUNCTION: STBC 0x00671870 _$E105
+// FUNCTION: STBC 0x00671880 _$E104
+// FUNCTION: STBC 0x00671890 _$E169
+// FUNCTION: STBC 0x006718a0 _$E168
+// FUNCTION: STBC 0x006718b0 _$E182
+// FUNCTION: STBC 0x006718c0 _$E181
+// FUNCTION: STBC 0x006718d0 _$E110
+// FUNCTION: STBC 0x006718e0 _$E109
 // FUNCTION: STBC 0x006718f0 _$E255
 // FUNCTION: STBC 0x00671900 _$E254
-// FUNCTION: STBC 0x00671910 _$E216
-// FUNCTION: STBC 0x00671920 _$E215
+// FUNCTION: STBC 0x00671910 _$E114
+// FUNCTION: STBC 0x00671920 _$E113
 // FUNCTION: STBC 0x00671930 _$E259
 // FUNCTION: STBC 0x00671940 _$E258
 // FUNCTION: STBC 0x00671950 _$E266
 // FUNCTION: STBC 0x00671960 _$E265
-// FUNCTION: STBC 0x00671970 _$E373
-// FUNCTION: STBC 0x00671980 _$E372
-// FUNCTION: STBC 0x00671990 _$E377
-// FUNCTION: STBC 0x006719a0 _$E376
-// FUNCTION: STBC 0x006719b0 _$E107
-// FUNCTION: STBC 0x006719c0 _$E106
+// FUNCTION: STBC 0x00671970 _$E370
+// FUNCTION: STBC 0x00671980 _$E369
+// FUNCTION: STBC 0x00671990 _$E374
+// FUNCTION: STBC 0x006719a0 _$E373
+// FUNCTION: STBC 0x006719b0 _$E187
+// FUNCTION: STBC 0x006719c0 _$E186
 // FUNCTION: STBC 0x006719d0 _$E359
 // FUNCTION: STBC 0x006719e0 _$E358
-// FUNCTION: STBC 0x006719f0 _$E366
-// FUNCTION: STBC 0x00671a00 _$E365
-// FUNCTION: STBC 0x00671a10 _$E389
-// FUNCTION: STBC 0x00671a20 _$E388
+// FUNCTION: STBC 0x006719f0 _$E363
+// FUNCTION: STBC 0x00671a00 _$E362
+// FUNCTION: STBC 0x00671a10 _$E386
+// FUNCTION: STBC 0x00671a20 _$E385
 // FUNCTION: STBC 0x00671a30 _$E393
 // FUNCTION: STBC 0x00671a40 _$E392
 // FUNCTION: STBC 0x00671a50 _$E433
 // FUNCTION: STBC 0x00671a60 _$E432
 // FUNCTION: STBC 0x00671a70 _$E439
 // FUNCTION: STBC 0x00671a80 _$E438
-// FUNCTION: STBC 0x00671a90 _$E381
-// FUNCTION: STBC 0x00671aa0 _$E380
-// FUNCTION: STBC 0x00671ab0 _$E385
-// FUNCTION: STBC 0x00671ac0 _$E384
+// FUNCTION: STBC 0x00671a90 _$E378
+// FUNCTION: STBC 0x00671aa0 _$E377
+// FUNCTION: STBC 0x00671ab0 _$E382
+// FUNCTION: STBC 0x00671ac0 _$E381
 // FUNCTION: STBC 0x00671ad0 _$E397
 // FUNCTION: STBC 0x00671ae0 _$E396
 // FUNCTION: STBC 0x00671af0 _$E401
@@ -119,12 +119,12 @@
 // FUNCTION: STBC 0x00671ba0 _$E420
 // FUNCTION: STBC 0x00671bb0 _$E425
 // FUNCTION: STBC 0x00671bc0 _$E424
-// FUNCTION: STBC 0x00671bd0 _$E112
-// FUNCTION: STBC 0x00671be0 _$E111
+// FUNCTION: STBC 0x00671bd0 _$E192
+// FUNCTION: STBC 0x00671be0 _$E191
 // FUNCTION: STBC 0x00671bf0 _$E429
 // FUNCTION: STBC 0x00671c00 _$E428
-// FUNCTION: STBC 0x00671c10 _$E117
-// FUNCTION: STBC 0x00671c20 _$E116
+// FUNCTION: STBC 0x00671c10 _$E197
+// FUNCTION: STBC 0x00671c20 _$E196
 // FUNCTION: STBC 0x00671c30 _$E443
 // FUNCTION: STBC 0x00671c40 _$E442
 // FUNCTION: STBC 0x00671c50 _$E447
@@ -133,42 +133,42 @@
 // FUNCTION: STBC 0x00671c80 _$E450
 // FUNCTION: STBC 0x00671c90 _$E455
 // FUNCTION: STBC 0x00671ca0 _$E454
-// FUNCTION: STBC 0x00671cb0 _$E126
-// FUNCTION: STBC 0x00671cc0 _$E125
+// FUNCTION: STBC 0x00671cb0 _$E142
+// FUNCTION: STBC 0x00671cc0 _$E141
 // FUNCTION: STBC 0x00671cd0 _$E459
 // FUNCTION: STBC 0x00671ce0 _$E458
 // FUNCTION: STBC 0x00671cf0 _$E463
 // FUNCTION: STBC 0x00671d00 _$E462
 // FUNCTION: STBC 0x00671d10 _$E467
 // FUNCTION: STBC 0x00671d20 _$E466
-// FUNCTION: STBC 0x00671d30 _$E132
-// FUNCTION: STBC 0x00671d40 _$E131
-// FUNCTION: STBC 0x00671d50 _$E137
-// FUNCTION: STBC 0x00671d60 _$E136
-// FUNCTION: STBC 0x00671d70 _$E167
-// FUNCTION: STBC 0x00671d80 _$E166
+// FUNCTION: STBC 0x00671d30 _$E203
+// FUNCTION: STBC 0x00671d40 _$E202
+// FUNCTION: STBC 0x00671d50 _$E208
+// FUNCTION: STBC 0x00671d60 _$E207
+// FUNCTION: STBC 0x00671d70 _$E218
+// FUNCTION: STBC 0x00671d80 _$E217
 // FUNCTION: STBC 0x00671d90 _$E471
 // FUNCTION: STBC 0x00671da0 _$E470
-// FUNCTION: STBC 0x00671db0 _$E172
-// FUNCTION: STBC 0x00671dc0 _$E171
+// FUNCTION: STBC 0x00671db0 _$E223
+// FUNCTION: STBC 0x00671dc0 _$E222
 // FUNCTION: STBC 0x00671dd0 _$E475
 // FUNCTION: STBC 0x00671de0 _$E474
 // FUNCTION: STBC 0x00671df0 _$E479
 // FUNCTION: STBC 0x00671e00 _$E478
-// FUNCTION: STBC 0x00671e10 _$E177
-// FUNCTION: STBC 0x00671e20 _$E176
+// FUNCTION: STBC 0x00671e10 _$E228
+// FUNCTION: STBC 0x00671e20 _$E227
 // FUNCTION: STBC 0x00671e30 _$E483
 // FUNCTION: STBC 0x00671e40 _$E482
-// FUNCTION: STBC 0x00671e50 _$E142
-// FUNCTION: STBC 0x00671e60 _$E141
+// FUNCTION: STBC 0x00671e50 _$E213
+// FUNCTION: STBC 0x00671e60 _$E212
 // FUNCTION: STBC 0x00671e70 _$E487
 // FUNCTION: STBC 0x00671e80 _$E486
 // FUNCTION: STBC 0x00671e90 _$E491
 // FUNCTION: STBC 0x00671ea0 _$E490
-// FUNCTION: STBC 0x00671eb0 _$E182
-// FUNCTION: STBC 0x00671ec0 _$E181
-// FUNCTION: STBC 0x00671ed0 _$E187
-// FUNCTION: STBC 0x00671ee0 _$E186
+// FUNCTION: STBC 0x00671eb0 _$E233
+// FUNCTION: STBC 0x00671ec0 _$E232
+// FUNCTION: STBC 0x00671ed0 _$E238
+// FUNCTION: STBC 0x00671ee0 _$E237
 // FUNCTION: STBC 0x00671ef0 _$E495
 // FUNCTION: STBC 0x00671f00 _$E494
 // FUNCTION: STBC 0x00671f10 _$E499
@@ -185,14 +185,14 @@
 // FUNCTION: STBC 0x00671fc0 _$E518
 // FUNCTION: STBC 0x00671fd0 _$E523
 // FUNCTION: STBC 0x00671fe0 _$E522
-// FUNCTION: STBC 0x00671ff0 _$E192
-// FUNCTION: STBC 0x00672000 _$E191
+// FUNCTION: STBC 0x00671ff0 _$E243
+// FUNCTION: STBC 0x00672000 _$E242
 // FUNCTION: STBC 0x00672010 _$E527
 // FUNCTION: STBC 0x00672020 _$E526
-// FUNCTION: STBC 0x00672030 _$E197
-// FUNCTION: STBC 0x00672040 _$E196
-// FUNCTION: STBC 0x00672050 _$E202
-// FUNCTION: STBC 0x00672060 _$E201
+// FUNCTION: STBC 0x00672030 _$E133
+// FUNCTION: STBC 0x00672040 _$E132
+// FUNCTION: STBC 0x00672050 _$E248
+// FUNCTION: STBC 0x00672060 _$E247
 // FUNCTION: STBC 0x006720a0 _$E531
 // FUNCTION: STBC 0x006720b0 _$E530
 // FUNCTION: STBC 0x006720c0 _$E536
@@ -260,7 +260,7 @@ The object as a CharacterAction; NULL when it is none.
 */
 // FUNCTION: STBC 0x0066f890
 CharacterAction *CharacterAction::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( CHARACTERACTION_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_CHARACTER_ACTION ) ) {
 		return (CharacterAction *)object;
 	}
 	return NULL;
@@ -300,8 +300,8 @@ void CharacterAction::ConvertFolderLWVs( char *folder ) {
 			if ( space != NULL ) {
 				*space = ' ';
 				TGStream first;
-				first.VirtualSlot00( lipFile, "rb" );
-				if ( first.VirtualSlot58() == 0 ) {
+				first.Open( lipFile, "rb" );
+				if ( first.GetErrorCode() == 0 ) {
 					size = first.GetLength();
 					data = new char[size];
 					first.Read( data, size );
@@ -312,13 +312,13 @@ void CharacterAction::ConvertFolderLWVs( char *folder ) {
 			TGOverlayManager::ConvertLWVToLIP( file, lipFile, phonemeCodes, NUM_PHONEME_CODES );
 			if ( data != NULL ) {
 				TGStream converted;
-				converted.VirtualSlot00( lipFile, "rb" );
+				converted.Open( lipFile, "rb" );
 				int convertedSize = converted.GetLength();
 				char *convertedData = new char[convertedSize];
 				converted.Read( convertedData, convertedSize );
 				converted.Close();
 				TGStream joined;
-				joined.VirtualSlot00( lipFile, "wb" );
+				joined.Open( lipFile, "wb" );
 				joined.Write( data, size );
 				joined.Write( convertedData, convertedSize );
 				joined.Close();
@@ -443,7 +443,7 @@ character, its lip movements, in the character's queue of lines.
 ================
 */
 // FUNCTION: STBC 0x0066fe50
-// DRAFT: calls, branches and tails as retail; the frame sorts the stream (refs 35, size 28: key 1250) after the four pointer slots of key 1500, retail before them (stream at 0x1C in retail, 0x2C here)
+// PARKED: frame: the stream (refs 35, size 28: key 1250) sorts after the four pointer slots of key 1500 (file, lipSequence, speakerName, character), retail places it first (needs >= 43 refs); and the voice load keeps flags in ECX where retail uses EDX
 void CharacterAction::Play( void ) {
 	TGAction::Play();
 
@@ -580,19 +580,19 @@ void CharacterAction::Play( void ) {
 						return;
 					}
 					break;
+				case AT_GLANCE_AT:
+					if ( character->GlanceAt( detail, event ) ) {
+						return;
+					}
+					break;
+				case AT_GLANCE_AWAY:
+					if ( character->GlanceAway( event ) ) {
+						return;
+					}
+					break;
 				case AT_DEFAULT:
 				case AT_BREATHE:
 					if ( character->Breathe( event ) ) {
-						return;
-					}
-					break;
-				case AT_SAY_LINE:
-					if ( character->SayLine( database, detail, detail2, unknown34, priority, subPriority, 0, event ) ) {
-						return;
-					}
-					break;
-				case AT_SAY_LINE_AFTER_TURN:
-					if ( character->SayLine( database, detail, detail2, unknown34, priority, subPriority, 1, event ) ) {
 						return;
 					}
 					break;
@@ -606,13 +606,13 @@ void CharacterAction::Play( void ) {
 						return;
 					}
 					break;
-				case AT_GLANCE_AT:
-					if ( character->GlanceAt( detail, event ) ) {
+				case AT_SAY_LINE:
+					if ( character->SayLine( database, detail, detail2, unknown34, priority, subPriority, 0, event ) ) {
 						return;
 					}
 					break;
-				case AT_GLANCE_AWAY:
-					if ( character->GlanceAway( event ) ) {
+				case AT_SAY_LINE_AFTER_TURN:
+					if ( character->SayLine( database, detail, detail2, unknown34, priority, subPriority, 1, event ) ) {
 						return;
 					}
 					break;
@@ -655,8 +655,7 @@ void CharacterAction::Play( void ) {
 			line->InsertChar( SPEAKER_SEPARATOR_CHAR, true );
 			TGParagraph *speaker = new TGParagraph( speakerName, logWindow->GetMaximumWidth() - 2.0f * SubtitleWindow::GetWidthMinusTextWidth(),
 													NULL, "", 0.0f, TGPF_READ_ONLY | TGPF_WORD_WRAP );
-			TGString separator( ": " );
-			speaker->AppendString( &separator, true );
+			speaker->AppendString( ": ", true );
 			speaker->SetColor( &nameColor );
 			line->InsertChild( 0x7FFFFFFF, speaker, 0.0f, 0.0f, false );
 		}
@@ -726,15 +725,15 @@ void CharacterAction::Play( void ) {
 		char *extension = strrchr( path, '.' );
 		*extension = '\0';
 		sprintf( lipFile, "%s.LIP", path );
-		stream.VirtualSlot00( lipFile, "rb" );
+		stream.Open( lipFile, "rb" );
 		*extension = '.';
-		if ( stream.VirtualSlot58() == 0 ) {
+		if ( stream.GetErrorCode() == 0 ) {
 			lipSequence = character->GetOverlayManager()->BuildSequenceFromStream( &stream, phonemeCodes, NUM_PHONEME_CODES, 0 );
 			stream.Close();
 		} else {
 			sprintf( randomFile, "data/LipsRandom%d.LIP", rand() % 5 + 1 );
-			stream.VirtualSlot00( randomFile, "rb" );
-			if ( stream.VirtualSlot58() == 0 ) {
+			stream.Open( randomFile, "rb" );
+			if ( stream.GetErrorCode() == 0 ) {
 				lipSequence = character->GetOverlayManager()->BuildSequenceFromStream( &stream, NULL, 0, 0 );
 				stream.Close();
 			} else {
@@ -743,8 +742,8 @@ void CharacterAction::Play( void ) {
 		}
 	}
 
-	TGSoundAction *sound = new TGSoundAction( detail, TGSAF_RESTART | TGSAF_ALLOW_SOUND_TO_CONTINUE_PLAYING_WHEN_STOPPED | TGSAF_VOICE, "bridge",
-											  CharacterClass::GetVolumeForLineType( priority ) );
+	TGSoundAction *sound = TGSoundAction::Create( detail, TGSAF_RESTART | TGSAF_ALLOW_SOUND_TO_CONTINUE_PLAYING_WHEN_STOPPED | TGSAF_VOICE, "bridge",
+												  CharacterClass::GetVolumeForLineType( priority ) );
 	if ( sound == NULL ) {
 		Completed();
 		return;
@@ -783,8 +782,7 @@ void CharacterAction::Play( void ) {
 			line->InsertChar( SPEAKER_SEPARATOR_CHAR, true );
 			TGParagraph *speaker = new TGParagraph( speakerName, width - SubtitleWindow::GetWidthMinusTextWidth(),
 													NULL, "", 0.0f, TGPF_READ_ONLY | TGPF_WORD_WRAP );
-			TGString separator( ": " );
-			speaker->AppendString( &separator, true );
+			speaker->AppendString( ": ", true );
 			speaker->SetColor( &nameColor );
 			line->InsertChild( 0x7FFFFFFF, speaker, 0.0f, 0.0f, false );
 		}
@@ -802,8 +800,7 @@ void CharacterAction::Play( void ) {
 	}
 
 	if ( character != NULL && type == AT_SPEAK_LINE ) {
-		TGOverlayManager *overlays = character->GetOverlayManager();
-		phonemeAction = new TGPhonemeAction( overlays, overlays->GetPhoneme( 1 ), -1.0f );
+		phonemeAction = new TGPhonemeAction( character->GetOverlayManager(), character->GetOverlayManager()->GetPhoneme( 1 ), -1.0f );
 	}
 
 	TGSequence *sequence = new TGSequence;
@@ -860,7 +857,7 @@ void CharacterAction::UseNameAndSetInsteadOfObject( char *name, char *set ) {
 
 /*
 ================
-CharacterAction::WriteToStream
+CharacterAction::Serialize
 
 Logs what is saved, then writes the character's ID, the type, the name of the
 database the lines come from, the two strings, the three numbers and the
@@ -868,7 +865,7 @@ character's names.
 ================
 */
 // FUNCTION: STBC 0x006710d0
-bool CharacterAction::WriteToStream( TGStream *stream ) {
+bool CharacterAction::Serialize( TGStream *stream ) {
 	char typeName[256];
 	char characterName[256];
 	char text[256];
@@ -983,7 +980,7 @@ bool CharacterAction::WriteToStream( TGStream *stream ) {
 	sprintf( text, "Saving CharacterAction %s on %s ID %d with start time %f\n", typeName, characterName, id, startTime );
 	Log( text );
 
-	if ( !TGAction::WriteToStream( stream ) ) {
+	if ( !TGAction::Serialize( stream ) ) {
 		return false;
 	}
 
@@ -993,31 +990,31 @@ bool CharacterAction::WriteToStream( TGStream *stream ) {
 		stream->WriteBool( false );
 	} else {
 		stream->WriteBool( true );
-		stream->VirtualSlot11( database->GetName() );
+		stream->WriteAllocatedString( database->GetName() );
 	}
-	stream->VirtualSlot11( detail );
-	stream->VirtualSlot11( detail2 );
+	stream->WriteAllocatedString( detail );
+	stream->WriteAllocatedString( detail2 );
 	stream->WriteLong( unknown34 );
 	stream->WriteLong( priority );
 	stream->WriteLong( subPriority );
-	stream->VirtualSlot11( objectName );
-	stream->VirtualSlot11( setName );
+	stream->WriteAllocatedString( objectName );
+	stream->WriteAllocatedString( setName );
 	return true;
 }
 
 /*
 ================
-CharacterAction::ReadFromStream
+CharacterAction::UnSerialize
 
-The inverse of WriteToStream; the database is loaded again by its name. Logs what was loaded.
+The inverse of Serialize; the database is loaded again by its name. Logs what was loaded.
 ================
 */
 // FUNCTION: STBC 0x006714a0
-bool CharacterAction::ReadFromStream( TGStream *stream ) {
+bool CharacterAction::UnSerialize( TGStream *stream ) {
 	char typeName[256];
 	char text[256];
 
-	if ( !TGAction::ReadFromStream( stream ) ) {
+	if ( !TGAction::UnSerialize( stream ) ) {
 		return false;
 	}
 
@@ -1025,19 +1022,19 @@ bool CharacterAction::ReadFromStream( TGStream *stream ) {
 	characterID = stream->ReadID();
 	type = stream->ReadLong();
 	if ( stream->ReadBool() == true ) {
-		char *databaseName = stream->VirtualSlot10( -1 );
+		char *databaseName = stream->ReadAllocatedString( -1 );
 		if ( databaseName != NULL ) {
 			database = g_kLocalizationManager.Load( databaseName, false );
 			delete databaseName;
 		}
 	}
-	detail = stream->VirtualSlot10( -1 );
-	detail2 = stream->VirtualSlot10( -1 );
+	detail = stream->ReadAllocatedString( -1 );
+	detail2 = stream->ReadAllocatedString( -1 );
 	unknown34 = stream->ReadLong();
 	priority = stream->ReadLong();
 	subPriority = stream->ReadLong();
-	objectName = stream->VirtualSlot10( -1 );
-	setName = stream->VirtualSlot10( -1 );
+	objectName = stream->ReadAllocatedString( -1 );
+	setName = stream->ReadAllocatedString( -1 );
 	switch ( type ) {
 		case AT_SET_LOCATION:
 			strcpy( typeName, "SetLocation" );

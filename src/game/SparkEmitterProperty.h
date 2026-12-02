@@ -19,7 +19,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type SparkEmitterProperty::Cast (0x67F640) checks.
-#define SPARKEMITTERPROPERTY_TYPE		0x8143
+#define CT_SPARK_EMITTER_PROPERTY		0x8143
 
 // FUNCTION: STBC 0x0067f860 ??_GSparkEmitterProperty@@UAEPAXI@Z
 // FUNCTION: STBC 0x0067f890 ??1SparkEmitterProperty@@UAE@XZ
@@ -30,7 +30,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0067f6e0 ?GetObjType@SparkEmitterProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return SPARKEMITTERPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_SPARK_EMITTER_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x0067f730 ?GetClassName@SparkEmitterProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "SparkEmitterProperty"; }
@@ -53,7 +53,7 @@ SparkEmitterProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x0067f6f0
 inline bool SparkEmitterProperty::IsTypeOf( int type ) {
-	if ( type == SPARKEMITTERPROPERTY_TYPE ) {
+	if ( type == CT_SPARK_EMITTER_PROPERTY ) {
 		return true;
 	}
 	return EffectEmitterProperty::IsTypeOf( type );

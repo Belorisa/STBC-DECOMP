@@ -33,7 +33,7 @@
 #include "TGMovieManager.h"
 #include "TGSoundManager.h"
 #include "UtopiaModule.h"
-#include "renderer/NiD3DRender.h"
+#include "renderer/NiDirect3D.h"
 #include "renderer/NiImage.h"
 #include <mmsystem.h>
 #include <stdio.h>
@@ -44,10 +44,10 @@
 #include "NiSource.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00439010 _$E25
-// FUNCTION: STBC 0x00439020 _$E24
-// FUNCTION: STBC 0x00439030 _$E181
-// FUNCTION: STBC 0x00439040 _$E180
+// FUNCTION: STBC 0x00439010 _$E32
+// FUNCTION: STBC 0x00439020 _$E31
+// FUNCTION: STBC 0x00439030 _$E83
+// FUNCTION: STBC 0x00439040 _$E82
 // FUNCTION: STBC 0x00439050 _$E36
 // FUNCTION: STBC 0x00439060 _$E35
 // FUNCTION: STBC 0x00439070 _$E40
@@ -56,44 +56,44 @@
 // FUNCTION: STBC 0x004390a0 _$E43
 // FUNCTION: STBC 0x004390b0 _$E48
 // FUNCTION: STBC 0x004390c0 _$E47
-// FUNCTION: STBC 0x004390d0 _$E168
-// FUNCTION: STBC 0x004390e0 _$E167
-// FUNCTION: STBC 0x004390f0 _$E110
-// FUNCTION: STBC 0x00439100 _$E109
-// FUNCTION: STBC 0x00439110 _$E123
-// FUNCTION: STBC 0x00439120 _$E122
-// FUNCTION: STBC 0x00439130 _$E173
-// FUNCTION: STBC 0x00439140 _$E172
+// FUNCTION: STBC 0x004390d0 _$E70
+// FUNCTION: STBC 0x004390e0 _$E69
+// FUNCTION: STBC 0x004390f0 _$E90
+// FUNCTION: STBC 0x00439100 _$E89
+// FUNCTION: STBC 0x00439110 _$E103
+// FUNCTION: STBC 0x00439120 _$E102
+// FUNCTION: STBC 0x00439130 _$E75
+// FUNCTION: STBC 0x00439140 _$E74
 // FUNCTION: STBC 0x00439170 _$E186
 // FUNCTION: STBC 0x00439180 _$E185
-// FUNCTION: STBC 0x00439190 _$E177
-// FUNCTION: STBC 0x004391a0 _$E176
+// FUNCTION: STBC 0x00439190 _$E79
+// FUNCTION: STBC 0x004391a0 _$E78
 // FUNCTION: STBC 0x004391b0 _$E190
 // FUNCTION: STBC 0x004391c0 _$E189
 // FUNCTION: STBC 0x004391d0 _$E197
 // FUNCTION: STBC 0x004391e0 _$E196
-// FUNCTION: STBC 0x004391f0 _$E259
-// FUNCTION: STBC 0x00439200 _$E258
-// FUNCTION: STBC 0x00439250 _$E263
-// FUNCTION: STBC 0x00439260 _$E262
-// FUNCTION: STBC 0x00439270 _$E72
-// FUNCTION: STBC 0x00439280 _$E71
+// FUNCTION: STBC 0x004391f0 _$E256
+// FUNCTION: STBC 0x00439200 _$E255
+// FUNCTION: STBC 0x00439250 _$E260
+// FUNCTION: STBC 0x00439260 _$E259
+// FUNCTION: STBC 0x00439270 _$E108
+// FUNCTION: STBC 0x00439280 _$E107
 // FUNCTION: STBC 0x00439340 _$E245
 // FUNCTION: STBC 0x00439350 _$E244
-// FUNCTION: STBC 0x00439360 _$E252
-// FUNCTION: STBC 0x00439370 _$E251
-// FUNCTION: STBC 0x00439380 _$E342
-// FUNCTION: STBC 0x00439390 _$E341
+// FUNCTION: STBC 0x00439360 _$E249
+// FUNCTION: STBC 0x00439370 _$E248
+// FUNCTION: STBC 0x00439380 _$E339
+// FUNCTION: STBC 0x00439390 _$E338
 // FUNCTION: STBC 0x004393a0 _$E346
 // FUNCTION: STBC 0x004393b0 _$E345
 // FUNCTION: STBC 0x004393c0 _$E386
 // FUNCTION: STBC 0x004393d0 _$E385
 // FUNCTION: STBC 0x004393e0 _$E392
 // FUNCTION: STBC 0x004393f0 _$E391
-// FUNCTION: STBC 0x00439400 _$E332
-// FUNCTION: STBC 0x00439410 _$E331
-// FUNCTION: STBC 0x00439420 _$E338
-// FUNCTION: STBC 0x00439430 _$E337
+// FUNCTION: STBC 0x00439400 _$E329
+// FUNCTION: STBC 0x00439410 _$E328
+// FUNCTION: STBC 0x00439420 _$E335
+// FUNCTION: STBC 0x00439430 _$E334
 // FUNCTION: STBC 0x00439440 _$E350
 // FUNCTION: STBC 0x00439450 _$E349
 // FUNCTION: STBC 0x00439460 _$E354
@@ -110,12 +110,12 @@
 // FUNCTION: STBC 0x00439510 _$E373
 // FUNCTION: STBC 0x00439520 _$E378
 // FUNCTION: STBC 0x00439530 _$E377
-// FUNCTION: STBC 0x00439540 _$E77
-// FUNCTION: STBC 0x00439550 _$E76
+// FUNCTION: STBC 0x00439540 _$E113
+// FUNCTION: STBC 0x00439550 _$E112
 // FUNCTION: STBC 0x00439560 _$E382
 // FUNCTION: STBC 0x00439570 _$E381
-// FUNCTION: STBC 0x00439580 _$E82
-// FUNCTION: STBC 0x00439590 _$E81
+// FUNCTION: STBC 0x00439580 _$E118
+// FUNCTION: STBC 0x00439590 _$E117
 // FUNCTION: STBC 0x004395a0 _$E396
 // FUNCTION: STBC 0x004395b0 _$E395
 // FUNCTION: STBC 0x004395c0 _$E400
@@ -124,42 +124,42 @@
 // FUNCTION: STBC 0x004395f0 _$E403
 // FUNCTION: STBC 0x00439600 _$E408
 // FUNCTION: STBC 0x00439610 _$E407
-// FUNCTION: STBC 0x00439620 _$E87
-// FUNCTION: STBC 0x00439630 _$E86
+// FUNCTION: STBC 0x00439620 _$E123
+// FUNCTION: STBC 0x00439630 _$E122
 // FUNCTION: STBC 0x00439640 _$E412
 // FUNCTION: STBC 0x00439650 _$E411
 // FUNCTION: STBC 0x00439660 _$E416
 // FUNCTION: STBC 0x00439670 _$E415
 // FUNCTION: STBC 0x00439680 _$E420
 // FUNCTION: STBC 0x00439690 _$E419
-// FUNCTION: STBC 0x004396a0 _$E93
-// FUNCTION: STBC 0x004396b0 _$E92
-// FUNCTION: STBC 0x004396e0 _$E98
-// FUNCTION: STBC 0x004396f0 _$E97
-// FUNCTION: STBC 0x00439700 _$E128
-// FUNCTION: STBC 0x00439710 _$E127
+// FUNCTION: STBC 0x004396a0 _$E129
+// FUNCTION: STBC 0x004396b0 _$E128
+// FUNCTION: STBC 0x004396e0 _$E134
+// FUNCTION: STBC 0x004396f0 _$E133
+// FUNCTION: STBC 0x00439700 _$E144
+// FUNCTION: STBC 0x00439710 _$E143
 // FUNCTION: STBC 0x004397e0 _$E424
 // FUNCTION: STBC 0x004397f0 _$E423
-// FUNCTION: STBC 0x00439800 _$E133
-// FUNCTION: STBC 0x00439810 _$E132
+// FUNCTION: STBC 0x00439800 _$E149
+// FUNCTION: STBC 0x00439810 _$E148
 // FUNCTION: STBC 0x00439820 _$E428
 // FUNCTION: STBC 0x00439830 _$E427
 // FUNCTION: STBC 0x00439840 _$E432
 // FUNCTION: STBC 0x00439850 _$E431
-// FUNCTION: STBC 0x00439860 _$E138
-// FUNCTION: STBC 0x00439870 _$E137
+// FUNCTION: STBC 0x00439860 _$E154
+// FUNCTION: STBC 0x00439870 _$E153
 // FUNCTION: STBC 0x00439880 _$E436
 // FUNCTION: STBC 0x00439890 _$E435
-// FUNCTION: STBC 0x004398a0 _$E103
-// FUNCTION: STBC 0x004398b0 _$E102
+// FUNCTION: STBC 0x004398a0 _$E139
+// FUNCTION: STBC 0x004398b0 _$E138
 // FUNCTION: STBC 0x004398c0 _$E440
 // FUNCTION: STBC 0x004398d0 _$E439
 // FUNCTION: STBC 0x004398e0 _$E444
 // FUNCTION: STBC 0x004398f0 _$E443
-// FUNCTION: STBC 0x00439900 _$E143
-// FUNCTION: STBC 0x00439910 _$E142
-// FUNCTION: STBC 0x00439920 _$E148
-// FUNCTION: STBC 0x00439930 _$E147
+// FUNCTION: STBC 0x00439900 _$E159
+// FUNCTION: STBC 0x00439910 _$E158
+// FUNCTION: STBC 0x00439920 _$E164
+// FUNCTION: STBC 0x00439930 _$E163
 // FUNCTION: STBC 0x00439970 _$E448
 // FUNCTION: STBC 0x00439980 _$E447
 // FUNCTION: STBC 0x00439990 _$E452
@@ -176,14 +176,14 @@
 // FUNCTION: STBC 0x00439a40 _$E471
 // FUNCTION: STBC 0x00439a50 _$E476
 // FUNCTION: STBC 0x00439a60 _$E475
-// FUNCTION: STBC 0x00439a70 _$E153
-// FUNCTION: STBC 0x00439a80 _$E152
+// FUNCTION: STBC 0x00439a70 _$E169
+// FUNCTION: STBC 0x00439a80 _$E168
 // FUNCTION: STBC 0x00439a90 _$E480
 // FUNCTION: STBC 0x00439aa0 _$E479
-// FUNCTION: STBC 0x00439ab0 _$E158
-// FUNCTION: STBC 0x00439ac0 _$E157
-// FUNCTION: STBC 0x00439ad0 _$E163
-// FUNCTION: STBC 0x00439ae0 _$E162
+// FUNCTION: STBC 0x00439ab0 _$E174
+// FUNCTION: STBC 0x00439ac0 _$E173
+// FUNCTION: STBC 0x00439ad0 _$E179
+// FUNCTION: STBC 0x00439ae0 _$E178
 // FUNCTION: STBC 0x00439b00 _$E484
 // FUNCTION: STBC 0x00439b10 _$E483
 // FUNCTION: STBC 0x00439b20 _$E489
@@ -192,14 +192,14 @@
 // FUNCTION: STBC 0x00439b50 _$E492
 
 // <iostream>'s statics: the ios_base::Init and _Winit quads and the locale id pair.
-// FUNCTION: STBC 0x00438820 _$E307
-// FUNCTION: STBC 0x00438830 _$E304
-// FUNCTION: STBC 0x00438840 _$E306
-// FUNCTION: STBC 0x00438850 _$E305
-// FUNCTION: STBC 0x00438860 _$E313
-// FUNCTION: STBC 0x00438870 _$E310
-// FUNCTION: STBC 0x00438880 _$E312
-// FUNCTION: STBC 0x00438890 _$E311
+// FUNCTION: STBC 0x00438820 _$E315
+// FUNCTION: STBC 0x00438830 _$E312
+// FUNCTION: STBC 0x00438840 _$E314
+// FUNCTION: STBC 0x00438850 _$E313
+// FUNCTION: STBC 0x00438860 _$E321
+// FUNCTION: STBC 0x00438870 _$E318
+// FUNCTION: STBC 0x00438880 _$E320
+// FUNCTION: STBC 0x00438890 _$E319
 // FUNCTION: STBC 0x00439940 _$E511
 // FUNCTION: STBC 0x00439960 _$E510
 
@@ -271,15 +271,15 @@ mode. The width is one of the supported modes, each with its height.
 // FUNCTION: STBC 0x00437fb0
 UtopiaApp::UtopiaApp( void ) : TGApplication( "Bridge Commander", 800, 600, 0, 0, 0 ) {
 	deviceDesc = NULL;
-	unknown31 = false;
+	rendererDialog = false;
 	directStart = false;
 	testMenuState = 0;
-	unknown30 = true;
+	multitexture = true;
 	backgroundColor = NiColor::BLACK;
 	minFramePeriod = 1.0f / 60.0f;
 	timeRate = 0.25f;
 	fullscreen = true;
-	unknown2D = true;
+	hardware = true;
 	width = 800;
 	height = 600;
 	bitDepth = 16;
@@ -340,7 +340,7 @@ bool UtopiaApp::CreateRenderer() {
 	HWND window = fullscreen ? appWindow->GetWindow() : appWindow->GetRenderWindow();
 	char errorText[512];
 
-	NiImage::defaultMipmap = true;
+	NiImage::defMipmap = true;
 	unknown9A09CC = true;
 
 	if ( fullscreen ) {
@@ -359,18 +359,18 @@ bool UtopiaApp::CreateRenderer() {
 		if ( bitDepth == 32 ) {
 			flags = 2;
 		}
-		if ( unknown2E ) {
+		if ( stencil ) {
 			flags |= 4;
 		}
-		if ( unknown2D ) {
+		if ( hardware ) {
 			if ( deviceName == NULL ) {
 				if ( fullscreen ) {
-					device = NiD3DRender::GetFullscreenDevice();
+					device = NiD3DRender::GetDefaultFullscreenDeviceDesc();
 				} else {
-					device = NiD3DRender::GetWindowedDevice();
+					device = NiD3DRender::GetDefaultWindowedDeviceDesc();
 				}
 			} else {
-				NiTList<Ni3DDeviceDesc *> *devices = NiD3DRender::GetDisplayDevices();
+				NiTList<Ni3DDeviceDesc *> *devices = NiD3DRender::GetDeviceDescriptions();
 				NiTListIterator pos = devices->GetHeadPos();
 				while ( pos != NULL && device == NULL ) {
 					Ni3DDeviceDesc *candidate = devices->GetNext( pos );
@@ -379,11 +379,11 @@ bool UtopiaApp::CreateRenderer() {
 					}
 				}
 				if ( device == NULL ) {
-					device = NiD3DRender::GetFullscreenDevice();
+					device = NiD3DRender::GetDefaultFullscreenDeviceDesc();
 				}
 			}
 		} else {
-			device = NiD3DRender::GetSoftwareDevice();
+			device = NiD3DRender::GetDefaultSoftwareDeviceDesc();
 		}
 
 		if ( device != NULL ) {
@@ -391,7 +391,7 @@ bool UtopiaApp::CreateRenderer() {
 				deviceDesc = new char[strlen( device->GetName() ) + 1];
 				strcpy( deviceDesc, device->GetName() );
 			}
-			if ( !unknown30 ) {
+			if ( !multitexture ) {
 				flags |= 0x40;
 			}
 			if ( bitDepth == 16 || bitDepth == 32 ) {
@@ -422,26 +422,26 @@ bool UtopiaApp::CreateRenderer() {
 			sprintf( errorText, "D3D Render Creation Error\nError string from renderer was:\n\"%s\"\n", NiD3DRender::errorString );
 		}
 	} else {
-		NiPointer<NiD3DRender> selected = NiSelectRenderer( appWindow->GetWindow(), appWindow->GetRenderWindow(), unknown2E, fullscreen );
+		NiPointer<NiD3DRender> selected = NiD3DSelect::CreateRenderer( appWindow->GetWindow(), appWindow->GetRenderWindow(), stencil, fullscreen );
 		renderer = selected;
 		if ( !renderer ) {
 			return false;
 		}
 	}
 	if ( renderer ) {
-		if ( renderer->VirtualSlot13() & 8 ) {
-			unknown2D = true;
+		if ( renderer->GetFlags() & 8 ) {
+			hardware = true;
 		} else {
-			unknown2D = false;
+			hardware = false;
 		}
-		NiImage::AddRenderer( renderer );
+		NiImage::AddRendererToPreloadList( renderer );
 		renderer->SetBackgroundColor( NiColor::BLACK );
 
 		NiPointer<NiCamera> clearCamera = new NiCamera;
 		clearCamera->SetRenderer( renderer );
 		clearCamera->Clear( 1 );
 		clearCamera->Click();
-		clearCamera->Unknown7E81B0();
+		clearCamera->SwapBuffers();
 		return true;
 	}
 	NiMessageBox( errorText, "Renderer Creation Failure" );
@@ -513,10 +513,10 @@ bool UtopiaApp::Initialize() {
 
 	GetRenderer()->SetSorter( new NiAlphaAccumulator );
 
-	TGModule::CallVirtualSlot00();
-	TGModule::CallVirtualSlot01();
+	TGModule::CallInitialize();
+	TGModule::CallLoad();
 
-	PyEmbed::unknown99ADD6 = !GetFullscreen();
+	PyEmbed::useExceptionConsole = !GetFullscreen();
 
 	// drop the keys pressed while loading
 	MSG message;
@@ -592,8 +592,8 @@ UtopiaApp::Terminate
 */
 // FUNCTION: STBC 0x00438e00
 void UtopiaApp::Terminate() {
-	TGModule::CallVirtualSlots03And04();
-	TGModule::CallVirtualSlot05();
+	TGModule::CallPreUnloadAndUnload();
+	TGModule::CallTerminate();
 	NiApplication::Terminate();
 }
 
@@ -615,7 +615,7 @@ void UtopiaApp::OnIdle() {
 		lastIdleTime = now;
 	}
 	TGApplication::OnIdle();
-	TGModule::CallVirtualSlot02();
+	TGModule::CallUpdate();
 }
 
 /*

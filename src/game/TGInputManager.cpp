@@ -16,8 +16,8 @@
 // FUNCTION: STBC 0x006e3ec0 _$E35
 // FUNCTION: STBC 0x006e3ed0 _$E37
 // FUNCTION: STBC 0x006e3ee0 _$E36
-// FUNCTION: STBC 0x006e7c20 _$E464
-// FUNCTION: STBC 0x006e7c40 _$E463
+// FUNCTION: STBC 0x006e7c20 _$E458
+// FUNCTION: STBC 0x006e7c40 _$E457
 #include <iostream>
 #include <math.h>
 #include <string.h>
@@ -42,8 +42,8 @@
 #include "NiMain.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006e3ef0 _$E55
-// FUNCTION: STBC 0x006e3f00 _$E54
+// FUNCTION: STBC 0x006e3ef0 _$E62
+// FUNCTION: STBC 0x006e3f00 _$E61
 // FUNCTION: STBC 0x006e3f10 _$E66
 // FUNCTION: STBC 0x006e3f20 _$E65
 // FUNCTION: STBC 0x006e3f30 _$E70
@@ -52,46 +52,46 @@
 // FUNCTION: STBC 0x006e3f60 _$E73
 // FUNCTION: STBC 0x006e3f70 _$E78
 // FUNCTION: STBC 0x006e3f80 _$E77
-// FUNCTION: STBC 0x006e3f90 _$E198
-// FUNCTION: STBC 0x006e3fa0 _$E197
-// FUNCTION: STBC 0x006e3fb0 _$E211
-// FUNCTION: STBC 0x006e3fc0 _$E210
-// FUNCTION: STBC 0x006e3fd0 _$E140
-// FUNCTION: STBC 0x006e3fe0 _$E139
-// FUNCTION: STBC 0x006e3ff0 _$E153
-// FUNCTION: STBC 0x006e4000 _$E152
-// FUNCTION: STBC 0x006e4010 _$E203
-// FUNCTION: STBC 0x006e4020 _$E202
+// FUNCTION: STBC 0x006e3f90 _$E100
+// FUNCTION: STBC 0x006e3fa0 _$E99
+// FUNCTION: STBC 0x006e3fb0 _$E113
+// FUNCTION: STBC 0x006e3fc0 _$E112
+// FUNCTION: STBC 0x006e3fd0 _$E120
+// FUNCTION: STBC 0x006e3fe0 _$E119
+// FUNCTION: STBC 0x006e3ff0 _$E133
+// FUNCTION: STBC 0x006e4000 _$E132
+// FUNCTION: STBC 0x006e4010 _$E105
+// FUNCTION: STBC 0x006e4020 _$E104
 // FUNCTION: STBC 0x006e4030 _$E216
 // FUNCTION: STBC 0x006e4040 _$E215
-// FUNCTION: STBC 0x006e4050 _$E207
-// FUNCTION: STBC 0x006e4060 _$E206
+// FUNCTION: STBC 0x006e4050 _$E109
+// FUNCTION: STBC 0x006e4060 _$E108
 // FUNCTION: STBC 0x006e4070 _$E220
 // FUNCTION: STBC 0x006e4080 _$E219
 // FUNCTION: STBC 0x006e4090 _$E227
 // FUNCTION: STBC 0x006e40a0 _$E226
-// FUNCTION: STBC 0x006e40b0 _$E291
-// FUNCTION: STBC 0x006e40c0 _$E290
-// FUNCTION: STBC 0x006e40d0 _$E295
-// FUNCTION: STBC 0x006e40e0 _$E294
-// FUNCTION: STBC 0x006e40f0 _$E102
-// FUNCTION: STBC 0x006e4100 _$E101
+// FUNCTION: STBC 0x006e40b0 _$E288
+// FUNCTION: STBC 0x006e40c0 _$E287
+// FUNCTION: STBC 0x006e40d0 _$E292
+// FUNCTION: STBC 0x006e40e0 _$E291
+// FUNCTION: STBC 0x006e40f0 _$E138
+// FUNCTION: STBC 0x006e4100 _$E137
 // FUNCTION: STBC 0x006e4110 _$E277
 // FUNCTION: STBC 0x006e4120 _$E276
-// FUNCTION: STBC 0x006e4130 _$E284
-// FUNCTION: STBC 0x006e4140 _$E283
-// FUNCTION: STBC 0x006e4150 _$E307
-// FUNCTION: STBC 0x006e4160 _$E306
+// FUNCTION: STBC 0x006e4130 _$E281
+// FUNCTION: STBC 0x006e4140 _$E280
+// FUNCTION: STBC 0x006e4150 _$E304
+// FUNCTION: STBC 0x006e4160 _$E303
 // FUNCTION: STBC 0x006e4170 _$E311
 // FUNCTION: STBC 0x006e4180 _$E310
 // FUNCTION: STBC 0x006e4190 _$E351
 // FUNCTION: STBC 0x006e41a0 _$E350
 // FUNCTION: STBC 0x006e41b0 _$E357
 // FUNCTION: STBC 0x006e41c0 _$E356
-// FUNCTION: STBC 0x006e41d0 _$E299
-// FUNCTION: STBC 0x006e41e0 _$E298
-// FUNCTION: STBC 0x006e41f0 _$E303
-// FUNCTION: STBC 0x006e4200 _$E302
+// FUNCTION: STBC 0x006e41d0 _$E296
+// FUNCTION: STBC 0x006e41e0 _$E295
+// FUNCTION: STBC 0x006e41f0 _$E300
+// FUNCTION: STBC 0x006e4200 _$E299
 // FUNCTION: STBC 0x006e4210 _$E315
 // FUNCTION: STBC 0x006e4220 _$E314
 // FUNCTION: STBC 0x006e4230 _$E319
@@ -108,12 +108,12 @@
 // FUNCTION: STBC 0x006e42e0 _$E338
 // FUNCTION: STBC 0x006e42f0 _$E343
 // FUNCTION: STBC 0x006e4300 _$E342
-// FUNCTION: STBC 0x006e4310 _$E107
-// FUNCTION: STBC 0x006e4320 _$E106
+// FUNCTION: STBC 0x006e4310 _$E143
+// FUNCTION: STBC 0x006e4320 _$E142
 // FUNCTION: STBC 0x006e4330 _$E347
 // FUNCTION: STBC 0x006e4340 _$E346
-// FUNCTION: STBC 0x006e4350 _$E112
-// FUNCTION: STBC 0x006e4360 _$E111
+// FUNCTION: STBC 0x006e4350 _$E148
+// FUNCTION: STBC 0x006e4360 _$E147
 // FUNCTION: STBC 0x006e4370 _$E361
 // FUNCTION: STBC 0x006e4380 _$E360
 // FUNCTION: STBC 0x006e4390 _$E365
@@ -122,42 +122,42 @@
 // FUNCTION: STBC 0x006e43c0 _$E368
 // FUNCTION: STBC 0x006e43d0 _$E373
 // FUNCTION: STBC 0x006e43e0 _$E372
-// FUNCTION: STBC 0x006e43f0 _$E117
-// FUNCTION: STBC 0x006e4400 _$E116
+// FUNCTION: STBC 0x006e43f0 _$E153
+// FUNCTION: STBC 0x006e4400 _$E152
 // FUNCTION: STBC 0x006e4410 _$E377
 // FUNCTION: STBC 0x006e4420 _$E376
 // FUNCTION: STBC 0x006e4430 _$E381
 // FUNCTION: STBC 0x006e4440 _$E380
 // FUNCTION: STBC 0x006e4450 _$E385
 // FUNCTION: STBC 0x006e4460 _$E384
-// FUNCTION: STBC 0x006e4470 _$E123
-// FUNCTION: STBC 0x006e4480 _$E122
-// FUNCTION: STBC 0x006e4490 _$E128
-// FUNCTION: STBC 0x006e44a0 _$E127
-// FUNCTION: STBC 0x006e44b0 _$E158
-// FUNCTION: STBC 0x006e44c0 _$E157
+// FUNCTION: STBC 0x006e4470 _$E159
+// FUNCTION: STBC 0x006e4480 _$E158
+// FUNCTION: STBC 0x006e4490 _$E164
+// FUNCTION: STBC 0x006e44a0 _$E163
+// FUNCTION: STBC 0x006e44b0 _$E174
+// FUNCTION: STBC 0x006e44c0 _$E173
 // FUNCTION: STBC 0x006e44d0 _$E389
 // FUNCTION: STBC 0x006e44e0 _$E388
-// FUNCTION: STBC 0x006e44f0 _$E163
-// FUNCTION: STBC 0x006e4500 _$E162
+// FUNCTION: STBC 0x006e44f0 _$E179
+// FUNCTION: STBC 0x006e4500 _$E178
 // FUNCTION: STBC 0x006e4510 _$E393
 // FUNCTION: STBC 0x006e4520 _$E392
 // FUNCTION: STBC 0x006e4530 _$E397
 // FUNCTION: STBC 0x006e4540 _$E396
-// FUNCTION: STBC 0x006e4550 _$E168
-// FUNCTION: STBC 0x006e4560 _$E167
+// FUNCTION: STBC 0x006e4550 _$E184
+// FUNCTION: STBC 0x006e4560 _$E183
 // FUNCTION: STBC 0x006e4570 _$E401
 // FUNCTION: STBC 0x006e4580 _$E400
-// FUNCTION: STBC 0x006e4590 _$E133
-// FUNCTION: STBC 0x006e45a0 _$E132
+// FUNCTION: STBC 0x006e4590 _$E169
+// FUNCTION: STBC 0x006e45a0 _$E168
 // FUNCTION: STBC 0x006e45b0 _$E405
 // FUNCTION: STBC 0x006e45c0 _$E404
 // FUNCTION: STBC 0x006e45d0 _$E409
 // FUNCTION: STBC 0x006e45e0 _$E408
-// FUNCTION: STBC 0x006e45f0 _$E173
-// FUNCTION: STBC 0x006e4600 _$E172
-// FUNCTION: STBC 0x006e4610 _$E178
-// FUNCTION: STBC 0x006e4620 _$E177
+// FUNCTION: STBC 0x006e45f0 _$E189
+// FUNCTION: STBC 0x006e4600 _$E188
+// FUNCTION: STBC 0x006e4610 _$E194
+// FUNCTION: STBC 0x006e4620 _$E193
 // FUNCTION: STBC 0x006e4630 _$E413
 // FUNCTION: STBC 0x006e4640 _$E412
 // FUNCTION: STBC 0x006e4650 _$E417
@@ -174,14 +174,14 @@
 // FUNCTION: STBC 0x006e4700 _$E436
 // FUNCTION: STBC 0x006e4710 _$E441
 // FUNCTION: STBC 0x006e4720 _$E440
-// FUNCTION: STBC 0x006e4730 _$E183
-// FUNCTION: STBC 0x006e4740 _$E182
+// FUNCTION: STBC 0x006e4730 _$E199
+// FUNCTION: STBC 0x006e4740 _$E198
 // FUNCTION: STBC 0x006e4750 _$E445
 // FUNCTION: STBC 0x006e4760 _$E444
-// FUNCTION: STBC 0x006e4770 _$E188
-// FUNCTION: STBC 0x006e4780 _$E187
-// FUNCTION: STBC 0x006e4790 _$E193
-// FUNCTION: STBC 0x006e47a0 _$E192
+// FUNCTION: STBC 0x006e4770 _$E204
+// FUNCTION: STBC 0x006e4780 _$E203
+// FUNCTION: STBC 0x006e4790 _$E209
+// FUNCTION: STBC 0x006e47a0 _$E208
 
 // A quarter turn: a cursor move follows a sine over it, fast at the start
 // and slowing to a stop.
@@ -193,19 +193,6 @@
 // FUNCTION: STBC 0x006e47e0 _$E448
 // DATA: STBC 0x009992f0
 TGInputManager g_kInputManager;
-
-// Where the input code last saw the mouse, and the mouse's movement the editors use (invented names; see TGMouseEvent.h).
-// DATA: STBC 0x0099985c
-NiPoint2	lastMousePosition;
-// DATA: STBC 0x00999864
-NiPoint2	mouseMovement;
-
-// Debugging switches that nothing in the retail build ever sets: a non-zero value
-// makes the keyboard and mouse message handlers skip their work (invented names).
-// DATA: STBC 0x00999870
-int		ignoreKeyboardMessages;
-// DATA: STBC 0x00999874
-int		ignoreMouseMessages;
 
 // The events DirectInput keeps for the keyboard and the mouse between
 // polls.
@@ -250,18 +237,17 @@ void TGInputManager::SetGamepadButtonFlag( int gamepad, int button, bool flag ) 
 TGInputManager::TGInputManager
 
 The default key list needs no key held; the devices start in the
-startup (Unknown6E4D80).
+startup (Initialize).
 ================
 */
 // FUNCTION: STBC 0x006e4850 ??0TGInputManager@@QAE@XZ
-// PARKED: inline budget; retail expands NewItem in keyLists.AddTail (calling the block constructor 0x6E7CA0), this build calls NewItem out of line; the rest is identical
 TGInputManager::TGInputManager( void ) : keyLists( 2 ), keysDown( 2 ) {
 	int i;
 	for ( i = 0; i < TGINPUT_MAX_GAMEPADS; i++ ) {
 		gamepads[i] = NULL;
 	}
-	unknownC8 = 0;
-	unknownCC = 0;
+	repeatCharacter = 0;
+	repeatStartTime = 0;
 	lastRepeatTime = 0;
 
 	currentKeyList = new TGUnicodeKeyList;
@@ -293,19 +279,19 @@ TGInputManager::TGInputManager( void ) : keyLists( 2 ), keysDown( 2 ) {
 ================
 TGInputManager::~TGInputManager
 
-The key lists themselves go in the shutdown (Unknown6E5090).
+The key lists themselves go in the shutdown (Terminate).
 ================
 */
 // FUNCTION: STBC 0x006e4bb0 ??1TGInputManager@@QAE@XZ
 TGInputManager::~TGInputManager( void ) {
-	Unknown6E5090();
+	Terminate();
 	delete [] keyState;
 	delete [] lastKeyState;
 }
 
 /*
 ================
-TGInputManager::Unknown6E4D80
+TGInputManager::Initialize
 
 The startup: each gamepad slot is cleared and gets its gamepad, the
 cursor rests in the middle of the window, the scan codes are mapped, and
@@ -315,7 +301,7 @@ the foreground without exclusive access, the mouse with relative axes.
 */
 // FUNCTION: STBC 0x006e4d80
 // PARKED: same calls, stores and frame; retail clears the mouse buttons with direct ebp-relative stores where this build's memset goes through a lea'd pointer, which shifts ecx/edx in the device calls after it
-void TGInputManager::Unknown6E4D80( int arg ) {
+void TGInputManager::Initialize( int arg ) {
 	unknown04 = arg;
 	for ( int i = 0; i < TGINPUT_MAX_GAMEPADS; i++ ) {
 		lastButtons[i] = 0;
@@ -410,7 +396,7 @@ void TGInputManager::MapScancodes( void ) {
 
 /*
 ================
-TGInputManager::Unknown6E5090
+TGInputManager::Terminate
 
 The shutdown: the buffer and the DirectInput devices are released, the
 key lists emptied and deleted, the display strings dropped and the
@@ -418,7 +404,7 @@ gamepads deleted.
 ================
 */
 // FUNCTION: STBC 0x006e5090
-void TGInputManager::Unknown6E5090( void ) {
+void TGInputManager::Terminate( void ) {
 	if ( events ) {
 		delete[] events;
 	}
@@ -496,18 +482,18 @@ bool TGInputManager::KeyEvent( int scanCode, long keyData, int state ) {
 			keyState = KS_KEYDOWN;
 			keysDown.AddTail( scanCode );
 			SetCurrentUnicodeKeyList();
-			unknownC8 = character;
-			unknownCC = NiApplication::application->GetCurrentTime();
+			repeatCharacter = character;
+			repeatStartTime = NiApplication::application->GetCurrentTime();
 			lastRepeatTime = 0;
 			break;
 		case KS_UP:
 			keyState = KS_KEYUP;
 			keysDown.Remove( scanCode );
 			SetCurrentUnicodeKeyList();
-			if ( GetScanCode( (unsigned short)unknownC8 ) == scanCode ) {
-				unknownCC = 0;
+			if ( GetScanCode( (unsigned short)repeatCharacter ) == scanCode ) {
+				repeatStartTime = 0;
 				lastRepeatTime = 0;
-				unknownC8 = 0;
+				repeatCharacter = 0;
 			}
 			break;
 		case KS_RELEASED:
@@ -647,7 +633,7 @@ void TGInputManager::RegisterUnicodeKey( int unicode, int key, TGLocalizationDat
 	if ( displayName != NULL ) {
 		TGString displayString;
 		if ( database != NULL ) {
-			displayString.Unknown6F4D90( database->GetString( displayName ) );
+			displayString.Assign( database->GetString( displayName ) );
 		} else {
 			displayString.SetString( displayName );
 		}
@@ -960,13 +946,13 @@ int TGInputManager::GetMouseY( void ) {
 ================
 TGInputManager::GamepadEvent
 
-Posts a gamepad event for the root window: the two numbers and the value
-read from the pad, and whether the control was pressed (1), released (2) or
+Posts a gamepad event for the root window: the gamepad, the control and the
+value read from the pad (parameter names invented), and whether the control was pressed (1), released (2) or
 neither.
 ================
 */
 // FUNCTION: STBC 0x006e6390 ?GamepadEvent@TGInputManager@@QAE_NHHMH@Z
-bool TGInputManager::GamepadEvent( int a, int b, float c, int state ) {
+bool TGInputManager::GamepadEvent( int device, int control, float value, int state ) {
 	int action = 0;
 	if ( state == 2 ) {
 		action = state;
@@ -974,10 +960,10 @@ bool TGInputManager::GamepadEvent( int a, int b, float c, int state ) {
 		action = state;
 	}
 	TGGamepadEvent *event = new TGGamepadEvent;
-	event->unknown2C = a;
-	event->unknown34 = action;
-	event->unknown30 = b;
-	event->unknown28 = c;
+	event->device = device;
+	event->state = action;
+	event->control = control;
+	event->value = value;
 	event->SetTimestamp( g_kSystemWrapper.GetTimeInSeconds() );
 	event->SetDestination( &g_kRootWindow );
 	g_kEventManager.AddEvent( event );
@@ -1051,7 +1037,7 @@ void TGInputManager::Poll( void ) {
 					break;
 				}
 				keysDown.RemoveAll();
-				unknownC8 = 0;
+				repeatCharacter = 0;
 				if ( SUCCEEDED( keyboard->GetDeviceState( 256, lastKeyState ) ) ) {
 					for ( unsigned int key = 0; key < 256; key++ ) {
 						if ( lastKeyState[key] & 0x80 ) {
@@ -1075,16 +1061,16 @@ void TGInputManager::Poll( void ) {
 		}
 	}
 
-	if ( unknownC8 != 0 ) {
+	if ( repeatCharacter != 0 ) {
 		float now = NiApplication::application->GetCurrentTime();
-		if ( unknownCC + KEY_REPEAT_DELAY > now ) {
+		if ( repeatStartTime + KEY_REPEAT_DELAY > now ) {
 			lastRepeatTime = now;
 		} else if ( lastRepeatTime + KEY_REPEAT_INTERVAL <= now ) {
 			lastRepeatTime = now;
-			PostKeyboardEvent( unknownC8, 0, 0 );
+			PostKeyboardEvent( repeatCharacter, 0, 0 );
 		}
 	} else {
-		unknownCC = 0;
+		repeatStartTime = 0;
 		lastRepeatTime = 0;
 	}
 
@@ -1209,7 +1195,7 @@ void TGInputManager::Poll( void ) {
 	}
 
 	if ( unknown04 & 4 ) {
-		for ( int gamepad = 0; gamepad < TGINPUT_MAX_GAMEPADS; gamepad++ ) {
+		for ( unsigned int gamepad = 0; gamepad < TGINPUT_MAX_GAMEPADS; gamepad++ ) {
 			TGGamepad *pad = gamepads[gamepad];
 			if ( pad == NULL ) {
 				continue;
@@ -1351,12 +1337,11 @@ there is one, hears of the start and the end.
 ================
 */
 // FUNCTION: STBC 0x006e7010 ?MoveMouseCursorTo@TGInputManager@@QAEXMMMH@Z
-// PARKED: register schedule: retail loads duration into edx before the copies and x, y after them; this build loads x first (NiPoint2( x, y ) the same)
 void TGInputManager::MoveMouseCursorTo( float x, float y, float duration, int notifyDestination ) {
 	moveStart = cursor;
+	moveDuration = duration;
 	moveEnd.x = x;
 	moveEnd.y = y;
-	moveDuration = duration;
 	moveElapsed = 0.0f;
 	if ( x > 1.0f ) {
 		moveEnd.x = 1.0f;
@@ -1419,7 +1404,7 @@ void TGInputManager::ResumeMouseCursorMoveTo( void ) {
 
 /*
 ================
-TGInputManager::Unknown6E71C0
+TGInputManager::UpdateMouseCursorMove
 
 Steps the cursor's move by the frame's game time, unless it is paused, and
 moves the cursor along it. At the end of the move the destination, when
@@ -1428,7 +1413,7 @@ there is one, hears of it.
 */
 // FUNCTION: STBC 0x006e71c0
 // PARKED: x87 schedule: retail copies moveStart (the left operand of operator+) before the distance's subtraction and keeps its x on the FPU stack; a start local, distance * fraction + moveStart, += and one expression all score lower
-void TGInputManager::Unknown6E71C0( void ) {
+void TGInputManager::UpdateMouseCursorMove( void ) {
 	if ( moveDuration == 0.0f ) {
 		return;
 	}
@@ -1461,13 +1446,13 @@ void TGInputManager::Unknown6E71C0( void ) {
 
 /*
 ================
-TGInputManager::WriteToStream
+TGInputManager::Serialize
 
 Saves the cursor's move.
 ================
 */
 // FUNCTION: STBC 0x006e7330
-bool TGInputManager::WriteToStream( TGStream *stream ) {
+bool TGInputManager::Serialize( TGStream *stream ) {
 	stream->WriteFloat( moveDuration );
 	stream->WriteFloat( moveElapsed );
 	stream->WriteFloat( moveStart.x );
@@ -1483,13 +1468,13 @@ bool TGInputManager::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGInputManager::ReadFromStream
+TGInputManager::UnSerialize
 
 Loads the cursor's move.
 ================
 */
 // FUNCTION: STBC 0x006e73d0
-bool TGInputManager::ReadFromStream( TGStream *stream ) {
+bool TGInputManager::UnSerialize( TGStream *stream ) {
 	moveDuration = stream->ReadFloat();
 	moveElapsed = stream->ReadFloat();
 	moveStart.x = stream->ReadFloat();

@@ -23,7 +23,7 @@
 // FUNCTION: STBC 0x00801020 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00801030 _$E34
+// FUNCTION: STBC 0x00801030 _$E41
 // FUNCTION: STBC 0x00801040 _$E45
 // FUNCTION: STBC 0x00801050 _$E49
 // FUNCTION: STBC 0x00801060 _$E53
@@ -40,10 +40,10 @@ int NiMaterialProperty::nextKey = 1;
 
 /*
 ================
-NiMaterialProperty::Register
+NiMaterialProperty::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x800680 ?Register@NiMaterialProperty@@SAHXZ
+// FUNCTION: STBC 0x800680 ?RegisterLoader@NiMaterialProperty@@SAHXZ
 NiImplementRegister( NiMaterialProperty )
 
 // FUNCTION: STBC 0x008007d0 _$E226
@@ -54,23 +54,23 @@ NiPointer<NiMaterialProperty> NiMaterialProperty::defaultProperty;
 /*
 ===============================================================================
 
-	NiMaterialPropertyInit (name invented)
+	_NiMaterialPropertyInit (DamageTool.exe's name)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
 
 ===============================================================================
 */
-class NiMaterialPropertyInit {
+class _NiMaterialPropertyInit {
 public:
-	// FUNCTION: STBC 0x800850 ??0NiMaterialPropertyInit@@QAE@XZ
-	NiMaterialPropertyInit() { NiMaterialProperty::defaultProperty = new NiMaterialProperty; }
-	~NiMaterialPropertyInit() { NiMaterialProperty::defaultProperty = 0; }
+	// FUNCTION: STBC 0x800850 ??0_NiMaterialPropertyInit@@QAE@XZ
+	_NiMaterialPropertyInit() { NiMaterialProperty::defaultProperty = new NiMaterialProperty; }
+	~_NiMaterialPropertyInit() { NiMaterialProperty::defaultProperty = 0; }
 };
 
 // FUNCTION: STBC 0x00800830 _$E231
 // FUNCTION: STBC 0x008008e0 _$E229
-static NiMaterialPropertyInit init;
+static _NiMaterialPropertyInit init;
 
 /*
 ================
@@ -125,16 +125,16 @@ void NiMaterialProperty::CopyMembers( NiMaterialProperty *dest ) {
 
 /*
 ================
-NiMaterialProperty::CreateObject
+NiMaterialProperty::CreateFromStream
 
 Creates the property and loads it, with a record for NiObjectNET's link
 IDs.
 ================
 */
 // FUNCTION: STBC 0x800AE0
-void NiMaterialProperty::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiMaterialProperty::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiMaterialProperty *material = new NiMaterialProperty;
-	stream.SetLoadRecord( new NiMaterialPropertyLoadRecord );
+	stream.SetLoadRecord( new NiMaterialProperty::LinkRecord );
 	material->LoadBinary( stream );
 	object = material;
 }

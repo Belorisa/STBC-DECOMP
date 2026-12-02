@@ -48,7 +48,7 @@ class SetClass;
 class TGObject;
 
 // GetObjType's value for a CameraObjectClass.
-#define CAMERAOBJECTCLASS_TYPE		0x80BE
+#define CT_CAMERA_OBJECT		0x80BE
 
 // Event types, as the SWIG constants of the App module give them.
 #define ET_CAMERA_ANIMATION_DONE		0x80004D
@@ -63,8 +63,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -104,18 +104,23 @@ public:
 
 	virtual void	PopCameraMode( char *name_ );
 	virtual void	SetRenderer( NiRender *renderer );		// invented name
-	virtual void	VirtualSlot52( BezierCurve *sweep );	// the current mode's slot 30
-	virtual void	VirtualSlot53( NiPoint3 *forward, NiPoint3 *up );	// the current mode's slot 31
+	// Update has the current mode refresh the sweep's control points and give
+	// the direction a turn heads for (name invented: they forward to the
+	// mode's UpdateSweepPoints and GetTurnDirection).
+	virtual void	UpdateSweepPoints( BezierCurve *sweep );
+	virtual void	GetTurnDirection( NiPoint3 *forward, NiPoint3 *up );
 
 					CameraObjectClass( long id = 0 );
 
-	static CameraObjectClass *	Create( float x, float y, float z, float unknown4, float unknown5, float unknown6, float unknown7, char *name_ );
+	static CameraObjectClass *	Create( float x, float y, float z, float angle, float dx, float dy, float dz, char *name_ );
 	static CameraObjectClass *	CreateFromNiCamera( NiCamera *niCamera, char *name_ );
-	// TODO identity: Create's set-up of a new camera (0x42A290): makes its
+	// Create's set-up of a new camera (0x42A290; name invented): makes its
 	// NetImmerse camera with the system renderer and the name, places it
-	// at x, y, z and aims it by the other four values, puts it under a new
-	// node and gives it the default frustum (SetFrustumValues)
-	void	Unknown42A290( float x, float y, float z, float unknown4, float unknown5, float unknown6, float unknown7, char *name_ );
+	// at x, y, z, turns its up vector onto the direction dx, dy, dz and
+	// rolls it by the angle (the scripts pass an angle and a unit vector:
+	// MissionLib.py, Bridge/GalaxyBridge.py), puts it under a new node and
+	// gives it the default frustum (SetFrustumValues)
+	void	Init( float x, float y, float z, float angle, float dx, float dy, float dz, char *name_ );
 	static CameraObjectClass *	Cast( TGObject * );
 	void	SetFrustumValues( float halfWidth, float nearDistance, float farDistance );
 	void	SetFrustum( float left, float right, float top, float bottom, float nearDistance, float farDistance );
@@ -125,8 +130,8 @@ public:
 	NiFrustum	GetNiFrustum( void );
 	void	SetNiFrustum( NiFrustum *frustum );
 	// Turns the camera by the two angles about its up and right axes, as
-	// one rotation; nothing in retail calls it (0x42BE90).
-	void	Unknown42BE90( float upAngle, float rightAngle );
+	// one rotation; nothing in retail calls it (0x42BE90; name invented).
+	void	Turn( float upAngle, float rightAngle );
 	// The rotation with its columns taken from the rows of the matrix,
 	// in the orders 2, 0, 1 and 1, 2, 0; nothing in retail calls them
 	// (0x42C030 and 0x42C0B0).
@@ -153,9 +158,9 @@ public:
 	bool			IsActive( void ) { return active; }		// invented name
 	void			SetActive( bool active_ ) { active = active_; }	// invented name
 	NiCamera *		GetNiCamera( void ) { return camera; }	// invented name
-	// TODO identity: the object of the ID at 0x4C while 0x48 is set (a
-	// mode's sweep reads its start from it); NULL otherwise
-	TGObject *		Unknown42BDF0( void );
+	// The object the sweep starts from, while there is a sweep (a mode's
+	// sweep reads its start from it); NULL otherwise (name invented)
+	TGObject *		GetSweepObject( void );
 	// True while an animation blender of the camera's animation node is
 	// playing (invented name; 0x42AA00)
 	bool			IsAnimating( void );
@@ -189,7 +194,7 @@ public:
 	float			rollAngle;			// 0xB4 about the X axis
 	float			turnTime;			// 0xB8 the time into the turn
 	float			turnDuration;		// 0xBC the turn's length in time
-	int				unknownC0;			// 0xC0 the rotation is reorthogonalised while it is a multiple of 8
+	int				turnCount;			// 0xC0 counts the turns started; the rotation is reorthogonalised while it is a multiple of 8 (name invented)
 	bool			turning;			// 0xC4 a turn is under way
 	// The point the camera looks at, while lookingAt is set (invented names).
 	NiPoint3		lookAtPoint;		// 0xC8
@@ -229,7 +234,7 @@ Inline: ZoomCameraObjectClass's IsTypeOf expands the chain.
 */
 // FUNCTION: STBC 0x00429d50 ?IsTypeOf@CameraObjectClass@@UAE_NH@Z @game/CameraObjectClass
 inline bool CameraObjectClass::IsTypeOf( int type ) {
-	if ( type == CAMERAOBJECTCLASS_TYPE ) {
+	if ( type == CT_CAMERA_OBJECT ) {
 		return true;
 	}
 	return BaseObjectClass::IsTypeOf( type );

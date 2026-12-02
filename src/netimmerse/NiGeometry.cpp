@@ -8,48 +8,42 @@
 #include "NiStream.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007ee9b0 _$E30
+// FUNCTION: STBC 0x007ee9b0 _$E37
 // FUNCTION: STBC 0x007ee9c0 _$E41
 // FUNCTION: STBC 0x007ee9d0 _$E45
 // FUNCTION: STBC 0x007ee9e0 _$E49
 // FUNCTION: STBC 0x007ee9f0 _$E53
-// FUNCTION: STBC 0x007eea00 _$E177
-// FUNCTION: STBC 0x007eea10 _$E196
-// FUNCTION: STBC 0x007eea20 _$E119
-// FUNCTION: STBC 0x007eea30 _$E132
-// FUNCTION: STBC 0x007eea40 _$E201
-// FUNCTION: STBC 0x007eea50 _$E206
-// FUNCTION: STBC 0x007eea60 _$E210
-// FUNCTION: STBC 0x007eea70 _$E214
-// FUNCTION: STBC 0x007eea80 _$E221
-// FUNCTION: STBC 0x007eea90 _$E185
-// FUNCTION: STBC 0x007eead0 _$E192
+// FUNCTION: STBC 0x007eea00 _$E75
+// FUNCTION: STBC 0x007eea10 _$E96
+// FUNCTION: STBC 0x007eea20 _$E103
+// FUNCTION: STBC 0x007eea30 _$E116
+// FUNCTION: STBC 0x007eea40 _$E121
+// FUNCTION: STBC 0x007eea50 _$E203
+// FUNCTION: STBC 0x007eea60 _$E207
+// FUNCTION: STBC 0x007eea70 _$E211
+// FUNCTION: STBC 0x007eea80 _$E218
+// FUNCTION: STBC 0x007eea90 _$E88
+// FUNCTION: STBC 0x007eead0 _$E92
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007ee990 _$E241
+// FUNCTION: STBC 0x007ee990 _$E238
 // FUNCTION: STBC 0x007ee910 _$E17
 // FUNCTION: STBC 0x007ee930 _$E15
 // FUNCTION: STBC 0x007ee940 _$E23
 // FUNCTION: STBC 0x007ee960 _$E21
 
-// FUNCTION: STBC 0x007edb30 _$E232
-// FUNCTION: STBC 0x007edb50 _$E229
+// FUNCTION: STBC 0x007edb30 _$E229
+// FUNCTION: STBC 0x007edb50 _$E226
 // DATA: STBC 0x9A1A98 ?rtti@NiGeometry@@2VNiRTTI@@B
 const NiRTTI NiGeometry::rtti( "NiGeometry", &NiAVObject::rtti );
 
-// DATA: STBC 0x9A1B2C ?shapesDrawn@NiGeometry@@2IA
-unsigned int NiGeometry::shapesDrawn;
-// DATA: STBC 0x9A1B30 ?trianglesDrawn@NiGeometry@@2IA
-unsigned int NiGeometry::trianglesDrawn;
-// DATA: STBC 0x9A1B34 ?verticesDrawn@NiGeometry@@2IA
-unsigned int NiGeometry::verticesDrawn;
 
 /*
 ================
-NiGeometry::Register
+NiGeometry::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7EDB70 ?Register@NiGeometry@@SAHXZ
+// FUNCTION: STBC 0x7EDB70 ?RegisterLoader@NiGeometry@@SAHXZ
 NiImplementRegister( NiGeometry )
 
 /*
@@ -57,7 +51,7 @@ NiImplementRegister( NiGeometry )
 NiGeometry::NiGeometry
 ================
 */
-// FUNCTION: STBC 0x7EDCC0 ??0NiGeometry@@QAE@PAVNiGeometryData@@@Z
+// FUNCTION: STBC 0x7EDCC0 ??0NiGeometry@@IAE@PAVNiGeometryData@@@Z
 NiGeometry::NiGeometry( NiGeometryData *data ) : modelData( data ) {
 	worldVertices = 0;
 	worldNormals = 0;
@@ -70,7 +64,7 @@ NiGeometry::NiGeometry( NiGeometryData *data ) : modelData( data ) {
 NiGeometry::NiGeometry
 ================
 */
-// FUNCTION: STBC 0x7EDD10 ??0NiGeometry@@QAE@XZ
+// FUNCTION: STBC 0x7EDD10 ??0NiGeometry@@IAE@XZ
 NiGeometry::NiGeometry() {
 	worldVertices = 0;
 	worldNormals = 0;
@@ -123,25 +117,25 @@ void NiGeometry::SetModelData( NiGeometryData *data ) {
 
 /*
 ================
-NiGeometry::GetModelData
+NiGeometry::GetPackedModelData
 ================
 */
 // FUNCTION: STBC 0x7EDF00
-NiGeometryData *NiGeometry::GetModelData() const {
+NiGeometryData *NiGeometry::GetPackedModelData() const {
 	return modelData;
 }
 
 /*
 ================
-NiGeometry::VirtualSlot35
+NiGeometry::OnPreDisplay
 
 Hands the camera's renderer the geometry's property and effect states,
 after the base's pass.
 ================
 */
 // FUNCTION: STBC 0x7EDF10
-void NiGeometry::VirtualSlot35( NiCamera *camera ) {
-	NiAVObject::VirtualSlot35( camera );
+void NiGeometry::OnPreDisplay( NiCamera *camera ) {
+	NiAVObject::OnPreDisplay( camera );
 	assert( propertyState );
 	if ( propertyState ) {
 		camera->GetRenderer()->SetPropertyState( propertyState );
@@ -416,13 +410,13 @@ void NiGeometry::ProcessClone( NiObject *clone ) {
 
 /*
 ================
-NiGeometry::CreateObject
+NiGeometry::CreateFromStream
 
 The class is abstract: the stream creates nothing for it.
 ================
 */
 // FUNCTION: STBC 0x7EE6B0
-void NiGeometry::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiGeometry::CreateFromStream( NiStream &stream, NiObject *&object ) {
 }
 
 /*
@@ -435,7 +429,7 @@ NiAVObject's members, then the link ID of the model data.
 // FUNCTION: STBC 0x7EE6C0
 void NiGeometry::LoadBinary( NiStream &stream ) {
 	NiAVObject::LoadBinary( stream );
-	NiGeometryLoadRecord *record = (NiGeometryLoadRecord *)stream.GetLoadRecord();
+	NiGeometry::LinkRecord *record = (NiGeometry::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
 	NiStreamLoadBinary( stream, record->modelDataLinkID );
 	assert( record->modelDataLinkID );
@@ -449,7 +443,7 @@ NiGeometry::LinkObject
 // FUNCTION: STBC 0x7EE6E0
 void NiGeometry::LinkObject( NiStream &stream ) {
 	NiAVObject::LinkObject( stream );
-	NiGeometryLoadRecord *record = (NiGeometryLoadRecord *)stream.GetLoadRecord();
+	NiGeometry::LinkRecord *record = (NiGeometry::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
 	modelData = (NiGeometryData *)stream.GetObjectFromLinkID( record->modelDataLinkID );
 }
@@ -504,28 +498,4 @@ NiGeometry::GetViewerStrings
 void NiGeometry::GetViewerStrings( NiTArray<char *> *strings ) {
 	NiAVObject::GetViewerStrings( strings );
 	strings->Add( NiGetViewerString( rtti.GetName() ) );
-}
-
-/*
-================
-NiGeometry::ResetDrawCounts
-================
-*/
-// FUNCTION: STBC 0x7EF300
-void NiGeometry::ResetDrawCounts() {
-	shapesDrawn = 0;
-	trianglesDrawn = 0;
-	verticesDrawn = 0;
-}
-
-/*
-================
-NiGeometry::GetDrawCounts
-================
-*/
-// FUNCTION: STBC 0x7EF320
-void NiGeometry::GetDrawCounts( unsigned int *shapes, unsigned int *triangles, unsigned int *vertices ) {
-	*shapes = shapesDrawn;
-	*triangles = trianglesDrawn;
-	*vertices = verticesDrawn;
 }

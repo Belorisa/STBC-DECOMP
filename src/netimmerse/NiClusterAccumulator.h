@@ -30,22 +30,22 @@
 #include "NiStream.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiClusterAccumulatorLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a vtable
-of its own (0x899118). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x7EB920 ??_GNiClusterAccumulatorLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7EB940 ??1NiClusterAccumulatorLoadRecord@@UAE@XZ
-class NiClusterAccumulatorLoadRecord : public NiObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x7EBB20 ??_GNiClusterAccumulator@@UAEPAXI@Z
 class NiClusterAccumulator : public NiAccumulator {
 public:
+	/*
+	================
+	NiClusterAccumulator::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a vtable
+	of its own (0x899118). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x7EB920 ??_GLinkRecord@NiClusterAccumulator@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7EB940 ??1LinkRecord@NiClusterAccumulator@@UAE@XZ
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x7EBB10 ?GetRTTI@NiClusterAccumulator@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -68,15 +68,15 @@ public:
 							NiClusterAccumulator();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
 protected:
 	void					CopyMembers( NiClusterAccumulator *dest );
 
-	NiTList<NiSortedObject *> *	objects;	// the objects registered since the click started
+	NiTList<NiDrawableItem *> *	items;	// the objects registered since the click started (AnimOnly.exe 0x42A53E, NiClusterAccumulator.cpp: m_pItems)
 	NiClusterSorter			sorter;
 };
 

@@ -20,7 +20,7 @@
 	  UpdateDownwardPass 0x4EA3E0 replaced), 0x108 bytes;
 	- AtmosphereEffect (vtable 0x88D7D8: NiNode's 44 slots with the
 	  destructor 0x4EAE70 and UpdateDownwardPass 0x4EAF40 replaced), 0xF0
-	  bytes, which ShipClass::Unknown5B2BF0 builds from
+	  bytes, which ShipClass::UpdateAtmosphereEffect builds from
 	  "data/Textures/AtmosphereEffectShockWave.tga" and
 	  "data/Textures/AtmosphereEffect.tga". Nothing names the class or its
 	  two parts: AtmosphereEffect, AtmosphereShockWave and AtmosphereStreaks
@@ -193,7 +193,7 @@ public:
 
 	virtual void			UpdateDownwardPass( float time );
 
-	// what ShipClass::Unknown5B2BF0 gives the effect on every hit after
+	// what ShipClass::UpdateAtmosphereEffect gives the effect on every hit after
 	// the first (invented name)
 	void					Set( float time, float intensity, const NiPoint3 &extent );
 

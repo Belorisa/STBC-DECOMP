@@ -27,22 +27,22 @@
 #include "NiProperty.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiTextureModePropertyLoadRecord
-
-The record CreateObject hands the stream: NiObjectNET's link IDs under a
-vtable of its own (0x899F34). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x00801540 ??_GNiTextureModePropertyLoadRecord@@UAEPAXI@Z @netimmerse/NiTextureModeProperty
-class NiTextureModePropertyLoadRecord : public NiObjectNETLoadRecord {
-};
-
 // FUNCTION: STBC 0x430210 ??_GNiTextureModeProperty@@UAEPAXI@Z @game/AnimTSParticleController
 // FUNCTION: STBC 0x430230 ??1NiTextureModeProperty@@UAE@XZ @game/AnimTSParticleController
 class NiTextureModeProperty : public NiProperty {
 public:
+	/*
+	================
+	NiTextureModeProperty::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObjectNET's link IDs under a
+	vtable of its own (0x899F34). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x00801540 ??_GLinkRecord@NiTextureModeProperty@@UAEPAXI@Z @netimmerse/NiTextureModeProperty
+	class LinkRecord : public NiObjectNET::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x430200 ?GetRTTI@NiTextureModeProperty@@UBEPBVNiRTTI@@XZ @game/AnimTSParticleController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -121,8 +121,8 @@ public:
 	static NiPointer<NiTextureModeProperty>	GetDefault() { return defaultProperty; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

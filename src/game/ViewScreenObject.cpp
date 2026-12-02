@@ -41,10 +41,10 @@
 // FUNCTION: STBC 0x00679b40 _$E524
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00678250 _$E21
-// FUNCTION: STBC 0x00678260 _$E20
-// FUNCTION: STBC 0x00678270 _$E25
-// FUNCTION: STBC 0x00678280 _$E24
+// FUNCTION: STBC 0x00678250 _$E28
+// FUNCTION: STBC 0x00678260 _$E27
+// FUNCTION: STBC 0x00678270 _$E32
+// FUNCTION: STBC 0x00678280 _$E31
 // FUNCTION: STBC 0x00678290 _$E36
 // FUNCTION: STBC 0x006782a0 _$E35
 // FUNCTION: STBC 0x006782b0 _$E40
@@ -53,14 +53,14 @@
 // FUNCTION: STBC 0x006782e0 _$E43
 // FUNCTION: STBC 0x00678460 _$E48
 // FUNCTION: STBC 0x00678470 _$E47
-// FUNCTION: STBC 0x00678970 _$E172
-// FUNCTION: STBC 0x00678980 _$E171
-// FUNCTION: STBC 0x00679340 _$E114
-// FUNCTION: STBC 0x00679350 _$E113
-// FUNCTION: STBC 0x00679360 _$E127
-// FUNCTION: STBC 0x00679370 _$E126
-// FUNCTION: STBC 0x00679380 _$E177
-// FUNCTION: STBC 0x00679390 _$E176
+// FUNCTION: STBC 0x00678970 _$E70
+// FUNCTION: STBC 0x00678980 _$E69
+// FUNCTION: STBC 0x00679340 _$E77
+// FUNCTION: STBC 0x00679350 _$E76
+// FUNCTION: STBC 0x00679360 _$E90
+// FUNCTION: STBC 0x00679370 _$E89
+// FUNCTION: STBC 0x00679380 _$E95
+// FUNCTION: STBC 0x00679390 _$E94
 // FUNCTION: STBC 0x006793a0 _$E182
 // FUNCTION: STBC 0x006793b0 _$E181
 // FUNCTION: STBC 0x006793c0 _$E186
@@ -69,28 +69,28 @@
 // FUNCTION: STBC 0x006793f0 _$E189
 // FUNCTION: STBC 0x00679400 _$E197
 // FUNCTION: STBC 0x00679410 _$E196
-// FUNCTION: STBC 0x00679420 _$E222
-// FUNCTION: STBC 0x00679430 _$E221
-// FUNCTION: STBC 0x00679440 _$E226
-// FUNCTION: STBC 0x00679450 _$E225
-// FUNCTION: STBC 0x00679460 _$E72
-// FUNCTION: STBC 0x00679470 _$E71
+// FUNCTION: STBC 0x00679420 _$E219
+// FUNCTION: STBC 0x00679430 _$E218
+// FUNCTION: STBC 0x00679440 _$E223
+// FUNCTION: STBC 0x00679450 _$E222
+// FUNCTION: STBC 0x00679460 _$E100
+// FUNCTION: STBC 0x00679470 _$E99
 // FUNCTION: STBC 0x00679480 _$E208
 // FUNCTION: STBC 0x00679490 _$E207
-// FUNCTION: STBC 0x006794a0 _$E215
-// FUNCTION: STBC 0x006794b0 _$E214
-// FUNCTION: STBC 0x006794c0 _$E238
-// FUNCTION: STBC 0x006794d0 _$E237
+// FUNCTION: STBC 0x006794a0 _$E212
+// FUNCTION: STBC 0x006794b0 _$E211
+// FUNCTION: STBC 0x006794c0 _$E235
+// FUNCTION: STBC 0x006794d0 _$E234
 // FUNCTION: STBC 0x006794e0 _$E242
 // FUNCTION: STBC 0x006794f0 _$E241
 // FUNCTION: STBC 0x00679500 _$E282
 // FUNCTION: STBC 0x00679510 _$E281
 // FUNCTION: STBC 0x00679520 _$E288
 // FUNCTION: STBC 0x00679530 _$E287
-// FUNCTION: STBC 0x00679540 _$E230
-// FUNCTION: STBC 0x00679550 _$E229
-// FUNCTION: STBC 0x00679560 _$E234
-// FUNCTION: STBC 0x00679570 _$E233
+// FUNCTION: STBC 0x00679540 _$E227
+// FUNCTION: STBC 0x00679550 _$E226
+// FUNCTION: STBC 0x00679560 _$E231
+// FUNCTION: STBC 0x00679570 _$E230
 // FUNCTION: STBC 0x00679580 _$E246
 // FUNCTION: STBC 0x00679590 _$E245
 // FUNCTION: STBC 0x006795a0 _$E250
@@ -107,12 +107,12 @@
 // FUNCTION: STBC 0x00679650 _$E269
 // FUNCTION: STBC 0x00679660 _$E274
 // FUNCTION: STBC 0x00679670 _$E273
-// FUNCTION: STBC 0x00679680 _$E77
-// FUNCTION: STBC 0x00679690 _$E76
+// FUNCTION: STBC 0x00679680 _$E105
+// FUNCTION: STBC 0x00679690 _$E104
 // FUNCTION: STBC 0x006796a0 _$E278
 // FUNCTION: STBC 0x006796b0 _$E277
-// FUNCTION: STBC 0x006796c0 _$E82
-// FUNCTION: STBC 0x006796d0 _$E81
+// FUNCTION: STBC 0x006796c0 _$E110
+// FUNCTION: STBC 0x006796d0 _$E109
 // FUNCTION: STBC 0x006796e0 _$E292
 // FUNCTION: STBC 0x006796f0 _$E291
 // FUNCTION: STBC 0x00679700 _$E296
@@ -121,42 +121,42 @@
 // FUNCTION: STBC 0x00679730 _$E299
 // FUNCTION: STBC 0x00679740 _$E304
 // FUNCTION: STBC 0x00679750 _$E303
-// FUNCTION: STBC 0x00679760 _$E91
-// FUNCTION: STBC 0x00679770 _$E90
+// FUNCTION: STBC 0x00679760 _$E119
+// FUNCTION: STBC 0x00679770 _$E118
 // FUNCTION: STBC 0x00679780 _$E308
 // FUNCTION: STBC 0x00679790 _$E307
 // FUNCTION: STBC 0x006797a0 _$E312
 // FUNCTION: STBC 0x006797b0 _$E311
 // FUNCTION: STBC 0x006797c0 _$E316
 // FUNCTION: STBC 0x006797d0 _$E315
-// FUNCTION: STBC 0x006797e0 _$E97
-// FUNCTION: STBC 0x006797f0 _$E96
-// FUNCTION: STBC 0x00679800 _$E102
-// FUNCTION: STBC 0x00679810 _$E101
-// FUNCTION: STBC 0x00679820 _$E132
-// FUNCTION: STBC 0x00679830 _$E131
+// FUNCTION: STBC 0x006797e0 _$E125
+// FUNCTION: STBC 0x006797f0 _$E124
+// FUNCTION: STBC 0x00679800 _$E130
+// FUNCTION: STBC 0x00679810 _$E129
+// FUNCTION: STBC 0x00679820 _$E140
+// FUNCTION: STBC 0x00679830 _$E139
 // FUNCTION: STBC 0x00679840 _$E320
 // FUNCTION: STBC 0x00679850 _$E319
-// FUNCTION: STBC 0x00679860 _$E137
-// FUNCTION: STBC 0x00679870 _$E136
+// FUNCTION: STBC 0x00679860 _$E145
+// FUNCTION: STBC 0x00679870 _$E144
 // FUNCTION: STBC 0x00679880 _$E324
 // FUNCTION: STBC 0x00679890 _$E323
 // FUNCTION: STBC 0x006798a0 _$E328
 // FUNCTION: STBC 0x006798b0 _$E327
-// FUNCTION: STBC 0x006798c0 _$E142
-// FUNCTION: STBC 0x006798d0 _$E141
+// FUNCTION: STBC 0x006798c0 _$E150
+// FUNCTION: STBC 0x006798d0 _$E149
 // FUNCTION: STBC 0x006798e0 _$E332
 // FUNCTION: STBC 0x006798f0 _$E331
-// FUNCTION: STBC 0x00679900 _$E107
-// FUNCTION: STBC 0x00679910 _$E106
+// FUNCTION: STBC 0x00679900 _$E135
+// FUNCTION: STBC 0x00679910 _$E134
 // FUNCTION: STBC 0x00679920 _$E336
 // FUNCTION: STBC 0x00679930 _$E335
 // FUNCTION: STBC 0x00679940 _$E340
 // FUNCTION: STBC 0x00679950 _$E339
-// FUNCTION: STBC 0x00679960 _$E147
-// FUNCTION: STBC 0x00679970 _$E146
-// FUNCTION: STBC 0x00679980 _$E152
-// FUNCTION: STBC 0x00679990 _$E151
+// FUNCTION: STBC 0x00679960 _$E155
+// FUNCTION: STBC 0x00679970 _$E154
+// FUNCTION: STBC 0x00679980 _$E160
+// FUNCTION: STBC 0x00679990 _$E159
 // FUNCTION: STBC 0x006799a0 _$E344
 // FUNCTION: STBC 0x006799b0 _$E343
 // FUNCTION: STBC 0x006799c0 _$E348
@@ -173,14 +173,14 @@
 // FUNCTION: STBC 0x00679a70 _$E367
 // FUNCTION: STBC 0x00679a80 _$E372
 // FUNCTION: STBC 0x00679a90 _$E371
-// FUNCTION: STBC 0x00679aa0 _$E157
-// FUNCTION: STBC 0x00679ab0 _$E156
+// FUNCTION: STBC 0x00679aa0 _$E165
+// FUNCTION: STBC 0x00679ab0 _$E164
 // FUNCTION: STBC 0x00679ac0 _$E376
 // FUNCTION: STBC 0x00679ad0 _$E375
-// FUNCTION: STBC 0x00679ae0 _$E162
-// FUNCTION: STBC 0x00679af0 _$E161
-// FUNCTION: STBC 0x00679b00 _$E167
-// FUNCTION: STBC 0x00679b10 _$E166
+// FUNCTION: STBC 0x00679ae0 _$E170
+// FUNCTION: STBC 0x00679af0 _$E169
+// FUNCTION: STBC 0x00679b00 _$E175
+// FUNCTION: STBC 0x00679b10 _$E174
 // FUNCTION: STBC 0x00679b50 _$E448
 // FUNCTION: STBC 0x00679b60 _$E447
 // FUNCTION: STBC 0x00679b70 _$E453
@@ -217,7 +217,7 @@ base classes.
 // FUNCTION: STBC 0x00678340
 void ViewScreenObject::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, VIEWSCREENOBJECT_TYPE );
+		set->objectTable.Add( this, CT_VIEWSCREEN );
 		ObjectClass::AddToSet( set );
 	}
 }
@@ -230,7 +230,7 @@ ViewScreenObject::RemoveFromSet
 // FUNCTION: STBC 0x00678370
 void ViewScreenObject::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, VIEWSCREENOBJECT_TYPE );
+		set->objectTable.Remove( this, CT_VIEWSCREEN );
 		ObjectClass::RemoveFromSet( set );
 	}
 }
@@ -245,7 +245,7 @@ The set's view screens and their number; NULL and 0 when there are none.
 // FUNCTION: STBC 0x006783a0
 ViewScreenObject **ViewScreenObject::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return (ViewScreenObject **)set->objectTable.GetObjects( VIEWSCREENOBJECT_TYPE, count );
+		return (ViewScreenObject **)set->objectTable.GetObjects( CT_VIEWSCREEN, count );
 	}
 	*count = 0;
 	return NULL;
@@ -261,7 +261,7 @@ The number of the set's objects of the class.
 // FUNCTION: STBC 0x006783d0
 int ViewScreenObject::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( VIEWSCREENOBJECT_TYPE );
+		return set->objectTable.GetNumObjects( CT_VIEWSCREEN );
 	}
 	return 0;
 }
@@ -278,12 +278,12 @@ object when the set is NULL; NULL when it is none or of another class.
 ViewScreenObject *ViewScreenObject::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( VIEWSCREENOBJECT_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_VIEWSCREEN ) ) {
 			return (ViewScreenObject *)object;
 		}
 		return NULL;
 	}
-	return (ViewScreenObject *)set->GetClassObject( VIEWSCREENOBJECT_TYPE, id );
+	return (ViewScreenObject *)set->GetClassObject( CT_VIEWSCREEN, id );
 }
 
 /*
@@ -301,11 +301,11 @@ ViewScreenObject *ViewScreenObject::GetObject( SetClass *set, char *name ) {
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( VIEWSCREENOBJECT_TYPE, name );
+			object = sets[i]->GetClassObject( CT_VIEWSCREEN, name );
 		}
 		return (ViewScreenObject *)object;
 	}
-	return (ViewScreenObject *)set->GetClassObject( VIEWSCREENOBJECT_TYPE, name );
+	return (ViewScreenObject *)set->GetClassObject( CT_VIEWSCREEN, name );
 }
 
 /*
@@ -317,7 +317,7 @@ The object as a ViewScreenObject; NULL when it is none.
 */
 // FUNCTION: STBC 0x006784e0
 ViewScreenObject *ViewScreenObject::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( VIEWSCREENOBJECT_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_VIEWSCREEN ) ) {
 		return (ViewScreenObject *)object;
 	}
 	return NULL;
@@ -352,7 +352,7 @@ ViewScreenObject::GetObjType
 */
 // FUNCTION: STBC 0x006785a0
 int ViewScreenObject::GetObjType( void ) {
-	return VIEWSCREENOBJECT_TYPE;
+	return CT_VIEWSCREEN;
 }
 
 /*
@@ -362,7 +362,7 @@ ViewScreenObject::IsTypeOf
 */
 // FUNCTION: STBC 0x006785b0
 bool ViewScreenObject::IsTypeOf( int type ) {
-	if ( type == VIEWSCREENOBJECT_TYPE ) {
+	if ( type == CT_VIEWSCREEN ) {
 		return true;
 	}
 	return ObjectClass::IsTypeOf( type );
@@ -659,13 +659,13 @@ bool ViewScreenObject::Unknown678A80( CameraObjectClass *camera ) {
 	node->FitScreenCamera( viewCamera, screenCamera );
 	SetClass *set = remote->GetContainingSet();
 	if ( set != NULL ) {
-		set->VirtualSlot25( screenCamera, true, false, false );
+		set->Render( screenCamera, true, false, false );
 		NiRender *renderer = screenCamera->GetRenderer();
-		renderer->VirtualSlot38( screenCamera );
-		renderer->VirtualSlot43( true );
-		reticles->VirtualSlot63( renderer );
-		renderer->VirtualSlot44();
-		renderer->VirtualSlot39();
+		renderer->BeginPaint( screenCamera );
+		renderer->PushScreenPolyTransform( true );
+		reticles->RenderBatches( renderer );
+		renderer->PopScreenPolyTransform();
+		renderer->EndPaint();
 		reticles->RestoreZoom();
 	}
 	return true;
@@ -857,20 +857,20 @@ void ViewScreenObject::LookTowardsSpace( void ) {
 
 /*
 ================
-ViewScreenObject::WriteToStream
+ViewScreenObject::Serialize
 
 The remote camera's ID, the model's name, the menu's ID, and whether the
 screen and the remote camera are on.
 ================
 */
 // FUNCTION: STBC 0x006791c0
-bool ViewScreenObject::WriteToStream( TGStream *stream ) {
-	if ( !ObjectClass::WriteToStream( stream ) ) {
+bool ViewScreenObject::Serialize( TGStream *stream ) {
+	if ( !ObjectClass::Serialize( stream ) ) {
 		return false;
 	}
 
 	stream->WriteID( TGObject::GetSavedID( remoteCam ) );
-	stream->VirtualSlot11( modelName );
+	stream->WriteAllocatedString( modelName );
 	stream->WriteID( TGObject::GetSavedID( menu ) );
 	bool on = GetViewScreenNode()->IsOn();
 	stream->WriteBool( on );
@@ -880,20 +880,20 @@ bool ViewScreenObject::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-ViewScreenObject::ReadFromStream
+ViewScreenObject::UnSerialize
 
-Reads what WriteToStream wrote; the camera and the menu stay IDs until
+Reads what Serialize wrote; the camera and the menu stay IDs until
 FixUpPointers.
 ================
 */
 // FUNCTION: STBC 0x00679240
-bool ViewScreenObject::ReadFromStream( TGStream *stream ) {
-	if ( !ObjectClass::ReadFromStream( stream ) ) {
+bool ViewScreenObject::UnSerialize( TGStream *stream ) {
+	if ( !ObjectClass::UnSerialize( stream ) ) {
 		return false;
 	}
 
 	remoteCam = (CameraObjectClass *)stream->ReadID();
-	char *name = stream->VirtualSlot10( -1 );
+	char *name = stream->ReadAllocatedString( -1 );
 	SetModel( name );
 	delete [] name;
 	menu = (TGPane *)stream->ReadID();

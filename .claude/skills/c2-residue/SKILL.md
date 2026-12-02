@@ -1,6 +1,6 @@
 ---
 name: c2-residue
-description: Close a function that is complete but below 100% by reading the decisions of VC6's back end (C2.DLL build 8966) instead of guessing spellings. Trace the deciding site with tools/c2trace.py (inline budget, register priorities, frame slots, operand order, two-register addresses, schedule), write what retail needed as arithmetic, find the evidence-backed spelling worth exactly that, and check it with bounded hand-written trials (tools/trial.py). Use once wall-identifier has routed a function to register/schedule, or to inline/call set with the body complete; when a near-miss resists the levers; or before parking a wall as bounded. This project has no permuter.
+description: Close a function that is complete but below 100% by reading the decisions of VC6's back end (C2.DLL build 8966) instead of guessing spellings. Trace the deciding site with tools/c2trace.py (inline budget, register priorities, frame slots, operand order, two-register addresses, schedule), write what retail needed as arithmetic, find the evidence-backed spelling worth exactly that, and check it with trials (tools/trial.py: hand-written or generated variants). Use once wall-identifier has routed a function to register/schedule, or to inline/call set with the body complete; when a near-miss resists the levers; or before parking a wall as bounded. A permuter is allowed (2026-11-23); its results answer to the same code rules.
 ---
 
 # c2-residue: ask the compiler, then find the spelling
@@ -67,12 +67,12 @@ Never: a statement, local, block, cast or parenthesis added only to move the num
 declarations; `volatile`; a body written out by hand where retail calls the helper. A trick that reaches the number
 is a clue to the construct above, not the answer.
 
-## 4. Check with bounded trials
+## 4. Check with trials
 
-`python tools/trial.py <addr> a.cpp` compiles a hand-written variant of the whole definition in about 0.3 s. The
-user's bounds hold and the tool enforces them: one variant first, shown to move the output; then at most 20
-hand-written variants a run; no generated mutations. An exact variant is a clue: make the change in `src/`, then
-`python tools/decomp.py match <unit>` decides. Delete scratch variants afterwards.
+`python tools/trial.py <addr> a.cpp [b.cpp ...]` compiles variants of the whole definition in about 0.3 s each. Any
+number of variants, hand-written or generated (user's ruling, 2026-11-23). An exact variant goes into `src/`, then
+`python tools/decomp.py match <unit>` decides, and it counts only when it passes the [match] rules and the reader
+test: a generated spelling that only steers the compiler is still R17 fake code. Delete scratch variants afterwards.
 
 ## 5. Stop and park
 

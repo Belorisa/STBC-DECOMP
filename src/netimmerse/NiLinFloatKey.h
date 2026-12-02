@@ -31,7 +31,7 @@ public:
 
 	// fills in the LINKEY entries of the tables, once; 1 on the first call
 	// (name invented)
-	static int				Register();
+	static int				RegisterLoader();
 
 	// the LINKEY entries (names invented)
 	static NiFloatKey *		Create( NiStream &stream, int unknown );

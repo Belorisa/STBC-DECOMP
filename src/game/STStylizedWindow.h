@@ -42,7 +42,7 @@ class TGParagraph;
 class TGUIObject;
 
 // GetObjType's value for an STStylizedWindow.
-#define STSTYLIZEDWINDOW_TYPE	0x80F7
+#define CT_ST_STYLIZED_WINDOW	0x80F7
 
 // The window's state flags, above the TGUIO_* and TGWINDOW_* flags
 // (invented names).
@@ -98,10 +98,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00531040 ?GetObjType@STStylizedWindow@@UAEHXZ
-	virtual int		GetObjType( void ) { return STSTYLIZEDWINDOW_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_STYLIZED_WINDOW; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x005310b0 ?GetClassName@STStylizedWindow@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STStylizedWindow"; }
 	// FUNCTION: STBC 0x005310c0 ?GetSwigTypeName@STStylizedWindow@@UAEPADXZ
@@ -124,7 +124,10 @@ public:
 	static STStylizedWindow *	Cast( TGObject * );
 	TGParagraph *	GetNameParagraph( void );
 	// The pane the script object draws the frame in, the window's last child.
-	TGPane *		GetExteriorPane( void );
+	// Inline: its callers (CallPythonMethod, the SWIG wrapper) call
+	// TGPane::GetLastChild (0x72ED70) directly, the qualified call bypassing
+	// the vtable.
+	TGPane *		GetExteriorPane( void ) { return (TGPane *)TGPane::GetLastChild(); }
 	// The pane that holds the window's contents, inside the sub window
 	// (invented name).
 	void			GetColor( NiColorA *out ) { *out = color; }
@@ -238,7 +241,7 @@ STStylizedWindow::IsTypeOf
 */
 // FUNCTION: STBC 0x00531050
 inline bool STStylizedWindow::IsTypeOf( int type ) {
-	if ( type == STSTYLIZEDWINDOW_TYPE ) {
+	if ( type == CT_ST_STYLIZED_WINDOW ) {
 		return true;
 	}
 	return TGWindow::IsTypeOf( type );
@@ -247,7 +250,7 @@ inline bool STStylizedWindow::IsTypeOf( int type ) {
 struct _object;
 typedef _object PyObject;
 
-// The Python methods STStylizedWindow.GetStyleInstance (UtopiaModule::VirtualSlot00 adds them to the class).
+// The Python methods STStylizedWindow.GetStyleInstance (UtopiaModule::Initialize adds them to the class).
 PyObject *		STStylizedWindow_GetStyleInstance( PyObject *self, PyObject *args );
 
 #endif /* !__STSTYLIZEDWINDOW_H__ */

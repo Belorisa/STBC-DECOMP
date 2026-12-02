@@ -59,10 +59,10 @@
 // FUNCTION: STBC 0x004296f0 _$E317
 // FUNCTION: STBC 0x00429700 _$E322
 // FUNCTION: STBC 0x00429710 _$E321
-// FUNCTION: STBC 0x0042a9a0 _$E66
-// FUNCTION: STBC 0x0042a9b0 _$E65
-// FUNCTION: STBC 0x0042a9c0 _$E231
-// FUNCTION: STBC 0x0042a9d0 _$E230
+// FUNCTION: STBC 0x0042a9a0 _$E73
+// FUNCTION: STBC 0x0042a9b0 _$E72
+// FUNCTION: STBC 0x0042a9c0 _$E143
+// FUNCTION: STBC 0x0042a9d0 _$E142
 // FUNCTION: STBC 0x0042c1b0 _$E77
 // FUNCTION: STBC 0x0042c1c0 _$E76
 // FUNCTION: STBC 0x0042c8c0 _$E81
@@ -71,44 +71,44 @@
 // FUNCTION: STBC 0x0042c8f0 _$E84
 // FUNCTION: STBC 0x0042d0b0 _$E89
 // FUNCTION: STBC 0x0042d0c0 _$E88
-// FUNCTION: STBC 0x0042d450 _$E206
-// FUNCTION: STBC 0x0042d460 _$E205
-// FUNCTION: STBC 0x0042d470 _$E148
-// FUNCTION: STBC 0x0042d480 _$E147
-// FUNCTION: STBC 0x0042d490 _$E161
-// FUNCTION: STBC 0x0042d4a0 _$E160
-// FUNCTION: STBC 0x0042d4b0 _$E211
-// FUNCTION: STBC 0x0042d4c0 _$E210
+// FUNCTION: STBC 0x0042d450 _$E104
+// FUNCTION: STBC 0x0042d460 _$E103
+// FUNCTION: STBC 0x0042d470 _$E150
+// FUNCTION: STBC 0x0042d480 _$E149
+// FUNCTION: STBC 0x0042d490 _$E163
+// FUNCTION: STBC 0x0042d4a0 _$E162
+// FUNCTION: STBC 0x0042d4b0 _$E109
+// FUNCTION: STBC 0x0042d4c0 _$E108
 // FUNCTION: STBC 0x0042d4d0 _$E236
 // FUNCTION: STBC 0x0042d4e0 _$E235
-// FUNCTION: STBC 0x0042d4f0 _$E215
-// FUNCTION: STBC 0x0042d500 _$E214
+// FUNCTION: STBC 0x0042d4f0 _$E113
+// FUNCTION: STBC 0x0042d500 _$E112
 // FUNCTION: STBC 0x0042d510 _$E240
 // FUNCTION: STBC 0x0042d520 _$E239
 // FUNCTION: STBC 0x0042d530 _$E247
 // FUNCTION: STBC 0x0042d540 _$E246
-// FUNCTION: STBC 0x0042d550 _$E357
-// FUNCTION: STBC 0x0042d560 _$E356
-// FUNCTION: STBC 0x0042d570 _$E361
-// FUNCTION: STBC 0x0042d580 _$E360
-// FUNCTION: STBC 0x0042d590 _$E106
-// FUNCTION: STBC 0x0042d5a0 _$E105
+// FUNCTION: STBC 0x0042d550 _$E354
+// FUNCTION: STBC 0x0042d560 _$E353
+// FUNCTION: STBC 0x0042d570 _$E358
+// FUNCTION: STBC 0x0042d580 _$E357
+// FUNCTION: STBC 0x0042d590 _$E168
+// FUNCTION: STBC 0x0042d5a0 _$E167
 // FUNCTION: STBC 0x0042d5f0 _$E343
 // FUNCTION: STBC 0x0042d600 _$E342
-// FUNCTION: STBC 0x0042d610 _$E350
-// FUNCTION: STBC 0x0042d620 _$E349
-// FUNCTION: STBC 0x0042d630 _$E373
-// FUNCTION: STBC 0x0042d640 _$E372
+// FUNCTION: STBC 0x0042d610 _$E347
+// FUNCTION: STBC 0x0042d620 _$E346
+// FUNCTION: STBC 0x0042d630 _$E370
+// FUNCTION: STBC 0x0042d640 _$E369
 // FUNCTION: STBC 0x0042d650 _$E377
 // FUNCTION: STBC 0x0042d660 _$E376
 // FUNCTION: STBC 0x0042d670 _$E417
 // FUNCTION: STBC 0x0042d680 _$E416
 // FUNCTION: STBC 0x0042d690 _$E423
 // FUNCTION: STBC 0x0042d6a0 _$E422
-// FUNCTION: STBC 0x0042d6b0 _$E365
-// FUNCTION: STBC 0x0042d6c0 _$E364
-// FUNCTION: STBC 0x0042d6d0 _$E369
-// FUNCTION: STBC 0x0042d6e0 _$E368
+// FUNCTION: STBC 0x0042d6b0 _$E362
+// FUNCTION: STBC 0x0042d6c0 _$E361
+// FUNCTION: STBC 0x0042d6d0 _$E366
+// FUNCTION: STBC 0x0042d6e0 _$E365
 // FUNCTION: STBC 0x0042d6f0 _$E381
 // FUNCTION: STBC 0x0042d700 _$E380
 // FUNCTION: STBC 0x0042d710 _$E385
@@ -125,12 +125,12 @@
 // FUNCTION: STBC 0x0042d7c0 _$E404
 // FUNCTION: STBC 0x0042d7d0 _$E409
 // FUNCTION: STBC 0x0042d7e0 _$E408
-// FUNCTION: STBC 0x0042d7f0 _$E111
-// FUNCTION: STBC 0x0042d800 _$E110
+// FUNCTION: STBC 0x0042d7f0 _$E173
+// FUNCTION: STBC 0x0042d800 _$E172
 // FUNCTION: STBC 0x0042d810 _$E413
 // FUNCTION: STBC 0x0042d820 _$E412
-// FUNCTION: STBC 0x0042d830 _$E116
-// FUNCTION: STBC 0x0042d840 _$E115
+// FUNCTION: STBC 0x0042d830 _$E178
+// FUNCTION: STBC 0x0042d840 _$E177
 // FUNCTION: STBC 0x0042d850 _$E427
 // FUNCTION: STBC 0x0042d860 _$E426
 // FUNCTION: STBC 0x0042d870 _$E431
@@ -139,42 +139,42 @@
 // FUNCTION: STBC 0x0042d8a0 _$E434
 // FUNCTION: STBC 0x0042d910 _$E439
 // FUNCTION: STBC 0x0042d920 _$E438
-// FUNCTION: STBC 0x0042da60 _$E125
-// FUNCTION: STBC 0x0042da70 _$E124
+// FUNCTION: STBC 0x0042da60 _$E131
+// FUNCTION: STBC 0x0042da70 _$E130
 // FUNCTION: STBC 0x0042db40 _$E443
 // FUNCTION: STBC 0x0042db50 _$E442
 // FUNCTION: STBC 0x0042db60 _$E447
 // FUNCTION: STBC 0x0042db70 _$E446
 // FUNCTION: STBC 0x0042db80 _$E451
 // FUNCTION: STBC 0x0042db90 _$E450
-// FUNCTION: STBC 0x0042dba0 _$E131
-// FUNCTION: STBC 0x0042dbb0 _$E130
-// FUNCTION: STBC 0x0042dbc0 _$E136
-// FUNCTION: STBC 0x0042dbd0 _$E135
-// FUNCTION: STBC 0x0042dbe0 _$E166
-// FUNCTION: STBC 0x0042dbf0 _$E165
+// FUNCTION: STBC 0x0042dba0 _$E184
+// FUNCTION: STBC 0x0042dbb0 _$E183
+// FUNCTION: STBC 0x0042dbc0 _$E189
+// FUNCTION: STBC 0x0042dbd0 _$E188
+// FUNCTION: STBC 0x0042dbe0 _$E199
+// FUNCTION: STBC 0x0042dbf0 _$E198
 // FUNCTION: STBC 0x0042dc00 _$E455
 // FUNCTION: STBC 0x0042dc10 _$E454
-// FUNCTION: STBC 0x0042dc20 _$E171
-// FUNCTION: STBC 0x0042dc30 _$E170
+// FUNCTION: STBC 0x0042dc20 _$E204
+// FUNCTION: STBC 0x0042dc30 _$E203
 // FUNCTION: STBC 0x0042dc80 _$E459
 // FUNCTION: STBC 0x0042dc90 _$E458
 // FUNCTION: STBC 0x0042dd30 _$E463
 // FUNCTION: STBC 0x0042dd40 _$E462
-// FUNCTION: STBC 0x0042df30 _$E176
-// FUNCTION: STBC 0x0042df40 _$E175
+// FUNCTION: STBC 0x0042df30 _$E209
+// FUNCTION: STBC 0x0042df40 _$E208
 // FUNCTION: STBC 0x0042df60 _$E467
 // FUNCTION: STBC 0x0042df70 _$E466
-// FUNCTION: STBC 0x0042df80 _$E141
-// FUNCTION: STBC 0x0042df90 _$E140
+// FUNCTION: STBC 0x0042df80 _$E194
+// FUNCTION: STBC 0x0042df90 _$E193
 // FUNCTION: STBC 0x0042dfa0 _$E471
 // FUNCTION: STBC 0x0042dfb0 _$E470
 // FUNCTION: STBC 0x0042dfc0 _$E475
 // FUNCTION: STBC 0x0042dfd0 _$E474
-// FUNCTION: STBC 0x0042dfe0 _$E181
-// FUNCTION: STBC 0x0042dff0 _$E180
-// FUNCTION: STBC 0x0042e000 _$E186
-// FUNCTION: STBC 0x0042e010 _$E185
+// FUNCTION: STBC 0x0042dfe0 _$E214
+// FUNCTION: STBC 0x0042dff0 _$E213
+// FUNCTION: STBC 0x0042e000 _$E219
+// FUNCTION: STBC 0x0042e010 _$E218
 // FUNCTION: STBC 0x0042e020 _$E479
 // FUNCTION: STBC 0x0042e030 _$E478
 // FUNCTION: STBC 0x0042e040 _$E483
@@ -191,14 +191,14 @@
 // FUNCTION: STBC 0x0042e0f0 _$E502
 // FUNCTION: STBC 0x0042e100 _$E507
 // FUNCTION: STBC 0x0042e110 _$E506
-// FUNCTION: STBC 0x0042e1a0 _$E191
-// FUNCTION: STBC 0x0042e1b0 _$E190
+// FUNCTION: STBC 0x0042e1a0 _$E224
+// FUNCTION: STBC 0x0042e1b0 _$E223
 // FUNCTION: STBC 0x0042e1e0 _$E511
 // FUNCTION: STBC 0x0042e1f0 _$E510
-// FUNCTION: STBC 0x0042e200 _$E196
-// FUNCTION: STBC 0x0042e210 _$E195
-// FUNCTION: STBC 0x0042e2c0 _$E201
-// FUNCTION: STBC 0x0042e2d0 _$E200
+// FUNCTION: STBC 0x0042e200 _$E122
+// FUNCTION: STBC 0x0042e210 _$E121
+// FUNCTION: STBC 0x0042e2c0 _$E229
+// FUNCTION: STBC 0x0042e2d0 _$E228
 // FUNCTION: STBC 0x0042e6e0 _$E515
 // FUNCTION: STBC 0x0042e6f0 _$E514
 // FUNCTION: STBC 0x0042e700 _$E520
@@ -237,7 +237,7 @@ base classes.
 // FUNCTION: STBC 0x004298b0
 void CameraObjectClass::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, CAMERAOBJECTCLASS_TYPE );
+		set->objectTable.Add( this, CT_CAMERA_OBJECT );
 		BaseObjectClass::AddToSet( set );
 	}
 }
@@ -250,7 +250,7 @@ CameraObjectClass::RemoveFromSet
 // FUNCTION: STBC 0x004298e0
 void CameraObjectClass::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, CAMERAOBJECTCLASS_TYPE );
+		set->objectTable.Remove( this, CT_CAMERA_OBJECT );
 		BaseObjectClass::RemoveFromSet( set );
 	}
 }
@@ -265,7 +265,7 @@ The set's cameras and their number; NULL and 0 when there are none.
 // FUNCTION: STBC 0x00429910
 CameraObjectClass **CameraObjectClass::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return (CameraObjectClass **)set->objectTable.GetObjects( CAMERAOBJECTCLASS_TYPE, count );
+		return (CameraObjectClass **)set->objectTable.GetObjects( CT_CAMERA_OBJECT, count );
 	}
 	*count = 0;
 	return NULL;
@@ -281,7 +281,7 @@ The number of the set's cameras.
 // FUNCTION: STBC 0x00429940
 int CameraObjectClass::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( CAMERAOBJECTCLASS_TYPE );
+		return set->objectTable.GetNumObjects( CT_CAMERA_OBJECT );
 	}
 	return 0;
 }
@@ -298,12 +298,12 @@ set is NULL; NULL when it is none or not a CameraObjectClass.
 CameraObjectClass *CameraObjectClass::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CAMERAOBJECTCLASS_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_CAMERA_OBJECT ) ) {
 			return (CameraObjectClass *)object;
 		}
 		return NULL;
 	}
-	return (CameraObjectClass *)set->GetClassObject( CAMERAOBJECTCLASS_TYPE, id );
+	return (CameraObjectClass *)set->GetClassObject( CT_CAMERA_OBJECT, id );
 }
 
 /*
@@ -321,11 +321,11 @@ CameraObjectClass *CameraObjectClass::GetObject( SetClass *set, char *name_ ) {
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( CAMERAOBJECTCLASS_TYPE, name_ );
+			object = sets[i]->GetClassObject( CT_CAMERA_OBJECT, name_ );
 		}
 		return (CameraObjectClass *)object;
 	}
-	return (CameraObjectClass *)set->GetClassObject( CAMERAOBJECTCLASS_TYPE, name_ );
+	return (CameraObjectClass *)set->GetClassObject( CT_CAMERA_OBJECT, name_ );
 }
 
 /*
@@ -337,7 +337,7 @@ The object as a CameraObjectClass; NULL when it is none.
 */
 // FUNCTION: STBC 0x00429a30
 CameraObjectClass *CameraObjectClass::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( CAMERAOBJECTCLASS_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_CAMERA_OBJECT ) ) {
 		return (CameraObjectClass *)object;
 	}
 	return NULL;
@@ -370,7 +370,7 @@ CameraObjectClass::CameraObjectClass( long id ) : BaseObjectClass( id ), modeSta
 	rollAngle = 0;
 	turnTime = 0;
 	turnDuration = 0;
-	unknownC0 = 0;
+	turnCount = 0;
 	turning = false;
 	lookAtPoint = NiPoint3::ZERO;
 	lookAtUp = NiPoint3::ZERO;
@@ -392,7 +392,7 @@ CameraObjectClass::GetObjType
 */
 // FUNCTION: STBC 0x00429d40
 int CameraObjectClass::GetObjType( void ) {
-	return CAMERAOBJECTCLASS_TYPE;
+	return CT_CAMERA_OBJECT;
 }
 
 /*
@@ -483,9 +483,9 @@ A new camera at x, y, z with its NetImmerse camera, named.
 ================
 */
 // FUNCTION: STBC 0x0042a0b0
-CameraObjectClass *CameraObjectClass::Create( float x, float y, float z, float unknown4, float unknown5, float unknown6, float unknown7, char *name_ ) {
+CameraObjectClass *CameraObjectClass::Create( float x, float y, float z, float angle, float dx, float dy, float dz, char *name_ ) {
 	CameraObjectClass *camera = new CameraObjectClass;
-	camera->Unknown42A290( x, y, z, unknown4, unknown5, unknown6, unknown7, name_ );
+	camera->Init( x, y, z, angle, dx, dy, dz, name_ );
 	return camera;
 }
 
@@ -517,7 +517,7 @@ CameraObjectClass *CameraObjectClass::CreateFromNiCamera( NiCamera *niCamera, ch
 
 /*
 ================
-CameraObjectClass::Unknown42A290
+CameraObjectClass::Init
 
 Gives the camera a new NetImmerse camera with the system renderer and the
 name, at x, y, z, its up vector turned onto the direction and then rolled
@@ -527,7 +527,7 @@ then the default frustum.
 ================
 */
 // FUNCTION: STBC 0x0042a290
-void CameraObjectClass::Unknown42A290( float x, float y, float z, float angle, float dx, float dy, float dz, char *name_ ) {
+void CameraObjectClass::Init( float x, float y, float z, float angle, float dx, float dy, float dz, char *name_ ) {
 	NiCamera *niCamera = new NiCamera;
 	camera = niCamera;
 	NiRender *renderer = g_kSystemWrapper.GetRenderer();
@@ -587,7 +587,7 @@ distance, as high as the renderer's screen proportions make it.
 // FUNCTION: STBC 0x0042a690
 void CameraObjectClass::SetFrustumValues( float halfWidth, float nearDistance, float farDistance ) {
 	NiPointer<NiRender> renderer = g_kSystemWrapper.GetRenderer();
-	float aspect = (float)renderer->VirtualSlot20() / (float)renderer->VirtualSlot19();
+	float aspect = (float)renderer->GetBackbufferHeight() / (float)renderer->GetBackbufferWidth();
 	camera->SetViewFrustum( NiFrustum( -halfWidth, halfWidth, aspect * halfWidth, -( aspect * halfWidth ), nearDistance, farDistance ) );
 }
 
@@ -608,13 +608,13 @@ void CameraObjectClass::Update( float time ) {
 		elapsed = time - lastUpdateTime;
 	}
 	if ( sweep != NULL ) {
-		VirtualSlot52( sweep );
+		UpdateSweepPoints( sweep );
 		UpdateSweep( elapsed );
 	}
 	if ( turning ) {
 		NiPoint3 forward = turnToForward;
 		NiPoint3 up = turnToUp;
-		VirtualSlot53( &forward, &up );
+		GetTurnDirection( &forward, &up );
 		if ( forward != turnToForward || up != turnToUp ) {
 			NiPoint3 start = turnFromForward;
 			NiPoint3 end = turnFromUp;
@@ -786,12 +786,12 @@ the stack holds a reference to it.
 void CameraObjectClass::PushCameraMode( CameraMode *mode ) {
 	if ( mode != NULL ) {
 		if ( currentMode != NULL ) {
-			currentMode->VirtualSlot29();
+			currentMode->Deactivate();
 			lastModeID = currentMode->GetObjID();
 		}
 		mode->AddReference();
 		modeStack.AddHead( mode );
-		mode->VirtualSlot28();
+		mode->Activate();
 		currentMode = mode;
 	}
 }
@@ -827,12 +827,12 @@ CameraMode *CameraObjectClass::GetCurrentCameraMode( bool validate ) {
 			}
 			if ( mode != currentMode ) {
 				if ( currentMode != NULL ) {
-					currentMode->VirtualSlot29();
+					currentMode->Deactivate();
 					lastModeID = currentMode->GetObjID();
 				}
 				currentMode = mode;
 				if ( mode != NULL ) {
-					mode->VirtualSlot28();
+					mode->Activate();
 				}
 			}
 		}
@@ -869,7 +869,7 @@ void CameraObjectClass::PopCameraMode( char *name_ ) {
 		return;
 	}
 	if ( mode == currentMode ) {
-		currentMode->VirtualSlot29();
+		currentMode->Deactivate();
 		lastModeID = currentMode->GetObjID();
 		currentMode = NULL;
 	}
@@ -877,7 +877,7 @@ void CameraObjectClass::PopCameraMode( char *name_ ) {
 	mode->RemoveReference();
 	if ( currentMode == NULL && !modeStack.IsEmpty() ) {
 		currentMode = modeStack.GetHead();
-		currentMode->VirtualSlot28();
+		currentMode->Activate();
 	}
 }
 
@@ -919,7 +919,7 @@ CameraMode *CameraObjectClass::GetNamedCameraMode( char *name_ ) {
 	if ( status == -1 ) {
 		return mode;
 	}
-	PyEmbed::Unknown6F98E0( result, (void **)&mode, "CameraMode" );
+	PyEmbed::GetTypedObjectPointer( result, (void **)&mode, "CameraMode" );
 	Py_DECREF( result );
 	if ( mode != NULL ) {
 		namedModes.SetAt( name_, mode );
@@ -999,14 +999,14 @@ void CameraObjectClass::LookAt( NiPoint3 *point, NiPoint3 *up ) {
 
 /*
 ================
-CameraObjectClass::VirtualSlot52
+CameraObjectClass::UpdateSweepPoints
 ================
 */
 // FUNCTION: STBC 0x0042b420
-void CameraObjectClass::VirtualSlot52( BezierCurve *sweep ) {
+void CameraObjectClass::UpdateSweepPoints( BezierCurve *sweep ) {
 	CameraMode *mode = GetCurrentCameraMode( true );
 	if ( mode != NULL ) {
-		mode->VirtualSlot30( sweep );
+		mode->UpdateSweepPoints( sweep );
 	}
 }
 
@@ -1055,14 +1055,14 @@ void CameraObjectClass::StopSweep( void ) {
 
 /*
 ================
-CameraObjectClass::VirtualSlot53
+CameraObjectClass::GetTurnDirection
 ================
 */
 // FUNCTION: STBC 0x0042b520
-void CameraObjectClass::VirtualSlot53( NiPoint3 *forward, NiPoint3 *up ) {
+void CameraObjectClass::GetTurnDirection( NiPoint3 *forward, NiPoint3 *up ) {
 	CameraMode *mode = GetCurrentCameraMode( true );
 	if ( mode != NULL ) {
-		mode->VirtualSlot31( forward, up );
+		mode->GetTurnDirection( forward, up );
 	}
 }
 
@@ -1087,7 +1087,7 @@ takes the turned up vector to the new one.
 void CameraObjectClass::StartTurn( const NiPoint3 *fromForward, const NiPoint3 *fromUp, const NiPoint3 *forward, const NiPoint3 *up, const NiMatrix3 *rotation, float elapsed, float duration ) {
 	NiCamera *niCamera = camera;
 	if ( !turning ) {
-		unknownC0++;
+		turnCount++;
 	}
 	if ( fromForward->SqrLength() >= TURN_MIN_UNIT_LENGTH && fromForward->SqrLength() <= TURN_MAX_UNIT_LENGTH
 		&& fromUp->SqrLength() >= TURN_MIN_UNIT_LENGTH && fromUp->SqrLength() <= TURN_MAX_UNIT_LENGTH
@@ -1192,13 +1192,13 @@ void CameraObjectClass::StopTurn( void ) {
 
 /*
 ================
-CameraObjectClass::Unknown42BDF0
+CameraObjectClass::GetSweepObject
 
 The object of the ID at 0x4C while 0x48 is set; NULL otherwise.
 ================
 */
 // FUNCTION: STBC 0x0042bdf0
-TGObject *CameraObjectClass::Unknown42BDF0( void ) {
+TGObject *CameraObjectClass::GetSweepObject( void ) {
 	if ( sweep == NULL ) {
 		return NULL;
 	}
@@ -1215,7 +1215,7 @@ Makes the NetImmerse camera's rotation orthogonal again, once in eight.
 // FUNCTION: STBC 0x0042be10
 void CameraObjectClass::Reorthogonalize( void ) {
 	NiCamera *niCamera = camera;
-	if ( unknownC0 % 8 == 0 ) {
+	if ( turnCount % 8 == 0 ) {
 		NiMatrix3 rotation( niCamera->GetRotate() );
 		rotation.Reorthogonalize();
 		niCamera->SetRotate( rotation );
@@ -1235,14 +1235,14 @@ void CameraObjectClass::Rotate( const NiMatrix3 &matrix ) {
 	if ( !IsAnimating() ) {
 		CameraMode *mode = GetCurrentCameraMode( true );
 		if ( mode != NULL ) {
-			mode->VirtualSlot32( matrix );
+			mode->Rotate( matrix );
 		}
 	}
 }
 
 /*
 ================
-CameraObjectClass::Unknown42BE90
+CameraObjectClass::Turn
 
 Turns the camera about the axis that mixes its up axis by the first angle
 and its right axis against the second, by the length of that axis.
@@ -1250,7 +1250,7 @@ and its right axis against the second, by the length of that axis.
 */
 // FUNCTION: STBC 0x0042be90
 // DRAFT: x87: retail also copies the scaled up vector into the axis slots before the right term (a dead store ours lacks) and keeps one more value on the FPU through Length
-void CameraObjectClass::Unknown42BE90( float upAngle, float rightAngle ) {
+void CameraObjectClass::Turn( float upAngle, float rightAngle ) {
 	NiPoint3 up = camera->GetWorldUpVector() * upAngle;
 	NiPoint3 right = camera->GetWorldRightVector() * -rightAngle;
 	NiPoint3 axis = up + right;
@@ -1488,15 +1488,15 @@ void CameraObjectClass::AnimationDoneHandler( TGEvent *event ) {
 
 /*
 ================
-CameraObjectClass::WriteToStream
+CameraObjectClass::Serialize
 
 The camera's state, its NetImmerse camera's transform, the IDs of the
 stacked modes, and the names of the named modes and of the fallbacks.
 ================
 */
 // FUNCTION: STBC 0x0042c3d0
-bool CameraObjectClass::WriteToStream( TGStream *stream ) {
-	if ( !BaseObjectClass::WriteToStream( stream ) ) {
+bool CameraObjectClass::Serialize( TGStream *stream ) {
+	if ( !BaseObjectClass::Serialize( stream ) ) {
 		return false;
 	}
 
@@ -1505,7 +1505,7 @@ bool CameraObjectClass::WriteToStream( TGStream *stream ) {
 	stream->WriteBool( sweepLoops );
 	stream->WriteBool( sweep != NULL );
 	if ( sweep != NULL ) {
-		sweep->WriteToStream( stream );
+		sweep->Serialize( stream );
 	}
 	stream->WriteFloat( turnFromForward.x );
 	stream->WriteFloat( turnFromForward.y );
@@ -1536,7 +1536,7 @@ bool CameraObjectClass::WriteToStream( TGStream *stream ) {
 	stream->WriteFloat( rollAngle );
 	stream->WriteFloat( turnTime );
 	stream->WriteFloat( turnDuration );
-	stream->WriteLong( unknownC0 );
+	stream->WriteLong( turnCount );
 	stream->WriteBool( turning );
 	stream->WriteFloat( lookAtPoint.x );
 	stream->WriteFloat( lookAtPoint.y );
@@ -1549,7 +1549,7 @@ bool CameraObjectClass::WriteToStream( TGStream *stream ) {
 	stream->WriteLong( unknownE4 );
 
 	NiCamera *niCamera = camera;
-	stream->VirtualSlot17( (long)niCamera );
+	stream->WritePointer( (long)niCamera );
 	if ( niCamera != NULL ) {
 		const NiPoint3 &translate = niCamera->GetTranslate();
 		stream->WriteFloat( translate.x );
@@ -1565,7 +1565,7 @@ bool CameraObjectClass::WriteToStream( TGStream *stream ) {
 		stream->WriteFloat( rotate.GetEntry( 2, 0 ) );
 		stream->WriteFloat( rotate.GetEntry( 2, 1 ) );
 		stream->WriteFloat( rotate.GetEntry( 2, 2 ) );
-		stream->VirtualSlot17( (long)GetAnimNode() );
+		stream->WritePointer( (long)GetAnimNode() );
 	}
 
 	stream->WriteInt( modeStack.GetSize() );
@@ -1582,7 +1582,7 @@ bool CameraObjectClass::WriteToStream( TGStream *stream ) {
 		namedModes.GetNext( item, name_, mode );
 		if ( name_ != NULL && mode != NULL ) {
 			stream->WriteBool( true );
-			stream->VirtualSlot11( (char *)name_ );
+			stream->WriteAllocatedString( (char *)name_ );
 			stream->WriteID( mode->GetObjID() );
 		}
 	}
@@ -1594,8 +1594,8 @@ bool CameraObjectClass::WriteToStream( TGStream *stream ) {
 		modeHierarchy.GetNext( item, name_, fallbackName );
 		if ( name_ != NULL && fallbackName != NULL ) {
 			stream->WriteBool( true );
-			stream->VirtualSlot11( (char *)name_ );
-			stream->VirtualSlot11( fallbackName );
+			stream->WriteAllocatedString( (char *)name_ );
+			stream->WriteAllocatedString( fallbackName );
 		}
 	}
 	stream->WriteBool( false );
@@ -1604,16 +1604,16 @@ bool CameraObjectClass::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-CameraObjectClass::ReadFromStream
+CameraObjectClass::UnSerialize
 
-Reads what WriteToStream wrote. A saved NetImmerse camera is made again
+Reads what Serialize wrote. A saved NetImmerse camera is made again
 at its saved place and filed under its saved address with the animation
 node; the modes stay IDs until PostFixUp.
 ================
 */
 // FUNCTION: STBC 0x0042c900
-bool CameraObjectClass::ReadFromStream( TGStream *stream ) {
-	if ( !BaseObjectClass::ReadFromStream( stream ) ) {
+bool CameraObjectClass::UnSerialize( TGStream *stream ) {
+	if ( !BaseObjectClass::UnSerialize( stream ) ) {
 		return false;
 	}
 
@@ -1622,7 +1622,7 @@ bool CameraObjectClass::ReadFromStream( TGStream *stream ) {
 	sweepLoops = stream->ReadBool();
 	if ( stream->ReadBool() ) {
 		sweep = new BezierCurve;
-		sweep->ReadFromStream( stream );
+		sweep->UnSerialize( stream );
 	}
 	turnFromForward.x = stream->ReadFloat();
 	turnFromForward.y = stream->ReadFloat();
@@ -1653,7 +1653,7 @@ bool CameraObjectClass::ReadFromStream( TGStream *stream ) {
 	rollAngle = stream->ReadFloat();
 	turnTime = stream->ReadFloat();
 	turnDuration = stream->ReadFloat();
-	unknownC0 = stream->ReadLong();
+	turnCount = stream->ReadLong();
 	turning = stream->ReadBool();
 	lookAtPoint.x = stream->ReadFloat();
 	lookAtPoint.y = stream->ReadFloat();
@@ -1665,7 +1665,7 @@ bool CameraObjectClass::ReadFromStream( TGStream *stream ) {
 	active = stream->ReadBool();
 	unknownE4 = stream->ReadLong();
 
-	long savedCamera = stream->VirtualSlot16();
+	long savedCamera = stream->ReadPointer();
 	if ( savedCamera != 0 ) {
 		NiPoint3 position;
 		position.x = stream->ReadFloat();
@@ -1674,7 +1674,7 @@ bool CameraObjectClass::ReadFromStream( TGStream *stream ) {
 		// the set-up names the new camera and the object again
 		char *savedName = name;
 		name = NULL;
-		Unknown42A290( position.x, position.y, position.z, 0.0f, 0.0f, 1.0f, 0.0f, savedName );
+		Init( position.x, position.y, position.z, 0.0f, 0.0f, 1.0f, 0.0f, savedName );
 		NiMatrix3 rotation;
 		rotation.SetEntry( 0, 0, stream->ReadFloat() );
 		rotation.SetEntry( 0, 1, stream->ReadFloat() );
@@ -1688,7 +1688,7 @@ bool CameraObjectClass::ReadFromStream( TGStream *stream ) {
 		camera->SetRotate( rotation );
 		delete savedName;
 		pointerMap.Add( savedCamera, camera );
-		pointerMap.Add( stream->VirtualSlot16(), GetAnimNode() );
+		pointerMap.Add( stream->ReadPointer(), GetAnimNode() );
 	}
 
 	for ( int i = stream->ReadInt() - 1; i >= 0; i-- ) {
@@ -1697,14 +1697,14 @@ bool CameraObjectClass::ReadFromStream( TGStream *stream ) {
 	lastModeID = stream->ReadID();
 
 	while ( stream->ReadBool() == true ) {
-		char *modeName = stream->VirtualSlot10( -1 );
+		char *modeName = stream->ReadAllocatedString( -1 );
 		namedModes.SetAt( modeName, (CameraMode *)stream->ReadID() );
 		delete modeName;
 	}
 	while ( stream->ReadBool() ) {
 		// BUG: the map files a copy of the key; the read key leaks
-		char *modeName = stream->VirtualSlot10( -1 );
-		modeHierarchy.SetAt( modeName, stream->VirtualSlot10( -1 ) );
+		char *modeName = stream->ReadAllocatedString( -1 );
+		modeHierarchy.SetAt( modeName, stream->ReadAllocatedString( -1 ) );
 	}
 	return true;
 }
@@ -1763,7 +1763,7 @@ void CameraObjectClass::PostFixUp( void ) {
 	}
 	currentMode = mode;
 	if ( mode != NULL ) {
-		mode->VirtualSlot28();
+		mode->Activate();
 	}
 
 	// BUG: redundant: a second list of modes, never used

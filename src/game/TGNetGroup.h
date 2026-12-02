@@ -22,7 +22,7 @@
 
 #include <string.h>
 
-#include "SortedArray.h"
+#include "TGSortedList.h"
 #include "TGPlayerList.h"
 
 // A member of a group: a player's net ID, in its own allocation (4 bytes,
@@ -35,9 +35,9 @@ struct TGGroupPlayer {
 	int				CompareKey( int key ) { return key - netID; }
 };
 
-// The members of a group, by player ID. SortedArray's out-of-line DeleteAt
+// The members of a group, by player ID. TGSortedList's out-of-line DeleteAt
 // for it is 0x6A2E60.
-typedef SortedArray<TGGroupPlayer, int>	TGGroupList;
+typedef TGSortedList<TGGroupPlayer, int>	TGGroupList;
 
 // FUNCTION: STBC 0x005e6630 ??_GTGNetGroup@@UAEPAXI@Z @game/AppWrap
 class TGNetGroup {
@@ -76,7 +76,7 @@ public:
 	void			DeletePlayerFromGroup( int playerID ) {
 						players.Delete( playerID );
 					}
-	bool			IsPlayerInGroup( int playerID ) { return players.Get( playerID ) != NULL; }
+	bool			IsPlayerInGroup( int playerID ) { return players.GetItem( playerID ) != NULL; }
 
 	// Drops the members that are not in the player list or have gone.
 	void			Validate( TGPlayerList *playerList ) {

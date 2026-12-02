@@ -79,8 +79,8 @@ public:
 					TGBroadcastHandlerList( void );
 					~TGBroadcastHandlerList( void );
 
-	bool			WriteToStream( TGStream *stream );
-	bool			ReadFromStream( TGStream *stream );
+	bool			Serialize( TGStream *stream );
+	bool			UnSerialize( TGStream *stream );
 	bool			FixUpPointers( void );
 	void			PostFixUp( void );
 
@@ -122,8 +122,8 @@ public:
 					TGBroadcastHandlerTable( void );
 					~TGBroadcastHandlerTable( void );
 
-	bool			WriteToStream( TGStream *stream );
-	bool			ReadFromStream( TGStream *stream );
+	bool			Serialize( TGStream *stream );
+	bool			UnSerialize( TGStream *stream );
 	bool			FixUpPointers( void );
 	void			PostFixUp( void );
 	// Empties the table without deleting the handlers (invented name).

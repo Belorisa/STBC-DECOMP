@@ -41,12 +41,12 @@ public:
 	virtual			~BuilderAI( void );
 
 	// ArtificialIntelligence
-	virtual PyObject *	VirtualSlot15( void );
-	virtual bool	WriteToStream( TGStream *stream );
+	virtual PyObject *	CreatePythonInstance( void );
+	virtual bool	Serialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual int		GetAIType( void );
-	virtual bool	VirtualSlot20( int type );
+	virtual bool	IsAIType( int type );
 
 	// PreprocessingAI
 	virtual int		CallPreprocessingMethod( double time );

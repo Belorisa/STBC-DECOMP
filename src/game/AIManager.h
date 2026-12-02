@@ -77,8 +77,8 @@ public:
 
 	// Saved games: every AI and its entry's state (invented names, after
 	// TGObject's).
-	bool			WriteToStream( TGStream *stream );
-	bool			ReadFromStream( TGStream *stream );
+	bool			Serialize( TGStream *stream );
+	bool			UnSerialize( TGStream *stream );
 	bool			FixUpPointers( void );
 	void			PostFixUp( void );
 	// Forgets every entry; the entries and their AIs are not deleted

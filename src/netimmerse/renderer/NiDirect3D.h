@@ -1,0 +1,301 @@
+/*
+===============================================================================
+
+	NiDirect3D.h
+
+	The Direct3D 7 implementation of NiRender.
+
+	Evidence: the static initializer at 0x7BFCB0 registers "NiD3DRender"
+	with NiRender's NiRTTI as its base; the constructor (0x7BFE40) stores the
+	vtable at 0x898984 (NiRender's 55 slots, no new ones) and gives the
+	layout (0x2AC bytes, the size both creation functions allocate); the
+	destructor (0x7C0EA0) logs each step of the shutdown ("(Shutdown):
+	Destroying texture manager", "Releasing D3D device", "Destroying
+	framebuffers", ...), which names the helper objects it owns.
+
+	The map at 0xCC instantiates NiTMap<unsigned int, NiD3DRender::VBData *>: this unit
+	emits its ~NiTMap (0x7C49A0), RemoveAll (0x7C4A10, out of line in the
+	map's destructor, inline in the renderer's), KeyToHashIndex (0x7C4A70),
+	IsKeysEqual (0x7C4A80), SetValue (0x7C4AA0), ClearValue (0x7C4AC0) and
+	scalar deleting destructor (0x7C4B40), all byte-identical to retail;
+	their annotations belong above the template definitions in NiTMap.h.
+
+	The helper classes have no strings of their own; their names are
+	DamageTool.exe's COFF symbols, whose functions are byte-identical to
+	retail's (tools/sibling.py syms), and AnimOnly.exe's asserts name their
+	files (DDDevice.cpp, DDFramebuffer.cpp, D3DRenderState.cpp, ...).
+
+===============================================================================
+*/
+
+#ifndef __NIDIRECT3D_H__
+#define __NIDIRECT3D_H__
+
+#include "NiRender.h"
+#include "NiStream.h"
+#include "NiPoint3.h"
+#include "NiBound.h"
+#include "NiTMap.h"
+#include "NiSystem.h"
+#include "NiD3D7.h"
+#include "DDFramebuffer.h"
+#include "DDDevice.h"
+#include "D3DTextureManager.h"
+#include "NiD3DTextureManager.h"
+#include "D3DRenderState.h"
+#include "D3DTexturePipeline.h"
+
+#include "D3DLightState.h"
+#include "D3DVBManager.h"
+
+// the corners of the particle billboards slot 49 draws, with normals
+// (D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_DIFFUSE | D3DFVF_TEX1) and without
+// (D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1) (names invented)
+struct NiD3DParticleNormalVertex {
+	float					x;				// the position
+	float					y;
+	float					z;
+	float					nx;				// the particle's normal
+	float					ny;
+	float					nz;
+	D3DCOLOR				color;
+	float					u;
+	float					v;
+};
+
+struct NiD3DParticleVertex {
+	float					x;				// the position
+	float					y;
+	float					z;
+	D3DCOLOR				color;
+	float					u;
+	float					v;
+};
+
+// NiD3DRender::Create modes (names invented)
+#define RENDER_WINDOWED		0
+#define RENDER_FULLSCREEN	1
+
+// the creation flags (names invented)
+#define RENDER_Z_BUFFER				0x01	// a z-buffer
+#define RENDER_Z_BUFFER_DEEP		0x02	// a z-buffer, deeper than 16 bits first
+#define RENDER_Z_BUFFER_STENCIL		0x04	// with stencil bits first
+#define RENDER_NO_MULTITEXTURE		0x40	// leaves multitexturing uninitialized
+
+// NiD3DRender::flags
+#define RENDER_CAPS_STENCIL			0x80	// the z-buffer format has stencil bits
+
+class NiD3DRender : public NiRender {
+public:
+	// an entry of the cached geometry map (DamageTool.exe's name: its map,
+	// NiTMap<unsigned int, NiD3DRender::VBData *>, ~NiTMap 0x49B140): the
+	// destructor releases the vertex buffer at 0x00 and frees the entry
+	class VBData {
+	public:
+		IDirect3DVertexBuffer7 *	vertexBuffer;	// "(Shutdown): Vertex buffer has extra reference"
+		unsigned int			revision;		// the data's revision ID (GetRevisionID) the buffer was made for
+		bool					optimized;		// the buffer was optimized for the device
+	};
+
+	// the record CreateFromStream hands the stream (vtable 0x898A78; DamageTool.exe's
+	// name, ~LinkRecord 0x49AEA0)
+	// FUNCTION: STBC 0x7C47D0 ??_GLinkRecord@NiD3DRender@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7C47F0 ??1LinkRecord@NiD3DRender@@UAE@XZ
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
+	// FUNCTION: STBC 0x7C0120 ?GetRTTI@NiD3DRender@@UBEPBVNiRTTI@@XZ
+	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
+
+	// streaming
+	virtual void			LoadBinary( NiStream &stream );
+	virtual void			LinkObject( NiStream &stream );
+	virtual bool			RegisterStreamables( NiStream &stream );
+	virtual void			SaveBinary( NiStream &stream );
+	virtual bool			IsEqual( NiObject *object );
+
+	virtual					~NiD3DRender();
+
+	// NiRender overrides
+	virtual const char *	GetDriverInfo();
+	virtual unsigned int	GetFlags();
+	virtual bool			IsTextureFormatAvailable( NiImage::texFormat_t format );
+	virtual unsigned int	ValidateRenderState( NiPropertyState *state, NiDynamicEffectState *effects );
+	virtual unsigned int	ValidateProperties( NiPropertyState *state );
+	virtual bool			SwapBuffers();
+	virtual void			ClearBuffer( const NiRect<float> *rect, unsigned int flags );
+	virtual unsigned int	GetBackbufferWidth();
+	virtual unsigned int	GetBackbufferHeight();
+	virtual unsigned int	GetBackbufferBitsPerPixel();
+	virtual NiImage *		GetBuffer( int which );
+	virtual void			ImageBlt( NiImage *image, const NiRect<unsigned int> *rect, unsigned int x, unsigned int y, bool keyed );
+	virtual bool			SetBackgroundColor( const NiColor &color );
+	virtual void			SetStencilClear( unsigned int clear );
+	virtual float			GetMaxFogValue();
+	virtual void			SetMaxFogValue( float fogValue );
+	virtual bool			PrecacheTexture( NiObject *object, bool forceLoad, bool locked );
+	virtual void			PurgeAllTextures( bool purgeLocked );
+	virtual void			PurgeTexture( NiImage *image );
+	virtual bool			GetTextureMemoryStats( unsigned int *total, unsigned int *available );
+	virtual bool			GetTextureStats( unsigned int *loadedTextures, unsigned int *usedTextures, unsigned int *stateChanges, unsigned int *newTextures, unsigned int *evictedTextures );
+	virtual unsigned int	GetTextureManagerStatus();
+	virtual bool			SetMipmapSkipLevel( unsigned int skip );
+	virtual unsigned int	GetMipmapSkipLevel();
+	virtual void			SetMaxTextureSize( unsigned int size );
+	virtual void			GetMaxTextureSize( unsigned int *width, unsigned int *height );
+	virtual void			BeginPaint( NiCamera *camera );
+	virtual void			EndPaint();
+	virtual void			PurgeEffect( NiDynamicEffect *effect );
+	virtual void			SetCameraData( const NiPoint3 &location, const NiPoint3 &direction, const NiPoint3 &up,
+										   const NiPoint3 &right, const NiFrustum &frustum, const NiRect<float> &port );
+	virtual void			SetModelTransform( const NiPoint3 &translate, const NiMatrix3 &rotate, float scale );
+
+	virtual void			PushScreenPolyTransform( bool orthographic );
+	virtual void			PopScreenPolyTransform();
+	virtual void			RenderShape( NiTriShapeData *data, const NiBound &bound );
+
+	virtual void			RenderTriangles( NiTriBasedGeomData *data, const NiBound &bound );
+	virtual void			RenderTristrip( NiTriBasedGeomData *data, const NiBound &bound );
+
+	virtual void			RenderTristrips( NiTriStripsData *data, const NiBound &bound );
+	virtual void			RenderPoints( NiParticlesData *data, const NiBound &bound );
+	virtual void			RenderLines( NiLinesData *data, const NiBound &bound );
+	virtual void			RenderScreenPolyAlreadyPushedTransform( unsigned int vertexCount, NiPoint3 *vertices, NiPoint2 *textures, NiColorA *colors );
+	virtual void			UseClipPlanes( NiPlane **planes, unsigned int count, unsigned int sideCount, unsigned int planeMask );
+	virtual bool			PreloadTexture( NiObject *object );
+	virtual void			PurgeGeometryData( NiGeometryData *data );
+
+							NiD3DRender();
+
+	// stream registration
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
+
+	// a renderer on a display device, the preferred one of its kind when
+	// none is given; NULL on failure, with the reason in errorString
+	// (DamageTool.exe's name)
+	static NiD3DRender *	Create( int mode, unsigned int width, unsigned int height, unsigned int flags,
+									HWND window, HWND focusWindow, Ni3DDeviceDesc *device );
+	// a renderer on the application's DirectDraw object and surfaces; NULL
+	// when one is missing or on failure (DamageTool.exe's name)
+	static NiD3DRender *	Create( int mode, unsigned int flags, HWND window, IDirectDraw7 *directDraw,
+												IDirectDrawSurface7 *front, IDirectDrawSurface7 *back,
+												Ni3DDeviceDesc *device );
+	// copies the device of a kind on the application's DirectDraw object
+	// and checks it against the mode and the front surface; 0 or an error
+	// (DamageTool.exe's name; there it returns a CreationError and takes
+	// ModeType and HW3DClass enums)
+	static int				GetCompatibleDeviceDesc( IDirectDraw7 *directDraw, int mode, IDirectDrawSurface7 *front,
+										  IDirectDrawSurface7 *back, int kind, Ni3DDeviceDesc &device );
+	// queries the Direct3D interface (name invented)
+	bool					QueryDirect3D( DDDeviceObject *directDraw );
+protected:
+	// finds the device's z-buffer formats of each kind (DamageTool.exe's name)
+	void					GetZBufferFormats( const GUID *deviceGuid );
+	// creates the frame buffer, on the application's surfaces when given,
+	// then the device and the managers (DamageTool.exe's name)
+	bool					CreateDeviceAndBuffers( DDDeviceObject *directDraw, int mode, unsigned int flags, unsigned int width,
+										unsigned int height, HWND window, HWND focusWindow,
+										IDirectDrawSurface7 *front, IDirectDrawSurface7 *back );
+public:
+
+	IDirect3DDevice7 *		GetD3DDevice();
+	IDirectDraw7 *			GetDirectDraw();
+protected:
+	bool					LostSurfaceRestore();		// "(Runtime): Recovered from Alt-Tab or minimization of application"
+	// the cached vertex buffer of the geometry data, made or refreshed when
+	// the data changed
+	IDirect3DVertexBuffer7 *	GetVertexBuffer( NiGeometryData *data, bool optimize );
+	// draws the vertices, through the given vertex buffer or the data's
+	// cached one, indexed when there are indices, in as many passes as the
+	// texture pipeline needs (DamageTool.exe's name)
+	void					DrawPrimitive( D3DPRIMITIVETYPE type, unsigned int vertexCount, unsigned short *indices,
+										   unsigned int indexCount, NiGeometryData *data, IDirect3DVertexBuffer7 *vertexBuffer,
+										   unsigned int textureSets, NiPoint3 *normals );
+	// draws the strips one after another from the data's cached vertex
+	// buffer, in as many passes as the texture pipeline needs (DamageTool.exe's name)
+	void					DrawMultiPrimitive( D3DPRIMITIVETYPE type, unsigned int vertexCount, unsigned short stripCount,
+										unsigned short *stripLists, unsigned short *stripLengths, NiGeometryData *data );
+public:
+
+	// more frame buffers, by index: the main one is 0; 0 also reports a
+	// failed creation (DamageTool.exe's names)
+	unsigned int			CreateOffscreenFramebuffer( unsigned int width, unsigned int height );
+	unsigned int			CreateWindowedFramebuffer( HWND window );
+	void					DestroyFramebuffer( unsigned int index );
+	bool					SetCurrentFramebuffer( unsigned int index );
+	// a copy of the current back surface (DamageTool.exe's name)
+	NiRawImageData *		ScreenshotCurrentFramebuffer();
+
+	// picks the coordinate generation of the pipeline's reflection stages
+	void					UseWorldSpaceSphereMapping( bool worldSpace );
+	void					SetAntiAliasing( bool enable );
+
+	void					SetWBuffering( bool enable );
+	IDirectDrawSurface7 *	GetZBufferSurface();
+	const NiPixelDesc **	GetTextureFormats();
+	Ni3DDeviceDesc *	GetCurrentDeviceDesc() const;
+
+	// hands an image that goes to every texture manager (slot 5); cdecl
+	static void				PurgeImage( NiDDImage *image );
+
+	// DDDeviceObject's display devices, for the application (DamageTool.exe's names)
+	static NiTList<Ni3DDeviceDesc *> *	GetDeviceDescriptions();
+	static Ni3DDeviceDesc *	GetDefaultWindowedDeviceDesc();
+	static Ni3DDeviceDesc *	GetDefaultFullscreenDeviceDesc();
+	static Ni3DDeviceDesc *	GetDefaultSoftwareDeviceDesc();
+
+	// log lines on the debugger output: "NI D3D Renderer: %s", the same with
+	// WARNING and ERROR; an error is also kept in errorString
+	static void				Message( const char *text );
+	static void				Warning( const char *text );
+	static void				Error( const char *text );
+
+	static const NiRTTI		rtti;
+	static char				errorString[256];	// the last error, read by the game when creation fails
+
+protected:
+	unsigned int			AddFrameBuffer( DDFramebuffer *buffer, DDDeviceObject *directDraw );
+
+	IDirect3D7 *			direct3D;		// queried from the DirectDraw object
+	IDirect3DDevice7 *		device;			// "(Shutdown): Releasing D3D device"
+	NiTArray<DDFramebuffer *>	frameBuffers;	// "(Shutdown): Destroying framebuffers"
+	DDFramebuffer *		frameBuffer;	// the one being rendered to
+	// the device's z-buffer formats with the most depth bits: of 16 bits or
+	// less, deeper without stencil, and deeper with stencil
+	DDPIXELFORMAT			zBufferFormat16;
+	DDPIXELFORMAT			zBufferFormatDeep;
+	DDPIXELFORMAT			zBufferFormatStencil;
+	DDPIXELFORMAT			zBufferFormat;	// of the z-buffer the device was created with
+	D3DRenderState *		renderState;		// "render state manager"
+	D3DTexturePipeline *	texturePipeline;	// "texture pipeline manager"
+	D3DLightState *		lightManager;		// the lights of the scene
+	D3DTextureManager *		textureManager;		// "texture manager"
+	D3DVBManager *	vertexBufferManager;
+	NiTMap<unsigned int, VBData *>	cachedGeometryData;	// "(Shutdown): Destroying cached geometry data" (the value type as AnimOnly.exe 0x512BE5 reads it)
+	// cameraRight-inScene: names invented from their uses
+	NiPoint3				cameraRight;		// NiPoint3::UNIT_X at construction
+	NiPoint3				cameraUp;			// NiPoint3::UNIT_Y at construction
+	NiPoint3				modelRight;			// cameraRight, then in the model space of the object drawn, scaled
+	NiPoint3				modelUp;			// cameraUp, the same way
+	NiBound					currentBound;		// the world bound of the object drawn
+	NiBound					screenBound;		// the bound PushScreenPolyTransform draws with
+	float					nearDistance;		// the camera's near distance; 0.1 at construction
+	float					depthRange;			// its far less its near distance; 100.0 at construction
+	D3DMATRIX				viewTransform;		// the camera's, set by SetCameraData
+	D3DMATRIX				projectionTransform;	// the camera's, set by SetCameraData
+	D3DMATRIX				screenPerspective;	// the screen polygons' projection with the camera's depth
+	D3DMATRIX				identityTransform;	// the view and world transforms of the screen polygons
+	D3DMATRIX				screenOrthographic;	// the screen polygons' orthographic projection
+	D3DVIEWPORT7			viewport;		// set before each clear
+	bool					clipping;			// the camera has active culling planes (UseClipPlanes): ProcessMultipassVertices' clip
+
+	D3DCOLOR				backgroundColor;	// the clear color
+	DWORD					clearStencil;		// the stencil clear value
+	bool					transformAndLight;		// the device transforms and lights in hardware
+	bool					multipassVertices;	// draws the passes through ProcessMultipassVertices; false at creation, never set
+	unsigned int			flags;      		// device capability flags
+	bool					inScene;		// set while between BeginScene and EndScene
+};
+
+#endif /* !__NIDIRECT3D_H__ */

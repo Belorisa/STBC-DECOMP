@@ -45,30 +45,32 @@ public:
 
 	virtual					~NiBezierRectangle();
 
-	// FUNCTION: STBC 0x847F90 ?VirtualSlot40@NiBezierRectangle@@UAEEXZ
-	virtual unsigned char	VirtualSlot40() { return 6; }
-	virtual bool			VirtualSlot42( unsigned short start, unsigned short end, unsigned char gridLevel, unsigned char level_, unsigned char pass, short edge );
-	virtual void			VirtualSlot44( unsigned char level_ );
-	virtual void			VirtualSlot45( unsigned char level_ );
-	virtual bool			VirtualSlot46( unsigned short, unsigned short, unsigned short, unsigned short );
+	// FUNCTION: STBC 0x847F90 ?GetMaxLevel@NiBezierRectangle@@UAEEXZ
+	virtual unsigned char	GetMaxLevel() { return 6; }
+	virtual bool			IsEdgeSplit( unsigned short start, unsigned short end, unsigned char gridLevel, unsigned char level_, unsigned char pass, short edge );
+	virtual void			TessellateUniform( unsigned char level_ );
+	virtual void			TessellateAdaptive( unsigned char level_ );
+	virtual bool			ExceedsFlatnessTolerance( unsigned short, unsigned short, unsigned short, unsigned short );
 
-	// TODO identity: refines the square at the grid point first, at the
-	// depth, from the sides the parent split; slot 45 passes 0, its level, 0
-	// and the four corner flags
-	virtual void			VirtualSlot47( unsigned char depth, unsigned char level_, unsigned short first, unsigned char *corners );
-	virtual bool			VirtualSlot48( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned char level_, unsigned short side );
-	virtual bool			VirtualSlot49( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned char level_, bool odd );
-	// TODO identity: whether the grid segment from ( u0, v0 ) to ( u1, v1 )
-	// is in view and long enough on screen to split
-	virtual bool			VirtualSlot50( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1 );
+	// refines the square at the grid point first, at the depth, from the
+	// sides the parent split; TessellateAdaptive passes 0, its level, 0 and
+	// the four corner flags. The two after it decide whether a grid segment
+	// is split by testing the segment of the next size up, beside a side of
+	// the patch or inside it (names invented)
+	virtual void			Refine( unsigned char depth, unsigned char level_, unsigned short first, unsigned char *corners );
+	virtual bool			IsSideSegmentSplit( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned char level_, unsigned short side );
+	virtual bool			IsInnerSegmentSplit( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned char level_, bool odd );
+	// whether the grid segment from ( u0, v0 ) to ( u1, v1 ) is in view and
+	// longer on screen than screenTolerance allows (name invented)
+	virtual bool			ExceedsScreenTolerance( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1 );
 
-							NiBezierRectangle( unsigned short degree_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool unknown08 );
-							NiBezierRectangle( unsigned short degree_, unsigned short *unknownE4_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool unknown08, unsigned short unknownD6_ );
+							NiBezierRectangle( unsigned short degree_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool computeNormals );
+							NiBezierRectangle( unsigned short degree_, unsigned short *ctrlIndex_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool computeNormals, unsigned short ctrlArraySize_ );
 							NiBezierRectangle();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	// the index of the patch across a side among the parent's children and
 	// the number of its shared edge, 1-based, 0 for none (the
@@ -78,7 +80,7 @@ public:
 	static const NiRTTI		rtti;
 
 	// the vertex cache's grid: the segments of the highest level
-	// (VirtualSlot40), and the points to a row
+	// (GetMaxLevel), and the points to a row
 	enum {
 		GRID_SEGMENTS		= 64,
 		GRID_ROW			= GRID_SEGMENTS + 1
@@ -90,16 +92,16 @@ protected:
 	// the clone gets the neighbours and their edges
 	void					CopyMembers( NiBezierRectangle *dest );
 
-	// the patch slot 45 is tessellating; slot 50 compares against it (name
+	// the patch TessellateAdaptive is tessellating; ExceedsScreenTolerance compares against it (name
 	// invented)
 	static NiBezierRectangle *	current;
 
 	unsigned int			neighbors[4];		// per side, the neighbour's index among the parent's children (the name is invented)
 	short					neighborEdges[4];	// the neighbour's shared edge per side (the name is invented)
-	unsigned char			unknown164;			// flipped by each slot 45 pass; slot 42 compares the caller's pass against it
+	unsigned char			tessellationPass;	// (name invented) flipped by each TessellateAdaptive pass; IsEdgeSplit compares the caller's pass against it
 	// owned blocks of 9 bytes: per side, a bit per grid point of the edge
-	// that slot 45 found in the vertex cache (sides: the first row, the
-	// first column, the last column, the last row); slot 42 reads them
+	// that TessellateAdaptive found in the vertex cache (sides: the first row, the
+	// first column, the last column, the last row); IsEdgeSplit reads them
 	// when the caller's pass differs (the name is invented)
 	char *					sideBits[4];
 };

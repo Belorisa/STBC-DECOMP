@@ -31,10 +31,10 @@
 // FUNCTION: STBC 0x0059f120 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0059f130 _$E76
-// FUNCTION: STBC 0x0059f140 _$E75
-// FUNCTION: STBC 0x0059f150 _$E80
-// FUNCTION: STBC 0x0059f160 _$E79
+// FUNCTION: STBC 0x0059f130 _$E83
+// FUNCTION: STBC 0x0059f140 _$E82
+// FUNCTION: STBC 0x0059f150 _$E87
+// FUNCTION: STBC 0x0059f160 _$E86
 // FUNCTION: STBC 0x0059f170 _$E91
 // FUNCTION: STBC 0x0059f180 _$E90
 // FUNCTION: STBC 0x0059f190 _$E95
@@ -43,14 +43,14 @@
 // FUNCTION: STBC 0x0059f1c0 _$E98
 // FUNCTION: STBC 0x0059f1d0 _$E103
 // FUNCTION: STBC 0x0059f1e0 _$E102
-// FUNCTION: STBC 0x0059f1f0 _$E227
-// FUNCTION: STBC 0x0059f200 _$E226
-// FUNCTION: STBC 0x0059f210 _$E169
-// FUNCTION: STBC 0x0059f220 _$E168
-// FUNCTION: STBC 0x0059f230 _$E182
-// FUNCTION: STBC 0x0059f240 _$E181
-// FUNCTION: STBC 0x0059f250 _$E232
-// FUNCTION: STBC 0x0059f260 _$E231
+// FUNCTION: STBC 0x0059f1f0 _$E125
+// FUNCTION: STBC 0x0059f200 _$E124
+// FUNCTION: STBC 0x0059f210 _$E132
+// FUNCTION: STBC 0x0059f220 _$E131
+// FUNCTION: STBC 0x0059f230 _$E145
+// FUNCTION: STBC 0x0059f240 _$E144
+// FUNCTION: STBC 0x0059f250 _$E150
+// FUNCTION: STBC 0x0059f260 _$E149
 // FUNCTION: STBC 0x0059f270 _$E237
 // FUNCTION: STBC 0x0059f280 _$E236
 // FUNCTION: STBC 0x0059f290 _$E241
@@ -59,28 +59,28 @@
 // FUNCTION: STBC 0x0059f2c0 _$E244
 // FUNCTION: STBC 0x0059f2d0 _$E252
 // FUNCTION: STBC 0x0059f2e0 _$E251
-// FUNCTION: STBC 0x0059f2f0 _$E277
-// FUNCTION: STBC 0x0059f300 _$E276
-// FUNCTION: STBC 0x0059f310 _$E281
-// FUNCTION: STBC 0x0059f320 _$E280
-// FUNCTION: STBC 0x0059f330 _$E127
-// FUNCTION: STBC 0x0059f340 _$E126
+// FUNCTION: STBC 0x0059f2f0 _$E274
+// FUNCTION: STBC 0x0059f300 _$E273
+// FUNCTION: STBC 0x0059f310 _$E278
+// FUNCTION: STBC 0x0059f320 _$E277
+// FUNCTION: STBC 0x0059f330 _$E155
+// FUNCTION: STBC 0x0059f340 _$E154
 // FUNCTION: STBC 0x0059f350 _$E263
 // FUNCTION: STBC 0x0059f360 _$E262
-// FUNCTION: STBC 0x0059f370 _$E270
-// FUNCTION: STBC 0x0059f380 _$E269
-// FUNCTION: STBC 0x0059f390 _$E293
-// FUNCTION: STBC 0x0059f3a0 _$E292
+// FUNCTION: STBC 0x0059f370 _$E267
+// FUNCTION: STBC 0x0059f380 _$E266
+// FUNCTION: STBC 0x0059f390 _$E290
+// FUNCTION: STBC 0x0059f3a0 _$E289
 // FUNCTION: STBC 0x0059f3b0 _$E297
 // FUNCTION: STBC 0x0059f3c0 _$E296
 // FUNCTION: STBC 0x0059f3d0 _$E337
 // FUNCTION: STBC 0x0059f3e0 _$E336
 // FUNCTION: STBC 0x0059f3f0 _$E343
 // FUNCTION: STBC 0x0059f400 _$E342
-// FUNCTION: STBC 0x0059f410 _$E285
-// FUNCTION: STBC 0x0059f420 _$E284
-// FUNCTION: STBC 0x0059f430 _$E289
-// FUNCTION: STBC 0x0059f440 _$E288
+// FUNCTION: STBC 0x0059f410 _$E282
+// FUNCTION: STBC 0x0059f420 _$E281
+// FUNCTION: STBC 0x0059f430 _$E286
+// FUNCTION: STBC 0x0059f440 _$E285
 // FUNCTION: STBC 0x0059f450 _$E301
 // FUNCTION: STBC 0x0059f460 _$E300
 // FUNCTION: STBC 0x0059f470 _$E305
@@ -97,12 +97,12 @@
 // FUNCTION: STBC 0x0059f520 _$E324
 // FUNCTION: STBC 0x0059f530 _$E329
 // FUNCTION: STBC 0x0059f540 _$E328
-// FUNCTION: STBC 0x0059f550 _$E132
-// FUNCTION: STBC 0x0059f560 _$E131
+// FUNCTION: STBC 0x0059f550 _$E160
+// FUNCTION: STBC 0x0059f560 _$E159
 // FUNCTION: STBC 0x0059f5a0 _$E333
 // FUNCTION: STBC 0x0059f5b0 _$E332
-// FUNCTION: STBC 0x0059f5c0 _$E137
-// FUNCTION: STBC 0x0059f5d0 _$E136
+// FUNCTION: STBC 0x0059f5c0 _$E165
+// FUNCTION: STBC 0x0059f5d0 _$E164
 // FUNCTION: STBC 0x0059f5e0 _$E347
 // FUNCTION: STBC 0x0059f5f0 _$E346
 // FUNCTION: STBC 0x0059f600 _$E351
@@ -111,42 +111,42 @@
 // FUNCTION: STBC 0x0059f630 _$E354
 // FUNCTION: STBC 0x0059f640 _$E359
 // FUNCTION: STBC 0x0059f650 _$E358
-// FUNCTION: STBC 0x0059f660 _$E146
-// FUNCTION: STBC 0x0059f670 _$E145
+// FUNCTION: STBC 0x0059f660 _$E174
+// FUNCTION: STBC 0x0059f670 _$E173
 // FUNCTION: STBC 0x0059f680 _$E363
 // FUNCTION: STBC 0x0059f690 _$E362
 // FUNCTION: STBC 0x0059f6a0 _$E367
 // FUNCTION: STBC 0x0059f6b0 _$E366
 // FUNCTION: STBC 0x0059f6c0 _$E371
 // FUNCTION: STBC 0x0059f6d0 _$E370
-// FUNCTION: STBC 0x0059f6e0 _$E152
-// FUNCTION: STBC 0x0059f6f0 _$E151
-// FUNCTION: STBC 0x0059f700 _$E157
-// FUNCTION: STBC 0x0059f710 _$E156
-// FUNCTION: STBC 0x0059f720 _$E187
-// FUNCTION: STBC 0x0059f730 _$E186
+// FUNCTION: STBC 0x0059f6e0 _$E180
+// FUNCTION: STBC 0x0059f6f0 _$E179
+// FUNCTION: STBC 0x0059f700 _$E185
+// FUNCTION: STBC 0x0059f710 _$E184
+// FUNCTION: STBC 0x0059f720 _$E195
+// FUNCTION: STBC 0x0059f730 _$E194
 // FUNCTION: STBC 0x0059f740 _$E375
 // FUNCTION: STBC 0x0059f750 _$E374
-// FUNCTION: STBC 0x0059f760 _$E192
-// FUNCTION: STBC 0x0059f770 _$E191
+// FUNCTION: STBC 0x0059f760 _$E200
+// FUNCTION: STBC 0x0059f770 _$E199
 // FUNCTION: STBC 0x0059f780 _$E379
 // FUNCTION: STBC 0x0059f790 _$E378
 // FUNCTION: STBC 0x0059f7a0 _$E383
 // FUNCTION: STBC 0x0059f7b0 _$E382
-// FUNCTION: STBC 0x0059f7c0 _$E197
-// FUNCTION: STBC 0x0059f7d0 _$E196
+// FUNCTION: STBC 0x0059f7c0 _$E205
+// FUNCTION: STBC 0x0059f7d0 _$E204
 // FUNCTION: STBC 0x0059f7e0 _$E387
 // FUNCTION: STBC 0x0059f7f0 _$E386
-// FUNCTION: STBC 0x0059f800 _$E162
-// FUNCTION: STBC 0x0059f810 _$E161
+// FUNCTION: STBC 0x0059f800 _$E190
+// FUNCTION: STBC 0x0059f810 _$E189
 // FUNCTION: STBC 0x0059f820 _$E391
 // FUNCTION: STBC 0x0059f830 _$E390
 // FUNCTION: STBC 0x0059f840 _$E395
 // FUNCTION: STBC 0x0059f850 _$E394
-// FUNCTION: STBC 0x0059f860 _$E202
-// FUNCTION: STBC 0x0059f870 _$E201
-// FUNCTION: STBC 0x0059f880 _$E207
-// FUNCTION: STBC 0x0059f890 _$E206
+// FUNCTION: STBC 0x0059f860 _$E210
+// FUNCTION: STBC 0x0059f870 _$E209
+// FUNCTION: STBC 0x0059f880 _$E215
+// FUNCTION: STBC 0x0059f890 _$E214
 // FUNCTION: STBC 0x0059f8a0 _$E399
 // FUNCTION: STBC 0x0059f8b0 _$E398
 // FUNCTION: STBC 0x0059f8c0 _$E403
@@ -163,14 +163,14 @@
 // FUNCTION: STBC 0x0059f970 _$E422
 // FUNCTION: STBC 0x0059f980 _$E427
 // FUNCTION: STBC 0x0059f990 _$E426
-// FUNCTION: STBC 0x0059f9a0 _$E212
-// FUNCTION: STBC 0x0059f9b0 _$E211
+// FUNCTION: STBC 0x0059f9a0 _$E220
+// FUNCTION: STBC 0x0059f9b0 _$E219
 // FUNCTION: STBC 0x0059f9c0 _$E431
 // FUNCTION: STBC 0x0059f9d0 _$E430
-// FUNCTION: STBC 0x0059f9e0 _$E217
-// FUNCTION: STBC 0x0059f9f0 _$E216
-// FUNCTION: STBC 0x0059fa00 _$E222
-// FUNCTION: STBC 0x0059fa10 _$E221
+// FUNCTION: STBC 0x0059f9e0 _$E225
+// FUNCTION: STBC 0x0059f9f0 _$E224
+// FUNCTION: STBC 0x0059fa00 _$E230
+// FUNCTION: STBC 0x0059fa10 _$E229
 // FUNCTION: STBC 0x0059fa20 _$E435
 // FUNCTION: STBC 0x0059fa30 _$E434
 // FUNCTION: STBC 0x0059fa40 _$E440
@@ -187,7 +187,7 @@ The object as an ObjectGroupWithInfo; NULL when it is none.
 */
 // FUNCTION: STBC 0x0059e860
 ObjectGroupWithInfo *ObjectGroupWithInfo::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( OBJECTGROUPWITHINFO_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_OBJECT_GROUP_WITH_INFO ) ) {
 		return (ObjectGroupWithInfo *)object;
 	}
 	return NULL;
@@ -246,7 +246,7 @@ PyObject *ObjectGroupWithInfo_AddNameAndInfo( PyObject *self, PyObject *args ) {
 	PyObject *object = NULL;
 	if ( PyArg_ParseTuple( args, "OsO", &instance, &name, &object ) != -1 ) {
 		ObjectGroupWithInfo *group = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&group, "ObjectGroupWithInfo" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&group, "ObjectGroupWithInfo" );
 		if ( group != NULL ) {
 			group->AddNameAndInfo( name, object );
 		}
@@ -309,7 +309,7 @@ PyObject *ObjectGroupWithInfo_SetInfoForName( PyObject *self, PyObject *args ) {
 	PyObject *object = NULL;
 	if ( PyArg_ParseTuple( args, "OsO", &instance, &name, &object ) != -1 ) {
 		ObjectGroupWithInfo *group = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&group, "ObjectGroupWithInfo" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&group, "ObjectGroupWithInfo" );
 		if ( group != NULL ) {
 			group->SetInfoForName( name, object );
 		}
@@ -348,7 +348,7 @@ PyObject *ObjectGroupWithInfo_GetInfo( PyObject *self, PyObject *args ) {
 	char *name = NULL;
 	if ( PyArg_ParseTuple( args, "Os", &instance, &name ) != -1 ) {
 		ObjectGroupWithInfo *group = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&group, "ObjectGroupWithInfo" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&group, "ObjectGroupWithInfo" );
 		if ( group != NULL ) {
 			if ( group->IsNameInGroup( name ) ) {
 				result = group->GetInfo( name );
@@ -364,15 +364,15 @@ PyObject *ObjectGroupWithInfo_GetInfo( PyObject *self, PyObject *args ) {
 
 /*
 ================
-ObjectGroupWithInfo::WriteToStream
+ObjectGroupWithInfo::Serialize
 
 The group, then the count of names with an object and each name with its
 pickled object.
 ================
 */
 // FUNCTION: STBC 0x0059eef0
-bool ObjectGroupWithInfo::WriteToStream( TGStream *stream ) {
-	if ( !ObjectGroup::WriteToStream( stream ) ) {
+bool ObjectGroupWithInfo::Serialize( TGStream *stream ) {
+	if ( !ObjectGroup::Serialize( stream ) ) {
 		return false;
 	}
 
@@ -382,7 +382,7 @@ bool ObjectGroupWithInfo::WriteToStream( TGStream *stream ) {
 		const char *name;
 		PyObject *object;
 		info.GetNext( pos, name, object );
-		stream->VirtualSlot11( (char *)name );
+		stream->WriteAllocatedString( (char *)name );
 		if ( !PyEmbed::SerializePython( object, stream, 0 ) ) {
 			return false;
 		}
@@ -392,18 +392,18 @@ bool ObjectGroupWithInfo::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-ObjectGroupWithInfo::ReadFromStream
+ObjectGroupWithInfo::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x0059efb0
-bool ObjectGroupWithInfo::ReadFromStream( TGStream *stream ) {
-	if ( !ObjectGroup::ReadFromStream( stream ) ) {
+bool ObjectGroupWithInfo::UnSerialize( TGStream *stream ) {
+	if ( !ObjectGroup::UnSerialize( stream ) ) {
 		return false;
 	}
 
 	int count = stream->ReadInt();
 	for ( int i = count - 1; i >= 0; i-- ) {
-		char *name = stream->VirtualSlot10( -1 );
+		char *name = stream->ReadAllocatedString( -1 );
 		PyObject *object = PyEmbed::UnserializePython( stream, 0 );
 		if ( name == NULL || object == NULL ) {
 			return false;

@@ -30,10 +30,10 @@ const NiRTTI NiEnvMappedTriShapeData::rtti( "NiEnvMappedTriShapeData", &NiTriSha
 
 /*
 ================
-NiEnvMappedTriShapeData::Register
+NiEnvMappedTriShapeData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7FAB60 ?Register@NiEnvMappedTriShapeData@@SAHXZ
+// FUNCTION: STBC 0x7FAB60 ?RegisterLoader@NiEnvMappedTriShapeData@@SAHXZ
 NiImplementRegister( NiEnvMappedTriShapeData )
 
 /*
@@ -83,15 +83,15 @@ void NiEnvMappedTriShapeData::CopyMembers( NiEnvMappedTriShapeData *dest ) {
 
 /*
 ================
-NiEnvMappedTriShapeData::CreateObject
+NiEnvMappedTriShapeData::CreateFromStream
 
 Creates the data and loads it.
 ================
 */
 // FUNCTION: STBC 0x7FAD70
-void NiEnvMappedTriShapeData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiEnvMappedTriShapeData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiEnvMappedTriShapeData *data = new NiEnvMappedTriShapeData;
-	stream.SetLoadRecord( new NiEnvMappedTriShapeDataLoadRecord );
+	stream.SetLoadRecord( new NiEnvMappedTriShapeData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }

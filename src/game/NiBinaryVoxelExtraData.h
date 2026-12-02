@@ -30,12 +30,12 @@
 ================
 NiBinaryVoxelExtraDataLoadRecord
 
-The record CreateObject hands the stream (vtable 0x88C5B0): the link ID of
+The record CreateFromStream hands the stream (vtable 0x88C5B0): the link ID of
 the voxel data, which LinkObject resolves. The class name is invented.
 ================
 */
 // FUNCTION: STBC 0x004ac550 ??_GNiBinaryVoxelExtraDataLoadRecord@@UAEPAXI@Z
-class NiBinaryVoxelExtraDataLoadRecord : public NiExtraDataLoadRecord {
+class NiBinaryVoxelExtraDataLoadRecord : public NiExtraData::LinkRecord {
 public:
 	// FUNCTION: STBC 0x004ac570 ??1NiBinaryVoxelExtraDataLoadRecord@@UAE@XZ
 	virtual				~NiBinaryVoxelExtraDataLoadRecord() { voxelDataLinkID = 0; }
@@ -66,8 +66,8 @@ public:
 	void					SetVoxelData( NiBinaryVoxelData *voxelData_ ) { voxelData = voxelData_; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

@@ -30,6 +30,7 @@ public:
 				TGColorA( void ) {}
 	// FUNCTION: STBC 0x005af390 ??0TGColorA@@QAE@VNiColorA@@@Z
 				TGColorA( NiColorA color ) { r = color.r; g = color.g; b = color.b; a = color.a; }
+	// FUNCTION: STBC 0x005af380 ??1TGColorA@@QAE@XZ @game/ShipClass
 				~TGColorA( void ) {}
 
 	float		GetR( void ) const { return r; }

@@ -1,0 +1,1 @@
+{"date": "2026-11-24", "kind": "try", "lane": "type-census", "by": "opus", "from": 100.0, "to": 100.0, "how": "hdr-tguiobject-getflags: GetFlags now int turned (GetFlags() >> 3) & 1 into sar; ( GetFlags() & TGUIO_VISIBLE ) != 0 matches again", "group": "hdr-tguiobject-getflags"}

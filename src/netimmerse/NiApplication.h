@@ -52,7 +52,7 @@
 
 class NiAppWindow;
 class NiCommand;
-class NiMessageLoop;
+class NiEventHandler;
 class NiKeyboard;
 class NiMouse;
 class NiGamePad;
@@ -84,32 +84,36 @@ public:
 	virtual bool			Initialize();
 	virtual void			Terminate();
 	virtual void			CreateMenuBar();
-	virtual bool			OnHighLevelEvent( unsigned int unknown );
-	virtual bool			OnOSEvent( unsigned int unknown );
-	virtual bool			OnDiskEvent( unsigned int unknown );
-	virtual bool			OnCommand( unsigned int unknown1, unsigned int unknown2, unsigned int unknown3 );	// WM_COMMAND
+	// the handlers' parameters: Gamebryo 1.1.2's names (NiApplication.h) for the
+	// events, commands and window messages; the keyboard, mouse and pad
+	// handlers' are named from what the window procedure passes them (names
+	// invented)
+	virtual bool			OnHighLevelEvent( unsigned int event );
+	virtual bool			OnOSEvent( unsigned int event );
+	virtual bool			OnDiskEvent( unsigned int message );
+	virtual bool			OnCommand( unsigned int param1, unsigned int param2, unsigned int control );	// WM_COMMAND
 	virtual bool			OnWindowDraw( HDC dc );						// WM_PAINT, the BeginPaint context
 	virtual bool			OnWindowErase( HWND window );					// WM_ERASEBKGND
-	virtual bool			OnWindowActivate( unsigned int unknown1, unsigned int unknown2 );
-	virtual bool			OnWindowCreate( unsigned int unknown );			// WM_CREATE: false fails the creation
+	virtual bool			OnWindowActivate( unsigned int drawContext, unsigned int activate );
+	virtual bool			OnWindowCreate( unsigned int createStruct );			// WM_CREATE: false fails the creation
 	virtual bool			OnWindowResize( int width, int height, unsigned int sizeType, HWND window );
-	virtual bool			OnWindowZoom( unsigned int unknown1, unsigned int unknown2 );
-	virtual bool			OnWindowDestroy( HWND window, bool unknown );
-	virtual bool			OnWindowMove( unsigned int unknown1, unsigned int unknown2, unsigned int unknown3 );	// WM_MOVE
-	virtual short			VirtualSlot16( NiEventRecord *event );					// keyboard messages: the modifiers' high word
-	virtual bool			VirtualSlot17( char key, unsigned int modifiers );	// WM_SYSCHAR
-	virtual bool			VirtualSlot18( unsigned int key, unsigned int modifiers );	// WM_SYSKEYDOWN
-	virtual bool			VirtualSlot19( unsigned int key, unsigned int modifiers );	// WM_SYSKEYUP
-	virtual bool			VirtualSlot20( char key, unsigned int modifiers );	// WM_CHAR
-	virtual bool			VirtualSlot21( unsigned int unknown1, unsigned int unknown2 );
-	virtual bool			VirtualSlot22( unsigned int unknown1, unsigned int unknown2 );
-	virtual short			VirtualSlot23( NiEventRecord *event );					// mouse messages: the modifiers' high word
-	virtual bool			VirtualSlot24( unsigned int unknown1, unsigned int unknown2, unsigned int unknown3, unsigned int unknown4 );
-	virtual bool			VirtualSlot25( unsigned int unknown1, unsigned int unknown2, unsigned int unknown3, unsigned int unknown4 );
-	virtual bool			VirtualSlot26( unsigned int unknown1, unsigned int unknown2, unsigned int unknown3 );
-	virtual unsigned short	VirtualSlot27( unsigned int unknown );
-	virtual bool			VirtualSlot28( unsigned int unknown1, unsigned int unknown2 );
-	virtual bool			VirtualSlot29( unsigned int unknown1, unsigned int unknown2 );
+	virtual bool			OnWindowZoom( unsigned int window, unsigned int zoomDir );
+	virtual bool			OnWindowDestroy( HWND window, bool option );
+	virtual bool			OnWindowMove( unsigned int xPos, unsigned int yPos, unsigned int window );	// WM_MOVE
+	virtual short			GetKeyboardModifiers( NiEventRecord *event );					// keyboard messages: the modifiers' high word
+	virtual bool			OnSystemCharPress( char key, unsigned int modifiers );	// WM_SYSCHAR
+	virtual bool			OnSystemKeyPress( unsigned int key, unsigned int modifiers );	// WM_SYSKEYDOWN
+	virtual bool			OnSystemKeyRelease( unsigned int key, unsigned int modifiers );	// WM_SYSKEYUP
+	virtual bool			OnCharPress( char key, unsigned int modifiers );	// WM_CHAR
+	virtual bool			OnKeyPress( unsigned int key, unsigned int modifiers );
+	virtual bool			OnKeyRelease( unsigned int key, unsigned int modifiers );
+	virtual short			GetMouseModifiers( NiEventRecord *event );					// mouse messages: the modifiers' high word
+	virtual bool			OnMousePress( unsigned int x, unsigned int y, unsigned int button, unsigned int modifiers );
+	virtual bool			OnMouseRelease( unsigned int x, unsigned int y, unsigned int button, unsigned int modifiers );
+	virtual bool			OnMouseMove( unsigned int x, unsigned int y, unsigned int modifiers );
+	virtual unsigned short	GetGamePadModifiers( unsigned int unknown );
+	virtual bool			OnPadButtonPress( unsigned int button, unsigned int modifiers );
+	virtual bool			OnPadButtonRelease( unsigned int button, unsigned int modifiers );
 	// one turn of the message loop: false on WM_QUIT
 	virtual bool			Process( int &exitCode );
 	// a window message the window procedure doesn't handle; true when it
@@ -119,11 +123,13 @@ public:
 	virtual void			OnIdle();
 	// shows or hides the frame-rate overlay (Gamebryo lineage name)
 	virtual void			EnableFrameRate( bool enable );
+protected:
 	virtual bool			CreateScene();
 	virtual bool			CreateCamera();
 	virtual bool			CreateRenderer();
 	virtual void			MeasureTime();
 	virtual void			DrawFrameRate();
+public:
 
 	// the command line, parsed for the options
 	// the camera the application draws with (name invented; out of line,
@@ -133,7 +139,10 @@ public:
 	NiAppWindow *			GetAppWindow() const { return appWindow; }
 	NiKeyboard *			GetKeyboard() const { return keyboard; }
 	NiMouse *				GetMouse() const { return mouse; }
-	NiMessageLoop *			GetMessageLoop() const { return messageLoop; }
+	// the event handler's loop and quit (Gamebryo lineage: NiApplication.inl's
+	// inline wrappers, defined in NiEventHandler.h)
+	inline long				MainLoop();
+	inline void				QuitApplication();
 	unsigned int			GetMenuID() const { return menuID; }
 	bool					GetFullscreen() const { return fullscreen; }
 	rendererType_t			GetRendererType() const { return rendererType; }
@@ -164,18 +173,18 @@ protected:
 	NiPointer<NiCamera>		camera;					// 0x08
 	NiPointer<NiRender>		renderer;				// 0x0C
 	NiAppWindow *			appWindow;				// 0x10
-	NiMessageLoop *			messageLoop;			// 0x14
+	NiEventHandler *		eventHandler;			// 0x14 (Gamebryo lineage: m_pkEventHandler)
 	unsigned int			menuID;					// 0x18
 	NiKeyboard *			keyboard;				// 0x1C
 	NiMouse *				mouse;					// 0x20
 	NiGamePad *				gamePad;				// 0x24 never created by the framework
 	rendererType_t			rendererType;			// 0x28
 	bool					fullscreen;				// 0x2C a bit depth was given, or the "full" option
-	bool					unknown2D;				// 0x2D
-	bool					unknown2E;				// 0x2E
+	bool					hardware;				// 0x2D the default device is the hardware one; set from the renderer's flag 8 (name invented)
+	bool					stencil;				// 0x2E asks for stencil bits (Gamebryo lineage: m_bStencil; NiD3DSelect's argument)
 	bool					unknown2F;				// 0x2F
-	bool					unknown30;				// 0x30
-	bool					unknown31;				// 0x31
+	bool					multitexture;			// 0x30 false adds RENDER_NO_MULTITEXTURE (name invented)
+	bool					rendererDialog;			// 0x31 the renderer comes from NiD3DSelect's dialog (Gamebryo lineage: m_bRendererDialog, true by default)
 	unsigned int			bitDepth;				// 0x34
 	NiColor					backgroundColor;		// 0x38 half grey (Gamebryo lineage name)
 	NiFrameRate *			frameRateDisplay;		// 0x44 the overlay Initialize creates (0x1F0 bytes, constructor 0x7BB440)

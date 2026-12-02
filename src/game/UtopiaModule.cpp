@@ -147,7 +147,7 @@
 #include "CDCheckWindow.h"
 #include "MainWindow.h"
 #include "NiGeometry.h"
-#include "renderer/NiD3DRender.h"
+#include "renderer/NiDirect3D.h"
 #include "renderer/NiDDImage.h"
 #include "TimeSliceProcess.h"
 #include "TGTimerManager.h"
@@ -176,7 +176,7 @@
 #include "BuilderAI.h"
 #include "PythonMethodProcess.h"
 #include "STStylizedWindow.h"
-#include "renderer/NiD3DDirectDraw.h"
+#include "renderer/DDDevice.h"
 #include "TGBufferedFileStream.h"
 #include "TGEvent.h"
 #include "TGTimer.h"
@@ -213,10 +213,10 @@
 // FUNCTION: STBC 0x00439bd0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00439be0 _$E52
-// FUNCTION: STBC 0x00439bf0 _$E51
-// FUNCTION: STBC 0x00439c00 _$E208
-// FUNCTION: STBC 0x00439c10 _$E207
+// FUNCTION: STBC 0x00439be0 _$E59
+// FUNCTION: STBC 0x00439bf0 _$E58
+// FUNCTION: STBC 0x00439c00 _$E110
+// FUNCTION: STBC 0x00439c10 _$E109
 // FUNCTION: STBC 0x00439c20 _$E63
 // FUNCTION: STBC 0x00439c30 _$E62
 // FUNCTION: STBC 0x00439c40 _$E67
@@ -225,18 +225,18 @@
 // FUNCTION: STBC 0x00439c70 _$E70
 // FUNCTION: STBC 0x00439c80 _$E75
 // FUNCTION: STBC 0x00439c90 _$E74
-// FUNCTION: STBC 0x00439ca0 _$E195
-// FUNCTION: STBC 0x00439cb0 _$E194
-// FUNCTION: STBC 0x00439cc0 _$E137
-// FUNCTION: STBC 0x00439cd0 _$E136
-// FUNCTION: STBC 0x00439ce0 _$E150
-// FUNCTION: STBC 0x00439cf0 _$E149
-// FUNCTION: STBC 0x00439d00 _$E200
-// FUNCTION: STBC 0x00439d10 _$E199
+// FUNCTION: STBC 0x00439ca0 _$E97
+// FUNCTION: STBC 0x00439cb0 _$E96
+// FUNCTION: STBC 0x00439cc0 _$E117
+// FUNCTION: STBC 0x00439cd0 _$E116
+// FUNCTION: STBC 0x00439ce0 _$E130
+// FUNCTION: STBC 0x00439cf0 _$E129
+// FUNCTION: STBC 0x00439d00 _$E102
+// FUNCTION: STBC 0x00439d10 _$E101
 // FUNCTION: STBC 0x00439d20 _$E213
 // FUNCTION: STBC 0x00439d30 _$E212
-// FUNCTION: STBC 0x00439d40 _$E204
-// FUNCTION: STBC 0x00439d50 _$E203
+// FUNCTION: STBC 0x00439d40 _$E106
+// FUNCTION: STBC 0x00439d50 _$E105
 // FUNCTION: STBC 0x00439d60 _$E217
 // FUNCTION: STBC 0x00439d70 _$E216
 // FUNCTION: STBC 0x00439d80 _$E224
@@ -245,14 +245,14 @@
 // FUNCTION: STBC 0x00439db0 _$E590
 // FUNCTION: STBC 0x00439dc0 _$E595
 // FUNCTION: STBC 0x00439dd0 _$E594
-// FUNCTION: STBC 0x00439de0 _$E99
-// FUNCTION: STBC 0x00439df0 _$E98
+// FUNCTION: STBC 0x00439de0 _$E135
+// FUNCTION: STBC 0x00439df0 _$E134
 // FUNCTION: STBC 0x00439e00 _$E318
 // FUNCTION: STBC 0x00439e10 _$E317
-// FUNCTION: STBC 0x00439e20 _$E325
-// FUNCTION: STBC 0x00439e30 _$E324
-// FUNCTION: STBC 0x00439e40 _$E329
-// FUNCTION: STBC 0x00439e50 _$E328
+// FUNCTION: STBC 0x00439e20 _$E322
+// FUNCTION: STBC 0x00439e30 _$E321
+// FUNCTION: STBC 0x00439e40 _$E326
+// FUNCTION: STBC 0x00439e50 _$E325
 // FUNCTION: STBC 0x00439e60 _$E333
 // FUNCTION: STBC 0x00439e70 _$E332
 // FUNCTION: STBC 0x00439e80 _$E370
@@ -279,12 +279,12 @@
 // FUNCTION: STBC 0x00439fd0 _$E610
 // FUNCTION: STBC 0x00439fe0 _$E615
 // FUNCTION: STBC 0x00439ff0 _$E614
-// FUNCTION: STBC 0x0043a000 _$E104
-// FUNCTION: STBC 0x0043a010 _$E103
+// FUNCTION: STBC 0x0043a000 _$E140
+// FUNCTION: STBC 0x0043a010 _$E139
 // FUNCTION: STBC 0x0043a020 _$E619
 // FUNCTION: STBC 0x0043a030 _$E618
-// FUNCTION: STBC 0x0043a040 _$E109
-// FUNCTION: STBC 0x0043a050 _$E108
+// FUNCTION: STBC 0x0043a040 _$E145
+// FUNCTION: STBC 0x0043a050 _$E144
 // FUNCTION: STBC 0x0043a060 _$E623
 // FUNCTION: STBC 0x0043a070 _$E622
 // FUNCTION: STBC 0x0043a080 _$E627
@@ -293,42 +293,42 @@
 // FUNCTION: STBC 0x0043a0b0 _$E630
 // FUNCTION: STBC 0x0043a0c0 _$E635
 // FUNCTION: STBC 0x0043a0d0 _$E634
-// FUNCTION: STBC 0x0043a0e0 _$E114
-// FUNCTION: STBC 0x0043a0f0 _$E113
+// FUNCTION: STBC 0x0043a0e0 _$E150
+// FUNCTION: STBC 0x0043a0f0 _$E149
 // FUNCTION: STBC 0x0043a100 _$E639
 // FUNCTION: STBC 0x0043a110 _$E638
 // FUNCTION: STBC 0x0043a120 _$E643
 // FUNCTION: STBC 0x0043a130 _$E642
 // FUNCTION: STBC 0x0043a140 _$E647
 // FUNCTION: STBC 0x0043a150 _$E646
-// FUNCTION: STBC 0x0043a160 _$E120
-// FUNCTION: STBC 0x0043a170 _$E119
-// FUNCTION: STBC 0x0043a180 _$E125
-// FUNCTION: STBC 0x0043a190 _$E124
-// FUNCTION: STBC 0x0043a1a0 _$E155
-// FUNCTION: STBC 0x0043a1b0 _$E154
+// FUNCTION: STBC 0x0043a160 _$E156
+// FUNCTION: STBC 0x0043a170 _$E155
+// FUNCTION: STBC 0x0043a180 _$E161
+// FUNCTION: STBC 0x0043a190 _$E160
+// FUNCTION: STBC 0x0043a1a0 _$E171
+// FUNCTION: STBC 0x0043a1b0 _$E170
 // FUNCTION: STBC 0x0043a1c0 _$E651
 // FUNCTION: STBC 0x0043a1d0 _$E650
-// FUNCTION: STBC 0x0043a1e0 _$E160
-// FUNCTION: STBC 0x0043a1f0 _$E159
+// FUNCTION: STBC 0x0043a1e0 _$E176
+// FUNCTION: STBC 0x0043a1f0 _$E175
 // FUNCTION: STBC 0x0043a200 _$E655
 // FUNCTION: STBC 0x0043a210 _$E654
 // FUNCTION: STBC 0x0043a220 _$E659
 // FUNCTION: STBC 0x0043a230 _$E658
-// FUNCTION: STBC 0x0043a240 _$E165
-// FUNCTION: STBC 0x0043a250 _$E164
+// FUNCTION: STBC 0x0043a240 _$E181
+// FUNCTION: STBC 0x0043a250 _$E180
 // FUNCTION: STBC 0x0043a260 _$E663
 // FUNCTION: STBC 0x0043a270 _$E662
-// FUNCTION: STBC 0x0043a280 _$E130
-// FUNCTION: STBC 0x0043a290 _$E129
+// FUNCTION: STBC 0x0043a280 _$E166
+// FUNCTION: STBC 0x0043a290 _$E165
 // FUNCTION: STBC 0x0043a2a0 _$E667
 // FUNCTION: STBC 0x0043a2b0 _$E666
 // FUNCTION: STBC 0x0043a2c0 _$E671
 // FUNCTION: STBC 0x0043a2d0 _$E670
-// FUNCTION: STBC 0x0043a2e0 _$E170
-// FUNCTION: STBC 0x0043a2f0 _$E169
-// FUNCTION: STBC 0x0043a300 _$E175
-// FUNCTION: STBC 0x0043a310 _$E174
+// FUNCTION: STBC 0x0043a2e0 _$E186
+// FUNCTION: STBC 0x0043a2f0 _$E185
+// FUNCTION: STBC 0x0043a300 _$E191
+// FUNCTION: STBC 0x0043a310 _$E190
 // FUNCTION: STBC 0x0043a320 _$E675
 // FUNCTION: STBC 0x0043a330 _$E674
 // FUNCTION: STBC 0x0043a340 _$E679
@@ -345,14 +345,14 @@
 // FUNCTION: STBC 0x0043a3f0 _$E698
 // FUNCTION: STBC 0x0043a400 _$E703
 // FUNCTION: STBC 0x0043a410 _$E702
-// FUNCTION: STBC 0x0043a420 _$E180
-// FUNCTION: STBC 0x0043a430 _$E179
+// FUNCTION: STBC 0x0043a420 _$E196
+// FUNCTION: STBC 0x0043a430 _$E195
 // FUNCTION: STBC 0x0043a440 _$E707
 // FUNCTION: STBC 0x0043a450 _$E706
-// FUNCTION: STBC 0x0043a460 _$E185
-// FUNCTION: STBC 0x0043a470 _$E184
-// FUNCTION: STBC 0x0043a480 _$E190
-// FUNCTION: STBC 0x0043a490 _$E189
+// FUNCTION: STBC 0x0043a460 _$E201
+// FUNCTION: STBC 0x0043a470 _$E200
+// FUNCTION: STBC 0x0043a480 _$E206
+// FUNCTION: STBC 0x0043a490 _$E205
 // FUNCTION: STBC 0x0043a9d0 _$E711
 // FUNCTION: STBC 0x0043a9e0 _$E710
 // FUNCTION: STBC 0x0043a9f0 _$E716
@@ -365,6 +365,10 @@
 // FUNCTION: STBC 0x0043aa60 _$E727
 
 // The first event type GetNextEventType hands out, and the number of
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x00447310 _$E743
+// FUNCTION: STBC 0x00447330 _$E742
 // types it cycles through.
 #define FIRST_MODULE_EVENT_TYPE		0x80110D	// invented name
 #define NUM_MODULE_EVENT_TYPES		0x4000		// invented name
@@ -559,7 +563,7 @@ UtopiaModule::UtopiaModule( void ) : TGModule( 0x20000000 ) {
 	saveToFileName = NULL;
 	loadFromFileName = NULL;
 	internalLoadFileName = NULL;
-	unknown38 = NULL;
+	lastSaveFileName = NULL;
 	pauseCount = 0;
 	programPath = NULL;
 	gameName = NULL;
@@ -577,7 +581,7 @@ UtopiaModule::UtopiaModule( void ) : TGModule( 0x20000000 ) {
 	processingPackets = false;
 	unusedClientID = 0;
 	captainName.AssignC( "Player" );
-	unknownA0 = false;
+	loadedOnce = false;
 	ignoreClientIDForObjectCreation = false;
 	loading = false;
 	modemConnection = true;
@@ -604,7 +608,7 @@ UtopiaModule::UtopiaModule( void ) : TGModule( 0x20000000 ) {
 
 /*
 ================
-UtopiaModule::VirtualSlot00
+UtopiaModule::Initialize
 
 The module's start: the class creators and handler names, the default
 camera on the renderer, the friendly-fire limits and the multiplayer state
@@ -614,7 +618,7 @@ game and data paths from the registry and the card-specific setup.
 ================
 */
 // FUNCTION: STBC 0x0043ad70
-void UtopiaModule::VirtualSlot00( void ) {
+void UtopiaModule::Initialize( void ) {
 	pauseCount = 0;
 	RegisterClasses();
 	RegisterHandlerNames();
@@ -703,7 +707,7 @@ void UtopiaModule::VirtualSlot00( void ) {
 	SetDataPath( path );
 	delete path;
 
-	Ni3DDeviceDesc *device = ( (NiD3DRender *)(NiRender *)UtopiaApp::GetRenderer() )->Unknown7C2EE0();
+	Ni3DDeviceDesc *device = ( (NiD3DRender *)(NiRender *)UtopiaApp::GetRenderer() )->GetCurrentDeviceDesc();
 	if ( device != NULL && device->name != NULL ) {
 		PyEmbed::CallFunction( "MainMenu.CardSpecificSetup", "ResChanged", NULL, NULL, "(s)", device->name );
 	}
@@ -712,7 +716,7 @@ void UtopiaModule::VirtualSlot00( void ) {
 
 /*
 ================
-UtopiaModule::VirtualSlot01
+UtopiaModule::Load
 
 Starts the interface: the handlers, the cursor, the graphics mode and its
 LCARS icons, the display and the configuration, the top window and the
@@ -721,7 +725,7 @@ direct start or a restart.
 ================
 */
 // FUNCTION: STBC 0x0043b2f0
-void UtopiaModule::VirtualSlot01( void ) {
+void UtopiaModule::Load( void ) {
 	RegisterHandlers();
 	g_kRootWindow.KillChildren();
 	PyEmbed::CallFunction( "SystemIcons", "SetTrekCursor", NULL, NULL, NULL );
@@ -733,19 +737,19 @@ void UtopiaModule::VirtualSlot01( void ) {
 	g_kRootWindow.AddChild( new ReticleManagerWindow );
 	PyRun_SimpleString( "from SimpleAPI import *" );
 	PyEmbed::CallFunction( "MainMenu.mainmenu", "LoadConfigPart2", NULL, NULL, NULL );
-	if ( !unknownA0 && !IsDirectStart() ) {
+	if ( !loadedOnce && !IsDirectStart() ) {
 		PyEmbed::CallFunction( "MainMenu.mainmenu", "PlayOpeningMovies", NULL, NULL, NULL, 0 );
 	} else {
-		VirtualSlot07( (int)(NiRender *)UtopiaApp::GetRenderer() );
+		AttachRenderer( (int)(NiRender *)UtopiaApp::GetRenderer() );
 	}
-	unknownA0 = true;
+	loadedOnce = true;
 	g_kInputManager.SetCenterMouse( true );
-	VisibleDamage::Init();
+	Damage::Initialize();
 }
 
 /*
 ================
-UtopiaModule::VirtualSlot02
+UtopiaModule::Update
 
 The frame: the clocks, the timers, the events, the AIs and the time-slice
 processes, the saves and loads asked for, the windows; then, outside
@@ -754,12 +758,12 @@ last frame, and the draw of the rendered set or of the default camera.
 ================
 */
 // FUNCTION: STBC 0x0043b4f0
-void UtopiaModule::VirtualSlot02( void ) {
+void UtopiaModule::Update( void ) {
 	g_kSystemWrapper.UpdateTime();
 	float gameTime = GetGameTime();
-	g_kTimerManager.Update( gameTime );
-	g_kRealtimeTimerManager.Update( GetRealTime() );
-	g_kEventManager.Unknown6DA2C0();
+	g_kTimerManager.ProcessTimers( gameTime );
+	g_kRealtimeTimerManager.ProcessTimers( GetRealTime() );
+	g_kEventManager.ProcessEvents();
 	aiManager.Update();
 	TimeSliceProcess::UpdateProcesses();
 	ProcessSave();
@@ -773,11 +777,11 @@ void UtopiaModule::VirtualSlot02( void ) {
 	if ( !g_kMovieManager.IsAnyPlaying() ) {
 		NiD3DRender *renderer = (NiD3DRender *)(NiRender *)UtopiaApp::GetRenderer();
 		if ( renderer != NULL ) {
-			renderer->Unknown7C1320();
-			NiPointer<NiImage> image = (NiImage *)renderer->VirtualSlot22( 1 );
+			renderer->GetDirectDraw();
+			NiPointer<NiImage> image = (NiImage *)renderer->GetBuffer( 1 );
 			NiPointer<NiDDBufferImage> buffer = NiDynamicCast( NiDDBufferImage, image );
 			IDirectDrawSurface7 *surface;
-			buffer->Unknown7C70C0( &surface );
+			buffer->GetDDSourceSurface( &surface );
 			DDSURFACEDESC2 desc;
 			desc.dwSize = sizeof( desc );
 			while ( true ) {
@@ -794,10 +798,10 @@ void UtopiaModule::VirtualSlot02( void ) {
 	}
 
 	if ( g_kSetManager.GetRenderedSet() != NULL && !g_kMovieManager.IsAnyPlaying() ) {
-		NiGeometry::ResetDrawCounts();
+		NiTriBasedGeom::ClearStatistics();
 		g_kSetManager.Unknown418660();
 		unsigned int shapes, triangles, vertices;
-		NiGeometry::GetDrawCounts( &shapes, &triangles, &vertices );
+		NiTriBasedGeom::GetStatistics( shapes, triangles, vertices );
 	} else {
 		g_kIconManager.SetCamera( camera );
 		RenderDefaultCamera();
@@ -867,7 +871,7 @@ void UtopiaModule::UpdateWindows( void ) {
 	}
 	ReticleManagerWindow *reticles = ReticleManagerWindow::GetReticleManagerWindow();
 	if ( reticles != NULL && reticles->IsVisible() ) {
-		reticles->VirtualSlot82( gameTime );
+		reticles->UpdateReticles( gameTime );
 	}
 	Game *game = Game::GetCurrentGame();
 	if ( game != NULL ) {
@@ -908,7 +912,7 @@ void UtopiaModule::Pause( bool pause ) {
 
 /*
 ================
-UtopiaModule::VirtualSlot03
+UtopiaModule::PreUnload
 
 The first half of the shutdown: frees the names, unloads the graphics
 menu's strings, the damage, the models, the images and the AIs, ends the
@@ -916,11 +920,11 @@ game and the sets, drops the glow and ends the network.
 ================
 */
 // FUNCTION: STBC 0x0043bc50
-void UtopiaModule::VirtualSlot03( void ) {
-	if ( unknown38 != NULL ) {
-		delete unknown38;
+void UtopiaModule::PreUnload( void ) {
+	if ( lastSaveFileName != NULL ) {
+		delete lastSaveFileName;
 	}
-	unknown38 = NULL;
+	lastSaveFileName = NULL;
 	if ( gameName != NULL ) {
 		delete gameName;
 	}
@@ -946,7 +950,7 @@ void UtopiaModule::VirtualSlot03( void ) {
 		g_kLocalizationManager.Unload( graphicsMenuInfo->database );
 		graphicsMenuInfo->database = NULL;
 	}
-	VisibleDamage::Shutdown();
+	Damage::Shutdown();
 	g_kModelManager.FreeAllModels();
 	g_kImageManager.PurgeImages();
 	aiManager.RemoveAllAIs();
@@ -962,14 +966,16 @@ void UtopiaModule::VirtualSlot03( void ) {
 
 /*
 ================
-UtopiaModule::VirtualSlot05
+UtopiaModule::Terminate
 
 The last of the shutdown: the graphics mode, the CD audio, the camera, the
 script's Autoexec.Terminate, the texture animations and the glow.
+Autoexec.py:57 says its Terminate "is called on UtopiaModule::Terminate": this
+is that function, TGModule's slot 5, which every module fills with its end.
 ================
 */
 // FUNCTION: STBC 0x0043bd40
-void UtopiaModule::VirtualSlot05( void ) {
+void UtopiaModule::Terminate( void ) {
 	GraphicsModeInfo::DeleteCurrentMode();
 	g_kRedbook.CloseRedbookCD();
 	camera = NULL;
@@ -998,42 +1004,42 @@ register only their creators.
 */
 // FUNCTION: STBC 0x0043bdf0
 void UtopiaModule::RegisterClasses( void ) {
-	TGObject::RegisterCreator( VARMANAGERCLASS_TYPE, CreateVarManagerClass );
+	TGObject::RegisterCreator( CT_VAR_MANAGER, CreateVarManagerClass );
 
 	VarManagerClass::GetClassTable()->SetParent( TGEventHandlerObject::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( VarManagerClass::GetClassTable() );
 
-	TGObject::RegisterCreator( BASEOBJECTCLASS_TYPE, CreateBaseObjectClass );
-	TGObject::RegisterCreator( CHATOBJECTCLASS_TYPE, CreateChatObjectClass );
-	TGObject::RegisterCreator( OBJECTCLASS_TYPE, CreateObjectClass );
-	TGObject::RegisterCreator( PHYSICSOBJECTCLASS_TYPE, CreatePhysicsObjectClass );
-	TGObject::RegisterCreator( DAMAGEABLEOBJECT_TYPE, CreateDamageableObject );
-	TGObject::RegisterCreator( SHIPCLASS_TYPE, CreateShipClass );
-	TGObject::RegisterCreator( TORPEDO_TYPE, CreateTorpedo );
-	TGObject::RegisterCreator( BACKDROP_TYPE, CreateBackdrop );
-	TGObject::RegisterCreator( BACKDROPSPHERE_TYPE, CreateBackdropSphere );
-	TGObject::RegisterCreator( STARSPHERE_TYPE, CreateStarSphere );
-	TGObject::RegisterCreator( NEBULA_TYPE, CreateNebula );
-	TGObject::RegisterCreator( METANEBULA_TYPE, CreateMetaNebula );
-	TGObject::RegisterCreator( PLANET_TYPE, CreatePlanet );
-	TGObject::RegisterCreator( SUN_TYPE, CreateSun );
-	TGObject::RegisterCreator( CHARACTERCLASS_TYPE, CreateCharacterClass );
-	TGObject::RegisterCreator( CHARACTERSPEAKINGQUEUE_TYPE, CreateCharacterSpeakingQueue );
-	TGObject::RegisterCreator( CHARACTERACTION_TYPE, CreateCharacterAction );
-	TGObject::RegisterCreator( BRIDGEOBJECTCLASS_TYPE, CreateBridgeObjectClass );
-	TGObject::RegisterCreator( VIEWSCREENOBJECT_TYPE, CreateViewScreenObject );
-	TGObject::RegisterCreator( SETCLASS_TYPE, CreateSetClass );
-	TGObject::RegisterCreator( BRIDGESET_TYPE, CreateBridgeSet );
-	TGObject::RegisterCreator( WARPSET_TYPE, CreateWarpSet );
-	TGObject::RegisterCreator( OBJECTGROUP_TYPE, CreateObjectGroup );
-	TGObject::RegisterCreator( OBJECTGROUPWITHINFO_TYPE, CreateObjectGroupWithInfo );
-	TGObject::RegisterCreator( WARPFLASH_TYPE, CreateWarpFlash );
-	TGObject::RegisterCreator( WARPSEQUENCE_TYPE, CreateWarpSequence );
-	TGObject::RegisterCreator( ASTEROIDFIELD_TYPE, CreateAsteroidField );
-	TGObject::RegisterCreator( ASTEROIDTILE_TYPE, CreateAsteroidTile );
-	TGObject::RegisterCreator( SUBTITLEACTION_TYPE, CreateSubtitleAction );
-	TGObject::RegisterCreator( STNUMERICBAR_TYPE, CreateSTNumericBar );
-	TGObject::RegisterCreator( CHANGERENDEREDSETACTION_TYPE, CreateChangeRenderedSetAction );
+	TGObject::RegisterCreator( CT_BASE_OBJECT, CreateBaseObjectClass );
+	TGObject::RegisterCreator( CT_CHAT_OBJECT, CreateChatObjectClass );
+	TGObject::RegisterCreator( CT_OBJECT, CreateObjectClass );
+	TGObject::RegisterCreator( CT_PHYSICS_OBJECT, CreatePhysicsObjectClass );
+	TGObject::RegisterCreator( CT_DAMAGEABLE_OBJECT, CreateDamageableObject );
+	TGObject::RegisterCreator( CT_SHIP, CreateShipClass );
+	TGObject::RegisterCreator( CT_TORPEDO, CreateTorpedo );
+	TGObject::RegisterCreator( CT_BACKDROP, CreateBackdrop );
+	TGObject::RegisterCreator( CT_BACKDROP_SPHERE, CreateBackdropSphere );
+	TGObject::RegisterCreator( CT_STAR_SPHERE, CreateStarSphere );
+	TGObject::RegisterCreator( CT_NEBULA, CreateNebula );
+	TGObject::RegisterCreator( CT_META_NEBULA, CreateMetaNebula );
+	TGObject::RegisterCreator( CT_PLANET, CreatePlanet );
+	TGObject::RegisterCreator( CT_SUN, CreateSun );
+	TGObject::RegisterCreator( CT_CHARACTER, CreateCharacterClass );
+	TGObject::RegisterCreator( CT_CHARACTER_SPEAKING_QUEUE, CreateCharacterSpeakingQueue );
+	TGObject::RegisterCreator( CT_CHARACTER_ACTION, CreateCharacterAction );
+	TGObject::RegisterCreator( CT_BRIDGE_OBJECT, CreateBridgeObjectClass );
+	TGObject::RegisterCreator( CT_VIEWSCREEN, CreateViewScreenObject );
+	TGObject::RegisterCreator( CT_SET, CreateSetClass );
+	TGObject::RegisterCreator( CT_BRIDGE_SET, CreateBridgeSet );
+	TGObject::RegisterCreator( CT_WARP_SET, CreateWarpSet );
+	TGObject::RegisterCreator( CT_OBJECT_GROUP, CreateObjectGroup );
+	TGObject::RegisterCreator( CT_OBJECT_GROUP_WITH_INFO, CreateObjectGroupWithInfo );
+	TGObject::RegisterCreator( CT_WARP_FLASH, CreateWarpFlash );
+	TGObject::RegisterCreator( CT_WARP_SEQUENCE, CreateWarpSequence );
+	TGObject::RegisterCreator( CT_ASTEROID_FIELD, CreateAsteroidField );
+	TGObject::RegisterCreator( CT_ASTEROID_TILE, CreateAsteroidTile );
+	TGObject::RegisterCreator( CT_SUBTITLE_ACTION, CreateSubtitleAction );
+	TGObject::RegisterCreator( CT_ST_NUMERIC_BAR, CreateSTNumericBar );
+	TGObject::RegisterCreator( CT_CHANGE_RENDERED_SET_ACTION, CreateChangeRenderedSetAction );
 
 	BaseObjectClass::GetClassTable()->SetParent( TGEventHandlerObject::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( BaseObjectClass::GetClassTable() );
@@ -1076,27 +1082,27 @@ void UtopiaModule::RegisterClasses( void ) {
 	AsteroidTile::GetClassTable()->SetParent( ObjectClass::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( AsteroidTile::GetClassTable() );
 
-	TGObject::RegisterCreator( SHIPSUBSYSTEM_TYPE, CreateShipSubsystem );
-	TGObject::RegisterCreator( POWEREDSUBSYSTEM_TYPE, CreatePoweredSubsystem );
-	TGObject::RegisterCreator( POWERSUBSYSTEM_TYPE, CreatePowerSubsystem );
-	TGObject::RegisterCreator( HULLCLASS_TYPE, CreateHullClass );
-	TGObject::RegisterCreator( SENSORSUBSYSTEM_TYPE, CreateSensorSubsystem );
-	TGObject::RegisterCreator( CLOAKINGSUBSYSTEM_TYPE, CreateCloakingSubsystem );
-	TGObject::RegisterCreator( REPAIRSUBSYSTEM_TYPE, CreateRepairSubsystem );
-	TGObject::RegisterCreator( SHIELDCLASS_TYPE, CreateShieldClass );
-	TGObject::RegisterCreator( IMPULSEENGINESUBSYSTEM_TYPE, CreateImpulseEngineSubsystem );
-	TGObject::RegisterCreator( WARPENGINESUBSYSTEM_TYPE, CreateWarpEngineSubsystem );
-	TGObject::RegisterCreator( WEAPON_TYPE, CreateWeapon );
-	TGObject::RegisterCreator( ENERGYWEAPON_TYPE, CreateEnergyWeapon );
-	TGObject::RegisterCreator( WEAPONSYSTEM_TYPE, CreateWeaponSystem );
-	TGObject::RegisterCreator( TORPEDOSYSTEM_TYPE, CreateTorpedoSystem );
-	TGObject::RegisterCreator( TORPEDOTUBE_TYPE, CreateTorpedoTube );
-	TGObject::RegisterCreator( PHASERSYSTEM_TYPE, CreatePhaserSystem );
-	TGObject::RegisterCreator( PHASERBANK_TYPE, CreatePhaserBank );
-	TGObject::RegisterCreator( PULSEWEAPONSYSTEM_TYPE, CreatePulseWeaponSystem );
-	TGObject::RegisterCreator( PULSEWEAPON_TYPE, CreatePulseWeapon );
-	TGObject::RegisterCreator( TRACTORBEAMSYSTEM_TYPE, CreateTractorBeamSystem );
-	TGObject::RegisterCreator( TRACTORBEAMPROJECTOR_TYPE, CreateTractorBeamProjector );
+	TGObject::RegisterCreator( CT_SHIP_SUBSYSTEM, CreateShipSubsystem );
+	TGObject::RegisterCreator( CT_POWERED_SUBSYSTEM, CreatePoweredSubsystem );
+	TGObject::RegisterCreator( CT_POWER_SUBSYSTEM, CreatePowerSubsystem );
+	TGObject::RegisterCreator( CT_HULL_SUBSYSTEM, CreateHullClass );
+	TGObject::RegisterCreator( CT_SENSOR_SUBSYSTEM, CreateSensorSubsystem );
+	TGObject::RegisterCreator( CT_CLOAKING_SUBSYSTEM, CreateCloakingSubsystem );
+	TGObject::RegisterCreator( CT_REPAIR_SUBSYSTEM, CreateRepairSubsystem );
+	TGObject::RegisterCreator( CT_SHIELD_SUBSYSTEM, CreateShieldClass );
+	TGObject::RegisterCreator( CT_IMPULSE_ENGINE_SUBSYSTEM, CreateImpulseEngineSubsystem );
+	TGObject::RegisterCreator( CT_WARP_ENGINE_SUBSYSTEM, CreateWarpEngineSubsystem );
+	TGObject::RegisterCreator( CT_WEAPON, CreateWeapon );
+	TGObject::RegisterCreator( CT_ENERGY_WEAPON, CreateEnergyWeapon );
+	TGObject::RegisterCreator( CT_WEAPON_SYSTEM, CreateWeaponSystem );
+	TGObject::RegisterCreator( CT_TORPEDO_SYSTEM, CreateTorpedoSystem );
+	TGObject::RegisterCreator( CT_TORPEDO_TUBE, CreateTorpedoTube );
+	TGObject::RegisterCreator( CT_PHASER_SYSTEM, CreatePhaserSystem );
+	TGObject::RegisterCreator( CT_PHASER_BANK, CreatePhaserBank );
+	TGObject::RegisterCreator( CT_PULSE_WEAPON_SYSTEM, CreatePulseWeaponSystem );
+	TGObject::RegisterCreator( CT_PULSE_WEAPON, CreatePulseWeapon );
+	TGObject::RegisterCreator( CT_TRACTOR_BEAM_SYSTEM, CreateTractorBeamSystem );
+	TGObject::RegisterCreator( CT_TRACTOR_BEAM_PROJECTOR, CreateTractorBeamProjector );
 
 	HullClass::GetClassTable()->SetParent( ShipSubsystem::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( HullClass::GetClassTable() );
@@ -1123,53 +1129,53 @@ void UtopiaModule::RegisterClasses( void ) {
 	WeaponSystem::GetClassTable()->SetParent( PoweredSubsystem::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( WeaponSystem::GetClassTable() );
 
-	TGObject::RegisterCreator( POSITIONORIENTATIONPROPERTY_TYPE, CreatePositionOrientationProperty );
-	TGObject::RegisterCreator( SUBSYSTEMPROPERTY_TYPE, CreateSubsystemProperty );
-	TGObject::RegisterCreator( WEAPONSYSTEMPROPERTY_TYPE, CreateWeaponSystemProperty );
-	TGObject::RegisterCreator( WEAPONPROPERTY_TYPE, CreateWeaponProperty );
-	TGObject::RegisterCreator( ENERGYWEAPONPROPERTY_TYPE, CreateEnergyWeaponProperty );
-	TGObject::RegisterCreator( PHASERPROPERTY_TYPE, CreatePhaserProperty );
-	TGObject::RegisterCreator( SHIELDPROPERTY_TYPE, CreateShieldProperty );
-	TGObject::RegisterCreator( HULLPROPERTY_TYPE, CreateHullProperty );
-	TGObject::RegisterCreator( SENSORPROPERTY_TYPE, CreateSensorProperty );
-	TGObject::RegisterCreator( CLOAKINGSUBSYSTEMPROPERTY_TYPE, CreateCloakingSubsystemProperty );
-	TGObject::RegisterCreator( REPAIRSUBSYSTEMPROPERTY_TYPE, CreateRepairSubsystemProperty );
-	TGObject::RegisterCreator( PULSEWEAPONPROPERTY_TYPE, CreatePulseWeaponProperty );
-	TGObject::RegisterCreator( SHIPPROPERTY_TYPE, CreateShipProperty );
-	TGObject::RegisterCreator( IMPULSEENGINEPROPERTY_TYPE, CreateImpulseEngineProperty );
-	TGObject::RegisterCreator( WARPENGINEPROPERTY_TYPE, CreateWarpEngineProperty );
-	TGObject::RegisterCreator( ENGINEPROPERTY_TYPE, CreateEngineProperty );
-	TGObject::RegisterCreator( POWERPROPERTY_TYPE, CreatePowerProperty );
-	TGObject::RegisterCreator( TORPEDOTUBEPROPERTY_TYPE, CreateTorpedoTubeProperty );
-	TGObject::RegisterCreator( TORPEDOSYSTEMPROPERTY_TYPE, CreateTorpedoSystemProperty );
-	TGObject::RegisterCreator( TRACTORBEAMPROPERTY_TYPE, CreateTractorBeamProperty );
-	TGObject::RegisterCreator( EFFECTEMITTERPROPERTY_TYPE, CreateEffectEmitterProperty );
-	TGObject::RegisterCreator( SMOKEEMITTERPROPERTY_TYPE, CreateSmokeEmitterProperty );
-	TGObject::RegisterCreator( SPARKEMITTERPROPERTY_TYPE, CreateSparkEmitterProperty );
-	TGObject::RegisterCreator( EXPLODEEMITTERPROPERTY_TYPE, CreateExplodeEmitterProperty );
-	TGObject::RegisterCreator( BLINKINGLIGHTPROPERTY_TYPE, CreateBlinkingLightProperty );
-	TGObject::RegisterCreator( OBJECTEMITTERPROPERTY_TYPE, CreateObjectEmitterProperty );
-	TGObject::RegisterCreator( PROXIMITYCHECK_TYPE, CreateProximityCheck );
-	TGObject::RegisterCreator( PROXIMITYEVENT_TYPE, CreateProximityEvent );
-	TGObject::RegisterCreator( COLLISIONEVENT_TYPE, CreateCollisionEvent );
-	TGObject::RegisterCreator( WEAPONHITEVENT_TYPE, CreateWeaponHitEvent );
-	TGObject::RegisterCreator( STARTFIRINGEVENT_TYPE, CreateStartFiringEvent );
-	TGObject::RegisterCreator( OBJECTEXPLODINGEVENT_TYPE, CreateObjectExplodingEvent );
-	TGObject::RegisterCreator( WARPEVENT_TYPE, CreateWarpEvent );
+	TGObject::RegisterCreator( CT_POSITION_ORIENTATION_PROPERTY, CreatePositionOrientationProperty );
+	TGObject::RegisterCreator( CT_SUBSYSTEM_PROPERTY, CreateSubsystemProperty );
+	TGObject::RegisterCreator( CT_WEAPON_SYSTEM_PROPERTY, CreateWeaponSystemProperty );
+	TGObject::RegisterCreator( CT_WEAPON_PROPERTY, CreateWeaponProperty );
+	TGObject::RegisterCreator( CT_ENERGY_WEAPON_PROPERTY, CreateEnergyWeaponProperty );
+	TGObject::RegisterCreator( CT_PHASER_PROPERTY, CreatePhaserProperty );
+	TGObject::RegisterCreator( CT_SHIELD_PROPERTY, CreateShieldProperty );
+	TGObject::RegisterCreator( CT_HULL_PROPERTY, CreateHullProperty );
+	TGObject::RegisterCreator( CT_SENSOR_PROPERTY, CreateSensorProperty );
+	TGObject::RegisterCreator( CT_CLOAKING_SUBSYSTEM_PROPERTY, CreateCloakingSubsystemProperty );
+	TGObject::RegisterCreator( CT_REPAIR_SUBSYSTEM_PROPERTY, CreateRepairSubsystemProperty );
+	TGObject::RegisterCreator( CT_PULSE_WEAPON_PROPERTY, CreatePulseWeaponProperty );
+	TGObject::RegisterCreator( CT_SHIP_PROPERTY, CreateShipProperty );
+	TGObject::RegisterCreator( CT_IMPULSE_ENGINE_PROPERTY, CreateImpulseEngineProperty );
+	TGObject::RegisterCreator( CT_WARP_ENGINE_PROPERTY, CreateWarpEngineProperty );
+	TGObject::RegisterCreator( CT_ENGINE_PROPERTY, CreateEngineProperty );
+	TGObject::RegisterCreator( CT_POWER_PROPERTY, CreatePowerProperty );
+	TGObject::RegisterCreator( CT_TORPEDO_TUBE_PROPERTY, CreateTorpedoTubeProperty );
+	TGObject::RegisterCreator( CT_TORPEDO_SYSTEM_PROPERTY, CreateTorpedoSystemProperty );
+	TGObject::RegisterCreator( CT_TRACTOR_BEAM_PROPERTY, CreateTractorBeamProperty );
+	TGObject::RegisterCreator( CT_EFFECT_EMITTER_PROPERTY, CreateEffectEmitterProperty );
+	TGObject::RegisterCreator( CT_SMOKE_EMITTER_PROPERTY, CreateSmokeEmitterProperty );
+	TGObject::RegisterCreator( CT_SPARK_EMITTER_PROPERTY, CreateSparkEmitterProperty );
+	TGObject::RegisterCreator( CT_EXPLODE_EMITTER_PROPERTY, CreateExplodeEmitterProperty );
+	TGObject::RegisterCreator( CT_BLINKING_LIGHT_PROPERTY, CreateBlinkingLightProperty );
+	TGObject::RegisterCreator( CT_OBJECT_EMITTER_PROPERTY, CreateObjectEmitterProperty );
+	TGObject::RegisterCreator( CT_PROXIMITY_CHECK, CreateProximityCheck );
+	TGObject::RegisterCreator( CT_PROXIMITY_EVENT, CreateProximityEvent );
+	TGObject::RegisterCreator( CT_COLLISION_EVENT, CreateCollisionEvent );
+	TGObject::RegisterCreator( CT_WEAPON_HIT_EVENT, CreateWeaponHitEvent );
+	TGObject::RegisterCreator( CT_START_FIRING_EVENT, CreateStartFiringEvent );
+	TGObject::RegisterCreator( CT_OBJECT_EXPLODING_EVENT, CreateObjectExplodingEvent );
+	TGObject::RegisterCreator( CT_WARP_EVENT, CreateWarpEvent );
 
 	ProximityCheck::GetClassTable()->SetParent( ObjectClass::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( ProximityCheck::GetClassTable() );
 
-	TGObject::RegisterCreator( CONDITIONSCRIPT_TYPE, CreateConditionScript );
-	TGObject::RegisterCreator( CONDITIONEVENTCREATOR_TYPE, CreateConditionEventCreator );
-	TGObject::RegisterCreator( EDITOR_TYPE, CreateEditor );
-	TGObject::RegisterCreator( PLACEMENTEDITOR_TYPE, CreatePlacementEditor );
-	TGObject::RegisterCreator( BACKGROUNDEDITOR_TYPE, CreateBackgroundEditor );
-	TGObject::RegisterCreator( GRIDCLASS_TYPE, CreateGridClass );
-	TGObject::RegisterCreator( PLACEMENTOBJECT_TYPE, CreatePlacementObject );
-	TGObject::RegisterCreator( ASTEROIDFIELDPLACEMENT_TYPE, CreateAsteroidFieldPlacement );
-	TGObject::RegisterCreator( WAYPOINT_TYPE, CreateWaypoint );
-	TGObject::RegisterCreator( LIGHTPLACEMENT_TYPE, CreateLightPlacement );
+	TGObject::RegisterCreator( CT_CONDITION_SCRIPT, CreateConditionScript );
+	TGObject::RegisterCreator( CT_CONDITION_EVENT_CREATOR, CreateConditionEventCreator );
+	TGObject::RegisterCreator( CT_EDITOR, CreateEditor );
+	TGObject::RegisterCreator( CT_PLACEMENT_EDITOR, CreatePlacementEditor );
+	TGObject::RegisterCreator( CT_BACKGROUND_EDITOR, CreateBackgroundEditor );
+	TGObject::RegisterCreator( CT_GRID, CreateGridClass );
+	TGObject::RegisterCreator( CT_PLACEMENT, CreatePlacementObject );
+	TGObject::RegisterCreator( CT_ASTEROID_FIELD_PLACEMENT, CreateAsteroidFieldPlacement );
+	TGObject::RegisterCreator( CT_WAYPOINT, CreateWaypoint );
+	TGObject::RegisterCreator( CT_LIGHT_PLACEMENT, CreateLightPlacement );
 
 	Editor::GetClassTable()->SetParent( MainWindow::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( Editor::GetClassTable() );
@@ -1186,11 +1192,11 @@ void UtopiaModule::RegisterClasses( void ) {
 	LightPlacement::GetClassTable()->SetParent( PlacementObject::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( LightPlacement::GetClassTable() );
 
-	TGObject::RegisterCreator( LIGHTOBJECTCLASS_TYPE, CreateLightObjectClass );
-	TGObject::RegisterCreator( PULSINGLIGHT_TYPE, CreatePulsingLight );
-	TGObject::RegisterCreator( CAMERAOBJECTCLASS_TYPE, CreateCameraObjectClass );
-	TGObject::RegisterCreator( ZOOMCAMERAOBJECTCLASS_TYPE, CreateZoomCameraObjectClass );
-	TGObject::RegisterCreator( SPACECAMERA_TYPE, CreateSpaceCamera );
+	TGObject::RegisterCreator( CT_LIGHT_OBJECT, CreateLightObjectClass );
+	TGObject::RegisterCreator( CT_PULSING_LIGHT, CreatePulsingLight );
+	TGObject::RegisterCreator( CT_CAMERA_OBJECT, CreateCameraObjectClass );
+	TGObject::RegisterCreator( CT_ZOOM_CAMERA_OBJECT, CreateZoomCameraObjectClass );
+	TGObject::RegisterCreator( CT_SPACE_CAMERA, CreateSpaceCamera );
 
 	LightObjectClass::GetClassTable()->SetParent( BaseObjectClass::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( LightObjectClass::GetClassTable() );
@@ -1203,17 +1209,17 @@ void UtopiaModule::RegisterClasses( void ) {
 	ZoomCameraObjectClass::GetClassTable()->SetParent( SpaceCamera::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( ZoomCameraObjectClass::GetClassTable() );
 
-	TGObject::RegisterCreator( CAMERAMODE_TYPE, CreateCameraMode );
-	TGObject::RegisterCreator( IDEALCONTROLLEDCAMERAMODE_TYPE, CreateIdealControlledCameraMode );
-	TGObject::RegisterCreator( CHASECAMERAMODE_TYPE, CreateChaseCameraMode );
-	TGObject::RegisterCreator( TARGETCAMERAMODE_TYPE, CreateTargetCameraMode );
-	TGObject::RegisterCreator( ZOOMTARGETMODE_TYPE, CreateZoomTargetMode );
-	TGObject::RegisterCreator( MAPCAMERAMODE_TYPE, CreateMapCameraMode );
-	TGObject::RegisterCreator( DROPANDWATCHMODE_TYPE, CreateDropAndWatchMode );
-	TGObject::RegisterCreator( PLACEMENTWATCHMODE_TYPE, CreatePlacementWatchMode );
-	TGObject::RegisterCreator( LOCKEDPOSITIONMODE_TYPE, CreateLockedPositionMode );
-	TGObject::RegisterCreator( TORPCAMERAMODE_TYPE, CreateTorpCameraMode );
-	TGObject::RegisterCreator( PLACEBYDIRECTIONMODE_TYPE, CreatePlaceByDirectionMode );
+	TGObject::RegisterCreator( CT_CAMERA_MODE, CreateCameraMode );
+	TGObject::RegisterCreator( CT_IDEAL_CONTROLLED_CAMERA_MODE, CreateIdealControlledCameraMode );
+	TGObject::RegisterCreator( CT_CHASE_CAMERA_MODE, CreateChaseCameraMode );
+	TGObject::RegisterCreator( CT_TARGET_CAMERA_MODE, CreateTargetCameraMode );
+	TGObject::RegisterCreator( CT_ZOOM_TARGET_MODE, CreateZoomTargetMode );
+	TGObject::RegisterCreator( CT_MAP_CAMERA_MODE, CreateMapCameraMode );
+	TGObject::RegisterCreator( CT_DROP_AND_WATCH_MODE, CreateDropAndWatchMode );
+	TGObject::RegisterCreator( CT_PLACEMENT_WATCH_MODE, CreatePlacementWatchMode );
+	TGObject::RegisterCreator( CT_LOCKED_POSITION_MODE, CreateLockedPositionMode );
+	TGObject::RegisterCreator( CT_TORP_CAMERA_MODE, CreateTorpCameraMode );
+	TGObject::RegisterCreator( CT_PLACE_BY_DIRECTION_MODE, CreatePlaceByDirectionMode );
 
 	CameraMode::GetClassTable()->SetParent( TGEventHandlerObject::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( CameraMode::GetClassTable() );
@@ -1238,10 +1244,10 @@ void UtopiaModule::RegisterClasses( void ) {
 	PlaceByDirectionMode::GetClassTable()->SetParent( CameraMode::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( PlaceByDirectionMode::GetClassTable() );
 
-	TGObject::RegisterCreator( SCRIPTOBJECT_TYPE, CreateScriptObject );
-	TGObject::RegisterCreator( GAME_TYPE, CreateGame );
-	TGObject::RegisterCreator( EPISODE_TYPE, CreateEpisode );
-	TGObject::RegisterCreator( MISSION_TYPE, CreateMission );
+	TGObject::RegisterCreator( CT_SCRIPT_OBJECT, CreateScriptObject );
+	TGObject::RegisterCreator( CT_GAME, CreateGame );
+	TGObject::RegisterCreator( CT_EPISODE, CreateEpisode );
+	TGObject::RegisterCreator( CT_MISSION, CreateMission );
 
 	ScriptObject::GetClassTable()->SetParent( TGEventHandlerObject::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( ScriptObject::GetClassTable() );
@@ -1252,11 +1258,11 @@ void UtopiaModule::RegisterClasses( void ) {
 	Mission::GetClassTable()->SetParent( ScriptObject::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( Mission::GetClassTable() );
 
-	TGObject::RegisterCreator( MULTIPLAYERGAME_TYPE, CreateMultiplayerGame );
-	TGObject::RegisterCreator( NETFILE_TYPE, CreateNetFile );
-	TGObject::RegisterCreator( GAMESPY_TYPE, CreateGameSpyObject );
-	TGObject::RegisterCreator( SERVERLISTEVENT_TYPE, CreateServerListEvent );
-	TGObject::RegisterCreator( SORTSERVERLISTEVENT_TYPE, CreateSortServerListEvent );
+	TGObject::RegisterCreator( CT_MULTIPLAYER_GAME, CreateMultiplayerGame );
+	TGObject::RegisterCreator( CT_NET_FILE, CreateNetFile );
+	TGObject::RegisterCreator( CT_GAMESPY, CreateGameSpyObject );
+	TGObject::RegisterCreator( CT_SERVER_LIST_EVENT, CreateServerListEvent );
+	TGObject::RegisterCreator( CT_SORT_SERVER_LIST_EVENT, CreateSortServerListEvent );
 
 	MultiplayerGame::GetClassTable()->SetParent( Game::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( MultiplayerGame::GetClassTable() );
@@ -1266,15 +1272,15 @@ void UtopiaModule::RegisterClasses( void ) {
 	GameSpy::GetClassTable()->SetParent( TGEventHandlerObject::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( GameSpy::GetClassTable() );
 
-	TGObject::RegisterCreator( WAYPOINTEVENT_TYPE, CreateWaypointEvent );
-	TGObject::RegisterCreator( SETFLOATVAREVENT_TYPE, CreateSetFloatVarEvent );
-	TGObject::RegisterCreator( SAYLINEEVENT_TYPE, CreateSayLineEvent );
-	TGObject::RegisterCreator( RETICLEMANAGERWINDOW_TYPE, CreateReticleManagerWindow );
+	TGObject::RegisterCreator( CT_WAYPOINT_EVENT, CreateWaypointEvent );
+	TGObject::RegisterCreator( CT_SET_FLOAT_VAR_EVENT, CreateSetFloatVarEvent );
+	TGObject::RegisterCreator( CT_SAY_LINE_EVENT, CreateSayLineEvent );
+	TGObject::RegisterCreator( CT_RETICLE_MANAGER_WINDOW, CreateReticleManagerWindow );
 
 	ReticleManagerWindow::GetClassTable()->SetParent( TGPane::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( ReticleManagerWindow::GetClassTable() );
 
-	TGObject::RegisterCreator( MAPWINDOW_TYPE, CreateMapWindow );
+	TGObject::RegisterCreator( CT_MAP_MODE_WINDOW, CreateMapWindow );
 
 	MapWindow::GetClassTable()->SetParent( MainWindow::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( MapWindow::GetClassTable() );
@@ -2637,7 +2643,7 @@ void UtopiaModule::RenderDefaultCamera( void ) {
 		}
 		camera->Click();
 		g_kIconManager.Draw();
-		camera->Unknown7E81B0();
+		camera->SwapBuffers();
 	}
 }
 
@@ -2719,12 +2725,12 @@ void UtopiaModule::SetLoadFromFileName( char *name ) {
 		}
 		loadFromFileName = new char[strlen( name ) + 1];
 		strcpy( loadFromFileName, name );
-	} else if ( unknown38 != NULL ) {
+	} else if ( lastSaveFileName != NULL ) {
 		if ( loadFromFileName != NULL ) {
 			delete loadFromFileName;
 		}
-		loadFromFileName = new char[strlen( unknown38 ) + 1];
-		strcpy( loadFromFileName, unknown38 );
+		loadFromFileName = new char[strlen( lastSaveFileName ) + 1];
+		strcpy( loadFromFileName, lastSaveFileName );
 	}
 }
 
@@ -2743,12 +2749,12 @@ void UtopiaModule::SetInternalLoadFileName( char *name ) {
 		}
 		internalLoadFileName = new char[strlen( name ) + 1];
 		strcpy( internalLoadFileName, name );
-	} else if ( unknown38 != NULL ) {
+	} else if ( lastSaveFileName != NULL ) {
 		if ( internalLoadFileName != NULL ) {
 			delete internalLoadFileName;
 		}
-		internalLoadFileName = new char[strlen( unknown38 ) + 1];
-		strcpy( internalLoadFileName, unknown38 );
+		internalLoadFileName = new char[strlen( lastSaveFileName ) + 1];
+		strcpy( internalLoadFileName, lastSaveFileName );
 	}
 }
 
@@ -2769,8 +2775,8 @@ bool UtopiaModule::SaveMissionState( char *name ) {
 	strcat( path, name );
 	strcat( path, ".msv" );
 	TGStream stream;
-	stream.VirtualSlot00( path, "wb" );
-	if ( stream.VirtualSlot58() != 0 ) {
+	stream.Open( path, "wb" );
+	if ( stream.GetErrorCode() != 0 ) {
 		return false;
 	}
 	if ( PyEmbed::StartSave( &stream ) ) {
@@ -2800,8 +2806,8 @@ bool UtopiaModule::LoadMissionState( char *name ) {
 	strcat( path, name );
 	strcat( path, ".msv" );
 	TGStream stream;
-	stream.VirtualSlot00( path, "rb" );
-	if ( stream.VirtualSlot58() != 0 ) {
+	stream.Open( path, "rb" );
+	if ( stream.GetErrorCode() != 0 ) {
 		return false;
 	}
 	bool success = true;
@@ -2859,9 +2865,9 @@ void UtopiaModule::ProcessSave( void ) {
 		objects->GetNext( pos, id, object );
 
 		// An event from a damageable object without a model is not saved.
-		if ( object->IsTypeOf( TGEVENT_TYPE ) ) {
+		if ( object->IsTypeOf( CT_TGEVENT ) ) {
 			TGObject *source = ( (TGEvent *)object )->GetSource();
-			if ( source != NULL && source->IsTypeOf( DAMAGEABLEOBJECT_TYPE ) && ( (DamageableObject *)source )->GetLODModelName() == NULL ) {
+			if ( source != NULL && source->IsTypeOf( CT_DAMAGEABLE_OBJECT ) && ( (DamageableObject *)source )->GetLODModelName() == NULL ) {
 				( (TGEvent *)object )->SetNotSaved( true );
 			}
 		}
@@ -2870,7 +2876,7 @@ void UtopiaModule::ProcessSave( void ) {
 		TGObject::Log( text );
 		object->GetClassName();	// BUG: redundant: the class name is fetched again and not used
 
-		if ( object->IsTypeOf( CHARACTERCLASS_TYPE ) ) {
+		if ( object->IsTypeOf( CT_CHARACTER ) ) {
 			CharacterClass *character = (CharacterClass *)object;
 			SetClass *set = character->GetContainingSet();
 			if ( set != NULL ) {
@@ -2885,7 +2891,7 @@ void UtopiaModule::ProcessSave( void ) {
 			TGObject::Log( text );
 		}
 
-		if ( object->IsTypeOf( BASEOBJECTCLASS_TYPE ) && !object->IsTypeOf( PLACEMENTOBJECT_TYPE ) && !object->IsTypeOf( PROXIMITYCHECK_TYPE ) ) {
+		if ( object->IsTypeOf( CT_BASE_OBJECT ) && !object->IsTypeOf( CT_PLACEMENT ) && !object->IsTypeOf( CT_PROXIMITY_CHECK ) ) {
 			BaseObjectClass *baseObject = (BaseObjectClass *)object;
 			SetClass *set = baseObject->GetContainingSet();
 			if ( set != NULL ) {
@@ -2901,9 +2907,9 @@ void UtopiaModule::ProcessSave( void ) {
 
 	TGBufferedFileStream file( 0x100000 );
 	bool saved = false;
-	file.VirtualSlot00( saveToFileName, "wb" );
-	if ( file.VirtualSlot58() == 0 ) {
-		file.VirtualSlot11( "UtopiaSV" );
+	file.Open( saveToFileName, "wb" );
+	if ( file.GetErrorCode() == 0 ) {
+		file.WriteAllocatedString( "UtopiaSV" );
 		file.WriteFloat( SAVE_VERSION );
 		file.WriteFloat( friendlyFireTolerance );
 		file.WriteFloat( currentFriendlyFire );
@@ -2915,40 +2921,40 @@ void UtopiaModule::ProcessSave( void ) {
 			file.WriteInt( maxTorpedoLoad[i] );
 			file.WriteInt( currentStarbaseTorpedoLoad[i] );
 		}
-		file.VirtualSlot11( gameName );
-		file.VirtualSlot11( gamePath );
-		file.VirtualSlot11( dataPath );
-		file.VirtualSlot11( unknown20 );
-		file.VirtualSlot11( unknown24 );
+		file.WriteAllocatedString( gameName );
+		file.WriteAllocatedString( gamePath );
+		file.WriteAllocatedString( dataPath );
+		file.WriteAllocatedString( unknown20 );
+		file.WriteAllocatedString( unknown24 );
 
 		if ( PyEmbed::StartSave( &file ) &&
-			TGTimer::SaveTimers( &file ) &&
-			g_kLocalizationManager.WriteToStream( &file ) &&
-			g_kTimerManager.WriteToStream( &file ) &&
-			g_kRealtimeTimerManager.WriteToStream( &file ) &&
-			TGEvent::SaveEvents( &file ) &&
-			g_kEventManager.WriteToStream( &file ) &&
-			g_kLODModelManager.WriteToStream( &file ) &&
-			g_kTGActionManager.WriteToStream( &file ) &&
-			g_kSoundManager.WriteToStream( &file ) &&
-			g_kMusicManager.WriteToStream( &file ) &&
+			TGTimer::SerializeCollection( &file ) &&
+			g_kLocalizationManager.Serialize( &file ) &&
+			g_kTimerManager.Serialize( &file ) &&
+			g_kRealtimeTimerManager.Serialize( &file ) &&
+			TGEvent::SerializeCollection( &file ) &&
+			g_kEventManager.Serialize( &file ) &&
+			g_kLODModelManager.Serialize( &file ) &&
+			g_kTGActionManager.Serialize( &file ) &&
+			g_kSoundManager.Serialize( &file ) &&
+			g_kMusicManager.Serialize( &file ) &&
 			TGSoundRegion::SaveRegions( &file ) &&
-			g_kRootWindow.WriteToStream( &file ) &&
-			g_kMovieManager.WriteToStream( &file ) &&
-			g_kInputManager.WriteToStream( &file ) &&
+			g_kRootWindow.Serialize( &file ) &&
+			g_kMovieManager.Serialize( &file ) &&
+			g_kInputManager.Serialize( &file ) &&
 			TGParagraph::WriteCursorTimer( &file ) ) {
 			Game *game = Game::GetCurrentGame();
 			file.WriteBool( game != NULL );
-			if ( ( game == NULL || game->WriteToStream( &file ) ) &&
-				g_kSetManager.WriteToStream( &file ) &&
+			if ( ( game == NULL || game->Serialize( &file ) ) &&
+				g_kSetManager.Serialize( &file ) &&
 				PlacementObject::SaveStatics( &file ) &&
 				CameraMode::SaveModes( &file ) &&
-				g_kModelPropertyManager.WriteToStream( &file ) &&
+				g_kModelPropertyManager.Serialize( &file ) &&
 				ObjectGroup::SaveGroups( &file ) &&
 				TGCondition::SaveConditions( &file ) &&
-				aiManager.WriteToStream( &file ) &&
-				g_kAnimationManager.WriteToStream( &file ) &&
-				g_kFocusManager.WriteToStream( &file ) &&
+				aiManager.Serialize( &file ) &&
+				g_kAnimationManager.Serialize( &file ) &&
+				g_kFocusManager.Serialize( &file ) &&
 				PyEmbed::SaveModules( &file, "scripts" ) &&
 				SensorSubsystem::WriteStatics( &file ) &&
 				LensFlare::SaveStatics( &file ) &&
@@ -2966,12 +2972,13 @@ void UtopiaModule::ProcessSave( void ) {
 				SetClass *renderedSet = g_kSetManager.GetRenderedSet();
 				if ( renderedSet != NULL ) {
 					file.WriteID( renderedSet->GetObjID() );
-					file.WriteID( TGObject::GetSavedID( renderedSet->GetActiveCamera() ) );
+					CameraObjectClass *camera = renderedSet->GetActiveCamera();
+					file.WriteID( camera != NULL ? camera->GetObjID() : 0 );
 				} else {
 					file.WriteID( 0 );
 				}
-				g_kInterfaceModule.WriteToStream( &file );
-				captainName.WriteToStream( &file );
+				g_kInterfaceModule.Serialize( &file );
+				captainName.Serialize( &file );
 
 				int viewscreenOn;
 				if ( PyEmbed::CallFunction( "MissionLib", "IsViewscreenOn", "i", &viewscreenOn, NULL, 0 ) == -1 ) {
@@ -2990,11 +2997,11 @@ void UtopiaModule::ProcessSave( void ) {
 	if ( !saved ) {
 		remove( saveToFileName );
 	} else {
-		if ( unknown38 != NULL ) {
-			delete unknown38;
+		if ( lastSaveFileName != NULL ) {
+			delete lastSaveFileName;
 		}
-		unknown38 = new char[strlen( saveToFileName ) + 1];
-		strcpy( unknown38, saveToFileName );
+		lastSaveFileName = new char[strlen( saveToFileName ) + 1];
+		strcpy( lastSaveFileName, saveToFileName );
 	}
 	delete saveToFileName;
 	saveToFileName = NULL;
@@ -3048,9 +3055,9 @@ void UtopiaModule::WriteTempMissionSaves( TGStream *stream ) {
 		}
 	}
 	long endPos = stream->GetPos();
-	stream->VirtualSlot55( countPos, 0 );
+	stream->SetPos( countPos, 0 );
 	stream->WriteInt( count );
-	stream->VirtualSlot55( endPos, 0 );
+	stream->SetPos( endPos, 0 );
 }
 
 /*
@@ -3075,9 +3082,9 @@ void UtopiaModule::WriteTempMissionSave( TGStream *stream, char *fileName ) {
 	strcat( path, fileName );
 
 	TGStream file;
-	file.VirtualSlot00( path, "rb" );
+	file.Open( path, "rb" );
 	int length = file.GetLength();
-	stream->VirtualSlot11( fileName );
+	stream->WriteAllocatedString( fileName );
 	stream->WriteInt( length );
 	char *buffer = new char[file.GetLength()];
 	file.Read( buffer, file.GetLength() );
@@ -3135,8 +3142,8 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 	long renderedSetID = 0;
 	long cameraID = 0;
 	bool viewscreenOn = false;
-	file.VirtualSlot00( internalLoadFileName, "rb" );
-	if ( file.VirtualSlot58() == 0 ) {
+	file.Open( internalLoadFileName, "rb" );
+	if ( file.GetErrorCode() == 0 ) {
 		// BUG: redundant: the log file's name is built, and never used
 		char logName[256];
 		strcpy( logName, "LoadFile-" );
@@ -3151,7 +3158,7 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 		}
 
 		// BUG: the tag read is never freed
-		char *tag = file.VirtualSlot10( strlen( "UtopiaSV" ) + 16 );
+		char *tag = file.ReadAllocatedString( strlen( "UtopiaSV" ) + 16 );
 		if ( tag == NULL || strcmp( tag, "UtopiaSV" ) != 0 ) {
 			ModalDialogWindow *dialog = (ModalDialogWindow *)TopWindow::GetTopWindow()->FindMainWindow( MWT_MODAL_DIALOG );
 			TGLocalizationDatabase *database = g_kLocalizationManager.Load( "data/TGL/Options.TGL", true );
@@ -3167,9 +3174,9 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 			g_kRootWindow.GetMouseCursor()->SetNotVisible( true );
 			g_kMovieManager.LoadForcedMovie( "data/Movies/Loading.bik" );
 			g_kMovieManager.PlayForcedMovieFrame();
-			TGModule::CallVirtualSlots03And04();
+			TGModule::CallPreUnloadAndUnload();
 			g_kImageManager.SetRenderer( UtopiaApp::GetRenderer() );
-			TGModule::CallVirtualSlot01();
+			TGModule::CallLoad();
 			if ( PyEmbed::CallFunction( "MainMenu.mainmenu", "StopBackgroundMovies", NULL, NULL, NULL, 0 ) == -1 ) {
 				PyErr_Print();
 			}
@@ -3214,11 +3221,11 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 				currentStarbaseTorpedoLoad[i] = file.ReadInt();
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			gameName = file.VirtualSlot10( -1 );
-			gamePath = file.VirtualSlot10( -1 );
-			dataPath = file.VirtualSlot10( -1 );
-			char *episode = file.VirtualSlot10( -1 );
-			char *mission = file.VirtualSlot10( -1 );
+			gameName = file.ReadAllocatedString( -1 );
+			gamePath = file.ReadAllocatedString( -1 );
+			dataPath = file.ReadAllocatedString( -1 );
+			char *episode = file.ReadAllocatedString( -1 );
+			char *mission = file.ReadAllocatedString( -1 );
 			g_kMovieManager.PlayForcedMovieFrame();
 			if ( episode != NULL ) {
 				LoadEpisodeSounds( episode, mission );
@@ -3237,15 +3244,15 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( !g_kLocalizationManager.ReadFromStream( &file ) ) {
+			if ( !g_kLocalizationManager.UnSerialize( &file ) ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( !g_kTimerManager.ReadFromStream( &file ) ) {
+			if ( !g_kTimerManager.UnSerialize( &file ) ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( !g_kRealtimeTimerManager.ReadFromStream( &file ) ) {
+			if ( !g_kRealtimeTimerManager.UnSerialize( &file ) ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
@@ -3253,11 +3260,11 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( !g_kEventManager.ReadFromStream( &file ) ) {
+			if ( !g_kEventManager.UnSerialize( &file ) ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( !g_kLODModelManager.ReadFromStream( &file ) ) {
+			if ( !g_kLODModelManager.UnSerialize( &file ) ) {
 				goto fileRead;
 			}
 			// The action manager, the sound manager and the music.
@@ -3283,11 +3290,11 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( !g_kMovieManager.ReadFromStream( &file ) ) {
+			if ( !g_kMovieManager.UnSerialize( &file ) ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( !g_kInputManager.ReadFromStream( &file ) ) {
+			if ( !g_kInputManager.UnSerialize( &file ) ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
@@ -3296,11 +3303,11 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 			}
 			// The game, when there was one.
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( file.ReadBool() && TGObject::LoadObject( &file, 0 ) == NULL ) {
+			if ( file.ReadBool() == true && TGObject::LoadObject( &file, 0 ) == NULL ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( !g_kSetManager.ReadFromStream( &file ) ) {
+			if ( !g_kSetManager.UnSerialize( &file ) ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
@@ -3312,7 +3319,7 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( !g_kModelPropertyManager.ReadFromStream( &file ) ) {
+			if ( !g_kModelPropertyManager.UnSerialize( &file ) ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
@@ -3324,15 +3331,15 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( !aiManager.ReadFromStream( &file ) ) {
+			if ( !aiManager.UnSerialize( &file ) ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( !g_kAnimationManager.ReadFromStream( &file ) ) {
+			if ( !g_kAnimationManager.UnSerialize( &file ) ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( !g_kFocusManager.ReadFromStream( &file ) ) {
+			if ( !g_kFocusManager.UnSerialize( &file ) ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
@@ -3370,8 +3377,8 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 			} else {
 				cameraID = 0;
 			}
-			g_kInterfaceModule.ReadFromStream( &file );
-			captainName.ReadFromStream( &file );
+			g_kInterfaceModule.UnSerialize( &file );
+			captainName.UnSerialize( &file );
 			viewscreenOn = file.ReadBool();
 			g_kMovieManager.PlayForcedMovieFrame();
 			ReadTempMissionSaves( &file );
@@ -3424,7 +3431,7 @@ fileRead:
 			for ( pass = 0; pass < 3; pass++ ) {
 				g_kMovieManager.PlayForcedMovieFrame();
 				TGObject::Log( "Fixing up TGObjects\n" );
-				if ( TGObject::FixUpLoadedObjects() ) {
+				if ( TGObject::FixUpLoadedObjects() == true ) {
 					break;
 				}
 			}
@@ -3480,7 +3487,7 @@ fixedUpDone:
 
 			if ( !fixedUp ) {
 				// Forget what was read without deleting it.
-				g_kRootWindow.Unknown728D90();
+				g_kRootWindow.ForgetAll();
 				g_kFontManager.ForgetAll();
 				g_kIconManager.ForgetAll();
 				TGParagraph::ClearCursor();
@@ -3497,20 +3504,20 @@ fixedUpDone:
 				PyEmbed::UnloadModule( "MainMenu.mainmenu" );
 				PyEmbed::UnloadModule( "FontsAndIcons" );
 				PyEmbed::GetModule( "FontsAndIcons", false );
-				TGModule::CallVirtualSlots03And04();
-				TGModule::CallVirtualSlot01();
+				TGModule::CallPreUnloadAndUnload();
+				TGModule::CallLoad();
 			} else {
-				if ( unknown38 != NULL ) {
-					delete unknown38;
+				if ( lastSaveFileName != NULL ) {
+					delete lastSaveFileName;
 				}
-				unknown38 = new char[strlen( internalLoadFileName ) + 1];
-				strcpy( unknown38, internalLoadFileName );
+				lastSaveFileName = new char[strlen( internalLoadFileName ) + 1];
+				strcpy( lastSaveFileName, internalLoadFileName );
 			}
 			delete internalLoadFileName;
 			internalLoadFileName = NULL;
 
 			CameraObjectClass::SetAllRenderers( g_kSystemWrapper.GetRenderer() );
-			g_kRootWindow.VirtualSlot60();
+			g_kRootWindow.ReleasePolys();
 			g_kRootWindow.Layout();
 			TopWindow *topWindow = TopWindow::GetTopWindow();
 			MainWindow *options = topWindow->FindMainWindow( MWT_OPTIONS );
@@ -3621,7 +3628,7 @@ file in the temporary folder.
 // FUNCTION: STBC 0x00445bc0
 void UtopiaModule::ReadTempMissionSaves( TGStream *stream ) {
 	for ( int count = stream->ReadInt(); count > 0; count-- ) {
-		char *fileName = stream->VirtualSlot10( -1 );
+		char *fileName = stream->ReadAllocatedString( -1 );
 		ReadTempMissionSave( stream, fileName );
 		delete fileName;
 	}
@@ -3659,7 +3666,7 @@ void UtopiaModule::ReadTempMissionSave( TGStream *stream, char *fileName ) {
 	strcat( path, fileName );
 
 	TGStream file;
-	file.VirtualSlot00( path, "wb" );
+	file.Open( path, "wb" );
 	file.Write( buffer, length );
 	file.Close();
 	delete buffer;
@@ -3808,14 +3815,14 @@ void UtopiaModule::TerminateGameSpy( void ) {
 
 /*
 ================
-UtopiaModule::VirtualSlot06
+UtopiaModule::ReleaseRenderer
 
 Before the display mode changes: lets go of the renderer everywhere.
 ================
 */
 // FUNCTION: STBC 0x00446050
-void UtopiaModule::VirtualSlot06( void ) {
-	NiImage::RemoveRenderer( UtopiaApp::GetRenderer() );
+void UtopiaModule::ReleaseRenderer( void ) {
+	NiImage::DeleteRendererFromPreloadList( UtopiaApp::GetRenderer() );
 	UtopiaApp::SetRenderer( NULL );
 	g_kSystemWrapper.SetRenderer( NULL );
 	CameraObjectClass::SetAllRenderers( NULL );
@@ -3824,7 +3831,7 @@ void UtopiaModule::VirtualSlot06( void ) {
 
 /*
 ================
-UtopiaModule::VirtualSlot07
+UtopiaModule::AttachRenderer
 
 After the display mode changes: hands the new renderer (the argument)
 everywhere, lets the card's script force Z buffering, and reloads the
@@ -3833,20 +3840,20 @@ icons.
 */
 // FUNCTION: STBC 0x00446180
 // PARKED: register/schedule: retail loads device->name after the GetRenderer call, between it and the bit-depth slot call; this source loads it after the comparison
-void UtopiaModule::VirtualSlot07( int argument ) {
+void UtopiaModule::AttachRenderer( int argument ) {
 	NiD3DRender *renderer = (NiD3DRender *)argument;
-	NiImage::RemoveRenderer( renderer );
-	NiImage::AddRenderer( renderer );
+	NiImage::DeleteRendererFromPreloadList( renderer );
+	NiImage::AddRendererToPreloadList( renderer );
 	g_kSystemWrapper.SetRenderer( renderer );
 	UtopiaApp::SetRenderer( renderer );
 	CameraObjectClass::SetAllRenderers( renderer );
 	g_kImageManager.SetRenderer( renderer );
 	if ( renderer != NULL ) {
-		Ni3DDeviceDesc *device = renderer->Unknown7C2EE0();
+		Ni3DDeviceDesc *device = renderer->GetCurrentDeviceDesc();
 		int forceZBuffering;
-		PyEmbed::CallFunction( "MainMenu.CardSpecificSetup", "ForceZBuffering", "i", &forceZBuffering, "(si)", device->name, UtopiaApp::GetRenderer()->VirtualSlot21() > 16 );
+		PyEmbed::CallFunction( "MainMenu.CardSpecificSetup", "ForceZBuffering", "i", &forceZBuffering, "(si)", device->name, UtopiaApp::GetRenderer()->GetBackbufferBitsPerPixel() > 16 );
 		if ( forceZBuffering ) {
-			renderer->Unknown7C1400( false );
+			renderer->SetWBuffering( false );
 		}
 	}
 	g_kIconManager.ReloadIconGroups();

@@ -36,7 +36,7 @@ class TGObject;
 #define SHIELD_LEVEL_STEP		0.05f
 
 // GetObjType's value for a ShieldsDisplay (the type its Cast checks).
-#define SHIELDSDISPLAY_TYPE		0x80FF
+#define CT_SHIELDS_DISPLAY		0x80FF
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00545930 ??_GShieldsDisplay@@UAEPAXI@Z
@@ -52,10 +52,10 @@ public:
 	// FUNCTION: STBC 0x00545960 ??1ShieldsDisplay@@UAE@XZ
 	virtual			~ShieldsDisplay( void ) {}
 	// FUNCTION: STBC 0x00545880 ?GetObjType@ShieldsDisplay@@UAEHXZ
-	virtual int		GetObjType( void ) { return SHIELDSDISPLAY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_SHIELDS_DISPLAY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x005458f0 ?GetClassName@ShieldsDisplay@@UAEPADXZ
@@ -104,7 +104,7 @@ ShieldsDisplay::IsTypeOf
 */
 // FUNCTION: STBC 0x00545890 ?IsTypeOf@ShieldsDisplay@@UAE_NH@Z
 inline bool ShieldsDisplay::IsTypeOf( int type ) {
-	if ( type == SHIELDSDISPLAY_TYPE ) {
+	if ( type == CT_SHIELDS_DISPLAY ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );

@@ -1,7 +1,7 @@
 0x829860 0x46B415  # NiOBBox::TestIntersection: /Od 100/100 with Gamebryo names, same callees (Dot, GetVelocity, GetDeltaTime)
 0x82A440 0x46C2F5  # NiOBBox::FindIntersection: /Od statements and frame identical, the switch table aside
-0x7D0F90 0x5212A1  # NiD3DLightEntry::Update: /Od 100/100 (D3DLightState.cpp), same callees
-0x7D1570 0x5218E2  # NiD3DLightManager::UpdateLights: /Od 100/100, closed the release match
+0x7D0F90 0x5212A1  # D3DLightState::LightObj::Update: /Od 100/100 (D3DLightState.cpp), same callees
+0x7D1570 0x5218E2  # D3DLightState::UpdateLights: /Od 100/100, closed the release match
 0x7E7DB0 0x4259BE  # NiCamera::~NiCamera: search hit, /Od 100/100 in the unit's file
 0x7E2C40 0x418C5C  # NiRender::NiRender: search hit, /Od 100/100 in the unit's file
 0x802080 0x4456AB  # NiMultiTextureProperty::NiMultiTextureProperty: search hit, /Od 100/100 in the unit's file
@@ -11,8 +11,394 @@
 0x832C30 0x4D21BE  # NiBezierPatch::CreateSets: search hit in the unit's file, statements identical once the texture flag is or'ed (release MATCH)
 0x7F2E30 0x434D76  # NiTriShape::ReallocateVertexArrays: search hit in the unit's file, its asserts (NiTriShape.cpp 558-580); release MATCH from its statements
 0x7F27B0 0x434330  # NiTriShape::CollapseVertices: search hit in the unit's file; release MATCH from its statements
-0x7C0160 0x50DB40  # NiD3DRender::SelectDevice: search hit in the unit's file; statements identical after the rewrite (the tool reads past its jump table into the next function)
-0x7D5B30 0x52FF24  # NiD3DTextureManager::Unknown7D5B30: search hit in the unit's file; release MATCH from its statements
-0x7D5640 0x52FADA  # NiD3DTextureManager::Unknown7D5640: called by 0x52FF24 where retail's caller calls 0x7D5640; /Od identical
-0x7D5910 0x52FE5F  # NiD3DTextureManager::Unknown7D5910: its assert (D3DTextureManager.cpp 1057), the same eviction loop
-0x7D57F0 0x52FCA9  # NiD3DTextureManager::Unknown7D57F0: called by 0x52FE5F as retail's 0x7D5910 calls it; /Od statements identical
+0x7C0160 0x50DB40  # NiD3DRender::GetCompatibleDeviceDesc: search hit in the unit's file; statements identical after the rewrite (the tool reads past its jump table into the next function)
+0x7D5B30 0x52FF24  # D3DLRUTextureManager::GetDestinationTextureSurface: search hit in the unit's file; release MATCH from its statements
+0x7D5640 0x52FADA  # D3DLRUTextureManager::FindCooptableTextureSurface: called by 0x52FF24 where retail's caller calls 0x7D5640; /Od identical
+0x7D5910 0x52FE5F  # D3DLRUTextureManager::ReplaceExistingTextureSurfaces: its assert (D3DTextureManager.cpp 1057), the same eviction loop
+0x7D57F0 0x52FCA9  # D3DLRUTextureManager::FindTextureToEvict: called by 0x52FE5F as retail's 0x7D5910 calls it; /Od statements identical
+0x851620 0x4F7CD9  # NiBezierPatch::Unknown851620: frame-masked search hit (98.2%), the evaluators' run in table order; /Od identical after the declaration order, release MATCH
+0x852130 0x4F8862  # NiBezierPatch::Unknown852130: frame-masked search hit (93.8%); /Od identical with the component local, release MATCH
+0x8524D0 0x4F8ADC  # NiBezierPatch::Unknown8524D0: the evaluator after 0x4F8862 in the debug run, as in the table; /Od identical, release MATCH
+0x852CD0 0x4F94B0  # NiBezierPatch::Unknown852CD0: frame-masked search hit (98.4%); /Od identical, release MATCH
+0x853870 0x4FA1B8  # NiBezierPatch::Unknown853870: frame-masked search hit (92.9%); /Od identical with the component local, release MATCH
+0x853C20 0x4FA47A  # NiBezierPatch::Unknown853C20: the last evaluator of the debug run, as in the table; /Od identical, release MATCH
+0x7DFE40 0x40D346  # NiRawImageData::ConvertColorkeyToAlpha: in the unit's file (ret 0x24, DamageTool's ConvertColorkeyToAlpha); /Od identical after the rewrite, release MATCH
+0x7C0700 0x513140  # Ni3DDeviceDesc::operator=: frame-masked search hit (96.4%); /Od identical with the GUID's memcpy and the GetSize() loop, release MATCH (byte-neutral)
+0x7B0330 0x49F6FF  # NiParticleSystemController::UpdateParticles: search hit in NiPSysController.cpp (assert dT >= 0.0f), /Od 98.0% masked (retail's SetScale sign branch aside)
+0x7E0590 0x40E04C  # NiRawImageData::GetViewerStrings: the unit's file, /Od identical (release wall: NiTArray's inline costs)
+0x7A4480 0x490284  # NiKeyframeManager::LinkObject: vtable pair; /Od identical but for the controller index, where retail's one scaled index keeps the shared k (comment at the code)
+# sdkdebug.py search --all-unpaired, 2026-11-29: its clear hits at 98% masked or more (5 points ahead of the next
+# candidate, a debug function no other pair holds) and the functions whose /Od body sits at one debug address only;
+# `map --pairs` with them added reports no contradiction with its own pairs
+0x7DC210 0x414986  # NiAVObject::~NiAVObject: search 99% masked, 99% with frame slots, next 72%, in our unit's file
+0x7DC390 0x414AA3  # NiAVObject::GetProperty: search 100% masked, 100% with frame slots, next 84%, in our unit's file
+0x7DC490 0x414BA5  # NiAVObject::RemoveProperty: search 100% masked, 100% with frame slots, next 84%, in our unit's file
+0x7DC5C0 0x414CC8  # NiAVObject::Update: search 100% masked, 100% with frame slots, next 73%, in our unit's file
+0x7DC690 0x414DEF  # NiAVObject::UpdateProperties: search 100% masked, 100% with frame slots, next 82%, in our unit's file
+0x7DC7B0 0x414F07  # NiAVObject::PushLocalProperties: search 100% masked, 89% with frame slots, next 66%, in our unit's file
+0x7DC950 0x41509F  # NiAVObject::UpdateEffects: search 100% masked, 100% with frame slots, next 75%, in our unit's file
+0x7DCB80 0x4152D7  # NiAVObject::CullShow: search 100% masked, 100% with frame slots, next 56%, in our unit's file
+0x7D8EC0 0x40A75E  # NiAccumulator::NiAccumulator: search 100% masked, 100% with frame slots, next 94%, in our unit's file
+0x7F7EA0 0x43AD5E  # NiBSPNode::UpdateWorldPlane: search 100% masked, 100% with frame slots, next 68%, in our unit's file
+0x79C720 0x486B71  # NiBezFloatKey::Interpolate: search 100% masked, 100% with frame slots, next 72%
+0x79C7D0 0x486CC8  # NiBezFloatKey::LoadBinary: search 100% masked, 100% with frame slots, next 88%
+0x79C9C0 0x486F4A  # NiBezPosKey::Equal: search 100% masked, 100% with frame slots, next 72%
+0x79CA40 0x486FC6  # NiBezPosKey::Copy: search 100% masked, 100% with frame slots, next 75%
+0x79CF70 0x487438  # NiBezPosKey::LoadBinary: search 100% masked, 100% with frame slots, next 90%
+0x79CFA0 0x48746F  # NiBezPosKey::Save: search 100% masked, 100% with frame slots, next 72%
+0x79D200 0x4877CB  # NiBezRotKey::Interpolate: search 100% masked, 100% with frame slots, next 93%
+0x79D230 0x487810  # NiBezRotKey::FillDerivedValues: search 98% masked, 98% with frame slots, next 58%
+0x84CBB0 0x4F2989  # NiBezierCylinder::NiBezierCylinder: search 100% masked, 100% with frame slots, next 65%, in our unit's file
+0x84CCC0 0x4F2AD7  # NiBezierCylinder::~NiBezierCylinder: search 100% masked, 100% with frame slots, next 91%, in our unit's file
+0x84CD10 0x4F2B73  # NiBezierCylinder::AllocatePowers: search 100% masked, 100% with frame slots, next 58%, in our unit's file
+0x84CD60 0x4F2C0B  # NiBezierCylinder::ComputeBinomials: search 100% masked, 100% with frame slots, next 29%, in our unit's file
+0x82E530 0x4D5992  # NiBezierMesh::~NiBezierMesh: search 100% masked, 100% with frame slots, next 72%, in our unit's file
+0x82F400 0x4D6A5C  # NiBezierMesh::Unknown82F400: search 98% masked, 98% with frame slots, next 91%, in our unit's file
+0x8329C0 0x4D1DB7  # NiBezierPatch::~NiBezierPatch: search 100% masked, 100% with frame slots, next 49%, in our unit's file
+0x851210 0x4F7735  # NiBezierPatch::UpdateWorldSets: search 100% masked, 100% with frame slots, next 40%
+0x851620 0x4F7CD9  # NiBezierPatch::Unknown851620: search 100% masked, 68% with frame slots, next 76%
+0x852130 0x4F8862  # NiBezierPatch::Unknown852130: search 100% masked, 71% with frame slots, next 76%
+0x8524D0 0x4F8ADC  # NiBezierPatch::Unknown8524D0: search 100% masked, 65% with frame slots, next 68%
+0x852CD0 0x4F94B0  # NiBezierPatch::Unknown852CD0: search 100% masked, 69% with frame slots, next 76%
+0x853870 0x4FA1B8  # NiBezierPatch::Unknown853870: search 100% masked, 71% with frame slots, next 76%
+0x853C20 0x4FA47A  # NiBezierPatch::Unknown853C20: search 100% masked, 59% with frame slots, next 64%
+0x842640 0x4E8A22  # NiBezierRectangle::~NiBezierRectangle: search 100% masked, 100% with frame slots, next 91%, in our unit's file
+0x842690 0x4E8ABE  # NiBezierRectangle::SetNeighbor: search 100% masked, 100% with frame slots, next 94%, in our unit's file
+0x8355D0 0x4DB489  # NiBezierTriangle::SetNeighbor: search 100% masked, 100% with frame slots, next 94%, in our unit's file
+0x7F6BB0 0x439995  # NiBillboardNode::UpdateDownwardPass: search 100% masked, 100% with frame slots, next 75%, in our unit's file
+0x7F6EC0 0x439C16  # NiBillboardNode::IsEqual: search 100% masked, 100% with frame slots, next 89%, in our unit's file
+0x86EC10 0x5555B0  # NiBinaryStream::~NiBinaryStream: search 100% masked, 100% with frame slots, next 94%
+0x8122C0 0x458500  # NiBound::NiBound: search 100% masked, 100% with frame slots, next 81%, in our unit's file
+0x812540 0x458813  # NiBound::TestIntersect: search 100% masked, 79% with frame slots, next 85%, in our unit's file
+0x812690 0x45894B  # NiBound::FindIntersect: search 100% masked, 88% with frame slots, next 45%, in our unit's file
+0x812F30 0x45B6A0  # NiBound::operator=: search 100% masked, 100% with frame slots, next 94%
+0x812F60 0x45B6CF  # NiBound::operator==: search 100% masked, 100% with frame slots, next 73%
+0x822140 0x45A788  # NiBoundingVolume::SaveBinary: search 100% masked, 100% with frame slots, next 81%
+0x7E8C00 0x4264D8  # NiCamera::WorldToCameraMatrix: search 98% masked, 88% with frame slots, next 30%, in our unit's file
+0x7E8E80 0x4267DF  # NiCamera::ScreenSpaceBoundBound: search 100% masked, 89% with frame slots, next 22%, in our unit's file
+0x7E94D0 0x42708E  # NiCamera::ScreenSpaceBoundSize: search 100% masked, 83% with frame slots, next 46%, in our unit's file
+0x7E9E60 0x427A04  # NiCamera::WindowPointToRay: search 100% masked, 92% with frame slots, next 54%, in our unit's file
+0x7EAD60 0x428705  # NiFrustum::GetViewerString: search 100% masked, 100% with frame slots, next 84%, in our unit's file
+0x7EB4D0 0x42A5FA  # NiClusterAccumulator::~NiClusterAccumulator: search 100% masked, 100% with frame slots, next 84%, in our unit's file
+0x825CC0 0x46736F  # NiBoxSortableItem::operatordelete: search 100% masked, 100% with frame slots, next 92%
+0x822580 0x45C550  # NiClusterSorter::NiClusterSorter: search 100% masked, 100% with frame slots, next 78%
+0x822610 0x45C5DA  # NiClusterSorter::~NiClusterSorter: search 100% masked, 100% with frame slots, next 86%
+0x811640 0x45BBA8  # NiColor::Clamp: search 100% masked, 100% with frame slots, next 88%
+0x811680 0x45BC08  # NiColor::Scale: search 100% masked, 100% with frame slots, next 92%
+0x8116D0 0x45BC96  # NiColorA::Clamp: search 100% masked, 100% with frame slots, next 88%
+0x811720 0x45BD13  # NiColorA::Scale: search 100% masked, 100% with frame slots, next 92%
+0x7F9D70 0x43CABE  # NiDirectionalLight::NiDirectionalLight: search 100% masked, 100% with frame slots, next 88%, in our unit's file
+0x7E2200 0x417F4E  # NiDynamicEffect::NiDynamicEffect: search 100% masked, 100% with frame slots, next 77%, in our unit's file
+0x820EA0 0x45A943  # NiDynamicEffectState::~NiDynamicEffectState: search 100% masked, 100% with frame slots, next 68%
+0x821150 0x45ABC8  # NiDynamicEffectState::Equal: search 100% masked, 100% with frame slots, next 54%
+0x7FB220 0x43E03E  # NiEnvMappedTriShape::NiEnvMappedTriShape: search 100% masked, 100% with frame slots, next 85%, in our unit's file
+0x7FB2C0 0x43E0EF  # NiEnvMappedTriShape::NiEnvMappedTriShape: search 100% masked, 100% with frame slots, next 84%, in our unit's file
+0x7FACB0 0x43DADE  # NiEnvMappedTriShapeData::NiEnvMappedTriShapeData: search 100% masked, 100% with frame slots, next 86%, in our unit's file
+0x796510 0x47D65C  # NiEulerRotKey::Cleanup: search 100% masked, 100% with frame slots, next 60%
+0x796560 0x47D725  # NiEulerRotKey::Interpolate: search 99% masked, 65% with frame slots, next 41%
+0x796650 0x47D87B  # NiEulerRotKey::Equal: search 100% masked, 80% with frame slots, next 54%
+0x7D9230 0x410D2C  # NiExtraData::~NiExtraData: search 100% masked, 100% with frame slots, next 84%, in our unit's file
+0x86E620 0x5558AC  # NiFile::~NiFile: search 100% masked, 100% with frame slots, next 80%
+0x86E690 0x55592F  # NiFile::operatorbool: search 100% masked, 100% with frame slots, next 94%
+0x86EA70 0x5551F0  # NiFilename::NiFilename: search 98% masked, 98% with frame slots, next 51%
+0x86EAD0 0x555289  # NiFilename::~NiFilename: search 100% masked, 100% with frame slots, next 76%
+0x793B20 0x488DFF  # NiFlipController::AttachImage: search 100% masked, 100% with frame slots, next 62%, in our unit's file
+0x793C70 0x488E59  # NiFlipController::DetachImage: search 100% masked, 100% with frame slots, next 80%, in our unit's file
+0x793D10 0x488ED3  # NiFlipController::GetImageAt: search 100% masked, 100% with frame slots, next 78%, in our unit's file
+0x793DB0 0x48900B  # NiFlipController::SetSecsPerFrame: search 100% masked, 100% with frame slots, next 90%, in our unit's file
+0x794740 0x48A1D0  # GetImage: search 98% masked, 98% with frame slots, next 92%
+0x794A50 0x47A0E1  # NiFloatController::GetAnim: search 100% masked, 100% with frame slots, next 93%, in our unit's file
+0x795160 0x4796A0  # NiFloatData::~NiFloatData: search 100% masked, 100% with frame slots, next 69%, in our unit's file
+0x791CD0 0x479441  # NiFloatKey::LoadBinary: search 100% masked, 100% with frame slots, next 95%
+0x791D00 0x479471  # NiFloatKey::Save: search 100% masked, 100% with frame slots, next 86%
+0x7EDD50 0x42E566  # NiGeometry::~NiGeometry: search 100% masked, 100% with frame slots, next 79%, in our unit's file
+0x7ECC80 0x42CB5B  # NiGeometryData::~NiGeometryData: search 100% masked, 100% with frame slots, next 65%, in our unit's file
+0x7ECDD0 0x42CDA1  # NiGeometryData::CreateColors: search 100% masked, 100% with frame slots, next 71%, in our unit's file
+0x7ED110 0x42D3D8  # NiGeometryData::SetData: search 100% masked, 100% with frame slots, next 52%, in our unit's file
+0x7B6EB0 0x4A7E00  # NiLinearInterp: search 100% masked, 80% with frame slots, next 66%
+0x7A1C90 0x48DE9E  # NiKeyframeManager::Sequence::Copy: search 100% masked, 80% with frame slots, next 53%, in our unit's file
+0x7A1EB0 0x48E11B  # NiKeyframeManager::Sequence::AddNameControllerPair: search 100% masked, 85% with frame slots, next 62%, in our unit's file
+0x7A2A80 0x48ED2D  # NiKeyframeManager::Sequence::PerformAnimation: search 100% masked, 100% with frame slots, next 82%, in our unit's file
+0x7A2BF0 0x48EEAC  # NiKeyframeManager::Sequence::FindCorrespondingMorphFrame: search 99% masked, 62% with frame slots, next 37%, in our unit's file
+0x7A2E30 0x48F1CF  # NiKeyframeManager::Sequence::UpdateControllers: search 100% masked, 100% with frame slots, next 77%, in our unit's file
+0x7A3200 0x48F643  # NiKeyframeManager::~NiKeyframeManager: search 100% masked, 88% with frame slots, next 71%, in our unit's file
+0x7A3430 0x48F76C  # NiKeyframeManager::Remove: search 100% masked, 100% with frame slots, next 80%, in our unit's file
+0x7A35C0 0x48F7D2  # NiKeyframeManager::RemoveAll: search 100% masked, 77% with frame slots, next 75%, in our unit's file
+0x7A5BC0 0x492E70  # GetReferenceController: search 98% masked, 98% with frame slots, next 92%
+0x7FF3B0 0x442665  # NiLODNode::SetRange: search 100% masked, 100% with frame slots, next 78%, in our unit's file
+0x800380 0x4433AF  # NiLODNode::Range::GetViewerString: search 100% masked, 100% with frame slots, next 82%, in our unit's file
+0x7A7440 0x494B31  # NiLinFloatKey::Interpolate: search 100% masked, 100% with frame slots, next 68%
+0x7FEAE0 0x441D4E  # NiLines::NiLines: search 100% masked, 100% with frame slots, next 93%, in our unit's file
+0x7FE430 0x44166E  # NiLinesData::NiLinesData: search 100% masked, 100% with frame slots, next 94%, in our unit's file
+0x7FE450 0x441697  # NiLinesData::~NiLinesData: search 100% masked, 100% with frame slots, next 94%, in our unit's file
+0x7FE470 0x4416CA  # NiLinesData::Replace: search 100% masked, 100% with frame slots, next 88%, in our unit's file
+0x7FE490 0x4416F7  # NiLinesData::SetData: search 100% masked, 100% with frame slots, next 90%, in our unit's file
+0x78D3E0 0x470B89  # NiListener::IsEqual: search 100% masked, 100% with frame slots, next 78%
+0x813420 0x42109F  # NiMatrix3::NiMatrix3: search 100% masked, 100% with frame slots, next 81%
+0x813490 0x4210FB  # NiMatrix3::MakeZero: search 100% masked, 100% with frame slots, next 83%
+0x8134A0 0x421116  # NiMatrix3::MakeIdentity: search 100% masked, 100% with frame slots, next 80%
+0x8136A0 0x421470  # NiMatrix3::MakeRotation: search 100% masked, 100% with frame slots, next 79%
+0x8136E0 0x4214BF  # NiMatrix3::operator==: search 100% masked, 100% with frame slots, next 66%
+0x813770 0x421592  # NiMatrix3::operator+: search 100% masked, 100% with frame slots, next 82%
+0x813810 0x421627  # NiMatrix3::operator-: search 100% masked, 100% with frame slots, next 82%
+0x8138B0 0x4216BC  # NiMatrix3::operator*: search 100% masked, 100% with frame slots, next 87%
+0x8139C0 0x42185F  # NiMatrix3::operator*: search 100% masked, 100% with frame slots, next 64%
+0x813A40 0x4218F0  # NiMatrix3::operator*: search 100% masked, 100% with frame slots, next 70%
+0x813AA0 0x421988  # operator*: search 100% masked, 100% with frame slots, next 70%
+0x813BF0 0x421BEF  # NiMatrix3::Inverse: search 100% masked, 100% with frame slots, next 66%
+0x813C30 0x421C32  # NiMatrix3::Transpose: search 100% masked, 100% with frame slots, next 55%
+0x813FC0 0x422104  # NiMatrix3::Reorthogonalize: search 100% masked, 85% with frame slots, next 54%
+0x814180 0x4223D9  # NiMatrix3::TransposeTimes: search 100% masked, 100% with frame slots, next 87%
+0x814290 0x42257C  # NiMatrix3::Congruence: search 100% masked, 55% with frame slots, next 44%
+0x8143F0 0x42281B  # NiMatrix3::TransformNormals: search 100% masked, 100% with frame slots, next 69%
+0x8145B0 0x422B0D  # NiMatrix3::EigenSolveSymmetric: search 98% masked, 98% with frame slots, next 42%
+0x86EE20 0x555ECB  # NiMemStream::~NiMemStream: search 100% masked, 100% with frame slots, next 77%, in our unit's file
+0x86EE60 0x555F20  # NiMemStream::Read: search 100% masked, 100% with frame slots, next 55%, in our unit's file
+0x86EF40 0x556084  # NiMemStream::Str: search 100% masked, 100% with frame slots, next 84%, in our unit's file
+0x86EF50 0x55609C  # NiMemStream::Freeze: search 100% masked, 100% with frame slots, next 88%, in our unit's file
+0x79C060 0x486043  # NiMorphKey::~NiMorphKey: search 100% masked, 100% with frame slots, next 76%
+0x79C100 0x48613F  # NiMorphKey::SetValues: search 100% masked, 100% with frame slots, next 88%
+0x802810 0x445A48  # NiMultiTextureProperty::Map::LoadBinary: search 100% masked, 93% with frame slots, next 82%, in our unit's file
+0x7E37C0 0x41C6AE  # NiNode::NiNode: search 100% masked, 100% with frame slots, next 87%, in our unit's file
+0x7E3880 0x41C72A  # NiNode::~NiNode: search 100% masked, 100% with frame slots, next 76%, in our unit's file
+0x826560 0x467A8F  # NiOBBLeaf::ComputeBarycenter: search 100% masked, 58% with frame slots, next 51%
+0x8266B0 0x467B6F  # NiOBBLeaf::TentativeCollision: search 100% masked, 83% with frame slots, next 31%
+0x8270E0 0x4682B8  # NiOBBLeaf::TestEdgeTri: search 100% masked, 86% with frame slots, next 32%
+0x827930 0x4689CF  # NiOBBLeaf::FaceFaceCollision: search 100% masked, 100% with frame slots, next 57%
+0x827C50 0x468CFF  # NiOBBLeaf::FindIntersections: search 100% masked, 91% with frame slots, next 48%
+0x828EF0 0x46A789  # NiOBBNode::Transform: search 100% masked, 100% with frame slots, next 88%
+0x829130 0x46AA17  # NiOBBNode::TestCollision: search 100% masked, 95% with frame slots, next 50%
+0x8292B0 0x46ACDB  # NiOBBNode::FindCollisions: search 100% masked, 100% with frame slots, next 49%
+0x829560 0x46B0AA  # NiOBBNode::FindIntersections: search 100% masked, 100% with frame slots, next 52%
+0x8238A0 0x45DE98  # NiOBBRoot::FindIntersections: search 100% masked, 100% with frame slots, next 77%
+0x829770 0x46B340  # NiOBBox::Transform: search 100% masked, 100% with frame slots, next 60%
+0x7D8540 0x40957A  # NiObject::Clone: search 100% masked, 100% with frame slots, next 76%, in our unit's file
+0x7D87F0 0x4097DD  # NiObject::~NiObject: search 100% masked, 100% with frame slots, next 85%, in our unit's file
+0x7AED80 0x49DF2F  # NiParticleSystemController::~NiParticleSystemController: search 99% masked, 52% with frame slots, next 41%, in our unit's file
+0x7AF530 0x49E66B  # NiParticleSystemController::SetMaxNumParticles: search 99% masked, 89% with frame slots, next 44%, in our unit's file
+0x7AF7D0 0x49EA93  # NiParticleSystemController::SetParticleObject: search 100% masked, 100% with frame slots, next 60%, in our unit's file
+0x816860 0x45C270  # NiPlane::NiPlane: search 100% masked, 100% with frame slots, next 85%
+0x816890 0x45C29D  # NiPlane::NiPlane: search 100% masked, 100% with frame slots, next 86%
+0x8168B0 0x45C2CA  # NiPlane::NiPlane: search 100% masked, 100% with frame slots, next 86%
+0x8168F0 0x45C300  # NiPlane::NiPlane: search 100% masked, 100% with frame slots, next 71%
+0x822FA0 0x45D439  # NiTransformVectorsPentium: search 100% masked, 100% with frame slots, next 50%
+0x823380 0x45D850  # NiProcessorSpecificCode::TransformPointsBasic: search 100% masked, 100% with frame slots, next 69%
+0x823470 0x45D93A  # NiProcessorSpecificCode::TransformVectorsBasic: search 100% masked, 100% with frame slots, next 69%
+0x820460 0x459280  # NiPropertyState::NiPropertyState: search 100% masked, 100% with frame slots, next 76%
+0x820590 0x45939A  # NiPropertyState::~NiPropertyState: search 100% masked, 100% with frame slots, next 74%
+0x8205B0 0x4593C7  # NiPropertyState::Reset: search 100% masked, 100% with frame slots, next 30%
+0x815920 0x5561B4  # NiQuaternion::NiQuaternion: search 100% masked, 100% with frame slots, next 80%
+0x815980 0x556207  # NiQuaternion::operator+: search 100% masked, 100% with frame slots, next 88%
+0x8159B0 0x55625D  # NiQuaternion::operator-: search 100% masked, 100% with frame slots, next 88%
+0x8159E0 0x5562B3  # NiQuaternion::operator-: search 100% masked, 100% with frame slots, next 83%
+0x815A10 0x5562FA  # NiQuaternion::operator*: search 100% masked, 100% with frame slots, next 60%
+0x815AA0 0x5563F2  # NiQuaternion::UnitInverse: search 100% masked, 100% with frame slots, next 83%
+0x815C90 0x556590  # NiQuaternion::Intermediate: search 100% masked, 100% with frame slots, next 57%
+0x815E60 0x556625  # NiQuaternion::Squad: search 100% masked, 100% with frame slots, next 61%
+0x816390 0x5568E9  # NiQuaternion::FromRotation: search 99% masked, 91% with frame slots, next 36%
+0x816690 0x556DCC  # NiQuaternion::operator*: search 100% masked, 100% with frame slots, next 91%
+0x8166D0 0x556E17  # operator*: search 100% masked, 100% with frame slots, next 91%
+0x816710 0x556E5A  # NiQuaternion::Dot: search 100% masked, 100% with frame slots, next 70%
+0x7DE3E0 0x40AC8B  # NiRawImageData::NiRawImageData: search 100% masked, 100% with frame slots, next 85%, in our unit's file
+0x7DE420 0x40ACF0  # NiRawImageData::NiRawImageData: search 100% masked, 100% with frame slots, next 72%, in our unit's file
+0x7DE680 0x40B053  # NiRawImageData::~NiRawImageData: search 100% masked, 100% with frame slots, next 84%, in our unit's file
+0x824500 0x464F9D  # GetBytePixel: search 100% masked, 100% with frame slots, next 69%
+0x7E6A40 0x423FFE  # NiScreenPolygon::NiScreenPolygon: search 100% masked, 100% with frame slots, next 51%, in our unit's file
+0x7E6BD0 0x424249  # NiScreenPolygon::~NiScreenPolygon: search 100% masked, 100% with frame slots, next 90%, in our unit's file
+0x804B40 0x44882A  # NiSkinController::ComputeBoneBounds: search 100% masked, 86% with frame slots, next 45%, in our unit's file
+0x78EEF0 0x474D30  # RemoveTail: search 98% masked, 98% with frame slots, next 84%
+0x78F460 0x475243  # NiSource::~NiSource: search 100% masked, 100% with frame slots, next 86%
+0x806C70 0x44B89E  # NiSpotLight::NiSpotLight: search 100% masked, 100% with frame slots, next 88%, in our unit's file
+0x817000 0x4199FD  # NiStream::RemoveObject: search 100% masked, 100% with frame slots, next 85%, in our unit's file
+0x818BE0 0x41B7EB  # NiStream::SetImage: search 100% masked, 100% with frame slots, next 83%, in our unit's file
+0x818C10 0x41B81B  # NiStream::GetImage: search 100% masked, 100% with frame slots, next 68%, in our unit's file
+0x808340 0x44CFEE  # NiStringExtraData::NiStringExtraData: search 100% masked, 100% with frame slots, next 85%, in our unit's file
+0x86E440 0x55549C  # NiMessageBox: search 100% masked, 100% with frame slots, next 85%
+0x79B9F0 0x485775  # NiTCBFloatKey::Interpolate: search 100% masked, 100% with frame slots, next 72%
+0x79BA30 0x4857BD  # NiTCBFloatKey::Copy: search 100% masked, 78% with frame slots, next 72%
+0x79BC10 0x485B0B  # NiTCBFloatKey::LoadBinary: search 100% masked, 100% with frame slots, next 88%
+0x79BC60 0x485B61  # NiTCBFloatKey::Save: search 100% masked, 100% with frame slots, next 80%
+0x7B4A80 0x4A5F90  # NiTCBPosKey::Copy: search 100% masked, 77% with frame slots, next 67%
+0x7B5320 0x4A6702  # NiTCBPosKey::LoadBinary: search 100% masked, 100% with frame slots, next 90%
+0x7B5360 0x4A6754  # NiTCBPosKey::Save: search 100% masked, 100% with frame slots, next 91%
+0x7B5660 0x4A6B74  # NiTCBRotKey::Interpolate: search 100% masked, 79% with frame slots, next 93%
+0x7B5690 0x4A6BB9  # NiTCBRotKey::CalculateDVals: search 100% masked, 79% with frame slots, next 39%
+0x7B59C0 0x4A6F5E  # NiTCBRotKey::LoadBinary: search 100% masked, 100% with frame slots, next 90%
+0x7B5A00 0x4A6FB0  # NiTCBRotKey::Save: search 100% masked, 100% with frame slots, next 91%
+0x7B6D70 0x4A7C7A  # NiTextKey::Copy: search 100% masked, 100% with frame slots, next 89%
+0x7B6DA0 0x4A7D07  # NiTextKey::LoadBinary: search 100% masked, 100% with frame slots, next 94%
+0x7B6DD0 0x4A7D33  # NiTextKey::SaveBinary: search 100% masked, 100% with frame slots, next 88%
+0x809FE0 0x44ECAB  # NiTextureProperty::NiTextureProperty: search 100% masked, 100% with frame slots, next 90%, in our unit's file
+0x80A050 0x44ED15  # NiTextureProperty::NiTextureProperty: search 100% masked, 100% with frame slots, next 83%, in our unit's file
+0x80A0F0 0x44ED92  # NiTextureProperty::NiTextureProperty: search 100% masked, 100% with frame slots, next 78%, in our unit's file
+0x80A1D0 0x44EE31  # NiTextureProperty::~NiTextureProperty: search 100% masked, 100% with frame slots, next 92%, in our unit's file
+0x7D9C10 0x41197D  # NiTimeController::~NiTimeController: search 100% masked, 100% with frame slots, next 92%, in our unit's file
+0x7EF280 0x42FF1C  # NiTriBasedGeom::~NiTriBasedGeom: search 100% masked, 100% with frame slots, next 91%, in our unit's file
+0x8194B0 0x45E29A  # NiTriIntersect::Test: search 100% masked, 100% with frame slots, next 80%
+0x819990 0x45E502  # NiTriIntersect::Find: search 100% masked, 100% with frame slots, next 81%
+0x819F30 0x45E7F0  # NiTriIntersect::Sort: search 100% masked, 100% with frame slots, next 71%
+0x819F70 0x45E82C  # NiTriIntersect::Sort: search 100% masked, 100% with frame slots, next 51%
+0x81A030 0x45E8E4  # NiTriIntersect::Sort: search 100% masked, 100% with frame slots, next 51%
+0x81A190 0x45EA8D  # NiTriIntersect::TestIntervals: search 100% masked, 100% with frame slots, next 53%
+0x81A1F0 0x45EAF2  # NiTriIntersect::FindIntervals: search 100% masked, 100% with frame slots, next 41%
+0x81A300 0x45ECB3  # NiTriIntersect::TestN: search 100% masked, 100% with frame slots, next 89%
+0x81A4D0 0x45EDCC  # NiTriIntersect::TestM: search 100% masked, 100% with frame slots, next 82%
+0x81A690 0x45EED5  # NiTriIntersect::TestE0xF0: search 100% masked, 100% with frame slots, next 92%
+0x81A7F0 0x45EFB0  # NiTriIntersect::TestE0xF1: search 100% masked, 100% with frame slots, next 79%
+0x81A960 0x45F084  # NiTriIntersect::TestE0xF2: search 100% masked, 100% with frame slots, next 68%
+0x81AA60 0x45F14F  # NiTriIntersect::TestE1xF0: search 100% masked, 100% with frame slots, next 84%
+0x81ABD0 0x45F224  # NiTriIntersect::TestE1xF1: search 100% masked, 100% with frame slots, next 84%
+0x81AE50 0x45F3AD  # NiTriIntersect::TestE2xF0: search 100% masked, 100% with frame slots, next 76%
+0x81AF60 0x45F476  # NiTriIntersect::TestE2xF1: search 100% masked, 100% with frame slots, next 84%
+0x81B060 0x45F524  # NiTriIntersect::TestE2xF2: search 100% masked, 100% with frame slots, next 82%
+0x81B160 0x45F5D5  # NiTriIntersect::TestMxF0: search 100% masked, 100% with frame slots, next 82%
+0x81B350 0x45F70A  # NiTriIntersect::TestMxF1: search 100% masked, 100% with frame slots, next 80%
+0x81B510 0x45F81F  # NiTriIntersect::TestMxF2: search 100% masked, 100% with frame slots, next 74%
+0x81B600 0x45F8F8  # NiTriIntersect::TestNxE0: search 100% masked, 100% with frame slots, next 66%
+0x81B800 0x45FA39  # NiTriIntersect::TestNxE1: search 100% masked, 100% with frame slots, next 77%
+0x81B9D0 0x45FB5F  # NiTriIntersect::TestNxE2: search 100% masked, 100% with frame slots, next 55%
+0x81BAD0 0x45FC49  # NiTriIntersect::FindN: search 100% masked, 93% with frame slots, next 89%
+0x81BC80 0x45FD92  # NiTriIntersect::FindM: search 100% masked, 100% with frame slots, next 84%
+0x81BE20 0x45FECA  # NiTriIntersect::FindE0xF0: search 100% masked, 95% with frame slots, next 92%
+0x81BF40 0x45FFA9  # NiTriIntersect::FindE0xF1: search 100% masked, 95% with frame slots, next 80%
+0x81C110 0x46015E  # NiTriIntersect::FindE1xF0: search 100% masked, 94% with frame slots, next 83%
+0x81C230 0x460244  # NiTriIntersect::FindE1xF1: search 100% masked, 94% with frame slots, next 79%
+0x81C400 0x4603E9  # NiTriIntersect::FindE2xF0: search 100% masked, 94% with frame slots, next 70%
+0x81C4B0 0x4604CB  # NiTriIntersect::FindE2xF1: search 100% masked, 93% with frame slots, next 70%
+0x81C600 0x460659  # NiTriIntersect::FindMxF0: search 100% masked, 100% with frame slots, next 83%
+0x81C7D0 0x4607BD  # NiTriIntersect::FindMxF1: search 100% masked, 100% with frame slots, next 80%
+0x81C980 0x460901  # NiTriIntersect::FindMxF2: search 100% masked, 90% with frame slots, next 74%
+0x81CA50 0x460A09  # NiTriIntersect::FindNxE0: search 100% masked, 94% with frame slots, next 66%
+0x81CC40 0x460B7A  # NiTriIntersect::FindNxE1: search 100% masked, 93% with frame slots, next 67%
+0x81CE00 0x460CCD  # NiTriIntersect::FindNxE2: search 100% masked, 92% with frame slots, next 58%
+0x81CEE0 0x460DEB  # NiTriIntersect::PEdgeQEdgeIntersect: search 100% masked, 100% with frame slots, next 43%
+0x81D240 0x4610A3  # NiTriIntersect::PEdgeQFaceIntersect: search 99% masked, 99% with frame slots, next 33%
+0x81DA90 0x461814  # NiTriIntersect::PFaceQEdgeIntersect: search 99% masked, 99% with frame slots, next 35%
+0x81E2D0 0x461F82  # NiTriIntersect::PFaceQFaceIntersect: search 100% masked, 82% with frame slots, next 28%
+0x81F9D0 0x463552  # NiTriIntersect::LocateIntersection: search 100% masked, 100% with frame slots, next 29%
+0x7F2040 0x43389D  # NiTriShape::NiTriShape: search 100% masked, 100% with frame slots, next 89%, in our unit's file
+0x7F2340 0x433D14  # NiTriShape::NonDegenerateTriangle: search 100% masked, 60% with frame slots, next 34%, in our unit's file
+0x7F1450 0x432751  # NiTriShapeData::NiTriShapeData: search 100% masked, 100% with frame slots, next 89%, in our unit's file
+0x7F1480 0x432797  # NiTriShapeData::~NiTriShapeData: search 100% masked, 100% with frame slots, next 84%, in our unit's file
+0x7F1560 0x432822  # NiTriShapeData::Replace: search 100% masked, 100% with frame slots, next 76%, in our unit's file
+0x7F1590 0x432861  # NiTriShapeData::SetData: search 100% masked, 100% with frame slots, next 76%, in our unit's file
+0x80C3E0 0x45139E  # NiTriShapeDynamicData::NiTriShapeDynamicData: search 100% masked, 100% with frame slots, next 62%, in our unit's file
+0x80C450 0x45141B  # NiTriShapeDynamicData::NiTriShapeDynamicData: search 100% masked, 100% with frame slots, next 88%, in our unit's file
+0x80ED80 0x4542FE  # NiTriStrips::NiTriStrips: search 100% masked, 100% with frame slots, next 85%, in our unit's file
+0x80E630 0x453B54  # NiTriStripsData::NiTriStripsData: search 100% masked, 100% with frame slots, next 89%, in our unit's file
+0x80E650 0x453B90  # NiTriStripsData::~NiTriStripsData: search 100% masked, 100% with frame slots, next 88%, in our unit's file
+0x80E680 0x453BD8  # NiTriStripsData::GetStripLengthSum: search 100% masked, 100% with frame slots, next 72%, in our unit's file
+0x8100F0 0x455A7E  # NiVertWeightsExtraData::NiVertWeightsExtraData: search 100% masked, 100% with frame slots, next 82%, in our unit's file
+0x7B7050 0x4A7A1B  # NiVisKey::LoadBinary: search 100% masked, 92% with frame slots, next 73%
+0x7B7090 0x4A7A5F  # NiVisKey::SaveBinary: search 100% masked, 92% with frame slots, next 72%
+0x7C7F60 0x51A6D8  # DDDeviceObject::Create: search 100% masked, 100% with frame slots, next 61%
+0x7C91E0 0x51BB56  # DDDeviceObject::RestoreDisplayMode: search 100% masked, 100% with frame slots, next 65%
+0x7D12A0 0x521734  # D3DLightState::~D3DLightState: search 98% masked, 98% with frame slots, next 78%, in our unit's file
+0x7D14B0 0x521827  # D3DLightState::NextFrame: search 100% masked, 100% with frame slots, next 60%, in our unit's file
+0x7D1B00 0x521FC1  # D3DLightState::RemoveLight: search 100% masked, 100% with frame slots, next 64%, in our unit's file
+0x7D7F80 0x5335AD  # D3DMaterialState::~D3DMaterialState: search 100% masked, 92% with frame slots, next 79%
+0x7C3210 0x51121F  # NiD3DRender::DestroyFramebuffer: search 100% masked, 100% with frame slots, next 72%, in our unit's file
+0x7D29B0 0x5201DF  # D3DRenderState::NextFrame: search 100% masked, 100% with frame slots, next 84%, in our unit's file
+0x7D3040 0x520E7C  # D3DRenderState::SetAntiAlias: search 100% masked, 100% with frame slots, next 69%, in our unit's file
+0x7D3070 0x520EF8  # D3DRenderState::SetWBuffer: search 100% masked, 100% with frame slots, next 69%, in our unit's file
+0x7CCA90 0x5248AA  # D3DTexturePipeline::~D3DTexturePipeline: search 100% masked, 100% with frame slots, next 42%, in our unit's file
+0x7D0170 0x529916  # D3DTexturePipeline::ProcessMultipassVertices: search 100% masked, 90% with frame slots, next 35%, in our unit's file
+0x7D0730 0x52AACC  # D3DTexturePipeline::PackWorldSphereEffect: search 98% masked, 98% with frame slots, next 84%, in our unit's file
+0x7C50E0 0x515C7B  # NiDDImage::ClearAllDDImages: search 100% masked, 100% with frame slots, next 84%, in our unit's file
+0x7C5960 0x5163A9  # GetNextMipmapLevel: search 100% masked, 100% with frame slots, next 53%, in our unit's file
+0x7C6980 0x517C91  # NiDDImage::CreateFromFormattedData: search 100% masked, 82% with frame slots, next 45%, in our unit's file
+0x7C6C40 0x517EC7  # NiDDBufferImage::Create: search 99% masked, 92% with frame slots, next 49%, in our unit's file
+0x7C70C0 0x51812B  # NiDDBufferImage::GetDDSourceSurface: search 100% masked, 100% with frame slots, next 64%, in our unit's file
+0x7C7160 0x5181A5  # NiDDBufferImage::CopyBufferToRawData: search 100% masked, 100% with frame slots, next 52%, in our unit's file
+0x7C7830 0x518700  # NiDDPixelDesc::InitFromDDPixelFormat: search 99% masked, 99% with frame slots, next 38%
+0x7E0EF0 0x40EE00  # NiImage::PreloadImage: search 100% masked, 100% with frame slots, next 82%, in our unit's file
+0x7E0F30 0x40EE54  # NiImage::ConvertSourceToNIF: search 100% masked, 86% with frame slots, next 53%, in our unit's file
+0x7E10E0 0x40F03F  # NiImage::AddRendererToPreloadList: search 100% masked, 100% with frame slots, next 82%, in our unit's file
+0x7E1260 0x40F0A8  # NiImage::ClearPreloadList: search 100% masked, 100% with frame slots, next 72%, in our unit's file
+0x7E12C0 0x40F0D1  # NiImage::BrowsePreloadList: search 100% masked, 100% with frame slots, next 94%, in our unit's file
+0x7E12D0 0x40F0E5  # NiImage::NextPreloaded: search 100% masked, 100% with frame slots, next 78%, in our unit's file
+0x7E1340 0x40F1CB  # NiImage::~NiImage: search 100% masked, 100% with frame slots, next 80%, in our unit's file
+0x7E13C0 0x40F23F  # NiImage::SetURL: search 100% masked, 100% with frame slots, next 67%, in our unit's file
+0x7E1460 0x40F2CE  # NiImage::DuplicateRawImageData: search 100% masked, 100% with frame slots, next 71%, in our unit's file
+0x7E2DA0 0x418CF6  # NiRender::~NiRender: search 100% masked, 100% with frame slots, next 76%, in our unit's file
+0x7E2EB0 0x418D86  # NiRender::SortObject: search 100% masked, 100% with frame slots, next 75%, in our unit's file
+0x7E2F50 0x418E7A  # NiRender::MapWindowPointToBufferPoint: search 100% masked, 86% with frame slots, next 50%, in our unit's file
+0x7D4950 0x52EC0C  # D3DLRUTextureManager::Create: search 99% masked, 99% with frame slots, next 49%
+0x7D6F30 0x530F74  # D3DLRUTextureManager::PreloadTexture: search 100% masked, 87% with frame slots, next 80%, in our unit's file
+0x7D6F70 0x530FDE  # D3DLRUTextureManager::PrecacheTexture: search 100% masked, 100% with frame slots, next 51%, in our unit's file
+0x7D77F0 0x5188D0  # NiDDPixelDesc::MaskToValues: search 99% masked, 99% with frame slots, next 45%
+0x7F5EA0 0x43895E  # NiAutoNormalParticles::NiAutoNormalParticles: /Od body byte-identical (od.json), one copy
+0x7F58D0 0x43833E  # NiAutoNormalParticlesData::NiAutoNormalParticlesData: /Od body byte-identical (od.json), one copy
+0x8541F0 0x429690  # NiAVObject::GetWorldRotate: /Od body byte-identical (od.json), one copy
+0x7F7410 0x43A27E  # NiBone::NiBone: /Od body byte-identical (od.json), one copy
+0x426C30 0x41F600  # NiPoint3::operator+: /Od body byte-identical (od.json), one copy
+0x4234A0 0x428A60  # operator*: /Od body byte-identical (od.json), one copy
+0x4145B0 0x428B70  # NiPoint3::Length: /Od body byte-identical (od.json), one copy
+0x792D10 0x477467  # NiKeyframeController::~NiKeyframeController: /Od body byte-identical (od.json), one copy
+0x792DB0 0x4774CC  # NiKeyframeController::ReplaceRotAnim: /Od body byte-identical (od.json), one copy
+0x792E70 0x47758F  # NiKeyframeController::ReplacePosAnim: /Od body byte-identical (od.json), one copy
+0x792F30 0x477652  # NiKeyframeController::ReplaceScaleAnim: /Od body byte-identical (od.json), one copy
+0x791F90 0x47BDE0  # NiKeyframeData::NiKeyframeData: /Od body byte-identical (od.json), one copy
+0x791FC0 0x47BE59  # NiKeyframeData::~NiKeyframeData: /Od body byte-identical (od.json), one copy
+0x792080 0x47BF8B  # NiKeyframeData::ReplaceRotAnim: /Od body byte-identical (od.json), one copy
+0x7920F0 0x47C030  # NiKeyframeData::ReplacePosAnim: /Od body byte-identical (od.json), one copy
+0x792170 0x47C0EE  # NiKeyframeData::ReplaceScaleAnim: /Od body byte-identical (od.json), one copy
+0x7921F0 0x47C1AC  # NiKeyframeData::DeleteRotKeys: /Od body byte-identical (od.json), one copy
+0x7A15F0 0x48D8C0  # NiKeyframeManager::Sequence::Sequence: /Od body byte-identical (od.json), one copy
+0x7A2170 0x48E3CD  # NiKeyframeManager::Sequence::Unknown7A2170: /Od body byte-identical (od.json), one copy
+0x7A3150 0x48F5B7  # NiKeyframeManager::NiKeyframeManager: /Od body byte-identical (od.json), one copy
+0x7A4130 0x490D60  # NiKeyframeManagerLoadRecord::~NiKeyframeManagerLoadRecord: /Od body byte-identical (od.json), one copy
+0x7A5B90 0x492D70  # GetController: /Od body byte-identical (od.json), one copy
+0x7A4D00 0x40E360  # NiObjectLoadRecord: /Od body byte-identical (od.json), one copy
+0x7A8110 0x423E70  # NiMatrix3::SetCol: /Od body byte-identical (od.json), one copy
+0x7AA010 0x498230  # NiMorphData::MorphTarget::MorphTarget: /Od body byte-identical (od.json), one copy
+0x7AA030 0x49826F  # NiMorphData::MorphTarget::~MorphTarget: /Od body byte-identical (od.json), one copy
+0x7AA080 0x4982F5  # NiMorphData::MorphTarget::ReplaceAnim: /Od body byte-identical (od.json), one copy
+0x7AA0B0 0x49833E  # NiMorphData::MorphTarget::ReplaceTargetVerts: /Od body byte-identical (od.json), one copy
+0x7AA0D0 0x498373  # NiMorphData::NiMorphData: /Od body byte-identical (od.json), one copy
+0x7AA160 0x49842D  # NiMorphData::ReplaceTargets: /Od body byte-identical (od.json), one copy
+0x7E55F0 0x41EF00  # NiNodeLoadRecord::~NiNodeLoadRecord: /Od body byte-identical (od.json), one copy
+0x41CBD0 0x4289E0  # NiPoint3::operator*: /Od body byte-identical (od.json), one copy
+0x7AF0D0 0x49E233  # NiParticleSystemController::SetInitialNormal: /Od body byte-identical (od.json), one copy
+0x7AF290 0x49E373  # NiParticleSystemController::SetParticleObjectAt: /Od body byte-identical (od.json), one copy
+0x7AF870 0x49EB09  # NiParticleSystemController::AddSavedParticle: /Od body byte-identical (od.json), one copy
+0x7AFBF0 0x49EEB0  # NiParticleSystemController::AddForce: /Od body byte-identical (od.json), one copy
+0x7AFC10 0x49EEDB  # NiParticleSystemController::AddCollider: /Od body byte-identical (od.json), one copy
+0x7B3B30 0x4A48D0  # NiParticleSystemControllerLoadRecord::~NiParticleSystemControllerLoadRecord: /Od body byte-identical (od.json), one copy
+0x7AF9B0 0x4A35E0  # NiParticleSystemController::Particle::Particle: /Od body byte-identical (od.json), one copy
+0x7AEFE0 0x4A34A0  # NiParticleSystemController::Particle::`vector deleting destructor': /Od body byte-identical (od.json), one copy
+0x7F4F50 0x4377CE  # NiParticles::NiParticles: /Od body byte-identical (od.json), one copy
+0x7F4790 0x436EFD  # NiParticlesData::NiParticlesData: /Od body byte-identical (od.json), one copy
+0x7F47C0 0x436F39  # NiParticlesData::~NiParticlesData: /Od body byte-identical (od.json), one copy
+0x7F47E0 0x436F6C  # NiParticlesData::Replace: /Od body byte-identical (od.json), one copy
+0x8049F0 0x4486DA  # NiSkinController::~NiSkinController: /Od body byte-identical (od.json), one copy
+0x804D90 0x448BD8  # NiSkinController::ComputeWorldBound: /Od body byte-identical (od.json), one copy
+0x4695F0 0x416E70  # NiPoint3::operator-: /Od body byte-identical (od.json), one copy
+0x7974D0 0x47E9F0  # NiTextKey: /Od body byte-identical (od.json), one copy
+0x7DC5F0 0x414D01  # NiAVObject::UpdateDownwardPass: cmp at /Od, loop shape differs (list walk), same callees
+0x832880 0x4D1BB3  # NiBezierPatch::NiBezierPatch: cmp at /Od, one flag clear written in place where ours calls a setter
+0x851330 0x4F789C  # NiBezierPatch::Unknown851330: cmp at /Od, one NiPoint3 local placed differently, same callees
+0x852980 0x4F9007  # NiBezierPatch::Unknown852980: cmp at /Od, one NiPoint3 local placed differently, same callees
+0x838C10 0x4D9DC0  # Add: cmp at /Od, body identical, fill aside
+0x83A650 0x4DA180  # Unknown83A650: cmp at /Od, body identical, fill aside
+0x7BF510 0x4C5B0C  # NiBox::operator==: cmp at /Od, one float comparison sense (!= against !==)
+0x86EB00 0x5552E9  # NiFilename::GetFullPath: cmp at /Od, one call cleanup differs, same callees
+0x79E0A0 0x48888D  # NiKeyType6FloatKey::Copy: cmp at /Od, one named local more in the debug copy
+0x803280 0x4462FE  # NiMultiTextureProperty::Map::IsEqual: cmp at /Od, one branch sense
+0x828500 0x469BF7  # NiOBBNode::ComputeOBB: cmp at /Od, statements alike, ours calls accessors the debug copy writes in place
+0x823760 0x45DD13  # NiOBBRoot::Transform: cmp at /Od, one branch sense
+0x8204E0 0x4592F5  # NiPropertyState::NiPropertyState: cmp at /Od, loop index signed in the debug copy
+0x820930 0x459867  # NiPropertyState::operator=: cmp at /Od, loop index signed in the debug copy
+0x8161E0 0x5566EF  # NiQuaternion::ToAngleAxis: cmp at /Od, the debug copy passes a double to acos
+0x7FBC30 0x43EADE  # NiSwitchNode::NiSwitchNode: cmp at /Od, one store order
+0x7B58D0 0x4A6E38  # NiTCBRotKey::FillDerivedValues: cmp at /Od, one branch sense
+0x824C70 0x465CE0  # NiReadTGA: cmp at /Od, table indexing and two locals differ, same statements
+0x7F1190 0x432130  # NiColorA::operator*: cmp at /Od, body identical, fill aside
+0x7CAFD0 0x518970  # NiDDPixelDescTable::Register: cmp at /Od, body identical, fill aside
+0x7C0700 0x513140  # Ni3DDeviceDesc::operator=: cmp at /Od, body identical, fill aside
+0x7CB570 0x52C3A0  # D3DVBManager::GetBuffer: cmp at /Od, one named local more in the debug copy
+0x7C6610 0x51778A  # NiDDImage::FirstDDSurface: cmp at /Od, one early return differs
+0x7C6630 0x5177F1  # NiDDImage::NextDDSurface: cmp at /Od, one early return differs
+0x825910 0x466DD2  # NiVisibilityMatrix::ComputeMatrix: cmp at /Od 100% masked after the rewrite from it; closed the release match
+0x820980 0x4598AD  # NiPropertyState::GetProperties: cmp at /Od 100/100 with Gamebryo's unsigned index, next to operator= in the debug copy
+0x8326D0 0x4D1914  # NiBezierPatch::NiBezierPatch: cmp at /Od 100/100 after its assert and SetUnknown08 (NiBezierPatch.cpp(128) assert)

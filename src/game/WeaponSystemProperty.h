@@ -28,7 +28,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type WeaponSystemProperty::Cast (0x69AF60) checks.
-#define WEAPONSYSTEMPROPERTY_TYPE		0x812F
+#define CT_WEAPON_SYSTEM_PROPERTY		0x812F
 
 // FUNCTION: STBC 0x0069b1e0 ??_GWeaponSystemProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -39,10 +39,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0069b060 ?GetObjType@WeaponSystemProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return WEAPONSYSTEMPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_WEAPON_SYSTEM_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x0069b0b0 ?GetClassName@WeaponSystemProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "WeaponSystemProperty"; }
 	// FUNCTION: STBC 0x0069b0c0 ?GetSwigTypeName@WeaponSystemProperty@@UAEPADXZ
@@ -53,7 +53,7 @@ public:
 	// TGModelProperty
 	virtual void	WriteScript( TGStream *stream );
 	virtual void	WriteInit( TGStream *stream, char *variableName );
-	virtual void	VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent );
+	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
 
 	static WeaponSystemProperty *	Cast( TGModelProperty * );
@@ -102,7 +102,7 @@ WeaponSystemProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x0069b070
 inline bool WeaponSystemProperty::IsTypeOf( int type ) {
-	if ( type == WEAPONSYSTEMPROPERTY_TYPE ) {
+	if ( type == CT_WEAPON_SYSTEM_PROPERTY ) {
 		return true;
 	}
 	return PoweredSubsystemProperty::IsTypeOf( type );

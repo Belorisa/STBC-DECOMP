@@ -65,6 +65,27 @@ Read this before naming a class, member or function, claiming an identity, or ad
   body: FindDiscWithContents returns `0x115` for a NULL argument, CheckDisc's result is `neg eax; sbb al, al;
   and eax, 3`, and CDCheckWindow::RunCheck has `setne cl`. Evidence only, like the demo: never run, copied or
   committed.
+- **Secret Weapons Over Normandy's PC demo** (Totally Games/LucasArts, 2003; installer `C:\Recomp\swondemo1_0.exe`, SHA-1
+  `e72089d818b59e358cb3421d2142b795b74368d0`; its executable carved from the InstallShield cabinet without running it:
+  `C:\Recomp\swon-demo\pe\SWONDemo.exe_3fb55170.bin`, 3,035,136 bytes, built 2003-11-14 from
+  `c:\Tesla\Current\Code\Tesla___Win32_Final`, PDB `Tesla_f.pdb` not shipped, no COFF symbols, no RTTI). Built with
+  VC7.0 (linker 7.00, comp ids 28/29.9466), so no byte of it compares with ours: evidence for names and structure
+  only. It shares only the TG framework's core: the event classes (TGEvent, TGBoolEvent ... TGObjPtrEvent,
+  TGEventHandlerObject), TGObject, TGString, TGBufferStream, TGTimer, TGTrace, TGSound/TGSoundManager, TGMusic and
+  the `.tgl` localisation. No NetImmerse, Python, SWIG, UI panes, model manager or GameSpy. Its handler names
+  (`Class::Method` strings) are its own game's. Read like the demo: never run, copied or committed.
+- **Secret Weapons Over Normandy's retail PC discs and their Placement Tool build** (the user's CD images in
+  `C:\Recomp\Secret Weapon`; files read from the install disc's `GameData\GameData`, nothing run). `Tesla.exe` is the
+  demo's build again (VC7.0, no symbols). `Tesla_pt.exe` (11,653,120 bytes, 2003-10-29, PDB path
+  `c:\Tesla\Current\Code\Tesla___Win32_Placement_Tool\Tesla_pt.pdb`, not shipped) is an internal tool build with its
+  asserts and trace strings kept: 380 original source paths (`c:\tesla\current\code\{common,ui,graphics,ai,...}`),
+  341 assert strings with the original member names in Hungarian (`!ms_kCreators.GetAt(m_pcName, pAssertTest)`),
+  128 `TG*::Method` names. Of its TG framework files, 30 have a unit of ours with the same name (TGObject,
+  TGEventHandlerObject, TGEventHandlerTable, TGEventManager, TGTimerManager, TGString, TGStream, TGBufferStream,
+  TGLocalizationDatabase, TGSoundManager, TGUIObject, TGButton, TGIcon, TGParagraph, TGApplication, ...), and it
+  names 39 of our 175 TG classes. VC7.0 code: no byte comparison; evidence for the framework's names, members, file
+  names and assert-visible statements, never for a spelling the bytes decide. Read like the demo: never run, copied
+  or committed.
 - **The BC SDK's debug NetImmerse** (`C:/Recomp/bcsdk-1.1/Tools/AnimOnly/AnimOnly.exe`, VC6 linker, April 2001;
   `tools/sdkdebug.py`): the SDK's animation viewer, linked against a DEBUG build of "NetImmerse Version 3.1" from
   Totally Games' shared tree (`C:\TGSharedExternal\NDL3\Src\{NiMain,NiAnimation,NiCollision,NiSurface,NiDirect3D,...}`).
@@ -88,7 +109,13 @@ Read this before naming a class, member or function, claiming an identity, or ad
   vtable slot, parameter list and role match one, takes its name; layouts and signatures that differ stay fitted
   to retail. The source cites the DamageTool address (`DamageTool.exe 0x41A5A0`). `sibling.py --build damagetool`
   pairs its functions with retail's (its names against our symbols, RTTI vtables, masked bytes, calls), and
-  `sibling.py syms` prints a pair's decorated name against ours with what differs.
+  `sibling.py syms` prints a pair's decorated name against ours with what differs. A pair `syms` reports as
+  `rtti` (vtable position) holds only where the two vtables have the same slots: DamageTool's NiRender and
+  NiD3DRender have 52, retail's 55 (retail adds slots 16, 21 and 37), so the renderer's slot names come from
+  NiD3DRender's byte-identical bodies, and NiRender's `ret` stubs take the name of the NiD3DRender slot they share.
+  The DirectX 7 renderer's helper classes are DamageTool's (DDDeviceObject, DDFramebuffer, D3DRenderState,
+  D3DLightState, D3DMaterialState, D3DTexturePipeline, D3DVBManager, D3DTextureManager, D3DLRUTextureManager and
+  their nested classes); AnimOnly.exe's assert paths name the same files (`NiDirect3D\DDDevice.cpp`, ...).
   The same table is grouped by original object: each `@comp.id` record starts one object's static symbols (365
   objects, 143 with code), and an object's `.text` records give the addresses of its code sections, so 2,704 of the
   3,833 named functions fall in a known object. That gives, for the code DamageTool shares with retail, which
@@ -96,7 +123,7 @@ Read this before naming a class, member or function, claiming an identity, or ad
   the original compiler counted them, and the names and signatures of file-local `static` functions, which no other
   source has (the TGA reader's `GetPixel24( NiFile &, unsigned char *, int )`, the SGI reader's `GetBytePixel`,
   `GetWordPixel`, `ProcessNormalRow` and `ProcessRLERow`, the texture manager's `Find*TextureFormatCallback`,
-  `D3DDeviceEnumCallback`, `GetNextMipmapLevel`, `EnumZBufferCallback`). No tool reads the grouping yet. It has no
+  `D3DDeviceEnumCallback`, `GetNextMipmapLevel`, `EnumZBufferCallback`). `sibling.py objects` reads the grouping. It has no
   line numbers and no `.file` records.
 - **The SDK tools as sibling builds** (`sibling.py --build mpe|damagetool|exporter`, `sibling.py open`): release
   compiles of the TG framework and NetImmerse under other projects' declarations. Where retail's and ours' call sets

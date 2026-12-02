@@ -32,14 +32,14 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00516890 _$E507
-// FUNCTION: STBC 0x005168b0 _$E506
+// FUNCTION: STBC 0x00516890 _$E508
+// FUNCTION: STBC 0x005168b0 _$E507
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00514e70 _$E33
-// FUNCTION: STBC 0x00514e80 _$E32
-// FUNCTION: STBC 0x00514e90 _$E37
-// FUNCTION: STBC 0x00514ea0 _$E36
+// FUNCTION: STBC 0x00514e70 _$E40
+// FUNCTION: STBC 0x00514e80 _$E39
+// FUNCTION: STBC 0x00514e90 _$E44
+// FUNCTION: STBC 0x00514ea0 _$E43
 // FUNCTION: STBC 0x00515b80 _$E48
 // FUNCTION: STBC 0x00515b90 _$E47
 // FUNCTION: STBC 0x00515ba0 _$E52
@@ -48,14 +48,14 @@
 // FUNCTION: STBC 0x00515d40 _$E55
 // FUNCTION: STBC 0x00515f50 _$E60
 // FUNCTION: STBC 0x00515f60 _$E59
-// FUNCTION: STBC 0x00516090 _$E184
-// FUNCTION: STBC 0x005160a0 _$E183
-// FUNCTION: STBC 0x005160b0 _$E126
-// FUNCTION: STBC 0x005160c0 _$E125
-// FUNCTION: STBC 0x005160d0 _$E139
-// FUNCTION: STBC 0x005160e0 _$E138
-// FUNCTION: STBC 0x005160f0 _$E189
-// FUNCTION: STBC 0x00516100 _$E188
+// FUNCTION: STBC 0x00516090 _$E82
+// FUNCTION: STBC 0x005160a0 _$E81
+// FUNCTION: STBC 0x005160b0 _$E89
+// FUNCTION: STBC 0x005160c0 _$E88
+// FUNCTION: STBC 0x005160d0 _$E102
+// FUNCTION: STBC 0x005160e0 _$E101
+// FUNCTION: STBC 0x005160f0 _$E107
+// FUNCTION: STBC 0x00516100 _$E106
 // FUNCTION: STBC 0x00516110 _$E194
 // FUNCTION: STBC 0x00516120 _$E193
 // FUNCTION: STBC 0x00516130 _$E198
@@ -68,14 +68,14 @@
 // FUNCTION: STBC 0x005161a0 _$E342
 // FUNCTION: STBC 0x005161b0 _$E347
 // FUNCTION: STBC 0x005161c0 _$E346
-// FUNCTION: STBC 0x005161d0 _$E84
-// FUNCTION: STBC 0x005161e0 _$E83
+// FUNCTION: STBC 0x005161d0 _$E112
+// FUNCTION: STBC 0x005161e0 _$E111
 // FUNCTION: STBC 0x005161f0 _$E278
 // FUNCTION: STBC 0x00516200 _$E277
-// FUNCTION: STBC 0x00516210 _$E285
-// FUNCTION: STBC 0x00516220 _$E284
-// FUNCTION: STBC 0x00516230 _$E289
-// FUNCTION: STBC 0x00516240 _$E288
+// FUNCTION: STBC 0x00516210 _$E282
+// FUNCTION: STBC 0x00516220 _$E281
+// FUNCTION: STBC 0x00516230 _$E286
+// FUNCTION: STBC 0x00516240 _$E285
 // FUNCTION: STBC 0x00516250 _$E293
 // FUNCTION: STBC 0x00516260 _$E292
 // FUNCTION: STBC 0x00516270 _$E297
@@ -102,12 +102,12 @@
 // FUNCTION: STBC 0x005163c0 _$E382
 // FUNCTION: STBC 0x005163d0 _$E387
 // FUNCTION: STBC 0x005163e0 _$E386
-// FUNCTION: STBC 0x005163f0 _$E89
-// FUNCTION: STBC 0x00516400 _$E88
+// FUNCTION: STBC 0x005163f0 _$E117
+// FUNCTION: STBC 0x00516400 _$E116
 // FUNCTION: STBC 0x00516410 _$E391
 // FUNCTION: STBC 0x00516420 _$E390
-// FUNCTION: STBC 0x00516430 _$E94
-// FUNCTION: STBC 0x00516440 _$E93
+// FUNCTION: STBC 0x00516430 _$E122
+// FUNCTION: STBC 0x00516440 _$E121
 // FUNCTION: STBC 0x00516450 _$E395
 // FUNCTION: STBC 0x00516460 _$E394
 // FUNCTION: STBC 0x00516470 _$E399
@@ -116,42 +116,42 @@
 // FUNCTION: STBC 0x005164a0 _$E402
 // FUNCTION: STBC 0x005164b0 _$E407
 // FUNCTION: STBC 0x005164c0 _$E406
-// FUNCTION: STBC 0x005164d0 _$E103
-// FUNCTION: STBC 0x005164e0 _$E102
+// FUNCTION: STBC 0x005164d0 _$E131
+// FUNCTION: STBC 0x005164e0 _$E130
 // FUNCTION: STBC 0x005164f0 _$E411
 // FUNCTION: STBC 0x00516500 _$E410
 // FUNCTION: STBC 0x00516510 _$E415
 // FUNCTION: STBC 0x00516520 _$E414
 // FUNCTION: STBC 0x00516530 _$E419
 // FUNCTION: STBC 0x00516540 _$E418
-// FUNCTION: STBC 0x00516550 _$E109
-// FUNCTION: STBC 0x00516560 _$E108
-// FUNCTION: STBC 0x00516570 _$E114
-// FUNCTION: STBC 0x00516580 _$E113
-// FUNCTION: STBC 0x00516590 _$E144
-// FUNCTION: STBC 0x005165a0 _$E143
+// FUNCTION: STBC 0x00516550 _$E137
+// FUNCTION: STBC 0x00516560 _$E136
+// FUNCTION: STBC 0x00516570 _$E142
+// FUNCTION: STBC 0x00516580 _$E141
+// FUNCTION: STBC 0x00516590 _$E152
+// FUNCTION: STBC 0x005165a0 _$E151
 // FUNCTION: STBC 0x005165b0 _$E423
 // FUNCTION: STBC 0x005165c0 _$E422
-// FUNCTION: STBC 0x005165d0 _$E149
-// FUNCTION: STBC 0x005165e0 _$E148
+// FUNCTION: STBC 0x005165d0 _$E157
+// FUNCTION: STBC 0x005165e0 _$E156
 // FUNCTION: STBC 0x005165f0 _$E427
 // FUNCTION: STBC 0x00516600 _$E426
 // FUNCTION: STBC 0x00516610 _$E431
 // FUNCTION: STBC 0x00516620 _$E430
-// FUNCTION: STBC 0x00516630 _$E154
-// FUNCTION: STBC 0x00516640 _$E153
+// FUNCTION: STBC 0x00516630 _$E162
+// FUNCTION: STBC 0x00516640 _$E161
 // FUNCTION: STBC 0x00516650 _$E435
 // FUNCTION: STBC 0x00516660 _$E434
-// FUNCTION: STBC 0x00516670 _$E119
-// FUNCTION: STBC 0x00516680 _$E118
+// FUNCTION: STBC 0x00516670 _$E147
+// FUNCTION: STBC 0x00516680 _$E146
 // FUNCTION: STBC 0x00516690 _$E439
 // FUNCTION: STBC 0x005166a0 _$E438
 // FUNCTION: STBC 0x005166b0 _$E443
 // FUNCTION: STBC 0x005166c0 _$E442
-// FUNCTION: STBC 0x005166d0 _$E159
-// FUNCTION: STBC 0x005166e0 _$E158
-// FUNCTION: STBC 0x005166f0 _$E164
-// FUNCTION: STBC 0x00516700 _$E163
+// FUNCTION: STBC 0x005166d0 _$E167
+// FUNCTION: STBC 0x005166e0 _$E166
+// FUNCTION: STBC 0x005166f0 _$E172
+// FUNCTION: STBC 0x00516700 _$E171
 // FUNCTION: STBC 0x00516710 _$E447
 // FUNCTION: STBC 0x00516720 _$E446
 // FUNCTION: STBC 0x00516730 _$E451
@@ -168,14 +168,14 @@
 // FUNCTION: STBC 0x005167e0 _$E470
 // FUNCTION: STBC 0x005167f0 _$E475
 // FUNCTION: STBC 0x00516800 _$E474
-// FUNCTION: STBC 0x00516810 _$E169
-// FUNCTION: STBC 0x00516820 _$E168
+// FUNCTION: STBC 0x00516810 _$E177
+// FUNCTION: STBC 0x00516820 _$E176
 // FUNCTION: STBC 0x00516830 _$E479
 // FUNCTION: STBC 0x00516840 _$E478
-// FUNCTION: STBC 0x00516850 _$E174
-// FUNCTION: STBC 0x00516860 _$E173
-// FUNCTION: STBC 0x00516870 _$E179
-// FUNCTION: STBC 0x00516880 _$E178
+// FUNCTION: STBC 0x00516850 _$E182
+// FUNCTION: STBC 0x00516860 _$E181
+// FUNCTION: STBC 0x00516870 _$E187
+// FUNCTION: STBC 0x00516880 _$E186
 // FUNCTION: STBC 0x005168c0 _$E483
 // FUNCTION: STBC 0x005168d0 _$E482
 // FUNCTION: STBC 0x005168e0 _$E488
@@ -247,7 +247,7 @@ ReticleWindow::ReticleWindow( void ) : TGPane( 1.0f, 1.0f ) {
 	TGPane *arrowPane = new TGPane( 1.0f, 1.0f );
 	arrowPane->AddChild( targetArrow );
 	AddChild( arrowPane );
-	Unknown515F70();
+	FitArrowPane();
 
 	targetArrow->SetNotVisible();
 	SetNotVisible();
@@ -262,7 +262,7 @@ ReticleWindow::GetObjType
 */
 // FUNCTION: STBC 0x005151a0
 int ReticleWindow::GetObjType( void ) {
-	return RETICLEWINDOW_TYPE;
+	return CT_RETICLE_WINDOW;
 }
 
 /*
@@ -334,14 +334,14 @@ void ReticleWindow::Unknown5152A0( void ) {
 
 /*
 ================
-ReticleWindow::VirtualSlot82
+ReticleWindow::UpdateReticle
 
 Hides the reticle when its object is gone, or is outside the rendered set
 while the map is not zoomed; places it otherwise.
 ================
 */
 // FUNCTION: STBC 0x005152b0
-void ReticleWindow::VirtualSlot82( float time ) {
+void ReticleWindow::UpdateReticle( float time ) {
 	if ( targetID == 0 ) {
 		return;
 	}
@@ -354,12 +354,12 @@ void ReticleWindow::VirtualSlot82( float time ) {
 		SetNotVisible();
 		return;
 	}
-	Unknown515310( object );
+	PlaceOnObject( object );
 }
 
 /*
 ================
-ReticleWindow::Unknown515310
+ReticleWindow::PlaceOnObject
 
 Places the reticle on the object: the four corners around it, sized by the
 object's bound and the zoom, while it is on the screen (or the map is
@@ -368,8 +368,8 @@ The player's targeted subsystem, when there is one, is the point aimed at.
 ================
 */
 // FUNCTION: STBC 0x00515310
-// DRAFT: 65.6; frame 0x74 against retail's 0x60: retail shares slots (the world scale in the object argument's, the aspect in the frustum height's) and the x87 order of the corner and size sums differs
-void ReticleWindow::Unknown515310( ObjectClass *object ) {
+// DRAFT: the icon choice is retail's (each side's three-way test, the far third first); left: frame 0x74 against retail's 0x60 (retail shares slots: the world scale in the object argument's, the aspect in the frustum height's), the x87 order of the corner and size sums, and the zoomed size limit, which retail keeps on the FPU so that both too-narrow tests merge into one block
+void ReticleWindow::PlaceOnObject( ObjectClass *object ) {
 	SetVisible();
 	NiCamera *camera = g_kIconManager.GetCamera();
 
@@ -382,7 +382,7 @@ void ReticleWindow::Unknown515310( ObjectClass *object ) {
 	}
 
 	float x, y;
-	Unknown515BC0( camera, location, x, y );
+	ProjectToViewPort( camera, location, x, y );
 
 	ReticleManagerWindow *manager = ReticleManagerWindow::GetReticleManagerWindow();
 	NiRect<float> port;
@@ -437,32 +437,34 @@ void ReticleWindow::Unknown515310( ObjectClass *object ) {
 		if ( arrowY <= 0.0f ) {
 			if ( arrowX / paneWidth < 0.25f ) {
 				icon = 0;
-			} else if ( arrowX / paneWidth <= 0.75f ) {
-				icon = 1;
-			} else {
+			} else if ( arrowX / paneWidth > 0.75f ) {
 				icon = 2;
+			} else {
+				icon = 1;
 			}
 		} else if ( arrowY >= paneHeight ) {
 			if ( arrowX / paneWidth < 0.25f ) {
 				icon = 5;
-			} else if ( arrowX / paneWidth <= 0.75f ) {
-				icon = 6;
-			} else {
+			} else if ( arrowX / paneWidth > 0.75f ) {
 				icon = 7;
+			} else {
+				icon = 6;
 			}
 		} else if ( arrowX <= 0.0f ) {
 			if ( arrowY / paneHeight < 0.25 ) {
 				icon = 0;
-			} else if ( arrowY / paneHeight <= 0.75 ) {
-				icon = 3;
-			} else {
+			} else if ( arrowY / paneHeight > 0.75 ) {
 				icon = 5;
-			}
-		} else if ( arrowX >= paneWidth && arrowY / paneHeight >= 0.25 ) {
-			if ( arrowY / paneHeight <= 0.75 ) {
-				icon = 4;
 			} else {
+				icon = 3;
+			}
+		} else if ( arrowX >= paneWidth ) {
+			if ( arrowY / paneHeight < 0.25 ) {
+				icon = 2;
+			} else if ( arrowY / paneHeight > 0.75 ) {
 				icon = 7;
+			} else {
+				icon = 4;
 			}
 		} else {
 			icon = 2;
@@ -478,10 +480,10 @@ void ReticleWindow::Unknown515310( ObjectClass *object ) {
 		if ( targetArrow->GetHeight() + arrowY > paneHeight ) {
 			arrowY = paneHeight - targetArrow->GetHeight();
 		}
-		unknown6C.left = paneLeft + arrowX;
-		unknown6C.top = paneTop + arrowY;
-		unknown6C.width = targetArrow->GetWidth();
-		unknown6C.height = targetArrow->GetHeight();
+		reticleRect.left = paneLeft + arrowX;
+		reticleRect.top = paneTop + arrowY;
+		reticleRect.width = targetArrow->GetWidth();
+		reticleRect.height = targetArrow->GetHeight();
 		targetArrow->SetPosition( arrowX, arrowY );
 		return;
 	}
@@ -499,7 +501,7 @@ void ReticleWindow::Unknown515310( ObjectClass *object ) {
 	NiPoint3 up = camera->GetWorldUpVector() * radius;
 	NiPoint3 corner = location + right + up;
 	float cornerX, cornerY;
-	Unknown515BC0( camera, corner, cornerX, cornerY );
+	ProjectToViewPort( camera, corner, cornerX, cornerY );
 	if ( manager->IsZoomed() ) {
 		cornerX = ( cornerX * frustumWidth - frustumLeft ) / ( port.right - port.left );
 		cornerY = ( cornerY * frustumHeight - frustumBottom ) / ( port.top - port.bottom );
@@ -515,40 +517,40 @@ void ReticleWindow::Unknown515310( ObjectClass *object ) {
 	corners[2]->SizeToArtwork( true );
 	corners[3]->SizeToArtwork( true );
 
-	// No wider than a quarter of the view, no narrower than two corners.
+	// No wider than a quarter of the view, no narrower than four corners.
 	if ( manager->IsZoomed() ) {
 		float limit = frustumWidth / ( port.right - port.left ) * 0.25f;
 		height /= aspect;
 		if ( width > limit ) {
 			height = limit / width * height;
 			width = limit;
-		} else if ( width < corners[0]->GetWidth() * 2.0f ) {
-			width = corners[0]->GetWidth() * 2.0f;
+		} else if ( width < corners[0]->GetWidth() * 4.0f ) {
+			width = corners[0]->GetWidth() * 4.0f;
 			height = corners[0]->GetHeight() * 8.0f;
 		}
 	} else if ( width > 0.25f ) {
 		width = 0.25f;
 		height = 0.25f / aspect;
-	} else if ( width < corners[0]->GetWidth() * 2.0f ) {
-		width = corners[0]->GetWidth() * 2.0f;
+	} else if ( width < corners[0]->GetWidth() * 4.0f ) {
+		width = corners[0]->GetWidth() * 4.0f;
 		height = corners[0]->GetHeight() * 8.0f;
 	}
 
-	unknown6C.width = width;
-	unknown6C.height = height;
+	reticleRect.width = width;
+	reticleRect.height = height;
 	float left = x - width * 0.5f;
 	float top = ( 1.0f - y ) - height * 0.5f;
-	unknown6C.left = left;
-	unknown6C.top = top;
+	reticleRect.left = left;
+	reticleRect.top = top;
 	corners[0]->SetPosition( left, top );
-	corners[1]->SetPosition( unknown6C.width + unknown6C.left - corners[1]->GetWidth(), unknown6C.top );
-	corners[2]->SetPosition( unknown6C.left, unknown6C.height + unknown6C.top - corners[2]->GetHeight() );
-	corners[3]->SetPosition( unknown6C.width + unknown6C.left - corners[3]->GetWidth(), unknown6C.height + unknown6C.top - corners[3]->GetHeight() );
+	corners[1]->SetPosition( reticleRect.width + reticleRect.left - corners[1]->GetWidth(), reticleRect.top );
+	corners[2]->SetPosition( reticleRect.left, reticleRect.height + reticleRect.top - corners[2]->GetHeight() );
+	corners[3]->SetPosition( reticleRect.width + reticleRect.left - corners[3]->GetWidth(), reticleRect.height + reticleRect.top - corners[3]->GetHeight() );
 }
 
 /*
 ================
-ReticleWindow::Unknown515BC0
+ReticleWindow::ProjectToViewPort
 
 Projects a world point through the camera into its view port, without the
 frustum test of NiCamera::WorldPtToScreenPt; leaves x and y alone when the
@@ -556,7 +558,7 @@ point is behind the eye.
 ================
 */
 // FUNCTION: STBC 0x00515bc0
-void ReticleWindow::Unknown515BC0( NiCamera *camera, const NiPoint3 &point, float &x, float &y ) {
+void ReticleWindow::ProjectToViewPort( NiCamera *camera, const NiPoint3 &point, float &x, float &y ) {
 	float ptX = point.x;
 	float ptY = point.y;
 	float ptZ = point.z;
@@ -608,21 +610,21 @@ void ReticleWindow::SetTargetID( long id ) {
 
 /*
 ================
-ReticleWindow::VirtualSlot84
+ReticleWindow::RecalcTextBounds
 ================
 */
 // FUNCTION: STBC 0x00515d90
-void ReticleWindow::VirtualSlot84( void ) {
+void ReticleWindow::RecalcTextBounds( void ) {
 }
 
 /*
 ================
-ReticleWindow::WriteToStream
+ReticleWindow::Serialize
 ================
 */
 // FUNCTION: STBC 0x00515da0
-bool ReticleWindow::WriteToStream( TGStream *stream ) {
-	if ( !TGPane::WriteToStream( stream ) ) {
+bool ReticleWindow::Serialize( TGStream *stream ) {
+	if ( !TGPane::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( targetID );
@@ -637,12 +639,12 @@ bool ReticleWindow::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-ReticleWindow::ReadFromStream
+ReticleWindow::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00515e30
-bool ReticleWindow::ReadFromStream( TGStream *stream ) {
-	if ( !TGPane::ReadFromStream( stream ) ) {
+bool ReticleWindow::UnSerialize( TGStream *stream ) {
+	if ( !TGPane::UnSerialize( stream ) ) {
 		return false;
 	}
 	targetID = stream->ReadID();
@@ -692,7 +694,7 @@ void ReticleWindow::PostFixUp( void ) {
 
 /*
 ================
-ReticleWindow::Unknown515F70
+ReticleWindow::FitArrowPane
 
 While the tactical window has the focus the target arrow's pane covers
 the tactical view's empty area, which the Tactical script gives; it covers
@@ -700,7 +702,7 @@ the whole screen otherwise.
 ================
 */
 // FUNCTION: STBC 0x00515f70
-void ReticleWindow::Unknown515F70( void ) {
+void ReticleWindow::FitArrowPane( void ) {
 	if ( targetArrow == NULL ) {
 		return;
 	}

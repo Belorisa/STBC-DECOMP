@@ -16,7 +16,7 @@
 // FUNCTION: STBC 0x00821e70 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00821e80 _$E30
+// FUNCTION: STBC 0x00821e80 _$E37
 // FUNCTION: STBC 0x00821e90 _$E41
 
 // FUNCTION: STBC 0x00821dc0 _$E48

@@ -34,10 +34,10 @@ public:
 					PyEmbedModule( void ) : TGModule( 0xA0000000 ) {}
 
 	// TGModule
-	virtual void	VirtualSlot00( void );		// the startup: Python itself
-	virtual void	VirtualSlot01( void );		// imports App
-	virtual void	VirtualSlot04( void );		// releases App
-	virtual void	VirtualSlot05( void );		// the end: Python itself
+	virtual void	Initialize( void );		// the startup: Python itself
+	virtual void	Load( void );		// imports App
+	virtual void	Unload( void );		// releases App
+	virtual void	Terminate( void );		// the end: Python itself
 };
 
 #endif /* !__PYEMBEDMODULE_H__ */

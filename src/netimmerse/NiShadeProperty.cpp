@@ -20,7 +20,7 @@
 // FUNCTION: STBC 0x00804750 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00804760 _$E30
+// FUNCTION: STBC 0x00804760 _$E37
 // FUNCTION: STBC 0x00804770 _$E41
 // FUNCTION: STBC 0x00804780 _$E45
 // FUNCTION: STBC 0x00804790 _$E49
@@ -34,10 +34,10 @@ const NiRTTI NiShadeProperty::rtti( "NiShadeProperty", &NiProperty::rtti );
 
 /*
 ================
-NiShadeProperty::Register
+NiShadeProperty::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x8040E0 ?Register@NiShadeProperty@@SAHXZ
+// FUNCTION: STBC 0x8040E0 ?RegisterLoader@NiShadeProperty@@SAHXZ
 NiImplementRegister( NiShadeProperty )
 
 // FUNCTION: STBC 0x00804230 _$E211
@@ -48,23 +48,23 @@ NiPointer<NiShadeProperty> NiShadeProperty::defaultProperty;
 /*
 ===============================================================================
 
-	NiShadePropertyInit (name invented)
+	_NiShadePropertyInit (DamageTool.exe's name)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
 
 ===============================================================================
 */
-class NiShadePropertyInit {
+class _NiShadePropertyInit {
 public:
-	// FUNCTION: STBC 0x8042B0 ??0NiShadePropertyInit@@QAE@XZ
-	NiShadePropertyInit() { NiShadeProperty::defaultProperty = new NiShadeProperty; }
-	~NiShadePropertyInit() { NiShadeProperty::defaultProperty = 0; }
+	// FUNCTION: STBC 0x8042B0 ??0_NiShadePropertyInit@@QAE@XZ
+	_NiShadePropertyInit() { NiShadeProperty::defaultProperty = new NiShadeProperty; }
+	~_NiShadePropertyInit() { NiShadeProperty::defaultProperty = 0; }
 };
 
 // FUNCTION: STBC 0x00804290 _$E216
 // FUNCTION: STBC 0x00804350 _$E214
-static NiShadePropertyInit init;
+static _NiShadePropertyInit init;
 
 /*
 ================
@@ -82,16 +82,29 @@ NiObject *NiShadeProperty::CreateClone() {
 
 /*
 ================
-NiShadeProperty::CreateObject
+NiShadeProperty::CopyMembers
+
+NiShadeProperty has no members of its own: NiProperty's are copied.
+CreateClone expands it. The name is DamageTool.exe's (0x45BFE0).
+================
+*/
+// FUNCTION: STBC 0x8043F0
+void NiShadeProperty::CopyMembers( NiShadeProperty *dest ) {
+	NiProperty::CopyMembers( dest );
+}
+
+/*
+================
+NiShadeProperty::CreateFromStream
 
 Creates the property and loads it, with a record for NiObjectNET's link
 IDs.
 ================
 */
 // FUNCTION: STBC 0x804400
-void NiShadeProperty::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiShadeProperty::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiShadeProperty *shade = new NiShadeProperty;
-	stream.SetLoadRecord( new NiShadePropertyLoadRecord );
+	stream.SetLoadRecord( new NiShadeProperty::LinkRecord );
 	shade->LoadBinary( stream );
 	object = shade;
 }

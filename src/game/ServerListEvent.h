@@ -41,8 +41,8 @@
 #define UNKNOWN_SERVER_VALUE		"(?]"
 
 // GetObjType's values.
-#define SERVERLISTEVENT_TYPE		0x80D8
-#define SORTSERVERLISTEVENT_TYPE	0x80D9
+#define CT_SERVER_LIST_EVENT		0x80D8
+#define CT_SORT_SERVER_LIST_EVENT	0x80D9
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00442aa0 ??_GServerListEvent@@UAEPAXI@Z
@@ -57,12 +57,12 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00442a30 ?GetObjType@ServerListEvent@@UAEHXZ
-	virtual int		GetObjType( void ) { return SERVERLISTEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_SERVER_LIST_EVENT; }
 	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x00442af0 ?WriteToStream@ServerListEvent@@UAE_NPAVTGStream@@@Z
-	virtual bool	WriteToStream( TGStream *stream ) { TGEvent::WriteToStream( stream ); return true; }
-	// FUNCTION: STBC 0x00442b00 ?ReadFromStream@ServerListEvent@@UAE_NPAVTGStream@@@Z
-	virtual bool	ReadFromStream( TGStream *stream ) { TGEvent::ReadFromStream( stream ); return true; }
+	// FUNCTION: STBC 0x00442af0 ?Serialize@ServerListEvent@@UAE_NPAVTGStream@@@Z
+	virtual bool	Serialize( TGStream *stream ) { TGEvent::Serialize( stream ); return true; }
+	// FUNCTION: STBC 0x00442b00 ?UnSerialize@ServerListEvent@@UAE_NPAVTGStream@@@Z
+	virtual bool	UnSerialize( TGStream *stream ) { TGEvent::UnSerialize( stream ); return true; }
 	// FUNCTION: STBC 0x00442a70 ?GetClassName@ServerListEvent@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "ServerListEvent"; }
 	// FUNCTION: STBC 0x00442a80 ?GetSwigTypeName@ServerListEvent@@UAEPADXZ
@@ -138,7 +138,7 @@ ServerListEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x00442a40 ?IsTypeOf@ServerListEvent@@UAE_NH@Z
 inline bool ServerListEvent::IsTypeOf( int type ) {
-	if ( type == SERVERLISTEVENT_TYPE ) {
+	if ( type == CT_SERVER_LIST_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );
@@ -163,6 +163,7 @@ class SortServerListEvent : public TGEvent {
 public:
 	// FUNCTION: STBC 0x00442bc0 ??0SortServerListEvent@@QAE@J@Z
 					SortServerListEvent( long id = 0 ) : TGEvent( id ) { sortBy = NULL; stringField = true; }
+	// Deletes the sort key.
 	// FUNCTION: STBC 0x00442cb0 ??1SortServerListEvent@@UAE@XZ
 	virtual			~SortServerListEvent( void ) {
 						if ( sortBy != NULL ) {
@@ -175,10 +176,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00442bf0 ?GetObjType@SortServerListEvent@@UAEHXZ
-	virtual int		GetObjType( void ) { return SORTSERVERLISTEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_SORT_SERVER_LIST_EVENT; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00442c30 ?GetClassName@SortServerListEvent@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "SortServerListEvent"; }
 	// FUNCTION: STBC 0x00442c40 ?GetSwigTypeName@SortServerListEvent@@UAEPADXZ
@@ -216,7 +217,7 @@ SortServerListEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x00442c00 ?IsTypeOf@SortServerListEvent@@UAE_NH@Z
 inline bool SortServerListEvent::IsTypeOf( int type ) {
-	if ( type == SORTSERVERLISTEVENT_TYPE ) {
+	if ( type == CT_SORT_SERVER_LIST_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );
@@ -224,26 +225,26 @@ inline bool SortServerListEvent::IsTypeOf( int type ) {
 
 /*
 ================
-SortServerListEvent::WriteToStream
+SortServerListEvent::Serialize
 ================
 */
-// FUNCTION: STBC 0x00442ce0 ?WriteToStream@SortServerListEvent@@UAE_NPAVTGStream@@@Z
-inline bool SortServerListEvent::WriteToStream( TGStream *stream ) {
-	TGEvent::WriteToStream( stream );
-	stream->VirtualSlot11( sortBy );
+// FUNCTION: STBC 0x00442ce0 ?Serialize@SortServerListEvent@@UAE_NPAVTGStream@@@Z
+inline bool SortServerListEvent::Serialize( TGStream *stream ) {
+	TGEvent::Serialize( stream );
+	stream->WriteAllocatedString( sortBy );
 	stream->WriteBool( stringField );
 	return true;
 }
 
 /*
 ================
-SortServerListEvent::ReadFromStream
+SortServerListEvent::UnSerialize
 ================
 */
-// FUNCTION: STBC 0x00442d10 ?ReadFromStream@SortServerListEvent@@UAE_NPAVTGStream@@@Z
-inline bool SortServerListEvent::ReadFromStream( TGStream *stream ) {
-	TGEvent::ReadFromStream( stream );
-	sortBy = stream->VirtualSlot10( -1 );
+// FUNCTION: STBC 0x00442d10 ?UnSerialize@SortServerListEvent@@UAE_NPAVTGStream@@@Z
+inline bool SortServerListEvent::UnSerialize( TGStream *stream ) {
+	TGEvent::UnSerialize( stream );
+	sortBy = stream->ReadAllocatedString( -1 );
 	stringField = stream->ReadBool();
 	return true;
 }

@@ -11,19 +11,22 @@
 	(0x4BCA90) returns it, and slot 10 is the scalar deleting destructor
 	0x4BBE60; the other slots are NiObject's. The constructor (0x4BBDE0)
 	calls NiObject's, copies the center (0x08), stores the radius (0x14),
-	its square (0x18) and the strength (0x1C), then UpdateBounds (0x4BBEC0)
+	its square (0x18) and the strength (0x1C), then CalculateBounds (0x4BBEC0)
 	sets the bounding box (0x20, 0x2C) from them.
 	DamageableObject::AddMetaVolume (0x593E50) scales the radius and the
 	strength by the object's visible damage radius and strength modifiers
 	through the two setters (0x4BBE90, 0x4BBEB0).
-	DamageableObject::ReadFromStream (0x595890) builds one from five
-	streamed floats, and WriteToStream (0x595650) writes the same five.
+	DamageableObject::UnSerialize (0x595890) builds one from five
+	streamed floats, and Serialize (0x595650) writes the same five.
 
 	The unit also keeps a sphere model (0x983C28) for drawing a volume:
 	an icosahedron that 0x4BBFD0 builds, or a subdivided one that 0x4BC390
-	builds with a wireframe property. CreateDebugNode (0x4BBF20) hangs a
+	builds with a wireframe property. GetInfluenceGeometry (0x4BBF20) hangs a
 	clone of it, scaled to the radius, under a new node. Nothing in the
-	retail game calls the three. The method names are invented.
+	retail game calls the three. The method names are DamageTool.exe's
+	(0x412E60 to 0x413A30: SetInfluRad, SetStrength, CalculateBounds,
+	GetInfluenceGeometry, BuildUnitSphere, paired by place and role); the
+	subdivided sphere has no counterpart there (invented name).
 
 ===============================================================================
 */
@@ -36,7 +39,7 @@
 #include "NiPointer.h"
 #include "NiTArray.h"
 
-class NiNode;
+class NiAVObject;
 class NiTriShape;
 
 // FUNCTION: STBC 0x004bbe60 ??_GMetaVolume@@UAEPAXI@Z
@@ -58,11 +61,11 @@ public:
 	// the volume's strength at a point: strength * ( 1 - d^2 / r^2 )^2
 	// within the radius, 0 outside (DamageTool.exe's
 	// ?GetSampleAt@MetaVolume@@QBEMABVNiPoint3@@@Z, 0x4120B0, has the
-	// instructions of retail's out-of-line copy 0x4BAED0, which
-	// MetaSurfacePolygonizer::Unknown4B5ED0 calls; VisibleDamageBuilder's
-	// copy, which this build expands)
+	// instructions of retail's out-of-line copy 0x4BAED0, VisibleDamageBuilder's,
+	// which MetaSurfacePolygonizer::SubdivideTri calls from SumStrengths)
 	// FUNCTION: STBC 0x004baed0 ?GetSampleAt@MetaVolume@@QBEMABVNiPoint3@@@Z @game/VisibleDamageBuilder
 	float					GetSampleAt( const NiPoint3 &point ) const {
+								// MATCH-PENDING: R17, this copy is emitted only through the invented SumStrengths helper (below): retail's callers copy the array and the count into locals of their own and the budget arithmetic fits an inline one level down, but no sibling or debug copy shows the helper (user's ruling, 2026-11-25)
 								float distance = ( point - center ).SqrLength();
 								if ( distance < radiusSquared ) {
 									float falloff = 1.0f - distance / radiusSquared;
@@ -71,17 +74,31 @@ public:
 								return 0.0f;
 							}
 
-	// the volumes' strengths at a point, added up (invented name)
-	static float			GetTotalStrength( const NiPoint3 *point, NiTArray< NiPointer<MetaVolume> > *volumes );
-	// the same sum, adding each volume's offset to the point, scaled by its
-	// strength there, to direction (placeholder name; nothing in retail calls it)
-	static float			Unknown4BC7C0( const NiPoint3 *point, NiTArray< NiPointer<MetaVolume> > *volumes, NiPoint3 *direction );
+	// the strengths of count volumes at a point, added up; there is at least
+	// one (invented helper and name: the polygonizer's sums enter their loop
+	// without a count test and copy the array and the count into locals of
+	// their own, as an inline's parameters, and SubdivideTri calls
+	// GetSampleAt out of line from inside it, on the share a nested level gets)
+	static float			SumStrengths( const NiPoint3 &point, MetaVolume **volumes, int count ) {
+								float total = 0.0f;
+								do {
+									total += ( *volumes )->GetSampleAt( point );
+									volumes++;
+								} while ( --count );
+								return total;
+							}
 
-	void					SetRadius( float radius_ );
+	// the sum of MetaVolumePool::GetSampleAtPoint, adding each volume's offset to the point, scaled by its
+	// strength there, to direction: the field's normal there, away from the
+	// volumes' centres (name invented, after GetSampleAtPoint; nothing in
+	// retail calls it)
+	static float			GetSampleAndNormalAtPoint( const NiPoint3 *point, NiTArray< NiPointer<MetaVolume> > *volumes, NiPoint3 *direction );
+
+	void					SetInfluRad( float radius_ );
 	void					SetStrength( float strength_ );
 
 	// a node holding a copy of the sphere model scaled to the radius
-	NiNode *				CreateDebugNode( void );
+	NiAVObject *			GetInfluenceGeometry( void ) const;
 
 	static const NiRTTI		rtti;
 
@@ -89,10 +106,10 @@ protected:
 	friend class MetaSurfacePolygonizer;	// weighs the volumes from the members
 
 	// the bounding box: the center less and plus the radius on each axis
-	void					UpdateBounds( void );
+	void					CalculateBounds( void );
 
 	// build the unit's sphere model (0x983C28)
-	static void				BuildSphereModel( void );
+	static void				BuildUnitSphere( void );
 	static void				BuildSubdividedSphereModel( void );
 
 	// the sphere a volume is drawn with, built on first use (invented name;
@@ -130,17 +147,24 @@ public:
 	// FUNCTION: STBC 0x00590e20 ??_GMetaVolumePool@@UAEPAXI@Z
 	virtual			~MetaVolumePool( void ) {}
 
+	// the volumes' strengths at a point, added up; the list must not be
+	// empty (DamageTool.exe's ?GetSampleAtPoint@MetaVolumePool@@SAMABVNiPoint3@@AAV?$NiTArray@V?$NiPointer@VMetaVolume@@@@@@@Z,
+	// 0x413850, has the instructions of retail's 0x4BC750)
+	static float	GetSampleAtPoint( const NiPoint3 &point, NiTArray< NiPointer<MetaVolume> > &volumes );
+
 	// adds to volumes, with a reference each, the volumes whose box meets
-	// the box from boxMin to boxMax (invented name); the list must not be
-	// empty
+	// the box from boxMin to boxMax; the pool must not be empty
+	// (DamageTool.exe's ?GetInfluencing@MetaVolumePool@@QAEXABVNiPoint3@@0AAV?$NiTArray@V?$NiPointer@VMetaVolume@@@@@@@Z,
+	// 0x4138C0)
+	void			GetInfluencing( const NiPoint3 &boxMin, const NiPoint3 &boxMax, NiTArray< NiPointer<MetaVolume> > &volumes );
+
 	// takes a reference to the volume (invented name)
 	// FUNCTION: STBC 0x00593ee0 ?AddVolume@MetaVolumePool@@QAEXPAVMetaVolume@@@Z @game/DamageableObject
 	void			AddVolume( MetaVolume *volume ) { objects.Add( volume ); }
 
-	void			GetVolumesInBox( const NiPoint3 *boxMin, const NiPoint3 *boxMax, NiTArray< NiPointer<MetaVolume> > *volumes );
 
-	// DamageableObject's WriteToStream (0x595650) writes the elements as
-	// MetaVolumes (center, radius and strength), and ReadFromStream
+	// DamageableObject's Serialize (0x595650) writes the elements as
+	// MetaVolumes (center, radius and strength), and UnSerialize
 	// (0x595890) adds MetaVolumes it builds from the stream.
 	NiTArray< NiPointer<MetaVolume> >	objects;	// 0x08 (invented name)
 };

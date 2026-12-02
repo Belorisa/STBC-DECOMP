@@ -1,0 +1,15 @@
+{
+  "game": "C:/Recomp/Star Trek Bridge Commander/stbc.exe",
+  "game_scripts": "C:/Recomp/Star Trek Bridge Commander/scripts",
+  "bcsdk": "C:/Recomp/bcsdk-1.1",
+  "animonly": "C:/Recomp/bcsdk-1.1/Tools/AnimOnly/AnimOnly.exe",
+  "mpe": "C:/Recomp/bcsdk-1.1/Tools/ModelPropertyEditor/ModelPropertyEditor_s.exe",
+  "damagetool": "C:/Recomp/bcsdk-1.1/Tools/DamageTool/DamageTool.exe",
+  "exporter": "C:/Recomp/bcsdk-1.1/Tools/STBCExporter.dlu",
+  "demo": "C:/Recomp/bcdemo/stbcdemo.exe",
+  "v10": "C:/Recomp/bc-1.0-cd/Setup/stbc.exe",
+  "gamebryo_sdk": "C:/Recomp/gamebryo-1.1.2/sdk",
+  "gamebryo_appframeworks": "C:/Recomp/gamebryo-1.1.2/AppFrameworks",
+  "gamebryo_bsim": "C:/Recomp/gamebryo-1.1.2/bsim_stbc.tsv",
+  "swon_funcs": "C:/Recomp/swon-full/tesla_pt_funcs.tsv"
+}

@@ -41,3 +41,7 @@
 {"date": "2026-11-20", "kind": "score", "lane": "fin-geom", "commit": "82a5978fd2", "from": 100.0, "to": 99.2, "status": "DIFF"}
 {"date": "2026-11-21", "kind": "score", "lane": "callers", "commit": "716841e6f8", "from": 99.2, "to": 100.0, "status": "MATCH"}
 {"date": "2026-11-22", "kind": "try", "lane": "last-unknowns", "by": "merge_lane", "from": 100.0, "to": 99.2, "how": "declaration-sensitive flip accepted (config/declaration_sensitive.txt): frame/register, source unchanged", "wall": "register"}
+{"date": "2026-11-22", "kind": "try", "lane": "damagetool-objects", "by": "sonnet", "from": 100.0, "to": 100.0, "how": "lost its match when NiD3DDirectDraw.h dropped the static member EnumDevicesCallback (now the file-local D3DDeviceEnumCallback of DamageTool 0x49F100); NiD3DRender.h's matching removal does not flip it; declaration-sensitive, listed", "wall": "register", "group": "hdr-nid3ddirectdraw-callback"}
+{"date": "2026-11-22", "kind": "try", "lane": "damagetool-objects", "by": "merge_lane", "from": 100.0, "to": 99.2, "how": "declaration-sensitive flip accepted (config/declaration_sensitive.txt): frame/register, source unchanged", "wall": "register"}
+{"date": "2026-11-22", "kind": "score", "lane": "damagetool-objects", "commit": "546581d539", "from": 100.0, "to": 99.2, "status": "DIFF"}
+{"date": "2026-11-24", "kind": "score", "lane": "big-functions", "commit": "787ed278aa", "from": 99.2, "to": 100.0, "status": "MATCH"}

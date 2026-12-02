@@ -1,0 +1,1 @@
+{"date": "2026-11-24", "kind": "try", "lane": "header-hypotheses", "by": "opus", "from": 100.0, "to": 100.0, "how": "header hypothesis S2 (SortedArray.h, lane header-hypotheses): Get nested inside if ( items != NULL ) as Remove/Delete(KEY): this match is lost (with 9 others in 8 units); the early return is solid, reverted", "wall": "control-flow", "group": "hdr-sortedarray-get"}

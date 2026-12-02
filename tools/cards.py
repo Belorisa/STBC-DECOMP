@@ -16,6 +16,7 @@ Each line is one JSON entry:
     {"date", "kind": "score", "lane", "commit", "from", "to", "status"}      written by the merge (record)
     {"date", "kind": "try",   "lane", "by", "from", "to", "how", "wall", "group"}   written by the worker (add)
     {"date", "kind": "group", "lane", "by", "group", "how"}                 written by the worker (tag)
+    {"date", "kind": "rename", "lane", "by", "from", "to", "how"}           written by a naming lane (add --rename)
 "from" is the score before (None for a function first seen), "to" the score after. "wall" is the wall-identifier
 class when one was diagnosed: inline, control-flow, register, referent, structure, or compiler-state (a wall proven
 bounded: several spellings A/B'd, retail's own sites contradicting each other; still open work, listed apart).
@@ -69,9 +70,38 @@ def append(addr, entries, root=ROOT):
             f.write(json.dumps(e, sort_keys=False) + "\n")
 
 
+BROKEN = ("NO-SYMBOL", "NO-OBJ")
+
+
+def row_pending(row):
+    """A row is MATCH-PENDING: exact, and held back by a [match] rule. A baseline row says so in "pending", a
+    report row through its rule findings."""
+    return row.get("status") == "MATCH" and bool(
+        row.get("pending") or any(x.get("tier") == "match" for x in row.get("rules", ())))
+
+
+def open_kind(row):
+    """What kind of open work a report or baseline row is, or None when it isn't any: "diff" (DIFF, or bytes equal
+    with a wrong or unrecorded referent), "pending" (MATCH-PENDING), "broken" (doesn't compile or resolve). A
+    PATCHED function is listed apart, never open. This is the one definition the tools share: is_open is "any
+    kind", and a tool that needs a compiled body to compare leaves "broken" out (comparable)."""
+    if not row or row.get("status") == "PATCHED":
+        return None
+    status = row.get("status")
+    if status in BROKEN:
+        return "broken"
+    if status == "MATCH":
+        return "pending" if row_pending(row) else None
+    return "diff"
+
+
 def is_open(row):
-    # a PATCHED function (binary-patched in retail, written as the original) is listed apart, not open work
-    return bool(row) and row.get("status") != "PATCHED" and not (row.get("status") == "MATCH" and not row.get("pending"))
+    return open_kind(row) is not None
+
+
+def comparable(row):
+    """Open, with compiled bytes to set beside retail's."""
+    return open_kind(row) in ("diff", "pending")
 
 
 def score_of(row):
@@ -206,7 +236,19 @@ def in_gap(addr):
     return any(lo <= a < hi for lo, hi, _, _ in gaps + tails)
 
 
-def add(addr, how, by, wall=None, root=ROOT, group=None, gap=False):
+RENAME_HOW = re.compile(r"^\s*rename[ -]only\b", re.I)
+
+
+def is_rename(e):
+    """True for an entry that records a rename and no attempt: kind "rename", or one of the tries the naming rounds
+    wrote before the kind existed ("rename only (...), byte-identical", score unchanged). Such an entry satisfies
+    the merge's card check and is left out of what a worker reads as the function's tries."""
+    if e.get("kind") == "rename":
+        return True
+    return e.get("kind") == "try" and e.get("from") == e.get("to") and bool(RENAME_HOW.match(e.get("how") or ""))
+
+
+def add(addr, how, by, wall=None, root=ROOT, group=None, gap=False, rename=False):
     k = key(addr)
     base = load_json(Path(root) / "config" / "baseline.json").get(k)
     row = report_rows(root).get(k)
@@ -216,8 +258,11 @@ def add(addr, how, by, wall=None, root=ROOT, group=None, gap=False):
                              "(an address in an unwritten gap, or --gap, records a card without a function)" % k)
         row = {}   # a gap address: no score, the card holds the findings
     branch = git("rev-parse", "--abbrev-ref", "HEAD", cwd=root).strip()
-    e = {"date": today(), "kind": "try", "lane": lane_name(branch) or branch, "by": by,
+    e = {"date": today(), "kind": "rename" if rename else "try", "lane": lane_name(branch) or branch, "by": by,
          "from": score_of(base), "to": row.get("score"), "how": how}
+    if rename and e["from"] != e["to"]:
+        raise SystemExit("%s: its score moved (%s -> %s): a rename is byte-neutral; record this as a try"
+                         % (k, fmt(e["from"]), fmt(e["to"])))
     if wall:
         e["wall"] = wall
     if group:
@@ -308,14 +353,14 @@ def touched_open(root=ROOT):
 
 
 def missing(base_ref="main", root=ROOT):
-    """Touched open functions with no "try" entry added since base_ref."""
+    """Touched open functions with no "try" or "rename" entry added since base_ref."""
     added = git("diff", "%s...HEAD" % base_ref, "--", CARDS, cwd=root)
     tried, current = set(), None
     for l in added.splitlines():
         if l.startswith("+++ "):
             m = re.search(r"(0x[0-9A-Fa-f]+)\.jsonl", l)
             current = key(m.group(1)) if m else None
-        elif l.startswith("+") and current and '"kind": "try"' in l:
+        elif l.startswith("+") and current and ('"kind": "try"' in l or '"kind": "rename"' in l):
             tried.add(current)
     return [(k, row) for k, row in touched_open(root) if k not in tried]
 
@@ -329,10 +374,13 @@ def summary(addr, root=ROOT):
     if not entries:
         return None
     scores = [e["to"] for e in entries if e.get("to") is not None]
-    tries = [e for e in entries if e["kind"] == "try"]
+    tries = [e for e in entries if e["kind"] == "try" and not is_rename(e)]
     walls = [e["wall"] for e in entries if e.get("wall")]
     line = "card: %d entries, %d tries, score %s, best %s" % (
         len(entries), len(tries), fmt(scores[-1] if scores else None), fmt(max(scores) if scores else None))
+    renames = sum(1 for e in entries if is_rename(e))
+    if renames:
+        line += ", %d rename%s" % (renames, "" if renames == 1 else "s")
     if walls:
         line += ", wall %s" % walls[-1]
     return line
@@ -342,12 +390,21 @@ def fmt(s):
     return "-" if s is None else "%.1f" % s
 
 
-def lines(addr, root=ROOT):
+def lines(addr, root=ROOT, renames=False):
+    """The card's entries, one line each. Rename entries (is_rename) are counted on one closing line unless renames
+    is set: they say nothing about the function's wall, and a naming round leaves one on every open function."""
     out = []
+    hidden = 0
     for e in read(addr, root):
         move = "%6s -> %-6s" % (fmt(e.get("from")), fmt(e.get("to")))
         tags = "".join("  [%s: %s]" % (t, e[t]) for t in ("wall", "group") if e.get(t))
-        if e["kind"] == "try":
+        if is_rename(e):
+            if renames:
+                out.append("%s  %-14s %-8s rename %s  %s" % (e["date"], e.get("lane") or "", e.get("by") or "", move,
+                                                             e.get("how", "")))
+            else:
+                hidden += 1
+        elif e["kind"] == "try":
             out.append("%s  %-14s %-8s try    %s  %s%s" % (e["date"], e.get("lane") or "", e.get("by") or "", move,
                                                            e.get("how", ""), tags))
         elif e["kind"] == "group":
@@ -356,6 +413,9 @@ def lines(addr, root=ROOT):
         else:
             out.append("%s  %-14s %-8s merge  %s  %s %s" % (e["date"], e.get("lane") or "", "", move,
                                                            e.get("status") or "", e.get("commit") or ""))
+    if hidden:
+        out.append("(%d rename-only entr%s not shown: names changed, bytes unchanged; `cards.py show --renames`)"
+                   % (hidden, "y" if hidden == 1 else "ies"))
     return out
 
 
@@ -364,6 +424,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("show")
     p.add_argument("addr", nargs="+")
+    p.add_argument("--renames", action="store_true", help="also the rename-only entries")
     p = sub.add_parser("add")
     p.add_argument("addr")
     p.add_argument("--how", required=True, help="what this try changed, and what it showed")
@@ -372,6 +433,8 @@ def main():
     p.add_argument("--group", help="the shared-wall group this function belongs to (a short slug)")
     p.add_argument("--gap", action="store_true", help="record a card for an address no annotation covers (a gap "
                    "address inside openwork's scan is accepted without it)")
+    p.add_argument("--rename", action="store_true", help="a naming lane's entry: the function's names changed and "
+                   "its bytes didn't (kind \"rename\": it satisfies the merge's card check and stays out of the tries)")
     p = sub.add_parser("tag")
     p.add_argument("addr", nargs="+")
     p.add_argument("--group", required=True)
@@ -390,11 +453,11 @@ def main():
         for a in args.addr:
             s = summary(a)
             print("# %s  %s" % (key(a), s or "no card"))
-            for l in lines(a):
+            for l in lines(a, renames=args.renames):
                 print("  " + l)
     elif args.cmd == "add":
-        e = add(args.addr, args.how, args.by, args.wall, group=args.group, gap=args.gap)
-        print("%s: try %s -> %s" % (key(args.addr), fmt(e["from"]), fmt(e["to"])))
+        e = add(args.addr, args.how, args.by, args.wall, group=args.group, gap=args.gap, rename=args.rename)
+        print("%s: %s %s -> %s" % (key(args.addr), e["kind"], fmt(e["from"]), fmt(e["to"])))
     elif args.cmd == "tag":
         print("%s: %s" % (args.group, ", ".join(tag(args.addr, args.group, args.how, args.by))))
     elif args.cmd == "missing":

@@ -17,17 +17,17 @@
 // FUNCTION: STBC 0x007e28e0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007e2910 _$E30
+// FUNCTION: STBC 0x007e2910 _$E37
 // FUNCTION: STBC 0x007e2920 _$E41
 // FUNCTION: STBC 0x007e2930 _$E45
 // FUNCTION: STBC 0x007e2940 _$E49
 // FUNCTION: STBC 0x007e2950 _$E53
-// FUNCTION: STBC 0x007e2960 _$E177
-// FUNCTION: STBC 0x007e29a0 _$E182
-// FUNCTION: STBC 0x007e29b0 _$E187
-// FUNCTION: STBC 0x007e29c0 _$E191
-// FUNCTION: STBC 0x007e29d0 _$E119
-// FUNCTION: STBC 0x007e29e0 _$E132
+// FUNCTION: STBC 0x007e2960 _$E75
+// FUNCTION: STBC 0x007e29a0 _$E80
+// FUNCTION: STBC 0x007e29b0 _$E85
+// FUNCTION: STBC 0x007e29c0 _$E89
+// FUNCTION: STBC 0x007e29d0 _$E96
+// FUNCTION: STBC 0x007e29e0 _$E109
 // FUNCTION: STBC 0x007e29f0 _$E196
 
 // FUNCTION: STBC 0x007e2070 _$E202
@@ -40,10 +40,10 @@ int NiDynamicEffect::nextIndex = 1;
 
 /*
 ================
-NiDynamicEffect::Register
+NiDynamicEffect::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7E20B0 ?Register@NiDynamicEffect@@SAHXZ
+// FUNCTION: STBC 0x7E20B0 ?RegisterLoader@NiDynamicEffect@@SAHXZ
 NiImplementRegister( NiDynamicEffect )
 
 /*
@@ -143,15 +143,15 @@ void NiDynamicEffect::CopyMembers( NiDynamicEffect *dest ) {
 
 /*
 ================
-NiDynamicEffect::VirtualSlot03
+NiDynamicEffect::CleanupClone
 
 Also drops the NiCloneExtraData that cloning left at the head of the
 extra data list.
 ================
 */
 // FUNCTION: STBC 0x7E2500
-void NiDynamicEffect::VirtualSlot03() {
-	NiAVObject::VirtualSlot03();
+void NiDynamicEffect::CleanupClone() {
+	NiAVObject::CleanupClone();
 	NiExtraData *extraData = GetExtraData();
 	if ( extraData && NiIsExactKindOf( NiCloneExtraData, extraData ) ) {
 		assert( extraData->GetRefCount() == 1 );
@@ -161,13 +161,13 @@ void NiDynamicEffect::VirtualSlot03() {
 
 /*
 ================
-NiDynamicEffect::CreateObject
+NiDynamicEffect::CreateFromStream
 
 The class is abstract: the stream creates nothing for it.
 ================
 */
 // FUNCTION: STBC 0x7E2530
-void NiDynamicEffect::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiDynamicEffect::CreateFromStream( NiStream &stream, NiObject *&object ) {
 }
 
 /*

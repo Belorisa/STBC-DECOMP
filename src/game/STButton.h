@@ -41,7 +41,7 @@ class TGObject;
 class TGString;
 
 // GetObjType's value for an STButton.
-#define STBUTTON_TYPE				0x80EC
+#define CT_ST_BUTTON				0x80EC
 
 // The event an activated button sends up its parents (the SWIG constant
 // ET_ST_BUTTON_CLICKED).
@@ -97,10 +97,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00518d60 ?GetObjType@STButton@@UAEHXZ
-	virtual int		GetObjType( void ) { return STBUTTON_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_BUTTON; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00518dd0 ?GetClassName@STButton@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STButton"; }
 	// FUNCTION: STBC 0x00518de0 ?GetSwigTypeName@STButton@@UAEPADXZ
@@ -239,7 +239,7 @@ STButton::IsTypeOf
 */
 // FUNCTION: STBC 0x00518d70
 inline bool STButton::IsTypeOf( int type ) {
-	if ( type == STBUTTON_TYPE ) {
+	if ( type == CT_ST_BUTTON ) {
 		return true;
 	}
 	return TGButtonBase::IsTypeOf( type );

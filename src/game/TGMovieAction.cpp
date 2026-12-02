@@ -39,14 +39,14 @@
 // FUNCTION: STBC 0x006b04b0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006b04c0 _$E52
-// FUNCTION: STBC 0x006b04d0 _$E51
-// FUNCTION: STBC 0x006b04e0 _$E203
-// FUNCTION: STBC 0x006b04f0 _$E202
-// FUNCTION: STBC 0x006b0500 _$E141
-// FUNCTION: STBC 0x006b0510 _$E140
-// FUNCTION: STBC 0x006b0520 _$E154
-// FUNCTION: STBC 0x006b0530 _$E153
+// FUNCTION: STBC 0x006b04c0 _$E59
+// FUNCTION: STBC 0x006b04d0 _$E58
+// FUNCTION: STBC 0x006b04e0 _$E101
+// FUNCTION: STBC 0x006b04f0 _$E100
+// FUNCTION: STBC 0x006b0500 _$E113
+// FUNCTION: STBC 0x006b0510 _$E112
+// FUNCTION: STBC 0x006b0520 _$E126
+// FUNCTION: STBC 0x006b0530 _$E125
 // FUNCTION: STBC 0x006b0540 _$E63
 // FUNCTION: STBC 0x006b0550 _$E62
 // FUNCTION: STBC 0x006b0560 _$E67
@@ -55,10 +55,10 @@
 // FUNCTION: STBC 0x006b0590 _$E70
 // FUNCTION: STBC 0x006b05a0 _$E75
 // FUNCTION: STBC 0x006b05b0 _$E74
-// FUNCTION: STBC 0x006b05c0 _$E199
-// FUNCTION: STBC 0x006b05d0 _$E198
-// FUNCTION: STBC 0x006b05e0 _$E208
-// FUNCTION: STBC 0x006b05f0 _$E207
+// FUNCTION: STBC 0x006b05c0 _$E97
+// FUNCTION: STBC 0x006b05d0 _$E96
+// FUNCTION: STBC 0x006b05e0 _$E106
+// FUNCTION: STBC 0x006b05f0 _$E105
 // FUNCTION: STBC 0x006b0600 _$E213
 // FUNCTION: STBC 0x006b0610 _$E212
 
@@ -166,16 +166,16 @@ void TGMovieAction::SetOffset( float x, float y ) {
 
 /*
 ================
-TGMovieAction::WriteToStream
+TGMovieAction::Serialize
 ================
 */
 // FUNCTION: STBC 0x006b0910
-bool TGMovieAction::WriteToStream( TGStream *stream ) {
-	if ( !TGAction::WriteToStream( stream ) ) {
+bool TGMovieAction::Serialize( TGStream *stream ) {
+	if ( !TGAction::Serialize( stream ) ) {
 		return false;
 	}
 
-	stream->VirtualSlot11( movie );
+	stream->WriteAllocatedString( movie );
 	stream->WriteBool( stayInMovieMode );
 	stream->WriteBool( switchToMovieMode );
 	stream->WriteFloat( offsetX );
@@ -209,16 +209,16 @@ bool TGMovieAction::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGMovieAction::ReadFromStream
+TGMovieAction::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x006b0a30
-bool TGMovieAction::ReadFromStream( TGStream *stream ) {
-	if ( !TGAction::ReadFromStream( stream ) ) {
+bool TGMovieAction::UnSerialize( TGStream *stream ) {
+	if ( !TGAction::UnSerialize( stream ) ) {
 		return false;
 	}
 
-	movie = stream->VirtualSlot10( -1 );
+	movie = stream->ReadAllocatedString( -1 );
 	stayInMovieMode = stream->ReadBool();
 	switchToMovieMode = stream->ReadBool();
 	offsetX = stream->ReadFloat();

@@ -37,8 +37,8 @@
 // FUNCTION: STBC 0x006fc270 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006fc280 _$E52
-// FUNCTION: STBC 0x006fc290 _$E51
+// FUNCTION: STBC 0x006fc280 _$E59
+// FUNCTION: STBC 0x006fc290 _$E58
 // FUNCTION: STBC 0x006fc2a0 _$E63
 // FUNCTION: STBC 0x006fc2b0 _$E62
 // FUNCTION: STBC 0x006fc2c0 _$E67
@@ -47,48 +47,48 @@
 // FUNCTION: STBC 0x006fc2f0 _$E70
 // FUNCTION: STBC 0x006fc300 _$E75
 // FUNCTION: STBC 0x006fc310 _$E74
-// FUNCTION: STBC 0x006fc320 _$E199
-// FUNCTION: STBC 0x006fc330 _$E198
-// FUNCTION: STBC 0x006fc340 _$E204
-// FUNCTION: STBC 0x006fc350 _$E203
-// FUNCTION: STBC 0x006fc360 _$E208
-// FUNCTION: STBC 0x006fc370 _$E207
-// FUNCTION: STBC 0x006fc380 _$E141
-// FUNCTION: STBC 0x006fc390 _$E140
-// FUNCTION: STBC 0x006fc3a0 _$E154
-// FUNCTION: STBC 0x006fc3b0 _$E153
-// FUNCTION: STBC 0x006fc3c0 _$E174
-// FUNCTION: STBC 0x006fc3d0 _$E173
-// FUNCTION: STBC 0x006fc3e0 _$E244
-// FUNCTION: STBC 0x006fc3f0 _$E243
+// FUNCTION: STBC 0x006fc320 _$E97
+// FUNCTION: STBC 0x006fc330 _$E96
+// FUNCTION: STBC 0x006fc340 _$E102
+// FUNCTION: STBC 0x006fc350 _$E101
+// FUNCTION: STBC 0x006fc360 _$E106
+// FUNCTION: STBC 0x006fc370 _$E105
+// FUNCTION: STBC 0x006fc380 _$E153
+// FUNCTION: STBC 0x006fc390 _$E152
+// FUNCTION: STBC 0x006fc3a0 _$E166
+// FUNCTION: STBC 0x006fc3b0 _$E165
+// FUNCTION: STBC 0x006fc3c0 _$E222
+// FUNCTION: STBC 0x006fc3d0 _$E221
+// FUNCTION: STBC 0x006fc3e0 _$E146
+// FUNCTION: STBC 0x006fc3f0 _$E145
 // FUNCTION: STBC 0x006fc400 _$E249
 // FUNCTION: STBC 0x006fc410 _$E248
 // FUNCTION: STBC 0x006fc420 _$E253
 // FUNCTION: STBC 0x006fc430 _$E252
 // FUNCTION: STBC 0x006fc440 _$E260
 // FUNCTION: STBC 0x006fc450 _$E259
-// FUNCTION: STBC 0x006fc460 _$E290
-// FUNCTION: STBC 0x006fc470 _$E289
-// FUNCTION: STBC 0x006fc480 _$E294
-// FUNCTION: STBC 0x006fc490 _$E293
-// FUNCTION: STBC 0x006fc4a0 _$E99
-// FUNCTION: STBC 0x006fc4b0 _$E98
+// FUNCTION: STBC 0x006fc460 _$E287
+// FUNCTION: STBC 0x006fc470 _$E286
+// FUNCTION: STBC 0x006fc480 _$E291
+// FUNCTION: STBC 0x006fc490 _$E290
+// FUNCTION: STBC 0x006fc4a0 _$E171
+// FUNCTION: STBC 0x006fc4b0 _$E170
 // FUNCTION: STBC 0x006fc4c0 _$E276
 // FUNCTION: STBC 0x006fc4d0 _$E275
-// FUNCTION: STBC 0x006fc4e0 _$E283
-// FUNCTION: STBC 0x006fc4f0 _$E282
-// FUNCTION: STBC 0x006fc500 _$E306
-// FUNCTION: STBC 0x006fc510 _$E305
+// FUNCTION: STBC 0x006fc4e0 _$E280
+// FUNCTION: STBC 0x006fc4f0 _$E279
+// FUNCTION: STBC 0x006fc500 _$E303
+// FUNCTION: STBC 0x006fc510 _$E302
 // FUNCTION: STBC 0x006fc520 _$E310
 // FUNCTION: STBC 0x006fc530 _$E309
 // FUNCTION: STBC 0x006fc540 _$E350
 // FUNCTION: STBC 0x006fc550 _$E349
 // FUNCTION: STBC 0x006fc560 _$E356
 // FUNCTION: STBC 0x006fc570 _$E355
-// FUNCTION: STBC 0x006fc580 _$E298
-// FUNCTION: STBC 0x006fc590 _$E297
-// FUNCTION: STBC 0x006fc5a0 _$E302
-// FUNCTION: STBC 0x006fc5b0 _$E301
+// FUNCTION: STBC 0x006fc580 _$E295
+// FUNCTION: STBC 0x006fc590 _$E294
+// FUNCTION: STBC 0x006fc5a0 _$E299
+// FUNCTION: STBC 0x006fc5b0 _$E298
 // FUNCTION: STBC 0x006fc5c0 _$E314
 // FUNCTION: STBC 0x006fc5d0 _$E313
 // FUNCTION: STBC 0x006fc5e0 _$E318
@@ -105,12 +105,12 @@
 // FUNCTION: STBC 0x006fc690 _$E337
 // FUNCTION: STBC 0x006fc6a0 _$E342
 // FUNCTION: STBC 0x006fc6b0 _$E341
-// FUNCTION: STBC 0x006fc6c0 _$E104
-// FUNCTION: STBC 0x006fc6d0 _$E103
+// FUNCTION: STBC 0x006fc6c0 _$E176
+// FUNCTION: STBC 0x006fc6d0 _$E175
 // FUNCTION: STBC 0x006fc6e0 _$E346
 // FUNCTION: STBC 0x006fc6f0 _$E345
-// FUNCTION: STBC 0x006fc700 _$E109
-// FUNCTION: STBC 0x006fc710 _$E108
+// FUNCTION: STBC 0x006fc700 _$E181
+// FUNCTION: STBC 0x006fc710 _$E180
 // FUNCTION: STBC 0x006fc720 _$E360
 // FUNCTION: STBC 0x006fc730 _$E359
 // FUNCTION: STBC 0x006fc740 _$E364
@@ -119,40 +119,40 @@
 // FUNCTION: STBC 0x006fc770 _$E367
 // FUNCTION: STBC 0x006fc780 _$E372
 // FUNCTION: STBC 0x006fc790 _$E371
-// FUNCTION: STBC 0x006fc7a0 _$E118
-// FUNCTION: STBC 0x006fc7b0 _$E117
+// FUNCTION: STBC 0x006fc7a0 _$E186
+// FUNCTION: STBC 0x006fc7b0 _$E185
 // FUNCTION: STBC 0x006fc7c0 _$E376
 // FUNCTION: STBC 0x006fc7d0 _$E375
 // FUNCTION: STBC 0x006fc7e0 _$E380
 // FUNCTION: STBC 0x006fc7f0 _$E379
 // FUNCTION: STBC 0x006fc800 _$E384
 // FUNCTION: STBC 0x006fc810 _$E383
-// FUNCTION: STBC 0x006fc820 _$E124
-// FUNCTION: STBC 0x006fc830 _$E123
-// FUNCTION: STBC 0x006fc840 _$E129
-// FUNCTION: STBC 0x006fc850 _$E128
-// FUNCTION: STBC 0x006fc860 _$E159
-// FUNCTION: STBC 0x006fc870 _$E158
+// FUNCTION: STBC 0x006fc820 _$E192
+// FUNCTION: STBC 0x006fc830 _$E191
+// FUNCTION: STBC 0x006fc840 _$E197
+// FUNCTION: STBC 0x006fc850 _$E196
+// FUNCTION: STBC 0x006fc860 _$E207
+// FUNCTION: STBC 0x006fc870 _$E206
 // FUNCTION: STBC 0x006fc880 _$E388
 // FUNCTION: STBC 0x006fc890 _$E387
-// FUNCTION: STBC 0x006fc8a0 _$E164
-// FUNCTION: STBC 0x006fc8b0 _$E163
+// FUNCTION: STBC 0x006fc8a0 _$E212
+// FUNCTION: STBC 0x006fc8b0 _$E211
 // FUNCTION: STBC 0x006fc8c0 _$E392
 // FUNCTION: STBC 0x006fc8d0 _$E391
 // FUNCTION: STBC 0x006fc8e0 _$E396
 // FUNCTION: STBC 0x006fc8f0 _$E395
-// FUNCTION: STBC 0x006fc900 _$E169
-// FUNCTION: STBC 0x006fc910 _$E168
+// FUNCTION: STBC 0x006fc900 _$E217
+// FUNCTION: STBC 0x006fc910 _$E216
 // FUNCTION: STBC 0x006fc920 _$E400
 // FUNCTION: STBC 0x006fc930 _$E399
-// FUNCTION: STBC 0x006fc940 _$E134
-// FUNCTION: STBC 0x006fc950 _$E133
+// FUNCTION: STBC 0x006fc940 _$E202
+// FUNCTION: STBC 0x006fc950 _$E201
 // FUNCTION: STBC 0x006fc960 _$E404
 // FUNCTION: STBC 0x006fc970 _$E403
 // FUNCTION: STBC 0x006fc980 _$E408
 // FUNCTION: STBC 0x006fc990 _$E407
-// FUNCTION: STBC 0x006fc9a0 _$E179
-// FUNCTION: STBC 0x006fc9b0 _$E178
+// FUNCTION: STBC 0x006fc9a0 _$E227
+// FUNCTION: STBC 0x006fc9b0 _$E226
 // FUNCTION: STBC 0x006fc9c0 _$E412
 // FUNCTION: STBC 0x006fc9d0 _$E411
 // FUNCTION: STBC 0x006fc9e0 _$E416
@@ -169,28 +169,36 @@
 // FUNCTION: STBC 0x006fca90 _$E435
 // FUNCTION: STBC 0x006fcaa0 _$E440
 // FUNCTION: STBC 0x006fcab0 _$E439
-// FUNCTION: STBC 0x006fcac0 _$E184
-// FUNCTION: STBC 0x006fcad0 _$E183
+// FUNCTION: STBC 0x006fcac0 _$E232
+// FUNCTION: STBC 0x006fcad0 _$E231
 // FUNCTION: STBC 0x006fcae0 _$E444
 // FUNCTION: STBC 0x006fcaf0 _$E443
-// FUNCTION: STBC 0x006fcb00 _$E189
-// FUNCTION: STBC 0x006fcb10 _$E188
-// FUNCTION: STBC 0x006fcb20 _$E194
-// FUNCTION: STBC 0x006fcb30 _$E193
+// FUNCTION: STBC 0x006fcb00 _$E237
+// FUNCTION: STBC 0x006fcb10 _$E236
+// FUNCTION: STBC 0x006fcb20 _$E242
+// FUNCTION: STBC 0x006fcb30 _$E241
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x006fdaf0 _$E457
+// FUNCTION: STBC 0x006fdb10 _$E456
+
+// Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
+// FUNCTION: STBC 0x006fcb40 _$E449
+// FUNCTION: STBC 0x006fcb50 _$E446
 
 // DATA: STBC 0x0099aeb0
 TGActionModule actionModule;		// invented name
 
 /*
 ================
-TGActionModule::VirtualSlot00
+TGActionModule::Initialize
 
 The startup: the classes, the handler names and the Python method of
 TGConditionAction.
 ================
 */
 // FUNCTION: STBC 0x006fcbb0
-void TGActionModule::VirtualSlot00( void ) {
+void TGActionModule::Initialize( void ) {
 	RegisterClasses();
 	RegisterHandlerNames();
 	PyEmbed::AddClassMethod( TGConditionAction_SetEvaluationFunction, "TGConditionAction", "SetEvaluationFunction" );
@@ -204,23 +212,23 @@ TGActionModule::RegisterClasses
 */
 // FUNCTION: STBC 0x006fcbf0
 void TGActionModule::RegisterClasses( void ) {
-	TGObject::RegisterCreator( TGACTIONMANAGER_TYPE, CreateTGActionManager );
-	TGObject::RegisterCreator( TGACTION_TYPE, CreateTGAction );
-	TGObject::RegisterCreator( TGSEQUENCE_TYPE, CreateTGSequence );
-	TGObject::RegisterCreator( TGTIMEDACTION_TYPE, CreateTGTimedAction );
-	TGObject::RegisterCreator( TGANIMACTION_TYPE, CreateTGAnimAction );
-	TGObject::RegisterCreator( TGSCRIPTACTION_TYPE, CreateTGScriptAction );
-	TGObject::RegisterCreator( TGANIMPOSITION_TYPE, CreateTGAnimPosition );
-	TGObject::RegisterCreator( TGCONDITIONACTION_TYPE, CreateTGConditionAction );
-	TGObject::RegisterCreator( TGPHONEMEACTION_TYPE, CreateTGPhonemeAction );
-	TGObject::RegisterCreator( TGOVERLAYACTION_TYPE, CreateTGOverlayAction );
-	TGObject::RegisterCreator( TGPHONEMESEQUENCE_TYPE, CreateTGPhonemeSequence );
-	TGObject::RegisterCreator( TGSOUNDACTION_TYPE, CreateTGSoundAction );
+	TGObject::RegisterCreator( CT_TG_ACTION_MANAGER, CreateTGActionManager );
+	TGObject::RegisterCreator( CT_TG_ACTION, CreateTGAction );
+	TGObject::RegisterCreator( CT_TG_SEQUENCE, CreateTGSequence );
+	TGObject::RegisterCreator( CT_TG_TIMED_ACTION, CreateTGTimedAction );
+	TGObject::RegisterCreator( CT_TG_ANIM_ACTION, CreateTGAnimAction );
+	TGObject::RegisterCreator( CT_TG_SCRIPT_ACTION, CreateTGScriptAction );
+	TGObject::RegisterCreator( CT_TG_ANIM_POSITION, CreateTGAnimPosition );
+	TGObject::RegisterCreator( CT_TG_CONDITION_ACTION, CreateTGConditionAction );
+	TGObject::RegisterCreator( CT_TG_PHONEME_ACTION, CreateTGPhonemeAction );
+	TGObject::RegisterCreator( CT_TG_OVERLAY_ACTION, CreateTGOverlayAction );
+	TGObject::RegisterCreator( CT_TG_PHONEME_SEQUENCE, CreateTGPhonemeSequence );
+	TGObject::RegisterCreator( CT_TG_SOUND_ACTION, CreateTGSoundAction );
 
 	TGActionManager::GetClassTable()->SetParent( TGEventHandlerObject::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( TGActionManager::GetClassTable() );
 
-	TGObject::RegisterCreator( TGSEQUENCEEVENT_TYPE, CreateTGSequenceEvent );
+	TGObject::RegisterCreator( CT_TG_SEQUENCE_EVENT, CreateTGSequenceEvent );
 }
 
 /*
@@ -375,44 +383,44 @@ void TGActionModule::RegisterHandlers( void ) {
 
 /*
 ================
-TGActionModule::VirtualSlot01
+TGActionModule::Load
 ================
 */
 // FUNCTION: STBC 0x006fda10
-void TGActionModule::VirtualSlot01( void ) {
+void TGActionModule::Load( void ) {
 	RegisterHandlers();
 }
 
 /*
 ================
-TGActionModule::VirtualSlot02
+TGActionModule::Update
 
 The phoneme sequences advance by the frame's game time, at most the
 time rate.
 ================
 */
 // FUNCTION: STBC 0x006fda20
-void TGActionModule::VirtualSlot02( void ) {
+void TGActionModule::Update( void ) {
 	TGPhonemeSequence::UpdateAll( UtopiaApp::GetApp()->GetGameFrameStep() );
 }
 
 /*
 ================
-TGActionModule::VirtualSlot04
+TGActionModule::Unload
 ================
 */
 // FUNCTION: STBC 0x006fda70
-void TGActionModule::VirtualSlot04( void ) {
+void TGActionModule::Unload( void ) {
 	g_kTGActionManager.DeleteAllActions();
 	g_kTGActionManager.Unknown6FEBA0();
 }
 
 /*
 ================
-TGActionModule::VirtualSlot05
+TGActionModule::Terminate
 ================
 */
 // FUNCTION: STBC 0x006fda90
-void TGActionModule::VirtualSlot05( void ) {
+void TGActionModule::Terminate( void ) {
 	g_kTGActionManager.DeleteAllActions();
 }

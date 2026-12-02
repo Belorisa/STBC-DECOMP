@@ -23,25 +23,29 @@ public:
 							NiGamePad();
 							~NiGamePad();
 
-	// queries nothing in the game calls (names not known)
-	bool					Unknown7BEE10();
-	bool					Unknown7BEE20();
-	int						Unknown7BEE30( int );
-	int						Unknown7BEE60( int );
-	int						Unknown7BEE70( int index, int value );
-	void					Unknown7BEEA0( int value, int first, unsigned int count );
-	bool					IsButtonDown( int index, unsigned int *mask );
-	void					Unknown7BEF20( int );
-	void					Unknown7BEF30( int );
-	void					Unknown7BEF40( int value );
-	bool					Unknown7BEF50();
-	bool					Unknown7BEF60( int, int, int );
+	// nothing in the game calls these; the names, and the order the class
+	// defines them in, are DamageTool.exe's (0x421D90 to 0x421EE0), whose
+	// Button, PressType and AnalogStick enums the parameters stay int for
+	bool					Open();
+	bool					Close();
+	long					GetModifiers( long );
+	int						SetButtonPressType( int index, int value );
+	void					SetButtonPressType( int value, int first, unsigned int count );
+	bool					ButtonIsDown( int index, long *mask );
+	void					RecordButtonPress( int );
+	void					RecordButtonRelease( int );
+	void					Process( float time );
+	bool					IsAnalog();
+	bool					PollAnalogStick( int, unsigned char &, unsigned char & );
 
 protected:
-	// a button: its mask among the buttons and whether it is down
-	class Button {
+	// a button: its mask among the buttons and whether it is down. No build
+	// names the record (DamageTool.exe's symbols give the name Button to an
+	// enum, W4Button@NiGamePad); the placeholder is the address of
+	// NiGamePad's constructor (0x7BECF0), which creates them
+	class UnknownClass7BECF0 {
 	public:
-						Button( unsigned int mask_ ) { unknown00 = 0; down = false; unknown0C = 0; mask = mask_; }
+						UnknownClass7BECF0( unsigned int mask_ ) { unknown00 = 0; down = false; unknown0C = 0; mask = mask_; }
 
 		int				unknown00;		// 0x00
 		unsigned int	mask;			// 0x04 1 << index
@@ -49,27 +53,25 @@ protected:
 		int				unknown0C;		// 0x0C
 	};
 
-	// a stick: its two axes, 0x7F at rest
-	class Stick {
+	// a stick: its two axes, 0x7F at rest (DamageTool.exe's name)
+	class PadAnalog {
 	public:
-						Stick() { x = 0x7F; y = 0x7F; }
+						PadAnalog() { x = 0x7F; y = 0x7F; }
 
 		unsigned char	x;				// 0x00
 		unsigned char	y;				// 0x01
 	};
 
-public:
-	Stick *					GetStick( int index );
+	unsigned int			NiTranslateButtonCode( unsigned int );
+	PadAnalog *				GrabPadAnalog( int index );
 
-protected:
-
-	int						unknown00;				// 0x00
+	float					unknown00;				// 0x00 set by Process
 	int						unknown04;				// 0x04
 	int						unknown08;				// 0x08
 	unsigned int			numButtons;				// 0x0C
-	Button **				buttons;				// 0x10
+	UnknownClass7BECF0 **	buttons;				// 0x10
 	unsigned int			numSticks;				// 0x14
-	Stick **				sticks;					// 0x18
+	PadAnalog **			sticks;					// 0x18
 };
 
 #endif /* !__NIGAMEPAD_H__ */

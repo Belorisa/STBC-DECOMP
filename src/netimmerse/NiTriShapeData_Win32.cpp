@@ -41,35 +41,35 @@ void NiTriShapeData::CalculateNormals() {
 		unsigned short u1 = *list++;	// (name invented; fits the /Od frame order)
 		unsigned short u2 = *list++;	// (name invented; fits the /Od frame order)
 
-		NiPoint3 dir0 = vertices[u1] - vertices[u0];	// (name invented; fits the /Od frame order)
-		NiPoint3 dir1 = vertices[u2] - vertices[u1];	// (name invented; fits the /Od frame order)
-		NiPoint3 normal = dir0.Cross( dir1 );
-		NiPoint3::UnitizeVector( normal );
+		NiPoint3 dir0 = vertex[u1] - vertex[u0];	// (name invented; fits the /Od frame order)
+		NiPoint3 dir1 = vertex[u2] - vertex[u1];	// (name invented; fits the /Od frame order)
+		NiPoint3 surfaceNormal = dir0.Cross( dir1 );	// Gamebryo 1.2.2's `normal`, now the member's name (name invented; fits the /Od frame order)
+		NiPoint3::UnitizeVector( surfaceNormal );
 
-		normals[u0] += normal;
-		normals[u1] += normal;
-		normals[u2] += normal;
+		normal[u0] += surfaceNormal;
+		normal[u1] += surfaceNormal;
+		normal[u2] += surfaceNormal;
 
 		if ( sharedNormals && sharedNormalsArraySize == vertexCount ) {
 			unsigned short *same = sharedNormals[u0].GetArray();	// (name invented; fits the /Od frame order)
 			unsigned short count = sharedNormals[u0].GetCount();
 			while ( count-- ) {
-				normals[same[count]] += normal;
+				normal[same[count]] += surfaceNormal;
 			}
 
 			same = sharedNormals[u1].GetArray();
 			count = sharedNormals[u1].GetCount();
 			while ( count-- ) {
-				normals[same[count]] += normal;
+				normal[same[count]] += surfaceNormal;
 			}
 
 			same = sharedNormals[u2].GetArray();
 			count = sharedNormals[u2].GetCount();
 			while ( count-- ) {
-				normals[same[count]] += normal;
+				normal[same[count]] += surfaceNormal;
 			}
 		}
 	}
 
-	NiPoint3::UnitizeVectors( normals, GetActiveVertexCount() );
+	NiPoint3::UnitizeVectors( normal, GetActiveVertexCount() );
 }

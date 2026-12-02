@@ -35,7 +35,7 @@
 #define ET_EXIT_PROGRAM				0x8000D1
 
 // GetObjType's value for a ModalDialogWindow.
-#define MODALDIALOGWINDOW_TYPE		0x811B
+#define CT_MODAL_DIALOG_WINDOW		0x811B
 
 class STButton;
 class TGEvent;
@@ -63,8 +63,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );

@@ -21,17 +21,26 @@
 #include "NiRTTI.h"
 #include "NiTArray.h"
 #include "NiStreamMacros.h"
+#include "NiStream.h"
 
-class NiStream;
 template <class T> class NiPointer;
 
 // FUNCTION: STBC 0x007d87c0 ??_GNiObject@@UAEPAXI@Z
 class NiObject {
 public:
+	// the load record of NiObject's members, the base of its subclasses'
+	// FUNCTION: STBC 0x004abe60 ??_GLinkRecord@NiObject@@UAEPAXI@Z @game/NiBinaryVoxelData
+	// FUNCTION: STBC 0x004abea0 ??1LinkRecord@NiObject@@UAE@XZ @game/NiBinaryVoxelData
+	class LinkRecord : public NiStream::LinkRecord {
+	public:
+		// FUNCTION: STBC 0x7A4D00 ??0LinkRecord@NiObject@@QAE@XZ @netimmerse/NiKeyframeManager
+							LinkRecord() { linkID = 0; }
+	};
+
 	// registers the class's loader once; every unit that includes this
 	// header calls it from a static initializer (0x7D8650)
-	static int				Register();
-	static void				CreateObject( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
 
 	// FUNCTION: STBC 0x458770 ?GetRTTI@NiObject@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
@@ -41,8 +50,8 @@ public:
 	virtual NiObject *		CreateClone() { return this; }
 	// FUNCTION: STBC 0x438FF0 ?ProcessClone@NiObject@@UAEXPAV1@@Z
 	virtual void			ProcessClone( NiObject *clone ) {}
-	// FUNCTION: STBC 0x439000 ?VirtualSlot03@NiObject@@UAEXXZ
-	virtual void			VirtualSlot03() {}		// clears what cloning left behind
+	// FUNCTION: STBC 0x439000 ?CleanupClone@NiObject@@UAEXXZ
+	virtual void			CleanupClone() {}		// clears what cloning left behind (name: DamageTool.exe 0x402CD0)
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -54,10 +63,13 @@ public:
 
 	virtual					~NiObject();
 
-	// FUNCTION: STBC 0x40DA50 ?VirtualSlot11@NiObject@@UAEXXZ
-	virtual void			VirtualSlot11() {}
+	// after the stream has linked every object (name: DamageTool.exe 0x402CE0)
+	// FUNCTION: STBC 0x40DA50 ?PostLinkObject@NiObject@@UAEXXZ
+	virtual void			PostLinkObject() {}
 
+protected:
 							NiObject();
+public:
 
 	void					IncRefCount() { refCount++; }
 	int						DecRefCount();
@@ -80,10 +92,10 @@ public:
 		COPY_UNIQUE				// the name with the append character added
 	};
 
-	static void				SetDefaultCopyType( CopyType copyType );
-	static CopyType			GetDefaultCopyType();
-	static void				SetDefaultAppendCharacter( char appendCharacter );
-	static char				GetDefaultAppendCharacter();
+	static void				SetCopyType( CopyType copyType );
+	static CopyType			GetCopyType();
+	static void				SetAppendCharacter( char appendCharacter );
+	static char				GetAppendCharacter();
 	// the number of live objects, for WinMain's leak report (Gamebryo
 	// lineage name: NiRefObject::GetTotalObjectCount)
 	static unsigned int		GetTotalObjectCount() { return objects; }

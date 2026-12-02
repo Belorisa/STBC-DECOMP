@@ -34,8 +34,8 @@
 // FUNCTION: STBC 0x00694b30 _$E433
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00694690 _$E65
-// FUNCTION: STBC 0x006946a0 _$E64
+// FUNCTION: STBC 0x00694690 _$E72
+// FUNCTION: STBC 0x006946a0 _$E71
 // FUNCTION: STBC 0x006946d0 _$E76
 // FUNCTION: STBC 0x006946e0 _$E75
 // FUNCTION: STBC 0x006946f0 _$E81
@@ -44,80 +44,80 @@
 // FUNCTION: STBC 0x00694720 _$E84
 // FUNCTION: STBC 0x00694730 _$E89
 // FUNCTION: STBC 0x00694740 _$E88
-// FUNCTION: STBC 0x00694750 _$E208
-// FUNCTION: STBC 0x00694760 _$E207
-// FUNCTION: STBC 0x00694770 _$E150
-// FUNCTION: STBC 0x00694780 _$E149
-// FUNCTION: STBC 0x00694790 _$E163
-// FUNCTION: STBC 0x006947a0 _$E162
-// FUNCTION: STBC 0x006947f0 _$E217
-// FUNCTION: STBC 0x00694800 _$E216
-// FUNCTION: STBC 0x00694890 _$E108
-// FUNCTION: STBC 0x006948a0 _$E107
-// FUNCTION: STBC 0x00694ab0 _$E113
-// FUNCTION: STBC 0x00694ac0 _$E112
-// FUNCTION: STBC 0x00694af0 _$E118
-// FUNCTION: STBC 0x00694b00 _$E117
-// FUNCTION: STBC 0x00694bc0 _$E127
-// FUNCTION: STBC 0x00694bd0 _$E126
-// FUNCTION: STBC 0x00694c40 _$E133
-// FUNCTION: STBC 0x00694c50 _$E132
-// FUNCTION: STBC 0x00694c60 _$E138
-// FUNCTION: STBC 0x00694c70 _$E137
-// FUNCTION: STBC 0x00694c80 _$E168
-// FUNCTION: STBC 0x00694c90 _$E167
-// FUNCTION: STBC 0x00694cc0 _$E173
-// FUNCTION: STBC 0x00694cd0 _$E172
-// FUNCTION: STBC 0x00694d20 _$E178
-// FUNCTION: STBC 0x00694d30 _$E177
-// FUNCTION: STBC 0x00694d60 _$E143
-// FUNCTION: STBC 0x00694d70 _$E142
-// FUNCTION: STBC 0x00694dc0 _$E183
-// FUNCTION: STBC 0x00694dd0 _$E182
-// FUNCTION: STBC 0x00694de0 _$E188
-// FUNCTION: STBC 0x00694df0 _$E187
-// FUNCTION: STBC 0x00694f00 _$E193
-// FUNCTION: STBC 0x00694f10 _$E192
-// FUNCTION: STBC 0x00694f40 _$E198
-// FUNCTION: STBC 0x00694f50 _$E197
-// FUNCTION: STBC 0x00694f60 _$E203
-// FUNCTION: STBC 0x00694f70 _$E202
+// FUNCTION: STBC 0x00694750 _$E106
+// FUNCTION: STBC 0x00694760 _$E105
+// FUNCTION: STBC 0x00694770 _$E126
+// FUNCTION: STBC 0x00694780 _$E125
+// FUNCTION: STBC 0x00694790 _$E139
+// FUNCTION: STBC 0x006947a0 _$E138
+// FUNCTION: STBC 0x006947f0 _$E115
+// FUNCTION: STBC 0x00694800 _$E114
+// FUNCTION: STBC 0x00694890 _$E144
+// FUNCTION: STBC 0x006948a0 _$E143
+// FUNCTION: STBC 0x00694ab0 _$E149
+// FUNCTION: STBC 0x00694ac0 _$E148
+// FUNCTION: STBC 0x00694af0 _$E154
+// FUNCTION: STBC 0x00694b00 _$E153
+// FUNCTION: STBC 0x00694bc0 _$E163
+// FUNCTION: STBC 0x00694bd0 _$E162
+// FUNCTION: STBC 0x00694c40 _$E169
+// FUNCTION: STBC 0x00694c50 _$E168
+// FUNCTION: STBC 0x00694c60 _$E174
+// FUNCTION: STBC 0x00694c70 _$E173
+// FUNCTION: STBC 0x00694c80 _$E184
+// FUNCTION: STBC 0x00694c90 _$E183
+// FUNCTION: STBC 0x00694cc0 _$E189
+// FUNCTION: STBC 0x00694cd0 _$E188
+// FUNCTION: STBC 0x00694d20 _$E194
+// FUNCTION: STBC 0x00694d30 _$E193
+// FUNCTION: STBC 0x00694d60 _$E179
+// FUNCTION: STBC 0x00694d70 _$E178
+// FUNCTION: STBC 0x00694dc0 _$E199
+// FUNCTION: STBC 0x00694dd0 _$E198
+// FUNCTION: STBC 0x00694de0 _$E204
+// FUNCTION: STBC 0x00694df0 _$E203
+// FUNCTION: STBC 0x00694f00 _$E209
+// FUNCTION: STBC 0x00694f10 _$E208
+// FUNCTION: STBC 0x00694f40 _$E214
+// FUNCTION: STBC 0x00694f50 _$E213
+// FUNCTION: STBC 0x00694f60 _$E219
+// FUNCTION: STBC 0x00694f70 _$E218
 // FUNCTION: STBC 0x00694f80 _$E417
 // FUNCTION: STBC 0x00694f90 _$E416
 // FUNCTION: STBC 0x00694fa0 _$E422
 // FUNCTION: STBC 0x00694fb0 _$E421
 // FUNCTION: STBC 0x00694fc0 _$E426
 // FUNCTION: STBC 0x00694fd0 _$E425
-// FUNCTION: STBC 0x006946b0 _$E221
-// FUNCTION: STBC 0x006946c0 _$E220
-// FUNCTION: STBC 0x006947b0 _$E213
-// FUNCTION: STBC 0x006947c0 _$E212
+// FUNCTION: STBC 0x006946b0 _$E119
+// FUNCTION: STBC 0x006946c0 _$E118
+// FUNCTION: STBC 0x006947b0 _$E111
+// FUNCTION: STBC 0x006947c0 _$E110
 // FUNCTION: STBC 0x006947d0 _$E226
 // FUNCTION: STBC 0x006947e0 _$E225
 // FUNCTION: STBC 0x00694810 _$E230
 // FUNCTION: STBC 0x00694820 _$E229
 // FUNCTION: STBC 0x00694830 _$E237
 // FUNCTION: STBC 0x00694840 _$E236
-// FUNCTION: STBC 0x00694850 _$E259
-// FUNCTION: STBC 0x00694860 _$E258
-// FUNCTION: STBC 0x00694870 _$E263
-// FUNCTION: STBC 0x00694880 _$E262
+// FUNCTION: STBC 0x00694850 _$E256
+// FUNCTION: STBC 0x00694860 _$E255
+// FUNCTION: STBC 0x00694870 _$E260
+// FUNCTION: STBC 0x00694880 _$E259
 // FUNCTION: STBC 0x006948b0 _$E245
 // FUNCTION: STBC 0x006948c0 _$E244
-// FUNCTION: STBC 0x006948d0 _$E252
-// FUNCTION: STBC 0x006948e0 _$E251
-// FUNCTION: STBC 0x006948f0 _$E275
-// FUNCTION: STBC 0x00694900 _$E274
+// FUNCTION: STBC 0x006948d0 _$E249
+// FUNCTION: STBC 0x006948e0 _$E248
+// FUNCTION: STBC 0x006948f0 _$E272
+// FUNCTION: STBC 0x00694900 _$E271
 // FUNCTION: STBC 0x00694910 _$E279
 // FUNCTION: STBC 0x00694920 _$E278
 // FUNCTION: STBC 0x00694930 _$E319
 // FUNCTION: STBC 0x00694940 _$E318
 // FUNCTION: STBC 0x00694950 _$E325
 // FUNCTION: STBC 0x00694960 _$E324
-// FUNCTION: STBC 0x00694970 _$E267
-// FUNCTION: STBC 0x00694980 _$E266
-// FUNCTION: STBC 0x00694990 _$E271
-// FUNCTION: STBC 0x006949a0 _$E270
+// FUNCTION: STBC 0x00694970 _$E264
+// FUNCTION: STBC 0x00694980 _$E263
+// FUNCTION: STBC 0x00694990 _$E268
+// FUNCTION: STBC 0x006949a0 _$E267
 // FUNCTION: STBC 0x006949b0 _$E283
 // FUNCTION: STBC 0x006949c0 _$E282
 // FUNCTION: STBC 0x006949d0 _$E287
@@ -190,7 +190,7 @@ The property as a TorpedoTubeProperty; NULL when it is none.
 */
 // FUNCTION: STBC 0x00694fe0 ?Cast@TorpedoTubeProperty@@SAPAV1@PAVTGModelProperty@@@Z
 TorpedoTubeProperty *TorpedoTubeProperty::Cast( TGModelProperty *property ) {
-	if ( property != NULL && property->IsTypeOf( TORPEDOTUBEPROPERTY_TYPE ) ) {
+	if ( property != NULL && property->IsTypeOf( CT_TORPEDO_TUBE_PROPERTY ) ) {
 		return (TorpedoTubeProperty *)property;
 	}
 	return NULL;
@@ -237,13 +237,13 @@ name without its spaces, then the lines of WriteInit.
 */
 // FUNCTION: STBC 0x00695190
 void TorpedoTubeProperty::WriteScript( TGStream *stream ) {
-	char *propertyName = name.Unknown6F56F0();
+	char *propertyName = name.GetCString();
 	TGString variable( propertyName );
 	int space;
 	while ( ( space = variable.FindC( " " ) ) != -1 ) {
-		variable.Unknown6F55C0( space, 1 );
+		variable.Remove( space, 1 );
 	}
-	char *variableName = variable.Unknown6F56F0();
+	char *variableName = variable.GetCString();
 
 	stream->WriteCLine( variableName );
 	stream->WriteCLine( " = App.TorpedoTubeProperty_Create(" );
@@ -290,14 +290,14 @@ bool TorpedoTubeProperty::Copy( TGModelProperty *property ) {
 
 /*
 ================
-TorpedoTubeProperty::VirtualSlot15
+TorpedoTubeProperty::ShowDisplayModel
 
 Shows the tube's display model under the viewer's root node, building it the
 first time, or hides it.
 ================
 */
 // FUNCTION: STBC 0x006953f0
-void TorpedoTubeProperty::VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent ) {
+void TorpedoTubeProperty::ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent ) {
 	if ( !show ) {
 		if ( debugNode != NULL ) {
 			debugNode->SetAppCulled( true );
@@ -306,7 +306,7 @@ void TorpedoTubeProperty::VirtualSlot15( bool show, ModelPropertyViewer *viewer,
 	}
 	if ( debugNode == NULL ) {
 		debugNode = new NiNode;
-		debugNode->AddExtraData( new DisplayModelExtraData );
+		debugNode->PrependExtraData( new DisplayModelExtraData );
 		viewer->GetRootNode()->AttachChild( debugNode, false );
 	}
 	debugNode->SetAppCulled( false );
@@ -316,12 +316,12 @@ void TorpedoTubeProperty::VirtualSlot15( bool show, ModelPropertyViewer *viewer,
 		viewer->GetRootNode()->AttachChild( debugNode, false );
 		debugNode->DecRefCount();
 	}
-	Unknown695560( viewer->GetRootNode() );
+	UpdateDisplayModel( viewer->GetRootNode() );
 }
 
 /*
 ================
-TorpedoTubeProperty::Unknown695560
+TorpedoTubeProperty::UpdateDisplayModel
 
 Builds the tube's display model the first time: a red line along the launch
 direction, a third of the root node's bound long, and a green one along the
@@ -331,7 +331,7 @@ the two lines to the present values.
 */
 // FUNCTION: STBC 0x00695560
 // DRAFT: structure and calls match; register allocation (retail keeps 0 in ebx and the flags in a frame slot), and the update branch's vertex copies and smart-pointer release differ in the inline budget (retail: out-of-line operator= and DecRefCount, this build: inline copies and the out-of-line ~NiPointer)
-void TorpedoTubeProperty::Unknown695560( NiNode *root ) {
+void TorpedoTubeProperty::UpdateDisplayModel( NiNode *root ) {
 	float length = root->GetWorldBound().GetRadius() * 0.33f;
 	NiPoint3 origin = GetPosition();
 	if ( debugNode->GetChildCount() == 0 ) {
@@ -414,12 +414,12 @@ void TorpedoTubeProperty::WriteInit( TGStream *stream, char *variableName ) {
 
 /*
 ================
-TorpedoTubeProperty::WriteToStream
+TorpedoTubeProperty::Serialize
 ================
 */
 // FUNCTION: STBC 0x00695b90
-bool TorpedoTubeProperty::WriteToStream( TGStream *stream ) {
-	if ( !WeaponProperty::WriteToStream( stream ) ) {
+bool TorpedoTubeProperty::Serialize( TGStream *stream ) {
+	if ( !WeaponProperty::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteFloat( direction.GetX() );
@@ -436,14 +436,14 @@ bool TorpedoTubeProperty::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TorpedoTubeProperty::ReadFromStream
+TorpedoTubeProperty::UnSerialize
 
 The display model is not streamed.
 ================
 */
 // FUNCTION: STBC 0x00695c30
-bool TorpedoTubeProperty::ReadFromStream( TGStream *stream ) {
-	if ( !WeaponProperty::ReadFromStream( stream ) ) {
+bool TorpedoTubeProperty::UnSerialize( TGStream *stream ) {
+	if ( !WeaponProperty::UnSerialize( stream ) ) {
 		return false;
 	}
 	debugNode = NULL;

@@ -41,7 +41,7 @@ STMenu::GotFocus
 // FUNCTION: STBC 0x005270c0
 void STMenu::GotFocus( bool layout ) {
 	TGWindow::GotFocus( false );
-	VirtualSlot114();
+	PlaceTitleRow();
 	if ( layout == true ) {
 		Layout();
 	}
@@ -55,7 +55,7 @@ STMenu::GotTrueFocusPath
 // FUNCTION: STBC 0x005270f0
 void STMenu::GotTrueFocusPath( bool layout ) {
 	TGWindow::GotTrueFocusPath( layout );
-	VirtualSlot114();
+	PlaceTitleRow();
 	if ( layout == true ) {
 		Layout();
 	}
@@ -69,7 +69,7 @@ STMenu::LostFocus
 // FUNCTION: STBC 0x00527120
 void STMenu::LostFocus( bool layout ) {
 	TGWindow::LostFocus( false );
-	VirtualSlot114();
+	PlaceTitleRow();
 	if ( layout == true ) {
 		Layout();
 	}
@@ -86,7 +86,7 @@ Forgets the first of two clicks.
 void STMenu::LostTrueFocusPath( bool layout ) {
 	TGWindow::LostTrueFocusPath( false );
 	ClearClickedOnce();
-	VirtualSlot114();
+	PlaceTitleRow();
 	if ( layout == true ) {
 		Layout();
 	}
@@ -134,7 +134,7 @@ void STMenu::DeleteChild( TGUIObject *child, bool layout ) {
 
 /*
 ================
-STMenu::VirtualSlot112
+STMenu::SetStateColors
 
 Colours the name, the end caps, the title bar and the arrows from the
 colour scheme's colours of the state. The marker shows the default
@@ -143,7 +143,7 @@ window is not but the window's focus is the menu or within it.
 ================
 */
 // FUNCTION: STBC 0x00527270
-void STMenu::VirtualSlot112( int state ) {
+void STMenu::SetStateColors( int state ) {
 	TGParagraph *text = (TGParagraph *)TGPane::Cast( TGPane::GetNthChild( STMENU_TITLE_PANE ) )->GetFirstChild();
 	TGIcon *leftEndCap = (TGIcon *)TGPane::GetNthChild( STMENU_LEFT_END_CAP );
 	TGUIObject *titleBar = TGPane::GetNthChild( STMENU_TITLE_BAR );
@@ -170,7 +170,7 @@ void STMenu::VirtualSlot112( int state ) {
 	closedArrow->SetColor( &g_kSTMenuArrowColor );
 	if ( titleBar->IsTypeOf( TGICON_TYPE ) ) {
 		( (TGIcon *)titleBar )->SetColor( base );
-	} else if ( titleBar->IsTypeOf( STFILLGAUGE_TYPE ) ) {
+	} else if ( titleBar->IsTypeOf( CT_ST_FILL_GAUGE ) ) {
 		( (STFillGauge *)titleBar )->SetFillColor( *base );
 	}
 	rightEndCap->SetColor( base );
@@ -178,19 +178,19 @@ void STMenu::VirtualSlot112( int state ) {
 
 /*
 ================
-STMenu::Unknown5273F0
+STMenu::UpdateStateColors
 
 Takes the colours of the menu's state: selected, or by the openable,
 enabled, opened and highlighted flags.
 ================
 */
 // FUNCTION: STBC 0x005273f0
-void STMenu::Unknown5273F0( void ) {
+void STMenu::UpdateStateColors( void ) {
 	int state = colorStates[IsOpenable()][flags & TGUIO_ENABLED][IsOpened()][( flags >> 2 ) & 1];
 	if ( flags & TGUIO_SELECTED ) {
 		state = STMENU_STATE_SELECTED;
 	}
-	VirtualSlot112( state );
+	SetStateColors( state );
 }
 
 /*
@@ -211,13 +211,13 @@ void STMenu::ResetColorScheme( void ) {
 		}
 		uiHeight = height;
 		colorScheme = g_kSTMenuColors[height];
-		Unknown5273F0();
+		UpdateStateColors();
 	}
 }
 
 /*
 ================
-STMenu::Unknown527480
+STMenu::Activate
 
 Activates the menu: sends the activation event, toggles an auto-chosen
 menu, takes the parent's focus, and opens or closes it. A menu that
@@ -226,7 +226,7 @@ the focus.
 ================
 */
 // FUNCTION: STBC 0x00527480
-void STMenu::Unknown527480( void ) {
+void STMenu::Activate( void ) {
 	TGPane *parentPane = GetParent();
 	SendActivationEvent();
 	if ( IsOpened() == true ) {
@@ -284,7 +284,7 @@ void STMenu::MouseHandler( TGMouseEvent *event ) {
 	}
 
 	if ( ( event->GetFlags() & MEF_BUTTON_MASK ) && ( event->GetFlags() & MEF_BUTTON_LEFT ) ) {
-		g_kRootWindow.Unknown727EE0( this );
+		g_kRootWindow.SetMouseObject( this );
 		TGPane *subPane = GetSubPane();
 		NiPoint2 point;
 		point.x = event->GetX();
@@ -308,7 +308,7 @@ void STMenu::MouseHandler( TGMouseEvent *event ) {
 				// end cap's right and bottom edges are passed as the size.
 				TGRect titleRow( leftEndCap->GetLeft(), leftEndCap->GetTop(), rightEndCap->GetRight(), rightEndCap->GetBottom() );
 				if ( titleRow.IsWithin( point.x, point.y ) ) {
-					Unknown527480();
+					Activate();
 				}
 			}
 		} else {
@@ -338,7 +338,7 @@ void STMenu::KeyboardHandler( TGKeyboardEvent *event ) {
 			SetSelected( true );
 		} else if ( keyState == KS_KEYUP ) {
 			SetNotSelected( true );
-			Unknown527480();
+			Activate();
 		}
 		event->SetHandled();
 	} else if ( ( flags & TGUIO_ENABLED ) && g_kKeyboardBinding.LaunchEvent( event->GetUnicode(), keyState, this ) ) {
@@ -366,7 +366,7 @@ void STMenu::HandleSelectOption( TGIntEvent *event ) {
 	TGPane *parentPane = GetParent();
 	if ( event->GetEventType() == ET_INPUT_CLOSE_MENU ) {
 		if ( height == 0 ) {
-			if ( parentPane->IsTypeOf( STSUBPANE_TYPE ) ) {
+			if ( parentPane->IsTypeOf( CT_ST_SUB_PANE ) ) {
 				Close( false );
 				SetHighlighted( false );
 				parentPane->Layout();
@@ -375,7 +375,7 @@ void STMenu::HandleSelectOption( TGIntEvent *event ) {
 		} else {
 			event->SetDestination( GetSubPane() );
 			GetSubPane()->ProcessEvent( event );
-			if ( height == 1 && event->GetDestination() != NULL && parentPane->IsTypeOf( STSUBPANE_TYPE ) ) {
+			if ( height == 1 && event->GetDestination() != NULL && parentPane->IsTypeOf( CT_ST_SUB_PANE ) ) {
 				Close( false );
 				SetHighlighted( false );
 				parentPane->Layout();
@@ -389,7 +389,7 @@ void STMenu::HandleSelectOption( TGIntEvent *event ) {
 		event->SetDestination( NULL );
 	}
 	if ( event->GetEventType() == ET_INPUT_SELECT_OPTION && height == 0 ) {
-		Unknown527480();
+		Activate();
 		event->SetDestination( NULL );
 	}
 	if ( IsOpened() && event->GetDestination() != NULL ) {
@@ -408,7 +408,7 @@ Writes the colour schemes' addresses, for the menus that point to them.
 // FUNCTION: STBC 0x005279d0
 bool STMenu::WriteColorSchemes( TGStream *stream ) {
 	for ( int i = 0; i < STMENU_NUM_UI_HEIGHTS; i++ ) {
-		stream->VirtualSlot17( (long)g_kSTMenuColors[i] );
+		stream->WritePointer( (long)g_kSTMenuColors[i] );
 	}
 	return true;
 }
@@ -424,26 +424,26 @@ saved.
 // FUNCTION: STBC 0x00527a00
 bool STMenu::ReadColorSchemes( TGStream *stream ) {
 	for ( int i = 0; i < STMENU_NUM_UI_HEIGHTS; i++ ) {
-		pointerMap.Add( stream->VirtualSlot16(), g_kSTMenuColors[i] );
+		pointerMap.Add( stream->ReadPointer(), g_kSTMenuColors[i] );
 	}
 	return true;
 }
 
 /*
 ================
-STMenu::WriteToStream
+STMenu::Serialize
 
 The activation event is written as its ID, the colour scheme as its
 address.
 ================
 */
 // FUNCTION: STBC 0x00527ae0
-bool STMenu::WriteToStream( TGStream *stream ) {
-	if ( !TGWindow::WriteToStream( stream ) ) {
+bool STMenu::Serialize( TGStream *stream ) {
+	if ( !TGWindow::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( activationEvent != NULL ? activationEvent->GetObjID() : 0 );
-	stream->VirtualSlot17( (long)colorScheme );
+	stream->WritePointer( (long)colorScheme );
 	stream->WriteInt( uiHeight );
 	stream->WriteBool( useUIHeight );
 	stream->WriteBool( fullTitleBar );
@@ -452,19 +452,19 @@ bool STMenu::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-STMenu::ReadFromStream
+STMenu::UnSerialize
 
 The activation event and the colour scheme are read as the ID and the
 address PostFixUp turns back into pointers.
 ================
 */
 // FUNCTION: STBC 0x00527b50
-bool STMenu::ReadFromStream( TGStream *stream ) {
-	if ( !TGWindow::ReadFromStream( stream ) ) {
+bool STMenu::UnSerialize( TGStream *stream ) {
+	if ( !TGWindow::UnSerialize( stream ) ) {
 		return false;
 	}
 	activationEvent = (TGEvent *)stream->ReadID();
-	colorScheme = (STMenuColorScheme *)stream->VirtualSlot16();
+	colorScheme = (STMenuColorScheme *)stream->ReadPointer();
 	uiHeight = stream->ReadInt();
 	useUIHeight = stream->ReadBool();
 	fullTitleBar = stream->ReadBool();
@@ -484,7 +484,7 @@ bool STMenu::FixUpPointers( void ) {
 	if ( !TGWindow::FixUpPointers() ) {
 		return false;
 	}
-	// The activation event holds the ID ReadFromStream read.
+	// The activation event holds the ID UnSerialize read.
 	long eventID = (long)activationEvent;
 	if ( eventID != 0 ) {
 		long id = GetObjID();

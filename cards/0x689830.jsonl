@@ -7,3 +7,4 @@
 {"date": "2026-11-18", "kind": "score", "lane": "yx-on", "commit": "b08d7209ce", "from": 52.1, "to": 100.0, "status": "MATCH"}
 {"date": "2026-11-20", "kind": "try", "lane": "pch-game", "by": "opus", "from": 100.0, "to": 100.0, "how": "game units built without /YX (user's ruling 2026-11-20): exact only with the PCH boundary after its headers; accepted loss, PARKED", "wall": "compiler-state"}
 {"date": "2026-11-20", "kind": "score", "lane": "pch-game", "commit": "bbf1355738", "from": 100.0, "to": 52.1, "status": "DIFF"}
+{"date": "2026-11-25", "kind": "score", "lane": "near-miss-2", "commit": "d3e22b4a8d", "from": 52.1, "to": 100.0, "status": "MATCH"}

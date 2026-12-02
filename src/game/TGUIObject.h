@@ -76,8 +76,8 @@ public:
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
 	virtual void	Print( int indent = 0, int depth = -1 );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -131,11 +131,13 @@ public:
 	// FUNCTION: STBC 0x00442bb0 ?SetNotNoFocus@TGUIObject@@UAEXXZ
 	virtual void	SetNotNoFocus( void ) { flags &= ~TGUIO_NO_FOCUS; }
 	virtual void	Layout( void );
-	virtual void	VirtualSlot59( void );						// sets TGUIO_COMPLETELY_VISIBLE from the flags and the parent's
-	virtual void	VirtualSlot60( void );						// empty here; called when the object leaves its batch
-	virtual void	VirtualSlot61( NiPoint2 *offset );			// empty here; called with the distance moved
-	virtual void	VirtualSlot62( TGRect *clipRect );			// empty here; called with the new clip rectangle
-	virtual void	VirtualSlot63( void *argument );			// fills the batches
+	// The visibility flag, and the icon polys the object puts in its batches:
+	// taken out, moved, clipped; then the batches drawn (names invented).
+	virtual void	UpdateCompletelyVisible( void );						// sets TGUIO_COMPLETELY_VISIBLE from the flags and the parent's
+	virtual void	ReleasePolys( void );						// empty here; called when the object leaves its batch
+	virtual void	MovePolys( NiPoint2 *offset );			// empty here; called with the distance moved
+	virtual void	ClipPolys( TGRect *clipRect );			// empty here; called with the new clip rectangle
+	virtual void	RenderBatches( void *argument );			// draws the batches with the renderer
 
 	TGPane *		GetParent( void ) { return parent; }
 	TGPane *		GetConceptualParent( void );
@@ -155,7 +157,7 @@ public:
 	TGUIObject *	GetCommonAncestor( TGUIObject *object );
 	void			AlignTo( TGUIObject *object, alignment_t from, alignment_t to, bool layout = true );
 
-	unsigned int	GetFlags( void ) { return flags; }
+	int				GetFlags( void ) { return flags; }	// an int: the SWIG wrapper TGUIObject_GetFlags converts its result as one, and STTiledIcon::IsTiling tests bit 31 of it signed
 	int				IsEnabled( void ) { return flags & TGUIO_ENABLED; }
 	int				IsSelected( void ) { return flags & TGUIO_SELECTED; }
 	int				IsHighlighted( void ) { return flags & TGUIO_HIGHLIGHTED; }

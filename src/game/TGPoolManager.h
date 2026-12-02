@@ -12,7 +12,7 @@
 	Allocations of up to MAX_POOLED_SIZE bytes come from fixed-size pools, one
 	per rounded size; larger ones go to the C runtime heap. Every allocation
 	is preceded by a size_t holding its rounded size, which is how
-	Unknown717960 finds the pool to return it to. The counters feed
+	Free finds the pool to return it to. The counters feed
 	PrintPoolSummary's report, whose strings name them.
 
 	TGPool and TGPoolBlock have no name evidence (no SWIG wrapper, no string
@@ -33,7 +33,7 @@
 // The largest number of objects a pool adds in one block.
 #define MAX_POOL_GROWTH		64
 
-// Called for each object still in use; see TGPool::Unknown718260.
+// Called for each object still in use; see TGPool::WalkObjects.
 typedef void ( *TGPoolObjectCallback )( void *object, unsigned int objectSize, void *userData );
 
 /*
@@ -72,11 +72,14 @@ public:
 class TGPool {
 public:
 	void			Init( unsigned int objectSize );
-	void			Unknown717F50( void );
+	// Releases every block and the block array (invented name).
+	void			Release( void );
 	void *			Allocate( const char *file, int line );
 	void			Free( void *object );
-	void			Unknown7181E0( void );
-	void			Unknown718260( TGPoolObjectCallback callback, void *userData );
+	// The pool's parts of the manager's Purge and WalkObjects, which call them
+	// for each pool (invented names, after those).
+	void			Purge( void );
+	void			WalkObjects( TGPoolObjectCallback callback, void *userData );
 
 	unsigned int	objectSize;		// 0x00 slot size, size header included
 	unsigned int	numUsed;		// 0x04 objects handed out
@@ -102,12 +105,13 @@ class TGPoolManager {
 public:
 					~TGPoolManager( void );
 
-	// The allocation entry points have no name evidence yet. Game code
-	// reaches them through the malloc and free macros in TGMemory.h.
-	void *			Unknown717840( size_t size, const char *file, int line );
-	void *			Unknown717920( size_t count, size_t size, const char *file, int line );
-	void			Unknown717960( void *block );
-	void *			Unknown7179C0( void *block, size_t size, const char *file, int line );
+	// The allocation entry points. Game code reaches them through the
+	// malloc, calloc, realloc and free macros in TGMemory.h (invented names,
+	// after those).
+	void *			Malloc( size_t size, const char *file, int line );
+	void *			Calloc( size_t count, size_t size, const char *file, int line );
+	void			Free( void *block );
+	void *			Realloc( void *block, size_t size, const char *file, int line );
 
 	void			Purge( void );
 	void			WalkObjects( TGPoolObjectCallback callback, void *userData );

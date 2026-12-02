@@ -43,22 +43,6 @@ class Spans(unittest.TestCase):
         self.assertEqual(trial.unknown_names("int F() { return x; }", known), set())
 
 
-class Bounds(unittest.TestCase):
-    def test_one_variant_always_runs(self):
-        self.assertIsNone(trial.check_gate(None, "abc", 1))
-
-    def test_a_set_needs_a_variant_that_moved_this_source(self):
-        self.assertIn("run one variant first", trial.check_gate(None, "abc", 2))
-        self.assertIn("run one variant first", trial.check_gate({"src": "abc", "moved": []}, "abc", 2))
-        self.assertIn("run one variant first", trial.check_gate({"src": "old", "moved": ["a"]}, "abc", 2))
-        self.assertIsNone(trial.check_gate({"src": "abc", "moved": ["a"]}, "abc", 5))
-
-    def test_the_cap(self):
-        state = {"src": "abc", "moved": ["a"]}
-        self.assertIsNone(trial.check_gate(state, "abc", trial.MAX_VARIANTS))
-        self.assertIn("at most", trial.check_gate(state, "abc", trial.MAX_VARIANTS + 1))
-
-
 class Scoring(unittest.TestCase):
     def test_rank(self):
         rs = [{"name": "b", "score": 90.0}, {"name": "a", "score": None}, {"name": "c", "score": 100.0}]
@@ -73,6 +57,25 @@ class Scoring(unittest.TestCase):
         retail = trial.normalised([(0, "mov", "ecx, 0x88bf28"), (5, "call", "0x7dc950"),
                                    (10, "cmp", "dword ptr [edi + 4], 0x99ae00")])
         self.assertEqual(ours, retail)
+
+
+class Verdicts(unittest.TestCase):
+    """A masked-exact compile is EXACT only when match's comparison also says MATCH: the mask hides which function or
+    datum a relocation names, and the padding."""
+
+    def test_exact_only_on_match(self):
+        self.assertIn("EXACT (match: MATCH)", trial.verdict({"exact": True, "match": {"status": "MATCH"}}))
+
+    def test_masked_exact_but_a_diff_is_said_so(self):
+        v = trial.verdict({"exact": True, "match": {"status": "DIFF", "score": 98.0}})
+        self.assertNotIn("EXACT", v)
+        self.assertIn("masked-exact, but match says DIFF", v)
+        v = trial.verdict({"exact": True, "match": {"status": "WRONG-REFERENT", "problems": ["x at 0x1"]}})
+        self.assertIn("match says WRONG-REFERENT: x at 0x1", v)
+
+    def test_without_match_the_masked_verdict_is_labelled(self):
+        self.assertIn("EXACT (masked; match's verdict unavailable)", trial.verdict({"exact": True}))
+        self.assertEqual(trial.verdict({"exact": False, "match": {"status": "DIFF"}}), "")
 
 
 class HeaderDefined(unittest.TestCase):
@@ -139,6 +142,40 @@ class HeaderFunctionsEndToEnd(unittest.TestCase):
         out = self.run_trial("0x439290", text.replace("return false;", "return NULL;", 1))
         self.assertIn("(from the source)", out)
         self.assertNotIn("compile failed", out)
+
+
+@unittest.skipUnless((trial.decomp.BUILD / "obj" / "game" / "TGParagraph.obj").exists()
+                     and bool(trial.decomp.target_image()), "needs build/obj and the retail image")
+class MatchScale(unittest.TestCase):
+    """trial's score is match's: TGParagraph::Unknown732EF0 scored 90.4 masked (its padding stripped, relocation
+    fields zeroed) where `decomp.py match` gives 86.7 (the whole extent, relocations resolved)."""
+
+    ADDR = 0x732EF0
+
+    def test_scorer_row_is_matchs_row(self):
+        decomp = trial.decomp
+        unit = "game/TGParagraph"
+        obj = decomp.BUILD / "obj" / (unit + ".obj")
+        all_units = decomp.source_files()
+        objs = {u: decomp.BUILD / "obj" / (u + ".obj") for u in all_units
+                if (decomp.BUILD / "obj" / (u + ".obj")).exists()}
+        _, _, _, rows, _ = decomp.run_compare(objs, all_units, only={unit})
+        want = next(r for r in rows if r["addr"] == "0x%X" % self.ADDR)
+        got = trial.MatchScorer(self.ADDR).row(trial.coff.Coff(Path(obj).read_bytes()))
+        self.assertEqual((got["status"], got["score"]), (want["status"], want["score"]))
+
+    def test_trial_base_prints_matchs_score(self):
+        unit, path, e = trial.find_entry(self.ADDR)
+        lines = Path(e.path).read_text(encoding="latin-1").split("\n")
+        first, last = trial.definition_span(lines, e)
+        out = HeaderFunctionsEndToEnd.run_trial(self, "0x%X" % self.ADDR, "\n".join(lines[first - 1:last]))
+        decomp = trial.decomp
+        all_units = decomp.source_files()
+        objs = {u: decomp.BUILD / "obj" / (u + ".obj") for u in all_units
+                if (decomp.BUILD / "obj" / (u + ".obj")).exists()}
+        _, _, _, rows, _ = decomp.run_compare(objs, all_units, only={unit})
+        want = next(r for r in rows if r["addr"] == "0x%X" % self.ADDR)
+        self.assertIn("base %.1f (%s, as decomp.py match scores it" % (want["score"], want["status"]), out)
 
 
 if __name__ == "__main__":

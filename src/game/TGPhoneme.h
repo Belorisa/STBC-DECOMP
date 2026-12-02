@@ -49,8 +49,8 @@ public:
 	// A new phoneme with copies of the entries.
 	TGPhoneme *		Clone( void );
 
-	bool			WriteToStream( TGStream *stream );
-	bool			ReadFromStream( TGStream *stream );
+	bool			Serialize( TGStream *stream );
+	bool			UnSerialize( TGStream *stream );
 
 	// The first entry's names and time; NULL or 0 without entries.
 	char *			GetController( void );

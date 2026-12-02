@@ -1,1 +1,2 @@
 {"date": "2026-11-22", "kind": "score", "lane": "walls-register", "commit": "f41f32490b", "from": 100.0, "to": 100.0, "status": "MATCH-PENDING"}
+{"date": "2026-11-25", "kind": "try", "lane": "pending-evidence", "by": "opus", "from": 100.0, "to": 100.0, "how": "pending-evidence-3: sibling fn --build all: demo and 1.0 byte-identical (the guard's test byte ptr too); no other build compiles HullClass differently. Would settle: evidence of the pragma or a size-optimised object in a sibling"}

@@ -8,52 +8,28 @@
 #include "NiBezierMesh.h"
 #include "NiMath.h"
 #include "NiTriBasedGeom.h"
+#include "NiBezPosKey.h"
+#include "NiBezRotKey.h"
+#include "NiBezierPatch.h"
+#include "NiColorKey.h"
+#include "NiDynamicEffect.h"
+#include "NiEulerRotKey.h"
+#include "NiKeyType4FloatKey.h"
+#include "NiKeyType6FloatKey.h"
+#include "NiLinColorKey.h"
+#include "NiLinFloatKey.h"
+#include "NiLinPosKey.h"
+#include "NiLinRotKey.h"
+#include "NiMorphKey.h"
+#include "NiNode.h"
+#include "NiRotKey.h"
+#include "NiTCBFloatKey.h"
+#include "NiTCBPosKey.h"
+#include "NiTCBRotKey.h"
+#include "NiTriShapeDynamicData.h"
+#include "NiTriShape.h"
 
-// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007aba40 _$E30
-// FUNCTION: STBC 0x007aba50 _$E29
-// FUNCTION: STBC 0x007aba90 _$E45
-// FUNCTION: STBC 0x007abaa0 _$E44
-// FUNCTION: STBC 0x007abab0 _$E41
-// FUNCTION: STBC 0x007abac0 _$E40
-// FUNCTION: STBC 0x007abad0 _$E49
-// FUNCTION: STBC 0x007abae0 _$E48
-// FUNCTION: STBC 0x007abaf0 _$E53
-// FUNCTION: STBC 0x007abb00 _$E52
-// FUNCTION: STBC 0x007abb10 _$E177
-// FUNCTION: STBC 0x007abb20 _$E176
-// FUNCTION: STBC 0x007abb30 _$E214
-// FUNCTION: STBC 0x007abb40 _$E213
-// FUNCTION: STBC 0x007abb50 _$E245
-// FUNCTION: STBC 0x007abb60 _$E244
-// FUNCTION: STBC 0x007abb70 _$E218
-// FUNCTION: STBC 0x007abb80 _$E217
-// FUNCTION: STBC 0x007abb90 _$E249
-// FUNCTION: STBC 0x007abba0 _$E248
-// FUNCTION: STBC 0x007abbb0 _$E222
-// FUNCTION: STBC 0x007abbc0 _$E221
-// FUNCTION: STBC 0x007abbf0 _$E186
-// FUNCTION: STBC 0x007abc00 _$E185
-// FUNCTION: STBC 0x007abc10 _$E190
-// FUNCTION: STBC 0x007abc20 _$E189
-// FUNCTION: STBC 0x007abc90 _$E194
-// FUNCTION: STBC 0x007abca0 _$E193
-// FUNCTION: STBC 0x007abe40 _$E197
-// FUNCTION: STBC 0x007abe50 _$E196
-// FUNCTION: STBC 0x007abf20 _$E202
-// FUNCTION: STBC 0x007abf30 _$E201
-// FUNCTION: STBC 0x007abf40 _$E206
-// FUNCTION: STBC 0x007abf50 _$E205
-// FUNCTION: STBC 0x007abf60 _$E226
-// FUNCTION: STBC 0x007abf70 _$E225
-// FUNCTION: STBC 0x007abf80 _$E234
-// FUNCTION: STBC 0x007abf90 _$E233
-// FUNCTION: STBC 0x007abfa0 _$E238
-// FUNCTION: STBC 0x007abfb0 _$E237
-
-// The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007aba60 _$E265
-// FUNCTION: STBC 0x007aba80 _$E264
+// The <iostream> quads (ios_base::Init, _Winit).
 // FUNCTION: STBC 0x007ab9a0 _$E17
 // FUNCTION: STBC 0x007ab9b0 _$E14
 // FUNCTION: STBC 0x007ab9c0 _$E16
@@ -63,28 +39,108 @@
 // FUNCTION: STBC 0x007aba00 _$E22
 // FUNCTION: STBC 0x007aba10 _$E21
 
-// FUNCTION: STBC 0x007aac60 _$E255
-// FUNCTION: STBC 0x007aac70 _$E251
-// FUNCTION: STBC 0x007aac90 _$E254
-// FUNCTION: STBC 0x007aaca0 _$E252
+// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
+// FUNCTION: STBC 0x007aba40 _$E37
+// FUNCTION: STBC 0x007aba50 _$E36
+// FUNCTION: STBC 0x007aba90 _$E45
+// FUNCTION: STBC 0x007abaa0 _$E44
+// FUNCTION: STBC 0x007abab0 _$E41
+// FUNCTION: STBC 0x007abac0 _$E40
+// FUNCTION: STBC 0x007abad0 _$E49
+// FUNCTION: STBC 0x007abae0 _$E48
+// FUNCTION: STBC 0x007abaf0 _$E53
+// FUNCTION: STBC 0x007abb00 _$E52
+// FUNCTION: STBC 0x007abb10 _$E75
+// FUNCTION: STBC 0x007abb20 _$E74
+// FUNCTION: STBC 0x007abb30 _$E116
+// FUNCTION: STBC 0x007abb40 _$E115
+// FUNCTION: STBC 0x007abb50 _$E142
+// FUNCTION: STBC 0x007abb60 _$E141
+// FUNCTION: STBC 0x007abb70 _$E120
+// FUNCTION: STBC 0x007abb80 _$E119
+// FUNCTION: STBC 0x007abb90 _$E149
+// FUNCTION: STBC 0x007abba0 _$E148
+// FUNCTION: STBC 0x007abbb0 _$E124
+// FUNCTION: STBC 0x007abbc0 _$E123
+// FUNCTION: STBC 0x007abbd0 _$E226
+// FUNCTION: STBC 0x007abbe0 _$E225
+// FUNCTION: STBC 0x007abbf0 _$E84
+// FUNCTION: STBC 0x007abc00 _$E83
+// FUNCTION: STBC 0x007abc10 _$E88
+// FUNCTION: STBC 0x007abc20 _$E87
+// FUNCTION: STBC 0x007abc90 _$E92
+// FUNCTION: STBC 0x007abca0 _$E91
+// FUNCTION: STBC 0x007abd00 _$E163
+// FUNCTION: STBC 0x007abd10 _$E162
+// FUNCTION: STBC 0x007abd20 _$E208
+// FUNCTION: STBC 0x007abd30 _$E207
+// FUNCTION: STBC 0x007abd40 _$E166
+// FUNCTION: STBC 0x007abd50 _$E165
+// FUNCTION: STBC 0x007abd60 _$E217
+// FUNCTION: STBC 0x007abd70 _$E216
+// FUNCTION: STBC 0x007abd80 _$E175
+// FUNCTION: STBC 0x007abd90 _$E174
+// FUNCTION: STBC 0x007abda0 _$E211
+// FUNCTION: STBC 0x007abdb0 _$E210
+// FUNCTION: STBC 0x007abdc0 _$E178
+// FUNCTION: STBC 0x007abdd0 _$E177
+// FUNCTION: STBC 0x007abde0 _$E220
+// FUNCTION: STBC 0x007abdf0 _$E219
+// FUNCTION: STBC 0x007abe00 _$E190
+// FUNCTION: STBC 0x007abe10 _$E189
+// FUNCTION: STBC 0x007abe20 _$E205
+// FUNCTION: STBC 0x007abe30 _$E204
+// FUNCTION: STBC 0x007abe40 _$E95
+// FUNCTION: STBC 0x007abe50 _$E94
+// FUNCTION: STBC 0x007abe60 _$E193
+// FUNCTION: STBC 0x007abe70 _$E192
+// FUNCTION: STBC 0x007abe80 _$E186
+// FUNCTION: STBC 0x007abe90 _$E185
+// FUNCTION: STBC 0x007abea0 _$E202
+// FUNCTION: STBC 0x007abeb0 _$E201
+// FUNCTION: STBC 0x007abec0 _$E196
+// FUNCTION: STBC 0x007abed0 _$E195
+// FUNCTION: STBC 0x007abee0 _$E214
+// FUNCTION: STBC 0x007abef0 _$E213
+// FUNCTION: STBC 0x007abf00 _$E199
+// FUNCTION: STBC 0x007abf10 _$E198
+// FUNCTION: STBC 0x007abf20 _$E100
+// FUNCTION: STBC 0x007abf30 _$E99
+// FUNCTION: STBC 0x007abf40 _$E104
+// FUNCTION: STBC 0x007abf50 _$E103
+// FUNCTION: STBC 0x007abf60 _$E128
+// FUNCTION: STBC 0x007abf70 _$E127
+// FUNCTION: STBC 0x007abf80 _$E133
+// FUNCTION: STBC 0x007abf90 _$E132
+// FUNCTION: STBC 0x007abfa0 _$E137
+// FUNCTION: STBC 0x007abfb0 _$E136
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x007aba60 _$E243
+// FUNCTION: STBC 0x007aba80 _$E242
+
+// FUNCTION: STBC 0x007aac60 _$E232
+// FUNCTION: STBC 0x007aac70 _$E228
+// FUNCTION: STBC 0x007aac90 _$E231
+// FUNCTION: STBC 0x007aaca0 _$E229
 // DATA: STBC 0x9A0650 ?rtti@NiMorpherController@@2VNiRTTI@@B
 const NiRTTI NiMorpherController::rtti( "NiMorpherController", &NiTimeController::rtti );
 
 /*
 ================
-NiMorpherController::Register
+NiMorpherController::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7AACC0 ?Register@NiMorpherController@@SAHXZ
+// FUNCTION: STBC 0x7AACC0 ?RegisterLoader@NiMorpherController@@SAHXZ
 NiImplementRegister( NiMorpherController )
 
 /*
 ================
-NiMorpherController::FindController
+NiMorpherController::GetController
 ================
 */
 // FUNCTION: STBC 0x7AAE10
-NiMorpherController *NiMorpherController::FindController( NiObjectNET *target ) {
+NiMorpherController *NiMorpherController::GetController( NiObjectNET *target ) {
 	for ( NiTimeController *controller = target->GetControllers(); controller; controller = controller->GetNext() ) {
 		NiMorpherController *morpher = NiDynamicCast( NiMorpherController, controller );
 		if ( morpher ) {
@@ -178,7 +234,7 @@ void NiMorpherController::Update( float time ) {
 
 /*
 ================
-NiMorpherController::VirtualSlot15
+NiMorpherController::OnPreDisplay
 
 Morphs the target at the scaled time. An NiTriBasedGeom's model data is
 marked changed; an NiBezierMesh, the other kind of target, rebuilds its
@@ -188,7 +244,7 @@ accessor (0x498040) this tree doesn't declare yet.
 ================
 */
 // FUNCTION: STBC 0x7AB0E0
-void NiMorpherController::VirtualSlot15() {
+void NiMorpherController::OnPreDisplay() {
 	if ( updatePending ) {
 		float time = ComputeScaledTime( updateTime );
 		GenMorphInterp( time );
@@ -201,8 +257,8 @@ void NiMorpherController::VirtualSlot15() {
 			geom->GetModelDataPointer()->IncRevisionID();
 		} else {
 			NiBezierMesh *mesh = (NiBezierMesh *)target;
-			mesh->Unknown830B80();
-			mesh->Unknown82FA40();
+			mesh->PlaceEdgePoints();
+			mesh->Retessellate();
 			mesh->UpdateWorldBound();
 		}
 	}
@@ -281,13 +337,13 @@ void NiMorpherController::CopyMembers( NiMorpherController *dest ) {
 
 /*
 ================
-NiMorpherController::CreateObject
+NiMorpherController::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7AB390
-void NiMorpherController::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiMorpherController::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiMorpherController *controller = new NiMorpherController;
-	stream.SetLoadRecord( new NiMorpherControllerLoadRecord );
+	stream.SetLoadRecord( new NiMorpherController::LinkRecord );
 	controller->LoadBinary( stream );
 	object = controller;
 }
@@ -310,7 +366,7 @@ void NiMorpherController::LoadBinary( NiStream &stream ) {
 	NiTimeController::LoadBinary( stream );
 
 	if ( strcmp( stream.GetFileVersion(), "3.05" ) >= 0 ) {
-		NiMorpherControllerLoadRecord *record = (NiMorpherControllerLoadRecord *)stream.GetLoadRecord();
+		NiMorpherController::LinkRecord *record = (NiMorpherController::LinkRecord *)stream.GetLoadRecord();
 		assert( record );
 		NiStreamLoadBinary( stream, record->dataLinkID );
 		return;
@@ -400,7 +456,7 @@ NiMorpherController::LinkObject
 void NiMorpherController::LinkObject( NiStream &stream ) {
 	NiTimeController::LinkObject( stream );
 	if ( strcmp( stream.GetFileVersion(), "3.05" ) >= 0 ) {
-		NiMorpherControllerLoadRecord *linkRecord = (NiMorpherControllerLoadRecord *)stream.GetLoadRecord();
+		NiMorpherController::LinkRecord *linkRecord = (NiMorpherController::LinkRecord *)stream.GetLoadRecord();
 		assert( linkRecord );
 		SetMorphData( (NiMorphData *)stream.GetObjectFromLinkID( linkRecord->dataLinkID ) );
 	}

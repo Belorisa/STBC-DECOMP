@@ -1,2 +1,3 @@
 {"date": "2026-11-01", "kind": "score", "lane": "game-57", "commit": "bb5ab2a9a1", "from": null, "to": 81.1, "status": "DIFF"}
 {"date": "2026-11-16", "kind": "score", "lane": "sweep-game-tg", "commit": "10ac37fbdf", "from": 81.1, "to": 100.0, "status": "MATCH"}
+{"date": "2026-12-02", "kind": "try", "lane": "type-leads", "by": "opus", "from": 100.0, "to": 100.0, "how": "type: TGWinsockNetwork 0x198-0x1A7 modelled as sockaddr_in resolvedAddress (was unknown198, in_addr at 0x19C, unknown1A0, unknown1A4): 16 bytes with the in_addr at +4; retail reads and writes only 0x19C (0x6B94D4, 0x6B9530, 0x6B9A27, 0x6B9A59, 0x6B9D8E, 0x6B9DF9), never 0x198/0x1A0/0x1A4; byte-neutral (build -s: no change)"}

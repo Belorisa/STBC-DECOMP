@@ -33,7 +33,7 @@
 class TGPhoneme;
 
 // GetObjType's value for a TGPhonemeAction.
-#define TGPHONEMEACTION_TYPE	0x70D
+#define CT_TG_PHONEME_ACTION	0x70D
 
 // The value the saved games write after a phoneme action (invented name).
 #define PHONEME_ACTION_MARKER	1234
@@ -49,10 +49,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006fd660 ?GetObjType@TGPhonemeAction@@UAEHXZ @game/TGActionModule
-	virtual int		GetObjType( void ) { return TGPHONEMEACTION_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_PHONEME_ACTION; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x006fd6b0 ?GetClassName@TGPhonemeAction@@UAEPADXZ @game/TGActionModule
@@ -79,7 +79,7 @@ TGPhonemeAction::IsTypeOf
 */
 // FUNCTION: STBC 0x006fd670 @game/TGActionModule
 inline bool TGPhonemeAction::IsTypeOf( int type ) {
-	if ( type == TGPHONEMEACTION_TYPE ) {
+	if ( type == CT_TG_PHONEME_ACTION ) {
 		return true;
 	}
 	return TGTimedAction::IsTypeOf( type );

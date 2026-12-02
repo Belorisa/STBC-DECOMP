@@ -12,41 +12,41 @@
 #include "NiLinesData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00800500 _$E250
+// FUNCTION: STBC 0x00800500 _$E247
 // FUNCTION: STBC 0x008003f0 _$E17
 // FUNCTION: STBC 0x00800410 _$E15
 // FUNCTION: STBC 0x00800420 _$E23
 // FUNCTION: STBC 0x00800440 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008004f0 _$E30
+// FUNCTION: STBC 0x008004f0 _$E37
 // FUNCTION: STBC 0x00800520 _$E45
 // FUNCTION: STBC 0x00800530 _$E49
 // FUNCTION: STBC 0x00800540 _$E53
 // FUNCTION: STBC 0x00800550 _$E57
-// FUNCTION: STBC 0x00800560 _$E181
-// FUNCTION: STBC 0x00800570 _$E34
-// FUNCTION: STBC 0x00800580 _$E123
-// FUNCTION: STBC 0x00800590 _$E136
+// FUNCTION: STBC 0x00800560 _$E79
+// FUNCTION: STBC 0x00800570 _$E41
+// FUNCTION: STBC 0x00800580 _$E86
+// FUNCTION: STBC 0x00800590 _$E99
 // FUNCTION: STBC 0x008005b0 _$E191
 // FUNCTION: STBC 0x008005c0 _$E195
 // FUNCTION: STBC 0x008005d0 _$E199
 // FUNCTION: STBC 0x008005e0 _$E206
 // FUNCTION: STBC 0x008005f0 _$E210
 // FUNCTION: STBC 0x00800630 _$E214
-// FUNCTION: STBC 0x008005a0 _$E186
+// FUNCTION: STBC 0x008005a0 _$E104
 
-// FUNCTION: STBC 0x007ff0e0 _$E243
-// FUNCTION: STBC 0x007ff100 _$E240
+// FUNCTION: STBC 0x007ff0e0 _$E240
+// FUNCTION: STBC 0x007ff100 _$E237
 // DATA: STBC 0x9A21B0 ?rtti@NiLODNode@@2VNiRTTI@@B
 const NiRTTI NiLODNode::rtti( "NiLODNode", &NiSwitchNode::rtti );
 
 /*
 ================
-NiLODNode::Register
+NiLODNode::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7FF120 ?Register@NiLODNode@@SAHXZ
+// FUNCTION: STBC 0x7FF120 ?RegisterLoader@NiLODNode@@SAHXZ
 NiImplementRegister( NiLODNode )
 
 /*
@@ -96,11 +96,11 @@ void NiLODNode::SetRange( float nearDistance, float farDistance, unsigned int in
 
 /*
 ================
-NiLODNode::UpdateWorldRanges
+NiLODNode::UpdateRangeWorldLocations
 ================
 */
 // FUNCTION: STBC 0x7FF530
-void NiLODNode::UpdateWorldRanges() {
+void NiLODNode::UpdateRangeWorldLocations() {
 	for ( unsigned int i = 0; i < children.GetSize(); i++ ) {
 		Range *range = ranges.GetAt( i );
 		if ( range ) {
@@ -121,12 +121,12 @@ NiAVObject's, then the ranges follow the world transform.
 // FUNCTION: STBC 0x7FF5F0
 void NiLODNode::UpdateWorldData() {
 	NiSwitchNode::UpdateWorldData();
-	UpdateWorldRanges();
+	UpdateRangeWorldLocations();
 }
 
 /*
 ================
-NiLODNode::VirtualSlot35
+NiLODNode::OnPreDisplay
 
 Activates, in turn, every child whose range holds the camera's distance,
 scaled by the camera's LOD adjustment, and hands each NiSwitchNode's
@@ -135,7 +135,7 @@ the distance is the first child's, brought up to date first.
 ================
 */
 // FUNCTION: STBC 0x7FF6B0
-void NiLODNode::VirtualSlot35( NiCamera *camera ) {
+void NiLODNode::OnPreDisplay( NiCamera *camera ) {
 	if ( children.GetSize() == 0 ) {
 		return;
 	}
@@ -171,33 +171,33 @@ void NiLODNode::VirtualSlot35( NiCamera *camera ) {
 		}
 		if ( nearDist <= dist && dist < farDist ) {
 			index = i;
-			NiSwitchNode::VirtualSlot35( camera );
+			NiSwitchNode::OnPreDisplay( camera );
 		}
 	}
 }
 
 /*
 ================
-NiLODNode::VirtualSlot36
+NiLODNode::OnPostDisplay
 ================
 */
 // FUNCTION: STBC 0x7FF8B0
-void NiLODNode::VirtualSlot36( NiCamera *camera ) {
+void NiLODNode::OnPostDisplay( NiCamera *camera ) {
 	if ( children.GetSize() > 0 && index >= 0 ) {
-		NiSwitchNode::VirtualSlot36( camera );
+		NiSwitchNode::OnPostDisplay( camera );
 	}
 }
 
 /*
 ================
-NiLODNode::TestCollisions
+NiLODNode::TestCollision
 
 The active child alone when only it is updated, else each child that has
 a range.
 ================
 */
 // FUNCTION: STBC 0x7FF8E0
-bool NiLODNode::TestCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
+bool NiLODNode::TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
 	assert( record0.GetAVObject() == this );
 	NiCollisionRecord childRecord( record0.GetRoot(), 0, record0.GetUnknown08(), record0.GetUnknown0C(), 0 );	// (name invented; fits the /Od frame order)
 	NiAVObject *child;
@@ -206,7 +206,7 @@ bool NiLODNode::TestCollisions( float deltaTime, NiCollisionRecord &record0, NiC
 			child = GetAt( index );
 			if ( child ) {
 				childRecord.SetObject( child );
-				if ( record1.GetAVObject()->TestCollisions( deltaTime, record1, childRecord ) ) {
+				if ( record1.GetAVObject()->TestCollision( deltaTime, record1, childRecord ) ) {
 					return true;
 				}
 			}
@@ -216,7 +216,7 @@ bool NiLODNode::TestCollisions( float deltaTime, NiCollisionRecord &record0, NiC
 			child = GetAt( i );
 			if ( child ) {
 				childRecord.SetObject( child );
-				if ( record1.GetAVObject()->TestCollisions( deltaTime, record1, childRecord ) ) {
+				if ( record1.GetAVObject()->TestCollision( deltaTime, record1, childRecord ) ) {
 					return true;
 				}
 			}
@@ -229,7 +229,7 @@ bool NiLODNode::TestCollisions( float deltaTime, NiCollisionRecord &record0, NiC
 ================
 NiLODNode::FindCollisions
 
-As TestCollisions, stopping at a result of 1.
+As TestCollision, stopping at a result of 1.
 ================
 */
 // FUNCTION: STBC 0x7FF9B0
@@ -298,15 +298,15 @@ void NiLODNode::CopyMembers( NiLODNode *dest ) {
 
 /*
 ================
-NiLODNode::CreateObject
+NiLODNode::CreateFromStream
 
 Creates the node and loads it.
 ================
 */
 // FUNCTION: STBC 0x7FFD00
-void NiLODNode::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiLODNode::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiLODNode *node = new NiLODNode;
-	stream.SetLoadRecord( new NiLODNodeLoadRecord );
+	stream.SetLoadRecord( new NiLODNode::LinkRecord );
 	node->LoadBinary( stream );
 	object = node;
 }

@@ -31,7 +31,7 @@ class STComponentMenuItem;
 class TGObject;
 
 // GetObjType's value for an STComponentMenu.
-#define STCOMPONENTMENU_TYPE	0x80F4
+#define CT_ST_COMPONENT_MENU	0x80F4
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00536750 ??_GSTComponentMenu@@UAEPAXI@Z
@@ -46,10 +46,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00536690 ?GetObjType@STComponentMenu@@UAEHXZ
-	virtual int		GetObjType( void ) { return STCOMPONENTMENU_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_COMPONENT_MENU; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00536710 ?GetClassName@STComponentMenu@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STComponentMenu"; }
 	// FUNCTION: STBC 0x00536720 ?GetSwigTypeName@STComponentMenu@@UAEPADXZ
@@ -98,7 +98,7 @@ STComponentMenu::IsTypeOf
 */
 // FUNCTION: STBC 0x005366a0
 inline bool STComponentMenu::IsTypeOf( int type ) {
-	if ( type == STCOMPONENTMENU_TYPE ) {
+	if ( type == CT_ST_COMPONENT_MENU ) {
 		return true;
 	}
 	return STMenu::IsTypeOf( type );

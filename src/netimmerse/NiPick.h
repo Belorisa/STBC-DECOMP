@@ -22,7 +22,7 @@
 	build it: smart pointers at 0x00 and 0x04 (see Record), and at 0x34 a
 	colour built through NiColorA's constructor (0x46C280) with four zeros.
 	The results array adds through SetAtGrow (0x7E6560) and AddFirstEmpty;
-	the ray first meets the world bound in NiAVObject::TestRayBound
+	the ray first meets the world bound in NiAVObject::FindBoundIntersect
 	(0x7DD170). The byte at 0x12 selects the collision data test in
 	NiTriBasedGeom's. NiOBBLeaf's ray test (0x827C50) passes the byte at
 	0x10 to the ray-triangle test, stores the hit's point at 0x08 and its
@@ -113,8 +113,10 @@ public:
 							NiPick();
 							~NiPick();
 
+protected:
 	// deletes every record and empties the results (Gamebryo lineage name)
 	void					ClearResultsArray();
+public:
 
 	// picks along the ray from origin in direction dir through the root's
 	// subtree; the results are sorted nearest first, and a FIND_FIRST pick

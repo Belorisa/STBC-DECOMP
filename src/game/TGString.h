@@ -9,8 +9,8 @@
 	(basic_string's _Len), and every method works on this directly with the
 	VC6 basic_string<unsigned short> code inlined. 16 bytes.
 
-	Only SetString, CompareC, Compare, Find, FindC and GetLength are named by
-	the SWIG wrappers; the other methods keep placeholder names.
+	Only SetString, CompareC, Compare, Find, FindC, GetLength and Append are
+	named by the SWIG wrappers; the other names are invented.
 
 ===============================================================================
 */
@@ -40,30 +40,36 @@ public:
 	TGString		Append( TGString *string );
 	void			ToLower( void );
 	void			ToUpper( void );
-	void			Unknown6F4770( void ) const;
+	void			DebugPrint( void ) const;
 	void			SetString( char *string );
-	void			Unknown6F4970( const TGString *string );
-	void			Unknown6F4A40( char *string );
-	void			Unknown6F4B50( unsigned short *string );
-	unsigned short	Unknown6F4C20( int index );
+	// The in-place edits (names invented, from what each does, with the
+	// class's C suffix for a C-string argument and a W suffix for a wide
+	// one, as the SWIG wrappers SetStringW and SetIgnoreStringW of
+	// TGParagraph have).
+	void			AppendString( const TGString *string );
+	void			AppendC( char *string );
+	void			AppendW( unsigned short *string );
+	unsigned short	GetChar( int index );
 	void			AssignC( char *string );
-	void			Unknown6F4CE0( unsigned short *string );
-	void			Unknown6F4D90( TGString *string );
+	void			AssignW( unsigned short *string );
+	void			Assign( TGString *string );
 	// Out of line, and returning nothing: NiTMap<int, TGString>::SetValue
 	// (0x6E7910) assigns a value through it.
 	void			operator=( const TGString &string );
-	void			Unknown6F5020( int position, char *string );
-	void			Unknown6F5160( int position, TGString *string );
-	void			Unknown6F5260( int position, TGString *string );
-	void			Unknown6F5360( int position, unsigned short *string );
-	void			Unknown6F54A0( int position, char c );
-	void			Unknown6F54C0( int position, unsigned short c );
-	void			Unknown6F55C0( int position, int count );
-	char *			Unknown6F56F0( void ) const;					// a new pool block holding the string narrowed to chars
+	void			InsertC( int position, char *string );
+	void			Insert( int position, TGString *string );
+	void			Unknown6F5260( int position, TGString *string );	// the same as Insert; nothing calls it
+	void			InsertW( int position, unsigned short *string );
+	void			InsertCharC( int position, char c );
+	void			InsertChar( int position, unsigned short c );
+	void			Remove( int position, int count );
+	// A new pool block holding the string narrowed to chars (name invented:
+	// the Python method TGString.GetCString returns it as a Python string).
+	char *			GetCString( void ) const;
 
 	// The length, then the characters.
-	bool			WriteToStream( TGStream *stream );		// invented name
-	bool			ReadFromStream( TGStream *stream );		// invented name
+	bool			Serialize( TGStream *stream );		// invented name
+	bool			UnSerialize( TGStream *stream );		// invented name
 };
 
 /*
@@ -71,14 +77,14 @@ public:
 operator+
 
 The two strings joined. Out of line in retail (0x416A60, emitted by a unit
-far from TGString's): it appends with Unknown6F4970 and destroys its copy
+far from TGString's): it appends with AppendString and destroys its copy
 with ~TGString, which the template operator+ of <string> would inline.
 ================
 */
 // FUNCTION: STBC 0x00416a60 ??H@YA?AVTGString@@ABV0@0@Z
 inline TGString operator+( const TGString &left, const TGString &right ) {
 	TGString result( left );
-	result.Unknown6F4970( &right );
+	result.AppendString( &right );
 	return result;
 }
 

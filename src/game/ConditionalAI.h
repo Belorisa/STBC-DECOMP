@@ -39,13 +39,13 @@
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00478b40 ??_GConditionalAI@@UAEPAXI@Z
-// FUNCTION: STBC 0x0047acf0 ?WriteToStream@ConditionalAI@@WCI@AE_NPAVTGStream@@@Z
+// FUNCTION: STBC 0x0047acf0 ?Serialize@ConditionalAI@@WCI@AE_NPAVTGStream@@@Z
 // FUNCTION: STBC 0x0047ad00 ?FixUpPointers@ConditionalAI@@WCI@AE_NXZ
 // FUNCTION: STBC 0x0047ad10 ?PostFixUp@ConditionalAI@@WCI@AEXXZ
 class ConditionalAI : public ArtificialIntelligence, public TGConditionHandler {
 public:
 					ConditionalAI( PhysicsObjectClass *object, char *name_ );
-	// Reads what WriteToStream wrote, after the AI's part; ok is cleared
+	// Reads what Serialize wrote, after the AI's part; ok is cleared
 	// on a failure.
 					ConditionalAI( TGStream *stream, bool *ok );
 	virtual			~ConditionalAI( void );
@@ -66,12 +66,12 @@ public:
 	virtual void	LostFocus( void );
 	virtual int		Update( double time );
 	virtual bool	IsDormant( void );
-	virtual PyObject *	VirtualSlot15( void );
-	virtual bool	WriteToStream( TGStream *stream );
+	virtual PyObject *	CreatePythonInstance( void );
+	virtual bool	Serialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual int		GetAIType( void );
-	virtual bool	VirtualSlot20( int type );
+	virtual bool	IsAIType( int type );
 
 	// TGConditionHandler
 	virtual void	ConditionChanged( TGCondition *condition );

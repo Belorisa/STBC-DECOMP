@@ -37,8 +37,8 @@
 // FUNCTION: STBC 0x006889b0 _$E433
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006883b0 _$E62
-// FUNCTION: STBC 0x006883c0 _$E61
+// FUNCTION: STBC 0x006883b0 _$E69
+// FUNCTION: STBC 0x006883c0 _$E68
 // FUNCTION: STBC 0x006883f0 _$E73
 // FUNCTION: STBC 0x00688400 _$E72
 // FUNCTION: STBC 0x00688410 _$E77
@@ -47,84 +47,84 @@
 // FUNCTION: STBC 0x00688440 _$E80
 // FUNCTION: STBC 0x00688450 _$E85
 // FUNCTION: STBC 0x00688460 _$E84
-// FUNCTION: STBC 0x00688470 _$E204
-// FUNCTION: STBC 0x00688480 _$E203
-// FUNCTION: STBC 0x00688490 _$E146
-// FUNCTION: STBC 0x006884a0 _$E145
-// FUNCTION: STBC 0x006884b0 _$E159
-// FUNCTION: STBC 0x006884c0 _$E158
-// FUNCTION: STBC 0x00688510 _$E213
-// FUNCTION: STBC 0x00688520 _$E212
-// FUNCTION: STBC 0x006885b0 _$E104
-// FUNCTION: STBC 0x006885c0 _$E103
-// FUNCTION: STBC 0x006885d0 _$E221
-// FUNCTION: STBC 0x006885e0 _$E220
-// FUNCTION: STBC 0x006885f0 _$E228
-// FUNCTION: STBC 0x00688600 _$E227
-// FUNCTION: STBC 0x006887d0 _$E109
-// FUNCTION: STBC 0x006887e0 _$E108
-// FUNCTION: STBC 0x00688810 _$E114
-// FUNCTION: STBC 0x00688820 _$E113
-// FUNCTION: STBC 0x006888b0 _$E123
-// FUNCTION: STBC 0x006888c0 _$E122
-// FUNCTION: STBC 0x006888d0 _$E232
-// FUNCTION: STBC 0x006888e0 _$E231
-// FUNCTION: STBC 0x006888f0 _$E236
-// FUNCTION: STBC 0x00688900 _$E235
-// FUNCTION: STBC 0x00688930 _$E129
-// FUNCTION: STBC 0x00688940 _$E128
-// FUNCTION: STBC 0x00688950 _$E134
-// FUNCTION: STBC 0x00688960 _$E133
-// FUNCTION: STBC 0x00688970 _$E164
-// FUNCTION: STBC 0x00688980 _$E163
-// FUNCTION: STBC 0x006889e0 _$E169
-// FUNCTION: STBC 0x006889f0 _$E168
-// FUNCTION: STBC 0x00688a40 _$E174
-// FUNCTION: STBC 0x00688a50 _$E173
-// FUNCTION: STBC 0x00688a80 _$E139
-// FUNCTION: STBC 0x00688a90 _$E138
-// FUNCTION: STBC 0x00688ae0 _$E179
-// FUNCTION: STBC 0x00688af0 _$E178
-// FUNCTION: STBC 0x00688b00 _$E184
-// FUNCTION: STBC 0x00688b10 _$E183
-// FUNCTION: STBC 0x00688c20 _$E189
-// FUNCTION: STBC 0x00688c30 _$E188
-// FUNCTION: STBC 0x00688c60 _$E194
-// FUNCTION: STBC 0x00688c70 _$E193
-// FUNCTION: STBC 0x00688c80 _$E199
-// FUNCTION: STBC 0x00688c90 _$E198
+// FUNCTION: STBC 0x00688470 _$E102
+// FUNCTION: STBC 0x00688480 _$E101
+// FUNCTION: STBC 0x00688490 _$E153
+// FUNCTION: STBC 0x006884a0 _$E152
+// FUNCTION: STBC 0x006884b0 _$E166
+// FUNCTION: STBC 0x006884c0 _$E165
+// FUNCTION: STBC 0x00688510 _$E111
+// FUNCTION: STBC 0x00688520 _$E110
+// FUNCTION: STBC 0x006885b0 _$E171
+// FUNCTION: STBC 0x006885c0 _$E170
+// FUNCTION: STBC 0x006885d0 _$E124
+// FUNCTION: STBC 0x006885e0 _$E123
+// FUNCTION: STBC 0x006885f0 _$E128
+// FUNCTION: STBC 0x00688600 _$E127
+// FUNCTION: STBC 0x006887d0 _$E176
+// FUNCTION: STBC 0x006887e0 _$E175
+// FUNCTION: STBC 0x00688810 _$E181
+// FUNCTION: STBC 0x00688820 _$E180
+// FUNCTION: STBC 0x006888b0 _$E186
+// FUNCTION: STBC 0x006888c0 _$E185
+// FUNCTION: STBC 0x006888d0 _$E132
+// FUNCTION: STBC 0x006888e0 _$E131
+// FUNCTION: STBC 0x006888f0 _$E136
+// FUNCTION: STBC 0x00688900 _$E135
+// FUNCTION: STBC 0x00688930 _$E192
+// FUNCTION: STBC 0x00688940 _$E191
+// FUNCTION: STBC 0x00688950 _$E197
+// FUNCTION: STBC 0x00688960 _$E196
+// FUNCTION: STBC 0x00688970 _$E207
+// FUNCTION: STBC 0x00688980 _$E206
+// FUNCTION: STBC 0x006889e0 _$E212
+// FUNCTION: STBC 0x006889f0 _$E211
+// FUNCTION: STBC 0x00688a40 _$E217
+// FUNCTION: STBC 0x00688a50 _$E216
+// FUNCTION: STBC 0x00688a80 _$E202
+// FUNCTION: STBC 0x00688a90 _$E201
+// FUNCTION: STBC 0x00688ae0 _$E222
+// FUNCTION: STBC 0x00688af0 _$E221
+// FUNCTION: STBC 0x00688b00 _$E227
+// FUNCTION: STBC 0x00688b10 _$E226
+// FUNCTION: STBC 0x00688c20 _$E142
+// FUNCTION: STBC 0x00688c30 _$E141
+// FUNCTION: STBC 0x00688c60 _$E232
+// FUNCTION: STBC 0x00688c70 _$E231
+// FUNCTION: STBC 0x00688c80 _$E237
+// FUNCTION: STBC 0x00688c90 _$E236
 // FUNCTION: STBC 0x00688ca0 _$E417
 // FUNCTION: STBC 0x00688cb0 _$E416
 // FUNCTION: STBC 0x00688cc0 _$E422
 // FUNCTION: STBC 0x00688cd0 _$E421
 // FUNCTION: STBC 0x00688ce0 _$E426
 // FUNCTION: STBC 0x00688cf0 _$E425
-// FUNCTION: STBC 0x006883d0 _$E241
-// FUNCTION: STBC 0x006883e0 _$E240
-// FUNCTION: STBC 0x006884d0 _$E209
-// FUNCTION: STBC 0x006884e0 _$E208
-// FUNCTION: STBC 0x006884f0 _$E246
-// FUNCTION: STBC 0x00688500 _$E245
-// FUNCTION: STBC 0x00688530 _$E250
-// FUNCTION: STBC 0x00688540 _$E249
-// FUNCTION: STBC 0x00688550 _$E257
-// FUNCTION: STBC 0x00688560 _$E256
-// FUNCTION: STBC 0x00688570 _$E267
-// FUNCTION: STBC 0x00688580 _$E266
-// FUNCTION: STBC 0x00688590 _$E271
-// FUNCTION: STBC 0x006885a0 _$E270
-// FUNCTION: STBC 0x00688610 _$E283
-// FUNCTION: STBC 0x00688620 _$E282
+// FUNCTION: STBC 0x006883d0 _$E146
+// FUNCTION: STBC 0x006883e0 _$E145
+// FUNCTION: STBC 0x006884d0 _$E107
+// FUNCTION: STBC 0x006884e0 _$E106
+// FUNCTION: STBC 0x006884f0 _$E243
+// FUNCTION: STBC 0x00688500 _$E242
+// FUNCTION: STBC 0x00688530 _$E247
+// FUNCTION: STBC 0x00688540 _$E246
+// FUNCTION: STBC 0x00688550 _$E254
+// FUNCTION: STBC 0x00688560 _$E253
+// FUNCTION: STBC 0x00688570 _$E264
+// FUNCTION: STBC 0x00688580 _$E263
+// FUNCTION: STBC 0x00688590 _$E268
+// FUNCTION: STBC 0x006885a0 _$E267
+// FUNCTION: STBC 0x00688610 _$E280
+// FUNCTION: STBC 0x00688620 _$E279
 // FUNCTION: STBC 0x00688630 _$E287
 // FUNCTION: STBC 0x00688640 _$E286
 // FUNCTION: STBC 0x00688650 _$E327
 // FUNCTION: STBC 0x00688660 _$E326
 // FUNCTION: STBC 0x00688670 _$E333
 // FUNCTION: STBC 0x00688680 _$E332
-// FUNCTION: STBC 0x00688690 _$E275
-// FUNCTION: STBC 0x006886a0 _$E274
-// FUNCTION: STBC 0x006886b0 _$E279
-// FUNCTION: STBC 0x006886c0 _$E278
+// FUNCTION: STBC 0x00688690 _$E272
+// FUNCTION: STBC 0x006886a0 _$E271
+// FUNCTION: STBC 0x006886b0 _$E276
+// FUNCTION: STBC 0x006886c0 _$E275
 // FUNCTION: STBC 0x006886d0 _$E291
 // FUNCTION: STBC 0x006886e0 _$E290
 // FUNCTION: STBC 0x006886f0 _$E295
@@ -193,7 +193,7 @@ The property as a PositionOrientationProperty; NULL when it is none.
 */
 // FUNCTION: STBC 0x00688d00 ?Cast@PositionOrientationProperty@@SAPAV1@PAVTGModelProperty@@@Z
 PositionOrientationProperty *PositionOrientationProperty::Cast( TGModelProperty *property ) {
-	if ( property != NULL && property->IsTypeOf( POSITIONORIENTATIONPROPERTY_TYPE ) ) {
+	if ( property != NULL && property->IsTypeOf( CT_POSITION_ORIENTATION_PROPERTY ) ) {
 		return (PositionOrientationProperty *)property;
 	}
 	return NULL;
@@ -237,13 +237,13 @@ name without its spaces, then the lines of WriteInit.
 */
 // FUNCTION: STBC 0x00688e80
 void PositionOrientationProperty::WriteScript( TGStream *stream ) {
-	char *propertyName = name.Unknown6F56F0();
+	char *propertyName = name.GetCString();
 	TGString variable( propertyName );
 	int space;
 	while ( ( space = variable.FindC( " " ) ) != -1 ) {
-		variable.Unknown6F55C0( space, 1 );
+		variable.Remove( space, 1 );
 	}
-	char *variableName = variable.Unknown6F56F0();
+	char *variableName = variable.GetCString();
 
 	stream->WriteCLine( variableName );
 	stream->WriteCLine( " = App.PositionOrientationProperty_Create(" );
@@ -307,14 +307,14 @@ void PositionOrientationProperty::WriteInit( TGStream *stream, char *variableNam
 
 /*
 ================
-PositionOrientationProperty::VirtualSlot15
+PositionOrientationProperty::ShowDisplayModel
 
 Shows the property's display model under the viewer's root node, building
 it the first time, or hides it.
 ================
 */
 // FUNCTION: STBC 0x006891e0
-void PositionOrientationProperty::VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent ) {
+void PositionOrientationProperty::ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent ) {
 	if ( !show ) {
 		if ( debugNode != NULL ) {
 			debugNode->SetAppCulled( true );
@@ -323,7 +323,7 @@ void PositionOrientationProperty::VirtualSlot15( bool show, ModelPropertyViewer 
 	}
 	if ( debugNode == NULL ) {
 		debugNode = new NiNode;
-		debugNode->AddExtraData( new DisplayModelExtraData );
+		debugNode->PrependExtraData( new DisplayModelExtraData );
 		viewer->GetRootNode()->AttachChild( debugNode, false );
 	}
 	debugNode->SetAppCulled( false );
@@ -333,7 +333,7 @@ void PositionOrientationProperty::VirtualSlot15( bool show, ModelPropertyViewer 
 		viewer->GetRootNode()->AttachChild( debugNode, false );
 		debugNode->DecRefCount();
 	}
-	Unknown689410( viewer->GetRootNode() );
+	UpdateDisplayModel( viewer->GetRootNode() );
 }
 
 /*
@@ -354,15 +354,15 @@ bool PositionOrientationProperty::Copy( TGModelProperty *property ) {
 
 /*
 ================
-PositionOrientationProperty::Unknown689410
+PositionOrientationProperty::UpdateDisplayModel
 
 Builds the display model the first time: an unlit copy of the geometry
-Unknown689530 makes, sized to a third of the root node's bound; later calls
-resize it with Unknown689830.
+CreateAxisLines makes, sized to a third of the root node's bound; later calls
+resize it with UpdateAxisLines.
 ================
 */
 // FUNCTION: STBC 0x00689410
-void PositionOrientationProperty::Unknown689410( NiNode *root ) {
+void PositionOrientationProperty::UpdateDisplayModel( NiNode *root ) {
 	float size = root->GetWorldBound().GetRadius() * 0.33f;
 	if ( debugNode->GetChildCount() == 0 ) {
 		NiVertexColorProperty *vertexColor = new NiVertexColorProperty;
@@ -370,18 +370,18 @@ void PositionOrientationProperty::Unknown689410( NiNode *root ) {
 		vertexColor->SetLightingMode( NiVertexColorProperty::LIGHTING_E );
 		debugNode->AttachProperty( vertexColor );
 
-		debugNode->AttachChild( Unknown689530( size ), false );
+		debugNode->AttachChild( CreateAxisLines( size ), false );
 		debugNode->Update( 0.0f );
 		debugNode->UpdateProperties();
 	} else {
-		Unknown689830( size );
+		UpdateAxisLines( size );
 		debugNode->Update( 0.0f );
 	}
 }
 
 /*
 ================
-PositionOrientationProperty::Unknown689530
+PositionOrientationProperty::CreateAxisLines
 
 The display geometry: three lines of the given length from the position along
 the forward, up and right axes, in red, green and blue.
@@ -389,7 +389,7 @@ the forward, up and right axes, in red, green and blue.
 */
 // FUNCTION: STBC 0x00689530
 // RULE-EXCEPTION: R35, the flag loop is braceless: retail's NiColorA call set needs own cost 565 or 566 (braced 573)
-NiAVObject *PositionOrientationProperty::Unknown689530( float size ) {
+NiAVObject *PositionOrientationProperty::CreateAxisLines( float size ) {
 	NiPoint3 *vertices = new NiPoint3[6];
 	vertices[0] = position;
 	vertices[1] = position + size * forward;
@@ -423,15 +423,14 @@ NiAVObject *PositionOrientationProperty::Unknown689530( float size ) {
 
 /*
 ================
-PositionOrientationProperty::Unknown689830
+PositionOrientationProperty::UpdateAxisLines
 
 Moves the display geometry's three lines to the current position and axes at
 the given length, and marks the geometry changed.
 ================
 */
 // FUNCTION: STBC 0x00689830
-// PARKED: PCH boundary: exact only with the unit's leading include block inside the precompiled block (/YX); the game units build without a precompiled header (accepted loss, user's ruling 2026-11-20; docs/c2-backend.md, "A/B over the tree")
-void PositionOrientationProperty::Unknown689830( float size ) {
+void PositionOrientationProperty::UpdateAxisLines( float size ) {
 	NiPointer<NiLines> lines = (NiLines *)debugNode->GetAt( 0 );
 
 	NiPoint3 *vertices = lines->GetLinesData()->GetVertices();
@@ -450,12 +449,12 @@ void PositionOrientationProperty::Unknown689830( float size ) {
 
 /*
 ================
-PositionOrientationProperty::WriteToStream
+PositionOrientationProperty::Serialize
 ================
 */
 // FUNCTION: STBC 0x00689a60
-bool PositionOrientationProperty::WriteToStream( TGStream *stream ) {
-	if ( !TGModelProperty::WriteToStream( stream ) ) {
+bool PositionOrientationProperty::Serialize( TGStream *stream ) {
+	if ( !TGModelProperty::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteFloat( forward.x );
@@ -475,12 +474,12 @@ bool PositionOrientationProperty::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-PositionOrientationProperty::ReadFromStream
+PositionOrientationProperty::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00689b10
-bool PositionOrientationProperty::ReadFromStream( TGStream *stream ) {
-	if ( !TGModelProperty::ReadFromStream( stream ) ) {
+bool PositionOrientationProperty::UnSerialize( TGStream *stream ) {
+	if ( !TGModelProperty::UnSerialize( stream ) ) {
 		return false;
 	}
 	forward.x = stream->ReadFloat();

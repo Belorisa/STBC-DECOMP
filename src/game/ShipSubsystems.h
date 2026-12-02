@@ -47,28 +47,31 @@ public:
 					ShipSubsystems( void );
 					~ShipSubsystems( void );
 
-	// ShipClass's WriteToStream and ReadFromStream (0x5B0F00, 0x5B1220)
+	// ShipClass's Serialize and UnSerialize (0x5B0F00, 0x5B1220)
 	// pass them the stream (invented names).
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
-	virtual bool	VirtualSlot02( void );	// fails until the subsystems it names are loaded
-	virtual void	VirtualSlot03( void );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
+	// The fix-up passes of a load, as TGObject's (names invented, after
+	// TGObject's slots of the same roles).
+	virtual bool	FixUpPointers( void );	// fails until the subsystems it names are loaded
+	virtual void	PostFixUp( void );
 
-	// The checksum of the subsystems' figures that VirtualSlot72/73 send
+	// The checksum of the subsystems' figures that CreateUpdateMessage and ReadUpdateMessage send
 	// and compare: each figure is scaled to an integer, xored into the
 	// checksum and the checksum rotated one bit (invented description).
+	// The checksum functions' names are invented.
 	// The checksum of every subsystem the ship has, with the figures of
-	// their properties (VirtualSlot72 sends it, VirtualSlot73 compares it).
-	int				Unknown5B5EB0( void );
-	void			Unknown5B6C10( float value, void *checksum );
+	// their properties (CreateUpdateMessage sends it, ReadUpdateMessage compares it).
+	int				GetChecksum( void );
+	void			AddToChecksum( float value, void *checksum );
 	// The checksum of a subsystem's property figures and flags, its
 	// children's included.
-	float			Unknown5B6170( ShipSubsystem *subsystem );
+	float			GetSubsystemChecksum( ShipSubsystem *subsystem );
 	// The checksum of a weapon system: its subsystem checksum, its flags,
-	// its weapons' (Unknown5B6560) and, for torpedoes, each ammo type's
+	// its weapons' (GetWeaponChecksum) and, for torpedoes, each ammo type's
 	// count, script and ammo names and launch figures.
-	float			Unknown5B6330( WeaponSystem *system );
-	float			Unknown5B6560( Weapon *weapon );	// the checksum of a weapon's figures, by its kind
+	float			GetWeaponSystemChecksum( WeaponSystem *system );
+	float			GetWeaponChecksum( Weapon *weapon );	// the checksum of a weapon's figures, by its kind
 
 	// The warp engines (invented name). ShipClass::SetInvincible's store of the
 	// flag stays ahead of this load in retail, which the scheduler does only when
@@ -78,7 +81,7 @@ public:
 	WarpEngineSubsystem *	GetWarpEngineSubsystem( void ) { return warpEngineSubsystem; }
 
 	NiTList<ShipSubsystem *>	list;		// 0x04 every subsystem (invented name)
-	NiTList<ShipSubsystem *>	unknown1C;	// 0x1C the subsystems that are no weapon system, weapon, warp engines or cloak (ShipClass::AddSubsystem 0x5B3E50)
+	NiTList<ShipSubsystem *>	updateList;	// 0x1C (name invented) the subsystems ShipClass::UpdateSubsystems steps on the update interval: those that are no weapon system, weapon, warp engines or cloak (ShipClass::AddSubsystem 0x5B3E50)
 	PowerSubsystem *	powerSubsystem;		// 0x34
 	TorpedoSystem *	torpedoSystem;			// 0x38
 	PhaserSystem *	phaserSystem;			// 0x3C

@@ -17,8 +17,8 @@
 #include "NiMain.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x006e0f00 _$E420
-// FUNCTION: STBC 0x006e0f20 _$E419
+// FUNCTION: STBC 0x006e2570 _$E420
+// FUNCTION: STBC 0x006e2590 _$E419
 // FUNCTION: STBC 0x006e0f30 _$E32
 // FUNCTION: STBC 0x006e0f40 _$E29
 // FUNCTION: STBC 0x006e0f50 _$E31
@@ -29,10 +29,10 @@
 // FUNCTION: STBC 0x006e0fa0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006e0fb0 _$E57
-// FUNCTION: STBC 0x006e0fc0 _$E56
-// FUNCTION: STBC 0x006e0fd0 _$E61
-// FUNCTION: STBC 0x006e0fe0 _$E60
+// FUNCTION: STBC 0x006e0fb0 _$E64
+// FUNCTION: STBC 0x006e0fc0 _$E63
+// FUNCTION: STBC 0x006e0fd0 _$E68
+// FUNCTION: STBC 0x006e0fe0 _$E67
 // FUNCTION: STBC 0x006e0ff0 _$E72
 // FUNCTION: STBC 0x006e1000 _$E71
 // FUNCTION: STBC 0x006e1010 _$E76
@@ -41,14 +41,14 @@
 // FUNCTION: STBC 0x006e1040 _$E79
 // FUNCTION: STBC 0x006e1050 _$E84
 // FUNCTION: STBC 0x006e1060 _$E83
-// FUNCTION: STBC 0x006e1070 _$E208
-// FUNCTION: STBC 0x006e1080 _$E207
-// FUNCTION: STBC 0x006e1090 _$E150
-// FUNCTION: STBC 0x006e10a0 _$E149
-// FUNCTION: STBC 0x006e10b0 _$E163
-// FUNCTION: STBC 0x006e10c0 _$E162
-// FUNCTION: STBC 0x006e10d0 _$E213
-// FUNCTION: STBC 0x006e10e0 _$E212
+// FUNCTION: STBC 0x006e1070 _$E106
+// FUNCTION: STBC 0x006e1080 _$E105
+// FUNCTION: STBC 0x006e1090 _$E113
+// FUNCTION: STBC 0x006e10a0 _$E112
+// FUNCTION: STBC 0x006e10b0 _$E126
+// FUNCTION: STBC 0x006e10c0 _$E125
+// FUNCTION: STBC 0x006e10d0 _$E131
+// FUNCTION: STBC 0x006e10e0 _$E130
 // FUNCTION: STBC 0x006e10f0 _$E218
 // FUNCTION: STBC 0x006e1100 _$E217
 // FUNCTION: STBC 0x006e1110 _$E222
@@ -57,28 +57,28 @@
 // FUNCTION: STBC 0x006e1140 _$E225
 // FUNCTION: STBC 0x006e1150 _$E233
 // FUNCTION: STBC 0x006e1160 _$E232
-// FUNCTION: STBC 0x006e1170 _$E258
-// FUNCTION: STBC 0x006e1180 _$E257
-// FUNCTION: STBC 0x006e1190 _$E262
-// FUNCTION: STBC 0x006e11a0 _$E261
-// FUNCTION: STBC 0x006e11b0 _$E108
-// FUNCTION: STBC 0x006e11c0 _$E107
+// FUNCTION: STBC 0x006e1170 _$E255
+// FUNCTION: STBC 0x006e1180 _$E254
+// FUNCTION: STBC 0x006e1190 _$E259
+// FUNCTION: STBC 0x006e11a0 _$E258
+// FUNCTION: STBC 0x006e11b0 _$E136
+// FUNCTION: STBC 0x006e11c0 _$E135
 // FUNCTION: STBC 0x006e11d0 _$E244
 // FUNCTION: STBC 0x006e11e0 _$E243
-// FUNCTION: STBC 0x006e11f0 _$E251
-// FUNCTION: STBC 0x006e1200 _$E250
-// FUNCTION: STBC 0x006e1210 _$E274
-// FUNCTION: STBC 0x006e1220 _$E273
+// FUNCTION: STBC 0x006e11f0 _$E248
+// FUNCTION: STBC 0x006e1200 _$E247
+// FUNCTION: STBC 0x006e1210 _$E271
+// FUNCTION: STBC 0x006e1220 _$E270
 // FUNCTION: STBC 0x006e1230 _$E278
 // FUNCTION: STBC 0x006e1240 _$E277
 // FUNCTION: STBC 0x006e1250 _$E318
 // FUNCTION: STBC 0x006e1260 _$E317
 // FUNCTION: STBC 0x006e1270 _$E324
 // FUNCTION: STBC 0x006e1280 _$E323
-// FUNCTION: STBC 0x006e1290 _$E266
-// FUNCTION: STBC 0x006e12a0 _$E265
-// FUNCTION: STBC 0x006e12b0 _$E270
-// FUNCTION: STBC 0x006e12c0 _$E269
+// FUNCTION: STBC 0x006e1290 _$E263
+// FUNCTION: STBC 0x006e12a0 _$E262
+// FUNCTION: STBC 0x006e12b0 _$E267
+// FUNCTION: STBC 0x006e12c0 _$E266
 // FUNCTION: STBC 0x006e12d0 _$E282
 // FUNCTION: STBC 0x006e12e0 _$E281
 // FUNCTION: STBC 0x006e12f0 _$E286
@@ -95,12 +95,12 @@
 // FUNCTION: STBC 0x006e13a0 _$E305
 // FUNCTION: STBC 0x006e13b0 _$E310
 // FUNCTION: STBC 0x006e13c0 _$E309
-// FUNCTION: STBC 0x006e13d0 _$E113
-// FUNCTION: STBC 0x006e13e0 _$E112
+// FUNCTION: STBC 0x006e13d0 _$E141
+// FUNCTION: STBC 0x006e13e0 _$E140
 // FUNCTION: STBC 0x006e13f0 _$E314
 // FUNCTION: STBC 0x006e1400 _$E313
-// FUNCTION: STBC 0x006e1410 _$E118
-// FUNCTION: STBC 0x006e1420 _$E117
+// FUNCTION: STBC 0x006e1410 _$E146
+// FUNCTION: STBC 0x006e1420 _$E145
 // FUNCTION: STBC 0x006e1430 _$E328
 // FUNCTION: STBC 0x006e1440 _$E327
 // FUNCTION: STBC 0x006e1450 _$E332
@@ -109,42 +109,42 @@
 // FUNCTION: STBC 0x006e1480 _$E335
 // FUNCTION: STBC 0x006e1490 _$E340
 // FUNCTION: STBC 0x006e14a0 _$E339
-// FUNCTION: STBC 0x006e14b0 _$E127
-// FUNCTION: STBC 0x006e14c0 _$E126
+// FUNCTION: STBC 0x006e14b0 _$E155
+// FUNCTION: STBC 0x006e14c0 _$E154
 // FUNCTION: STBC 0x006e14d0 _$E344
 // FUNCTION: STBC 0x006e14e0 _$E343
 // FUNCTION: STBC 0x006e14f0 _$E348
 // FUNCTION: STBC 0x006e1500 _$E347
 // FUNCTION: STBC 0x006e1510 _$E352
 // FUNCTION: STBC 0x006e1520 _$E351
-// FUNCTION: STBC 0x006e1530 _$E133
-// FUNCTION: STBC 0x006e1540 _$E132
-// FUNCTION: STBC 0x006e1550 _$E138
-// FUNCTION: STBC 0x006e1560 _$E137
-// FUNCTION: STBC 0x006e1570 _$E168
-// FUNCTION: STBC 0x006e1580 _$E167
+// FUNCTION: STBC 0x006e1530 _$E161
+// FUNCTION: STBC 0x006e1540 _$E160
+// FUNCTION: STBC 0x006e1550 _$E166
+// FUNCTION: STBC 0x006e1560 _$E165
+// FUNCTION: STBC 0x006e1570 _$E176
+// FUNCTION: STBC 0x006e1580 _$E175
 // FUNCTION: STBC 0x006e1590 _$E356
 // FUNCTION: STBC 0x006e15a0 _$E355
-// FUNCTION: STBC 0x006e15b0 _$E173
-// FUNCTION: STBC 0x006e15c0 _$E172
+// FUNCTION: STBC 0x006e15b0 _$E181
+// FUNCTION: STBC 0x006e15c0 _$E180
 // FUNCTION: STBC 0x006e15d0 _$E360
 // FUNCTION: STBC 0x006e15e0 _$E359
 // FUNCTION: STBC 0x006e15f0 _$E364
 // FUNCTION: STBC 0x006e1600 _$E363
-// FUNCTION: STBC 0x006e1610 _$E178
-// FUNCTION: STBC 0x006e1620 _$E177
+// FUNCTION: STBC 0x006e1610 _$E186
+// FUNCTION: STBC 0x006e1620 _$E185
 // FUNCTION: STBC 0x006e1630 _$E368
 // FUNCTION: STBC 0x006e1640 _$E367
-// FUNCTION: STBC 0x006e1650 _$E143
-// FUNCTION: STBC 0x006e1660 _$E142
+// FUNCTION: STBC 0x006e1650 _$E171
+// FUNCTION: STBC 0x006e1660 _$E170
 // FUNCTION: STBC 0x006e1670 _$E372
 // FUNCTION: STBC 0x006e1680 _$E371
 // FUNCTION: STBC 0x006e1690 _$E376
 // FUNCTION: STBC 0x006e16a0 _$E375
-// FUNCTION: STBC 0x006e16b0 _$E183
-// FUNCTION: STBC 0x006e16c0 _$E182
-// FUNCTION: STBC 0x006e16d0 _$E188
-// FUNCTION: STBC 0x006e16e0 _$E187
+// FUNCTION: STBC 0x006e16b0 _$E191
+// FUNCTION: STBC 0x006e16c0 _$E190
+// FUNCTION: STBC 0x006e16d0 _$E196
+// FUNCTION: STBC 0x006e16e0 _$E195
 // FUNCTION: STBC 0x006e16f0 _$E380
 // FUNCTION: STBC 0x006e1700 _$E379
 // FUNCTION: STBC 0x006e1710 _$E384
@@ -161,14 +161,14 @@
 // FUNCTION: STBC 0x006e17c0 _$E403
 // FUNCTION: STBC 0x006e17d0 _$E408
 // FUNCTION: STBC 0x006e17e0 _$E407
-// FUNCTION: STBC 0x006e17f0 _$E193
-// FUNCTION: STBC 0x006e1800 _$E192
+// FUNCTION: STBC 0x006e17f0 _$E201
+// FUNCTION: STBC 0x006e1800 _$E200
 // FUNCTION: STBC 0x006e1810 _$E412
 // FUNCTION: STBC 0x006e1820 _$E411
-// FUNCTION: STBC 0x006e1830 _$E198
-// FUNCTION: STBC 0x006e1840 _$E197
-// FUNCTION: STBC 0x006e1850 _$E203
-// FUNCTION: STBC 0x006e1860 _$E202
+// FUNCTION: STBC 0x006e1830 _$E206
+// FUNCTION: STBC 0x006e1840 _$E205
+// FUNCTION: STBC 0x006e1850 _$E211
+// FUNCTION: STBC 0x006e1860 _$E210
 
 /*
 ================
@@ -192,14 +192,14 @@ TGBroadcastHandlerList::~TGBroadcastHandlerList( void ) {
 
 /*
 ================
-TGBroadcastHandlerList::WriteToStream
+TGBroadcastHandlerList::Serialize
 
 The number of slots, then for each a flag for a handler, the ID of its
 destination (0 when that object is gone) and the handler.
 ================
 */
 // FUNCTION: STBC 0x006e1960
-bool TGBroadcastHandlerList::WriteToStream( TGStream *stream ) {
+bool TGBroadcastHandlerList::Serialize( TGStream *stream ) {
 	bool result = true;
 
 	// BUG: writes the non-null count but a flag per slot; equal as long as the array has no holes, which RemoveAt keeps true
@@ -219,7 +219,7 @@ bool TGBroadcastHandlerList::WriteToStream( TGStream *stream ) {
 			} else {
 				stream->WriteBool( false );
 			}
-			if ( !entry->handler->WriteToStream( stream ) ) {
+			if ( !entry->handler->Serialize( stream ) ) {
 				result = false;
 			}
 		} else {
@@ -231,13 +231,13 @@ bool TGBroadcastHandlerList::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGBroadcastHandlerList::ReadFromStream
+TGBroadcastHandlerList::UnSerialize
 
-Reads what WriteToStream wrote; the destinations stay IDs until PostFixUp.
+Reads what Serialize wrote; the destinations stay IDs until PostFixUp.
 ================
 */
 // FUNCTION: STBC 0x006e1a30
-bool TGBroadcastHandlerList::ReadFromStream( TGStream *stream ) {
+bool TGBroadcastHandlerList::UnSerialize( TGStream *stream ) {
 	bool result = true;
 
 	int numSlots = stream->ReadInt();
@@ -256,7 +256,7 @@ bool TGBroadcastHandlerList::ReadFromStream( TGStream *stream ) {
 
 			TGHandler *handler = new TGHandler;
 			if ( handler != NULL ) {
-				if ( !handler->ReadFromStream( stream ) ) {
+				if ( !handler->UnSerialize( stream ) ) {
 					result = false;
 				}
 				entry->handler = handler;
@@ -417,7 +417,7 @@ handler with the name) for target on behalf of destination.
 bool TGBroadcastHandlerList::IsHandler( TGBroadcastHandler *entry, TGEventHandlerObject *destination, TGHandlerFunction function, char *name, TGEventHandlerObject *target ) {
 	if ( entry->handler->target == target && entry->destination == destination ) {
 		if ( function != NULL ) {
-			if ( entry->handler->function == function ) {
+			if ( entry->handler->cFunction == function ) {
 				return true;
 			}
 		} else if ( strcmp( entry->handler->pythonName, name ) == 0 ) {

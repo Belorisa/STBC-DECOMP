@@ -31,10 +31,10 @@
 // FUNCTION: STBC 0x006efe50 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006efe60 _$E75
-// FUNCTION: STBC 0x006efe70 _$E74
-// FUNCTION: STBC 0x006efe80 _$E79
-// FUNCTION: STBC 0x006efe90 _$E78
+// FUNCTION: STBC 0x006efe60 _$E82
+// FUNCTION: STBC 0x006efe70 _$E81
+// FUNCTION: STBC 0x006efe80 _$E86
+// FUNCTION: STBC 0x006efe90 _$E85
 // FUNCTION: STBC 0x006efea0 _$E90
 // FUNCTION: STBC 0x006efeb0 _$E89
 // FUNCTION: STBC 0x006efec0 _$E94
@@ -43,14 +43,14 @@
 // FUNCTION: STBC 0x006efef0 _$E97
 // FUNCTION: STBC 0x006eff00 _$E102
 // FUNCTION: STBC 0x006eff10 _$E101
-// FUNCTION: STBC 0x006eff20 _$E226
-// FUNCTION: STBC 0x006eff30 _$E225
-// FUNCTION: STBC 0x006eff40 _$E168
-// FUNCTION: STBC 0x006eff50 _$E167
-// FUNCTION: STBC 0x006eff60 _$E181
-// FUNCTION: STBC 0x006eff70 _$E180
-// FUNCTION: STBC 0x006eff80 _$E231
-// FUNCTION: STBC 0x006eff90 _$E230
+// FUNCTION: STBC 0x006eff20 _$E124
+// FUNCTION: STBC 0x006eff30 _$E123
+// FUNCTION: STBC 0x006eff40 _$E131
+// FUNCTION: STBC 0x006eff50 _$E130
+// FUNCTION: STBC 0x006eff60 _$E144
+// FUNCTION: STBC 0x006eff70 _$E143
+// FUNCTION: STBC 0x006eff80 _$E149
+// FUNCTION: STBC 0x006eff90 _$E148
 // FUNCTION: STBC 0x006effa0 _$E236
 // FUNCTION: STBC 0x006effb0 _$E235
 // FUNCTION: STBC 0x006effc0 _$E240
@@ -59,28 +59,28 @@
 // FUNCTION: STBC 0x006efff0 _$E243
 // FUNCTION: STBC 0x006f0000 _$E251
 // FUNCTION: STBC 0x006f0010 _$E250
-// FUNCTION: STBC 0x006f0020 _$E276
-// FUNCTION: STBC 0x006f0030 _$E275
-// FUNCTION: STBC 0x006f0040 _$E280
-// FUNCTION: STBC 0x006f0050 _$E279
-// FUNCTION: STBC 0x006f0060 _$E126
-// FUNCTION: STBC 0x006f0070 _$E125
+// FUNCTION: STBC 0x006f0020 _$E273
+// FUNCTION: STBC 0x006f0030 _$E272
+// FUNCTION: STBC 0x006f0040 _$E277
+// FUNCTION: STBC 0x006f0050 _$E276
+// FUNCTION: STBC 0x006f0060 _$E154
+// FUNCTION: STBC 0x006f0070 _$E153
 // FUNCTION: STBC 0x006f0080 _$E262
 // FUNCTION: STBC 0x006f0090 _$E261
-// FUNCTION: STBC 0x006f00a0 _$E269
-// FUNCTION: STBC 0x006f00b0 _$E268
-// FUNCTION: STBC 0x006f00c0 _$E292
-// FUNCTION: STBC 0x006f00d0 _$E291
+// FUNCTION: STBC 0x006f00a0 _$E266
+// FUNCTION: STBC 0x006f00b0 _$E265
+// FUNCTION: STBC 0x006f00c0 _$E289
+// FUNCTION: STBC 0x006f00d0 _$E288
 // FUNCTION: STBC 0x006f00e0 _$E296
 // FUNCTION: STBC 0x006f00f0 _$E295
 // FUNCTION: STBC 0x006f0100 _$E336
 // FUNCTION: STBC 0x006f0110 _$E335
 // FUNCTION: STBC 0x006f0120 _$E342
 // FUNCTION: STBC 0x006f0130 _$E341
-// FUNCTION: STBC 0x006f0140 _$E284
-// FUNCTION: STBC 0x006f0150 _$E283
-// FUNCTION: STBC 0x006f0160 _$E288
-// FUNCTION: STBC 0x006f0170 _$E287
+// FUNCTION: STBC 0x006f0140 _$E281
+// FUNCTION: STBC 0x006f0150 _$E280
+// FUNCTION: STBC 0x006f0160 _$E285
+// FUNCTION: STBC 0x006f0170 _$E284
 // FUNCTION: STBC 0x006f0180 _$E300
 // FUNCTION: STBC 0x006f0190 _$E299
 // FUNCTION: STBC 0x006f01a0 _$E304
@@ -97,12 +97,12 @@
 // FUNCTION: STBC 0x006f0250 _$E323
 // FUNCTION: STBC 0x006f0260 _$E328
 // FUNCTION: STBC 0x006f0270 _$E327
-// FUNCTION: STBC 0x006f0280 _$E131
-// FUNCTION: STBC 0x006f0290 _$E130
+// FUNCTION: STBC 0x006f0280 _$E159
+// FUNCTION: STBC 0x006f0290 _$E158
 // FUNCTION: STBC 0x006f02a0 _$E332
 // FUNCTION: STBC 0x006f02b0 _$E331
-// FUNCTION: STBC 0x006f02c0 _$E136
-// FUNCTION: STBC 0x006f02d0 _$E135
+// FUNCTION: STBC 0x006f02c0 _$E164
+// FUNCTION: STBC 0x006f02d0 _$E163
 // FUNCTION: STBC 0x006f02e0 _$E346
 // FUNCTION: STBC 0x006f02f0 _$E345
 // FUNCTION: STBC 0x006f0300 _$E350
@@ -111,42 +111,42 @@
 // FUNCTION: STBC 0x006f0330 _$E353
 // FUNCTION: STBC 0x006f0340 _$E358
 // FUNCTION: STBC 0x006f0350 _$E357
-// FUNCTION: STBC 0x006f0360 _$E145
-// FUNCTION: STBC 0x006f0370 _$E144
+// FUNCTION: STBC 0x006f0360 _$E173
+// FUNCTION: STBC 0x006f0370 _$E172
 // FUNCTION: STBC 0x006f0380 _$E362
 // FUNCTION: STBC 0x006f0390 _$E361
 // FUNCTION: STBC 0x006f03a0 _$E366
 // FUNCTION: STBC 0x006f03b0 _$E365
 // FUNCTION: STBC 0x006f03c0 _$E370
 // FUNCTION: STBC 0x006f03d0 _$E369
-// FUNCTION: STBC 0x006f03e0 _$E151
-// FUNCTION: STBC 0x006f03f0 _$E150
-// FUNCTION: STBC 0x006f0400 _$E156
-// FUNCTION: STBC 0x006f0410 _$E155
-// FUNCTION: STBC 0x006f0420 _$E186
-// FUNCTION: STBC 0x006f0430 _$E185
+// FUNCTION: STBC 0x006f03e0 _$E179
+// FUNCTION: STBC 0x006f03f0 _$E178
+// FUNCTION: STBC 0x006f0400 _$E184
+// FUNCTION: STBC 0x006f0410 _$E183
+// FUNCTION: STBC 0x006f0420 _$E194
+// FUNCTION: STBC 0x006f0430 _$E193
 // FUNCTION: STBC 0x006f0440 _$E374
 // FUNCTION: STBC 0x006f0450 _$E373
-// FUNCTION: STBC 0x006f0460 _$E191
-// FUNCTION: STBC 0x006f0470 _$E190
+// FUNCTION: STBC 0x006f0460 _$E199
+// FUNCTION: STBC 0x006f0470 _$E198
 // FUNCTION: STBC 0x006f0480 _$E378
 // FUNCTION: STBC 0x006f0490 _$E377
 // FUNCTION: STBC 0x006f04a0 _$E382
 // FUNCTION: STBC 0x006f04b0 _$E381
-// FUNCTION: STBC 0x006f04c0 _$E196
-// FUNCTION: STBC 0x006f04d0 _$E195
+// FUNCTION: STBC 0x006f04c0 _$E204
+// FUNCTION: STBC 0x006f04d0 _$E203
 // FUNCTION: STBC 0x006f04e0 _$E386
 // FUNCTION: STBC 0x006f04f0 _$E385
-// FUNCTION: STBC 0x006f0500 _$E161
-// FUNCTION: STBC 0x006f0510 _$E160
+// FUNCTION: STBC 0x006f0500 _$E189
+// FUNCTION: STBC 0x006f0510 _$E188
 // FUNCTION: STBC 0x006f0520 _$E390
 // FUNCTION: STBC 0x006f0530 _$E389
 // FUNCTION: STBC 0x006f0540 _$E394
 // FUNCTION: STBC 0x006f0550 _$E393
-// FUNCTION: STBC 0x006f0560 _$E201
-// FUNCTION: STBC 0x006f0570 _$E200
-// FUNCTION: STBC 0x006f0580 _$E206
-// FUNCTION: STBC 0x006f0590 _$E205
+// FUNCTION: STBC 0x006f0560 _$E209
+// FUNCTION: STBC 0x006f0570 _$E208
+// FUNCTION: STBC 0x006f0580 _$E214
+// FUNCTION: STBC 0x006f0590 _$E213
 // FUNCTION: STBC 0x006f05a0 _$E398
 // FUNCTION: STBC 0x006f05b0 _$E397
 // FUNCTION: STBC 0x006f05c0 _$E402
@@ -163,14 +163,14 @@
 // FUNCTION: STBC 0x006f0670 _$E421
 // FUNCTION: STBC 0x006f0680 _$E426
 // FUNCTION: STBC 0x006f0690 _$E425
-// FUNCTION: STBC 0x006f06a0 _$E211
-// FUNCTION: STBC 0x006f06b0 _$E210
+// FUNCTION: STBC 0x006f06a0 _$E219
+// FUNCTION: STBC 0x006f06b0 _$E218
 // FUNCTION: STBC 0x006f06c0 _$E430
 // FUNCTION: STBC 0x006f06d0 _$E429
-// FUNCTION: STBC 0x006f06e0 _$E216
-// FUNCTION: STBC 0x006f06f0 _$E215
-// FUNCTION: STBC 0x006f0700 _$E221
-// FUNCTION: STBC 0x006f0710 _$E220
+// FUNCTION: STBC 0x006f06e0 _$E224
+// FUNCTION: STBC 0x006f06f0 _$E223
+// FUNCTION: STBC 0x006f0700 _$E229
+// FUNCTION: STBC 0x006f0710 _$E228
 
 // The object's initialiser and exit-time destructor.
 // FUNCTION: STBC 0x006f0720 _$E436
@@ -229,9 +229,9 @@ static char indentSpaces[] =
 	"                                                                "
 	"                                                                "
 	"                                                                "
-	"                                                                ";
+	"                                                                 ";
 
-// How many objects WriteToStream has saved.
+// How many objects Serialize has saved.
 // DATA: STBC 0x0099a684
 static int numSaved;
 
@@ -294,7 +294,7 @@ TGObject::~TGObject( void ) {
 ================
 FormatSaving
 
-Prints WriteToStream's log line (invented name; the helper itself is shown by
+Prints Serialize's log line (invented name; the helper itself is shown by
 the bytes). Retail evaluates the arguments, applies numSaved's increment after
 GetClassName returns and only then calls sprintf: the sequence point of a call
 between them, which a single sprintf( ..., numSaved++ ) doesn't have.
@@ -318,13 +318,13 @@ static inline void FormatLoading( char *text, long id, const char *name, int typ
 
 /*
 ================
-TGObject::WriteToStream
+TGObject::Serialize
 
 Writes the type and the ID; derived classes write their members after.
 ================
 */
 // FUNCTION: STBC 0x006f0bc0
-bool TGObject::WriteToStream( TGStream *stream ) {
+bool TGObject::Serialize( TGStream *stream ) {
 	char text[256];
 	// MATCH-PENDING: R17, exact only through the invented inline FormatSaving wrapping sprintf; the bytes show a call boundary before sprintf but nothing shows the helper (user's ruling, 2026-11-22)
 
@@ -341,7 +341,7 @@ bool TGObject::WriteToStream( TGStream *stream ) {
 ================
 TGObject::LoadObject
 
-Reads an object WriteToStream wrote, with its ID moved by idOffset: the
+Reads an object Serialize wrote, with its ID moved by idOffset: the
 object registered under that ID, else a new one of the type. Records its
 size for CloseLogFile and queues it for the fix-up pass. NULL for a type
 no class registered.
@@ -366,7 +366,7 @@ TGObject *TGObject::LoadObject( TGStream *stream, long idOffset ) {
 		}
 	}
 
-	object->ReadFromStream( stream );
+	object->UnSerialize( stream );
 	int size = stream->GetPos() - start;
 	FormatLoading( text, object->id, object->GetClassName(), type, numLoaded++, size );
 	Log( text );

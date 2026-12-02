@@ -4,7 +4,7 @@
 	BlinkingLightUnit.h
 
 	The builders of the camera-facing light sprites ShipClass hangs on its
-	model for each BlinkingLightProperty (ShipClass::Unknown5B5280 calls
+	model for each BlinkingLightProperty (ShipClass::AddBlinkingLight calls
 	Unknown4DB1D0). Their unit, at 0x4DA130-0x4DB260 between
 	AnimatedTriShapeParticles and BridgeEffectAction, has no name in retail;
 	the unit's and the functions' names are invented.

@@ -19,10 +19,10 @@
 // FUNCTION: STBC 0x0079efc0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0079efd0 _$E30
-// FUNCTION: STBC 0x0079efe0 _$E29
-// FUNCTION: STBC 0x0079f030 _$E34
-// FUNCTION: STBC 0x0079f040 _$E33
+// FUNCTION: STBC 0x0079efd0 _$E37
+// FUNCTION: STBC 0x0079efe0 _$E36
+// FUNCTION: STBC 0x0079f030 _$E41
+// FUNCTION: STBC 0x0079f040 _$E40
 // FUNCTION: STBC 0x0079f090 _$E50
 // FUNCTION: STBC 0x0079f0a0 _$E49
 
@@ -35,10 +35,10 @@ const NiRTTI NiGravity::rtti( "NiGravity", &NiForce::rtti );
 
 /*
 ================
-NiGravity::Register
+NiGravity::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x79E6C0 ?Register@NiGravity@@SAHXZ
+// FUNCTION: STBC 0x79E6C0 ?RegisterLoader@NiGravity@@SAHXZ
 NiImplementRegister( NiGravity )
 
 /*
@@ -148,13 +148,13 @@ void NiGravity::CopyMembers( NiGravity *dest ) {
 
 /*
 ================
-NiGravity::CreateObject
+NiGravity::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x79ECD0
-void NiGravity::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiGravity::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiGravity *gravity = new NiGravity;
-	stream.SetLoadRecord( new NiGravityLoadRecord );
+	stream.SetLoadRecord( new NiGravity::LinkRecord );
 	gravity->LoadBinary( stream );
 	object = gravity;
 }

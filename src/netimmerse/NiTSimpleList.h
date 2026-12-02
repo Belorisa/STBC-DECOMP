@@ -30,6 +30,7 @@
 #ifndef __NITSIMPLELIST_H__
 #define __NITSIMPLELIST_H__
 
+// FUNCTION: STBC 0x00451460 ??1?$NiTSimpleList@V?$NiPointer@VNiProperty@@@@@@QAE@XZ @game/LODModel
 template <class T> class NiTSimpleList {
 public:
 							// FUNCTION: STBC 0x416EE0 ??0?$NiTSimpleList@V?$NiPointer@VNiProperty@@@@@@QAE@V?$NiPointer@VNiProperty@@@@@Z @game/CharacterClass
@@ -103,9 +104,10 @@ node behind it. NULL is ignored.
 ================
 */
 // FUNCTION: STBC 0x416DE0 ?AddHead@?$NiTSimpleList@V?$NiPointer@VNiProperty@@@@@@QAEXV?$NiPointer@VNiProperty@@@@@Z @game/CharacterClass
+// PARKED: control-flow: retail jumps from the empty-node test past the self-compare and old-release to the store (jump threading through the inlined NiPointer operator=); early-return and both-arm-store spellings lose
 // FUNCTION: STBC 0x7E2840 ?AddHead@?$NiTSimpleList@PAVNiNode@@@@QAEXPAVNiNode@@@Z @netimmerse/NiDynamicEffect
 // FUNCTION: STBC 0x7E6380 ?AddHead@?$NiTSimpleList@PAVNiDynamicEffect@@@@QAEXPAVNiDynamicEffect@@@Z @netimmerse/NiNode
-// FUNCTION: STBC 0x7D78E0 ?AddHead@?$NiTSimpleList@PAVNiTextureManager@@@@QAEXPAVNiTextureManager@@@Z @netimmerse/renderer/NiTextureManager
+// FUNCTION: STBC 0x7D78E0 ?AddHead@?$NiTSimpleList@PAVD3DTextureManager@@@@QAEXPAVD3DTextureManager@@@Z @netimmerse/renderer/D3DTextureManager
 // FUNCTION: STBC 0x8223F0 ?AddHead@?$NiTSimpleList@PAD@@QAEXPAD@Z @netimmerse/NiSortedObject
 template <class T> inline void NiTSimpleList<T>::AddHead( T item_ ) {
 	if ( item_ ) {

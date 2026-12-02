@@ -22,10 +22,10 @@
 #include "NiSource.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00666130 _$E66
-// FUNCTION: STBC 0x00666140 _$E65
-// FUNCTION: STBC 0x00666150 _$E236
-// FUNCTION: STBC 0x00666160 _$E235
+// FUNCTION: STBC 0x00666130 _$E73
+// FUNCTION: STBC 0x00666140 _$E72
+// FUNCTION: STBC 0x00666150 _$E148
+// FUNCTION: STBC 0x00666160 _$E147
 // FUNCTION: STBC 0x00666170 _$E77
 // FUNCTION: STBC 0x00666180 _$E76
 // FUNCTION: STBC 0x00666190 _$E81
@@ -34,44 +34,44 @@
 // FUNCTION: STBC 0x006661c0 _$E84
 // FUNCTION: STBC 0x006661d0 _$E89
 // FUNCTION: STBC 0x006661e0 _$E88
-// FUNCTION: STBC 0x006661f0 _$E206
-// FUNCTION: STBC 0x00666200 _$E205
-// FUNCTION: STBC 0x00666210 _$E148
-// FUNCTION: STBC 0x00666220 _$E147
-// FUNCTION: STBC 0x00666230 _$E161
-// FUNCTION: STBC 0x00666240 _$E160
-// FUNCTION: STBC 0x00666250 _$E211
-// FUNCTION: STBC 0x00666260 _$E210
+// FUNCTION: STBC 0x006661f0 _$E104
+// FUNCTION: STBC 0x00666200 _$E103
+// FUNCTION: STBC 0x00666210 _$E155
+// FUNCTION: STBC 0x00666220 _$E154
+// FUNCTION: STBC 0x00666230 _$E168
+// FUNCTION: STBC 0x00666240 _$E167
+// FUNCTION: STBC 0x00666250 _$E109
+// FUNCTION: STBC 0x00666260 _$E108
 // FUNCTION: STBC 0x00666270 _$E241
 // FUNCTION: STBC 0x00666280 _$E240
-// FUNCTION: STBC 0x00666290 _$E215
-// FUNCTION: STBC 0x006662a0 _$E214
+// FUNCTION: STBC 0x00666290 _$E113
+// FUNCTION: STBC 0x006662a0 _$E112
 // FUNCTION: STBC 0x006662b0 _$E245
 // FUNCTION: STBC 0x006662c0 _$E244
 // FUNCTION: STBC 0x006662d0 _$E252
 // FUNCTION: STBC 0x006662e0 _$E251
-// FUNCTION: STBC 0x006662f0 _$E274
-// FUNCTION: STBC 0x00666300 _$E273
-// FUNCTION: STBC 0x00666310 _$E278
-// FUNCTION: STBC 0x00666320 _$E277
-// FUNCTION: STBC 0x00666330 _$E106
-// FUNCTION: STBC 0x00666340 _$E105
+// FUNCTION: STBC 0x006662f0 _$E271
+// FUNCTION: STBC 0x00666300 _$E270
+// FUNCTION: STBC 0x00666310 _$E275
+// FUNCTION: STBC 0x00666320 _$E274
+// FUNCTION: STBC 0x00666330 _$E173
+// FUNCTION: STBC 0x00666340 _$E172
 // FUNCTION: STBC 0x00666350 _$E260
 // FUNCTION: STBC 0x00666360 _$E259
-// FUNCTION: STBC 0x00666370 _$E267
-// FUNCTION: STBC 0x00666380 _$E266
-// FUNCTION: STBC 0x00666390 _$E290
-// FUNCTION: STBC 0x006663a0 _$E289
+// FUNCTION: STBC 0x00666370 _$E264
+// FUNCTION: STBC 0x00666380 _$E263
+// FUNCTION: STBC 0x00666390 _$E287
+// FUNCTION: STBC 0x006663a0 _$E286
 // FUNCTION: STBC 0x006663b0 _$E294
 // FUNCTION: STBC 0x006663c0 _$E293
 // FUNCTION: STBC 0x006663d0 _$E334
 // FUNCTION: STBC 0x006663e0 _$E333
 // FUNCTION: STBC 0x006663f0 _$E340
 // FUNCTION: STBC 0x00666400 _$E339
-// FUNCTION: STBC 0x00666410 _$E282
-// FUNCTION: STBC 0x00666420 _$E281
-// FUNCTION: STBC 0x00666430 _$E286
-// FUNCTION: STBC 0x00666440 _$E285
+// FUNCTION: STBC 0x00666410 _$E279
+// FUNCTION: STBC 0x00666420 _$E278
+// FUNCTION: STBC 0x00666430 _$E283
+// FUNCTION: STBC 0x00666440 _$E282
 // FUNCTION: STBC 0x00666450 _$E298
 // FUNCTION: STBC 0x00666460 _$E297
 // FUNCTION: STBC 0x00666470 _$E302
@@ -88,12 +88,12 @@
 // FUNCTION: STBC 0x00666520 _$E321
 // FUNCTION: STBC 0x00666530 _$E326
 // FUNCTION: STBC 0x00666540 _$E325
-// FUNCTION: STBC 0x00666550 _$E111
-// FUNCTION: STBC 0x00666560 _$E110
+// FUNCTION: STBC 0x00666550 _$E178
+// FUNCTION: STBC 0x00666560 _$E177
 // FUNCTION: STBC 0x00666570 _$E330
 // FUNCTION: STBC 0x00666580 _$E329
-// FUNCTION: STBC 0x00666590 _$E116
-// FUNCTION: STBC 0x006665a0 _$E115
+// FUNCTION: STBC 0x00666590 _$E183
+// FUNCTION: STBC 0x006665a0 _$E182
 // FUNCTION: STBC 0x006665b0 _$E344
 // FUNCTION: STBC 0x006665c0 _$E343
 // FUNCTION: STBC 0x006665d0 _$E348
@@ -102,42 +102,42 @@
 // FUNCTION: STBC 0x00666600 _$E351
 // FUNCTION: STBC 0x00666610 _$E356
 // FUNCTION: STBC 0x00666620 _$E355
-// FUNCTION: STBC 0x00666630 _$E125
-// FUNCTION: STBC 0x00666640 _$E124
+// FUNCTION: STBC 0x00666630 _$E129
+// FUNCTION: STBC 0x00666640 _$E128
 // FUNCTION: STBC 0x00666650 _$E360
 // FUNCTION: STBC 0x00666660 _$E359
 // FUNCTION: STBC 0x00666670 _$E364
 // FUNCTION: STBC 0x00666680 _$E363
 // FUNCTION: STBC 0x00666690 _$E368
 // FUNCTION: STBC 0x006666a0 _$E367
-// FUNCTION: STBC 0x006666b0 _$E131
-// FUNCTION: STBC 0x006666c0 _$E130
-// FUNCTION: STBC 0x006666d0 _$E136
-// FUNCTION: STBC 0x006666e0 _$E135
-// FUNCTION: STBC 0x006666f0 _$E166
-// FUNCTION: STBC 0x00666700 _$E165
+// FUNCTION: STBC 0x006666b0 _$E189
+// FUNCTION: STBC 0x006666c0 _$E188
+// FUNCTION: STBC 0x006666d0 _$E194
+// FUNCTION: STBC 0x006666e0 _$E193
+// FUNCTION: STBC 0x006666f0 _$E204
+// FUNCTION: STBC 0x00666700 _$E203
 // FUNCTION: STBC 0x00666710 _$E372
 // FUNCTION: STBC 0x00666720 _$E371
-// FUNCTION: STBC 0x00666730 _$E171
-// FUNCTION: STBC 0x00666740 _$E170
+// FUNCTION: STBC 0x00666730 _$E209
+// FUNCTION: STBC 0x00666740 _$E208
 // FUNCTION: STBC 0x00666750 _$E376
 // FUNCTION: STBC 0x00666760 _$E375
 // FUNCTION: STBC 0x00666770 _$E380
 // FUNCTION: STBC 0x00666780 _$E379
-// FUNCTION: STBC 0x006667c0 _$E176
-// FUNCTION: STBC 0x006667d0 _$E175
+// FUNCTION: STBC 0x006667c0 _$E214
+// FUNCTION: STBC 0x006667d0 _$E213
 // FUNCTION: STBC 0x006667e0 _$E384
 // FUNCTION: STBC 0x006667f0 _$E383
-// FUNCTION: STBC 0x00666800 _$E141
-// FUNCTION: STBC 0x00666810 _$E140
+// FUNCTION: STBC 0x00666800 _$E199
+// FUNCTION: STBC 0x00666810 _$E198
 // FUNCTION: STBC 0x00666820 _$E388
 // FUNCTION: STBC 0x00666830 _$E387
 // FUNCTION: STBC 0x00666840 _$E392
 // FUNCTION: STBC 0x00666850 _$E391
-// FUNCTION: STBC 0x00666860 _$E181
-// FUNCTION: STBC 0x00666870 _$E180
-// FUNCTION: STBC 0x00666880 _$E186
-// FUNCTION: STBC 0x00666890 _$E185
+// FUNCTION: STBC 0x00666860 _$E219
+// FUNCTION: STBC 0x00666870 _$E218
+// FUNCTION: STBC 0x00666880 _$E224
+// FUNCTION: STBC 0x00666890 _$E223
 // FUNCTION: STBC 0x006668a0 _$E396
 // FUNCTION: STBC 0x006668b0 _$E395
 // FUNCTION: STBC 0x006668c0 _$E400
@@ -154,14 +154,14 @@
 // FUNCTION: STBC 0x00666970 _$E419
 // FUNCTION: STBC 0x00666980 _$E424
 // FUNCTION: STBC 0x00666990 _$E423
-// FUNCTION: STBC 0x006669a0 _$E191
-// FUNCTION: STBC 0x006669b0 _$E190
+// FUNCTION: STBC 0x006669a0 _$E229
+// FUNCTION: STBC 0x006669b0 _$E228
 // FUNCTION: STBC 0x006669c0 _$E428
 // FUNCTION: STBC 0x006669d0 _$E427
-// FUNCTION: STBC 0x006669e0 _$E196
-// FUNCTION: STBC 0x006669f0 _$E195
-// FUNCTION: STBC 0x00666a00 _$E201
-// FUNCTION: STBC 0x00666a10 _$E200
+// FUNCTION: STBC 0x006669e0 _$E120
+// FUNCTION: STBC 0x006669f0 _$E119
+// FUNCTION: STBC 0x00666a00 _$E234
+// FUNCTION: STBC 0x00666a10 _$E233
 // FUNCTION: STBC 0x00666a20 _$E432
 // FUNCTION: STBC 0x00666a30 _$E431
 // FUNCTION: STBC 0x00666a40 _$E437
@@ -181,7 +181,7 @@
 // FUNCTION: STBC 0x00666790 _$E455
 // FUNCTION: STBC 0x006667b0 _$E454
 
-// The camera mode VirtualSlot26 puts the active camera in while the view
+// The camera mode RenderActiveCamera puts the active camera in while the view
 // screen shows it (the value of CameraObjectClass's 0xE4; the meaning is open).
 #define VIEWSCREEN_CAMERA_MODE	4
 
@@ -199,7 +199,7 @@ BridgeSet::BridgeSet
 */
 // FUNCTION: STBC 0x00665cc0
 BridgeSet::BridgeSet( long id ) : SetClass( id ) {
-	unknown10C = false;
+	splitAllowed = false;
 	glowIntensity = 0.0f;
 	viewScreen = NULL;
 	config = NULL;
@@ -212,7 +212,7 @@ BridgeSet::GetObjType
 */
 // FUNCTION: STBC 0x00665d00
 int BridgeSet::GetObjType( void ) {
-	return BRIDGESET_TYPE;
+	return CT_BRIDGE_SET;
 }
 
 /*
@@ -222,7 +222,7 @@ BridgeSet::IsTypeOf
 */
 // FUNCTION: STBC 0x00665d10
 bool BridgeSet::IsTypeOf( int type ) {
-	if ( type == BRIDGESET_TYPE ) {
+	if ( type == CT_BRIDGE_SET ) {
 		return true;
 	}
 	return SetClass::IsTypeOf( type );
@@ -289,7 +289,7 @@ The set as a BridgeSet; NULL when it is none.
 */
 // FUNCTION: STBC 0x00665e00 ?Cast@BridgeSet@@SAPAV1@PAVSetClass@@@Z
 BridgeSet *BridgeSet::Cast( SetClass *set ) {
-	if ( set != NULL && set->IsTypeOf( BRIDGESET_TYPE ) ) {
+	if ( set != NULL && set->IsTypeOf( CT_BRIDGE_SET ) ) {
 		return (BridgeSet *)set;
 	}
 	return NULL;
@@ -339,14 +339,14 @@ void BridgeSet::SetViewScreen( ViewScreenObject *viewScreen_, char *name_ ) {
 
 /*
 ================
-BridgeSet::VirtualSlot26
+BridgeSet::RenderActiveCamera
 
 Renders the set through its active camera, in the view screen's camera mode
 while the view screen shows that camera.
 ================
 */
 // FUNCTION: STBC 0x00665f20
-void BridgeSet::VirtualSlot26( void ) {
+void BridgeSet::RenderActiveCamera( void ) {
 	CameraObjectClass *camera = GetActiveCamera();
 	if ( camera != NULL ) {
 		bool onViewScreen = viewScreen != NULL && viewScreen->Unknown678A80( camera );
@@ -354,26 +354,26 @@ void BridgeSet::VirtualSlot26( void ) {
 		if ( onViewScreen ) {
 			camera->unknownE4 = VIEWSCREEN_CAMERA_MODE;
 		}
-		SetClass::VirtualSlot25( camera->GetNiCamera(), false, true, true );
+		SetClass::Render( camera->GetNiCamera(), false, true, true );
 		camera->unknownE4 = mode;
 	}
 }
 
 /*
 ================
-BridgeSet::WriteToStream
+BridgeSet::Serialize
 
 The set, then the view screen's ID, the configuration name and the mouse
 lock setting.
 ================
 */
 // FUNCTION: STBC 0x00665f80
-bool BridgeSet::WriteToStream( TGStream *stream ) {
-	if ( !SetClass::WriteToStream( stream ) ) {
+bool BridgeSet::Serialize( TGStream *stream ) {
+	if ( !SetClass::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( GetSavedID( viewScreen ) );
-	stream->VirtualSlot11( config );
+	stream->WriteAllocatedString( config );
 	float lockMouse = g_kVarManager.GetFloatVariable( "global", "fLockMouse" );
 	stream->WriteFloat( lockMouse );
 	return true;
@@ -381,19 +381,19 @@ bool BridgeSet::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-BridgeSet::ReadFromStream
+BridgeSet::UnSerialize
 
-Reads what WriteToStream wrote; the view screen stays an ID until PostFixUp.
+Reads what Serialize wrote; the view screen stays an ID until PostFixUp.
 ================
 */
 // FUNCTION: STBC 0x00665ff0
-bool BridgeSet::ReadFromStream( TGStream *stream ) {
+bool BridgeSet::UnSerialize( TGStream *stream ) {
 	config = NULL;
-	if ( !SetClass::ReadFromStream( stream ) ) {
+	if ( !SetClass::UnSerialize( stream ) ) {
 		return false;
 	}
 	viewScreen = (ViewScreenObject *)stream->ReadID();
-	config = stream->VirtualSlot10( -1 );
+	config = stream->ReadAllocatedString( -1 );
 	g_kVarManager.SetFloatVariable( "global", "fLockMouse", stream->ReadFloat() );
 	return true;
 }

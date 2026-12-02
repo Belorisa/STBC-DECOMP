@@ -12,8 +12,8 @@
 // FUNCTION: STBC 0x007fe8d0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007fe8e0 _$E41
-// FUNCTION: STBC 0x007fe8f0 _$E49
+// FUNCTION: STBC 0x007fe8e0 _$E48
+// FUNCTION: STBC 0x007fe8f0 _$E56
 // FUNCTION: STBC 0x007fe930 _$E60
 
 // FUNCTION: STBC 0x007fe1f0 _$E66
@@ -23,10 +23,10 @@ const NiRTTI NiLinesData::rtti( "NiLinesData", &NiGeometryData::rtti );
 
 /*
 ================
-NiLinesData::Register
+NiLinesData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7FE230 ?Register@NiLinesData@@SAHXZ
+// FUNCTION: STBC 0x7FE230 ?RegisterLoader@NiLinesData@@SAHXZ
 NiImplementRegister( NiLinesData )
 
 /*
@@ -44,6 +44,7 @@ NiLinesData::NiLinesData( unsigned short vertexCount_, NiPoint3 *vertices_, NiCo
 		flags = flags_;
 	} else {
 		flags = new bool[vertexCount_];
+		assert( flags );
 		for ( unsigned short i = 0; i < vertexCount_; i++ ) {
 			flags[i] = ( i & 1 ) == 0;
 		}
@@ -116,15 +117,15 @@ void NiLinesData::CopyMembers( NiLinesData *dest ) {
 
 /*
 ================
-NiLinesData::CreateObject
+NiLinesData::CreateFromStream
 
 Creates the data and loads it.
 ================
 */
 // FUNCTION: STBC 0x7FE4C0
-void NiLinesData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiLinesData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiLinesData *data = new NiLinesData;
-	stream.SetLoadRecord( new NiLinesDataLoadRecord );
+	stream.SetLoadRecord( new NiLinesData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }

@@ -15,7 +15,7 @@
 	constructors clear the word at 8 under this vtable, CopyMembers
 	(0x79E4E0) clones it, and NiParticleSystemController walks the chains at
 	its 0xAC and 0xB0 through it, calling slot 13 with its world rotation,
-	translation and scale and slot 14 with none. The CreateObject is empty
+	translation and scale and slot 14 with none. The CreateFromStream is empty
 	(the class is abstract). The slot and member names are invented: the
 	Gamebryo successor of this class (NiParticleModifier) has a different
 	interface.
@@ -69,8 +69,8 @@ public:
 	unsigned int			GetChainLength();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

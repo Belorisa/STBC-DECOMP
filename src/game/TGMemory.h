@@ -50,9 +50,9 @@ void	Unknown718DC0( void *block );
 }
 #endif
 
-#define malloc( size )		g_kPoolManager.Unknown717840( ( size ), TGMEMORY_FILE, TGMEMORY_LINE )
-#define calloc( count, size )	g_kPoolManager.Unknown717920( ( count ), ( size ), TGMEMORY_FILE, TGMEMORY_LINE )
-#define realloc( block, size )	g_kPoolManager.Unknown7179C0( ( block ), ( size ), TGMEMORY_FILE, TGMEMORY_LINE )
-#define free( block )		g_kPoolManager.Unknown717960( block )
+#define malloc( size )		g_kPoolManager.Malloc( ( size ), TGMEMORY_FILE, TGMEMORY_LINE )
+#define calloc( count, size )	g_kPoolManager.Calloc( ( count ), ( size ), TGMEMORY_FILE, TGMEMORY_LINE )
+#define realloc( block, size )	g_kPoolManager.Realloc( ( block ), ( size ), TGMEMORY_FILE, TGMEMORY_LINE )
+#define free( block )		g_kPoolManager.Free( block )
 
 #endif /* !__TGMEMORY_H__ */

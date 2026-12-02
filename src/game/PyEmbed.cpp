@@ -33,10 +33,10 @@
 // FUNCTION: STBC 0x006fb400 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006fb7d0 _$E65
-// FUNCTION: STBC 0x006fb7e0 _$E64
-// FUNCTION: STBC 0x006fb7f0 _$E69
-// FUNCTION: STBC 0x006fb800 _$E68
+// FUNCTION: STBC 0x006fb7d0 _$E72
+// FUNCTION: STBC 0x006fb7e0 _$E71
+// FUNCTION: STBC 0x006fb7f0 _$E76
+// FUNCTION: STBC 0x006fb800 _$E75
 // FUNCTION: STBC 0x006fb810 _$E80
 // FUNCTION: STBC 0x006fb820 _$E79
 // FUNCTION: STBC 0x006fb830 _$E84
@@ -45,14 +45,14 @@
 // FUNCTION: STBC 0x006fb860 _$E87
 // FUNCTION: STBC 0x006fb870 _$E92
 // FUNCTION: STBC 0x006fb880 _$E91
-// FUNCTION: STBC 0x006fb890 _$E216
-// FUNCTION: STBC 0x006fb8a0 _$E215
-// FUNCTION: STBC 0x006fb930 _$E158
-// FUNCTION: STBC 0x006fb940 _$E157
-// FUNCTION: STBC 0x006fb950 _$E171
-// FUNCTION: STBC 0x006fb960 _$E170
-// FUNCTION: STBC 0x006fb970 _$E221
-// FUNCTION: STBC 0x006fb980 _$E220
+// FUNCTION: STBC 0x006fb890 _$E114
+// FUNCTION: STBC 0x006fb8a0 _$E113
+// FUNCTION: STBC 0x006fb930 _$E121
+// FUNCTION: STBC 0x006fb940 _$E120
+// FUNCTION: STBC 0x006fb950 _$E134
+// FUNCTION: STBC 0x006fb960 _$E133
+// FUNCTION: STBC 0x006fb970 _$E139
+// FUNCTION: STBC 0x006fb980 _$E138
 // FUNCTION: STBC 0x006fb990 _$E226
 // FUNCTION: STBC 0x006fb9a0 _$E225
 // FUNCTION: STBC 0x006fb9b0 _$E230
@@ -61,28 +61,28 @@
 // FUNCTION: STBC 0x006fb9e0 _$E233
 // FUNCTION: STBC 0x006fb9f0 _$E241
 // FUNCTION: STBC 0x006fba00 _$E240
-// FUNCTION: STBC 0x006fba10 _$E266
-// FUNCTION: STBC 0x006fba20 _$E265
-// FUNCTION: STBC 0x006fba30 _$E270
-// FUNCTION: STBC 0x006fba40 _$E269
-// FUNCTION: STBC 0x006fba50 _$E116
-// FUNCTION: STBC 0x006fba60 _$E115
+// FUNCTION: STBC 0x006fba10 _$E263
+// FUNCTION: STBC 0x006fba20 _$E262
+// FUNCTION: STBC 0x006fba30 _$E267
+// FUNCTION: STBC 0x006fba40 _$E266
+// FUNCTION: STBC 0x006fba50 _$E144
+// FUNCTION: STBC 0x006fba60 _$E143
 // FUNCTION: STBC 0x006fbb30 _$E252
 // FUNCTION: STBC 0x006fbb40 _$E251
-// FUNCTION: STBC 0x006fbb50 _$E259
-// FUNCTION: STBC 0x006fbb60 _$E258
-// FUNCTION: STBC 0x006fbb70 _$E282
-// FUNCTION: STBC 0x006fbb80 _$E281
+// FUNCTION: STBC 0x006fbb50 _$E256
+// FUNCTION: STBC 0x006fbb60 _$E255
+// FUNCTION: STBC 0x006fbb70 _$E279
+// FUNCTION: STBC 0x006fbb80 _$E278
 // FUNCTION: STBC 0x006fbb90 _$E286
 // FUNCTION: STBC 0x006fbba0 _$E285
 // FUNCTION: STBC 0x006fbbb0 _$E326
 // FUNCTION: STBC 0x006fbbc0 _$E325
 // FUNCTION: STBC 0x006fbc00 _$E332
 // FUNCTION: STBC 0x006fbc10 _$E331
-// FUNCTION: STBC 0x006fbc20 _$E274
-// FUNCTION: STBC 0x006fbc30 _$E273
-// FUNCTION: STBC 0x006fbc40 _$E278
-// FUNCTION: STBC 0x006fbc50 _$E277
+// FUNCTION: STBC 0x006fbc20 _$E271
+// FUNCTION: STBC 0x006fbc30 _$E270
+// FUNCTION: STBC 0x006fbc40 _$E275
+// FUNCTION: STBC 0x006fbc50 _$E274
 // FUNCTION: STBC 0x006fbc60 _$E290
 // FUNCTION: STBC 0x006fbc70 _$E289
 // FUNCTION: STBC 0x006fbc80 _$E294
@@ -99,12 +99,12 @@
 // FUNCTION: STBC 0x006fbd30 _$E313
 // FUNCTION: STBC 0x006fbd40 _$E318
 // FUNCTION: STBC 0x006fbd50 _$E317
-// FUNCTION: STBC 0x006fbd60 _$E121
-// FUNCTION: STBC 0x006fbd70 _$E120
+// FUNCTION: STBC 0x006fbd60 _$E149
+// FUNCTION: STBC 0x006fbd70 _$E148
 // FUNCTION: STBC 0x006fbd80 _$E322
 // FUNCTION: STBC 0x006fbd90 _$E321
-// FUNCTION: STBC 0x006fbda0 _$E126
-// FUNCTION: STBC 0x006fbdb0 _$E125
+// FUNCTION: STBC 0x006fbda0 _$E154
+// FUNCTION: STBC 0x006fbdb0 _$E153
 // FUNCTION: STBC 0x006fbdc0 _$E336
 // FUNCTION: STBC 0x006fbdd0 _$E335
 // FUNCTION: STBC 0x006fbde0 _$E340
@@ -113,42 +113,42 @@
 // FUNCTION: STBC 0x006fbe10 _$E343
 // FUNCTION: STBC 0x006fbe20 _$E348
 // FUNCTION: STBC 0x006fbe30 _$E347
-// FUNCTION: STBC 0x006fbe40 _$E135
-// FUNCTION: STBC 0x006fbe50 _$E134
+// FUNCTION: STBC 0x006fbe40 _$E163
+// FUNCTION: STBC 0x006fbe50 _$E162
 // FUNCTION: STBC 0x006fbe60 _$E352
 // FUNCTION: STBC 0x006fbe70 _$E351
 // FUNCTION: STBC 0x006fbe80 _$E356
 // FUNCTION: STBC 0x006fbe90 _$E355
 // FUNCTION: STBC 0x006fbea0 _$E360
 // FUNCTION: STBC 0x006fbeb0 _$E359
-// FUNCTION: STBC 0x006fbec0 _$E141
-// FUNCTION: STBC 0x006fbed0 _$E140
-// FUNCTION: STBC 0x006fbee0 _$E146
-// FUNCTION: STBC 0x006fbef0 _$E145
-// FUNCTION: STBC 0x006fbf00 _$E176
-// FUNCTION: STBC 0x006fbf10 _$E175
+// FUNCTION: STBC 0x006fbec0 _$E169
+// FUNCTION: STBC 0x006fbed0 _$E168
+// FUNCTION: STBC 0x006fbee0 _$E174
+// FUNCTION: STBC 0x006fbef0 _$E173
+// FUNCTION: STBC 0x006fbf00 _$E184
+// FUNCTION: STBC 0x006fbf10 _$E183
 // FUNCTION: STBC 0x006fbf20 _$E364
 // FUNCTION: STBC 0x006fbf30 _$E363
-// FUNCTION: STBC 0x006fbf40 _$E181
-// FUNCTION: STBC 0x006fbf50 _$E180
+// FUNCTION: STBC 0x006fbf40 _$E189
+// FUNCTION: STBC 0x006fbf50 _$E188
 // FUNCTION: STBC 0x006fbf60 _$E368
 // FUNCTION: STBC 0x006fbf70 _$E367
 // FUNCTION: STBC 0x006fbf80 _$E372
 // FUNCTION: STBC 0x006fbf90 _$E371
-// FUNCTION: STBC 0x006fbfa0 _$E186
-// FUNCTION: STBC 0x006fbfb0 _$E185
+// FUNCTION: STBC 0x006fbfa0 _$E194
+// FUNCTION: STBC 0x006fbfb0 _$E193
 // FUNCTION: STBC 0x006fbfc0 _$E376
 // FUNCTION: STBC 0x006fbfd0 _$E375
-// FUNCTION: STBC 0x006fbfe0 _$E151
-// FUNCTION: STBC 0x006fbff0 _$E150
+// FUNCTION: STBC 0x006fbfe0 _$E179
+// FUNCTION: STBC 0x006fbff0 _$E178
 // FUNCTION: STBC 0x006fc000 _$E380
 // FUNCTION: STBC 0x006fc010 _$E379
 // FUNCTION: STBC 0x006fc020 _$E384
 // FUNCTION: STBC 0x006fc030 _$E383
-// FUNCTION: STBC 0x006fc040 _$E191
-// FUNCTION: STBC 0x006fc050 _$E190
-// FUNCTION: STBC 0x006fc060 _$E196
-// FUNCTION: STBC 0x006fc070 _$E195
+// FUNCTION: STBC 0x006fc040 _$E199
+// FUNCTION: STBC 0x006fc050 _$E198
+// FUNCTION: STBC 0x006fc060 _$E204
+// FUNCTION: STBC 0x006fc070 _$E203
 // FUNCTION: STBC 0x006fc080 _$E388
 // FUNCTION: STBC 0x006fc090 _$E387
 // FUNCTION: STBC 0x006fc0a0 _$E392
@@ -165,14 +165,14 @@
 // FUNCTION: STBC 0x006fc150 _$E411
 // FUNCTION: STBC 0x006fc160 _$E416
 // FUNCTION: STBC 0x006fc170 _$E415
-// FUNCTION: STBC 0x006fc180 _$E201
-// FUNCTION: STBC 0x006fc190 _$E200
+// FUNCTION: STBC 0x006fc180 _$E209
+// FUNCTION: STBC 0x006fc190 _$E208
 // FUNCTION: STBC 0x006fc1a0 _$E420
 // FUNCTION: STBC 0x006fc1b0 _$E419
-// FUNCTION: STBC 0x006fc1c0 _$E206
-// FUNCTION: STBC 0x006fc1d0 _$E205
-// FUNCTION: STBC 0x006fc1e0 _$E211
-// FUNCTION: STBC 0x006fc1f0 _$E210
+// FUNCTION: STBC 0x006fc1c0 _$E214
+// FUNCTION: STBC 0x006fc1d0 _$E213
+// FUNCTION: STBC 0x006fc1e0 _$E219
+// FUNCTION: STBC 0x006fc1f0 _$E218
 
 // DATA: STBC 0x0099adec
 PyObject *PyEmbed::appModule;
@@ -187,7 +187,7 @@ bool PyEmbed::alwaysReload;
 bool PyEmbed::quietErrors;
 
 // DATA: STBC 0x0099add6
-bool PyEmbed::unknown99ADD6;
+bool PyEmbed::useExceptionConsole;
 
 // DATA: STBC 0x0099add8
 int PyEmbed::consoleCount;
@@ -1148,7 +1148,7 @@ void PyEmbed::ConsolePrintf( char *format, ... ) {
 
 /*
 ================
-PyEmbed::Unknown6F9470
+PyEmbed::RunExceptionConsole
 
 The exception debug console CheckError shows when the flag is set: prints
 what the script wrote to stderr and stdout so far, then reads lines from the
@@ -1157,7 +1157,7 @@ console and runs them as Python until "resume" (keep running) or "abort"
 ================
 */
 // FUNCTION: STBC 0x006f9470
-void PyEmbed::Unknown6F9470( void ) {
+void PyEmbed::RunExceptionConsole( void ) {
 	char buffer[256];
 	DWORD written;
 	PyObject *out = SaveStdout();
@@ -1324,11 +1324,11 @@ void PyEmbed::MakePointerString( char *string, unsigned int pointer, char *type 
 
 /*
 ================
-PyEmbed::Unknown6F98E0
+PyEmbed::GetTypedObjectPointer
 ================
 */
 // FUNCTION: STBC 0x006f98e0
-char *PyEmbed::Unknown6F98E0( PyObject *instance, void **object, char *typeName ) {
+char *PyEmbed::GetTypedObjectPointer( PyObject *instance, void **object, char *typeName ) {
 	if ( SWIG_ConvertPtr( instance, object, SWIG_TypeQuery( typeName ), 0 ) != 0 ) {
 		return NULL;
 	}
@@ -1342,6 +1342,42 @@ char *PyEmbed::Unknown6F98E0( PyObject *instance, void **object, char *typeName 
 static char hexDigits[16] = {
 	'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'
 };
+
+/*
+================
+PyEmbed::NewShadowInstance
+
+A new instance of App's shadow class "<className>Ptr" on the object.
+================
+*/
+// FUNCTION: STBC 0x006f9920
+PyObject *PyEmbed::NewShadowInstance( void *object, char *className ) {
+	char shadowName[128];
+	PyObject *pointer = NewPointerString( (unsigned int)object, className );
+	if ( CheckError() == true ) {
+		return NULL;
+	}
+	sprintf( shadowName, "%sPtr", className );
+	PyObject *shadowClass = PyDict_GetItemString( appDict, shadowName );
+	if ( CheckError() == true ) {
+		Py_XDECREF( pointer );
+		return NULL;
+	}
+	PyObject *args = PyTuple_New( 1 );
+	PyTuple_SetItem( args, 0, pointer );
+	PyObject *instance = PyInstance_New( shadowClass, args, NULL );
+	if ( CheckError() == true ) {
+		Py_DECREF( pointer );
+		return NULL;
+	}
+	// BUG: PyTuple_SetItem stole the pointer string's reference, so this
+	// release gives back a reference the code doesn't own, and the args tuple
+	// is never released. The shadow instance's __init__ keeps its own
+	// reference in self.this, so the string survives; the net effect is the
+	// leaked one-element tuple on every call.
+	Py_DECREF( pointer );
+	return instance;
+}
 
 /*
 ================
@@ -1376,49 +1412,13 @@ PyObject *PyEmbed::NewPointerString( unsigned int pointer, char *typeName ) {
 
 /*
 ================
-PyEmbed::Unknown6F9920
-
-A new instance of App's shadow class "<className>Ptr" on the object.
-================
-*/
-// FUNCTION: STBC 0x006f9920
-PyObject *PyEmbed::Unknown6F9920( void *object, char *className ) {
-	char shadowName[128];
-	PyObject *pointer = NewPointerString( (unsigned int)object, className );
-	if ( CheckError() == true ) {
-		return NULL;
-	}
-	sprintf( shadowName, "%sPtr", className );
-	PyObject *shadowClass = PyDict_GetItemString( appDict, shadowName );
-	if ( CheckError() == true ) {
-		Py_XDECREF( pointer );
-		return NULL;
-	}
-	PyObject *args = PyTuple_New( 1 );
-	PyTuple_SetItem( args, 0, pointer );
-	PyObject *instance = PyInstance_New( shadowClass, args, NULL );
-	if ( CheckError() == true ) {
-		Py_DECREF( pointer );
-		return NULL;
-	}
-	// BUG: PyTuple_SetItem stole the pointer string's reference, so this
-	// release gives back a reference the code doesn't own, and the args tuple
-	// is never released. The shadow instance's __init__ keeps its own
-	// reference in self.this, so the string survives; the net effect is the
-	// leaked one-element tuple on every call.
-	Py_DECREF( pointer );
-	return instance;
-}
-
-/*
-================
-PyEmbed::Unknown6F9A90
+PyEmbed::NewPointerStringOfType
 
 The pointer string of the object with the type part of the given one.
 ================
 */
 // FUNCTION: STBC 0x006f9a90
-PyObject *PyEmbed::Unknown6F9A90( void *object, PyObject *pointer ) {
+PyObject *PyEmbed::NewPointerStringOfType( void *object, PyObject *pointer ) {
 	char string[256];
 	// BUG: the temporary pointer string is never released.
 	char *objectString = PyString_AsString( NewPointerString( (unsigned int)object, "" ) );
@@ -1438,35 +1438,38 @@ PyObject *PyEmbed::Unknown6F9A90( void *object, PyObject *pointer ) {
 
 /*
 ================
-PyEmbed::InstallClassMethod
+_wrap_Breakpoint
 
-Adds the method to App's class of the name as a built-in function. false
-when App has no such class or the attribute can't be set.
+Stops in the debugger: the scripts' breakpoint.
 ================
 */
-// FUNCTION: STBC 0x006f9eb0
-bool PyEmbed::InstallClassMethod( PyMethodDef *method, char *className ) {
-	PyObject *app = PyDict_GetItemString( PyImport_GetModuleDict(), "App" );
-	if ( app == NULL ) {
-		return false;
+// FUNCTION: STBC 0x006f9b60
+// ORIGINAL-ASM: the `int 3` is the original's inline `__asm int 3` (VC6 has no breakpoint intrinsic, and DebugBreak would be a call into kernel32)
+extern "C" PyObject *_wrap_Breakpoint( PyObject *self, PyObject *args ) {
+	__asm int 3
+	Py_INCREF( Py_None );
+	return Py_None;
+}
+
+/*
+================
+PyEmbed::CheckError
+================
+*/
+// FUNCTION: STBC 0x006f9b80
+bool PyEmbed::CheckError( void ) {
+	if ( PyErr_Occurred() != NULL ) {
+		if ( useExceptionConsole == true ) {
+			if ( !quietErrors ) {
+				RunExceptionConsole();
+			}
+		} else if ( !quietErrors ) {
+			PyErr_Print();
+		}
+		PyErr_Clear();
+		return true;
 	}
-	PyObject *shadowClass = PyObject_GetAttrString( app, className );
-	if ( shadowClass == NULL ) {
-		return false;
-	}
-	PyObject *function = PyCFunction_New( method, NULL );
-	if ( function == NULL ) {
-		Py_DECREF( shadowClass );
-		return false;
-	}
-	// BUG: the new function object's reference is never released.
-	if ( PyObject_SetAttrString( shadowClass, method->ml_name, function ) == -1 ) {
-		Py_DECREF( shadowClass );
-		return false;
-	}
-	installedClassMethods.AddTail( method );
-	Py_DECREF( shadowClass );
-	return true;
+	return false;
 }
 
 /*
@@ -1518,38 +1521,35 @@ void PyEmbed::InstallPendingClassMethods( void ) {
 
 /*
 ================
-_wrap_Breakpoint
+PyEmbed::InstallClassMethod
 
-Stops in the debugger: the scripts' breakpoint.
+Adds the method to App's class of the name as a built-in function. false
+when App has no such class or the attribute can't be set.
 ================
 */
-// FUNCTION: STBC 0x006f9b60
-// ORIGINAL-ASM: the `int 3` is the original's inline `__asm int 3` (VC6 has no breakpoint intrinsic, and DebugBreak would be a call into kernel32)
-extern "C" PyObject *_wrap_Breakpoint( PyObject *self, PyObject *args ) {
-	__asm int 3
-	Py_INCREF( Py_None );
-	return Py_None;
-}
-
-/*
-================
-PyEmbed::CheckError
-================
-*/
-// FUNCTION: STBC 0x006f9b80
-bool PyEmbed::CheckError( void ) {
-	if ( PyErr_Occurred() != NULL ) {
-		if ( unknown99ADD6 == true ) {
-			if ( !quietErrors ) {
-				Unknown6F9470();
-			}
-		} else if ( !quietErrors ) {
-			PyErr_Print();
-		}
-		PyErr_Clear();
-		return true;
+// FUNCTION: STBC 0x006f9eb0
+bool PyEmbed::InstallClassMethod( PyMethodDef *method, char *className ) {
+	PyObject *app = PyDict_GetItemString( PyImport_GetModuleDict(), "App" );
+	if ( app == NULL ) {
+		return false;
 	}
-	return false;
+	PyObject *shadowClass = PyObject_GetAttrString( app, className );
+	if ( shadowClass == NULL ) {
+		return false;
+	}
+	PyObject *function = PyCFunction_New( method, NULL );
+	if ( function == NULL ) {
+		Py_DECREF( shadowClass );
+		return false;
+	}
+	// BUG: the new function object's reference is never released.
+	if ( PyObject_SetAttrString( shadowClass, method->ml_name, function ) == -1 ) {
+		Py_DECREF( shadowClass );
+		return false;
+	}
+	installedClassMethods.AddTail( method );
+	Py_DECREF( shadowClass );
+	return true;
 }
 
 /*
@@ -1604,9 +1604,9 @@ bool PyEmbed::FinishSave( TGStream *stream ) {
 	}
 
 	long end = stream->GetPos();
-	stream->VirtualSlot55( pickleStart, 0 );
+	stream->SetPos( pickleStart, 0 );
 	stream->WriteLong( end );
-	stream->VirtualSlot55( end, 0 );
+	stream->SetPos( end, 0 );
 	int size = PyString_Size( data );
 	stream->WriteInt( size );
 	stream->Write( PyString_AsString( data ), size );
@@ -1633,13 +1633,13 @@ bool PyEmbed::StartLoad( TGStream *stream ) {
 	if ( end == 0 ) {
 		return false;
 	}
-	stream->VirtualSlot55( end, 0 );
+	stream->SetPos( end, 0 );
 	int size = stream->ReadInt();
 	char *buffer = new char[size];
 	stream->Read( buffer, size );
 	PyObject *data = PyString_FromStringAndSize( buffer, size );
 	delete buffer;
-	stream->VirtualSlot55( position, 0 );
+	stream->SetPos( position, 0 );
 
 	PyObject *file = NULL;
 	int status = CallFunction( "cStringIO", "StringIO", "O", &file, "(O)", data );
@@ -1675,252 +1675,6 @@ bool PyEmbed::FinishLoad( TGStream *stream ) {
 	}
 	PyErr_Print();
 	return false;
-}
-
-/*
-================
-PyEmbed::FindNoCase
-
-The first place pattern occurs in string, ignoring case; NULL if none.
-================
-*/
-// FUNCTION: STBC 0x006fa9f0
-// PARKED: same calls; retail tests pattern[j] at the bottom of the inner loop (rotated, before the increment) and keeps the outer index test as je/jmp; this source tests it at the top. Retail calls it only from 0x6FAA90, so it may be a file-static helper
-char *PyEmbed::FindNoCase( char *string, char *pattern ) {
-	if ( *pattern == '\0' ) {
-		return string;
-	}
-	for ( int i = 0; string[i] != '\0'; i++ ) {
-		if ( tolower( string[i] ) == tolower( *pattern ) ) {
-			for ( int j = 1; ; j++ ) {
-				if ( pattern[j] == '\0' ) {
-					return &string[i];
-				}
-				if ( tolower( string[i + j] ) != tolower( pattern[j] ) ) {
-					break;
-				}
-			}
-		}
-	}
-	return NULL;
-}
-
-/*
-================
-PyEmbed::SaveModules
-
-Writes the state of every loaded module the save does not skip: a true,
-the name to load it by and its state; a false ends the list. A module
-loaded from under the scripts path is named by its path below it, with
-dots for the separators and without the .py or .pyc suffix. The name is
-invented.
-================
-*/
-// FUNCTION: STBC 0x006faa90
-// DRAFT: same calls and branches; retail keeps the module name in ebp and the save name in ebx (ours the other way), their frame slots swapped, and the extension pointer in ebp across the inline strcmp (ours ecx)
-bool PyEmbed::SaveModules( TGStream *stream, char *scriptsPath ) {
-	PyObject *modules = PyImport_GetModuleDict();
-	if ( modules == NULL ) {
-		return false;
-	}
-	PyObject *keys = PyDict_Keys( modules );	// BUG: never released
-	if ( keys == NULL ) {
-		return false;
-	}
-	int count = PyList_Size( keys );
-	for ( int i = 0; i < count; i++ ) {
-		char *name = PyString_AsString( PyList_GetItem( keys, i ) );
-		if ( name == NULL ) {
-			return false;
-		}
-		if ( IsUnsavedModule( name ) ) {
-			continue;
-		}
-		char *saveName = name;
-		// BUG: the key string made for the lookup is never released
-		PyObject *module = PyDict_GetItem( modules, PyString_FromString( name ) );
-		if ( module == NULL || !PyModule_Check( module ) ) {
-			continue;
-		}
-		PyObject *file = PyObject_GetAttrString( module, "__file__" );
-		if ( file == NULL ) {
-			continue;
-		}
-
-		char *path = PyString_AsString( file );
-		char *relative = FindNoCase( path, scriptsPath );
-		if ( relative != NULL ) {
-			relative += strlen( scriptsPath );
-			if ( *relative == '/' || *relative == '\\' ) {
-				relative++;
-			}
-			saveName = new char[strlen( relative ) + 1];
-			strcpy( saveName, relative );
-			for ( char *c = saveName; *c != '\0'; c++ ) {
-				if ( *c == '/' || *c == '\\' ) {
-					*c = '.';
-				}
-			}
-			int length = strlen( saveName );
-			if ( length > 3 && strcmp( ".py", &saveName[length - 3] ) == 0 ) {
-				saveName[length - 3] = '\0';
-			} else if ( length > 4 && strcmp( ".pyc", &saveName[length - 4] ) == 0 ) {
-				saveName[length - 4] = '\0';
-			}
-		}
-		Py_DECREF( file );
-
-		if ( !IsUnsavedModule( saveName ) && PyModule_Check( PyDict_GetItemString( modules, name ) ) ) {
-			stream->WriteBool( true );
-			stream->VirtualSlot11( saveName );
-			if ( !SaveModuleState( name, stream, false ) ) {
-				return false;
-			}
-		}
-		if ( saveName != name ) {
-			delete saveName;
-		}
-	}
-	stream->WriteBool( false );
-	return true;
-}
-
-/*
-================
-PyEmbed::SetUnsavedModules
-
-Replaces the lists with heap copies of the NULL-terminated lists given.
-================
-*/
-// FUNCTION: STBC 0x006fad20
-void PyEmbed::SetUnsavedModules( char **modules, char **prefixes ) {
-	int i;
-	if ( unsavedModules != NULL ) {
-		for ( i = 0; unsavedModules[i] != NULL; i++ ) {
-			delete unsavedModules[i];
-		}
-		unsavedModules = NULL;	// BUG: the array itself is never freed
-	}
-	if ( unsavedPrefixes != NULL ) {
-		for ( i = 0; unsavedPrefixes[i] != NULL; i++ ) {
-			delete unsavedPrefixes[i];
-		}
-		unsavedPrefixes = NULL;	// BUG: the array itself is never freed
-	}
-	if ( modules != NULL ) {
-		int count = 0;
-		while ( modules[count] != NULL ) {
-			count++;
-		}
-		unsavedModules = new char *[count + 1];
-		for ( i = 0; modules[i] != NULL; i++ ) {
-			char *module = modules[i];
-			char *copy = new char[strlen( module ) + 1];
-			strcpy( copy, module );
-			unsavedModules[i] = copy;
-		}
-		unsavedModules[i] = NULL;
-	}
-	if ( prefixes != NULL ) {
-		int count = 0;
-		while ( prefixes[count] != NULL ) {
-			count++;
-		}
-		unsavedPrefixes = new char *[count + 1];
-		for ( i = 0; prefixes[i] != NULL; i++ ) {
-			char *prefix = prefixes[i];
-			char *copy = new char[strlen( prefix ) + 1];
-			strcpy( copy, prefix );
-			unsavedPrefixes[i] = copy;
-		}
-		unsavedPrefixes[i] = NULL;
-	}
-}
-
-/*
-================
-PyEmbed::IsUnsavedModule
-================
-*/
-// FUNCTION: STBC 0x006faed0
-bool PyEmbed::IsUnsavedModule( char *name ) {
-	if ( unsavedModules != NULL ) {
-		for ( int i = 0; unsavedModules[i] != NULL; i++ ) {
-			if ( strcmp( unsavedModules[i], name ) == 0 ) {
-				return true;
-			}
-		}
-	}
-	if ( unsavedPrefixes != NULL ) {
-		for ( int i = 0; unsavedPrefixes[i] != NULL; i++ ) {
-			if ( strstr( name, unsavedPrefixes[i] ) == name ) {
-				return true;
-			}
-		}
-	}
-	return false;
-}
-
-/*
-================
-PyEmbed::LoadModules
-
-Reads the module states SaveModules wrote; false when a name is missing or
-a state fails to load. The names read are never freed. The name is
-invented.
-================
-*/
-// FUNCTION: STBC 0x006faf70
-bool PyEmbed::LoadModules( TGStream *stream ) {
-	while ( stream->ReadBool() ) {
-		char *module = stream->VirtualSlot10( -1 );
-		if ( module == NULL || !LoadModuleState( module, stream ) ) {
-			return false;
-		}
-	}
-	return true;
-}
-
-/*
-================
-PyEmbed::InstallStateFunctions
-
-Lets cPickle save and restore the game's script classes through App's
-state functions.
-================
-*/
-// FUNCTION: STBC 0x006fafb0
-bool PyEmbed::InstallStateFunctions( void ) {
-	if ( stateFunctionsInstalled ) {
-		return true;
-	}
-
-	PyObject *dict = NULL;
-	if ( GetValue( "App", "__dict__", "O", &dict ) == -1 || dict == NULL ) {
-		return false;
-	}
-
-	PyObject *getState = NULL;
-	PyObject *setState = NULL;
-	if ( GetValue( "App", "SerializeGetState", "O", &getState ) == -1 ||
-		GetValue( "App", "UnserializeSetState", "O", &setState ) == -1 ) {
-		PyErr_Print();
-		return false;
-	}
-
-	// the list of values is never released
-	PyObject *values = PyDict_Values( dict );
-	if ( values != NULL ) {
-		for ( int i = 0; i < PyList_Size( values ); i++ ) {
-			PyObject *value = PyList_GetItem( values, i );
-			if ( value != NULL && PyClass_Check( value ) ) {
-				PyObject_SetAttrString( value, "__getstate__", getState );
-				PyObject_SetAttrString( value, "__setstate__", setState );
-			}
-		}
-	}
-	stateFunctionsInstalled = true;
-	return true;
 }
 
 /*
@@ -2015,16 +1769,15 @@ not written at all.
 ================
 */
 // FUNCTION: STBC 0x006fa560
-// PARKED: register allocation flips with the declarations the unit sees: one more member function in NiMultiTextureProperty.h (reached through NiMain.h) swaps the __dict__ and NonSerializedObjects slots and EDI/EBP
 bool PyEmbed::SaveModuleState( char *module, TGStream *stream, bool unknownFlag ) {
 	bool success = true;
+	char message[256];
 	if ( IsUnsavedModule( module ) ) {
 		return false;
 	}
 
 	char *savedTypes[] = { "int", "long", "float", "string", "tuple", "list", "dictionary", "" };	// invented name
 	char *unsavedNames[] = { "__name__", "__file__", "__builtins__", "" };	// invented name
-	char message[256];
 	// DATA: STBC 0x0099ae04 _?objectNumber@?4??SaveModuleState@PyEmbed@@SA_NPADPAVTGStream@@_N@Z@4HA
 	static int objectNumber;	// invented name
 	sprintf( message, "Python serializing %s, object number %d\n", module, objectNumber++ );
@@ -2136,6 +1889,249 @@ bool PyEmbed::LoadModuleState( char *module, TGStream *stream ) {
 	}
 	Py_DECREF( dict );
 	return success;
+}
+
+/*
+================
+PyEmbed::FindNoCase
+
+The first place pattern occurs in string, ignoring case; NULL if none.
+================
+*/
+// FUNCTION: STBC 0x006fa9f0
+// PARKED: same calls and blocks; retail lays both loops out with the found return between the outer latch and the NULL return (je exit; jmp top at each latch) and keeps string in edi across the outer loop; ours falls through to the NULL return
+char *PyEmbed::FindNoCase( char *string, char *pattern ) {
+	if ( *pattern == '\0' ) {
+		return string;
+	}
+	for ( int i = 0; string[i] != '\0'; i++ ) {
+		int j = 0;
+		while ( tolower( string[i + j] ) == tolower( pattern[j] ) ) {
+			j++;
+			if ( pattern[j] == '\0' ) {
+				return &string[i];
+			}
+		}
+	}
+	return NULL;
+}
+
+/*
+================
+PyEmbed::SaveModules
+
+Writes the state of every loaded module the save does not skip: a true,
+the name to load it by and its state; a false ends the list. A module
+loaded from under the scripts path is named by its path below it, with
+dots for the separators and without the .py or .pyc suffix. The name is
+invented.
+================
+*/
+// FUNCTION: STBC 0x006faa90
+// DRAFT: same calls and branches; retail keeps the module name in ebp and the save name in ebx (ours the other way), their frame slots swapped, and the extension pointer in ebp across the inline strcmp (ours ecx)
+bool PyEmbed::SaveModules( TGStream *stream, char *scriptsPath ) {
+	PyObject *modules = PyImport_GetModuleDict();
+	if ( modules == NULL ) {
+		return false;
+	}
+	PyObject *keys = PyDict_Keys( modules );	// BUG: never released
+	if ( keys == NULL ) {
+		return false;
+	}
+	int count = PyList_Size( keys );
+	for ( int i = 0; i < count; i++ ) {
+		char *name = PyString_AsString( PyList_GetItem( keys, i ) );
+		if ( name == NULL ) {
+			return false;
+		}
+		if ( IsUnsavedModule( name ) ) {
+			continue;
+		}
+		char *saveName = name;
+		// BUG: the key string made for the lookup is never released
+		PyObject *module = PyDict_GetItem( modules, PyString_FromString( name ) );
+		if ( module == NULL || !PyModule_Check( module ) ) {
+			continue;
+		}
+		PyObject *file = PyObject_GetAttrString( module, "__file__" );
+		if ( file == NULL ) {
+			continue;
+		}
+
+		char *path = PyString_AsString( file );
+		char *relative = FindNoCase( path, scriptsPath );
+		if ( relative != NULL ) {
+			relative += strlen( scriptsPath );
+			if ( *relative == '/' || *relative == '\\' ) {
+				relative++;
+			}
+			saveName = new char[strlen( relative ) + 1];
+			strcpy( saveName, relative );
+			for ( char *c = saveName; *c != '\0'; c++ ) {
+				if ( *c == '/' || *c == '\\' ) {
+					*c = '.';
+				}
+			}
+			int length = strlen( saveName );
+			if ( length > 3 && strcmp( ".py", &saveName[length - 3] ) == 0 ) {
+				saveName[length - 3] = '\0';
+			} else if ( length > 4 && strcmp( ".pyc", &saveName[length - 4] ) == 0 ) {
+				saveName[length - 4] = '\0';
+			}
+		}
+		Py_DECREF( file );
+
+		if ( !IsUnsavedModule( saveName ) && PyModule_Check( PyDict_GetItemString( modules, name ) ) ) {
+			stream->WriteBool( true );
+			stream->WriteAllocatedString( saveName );
+			if ( !SaveModuleState( name, stream, false ) ) {
+				return false;
+			}
+		}
+		if ( saveName != name ) {
+			delete saveName;
+		}
+	}
+	stream->WriteBool( false );
+	return true;
+}
+
+/*
+================
+PyEmbed::SetUnsavedModules
+
+Replaces the lists with heap copies of the NULL-terminated lists given.
+================
+*/
+// FUNCTION: STBC 0x006fad20
+void PyEmbed::SetUnsavedModules( char **modules, char **prefixes ) {
+	int i;
+	if ( unsavedModules != NULL ) {
+		for ( i = 0; unsavedModules[i] != NULL; i++ ) {
+			delete unsavedModules[i];
+		}
+		unsavedModules = NULL;	// BUG: the array itself is never freed
+	}
+	if ( unsavedPrefixes != NULL ) {
+		for ( i = 0; unsavedPrefixes[i] != NULL; i++ ) {
+			delete unsavedPrefixes[i];
+		}
+		unsavedPrefixes = NULL;	// BUG: the array itself is never freed
+	}
+	if ( modules != NULL ) {
+		int count = 0;
+		while ( modules[count] != NULL ) {
+			count++;
+		}
+		unsavedModules = new char *[count + 1];
+		for ( i = 0; modules[i] != NULL; i++ ) {
+			char *module = modules[i];
+			char *copy = new char[strlen( module ) + 1];
+			strcpy( copy, module );
+			unsavedModules[i] = copy;
+		}
+		unsavedModules[i] = NULL;
+	}
+	if ( prefixes != NULL ) {
+		int count = 0;
+		while ( prefixes[count] != NULL ) {
+			count++;
+		}
+		unsavedPrefixes = new char *[count + 1];
+		for ( i = 0; prefixes[i] != NULL; i++ ) {
+			char *prefix = prefixes[i];
+			char *copy = new char[strlen( prefix ) + 1];
+			strcpy( copy, prefix );
+			unsavedPrefixes[i] = copy;
+		}
+		unsavedPrefixes[i] = NULL;
+	}
+}
+
+/*
+================
+PyEmbed::IsUnsavedModule
+================
+*/
+// FUNCTION: STBC 0x006faed0
+bool PyEmbed::IsUnsavedModule( char *name ) {
+	if ( unsavedModules != NULL ) {
+		for ( int i = 0; unsavedModules[i] != NULL; i++ ) {
+			if ( strcmp( unsavedModules[i], name ) == 0 ) {
+				return true;
+			}
+		}
+	}
+	if ( unsavedPrefixes != NULL ) {
+		for ( int i = 0; unsavedPrefixes[i] != NULL; i++ ) {
+			if ( strstr( name, unsavedPrefixes[i] ) == name ) {
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+/*
+================
+PyEmbed::LoadModules
+
+Reads the module states SaveModules wrote; false when a name is missing or
+a state fails to load. The names read are never freed. The name is
+invented.
+================
+*/
+// FUNCTION: STBC 0x006faf70
+bool PyEmbed::LoadModules( TGStream *stream ) {
+	while ( stream->ReadBool() ) {
+		char *module = stream->ReadAllocatedString( -1 );
+		if ( module == NULL || !LoadModuleState( module, stream ) ) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/*
+================
+PyEmbed::InstallStateFunctions
+
+Lets cPickle save and restore the game's script classes through App's
+state functions.
+================
+*/
+// FUNCTION: STBC 0x006fafb0
+bool PyEmbed::InstallStateFunctions( void ) {
+	if ( stateFunctionsInstalled ) {
+		return true;
+	}
+
+	PyObject *dict = NULL;
+	if ( GetValue( "App", "__dict__", "O", &dict ) == -1 || dict == NULL ) {
+		return false;
+	}
+
+	PyObject *getState = NULL;
+	PyObject *setState = NULL;
+	if ( GetValue( "App", "SerializeGetState", "O", &getState ) == -1 ||
+		GetValue( "App", "UnserializeSetState", "O", &setState ) == -1 ) {
+		PyErr_Print();
+		return false;
+	}
+
+	// the list of values is never released
+	PyObject *values = PyDict_Values( dict );
+	if ( values != NULL ) {
+		for ( int i = 0; i < PyList_Size( values ); i++ ) {
+			PyObject *value = PyList_GetItem( values, i );
+			if ( value != NULL && PyClass_Check( value ) ) {
+				PyObject_SetAttrString( value, "__getstate__", getState );
+				PyObject_SetAttrString( value, "__setstate__", setState );
+			}
+		}
+	}
+	stateFunctionsInstalled = true;
+	return true;
 }
 
 /*

@@ -22,8 +22,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00471e70 _$E486
-// FUNCTION: STBC 0x00471e90 _$E485
+// FUNCTION: STBC 0x00471e70 _$E487
+// FUNCTION: STBC 0x00471e90 _$E486
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004715b0 _$E32
@@ -36,10 +36,10 @@
 // FUNCTION: STBC 0x00471620 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00471630 _$E74
-// FUNCTION: STBC 0x00471640 _$E73
-// FUNCTION: STBC 0x00471650 _$E296
-// FUNCTION: STBC 0x00471660 _$E295
+// FUNCTION: STBC 0x00471630 _$E81
+// FUNCTION: STBC 0x00471640 _$E80
+// FUNCTION: STBC 0x00471650 _$E199
+// FUNCTION: STBC 0x00471660 _$E198
 // FUNCTION: STBC 0x00471670 _$E85
 // FUNCTION: STBC 0x00471680 _$E84
 // FUNCTION: STBC 0x00471690 _$E89
@@ -48,18 +48,18 @@
 // FUNCTION: STBC 0x004716c0 _$E92
 // FUNCTION: STBC 0x004716d0 _$E97
 // FUNCTION: STBC 0x004716e0 _$E96
-// FUNCTION: STBC 0x004716f0 _$E214
-// FUNCTION: STBC 0x00471700 _$E213
-// FUNCTION: STBC 0x00471710 _$E156
-// FUNCTION: STBC 0x00471720 _$E155
-// FUNCTION: STBC 0x00471730 _$E169
-// FUNCTION: STBC 0x00471740 _$E168
-// FUNCTION: STBC 0x00471750 _$E219
-// FUNCTION: STBC 0x00471760 _$E218
+// FUNCTION: STBC 0x004716f0 _$E112
+// FUNCTION: STBC 0x00471700 _$E111
+// FUNCTION: STBC 0x00471710 _$E206
+// FUNCTION: STBC 0x00471720 _$E205
+// FUNCTION: STBC 0x00471730 _$E219
+// FUNCTION: STBC 0x00471740 _$E218
+// FUNCTION: STBC 0x00471750 _$E117
+// FUNCTION: STBC 0x00471760 _$E116
 // FUNCTION: STBC 0x00471770 _$E301
 // FUNCTION: STBC 0x00471780 _$E300
-// FUNCTION: STBC 0x00471790 _$E223
-// FUNCTION: STBC 0x004717a0 _$E222
+// FUNCTION: STBC 0x00471790 _$E121
+// FUNCTION: STBC 0x004717a0 _$E120
 // FUNCTION: STBC 0x004717b0 _$E305
 // FUNCTION: STBC 0x004717c0 _$E304
 // FUNCTION: STBC 0x004717d0 _$E312
@@ -68,20 +68,20 @@
 // FUNCTION: STBC 0x00471800 _$E321
 // FUNCTION: STBC 0x00471810 _$E326
 // FUNCTION: STBC 0x00471820 _$E325
-// FUNCTION: STBC 0x00471830 _$E114
-// FUNCTION: STBC 0x00471840 _$E113
-// FUNCTION: STBC 0x00471850 _$E262
-// FUNCTION: STBC 0x00471860 _$E261
-// FUNCTION: STBC 0x00471870 _$E269
-// FUNCTION: STBC 0x00471880 _$E268
-// FUNCTION: STBC 0x00471890 _$E273
-// FUNCTION: STBC 0x004718a0 _$E272
-// FUNCTION: STBC 0x004718b0 _$E277
-// FUNCTION: STBC 0x004718c0 _$E276
-// FUNCTION: STBC 0x004718d0 _$E281
-// FUNCTION: STBC 0x004718e0 _$E280
-// FUNCTION: STBC 0x004718f0 _$E287
-// FUNCTION: STBC 0x00471900 _$E286
+// FUNCTION: STBC 0x00471830 _$E224
+// FUNCTION: STBC 0x00471840 _$E223
+// FUNCTION: STBC 0x00471850 _$E165
+// FUNCTION: STBC 0x00471860 _$E164
+// FUNCTION: STBC 0x00471870 _$E169
+// FUNCTION: STBC 0x00471880 _$E168
+// FUNCTION: STBC 0x00471890 _$E173
+// FUNCTION: STBC 0x004718a0 _$E172
+// FUNCTION: STBC 0x004718b0 _$E180
+// FUNCTION: STBC 0x004718c0 _$E179
+// FUNCTION: STBC 0x004718d0 _$E184
+// FUNCTION: STBC 0x004718e0 _$E183
+// FUNCTION: STBC 0x004718f0 _$E190
+// FUNCTION: STBC 0x00471900 _$E189
 // FUNCTION: STBC 0x00471910 _$E330
 // FUNCTION: STBC 0x00471920 _$E329
 // FUNCTION: STBC 0x00471930 _$E334
@@ -102,12 +102,12 @@
 // FUNCTION: STBC 0x00471a20 _$E361
 // FUNCTION: STBC 0x00471a30 _$E366
 // FUNCTION: STBC 0x00471a40 _$E365
-// FUNCTION: STBC 0x00471a50 _$E119
-// FUNCTION: STBC 0x00471a60 _$E118
+// FUNCTION: STBC 0x00471a50 _$E229
+// FUNCTION: STBC 0x00471a60 _$E228
 // FUNCTION: STBC 0x00471ac0 _$E370
 // FUNCTION: STBC 0x00471ad0 _$E369
-// FUNCTION: STBC 0x00471af0 _$E124
-// FUNCTION: STBC 0x00471b00 _$E123
+// FUNCTION: STBC 0x00471af0 _$E234
+// FUNCTION: STBC 0x00471b00 _$E233
 // FUNCTION: STBC 0x00471b10 _$E374
 // FUNCTION: STBC 0x00471b20 _$E373
 // FUNCTION: STBC 0x00471b30 _$E378
@@ -116,42 +116,42 @@
 // FUNCTION: STBC 0x00471b60 _$E381
 // FUNCTION: STBC 0x00471b70 _$E386
 // FUNCTION: STBC 0x00471b80 _$E385
-// FUNCTION: STBC 0x00471b90 _$E133
-// FUNCTION: STBC 0x00471ba0 _$E132
+// FUNCTION: STBC 0x00471b90 _$E239
+// FUNCTION: STBC 0x00471ba0 _$E238
 // FUNCTION: STBC 0x00471bf0 _$E390
 // FUNCTION: STBC 0x00471c00 _$E389
 // FUNCTION: STBC 0x00471c10 _$E394
 // FUNCTION: STBC 0x00471c20 _$E393
 // FUNCTION: STBC 0x00471c30 _$E398
 // FUNCTION: STBC 0x00471c40 _$E397
-// FUNCTION: STBC 0x00471c50 _$E139
-// FUNCTION: STBC 0x00471c60 _$E138
-// FUNCTION: STBC 0x00471c70 _$E144
-// FUNCTION: STBC 0x00471c80 _$E143
-// FUNCTION: STBC 0x00471c90 _$E174
-// FUNCTION: STBC 0x00471ca0 _$E173
+// FUNCTION: STBC 0x00471c50 _$E245
+// FUNCTION: STBC 0x00471c60 _$E244
+// FUNCTION: STBC 0x00471c70 _$E250
+// FUNCTION: STBC 0x00471c80 _$E249
+// FUNCTION: STBC 0x00471c90 _$E260
+// FUNCTION: STBC 0x00471ca0 _$E259
 // FUNCTION: STBC 0x00471d30 _$E402
 // FUNCTION: STBC 0x00471d40 _$E401
-// FUNCTION: STBC 0x00471d50 _$E179
-// FUNCTION: STBC 0x00471d60 _$E178
+// FUNCTION: STBC 0x00471d50 _$E265
+// FUNCTION: STBC 0x00471d60 _$E264
 // FUNCTION: STBC 0x00471d70 _$E406
 // FUNCTION: STBC 0x00471d80 _$E405
 // FUNCTION: STBC 0x00471d90 _$E410
 // FUNCTION: STBC 0x00471da0 _$E409
-// FUNCTION: STBC 0x00471db0 _$E184
-// FUNCTION: STBC 0x00471dc0 _$E183
+// FUNCTION: STBC 0x00471db0 _$E270
+// FUNCTION: STBC 0x00471dc0 _$E269
 // FUNCTION: STBC 0x00471dd0 _$E414
 // FUNCTION: STBC 0x00471de0 _$E413
-// FUNCTION: STBC 0x00471df0 _$E149
-// FUNCTION: STBC 0x00471e00 _$E148
+// FUNCTION: STBC 0x00471df0 _$E255
+// FUNCTION: STBC 0x00471e00 _$E254
 // FUNCTION: STBC 0x00471e10 _$E418
 // FUNCTION: STBC 0x00471e20 _$E417
 // FUNCTION: STBC 0x00471e30 _$E422
 // FUNCTION: STBC 0x00471e40 _$E421
-// FUNCTION: STBC 0x00471e50 _$E189
-// FUNCTION: STBC 0x00471e60 _$E188
-// FUNCTION: STBC 0x00471ea0 _$E194
-// FUNCTION: STBC 0x00471eb0 _$E193
+// FUNCTION: STBC 0x00471e50 _$E275
+// FUNCTION: STBC 0x00471e60 _$E274
+// FUNCTION: STBC 0x00471ea0 _$E280
+// FUNCTION: STBC 0x00471eb0 _$E279
 // FUNCTION: STBC 0x00471ec0 _$E426
 // FUNCTION: STBC 0x00471ed0 _$E425
 // FUNCTION: STBC 0x00471ee0 _$E430
@@ -168,14 +168,14 @@
 // FUNCTION: STBC 0x00471f90 _$E449
 // FUNCTION: STBC 0x00471fa0 _$E454
 // FUNCTION: STBC 0x00471fb0 _$E453
-// FUNCTION: STBC 0x00471fc0 _$E199
-// FUNCTION: STBC 0x00471fd0 _$E198
+// FUNCTION: STBC 0x00471fc0 _$E285
+// FUNCTION: STBC 0x00471fd0 _$E284
 // FUNCTION: STBC 0x00471fe0 _$E458
 // FUNCTION: STBC 0x00471ff0 _$E457
-// FUNCTION: STBC 0x00472000 _$E204
-// FUNCTION: STBC 0x00472010 _$E203
-// FUNCTION: STBC 0x00472020 _$E209
-// FUNCTION: STBC 0x00472030 _$E208
+// FUNCTION: STBC 0x00472000 _$E290
+// FUNCTION: STBC 0x00472010 _$E289
+// FUNCTION: STBC 0x00472020 _$E295
+// FUNCTION: STBC 0x00472030 _$E294
 // FUNCTION: STBC 0x00472040 _$E462
 // FUNCTION: STBC 0x00472050 _$E461
 // FUNCTION: STBC 0x00472060 _$E467
@@ -336,12 +336,12 @@ bool ArtificialIntelligence::IsDormant( void ) {
 
 /*
 ================
-ArtificialIntelligence::VirtualSlot15
+ArtificialIntelligence::CreatePythonInstance
 ================
 */
 // FUNCTION: STBC 0x00470770
-PyObject *ArtificialIntelligence::VirtualSlot15( void ) {
-	return PyEmbed::Unknown6F9920( this, "ArtificialIntelligence" );
+PyObject *ArtificialIntelligence::CreatePythonInstance( void ) {
+	return PyEmbed::NewShadowInstance( this, "ArtificialIntelligence" );
 }
 
 /*
@@ -365,11 +365,11 @@ void ArtificialIntelligence::PostFixUp( void ) {
 
 /*
 ================
-ArtificialIntelligence::VirtualSlot20
+ArtificialIntelligence::IsAIType
 ================
 */
 // FUNCTION: STBC 0x004707a0
-bool ArtificialIntelligence::VirtualSlot20( int ) {
+bool ArtificialIntelligence::IsAIType( int ) {
 	return false;
 }
 
@@ -458,7 +458,7 @@ PyObject *ArtificialIntelligence_RegisterExternalFunction( PyObject *self, PyObj
 	// with whatever the arguments held.
 	if ( PyArg_ParseTuple( args, "OsO", &instance, &functionName, &function ) != -1 ) {
 		ArtificialIntelligence *ai = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&ai, "ArtificialIntelligence" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&ai, "ArtificialIntelligence" );
 		if ( ai != NULL ) {
 			ai->RegisterExternalFunction( functionName, function );
 			Py_INCREF( Py_None );
@@ -495,7 +495,7 @@ PyObject *ArtificialIntelligence_UnregisterExternalFunction( PyObject *self, PyO
 	char *functionName;
 	if ( PyArg_ParseTuple( args, "OsO", &instance, &functionName, &function ) != -1 ) {
 		ArtificialIntelligence *ai = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&ai, "ArtificialIntelligence" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&ai, "ArtificialIntelligence" );
 		if ( ai != NULL ) {
 			ai->UnregisterExternalFunction( functionName, function );
 			Py_INCREF( Py_None );
@@ -531,7 +531,7 @@ PyObject *ArtificialIntelligence_CallExternalFunction( PyObject *self, PyObject 
 	char *functionName;
 	if ( PyArg_ParseTuple( args, "OsO", &instance, &functionName, &arguments ) != -1 ) {
 		ArtificialIntelligence *ai = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&ai, "ArtificialIntelligence" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&ai, "ArtificialIntelligence" );
 		if ( ai != NULL ) {
 			return PyInt_FromLong( ai->CallExternalFunction( functionName, arguments ) );
 		}
@@ -552,7 +552,7 @@ extern "C" PyObject *_wrap_ArtificialIntelligence_GetAIByID( PyObject *self, PyO
 	if ( PyArg_ParseTuple( args, "i", &id ) != -1 ) {
 		ArtificialIntelligence *ai = ArtificialIntelligence::GetAIByID( id );
 		if ( ai != NULL ) {
-			return ai->VirtualSlot15();
+			return ai->CreatePythonInstance();
 		}
 	}
 	Py_INCREF( Py_None );
@@ -572,14 +572,14 @@ PyObject *ArtificialIntelligence_GetAllAIsInTree( PyObject *self, PyObject *args
 	PyObject *instance = NULL;
 	if ( PyArg_ParseTuple( args, "O", &instance ) != -1 ) {
 		ArtificialIntelligence *ai = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&ai, "ArtificialIntelligence" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&ai, "ArtificialIntelligence" );
 		if ( ai != NULL ) {
 			NiTList<ArtificialIntelligence *> ais( 2 );
 			ai->GetAllAIsInTree( ais );
 			tuple = PyTuple_New( ais.GetSize() );
 			int i = 0;
 			while ( !ais.IsEmpty() ) {
-				PyTuple_SetItem( tuple, i++, ais.RemoveHead()->VirtualSlot15() );
+				PyTuple_SetItem( tuple, i++, ais.RemoveHead()->CreatePythonInstance() );
 			}
 		}
 	}
@@ -600,14 +600,14 @@ PyObject *ArtificialIntelligence_GetFocusAIs( PyObject *self, PyObject *args ) {
 	PyObject *instance = NULL;
 	if ( PyArg_ParseTuple( args, "O", &instance ) != -1 ) {
 		ArtificialIntelligence *ai = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&ai, "ArtificialIntelligence" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&ai, "ArtificialIntelligence" );
 		if ( ai != NULL ) {
 			NiTList<ArtificialIntelligence *> ais( 2 );
 			ai->GetFocusAIs( ais );
 			tuple = PyTuple_New( ais.GetSize() );
 			int i = 0;
 			while ( !ais.IsEmpty() ) {
-				PyTuple_SetItem( tuple, i++, ais.RemoveHead()->VirtualSlot15() );
+				PyTuple_SetItem( tuple, i++, ais.RemoveHead()->CreatePythonInstance() );
 			}
 		}
 	}
@@ -616,18 +616,18 @@ PyObject *ArtificialIntelligence_GetFocusAIs( PyObject *self, PyObject *args ) {
 
 /*
 ================
-ArtificialIntelligence::WriteToStream
+ArtificialIntelligence::Serialize
 
 Each external function goes as its name and its pickle, after a true;
 a false ends them. The ID counter is saved with every AI.
 ================
 */
 // FUNCTION: STBC 0x004710c0
-bool ArtificialIntelligence::WriteToStream( TGStream *stream ) {
+bool ArtificialIntelligence::Serialize( TGStream *stream ) {
 	stream->WriteLong( GetAIType() );
 	stream->WriteID( objectID );
 	stream->WriteLong( parentID );
-	stream->VirtualSlot11( name );
+	stream->WriteAllocatedString( name );
 
 	NiTMapIterator pos = externalFunctions.GetFirstPos();
 	while ( pos != NULL ) {
@@ -635,7 +635,7 @@ bool ArtificialIntelligence::WriteToStream( TGStream *stream ) {
 		PyObject *function;
 		externalFunctions.GetNext( pos, functionName, function );
 		stream->WriteBool( true );
-		stream->VirtualSlot11( (char *)functionName );
+		stream->WriteAllocatedString( (char *)functionName );
 		if ( !PyEmbed::SerializePython( function, stream, 0 ) ) {
 			return false;
 		}
@@ -663,10 +663,10 @@ counter goes back to its saved value, which must be past the ID.
 ArtificialIntelligence::ArtificialIntelligence( TGStream *stream, bool *ok ) {
 	objectID = stream->ReadID();
 	parentID = stream->ReadLong();
-	name = stream->VirtualSlot10( -1 );
+	name = stream->ReadAllocatedString( -1 );
 
 	while ( stream->ReadBool() ) {
-		char *functionName = stream->VirtualSlot10( -1 );
+		char *functionName = stream->ReadAllocatedString( -1 );
 		PyObject *function = PyEmbed::UnserializePython( stream, 0 );
 		if ( function == NULL ) {
 			*ok = false;
@@ -720,7 +720,7 @@ bool ArtificialIntelligence_SaveInstance( PyObject *instance, PyObject **state )
 		return false;
 	}
 	ArtificialIntelligence *ai = NULL;
-	PyEmbed::Unknown6F98E0( instance, (void **)&ai, "ArtificialIntelligence" );
+	PyEmbed::GetTypedObjectPointer( instance, (void **)&ai, "ArtificialIntelligence" );
 	if ( ai == NULL ) {
 		return false;
 	}
@@ -743,7 +743,7 @@ bool ArtificialIntelligence_LoadInstance( PyObject *instance, PyObject *state ) 
 		if ( ai != NULL ) {
 			PyObject *pointer = PyDict_GetItemString( state, "this" );
 			if ( pointer != NULL ) {
-				PyDict_SetItemString( state, "this", PyEmbed::Unknown6F9A90( ai, pointer ) );
+				PyDict_SetItemString( state, "this", PyEmbed::NewPointerStringOfType( ai, pointer ) );
 				PyObject_SetAttrString( instance, "__dict__", state );
 				return true;
 			}

@@ -56,6 +56,21 @@ class Explain(unittest.TestCase):
         self.assertEqual(S.moved([8, 12, 1, 2]), [(8, 1), (12, 1)])
 
 
+class Memory(unittest.TestCase):
+    def test_pairs_by_sequence(self):
+        q = [{"earlier": 10, "node": 20, "what": "raw", "result": 0},
+             {"earlier": 10, "node": 30, "what": "war", "result": 1},
+             {"earlier": 99, "node": 30, "what": "waw", "result": 1}]   # a node outside the region is dropped
+        self.assertEqual(S.memory_pairs(q, {10: 3, 20: 4, 30: 5}), [(3, 4, "raw", False), (3, 5, "war", True)])
+
+    def test_report(self):
+        lines = S.memory_report([(10, "write", "[temp#4] (...)")], [{"earlier": 10, "node": 20, "what": "raw",
+                                                                     "result": 1}], {10: 7, 20: 8})
+        self.assertEqual(lines[0], "#7 write [temp#4] (...)")
+        self.assertIn("#7 -> #8", lines[1])
+        self.assertIn("MAY ALIAS", lines[1])
+
+
 class Paths(unittest.TestCase):
     def test_msys(self):
         self.assertEqual(T.msys_path("/c/Recomp/x.cpp"), "C:/Recomp/x.cpp")

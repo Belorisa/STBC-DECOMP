@@ -22,7 +22,7 @@
 #include "NiAlphaAccumulator.h"
 #include "NiAlphaProperty.h"
 #include "NiAmbientLight.h"
-#include "NiAutoNormalParticles.h"
+#include "NiAutoParticles.h"
 #include "NiAVObject.h"
 #include "NiBillboardNode.h"
 #include "NiBone.h"

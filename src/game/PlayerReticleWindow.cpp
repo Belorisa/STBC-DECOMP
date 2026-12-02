@@ -44,10 +44,10 @@
 #include "TGModelUtils.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00511550 _$E33
-// FUNCTION: STBC 0x00511560 _$E32
-// FUNCTION: STBC 0x00511570 _$E37
-// FUNCTION: STBC 0x00511580 _$E36
+// FUNCTION: STBC 0x00511550 _$E40
+// FUNCTION: STBC 0x00511560 _$E39
+// FUNCTION: STBC 0x00511570 _$E44
+// FUNCTION: STBC 0x00511580 _$E43
 // FUNCTION: STBC 0x00511590 _$E48
 // FUNCTION: STBC 0x005115a0 _$E47
 // FUNCTION: STBC 0x005115b0 _$E52
@@ -56,14 +56,14 @@
 // FUNCTION: STBC 0x005115e0 _$E55
 // FUNCTION: STBC 0x005115f0 _$E60
 // FUNCTION: STBC 0x00511600 _$E59
-// FUNCTION: STBC 0x00511610 _$E184
-// FUNCTION: STBC 0x00511620 _$E183
-// FUNCTION: STBC 0x00512fc0 _$E126
-// FUNCTION: STBC 0x00512fd0 _$E125
-// FUNCTION: STBC 0x00512fe0 _$E139
-// FUNCTION: STBC 0x00512ff0 _$E138
-// FUNCTION: STBC 0x00513000 _$E189
-// FUNCTION: STBC 0x00513010 _$E188
+// FUNCTION: STBC 0x00511610 _$E82
+// FUNCTION: STBC 0x00511620 _$E81
+// FUNCTION: STBC 0x00512fc0 _$E89
+// FUNCTION: STBC 0x00512fd0 _$E88
+// FUNCTION: STBC 0x00512fe0 _$E102
+// FUNCTION: STBC 0x00512ff0 _$E101
+// FUNCTION: STBC 0x00513000 _$E107
+// FUNCTION: STBC 0x00513010 _$E106
 // FUNCTION: STBC 0x005134d0 _$E194
 // FUNCTION: STBC 0x005134e0 _$E193
 // FUNCTION: STBC 0x005134f0 _$E198
@@ -76,14 +76,14 @@
 // FUNCTION: STBC 0x00513560 _$E346
 // FUNCTION: STBC 0x00513570 _$E351
 // FUNCTION: STBC 0x00513580 _$E350
-// FUNCTION: STBC 0x00513590 _$E84
-// FUNCTION: STBC 0x005135a0 _$E83
+// FUNCTION: STBC 0x00513590 _$E112
+// FUNCTION: STBC 0x005135a0 _$E111
 // FUNCTION: STBC 0x005135b0 _$E279
 // FUNCTION: STBC 0x005135c0 _$E278
-// FUNCTION: STBC 0x005135d0 _$E286
-// FUNCTION: STBC 0x005135e0 _$E285
-// FUNCTION: STBC 0x005135f0 _$E290
-// FUNCTION: STBC 0x00513600 _$E289
+// FUNCTION: STBC 0x005135d0 _$E283
+// FUNCTION: STBC 0x005135e0 _$E282
+// FUNCTION: STBC 0x005135f0 _$E287
+// FUNCTION: STBC 0x00513600 _$E286
 // FUNCTION: STBC 0x00513610 _$E294
 // FUNCTION: STBC 0x00513620 _$E293
 // FUNCTION: STBC 0x00513630 _$E298
@@ -110,12 +110,12 @@
 // FUNCTION: STBC 0x00513780 _$E386
 // FUNCTION: STBC 0x00513790 _$E391
 // FUNCTION: STBC 0x005137a0 _$E390
-// FUNCTION: STBC 0x005137b0 _$E89
-// FUNCTION: STBC 0x005137c0 _$E88
+// FUNCTION: STBC 0x005137b0 _$E117
+// FUNCTION: STBC 0x005137c0 _$E116
 // FUNCTION: STBC 0x005137d0 _$E395
 // FUNCTION: STBC 0x005137e0 _$E394
-// FUNCTION: STBC 0x005137f0 _$E94
-// FUNCTION: STBC 0x00513800 _$E93
+// FUNCTION: STBC 0x005137f0 _$E122
+// FUNCTION: STBC 0x00513800 _$E121
 // FUNCTION: STBC 0x00513810 _$E399
 // FUNCTION: STBC 0x00513820 _$E398
 // FUNCTION: STBC 0x00513830 _$E403
@@ -124,42 +124,42 @@
 // FUNCTION: STBC 0x00513860 _$E406
 // FUNCTION: STBC 0x00513870 _$E411
 // FUNCTION: STBC 0x00513880 _$E410
-// FUNCTION: STBC 0x00513890 _$E103
-// FUNCTION: STBC 0x005138a0 _$E102
+// FUNCTION: STBC 0x00513890 _$E131
+// FUNCTION: STBC 0x005138a0 _$E130
 // FUNCTION: STBC 0x005138b0 _$E415
 // FUNCTION: STBC 0x005138c0 _$E414
 // FUNCTION: STBC 0x005138d0 _$E419
 // FUNCTION: STBC 0x005138e0 _$E418
 // FUNCTION: STBC 0x005138f0 _$E423
 // FUNCTION: STBC 0x00513900 _$E422
-// FUNCTION: STBC 0x00513910 _$E109
-// FUNCTION: STBC 0x00513920 _$E108
-// FUNCTION: STBC 0x00513930 _$E114
-// FUNCTION: STBC 0x00513940 _$E113
-// FUNCTION: STBC 0x00513950 _$E144
-// FUNCTION: STBC 0x00513960 _$E143
+// FUNCTION: STBC 0x00513910 _$E137
+// FUNCTION: STBC 0x00513920 _$E136
+// FUNCTION: STBC 0x00513930 _$E142
+// FUNCTION: STBC 0x00513940 _$E141
+// FUNCTION: STBC 0x00513950 _$E152
+// FUNCTION: STBC 0x00513960 _$E151
 // FUNCTION: STBC 0x00513970 _$E427
 // FUNCTION: STBC 0x00513980 _$E426
-// FUNCTION: STBC 0x00513990 _$E149
-// FUNCTION: STBC 0x005139a0 _$E148
+// FUNCTION: STBC 0x00513990 _$E157
+// FUNCTION: STBC 0x005139a0 _$E156
 // FUNCTION: STBC 0x005139b0 _$E431
 // FUNCTION: STBC 0x005139c0 _$E430
 // FUNCTION: STBC 0x005139d0 _$E435
 // FUNCTION: STBC 0x005139e0 _$E434
-// FUNCTION: STBC 0x005139f0 _$E154
-// FUNCTION: STBC 0x00513a00 _$E153
+// FUNCTION: STBC 0x005139f0 _$E162
+// FUNCTION: STBC 0x00513a00 _$E161
 // FUNCTION: STBC 0x00513a10 _$E439
 // FUNCTION: STBC 0x00513a20 _$E438
-// FUNCTION: STBC 0x00513a30 _$E119
-// FUNCTION: STBC 0x00513a40 _$E118
+// FUNCTION: STBC 0x00513a30 _$E147
+// FUNCTION: STBC 0x00513a40 _$E146
 // FUNCTION: STBC 0x00513a50 _$E443
 // FUNCTION: STBC 0x00513a60 _$E442
 // FUNCTION: STBC 0x00513a70 _$E447
 // FUNCTION: STBC 0x00513a80 _$E446
-// FUNCTION: STBC 0x00513a90 _$E159
-// FUNCTION: STBC 0x00513aa0 _$E158
-// FUNCTION: STBC 0x00513ab0 _$E164
-// FUNCTION: STBC 0x00513ac0 _$E163
+// FUNCTION: STBC 0x00513a90 _$E167
+// FUNCTION: STBC 0x00513aa0 _$E166
+// FUNCTION: STBC 0x00513ab0 _$E172
+// FUNCTION: STBC 0x00513ac0 _$E171
 // FUNCTION: STBC 0x00513ad0 _$E451
 // FUNCTION: STBC 0x00513ae0 _$E450
 // FUNCTION: STBC 0x00513af0 _$E455
@@ -176,14 +176,14 @@
 // FUNCTION: STBC 0x00513ba0 _$E474
 // FUNCTION: STBC 0x00513bb0 _$E479
 // FUNCTION: STBC 0x00513bc0 _$E478
-// FUNCTION: STBC 0x00513bd0 _$E169
-// FUNCTION: STBC 0x00513be0 _$E168
+// FUNCTION: STBC 0x00513bd0 _$E177
+// FUNCTION: STBC 0x00513be0 _$E176
 // FUNCTION: STBC 0x00513bf0 _$E483
 // FUNCTION: STBC 0x00513c00 _$E482
-// FUNCTION: STBC 0x00513c10 _$E174
-// FUNCTION: STBC 0x00513c20 _$E173
-// FUNCTION: STBC 0x00513c30 _$E179
-// FUNCTION: STBC 0x00513c40 _$E178
+// FUNCTION: STBC 0x00513c10 _$E182
+// FUNCTION: STBC 0x00513c20 _$E181
+// FUNCTION: STBC 0x00513c30 _$E187
+// FUNCTION: STBC 0x00513c40 _$E186
 // FUNCTION: STBC 0x00513cb0 _$E487
 // FUNCTION: STBC 0x00513cc0 _$E486
 // FUNCTION: STBC 0x00513cd0 _$E492
@@ -200,7 +200,7 @@ static const float QUARTER_PI = 0.785398163f;
 // The lock shows within this many seconds of torpedo flight (invented
 // name).
 #define TORPEDO_LOCK_SECONDS	60.0f
-// Unknown512310's value for no lock (invented name).
+// LayOutLockBars's value for no lock (invented name).
 #define NO_LOCK					101.0f
 
 // The LCARS group's icons (invented names, as in NamedReticleWindow).
@@ -208,8 +208,8 @@ static const float QUARTER_PI = 0.785398163f;
 #define RETICLE_FRAME_ICON		0x78
 
 // The locale's ctype id initialiser and its exit-time destructor (<string>).
-// FUNCTION: STBC 0x00513c50 _$E511
-// FUNCTION: STBC 0x00513c70 _$E510
+// FUNCTION: STBC 0x00513c50 _$E512
+// FUNCTION: STBC 0x00513c70 _$E511
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x005114d0 _$E331
@@ -240,17 +240,17 @@ and eight frames; the subsystem marker goes in front of everything.
 ================
 */
 // FUNCTION: STBC 0x00511680
-// PARKED: inline budget: registers and calls match except the pool allocations; retail expands the first eight and calls TGPoolManager::AllocateObject (0x40F030) for the rest, assigns the last colour through 0x494C10 and calls PrependChild's copy 0x513C80; needs the two-level TGPOOL_ALLOCATION (docs/levers.md), under which no consistent new or TGIcon::Create spelling expands exactly eight
+// PARKED: inline budget: retail expands the first eight pool allocations and calls TGPoolManager::AllocateObject (0x40F030) for the rest, assigns the last colour through 0x494C10 and calls PrependChild's copy 0x513C80; that needs the budget left at the 8th allocation in [1050, 1053) (ours 1550), which no pool or pane header change gives without losing matches (docs/levers/inline.md, "The pooled operator new is two-level")
 PlayerReticleWindow::PlayerReticleWindow( void ) {
-	unknown80 = new TGPane( 1.0f, 1.0f );
-	unknown80->AddChild( new TGParagraph( "", 1.0f, NULL, "", 0.0f, TGPF_READ_ONLY ) );
+	frontPane = new TGPane( 1.0f, 1.0f );
+	frontPane->AddChild( new TGParagraph( "", 1.0f, NULL, "", 0.0f, TGPF_READ_ONLY ) );
 
 	char *lcarsGroup = GraphicsModeInfo::GetCurrentMode()->GetLcarsString();
-	unknown8C = new TGIcon( lcarsGroup, RETICLE_FRAME_ICON );
-	unknown80->AddChild( unknown8C );
+	frameIcon = new TGIcon( lcarsGroup, RETICLE_FRAME_ICON );
+	frontPane->AddChild( frameIcon );
 	TGPane *bars = new TGPane( 1.0f, 1.0f );
-	unknown88 = bars;
-	unknown80->AddChild( bars, 0.0f, 0.0f, false );
+	barPane = bars;
+	frontPane->AddChild( bars, 0.0f, 0.0f, false );
 
 	NiColorA color( 0.0f, 1.0f, 0.3f, 0.75f );
 	bars->AddChild( new TGIcon( lcarsGroup, RETICLE_BAR_ICON, &color ), 0.0f, 0.0f, false );
@@ -277,16 +277,16 @@ PlayerReticleWindow::PlayerReticleWindow( void ) {
 	for ( i = 0; i < 8; i++ ) {
 		bars->AddChild( new TGIcon( lcarsGroup, RETICLE_FRAME_ICON ), 0.0f, 0.0f, false );
 	}
-	PrependChild( unknown80 );
+	PrependChild( frontPane );
 
 	color = NiColorA( 1.0f, 1.0f, 0.0f, 0.5f );
 	subsystemMarker = new TGIcon( "ReticleTextures", 4, &color );
 	PrependChild( subsystemMarker );
 
-	unknown90 = false;
-	unknown94 = 0.0f;
-	unknown98 = 0.5f;
-	unknown9C = true;
+	lockBlinking = false;
+	lastBlinkTime = 0.0f;
+	blinkInterval = 0.5f;
+	lockBarsLit = true;
 }
 
 /*
@@ -296,7 +296,7 @@ PlayerReticleWindow::GetObjType
 */
 // FUNCTION: STBC 0x00511c40
 int PlayerReticleWindow::GetObjType( void ) {
-	return PLAYERRETICLEWINDOW_TYPE;
+	return CT_PLAYER_RETICLE_WINDOW;
 }
 
 /*
@@ -306,7 +306,7 @@ PlayerReticleWindow::IsTypeOf
 */
 // FUNCTION: STBC 0x00511c50
 bool PlayerReticleWindow::IsTypeOf( int type ) {
-	if ( type == PLAYERRETICLEWINDOW_TYPE ) {
+	if ( type == CT_PLAYER_RETICLE_WINDOW ) {
 		return true;
 	}
 	return NamedReticleWindow::IsTypeOf( type );
@@ -372,7 +372,7 @@ void PlayerReticleWindow::RegisterHandlers( void ) {
 
 /*
 ================
-PlayerReticleWindow::VirtualSlot82
+PlayerReticleWindow::UpdateReticle
 
 Follows the player's target. Hidden without a game, a player or a target,
 and when the target is outside the rendered set, or, while the map is
@@ -381,7 +381,7 @@ zoomed, outside the set the view screen's remote camera shows.
 */
 // FUNCTION: STBC 0x00511da0
 // PARKED: register: the zoomed arm loads the rendered set into eax and the remote camera's set into ecx in retail (ours ecx, then eax/ecx swapped); the operands swapped, a BridgeSet or view screen local don't move it
-void PlayerReticleWindow::VirtualSlot82( float time ) {
+void PlayerReticleWindow::UpdateReticle( float time ) {
 	if ( Game::GetCurrentGame() == NULL ) {
 		SetNotVisible();
 		return;
@@ -404,19 +404,19 @@ void PlayerReticleWindow::VirtualSlot82( float time ) {
 			SetNotVisible();
 			return;
 		}
-		Unknown511E70( target, time );
+		PlaceOnTarget( target, time );
 		return;
 	}
 	if ( ( (BridgeSet *)g_kSetManager.GetRenderedSet() )->GetViewScreen()->GetRemoteCam()->GetContainingSet() != target->GetContainingSet() ) {
 		SetNotVisible();
 		return;
 	}
-	Unknown511E70( target, time );
+	PlaceOnTarget( target, time );
 }
 
 /*
 ================
-PlayerReticleWindow::Unknown511E70
+PlayerReticleWindow::PlaceOnTarget
 
 Places the reticle on the player's target. The point to aim at is the
 target subsystem's on the target, led by the target's velocity over the
@@ -430,8 +430,8 @@ sound as they light.
 */
 // FUNCTION: STBC 0x00511e70
 // PARKED: register save: retail pushes EDI (the bars' loop counter) at entry, this build only around the blink; a counter declared at the top, a member inline and a file-static helper for the bar loops don't reproduce it (the helper moves every register)
-void PlayerReticleWindow::Unknown511E70( ObjectClass *target, float time ) {
-	Unknown5103D0( target );
+void PlayerReticleWindow::PlaceOnTarget( ObjectClass *target, float time ) {
+	PlaceWithName( target );
 	ShipClass *player = Game::GetCurrentGame()->GetPlayer();
 	NiPoint3 aim = target->GetWorldLocation();
 	ShipSubsystem *subsystem = player->GetTargetSubsystem();
@@ -472,7 +472,7 @@ void PlayerReticleWindow::Unknown511E70( ObjectClass *target, float time ) {
 		color.r = 0.86f;
 		color.g = 0.37f;
 		color.b = 0.28f;
-		Unknown513050( player, target );
+		PlaceSubsystemMarker( player, target );
 	} else {
 		color.r = 0.75f;
 		color.g = 0.75f;
@@ -482,17 +482,17 @@ void PlayerReticleWindow::Unknown511E70( ObjectClass *target, float time ) {
 	}
 	SetColor( &color );
 
-	if ( unknown90 && time - unknown94 > unknown98 ) {
-		if ( unknown9C ) {
+	if ( lockBlinking && time - lastBlinkTime > blinkInterval ) {
+		if ( lockBarsLit ) {
 			color.r = 0.0f;
 			color.g = 1.0f;
 			color.b = 0.3f;
 			color.a = 0.0f;
 			for ( int i = 4; i < 10; i++ ) {
-				TGIcon *bar = (TGIcon *)unknown88->GetNthChild( i );
+				TGIcon *bar = (TGIcon *)barPane->GetNthChild( i );
 				bar->SetColor( &color );
 			}
-			unknown9C = false;
+			lockBarsLit = false;
 		} else {
 			g_kSoundManager.PlaySound( "UICrosshair" );
 			color.r = 0.0f;
@@ -500,14 +500,14 @@ void PlayerReticleWindow::Unknown511E70( ObjectClass *target, float time ) {
 			color.b = 0.3f;
 			color.a = 0.75f;
 			for ( int i = 4; i < 10; i++ ) {
-				TGIcon *bar = (TGIcon *)unknown88->GetNthChild( i );
+				TGIcon *bar = (TGIcon *)barPane->GetNthChild( i );
 				bar->SetColor( &color );
 			}
-			unknown9C = true;
+			lockBarsLit = true;
 		}
-		unknown94 = time;
+		lastBlinkTime = time;
 	}
-	Unknown512310( player, target, lock );
+	LayOutLockBars( player, target, lock );
 }
 
 // the lock at which the bars close in fully, and how fast they close in
@@ -521,7 +521,7 @@ void PlayerReticleWindow::Unknown511E70( ObjectClass *target, float time ) {
 
 /*
 ================
-PlayerReticleWindow::Unknown512310
+PlayerReticleWindow::LayOutLockBars
 
 Writes the target's distance (and speed, for a moving target) under the
 reticle, in kilometres and kph from "data/TGL/Bridge Menus.TGL". With the
@@ -534,12 +534,12 @@ lock the lock bars (icons 4 to 9) show and start blinking.
 */
 // FUNCTION: STBC 0x00512310
 // DRAFT: calls and branches agree; retail copies the text size through fld/fstp, divides 1.0 from memory, loads the offset vectors' components x first, and packs the many float locals into other slots
-void PlayerReticleWindow::Unknown512310( ShipClass *player, ObjectClass *target, float lock ) {
-	TGParagraph *name = (TGParagraph *)unknown80->GetNthChild( 0 );
+void PlayerReticleWindow::LayOutLockBars( ShipClass *player, ObjectClass *target, float lock ) {
+	TGParagraph *name = (TGParagraph *)frontPane->GetNthChild( 0 );
 	NiPoint3 playerPosition = player->GetWorldLocation();
 	NiPoint3 targetPosition = target->GetWorldLocation();
 	float distance = NiPoint3::VectorLength( targetPosition - playerPosition );
-	if ( target->IsTypeOf( PLANET_TYPE ) ) {
+	if ( target->IsTypeOf( CT_PLANET ) ) {
 		distance -= target->GetRadius();
 	}
 	distance = UtopiaModule::ConvertGameUnitsToKilometers( distance );
@@ -552,14 +552,14 @@ void PlayerReticleWindow::Unknown512310( ShipClass *player, ObjectClass *target,
 		int speed = (int)( UtopiaModule::ConvertGameUnitsToKilometers( physics->GetVelocity().Length() ) * 3600.0f );
 		sprintf( buffer, "%1.2f ", distance );
 		text.AssignC( buffer );
-		text.Unknown6F4970( database->GetString( "km" ) );
+		text.AppendString( database->GetString( "km" ) );
 		sprintf( buffer, " / %d ", speed );
-		text.Unknown6F4A40( buffer );
-		text.Unknown6F4970( database->GetString( "kph" ) );
+		text.AppendC( buffer );
+		text.AppendString( database->GetString( "kph" ) );
 	} else {
 		sprintf( buffer, "%1.2f ", distance );
 		text.AssignC( buffer );
-		text.Unknown6F4970( database->GetString( "km" ) );
+		text.AppendString( database->GetString( "km" ) );
 	}
 	name->SetString( &text, false );
 	g_kLocalizationManager.Unload( database );
@@ -568,7 +568,7 @@ void PlayerReticleWindow::Unknown512310( ShipClass *player, ObjectClass *target,
 	float textHeight = name->GetHeight();
 	float pixelHeight = 1.0f / g_kIconManager.GetScreenHeight();
 	float pixelWidth = 1.0f / g_kIconManager.GetScreenWidth();
-	bool isShip = target->IsTypeOf( SHIPCLASS_TYPE );
+	bool isShip = target->IsTypeOf( CT_SHIP );
 	if ( targetArrow->IsVisible() ) {
 		// the text goes beside the arrow
 		float x = pixelWidth * RETICLE_TEXT_GAP;
@@ -576,54 +576,54 @@ void PlayerReticleWindow::Unknown512310( ShipClass *player, ObjectClass *target,
 		switch ( targetArrow->GetIconNum() ) {
 			case 0:
 			case 3:
-				x = unknown6C.width + unknown6C.left + x;
-				y = textHeight + unknown6C.top;
+				x = reticleRect.width + reticleRect.left + x;
+				y = textHeight + reticleRect.top;
 				if ( isShip ) {
 					y += pixelHeight * RETICLE_NAME_RAISE;
 				}
 				break;
 			case 5:
-				x = unknown6C.width + unknown6C.left + x;
-				y = textHeight + unknown6C.top;
+				x = reticleRect.width + reticleRect.left + x;
+				y = textHeight + reticleRect.top;
 				break;
 			case 1:
 			case 2:
 			case 4:
-				x = unknown6C.left - textWidth - x;
-				y = textHeight + unknown6C.top;
+				x = reticleRect.left - textWidth - x;
+				y = textHeight + reticleRect.top;
 				if ( isShip ) {
 					y += pixelHeight * RETICLE_NAME_RAISE;
 				}
 				break;
 			case 6:
 			case 7:
-				x = unknown6C.left - textWidth - x;
-				y = textHeight + unknown6C.top;
+				x = reticleRect.left - textWidth - x;
+				y = textHeight + reticleRect.top;
 				break;
 		}
 		name->SetPosition( x, y, true );
-		unknown88->SetNotVisible( true );
+		barPane->SetNotVisible( true );
 	} else {
 		// the text goes under the reticle, the side bars along it
-		unknown88->SetVisible( true );
-		name->SetPosition( ( unknown6C.width - textWidth ) * 0.5f + unknown6C.left, pixelHeight * 2.0f + unknown6C.top + unknown6C.height, true );
+		barPane->SetVisible( true );
+		name->SetPosition( ( reticleRect.width - textWidth ) * 0.5f + reticleRect.left, pixelHeight * 2.0f + reticleRect.top + reticleRect.height, true );
 
 		float cornerWidth = corners[0]->GetWidth();
 		float cornerHeight = corners[0]->GetHeight();
-		float left = unknown6C.left;
-		float top = unknown6C.top;
-		float right = left + unknown6C.width;
-		float bottom = top + unknown6C.height;
+		float left = reticleRect.left;
+		float top = reticleRect.top;
+		float right = left + reticleRect.width;
+		float bottom = top + reticleRect.height;
 		float barHeight = cornerHeight * 0.25f;
 		float barWidth = cornerWidth * 0.25f;
-		float spacing = ( unknown6C.height - cornerHeight * 2.0f ) * 0.125f;
+		float spacing = ( reticleRect.height - cornerHeight * 2.0f ) * 0.125f;
 		float barY = spacing + top + cornerHeight;
 		float sideBarHeight = barHeight * 0.5f;
 		float rightX = right - barWidth;
 		int i;
 		for ( i = 10; i < 17; i++ ) {
-			TGUIObject *leftBar = unknown88->GetNthChild( i );
-			TGUIObject *rightBar = unknown88->GetNthChild( i + 7 );
+			TGUIObject *leftBar = barPane->GetNthChild( i );
+			TGUIObject *rightBar = barPane->GetNthChild( i + 7 );
 			leftBar->Resize( barWidth, sideBarHeight, false );
 			rightBar->Resize( barWidth, sideBarHeight, false );
 			leftBar->SetPosition( left, barY, false );
@@ -633,10 +633,10 @@ void PlayerReticleWindow::Unknown512310( ShipClass *player, ObjectClass *target,
 
 		if ( lock >= 100.0f ) {
 			for ( i = 0; i < 10; i++ ) {
-				unknown88->GetNthChild( i )->SetNotVisible( true );
+				barPane->GetNthChild( i )->SetNotVisible( true );
 			}
 			for ( i = 24; i < 32; i++ ) {
-				unknown88->GetNthChild( i )->SetNotVisible( true );
+				barPane->GetNthChild( i )->SetNotVisible( true );
 			}
 		} else {
 			if ( lock > 0.5f ) {
@@ -652,19 +652,19 @@ void PlayerReticleWindow::Unknown512310( ShipClass *player, ObjectClass *target,
 			}
 
 			// the brackets on the left
-			TGUIObject *bracket24 = unknown88->GetNthChild( 24 );
-			TGUIObject *bracket25 = unknown88->GetNthChild( 25 );
-			TGUIObject *bracket26 = unknown88->GetNthChild( 26 );
-			TGUIObject *bracket27 = unknown88->GetNthChild( 27 );
-			TGUIObject *bracket0 = unknown88->GetNthChild( 0 );
-			TGUIObject *bracket1 = unknown88->GetNthChild( 1 );
+			TGUIObject *bracket24 = barPane->GetNthChild( 24 );
+			TGUIObject *bracket25 = barPane->GetNthChild( 25 );
+			TGUIObject *bracket26 = barPane->GetNthChild( 26 );
+			TGUIObject *bracket27 = barPane->GetNthChild( 27 );
+			TGUIObject *bracket0 = barPane->GetNthChild( 0 );
+			TGUIObject *bracket1 = barPane->GetNthChild( 1 );
 			bracket0->SetVisible( false );
 			bracket1->SetVisible( false );
 			bracket24->SetVisible( false );
 			bracket25->SetVisible( false );
 			bracket26->SetVisible( false );
 			bracket27->SetVisible( false );
-			float travel = unknown6C.height * 0.5f - cornerHeight - barHeight * 1.5f;
+			float travel = reticleRect.height * 0.5f - cornerHeight - barHeight * 1.5f;
 			bracket0->Resize( barWidth, barHeight, false );
 			bracket1->Resize( barWidth, barHeight, false );
 			bracket24->Resize( barWidth, barHeight, false );
@@ -687,12 +687,12 @@ void PlayerReticleWindow::Unknown512310( ShipClass *player, ObjectClass *target,
 			bracket27->SetPosition( left, y27, false );
 
 			// and their mirrors on the right
-			TGUIObject *bracket28 = unknown88->GetNthChild( 28 );
-			TGUIObject *bracket29 = unknown88->GetNthChild( 29 );
-			TGUIObject *bracket30 = unknown88->GetNthChild( 30 );
-			TGUIObject *bracket31 = unknown88->GetNthChild( 31 );
-			TGUIObject *bracket2 = unknown88->GetNthChild( 2 );
-			TGUIObject *bracket3 = unknown88->GetNthChild( 3 );
+			TGUIObject *bracket28 = barPane->GetNthChild( 28 );
+			TGUIObject *bracket29 = barPane->GetNthChild( 29 );
+			TGUIObject *bracket30 = barPane->GetNthChild( 30 );
+			TGUIObject *bracket31 = barPane->GetNthChild( 31 );
+			TGUIObject *bracket2 = barPane->GetNthChild( 2 );
+			TGUIObject *bracket3 = barPane->GetNthChild( 3 );
 			bracket2->SetVisible( false );
 			bracket3->SetVisible( false );
 			bracket28->SetVisible( false );
@@ -713,26 +713,26 @@ void PlayerReticleWindow::Unknown512310( ShipClass *player, ObjectClass *target,
 			bracket31->SetPosition( rightX, y27, false );
 
 			if ( locked ) {
-				if ( !unknown90 ) {
-					unknown90 = true;
-					unknown94 = 0.0f;
-					unknown9C = false;
+				if ( !lockBlinking ) {
+					lockBlinking = true;
+					lastBlinkTime = 0.0f;
+					lockBarsLit = false;
 				}
 				// the lock bars: across the top and bottom, then two pairs at
 				// the sides
-				TGUIObject *topBar = unknown88->GetNthChild( 4 );
-				TGUIObject *bottomBar = unknown88->GetNthChild( 5 );
+				TGUIObject *topBar = barPane->GetNthChild( 4 );
+				TGUIObject *bottomBar = barPane->GetNthChild( 5 );
 				topBar->SetVisible( false );
 				bottomBar->SetVisible( false );
-				float innerWidth = unknown6C.width - cornerWidth * 2.0f;
-				float thirdWidth = innerWidth * ( 1.0f / 3.0f );
+				float innerWidth = reticleRect.width - cornerWidth * 2.0f;
+				float thirdWidth = innerWidth / 3.0f;
 				topBar->Resize( thirdWidth, barHeight, false );
 				bottomBar->Resize( thirdWidth, barHeight, false );
-				topBar->SetPosition( unknown6C.width * 0.5f + left - innerWidth * ( 1.0f / 6.0f ), top, false );
-				bottomBar->SetPosition( unknown6C.width * 0.5f + left - innerWidth * ( 1.0f / 6.0f ), bottom - barHeight, false );
+				topBar->SetPosition( reticleRect.width * 0.5f + left - innerWidth * ( 1.0f / 6.0f ), top, false );
+				bottomBar->SetPosition( reticleRect.width * 0.5f + left - innerWidth * ( 1.0f / 6.0f ), bottom - barHeight, false );
 
-				TGUIObject *leftBar = unknown88->GetNthChild( 6 );
-				TGUIObject *leftBar2 = unknown88->GetNthChild( 7 );
+				TGUIObject *leftBar = barPane->GetNthChild( 6 );
+				TGUIObject *leftBar2 = barPane->GetNthChild( 7 );
 				leftBar->SetVisible( false );
 				leftBar2->SetVisible( false );
 				float lockBarHeight = cornerHeight * 0.5f;
@@ -741,51 +741,51 @@ void PlayerReticleWindow::Unknown512310( ShipClass *player, ObjectClass *target,
 				leftBar2->Resize( lockBarWidth, lockBarHeight, false );
 				float inset = barWidth * 1.5f;
 				float leftX = inset + left;
-				leftBar->SetPosition( leftX, unknown6C.height * 0.5f + top - lockBarHeight, false );
-				leftBar2->SetPosition( leftX, unknown6C.height * 0.5f + top - 0.000833333f, false );
+				leftBar->SetPosition( leftX, reticleRect.height * 0.5f + top - lockBarHeight, false );
+				leftBar2->SetPosition( leftX, reticleRect.height * 0.5f + top - 0.000833333f, false );
 
-				TGUIObject *rightBar = unknown88->GetNthChild( 8 );
-				TGUIObject *rightBar2 = unknown88->GetNthChild( 9 );
+				TGUIObject *rightBar = barPane->GetNthChild( 8 );
+				TGUIObject *rightBar2 = barPane->GetNthChild( 9 );
 				rightBar->SetVisible( false );
 				rightBar2->SetVisible( false );
 				rightBar->Resize( lockBarWidth, lockBarHeight, false );
 				rightBar2->Resize( lockBarWidth, lockBarHeight, false );
 				float rightBarX = right - inset - lockBarWidth;
-				rightBar->SetPosition( rightBarX, unknown6C.height * 0.5f + top - lockBarHeight, false );
-				rightBar2->SetPosition( rightBarX, unknown6C.height * 0.5f + top - 0.000833333f, false );
+				rightBar->SetPosition( rightBarX, reticleRect.height * 0.5f + top - lockBarHeight, false );
+				rightBar2->SetPosition( rightBarX, reticleRect.height * 0.5f + top - 0.000833333f, false );
 			} else {
-				unknown90 = false;
+				lockBlinking = false;
 				for ( i = 4; i < 10; i++ ) {
-					unknown88->GetNthChild( i )->SetNotVisible( false );
+					barPane->GetNthChild( i )->SetNotVisible( false );
 				}
 			}
 		}
-		unknown88->Layout();
+		barPane->Layout();
 	}
 
 	// the frame around the text
 	name->RecalcBounds( true );
-	unknown8C->SetPosition( name->GetLeft(), name->GetTop(), false );
-	unknown8C->Resize( name->GetWidth(), name->GetHeight(), true );
+	frameIcon->SetPosition( name->GetLeft(), name->GetTop(), false );
+	frameIcon->Resize( name->GetWidth(), name->GetHeight(), true );
 }
 
 /*
 ================
-PlayerReticleWindow::VirtualSlot84
+PlayerReticleWindow::RecalcTextBounds
 
 Passes the call on, and lays the name out again.
 ================
 */
 // FUNCTION: STBC 0x00513020
-void PlayerReticleWindow::VirtualSlot84( void ) {
-	NamedReticleWindow::VirtualSlot84();
-	TGParagraph *name = (TGParagraph *)unknown80->GetNthChild( 0 );
+void PlayerReticleWindow::RecalcTextBounds( void ) {
+	NamedReticleWindow::RecalcTextBounds();
+	TGParagraph *name = (TGParagraph *)frontPane->GetNthChild( 0 );
 	name->RecalcBounds( false );
 }
 
 /*
 ================
-PlayerReticleWindow::Unknown513050
+PlayerReticleWindow::PlaceSubsystemMarker
 
 Shows the marker on the player's target subsystem: the subsystem's point
 on the target, projected through the icon manager's camera and corrected
@@ -794,7 +794,7 @@ for the view screen's zoom; hidden without a target subsystem.
 */
 // FUNCTION: STBC 0x00513050
 // DRAFT: call set agrees; retail loads the frustum bottom before copying the viewport (schedule), and its viewport copy and bottom swap ecx/edx
-void PlayerReticleWindow::Unknown513050( ShipClass *player, ObjectClass *target ) {
+void PlayerReticleWindow::PlaceSubsystemMarker( ShipClass *player, ObjectClass *target ) {
 	ShipSubsystem *subsystem = player->GetTargetSubsystem();
 	if ( subsystem == NULL ) {
 		subsystemMarker->SetNotVisible();
@@ -807,7 +807,7 @@ void PlayerReticleWindow::Unknown513050( ShipClass *player, ObjectClass *target 
 	NiCamera *camera = g_kIconManager.GetCamera();
 	float x;
 	float y;
-	Unknown515BC0( camera, world, x, y );
+	ProjectToViewPort( camera, world, x, y );
 
 	ReticleManagerWindow *manager = ReticleManagerWindow::GetReticleManagerWindow();
 	NiRect<float> port = manager->GetViewport();
@@ -831,43 +831,43 @@ void PlayerReticleWindow::Unknown513050( ShipClass *player, ObjectClass *target 
 
 /*
 ================
-PlayerReticleWindow::WriteToStream
+PlayerReticleWindow::Serialize
 ================
 */
 // FUNCTION: STBC 0x00513250
-bool PlayerReticleWindow::WriteToStream( TGStream *stream ) {
-	if ( !NamedReticleWindow::WriteToStream( stream ) ) {
+bool PlayerReticleWindow::Serialize( TGStream *stream ) {
+	if ( !NamedReticleWindow::Serialize( stream ) ) {
 		return false;
 	}
-	stream->WriteID( unknown80 != NULL ? unknown80->GetObjID() : 0 );
+	stream->WriteID( frontPane != NULL ? frontPane->GetObjID() : 0 );
 	stream->WriteID( subsystemMarker != NULL ? subsystemMarker->GetObjID() : 0 );
-	stream->WriteID( unknown88 != NULL ? unknown88->GetObjID() : 0 );
-	stream->WriteID( unknown8C != NULL ? unknown8C->GetObjID() : 0 );
-	stream->WriteBool( unknown90 );
-	stream->WriteFloat( unknown94 );
-	stream->WriteFloat( unknown98 );
-	stream->WriteBool( unknown9C );
+	stream->WriteID( barPane != NULL ? barPane->GetObjID() : 0 );
+	stream->WriteID( frameIcon != NULL ? frameIcon->GetObjID() : 0 );
+	stream->WriteBool( lockBlinking );
+	stream->WriteFloat( lastBlinkTime );
+	stream->WriteFloat( blinkInterval );
+	stream->WriteBool( lockBarsLit );
 	return true;
 }
 
 /*
 ================
-PlayerReticleWindow::ReadFromStream
+PlayerReticleWindow::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00513320
-bool PlayerReticleWindow::ReadFromStream( TGStream *stream ) {
-	if ( !NamedReticleWindow::ReadFromStream( stream ) ) {
+bool PlayerReticleWindow::UnSerialize( TGStream *stream ) {
+	if ( !NamedReticleWindow::UnSerialize( stream ) ) {
 		return false;
 	}
-	unknown80 = (TGPane *)stream->ReadID();
+	frontPane = (TGPane *)stream->ReadID();
 	subsystemMarker = (TGIcon *)stream->ReadID();
-	unknown88 = (TGPane *)stream->ReadID();
-	unknown8C = (TGIcon *)stream->ReadID();
-	unknown90 = stream->ReadBool();
-	unknown94 = stream->ReadFloat();
-	unknown98 = stream->ReadFloat();
-	unknown9C = stream->ReadBool();
+	barPane = (TGPane *)stream->ReadID();
+	frameIcon = (TGIcon *)stream->ReadID();
+	lockBlinking = stream->ReadBool();
+	lastBlinkTime = stream->ReadFloat();
+	blinkInterval = stream->ReadFloat();
+	lockBarsLit = stream->ReadBool();
 	return true;
 }
 
@@ -881,16 +881,16 @@ bool PlayerReticleWindow::FixUpPointers( void ) {
 	if ( !NamedReticleWindow::FixUpPointers() ) {
 		return false;
 	}
-	if ( unknown80 != NULL && GetTGObjectPtr( (long)unknown80 ) == NULL ) {
+	if ( frontPane != NULL && GetTGObjectPtr( (long)frontPane ) == NULL ) {
 		return false;
 	}
 	if ( subsystemMarker != NULL && GetTGObjectPtr( (long)subsystemMarker ) == NULL ) {
 		return false;
 	}
-	if ( unknown88 != NULL && GetTGObjectPtr( (long)unknown88 ) == NULL ) {
+	if ( barPane != NULL && GetTGObjectPtr( (long)barPane ) == NULL ) {
 		return false;
 	}
-	if ( unknown8C != NULL && GetTGObjectPtr( (long)unknown8C ) == NULL ) {
+	if ( frameIcon != NULL && GetTGObjectPtr( (long)frameIcon ) == NULL ) {
 		return false;
 	}
 	return true;
@@ -904,8 +904,8 @@ PlayerReticleWindow::PostFixUp
 // FUNCTION: STBC 0x00513440
 void PlayerReticleWindow::PostFixUp( void ) {
 	NamedReticleWindow::PostFixUp();
-	unknown80 = ( unknown80 != NULL ) ? (TGPane *)GetTGObjectPtr( (long)unknown80 ) : NULL;
+	frontPane = ( frontPane != NULL ) ? (TGPane *)GetTGObjectPtr( (long)frontPane ) : NULL;
 	subsystemMarker = ( subsystemMarker != NULL ) ? (TGIcon *)GetTGObjectPtr( (long)subsystemMarker ) : NULL;
-	unknown88 = ( unknown88 != NULL ) ? (TGPane *)GetTGObjectPtr( (long)unknown88 ) : NULL;
-	unknown8C = ( unknown8C != NULL ) ? (TGIcon *)GetTGObjectPtr( (long)unknown8C ) : NULL;
+	barPane = ( barPane != NULL ) ? (TGPane *)GetTGObjectPtr( (long)barPane ) : NULL;
+	frameIcon = ( frameIcon != NULL ) ? (TGIcon *)GetTGObjectPtr( (long)frameIcon ) : NULL;
 }

@@ -24,11 +24,11 @@
 
 /*
 ================
-NiLinPosKey::Register
+NiLinPosKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x795EF0
-int NiLinPosKey::Register() {
+int NiLinPosKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;

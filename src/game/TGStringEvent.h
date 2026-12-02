@@ -21,7 +21,7 @@
 #include "TGString.h"
 
 // GetObjType's value for a TGStringEvent.
-#define TGSTRINGEVENT_TYPE		0x109
+#define CT_TG_STRING_EVENT		0x109
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00405740 ??_GTGStringEvent@@UAEPAXI@Z @game/Game
@@ -33,10 +33,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x004056d0 ?GetObjType@TGStringEvent@@UAEHXZ @game/Game
-	virtual int		GetObjType( void ) { return TGSTRINGEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_STRING_EVENT; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00405710 ?GetClassName@TGStringEvent@@UAEPADXZ @game/Game
 	virtual char *	GetClassName( void ) { return "TGStringEvent"; }
 	// FUNCTION: STBC 0x00405720 ?GetSwigTypeName@TGStringEvent@@UAEPADXZ @game/Game
@@ -59,7 +59,7 @@ public:
 	// Copies a whole string, for the GameSpy server list (invented overload).
 	void			SetString( const TGString &string ) { value = string; }
 	// A new block holding the string narrowed to chars (invented name).
-	char *			GetCString( void ) { return value.Unknown6F56F0(); }
+	char *			GetCString( void ) { return value.GetCString(); }
 
 protected:
 	TGString		value;					// 0x28
@@ -72,7 +72,7 @@ TGStringEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x004056e0 ?IsTypeOf@TGStringEvent@@UAE_NH@Z @game/Game
 inline bool TGStringEvent::IsTypeOf( int type ) {
-	if ( type == TGSTRINGEVENT_TYPE ) {
+	if ( type == CT_TG_STRING_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );

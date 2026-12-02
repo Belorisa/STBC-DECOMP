@@ -29,7 +29,7 @@ class TractorBeamSystem;
 class TGObject;
 
 // GetObjType's value for an ImpulseEngineSubsystem.
-#define IMPULSEENGINESUBSYSTEM_TYPE		0x8026
+#define CT_IMPULSE_ENGINE_SUBSYSTEM		0x8026
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class ImpulseEngineSubsystem : public PoweredSubsystem {
@@ -40,8 +40,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -92,7 +92,7 @@ ImpulseEngineSubsystem::IsTypeOf
 */
 // FUNCTION: STBC 0x005610a0
 inline bool ImpulseEngineSubsystem::IsTypeOf( int type ) {
-	if ( type == IMPULSEENGINESUBSYSTEM_TYPE ) {
+	if ( type == CT_IMPULSE_ENGINE_SUBSYSTEM ) {
 		return true;
 	}
 	return PoweredSubsystem::IsTypeOf( type );

@@ -26,36 +26,36 @@
 
 class NiObjectNET;
 
-/*
-================
-NiTimeControllerLoadRecord
-
-The link IDs NiTimeController::LoadBinary (0x7DA460) reads: the next
-controller's (saved first) and the target's (saved last). The class name
-is invented. Its vtable 0x88DBF0 (one slot, the scalar deleting
-destructor) is the record of the controllers without one of their own
-(SpinController::CreateObject); the copies of its implicit destructors
-the linker kept come from FlareController's unit.
-================
-*/
-// FUNCTION: STBC 0x004f2bf0 ??_GNiTimeControllerLoadRecord@@UAEPAXI@Z @game/FlareController
-// FUNCTION: STBC 0x004f2c10 ??1NiTimeControllerLoadRecord@@UAE@XZ @game/FlareController
-class NiTimeControllerLoadRecord : public NiObjectLoadRecord {
-public:
-							// FUNCTION: STBC 0x7A9820 ??0NiTimeControllerLoadRecord@@QAE@XZ @netimmerse/NiMorphController
-							NiTimeControllerLoadRecord() { targetLinkID = 0; nextLinkID = 0; }
-
-	unsigned int			targetLinkID;
-	unsigned int			nextLinkID;
-};
-
 // FUNCTION: STBC 0x007daa60 ??_GNiTimeController@@UAEPAXI@Z @netimmerse/NiTimeController
 class NiTimeController : public NiObject {
 public:
+	/*
+	================
+	NiTimeController::LinkRecord
+
+	The link IDs NiTimeController::LoadBinary (0x7DA460) reads: the next
+	controller's (saved first) and the target's (saved last). The class name
+	is DamageTool.exe's. Its vtable 0x88DBF0 (one slot, the scalar deleting
+	destructor) is the record of the controllers without one of their own
+	(SpinController::CreateFromStream); the copies of its implicit destructors
+	the linker kept come from FlareController's unit.
+	================
+	*/
+	// FUNCTION: STBC 0x004f2bf0 ??_GLinkRecord@NiTimeController@@UAEPAXI@Z @game/FlareController
+	// FUNCTION: STBC 0x004f2c10 ??1LinkRecord@NiTimeController@@UAE@XZ @game/FlareController
+	class LinkRecord : public NiObject::LinkRecord {
+	public:
+								// FUNCTION: STBC 0x7A9820 ??0LinkRecord@NiTimeController@@QAE@XZ @netimmerse/NiMorphController
+								LinkRecord() { targetLinkID = 0; nextLinkID = 0; }
+
+		unsigned int			targetLinkID;
+		unsigned int			nextLinkID;
+	};
+
 	// registers the class's loader once; every unit that includes this
 	// header calls it from a static initializer (0x7D9A10)
-	static int				Register();
-	static void				CreateObject( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
 
 	// FUNCTION: STBC 0x4E3530 ?GetRTTI@NiTimeController@@UBEPBVNiRTTI@@XZ @netimmerse/NiTimeController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
@@ -63,7 +63,7 @@ public:
 	// cloning
 	virtual NiObject *		CreateClone();
 	virtual void			ProcessClone( NiObject *clone );
-	virtual void			VirtualSlot03();
+	virtual void			CleanupClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -78,11 +78,13 @@ public:
 	virtual void			Start( float time );
 	virtual void			Stop();
 	virtual void			Update( float time ) = 0;
-	// FUNCTION: STBC 0x455540 ?VirtualSlot15@NiTimeController@@UAEXXZ
-	virtual void			VirtualSlot15() {}
+	// names of slots 15 and 17: DamageTool.exe's NiTimeController vtable
+	// (0x43E380, 0x43E370)
+	// FUNCTION: STBC 0x455540 ?OnPreDisplay@NiTimeController@@UAEXXZ
+	virtual void			OnPreDisplay() {}
 	virtual void			SetTarget( NiObjectNET *target_ );
-	// FUNCTION: STBC 0x455530 ?VirtualSlot17@NiTimeController@@UAEXXZ
-	virtual void			VirtualSlot17() { if ( next ) next->VirtualSlot17(); }
+	// FUNCTION: STBC 0x455530 ?DisplayComplete@NiTimeController@@UAEXXZ
+	virtual void			DisplayComplete() { if ( next ) next->DisplayComplete(); }
 	virtual float			ComputeScaledTime( float time );
 	virtual bool			TargetIsRequiredType() const = 0;	// Gamebryo lineage name
 

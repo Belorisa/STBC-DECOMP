@@ -36,7 +36,7 @@ import decomp  # noqa: E402
 import walls  # noqa: E402
 
 CACHE = decomp.BUILD / "callset.json"
-FORMAT = 5   # the cache's layout: a cache of another format is rebuilt
+FORMAT = 6   # the cache's layout: a cache of another format is rebuilt
 IMPORT_SLOT = re.compile(r"dword ptr \[(0x[0-9a-f]{5,8})\]")
 
 
@@ -53,6 +53,34 @@ def call_targets(ins):
         hit = walls.ADDRESS.fullmatch(o) or IMPORT_SLOT.fullmatch(o)
         if hit:
             out["0x%X" % int(hit.group(hit.lastindex or 0), 16)] += 1
+    return out
+
+
+def call_sequence(ins):
+    """The direct call targets in code order, spelt as call_targets spells them (tools/inlinewant.py aligns them
+    with the inline trace's sites)."""
+    out = []
+    for m, o in ins:
+        if m != "call":
+            continue
+        if o.startswith("?"):
+            out.append(o)
+            continue
+        hit = walls.ADDRESS.fullmatch(o) or IMPORT_SLOT.fullmatch(o)
+        if hit:
+            out.append("0x%X" % int(hit.group(hit.lastindex or 0), 16))
+    return out
+
+
+def placed_sequence(seq, calls_r, addresses):
+    """call_sequence of ours with each call without an address placed as `placed` places it."""
+    out = []
+    for t in seq:
+        where = addresses.get(t[1:]) if t.startswith("?") else None
+        if where:
+            keys = ["0x%X" % a for a in where]
+            t = next((k for k in keys if calls_r.get(k)), keys[0])
+        out.append(t)
     return out
 
 
@@ -81,7 +109,7 @@ def compare(ours, retail, addresses=None):
 
 def collect():
     """{address: {"name", "score", "unit", "parked", "draft", "retail": {target: n}, "ours": {target: n},
-    "only_retail": {...}, "only_ours": {...}}} for every open function, plus the names of the targets seen."""
+    "only_retail": {...}, "only_ours": {...}, "retail_seq": [target], "ours_seq": [target]}} for every open function, plus the names of the targets seen."""
     rep = decomp.load_report()
     rows = {int(r["addr"], 16): r for r in rep["functions"] if r["status"] == "DIFF"}
     all_units = decomp.source_files()
@@ -107,9 +135,11 @@ def collect():
             start, end = u.obj.function_extent(sym)
             unresolved = {}
             data, _ = res.relocate(u, sec, start, end, e.addr, unresolved=unresolved)
-            # retail is read up to the next known address, as the build's wall reading does (decomp.wall_of)
+            # retail is read up to the next known address, never past it: a function ours compiles longer
+            # than retail would otherwise read the next function's opening calls as retail's (two false
+            # evidencefit leads, 0x513050 and 0x6648A0); without a known next start, a bounded window
             stop = res.next_start(e.addr)
-            size = max(len(data), min(stop - e.addr if stop else 0, 4 * len(data) + 256))
+            size = stop - e.addr if stop else max(len(data), 4 * len(data) + 256)
             retail = img.read(e.addr, size) or img.read(e.addr, len(data)) or b""
             ours_ins = walls.instructions(decomp.disasm_sized, bytes(data), e.addr, unresolved)
             retail_ins = walls.instructions(decomp.disasm_sized, retail, e.addr)
@@ -117,7 +147,9 @@ def collect():
             funcs["0x%X" % e.addr] = {
                 "name": r["name"], "score": r["score"], "unit": r["unit"], "parked": r.get("parked"),
                 "draft": r.get("draft"), "retail": dict(calls_r), "ours": dict(calls_o),
-                "only_retail": dict(only_r), "only_ours": dict(only_o)}
+                "only_retail": dict(only_r), "only_ours": dict(only_o),
+                "retail_seq": call_sequence(retail_ins),
+                "ours_seq": placed_sequence(call_sequence(ours_ins), calls_r, addresses)}
     return {"functions": funcs, "names": names(units, res, rep["functions"])}
 
 

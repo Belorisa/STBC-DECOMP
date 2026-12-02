@@ -29,7 +29,7 @@
 #define __TGMOVIEACTION_H__
 
 #include "TGAction.h"
-#include "SortedArray.h"
+#include "TGSortedList.h"
 
 // An action to run when a movie reaches a frame (invented name). The movie's
 // list of them is sorted by frame; deleting an entry skips its action.
@@ -65,7 +65,7 @@ public:
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // GetObjType's value for a TGMovieAction.
-#define TGMOVIEACTION_TYPE		0x901
+#define CT_TG_MOVIE_ACTION		0x901
 
 // FUNCTION: STBC 0x006ae220 ??_GTGMovieAction@@UAEPAXI@Z @game/TGMovieModule
 class TGMovieAction : public TGAction {
@@ -77,16 +77,16 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006ae1b0 ?GetObjType@TGMovieAction@@UAEHXZ @game/TGMovieModule
-	virtual int		GetObjType( void ) { return TGMOVIEACTION_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_MOVIE_ACTION; }
 	// FUNCTION: STBC 0x006ae1c0 ?IsTypeOf@TGMovieAction@@UAE_NH@Z @game/TGMovieModule
 	virtual bool	IsTypeOf( int type ) {
-						if ( type == TGMOVIEACTION_TYPE ) {
+						if ( type == CT_TG_MOVIE_ACTION ) {
 							return true;
 						}
 						return TGAction::IsTypeOf( type );
 					}
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x006ae1f0 ?GetClassName@TGMovieAction@@UAEPADXZ @game/TGMovieModule
 	virtual char *	GetClassName( void ) { return "TGMovieAction"; }
 	// FUNCTION: STBC 0x006ae200 ?GetSwigTypeName@TGMovieAction@@UAEPADXZ @game/TGMovieModule
@@ -121,8 +121,8 @@ protected:
 	bool			repeats;			// 0x30 Completed plays it again
 	bool			skipped;			// 0x31 set by Skip; Play, Skip and Completed then do nothing (name invented)
 	bool			skipFrames;			// 0x32 Play's AddMovie argument: BinkOpen without BINKNOSKIP, late frames skipped (name invented)
-	SortedArray<MovieFrameAction, int>	frameActions;	// 0x34 (invented name)
-	SortedArray<MovieFrameAction, int>	playedFrameActions;	// 0x40 the entries PlayFrameActions moved out of frameActions (invented name)
+	TGSortedList<MovieFrameAction, int>	frameActions;	// 0x34 (invented name)
+	TGSortedList<MovieFrameAction, int>	playedFrameActions;	// 0x40 the entries PlayFrameActions moved out of frameActions (invented name)
 
 	// Declared for the SWIG wrappers that call them.
 public:

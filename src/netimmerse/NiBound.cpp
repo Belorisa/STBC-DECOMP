@@ -1,6 +1,7 @@
 // NiBound.cpp -- bounding spheres
 
 #include "NiRTLib.h"
+#include <assert.h>
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -18,7 +19,7 @@
 #include "NiTimeController.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00812ca0 _$E193
+// FUNCTION: STBC 0x00812ca0 _$E91
 // FUNCTION: STBC 0x00812c40 _$E17
 // FUNCTION: STBC 0x00812c60 _$E15
 // FUNCTION: STBC 0x00812c70 _$E23
@@ -30,9 +31,9 @@
 // FUNCTION: STBC 0x00812ce0 _$E54
 // FUNCTION: STBC 0x00812cf0 _$E58
 // FUNCTION: STBC 0x00812d00 _$E62
-// FUNCTION: STBC 0x00812d10 _$E177
-// FUNCTION: STBC 0x00812d20 _$E182
-// FUNCTION: STBC 0x00812d30 _$E186
+// FUNCTION: STBC 0x00812d10 _$E75
+// FUNCTION: STBC 0x00812d20 _$E80
+// FUNCTION: STBC 0x00812d30 _$E84
 
 // The containment comparisons' slack (Gamebryo 1.1.2: NiBound::ms_fFuzzFactor
 // and ms_fTolerance).
@@ -128,6 +129,7 @@ lineage), then clears the flag at 0x10 as SetCenterAndRadius does.
 */
 // FUNCTION: STBC 0x8124A0
 void NiBound::ComputeMinimalBound( NiTArray<const NiBound *> &bounds ) {
+	assert( bounds.GetSize() > 0 );
 	const NiBound *bound = bounds.GetAt( 0 );
 	center = bound->center;
 	radius = bound->radius;

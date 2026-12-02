@@ -35,14 +35,106 @@ EMPTY_ELSE = re.compile(r"\belse\s*(?:\{\s*\}|;)")
 DO_WHILE0 = re.compile(r"\bwhile\s*\(\s*0\s*\)\s*;")
 SELF_ASSIGN = re.compile(r"(?<![=!<>+\-*/%&|^.>\w])\s*([A-Za-z_][\w]*(?:(?:->|\.)[A-Za-z_]\w*)*)\s*=\s*\1\s*;")
 PLUS0_TIMES1 = re.compile(r"[+]\s*0(?![\w.])|(?<![(\s,=])\s*\*\s*1(?![\w.])")
+# R17's literal no-ops beside `+ 0` and `* 1`: an operand, the operator, then a bare 0 (or `/ 1`).
+MINUS0_OR0 = re.compile(r"[\w)\]]\s*(?:-|\||<<|>>)\s*0(?![\w.])|[\w)\]]\s*/\s*1(?![\w.])")
+VOID_CAST = re.compile(r"^\s*\(\s*void\s*\)\s*[A-Za-z_][\w.]*(?:->\w+)*\s*;")   # `(void)x;`: a use that does nothing
+IF_CONSTANT = re.compile(r"\bif\s*\(\s*[01]\s*\)")
+# `((float *)p)[5]`: a member read through a cast and a constant index
+INDEX_CAST = re.compile(r"\(\s*\(\s*(?:unsigned\s+)?(?:char|BYTE|byte|short|WORD|int|DWORD|float|void\s*\*)\s*\*\s*\)\s*"
+                        r"(?:this|[\w.]+(?:->\w+)*)\s*\)\s*\[\s*(?:0x[0-9A-Fa-f]+|\d+)\s*\]")
+VOLATILE_NOTE = re.compile(r"//.*\bvolatile:\s*.*[A-Za-z]{2,}")   # the note must say what the evidence is
+MATCH_RULES = ("R1", "R2", "R4", "R13", "R17", "R18")
+PENDING_NOTE = re.compile(r"//\s*MATCH-PENDING\s*:\s*(.*)")
 PROBE = re.compile(r"\bPROBE\b|//\s*(?i:probe)\b")   # the marker, not an identifier such as a sensor probe
 EXTERN = re.compile(r"^\s*extern\b(?!\s*\"(?:C|C\+\+)?\")")   # not a linkage spec (strings are stripped to "")
-# A single plain-typed local declaration: numbers, bools and pointers (a class object's constructor is real code).
+# A declaration of plain-typed locals: numbers, bools, pointers and arrays of them (a class object's constructor is
+# real code). Group 1 is the declarator list (plain_locals splits it).
 PLAIN_LOCAL = re.compile(
     r"^\s*(?:const\s+|register\s+)*"
     r"(?:(?:unsigned|signed)\s+)?(?:(?:int|long|short|char|float|double|bool|BOOL|DWORD|WORD|BYTE|UINT|ULONG|size_t|"
-    r"unsigned|signed)\b|[A-Za-z_]\w*\s*\*)"
-    r"\s*\**\s*([A-Za-z_]\w*)\s*(?:=\s*([^;]*))?;\s*$")
+    r"unsigned|signed)\b|[A-Za-z_]\w*\s*(?=\*))"
+    r"([^;]*);\s*$")
+DECLARATOR = re.compile(r"^\s*\**\s*([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*(?:=\s*(.*))?$", re.S)
+CALL = re.compile(r"[\w>\])]\s*\(|\bnew\b")   # a call (or a function-style cast) in an initialiser: real code
+
+
+def plain_locals(line):
+    """[(name, initialiser)] of the plain-typed locals a line declares, or [] when it isn't such a declaration."""
+    m = PLAIN_LOCAL.match(line)
+    if not m:
+        return []
+    parts, depth, cur = [], 0, ""
+    for ch in m.group(1):
+        depth += {"(": 1, "[": 1, "{": 1, ")": -1, "]": -1, "}": -1}.get(ch, 0)
+        if ch == "," and depth == 0:
+            parts.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    out = []
+    for part in parts + [cur]:
+        d = DECLARATOR.match(part)
+        if not d:
+            return []   # not a declaration the checker can read (a function pointer, an expression)
+        out.append((d.group(1), d.group(2) or ""))
+    return out
+
+
+def pending_notes(text):
+    """[(rule, text)] of the reviewer's `// MATCH-PENDING:` notes in text. A note always makes its function pending:
+    one that names no rule, or a rule that isn't a [match] rule, says so instead of being dropped or passing as one."""
+    out = []
+    for m in PENDING_NOTE.finditer(text):
+        rest = m.group(1).strip()
+        r = re.match(r"(R\d+)\b\s*[,:]?\s*(.*)", rest, re.S)
+        if not r:
+            out.append(("R?", "marked MATCH-PENDING without a rule (write `// MATCH-PENDING: R<n>, <reason>`): " + rest))
+        elif r.group(1) not in MATCH_RULES:
+            out.append((r.group(1), "marked MATCH-PENDING under %s, which is not a [match] rule (name the rule the "
+                        "function fails): %s" % (r.group(1), r.group(2).strip())))
+        else:
+            out.append((r.group(1), "marked MATCH-PENDING: " + r.group(2).strip()))
+    return out
+
+
+def multiline_empty_ifs(lines):
+    """0-based indices of the lines that open an `if (...)` or `else` whose braces hold nothing and close on a later
+    line (empty_if sees the one-line form)."""
+    import bisect
+    text = "\n".join(lines)
+    starts = [0]
+    for l in lines:
+        starts.append(starts[-1] + len(l) + 1)
+    out = set()
+    for m in IF_OPEN.finditer(text):
+        depth, i = 1, m.end()
+        while i < len(text) and depth:
+            depth += {"(": 1, ")": -1}.get(text[i], 0)
+            i += 1
+        e = re.match(r"\s*\{\s*\}(?!\s*else\b)", text[i:]) if depth == 0 else None
+        if e and "\n" in text[m.start():i + e.end()]:
+            out.add(bisect.bisect_right(starts, m.start()) - 1)
+    for m in re.finditer(r"\belse\s*\{\s*\}", text):
+        if "\n" in m.group(0):
+            out.add(bisect.bisect_right(starts, m.start()) - 1)
+    return sorted(out)
+
+
+_macro_cache = {}
+
+
+def macro_text(path):
+    """The text of a file's `#define` lines, continuations included: a local a function declares may be named only
+    there (NiOBBox.cpp's axis-test macros assign FindIntersection's tintr)."""
+    key = str(path)
+    if key not in _macro_cache:
+        out, on = [], False
+        for l in file_lines(path):
+            if on or re.match(r"\s*#\s*define\b", l):
+                out.append(l)
+                on = l.rstrip().endswith("\\")
+        _macro_cache[key] = "\n".join(out)
+    return _macro_cache[key]
 VTABLES_FILE = "config/vtables.txt"
 # PARKED notes whose reason the project has since resolved; a function still parked on one of these needs a retry.
 STALE_PARKED = [
@@ -57,34 +149,55 @@ STALE_PARKED = [
 ]
 
 
+COMMENT_OR_LITERAL = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
+
+
 def strip_comments(text):
-    text = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.S)
-    return "\n".join(l.split("//")[0] if not l.lstrip().startswith("#") else l for l in text.splitlines())
+    """text without its comments: a block comment becomes spaces (its line breaks stay), a line comment is cut.
+    A `//` or `/*` inside a string or character literal is text ("file://"), and a preprocessor line keeps its
+    line comment."""
+    def blank(m):
+        s = m.group(0)
+        if s.startswith("/*"):
+            return re.sub(r"[^\n]", " ", s)
+        if s.startswith("//"):
+            start = text.rfind("\n", 0, m.start()) + 1
+            return s if text[start:m.start()].lstrip().startswith("#") else ""
+        return s
+    return COMMENT_OR_LITERAL.sub(blank, text)
 
 
 def strip_strings(text):
     return re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', '""', text)
 
 
-def bug_reason(text):
+def bug_reason(text, mark="BUG"):
     """True when the BUG note in text (`// BUG:` or `/* BUG: ... */`) says what is wrong (some words after `BUG:` and
-    an optional `redundant:`), so that it can excuse the statement under it."""
-    m = re.search(r"BUG:\s*(?:redundant:\s*)?(.*)", text, re.S)
+    an optional `redundant:`), so that it can excuse the statement under it. The same for a LINEAGE note."""
+    m = re.search(mark + r":\s*(?:redundant:\s*)?(.*)", text, re.S)
     reason = re.sub(r"//|/\*|\*/", " ", m.group(1)) if m else ""
     return re.search(r"[A-Za-z]{2,}", reason) is not None
 
 
 BUG_MARK = re.compile(r"(?://|/\*)\s*BUG:|^\s*\*\s*BUG:")
+LINEAGE_MARK = re.compile(r"(?://|/\*)\s*LINEAGE:|^\s*\*\s*LINEAGE:")
 
 
-def bug_noted(raw_lines, i):
+def lineage_noted(raw_lines, i):
+    """A LINEAGE note on line i or in the comment block directly above it: the statement is in the engine's own text
+    (the Gamebryo lineage source, the SDK's debug build), which the note names, so R17 doesn't count it as fake code
+    although it compiles to nothing (user's ruling, 2026-11-26). Like a BUG note, an empty one excuses nothing."""
+    return bug_noted(raw_lines, i, "LINEAGE", LINEAGE_MARK)
+
+
+def bug_noted(raw_lines, i, mark="BUG", mark_re=BUG_MARK):
     """A BUG note on line i or in the comment block directly above it: the statement is the original's own bug, kept
     for the byte-exact preservation build (user's ruling), so R17 doesn't count it as fake code. The note is a `//`
     comment or a C comment (`/* BUG: ... */`, the CRT's style), and must say what is wrong: an empty one (`// BUG:`,
     `/* BUG: redundant: */`) excuses nothing."""
     line = raw_lines[i] if i < len(raw_lines) else ""
-    if "BUG:" in line:
-        return bug_reason(line)
+    if mark + ":" in line:
+        return bug_reason(line, mark)
     j, in_block = i - 1, False
     while j >= 0:
         l = raw_lines[j].strip()
@@ -94,9 +207,9 @@ def bug_noted(raw_lines, i):
             in_block = "/*" not in l   # the block comment runs up to the line that opens it
         elif not l.startswith("//"):
             break
-        if BUG_MARK.search(raw_lines[j]):
+        if mark_re.search(raw_lines[j]):
             # the reason may run on over the comment lines below the marker
-            return bug_reason(" ".join(raw_lines[j:i]))
+            return bug_reason(" ".join(raw_lines[j:i]), mark)
         j -= 1
     return False
 
@@ -163,6 +276,34 @@ def upstream_lines(entry, mod):
     for path in paths:
         lines |= _upstream_cache[str(path)]
     return lines
+
+
+_aligned_cache = {}
+
+
+def upstream_aligned(entry, mod):
+    """The 1-based numbers of entry's file lines that stand unchanged in its mirrored pristine upstream file: equal
+    text at the place a line-by-line comparison of the two files pairs it with. A line that merely occurs somewhere
+    in the upstream file (a `return 0;` the TG modification added beside others) is not surviving source.
+    None when the unit has no mirrored file (the generated wrappers' templates are instantiated many times over, so
+    their lines are tested by membership: upstream_lines)."""
+    if not mod.get("upstream") or mod.get("upstream_units", {}).get(entry.unit):
+        return None
+    import decomp
+    import difflib
+    try:
+        up = decomp.ROOT / mod["upstream"] / entry.path.relative_to(decomp.ROOT / mod["path"])
+    except ValueError:
+        return None
+    key = (str(entry.path), str(up))
+    if key not in _aligned_cache:
+        ours = [l.rstrip() for l in file_lines(entry.path)]
+        theirs = [l.rstrip() for l in up.read_text(encoding="latin-1").splitlines()] if up.exists() else []
+        kept = set()
+        for a, _, n in difflib.SequenceMatcher(None, ours, theirs).get_matching_blocks():
+            kept.update(range(a + 1, a + n + 1))
+        _aligned_cache[key] = kept
+    return _aligned_cache[key]
 
 
 def module_of(unit, project):
@@ -298,11 +439,40 @@ def header_comment_missing(entry):
                    for x in header_window(entry))
 
 
+def bare_annotation(entry):
+    """True when the entry's annotation stack has no definition under it: the stack ends at a blank line or the
+    file's end (a template instance or compiler-generated COMDAT annotated by a bare comment line, as a `_$E`)."""
+    try:
+        raw = entry.path.read_text(encoding="latin-1").splitlines()
+    except OSError:
+        return False
+    k = entry.line - 1
+    if not (0 <= k < len(raw)):
+        return False
+    while k < len(raw) and ANNOTATION_LINE.match(raw[k]):
+        k += 1
+    return k >= len(raw) or not raw[k].strip()
+
+
+def own_text(text):
+    """An entry's text up to the next annotation line after its definition starts: what a note in it can refer to."""
+    lines = text.splitlines()
+    k = 0
+    while k < len(lines) and (ANNOTATION_LINE.match(lines[k]) or not lines[k].strip()):
+        k += 1          # the entry's own stack, when the text starts with it
+    for j in range(k, len(lines)):
+        if re.match(r"\s*//\s*(?:FUNCTION|DATA):", lines[j]):
+            return "\n".join(lines[:j])
+    return text
+
+
 def check_function(entry, mod, dup_types):
     import decomp
-    if entry.decorated and decomp.STATIC_INIT.match(entry.decorated):
-        # A compiler-generated `_$E` initialiser is annotated by a bare comment line with no definition under it:
-        # there is no source to check, and the text below the annotation is another definition's. Only a reviewer's
+    if entry.decorated and (decomp.STATIC_INIT.match(entry.decorated) or bare_annotation(entry)):
+        # A compiler-generated `_$E` initialiser, or a template instance retail kept from the unit, is annotated by a
+        # bare comment line with no definition under it: there is no source to check, and the text below the
+        # annotation is another definition's (ProximityManager's <vector>/<list> instances once took the
+        # constructor's MATCH-PENDING note). Only a reviewer's
         # `// MATCH-PENDING:` line in the annotation's own stack is read (user's ruling, 2026-11-22: HullClass's
         # size-pragma quad).
         lines = entry.text.splitlines()
@@ -317,10 +487,8 @@ def check_function(entry, mod, dup_types):
                 top = stack_top(raw, i)
                 k = top
                 while k < len(raw) and ANNOTATION_LINE.match(raw[k]):
-                    m = re.match(r"\s*//\s*MATCH-PENDING:\s*(R\d+)\s*[,:]?\s*(.*)", raw[k])
-                    if m:
-                        out.append({"rule": m.group(1), "tier": "match",
-                                    "text": "marked MATCH-PENDING: " + m.group(2).strip()})
+                    for rule, text in pending_notes(raw[k]):
+                        out.append({"rule": rule, "tier": "match", "text": text})
                     k += 1
         return out
     relax = set(mod.get("relax", []))
@@ -328,19 +496,22 @@ def check_function(entry, mod, dup_types):
     out = []
 
     upstream = upstream_lines(entry, mod)
+    aligned = upstream_aligned(entry, mod)
     upstream_exempt = set(mod.get("upstream_exempt", []))
     raw_line = ""
-    noted_bug = False   # the line being checked carries a BUG note (see bug_noted)
+    raw_no = 0          # raw_line's 1-based number in the file
+    noted_bug = False   # the line being checked carries a BUG or LINEAGE note (see bug_noted, lineage_noted)
 
     def add(rule, tier, text):
         if rule in relax and tier == "match":
             return
         if rule == "R17" and noted_bug:
-            return   # the original's documented bug, kept for the preservation build
+            return   # the original's documented bug or the lineage's own statement, kept as it is
 
         if tier == "advisory" and rule in advisory_off:
             return
-        if rule in upstream_exempt and raw_line.strip() and raw_line.rstrip() in upstream:
+        if rule in upstream_exempt and raw_line.strip() and (
+                raw_line.rstrip() in upstream if aligned is None else raw_no in aligned):
             return   # the line is unchanged surviving source
         out.append({"rule": rule, "tier": tier, "text": text})
 
@@ -353,15 +524,17 @@ def check_function(entry, mod, dup_types):
         # Lines in inactive #if branches aren't compiled, so they aren't checked.
         lines = [l if first + k in active or l.lstrip().startswith("#") else "" for k, l in enumerate(lines)]
         code = "\n".join(lines)
-    original_asm = "ORIGINAL-ASM" in entry.text.splitlines()[0] or re.search(r"//\s*ORIGINAL-ASM", entry.text)
+    # the note of this annotation's own stack: an in-class member's text runs on into the members after it
+    original_asm = "ORIGINAL-ASM" in entry.text.splitlines()[0] or re.search(r"//\s*ORIGINAL-ASM",
+                                                                             own_text(entry.text))
 
     if ASM.search(code) and not original_asm:
         add("R18", "match", "inline assembly in the body")
 
     for i, l in enumerate(lines):
-        raw_line = raw_lines[i] if i < len(raw_lines) else ""
-        noted_bug = bug_noted(raw_lines, i)
-        if VOLATILE.search(l) and "volatile:" not in raw_line:
+        raw_line, raw_no = raw_lines[i] if i < len(raw_lines) else "", first + i
+        noted_bug = bug_noted(raw_lines, i) or lineage_noted(raw_lines, i)
+        if VOLATILE.search(l) and not VOLATILE_NOTE.search(raw_line):
             add("R17", "match", "volatile without a '// volatile: <evidence>' note: " + l.strip())
         if empty_if(l):
             add("R17", "match", "empty if/else body: " + l.strip())
@@ -376,6 +549,14 @@ def check_function(entry, mod, dup_types):
             add("R17", "match", "self-assignment: " + l.strip())
         if PLUS0_TIMES1.search(l):
             add("R17", "match", "'+ 0' or '* 1': " + l.strip())
+        if MINUS0_OR0.search(l):
+            add("R17", "match", "'- 0', '| 0', a shift by 0 or '/ 1': " + l.strip())
+        if VOID_CAST.match(l):
+            add("R17", "match", "'(void)' use of a name: " + l.strip())
+        if IF_CONSTANT.search(l):
+            add("R17", "match", "if on a constant: " + l.strip())
+        if INDEX_CAST.search(l):
+            add("R4", "match", "constant index through a cast: " + l.strip())
         if PROBE.search(raw_line):
             add("R17", "match", "probe statement")
         if OFFSET_CAST.search(l) or THIS_ARITH.search(l):
@@ -384,6 +565,10 @@ def check_function(entry, mod, dup_types):
             add("R2", "match", "local extern declaration: " + l.strip())
         if re.match(r"^\s*#\s*if\s+0\b", l):
             add("R37", "advisory", "#if 0 block")
+    for i in multiline_empty_ifs(lines):
+        raw_line, raw_no = raw_lines[i] if i < len(raw_lines) else "", first + i
+        noted_bug = bug_noted(raw_lines, i) or lineage_noted(raw_lines, i)
+        add("R17", "match", "empty if/else body: " + lines[i].strip())
     # R17: a plain-typed local that is never named again after its declaration.
     # Only the function's own braces: an inline member's text runs on into its class's member declarations.
     body_start = next((k for k, l in enumerate(lines) if "{" in l), len(lines))
@@ -397,25 +582,28 @@ def check_function(entry, mod, dup_types):
     is_class = re.search(r"\b(?:class|struct|union)\s+\w+[^(]*\{", head) is not None
     for i in range(body_start + 1, body_end if not is_class else body_start + 1):
         # A compiler-generated member's annotation sits above its class: the braces hold members, not locals.
-        m = PLAIN_LOCAL.match(lines[i])
-        if not m or re.match(r"^\s*(?:return|delete|case|goto|else|throw|sizeof|typedef)\b", lines[i]):
+        if re.match(r"^\s*(?:return|delete|case|goto|else|throw|sizeof|typedef|static|extern)\b", lines[i]):
             continue
-        name, init = m.group(1), m.group(2) or ""
-        if "(" in init:
-            continue   # the call in the initialiser is real code, whatever happens to its result
-        rest = "\n".join(lines[:i] + lines[i + 1:body_end])
-        if not re.search(r"\b%s\b" % re.escape(name), rest):
-            raw_line = raw_lines[i] if i < len(raw_lines) else ""
-            noted_bug = bug_noted(raw_lines, i)
-            add("R17", "match", "unused local %s: %s" % (name, lines[i].strip()))
-    for cls, why in vtable_mismatches().items():
-        if entry.name and entry.name.startswith(cls + "::"):
-            add("R13", "match", why)
+        scope = "\n".join(lines[:body_end])
+        for name, init in plain_locals(lines[i]):
+            if CALL.search(init):
+                continue   # the call in the initialiser is real code, whatever happens to its result
+            word = r"\b%s\b" % re.escape(name)
+            if len(re.findall(word, scope)) == 1 and not re.search(word, macro_text(entry.path)):
+                raw_line, raw_no = raw_lines[i] if i < len(raw_lines) else "", first + i
+                noted_bug = bug_noted(raw_lines, i) or lineage_noted(raw_lines, i)
+                add("R17", "match", "unused local %s: %s" % (name, lines[i].strip()))
+    for why in vtable_findings(entry):
+        add("R13", "match", why)
     raw_line = ""
     noted_bug = False
     # A reviewer's verdict on what the checker can't see (an unused local kept to reproduce a frame slot, ...).
-    for m in re.finditer(r"//\s*MATCH-PENDING:\s*(R\d+)\s*[,:]?\s*(.*)", entry.text):
-        add(m.group(1), "match", "marked MATCH-PENDING: " + m.group(2).strip())
+    # A note belongs to the nearest annotation above it: an entry's text runs to the first column-0 brace, so a member
+    # defined inside its class, or one annotated above the class (a compiler-generated destructor), would otherwise
+    # take the notes of the members annotated after it (MetaVolume.h's GetSampleAt note once made the class's ??_G
+    # and GetRTTI pending).
+    for rule, text in pending_notes(own_text(entry.text)):
+        add(rule, "match", text)
     for name in dup_types:
         if re.search(r"\b%s\b" % re.escape(name), code):
             files = sorted(f for fs in dup_types[name].values() for f in fs)
@@ -442,41 +630,101 @@ def check_function(entry, mod, dup_types):
     return uniq
 
 
-_vtable_cache = None
+_vtable_cache = {}     # (objdir, placed) -> vtable_mismatches' result
+_vtable_objdir = None  # the object directory of the running check (check_units sets it; None: build/obj)
+_vtable_placed = None  # {COMDAT name: retail address} of the running comparison (decomp's Resolver.canon), or None
+_entry_symbols = {}    # {address: decorated name} of the functions being checked (check_units)
+
+VTABLE_SYMBOL = re.compile(r"\?\?_7(.+?)@@6B(?:(\w+)@@)?@")
 
 
-def vtable_mismatches():
-    """{class: problem} for classes whose compiled vtable (a COMDAT ??_7Class@@6B@ in build/obj) has another slot
-    count than config/vtables.txt records for retail."""
-    global _vtable_cache
-    if _vtable_cache is not None:
-        return _vtable_cache
+def vtable_class(symbol):
+    """(encoding, kind, name) of a vtable symbol's class: its decorated class encoding (`Torpedo`,
+    `LinkRecord@NiStream`, `?$NiTArray@K`), the kind (plain, nested, template, secondary) and, where the encoding
+    spells it, the C++ name (None for a template: its arguments aren't undecorated here). `??_7X@@6BBase@@@` is one
+    of a multiply-inheriting class's vtables, the one for Base; the name doesn't say whether Base is the first base,
+    so each is "secondary" here and pairs with the ledger by its address."""
+    m = VTABLE_SYMBOL.fullmatch(symbol)
+    if not m:
+        return None
+    enc, base = m.group(1), m.group(2)
+    if "?$" in enc:
+        return enc, "template", None
+    name = "::".join(reversed(enc.split("@")))
+    if base:
+        return enc, "secondary", name
+    return enc, "nested" if "@" in enc else "plain", name
+
+
+def vtable_mismatches(objdir=None, placed=None):
+    """{key: (problem, class encoding)} for classes whose compiled vtable (a COMDAT `??_7` symbol in the objects) has
+    another slot count than config/vtables.txt records for retail. The objects are those of the running check (the
+    gate's own, never build/obj's leftovers). A plain or nested class pairs with its ledger line by name. A template
+    instance or a multiply-inheriting class's vtable pairs by the retail address the comparison placed its symbol at
+    (`placed`), and only when the ledger's name agrees with the symbol's class or template name: an address voted by
+    a misaligned function never names another class's vtable. The key is the C++ class name where the symbol spells
+    it, else the symbol's class encoding; vtable_findings says which functions a key covers."""
     import coff
     import decomp
-    _vtable_cache = {}
+    objdir = objdir or _vtable_objdir or decomp.BUILD / "obj"
+    placed = placed if placed is not None else _vtable_placed
+    memo = (str(objdir), id(placed))
+    if memo in _vtable_cache:
+        return _vtable_cache[memo]
+    out = _vtable_cache[memo] = {}
     path = decomp.ROOT / VTABLES_FILE
     if not path.exists():
-        return _vtable_cache
-    want = {}
+        return out
+    by_name, by_addr = {}, {}
     for line in path.read_text(encoding="utf-8").splitlines():
         m = re.match(r"^\s*(.+?)\s+(0x[0-9A-Fa-f]+)\s+(\d+)\s*(?:#|$)", line)
         if m:
-            want[m.group(1)] = int(m.group(3))
-    objdir = decomp.BUILD / "obj"
-    for obj in objdir.rglob("*.obj") if objdir.exists() else ():
+            by_name[m.group(1)] = int(m.group(3))
+            by_addr[int(m.group(2), 16)] = (m.group(1), int(m.group(3)))
+    for obj in sorted(objdir.rglob("*.obj")) if objdir.exists() else ():
         o = decomp.load_coff(obj)
         for s in o.symbols.values():
-            m = re.fullmatch(r"\?\?_7(\w+)@@6B@", s.name)
-            if not m or not s.defined or m.group(1) not in want:
+            if not s.name.startswith("??_7") or not s.defined:
                 continue
+            cls = vtable_class(s.name)
+            if cls is None:
+                continue
+            enc, kind, name = cls
+            if kind in ("plain", "nested"):
+                if name not in by_name:
+                    continue
+                key, want = name, by_name[name]
+            else:
+                listed = by_addr.get((placed or {}).get(s.name))
+                if listed is None:
+                    continue
+                # the ledger's line must be this class's: its own name, or the template's name before the arguments
+                base = name if kind == "secondary" else re.match(r"\?\$(\w+?)@", enc).group(1)
+                if listed[0].split("<")[0] != base:
+                    continue
+                key, want = (name if kind == "secondary" else enc), listed[1]
             sec = o.section(s.section)
             if not sec.flags & coff.SCN_LNK_COMDAT:
                 continue   # only a COMDAT section holds exactly one vtable, so only it gives the slot count
             slots = (sec.size - s.value) // 4
-            if slots != want[m.group(1)]:
-                _vtable_cache[m.group(1)] = "vtable has %d slots, retail %d (%s, %s)" % (
-                    slots, want[m.group(1)], VTABLES_FILE, obj.relative_to(objdir).as_posix())
-    return _vtable_cache
+            if slots != want:
+                out[key] = ("vtable has %d slots, retail %d (%s, %s)" % (
+                    slots, want, VTABLES_FILE, obj.relative_to(objdir).as_posix()), enc)
+    return out
+
+
+def vtable_findings(entry):
+    """The R13 problems of the entry's class: by the name's prefix, or, for a template instance (whose members share
+    one C++ name across instances), by the class encoding inside the function's own decorated name."""
+    out = []
+    symbol = _entry_symbols.get(entry.addr) or entry.decorated or ""
+    for key, (why, enc) in sorted(vtable_mismatches().items()):
+        if enc.startswith("?$"):
+            if ("@" + enc + "@@") in symbol:
+                out.append(why)
+        elif entry.name and entry.name.startswith(key + "::"):
+            out.append(why)
+    return out
 
 
 def warm_active_lines(paths):
@@ -491,7 +739,8 @@ def warm_active_lines(paths):
             _active_cache[key] = lines
 
 
-RESULT_CACHE = "rulecache.pkl"   # in build/: check_function's findings by a digest of everything it reads
+RESULT_CACHE = "rulecache.pkl"   # in build/: the former single-file store, removed on the first sharded write
+RESULT_CACHE_DIR = "rulecache"   # in build/: check_function's findings by a digest of everything it reads, sharded
 _digest_memo = {}
 
 
@@ -518,30 +767,53 @@ def result_key(entry, mod, dup):
         header_window(entry), definition_line(entry),
         _memo_digest("dup", lambda: repr(sorted((n, sorted(f for fs in files.values() for f in fs))
                                                 for n, files in dup.items()))),
-        sorted((c, w) for c, w in vtable_mismatches().items() if entry.name and entry.name.startswith(c + "::")),
+        vtable_findings(entry),
     )
     return hashlib.sha1(repr(parts).encode("latin-1", "replace")).hexdigest()
 
 
-def check_units(units, cache=True):
+def check_units(units, cache=True, objdir=None, placed=None):
     """{address: findings} for every annotated function of the units. With cache, a function whose inputs are all
     unchanged (result_key) takes its findings from build/rulecache.pkl, and the active lines come from
-    build/objcache; the gate checks everything afresh."""
-    global USE_CACHE
+    build/objcache; the gate checks everything afresh. objdir is where the units' objects were compiled (R13 reads
+    their vtables: the gate passes its own directory), placed the comparison's {COMDAT name: retail address}."""
+    global USE_CACHE, _vtable_objdir, _vtable_placed
     import decomp
     USE_CACHE = cache
+    _vtable_objdir, _vtable_placed = objdir, placed
+    if not cache:
+        _vtable_cache.clear()
+    _entry_symbols.clear()
+    for u in units.values():
+        for e in u.entries:
+            # the standalone checker's units carry no objects: its template members go by their annotation's name
+            sym = getattr(u, "symbols", {}).get(e.addr) if e.kind == "FUNCTION" else None
+            if sym is not None:
+                _entry_symbols[e.addr] = sym.name
     dup = cached_type_definitions(decomp.ROOT) if cache else type_definitions(decomp.ROOT)
     warm_active_lines(e.path for u in units.values() for e in u.entries if e.kind == "FUNCTION")
-    store_path = decomp.BUILD / RESULT_CACHE
-    store = {}
-    if cache and store_path.exists():
-        try:
-            with open(store_path, "rb") as f:
-                store = pickle.load(f)
-        except Exception:
-            store = {}   # unreadable: check everything again
+    # build/rulecache/<xx>.pkl: the store in 256 shards by the key's first byte, each loaded on first use and
+    # written back only when one of its entries changed, so an edit to one function rewrites a few hundred KB, not
+    # the whole store (the single rulecache.pkl it replaces grew past 150 MB and was rewritten on every build)
+    store_dir = decomp.BUILD / RESULT_CACHE_DIR
+    shards = {}
+    dirty = set()
+
+    def shard(key):
+        name = key[:2]
+        if name not in shards:
+            data = {}
+            path = store_dir / (name + ".pkl")
+            if path.exists():
+                try:
+                    with open(path, "rb") as f:
+                        data = pickle.load(f)
+                except Exception:
+                    data = {}   # unreadable: check its functions again
+            shards[name] = data
+        return name, shards[name]
+
     today = int(time.time() // 86400)
-    touched = False
     findings = {}
     src = decomp.ROOT / "src"
     for u in units.values():
@@ -557,24 +829,34 @@ def check_units(units, cache=True):
                 mod = unit_mod
             if cache:
                 key = result_key(e, mod, dup)
+                name, store = shard(key)
                 hit = store.get(key)
                 if hit is None:
                     hit = store[key] = [today, check_function(e, mod, dup)]
-                    touched = True
+                    dirty.add(name)
                 elif hit[0] != today:
                     hit[0] = today
-                    touched = True
+                    dirty.add(name)
                 f = copy.deepcopy(hit[1])   # the rows carry their findings; the store keeps its own
             else:
                 f = check_function(e, mod, dup)
             if f:
                 findings[e.addr] = f
-    if cache and touched:
-        store = {k: v for k, v in store.items() if v[0] >= today - 14}   # the cache prunes by last use
-        tmp = store_path.with_suffix(".tmp%d" % os.getpid())
-        with open(tmp, "wb") as f:
-            pickle.dump(store, f, pickle.HIGHEST_PROTOCOL)
-        os.replace(tmp, store_path)
+    if cache and dirty:
+        store_dir.mkdir(parents=True, exist_ok=True)
+        for name in sorted(dirty):
+            store = {k: v for k, v in shards[name].items() if v[0] >= today - 14}   # the cache prunes by last use
+            path = store_dir / (name + ".pkl")
+            tmp = path.with_suffix(".tmp%d" % os.getpid())
+            with open(tmp, "wb") as f:
+                pickle.dump(store, f, pickle.HIGHEST_PROTOCOL)
+            os.replace(tmp, path)
+        old = decomp.BUILD / RESULT_CACHE
+        if old.exists():
+            try:
+                old.unlink()   # the single-file store this replaces
+            except OSError:
+                pass
     return findings
 
 
@@ -582,12 +864,22 @@ SWIG_CONSTANT = re.compile(r"^\s*#\s*define\s+((?:ET|WC|MWT|GET)_[A-Z0-9_]+)\b",
 STATIC_HELPER = re.compile(r"^static\s+(?:inline\s+)?[\w\s\*&:<>,]+?\b(\w+)\s*\([^)]*\)\s*(?:const\s*)?\{", re.M)
 
 
+PAD_NAME = r"(?:_?pad\d*|padding\d*|dummy\d*|filler\d*)"
+PAD_MEMBER = re.compile(r"^	[A-Za-z_][\w 	\*]*(" + PAD_NAME + r")\s*(?:\[[^\]]*\])?\s*;")   # one tab: a class's member
+PAD_VIRTUAL = re.compile(r"virtual[^;(]*(" + PAD_NAME + r")\s*\(", re.I)
+FILE_EXTERN = re.compile(r"^extern(?!\s*\")[^=;(]*;")   # a declaration: no initialiser, not a function, no linkage spec
+
+
 def file_findings(root, selected_units):
     """Findings that belong to files rather than functions: (path, line, rule, text), all advisory.
 
     - R11: a SWIG constant (ET_, WC_, MWT_, GET_) defined in a .cpp instead of its class header, or defined in more
       than one file.
-    - R16: a file-static helper whose body is identical in two units: the original had one inline in a header."""
+    - R16: a file-static helper whose body is identical in two units: the original had one inline in a header.
+    - R17: `volatile` in a header without its `// volatile: <evidence>` note; a member named as padding.
+    - R13: a virtual named as padding. R2: a global declared `extern` at file scope in a .cpp, outside its header.
+    The last three rows are what the catalogue asks of members, globals and vtables: no function owns the line, so
+    they are listed per file for the reviewer."""
     files = [p for p in (root / "src" / "game").rglob("*") if p.suffix in (".h", ".cpp")]
     files += [p for p in (root / "src" / "netimmerse").rglob("*") if p.suffix in (".h", ".cpp")]
 
@@ -608,6 +900,18 @@ def file_findings(root, selected_units):
             if p.suffix == ".cpp" and wanted(p):
                 out.append((p, line, "R11", "SWIG constant %s defined in a .cpp: declare it in its class header"
                             % m.group(1)))
+        if wanted(p):
+            code_lines = strip_strings(strip_comments(text)).splitlines()
+            raw = text.splitlines()
+            for n, l in enumerate(code_lines, 1):
+                if p.suffix == ".h" and VOLATILE.search(l) and not VOLATILE_NOTE.search(raw[n - 1]):
+                    out.append((p, n, "R17", "volatile without a '// volatile: <evidence>' note: " + l.strip()))
+                if p.suffix == ".h" and PAD_MEMBER.match(l):
+                    out.append((p, n, "R17", "member named as padding: " + l.strip()))
+                if PAD_VIRTUAL.search(l):
+                    out.append((p, n, "R13", "virtual named as padding: " + l.strip()))
+                if p.suffix == ".cpp" and FILE_EXTERN.match(l):
+                    out.append((p, n, "R2", "global declared extern outside its header: " + l.strip()))
         if p.suffix != ".cpp":
             continue
         for m in STATIC_HELPER.finditer(text):
@@ -649,6 +953,14 @@ def main(selected):
         u.name, u.entries = name, decomp.scan(name, path)
         if u.entries:
             units[name] = u
+    # Functions defined in headers are checked too (the build checks them under the unit they bind to): all of them
+    # in a full run, those bound to a selected unit otherwise.
+    chosen = [re.sub(r"\.(c|cpp)$", "", re.sub(r"^src/", "", s.replace("\\", "/"))) for s in selected]
+    u = U()
+    u.name = "(headers)"
+    u.entries = [e for e in decomp.header_entries() if not selected or e.bind in chosen]
+    if u.entries:
+        units[u.name] = u
     findings = check_units(units)
     nmatch = nadv = npatched = 0
     patched = []

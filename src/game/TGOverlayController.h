@@ -34,15 +34,21 @@ class NiRawImageData;
 
 /*
 ================
-TGOverlayRun
+RLEData
 
 One run of an overlay's pixels: where the run starts in the face image
 and in the overlay's packed pixels, and how many pixels it covers, all in
 pixels. Six bytes (the overlay's run array is 6 bytes per run). The
-struct and member names are invented.
+struct's name is DamageTool.exe's (NiTList<struct RLEData>, in the
+controller's object there); the member names are invented. It has an
+empty constructor: the item block of its list (0x458710, and DamageTool's
+copy 0x41FEC0) is NULL-tested after the new, as no list of pointers is
+(0x7C9530 and DamageTool's 0x49FEE0), so Build allocates its run array as
+raw bytes (retail's new there is untested).
 ================
 */
-struct TGOverlayRun {
+struct RLEData {
+							RLEData() {}
 	unsigned short			destStart;		// the first pixel of the face image
 	unsigned short			sourceStart;	// the first pixel of the packed pixels
 	unsigned short			length;			// pixels
@@ -50,20 +56,21 @@ struct TGOverlayRun {
 
 /*
 ================
-TGOverlayImage
+TGImageOverlay
 
 An overlay: the runs of pixels in which its image file differs from the
 face, with those pixels packed one run after another. A NetImmerse object
 without an NiRTTI of its own (its vtable 0x88B924 returns NiObject's).
-0x18 bytes (TGOverlayController::AddImage allocates it). The class and
-member names are invented.
+0x18 bytes (TGOverlayController::AddOverlay allocates it). The class's
+name is DamageTool.exe's (??0TGImageOverlay, 0x41EEA0, with Apply and
+Build); the member names are invented.
 ================
 */
-// FUNCTION: STBC 0x4575C0 ??_GTGOverlayImage@@UAEPAXI@Z @game/TGOverlayController
-class TGOverlayImage : public NiObject {
+// FUNCTION: STBC 0x4575C0 ??_GTGImageOverlay@@UAEPAXI@Z @game/TGOverlayController
+class TGImageOverlay : public NiObject {
 public:
-							TGOverlayImage();
-	virtual					~TGOverlayImage();
+							TGImageOverlay();
+	virtual					~TGImageOverlay();
 
 	// copies the overlay's pixels into an image of the face's size
 	void					Apply( NiRawImageData *dest );
@@ -74,7 +81,7 @@ public:
 protected:
 	unsigned int			pixelStride;	// 0x08 bytes per pixel
 	unsigned int			runCount;		// 0x0C
-	TGOverlayRun *			runs;			// 0x10 heap block of runCount runs
+	RLEData *			runs;			// 0x10 heap block of runCount runs
 	unsigned char *			pixels;			// 0x14 heap block of the runs' pixels
 };
 
@@ -89,29 +96,35 @@ public:
 
 	// Takes an image (or, without one, the image file) as the face image and
 	// keeps a copy of its pixels; returns the face image, NULL when neither
-	// is given or the file can't be read (invented name).
-	NiImage *				SetImage( NiImage *newImage, char *file );
+	// is given or the file can't be read. The name is DamageTool.exe's
+	// (AttachTargetImage( NiImage * ), 0x41F430); retail's takes the file
+	// too (ret 8).
+	NiImage *				AttachTargetImage( NiImage *newImage, char *file );
 
 	// Reads the image file and files it under the name as an overlay of the
 	// face image; returns the overlay, NULL when the file can't be read or
-	// there is no face image yet (invented name).
-	TGOverlayImage *		AddImage( char *name, char *file );
+	// there is no face image yet (DamageTool.exe's
+	// AddOverlay( const char *, const char * ), 0x41F630).
+	TGImageOverlay *		AddOverlay( const char *name, const char *file );
 
-	// restores the face image's pristine pixels (invented name)
-	void					ResetImage();
+	// restores the face image's pristine pixels (DamageTool.exe 0x41F790)
+	void					BeginOverlay();
 
-	// copies the named overlay's pixels into the face image (invented name)
-	void					ShowOverlay( const char *name );
+	// copies the named overlay's pixels into the face image (DamageTool.exe
+	// 0x41F7B0)
+	void					ApplyOverlay( const char *name );
 
-	// tells the face image its pixels changed (invented name)
-	bool					UpdateImage();
+	// tells the face image its pixels changed (DamageTool.exe's
+	// EndOverlay( void ), 0x41F8C0; retail's tail call jumps to the image's
+	// slot, the same code for either return type)
+	void					EndOverlay();
 
 	static const NiRTTI		rtti;
 
 protected:
 	NiPointer<NiImage>		image;			// 0x08 the face image
 	NiPointer<NiRawImageData>	baseImage;	// 0x0C the face image's pixels before any overlay
-	NiTStringMap<NiPointer<TGOverlayImage> >	overlays;	// 0x10 by name
+	NiTStringMap<NiPointer<TGImageOverlay> >	overlays;	// 0x10 by name
 };
 
 #endif /* !__TGOVERLAYCONTROLLER_H__ */

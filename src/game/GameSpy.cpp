@@ -48,10 +48,10 @@
 // FUNCTION: STBC 0x0069b5f0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0069b600 _$E61
-// FUNCTION: STBC 0x0069b610 _$E60
-// FUNCTION: STBC 0x0069b620 _$E65
-// FUNCTION: STBC 0x0069b630 _$E64
+// FUNCTION: STBC 0x0069b600 _$E68
+// FUNCTION: STBC 0x0069b610 _$E67
+// FUNCTION: STBC 0x0069b620 _$E72
+// FUNCTION: STBC 0x0069b630 _$E71
 // FUNCTION: STBC 0x0069b640 _$E76
 // FUNCTION: STBC 0x0069b650 _$E75
 // FUNCTION: STBC 0x0069b660 _$E80
@@ -60,14 +60,14 @@
 // FUNCTION: STBC 0x0069b690 _$E83
 // FUNCTION: STBC 0x0069b6a0 _$E88
 // FUNCTION: STBC 0x0069b6b0 _$E87
-// FUNCTION: STBC 0x0069b6c0 _$E212
-// FUNCTION: STBC 0x0069b6d0 _$E211
-// FUNCTION: STBC 0x0069b6e0 _$E154
-// FUNCTION: STBC 0x0069b6f0 _$E153
-// FUNCTION: STBC 0x0069b700 _$E167
-// FUNCTION: STBC 0x0069b710 _$E166
-// FUNCTION: STBC 0x0069b720 _$E217
-// FUNCTION: STBC 0x0069b730 _$E216
+// FUNCTION: STBC 0x0069b6c0 _$E110
+// FUNCTION: STBC 0x0069b6d0 _$E109
+// FUNCTION: STBC 0x0069b6e0 _$E117
+// FUNCTION: STBC 0x0069b6f0 _$E116
+// FUNCTION: STBC 0x0069b700 _$E130
+// FUNCTION: STBC 0x0069b710 _$E129
+// FUNCTION: STBC 0x0069b720 _$E135
+// FUNCTION: STBC 0x0069b730 _$E134
 // FUNCTION: STBC 0x0069b740 _$E222
 // FUNCTION: STBC 0x0069b750 _$E221
 // FUNCTION: STBC 0x0069b760 _$E226
@@ -76,28 +76,28 @@
 // FUNCTION: STBC 0x0069b790 _$E229
 // FUNCTION: STBC 0x0069b7a0 _$E237
 // FUNCTION: STBC 0x0069b7b0 _$E236
-// FUNCTION: STBC 0x0069b7c0 _$E262
-// FUNCTION: STBC 0x0069b7d0 _$E261
-// FUNCTION: STBC 0x0069b7e0 _$E266
-// FUNCTION: STBC 0x0069b7f0 _$E265
-// FUNCTION: STBC 0x0069b800 _$E112
-// FUNCTION: STBC 0x0069b810 _$E111
+// FUNCTION: STBC 0x0069b7c0 _$E259
+// FUNCTION: STBC 0x0069b7d0 _$E258
+// FUNCTION: STBC 0x0069b7e0 _$E263
+// FUNCTION: STBC 0x0069b7f0 _$E262
+// FUNCTION: STBC 0x0069b800 _$E140
+// FUNCTION: STBC 0x0069b810 _$E139
 // FUNCTION: STBC 0x0069b820 _$E248
 // FUNCTION: STBC 0x0069b830 _$E247
-// FUNCTION: STBC 0x0069b840 _$E255
-// FUNCTION: STBC 0x0069b850 _$E254
-// FUNCTION: STBC 0x0069b860 _$E278
-// FUNCTION: STBC 0x0069b870 _$E277
+// FUNCTION: STBC 0x0069b840 _$E252
+// FUNCTION: STBC 0x0069b850 _$E251
+// FUNCTION: STBC 0x0069b860 _$E275
+// FUNCTION: STBC 0x0069b870 _$E274
 // FUNCTION: STBC 0x0069b880 _$E282
 // FUNCTION: STBC 0x0069b890 _$E281
 // FUNCTION: STBC 0x0069b8a0 _$E322
 // FUNCTION: STBC 0x0069b8b0 _$E321
 // FUNCTION: STBC 0x0069b8c0 _$E328
 // FUNCTION: STBC 0x0069b8d0 _$E327
-// FUNCTION: STBC 0x0069b8e0 _$E270
-// FUNCTION: STBC 0x0069b8f0 _$E269
-// FUNCTION: STBC 0x0069b900 _$E274
-// FUNCTION: STBC 0x0069b910 _$E273
+// FUNCTION: STBC 0x0069b8e0 _$E267
+// FUNCTION: STBC 0x0069b8f0 _$E266
+// FUNCTION: STBC 0x0069b900 _$E271
+// FUNCTION: STBC 0x0069b910 _$E270
 // FUNCTION: STBC 0x0069b920 _$E286
 // FUNCTION: STBC 0x0069b930 _$E285
 // FUNCTION: STBC 0x0069b940 _$E290
@@ -114,12 +114,12 @@
 // FUNCTION: STBC 0x0069b9f0 _$E309
 // FUNCTION: STBC 0x0069ba30 _$E314
 // FUNCTION: STBC 0x0069ba40 _$E313
-// FUNCTION: STBC 0x0069ba50 _$E117
-// FUNCTION: STBC 0x0069ba60 _$E116
+// FUNCTION: STBC 0x0069ba50 _$E145
+// FUNCTION: STBC 0x0069ba60 _$E144
 // FUNCTION: STBC 0x0069ba70 _$E318
 // FUNCTION: STBC 0x0069ba80 _$E317
-// FUNCTION: STBC 0x0069ba90 _$E122
-// FUNCTION: STBC 0x0069baa0 _$E121
+// FUNCTION: STBC 0x0069ba90 _$E150
+// FUNCTION: STBC 0x0069baa0 _$E149
 // FUNCTION: STBC 0x0069bab0 _$E332
 // FUNCTION: STBC 0x0069bac0 _$E331
 // FUNCTION: STBC 0x0069bad0 _$E336
@@ -128,42 +128,42 @@
 // FUNCTION: STBC 0x0069bb00 _$E339
 // FUNCTION: STBC 0x0069bb10 _$E344
 // FUNCTION: STBC 0x0069bb20 _$E343
-// FUNCTION: STBC 0x0069bb30 _$E131
-// FUNCTION: STBC 0x0069bb40 _$E130
+// FUNCTION: STBC 0x0069bb30 _$E159
+// FUNCTION: STBC 0x0069bb40 _$E158
 // FUNCTION: STBC 0x0069bb50 _$E348
 // FUNCTION: STBC 0x0069bb60 _$E347
 // FUNCTION: STBC 0x0069bb70 _$E352
 // FUNCTION: STBC 0x0069bb80 _$E351
 // FUNCTION: STBC 0x0069bb90 _$E356
 // FUNCTION: STBC 0x0069bba0 _$E355
-// FUNCTION: STBC 0x0069bbb0 _$E137
-// FUNCTION: STBC 0x0069bbc0 _$E136
-// FUNCTION: STBC 0x0069bbd0 _$E142
-// FUNCTION: STBC 0x0069bbe0 _$E141
-// FUNCTION: STBC 0x0069bbf0 _$E172
-// FUNCTION: STBC 0x0069bc00 _$E171
+// FUNCTION: STBC 0x0069bbb0 _$E165
+// FUNCTION: STBC 0x0069bbc0 _$E164
+// FUNCTION: STBC 0x0069bbd0 _$E170
+// FUNCTION: STBC 0x0069bbe0 _$E169
+// FUNCTION: STBC 0x0069bbf0 _$E180
+// FUNCTION: STBC 0x0069bc00 _$E179
 // FUNCTION: STBC 0x0069bc10 _$E360
 // FUNCTION: STBC 0x0069bc20 _$E359
-// FUNCTION: STBC 0x0069bc30 _$E177
-// FUNCTION: STBC 0x0069bc40 _$E176
+// FUNCTION: STBC 0x0069bc30 _$E185
+// FUNCTION: STBC 0x0069bc40 _$E184
 // FUNCTION: STBC 0x0069bc50 _$E364
 // FUNCTION: STBC 0x0069bc60 _$E363
 // FUNCTION: STBC 0x0069bc70 _$E368
 // FUNCTION: STBC 0x0069bc80 _$E367
-// FUNCTION: STBC 0x0069bc90 _$E182
-// FUNCTION: STBC 0x0069bca0 _$E181
+// FUNCTION: STBC 0x0069bc90 _$E190
+// FUNCTION: STBC 0x0069bca0 _$E189
 // FUNCTION: STBC 0x0069bcb0 _$E372
 // FUNCTION: STBC 0x0069bcc0 _$E371
-// FUNCTION: STBC 0x0069bcd0 _$E147
-// FUNCTION: STBC 0x0069bce0 _$E146
+// FUNCTION: STBC 0x0069bcd0 _$E175
+// FUNCTION: STBC 0x0069bce0 _$E174
 // FUNCTION: STBC 0x0069bcf0 _$E376
 // FUNCTION: STBC 0x0069bd00 _$E375
 // FUNCTION: STBC 0x0069bd10 _$E380
 // FUNCTION: STBC 0x0069bd20 _$E379
-// FUNCTION: STBC 0x0069bd30 _$E187
-// FUNCTION: STBC 0x0069bd40 _$E186
-// FUNCTION: STBC 0x0069bd50 _$E192
-// FUNCTION: STBC 0x0069bd60 _$E191
+// FUNCTION: STBC 0x0069bd30 _$E195
+// FUNCTION: STBC 0x0069bd40 _$E194
+// FUNCTION: STBC 0x0069bd50 _$E200
+// FUNCTION: STBC 0x0069bd60 _$E199
 // FUNCTION: STBC 0x0069bd70 _$E384
 // FUNCTION: STBC 0x0069bd80 _$E383
 // FUNCTION: STBC 0x0069bd90 _$E388
@@ -180,20 +180,24 @@
 // FUNCTION: STBC 0x0069be40 _$E407
 // FUNCTION: STBC 0x0069be50 _$E412
 // FUNCTION: STBC 0x0069be60 _$E411
-// FUNCTION: STBC 0x0069be70 _$E197
-// FUNCTION: STBC 0x0069be80 _$E196
+// FUNCTION: STBC 0x0069be70 _$E205
+// FUNCTION: STBC 0x0069be80 _$E204
 // FUNCTION: STBC 0x0069be90 _$E416
 // FUNCTION: STBC 0x0069bea0 _$E415
-// FUNCTION: STBC 0x0069beb0 _$E202
-// FUNCTION: STBC 0x0069bec0 _$E201
-// FUNCTION: STBC 0x0069bed0 _$E207
-// FUNCTION: STBC 0x0069bee0 _$E206
+// FUNCTION: STBC 0x0069beb0 _$E210
+// FUNCTION: STBC 0x0069bec0 _$E209
+// FUNCTION: STBC 0x0069bed0 _$E215
+// FUNCTION: STBC 0x0069bee0 _$E214
 // FUNCTION: STBC 0x0069bef0 _$E420
 // FUNCTION: STBC 0x0069bf00 _$E419
 // FUNCTION: STBC 0x0069bf10 _$E425
 // FUNCTION: STBC 0x0069bf20 _$E424
 // FUNCTION: STBC 0x0069bf30 _$E429
 // FUNCTION: STBC 0x0069bf40 _$E428
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x0069ba00 _$E491
+// FUNCTION: STBC 0x0069ba20 _$E490
 
 /*
 ================
@@ -444,7 +448,7 @@ void GameSpy::InfoCallback( char *outbuf, int maxlen ) {
 	char keyValue[200];
 	TGString gameName;
 	( (MultiplayerWindow *)window )->GetGameName( &gameName );
-	char *name = gameName.Unknown6F56F0();
+	char *name = gameName.GetCString();
 	if ( password ) {
 		sprintf( keyValue, "\\hostname\\*%s", name );
 	} else {
@@ -464,7 +468,7 @@ void GameSpy::InfoCallback( char *outbuf, int maxlen ) {
 		sprintf( keyValue, "\\mapname\\%s", g_kVarManager.GetStringVariable( "Multiplayer", "Mission" ) );
 	} else {
 		// BUG: the short name's reference is never released
-		char *mapName = ( (TGString *)PyEmbed::GetObjectPointer( shortName ) )->Unknown6F56F0();
+		char *mapName = ( (TGString *)PyEmbed::GetObjectPointer( shortName ) )->GetCString();
 		sprintf( keyValue, "\\mapname\\%s", mapName );
 		delete mapName;
 	}
@@ -542,16 +546,19 @@ server sends "Dedicated Server" for its own player.
 ================
 */
 // FUNCTION: STBC 0x0069ca60
-// DRAFT: retail keeps the host-and-client branch apart from the other players' (ours merges their tails) and reads the count through the player list's address
 void GameSpy::PlayersCallback( char *outbuf, int maxlen ) {
 	MultiplayerGame *game = MultiplayerGame::Cast( Game::GetCurrentGame() );
 	TGNetwork *network = g_kUtopiaModule.GetNetwork();
-	if ( game == NULL || network == NULL || network->GetPlayerList() == NULL ) {
+	if ( game == NULL || network == NULL ) {
+		return;
+	}
+	TGPlayerList *playerList = network->GetPlayerList();
+	if ( playerList == NULL ) {
 		return;
 	}
 
 	char keyValue[160];
-	int numPlayers = network->GetPlayerList()->GetNumPlayers();
+	int numPlayers = playerList->GetNumPlayers();
 	int playerIndex = 0;
 	for ( int i = 0; i < numPlayers; i++ ) {
 		TGNetPlayer *player = network->GetPlayerList()->GetPlayerAtIndex( i );
@@ -562,8 +569,8 @@ void GameSpy::PlayersCallback( char *outbuf, int maxlen ) {
 			if ( player->GetNetID() == network->GetLocalID() ) {
 				if ( g_kUtopiaModule.IsHost() && g_kUtopiaModule.IsClient() ) {
 					if ( player->GetName() != NULL ) {
-						char *cName = player->GetName()->Unknown6F56F0();
-						sprintf( keyValue, "\player_%d\%s", playerIndex, cName );
+						char *cName = player->GetName()->GetCString();
+						sprintf( keyValue, "\\player_%d\\%s", playerIndex, cName );
 						delete cName;
 						strcat( outbuf, keyValue );
 						playerIndex++;
@@ -574,8 +581,8 @@ void GameSpy::PlayersCallback( char *outbuf, int maxlen ) {
 					if ( database != NULL ) {
 						TGString *dedicated = database->GetString( "Dedicated Server" );
 						if ( dedicated != NULL ) {
-							char *cName = dedicated->Unknown6F56F0();
-							sprintf( keyValue, "\player_%d\%s", playerIndex, cName );
+							char *cName = dedicated->GetCString();
+							sprintf( keyValue, "\\player_%d\\%s", playerIndex, cName );
 							delete cName;
 							strcat( outbuf, keyValue );
 							playerIndex++;
@@ -584,8 +591,8 @@ void GameSpy::PlayersCallback( char *outbuf, int maxlen ) {
 				}
 			} else {
 				if ( player->GetName() != NULL ) {
-					char *cName = player->GetName()->Unknown6F56F0();
-					sprintf( keyValue, "\player_%d\%s", playerIndex, cName );
+					char *cName = player->GetName()->GetCString();
+					sprintf( keyValue, "\\player_%d\\%s", playerIndex, cName );
 					delete cName;
 					strcat( outbuf, keyValue );
 					playerIndex++;
@@ -597,8 +604,8 @@ void GameSpy::PlayersCallback( char *outbuf, int maxlen ) {
 			if ( database != NULL ) {
 				TGString *dedicated = database->GetString( "Dedicated Server" );
 				if ( dedicated != NULL ) {
-					char *cName = dedicated->Unknown6F56F0();
-					sprintf( keyValue, "\player_%d\%s", playerIndex, cName );
+					char *cName = dedicated->GetCString();
+					sprintf( keyValue, "\\player_%d\\%s", playerIndex, cName );
 					delete cName;
 					strcat( outbuf, keyValue );
 					playerIndex++;
@@ -617,7 +624,7 @@ Sets the mode the queries report from the event's string.
 */
 // FUNCTION: STBC 0x0069cc40
 void GameSpy::SetGameModeHandler( TGEvent *event ) {
-	if ( event->IsTypeOf( TGSTRINGEVENT_TYPE ) ) {
+	if ( event->IsTypeOf( CT_TG_STRING_EVENT ) ) {
 		char *mode = ( (TGStringEvent *)event )->GetCString();
 		strcpy( gameMode, mode );
 		delete mode;

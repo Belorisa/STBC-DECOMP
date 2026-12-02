@@ -46,7 +46,7 @@ class TGLocalizationDatabase;
 class TGObject;
 
 // GetObjType's value for a GraphicsMenu (the type its Cast checks).
-#define GRAPHICSMENU_TYPE		0x8118
+#define CT_GRAPHICS_MENU_MANAGER		0x8118
 
 // Event types (the SWIG constants of the App module).
 #define ET_GRAPHICS_DEVICE_CHANGE				0x8000B5
@@ -116,7 +116,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00552af0 ?GetObjType@GraphicsMenu@@UAEHXZ
-	virtual int		GetObjType( void ) { return GRAPHICSMENU_TYPE; }
+	virtual int		GetObjType( void ) { return CT_GRAPHICS_MENU_MANAGER; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x00552b60 ?GetClassName@GraphicsMenu@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "GraphicsMenu"; }
@@ -195,7 +195,7 @@ GraphicsMenu::IsTypeOf
 */
 // FUNCTION: STBC 0x00552b00
 inline bool GraphicsMenu::IsTypeOf( int type ) {
-	if ( type == GRAPHICSMENU_TYPE ) {
+	if ( type == CT_GRAPHICS_MENU_MANAGER ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );

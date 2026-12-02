@@ -50,15 +50,17 @@ class ObjectClass;
 class SetClass;
 class TGStream;
 
-// One image of a lens flare, as AddFlare gives it (invented name; the
-// meanings of the numbers are not recovered yet).
+// One image of a lens flare, as AddFlare gives it (invented name). The
+// member names follow the SDK script Tactical/LensFlares.py, whose comment
+// gives AddFlare's arguments as the number of wedges, the texture, the
+// position, the size and the optional frequency and amplitude of the wobble.
 struct LensFlareImage {
 	NiPointer<NiImage>	image;			// 0x00 from g_kImageManager by name
-	int					unknown04;		// 0x04 AddFlare's first argument
-	float				unknown08;		// 0x08
-	float				unknown0C;		// 0x0C
-	float				unknown10;		// 0x10
-	float				unknown14;		// 0x14
+	int					wedgeCount;		// 0x04 the wedges of the image's fan
+	float				position;		// 0x08 along the line: 0 at the source, 1 at the screen's centre, 2 as far again
+	float				size;			// 0x0C
+	float				frequency;		// 0x10 of the wobble (LensFlareController's rate)
+	float				amplitude;		// 0x14 of the wobble; 0 for none
 };
 
 /*
@@ -116,11 +118,11 @@ public:
 
 	// NiAVObject
 	virtual void	UpdateDownwardPass( float time );
-	virtual void	VirtualSlot35( NiCamera *camera );
+	virtual void	OnPreDisplay( NiCamera *camera );
 	virtual void	UpdateWorldBound();
 
 	// LensFlare::SetSource passes its source on (invented name).
-	void			SetSource( long sourceID_, int unknown130_ ) { sourceID = sourceID_; unknown130 = unknown130_; }
+	void			SetSource( long sourceID_, int sourceAxis_ ) { sourceID = sourceID_; sourceAxis = sourceAxis_; }
 
 protected:
 	// LensFlare::Build fills the per-flare values
@@ -129,12 +131,12 @@ protected:
 	NiPointer<NiMaterialProperty>	material;	// 0xE8 attached to the node (invented name)
 	SetClass *		set;					// 0xEC the constructor's argument (invented name)
 	NiPick			pick;					// 0xF0 (invented name)
-	float			unknown128;				// 0x128 1.0 after construction
-	float			unknown12C;				// 0x12C the time of the last UpdateDownwardPass
-	int				unknown130;				// 0x130 LensFlare::SetSource's second argument
+	float			occlusion;				// 0x128 1 hidden, 0 shown: OnPreDisplay steps it toward hidden while something is in the way (invented name); 1.0 after construction
+	float			lastUpdateTime;			// 0x12C the time of the last UpdateDownwardPass (invented name)
+	int				sourceAxis;				// 0x130 LensFlare::SetSource's second argument: the source's axis the flare lies along, 6 toward the source (the script's iDirection; invented name)
 	long			sourceID;				// 0x134 LensFlare::SetSource's object (invented name)
-	float *			unknown138;				// 0x138 owned: each image's AddFlare third argument
-	float *			unknown13C;				// 0x13C owned: each image's AddFlare fourth argument
+	float *			positions;				// 0x138 owned: each image's position (invented name)
+	float *			sizes;					// 0x13C owned: each image's size (invented name)
 };
 
 class LensFlare {
@@ -148,8 +150,8 @@ public:
 	void	AddFlare( int, char *, float, float, float, float );
 	void	Build( void );
 
-	bool			WriteToStream( TGStream *stream );		// invented name
-	bool			ReadFromStream( TGStream *stream );		// invented name
+	bool			Serialize( TGStream *stream );		// invented name
+	bool			UnSerialize( TGStream *stream );		// invented name
 	bool			FixUp( void );							// invented name
 
 	// Every lens flare (invented names).
@@ -161,9 +163,11 @@ public:
 protected:
 	NiTList<LensFlareImage *>	images;	// 0x00 owned, in AddFlare's order (invented name)
 	SetClass *			set;			// 0x18 an ID between the stream read and the fix-up (invented name)
-	int					unknown1C;		// 0x1C SetSource's second argument
+	int					sourceAxis;		// 0x1C SetSource's second argument, the script's iDirection (invented name)
 	long				sourceID;		// 0x20 SetSource's object (invented name)
-	NiPointer<LensFlareNode>	node;	// 0x24 the node Build makes (invented name)
+	// An object pointer: its unwinds reach 0x401EA0, the NiAVObject pointer's
+	// destructor (NiNode's child arrays').
+	NiPointer<NiAVObject>	node;	// 0x24 the LensFlareNode Build makes (invented name)
 };
 
 #endif /* !__LENSFLARE_H__ */

@@ -39,7 +39,7 @@ class TGObject;
 class TGStream;
 
 // GetObjType's value for an STTopLevelMenu.
-#define STTOPLEVELMENU_TYPE		0x80E4
+#define CT_ST_TOP_LEVEL_MENU		0x80E4
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x005380d0 ??_GSTTopLevelMenu@@UAEPAXI@Z
@@ -56,10 +56,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00538010 ?GetObjType@STTopLevelMenu@@UAEHXZ
-	virtual int		GetObjType( void ) { return STTOPLEVELMENU_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_TOP_LEVEL_MENU; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x00538090 ?GetClassName@STTopLevelMenu@@UAEPADXZ
@@ -83,8 +83,8 @@ public:
 	virtual float	GetDesiredHeight( void );
 	virtual TGRect	GetClientArea( void );
 	virtual void	ResizeToContents( bool layout = true );
-	virtual void	VirtualSlot113( void );
-	virtual void	VirtualSlot114( void );
+	virtual void	SizeTitleRow( void );
+	virtual void	PlaceTitleRow( void );
 
 	// Hides the menu and its menu pane and gives the focus back to the
 	// tactical control window.
@@ -126,7 +126,7 @@ protected:
 	void			ActivateFromMouse( TGMouseEvent *event );
 
 	bool			resizeSubpane;			// 0x5C
-	ObjectClass *	owner;					// 0x60 the object whose menu this is; an ID between ReadFromStream and PostFixUp
+	ObjectClass *	owner;					// 0x60 the object whose menu this is; an ID between UnSerialize and PostFixUp
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 	static STTopLevelMenu *		openMenu;
@@ -139,7 +139,7 @@ STTopLevelMenu::IsTypeOf
 */
 // FUNCTION: STBC 0x00538020
 inline bool STTopLevelMenu::IsTypeOf( int type ) {
-	if ( type == STTOPLEVELMENU_TYPE ) {
+	if ( type == CT_ST_TOP_LEVEL_MENU ) {
 		return true;
 	}
 	return STMenu::IsTypeOf( type );

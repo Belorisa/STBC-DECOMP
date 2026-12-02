@@ -40,7 +40,7 @@ bool STSubPane::ActivateSelection( void ) {
 	while ( pos ) {
 		TGUIObject *child = children.GetNext( pos );
 		if ( child == focus && ( child->GetFlags() & TGUIO_ENABLED ) ) {
-			if ( child->IsTypeOf( STMENU_TYPE ) ) {
+			if ( child->IsTypeOf( CT_ST_MENU ) ) {
 				STMenu *menu = (STMenu *)child;
 				menu->SendActivationEvent();
 				if ( !menu->IsOpened() ) {
@@ -49,7 +49,7 @@ bool STSubPane::ActivateSelection( void ) {
 				if ( menu->IsClickedOnce() ) {
 					menu->ClearClickedOnce();
 				}
-			} else if ( child->IsTypeOf( STBUTTON_TYPE ) ) {
+			} else if ( child->IsTypeOf( CT_ST_BUTTON ) ) {
 				( (STButton *)child )->SendActivationEvent();
 			}
 		}
@@ -59,12 +59,12 @@ bool STSubPane::ActivateSelection( void ) {
 
 /*
 ================
-STSubPane::WriteToStream
+STSubPane::Serialize
 ================
 */
 // FUNCTION: STBC 0x005344c0
-bool STSubPane::WriteToStream( TGStream *stream ) {
-	if ( !TGPane::WriteToStream( stream ) ) {
+bool STSubPane::Serialize( TGStream *stream ) {
+	if ( !TGPane::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteFloat( vertSpacing );
@@ -74,12 +74,12 @@ bool STSubPane::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-STSubPane::ReadFromStream
+STSubPane::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00534500
-bool STSubPane::ReadFromStream( TGStream *stream ) {
-	if ( !TGPane::ReadFromStream( stream ) ) {
+bool STSubPane::UnSerialize( TGStream *stream ) {
+	if ( !TGPane::UnSerialize( stream ) ) {
 		return false;
 	}
 	vertSpacing = stream->ReadFloat();

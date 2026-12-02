@@ -9,24 +9,24 @@
 #include "NiTriShape.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f3480 _$E30
+// FUNCTION: STBC 0x007f3480 _$E37
 // FUNCTION: STBC 0x007f3490 _$E45
 // FUNCTION: STBC 0x007f34a0 _$E49
 // FUNCTION: STBC 0x007f34d0 _$E53
 // FUNCTION: STBC 0x007f34e0 _$E57
-// FUNCTION: STBC 0x007f34f0 _$E181
-// FUNCTION: STBC 0x007f3500 _$E34
-// FUNCTION: STBC 0x007f3510 _$E123
-// FUNCTION: STBC 0x007f3520 _$E136
-// FUNCTION: STBC 0x007f3530 _$E186
+// FUNCTION: STBC 0x007f34f0 _$E79
+// FUNCTION: STBC 0x007f3500 _$E41
+// FUNCTION: STBC 0x007f3510 _$E86
+// FUNCTION: STBC 0x007f3520 _$E99
+// FUNCTION: STBC 0x007f3530 _$E104
 // FUNCTION: STBC 0x007f3540 _$E191
 // FUNCTION: STBC 0x007f3550 _$E195
 // FUNCTION: STBC 0x007f3560 _$E199
 // FUNCTION: STBC 0x007f3570 _$E206
 // FUNCTION: STBC 0x007f3580 _$E210
 // FUNCTION: STBC 0x007f3590 _$E218
-// FUNCTION: STBC 0x007f35a0 _$E225
-// FUNCTION: STBC 0x007f35b0 _$E229
+// FUNCTION: STBC 0x007f35a0 _$E222
+// FUNCTION: STBC 0x007f35b0 _$E226
 // FUNCTION: STBC 0x007f35c0 _$E233
 // FUNCTION: STBC 0x007f35d0 _$E237
 // FUNCTION: STBC 0x007f3600 _$E243
@@ -50,10 +50,10 @@ float NiTriShape::textureToleranceSquared;
 
 /*
 ================
-NiTriShape::Register
+NiTriShape::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7F1EF0 ?Register@NiTriShape@@SAHXZ
+// FUNCTION: STBC 0x7F1EF0 ?RegisterLoader@NiTriShape@@SAHXZ
 NiImplementRegister( NiTriShape )
 
 /*
@@ -126,11 +126,11 @@ void NiTriShape::GetModelTriangle( unsigned short index, NiPoint3 *&vertex0, NiP
 
 /*
 ================
-NiTriShape::GetTriangleIndices
+NiTriShape::GetPickInfo
 ================
 */
 // FUNCTION: STBC 0x7F2230
-void NiTriShape::GetTriangleIndices( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 ) const {
+void NiTriShape::GetPickInfo( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 ) {
 	unsigned short i0 = 3 * index;
 	unsigned short i1 = i0 + 1;
 	unsigned short i2 = i1 + 1;
@@ -150,15 +150,15 @@ Draws the shape unless the camera's sorter takes it, and counts it.
 // FUNCTION: STBC 0x7F2280
 void NiTriShape::Display( NiCamera *camera ) {
 	NiRender *renderer = camera->GetRenderer();
-	if ( !renderer->RegisterObject( this ) ) {
-		camera->UpdateActivePlanes();
-		renderer->VirtualSlot42( worldTranslate, worldRotate, worldScale );
-		renderer->VirtualSlot45( GetShapeData(), GetWorldBound() );
+	if ( !renderer->SortObject( this ) ) {
+		camera->UpdateRenderClipPlanes();
+		renderer->SetModelTransform( worldTranslate, worldRotate, worldScale );
+		renderer->RenderShape( GetShapeData(), GetWorldBound() );
 		if ( controllers ) {
-			controllers->VirtualSlot17();
+			controllers->DisplayComplete();
 		}
 		shapesDrawn++;
-		trianglesDrawn += ( (NiTriShapeData *)GetModelData() )->GetActiveTriangleCount();
+		trianglesDrawn += ( (NiTriShapeData *)GetPackedModelData() )->GetActiveTriangleCount();
 		verticesDrawn += GetShapeData()->GetActiveVertexCount();
 	}
 }
@@ -255,6 +255,7 @@ bool NiTriShape::RemoveDegenerateTriangles() {
 		// if the triangle doesn't have repeated vertices, keep it
 		if ( NonDegenerateTriangle( i ) ) {
 			if ( newPosition != i ) {
+				assert( newPosition + 3 <= i );
 				triList[newPosition] = triList[i];
 				triList[newPosition + 1] = triList[i + 1];
 				triList[newPosition + 2] = triList[i + 2];
@@ -264,10 +265,13 @@ bool NiTriShape::RemoveDegenerateTriangles() {
 		}
 	}
 
+	assert( 3 * newTriangles == newPosition );
+
 	// reallocate the triangle list if necessary
 	if ( newTriangles != GetShapeData()->GetTriangleCount() ) {
 		unsigned int newListLength = 3 * newTriangles;
 		unsigned short *newTriList = new unsigned short[newListLength];
+		assert( newTriList );
 		memcpy( newTriList, triList, newListLength * sizeof( newTriList[0] ) );
 
 		GetShapeData()->SetTriangleCount( newTriangles );
@@ -424,7 +428,9 @@ Gamebryo 1.2.2: NiGeometryData::IndexSort.
 void NiTriShape::IndexSort( unsigned short *&index0, unsigned short *&index1, unsigned char mask ) {
 	unsigned short vertexCount = GetShapeData()->GetVertexCount();
 	index0 = new unsigned short[vertexCount];
+	assert( index0 );
 	index1 = new unsigned short[vertexCount];
+	assert( index1 );
 
 	unsigned short i;
 	for ( i = 0; i < vertexCount; i++ ) {
@@ -531,11 +537,12 @@ Gamebryo 1.2.2: NiOptimize::RemoveUnusedVertices.
 // FUNCTION: STBC 0x7F2C70
 void NiTriShape::RemoveUnusedVertices( unsigned short **newToOld ) {
 	unsigned short vertexCount = GetShapeData()->GetVertexCount();
-	int *oldToNew = new int[vertexCount];
+	int *pOldToNew = new int[vertexCount];
+	assert( pOldToNew );
 
 	unsigned short v;
 	for ( v = 0; v < vertexCount; v++ ) {
-		oldToNew[v] = -1;
+		pOldToNew[v] = -1;
 	}
 
 	unsigned short newVertexCount = 0;
@@ -544,17 +551,18 @@ void NiTriShape::RemoveUnusedVertices( unsigned short **newToOld ) {
 	unsigned short *triList = GetTriList();
 	unsigned int i;
 	for ( i = 0; i < triListLength; i++ ) {
-		if ( oldToNew[triList[i]] == -1 ) {
-			oldToNew[triList[i]] = newVertexCount++;
+		if ( pOldToNew[triList[i]] == -1 ) {
+			pOldToNew[triList[i]] = newVertexCount++;
 		}
-		triList[i] = oldToNew[triList[i]];
+		triList[i] = pOldToNew[triList[i]];
 	}
 
 	if ( newToOld ) {
 		*newToOld = new unsigned short[newVertexCount];
+		assert( *newToOld );
 		for ( v = 0; v < vertexCount; v++ ) {
-			if ( oldToNew[v] != -1 ) {
-				( *newToOld )[oldToNew[v]] = v;
+			if ( pOldToNew[v] != -1 ) {
+				( *newToOld )[pOldToNew[v]] = v;
 			}
 		}
 	}
@@ -566,18 +574,18 @@ void NiTriShape::RemoveUnusedVertices( unsigned short **newToOld ) {
 		old[i] = oldVertices[i];
 	}
 
-	ReallocateVertexArrays( newVertexCount, oldToNew );
+	ReallocateVertexArrays( newVertexCount, pOldToNew );
 
 	for ( NiTimeController *controller = GetControllers(); controller; controller = controller->GetNext() ) {
 		NiSkinController *skinController = NiDynamicCast( NiSkinController, controller );
 		if ( skinController ) {
-			skinController->VirtualSlot20( vertexCount, 0, newVertexCount, oldToNew );
+			skinController->Collapse( vertexCount, 0, newVertexCount, pOldToNew );
 		}
 	}
 
 	// BUG: redundant: the copy goes to no controller and is freed unread
 	delete [] old;
-	delete [] oldToNew;
+	delete [] pOldToNew;
 }
 
 /*
@@ -644,13 +652,13 @@ void NiTriShape::ReallocateVertexArrays( unsigned short newVertexCount, int *map
 
 /*
 ================
-NiTriShape::VirtualSlot23
+NiTriShape::CreateOBB
 
 Builds the bounding box tree once, over the model and world vertices.
 ================
 */
 // FUNCTION: STBC 0x7F30D0
-void NiTriShape::VirtualSlot23( int unknown ) {
+void NiTriShape::CreateOBB( int unknown ) {
 	if ( !obbRoot ) {
 		obbRoot = new NiOBBRoot( GetTriangleCount(), GetTriList(), GetVertices(), GetWorldVertices(), unknown );
 		assert( obbRoot );
@@ -665,6 +673,7 @@ NiTriShape::CreateClone
 // FUNCTION: STBC 0x7F3160
 NiObject *NiTriShape::CreateClone() {
 	NiTriShape *clone = new NiTriShape;
+	assert( clone );
 	CopyMembers( clone );
 	return clone;
 }
@@ -692,15 +701,15 @@ void NiTriShape::ProcessClone( NiObject *clone ) {
 
 /*
 ================
-NiTriShape::CreateObject
+NiTriShape::CreateFromStream
 
 Creates the shape and loads it.
 ================
 */
 // FUNCTION: STBC 0x7F31F0
-void NiTriShape::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiTriShape::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiTriShape *shape = new NiTriShape;
-	stream.SetLoadRecord( new NiTriShapeLoadRecord );
+	stream.SetLoadRecord( new NiTriShape::LinkRecord );
 	shape->LoadBinary( stream );
 	object = shape;
 }

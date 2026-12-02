@@ -52,15 +52,16 @@ public:
 	virtual void			AddAlphaKey( float time, float alpha );
 	virtual void			AddSizeKey( float time, float size );
 
-	// the emitter's own slots (placeholder names)
-	virtual void			VirtualSlot34();
+	// the emitter's own slots (invented names, from what EmitterController's
+	// own versions do: Update calls 35 to 37 and 39, Stop and 34 call 38)
+	virtual void			AllocateParticles();
 	// moves the particle at the index on by the time step and colours and
 	// sizes it for the fraction of its life it has lived
-	virtual void			VirtualSlot35( int index, float time, float deltaTime, float lifeFraction );
-	virtual bool			VirtualSlot36( float time );
-	virtual void			VirtualSlot37( int index );
-	virtual void			VirtualSlot38();
-	virtual void			VirtualSlot39();
+	virtual void			UpdateParticle( int index, float time, float deltaTime, float lifeFraction );
+	virtual bool			EmitParticle( float time );
+	virtual void			RemoveParticle( int index );
+	virtual void			RemoveAllParticles();
+	virtual void			UpdateEmitPosition();
 
 							EmitterController( float lifeTime_, float emitLife_, float emitFrequency_, float emitVelocity_, float angleVariance_, NiAVObject *emitFrom_ );
 

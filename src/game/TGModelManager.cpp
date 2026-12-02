@@ -14,8 +14,8 @@
 #include "TGStream.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006c4700 _$E45
-// FUNCTION: STBC 0x006c4710 _$E44
+// FUNCTION: STBC 0x006c4700 _$E52
+// FUNCTION: STBC 0x006c4710 _$E51
 // FUNCTION: STBC 0x006c4720 _$E60
 // FUNCTION: STBC 0x006c4730 _$E59
 // FUNCTION: STBC 0x006c4740 _$E64
@@ -24,18 +24,18 @@
 // FUNCTION: STBC 0x006c47a0 _$E67
 // FUNCTION: STBC 0x006c47b0 _$E72
 // FUNCTION: STBC 0x006c47c0 _$E71
-// FUNCTION: STBC 0x006c47d0 _$E196
-// FUNCTION: STBC 0x006c47e0 _$E195
-// FUNCTION: STBC 0x006c47f0 _$E201
-// FUNCTION: STBC 0x006c4800 _$E200
+// FUNCTION: STBC 0x006c47d0 _$E94
+// FUNCTION: STBC 0x006c47e0 _$E93
+// FUNCTION: STBC 0x006c47f0 _$E119
+// FUNCTION: STBC 0x006c4800 _$E118
 // FUNCTION: STBC 0x006c4810 _$E210
 // FUNCTION: STBC 0x006c4820 _$E209
-// FUNCTION: STBC 0x006c4830 _$E49
-// FUNCTION: STBC 0x006c4840 _$E48
-// FUNCTION: STBC 0x006c4850 _$E138
-// FUNCTION: STBC 0x006c4860 _$E137
-// FUNCTION: STBC 0x006c4870 _$E151
-// FUNCTION: STBC 0x006c4880 _$E150
+// FUNCTION: STBC 0x006c4830 _$E56
+// FUNCTION: STBC 0x006c4840 _$E55
+// FUNCTION: STBC 0x006c4850 _$E101
+// FUNCTION: STBC 0x006c4860 _$E100
+// FUNCTION: STBC 0x006c4870 _$E114
+// FUNCTION: STBC 0x006c4880 _$E113
 // FUNCTION: STBC 0x006c4890 _$E206
 // FUNCTION: STBC 0x006c48a0 _$E205
 // FUNCTION: STBC 0x006c48b0 _$E214
@@ -81,16 +81,16 @@ TGModelManager::~TGModelManager( void ) {
 
 /*
 ================
-TGModelManager::Unknown6C3440
+TGModelManager::FindOrLoadModel
 
 A loaded model gains a user; a queued one is read to the end now;
 otherwise a new entry reads the file. The model goes to *model.
 ================
 */
-// FUNCTION: STBC 0x006c3440 ?Unknown6C3440@TGModelManager@@QAE_NPAD0PAPAVTGAnimNode@@0@Z
-bool TGModelManager::Unknown6C3440( char *file, char *name, TGAnimNode **model, char *texturePath ) {
+// FUNCTION: STBC 0x006c3440 ?FindOrLoadModel@TGModelManager@@QAE_NPAD0PAPAVTGAnimNode@@0@Z
+bool TGModelManager::FindOrLoadModel( char *file, char *name, TGAnimNode **model, char *texturePath ) {
 	// MATCH-PENDING: R17, exact only through the invented inline TGModelContainer::AddUser; its existence rests on the inline budget and the schedule alone, no outside evidence (user's ruling, 2026-11-22, as TGObject's sprintf helpers)
-	TGModelContainer *entry = entries.Get( file );
+	TGModelContainer *entry = entries.GetItem( file );
 	if ( entry != NULL ) {
 		entry->AddUser();
 		*model = entry->model;
@@ -136,7 +136,7 @@ TGModelManager::LoadModelIncremental
 // FUNCTION: STBC 0x006c37c0 ?LoadModelIncremental@TGModelManager@@QAEXPAD00@Z
 void TGModelManager::LoadModelIncremental( char *file, char *name, char *texturePath ) {
 	// MATCH-PENDING: R17, exact only through the invented inline TGModelContainer::AddUser; its existence rests on the inline budget and the schedule alone, no outside evidence (user's ruling, 2026-11-22, as TGObject's sprintf helpers)
-	TGModelContainer *entry = entries.Get( file );
+	TGModelContainer *entry = entries.GetItem( file );
 	if ( entry != NULL ) {
 		entry->AddUser();
 		return;
@@ -163,7 +163,7 @@ TGModelManager::IsModelLoaded
 */
 // FUNCTION: STBC 0x006c3900 ?IsModelLoaded@TGModelManager@@QAE_NPAD@Z
 bool TGModelManager::IsModelLoaded( char *file ) {
-	return entries.Get( file ) != NULL;
+	return entries.GetItem( file ) != NULL;
 }
 
 /*
@@ -176,7 +176,7 @@ Reads the model file, or adds a user to it when it is already loaded.
 // FUNCTION: STBC 0x006c3970 ?LoadModel@TGModelManager@@QAE_NPAD00@Z
 bool TGModelManager::LoadModel( char *file, char *name, char *texturePath ) {
 	TGAnimNode *model = NULL;
-	return Unknown6C3440( file, name, &model, texturePath );
+	return FindOrLoadModel( file, name, &model, texturePath );
 }
 
 /*
@@ -188,7 +188,7 @@ Takes a user off the model; the count stops at zero.
 */
 // FUNCTION: STBC 0x006c39a0 ?Unrefer@TGModelManager@@QAEXPAD@Z
 void TGModelManager::Unrefer( char *file ) {
-	TGModelContainer *entry = entries.Get( file );
+	TGModelContainer *entry = entries.GetItem( file );
 	if ( entry != NULL && entry->users > 0 ) {
 		entry->users--;
 	}
@@ -203,7 +203,7 @@ Adds a user to a model that has one.
 */
 // FUNCTION: STBC 0x006c3a10 ?Refer@TGModelManager@@QAEXPAD@Z
 void TGModelManager::Refer( char *file ) {
-	TGModelContainer *entry = entries.Get( file );
+	TGModelContainer *entry = entries.GetItem( file );
 	if ( entry != NULL && entry->users > 0 ) {
 		entry->AddUser();
 	}
@@ -218,7 +218,7 @@ Lets every user of the model go.
 */
 // FUNCTION: STBC 0x006c3a80 ?UnreferAll@TGModelManager@@QAEXPAD@Z
 void TGModelManager::UnreferAll( char *file ) {
-	TGModelContainer *entry = entries.Get( file );
+	TGModelContainer *entry = entries.GetItem( file );
 	if ( entry != NULL && entry->users > 0 ) {
 		entry->users = 0;
 	}
@@ -285,12 +285,12 @@ The model of the file, read first when it is not loaded.
 */
 // FUNCTION: STBC 0x006c3da0 ?GetModel@TGModelManager@@QAEPAVTGAnimNode@@PAD@Z
 TGAnimNode *TGModelManager::GetModel( char *file ) {
-	TGModelContainer *entry = entries.Get( file );
+	TGModelContainer *entry = entries.GetItem( file );
 	if ( entry != NULL ) {
 		return entry->model;
 	}
 	TGAnimNode *model;
-	Unknown6C3440( file, NULL, &model, NULL );
+	FindOrLoadModel( file, NULL, &model, NULL );
 	return model;
 }
 
@@ -303,12 +303,12 @@ The camera of the file's model, read first when it is not loaded.
 */
 // FUNCTION: STBC 0x006c3e20 ?GetCamera@TGModelManager@@QAEPAVNiCamera@@PAD@Z
 NiCamera *TGModelManager::GetCamera( char *file ) {
-	TGModelContainer *entry = entries.Get( file );
+	TGModelContainer *entry = entries.GetItem( file );
 	if ( entry != NULL ) {
 		return entry->camera;
 	}
 	LoadModel( file );
-	entry = entries.Get( file );
+	entry = entries.GetItem( file );
 	if ( entry != NULL ) {
 		return entry->camera;
 	}
@@ -371,7 +371,7 @@ Deletes every model and empties the queue.
 // FUNCTION: STBC 0x006c3f50 ?FreeAllModels@TGModelManager@@QAEXXZ
 void TGModelManager::FreeAllModels( void ) {
 	entries.DeleteAll();
-	unknown00.RemoveAll();
+	sharedImages.RemoveAll();
 	ClearIncrementalLoadQueue();
 }
 
@@ -415,11 +415,11 @@ bool TGModelManager::DoIncrementalLoad( void ) {
 
 /*
 ================
-TGModelManager::Unknown6C41A0
+TGModelManager::TouchAllTextureImages
 ================
 */
-// FUNCTION: STBC 0x006c41a0 ?Unknown6C41A0@TGModelManager@@QAEXXZ
-void TGModelManager::Unknown6C41A0( void ) {
+// FUNCTION: STBC 0x006c41a0 ?TouchAllTextureImages@TGModelManager@@QAEXXZ
+void TGModelManager::TouchAllTextureImages( void ) {
 	TGModelContainer **items = entries.GetItems();
 	int count = entries.GetCount();
 	for ( int i = 0; i < count; i++ ) {
@@ -431,21 +431,21 @@ void TGModelManager::Unknown6C41A0( void ) {
 
 /*
 ================
-TGModelManager::WriteToStream
+TGModelManager::Serialize
 
 Writes the queue, then the loaded entries: a count, then a flag per entry
 and the entry when the flag is set.
 ================
 */
-// FUNCTION: STBC 0x006c41d0 ?WriteToStream@TGModelManager@@QAE_NPAVTGStream@@@Z
-bool TGModelManager::WriteToStream( TGStream *stream ) {
+// FUNCTION: STBC 0x006c41d0 ?Serialize@TGModelManager@@QAE_NPAVTGStream@@@Z
+bool TGModelManager::Serialize( TGStream *stream ) {
 	stream->WriteLong( queue.GetSize() );
 	NiTListIterator pos = queue.GetHeadPos();
 	while ( pos != NULL ) {
 		TGModelContainer *entry = queue.GetNext( pos );
 		if ( entry != NULL ) {
 			stream->WriteChar( 1 );
-			entry->WriteToStream( stream );
+			entry->Serialize( stream );
 		} else {
 			stream->WriteChar( 0 );
 		}
@@ -457,7 +457,7 @@ bool TGModelManager::WriteToStream( TGStream *stream ) {
 	for ( int i = 0; i < count; i++ ) {
 		if ( items[i] != NULL ) {
 			stream->WriteChar( 1 );
-			items[i]->WriteToStream( stream );
+			items[i]->Serialize( stream );
 		} else {
 			stream->WriteChar( 0 );
 		}
@@ -467,20 +467,20 @@ bool TGModelManager::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGModelManager::ReadFromStream
+TGModelManager::UnSerialize
 
-Reads what WriteToStream wrote; false when an entry fails to read.
+Reads what Serialize wrote; false when an entry fails to read.
 ================
 */
-// FUNCTION: STBC 0x006c4260 ?ReadFromStream@TGModelManager@@QAE_NPAVTGStream@@@Z
-bool TGModelManager::ReadFromStream( TGStream *stream ) {
+// FUNCTION: STBC 0x006c4260 ?UnSerialize@TGModelManager@@QAE_NPAVTGStream@@@Z
+bool TGModelManager::UnSerialize( TGStream *stream ) {
 	int count = stream->ReadLong();
 	int i;
 	for ( i = 0; i < count; i++ ) {
 		if ( stream->ReadChar() ) {
 			// BUG: the queued entry is read and then dropped: it joins no list and is never deleted
 			TGModelContainer *entry = new TGModelContainer( this, NULL, NULL, NULL );
-			if ( !entry->ReadFromStream( stream ) ) {
+			if ( !entry->UnSerialize( stream ) ) {
 				return false;
 			}
 		}
@@ -490,7 +490,7 @@ bool TGModelManager::ReadFromStream( TGStream *stream ) {
 	for ( i = 0; i < count; i++ ) {
 		if ( stream->ReadChar() ) {
 			TGModelContainer *entry = new TGModelContainer( this, NULL, NULL, NULL );
-			if ( !entry->ReadFromStream( stream ) ) {
+			if ( !entry->UnSerialize( stream ) ) {
 				return false;
 			}
 			entries.Insert( entry );

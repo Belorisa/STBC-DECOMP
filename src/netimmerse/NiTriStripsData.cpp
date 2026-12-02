@@ -24,10 +24,10 @@ const NiRTTI NiTriStripsData::rtti( "NiTriStripsData", &NiTriBasedGeomData::rtti
 
 /*
 ================
-NiTriStripsData::Register
+NiTriStripsData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x80E490 ?Register@NiTriStripsData@@SAHXZ
+// FUNCTION: STBC 0x80E490 ?RegisterLoader@NiTriStripsData@@SAHXZ
 NiImplementRegister( NiTriStripsData )
 
 /*
@@ -40,6 +40,9 @@ Takes ownership of the arrays.
 // FUNCTION: STBC 0x80E5E0 ??0NiTriStripsData@@QAE@GPAVNiPoint3@@0PAVNiColorA@@PAVNiPoint2@@GGPAG3@Z
 NiTriStripsData::NiTriStripsData( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_, unsigned short triangleCount_, unsigned short stripCount_, unsigned short *stripLengths_, unsigned short *stripLists_ )
 	: NiTriBasedGeomData( vertexCount_, vertices_, normals_, colors_, textures_, triangleCount_ ) {
+	// AnimOnly.exe 0x453A8E (NiTriStripsData.cpp) sums the strips' triangles
+	// and asserts triangleCount_ equals it; retail has no such loop, so the
+	// check is left out
 	stripCount = stripCount_;
 	stripLengths = stripLengths_;
 	stripLists = stripLists_;
@@ -103,15 +106,15 @@ void NiTriStripsData::CopyMembers( NiTriStripsData *dest ) {
 
 /*
 ================
-NiTriStripsData::CreateObject
+NiTriStripsData::CreateFromStream
 
 Creates the data and loads it.
 ================
 */
 // FUNCTION: STBC 0x80E6B0
-void NiTriStripsData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiTriStripsData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiTriStripsData *data = new NiTriStripsData;
-	stream.SetLoadRecord( new NiTriStripsDataLoadRecord );
+	stream.SetLoadRecord( new NiTriStripsData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }

@@ -36,7 +36,6 @@
 
 #include "PhysicsObjectClass.h"
 #include "WeaponPayload.h"
-#include "WeaponSystemTarget.h"
 
 class BaseObjectClass;
 class MultiplayerPlayer;
@@ -51,14 +50,14 @@ class TGMessage;
 class TGStream;
 
 // GetObjType's value for a Torpedo.
-#define TORPEDO_TYPE			0x8009
+#define CT_TORPEDO			0x8009
 
 // A torpedo's homing delay has passed (the App constant).
 #define ET_TORPEDO_START_HOMING	0x800086
 
 // The adjustor thunks of WeaponPayload's vtable in a Torpedo:
-// FUNCTION: STBC 0x0057adb0 ?WriteToStream@Torpedo@@WBAI@AE_NPAVTGStream@@@Z
-// FUNCTION: STBC 0x0057adc0 ?ReadFromStream@Torpedo@@WBAI@AE_NPAVTGStream@@@Z
+// FUNCTION: STBC 0x0057adb0 ?Serialize@Torpedo@@WBAI@AE_NPAVTGStream@@@Z
+// FUNCTION: STBC 0x0057adc0 ?UnSerialize@Torpedo@@WBAI@AE_NPAVTGStream@@@Z
 // FUNCTION: STBC 0x0057add0 ??_ETorpedo@@WBAI@AEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class Torpedo : public PhysicsObjectClass, public WeaponPayload {
@@ -69,8 +68,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );		// also WeaponPayload's
-	virtual bool	ReadFromStream( TGStream *stream );		// also WeaponPayload's
+	virtual bool	Serialize( TGStream *stream );		// also WeaponPayload's
+	virtual bool	UnSerialize( TGStream *stream );		// also WeaponPayload's
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -87,10 +86,10 @@ public:
 	virtual void	RemoveFromSet( SetClass *set );
 
 	// PhysicsObjectClass
-	virtual int		VirtualSlot69( TGStream *stream );
-	virtual int		VirtualSlot70( TGStream *stream );
-	virtual int		VirtualSlot71( TGStream *stream );
-	virtual TGMessage *	VirtualSlot72( MultiplayerPlayer *player );
+	virtual int		WriteNetState( TGStream *stream );
+	virtual int		ReadNetHeader( TGStream *stream );
+	virtual int		ReadNetState( TGStream *stream );
+	virtual TGMessage *	CreateUpdateMessage( MultiplayerPlayer *player );
 	virtual float	TurnTowardOrientation( TGPoint3 *forward, TGPoint3 *up );
 
 	// A torpedo from its script, at the position; it starts homing on its
@@ -110,15 +109,16 @@ public:
 	// The script's GetPowerCost (no SWIG wrapper calls it; invented name).
 	float	GetPowerCost( void );
 	// Steers the torpedo toward its target for the elapsed time (invented name).
-	void	Unknown578CB0( float elapsed );
+	void	SteerTowardTarget( float elapsed );
 	// The hit on a planet DetectCollision passes on: sends the planet a weapon hit
 	// event and runs Effects.TorpedoHullHit (invented name).
-	void	Unknown5791D0( ObjectClass *planet );
+	void	HitPlanet( ObjectClass *planet );
 	// Turns a disruptor shot's model along its flight (invented name).
-	void	Unknown578800( void );
-	// Turns the torpedo toward the orientation; TurnTowardOrientation passes
-	// it copies of its points (invented name).
-	float	Unknown579530( NiPoint3 *forward, NiPoint3 *up );
+	void	AlignDisruptorModel( void );
+	// Turns the torpedo toward the orientation; the TGPoint3 overload passes
+	// it copies of its points (invented name, after ShipClass's NiPoint3
+	// overload).
+	float	TurnTowardOrientation( NiPoint3 *forward, NiPoint3 *up );
 	// Torpedo's copies of ShipClass::TurnTowardDifference and
 	// SetLimitedAngularAccelerationLinear, bounded by the torpedo's own
 	// maximum angular acceleration (names invented, after ShipClass's).
@@ -138,8 +138,6 @@ public:
 	void			SetTarget( long targetID_ ) { targetID = targetID_; }
 	long			GetTargetID( void ) { return targetID; }
 	void			SetTargetOffset( const NiPoint3 &offset ) { targetOffset = offset; }
-	// The weapon's target and the point it aims at (invented name).
-	void			SetTarget( const WeaponSystemTarget &target ) { targetID = target.targetID; targetOffset = target.offset; }
 	// The firing object; nothing changes without one (the parameter type is unproven).
 	void	SetParent( ObjectClass *parent );
 	void			SetParent( long parentID_ ) { parentID = parentID_; }
@@ -170,7 +168,7 @@ protected:
 	unsigned char	homingDelay;		// 0x148 seconds before the torpedo homes (invented name)
 	int				playerID;			// 0x14C the firing player's network ID, or the firing ship's ID outside multiplayer
 	NiPoint3		lastLocation;		// 0x150 the world location before the last Update (invented name)
-	NiPoint3		unknown15C;			// 0x15C
+	NiPoint3		lastAimPoint;		// 0x15C the target point last aimed at, kept for a target that cloaks (invented name)
 	NiPointLight *	light;				// 0x168 the torpedo model's glow, which lights the ships near it (invented name)
 	bool			homing;				// 0x16C true at first; false until the homing delay has passed (invented name)
 

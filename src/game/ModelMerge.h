@@ -33,7 +33,7 @@ void			ModelMerge_CopyGeometry( NiAVObject *object );
 
 // The merged model of root, which is taken out of its parent; the new node
 // takes its place there.
-NiAVObject *	ModelMerge_Merge( NiNode *root );
+NiAVObject *	ModelMerge_Merge( NiAVObject *root );
 
 // True when both objects have a texture property and the two show the same
 // image (by file name when both images have one).

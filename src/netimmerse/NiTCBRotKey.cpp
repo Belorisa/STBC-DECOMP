@@ -19,8 +19,6 @@
 // FUNCTION: STBC 0x007b5af0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007b5460 _$E63
-// FUNCTION: STBC 0x007b5470 _$E62
 // FUNCTION: STBC 0x007b5b00 _$E39
 // FUNCTION: STBC 0x007b5b10 _$E38
 // FUNCTION: STBC 0x007b5b20 _$E42
@@ -28,11 +26,11 @@
 
 /*
 ================
-NiTCBRotKey::Register
+NiTCBRotKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x7B54A0
-int NiTCBRotKey::Register() {
+int NiTCBRotKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;
@@ -150,21 +148,19 @@ The end keys take themselves for the missing neighbour.
 */
 // FUNCTION: STBC 0x7B58D0
 void NiTCBRotKey::FillDerivedValues( NiRotKey **keys, unsigned int numKeys ) {
-	if ( numKeys < 2 ) {
-		return;
+	if ( numKeys >= 2 ) {
+		NiRotKey::FillDerivedValues( keys, numKeys );
+
+		NiTCBRotKey **tcbKeys = (NiTCBRotKey **)keys;
+		tcbKeys[0]->CalculateDVals( tcbKeys[0], tcbKeys[1] );
+
+		unsigned int last = numKeys - 1;
+		for ( unsigned int i = 1; i < last; i++ ) {
+			tcbKeys[i]->CalculateDVals( tcbKeys[i - 1], tcbKeys[i + 1] );
+		}
+
+		tcbKeys[last]->CalculateDVals( tcbKeys[numKeys - 2], tcbKeys[last] );
 	}
-
-	NiRotKey::FillDerivedValues( keys, numKeys );
-
-	NiTCBRotKey **tcbKeys = (NiTCBRotKey **)keys;
-	tcbKeys[0]->CalculateDVals( tcbKeys[0], tcbKeys[1] );
-
-	unsigned int last = numKeys - 1;
-	for ( unsigned int i = 1; i < last; i++ ) {
-		tcbKeys[i]->CalculateDVals( tcbKeys[i - 1], tcbKeys[i + 1] );
-	}
-
-	tcbKeys[last]->CalculateDVals( tcbKeys[numKeys - 2], tcbKeys[last] );
 }
 
 /*

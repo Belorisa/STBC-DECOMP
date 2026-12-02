@@ -35,10 +35,10 @@
 // FUNCTION: STBC 0x0072f300 _$E418
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0072f310 _$E33
-// FUNCTION: STBC 0x0072f320 _$E32
-// FUNCTION: STBC 0x0072f330 _$E37
-// FUNCTION: STBC 0x0072f340 _$E36
+// FUNCTION: STBC 0x0072f310 _$E40
+// FUNCTION: STBC 0x0072f320 _$E39
+// FUNCTION: STBC 0x0072f330 _$E44
+// FUNCTION: STBC 0x0072f340 _$E43
 // FUNCTION: STBC 0x0072f350 _$E48
 // FUNCTION: STBC 0x0072f360 _$E47
 // FUNCTION: STBC 0x0072f370 _$E52
@@ -47,62 +47,62 @@
 // FUNCTION: STBC 0x0072f3a0 _$E55
 // FUNCTION: STBC 0x0072f3b0 _$E60
 // FUNCTION: STBC 0x0072f3c0 _$E59
-// FUNCTION: STBC 0x0072f3d0 _$E184
-// FUNCTION: STBC 0x0072f3e0 _$E183
-// FUNCTION: STBC 0x0072f3f0 _$E126
-// FUNCTION: STBC 0x0072f400 _$E125
-// FUNCTION: STBC 0x0072f410 _$E139
-// FUNCTION: STBC 0x0072f420 _$E138
+// FUNCTION: STBC 0x0072f3d0 _$E82
+// FUNCTION: STBC 0x0072f3e0 _$E81
+// FUNCTION: STBC 0x0072f3f0 _$E89
+// FUNCTION: STBC 0x0072f400 _$E88
+// FUNCTION: STBC 0x0072f410 _$E102
+// FUNCTION: STBC 0x0072f420 _$E101
 // FUNCTION: STBC 0x0072f450 _$E194
 // FUNCTION: STBC 0x0072f460 _$E193
 // FUNCTION: STBC 0x0072f490 _$E202
 // FUNCTION: STBC 0x0072f4a0 _$E201
 // FUNCTION: STBC 0x0072f4b0 _$E209
 // FUNCTION: STBC 0x0072f4c0 _$E208
-// FUNCTION: STBC 0x0072f510 _$E84
-// FUNCTION: STBC 0x0072f520 _$E83
+// FUNCTION: STBC 0x0072f510 _$E112
+// FUNCTION: STBC 0x0072f520 _$E111
 // FUNCTION: STBC 0x0072f530 _$E217
 // FUNCTION: STBC 0x0072f540 _$E216
-// FUNCTION: STBC 0x0072f550 _$E224
-// FUNCTION: STBC 0x0072f560 _$E223
-// FUNCTION: STBC 0x0072f570 _$E228
-// FUNCTION: STBC 0x0072f580 _$E227
+// FUNCTION: STBC 0x0072f550 _$E221
+// FUNCTION: STBC 0x0072f560 _$E220
+// FUNCTION: STBC 0x0072f570 _$E225
+// FUNCTION: STBC 0x0072f580 _$E224
 // FUNCTION: STBC 0x0072f590 _$E232
 // FUNCTION: STBC 0x0072f5a0 _$E231
 // FUNCTION: STBC 0x0072f5b0 _$E236
 // FUNCTION: STBC 0x0072f5c0 _$E235
 // FUNCTION: STBC 0x0072f5d0 _$E242
 // FUNCTION: STBC 0x0072f5e0 _$E241
-// FUNCTION: STBC 0x0072f730 _$E89
-// FUNCTION: STBC 0x0072f740 _$E88
-// FUNCTION: STBC 0x0072f770 _$E94
-// FUNCTION: STBC 0x0072f780 _$E93
-// FUNCTION: STBC 0x0072f810 _$E103
-// FUNCTION: STBC 0x0072f820 _$E102
-// FUNCTION: STBC 0x0072f890 _$E109
-// FUNCTION: STBC 0x0072f8a0 _$E108
-// FUNCTION: STBC 0x0072f8b0 _$E114
-// FUNCTION: STBC 0x0072f8c0 _$E113
-// FUNCTION: STBC 0x0072f8d0 _$E144
-// FUNCTION: STBC 0x0072f8e0 _$E143
-// FUNCTION: STBC 0x0072f910 _$E149
-// FUNCTION: STBC 0x0072f920 _$E148
-// FUNCTION: STBC 0x0072f970 _$E154
-// FUNCTION: STBC 0x0072f980 _$E153
-// FUNCTION: STBC 0x0072f9b0 _$E119
-// FUNCTION: STBC 0x0072f9c0 _$E118
-// FUNCTION: STBC 0x0072fa10 _$E159
-// FUNCTION: STBC 0x0072fa20 _$E158
-// FUNCTION: STBC 0x0072fa30 _$E164
-// FUNCTION: STBC 0x0072fa40 _$E163
-// FUNCTION: STBC 0x0072fb50 _$E169
-// FUNCTION: STBC 0x0072fb60 _$E168
-// FUNCTION: STBC 0x0072fb90 _$E174
-// FUNCTION: STBC 0x0072fba0 _$E173
-// FUNCTION: STBC 0x0072fbb0 _$E179
-// FUNCTION: STBC 0x0072fbc0 _$E178
-// FUNCTION: STBC 0x0072f430 _$E189
-// FUNCTION: STBC 0x0072f440 _$E188
+// FUNCTION: STBC 0x0072f730 _$E117
+// FUNCTION: STBC 0x0072f740 _$E116
+// FUNCTION: STBC 0x0072f770 _$E122
+// FUNCTION: STBC 0x0072f780 _$E121
+// FUNCTION: STBC 0x0072f810 _$E131
+// FUNCTION: STBC 0x0072f820 _$E130
+// FUNCTION: STBC 0x0072f890 _$E137
+// FUNCTION: STBC 0x0072f8a0 _$E136
+// FUNCTION: STBC 0x0072f8b0 _$E142
+// FUNCTION: STBC 0x0072f8c0 _$E141
+// FUNCTION: STBC 0x0072f8d0 _$E152
+// FUNCTION: STBC 0x0072f8e0 _$E151
+// FUNCTION: STBC 0x0072f910 _$E157
+// FUNCTION: STBC 0x0072f920 _$E156
+// FUNCTION: STBC 0x0072f970 _$E162
+// FUNCTION: STBC 0x0072f980 _$E161
+// FUNCTION: STBC 0x0072f9b0 _$E147
+// FUNCTION: STBC 0x0072f9c0 _$E146
+// FUNCTION: STBC 0x0072fa10 _$E167
+// FUNCTION: STBC 0x0072fa20 _$E166
+// FUNCTION: STBC 0x0072fa30 _$E172
+// FUNCTION: STBC 0x0072fa40 _$E171
+// FUNCTION: STBC 0x0072fb50 _$E177
+// FUNCTION: STBC 0x0072fb60 _$E176
+// FUNCTION: STBC 0x0072fb90 _$E182
+// FUNCTION: STBC 0x0072fba0 _$E181
+// FUNCTION: STBC 0x0072fbb0 _$E187
+// FUNCTION: STBC 0x0072fbc0 _$E186
+// FUNCTION: STBC 0x0072f430 _$E107
+// FUNCTION: STBC 0x0072f440 _$E106
 // FUNCTION: STBC 0x0072f470 _$E198
 // FUNCTION: STBC 0x0072f480 _$E197
 // FUNCTION: STBC 0x0072f4d0 _$E273
@@ -241,11 +241,11 @@ TGEventHandlerTable *TGUIObject::GetClassHandlers( void ) {
 
 /*
 ================
-TGUIObject::VirtualSlot62
+TGUIObject::ClipPolys
 ================
 */
 // FUNCTION: STBC 0x0072fd30
-void TGUIObject::VirtualSlot62( TGRect *clipRect ) {
+void TGUIObject::ClipPolys( TGRect *clipRect ) {
 }
 
 /*
@@ -262,7 +262,7 @@ TGUIObject::~TGUIObject( void ) {
 		parent->RemoveChild( this, false );
 	}
 	g_kRootWindow.ReleaseMouse( this );
-	g_kRootWindow.Unknown727FA0( this );
+	g_kRootWindow.RemoveMouseObject( this );
 	DeleteBatches();
 }
 
@@ -319,7 +319,7 @@ A child of a pane that draws into its parent's batch does the same.
 void TGUIObject::SetParent( TGPane *parent, bool layout ) {
 	this->parent = parent;
 	if ( parent == NULL ) {
-		VirtualSlot60();
+		ReleasePolys();
 	} else if ( parent != UI_NO_PARENT && ( parent->flags & TGUIO_USE_PARENT_BATCH ) ) {
 		SetUseParentBatch( false );
 	}
@@ -335,7 +335,7 @@ TGUIObject::SetUseParentBatch
 */
 // FUNCTION: STBC 0x0072fed0
 void TGUIObject::SetUseParentBatch( bool layout ) {
-	VirtualSlot60();
+	ReleasePolys();
 	DeleteBatches();
 	flags &= ~TGUIO_BATCH_CHILD_POLYS;
 	flags |= TGUIO_USE_PARENT_BATCH;
@@ -426,34 +426,35 @@ rectangle, its new clip rectangle (VirtualSlot62), instead of laying out.
 ================
 */
 // FUNCTION: STBC 0x007300e0
-// PARKED: complete; schedule: retail loads the parent before the visibility test's branch, so its flags byte is read with mov/test instead of test byte [mem] (the condition's spellings, a parent local and the nested-if shapes tried)
 void TGUIObject::Move( float dx, float dy, bool layout ) {
 	TGRect parentClip;
 
 	float alignedDx = TGUIModule::PixelAlignValue( dx );
 	float alignedDy = TGUIModule::PixelAlignValue( dy, false );
 
-	if ( !IsVisible() || parent == NULL ) {
+	// the parent is read before the visibility test: retail loads it ahead of the flags test's branch (mov al / mov ecx / test al), and VC6's scheduler never moves a load above a branch (docs/c2-backend.md), so the original read it here (user's ruling, 2026-11-24)
+	TGPane *parentPane = parent;
+	if ( !IsVisible() || parentPane == NULL ) {
 		bounds.left += alignedDx;
 		bounds.top += alignedDy;
 		return;
 	}
 
-	parent->GetClipRect( &parentClip );
+	parentPane->GetClipRect( &parentClip );
 	int before = parentClip.Unknown739F00( &bounds );
 	bounds.left += alignedDx;
 	bounds.top += alignedDy;
 	if ( before == RECT_INSIDE ) {
 		int after = parentClip.Unknown739F00( &bounds );
 		NiPoint2 offset( alignedDx, alignedDy );
-		VirtualSlot61( &offset );
+		MovePolys( &offset );
 		if ( after != RECT_INSIDE ) {
 			TGRect clipRect;
 			GetClipRect( &clipRect );
 			parent->GetPosition( &offset );
 			clipRect -= offset;
 			clipRect.ClipTo( &parentClip );
-			VirtualSlot62( &clipRect );
+			ClipPolys( &clipRect );
 		}
 	} else if ( layout ) {
 		Layout();
@@ -468,20 +469,21 @@ Like Move, to a position.
 ================
 */
 // FUNCTION: STBC 0x007302f0
-// PARKED: complete; as Move: schedule: retail loads the parent before the visibility test's branch (mov/test of the flags byte instead of test byte [mem])
 void TGUIObject::SetPosition( float x, float y, bool layout ) {
 	TGRect parentClip;
 
 	float alignedX = TGUIModule::PixelAlignValue( x );
 	float alignedY = TGUIModule::PixelAlignValue( y, false );
 
-	if ( !IsVisible() || parent == NULL ) {
+	// the parent is read before the visibility test: retail loads it ahead of the flags test's branch (mov al / mov ecx / test al), and VC6's scheduler never moves a load above a branch (docs/c2-backend.md), so the original read it here (user's ruling, 2026-11-24)
+	TGPane *parentPane = parent;
+	if ( !IsVisible() || parentPane == NULL ) {
 		bounds.left = alignedX;
 		bounds.top = alignedY;
 		return;
 	}
 
-	parent->GetClipRect( &parentClip );
+	parentPane->GetClipRect( &parentClip );
 	int before = parentClip.Unknown739F00( &bounds );
 	float dx = alignedX - bounds.left;
 	float dy = alignedY - bounds.top;
@@ -490,14 +492,14 @@ void TGUIObject::SetPosition( float x, float y, bool layout ) {
 	if ( before == RECT_INSIDE ) {
 		int after = parentClip.Unknown739F00( &bounds );
 		NiPoint2 offset( dx, dy );
-		VirtualSlot61( &offset );
+		MovePolys( &offset );
 		if ( after != RECT_INSIDE ) {
 			TGRect clipRect;
 			GetClipRect( &clipRect );
 			parent->GetPosition( &offset );
 			clipRect -= offset;
 			clipRect.ClipTo( &parentClip );
-			VirtualSlot62( &clipRect );
+			ClipPolys( &clipRect );
 		}
 	} else if ( layout ) {
 		Layout();
@@ -532,7 +534,7 @@ corner `from` is used and `to` is ignored.
 ================
 */
 // FUNCTION: STBC 0x007305d0
-// DRAFT: calls, rects and the two corner switches agree; retail keeps 1 in EBX (EH state and the ALIGN_UR test), has an 8-byte larger frame and lays the `to` switch's cases in source order
+// DRAFT: calls, rects and the two corner switches agree; the move is a point of its own (retail keeps dx and dy in two adjacent slots of their own); left: retail keeps 1 in EBX (EH state and the ALIGN_UR test), gives y a slot of its own (ours: the object argument's), keeps targetY in the dead temporary's slot and lays the `to` switch's cases in source order
 void TGUIObject::AlignTo( TGUIObject *object, alignment_t from, alignment_t to, bool layout ) {
 	TGRect objectRect;
 	TGRect target;
@@ -592,9 +594,8 @@ void TGUIObject::AlignTo( TGUIObject *object, alignment_t from, alignment_t to, 
 			y += rect.height;
 			break;
 	}
-	float dx = targetX - x;
-	float dy = targetY - y;
-	Move( dx, dy, layout );
+	NiPoint2 delta( targetX - x, targetY - y );
+	Move( delta.x, delta.y, layout );
 }
 
 /*
@@ -739,7 +740,7 @@ A hidden object gives up its parent's focus.
 void TGUIObject::SetNotVisible( bool layout ) {
 	if ( flags & TGUIO_VISIBLE ) {
 		flags &= ~( TGUIO_VISIBLE | TGUIO_COMPLETELY_VISIBLE );
-		VirtualSlot60();
+		ReleasePolys();
 		TGPane *pane = parent;
 		if ( pane != NULL && pane->GetFocus() == this ) {
 			pane->SetFocus( NULL, layout );
@@ -749,20 +750,20 @@ void TGUIObject::SetNotVisible( bool layout ) {
 
 /*
 ================
-TGUIObject::VirtualSlot60
+TGUIObject::ReleasePolys
 ================
 */
 // FUNCTION: STBC 0x007309c0
-void TGUIObject::VirtualSlot60( void ) {
+void TGUIObject::ReleasePolys( void ) {
 }
 
 /*
 ================
-TGUIObject::VirtualSlot61
+TGUIObject::MovePolys
 ================
 */
 // FUNCTION: STBC 0x007309d0
-void TGUIObject::VirtualSlot61( NiPoint2 *offset ) {
+void TGUIObject::MovePolys( NiPoint2 *offset ) {
 }
 
 /*
@@ -834,14 +835,14 @@ void TGUIObject::LostTrueFocusPath( bool layout ) {
 
 /*
 ================
-TGUIObject::VirtualSlot59
+TGUIObject::UpdateCompletelyVisible
 
 TGUIO_COMPLETELY_VISIBLE: the object is visible, and its parent is the root
 or completely visible itself.
 ================
 */
 // FUNCTION: STBC 0x00730a50
-void TGUIObject::VirtualSlot59( void ) {
+void TGUIObject::UpdateCompletelyVisible( void ) {
 	if ( parent != NULL && ( flags & TGUIO_VISIBLE ) && ( parent == UI_NO_PARENT || parent->IsCompletelyVisible() == true ) ) {
 		flags |= TGUIO_COMPLETELY_VISIBLE;
 	} else {
@@ -851,20 +852,21 @@ void TGUIObject::VirtualSlot59( void ) {
 
 /*
 ================
-TGUIObject::VirtualSlot63
+TGUIObject::RenderBatches
 
 Draws the object's batches that hold any polygons with the renderer.
 ================
 */
 // FUNCTION: STBC 0x00730a90
-// PARKED: register wall: retail keeps the batch in ebx, the shape in esi and the renderer in ebp, fetches the renderer's vtable pointer and the shape's data before GetWorldBound is called and loads the renderer after the first batch test; this build keeps the batch in ebp and the renderer in a later register
-void TGUIObject::VirtualSlot63( void *argument ) {
+// PARKED: register wall: retail keeps the batch in ebx, the shape in esi and the renderer in ebp, and takes the dead argument slot for GetPropertyState's return; this build keeps the batch in ebp, reads the renderer from the argument slot at each use and gives the return its own slot
+void TGUIObject::RenderBatches( void *argument ) {
 	NiRender *renderer = (NiRender *)argument;
 	TGUIBatch *batch = batches;
 	while ( batch != NULL ) {
-		if ( batch->unknown10 != 0 ) {
-			renderer->SetPropertyState( batch->shape->GetPropertyState() );
-			renderer->VirtualSlot45( batch->shape->GetShapeData(), batch->shape->GetWorldBound() );
+		if ( batch->numIconPolys != 0 ) {
+			NiTriShape *shape = batch->shape;
+			renderer->SetPropertyState( shape->GetPropertyState() );
+			renderer->RenderShape( shape->GetShapeData(), shape->GetWorldBound() );
 		}
 		batch = batch->next;
 	}
@@ -937,22 +939,23 @@ other object or one of its parents; NULL when they share none.
 ================
 */
 // FUNCTION: STBC 0x00730c00
-// DRAFT: code order and call set match (the object's own membership is tested before its parent chain, as retail's three exits show); retail holds `this` in edi, the zero in ebx and the list tail in ebp, ours ebx, ebp and edi
 TGUIObject *TGUIObject::GetCommonAncestor( TGUIObject *object ) {
 	NiTList<TGUIObject *> ancestors( 2 );
 
 	ancestors.AddTail( object );
-	for ( TGPane *pane = object->parent; pane != NULL && pane != UI_NO_PARENT; pane = pane->parent ) {
+	for ( TGPane *pane = object->GetParent(); pane != NULL && pane != UI_NO_PARENT; pane = pane->GetParent() ) {
 		ancestors.AddTail( pane );
 	}
 
 	if ( ancestors.FindPos( this ) != NULL ) {
 		return this;
 	}
-	for ( TGPane *current = parent; current != NULL && current != UI_NO_PARENT; current = current->parent ) {
+	TGPane *current = GetParent();
+	while ( current != NULL && current != UI_NO_PARENT ) {
 		if ( ancestors.FindPos( current ) != NULL ) {
 			return current;
 		}
+		current = current->GetParent();
 	}
 	return NULL;
 }
@@ -1068,7 +1071,7 @@ void TGUIObject::MouseHandler( TGMouseEvent *event ) {
 	point.y = event->y;
 
 	if ( point.x >= 0.0f && point.x <= GetWidth() && point.y >= 0.0f && point.y <= GetHeight() ) {
-		g_kRootWindow.Unknown727EE0( this );
+		g_kRootWindow.SetMouseObject( this );
 	}
 
 	if ( event->IsButtonEvent() && ( event->GetFlags() & MEF_BUTTON_DOWN ) && parent != NULL && parent != UI_NO_PARENT ) {
@@ -1111,14 +1114,14 @@ void TGUIObject::Print( int indent, int depth ) {
 
 /*
 ================
-TGUIObject::WriteToStream
+TGUIObject::Serialize
 
 The parent is written as its ID: 0 for none, -1 for UI_NO_PARENT.
 ================
 */
 // FUNCTION: STBC 0x00731030
-bool TGUIObject::WriteToStream( TGStream *stream ) {
-	if ( !TGEventHandlerObject::WriteToStream( stream ) ) {
+bool TGUIObject::Serialize( TGStream *stream ) {
+	if ( !TGEventHandlerObject::Serialize( stream ) ) {
 		return false;
 	}
 
@@ -1129,21 +1132,21 @@ bool TGUIObject::WriteToStream( TGStream *stream ) {
 	} else {
 		stream->WriteID( 0 );
 	}
-	bounds.WriteToStream( stream );
+	bounds.Serialize( stream );
 	stream->WriteInt( flags );
 	return true;
 }
 
 /*
 ================
-TGUIObject::ReadFromStream
+TGUIObject::UnSerialize
 
 Keeps the parent's ID in the pointer until PostFixUp.
 ================
 */
 // FUNCTION: STBC 0x007310a0
-bool TGUIObject::ReadFromStream( TGStream *stream ) {
-	if ( !TGEventHandlerObject::ReadFromStream( stream ) ) {
+bool TGUIObject::UnSerialize( TGStream *stream ) {
+	if ( !TGEventHandlerObject::UnSerialize( stream ) ) {
 		return false;
 	}
 
@@ -1152,7 +1155,7 @@ bool TGUIObject::ReadFromStream( TGStream *stream ) {
 	if ( parentID == (long)UI_NO_PARENT ) {
 		parent = UI_NO_PARENT;
 	}
-	bounds.ReadFromStream( stream );
+	bounds.UnSerialize( stream );
 	flags = stream->ReadInt();
 	return true;
 }

@@ -20,21 +20,21 @@
 #include "NiProperty.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiDitherPropertyLoadRecord
-
-The record CreateObject hands the stream: NiObjectNET's link IDs under a
-vtable of its own (0x899AB4). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x007fa800 ??_GNiDitherPropertyLoadRecord@@UAEPAXI@Z @netimmerse/NiDitherProperty
-class NiDitherPropertyLoadRecord : public NiObjectNETLoadRecord {
-};
-
 // FUNCTION: STBC 0x004126d0 ??_GNiDitherProperty@@UAEPAXI@Z @netimmerse/NiDitherProperty
 class NiDitherProperty : public NiProperty {
 public:
+	/*
+	================
+	NiDitherProperty::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObjectNET's link IDs under a
+	vtable of its own (0x899AB4). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x007fa800 ??_GLinkRecord@NiDitherProperty@@UAEPAXI@Z @netimmerse/NiDitherProperty
+	class LinkRecord : public NiObjectNET::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x4126C0 ?GetRTTI@NiDitherProperty@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -68,8 +68,8 @@ public:
 	static NiPointer<NiDitherProperty>	GetDefault() { return defaultProperty; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
@@ -77,6 +77,8 @@ public:
 	static NiPointer<NiDitherProperty>	defaultProperty;	// name invented
 
 protected:
+	void					CopyMembers( NiDitherProperty *dest );
+
 	// the fields of the flags
 	enum {
 		DITHER_POS			= 0

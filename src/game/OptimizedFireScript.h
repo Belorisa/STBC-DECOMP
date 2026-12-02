@@ -17,9 +17,9 @@
 	0x481CC0 with the scripted AI, which it then deletes; the constructor,
 	the stream constructor (0x482B50) and the destructor (0x4822E0) store
 	the vtable 0x88BE34 (PreprocessingAI's 23 slots; the destructor,
-	CallExternalFunction 0x4827A0, LostFocus 0x482780, VirtualSlot15
-	0x482220, WriteToStream 0x4828D0, FixUpPointers 0x483110, PostFixUp
-	0x483150, GetAIType 0x482230, VirtualSlot20 0x482240,
+	CallExternalFunction 0x4827A0, LostFocus 0x482780, CreatePythonInstance
+	0x482220, Serialize 0x4828D0, FixUpPointers 0x483110, PostFixUp
+	0x483150, GetAIType 0x482230, IsAIType 0x482240,
 	GetPreprocessingInstance 0x482210 and the preprocessing call 0x483330
 	are overridden). The class name is the SWIG interface's
 	("OptimizedFireScript_AddWeaponSystem" and the like) and the string the
@@ -92,8 +92,8 @@ public:
 					OptimizedFireScriptModule( void ) : TGModule( 0x20000000 ) {}
 
 	// TGModule
-	virtual void	VirtualSlot00( void );		// the startup
-	virtual void	VirtualSlot05( void );
+	virtual void	Initialize( void );		// the startup
+	virtual void	Terminate( void );
 };
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -108,12 +108,12 @@ public:
 	// "SetTarget" with a name or None is handled here.
 	virtual bool			CallExternalFunction( char *functionName, PyObject *arguments );
 	virtual void			LostFocus( void );
-	virtual PyObject *		VirtualSlot15( void );
-	virtual bool			WriteToStream( TGStream *stream );
+	virtual PyObject *		CreatePythonInstance( void );
+	virtual bool			Serialize( TGStream *stream );
 	virtual bool			FixUpPointers( void );
 	virtual void			PostFixUp( void );
 	virtual int				GetAIType( void );
-	virtual bool			VirtualSlot20( int type );
+	virtual bool			IsAIType( int type );
 
 	// PreprocessingAI
 	virtual PyObject *		GetPreprocessingInstance( void );

@@ -14,7 +14,7 @@
 	vtable 0x897270 (82 slots, none new) and clears 0x64 to 0x6C; the
 	destructor (0x736710) frees every string of the list. The stream slots
 	write the lines, then the font name (0x68) and size (0x6C). The vtable
-	overrides the type members, WriteToStream and ReadFromStream (0x737140,
+	overrides the type members, Serialize and UnSerialize (0x737140,
 	0x7371A0), Layout (0x736DF0) and slot 59 (0x736F10). The handler is
 	named by the string "TGConsole::KeyboardHandler". 0x7365D0 points
 	Python's sys.stdout and sys.stderr at a cStringIO.StringIO object.
@@ -51,8 +51,8 @@ public:
 	// FUNCTION: STBC 0x007263b0 ?GetObjType@TGConsole@@UAEHXZ
 	virtual int		GetObjType( void ) { return TGCONSOLE_TYPE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00726420 ?GetClassName@TGConsole@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "TGConsole"; }
 	// FUNCTION: STBC 0x00726430 ?GetSwigTypeName@TGConsole@@UAEPADXZ
@@ -66,7 +66,7 @@ public:
 
 	// TGUIObject
 	virtual void	Layout( void );
-	virtual void	VirtualSlot59( void );
+	virtual void	UpdateCompletelyVisible( void );
 
 	static char *	GetPyString( void );
 	static TGConsole *	Cast( TGObject * );

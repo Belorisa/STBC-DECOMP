@@ -48,7 +48,7 @@ class TractorBeamProjector;
 class WeaponSystem;
 
 // GetObjType's value for a ShipClass.
-#define SHIPCLASS_TYPE		0x8008
+#define CT_SHIP		0x8008
 
 // Event types, as the SWIG constants of the App module give them.
 #define ET_AI_DONE							0x800016
@@ -87,7 +87,7 @@ class ShieldPatchParticles;
 class AtmosphereEffect;
 
 class ShipClass : public DamageableObject {
-	// ShieldClass::Unknown56A690 reads the box (boxExtent, boxCenter).
+	// ShieldClass::GetShieldHitByLine reads the box (boxExtent, boxCenter).
 	friend class ShieldClass;
 public:
 	// A walk over the ship's subsystems of one type (the SWIG type
@@ -109,8 +109,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -133,34 +133,37 @@ public:
 	// FUNCTION: STBC 0x005abf20 ?IsTargetable@ShipClass@@UAE_NXZ
 	virtual bool	IsTargetable( void ) { return targetable; }
 	virtual bool	CanTargetObject( ObjectClass *object );
-	virtual void	VirtualSlot58( NiPoint3 *point1, NiPoint3 *point2 );
-	virtual void	VirtualSlot66( void );
+	virtual void	GetWorldBox( NiPoint3 *point1, NiPoint3 *point2 );
+	virtual void	Restore( void );
 
 	// PhysicsObjectClass
-	virtual int		VirtualSlot69( TGStream *stream );	// writes the object's state to a network message
-	virtual int		VirtualSlot70( TGStream *stream );	// reads the net type from a network message
-	virtual int		VirtualSlot71( TGStream *stream );	// reads the state VirtualSlot69 writes
-	virtual TGMessage *	VirtualSlot72( MultiplayerPlayer *player );
-	virtual void	VirtualSlot73( TGMessage *message );
+	virtual int		WriteNetState( TGStream *stream );	// writes the object's state to a network message
+	virtual int		ReadNetHeader( TGStream *stream );	// reads the net type from a network message
+	virtual int		ReadNetState( TGStream *stream );	// reads the state WriteNetState writes
+	virtual TGMessage *	CreateUpdateMessage( MultiplayerPlayer *player );
+	virtual void	ReadUpdateMessage( TGMessage *message );
 	virtual void	SetupModel( char *modelName );
 	virtual float	TurnTowardOrientation( TGPoint3 *forward, TGPoint3 *up );
-	virtual int		SetAI( ArtificialIntelligence *ai, bool unknown1 = true, bool unknown2 = true );
-	virtual void	ClearAI( bool unknown = true, ArtificialIntelligence *ai = NULL );
+	virtual int		SetAI( ArtificialIntelligence *ai, bool keepOldAI = true, bool unknown2 = true );
+	virtual void	ClearAI( bool deleteAI = true, ArtificialIntelligence *ai = NULL );
 
 	// DamageableObject
-	virtual bool	VirtualSlot80( const NiPoint3 *start, const NiPoint3 *end, NiPoint3 *hitPoint, NiPoint3 *hitNormal, bool ignoreShields );
-	virtual bool	VirtualSlot81( const NiPoint3 *start, const NiPoint3 *end, NiPoint3 *hitPoint, NiPoint3 *hitNormal, float *damage, WeaponPayload *payload, TGObject *source, ObjectClass *firingObject );
-	virtual bool	VirtualSlot82( DamageableObject *other, CollisionRecorder *recorder );
-	virtual bool	VirtualSlot83( CollisionTest *other, CollisionRecorder *recorder );
-	virtual void	VirtualSlot84( CollisionRecorder *recorder, DamageableObject *other, int index );
+	virtual bool	TestLineHit( const NiPoint3 *start, const NiPoint3 *end, NiPoint3 *hitPoint, NiPoint3 *hitNormal, bool ignoreShields );
+	virtual bool	HandleWeaponHit( const NiPoint3 *start, const NiPoint3 *end, NiPoint3 *hitPoint, NiPoint3 *hitNormal, float *damage, WeaponPayload *payload, TGObject *source, ObjectClass *firingObject );
+	virtual bool	TestCollision( DamageableObject *other, CollisionRecorder *recorder );
+	virtual bool	TestCollisionWith( CollisionTest *other, CollisionRecorder *recorder );
+	virtual void	ApplyCollision( CollisionRecorder *recorder, DamageableObject *other, int index );
 	virtual void	AddDamage( NiAVObject *, float, float );
-	virtual void	VirtualSlot87( void );
-	virtual void	VirtualSlot88( TGModelProperty *property );
-	virtual void	VirtualSlot89( void );
+	virtual void	DamageRefreshed( void );
+	virtual void	SetupProperty( TGModelProperty *property );
+	virtual void	FinishSetupProperties( void );
 
-	virtual void	VirtualSlot90( NiPoint3 requested );		// the parameter's meaning is open; a NiPoint3, not a TGPoint3: PlanetCollisionHandler passes it with no destructor to unwind
+	// Drives the ship at the acceleration, shortened to the impulse engines'
+	// maximum, in place of the impulse (name invented). A NiPoint3, not a
+	// TGPoint3: PlanetCollisionHandler passes it with no destructor to unwind.
+	virtual void	SetLimitedAcceleration( NiPoint3 requested );
 	// FUNCTION: STBC 0x005abf30 ?SetAcceleration@ShipClass@@UAEXVTGPoint3@@@Z
-	virtual void	SetAcceleration( TGPoint3 acceleration ) { VirtualSlot90( acceleration ); }
+	virtual void	SetAcceleration( TGPoint3 acceleration ) { SetLimitedAcceleration( acceleration ); }
 
 					ShipClass( char *modelName );
 					ShipClass( long id );
@@ -231,15 +234,16 @@ public:
 	// left over below zero; with destroy the subsystem is emptied. An
 	// invincible ship keeps a critical subsystem at a hundredth of its
 	// maximum, an invincible subsystem stays above its disabled level, and a
-	// critical subsystem emptied kills the ship (Unknown5AFEA0). Nothing
+	// critical subsystem emptied kills the ship (StartDying). Nothing
 	// happens to the player's ship in god mode or to a ship that is not
 	// hurtable.
-	float	DamageSystem( ShipSubsystem *system, float damage, TGObject *source, bool destroy );	// source: what did the damage, handed to Unknown5AFEA0 when the ship dies
+	float	DamageSystem( ShipSubsystem *system, float damage, TGObject *source, bool destroy );	// source: what did the damage, handed to StartDying when the ship dies
 	// The ship starts to die: it drops its target and stops firing, its
 	// weapon systems are emptied, the death script runs and an
 	// ET_OBJECT_EXPLODING event names the player whose weapon did it.
-	void	Unknown5AFEA0( TGObject *source );
-	void	Unknown5AF460( void );	// empties every weapon system's condition
+	// (name invented)
+	void	StartDying( TGObject *source );
+	void	DestroyWeaponSystems( void );	// empties every weapon system's condition (name invented)
 	void	SetAlertLevel( int );
 	static ShipClass *	GetObject( SetClass *, char * );
 	static ShipClass *	GetObjectByID( SetClass *set, long id );
@@ -268,11 +272,11 @@ public:
 	NiTList<ShipSubsystem *> &	GetSubsystemList( void ) { return subsystems.list; }
 	ShipProperty *	GetShipProperty( void ) { return shipProperty; }
 	// Takes the ship's affiliation, mass, rotational inertia and whether it
-	// is stationary from the property (invented name; VirtualSlot88 calls it).
+	// is stationary from the property (invented name; SetupProperty calls it).
 	void			SetShipProperty( ShipProperty *property );
 	// Attaches a blinking light of a BlinkingLightProperty under the ship's
-	// node (VirtualSlot88 calls it with each property).
-	void			Unknown5B5280( TGModelProperty *property );
+	// node (SetupProperty calls it with each property; name invented).
+	void			AddBlinkingLight( TGModelProperty *property );
 	float			GetImpulse( void ) { return impulse; }
 	void			SetDisabledEngineDeceleration( float deceleration ) { disabledEngineDeceleration = deceleration; }
 	bool			IsDoingInSystemWarp( void ) { return doingInSystemWarp; }
@@ -291,9 +295,10 @@ public:
 	static void		RegisterHandlerNames( void );		// invented name
 	static void		RegisterHandlers( void );			// invented name
 	// Empty: called last by RegisterHandlerNames, and by RegisterHandlers
-	// on a multiplayer client.
-	static void		Unknown5AB910( void );
-	static void		Unknown5AB920( void );
+	// on a multiplayer client (names invented, after the client-only call:
+	// a pair like the class's own two, emptied in the release build).
+	static void		RegisterClientHandlerNames( void );
+	static void		RegisterClientHandlers( void );
 
 	void			WeaponHitHandler( TGEvent *event );
 	// A hit on the shields lights a patch of the shield bubble at the hit,
@@ -318,14 +323,17 @@ public:
 	void			EnvironmentDamageHandler( TGEvent *event );
 	void			Destroyed( TGEvent *event );
 
-	// The parameter meanings are open; AddDamage passes the hit position, the
-	// strength to reduce, the radius, false and true. Public: the splash
-	// damage of DamageableObject (0x593C10) calls it too.
-	void			Unknown5AFD70( const NiPoint3 &position, float *strength, float radius, TGObject *source, bool includeHull );	// source: what did the damage (the collision event's source)
+	// Damages the subsystems within the radius of the position (in the model
+	// frame) by the strength, which becomes the damage left over (name
+	// invented). Public: DamageableObject::ApplySplashDamage (0x593C10)
+	// calls it too.
+	void			DamageSubsystemsNear( const NiPoint3 &position, float *strength, float radius, TGObject *source, bool includeHull );	// source: what did the damage (the collision event's source)
 
 protected:
 	void			InitObject( void );		// invented name
-	void			Unknown5AFAD0( TGEvent *event );
+	// A collision's damage to the ship's subsystems at its points of
+	// contact (CollisionEffectHandler; name invented).
+	void			ApplyCollisionDamage( TGEvent *event );
 	// Adds the subsystem and its children whose damage point lies within the
 	// radius of the position (their own radius added) to the list, if they
 	// are targetable and not destroyed (invented name).
@@ -333,35 +341,44 @@ protected:
 	// The subsystems within the radius of the position, and the hull always
 	// (invented name).
 	void			FindSubsystemsNear( const NiPoint3 &position, float radius, NiTList<ShipSubsystem *> &found );
-	void			Unknown5B5030( ShipSubsystem *subsystem );
+	// Attaches the subsystem to the ship's systems once all are loaded:
+	// power, a weapon to its weapon system, an engine to its engines
+	// (FinishSetupProperties; name invented).
+	void			LinkSubsystem( ShipSubsystem *subsystem );
 	// The atmosphere effect of a planet the ship flies through: the rumble
 	// sound at a volume of twice the depth (at most 1), and the atmosphere
 	// particles facing the direction; both stop at a depth of 0.
-	// EnvironmentDamageHandler passes what the planet's slots 67/68 return.
-	void			Unknown5B2BF0( float depth, NiPoint3 *direction );
+	// EnvironmentDamageHandler passes what the planet's slots 67/68 return
+	// (name invented).
+	void			UpdateAtmosphereEffect( float depth, NiPoint3 *direction );
 	// Adds the subsystem and its children that are hittable, not invincible
 	// and not destroyed, but whose damage cell is no longer set in the
-	// visible damage, to the list (VirtualSlot87 destroys them).
-	void			Unknown5B3670( VisibleDamage *damage, ShipSubsystem *subsystem, NiTList<ShipSubsystem *> *found );
+	// visible damage, to the list (DamageRefreshed destroys them; name
+	// invented).
+	void			FindBrokenSubsystems( Damage *damage, ShipSubsystem *subsystem, NiTList<ShipSubsystem *> *found );
 	// Records the visible-damage cell of the subsystem's damage point, and of
 	// its children's: the cell itself when it is filled, else the first
-	// filled neighbour.
-	void			Unknown5B3740( VisibleDamage *damage, ShipSubsystem *subsystem );
-	void			Unknown5B0900( float elapsed );	// Update passes the time since the last update
+	// filled neighbour (name invented).
+	void			RecordDamageCells( Damage *damage, ShipSubsystem *subsystem );
+	void			UpdateSubsystems( float elapsed );	// Update passes the time since the last update (name invented)
 	// The tractor beam systems of the projectors on tractorBeams, their
 	// unknownFC added up (invented reading; nothing calls it).
 	float			Unknown5ADB80( void );
-	void			Unknown5ADBD0( void );
-	// The turn toward an orientation, which TurnTowardOrientation hands copies of its two vectors.
-	float			Unknown5AD490( NiPoint3 *forward, NiPoint3 *up );
+	// Sets the accelerations the impulse engines give the ship this update
+	// (Update; name invented).
+	void			UpdateAcceleration( void );
+	// The turn toward an orientation, which the TGPoint3 TurnTowardOrientation
+	// hands copies of its two vectors (name invented, after that caller, as
+	// the class's other TGPoint3 forms pass NiPoint3 copies on).
+	float			TurnTowardOrientation( NiPoint3 *forward, NiPoint3 *up );
 	// Set the angular acceleration (and its linear change over a time), each
 	// shortened to the impulse engines' maximum angular acceleration
 	// (invented names). TurnTowardDifference and PlanetCollisionHandler call them.
 	void			SetLimitedAngularAccelerationLinear( const NiPoint3 &acceleration_, const NiPoint3 &change, float time, int directionType );
 	void			SetLimitedAngularAcceleration( NiPoint3 acceleration_, int directionType );
-	void			Unknown5ABAC0( void );	// the constructor, SetScale and SetupModel call it last
+	void			UpdateBox( void );	// sets boxExtent and boxCenter; the constructor, SetScale and SetupModel call it last (name invented)
 
-	bool			unknown1E4;			// 0x1E4
+	bool			usingImpulse;		// 0x1E4 set by SetImpulse, cleared by SetLimitedAcceleration: UpdateAcceleration drives the ship by the impulse (name invented)
 	bool			usingTargetAngularVelocity;	// 0x1E5 set by SetTargetAngularVelocityDirect (invented name)
 	bool			docked;				// 0x1E6
 	NiPoint3		targetAngularVelocity;	// 0x1E8 (SetTargetAngularVelocityDirect)
@@ -379,13 +396,13 @@ protected:
 	NiPoint3		targetOffset;		// 0x228 the point aimed at on the target; zero at first
 	int				affiliation;		// 0x234
 	int				alertLevel;			// 0x238 2 at first
-	int				unknown23C;			// 0x23C a sound ID; SetContainingSet stops the sound
+	int				rumbleSoundID;		// 0x23C the playing "AtmosphereRumble" sound (UpdateAtmosphereEffect); SetContainingSet stops it (name invented)
 	int				hitShield;			// 0x240 the shield facing the last hit test chose, consumed and reset by ApplyWeaponHit; -1 for none (invented name)
 	ShieldPatchParticles *	shieldPatches;	// 0x244 the shield hit effect, attached to the node on the first hit; SetContainingSet detaches it (invented name)
-	AtmosphereEffect *	atmosphereEffect;	// 0x248 the effect of flying through a planet's atmosphere, attached to the node on the first hit (Unknown5B2BF0); not owned; SetContainingSet detaches it from its parent (invented name)
+	AtmosphereEffect *	atmosphereEffect;	// 0x248 the effect of flying through a planet's atmosphere, attached to the node on the first hit (UpdateAtmosphereEffect); not owned; SetContainingSet detaches it from its parent (invented name)
 	NiPoint3		boxExtent;			// 0x24C half the size of the ship's box in the model frame, scaled (invented name)
 	NiPoint3		boxCenter;			// 0x258 the center of that box in the model frame (invented name)
-	NiTList<TractorBeamProjector *>	tractorBeams;	// 0x264 the projectors whose beams hit the ship; IDs between ReadFromStream and PostFixUp (invented name)
+	NiTList<TractorBeamProjector *>	tractorBeams;	// 0x264 the projectors whose beams hit the ship; IDs between UnSerialize and PostFixUp (invented name)
 	ShipSubsystems	subsystems;			// 0x27C
 	ShipProperty *	shipProperty;		// 0x2E0
 	int				netPlayerID;		// 0x2E4
@@ -397,11 +414,14 @@ protected:
 	char *			script;				// 0x2F0 owned
 	char *			deathScript;		// 0x2F4 owned
 	int				aiDoneIgnore;		// 0x2F8
-	bool			unknown2FC;			// 0x2FC set when VirtualSlot84 records the player's ship below
-	NiPoint3		unknown300;			// 0x300 the player's ship's world location, recorded by VirtualSlot84 in multiplayer
-	NiPoint3		unknown30C;			// 0x30C its world forward
-	NiPoint3		unknown318;			// 0x318 its world up
-	float			unknown324;			// 0x324 its speed, negative in reverse
+	// In multiplayer, the local player's ship's state at a collision with
+	// another player's ship (ApplyCollision), which the next
+	// CreateUpdateMessage sends in place of the current one. Names invented.
+	bool			collisionStateRecorded;	// 0x2FC
+	NiPoint3		collisionPosition;		// 0x300 the world location
+	NiPoint3		collisionForward;		// 0x30C the world forward
+	NiPoint3		collisionUp;			// 0x318 the world up
+	float			collisionSpeed;			// 0x324 the speed, negative in reverse
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 
@@ -428,7 +448,7 @@ ShipClass::IsTypeOf
 */
 // FUNCTION: STBC 0x005abe70
 inline bool ShipClass::IsTypeOf( int type ) {
-	if ( type == SHIPCLASS_TYPE ) {
+	if ( type == CT_SHIP ) {
 		return true;
 	}
 	return DamageableObject::IsTypeOf( type );
@@ -437,7 +457,7 @@ inline bool ShipClass::IsTypeOf( int type ) {
 struct _object;
 typedef _object PyObject;
 
-// The Python methods ShipClass.GetSubsystems (UtopiaModule::VirtualSlot00 adds them to the class).
+// The Python methods ShipClass.GetSubsystems (UtopiaModule::Initialize adds them to the class).
 PyObject *		ShipClass_GetSubsystems( PyObject *self, PyObject *args );
 
 #endif /* !__SHIPCLASS_H__ */

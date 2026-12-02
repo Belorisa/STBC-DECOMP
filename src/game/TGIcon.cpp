@@ -31,10 +31,10 @@
 // FUNCTION: STBC 0x0073c9a0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0073c9b0 _$E57
-// FUNCTION: STBC 0x0073c9c0 _$E56
-// FUNCTION: STBC 0x0073c9d0 _$E61
-// FUNCTION: STBC 0x0073c9e0 _$E60
+// FUNCTION: STBC 0x0073c9b0 _$E64
+// FUNCTION: STBC 0x0073c9c0 _$E63
+// FUNCTION: STBC 0x0073c9d0 _$E68
+// FUNCTION: STBC 0x0073c9e0 _$E67
 // FUNCTION: STBC 0x0073c9f0 _$E72
 // FUNCTION: STBC 0x0073ca00 _$E71
 // FUNCTION: STBC 0x0073ca10 _$E76
@@ -43,14 +43,14 @@
 // FUNCTION: STBC 0x0073ca40 _$E79
 // FUNCTION: STBC 0x0073ca50 _$E84
 // FUNCTION: STBC 0x0073ca60 _$E83
-// FUNCTION: STBC 0x0073ca70 _$E208
-// FUNCTION: STBC 0x0073ca80 _$E207
-// FUNCTION: STBC 0x0073ca90 _$E150
-// FUNCTION: STBC 0x0073caa0 _$E149
-// FUNCTION: STBC 0x0073cab0 _$E163
-// FUNCTION: STBC 0x0073cac0 _$E162
-// FUNCTION: STBC 0x0073cad0 _$E213
-// FUNCTION: STBC 0x0073cae0 _$E212
+// FUNCTION: STBC 0x0073ca70 _$E106
+// FUNCTION: STBC 0x0073ca80 _$E105
+// FUNCTION: STBC 0x0073ca90 _$E113
+// FUNCTION: STBC 0x0073caa0 _$E112
+// FUNCTION: STBC 0x0073cab0 _$E126
+// FUNCTION: STBC 0x0073cac0 _$E125
+// FUNCTION: STBC 0x0073cad0 _$E131
+// FUNCTION: STBC 0x0073cae0 _$E130
 // FUNCTION: STBC 0x0073caf0 _$E218
 // FUNCTION: STBC 0x0073cb00 _$E217
 // FUNCTION: STBC 0x0073cb10 _$E222
@@ -63,14 +63,14 @@
 // FUNCTION: STBC 0x0073cb80 _$E278
 // FUNCTION: STBC 0x0073cb90 _$E283
 // FUNCTION: STBC 0x0073cba0 _$E282
-// FUNCTION: STBC 0x0073cbb0 _$E108
-// FUNCTION: STBC 0x0073cbc0 _$E107
+// FUNCTION: STBC 0x0073cbb0 _$E136
+// FUNCTION: STBC 0x0073cbc0 _$E135
 // FUNCTION: STBC 0x0073cbd0 _$E240
 // FUNCTION: STBC 0x0073cbe0 _$E239
-// FUNCTION: STBC 0x0073cbf0 _$E247
-// FUNCTION: STBC 0x0073cc00 _$E246
-// FUNCTION: STBC 0x0073cc10 _$E251
-// FUNCTION: STBC 0x0073cc20 _$E250
+// FUNCTION: STBC 0x0073cbf0 _$E244
+// FUNCTION: STBC 0x0073cc00 _$E243
+// FUNCTION: STBC 0x0073cc10 _$E248
+// FUNCTION: STBC 0x0073cc20 _$E247
 // FUNCTION: STBC 0x0073cc30 _$E255
 // FUNCTION: STBC 0x0073cc40 _$E254
 // FUNCTION: STBC 0x0073cc50 _$E259
@@ -97,12 +97,12 @@
 // FUNCTION: STBC 0x0073cda0 _$E318
 // FUNCTION: STBC 0x0073cdb0 _$E323
 // FUNCTION: STBC 0x0073cdc0 _$E322
-// FUNCTION: STBC 0x0073cdd0 _$E113
-// FUNCTION: STBC 0x0073cde0 _$E112
+// FUNCTION: STBC 0x0073cdd0 _$E141
+// FUNCTION: STBC 0x0073cde0 _$E140
 // FUNCTION: STBC 0x0073cdf0 _$E327
 // FUNCTION: STBC 0x0073ce00 _$E326
-// FUNCTION: STBC 0x0073ce10 _$E118
-// FUNCTION: STBC 0x0073ce20 _$E117
+// FUNCTION: STBC 0x0073ce10 _$E146
+// FUNCTION: STBC 0x0073ce20 _$E145
 // FUNCTION: STBC 0x0073ce30 _$E331
 // FUNCTION: STBC 0x0073ce40 _$E330
 // FUNCTION: STBC 0x0073ce50 _$E335
@@ -111,42 +111,42 @@
 // FUNCTION: STBC 0x0073ce80 _$E338
 // FUNCTION: STBC 0x0073ce90 _$E343
 // FUNCTION: STBC 0x0073cea0 _$E342
-// FUNCTION: STBC 0x0073ceb0 _$E127
-// FUNCTION: STBC 0x0073cec0 _$E126
+// FUNCTION: STBC 0x0073ceb0 _$E155
+// FUNCTION: STBC 0x0073cec0 _$E154
 // FUNCTION: STBC 0x0073ced0 _$E347
 // FUNCTION: STBC 0x0073cee0 _$E346
 // FUNCTION: STBC 0x0073cef0 _$E351
 // FUNCTION: STBC 0x0073cf00 _$E350
 // FUNCTION: STBC 0x0073cf10 _$E355
 // FUNCTION: STBC 0x0073cf20 _$E354
-// FUNCTION: STBC 0x0073cf30 _$E133
-// FUNCTION: STBC 0x0073cf40 _$E132
-// FUNCTION: STBC 0x0073cf50 _$E138
-// FUNCTION: STBC 0x0073cf60 _$E137
-// FUNCTION: STBC 0x0073cf70 _$E168
-// FUNCTION: STBC 0x0073cf80 _$E167
+// FUNCTION: STBC 0x0073cf30 _$E161
+// FUNCTION: STBC 0x0073cf40 _$E160
+// FUNCTION: STBC 0x0073cf50 _$E166
+// FUNCTION: STBC 0x0073cf60 _$E165
+// FUNCTION: STBC 0x0073cf70 _$E176
+// FUNCTION: STBC 0x0073cf80 _$E175
 // FUNCTION: STBC 0x0073cf90 _$E359
 // FUNCTION: STBC 0x0073cfa0 _$E358
-// FUNCTION: STBC 0x0073cfb0 _$E173
-// FUNCTION: STBC 0x0073cfc0 _$E172
+// FUNCTION: STBC 0x0073cfb0 _$E181
+// FUNCTION: STBC 0x0073cfc0 _$E180
 // FUNCTION: STBC 0x0073cfd0 _$E363
 // FUNCTION: STBC 0x0073cfe0 _$E362
 // FUNCTION: STBC 0x0073cff0 _$E367
 // FUNCTION: STBC 0x0073d000 _$E366
-// FUNCTION: STBC 0x0073d010 _$E178
-// FUNCTION: STBC 0x0073d020 _$E177
+// FUNCTION: STBC 0x0073d010 _$E186
+// FUNCTION: STBC 0x0073d020 _$E185
 // FUNCTION: STBC 0x0073d030 _$E371
 // FUNCTION: STBC 0x0073d040 _$E370
-// FUNCTION: STBC 0x0073d050 _$E143
-// FUNCTION: STBC 0x0073d060 _$E142
+// FUNCTION: STBC 0x0073d050 _$E171
+// FUNCTION: STBC 0x0073d060 _$E170
 // FUNCTION: STBC 0x0073d070 _$E375
 // FUNCTION: STBC 0x0073d080 _$E374
 // FUNCTION: STBC 0x0073d090 _$E379
 // FUNCTION: STBC 0x0073d0a0 _$E378
-// FUNCTION: STBC 0x0073d0b0 _$E183
-// FUNCTION: STBC 0x0073d0c0 _$E182
-// FUNCTION: STBC 0x0073d0d0 _$E188
-// FUNCTION: STBC 0x0073d0e0 _$E187
+// FUNCTION: STBC 0x0073d0b0 _$E191
+// FUNCTION: STBC 0x0073d0c0 _$E190
+// FUNCTION: STBC 0x0073d0d0 _$E196
+// FUNCTION: STBC 0x0073d0e0 _$E195
 // FUNCTION: STBC 0x0073d0f0 _$E383
 // FUNCTION: STBC 0x0073d100 _$E382
 // FUNCTION: STBC 0x0073d110 _$E387
@@ -163,14 +163,18 @@
 // FUNCTION: STBC 0x0073d1c0 _$E406
 // FUNCTION: STBC 0x0073d1d0 _$E411
 // FUNCTION: STBC 0x0073d1e0 _$E410
-// FUNCTION: STBC 0x0073d1f0 _$E193
-// FUNCTION: STBC 0x0073d200 _$E192
+// FUNCTION: STBC 0x0073d1f0 _$E201
+// FUNCTION: STBC 0x0073d200 _$E200
 // FUNCTION: STBC 0x0073d210 _$E415
 // FUNCTION: STBC 0x0073d220 _$E414
-// FUNCTION: STBC 0x0073d230 _$E198
-// FUNCTION: STBC 0x0073d240 _$E197
-// FUNCTION: STBC 0x0073d250 _$E203
-// FUNCTION: STBC 0x0073d260 _$E202
+// FUNCTION: STBC 0x0073d230 _$E206
+// FUNCTION: STBC 0x0073d240 _$E205
+// FUNCTION: STBC 0x0073d250 _$E211
+// FUNCTION: STBC 0x0073d260 _$E210
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x0073dcb0 _$E430
+// FUNCTION: STBC 0x0073dcd0 _$E429
 
 /*
 ================
@@ -228,18 +232,18 @@ TGIcon::~TGIcon( void ) {
 		delete iconGroupName;
 		iconGroupName = NULL;
 	}
-	VirtualSlot60();
+	ReleasePolys();
 }
 
 /*
 ================
-TGIcon::VirtualSlot60
+TGIcon::ReleasePolys
 
 Takes the poly out of its batch.
 ================
 */
 // FUNCTION: STBC 0x0073d470
-void TGIcon::VirtualSlot60( void ) {
+void TGIcon::ReleasePolys( void ) {
 	if ( iconPoly != NULL ) {
 		iconPoly->batch->RemoveIconPoly( iconPoly );
 		iconPoly = NULL;
@@ -248,13 +252,13 @@ void TGIcon::VirtualSlot60( void ) {
 
 /*
 ================
-TGIcon::VirtualSlot61
+TGIcon::MovePolys
 
 Moves the poly with the icon.
 ================
 */
 // FUNCTION: STBC 0x0073d490
-void TGIcon::VirtualSlot61( NiPoint2 *offset ) {
+void TGIcon::MovePolys( NiPoint2 *offset ) {
 	if ( iconPoly != NULL ) {
 		iconPoly->Move( offset );
 	}
@@ -262,13 +266,13 @@ void TGIcon::VirtualSlot61( NiPoint2 *offset ) {
 
 /*
 ================
-TGIcon::VirtualSlot62
+TGIcon::ClipPolys
 
 Clips the poly to the icon's new clip rectangle.
 ================
 */
 // FUNCTION: STBC 0x0073d4b0
-void TGIcon::VirtualSlot62( TGRect *clipRect ) {
+void TGIcon::ClipPolys( TGRect *clipRect ) {
 	if ( iconPoly != NULL ) {
 		iconPoly->SetClipRect( clipRect );
 	}
@@ -352,7 +356,7 @@ and moved to the icon's place on the screen.
 */
 // FUNCTION: STBC 0x0073d610
 void TGIcon::Layout( void ) {
-	VirtualSlot60();
+	ReleasePolys();
 	TGUIObject::Layout();
 
 	if ( IsCompletelyVisible() && iconGroupName != NULL ) {
@@ -417,14 +421,14 @@ void TGIcon::Move( float dx, float dy, bool layout ) {
 		if ( iconPoly != NULL ) {
 			int after = parentClip.Unknown739F00( &bounds );
 			NiPoint2 offset( alignedDx, alignedDy );
-			VirtualSlot61( &offset );
+			MovePolys( &offset );
 			if ( after != RECT_INSIDE ) {
 				TGRect clipRect;
 				GetClipRect( &clipRect );
 				parent->GetScreenOffset( &offset );
 				clipRect -= offset;
 				clipRect.ClipTo( &parentClip );
-				VirtualSlot62( &clipRect );
+				ClipPolys( &clipRect );
 			}
 		} else if ( layout && IsCompletelyVisible() == true ) {
 			Layout();
@@ -442,20 +446,21 @@ TGUIObject::SetPosition for an icon: the poly follows the icon.
 ================
 */
 // FUNCTION: STBC 0x0073d9a0
-// PARKED: complete; as TGUIObject::SetPosition: schedule: retail loads the parent before the visibility test's branch (mov/test of the flags byte instead of test byte [mem])
 void TGIcon::SetPosition( float x, float y, bool layout ) {
 	TGRect parentClip;
 
 	float alignedX = TGUIModule::PixelAlignValue( x );
 	float alignedY = TGUIModule::PixelAlignValue( y, false );
 
-	if ( !IsVisible() || parent == NULL ) {
+	// the parent is read before the visibility test: retail loads it ahead of the flags test's branch (mov al / mov ecx / test al), and VC6's scheduler never moves a load above a branch (docs/c2-backend.md), so the original read it here (user's ruling, 2026-11-24)
+	TGPane *parentPane = parent;
+	if ( !IsVisible() || parentPane == NULL ) {
 		bounds.left = alignedX;
 		bounds.top = alignedY;
 		return;
 	}
 
-	parent->GetClipRect( &parentClip );
+	parentPane->GetClipRect( &parentClip );
 	int before = parentClip.Unknown739F00( &bounds );
 	float dx = alignedX - bounds.left;
 	float dy = alignedY - bounds.top;
@@ -464,14 +469,14 @@ void TGIcon::SetPosition( float x, float y, bool layout ) {
 	if ( before == RECT_INSIDE && iconPoly != NULL ) {
 		int after = parentClip.Unknown739F00( &bounds );
 		NiPoint2 offset( dx, dy );
-		VirtualSlot61( &offset );
+		MovePolys( &offset );
 		if ( after != RECT_INSIDE ) {
 			TGRect clipRect;
 			GetClipRect( &clipRect );
 			parent->GetPosition( &offset );
 			clipRect -= offset;
 			clipRect.ClipTo( &parentClip );
-			VirtualSlot62( &clipRect );
+			ClipPolys( &clipRect );
 		}
 	} else if ( layout ) {
 		Layout();
@@ -480,15 +485,15 @@ void TGIcon::SetPosition( float x, float y, bool layout ) {
 
 /*
 ================
-TGIcon::WriteToStream
+TGIcon::Serialize
 ================
 */
 // FUNCTION: STBC 0x0073dbd0
-bool TGIcon::WriteToStream( TGStream *stream ) {
-	if ( !TGUIObject::WriteToStream( stream ) ) {
+bool TGIcon::Serialize( TGStream *stream ) {
+	if ( !TGUIObject::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot11( iconGroupName );
+	stream->WriteAllocatedString( iconGroupName );
 	stream->WriteLong( iconNum );
 	stream->WriteLong( clamp );
 	stream->WriteFloat( color.r );
@@ -500,18 +505,18 @@ bool TGIcon::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGIcon::ReadFromStream
+TGIcon::UnSerialize
 
 The poly is made again by the next layout.
 ================
 */
 // FUNCTION: STBC 0x0073dc40
-bool TGIcon::ReadFromStream( TGStream *stream ) {
-	if ( !TGUIObject::ReadFromStream( stream ) ) {
+bool TGIcon::UnSerialize( TGStream *stream ) {
+	if ( !TGUIObject::UnSerialize( stream ) ) {
 		return false;
 	}
 	iconPoly = NULL;
-	iconGroupName = stream->VirtualSlot10( -1 );
+	iconGroupName = stream->ReadAllocatedString( -1 );
 	iconNum = stream->ReadLong();
 	clamp = stream->ReadLong();
 	color.r = stream->ReadFloat();

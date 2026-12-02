@@ -22,7 +22,7 @@
 #include "TGEvent.h"
 
 // GetObjType's value for a SetFloatVarEvent.
-#define SETFLOATVAREVENT_TYPE	0x8121
+#define CT_SET_FLOAT_VAR_EVENT	0x8121
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00448d30 ??_GSetFloatVarEvent@@UAEPAXI@Z

@@ -32,7 +32,7 @@ class TGObject;
 class WeaponProperty;
 
 // GetObjType's value for a Weapon.
-#define WEAPON_TYPE			0x802A
+#define CT_WEAPON			0x802A
 
 // A weapon fired (the SWIG constant ET_WEAPON_FIRED).
 #define ET_WEAPON_FIRED			0x80007C
@@ -49,8 +49,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -104,7 +104,7 @@ Weapon::IsTypeOf
 */
 // FUNCTION: STBC 0x00583300
 inline bool Weapon::IsTypeOf( int type ) {
-	if ( type == WEAPON_TYPE ) {
+	if ( type == CT_WEAPON ) {
 		return true;
 	}
 	return ShipSubsystem::IsTypeOf( type );

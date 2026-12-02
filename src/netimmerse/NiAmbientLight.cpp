@@ -15,18 +15,18 @@
 // FUNCTION: STBC 0x007f4420 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f4450 _$E34
+// FUNCTION: STBC 0x007f4450 _$E41
 // FUNCTION: STBC 0x007f4460 _$E45
 // FUNCTION: STBC 0x007f4470 _$E49
 // FUNCTION: STBC 0x007f4480 _$E53
 // FUNCTION: STBC 0x007f4490 _$E57
-// FUNCTION: STBC 0x007f44a0 _$E177
-// FUNCTION: STBC 0x007f44b0 _$E182
-// FUNCTION: STBC 0x007f44c0 _$E186
-// FUNCTION: STBC 0x007f4500 _$E190
-// FUNCTION: STBC 0x007f4520 _$E195
-// FUNCTION: STBC 0x007f4530 _$E119
-// FUNCTION: STBC 0x007f4540 _$E132
+// FUNCTION: STBC 0x007f44a0 _$E79
+// FUNCTION: STBC 0x007f44b0 _$E84
+// FUNCTION: STBC 0x007f44c0 _$E88
+// FUNCTION: STBC 0x007f4500 _$E92
+// FUNCTION: STBC 0x007f4520 _$E97
+// FUNCTION: STBC 0x007f4530 _$E104
+// FUNCTION: STBC 0x007f4540 _$E117
 // FUNCTION: STBC 0x007f4550 _$E200
 
 // FUNCTION: STBC 0x007f3e30 _$E206
@@ -36,10 +36,10 @@ const NiRTTI NiAmbientLight::rtti( "NiAmbientLight", &NiLight::rtti );
 
 /*
 ================
-NiAmbientLight::Register
+NiAmbientLight::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7F3E70 ?Register@NiAmbientLight@@SAHXZ
+// FUNCTION: STBC 0x7F3E70 ?RegisterLoader@NiAmbientLight@@SAHXZ
 NiImplementRegister( NiAmbientLight )
 
 /*
@@ -79,7 +79,7 @@ NiObject *NiAmbientLight::CreateClone() {
 	if ( !extraData || !NiIsExactKindOf( NiCloneExtraData, extraData ) ) {
 		extraData = new NiCloneExtraData( result );
 		assert( extraData );
-		AddExtraData( extraData );
+		PrependExtraData( extraData );
 	}
 	return result;
 }
@@ -96,15 +96,15 @@ void NiAmbientLight::CopyMembers( NiAmbientLight *dest ) {
 
 /*
 ================
-NiAmbientLight::CreateObject
+NiAmbientLight::CreateFromStream
 
 Creates the light and loads it.
 ================
 */
 // FUNCTION: STBC 0x7F4130
-void NiAmbientLight::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiAmbientLight::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiAmbientLight *light = new NiAmbientLight;
-	stream.SetLoadRecord( new NiAmbientLightLoadRecord );
+	stream.SetLoadRecord( new NiAmbientLight::LinkRecord );
 	light->LoadBinary( stream );
 	object = light;
 }

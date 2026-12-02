@@ -22,7 +22,7 @@ NiFilename::NiFilename( const char *fullPath ) {
 	drive = new char[_MAX_DRIVE];
 	ext = new char[_MAX_EXT];
 	fname = new char[_MAX_FNAME];
-	_splitpath( fullPath, drive, dir, fname, ext );
+	NiSplitpath( fullPath, drive, dir, fname, ext );
 }
 
 /*
@@ -45,35 +45,35 @@ NiFilename::GetFullPath
 */
 // FUNCTION: STBC 0x86EB00
 void NiFilename::GetFullPath( char *fullPath ) const {
-	_makepath( fullPath, drive, dir, fname, ext );
+	NiMakepath( fullPath, drive, dir, fname, ext );
 }
 
 /*
 ================
-NiFilename::GetMaxPathLength
+NiFilename::GetMaxPathLen
 ================
 */
 // FUNCTION: STBC 0x86EB20
-unsigned short NiFilename::GetMaxPathLength() {
+unsigned short NiFilename::GetMaxPathLen() {
 	return _MAX_PATH;
 }
 
 /*
 ================
-NiFilename::Splitpath
+NiFilename::NiSplitpath
 ================
 */
 // FUNCTION: STBC 0x86EB30
-void NiFilename::Splitpath( const char *path, char *drive_, char *dir_, char *fname_, char *ext_ ) {
+void NiFilename::NiSplitpath( const char *path, char *drive_, char *dir_, char *fname_, char *ext_ ) {
 	_splitpath( path, drive_, dir_, fname_, ext_ );
 }
 
 /*
 ================
-NiFilename::Makepath
+NiFilename::NiMakepath
 ================
 */
 // FUNCTION: STBC 0x86EB60
-void NiFilename::Makepath( char *path, const char *drive_, const char *dir_, const char *fname_, const char *ext_ ) const {
+void NiFilename::NiMakepath( char *path, const char *drive_, const char *dir_, const char *fname_, const char *ext_ ) const {
 	_makepath( path, drive_, dir_, fname_, ext_ );
 }

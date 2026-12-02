@@ -42,16 +42,24 @@
 #include "NiListener.h"
 #include "NiSoundSystem.h"
 #include "NiSource.h"
+#include "NiBinaryVoxelData.h"
+#include "NiBinaryVoxelExtraData.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00409c40 _$E528
-// FUNCTION: STBC 0x00409c60 _$E527
+// FUNCTION: STBC 0x00409c40 _$E537
+// FUNCTION: STBC 0x00409c60 _$E536
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00407f40 _$E64
-// FUNCTION: STBC 0x00407f50 _$E63
-// FUNCTION: STBC 0x00407f60 _$E278
-// FUNCTION: STBC 0x00407f70 _$E277
+// FUNCTION: STBC 0x00407e80 _$E517
+// FUNCTION: STBC 0x00407e90 _$E516
+// FUNCTION: STBC 0x00407ea0 _$E521
+// FUNCTION: STBC 0x00407eb0 _$E520
+
+// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
+// FUNCTION: STBC 0x00407f40 _$E71
+// FUNCTION: STBC 0x00407f50 _$E70
+// FUNCTION: STBC 0x00407f60 _$E191
+// FUNCTION: STBC 0x00407f70 _$E190
 // FUNCTION: STBC 0x00407f80 _$E75
 // FUNCTION: STBC 0x00407f90 _$E74
 // FUNCTION: STBC 0x00407fa0 _$E79
@@ -60,18 +68,18 @@
 // FUNCTION: STBC 0x00407fd0 _$E82
 // FUNCTION: STBC 0x00407fe0 _$E87
 // FUNCTION: STBC 0x00407ff0 _$E86
-// FUNCTION: STBC 0x00408000 _$E204
-// FUNCTION: STBC 0x00408010 _$E203
-// FUNCTION: STBC 0x004083f0 _$E146
-// FUNCTION: STBC 0x00408400 _$E145
-// FUNCTION: STBC 0x00408910 _$E159
-// FUNCTION: STBC 0x00408920 _$E158
-// FUNCTION: STBC 0x00408be0 _$E209
-// FUNCTION: STBC 0x00408bf0 _$E208
+// FUNCTION: STBC 0x00408000 _$E102
+// FUNCTION: STBC 0x00408010 _$E101
+// FUNCTION: STBC 0x004083f0 _$E198
+// FUNCTION: STBC 0x00408400 _$E197
+// FUNCTION: STBC 0x00408910 _$E211
+// FUNCTION: STBC 0x00408920 _$E210
+// FUNCTION: STBC 0x00408be0 _$E107
+// FUNCTION: STBC 0x00408bf0 _$E106
 // FUNCTION: STBC 0x00409480 _$E283
 // FUNCTION: STBC 0x00409490 _$E282
-// FUNCTION: STBC 0x004094a0 _$E213
-// FUNCTION: STBC 0x004094b0 _$E212
+// FUNCTION: STBC 0x004094a0 _$E111
+// FUNCTION: STBC 0x004094b0 _$E110
 // FUNCTION: STBC 0x004094c0 _$E287
 // FUNCTION: STBC 0x004094d0 _$E286
 // FUNCTION: STBC 0x004094e0 _$E294
@@ -80,20 +88,20 @@
 // FUNCTION: STBC 0x00409510 _$E363
 // FUNCTION: STBC 0x00409520 _$E368
 // FUNCTION: STBC 0x00409530 _$E367
-// FUNCTION: STBC 0x00409540 _$E104
-// FUNCTION: STBC 0x00409550 _$E103
-// FUNCTION: STBC 0x00409560 _$E232
-// FUNCTION: STBC 0x00409570 _$E231
-// FUNCTION: STBC 0x00409580 _$E239
-// FUNCTION: STBC 0x00409590 _$E238
-// FUNCTION: STBC 0x004095a0 _$E243
-// FUNCTION: STBC 0x004095b0 _$E242
-// FUNCTION: STBC 0x004095c0 _$E247
-// FUNCTION: STBC 0x004095d0 _$E246
-// FUNCTION: STBC 0x004095e0 _$E251
-// FUNCTION: STBC 0x004095f0 _$E250
-// FUNCTION: STBC 0x00409600 _$E257
-// FUNCTION: STBC 0x00409610 _$E256
+// FUNCTION: STBC 0x00409540 _$E216
+// FUNCTION: STBC 0x00409550 _$E215
+// FUNCTION: STBC 0x00409560 _$E135
+// FUNCTION: STBC 0x00409570 _$E134
+// FUNCTION: STBC 0x00409580 _$E139
+// FUNCTION: STBC 0x00409590 _$E138
+// FUNCTION: STBC 0x004095a0 _$E143
+// FUNCTION: STBC 0x004095b0 _$E142
+// FUNCTION: STBC 0x004095c0 _$E150
+// FUNCTION: STBC 0x004095d0 _$E149
+// FUNCTION: STBC 0x004095e0 _$E154
+// FUNCTION: STBC 0x004095f0 _$E153
+// FUNCTION: STBC 0x00409600 _$E160
+// FUNCTION: STBC 0x00409610 _$E159
 // FUNCTION: STBC 0x00409620 _$E372
 // FUNCTION: STBC 0x00409630 _$E371
 // FUNCTION: STBC 0x00409640 _$E376
@@ -114,12 +122,12 @@
 // FUNCTION: STBC 0x00409730 _$E403
 // FUNCTION: STBC 0x00409740 _$E408
 // FUNCTION: STBC 0x00409750 _$E407
-// FUNCTION: STBC 0x00409760 _$E109
-// FUNCTION: STBC 0x00409770 _$E108
+// FUNCTION: STBC 0x00409760 _$E221
+// FUNCTION: STBC 0x00409770 _$E220
 // FUNCTION: STBC 0x00409780 _$E412
 // FUNCTION: STBC 0x00409790 _$E411
-// FUNCTION: STBC 0x004097a0 _$E114
-// FUNCTION: STBC 0x004097b0 _$E113
+// FUNCTION: STBC 0x004097a0 _$E226
+// FUNCTION: STBC 0x004097b0 _$E225
 // FUNCTION: STBC 0x004097c0 _$E416
 // FUNCTION: STBC 0x004097d0 _$E415
 // FUNCTION: STBC 0x004097e0 _$E420
@@ -128,42 +136,42 @@
 // FUNCTION: STBC 0x00409810 _$E423
 // FUNCTION: STBC 0x00409820 _$E428
 // FUNCTION: STBC 0x00409830 _$E427
-// FUNCTION: STBC 0x00409840 _$E123
-// FUNCTION: STBC 0x00409850 _$E122
+// FUNCTION: STBC 0x00409840 _$E181
+// FUNCTION: STBC 0x00409850 _$E180
 // FUNCTION: STBC 0x00409860 _$E432
 // FUNCTION: STBC 0x00409870 _$E431
 // FUNCTION: STBC 0x00409880 _$E436
 // FUNCTION: STBC 0x00409890 _$E435
 // FUNCTION: STBC 0x004098a0 _$E440
 // FUNCTION: STBC 0x004098b0 _$E439
-// FUNCTION: STBC 0x004098c0 _$E129
-// FUNCTION: STBC 0x004098d0 _$E128
-// FUNCTION: STBC 0x004098e0 _$E134
-// FUNCTION: STBC 0x004098f0 _$E133
-// FUNCTION: STBC 0x00409900 _$E164
-// FUNCTION: STBC 0x00409910 _$E163
+// FUNCTION: STBC 0x004098c0 _$E232
+// FUNCTION: STBC 0x004098d0 _$E231
+// FUNCTION: STBC 0x004098e0 _$E237
+// FUNCTION: STBC 0x004098f0 _$E236
+// FUNCTION: STBC 0x00409900 _$E247
+// FUNCTION: STBC 0x00409910 _$E246
 // FUNCTION: STBC 0x00409920 _$E444
 // FUNCTION: STBC 0x00409930 _$E443
-// FUNCTION: STBC 0x00409940 _$E169
-// FUNCTION: STBC 0x00409950 _$E168
+// FUNCTION: STBC 0x00409940 _$E252
+// FUNCTION: STBC 0x00409950 _$E251
 // FUNCTION: STBC 0x00409960 _$E448
 // FUNCTION: STBC 0x00409970 _$E447
 // FUNCTION: STBC 0x00409980 _$E452
 // FUNCTION: STBC 0x00409990 _$E451
-// FUNCTION: STBC 0x004099a0 _$E174
-// FUNCTION: STBC 0x004099b0 _$E173
+// FUNCTION: STBC 0x004099a0 _$E257
+// FUNCTION: STBC 0x004099b0 _$E256
 // FUNCTION: STBC 0x004099c0 _$E456
 // FUNCTION: STBC 0x004099d0 _$E455
-// FUNCTION: STBC 0x004099e0 _$E139
-// FUNCTION: STBC 0x004099f0 _$E138
+// FUNCTION: STBC 0x004099e0 _$E242
+// FUNCTION: STBC 0x004099f0 _$E241
 // FUNCTION: STBC 0x00409a00 _$E460
 // FUNCTION: STBC 0x00409a10 _$E459
 // FUNCTION: STBC 0x00409a20 _$E464
 // FUNCTION: STBC 0x00409a30 _$E463
-// FUNCTION: STBC 0x00409a40 _$E179
-// FUNCTION: STBC 0x00409a50 _$E178
-// FUNCTION: STBC 0x00409a60 _$E184
-// FUNCTION: STBC 0x00409a70 _$E183
+// FUNCTION: STBC 0x00409a40 _$E262
+// FUNCTION: STBC 0x00409a50 _$E261
+// FUNCTION: STBC 0x00409a60 _$E267
+// FUNCTION: STBC 0x00409a70 _$E266
 // FUNCTION: STBC 0x00409a80 _$E468
 // FUNCTION: STBC 0x00409a90 _$E467
 // FUNCTION: STBC 0x00409aa0 _$E472
@@ -180,14 +188,14 @@
 // FUNCTION: STBC 0x00409b50 _$E491
 // FUNCTION: STBC 0x00409b60 _$E496
 // FUNCTION: STBC 0x00409b70 _$E495
-// FUNCTION: STBC 0x00409b80 _$E189
-// FUNCTION: STBC 0x00409b90 _$E188
+// FUNCTION: STBC 0x00409b80 _$E272
+// FUNCTION: STBC 0x00409b90 _$E271
 // FUNCTION: STBC 0x00409ba0 _$E500
 // FUNCTION: STBC 0x00409bb0 _$E499
-// FUNCTION: STBC 0x00409bc0 _$E194
-// FUNCTION: STBC 0x00409bd0 _$E193
-// FUNCTION: STBC 0x00409c20 _$E199
-// FUNCTION: STBC 0x00409c30 _$E198
+// FUNCTION: STBC 0x00409bc0 _$E176
+// FUNCTION: STBC 0x00409bd0 _$E175
+// FUNCTION: STBC 0x00409c20 _$E277
+// FUNCTION: STBC 0x00409c30 _$E276
 // FUNCTION: STBC 0x00409c70 _$E504
 // FUNCTION: STBC 0x00409c80 _$E503
 // FUNCTION: STBC 0x00409c90 _$E509
@@ -206,10 +214,10 @@
 // FUNCTION: STBC 0x00407f30 _$E352
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00408020 _$E519
-// FUNCTION: STBC 0x00408030 _$E515
-// FUNCTION: STBC 0x00408040 _$E518
-// FUNCTION: STBC 0x00408050 _$E516
+// FUNCTION: STBC 0x00408020 _$E527
+// FUNCTION: STBC 0x00408030 _$E523
+// FUNCTION: STBC 0x00408040 _$E526
+// FUNCTION: STBC 0x00408050 _$E524
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 
@@ -244,7 +252,7 @@ Mission::GetObjType
 */
 // FUNCTION: STBC 0x00408230
 int Mission::GetObjType( void ) {
-	return MISSION_TYPE;
+	return CT_MISSION;
 }
 
 /*
@@ -254,7 +262,7 @@ Mission::IsTypeOf
 */
 // FUNCTION: STBC 0x00408240
 bool Mission::IsTypeOf( int type ) {
-	if ( type == MISSION_TYPE ) {
+	if ( type == CT_MISSION ) {
 		return true;
 	}
 	return ScriptObject::IsTypeOf( type );
@@ -355,7 +363,7 @@ ShipClass *Mission::GetPrecreatedShip( char *name ) {
 						delete entry->name;
 						delete entry;
 					}
-					if ( object->IsTypeOf( SHIPCLASS_TYPE ) ) {
+					if ( object->IsTypeOf( CT_SHIP ) ) {
 						return static_cast<ShipClass *>( object );
 					}
 				}
@@ -528,7 +536,7 @@ bool Mission::CreatePrecreatedShips( void ) {
 				}
 				if ( ship != Py_None ) {
 					ShipClass *object = NULL;
-					PyEmbed::Unknown6F98E0( ship, (void **)&object, "ShipClass" );
+					PyEmbed::GetTypedObjectPointer( ship, (void **)&object, "ShipClass" );
 					if ( object != NULL ) {
 						entry->id = object->GetObjID();
 					}
@@ -554,7 +562,7 @@ void Mission::DeletePrecreatedShips( void ) {
 		TGEvent *event = NULL;
 		PrecreatedShip *entry = precreatedShips.RemoveHead();
 		TGObject *object = TGObject::GetTGObjectPtr( entry->id );
-		if ( object != NULL && object->IsTypeOf( SHIPCLASS_TYPE ) ) {
+		if ( object != NULL && object->IsTypeOf( CT_SHIP ) ) {
 			event = new TGEvent;
 			event->SetEventType( ET_DELETE_OBJECT_PUBLIC );
 			event->SetDestination( static_cast<ShipClass *>( object ) );
@@ -591,14 +599,14 @@ int Mission::GetNextEventType( void ) {
 
 /*
 ================
-Mission::WriteToStream
+Mission::Serialize
 
 The groups, then the precreated ships with the ones already made.
 ================
 */
 // FUNCTION: STBC 0x00408d00
-bool Mission::WriteToStream( TGStream *stream ) {
-	if ( !ScriptObject::WriteToStream( stream ) ) {
+bool Mission::Serialize( TGStream *stream ) {
+	if ( !ScriptObject::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteBool( friendlyGroup != NULL );
@@ -621,13 +629,13 @@ bool Mission::WriteToStream( TGStream *stream ) {
 	NiTListIterator pos = precreatedShips.GetHeadPos();
 	while ( pos != NULL ) {
 		PrecreatedShip *entry = precreatedShips.GetNext( pos );
-		stream->VirtualSlot11( entry->name );
+		stream->WriteAllocatedString( entry->name );
 		stream->WriteID( entry->id );
 		if ( entry->id != 0 ) {
 			TGObject *ship = TGObject::GetTGObjectPtr( entry->id );
 			if ( ship != NULL ) {
 				stream->WriteBool( true );
-				ship->WriteToStream( stream );
+				ship->Serialize( stream );
 			} else {
 				stream->WriteBool( false );
 			}
@@ -638,12 +646,12 @@ bool Mission::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-Mission::ReadFromStream
+Mission::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00408e40
-bool Mission::ReadFromStream( TGStream *stream ) {
-	if ( !ScriptObject::ReadFromStream( stream ) ) {
+bool Mission::UnSerialize( TGStream *stream ) {
+	if ( !ScriptObject::UnSerialize( stream ) ) {
 		return false;
 	}
 	friendlyGroup = NULL;
@@ -676,12 +684,12 @@ bool Mission::ReadFromStream( TGStream *stream ) {
 	}
 	for ( int i = stream->ReadInt() - 1; i >= 0; i-- ) {
 		PrecreatedShip *entry = new PrecreatedShip;
-		entry->name = stream->VirtualSlot10( -1 );
+		entry->name = stream->ReadAllocatedString( -1 );
 		entry->id = stream->ReadID();
 		precreatedShips.AddTail( entry );
 		if ( stream->ReadBool() ) {
 			TGObject *ship = TGObject::LoadObject( stream, 0 );
-			if ( ship == NULL || !ship->IsTypeOf( SHIPCLASS_TYPE ) ) {
+			if ( ship == NULL || !ship->IsTypeOf( CT_SHIP ) ) {
 				return false;
 			}
 		}
@@ -881,7 +889,7 @@ PyObject *Mission_GetFriendlyGroup( PyObject *self, PyObject *args ) {
 	PyObject *instance = PyTuple_GetItem( args, 0 );
 	if ( instance != NULL ) {
 		Mission *mission = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&mission, "Mission" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&mission, "Mission" );
 		if ( mission != NULL ) {
 			result = mission->GetFriendlyGroup();
 			Py_XINCREF( result );
@@ -905,7 +913,7 @@ PyObject *Mission_GetEnemyGroup( PyObject *self, PyObject *args ) {
 	PyObject *instance = PyTuple_GetItem( args, 0 );
 	if ( instance != NULL ) {
 		Mission *mission = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&mission, "Mission" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&mission, "Mission" );
 		if ( mission != NULL ) {
 			result = mission->GetEnemyGroup();
 			Py_XINCREF( result );
@@ -929,7 +937,7 @@ PyObject *Mission_GetNeutralGroup( PyObject *self, PyObject *args ) {
 	PyObject *instance = PyTuple_GetItem( args, 0 );
 	if ( instance != NULL ) {
 		Mission *mission = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&mission, "Mission" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&mission, "Mission" );
 		if ( mission != NULL ) {
 			result = mission->GetNeutralGroup();
 			Py_XINCREF( result );
@@ -953,7 +961,7 @@ PyObject *Mission_GetTractorGroup( PyObject *self, PyObject *args ) {
 	PyObject *instance = PyTuple_GetItem( args, 0 );
 	if ( instance != NULL ) {
 		Mission *mission = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&mission, "Mission" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&mission, "Mission" );
 		if ( mission != NULL ) {
 			result = mission->GetTractorGroup();
 			Py_XINCREF( result );

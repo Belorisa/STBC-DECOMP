@@ -15,7 +15,7 @@
 	(0x441F50), which copies the placement without a type test. The
 	default constructor (the copy 0x606120 the SWIG wrapper new_WaypointEvent
 	calls) clears the placement; the load's constructor (0x441EC0) leaves
-	it to ReadFromStream, which is TGEvent's. The SWIG wrappers SetPlacement
+	it to UnSerialize, which is TGEvent's. The SWIG wrappers SetPlacement
 	and GetPlacement write and read 0x28 (a PlacementObject). The
 	destructor (0x441FA0) is the implicit one. Every function is inline:
 	the out-of-line copies are those of the class registration's unit and
@@ -32,7 +32,7 @@
 class PlacementObject;
 
 // GetObjType's value for a WaypointEvent.
-#define WAYPOINTEVENT_TYPE		0x8120
+#define CT_WAYPOINT_EVENT		0x8120
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00441f70 ??_GWaypointEvent@@UAEPAXI@Z
@@ -48,7 +48,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00441ee0 ?GetObjType@WaypointEvent@@UAEHXZ
-	virtual int		GetObjType( void ) { return WAYPOINTEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_WAYPOINT_EVENT; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x00441f20 ?GetClassName@WaypointEvent@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "WaypointEvent"; }
@@ -74,7 +74,7 @@ WaypointEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x00441ef0 ?IsTypeOf@WaypointEvent@@UAE_NH@Z
 inline bool WaypointEvent::IsTypeOf( int type ) {
-	if ( type == WAYPOINTEVENT_TYPE ) {
+	if ( type == CT_WAYPOINT_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );

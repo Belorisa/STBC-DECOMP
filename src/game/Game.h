@@ -32,7 +32,7 @@
 #include "ScriptObject.h"
 
 // GetObjType's value for a Game.
-#define GAME_TYPE			0x80CE
+#define CT_GAME			0x80CE
 
 // Event types (the SWIG constants of the App module).
 #define ET_QUIT						0x800002	// the game ends: ReallyTerminate
@@ -64,8 +64,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -111,10 +111,12 @@ public:
 	void			SetPreLoadDoneEvent( TGEvent *event );
 
 	// Starts the game once the CD check passes: the check calls
-	// CDCheckPassed, which initializes the script with the event
-	// (invented names).
+	// Initialize, which initializes the script with the event (Start is
+	// an invented name; Initialize is the name mainmenu.py:4489 gives the
+	// function that calls SetupGameFont, 0x4060C0). It hides
+	// ScriptObject::Initialize, which it calls qualified.
 	void			Start( TGEvent *event );
-	void			CDCheckPassed( void );
+	void			Initialize( void );
 
 	// Called by each mission as it initializes: the first takes the
 	// splash screen down and shows the bridge; the episode's done event
@@ -162,7 +164,7 @@ public:
 	void			LoadEpisodeHandler( TGEvent *event );
 	void			ReallyTerminate( TGEvent *event );
 
-	// The shutdown (VirtualSlot03) clears unknown62 before terminating the game.
+	// The shutdown (PreUnload) clears unknown62 before terminating the game.
 	friend class UtopiaModule;
 
 protected:
@@ -179,15 +181,15 @@ protected:
 	int				torpsHit;				// 0x48
 	float			unknown4C;				// 0x4C
 	char *			lastSavedGame;			// 0x50 a heap copy
-	ShipClass *		player;					// 0x54 an ID between ReadFromStream and PostFixUp
+	ShipClass *		player;					// 0x54 an ID between UnSerialize and PostFixUp
 	ObjectGroup *	playerGroup;			// 0x58 owned; likewise an ID while loading
 	long			playerCameraID;			// 0x5C the camera MakePlayerCamera made (invented name)
 	bool			godMode;				// 0x60
 	bool			missionLoaded;			// 0x61 set by the first MissionLoaded (invented name)
 	bool			unknown62;				// 0x62 set at construction, never saved; UtopiaModule's shutdown clears it
-	TGEvent *		unknown64;				// 0x64 a reference held; sent by MissionLoaded
+	TGEvent *		episodeLoadedEvent;		// 0x64 LoadEpisode's done event, a reference held; sent by MissionLoaded (name invented)
 	TGEvent *		preLoadDoneEvent;		// 0x68 a reference held, sent by OnIdle once preloading ends
-	TGEvent *		unknown6C;				// 0x6C the event Terminate was given; a reference held
+	TGEvent *		pendingTerminateEvent;	// 0x6C the event Terminate was given, for ReallyTerminate; a reference held (name invented)
 	Episode *		currentEpisode;			// 0x70 the episode being played
 
 	static Game *	currentGame;			// the game being played; NULL without one

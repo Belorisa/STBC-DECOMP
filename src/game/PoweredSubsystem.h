@@ -31,7 +31,7 @@ class PoweredSubsystemProperty;
 class TGObject;
 
 // GetObjType's value for a PoweredSubsystem.
-#define POWEREDSUBSYSTEM_TYPE		0x801C
+#define CT_POWERED_SUBSYSTEM		0x801C
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class PoweredSubsystem : public ShipSubsystem {
@@ -42,8 +42,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -56,10 +56,10 @@ public:
 	// ShipSubsystem
 	virtual void	SetParentShip( ShipClass *ship );
 	virtual void	Update( float deltaTime );
-	virtual void	VirtualSlot26( TGStream *stream );
-	virtual void	VirtualSlot27( TGStream *stream );
-	virtual void	VirtualSlot28( TGStream *stream, bool );
-	virtual void	VirtualSlot29( TGStream *stream, float time );
+	virtual void	WriteNetState( TGStream *stream );
+	virtual void	ReadNetState( TGStream *stream );
+	virtual void	WriteUpdateState( TGStream *stream, bool );
+	virtual void	ReadUpdateState( TGStream *stream, float time );
 
 	virtual float	GetNormalPowerWanted( void );
 	virtual void	TurnOn( void );
@@ -120,7 +120,7 @@ PoweredSubsystem::IsTypeOf
 */
 // FUNCTION: STBC 0x005622a0
 inline bool PoweredSubsystem::IsTypeOf( int type ) {
-	if ( type == POWEREDSUBSYSTEM_TYPE ) {
+	if ( type == CT_POWERED_SUBSYSTEM ) {
 		return true;
 	}
 	return ShipSubsystem::IsTypeOf( type );

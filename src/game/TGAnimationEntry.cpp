@@ -25,6 +25,10 @@
 // FUNCTION: STBC 0x006cc7e0 _$E279
 // FUNCTION: STBC 0x006cc800 _$E278
 
+// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
+// FUNCTION: STBC 0x006cc940 _$E135
+// FUNCTION: STBC 0x006cc950 _$E134
+
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x006cc5b0 _$E32
 // FUNCTION: STBC 0x006cc5c0 _$E29
@@ -42,8 +46,8 @@
 // FUNCTION: STBC 0x006cc710 _$E65
 // FUNCTION: STBC 0x006cc7b0 _$E47
 // FUNCTION: STBC 0x006cc7c0 _$E46
-// FUNCTION: STBC 0x006cc810 _$E86
-// FUNCTION: STBC 0x006cc820 _$E85
+// FUNCTION: STBC 0x006cc810 _$E93
+// FUNCTION: STBC 0x006cc820 _$E92
 // FUNCTION: STBC 0x006cc830 _$E97
 // FUNCTION: STBC 0x006cc840 _$E96
 // FUNCTION: STBC 0x006cc880 _$E101
@@ -56,18 +60,18 @@
 // FUNCTION: STBC 0x006cc8f0 _$E112
 // FUNCTION: STBC 0x006cc900 _$E117
 // FUNCTION: STBC 0x006cc910 _$E116
-// FUNCTION: STBC 0x006cc920 _$E232
-// FUNCTION: STBC 0x006cc930 _$E231
-// FUNCTION: STBC 0x006cc960 _$E241
-// FUNCTION: STBC 0x006cc970 _$E240
+// FUNCTION: STBC 0x006cc920 _$E130
+// FUNCTION: STBC 0x006cc930 _$E129
+// FUNCTION: STBC 0x006cc960 _$E139
+// FUNCTION: STBC 0x006cc970 _$E138
 // FUNCTION: STBC 0x006cc980 _$E268
 // FUNCTION: STBC 0x006cc990 _$E267
 // FUNCTION: STBC 0x006cc9a0 _$E272
 // FUNCTION: STBC 0x006cc9b0 _$E271
-// FUNCTION: STBC 0x006cc9c0 _$E174
-// FUNCTION: STBC 0x006cc9d0 _$E173
-// FUNCTION: STBC 0x006cc9e0 _$E187
-// FUNCTION: STBC 0x006cc9f0 _$E186
+// FUNCTION: STBC 0x006cc9c0 _$E152
+// FUNCTION: STBC 0x006cc9d0 _$E151
+// FUNCTION: STBC 0x006cc9e0 _$E165
+// FUNCTION: STBC 0x006cc9f0 _$E164
 
 /*
 ================
@@ -117,7 +121,7 @@ int TGAnimationEntry::Load( char *file ) {
 	if ( file[i + 1] == '_' ) {
 		special = true;
 	}
-	stream.SetImageMap( &g_kModelManager.unknown00 );
+	stream.SetImagePalette( &g_kModelManager.sharedImages );
 	if ( !stream.Load( file ) ) {
 		return 0;
 	}
@@ -125,17 +129,17 @@ int TGAnimationEntry::Load( char *file ) {
 	if ( object != NULL && object->IsKindOf( &NiNode::rtti ) ) {
 		root = (NiNode *)object;
 	}
-	Unknown6CAAE0( root );
+	LoadFromNode( root );
 	return 1;
 }
 
 /*
 ================
-TGAnimationEntry::Unknown6CAAE0
+TGAnimationEntry::LoadFromNode
 ================
 */
-// FUNCTION: STBC 0x006caae0 ?Unknown6CAAE0@TGAnimationEntry@@QAEHPAVNiNode@@@Z
-int TGAnimationEntry::Unknown6CAAE0( NiNode *node ) {
+// FUNCTION: STBC 0x006caae0 ?LoadFromNode@TGAnimationEntry@@QAEHPAVNiNode@@@Z
+int TGAnimationEntry::LoadFromNode( NiNode *node ) {
 	AddNode( node );
 	UpdateLength();
 	return 1;
@@ -254,7 +258,7 @@ void TGAnimationEntry::AddNode( NiAVObject *object ) {
 
 /*
 ================
-TGAnimationEntry::Unknown6CB200
+TGAnimationEntry::UseAnimation
 
 Gives each track of the blender this animation's keys for its node, started
 at start - end, and stops the track in the blender's other animations
@@ -262,15 +266,15 @@ unless unknown is set. A track whose node this animation does not move is
 stopped and cleared when unknown is set. Always 1.
 ================
 */
-// FUNCTION: STBC 0x006cb200 ?Unknown6CB200@TGAnimationEntry@@QAEHPAVTGAnimBlender@@_NMM@Z
+// FUNCTION: STBC 0x006cb200 ?UseAnimation@TGAnimationEntry@@QAEHPAVTGAnimBlender@@_NMM@Z
 // PARKED: register allocation: retail keeps the count in a frame slot and the visibility controller in EBX (pushes EBP after the count test); this build keeps the count in EBP
-int TGAnimationEntry::Unknown6CB200( TGAnimBlender *blender, bool unknown, float start, float end ) {
+int TGAnimationEntry::UseAnimation( TGAnimBlender *blender, bool unknown, float start, float end ) {
 	int count = blender->GetTrackCount();
 	TGAnimTrack **tracks = blender->GetTracks();
 	for ( int i = 0; i < count; i++ ) {
 		NiKeyframeController *keyframes = tracks[i]->keyframeController;
 		NiVisController *visibility = tracks[i]->visController;
-		TGNodeAnimation *node = nodes.Get( tracks[i]->name );
+		TGNodeAnimation *node = nodes.GetItem( tracks[i]->name );
 		if ( node != NULL ) {
 			NiKeyframeData *keyframeData = node->keyframeData;
 			NiVisData *visData = node->visData;
@@ -323,7 +327,7 @@ int TGAnimationEntry::Unknown6CB200( TGAnimBlender *blender, bool unknown, float
 
 /*
 ================
-TGAnimationEntry::Unknown6CB450
+TGAnimationEntry::BlendAnimation
 
 Blends each track of the blender into this animation over the duration:
 when blend is set, the track's frames move from the node's pose in the
@@ -334,15 +338,15 @@ start, looping as asked, and goes on to nextAnimation; unless unknownFlag
 is set, the blender's other animations stop the track. Always 1.
 ================
 */
-// FUNCTION: STBC 0x006cb450 ?Unknown6CB450@TGAnimationEntry@@QAEHPAVTGAnimBlender@@MM_N11PAD@Z
+// FUNCTION: STBC 0x006cb450 ?BlendAnimation@TGAnimationEntry@@QAEHPAVTGAnimBlender@@MM_N11PAD@Z
 // DRAFT: inline budget: retail calls the node array's Find (0x6CC730) and the no-keys ClearData's DecRefCount out of line where this build expands them, and keeps the blend branch's scale call apart; the rest follows from there
-int TGAnimationEntry::Unknown6CB450( TGAnimBlender *blender, float start, float duration, bool looping, bool unknownFlag, bool blend, char *nextAnimation ) {
+int TGAnimationEntry::BlendAnimation( TGAnimBlender *blender, float start, float duration, bool looping, bool unknownFlag, bool blend, char *nextAnimation ) {
 	int count = blender->GetTrackCount();
 	TGAnimTrack **tracks = blender->GetTracks();
 	for ( int i = 0; i < count; i++ ) {
 		NiKeyframeController *keyframes = tracks[i]->keyframeController;
 		NiVisController *visibility = tracks[i]->visController;
-		TGNodeAnimation *node = nodes.Get( tracks[i]->name );
+		TGNodeAnimation *node = nodes.GetItem( tracks[i]->name );
 		NiKeyframeData *keyframeData = NULL;
 		NiVisData *visData = NULL;
 		if ( node != NULL ) {
@@ -589,21 +593,21 @@ void TGAnimationEntry::UpdateLength( void ) {
 
 /*
 ================
-TGAnimationEntry::Unknown6CBD80
+TGAnimationEntry::UseDefault
 
 Stops each track at the start of the animation: clears its keys and puts its
 node where the animation file had it, with the node's culling flag when the
 file kept visibility keys. Always 1.
 ================
 */
-// FUNCTION: STBC 0x006cbd80 ?Unknown6CBD80@TGAnimationEntry@@QAEHPAVTGAnimBlender@@@Z
-int TGAnimationEntry::Unknown6CBD80( TGAnimBlender *blender ) {
+// FUNCTION: STBC 0x006cbd80 ?UseDefault@TGAnimationEntry@@QAEHPAVTGAnimBlender@@@Z
+int TGAnimationEntry::UseDefault( TGAnimBlender *blender ) {
 	int count = blender->GetTrackCount();
 	TGAnimTrack **tracks = blender->GetTracks();
 	for ( int i = 0; i < count; i++ ) {
 		NiKeyframeController *keyframes = tracks[i]->keyframeController;
 		NiVisController *visibility = tracks[i]->visController;
-		TGNodeAnimation *node = nodes.Get( tracks[i]->name );
+		TGNodeAnimation *node = nodes.GetItem( tracks[i]->name );
 		NiKeyframeData *keyframeData;
 		NiVisData *visData;
 		if ( node != NULL ) {
@@ -780,21 +784,21 @@ bool TGAnimationEntry::BlendScaleKeys( TGAnimTrack *track, NiFloatKey **keys, in
 
 /*
 ================
-TGAnimationEntry::Unknown6CC400
+TGAnimationEntry::PositionUsingAnimation
 
 Clears each track's keys and moves its node to where this animation starts:
 the transform the animation file gave the node, then the first rotation
 and position keys when they are at time 0. Always 1.
 ================
 */
-// FUNCTION: STBC 0x006cc400 ?Unknown6CC400@TGAnimationEntry@@QAEHPAVTGAnimBlender@@@Z
-int TGAnimationEntry::Unknown6CC400( TGAnimBlender *blender ) {
+// FUNCTION: STBC 0x006cc400 ?PositionUsingAnimation@TGAnimationEntry@@QAEHPAVTGAnimBlender@@@Z
+int TGAnimationEntry::PositionUsingAnimation( TGAnimBlender *blender ) {
 	int count = blender->GetTrackCount();
 	TGAnimTrack **tracks = blender->GetTracks();
 	for ( int i = 0; i < count; i++ ) {
 		NiKeyframeController *keyframes = tracks[i]->keyframeController;
 		keyframes->ClearData();
-		TGNodeAnimation *node = nodes.Get( tracks[i]->name );
+		TGNodeAnimation *node = nodes.GetItem( tracks[i]->name );
 		if ( node != NULL ) {
 			NiKeyframeData *data = node->keyframeData;
 			if ( data != NULL ) {

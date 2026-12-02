@@ -44,8 +44,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -100,7 +100,7 @@ protected:
 };
 
 // GetObjType's value for a PulseWeapon.
-#define PULSEWEAPON_TYPE		0x802D
+#define CT_PULSE_WEAPON		0x802D
 
 /*
 ================
@@ -109,7 +109,7 @@ PulseWeapon::IsTypeOf
 */
 // FUNCTION: STBC 0x00575020
 inline bool PulseWeapon::IsTypeOf( int type ) {
-	if ( type == PULSEWEAPON_TYPE ) {
+	if ( type == CT_PULSE_WEAPON ) {
 		return true;
 	}
 	return EnergyWeapon::IsTypeOf( type );

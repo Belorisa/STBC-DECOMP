@@ -33,11 +33,11 @@
 
 /*
 ================
-NiKeyType6FloatKey::Register
+NiKeyType6FloatKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x79DFD0
-int NiKeyType6FloatKey::Register() {
+int NiKeyType6FloatKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;
@@ -96,7 +96,8 @@ NiKeyType6FloatKey::Copy
 // FUNCTION: STBC 0x79E0A0
 NiFloatKey *NiKeyType6FloatKey::Copy( NiFloatKey *key, int unknown ) {
 	NiKeyType6FloatKey *source = (NiKeyType6FloatKey *)key;
-	return new NiKeyType6FloatKey( source->time, source->tension, source->continuity, source->bias, (int)source->value );
+	NiKeyType6FloatKey *copy = new NiKeyType6FloatKey( source->time, source->tension, source->continuity, source->bias, (int)source->value );
+	return copy;
 }
 
 /*

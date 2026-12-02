@@ -51,14 +51,14 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0054f7e0 _$E512
-// FUNCTION: STBC 0x0054f800 _$E511
+// FUNCTION: STBC 0x0054f7e0 _$E513
+// FUNCTION: STBC 0x0054f800 _$E512
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0054ceb0 _$E33
-// FUNCTION: STBC 0x0054cec0 _$E32
-// FUNCTION: STBC 0x0054ced0 _$E37
-// FUNCTION: STBC 0x0054cee0 _$E36
+// FUNCTION: STBC 0x0054ceb0 _$E40
+// FUNCTION: STBC 0x0054cec0 _$E39
+// FUNCTION: STBC 0x0054ced0 _$E44
+// FUNCTION: STBC 0x0054cee0 _$E43
 // FUNCTION: STBC 0x0054cef0 _$E48
 // FUNCTION: STBC 0x0054cf00 _$E47
 // FUNCTION: STBC 0x0054cf10 _$E52
@@ -67,14 +67,14 @@
 // FUNCTION: STBC 0x0054cf40 _$E55
 // FUNCTION: STBC 0x0054cf50 _$E60
 // FUNCTION: STBC 0x0054cf60 _$E59
-// FUNCTION: STBC 0x0054cf70 _$E184
-// FUNCTION: STBC 0x0054cf80 _$E183
-// FUNCTION: STBC 0x0054dc70 _$E126
-// FUNCTION: STBC 0x0054dc80 _$E125
-// FUNCTION: STBC 0x0054e1d0 _$E139
-// FUNCTION: STBC 0x0054e1e0 _$E138
-// FUNCTION: STBC 0x0054e400 _$E189
-// FUNCTION: STBC 0x0054e410 _$E188
+// FUNCTION: STBC 0x0054cf70 _$E82
+// FUNCTION: STBC 0x0054cf80 _$E81
+// FUNCTION: STBC 0x0054dc70 _$E89
+// FUNCTION: STBC 0x0054dc80 _$E88
+// FUNCTION: STBC 0x0054e1d0 _$E102
+// FUNCTION: STBC 0x0054e1e0 _$E101
+// FUNCTION: STBC 0x0054e400 _$E107
+// FUNCTION: STBC 0x0054e410 _$E106
 // FUNCTION: STBC 0x0054ecb0 _$E194
 // FUNCTION: STBC 0x0054ecc0 _$E193
 // FUNCTION: STBC 0x0054ecd0 _$E198
@@ -87,14 +87,14 @@
 // FUNCTION: STBC 0x0054ed40 _$E347
 // FUNCTION: STBC 0x0054ed50 _$E352
 // FUNCTION: STBC 0x0054ed60 _$E351
-// FUNCTION: STBC 0x0054ed70 _$E84
-// FUNCTION: STBC 0x0054ed80 _$E83
+// FUNCTION: STBC 0x0054ed70 _$E112
+// FUNCTION: STBC 0x0054ed80 _$E111
 // FUNCTION: STBC 0x0054ed90 _$E260
 // FUNCTION: STBC 0x0054eda0 _$E259
-// FUNCTION: STBC 0x0054edb0 _$E267
-// FUNCTION: STBC 0x0054edc0 _$E266
-// FUNCTION: STBC 0x0054edd0 _$E271
-// FUNCTION: STBC 0x0054ede0 _$E270
+// FUNCTION: STBC 0x0054edb0 _$E264
+// FUNCTION: STBC 0x0054edc0 _$E263
+// FUNCTION: STBC 0x0054edd0 _$E268
+// FUNCTION: STBC 0x0054ede0 _$E267
 // FUNCTION: STBC 0x0054edf0 _$E275
 // FUNCTION: STBC 0x0054ee00 _$E274
 // FUNCTION: STBC 0x0054ee10 _$E279
@@ -121,12 +121,12 @@
 // FUNCTION: STBC 0x0054ef60 _$E387
 // FUNCTION: STBC 0x0054ef70 _$E392
 // FUNCTION: STBC 0x0054ef80 _$E391
-// FUNCTION: STBC 0x0054ef90 _$E89
-// FUNCTION: STBC 0x0054efa0 _$E88
+// FUNCTION: STBC 0x0054ef90 _$E117
+// FUNCTION: STBC 0x0054efa0 _$E116
 // FUNCTION: STBC 0x0054efb0 _$E396
 // FUNCTION: STBC 0x0054efc0 _$E395
-// FUNCTION: STBC 0x0054efd0 _$E94
-// FUNCTION: STBC 0x0054efe0 _$E93
+// FUNCTION: STBC 0x0054efd0 _$E122
+// FUNCTION: STBC 0x0054efe0 _$E121
 // FUNCTION: STBC 0x0054eff0 _$E400
 // FUNCTION: STBC 0x0054f000 _$E399
 // FUNCTION: STBC 0x0054f010 _$E404
@@ -135,42 +135,42 @@
 // FUNCTION: STBC 0x0054f040 _$E407
 // FUNCTION: STBC 0x0054f050 _$E412
 // FUNCTION: STBC 0x0054f060 _$E411
-// FUNCTION: STBC 0x0054f070 _$E103
-// FUNCTION: STBC 0x0054f080 _$E102
+// FUNCTION: STBC 0x0054f070 _$E131
+// FUNCTION: STBC 0x0054f080 _$E130
 // FUNCTION: STBC 0x0054f090 _$E416
 // FUNCTION: STBC 0x0054f0a0 _$E415
 // FUNCTION: STBC 0x0054f0b0 _$E420
 // FUNCTION: STBC 0x0054f0c0 _$E419
 // FUNCTION: STBC 0x0054f0d0 _$E424
 // FUNCTION: STBC 0x0054f0e0 _$E423
-// FUNCTION: STBC 0x0054f0f0 _$E109
-// FUNCTION: STBC 0x0054f100 _$E108
-// FUNCTION: STBC 0x0054f110 _$E114
-// FUNCTION: STBC 0x0054f120 _$E113
-// FUNCTION: STBC 0x0054f130 _$E144
-// FUNCTION: STBC 0x0054f140 _$E143
+// FUNCTION: STBC 0x0054f0f0 _$E137
+// FUNCTION: STBC 0x0054f100 _$E136
+// FUNCTION: STBC 0x0054f110 _$E142
+// FUNCTION: STBC 0x0054f120 _$E141
+// FUNCTION: STBC 0x0054f130 _$E152
+// FUNCTION: STBC 0x0054f140 _$E151
 // FUNCTION: STBC 0x0054f150 _$E428
 // FUNCTION: STBC 0x0054f160 _$E427
-// FUNCTION: STBC 0x0054f170 _$E149
-// FUNCTION: STBC 0x0054f180 _$E148
+// FUNCTION: STBC 0x0054f170 _$E157
+// FUNCTION: STBC 0x0054f180 _$E156
 // FUNCTION: STBC 0x0054f190 _$E432
 // FUNCTION: STBC 0x0054f1a0 _$E431
 // FUNCTION: STBC 0x0054f1b0 _$E436
 // FUNCTION: STBC 0x0054f1c0 _$E435
-// FUNCTION: STBC 0x0054f1d0 _$E154
-// FUNCTION: STBC 0x0054f1e0 _$E153
+// FUNCTION: STBC 0x0054f1d0 _$E162
+// FUNCTION: STBC 0x0054f1e0 _$E161
 // FUNCTION: STBC 0x0054f1f0 _$E440
 // FUNCTION: STBC 0x0054f200 _$E439
-// FUNCTION: STBC 0x0054f210 _$E119
-// FUNCTION: STBC 0x0054f220 _$E118
+// FUNCTION: STBC 0x0054f210 _$E147
+// FUNCTION: STBC 0x0054f220 _$E146
 // FUNCTION: STBC 0x0054f230 _$E444
 // FUNCTION: STBC 0x0054f240 _$E443
 // FUNCTION: STBC 0x0054f250 _$E448
 // FUNCTION: STBC 0x0054f260 _$E447
-// FUNCTION: STBC 0x0054f270 _$E159
-// FUNCTION: STBC 0x0054f280 _$E158
-// FUNCTION: STBC 0x0054f290 _$E164
-// FUNCTION: STBC 0x0054f2a0 _$E163
+// FUNCTION: STBC 0x0054f270 _$E167
+// FUNCTION: STBC 0x0054f280 _$E166
+// FUNCTION: STBC 0x0054f290 _$E172
+// FUNCTION: STBC 0x0054f2a0 _$E171
 // FUNCTION: STBC 0x0054f2b0 _$E452
 // FUNCTION: STBC 0x0054f2c0 _$E451
 // FUNCTION: STBC 0x0054f2d0 _$E456
@@ -187,14 +187,14 @@
 // FUNCTION: STBC 0x0054f380 _$E475
 // FUNCTION: STBC 0x0054f390 _$E480
 // FUNCTION: STBC 0x0054f3a0 _$E479
-// FUNCTION: STBC 0x0054f3b0 _$E169
-// FUNCTION: STBC 0x0054f3c0 _$E168
+// FUNCTION: STBC 0x0054f3b0 _$E177
+// FUNCTION: STBC 0x0054f3c0 _$E176
 // FUNCTION: STBC 0x0054f4d0 _$E484
 // FUNCTION: STBC 0x0054f4e0 _$E483
-// FUNCTION: STBC 0x0054f5c0 _$E174
-// FUNCTION: STBC 0x0054f5d0 _$E173
-// FUNCTION: STBC 0x0054f640 _$E179
-// FUNCTION: STBC 0x0054f650 _$E178
+// FUNCTION: STBC 0x0054f5c0 _$E182
+// FUNCTION: STBC 0x0054f5d0 _$E181
+// FUNCTION: STBC 0x0054f640 _$E187
+// FUNCTION: STBC 0x0054f650 _$E186
 // FUNCTION: STBC 0x0054f810 _$E488
 // FUNCTION: STBC 0x0054f820 _$E487
 // FUNCTION: STBC 0x0054f830 _$E493
@@ -446,7 +446,7 @@ TGPane *EngPowerCtrl::CreateBar( PoweredSubsystem *subsystem, NiColorA color ) {
 	TGParagraph *label = TGParagraph::Cast( bar->GetNthChild( 0 ) );
 	TGLocalizationDatabase *database = g_kLocalizationManager.Load( "data/TGL/Bridge Menus.tgl", true );
 	TGString *text;
-	if ( subsystem->IsTypeOf( WEAPONSYSTEM_TYPE ) ) {
+	if ( subsystem->IsTypeOf( CT_WEAPON_SYSTEM ) ) {
 		text = database->GetString( "Weapons" );
 		label->SetString( text, true );
 	} else if ( ImpulseEngineSubsystem::Cast( subsystem ) != NULL || WarpEngineSubsystem::Cast( subsystem ) != NULL ) {
@@ -557,7 +557,7 @@ void EngPowerCtrl::HandlePowerChange( TGEvent *event ) {
 	float power = ( (TGFloatEvent *)event )->GetFloat();
 	NiTList<PoweredSubsystem *> group( 2 );
 	ShipClass *ship = subsystem->GetParentShip();
-	if ( subsystem->IsTypeOf( WEAPONSYSTEM_TYPE ) ) {
+	if ( subsystem->IsTypeOf( CT_WEAPON_SYSTEM ) ) {
 		PhaserSystem *phasers = ship->GetPhaserSystem();
 		TorpedoSystem *torpedoes = ship->GetTorpedoSystem();
 		PulseWeaponSystem *pulseWeapons = ship->GetPulseWeaponSystem();
@@ -719,7 +719,7 @@ void EngPowerCtrl::Refresh( void ) {
 
 		ShipClass *ship = subsystem->GetParentShip();
 		float power = 0.0f;
-		if ( subsystem->IsTypeOf( WEAPONSYSTEM_TYPE ) ) {
+		if ( subsystem->IsTypeOf( CT_WEAPON_SYSTEM ) ) {
 			PhaserSystem *phasers = ship->GetPhaserSystem();
 			TorpedoSystem *torpedoes = ship->GetTorpedoSystem();
 			PulseWeaponSystem *pulseWeapons = ship->GetPulseWeaponSystem();
@@ -750,7 +750,7 @@ void EngPowerCtrl::Refresh( void ) {
 			if ( allOff == true ) {
 				power = 0.0f;
 			}
-		} else if ( subsystem->IsTypeOf( IMPULSEENGINESUBSYSTEM_TYPE ) || subsystem->IsTypeOf( WARPENGINESUBSYSTEM_TYPE ) ) {
+		} else if ( subsystem->IsTypeOf( CT_IMPULSE_ENGINE_SUBSYSTEM ) || subsystem->IsTypeOf( CT_WARP_ENGINE_SUBSYSTEM ) ) {
 			ImpulseEngineSubsystem *impulse = ship->GetImpulseEngineSubsystem();
 			WarpEngineSubsystem *warp = ship->GetWarpEngineSubsystem();
 			int count = 0;
@@ -820,15 +820,15 @@ void EngPowerCtrl::SendPowerChangedEvent( PoweredSubsystem *subsystem ) {
 
 /*
 ================
-EngPowerCtrl::WriteToStream
+EngPowerCtrl::Serialize
 
 The pane, then the IDs of each bar and of the subsystem it shows, and the
 ID of the refresh timer.
 ================
 */
-// FUNCTION: STBC 0x0054e700 ?WriteToStream@EngPowerCtrl@@UAE_NPAVTGStream@@@Z
-bool EngPowerCtrl::WriteToStream( TGStream *stream ) {
-	if ( !TGPane::WriteToStream( stream ) ) {
+// FUNCTION: STBC 0x0054e700 ?Serialize@EngPowerCtrl@@UAE_NPAVTGStream@@@Z
+bool EngPowerCtrl::Serialize( TGStream *stream ) {
+	if ( !TGPane::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteInt( barSubsystemIDs.GetCount() );
@@ -846,15 +846,15 @@ bool EngPowerCtrl::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-EngPowerCtrl::ReadFromStream
+EngPowerCtrl::UnSerialize
 
-Reads what WriteToStream wrote; the control read is the one there is.
+Reads what Serialize wrote; the control read is the one there is.
 ================
 */
-// FUNCTION: STBC 0x0054e7d0 ?ReadFromStream@EngPowerCtrl@@UAE_NPAVTGStream@@@Z
-bool EngPowerCtrl::ReadFromStream( TGStream *stream ) {
+// FUNCTION: STBC 0x0054e7d0 ?UnSerialize@EngPowerCtrl@@UAE_NPAVTGStream@@@Z
+bool EngPowerCtrl::UnSerialize( TGStream *stream ) {
 	barSubsystemIDs.RemoveAll();
-	if ( !TGPane::ReadFromStream( stream ) ) {
+	if ( !TGPane::UnSerialize( stream ) ) {
 		return false;
 	}
 	int count = stream->ReadInt();

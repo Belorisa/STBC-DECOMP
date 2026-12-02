@@ -121,8 +121,8 @@ public:
 					TGInputManager( void );
 					~TGInputManager( void );
 
-	virtual bool	WriteToStream( TGStream *stream );		// invented name
-	virtual bool	ReadFromStream( TGStream *stream );		// invented name
+	virtual bool	Serialize( TGStream *stream );		// invented name
+	virtual bool	UnSerialize( TGStream *stream );		// invented name
 
 	void	Poll( void );
 	void	UpdateDevices( void );
@@ -147,10 +147,11 @@ public:
 	void	ResumeMouseCursorMoveTo( void );
 
 	// What the input module calls at startup (with 7), each frame and at
-	// the end; not identified yet.
-	void	Unknown6E4D80( int );
-	void	Unknown6E71C0( void );
-	void	Unknown6E5090( void );
+	// the end (names invented: TGInputModule's Initialize, Update and
+	// Terminate call them).
+	void	Initialize( int );
+	void	UpdateMouseCursorMove( void );
+	void	Terminate( void );
 	// Combines a dead key with the key typed after it, and posts the
 	// keyboard events (invented names).
 	void	HandleDeadKey( short character, int keyState, long keyData );
@@ -164,7 +165,7 @@ public:
 	static bool	IsGamepadButtonFlagged( int gamepad, int button );
 	static void	SetGamepadButtonFlag( int gamepad, int button, bool flag );
 
-	// The startup (Unknown6E4D80) fills 0x04 to 0xC7: the argument, then
+	// The startup (Initialize) fills 0x04 to 0xC7: the argument, then
 	// for each of the TGINPUT_MAX_GAMEPADS gamepads a set of values kept in
 	// parallel arrays, and the gamepad (built from the application and the
 	// gamepad's index).
@@ -181,14 +182,14 @@ public:
 	float			lastPov[TGINPUT_MAX_GAMEPADS];	// 0x098 -1 from the startup
 	int				lastPovDirections[TGINPUT_MAX_GAMEPADS];	// 0x0A8 a bit per hat direction held: up, right, down, left
 	TGGamepad *		gamepads[TGINPUT_MAX_GAMEPADS];		// 0x0B8 owned (invented name)
-	short			unknownC8;				// 0x0C8 the character of the last key pressed
-	float			unknownCC;				// 0x0CC the application's clock when it went down
+	short			repeatCharacter;		// 0x0C8 the character of the last key pressed, repeated while it is held (name invented)
+	float			repeatStartTime;		// 0x0CC the application's clock when it went down (name invented)
 	float			lastRepeatTime;			// 0x0D0 the clock at the key's last repeat (invented name)
 	NiTMap<int, int>	scanCodes;			// 0x0D4 key to scan code (identity of the key and value types unproven; invented name)
 	bool			keyboardInputEnabled;				// 0x0E4 true from the constructor; KeyEvent ignores keys while it is false
 	NiTList<TGUnicodeKeyList *>	keyLists;	// 0x0E8 owned; the first is the default
 	TGUnicodeKeyList *	currentKeyList;		// 0x100 the list GetUnicodeKey reads by default
-	NiTList<int>	keysDown;				// 0x104 the keys held (invented name); its NewItem is NiTList<int>'s (0x486880), shared with the torpedo-type list of 0x483E50 and KeyboardBinding::BindKey
+	NiTList<int>	keysDown;				// 0x104 the keys held (invented name); its AllocNode is NiTList<int>'s (0x486880), shared with the torpedo-type list of 0x483E50 and KeyboardBinding::BindKey
 	NiTMap<int, TGString>	displayStrings;		// 0x11C the string shown for a character (Set/GetDisplayStringFromUnicode; invented name)
 	TGDeadKey		deadKeys[TGINPUT_MAX_DEAD_KEYS];	// 0x12C
 	TGDeadKey *		pendingDeadKey;			// 0x53C the dead key typed, waiting for the next key (invented names)
@@ -218,10 +219,5 @@ public:
 
 // The input manager (the SWIG variable g_kInputManager).
 extern TGInputManager	g_kInputManager;
-
-// Debugging switches that nothing in the retail build ever sets: a non-zero value
-// makes the keyboard and mouse message handlers skip their work (invented names).
-extern int				ignoreKeyboardMessages;
-extern int				ignoreMouseMessages;
 
 #endif /* !__TGINPUTMANAGER_H__ */

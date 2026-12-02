@@ -19,7 +19,7 @@ class TGObject;
 class WarpTrail;
 
 // GetObjType's value for a WarpSet (the type its Cast checks).
-#define WARPSET_TYPE		0x80D3
+#define CT_WARP_SET		0x80D3
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // 0x148 bytes. Evidence: the constructor (0x4D7790) calls SetClass's,
@@ -38,8 +38,8 @@ public:
 
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );

@@ -7,7 +7,7 @@
 	them.
 
 	0x3C bytes. Evidence: 0x7BF5C0, called on the box at 0x08 of the game's
-	OBBModel (0x464330) with a vertex count (unsigned short) and the
+	OBBForest (0x464330) with a vertex count (unsigned short) and the
 	vertices, averages the points into the center, solves the covariance
 	matrix for its eigenvectors (NiMatrix3::EigenSolveSymmetric) into the
 	three axes at 0x0C, and fits the center and the half extents at 0x30

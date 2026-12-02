@@ -49,7 +49,7 @@ public:
 
 	// fills in the EULERKEY entries of the tables, once; 1 on the first
 	// call (name invented)
-	static int				Register();
+	static int				RegisterLoader();
 
 	// the EULERKEY entries (names invented)
 	static NiRotKey *		Create( NiStream &stream );

@@ -20,6 +20,10 @@
 // FUNCTION: STBC 0x00791a60 _$E42
 // FUNCTION: STBC 0x00791a70 _$E41
 
+// Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
+// FUNCTION: STBC 0x007914a0 _$E52
+// FUNCTION: STBC 0x007914b0 _$E51
+
 // DATA: STBC 0x99FEC8 ?curvatureFunctions@NiPosKey@@2PAP6AMPAPAV1@I@ZA
 NiPosKey::CurvatureFunction NiPosKey::curvatureFunctions[NUMKEYTYPES];
 // DATA: STBC 0x99FED8 ?copyFunctions@NiPosKey@@2PAP6APAV1@PAV1@@ZA
@@ -46,11 +50,11 @@ float NiPosKey::sampleDelta = 1.0f / sampleSegments;
 
 /*
 ================
-NiPosKey::Register
+NiPosKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x791420
-int NiPosKey::Register() {
+int NiPosKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;

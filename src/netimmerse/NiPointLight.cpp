@@ -15,18 +15,18 @@
 // FUNCTION: STBC 0x00803fa0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00803fd0 _$E30
+// FUNCTION: STBC 0x00803fd0 _$E37
 // FUNCTION: STBC 0x00803fe0 _$E41
 // FUNCTION: STBC 0x00803ff0 _$E50
 // FUNCTION: STBC 0x00804000 _$E54
 // FUNCTION: STBC 0x00804010 _$E58
-// FUNCTION: STBC 0x00804020 _$E178
-// FUNCTION: STBC 0x00804030 _$E183
-// FUNCTION: STBC 0x00804040 _$E187
-// FUNCTION: STBC 0x00804050 _$E191
-// FUNCTION: STBC 0x00804060 _$E195
-// FUNCTION: STBC 0x00804070 _$E120
-// FUNCTION: STBC 0x00804080 _$E133
+// FUNCTION: STBC 0x00804020 _$E80
+// FUNCTION: STBC 0x00804030 _$E85
+// FUNCTION: STBC 0x00804040 _$E89
+// FUNCTION: STBC 0x00804050 _$E93
+// FUNCTION: STBC 0x00804060 _$E97
+// FUNCTION: STBC 0x00804070 _$E104
+// FUNCTION: STBC 0x00804080 _$E117
 // FUNCTION: STBC 0x00804090 _$E200
 
 // FUNCTION: STBC 0x00803760 _$E206
@@ -36,10 +36,10 @@ const NiRTTI NiPointLight::rtti( "NiPointLight", &NiLight::rtti );
 
 /*
 ================
-NiPointLight::Register
+NiPointLight::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x8037A0 ?Register@NiPointLight@@SAHXZ
+// FUNCTION: STBC 0x8037A0 ?RegisterLoader@NiPointLight@@SAHXZ
 NiImplementRegister( NiPointLight )
 
 /*
@@ -81,7 +81,7 @@ NiObject *NiPointLight::CreateClone() {
 	if ( !extraData || !NiIsExactKindOf( NiCloneExtraData, extraData ) ) {
 		extraData = new NiCloneExtraData( result );
 		assert( extraData );
-		AddExtraData( extraData );
+		PrependExtraData( extraData );
 	}
 	return result;
 }
@@ -101,15 +101,15 @@ void NiPointLight::CopyMembers( NiPointLight *dest ) {
 
 /*
 ================
-NiPointLight::CreateObject
+NiPointLight::CreateFromStream
 
 Creates the light and loads it.
 ================
 */
 // FUNCTION: STBC 0x803AD0
-void NiPointLight::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiPointLight::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiPointLight *light = new NiPointLight;
-	stream.SetLoadRecord( new NiPointLightLoadRecord );
+	stream.SetLoadRecord( new NiPointLight::LinkRecord );
 	light->LoadBinary( stream );
 	object = light;
 }

@@ -7,43 +7,43 @@
 #include "NiLines.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007fef80 _$E30
+// FUNCTION: STBC 0x007fef80 _$E37
 // FUNCTION: STBC 0x007fef90 _$E45
 // FUNCTION: STBC 0x007fefa0 _$E49
 // FUNCTION: STBC 0x007fefb0 _$E53
 // FUNCTION: STBC 0x007fefc0 _$E57
-// FUNCTION: STBC 0x007fefd0 _$E181
-// FUNCTION: STBC 0x007fefe0 _$E34
-// FUNCTION: STBC 0x007feff0 _$E123
-// FUNCTION: STBC 0x007ff000 _$E136
-// FUNCTION: STBC 0x007ff010 _$E186
+// FUNCTION: STBC 0x007fefd0 _$E79
+// FUNCTION: STBC 0x007fefe0 _$E41
+// FUNCTION: STBC 0x007feff0 _$E86
+// FUNCTION: STBC 0x007ff000 _$E99
+// FUNCTION: STBC 0x007ff010 _$E104
 // FUNCTION: STBC 0x007ff020 _$E191
 // FUNCTION: STBC 0x007ff030 _$E195
 // FUNCTION: STBC 0x007ff040 _$E199
 // FUNCTION: STBC 0x007ff050 _$E206
 // FUNCTION: STBC 0x007ff060 _$E214
-// FUNCTION: STBC 0x007ff070 _$E221
-// FUNCTION: STBC 0x007ff080 _$E225
-// FUNCTION: STBC 0x007ff0d0 _$E229
+// FUNCTION: STBC 0x007ff070 _$E218
+// FUNCTION: STBC 0x007ff080 _$E222
+// FUNCTION: STBC 0x007ff0d0 _$E226
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007fef60 _$E242
+// FUNCTION: STBC 0x007fef60 _$E239
 // FUNCTION: STBC 0x007fef00 _$E17
 // FUNCTION: STBC 0x007fef20 _$E15
 // FUNCTION: STBC 0x007fef30 _$E23
 // FUNCTION: STBC 0x007fef50 _$E21
 
-// FUNCTION: STBC 0x007fe950 _$E235
-// FUNCTION: STBC 0x007fe970 _$E232
+// FUNCTION: STBC 0x007fe950 _$E232
+// FUNCTION: STBC 0x007fe970 _$E229
 // DATA: STBC 0x9A2130 ?rtti@NiLines@@2VNiRTTI@@B
 const NiRTTI NiLines::rtti( "NiLines", &NiGeometry::rtti );
 
 /*
 ================
-NiLines::Register
+NiLines::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7FE990 ?Register@NiLines@@SAHXZ
+// FUNCTION: STBC 0x7FE990 ?RegisterLoader@NiLines@@SAHXZ
 NiImplementRegister( NiLines )
 
 /*
@@ -87,10 +87,10 @@ Draws the lines unless the camera's sorter takes them.
 void NiLines::Display( NiCamera *camera ) {
 	NiRender *renderer = camera->GetRenderer();
 	assert( renderer );
-	if ( !renderer->RegisterObject( this ) ) {
-		camera->UpdateActivePlanes();
-		renderer->VirtualSlot42( worldTranslate, worldRotate, worldScale );
-		renderer->VirtualSlot50( NiSmartPointerCast( NiLinesData, modelData ), GetWorldBound() );
+	if ( !renderer->SortObject( this ) ) {
+		camera->UpdateRenderClipPlanes();
+		renderer->SetModelTransform( worldTranslate, worldRotate, worldScale );
+		renderer->RenderLines( NiSmartPointerCast( NiLinesData, modelData ), GetWorldBound() );
 	}
 }
 
@@ -118,15 +118,15 @@ void NiLines::CopyMembers( NiLines *dest ) {
 
 /*
 ================
-NiLines::CreateObject
+NiLines::CreateFromStream
 
 Creates the lines and loads them.
 ================
 */
 // FUNCTION: STBC 0x7FEC90
-void NiLines::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiLines::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiLines *lines = new NiLines;
-	stream.SetLoadRecord( new NiLinesLoadRecord );
+	stream.SetLoadRecord( new NiLines::LinkRecord );
 	lines->LoadBinary( stream );
 	object = lines;
 }

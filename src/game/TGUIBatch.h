@@ -46,9 +46,10 @@ public:
 	TGUIBatch *		next;					// 0x00
 	NiPointer<NiTextureProperty>	texture;		// 0x04 the texture the quads draw from (invented name); released by the destructor
 	NiPointer<NiTriShape>	shape;					// 0x08 holds the quads' vertices and texture coordinates (invented name); released by the destructor
-	TGIconPoly **	unknown0C;				// 0x0C the polys by their quad's index (RemoveIconPoly); freed by the destructor
-	unsigned short	unknown10;				// 0x10 a count; empty batches are skipped
-	unsigned short	unknown12;				// 0x12 the quads there is room for (AddIconPoly grows the batch when the count reaches it)
+	// the polys and their count (names invented)
+	TGIconPoly **	iconPolys;				// 0x0C the polys by their quad's index (RemoveIconPoly); freed by the destructor
+	unsigned short	numIconPolys;			// 0x10 the quads in use; empty batches are skipped
+	unsigned short	maxIconPolys;			// 0x12 the quads there is room for (AddIconPoly grows the batch when the count reaches it)
 };
 
 #endif /* !__TGUIBATCH_H__ */

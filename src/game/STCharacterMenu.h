@@ -30,7 +30,7 @@ class NiColorA;
 class TGBoolEvent;
 
 // GetObjType's value for an STCharacterMenu.
-#define STCHARACTERMENU_TYPE	0x80E5
+#define CT_ST_CHARACTER_MENU	0x80E5
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x0051b590 ??_GSTCharacterMenu@@UAEPAXI@Z
@@ -47,7 +47,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0051b4d0 ?GetObjType@STCharacterMenu@@UAEHXZ
-	virtual int		GetObjType( void ) { return STCHARACTERMENU_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_CHARACTER_MENU; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x0051b550 ?GetClassName@STCharacterMenu@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STCharacterMenu"; }
@@ -79,7 +79,7 @@ STCharacterMenu::IsTypeOf
 */
 // FUNCTION: STBC 0x0051b4e0
 inline bool STCharacterMenu::IsTypeOf( int type ) {
-	if ( type == STCHARACTERMENU_TYPE ) {
+	if ( type == CT_ST_CHARACTER_MENU ) {
 		return true;
 	}
 	return STMenu::IsTypeOf( type );

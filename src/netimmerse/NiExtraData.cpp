@@ -9,7 +9,7 @@
 #include "NiAccumulator.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007d9950 _$E30
+// FUNCTION: STBC 0x007d9950 _$E37
 // FUNCTION: STBC 0x007d99c0 _$E41
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
@@ -26,10 +26,10 @@ const NiRTTI NiExtraData::rtti( "NiExtraData", &NiObject::rtti );
 
 /*
 ================
-NiExtraData::Register
+NiExtraData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7D9070 ?Register@NiExtraData@@SAHXZ
+// FUNCTION: STBC 0x7D9070 ?RegisterLoader@NiExtraData@@SAHXZ
 NiImplementRegister( NiExtraData )
 
 /*
@@ -40,7 +40,7 @@ NiExtraData::NiExtraData
 // FUNCTION: STBC 0x7D91C0
 NiExtraData::NiExtraData() {
 	size = 0;
-	data = 0;
+	chunk = 0;
 	next = 0;
 }
 
@@ -51,17 +51,17 @@ NiExtraData::~NiExtraData
 */
 // FUNCTION: STBC 0x7D9230
 NiExtraData::~NiExtraData() {
-	delete [] data;
+	delete [] chunk;
 	next = 0;
 }
 
 /*
 ================
-NiExtraData::Count
+NiExtraData::ItemsInList
 ================
 */
 // FUNCTION: STBC 0x7D92D0
-unsigned int NiExtraData::Count() const {
+unsigned int NiExtraData::ItemsInList() const {
 	unsigned int count = 0;
 	for ( const NiExtraData *extraData = this; extraData; extraData = extraData->next ) {
 		count++;
@@ -94,10 +94,10 @@ void NiExtraData::CopyMembers( NiExtraData *dest ) {
 	NiObject::CopyMembers( dest );
 	dest->size = size;
 	if ( size > 0 && NiIsExactKindOf( NiExtraData, this ) ) {
-		dest->data = new char[size];
-		memcpy( dest->data, data, size );
+		dest->chunk = new char[size];
+		memcpy( dest->chunk, chunk, size );
 	} else {
-		dest->data = 0;
+		dest->chunk = 0;
 	}
 
 	if ( next ) {
@@ -109,13 +109,13 @@ void NiExtraData::CopyMembers( NiExtraData *dest ) {
 
 /*
 ================
-NiExtraData::CreateObject
+NiExtraData::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7D9450
-void NiExtraData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiExtraData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiExtraData *extraData = new NiExtraData;
-	stream.SetLoadRecord( new NiExtraDataLoadRecord );
+	stream.SetLoadRecord( new NiExtraData::LinkRecord );
 	extraData->LoadBinary( stream );
 	object = extraData;
 }
@@ -131,13 +131,13 @@ own; the bytes are read only for an object of exactly this class.
 // FUNCTION: STBC 0x7D9510
 void NiExtraData::LoadBinary( NiStream &stream ) {
 	NiObject::LoadBinary( stream );
-	NiLoadRecord *record = stream.GetLoadRecord();
+	NiStream::LinkRecord *record = stream.GetLoadRecord();
 	NiStreamLoadBinary( stream, record->linkID );
 	NiStreamLoadBinary( stream, size );
 	if ( size > 0 && NiIsExactKindOf( NiExtraData, this ) ) {
-		data = new char[size];
-		assert( data );
-		NiStreamLoadBinary( stream, data, size );
+		chunk = new char[size];
+		assert( chunk );
+		NiStreamLoadBinary( stream, chunk, size );
 	}
 }
 
@@ -151,7 +151,7 @@ is not called.
 */
 // FUNCTION: STBC 0x7D9580
 void NiExtraData::LinkObject( NiStream &stream ) {
-	NiLoadRecord *record = stream.GetLoadRecord();
+	NiStream::LinkRecord *record = stream.GetLoadRecord();
 	assert( record );
 	if ( record->linkID ) {
 		next = (NiExtraData *)stream.GetObjectFromLinkID( record->linkID );
@@ -190,7 +190,7 @@ void NiExtraData::SaveBinary( NiStream &stream ) {
 	NiStreamSaveBinary( stream, next );
 	NiStreamSaveBinary( stream, size );
 	if ( size > 0 && NiIsExactKindOf( NiExtraData, this ) ) {
-		NiStreamSaveBinary( stream, data, size );
+		NiStreamSaveBinary( stream, chunk, size );
 	}
 }
 
@@ -211,7 +211,7 @@ bool NiExtraData::IsEqual( NiObject *object ) {
 	if ( size != extra->size ) {
 		return false;
 	}
-	if ( memcmp( data, extra->data, size ) != 0 ) {
+	if ( memcmp( chunk, extra->chunk, size ) != 0 ) {
 		return false;
 	}
 	if ( ( next && !extra->next ) || ( !next && extra->next ) ) {

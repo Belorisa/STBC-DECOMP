@@ -13,7 +13,7 @@
 	allocates 0x18 bytes; the viewer strings name the member ("m_pString").
 	The size at 0x08 is kept as the string's length plus four, its size in a
 	file (a length, then the characters). The names follow the Gamebryo
-	lineage (m_pString, SetValue).
+	lineage (m_pString, GetValue); SetString is DamageTool.exe's (Gamebryo 1.1.2 calls it SetValue).
 
 ===============================================================================
 */
@@ -24,22 +24,22 @@
 #include "NiExtraData.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiStringExtraDataLoadRecord
-
-The record CreateObject hands the stream, under a vtable of its own
-(0x89A1E0). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x808630 ??_GNiStringExtraDataLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x808650 ??1NiStringExtraDataLoadRecord@@UAE@XZ
-class NiStringExtraDataLoadRecord : public NiExtraDataLoadRecord {
-};
-
 // FUNCTION: STBC 0x008089D0 ??_GNiStringExtraData@@UAEPAXI@Z
 class NiStringExtraData : public NiExtraData {
 public:
+	/*
+	================
+	NiStringExtraData::LinkRecord
+
+	The record CreateFromStream hands the stream, under a vtable of its own
+	(0x89A1E0). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x808630 ??_GLinkRecord@NiStringExtraData@@UAEPAXI@Z
+	// FUNCTION: STBC 0x808650 ??1LinkRecord@NiStringExtraData@@UAE@XZ
+	class LinkRecord : public NiExtraData::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x8089C0 ?GetRTTI@NiStringExtraData@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -61,11 +61,11 @@ public:
 
 	const char *			GetValue() const { return string; }
 	// copies the string; NULL clears it
-	void					SetValue( const char *string_ );
+	void					SetString( const char *string_ );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

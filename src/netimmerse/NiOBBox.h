@@ -45,16 +45,16 @@ public:
 
 	// the box's outward normal at a world point: the axis whose face the
 	// point lies on, else the normalised direction of the point scaled by the
-	// extents (name invented)
-	void					GetNormal( const NiPoint3 &point, NiPoint3 &normal ) const;
+	// extents (DamageTool.exe's name)
+	void					ComputeNormal( const NiPoint3 &point, NiPoint3 &normal ) const;
 
-	// whether a ray meets the world box (a slab test) (name invented)
-	int						TestRay( const NiPoint3 &origin, const NiPoint3 &direction );
+	// whether a ray meets the world box (a slab test) (DamageTool.exe's name)
+	int						TestIntersection( const NiPoint3 &origin, const NiPoint3 &direction );
 
 	// where a ray first meets the world box: the distance along the ray
-	// and the face's normal, turned against the ray; no callers (name
-	// invented)
-	int						FindRayIntersection( const NiPoint3 &origin, const NiPoint3 &direction, float &distance,
+	// and the face's normal, turned against the ray; no callers (DamageTool.exe's
+	// name)
+	int						FindIntersection( const NiPoint3 &origin, const NiPoint3 &direction, float &distance,
 												 NiPoint3 &normal );
 
 	NiOBBRoot *				GetRoot() const { return root; }

@@ -12,30 +12,30 @@
 #include "NiPoint2.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007eae30 _$E30
-// FUNCTION: STBC 0x007eae40 _$E34
+// FUNCTION: STBC 0x007eae30 _$E37
+// FUNCTION: STBC 0x007eae40 _$E41
 // FUNCTION: STBC 0x007eae80 _$E45
 // FUNCTION: STBC 0x007eaf00 _$E49
 // FUNCTION: STBC 0x007eaf30 _$E53
 // FUNCTION: STBC 0x007eaf40 _$E57
-// FUNCTION: STBC 0x007eb000 _$E181
-// FUNCTION: STBC 0x007eb190 _$E123
-// FUNCTION: STBC 0x007eb1a0 _$E136
-// FUNCTION: STBC 0x007eb1b0 _$E186
+// FUNCTION: STBC 0x007eb000 _$E79
+// FUNCTION: STBC 0x007eb190 _$E86
+// FUNCTION: STBC 0x007eb1a0 _$E99
+// FUNCTION: STBC 0x007eb1b0 _$E104
 // FUNCTION: STBC 0x007eb1c0 _$E191
 // FUNCTION: STBC 0x007eb1d0 _$E195
 // FUNCTION: STBC 0x007eb1e0 _$E199
 // FUNCTION: STBC 0x007eb270 _$E206
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007eb100 _$E238
+// FUNCTION: STBC 0x007eb100 _$E235
 // FUNCTION: STBC 0x007eadd0 _$E17
 // FUNCTION: STBC 0x007eadf0 _$E15
 // FUNCTION: STBC 0x007eae00 _$E23
 // FUNCTION: STBC 0x007eae20 _$E21
 
-// FUNCTION: STBC 0x007e7960 _$E230
-// FUNCTION: STBC 0x007e7980 _$E227
+// FUNCTION: STBC 0x007e7960 _$E227
+// FUNCTION: STBC 0x007e7980 _$E224
 // DATA: STBC 0x9A1908 ?rtti@NiCamera@@2VNiRTTI@@B
 const NiRTTI NiCamera::rtti( "NiCamera", &NiAVObject::rtti );
 
@@ -52,10 +52,10 @@ const float NiCamera::projEps = 1e-5f;
 
 /*
 ================
-NiCamera::Register
+NiCamera::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7E79A0 ?Register@NiCamera@@SAHXZ
+// FUNCTION: STBC 0x7E79A0 ?RegisterLoader@NiCamera@@SAHXZ
 NiImplementRegister( NiCamera )
 
 /*
@@ -85,7 +85,7 @@ NiCamera::NiCamera() : screenPolygons( 5, 5 ), planes( MAX_PLANES, 3 ) {
 	planes.Add( &worldPlanes[RIGHT_PLANE] );
 	planes.Add( &worldPlanes[TOP_PLANE] );
 	planes.Add( &worldPlanes[BOTTOM_PLANE] );
-	numPlanes = MAX_PLANES;
+	maxPlanes = MAX_PLANES;
 
 	UpdateWorldData();
 	UpdateWorldBound();
@@ -143,10 +143,10 @@ void NiCamera::Click() {
 		return;
 	}
 
-	renderer->VirtualSlot41( worldLoc, worldDir, worldUp, worldRight, frustum, port );
-	renderer->VirtualSlot38( this );
+	renderer->SetCameraData( worldLoc, worldDir, worldUp, worldRight, frustum, port );
+	renderer->BeginPaint( this );
 
-	if ( scene && scene->VirtualSlot26() ) {
+	if ( scene && scene->IsVisualObject() ) {
 		NiPointer<NiAccumulator> sorter = renderer->GetSorter();
 		if ( sorter && !sorter->StartAccumulating( this ) ) {
 			renderer->SetSorter( 0 );
@@ -158,31 +158,31 @@ void NiCamera::Click() {
 		renderer->SetSorter( sorter );
 	}
 
-	renderer->VirtualSlot43( false );
+	renderer->PushScreenPolyTransform( false );
 	for ( unsigned int i = 0; i < screenPolygons.GetSize(); i++ ) {
 		if ( screenPolygons.GetAt( i ) ) {
-			screenPolygons.GetAt( i )->DrawBatched( renderer );
+			screenPolygons.GetAt( i )->DrawAlreadyPushedTransform( renderer );
 		}
 	}
-	renderer->VirtualSlot44();
-	renderer->VirtualSlot39();
+	renderer->PopScreenPolyTransform();
+	renderer->EndPaint();
 }
 
 /*
 ================
-NiCamera::Unknown7E81B0
+NiCamera::SwapBuffers
 ================
 */
 // FUNCTION: STBC 0x7E81B0
-void NiCamera::Unknown7E81B0() {
+void NiCamera::SwapBuffers() {
 	if ( renderer ) {
-		renderer->VirtualSlot17();
+		renderer->SwapBuffers();
 	}
 }
 
 /*
 ================
-NiCamera::SetNearCullingPlane
+NiCamera::GetNearPlane
 
 The plane at a distance along the view direction, facing away from the
 eye (Gamebryo 1.2.2 names the six SetNearCullingPlane and so on, writing
@@ -191,34 +191,34 @@ take the plane by pointer, as here). UpdateWorldData inlines them.
 ================
 */
 // FUNCTION: STBC 0x7E81C0
-void NiCamera::SetNearCullingPlane( float distance, NiPlane *plane ) const {
+void NiCamera::GetNearPlane( float distance, NiPlane *plane ) const {
 	NiPoint3 point = worldLoc + distance * worldDir;
 	*plane = NiPlane( worldDir, point );
 }
 
 /*
 ================
-NiCamera::SetFarCullingPlane
+NiCamera::GetFarPlane
 
 The plane at a distance along the view direction, facing the eye.
 ================
 */
 // FUNCTION: STBC 0x7E8240
-void NiCamera::SetFarCullingPlane( float distance, NiPlane *plane ) const {
+void NiCamera::GetFarPlane( float distance, NiPlane *plane ) const {
 	NiPoint3 point = worldLoc + distance * worldDir;
 	*plane = NiPlane( -worldDir, point );
 }
 
 /*
 ================
-NiCamera::SetLeftCullingPlane
+NiCamera::GetLeftPlane
 
 The side plane through the eye and the frustum's left edge at unit
 distance, facing into the frustum.
 ================
 */
 // FUNCTION: STBC 0x7E82E0
-void NiCamera::SetLeftCullingPlane( float left, NiPlane *plane ) const {
+void NiCamera::GetLeftPlane( float left, NiPlane *plane ) const {
 	NiPoint3 edge = left * worldRight + worldDir;
 	NiPoint3 normal = edge.Cross( worldUp );
 	normal.Unitize();
@@ -227,11 +227,11 @@ void NiCamera::SetLeftCullingPlane( float left, NiPlane *plane ) const {
 
 /*
 ================
-NiCamera::SetRightCullingPlane
+NiCamera::GetRightPlane
 ================
 */
 // FUNCTION: STBC 0x7E8400
-void NiCamera::SetRightCullingPlane( float right, NiPlane *plane ) const {
+void NiCamera::GetRightPlane( float right, NiPlane *plane ) const {
 	NiPoint3 edge = right * worldRight + worldDir;
 	NiPoint3 normal = edge.Cross( -worldUp );
 	normal.Unitize();
@@ -240,11 +240,11 @@ void NiCamera::SetRightCullingPlane( float right, NiPlane *plane ) const {
 
 /*
 ================
-NiCamera::SetTopCullingPlane
+NiCamera::GetTopPlane
 ================
 */
 // FUNCTION: STBC 0x7E8530
-void NiCamera::SetTopCullingPlane( float top, NiPlane *plane ) const {
+void NiCamera::GetTopPlane( float top, NiPlane *plane ) const {
 	NiPoint3 edge = top * worldUp + worldDir;
 	NiPoint3 normal = edge.Cross( worldRight );
 	normal.Unitize();
@@ -253,11 +253,11 @@ void NiCamera::SetTopCullingPlane( float top, NiPlane *plane ) const {
 
 /*
 ================
-NiCamera::SetBottomCullingPlane
+NiCamera::GetBottomPlane
 ================
 */
 // FUNCTION: STBC 0x7E8650
-void NiCamera::SetBottomCullingPlane( float bottom, NiPlane *plane ) const {
+void NiCamera::GetBottomPlane( float bottom, NiPlane *plane ) const {
 	NiPoint3 edge = bottom * worldUp + worldDir;
 	NiPoint3 normal = edge.Cross( -worldRight );
 	normal.Unitize();
@@ -291,27 +291,27 @@ void NiCamera::UpdateWorldData() {
 	worldRight.y = worldRotate.GetEntry( 1, 2 );
 	worldRight.z = worldRotate.GetEntry( 2, 2 );
 
-	SetNearCullingPlane( frustum.nearDistance, planes.GetAt( NEAR_PLANE ) );
-	SetFarCullingPlane( frustum.farDistance, planes.GetAt( FAR_PLANE ) );
-	SetLeftCullingPlane( frustum.left, planes.GetAt( LEFT_PLANE ) );
-	SetRightCullingPlane( frustum.right, planes.GetAt( RIGHT_PLANE ) );
-	SetTopCullingPlane( frustum.top, planes.GetAt( TOP_PLANE ) );
-	SetBottomCullingPlane( frustum.bottom, planes.GetAt( BOTTOM_PLANE ) );
+	GetNearPlane( frustum.nearDistance, planes.GetAt( NEAR_PLANE ) );
+	GetFarPlane( frustum.farDistance, planes.GetAt( FAR_PLANE ) );
+	GetLeftPlane( frustum.left, planes.GetAt( LEFT_PLANE ) );
+	GetRightPlane( frustum.right, planes.GetAt( RIGHT_PLANE ) );
+	GetTopPlane( frustum.top, planes.GetAt( TOP_PLANE ) );
+	GetBottomPlane( frustum.bottom, planes.GetAt( BOTTOM_PLANE ) );
 
 	WorldToCameraMatrix();
 }
 
 /*
 ================
-NiCamera::Unknown7E8B10
+NiCamera::CreateDrawable
 
 Wraps a geometry object for the cluster sorter, with the culling planes
 disabled now; the pool's new takes the release build's file and line.
 ================
 */
 // FUNCTION: STBC 0x7E8B10
-NiSortedObject *NiCamera::Unknown7E8B10( NiAVObject *geometry ) {
-	NiSortedObject *object = new( "UNKNOWN", 0 ) NiSortedObject;
+NiDrawableItem *NiCamera::CreateDrawable( NiAVObject *geometry ) {
+	NiDrawableItem *object = new( "UNKNOWN", 0 ) NiDrawableItem;
 	object->geometry = geometry;
 	object->disabledPlanes = disabledPlanes;
 	return object;
@@ -319,16 +319,16 @@ NiSortedObject *NiCamera::Unknown7E8B10( NiAVObject *geometry ) {
 
 /*
 ================
-NiCamera::Unknown7E8B90
+NiCamera::DrawDrawable
 
 Draws a sorted object with the planes it was culled against disabled again.
 ================
 */
 // FUNCTION: STBC 0x7E8B90
-void NiCamera::Unknown7E8B90( NiSortedObject *object ) {
+void NiCamera::DrawDrawable( NiDrawableItem *object ) {
 	NiBitVector saved = disabledPlanes;
 	disabledPlanes = object->disabledPlanes;
-	renderer->Unknown7E2FD0( this, object );
+	renderer->DrawDrawable( this, object );
 	disabledPlanes = saved;
 }
 
@@ -579,11 +579,11 @@ void NiCamera::ScreenSpaceBoundSize( const NiBound &bound, NiPoint2 &size ) cons
 
 /*
 ================
-NiCamera::Unknown7E9560
+NiCamera::ScreenSpaceBoundDrawable
 ================
 */
 // FUNCTION: STBC 0x7E9560
-void NiCamera::Unknown7E9560( NiSortedObject *object, NiPoint3 &min, NiPoint3 &max ) {
+void NiCamera::ScreenSpaceBoundDrawable( NiDrawableItem *object, NiPoint3 &min, NiPoint3 &max ) {
 	const NiBound &bound = object->geometry->GetWorldBound();
 	ScreenSpaceBoundBound( bound, min, max );
 }
@@ -622,20 +622,20 @@ bool NiCamera::WorldPtToScreenPt( const NiPoint3 &pt, float &x, float &y ) {
 
 /*
 ================
-NiCamera::UpdateActivePlanes
+NiCamera::UpdateRenderClipPlanes
 ================
 */
 // FUNCTION: STBC 0x7E9710
-void NiCamera::UpdateActivePlanes() {
+void NiCamera::UpdateRenderClipPlanes() {
 	unsigned int count = 0;
 	unsigned int sideCount = 0;
 	unsigned int sideMask = 0;
-	if ( activePlanesSize < numPlanes ) {
-		activePlanesSize = numPlanes + MAX_PLANES;
+	if ( activePlanesSize < maxPlanes ) {
+		activePlanesSize = maxPlanes + MAX_PLANES;
 		delete [] activePlanes;
 		activePlanes = new NiPlane *[activePlanesSize];
 	}
-	for ( unsigned int i = 0; i < numPlanes; i++ ) {
+	for ( unsigned int i = 0; i < maxPlanes; i++ ) {
 		if ( !disabledPlanes.IsSet( i ) ) {
 			activePlanes[count++] = planes.GetAt( i );
 			if ( i < MAX_PLANES ) {
@@ -644,7 +644,7 @@ void NiCamera::UpdateActivePlanes() {
 			}
 		}
 	}
-	renderer->VirtualSlot52( activePlanes, count, sideCount, sideMask );
+	renderer->UseClipPlanes( activePlanes, count, sideCount, sideMask );
 }
 
 /*
@@ -845,7 +845,7 @@ void NiCamera::CopyMembers( NiCamera *dest ) {
 	dest->port = port;
 	dest->lodAdjust = lodAdjust;
 
-	for ( unsigned int i = 0; i < numPlanes; i++ ) {
+	for ( unsigned int i = 0; i < maxPlanes; i++ ) {
 		NiPlane *sourcePlane = planes.GetAt( i );
 		NiPlane *destPlane = dest->planes.GetAt( i );
 		*destPlane = *sourcePlane;
@@ -869,15 +869,15 @@ void NiCamera::CopyMembers( NiCamera *dest ) {
 
 /*
 ================
-NiCamera::CreateObject
+NiCamera::CreateFromStream
 
 Creates the camera and loads it.
 ================
 */
 // FUNCTION: STBC 0x7EA2E0
-void NiCamera::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiCamera::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiCamera *camera = new NiCamera;
-	stream.SetLoadRecord( new NiCameraLoadRecord );
+	stream.SetLoadRecord( new NiCamera::LinkRecord );
 	camera->LoadBinary( stream );
 	object = camera;
 }
@@ -907,7 +907,7 @@ void NiCamera::LoadBinary( NiStream &stream ) {
 	NiStreamLoadBinary( stream, port.bottom );
 	NiStreamLoadBinary( stream, lodAdjust );
 
-	NiCameraLoadRecord *record = (NiCameraLoadRecord *)stream.GetLoadRecord();
+	NiCamera::LinkRecord *record = (NiCamera::LinkRecord *)stream.GetLoadRecord();
 	NiStreamLoadBinary( stream, record->sceneLinkID );
 	NiStreamLoadBinary( stream, record->rendererLinkID );
 
@@ -929,7 +929,7 @@ NiCamera::LinkObject
 void NiCamera::LinkObject( NiStream &stream ) {
 	NiAVObject::LinkObject( stream );
 
-	NiCameraLoadRecord *record = (NiCameraLoadRecord *)stream.GetLoadRecord();
+	NiCamera::LinkRecord *record = (NiCamera::LinkRecord *)stream.GetLoadRecord();
 	scene = (NiNode *)stream.GetObjectFromLinkID( record->sceneLinkID );
 	renderer = (NiRender *)stream.GetObjectFromLinkID( record->rendererLinkID );
 	for ( unsigned int i = 0; i < record->screenPolygonLinkIDs.GetSize(); i++ ) {

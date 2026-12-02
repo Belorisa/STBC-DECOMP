@@ -20,10 +20,10 @@
 // FUNCTION: STBC 0x007a05c0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007a05d0 _$E30
-// FUNCTION: STBC 0x007a05e0 _$E29
-// FUNCTION: STBC 0x007a05f0 _$E34
-// FUNCTION: STBC 0x007a0600 _$E33
+// FUNCTION: STBC 0x007a05d0 _$E37
+// FUNCTION: STBC 0x007a05e0 _$E36
+// FUNCTION: STBC 0x007a05f0 _$E41
+// FUNCTION: STBC 0x007a0600 _$E40
 // FUNCTION: STBC 0x007a0650 _$E50
 // FUNCTION: STBC 0x007a0660 _$E49
 
@@ -36,10 +36,10 @@ const NiRTTI NiSphericalCollider::rtti( "NiSphericalCollider", &NiForce::rtti );
 
 /*
 ================
-NiSphericalCollider::Register
+NiSphericalCollider::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x79FC00 ?Register@NiSphericalCollider@@SAHXZ
+// FUNCTION: STBC 0x79FC00 ?RegisterLoader@NiSphericalCollider@@SAHXZ
 NiImplementRegister( NiSphericalCollider )
 
 /*
@@ -182,13 +182,13 @@ void NiSphericalCollider::CopyMembers( NiSphericalCollider *dest ) {
 
 /*
 ================
-NiSphericalCollider::CreateObject
+NiSphericalCollider::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7A02E0
-void NiSphericalCollider::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiSphericalCollider::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiSphericalCollider *collider = new NiSphericalCollider;
-	stream.SetLoadRecord( new NiSphericalColliderLoadRecord );
+	stream.SetLoadRecord( new NiSphericalCollider::LinkRecord );
 	collider->LoadBinary( stream );
 	object = collider;
 }

@@ -15,7 +15,7 @@
 #include "NiSystem.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007e1e70 _$E30
+// FUNCTION: STBC 0x007e1e70 _$E37
 // FUNCTION: STBC 0x007e1f60 _$E44
 // FUNCTION: STBC 0x007e1fd0 _$E57
 // FUNCTION: STBC 0x007e1ff0 _$E61
@@ -23,8 +23,8 @@
 // FUNCTION: STBC 0x007e2010 _$E69
 // FUNCTION: STBC 0x007e2020 _$E73
 // FUNCTION: STBC 0x007e2030 _$E77
-// FUNCTION: STBC 0x007e2040 _$E181
-// FUNCTION: STBC 0x007e2050 _$E186
+// FUNCTION: STBC 0x007e2040 _$E99
+// FUNCTION: STBC 0x007e2050 _$E104
 // FUNCTION: STBC 0x007e2060 _$E191
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
@@ -39,45 +39,45 @@
 // DATA: STBC 0x9A1648 ?rtti@NiImage@@2VNiRTTI@@B
 const NiRTTI NiImage::rtti( "NiImage", &NiObject::rtti );
 
-// DATA: STBC 0x9A168C ?error@NiImage@@2IA
-unsigned int NiImage::error;
+// DATA: STBC 0x9A168C ?lastError@NiImage@@2IA
+unsigned int NiImage::lastError;
 
-// DATA: STBC 0x9A1694 ?createFunction@NiImage@@2P6APAV1@XZA
-NiImage *(*NiImage::createFunction)();
+// DATA: STBC 0x9A1694 ?imageCreator@NiImage@@2P6APAV1@XZA
+NiImage *(*NiImage::imageCreator)();
 
 // DATA: STBC 0x9A1690
-NiTListIterator NiImage::rendererPos;
+NiTListIterator NiImage::preloadIter;
 
 // DATA: STBC 0x9A1689
-bool NiImage::defaultMipmap;
+bool NiImage::defMipmap;
 
 // DATA: STBC 0x9A168A
-bool NiImage::defaultUnknown3;
+bool NiImage::defCompression;
 
 // DATA: STBC 0x9783D0
-unsigned int NiImage::nextSerial = 1;
+unsigned int NiImage::lastID = 1;
 
 // DATA: STBC 0x9783D8
-bool NiImage::saveFileNames = true;
+bool NiImage::saveURL = true;
 
 /*
 ================
-NiImage::Register
+NiImage::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7e0990 ?Register@NiImage@@SAHXZ
+// FUNCTION: STBC 0x7e0990 ?RegisterLoader@NiImage@@SAHXZ
 NiImplementRegister( NiImage )
 
 // FUNCTION: STBC 0x007e0ae0 _$E206
 // FUNCTION: STBC 0x007e0b00 _$E202
 // FUNCTION: STBC 0x007e0b60 _$E203
-// DATA: STBC 0x9A165C ?fileImage@NiImage@@2V?$NiPointer@VNiRawImageData@@@@A
-NiPointer<NiRawImageData> NiImage::fileImage = new NiRawImageData;
+// DATA: STBC 0x9A165C ?tempRaw@NiImage@@2V?$NiPointer@VNiRawImageData@@@@A
+NiPointer<NiRawImageData> NiImage::tempRaw = new NiRawImageData;
 
 // FUNCTION: STBC 0x007e0ba0 _$E211
 // FUNCTION: STBC 0x007e0be0 _$E209
-// DATA: STBC 0x9A1660 ?renderers@NiImage@@2V?$NiTList@PAVNiRender@@@@A
-NiTList<NiRender *> NiImage::renderers( 2 );
+// DATA: STBC 0x9A1660 ?preloadRenderers@NiImage@@2V?$NiTList@PAVNiRender@@@@A
+NiTList<NiRender *> NiImage::preloadRenderers( 2 );
 
 /*
 ================
@@ -88,17 +88,17 @@ name standardized; the arguments as for raw pixels.
 ================
 */
 // FUNCTION: STBC 0x7E0C50 ?Create@NiImage@@SAPAV1@PBDHHH@Z
-NiImage *NiImage::Create( const char *file, int mipmap, int format, int unknown3 ) {
+NiImage *NiImage::Create( const char *file, int mipmap, int format, int compression ) {
 	if ( !file ) {
-		error = 5;
+		lastError = 5;
 		return 0;
 	}
-	if ( !createFunction ) {
+	if ( !imageCreator ) {
 		return 0;
 	}
-	NiImage *image = createFunction();
+	NiImage *image = imageCreator();
 	if ( !image ) {
-		error = 4;
+		lastError = 4;
 		return 0;
 	}
 
@@ -107,15 +107,15 @@ NiImage *NiImage::Create( const char *file, int mipmap, int format, int unknown3
 	}
 	image->url = new char[strlen( file ) + 1];
 	strcpy( image->url, file );
-	NiFile::StandardizeFilePath( &image->url );
-	if ( mipmap == 1 || ( mipmap == 2 && defaultMipmap ) ) {
+	NiStandardizeFilePath( image->url );
+	if ( mipmap == 1 || ( mipmap == 2 && defMipmap ) ) {
 		image->AddFlags( 2 );
 	}
-	if ( unknown3 == 1 || ( unknown3 == 2 && defaultUnknown3 ) ) {
+	if ( compression == 1 || ( compression == 2 && defCompression ) ) {
 		image->AddFlags( 4 );
 	}
 	image->prefTexFormat = (texFormat_t)format;
-	if ( !image->Unknown7E0EF0() ) {
+	if ( !image->PreloadImage() ) {
 		delete image;
 		return 0;
 	}
@@ -132,29 +132,29 @@ and deleted when one refuses it.
 ================
 */
 // FUNCTION: STBC 0x7E0D60 ?Create@NiImage@@SAPAV1@V?$NiPointer@VNiRawImageData@@@@HHH@Z
-NiImage *NiImage::Create( NiPointer<NiRawImageData> raw, int mipmap, int format, int unknown3 ) {
+NiImage *NiImage::Create( NiPointer<NiRawImageData> raw, int mipmap, int format, int compression ) {
 	if ( !raw ) {
-		error = 6;
+		lastError = 6;
 		return 0;
 	}
-	if ( !createFunction ) {
+	if ( !imageCreator ) {
 		return 0;
 	}
-	NiImage *image = createFunction();
+	NiImage *image = imageCreator();
 	if ( !image ) {
-		error = 4;
+		lastError = 4;
 		return 0;
 	}
 
-	image->SetRawImageData( raw );
-	if ( mipmap == 1 || ( mipmap == 2 && defaultMipmap ) ) {
+	image->SetRawData( raw );
+	if ( mipmap == 1 || ( mipmap == 2 && defMipmap ) ) {
 		image->AddFlags( 2 );
 	}
-	if ( unknown3 == 1 || ( unknown3 == 2 && defaultUnknown3 ) ) {
+	if ( compression == 1 || ( compression == 2 && defCompression ) ) {
 		image->AddFlags( 4 );
 	}
 	image->prefTexFormat = (texFormat_t)format;
-	if ( !image->Unknown7E0EF0() ) {
+	if ( !image->PreloadImage() ) {
 		delete image;
 		return 0;
 	}
@@ -163,15 +163,15 @@ NiImage *NiImage::Create( NiPointer<NiRawImageData> raw, int mipmap, int format,
 
 /*
 ================
-NiImage::Unknown7E0EF0
+NiImage::PreloadImage
 ================
 */
 // FUNCTION: STBC 0x7E0EF0
-bool NiImage::Unknown7E0EF0() {
-	NiTListIterator pos = renderers.GetHeadPos();
+bool NiImage::PreloadImage() {
+	NiTListIterator pos = preloadRenderers.GetHeadPos();
 	while ( pos ) {
-		NiRender *renderer = renderers.GetNext( pos );
-		if ( !renderer->VirtualSlot53( this ) ) {
+		NiRender *renderer = preloadRenderers.GetNext( pos );
+		if ( !renderer->PreloadTexture( this ) ) {
 			return false;
 		}
 	}
@@ -180,14 +180,14 @@ bool NiImage::Unknown7E0EF0() {
 
 /*
 ================
-NiImage::Unknown7E0F30
+NiImage::ConvertSourceToNIF
 
 Reads the image's file and saves its pixels as a NIF file of the same
 name, which the image then names.
 ================
 */
 // FUNCTION: STBC 0x7E0F30
-bool NiImage::Unknown7E0F30() {
+bool NiImage::ConvertSourceToNIF() {
 	if ( !url ) {
 		return false;
 	}
@@ -197,11 +197,11 @@ bool NiImage::Unknown7E0F30() {
 	if ( NiStricmp( filename.GetExt(), ".nif" ) ) {
 		filename.SetExt( ".nif" );
 	}
-	char *nifPath = new char[NiFilename::GetMaxPathLength()];
+	char *nifPath = new char[NiFilename::GetMaxPathLen()];
 	filename.GetFullPath( nifPath );
 
 	NiPointer<NiRawImageData> data = new NiRawImageData;
-	if ( NiReadImageFile( url, data ) ) {
+	if ( NiImageFilter::ReadImageFile( url, data ) ) {
 		NiStream stream;
 		stream.InsertObject( data );
 		stream.Save( nifPath );
@@ -216,70 +216,70 @@ bool NiImage::Unknown7E0F30() {
 
 /*
 ================
-NiImage::AddRenderer
+NiImage::AddRendererToPreloadList
 ================
 */
 // FUNCTION: STBC 0x7E10E0
-void NiImage::AddRenderer( NiRender *renderer ) {
+void NiImage::AddRendererToPreloadList( NiRender *renderer ) {
 	if ( renderer ) {
-		renderers.AddTail( renderer );
+		preloadRenderers.AddTail( renderer );
 	}
 }
 
 /*
 ================
-NiImage::RemoveRenderer
+NiImage::DeleteRendererFromPreloadList
 ================
 */
 // FUNCTION: STBC 0x7E1150
-void NiImage::RemoveRenderer( NiRender *renderer ) {
-	NiTListIterator pos = renderers.FindPos( renderer );
+void NiImage::DeleteRendererFromPreloadList( NiRender *renderer ) {
+	NiTListIterator pos = preloadRenderers.FindPos( renderer );
 	if ( pos ) {
-		if ( rendererPos == pos ) {
-			rendererPos = renderers.GetNextPos( rendererPos );
+		if ( preloadIter == pos ) {
+			preloadIter = preloadRenderers.GetNextPos( preloadIter );
 		}
-		renderers.RemovePos( pos );
+		preloadRenderers.RemovePos( pos );
 	}
 }
 
 /*
 ================
-NiImage::Unknown7E1260
+NiImage::ClearPreloadList
 
 Drops every renderer.
 ================
 */
 // FUNCTION: STBC 0x7E1260
-void NiImage::Unknown7E1260() {
-	while ( renderers.GetSize() ) {
-		renderers.RemoveHead();
+void NiImage::ClearPreloadList() {
+	while ( preloadRenderers.GetSize() ) {
+		preloadRenderers.RemoveHead();
 	}
-	rendererPos = 0;
+	preloadIter = 0;
 }
 
 /*
 ================
-NiImage::Unknown7E12C0
+NiImage::BrowsePreloadList
 
-Starts a walk of the renderers.
+Starts a walk of the preloadRenderers.
 ================
 */
 // FUNCTION: STBC 0x7E12C0
-void NiImage::Unknown7E12C0() {
-	rendererPos = renderers.GetHeadPos();
+void NiImage::BrowsePreloadList() {
+	preloadIter = preloadRenderers.GetHeadPos();
 }
 
 /*
 ================
-NiImage::Unknown7E12D0
+NiImage::NextPreloaded
 
 The next renderer of the walk, or NULL at its end.
 ================
 */
 // FUNCTION: STBC 0x7E12D0
-NiRender *NiImage::Unknown7E12D0() {
-	if ( rendererPos ) {
-		return renderers.GetNext( rendererPos );
+NiRender *NiImage::NextPreloaded() {
+	if ( preloadIter ) {
+		return preloadRenderers.GetNext( preloadIter );
 	}
 	return 0;
 }
@@ -293,9 +293,9 @@ next serial number.
 ================
 */
 // FUNCTION: STBC 0x7E12F0
-NiImage::NiImage() : url( 0 ), raw( 0 ), width( 0 ), height( 0 ), mipLevels( 0 ), unknown20( 0 ), flags( 0 ),
+NiImage::NiImage() : url( 0 ), raw( 0 ), width( 0 ), height( 0 ), mipLevels( 0 ), changeCount( 0 ), flags( 0 ),
 	imageScale( 128.5f ) {
-	unknown1C = nextSerial++;
+	revisionID = lastID++;
 	flags = 0;		// cleared a second time; the preferred format is left unset (both as retail)
 }
 
@@ -324,26 +324,26 @@ void NiImage::SetURL( const char *file ) {
 	}
 	url = new char[strlen( file ) + 1];
 	strcpy( url, file );
-	NiFile::StandardizeFilePath( &url );
+	NiStandardizeFilePath( url );
 }
 
 /*
 ================
-NiImage::SetRawImageData
+NiImage::SetRawData
 ================
 */
 // FUNCTION: STBC 0x7E1420
-void NiImage::SetRawImageData( NiRawImageData *raw_ ) {
+void NiImage::SetRawData( NiRawImageData *raw_ ) {
 	raw = raw_;
 }
 
 /*
 ================
-NiImage::CopyRawImageData
+NiImage::DuplicateRawImageData
 ================
 */
 // FUNCTION: STBC 0x7E1460
-NiRawImageData *NiImage::CopyRawImageData() {
+NiRawImageData *NiImage::DuplicateRawImageData() {
 	if ( raw == 0 ) {
 		return 0;
 	}
@@ -357,34 +357,34 @@ NiRawImageData *NiImage::CopyRawImageData() {
 
 /*
 ================
-NiImage::Unknown7E1500
+NiImage::CreateNiImage
 ================
 */
 // FUNCTION: STBC 0x7E1500
-NiImage *NiImage::Unknown7E1500() {
+NiImage *NiImage::CreateNiImage() {
 	return new NiImage;
 }
 
 /*
 ================
-NiImage::Unknown7E15A0
+NiImage::ReadImageFile
 ================
 */
 // FUNCTION: STBC 0x7E15A0
-NiRawImageData *NiImage::Unknown7E15A0( const char *file ) {
-	return NiReadImageFile( file, fileImage ) ? (NiRawImageData *)fileImage : 0;
+NiRawImageData *NiImage::ReadImageFile( const char *file ) {
+	return NiImageFilter::ReadImageFile( file, tempRaw ) ? (NiRawImageData *)tempRaw : 0;
 }
 
 /*
 ================
-NiImage::ComputeMipmapLevels
+NiImage::ComputeNumMipmapLevels
 
 Counts the halvings of each side down to 1: 0 when a side is 0 or not a
 power of two, else the smaller count.
 ================
 */
 // FUNCTION: STBC 0x7E15C0
-unsigned int NiImage::ComputeMipmapLevels( unsigned int width, unsigned int height ) {
+unsigned int NiImage::ComputeNumMipmapLevels( unsigned int width, unsigned int height ) {
 	if ( !width || !height ) {
 		return 0;
 	}
@@ -425,7 +425,20 @@ NiObject *NiImage::CreateClone() {
 
 /*
 ================
-NiImage::CreateObject
+NiImage::CopyMembers
+
+Copies nothing: images are not cloned. The name is DamageTool.exe's
+(0x4419C0).
+================
+*/
+// FUNCTION: STBC 0x7E1620
+void NiImage::CopyMembers( NiImage *dest ) {
+	NiObject::CopyMembers( dest );
+}
+
+/*
+================
+NiImage::CreateFromStream
 
 Makes the renderer's kind of image and loads it; when the stream already
 holds an image of the same file, the new one is deleted and the stream's
@@ -433,21 +446,21 @@ image takes its link ID.
 ================
 */
 // FUNCTION: STBC 0x7E1630
-void NiImage::CreateObject( NiStream &stream, NiObject *&object ) {
-	if ( !createFunction ) {
-		assert( createFunction );
+void NiImage::CreateFromStream( NiStream &stream, NiObject *&object ) {
+	if ( !imageCreator ) {
+		assert( imageCreator );
 		return;
 	}
-	NiImage *image = createFunction();
+	NiImage *image = imageCreator();
 	assert( image );
-	NiImageLoadRecord *record = new NiImageLoadRecord;
+	NiImage::LinkRecord *record = new NiImage::LinkRecord;
 	assert( record );
 	stream.SetLoadRecord( record );
 	image->LoadBinary( stream );
 	if ( record->sharedImage ) {
 		delete image;
 		image = record->sharedImage;
-		stream.SetObjectFromLinkID( record->linkID, image );
+		stream.ChangeHashObject( record->linkID, image );
 	}
 	object = image;
 }
@@ -459,18 +472,18 @@ NiImage::LoadBinary
 Reads the file name, standardized, or the link ID of the raw pixels, then
 the preferred format and, from version 3.04, the scale. The first image
 of a file in the stream names itself after it; a later one only records
-the first (CreateObject then uses that one).
+the first (CreateFromStream then uses that one).
 ================
 */
 // FUNCTION: STBC 0x7E16B0
 void NiImage::LoadBinary( NiStream &stream ) {
 	NiObject::LoadBinary( stream );
 
-	NiImageLoadRecord *record = (NiImageLoadRecord *)stream.GetLoadRecord();
+	NiImage::LinkRecord *record = (NiImage::LinkRecord *)stream.GetLoadRecord();
 	NiStreamLoadBinary( stream, record->external );
 	if ( record->external ) {
 		stream.LoadCString( url );
-		stream.Unknown818680( url );
+		stream.ResolveFilePath( url );
 		record->sharedImage = stream.GetImage( url );
 		if ( !record->sharedImage ) {
 			stream.SetImage( url, this );
@@ -479,7 +492,7 @@ void NiImage::LoadBinary( NiStream &stream ) {
 		NiStreamLoadBinary( stream, record->rawLinkID );
 	}
 
-	if ( defaultMipmap ) {
+	if ( defMipmap ) {
 		AddFlags( 2 );		// the mipmap flag TestFlags( 2 ) reads
 	}
 
@@ -501,12 +514,12 @@ renderer of the image.
 void NiImage::LinkObject( NiStream &stream ) {
 	NiObject::LinkObject( stream );
 
-	NiImageLoadRecord *record = (NiImageLoadRecord *)stream.GetLoadRecord();
+	NiImage::LinkRecord *record = (NiImage::LinkRecord *)stream.GetLoadRecord();
 	if ( !record->external ) {
 		NiRawImageData *rawImage = (NiRawImageData *)stream.GetObjectFromLinkID( record->rawLinkID );
-		SetRawImageData( rawImage );
+		SetRawData( rawImage );
 	}
-	bool bResult = Unknown7E0EF0();
+	bool bResult = PreloadImage();
 	assert( bResult );
 }
 
@@ -524,12 +537,12 @@ bool NiImage::RegisterStreamables( NiStream &stream ) {
 		return false;
 	}
 
-	if ( !saveFileNames && !raw ) {
+	if ( !saveURL && !raw ) {
 		raw = new NiRawImageData;
 		assert( raw );
-		NiReadImageFile( url, raw );
+		NiImageFilter::ReadImageFile( url, raw );
 	}
-	if ( !saveFileNames || !url ) {
+	if ( !saveURL || !url ) {
 		assert( raw );
 		raw->RegisterStreamables( stream );
 	}
@@ -550,7 +563,7 @@ void NiImage::SaveBinary( NiStream &stream ) {
 	stream.SaveCString( "NiImage" );
 	NiStreamSaveBinary( stream, this );	// the link ID: AnimOnly.exe 0x40F960 (NiImage.cpp)
 
-	if ( saveFileNames && url ) {
+	if ( saveURL && url ) {
 		NiStreamSaveBinary( stream, true );
 		stream.SaveCString( url );
 	} else if ( raw ) {

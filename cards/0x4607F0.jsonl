@@ -1,3 +1,4 @@
 {"date": "2026-11-14", "kind": "try", "lane": "early-geometry", "by": "opus", "from": null, "to": 84.5, "how": "drafted from retail with the DiscData union; retail's tail is neg/xor/and 3 (always 0) where ? 3 : 0 gives neg/sbb/and", "wall": "register"}
 {"date": "2026-11-14", "kind": "score", "lane": "early-geometry", "commit": "dd37c5c621", "from": null, "to": 84.5, "status": "DIFF"}
 {"date": "2026-11-16", "kind": "score", "lane": "processor-patched", "commit": "3958838dc7", "from": 84.5, "to": 98.3, "status": "PATCHED"}
+{"date": "2026-11-22", "kind": "try", "lane": "v10-evidence", "by": "opus", "from": 98.3, "to": 98.3, "how": "1.0 CD stbc.exe has neg; sbb al, al; and eax, 3: the ternary's int arms gave sbb eax, eax; an if/return 3/return 0 per branch (char-typed constants) gives sbb al, al; our compile now equals 1.0's instruction for instruction (retail differs only at the patched 0x460867)"}

@@ -37,7 +37,7 @@ class TGObject;
 class TGUIObject;
 
 // GetObjType's value for an STSubsystemMenu.
-#define STSUBSYSTEMMENU_TYPE	0x80F3
+#define CT_ST_SUBSYSTEM_MENU	0x80F3
 
 // The events the items send when clicked (invented names).
 #define ET_SUBSYSTEM_BUTTON_CLICKED	0x8000A5
@@ -54,10 +54,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00535330 ?GetObjType@STSubsystemMenu@@UAEHXZ
-	virtual int		GetObjType( void ) { return STSUBSYSTEMMENU_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_SUBSYSTEM_MENU; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x005353b0 ?GetClassName@STSubsystemMenu@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STSubsystemMenu"; }
 	// FUNCTION: STBC 0x005353c0 ?GetSwigTypeName@STSubsystemMenu@@UAEPADXZ
@@ -78,7 +78,7 @@ public:
 
 	// STMenu
 	virtual void	Close( bool layout = true );
-	virtual void	VirtualSlot112( int state );
+	virtual void	SetStateColors( int state );
 
 	// Adds an item for each subsystem of the ship that can be targeted.
 	virtual void	VirtualSlot115( void );
@@ -121,7 +121,7 @@ STSubsystemMenu::IsTypeOf
 */
 // FUNCTION: STBC 0x00535340
 inline bool STSubsystemMenu::IsTypeOf( int type ) {
-	if ( type == STSUBSYSTEMMENU_TYPE ) {
+	if ( type == CT_ST_SUBSYSTEM_MENU ) {
 		return true;
 	}
 	return STMenu::IsTypeOf( type );

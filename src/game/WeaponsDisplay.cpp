@@ -45,8 +45,8 @@
 #include "TGModelUtils.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0054cda0 _$E555
-// FUNCTION: STBC 0x0054cdc0 _$E554
+// FUNCTION: STBC 0x0054cda0 _$E556
+// FUNCTION: STBC 0x0054cdc0 _$E555
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0054abe0 _$E32
@@ -59,10 +59,10 @@
 // FUNCTION: STBC 0x0054ac50 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0054ac60 _$E57
-// FUNCTION: STBC 0x0054ac70 _$E56
-// FUNCTION: STBC 0x0054ac80 _$E61
-// FUNCTION: STBC 0x0054ac90 _$E60
+// FUNCTION: STBC 0x0054ac60 _$E64
+// FUNCTION: STBC 0x0054ac70 _$E63
+// FUNCTION: STBC 0x0054ac80 _$E68
+// FUNCTION: STBC 0x0054ac90 _$E67
 // FUNCTION: STBC 0x0054aca0 _$E72
 // FUNCTION: STBC 0x0054acb0 _$E71
 // FUNCTION: STBC 0x0054acc0 _$E76
@@ -71,14 +71,14 @@
 // FUNCTION: STBC 0x0054acf0 _$E79
 // FUNCTION: STBC 0x0054ad00 _$E84
 // FUNCTION: STBC 0x0054ad10 _$E83
-// FUNCTION: STBC 0x0054ad20 _$E208
-// FUNCTION: STBC 0x0054ad30 _$E207
-// FUNCTION: STBC 0x0054ad40 _$E150
-// FUNCTION: STBC 0x0054ad50 _$E149
-// FUNCTION: STBC 0x0054ad60 _$E163
-// FUNCTION: STBC 0x0054ad70 _$E162
-// FUNCTION: STBC 0x0054ad80 _$E213
-// FUNCTION: STBC 0x0054ad90 _$E212
+// FUNCTION: STBC 0x0054ad20 _$E106
+// FUNCTION: STBC 0x0054ad30 _$E105
+// FUNCTION: STBC 0x0054ad40 _$E113
+// FUNCTION: STBC 0x0054ad50 _$E112
+// FUNCTION: STBC 0x0054ad60 _$E126
+// FUNCTION: STBC 0x0054ad70 _$E125
+// FUNCTION: STBC 0x0054ad80 _$E131
+// FUNCTION: STBC 0x0054ad90 _$E130
 // FUNCTION: STBC 0x0054b6c0 _$E218
 // FUNCTION: STBC 0x0054b6d0 _$E217
 // FUNCTION: STBC 0x0054b9d0 _$E222
@@ -91,14 +91,14 @@
 // FUNCTION: STBC 0x0054c5b0 _$E388
 // FUNCTION: STBC 0x0054c5c0 _$E393
 // FUNCTION: STBC 0x0054c5d0 _$E392
-// FUNCTION: STBC 0x0054c5e0 _$E108
-// FUNCTION: STBC 0x0054c5f0 _$E107
+// FUNCTION: STBC 0x0054c5e0 _$E136
+// FUNCTION: STBC 0x0054c5f0 _$E135
 // FUNCTION: STBC 0x0054c600 _$E264
 // FUNCTION: STBC 0x0054c610 _$E263
-// FUNCTION: STBC 0x0054c620 _$E271
-// FUNCTION: STBC 0x0054c630 _$E270
-// FUNCTION: STBC 0x0054c640 _$E275
-// FUNCTION: STBC 0x0054c650 _$E274
+// FUNCTION: STBC 0x0054c620 _$E268
+// FUNCTION: STBC 0x0054c630 _$E267
+// FUNCTION: STBC 0x0054c640 _$E272
+// FUNCTION: STBC 0x0054c650 _$E271
 // FUNCTION: STBC 0x0054c660 _$E279
 // FUNCTION: STBC 0x0054c670 _$E278
 // FUNCTION: STBC 0x0054c680 _$E283
@@ -125,12 +125,12 @@
 // FUNCTION: STBC 0x0054c7d0 _$E424
 // FUNCTION: STBC 0x0054c7e0 _$E429
 // FUNCTION: STBC 0x0054c7f0 _$E428
-// FUNCTION: STBC 0x0054c800 _$E113
-// FUNCTION: STBC 0x0054c810 _$E112
+// FUNCTION: STBC 0x0054c800 _$E141
+// FUNCTION: STBC 0x0054c810 _$E140
 // FUNCTION: STBC 0x0054c820 _$E433
 // FUNCTION: STBC 0x0054c830 _$E432
-// FUNCTION: STBC 0x0054c840 _$E118
-// FUNCTION: STBC 0x0054c850 _$E117
+// FUNCTION: STBC 0x0054c840 _$E146
+// FUNCTION: STBC 0x0054c850 _$E145
 // FUNCTION: STBC 0x0054c860 _$E437
 // FUNCTION: STBC 0x0054c870 _$E436
 // FUNCTION: STBC 0x0054c880 _$E441
@@ -139,42 +139,42 @@
 // FUNCTION: STBC 0x0054c8b0 _$E444
 // FUNCTION: STBC 0x0054c8c0 _$E449
 // FUNCTION: STBC 0x0054c8d0 _$E448
-// FUNCTION: STBC 0x0054c8e0 _$E127
-// FUNCTION: STBC 0x0054c8f0 _$E126
+// FUNCTION: STBC 0x0054c8e0 _$E155
+// FUNCTION: STBC 0x0054c8f0 _$E154
 // FUNCTION: STBC 0x0054c900 _$E453
 // FUNCTION: STBC 0x0054c910 _$E452
 // FUNCTION: STBC 0x0054c920 _$E457
 // FUNCTION: STBC 0x0054c930 _$E456
 // FUNCTION: STBC 0x0054c940 _$E461
 // FUNCTION: STBC 0x0054c950 _$E460
-// FUNCTION: STBC 0x0054c960 _$E133
-// FUNCTION: STBC 0x0054c970 _$E132
-// FUNCTION: STBC 0x0054c980 _$E138
-// FUNCTION: STBC 0x0054c990 _$E137
-// FUNCTION: STBC 0x0054c9a0 _$E168
-// FUNCTION: STBC 0x0054c9b0 _$E167
+// FUNCTION: STBC 0x0054c960 _$E161
+// FUNCTION: STBC 0x0054c970 _$E160
+// FUNCTION: STBC 0x0054c980 _$E166
+// FUNCTION: STBC 0x0054c990 _$E165
+// FUNCTION: STBC 0x0054c9a0 _$E176
+// FUNCTION: STBC 0x0054c9b0 _$E175
 // FUNCTION: STBC 0x0054c9c0 _$E465
 // FUNCTION: STBC 0x0054c9d0 _$E464
-// FUNCTION: STBC 0x0054c9e0 _$E173
-// FUNCTION: STBC 0x0054c9f0 _$E172
+// FUNCTION: STBC 0x0054c9e0 _$E181
+// FUNCTION: STBC 0x0054c9f0 _$E180
 // FUNCTION: STBC 0x0054ca00 _$E469
 // FUNCTION: STBC 0x0054ca10 _$E468
 // FUNCTION: STBC 0x0054ca20 _$E473
 // FUNCTION: STBC 0x0054ca30 _$E472
-// FUNCTION: STBC 0x0054ca40 _$E178
-// FUNCTION: STBC 0x0054ca50 _$E177
+// FUNCTION: STBC 0x0054ca40 _$E186
+// FUNCTION: STBC 0x0054ca50 _$E185
 // FUNCTION: STBC 0x0054ca60 _$E477
 // FUNCTION: STBC 0x0054ca70 _$E476
-// FUNCTION: STBC 0x0054ca80 _$E143
-// FUNCTION: STBC 0x0054ca90 _$E142
+// FUNCTION: STBC 0x0054ca80 _$E171
+// FUNCTION: STBC 0x0054ca90 _$E170
 // FUNCTION: STBC 0x0054caa0 _$E481
 // FUNCTION: STBC 0x0054cab0 _$E480
 // FUNCTION: STBC 0x0054cac0 _$E485
 // FUNCTION: STBC 0x0054cad0 _$E484
-// FUNCTION: STBC 0x0054cae0 _$E183
-// FUNCTION: STBC 0x0054caf0 _$E182
-// FUNCTION: STBC 0x0054cb00 _$E188
-// FUNCTION: STBC 0x0054cb10 _$E187
+// FUNCTION: STBC 0x0054cae0 _$E191
+// FUNCTION: STBC 0x0054caf0 _$E190
+// FUNCTION: STBC 0x0054cb00 _$E196
+// FUNCTION: STBC 0x0054cb10 _$E195
 // FUNCTION: STBC 0x0054cb20 _$E489
 // FUNCTION: STBC 0x0054cb30 _$E488
 // FUNCTION: STBC 0x0054cb40 _$E493
@@ -191,14 +191,14 @@
 // FUNCTION: STBC 0x0054cbf0 _$E512
 // FUNCTION: STBC 0x0054cc00 _$E517
 // FUNCTION: STBC 0x0054cc10 _$E516
-// FUNCTION: STBC 0x0054cc20 _$E193
-// FUNCTION: STBC 0x0054cc30 _$E192
+// FUNCTION: STBC 0x0054cc20 _$E201
+// FUNCTION: STBC 0x0054cc30 _$E200
 // FUNCTION: STBC 0x0054cc40 _$E521
 // FUNCTION: STBC 0x0054cc50 _$E520
-// FUNCTION: STBC 0x0054cc60 _$E198
-// FUNCTION: STBC 0x0054cc70 _$E197
-// FUNCTION: STBC 0x0054cc80 _$E203
-// FUNCTION: STBC 0x0054cc90 _$E202
+// FUNCTION: STBC 0x0054cc60 _$E206
+// FUNCTION: STBC 0x0054cc70 _$E205
+// FUNCTION: STBC 0x0054cc80 _$E211
+// FUNCTION: STBC 0x0054cc90 _$E210
 // FUNCTION: STBC 0x0054cdd0 _$E525
 // FUNCTION: STBC 0x0054cde0 _$E524
 // FUNCTION: STBC 0x0054cdf0 _$E530
@@ -244,7 +244,7 @@ The object as a WeaponsDisplay; NULL when it is none.
 */
 // FUNCTION: STBC 0x0054adf0
 WeaponsDisplay *WeaponsDisplay::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( WEAPONSDISPLAY_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_WEAPONS_DISPLAY ) ) {
 		return (WeaponsDisplay *)object;
 	}
 	return NULL;
@@ -272,7 +272,7 @@ WeaponsDisplay::IsTypeOf
 */
 // FUNCTION: STBC 0x0054af90
 bool WeaponsDisplay::IsTypeOf( int type ) {
-	if ( type == WEAPONSDISPLAY_TYPE ) {
+	if ( type == CT_WEAPONS_DISPLAY ) {
 		return true;
 	}
 	return STStylizedWindow::IsTypeOf( type );
@@ -572,8 +572,8 @@ void WeaponsDisplay::Update( TGEvent *event ) {
 		}
 	}
 	if ( event == NULL || event->GetEventType() == ET_ENTERED_SET || weaponChanged == true ) {
-		Unknown54BEE0( ship );
-		Unknown54C110( ship );
+		UpdateEnergyWeapons( ship );
+		UpdateTorpedoTubes( ship );
 		UpdateTargeting( ship );
 		Layout();
 	} else {
@@ -586,18 +586,18 @@ void WeaponsDisplay::Update( TGEvent *event ) {
 			shipID = 0;
 			icons->SetNotVisible( true );
 		} else if ( type == ET_SUBSYSTEM_STATE_CHANGED ) {
-			if ( event->GetSource()->IsTypeOf( WEAPONSYSTEM_TYPE ) ) {
+			if ( event->GetSource()->IsTypeOf( CT_WEAPON_SYSTEM ) ) {
 				TGObject *system = event->GetSource();
 				if ( system == ship->GetPhaserSystem() || system == ship->GetPulseWeaponSystem() ) {
-					Unknown54BEE0( ship );
+					UpdateEnergyWeapons( ship );
 				} else if ( system == ship->GetTorpedoSystem() ) {
-					Unknown54C110( ship );
+					UpdateTorpedoTubes( ship );
 				}
 			}
 		} else if ( type == ET_WEAPON_CHARGE_UPDATED ) {
-			Unknown54BEE0( ship );
+			UpdateEnergyWeapons( ship );
 		} else {
-			Unknown54C110( ship );
+			UpdateTorpedoTubes( ship );
 		}
 	}
 	if ( event != NULL ) {
@@ -659,7 +659,7 @@ void WeaponsDisplay::UpdateWeaponTargeting( WeaponSystem *system, TGPane *above,
 	int numWeapons = system->GetNumChildSubsystems();
 	int aboveIndex = 0;
 	int belowIndex = 0;
-	TacticalControlWindow::GetTacticalControlWindow()->SetUnknown4C( -1, 0, false );
+	TacticalControlWindow::GetTacticalControlWindow()->SetWeaponCanHit( -1, 0, false );
 	for ( int i = 0; i < numWeapons; i++ ) {
 		EnergyWeapon *weapon = EnergyWeapon::Cast( system->GetChildSubsystem( i ) );
 		if ( weapon == NULL ) {
@@ -684,21 +684,21 @@ void WeaponsDisplay::UpdateWeaponTargeting( WeaponSystem *system, TGPane *above,
 		if ( hasTarget == true ) {
 			NiPoint3 localTarget = TGModelUtils::WorldToLocalPoint( ship->GetNode(), targetPoint );
 			NiPoint3 position;
-			if ( weapon->IsTypeOf( PHASERBANK_TYPE ) ) {
+			if ( weapon->IsTypeOf( CT_PHASER_BANK ) ) {
 				float widthAngle;
 				if ( ( (PhaserBank *)weapon )->FindFiringPosition( &localTarget, &position, &widthAngle ) ) {
 					canHit = true;
 				}
-			} else if ( weapon->IsTypeOf( PULSEWEAPON_TYPE ) ) {
+			} else if ( weapon->IsTypeOf( CT_PULSE_WEAPON ) ) {
 				if ( ( (PulseWeapon *)weapon )->CanHitTarget( &targetPoint, &position ) ) {
 					canHit = true;
 				}
 			}
 			if ( canHit ) {
-				if ( weapon->IsTypeOf( PHASERBANK_TYPE ) ) {
-					TacticalControlWindow::GetTacticalControlWindow()->SetUnknown4C( 0, i, true );
-				} else if ( weapon->IsTypeOf( PULSEWEAPON_TYPE ) ) {
-					TacticalControlWindow::GetTacticalControlWindow()->SetUnknown4C( 1, i, true );
+				if ( weapon->IsTypeOf( CT_PHASER_BANK ) ) {
+					TacticalControlWindow::GetTacticalControlWindow()->SetWeaponCanHit( 0, i, true );
+				} else if ( weapon->IsTypeOf( CT_PULSE_WEAPON ) ) {
+					TacticalControlWindow::GetTacticalControlWindow()->SetWeaponCanHit( 1, i, true );
 				}
 			}
 		}
@@ -715,15 +715,15 @@ void WeaponsDisplay::UpdateWeaponTargeting( WeaponSystem *system, TGPane *above,
 
 /*
 ================
-WeaponsDisplay::Unknown54BEE0
+WeaponsDisplay::UpdateEnergyWeapons
 
 Colors the phaser and pulse weapon icons of the ship (invented name).
 ================
 */
 // FUNCTION: STBC 0x0054bee0
-void WeaponsDisplay::Unknown54BEE0( ShipClass *ship ) {
+void WeaponsDisplay::UpdateEnergyWeapons( ShipClass *ship ) {
 	TGPane *icons = TGPane::Cast( GetNthChild( 0 ) );
-	TacticalControlWindow::GetTacticalControlWindow()->SetUnknown8C( -1, 0, false );
+	TacticalControlWindow::GetTacticalControlWindow()->SetWeaponCanFire( -1, 0, false );
 
 	PhaserSystem *phasers = NULL;
 	if ( ship != NULL ) {
@@ -732,7 +732,7 @@ void WeaponsDisplay::Unknown54BEE0( ShipClass *ship ) {
 	TGPane *above = TGPane::Cast( icons->GetNthChild( 1 ) );
 	TGPane *below = TGPane::Cast( icons->GetNthChild( 7 ) );
 	if ( phasers != NULL ) {
-		Unknown54BFD0( phasers, above, below );
+		UpdateEnergyWeaponIcons( phasers, above, below );
 	}
 
 	PulseWeaponSystem *pulseWeapons = NULL;
@@ -742,13 +742,13 @@ void WeaponsDisplay::Unknown54BEE0( ShipClass *ship ) {
 	above = TGPane::Cast( icons->GetNthChild( 3 ) );
 	below = TGPane::Cast( icons->GetNthChild( 9 ) );
 	if ( pulseWeapons != NULL ) {
-		Unknown54BFD0( pulseWeapons, above, below );
+		UpdateEnergyWeaponIcons( pulseWeapons, above, below );
 	}
 }
 
 /*
 ================
-WeaponsDisplay::Unknown54BFD0
+WeaponsDisplay::UpdateEnergyWeaponIcons
 
 Colors the icon of each energy weapon of the system by its charge: the icons
 above the ship are taken from the first pane, the others from the second.
@@ -757,7 +757,7 @@ set (phasers 0, pulse weapons 1; invented description).
 ================
 */
 // FUNCTION: STBC 0x0054bfd0
-void WeaponsDisplay::Unknown54BFD0( ShipSubsystem *system, TGPane *above, TGPane *below ) {
+void WeaponsDisplay::UpdateEnergyWeaponIcons( ShipSubsystem *system, TGPane *above, TGPane *below ) {
 	int numWeapons = system->GetNumChildSubsystems();
 	int belowIndex = 0;
 	int aboveIndex = 0;
@@ -791,10 +791,10 @@ void WeaponsDisplay::Unknown54BFD0( ShipSubsystem *system, TGPane *above, TGPane
 			icon->SetColor( &tubeDisabledColor );
 		} else {
 			if ( weapon->CanFire() ) {
-				if ( weapon->IsTypeOf( PHASERBANK_TYPE ) ) {
-					TacticalControlWindow::GetTacticalControlWindow()->SetUnknown8C( 0, i, true );
-				} else if ( weapon->IsTypeOf( PULSEWEAPON_TYPE ) ) {
-					TacticalControlWindow::GetTacticalControlWindow()->SetUnknown8C( 1, i, true );
+				if ( weapon->IsTypeOf( CT_PHASER_BANK ) ) {
+					TacticalControlWindow::GetTacticalControlWindow()->SetWeaponCanFire( 0, i, true );
+				} else if ( weapon->IsTypeOf( CT_PULSE_WEAPON ) ) {
+					TacticalControlWindow::GetTacticalControlWindow()->SetWeaponCanFire( 1, i, true );
 				}
 			}
 			icon->SetColor( g_pConditionColors - (int)( charge * -19.0f ) );
@@ -804,14 +804,14 @@ void WeaponsDisplay::Unknown54BFD0( ShipSubsystem *system, TGPane *above, TGPane
 
 /*
 ================
-WeaponsDisplay::Unknown54C110
+WeaponsDisplay::UpdateTorpedoTubes
 
 Colors the torpedo tube icons by the state of the ship's tubes: destroyed, disabled,
 loaded with the torpedo system on, or not ready.
 ================
 */
 // FUNCTION: STBC 0x0054c110
-void WeaponsDisplay::Unknown54C110( ShipClass *ship ) {
+void WeaponsDisplay::UpdateTorpedoTubes( ShipClass *ship ) {
 	TGPane *tubeIcons = (TGPane *)( (TGPane *)GetNthChild( 0 ) )->GetNthChild( 0 );
 	if ( ship == NULL ) {
 		return;
@@ -848,15 +848,15 @@ void WeaponsDisplay::Unknown54C110( ShipClass *ship ) {
 
 /*
 ================
-WeaponsDisplay::Unknown54C200
+WeaponsDisplay::UpdateSpeed
 
 Writes the ship's speed into the window's name paragraph: "Speed" and the
 impulse setting, a velocity in kph, and an "R" when the ship is reversing.
-Called by TacticalControlWindow::VirtualSlot83 with the player's ship.
+Called by TacticalControlWindow::Update with the player's ship.
 ================
 */
 // FUNCTION: STBC 0x0054c200
-void WeaponsDisplay::Unknown54C200( ShipClass *ship ) {
+void WeaponsDisplay::UpdateSpeed( ShipClass *ship ) {
 	if ( ship == NULL ) {
 		return;
 	}
@@ -865,7 +865,7 @@ void WeaponsDisplay::Unknown54C200( ShipClass *ship ) {
 		return;
 	}
 
-	// kilometres per second to kph, as PlayerReticleWindow::Unknown512310 shows it
+	// kilometres per second to kph, as PlayerReticleWindow::LayOutLockBars shows it
 	int speed = (int)( UtopiaModule::ConvertGameUnitsToKilometers( ship->GetVelocity().Length() ) * 3600.0f );
 	char text[32];
 	bool reverse = false;
@@ -888,21 +888,21 @@ void WeaponsDisplay::Unknown54C200( ShipClass *ship ) {
 	TGLocalizationDatabase *database = g_kLocalizationManager.Load( "data/TGL/Bridge Menus.tgl", true );
 	caption = *database->GetString( "Speed" ) + " ";
 	if ( reverse ) {
-		caption.Unknown6F4970( database->GetString( "ReverseLetter" ) );
+		caption.AppendString( database->GetString( "ReverseLetter" ) );
 	}
-	caption.Unknown6F4970( &( TGString( text ) + TGString( " " ) + *database->GetString( "kph" ) ) );
+	caption.AppendString( &( TGString( text ) + TGString( " " ) + *database->GetString( "kph" ) ) );
 	paragraph->SetString( &caption, true );
 	g_kLocalizationManager.Unload( database );
 }
 
 /*
 ================
-WeaponsDisplay::WriteToStream
+WeaponsDisplay::Serialize
 ================
 */
 // FUNCTION: STBC 0x0054c520
-bool WeaponsDisplay::WriteToStream( TGStream *stream ) {
-	if ( !STStylizedWindow::WriteToStream( stream ) ) {
+bool WeaponsDisplay::Serialize( TGStream *stream ) {
+	if ( !STStylizedWindow::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( shipID );
@@ -912,12 +912,12 @@ bool WeaponsDisplay::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-WeaponsDisplay::ReadFromStream
+WeaponsDisplay::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x0054c560
-bool WeaponsDisplay::ReadFromStream( TGStream *stream ) {
-	if ( !STStylizedWindow::ReadFromStream( stream ) ) {
+bool WeaponsDisplay::UnSerialize( TGStream *stream ) {
+	if ( !STStylizedWindow::UnSerialize( stream ) ) {
 		return false;
 	}
 	shipID = stream->ReadID();

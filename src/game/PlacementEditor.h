@@ -41,7 +41,7 @@ class TGParagraph;
 class TGStringDialog;
 
 // GetObjType's value for a PlacementEditor.
-#define PLACEMENTEDITOR_TYPE	0x80DB
+#define CT_PLACEMENT_EDITOR	0x80DB
 
 // The menu and configuration events the placement editor handles (the
 // SWIG constants of the App module have no names for them).
@@ -246,7 +246,7 @@ PlacementEditor::GetObjType
 */
 // FUNCTION: STBC 0x00441260
 inline int PlacementEditor::GetObjType( void ) {
-	return PLACEMENTEDITOR_TYPE;
+	return CT_PLACEMENT_EDITOR;
 }
 
 /*
@@ -256,7 +256,7 @@ PlacementEditor::IsTypeOf
 */
 // FUNCTION: STBC 0x00441270
 inline bool PlacementEditor::IsTypeOf( int type ) {
-	if ( type == PLACEMENTEDITOR_TYPE ) {
+	if ( type == CT_PLACEMENT_EDITOR ) {
 		return true;
 	}
 	return Editor::IsTypeOf( type );

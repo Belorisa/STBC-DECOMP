@@ -60,7 +60,7 @@ enum backgroundEditorMenu_t {
 };
 
 // GetObjType's value for a BackgroundEditor (the SWIG constant CT_BACKGROUND_EDITOR).
-#define BACKGROUNDEDITOR_TYPE	0x80DD
+#define CT_BACKGROUND_EDITOR	0x80DD
 
 // FUNCTION: STBC 0x00441470 ??_GBackgroundEditor@@UAEPAXI@Z @game/UtopiaModule
 class BackgroundEditor : public Editor {
@@ -73,10 +73,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x004413b0 ?GetObjType@BackgroundEditor@@UAEHXZ @game/UtopiaModule
-	virtual int		GetObjType( void ) { return BACKGROUNDEDITOR_TYPE; }
+	virtual int		GetObjType( void ) { return CT_BACKGROUND_EDITOR; }
 	// FUNCTION: STBC 0x004413c0 ?IsTypeOf@BackgroundEditor@@UAE_NH@Z @game/UtopiaModule
 	virtual bool	IsTypeOf( int type ) {
-		if ( type == BACKGROUNDEDITOR_TYPE ) {
+		if ( type == CT_BACKGROUND_EDITOR ) {
 			return true;
 		}
 		return Editor::IsTypeOf( type );

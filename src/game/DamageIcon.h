@@ -9,7 +9,7 @@
 
 	0x64 bytes (the scalar deleting destructor frees through the pool of that
 	size). The vtable is 0x891A28; it overrides TGIcon's destructor,
-	GetObjType, IsTypeOf, WriteToStream, ReadFromStream, FixUpPointers,
+	GetObjType, IsTypeOf, Serialize, UnSerialize, FixUpPointers,
 	PostFixUp, the three class-name getters and GetClassHandlers.
 
 ===============================================================================
@@ -26,7 +26,7 @@ class TGStream;
 class ShipSubsystem;
 
 // GetObjType's value for a DamageIcon (the type its Cast checks).
-#define DAMAGEICON_TYPE		0x8101
+#define CT_DAMAGE_ICON		0x8101
 
 // The events the icon's timers send it (invented names); "DamageIcon::HandleExpire" and "DamageIcon::HandleBlink" handle them.
 #define ET_DAMAGE_ICON_EXPIRE	0x8000B2
@@ -36,6 +36,13 @@ class ShipSubsystem;
 // FUNCTION: STBC 0x00540700 ??_GDamageIcon@@UAEPAXI@Z
 class DamageIcon : public TGIcon {
 public:
+	// The icon numbers of the "DamageIcons" group, in the order Icons/DamageIcons.py loads the textures
+	// (its comment: "Icon numbers should match up with DamageIcon::DamageIcons enum"). The enumerator
+	// names are the texture files' (Hull.tga, ...); the prefix is invented.
+	enum DamageIcons {
+		DI_HULL, DI_IMPULSE, DI_PHASER, DI_POWER, DI_SENSOR, DI_SHIELD, DI_SYSTEM, DI_TORPEDO, DI_WARP, DI_DISRUPTOR
+	};
+
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
 	// FUNCTION: STBC 0x00558a30 ??0DamageIcon@@QAE@J@Z @game/InterfaceModule
 					DamageIcon( long id ) : TGIcon( id ) {}
@@ -47,10 +54,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00540650 ?GetObjType@DamageIcon@@UAEHXZ
-	virtual int		GetObjType( void ) { return DAMAGEICON_TYPE; }
+	virtual int		GetObjType( void ) { return CT_DAMAGE_ICON; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x005406c0 ?GetClassName@DamageIcon@@UAEPADXZ
@@ -94,7 +101,7 @@ DamageIcon::IsTypeOf
 */
 // FUNCTION: STBC 0x00540660 ?IsTypeOf@DamageIcon@@UAE_NH@Z
 inline bool DamageIcon::IsTypeOf( int type ) {
-	if ( type == DAMAGEICON_TYPE ) {
+	if ( type == CT_DAMAGE_ICON ) {
 		return true;
 	}
 	return TGIcon::IsTypeOf( type );

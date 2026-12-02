@@ -1,0 +1,4 @@
+{"date": "2026-11-15", "kind": "try", "lane": "runtimes", "by": "opus", "from": null, "to": 93.9, "how": "reconstructed from cvt.obj; sign through p (buf kept) fixed the start; stepping p++ through the exponent digits dropped to 49.7, *(p+1..4) gives 93.9: rest is ebx=0/esi/edi allocation", "wall": "register"}
+{"date": "2026-11-15", "kind": "score", "lane": "runtimes", "commit": "af376c1efd", "from": null, "to": 93.9, "status": "DIFF"}
+{"date": "2026-11-15", "kind": "try", "lane": "runtimes2", "by": "opus", "from": 93.9, "to": 100.0, "how": "the VS cvt.c shape: p++ to the exponent sign before the zero test, p++ before each digit, *++p += exp for the units: matches (the earlier *(p+1..4) spelling was 93.9); /Oa on cvt also closed it but broke _cftof2"}
+{"date": "2026-11-15", "kind": "score", "lane": "runtimes2", "commit": "1c20460a22", "from": 93.9, "to": 100.0, "status": "MATCH"}

@@ -11,6 +11,7 @@
 
 #include "TGAnimationManagerClass.h"
 #include "NiFile.h"
+#include "NiSystem.h"
 #include "TGStream.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>)
@@ -85,14 +86,14 @@ the name is taken or there is no node.
 */
 // FUNCTION: STBC 0x006c80a0 ?MapDefaultAnimation@TGAnimationManagerClass@@QAEHPAVNiNode@@PAD@Z
 int TGAnimationManagerClass::MapDefaultAnimation( NiNode *node, char *name ) {
-	if ( animations.Get( name ) != NULL ) {
+	if ( animations.GetItem( name ) != NULL ) {
 		return 0;
 	}
 	if ( node == NULL ) {
 		return 0;
 	}
 	TGAnimationEntry *entry = new TGAnimationEntry( name );
-	entry->Unknown6CAAE0( node );
+	entry->LoadFromNode( node );
 	animations.Insert( entry );
 	return 1;
 }
@@ -107,10 +108,10 @@ when the name is taken, the file is missing or cannot be read.
 */
 // FUNCTION: STBC 0x006c8290 ?LoadAnimation@TGAnimationManagerClass@@QAEHPAD0@Z
 int TGAnimationManagerClass::LoadAnimation( char *file, char *name ) {
-	if ( animations.Get( name ) != NULL ) {
+	if ( animations.GetItem( name ) != NULL ) {
 		return 0;
 	}
-	if ( NiFile::Access( file, 0 ) ) {
+	if ( NiAccess( file, 0 ) ) {
 		return 0;
 	}
 	TGAnimationEntry *entry = new TGAnimationEntry( name );
@@ -147,11 +148,11 @@ TGAnimationManagerClass::UseAnimation
 */
 // FUNCTION: STBC 0x006c8730 ?UseAnimation@TGAnimationManagerClass@@QAEHPAVTGAnimBlender@@PAD_NMM@Z
 int TGAnimationManagerClass::UseAnimation( TGAnimBlender *blender, char *name, bool unknown, float start, float end ) {
-	TGAnimationEntry *entry = animations.Get( name );
+	TGAnimationEntry *entry = animations.GetItem( name );
 	if ( entry == NULL ) {
 		return 0;
 	}
-	return entry->Unknown6CB200( blender, unknown, start, end );
+	return entry->UseAnimation( blender, unknown, start, end );
 }
 
 /*
@@ -161,11 +162,11 @@ TGAnimationManagerClass::BlendAnimation
 */
 // FUNCTION: STBC 0x006c87e0 ?BlendAnimation@TGAnimationManagerClass@@QAEHPAVTGAnimBlender@@MM_N11PAD@Z
 int TGAnimationManagerClass::BlendAnimation( TGAnimBlender *blender, float unknown, float unknown2, bool flag, bool flag2, bool flag3, char *name ) {
-	TGAnimationEntry *entry = animations.Get( name );
+	TGAnimationEntry *entry = animations.GetItem( name );
 	if ( entry == NULL ) {
 		return 0;
 	}
-	return entry->Unknown6CB450( blender, unknown, unknown2, flag, flag2, flag3, name );
+	return entry->BlendAnimation( blender, unknown, unknown2, flag, flag2, flag3, name );
 }
 
 /*
@@ -175,11 +176,11 @@ TGAnimationManagerClass::UseDefault
 */
 // FUNCTION: STBC 0x006c88a0 ?UseDefault@TGAnimationManagerClass@@QAEHPAVTGAnimBlender@@PAD@Z
 int TGAnimationManagerClass::UseDefault( TGAnimBlender *blender, char *name ) {
-	TGAnimationEntry *entry = animations.Get( name );
+	TGAnimationEntry *entry = animations.GetItem( name );
 	if ( entry == NULL ) {
 		return 0;
 	}
-	return entry->Unknown6CBD80( blender );
+	return entry->UseDefault( blender );
 }
 
 /*
@@ -191,7 +192,7 @@ The length of the animation in seconds; 0 when it is not loaded.
 */
 // FUNCTION: STBC 0x006c8940 ?GetAnimationLength@TGAnimationManagerClass@@QAEMPAD@Z
 float TGAnimationManagerClass::GetAnimationLength( char *name ) {
-	TGAnimationEntry *entry = animations.Get( name );
+	TGAnimationEntry *entry = animations.GetItem( name );
 	if ( entry == NULL ) {
 		return 0.0f;
 	}
@@ -205,7 +206,7 @@ TGAnimationManagerClass::IsLoaded
 */
 // FUNCTION: STBC 0x006c89e0 ?IsLoaded@TGAnimationManagerClass@@QAE_NPAD@Z
 bool TGAnimationManagerClass::IsLoaded( char *name ) {
-	if ( animations.Get( name ) == NULL ) {
+	if ( animations.GetItem( name ) == NULL ) {
 		return false;
 	}
 	return true;
@@ -218,11 +219,11 @@ TGAnimationManagerClass::PositionUsingAnimation
 */
 // FUNCTION: STBC 0x006c8a80 ?PositionUsingAnimation@TGAnimationManagerClass@@QAEHPAVTGAnimBlender@@PAD@Z
 int TGAnimationManagerClass::PositionUsingAnimation( TGAnimBlender *blender, char *name ) {
-	TGAnimationEntry *entry = animations.Get( name );
+	TGAnimationEntry *entry = animations.GetItem( name );
 	if ( entry == NULL ) {
 		return 0;
 	}
-	return entry->Unknown6CC400( blender );
+	return entry->PositionUsingAnimation( blender );
 }
 
 /*
@@ -235,7 +236,7 @@ not loaded.
 */
 // FUNCTION: STBC 0x006c8b20
 int TGAnimationManagerClass::GetAnimationType( char *name ) {
-	TGAnimationEntry *entry = animations.Get( name );
+	TGAnimationEntry *entry = animations.GetItem( name );
 	if ( entry == NULL ) {
 		return SAT_NORMAL;
 	}
@@ -247,39 +248,39 @@ int TGAnimationManagerClass::GetAnimationType( char *name ) {
 
 /*
 ================
-TGAnimationManagerClass::WriteToStream
+TGAnimationManagerClass::Serialize
 
 Writes the number of animations, then each one's name and file. The name is
 invented, after the other managers'.
 ================
 */
 // FUNCTION: STBC 0x006c8bd0
-bool TGAnimationManagerClass::WriteToStream( TGStream *stream ) {
+bool TGAnimationManagerClass::Serialize( TGStream *stream ) {
 	int count = animations.GetCount();
 	TGAnimationEntry **entries = animations.GetItems();
 	stream->WriteInt( count );
 	for ( int i = 0; i < count; i++ ) {
-		stream->VirtualSlot11( entries[i]->GetName() );
+		stream->WriteAllocatedString( entries[i]->GetName() );
 		char *file;
 		files.GetAt( entries[i]->GetName(), file );
-		stream->VirtualSlot11( file );
+		stream->WriteAllocatedString( file );
 	}
 	return true;
 }
 
 /*
 ================
-TGAnimationManagerClass::ReadFromStream
+TGAnimationManagerClass::UnSerialize
 
-Loads the animations WriteToStream wrote from their files again. The name
+Loads the animations Serialize wrote from their files again. The name
 is invented, after the other managers'.
 ================
 */
 // FUNCTION: STBC 0x006c8c70
-bool TGAnimationManagerClass::ReadFromStream( TGStream *stream ) {
+bool TGAnimationManagerClass::UnSerialize( TGStream *stream ) {
 	for ( int count = stream->ReadInt(); count > 0; count-- ) {
-		char *name = stream->VirtualSlot10( -1 );
-		char *file = stream->VirtualSlot10( -1 );
+		char *name = stream->ReadAllocatedString( -1 );
+		char *file = stream->ReadAllocatedString( -1 );
 		LoadAnimation( file, name );
 		delete file;	// BUG: the name read is never freed
 	}

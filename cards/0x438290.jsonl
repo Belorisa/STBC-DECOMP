@@ -4,3 +4,6 @@
 {"date": "2026-11-16", "kind": "try", "lane": "structure-finish", "by": "opus", "from": 91.2, "to": 91.2, "how": "Rename only: NiCamera::Unknown7E7F70 is now NiCamera::Clear (Gamebryo lineage, BSim 1.00); bytes unchanged"}
 {"date": "2026-11-18", "kind": "try", "lane": "operand-order-2", "by": "opus", "from": 91.2, "to": 91.2, "how": "operand triage: no commutative operand pair differs; the diff is a control-flow difference first", "wall": "control-flow", "group": "operand-order"}
 {"date": "2026-11-21", "kind": "try", "lane": "wrappers", "by": "opus", "from": 91.2, "to": 91.2, "how": "Ni3DDeviceDesc::GetName() for the device name copy (the accessor at every const use): byte-neutral, 91.2"}
+{"date": "2026-11-25", "kind": "try", "lane": "d3d-names", "by": "opus", "from": 91.2, "to": 91.2, "how": "rename only: renderer classes/members take DamageTool.exe's names (lane/d3d-names); score unchanged"}
+{"date": "2026-11-29", "kind": "try", "lane": "rename-damagetool", "by": "opus", "from": 91.2, "to": 91.2, "how": "rename lane: DamageTool.exe's names, access or class for this function or its callees/members (byte-neutral rename, score unchanged); no matching attempt"}
+{"date": "2026-12-02", "kind": "rename", "lane": "names-app-ui", "by": "opus", "from": 91.2, "to": 91.2, "how": "NiApplication hardware/stencil/multitexture/rendererDialog (were unknown2D/2E/30/31)"}

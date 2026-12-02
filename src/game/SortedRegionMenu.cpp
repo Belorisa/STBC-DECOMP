@@ -32,14 +32,14 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00518ac0 _$E537
-// FUNCTION: STBC 0x00518ae0 _$E536
+// FUNCTION: STBC 0x00518ac0 _$E538
+// FUNCTION: STBC 0x00518ae0 _$E537
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005169a0 _$E33
-// FUNCTION: STBC 0x005169b0 _$E32
-// FUNCTION: STBC 0x005169c0 _$E37
-// FUNCTION: STBC 0x005169d0 _$E36
+// FUNCTION: STBC 0x005169a0 _$E40
+// FUNCTION: STBC 0x005169b0 _$E39
+// FUNCTION: STBC 0x005169c0 _$E44
+// FUNCTION: STBC 0x005169d0 _$E43
 // FUNCTION: STBC 0x005169e0 _$E48
 // FUNCTION: STBC 0x005169f0 _$E47
 // FUNCTION: STBC 0x00516a00 _$E52
@@ -48,14 +48,14 @@
 // FUNCTION: STBC 0x00516a30 _$E55
 // FUNCTION: STBC 0x00516a40 _$E60
 // FUNCTION: STBC 0x00516a50 _$E59
-// FUNCTION: STBC 0x00516a60 _$E184
-// FUNCTION: STBC 0x00516a70 _$E183
-// FUNCTION: STBC 0x005182d0 _$E126
-// FUNCTION: STBC 0x005182e0 _$E125
-// FUNCTION: STBC 0x005182f0 _$E139
-// FUNCTION: STBC 0x00518300 _$E138
-// FUNCTION: STBC 0x00518310 _$E189
-// FUNCTION: STBC 0x00518320 _$E188
+// FUNCTION: STBC 0x00516a60 _$E82
+// FUNCTION: STBC 0x00516a70 _$E81
+// FUNCTION: STBC 0x005182d0 _$E89
+// FUNCTION: STBC 0x005182e0 _$E88
+// FUNCTION: STBC 0x005182f0 _$E102
+// FUNCTION: STBC 0x00518300 _$E101
+// FUNCTION: STBC 0x00518310 _$E107
+// FUNCTION: STBC 0x00518320 _$E106
 // FUNCTION: STBC 0x00518330 _$E194
 // FUNCTION: STBC 0x00518340 _$E193
 // FUNCTION: STBC 0x00518350 _$E198
@@ -68,14 +68,14 @@
 // FUNCTION: STBC 0x005183c0 _$E366
 // FUNCTION: STBC 0x005183d0 _$E371
 // FUNCTION: STBC 0x005183e0 _$E370
-// FUNCTION: STBC 0x005183f0 _$E84
-// FUNCTION: STBC 0x00518400 _$E83
+// FUNCTION: STBC 0x005183f0 _$E112
+// FUNCTION: STBC 0x00518400 _$E111
 // FUNCTION: STBC 0x00518410 _$E307
 // FUNCTION: STBC 0x00518420 _$E306
-// FUNCTION: STBC 0x00518430 _$E314
-// FUNCTION: STBC 0x00518440 _$E313
-// FUNCTION: STBC 0x00518450 _$E318
-// FUNCTION: STBC 0x00518460 _$E317
+// FUNCTION: STBC 0x00518430 _$E311
+// FUNCTION: STBC 0x00518440 _$E310
+// FUNCTION: STBC 0x00518450 _$E315
+// FUNCTION: STBC 0x00518460 _$E314
 // FUNCTION: STBC 0x00518470 _$E322
 // FUNCTION: STBC 0x00518480 _$E321
 // FUNCTION: STBC 0x00518490 _$E326
@@ -102,12 +102,12 @@
 // FUNCTION: STBC 0x005185e0 _$E406
 // FUNCTION: STBC 0x005185f0 _$E411
 // FUNCTION: STBC 0x00518600 _$E410
-// FUNCTION: STBC 0x00518610 _$E89
-// FUNCTION: STBC 0x00518620 _$E88
+// FUNCTION: STBC 0x00518610 _$E117
+// FUNCTION: STBC 0x00518620 _$E116
 // FUNCTION: STBC 0x00518630 _$E415
 // FUNCTION: STBC 0x00518640 _$E414
-// FUNCTION: STBC 0x00518650 _$E94
-// FUNCTION: STBC 0x00518660 _$E93
+// FUNCTION: STBC 0x00518650 _$E122
+// FUNCTION: STBC 0x00518660 _$E121
 // FUNCTION: STBC 0x00518670 _$E419
 // FUNCTION: STBC 0x00518680 _$E418
 // FUNCTION: STBC 0x00518690 _$E423
@@ -116,42 +116,42 @@
 // FUNCTION: STBC 0x005186c0 _$E426
 // FUNCTION: STBC 0x005186d0 _$E431
 // FUNCTION: STBC 0x005186e0 _$E430
-// FUNCTION: STBC 0x005186f0 _$E103
-// FUNCTION: STBC 0x00518700 _$E102
+// FUNCTION: STBC 0x005186f0 _$E131
+// FUNCTION: STBC 0x00518700 _$E130
 // FUNCTION: STBC 0x00518710 _$E435
 // FUNCTION: STBC 0x00518720 _$E434
 // FUNCTION: STBC 0x00518730 _$E439
 // FUNCTION: STBC 0x00518740 _$E438
 // FUNCTION: STBC 0x00518750 _$E443
 // FUNCTION: STBC 0x00518760 _$E442
-// FUNCTION: STBC 0x00518770 _$E109
-// FUNCTION: STBC 0x00518780 _$E108
-// FUNCTION: STBC 0x00518790 _$E114
-// FUNCTION: STBC 0x005187a0 _$E113
-// FUNCTION: STBC 0x005187b0 _$E144
-// FUNCTION: STBC 0x005187c0 _$E143
+// FUNCTION: STBC 0x00518770 _$E137
+// FUNCTION: STBC 0x00518780 _$E136
+// FUNCTION: STBC 0x00518790 _$E142
+// FUNCTION: STBC 0x005187a0 _$E141
+// FUNCTION: STBC 0x005187b0 _$E152
+// FUNCTION: STBC 0x005187c0 _$E151
 // FUNCTION: STBC 0x005187d0 _$E447
 // FUNCTION: STBC 0x005187e0 _$E446
-// FUNCTION: STBC 0x005187f0 _$E149
-// FUNCTION: STBC 0x00518800 _$E148
+// FUNCTION: STBC 0x005187f0 _$E157
+// FUNCTION: STBC 0x00518800 _$E156
 // FUNCTION: STBC 0x00518810 _$E451
 // FUNCTION: STBC 0x00518820 _$E450
 // FUNCTION: STBC 0x00518830 _$E455
 // FUNCTION: STBC 0x00518840 _$E454
-// FUNCTION: STBC 0x00518850 _$E154
-// FUNCTION: STBC 0x00518860 _$E153
+// FUNCTION: STBC 0x00518850 _$E162
+// FUNCTION: STBC 0x00518860 _$E161
 // FUNCTION: STBC 0x00518870 _$E459
 // FUNCTION: STBC 0x00518880 _$E458
-// FUNCTION: STBC 0x00518890 _$E119
-// FUNCTION: STBC 0x005188a0 _$E118
+// FUNCTION: STBC 0x00518890 _$E147
+// FUNCTION: STBC 0x005188a0 _$E146
 // FUNCTION: STBC 0x005188b0 _$E463
 // FUNCTION: STBC 0x005188c0 _$E462
 // FUNCTION: STBC 0x005188d0 _$E467
 // FUNCTION: STBC 0x005188e0 _$E466
-// FUNCTION: STBC 0x005188f0 _$E159
-// FUNCTION: STBC 0x00518900 _$E158
-// FUNCTION: STBC 0x00518910 _$E164
-// FUNCTION: STBC 0x00518920 _$E163
+// FUNCTION: STBC 0x005188f0 _$E167
+// FUNCTION: STBC 0x00518900 _$E166
+// FUNCTION: STBC 0x00518910 _$E172
+// FUNCTION: STBC 0x00518920 _$E171
 // FUNCTION: STBC 0x00518930 _$E471
 // FUNCTION: STBC 0x00518940 _$E470
 // FUNCTION: STBC 0x00518950 _$E475
@@ -168,14 +168,14 @@
 // FUNCTION: STBC 0x00518a00 _$E494
 // FUNCTION: STBC 0x00518a10 _$E499
 // FUNCTION: STBC 0x00518a20 _$E498
-// FUNCTION: STBC 0x00518a30 _$E169
-// FUNCTION: STBC 0x00518a40 _$E168
+// FUNCTION: STBC 0x00518a30 _$E177
+// FUNCTION: STBC 0x00518a40 _$E176
 // FUNCTION: STBC 0x00518a50 _$E503
 // FUNCTION: STBC 0x00518a60 _$E502
-// FUNCTION: STBC 0x00518a70 _$E174
-// FUNCTION: STBC 0x00518a80 _$E173
-// FUNCTION: STBC 0x00518a90 _$E179
-// FUNCTION: STBC 0x00518aa0 _$E178
+// FUNCTION: STBC 0x00518a70 _$E182
+// FUNCTION: STBC 0x00518a80 _$E181
+// FUNCTION: STBC 0x00518a90 _$E187
+// FUNCTION: STBC 0x00518aa0 _$E186
 // FUNCTION: STBC 0x00518b00 _$E507
 // FUNCTION: STBC 0x00518b10 _$E506
 // FUNCTION: STBC 0x00518b20 _$E512
@@ -192,7 +192,7 @@ The object as a SortedRegionMenu; NULL when it is none.
 */
 // FUNCTION: STBC 0x00516AD0
 SortedRegionMenu *SortedRegionMenu::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( SORTEDREGIONMENU_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_SORTED_REGION_MENU ) ) {
 		return (SortedRegionMenu *)object;
 	}
 	return NULL;
@@ -250,7 +250,7 @@ SortedRegionMenu::SortedRegionMenu( TGString *name, char *region, char *placemen
 	missionName = NULL;
 	placementName = NULL;
 	useLargeLoadingScreen = false;
-	unknown6D = false;
+	holdsPlayerSet = false;
 	if ( region != NULL ) {
 		SetRegionName( region );
 	}
@@ -258,10 +258,10 @@ SortedRegionMenu::SortedRegionMenu( TGString *name, char *region, char *placemen
 	SetNotOpenable();
 
 	char *iconGroup = GraphicsModeInfo::GetCurrentMode()->GetLcarsString();
-	unknown70 = new TGIcon( iconGroup, 700, NULL );
-	unknown70->SetColor( &g_kLeftSeparatorColor );
-	unknown74 = new TGIcon( iconGroup, 700, NULL );
-	unknown74->SetColor( &g_kLeftSeparatorColor );
+	topSeparator = new TGIcon( iconGroup, 700, NULL );
+	topSeparator->SetColor( &g_kLeftSeparatorColor );
+	missionSeparator = new TGIcon( iconGroup, 700, NULL );
+	missionSeparator->SetColor( &g_kLeftSeparatorColor );
 
 	if ( setCourseMenu == NULL ) {
 		setCourseMenu = this;
@@ -285,7 +285,7 @@ SortedRegionMenu::SortedRegionMenu( char *name, char *region, char *placement ) 
 	missionName = NULL;
 	placementName = NULL;
 	useLargeLoadingScreen = false;
-	unknown6D = false;
+	holdsPlayerSet = false;
 	if ( region != NULL ) {
 		SetRegionName( region );
 	}
@@ -293,10 +293,10 @@ SortedRegionMenu::SortedRegionMenu( char *name, char *region, char *placement ) 
 	SetNotOpenable();
 
 	char *iconGroup = GraphicsModeInfo::GetCurrentMode()->GetLcarsString();
-	unknown70 = new TGIcon( iconGroup, 700, NULL );
-	unknown70->SetColor( &g_kLeftSeparatorColor );
-	unknown74 = new TGIcon( iconGroup, 700, NULL );
-	unknown74->SetColor( &g_kLeftSeparatorColor );
+	topSeparator = new TGIcon( iconGroup, 700, NULL );
+	topSeparator->SetColor( &g_kLeftSeparatorColor );
+	missionSeparator = new TGIcon( iconGroup, 700, NULL );
+	missionSeparator->SetColor( &g_kLeftSeparatorColor );
 
 	if ( setCourseMenu == NULL ) {
 		setCourseMenu = this;
@@ -312,9 +312,9 @@ SortedRegionMenu::~SortedRegionMenu
 */
 // FUNCTION: STBC 0x00517130 ??1SortedRegionMenu@@UAE@XZ
 SortedRegionMenu::~SortedRegionMenu( void ) {
-	Unknown517C60();
-	delete unknown70;
-	delete unknown74;
+	RemoveSeparators();
+	delete topSeparator;
+	delete missionSeparator;
 	if ( regionName != NULL ) {
 		delete regionName;
 	}
@@ -352,7 +352,7 @@ the same name. Anything else is inserted as a menu does.
 */
 // FUNCTION: STBC 0x00517200 ?InsertChild@SortedRegionMenu@@UAEXHPAVTGUIObject@@MM_N@Z
 void SortedRegionMenu::InsertChild( int index, TGUIObject *child, float x, float y, bool layout ) {
-	if ( !child->IsTypeOf( SORTEDREGIONMENU_TYPE ) ) {
+	if ( !child->IsTypeOf( CT_SORTED_REGION_MENU ) ) {
 		STMenu::InsertChild( index, child, x, y, layout );
 		return;
 	}
@@ -363,7 +363,7 @@ void SortedRegionMenu::InsertChild( int index, TGUIObject *child, float x, float
 	int i;
 	for ( i = 0; i < GetNumChildren(); i++ ) {
 		TGUIObject *existing = GetNthChild( i );
-		if ( existing->IsTypeOf( SORTEDREGIONMENU_TYPE ) ) {
+		if ( existing->IsTypeOf( CT_SORTED_REGION_MENU ) ) {
 			( (SortedRegionMenu *)existing )->GetName( &otherName );
 			if ( name.Compare( &otherName, false ) == 0 ) {
 				RemoveChild( existing, false );
@@ -373,7 +373,7 @@ void SortedRegionMenu::InsertChild( int index, TGUIObject *child, float x, float
 	}
 	for ( i = 0; i < GetNumChildren(); i++ ) {
 		TGUIObject *existing = GetNthChild( i );
-		if ( existing->IsTypeOf( SORTEDREGIONMENU_TYPE ) ) {
+		if ( existing->IsTypeOf( CT_SORTED_REGION_MENU ) ) {
 			int order = region->Compare( (SortedRegionMenu *)existing );
 			if ( order < 0 ) {
 				index = i;
@@ -412,10 +412,10 @@ int SortedRegionMenu::Compare( SortedRegionMenu *other ) {
 	if ( result == 0 ) {
 		return 0;
 	}
-	if ( unknown6D ) {
+	if ( holdsPlayerSet ) {
 		return -1;
 	}
-	if ( other->unknown6D ) {
+	if ( other->holdsPlayerSet ) {
 		return 1;
 	}
 	if ( missionName != NULL && other->missionName == NULL ) {
@@ -472,7 +472,7 @@ void SortedRegionMenu::SendActivationEvent( void ) {
 		}
 	}
 	Close( true );
-	VirtualSlot115();
+	CloseParentRegions();
 	STMenu::SendActivationEvent();
 }
 
@@ -489,7 +489,7 @@ void SortedRegionMenu::SetWarpToHere( void ) {
 	warpButton->SetDestination( regionName, missionName, placementName, episodeName, id );
 	warpButton->SetUseLargeLoadingScreen( useLargeLoadingScreen );
 	if ( setCourseMenu != NULL ) {
-		setCourseMenu->Unknown517A00();
+		setCourseMenu->ArrangeChildren();
 	}
 }
 
@@ -500,27 +500,27 @@ SortedRegionMenu::Open
 */
 // FUNCTION: STBC 0x005176f0 ?Open@SortedRegionMenu@@UAEX_N@Z
 void SortedRegionMenu::Open( bool layout ) {
-	Unknown517A00();
+	ArrangeChildren();
 	STMenu::Open( layout );
 }
 
 /*
 ================
-SortedRegionMenu::VirtualSlot115
+SortedRegionMenu::CloseParentRegions
 
 Clears the menu's info and closes the ancestors that are region menus.
 ================
 */
-// FUNCTION: STBC 0x00517710 ?VirtualSlot115@SortedRegionMenu@@UAEXXZ
-void SortedRegionMenu::VirtualSlot115( void ) {
-	Unknown517C60();
+// FUNCTION: STBC 0x00517710 ?CloseParentRegions@SortedRegionMenu@@UAEXXZ
+void SortedRegionMenu::CloseParentRegions( void ) {
+	RemoveSeparators();
 	TGPane *pane = parent;
 	if ( pane != NULL ) {
 		pane->SetNotExclusive( false );
 		TGPane *grandparent = pane->GetParent();
-		if ( grandparent != NULL && grandparent->IsTypeOf( SORTEDREGIONMENU_TYPE ) ) {
+		if ( grandparent != NULL && grandparent->IsTypeOf( CT_SORTED_REGION_MENU ) ) {
 			( (SortedRegionMenu *)grandparent )->Close( false );
-			( (SortedRegionMenu *)grandparent )->VirtualSlot115();
+			( (SortedRegionMenu *)grandparent )->CloseParentRegions();
 		}
 	}
 }
@@ -613,7 +613,7 @@ void SortedRegionMenu::SetPlacementName( char *string ) {
 
 /*
 ================
-SortedRegionMenu::Unknown517A00
+SortedRegionMenu::ArrangeChildren
 
 Puts the menu's children in order after a change: the child the warp button
 goes to is chosen and focused, the first child follows the menu's openable
@@ -623,14 +623,14 @@ regions below are arranged the same way.
 ================
 */
 // FUNCTION: STBC 0x00517a00
-void SortedRegionMenu::Unknown517A00( void ) {
-	Unknown517C60();
+void SortedRegionMenu::ArrangeChildren( void ) {
+	RemoveSeparators();
 
 	int regionCount = 0;
 	int i;
 	for ( i = 0; i < GetNumChildren(); i++ ) {
 		TGUIObject *child = GetNthChild( i );
-		if ( child->IsTypeOf( SORTEDREGIONMENU_TYPE ) ) {
+		if ( child->IsTypeOf( CT_SORTED_REGION_MENU ) ) {
 			regionCount++;
 			( (STMenu *)child )->SetChosen( false, true );
 		}
@@ -647,10 +647,10 @@ void SortedRegionMenu::Unknown517A00( void ) {
 			if ( region != NULL ) {
 				if ( !region->IsOpenable() ) {
 					region->SetDisabled( true );
-					region->Unknown5273F0();
+					region->UpdateStateColors();
 				} else {
 					child->SetEnabled( true );
-					region->Unknown5273F0();
+					region->UpdateStateColors();
 				}
 			}
 		} else {
@@ -659,14 +659,14 @@ void SortedRegionMenu::Unknown517A00( void ) {
 	}
 
 	if ( regionCount > 1 && IsOpenable() ) {
-		unknown70->Resize( GetWidth(), unknown70->GetHeight(), false );
-		unknown74->Resize( GetWidth(), unknown74->GetHeight(), false );
-		InsertChild( 1, unknown70, 0.0f, 0.0f, false );
+		topSeparator->Resize( GetWidth(), topSeparator->GetHeight(), false );
+		missionSeparator->Resize( GetWidth(), missionSeparator->GetHeight(), false );
+		InsertChild( 1, topSeparator, 0.0f, 0.0f, false );
 		for ( int j = 2; j < GetNumChildren() - 1; j++ ) {
 			TGUIObject *child = GetNthChild( j );
-			if ( child->IsTypeOf( SORTEDREGIONMENU_TYPE ) && ( (SortedRegionMenu *)child )->missionName == NULL ) {
+			if ( child->IsTypeOf( CT_SORTED_REGION_MENU ) && ( (SortedRegionMenu *)child )->missionName == NULL ) {
 				if ( j > 2 ) {
-					InsertChild( j, unknown74, 0.0f, 0.0f, false );
+					InsertChild( j, missionSeparator, 0.0f, 0.0f, false );
 				}
 				break;
 			}
@@ -676,7 +676,7 @@ void SortedRegionMenu::Unknown517A00( void ) {
 	for ( i = 0; i < GetNumChildren(); i++ ) {
 		SortedRegionMenu *region = Cast( GetNthChild( i ) );
 		if ( region != NULL && region->IsOpened() ) {
-			region->Unknown517A00();
+			region->ArrangeChildren();
 		}
 	}
 
@@ -690,15 +690,15 @@ void SortedRegionMenu::Unknown517A00( void ) {
 
 /*
 ================
-SortedRegionMenu::Unknown517C60
+SortedRegionMenu::RemoveSeparators
 
 Takes the two separator icons out of the menu (they stay owned by it).
 ================
 */
 // FUNCTION: STBC 0x00517c60
-void SortedRegionMenu::Unknown517C60( void ) {
-	RemoveChild( unknown70, false );
-	RemoveChild( unknown74, false );
+void SortedRegionMenu::RemoveSeparators( void ) {
+	RemoveChild( topSeparator, false );
+	RemoveChild( missionSeparator, false );
 }
 
 /*
@@ -715,7 +715,7 @@ SetClass *SortedRegionMenu::InitializeAllSets( void ) {
 	SetClass *set = NULL;
 	for ( int i = 0; i < GetNumChildren(); i++ ) {
 		SortedRegionMenu *child = (SortedRegionMenu *)GetNthChild( i );
-		if ( child->IsTypeOf( SORTEDREGIONMENU_TYPE ) ) {
+		if ( child->IsTypeOf( CT_SORTED_REGION_MENU ) ) {
 			char *module = child->regionName;
 			if ( module != NULL ) {
 				PyObject *result;
@@ -772,28 +772,28 @@ void SortedRegionMenu::SetPlayerHandler( TGEvent *event ) {
 
 /*
 ================
-SortedRegionMenu::Unknown517E80
+SortedRegionMenu::BringSetToFront
 
 Finds the region whose name holds the set name, moving each menu on the way
-to the front, and flags the ones on the way (unknown6D).
+to the front, and flags the ones on the way (holdsPlayerSet).
 ================
 */
 // FUNCTION: STBC 0x00517e80
-bool SortedRegionMenu::Unknown517E80( char *setName ) {
+bool SortedRegionMenu::BringSetToFront( char *setName ) {
 	SetNotOpenable();
-	unknown6D = false;
+	holdsPlayerSet = false;
 	if ( GetNumChildren() <= 0 ) {
 		if ( regionName != NULL && strstr( regionName, setName ) != NULL ) {
-			unknown6D = true;
+			holdsPlayerSet = true;
 			return true;
 		}
 	} else {
 		for ( int i = 0; i < GetNumChildren(); i++ ) {
 			TGUIObject *child = GetNthChild( i );
-			if ( child->IsTypeOf( SORTEDREGIONMENU_TYPE ) ) {
+			if ( child->IsTypeOf( CT_SORTED_REGION_MENU ) ) {
 				SortedRegionMenu *region = (SortedRegionMenu *)child;
-				if ( region->Unknown517E80( setName ) ) {
-					unknown6D = true;
+				if ( region->BringSetToFront( setName ) ) {
+					holdsPlayerSet = true;
 					RemoveChild( child, false );
 					STMenu::InsertChild( 0, child, 0.0f, 0.0f, false );
 					SetOpenable();
@@ -822,10 +822,10 @@ void SortedRegionMenu::PlayerShipMovedHandler( TGEvent *event ) {
 	ShipClass *player = Game::GetCurrentPlayer();
 	if ( player != NULL && ( event == NULL || player == (ShipClass *)event->GetDestination() ) ) {
 		if ( player->GetContainingSet() != NULL ) {
-			setCourseMenu->Unknown517E80( player->GetContainingSet()->GetName() );
+			setCourseMenu->BringSetToFront( player->GetContainingSet()->GetName() );
 		}
 		setCourseMenu->SetOpenable();
-		setCourseMenu->Unknown517A00();
+		setCourseMenu->ArrangeChildren();
 		if ( event != NULL ) {
 			event->GetDestination()->CallNextHandler( event );
 		}
@@ -848,7 +848,7 @@ void SortedRegionMenu::ClearInfo( void ) {
 	int numChildren = GetNumChildren();
 	for ( int i = 0; i < numChildren; i++ ) {
 		TGUIObject *child = GetNthChild( i );
-		if ( child->IsTypeOf( SORTEDREGIONMENU_TYPE ) ) {
+		if ( child->IsTypeOf( CT_SORTED_REGION_MENU ) ) {
 			( (SortedRegionMenu *)child )->ClearInfo();
 		}
 	}
@@ -864,8 +864,8 @@ Takes the set course menu's two children out and kills the rest.
 // FUNCTION: STBC 0x00518050
 void SortedRegionMenu::ClearSetCourseMenu( void ) {
 	if ( setCourseMenu != NULL ) {
-		setCourseMenu->RemoveChild( setCourseMenu->unknown70, false );
-		setCourseMenu->RemoveChild( setCourseMenu->unknown74, false );
+		setCourseMenu->RemoveChild( setCourseMenu->topSeparator, false );
+		setCourseMenu->RemoveChild( setCourseMenu->missionSeparator, false );
 		setCourseMenu->KillChildren();
 	}
 }
@@ -936,56 +936,56 @@ void SortedRegionMenu::PostFixUpMenus( void ) {
 }
 /*
 ================
-SortedRegionMenu::WriteToStream
+SortedRegionMenu::Serialize
 
 The menu, the two separator icons, the four strings and the two flags.
 ================
 */
-// FUNCTION: STBC 0x00518190 ?WriteToStream@SortedRegionMenu@@UAE_NPAVTGStream@@@Z
-bool SortedRegionMenu::WriteToStream( TGStream *stream ) {
-	RemoveChild( unknown70, true );
-	RemoveChild( unknown74, true );
-	if ( !STMenu::WriteToStream( stream ) ) {
+// FUNCTION: STBC 0x00518190 ?Serialize@SortedRegionMenu@@UAE_NPAVTGStream@@@Z
+bool SortedRegionMenu::Serialize( TGStream *stream ) {
+	RemoveChild( topSeparator, true );
+	RemoveChild( missionSeparator, true );
+	if ( !STMenu::Serialize( stream ) ) {
 		return false;
 	}
-	if ( !unknown70->WriteToStream( stream ) ) {
+	if ( !topSeparator->Serialize( stream ) ) {
 		return false;
 	}
-	if ( !unknown74->WriteToStream( stream ) ) {
+	if ( !missionSeparator->Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot11( regionName );
-	stream->VirtualSlot11( episodeName );
-	stream->VirtualSlot11( missionName );
-	stream->VirtualSlot11( placementName );
+	stream->WriteAllocatedString( regionName );
+	stream->WriteAllocatedString( episodeName );
+	stream->WriteAllocatedString( missionName );
+	stream->WriteAllocatedString( placementName );
 	stream->WriteBool( useLargeLoadingScreen );
-	stream->WriteBool( unknown6D );
+	stream->WriteBool( holdsPlayerSet );
 	if ( this == setCourseMenu ) {
-		Unknown517A00();
+		ArrangeChildren();
 	}
 	return true;
 }
 
 /*
 ================
-SortedRegionMenu::ReadFromStream
+SortedRegionMenu::UnSerialize
 
 The menu, the two separator icons, the four strings and the two flags.
 ================
 */
 // FUNCTION: STBC 0x00518250
-bool SortedRegionMenu::ReadFromStream( TGStream *stream ) {
-	if ( !STMenu::ReadFromStream( stream ) ) {
+bool SortedRegionMenu::UnSerialize( TGStream *stream ) {
+	if ( !STMenu::UnSerialize( stream ) ) {
 		return false;
 	}
-	unknown70 = (TGIcon *)TGObject::LoadObject( stream, 0 );
-	unknown74 = (TGIcon *)TGObject::LoadObject( stream, 0 );
-	regionName = stream->VirtualSlot10( -1 );
-	episodeName = stream->VirtualSlot10( -1 );
-	missionName = stream->VirtualSlot10( -1 );
-	placementName = stream->VirtualSlot10( -1 );
+	topSeparator = (TGIcon *)TGObject::LoadObject( stream, 0 );
+	missionSeparator = (TGIcon *)TGObject::LoadObject( stream, 0 );
+	regionName = stream->ReadAllocatedString( -1 );
+	episodeName = stream->ReadAllocatedString( -1 );
+	missionName = stream->ReadAllocatedString( -1 );
+	placementName = stream->ReadAllocatedString( -1 );
 	useLargeLoadingScreen = stream->ReadBool();
-	unknown6D = stream->ReadBool();
+	holdsPlayerSet = stream->ReadBool();
 	return true;
 }
 

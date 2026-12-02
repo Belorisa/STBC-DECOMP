@@ -26,10 +26,10 @@
 #include "NiSource.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0053c2f0 _$E57
-// FUNCTION: STBC 0x0053c300 _$E56
-// FUNCTION: STBC 0x0053c310 _$E61
-// FUNCTION: STBC 0x0053c320 _$E60
+// FUNCTION: STBC 0x0053c2f0 _$E64
+// FUNCTION: STBC 0x0053c300 _$E63
+// FUNCTION: STBC 0x0053c310 _$E68
+// FUNCTION: STBC 0x0053c320 _$E67
 // FUNCTION: STBC 0x0053c330 _$E72
 // FUNCTION: STBC 0x0053c340 _$E71
 // FUNCTION: STBC 0x0053c350 _$E76
@@ -38,14 +38,14 @@
 // FUNCTION: STBC 0x0053c380 _$E79
 // FUNCTION: STBC 0x0053c390 _$E84
 // FUNCTION: STBC 0x0053c3a0 _$E83
-// FUNCTION: STBC 0x0053c3b0 _$E208
-// FUNCTION: STBC 0x0053c3c0 _$E207
-// FUNCTION: STBC 0x0053c3d0 _$E150
-// FUNCTION: STBC 0x0053c3e0 _$E149
-// FUNCTION: STBC 0x0053c3f0 _$E163
-// FUNCTION: STBC 0x0053c400 _$E162
-// FUNCTION: STBC 0x0053c410 _$E213
-// FUNCTION: STBC 0x0053c420 _$E212
+// FUNCTION: STBC 0x0053c3b0 _$E106
+// FUNCTION: STBC 0x0053c3c0 _$E105
+// FUNCTION: STBC 0x0053c3d0 _$E113
+// FUNCTION: STBC 0x0053c3e0 _$E112
+// FUNCTION: STBC 0x0053c3f0 _$E126
+// FUNCTION: STBC 0x0053c400 _$E125
+// FUNCTION: STBC 0x0053c410 _$E131
+// FUNCTION: STBC 0x0053c420 _$E130
 // FUNCTION: STBC 0x0053c430 _$E218
 // FUNCTION: STBC 0x0053c440 _$E217
 // FUNCTION: STBC 0x0053c450 _$E222
@@ -54,28 +54,28 @@
 // FUNCTION: STBC 0x0053c480 _$E225
 // FUNCTION: STBC 0x0053c490 _$E233
 // FUNCTION: STBC 0x0053c4a0 _$E232
-// FUNCTION: STBC 0x0053c4b0 _$E277
-// FUNCTION: STBC 0x0053c4c0 _$E276
-// FUNCTION: STBC 0x0053c4d0 _$E281
-// FUNCTION: STBC 0x0053c4e0 _$E280
-// FUNCTION: STBC 0x0053c4f0 _$E108
-// FUNCTION: STBC 0x0053c500 _$E107
+// FUNCTION: STBC 0x0053c4b0 _$E274
+// FUNCTION: STBC 0x0053c4c0 _$E273
+// FUNCTION: STBC 0x0053c4d0 _$E278
+// FUNCTION: STBC 0x0053c4e0 _$E277
+// FUNCTION: STBC 0x0053c4f0 _$E136
+// FUNCTION: STBC 0x0053c500 _$E135
 // FUNCTION: STBC 0x0053c510 _$E263
 // FUNCTION: STBC 0x0053c520 _$E262
-// FUNCTION: STBC 0x0053c530 _$E270
-// FUNCTION: STBC 0x0053c540 _$E269
-// FUNCTION: STBC 0x0053c550 _$E293
-// FUNCTION: STBC 0x0053c560 _$E292
+// FUNCTION: STBC 0x0053c530 _$E267
+// FUNCTION: STBC 0x0053c540 _$E266
+// FUNCTION: STBC 0x0053c550 _$E290
+// FUNCTION: STBC 0x0053c560 _$E289
 // FUNCTION: STBC 0x0053c570 _$E297
 // FUNCTION: STBC 0x0053c580 _$E296
 // FUNCTION: STBC 0x0053c590 _$E337
 // FUNCTION: STBC 0x0053c5a0 _$E336
 // FUNCTION: STBC 0x0053c5b0 _$E343
 // FUNCTION: STBC 0x0053c5c0 _$E342
-// FUNCTION: STBC 0x0053c5d0 _$E285
-// FUNCTION: STBC 0x0053c5e0 _$E284
-// FUNCTION: STBC 0x0053c5f0 _$E289
-// FUNCTION: STBC 0x0053c600 _$E288
+// FUNCTION: STBC 0x0053c5d0 _$E282
+// FUNCTION: STBC 0x0053c5e0 _$E281
+// FUNCTION: STBC 0x0053c5f0 _$E286
+// FUNCTION: STBC 0x0053c600 _$E285
 // FUNCTION: STBC 0x0053c610 _$E301
 // FUNCTION: STBC 0x0053c620 _$E300
 // FUNCTION: STBC 0x0053c630 _$E305
@@ -92,12 +92,12 @@
 // FUNCTION: STBC 0x0053c6e0 _$E324
 // FUNCTION: STBC 0x0053c6f0 _$E329
 // FUNCTION: STBC 0x0053c700 _$E328
-// FUNCTION: STBC 0x0053c710 _$E113
-// FUNCTION: STBC 0x0053c720 _$E112
+// FUNCTION: STBC 0x0053c710 _$E141
+// FUNCTION: STBC 0x0053c720 _$E140
 // FUNCTION: STBC 0x0053c730 _$E333
 // FUNCTION: STBC 0x0053c740 _$E332
-// FUNCTION: STBC 0x0053c750 _$E118
-// FUNCTION: STBC 0x0053c760 _$E117
+// FUNCTION: STBC 0x0053c750 _$E146
+// FUNCTION: STBC 0x0053c760 _$E145
 // FUNCTION: STBC 0x0053c770 _$E347
 // FUNCTION: STBC 0x0053c780 _$E346
 // FUNCTION: STBC 0x0053c790 _$E351
@@ -106,42 +106,42 @@
 // FUNCTION: STBC 0x0053c7c0 _$E354
 // FUNCTION: STBC 0x0053c7d0 _$E359
 // FUNCTION: STBC 0x0053c7e0 _$E358
-// FUNCTION: STBC 0x0053c7f0 _$E127
-// FUNCTION: STBC 0x0053c800 _$E126
+// FUNCTION: STBC 0x0053c7f0 _$E155
+// FUNCTION: STBC 0x0053c800 _$E154
 // FUNCTION: STBC 0x0053c810 _$E363
 // FUNCTION: STBC 0x0053c820 _$E362
 // FUNCTION: STBC 0x0053c830 _$E367
 // FUNCTION: STBC 0x0053c840 _$E366
 // FUNCTION: STBC 0x0053c850 _$E371
 // FUNCTION: STBC 0x0053c860 _$E370
-// FUNCTION: STBC 0x0053c870 _$E133
-// FUNCTION: STBC 0x0053c880 _$E132
-// FUNCTION: STBC 0x0053c8c0 _$E138
-// FUNCTION: STBC 0x0053c8d0 _$E137
-// FUNCTION: STBC 0x0053c8e0 _$E168
-// FUNCTION: STBC 0x0053c8f0 _$E167
+// FUNCTION: STBC 0x0053c870 _$E161
+// FUNCTION: STBC 0x0053c880 _$E160
+// FUNCTION: STBC 0x0053c8c0 _$E166
+// FUNCTION: STBC 0x0053c8d0 _$E165
+// FUNCTION: STBC 0x0053c8e0 _$E176
+// FUNCTION: STBC 0x0053c8f0 _$E175
 // FUNCTION: STBC 0x0053c900 _$E375
 // FUNCTION: STBC 0x0053c910 _$E374
-// FUNCTION: STBC 0x0053c920 _$E173
-// FUNCTION: STBC 0x0053c930 _$E172
+// FUNCTION: STBC 0x0053c920 _$E181
+// FUNCTION: STBC 0x0053c930 _$E180
 // FUNCTION: STBC 0x0053c940 _$E379
 // FUNCTION: STBC 0x0053c950 _$E378
 // FUNCTION: STBC 0x0053c960 _$E383
 // FUNCTION: STBC 0x0053c970 _$E382
-// FUNCTION: STBC 0x0053c980 _$E178
-// FUNCTION: STBC 0x0053c990 _$E177
+// FUNCTION: STBC 0x0053c980 _$E186
+// FUNCTION: STBC 0x0053c990 _$E185
 // FUNCTION: STBC 0x0053c9a0 _$E387
 // FUNCTION: STBC 0x0053c9b0 _$E386
-// FUNCTION: STBC 0x0053c9c0 _$E143
-// FUNCTION: STBC 0x0053c9d0 _$E142
+// FUNCTION: STBC 0x0053c9c0 _$E171
+// FUNCTION: STBC 0x0053c9d0 _$E170
 // FUNCTION: STBC 0x0053c9e0 _$E391
 // FUNCTION: STBC 0x0053c9f0 _$E390
 // FUNCTION: STBC 0x0053ca00 _$E395
 // FUNCTION: STBC 0x0053ca10 _$E394
-// FUNCTION: STBC 0x0053ca20 _$E183
-// FUNCTION: STBC 0x0053ca30 _$E182
-// FUNCTION: STBC 0x0053ca40 _$E188
-// FUNCTION: STBC 0x0053ca50 _$E187
+// FUNCTION: STBC 0x0053ca20 _$E191
+// FUNCTION: STBC 0x0053ca30 _$E190
+// FUNCTION: STBC 0x0053ca40 _$E196
+// FUNCTION: STBC 0x0053ca50 _$E195
 // FUNCTION: STBC 0x0053ca60 _$E399
 // FUNCTION: STBC 0x0053ca70 _$E398
 // FUNCTION: STBC 0x0053ca80 _$E403
@@ -158,14 +158,14 @@
 // FUNCTION: STBC 0x0053cb30 _$E422
 // FUNCTION: STBC 0x0053cb40 _$E427
 // FUNCTION: STBC 0x0053cb50 _$E426
-// FUNCTION: STBC 0x0053cb60 _$E193
-// FUNCTION: STBC 0x0053cb70 _$E192
+// FUNCTION: STBC 0x0053cb60 _$E201
+// FUNCTION: STBC 0x0053cb70 _$E200
 // FUNCTION: STBC 0x0053cb80 _$E431
 // FUNCTION: STBC 0x0053cb90 _$E430
-// FUNCTION: STBC 0x0053cba0 _$E198
-// FUNCTION: STBC 0x0053cbb0 _$E197
-// FUNCTION: STBC 0x0053cbc0 _$E203
-// FUNCTION: STBC 0x0053cbd0 _$E202
+// FUNCTION: STBC 0x0053cba0 _$E206
+// FUNCTION: STBC 0x0053cbb0 _$E205
+// FUNCTION: STBC 0x0053cbc0 _$E211
+// FUNCTION: STBC 0x0053cbd0 _$E210
 // FUNCTION: STBC 0x0053cbe0 _$E435
 // FUNCTION: STBC 0x0053cbf0 _$E434
 // FUNCTION: STBC 0x0053cc00 _$E440
@@ -190,8 +190,8 @@
 // FUNCTION: STBC 0x0053b580 _$E447
 
 // Further static initialisers of the unit.
-// FUNCTION: STBC 0x0053af30 _$E458
-// FUNCTION: STBC 0x0053af50 _$E457
+// FUNCTION: STBC 0x0053c890 _$E458
+// FUNCTION: STBC 0x0053c8b0 _$E457
 
 // DATA: STBC 0x0098a160
 TGEventHandlerTable STToggle::classHandlers;
@@ -205,7 +205,7 @@ The object as a toggle; NULL when it is none.
 */
 // FUNCTION: STBC 0x0053b5a0
 STToggle *STToggle::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( STTOGGLE_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_ST_TOGGLE ) ) {
 		return (STToggle *)object;
 	}
 	return NULL;
@@ -298,14 +298,14 @@ void STToggle::GetDesiredSize( NiPoint2 *size ) {
 	TGString name( "" );
 	for ( int i = 0; i < STTOGGLE_MAX_STATES; i++ ) {
 		name = primaryCaption;
-		name.Unknown6F5160( name.GetLength(), &stateValues[i] );
+		name.Insert( name.GetLength(), &stateValues[i] );
 		SetName( &name, false );
 		maxWidth = __max( text->GetWidth(), maxWidth );
 	}
 	name = primaryCaption;
-	name.Unknown6F5160( name.GetLength(), &stateValues[currentState] );
+	name.Insert( name.GetLength(), &stateValues[currentState] );
 	SetName( &name, false );
-	size->x = leftEndCap->GetWidth() * 2.0f + marker->GetWidth() + DEFAULT_ST_INDENT_HORIZ * 3.0f + maxWidth;
+	size->x = leftEndCap->GetWidth() * 2.0f + marker->GetWidth() + DEFAULT_ST_INDENT_HORIZ * 5.0f + maxWidth;
 	size->y = marker->GetHeight();
 }
 
@@ -360,7 +360,7 @@ void STToggle::SetState( int state, bool layout ) {
 	TGString unused( "" );
 	this->state = state;
 	TGString name = primaryCaption;
-	name.Unknown6F5160( name.GetLength(), &stateValues[this->state] );
+	name.Insert( name.GetLength(), &stateValues[this->state] );
 	SetName( &name, layout );
 	SetActivationEvent( stateEvents[this->state] );
 	if ( layout ) {
@@ -464,21 +464,21 @@ void STToggle::SendActivationEvent( void ) {
 
 /*
 ================
-STToggle::WriteToStream
+STToggle::Serialize
 
 The events are saved as their IDs.
 ================
 */
 // FUNCTION: STBC 0x0053c0c0
-bool STToggle::WriteToStream( TGStream *stream ) {
-	if ( !STButton::WriteToStream( stream ) ) {
+bool STToggle::Serialize( TGStream *stream ) {
+	if ( !STButton::Serialize( stream ) ) {
 		return false;
 	}
-	if ( !primaryCaption.WriteToStream( stream ) ) {
+	if ( !primaryCaption.Serialize( stream ) ) {
 		return false;
 	}
 	for ( int i = 0; i < STTOGGLE_MAX_STATES; i++ ) {
-		if ( !stateValues[i].WriteToStream( stream ) ) {
+		if ( !stateValues[i].Serialize( stream ) ) {
 			return false;
 		}
 		stream->WriteID( GetSavedID( stateEvents[i] ) );
@@ -489,21 +489,21 @@ bool STToggle::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-STToggle::ReadFromStream
+STToggle::UnSerialize
 
 Keeps the IDs in the pointers until PostFixUp.
 ================
 */
 // FUNCTION: STBC 0x0053c160
-bool STToggle::ReadFromStream( TGStream *stream ) {
-	if ( !STButton::ReadFromStream( stream ) ) {
+bool STToggle::UnSerialize( TGStream *stream ) {
+	if ( !STButton::UnSerialize( stream ) ) {
 		return false;
 	}
-	if ( !primaryCaption.ReadFromStream( stream ) ) {
+	if ( !primaryCaption.UnSerialize( stream ) ) {
 		return false;
 	}
 	for ( int i = 0; i < STTOGGLE_MAX_STATES; i++ ) {
-		if ( !stateValues[i].ReadFromStream( stream ) ) {
+		if ( !stateValues[i].UnSerialize( stream ) ) {
 			return false;
 		}
 		stateEvents[i] = (TGEvent *)stream->ReadID();

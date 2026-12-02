@@ -19,8 +19,8 @@
 // FUNCTION: STBC 0x007b6250 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007b6260 _$E30
-// FUNCTION: STBC 0x007b6270 _$E29
+// FUNCTION: STBC 0x007b6260 _$E37
+// FUNCTION: STBC 0x007b6270 _$E36
 // FUNCTION: STBC 0x007b6280 _$E41
 // FUNCTION: STBC 0x007b6290 _$E40
 
@@ -33,10 +33,10 @@ const NiRTTI NiVisData::rtti( "NiVisData", &NiObject::rtti );
 
 /*
 ================
-NiVisData::Register
+NiVisData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7B5BA0 ?Register@NiVisData@@SAHXZ
+// FUNCTION: STBC 0x7B5BA0 ?RegisterLoader@NiVisData@@SAHXZ
 NiImplementRegister( NiVisData )
 
 /*
@@ -88,13 +88,13 @@ NiObject *NiVisData::CreateClone() {
 
 /*
 ================
-NiVisData::CreateObject
+NiVisData::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7B5DB0
-void NiVisData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiVisData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiVisData *data = new NiVisData;
-	stream.SetLoadRecord( new NiVisDataLoadRecord );
+	stream.SetLoadRecord( new NiVisData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }

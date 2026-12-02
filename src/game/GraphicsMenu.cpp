@@ -28,7 +28,7 @@
 #include "UtopiaApp.h"
 #include "NiApplication.h"
 #include "NiAppWindow.h"
-#include "renderer/NiD3DRender.h"
+#include "renderer/NiDirect3D.h"
 #include <iostream>
 #include <stdio.h>
 #include <string.h>
@@ -42,10 +42,10 @@
 // FUNCTION: STBC 0x00555110 _$E522
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005549f0 _$E33
-// FUNCTION: STBC 0x00554a00 _$E32
-// FUNCTION: STBC 0x00554a10 _$E37
-// FUNCTION: STBC 0x00554a20 _$E36
+// FUNCTION: STBC 0x005549f0 _$E40
+// FUNCTION: STBC 0x00554a00 _$E39
+// FUNCTION: STBC 0x00554a10 _$E44
+// FUNCTION: STBC 0x00554a20 _$E43
 // FUNCTION: STBC 0x00554a30 _$E48
 // FUNCTION: STBC 0x00554a40 _$E47
 // FUNCTION: STBC 0x00554a50 _$E52
@@ -54,14 +54,14 @@
 // FUNCTION: STBC 0x00554a80 _$E55
 // FUNCTION: STBC 0x00554a90 _$E60
 // FUNCTION: STBC 0x00554aa0 _$E59
-// FUNCTION: STBC 0x00554ab0 _$E184
-// FUNCTION: STBC 0x00554ac0 _$E183
-// FUNCTION: STBC 0x00554ad0 _$E126
-// FUNCTION: STBC 0x00554ae0 _$E125
-// FUNCTION: STBC 0x00554af0 _$E139
-// FUNCTION: STBC 0x00554b00 _$E138
-// FUNCTION: STBC 0x00554b10 _$E189
-// FUNCTION: STBC 0x00554b20 _$E188
+// FUNCTION: STBC 0x00554ab0 _$E82
+// FUNCTION: STBC 0x00554ac0 _$E81
+// FUNCTION: STBC 0x00554ad0 _$E89
+// FUNCTION: STBC 0x00554ae0 _$E88
+// FUNCTION: STBC 0x00554af0 _$E102
+// FUNCTION: STBC 0x00554b00 _$E101
+// FUNCTION: STBC 0x00554b10 _$E107
+// FUNCTION: STBC 0x00554b20 _$E106
 // FUNCTION: STBC 0x00554b30 _$E194
 // FUNCTION: STBC 0x00554b40 _$E193
 // FUNCTION: STBC 0x00554b50 _$E198
@@ -70,18 +70,18 @@
 // FUNCTION: STBC 0x00554b80 _$E201
 // FUNCTION: STBC 0x00554b90 _$E209
 // FUNCTION: STBC 0x00554ba0 _$E208
-// FUNCTION: STBC 0x00554bb0 _$E343
-// FUNCTION: STBC 0x00554bc0 _$E342
-// FUNCTION: STBC 0x00554bd0 _$E347
-// FUNCTION: STBC 0x00554be0 _$E346
-// FUNCTION: STBC 0x00554bf0 _$E84
-// FUNCTION: STBC 0x00554c00 _$E83
+// FUNCTION: STBC 0x00554bb0 _$E340
+// FUNCTION: STBC 0x00554bc0 _$E339
+// FUNCTION: STBC 0x00554bd0 _$E344
+// FUNCTION: STBC 0x00554be0 _$E343
+// FUNCTION: STBC 0x00554bf0 _$E112
+// FUNCTION: STBC 0x00554c00 _$E111
 // FUNCTION: STBC 0x00554c10 _$E329
 // FUNCTION: STBC 0x00554c20 _$E328
-// FUNCTION: STBC 0x00554c30 _$E336
-// FUNCTION: STBC 0x00554c40 _$E335
-// FUNCTION: STBC 0x00554c50 _$E355
-// FUNCTION: STBC 0x00554c60 _$E354
+// FUNCTION: STBC 0x00554c30 _$E333
+// FUNCTION: STBC 0x00554c40 _$E332
+// FUNCTION: STBC 0x00554c50 _$E352
+// FUNCTION: STBC 0x00554c60 _$E351
 // FUNCTION: STBC 0x00554c70 _$E359
 // FUNCTION: STBC 0x00554c80 _$E358
 // FUNCTION: STBC 0x00554c90 _$E399
@@ -90,8 +90,8 @@
 // FUNCTION: STBC 0x00554cc0 _$E404
 // FUNCTION: STBC 0x00554cd0 _$E319
 // FUNCTION: STBC 0x00554ce0 _$E318
-// FUNCTION: STBC 0x00554cf0 _$E351
-// FUNCTION: STBC 0x00554d00 _$E350
+// FUNCTION: STBC 0x00554cf0 _$E348
+// FUNCTION: STBC 0x00554d00 _$E347
 // FUNCTION: STBC 0x00554d10 _$E363
 // FUNCTION: STBC 0x00554d20 _$E362
 // FUNCTION: STBC 0x00554d30 _$E367
@@ -108,12 +108,12 @@
 // FUNCTION: STBC 0x00554de0 _$E386
 // FUNCTION: STBC 0x00554df0 _$E391
 // FUNCTION: STBC 0x00554e00 _$E390
-// FUNCTION: STBC 0x00554e10 _$E89
-// FUNCTION: STBC 0x00554e20 _$E88
+// FUNCTION: STBC 0x00554e10 _$E117
+// FUNCTION: STBC 0x00554e20 _$E116
 // FUNCTION: STBC 0x00554e30 _$E395
 // FUNCTION: STBC 0x00554e40 _$E394
-// FUNCTION: STBC 0x00554e50 _$E94
-// FUNCTION: STBC 0x00554e60 _$E93
+// FUNCTION: STBC 0x00554e50 _$E122
+// FUNCTION: STBC 0x00554e60 _$E121
 // FUNCTION: STBC 0x00554e70 _$E409
 // FUNCTION: STBC 0x00554e80 _$E408
 // FUNCTION: STBC 0x00554e90 _$E413
@@ -122,42 +122,42 @@
 // FUNCTION: STBC 0x00554ec0 _$E416
 // FUNCTION: STBC 0x00554ed0 _$E421
 // FUNCTION: STBC 0x00554ee0 _$E420
-// FUNCTION: STBC 0x00554ef0 _$E103
-// FUNCTION: STBC 0x00554f00 _$E102
+// FUNCTION: STBC 0x00554ef0 _$E131
+// FUNCTION: STBC 0x00554f00 _$E130
 // FUNCTION: STBC 0x00554f10 _$E425
 // FUNCTION: STBC 0x00554f20 _$E424
 // FUNCTION: STBC 0x00554f30 _$E429
 // FUNCTION: STBC 0x00554f40 _$E428
 // FUNCTION: STBC 0x00554f50 _$E433
 // FUNCTION: STBC 0x00554f60 _$E432
-// FUNCTION: STBC 0x00554f70 _$E109
-// FUNCTION: STBC 0x00554f80 _$E108
-// FUNCTION: STBC 0x00554f90 _$E114
-// FUNCTION: STBC 0x00554fa0 _$E113
-// FUNCTION: STBC 0x00554fb0 _$E144
-// FUNCTION: STBC 0x00554fc0 _$E143
+// FUNCTION: STBC 0x00554f70 _$E137
+// FUNCTION: STBC 0x00554f80 _$E136
+// FUNCTION: STBC 0x00554f90 _$E142
+// FUNCTION: STBC 0x00554fa0 _$E141
+// FUNCTION: STBC 0x00554fb0 _$E152
+// FUNCTION: STBC 0x00554fc0 _$E151
 // FUNCTION: STBC 0x00555010 _$E437
 // FUNCTION: STBC 0x00555020 _$E436
-// FUNCTION: STBC 0x00555030 _$E149
-// FUNCTION: STBC 0x00555040 _$E148
+// FUNCTION: STBC 0x00555030 _$E157
+// FUNCTION: STBC 0x00555040 _$E156
 // FUNCTION: STBC 0x00555050 _$E441
 // FUNCTION: STBC 0x00555060 _$E440
 // FUNCTION: STBC 0x00555070 _$E445
 // FUNCTION: STBC 0x00555080 _$E444
-// FUNCTION: STBC 0x00555090 _$E154
-// FUNCTION: STBC 0x005550a0 _$E153
+// FUNCTION: STBC 0x00555090 _$E162
+// FUNCTION: STBC 0x005550a0 _$E161
 // FUNCTION: STBC 0x005550b0 _$E449
 // FUNCTION: STBC 0x005550c0 _$E448
-// FUNCTION: STBC 0x005550d0 _$E119
-// FUNCTION: STBC 0x005550e0 _$E118
+// FUNCTION: STBC 0x005550d0 _$E147
+// FUNCTION: STBC 0x005550e0 _$E146
 // FUNCTION: STBC 0x00555120 _$E453
 // FUNCTION: STBC 0x00555130 _$E452
 // FUNCTION: STBC 0x00555140 _$E457
 // FUNCTION: STBC 0x00555150 _$E456
-// FUNCTION: STBC 0x00555160 _$E159
-// FUNCTION: STBC 0x00555170 _$E158
-// FUNCTION: STBC 0x00555180 _$E164
-// FUNCTION: STBC 0x00555190 _$E163
+// FUNCTION: STBC 0x00555160 _$E167
+// FUNCTION: STBC 0x00555170 _$E166
+// FUNCTION: STBC 0x00555180 _$E172
+// FUNCTION: STBC 0x00555190 _$E171
 // FUNCTION: STBC 0x005551a0 _$E461
 // FUNCTION: STBC 0x005551b0 _$E460
 // FUNCTION: STBC 0x005551c0 _$E465
@@ -174,14 +174,14 @@
 // FUNCTION: STBC 0x00555270 _$E484
 // FUNCTION: STBC 0x00555280 _$E489
 // FUNCTION: STBC 0x00555290 _$E488
-// FUNCTION: STBC 0x005552a0 _$E169
-// FUNCTION: STBC 0x005552b0 _$E168
+// FUNCTION: STBC 0x005552a0 _$E177
+// FUNCTION: STBC 0x005552b0 _$E176
 // FUNCTION: STBC 0x005552c0 _$E493
 // FUNCTION: STBC 0x005552d0 _$E492
-// FUNCTION: STBC 0x005552e0 _$E174
-// FUNCTION: STBC 0x005552f0 _$E173
-// FUNCTION: STBC 0x00555300 _$E179
-// FUNCTION: STBC 0x00555310 _$E178
+// FUNCTION: STBC 0x005552e0 _$E182
+// FUNCTION: STBC 0x005552f0 _$E181
+// FUNCTION: STBC 0x00555300 _$E187
+// FUNCTION: STBC 0x00555310 _$E186
 // FUNCTION: STBC 0x00555320 _$E497
 // FUNCTION: STBC 0x00555330 _$E496
 // FUNCTION: STBC 0x00555340 _$E502
@@ -216,7 +216,7 @@ The object as a GraphicsMenu; NULL when it is none.
 */
 // FUNCTION: STBC 0x00552990
 GraphicsMenu *GraphicsMenu::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( GRAPHICSMENU_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_GRAPHICS_MENU_MANAGER ) ) {
 		return (GraphicsMenu *)object;
 	}
 	return NULL;
@@ -288,7 +288,7 @@ STMenu *GraphicsMenu::GetDevicesMenu( void ) {
 	}
 
 	GraphicsModeInfo *mode = GraphicsModeInfo::GetCurrentMode();
-	Ni3DDeviceDesc *current = renderer->Unknown7C2EE0();
+	Ni3DDeviceDesc *current = renderer->GetCurrentDeviceDesc();
 	if ( graphicsMenuInfo->detect ) {
 		mode->SetDevice( current->name );
 	}
@@ -298,20 +298,20 @@ STMenu *GraphicsMenu::GetDevicesMenu( void ) {
 		TGString deviceName( mode->GetDevice() );
 		int position = deviceName.FindC( "Direct3D " );
 		if ( position >= 0 ) {
-			deviceName.Unknown6F55C0( position, strlen( "Direct3D " ) );
+			deviceName.Remove( position, strlen( "Direct3D " ) );
 		}
 		position = deviceName.FindC( "HAL on " );
 		if ( position >= 0 ) {
-			deviceName.Unknown6F55C0( position, strlen( "HAL on " ) );
+			deviceName.Remove( position, strlen( "HAL on " ) );
 		}
-		char *name = deviceName.Unknown6F56F0();
+		char *name = deviceName.GetCString();
 		sprintf( buffer, " [%s]", name );
 		delete name;
 	}
 	TGString title( buffer );
 	STMenu *menu = new STMenu( &( *graphicsMenuInfo->database->GetString( "Display Device" ) + title ), STMF_DEFAULTS, NULL, NULL );
 
-	NiTList<Ni3DDeviceDesc *> *devices = NiD3DRender::GetDisplayDevices();
+	NiTList<Ni3DDeviceDesc *> *devices = NiD3DRender::GetDeviceDescriptions();
 	if ( devices != NULL ) {
 		NiTListIterator pos = devices->GetHeadPos();
 		unsigned int index = 0;
@@ -327,13 +327,13 @@ STMenu *GraphicsMenu::GetDevicesMenu( void ) {
 					TGString deviceName( device->name );
 					int position = deviceName.FindC( "Direct3D " );
 					if ( position >= 0 ) {
-						deviceName.Unknown6F55C0( position, strlen( "Direct3D " ) );
+						deviceName.Remove( position, strlen( "Direct3D " ) );
 					}
 					position = deviceName.FindC( "HAL on " );
 					if ( position >= 0 ) {
-						deviceName.Unknown6F55C0( position, strlen( "HAL on " ) );
+						deviceName.Remove( position, strlen( "HAL on " ) );
 					}
-					char *name = deviceName.Unknown6F56F0();
+					char *name = deviceName.GetCString();
 					button = new STButton( name, event, STBF_FILL_PARENT_WIDTH, 0.0f, 0.0f, NULL, 200 );
 					delete name;
 				}
@@ -378,7 +378,7 @@ STMenu *GraphicsMenu::GetResolutionMenu( void ) {
 	}
 
 	GraphicsModeInfo *mode = GraphicsModeInfo::GetCurrentMode();
-	Ni3DDeviceDesc *device = renderer->Unknown7C2EE0();
+	Ni3DDeviceDesc *device = renderer->GetCurrentDeviceDesc();
 	int maxWidth = 1600;
 	PyEmbed::CallFunction( "MainMenu.CardSpecificSetup", "GetMaxRez", "i", &maxWidth, "(s)", mode->GetDevice() );
 	if ( maxWidth == 0 ) {
@@ -389,7 +389,7 @@ STMenu *GraphicsMenu::GetResolutionMenu( void ) {
 
 	char buffer[256];
 	if ( graphicsMenuInfo->detect ) {
-		sprintf( buffer, " [%u x %u]", renderer->VirtualSlot19(), renderer->VirtualSlot20() );
+		sprintf( buffer, " [%u x %u]", renderer->GetBackbufferWidth(), renderer->GetBackbufferHeight() );
 	} else {
 		sprintf( buffer, " [%u x %u]", mode->width, mode->GetHeight() );
 	}
@@ -403,7 +403,7 @@ STMenu *GraphicsMenu::GetResolutionMenu( void ) {
 	unsigned int index = 0;
 	NiTListIterator pos = device->modes->GetHeadPos();
 	while ( pos ) {
-		NiD3DDisplayMode *displayMode = device->modes->GetNext( pos );
+		Ni3DDeviceDesc::DisplayMode *displayMode = device->modes->GetNext( pos );
 		if ( displayMode->bitDepth == (unsigned int)mode->GetColorDepth() && displayMode->width >= 640 && displayMode->height >= 480
 			 && ( ( displayMode->width == 640 && displayMode->height == 480 ) || ( displayMode->width == 800 && displayMode->height == 600 )
 				  || ( displayMode->width == 1024 && displayMode->height == 768 ) || ( displayMode->width == 1280 && displayMode->height == 1024 )
@@ -423,11 +423,11 @@ STMenu *GraphicsMenu::GetResolutionMenu( void ) {
 				}
 			}
 			if ( graphicsMenuInfo->detect ) {
-				if ( renderer->VirtualSlot19() == displayMode->width && renderer->VirtualSlot20() == displayMode->height ) {
+				if ( renderer->GetBackbufferWidth() == displayMode->width && renderer->GetBackbufferHeight() == displayMode->height ) {
 					button->SetDisabled();
 					menu->SetFocus( button, true );
-					mode->width = renderer->VirtualSlot19();
-					mode->height = renderer->VirtualSlot20();
+					mode->width = renderer->GetBackbufferWidth();
+					mode->height = renderer->GetBackbufferHeight();
 				}
 			} else if ( mode->width == displayMode->width && (unsigned int)mode->GetHeight() == displayMode->height ) {
 				menu->SetFocus( button, true );
@@ -455,11 +455,11 @@ STToggle *GraphicsMenu::GetColorDepthToggle( void ) {
 	NiD3DRender *renderer = (NiD3DRender *)(NiRender *)UtopiaApp::GetRenderer();
 	GraphicsModeInfo *mode = GraphicsModeInfo::GetCurrentMode();
 	if ( renderer != NULL ) {
-		Ni3DDeviceDesc *device = renderer->Unknown7C2EE0();
+		Ni3DDeviceDesc *device = renderer->GetCurrentDeviceDesc();
 		if ( device != NULL && ( device->flags & DEVICE_DESC_RENDERS_32_BIT ) ) {
 			int state;
 			if ( graphicsMenuInfo->detect ) {
-				state = ( renderer->VirtualSlot13() >> 8 ) & 1;
+				state = ( renderer->GetFlags() >> 8 ) & 1;
 			} else {
 				state = mode->GetColorDepth() != 16;
 			}
@@ -496,7 +496,7 @@ STToggle *GraphicsMenu::GetSizeToggle( void ) {
 	NiD3DRender *renderer = (NiD3DRender *)(NiRender *)UtopiaApp::GetRenderer();
 	GraphicsModeInfo *mode = GraphicsModeInfo::GetCurrentMode();
 	if ( renderer != NULL ) {
-		Ni3DDeviceDesc *device = renderer->Unknown7C2EE0();
+		Ni3DDeviceDesc *device = renderer->GetCurrentDeviceDesc();
 		if ( device != NULL && device->windowed ) {
 			int state = mode->IsWindowed() == true;
 			TGIntEvent *event = new TGIntEvent;
@@ -624,8 +624,8 @@ void GraphicsMenu::DeviceChangeHandler( TGEvent *event ) {
 		return;
 	}
 	GraphicsModeInfo *mode = GraphicsModeInfo::GetCurrentMode();
-	renderer->Unknown7C2EE0();
-	NiTList<Ni3DDeviceDesc *> *devices = NiD3DRender::GetDisplayDevices();
+	renderer->GetCurrentDeviceDesc();
+	NiTList<Ni3DDeviceDesc *> *devices = NiD3DRender::GetDeviceDescriptions();
 	if ( devices == NULL ) {
 		return;
 	}
@@ -742,7 +742,7 @@ bool GraphicsMenu::ChangeDisplayMode( void ) {
 		mode->height = height;
 	}
 
-	g_kUtopiaModule.VirtualSlot06();
+	g_kUtopiaModule.ReleaseRenderer();
 	NiD3DRender *renderer = NiD3DRender::Create( fullScreen, width, height, flags, window,
 		NiApplication::application->GetAppWindow()->GetWindow(), desc );
 	graphicsMenuInfo->modeWasChanged = true;
@@ -769,7 +769,7 @@ bool GraphicsMenu::ChangeDisplayMode( void ) {
 		}
 	}
 	graphicsMenuInfo->weAreUndoing = false;
-	g_kUtopiaModule.VirtualSlot07( (int)renderer );
+	g_kUtopiaModule.AttachRenderer( (int)renderer );
 	g_kIconManager.SetScreenWidth( (float)width );
 	g_kIconManager.SetScreenHeight( (float)height );
 
@@ -787,7 +787,7 @@ bool GraphicsMenu::ChangeDisplayMode( void ) {
 		TGObject *object;
 		objects->GetNext( pos, id, object );
 		if ( object->IsTypeOf( TGUIOBJECT_TYPE ) ) {
-			( (TGUIObject *)object )->VirtualSlot60();
+			( (TGUIObject *)object )->ReleasePolys();
 			( (TGUIObject *)object )->DeleteBatches();
 		}
 		TGIcon *icon = TGIcon::Cast( object );
@@ -798,8 +798,8 @@ bool GraphicsMenu::ChangeDisplayMode( void ) {
 
 	g_kIconManager.ReloadIconGroups();
 	graphicsMenuInfo->undoMode = *mode;
-	g_kRootWindow.VirtualSlot60();
-	Ni3DDeviceDesc *device = renderer->Unknown7C2EE0();
+	g_kRootWindow.ReleasePolys();
+	Ni3DDeviceDesc *device = renderer->GetCurrentDeviceDesc();
 	if ( device != NULL && device->GetName() != NULL ) {
 		PyEmbed::CallFunction( "MainMenu.CardSpecificSetup", "ResChanged", NULL, NULL, "(s)", device->GetName() );
 	}
@@ -887,15 +887,25 @@ anything else 16 | 2 (the flags' names are unknown).
 ================
 */
 // FUNCTION: STBC 0x005546f0
-// PARKED: 64.0, complete; retail loads the current mode before the flag tests, reads each depth straight from its mode and repeats the flag tail for the current mode; this build sinks the load and shares the tail
+// PARKED: each mode written out as GetChosenModeWindow's arms; retail loads the current mode before the first test (into the register the undo and cancel arms then reuse for their depth), this build reads it in the last arm
 int GraphicsMenu::GetChosenModeFlags( void ) {
-	GraphicsModeInfo *mode = GraphicsModeInfo::GetCurrentMode();
 	if ( graphicsMenuInfo->weAreUndoing ) {
-		mode = &graphicsMenuInfo->undoMode;
-	} else if ( graphicsMenuInfo->weAreCanceling ) {
-		mode = &graphicsMenuInfo->oldMode;
+		int colorDepth = graphicsMenuInfo->undoMode.GetColorDepth();
+		int flags = ( colorDepth == 16 ) ? 8 : 16;
+		if ( colorDepth == 16 ) {
+			return flags | 1;
+		}
+		return flags | 2;
 	}
-	int colorDepth = mode->GetColorDepth();
+	if ( graphicsMenuInfo->weAreCanceling ) {
+		int colorDepth = graphicsMenuInfo->oldMode.GetColorDepth();
+		int flags = ( colorDepth == 16 ) ? 8 : 16;
+		if ( colorDepth == 16 ) {
+			return flags | 1;
+		}
+		return flags | 2;
+	}
+	int colorDepth = GraphicsModeInfo::GetCurrentMode()->GetColorDepth();
 	int flags = ( colorDepth == 16 ) ? 8 : 16;
 	if ( colorDepth == 16 ) {
 		return flags | 1;
@@ -1003,7 +1013,6 @@ full screen, one that can't render at 32 bits disables the colour depth.
 ================
 */
 // FUNCTION: STBC 0x005548d0
-// PARKED: 94.4, complete; retail computes the colour depth state before the toggle's NULL test, this build sinks the compare below it (an inline boundary or a statement order not found)
 void GraphicsMenu::UpdateToggles( GraphicsMenu *menu ) {
 	if ( menu == NULL ) {
 		return;
@@ -1017,7 +1026,7 @@ void GraphicsMenu::UpdateToggles( GraphicsMenu *menu ) {
 	STToggle *colorDepthToggle = graphicsMenuInfo->colorDepthToggle;
 	int state;
 	if ( renderer != NULL ) {
-		Ni3DDeviceDesc *device = renderer->Unknown7C2EE0();
+		Ni3DDeviceDesc *device = renderer->GetCurrentDeviceDesc();
 		if ( device == NULL || !device->windowed ) {
 			if ( sizeToggle != NULL ) {
 				sizeToggle->SetState( 0, true );
@@ -1042,7 +1051,14 @@ void GraphicsMenu::UpdateToggles( GraphicsMenu *menu ) {
 			}
 		}
 		if ( device != NULL && ( device->flags & DEVICE_DESC_RENDERS_32_BIT ) ) {
-			state = mode->GetColorDepth() != 16;
+			// An if/else, as the windowed arm above sets its state: retail's setne
+			// sits before the toggle's NULL test, where this statement is
+			// (docs/rulings.md, 2026-11-24: an instruction across a branch).
+			if ( mode->GetColorDepth() == 16 ) {
+				state = 0;
+			} else {
+				state = 1;
+			}
 			if ( colorDepthToggle != NULL ) {
 				colorDepthToggle->SetState( state, true );
 			}

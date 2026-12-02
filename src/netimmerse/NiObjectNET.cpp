@@ -14,29 +14,29 @@
 #include "NiProperty.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007db9f0 _$E200
+// FUNCTION: STBC 0x007db9f0 _$E98
 // FUNCTION: STBC 0x007db990 _$E17
 // FUNCTION: STBC 0x007db9b0 _$E15
 // FUNCTION: STBC 0x007db9c0 _$E23
 // FUNCTION: STBC 0x007db9e0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007dba10 _$E30
+// FUNCTION: STBC 0x007dba10 _$E37
 // FUNCTION: STBC 0x007dba20 _$E41
 // FUNCTION: STBC 0x007dba30 _$E45
 // FUNCTION: STBC 0x007dba70 _$E49
 
-// FUNCTION: STBC 0x007daaf0 _$E193
-// FUNCTION: STBC 0x007dab10 _$E190
+// FUNCTION: STBC 0x007daaf0 _$E91
+// FUNCTION: STBC 0x007dab10 _$E88
 // DATA: STBC 0x9A1500 ?rtti@NiObjectNET@@2VNiRTTI@@B
 const NiRTTI NiObjectNET::rtti( "NiObjectNET", &NiObject::rtti );
 
 /*
 ================
-NiObjectNET::Register
+NiObjectNET::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7DAB30 ?Register@NiObjectNET@@SAHXZ
+// FUNCTION: STBC 0x7DAB30 ?RegisterLoader@NiObjectNET@@SAHXZ
 NiImplementRegister( NiObjectNET )
 
 /*
@@ -106,7 +106,7 @@ void NiObjectNET::CopyMembers( NiObjectNET *dest ) {
 	if ( extra ) {
 		NiExtraData *extraData = extra;
 		while ( extraData ) {
-			dest->AddExtraData( (NiExtraData *)extraData->CreateClone() );
+			dest->PrependExtraData( (NiExtraData *)extraData->CreateClone() );
 			extraData = extraData->GetNext();
 		}
 	}
@@ -115,7 +115,7 @@ void NiObjectNET::CopyMembers( NiObjectNET *dest ) {
 	if ( !marker || !NiIsExactKindOf( NiCloneExtraData, marker ) ) {
 		marker = new NiCloneExtraData( dest );
 		assert( marker );
-		AddExtraData( marker );
+		PrependExtraData( marker );
 	}
 
 	if ( controllers ) {
@@ -144,22 +144,22 @@ void NiObjectNET::ProcessClone( NiObject *clone ) {
 
 /*
 ================
-NiObjectNET::VirtualSlot03
+NiObjectNET::CleanupClone
 
 Drops the NiCloneExtraData that cloning left at the head of the extra
 data list, then passes the call on to the controllers.
 ================
 */
 // FUNCTION: STBC 0x7DB080
-void NiObjectNET::VirtualSlot03() {
-	NiObject::VirtualSlot03();
+void NiObjectNET::CleanupClone() {
+	NiObject::CleanupClone();
 	NiExtraData *extraData = GetExtraData();
 	if ( extraData && NiIsExactKindOf( NiCloneExtraData, extraData ) ) {
 		assert( extraData->GetRefCount() == 1 );
 		RemoveExtraData( extraData );
 	}
 	if ( controllers ) {
-		controllers->VirtualSlot03();
+		controllers->CleanupClone();
 	}
 }
 
@@ -194,13 +194,13 @@ const char *NiObjectNET::GetName() const {
 
 /*
 ================
-NiObjectNET::AddExtraData
+NiObjectNET::PrependExtraData
 
 Puts the block at the head of the list.
 ================
 */
 // FUNCTION: STBC 0x7DB130
-void NiObjectNET::AddExtraData( NiExtraData *extraData ) {
+void NiObjectNET::PrependExtraData( NiExtraData *extraData ) {
 	assert( extraData );
 	if ( extraData ) {
 		extraData->SetNext( extra );
@@ -378,13 +378,13 @@ void NiObjectNET::RemoveAllControllers() {
 
 /*
 ================
-NiObjectNET::CreateObject
+NiObjectNET::CreateFromStream
 
 NiObjectNET is never loaded on its own: no object is created.
 ================
 */
 // FUNCTION: STBC 0x7DB5E0
-void NiObjectNET::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiObjectNET::CreateFromStream( NiStream &stream, NiObject *&object ) {
 }
 
 /*
@@ -399,7 +399,7 @@ void NiObjectNET::LoadBinary( NiStream &stream ) {
 	NiObject::LoadBinary( stream );
 	stream.LoadCString( name );
 
-	NiObjectNETLoadRecord *record = (NiObjectNETLoadRecord *)stream.GetLoadRecord();
+	NiObjectNET::LinkRecord *record = (NiObjectNET::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
 	NiStreamLoadBinary( stream, record->extraLinkID );
 	NiStreamLoadBinary( stream, record->controllersLinkID );
@@ -416,7 +416,7 @@ Resolves the link IDs of the list heads.
 void NiObjectNET::LinkObject( NiStream &stream ) {
 	NiObject::LinkObject( stream );
 
-	NiObjectNETLoadRecord *record = (NiObjectNETLoadRecord *)stream.GetLoadRecord();
+	NiObjectNET::LinkRecord *record = (NiObjectNET::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
 	if ( record->extraLinkID ) {
 		extra = (NiExtraData *)stream.GetObjectFromLinkID( record->extraLinkID );
@@ -485,7 +485,7 @@ bool NiObjectNET::IsEqual( NiObject *object ) {
 
 	NiExtraData *pExtra0 = extra;	// (name invented; fits the /Od frame order)
 	NiExtraData *pExtra1 = net->extra;	// (name invented; fits the /Od frame order)
-	if ( pExtra0->Count() != pExtra1->Count() ) {
+	if ( pExtra0->ItemsInList() != pExtra1->ItemsInList() ) {
 		return false;
 	}
 	while ( pExtra0 && pExtra1 ) {

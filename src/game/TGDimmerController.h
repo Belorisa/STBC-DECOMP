@@ -34,13 +34,13 @@
 ================
 TGDimmerControllerLoadRecord
 
-The record CreateObject hands the stream, under a vtable of its own
+The record CreateFromStream hands the stream, under a vtable of its own
 (0x88B83C). The class name is invented.
 ================
 */
 // FUNCTION: STBC 0x004553c0 ??_GTGDimmerControllerLoadRecord@@UAEPAXI@Z @game/TGDimmerController
 // FUNCTION: STBC 0x004553e0 ??1TGDimmerControllerLoadRecord@@UAE@XZ @game/TGDimmerController
-class TGDimmerControllerLoadRecord : public NiFloatControllerLoadRecord {
+class TGDimmerControllerLoadRecord : public NiFloatController::LinkRecord {
 };
 
 // FUNCTION: STBC 0x00455970 ??_GTGDimmerController@@UAEPAXI@Z @game/TGDimmerController
@@ -79,8 +79,8 @@ public:
 	static TGDimmerController *	FindController( NiObjectNET *target );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

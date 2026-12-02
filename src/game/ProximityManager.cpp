@@ -28,10 +28,10 @@
 #include "NiSource.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005a7380 _$E69
-// FUNCTION: STBC 0x005a7390 _$E68
-// FUNCTION: STBC 0x005a73a0 _$E290
-// FUNCTION: STBC 0x005a73b0 _$E289
+// FUNCTION: STBC 0x005a7380 _$E76
+// FUNCTION: STBC 0x005a7390 _$E75
+// FUNCTION: STBC 0x005a73a0 _$E193
+// FUNCTION: STBC 0x005a73b0 _$E192
 // FUNCTION: STBC 0x005a73c0 _$E80
 // FUNCTION: STBC 0x005a73d0 _$E79
 // FUNCTION: STBC 0x005a73e0 _$E84
@@ -40,18 +40,18 @@
 // FUNCTION: STBC 0x005a7410 _$E87
 // FUNCTION: STBC 0x005a7530 _$E92
 // FUNCTION: STBC 0x005a7540 _$E91
-// FUNCTION: STBC 0x005a78c0 _$E209
-// FUNCTION: STBC 0x005a78d0 _$E208
-// FUNCTION: STBC 0x005a94b0 _$E151
-// FUNCTION: STBC 0x005a94c0 _$E150
-// FUNCTION: STBC 0x005a9700 _$E164
-// FUNCTION: STBC 0x005a9710 _$E163
-// FUNCTION: STBC 0x005a99f0 _$E214
-// FUNCTION: STBC 0x005a9a00 _$E213
+// FUNCTION: STBC 0x005a78c0 _$E107
+// FUNCTION: STBC 0x005a78d0 _$E106
+// FUNCTION: STBC 0x005a94b0 _$E200
+// FUNCTION: STBC 0x005a94c0 _$E199
+// FUNCTION: STBC 0x005a9700 _$E213
+// FUNCTION: STBC 0x005a9710 _$E212
+// FUNCTION: STBC 0x005a99f0 _$E112
+// FUNCTION: STBC 0x005a9a00 _$E111
 // FUNCTION: STBC 0x005a9ac0 _$E295
 // FUNCTION: STBC 0x005a9ad0 _$E294
-// FUNCTION: STBC 0x005a9ae0 _$E218
-// FUNCTION: STBC 0x005a9af0 _$E217
+// FUNCTION: STBC 0x005a9ae0 _$E116
+// FUNCTION: STBC 0x005a9af0 _$E115
 // FUNCTION: STBC 0x005a9b00 _$E299
 // FUNCTION: STBC 0x005a9b10 _$E298
 // FUNCTION: STBC 0x005a9b20 _$E306
@@ -60,20 +60,20 @@
 // FUNCTION: STBC 0x005a9bc0 _$E324
 // FUNCTION: STBC 0x005a9bd0 _$E329
 // FUNCTION: STBC 0x005a9be0 _$E328
-// FUNCTION: STBC 0x005a9bf0 _$E109
-// FUNCTION: STBC 0x005a9c00 _$E108
-// FUNCTION: STBC 0x005a9c10 _$E242
-// FUNCTION: STBC 0x005a9c20 _$E241
-// FUNCTION: STBC 0x005a9c30 _$E249
-// FUNCTION: STBC 0x005a9c40 _$E248
-// FUNCTION: STBC 0x005a9c50 _$E253
-// FUNCTION: STBC 0x005a9c60 _$E252
-// FUNCTION: STBC 0x005a9c70 _$E257
-// FUNCTION: STBC 0x005a9c80 _$E256
-// FUNCTION: STBC 0x005a9ce0 _$E261
-// FUNCTION: STBC 0x005a9cf0 _$E260
-// FUNCTION: STBC 0x005a9d30 _$E267
-// FUNCTION: STBC 0x005a9d40 _$E266
+// FUNCTION: STBC 0x005a9bf0 _$E218
+// FUNCTION: STBC 0x005a9c00 _$E217
+// FUNCTION: STBC 0x005a9c10 _$E145
+// FUNCTION: STBC 0x005a9c20 _$E144
+// FUNCTION: STBC 0x005a9c30 _$E149
+// FUNCTION: STBC 0x005a9c40 _$E148
+// FUNCTION: STBC 0x005a9c50 _$E153
+// FUNCTION: STBC 0x005a9c60 _$E152
+// FUNCTION: STBC 0x005a9c70 _$E160
+// FUNCTION: STBC 0x005a9c80 _$E159
+// FUNCTION: STBC 0x005a9ce0 _$E164
+// FUNCTION: STBC 0x005a9cf0 _$E163
+// FUNCTION: STBC 0x005a9d30 _$E170
+// FUNCTION: STBC 0x005a9d40 _$E169
 // FUNCTION: STBC 0x005a9d50 _$E333
 // FUNCTION: STBC 0x005a9d60 _$E332
 // FUNCTION: STBC 0x005a9d70 _$E337
@@ -94,12 +94,12 @@
 // FUNCTION: STBC 0x005a9ec0 _$E364
 // FUNCTION: STBC 0x005a9ed0 _$E369
 // FUNCTION: STBC 0x005a9ee0 _$E368
-// FUNCTION: STBC 0x005a9ef0 _$E114
-// FUNCTION: STBC 0x005a9f00 _$E113
+// FUNCTION: STBC 0x005a9ef0 _$E223
+// FUNCTION: STBC 0x005a9f00 _$E222
 // FUNCTION: STBC 0x005a9f10 _$E373
 // FUNCTION: STBC 0x005a9f20 _$E372
-// FUNCTION: STBC 0x005a9f30 _$E119
-// FUNCTION: STBC 0x005a9f40 _$E118
+// FUNCTION: STBC 0x005a9f30 _$E228
+// FUNCTION: STBC 0x005a9f40 _$E227
 // FUNCTION: STBC 0x005a9f50 _$E377
 // FUNCTION: STBC 0x005a9f60 _$E376
 // FUNCTION: STBC 0x005a9f70 _$E381
@@ -108,42 +108,42 @@
 // FUNCTION: STBC 0x005a9fa0 _$E384
 // FUNCTION: STBC 0x005a9fb0 _$E389
 // FUNCTION: STBC 0x005a9fc0 _$E388
-// FUNCTION: STBC 0x005a9fd0 _$E128
-// FUNCTION: STBC 0x005a9fe0 _$E127
+// FUNCTION: STBC 0x005a9fd0 _$E233
+// FUNCTION: STBC 0x005a9fe0 _$E232
 // FUNCTION: STBC 0x005a9ff0 _$E393
 // FUNCTION: STBC 0x005aa000 _$E392
 // FUNCTION: STBC 0x005aa010 _$E397
 // FUNCTION: STBC 0x005aa020 _$E396
 // FUNCTION: STBC 0x005aa030 _$E401
 // FUNCTION: STBC 0x005aa040 _$E400
-// FUNCTION: STBC 0x005aa050 _$E134
-// FUNCTION: STBC 0x005aa060 _$E133
-// FUNCTION: STBC 0x005aa070 _$E139
-// FUNCTION: STBC 0x005aa080 _$E138
-// FUNCTION: STBC 0x005aa090 _$E169
-// FUNCTION: STBC 0x005aa0a0 _$E168
+// FUNCTION: STBC 0x005aa050 _$E239
+// FUNCTION: STBC 0x005aa060 _$E238
+// FUNCTION: STBC 0x005aa070 _$E244
+// FUNCTION: STBC 0x005aa080 _$E243
+// FUNCTION: STBC 0x005aa090 _$E254
+// FUNCTION: STBC 0x005aa0a0 _$E253
 // FUNCTION: STBC 0x005aa0b0 _$E405
 // FUNCTION: STBC 0x005aa0c0 _$E404
-// FUNCTION: STBC 0x005aa0d0 _$E174
-// FUNCTION: STBC 0x005aa0e0 _$E173
+// FUNCTION: STBC 0x005aa0d0 _$E259
+// FUNCTION: STBC 0x005aa0e0 _$E258
 // FUNCTION: STBC 0x005aa0f0 _$E409
 // FUNCTION: STBC 0x005aa100 _$E408
 // FUNCTION: STBC 0x005aa110 _$E413
 // FUNCTION: STBC 0x005aa120 _$E412
-// FUNCTION: STBC 0x005aa130 _$E179
-// FUNCTION: STBC 0x005aa140 _$E178
+// FUNCTION: STBC 0x005aa130 _$E264
+// FUNCTION: STBC 0x005aa140 _$E263
 // FUNCTION: STBC 0x005aa150 _$E417
 // FUNCTION: STBC 0x005aa160 _$E416
-// FUNCTION: STBC 0x005aa170 _$E144
-// FUNCTION: STBC 0x005aa180 _$E143
+// FUNCTION: STBC 0x005aa170 _$E249
+// FUNCTION: STBC 0x005aa180 _$E248
 // FUNCTION: STBC 0x005aa190 _$E421
 // FUNCTION: STBC 0x005aa1a0 _$E420
 // FUNCTION: STBC 0x005aa1b0 _$E425
 // FUNCTION: STBC 0x005aa1c0 _$E424
-// FUNCTION: STBC 0x005aa1d0 _$E184
-// FUNCTION: STBC 0x005aa1e0 _$E183
-// FUNCTION: STBC 0x005aa1f0 _$E189
-// FUNCTION: STBC 0x005aa200 _$E188
+// FUNCTION: STBC 0x005aa1d0 _$E269
+// FUNCTION: STBC 0x005aa1e0 _$E268
+// FUNCTION: STBC 0x005aa1f0 _$E274
+// FUNCTION: STBC 0x005aa200 _$E273
 // FUNCTION: STBC 0x005aa210 _$E429
 // FUNCTION: STBC 0x005aa220 _$E428
 // FUNCTION: STBC 0x005aa230 _$E433
@@ -160,14 +160,14 @@
 // FUNCTION: STBC 0x005aa320 _$E452
 // FUNCTION: STBC 0x005aa330 _$E457
 // FUNCTION: STBC 0x005aa340 _$E456
-// FUNCTION: STBC 0x005aa350 _$E194
-// FUNCTION: STBC 0x005aa360 _$E193
+// FUNCTION: STBC 0x005aa350 _$E279
+// FUNCTION: STBC 0x005aa360 _$E278
 // FUNCTION: STBC 0x005aa370 _$E461
 // FUNCTION: STBC 0x005aa380 _$E460
-// FUNCTION: STBC 0x005aa390 _$E199
-// FUNCTION: STBC 0x005aa3a0 _$E198
-// FUNCTION: STBC 0x005aa3b0 _$E204
-// FUNCTION: STBC 0x005aa3c0 _$E203
+// FUNCTION: STBC 0x005aa390 _$E284
+// FUNCTION: STBC 0x005aa3a0 _$E283
+// FUNCTION: STBC 0x005aa3b0 _$E289
+// FUNCTION: STBC 0x005aa3c0 _$E288
 // FUNCTION: STBC 0x005aa500 _$E465
 // FUNCTION: STBC 0x005aa510 _$E464
 // FUNCTION: STBC 0x005aa520 _$E470
@@ -199,8 +199,8 @@
 // FUNCTION: STBC 0x005aa3f0 ?_Construct@std@@YAXPAPAVObjectClass@@ABQAV2@@Z
 
 // A static of an included header: its initialiser with a guard byte, and the exit-time registration.
-// FUNCTION: STBC 0x005aa4d0 _$E486
-// FUNCTION: STBC 0x005aa4f0 _$E485
+// FUNCTION: STBC 0x005aa4d0 _$E487
+// FUNCTION: STBC 0x005aa4f0 _$E486
 
 // DATA: STBC 0x008e5f58
 bool ProximityManager::playerCollisionsEnabled = true;
@@ -214,14 +214,17 @@ ProximityManager::ProximityManager
 ================
 */
 // FUNCTION: STBC 0x005a7420
-// PARKED: schedule: stores of the axis numbers 1 and 2 are scheduled after the owner stores (97.5)
 ProximityManager::ProximityManager( void ) : set( NULL ), pairCounts( 0x80 ) {
 	axes[0].Reserve( 0x100 );
 	axes[1].Reserve( 0x100 );
 	axes[2].Reserve( 0x100 );
-	axes[0].axis = 0;
-	axes[1].axis = 1;
-	axes[2].axis = 2;
+	// MATCH-PENDING: R17, the axis numbers are stored through pointer locals only so the stores stay ahead of the owner stores: retail's order needs this's class unrefined by a second pointer into the object (c2trace memory disambiguation, the card's 2026-11-23 read), and these locals are one form of that pointer with no evidence for it (user's ruling, 2026-11-24: kept as MATCH-PENDING)
+	ProximityAxis *a0 = &axes[0];
+	ProximityAxis *a1 = &axes[1];
+	ProximityAxis *a2 = &axes[2];
+	a0->axis = 0;
+	a1->axis = 1;
+	a2->axis = 2;
 	axes[0].owner = this;
 	axes[1].owner = this;
 	axes[2].owner = this;
@@ -309,7 +312,7 @@ void ProximityManager::AddObject( ObjectClass *object ) {
 			endpoints[1].entry = index;
 			axes[i].Unknown5A8CC0( endpoints[0], endpoints[1], &pairCounts, &table, &touching );
 		}
-		if ( object->IsTypeOf( PROXIMITYCHECK_TYPE ) ) {
+		if ( object->IsTypeOf( CT_PROXIMITY_CHECK ) ) {
 			( (ProximityCheck *)object )->SetManager( this );
 		}
 	}
@@ -324,7 +327,6 @@ empties its entry.
 ================
 */
 // FUNCTION: STBC 0x005a7720
-// MATCH-PENDING: R17, exact only through the invented ProximityPairCounts::GetCount/SetCount (no evidence beyond codegen shape)
 void ProximityManager::RemoveObject( ObjectClass *object ) {
 	if ( !( object->GetCollisionFlags() & ObjectClass::CFB_IN_PROXIMITY_MANAGER ) ) {
 		return;
@@ -345,7 +347,7 @@ void ProximityManager::RemoveObject( ObjectClass *object ) {
 					touching.remove( ProximityPair( object, other ) );
 				}
 			}
-			pairCounts.SetCount( index, i, 0 );
+			pairCounts.ClearCount( index, i );
 		}
 	}
 	table.Remove( index, this );
@@ -392,7 +394,7 @@ ProximityManager::ObjectIterator *ProximityManager::GetNearObjects( const NiPoin
 		float coordinate = center[axisIndex];
 		for ( int i = 0; i < axis.numEndpoints; i++ ) {
 			ProximityEndpoint endpoint = axis.endpoints[i];
-			if ( table.entries[endpoint.entry].object->IsTypeOf( PROXIMITYCHECK_TYPE ) ) {
+			if ( table.entries[endpoint.entry].object->IsTypeOf( CT_PROXIMITY_CHECK ) ) {
 				continue;
 			}
 			float atmosphere = 0.0f;
@@ -498,11 +500,11 @@ ProximityManager::ObjectIterator *ProximityManager::GetLineIntersectObjects( con
 			}
 		}
 		if ( endpoint.isMin ) {
-			if ( endpoint.value - atmosphere <= maximum[thinnest] && !object->IsTypeOf( PROXIMITYCHECK_TYPE ) ) {
+			if ( endpoint.value - atmosphere <= maximum[thinnest] && !object->IsTypeOf( CT_PROXIMITY_CHECK ) ) {
 				counts[endpoint.entry]++;
 			}
 		} else {
-			if ( atmosphere + endpoint.value < minimum[thinnest] && !object->IsTypeOf( PROXIMITYCHECK_TYPE ) ) {
+			if ( atmosphere + endpoint.value < minimum[thinnest] && !object->IsTypeOf( CT_PROXIMITY_CHECK ) ) {
 				counts[endpoint.entry]--;
 			}
 		}
@@ -614,7 +616,7 @@ void ProximityManager::Update( void ) {
 	for ( int i = 0; i < table.numEntries; i++ ) {
 		ObjectClass *object = table.GetObject( i );
 		if ( object != NULL ) {
-			if ( object->IsTypeOf( PROXIMITYCHECK_TYPE ) && object->GetContainingSet() == NULL ) {
+			if ( object->IsTypeOf( CT_PROXIMITY_CHECK ) && object->GetContainingSet() == NULL ) {
 				object->UpdateNodeOnly();
 			}
 			UpdateEntryBounds( i );
@@ -691,18 +693,18 @@ void ProximityManager::SortAxis( int axisIndex ) {
 				ProximityEndpoint &lower = axis.endpoints[i];
 				ProximityEndpoint &upper = axis.endpoints[i + 1];
 				if ( upper.isMin ) {
-					if ( !lower.isMin && lower.entry != upper.entry && pairCounts.Decrement( upper.entry, lower.entry ) == 2 ) {
-						ObjectClass *a = table.entries[upper.entry].object;
-						ObjectClass *b = table.entries[lower.entry].object;
+					if ( !lower.isMin && lower.entry != upper.entry && pairCounts.Decrement( lower.entry, upper.entry ) == 2 ) {
+						ObjectClass *a = table.entries[lower.entry].object;
+						ObjectClass *b = table.entries[upper.entry].object;
 						if ( ObjectsInteract( a, b ) ) {
 							touching.remove( ProximityPair( a, b ) );
 						}
 					}
-				} else if ( lower.isMin && lower.entry != upper.entry && pairCounts.Increment( upper.entry, lower.entry ) == 3 ) {
-					ObjectClass *a = table.entries[upper.entry].object;
-					ObjectClass *b = table.entries[lower.entry].object;
+				} else if ( lower.isMin && lower.entry != upper.entry && pairCounts.Increment( lower.entry, upper.entry ) == 3 ) {
+					ObjectClass *a = table.entries[lower.entry].object;
+					ObjectClass *b = table.entries[upper.entry].object;
 					if ( ObjectsInteract( a, b ) ) {
-						touching.push_back( ProximityPair( a, b ) );
+						touching.push_front( ProximityPair( a, b ) );
 					}
 				}
 				if ( i < restart ) {
@@ -787,18 +789,18 @@ collide.
 */
 // FUNCTION: STBC 0x005a8810
 void ProximityManager::CollidePair( ObjectClass *a, ObjectClass *b ) {
-	if ( a->IsTypeOf( PROXIMITYCHECK_TYPE ) ) {
+	if ( a->IsTypeOf( CT_PROXIMITY_CHECK ) ) {
 		( (ProximityCheck *)a )->CheckProximity( b );
 		return;
 	}
-	if ( b->IsTypeOf( PROXIMITYCHECK_TYPE ) ) {
+	if ( b->IsTypeOf( CT_PROXIMITY_CHECK ) ) {
 		( (ProximityCheck *)b )->CheckProximity( a );
 		return;
 	}
-	if ( a->IsTypeOf( TORPEDO_TYPE ) || b->IsTypeOf( TORPEDO_TYPE ) ) {
+	if ( a->IsTypeOf( CT_TORPEDO ) || b->IsTypeOf( CT_TORPEDO ) ) {
 		Torpedo *torpedo;
 		ObjectClass *target;
-		if ( a->IsTypeOf( TORPEDO_TYPE ) ) {
+		if ( a->IsTypeOf( CT_TORPEDO ) ) {
 			torpedo = (Torpedo *)a;
 			target = b;
 		} else {
@@ -808,7 +810,7 @@ void ProximityManager::CollidePair( ObjectClass *a, ObjectClass *b ) {
 		torpedo->DetectCollision( target );
 		return;
 	}
-	if ( a->IsTypeOf( DAMAGEABLEOBJECT_TYPE ) && b->IsTypeOf( DAMAGEABLEOBJECT_TYPE ) ) {
+	if ( a->IsTypeOf( CT_DAMAGEABLE_OBJECT ) && b->IsTypeOf( CT_DAMAGEABLE_OBJECT ) ) {
 		CollideDamageables( (DamageableObject *)a, (DamageableObject *)b );
 	}
 }
@@ -859,7 +861,7 @@ void ProximityManager::CollideDamageables( DamageableObject *a, DamageableObject
 	}
 
 	CollisionRecorder recorder;
-	if ( a->VirtualSlot82( b, &recorder ) ) {
+	if ( a->TestCollision( b, &recorder ) ) {
 		CollisionState state;
 		state.mass = a->GetMass();
 		state.velocity = a->GetVelocity();
@@ -873,8 +875,8 @@ void ProximityManager::CollideDamageables( DamageableObject *a, DamageableObject
 		state.angularVelocity = b->GetAngularVelocity();
 		recorder.SetState( 1, state );
 
-		a->VirtualSlot84( &recorder, b, 0 );
-		b->VirtualSlot84( &recorder, a, 1 );
+		a->ApplyCollision( &recorder, b, 0 );
+		b->ApplyCollision( &recorder, a, 1 );
 	}
 }
 
@@ -890,7 +892,7 @@ can collide goes on the touching list.
 ================
 */
 // FUNCTION: STBC 0x005a8cc0
-// DRAFT: inline budget: retail calls NiTList<int>'s NewItem (0x486880) out of line (GetNext, 0x55B7C0, is, with the single-statement bodies unbraced), and the first push_back's _Buynode (0x5A9D00) and _Construct (0x5AA3D0); this build expands them. RemovePos (0x5AA410) is out of line through NiTList::Remove, as in retail. The searches, the open list and the two counting loops agree
+// DRAFT: inline budget: retail calls NiTList<int>'s AllocNode (0x486880) out of line (GetNext, 0x55B7C0, is, with the single-statement bodies unbraced), and the first push_back's _Buynode (0x5A9D00) and _Construct (0x5AA3D0); this build expands them. RemovePos (0x5AA410) is out of line through NiTList::Remove, as in retail. The searches, the open list and the two counting loops agree
 void ProximityAxis::Unknown5A8CC0( const ProximityEndpoint &lower, const ProximityEndpoint &upper, ProximityPairCounts *counts, ProximityObjectTable *table, std::list<ProximityPair> *touching ) {
 	if ( numEndpoints + 2 > capacity )
 		Reserve( capacity + 0x40 );
@@ -933,7 +935,7 @@ void ProximityAxis::Unknown5A8CC0( const ProximityEndpoint &lower, const Proximi
 	for ( i = 0; i < lowerIndex; i++ ) {
 		ProximityEndpoint &endpoint = endpoints[i];
 		if ( endpoint.isMin )
-			open.AddTail( endpoint.entry );
+			open.AddHead( endpoint.entry );
 		else
 			open.Remove( endpoint.entry );
 	}
@@ -946,7 +948,7 @@ void ProximityAxis::Unknown5A8CC0( const ProximityEndpoint &lower, const Proximi
 			ObjectClass *a = table->entries[entry].object;
 			ObjectClass *b = table->entries[other].object;
 			if ( ProximityManager::ObjectsInteract( a, b ) )
-				touching->push_back( ProximityPair( a, b ) );
+				touching->push_front( ProximityPair( a, b ) );
 		}
 	}
 
@@ -959,7 +961,7 @@ void ProximityAxis::Unknown5A8CC0( const ProximityEndpoint &lower, const Proximi
 					ObjectClass *a = table->entries[entry].object;
 					ObjectClass *b = table->entries[other].object;
 					if ( ProximityManager::ObjectsInteract( a, b ) )
-						touching->push_back( ProximityPair( a, b ) );
+						touching->push_front( ProximityPair( a, b ) );
 				}
 			}
 		}
@@ -1149,7 +1151,7 @@ A proximity check in the table is deleted with it.
 ProximityObjectTable::~ProximityObjectTable( void ) {
 	for ( int i = 0; i < numEntries; i++ ) {
 		ProximityCheck *check = (ProximityCheck *)entries[i].object;
-		if ( check != NULL && check->IsTypeOf( PROXIMITYCHECK_TYPE ) ) {
+		if ( check != NULL && check->IsTypeOf( CT_PROXIMITY_CHECK ) ) {
 			check->SetManager( NULL );
 			check->RemoveAndDelete();
 		}
@@ -1216,11 +1218,11 @@ void ProximityObjectTable::Remove( int index, ProximityManager *manager ) {
 	ObjectClass *object = entries[index].object;
 	for ( int i = 0; i < numEntries; i++ ) {
 		ObjectClass *other = entries[i].object;
-		if ( other != NULL && other->IsTypeOf( PROXIMITYCHECK_TYPE ) && object->IsObjectAttached( other ) ) {
+		if ( other != NULL && other->IsTypeOf( CT_PROXIMITY_CHECK ) && object->IsObjectAttached( other ) ) {
 			manager->RemoveObject( other );
 		}
 	}
-	if ( object->IsTypeOf( PROXIMITYCHECK_TYPE ) ) {
+	if ( object->IsTypeOf( CT_PROXIMITY_CHECK ) ) {
 		ProximityCheck *check = (ProximityCheck *)object;
 		check->SetManager( NULL );
 		check->RemoveAndDelete();
@@ -1377,9 +1379,9 @@ bool ProximityManager::VirtualSlot00( TGStream *stream ) {
 	for ( int i = 0; i < table.numEntries; i++ ) {
 		ProximityEntry entry = table.entries[i];
 		ObjectClass *object = entry.object;
-		if ( object != NULL && object->IsTypeOf( PROXIMITYCHECK_TYPE ) && object->GetContainingSet() == NULL ) {
+		if ( object != NULL && object->IsTypeOf( CT_PROXIMITY_CHECK ) && object->GetContainingSet() == NULL ) {
 			stream->WriteBool( true );
-			if ( !object->WriteToStream( stream ) ) {
+			if ( !object->Serialize( stream ) ) {
 				return false;
 			}
 		}

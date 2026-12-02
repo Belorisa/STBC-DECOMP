@@ -36,7 +36,7 @@ struct TGLocalizedString {
 class TGLocalizationDatabase {
 public:
 	// Create's empty database, built in place (invented spelling).
-					TGLocalizationDatabase( void ) : missingString( "" ) { name = NULL; entries = NULL; unknown18 = NULL; registered = false; }
+					TGLocalizationDatabase( void ) : missingString( "" ) { name = NULL; entries = NULL; fileNameBlock = NULL; registered = false; }
 	~TGLocalizationDatabase( void );
 
 	static TGLocalizationDatabase *	Create( char *, bool );
@@ -67,11 +67,13 @@ protected:
 
 	bool				registered;		// 0x00 set by the manager's RegisterDatabase (invented name)
 	char *				name;			// 0x04 the file the database was loaded from: the manager's lookup by name (0x6D03F0) compares it (invented name)
-	int					unknown08;		// 0x08 the file's second header word, 1 (ReadHeader rejects others)
-	int					unknown0C;		// 0x0C the file's third header word, 0 (ReadHeader rejects others)
+	// the file's version (SWON's TGLocalizationDatabase::Load, Tesla_pt.exe:
+	// "wrong version number (must be 1.0)", "unsupported major/minor version")
+	int					majorVersion;		// 0x08 the file's second header word, 1 (ReadHeader rejects others)
+	int					minorVersion;		// 0x0C the file's third header word, 0 (ReadHeader rejects others)
 	int					entryCount;		// 0x10
 	TGLocalizedString *	entries;		// 0x14
-	char *				unknown18;		// 0x18 a heap block, freed by the destructor
+	char *				fileNameBlock;		// 0x18 the block of file names the entries point into; freed by the destructor (name invented)
 	TGString			missingString;	// 0x1C what GetString returns for an unknown key
 };
 

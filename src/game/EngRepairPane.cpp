@@ -40,8 +40,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x005528b0 _$E503
-// FUNCTION: STBC 0x005528d0 _$E502
+// FUNCTION: STBC 0x005528b0 _$E504
+// FUNCTION: STBC 0x005528d0 _$E503
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00550610 _$E32
@@ -54,10 +54,10 @@
 // FUNCTION: STBC 0x00550680 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00550690 _$E57
-// FUNCTION: STBC 0x005506a0 _$E56
-// FUNCTION: STBC 0x005506b0 _$E61
-// FUNCTION: STBC 0x005506c0 _$E60
+// FUNCTION: STBC 0x00550690 _$E64
+// FUNCTION: STBC 0x005506a0 _$E63
+// FUNCTION: STBC 0x005506b0 _$E68
+// FUNCTION: STBC 0x005506c0 _$E67
 // FUNCTION: STBC 0x005506d0 _$E72
 // FUNCTION: STBC 0x005506e0 _$E71
 // FUNCTION: STBC 0x00550db0 _$E76
@@ -66,14 +66,14 @@
 // FUNCTION: STBC 0x00550e50 _$E79
 // FUNCTION: STBC 0x00551210 _$E84
 // FUNCTION: STBC 0x00551220 _$E83
-// FUNCTION: STBC 0x00551650 _$E208
-// FUNCTION: STBC 0x00551660 _$E207
-// FUNCTION: STBC 0x005520d0 _$E150
-// FUNCTION: STBC 0x005520e0 _$E149
-// FUNCTION: STBC 0x005520f0 _$E163
-// FUNCTION: STBC 0x00552100 _$E162
-// FUNCTION: STBC 0x00552110 _$E213
-// FUNCTION: STBC 0x00552120 _$E212
+// FUNCTION: STBC 0x00551650 _$E106
+// FUNCTION: STBC 0x00551660 _$E105
+// FUNCTION: STBC 0x005520d0 _$E113
+// FUNCTION: STBC 0x005520e0 _$E112
+// FUNCTION: STBC 0x005520f0 _$E126
+// FUNCTION: STBC 0x00552100 _$E125
+// FUNCTION: STBC 0x00552110 _$E131
+// FUNCTION: STBC 0x00552120 _$E130
 // FUNCTION: STBC 0x00552130 _$E218
 // FUNCTION: STBC 0x00552140 _$E217
 // FUNCTION: STBC 0x00552150 _$E222
@@ -86,14 +86,14 @@
 // FUNCTION: STBC 0x005521c0 _$E338
 // FUNCTION: STBC 0x005521d0 _$E343
 // FUNCTION: STBC 0x005521e0 _$E342
-// FUNCTION: STBC 0x005521f0 _$E108
-// FUNCTION: STBC 0x00552200 _$E107
+// FUNCTION: STBC 0x005521f0 _$E136
+// FUNCTION: STBC 0x00552200 _$E135
 // FUNCTION: STBC 0x00552210 _$E281
 // FUNCTION: STBC 0x00552220 _$E280
-// FUNCTION: STBC 0x00552230 _$E288
-// FUNCTION: STBC 0x00552240 _$E287
-// FUNCTION: STBC 0x00552250 _$E292
-// FUNCTION: STBC 0x00552260 _$E291
+// FUNCTION: STBC 0x00552230 _$E285
+// FUNCTION: STBC 0x00552240 _$E284
+// FUNCTION: STBC 0x00552250 _$E289
+// FUNCTION: STBC 0x00552260 _$E288
 // FUNCTION: STBC 0x00552270 _$E296
 // FUNCTION: STBC 0x00552280 _$E295
 // FUNCTION: STBC 0x00552290 _$E300
@@ -120,12 +120,12 @@
 // FUNCTION: STBC 0x005523e0 _$E378
 // FUNCTION: STBC 0x005523f0 _$E383
 // FUNCTION: STBC 0x00552400 _$E382
-// FUNCTION: STBC 0x00552410 _$E113
-// FUNCTION: STBC 0x00552420 _$E112
+// FUNCTION: STBC 0x00552410 _$E141
+// FUNCTION: STBC 0x00552420 _$E140
 // FUNCTION: STBC 0x00552430 _$E387
 // FUNCTION: STBC 0x00552440 _$E386
-// FUNCTION: STBC 0x00552450 _$E118
-// FUNCTION: STBC 0x00552460 _$E117
+// FUNCTION: STBC 0x00552450 _$E146
+// FUNCTION: STBC 0x00552460 _$E145
 // FUNCTION: STBC 0x00552470 _$E391
 // FUNCTION: STBC 0x00552480 _$E390
 // FUNCTION: STBC 0x00552490 _$E395
@@ -134,42 +134,42 @@
 // FUNCTION: STBC 0x005524c0 _$E398
 // FUNCTION: STBC 0x005524d0 _$E403
 // FUNCTION: STBC 0x005524e0 _$E402
-// FUNCTION: STBC 0x005524f0 _$E127
-// FUNCTION: STBC 0x00552500 _$E126
+// FUNCTION: STBC 0x005524f0 _$E155
+// FUNCTION: STBC 0x00552500 _$E154
 // FUNCTION: STBC 0x00552510 _$E407
 // FUNCTION: STBC 0x00552520 _$E406
 // FUNCTION: STBC 0x00552530 _$E411
 // FUNCTION: STBC 0x00552540 _$E410
 // FUNCTION: STBC 0x00552550 _$E415
 // FUNCTION: STBC 0x00552560 _$E414
-// FUNCTION: STBC 0x00552570 _$E133
-// FUNCTION: STBC 0x00552580 _$E132
-// FUNCTION: STBC 0x00552590 _$E138
-// FUNCTION: STBC 0x005525a0 _$E137
-// FUNCTION: STBC 0x005525b0 _$E168
-// FUNCTION: STBC 0x005525c0 _$E167
+// FUNCTION: STBC 0x00552570 _$E161
+// FUNCTION: STBC 0x00552580 _$E160
+// FUNCTION: STBC 0x00552590 _$E166
+// FUNCTION: STBC 0x005525a0 _$E165
+// FUNCTION: STBC 0x005525b0 _$E176
+// FUNCTION: STBC 0x005525c0 _$E175
 // FUNCTION: STBC 0x005525d0 _$E419
 // FUNCTION: STBC 0x005525e0 _$E418
-// FUNCTION: STBC 0x005525f0 _$E173
-// FUNCTION: STBC 0x00552600 _$E172
+// FUNCTION: STBC 0x005525f0 _$E181
+// FUNCTION: STBC 0x00552600 _$E180
 // FUNCTION: STBC 0x00552610 _$E423
 // FUNCTION: STBC 0x00552620 _$E422
 // FUNCTION: STBC 0x00552630 _$E427
 // FUNCTION: STBC 0x00552640 _$E426
-// FUNCTION: STBC 0x00552650 _$E178
-// FUNCTION: STBC 0x00552660 _$E177
+// FUNCTION: STBC 0x00552650 _$E186
+// FUNCTION: STBC 0x00552660 _$E185
 // FUNCTION: STBC 0x00552670 _$E431
 // FUNCTION: STBC 0x00552680 _$E430
-// FUNCTION: STBC 0x00552690 _$E143
-// FUNCTION: STBC 0x005526a0 _$E142
+// FUNCTION: STBC 0x00552690 _$E171
+// FUNCTION: STBC 0x005526a0 _$E170
 // FUNCTION: STBC 0x005526b0 _$E435
 // FUNCTION: STBC 0x005526c0 _$E434
 // FUNCTION: STBC 0x005526d0 _$E439
 // FUNCTION: STBC 0x005526e0 _$E438
-// FUNCTION: STBC 0x005526f0 _$E183
-// FUNCTION: STBC 0x00552700 _$E182
-// FUNCTION: STBC 0x00552710 _$E188
-// FUNCTION: STBC 0x00552720 _$E187
+// FUNCTION: STBC 0x005526f0 _$E191
+// FUNCTION: STBC 0x00552700 _$E190
+// FUNCTION: STBC 0x00552710 _$E196
+// FUNCTION: STBC 0x00552720 _$E195
 // FUNCTION: STBC 0x00552730 _$E443
 // FUNCTION: STBC 0x00552740 _$E442
 // FUNCTION: STBC 0x00552750 _$E447
@@ -186,14 +186,14 @@
 // FUNCTION: STBC 0x00552800 _$E466
 // FUNCTION: STBC 0x00552810 _$E471
 // FUNCTION: STBC 0x00552820 _$E470
-// FUNCTION: STBC 0x00552830 _$E193
-// FUNCTION: STBC 0x00552840 _$E192
+// FUNCTION: STBC 0x00552830 _$E201
+// FUNCTION: STBC 0x00552840 _$E200
 // FUNCTION: STBC 0x00552850 _$E475
 // FUNCTION: STBC 0x00552860 _$E474
-// FUNCTION: STBC 0x00552870 _$E198
-// FUNCTION: STBC 0x00552880 _$E197
-// FUNCTION: STBC 0x00552890 _$E203
-// FUNCTION: STBC 0x005528a0 _$E202
+// FUNCTION: STBC 0x00552870 _$E206
+// FUNCTION: STBC 0x00552880 _$E205
+// FUNCTION: STBC 0x00552890 _$E211
+// FUNCTION: STBC 0x005528a0 _$E210
 // FUNCTION: STBC 0x005528e0 _$E479
 // FUNCTION: STBC 0x005528f0 _$E478
 // FUNCTION: STBC 0x00552900 _$E484
@@ -222,7 +222,7 @@ The object as an EngRepairPane; NULL when it is none.
 */
 // FUNCTION: STBC 0x00550740
 EngRepairPane *EngRepairPane::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( ENGREPAIRPANE_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_ENG_REPAIR_PANE ) ) {
 		return (EngRepairPane *)object;
 	}
 	return NULL;
@@ -238,7 +238,7 @@ assignments are tall enough for numRepairTeams buttons and one more.
 ================
 */
 // FUNCTION: STBC 0x00550770 ??0EngRepairPane@@QAE@MMH@Z
-// PARKED: x87 schedule (region 15): the fadd [repairLabel+0x24] waits 3 cycles on fadd st(0), st(0) (ready c36) and the pushes take the gap; retail issues it one cycle after push 0, an edge of latency <= 2, and loads the later sums' DEFAULT_ST_INDENT_VERT after the pushes; no spelling of the products moves the x87 chain
+// PARKED: x87 schedule: x87 instructions keep input order, and retail issues each AddChild's call setup (vtable load, pushes, this) before the indent's fld where ours hoists the fld; only extra copy levels in GetBottom (no fld/fstp evidence) delay it (98.2), the constant's and the sum's spellings give identical code
 EngRepairPane::EngRepairPane( float width, float height, int numRepairTeams ) : TGPane( width, height ) {
 	repairPane = this;
 	this->numRepairTeams = numRepairTeams;
@@ -297,7 +297,7 @@ EngRepairPane::IsTypeOf
 */
 // FUNCTION: STBC 0x00550d10
 bool EngRepairPane::IsTypeOf( int type ) {
-	if ( type == ENGREPAIRPANE_TYPE ) {
+	if ( type == CT_ENG_REPAIR_PANE ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );
@@ -911,15 +911,15 @@ The repair subsystem's ID of the new player ship is kept; none without one.
 ================
 */
 // FUNCTION: STBC 0x00551ff0
-// DRAFT: retail keeps a zero in ecx (xor ecx, ecx) for both null tests and the store; this build tests with test and stores an immediate
 void EngRepairPane::HandleSetPlayer( TGEvent *event ) {
 	ShipClass *player = Game::GetCurrentPlayer();
-	RepairSubsystem *repair = NULL;
 	if ( player != NULL ) {
-		repair = player->GetRepairSubsystem();
-	}
-	if ( repair != NULL ) {
-		repairSubsystemID = repair->GetObjID();
+		RepairSubsystem *repair = player->GetRepairSubsystem();
+		if ( repair != NULL ) {
+			repairSubsystemID = repair->GetObjID();
+		} else {
+			repairSubsystemID = 0;
+		}
 	} else {
 		repairSubsystemID = 0;
 	}
@@ -927,12 +927,12 @@ void EngRepairPane::HandleSetPlayer( TGEvent *event ) {
 
 /*
 ================
-EngRepairPane::WriteToStream
+EngRepairPane::Serialize
 ================
 */
 // FUNCTION: STBC 0x00552020
-bool EngRepairPane::WriteToStream( TGStream *stream ) {
-	if ( !TGPane::WriteToStream( stream ) ) {
+bool EngRepairPane::Serialize( TGStream *stream ) {
+	if ( !TGPane::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteInt( numRepairTeams );
@@ -947,12 +947,12 @@ bool EngRepairPane::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-EngRepairPane::ReadFromStream
+EngRepairPane::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00552080
-bool EngRepairPane::ReadFromStream( TGStream *stream ) {
-	if ( !TGPane::ReadFromStream( stream ) ) {
+bool EngRepairPane::UnSerialize( TGStream *stream ) {
+	if ( !TGPane::UnSerialize( stream ) ) {
 		return false;
 	}
 	numRepairTeams = stream->ReadInt();

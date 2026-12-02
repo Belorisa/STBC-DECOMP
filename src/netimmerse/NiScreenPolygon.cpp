@@ -18,7 +18,7 @@
 #include "NiTriBasedGeomData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007e7870 _$E30
+// FUNCTION: STBC 0x007e7870 _$E37
 // FUNCTION: STBC 0x007e7880 _$E170
 // FUNCTION: STBC 0x007e7890 _$E100
 // FUNCTION: STBC 0x007e78a0 _$E113
@@ -26,8 +26,8 @@
 // FUNCTION: STBC 0x007e78c0 _$E45
 // FUNCTION: STBC 0x007e78d0 _$E49
 // FUNCTION: STBC 0x007e78e0 _$E53
-// FUNCTION: STBC 0x007e78f0 _$E188
-// FUNCTION: STBC 0x007e7900 _$E193
+// FUNCTION: STBC 0x007e78f0 _$E187
+// FUNCTION: STBC 0x007e7900 _$E192
 // FUNCTION: STBC 0x007e7910 _$E198
 // FUNCTION: STBC 0x007e7950 _$E158
 
@@ -45,10 +45,10 @@ const NiRTTI NiScreenPolygon::rtti( "NiScreenPolygon", &NiObject::rtti );
 
 /*
 ================
-NiScreenPolygon::Register
+NiScreenPolygon::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7E68F0 ?Register@NiScreenPolygon@@SAHXZ
+// FUNCTION: STBC 0x7E68F0 ?RegisterLoader@NiScreenPolygon@@SAHXZ
 NiImplementRegister( NiScreenPolygon )
 
 /*
@@ -107,13 +107,13 @@ void NiScreenPolygon::Draw( NiRender *renderer ) {
 
 /*
 ================
-NiScreenPolygon::DrawBatched
+NiScreenPolygon::DrawAlreadyPushedTransform
 ================
 */
 // FUNCTION: STBC 0x7E6CF0
-void NiScreenPolygon::DrawBatched( NiRender *renderer ) {
+void NiScreenPolygon::DrawAlreadyPushedTransform( NiRender *renderer ) {
 	renderer->SetPropertyState( propertyState );
-	renderer->VirtualSlot51( vertices, vertex, texture, color );
+	renderer->RenderScreenPolyAlreadyPushedTransform( vertices, vertex, texture, color );
 }
 
 /*
@@ -146,13 +146,13 @@ void NiScreenPolygon::CopyMembers( NiScreenPolygon *dest ) {
 
 /*
 ================
-NiScreenPolygon::CreateObject
+NiScreenPolygon::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7E6ED0
-void NiScreenPolygon::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiScreenPolygon::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiScreenPolygon *polygon = new NiScreenPolygon;
-	stream.SetLoadRecord( new NiScreenPolygonLoadRecord );
+	stream.SetLoadRecord( new NiScreenPolygon::LinkRecord );
 	polygon->LoadBinary( stream );
 	object = polygon;
 }
@@ -195,7 +195,7 @@ void NiScreenPolygon::LoadBinary( NiStream &stream ) {
 		}
 	}
 
-	NiScreenPolygonLoadRecord *record = (NiScreenPolygonLoadRecord *)stream.GetLoadRecord();
+	NiScreenPolygon::LinkRecord *record = (NiScreenPolygon::LinkRecord *)stream.GetLoadRecord();
 	unsigned int numProps;	// (name invented; fits the /Od frame order)
 	NiStreamLoadBinary( stream, numProps );
 	for ( unsigned int l = 0; l < numProps; l++ ) {
@@ -216,7 +216,7 @@ Puts each property into the property state by its type, last first.
 void NiScreenPolygon::LinkObject( NiStream &stream ) {
 	NiObject::LinkObject( stream );
 
-	NiScreenPolygonLoadRecord *record = (NiScreenPolygonLoadRecord *)stream.GetLoadRecord();
+	NiScreenPolygon::LinkRecord *record = (NiScreenPolygon::LinkRecord *)stream.GetLoadRecord();
 	unsigned int propertyCount = record->propertyLinkIDs.GetSize();	// (name invented; fits the /Od frame order)
 	for ( int i = propertyCount - 1; i >= 0; i-- ) {
 		NiProperty *property = (NiProperty *)stream.GetObjectFromLinkID( record->propertyLinkIDs.GetAt( i ) );

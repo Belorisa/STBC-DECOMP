@@ -25,8 +25,8 @@
 // FUNCTION: STBC 0x0072b250 _$E424
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0072b260 _$E21
-// FUNCTION: STBC 0x0072b270 _$E20
+// FUNCTION: STBC 0x0072b260 _$E28
+// FUNCTION: STBC 0x0072b270 _$E27
 // FUNCTION: STBC 0x0072b280 _$E77
 // FUNCTION: STBC 0x0072b290 _$E76
 // FUNCTION: STBC 0x0072b2a0 _$E32
@@ -37,8 +37,8 @@
 // FUNCTION: STBC 0x0072b2f0 _$E39
 // FUNCTION: STBC 0x0072b300 _$E44
 // FUNCTION: STBC 0x0072b310 _$E43
-// FUNCTION: STBC 0x0072b320 _$E176
-// FUNCTION: STBC 0x0072b330 _$E175
+// FUNCTION: STBC 0x0072b320 _$E99
+// FUNCTION: STBC 0x0072b330 _$E98
 // FUNCTION: STBC 0x0072b340 _$E51
 // FUNCTION: STBC 0x0072b350 _$E50
 // FUNCTION: STBC 0x0072b360 _$E64
@@ -49,60 +49,60 @@
 // FUNCTION: STBC 0x0072b3f0 _$E193
 // FUNCTION: STBC 0x0072b400 _$E201
 // FUNCTION: STBC 0x0072b410 _$E200
-// FUNCTION: STBC 0x0072b460 _$E101
-// FUNCTION: STBC 0x0072b470 _$E100
-// FUNCTION: STBC 0x0072b680 _$E106
-// FUNCTION: STBC 0x0072b690 _$E105
-// FUNCTION: STBC 0x0072b6c0 _$E111
-// FUNCTION: STBC 0x0072b6d0 _$E110
-// FUNCTION: STBC 0x0072b760 _$E120
-// FUNCTION: STBC 0x0072b770 _$E119
-// FUNCTION: STBC 0x0072b7e0 _$E126
-// FUNCTION: STBC 0x0072b7f0 _$E125
-// FUNCTION: STBC 0x0072b800 _$E131
-// FUNCTION: STBC 0x0072b810 _$E130
-// FUNCTION: STBC 0x0072b820 _$E141
-// FUNCTION: STBC 0x0072b830 _$E140
-// FUNCTION: STBC 0x0072b860 _$E146
-// FUNCTION: STBC 0x0072b870 _$E145
-// FUNCTION: STBC 0x0072b8c0 _$E151
-// FUNCTION: STBC 0x0072b8d0 _$E150
-// FUNCTION: STBC 0x0072b900 _$E136
-// FUNCTION: STBC 0x0072b910 _$E135
+// FUNCTION: STBC 0x0072b460 _$E109
+// FUNCTION: STBC 0x0072b470 _$E108
+// FUNCTION: STBC 0x0072b680 _$E114
+// FUNCTION: STBC 0x0072b690 _$E113
+// FUNCTION: STBC 0x0072b6c0 _$E119
+// FUNCTION: STBC 0x0072b6d0 _$E118
+// FUNCTION: STBC 0x0072b760 _$E128
+// FUNCTION: STBC 0x0072b770 _$E127
+// FUNCTION: STBC 0x0072b7e0 _$E134
+// FUNCTION: STBC 0x0072b7f0 _$E133
+// FUNCTION: STBC 0x0072b800 _$E139
+// FUNCTION: STBC 0x0072b810 _$E138
+// FUNCTION: STBC 0x0072b820 _$E149
+// FUNCTION: STBC 0x0072b830 _$E148
+// FUNCTION: STBC 0x0072b860 _$E154
+// FUNCTION: STBC 0x0072b870 _$E153
+// FUNCTION: STBC 0x0072b8c0 _$E159
+// FUNCTION: STBC 0x0072b8d0 _$E158
+// FUNCTION: STBC 0x0072b900 _$E144
+// FUNCTION: STBC 0x0072b910 _$E143
 // FUNCTION: STBC 0x0072b960 _$E69
 // FUNCTION: STBC 0x0072b970 _$E68
-// FUNCTION: STBC 0x0072b980 _$E156
-// FUNCTION: STBC 0x0072b990 _$E155
-// FUNCTION: STBC 0x0072baa0 _$E161
-// FUNCTION: STBC 0x0072bab0 _$E160
-// FUNCTION: STBC 0x0072bae0 _$E166
-// FUNCTION: STBC 0x0072baf0 _$E165
-// FUNCTION: STBC 0x0072bb00 _$E171
-// FUNCTION: STBC 0x0072bb10 _$E170
-// FUNCTION: STBC 0x0072b380 _$E181
-// FUNCTION: STBC 0x0072b390 _$E180
+// FUNCTION: STBC 0x0072b980 _$E164
+// FUNCTION: STBC 0x0072b990 _$E163
+// FUNCTION: STBC 0x0072baa0 _$E169
+// FUNCTION: STBC 0x0072bab0 _$E168
+// FUNCTION: STBC 0x0072bae0 _$E174
+// FUNCTION: STBC 0x0072baf0 _$E173
+// FUNCTION: STBC 0x0072bb00 _$E179
+// FUNCTION: STBC 0x0072bb10 _$E178
+// FUNCTION: STBC 0x0072b380 _$E104
+// FUNCTION: STBC 0x0072b390 _$E103
 // FUNCTION: STBC 0x0072b3c0 _$E190
 // FUNCTION: STBC 0x0072b3d0 _$E189
-// FUNCTION: STBC 0x0072b420 _$E243
-// FUNCTION: STBC 0x0072b430 _$E242
-// FUNCTION: STBC 0x0072b440 _$E247
-// FUNCTION: STBC 0x0072b450 _$E246
+// FUNCTION: STBC 0x0072b420 _$E240
+// FUNCTION: STBC 0x0072b430 _$E239
+// FUNCTION: STBC 0x0072b440 _$E244
+// FUNCTION: STBC 0x0072b450 _$E243
 // FUNCTION: STBC 0x0072b480 _$E229
 // FUNCTION: STBC 0x0072b490 _$E228
-// FUNCTION: STBC 0x0072b4a0 _$E236
-// FUNCTION: STBC 0x0072b4b0 _$E235
-// FUNCTION: STBC 0x0072b4c0 _$E259
-// FUNCTION: STBC 0x0072b4d0 _$E258
+// FUNCTION: STBC 0x0072b4a0 _$E233
+// FUNCTION: STBC 0x0072b4b0 _$E232
+// FUNCTION: STBC 0x0072b4c0 _$E256
+// FUNCTION: STBC 0x0072b4d0 _$E255
 // FUNCTION: STBC 0x0072b4e0 _$E263
 // FUNCTION: STBC 0x0072b4f0 _$E262
 // FUNCTION: STBC 0x0072b500 _$E303
 // FUNCTION: STBC 0x0072b510 _$E302
 // FUNCTION: STBC 0x0072b520 _$E309
 // FUNCTION: STBC 0x0072b530 _$E308
-// FUNCTION: STBC 0x0072b540 _$E251
-// FUNCTION: STBC 0x0072b550 _$E250
-// FUNCTION: STBC 0x0072b560 _$E255
-// FUNCTION: STBC 0x0072b570 _$E254
+// FUNCTION: STBC 0x0072b540 _$E248
+// FUNCTION: STBC 0x0072b550 _$E247
+// FUNCTION: STBC 0x0072b560 _$E252
+// FUNCTION: STBC 0x0072b570 _$E251
 // FUNCTION: STBC 0x0072b580 _$E267
 // FUNCTION: STBC 0x0072b590 _$E266
 // FUNCTION: STBC 0x0072b5a0 _$E271
@@ -174,12 +174,11 @@ An empty group of the name, with room for fifteen textures.
 ================
 */
 // FUNCTION: STBC 0x0072bb20
-// DRAFT: the inlined SetSize( 15 ) keeps the size in edx here, ebx in retail (one dec through memory there)
 TGIconGroup::TGIconGroup( char *name_ ) {
 	name = NULL;
 	refCount = 0;
-	unknown1C.SetSize( 15 );
-	unknown1C.SetGrowBy( 10 );
+	textures.SetSize( 15 );
+	textures.SetGrowBy( 10 );
 	SetName( name_ );
 }
 
@@ -208,11 +207,11 @@ Drops the textures and deletes the icons.
 */
 // FUNCTION: STBC 0x0072bde0
 void TGIconGroup::Reset( void ) {
-	unsigned int count = unknown1C.GetSize();
+	unsigned int count = textures.GetSize();
 	for ( unsigned int i = 0; i < count; i++ ) {
-		unknown1C.RemoveAt( i );
+		textures.RemoveAt( i );
 	}
-	unknown1C.RemoveAll();
+	textures.RemoveAll();
 
 	NiTMapIterator pos = icons.GetFirstPos();
 	while ( pos ) {
@@ -281,8 +280,8 @@ int TGIconGroup::LoadIconTexture( char *fileName, bool mipmap ) {
 	}
 	texture->SetImage( image );
 	if ( texture->GetImage() != NULL ) {
-		unknown1C.Add( texture );
-		textureNum = unknown1C.GetSize() - 1;
+		textures.Add( texture );
+		textureNum = textures.GetSize() - 1;
 	}
 	return textureNum;
 }
@@ -301,7 +300,7 @@ void TGIconGroup::SetIconLocation( int iconNum, long textureNum, float x, float 
 		return;
 	}
 	TGIconLocation *location = new TGIconLocation;
-	location->texture = unknown1C.GetAt( textureNum );
+	location->texture = textures.GetAt( textureNum );
 	location->pixelWidth = width;
 	location->pixelHeight = height;
 
@@ -321,22 +320,22 @@ void TGIconGroup::SetIconLocation( int iconNum, long textureNum, float x, float 
 	icons.SetAt( iconNum, location );
 
 	if ( rotation != 0 ) {
-		Unknown72C530( iconNum, rotation );
+		RotateIcon( iconNum, rotation );
 	}
 	if ( mirror != 0 ) {
-		Unknown72C690( iconNum, mirror );
+		MirrorIcon( iconNum, mirror );
 	}
 }
 
 /*
 ================
-TGIconLocation::WriteToStream
+TGIconLocation::Serialize
 
 The coordinates of the four corners, then the pixel size.
 ================
 */
-// FUNCTION: STBC 0x0072c480 ?WriteToStream@TGIconLocation@@UAE_NPAVTGStream@@@Z
-bool TGIconLocation::WriteToStream( TGStream *stream ) {
+// FUNCTION: STBC 0x0072c480 ?Serialize@TGIconLocation@@UAE_NPAVTGStream@@@Z
+bool TGIconLocation::Serialize( TGStream *stream ) {
 	for ( int i = 0; i < 4; i++ ) {
 		for ( int j = 0; j < 2; j++ ) {
 			stream->WriteFloat( corners[i][j] );
@@ -349,13 +348,13 @@ bool TGIconLocation::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGIconLocation::ReadFromStream
+TGIconLocation::UnSerialize
 
-Reads what WriteToStream wrote.
+Reads what Serialize wrote.
 ================
 */
-// FUNCTION: STBC 0x0072c4e0 ?ReadFromStream@TGIconLocation@@UAE_NPAVTGStream@@@Z
-bool TGIconLocation::ReadFromStream( TGStream *stream ) {
+// FUNCTION: STBC 0x0072c4e0 ?UnSerialize@TGIconLocation@@UAE_NPAVTGStream@@@Z
+bool TGIconLocation::UnSerialize( TGStream *stream ) {
 	for ( int i = 0; i < 4; i++ ) {
 		for ( int j = 0; j < 2; j++ ) {
 			corners[i][j] = stream->ReadFloat();
@@ -368,14 +367,14 @@ bool TGIconLocation::ReadFromStream( TGStream *stream ) {
 
 /*
 ================
-TGIconGroup::Unknown72C530
+TGIconGroup::RotateIcon
 
 The corners run top left, bottom left, bottom right, top right; each step
 moves every corner on by one.
 ================
 */
 // FUNCTION: STBC 0x0072c530
-void TGIconGroup::Unknown72C530( int iconNum, int rotation ) {
+void TGIconGroup::RotateIcon( int iconNum, int rotation ) {
 	TGIconLocation *location = NULL;
 	icons.GetAt( iconNum, location );
 	float corners[4][2];
@@ -425,11 +424,11 @@ void TGIconGroup::Unknown72C530( int iconNum, int rotation ) {
 
 /*
 ================
-TGIconGroup::Unknown72C690
+TGIconGroup::MirrorIcon
 ================
 */
 // FUNCTION: STBC 0x0072c690
-void TGIconGroup::Unknown72C690( int iconNum, int mirror ) {
+void TGIconGroup::MirrorIcon( int iconNum, int mirror ) {
 	TGIconLocation *location = NULL;
 	icons.GetAt( iconNum, location );
 	float corners[4][2];
@@ -562,17 +561,17 @@ TGIconGroup::GetPyWrapper
 */
 // FUNCTION: STBC 0x0072c980 ?GetPyWrapper@TGIconGroup@@UAEPAU_object@@XZ
 _object *TGIconGroup::GetPyWrapper( void ) {
-	return PyEmbed::Unknown6F9920( this, "TGIconGroup" );
+	return PyEmbed::NewShadowInstance( this, "TGIconGroup" );
 }
 
 /*
 ================
-TGIconGroup::Unknown72C990
+TGIconGroup::CopyTo
 ================
 */
 // FUNCTION: STBC 0x0072c990
 // MATCH-PENDING: R17, exact only through the invented TGIconLocation::operator= (block copy of the corners: retail's rep movsd rules out the implicit copy, but not which original form)
-void TGIconGroup::Unknown72C990( TGIconGroup *group ) {
+void TGIconGroup::CopyTo( TGIconGroup *group ) {
 	group->SetName( name );
 	group->refCount = 0;
 	NiTMapIterator pos = icons.GetFirstPos();
@@ -584,23 +583,23 @@ void TGIconGroup::Unknown72C990( TGIconGroup *group ) {
 		*copy = *location;
 		group->icons.SetAt( iconNum, copy );
 	}
-	unsigned int count = unknown1C.GetSize();
+	unsigned int count = textures.GetSize();
 	for ( unsigned int i = 0; i < count; i++ ) {
-		group->unknown1C.Add( unknown1C.GetAt( i ) );
+		group->textures.Add( textures.GetAt( i ) );
 	}
 }
 
 /*
 ================
-TGIconGroup::WriteToStream
+TGIconGroup::Serialize
 
 The name, the reference count, the number of icons, then each icon behind a
 flag with its number, and the size of the array.
 ================
 */
-// FUNCTION: STBC 0x0072cb70 ?WriteToStream@TGIconGroup@@UAE_NPAVTGStream@@@Z
-bool TGIconGroup::WriteToStream( TGStream *stream ) {
-	stream->VirtualSlot11( name );
+// FUNCTION: STBC 0x0072cb70 ?Serialize@TGIconGroup@@UAE_NPAVTGStream@@@Z
+bool TGIconGroup::Serialize( TGStream *stream ) {
+	stream->WriteAllocatedString( name );
 	stream->WriteLong( refCount );
 	stream->WriteLong( icons.GetCount() );
 
@@ -612,32 +611,32 @@ bool TGIconGroup::WriteToStream( TGStream *stream ) {
 		if ( location != NULL ) {
 			stream->WriteBool( true );
 			stream->WriteLong( iconNum );
-			location->WriteToStream( stream );
+			location->Serialize( stream );
 		} else {
 			stream->WriteBool( false );
 		}
 	}
-	stream->WriteLong( unknown1C.GetSize() );
+	stream->WriteLong( textures.GetSize() );
 	return true;
 }
 
 /*
 ================
-TGIconGroup::ReadFromStream
+TGIconGroup::UnSerialize
 
-Reads what WriteToStream wrote; the size of the array is read and dropped.
+Reads what Serialize wrote; the size of the array is read and dropped.
 ================
 */
-// FUNCTION: STBC 0x0072cc50 ?ReadFromStream@TGIconGroup@@UAE_NPAVTGStream@@@Z
-bool TGIconGroup::ReadFromStream( TGStream *stream ) {
-	name = stream->VirtualSlot10( -1 );
+// FUNCTION: STBC 0x0072cc50 ?UnSerialize@TGIconGroup@@UAE_NPAVTGStream@@@Z
+bool TGIconGroup::UnSerialize( TGStream *stream ) {
+	name = stream->ReadAllocatedString( -1 );
 	refCount = stream->ReadLong();
 	int count = stream->ReadLong();
 	for ( int i = 0; i < count; i++ ) {
 		if ( stream->ReadBool() == true ) {
 			TGIconLocation *location = new TGIconLocation;
 			int iconNum = stream->ReadLong();
-			location->ReadFromStream( stream );
+			location->UnSerialize( stream );
 			icons.SetAt( iconNum, location );
 		}
 	}

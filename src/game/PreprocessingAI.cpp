@@ -6,6 +6,7 @@
 ===============================================================================
 */
 
+#include <iostream>
 #include <string.h>
 
 #include "AILog.h"
@@ -13,79 +14,178 @@
 #include "PyEmbed.h"
 #include "TGStream.h"
 #include "UtopiaModule.h"
+#include "NiMain.h"
 #include "NiListener.h"
 #include "NiSoundSystem.h"
 #include "NiSource.h"
 
+// The standard streams' initialisers and exit-time destructors (<iostream>).
+// FUNCTION: STBC 0x0048f280 _$E32
+// FUNCTION: STBC 0x0048f290 _$E29
+// FUNCTION: STBC 0x0048f2a0 _$E31
+// FUNCTION: STBC 0x0048f2b0 _$E30
+// FUNCTION: STBC 0x0048f2c0 _$E38
+// FUNCTION: STBC 0x0048f2d0 _$E35
+// FUNCTION: STBC 0x0048f2e0 _$E37
+// FUNCTION: STBC 0x0048f2f0 _$E36
+
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0048f300 _$E70
-// FUNCTION: STBC 0x0048f310 _$E69
-// FUNCTION: STBC 0x0048f320 _$E226
-// FUNCTION: STBC 0x0048f330 _$E225
-// FUNCTION: STBC 0x0048f340 _$E81
-// FUNCTION: STBC 0x0048f350 _$E80
-// FUNCTION: STBC 0x0048f360 _$E85
-// FUNCTION: STBC 0x0048f370 _$E84
-// FUNCTION: STBC 0x0048f380 _$E89
-// FUNCTION: STBC 0x0048f390 _$E88
-// FUNCTION: STBC 0x0048f3a0 _$E93
-// FUNCTION: STBC 0x0048f3b0 _$E92
-// FUNCTION: STBC 0x0048f3c0 _$E213
-// FUNCTION: STBC 0x0048f3d0 _$E212
-// FUNCTION: STBC 0x0048f3e0 _$E155
-// FUNCTION: STBC 0x0048f3f0 _$E154
-// FUNCTION: STBC 0x0048f400 _$E168
-// FUNCTION: STBC 0x0048f410 _$E167
-// FUNCTION: STBC 0x0048f440 _$E231
-// FUNCTION: STBC 0x0048f450 _$E230
-// FUNCTION: STBC 0x0048f460 _$E222
-// FUNCTION: STBC 0x0048f470 _$E221
-// FUNCTION: STBC 0x0048f480 _$E235
-// FUNCTION: STBC 0x0048f490 _$E234
-// FUNCTION: STBC 0x0048f4a0 _$E242
-// FUNCTION: STBC 0x0048f4b0 _$E241
-// FUNCTION: STBC 0x0048f500 _$E117
-// FUNCTION: STBC 0x0048f510 _$E116
-// FUNCTION: STBC 0x0048f720 _$E122
-// FUNCTION: STBC 0x0048f730 _$E121
-// FUNCTION: STBC 0x0048f760 _$E127
-// FUNCTION: STBC 0x0048f770 _$E126
-// FUNCTION: STBC 0x0048f800 _$E132
-// FUNCTION: STBC 0x0048f810 _$E131
-// FUNCTION: STBC 0x0048f880 _$E138
-// FUNCTION: STBC 0x0048f890 _$E137
-// FUNCTION: STBC 0x0048f8a0 _$E143
-// FUNCTION: STBC 0x0048f8b0 _$E142
-// FUNCTION: STBC 0x0048f8c0 _$E173
-// FUNCTION: STBC 0x0048f8d0 _$E172
-// FUNCTION: STBC 0x0048f930 _$E178
-// FUNCTION: STBC 0x0048f940 _$E177
-// FUNCTION: STBC 0x0048f990 _$E183
-// FUNCTION: STBC 0x0048f9a0 _$E182
-// FUNCTION: STBC 0x0048f9d0 _$E148
-// FUNCTION: STBC 0x0048f9e0 _$E147
-// FUNCTION: STBC 0x0048fa30 _$E188
-// FUNCTION: STBC 0x0048fa40 _$E187
-// FUNCTION: STBC 0x0048fa50 _$E193
-// FUNCTION: STBC 0x0048fa60 _$E192
-// FUNCTION: STBC 0x0048fb70 _$E198
-// FUNCTION: STBC 0x0048fb80 _$E197
-// FUNCTION: STBC 0x0048fbb0 _$E203
-// FUNCTION: STBC 0x0048fbc0 _$E202
-// FUNCTION: STBC 0x0048fbd0 _$E208
-// FUNCTION: STBC 0x0048fbe0 _$E207
-// FUNCTION: STBC 0x0048fbf0 _$E254
-// FUNCTION: STBC 0x0048fc00 _$E253
-// FUNCTION: STBC 0x0048fc10 _$E259
-// FUNCTION: STBC 0x0048fc20 _$E258
-// FUNCTION: STBC 0x0048fc30 _$E263
-// FUNCTION: STBC 0x0048fc40 _$E262
+// FUNCTION: STBC 0x0048f300 _$E88
+// FUNCTION: STBC 0x0048f310 _$E87
+// FUNCTION: STBC 0x0048f320 _$E139
+// FUNCTION: STBC 0x0048f330 _$E138
+// FUNCTION: STBC 0x0048f340 _$E92
+// FUNCTION: STBC 0x0048f350 _$E91
+// FUNCTION: STBC 0x0048f360 _$E96
+// FUNCTION: STBC 0x0048f370 _$E95
+// FUNCTION: STBC 0x0048f380 _$E100
+// FUNCTION: STBC 0x0048f390 _$E99
+// FUNCTION: STBC 0x0048f3a0 _$E104
+// FUNCTION: STBC 0x0048f3b0 _$E103
+// FUNCTION: STBC 0x0048f3c0 _$E126
+// FUNCTION: STBC 0x0048f3d0 _$E125
+// FUNCTION: STBC 0x0048f3e0 _$E146
+// FUNCTION: STBC 0x0048f3f0 _$E145
+// FUNCTION: STBC 0x0048f400 _$E159
+// FUNCTION: STBC 0x0048f410 _$E158
+// FUNCTION: STBC 0x0048f420 _$E131
+// FUNCTION: STBC 0x0048f430 _$E130
+// FUNCTION: STBC 0x0048f440 _$E242
+// FUNCTION: STBC 0x0048f450 _$E241
+// FUNCTION: STBC 0x0048f460 _$E135
+// FUNCTION: STBC 0x0048f470 _$E134
+// FUNCTION: STBC 0x0048f480 _$E246
+// FUNCTION: STBC 0x0048f490 _$E245
+// FUNCTION: STBC 0x0048f4a0 _$E253
+// FUNCTION: STBC 0x0048f4b0 _$E252
+// FUNCTION: STBC 0x0048f4c0 _$E283
+// FUNCTION: STBC 0x0048f4d0 _$E282
+// FUNCTION: STBC 0x0048f4e0 _$E287
+// FUNCTION: STBC 0x0048f4f0 _$E286
+// FUNCTION: STBC 0x0048f500 _$E164
+// FUNCTION: STBC 0x0048f510 _$E163
+// FUNCTION: STBC 0x0048f520 _$E272
+// FUNCTION: STBC 0x0048f530 _$E271
+// FUNCTION: STBC 0x0048f540 _$E276
+// FUNCTION: STBC 0x0048f550 _$E275
+// FUNCTION: STBC 0x0048f560 _$E299
+// FUNCTION: STBC 0x0048f570 _$E298
+// FUNCTION: STBC 0x0048f580 _$E306
+// FUNCTION: STBC 0x0048f590 _$E305
+// FUNCTION: STBC 0x0048f5a0 _$E346
+// FUNCTION: STBC 0x0048f5b0 _$E345
+// FUNCTION: STBC 0x0048f5c0 _$E352
+// FUNCTION: STBC 0x0048f5d0 _$E351
+// FUNCTION: STBC 0x0048f5e0 _$E291
+// FUNCTION: STBC 0x0048f5f0 _$E290
+// FUNCTION: STBC 0x0048f600 _$E295
+// FUNCTION: STBC 0x0048f610 _$E294
+// FUNCTION: STBC 0x0048f620 _$E310
+// FUNCTION: STBC 0x0048f630 _$E309
+// FUNCTION: STBC 0x0048f640 _$E314
+// FUNCTION: STBC 0x0048f650 _$E313
+// FUNCTION: STBC 0x0048f660 _$E318
+// FUNCTION: STBC 0x0048f670 _$E317
+// FUNCTION: STBC 0x0048f680 _$E322
+// FUNCTION: STBC 0x0048f690 _$E321
+// FUNCTION: STBC 0x0048f6a0 _$E326
+// FUNCTION: STBC 0x0048f6b0 _$E325
+// FUNCTION: STBC 0x0048f6c0 _$E330
+// FUNCTION: STBC 0x0048f6d0 _$E329
+// FUNCTION: STBC 0x0048f6e0 _$E334
+// FUNCTION: STBC 0x0048f6f0 _$E333
+// FUNCTION: STBC 0x0048f700 _$E338
+// FUNCTION: STBC 0x0048f710 _$E337
+// FUNCTION: STBC 0x0048f720 _$E169
+// FUNCTION: STBC 0x0048f730 _$E168
+// FUNCTION: STBC 0x0048f740 _$E342
+// FUNCTION: STBC 0x0048f750 _$E341
+// FUNCTION: STBC 0x0048f760 _$E174
+// FUNCTION: STBC 0x0048f770 _$E173
+// FUNCTION: STBC 0x0048f780 _$E356
+// FUNCTION: STBC 0x0048f790 _$E355
+// FUNCTION: STBC 0x0048f7a0 _$E360
+// FUNCTION: STBC 0x0048f7b0 _$E359
+// FUNCTION: STBC 0x0048f7c0 _$E364
+// FUNCTION: STBC 0x0048f7d0 _$E363
+// FUNCTION: STBC 0x0048f7e0 _$E368
+// FUNCTION: STBC 0x0048f7f0 _$E367
+// FUNCTION: STBC 0x0048f800 _$E179
+// FUNCTION: STBC 0x0048f810 _$E178
+// FUNCTION: STBC 0x0048f820 _$E372
+// FUNCTION: STBC 0x0048f830 _$E371
+// FUNCTION: STBC 0x0048f840 _$E376
+// FUNCTION: STBC 0x0048f850 _$E375
+// FUNCTION: STBC 0x0048f860 _$E380
+// FUNCTION: STBC 0x0048f870 _$E379
+// FUNCTION: STBC 0x0048f880 _$E185
+// FUNCTION: STBC 0x0048f890 _$E184
+// FUNCTION: STBC 0x0048f8a0 _$E190
+// FUNCTION: STBC 0x0048f8b0 _$E189
+// FUNCTION: STBC 0x0048f8c0 _$E200
+// FUNCTION: STBC 0x0048f8d0 _$E199
+// FUNCTION: STBC 0x0048f910 _$E384
+// FUNCTION: STBC 0x0048f920 _$E383
+// FUNCTION: STBC 0x0048f930 _$E205
+// FUNCTION: STBC 0x0048f940 _$E204
+// FUNCTION: STBC 0x0048f950 _$E388
+// FUNCTION: STBC 0x0048f960 _$E387
+// FUNCTION: STBC 0x0048f970 _$E392
+// FUNCTION: STBC 0x0048f980 _$E391
+// FUNCTION: STBC 0x0048f990 _$E210
+// FUNCTION: STBC 0x0048f9a0 _$E209
+// FUNCTION: STBC 0x0048f9b0 _$E396
+// FUNCTION: STBC 0x0048f9c0 _$E395
+// FUNCTION: STBC 0x0048f9d0 _$E195
+// FUNCTION: STBC 0x0048f9e0 _$E194
+// FUNCTION: STBC 0x0048f9f0 _$E400
+// FUNCTION: STBC 0x0048fa00 _$E399
+// FUNCTION: STBC 0x0048fa10 _$E404
+// FUNCTION: STBC 0x0048fa20 _$E403
+// FUNCTION: STBC 0x0048fa30 _$E215
+// FUNCTION: STBC 0x0048fa40 _$E214
+// FUNCTION: STBC 0x0048fa50 _$E220
+// FUNCTION: STBC 0x0048fa60 _$E219
+// FUNCTION: STBC 0x0048fa70 _$E408
+// FUNCTION: STBC 0x0048fa80 _$E407
+// FUNCTION: STBC 0x0048fa90 _$E412
+// FUNCTION: STBC 0x0048faa0 _$E411
+// FUNCTION: STBC 0x0048fab0 _$E416
+// FUNCTION: STBC 0x0048fac0 _$E415
+// FUNCTION: STBC 0x0048fad0 _$E420
+// FUNCTION: STBC 0x0048fae0 _$E419
+// FUNCTION: STBC 0x0048faf0 _$E424
+// FUNCTION: STBC 0x0048fb00 _$E423
+// FUNCTION: STBC 0x0048fb10 _$E428
+// FUNCTION: STBC 0x0048fb20 _$E427
+// FUNCTION: STBC 0x0048fb30 _$E432
+// FUNCTION: STBC 0x0048fb40 _$E431
+// FUNCTION: STBC 0x0048fb50 _$E436
+// FUNCTION: STBC 0x0048fb60 _$E435
+// FUNCTION: STBC 0x0048fb70 _$E225
+// FUNCTION: STBC 0x0048fb80 _$E224
+// FUNCTION: STBC 0x0048fb90 _$E440
+// FUNCTION: STBC 0x0048fba0 _$E439
+// FUNCTION: STBC 0x0048fbb0 _$E230
+// FUNCTION: STBC 0x0048fbc0 _$E229
+// FUNCTION: STBC 0x0048fbd0 _$E235
+// FUNCTION: STBC 0x0048fbe0 _$E234
+// FUNCTION: STBC 0x0048fbf0 _$E444
+// FUNCTION: STBC 0x0048fc00 _$E443
+// FUNCTION: STBC 0x0048fc10 _$E449
+// FUNCTION: STBC 0x0048fc20 _$E448
+// FUNCTION: STBC 0x0048fc30 _$E453
+// FUNCTION: STBC 0x0048fc40 _$E452
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x0048f8e0 _$E464
+// FUNCTION: STBC 0x0048f900 _$E463
 
 // DATA: STBC 0x00982a1c
 OptimizedVersion *PreprocessingAI::optimizedVersions;
 
-// FUNCTION: STBC 0x0048e250 _$E266
-// FUNCTION: STBC 0x0048e260 _$E265
+// FUNCTION: STBC 0x0048e250 _$E456
+// FUNCTION: STBC 0x0048e260 _$E455
 static AICreateFunctionRegistration preprocessingAIRegistration( AI_TYPE_PREPROCESSING, PreprocessingAI::Create );
 
 /*
@@ -149,7 +249,7 @@ PreprocessingAI::Cast
 */
 // FUNCTION: STBC 0x0048e3e0
 PreprocessingAI *PreprocessingAI::Cast( ArtificialIntelligence *ai ) {
-	if ( ai != NULL && ai->VirtualSlot20( AI_TYPE_PREPROCESSING ) ) {
+	if ( ai != NULL && ai->IsAIType( AI_TYPE_PREPROCESSING ) ) {
 		return static_cast<PreprocessingAI *>( ai );
 	}
 	return NULL;
@@ -186,7 +286,7 @@ void PreprocessingAI::SetPreprocessingMethod( PyObject *instance, char *method )
 	hasLostFocus = PyEmbed::HasAttribute( preprocessingInstance, "LostFocus" );
 	hasGetStatusInfo = PyEmbed::HasAttribute( preprocessingInstance, "GetStatusInfo" );
 
-	if ( PyEmbed::SetAttribute( preprocessingInstance, "pCodeAI", "O", PyEmbed::Unknown6F9920( this, "PreprocessingAI" ) ) == -1 ) {
+	if ( PyEmbed::SetAttribute( preprocessingInstance, "pCodeAI", "O", PyEmbed::NewShadowInstance( this, "PreprocessingAI" ) ) == -1 ) {
 		PyErr_Print();
 	}
 	if ( PyEmbed::HasAttribute( preprocessingInstance, "CodeAISet" ) ) {
@@ -538,7 +638,7 @@ PyObject *PreprocessingAI_SetPreprocessingMethod( PyObject *self, PyObject *args
 	// PyArg_ParseTuple returns 0 on failure, never -1, and the AI is not
 	// checked.
 	if ( PyArg_ParseTuple( args, "OOs", &aiInstance, &instance, &method ) != -1 ) {
-		PyEmbed::Unknown6F98E0( aiInstance, (void **)&ai, "PreprocessingAI" );
+		PyEmbed::GetTypedObjectPointer( aiInstance, (void **)&ai, "PreprocessingAI" );
 		ai->SetPreprocessingMethod( instance, method );
 	}
 	Py_INCREF( Py_None );
@@ -558,7 +658,7 @@ PyObject *PreprocessingAI_GetPreprocessingInstance( PyObject *self, PyObject *ar
 	PyObject *instance = NULL;
 	if ( PyArg_ParseTuple( args, "O", &instance ) != -1 ) {
 		PreprocessingAI *ai;
-		PyEmbed::Unknown6F98E0( instance, (void **)&ai, "PreprocessingAI" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&ai, "PreprocessingAI" );
 		result = ai->GetPreprocessingInstance();
 		if ( result == NULL ) {
 			result = Py_None;
@@ -570,12 +670,12 @@ PyObject *PreprocessingAI_GetPreprocessingInstance( PyObject *self, PyObject *ar
 
 /*
 ================
-PreprocessingAI::WriteToStream
+PreprocessingAI::Serialize
 ================
 */
 // FUNCTION: STBC 0x0048ef80
-bool PreprocessingAI::WriteToStream( TGStream *stream ) {
-	if ( !ArtificialIntelligence::WriteToStream( stream ) ) {
+bool PreprocessingAI::Serialize( TGStream *stream ) {
+	if ( !ArtificialIntelligence::Serialize( stream ) ) {
 		return false;
 	}
 	if ( preprocessingInstance != NULL ) {
@@ -586,7 +686,7 @@ bool PreprocessingAI::WriteToStream( TGStream *stream ) {
 	} else {
 		stream->WriteBool( false );
 	}
-	stream->VirtualSlot11( preprocessingMethod );
+	stream->WriteAllocatedString( preprocessingMethod );
 	stream->WriteBool( hasActivate );
 	stream->WriteBool( hasDeactivate );
 	stream->WriteBool( hasGetNextUpdateTime );
@@ -600,7 +700,7 @@ bool PreprocessingAI::WriteToStream( TGStream *stream ) {
 	stream->WriteLong( preprocessStatus );
 	if ( containedAI != NULL ) {
 		stream->WriteBool( true );
-		if ( !containedAI->WriteToStream( stream ) ) {
+		if ( !containedAI->Serialize( stream ) ) {
 			return false;
 		}
 	} else {
@@ -635,7 +735,7 @@ PreprocessingAI::PreprocessingAI( TGStream *stream, bool *ok ) : ArtificialIntel
 				return;
 			}
 		}
-		preprocessingMethod = stream->VirtualSlot10( -1 );
+		preprocessingMethod = stream->ReadAllocatedString( -1 );
 		hasActivate = stream->ReadBool();
 		hasDeactivate = stream->ReadBool();
 		hasGetNextUpdateTime = stream->ReadBool();

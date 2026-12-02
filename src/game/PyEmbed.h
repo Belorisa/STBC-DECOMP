@@ -74,7 +74,7 @@ typedef bool ( *pyGetStateFunction_t )( PyObject *instance, PyObject **state );
 // The state functions of a class's shadow instances, filed by the class
 // name: the get-state functions add to the state a pickled instance
 // saves, the set-state functions restore an instance from it. Two
-// separate types: each list has its own NewItem (0x446F40, 0x447000).
+// separate types: each list has its own AllocNode (0x446F40, 0x447000).
 // The names are invented.
 struct PyGetStateFunction {
 	pyGetStateFunction_t	function;
@@ -214,8 +214,8 @@ public:
 
 	// The C++ object of a shadow instance of the SWIG type typeName, into
 	// object; returns typeName, or NULL when the instance does not
-	// convert or a Python error is pending.
-	static char *		Unknown6F98E0( PyObject *instance, void **object, char *typeName );
+	// convert or a Python error is pending (name invented).
+	static char *		GetTypedObjectPointer( PyObject *instance, void **object, char *typeName );
 	// The C++ object of a shadow instance of any SWIG type; NULL when a
 	// Python error is pending (invented name).
 	static void *		GetObjectPointer( PyObject *instance );
@@ -227,11 +227,12 @@ public:
 	static PyObject *	NewPointerString( unsigned int pointer, char *typeName );
 	// Adds the method to App's class at once (invented name).
 	static bool			InstallClassMethod( PyMethodDef *method, char *className );
-	// A new instance of App's shadow class "<className>Ptr" for the object.
-	static PyObject *	Unknown6F9920( void *object, char *className );
+	// A new instance of App's shadow class "<className>Ptr" for the object
+	// (name invented).
+	static PyObject *	NewShadowInstance( void *object, char *className );
 	// A new SWIG pointer string for the object, with the type part of the
-	// pointer string given; NULL when either lacks one.
-	static PyObject *	Unknown6F9A90( void *object, PyObject *pointer );
+	// pointer string given; NULL when either lacks one (name invented).
+	static PyObject *	NewPointerStringOfType( void *object, PyObject *pointer );
 	// Writes the SWIG pointer string of the pointer, "_", its hex digits and
 	// the type part given, or "NULL" (unreferenced in retail).
 	static void			MakePointerString( char *string, unsigned int pointer, char *type );	// invented name
@@ -239,7 +240,9 @@ public:
 	// Reports and clears a pending Python error; true when there was one.
 	static bool			CheckError( void );									// invented name
 
-	static void			Unknown6F9470( void );
+	// The "TG Python Exception Debug Console" (its banner names it): runs
+	// typed lines until "resume" or "abort".
+	static void			RunExceptionConsole( void );
 	// Installs the queued class methods once App is loaded (invented name).
 	static void			InstallPendingClassMethods( void );
 
@@ -253,7 +256,7 @@ public:
 	static PyObject *	appDict;			// its dictionary
 	static bool			alwaysReload;		// GetModule reloads modules it finds already loaded; invented name
 	static bool			quietErrors;		// CheckError clears errors without reporting them; invented name
-	static bool			unknown99ADD6;		// CheckError reports through Unknown6F9470 instead of PyErr_Print
+	static bool			useExceptionConsole;	// CheckError reports through RunExceptionConsole instead of PyErr_Print; set when windowed (name invented)
 	static int			consoleCount;		// ShowConsole's count of shows; invented name
 	static PyObject *	savedStdout;		// borrowed, from SaveStdout; invented name
 	static PyObject *	savedStderr;		// borrowed, from SaveStderr; invented name

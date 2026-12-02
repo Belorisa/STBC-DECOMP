@@ -32,15 +32,15 @@ public:
 	unsigned int			GetModifiers( unsigned int keyState );
 
 	// buttons 1 to 3; button 0 is never down
-	bool					IsButtonDown( int button );
-	void					ButtonDown( int button );
-	void					ButtonUp( int button );
+	bool					ButtonIsDown( int button );
+	void					RecordButtonPress( int button );
+	void					RecordButtonRelease( int button );
 
 	// the cursor over the window, from 0 to 1 left to right and bottom to
 	// top, and in pixels (the client area unless the application is
 	// fullscreen)
-	void					GetPosition( float &x, float &y, HWND window );
-	void					GetPosition( int &x, int &y, HWND window );
+	void					GetMouseLocation( float &x, float &y, HWND window );
+	void					GetMouseLocation( int &x, int &y, HWND window );
 
 protected:
 	bool					buttonsDown[3];			// 0x00 left, middle, right

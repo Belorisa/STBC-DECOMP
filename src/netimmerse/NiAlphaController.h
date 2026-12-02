@@ -22,21 +22,21 @@
 #include "NiMaterialProperty.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiAlphaControllerLoadRecord
-
-The record CreateObject hands the stream, under a vtable of its own
-(0x898284). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x00795b80 ??_GNiAlphaControllerLoadRecord@@UAEPAXI@Z @netimmerse/NiAlphaController
-class NiAlphaControllerLoadRecord : public NiFloatControllerLoadRecord {
-};
-
 // FUNCTION: STBC 0x004db170 ??_GNiAlphaController@@UAEPAXI@Z @netimmerse/NiAlphaController
 class NiAlphaController : public NiFloatController {
 public:
+	/*
+	================
+	NiAlphaController::LinkRecord
+
+	The record CreateFromStream hands the stream, under a vtable of its own
+	(0x898284). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x00795b80 ??_GLinkRecord@NiAlphaController@@UAEPAXI@Z @netimmerse/NiAlphaController
+	class LinkRecord : public NiFloatController::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x4DB160 ?GetRTTI@NiAlphaController@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -62,11 +62,11 @@ public:
 							NiAlphaController( NiFloatData *data_ = 0 ) : NiFloatController( data_ ) {}
 
 	// the first NiAlphaController of the target's list (name invented)
-	static NiAlphaController *	FindController( NiObjectNET *target );
+	static NiAlphaController *	GetController( NiObjectNET *target );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

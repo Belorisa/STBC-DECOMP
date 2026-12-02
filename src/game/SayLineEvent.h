@@ -11,8 +11,8 @@
 	and clears the string at 0x28 and the byte at 0x2C; GetObjType returns
 	0x8123 (CT_SAY_LINE_EVENT) and IsTypeOf accepts TGEvent's 0x101; the
 	class strings are "SayLineEvent", "_p_SayLineEvent" and
-	"SayLineEventPtr". Copy (0x675670), WriteToStream (0x675710) and
-	ReadFromStream (0x675790) carry the string and the byte. No SWIG
+	"SayLineEventPtr". Copy (0x675670), Serialize (0x675710) and
+	UnSerialize (0x675790) carry the string and the byte. No SWIG
 	wrapper names the members; their names are invented.
 
 ===============================================================================
@@ -24,7 +24,7 @@
 #include "TGEvent.h"
 
 // GetObjType's value for a SayLineEvent (CT_SAY_LINE_EVENT).
-#define SAYLINEEVENT_TYPE		0x8123
+#define CT_SAY_LINE_EVENT		0x8123
 
 // FUNCTION: STBC 0x006755f0 ??_GSayLineEvent@@UAEPAXI@Z
 class SayLineEvent : public TGEvent {
@@ -36,8 +36,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );

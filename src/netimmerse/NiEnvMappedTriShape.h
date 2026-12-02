@@ -30,22 +30,22 @@
 #include "NiEnvMappedTriShapeData.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiEnvMappedTriShapeLoadRecord
-
-The record CreateObject hands the stream: NiGeometry's under a vtable of
-its own (0x899BD0). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x7FB6E0 ??_GNiEnvMappedTriShapeLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7FB700 ??1NiEnvMappedTriShapeLoadRecord@@UAE@XZ
-class NiEnvMappedTriShapeLoadRecord : public NiTriShapeLoadRecord {
-};
-
 // FUNCTION: STBC 0x007FBA60 ??_GNiEnvMappedTriShape@@UAEPAXI@Z
 class NiEnvMappedTriShape : public NiTriShape {
 public:
+	/*
+	================
+	NiEnvMappedTriShape::LinkRecord
+
+	The record CreateFromStream hands the stream: NiGeometry's under a vtable of
+	its own (0x899BD0). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x7FB6E0 ??_GLinkRecord@NiEnvMappedTriShape@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7FB700 ??1LinkRecord@NiEnvMappedTriShape@@UAE@XZ
+	class LinkRecord : public NiTriShape::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x007FBA50 ?GetRTTI@NiEnvMappedTriShape@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -69,8 +69,8 @@ public:
 							NiEnvMappedTriShape();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
@@ -78,8 +78,8 @@ protected:
 	void					CopyMembers( NiEnvMappedTriShape *dest );
 
 	// sphere-maps the world normals seen from the camera into the data's
-	// texture coordinates (0x7FB3F0; invented name)
-	void					UpdateEnvMapTextures( const NiPoint3 &cameraLocation );
+	// texture coordinates (0x7FB3F0; DamageTool.exe's name)
+	void					UpdateReflection( const NiPoint3 &cameraLocation );
 };
 
 NiRegisterStream( NiEnvMappedTriShape );

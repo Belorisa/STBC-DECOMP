@@ -7,7 +7,7 @@
 	0x8922AC is STStylizedWindow's with the destructor, the type, name and
 	class handler slots, the stream slots, SetHighlighted and
 	SetNotHighlighted overridden. The one control that exists is kept in
-	a static (0x98AC54): the constructor and ReadFromStream set it, the
+	a static (0x98AC54): the constructor and UnSerialize set it, the
 	destructor clears it, and the SWIG wrapper
 	TacWeaponsCtrl_GetTacWeaponsCtrl returns it.
 
@@ -27,7 +27,7 @@ class TGStream;
 class TGUIObject;
 
 // GetObjType's value for a TacWeaponsCtrl (the type its Cast checks).
-#define TACWEAPONSCTRL_TYPE		0x8106
+#define CT_TAC_WEAPONS_CTRL		0x8106
 
 // The event type the toggles of the control send (invented name).
 #define ET_TAC_TRACTOR_BEAM_STATE	0x8000AF
@@ -52,10 +52,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00547cf0 ?GetObjType@TacWeaponsCtrl@@UAEHXZ
-	virtual int		GetObjType( void ) { return TACWEAPONSCTRL_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TAC_WEAPONS_CTRL; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00547d70 ?GetClassName@TacWeaponsCtrl@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "TacWeaponsCtrl"; }
 	// FUNCTION: STBC 0x00547d80 ?GetSwigTypeName@TacWeaponsCtrl@@UAEPADXZ
@@ -130,7 +130,7 @@ TacWeaponsCtrl::IsTypeOf
 */
 // FUNCTION: STBC 0x00547d00 ?IsTypeOf@TacWeaponsCtrl@@UAE_NH@Z
 inline bool TacWeaponsCtrl::IsTypeOf( int type ) {
-	if ( type == TACWEAPONSCTRL_TYPE ) {
+	if ( type == CT_TAC_WEAPONS_CTRL ) {
 		return true;
 	}
 	return STStylizedWindow::IsTypeOf( type );

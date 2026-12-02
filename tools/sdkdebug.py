@@ -12,14 +12,15 @@
     python tools/sdkdebug.py find scratch.cpp [--flags F] [--only REGEX]   # a scratch file's /Od functions in AnimOnly
     python tools/sdkdebug.py --exe OTHER.exe rtti [--prefix RE]  # a /GR build's class hierarchy against our classes
 
-AnimOnly.exe (`C:/Recomp/bcsdk-1.1/Tools/AnimOnly`, VC6 linker, stamped April 2001) is Totally Games' animation
+AnimOnly.exe (the BC SDK's `Tools/AnimOnly`, VC6 linker, stamped April 2001) is Totally Games' animation
 viewer, linked against a DEBUG build of "NetImmerse Version 3.1", the engine version BC ships. Debug code is /Od: an
 ebp frame in every function, every inline out of line, statements nearly literal. Its `assert` calls push the
 expression, the `__FILE__` path (`C:/TGSharedExternal/NDL3/Src/NiMain/NiNode.cpp`, written with backslashes) and the line, so each assert
 names the original source file of the function it sits in, and a debug link lays the functions out object by object,
 in each object's definition order. The SDK binary is evidence only, read like the demo executable: never run, never
 copied into the tree, its code never pasted. Its path comes from `--exe`, else the environment variable
-STBC_ANIMONLY, else `"animonly"` in config/project.json, else the default below.
+STBC_ANIMONLY, else `"animonly"` in config/project.json, else `"animonly"` in config/local_paths.json (or
+STBC_PATH_ANIMONLY). `rtti` without `--exe` reads local_paths.json's `"mpe"`.
 
 Functions. A start is the entry point, a target of the incremental-link thunk table, a `push ebp; mov ebp, esp` right
 after a `ret`, `ret n` or `int3` fill (library code is packed), or a direct call target that is such a prologue or is
@@ -81,11 +82,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pe  # noqa: E402
+import localpaths  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
 OUT = BUILD / "sdkdebug"
-DEFAULT_EXE = "C:/Recomp/bcsdk-1.1/Tools/AnimOnly/AnimOnly.exe"
+DEFAULT_EXE = localpaths.get("animonly")   # config/local_paths.json's "animonly"
 RETAIL = ROOT / "orig" / "stbc.exe"
 SOURCE_SUFFIX = (".cpp", ".c")
 
@@ -101,7 +103,7 @@ def exe_path(arg=None):
             return project["animonly"]
     except (OSError, ValueError):
         pass
-    return DEFAULT_EXE
+    return DEFAULT_EXE or localpaths.require("animonly", "AnimOnly.exe")
 
 
 def rel32(code, i, va):
@@ -852,11 +854,14 @@ def file_of(runs):
 
 
 def load_types():
-    import pickle
+    """Our class layouts, current with src/: layoutcheck's types, its /Z7 objects compiled again for every unit
+    whose gated object is newer (reading layoutcheck_types.pkl alone gave the members' names of whenever it was
+    last written)."""
     try:
-        with open(BUILD / "layoutcheck_types.pkl", "rb") as f:
-            return pickle.load(f)["types"]
-    except (OSError, ValueError, KeyError, EOFError):
+        import layoutcheck
+        return layoutcheck.load_types()[0]
+    except Exception as e:  # noqa: BLE001 - the map is still useful without the members' names
+        print("our layouts are not available (%s): `ours` is left empty" % e, file=sys.stderr)
         return {}
 
 
@@ -1965,7 +1970,7 @@ def search_all(args):
         len(lines), SEARCH_PAIRS))
 
 
-MPE_DEFAULT = "C:/Recomp/bcsdk-1.1/Tools/ModelPropertyEditor/ModelPropertyEditor_s.exe"
+MPE_DEFAULT = localpaths.get("mpe")   # config/local_paths.json's "mpe"
 
 
 def undecorate_type(name):
@@ -2021,7 +2026,7 @@ def msvc_rtti(img):
 
 def cmd_rtti(args):
     """The class hierarchy a /GR build of the code base records, against our classes."""
-    with open(args.exe or MPE_DEFAULT, "rb") as f:
+    with open(args.exe or MPE_DEFAULT or localpaths.require("mpe", "ModelPropertyEditor_s.exe"), "rb") as f:
         img = pe.Image(f.read())
     tree = msvc_rtti(img)
     types = load_types()

@@ -7,9 +7,12 @@
 	windowed or fullscreen, the Direct3D device and the fullscreen mode, and
 	whether to ask for a deeper z-buffer, and the dialog creates the
 	renderer. The dialog template is built in memory, the way the DirectX
-	SDK samples' device selection dialog builds its own. The function names
-	are invented; the strings name only the dialog ("Select Display Device",
-	"Select New DirectDraw Driver") and its controls.
+	SDK samples' device selection dialog builds its own. The class and its
+	static members are DamageTool.exe's (NiD3DSelect, 0x425AA0 to 0x426500);
+	the strings name only the dialog ("Select Display Device", "Select New
+	DirectDraw Driver") and its controls. DamageTool's Select takes the
+	device and mode as const pointers; they stay non-const here, as the
+	lists of display modes they come from are.
 
 	Evidence: NiApplication::CreateRenderer (0x7B77B0) calls 0x7BA2E0 with
 	the application window, its render window, the flag it otherwise turns
@@ -32,9 +35,9 @@
 
 #include <windows.h>
 
+#include "renderer/DDDevice.h"
+
 class NiD3DRender;
-class Ni3DDeviceDesc;
-class NiD3DDisplayMode;
 
 // the dialog's controls
 #define IDC_DEVICE					1000	// "Driver:"
@@ -43,23 +46,43 @@ class NiD3DDisplayMode;
 #define IDC_DEEP_Z_BUFFER			1003	// "Use 24/32-bit ZBuffer if available"
 #define IDC_STATIC					( -1 )	// the labels, as the resource headers define it
 
-// what NiSelectDisplaySettings returns when the dialog fails or is
-// cancelled
-#define DISPLAY_SETTINGS_CANCELLED	2
+class NiD3DSelect {
+public:
+	// runs the dialog until it creates a renderer; NULL when the user cancels
+	static NiD3DRender *		CreateRenderer( HWND window, HWND renderWindow, bool stencil, bool &fullscreen );
 
-// runs the dialog until it creates a renderer; NULL when the user cancels
-NiD3DRender *				NiSelectRenderer( HWND window, HWND renderWindow, bool stencil, bool &fullscreen );
+protected:
+	// what Select reports (DamageTool.exe's type name; the enumerators are
+	// Gamebryo 1.1.2's NiDX8Select::ReturnVal, whose values retail's Select
+	// returns: 0 for a choice, 2 when the dialog fails or is cancelled)
+	typedef enum {
+		RETURN_OK,
+		RETURN_FAIL,
+		RETURN_CANCEL
+	} ReturnVal;
 
-// runs the dialog once and reports the choice; 0, or
-// DISPLAY_SETTINGS_CANCELLED
-int							NiSelectDisplaySettings( HWND window, bool &fullscreen, bool &deepZBuffer,
-													 Ni3DDeviceDesc *&device, NiD3DDisplayMode *&mode );
+	// the device and mode lists of the dialog
+	static void					EnumerateDrivers( HWND dialog );
+	static void					EnumerateResolutions( HWND dialog );
 
-// the dialog template, in a heap block the caller deletes
-DLGTEMPLATE *				NiBuildDisplaySettingsTemplate();
+	// the selection of the device and mode lists into the statics
+	static void					UpdateDriver( HWND dialog );
+	static void					UpdateResolution( HWND dialog );
 
-// the selection of the device and mode lists into the statics
-void						NiReadDeviceSelection( HWND dialog );
-void						NiReadModeSelection( HWND dialog );
+	// the dialog procedure
+	static BOOL CALLBACK		Callback( HWND dialog, UINT message, WPARAM wParam, LPARAM lParam );
+
+	// the pieces of the dialog template
+	static void					CopyToWideChar( WCHAR **out, const char *string );
+	static void					AddDialogControl( WORD **out, DWORD style, short x, short y, short cx, short cy, WORD id,
+												  const char *className, const char *text );
+
+	// the dialog template, in a heap block the caller deletes
+	static DLGTEMPLATE *		BuildDriverSelectTemplate();
+
+	// runs the dialog once and reports the choice
+	static ReturnVal			Select( HWND window, bool &fullscreen, bool &deepZBuffer,
+										Ni3DDeviceDesc *&device, Ni3DDeviceDesc::DisplayMode *&mode );
+};
 
 #endif /* !__NIRENDERERDIALOG_H__ */

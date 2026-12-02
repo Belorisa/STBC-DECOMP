@@ -33,10 +33,10 @@
 // FUNCTION: STBC 0x0073a250 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0073a260 _$E57
-// FUNCTION: STBC 0x0073a270 _$E56
-// FUNCTION: STBC 0x0073a280 _$E61
-// FUNCTION: STBC 0x0073a290 _$E60
+// FUNCTION: STBC 0x0073a260 _$E64
+// FUNCTION: STBC 0x0073a270 _$E63
+// FUNCTION: STBC 0x0073a280 _$E68
+// FUNCTION: STBC 0x0073a290 _$E67
 // FUNCTION: STBC 0x0073a2a0 _$E72
 // FUNCTION: STBC 0x0073a2b0 _$E71
 // FUNCTION: STBC 0x0073a2c0 _$E76
@@ -45,14 +45,14 @@
 // FUNCTION: STBC 0x0073a2f0 _$E79
 // FUNCTION: STBC 0x0073a300 _$E84
 // FUNCTION: STBC 0x0073a310 _$E83
-// FUNCTION: STBC 0x0073a320 _$E208
-// FUNCTION: STBC 0x0073a330 _$E207
-// FUNCTION: STBC 0x0073a340 _$E150
-// FUNCTION: STBC 0x0073a350 _$E149
-// FUNCTION: STBC 0x0073a360 _$E163
-// FUNCTION: STBC 0x0073a370 _$E162
-// FUNCTION: STBC 0x0073a380 _$E213
-// FUNCTION: STBC 0x0073a390 _$E212
+// FUNCTION: STBC 0x0073a320 _$E106
+// FUNCTION: STBC 0x0073a330 _$E105
+// FUNCTION: STBC 0x0073a340 _$E113
+// FUNCTION: STBC 0x0073a350 _$E112
+// FUNCTION: STBC 0x0073a360 _$E126
+// FUNCTION: STBC 0x0073a370 _$E125
+// FUNCTION: STBC 0x0073a380 _$E131
+// FUNCTION: STBC 0x0073a390 _$E130
 // FUNCTION: STBC 0x0073a3a0 _$E218
 // FUNCTION: STBC 0x0073a3b0 _$E217
 // FUNCTION: STBC 0x0073a3c0 _$E222
@@ -65,14 +65,14 @@
 // FUNCTION: STBC 0x0073a430 _$E283
 // FUNCTION: STBC 0x0073a440 _$E288
 // FUNCTION: STBC 0x0073a450 _$E287
-// FUNCTION: STBC 0x0073a460 _$E108
-// FUNCTION: STBC 0x0073a470 _$E107
+// FUNCTION: STBC 0x0073a460 _$E136
+// FUNCTION: STBC 0x0073a470 _$E135
 // FUNCTION: STBC 0x0073a480 _$E249
 // FUNCTION: STBC 0x0073a490 _$E248
-// FUNCTION: STBC 0x0073a4a0 _$E256
-// FUNCTION: STBC 0x0073a4b0 _$E255
-// FUNCTION: STBC 0x0073a4c0 _$E260
-// FUNCTION: STBC 0x0073a4d0 _$E259
+// FUNCTION: STBC 0x0073a4a0 _$E253
+// FUNCTION: STBC 0x0073a4b0 _$E252
+// FUNCTION: STBC 0x0073a4c0 _$E257
+// FUNCTION: STBC 0x0073a4d0 _$E256
 // FUNCTION: STBC 0x0073a4e0 _$E264
 // FUNCTION: STBC 0x0073a4f0 _$E263
 // FUNCTION: STBC 0x0073a500 _$E268
@@ -99,12 +99,12 @@
 // FUNCTION: STBC 0x0073a650 _$E323
 // FUNCTION: STBC 0x0073a660 _$E328
 // FUNCTION: STBC 0x0073a670 _$E327
-// FUNCTION: STBC 0x0073a680 _$E113
-// FUNCTION: STBC 0x0073a690 _$E112
+// FUNCTION: STBC 0x0073a680 _$E141
+// FUNCTION: STBC 0x0073a690 _$E140
 // FUNCTION: STBC 0x0073a6a0 _$E332
 // FUNCTION: STBC 0x0073a6b0 _$E331
-// FUNCTION: STBC 0x0073a6c0 _$E118
-// FUNCTION: STBC 0x0073a6d0 _$E117
+// FUNCTION: STBC 0x0073a6c0 _$E146
+// FUNCTION: STBC 0x0073a6d0 _$E145
 // FUNCTION: STBC 0x0073a6e0 _$E336
 // FUNCTION: STBC 0x0073a6f0 _$E335
 // FUNCTION: STBC 0x0073a700 _$E340
@@ -113,42 +113,42 @@
 // FUNCTION: STBC 0x0073a730 _$E343
 // FUNCTION: STBC 0x0073a740 _$E348
 // FUNCTION: STBC 0x0073a750 _$E347
-// FUNCTION: STBC 0x0073a760 _$E127
-// FUNCTION: STBC 0x0073a770 _$E126
+// FUNCTION: STBC 0x0073a760 _$E155
+// FUNCTION: STBC 0x0073a770 _$E154
 // FUNCTION: STBC 0x0073a780 _$E352
 // FUNCTION: STBC 0x0073a790 _$E351
 // FUNCTION: STBC 0x0073a7a0 _$E356
 // FUNCTION: STBC 0x0073a7b0 _$E355
 // FUNCTION: STBC 0x0073a7c0 _$E360
 // FUNCTION: STBC 0x0073a7d0 _$E359
-// FUNCTION: STBC 0x0073a7e0 _$E133
-// FUNCTION: STBC 0x0073a7f0 _$E132
-// FUNCTION: STBC 0x0073a800 _$E138
-// FUNCTION: STBC 0x0073a810 _$E137
-// FUNCTION: STBC 0x0073a820 _$E168
-// FUNCTION: STBC 0x0073a830 _$E167
+// FUNCTION: STBC 0x0073a7e0 _$E161
+// FUNCTION: STBC 0x0073a7f0 _$E160
+// FUNCTION: STBC 0x0073a800 _$E166
+// FUNCTION: STBC 0x0073a810 _$E165
+// FUNCTION: STBC 0x0073a820 _$E176
+// FUNCTION: STBC 0x0073a830 _$E175
 // FUNCTION: STBC 0x0073a840 _$E364
 // FUNCTION: STBC 0x0073a850 _$E363
-// FUNCTION: STBC 0x0073a860 _$E173
-// FUNCTION: STBC 0x0073a870 _$E172
+// FUNCTION: STBC 0x0073a860 _$E181
+// FUNCTION: STBC 0x0073a870 _$E180
 // FUNCTION: STBC 0x0073a880 _$E368
 // FUNCTION: STBC 0x0073a890 _$E367
 // FUNCTION: STBC 0x0073a8a0 _$E372
 // FUNCTION: STBC 0x0073a8b0 _$E371
-// FUNCTION: STBC 0x0073a8c0 _$E178
-// FUNCTION: STBC 0x0073a8d0 _$E177
+// FUNCTION: STBC 0x0073a8c0 _$E186
+// FUNCTION: STBC 0x0073a8d0 _$E185
 // FUNCTION: STBC 0x0073a8e0 _$E376
 // FUNCTION: STBC 0x0073a8f0 _$E375
-// FUNCTION: STBC 0x0073a900 _$E143
-// FUNCTION: STBC 0x0073a910 _$E142
+// FUNCTION: STBC 0x0073a900 _$E171
+// FUNCTION: STBC 0x0073a910 _$E170
 // FUNCTION: STBC 0x0073a920 _$E380
 // FUNCTION: STBC 0x0073a930 _$E379
 // FUNCTION: STBC 0x0073a940 _$E384
 // FUNCTION: STBC 0x0073a950 _$E383
-// FUNCTION: STBC 0x0073a960 _$E183
-// FUNCTION: STBC 0x0073a970 _$E182
-// FUNCTION: STBC 0x0073a980 _$E188
-// FUNCTION: STBC 0x0073a990 _$E187
+// FUNCTION: STBC 0x0073a960 _$E191
+// FUNCTION: STBC 0x0073a970 _$E190
+// FUNCTION: STBC 0x0073a980 _$E196
+// FUNCTION: STBC 0x0073a990 _$E195
 // FUNCTION: STBC 0x0073a9a0 _$E388
 // FUNCTION: STBC 0x0073a9b0 _$E387
 // FUNCTION: STBC 0x0073a9c0 _$E392
@@ -165,14 +165,18 @@
 // FUNCTION: STBC 0x0073aa70 _$E411
 // FUNCTION: STBC 0x0073aa80 _$E416
 // FUNCTION: STBC 0x0073aa90 _$E415
-// FUNCTION: STBC 0x0073aaa0 _$E193
-// FUNCTION: STBC 0x0073aab0 _$E192
+// FUNCTION: STBC 0x0073aaa0 _$E201
+// FUNCTION: STBC 0x0073aab0 _$E200
 // FUNCTION: STBC 0x0073aac0 _$E420
 // FUNCTION: STBC 0x0073aad0 _$E419
-// FUNCTION: STBC 0x0073aae0 _$E198
-// FUNCTION: STBC 0x0073aaf0 _$E197
-// FUNCTION: STBC 0x0073ab00 _$E203
-// FUNCTION: STBC 0x0073ab10 _$E202
+// FUNCTION: STBC 0x0073aae0 _$E206
+// FUNCTION: STBC 0x0073aaf0 _$E205
+// FUNCTION: STBC 0x0073ab00 _$E211
+// FUNCTION: STBC 0x0073ab10 _$E210
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x0073c810 _$E435
+// FUNCTION: STBC 0x0073c830 _$E434
 
 /*
 ================
@@ -446,7 +450,7 @@ Rebuilds the frame, when there is one, in the frame mode.
 */
 // FUNCTION: STBC 0x0073b310
 void TGTextButton::Layout( void ) {
-	VirtualSlot60();
+	ReleasePolys();
 	if ( iconGroupName != NULL ) {
 		switch ( frameMode ) {
 			case FRAME_STRETCH_TO_FIT:
@@ -465,13 +469,13 @@ void TGTextButton::Layout( void ) {
 
 /*
 ================
-TGTextButton::VirtualSlot60
+TGTextButton::ReleasePolys
 
 Takes the frame's polys out of their batches.
 ================
 */
 // FUNCTION: STBC 0x0073b360
-void TGTextButton::VirtualSlot60( void ) {
+void TGTextButton::ReleasePolys( void ) {
 	int numPolys = framePolys.GetSize();
 	for ( int i = 0; i < numPolys; i++ ) {
 		TGIconPoly *poly = framePolys.GetAt( i );
@@ -480,18 +484,18 @@ void TGTextButton::VirtualSlot60( void ) {
 		}
 	}
 	framePolys.RemoveAll();
-	TGPane::VirtualSlot60();
+	TGPane::ReleasePolys();
 }
 
 /*
 ================
-TGTextButton::VirtualSlot61
+TGTextButton::MovePolys
 
 Moves the frame's polys with the button.
 ================
 */
 // FUNCTION: STBC 0x0073b3c0
-void TGTextButton::VirtualSlot61( NiPoint2 *offset ) {
+void TGTextButton::MovePolys( NiPoint2 *offset ) {
 	int numPolys = framePolys.GetSize();
 	for ( int i = 0; i < numPolys; i++ ) {
 		TGIconPoly *poly = framePolys.GetAt( i );
@@ -499,19 +503,19 @@ void TGTextButton::VirtualSlot61( NiPoint2 *offset ) {
 			poly->Move( offset );
 		}
 	}
-	TGPane::VirtualSlot61( offset );
+	TGPane::MovePolys( offset );
 }
 
 /*
 ================
-TGTextButton::VirtualSlot62
+TGTextButton::ClipPolys
 
 Clips the frame's polys with the button.
 ================
 */
 // FUNCTION: STBC 0x0073b400
-void TGTextButton::VirtualSlot62( TGRect *clipRect ) {
-	TGPane::VirtualSlot62( clipRect );
+void TGTextButton::ClipPolys( TGRect *clipRect ) {
+	TGPane::ClipPolys( clipRect );
 	int numPolys = framePolys.GetSize();
 	for ( int i = 0; i < numPolys; i++ ) {
 		TGIconPoly *poly = framePolys.GetAt( i );
@@ -833,21 +837,21 @@ TGIconPoly *TGTextButton::AddFramePoly( int iconNum, TGRect *rect, bool stretch 
 
 /*
 ================
-TGTextButton::WriteToStream
+TGTextButton::Serialize
 ================
 */
 // FUNCTION: STBC 0x0073c6f0
-bool TGTextButton::WriteToStream( TGStream *stream ) {
-	if ( !TGButtonBase::WriteToStream( stream ) ) {
+bool TGTextButton::Serialize( TGStream *stream ) {
+	if ( !TGButtonBase::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot11( iconGroupName );
+	stream->WriteAllocatedString( iconGroupName );
 	stream->WriteLong( firstIconNum );
 	stream->WriteFloat( iconScale );
 	stream->WriteLong( frameMode );
 	stream->WriteLong( horizontalAlign );
 	stream->WriteLong( verticalAlign );
-	innerRect.WriteToStream( stream );
+	innerRect.Serialize( stream );
 	stream->WriteFloat( horizontalMargin );
 	stream->WriteFloat( verticalMargin );
 	return true;
@@ -855,23 +859,23 @@ bool TGTextButton::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGTextButton::ReadFromStream
+TGTextButton::UnSerialize
 
 The frame's polys are made again by Layout.
 ================
 */
 // FUNCTION: STBC 0x0073c780
-bool TGTextButton::ReadFromStream( TGStream *stream ) {
-	if ( !TGButtonBase::ReadFromStream( stream ) ) {
+bool TGTextButton::UnSerialize( TGStream *stream ) {
+	if ( !TGButtonBase::UnSerialize( stream ) ) {
 		return false;
 	}
-	iconGroupName = stream->VirtualSlot10( -1 );
+	iconGroupName = stream->ReadAllocatedString( -1 );
 	firstIconNum = stream->ReadLong();
 	iconScale = stream->ReadFloat();
 	frameMode = stream->ReadLong();
 	horizontalAlign = stream->ReadLong();
 	verticalAlign = stream->ReadLong();
-	innerRect.ReadFromStream( stream );
+	innerRect.UnSerialize( stream );
 	horizontalMargin = stream->ReadFloat();
 	verticalMargin = stream->ReadFloat();
 	return true;

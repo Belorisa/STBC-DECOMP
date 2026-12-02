@@ -45,7 +45,7 @@ class TGStream;
 class TGString;
 
 // GetObjType's value for a MultiplayerWindow (the type its Cast checks).
-#define MULTIPLAYERWINDOW_TYPE	0x80D5
+#define CT_MULTIPLAYER_WINDOW	0x80D5
 
 // The event a mission button sends the window: the mission's folder name.
 #define ET_SET_MISSION_NAME		0x8000F0
@@ -73,8 +73,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );

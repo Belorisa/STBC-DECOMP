@@ -26,7 +26,7 @@
 #ifndef __SETOBJECTTABLE_H__
 #define __SETOBJECTTABLE_H__
 
-#include "SortedArray.h"
+#include "TGSortedList.h"
 #include "BaseObjectClass.h"
 
 class SetClass;
@@ -43,7 +43,7 @@ public:
 	virtual int		CompareKey( int type_ );
 	virtual int		Compare( SetObjectTypeList *other );
 
-	SortedArray<BaseObjectClass, long>	objects;	// 0x04
+	TGSortedList<BaseObjectClass, long>	objects;	// 0x04
 	int				GetType( void ) { return type; }
 
 	int				type;			// 0x10 GetObjType's value of the objects
@@ -68,7 +68,7 @@ public:
 	BaseObjectClass *	GetObject( int type, long id );
 
 private:
-	SortedArray<SetObjectTypeList, int>	lists;	// 0x04
+	TGSortedList<SetObjectTypeList, int>	lists;	// 0x04
 	int				lastType;		// 0x10 the type last asked for; -1 for none
 	SetObjectTypeList *	lastList;	// 0x14 its list
 };

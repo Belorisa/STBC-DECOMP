@@ -48,8 +48,8 @@ public:
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
 	virtual void	Print( int indent = 0, int depth = -1 );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -67,11 +67,11 @@ public:
 	virtual void	SetBatchChildPolys( bool layout = true );
 	virtual void	SetNotBatchChildPolys( bool layout = true );
 	virtual void	Layout( void );
-	virtual void	VirtualSlot59( void );
-	virtual void	VirtualSlot60( void );
-	virtual void	VirtualSlot61( NiPoint2 *offset );
-	virtual void	VirtualSlot62( TGRect *clipRect );
-	virtual void	VirtualSlot63( void *argument );
+	virtual void	UpdateCompletelyVisible( void );
+	virtual void	ReleasePolys( void );
+	virtual void	MovePolys( NiPoint2 *offset );
+	virtual void	ClipPolys( TGRect *clipRect );
+	virtual void	RenderBatches( void *argument );
 
 	static TGPane *	Cast( TGObject * );
 

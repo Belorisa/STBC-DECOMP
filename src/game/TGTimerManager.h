@@ -35,8 +35,8 @@ public:
 	TGTimer *	RemoveHead( void );					// unlinks the timer due first and returns it, NULL for none (invented name)
 	void		DeleteHead( void );					// removes the timer due first and deletes it (invented name)
 	void		DeleteAll( void );					// removes and deletes every timer (invented name)
-	bool		WriteToStream( TGStream *stream );
-	bool		ReadFromStream( TGStream *stream );
+	bool		Serialize( TGStream *stream );
+	bool		UnSerialize( TGStream *stream );
 	bool		FixUpPointers( void );
 	void		PostFixUp( void );
 	// Deletes the timers whose event goes to the destination, of the type when
@@ -77,9 +77,13 @@ public:
 		return false;
 	}
 	// Sends the events of the timers due by the time, and sets up the
-	// repeating ones again (invented name; UtopiaModule's frame passes the
-	// game time to g_kTimerManager and the real time to the other).
-	bool	Update( float time );
+	// repeating ones again (UtopiaModule's frame passes the game time to
+	// g_kTimerManager and the real time to the other). The name is SWON's:
+	// Tesla_pt.exe 0xD34AE2 (TGTimerManager.cpp) warns "TGTimerManager::
+	// ProcessTimers: WARNING: m_fGameTime(%f) < m_fLastUpdate(%f).
+	// m_fLastUpdate will be overridden with the new m_fGameTime value." on
+	// the test this one opens with.
+	bool	ProcessTimers( float time );
 	// Moves every timer by the time passed since the last update, which becomes
 	// the time: the real-time timers after a load (invented name).
 	void	RebaseTime( float time );
@@ -87,8 +91,8 @@ public:
 	void	DeleteAllTimers( void );
 	// Forgets the time of the last update (invented name).
 	void	ResetTime( void );
-	bool	WriteToStream( TGStream *stream );
-	bool	ReadFromStream( TGStream *stream );
+	bool	Serialize( TGStream *stream );
+	bool	UnSerialize( TGStream *stream );
 	bool	FixUpPointers( void );
 	void	PostFixUp( void );
 	// Forgets the timers without deleting them, before a saved game is
@@ -97,7 +101,7 @@ public:
 
 protected:
 	TGTimerList *	timers;			// 0x00 NULL until the manager is set up
-	float			unknown04;		// 0x04 the time of the last update
+	float			lastUpdate;		// 0x04 the time of the last update (SWON's m_fLastUpdate, Tesla_pt.exe 0xD34AE2)
 	TGEventManager *	eventManager;	// 0x08 the manager the timers' events go to (invented name; the SWIG setter g_kTimerManager_set copies 12 bytes)
 };
 

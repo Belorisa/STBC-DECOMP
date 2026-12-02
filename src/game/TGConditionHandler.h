@@ -41,8 +41,8 @@ public:
 	virtual void	RemoveCondition( TGCondition *condition );
 	// The conditions by ID; the read leaves the IDs in the array until
 	// PostFixUp (invented names).
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// Whether every condition read is loaded.
 	virtual bool	FixUpPointers( void );
 	// Adds the conditions read again, by pointer.

@@ -30,8 +30,8 @@
 // FUNCTION: STBC 0x0070d570 _$E446
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0070cf50 _$E21
-// FUNCTION: STBC 0x0070cf60 _$E20
+// FUNCTION: STBC 0x0070cf50 _$E28
+// FUNCTION: STBC 0x0070cf60 _$E27
 // FUNCTION: STBC 0x0070cfb0 _$E36
 // FUNCTION: STBC 0x0070cfc0 _$E35
 // FUNCTION: STBC 0x0070cfd0 _$E40
@@ -40,52 +40,52 @@
 // FUNCTION: STBC 0x0070d240 _$E43
 // FUNCTION: STBC 0x0070d250 _$E48
 // FUNCTION: STBC 0x0070d260 _$E47
-// FUNCTION: STBC 0x0070d270 _$E172
-// FUNCTION: STBC 0x0070d280 _$E171
+// FUNCTION: STBC 0x0070d270 _$E70
+// FUNCTION: STBC 0x0070d280 _$E69
 // FUNCTION: STBC 0x0070d290 _$E433
 // FUNCTION: STBC 0x0070d2a0 _$E432
 // FUNCTION: STBC 0x0070d2b0 _$E381
 // FUNCTION: STBC 0x0070d2c0 _$E380
 // FUNCTION: STBC 0x0070d2d0 _$E413
 // FUNCTION: STBC 0x0070d2e0 _$E412
-// FUNCTION: STBC 0x0070d2f0 _$E177
-// FUNCTION: STBC 0x0070d300 _$E176
+// FUNCTION: STBC 0x0070d2f0 _$E95
+// FUNCTION: STBC 0x0070d300 _$E94
 // FUNCTION: STBC 0x0070d310 _$E186
 // FUNCTION: STBC 0x0070d320 _$E185
-// FUNCTION: STBC 0x0070d330 _$E25
-// FUNCTION: STBC 0x0070d340 _$E24
-// FUNCTION: STBC 0x0070d350 _$E114
-// FUNCTION: STBC 0x0070d360 _$E113
-// FUNCTION: STBC 0x0070d410 _$E127
-// FUNCTION: STBC 0x0070d420 _$E126
+// FUNCTION: STBC 0x0070d330 _$E32
+// FUNCTION: STBC 0x0070d340 _$E31
+// FUNCTION: STBC 0x0070d350 _$E77
+// FUNCTION: STBC 0x0070d360 _$E76
+// FUNCTION: STBC 0x0070d410 _$E90
+// FUNCTION: STBC 0x0070d420 _$E89
 // FUNCTION: STBC 0x0070d4f0 _$E182
 // FUNCTION: STBC 0x0070d500 _$E181
 // FUNCTION: STBC 0x0070d510 _$E190
 // FUNCTION: STBC 0x0070d520 _$E189
 // FUNCTION: STBC 0x0070d530 _$E197
 // FUNCTION: STBC 0x0070d540 _$E196
-// FUNCTION: STBC 0x0070d5d0 _$E222
-// FUNCTION: STBC 0x0070d5e0 _$E221
-// FUNCTION: STBC 0x0070d5f0 _$E226
-// FUNCTION: STBC 0x0070d600 _$E225
-// FUNCTION: STBC 0x0070d610 _$E72
-// FUNCTION: STBC 0x0070d620 _$E71
+// FUNCTION: STBC 0x0070d5d0 _$E219
+// FUNCTION: STBC 0x0070d5e0 _$E218
+// FUNCTION: STBC 0x0070d5f0 _$E223
+// FUNCTION: STBC 0x0070d600 _$E222
+// FUNCTION: STBC 0x0070d610 _$E100
+// FUNCTION: STBC 0x0070d620 _$E99
 // FUNCTION: STBC 0x0070d630 _$E208
 // FUNCTION: STBC 0x0070d640 _$E207
-// FUNCTION: STBC 0x0070d650 _$E215
-// FUNCTION: STBC 0x0070d660 _$E214
-// FUNCTION: STBC 0x0070d670 _$E238
-// FUNCTION: STBC 0x0070d680 _$E237
+// FUNCTION: STBC 0x0070d650 _$E212
+// FUNCTION: STBC 0x0070d660 _$E211
+// FUNCTION: STBC 0x0070d670 _$E235
+// FUNCTION: STBC 0x0070d680 _$E234
 // FUNCTION: STBC 0x0070d690 _$E242
 // FUNCTION: STBC 0x0070d6a0 _$E241
 // FUNCTION: STBC 0x0070d6b0 _$E282
 // FUNCTION: STBC 0x0070d6c0 _$E281
 // FUNCTION: STBC 0x0070d6d0 _$E288
 // FUNCTION: STBC 0x0070d6e0 _$E287
-// FUNCTION: STBC 0x0070d6f0 _$E230
-// FUNCTION: STBC 0x0070d700 _$E229
-// FUNCTION: STBC 0x0070d710 _$E234
-// FUNCTION: STBC 0x0070d720 _$E233
+// FUNCTION: STBC 0x0070d6f0 _$E227
+// FUNCTION: STBC 0x0070d700 _$E226
+// FUNCTION: STBC 0x0070d710 _$E231
+// FUNCTION: STBC 0x0070d720 _$E230
 // FUNCTION: STBC 0x0070d730 _$E246
 // FUNCTION: STBC 0x0070d740 _$E245
 // FUNCTION: STBC 0x0070d750 _$E250
@@ -102,12 +102,12 @@
 // FUNCTION: STBC 0x0070d800 _$E269
 // FUNCTION: STBC 0x0070d810 _$E274
 // FUNCTION: STBC 0x0070d820 _$E273
-// FUNCTION: STBC 0x0070d830 _$E77
-// FUNCTION: STBC 0x0070d840 _$E76
+// FUNCTION: STBC 0x0070d830 _$E105
+// FUNCTION: STBC 0x0070d840 _$E104
 // FUNCTION: STBC 0x0070d850 _$E278
 // FUNCTION: STBC 0x0070d860 _$E277
-// FUNCTION: STBC 0x0070d870 _$E82
-// FUNCTION: STBC 0x0070d880 _$E81
+// FUNCTION: STBC 0x0070d870 _$E110
+// FUNCTION: STBC 0x0070d880 _$E109
 // FUNCTION: STBC 0x0070d890 _$E292
 // FUNCTION: STBC 0x0070d8a0 _$E291
 // FUNCTION: STBC 0x0070d8b0 _$E296
@@ -116,42 +116,42 @@
 // FUNCTION: STBC 0x0070d8e0 _$E299
 // FUNCTION: STBC 0x0070d8f0 _$E304
 // FUNCTION: STBC 0x0070d900 _$E303
-// FUNCTION: STBC 0x0070d910 _$E91
-// FUNCTION: STBC 0x0070d920 _$E90
+// FUNCTION: STBC 0x0070d910 _$E119
+// FUNCTION: STBC 0x0070d920 _$E118
 // FUNCTION: STBC 0x0070d930 _$E308
 // FUNCTION: STBC 0x0070d940 _$E307
 // FUNCTION: STBC 0x0070d950 _$E312
 // FUNCTION: STBC 0x0070d960 _$E311
 // FUNCTION: STBC 0x0070d970 _$E316
 // FUNCTION: STBC 0x0070d980 _$E315
-// FUNCTION: STBC 0x0070d990 _$E97
-// FUNCTION: STBC 0x0070d9a0 _$E96
-// FUNCTION: STBC 0x0070d9b0 _$E102
-// FUNCTION: STBC 0x0070d9c0 _$E101
-// FUNCTION: STBC 0x0070d9d0 _$E132
-// FUNCTION: STBC 0x0070d9e0 _$E131
+// FUNCTION: STBC 0x0070d990 _$E125
+// FUNCTION: STBC 0x0070d9a0 _$E124
+// FUNCTION: STBC 0x0070d9b0 _$E130
+// FUNCTION: STBC 0x0070d9c0 _$E129
+// FUNCTION: STBC 0x0070d9d0 _$E140
+// FUNCTION: STBC 0x0070d9e0 _$E139
 // FUNCTION: STBC 0x0070d9f0 _$E320
 // FUNCTION: STBC 0x0070da00 _$E319
-// FUNCTION: STBC 0x0070da10 _$E137
-// FUNCTION: STBC 0x0070da20 _$E136
+// FUNCTION: STBC 0x0070da10 _$E145
+// FUNCTION: STBC 0x0070da20 _$E144
 // FUNCTION: STBC 0x0070da30 _$E324
 // FUNCTION: STBC 0x0070da40 _$E323
 // FUNCTION: STBC 0x0070da50 _$E328
 // FUNCTION: STBC 0x0070da60 _$E327
-// FUNCTION: STBC 0x0070da70 _$E142
-// FUNCTION: STBC 0x0070da80 _$E141
+// FUNCTION: STBC 0x0070da70 _$E150
+// FUNCTION: STBC 0x0070da80 _$E149
 // FUNCTION: STBC 0x0070da90 _$E332
 // FUNCTION: STBC 0x0070daa0 _$E331
-// FUNCTION: STBC 0x0070dab0 _$E107
-// FUNCTION: STBC 0x0070dac0 _$E106
+// FUNCTION: STBC 0x0070dab0 _$E135
+// FUNCTION: STBC 0x0070dac0 _$E134
 // FUNCTION: STBC 0x0070dad0 _$E336
 // FUNCTION: STBC 0x0070dae0 _$E335
 // FUNCTION: STBC 0x0070daf0 _$E340
 // FUNCTION: STBC 0x0070db00 _$E339
-// FUNCTION: STBC 0x0070db10 _$E147
-// FUNCTION: STBC 0x0070db20 _$E146
-// FUNCTION: STBC 0x0070db30 _$E152
-// FUNCTION: STBC 0x0070db40 _$E151
+// FUNCTION: STBC 0x0070db10 _$E155
+// FUNCTION: STBC 0x0070db20 _$E154
+// FUNCTION: STBC 0x0070db30 _$E160
+// FUNCTION: STBC 0x0070db40 _$E159
 // FUNCTION: STBC 0x0070db50 _$E344
 // FUNCTION: STBC 0x0070db60 _$E343
 // FUNCTION: STBC 0x0070db70 _$E348
@@ -168,14 +168,14 @@
 // FUNCTION: STBC 0x0070dc20 _$E367
 // FUNCTION: STBC 0x0070dc30 _$E372
 // FUNCTION: STBC 0x0070dc40 _$E371
-// FUNCTION: STBC 0x0070dc50 _$E157
-// FUNCTION: STBC 0x0070dc60 _$E156
+// FUNCTION: STBC 0x0070dc50 _$E165
+// FUNCTION: STBC 0x0070dc60 _$E164
 // FUNCTION: STBC 0x0070dc70 _$E376
 // FUNCTION: STBC 0x0070dc80 _$E375
-// FUNCTION: STBC 0x0070dc90 _$E162
-// FUNCTION: STBC 0x0070dca0 _$E161
-// FUNCTION: STBC 0x0070dcb0 _$E167
-// FUNCTION: STBC 0x0070dcc0 _$E166
+// FUNCTION: STBC 0x0070dc90 _$E170
+// FUNCTION: STBC 0x0070dca0 _$E169
+// FUNCTION: STBC 0x0070dcb0 _$E175
+// FUNCTION: STBC 0x0070dcc0 _$E174
 
 // The unit's static initialisers and exit-time registrations (<iostream> and header statics).
 // FUNCTION: STBC 0x0070ceb0 _$E423
@@ -296,10 +296,10 @@ files it with the manager. The sound is loaded unless it is to wait.
 */
 // FUNCTION: STBC 0x0070b360 ?Init@TGSound@@IAEXPAD0K_N@Z
 void TGSound::Init( char *fileName_, char *name_, unsigned long flags, bool copy ) {
-	unknown11 = copy;
+	isCopy = copy;
 	group = NULL;
 	loaded = false;
-	unknown10 = false;
+	loadFailed = false;
 	looping = false;
 	streamed = ( flags >> 1 ) & 1 ? true : false;
 	is3D = flags & LS_3D;
@@ -341,7 +341,7 @@ void TGSound::Init( char *fileName_, char *name_, unsigned long flags, bool copy
 	if ( !( flags & LS_DELAY_LOADING ) ) {
 		loaded = Load();
 	}
-	if ( !unknown11 ) {
+	if ( !isCopy ) {
 		g_kSoundManager.AddSound( this );
 	}
 }
@@ -365,7 +365,7 @@ TGSound::~TGSound( void ) {
 	if ( GetParentNode() != NULL ) {
 		DetachFromNode();
 	}
-	if ( !unknown11 ) {
+	if ( !isCopy ) {
 		g_kSoundManager.RemoveSound( this );
 	}
 	SetEndEvent( NULL );
@@ -399,10 +399,10 @@ bool TGSound::Load( void ) {
 	if ( !g_kSoundManager.IsEnabled() ) {
 		return false;
 	}
-	if ( silenced && unknown11 ) {
+	if ( silenced && isCopy ) {
 		return false;
 	}
-	if ( loaded || unknown10 ) {
+	if ( loaded || loadFailed ) {
 		return loaded;
 	}
 
@@ -413,7 +413,7 @@ bool TGSound::Load( void ) {
 			loaded = false;
 		}
 	}
-	if ( loaded && unknown11 ) {
+	if ( loaded && isCopy ) {
 		source = new NiSource;
 		if ( streamed ) {
 			int bufferSize = g_kConfigMapping.GetIntValue( SOUND_SECTION, "StreamBufferSize" );
@@ -438,7 +438,7 @@ bool TGSound::Load( void ) {
 			}
 		}
 	}
-	unknown10 = !loaded;
+	loadFailed = !loaded;
 	return loaded;
 }
 
@@ -511,7 +511,7 @@ bool TGSound::CanPlay( void ) {
 	if ( !g_kSoundManager.IsEnabled() ) {
 		cannot = true;
 	}
-	if ( unknown11 ) {
+	if ( isCopy ) {
 		cannot = true;
 	} else if ( !cannot && !loaded && !Load() ) {
 		cannot = true;
@@ -547,14 +547,14 @@ int TGSound::PlayAndNotify( TGEvent *event, bool rewind ) {
 		if ( copy != NULL ) {
 			delete copy;
 		}
-		if ( unknown11 ) {
+		if ( isCopy ) {
 			delete this;
 		}
 		return unknown896A9C;
 	} else {
 		copy->SetEndEvent( event );
 		g_kSoundManager.SetPlayingSound( copy, playingID );
-		if ( !copy->Unknown70BB80( rewind ) ) {
+		if ( !copy->StartSource( rewind ) ) {
 			copy->Stop();
 			playingID = unknown896A9C;
 		}
@@ -564,15 +564,15 @@ int TGSound::PlayAndNotify( TGEvent *event, bool rewind ) {
 
 /*
 ================
-TGSound::Unknown70BB80
+TGSound::StartSource
 
 Starts the sound's source, from the start when asked to. The source loops
 when the sound does and is not streamed. While the manager pauses the
 sounds, a sound that pauses with them is only marked paused.
 ================
 */
-// FUNCTION: STBC 0x0070bb80 ?Unknown70BB80@TGSound@@QAE_N_N@Z
-bool TGSound::Unknown70BB80( bool rewind ) {
+// FUNCTION: STBC 0x0070bb80 ?StartSource@TGSound@@QAE_N_N@Z
+bool TGSound::StartSource( bool rewind ) {
 	if ( rewind ) {
 		Rewind();
 	}
@@ -605,7 +605,7 @@ bool TGSound::Stop( void ) {
 	if ( GetStatus() == SS_PLAYING ) {
 		source->Stop();
 	}
-	if ( unknown11 ) {
+	if ( isCopy ) {
 		Unload();
 	}
 	if ( endEventID != 0 ) {
@@ -643,7 +643,7 @@ TGSound::Pause
 */
 // FUNCTION: STBC 0x0070bcc0 ?Pause@TGSound@@QAEXXZ
 void TGSound::Pause( void ) {
-	if ( unknown11 && source != NULL ) {
+	if ( isCopy && source != NULL ) {
 		paused = true;
 		source->Stop();
 	}
@@ -656,7 +656,7 @@ TGSound::Unpause
 */
 // FUNCTION: STBC 0x0070bce0 ?Unpause@TGSound@@QAEXXZ
 void TGSound::Unpause( void ) {
-	if ( unknown11 && source != NULL ) {
+	if ( isCopy && source != NULL ) {
 		paused = false;
 		source->Resume();
 	}
@@ -672,7 +672,7 @@ int TGSound::GetStatus( void ) {
 	if ( !loaded ) {
 		return SS_UNLOADED;
 	}
-	if ( !unknown11 ) {
+	if ( !isCopy ) {
 		return SS_STOPPED;
 	}
 	switch ( source->GetStatus() ) {
@@ -1261,16 +1261,16 @@ void TGSoundFile::Release( char *fileName, TGSoundFile *file ) {
 
 /*
 ================
-TGSound::WriteToStream
+TGSound::Serialize
 ================
 */
-// FUNCTION: STBC 0x0070ca30 ?WriteToStream@TGSound@@QAE_NPAVTGStream@@@Z
-bool TGSound::WriteToStream( TGStream *stream ) {
-	stream->VirtualSlot11( name );
-	stream->VirtualSlot17( (long)this );
-	stream->VirtualSlot11( group );
+// FUNCTION: STBC 0x0070ca30 ?Serialize@TGSound@@QAE_NPAVTGStream@@@Z
+bool TGSound::Serialize( TGStream *stream ) {
+	stream->WriteAllocatedString( name );
+	stream->WritePointer( (long)this );
+	stream->WriteAllocatedString( group );
 	stream->WriteID( endEventID );
-	stream->VirtualSlot17( (long)GetParentNode() );
+	stream->WritePointer( (long)GetParentNode() );
 	stream->WriteFloat( GetPlayPositionSeconds() );
 	stream->WriteBool( paused );
 	stream->WriteBool( sfx );
@@ -1285,26 +1285,26 @@ bool TGSound::WriteToStream( TGStream *stream ) {
 		stream->WriteFloat( fade->time );
 		stream->WriteFloat( fade->volume );
 	}
-	stream->VirtualSlot17( (long)region );
+	stream->WritePointer( (long)region );
 	return true;
 }
 
 /*
 ================
-TGSound::ReadFromStream
+TGSound::UnSerialize
 
 The addresses of the parent node and the region are those they had when
 the game was saved; FixUpPointers and PostFixUp turn them back into the
 objects.
 ================
 */
-// FUNCTION: STBC 0x0070cb20 ?ReadFromStream@TGSound@@QAE_NPAVTGStream@@@Z
-bool TGSound::ReadFromStream( TGStream *stream ) {
-	pointerMap.Add( stream->VirtualSlot16(), this );
+// FUNCTION: STBC 0x0070cb20 ?UnSerialize@TGSound@@QAE_NPAVTGStream@@@Z
+bool TGSound::UnSerialize( TGStream *stream ) {
+	pointerMap.Add( stream->ReadPointer(), this );
 	// BUG: the group the copy has is not freed before it is replaced
-	group = stream->VirtualSlot10( -1 );
+	group = stream->ReadAllocatedString( -1 );
 	endEventID = stream->ReadID();
-	savedParentNode = stream->VirtualSlot16();
+	savedParentNode = stream->ReadPointer();
 	savedPlayPosition = stream->ReadFloat();
 	if ( savedPlayPosition > 0.0f ) {
 		SetPlayPositionSeconds( savedPlayPosition );
@@ -1322,7 +1322,7 @@ bool TGSound::ReadFromStream( TGStream *stream ) {
 		fade->volume = stream->ReadFloat();
 		fadePoints.AddTail( fade );
 	}
-	region = (TGSoundRegion *)stream->VirtualSlot16();
+	region = (TGSoundRegion *)stream->ReadPointer();
 	return true;
 }
 
@@ -1369,17 +1369,17 @@ void TGSound::PostFixUp( void ) {
 
 /*
 ================
-TGSound::Unknown70CE60
+TGSound::SetSilenced
 
 The sound regions' filter 1: a silenced copy stops and gives up its source.
 ================
 */
-// FUNCTION: STBC 0x0070ce60 ?Unknown70CE60@TGSound@@QAEX_N@Z
-void TGSound::Unknown70CE60( bool silenced_ ) {
+// FUNCTION: STBC 0x0070ce60 ?SetSilenced@TGSound@@QAEX_N@Z
+void TGSound::SetSilenced( bool silenced_ ) {
 	if ( silenced != silenced_ ) {
 		if ( silenced_ ) {
 			Stop();
-			if ( loaded && unknown11 ) {
+			if ( loaded && isCopy ) {
 				Unload();
 			}
 		}

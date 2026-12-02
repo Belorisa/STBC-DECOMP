@@ -1,4 +1,4 @@
-// NiBezierRectangle2Slot43.cpp -- NiBezierRectangle2::VirtualSlot43, in a unit of its own
+// NiBezierRectangle2Slot43.cpp -- NiBezierRectangle2::ComputeWeights, in a unit of its own
 //
 // The file name is invented: retail keeps this function in a unit of its own,
 // after the Bezier patch units, holding only it, its <iostream> run and the
@@ -16,17 +16,17 @@
 // FUNCTION: STBC 0x00855090 _$E76
 // FUNCTION: STBC 0x008550a0 _$E80
 // FUNCTION: STBC 0x008550b0 _$E84
-// FUNCTION: STBC 0x008550c0 _$E197
+// FUNCTION: STBC 0x008550c0 _$E99
 // FUNCTION: STBC 0x008550d0 _$E56
 // FUNCTION: STBC 0x008550e0 _$E60
 // FUNCTION: STBC 0x008550f0 _$E64
 // FUNCTION: STBC 0x00855100 _$E68
-// FUNCTION: STBC 0x00855110 _$E205
-// FUNCTION: STBC 0x00855120 _$E211
-// FUNCTION: STBC 0x00855130 _$E215
+// FUNCTION: STBC 0x00855110 _$E104
+// FUNCTION: STBC 0x00855120 _$E110
+// FUNCTION: STBC 0x00855130 _$E114
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00854ff0 _$E226
+// FUNCTION: STBC 0x00854ff0 _$E126
 // FUNCTION: STBC 0x00855010 _$E17
 // FUNCTION: STBC 0x00855030 _$E15
 // FUNCTION: STBC 0x00855040 _$E23
@@ -34,7 +34,7 @@
 
 /*
 ================
-NiBezierRectangle2::VirtualSlot43
+NiBezierRectangle2::ComputeWeights
 
 Sets the weights of the nine control points at (u, v) as the products of
 the quadratic Bernstein basis in each parameter, and their derivatives
@@ -42,7 +42,7 @@ with u and v when the patch has normals.
 ================
 */
 // FUNCTION: STBC 0x854E80
-void NiBezierRectangle2::VirtualSlot43( float u, float v ) {
+void NiBezierRectangle2::ComputeWeights( float u, float v ) {
 	float omu = 1.0f - u;
 	float omv = 1.0f - v;
 	float basisU[3];
@@ -78,13 +78,13 @@ void NiBezierRectangle2::VirtualSlot43( float u, float v ) {
 		index = 0;
 		for ( j = 0; j < 3; j++ ) {
 			for ( i = 0; i < 3; i++ ) {
-				uDerivatives[index++] = slopeU[i] * basisV[j];
+				duWeight[index++] = slopeU[i] * basisV[j];
 			}
 		}
 		index = 0;
 		for ( j = 0; j < 3; j++ ) {
 			for ( i = 0; i < 3; i++ ) {
-				vDerivatives[index++] = basisU[i] * slopeV[j];
+				dvWeight[index++] = basisU[i] * slopeV[j];
 			}
 		}
 	}

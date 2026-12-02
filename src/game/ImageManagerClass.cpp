@@ -31,8 +31,8 @@
 // FUNCTION: STBC 0x0044ef90 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0044f1a0 _$E45
-// FUNCTION: STBC 0x0044f1b0 _$E44
+// FUNCTION: STBC 0x0044f1a0 _$E52
+// FUNCTION: STBC 0x0044f1b0 _$E51
 // FUNCTION: STBC 0x0044f1c0 _$E80
 // FUNCTION: STBC 0x0044f1d0 _$E79
 // FUNCTION: STBC 0x0044f1e0 _$E93
@@ -45,18 +45,22 @@
 // FUNCTION: STBC 0x0044f250 _$E63
 // FUNCTION: STBC 0x0044f260 _$E68
 // FUNCTION: STBC 0x0044f270 _$E67
-// FUNCTION: STBC 0x0044f280 _$E171
-// FUNCTION: STBC 0x0044f290 _$E170
+// FUNCTION: STBC 0x0044f280 _$E179
+// FUNCTION: STBC 0x0044f290 _$E178
 // FUNCTION: STBC 0x0044f2a0 _$E73
 // FUNCTION: STBC 0x0044f2b0 _$E72
 // FUNCTION: STBC 0x0044f2c0 _$E97
 // FUNCTION: STBC 0x0044f2d0 _$E96
-// FUNCTION: STBC 0x0044f2e0 _$E196
-// FUNCTION: STBC 0x0044f2f0 _$E195
+// FUNCTION: STBC 0x0044f2e0 _$E119
+// FUNCTION: STBC 0x0044f2f0 _$E118
 // FUNCTION: STBC 0x0044f320 _$E206
 // FUNCTION: STBC 0x0044f330 _$E205
 
 // The path of the image being looked up, and the path of its version at the
+
+// Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
+// FUNCTION: STBC 0x0044f300 _$E124
+// FUNCTION: STBC 0x0044f310 _$E123
 // current detail (the string FindDetailPath returns).
 // DATA: STBC 0x00980644
 static char imagePath[256];
@@ -96,7 +100,7 @@ ImageManagerClass::SetRenderer
 // FUNCTION: STBC 0x0044e440
 void ImageManagerClass::SetRenderer( NiRender *renderer_ ) {
 	if ( renderer_ != NULL ) {
-		renderer_->VirtualSlot36( maxImageSize );
+		renderer_->SetMaxTextureSize( maxImageSize );
 	}
 	renderer = renderer_;
 }
@@ -183,14 +187,14 @@ NiImage *ImageManagerClass::GetImage( char *file, bool load, bool mipMap ) {
 		return image;
 	}
 	if ( mipMap ) {
-		mipMap = NiImage::defaultMipmap;
+		mipMap = NiImage::defMipmap;
 	}
 	if ( load ) {
 		int savedDetail = imageDetail;
 		unsigned int maxWidth;
 		unsigned int maxHeight;
 		if ( !mipMap ) {
-			renderer->VirtualSlot37( &maxWidth, &maxHeight );
+			renderer->GetMaxTextureSize( &maxWidth, &maxHeight );
 		}
 		for ( ;; ) {
 			char *detailPath = FindDetailPath( file );
@@ -220,7 +224,7 @@ NiImage *ImageManagerClass::GetImage( char *file, bool load, bool mipMap ) {
 ImageManagerClass::Unknown44E840
 
 Keeps the value and hands it to the renderer (its slot 34), then bumps
-every loaded image's unknown20 so the renderer takes it up again. Nothing
+every loaded image's changeCount so the renderer takes it up again. Nothing
 in retail calls it (TODO identity).
 ================
 */
@@ -228,13 +232,13 @@ in retail calls it (TODO identity).
 void ImageManagerClass::Unknown44E840( unsigned int value ) {
 	unknown0C = value;
 	if ( renderer != NULL ) {
-		renderer->VirtualSlot34( value );
+		renderer->SetMipmapSkipLevel( value );
 		NiTMapIterator pos = images.GetFirstPos();
 		while ( pos != NULL ) {
 			const char *name;
 			NiPointer<NiImage> image;
 			images.GetNext( pos, name, image );
-			image->unknown20++;
+			image->changeCount++;
 		}
 	}
 }
@@ -248,7 +252,7 @@ Whether images get mipmaps unless they say otherwise.
 */
 // FUNCTION: STBC 0x0044e950
 void ImageManagerClass::EnableMipMaps( bool enable ) {
-	NiImage::defaultMipmap = enable;
+	NiImage::defMipmap = enable;
 }
 
 /*
@@ -258,7 +262,7 @@ ImageManagerClass::AreMipMapsEnabled
 */
 // FUNCTION: STBC 0x0044e960
 bool ImageManagerClass::AreMipMapsEnabled( void ) {
-	return NiImage::defaultMipmap;
+	return NiImage::defMipmap;
 }
 
 /*
@@ -272,7 +276,7 @@ Keeps the size, and tells the renderer.
 void ImageManagerClass::SetMaxImageSize( int size ) {
 	maxImageSize = size;
 	if ( renderer != NULL ) {
-		renderer->VirtualSlot36( size );
+		renderer->SetMaxTextureSize( size );
 	}
 }
 

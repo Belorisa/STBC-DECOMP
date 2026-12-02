@@ -72,13 +72,13 @@ TGBufferStream::~TGBufferStream( void ) {
 
 /*
 ================
-TGBufferStream::VirtualSlot00
+TGBufferStream::Open
 
 A buffer stream can't open a file.
 ================
 */
 // FUNCTION: STBC 0x006cf170
-void TGBufferStream::VirtualSlot00( char *fileName, char *mode ) {
+void TGBufferStream::Open( char *fileName, char *mode ) {
 	exception->code = TGSTREAM_NOT_OPEN;
 }
 
@@ -612,13 +612,13 @@ void TGBufferStream::WriteID( long id ) {
 
 /*
 ================
-TGBufferStream::VirtualSlot55
+TGBufferStream::SetPos
 
 Moves to offset, fseek style.
 ================
 */
 // FUNCTION: STBC 0x006cf940
-void TGBufferStream::VirtualSlot55( long offset, int origin ) {
+void TGBufferStream::SetPos( long offset, int origin ) {
 	if ( origin == SEEK_SET ) {
 		if ( offset >= size ) {
 			exception->code = TGSTREAM_SEEK_FAILED;

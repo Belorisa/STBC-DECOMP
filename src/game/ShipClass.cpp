@@ -74,7 +74,7 @@
 #include "TGBufferStream.h"
 #include "TGMessage.h"
 #include "MultiplayerPlayer.h"
-#include "UnknownClass6A8C50.h"
+#include "PlayerUpdateRecord.h"
 #include "NetworkAI.h"
 #include "TGPlayerEvent.h"
 #include "TopWindow.h"
@@ -105,13 +105,13 @@
 #include "NiLinPosKey.h"
 #include "NiLinRotKey.h"
 #include "NiLookAtController.h"
-#include "NiMaterialColorController.h"
+#include "NiMtlColorController.h"
 #include "NiMorphController.h"
 #include "NiMorphData.h"
 #include "NiMorpherController.h"
 #include "NiMorphKey.h"
 #include "NiParticleBomb.h"
-#include "NiParticleSystemController.h"
+#include "NiPSysController.h"
 #include "NiPathController.h"
 #include "NiPlanarCollider.h"
 #include "NiPosData.h"
@@ -130,10 +130,10 @@
 #include "TGModelUtils.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005aa5e0 _$E66
-// FUNCTION: STBC 0x005aa5f0 _$E65
-// FUNCTION: STBC 0x005aa600 _$E379
-// FUNCTION: STBC 0x005aa610 _$E378
+// FUNCTION: STBC 0x005aa5e0 _$E73
+// FUNCTION: STBC 0x005aa5f0 _$E72
+// FUNCTION: STBC 0x005aa600 _$E292
+// FUNCTION: STBC 0x005aa610 _$E291
 // FUNCTION: STBC 0x005aa620 _$E77
 // FUNCTION: STBC 0x005aa630 _$E76
 // FUNCTION: STBC 0x005aa640 _$E81
@@ -142,18 +142,18 @@
 // FUNCTION: STBC 0x005aa670 _$E84
 // FUNCTION: STBC 0x005aa680 _$E89
 // FUNCTION: STBC 0x005aa690 _$E88
-// FUNCTION: STBC 0x005aa6a0 _$E206
-// FUNCTION: STBC 0x005aa6b0 _$E205
-// FUNCTION: STBC 0x005aa6c0 _$E148
-// FUNCTION: STBC 0x005aa6d0 _$E147
-// FUNCTION: STBC 0x005aa6e0 _$E161
-// FUNCTION: STBC 0x005aa6f0 _$E160
-// FUNCTION: STBC 0x005aa700 _$E211
-// FUNCTION: STBC 0x005aa710 _$E210
+// FUNCTION: STBC 0x005aa6a0 _$E104
+// FUNCTION: STBC 0x005aa6b0 _$E103
+// FUNCTION: STBC 0x005aa6c0 _$E299
+// FUNCTION: STBC 0x005aa6d0 _$E298
+// FUNCTION: STBC 0x005aa6e0 _$E312
+// FUNCTION: STBC 0x005aa6f0 _$E311
+// FUNCTION: STBC 0x005aa700 _$E109
+// FUNCTION: STBC 0x005aa710 _$E108
 // FUNCTION: STBC 0x005aa720 _$E384
 // FUNCTION: STBC 0x005aa730 _$E383
-// FUNCTION: STBC 0x005aa740 _$E215
-// FUNCTION: STBC 0x005aa750 _$E214
+// FUNCTION: STBC 0x005aa740 _$E113
+// FUNCTION: STBC 0x005aa750 _$E112
 // FUNCTION: STBC 0x005aa760 _$E388
 // FUNCTION: STBC 0x005aa770 _$E387
 // FUNCTION: STBC 0x005aa780 _$E395
@@ -162,46 +162,46 @@
 // FUNCTION: STBC 0x005aa7b0 _$E454
 // FUNCTION: STBC 0x005aa7c0 _$E459
 // FUNCTION: STBC 0x005aa7d0 _$E458
-// FUNCTION: STBC 0x005aa7e0 _$E106
-// FUNCTION: STBC 0x005aa7f0 _$E105
+// FUNCTION: STBC 0x005aa7e0 _$E317
+// FUNCTION: STBC 0x005aa7f0 _$E316
 // FUNCTION: STBC 0x005aa800 _$E430
 // FUNCTION: STBC 0x005aa810 _$E429
-// FUNCTION: STBC 0x005aa820 _$E234
-// FUNCTION: STBC 0x005aa830 _$E233
+// FUNCTION: STBC 0x005aa820 _$E137
+// FUNCTION: STBC 0x005aa830 _$E136
 // FUNCTION: STBC 0x005aa840 _$E583
 // FUNCTION: STBC 0x005aa850 _$E582
 // FUNCTION: STBC 0x005aa860 _$E587
 // FUNCTION: STBC 0x005aa870 _$E586
-// FUNCTION: STBC 0x005aa880 _$E241
-// FUNCTION: STBC 0x005aa890 _$E240
+// FUNCTION: STBC 0x005aa880 _$E141
+// FUNCTION: STBC 0x005aa890 _$E140
 // FUNCTION: STBC 0x005aa8a0 _$E591
 // FUNCTION: STBC 0x005aa8b0 _$E590
 // FUNCTION: STBC 0x005aa8c0 _$E614
 // FUNCTION: STBC 0x005aa8d0 _$E613
 // FUNCTION: STBC 0x005aa8e0 _$E605
 // FUNCTION: STBC 0x005aa8f0 _$E604
-// FUNCTION: STBC 0x005aa900 _$E245
-// FUNCTION: STBC 0x005aa910 _$E244
-// FUNCTION: STBC 0x005aa920 _$E249
-// FUNCTION: STBC 0x005aa930 _$E248
+// FUNCTION: STBC 0x005aa900 _$E145
+// FUNCTION: STBC 0x005aa910 _$E144
+// FUNCTION: STBC 0x005aa920 _$E152
+// FUNCTION: STBC 0x005aa930 _$E151
 // FUNCTION: STBC 0x005aa940 _$E618
 // FUNCTION: STBC 0x005aa950 _$E617
-// FUNCTION: STBC 0x005aa960 _$E253
-// FUNCTION: STBC 0x005aa970 _$E252
-// FUNCTION: STBC 0x005aa980 _$E259
-// FUNCTION: STBC 0x005aa990 _$E258
+// FUNCTION: STBC 0x005aa960 _$E156
+// FUNCTION: STBC 0x005aa970 _$E155
+// FUNCTION: STBC 0x005aa980 _$E162
+// FUNCTION: STBC 0x005aa990 _$E161
 // FUNCTION: STBC 0x005aa9a0 _$E622
 // FUNCTION: STBC 0x005aa9b0 _$E621
 // FUNCTION: STBC 0x005aa9c0 _$E691
 // FUNCTION: STBC 0x005aa9d0 _$E690
 // FUNCTION: STBC 0x005aa9e0 _$E694
 // FUNCTION: STBC 0x005aa9f0 _$E693
-// FUNCTION: STBC 0x005aaa00 _$E275
-// FUNCTION: STBC 0x005aaa10 _$E274
+// FUNCTION: STBC 0x005aaa00 _$E178
+// FUNCTION: STBC 0x005aaa10 _$E177
 // FUNCTION: STBC 0x005aaa20 _$E651
 // FUNCTION: STBC 0x005aaa30 _$E650
-// FUNCTION: STBC 0x005aaa40 _$E279
-// FUNCTION: STBC 0x005aaa50 _$E278
+// FUNCTION: STBC 0x005aaa40 _$E182
+// FUNCTION: STBC 0x005aaa50 _$E181
 // FUNCTION: STBC 0x005aaa60 _$E463
 // FUNCTION: STBC 0x005aaa70 _$E462
 // FUNCTION: STBC 0x005aaa80 _$E667
@@ -216,8 +216,8 @@
 // FUNCTION: STBC 0x005aab10 _$E474
 // FUNCTION: STBC 0x005aab20 _$E674
 // FUNCTION: STBC 0x005aab30 _$E673
-// FUNCTION: STBC 0x005aab40 _$E307
-// FUNCTION: STBC 0x005aab50 _$E306
+// FUNCTION: STBC 0x005aab40 _$E210
+// FUNCTION: STBC 0x005aab50 _$E209
 // FUNCTION: STBC 0x005aab60 _$E677
 // FUNCTION: STBC 0x005aab70 _$E676
 // FUNCTION: STBC 0x005aab80 _$E479
@@ -236,8 +236,8 @@
 // FUNCTION: STBC 0x005aac50 _$E417
 // FUNCTION: STBC 0x005aac60 _$E487
 // FUNCTION: STBC 0x005aac70 _$E486
-// FUNCTION: STBC 0x005aac80 _$E111
-// FUNCTION: STBC 0x005aac90 _$E110
+// FUNCTION: STBC 0x005aac80 _$E322
+// FUNCTION: STBC 0x005aac90 _$E321
 // FUNCTION: STBC 0x005aaca0 _$E647
 // FUNCTION: STBC 0x005aacb0 _$E646
 // FUNCTION: STBC 0x005aacc0 _$E680
@@ -246,8 +246,8 @@
 // FUNCTION: STBC 0x005aacf0 _$E490
 // FUNCTION: STBC 0x005aad00 _$E655
 // FUNCTION: STBC 0x005aad10 _$E654
-// FUNCTION: STBC 0x005aad20 _$E116
-// FUNCTION: STBC 0x005aad30 _$E115
+// FUNCTION: STBC 0x005aad20 _$E327
+// FUNCTION: STBC 0x005aad30 _$E326
 // FUNCTION: STBC 0x005aad40 _$E659
 // FUNCTION: STBC 0x005aad50 _$E658
 // FUNCTION: STBC 0x005aad60 _$E495
@@ -262,8 +262,8 @@
 // FUNCTION: STBC 0x005aadf0 _$E720
 // FUNCTION: STBC 0x005aae00 _$E507
 // FUNCTION: STBC 0x005aae10 _$E506
-// FUNCTION: STBC 0x005aae20 _$E125
-// FUNCTION: STBC 0x005aae30 _$E124
+// FUNCTION: STBC 0x005aae20 _$E264
+// FUNCTION: STBC 0x005aae30 _$E263
 // FUNCTION: STBC 0x005aae40 _$E746
 // FUNCTION: STBC 0x005aae50 _$E745
 // FUNCTION: STBC 0x005aae60 _$E734
@@ -276,16 +276,16 @@
 // FUNCTION: STBC 0x005aaed0 _$E518
 // FUNCTION: STBC 0x005aaee0 _$E671
 // FUNCTION: STBC 0x005aaef0 _$E670
-// FUNCTION: STBC 0x005aaf00 _$E131
-// FUNCTION: STBC 0x005aaf10 _$E130
-// FUNCTION: STBC 0x005aaf20 _$E136
-// FUNCTION: STBC 0x005aaf30 _$E135
+// FUNCTION: STBC 0x005aaf00 _$E333
+// FUNCTION: STBC 0x005aaf10 _$E332
+// FUNCTION: STBC 0x005aaf20 _$E338
+// FUNCTION: STBC 0x005aaf30 _$E337
 // FUNCTION: STBC 0x005aaf40 _$E684
 // FUNCTION: STBC 0x005aaf50 _$E683
 // FUNCTION: STBC 0x005aaf60 _$E688
 // FUNCTION: STBC 0x005aaf70 _$E687
-// FUNCTION: STBC 0x005aaf80 _$E166
-// FUNCTION: STBC 0x005aaf90 _$E165
+// FUNCTION: STBC 0x005aaf80 _$E348
+// FUNCTION: STBC 0x005aaf90 _$E347
 // FUNCTION: STBC 0x005aafa0 _$E421
 // FUNCTION: STBC 0x005aafb0 _$E420
 // FUNCTION: STBC 0x005aafc0 _$E433
@@ -304,22 +304,22 @@
 // FUNCTION: STBC 0x005ab090 _$E729
 // FUNCTION: STBC 0x005ab0a0 _$E523
 // FUNCTION: STBC 0x005ab0b0 _$E522
-// FUNCTION: STBC 0x005ab0c0 _$E171
-// FUNCTION: STBC 0x005ab0d0 _$E170
+// FUNCTION: STBC 0x005ab0c0 _$E353
+// FUNCTION: STBC 0x005ab0d0 _$E352
 // FUNCTION: STBC 0x005ab0e0 _$E726
 // FUNCTION: STBC 0x005ab0f0 _$E725
 // FUNCTION: STBC 0x005ab100 _$E527
 // FUNCTION: STBC 0x005ab110 _$E526
 // FUNCTION: STBC 0x005ab120 _$E531
 // FUNCTION: STBC 0x005ab130 _$E530
-// FUNCTION: STBC 0x005ab140 _$E176
-// FUNCTION: STBC 0x005ab150 _$E175
+// FUNCTION: STBC 0x005ab140 _$E358
+// FUNCTION: STBC 0x005ab150 _$E357
 // FUNCTION: STBC 0x005ab160 _$E535
 // FUNCTION: STBC 0x005ab170 _$E534
 // FUNCTION: STBC 0x005ab180 _$E738
 // FUNCTION: STBC 0x005ab190 _$E737
-// FUNCTION: STBC 0x005ab1a0 _$E141
-// FUNCTION: STBC 0x005ab1b0 _$E140
+// FUNCTION: STBC 0x005ab1a0 _$E343
+// FUNCTION: STBC 0x005ab1b0 _$E342
 // FUNCTION: STBC 0x005ab1c0 _$E742
 // FUNCTION: STBC 0x005ab1d0 _$E741
 // FUNCTION: STBC 0x005ab1e0 _$E749
@@ -334,10 +334,10 @@
 // FUNCTION: STBC 0x005ab270 _$E755
 // FUNCTION: STBC 0x005ab280 _$E760
 // FUNCTION: STBC 0x005ab290 _$E759
-// FUNCTION: STBC 0x005ab2a0 _$E181
-// FUNCTION: STBC 0x005ab2b0 _$E180
-// FUNCTION: STBC 0x005ab2c0 _$E186
-// FUNCTION: STBC 0x005ab2d0 _$E185
+// FUNCTION: STBC 0x005ab2a0 _$E363
+// FUNCTION: STBC 0x005ab2b0 _$E362
+// FUNCTION: STBC 0x005ab2c0 _$E368
+// FUNCTION: STBC 0x005ab2d0 _$E367
 // FUNCTION: STBC 0x005ab2e0 _$E547
 // FUNCTION: STBC 0x005ab2f0 _$E546
 // FUNCTION: STBC 0x005ab300 _$E551
@@ -354,14 +354,14 @@
 // FUNCTION: STBC 0x005ab3b0 _$E570
 // FUNCTION: STBC 0x005ab3c0 _$E575
 // FUNCTION: STBC 0x005ab3d0 _$E574
-// FUNCTION: STBC 0x005ab3e0 _$E191
-// FUNCTION: STBC 0x005ab3f0 _$E190
+// FUNCTION: STBC 0x005ab3e0 _$E373
+// FUNCTION: STBC 0x005ab3f0 _$E372
 // FUNCTION: STBC 0x005ab400 _$E579
 // FUNCTION: STBC 0x005ab410 _$E578
-// FUNCTION: STBC 0x005ab420 _$E196
-// FUNCTION: STBC 0x005ab430 _$E195
-// FUNCTION: STBC 0x005ab440 _$E201
-// FUNCTION: STBC 0x005ab450 _$E200
+// FUNCTION: STBC 0x005ab420 _$E259
+// FUNCTION: STBC 0x005ab430 _$E258
+// FUNCTION: STBC 0x005ab440 _$E378
+// FUNCTION: STBC 0x005ab450 _$E377
 // FUNCTION: STBC 0x005ab460 _$E639
 // FUNCTION: STBC 0x005ab470 _$E638
 // FUNCTION: STBC 0x005ab480 _$E643
@@ -370,8 +370,8 @@
 // FUNCTION: STBC 0x005b21b0 _$E763
 // FUNCTION: STBC 0x005b27d0 _$E769
 // FUNCTION: STBC 0x005b27e0 _$E768
-// FUNCTION: STBC 0x005b27f0 _$E364
-// FUNCTION: STBC 0x005b2800 _$E363
+// FUNCTION: STBC 0x005b27f0 _$E277
+// FUNCTION: STBC 0x005b2800 _$E276
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x005aa560 _$E32
@@ -384,8 +384,8 @@
 // FUNCTION: STBC 0x005aa5d0 _$E36
 
 // A static of an included header: its initialiser with a guard byte, and the exit-time registration.
-// FUNCTION: STBC 0x005b3ba0 _$E784
-// FUNCTION: STBC 0x005b3bc0 _$E783
+// FUNCTION: STBC 0x005b3ba0 _$E785
+// FUNCTION: STBC 0x005b3bc0 _$E784
 
 // The class's handler table: its constructor, exit-time destructor and their guard.
 // FUNCTION: STBC 0x005ab4a0 _$E775
@@ -450,7 +450,7 @@ base classes.
 // FUNCTION: STBC 0x005ab4f0
 void ShipClass::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, SHIPCLASS_TYPE );
+		set->objectTable.Add( this, CT_SHIP );
 		DamageableObject::AddToSet( set );
 	}
 }
@@ -463,7 +463,7 @@ ShipClass::RemoveFromSet
 // FUNCTION: STBC 0x005ab520
 void ShipClass::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, SHIPCLASS_TYPE );
+		set->objectTable.Remove( this, CT_SHIP );
 		DamageableObject::RemoveFromSet( set );
 	}
 }
@@ -479,7 +479,7 @@ are none.
 // FUNCTION: STBC 0x005ab550
 ShipClass **ShipClass::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return (ShipClass **)set->objectTable.GetObjects( SHIPCLASS_TYPE, count );
+		return (ShipClass **)set->objectTable.GetObjects( CT_SHIP, count );
 	}
 	*count = 0;
 	return NULL;
@@ -495,7 +495,7 @@ The number of the set's objects of the class.
 // FUNCTION: STBC 0x005ab580
 int ShipClass::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( SHIPCLASS_TYPE );
+		return set->objectTable.GetNumObjects( CT_SHIP );
 	}
 	return 0;
 }
@@ -512,12 +512,12 @@ set is NULL; NULL when it is none or not a ShipClass.
 ShipClass *ShipClass::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( SHIPCLASS_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_SHIP ) ) {
 			return (ShipClass *)object;
 		}
 		return NULL;
 	}
-	return (ShipClass *)set->GetClassObject( SHIPCLASS_TYPE, id );
+	return (ShipClass *)set->GetClassObject( CT_SHIP, id );
 }
 
 /*
@@ -535,11 +535,11 @@ ShipClass *ShipClass::GetObject( SetClass *set, char *name_ ) {
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( SHIPCLASS_TYPE, name_ );
+			object = sets[i]->GetClassObject( CT_SHIP, name_ );
 		}
 		return (ShipClass *)object;
 	}
-	return (ShipClass *)set->GetClassObject( SHIPCLASS_TYPE, name_ );
+	return (ShipClass *)set->GetClassObject( CT_SHIP, name_ );
 }
 
 /*
@@ -551,7 +551,7 @@ The object as a ShipClass; NULL when it is none.
 */
 // FUNCTION: STBC 0x005ab670
 ShipClass *ShipClass::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( SHIPCLASS_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_SHIP ) ) {
 		return (ShipClass *)object;
 	}
 	return NULL;
@@ -587,7 +587,7 @@ void ShipClass::RegisterHandlerNames( void ) {
 	PoweredSubsystem::RegisterHandlerNames();
 	SensorSubsystem::RegisterHandlerNames();
 	WarpEngineSubsystem::RegisterHandlerNames();
-	Unknown5AB910();
+	RegisterClientHandlerNames();
 }
 
 /*
@@ -624,26 +624,26 @@ void ShipClass::RegisterHandlers( void ) {
 	SensorSubsystem::RegisterHandlers();
 	WarpEngineSubsystem::RegisterHandlers();
 	if ( g_kUtopiaModule.IsClient() ) {
-		Unknown5AB920();
+		RegisterClientHandlers();
 	}
 }
 
 /*
 ================
-ShipClass::Unknown5AB910
+ShipClass::RegisterClientHandlerNames
 ================
 */
 // FUNCTION: STBC 0x005ab910
-void ShipClass::Unknown5AB910( void ) {
+void ShipClass::RegisterClientHandlerNames( void ) {
 }
 
 /*
 ================
-ShipClass::Unknown5AB920
+ShipClass::RegisterClientHandlers
 ================
 */
 // FUNCTION: STBC 0x005ab920
-void ShipClass::Unknown5AB920( void ) {
+void ShipClass::RegisterClientHandlers( void ) {
 }
 
 /*
@@ -668,7 +668,7 @@ hurtable, with no target.
 */
 // FUNCTION: STBC 0x005ab970
 void ShipClass::InitObject( void ) {
-	unknown1E4 = false;
+	usingImpulse = false;
 	usingTargetAngularVelocity = false;
 	docked = false;
 	targetAngularVelocity = NiPoint3( 0.0f, 0.0f, 0.0f );
@@ -691,7 +691,7 @@ void ShipClass::InitObject( void ) {
 	hitShield = -1;
 	affiliation = 0;
 	alertLevel = 2;
-	unknown23C = unknown896A9C;
+	rumbleSoundID = unknown896A9C;
 	shipProperty = NULL;
 	targetable = true;
 	hurtable = true;
@@ -704,7 +704,7 @@ void ShipClass::InitObject( void ) {
 	aiDoneIgnore = 0;
 	mass = 100.0f;
 	rotationalInertia = 100.0f;
-	unknown2FC = false;
+	collisionStateRecorded = false;
 }
 
 /*
@@ -715,12 +715,12 @@ ShipClass::SetScale
 // FUNCTION: STBC 0x005abaa0
 void ShipClass::SetScale( float scale ) {
 	BaseObjectClass::SetScale( scale );
-	Unknown5ABAC0();
+	UpdateBox();
 }
 
 /*
 ================
-ShipClass::Unknown5ABAC0
+ShipClass::UpdateBox
 
 Takes the ship's box from the first collision model there is, its extent
 grown by the square root of three, and scales it by the node's and the
@@ -729,13 +729,13 @@ model's scale.
 */
 // FUNCTION: STBC 0x005abac0
 // PARKED: inline budget: retail calls NiPoint3::operator= (0x414560) out of line for the two box copies (as in PhaserProperty::Copy), which this build expands; the rest follows
-void ShipClass::Unknown5ABAC0( void ) {
-	if ( unknown10C.GetSize() >= 1 ) {
+void ShipClass::UpdateBox( void ) {
+	if ( collisionModels.GetSize() >= 1 ) {
 		// BUG: model is left uninitialised when every entry is NULL (retail then reads the stack slot of the last GetAt temporary)
-		OBBModel *model;
-		for ( unsigned int i = 0; i < unknown10C.GetSize(); i++ ) {
-			if ( unknown10C.GetAt( i ) ) {
-				model = unknown10C.GetAt( i );
+		OBBForest *model;
+		for ( unsigned int i = 0; i < collisionModels.GetSize(); i++ ) {
+			if ( collisionModels.GetAt( i ) ) {
+				model = collisionModels.GetAt( i );
 				break;
 			}
 		}
@@ -757,7 +757,7 @@ void ShipClass::Unknown5ABAC0( void ) {
 
 /*
 ================
-ShipClass::VirtualSlot58
+ShipClass::GetWorldBox
 
 The corners of the world-aligned box around the ship's box: each corner of
 the ship's box is turned into the world frame, the smallest components give
@@ -766,7 +766,7 @@ the world.
 ================
 */
 // FUNCTION: STBC 0x005abc30
-void ShipClass::VirtualSlot58( NiPoint3 *point1, NiPoint3 *point2 ) {
+void ShipClass::GetWorldBox( NiPoint3 *point1, NiPoint3 *point2 ) {
 	if ( niObject != NULL ) {
 		const NiMatrix3 &rotate = niObject->GetWorldRotate();
 		*point1 = rotate * boxExtent;
@@ -785,7 +785,7 @@ void ShipClass::VirtualSlot58( NiPoint3 *point1, NiPoint3 *point2 ) {
 		*point1 += center;
 		*point2 += center;
 	} else {
-		ObjectClass::VirtualSlot58( point1, point2 );
+		ObjectClass::GetWorldBox( point1, point2 );
 	}
 }
 
@@ -797,7 +797,7 @@ ShipClass::SetupModel
 // FUNCTION: STBC 0x005abda0
 void ShipClass::SetupModel( char *modelName ) {
 	DamageableObject::SetupModel( modelName );
-	Unknown5ABAC0();
+	UpdateBox();
 }
 
 /*
@@ -810,7 +810,7 @@ A ship showing a clone of the named model.
 // FUNCTION: STBC 0x005abdc0 ??0ShipClass@@QAE@PAD@Z
 ShipClass::ShipClass( char *modelName ) : DamageableObject( modelName ), tractorBeams( 2 ) {
 	InitObject();
-	Unknown5ABAC0();
+	UpdateBox();
 }
 
 /*
@@ -820,7 +820,7 @@ ShipClass::GetObjType
 */
 // FUNCTION: STBC 0x005abe60
 int ShipClass::GetObjType( void ) {
-	return SHIPCLASS_TYPE;
+	return CT_SHIP;
 }
 
 /*
@@ -868,11 +868,11 @@ TGEventHandlerTable *ShipClass::GetClassHandlers( void ) {
 ShipClass::TurnTowardOrientation
 ================
 */
-// FUNCTION: STBC 0x005abf90
+// FUNCTION: STBC 0x005abf90 ?TurnTowardOrientation@ShipClass@@UAEMPAVTGPoint3@@0@Z
 float ShipClass::TurnTowardOrientation( TGPoint3 *forward, TGPoint3 *up ) {
 	NiPoint3 upCopy = *up;
 	NiPoint3 forwardCopy = *forward;
-	return Unknown5AD490( &forwardCopy, &upCopy );
+	return TurnTowardOrientation( &forwardCopy, &upCopy );
 }
 
 /*
@@ -1080,7 +1080,7 @@ void ShipClass::SetImpulse( float impulse_, const NiPoint3 &direction, int direc
 	impulse = impulse_;
 	impulseDirection = direction;
 	impulseDirectionType = directionType;
-	unknown1E4 = true;
+	usingImpulse = true;
 }
 
 /*
@@ -1128,7 +1128,7 @@ void ShipClass::SetSpeed( float speed, const NiPoint3 &direction, int directionT
 
 /*
 ================
-ShipClass::VirtualSlot90
+ShipClass::SetLimitedAcceleration
 
 Sets the acceleration the ship is driven at, no longer than the impulse
 engines can give. A ship without engines keeps the acceleration it has.
@@ -1136,10 +1136,10 @@ engines can give. A ship without engines keeps the acceleration it has.
 */
 // FUNCTION: STBC 0x005ac5e0
 // PARKED: x87 operand order inside the inlined Unitize and the final scale (retail multiplies the y component as inverse * y and passes the maximum through the FPU)
-void ShipClass::VirtualSlot90( NiPoint3 requested ) {
+void ShipClass::SetLimitedAcceleration( NiPoint3 requested ) {
 	ImpulseEngineSubsystem *engines = GetImpulseEngineSubsystem();
 	if ( engines != NULL ) {
-		unknown1E4 = false;
+		usingImpulse = false;
 		float maxAccel = engines->GetCurMaxAccel();
 		float lengthSquared = requested.SqrLength();
 		if ( lengthSquared > maxAccel * maxAccel ) {
@@ -1185,7 +1185,7 @@ bool ShipClass::InSystemWarp( ObjectClass *destination, float distance ) {
 			if ( set != NULL && set->GetProximityManager() != NULL ) {
 				ProximityManager *proximityManager = set->GetProximityManager();
 				bool clear = true;
-				int ignoredTypes[4] = { 0x80E2, PLACEMENTOBJECT_TYPE, PROXIMITYCHECK_TYPE, NEBULA_TYPE };
+				int ignoredTypes[4] = { 0x80E2, CT_PLACEMENT, CT_PROXIMITY_CHECK, CT_NEBULA };
 				NiPoint3 start = GetWorldLocation();
 				ProximityManager::ObjectIterator *iterator = proximityManager->GetLineIntersectObjects( start, target, IN_SYSTEM_WARP_CLEARANCE, false );
 				for ( ObjectClass *object = proximityManager->GetNextObject( iterator ); object != NULL; object = proximityManager->GetNextObject( iterator ) ) {
@@ -1322,7 +1322,7 @@ velocity. Without impulse engines nothing changes.
 ================
 */
 // FUNCTION: STBC 0x005acfa0
-// PARKED: x87 order: retail loads the maximum before the squared length, keeps the squared length in the dead directionType slot and takes Unitize's square root from it; this build computes the length again
+// PARKED: x87 operand order in the inlined operator*=: retail multiplies the x component as scale * x (fld st(0); fmul x), as SetLimitedAcceleration does for y
 void ShipClass::SetLimitedAngularAcceleration( NiPoint3 acceleration_, int directionType ) {
 	ImpulseEngineSubsystem *engines = GetImpulseEngineSubsystem();
 	if ( engines == NULL ) {
@@ -1331,7 +1331,9 @@ void ShipClass::SetLimitedAngularAcceleration( NiPoint3 acceleration_, int direc
 
 	usingTargetAngularVelocity = false;
 	SetAngularDirectionType( directionType );
-	if ( acceleration_.SqrLength() > engines->GetCurMaxAngularAccel() * engines->GetCurMaxAngularAccel() ) {
+	float maxAccel = engines->GetCurMaxAngularAccel();
+	float lengthSquared = acceleration_.SqrLength();
+	if ( lengthSquared > maxAccel * maxAccel ) {
 		acceleration_.Unitize();
 		acceleration_ *= engines->GetCurMaxAngularAccel();
 	}
@@ -1445,11 +1447,11 @@ float ShipClass::TurnTowardDirection( const NiPoint3 &direction ) {
 
 /*
 ================
-ShipClass::Unknown5AD490
+ShipClass::TurnTowardOrientation
 ================
 */
-// FUNCTION: STBC 0x005ad490
-float ShipClass::Unknown5AD490( NiPoint3 *forward, NiPoint3 *up ) {
+// FUNCTION: STBC 0x005ad490 ?TurnTowardOrientation@ShipClass@@IAEMPAVNiPoint3@@0@Z
+float ShipClass::TurnTowardOrientation( NiPoint3 *forward, NiPoint3 *up ) {
 	return TurnDirectionsToDirections( GetWorldForward(), *forward, GetWorldUp(), *up );
 }
 
@@ -1552,7 +1554,7 @@ void ShipClass::Update( float time ) {
 		}
 		elapsed = delta;
 	}
-	Unknown5B0900( elapsed );
+	UpdateSubsystems( elapsed );
 
 	if ( IsDoingInSystemWarp() ) {
 		ObjectClass *destination = ObjectClass::GetObjectByID( GetContainingSet(), inSystemWarpTargetID );
@@ -1560,7 +1562,7 @@ void ShipClass::Update( float time ) {
 			InSystemWarp( destination, inSystemWarpDistance );
 		}
 	}
-	Unknown5ADBD0();
+	UpdateAcceleration();
 	DamageableObject::Update( time );
 }
 
@@ -1569,7 +1571,7 @@ void ShipClass::Update( float time ) {
 ShipClass::Unknown5ADB80
 
 The tractor beam systems of the projectors that hold the ship, their
-unknownFC added up. Nothing calls it.
+total loads added up. Nothing calls it.
 ================
 */
 // FUNCTION: STBC 0x005adb80
@@ -1578,14 +1580,14 @@ float ShipClass::Unknown5ADB80( void ) {
 	NiTListIterator pos = tractorBeams.GetHeadPos();
 	while ( pos != NULL ) {
 		TractorBeamProjector *beam = tractorBeams.GetNext( pos );
-		total += TractorBeamSystem::Cast( beam->GetParentSubsystem() )->GetUnknownFC();
+		total += TractorBeamSystem::Cast( beam->GetParentSubsystem() )->GetTotalLoad();
 	}
 	return total;
 }
 
 /*
 ================
-ShipClass::Unknown5ADBD0
+ShipClass::UpdateAcceleration
 
 Sets the accelerations from the impulse engines: toward the velocity the
 impulse asks for and the target angular velocity, each change limited by
@@ -1598,8 +1600,8 @@ hides it; retail copies the point out of line inside that inline.
 ================
 */
 // FUNCTION: STBC 0x005adbd0
-// PARKED: inline budget: retail calls NiPoint3's constructor (0x414540), operator* (0x41CBD0) and SetAngularAcceleration out of line at more sites and expands the clamped-acceleration products; this build expands a different subset. Branches, the operator= and length calls match
-void ShipClass::Unknown5ADBD0( void ) {
+// PARKED: inline budget: retail calls the NiPoint3 constructor out of line for the impulse product in both velocity branches (7 sites against our 6) and angularAxis * angularSpeed's operator* out of line; inlinewant finds no single cost or site count that gives both
+void ShipClass::UpdateAcceleration( void ) {
 	ImpulseEngineSubsystem *engines = GetImpulseEngineSubsystem();
 	if ( engines == NULL || IsDead() ) {
 		return;
@@ -1611,41 +1613,7 @@ void ShipClass::Unknown5ADBD0( void ) {
 		return;
 	}
 
-	if ( !engines->IsDisabled() && engines->IsOn() ) {
-		if ( unknown1E4 ) {
-			NiPoint3 velocity;
-			if ( impulseDirectionType == 0 ) {
-				velocity = TGModelUtils::LocalToWorldVector( GetNode(), impulseDirection ) * impulse * engines->GetCurMaxSpeed();
-			} else {
-				velocity = impulse * impulseDirection * engines->GetCurMaxSpeed();
-			}
-			NiPoint3 change = velocity - GetVelocity();
-			float length = sqrt( change.SqrLength() );
-			NiPoint3 accel = change;
-			float maxAccel = engines->GetCurMaxAccel();
-			if ( length > maxAccel ) {
-				accel = change * ( maxAccel / length );
-			}
-			PhysicsObjectClass::SetAcceleration( accel );
-		}
-
-		if ( usingTargetAngularVelocity ) {
-			SetAngularDirectionType( targetAngularDirectionType );
-			NiPoint3 change = targetAngularVelocity - angularAxis * angularSpeed;
-			float length = sqrt( change.SqrLength() );
-			NiPoint3 accel = change;
-			float maxAccel = engines->GetCurMaxAngularAccel();
-			if ( length > maxAccel ) {
-				if ( length > 0.0f ) {
-					accel = change * ( maxAccel / length );
-					SetAngularAcceleration( &accel );
-					return;
-				}
-				accel = NiPoint3::ZERO;
-			}
-			SetAngularAcceleration( &accel );
-		}
-	} else {
+	if ( engines->IsDisabled() || !engines->IsOn() ) {
 		NiPoint3 decel = -GetVelocity();
 		float speed = decel.Unitize();
 		if ( speed < disabledEngineDeceleration ) {
@@ -1654,6 +1622,38 @@ void ShipClass::Unknown5ADBD0( void ) {
 			decel *= disabledEngineDeceleration;
 		}
 		PhysicsObjectClass::SetAcceleration( decel );
+	} else {
+		if ( usingImpulse ) {
+			NiPoint3 velocity;
+			if ( impulseDirectionType == 0 ) {
+				velocity = TGModelUtils::LocalToWorldVector( GetNode(), impulseDirection ) * impulse * engines->GetCurMaxSpeed();
+			} else {
+				velocity = impulse * impulseDirection * engines->GetCurMaxSpeed();
+			}
+			NiPoint3 accel = velocity - GetVelocity();
+			float length = sqrt( accel.SqrLength() );
+			float maxAccel = engines->GetCurMaxAccel();
+			if ( length > maxAccel ) {
+				accel *= maxAccel / length;
+			}
+			PhysicsObjectClass::SetAcceleration( accel );
+		}
+
+		if ( usingTargetAngularVelocity ) {
+			SetAngularDirectionType( targetAngularDirectionType );
+			NiPoint3 accel = targetAngularVelocity - angularAxis * angularSpeed;
+			float length = sqrt( accel.SqrLength() );
+			float maxAccel = engines->GetCurMaxAngularAccel();
+			if ( length > maxAccel ) {
+				if ( length > 0.0f ) {
+					accel *= maxAccel / length;
+					SetAngularAcceleration( &accel );
+					return;
+				}
+				accel = NiPoint3::ZERO;
+			}
+			SetAngularAcceleration( &accel );
+		}
 	}
 }
 
@@ -1932,14 +1932,14 @@ While the ship warps, the warp engines keep the AI to set afterwards.
 ================
 */
 // FUNCTION: STBC 0x005ae5a0
-int ShipClass::SetAI( ArtificialIntelligence *ai, bool unknown1, bool unknown2 ) {
+int ShipClass::SetAI( ArtificialIntelligence *ai, bool keepOldAI, bool unknown2 ) {
 	WarpEngineSubsystem *warpEngines = subsystems.warpEngineSubsystem;
 	if ( warpEngines != NULL && warpEngines->GetWarpState() != 0 ) {
 		ArtificialIntelligence *engineAI = ai->VirtualSlot13();
-		warpEngines->SetAI( engineAI, unknown1, unknown2 );
+		warpEngines->SetAI( engineAI, keepOldAI, unknown2 );
 		return engineAI->GetID();
 	}
-	return PhysicsObjectClass::SetAI( ai, unknown1, unknown2 );
+	return PhysicsObjectClass::SetAI( ai, keepOldAI, unknown2 );
 }
 
 /*
@@ -1950,11 +1950,11 @@ The warp engines forget the AI too.
 ================
 */
 // FUNCTION: STBC 0x005ae600
-void ShipClass::ClearAI( bool unknown, ArtificialIntelligence *ai ) {
+void ShipClass::ClearAI( bool deleteAI, ArtificialIntelligence *ai ) {
 	if ( subsystems.warpEngineSubsystem != NULL ) {
-		subsystems.warpEngineSubsystem->ClearAI( unknown, ai );
+		subsystems.warpEngineSubsystem->ClearAI( deleteAI, ai );
 	}
-	PhysicsObjectClass::ClearAI( unknown, ai );
+	PhysicsObjectClass::ClearAI( deleteAI, ai );
 }
 
 /*
@@ -2025,7 +2025,7 @@ void ShipClass::GetNextTarget( void ) {
 
 /*
 ================
-ShipClass::VirtualSlot80
+ShipClass::TestLineHit
 
 Tests the segment from start to end against the shield bubble (the unit
 sphere in the frame of the ship's box) and the hull. A start outside the
@@ -2036,8 +2036,7 @@ the hull is tested. A hidden ship is shown for the test.
 ================
 */
 // FUNCTION: STBC 0x005ae730
-// PARKED: inline budget and block layout: the first modelEnd - modelStart's NiPoint3 constructor stays out of line (share 46 against 47: 18 more units or one fewer later site), and retail lays the outside path's hull fallback before the shield body
-bool ShipClass::VirtualSlot80( const NiPoint3 *start, const NiPoint3 *end, NiPoint3 *hitPoint, NiPoint3 *hitNormal, bool ignoreShields ) {
+bool ShipClass::TestLineHit( const NiPoint3 *start, const NiPoint3 *end, NiPoint3 *hitPoint, NiPoint3 *hitNormal, bool ignoreShields ) {
 	bool hidden = false;
 	if ( IsHidden() == true ) {
 		SetHidden( false );
@@ -2047,7 +2046,7 @@ bool ShipClass::VirtualSlot80( const NiPoint3 *start, const NiPoint3 *end, NiPoi
 
 	bool result;
 	if ( ignoreShields ) {
-		result = DamageableObject::VirtualSlot80( start, end, hitPoint, hitNormal, ignoreShields );
+		result = DamageableObject::TestLineHit( start, end, hitPoint, hitNormal, ignoreShields );
 	} else {
 		NiPoint3 location = GetWorldLocation();
 		// the two points in the frame of the shield bubble, where it is the unit sphere
@@ -2062,11 +2061,12 @@ bool ShipClass::VirtualSlot80( const NiPoint3 *start, const NiPoint3 *end, NiPoi
 		NiPoint3 exitPoint;
 		if ( modelStart.SqrLength() > 1.0f ) {
 			// outside the bubble: the shields first
-			result = false;
 			if ( Unknown4570D0( modelStart, modelEnd - modelStart, NiPoint3::ZERO, 1.0f, hitPoint, &exitPoint ) ) {
 				ShieldClass *shields = GetShields();
-				int shield = shields->Unknown56A8D0( hitPoint );
-				if ( shields->GetSingleShieldPercentage( shield ) >= 0.1f ) {
+				int shield = shields->GetShieldForDirection( hitPoint );
+				if ( shields->GetSingleShieldPercentage( shield ) < 0.1f ) {
+					result = DamageableObject::TestLineHit( start, end, hitPoint, hitNormal, false );
+				} else {
 					hitShield = shield;
 					*hitNormal = *hitPoint;
 					hitPoint->x = boxExtent.x * hitPoint->x;
@@ -2077,15 +2077,14 @@ bool ShipClass::VirtualSlot80( const NiPoint3 *start, const NiPoint3 *end, NiPoi
 					*hitNormal = GetNode()->GetWorldRotate() * *hitNormal;
 					result = true;
 				}
-			}
-			if ( !result ) {
-				result = DamageableObject::VirtualSlot80( start, end, hitPoint, hitNormal, false );
+			} else {
+				result = DamageableObject::TestLineHit( start, end, hitPoint, hitNormal, false );
 			}
 		} else {
-			result = DamageableObject::VirtualSlot80( start, end, hitPoint, hitNormal, false );
+			result = DamageableObject::TestLineHit( start, end, hitPoint, hitNormal, false );
 			if ( !result && Unknown4570D0( modelStart, modelEnd - modelStart, NiPoint3::ZERO, 1.0f, hitPoint, &exitPoint ) ) {
 				ShieldClass *shields = GetShields();
-				int shield = shields->Unknown56A8D0( hitPoint );
+				int shield = shields->GetShieldForDirection( hitPoint );
 				if ( shields->GetSingleShieldPercentage( shield ) > 0.1f ) {
 					hitShield = shield;
 					*hitNormal = *hitPoint;
@@ -2110,10 +2109,12 @@ bool ShipClass::VirtualSlot80( const NiPoint3 *start, const NiPoint3 *end, NiPoi
 /*
 ================
 ShipClass::FindSubsystemsInRange
+
+The child walk is guarded by a count test, as ShipSubsystems::GetSubsystemChecksum's
+is: retail loads the count and compares it with the zero register.
 ================
 */
 // FUNCTION: STBC 0x005aeb90
-// PARKED: register allocation: retail keeps the subsystem in EDI and zero (the loop counter) in ESI, and loads the child count before comparing it; this build swaps EDI and ESI. Calls, pushes and branches match
 void ShipClass::FindSubsystemsInRange( const NiPoint3 &position, float radius, ShipSubsystem *subsystem, NiTList<ShipSubsystem *> &found ) {
 	if ( subsystem->IsTargetable() == true && subsystem->GetCondition() > 0.0f ) {
 		NiPoint3 offset = position - subsystem->GetDamagePoint();
@@ -2122,9 +2123,11 @@ void ShipClass::FindSubsystemsInRange( const NiPoint3 &position, float radius, S
 			found.AddTail( subsystem );
 		}
 	}
-	for ( int i = 0; i < subsystem->GetNumChildSubsystems(); i++ ) {
-		ShipSubsystem *child = subsystem->GetChildSubsystem( i );
-		FindSubsystemsInRange( position, radius, child, found );
+	if ( subsystem->GetNumChildSubsystems() > 0 ) {
+		for ( int i = 0; i < subsystem->GetNumChildSubsystems(); i++ ) {
+			ShipSubsystem *child = subsystem->GetChildSubsystem( i );
+			FindSubsystemsInRange( position, radius, child, found );
+		}
 	}
 }
 
@@ -2150,7 +2153,7 @@ void ShipClass::FindSubsystemsNear( const NiPoint3 &position, float radius, NiTL
 
 /*
 ================
-ShipClass::VirtualSlot81
+ShipClass::HandleWeaponHit
 
 A weapon hit at the world point and normal: the hit becomes a
 WeaponHitEvent in the model frame. A hit on a shield (the one
@@ -2160,8 +2163,8 @@ subsystems near it. Returns whether the damage is used up. The player's
 ship in god mode and a ship that can't be hurt take nothing.
 ================
 */
-// FUNCTION: STBC 0x005aed90 ?VirtualSlot81@ShipClass@@UAE_NPBVNiPoint3@@0PAV2@1PAMPAVWeaponPayload@@PAVTGObject@@PAVObjectClass@@@Z
-bool ShipClass::VirtualSlot81( const NiPoint3 *start, const NiPoint3 *end, NiPoint3 *hitPoint, NiPoint3 *hitNormal, float *damage, WeaponPayload *payload, TGObject *source, ObjectClass *firingObject ) {
+// FUNCTION: STBC 0x005aed90 ?HandleWeaponHit@ShipClass@@UAE_NPBVNiPoint3@@0PAV2@1PAMPAVWeaponPayload@@PAVTGObject@@PAVObjectClass@@@Z
+bool ShipClass::HandleWeaponHit( const NiPoint3 *start, const NiPoint3 *end, NiPoint3 *hitPoint, NiPoint3 *hitNormal, float *damage, WeaponPayload *payload, TGObject *source, ObjectClass *firingObject ) {
 	if ( this == Game::GetCurrentPlayer() && Game::GetCurrentGame()->InGodMode() ) {
 		return true;
 	}
@@ -2336,15 +2339,15 @@ void ShipClass::AddWeaponHitDamage( WeaponHitEvent *event ) {
 }
 /*
 ================
-ShipClass::Unknown5AF460
+ShipClass::DestroyWeaponSystems
 ================
 */
 // FUNCTION: STBC 0x005af460
-void ShipClass::Unknown5AF460( void ) {
+void ShipClass::DestroyWeaponSystems( void ) {
 	NiTListIterator pos = subsystems.list.GetHeadPos();
 	while ( pos ) {
 		ShipSubsystem *subsystem = subsystems.list.GetNext( pos );
-		if ( subsystem->IsTypeOf( WEAPONSYSTEM_TYPE ) ) {
+		if ( subsystem->IsTypeOf( CT_WEAPON_SYSTEM ) ) {
 			subsystem->SetCondition( 0.0f );
 		}
 	}
@@ -2386,7 +2389,7 @@ float ShipClass::DamageSystem( ShipSubsystem *system, float damage, TGObject *so
 	}
 	system->SetCondition( condition );
 	if ( ( condition <= 0.0f || destroy ) && system->IsCritical() ) {
-		Unknown5AFEA0( source );
+		StartDying( source );
 	}
 	return overflow;
 }
@@ -2418,7 +2421,7 @@ spares the hull (invented name).
 */
 // FUNCTION: STBC 0x005af630
 void ShipClass::ApplyWeaponHit( const NiPoint3 *point, float *strength, WeaponPayload *payload, TGObject *source ) {
-	if ( source != NULL && source->IsTypeOf( PHYSICSOBJECTCLASS_TYPE ) ) {
+	if ( source != NULL && source->IsTypeOf( CT_PHYSICS_OBJECT ) ) {
 		PhysicsObjectClass *object = (PhysicsObjectClass *)source;
 		ApplyForce( &Force( TGModelUtils::LocalToWorldPoint( GetNode(), *point ), object->GetMass() * object->GetVelocity(), NiPoint3::ZERO ) );
 	}
@@ -2430,24 +2433,24 @@ void ShipClass::ApplyWeaponHit( const NiPoint3 *point, float *strength, WeaponPa
 			includeHull = false;
 		}
 	}
-	Unknown5AFD70( *point, strength, payload->GetDamageRadiusFactor(), source, includeHull );
+	DamageSubsystemsNear( *point, strength, payload->GetDamageRadiusFactor(), source, includeHull );
 }
 
 /*
 ================
-ShipClass::VirtualSlot82
+ShipClass::TestCollision
 
 The base's work, with the ship shown while it runs.
 ================
 */
 // FUNCTION: STBC 0x005af7d0
-bool ShipClass::VirtualSlot82( DamageableObject *other, CollisionRecorder *recorder ) {
+bool ShipClass::TestCollision( DamageableObject *other, CollisionRecorder *recorder ) {
 	bool wasHidden = false;
 	if ( IsHidden() == true ) {
 		SetHidden( false );
 		wasHidden = true;
 	}
-	bool result = DamageableObject::VirtualSlot82( other, recorder );
+	bool result = DamageableObject::TestCollision( other, recorder );
 	if ( wasHidden == true ) {
 		SetHidden( true );
 	}
@@ -2456,19 +2459,19 @@ bool ShipClass::VirtualSlot82( DamageableObject *other, CollisionRecorder *recor
 
 /*
 ================
-ShipClass::VirtualSlot83
+ShipClass::TestCollisionWith
 
 The base's work, with the ship shown while it runs.
 ================
 */
 // FUNCTION: STBC 0x005af830
-bool ShipClass::VirtualSlot83( CollisionTest *other, CollisionRecorder *recorder ) {
+bool ShipClass::TestCollisionWith( CollisionTest *other, CollisionRecorder *recorder ) {
 	bool wasHidden = false;
 	if ( IsHidden() == true ) {
 		SetHidden( false );
 		wasHidden = true;
 	}
-	bool result = DamageableObject::VirtualSlot83( other, recorder );
+	bool result = DamageableObject::TestCollisionWith( other, recorder );
 	if ( wasHidden == true ) {
 		SetHidden( true );
 	}
@@ -2477,7 +2480,7 @@ bool ShipClass::VirtualSlot83( CollisionTest *other, CollisionRecorder *recorder
 
 /*
 ================
-ShipClass::VirtualSlot84
+ShipClass::ApplyCollision
 
 In multiplayer, when this is the current game's player ship and the
 object is a ship a player flies, first records where this ship is, how it
@@ -2485,21 +2488,21 @@ faces and its speed. Then the base's work.
 ================
 */
 // FUNCTION: STBC 0x005af890
-void ShipClass::VirtualSlot84( CollisionRecorder *recorder, DamageableObject *other, int index ) {
+void ShipClass::ApplyCollision( CollisionRecorder *recorder, DamageableObject *other, int index ) {
 	if ( g_kUtopiaModule.IsMultiplayer() && Game::GetCurrentGame() != NULL && this == Game::GetCurrentGame()->GetPlayer() ) {
 		ShipClass *ship = ShipClass::Cast( other );
 		if ( ship != NULL && ship->IsPlayerShip() ) {
-			unknown2FC = true;
-			unknown300 = GetWorldLocation();
-			unknown30C = GetWorldForward();
-			unknown318 = GetWorldUp();
-			unknown324 = (float)sqrt( GetVelocity().SqrLength() );
+			collisionStateRecorded = true;
+			collisionPosition = GetWorldLocation();
+			collisionForward = GetWorldForward();
+			collisionUp = GetWorldUp();
+			collisionSpeed = (float)sqrt( GetVelocity().SqrLength() );
 			if ( IsReverse() ) {
-				unknown324 = -unknown324;
+				collisionSpeed = -collisionSpeed;
 			}
 		}
 	}
-	DamageableObject::VirtualSlot84( recorder, other, index );
+	DamageableObject::ApplyCollision( recorder, other, index );
 }
 
 // Whose ship a collision party is, in a multiplayer game.
@@ -2522,7 +2525,7 @@ one of the two; the host then tells the others.
 // PARKED: register allocation: retail spills the current game to a stack slot right after the two casts and keeps the two player kinds in ebx and eax; this build holds the game in ebx
 void ShipClass::CollisionEffectHandler( TGEvent *event ) {
 	if ( !g_kUtopiaModule.IsMultiplayer() ) {
-		Unknown5AFAD0( event );
+		ApplyCollisionDamage( event );
 	} else {
 		ShipClass *destinationShip = ShipClass::Cast( event->GetDestination() );
 		ShipClass *sourceShip = ShipClass::Cast( event->GetSource() );
@@ -2530,11 +2533,11 @@ void ShipClass::CollisionEffectHandler( TGEvent *event ) {
 		int destinationKind = ( destinationShip != NULL && destinationShip->IsPlayerShip() ) ? ( destinationShip == game->GetPlayer() ? LOCAL_PLAYER_SHIP : REMOTE_PLAYER_SHIP ) : NOT_PLAYER_SHIP;
 		int sourceKind = ( sourceShip != NULL && sourceShip->IsPlayerShip() ) ? ( sourceShip == game->GetPlayer() ? LOCAL_PLAYER_SHIP : REMOTE_PLAYER_SHIP ) : NOT_PLAYER_SHIP;
 		if ( destinationKind == NOT_PLAYER_SHIP && sourceKind == NOT_PLAYER_SHIP ) {
-			Unknown5AFAD0( event );
+			ApplyCollisionDamage( event );
 		} else if ( destinationKind == LOCAL_PLAYER_SHIP || sourceKind == LOCAL_PLAYER_SHIP ) {
 			if ( !( destinationKind == REMOTE_PLAYER_SHIP && sourceKind == LOCAL_PLAYER_SHIP ) ) {
 				if ( destinationShip == NULL ) {
-					Unknown5AFAD0( event );
+					ApplyCollisionDamage( event );
 				} else {
 					if ( sourceShip == NULL ) {
 						event->SetSource( sourceShip );
@@ -2542,7 +2545,7 @@ void ShipClass::CollisionEffectHandler( TGEvent *event ) {
 					event->SetSource( NULL );
 					static_cast<MultiplayerGame *>( game )->SendEventMessage( event, CLIENT_COLLISION_MESSAGE );
 					if ( g_kUtopiaModule.IsHost() ) {
-						Unknown5AFAD0( event );
+						ApplyCollisionDamage( event );
 					}
 				}
 			}
@@ -2558,13 +2561,13 @@ ShipClass::HostCollisionEffectHandler
 */
 // FUNCTION: STBC 0x005afab0
 void ShipClass::HostCollisionEffectHandler( TGEvent *event ) {
-	Unknown5AFAD0( event );
+	ApplyCollisionDamage( event );
 	CallNextHandler( event );
 }
 
 /*
 ================
-ShipClass::Unknown5AFAD0
+ShipClass::ApplyCollisionDamage
 
 The collision's damage: a cloaked ship tells what it hit, then each point
 of contact, taken into the model frame, damages the ship with the force's
@@ -2573,7 +2576,7 @@ take none outside multiplayer, and nothing is done on a multiplayer client.
 ================
 */
 // FUNCTION: STBC 0x005afad0
-void ShipClass::Unknown5AFAD0( TGEvent *event ) {
+void ShipClass::ApplyCollisionDamage( TGEvent *event ) {
 	if ( !g_kUtopiaModule.IsHost() && g_kUtopiaModule.IsMultiplayer() ) {
 		return;
 	}
@@ -2605,7 +2608,7 @@ void ShipClass::Unknown5AFAD0( TGEvent *event ) {
 	for ( int i = 0; i < collision->GetNumPoints(); i++ ) {
 		NiPoint3 point = collision->GetPoint( i );
 		NiPoint3 local = TGModelUtils::WorldToLocalPoint( GetNode(), point );
-		Unknown5AFD70( local, &strength, 1.5f, event->GetSource(), true );
+		DamageSubsystemsNear( local, &strength, 1.5f, event->GetSource(), true );
 	}
 }
 
@@ -2634,7 +2637,7 @@ void ShipClass::PlanetCollisionHandler( TGEvent *event ) {
 		}
 
 		SetVelocity( &NiPoint3::ZERO );
-		VirtualSlot90( NiPoint3::ZERO );
+		SetLimitedAcceleration( NiPoint3::ZERO );
 		SetAngularVelocity( &NiPoint3::ZERO, 1 );
 		SetLimitedAngularAcceleration( NiPoint3::ZERO, 1 );
 		DestroySystem( hull );
@@ -2644,7 +2647,7 @@ void ShipClass::PlanetCollisionHandler( TGEvent *event ) {
 
 /*
 ================
-ShipClass::Unknown5AFD70
+ShipClass::DamageSubsystemsNear
 
 Damages the subsystems within the radius of the position (in the model
 frame), each by the strength; without includeHull the hull is spared when
@@ -2652,7 +2655,7 @@ anything else was hit. The strength becomes the damage left over.
 ================
 */
 // FUNCTION: STBC 0x005afd70
-void ShipClass::Unknown5AFD70( const NiPoint3 &position, float *strength, float radius, TGObject *source, bool includeHull ) {
+void ShipClass::DamageSubsystemsNear( const NiPoint3 &position, float *strength, float radius, TGObject *source, bool includeHull ) {
 	NiTList<ShipSubsystem *> hit( 2 );
 	FindSubsystemsNear( position, radius, hit );
 	if ( !includeHull && hit.GetSize() > 1 ) {
@@ -2669,12 +2672,12 @@ void ShipClass::Unknown5AFD70( const NiPoint3 &position, float *strength, float 
 
 /*
 ================
-ShipClass::Unknown5AFEA0
+ShipClass::StartDying
 ================
 */
 // FUNCTION: STBC 0x005afea0
 // PARKED: block layout: retail lays the firing-player body after both arms of the multiplayer test (the multiplayer arm jumps to it) and the no-killer store last; this build puts the store after the multiplayer arm. Calls, tests and stores match (if/else, ||, ternary and negated forms tried)
-void ShipClass::Unknown5AFEA0( TGObject *source ) {
+void ShipClass::StartDying( TGObject *source ) {
 	if ( lifeTime < INFINITE_LIFE || dead ) {
 		return;
 	}
@@ -2683,7 +2686,7 @@ void ShipClass::Unknown5AFEA0( TGObject *source ) {
 	}
 	SetTargetByID( 0 );
 	StopFiringWeapons();
-	Unknown5AF460();
+	DestroyWeaponSystems();
 	RunDeathScript();
 
 	ObjectExplodingEvent *event = new ObjectExplodingEvent;
@@ -2692,11 +2695,11 @@ void ShipClass::Unknown5AFEA0( TGObject *source ) {
 	event->SetEventType( ET_OBJECT_EXPLODING );
 	if ( g_kUtopiaModule.IsMultiplayer() ? g_kUtopiaModule.IsHost() && source != NULL
 		: Game::GetCurrentGame() != NULL && Game::GetCurrentPlayer() != NULL && source != NULL ) {
-		if ( source->IsTypeOf( TORPEDO_TYPE ) ) {
+		if ( source->IsTypeOf( CT_TORPEDO ) ) {
 			event->SetFiringPlayerID( Torpedo::Cast( source )->GetPlayerID() );
-		} else if ( source->IsTypeOf( WEAPON_TYPE ) || source->IsTypeOf( SHIPCLASS_TYPE ) ) {
+		} else if ( source->IsTypeOf( CT_WEAPON ) || source->IsTypeOf( CT_SHIP ) ) {
 			ShipClass *ship;
-			if ( source->IsTypeOf( WEAPON_TYPE ) ) {
+			if ( source->IsTypeOf( CT_WEAPON ) ) {
 				ship = Weapon::Cast( source )->GetParentShip();
 			} else {
 				ship = ShipClass::Cast( source );
@@ -2723,7 +2726,7 @@ its strength.
 */
 // FUNCTION: STBC 0x005b0060
 void ShipClass::AddDamage( NiAVObject *object, float radius, float strength ) {
-	Unknown5AFD70( object->GetWorldTranslate(), &strength, radius, NULL, true );
+	DamageSubsystemsNear( object->GetWorldTranslate(), &strength, radius, NULL, true );
 	DamageableObject::AddDamage( object, radius, strength );
 }
 
@@ -2856,7 +2859,7 @@ void ShipClass::CompleteStop( void ) {
 	SetSpeed( 0.0f, NiPoint3::ZERO, 1 );
 	SetTargetAngularVelocityDirect( NiPoint3::ZERO );
 
-	MatchIterator *iterator = StartGetSubsystemMatch( WEAPONSYSTEM_TYPE );
+	MatchIterator *iterator = StartGetSubsystemMatch( CT_WEAPON_SYSTEM );
 	ShipSubsystem *subsystem;
 	while ( ( subsystem = GetNextSubsystemMatch( iterator ) ) != NULL ) {
 		WeaponSystem *system = WeaponSystem::Cast( subsystem );
@@ -2892,12 +2895,12 @@ void ShipClass::SetNoAIState( TGEvent *event ) {
 		SetTargetAngularVelocityDirect( NiPoint3::ZERO );
 	}
 
-	MatchIterator *iterator = StartGetSubsystemMatch( WEAPONSYSTEM_TYPE );
+	MatchIterator *iterator = StartGetSubsystemMatch( CT_WEAPON_SYSTEM );
 	ShipSubsystem *subsystem;
 	while ( ( subsystem = GetNextSubsystemMatch( iterator ) ) != NULL ) {
 		WeaponSystem *system = WeaponSystem::Cast( subsystem );
 		if ( system != NULL ) {
-			if ( !isPlayer || !subsystem->IsTypeOf( TRACTORBEAMSYSTEM_TYPE ) ) {
+			if ( !isPlayer || !subsystem->IsTypeOf( CT_TRACTOR_BEAM_SYSTEM ) ) {
 				system->StopFiring();
 			}
 		}
@@ -2915,7 +2918,7 @@ void ShipClass::SetNoAIState( TGEvent *event ) {
 
 /*
 ================
-ShipClass::Unknown5B0900
+ShipClass::UpdateSubsystems
 
 Steps the subsystems by the elapsed time. Warp engines that are warping
 and a cloak that is cloaking or decloaking update every frame for the
@@ -2925,35 +2928,35 @@ system asks for it.
 ================
 */
 // FUNCTION: STBC 0x005b0900
-// PARKED: x87 operand order: retail loads each subsystem's unknown48 before adding the elapsed time (fld member; fadd arg) where this build loads the argument first, here and in the inlined TimeSlicedUpdate (as in WeaponSystem::Update)
-void ShipClass::Unknown5B0900( float elapsed ) {
+// PARKED: x87 operand order: at the three direct += elapsed sites retail loads the subsystem's timeSinceUpdate before the elapsed time (fld member; fadd arg), a converted (double) addend's order, where this build loads the argument first; the inlined TimeSlicedUpdate( double ) gives retail's order, but its elapsed and remainder take other frame slots (the cloak's elapsed joins the parameter's slot here)
+void ShipClass::UpdateSubsystems( float elapsed ) {
 	bool warpUpdated = false;
 	bool cloakUpdated = false;
 	WarpEngineSubsystem *warp = GetWarpEngineSubsystem();
 	CloakingSubsystem *cloak = GetCloakingSubsystem();
 
 	if ( warp != NULL && warp->GetWarpState() != 0 ) {
-		warp->unknown48 += elapsed;
-		warp->Update( warp->unknown48 );
-		warp->unknown48 = 0.0f;
+		warp->timeSinceUpdate += elapsed;
+		warp->Update( warp->timeSinceUpdate );
+		warp->timeSinceUpdate = 0.0f;
 		warpUpdated = true;
 	}
 	if ( cloak != NULL && ( cloak->IsCloaking() || cloak->IsDecloaking() ) ) {
-		cloak->unknown48 += elapsed;
-		cloak->Update( cloak->unknown48 );
-		cloak->unknown48 = 0.0f;
+		cloak->timeSinceUpdate += elapsed;
+		cloak->Update( cloak->timeSinceUpdate );
+		cloak->timeSinceUpdate = 0.0f;
 		cloakUpdated = true;
 	}
 
-	NiTListIterator pos = subsystems.unknown1C.GetHeadPos();
+	NiTListIterator pos = subsystems.updateList.GetHeadPos();
 	while ( pos != NULL ) {
-		ShipSubsystem *system = subsystems.unknown1C.GetNext( pos );
-		system->unknown48 += elapsed;
+		ShipSubsystem *system = subsystems.updateList.GetNext( pos );
+		system->timeSinceUpdate += elapsed;
 		WeaponSystem *weapons = WeaponSystem::Cast( system );
-		if ( system->unknown48 > ShipSubsystem::UPDATE_INTERVAL || ( weapons != NULL && weapons->IsForceUpdate() == true ) ) {
-			float remainder = (float)fmod( system->unknown48, ShipSubsystem::UPDATE_INTERVAL );
-			system->Update( system->unknown48 - remainder );
-			system->unknown48 = remainder;
+		if ( system->timeSinceUpdate > ShipSubsystem::UPDATE_INTERVAL || ( weapons != NULL && weapons->IsForceUpdate() == true ) ) {
+			float remainder = (float)fmod( system->timeSinceUpdate, ShipSubsystem::UPDATE_INTERVAL );
+			system->Update( system->timeSinceUpdate - remainder );
+			system->timeSinceUpdate = remainder;
 		}
 	}
 
@@ -3009,16 +3012,16 @@ int ShipClass::GetWeaponGroupForSystem( WeaponSystem *system ) {
 	if ( system == NULL ) {
 		return 0;
 	}
-	if ( system->IsTypeOf( TORPEDOSYSTEM_TYPE ) ) {
+	if ( system->IsTypeOf( CT_TORPEDO_SYSTEM ) ) {
 		return 2;
 	}
-	if ( system->IsTypeOf( PHASERSYSTEM_TYPE ) ) {
+	if ( system->IsTypeOf( CT_PHASER_SYSTEM ) ) {
 		return 1;
 	}
-	if ( system->IsTypeOf( PULSEWEAPONSYSTEM_TYPE ) ) {
+	if ( system->IsTypeOf( CT_PULSE_WEAPON_SYSTEM ) ) {
 		return ( subsystems.phaserSystem != NULL ) ? 3 : 1;
 	}
-	return system->IsTypeOf( TRACTORBEAMSYSTEM_TYPE ) ? 4 : 0;
+	return system->IsTypeOf( CT_TRACTOR_BEAM_SYSTEM ) ? 4 : 0;
 }
 
 /*
@@ -3066,36 +3069,36 @@ void ShipClass::HandleTractorHitStop( TGEvent *event ) {
 
 /*
 ================
-ShipClass::VirtualSlot69
+ShipClass::WriteNetState
 
-PhysicsObjectClass's state, then each subsystem's (its slot 26). Returns
+PhysicsObjectClass's state, then each subsystem's (WriteNetState). Returns
 the stream position.
 ================
 */
 // FUNCTION: STBC 0x005b0d80
-int ShipClass::VirtualSlot69( TGStream *stream ) {
-	PhysicsObjectClass::VirtualSlot69( stream );
+int ShipClass::WriteNetState( TGStream *stream ) {
+	PhysicsObjectClass::WriteNetState( stream );
 	NiTListIterator pos = subsystems.list.GetHeadPos();
 	while ( pos ) {
-		subsystems.list.GetNext( pos )->VirtualSlot26( stream );
+		subsystems.list.GetNext( pos )->WriteNetState( stream );
 	}
 	return stream->GetPos();
 }
 
 /*
 ================
-ShipClass::VirtualSlot71
+ShipClass::ReadNetState
 
-PhysicsObjectClass's state, then each subsystem's (its slot 27). Returns
+PhysicsObjectClass's state, then each subsystem's (ReadNetState). Returns
 the stream position.
 ================
 */
 // FUNCTION: STBC 0x005b0dc0
-int ShipClass::VirtualSlot71( TGStream *stream ) {
-	PhysicsObjectClass::VirtualSlot71( stream );
+int ShipClass::ReadNetState( TGStream *stream ) {
+	PhysicsObjectClass::ReadNetState( stream );
 	NiTListIterator pos = subsystems.list.GetHeadPos();
 	while ( pos ) {
-		subsystems.list.GetNext( pos )->VirtualSlot27( stream );
+		subsystems.list.GetNext( pos )->ReadNetState( stream );
 	}
 	return stream->GetPos();
 }
@@ -3131,7 +3134,7 @@ void ShipClass::SetTargetHandler( TGEvent *event ) {
 
 /*
 ================
-ShipClass::VirtualSlot70
+ShipClass::ReadNetHeader
 
 Reads the net type, then has the script Multiplayer.SpeciesToShip.InitObject
 set the ship up for its species. Returns the stream position, 0 when the
@@ -3139,8 +3142,8 @@ script fails.
 ================
 */
 // FUNCTION: STBC 0x005b0e80
-int ShipClass::VirtualSlot70( TGStream *stream ) {
-	PhysicsObjectClass::VirtualSlot70( stream );
+int ShipClass::ReadNetHeader( TGStream *stream ) {
+	PhysicsObjectClass::ReadNetHeader( stream );
 	PyObject *self = VirtualSlot08();
 	int result;
 	int status = PyEmbed::CallFunction( "Multiplayer.SpeciesToShip", "InitObject", "i", &result, "(Oi)", self, netType );
@@ -3154,7 +3157,7 @@ int ShipClass::VirtualSlot70( TGStream *stream ) {
 
 /*
 ================
-ShipClass::WriteToStream
+ShipClass::Serialize
 
 DamageableObject's state, then the ship's: its motion and warp values,
 target, affiliation and alert level, the IDs of the tractor projectors
@@ -3163,17 +3166,17 @@ there is one), the flags and the scripts.
 ================
 */
 // FUNCTION: STBC 0x005b0f00
-bool ShipClass::WriteToStream( TGStream *stream ) {
+bool ShipClass::Serialize( TGStream *stream ) {
 	char text[256];
 	char *className = GetClassName();
 	sprintf( text, "Saving %s %s\n", className, name );
 	Log( text );
 
-	if ( !DamageableObject::WriteToStream( stream ) ) {
+	if ( !DamageableObject::Serialize( stream ) ) {
 		return false;
 	}
 
-	stream->WriteBool( unknown1E4 );
+	stream->WriteBool( usingImpulse );
 	stream->WriteBool( usingTargetAngularVelocity );
 	stream->WriteBool( docked );
 	stream->WriteFloat( targetAngularVelocity.x );
@@ -3197,7 +3200,7 @@ bool ShipClass::WriteToStream( TGStream *stream ) {
 	stream->WriteFloat( targetOffset.z );
 	stream->WriteLong( affiliation );
 	stream->WriteLong( alertLevel );
-	stream->WriteLong( unknown23C );
+	stream->WriteLong( rumbleSoundID );
 	stream->WriteLong( hitShield );
 	stream->WriteFloat( boxExtent.x );
 	stream->WriteFloat( boxExtent.y );
@@ -3213,11 +3216,11 @@ bool ShipClass::WriteToStream( TGStream *stream ) {
 		stream->WriteID( ( projector == NULL ) ? 0 : projector->GetObjID() );
 	}
 
-	subsystems.WriteToStream( stream );
+	subsystems.Serialize( stream );
 
 	if ( shipProperty != NULL ) {
 		stream->WriteBool( true );
-		shipProperty->WriteToStream( stream );
+		shipProperty->Serialize( stream );
 	} else {
 		char message[256];
 		sprintf( message, "Ship %s had no ship property\n", name );
@@ -3229,27 +3232,27 @@ bool ShipClass::WriteToStream( TGStream *stream ) {
 	stream->WriteBool( invincible );
 	stream->WriteBool( hurtable );
 	stream->WriteBool( destroyBrokenSystems );
-	stream->VirtualSlot11( script );
-	stream->VirtualSlot11( deathScript );
+	stream->WriteAllocatedString( script );
+	stream->WriteAllocatedString( deathScript );
 	stream->WriteInt( aiDoneIgnore );
 	return true;
 }
 
 /*
 ================
-ShipClass::ReadFromStream
+ShipClass::UnSerialize
 
-Reads what WriteToStream wrote. The tractor list holds the projectors'
+Reads what Serialize wrote. The tractor list holds the projectors'
 IDs until the fix-up pass turns them into pointers.
 ================
 */
 // FUNCTION: STBC 0x005b1220
-bool ShipClass::ReadFromStream( TGStream *stream ) {
-	if ( !DamageableObject::ReadFromStream( stream ) ) {
+bool ShipClass::UnSerialize( TGStream *stream ) {
+	if ( !DamageableObject::UnSerialize( stream ) ) {
 		return false;
 	}
 
-	unknown1E4 = stream->ReadBool();
+	usingImpulse = stream->ReadBool();
 	usingTargetAngularVelocity = stream->ReadBool();
 	docked = stream->ReadBool();
 	targetAngularVelocity.x = stream->ReadFloat();
@@ -3273,7 +3276,7 @@ bool ShipClass::ReadFromStream( TGStream *stream ) {
 	targetOffset.z = stream->ReadFloat();
 	affiliation = stream->ReadLong();
 	alertLevel = stream->ReadLong();
-	unknown23C = stream->ReadLong();
+	rumbleSoundID = stream->ReadLong();
 	hitShield = stream->ReadLong();
 	boxExtent.x = stream->ReadFloat();
 	boxExtent.y = stream->ReadFloat();
@@ -3290,7 +3293,7 @@ bool ShipClass::ReadFromStream( TGStream *stream ) {
 		}
 	}
 
-	subsystems.ReadFromStream( stream );
+	subsystems.UnSerialize( stream );
 
 	if ( stream->ReadBool() == true ) {
 		shipProperty = (ShipProperty *)TGObject::LoadObject( stream, 0 );
@@ -3302,8 +3305,8 @@ bool ShipClass::ReadFromStream( TGStream *stream ) {
 	invincible = stream->ReadBool();
 	hurtable = stream->ReadBool();
 	destroyBrokenSystems = stream->ReadBool();
-	script = stream->VirtualSlot10( -1 );
-	deathScript = stream->VirtualSlot10( -1 );
+	script = stream->ReadAllocatedString( -1 );
+	deathScript = stream->ReadAllocatedString( -1 );
 	aiDoneIgnore = stream->ReadInt();
 	return true;
 }
@@ -3321,7 +3324,7 @@ bool ShipClass::FixUpPointers( void ) {
 	if ( !DamageableObject::FixUpPointers() ) {
 		return false;
 	}
-	if ( !subsystems.VirtualSlot02() ) {
+	if ( !subsystems.FixUpPointers() ) {
 		return false;
 	}
 
@@ -3339,14 +3342,14 @@ bool ShipClass::FixUpPointers( void ) {
 ================
 ShipClass::PostFixUp
 
-Turns the IDs ReadFromStream put on tractorBeams back into projectors,
+Turns the IDs UnSerialize put on tractorBeams back into projectors,
 keeping their order.
 ================
 */
 // FUNCTION: STBC 0x005b1550
 void ShipClass::PostFixUp( void ) {
 	DamageableObject::PostFixUp();
-	subsystems.VirtualSlot03();
+	subsystems.PostFixUp();
 
 	NiTList<TractorBeamProjector *> projectors( 2 );
 	NiTListIterator pos = tractorBeams.GetHeadPos();
@@ -3365,14 +3368,14 @@ void ShipClass::PostFixUp( void ) {
 
 /*
 ================
-ShipClass::VirtualSlot66
+ShipClass::Restore
 
 Updates the node, then gives the animation node under each child of the
 node its plain properties again, and lets the cloak know.
 ================
 */
 // FUNCTION: STBC 0x005b1750
-void ShipClass::VirtualSlot66( void ) {
+void ShipClass::Restore( void ) {
 	UpdateNodeOnly();
 	NiNode *shipNode = GetNode();
 	if ( shipNode != NULL ) {
@@ -3389,7 +3392,7 @@ void ShipClass::VirtualSlot66( void ) {
 
 	CloakingSubsystem *cloak = GetCloakingSubsystem();
 	if ( cloak != NULL ) {
-		cloak->VirtualSlot34();
+		cloak->RestoreCloakState();
 	}
 }
 
@@ -3399,7 +3402,7 @@ static const float POWER_PERCENTAGE_UNSCALE = 1.25f / 255.0f;
 
 /*
 ================
-ShipClass::VirtualSlot72
+ShipClass::CreateUpdateMessage
 
 PhysicsObjectClass's state update, with the cloak's state and, for the
 host's players, the subsystems' states (about ten bytes a message, taking
@@ -3408,31 +3411,31 @@ bytes). The player's own ship is not described to the host's player.
 ================
 */
 // FUNCTION: STBC 0x005b17f0
-// DRAFT: frame slots and byte-flag spills differ throughout; retail copies the game time through the FPU, loads the record's position onto the FPU before the offset's subtractions and stores each changed axis before testing the next (63.4)
-TGMessage *ShipClass::VirtualSlot72( MultiplayerPlayer *player ) {
-	if ( !VirtualSlot79( player ) ) {
+// DRAFT: retail's frame is 8 bytes larger and its slots and byte-flag registers differ throughout; retail copies the game time through the FPU; the 0x20 test's set block sits after both player-count arms in retail
+TGMessage *ShipClass::CreateUpdateMessage( MultiplayerPlayer *player ) {
+	if ( !IsUpdateDue( player ) ) {
 		return NULL;
 	}
-	UnknownClass6A8C50 *record;
-	if ( !unknown68.GetAt( player->playerID, record ) ) {
+	PlayerUpdateRecord *record;
+	if ( !updateRecords.GetAt( player->playerID, record ) ) {
 		return NULL;
 	}
 
 	float now = g_kUtopiaModule.GetGameTime();
 	TGBufferStream stream;
-	bool playersShip = false;
 	unsigned char flags = 0;
+	bool playersShip = false;
 	bool hasCloak = false;
+	bool notHost = false;
 	bool everything = false;
 	bool positionDue = false;
-	if ( now - record->unknown04 > 1.0f ) {
+	if ( now - record->lastFullUpdateTime > 1.0f ) {
 		everything = true;
 	}
-	if ( now - record->unknown24 > 1.0f ) {
+	if ( now - record->positionSentTime > 1.0f ) {
 		positionDue = true;
-		record->unknown24 = now;
+		record->positionSentTime = now;
 	}
-	bool notHost = false;
 	if ( !g_kUtopiaModule.IsHost() ) {
 		notHost = true;
 	}
@@ -3444,12 +3447,12 @@ TGMessage *ShipClass::VirtualSlot72( MultiplayerPlayer *player ) {
 	NiPoint3 forward;
 	NiPoint3 up;
 	float speed;
-	if ( unknown2FC ) {
-		position = unknown300;
-		forward = unknown30C;
-		up = unknown318;
-		speed = unknown324;
-		unknown2FC = false;
+	if ( collisionStateRecorded ) {
+		position = collisionPosition;
+		forward = collisionForward;
+		up = collisionUp;
+		speed = collisionSpeed;
+		collisionStateRecorded = false;
 	} else {
 		position = GetWorldLocation();
 		forward = GetWorldForward();
@@ -3460,72 +3463,78 @@ TGMessage *ShipClass::VirtualSlot72( MultiplayerPlayer *player ) {
 		}
 	}
 
-	NiPoint3 offset( position.x - record->unknown10, position.y - record->unknown14, position.z - record->unknown18 );
+	// the position last sent whole
+	float lastX = record->sentPositionX;
+	float lastY = record->sentPositionY;
+	float lastZ = record->sentPositionZ;
+	NiPoint3 offset( position.x - lastX, position.y - lastY, position.z - lastZ );
 	if ( !playersShip && doNetUpdate ) {
 		char offsetX, offsetY, offsetZ;
 		unsigned short offsetLength;
-		stream.VirtualSlot41( offset.x, offset.y, offset.z, &offsetX, &offsetY, &offsetZ, &offsetLength );
+		stream.CompressVectorPackedLength( offset.x, offset.y, offset.z, &offsetX, &offsetY, &offsetZ, &offsetLength );
 		char forwardX, forwardY, forwardZ;
-		stream.VirtualSlot42( forward.x, forward.y, forward.z, &forwardX, &forwardY, &forwardZ );
+		stream.CompressUnitVector( forward.x, forward.y, forward.z, &forwardX, &forwardY, &forwardZ );
 		char upX, upY, upZ;
-		stream.VirtualSlot42( up.x, up.y, up.z, &upX, &upY, &upZ );
+		stream.CompressUnitVector( up.x, up.y, up.z, &upX, &upY, &upZ );
 
 		if ( positionDue ) {
 			flags = 1;
-			record->unknown10 = position.x;
-			record->unknown14 = position.y;
-			record->unknown18 = position.z;
-			record->unknown20 = 0;
-			record->unknown21 = 0;
-			record->unknown22 = 0;
-			record->unknown1C = 0.0f;
-		} else if ( offsetX != record->unknown20 || offsetY != record->unknown21 || offsetZ != record->unknown22 ||
-					offsetLength != record->unknown1C || everything ) {
-			record->unknown20 = offsetX;
-			record->unknown21 = offsetY;
-			record->unknown22 = offsetZ;
+			record->sentPositionX = position.x;
+			record->sentPositionY = position.y;
+			record->sentPositionZ = position.z;
+			record->sentOffsetX = 0;
+			record->sentOffsetY = 0;
+			record->sentOffsetZ = 0;
+			record->sentOffsetLength = 0.0f;
+		} else if ( offsetX != record->sentOffsetX || offsetY != record->sentOffsetY || offsetZ != record->sentOffsetZ ||
+					offsetLength != record->sentOffsetLength || everything ) {
+			record->sentOffsetX = offsetX;
+			record->sentOffsetY = offsetY;
+			record->sentOffsetZ = offsetZ;
 			flags = 2;
-			record->unknown1C = offsetLength;
+			record->sentOffsetLength = offsetLength;
 		}
-		if ( forwardX != record->unknown28 || forwardY != record->unknown29 || forwardZ != record->unknown2A || everything ) {
-			record->unknown28 = forwardX;
+		if ( forwardX != record->sentForwardX || forwardY != record->sentForwardY || forwardZ != record->sentForwardZ || everything ) {
+			record->sentForwardX = forwardX;
 			flags |= 4;
-			record->unknown29 = forwardY;
-			record->unknown2A = forwardZ;
+			record->sentForwardY = forwardY;
+			record->sentForwardZ = forwardZ;
 		}
-		if ( upX != record->unknown2B || upY != record->unknown2C || upZ != record->unknown2D || everything ) {
-			record->unknown2B = upX;
+		if ( upX != record->sentUpX || upY != record->sentUpY || upZ != record->sentUpZ || everything ) {
+			record->sentUpX = upX;
 			flags |= 8;
-			record->unknown2C = upY;
-			record->unknown2D = upZ;
+			record->sentUpY = upY;
+			record->sentUpZ = upZ;
 		}
-		if ( speed != record->unknown0C || everything ) {
+		if ( speed != record->sentSpeed || everything ) {
 			flags |= 0x10;
-			record->unknown0C = speed;
+			record->sentSpeed = speed;
 		}
 		CloakingSubsystem *cloak = GetCloakingSubsystem();
 		if ( cloak != NULL ) {
 			unsigned char on = cloak->IsOn();
 			hasCloak = true;
-			if ( record->unknown2E != on || everything ) {
-				record->unknown2E = on;
+			if ( record->sentCloakOn != on || everything ) {
+				record->sentCloakOn = on;
 				flags |= 0x40;
 			}
 		}
 	}
 
-	if ( notHost ) {
+	if ( !notHost ) {
+		if ( !g_kUtopiaModule.IsModemConnection() ||
+			 ( !g_kUtopiaModule.IsClient() ? ( ( (MultiplayerGame *)Game::GetCurrentGame() )->GetNumberPlayersInGame() < 2 || everything )
+										 : ( ( (MultiplayerGame *)Game::GetCurrentGame() )->GetNumberPlayersInGame() < 3 || everything ) ) ) {
+			flags |= 0x20;
+		}
+	} else {
 		flags |= 0x80;
-	} else if ( !g_kUtopiaModule.IsModemConnection() || everything ||
-				( !g_kUtopiaModule.IsClient() ? ( (MultiplayerGame *)Game::GetCurrentGame() )->GetNumberPlayersInGame() <= 1
-											 : ( (MultiplayerGame *)Game::GetCurrentGame() )->GetNumberPlayersInGame() <= 2 ) ) {
-		flags |= 0x20;
 	}
 	if ( flags == 0 ) {
 		return NULL;
 	}
 	if ( everything || ( hasCloak && ( flags & 0x40 ) && ( flags & 4 ) && ( flags & 8 ) && ( flags & 0x10 ) && ( flags & 3 ) ) ) {
-		record->unknown04 = now;
+		record->lastFullUpdateTime = now;
 	}
 
 	char buffer[1024];
@@ -3540,23 +3549,23 @@ TGMessage *ShipClass::VirtualSlot72( MultiplayerPlayer *player ) {
 		stream.WriteFloat( position.z );
 		if ( notHost ) {
 			stream.WriteBool( true );
-			int checksum = subsystems.Unknown5B5EB0();
+			int checksum = subsystems.GetChecksum();
 			stream.WriteShort( (unsigned short)( checksum ^ ( checksum >> 16 ) ) );
 		} else {
 			stream.WriteBool( false );
 		}
 	}
 	if ( flags & 2 ) {
-		stream.VirtualSlot36( offset.x, offset.y, offset.z, true );
+		stream.WriteVector( offset.x, offset.y, offset.z, true );
 	}
 	if ( flags & 4 ) {
-		stream.VirtualSlot34( forward.x, forward.y, forward.z );
+		stream.WriteUnitVector( forward.x, forward.y, forward.z );
 	}
 	if ( flags & 8 ) {
-		stream.VirtualSlot34( up.x, up.y, up.z );
+		stream.WriteUnitVector( up.x, up.y, up.z );
 	}
 	if ( flags & 0x10 ) {
-		stream.WriteShort( Unknown6D3A90( speed ) );
+		stream.WriteShort( PackLength( speed ) );
 	}
 	if ( ( flags & 0x40 ) && GetCloakingSubsystem() != NULL ) {
 		stream.WriteBool( GetCloakingSubsystem()->IsOn() );
@@ -3564,21 +3573,21 @@ TGMessage *ShipClass::VirtualSlot72( MultiplayerPlayer *player ) {
 
 	if ( flags & 0x20 ) {
 		int start = stream.GetPos();
-		if ( record->unknown30 == NULL ) {
-			record->unknown30 = subsystems.list.GetHeadPos();
-			record->unknown34 = 0;
+		if ( record->nextStateSubsystem == NULL ) {
+			record->nextStateSubsystem = subsystems.list.GetHeadPos();
+			record->nextStateIndex = 0;
 		}
-		NiTListIterator first = record->unknown30;
-		stream.WriteChar( record->unknown34 );
+		NiTListIterator first = record->nextStateSubsystem;
+		stream.WriteChar( record->nextStateIndex );
 		while ( stream.GetPos() - start < 10 ) {
-			ShipSubsystem *subsystem = subsystems.list.GetNext( record->unknown30 );
-			subsystem->VirtualSlot28( &stream, playersShip );
-			record->unknown34++;
-			if ( record->unknown30 == NULL ) {
-				record->unknown30 = subsystems.list.GetHeadPos();
-				record->unknown34 = 0;
+			ShipSubsystem *subsystem = subsystems.list.GetNext( record->nextStateSubsystem );
+			subsystem->WriteUpdateState( &stream, playersShip );
+			record->nextStateIndex++;
+			if ( record->nextStateSubsystem == NULL ) {
+				record->nextStateSubsystem = subsystems.list.GetHeadPos();
+				record->nextStateIndex = 0;
 			}
-			if ( record->unknown30 == first ) {
+			if ( record->nextStateSubsystem == first ) {
 				break;
 			}
 		}
@@ -3586,34 +3595,34 @@ TGMessage *ShipClass::VirtualSlot72( MultiplayerPlayer *player ) {
 
 	if ( flags & 0x80 ) {
 		int start = stream.GetPos();
-		if ( record->unknown38 == NULL ) {
-			record->unknown38 = subsystems.list.GetHeadPos();
-			record->unknown3C = 0;
+		if ( record->nextPowerSubsystem == NULL ) {
+			record->nextPowerSubsystem = subsystems.list.GetHeadPos();
+			record->nextPowerIndex = 0;
 		}
-		NiTListIterator first = record->unknown38;
+		NiTListIterator first = record->nextPowerSubsystem;
 		while ( stream.GetPos() - start < 6 ) {
-			ShipSubsystem *subsystem = subsystems.list.GetNext( record->unknown38 );
-			if ( subsystem->IsTypeOf( POWEREDSUBSYSTEM_TYPE ) ) {
+			ShipSubsystem *subsystem = subsystems.list.GetNext( record->nextPowerSubsystem );
+			if ( subsystem->IsTypeOf( CT_POWERED_SUBSYSTEM ) ) {
 				bool added = false;
-				UnknownClass6A8C50Item *sent;
-				if ( !record->unknown40.GetAt( subsystem->GetObjID(), sent ) ) {
-					sent = new UnknownClass6A8C50Item;
-					record->unknown40.SetAt( subsystem->GetObjID(), sent );
+				PowerUpdateRecord *sent;
+				if ( !record->powerRecords.GetAt( subsystem->GetObjID(), sent ) ) {
+					sent = new PowerUpdateRecord;
+					record->powerRecords.SetAt( subsystem->GetObjID(), sent );
 					added = true;
 				}
 				unsigned char percentage = (unsigned char)( ( (PoweredSubsystem *)subsystem )->GetPowerPercentageWanted() * POWER_PERCENTAGE_SCALE * 255.0f );
-				if ( percentage != sent->unknown00 || added ) {
-					sent->unknown00 = percentage;
-					stream.WriteChar( record->unknown3C );
+				if ( percentage != sent->percentage || added ) {
+					sent->percentage = percentage;
+					stream.WriteChar( record->nextPowerIndex );
 					stream.WriteChar( percentage );
 				}
 			}
-			record->unknown3C++;
-			if ( record->unknown38 == NULL ) {
-				record->unknown38 = subsystems.list.GetHeadPos();
-				record->unknown3C = 0;
+			record->nextPowerIndex++;
+			if ( record->nextPowerSubsystem == NULL ) {
+				record->nextPowerSubsystem = subsystems.list.GetHeadPos();
+				record->nextPowerIndex = 0;
 			}
-			if ( record->unknown38 == first ) {
+			if ( record->nextPowerSubsystem == first ) {
 				break;
 			}
 		}
@@ -3627,17 +3636,17 @@ TGMessage *ShipClass::VirtualSlot72( MultiplayerPlayer *player ) {
 
 /*
 ================
-ShipClass::VirtualSlot73
+ShipClass::ReadUpdateMessage
 
-Reads a state update VirtualSlot72 made into the ship's network AI. A
+Reads a state update CreateUpdateMessage made into the ship's network AI. A
 whole position from a client carries its subsystems' checksum: on the host
 a wrong one boots the ship's player. The subsystem states and power
 settings that follow are handed to the subsystems they name.
 ================
 */
 // FUNCTION: STBC 0x005b21c0
-// PARKED: register and schedule: the checksum's low half sign-extends into edx (retail eax); the first-update block's scratch registers rotate eax/ecx/edx against retail's ecx/edx/eax; the PredictPosition time argument's fstp [esp] scheduled one place early (PhysicsObjectClass::VirtualSlot73's wall)
-void ShipClass::VirtualSlot73( TGMessage *message ) {
+// PARKED: register and schedule: the checksum's low half sign-extends into edx (retail eax); the first-update block's scratch registers rotate eax/ecx/edx against retail's ecx/edx/eax; the PredictPosition time argument's fstp [esp] scheduled one place early (PhysicsObjectClass::ReadUpdateMessage's wall)
+void ShipClass::ReadUpdateMessage( TGMessage *message ) {
 	NetworkAI *ai = NetworkAI::Cast( GetAI() );
 	int length;
 	char *data = message->GetData( &length );
@@ -3656,7 +3665,7 @@ void ShipClass::VirtualSlot73( TGMessage *message ) {
 		if ( stream.ReadBool() ) {
 			int checksum = stream.ReadShort();
 			if ( g_kUtopiaModule.IsHost() ) {
-				int ours = subsystems.Unknown5B5EB0();
+				int ours = subsystems.GetChecksum();
 				if ( ( (short)( ours >> 16 ) ^ (short)ours ) != checksum ) {
 					MultiplayerWindow *window = MultiplayerWindow::Cast( TopWindow::GetTopWindow()->FindMainWindow( MWT_MULTIPLAYER ) );
 					TGPlayerEvent *event = new TGPlayerEvent;
@@ -3667,36 +3676,36 @@ void ShipClass::VirtualSlot73( TGMessage *message ) {
 				}
 			}
 		}
-		if ( time > unknown88 ) {
-			unknown90.x = x;
-			unknown90.y = y;
-			unknown90.z = z;
+		if ( time > lastWholePositionTime ) {
+			netBasePosition.x = x;
+			netBasePosition.y = y;
+			netBasePosition.z = z;
 			if ( ai != NULL ) {
-				ai->position = unknown90;
+				ai->position = netBasePosition;
 				ai->stateTime = time;
 			}
-			unknown88 = time;
-			unknown78 = time;
-			unknown8C = 0.0f;
-			unknown9C.x = x;
-			unknown9C.y = y;
-			unknown9C.z = z;
+			lastWholePositionTime = time;
+			lastPositionTime = time;
+			lastExtrapolationTime = 0.0f;
+			netPosition.x = x;
+			netPosition.y = y;
+			netPosition.z = z;
 		}
 	}
-	if ( time - unknown88 > 1.0f && time - unknown8C > 1.0f ) {
+	if ( time - lastWholePositionTime > 1.0f && time - lastExtrapolationTime > 1.0f ) {
 		NiPoint3 velocity = GetVelocity();
 		NiPoint3 accel = acceleration;
-		unknown90 = PredictPosition( unknown9C, velocity, accel, time - unknown78 );
-		unknown9C = unknown90;
-		unknown8C = time;
+		netBasePosition = PredictPosition( netPosition, velocity, accel, time - lastPositionTime );
+		netPosition = netBasePosition;
+		lastExtrapolationTime = time;
 	}
 	if ( flags & 2 ) {
-		stream.VirtualSlot37( &x, &y, &z, true );
-		if ( time > unknown78 ) {
-			unknown9C.x = x + unknown9C.x;
-			unknown9C.y = y + unknown9C.y;
-			unknown9C.z = z + unknown9C.z;
-			NiPoint3 estimate = unknown90;
+		stream.ReadVector( &x, &y, &z, true );
+		if ( time > lastPositionTime ) {
+			netPosition.x = x + netPosition.x;
+			netPosition.y = y + netPosition.y;
+			netPosition.z = z + netPosition.z;
+			NiPoint3 estimate = netBasePosition;
 			estimate.x += x;
 			estimate.y += y;
 			estimate.z += z;
@@ -3704,34 +3713,34 @@ void ShipClass::VirtualSlot73( TGMessage *message ) {
 				ai->position = estimate;
 				ai->stateTime = time;
 			}
-			unknown78 = time;
+			lastPositionTime = time;
 		}
 	}
 	if ( flags & 4 ) {
-		stream.VirtualSlot35( &x, &y, &z );
-		if ( time > unknown7C ) {
+		stream.ReadUnitVector( &x, &y, &z );
+		if ( time > lastForwardTime ) {
 			if ( ai != NULL ) {
 				ai->direction = NiPoint3( x, y, z );
 			}
-			unknown7C = time;
+			lastForwardTime = time;
 		}
 	}
 	if ( flags & 8 ) {
-		stream.VirtualSlot35( &x, &y, &z );
-		if ( time > unknown80 ) {
+		stream.ReadUnitVector( &x, &y, &z );
+		if ( time > lastUpTime ) {
 			if ( ai != NULL ) {
 				ai->up = NiPoint3( x, y, z );
 			}
-			unknown80 = time;
+			lastUpTime = time;
 		}
 	}
 	if ( flags & 0x10 ) {
-		float speed = Unknown6D3B30( stream.ReadShort() );
-		if ( time > unknown84 ) {
+		float speed = UnpackLength( stream.ReadShort() );
+		if ( time > lastSpeedTime ) {
 			if ( ai != NULL ) {
 				ai->speed = speed;
 			}
-			unknown84 = time;
+			lastSpeedTime = time;
 		}
 	}
 	if ( flags & 0x40 ) {
@@ -3756,7 +3765,7 @@ void ShipClass::VirtualSlot73( TGMessage *message ) {
 			if ( subsystem == NULL ) {
 				break;
 			}
-			subsystem->VirtualSlot29( &stream, time );
+			subsystem->ReadUpdateState( &stream, time );
 			if ( pos == NULL ) {
 				pos = subsystems.list.GetHeadPos();
 			}
@@ -3774,7 +3783,7 @@ void ShipClass::VirtualSlot73( TGMessage *message ) {
 			if ( subsystem == NULL ) {
 				break;
 			}
-			if ( subsystem->IsTypeOf( POWEREDSUBSYSTEM_TYPE ) ) {
+			if ( subsystem->IsTypeOf( CT_POWERED_SUBSYSTEM ) ) {
 				float power = percentage * POWER_PERCENTAGE_UNSCALE;
 				( (PoweredSubsystem *)subsystem )->VirtualSlot33( power, time );
 			}
@@ -3835,7 +3844,7 @@ void ShipClass::EnvironmentDamageHandler( TGEvent *event ) {
 				shieldDamage = planet->VirtualSlot68( this, &depth, &direction ) * UtopiaApp::GetApp()->GetGameFrameStep();
 				hullDamage = planet->VirtualSlot67( this, &depth, &direction ) * UtopiaApp::GetApp()->GetGameFrameStep();
 				if ( g_kUtopiaModule.IsClient() || !g_kUtopiaModule.IsMultiplayer() ) {
-					Unknown5B2BF0( depth, &direction );
+					UpdateAtmosphereEffect( depth, &direction );
 				}
 			}
 		}
@@ -3867,7 +3876,7 @@ void ShipClass::EnvironmentDamageHandler( TGEvent *event ) {
 
 /*
 ================
-ShipClass::Unknown5B2BF0
+ShipClass::UpdateAtmosphereEffect
 
 The ship's flight through a planet's atmosphere, as deep as the depth: the
 rumble plays louder the deeper the ship is (full from half depth), and the
@@ -3877,9 +3886,9 @@ depth both go.
 ================
 */
 // FUNCTION: STBC 0x005b2bf0
-// DRAFT: call set now retail's (Perpendicular calls UnitCross out of line); frame 0x9C against 0xA4: retail keeps the first corner product's result apart from reach and reuses the negated half components across the corner temporaries, so the slots differ
-void ShipClass::Unknown5B2BF0( float depth, NiPoint3 *direction ) {
-	TGSound *sound = g_kSoundManager.GetPlayingSound( unknown23C );
+// DRAFT: register residue only: the set's name in ECX (retail EAX) before GetRegion, and node's world rotation loaded before the negated direction (retail after)
+void ShipClass::UpdateAtmosphereEffect( float depth, NiPoint3 *direction ) {
+	TGSound *sound = g_kSoundManager.GetPlayingSound( rumbleSoundID );
 	float volume = depth * 2.0f;
 	if ( volume > 1.0f ) {
 		volume = 1.0f;
@@ -3895,7 +3904,7 @@ void ShipClass::Unknown5B2BF0( float depth, NiPoint3 *direction ) {
 				sound->AttachToNode( node );
 				sound->SetLooping( true );
 				sound->SetVolume( volume );
-				unknown23C = sound->Play( true );
+				rumbleSoundID = sound->Play( true );
 			}
 		}
 	}
@@ -3916,8 +3925,8 @@ void ShipClass::Unknown5B2BF0( float depth, NiPoint3 *direction ) {
 		half.x = boxExtent.x / root3;
 		half.y = boxExtent.y / root3;
 		half.z = boxExtent.z / root3;
-		NiPoint3 reach = NiPoint3( half.x, half.y, half.z ) * rotation;
-		NiPoint3 corner;
+		NiPoint3 corner = NiPoint3( half.x, half.y, half.z ) * rotation;
+		NiPoint3 reach = corner;
 		corner = NiPoint3( half.x, half.y, -half.z ) * rotation;
 		if ( corner.x > reach.x ) reach.x = corner.x;
 		if ( corner.y > reach.y ) reach.y = corner.y;
@@ -3978,14 +3987,14 @@ void ShipClass::Unknown5B2BF0( float depth, NiPoint3 *direction ) {
 			atmosphereEffect->GetParent()->DetachChild( atmosphereEffect );
 		}
 		atmosphereEffect = NULL;
-		g_kSoundManager.StopSound( unknown23C );
-		unknown23C = unknown896A9C;
+		g_kSoundManager.StopSound( rumbleSoundID );
+		rumbleSoundID = unknown896A9C;
 	}
 }
 
 /*
 ================
-ShipClass::VirtualSlot87
+ShipClass::DamageRefreshed
 
 Refreshes the subsystems against the first visible damage: their damage
 cells are recorded on the first call, and when broken systems are
@@ -3994,14 +4003,14 @@ is destroyed.
 ================
 */
 // FUNCTION: STBC 0x005b3480
-void ShipClass::VirtualSlot87( void ) {
+void ShipClass::DamageRefreshed( void ) {
 	if ( visibleDamage.GetSize() != 0 ) {
-		VisibleDamage *damage = visibleDamage.GetAt( 0 );
+		Damage *damage = visibleDamage.GetAt( 0 );
 		if ( damage != NULL ) {
 			NiTListIterator pos = subsystems.list.GetHeadPos();
-			if ( subsystems.list.GetHead()->unknown28 == 0xFFFF ) {
+			if ( subsystems.list.GetHead()->damageCellX == 0xFFFF ) {
 				while ( pos ) {
-					Unknown5B3740( damage, subsystems.list.GetNext( pos ) );
+					RecordDamageCells( damage, subsystems.list.GetNext( pos ) );
 				}
 			}
 			if ( destroyBrokenSystems ) {
@@ -4010,7 +4019,7 @@ void ShipClass::VirtualSlot87( void ) {
 				while ( pos ) {
 					ShipSubsystem *subsystem = subsystems.list.GetNext( pos );
 					if ( subsystem != GetHull() ) {
-						Unknown5B3670( damage, subsystem, &broken );
+						FindBrokenSubsystems( damage, subsystem, &broken );
 					}
 				}
 				pos = broken.GetHeadPos();
@@ -4040,38 +4049,38 @@ void ShipClass::SetContainingSet( SetClass *set ) {
 		shieldPatches->GetParent()->DetachChild( shieldPatches );
 	}
 	shieldPatches = NULL;
-	g_kSoundManager.StopSound( unknown23C );
-	unknown23C = unknown896A9C;
+	g_kSoundManager.StopSound( rumbleSoundID );
+	rumbleSoundID = unknown896A9C;
 	PhysicsObjectClass::SetContainingSet( set );
 }
 
 /*
 ================
-ShipClass::Unknown5B3670
+ShipClass::FindBrokenSubsystems
 ================
 */
 // FUNCTION: STBC 0x005b3670
-void ShipClass::Unknown5B3670( VisibleDamage *damage, ShipSubsystem *subsystem, NiTList<ShipSubsystem *> *found ) {
+void ShipClass::FindBrokenSubsystems( Damage *damage, ShipSubsystem *subsystem, NiTList<ShipSubsystem *> *found ) {
 	if ( !subsystem->IsInvincible() && subsystem->IsTargetable() == true && subsystem->GetCondition() > 0.0f
-		&& !damage->IsCellSet( subsystem->unknown28, subsystem->unknown2A, subsystem->unknown2C ) ) {
+		&& !damage->IsCellSet( subsystem->damageCellX, subsystem->damageCellY, subsystem->damageCellZ ) ) {
 		found->AddTail( subsystem );
 	}
 	if ( subsystem->GetNumChildSubsystems() > 0 ) {
 		for ( int i = 0; i < subsystem->GetNumChildSubsystems(); i++ ) {
 			ShipSubsystem *child = subsystem->GetChildSubsystem( i );
-			Unknown5B3670( damage, child, found );
+			FindBrokenSubsystems( damage, child, found );
 		}
 	}
 }
 
 /*
 ================
-ShipClass::Unknown5B3740
+ShipClass::RecordDamageCells
 ================
 */
 // FUNCTION: STBC 0x005b3740
 // PARKED: inline budget: retail calls NiPoint3's constructor (0x414540) out of line for the scaled damage point and the translated sum (the ShipSubsystem damage-point transform wall); this build expands both. The cell search, frame and calls match
-void ShipClass::Unknown5B3740( VisibleDamage *damage, ShipSubsystem *subsystem ) {
+void ShipClass::RecordDamageCells( Damage *damage, ShipSubsystem *subsystem ) {
 	NiPoint3 point = TGModelUtils::LocalToWorldPoint( GetNode(), subsystem->GetDamagePoint() );
 	unsigned short x;
 	unsigned short y;
@@ -4091,12 +4100,12 @@ void ShipClass::Unknown5B3740( VisibleDamage *damage, ShipSubsystem *subsystem )
 			}
 		}
 	}
-	subsystem->unknown28 = x;
-	subsystem->unknown2A = y;
-	subsystem->unknown2C = z;
+	subsystem->damageCellX = x;
+	subsystem->damageCellY = y;
+	subsystem->damageCellZ = z;
 	if ( subsystem->GetNumChildSubsystems() > 0 ) {
 		for ( int i = 0; i < subsystem->GetNumChildSubsystems(); i++ ) {
-			Unknown5B3740( damage, subsystem->GetChildSubsystem( i ) );
+			RecordDamageCells( damage, subsystem->GetChildSubsystem( i ) );
 		}
 	}
 }
@@ -4115,7 +4124,7 @@ PyObject *ShipClass_GetSubsystems( PyObject *self, PyObject *args ) {
 	PyObject *instance = NULL;
 	if ( PyArg_ParseTuple( args, "O", &instance ) != -1 ) {
 		ShipClass *ship;
-		PyEmbed::Unknown6F98E0( instance, (void **)&ship, "ShipClass" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&ship, "ShipClass" );
 		if ( ship != NULL ) {
 			NiTList<ShipSubsystem *> *list = &ship->GetSubsystemList();
 			// BUG: redundant: the address of a member is never NULL

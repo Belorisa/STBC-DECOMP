@@ -1,4 +1,4 @@
-// NiBezierRectangle3Slot43.cpp -- NiBezierRectangle3::VirtualSlot43, in a unit of its own
+// NiBezierRectangle3Slot43.cpp -- NiBezierRectangle3::ComputeWeights, in a unit of its own
 //
 // The file name is invented: retail keeps this function in a unit of its own,
 // after the Bezier patch units, holding only it, its <iostream> run and the
@@ -11,23 +11,23 @@
 #include "NiBezierRectangle3.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00855140 _$E219
+// FUNCTION: STBC 0x00855140 _$E118
 // FUNCTION: STBC 0x008553f0 _$E48
 // FUNCTION: STBC 0x00855400 _$E72
 // FUNCTION: STBC 0x00855410 _$E76
 // FUNCTION: STBC 0x00855420 _$E80
 // FUNCTION: STBC 0x00855430 _$E84
-// FUNCTION: STBC 0x00855440 _$E197
+// FUNCTION: STBC 0x00855440 _$E99
 // FUNCTION: STBC 0x00855450 _$E56
 // FUNCTION: STBC 0x00855460 _$E60
 // FUNCTION: STBC 0x00855470 _$E64
 // FUNCTION: STBC 0x00855480 _$E68
-// FUNCTION: STBC 0x00855490 _$E205
-// FUNCTION: STBC 0x008554a0 _$E211
-// FUNCTION: STBC 0x008554b0 _$E215
+// FUNCTION: STBC 0x00855490 _$E104
+// FUNCTION: STBC 0x008554a0 _$E110
+// FUNCTION: STBC 0x008554b0 _$E114
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00855370 _$E226
+// FUNCTION: STBC 0x00855370 _$E126
 // FUNCTION: STBC 0x00855390 _$E17
 // FUNCTION: STBC 0x008553b0 _$E15
 // FUNCTION: STBC 0x008553c0 _$E23
@@ -35,7 +35,7 @@
 
 /*
 ================
-NiBezierRectangle3::VirtualSlot43
+NiBezierRectangle3::ComputeWeights
 
 Sets the weights of the sixteen control points at (u, v) as the products of
 the cubic Bernstein basis in each parameter, and their derivatives with u
@@ -43,7 +43,7 @@ and v when the patch has normals.
 ================
 */
 // FUNCTION: STBC 0x855150
-void NiBezierRectangle3::VirtualSlot43( float u, float v ) {
+void NiBezierRectangle3::ComputeWeights( float u, float v ) {
 	float omu = 1.0f - u;
 	float omuu = omu * u;
 	float omv = 1.0f - v;
@@ -89,13 +89,13 @@ void NiBezierRectangle3::VirtualSlot43( float u, float v ) {
 		index = 0;
 		for ( j = 0; j < 4; j++ ) {
 			for ( i = 0; i < 4; i++ ) {
-				uDerivatives[index++] = slopeU[i] * basisV[j];
+				duWeight[index++] = slopeU[i] * basisV[j];
 			}
 		}
 		index = 0;
 		for ( j = 0; j < 4; j++ ) {
 			for ( i = 0; i < 4; i++ ) {
-				vDerivatives[index++] = basisU[i] * slopeV[j];
+				dvWeight[index++] = basisU[i] * slopeV[j];
 			}
 		}
 	}

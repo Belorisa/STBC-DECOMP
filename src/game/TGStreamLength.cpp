@@ -13,14 +13,14 @@
 
 /*
 ================
-Unknown6D3A90
+PackLength
 
 Packs a length: a sign bit, a decade (the length's size class, each ten times
 the last, from 0.001) and the position inside the decade in 12 bits.
 ================
 */
 // FUNCTION: STBC 0x006d3a90
-unsigned short Unknown6D3A90( float length ) {
+unsigned short PackLength( float length ) {
 	bool negative = false;
 	if ( length < 0.0f ) {
 		length = -length;
@@ -51,13 +51,13 @@ unsigned short Unknown6D3A90( float length ) {
 
 /*
 ================
-Unknown6D3B30
+UnpackLength
 
-Unpacks a length of Unknown6D3A90.
+Unpacks a length of PackLength.
 ================
 */
 // FUNCTION: STBC 0x006d3b30
-float Unknown6D3B30( unsigned short packed ) {
+float UnpackLength( unsigned short packed ) {
 	unsigned char decade = packed >> 12;
 	unsigned short position = packed & 0xFFF;
 	bool negative = false;

@@ -74,10 +74,10 @@
 // FUNCTION: STBC 0x0040ca60 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0040ca70 _$E66
-// FUNCTION: STBC 0x0040ca80 _$E65
-// FUNCTION: STBC 0x0040ca90 _$E230
-// FUNCTION: STBC 0x0040caa0 _$E229
+// FUNCTION: STBC 0x0040ca70 _$E73
+// FUNCTION: STBC 0x0040ca80 _$E72
+// FUNCTION: STBC 0x0040ca90 _$E142
+// FUNCTION: STBC 0x0040caa0 _$E141
 // FUNCTION: STBC 0x0040cab0 _$E77
 // FUNCTION: STBC 0x0040cac0 _$E76
 // FUNCTION: STBC 0x0040cad0 _$E81
@@ -86,44 +86,44 @@
 // FUNCTION: STBC 0x0040cb00 _$E84
 // FUNCTION: STBC 0x0040cb10 _$E89
 // FUNCTION: STBC 0x0040cb20 _$E88
-// FUNCTION: STBC 0x0040cb30 _$E206
-// FUNCTION: STBC 0x0040cb40 _$E205
-// FUNCTION: STBC 0x0040cb50 _$E148
-// FUNCTION: STBC 0x0040cb60 _$E147
-// FUNCTION: STBC 0x0040cb70 _$E161
-// FUNCTION: STBC 0x0040cb80 _$E160
-// FUNCTION: STBC 0x0040cb90 _$E211
-// FUNCTION: STBC 0x0040cba0 _$E210
+// FUNCTION: STBC 0x0040cb30 _$E104
+// FUNCTION: STBC 0x0040cb40 _$E103
+// FUNCTION: STBC 0x0040cb50 _$E149
+// FUNCTION: STBC 0x0040cb60 _$E148
+// FUNCTION: STBC 0x0040cb70 _$E162
+// FUNCTION: STBC 0x0040cb80 _$E161
+// FUNCTION: STBC 0x0040cb90 _$E109
+// FUNCTION: STBC 0x0040cba0 _$E108
 // FUNCTION: STBC 0x0040cbb0 _$E235
 // FUNCTION: STBC 0x0040cbc0 _$E234
-// FUNCTION: STBC 0x0040cbd0 _$E215
-// FUNCTION: STBC 0x0040cbe0 _$E214
+// FUNCTION: STBC 0x0040cbd0 _$E113
+// FUNCTION: STBC 0x0040cbe0 _$E112
 // FUNCTION: STBC 0x0040cbf0 _$E239
 // FUNCTION: STBC 0x0040cc00 _$E238
 // FUNCTION: STBC 0x0040cc10 _$E246
 // FUNCTION: STBC 0x0040cc20 _$E245
-// FUNCTION: STBC 0x0040cd40 _$E268
-// FUNCTION: STBC 0x0040cd50 _$E267
-// FUNCTION: STBC 0x0040d000 _$E272
-// FUNCTION: STBC 0x0040d010 _$E271
-// FUNCTION: STBC 0x0040d130 _$E106
-// FUNCTION: STBC 0x0040d140 _$E105
+// FUNCTION: STBC 0x0040cd40 _$E265
+// FUNCTION: STBC 0x0040cd50 _$E264
+// FUNCTION: STBC 0x0040d000 _$E269
+// FUNCTION: STBC 0x0040d010 _$E268
+// FUNCTION: STBC 0x0040d130 _$E167
+// FUNCTION: STBC 0x0040d140 _$E166
 // FUNCTION: STBC 0x0040dbb0 _$E254
 // FUNCTION: STBC 0x0040dbc0 _$E253
-// FUNCTION: STBC 0x0040df60 _$E261
-// FUNCTION: STBC 0x0040df70 _$E260
-// FUNCTION: STBC 0x0040e510 _$E284
-// FUNCTION: STBC 0x0040e520 _$E283
+// FUNCTION: STBC 0x0040df60 _$E258
+// FUNCTION: STBC 0x0040df70 _$E257
+// FUNCTION: STBC 0x0040e510 _$E281
+// FUNCTION: STBC 0x0040e520 _$E280
 // FUNCTION: STBC 0x0040e7f0 _$E288
 // FUNCTION: STBC 0x0040e800 _$E287
 // FUNCTION: STBC 0x0040ec70 _$E328
 // FUNCTION: STBC 0x0040ec80 _$E327
 // FUNCTION: STBC 0x0040f050 _$E334
 // FUNCTION: STBC 0x0040f060 _$E333
-// FUNCTION: STBC 0x0040f690 _$E276
-// FUNCTION: STBC 0x0040f6a0 _$E275
-// FUNCTION: STBC 0x0040f820 _$E280
-// FUNCTION: STBC 0x0040f830 _$E279
+// FUNCTION: STBC 0x0040f690 _$E273
+// FUNCTION: STBC 0x0040f6a0 _$E272
+// FUNCTION: STBC 0x0040f820 _$E277
+// FUNCTION: STBC 0x0040f830 _$E276
 // FUNCTION: STBC 0x0040f8a0 _$E292
 // FUNCTION: STBC 0x0040f8b0 _$E291
 // FUNCTION: STBC 0x0040fb50 _$E296
@@ -140,13 +140,13 @@
 // FUNCTION: STBC 0x00410380 _$E315
 // FUNCTION: STBC 0x004106a0 _$E320
 // FUNCTION: STBC 0x004106b0 _$E319
-// FUNCTION: STBC 0x004107b0 _$E111
-// FUNCTION: STBC 0x004107c0 _$E110
+// FUNCTION: STBC 0x004107b0 _$E172
+// FUNCTION: STBC 0x004107c0 _$E171
 // FUNCTION: STBC 0x004126a0 _$E324
 // FUNCTION: STBC 0x004128a0 _$E561
 // FUNCTION: STBC 0x004126b0 _$E323
-// FUNCTION: STBC 0x00412700 _$E116
-// FUNCTION: STBC 0x00412710 _$E115
+// FUNCTION: STBC 0x00412700 _$E177
+// FUNCTION: STBC 0x00412710 _$E176
 // FUNCTION: STBC 0x00412730 _$E338
 // FUNCTION: STBC 0x00412740 _$E337
 // FUNCTION: STBC 0x00412750 _$E342
@@ -155,42 +155,42 @@
 // FUNCTION: STBC 0x00412780 _$E345
 // FUNCTION: STBC 0x00412790 _$E350
 // FUNCTION: STBC 0x004127a0 _$E349
-// FUNCTION: STBC 0x004127f0 _$E125
-// FUNCTION: STBC 0x00412800 _$E124
+// FUNCTION: STBC 0x004127f0 _$E129
+// FUNCTION: STBC 0x00412800 _$E128
 // FUNCTION: STBC 0x00412820 _$E354
 // FUNCTION: STBC 0x00412830 _$E353
 // FUNCTION: STBC 0x00412840 _$E358
 // FUNCTION: STBC 0x00412850 _$E357
 // FUNCTION: STBC 0x00412860 _$E362
 // FUNCTION: STBC 0x00412870 _$E361
-// FUNCTION: STBC 0x00412880 _$E131
-// FUNCTION: STBC 0x00412890 _$E130
-// FUNCTION: STBC 0x00412af0 _$E136
-// FUNCTION: STBC 0x00412b00 _$E135
-// FUNCTION: STBC 0x00412fb0 _$E166
-// FUNCTION: STBC 0x00412fc0 _$E165
+// FUNCTION: STBC 0x00412880 _$E183
+// FUNCTION: STBC 0x00412890 _$E182
+// FUNCTION: STBC 0x00412af0 _$E188
+// FUNCTION: STBC 0x00412b00 _$E187
+// FUNCTION: STBC 0x00412fb0 _$E198
+// FUNCTION: STBC 0x00412fc0 _$E197
 // FUNCTION: STBC 0x00414e70 _$E366
 // FUNCTION: STBC 0x00414e80 _$E365
-// FUNCTION: STBC 0x00415a90 _$E171
-// FUNCTION: STBC 0x00415aa0 _$E170
+// FUNCTION: STBC 0x00415a90 _$E203
+// FUNCTION: STBC 0x00415aa0 _$E202
 // FUNCTION: STBC 0x00415ab0 _$E370
 // FUNCTION: STBC 0x00415ac0 _$E369
 // FUNCTION: STBC 0x00415c40 _$E374
 // FUNCTION: STBC 0x00415c50 _$E373
-// FUNCTION: STBC 0x00415eb0 _$E176
-// FUNCTION: STBC 0x00415ec0 _$E175
+// FUNCTION: STBC 0x00415eb0 _$E208
+// FUNCTION: STBC 0x00415ec0 _$E207
 // FUNCTION: STBC 0x00415ed0 _$E378
 // FUNCTION: STBC 0x00415ee0 _$E377
-// FUNCTION: STBC 0x00416120 _$E141
-// FUNCTION: STBC 0x00416130 _$E140
+// FUNCTION: STBC 0x00416120 _$E193
+// FUNCTION: STBC 0x00416130 _$E192
 // FUNCTION: STBC 0x004162e0 _$E382
 // FUNCTION: STBC 0x004162f0 _$E381
 // FUNCTION: STBC 0x00416300 _$E386
 // FUNCTION: STBC 0x00416310 _$E385
-// FUNCTION: STBC 0x00416320 _$E181
-// FUNCTION: STBC 0x00416330 _$E180
-// FUNCTION: STBC 0x00416340 _$E186
-// FUNCTION: STBC 0x00416350 _$E185
+// FUNCTION: STBC 0x00416320 _$E213
+// FUNCTION: STBC 0x00416330 _$E212
+// FUNCTION: STBC 0x00416340 _$E218
+// FUNCTION: STBC 0x00416350 _$E217
 // FUNCTION: STBC 0x00416360 _$E390
 // FUNCTION: STBC 0x00416370 _$E389
 // FUNCTION: STBC 0x00416380 _$E394
@@ -207,14 +207,14 @@
 // FUNCTION: STBC 0x00416430 _$E413
 // FUNCTION: STBC 0x00416440 _$E418
 // FUNCTION: STBC 0x00416450 _$E417
-// FUNCTION: STBC 0x00416460 _$E191
-// FUNCTION: STBC 0x00416470 _$E190
+// FUNCTION: STBC 0x00416460 _$E223
+// FUNCTION: STBC 0x00416470 _$E222
 // FUNCTION: STBC 0x00416480 _$E422
 // FUNCTION: STBC 0x00416490 _$E421
-// FUNCTION: STBC 0x004164e0 _$E196
-// FUNCTION: STBC 0x004164f0 _$E195
-// FUNCTION: STBC 0x00416550 _$E201
-// FUNCTION: STBC 0x00416560 _$E200
+// FUNCTION: STBC 0x004164e0 _$E120
+// FUNCTION: STBC 0x004164f0 _$E119
+// FUNCTION: STBC 0x00416550 _$E228
+// FUNCTION: STBC 0x00416560 _$E227
 // FUNCTION: STBC 0x004174d0 _$E426
 // FUNCTION: STBC 0x004174e0 _$E425
 // FUNCTION: STBC 0x004174f0 _$E431
@@ -227,11 +227,15 @@
 // FUNCTION: STBC 0x0040cc40 _$E546
 // FUNCTION: STBC 0x0040cc50 _$E549
 // FUNCTION: STBC 0x0040cc60 _$E547
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x00417cb0 _$E570
+// FUNCTION: STBC 0x00417cd0 _$E569
 // DATA: STBC 0x0097e7c0
 TGEventHandlerTable SetClass::classHandlers;
 
-// unknown108's first value (invented name)
-static const float UNKNOWN108_DEFAULT = 200.0f;
+// minSplitDepth's first value (invented name)
+static const float DEFAULT_MIN_SPLIT_DEPTH = 200.0f;
 
 // How far from the camera a ship's engine sound is heard (invented name)
 static const float ENGINE_SOUND_RANGE = 35.0f;
@@ -245,7 +249,7 @@ The object as a SetClass; NULL when it is none.
 */
 // FUNCTION: STBC 0x0040cc80
 SetClass *SetClass::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( SETCLASS_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_SET ) ) {
 		return (SetClass *)object;
 	}
 	return NULL;
@@ -323,10 +327,10 @@ bool SetClass::CanGlowBeEnabled( void ) {
 		int canDoGlows = 1;
 		NiRender *renderer = UtopiaApp::GetRenderer();
 		if ( renderer != NULL ) {
-			Ni3DDeviceDesc *device = ( (NiD3DRender *)(NiRender *)UtopiaApp::GetRenderer() )->Unknown7C2EE0();
+			Ni3DDeviceDesc *device = ( (NiD3DRender *)(NiRender *)UtopiaApp::GetRenderer() )->GetCurrentDeviceDesc();
 			if ( device != NULL && device->GetName() != NULL ) {
 				PyEmbed::CallFunction( "MainMenu.CardSpecificSetup", "CanDoEnhancedGlows", "i", &canDoGlows, "(si)", device->GetName(),
-									   UtopiaApp::GetRenderer()->VirtualSlot21() > 16 );
+									   UtopiaApp::GetRenderer()->GetBackbufferBitsPerPixel() > 16 );
 				if ( canDoGlows == 0 ) {
 					glowSupported = false;
 				} else {
@@ -380,24 +384,24 @@ SetClass::SetClass( long id ) : TGEventHandlerObject( id ) {
 	objectsLocked = false;
 	name = NULL;
 	regionModule = NULL;
-	unknown10C = true;
-	unknown90 = 0.001f;
+	splitAllowed = true;
+	updateInterval = 0.001f;
 	// The random number is unsigned in retail (GetRandomNumber divides
 	// unsigned); the shared declaration says int.
-	unknown94 = (float)(unsigned int)g_kSystemWrapper.GetRandomNumber( 100 ) * 0.01f;
-	unknown60 = true;
+	lastUpdateTime = (float)(unsigned int)g_kSystemWrapper.GetRandomNumber( 100 ) * 0.01f;
+	sceneUpdatePending = true;
 
-	unknown98 = new NiNode;
+	rootNode = new NiNode;
 	unknown9C = new NiNode;
 	rendered = false;
 	sceneRoot = new NiNode;
 	effectRoot = new NiNode;
 	backdropRoot = new NiNode;
 	foregroundRoot = new NiNode;
-	unknown98->AttachChild( backdropRoot, false );
-	unknown98->AttachChild( sceneRoot, false );
-	unknown98->AttachChild( effectRoot, false );
-	unknown98->AttachChild( foregroundRoot, false );
+	rootNode->AttachChild( backdropRoot, false );
+	rootNode->AttachChild( sceneRoot, false );
+	rootNode->AttachChild( effectRoot, false );
+	rootNode->AttachChild( foregroundRoot, false );
 
 	// the backdrops and the foreground draw without the depth buffer
 	NiZBufferProperty *noDepth = new NiZBufferProperty;
@@ -412,7 +416,7 @@ SetClass::SetClass( long id ) : TGEventHandlerObject( id ) {
 
 	NiDitherProperty *dither = new NiDitherProperty;
 	dither->SetDithering( true );
-	unknown98->AttachProperty( dither );
+	rootNode->AttachProperty( dither );
 
 	NiZBufferProperty *depth = new NiZBufferProperty;
 	depth->SetZBufferTest( true );
@@ -433,8 +437,8 @@ SetClass::SetClass( long id ) : TGEventHandlerObject( id ) {
 
 	wireframe = new NiWireframeProperty;
 	wireframe->SetWireframe( false );
-	unknown98->AttachProperty( wireframe );
-	unknown98->UpdateProperties();
+	rootNode->AttachProperty( wireframe );
+	rootNode->UpdateProperties();
 
 	pick = new NiPick;
 	pick->SetPickType( NiPick::FIND_FIRST );
@@ -447,19 +451,19 @@ SetClass::SetClass( long id ) : TGEventHandlerObject( id ) {
 	pickOrigin = NiPoint3::ZERO;
 	pickDirection = NiPoint3::ZERO;
 	pickIndex = 0;
-	unknownD8 = false;
+	picking = false;
 
 	fogColor = NiColor::BLACK;
 	starSphere = NULL;
 	nebula = NULL;
 	sceneChanged = true;
-	unknownF1 = true;
+	updateEnabled = true;
 	proximityManager = NULL;
 	numDistanceModifiers = 0;
 	distanceModifiers = NULL;
 	backgroundModel = NULL;
 	glowIntensity = 0.7f;
-	unknown108 = UNKNOWN108_DEFAULT;
+	minSplitDepth = DEFAULT_MIN_SPLIT_DEPTH;
 	numSounds = 0;
 	memset( sounds, 0, sizeof( sounds ) );
 }
@@ -471,7 +475,7 @@ SetClass::GetObjType
 */
 // FUNCTION: STBC 0x0040d970
 int SetClass::GetObjType( void ) {
-	return SETCLASS_TYPE;
+	return CT_SET;
 }
 
 /*
@@ -572,7 +576,7 @@ SetClass::~SetClass( void ) {
 
 	SetName( NULL );
 	SetRegionModule( NULL );
-	unknown98 = NULL;
+	rootNode = NULL;
 	unknown9C = NULL;
 	wireframe = NULL;
 	fog = NULL;
@@ -588,7 +592,7 @@ SetClass::~SetClass( void ) {
 		distanceModifiers = NULL;
 	}
 	rendered = false;
-	Unknown413CB0();
+	UpdateEngineSounds();
 }
 
 /*
@@ -644,7 +648,7 @@ TGString SetClass::MakeDisplayName( char *name_ ) {
 			char *suffix = name_ + strlen( baseName );
 			if ( *suffix != '\0' ) {
 				TGString number( suffix );
-				displayName.Unknown6F4970( &( TGString( " " ) + number ) );
+				displayName.AppendString( &( TGString( " " ) + number ) );
 			}
 		} else {
 			displayName.AssignC( name_ );
@@ -739,14 +743,14 @@ void SetClass::UnlockObjects( void ) {
 
 /*
 ================
-SetClass::Unknown40E6A0
+SetClass::MoveBackdropForward
 
 The backdrop's node changes places with the one before it among the
 backdrop root's children.
 ================
 */
 // FUNCTION: STBC 0x0040e6a0
-void SetClass::Unknown40E6A0( Backdrop *backdrop ) {
+void SetClass::MoveBackdropForward( Backdrop *backdrop ) {
 	NiNode *node = backdrop->GetNode();
 	if ( node != NULL ) {
 		NiNode *parent = node->GetParent();
@@ -763,14 +767,14 @@ void SetClass::Unknown40E6A0( Backdrop *backdrop ) {
 
 /*
 ================
-SetClass::Unknown40E810
+SetClass::MoveBackdropBack
 
 The backdrop's node changes places with the one after it among the
 backdrop root's children.
 ================
 */
 // FUNCTION: STBC 0x0040e810
-void SetClass::Unknown40E810( Backdrop *backdrop ) {
+void SetClass::MoveBackdropBack( Backdrop *backdrop ) {
 	NiNode *node = backdrop->GetNode();
 	if ( node != NULL ) {
 		NiNode *parent = node->GetParent();
@@ -863,7 +867,7 @@ bool SetClass::AddObjectToSet( ObjectClass *object, char *name_ ) {
 	}
 
 	TGEvent *event;
-	if ( object->IsTypeOf( TORPEDO_TYPE ) ) {
+	if ( object->IsTypeOf( CT_TORPEDO ) ) {
 		event = new TGEvent;
 		event->SetEventType( ET_TORPEDO_ENTERED_SET );
 		event->SetDestination( object );
@@ -872,7 +876,7 @@ bool SetClass::AddObjectToSet( ObjectClass *object, char *name_ ) {
 		event->SetEventType( ET_ENTERED_SET );
 		event->SetDestination( object );
 		// an object without a LOD model is not saved with the event
-		if ( object->IsTypeOf( DAMAGEABLEOBJECT_TYPE ) && ( (DamageableObject *)object )->GetLODModelName() == NULL ) {
+		if ( object->IsTypeOf( CT_DAMAGEABLE_OBJECT ) && ( (DamageableObject *)object )->GetLODModelName() == NULL ) {
 			event->SetNotSaved( true );
 		}
 	}
@@ -896,7 +900,7 @@ ObjectClass *SetClass::RemoveObjectFromSet( long id ) {
 	ObjectClass *object = GetObjectByID( id );
 	if ( object != NULL ) {
 		TGStringEvent *event;
-		if ( object->IsTypeOf( TORPEDO_TYPE ) ) {
+		if ( object->IsTypeOf( CT_TORPEDO ) ) {
 			event = new TGStringEvent;
 			event->SetEventType( ET_TORPEDO_EXITED_SET );
 			event->SetDestination( object );
@@ -1056,7 +1060,7 @@ bool SetClass::SetBackgroundModel( char *file, float x, float y, float z ) {
 	AddObjectToSet( object, "BackgroundModel" );
 	backgroundModel = new char[strlen( file ) + 1];
 	strcpy( backgroundModel, file );
-	unknown10C = false;
+	splitAllowed = false;
 	glowIntensity = 0.0f;
 	return true;
 }
@@ -1179,12 +1183,12 @@ PyObject *SetClass_GetTargetableObjects( PyObject *self, PyObject *args ) {
 	SetClass *set = NULL;
 	if ( PyTuple_Size( args ) >= 2 ) {
 		PyObject *targeterObject = PyTuple_GetItem( args, 1 );
-		PyEmbed::Unknown6F98E0( targeterObject, (void **)&targeter, "ObjectClass" );
+		PyEmbed::GetTypedObjectPointer( targeterObject, (void **)&targeter, "ObjectClass" );
 		if ( PyTuple_Size( args ) >= 3 ) {
 			aliveOnly = PyInt_AsLong( PyTuple_GetItem( args, 2 ) ) != 0;
 		}
 	}
-	PyEmbed::Unknown6F98E0( PyTuple_GetItem( args, 0 ), (void **)&set, "SetClass" );
+	PyEmbed::GetTypedObjectPointer( PyTuple_GetItem( args, 0 ), (void **)&set, "SetClass" );
 	if ( set != NULL ) {
 		int count;
 		ObjectClass **objects;
@@ -1215,7 +1219,7 @@ The set's object with the ID; NULL when there is none.
 */
 // FUNCTION: STBC 0x0040fcd0
 ObjectClass *SetClass::GetObjectByID( long id ) {
-	return objects.Get( id );
+	return objects.GetItem( id );
 }
 
 /*
@@ -1230,7 +1234,7 @@ ObjectClass *SetClass::GetObject( char *name_ ) {
 	if ( name_ != NULL ) {
 		long id;
 		if ( objectIDs.GetAt( name_, id ) ) {
-			return objects.Get( id );
+			return objects.GetItem( id );
 		}
 	}
 	return NULL;
@@ -1335,7 +1339,7 @@ ObjectClass *SetClass::GetFirstObject( void ) {
 ================
 SetClass::Update
 
-Steps the set by the time, at most once every unknown90 seconds: each
+Steps the set by the time, at most once every updateInterval seconds: each
 object once, including those added meanwhile, the ships' weapons, the
 proximity manager, the cameras and the lights, deleting those marked for
 deletion; then moves the set's sound region with the active camera.
@@ -1344,17 +1348,17 @@ deletion; then moves the set's sound region with the active camera.
 // FUNCTION: STBC 0x0040ffb0
 // PARKED: register: in the cameras' inline DeleteAt retail loads the count into EDX and adds it to the shifted index in ECX (ebp + count); this build adds the index to the count in ECX, as retail's lights loop does; the rest is exact
 void SetClass::Update( float time ) {
-	float elapsed = time - unknown94;
+	float elapsed = time - lastUpdateTime;
 	float step = UtopiaApp::GetApp()->GetGameFrameStep();
 	if ( step < 0.001f ) {
 		step = 0.001f;
 	}
 	CalcIsRendered();
-	if ( elapsed < unknown90 || !unknownF1 ) {
+	if ( elapsed < updateInterval || !updateEnabled ) {
 		return;
 	}
-	unknown94 = time - (float)fmod( time - unknown94, unknown90 );
-	Unknown413C60();
+	lastUpdateTime = time - (float)fmod( time - lastUpdateTime, updateInterval );
+	ClearUpdatedFlags();
 
 	int i;
 	int count;
@@ -1363,9 +1367,9 @@ void SetClass::Update( float time ) {
 		ObjectClass **items = objects.GetItems();
 		LockObjects();
 		for ( i = 0; i < count; i++ ) {
-			if ( !items[i]->GetUnknown25() ) {
+			if ( !items[i]->IsUpdated() ) {
 				items[i]->Update( time );
-				items[i]->SetUnknown25( true );
+				items[i]->SetUpdated( true );
 				if ( items[i]->IsDeleteMe() ) {
 					DeleteObjectFromSet( items[i]->GetObjID() );
 					i--;
@@ -1382,7 +1386,7 @@ void SetClass::Update( float time ) {
 
 	ShipClass **ships = ShipClass::GetClassObjects( this, &count );
 	for ( i = 0; i < count; i++ ) {
-		WeaponSystem::Unknown5856D0( ships[i] );
+		WeaponSystem::UpdateVisibleTargets( ships[i] );
 		if ( ships[i]->GetPhaserSystem() != NULL ) {
 			ships[i]->GetPhaserSystem()->Update( step );
 		}
@@ -1418,7 +1422,7 @@ void SetClass::Update( float time ) {
 		}
 	}
 
-	Unknown413CB0();
+	UpdateEngineSounds();
 	TGSoundRegion *region = TGSoundRegion::GetRegion( GetName() );
 	if ( region != NULL ) {
 		CameraObjectClass *camera = GetActiveCamera();
@@ -1430,7 +1434,7 @@ void SetClass::Update( float time ) {
 
 /*
 ================
-SetClass::Unknown410390
+SetClass::CenterBackdrops
 
 Centres the backdrops and the foreground on the camera and updates them
 to the frame's time; the nebula measures the camera's distance (thrown
@@ -1439,11 +1443,11 @@ retail calls it.
 ================
 */
 // FUNCTION: STBC 0x00410390
-void SetClass::Unknown410390( NiCamera *camera ) {
+void SetClass::CenterBackdrops( NiCamera *camera ) {
 	if ( camera != NULL ) {
 		NiPoint3 location = camera->GetWorldTranslate();
 		if ( nebula != NULL ) {
-			nebula->VirtualSlot68( camera );
+			nebula->GetFogDistance( camera );
 		}
 		backdropRoot->SetTranslate( location );
 		backdropRoot->Update( g_kSystemWrapper.GetTimeInSeconds() );
@@ -1457,15 +1461,15 @@ void SetClass::Unknown410390( NiCamera *camera ) {
 
 /*
 ================
-SetClass::Unknown410460
+SetClass::StaggerUpdateTimes
 
 Gives the set, its objects, lights and cameras a last update time of up to
 a second before the time, each by its own random draw.
 ================
 */
 // FUNCTION: STBC 0x00410460
-void SetClass::Unknown410460( float time ) {
-	unknown94 = time - (float)(unsigned int)g_kSystemWrapper.GetRandomNumber( 100 ) * 0.01f;
+void SetClass::StaggerUpdateTimes( float time ) {
+	lastUpdateTime = time - (float)(unsigned int)g_kSystemWrapper.GetRandomNumber( 100 ) * 0.01f;
 
 	ObjectClass **items = objects.GetItems();
 	int i;
@@ -1520,8 +1524,8 @@ bool SetClass::IsLocationEmpty( NiPoint3 *location, float radius, bool ignoreNeb
 		ProximityManager::ObjectIterator *iterator = manager->GetNearObjects( *location, radius, false );
 		ObjectClass *object;
 		while ( ( object = manager->GetNextObject( iterator ) ) != NULL ) {
-			if ( !object->IsTypeOf( PROXIMITYCHECK_TYPE ) && object->GetCollisionFlags() != 0 &&
-				 ( !ignoreNebulas || !object->IsTypeOf( NEBULA_TYPE ) ) ) {
+			if ( !object->IsTypeOf( CT_PROXIMITY_CHECK ) && object->GetCollisionFlags() != 0 &&
+				 ( !ignoreNebulas || !object->IsTypeOf( CT_NEBULA ) ) ) {
 				occupied = 1;
 				break;
 			}
@@ -1552,21 +1556,21 @@ void SetClass::AddDistanceModifier( DistanceModifier *modifier ) {
 
 /*
 ================
-SetClass::VirtualSlot26
+SetClass::RenderActiveCamera
 
 Brings the scene up to the game time when it has changed, and renders
 the set through its active camera.
 ================
 */
 // FUNCTION: STBC 0x00410730
-void SetClass::VirtualSlot26( void ) {
-	if ( unknown60 ) {
+void SetClass::RenderActiveCamera( void ) {
+	if ( sceneUpdatePending ) {
 		sceneRoot->Update( UtopiaApp::GetApp()->GetGameTime() );
-		unknown60 = false;
+		sceneUpdatePending = false;
 	}
 	CameraObjectClass *camera = GetActiveCamera();
 	if ( camera != NULL ) {
-		VirtualSlot25( camera->GetNiCamera(), true, true, true );
+		Render( camera->GetNiCamera(), true, true, true );
 	}
 }
 
@@ -1575,7 +1579,7 @@ void SetClass::VirtualSlot26( void ) {
 DepthEdge
 
 One end of an object's depth interval along the view direction, for
-VirtualSlot25's split of a deep scene into two renders (invented names).
+Render's split of a deep scene into two renders (invented names).
 ================
 */
 struct DepthEdge {
@@ -1613,17 +1617,17 @@ int CompareDepthEdges( const void *first, const void *second ) {
 ReadRenderStats
 
 Asks the renderer for its counts of the frame drawn, and drops them
-(invented name; VirtualSlot25 does it after each Click and after the icons).
+(invented name; Render does it after each Click and after the icons).
 ================
 */
 static inline void ReadRenderStats( void ) {
 	unsigned int unused1, unused2, unused3, unused4, unused5;
-	UtopiaApp::GetRenderer()->VirtualSlot32( &unused1, &unused2, &unused3, &unused4, &unused5 );
+	UtopiaApp::GetRenderer()->GetTextureStats( &unused1, &unused2, &unused3, &unused4, &unused5 );
 }
 
 /*
 ================
-SetClass::VirtualSlot25
+SetClass::Render
 
 Renders the set through the camera. The backdrops follow the eye; out of
 a nebula's view only what the nebula leaves visible is drawn. The scene
@@ -1633,30 +1637,31 @@ the scene is too deep for one depth range it is split in two: the far
 part first, then the near part over it. With glow, the same passes go to
 the glow renderer first. clearBackBuffer waits for the back buffer and
 has the first pass clear it (invented name, from the clear flags);
-drawIcons draws the icons over the scene (invented name).
+drawIcons draws the icons over the scene and swapBuffers swaps the
+buffers at the end (invented names).
 ================
 */
 // FUNCTION: STBC 0x004107d0
-// DRAFT: inline budget: retail destroys the detached child of the split loops through NiObject::DecRefCount (0x40CFE0) and inlines it in the plain loops, this build the reverse; the back buffer Lock loop is peeled once here; game time is copied through the FPU in retail
-void SetClass::VirtualSlot25( NiCamera *camera, bool clearBackBuffer, bool unknown3, bool drawIcons ) {
+// DRAFT: inline budget: retail destroys the detached child of the split loops through NiObject::DecRefCount (0x40CFE0) and inlines it in the plain loops, this build the reverse; game time is copied through the FPU in retail (one inline level more: UtopiaModule::GetGameTime's, whose header this unit doesn't include)
+void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers, bool drawIcons ) {
 	if ( g_kMovieManager.IsForcedMoviePlaying() ) {
 		return;
 	}
 
-	if ( unknown60 ) {
+	if ( sceneUpdatePending ) {
 		sceneRoot->Update( UtopiaApp::GetApp()->GetGameTime() );
-		unknown60 = false;
+		sceneUpdatePending = false;
 	}
-	camera->SetScene( unknown98 );
+	camera->SetScene( rootNode );
 	if ( sceneChanged ) {
-		unknown98->UpdateEffects();
+		rootNode->UpdateEffects();
 		sceneChanged = false;
 	}
 
 	NiFrustum savedFrustum = camera->GetViewFrustum();
 	NiRect<float> savedPort = camera->GetViewPort();
 	NiPoint3 cameraLoc = camera->GetWorldLocation();
-	// DATA: STBC 0x0097e758 _?wholeScreen@?L@??VirtualSlot25@SetClass@@UAEXPAVNiCamera@@_N11@Z@4V?$NiRect@M@@A
+	// DATA: STBC 0x0097e758 _?wholeScreen@?L@??Render@SetClass@@UAEXPAVNiCamera@@_N11@Z@4V?$NiRect@M@@A
 	static NiRect<float> wholeScreen( 0.0f, 1.0f, 1.0f, 0.0f );
 	float time = UtopiaApp::GetApp()->GetGameTime();
 
@@ -1674,7 +1679,7 @@ void SetClass::VirtualSlot25( NiCamera *camera, bool clearBackBuffer, bool unkno
 	NiTList<NiPointer<NiAVObject> > hiddenEffects( 2 );
 	bool nearNebula = false;
 	if ( nebula != NULL ) {
-		nebulaDistance = nebula->VirtualSlot68( camera );
+		nebulaDistance = nebula->GetFogDistance( camera );
 		inNebula = nebulaDistance <= nebula->GetVisibility();
 		nearNebula = nebulaDistance < nebula->GetVisibility() * 4.0f;
 		if ( nebulaDistance > nebula->GetVisibility() ) {
@@ -1687,7 +1692,7 @@ void SetClass::VirtualSlot25( NiCamera *camera, bool clearBackBuffer, bool unkno
 					NiPoint3 direction = cameraLoc - center;
 					direction.Unitize();
 					NiPoint3 nearest = direction * child->GetWorldBound().radius + center;
-					if ( !nebula->VirtualSlot69( &nearest, &cameraLoc ) ) {
+					if ( !nebula->CanSee( &nearest, &cameraLoc ) ) {
 						hiddenScene.AddTail( child );
 						sceneRoot->DetachChildAt( i );
 					}
@@ -1697,7 +1702,7 @@ void SetClass::VirtualSlot25( NiCamera *camera, bool clearBackBuffer, bool unkno
 			for ( i = 0; i < count; i++ ) {
 				NiAVObject *child = effectRoot->GetAt( i );
 				if ( child != NULL ) {
-					if ( !nebula->VirtualSlot69( &child->GetWorldBound().center, &cameraLoc ) ) {
+					if ( !nebula->CanSee( &child->GetWorldBound().center, &cameraLoc ) ) {
 						hiddenEffects.AddTail( child );
 						effectRoot->DetachChildAt( i );
 					}
@@ -1721,10 +1726,10 @@ void SetClass::VirtualSlot25( NiCamera *camera, bool clearBackBuffer, bool unkno
 	NiTList<NiPointer<NiAVObject> > culledEffects( 40 );
 	NiFrustum frustum = camera->GetViewFrustum();
 	float farthest = -NI_INFINITY;
-	float splitDepth = unknown108;
+	float splitDepth = minSplitDepth;
 
 	if ( !nearNebula ) {
-		if ( !unknown10C || !splitLargeZRenders ) {
+		if ( !splitAllowed || !splitLargeZRenders ) {
 			unsigned int count = sceneRoot->GetArrayCount();
 			unsigned int i;
 			for ( i = 0; i < count; i++ ) {
@@ -1858,14 +1863,14 @@ void SetClass::VirtualSlot25( NiCamera *camera, bool clearBackBuffer, bool unkno
 				}
 			}
 
-			// split where no interval is open beyond unknown108, when the
+			// split where no interval is open beyond minSplitDepth, when the
 			// whole is more than twice as deep as the near part
 			if ( numVisible == 0 ) {
 				farthest = backdropDepth;
 			} else {
 				qsort( depthEdges, numVisible * 2, sizeof( DepthEdge ), CompareDepthEdges );
 				farthest = depthEdges[numVisible * 2 - 1].depth;
-				if ( farthest >= unknown108 + unknown108 ) {
+				if ( farthest >= minSplitDepth + minSplitDepth ) {
 					bool found = false;
 					int open = 0;
 					DepthEdge *edge = depthEdges;
@@ -1875,7 +1880,7 @@ void SetClass::VirtualSlot25( NiCamera *camera, bool clearBackBuffer, bool unkno
 						} else {
 							open--;
 						}
-						if ( open <= 0 && ( edge->depth > unknown108 || ( k < numVisible * 2 - 2 && edge[1].depth > unknown108 ) ) ) {
+						if ( open <= 0 && ( edge->depth > minSplitDepth || ( k < numVisible * 2 - 2 && edge[1].depth > minSplitDepth ) ) ) {
 							splitDepth = edge->depth;
 							found = true;
 						}
@@ -1905,22 +1910,21 @@ void SetClass::VirtualSlot25( NiCamera *camera, bool clearBackBuffer, bool unkno
 
 	// wait until the back buffer is free
 	if ( clearBackBuffer && camera->GetRenderer() != NULL ) {
-		NiPointer<NiImage> image = (NiImage *)camera->GetRenderer()->VirtualSlot22( 1 );
+		NiPointer<NiImage> image = (NiImage *)camera->GetRenderer()->GetBuffer( 1 );
 		NiPointer<NiDDBufferImage> bufferImage = NiDynamicCast( NiDDBufferImage, image );
 		IDirectDrawSurface7 *surface;
-		bufferImage->Unknown7C70C0( &surface );
+		bufferImage->GetDDSourceSurface( &surface );
 		DDSURFACEDESC2 desc;
 		desc.dwSize = sizeof( desc );
-		for ( ;; ) {
-			HRESULT result = surface->Lock( NULL, &desc, 0, NULL );
+		HRESULT result;
+		do {
+			result = surface->Lock( NULL, &desc, 0, NULL );
 			if ( result == DDERR_SURFACELOST ) {
 				break;
 			}
-			if ( result == DDERR_WASSTILLDRAWING || result == DDERR_SURFACEBUSY || result == DDERR_SURFACEISOBSCURED ) {
-				continue;
-			}
+		} while ( result == DDERR_WASSTILLDRAWING || result == DDERR_SURFACEBUSY || result == DDERR_SURFACEISOBSCURED );
+		if ( result != DDERR_SURFACELOST ) {
 			surface->Unlock( NULL );
-			break;
 		}
 	}
 
@@ -1936,14 +1940,14 @@ void SetClass::VirtualSlot25( NiCamera *camera, bool clearBackBuffer, bool unkno
 		if ( split ) {
 			if ( !inNebula ) {
 				detachedBackdrops = backdropRoot;
-				unknown98->DetachChild( backdropRoot );
+				rootNode->DetachChild( backdropRoot );
 				camera->SetViewFrustum( NiFrustum( frustum.left, frustum.right, frustum.top, frustum.bottom, 1.0f, backdropDepth ) );
 				camera->SetScene( backdropRoot );
 				camera->Update( time );
 				glowRenderer->RenderPass( camera, true );
 				first = false;
 			}
-			camera->SetScene( unknown98 );
+			camera->SetScene( rootNode );
 			camera->SetViewFrustum( NiFrustum( frustum.left, frustum.right, frustum.top, frustum.bottom, splitDepth, farthest ) );
 			camera->Update( time );
 			glowRenderer->RenderPass( camera, first );
@@ -1970,7 +1974,7 @@ void SetClass::VirtualSlot25( NiCamera *camera, bool clearBackBuffer, bool unkno
 			camera->SetScene( backdropRoot );
 			camera->Update( time );
 			detachedBackdrops = backdropRoot;
-			unknown98->DetachChild( backdropRoot );
+			rootNode->DetachChild( backdropRoot );
 		}
 		camera->GetRenderer()->SetBackgroundColor( fogColor );
 		camera->SetViewPort( wholeScreen );
@@ -1981,7 +1985,7 @@ void SetClass::VirtualSlot25( NiCamera *camera, bool clearBackBuffer, bool unkno
 			camera->Click();
 			ReadRenderStats();
 		}
-		camera->SetScene( unknown98 );
+		camera->SetScene( rootNode );
 		camera->SetViewFrustum( NiFrustum( frustum.left, frustum.right, frustum.top, frustum.bottom, splitDepth, farthest ) );
 		camera->Update( time );
 		camera->Click();
@@ -2003,14 +2007,14 @@ void SetClass::VirtualSlot25( NiCamera *camera, bool clearBackBuffer, bool unkno
 	camera->Update( time );
 	camera->Clear( clearFlags );
 	camera->SetViewPort( savedPort );
-	camera->SetScene( unknown98 );
+	camera->SetScene( rootNode );
 	camera->Update( time );
 	camera->Click();
 	ReadRenderStats();
 
 	// put back what was detached
 	if ( split ) {
-		unknown98->AttachChild( backdropRoot, true );
+		rootNode->AttachChild( backdropRoot, true );
 	}
 	NiTListIterator pos = culledScene.GetHeadPos();
 	while ( pos != NULL ) {
@@ -2038,8 +2042,8 @@ void SetClass::VirtualSlot25( NiCamera *camera, bool clearBackBuffer, bool unkno
 		g_kIconManager.Draw();
 		ReadRenderStats();
 	}
-	if ( unknown3 ) {
-		camera->Unknown7E81B0();
+	if ( swapBuffers ) {
+		camera->SwapBuffers();
 	}
 	camera->SetViewFrustum( savedFrustum );
 }
@@ -2068,7 +2072,7 @@ bool SetClass::AddCameraToSet( CameraObjectClass *camera, char *name_ ) {
 	cameras.Insert( camera );
 	objectTable.AddObject( camera, this );
 	camera->SetContainingSet( this );
-	camera->GetNiCamera()->SetScene( unknown98 );
+	camera->GetNiCamera()->SetScene( rootNode );
 	sceneRoot->AttachChild( camera->GetNode(), true );
 	if ( cameras.GetCount() == 1 ) {
 		camera->SetActive( true );
@@ -2090,14 +2094,14 @@ taken.
 ================
 */
 // FUNCTION: STBC 0x00412b10
-bool SetClass::CreateCamera( float x, float y, float z, float unknown4, float unknown5, float unknown6, float unknown7, char *name_ ) {
+bool SetClass::CreateCamera( float x, float y, float z, float angle, float directionX, float directionY, float directionZ, char *name_ ) {
 	if ( name_ != NULL ) {
 		long id;
 		if ( objectIDs.GetAt( name_, id ) ) {
 			return false;
 		}
 	}
-	CameraObjectClass *camera = CameraObjectClass::Create( x, y, z, unknown4, unknown5, unknown6, unknown7, name_ );
+	CameraObjectClass *camera = CameraObjectClass::Create( x, y, z, angle, directionX, directionY, directionZ, name_ );
 	AddCameraToSet( camera, name_ );
 	g_kIconManager.SetDisplayInfo( camera->GetNiCamera(), 1.0f );
 	return true;
@@ -2115,7 +2119,7 @@ CameraObjectClass *SetClass::GetCamera( char *name_ ) {
 	if ( name_ != NULL ) {
 		long id;
 		if ( objectIDs.GetAt( name_, id ) ) {
-			return cameras.Get( id );
+			return cameras.GetItem( id );
 		}
 	}
 	return NULL;
@@ -2193,7 +2197,7 @@ bool SetClass::SetActiveCamera( char *name_ ) {
 	if ( !objectIDs.GetAt( name_, id ) ) {
 		return false;
 	}
-	CameraObjectClass *camera = cameras.Get( id );
+	CameraObjectClass *camera = cameras.GetItem( id );
 	if ( camera != NULL ) {
 		camera->SetActive( true );
 		CalcIsRendered();
@@ -2381,7 +2385,7 @@ LightObjectClass *SetClass::GetLight( char *name_ ) {
 	if ( name_ != NULL ) {
 		long id;
 		if ( objectIDs.GetAt( name_, id ) ) {
-			return lights.Get( id );
+			return lights.GetItem( id );
 		}
 	}
 	return NULL;
@@ -2396,7 +2400,7 @@ The set's light with the ID; NULL when there is none.
 */
 // FUNCTION: STBC 0x00413510
 LightObjectClass *SetClass::GetLightByID( long id ) {
-	return lights.Get( id );
+	return lights.GetItem( id );
 }
 
 /*
@@ -2482,7 +2486,7 @@ void SetClass::StartPick( NiPoint3 *origin, NiPoint3 *direction, bool boundsOnly
 	pickOrigin = *origin;
 	pickDirection = *direction;
 	pickIndex = 0;
-	unknownD8 = true;
+	picking = true;
 }
 
 /*
@@ -2497,13 +2501,13 @@ fractions of the renderer's width and height, from the active camera.
 void SetClass::StartPick( float x, float y, bool boundsOnly ) {
 	CameraObjectClass *camera = GetActiveCamera();
 	if ( camera == NULL ) {
-		unknownD8 = false;
+		picking = false;
 		return;
 	}
 	NiCamera *niCamera = camera->GetNiCamera();
 	NiRender *renderer = niCamera->GetRenderer();
-	int width = renderer->VirtualSlot19();
-	int height = renderer->VirtualSlot20();
+	int width = renderer->GetBackbufferWidth();
+	int height = renderer->GetBackbufferHeight();
 	long windowX = (long)( x * width );
 	long windowY = (long)( y * height );
 	niCamera->WindowPointToRay( windowX, windowY, pickOrigin, pickDirection );
@@ -2544,7 +2548,7 @@ camera.
 float SetClass::GetDotProductToVector( TGPoint3 vector ) {
 	CameraObjectClass *camera = GetActiveCamera();
 	if ( camera == NULL ) {
-		unknownD8 = false;
+		picking = false;
 		return 0.0f;
 	}
 	NiCamera *niCamera = camera->GetNiCamera();
@@ -2576,7 +2580,7 @@ pick.
 */
 // FUNCTION: STBC 0x00413b80 ?GetPickedObject@SetClass@@QAEPAVObjectClass@@PAPAVRecord@NiPick@@@Z
 ObjectClass *SetClass::GetPickedObject( NiPick::Record **record ) {
-	if ( !unknownD8 ) {
+	if ( !picking ) {
 		return NULL;
 	}
 	int count = objects.GetCount();
@@ -2589,40 +2593,40 @@ ObjectClass *SetClass::GetPickedObject( NiPick::Record **record ) {
 			return object;
 		}
 	}
-	unknownD8 = false;
+	picking = false;
 	return NULL;
 }
 
 /*
 ================
-SetClass::Unknown413C60
+SetClass::ClearUpdatedFlags
 
 Marks every object, camera and light not yet stepped.
 ================
 */
 // FUNCTION: STBC 0x00413c60
-void SetClass::Unknown413C60( void ) {
+void SetClass::ClearUpdatedFlags( void ) {
 	int i;
 	int count = objects.GetCount();
 	ObjectClass **items = objects.GetItems();
 	for ( i = 0; i < count; i++ ) {
-		items[i]->SetUnknown25( false );
+		items[i]->SetUpdated( false );
 	}
 	count = cameras.GetCount();
 	CameraObjectClass **cameraItems = cameras.GetItems();
 	for ( i = 0; i < count; i++ ) {
-		cameraItems[i]->SetUnknown25( false );
+		cameraItems[i]->SetUpdated( false );
 	}
 	count = lights.GetCount();
 	LightObjectClass **lightItems = lights.GetItems();
 	for ( i = 0; i < count; i++ ) {
-		lightItems[i]->SetUnknown25( false );
+		lightItems[i]->SetUpdated( false );
 	}
 }
 
 /*
 ================
-SetClass::Unknown413CB0
+SetClass::UpdateEngineSounds
 
 While this is the rendered set, plays the engine sounds of the four ships
 nearest the active camera (those within 35 of it) and stops the sounds of
@@ -2630,8 +2634,8 @@ the ships that have left that group; any other set stops its sounds.
 ================
 */
 // FUNCTION: STBC 0x00413cb0
-// DRAFT: call set as retail's (AddTail on an empty list, InsertBefore, AddTail after the walk: three NewItem 0x417BF0 calls); left: retail keeps the insertion walk's pos in memory (so GetNext's null test stays at the loop top: one branch more), this and i in other registers
-void SetClass::Unknown413CB0( void ) {
+// DRAFT: complete; the engine sound's name takes ebx where retail keeps ebx at zero and the name in edi (register allocation)
+void SetClass::UpdateEngineSounds( void ) {
 	int i;
 	if ( g_kSetManager.GetRenderedSet() != this ) {
 		for ( i = 0; i < numSounds; i++ ) {
@@ -2649,24 +2653,25 @@ void SetClass::Unknown413CB0( void ) {
 			ObjectClass *object = proximityManager->GetNextObject( iterator );
 			while ( object != NULL ) {
 				ShipClass *ship = (ShipClass *)object;
-				if ( object->IsTypeOf( SHIPCLASS_TYPE ) && ship->GetImpulseEngineSubsystem() != NULL ) {
+				if ( object->IsTypeOf( CT_SHIP ) && ship->GetImpulseEngineSubsystem() != NULL ) {
 					// the list keeps the ships nearest first
 					NiTListIterator pos = nearShips.GetHeadPos();
 					if ( pos == NULL ) {
 						nearShips.AddTail( ship );
 					} else {
-						for ( ;; ) {
+						bool inserted = false;
+						while ( pos != NULL ) {
 							NiTListIterator listed = pos;
 							ShipClass *other = nearShips.GetNext( pos );
 							NiPoint3 otherOffset = other->GetWorldLocation() - camera->GetWorldLocation();
-							if ( ( ship->GetWorldLocation() - camera->GetWorldLocation() ).SqrLength() <= otherOffset.SqrLength() ) {
+							if ( otherOffset.SqrLength() >= ( ship->GetWorldLocation() - camera->GetWorldLocation() ).SqrLength() ) {
 								nearShips.InsertBefore( listed, ship );
+								inserted = true;
 								break;
 							}
-							if ( pos == NULL ) {
-								nearShips.AddTail( ship );
-								break;
-							}
+						}
+						if ( !inserted ) {
+							nearShips.AddTail( ship );
 						}
 					}
 				}
@@ -2705,18 +2710,21 @@ void SetClass::Unknown413CB0( void ) {
 		ShipClass *ship = nearShips.RemoveHead();
 		if ( numSounds < 4 && ship->GetImpulseEngineSubsystem() != NULL ) {
 			ImpulseEngineProperty *property = ship->GetImpulseEngineSubsystem()->GetProperty();
-			if ( property != NULL && property->GetEngineSound() != NULL ) {
-				TGSoundRegion *region = TGSoundRegion::GetRegion( name );
-				if ( region != NULL ) {
-					TGSound *sound = g_kSoundManager.GetSound( property->GetEngineSound() );
-					if ( sound != NULL ) {
-						region->AddSound( sound );
-						sound->AttachToNode( ship->GetNode() );
-						sound->SetLooping( true );
-						sound->SetMinMaxDistance( engineSoundMinDistance, ENGINE_SOUND_RANGE );
-						sounds[numSounds].objectID = ship->GetObjID();
-						sounds[numSounds].soundID = sound->Play( true );
-						numSounds++;
+			if ( property != NULL ) {
+				char *engineSound = property->GetEngineSound();
+				if ( engineSound != NULL ) {
+					TGSoundRegion *region = TGSoundRegion::GetRegion( name );
+					if ( region != NULL ) {
+						TGSound *sound = g_kSoundManager.GetSound( engineSound );
+						if ( sound != NULL ) {
+							region->AddSound( sound );
+							sound->AttachToNode( ship->GetNode() );
+							sound->SetLooping( true );
+							sound->SetMinMaxDistance( engineSoundMinDistance, ENGINE_SOUND_RANGE );
+							sounds[numSounds].objectID = ship->GetObjID();
+							sounds[numSounds].soundID = sound->Play( true );
+							numSounds++;
+						}
 					}
 				}
 			}
@@ -2726,7 +2734,7 @@ void SetClass::Unknown413CB0( void ) {
 
 /*
 ================
-SetClass::Unknown414270
+SetClass::LookAtObject
 
 Turns the active camera to look at the object, from where the camera is
 or, in a place-by-direction mode, from where the mode puts it.
@@ -2734,7 +2742,7 @@ or, in a place-by-direction mode, from where the mode puts it.
 */
 // FUNCTION: STBC 0x00414270
 // PARKED: inline budget: retail expands the first UnitCross's cross product and Length inline and calls its operator/ and zero constructor out of line, and the second UnitCross's constructor, Length, operator/ and the assignment all out of line (a frame 12 bytes larger); this build spends the budget differently
-void SetClass::Unknown414270( ObjectClass *object ) {
+void SetClass::LookAtObject( ObjectClass *object ) {
 	NiBound bound;
 	CameraObjectClass *camera = GetActiveCamera();
 	NiPoint3 target = object->GetNiObject()->GetWorldTranslate();
@@ -2743,7 +2751,7 @@ void SetClass::Unknown414270( ObjectClass *object ) {
 	NiPoint3 position = camera->GetWorldLocation();
 	PlaceByDirectionMode *mode = PlaceByDirectionMode::Cast( camera->GetCurrentCameraMode( true ) );
 	if ( mode != NULL ) {
-		position = mode->Unknown427E50( target );
+		position = mode->GetLookAtPosition( target );
 	}
 	NiPoint3 forward = target - position;
 	forward.Unitize();
@@ -2756,14 +2764,14 @@ void SetClass::Unknown414270( ObjectClass *object ) {
 
 /*
 ================
-SetClass::Unknown4145E0
+SetClass::RenameObject
 
 Moves the ID of the object known as oldName to newName in the name map
 (BaseObjectClass::SetName calls it with the set the object is in).
 ================
 */
 // FUNCTION: STBC 0x004145e0
-void SetClass::Unknown4145E0( char *oldName, char *newName ) {
+void SetClass::RenameObject( char *oldName, char *newName ) {
 	long id;
 	if ( oldName != NULL && objectIDs.GetAt( oldName, id ) ) {
 		objectIDs.RemoveAt( oldName );
@@ -2776,7 +2784,7 @@ void SetClass::Unknown4145E0( char *oldName, char *newName ) {
 
 /*
 ================
-SetClass::WriteToStream
+SetClass::Serialize
 
 Writes the set: its names and flags, the background model, the objects
 (the backdrops by the order of their nodes under the backdrop root), the
@@ -2786,23 +2794,23 @@ needs to put itself together again.
 */
 // FUNCTION: STBC 0x00414750
 // DRAFT: frame and calls as retail's; left: retail lays the objects loop's non-backdrop part after the loop's back edge (the AddTail falls into the increment), and keeps the child in EBX in the backdrop walk where this build keeps pos
-bool SetClass::WriteToStream( TGStream *stream ) {
+bool SetClass::Serialize( TGStream *stream ) {
 	char text[256];
 	int i;
 
-	if ( !TGEventHandlerObject::WriteToStream( stream ) ) {
+	if ( !TGEventHandlerObject::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot11( name );
+	stream->WriteAllocatedString( name );
 	sprintf( text, "Saving set %s\n", name );
 	TGObject::Log( text );
 	stream->WriteBool( objectsLocked );
-	displayName.WriteToStream( stream );
-	stream->VirtualSlot11( backgroundModel );
+	displayName.Serialize( stream );
+	stream->WriteAllocatedString( backgroundModel );
 	if ( backgroundModel != NULL ) {
 		ObjectClass *model = GetObject( "BackgroundModel" );
 		if ( model != NULL ) {
-			model->VirtualSlot64( stream );
+			model->SerializeReplacedTextures( stream );
 		} else {
 			stream->WriteInt( 0 );
 		}
@@ -2818,17 +2826,17 @@ bool SetClass::WriteToStream( TGStream *stream ) {
 		if ( *items == NULL ) {
 			continue;
 		}
-		if ( (*items)->IsTypeOf( BACKDROP_TYPE ) ) {
+		if ( (*items)->IsTypeOf( CT_BACKDROP ) ) {
 			backdrops.AddTail( *items );
 			continue;
 		}
 		if ( (*items)->GetName() != NULL && strcmp( (*items)->GetName(), "BackgroundModel" ) == 0 ) {
 			continue;
 		}
-		if ( !(*items)->IsTypeOf( DAMAGEABLEOBJECT_TYPE ) || ( (DamageableObject *)*items )->GetLODModelName() != NULL ) {
+		if ( !(*items)->IsTypeOf( CT_DAMAGEABLE_OBJECT ) || ( (DamageableObject *)*items )->GetLODModelName() != NULL ) {
 			stream->WriteBool( true );
 			saved++;
-			if ( !(*items)->WriteToStream( stream ) ) {
+			if ( !(*items)->Serialize( stream ) ) {
 				return false;
 			}
 		}
@@ -2848,7 +2856,7 @@ bool SetClass::WriteToStream( TGStream *stream ) {
 					sprintf( text, "Saving backdrop type %s, ID %d\n", backdrop->GetClassName(), backdrop->GetObjID() );
 					TGObject::Log( text );
 					stream->WriteBool( true );
-					if ( !backdrop->WriteToStream( stream ) ) {
+					if ( !backdrop->Serialize( stream ) ) {
 						return false;
 					}
 				}
@@ -2863,9 +2871,9 @@ bool SetClass::WriteToStream( TGStream *stream ) {
 	items = pendingObjects.GetItems();
 	stream->WriteLong( count );
 	for ( i = 0; i < count; i++ ) {
-		if ( !items[i]->IsTypeOf( DAMAGEABLEOBJECT_TYPE ) || ( (DamageableObject *)items[i] )->GetLODModelName() != NULL ) {
+		if ( !items[i]->IsTypeOf( CT_DAMAGEABLE_OBJECT ) || ( (DamageableObject *)items[i] )->GetLODModelName() != NULL ) {
 			stream->WriteBool( true );
-			if ( !items[i]->WriteToStream( stream ) ) {
+			if ( !items[i]->Serialize( stream ) ) {
 				return false;
 			}
 		}
@@ -2877,7 +2885,7 @@ bool SetClass::WriteToStream( TGStream *stream ) {
 	CameraObjectClass **cameraItems = cameras.GetItems();
 	stream->WriteLong( count );
 	for ( i = 0; i < count; i++ ) {
-		if ( !cameraItems[i]->WriteToStream( stream ) ) {
+		if ( !cameraItems[i]->Serialize( stream ) ) {
 			return false;
 		}
 	}
@@ -2888,19 +2896,19 @@ bool SetClass::WriteToStream( TGStream *stream ) {
 	LightObjectClass **lightItems = lights.GetItems();
 	stream->WriteLong( count );
 	for ( i = 0; i < count; i++ ) {
-		if ( !lightItems[i]->WriteToStream( stream ) ) {
+		if ( !lightItems[i]->Serialize( stream ) ) {
 			return false;
 		}
 	}
 
-	stream->VirtualSlot11( regionModule );
-	stream->WriteFloat( unknown90 );
-	stream->WriteFloat( unknown94 );
-	stream->VirtualSlot17( (long)(NiNode *)unknown98 );
-	stream->VirtualSlot17( (long)sceneRoot );
-	stream->VirtualSlot17( (long)effectRoot );
-	stream->VirtualSlot17( (long)backdropRoot );
-	stream->VirtualSlot17( (long)foregroundRoot );
+	stream->WriteAllocatedString( regionModule );
+	stream->WriteFloat( updateInterval );
+	stream->WriteFloat( lastUpdateTime );
+	stream->WritePointer( (long)(NiNode *)rootNode );
+	stream->WritePointer( (long)sceneRoot );
+	stream->WritePointer( (long)effectRoot );
+	stream->WritePointer( (long)backdropRoot );
+	stream->WritePointer( (long)foregroundRoot );
 	stream->WriteBool( wireframe->GetWireframe() );
 	stream->WriteFloat( glowIntensity );
 	stream->WriteFloat( fogColor.r );
@@ -2908,7 +2916,7 @@ bool SetClass::WriteToStream( TGStream *stream ) {
 	stream->WriteFloat( fogColor.b );
 	stream->WriteID( TGObject::GetSavedID( starSphere ) );
 	stream->WriteBool( sceneChanged == true );
-	stream->WriteBool( unknownF1 == true );
+	stream->WriteBool( updateEnabled == true );
 	if ( proximityManager != NULL ) {
 		stream->WriteBool( true );
 		proximityManager->VirtualSlot00( stream );
@@ -2916,7 +2924,7 @@ bool SetClass::WriteToStream( TGStream *stream ) {
 		stream->WriteBool( false );
 	}
 	CameraObjectClass *camera = GetActiveCamera();
-	stream->VirtualSlot11( camera != NULL ? camera->GetName() : NULL );
+	stream->WriteAllocatedString( camera != NULL ? camera->GetName() : NULL );
 	stream->WriteInt( numSounds );
 	for ( i = 0; i < numSounds; i++ ) {
 		stream->WriteID( sounds[i].objectID );
@@ -2927,9 +2935,9 @@ bool SetClass::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-SetClass::ReadFromStream
+SetClass::UnSerialize
 
-Reads what WriteToStream wrote: the name, the objects (each filed by name
+Reads what Serialize wrote: the name, the objects (each filed by name
 and ID as it loads), the new objects, the cameras and the lights, the
 region module, the saved addresses of the nodes (filed in the pointer map
 for the fix-up), the wireframe flag, the glow intensity and fog colour, the
@@ -2938,26 +2946,26 @@ and the sounds. False when an object fails to load.
 ================
 */
 // FUNCTION: STBC 0x00414e90
-bool SetClass::ReadFromStream( TGStream *stream ) {
+bool SetClass::UnSerialize( TGStream *stream ) {
 	char text[256];
 	int i;
 	int count;
 
-	if ( !TGEventHandlerObject::ReadFromStream( stream ) ) {
+	if ( !TGEventHandlerObject::UnSerialize( stream ) ) {
 		return false;
 	}
-	name = stream->VirtualSlot10( -1 );
+	name = stream->ReadAllocatedString( -1 );
 	sprintf( text, "Loading set %s\n", name );
 	TGObject::Log( text );
 	objectsLocked = stream->ReadBool();
-	displayName.ReadFromStream( stream );
-	unknown138 = NULL;
-	unknown134 = 0;
-	backgroundModel = stream->VirtualSlot10( -1 );
+	displayName.UnSerialize( stream );
+	textureReplacements = NULL;
+	numTextureReplacements = 0;
+	backgroundModel = stream->ReadAllocatedString( -1 );
 	if ( backgroundModel != NULL ) {
-		VirtualSlot29( stream );
+		ReadTextureReplacements( stream );
 	}
-	unknown60 = true;
+	sceneUpdatePending = true;
 
 	sprintf( text, "Loading Objects\n" );
 	TGObject::Log( text );
@@ -3023,18 +3031,18 @@ bool SetClass::ReadFromStream( TGStream *stream ) {
 		objectTable.AddObject( light, this );
 	}
 
-	regionModule = stream->VirtualSlot10( -1 );
-	unknown90 = stream->ReadFloat();
-	unknown94 = stream->ReadFloat();
-	long savedAddress = stream->VirtualSlot16();
-	pointerMap.Add( savedAddress, unknown98 );
-	savedAddress = stream->VirtualSlot16();
+	regionModule = stream->ReadAllocatedString( -1 );
+	updateInterval = stream->ReadFloat();
+	lastUpdateTime = stream->ReadFloat();
+	long savedAddress = stream->ReadPointer();
+	pointerMap.Add( savedAddress, rootNode );
+	savedAddress = stream->ReadPointer();
 	pointerMap.Add( savedAddress, sceneRoot );
-	savedAddress = stream->VirtualSlot16();
+	savedAddress = stream->ReadPointer();
 	pointerMap.Add( savedAddress, effectRoot );
-	savedAddress = stream->VirtualSlot16();
+	savedAddress = stream->ReadPointer();
 	pointerMap.Add( savedAddress, backdropRoot );
-	savedAddress = stream->VirtualSlot16();
+	savedAddress = stream->ReadPointer();
 	pointerMap.Add( savedAddress, foregroundRoot );
 	wireframe->SetWireframe( stream->ReadBool() );
 	glowIntensity = stream->ReadFloat();
@@ -3043,7 +3051,7 @@ bool SetClass::ReadFromStream( TGStream *stream ) {
 	fogColor.b = stream->ReadFloat();
 	starSphere = (StarSphere *)stream->ReadID();		// the saved ID until FixUpPointers
 	sceneChanged = stream->ReadBool();
-	unknownF1 = stream->ReadBool();
+	updateEnabled = stream->ReadBool();
 	if ( stream->ReadBool() == true ) {
 		proximityManager = new ProximityManager;
 		while ( stream->ReadBool() == true ) {
@@ -3052,7 +3060,7 @@ bool SetClass::ReadFromStream( TGStream *stream ) {
 	} else {
 		proximityManager = NULL;
 	}
-	activeCameraName = stream->VirtualSlot10( -1 );
+	activeCameraName = stream->ReadAllocatedString( -1 );
 	numSounds = stream->ReadInt();
 	for ( i = 0; i < numSounds; i++ ) {
 		sounds[i].objectID = stream->ReadID();
@@ -3063,22 +3071,22 @@ bool SetClass::ReadFromStream( TGStream *stream ) {
 
 /*
 ================
-SetClass::VirtualSlot29
+SetClass::ReadTextureReplacements
 
-Reads the list of strings at 0x134: the count, then each string's length
-and bytes.
+Reads the background model's texture replacements: the count, then each
+string's length and bytes.
 ================
 */
 // FUNCTION: STBC 0x00415ad0
-bool SetClass::VirtualSlot29( TGStream *stream ) {
-	unknown134 = stream->ReadInt();
-	if ( unknown134 > 0 ) {
-		unknown138 = (char **)malloc( unknown134 * sizeof( char * ) );
+bool SetClass::ReadTextureReplacements( TGStream *stream ) {
+	numTextureReplacements = stream->ReadInt();
+	if ( numTextureReplacements > 0 ) {
+		textureReplacements = (char **)malloc( numTextureReplacements * sizeof( char * ) );
 	}
-	for ( int i = 0; i < unknown134; i++ ) {
+	for ( int i = 0; i < numTextureReplacements; i++ ) {
 		long length = stream->ReadLong();
-		unknown138[i] = (char *)malloc( length );
-		stream->Read( unknown138[i], length );
+		textureReplacements[i] = (char *)malloc( length );
+		stream->Read( textureReplacements[i], length );
 	}
 	return true;
 }
@@ -3165,7 +3173,7 @@ void SetClass::SetFogColor( NiColor *color ) {
 
 /*
 ================
-SetClass::VirtualSlot30
+SetClass::Restore
 
 After the set is loaded: makes the camera named at activeCameraName
 active, brings the scene graph up to date, hands every object, camera and
@@ -3174,15 +3182,15 @@ replacements read with it.
 ================
 */
 // FUNCTION: STBC 0x00415cd0
-void SetClass::VirtualSlot30( void ) {
+void SetClass::Restore( void ) {
 	if ( activeCameraName != NULL ) {
 		SetActiveCamera( activeCameraName );
 		delete [] activeCameraName;
 		activeCameraName = NULL;
 	}
-	unknown98->UpdateEffects();
-	unknown98->UpdateProperties();
-	unknown98->Update( 0.0f );
+	rootNode->UpdateEffects();
+	rootNode->UpdateProperties();
+	rootNode->Update( 0.0f );
 
 	// BUG: redundant: an empty list is built here and destroyed on return without ever being used
 	NiTList<ObjectClass *> unused( 2 );
@@ -3193,7 +3201,7 @@ void SetClass::VirtualSlot30( void ) {
 	for ( i = 0; i < count; i++ ) {
 		if ( items[i] != NULL ) {
 			items[i]->SetContainingSet( this );
-			items[i]->VirtualSlot66();
+			items[i]->Restore();
 		}
 	}
 	count = pendingObjects.GetCount();
@@ -3201,7 +3209,7 @@ void SetClass::VirtualSlot30( void ) {
 	for ( i = 0; i < count; i++ ) {
 		if ( items[i] != NULL ) {
 			items[i]->SetContainingSet( this );
-			items[i]->VirtualSlot66();
+			items[i]->Restore();
 		}
 	}
 	count = cameras.GetCount();
@@ -3225,21 +3233,21 @@ void SetClass::VirtualSlot30( void ) {
 		backgroundModel = NULL;
 		SetBackgroundModel( model, 0.0f, 0.0f, 0.0f );
 		delete [] model;
-		unknown10C = false;
+		splitAllowed = false;
 		// the strings come in pairs: a texture and, after its end, its replacement
 		ObjectClass *background = GetObject( "BackgroundModel" );
-		for ( i = 0; i < unknown134; i++ ) {
-			char *texture = unknown138[i];
+		for ( i = 0; i < numTextureReplacements; i++ ) {
+			char *texture = textureReplacements[i];
 			if ( background != NULL ) {
 				background->ReplaceTexture( texture, texture + strlen( texture ) + 1 );
 			}
-			delete [] unknown138[i];
+			delete [] textureReplacements[i];
 		}
-		if ( unknown138 != NULL ) {
-			delete [] unknown138;
+		if ( textureReplacements != NULL ) {
+			delete [] textureReplacements;
 		}
-		unknown138 = NULL;
-		unknown134 = 0;
+		textureReplacements = NULL;
+		numTextureReplacements = 0;
 	}
 	sceneChanged = true;
 }
@@ -3260,7 +3268,7 @@ PyObject *SetClass_GetClassObjectList( PyObject *self, PyObject *args ) {
 	PyObject *instance = NULL;
 	if ( PyArg_ParseTuple( args, "Oi", &instance, &type ) != -1 ) {
 		SetClass *set = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&set, "SetClass" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&set, "SetClass" );
 		if ( set != NULL ) {
 			int count = 0;
 			BaseObjectClass **objects = set->objectTable.GetObjects( type, &count );
@@ -3299,10 +3307,10 @@ PyObject *SetClass_GetNavPoints( PyObject *self, PyObject *args ) {
 	PyObject *instance = NULL;
 	if ( PyArg_ParseTuple( args, "O", &instance ) != -1 ) {
 		SetClass *set = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&set, "SetClass" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&set, "SetClass" );
 		if ( set != NULL ) {
 			int count = 0;
-			PlacementObject **placements = (PlacementObject **)set->objectTable.GetObjects( PLACEMENTOBJECT_TYPE, &count );
+			PlacementObject **placements = (PlacementObject **)set->objectTable.GetObjects( CT_PLACEMENT, &count );
 			int numNavPoints = 0;
 			int i;
 			for ( i = 0; i < count; i++ ) {

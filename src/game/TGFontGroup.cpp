@@ -29,31 +29,31 @@
 // FUNCTION: STBC 0x00744670 _$E430
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00743e10 _$E45
+// FUNCTION: STBC 0x00743e10 _$E52
 // FUNCTION: STBC 0x00743e20 _$E101
 // FUNCTION: STBC 0x00743e30 _$E56
 // FUNCTION: STBC 0x00743e40 _$E60
 // FUNCTION: STBC 0x00743e50 _$E64
 // FUNCTION: STBC 0x00743e60 _$E68
-// FUNCTION: STBC 0x00743e70 _$E200
+// FUNCTION: STBC 0x00743e70 _$E123
 // FUNCTION: STBC 0x00743e80 _$E75
 // FUNCTION: STBC 0x00743e90 _$E88
-// FUNCTION: STBC 0x00743ea0 _$E205
+// FUNCTION: STBC 0x00743ea0 _$E128
 // FUNCTION: STBC 0x00743eb0 _$E210
 // FUNCTION: STBC 0x00743ec0 _$E214
 // FUNCTION: STBC 0x00743ed0 _$E218
 // FUNCTION: STBC 0x00743ee0 _$E225
-// FUNCTION: STBC 0x00743ef0 _$E267
-// FUNCTION: STBC 0x00743f00 _$E271
-// FUNCTION: STBC 0x00743f10 _$E125
+// FUNCTION: STBC 0x00743ef0 _$E264
+// FUNCTION: STBC 0x00743f00 _$E268
+// FUNCTION: STBC 0x00743f10 _$E133
 // FUNCTION: STBC 0x00743f20 _$E253
-// FUNCTION: STBC 0x00743f30 _$E260
-// FUNCTION: STBC 0x00743f40 _$E283
+// FUNCTION: STBC 0x00743f30 _$E257
+// FUNCTION: STBC 0x00743f40 _$E280
 // FUNCTION: STBC 0x00743f50 _$E287
 // FUNCTION: STBC 0x00743f60 _$E327
 // FUNCTION: STBC 0x00743f70 _$E333
-// FUNCTION: STBC 0x00743f80 _$E275
-// FUNCTION: STBC 0x00743f90 _$E279
+// FUNCTION: STBC 0x00743f80 _$E272
+// FUNCTION: STBC 0x00743f90 _$E276
 // FUNCTION: STBC 0x00743fa0 _$E291
 // FUNCTION: STBC 0x00743fb0 _$E295
 // FUNCTION: STBC 0x00743fc0 _$E299
@@ -62,31 +62,31 @@
 // FUNCTION: STBC 0x00743ff0 _$E311
 // FUNCTION: STBC 0x00744000 _$E315
 // FUNCTION: STBC 0x00744010 _$E319
-// FUNCTION: STBC 0x00744020 _$E130
+// FUNCTION: STBC 0x00744020 _$E138
 // FUNCTION: STBC 0x00744030 _$E323
-// FUNCTION: STBC 0x00744040 _$E135
+// FUNCTION: STBC 0x00744040 _$E143
 // FUNCTION: STBC 0x00744050 _$E337
 // FUNCTION: STBC 0x00744060 _$E341
 // FUNCTION: STBC 0x00744070 _$E345
 // FUNCTION: STBC 0x00744080 _$E349
-// FUNCTION: STBC 0x00744090 _$E144
+// FUNCTION: STBC 0x00744090 _$E152
 // FUNCTION: STBC 0x007440a0 _$E353
 // FUNCTION: STBC 0x007440b0 _$E357
 // FUNCTION: STBC 0x007440c0 _$E361
-// FUNCTION: STBC 0x007440d0 _$E150
-// FUNCTION: STBC 0x007440e0 _$E155
-// FUNCTION: STBC 0x007440f0 _$E165
+// FUNCTION: STBC 0x007440d0 _$E158
+// FUNCTION: STBC 0x007440e0 _$E163
+// FUNCTION: STBC 0x007440f0 _$E173
 // FUNCTION: STBC 0x00744100 _$E365
-// FUNCTION: STBC 0x00744110 _$E170
+// FUNCTION: STBC 0x00744110 _$E178
 // FUNCTION: STBC 0x00744120 _$E369
 // FUNCTION: STBC 0x00744130 _$E373
-// FUNCTION: STBC 0x00744140 _$E175
+// FUNCTION: STBC 0x00744140 _$E183
 // FUNCTION: STBC 0x00744150 _$E377
-// FUNCTION: STBC 0x00744160 _$E160
+// FUNCTION: STBC 0x00744160 _$E168
 // FUNCTION: STBC 0x00744170 _$E381
 // FUNCTION: STBC 0x00744180 _$E385
 // FUNCTION: STBC 0x00744190 _$E93
-// FUNCTION: STBC 0x007441a0 _$E180
+// FUNCTION: STBC 0x007441a0 _$E188
 // FUNCTION: STBC 0x007441b0 _$E389
 // FUNCTION: STBC 0x007441c0 _$E393
 // FUNCTION: STBC 0x007441d0 _$E397
@@ -95,10 +95,10 @@
 // FUNCTION: STBC 0x00744200 _$E409
 // FUNCTION: STBC 0x00744210 _$E413
 // FUNCTION: STBC 0x00744220 _$E417
-// FUNCTION: STBC 0x00744230 _$E185
+// FUNCTION: STBC 0x00744230 _$E193
 // FUNCTION: STBC 0x00744240 _$E421
-// FUNCTION: STBC 0x00744250 _$E190
-// FUNCTION: STBC 0x00744260 _$E195
+// FUNCTION: STBC 0x00744250 _$E198
+// FUNCTION: STBC 0x00744260 _$E203
 
 /*
 ================
@@ -165,7 +165,7 @@ TGFontGroup::GetPyWrapper
 */
 // FUNCTION: STBC 0x00744420
 _object *TGFontGroup::GetPyWrapper( void ) {
-	return PyEmbed::Unknown6F9920( this, "TGFontGroup" );
+	return PyEmbed::NewShadowInstance( this, "TGFontGroup" );
 }
 
 /*
@@ -178,7 +178,7 @@ size, with the metrics and every icon's pixel size scaled to that size.
 */
 // FUNCTION: STBC 0x00744430
 void TGFontGroup::Unknown744430( TGFontGroup *group, float size ) {
-	Unknown72C990( group );
+	CopyTo( group );
 	float scale = size / fontSize;
 	group->fontName = new char[strlen( fontName ) + 1];
 	strcpy( group->fontName, fontName );
@@ -217,17 +217,17 @@ int TGFontGroup::MapChar( int c ) {
 
 /*
 ================
-TGFontGroup::WriteToStream
+TGFontGroup::Serialize
 
 The icon group, then the font's name, size and spacings.
 ================
 */
 // FUNCTION: STBC 0x00744590
-bool TGFontGroup::WriteToStream( TGStream *stream ) {
-	if ( !TGIconGroup::WriteToStream( stream ) ) {
+bool TGFontGroup::Serialize( TGStream *stream ) {
+	if ( !TGIconGroup::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot11( fontName );
+	stream->WriteAllocatedString( fontName );
 	stream->WriteFloat( fontSize );
 	stream->WriteFloat( tabWidth );
 	stream->WriteFloat( spaceWidth );
@@ -239,17 +239,17 @@ bool TGFontGroup::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGFontGroup::ReadFromStream
+TGFontGroup::UnSerialize
 
-Reads what WriteToStream wrote.
+Reads what Serialize wrote.
 ================
 */
 // FUNCTION: STBC 0x00744600
-bool TGFontGroup::ReadFromStream( TGStream *stream ) {
-	if ( !TGIconGroup::ReadFromStream( stream ) ) {
+bool TGFontGroup::UnSerialize( TGStream *stream ) {
+	if ( !TGIconGroup::UnSerialize( stream ) ) {
 		return false;
 	}
-	fontName = stream->VirtualSlot10( -1 );
+	fontName = stream->ReadAllocatedString( -1 );
 	fontSize = stream->ReadFloat();
 	tabWidth = stream->ReadFloat();
 	spaceWidth = stream->ReadFloat();

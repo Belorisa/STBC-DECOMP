@@ -50,14 +50,14 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0054ab50 _$E541
-// FUNCTION: STBC 0x0054ab70 _$E540
+// FUNCTION: STBC 0x0054ab50 _$E542
+// FUNCTION: STBC 0x0054ab70 _$E541
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005479b0 _$E33
-// FUNCTION: STBC 0x005479c0 _$E32
-// FUNCTION: STBC 0x005479d0 _$E37
-// FUNCTION: STBC 0x005479e0 _$E36
+// FUNCTION: STBC 0x005479b0 _$E40
+// FUNCTION: STBC 0x005479c0 _$E39
+// FUNCTION: STBC 0x005479d0 _$E44
+// FUNCTION: STBC 0x005479e0 _$E43
 // FUNCTION: STBC 0x005479f0 _$E48
 // FUNCTION: STBC 0x00547a00 _$E47
 // FUNCTION: STBC 0x00547a10 _$E52
@@ -66,14 +66,14 @@
 // FUNCTION: STBC 0x00547a40 _$E55
 // FUNCTION: STBC 0x00547a50 _$E60
 // FUNCTION: STBC 0x00547a60 _$E59
-// FUNCTION: STBC 0x00547a70 _$E184
-// FUNCTION: STBC 0x00547a80 _$E183
-// FUNCTION: STBC 0x005489c0 _$E126
-// FUNCTION: STBC 0x005489d0 _$E125
-// FUNCTION: STBC 0x005489e0 _$E139
-// FUNCTION: STBC 0x005489f0 _$E138
-// FUNCTION: STBC 0x00548e40 _$E189
-// FUNCTION: STBC 0x00548e50 _$E188
+// FUNCTION: STBC 0x00547a70 _$E82
+// FUNCTION: STBC 0x00547a80 _$E81
+// FUNCTION: STBC 0x005489c0 _$E89
+// FUNCTION: STBC 0x005489d0 _$E88
+// FUNCTION: STBC 0x005489e0 _$E102
+// FUNCTION: STBC 0x005489f0 _$E101
+// FUNCTION: STBC 0x00548e40 _$E107
+// FUNCTION: STBC 0x00548e50 _$E106
 // FUNCTION: STBC 0x00549900 _$E194
 // FUNCTION: STBC 0x00549910 _$E193
 // FUNCTION: STBC 0x00549aa0 _$E198
@@ -86,14 +86,14 @@
 // FUNCTION: STBC 0x0054a460 _$E387
 // FUNCTION: STBC 0x0054a470 _$E392
 // FUNCTION: STBC 0x0054a480 _$E391
-// FUNCTION: STBC 0x0054a490 _$E84
-// FUNCTION: STBC 0x0054a4a0 _$E83
+// FUNCTION: STBC 0x0054a490 _$E112
+// FUNCTION: STBC 0x0054a4a0 _$E111
 // FUNCTION: STBC 0x0054a4b0 _$E276
 // FUNCTION: STBC 0x0054a4c0 _$E275
-// FUNCTION: STBC 0x0054a4d0 _$E283
-// FUNCTION: STBC 0x0054a4e0 _$E282
-// FUNCTION: STBC 0x0054a4f0 _$E287
-// FUNCTION: STBC 0x0054a500 _$E286
+// FUNCTION: STBC 0x0054a4d0 _$E280
+// FUNCTION: STBC 0x0054a4e0 _$E279
+// FUNCTION: STBC 0x0054a4f0 _$E284
+// FUNCTION: STBC 0x0054a500 _$E283
 // FUNCTION: STBC 0x0054a510 _$E291
 // FUNCTION: STBC 0x0054a520 _$E290
 // FUNCTION: STBC 0x0054a530 _$E295
@@ -120,12 +120,12 @@
 // FUNCTION: STBC 0x0054a680 _$E415
 // FUNCTION: STBC 0x0054a690 _$E420
 // FUNCTION: STBC 0x0054a6a0 _$E419
-// FUNCTION: STBC 0x0054a6b0 _$E89
-// FUNCTION: STBC 0x0054a6c0 _$E88
+// FUNCTION: STBC 0x0054a6b0 _$E117
+// FUNCTION: STBC 0x0054a6c0 _$E116
 // FUNCTION: STBC 0x0054a6d0 _$E424
 // FUNCTION: STBC 0x0054a6e0 _$E423
-// FUNCTION: STBC 0x0054a6f0 _$E94
-// FUNCTION: STBC 0x0054a700 _$E93
+// FUNCTION: STBC 0x0054a6f0 _$E122
+// FUNCTION: STBC 0x0054a700 _$E121
 // FUNCTION: STBC 0x0054a710 _$E428
 // FUNCTION: STBC 0x0054a720 _$E427
 // FUNCTION: STBC 0x0054a730 _$E432
@@ -134,42 +134,42 @@
 // FUNCTION: STBC 0x0054a760 _$E435
 // FUNCTION: STBC 0x0054a770 _$E440
 // FUNCTION: STBC 0x0054a780 _$E439
-// FUNCTION: STBC 0x0054a790 _$E103
-// FUNCTION: STBC 0x0054a7a0 _$E102
+// FUNCTION: STBC 0x0054a790 _$E131
+// FUNCTION: STBC 0x0054a7a0 _$E130
 // FUNCTION: STBC 0x0054a7b0 _$E444
 // FUNCTION: STBC 0x0054a7c0 _$E443
 // FUNCTION: STBC 0x0054a7d0 _$E448
 // FUNCTION: STBC 0x0054a7e0 _$E447
 // FUNCTION: STBC 0x0054a7f0 _$E452
 // FUNCTION: STBC 0x0054a800 _$E451
-// FUNCTION: STBC 0x0054a810 _$E109
-// FUNCTION: STBC 0x0054a820 _$E108
-// FUNCTION: STBC 0x0054a830 _$E114
-// FUNCTION: STBC 0x0054a840 _$E113
-// FUNCTION: STBC 0x0054a850 _$E144
-// FUNCTION: STBC 0x0054a860 _$E143
+// FUNCTION: STBC 0x0054a810 _$E137
+// FUNCTION: STBC 0x0054a820 _$E136
+// FUNCTION: STBC 0x0054a830 _$E142
+// FUNCTION: STBC 0x0054a840 _$E141
+// FUNCTION: STBC 0x0054a850 _$E152
+// FUNCTION: STBC 0x0054a860 _$E151
 // FUNCTION: STBC 0x0054a870 _$E456
 // FUNCTION: STBC 0x0054a880 _$E455
-// FUNCTION: STBC 0x0054a890 _$E149
-// FUNCTION: STBC 0x0054a8a0 _$E148
+// FUNCTION: STBC 0x0054a890 _$E157
+// FUNCTION: STBC 0x0054a8a0 _$E156
 // FUNCTION: STBC 0x0054a8b0 _$E460
 // FUNCTION: STBC 0x0054a8c0 _$E459
 // FUNCTION: STBC 0x0054a8d0 _$E464
 // FUNCTION: STBC 0x0054a8e0 _$E463
-// FUNCTION: STBC 0x0054a8f0 _$E154
-// FUNCTION: STBC 0x0054a900 _$E153
+// FUNCTION: STBC 0x0054a8f0 _$E162
+// FUNCTION: STBC 0x0054a900 _$E161
 // FUNCTION: STBC 0x0054a910 _$E468
 // FUNCTION: STBC 0x0054a920 _$E467
-// FUNCTION: STBC 0x0054a930 _$E119
-// FUNCTION: STBC 0x0054a940 _$E118
+// FUNCTION: STBC 0x0054a930 _$E147
+// FUNCTION: STBC 0x0054a940 _$E146
 // FUNCTION: STBC 0x0054a950 _$E472
 // FUNCTION: STBC 0x0054a960 _$E471
 // FUNCTION: STBC 0x0054a970 _$E476
 // FUNCTION: STBC 0x0054a980 _$E475
-// FUNCTION: STBC 0x0054a990 _$E159
-// FUNCTION: STBC 0x0054a9a0 _$E158
-// FUNCTION: STBC 0x0054a9b0 _$E164
-// FUNCTION: STBC 0x0054a9c0 _$E163
+// FUNCTION: STBC 0x0054a990 _$E167
+// FUNCTION: STBC 0x0054a9a0 _$E166
+// FUNCTION: STBC 0x0054a9b0 _$E172
+// FUNCTION: STBC 0x0054a9c0 _$E171
 // FUNCTION: STBC 0x0054a9d0 _$E480
 // FUNCTION: STBC 0x0054a9e0 _$E479
 // FUNCTION: STBC 0x0054a9f0 _$E484
@@ -186,14 +186,14 @@
 // FUNCTION: STBC 0x0054aaa0 _$E503
 // FUNCTION: STBC 0x0054aab0 _$E508
 // FUNCTION: STBC 0x0054aac0 _$E507
-// FUNCTION: STBC 0x0054aad0 _$E169
-// FUNCTION: STBC 0x0054aae0 _$E168
+// FUNCTION: STBC 0x0054aad0 _$E177
+// FUNCTION: STBC 0x0054aae0 _$E176
 // FUNCTION: STBC 0x0054aaf0 _$E512
 // FUNCTION: STBC 0x0054ab00 _$E511
-// FUNCTION: STBC 0x0054ab10 _$E174
-// FUNCTION: STBC 0x0054ab20 _$E173
-// FUNCTION: STBC 0x0054ab30 _$E179
-// FUNCTION: STBC 0x0054ab40 _$E178
+// FUNCTION: STBC 0x0054ab10 _$E182
+// FUNCTION: STBC 0x0054ab20 _$E181
+// FUNCTION: STBC 0x0054ab30 _$E187
+// FUNCTION: STBC 0x0054ab40 _$E186
 // FUNCTION: STBC 0x0054ab80 _$E516
 // FUNCTION: STBC 0x0054ab90 _$E515
 // FUNCTION: STBC 0x0054aba0 _$E521
@@ -239,7 +239,7 @@ The object as a TacWeaponsCtrl; NULL when it is none.
 */
 // FUNCTION: STBC 0x00547ae0
 TacWeaponsCtrl *TacWeaponsCtrl::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( TACWEAPONSCTRL_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_TAC_WEAPONS_CTRL ) ) {
 		return (TacWeaponsCtrl *)object;
 	}
 	return NULL;
@@ -428,7 +428,7 @@ TGUIObject *TacWeaponsCtrl::Unknown548120( char *lcars ) {
 		int i;
 		for ( i = 0; i < torpedoes->GetNumFiringChains() && i < 4; i++ ) {
 			chainNames[i].AssignC( torpedoes->GetFiringChain( i )->GetName() );
-			char *key = chainNames[i].Unknown6F56F0();
+			char *key = chainNames[i].GetCString();
 			if ( subsystems->HasString( key ) ) {
 				chainNames[i] = *subsystems->GetString( key );
 			}
@@ -920,7 +920,7 @@ void TacWeaponsCtrl::SetTractorBeam( void ) {
 	if ( tractors != NULL && toggle != NULL ) {
 		if ( toggle->GetState() == 0 ) {
 			if ( player->GetTarget() != NULL ) {
-				tractors->VirtualSlot34( player->GetTarget(), (NiPoint3 *)&player->GetTargetOffset() );
+				tractors->StartFiringAtTarget( player->GetTarget(), (NiPoint3 *)&player->GetTargetOffset() );
 				return;
 			}
 		} else {
@@ -1397,14 +1397,14 @@ void TacWeaponsCtrl::SetColorBasedOnFlags( void ) {
 
 /*
 ================
-TacWeaponsCtrl::WriteToStream
+TacWeaponsCtrl::Serialize
 
 The window, then the ID of the refresh timer.
 ================
 */
-// FUNCTION: STBC 0x0054a3c0 ?WriteToStream@TacWeaponsCtrl@@UAE_NPAVTGStream@@@Z
-bool TacWeaponsCtrl::WriteToStream( TGStream *stream ) {
-	if ( !STStylizedWindow::WriteToStream( stream ) ) {
+// FUNCTION: STBC 0x0054a3c0 ?Serialize@TacWeaponsCtrl@@UAE_NPAVTGStream@@@Z
+bool TacWeaponsCtrl::Serialize( TGStream *stream ) {
+	if ( !STStylizedWindow::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( timerID );
@@ -1413,15 +1413,15 @@ bool TacWeaponsCtrl::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TacWeaponsCtrl::ReadFromStream
+TacWeaponsCtrl::UnSerialize
 
 The window, then the ID of the refresh timer; the control read is the one
 there is.
 ================
 */
-// FUNCTION: STBC 0x0054a410 ?ReadFromStream@TacWeaponsCtrl@@UAE_NPAVTGStream@@@Z
-bool TacWeaponsCtrl::ReadFromStream( TGStream *stream ) {
-	if ( !STStylizedWindow::ReadFromStream( stream ) ) {
+// FUNCTION: STBC 0x0054a410 ?UnSerialize@TacWeaponsCtrl@@UAE_NPAVTGStream@@@Z
+bool TacWeaponsCtrl::UnSerialize( TGStream *stream ) {
+	if ( !STStylizedWindow::UnSerialize( stream ) ) {
 		return false;
 	}
 	timerID = stream->ReadID();

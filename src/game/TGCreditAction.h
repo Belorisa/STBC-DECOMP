@@ -39,7 +39,7 @@
 class TGPane;
 
 // GetObjType's value for a TGCreditAction.
-#define TGCREDITACTION_TYPE		0x902
+#define CT_TG_CREDIT_ACTION		0x902
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x006b1dd0 ??_GTGCreditAction@@UAEPAXI@Z @game/TGCreditAction
@@ -81,8 +81,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );

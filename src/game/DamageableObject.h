@@ -29,8 +29,15 @@
 
 #include <float.h>
 #include "PhysicsObjectClass.h"
+// LODModel.h comes in before VisibleDamage.h: Game, the first unit on this
+// path, keeps NiTArray<NiPointer<NiImage> >'s vector deleting destructor and
+// pointer destructor (0x407CD0, 0x407D40; LODModel's inline constructors build
+// the glow images) ahead of MetaVolume's (0x407D60, 0x407DD0).
+// Which header on Game's path from NiCamera.h to MetaVolume.h included it is
+// not known; DamageableObject is the class on it that works with LOD models.
+#include "LODModel.h"
 #include "NiTList.h"
-#include "OBBModel.h"
+#include "OBBForest.h"
 #include "TGModelPropertySet.h"
 #include "TimeSliceProcess.h"
 #include "VisibleDamage.h"
@@ -53,7 +60,7 @@ class TGModelProperty;
 extern float	INFINITE_LIFE;
 
 // GetObjType's value for a DamageableObject.
-#define DAMAGEABLEOBJECT_TYPE		0x8007
+#define CT_DAMAGEABLE_OBJECT		0x8007
 
 // Event types, as the SWIG constants of the App module give them.
 #define ET_OBJECT_COLLISION				0x800050
@@ -67,8 +74,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -93,23 +100,30 @@ public:
 	// object's side of the test (a DamageCollisionTest), and the other
 	// object's slot 83 lets the two sides test each other. The parameter
 	// types of slots 84 and 87 are unproven: only their counts are known,
-	// from ret N; slot 84 returns nothing.
-	virtual bool	VirtualSlot80( const NiPoint3 *start, const NiPoint3 *end, NiPoint3 *hitPoint, NiPoint3 *hitNormal, bool ignoreShields );
+	// from ret N; slot 84 returns nothing. Slots 80-84 and 87-89: names
+	// invented, after what they do.
+	// Whether the segment hits the object, and where (name invented).
+	virtual bool	TestLineHit( const NiPoint3 *start, const NiPoint3 *end, NiPoint3 *hitPoint, NiPoint3 *hitNormal, bool ignoreShields );
 	// A WeaponHitEvent for a hit on this object (invented name).
 	WeaponHitEvent *	CreateWeaponHitEvent( const NiPoint3 *point, const NiPoint3 *normal, float damage, float condition, WeaponPayload *payload, TGObject *source, ObjectClass *firingObject );
-	virtual bool	VirtualSlot81( const NiPoint3 *start, const NiPoint3 *end, NiPoint3 *hitPoint, NiPoint3 *hitNormal, float *damage, WeaponPayload *payload, TGObject *source, ObjectClass *firingObject );
-	virtual bool	VirtualSlot82( DamageableObject *other, CollisionRecorder *recorder );
-	virtual bool	VirtualSlot83( CollisionTest *other, CollisionRecorder *recorder );
+	// Takes a weapon's hit at the point TestLineHit found; damage is what is
+	// left of the weapon's damage; true when it is used up (name invented).
+	virtual bool	HandleWeaponHit( const NiPoint3 *start, const NiPoint3 *end, NiPoint3 *hitPoint, NiPoint3 *hitNormal, float *damage, WeaponPayload *payload, TGObject *source, ObjectClass *firingObject );
+	// Whether the two objects' models touch; the recorder takes the contacts
+	// (ProximityManager; name invented).
+	virtual bool	TestCollision( DamageableObject *other, CollisionRecorder *recorder );
+	// This object's side of TestCollision, against the other's (name invented).
+	virtual bool	TestCollisionWith( CollisionTest *other, CollisionRecorder *recorder );
 	// The first of the LOD levels' collision models that is set; NULL when
 	// there is none (invented name).
-	OBBModel *		GetFirstCollisionModel( void );
+	OBBForest *		GetFirstCollisionModel( void );
 	// The first visible damage whose polygonizer is set up; NULL when there
 	// is none (invented name).
-	VisibleDamage *	GetFirstSetUpDamage( void ) {
-		VisibleDamage *found = NULL;
+	Damage *	GetFirstSetUpDamage( void ) {
+		Damage *found = NULL;
 		for ( unsigned int i = 0; i < visibleDamage.GetSize(); i++ ) {
-			VisibleDamage *damage = visibleDamage.GetAt( i );
-			if ( damage != NULL && damage->Unknown4B1B50() ) {
+			Damage *damage = visibleDamage.GetAt( i );
+			if ( damage != NULL && damage->HasVoxelData() ) {
 				found = damage;
 				break;
 			}
@@ -118,48 +132,54 @@ public:
 	}
 	// Whether the point (in the model frame) lies in a filled cell of the
 	// first set-up visible damage; false without one (ShipSubsystem::
-	// UpdateDamagePoint asks it for the subsystem's position).
-	bool			Unknown595440( const NiPoint3 *point );
+	// UpdateDamagePoint asks it for the subsystem's position; name invented).
+	bool			IsPointInsideModel( const NiPoint3 *point );
 	// Takes one hold on a copy of the model: the first shows a clone of the
 	// model (of a LOD node's active child, else its first) lit by its vertex
 	// colours, keeping the model itself in clonedModel (the warp engines
-	// call it as a warp begins).
-	void			Unknown593270( void );
+	// and the cloak call it as they begin; name invented, after
+	// clonedModelCount).
+	void			AddClonedModel( void );
 	// Drops one hold on the cloned model; the last puts the object's own
-	// model back (the warp engines call it as a warp ends).
-	void			Unknown593550( void );
-	// Makes the damage-refresh process of the priority, replacing one of another priority (invented name).
-	void			Unknown593F30( int priority );
-	// The damage-refresh process's function: refreshes the object's damage geometry (invented name).
-	static void		Unknown5927E0( double time, void *data );
+	// model back (the warp engines and the cloak call it as they end; name
+	// invented).
+	void			RemoveClonedModel( void );
+	// Makes the damage-refresh process of the priority, replacing one of another priority (name invented).
+	void			StartRefreshProcess( int priority );
+	// The damage-refresh process's function: refreshes the object's damage geometry (name invented).
+	static void		UpdateRefreshProcess( double time, void *data );
 	// One step of the damage refresh, with the time the step must end by:
 	// without visible damage the process goes; else the full model's
 	// pieces break off (every other step), then the shown LOD level's
 	// damage, the one shown last, and the levels next to the shown one
 	// are rebuilt while time is left. True when a level's damage was
 	// rebuilt; out of time, the process is queued again (priority 1 or 3)
-	// (TODO identity).
-	bool			Unknown592960( double time );
+	// (name invented).
+	bool			RefreshDamageStep( double time );
 	// Breaks the pieces off the full model's damage: each grid other than
-	// the largest with more than 9 cells, then keeps the largest (TODO
-	// identity; the time is unused).
-	void			Unknown592850( double time );
-	// Narrows the damage to its largest grid when it has several (TODO
-	// identity).
-	static void		Unknown592910( VisibleDamage *damage );
-	// Takes the collision the recorder holds with the other object; index
-	// is this object's state in the recorder (0 or 1).
-	virtual void	VirtualSlot84( CollisionRecorder *recorder, DamageableObject *other, int index );
+	// the largest with more than 9 cells, then keeps the largest (name
+	// invented; the time is unused).
+	void			BreakOffPieces( double time );
+	// Narrows the damage to its largest grid when it has several (name
+	// invented).
+	static void		KeepLargestGrid( Damage *damage );
+	// Takes the collision the recorder holds with the other object: pushes
+	// the object back and posts ET_OBJECT_COLLISION; index is this object's
+	// state in the recorder (0 or 1) (name invented).
+	virtual void	ApplyCollision( CollisionRecorder *recorder, DamageableObject *other, int index );
 	virtual void	AddDamage( NiAVObject *, float, float );	// the floats' meanings are open
 	virtual void	SetupProperties( void );
-	virtual void	VirtualSlot87( void );
+	// Called when a refresh split the damage (DamageRefresh, BreakOffPieces);
+	// empty here, ShipClass's destroys the subsystems whose cells are gone
+	// (name invented).
+	virtual void	DamageRefreshed( void );
 	// Slot 88 takes each property of the property set in turn, and slot 89
 	// follows the last one (SetupProperties); ShipClass's slot 88 builds a
-	// subsystem from a subsystem property.
-	// FUNCTION: STBC 0x00591190 ?VirtualSlot88@DamageableObject@@UAEXPAVTGModelProperty@@@Z
-	virtual void	VirtualSlot88( TGModelProperty *property ) {}
-	// FUNCTION: STBC 0x005911a0 ?VirtualSlot89@DamageableObject@@UAEXXZ
-	virtual void	VirtualSlot89( void ) {}
+	// subsystem from a subsystem property. Names invented.
+	// FUNCTION: STBC 0x00591190 ?SetupProperty@DamageableObject@@UAEXPAVTGModelProperty@@@Z
+	virtual void	SetupProperty( TGModelProperty *property ) {}
+	// FUNCTION: STBC 0x005911a0 ?FinishSetupProperties@DamageableObject@@UAEXXZ
+	virtual void	FinishSetupProperties( void ) {}
 
 					DamageableObject( long id );
 					DamageableObject( NiAVObject *object );
@@ -177,19 +197,19 @@ public:
 	void	EnableGlowAlphaMaps( void );
 	bool	CanCollide( DamageableObject * );
 	// Whether the other object touched this one at the last update (invented name).
-	bool	WasTouching( DamageableObject *other ) { return unknown160.FindPos( other->GetObjID() ) != 0; }
+	bool	WasTouching( DamageableObject *other ) { return lastTouchingIDs.FindPos( other->GetObjID() ) != 0; }
 	void	EnableCollisionsWith( DamageableObject *, bool );
 	void	SetCollisionsOn( bool );
 	void	AddObjectDamageVolume( float, float, float, float, float );
 	void	DamageRefresh( bool, bool );
 	// Makes a separate object of one of the damage's grids: the part of the
 	// model the grid covers, thrown off at random or pushed out from the
-	// object (0x591EE0; Unknown592580 calls it; invented name).
+	// object (0x591EE0; RebuildDamage calls it; invented name).
 	void	BreakOffPiece( DamageVoxelGrid *grid, bool pushOut );
 	// Rebuilds the damage; when that split the model into several grids,
 	// keeps the largest and, with breakOff, breaks the others of ten cells
 	// or more off. True when the model split (invented name).
-	bool	Unknown592580( VisibleDamage *damage, bool breakOff, bool pushOut );
+	bool	RebuildDamage( Damage *damage, bool breakOff, bool pushOut );
 	void	AddMetaVolume( MetaVolume *volume );		// invented name
 	// Hands the ships within the splash damage radius their share of the
 	// splash damage, times fraction, through their shields first (invented
@@ -200,7 +220,9 @@ public:
 	void	SendDamageVolumes( int playerID );
 	// Adds a damage volume at the point, in the model's frame (invented name).
 	void	AddDamageVolume( const NiPoint3 &center, float radius, float strength );
-	void	Unknown5952D0( TGEvent *event );
+	// Damage volumes at the points of contact of a collision event
+	// (CollisionEffectHandler; name invented).
+	void	AddCollisionDamage( TGEvent *event );
 	static DamageableObject *	GetObjectByID( SetClass *set, long id );
 	static DamageableObject *	GetObject( SetClass *, char * );
 	static DamageableObject **	GetClassObjects( SetClass *set, int *count );		// invented name
@@ -214,7 +236,7 @@ public:
 	}
 	bool			HasClonedModel( void ) { return clonedModel != NULL; }
 	// The LOD model's name; NULL until the model is set up (invented name).
-	char *			GetLODModelName( void ) { return unknown108; }
+	char *			GetLODModelName( void ) { return lodModelName; }
 	int				GetClonedModelCount( void ) { return clonedModelCount; }
 	void			SetVisibleDamageRadiusModifier( float modifier ) { visibleDamageRadiusModifier = modifier; }
 	void			SetVisibleDamageStrengthModifier( float modifier ) { visibleDamageStrengthModifier = modifier; }
@@ -247,34 +269,38 @@ public:
 protected:
 	void			InitObject( void );		// invented name
 
-	char *			unknown108;			// 0x108 owned; the name of the LOD model, released from g_kLODModelManager
-	NiTArray< NiPointer<OBBModel> >	unknown10C;	// 0x10C the collision models of the LOD levels, built with the LOD model
-	NiTArray<VisibleDamage *>	visibleDamage;	// 0x124 owned (invented name)
-	NiPointer<MetaVolumePool>	unknown13C;	// 0x13C
-	NiAVObject *	unknown140;			// 0x140 the model the damage volumes are expressed in
+	char *			lodModelName;		// 0x108 owned; the name of the LOD model, released from g_kLODModelManager (name invented)
+	NiTArray< NiPointer<OBBForest> >	collisionModels;	// 0x10C the collision models of the LOD levels, built with the LOD model (name invented)
+	NiTArray<Damage *>	visibleDamage;	// 0x124 owned (invented name)
+	NiPointer<MetaVolumePool>	metaVolumePool;	// 0x13C the damage volumes the visible damages share (name invented)
+	NiAVObject *	damageModel;		// 0x140 the model the damage volumes are expressed in (name invented)
 	TGModelPropertySet *	propertySet;	// 0x144 owned
 	NiPointer<NiAVObject>	clonedModel;	// 0x148 NULL when there is none
 	float			lifeTime;			// 0x14C
 	bool			dead;				// 0x150
 	float			splashDamage;		// 0x154
 	float			splashDamageRadius;	// 0x158
-	bool			unknown15C;			// 0x15C true at first
+	bool			breakPiecesNext;	// 0x15C true at first: the next refresh step breaks the full model's pieces off first (name invented)
 	// The list at 0x1C8 holds another type than the other three (its block
-	// destructor is another instantiation). WriteToStream writes the
-	// elements of the lists at 0x178 and 0x190 as IDs; Update moves those of
-	// 0x178 to 0x160 (through NiTList<long>::NewItem, 0x434810).
-	NiTList<long>	unknown160;			// 0x160 object IDs
-	NiTList<long>	unknown178;			// 0x178 object IDs
-	NiTList<long>	unknown190;			// 0x190 the IDs of the objects this one does not collide with (CanCollide)
+	// destructor is another instantiation). Serialize writes the
+	// elements of touchingIDs and noCollisionIDs as IDs; Update moves those
+	// of touchingIDs to lastTouchingIDs (through NiTList<long>::AllocNode,
+	// 0x434810). Names invented.
+	NiTList<long>	lastTouchingIDs;	// 0x160 the objects that touched this one at the last update (WasTouching)
+	NiTList<long>	touchingIDs;		// 0x178 the objects ApplyCollision took a collision with since
+	NiTList<long>	noCollisionIDs;		// 0x190 the objects this one does not collide with (CanCollide)
 	bool			collisionsOn;		// 0x1A8 true at first (SetCollisionsOn)
-	long			unknown1AC;			// 0x1AC the ID of a timer of g_kTimerManager; 0 when there is none
-	int				unknown1B0;			// 0x1B0
-	int				unknown1B4;			// 0x1B4
+	long			removalCheckTimerID;	// 0x1AC the ID of the timer of g_kTimerManager that sends a stand-in its ET_DEAD_OBJECT_REMOVAL_CHECK; 0 when there is none (name invented)
+	int				damageRefreshLevel;	// 0x1B0 a level whose visible damage is refreshed with the shown level's (LODModel's damageRefreshLevel; name invented)
+	int				boxTestDepth;		// 0x1B4 the depth DamageCollisionTest's box test walks the OBB trees to; 0 tests by vertex (LODModel's boxTestDepth; name invented)
 	float			visibleDamageRadiusModifier;	// 0x1B8
 	float			visibleDamageStrengthModifier;	// 0x1BC
 	float			specularKs;			// 0x1C0 1 at first
-	TimeSliceProcess *	unknown1C4;		// 0x1C4 owned
-	NiTList<unsigned int>	unknown1C8;	// 0x1C8
+	TimeSliceProcess *	refreshProcess;		// 0x1C4 owned; the damage-refresh process (StartRefreshProcess; name invented)
+	// A list of voxel grids: the constructors' and the destructor's unwinds
+	// release it through 0x4C4220, NiTList<DamageVoxelGrid *>'s destructor
+	// (MetaVolumePolygonizer's grids).
+	NiTList<DamageVoxelGrid *>	unknown1C8;	// 0x1C8
 	int				clonedModelCount;	// 0x1E0
 
 	static TGEventHandlerTable	classHandlers;		// invented name
@@ -290,7 +316,7 @@ DamageableObject::IsTypeOf
 */
 // FUNCTION: STBC 0x005910f0
 inline bool DamageableObject::IsTypeOf( int type ) {
-	if ( type == DAMAGEABLEOBJECT_TYPE ) {
+	if ( type == CT_DAMAGEABLE_OBJECT ) {
 		return true;
 	}
 	return PhysicsObjectClass::IsTypeOf( type );

@@ -37,10 +37,10 @@
 // FUNCTION: STBC 0x00494b20 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00494b30 _$E66
-// FUNCTION: STBC 0x00494b40 _$E65
-// FUNCTION: STBC 0x00494b50 _$E256
-// FUNCTION: STBC 0x00494b60 _$E255
+// FUNCTION: STBC 0x00494b30 _$E73
+// FUNCTION: STBC 0x00494b40 _$E72
+// FUNCTION: STBC 0x00494b50 _$E166
+// FUNCTION: STBC 0x00494b60 _$E165
 // FUNCTION: STBC 0x00494b70 _$E77
 // FUNCTION: STBC 0x00494b80 _$E76
 // FUNCTION: STBC 0x00494b90 _$E81
@@ -49,44 +49,44 @@
 // FUNCTION: STBC 0x00494bc0 _$E84
 // FUNCTION: STBC 0x00494bd0 _$E89
 // FUNCTION: STBC 0x00494be0 _$E88
-// FUNCTION: STBC 0x00494bf0 _$E206
-// FUNCTION: STBC 0x00494c00 _$E205
-// FUNCTION: STBC 0x00494c30 _$E148
-// FUNCTION: STBC 0x00494c40 _$E147
-// FUNCTION: STBC 0x00494c50 _$E161
-// FUNCTION: STBC 0x00494c60 _$E160
-// FUNCTION: STBC 0x00494c70 _$E211
-// FUNCTION: STBC 0x00494c80 _$E210
-// FUNCTION: STBC 0x00494c90 _$E261
-// FUNCTION: STBC 0x00494ca0 _$E260
-// FUNCTION: STBC 0x00494cb0 _$E215
-// FUNCTION: STBC 0x00494cc0 _$E214
-// FUNCTION: STBC 0x00494cd0 _$E265
-// FUNCTION: STBC 0x00494ce0 _$E264
-// FUNCTION: STBC 0x00494cf0 _$E272
-// FUNCTION: STBC 0x00494d00 _$E271
-// FUNCTION: STBC 0x00494d10 _$E282
-// FUNCTION: STBC 0x00494d20 _$E281
-// FUNCTION: STBC 0x00494d30 _$E286
-// FUNCTION: STBC 0x00494d40 _$E285
-// FUNCTION: STBC 0x00494d50 _$E106
-// FUNCTION: STBC 0x00494d60 _$E105
-// FUNCTION: STBC 0x00494d70 _$E237
-// FUNCTION: STBC 0x00494d80 _$E236
-// FUNCTION: STBC 0x00494d90 _$E244
-// FUNCTION: STBC 0x00494da0 _$E243
-// FUNCTION: STBC 0x00494db0 _$E298
-// FUNCTION: STBC 0x00494dc0 _$E297
+// FUNCTION: STBC 0x00494bf0 _$E104
+// FUNCTION: STBC 0x00494c00 _$E103
+// FUNCTION: STBC 0x00494c30 _$E173
+// FUNCTION: STBC 0x00494c40 _$E172
+// FUNCTION: STBC 0x00494c50 _$E186
+// FUNCTION: STBC 0x00494c60 _$E185
+// FUNCTION: STBC 0x00494c70 _$E109
+// FUNCTION: STBC 0x00494c80 _$E108
+// FUNCTION: STBC 0x00494c90 _$E258
+// FUNCTION: STBC 0x00494ca0 _$E257
+// FUNCTION: STBC 0x00494cb0 _$E113
+// FUNCTION: STBC 0x00494cc0 _$E112
+// FUNCTION: STBC 0x00494cd0 _$E262
+// FUNCTION: STBC 0x00494ce0 _$E261
+// FUNCTION: STBC 0x00494cf0 _$E269
+// FUNCTION: STBC 0x00494d00 _$E268
+// FUNCTION: STBC 0x00494d10 _$E279
+// FUNCTION: STBC 0x00494d20 _$E278
+// FUNCTION: STBC 0x00494d30 _$E283
+// FUNCTION: STBC 0x00494d40 _$E282
+// FUNCTION: STBC 0x00494d50 _$E191
+// FUNCTION: STBC 0x00494d60 _$E190
+// FUNCTION: STBC 0x00494d70 _$E150
+// FUNCTION: STBC 0x00494d80 _$E149
+// FUNCTION: STBC 0x00494d90 _$E154
+// FUNCTION: STBC 0x00494da0 _$E153
+// FUNCTION: STBC 0x00494db0 _$E295
+// FUNCTION: STBC 0x00494dc0 _$E294
 // FUNCTION: STBC 0x00494dd0 _$E302
 // FUNCTION: STBC 0x00494de0 _$E301
 // FUNCTION: STBC 0x00494df0 _$E342
 // FUNCTION: STBC 0x00494e00 _$E341
 // FUNCTION: STBC 0x00494e10 _$E348
 // FUNCTION: STBC 0x00494e20 _$E347
-// FUNCTION: STBC 0x00494e30 _$E290
-// FUNCTION: STBC 0x00494e40 _$E289
-// FUNCTION: STBC 0x00494e50 _$E294
-// FUNCTION: STBC 0x00494e60 _$E293
+// FUNCTION: STBC 0x00494e30 _$E287
+// FUNCTION: STBC 0x00494e40 _$E286
+// FUNCTION: STBC 0x00494e50 _$E291
+// FUNCTION: STBC 0x00494e60 _$E290
 // FUNCTION: STBC 0x00494e70 _$E306
 // FUNCTION: STBC 0x00494e80 _$E305
 // FUNCTION: STBC 0x00494e90 _$E310
@@ -103,12 +103,12 @@
 // FUNCTION: STBC 0x00494f40 _$E329
 // FUNCTION: STBC 0x00494f50 _$E334
 // FUNCTION: STBC 0x00494f60 _$E333
-// FUNCTION: STBC 0x00494f70 _$E111
-// FUNCTION: STBC 0x00494f80 _$E110
+// FUNCTION: STBC 0x00494f70 _$E196
+// FUNCTION: STBC 0x00494f80 _$E195
 // FUNCTION: STBC 0x00494f90 _$E338
 // FUNCTION: STBC 0x00494fa0 _$E337
-// FUNCTION: STBC 0x00494fb0 _$E116
-// FUNCTION: STBC 0x00494fc0 _$E115
+// FUNCTION: STBC 0x00494fb0 _$E201
+// FUNCTION: STBC 0x00494fc0 _$E200
 // FUNCTION: STBC 0x00494fd0 _$E352
 // FUNCTION: STBC 0x00494fe0 _$E351
 // FUNCTION: STBC 0x00494ff0 _$E356
@@ -117,42 +117,42 @@
 // FUNCTION: STBC 0x00495020 _$E359
 // FUNCTION: STBC 0x00495030 _$E364
 // FUNCTION: STBC 0x00495040 _$E363
-// FUNCTION: STBC 0x00495050 _$E125
-// FUNCTION: STBC 0x00495060 _$E124
-// FUNCTION: STBC 0x00495070 _$E248
-// FUNCTION: STBC 0x00495080 _$E247
-// FUNCTION: STBC 0x00495090 _$E252
-// FUNCTION: STBC 0x004950a0 _$E251
+// FUNCTION: STBC 0x00495050 _$E135
+// FUNCTION: STBC 0x00495060 _$E134
+// FUNCTION: STBC 0x00495070 _$E158
+// FUNCTION: STBC 0x00495080 _$E157
+// FUNCTION: STBC 0x00495090 _$E162
+// FUNCTION: STBC 0x004950a0 _$E161
 // FUNCTION: STBC 0x004950b0 _$E368
 // FUNCTION: STBC 0x004950c0 _$E367
-// FUNCTION: STBC 0x004950d0 _$E131
-// FUNCTION: STBC 0x004950e0 _$E130
-// FUNCTION: STBC 0x004950f0 _$E136
-// FUNCTION: STBC 0x00495100 _$E135
-// FUNCTION: STBC 0x00495110 _$E166
-// FUNCTION: STBC 0x00495120 _$E165
+// FUNCTION: STBC 0x004950d0 _$E207
+// FUNCTION: STBC 0x004950e0 _$E206
+// FUNCTION: STBC 0x004950f0 _$E212
+// FUNCTION: STBC 0x00495100 _$E211
+// FUNCTION: STBC 0x00495110 _$E222
+// FUNCTION: STBC 0x00495120 _$E221
 // FUNCTION: STBC 0x00495160 _$E372
 // FUNCTION: STBC 0x00495170 _$E371
-// FUNCTION: STBC 0x00495180 _$E171
-// FUNCTION: STBC 0x00495190 _$E170
+// FUNCTION: STBC 0x00495180 _$E227
+// FUNCTION: STBC 0x00495190 _$E226
 // FUNCTION: STBC 0x004951a0 _$E376
 // FUNCTION: STBC 0x004951b0 _$E375
 // FUNCTION: STBC 0x004951c0 _$E380
 // FUNCTION: STBC 0x004951d0 _$E379
-// FUNCTION: STBC 0x004951e0 _$E176
-// FUNCTION: STBC 0x004951f0 _$E175
+// FUNCTION: STBC 0x004951e0 _$E232
+// FUNCTION: STBC 0x004951f0 _$E231
 // FUNCTION: STBC 0x00495200 _$E384
 // FUNCTION: STBC 0x00495210 _$E383
-// FUNCTION: STBC 0x00495220 _$E141
-// FUNCTION: STBC 0x00495230 _$E140
+// FUNCTION: STBC 0x00495220 _$E217
+// FUNCTION: STBC 0x00495230 _$E216
 // FUNCTION: STBC 0x00495240 _$E388
 // FUNCTION: STBC 0x00495250 _$E387
 // FUNCTION: STBC 0x00495260 _$E392
 // FUNCTION: STBC 0x00495270 _$E391
-// FUNCTION: STBC 0x00495280 _$E181
-// FUNCTION: STBC 0x00495290 _$E180
-// FUNCTION: STBC 0x004952a0 _$E186
-// FUNCTION: STBC 0x004952b0 _$E185
+// FUNCTION: STBC 0x00495280 _$E237
+// FUNCTION: STBC 0x00495290 _$E236
+// FUNCTION: STBC 0x004952a0 _$E242
+// FUNCTION: STBC 0x004952b0 _$E241
 // FUNCTION: STBC 0x004952c0 _$E396
 // FUNCTION: STBC 0x004952d0 _$E395
 // FUNCTION: STBC 0x004952e0 _$E400
@@ -169,14 +169,14 @@
 // FUNCTION: STBC 0x00495390 _$E419
 // FUNCTION: STBC 0x004953a0 _$E424
 // FUNCTION: STBC 0x004953b0 _$E423
-// FUNCTION: STBC 0x004953c0 _$E191
-// FUNCTION: STBC 0x004953d0 _$E190
+// FUNCTION: STBC 0x004953c0 _$E247
+// FUNCTION: STBC 0x004953d0 _$E246
 // FUNCTION: STBC 0x004953e0 _$E428
 // FUNCTION: STBC 0x004953f0 _$E427
-// FUNCTION: STBC 0x00495400 _$E196
-// FUNCTION: STBC 0x00495410 _$E195
-// FUNCTION: STBC 0x00495420 _$E201
-// FUNCTION: STBC 0x00495430 _$E200
+// FUNCTION: STBC 0x00495400 _$E126
+// FUNCTION: STBC 0x00495410 _$E125
+// FUNCTION: STBC 0x00495420 _$E252
+// FUNCTION: STBC 0x00495430 _$E251
 // FUNCTION: STBC 0x00495440 _$E432
 // FUNCTION: STBC 0x00495450 _$E431
 // FUNCTION: STBC 0x00495460 _$E437
@@ -202,7 +202,7 @@ The object as an AsteroidFieldPlacement; NULL when it is none.
 */
 // FUNCTION: STBC 0x00493cc0
 AsteroidFieldPlacement *AsteroidFieldPlacement::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( ASTEROIDFIELDPLACEMENT_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_ASTEROID_FIELD_PLACEMENT ) ) {
 		return (AsteroidFieldPlacement *)object;
 	}
 	return NULL;
@@ -268,7 +268,7 @@ NiNode *AsteroidFieldPlacement::CreateFieldModel( void ) {
 			}
 
 			float ringRadius = (float)sqrt( fieldRadius * fieldRadius - distance * distance );
-			NiLines *circle = Unknown493FD0( ringRadius );
+			NiLines *circle = CreateCircle( ringRadius );
 			NiMatrix3 rotation;
 			switch ( axis ) {
 				case 0:
@@ -293,14 +293,14 @@ NiNode *AsteroidFieldPlacement::CreateFieldModel( void ) {
 
 /*
 ================
-AsteroidFieldPlacement::Unknown493FD0
+AsteroidFieldPlacement::CreateCircle
 
 A circle of the radius in the XY plane, as 40 connected white points.
 ================
 */
 // FUNCTION: STBC 0x00493fd0
 // DRAFT: x87 operand order: in the loop's first sum (the cosine term plus the centre) retail loads the centre first for z and y; this build loads the product first for all three
-NiLines *AsteroidFieldPlacement::Unknown493FD0( float radius ) {
+NiLines *AsteroidFieldPlacement::CreateCircle( float radius ) {
 	NiPoint3 *vertices = new NiPoint3[40];
 	NiPoint3 center = NiPoint3::ZERO;
 	NiPoint3 axis2 = NiPoint3::UNIT_Z;
@@ -342,14 +342,14 @@ void AsteroidFieldPlacement::Update( float time ) {
 
 /*
 ================
-AsteroidFieldPlacement::VirtualSlot68
+AsteroidFieldPlacement::WriteScriptCreate
 
 The lines that make the placement: a comment with its name, and the call
 that creates it, with the model name when it has one.
 ================
 */
 // FUNCTION: STBC 0x00494340
-bool AsteroidFieldPlacement::VirtualSlot68( FILE *file, char *setName ) {
+bool AsteroidFieldPlacement::WriteScriptCreate( FILE *file, char *setName ) {
 	fprintf( file, "\t# Asteroid Field Position \"%s\"\n", name );
 	if ( modelName != NULL ) {
 		fprintf( file, "\tkThis = App.AsteroidFieldPlacement_Create(\"%s\", sSetName, \"%s\")\n", name, modelName );
@@ -361,15 +361,15 @@ bool AsteroidFieldPlacement::VirtualSlot68( FILE *file, char *setName ) {
 
 /*
 ================
-AsteroidFieldPlacement::VirtualSlot69
+AsteroidFieldPlacement::WriteScriptProperties
 
 The lines that give the placement its field's radius, tiles, asteroids and
 size factor, and have the field made.
 ================
 */
 // FUNCTION: STBC 0x004943a0
-bool AsteroidFieldPlacement::VirtualSlot69( FILE *file ) {
-	PlacementObject::VirtualSlot69( file );
+bool AsteroidFieldPlacement::WriteScriptProperties( FILE *file ) {
+	PlacementObject::WriteScriptProperties( file );
 	fprintf( file, "\tkThis.SetFieldRadius(%f)\n", fieldRadius );
 	fprintf( file, "\tkThis.SetNumTilesPerAxis(%d)\n", numTilesPerAxis );
 	fprintf( file, "\tkThis.SetNumAsteroidsPerTile(%d)\n", numAsteroidsPerTile );
@@ -381,12 +381,12 @@ bool AsteroidFieldPlacement::VirtualSlot69( FILE *file ) {
 
 /*
 ================
-AsteroidFieldPlacement::VirtualSlot70
+AsteroidFieldPlacement::WriteScriptEnd
 ================
 */
 // FUNCTION: STBC 0x00494420
-bool AsteroidFieldPlacement::VirtualSlot70( FILE *file ) {
-	PlacementObject::VirtualSlot70( file );
+bool AsteroidFieldPlacement::WriteScriptEnd( FILE *file ) {
+	PlacementObject::WriteScriptEnd( file );
 	return true;
 }
 
@@ -453,7 +453,7 @@ the set.
 // FUNCTION: STBC 0x004945f0
 void AsteroidFieldPlacement::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, ASTEROIDFIELDPLACEMENT_TYPE );
+		set->objectTable.Add( this, CT_ASTEROID_FIELD_PLACEMENT );
 		ObjectClass::AddToSet( set );
 	}
 }
@@ -466,7 +466,7 @@ AsteroidFieldPlacement::RemoveFromSet
 // FUNCTION: STBC 0x00494620
 void AsteroidFieldPlacement::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, ASTEROIDFIELDPLACEMENT_TYPE );
+		set->objectTable.Remove( this, CT_ASTEROID_FIELD_PLACEMENT );
 		ObjectClass::RemoveFromSet( set );
 	}
 }
@@ -484,7 +484,7 @@ AsteroidFieldPlacement *AsteroidFieldPlacement::GetObjectByID( SetClass *set, lo
 	AsteroidFieldPlacement *object = NULL;
 	PlacementList *list;
 	if ( set != NULL && placementsBySet.GetAt( set->GetName(), list ) ) {
-		object = (AsteroidFieldPlacement *)list->Get( id );
+		object = (AsteroidFieldPlacement *)list->GetItem( id );
 	}
 	return object;
 }
@@ -615,12 +615,12 @@ void AsteroidFieldPlacement::SetAsteroidSizeFactor( float factor ) {
 
 /*
 ================
-AsteroidFieldPlacement::WriteToStream
+AsteroidFieldPlacement::Serialize
 ================
 */
 // FUNCTION: STBC 0x004949f0
-bool AsteroidFieldPlacement::WriteToStream( TGStream *stream ) {
-	if ( !PlacementObject::WriteToStream( stream ) ) {
+bool AsteroidFieldPlacement::Serialize( TGStream *stream ) {
+	if ( !PlacementObject::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteFloat( fieldRadius );
@@ -633,12 +633,12 @@ bool AsteroidFieldPlacement::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-AsteroidFieldPlacement::ReadFromStream
+AsteroidFieldPlacement::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00494a50
-bool AsteroidFieldPlacement::ReadFromStream( TGStream *stream ) {
-	if ( !PlacementObject::ReadFromStream( stream ) ) {
+bool AsteroidFieldPlacement::UnSerialize( TGStream *stream ) {
+	if ( !PlacementObject::UnSerialize( stream ) ) {
 		return false;
 	}
 	fieldRadius = stream->ReadFloat();

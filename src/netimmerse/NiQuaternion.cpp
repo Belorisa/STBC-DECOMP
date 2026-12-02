@@ -18,6 +18,7 @@
 // FUNCTION: STBC 0x00816640 _$E21
 
 // DATA: STBC 0x9A2950 ?IDENTITY@NiQuaternion@@2V1@B
+// FUNCTION: STBC 0x008158f0 _$E42
 const NiQuaternion NiQuaternion::IDENTITY( 1.0f, 0.0f, 0.0f, 0.0f );
 
 // DATA: STBC 0x89A748 ?epsilon@NiQuaternion@@2MB
@@ -203,7 +204,7 @@ A rotation too small to have an axis answers no angle about the zero axis.
 */
 // FUNCTION: STBC 0x8161E0
 void NiQuaternion::ToAngleAxis( float &angle, NiPoint3 &axis ) const {
-	float length = (float)sqrt( x * x + y * y + z * z );
+	float length = NiSqrt( x * x + y * y + z * z );
 	if ( length < epsilon ) {
 		angle = 0.0f;
 		axis.x = 0.0f;

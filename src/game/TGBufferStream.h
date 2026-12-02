@@ -30,7 +30,7 @@ public:
 					~TGBufferStream( void );
 
 	// TGStream
-	virtual void	VirtualSlot00( char *fileName, char *mode );
+	virtual void	Open( char *fileName, char *mode );
 	virtual void	Close( void );
 	virtual void	SetWriteMode( int writeMode );
 	virtual int		GetWriteMode( void );
@@ -61,7 +61,7 @@ public:
 	virtual long	ReadID( void );
 	virtual void	WriteID( long id );
 	virtual long	GetPos( void );
-	virtual void	VirtualSlot55( long offset, int origin );
+	virtual void	SetPos( long offset, int origin );
 	virtual int		GetLength( void );
 	virtual bool	Eof( void );
 

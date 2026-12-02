@@ -28,7 +28,7 @@
 #include "NiTList.h"
 #include "NiPointer.h"
 #include "NiObject.h"
-#include "SortedArray.h"
+#include "TGSortedList.h"
 #include "TGModelContainer.h"
 
 class NiImage;
@@ -67,20 +67,21 @@ public:
 	bool	DoIncrementalLoad( void );
 	void	ClearIncrementalLoadQueue( void );
 
-	// Finds or reads the model of the file; the model goes to *model.
-	bool	Unknown6C3440( char *file, char *name, TGAnimNode **model, char *texturePath );
+	// Finds or reads the model of the file; the model goes to *model
+	// (invented name).
+	bool	FindOrLoadModel( char *file, char *name, TGAnimNode **model, char *texturePath );
 
 	// Counts a change on the texture images of every loaded model
-	// (TouchTextureImages); nothing in retail calls it.
-	void	Unknown6C41A0( void );
+	// (TouchTextureImages); nothing in retail calls it (invented name).
+	void	TouchAllTextureImages( void );
 
 	// The save and load of the queue and the loaded entries (invented
 	// names, after the other managers'); nothing in retail calls them.
-	bool	WriteToStream( TGStream *stream );
-	bool	ReadFromStream( TGStream *stream );
+	bool	Serialize( TGStream *stream );
+	bool	UnSerialize( TGStream *stream );
 
-	NiTStringMap<NiPointer<NiImage> >	unknown00;	// 0x00 the images the models' streams share, by file name (NiStream::SetImageMap)
-	SortedArray<TGModelContainer, char *>	entries;	// 0x10 owned, by file
+	NiTStringMap<NiPointer<NiImage> >	sharedImages;	// 0x00 the images the models' streams share, by file name (NiStream::SetImagePalette; invented name)
+	TGSortedList<TGModelContainer, char *>	entries;	// 0x10 owned, by file
 	NiTList<TGModelContainer *>		queue;			// 0x1C entries waiting to be read, owned
 };
 

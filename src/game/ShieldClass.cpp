@@ -23,8 +23,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0056b730 _$E473
-// FUNCTION: STBC 0x0056b750 _$E472
+// FUNCTION: STBC 0x0056b730 _$E474
+// FUNCTION: STBC 0x0056b750 _$E473
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00569f00 _$E32
@@ -43,10 +43,10 @@
 // FUNCTION: STBC 0x00569fb0 _$E461
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0056a400 _$E79
-// FUNCTION: STBC 0x0056a410 _$E78
-// FUNCTION: STBC 0x0056a4d0 _$E291
-// FUNCTION: STBC 0x0056a4e0 _$E290
+// FUNCTION: STBC 0x0056a400 _$E86
+// FUNCTION: STBC 0x0056a410 _$E85
+// FUNCTION: STBC 0x0056a4d0 _$E194
+// FUNCTION: STBC 0x0056a4e0 _$E193
 // FUNCTION: STBC 0x0056af10 _$E90
 // FUNCTION: STBC 0x0056af20 _$E89
 // FUNCTION: STBC 0x0056af30 _$E94
@@ -55,18 +55,18 @@
 // FUNCTION: STBC 0x0056af60 _$E97
 // FUNCTION: STBC 0x0056af70 _$E102
 // FUNCTION: STBC 0x0056af80 _$E101
-// FUNCTION: STBC 0x0056af90 _$E217
-// FUNCTION: STBC 0x0056afa0 _$E216
-// FUNCTION: STBC 0x0056afb0 _$E159
-// FUNCTION: STBC 0x0056afc0 _$E158
-// FUNCTION: STBC 0x0056afd0 _$E172
-// FUNCTION: STBC 0x0056afe0 _$E171
-// FUNCTION: STBC 0x0056aff0 _$E222
-// FUNCTION: STBC 0x0056b000 _$E221
+// FUNCTION: STBC 0x0056af90 _$E119
+// FUNCTION: STBC 0x0056afa0 _$E118
+// FUNCTION: STBC 0x0056afb0 _$E201
+// FUNCTION: STBC 0x0056afc0 _$E200
+// FUNCTION: STBC 0x0056afd0 _$E214
+// FUNCTION: STBC 0x0056afe0 _$E213
+// FUNCTION: STBC 0x0056aff0 _$E124
+// FUNCTION: STBC 0x0056b000 _$E123
 // FUNCTION: STBC 0x0056b010 _$E296
 // FUNCTION: STBC 0x0056b020 _$E295
-// FUNCTION: STBC 0x0056b030 _$E239
-// FUNCTION: STBC 0x0056b040 _$E238
+// FUNCTION: STBC 0x0056b030 _$E141
+// FUNCTION: STBC 0x0056b040 _$E140
 // FUNCTION: STBC 0x0056b050 _$E300
 // FUNCTION: STBC 0x0056b060 _$E299
 // FUNCTION: STBC 0x0056b070 _$E307
@@ -75,24 +75,24 @@
 // FUNCTION: STBC 0x0056b0a0 _$E316
 // FUNCTION: STBC 0x0056b0b0 _$E321
 // FUNCTION: STBC 0x0056b0c0 _$E320
-// FUNCTION: STBC 0x0056b0d0 _$E121
-// FUNCTION: STBC 0x0056b0e0 _$E120
-// FUNCTION: STBC 0x0056b0f0 _$E255
-// FUNCTION: STBC 0x0056b100 _$E254
-// FUNCTION: STBC 0x0056b110 _$E262
-// FUNCTION: STBC 0x0056b120 _$E261
-// FUNCTION: STBC 0x0056b130 _$E266
-// FUNCTION: STBC 0x0056b140 _$E265
-// FUNCTION: STBC 0x0056b150 _$E270
-// FUNCTION: STBC 0x0056b160 _$E269
-// FUNCTION: STBC 0x0056b170 _$E274
-// FUNCTION: STBC 0x0056b180 _$E273
-// FUNCTION: STBC 0x0056b190 _$E280
-// FUNCTION: STBC 0x0056b1a0 _$E279
-// FUNCTION: STBC 0x0056b1b0 _$E226
-// FUNCTION: STBC 0x0056b1c0 _$E225
-// FUNCTION: STBC 0x0056b1d0 _$E230
-// FUNCTION: STBC 0x0056b1e0 _$E229
+// FUNCTION: STBC 0x0056b0d0 _$E219
+// FUNCTION: STBC 0x0056b0e0 _$E218
+// FUNCTION: STBC 0x0056b0f0 _$E158
+// FUNCTION: STBC 0x0056b100 _$E157
+// FUNCTION: STBC 0x0056b110 _$E162
+// FUNCTION: STBC 0x0056b120 _$E161
+// FUNCTION: STBC 0x0056b130 _$E166
+// FUNCTION: STBC 0x0056b140 _$E165
+// FUNCTION: STBC 0x0056b150 _$E173
+// FUNCTION: STBC 0x0056b160 _$E172
+// FUNCTION: STBC 0x0056b170 _$E177
+// FUNCTION: STBC 0x0056b180 _$E176
+// FUNCTION: STBC 0x0056b190 _$E183
+// FUNCTION: STBC 0x0056b1a0 _$E182
+// FUNCTION: STBC 0x0056b1b0 _$E128
+// FUNCTION: STBC 0x0056b1c0 _$E127
+// FUNCTION: STBC 0x0056b1d0 _$E132
+// FUNCTION: STBC 0x0056b1e0 _$E131
 // FUNCTION: STBC 0x0056b1f0 _$E325
 // FUNCTION: STBC 0x0056b200 _$E324
 // FUNCTION: STBC 0x0056b210 _$E329
@@ -109,12 +109,12 @@
 // FUNCTION: STBC 0x0056b2c0 _$E348
 // FUNCTION: STBC 0x0056b2d0 _$E353
 // FUNCTION: STBC 0x0056b2e0 _$E352
-// FUNCTION: STBC 0x0056b2f0 _$E126
-// FUNCTION: STBC 0x0056b300 _$E125
+// FUNCTION: STBC 0x0056b2f0 _$E224
+// FUNCTION: STBC 0x0056b300 _$E223
 // FUNCTION: STBC 0x0056b310 _$E357
 // FUNCTION: STBC 0x0056b320 _$E356
-// FUNCTION: STBC 0x0056b330 _$E131
-// FUNCTION: STBC 0x0056b340 _$E130
+// FUNCTION: STBC 0x0056b330 _$E229
+// FUNCTION: STBC 0x0056b340 _$E228
 // FUNCTION: STBC 0x0056b350 _$E361
 // FUNCTION: STBC 0x0056b360 _$E360
 // FUNCTION: STBC 0x0056b370 _$E365
@@ -123,42 +123,42 @@
 // FUNCTION: STBC 0x0056b3a0 _$E368
 // FUNCTION: STBC 0x0056b3b0 _$E373
 // FUNCTION: STBC 0x0056b3c0 _$E372
-// FUNCTION: STBC 0x0056b3d0 _$E136
-// FUNCTION: STBC 0x0056b3e0 _$E135
+// FUNCTION: STBC 0x0056b3d0 _$E234
+// FUNCTION: STBC 0x0056b3e0 _$E233
 // FUNCTION: STBC 0x0056b3f0 _$E377
 // FUNCTION: STBC 0x0056b400 _$E376
 // FUNCTION: STBC 0x0056b410 _$E381
 // FUNCTION: STBC 0x0056b420 _$E380
 // FUNCTION: STBC 0x0056b430 _$E385
 // FUNCTION: STBC 0x0056b440 _$E384
-// FUNCTION: STBC 0x0056b450 _$E142
-// FUNCTION: STBC 0x0056b460 _$E141
-// FUNCTION: STBC 0x0056b470 _$E147
-// FUNCTION: STBC 0x0056b480 _$E146
-// FUNCTION: STBC 0x0056b490 _$E177
-// FUNCTION: STBC 0x0056b4a0 _$E176
+// FUNCTION: STBC 0x0056b450 _$E240
+// FUNCTION: STBC 0x0056b460 _$E239
+// FUNCTION: STBC 0x0056b470 _$E245
+// FUNCTION: STBC 0x0056b480 _$E244
+// FUNCTION: STBC 0x0056b490 _$E255
+// FUNCTION: STBC 0x0056b4a0 _$E254
 // FUNCTION: STBC 0x0056b4b0 _$E389
 // FUNCTION: STBC 0x0056b4c0 _$E388
-// FUNCTION: STBC 0x0056b4d0 _$E182
-// FUNCTION: STBC 0x0056b4e0 _$E181
+// FUNCTION: STBC 0x0056b4d0 _$E260
+// FUNCTION: STBC 0x0056b4e0 _$E259
 // FUNCTION: STBC 0x0056b4f0 _$E393
 // FUNCTION: STBC 0x0056b500 _$E392
 // FUNCTION: STBC 0x0056b510 _$E397
 // FUNCTION: STBC 0x0056b520 _$E396
-// FUNCTION: STBC 0x0056b530 _$E187
-// FUNCTION: STBC 0x0056b540 _$E186
+// FUNCTION: STBC 0x0056b530 _$E265
+// FUNCTION: STBC 0x0056b540 _$E264
 // FUNCTION: STBC 0x0056b550 _$E401
 // FUNCTION: STBC 0x0056b560 _$E400
-// FUNCTION: STBC 0x0056b570 _$E152
-// FUNCTION: STBC 0x0056b580 _$E151
+// FUNCTION: STBC 0x0056b570 _$E250
+// FUNCTION: STBC 0x0056b580 _$E249
 // FUNCTION: STBC 0x0056b590 _$E405
 // FUNCTION: STBC 0x0056b5a0 _$E404
 // FUNCTION: STBC 0x0056b5b0 _$E409
 // FUNCTION: STBC 0x0056b5c0 _$E408
-// FUNCTION: STBC 0x0056b5d0 _$E192
-// FUNCTION: STBC 0x0056b5e0 _$E191
-// FUNCTION: STBC 0x0056b5f0 _$E197
-// FUNCTION: STBC 0x0056b600 _$E196
+// FUNCTION: STBC 0x0056b5d0 _$E270
+// FUNCTION: STBC 0x0056b5e0 _$E269
+// FUNCTION: STBC 0x0056b5f0 _$E275
+// FUNCTION: STBC 0x0056b600 _$E274
 // FUNCTION: STBC 0x0056b610 _$E413
 // FUNCTION: STBC 0x0056b620 _$E412
 // FUNCTION: STBC 0x0056b630 _$E417
@@ -175,14 +175,14 @@
 // FUNCTION: STBC 0x0056b6e0 _$E436
 // FUNCTION: STBC 0x0056b6f0 _$E441
 // FUNCTION: STBC 0x0056b700 _$E440
-// FUNCTION: STBC 0x0056b710 _$E202
-// FUNCTION: STBC 0x0056b720 _$E201
+// FUNCTION: STBC 0x0056b710 _$E280
+// FUNCTION: STBC 0x0056b720 _$E279
 // FUNCTION: STBC 0x0056b760 _$E445
 // FUNCTION: STBC 0x0056b770 _$E444
-// FUNCTION: STBC 0x0056b780 _$E207
-// FUNCTION: STBC 0x0056b790 _$E206
-// FUNCTION: STBC 0x0056b7a0 _$E212
-// FUNCTION: STBC 0x0056b7b0 _$E211
+// FUNCTION: STBC 0x0056b780 _$E285
+// FUNCTION: STBC 0x0056b790 _$E284
+// FUNCTION: STBC 0x0056b7a0 _$E290
+// FUNCTION: STBC 0x0056b7b0 _$E289
 // FUNCTION: STBC 0x0056b7c0 _$E449
 // FUNCTION: STBC 0x0056b7d0 _$E448
 // FUNCTION: STBC 0x0056b7e0 _$E454
@@ -199,7 +199,7 @@ The object as a ShieldClass; NULL when it is none.
 */
 // FUNCTION: STBC 0x00569fd0
 ShieldClass *ShieldClass::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( SHIELDCLASS_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_SHIELD_SUBSYSTEM ) ) {
 		return (ShieldClass *)object;
 	}
 	return NULL;
@@ -238,7 +238,7 @@ ShieldClass::GetObjType
 */
 // FUNCTION: STBC 0x0056a0b0
 int ShieldClass::GetObjType( void ) {
-	return SHIELDCLASS_TYPE;
+	return CT_SHIELD_SUBSYSTEM;
 }
 
 /*
@@ -493,7 +493,7 @@ bool ShieldClass::IsAnyShieldBreached( void ) {
 
 /*
 ================
-ShieldClass::Unknown56A690
+ShieldClass::GetShieldHitByLine
 
 The shield facing the segment from start to end, world points, first meets:
 the segment is taken into the frame of the ship's box scaled to a unit
@@ -502,7 +502,7 @@ normal on the box's ellipsoid; -1 when the segment misses.
 ================
 */
 // FUNCTION: STBC 0x0056a690
-int ShieldClass::Unknown56A690( const NiPoint3 *start, const NiPoint3 *end ) {
+int ShieldClass::GetShieldHitByLine( const NiPoint3 *start, const NiPoint3 *end ) {
 	ShipClass *ship = parentShip;
 	NiPoint3 offset = ship->GetWorldLocation() - ship->boxCenter;
 	NiPoint3 localStart = ( *start - offset ) * ship->GetNode()->GetWorldRotate();
@@ -522,18 +522,18 @@ int ShieldClass::Unknown56A690( const NiPoint3 *start, const NiPoint3 *end ) {
 		normal.z = hit.z * ship->boxExtent.z;
 		normal.Unitize();
 		NiPoint3 facing = normal + ( hit + hit );
-		return Unknown56A8D0( &facing );
+		return GetShieldForDirection( &facing );
 	}
 	return -1;
 }
 
 /*
 ================
-ShieldClass::Unknown56A8D0
+ShieldClass::GetShieldForDirection
 ================
 */
 // FUNCTION: STBC 0x0056a8d0
-int ShieldClass::Unknown56A8D0( const NiPoint3 *direction ) {
+int ShieldClass::GetShieldForDirection( const NiPoint3 *direction ) {
 	int shield = 0;
 	float axes[3];
 	axes[0] = direction->y;
@@ -685,15 +685,15 @@ void ShieldClass::TurnOn( void ) {
 
 /*
 ================
-ShieldClass::WriteToStream
+ShieldClass::Serialize
 
 Each facing's strength and damage flag, then each watcher between its
 percentage and unknown130's entry.
 ================
 */
 // FUNCTION: STBC 0x0056ab60
-bool ShieldClass::WriteToStream( TGStream *stream ) {
-	if ( !PoweredSubsystem::WriteToStream( stream ) ) {
+bool ShieldClass::Serialize( TGStream *stream ) {
+	if ( !PoweredSubsystem::Serialize( stream ) ) {
 		return false;
 	}
 
@@ -704,7 +704,7 @@ bool ShieldClass::WriteToStream( TGStream *stream ) {
 	}
 	for ( i = 0; i < NUM_SHIELDS + 1; i++ ) {
 		stream->WriteFloat( shieldPercentages[i] );
-		shieldWatchers[i].WriteToStream( stream );
+		shieldWatchers[i].Serialize( stream );
 		stream->WriteFloat( unknown130[i] );
 	}
 	stream->WriteFloat( chargeTime );
@@ -714,15 +714,15 @@ bool ShieldClass::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-ShieldClass::ReadFromStream
+ShieldClass::UnSerialize
 
-Reads what WriteToStream writes, pointing each watcher back at its
+Reads what Serialize writes, pointing each watcher back at its
 percentage.
 ================
 */
 // FUNCTION: STBC 0x0056ac10
-bool ShieldClass::ReadFromStream( TGStream *stream ) {
-	if ( !PoweredSubsystem::ReadFromStream( stream ) ) {
+bool ShieldClass::UnSerialize( TGStream *stream ) {
+	if ( !PoweredSubsystem::UnSerialize( stream ) ) {
 		return false;
 	}
 
@@ -733,7 +733,7 @@ bool ShieldClass::ReadFromStream( TGStream *stream ) {
 	}
 	for ( i = 0; i < NUM_SHIELDS + 1; i++ ) {
 		shieldPercentages[i] = stream->ReadFloat();
-		shieldWatchers[i].ReadFromStream( stream );
+		shieldWatchers[i].UnSerialize( stream );
 		shieldWatchers[i].SetVariable( &shieldPercentages[i] );
 		unknown130[i] = stream->ReadFloat();
 	}
@@ -775,15 +775,15 @@ void ShieldClass::PostFixUp( void ) {
 
 /*
 ================
-ShieldClass::VirtualSlot26
+ShieldClass::WriteNetState
 
 After PoweredSubsystem's state, the strength of each facing, in 255ths of
 its maximum.
 ================
 */
 // FUNCTION: STBC 0x0056ad30
-void ShieldClass::VirtualSlot26( TGStream *stream ) {
-	PoweredSubsystem::VirtualSlot26( stream );
+void ShieldClass::WriteNetState( TGStream *stream ) {
+	PoweredSubsystem::WriteNetState( stream );
 
 	for ( int i = 0; i < NUM_SHIELDS; i++ ) {
 		stream->WriteChar( (char)( GetCurShields( i ) / GetMaxShields( i ) * 255.0f ) );
@@ -793,14 +793,14 @@ void ShieldClass::VirtualSlot26( TGStream *stream ) {
 
 /*
 ================
-ShieldClass::VirtualSlot27
+ShieldClass::ReadNetState
 
-Reads what VirtualSlot26 writes.
+Reads what WriteNetState writes.
 ================
 */
 // FUNCTION: STBC 0x0056ada0
-void ShieldClass::VirtualSlot27( TGStream *stream ) {
-	PoweredSubsystem::VirtualSlot27( stream );
+void ShieldClass::ReadNetState( TGStream *stream ) {
+	PoweredSubsystem::ReadNetState( stream );
 
 	for ( int i = 0; i < NUM_SHIELDS; i++ ) {
 		unsigned char charge = stream->ReadChar();
@@ -811,15 +811,15 @@ void ShieldClass::VirtualSlot27( TGStream *stream ) {
 
 /*
 ================
-ShieldClass::VirtualSlot28
+ShieldClass::WriteUpdateState
 
 After PoweredSubsystem's state, the strength of each facing, as
-VirtualSlot26 writes it.
+WriteNetState writes it.
 ================
 */
 // FUNCTION: STBC 0x0056ae10
-void ShieldClass::VirtualSlot28( TGStream *stream, bool flag ) {
-	PoweredSubsystem::VirtualSlot28( stream, flag );
+void ShieldClass::WriteUpdateState( TGStream *stream, bool playersShip ) {
+	PoweredSubsystem::WriteUpdateState( stream, playersShip );
 
 	for ( int i = 0; i < NUM_SHIELDS; i++ ) {
 		stream->WriteChar( (char)( GetCurShields( i ) / GetMaxShields( i ) * 255.0f ) );
@@ -829,17 +829,17 @@ void ShieldClass::VirtualSlot28( TGStream *stream, bool flag ) {
 
 /*
 ================
-ShieldClass::VirtualSlot29
+ShieldClass::ReadUpdateState
 
-Reads what VirtualSlot28 writes; the strengths are taken only when the
+Reads what WriteUpdateState writes; the strengths are taken only when the
 state is newer than the last one taken.
 ================
 */
 // FUNCTION: STBC 0x0056ae80
 // PARKED: schedule: retail loads the property before the charge read back from the stack, ours after
-void ShieldClass::VirtualSlot29( TGStream *stream, float time ) {
-	float lastTime = unknown84;
-	PoweredSubsystem::VirtualSlot29( stream, time );
+void ShieldClass::ReadUpdateState( TGStream *stream, float time ) {
+	float lastTime = lastStateTime;
+	PoweredSubsystem::ReadUpdateState( stream, time );
 
 	for ( int i = 0; i < NUM_SHIELDS; i++ ) {
 		unsigned char charge = stream->ReadChar();

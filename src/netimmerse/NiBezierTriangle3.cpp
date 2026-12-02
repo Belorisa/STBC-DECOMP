@@ -12,36 +12,36 @@
 // FUNCTION: STBC 0x0083d680 _$E15
 // FUNCTION: STBC 0x0083d690 _$E23
 // FUNCTION: STBC 0x0083d6b0 _$E21
-// FUNCTION: STBC 0x0083d6c0 _$E238
+// FUNCTION: STBC 0x0083d6c0 _$E138
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0083a780 _$E229
-// FUNCTION: STBC 0x0083a7a0 _$E226
-// FUNCTION: STBC 0x0083a770 _$E223
+// FUNCTION: STBC 0x0083a780 _$E128
+// FUNCTION: STBC 0x0083a7a0 _$E125
+// FUNCTION: STBC 0x0083a770 _$E122
 // FUNCTION: STBC 0x0083d6e0 _$E48
 // FUNCTION: STBC 0x0083d6f0 _$E72
 // FUNCTION: STBC 0x0083d700 _$E76
 // FUNCTION: STBC 0x0083d710 _$E80
 // FUNCTION: STBC 0x0083d720 _$E84
-// FUNCTION: STBC 0x0083d730 _$E197
+// FUNCTION: STBC 0x0083d730 _$E99
 // FUNCTION: STBC 0x0083d740 _$E56
 // FUNCTION: STBC 0x0083d750 _$E60
 // FUNCTION: STBC 0x0083d760 _$E64
 // FUNCTION: STBC 0x0083d770 _$E68
-// FUNCTION: STBC 0x0083d780 _$E205
-// FUNCTION: STBC 0x0083d790 _$E211
-// FUNCTION: STBC 0x0083d7a0 _$E215
-// FUNCTION: STBC 0x0083d7f0 _$E219
+// FUNCTION: STBC 0x0083d780 _$E104
+// FUNCTION: STBC 0x0083d790 _$E110
+// FUNCTION: STBC 0x0083d7a0 _$E114
+// FUNCTION: STBC 0x0083d7f0 _$E118
 
 // DATA: STBC 0x9B3120 ?rtti@NiBezierTriangle3@@2VNiRTTI@@B
 const NiRTTI NiBezierTriangle3::rtti( "NiBezierTriangle3", &NiBezierTriangle::rtti );
 
 /*
 ================
-NiBezierTriangle3::Register
+NiBezierTriangle3::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x83A7C0 ?Register@NiBezierTriangle3@@SAHXZ
+// FUNCTION: STBC 0x83A7C0 ?RegisterLoader@NiBezierTriangle3@@SAHXZ
 NiImplementRegister( NiBezierTriangle3 )
 
 /*
@@ -50,8 +50,8 @@ NiBezierTriangle3::NiBezierTriangle3
 ================
 */
 // FUNCTION: STBC 0x83A910 ??0NiBezierTriangle3@@QAE@PAVNiPoint3@@PAVNiPoint2@@PAVNiColorA@@_N@Z
-NiBezierTriangle3::NiBezierTriangle3( NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool unknown08 )
-	: NiBezierTriangle( 3, vertices_, textures_, colors_, unknown08 ) {
+NiBezierTriangle3::NiBezierTriangle3( NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool computeNormals )
+	: NiBezierTriangle( 3, vertices_, textures_, colors_, computeNormals ) {
 }
 
 /*
@@ -60,24 +60,24 @@ NiBezierTriangle3::NiBezierTriangle3
 ================
 */
 // FUNCTION: STBC 0x83A940 ??0NiBezierTriangle3@@QAE@PAGPAVNiPoint3@@PAVNiPoint2@@PAVNiColorA@@_NG@Z
-NiBezierTriangle3::NiBezierTriangle3( unsigned short *unknownE4_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool unknown08, unsigned short unknownD6_ )
-	: NiBezierTriangle( 3, unknownE4_, vertices_, textures_, colors_, unknown08, unknownD6_ ) {
+NiBezierTriangle3::NiBezierTriangle3( unsigned short *ctrlIndex_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool computeNormals, unsigned short ctrlArraySize_ )
+	: NiBezierTriangle( 3, ctrlIndex_, vertices_, textures_, colors_, computeNormals, ctrlArraySize_ ) {
 }
 
 /*
 ================
-NiBezierTriangle3::VirtualSlot46
+NiBezierTriangle3::ExceedsFlatnessTolerance
 
-As NiBezierTriangle2::VirtualSlot46 for the cubic patch: the second
+As NiBezierTriangle2::ExceedsFlatnessTolerance for the cubic patch: the second
 derivative along the segment's side direction, taken at the segment's
-midpoint, scaled by its parameter length squared, against unknownF8 times
+midpoint, scaled by its parameter length squared, against flatnessTolerance times
 that side's squared length. The weights are the second derivatives of the
 cubic Bernstein basis along that direction.
 ================
 */
-// FUNCTION: STBC 0x83A980 ?VirtualSlot46@NiBezierTriangle3@@UAE_NGGGG@Z
+// FUNCTION: STBC 0x83A980 ?ExceedsFlatnessTolerance@NiBezierTriangle3@@UAE_NGGGG@Z
 // The statements are the debug copy's (AnimOnly.exe 0x4E1AE1).
-bool NiBezierTriangle3::VirtualSlot46( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1 ) {
+bool NiBezierTriangle3::ExceedsFlatnessTolerance( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1 ) {
 	unsigned short u = ( u1 + u0 ) >> 1;
 	unsigned short v = ( v1 + v0 ) >> 1;
 	float sideLength;
@@ -86,7 +86,7 @@ bool NiBezierTriangle3::VirtualSlot46( unsigned short u0, unsigned short v0, uns
 	float weight[10];	// the second difference along the side, per control point
 	if ( v0 == v1 ) {
 		// along the first row
-		sideLength = unknown160;
+		sideLength = rowLengthSquared;
 		end = u1;
 		start = u0;
 		float scaledU = u * 6.0f * GRID_STEP;	// (names invented)
@@ -104,7 +104,7 @@ bool NiBezierTriangle3::VirtualSlot46( unsigned short u0, unsigned short v0, uns
 		weight[9] = 0.0f;
 	} else if ( u0 == u1 ) {
 		// along the first column
-		sideLength = unknown164;
+		sideLength = columnLengthSquared;
 		end = v1;
 		start = v0;
 		float scaledU = u0 * 6.0f * GRID_STEP;
@@ -122,7 +122,7 @@ bool NiBezierTriangle3::VirtualSlot46( unsigned short u0, unsigned short v0, uns
 		weight[9] = scaledV;
 	} else {
 		// along the diagonal
-		sideLength = unknown168;
+		sideLength = diagonalLengthSquared;
 		end = v1;
 		start = v0;
 		float scaledU = u * 6.0f * GRID_STEP;
@@ -142,19 +142,19 @@ bool NiBezierTriangle3::VirtualSlot46( unsigned short u0, unsigned short v0, uns
 	float step = ( end - start ) * GRID_STEP;
 
 	NiPoint3 bend;
-	if ( unknownE4 ) {
-		bend = vertices[unknownE4[0]] * weight[0] + vertices[unknownE4[1]] * weight[1] + vertices[unknownE4[2]] * weight[2] +
-			vertices[unknownE4[3]] * weight[3] + vertices[unknownE4[4]] * weight[4] + vertices[unknownE4[5]] * weight[5] +
-			vertices[unknownE4[6]] * weight[6] + vertices[unknownE4[7]] * weight[7] + vertices[unknownE4[8]] * weight[8] +
-			vertices[unknownE4[9]] * weight[9];
+	if ( ctrlIndex ) {
+		bend = ctrlPoint[ctrlIndex[0]] * weight[0] + ctrlPoint[ctrlIndex[1]] * weight[1] + ctrlPoint[ctrlIndex[2]] * weight[2] +
+			ctrlPoint[ctrlIndex[3]] * weight[3] + ctrlPoint[ctrlIndex[4]] * weight[4] + ctrlPoint[ctrlIndex[5]] * weight[5] +
+			ctrlPoint[ctrlIndex[6]] * weight[6] + ctrlPoint[ctrlIndex[7]] * weight[7] + ctrlPoint[ctrlIndex[8]] * weight[8] +
+			ctrlPoint[ctrlIndex[9]] * weight[9];
 	} else {
-		bend = vertices[0] * weight[0] + vertices[1] * weight[1] + vertices[2] * weight[2] +
-			vertices[3] * weight[3] + vertices[4] * weight[4] + vertices[5] * weight[5] +
-			vertices[6] * weight[6] + vertices[7] * weight[7] + vertices[8] * weight[8] +
-			vertices[9] * weight[9];
+		bend = ctrlPoint[0] * weight[0] + ctrlPoint[1] * weight[1] + ctrlPoint[2] * weight[2] +
+			ctrlPoint[3] * weight[3] + ctrlPoint[4] * weight[4] + ctrlPoint[5] * weight[5] +
+			ctrlPoint[6] * weight[6] + ctrlPoint[7] * weight[7] + ctrlPoint[8] * weight[8] +
+			ctrlPoint[9] * weight[9];
 	}
 	float bendLength = bend.x * bend.x + bend.y * bend.y + bend.z * bend.z;	// squared
-	if ( bendLength * step * step > sideLength * unknownF8 ) {
+	if ( bendLength * step * step > sideLength * flatnessTolerance ) {
 		return true;
 	}
 	return false;
@@ -162,7 +162,7 @@ bool NiBezierTriangle3::VirtualSlot46( unsigned short u0, unsigned short v0, uns
 
 /*
 ================
-NiBezierTriangle3::Unknown83B370
+NiBezierTriangle3::CreateTriangle2
 
 Lowers the cubic patch to degree 2: the corners stay, and each edge's
 quadratic point is the one that reproduces the cubic edge's midpoint,
@@ -173,24 +173,24 @@ into fresh sets.
 ================
 */
 // FUNCTION: STBC 0x83B370
-NiBezierTriangle2 *NiBezierTriangle3::Unknown83B370() {
+NiBezierTriangle2 *NiBezierTriangle3::CreateTriangle2() {
 	NiPoint3 *newVertices = new NiPoint3[6];
 	CreateSets();
 
-	if ( unknownE4 ) {
-		newVertices[0] = vertices[unknownE4[0]];
-		newVertices[2] = vertices[unknownE4[3]];
-		newVertices[5] = vertices[unknownE4[9]];
-		newVertices[1] = 0.25f * ( -vertices[unknownE4[0]] + 3.0f * vertices[unknownE4[1]] + 3.0f * vertices[unknownE4[2]] - vertices[unknownE4[3]] );
-		newVertices[3] = 0.25f * ( -vertices[unknownE4[0]] + 3.0f * vertices[unknownE4[4]] + 3.0f * vertices[unknownE4[7]] - vertices[unknownE4[9]] );
-		newVertices[4] = 0.25f * ( -vertices[unknownE4[3]] + 3.0f * vertices[unknownE4[6]] + 3.0f * vertices[unknownE4[8]] - vertices[unknownE4[9]] );
+	if ( ctrlIndex ) {
+		newVertices[0] = ctrlPoint[ctrlIndex[0]];
+		newVertices[2] = ctrlPoint[ctrlIndex[3]];
+		newVertices[5] = ctrlPoint[ctrlIndex[9]];
+		newVertices[1] = 0.25f * ( -ctrlPoint[ctrlIndex[0]] + 3.0f * ctrlPoint[ctrlIndex[1]] + 3.0f * ctrlPoint[ctrlIndex[2]] - ctrlPoint[ctrlIndex[3]] );
+		newVertices[3] = 0.25f * ( -ctrlPoint[ctrlIndex[0]] + 3.0f * ctrlPoint[ctrlIndex[4]] + 3.0f * ctrlPoint[ctrlIndex[7]] - ctrlPoint[ctrlIndex[9]] );
+		newVertices[4] = 0.25f * ( -ctrlPoint[ctrlIndex[3]] + 3.0f * ctrlPoint[ctrlIndex[6]] + 3.0f * ctrlPoint[ctrlIndex[8]] - ctrlPoint[ctrlIndex[9]] );
 	} else {
-		newVertices[0] = vertices[0];
-		newVertices[2] = vertices[3];
-		newVertices[5] = vertices[9];
-		newVertices[1] = 0.25f * ( -vertices[0] + 3.0f * vertices[1] + 3.0f * vertices[2] - vertices[3] );
-		newVertices[3] = 0.25f * ( -vertices[0] + 3.0f * vertices[4] + 3.0f * vertices[7] - vertices[9] );
-		newVertices[4] = 0.25f * ( -vertices[3] + 3.0f * vertices[6] + 3.0f * vertices[8] - vertices[9] );
+		newVertices[0] = ctrlPoint[0];
+		newVertices[2] = ctrlPoint[3];
+		newVertices[5] = ctrlPoint[9];
+		newVertices[1] = 0.25f * ( -ctrlPoint[0] + 3.0f * ctrlPoint[1] + 3.0f * ctrlPoint[2] - ctrlPoint[3] );
+		newVertices[3] = 0.25f * ( -ctrlPoint[0] + 3.0f * ctrlPoint[4] + 3.0f * ctrlPoint[7] - ctrlPoint[9] );
+		newVertices[4] = 0.25f * ( -ctrlPoint[3] + 3.0f * ctrlPoint[6] + 3.0f * ctrlPoint[8] - ctrlPoint[9] );
 	}
 
 	int row;
@@ -198,12 +198,12 @@ NiBezierTriangle2 *NiBezierTriangle3::Unknown83B370() {
 	int index;
 	for ( row = 0; row <= 2; row++ ) {
 		for ( column = 0; column <= 2 - row; column++ ) {
-			VirtualSlot41( column * 0.5f, row * 0.5f );
+			AddVertex( column * 0.5f, row * 0.5f );
 		}
 	}
 
 	NiPoint2 *newTextures;
-	if ( textures ) {
+	if ( ctrlTexture ) {
 		newTextures = new NiPoint2[textureSets * 6];
 		for ( unsigned short set = 0; set < textureSets; set++ ) {
 			for ( row = 0, index = 0; row <= 2; row++ ) {
@@ -218,7 +218,7 @@ NiBezierTriangle2 *NiBezierTriangle3::Unknown83B370() {
 	}
 
 	NiColorA *newColors;
-	if ( colors ) {
+	if ( ctrlColor ) {
 		newColors = new NiColorA[6];
 		for ( row = 0, index = 0; row <= 2; row++ ) {
 			for ( column = 0; column <= 2 - row; column++ ) {
@@ -230,14 +230,14 @@ NiBezierTriangle2 *NiBezierTriangle3::Unknown83B370() {
 		newColors = 0;
 	}
 
-	NiBezierTriangle2 *patch = new NiBezierTriangle2( newVertices, newTextures, newColors, GetUnknown08() );
-	patch->Unknown83A650( textureSets );
+	NiBezierTriangle2 *patch = new NiBezierTriangle2( newVertices, newTextures, newColors, GetComputeNormals() );
+	patch->SetTextureSets( textureSets );
 	return patch;
 }
 
 /*
 ================
-NiBezierTriangle3::Unknown83BFB0
+NiBezierTriangle3::CreateTriangle4
 
 Raises the cubic patch to degree 4: the corners stay, and each quartic
 point is the blend of the cubic's neighbouring points by their
@@ -247,42 +247,42 @@ quartic's control parameters, through slot 41 into fresh sets.
 ================
 */
 // FUNCTION: STBC 0x83BFB0
-NiBezierTriangle4 *NiBezierTriangle3::Unknown83BFB0() {
+NiBezierTriangle4 *NiBezierTriangle3::CreateTriangle4() {
 	NiPoint3 *newVertices = new NiPoint3[15];
 	CreateSets();
 
-	if ( unknownE4 ) {
-		newVertices[0] = vertices[unknownE4[0]];
-		newVertices[4] = vertices[unknownE4[3]];
-		newVertices[14] = vertices[unknownE4[9]];
-		newVertices[1] = 0.25f * ( vertices[unknownE4[0]] + 3.0f * vertices[unknownE4[1]] );
-		newVertices[2] = 0.25f * ( 2.0f * vertices[unknownE4[1]] + 2.0f * vertices[unknownE4[2]] );
-		newVertices[3] = 0.25f * ( 3.0f * vertices[unknownE4[2]] + vertices[unknownE4[3]] );
-		newVertices[5] = 0.25f * ( vertices[unknownE4[0]] + 3.0f * vertices[unknownE4[4]] );
-		newVertices[9] = 0.25f * ( 2.0f * vertices[unknownE4[4]] + 2.0f * vertices[unknownE4[7]] );
-		newVertices[12] = 0.25f * ( 3.0f * vertices[unknownE4[7]] + vertices[unknownE4[9]] );
-		newVertices[8] = 0.25f * ( vertices[unknownE4[3]] + 3.0f * vertices[unknownE4[6]] );
-		newVertices[11] = 0.25f * ( 2.0f * vertices[unknownE4[6]] + 2.0f * vertices[unknownE4[8]] );
-		newVertices[13] = 0.25f * ( 3.0f * vertices[unknownE4[8]] + vertices[unknownE4[9]] );
-		newVertices[6] = 0.25f * ( vertices[unknownE4[4]] + vertices[unknownE4[1]] + 2.0f * vertices[unknownE4[5]] );
-		newVertices[7] = 0.25f * ( 2.0f * vertices[unknownE4[5]] + vertices[unknownE4[2]] + vertices[unknownE4[6]] );
-		newVertices[10] = 0.25f * ( vertices[unknownE4[7]] + 2.0f * vertices[unknownE4[5]] + vertices[unknownE4[8]] );
+	if ( ctrlIndex ) {
+		newVertices[0] = ctrlPoint[ctrlIndex[0]];
+		newVertices[4] = ctrlPoint[ctrlIndex[3]];
+		newVertices[14] = ctrlPoint[ctrlIndex[9]];
+		newVertices[1] = 0.25f * ( ctrlPoint[ctrlIndex[0]] + 3.0f * ctrlPoint[ctrlIndex[1]] );
+		newVertices[2] = 0.25f * ( 2.0f * ctrlPoint[ctrlIndex[1]] + 2.0f * ctrlPoint[ctrlIndex[2]] );
+		newVertices[3] = 0.25f * ( 3.0f * ctrlPoint[ctrlIndex[2]] + ctrlPoint[ctrlIndex[3]] );
+		newVertices[5] = 0.25f * ( ctrlPoint[ctrlIndex[0]] + 3.0f * ctrlPoint[ctrlIndex[4]] );
+		newVertices[9] = 0.25f * ( 2.0f * ctrlPoint[ctrlIndex[4]] + 2.0f * ctrlPoint[ctrlIndex[7]] );
+		newVertices[12] = 0.25f * ( 3.0f * ctrlPoint[ctrlIndex[7]] + ctrlPoint[ctrlIndex[9]] );
+		newVertices[8] = 0.25f * ( ctrlPoint[ctrlIndex[3]] + 3.0f * ctrlPoint[ctrlIndex[6]] );
+		newVertices[11] = 0.25f * ( 2.0f * ctrlPoint[ctrlIndex[6]] + 2.0f * ctrlPoint[ctrlIndex[8]] );
+		newVertices[13] = 0.25f * ( 3.0f * ctrlPoint[ctrlIndex[8]] + ctrlPoint[ctrlIndex[9]] );
+		newVertices[6] = 0.25f * ( ctrlPoint[ctrlIndex[4]] + ctrlPoint[ctrlIndex[1]] + 2.0f * ctrlPoint[ctrlIndex[5]] );
+		newVertices[7] = 0.25f * ( 2.0f * ctrlPoint[ctrlIndex[5]] + ctrlPoint[ctrlIndex[2]] + ctrlPoint[ctrlIndex[6]] );
+		newVertices[10] = 0.25f * ( ctrlPoint[ctrlIndex[7]] + 2.0f * ctrlPoint[ctrlIndex[5]] + ctrlPoint[ctrlIndex[8]] );
 	} else {
-		newVertices[0] = vertices[0];
-		newVertices[4] = vertices[3];
-		newVertices[14] = vertices[9];
-		newVertices[1] = 0.25f * ( vertices[0] + 3.0f * vertices[1] );
-		newVertices[2] = 0.25f * ( 2.0f * vertices[1] + 2.0f * vertices[2] );
-		newVertices[3] = 0.25f * ( 3.0f * vertices[2] + vertices[3] );
-		newVertices[5] = 0.25f * ( vertices[0] + 3.0f * vertices[4] );
-		newVertices[9] = 0.25f * ( 2.0f * vertices[4] + 2.0f * vertices[7] );
-		newVertices[12] = 0.25f * ( 3.0f * vertices[7] + vertices[9] );
-		newVertices[8] = 0.25f * ( vertices[3] + 3.0f * vertices[6] );
-		newVertices[11] = 0.25f * ( 2.0f * vertices[6] + 2.0f * vertices[8] );
-		newVertices[13] = 0.25f * ( 3.0f * vertices[8] + vertices[9] );
-		newVertices[6] = 0.25f * ( vertices[4] + vertices[1] + 2.0f * vertices[5] );
-		newVertices[7] = 0.25f * ( 2.0f * vertices[5] + vertices[2] + vertices[6] );
-		newVertices[10] = 0.25f * ( vertices[7] + 2.0f * vertices[5] + vertices[8] );
+		newVertices[0] = ctrlPoint[0];
+		newVertices[4] = ctrlPoint[3];
+		newVertices[14] = ctrlPoint[9];
+		newVertices[1] = 0.25f * ( ctrlPoint[0] + 3.0f * ctrlPoint[1] );
+		newVertices[2] = 0.25f * ( 2.0f * ctrlPoint[1] + 2.0f * ctrlPoint[2] );
+		newVertices[3] = 0.25f * ( 3.0f * ctrlPoint[2] + ctrlPoint[3] );
+		newVertices[5] = 0.25f * ( ctrlPoint[0] + 3.0f * ctrlPoint[4] );
+		newVertices[9] = 0.25f * ( 2.0f * ctrlPoint[4] + 2.0f * ctrlPoint[7] );
+		newVertices[12] = 0.25f * ( 3.0f * ctrlPoint[7] + ctrlPoint[9] );
+		newVertices[8] = 0.25f * ( ctrlPoint[3] + 3.0f * ctrlPoint[6] );
+		newVertices[11] = 0.25f * ( 2.0f * ctrlPoint[6] + 2.0f * ctrlPoint[8] );
+		newVertices[13] = 0.25f * ( 3.0f * ctrlPoint[8] + ctrlPoint[9] );
+		newVertices[6] = 0.25f * ( ctrlPoint[4] + ctrlPoint[1] + 2.0f * ctrlPoint[5] );
+		newVertices[7] = 0.25f * ( 2.0f * ctrlPoint[5] + ctrlPoint[2] + ctrlPoint[6] );
+		newVertices[10] = 0.25f * ( ctrlPoint[7] + 2.0f * ctrlPoint[5] + ctrlPoint[8] );
 	}
 
 	int row;
@@ -290,12 +290,12 @@ NiBezierTriangle4 *NiBezierTriangle3::Unknown83BFB0() {
 	int index;
 	for ( row = 0; row <= 4; row++ ) {
 		for ( column = 0; column <= 4 - row; column++ ) {
-			VirtualSlot41( column * 0.25f, row * 0.25f );
+			AddVertex( column * 0.25f, row * 0.25f );
 		}
 	}
 
 	NiPoint2 *newTextures;
-	if ( textures ) {
+	if ( ctrlTexture ) {
 		newTextures = new NiPoint2[textureSets * 15];
 		for ( unsigned short set = 0; set < textureSets; set++ ) {
 			for ( row = 0, index = 0; row <= 4; row++ ) {
@@ -310,7 +310,7 @@ NiBezierTriangle4 *NiBezierTriangle3::Unknown83BFB0() {
 	}
 
 	NiColorA *newColors;
-	if ( colors ) {
+	if ( ctrlColor ) {
 		newColors = new NiColorA[15];
 		for ( row = 0, index = 0; row <= 4; row++ ) {
 			for ( column = 0; column <= 4 - row; column++ ) {
@@ -322,8 +322,8 @@ NiBezierTriangle4 *NiBezierTriangle3::Unknown83BFB0() {
 		newColors = 0;
 	}
 
-	NiBezierTriangle4 *patch = new NiBezierTriangle4( newVertices, newTextures, newColors, GetUnknown08() );
-	patch->Unknown83A650( textureSets );
+	NiBezierTriangle4 *patch = new NiBezierTriangle4( newVertices, newTextures, newColors, GetComputeNormals() );
+	patch->SetTextureSets( textureSets );
 	return patch;
 }
 
@@ -349,22 +349,22 @@ NiBezierTriangle3::CopyMembers
 void NiBezierTriangle3::CopyMembers( NiBezierTriangle3 *dest ) {
 	NiBezierTriangle::CopyMembers( dest );
 
-	if ( !dest->unknownE4 ) {
-		dest->Unknown8330E0( dest->level );
+	if ( !dest->ctrlIndex ) {
+		dest->Tessellate( dest->level );
 	}
 }
 
 /*
 ================
-NiBezierTriangle3::CreateObject
+NiBezierTriangle3::CreateFromStream
 
 Creates the patch and loads it.
 ================
 */
 // FUNCTION: STBC 0x83D4D0
-void NiBezierTriangle3::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiBezierTriangle3::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiBezierTriangle3 *triangle = new NiBezierTriangle3;
-	stream.SetLoadRecord( new NiBezierTriangle3LoadRecord );
+	stream.SetLoadRecord( new NiBezierTriangle3::LinkRecord );
 	triangle->LoadBinary( stream );
 	object = triangle;
 }
@@ -373,15 +373,15 @@ void NiBezierTriangle3::CreateObject( NiStream &stream, NiObject *&object ) {
 ================
 NiBezierTriangle3::LoadBinary
 
-Tessellates at the loaded level unless the patch owns unknownE4.
+Tessellates at the loaded level unless the patch owns ctrlIndex.
 ================
 */
 // FUNCTION: STBC 0x83D5F0
 void NiBezierTriangle3::LoadBinary( NiStream &stream ) {
 	NiBezierTriangle::LoadBinary( stream );
 
-	if ( !unknownE4 ) {
-		Unknown8330E0( level );
+	if ( !ctrlIndex ) {
+		Tessellate( level );
 	}
 }
 

@@ -19,12 +19,12 @@
 #include "NiMain.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004abeb0 _$E45
-// FUNCTION: STBC 0x004abec0 _$E44
+// FUNCTION: STBC 0x004abeb0 _$E52
+// FUNCTION: STBC 0x004abec0 _$E51
 // FUNCTION: STBC 0x004ac1e0 _$E65
 // FUNCTION: STBC 0x004ac1f0 _$E64
-// FUNCTION: STBC 0x004ac530 _$E54
-// FUNCTION: STBC 0x004ac540 _$E53
+// FUNCTION: STBC 0x004ac530 _$E61
+// FUNCTION: STBC 0x004ac540 _$E60
 // FUNCTION: STBC 0x004ac580 _$E69
 // FUNCTION: STBC 0x004ac590 _$E68
 // FUNCTION: STBC 0x004ac5a0 _$E73
@@ -33,26 +33,26 @@
 // FUNCTION: STBC 0x004ac5d0 _$E76
 // FUNCTION: STBC 0x004ac5e0 _$E81
 // FUNCTION: STBC 0x004ac5f0 _$E80
-// FUNCTION: STBC 0x004ac600 _$E200
-// FUNCTION: STBC 0x004ac610 _$E199
-// FUNCTION: STBC 0x004ac620 _$E217
-// FUNCTION: STBC 0x004ac630 _$E216
-// FUNCTION: STBC 0x004ac640 _$E224
-// FUNCTION: STBC 0x004ac650 _$E223
-// FUNCTION: STBC 0x004ac750 _$E228
-// FUNCTION: STBC 0x004ac760 _$E227
-// FUNCTION: STBC 0x004ac770 _$E232
-// FUNCTION: STBC 0x004ac780 _$E231
-// FUNCTION: STBC 0x004ac790 _$E205
-// FUNCTION: STBC 0x004ac7a0 _$E204
-// FUNCTION: STBC 0x004ac7b0 _$E209
-// FUNCTION: STBC 0x004ac7c0 _$E208
-// FUNCTION: STBC 0x004ac7d0 _$E100
-// FUNCTION: STBC 0x004ac7e0 _$E99
-// FUNCTION: STBC 0x004ac7f0 _$E125
-// FUNCTION: STBC 0x004ac800 _$E124
-// FUNCTION: STBC 0x004ac810 _$E185
-// FUNCTION: STBC 0x004ac820 _$E184
+// FUNCTION: STBC 0x004ac600 _$E98
+// FUNCTION: STBC 0x004ac610 _$E97
+// FUNCTION: STBC 0x004ac620 _$E120
+// FUNCTION: STBC 0x004ac630 _$E119
+// FUNCTION: STBC 0x004ac640 _$E124
+// FUNCTION: STBC 0x004ac650 _$E123
+// FUNCTION: STBC 0x004ac750 _$E128
+// FUNCTION: STBC 0x004ac760 _$E127
+// FUNCTION: STBC 0x004ac770 _$E132
+// FUNCTION: STBC 0x004ac780 _$E131
+// FUNCTION: STBC 0x004ac790 _$E103
+// FUNCTION: STBC 0x004ac7a0 _$E102
+// FUNCTION: STBC 0x004ac7b0 _$E107
+// FUNCTION: STBC 0x004ac7c0 _$E106
+// FUNCTION: STBC 0x004ac7d0 _$E143
+// FUNCTION: STBC 0x004ac7e0 _$E142
+// FUNCTION: STBC 0x004ac7f0 _$E138
+// FUNCTION: STBC 0x004ac800 _$E137
+// FUNCTION: STBC 0x004ac810 _$E148
+// FUNCTION: STBC 0x004ac820 _$E147
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004aa770 _$E32
@@ -85,23 +85,23 @@ const NiRTTI NiBinaryVoxelData::rtti( "NiBinaryVoxelData", &NiObject::rtti );
 
 /*
 ================
-NiBinaryVoxelData::Register
+NiBinaryVoxelData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x004a56a0 ?Register@NiBinaryVoxelData@@SAHXZ
+// FUNCTION: STBC 0x004a56a0 ?RegisterLoader@NiBinaryVoxelData@@SAHXZ
 NiImplementRegister( NiBinaryVoxelData )
 
 /*
 ================
-NiBinaryVoxelData::CreateObject
+NiBinaryVoxelData::CreateFromStream
 
 Creates the data and loads it.
 ================
 */
 // FUNCTION: STBC 0x004a57f0
-void NiBinaryVoxelData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiBinaryVoxelData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiBinaryVoxelData *data = new NiBinaryVoxelData;
-	stream.SetLoadRecord( new NiObjectLoadRecord );
+	stream.SetLoadRecord( new NiObject::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }
@@ -131,25 +131,25 @@ void NiBinaryVoxelData::LoadBinary( NiStream &stream ) {
 	stream.GetIstr()->Read( &sizeX, sizeof( sizeX ) );
 	stream.GetIstr()->Read( &sizeY, sizeof( sizeY ) );
 	stream.GetIstr()->Read( &sizeZ, sizeof( sizeZ ) );
-	stream.GetIstr()->Read( &unknown10, sizeof( unknown10 ) );
-	stream.GetIstr()->Read( &unknown14, sizeof( unknown14 ) );
-	stream.GetIstr()->Read( &unknown20, sizeof( unknown20 ) );
+	stream.GetIstr()->Read( &cellSize, sizeof( cellSize ) );
+	stream.GetIstr()->Read( &boundMin, sizeof( boundMin ) );
+	stream.GetIstr()->Read( &boundMax, sizeof( boundMax ) );
 
 	int bitBytes = GetCellCount() / 8 + 1;
 	cellBits = new unsigned char[bitBytes];
 	stream.GetIstr()->Read( cellBits, bitBytes );
-	unknown4C[0] = new unsigned char[bitBytes];
-	stream.GetIstr()->Read( unknown4C[0], bitBytes );
-	unknown4C[1] = new unsigned char[bitBytes];
-	stream.GetIstr()->Read( unknown4C[1], bitBytes );
-	unknown4C[2] = new unsigned char[bitBytes];
-	stream.GetIstr()->Read( unknown4C[2], bitBytes );
-	unknown58[0] = new unsigned char[bitBytes];
-	stream.GetIstr()->Read( unknown58[0], bitBytes );
-	unknown58[1] = new unsigned char[bitBytes];
-	stream.GetIstr()->Read( unknown58[1], bitBytes );
-	unknown58[2] = new unsigned char[bitBytes];
-	stream.GetIstr()->Read( unknown58[2], bitBytes );
+	edgeBits[0] = new unsigned char[bitBytes];
+	stream.GetIstr()->Read( edgeBits[0], bitBytes );
+	edgeBits[1] = new unsigned char[bitBytes];
+	stream.GetIstr()->Read( edgeBits[1], bitBytes );
+	edgeBits[2] = new unsigned char[bitBytes];
+	stream.GetIstr()->Read( edgeBits[2], bitBytes );
+	faceBits[0] = new unsigned char[bitBytes];
+	stream.GetIstr()->Read( faceBits[0], bitBytes );
+	faceBits[1] = new unsigned char[bitBytes];
+	stream.GetIstr()->Read( faceBits[1], bitBytes );
+	faceBits[2] = new unsigned char[bitBytes];
+	stream.GetIstr()->Read( faceBits[2], bitBytes );
 
 	stream.GetIstr()->Read( &planeCount, sizeof( planeCount ) );
 	planes = new NiPlane[planeCount];
@@ -161,17 +161,17 @@ void NiBinaryVoxelData::LoadBinary( NiStream &stream ) {
 
 	unsigned int offset;
 	stream.GetIstr()->Read( &offset, sizeof( offset ) );
-	nodes = (VoxelBSPNode *)( block + offset );
+	nodes = (VoxelPackedBsp *)( block + offset );
 	stream.GetIstr()->Read( &offset, sizeof( offset ) );
 	rows = block + offset;
 	stream.GetIstr()->Read( &offset, sizeof( offset ) );
 	surfaceRows = block + offset;
 	stream.GetIstr()->Read( &offset, sizeof( offset ) );
-	slices = (VoxelSlice *)( block + offset );
+	slices = (Slice *)( block + offset );
 	stream.GetIstr()->Read( &offset, sizeof( offset ) );
-	sliceRefs = (VoxelSliceRef *)( block + offset );
+	sliceRefs = (Dim3 *)( block + offset );
 
-	OffsetsToPointers();
+	ConvertToPointers();
 }
 
 /*
@@ -199,24 +199,24 @@ void NiBinaryVoxelData::SaveBinary( NiStream &stream ) {
 	stream.GetOstr()->Write( &sizeX, sizeof( sizeX ) );
 	stream.GetOstr()->Write( &sizeY, sizeof( sizeY ) );
 	stream.GetOstr()->Write( &sizeZ, sizeof( sizeZ ) );
-	stream.GetOstr()->Write( &unknown10, sizeof( unknown10 ) );
-	stream.GetOstr()->Write( &unknown14, sizeof( unknown14 ) );
-	stream.GetOstr()->Write( &unknown20, sizeof( unknown20 ) );
+	stream.GetOstr()->Write( &cellSize, sizeof( cellSize ) );
+	stream.GetOstr()->Write( &boundMin, sizeof( boundMin ) );
+	stream.GetOstr()->Write( &boundMax, sizeof( boundMax ) );
 
 	int bitBytes = GetCellCount() / 8 + 1;
 	stream.GetOstr()->Write( cellBits, bitBytes );
-	stream.GetOstr()->Write( unknown4C[0], bitBytes );
-	stream.GetOstr()->Write( unknown4C[1], bitBytes );
-	stream.GetOstr()->Write( unknown4C[2], bitBytes );
-	stream.GetOstr()->Write( unknown58[0], bitBytes );
-	stream.GetOstr()->Write( unknown58[1], bitBytes );
-	stream.GetOstr()->Write( unknown58[2], bitBytes );
+	stream.GetOstr()->Write( edgeBits[0], bitBytes );
+	stream.GetOstr()->Write( edgeBits[1], bitBytes );
+	stream.GetOstr()->Write( edgeBits[2], bitBytes );
+	stream.GetOstr()->Write( faceBits[0], bitBytes );
+	stream.GetOstr()->Write( faceBits[1], bitBytes );
+	stream.GetOstr()->Write( faceBits[2], bitBytes );
 
 	stream.GetOstr()->Write( &planeCount, sizeof( planeCount ) );
 	stream.GetOstr()->Write( planes, planeCount * sizeof( NiPlane ) );
 
 	stream.GetOstr()->Write( &blockSize, sizeof( blockSize ) );
-	PointersToOffsets();
+	ConvertToOffsets();
 	stream.GetOstr()->Write( block, blockSize );
 
 	unsigned int offset;
@@ -231,7 +231,7 @@ void NiBinaryVoxelData::SaveBinary( NiStream &stream ) {
 	offset = (char *)sliceRefs - block;
 	stream.GetOstr()->Write( &offset, sizeof( offset ) );
 
-	OffsetsToPointers();
+	ConvertToPointers();
 }
 
 /*
@@ -256,13 +256,13 @@ bool NiBinaryVoxelData::IsEqual( NiObject *object ) {
 
 /*
 ================
-VoxelBSPNode::IsInside
+NiBinaryVoxelData::VoxelPackedBsp::IsInside
 
 Walks down to the side of each plane the point lies on.
 ================
 */
 // FUNCTION: STBC 0x004a5cf0
-bool VoxelBSPNode::IsInside( VoxelBSPNode *nodes, NiPlane *planes, const NiPoint3 &point ) {
+bool NiBinaryVoxelData::VoxelPackedBsp::IsInside( VoxelPackedBsp *nodes, NiPlane *planes, const NiPoint3 &point ) {
 	float distance = planes[plane].Distance( point );
 	if ( front != 0 && back != 0 ) {
 		if ( distance > 0.0f ) {
@@ -288,7 +288,7 @@ bool VoxelBSPNode::IsInside( VoxelBSPNode *nodes, NiPlane *planes, const NiPoint
 
 /*
 ================
-VoxelBSPNode::IsSegmentInside
+NiBinaryVoxelData::VoxelPackedBsp::IsSegmentInside
 
 A segment wholly on one side of the plane goes down that side; one that
 crosses it is split where it crosses, and each part goes down its side.
@@ -296,7 +296,7 @@ crosses it is split where it crosses, and each part goes down its side.
 */
 // FUNCTION: STBC 0x004a5dc0
 // PARKED: x87 order in the crossing's t: retail sums the numerator's dot as z, x, y (this build z, y, x); named numerator/toStart, operator*, normal.Dot( toStart ), a const splitter and onPlane as c * n change nothing
-bool VoxelBSPNode::IsSegmentInside( VoxelBSPNode *nodes, NiPlane *planes, const NiPoint3 *start, const NiPoint3 *end ) {
+bool NiBinaryVoxelData::VoxelPackedBsp::IsSegmentInside( VoxelPackedBsp *nodes, NiPlane *planes, const NiPoint3 *start, const NiPoint3 *end ) {
 	NiPlane &splitter = planes[plane];
 	float startDistance = splitter.Distance( *start );
 	float endDistance = splitter.Distance( *end );
@@ -350,7 +350,7 @@ bool VoxelBSPNode::IsSegmentInside( VoxelBSPNode *nodes, NiPlane *planes, const 
 
 /*
 ================
-VoxelBSPNode::IsTriangleInside
+NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside
 
 A triangle wholly on one side of the plane goes down that side; one that
 crosses it is cut along the plane into a front and a back polygon of
@@ -359,8 +359,8 @@ side as one or two triangles.
 ================
 */
 // FUNCTION: STBC 0x004a6090
-// DRAFT: inline set and frame: retail (frame 0xB0) keeps this in EBX, expands the first edge's vector math and calls NiPoint3's constructor, operators and Dot out of line for the second and third edges; this build expands differently and spills this; the control flow follows retail's
-bool VoxelBSPNode::IsTriangleInside( VoxelBSPNode *nodes, NiPlane *planes, const NiPoint3 *point0, const NiPoint3 *point1, const NiPoint3 *point2 ) {
+// DRAFT: inline budget: retail expands the first crossing's direction constructor (ours' share 46, needs 47) and the third edge's first back copy (ours has 16 left there, needs 57); retail's back == 0 return jumps to the final return true; onPlane's product temporaries sit in other frame slots
+bool NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside( VoxelPackedBsp *nodes, NiPlane *planes, const NiPoint3 *point0, const NiPoint3 *point1, const NiPoint3 *point2 ) {
 	NiPlane &splitter = planes[plane];
 	float distance0 = splitter.Distance( *point0 );
 	float distance1 = splitter.Distance( *point1 );
@@ -383,9 +383,10 @@ bool VoxelBSPNode::IsTriangleInside( VoxelBSPNode *nodes, NiPlane *planes, const
 		return true;
 	}
 
-	NiPoint3 onPlane = splitter.GetNormal() * splitter.GetConstant();
 	int backCount = 0;
 	int frontCount = 0;
+	const NiPoint3 &normal = splitter.GetNormal();
+	NiPoint3 onPlane = normal * splitter.GetConstant();
 	NiPoint3 frontPoints[4];
 	NiPoint3 backPoints[4];
 	bool isOnPlane0 = (float)fabs( distance0 ) <= EPSILON;
@@ -407,7 +408,7 @@ bool VoxelBSPNode::IsTriangleInside( VoxelBSPNode *nodes, NiPlane *planes, const
 			frontPoints[frontCount++] = *point1;
 		} else {
 			NiPoint3 direction = *point1 - *point0;
-			float t = ( *point0 - onPlane ).Dot( splitter.GetNormal() ) / -direction.Dot( splitter.GetNormal() );
+			float t = ( *point0 - onPlane ).Dot( normal ) / -direction.Dot( normal );
 			NiPoint3 crossing = direction * t + *point0;
 			frontPoints[frontCount++] = crossing;
 			frontPoints[frontCount++] = *point1;
@@ -415,7 +416,7 @@ bool VoxelBSPNode::IsTriangleInside( VoxelBSPNode *nodes, NiPlane *planes, const
 		}
 	} else if ( distance0 >= 0.0f ) {
 		NiPoint3 direction = *point1 - *point0;
-		float t = ( *point0 - onPlane ).Dot( splitter.GetNormal() ) / -direction.Dot( splitter.GetNormal() );
+		float t = ( *point0 - onPlane ).Dot( normal ) / -direction.Dot( normal );
 		NiPoint3 crossing = direction * t + *point0;
 		frontPoints[frontCount++] = crossing;
 		backPoints[backCount++] = crossing;
@@ -439,7 +440,7 @@ bool VoxelBSPNode::IsTriangleInside( VoxelBSPNode *nodes, NiPlane *planes, const
 			frontPoints[frontCount++] = *point2;
 		} else {
 			NiPoint3 direction = *point2 - *point1;
-			float t = ( *point1 - onPlane ).Dot( splitter.GetNormal() ) / -direction.Dot( splitter.GetNormal() );
+			float t = ( *point1 - onPlane ).Dot( normal ) / -direction.Dot( normal );
 			NiPoint3 crossing = direction * t + *point1;
 			frontPoints[frontCount++] = crossing;
 			frontPoints[frontCount++] = *point2;
@@ -447,7 +448,7 @@ bool VoxelBSPNode::IsTriangleInside( VoxelBSPNode *nodes, NiPlane *planes, const
 		}
 	} else if ( distance1 >= 0.0f ) {
 		NiPoint3 direction = *point2 - *point1;
-		float t = ( *point1 - onPlane ).Dot( splitter.GetNormal() ) / -direction.Dot( splitter.GetNormal() );
+		float t = ( *point1 - onPlane ).Dot( normal ) / -direction.Dot( normal );
 		NiPoint3 crossing = direction * t + *point1;
 		frontPoints[frontCount++] = crossing;
 		backPoints[backCount++] = crossing;
@@ -471,16 +472,17 @@ bool VoxelBSPNode::IsTriangleInside( VoxelBSPNode *nodes, NiPlane *planes, const
 			frontPoints[frontCount++] = *point0;
 		} else {
 			NiPoint3 direction = *point0 - *point2;
-			float t = ( *point2 - onPlane ).Dot( splitter.GetNormal() ) / -direction.Dot( splitter.GetNormal() );
+			float t = ( *point2 - onPlane ).Dot( normal ) / -direction.Dot( normal );
 			NiPoint3 crossing = direction * t + *point2;
 			frontPoints[frontCount++] = crossing;
 			frontPoints[frontCount++] = *point0;
 			backPoints[backCount++] = crossing;
 		}
 	} else if ( distance2 >= 0.0f ) {
+		// retail's out-of-line calls here take the normal as Dot's object and the scale first
 		NiPoint3 direction = *point0 - *point2;
-		float t = ( *point2 - onPlane ).Dot( splitter.GetNormal() ) / -direction.Dot( splitter.GetNormal() );
-		NiPoint3 crossing = direction * t + *point2;
+		float t = normal.Dot( *point2 - onPlane ) / -normal.Dot( direction );
+		NiPoint3 crossing = *point2 + t * direction;
 		frontPoints[frontCount++] = crossing;
 		backPoints[backCount++] = crossing;
 		backPoints[backCount++] = *point0;
@@ -509,56 +511,56 @@ bool VoxelBSPNode::IsTriangleInside( VoxelBSPNode *nodes, NiPlane *planes, const
 
 /*
 ================
-VoxelBSPNode::ClipBack
+NiBinaryVoxelData::VoxelPackedBsp::ClipNeg
 
 Walks the polygon's edges and keeps the vertices behind the plane, with
 the points where the edges cross it.
 ================
 */
 // FUNCTION: STBC 0x004a6d50
-// DRAFT: calls and branches as retail; left is the x87 operand order of the two distances' products (the plane's normal against the vertex) and of the crossing's division
-void VoxelBSPNode::ClipBack( VoxelBSPNode *nodes, NiPlane *planes, VoxelPolygon *polygon, VoxelPolygon **back ) {
+// DRAFT: calls and branches as retail; left is the crossing numerator: retail keeps a dead copy of its x term on the FPU (fld st(0) ... fstp st(0)) and sums the dots in another order (operand hash)
+void NiBinaryVoxelData::VoxelPackedBsp::ClipNeg( VoxelPackedBsp *nodes, NiPlane *planes, VoxelBsp::ClipedPoly *polygon, VoxelBsp::ClipedPoly **back ) {
 	NiPlane &splitter = planes[plane];
 	*back = NULL;
 	NiPoint3 onPlane = splitter.GetNormal() * splitter.GetConstant();
-	NiPoint3 *vertices = polygon->vertices;
 	unsigned short previous = polygon->count - 1;
+	NiPoint3 *vertices = polygon->vertices;
 	for ( unsigned short i = 0; i < polygon->count; i++ ) {
+		float distance = splitter.Distance( vertices[i] );
+		float lastDistance = splitter.Distance( vertices[previous] );
 		NiPoint3 &vertex = vertices[i];
 		NiPoint3 &last = vertices[previous];
-		float distance = splitter.Distance( vertex );
-		float lastDistance = splitter.Distance( last );
 		bool isOnPlane = NiAbs( distance ) <= EPSILON;
 		bool lastIsOnPlane = NiAbs( lastDistance ) <= EPSILON;
 		if ( isOnPlane || lastIsOnPlane ) {
 			if ( ( isOnPlane ? lastDistance : distance ) < 0.0f || ( isOnPlane && lastIsOnPlane ) ) {
 				if ( *back == NULL ) {
-					*back = new VoxelPolygon( polygon->capacity + 1 );
+					*back = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
 				}
 				( *back )->vertices[( *back )->count++] = vertex;
 			}
 		} else if ( distance >= 0.0f ) {
 			if ( lastDistance < 0.0f ) {
 				NiPoint3 direction = vertex - last;
-				float t = ( last - onPlane ).Dot( splitter.GetNormal() ) / -direction.Dot( splitter.GetNormal() );
+				float t = ( last - onPlane ).Dot( splitter.GetNormal() ) / ( 0.0f - direction.Dot( splitter.GetNormal() ) );
 				NiPoint3 crossing = direction * t + last;
 				if ( *back == NULL ) {
-					*back = new VoxelPolygon( polygon->capacity + 1 );
+					*back = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
 				}
 				( *back )->vertices[( *back )->count++] = crossing;
 			}
 		} else if ( lastDistance >= 0.0f ) {
 			NiPoint3 direction = vertex - last;
-			float t = ( last - onPlane ).Dot( splitter.GetNormal() ) / -direction.Dot( splitter.GetNormal() );
+			float t = ( last - onPlane ).Dot( splitter.GetNormal() ) / ( 0.0f - direction.Dot( splitter.GetNormal() ) );
 			NiPoint3 crossing = direction * t + last;
 			if ( *back == NULL ) {
-				*back = new VoxelPolygon( polygon->capacity + 1 );
+				*back = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
 			}
 			( *back )->vertices[( *back )->count++] = crossing;
 			( *back )->vertices[( *back )->count++] = vertex;
 		} else {
 			if ( *back == NULL ) {
-				*back = new VoxelPolygon( polygon->capacity + 1 );
+				*back = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
 			}
 			( *back )->vertices[( *back )->count++] = vertex;
 		}
@@ -568,7 +570,7 @@ void VoxelBSPNode::ClipBack( VoxelBSPNode *nodes, NiPlane *planes, VoxelPolygon 
 
 /*
 ================
-VoxelBSPNode::Split
+NiBinaryVoxelData::VoxelPackedBsp::ClipPosNeg
 
 Walks the polygon's edges and sorts the vertices by their side of the
 plane; a point where an edge crosses the plane goes to both parts, and
@@ -576,78 +578,78 @@ so does a vertex of an edge that lies in the plane.
 ================
 */
 // FUNCTION: STBC 0x004a7150
-// DRAFT: calls and branches as retail; left is the register order of the prologue (retail loads front into EBX, back into EBP and the planes into ESI before clearing the outputs) and the x87 operand order of the two distances' products
-void VoxelBSPNode::Split( VoxelBSPNode *nodes, NiPlane *planes, VoxelPolygon *polygon, VoxelPolygon **front, VoxelPolygon **back ) {
+// DRAFT: calls and branches as retail; left: retail reloads front at the loop head before the vertices pointer (ours after) and sums the crossing numerator's dot in another order
+void NiBinaryVoxelData::VoxelPackedBsp::ClipPosNeg( VoxelPackedBsp *nodes, NiPlane *planes, VoxelBsp::ClipedPoly *polygon, VoxelBsp::ClipedPoly **front, VoxelBsp::ClipedPoly **back ) {
 	NiPlane &splitter = planes[plane];
 	*front = NULL;
 	*back = NULL;
 	NiPoint3 onPlane = splitter.GetNormal() * splitter.GetConstant();
-	NiPoint3 *vertices = polygon->vertices;
 	unsigned short previous = polygon->count - 1;
+	NiPoint3 *vertices = polygon->vertices;
 	for ( unsigned short i = 0; i < polygon->count; i++ ) {
+		float distance = splitter.Distance( vertices[i] );
+		float lastDistance = splitter.Distance( vertices[previous] );
 		NiPoint3 &vertex = vertices[i];
 		NiPoint3 &last = vertices[previous];
-		float distance = splitter.Distance( vertex );
-		float lastDistance = splitter.Distance( last );
 		bool isOnPlane = (float)fabs( distance ) <= EPSILON;
 		bool lastIsOnPlane = (float)fabs( lastDistance ) <= EPSILON;
 		if ( isOnPlane || lastIsOnPlane ) {
 			if ( isOnPlane && lastIsOnPlane ) {
 				if ( *front == NULL ) {
-					*front = new VoxelPolygon( polygon->capacity + 1 );
+					*front = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
 				}
 				( *front )->vertices[( *front )->count++] = vertex;
 				if ( *back == NULL ) {
-					*back = new VoxelPolygon( polygon->capacity + 1 );
+					*back = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
 				}
 				( *back )->vertices[( *back )->count++] = vertex;
 			} else if ( ( isOnPlane ? lastDistance : distance ) > 0.0f ) {
 				if ( *front == NULL ) {
-					*front = new VoxelPolygon( polygon->capacity + 1 );
+					*front = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
 				}
 				( *front )->vertices[( *front )->count++] = vertex;
 			} else {
 				if ( *back == NULL ) {
-					*back = new VoxelPolygon( polygon->capacity + 1 );
+					*back = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
 				}
 				( *back )->vertices[( *back )->count++] = vertex;
 			}
 		} else if ( distance >= 0.0f ) {
 			if ( lastDistance >= 0.0f ) {
 				if ( *front == NULL ) {
-					*front = new VoxelPolygon( polygon->capacity + 1 );
+					*front = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
 				}
 				( *front )->vertices[( *front )->count++] = vertex;
 			} else {
 				NiPoint3 direction = vertex - last;
-				float t = ( last - onPlane ).Dot( splitter.GetNormal() ) / -direction.Dot( splitter.GetNormal() );
+				float t = ( last - onPlane ).Dot( splitter.GetNormal() ) / ( 0.0f - direction.Dot( splitter.GetNormal() ) );
 				NiPoint3 crossing = direction * t + last;
 				if ( *front == NULL ) {
-					*front = new VoxelPolygon( polygon->capacity + 1 );
+					*front = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
 				}
 				( *front )->vertices[( *front )->count++] = crossing;
 				( *front )->vertices[( *front )->count++] = vertex;
 				if ( *back == NULL ) {
-					*back = new VoxelPolygon( polygon->capacity + 1 );
+					*back = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
 				}
 				( *back )->vertices[( *back )->count++] = crossing;
 			}
 		} else if ( lastDistance >= 0.0f ) {
 			NiPoint3 direction = vertex - last;
-			float t = ( last - onPlane ).Dot( splitter.GetNormal() ) / -direction.Dot( splitter.GetNormal() );
+			float t = ( last - onPlane ).Dot( splitter.GetNormal() ) / ( 0.0f - direction.Dot( splitter.GetNormal() ) );
 			NiPoint3 crossing = direction * t + last;
 			if ( *front == NULL ) {
-				*front = new VoxelPolygon( polygon->capacity + 1 );
+				*front = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
 			}
 			( *front )->vertices[( *front )->count++] = crossing;
 			if ( *back == NULL ) {
-				*back = new VoxelPolygon( polygon->capacity + 1 );
+				*back = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
 			}
 			( *back )->vertices[( *back )->count++] = crossing;
 			( *back )->vertices[( *back )->count++] = vertex;
 		} else {
 			if ( *back == NULL ) {
-				*back = new VoxelPolygon( polygon->capacity + 1 );
+				*back = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
 			}
 			( *back )->vertices[( *back )->count++] = vertex;
 		}
@@ -657,43 +659,43 @@ void VoxelBSPNode::Split( VoxelBSPNode *nodes, NiPlane *planes, VoxelPolygon *po
 
 /*
 ================
-VoxelBSPNode::ClipInside
+NiBinaryVoxelData::VoxelPackedBsp::Clip
 
 Sends the polygon's parts down the tree. What ends up behind a plane
 with no node on its negative side is inside the model.
 ================
 */
 // FUNCTION: STBC 0x004a7730
-void VoxelBSPNode::ClipInside( VoxelBSPNode *nodes, NiPlane *planes, VoxelPolygon *polygon, VoxelPolygonList *inside ) {
+void NiBinaryVoxelData::VoxelPackedBsp::Clip( VoxelPackedBsp *nodes, NiPlane *planes, VoxelBsp::ClipedPoly *polygon, NiTList<VoxelBsp::ClipedPoly *> *inside ) {
 	if ( back != 0 && front != 0 ) {
-		VoxelPolygon *frontPart = NULL;
-		VoxelPolygon *backPart = NULL;
-		Split( nodes, planes, polygon, &frontPart, &backPart );
+		VoxelBsp::ClipedPoly *frontPart = NULL;
+		VoxelBsp::ClipedPoly *backPart = NULL;
+		ClipPosNeg( nodes, planes, polygon, &frontPart, &backPart );
 		delete polygon;
 		if ( frontPart != NULL ) {
-			nodes[front].ClipInside( nodes, planes, frontPart, inside );
+			nodes[front].Clip( nodes, planes, frontPart, inside );
 		}
 		if ( backPart != NULL ) {
-			nodes[back].ClipInside( nodes, planes, backPart, inside );
+			nodes[back].Clip( nodes, planes, backPart, inside );
 		}
 	} else if ( front != 0 ) {
-		VoxelPolygon *frontPart = NULL;
-		VoxelPolygon *backPart = NULL;
-		Split( nodes, planes, polygon, &frontPart, &backPart );
+		VoxelBsp::ClipedPoly *frontPart = NULL;
+		VoxelBsp::ClipedPoly *backPart = NULL;
+		ClipPosNeg( nodes, planes, polygon, &frontPart, &backPart );
 		delete polygon;
 		if ( frontPart != NULL ) {
-			nodes[front].ClipInside( nodes, planes, frontPart, inside );
+			nodes[front].Clip( nodes, planes, frontPart, inside );
 		}
 		if ( backPart != NULL ) {
 			inside->AddTail( backPart );
 		}
 	} else {
-		VoxelPolygon *backPart = NULL;
-		ClipBack( nodes, planes, polygon, &backPart );
+		VoxelBsp::ClipedPoly *backPart = NULL;
+		ClipNeg( nodes, planes, polygon, &backPart );
 		delete polygon;
 		if ( backPart != NULL ) {
 			if ( back != 0 ) {
-				nodes[back].ClipInside( nodes, planes, backPart, inside );
+				nodes[back].Clip( nodes, planes, backPart, inside );
 			} else {
 				inside->AddTail( backPart );
 			}
@@ -703,51 +705,51 @@ void VoxelBSPNode::ClipInside( VoxelBSPNode *nodes, NiPlane *planes, VoxelPolygo
 
 /*
 ================
-VoxelBSPTree::ClipInside
+VoxelBsp::Clip
 ================
 */
 // FUNCTION: STBC 0x004a7980
-void VoxelBSPTree::ClipInside( VoxelPolygon *polygon, VoxelPolygonList *inside ) {
-	nodes[root].ClipInside( nodes, planes, polygon, inside );
+void VoxelBsp::Clip( ClipedPoly *polygon, NiTList<ClipedPoly *> *inside ) {
+	nodes[root].Clip( nodes, planes, polygon, inside );
 }
 
 /*
 ================
-VoxelBSPTree::IsInside
+VoxelBsp::IsInside
 ================
 */
 // FUNCTION: STBC 0x004a79b0
-bool VoxelBSPTree::IsInside( const NiPoint3 &point ) {
+bool VoxelBsp::IsInside( const NiPoint3 &point ) {
 	return nodes[root].IsInside( nodes, planes, point );
 }
 
 /*
 ================
-VoxelBSPTree::IsSegmentInside
+VoxelBsp::IsSegmentInside
 ================
 */
 // FUNCTION: STBC 0x004a79d0
-bool VoxelBSPTree::IsSegmentInside( const NiPoint3 *start, const NiPoint3 *end ) {
+bool VoxelBsp::IsSegmentInside( const NiPoint3 *start, const NiPoint3 *end ) {
 	return nodes[root].IsSegmentInside( nodes, planes, start, end );
 }
 
 /*
 ================
-VoxelBSPTree::IsTriangleInside
+VoxelBsp::IsTriangleInside
 ================
 */
 // FUNCTION: STBC 0x004a7a00
-bool VoxelBSPTree::IsTriangleInside( const NiPoint3 *point0, const NiPoint3 *point1, const NiPoint3 *point2 ) {
+bool VoxelBsp::IsTriangleInside( const NiPoint3 *point0, const NiPoint3 *point1, const NiPoint3 *point2 ) {
 	return nodes[root].IsTriangleInside( nodes, planes, point0, point1, point2 );
 }
 
 /*
 ================
-VoxelBSPTree::IsQuadInside
+VoxelBsp::IsQuadInside
 ================
 */
 // FUNCTION: STBC 0x004a7a30
-bool VoxelBSPTree::IsQuadInside( const NiPoint3 *point0, const NiPoint3 *point1, const NiPoint3 *point2, const NiPoint3 *point3 ) {
+bool VoxelBsp::IsQuadInside( const NiPoint3 *point0, const NiPoint3 *point1, const NiPoint3 *point2, const NiPoint3 *point3 ) {
 	return IsTriangleInside( point0, point1, point2 ) || IsTriangleInside( point0, point2, point3 );
 }
 
@@ -763,22 +765,22 @@ NiBinaryVoxelData::NiBinaryVoxelData() {
 	sliceRefs = NULL;
 	nodes = NULL;
 	surfaceRows = NULL;
-	unknown14.x = 0.0f;
-	unknown14.y = 0.0f;
-	unknown14.z = 0.0f;
-	unknown20.x = 0.0f;
-	unknown20.y = 0.0f;
-	unknown20.z = 0.0f;
-	unknown10 = 0.0f;
+	boundMin.x = 0.0f;
+	boundMin.y = 0.0f;
+	boundMin.z = 0.0f;
+	boundMax.x = 0.0f;
+	boundMax.y = 0.0f;
+	boundMax.z = 0.0f;
+	cellSize = 0.0f;
 	block = NULL;
 	planes = NULL;
 	cellBits = NULL;
-	unknown4C[0] = NULL;
-	unknown4C[1] = NULL;
-	unknown4C[2] = NULL;
-	unknown58[0] = NULL;
-	unknown58[1] = NULL;
-	unknown58[2] = NULL;
+	edgeBits[0] = NULL;
+	edgeBits[1] = NULL;
+	edgeBits[2] = NULL;
+	faceBits[0] = NULL;
+	faceBits[1] = NULL;
+	faceBits[2] = NULL;
 }
 
 /*
@@ -790,12 +792,12 @@ NiBinaryVoxelData::~NiBinaryVoxelData
 NiBinaryVoxelData::~NiBinaryVoxelData() {
 	delete [] planes;
 	delete [] cellBits;
-	delete [] unknown4C[0];
-	delete [] unknown4C[1];
-	delete [] unknown4C[2];
-	delete [] unknown58[0];
-	delete [] unknown58[1];
-	delete [] unknown58[2];
+	delete [] edgeBits[0];
+	delete [] edgeBits[1];
+	delete [] edgeBits[2];
+	delete [] faceBits[0];
+	delete [] faceBits[1];
+	delete [] faceBits[2];
 	delete [] block;
 }
 
@@ -816,7 +818,7 @@ static int surfaceRowLines;
 
 // how many line vertices a run of solid cells takes: the edges of its box
 #define SOLID_SPAN_VERTICES		16
-// the bits Unknown4A9190 returns: a cell's 26 neighbours
+// the bits GetSurfaceCrossings returns: a cell's 26 neighbours
 #define EDGE_BITS				26
 
 /*
@@ -825,9 +827,9 @@ NiBinaryVoxelData::BuildBits
 
 Fills the bit arrays from the block, for the voxelizer (0x4B0940), once
 the block has its pointers. A bit of cellBits says the lowest corner of
-the cell is inside the model, a bit of unknown4C[axis] that the edge of
+the cell is inside the model, a bit of edgeBits[axis] that the edge of
 the cell from that corner along the axis meets the model, and a bit of
-unknown58 that the face of the cell from that corner meets it (0 the xz
+faceBits that the face of the cell from that corner meets it (0 the xz
 face, 1 the xy face, 2 the yz face). The second pass clears the bits
 that give edges to a cell with nothing in it. The name is invented.
 ================
@@ -838,83 +840,83 @@ void NiBinaryVoxelData::BuildBits() {
 	int bitBytes = GetCellCount() / 8 + 1;
 	cellBits = new unsigned char[bitBytes];
 	memset( cellBits, 0, bitBytes );
-	unknown4C[0] = new unsigned char[bitBytes];
-	memset( unknown4C[0], 0, bitBytes );
-	unknown4C[1] = new unsigned char[bitBytes];
-	memset( unknown4C[1], 0, bitBytes );
-	unknown4C[2] = new unsigned char[bitBytes];
-	memset( unknown4C[2], 0, bitBytes );
-	unknown58[0] = new unsigned char[bitBytes];
-	memset( unknown58[0], 0, bitBytes );
-	unknown58[1] = new unsigned char[bitBytes];
-	memset( unknown58[1], 0, bitBytes );
-	unknown58[2] = new unsigned char[bitBytes];
-	memset( unknown58[2], 0, bitBytes );
+	edgeBits[0] = new unsigned char[bitBytes];
+	memset( edgeBits[0], 0, bitBytes );
+	edgeBits[1] = new unsigned char[bitBytes];
+	memset( edgeBits[1], 0, bitBytes );
+	edgeBits[2] = new unsigned char[bitBytes];
+	memset( edgeBits[2], 0, bitBytes );
+	faceBits[0] = new unsigned char[bitBytes];
+	memset( faceBits[0], 0, bitBytes );
+	faceBits[1] = new unsigned char[bitBytes];
+	memset( faceBits[1], 0, bitBytes );
+	faceBits[2] = new unsigned char[bitBytes];
+	memset( faceBits[2], 0, bitBytes );
 
 	unsigned int index = 0;
 	unsigned short x;
 	unsigned short y;
 	unsigned short z;
-	const VoxelBSPNode *cell;
+	const VoxelPackedBsp *cell;
 	for ( z = 1; z < sizeZ; z++ ) {
 		for ( y = 1; y < sizeY; y++ ) {
 			for ( x = 1; x < sizeX; x++ ) {
 				unsigned char mask = 1 << ( index & 7 );
 				unsigned int byte = index >> 3;
-				if ( IsSolid( x, y, z ) ) {
+				if ( VoxelIsInside( x, y, z ) ) {
 					cellBits[byte] |= mask;
-					unknown4C[0][byte] |= mask;
-					unknown4C[1][byte] |= mask;
-					unknown4C[2][byte] |= mask;
-					unknown58[0][byte] |= mask;
-					unknown58[1][byte] |= mask;
-					unknown58[2][byte] |= mask;
-				} else if ( GetSurfaceCell( x, y, z, cell ) ) {
-					NiPoint3 corner( x * unknown10 + unknown14.x, y * unknown10 + unknown14.y, z * unknown10 + unknown14.z );
-					VoxelBSPTree *tree = GetTree( cell );
+					edgeBits[0][byte] |= mask;
+					edgeBits[1][byte] |= mask;
+					edgeBits[2][byte] |= mask;
+					faceBits[0][byte] |= mask;
+					faceBits[1][byte] |= mask;
+					faceBits[2][byte] |= mask;
+				} else if ( VoxelIsBoundary( x, y, z, cell ) ) {
+					NiPoint3 corner( x * cellSize + boundMin.x, y * cellSize + boundMin.y, z * cellSize + boundMin.z );
+					VoxelBsp *tree = Unpack( cell );
 					if ( tree->IsInside( corner ) ) {
 						cellBits[byte] |= mask;
-						unknown4C[0][byte] |= mask;
-						unknown4C[1][byte] |= mask;
-						unknown4C[2][byte] |= mask;
-						unknown58[0][byte] |= mask;
-						unknown58[1][byte] |= mask;
-						unknown58[2][byte] |= mask;
+						edgeBits[0][byte] |= mask;
+						edgeBits[1][byte] |= mask;
+						edgeBits[2][byte] |= mask;
+						faceBits[0][byte] |= mask;
+						faceBits[1][byte] |= mask;
+						faceBits[2][byte] |= mask;
 					} else {
-						NiPoint3 cornerX( ( x + 1 ) * unknown10 + unknown14.x, y * unknown10 + unknown14.y, z * unknown10 + unknown14.z );
+						NiPoint3 cornerX( ( x + 1 ) * cellSize + boundMin.x, y * cellSize + boundMin.y, z * cellSize + boundMin.z );
 						if ( tree->IsSegmentInside( &corner, &cornerX ) ) {
-							unknown4C[0][byte] |= mask;
-							unknown58[0][byte] |= mask;
-							unknown58[1][byte] |= mask;
+							edgeBits[0][byte] |= mask;
+							faceBits[0][byte] |= mask;
+							faceBits[1][byte] |= mask;
 						}
-						NiPoint3 cornerY( x * unknown10 + unknown14.x, ( y + 1 ) * unknown10 + unknown14.y, z * unknown10 + unknown14.z );
+						NiPoint3 cornerY( x * cellSize + boundMin.x, ( y + 1 ) * cellSize + boundMin.y, z * cellSize + boundMin.z );
 						if ( tree->IsSegmentInside( &corner, &cornerY ) ) {
-							unknown4C[1][byte] |= mask;
-							unknown58[1][byte] |= mask;
-							unknown58[2][byte] |= mask;
+							edgeBits[1][byte] |= mask;
+							faceBits[1][byte] |= mask;
+							faceBits[2][byte] |= mask;
 						}
-						NiPoint3 cornerZ( x * unknown10 + unknown14.x, y * unknown10 + unknown14.y, ( z + 1 ) * unknown10 + unknown14.z );
+						NiPoint3 cornerZ( x * cellSize + boundMin.x, y * cellSize + boundMin.y, ( z + 1 ) * cellSize + boundMin.z );
 						if ( tree->IsSegmentInside( &corner, &cornerZ ) ) {
-							unknown4C[2][byte] |= mask;
-							unknown58[0][byte] |= mask;
-							unknown58[2][byte] |= mask;
+							edgeBits[2][byte] |= mask;
+							faceBits[0][byte] |= mask;
+							faceBits[2][byte] |= mask;
 						}
-						if ( !( unknown58[0][byte] & mask ) ) {
-							NiPoint3 cornerXZ( ( x + 1 ) * unknown10 + unknown14.x, y * unknown10 + unknown14.y, ( z + 1 ) * unknown10 + unknown14.z );
+						if ( !( faceBits[0][byte] & mask ) ) {
+							NiPoint3 cornerXZ( ( x + 1 ) * cellSize + boundMin.x, y * cellSize + boundMin.y, ( z + 1 ) * cellSize + boundMin.z );
 							if ( tree->IsQuadInside( &corner, &cornerX, &cornerXZ, &cornerZ ) ) {
-								unknown58[0][byte] |= mask;
+								faceBits[0][byte] |= mask;
 							}
 						}
-						if ( !( unknown58[1][byte] & mask ) ) {
-							NiPoint3 cornerXY( ( x + 1 ) * unknown10 + unknown14.x, ( y + 1 ) * unknown10 + unknown14.y, z * unknown10 + unknown14.z );
+						if ( !( faceBits[1][byte] & mask ) ) {
+							NiPoint3 cornerXY( ( x + 1 ) * cellSize + boundMin.x, ( y + 1 ) * cellSize + boundMin.y, z * cellSize + boundMin.z );
 							if ( tree->IsQuadInside( &corner, &cornerY, &cornerXY, &cornerX ) ) {
-								unknown58[1][byte] |= mask;
+								faceBits[1][byte] |= mask;
 							}
 						}
-						if ( !( unknown58[2][byte] & mask ) ) {
-							NiPoint3 cornerYZ( x * unknown10 + unknown14.x, ( y + 1 ) * unknown10 + unknown14.y, ( z + 1 ) * unknown10 + unknown14.z );
+						if ( !( faceBits[2][byte] & mask ) ) {
+							NiPoint3 cornerYZ( x * cellSize + boundMin.x, ( y + 1 ) * cellSize + boundMin.y, ( z + 1 ) * cellSize + boundMin.z );
 							if ( tree->IsQuadInside( &corner, &cornerYZ, &cornerZ, &cornerY ) ) {
-								unknown58[2][byte] |= mask;
+								faceBits[2][byte] |= mask;
 							}
 						}
 					}
@@ -927,167 +929,167 @@ void NiBinaryVoxelData::BuildBits() {
 	for ( z = 0; z < sizeZ; z++ ) {
 		for ( y = 0; y < sizeY; y++ ) {
 			for ( x = 0; x < sizeX; x++ ) {
-				unsigned int edges = Unknown4A9190( x, y, z );
+				unsigned int edges = GetSurfaceCrossings( x, y, z );
 				if ( edges != 0 ) {
-					if ( !IsSolid( x, y, z ) && !GetSurfaceCell( x, y, z, cell ) ) {
+					if ( !VoxelIsInside( x, y, z ) && !VoxelIsBoundary( x, y, z, cell ) ) {
 						if ( edges & 0x1 ) {
 							ClearCellBit( x, y, z );
 						}
 						if ( edges & 0x2 ) {
-							ClearUnknown4CBit( 0, x, y, z );
+							ClearEdgeBit( 0, x, y, z );
 						}
 						if ( edges & 0x4 ) {
 							ClearCellBit( x + 1, y, z );
 						}
 						if ( edges & 0x8 ) {
-							ClearUnknown4CBit( 1, x, y, z );
+							ClearEdgeBit( 1, x, y, z );
 						}
 						if ( edges & 0x10 ) {
-							ClearUnknown58Bit( 1, x, y, z );
+							ClearFaceBit( 1, x, y, z );
 						}
 						if ( edges & 0x20 ) {
-							ClearUnknown4CBit( 1, x + 1, y, z );
+							ClearEdgeBit( 1, x + 1, y, z );
 						}
 						if ( edges & 0x40 ) {
 							ClearCellBit( x, y + 1, z );
 						}
 						if ( edges & 0x80 ) {
-							ClearUnknown4CBit( 0, x, y + 1, z );
+							ClearEdgeBit( 0, x, y + 1, z );
 						}
 						if ( edges & 0x100 ) {
 							ClearCellBit( x + 1, y + 1, z );
 						}
 						if ( edges & 0x200 ) {
-							ClearUnknown4CBit( 2, x, y, z );
+							ClearEdgeBit( 2, x, y, z );
 						}
 						if ( edges & 0x400 ) {
-							ClearUnknown58Bit( 0, x, y, z );
+							ClearFaceBit( 0, x, y, z );
 						}
 						if ( edges & 0x800 ) {
-							ClearUnknown4CBit( 2, x + 1, y, z );
+							ClearEdgeBit( 2, x + 1, y, z );
 						}
 						if ( edges & 0x1000 ) {
-							ClearUnknown58Bit( 2, x, y, z );
+							ClearFaceBit( 2, x, y, z );
 						}
 						if ( edges & 0x2000 ) {
-							ClearUnknown58Bit( 2, x + 1, y, z );
+							ClearFaceBit( 2, x + 1, y, z );
 						}
 						if ( edges & 0x4000 ) {
-							ClearUnknown4CBit( 2, x, y + 1, z );
+							ClearEdgeBit( 2, x, y + 1, z );
 						}
 						if ( edges & 0x8000 ) {
-							ClearUnknown58Bit( 0, x, y + 1, z );
+							ClearFaceBit( 0, x, y + 1, z );
 						}
 						if ( edges & 0x10000 ) {
-							ClearUnknown4CBit( 2, x + 1, y + 1, z );
+							ClearEdgeBit( 2, x + 1, y + 1, z );
 						}
 						if ( edges & 0x20000 ) {
 							ClearCellBit( x, y, z + 1 );
 						}
 						if ( edges & 0x40000 ) {
-							ClearUnknown4CBit( 0, x, y, z + 1 );
+							ClearEdgeBit( 0, x, y, z + 1 );
 						}
 						if ( edges & 0x80000 ) {
 							ClearCellBit( x + 1, y, z + 1 );
 						}
 						if ( edges & 0x100000 ) {
-							ClearUnknown4CBit( 1, x, y, z + 1 );
+							ClearEdgeBit( 1, x, y, z + 1 );
 						}
 						if ( edges & 0x200000 ) {
-							ClearUnknown58Bit( 1, x, y, z + 1 );
+							ClearFaceBit( 1, x, y, z + 1 );
 						}
 						if ( edges & 0x400000 ) {
-							ClearUnknown4CBit( 1, x + 1, y, z + 1 );
+							ClearEdgeBit( 1, x + 1, y, z + 1 );
 						}
 						if ( edges & 0x800000 ) {
 							ClearCellBit( x, y + 1, z + 1 );
 						}
 						if ( edges & 0x1000000 ) {
-							ClearUnknown4CBit( 0, x, y + 1, z + 1 );
+							ClearEdgeBit( 0, x, y + 1, z + 1 );
 						}
 						if ( edges & 0x2000000 ) {
 							ClearCellBit( x + 1, y + 1, z + 1 );
 						}
-						edges = Unknown4A9190( x, y, z );
+						edges = GetSurfaceCrossings( x, y, z );
 					}
 					// BUG: redundant: the edges of each neighbour are worked out and dropped
 					if ( edges & 0x1 ) {
-						Unknown4A9190( x - 1, y - 1, z - 1 );
+						GetSurfaceCrossings( x - 1, y - 1, z - 1 );
 					}
 					if ( edges & 0x2 ) {
-						Unknown4A9190( x, y - 1, z - 1 );
+						GetSurfaceCrossings( x, y - 1, z - 1 );
 					}
 					if ( edges & 0x4 ) {
-						Unknown4A9190( x + 1, y - 1, z - 1 );
+						GetSurfaceCrossings( x + 1, y - 1, z - 1 );
 					}
 					if ( edges & 0x8 ) {
-						Unknown4A9190( x - 1, y, z - 1 );
+						GetSurfaceCrossings( x - 1, y, z - 1 );
 					}
 					if ( edges & 0x10 ) {
-						Unknown4A9190( x, y, z - 1 );
+						GetSurfaceCrossings( x, y, z - 1 );
 					}
 					if ( edges & 0x20 ) {
-						Unknown4A9190( x + 1, y, z - 1 );
+						GetSurfaceCrossings( x + 1, y, z - 1 );
 					}
 					if ( edges & 0x40 ) {
-						Unknown4A9190( x - 1, y + 1, z - 1 );
+						GetSurfaceCrossings( x - 1, y + 1, z - 1 );
 					}
 					if ( edges & 0x80 ) {
-						Unknown4A9190( x, y + 1, z - 1 );
+						GetSurfaceCrossings( x, y + 1, z - 1 );
 					}
 					if ( edges & 0x100 ) {
-						Unknown4A9190( x + 1, y + 1, z - 1 );
+						GetSurfaceCrossings( x + 1, y + 1, z - 1 );
 					}
 					if ( edges & 0x200 ) {
-						Unknown4A9190( x - 1, y - 1, z );
+						GetSurfaceCrossings( x - 1, y - 1, z );
 					}
 					if ( edges & 0x400 ) {
-						Unknown4A9190( x, y - 1, z );
+						GetSurfaceCrossings( x, y - 1, z );
 					}
 					if ( edges & 0x800 ) {
-						Unknown4A9190( x + 1, y - 1, z );
+						GetSurfaceCrossings( x + 1, y - 1, z );
 					}
 					if ( edges & 0x1000 ) {
-						Unknown4A9190( x - 1, y, z );
+						GetSurfaceCrossings( x - 1, y, z );
 					}
 					if ( edges & 0x2000 ) {
-						Unknown4A9190( x + 1, y, z );
+						GetSurfaceCrossings( x + 1, y, z );
 					}
 					if ( edges & 0x4000 ) {
-						Unknown4A9190( x - 1, y + 1, z );
+						GetSurfaceCrossings( x - 1, y + 1, z );
 					}
 					if ( edges & 0x8000 ) {
-						Unknown4A9190( x, y + 1, z );
+						GetSurfaceCrossings( x, y + 1, z );
 					}
 					if ( edges & 0x10000 ) {
-						Unknown4A9190( x + 1, y + 1, z );
+						GetSurfaceCrossings( x + 1, y + 1, z );
 					}
 					if ( edges & 0x20000 ) {
-						Unknown4A9190( x - 1, y - 1, z + 1 );
+						GetSurfaceCrossings( x - 1, y - 1, z + 1 );
 					}
 					if ( edges & 0x40000 ) {
-						Unknown4A9190( x, y - 1, z + 1 );
+						GetSurfaceCrossings( x, y - 1, z + 1 );
 					}
 					if ( edges & 0x80000 ) {
-						Unknown4A9190( x + 1, y - 1, z + 1 );
+						GetSurfaceCrossings( x + 1, y - 1, z + 1 );
 					}
 					if ( edges & 0x100000 ) {
-						Unknown4A9190( x - 1, y, z + 1 );
+						GetSurfaceCrossings( x - 1, y, z + 1 );
 					}
 					if ( edges & 0x200000 ) {
-						Unknown4A9190( x, y, z + 1 );
+						GetSurfaceCrossings( x, y, z + 1 );
 					}
 					if ( edges & 0x400000 ) {
-						Unknown4A9190( x + 1, y, z + 1 );
+						GetSurfaceCrossings( x + 1, y, z + 1 );
 					}
 					if ( edges & 0x800000 ) {
-						Unknown4A9190( x - 1, y + 1, z + 1 );
+						GetSurfaceCrossings( x - 1, y + 1, z + 1 );
 					}
 					if ( edges & 0x1000000 ) {
-						Unknown4A9190( x, y + 1, z + 1 );
+						GetSurfaceCrossings( x, y + 1, z + 1 );
 					}
 					if ( edges & 0x2000000 ) {
-						Unknown4A9190( x + 1, y + 1, z + 1 );
+						GetSurfaceCrossings( x + 1, y + 1, z + 1 );
 					}
 				}
 			}
@@ -1097,7 +1099,7 @@ void NiBinaryVoxelData::BuildBits() {
 
 /*
 ================
-NiBinaryVoxelData::Unknown4A9190
+NiBinaryVoxelData::GetSurfaceCrossings
 
 The surface's crossings around the cell at x, y, z as a bit per edge,
 from the bits of the cell and of its seven neighbours towards higher
@@ -1106,79 +1108,79 @@ x, y and z.
 */
 // FUNCTION: STBC 0x004a9190
 // DRAFT: inline budget: retail expands ten bit tests and calls the other sixteen, this build expands eleven (the eleventh needs 144 fewer units of budget)
-unsigned int NiBinaryVoxelData::Unknown4A9190( unsigned short x, unsigned short y, unsigned short z ) {
+unsigned int NiBinaryVoxelData::GetSurfaceCrossings( unsigned short x, unsigned short y, unsigned short z ) {
 	unsigned int edges = 0;
 	if ( TestCellBit( x, y, z ) ) {
 		edges = 0x161B;
 	} else {
-		if ( TestUnknown4CBit( 0, x, y, z ) ) {
+		if ( TestEdgeBit( 0, x, y, z ) ) {
 			edges = 0x412;
 		} else {
-			if ( TestUnknown58Bit( 0, x, y, z ) ) {
+			if ( TestFaceBit( 0, x, y, z ) ) {
 				edges = 0x400;
 			}
-			if ( TestUnknown58Bit( 1, x, y, z ) ) {
+			if ( TestFaceBit( 1, x, y, z ) ) {
 				edges |= 0x10;
 			}
 		}
-		if ( TestUnknown4CBit( 1, x, y, z ) ) {
+		if ( TestEdgeBit( 1, x, y, z ) ) {
 			edges |= 0x1018;
-		} else if ( TestUnknown58Bit( 2, x, y, z ) ) {
+		} else if ( TestFaceBit( 2, x, y, z ) ) {
 			edges |= 0x1000;
 		}
-		if ( TestUnknown4CBit( 2, x, y, z ) ) {
+		if ( TestEdgeBit( 2, x, y, z ) ) {
 			edges |= 0x1600;
 		}
 	}
 	if ( TestCellBit( x + 1, y, z ) ) {
 		edges |= 0x2824;
 	} else {
-		if ( TestUnknown4CBit( 1, x + 1, y, z ) ) {
+		if ( TestEdgeBit( 1, x + 1, y, z ) ) {
 			edges |= 0x2020;
-		} else if ( TestUnknown58Bit( 2, x + 1, y, z ) ) {
+		} else if ( TestFaceBit( 2, x + 1, y, z ) ) {
 			edges |= 0x2000;
 		}
-		if ( TestUnknown4CBit( 2, x + 1, y, z ) ) {
+		if ( TestEdgeBit( 2, x + 1, y, z ) ) {
 			edges |= 0x2800;
 		}
 	}
 	if ( TestCellBit( x, y + 1, z ) ) {
 		edges |= 0xC0C0;
 	} else {
-		if ( TestUnknown4CBit( 0, x, y + 1, z ) ) {
+		if ( TestEdgeBit( 0, x, y + 1, z ) ) {
 			edges |= 0x8080;
-		} else if ( TestUnknown58Bit( 0, x, y + 1, z ) ) {
+		} else if ( TestFaceBit( 0, x, y + 1, z ) ) {
 			edges |= 0x8000;
 		}
-		if ( TestUnknown4CBit( 2, x, y + 1, z ) ) {
+		if ( TestEdgeBit( 2, x, y + 1, z ) ) {
 			edges |= 0xC000;
 		}
 	}
 	if ( TestCellBit( x + 1, y + 1, z ) ) {
 		edges |= 0x10100;
-	} else if ( TestUnknown4CBit( 2, x + 1, y + 1, z ) ) {
+	} else if ( TestEdgeBit( 2, x + 1, y + 1, z ) ) {
 		edges |= 0x10000;
 	}
 	if ( TestCellBit( x, y, z + 1 ) ) {
 		edges |= 0x360000;
 	} else {
-		if ( TestUnknown4CBit( 0, x, y, z + 1 ) ) {
+		if ( TestEdgeBit( 0, x, y, z + 1 ) ) {
 			edges |= 0x240000;
-		} else if ( TestUnknown58Bit( 1, x, y, z + 1 ) ) {
+		} else if ( TestFaceBit( 1, x, y, z + 1 ) ) {
 			edges |= 0x200000;
 		}
-		if ( TestUnknown4CBit( 1, x, y, z + 1 ) ) {
+		if ( TestEdgeBit( 1, x, y, z + 1 ) ) {
 			edges |= 0x100000;
 		}
 	}
 	if ( TestCellBit( x + 1, y, z + 1 ) ) {
 		edges |= 0x480000;
-	} else if ( TestUnknown4CBit( 1, x + 1, y, z + 1 ) ) {
+	} else if ( TestEdgeBit( 1, x + 1, y, z + 1 ) ) {
 		edges |= 0x400000;
 	}
 	if ( TestCellBit( x, y + 1, z + 1 ) ) {
 		edges |= 0x1800000;
-	} else if ( TestUnknown4CBit( 0, x, y + 1, z + 1 ) ) {
+	} else if ( TestEdgeBit( 0, x, y + 1, z + 1 ) ) {
 		edges |= 0x1000000;
 	}
 	if ( TestCellBit( x + 1, y + 1, z + 1 ) ) {
@@ -1189,98 +1191,98 @@ unsigned int NiBinaryVoxelData::Unknown4A9190( unsigned short x, unsigned short 
 
 /*
 ================
-NiBinaryVoxelData::PointersToOffsets
+NiBinaryVoxelData::ConvertToOffsets
 ================
 */
 // FUNCTION: STBC 0x004a98c0
-void NiBinaryVoxelData::PointersToOffsets() {
+void NiBinaryVoxelData::ConvertToOffsets() {
 	int count = sizeZ;
-	VoxelSlice *slice = slices;
+	Slice *slice = slices;
 	for ( int i = 0; i < count; i++ ) {
-		sliceRefs[i].ToOffset( (char *)slice );
+		sliceRefs[i].ConvertToOffsets( slice );
 	}
 	do {
-		slice = slice->ToOffsets( rows, surfaceRows, nodes );
+		slice = slice->ConvertToOffsets( rows, surfaceRows, nodes );
 	} while ( (char *)slice < rows );
 }
 
 /*
 ================
-NiBinaryVoxelData::OffsetsToPointers
+NiBinaryVoxelData::ConvertToPointers
 ================
 */
 // FUNCTION: STBC 0x004a9910
-void NiBinaryVoxelData::OffsetsToPointers() {
+void NiBinaryVoxelData::ConvertToPointers() {
 	int count = sizeZ;
-	VoxelSlice *slice = slices;
+	Slice *slice = slices;
 	for ( int i = 0; i < count; i++ ) {
-		sliceRefs[i].ToPointer( (char *)slice );
+		sliceRefs[i].ConvertToPointers( slice );
 	}
 	do {
-		slice = slice->ToPointers( rows, surfaceRows, nodes );
+		slice = slice->ConvertToPointers( rows, surfaceRows, nodes );
 	} while ( (char *)slice < rows );
 }
 
 /*
 ================
-NiBinaryVoxelData::IsSolid
+NiBinaryVoxelData::VoxelIsInside
 
 Whether the cell is inside the model.
 ================
 */
-// FUNCTION: STBC 0x004a9960
-bool NiBinaryVoxelData::IsSolid( unsigned short x, unsigned short y, unsigned short z ) const {
-	VoxelSlice *slice = sliceRefs[z].slice;
+// FUNCTION: STBC 0x004a9960 ?VoxelIsInside@NiBinaryVoxelData@@QBE_NGGG@Z
+bool NiBinaryVoxelData::VoxelIsInside( unsigned short x, unsigned short y, unsigned short z ) const {
+	Slice *slice = sliceRefs[z].slice;
 	if ( slice != NULL ) {
-		return slice->IsSolid( x, y );
+		return slice->IsInside( x, y );
 	}
 	return false;
 }
 
 /*
 ================
-NiBinaryVoxelData::GetSpan
+NiBinaryVoxelData::VoxelIsInside
 
 The run of solid cells along x that holds the cell.
 ================
 */
-// FUNCTION: STBC 0x004a9990
-bool NiBinaryVoxelData::GetSpan( unsigned short x, unsigned short y, unsigned short z, unsigned short &start, unsigned short &end ) const {
-	VoxelSlice *slice = sliceRefs[z].slice;
+// FUNCTION: STBC 0x004a9990 ?VoxelIsInside@NiBinaryVoxelData@@QBE_NGGGAAG0@Z
+bool NiBinaryVoxelData::VoxelIsInside( unsigned short x, unsigned short y, unsigned short z, unsigned short &start, unsigned short &end ) const {
+	Slice *slice = sliceRefs[z].slice;
 	if ( slice != NULL ) {
-		return slice->GetSpan( x, y, start, end );
+		return slice->IsInside( x, y, start, end );
 	}
 	return false;
 }
 
 /*
 ================
-NiBinaryVoxelData::GetSurfaceCell
+NiBinaryVoxelData::VoxelIsBoundary
 
 The data of the cell when it is on the model's surface.
 ================
 */
-// FUNCTION: STBC 0x004a99d0
-bool NiBinaryVoxelData::GetSurfaceCell( unsigned short x, unsigned short y, unsigned short z, const VoxelBSPNode *&cell ) const {
-	VoxelSlice *slice = sliceRefs[z].slice;
+// FUNCTION: STBC 0x004a99d0 ?VoxelIsBoundary@NiBinaryVoxelData@@QBE_NGGGAAPBUVoxelPackedBsp@1@@Z
+bool NiBinaryVoxelData::VoxelIsBoundary( unsigned short x, unsigned short y, unsigned short z, const VoxelPackedBsp *&cell ) const {
+	Slice *slice = sliceRefs[z].slice;
 	if ( slice != NULL ) {
-		return slice->GetSurfaceCell( x, y, cell );
+		return slice->IsBoundary( x, y, cell );
 	}
 	return false;
 }
 
 /*
 ================
-NiBinaryVoxelData::GetSurfaceSpan
+NiBinaryVoxelData::VoxelIsBoundary
 
 The run of surface cells along x that holds the cell.
 ================
 */
-// FUNCTION: STBC 0x004a9a00
-bool NiBinaryVoxelData::GetSurfaceSpan( unsigned short x, unsigned short y, unsigned short z, unsigned short &start, unsigned short &end, const VoxelBSPNode *&cell ) const {
-	VoxelSlice *slice = sliceRefs[z].slice;
+// FUNCTION: STBC 0x004a9a00 ?VoxelIsBoundary@NiBinaryVoxelData@@QBE_NGGGAAG0AAPBUVoxelPackedBsp@1@@Z
+bool NiBinaryVoxelData::VoxelIsBoundary( unsigned short x, unsigned short y, unsigned short z, unsigned short &start, unsigned short &end, const VoxelPackedBsp *&cell ) const {
+	Slice *slice = sliceRefs[z].slice;
 	if ( slice != NULL ) {
-		return slice->GetSurfaceSpan( x, y, start, end, cell );
+		return slice->IsBoundary( x, y, start, end, cell );
 	}
 	return false;
 }
@@ -1290,23 +1292,23 @@ bool NiBinaryVoxelData::GetSurfaceSpan( unsigned short x, unsigned short y, unsi
 NiBinaryVoxelData::CreateEdgeLines
 
 A node with a star of lines in every cell: one line from the cell's
-centre towards each neighbour whose bit Unknown4A9190 sets.
+centre towards each neighbour whose bit GetSurfaceCrossings sets.
 ================
 */
 // FUNCTION: STBC 0x004a9a40
 // DRAFT: inline set: retail expands NiPoint3's constructor and operator+ for more of the 26 directions than this build (42 calls against 36) and calls NiColor's constructor, SetEmittance and NiVertexColorProperty's constructor out of line
 NiNode *NiBinaryVoxelData::CreateEdgeLines() {
 	NiNode *node = new NiNode;
-	float reach = unknown10 * 0.4f;
+	float reach = cellSize * 0.4f;
 	for ( int z = 0; z < sizeZ; z++ ) {
 		for ( int y = 0; y < sizeY; y++ ) {
 			for ( int x = 0; x < sizeX; x++ ) {
-				int edges = Unknown4A9190( x, y, z );
+				int edges = GetSurfaceCrossings( x, y, z );
 				if ( edges <= 0 ) {
 					continue;
 				}
 				int count = 0;
-				NiPoint3 centre( ( x + 0.5f ) * unknown10 + unknown14.x, ( y + 0.5f ) * unknown10 + unknown14.y, ( z + 0.5f ) * unknown10 + unknown14.z );
+				NiPoint3 centre( ( x + 0.5f ) * cellSize + boundMin.x, ( y + 0.5f ) * cellSize + boundMin.y, ( z + 0.5f ) * cellSize + boundMin.z );
 				for ( int bit = 0; bit < EDGE_BITS; bit++ ) {
 					if ( edges & ( 1 << bit ) ) {
 						count++;
@@ -1488,26 +1490,26 @@ NiNode *NiBinaryVoxelData::CreateEdgeLines() {
 
 /*
 ================
-NiBinaryVoxelData::CreateSolidLines
+NiBinaryVoxelData::GetInsideVisualRep
 
 A node with the boxes of every row of solid cells.
 ================
 */
 // FUNCTION: STBC 0x004aa7f0
-NiAVObject *NiBinaryVoxelData::CreateSolidLines() const {
+NiAVObject *NiBinaryVoxelData::GetInsideVisualRep() const {
 	NiNode *node = new NiNode;
 	for ( int z = 0; z < sizeZ; z++ ) {
-		VoxelSlice *slice = sliceRefs[z].slice;
+		Slice *slice = sliceRefs[z].slice;
 		if ( slice != NULL ) {
-			VoxelSliceSpan *spans = slice->spans;
+			Slice::Range *spans = slice->spans;
 			unsigned short runs = slice->GetSolidCount();
 			for ( int run = 0; run < runs; run++ ) {
-				VoxelSliceSpan *span = &spans[run];
-				VoxelRow **rows = sliceRefs[z].slice->GetRows();
+				Slice::Range *span = &spans[run];
+				Inside **rows = sliceRefs[z].slice->GetRows();
 				for ( unsigned short y = span->start; y < span->end; y++ ) {
-					float size = unknown10;
-					NiPoint3 origin = unknown14 + NiPoint3( 0.0f, y * unknown10, z * size );
-					node->AttachChild( rows[y - span->start + span->firstRow]->CreateLines( origin, size ), false );
+					float size = cellSize;
+					NiPoint3 origin = boundMin + NiPoint3( 0.0f, y * cellSize, z * size );
+					node->AttachChild( rows[y - span->start + span->firstRow]->GetVisualRep( origin, size ), false );
 					solidRowLines++;
 				}
 			}
@@ -1523,27 +1525,27 @@ NiAVObject *NiBinaryVoxelData::CreateSolidLines() const {
 
 /*
 ================
-NiBinaryVoxelData::CreateSurfaceLines
+NiBinaryVoxelData::GetBoundaryVisualRep
 
 A node with a line along every run of surface cells.
 ================
 */
 // FUNCTION: STBC 0x004aa9f0
 // PARKED: schedule: retail loads the run's start and the node's vtable after the origin's x copy (fld/fstp), this build before it; index spellings are byte-identical
-NiAVObject *NiBinaryVoxelData::CreateSurfaceLines() const {
+NiAVObject *NiBinaryVoxelData::GetBoundaryVisualRep() const {
 	NiNode *node = new NiNode;
 	for ( int z = 0; z < sizeZ; z++ ) {
-		VoxelSlice *slice = sliceRefs[z].slice;
+		Slice *slice = sliceRefs[z].slice;
 		if ( slice != NULL ) {
 			unsigned short runs = slice->GetSurfaceCount();
-			const VoxelSliceSpan *spans = slice->GetSurfaceSpans();
+			const Slice::Range *spans = slice->GetSurfaceSpans();
 			for ( int run = 0; run < runs; run++ ) {
-				const VoxelSliceSpan *span = &spans[run];
-				VoxelSurfaceRow **rows = sliceRefs[z].slice->GetSurfaceRows();
+				const Slice::Range *span = &spans[run];
+				Boundary **rows = sliceRefs[z].slice->GetSurfaceRows();
 				for ( unsigned short y = span->start; y < span->end; y++ ) {
-					float size = unknown10;
-					NiPoint3 origin = unknown14 + NiPoint3( 0.0f, y * unknown10, z * size );
-					node->AttachChild( rows[span->firstRow - span->start + y]->CreateLines( origin, size ), false );
+					float size = cellSize;
+					NiPoint3 origin = boundMin + NiPoint3( 0.0f, y * cellSize, z * size );
+					node->AttachChild( rows[span->firstRow - span->start + y]->GetVisualRep( origin, size ), false );
 					surfaceRowLines++;
 				}
 			}
@@ -1554,13 +1556,13 @@ NiAVObject *NiBinaryVoxelData::CreateSurfaceLines() const {
 
 /*
 ================
-NiBinaryVoxelData::CreateGridLines
+NiBinaryVoxelData::GetVoxelGridVisualRep
 
 The lines of the grid along each axis, nearly transparent.
 ================
 */
 // FUNCTION: STBC 0x004aabe0
-NiAVObject *NiBinaryVoxelData::CreateGridLines() const {
+NiAVObject *NiBinaryVoxelData::GetVoxelGridVisualRep() const {
 	int linesYZ = ( sizeY + 1 ) * ( sizeZ + 1 );
 	int linesXZ = ( sizeX + 1 ) * ( sizeZ + 1 );
 	int linesXY = ( sizeX + 1 ) * ( sizeY + 1 );
@@ -1572,28 +1574,28 @@ NiAVObject *NiBinaryVoxelData::CreateGridLines() const {
 	int i;
 	int j;
 
-	float length = unknown20.x - unknown14.x;
+	float length = boundMax.x - boundMin.x;
 	for ( i = 0; i <= sizeY; i++ ) {
 		for ( j = 0; j <= sizeZ; j++ ) {
-			vertices[vertex] = unknown14 + NiPoint3( 0.0f, i * unknown10, j * unknown10 );
+			vertices[vertex] = boundMin + NiPoint3( 0.0f, i * cellSize, j * cellSize );
 			vertices[vertex + 1] = vertices[vertex];
 			vertices[vertex + 1].x += length;
 			vertex += 2;
 		}
 	}
-	length = unknown20.y - unknown14.y;
+	length = boundMax.y - boundMin.y;
 	for ( i = 0; i <= sizeX; i++ ) {
 		for ( j = 0; j <= sizeZ; j++ ) {
-			vertices[vertex] = unknown14 + NiPoint3( i * unknown10, 0.0f, j * unknown10 );
+			vertices[vertex] = boundMin + NiPoint3( i * cellSize, 0.0f, j * cellSize );
 			vertices[vertex + 1] = vertices[vertex];
 			vertices[vertex + 1].y += length;
 			vertex += 2;
 		}
 	}
-	length = unknown20.z - unknown14.z;
+	length = boundMax.z - boundMin.z;
 	for ( i = 0; i <= sizeX; i++ ) {
 		for ( j = 0; j <= sizeY; j++ ) {
-			vertices[vertex] = unknown14 + NiPoint3( i * unknown10, j * unknown10, 0.0f );
+			vertices[vertex] = boundMin + NiPoint3( i * cellSize, j * cellSize, 0.0f );
 			vertices[vertex + 1] = vertices[vertex];
 			vertices[vertex + 1].z += length;
 			vertex += 2;
@@ -1617,12 +1619,12 @@ NiAVObject *NiBinaryVoxelData::CreateGridLines() const {
 
 /*
 ================
-NiBinaryVoxelData::GetTree
+NiBinaryVoxelData::Unpack
 ================
 */
 // FUNCTION: STBC 0x004aafc0
-VoxelBSPTree *NiBinaryVoxelData::GetTree( const VoxelBSPNode *cell ) {
-	static VoxelBSPTree tree;
+VoxelBsp *NiBinaryVoxelData::Unpack( const VoxelPackedBsp *cell ) {
+	static VoxelBsp tree;
 	tree.nodes = nodes;
 	tree.planes = planes;
 	tree.root = cell - nodes;
@@ -1639,11 +1641,11 @@ VoxelBSPTree *NiBinaryVoxelData::GetTree( const VoxelBSPNode *cell ) {
 
 /*
 ================
-VoxelRow::GetSpan
+NiBinaryVoxelData::Inside::IsInside
 ================
 */
-// FUNCTION: STBC 0x004ab000
-bool VoxelRow::GetSpan( unsigned short x, unsigned short &start, unsigned short &end ) const {
+// FUNCTION: STBC 0x004ab000 ?IsInside@Inside@NiBinaryVoxelData@@QBE_NGAAG0@Z
+bool NiBinaryVoxelData::Inside::IsInside( unsigned short x, unsigned short &start, unsigned short &end ) const {
 	int high = count - 1;
 	int low = 0;
 	while ( high >= low ) {
@@ -1664,11 +1666,11 @@ bool VoxelRow::GetSpan( unsigned short x, unsigned short &start, unsigned short 
 
 /*
 ================
-VoxelRow::IsSolid
+NiBinaryVoxelData::Inside::IsInside
 ================
 */
-// FUNCTION: STBC 0x004ab060
-bool VoxelRow::IsSolid( unsigned short x ) const {
+// FUNCTION: STBC 0x004ab060 ?IsInside@Inside@NiBinaryVoxelData@@QBE_NG@Z
+bool NiBinaryVoxelData::Inside::IsInside( unsigned short x ) const {
 	int high = count - 1;
 	int low = 0;
 	while ( high >= low ) {
@@ -1687,13 +1689,13 @@ bool VoxelRow::IsSolid( unsigned short x ) const {
 
 /*
 ================
-VoxelSurfaceRow::GetSpan
+NiBinaryVoxelData::Boundary::IsInside
 
 The cell's data is filled in only when cell is not NULL on entry.
 ================
 */
-// FUNCTION: STBC 0x004ab0b0
-bool VoxelSurfaceRow::GetSpan( unsigned short x, unsigned short &start, unsigned short &end, const VoxelBSPNode *&cell ) const {
+// FUNCTION: STBC 0x004ab0b0 ?IsInside@Boundary@NiBinaryVoxelData@@QBE_NGAAG0AAPBUVoxelPackedBsp@2@@Z
+bool NiBinaryVoxelData::Boundary::IsInside( unsigned short x, unsigned short &start, unsigned short &end, const VoxelPackedBsp *&cell ) const {
 	int high = count - 1;
 	int low = 0;
 	while ( high >= low ) {
@@ -1717,11 +1719,11 @@ bool VoxelSurfaceRow::GetSpan( unsigned short x, unsigned short &start, unsigned
 
 /*
 ================
-VoxelSurfaceRow::GetCell
+NiBinaryVoxelData::Boundary::IsInside
 ================
 */
-// FUNCTION: STBC 0x004ab130
-bool VoxelSurfaceRow::GetCell( unsigned short x, const VoxelBSPNode *&cell ) const {
+// FUNCTION: STBC 0x004ab130 ?IsInside@Boundary@NiBinaryVoxelData@@QBE_NGAAPBUVoxelPackedBsp@2@@Z
+bool NiBinaryVoxelData::Boundary::IsInside( unsigned short x, const VoxelPackedBsp *&cell ) const {
 	int high = count - 1;
 	int low = 0;
 	while ( high >= low ) {
@@ -1741,11 +1743,11 @@ bool VoxelSurfaceRow::GetCell( unsigned short x, const VoxelBSPNode *&cell ) con
 
 /*
 ================
-VoxelSurfaceRow::ToPointers
+NiBinaryVoxelData::Boundary::ConvertToPointers
 ================
 */
 // FUNCTION: STBC 0x004ab190
-void VoxelSurfaceRow::ToPointers( VoxelBSPNode *nodes ) {
+void NiBinaryVoxelData::Boundary::ConvertToPointers( VoxelPackedBsp *nodes ) {
 	for ( int i = 0; i < count; i++ ) {
 		spans[i].cells = nodes + (int)spans[i].cells;
 	}
@@ -1753,26 +1755,26 @@ void VoxelSurfaceRow::ToPointers( VoxelBSPNode *nodes ) {
 
 /*
 ================
-VoxelSurfaceRow::ToOffsets
+NiBinaryVoxelData::Boundary::ConvertToOffsets
 ================
 */
 // FUNCTION: STBC 0x004ab1c0
-void VoxelSurfaceRow::ToOffsets( VoxelBSPNode *nodes ) {
+void NiBinaryVoxelData::Boundary::ConvertToOffsets( VoxelPackedBsp *nodes ) {
 	for ( int i = 0; i < count; i++ ) {
-		spans[i].cells = (VoxelBSPNode *)( spans[i].cells - nodes );
+		spans[i].cells = (VoxelPackedBsp *)( spans[i].cells - nodes );
 	}
 }
 
 /*
 ================
-VoxelRow::CreateLines
+NiBinaryVoxelData::Inside::GetVisualRep
 
 The edges of a box around each run of the row. The row starts at origin
 and its cells are size wide.
 ================
 */
 // FUNCTION: STBC 0x004ab200
-NiAVObject *VoxelRow::CreateLines( const NiPoint3 &origin, float size ) const {
+NiAVObject *NiBinaryVoxelData::Inside::GetVisualRep( const NiPoint3 &origin, float size ) const {
 	NiPoint3 *vertices = new NiPoint3[count * SOLID_SPAN_VERTICES];
 	bool *flags = new bool[count * SOLID_SPAN_VERTICES];
 	int i;
@@ -1833,13 +1835,13 @@ NiAVObject *VoxelRow::CreateLines( const NiPoint3 &origin, float size ) const {
 
 /*
 ================
-VoxelSurfaceRow::CreateLines
+NiBinaryVoxelData::Boundary::GetVisualRep
 
 A line along each run of the row.
 ================
 */
 // FUNCTION: STBC 0x004ab690
-NiAVObject *VoxelSurfaceRow::CreateLines( const NiPoint3 &origin, float size ) const {
+NiAVObject *NiBinaryVoxelData::Boundary::GetVisualRep( const NiPoint3 &origin, float size ) const {
 	NiPoint3 *vertices = new NiPoint3[count * 2];
 	bool *flags = new bool[count * 2];
 	int i;
@@ -1858,21 +1860,21 @@ NiAVObject *VoxelSurfaceRow::CreateLines( const NiPoint3 &origin, float size ) c
 
 /*
 ================
-VoxelSlice::GetSpan
+NiBinaryVoxelData::Slice::IsInside
 ================
 */
-// FUNCTION: STBC 0x004ab7c0
-bool VoxelSlice::GetSpan( unsigned short x, unsigned short y, unsigned short &start, unsigned short &end ) const {
+// FUNCTION: STBC 0x004ab7c0 ?IsInside@Slice@NiBinaryVoxelData@@QBE_NGGAAG0@Z
+bool NiBinaryVoxelData::Slice::IsInside( unsigned short x, unsigned short y, unsigned short &start, unsigned short &end ) const {
 	int high = GetSolidCount() - 1;
-	const VoxelSliceSpan *solidSpans = spans;
+	const Slice::Range *solidSpans = spans;
 	int low = 0;
 	while ( high >= low ) {
 		int middle = ( low + high ) >> 1;
-		const VoxelSliceSpan *span = &solidSpans[middle];
+		const Slice::Range *span = &solidSpans[middle];
 		unsigned short first = span->start;
 		if ( y >= first ) {
 			if ( y < span->end ) {
-				return GetRows()[solidSpans[middle].firstRow - first + y]->GetSpan( x, start, end );
+				return GetRows()[solidSpans[middle].firstRow - first + y]->IsInside( x, start, end );
 			}
 			low = middle + 1;
 		} else {
@@ -1884,21 +1886,21 @@ bool VoxelSlice::GetSpan( unsigned short x, unsigned short y, unsigned short &st
 
 /*
 ================
-VoxelSlice::IsSolid
+NiBinaryVoxelData::Slice::IsInside
 ================
 */
-// FUNCTION: STBC 0x004ab870
-bool VoxelSlice::IsSolid( unsigned short x, unsigned short y ) const {
+// FUNCTION: STBC 0x004ab870 ?IsInside@Slice@NiBinaryVoxelData@@QBE_NGG@Z
+bool NiBinaryVoxelData::Slice::IsInside( unsigned short x, unsigned short y ) const {
 	int high = GetSolidCount() - 1;
-	const VoxelSliceSpan *solidSpans = spans;
+	const Slice::Range *solidSpans = spans;
 	int low = 0;
 	while ( high >= low ) {
 		int middle = ( low + high ) >> 1;
-		const VoxelSliceSpan *span = &solidSpans[middle];
+		const Slice::Range *span = &solidSpans[middle];
 		unsigned short first = span->start;
 		if ( y >= first ) {
 			if ( y < span->end ) {
-				return GetRows()[solidSpans[middle].firstRow - first + y]->IsSolid( x );
+				return GetRows()[solidSpans[middle].firstRow - first + y]->IsInside( x );
 			}
 			low = middle + 1;
 		} else {
@@ -1910,23 +1912,23 @@ bool VoxelSlice::IsSolid( unsigned short x, unsigned short y ) const {
 
 /*
 ================
-VoxelSlice::GetSurfaceSpan
+NiBinaryVoxelData::Slice::IsBoundary
 ================
 */
-// FUNCTION: STBC 0x004ab910
+// FUNCTION: STBC 0x004ab910 ?IsBoundary@Slice@NiBinaryVoxelData@@QBE_NGGAAG0AAPBUVoxelPackedBsp@2@@Z
 // PARKED: register allocation: solidCount (priority 105) and first (106) swap esi and edi against retail; the row pointer's address is taken before the pushes as retail
-bool VoxelSlice::GetSurfaceSpan( unsigned short x, unsigned short y, unsigned short &start, unsigned short &end, const VoxelBSPNode *&cell ) const {
+bool NiBinaryVoxelData::Slice::IsBoundary( unsigned short x, unsigned short y, unsigned short &start, unsigned short &end, const VoxelPackedBsp *&cell ) const {
 	int high = GetSurfaceCount() - 1;
-	const VoxelSliceSpan *surfaceSpans = GetSurfaceSpans();
+	const Slice::Range *surfaceSpans = GetSurfaceSpans();
 	int low = 0;
 	while ( high >= low ) {
 		int middle = ( low + high ) >> 1;
-		const VoxelSliceSpan *span = &surfaceSpans[middle];
+		const Slice::Range *span = &surfaceSpans[middle];
 		unsigned short first = span->start;
 		if ( y >= first ) {
 			if ( y < span->end ) {
-				VoxelSurfaceRow *const &row = GetSurfaceRows()[surfaceSpans[middle].firstRow - first + y];
-				return row->GetSpan( x, start, end, cell );
+				Boundary *const &row = GetSurfaceRows()[surfaceSpans[middle].firstRow - first + y];
+				return row->IsInside( x, start, end, cell );
 			}
 			low = middle + 1;
 		} else {
@@ -1938,23 +1940,23 @@ bool VoxelSlice::GetSurfaceSpan( unsigned short x, unsigned short y, unsigned sh
 
 /*
 ================
-VoxelSlice::GetSurfaceCell
+NiBinaryVoxelData::Slice::IsBoundary
 ================
 */
-// FUNCTION: STBC 0x004aba20
+// FUNCTION: STBC 0x004aba20 ?IsBoundary@Slice@NiBinaryVoxelData@@QBE_NGGAAPBUVoxelPackedBsp@2@@Z
 // PARKED: register allocation as GetSurfaceSpan: solidCount and first swap esi and edi against retail
-bool VoxelSlice::GetSurfaceCell( unsigned short x, unsigned short y, const VoxelBSPNode *&cell ) const {
+bool NiBinaryVoxelData::Slice::IsBoundary( unsigned short x, unsigned short y, const VoxelPackedBsp *&cell ) const {
 	int high = GetSurfaceCount() - 1;
-	const VoxelSliceSpan *surfaceSpans = GetSurfaceSpans();
+	const Slice::Range *surfaceSpans = GetSurfaceSpans();
 	int low = 0;
 	while ( high >= low ) {
 		int middle = ( low + high ) >> 1;
-		const VoxelSliceSpan *span = &surfaceSpans[middle];
+		const Slice::Range *span = &surfaceSpans[middle];
 		unsigned short first = span->start;
 		if ( y >= first ) {
 			if ( y < span->end ) {
-				VoxelSurfaceRow *const &row = GetSurfaceRows()[surfaceSpans[middle].firstRow - first + y];
-				return row->GetCell( x, cell );
+				Boundary *const &row = GetSurfaceRows()[surfaceSpans[middle].firstRow - first + y];
+				return row->IsInside( x, cell );
 			}
 			low = middle + 1;
 		} else {
@@ -1966,73 +1968,73 @@ bool VoxelSlice::GetSurfaceCell( unsigned short x, unsigned short y, const Voxel
 
 /*
 ================
-VoxelSlice::ToPointers
+NiBinaryVoxelData::Slice::ConvertToPointers
 ================
 */
 // FUNCTION: STBC 0x004abb20
 // PARKED: retail's GetNumBoundaryEntries keeps &spans[solidCount] as its own base ([base + index*12]), this build folds solidCount + index; the first loop's registers swap (solid count ecx in retail)
-VoxelSlice *VoxelSlice::ToPointers( char *rows, char *surfaceRows, VoxelBSPNode *nodes ) {
-	VoxelRow **solid = GetRows();
+NiBinaryVoxelData::Slice *NiBinaryVoxelData::Slice::ConvertToPointers( char *rows, char *surfaceRows, VoxelPackedBsp *nodes ) {
+	Inside **solid = GetRows();
 	unsigned short count = GetRowCount();
 	for ( int i = 0; i < count; i++ ) {
-		solid[i] = (VoxelRow *)( rows + (int)solid[i] );
+		solid[i] = (Inside *)( rows + (int)solid[i] );
 	}
-	VoxelSurfaceRow **surface = GetSurfaceRows();
+	Boundary **surface = GetSurfaceRows();
 	count = GetNumBoundaryEntries();
 	for ( i = 0; i < count; i++ ) {
-		surface[i] = (VoxelSurfaceRow *)( surfaceRows + (int)surface[i] );
-		surface[i]->ToPointers( nodes );
+		surface[i] = (Boundary *)( surfaceRows + (int)surface[i] );
+		surface[i]->ConvertToPointers( nodes );
 	}
-	return (VoxelSlice *)( GetSurfaceRows() + GetNumBoundaryEntries() );
+	return (Slice *)( GetSurfaceRows() + GetNumBoundaryEntries() );
 }
 
 /*
 ================
-VoxelSlice::ToOffsets
+NiBinaryVoxelData::Slice::ConvertToOffsets
 ================
 */
 // FUNCTION: STBC 0x004abcb0
 // PARKED: as ToPointers: GetNumBoundaryEntries folds solidCount + index where retail keeps the surface runs' base apart
-VoxelSlice *VoxelSlice::ToOffsets( char *rows, char *surfaceRows, VoxelBSPNode *nodes ) {
-	VoxelRow **solid = GetRows();
+NiBinaryVoxelData::Slice *NiBinaryVoxelData::Slice::ConvertToOffsets( char *rows, char *surfaceRows, VoxelPackedBsp *nodes ) {
+	Inside **solid = GetRows();
 	unsigned short count = GetRowCount();
 	for ( int i = 0; i < count; i++ ) {
-		solid[i] = (VoxelRow *)( (char *)solid[i] - rows );
+		solid[i] = (Inside *)( (char *)solid[i] - rows );
 	}
-	VoxelSurfaceRow **surface = GetSurfaceRows();
+	Boundary **surface = GetSurfaceRows();
 	count = GetNumBoundaryEntries();
 	for ( i = 0; i < count; i++ ) {
-		surface[i]->ToOffsets( nodes );
-		surface[i] = (VoxelSurfaceRow *)( (char *)surface[i] - surfaceRows );
+		surface[i]->ConvertToOffsets( nodes );
+		surface[i] = (Boundary *)( (char *)surface[i] - surfaceRows );
 	}
-	return (VoxelSlice *)( GetSurfaceRows() + GetNumBoundaryEntries() );
+	return (Slice *)( GetSurfaceRows() + GetNumBoundaryEntries() );
 }
 
 /*
 ================
-VoxelSliceRef::ToPointer
+NiBinaryVoxelData::Dim3::ConvertToPointers
 ================
 */
 // FUNCTION: STBC 0x004abe40
-void VoxelSliceRef::ToPointer( char *slices ) {
+void NiBinaryVoxelData::Dim3::ConvertToPointers( Slice *slices ) {
 	if ( (int)slice == -1 ) {
 		slice = NULL;
 	} else {
-		slice = (VoxelSlice *)( slices + (int)slice );
+		slice = (Slice *)( (char *)slices + (int)slice );
 	}
 }
 
 /*
 ================
-VoxelSliceRef::ToOffset
+NiBinaryVoxelData::Dim3::ConvertToOffsets
 ================
 */
 // FUNCTION: STBC 0x004abe80
-void VoxelSliceRef::ToOffset( char *slices ) {
+void NiBinaryVoxelData::Dim3::ConvertToOffsets( Slice *slices ) {
 	if ( slice == NULL ) {
-		slice = (VoxelSlice *)-1;
+		slice = (Slice *)-1;
 	} else {
-		slice = (VoxelSlice *)( (char *)slice - slices );
+		slice = (Slice *)( (char *)slice - (char *)slices );
 	}
 }
 
@@ -2074,21 +2076,21 @@ void NiBinaryVoxelExtraData::CopyMembers( NiBinaryVoxelExtraData *dest ) {
 
 /*
 ================
-NiBinaryVoxelExtraData::Register
+NiBinaryVoxelExtraData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x004ac000 ?Register@NiBinaryVoxelExtraData@@SAHXZ
+// FUNCTION: STBC 0x004ac000 ?RegisterLoader@NiBinaryVoxelExtraData@@SAHXZ
 NiImplementRegister( NiBinaryVoxelExtraData )
 
 /*
 ================
-NiBinaryVoxelExtraData::CreateObject
+NiBinaryVoxelExtraData::CreateFromStream
 
 Creates the block and loads it.
 ================
 */
 // FUNCTION: STBC 0x004ac150
-void NiBinaryVoxelExtraData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiBinaryVoxelExtraData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiBinaryVoxelExtraData *data = new NiBinaryVoxelExtraData;
 	stream.SetLoadRecord( new NiBinaryVoxelExtraDataLoadRecord );
 	data->LoadBinary( stream );
@@ -2109,11 +2111,11 @@ void NiBinaryVoxelExtraData::LoadBinary( NiStream &stream ) {
 
 /*
 ================
-VoxelPolygon::VoxelPolygon
+VoxelBsp::ClipedPoly::ClipedPoly
 ================
 */
 // FUNCTION: STBC 0x004ac220
-VoxelPolygon::VoxelPolygon( int capacity_ ) {
+VoxelBsp::ClipedPoly::ClipedPoly( int capacity_ ) {
 	count = 0;
 	capacity = capacity_;
 	vertices = new NiPoint3[capacity_];

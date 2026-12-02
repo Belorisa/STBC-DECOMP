@@ -36,8 +36,8 @@
 // FUNCTION: STBC 0x00691ec0 _$E433
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00691aa0 _$E65
-// FUNCTION: STBC 0x00691ab0 _$E64
+// FUNCTION: STBC 0x00691aa0 _$E72
+// FUNCTION: STBC 0x00691ab0 _$E71
 // FUNCTION: STBC 0x00691ae0 _$E76
 // FUNCTION: STBC 0x00691af0 _$E75
 // FUNCTION: STBC 0x00691b00 _$E80
@@ -46,44 +46,44 @@
 // FUNCTION: STBC 0x00691b30 _$E83
 // FUNCTION: STBC 0x00691b40 _$E88
 // FUNCTION: STBC 0x00691b50 _$E87
-// FUNCTION: STBC 0x00691b60 _$E207
-// FUNCTION: STBC 0x00691b70 _$E206
-// FUNCTION: STBC 0x00691b80 _$E149
-// FUNCTION: STBC 0x00691b90 _$E148
-// FUNCTION: STBC 0x00691ba0 _$E162
-// FUNCTION: STBC 0x00691bb0 _$E161
-// FUNCTION: STBC 0x00691c00 _$E216
-// FUNCTION: STBC 0x00691c10 _$E215
-// FUNCTION: STBC 0x00691ca0 _$E107
-// FUNCTION: STBC 0x00691cb0 _$E106
-// FUNCTION: STBC 0x00691ef0 _$E112
-// FUNCTION: STBC 0x00691f00 _$E111
-// FUNCTION: STBC 0x00691f30 _$E117
-// FUNCTION: STBC 0x00691f40 _$E116
-// FUNCTION: STBC 0x00691fd0 _$E126
-// FUNCTION: STBC 0x00691fe0 _$E125
-// FUNCTION: STBC 0x00692050 _$E132
-// FUNCTION: STBC 0x00692060 _$E131
-// FUNCTION: STBC 0x00692070 _$E137
-// FUNCTION: STBC 0x00692080 _$E136
-// FUNCTION: STBC 0x00692090 _$E167
-// FUNCTION: STBC 0x006920a0 _$E166
-// FUNCTION: STBC 0x006920d0 _$E172
-// FUNCTION: STBC 0x006920e0 _$E171
-// FUNCTION: STBC 0x00692130 _$E177
-// FUNCTION: STBC 0x00692140 _$E176
-// FUNCTION: STBC 0x00692170 _$E142
-// FUNCTION: STBC 0x00692180 _$E141
-// FUNCTION: STBC 0x006921d0 _$E182
-// FUNCTION: STBC 0x006921e0 _$E181
-// FUNCTION: STBC 0x006921f0 _$E187
-// FUNCTION: STBC 0x00692200 _$E186
-// FUNCTION: STBC 0x00692310 _$E192
-// FUNCTION: STBC 0x00692320 _$E191
-// FUNCTION: STBC 0x00692350 _$E197
-// FUNCTION: STBC 0x00692360 _$E196
-// FUNCTION: STBC 0x00692370 _$E202
-// FUNCTION: STBC 0x00692380 _$E201
+// FUNCTION: STBC 0x00691b60 _$E105
+// FUNCTION: STBC 0x00691b70 _$E104
+// FUNCTION: STBC 0x00691b80 _$E136
+// FUNCTION: STBC 0x00691b90 _$E135
+// FUNCTION: STBC 0x00691ba0 _$E149
+// FUNCTION: STBC 0x00691bb0 _$E148
+// FUNCTION: STBC 0x00691c00 _$E114
+// FUNCTION: STBC 0x00691c10 _$E113
+// FUNCTION: STBC 0x00691ca0 _$E125
+// FUNCTION: STBC 0x00691cb0 _$E124
+// FUNCTION: STBC 0x00691ef0 _$E154
+// FUNCTION: STBC 0x00691f00 _$E153
+// FUNCTION: STBC 0x00691f30 _$E159
+// FUNCTION: STBC 0x00691f40 _$E158
+// FUNCTION: STBC 0x00691fd0 _$E168
+// FUNCTION: STBC 0x00691fe0 _$E167
+// FUNCTION: STBC 0x00692050 _$E174
+// FUNCTION: STBC 0x00692060 _$E173
+// FUNCTION: STBC 0x00692070 _$E179
+// FUNCTION: STBC 0x00692080 _$E178
+// FUNCTION: STBC 0x00692090 _$E189
+// FUNCTION: STBC 0x006920a0 _$E188
+// FUNCTION: STBC 0x006920d0 _$E194
+// FUNCTION: STBC 0x006920e0 _$E193
+// FUNCTION: STBC 0x00692130 _$E199
+// FUNCTION: STBC 0x00692140 _$E198
+// FUNCTION: STBC 0x00692170 _$E184
+// FUNCTION: STBC 0x00692180 _$E183
+// FUNCTION: STBC 0x006921d0 _$E204
+// FUNCTION: STBC 0x006921e0 _$E203
+// FUNCTION: STBC 0x006921f0 _$E209
+// FUNCTION: STBC 0x00692200 _$E208
+// FUNCTION: STBC 0x00692310 _$E120
+// FUNCTION: STBC 0x00692320 _$E119
+// FUNCTION: STBC 0x00692350 _$E214
+// FUNCTION: STBC 0x00692360 _$E213
+// FUNCTION: STBC 0x00692370 _$E219
+// FUNCTION: STBC 0x00692380 _$E218
 // FUNCTION: STBC 0x00692390 _$E417
 // FUNCTION: STBC 0x006923a0 _$E416
 // FUNCTION: STBC 0x006923b0 _$E422
@@ -92,38 +92,38 @@
 // FUNCTION: STBC 0x006923e0 _$E425
 // FUNCTION: STBC 0x00691cc0 _$E245
 // FUNCTION: STBC 0x00691cd0 _$E244
-// FUNCTION: STBC 0x00691ce0 _$E252
-// FUNCTION: STBC 0x00691cf0 _$E251
+// FUNCTION: STBC 0x00691ce0 _$E249
+// FUNCTION: STBC 0x00691cf0 _$E248
 // FUNCTION: STBC 0x00691ff0 _$E345
 // FUNCTION: STBC 0x00692000 _$E344
 // FUNCTION: STBC 0x00692010 _$E349
 // FUNCTION: STBC 0x00692020 _$E348
-// FUNCTION: STBC 0x00691ac0 _$E221
-// FUNCTION: STBC 0x00691ad0 _$E220
-// FUNCTION: STBC 0x00691bc0 _$E212
-// FUNCTION: STBC 0x00691bd0 _$E211
+// FUNCTION: STBC 0x00691ac0 _$E129
+// FUNCTION: STBC 0x00691ad0 _$E128
+// FUNCTION: STBC 0x00691bc0 _$E110
+// FUNCTION: STBC 0x00691bd0 _$E109
 // FUNCTION: STBC 0x00691be0 _$E226
 // FUNCTION: STBC 0x00691bf0 _$E225
 // FUNCTION: STBC 0x00691c20 _$E230
 // FUNCTION: STBC 0x00691c30 _$E229
 // FUNCTION: STBC 0x00691c40 _$E237
 // FUNCTION: STBC 0x00691c50 _$E236
-// FUNCTION: STBC 0x00691c60 _$E259
-// FUNCTION: STBC 0x00691c70 _$E258
-// FUNCTION: STBC 0x00691c80 _$E263
-// FUNCTION: STBC 0x00691c90 _$E262
-// FUNCTION: STBC 0x00691d00 _$E275
-// FUNCTION: STBC 0x00691d10 _$E274
+// FUNCTION: STBC 0x00691c60 _$E256
+// FUNCTION: STBC 0x00691c70 _$E255
+// FUNCTION: STBC 0x00691c80 _$E260
+// FUNCTION: STBC 0x00691c90 _$E259
+// FUNCTION: STBC 0x00691d00 _$E272
+// FUNCTION: STBC 0x00691d10 _$E271
 // FUNCTION: STBC 0x00691d20 _$E279
 // FUNCTION: STBC 0x00691d30 _$E278
 // FUNCTION: STBC 0x00691d40 _$E319
 // FUNCTION: STBC 0x00691d50 _$E318
 // FUNCTION: STBC 0x00691d60 _$E325
 // FUNCTION: STBC 0x00691d70 _$E324
-// FUNCTION: STBC 0x00691d80 _$E267
-// FUNCTION: STBC 0x00691d90 _$E266
-// FUNCTION: STBC 0x00691da0 _$E271
-// FUNCTION: STBC 0x00691db0 _$E270
+// FUNCTION: STBC 0x00691d80 _$E264
+// FUNCTION: STBC 0x00691d90 _$E263
+// FUNCTION: STBC 0x00691da0 _$E268
+// FUNCTION: STBC 0x00691db0 _$E267
 // FUNCTION: STBC 0x00691dc0 _$E283
 // FUNCTION: STBC 0x00691dd0 _$E282
 // FUNCTION: STBC 0x00691de0 _$E287
@@ -192,7 +192,7 @@ The property as a SubsystemProperty; NULL when it is none.
 */
 // FUNCTION: STBC 0x006923f0 ?Cast@SubsystemProperty@@SAPAV1@PAVTGModelProperty@@@Z
 SubsystemProperty *SubsystemProperty::Cast( TGModelProperty *property ) {
-	if ( property != NULL && property->IsTypeOf( SUBSYSTEMPROPERTY_TYPE ) ) {
+	if ( property != NULL && property->IsTypeOf( CT_SUBSYSTEM_PROPERTY ) ) {
 		return (SubsystemProperty *)property;
 	}
 	return NULL;
@@ -241,13 +241,13 @@ name without its spaces, then the lines of WriteInit.
 */
 // FUNCTION: STBC 0x00692550
 void SubsystemProperty::WriteScript( TGStream *stream ) {
-	char *propertyName = name.Unknown6F56F0();
+	char *propertyName = name.GetCString();
 	TGString variable( propertyName );
 	int space;
 	while ( ( space = variable.FindC( " " ) ) != -1 ) {
-		variable.Unknown6F55C0( space, 1 );
+		variable.Remove( space, 1 );
 	}
-	char *variableName = variable.Unknown6F56F0();
+	char *variableName = variable.GetCString();
 
 	stream->WriteCLine( variableName );
 	stream->WriteCLine( " = App.SubsystemProperty_Create(" );
@@ -333,14 +333,14 @@ void SubsystemProperty::WriteInit( TGStream *stream, char *variableName ) {
 
 /*
 ================
-SubsystemProperty::VirtualSlot15
+SubsystemProperty::ShowDisplayModel
 
 Shows the subsystem's display model under the viewer's root node, building
 it the first time, or hides it.
 ================
 */
 // FUNCTION: STBC 0x006929a0
-void SubsystemProperty::VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent ) {
+void SubsystemProperty::ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent ) {
 	if ( !show ) {
 		if ( debugNode != NULL ) {
 			debugNode->SetAppCulled( true );
@@ -349,7 +349,7 @@ void SubsystemProperty::VirtualSlot15( bool show, ModelPropertyViewer *viewer, N
 	}
 	if ( debugNode == NULL ) {
 		debugNode = new NiNode;
-		debugNode->AddExtraData( new DisplayModelExtraData );
+		debugNode->PrependExtraData( new DisplayModelExtraData );
 		viewer->GetRootNode()->AttachChild( debugNode, false );
 	}
 	debugNode->SetAppCulled( false );
@@ -359,21 +359,21 @@ void SubsystemProperty::VirtualSlot15( bool show, ModelPropertyViewer *viewer, N
 		viewer->GetRootNode()->AttachChild( debugNode, false );
 		debugNode->DecRefCount();
 	}
-	Unknown692B10( viewer->GetRootNode() );
+	UpdateDisplayModel( viewer->GetRootNode() );
 }
 
 /*
 ================
-SubsystemProperty::Unknown692B10
+SubsystemProperty::UpdateDisplayModel
 
 Builds the display model the first time: an unlit, opaque copy of the
-geometry Unknown692CC0 makes for the subsystem's radius; later calls resize
-it with Unknown6930B0. The root node goes unused.
+geometry CreateAxisLines makes for the subsystem's radius; later calls resize
+it with UpdateAxisLines. The root node goes unused.
 ================
 */
 // FUNCTION: STBC 0x00692b10
 // PARKED: retail copies the radius through the FPU (the open subsystem-group FPU-copy wall)
-void SubsystemProperty::Unknown692B10( NiNode *root ) {
+void SubsystemProperty::UpdateDisplayModel( NiNode *root ) {
 	float radius = GetRadius();
 	if ( debugNode->GetChildCount() == 0 ) {
 		NiVertexColorProperty *vertexColor = new NiVertexColorProperty;
@@ -385,25 +385,25 @@ void SubsystemProperty::Unknown692B10( NiNode *root ) {
 		alpha->SetAlphaBlending( false );
 		debugNode->AttachProperty( alpha );
 
-		debugNode->AttachChild( Unknown692CC0( radius ), false );
+		debugNode->AttachChild( CreateAxisLines( radius ), false );
 		debugNode->Update( 0.0f );
 		debugNode->UpdateProperties();
 	} else {
-		Unknown6930B0( radius );
+		UpdateAxisLines( radius );
 		debugNode->Update( 0.0f );
 	}
 }
 
 /*
 ================
-SubsystemProperty::Unknown692CC0
+SubsystemProperty::CreateAxisLines
 
 The display geometry: six white lines of the given length from the position,
 along each axis both ways.
 ================
 */
 // FUNCTION: STBC 0x00692cc0
-NiAVObject *SubsystemProperty::Unknown692CC0( float radius ) {
+NiAVObject *SubsystemProperty::CreateAxisLines( float radius ) {
 	NiPoint3 *vertices = new NiPoint3[12];
 	vertices[0] = position;
 	vertices[1] = NiPoint3::UNIT_Y * radius + position;
@@ -443,14 +443,14 @@ NiAVObject *SubsystemProperty::Unknown692CC0( float radius ) {
 
 /*
 ================
-SubsystemProperty::Unknown6930B0
+SubsystemProperty::UpdateAxisLines
 
-Moves the six lines of Unknown692CC0 to the present position at the given
+Moves the six lines of CreateAxisLines to the present position at the given
 length.
 ================
 */
 // FUNCTION: STBC 0x006930b0
-void SubsystemProperty::Unknown6930B0( float radius ) {
+void SubsystemProperty::UpdateAxisLines( float radius ) {
 	NiPointer<NiLines> lines = (NiLines *)debugNode->GetAt( 0 );
 	NiPoint3 *vertices = lines->GetLinesData()->GetVertices();
 	vertices[0] = position;
@@ -473,12 +473,12 @@ void SubsystemProperty::Unknown6930B0( float radius ) {
 
 /*
 ================
-SubsystemProperty::WriteToStream
+SubsystemProperty::Serialize
 ================
 */
 // FUNCTION: STBC 0x006933b0
-bool SubsystemProperty::WriteToStream( TGStream *stream ) {
-	if ( !TGModelProperty::WriteToStream( stream ) ) {
+bool SubsystemProperty::Serialize( TGStream *stream ) {
+	if ( !TGModelProperty::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteFloat( maxCondition );
@@ -498,12 +498,12 @@ bool SubsystemProperty::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-SubsystemProperty::ReadFromStream
+SubsystemProperty::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00693460
-bool SubsystemProperty::ReadFromStream( TGStream *stream ) {
-	if ( !TGModelProperty::ReadFromStream( stream ) ) {
+bool SubsystemProperty::UnSerialize( TGStream *stream ) {
+	if ( !TGModelProperty::UnSerialize( stream ) ) {
 		return false;
 	}
 	maxCondition = stream->ReadFloat();

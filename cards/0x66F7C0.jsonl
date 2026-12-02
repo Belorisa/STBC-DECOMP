@@ -1,0 +1,1 @@
+{"date": "2026-11-24", "kind": "try", "lane": "identity-sweep", "by": "opus", "from": 100.0, "to": 100.0, "how": "identity suspect: a second NiTListBlock<int> constructor; TGInputManager's is 0x6E7C50; only CharacterClass::AddPhoneme (PhonemeList::groups) calls this one, so groups is a NiTList of another 32-bit type (see 0x66F6B0)"}

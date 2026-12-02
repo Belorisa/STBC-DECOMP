@@ -51,8 +51,8 @@
 #include "TGModelUtils.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00545570 _$E531
-// FUNCTION: STBC 0x00545590 _$E530
+// FUNCTION: STBC 0x00545570 _$E532
+// FUNCTION: STBC 0x00545590 _$E531
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00542f70 _$E32
@@ -81,10 +81,10 @@
 // FUNCTION: STBC 0x005431b0 _$E520
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00542ff0 _$E57
-// FUNCTION: STBC 0x00543000 _$E56
-// FUNCTION: STBC 0x00543010 _$E61
-// FUNCTION: STBC 0x00543020 _$E60
+// FUNCTION: STBC 0x00542ff0 _$E64
+// FUNCTION: STBC 0x00543000 _$E63
+// FUNCTION: STBC 0x00543010 _$E68
+// FUNCTION: STBC 0x00543020 _$E67
 // FUNCTION: STBC 0x00543030 _$E72
 // FUNCTION: STBC 0x00543040 _$E71
 // FUNCTION: STBC 0x00543050 _$E76
@@ -93,14 +93,14 @@
 // FUNCTION: STBC 0x00543080 _$E79
 // FUNCTION: STBC 0x00543090 _$E84
 // FUNCTION: STBC 0x005430a0 _$E83
-// FUNCTION: STBC 0x005430b0 _$E208
-// FUNCTION: STBC 0x005430c0 _$E207
-// FUNCTION: STBC 0x005430d0 _$E150
-// FUNCTION: STBC 0x005430e0 _$E149
-// FUNCTION: STBC 0x005430f0 _$E163
-// FUNCTION: STBC 0x00543100 _$E162
-// FUNCTION: STBC 0x00543110 _$E213
-// FUNCTION: STBC 0x00543120 _$E212
+// FUNCTION: STBC 0x005430b0 _$E106
+// FUNCTION: STBC 0x005430c0 _$E105
+// FUNCTION: STBC 0x005430d0 _$E113
+// FUNCTION: STBC 0x005430e0 _$E112
+// FUNCTION: STBC 0x005430f0 _$E126
+// FUNCTION: STBC 0x00543100 _$E125
+// FUNCTION: STBC 0x00543110 _$E131
+// FUNCTION: STBC 0x00543120 _$E130
 // FUNCTION: STBC 0x005435f0 _$E218
 // FUNCTION: STBC 0x00543600 _$E217
 // FUNCTION: STBC 0x00543890 _$E222
@@ -113,14 +113,14 @@
 // FUNCTION: STBC 0x00544b70 _$E361
 // FUNCTION: STBC 0x00544c30 _$E366
 // FUNCTION: STBC 0x00544c40 _$E365
-// FUNCTION: STBC 0x00544cb0 _$E108
-// FUNCTION: STBC 0x00544cc0 _$E107
+// FUNCTION: STBC 0x00544cb0 _$E136
+// FUNCTION: STBC 0x00544cc0 _$E135
 // FUNCTION: STBC 0x00544cd0 _$E260
 // FUNCTION: STBC 0x00544ce0 _$E259
-// FUNCTION: STBC 0x00544cf0 _$E267
-// FUNCTION: STBC 0x00544d00 _$E266
-// FUNCTION: STBC 0x00544d10 _$E271
-// FUNCTION: STBC 0x00544d20 _$E270
+// FUNCTION: STBC 0x00544cf0 _$E264
+// FUNCTION: STBC 0x00544d00 _$E263
+// FUNCTION: STBC 0x00544d10 _$E268
+// FUNCTION: STBC 0x00544d20 _$E267
 // FUNCTION: STBC 0x00544d30 _$E275
 // FUNCTION: STBC 0x00544d40 _$E274
 // FUNCTION: STBC 0x00544d50 _$E279
@@ -147,12 +147,12 @@
 // FUNCTION: STBC 0x00544ea0 _$E401
 // FUNCTION: STBC 0x00544eb0 _$E406
 // FUNCTION: STBC 0x00544ec0 _$E405
-// FUNCTION: STBC 0x00544ed0 _$E113
-// FUNCTION: STBC 0x00544ee0 _$E112
+// FUNCTION: STBC 0x00544ed0 _$E141
+// FUNCTION: STBC 0x00544ee0 _$E140
 // FUNCTION: STBC 0x00544ef0 _$E410
 // FUNCTION: STBC 0x00544f00 _$E409
-// FUNCTION: STBC 0x00544f10 _$E118
-// FUNCTION: STBC 0x00544f20 _$E117
+// FUNCTION: STBC 0x00544f10 _$E146
+// FUNCTION: STBC 0x00544f20 _$E145
 // FUNCTION: STBC 0x00544f30 _$E414
 // FUNCTION: STBC 0x00544f40 _$E413
 // FUNCTION: STBC 0x00544f50 _$E418
@@ -161,42 +161,42 @@
 // FUNCTION: STBC 0x00544f80 _$E421
 // FUNCTION: STBC 0x00544f90 _$E426
 // FUNCTION: STBC 0x00544fa0 _$E425
-// FUNCTION: STBC 0x00544fb0 _$E127
-// FUNCTION: STBC 0x00544fc0 _$E126
+// FUNCTION: STBC 0x00544fb0 _$E155
+// FUNCTION: STBC 0x00544fc0 _$E154
 // FUNCTION: STBC 0x00544fd0 _$E430
 // FUNCTION: STBC 0x00544fe0 _$E429
 // FUNCTION: STBC 0x00544ff0 _$E434
 // FUNCTION: STBC 0x00545000 _$E433
 // FUNCTION: STBC 0x00545010 _$E438
 // FUNCTION: STBC 0x00545020 _$E437
-// FUNCTION: STBC 0x00545030 _$E133
-// FUNCTION: STBC 0x00545040 _$E132
-// FUNCTION: STBC 0x00545050 _$E138
-// FUNCTION: STBC 0x00545060 _$E137
-// FUNCTION: STBC 0x00545070 _$E168
-// FUNCTION: STBC 0x00545080 _$E167
+// FUNCTION: STBC 0x00545030 _$E161
+// FUNCTION: STBC 0x00545040 _$E160
+// FUNCTION: STBC 0x00545050 _$E166
+// FUNCTION: STBC 0x00545060 _$E165
+// FUNCTION: STBC 0x00545070 _$E176
+// FUNCTION: STBC 0x00545080 _$E175
 // FUNCTION: STBC 0x00545090 _$E442
 // FUNCTION: STBC 0x005450a0 _$E441
-// FUNCTION: STBC 0x005450b0 _$E173
-// FUNCTION: STBC 0x005450c0 _$E172
+// FUNCTION: STBC 0x005450b0 _$E181
+// FUNCTION: STBC 0x005450c0 _$E180
 // FUNCTION: STBC 0x005450d0 _$E446
 // FUNCTION: STBC 0x005450e0 _$E445
 // FUNCTION: STBC 0x005450f0 _$E450
 // FUNCTION: STBC 0x00545100 _$E449
-// FUNCTION: STBC 0x00545110 _$E178
-// FUNCTION: STBC 0x00545120 _$E177
+// FUNCTION: STBC 0x00545110 _$E186
+// FUNCTION: STBC 0x00545120 _$E185
 // FUNCTION: STBC 0x00545130 _$E454
 // FUNCTION: STBC 0x00545140 _$E453
-// FUNCTION: STBC 0x00545150 _$E143
-// FUNCTION: STBC 0x00545160 _$E142
+// FUNCTION: STBC 0x00545150 _$E171
+// FUNCTION: STBC 0x00545160 _$E170
 // FUNCTION: STBC 0x00545170 _$E458
 // FUNCTION: STBC 0x00545180 _$E457
 // FUNCTION: STBC 0x00545190 _$E462
 // FUNCTION: STBC 0x005451a0 _$E461
-// FUNCTION: STBC 0x005451b0 _$E183
-// FUNCTION: STBC 0x005451c0 _$E182
-// FUNCTION: STBC 0x005451d0 _$E188
-// FUNCTION: STBC 0x005451e0 _$E187
+// FUNCTION: STBC 0x005451b0 _$E191
+// FUNCTION: STBC 0x005451c0 _$E190
+// FUNCTION: STBC 0x005451d0 _$E196
+// FUNCTION: STBC 0x005451e0 _$E195
 // FUNCTION: STBC 0x005451f0 _$E466
 // FUNCTION: STBC 0x00545200 _$E465
 // FUNCTION: STBC 0x00545210 _$E470
@@ -213,14 +213,14 @@
 // FUNCTION: STBC 0x005452c0 _$E489
 // FUNCTION: STBC 0x005452d0 _$E494
 // FUNCTION: STBC 0x005452e0 _$E493
-// FUNCTION: STBC 0x005452f0 _$E193
-// FUNCTION: STBC 0x00545300 _$E192
+// FUNCTION: STBC 0x005452f0 _$E201
+// FUNCTION: STBC 0x00545300 _$E200
 // FUNCTION: STBC 0x00545310 _$E498
 // FUNCTION: STBC 0x00545320 _$E497
-// FUNCTION: STBC 0x00545330 _$E198
-// FUNCTION: STBC 0x00545340 _$E197
-// FUNCTION: STBC 0x00545350 _$E203
-// FUNCTION: STBC 0x00545360 _$E202
+// FUNCTION: STBC 0x00545330 _$E206
+// FUNCTION: STBC 0x00545340 _$E205
+// FUNCTION: STBC 0x00545350 _$E211
+// FUNCTION: STBC 0x00545360 _$E210
 // FUNCTION: STBC 0x005455a0 _$E502
 // FUNCTION: STBC 0x005455b0 _$E501
 // FUNCTION: STBC 0x005455c0 _$E507
@@ -277,7 +277,7 @@ RadarBlip::GetObjType
 */
 // FUNCTION: STBC 0x00543200
 int RadarBlip::GetObjType( void ) {
-	return RADARBLIP_TYPE;
+	return CT_RADAR_BLIP;
 }
 
 /*
@@ -287,7 +287,7 @@ RadarBlip::IsTypeOf
 */
 // FUNCTION: STBC 0x00543210
 bool RadarBlip::IsTypeOf( int type ) {
-	if ( type == RADARBLIP_TYPE ) {
+	if ( type == CT_RADAR_BLIP ) {
 		return true;
 	}
 	return TGIcon::IsTypeOf( type );
@@ -406,12 +406,12 @@ void RadarBlip::UpdateDirection( void ) {
 
 /*
 ================
-RadarBlip::WriteToStream
+RadarBlip::Serialize
 ================
 */
 // FUNCTION: STBC 0x00543610
-bool RadarBlip::WriteToStream( TGStream *stream ) {
-	if ( !TGIcon::WriteToStream( stream ) ) {
+bool RadarBlip::Serialize( TGStream *stream ) {
+	if ( !TGIcon::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( shipID );
@@ -420,12 +420,12 @@ bool RadarBlip::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-RadarBlip::ReadFromStream
+RadarBlip::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00543640
-bool RadarBlip::ReadFromStream( TGStream *stream ) {
-	if ( !TGIcon::ReadFromStream( stream ) ) {
+bool RadarBlip::UnSerialize( TGStream *stream ) {
+	if ( !TGIcon::UnSerialize( stream ) ) {
 		return false;
 	}
 	shipID = stream->ReadID();
@@ -591,7 +591,7 @@ RadarScope::IsIncomingTorpedo
 */
 // FUNCTION: STBC 0x00543cd0
 bool RadarScope::IsIncomingTorpedo( ObjectClass *object ) {
-	if ( object->IsTypeOf( TORPEDO_TYPE ) ) {
+	if ( object->IsTypeOf( CT_TORPEDO ) ) {
 		Torpedo *torpedo = Torpedo::Cast( object );
 		ShipClass *player = Game::GetCurrentPlayer();
 		if ( player != NULL && torpedo->GetTargetID() == player->GetObjID() ) {
@@ -780,7 +780,7 @@ void RadarScope::Update( void ) {
 			continue;
 		}
 		RadarBlip *blip = NULL;
-		if ( object->IsTypeOf( SHIPCLASS_TYPE ) ) {
+		if ( object->IsTypeOf( CT_SHIP ) ) {
 			if ( sensors->IsObjectVisible( object ) ) {
 				int icon = BLIP_ICON_SHIP;
 				ShipClass *ship = ShipClass::Cast( object );
@@ -798,7 +798,7 @@ void RadarScope::Update( void ) {
 				numBlips++;
 			}
 		} else {
-			bool isDot = object->IsTypeOf( TORPEDO_TYPE );
+			bool isDot = object->IsTypeOf( CT_TORPEDO );
 			if ( !isDot ) {
 				if ( DamageableObject::Cast( object ) != NULL ) {
 					DamageableObject *damageable = DamageableObject::Cast( object );
@@ -892,7 +892,7 @@ The player's ship leaving its set takes the blips and the brackets down.
 // FUNCTION: STBC 0x00544a00
 void RadarScope::SetObjectUpdate( TGEvent *event ) {
 	int type = event->GetEventType();
-	if ( event->GetDestination()->IsTypeOf( PHYSICSOBJECTCLASS_TYPE ) ) {
+	if ( event->GetDestination()->IsTypeOf( CT_PHYSICS_OBJECT ) ) {
 		TGEventHandlerObject *object = event->GetDestination();
 		ShipClass *player = Game::GetCurrentPlayer();
 		if ( player != NULL && ( type == ET_EXITED_SET || type == ET_TORPEDO_EXITED_SET ) && object == player ) {
@@ -944,15 +944,15 @@ void RadarScope::ClearBrackets( void ) {
 
 /*
 ================
-RadarScope::WriteToStream
+RadarScope::Serialize
 
 The pane, then the target bracket's ID, the range limit, the player's ID
 and the saved float.
 ================
 */
-// FUNCTION: STBC 0x00544b80 ?WriteToStream@RadarScope@@UAE_NPAVTGStream@@@Z
-bool RadarScope::WriteToStream( TGStream *stream ) {
-	if ( !TGPane::WriteToStream( stream ) ) {
+// FUNCTION: STBC 0x00544b80 ?Serialize@RadarScope@@UAE_NPAVTGStream@@@Z
+bool RadarScope::Serialize( TGStream *stream ) {
+	if ( !TGPane::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( TGObject::GetSavedID( targetBracket ) );
@@ -964,12 +964,12 @@ bool RadarScope::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-RadarScope::ReadFromStream
+RadarScope::UnSerialize
 ================
 */
-// FUNCTION: STBC 0x00544be0 ?ReadFromStream@RadarScope@@UAE_NPAVTGStream@@@Z
-bool RadarScope::ReadFromStream( TGStream *stream ) {
-	if ( !TGPane::ReadFromStream( stream ) ) {
+// FUNCTION: STBC 0x00544be0 ?UnSerialize@RadarScope@@UAE_NPAVTGStream@@@Z
+bool RadarScope::UnSerialize( TGStream *stream ) {
+	if ( !TGPane::UnSerialize( stream ) ) {
 		return false;
 	}
 	targetBracket = (TGUIObject *)stream->ReadID();

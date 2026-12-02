@@ -43,7 +43,7 @@
 class TGObject;
 
 // GetObjType's value for a ConditionScript.
-#define CONDITIONSCRIPT_TYPE	0x8037
+#define CT_CONDITION_SCRIPT	0x8037
 
 // Makes a C++ condition from ConditionScript_Create's arguments; NULL on
 // failure (invented name).
@@ -72,11 +72,11 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00442000 ?GetObjType@ConditionScript@@UAEHXZ
-	virtual int		GetObjType( void ) { return CONDITIONSCRIPT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_CONDITION_SCRIPT; }
 	// FUNCTION: STBC 0x00442010 ?IsTypeOf@ConditionScript@@UAE_NH@Z
-	virtual bool	IsTypeOf( int type ) { if ( type == CONDITIONSCRIPT_TYPE ) { return true; } return TGCondition::IsTypeOf( type ); }
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	IsTypeOf( int type ) { if ( type == CT_CONDITION_SCRIPT ) { return true; } return TGCondition::IsTypeOf( type ); }
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00442040 ?GetClassName@ConditionScript@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "ConditionScript"; }
 	// FUNCTION: STBC 0x00442050 ?GetSwigTypeName@ConditionScript@@UAEPADXZ

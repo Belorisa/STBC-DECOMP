@@ -30,7 +30,7 @@
 #define INPUT_EVENT_FLAGS		0xFF00
 
 // GetObjType's value for a TGIEvent (its slot 1, 0x5C9550).
-#define TGIEVENT_TYPE			0x403
+#define CT_TG_I_EVENT			0x403
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x005c95c0 ??_GTGIEvent@@UAEPAXI@Z @game/AppWrap
@@ -49,7 +49,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x005c9550 ?GetObjType@TGIEvent@@UAEHXZ @game/AppWrap
-	virtual int		GetObjType( void ) { return TGIEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_I_EVENT; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x005c9590 ?GetClassName@TGIEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetClassName( void ) { return "TGIEvent"; }
@@ -69,7 +69,7 @@ TGIEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x005c9560 ?IsTypeOf@TGIEvent@@UAE_NH@Z @game/AppWrap
 inline bool TGIEvent::IsTypeOf( int type ) {
-	if ( type == TGIEVENT_TYPE ) {
+	if ( type == CT_TG_I_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );

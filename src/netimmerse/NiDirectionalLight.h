@@ -24,23 +24,23 @@
 #include "NiLight.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiDirectionalLightLoadRecord
-
-CreateObject (0x7F9FB0) allocates 0x40 bytes and stores the effect's record
-layout under its own vptr; it adds nothing to it. The class name is
-invented.
-================
-*/
-// FUNCTION: STBC 0x7FA0D0 ??_GNiDirectionalLightLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7FA0F0 ??1NiDirectionalLightLoadRecord@@UAE@XZ
-class NiDirectionalLightLoadRecord : public NiLightLoadRecord {
-};
-
 // FUNCTION: STBC 0x007FA380 ??_GNiDirectionalLight@@UAEPAXI@Z
 class NiDirectionalLight : public NiLight {
 public:
+	/*
+	================
+	NiDirectionalLight::LinkRecord
+
+	CreateFromStream (0x7F9FB0) allocates 0x40 bytes and stores the effect's record
+	layout under its own vptr; it adds nothing to it. The class name is
+	DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x7FA0D0 ??_GLinkRecord@NiDirectionalLight@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7FA0F0 ??1LinkRecord@NiDirectionalLight@@UAE@XZ
+	class LinkRecord : public NiLight::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x007FA370 ?GetRTTI@NiDirectionalLight@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -57,7 +57,9 @@ public:
 
 	virtual					~NiDirectionalLight();
 
+protected:
 	virtual void			UpdateWorldData();
+public:
 
 	// FUNCTION: STBC 0x007FA3B0 ?GetEffectType@NiDirectionalLight@@UBEHXZ
 	virtual int				GetEffectType() const { return DIR_LIGHT; }
@@ -67,8 +69,8 @@ public:
 	const NiPoint3 &		GetWorldDirection() const { return worldDirection; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

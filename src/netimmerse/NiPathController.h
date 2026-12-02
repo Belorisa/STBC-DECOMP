@@ -31,27 +31,27 @@
 
 class NiMatrix3;
 
-/*
-================
-NiPathControllerLoadRecord
-
-The record CreateObject hands the stream: NiTimeController's link IDs and
-those of the path and percentage data, under a vtable of its own
-(0x898788). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x007ae8f0 ??_GNiPathControllerLoadRecord@@UAEPAXI@Z @netimmerse/NiPathController
-class NiPathControllerLoadRecord : public NiTimeControllerLoadRecord {
-public:
-							NiPathControllerLoadRecord() { pathDataLinkID = 0; pctDataLinkID = 0; }
-
-	unsigned int			pathDataLinkID;
-	unsigned int			pctDataLinkID;
-};
-
 // FUNCTION: STBC 0x007ae8d0 ??_GNiPathController@@UAEPAXI@Z @netimmerse/NiPathController
 class NiPathController : public NiTimeController {
 public:
+	/*
+	================
+	NiPathController::LinkRecord
+
+	The record CreateFromStream hands the stream: NiTimeController's link IDs and
+	those of the path and percentage data, under a vtable of its own
+	(0x898788). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x007ae8f0 ??_GLinkRecord@NiPathController@@UAEPAXI@Z @netimmerse/NiPathController
+	class LinkRecord : public NiTimeController::LinkRecord {
+	public:
+								LinkRecord() { pathDataLinkID = 0; pctDataLinkID = 0; }
+
+		unsigned int			pathDataLinkID;
+		unsigned int			pctDataLinkID;
+	};
+
 	// FUNCTION: STBC 0x7AE8C0 ?GetRTTI@NiPathController@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -134,11 +134,11 @@ public:
 	short					GetFollowAxis() const { return followAxis; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	// the first NiPathController of the target's list (name invented)
-	static NiPathController *	FindController( NiObjectNET *target );
+	static NiPathController *	GetController( NiObjectNET *target );
 
 	static const NiRTTI		rtti;
 
@@ -196,7 +196,7 @@ protected:
 	unsigned int			lastPctIndex;
 	NiPointer<NiPosData>	pathData;
 	NiPointer<NiFloatData>	pctData;
-	float *					pathLengths;	// one per path key
+	float *					partialLength;	// one per path key (AnimOnly.exe 0x49BC30, NiPathController.cpp: m_pPartialLength)
 	float					totalLength;	// -1 until measured
 	float					maxBankAngle;
 	float					smoothing;

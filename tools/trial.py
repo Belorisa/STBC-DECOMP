@@ -1,14 +1,18 @@
-"""Fast variant trials: compile a few hand-written spellings of one function against retail, about 0.3 s each.
+"""Fast variant trials: compile spellings of one function (hand-written or generated) against retail, about 0.3 s each.
 
     python tools/trial.py 0x59D5B0 build/trial/forcetogroup-a.cpp            # one variant first: does it move?
-    python tools/trial.py 0x59D5B0 a.cpp b.cpp c.cpp                         # then a set (at most 20)
+    python tools/trial.py 0x59D5B0 a.cpp b.cpp c.cpp                         # a set, any size
     python tools/trial.py 0x59D5B0 a.cpp --show                              # with the diff of each against retail
 
 A variant is a file the worker writes by hand: the function's whole definition as it would stand in the source (from
 its return type to its closing brace; comment lines before it are kept). The tool preprocesses the function's unit
 once with its own flags (`cl /E`, cached in build/trial/ by the unit's fingerprint), puts each variant in place of the
-definition in the preprocessed text, compiles that with the unit's flags, and compares the function's bytes with
-retail's, relocation fields masked on both sides. A variant that uses a macro (the preprocessed text has none) is
+definition in the preprocessed text, compiles that with the unit's flags, and compares each object with retail as
+`decomp.py match` does (MatchScorer: the same status and score match prints for that source; the units are loaded
+from build/obj once a run, about 7 s, while the compiles run). The masked comparison (relocation fields zeroed on
+both sides, trailing padding stripped) is printed beside it: it is on another scale, and its exact verdict ignores
+which function or datum a relocation names, so a masked-exact variant can still be a DIFF or a WRONG-REFERENT;
+`--masked` prints it alone, without loading the units. A variant that uses a macro (the preprocessed text has none) is
 compiled from a scratch copy of the unit's source instead (a variant naming an identifier the preprocessed text never
 spells goes there directly), at the cost of the unit's own compile. The unmodified preprocessed text is
 compiled too, as the base; a base that differs from build/obj's object is reported (the fast path then doesn't
@@ -17,16 +21,10 @@ compiled from a scratch copy of the header with the variant in place, searched f
 header's other files hard-linked beside it), the unit's own source unchanged. A unit built with /YX (its module's "auto_pch" switch) compiles every
 variant, and the base, from the scratch copy: its code depends on where the precompiled include block ends.
 
-The bounds are the user's (docs/rulings.md, "Fast variant trials are a bounded tool", 2026-11-18), and the tool
-enforces them:
-
-- variants are hand-written files: there is no generator, and a variant file that repeats another is refused;
-- a set runs only after one variant was shown to move the function's output: a run with a single variant records,
-  in build/trial/<address>.json, whether it moved the bytes, keyed by the function's current source; a run with more
-  than one is refused until such a record exists for the same source;
-- at most 20 variants a run;
-- the output ranks the variants by score, and an exact one is marked as a clue, not an answer: the spelling still
-  needs its evidence (docs/evidence.md), and the source change is made and matched through `decomp.py match`.
+Variants may be written by hand or generated, and a run takes any number of them (docs/rulings.md, "Variant trials
+and permuters", 2026-11-23); a variant file that repeats another is refused. The output ranks the variants by score
+and marks an exact one: the change is then made in src/ and matched through `decomp.py match`, and it counts only
+when it also passes the [match] rules and the reader test (a fakematch is MATCH-PENDING, whatever produced it).
 
 Method after C:/Recomp/x87-fast-variant-compile.py (an x87 lane's one-off script) and bw1-decomp's
 tools/tiebreak-probe.py and variant-sweep.py (openblack's Black & White decompilation, CC0), which compile hand-made
@@ -35,11 +33,10 @@ variants of a unit; this one is bounded and compiles from the preprocessed unit.
 import argparse
 import concurrent.futures
 import difflib
-import hashlib
-import json
 import os
 import re
 import shutil
+import threading
 import sys
 from pathlib import Path
 
@@ -49,7 +46,6 @@ import decomp  # noqa: E402
 import pe  # noqa: E402
 
 WORK = decomp.BUILD / "trial"
-MAX_VARIANTS = 20
 
 
 # --- pure parts (tools/tests/test_trial.py) ---------------------------------------------------------------------------
@@ -154,20 +150,6 @@ def nav_score(ours, retail, addr):
     return round(100.0 * difflib.SequenceMatcher(None, a, b, autojunk=False).ratio(), 1)
 
 
-def check_gate(state, src_digest, n_variants):
-    """None when a run of n variants may go ahead, else the refusal. A set needs a recorded variant that moved the
-    output of this source."""
-    if n_variants > MAX_VARIANTS:
-        return "%d variants: at most %d a run (docs/rulings.md, \"Fast variant trials are a bounded tool\")" % (
-            n_variants, MAX_VARIANTS)
-    if n_variants <= 1:
-        return None
-    if not state or state.get("src") != src_digest or not state.get("moved"):
-        return ("run one variant first and show that it moves the output (a set runs only after that, for the same "
-                "source of the function)")
-    return None
-
-
 def rank(results):
     """Results sorted by score, best first; failures last."""
     return sorted(results, key=lambda r: (r["score"] is None, -(r["score"] or 0), r["name"]))
@@ -258,9 +240,29 @@ def make_shadow(root, header, text, sd):
 
 
 def compile_text(unit, path, entry, text, d, preprocessed, header=None):
-    """Compile `text` (preprocessed, or a whole source file) in directory d; (code, relocs, start) or an error.
+    """Compile `text` (preprocessed, or a whole source file) in directory d; (code, relocs, start, object) or an
+    error.
     header = (path, text) compiles the unit's source with that header's text in place of the file's, from a scratch
     copy searched first (text is then the unit's source, normally unchanged)."""
+    c, err = compile_object(unit, path, text, d, preprocessed, header)
+    if c is None:
+        return None, err
+    got, err = function_code(c, entry)
+    return (None if got is None else got + (c,)), err
+
+
+def function_code(c, entry):
+    """(code, relocs, start) of the entry's function in a compiled object, or (None, error)."""
+    s, err = decomp.find_symbol(c, entry)
+    if s is None:
+        return None, err
+    sec = c.section(s.section)
+    start, end = c.function_extent(s)
+    return (sec.data[start:end], [r for r in sec.relocs if start <= r[0] < end], start), None
+
+
+def compile_object(unit, path, text, d, preprocessed, header=None):
+    """compile_text's compile: the object (a coff.Coff) or (None, error)."""
     d.mkdir(parents=True, exist_ok=True)
     obj = d / "t.obj"
     if preprocessed:
@@ -286,13 +288,7 @@ def compile_text(unit, path, entry, text, d, preprocessed, header=None):
     if rc != 0 or not obj.exists():
         errs = [l for l in out.splitlines() if " error " in l]
         return None, (errs[0] if errs else (out.strip().splitlines() or ["compile failed"])[-1])
-    c = coff.Coff(obj.read_bytes())
-    s, err = decomp.find_symbol(c, entry)
-    if s is None:
-        return None, err
-    sec = c.section(s.section)
-    start, end = c.function_extent(s)
-    return (sec.data[start:end], [r for r in sec.relocs if start <= r[0] < end], start), None
+    return coff.Coff(obj.read_bytes()), None
 
 
 IDENT = re.compile(r"[A-Za-z_]\w*")
@@ -304,7 +300,10 @@ def unknown_names(variant, known):
     return set(IDENT.findall(variant)) - known
 
 
-def run_variant(img, unit, path, entry, pre, known, span, source_lines, first, last, name, variant, d):
+def run_variant(img, unit, path, entry, pre, known, span, source_lines, first, last, name, variant, d,
+                scorer=None):
+    """Compile one variant (None: the unmodified unit) and score it: the masked comparison (`scored`), and, with a
+    MatchScorer, `match`'s row for the same object ("match": status and score)."""
     got, err, via = None, None, "i"
     # a /YX unit's code depends on where its precompiled include block ends, which the preprocessed text no longer
     # shows: under the switch every variant (and the base) compiles from the scratch copy of the source
@@ -325,14 +324,121 @@ def run_variant(img, unit, path, entry, pre, known, span, source_lines, first, l
         via = "source"
     if got is None:
         return {"name": name, "score": None, "error": err}
+    out = dict(scored(img, entry, got[:3]), name=name, via=via)
+    if scorer is not None:
+        out["match"] = scorer.row(got[3])
+    return out
+
+
+def scored(img, entry, got):
+    """The result dict of one compiled function (code, relocs, start) against retail: score, exact, bytes, retail."""
     code, relocs, start = got
     while code and code[-1] in (0x90, 0xCC):
         code = code[:-1]
     retail = img.read(entry.addr, len(code)) or b""
     ours, theirs = masked(code, relocs, start, retail)
     exact = ours == theirs
-    return {"name": name, "score": 100.0 if exact else min(99.9, nav_score(ours, retail, entry.addr)),
-            "exact": exact, "bytes": ours, "retail": retail, "via": via}
+    return {"score": 100.0 if exact else min(99.9, nav_score(ours, retail, entry.addr)),
+            "exact": exact, "bytes": ours, "retail": retail}
+
+
+class MatchScorer:
+    """`decomp.py match`'s verdict on a compiled object of the unit: its status (MATCH, REFERENT, WRONG-REFERENT,
+    DIFF) and score for one function, the same numbers `match` prints for that source.
+
+    `match` scores the function's whole extent (its trailing padding included) with its relocations resolved to
+    retail addresses, after the unit's earlier annotations have placed their referents; the masked score of
+    `scored` strips the padding and zeroes the relocation fields, which is fast but on another scale (TGParagraph's
+    0x732EF0: 90.4 masked, 86.7 by match). So each object is compared as `match` compares it: every unit loaded
+    from build/obj (about 6 s, once a run), then, per object, a fresh resolver over them with the trial's unit in
+    place of the unit's own, the tree's copies decided, and the unit's annotations compared in order up to the
+    function. Serialised (the resolver's state is not shared between threads); about half a second each."""
+
+    def __init__(self, addr):
+        """Starts loading the units in a thread of its own, so the compiles run meanwhile; row() waits for it."""
+        self.addr = addr
+        self.lock = threading.Lock()
+        self.failed = None
+        self._loader = threading.Thread(target=self._load, daemon=True)
+        self._loader.start()
+
+    def _load(self):
+        try:
+            self._load_units()
+        except Exception as ex:     # reported by row(): the masked scores still stand
+            self.failed = "%s: %s" % (type(ex).__name__, ex)
+
+    def _load_units(self):
+        addr = self.addr
+        all_units = decomp.source_files()
+        objdir = decomp.BUILD / "obj"
+        self.objs = {u: objdir / (u + ".obj") for u in all_units if (objdir / (u + ".obj")).exists()}
+        self.img = pe.Image(decomp.target_image())
+        self.units = decomp.load_units(self.objs, all_units)
+        self.claims = decomp.extra_symbols()
+        self.owner = next((u.name for u in self.units.values()
+                           if any(e.kind == "FUNCTION" and e.addr == addr for e in u.entries)), None)
+        # the other units' data reads, the tree's vote on each datum's copy (collect_reads, from its cache)
+        reads = decomp.collect_reads(decomp.Resolver(self.img, self.units, self.claims), self.objs)
+        self.reads = {k: v for k, v in reads.items() if k[0] != self.owner}
+
+    def trial_unit(self, obj):
+        """The owner's Unit with obj in place of its build/obj object: the same entries, in the same order, each
+        found in obj (an entry the load gave an error keeps it)."""
+        orig = self.units[self.owner]
+        u = decomp.Unit(orig.name, obj, list(orig.entries))
+        u.errors = {}
+        for e in u.entries:
+            if e.addr in orig.symbols or e.addr not in orig.errors:
+                s, err = decomp.find_symbol(obj, e)
+                if s is not None:
+                    u.symbols[e.addr] = s
+                elif err is not None:
+                    u.errors[e.addr] = err
+            else:
+                u.errors[e.addr] = orig.errors[e.addr]
+        return u
+
+    def own_reads(self, res, u):
+        """The tree's reads with the trial unit's own in place of its build/obj object's: collect_reads' loop for one
+        unit, uncached, its agreeing sites kept in res.agree for compare_bytes (decomp.prepare_copies)."""
+        reads = dict(self.reads)
+        for e in u.entries:
+            sym = u.symbols.get(e.addr)
+            if e.kind != "FUNCTION" or sym is None or not sym.defined or not u.obj.section(sym.section).is_code:
+                continue
+            sec = u.obj.section(sym.section)
+            start, end = u.obj.function_extent(sym)
+            relocs = [r for r in sec.relocs if start <= r[0] < end]
+            agree = decomp.agreeing_sites(sec.data[start:end], relocs, start, res.img.read(e.addr, end - start))
+            res.agree[(u.name, e.addr)] = agree
+            got = decomp.data_reads(res.img, u, e, agree)
+            if got:
+                reads[(u.name, e.addr)] = got
+        return reads
+
+    def row(self, obj):
+        """The function's result row as `match` gives it for obj (a coff.Coff of the owner unit), or None when the
+        units didn't load or no loaded unit holds the function."""
+        self._loader.join()
+        if self.failed is not None or self.owner is None:
+            return None
+        with self.lock:
+            tu = self.trial_unit(obj)
+            units = dict(self.units)
+            units[self.owner] = tu
+            for u in units.values():        # what a fresh `match` process starts from
+                u.bases, u.bss = {}, {}
+            res = decomp.Resolver(self.img, units, self.claims)
+            res.copy_conflicts = decomp.decide_copies(res, self.own_reads(res, tu))
+            for e in tu.entries:
+                if e.kind == "DATA":
+                    decomp.verify_data(res, tu, e)
+                    continue
+                row, _ = decomp.compare_function(res, tu, e)
+                if e.addr == self.addr:
+                    return row
+        return None
 
 
 def show_diff(r, addr, out):
@@ -344,11 +450,30 @@ def show_diff(r, addr, out):
             out("      retail: " + " ; ".join(b[j1:j2]))
 
 
+def verdict(r):
+    """The result's line tail: match's status, and why a masked-exact compile isn't a MATCH."""
+    m = r.get("match")
+    if m is None:
+        return "  EXACT (masked; match's verdict unavailable)" if r["exact"] else ""
+    if m["status"] == "MATCH":
+        return ("  EXACT (match: MATCH): apply it to src/ and confirm with decomp.py match; the code rules and the "
+                "reader test still decide")
+    why = "; ".join(m.get("problems", [])[:2])
+    if r["exact"]:
+        return "  masked-exact, but match says %s%s" % (
+            m["status"], ": " + why if why else " (a relocation target or the padding differs)")
+    if m["status"] != "DIFF":
+        return "  match: %s%s" % (m["status"], ": " + why if why else "")
+    return ""
+
+
 def main(argv=None, out=print):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("addr", help="the annotated function (0x...)")
     ap.add_argument("variants", nargs="+", help="hand-written variant files: the function's whole definition each")
     ap.add_argument("--show", action="store_true", help="print each variant's differences from retail")
+    ap.add_argument("--masked", action="store_true",
+                    help="the masked score only (no units loaded: about 6 s faster, on another scale than match's)")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     a = ap.parse_args(argv)
     addr = int(a.addr, 16)
@@ -361,17 +486,8 @@ def main(argv=None, out=print):
         if not t.strip():
             raise SystemExit("%s is empty" % v)
         if t in texts.values():
-            raise SystemExit("%s repeats another variant: each one is its own hand-written spelling" % v)
+            raise SystemExit("%s repeats another variant" % v)
         texts[v] = t
-    src_digest = hashlib.sha1(entry.text.encode("latin-1")).hexdigest()[:12]
-    state_path = WORK / ("%X.json" % addr)
-    try:
-        state = json.loads(state_path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        state = None
-    refusal = check_gate(state, src_digest, len(texts))
-    if refusal:
-        raise SystemExit(refusal)
 
     lines = Path(entry.path).read_text(encoding="latin-1").split("\n")
     first, last = definition_span(lines, entry)
@@ -382,13 +498,14 @@ def main(argv=None, out=print):
     if not span:
         raise SystemExit("the definition's lines aren't in the preprocessed unit")
     img = pe.Image(decomp.target_image())
+    scorer = None if a.masked else MatchScorer(addr)
     d = WORK / ("%X_%d" % (addr, os.getpid()))
     try:
         jobs = [("(base)", None)] + list(texts.items())
         with concurrent.futures.ThreadPoolExecutor(a.jobs) as ex:
             known = set(IDENT.findall(pre))
             futs = [ex.submit(run_variant, img, unit, path, entry, pre, known, span, lines, first, last, n, t,
-                              d / str(i))
+                              d / str(i), scorer)
                     for i, (n, t) in enumerate(jobs)]
             results = [f.result() for f in futs]
     finally:
@@ -396,8 +513,22 @@ def main(argv=None, out=print):
     base, results = results[0], results[1:]
     if base["score"] is None:
         raise SystemExit("the unmodified preprocessed unit doesn't compile: %s" % base.get("error"))
-    out("0x%X %s (%s): base %.1f%s" % (addr, entry.name or entry.decorated, unit, base["score"],
-                                       "  exact" if base["exact"] else ""))
+    with_match = base.get("match") is not None
+    if scorer is not None and not with_match:
+        out("  note: match's verdict is unavailable (%s): the scores below are the masked ones, on another scale"
+            % (scorer.failed or "no loaded unit holds 0x%X; build/obj may be stale" % addr))
+    for r in [base] + results:
+        if r["score"] is not None:
+            r["masked"] = r["score"]
+            if with_match and r.get("match") is not None:
+                r["score"] = r["match"]["score"]
+    if with_match:
+        out("0x%X %s (%s): base %.1f (%s, as decomp.py match scores it; masked %.1f)%s" % (
+            addr, entry.name or entry.decorated, unit, base["score"], base["match"]["status"], base["masked"],
+            "  exact" if base["match"]["status"] == "MATCH" else ""))
+    else:
+        out("0x%X %s (%s): base %.1f (masked)%s" % (addr, entry.name or entry.decorated, unit, base["score"],
+                                                    "  exact" if base["exact"] else ""))
     obj = decomp.BUILD / "obj" / (unit + ".obj")
     if obj.exists():
         c = coff.Coff(obj.read_bytes())
@@ -408,25 +539,18 @@ def main(argv=None, out=print):
                              [r for r in c.section(s.section).relocs if st <= r[0] < en], st, b"")
             if ours != base["bytes"]:
                 out("  warning: the base differs from build/obj's object: the fast path doesn't reproduce the unit")
-    moved = []
-    out("  rank  score  moved  variant")
+    out("  rank  score  masked  moved  variant" if with_match else "  rank  score  moved  variant")
     for i, r in enumerate(rank(results), 1):
         if r["score"] is None:
-            out("  -       -    -      %s  compile failed: %s" % (r["name"], r["error"]))
+            out("  -       -    %s-      %s  compile failed: %s" % ("        " if with_match else "", r["name"],
+                                                                     r["error"]))
             continue
         mv = r["bytes"] != base["bytes"]
-        if mv:
-            moved.append(r["name"])
-        note = "  EXACT (masked): a clue, not an answer; the spelling still needs its evidence" if r["exact"] else ""
-        out("  %-4d %5.1f  %-5s  %s%s%s" % (i, r["score"], "yes" if mv else "no", r["name"],
-                                          " (from the source)" if r["via"] == "source" else "", note))
-        if a.show and not r["exact"]:
+        cols = ("%5.1f  %6.1f" % (r["score"], r["masked"])) if with_match else "%5.1f" % r["score"]
+        out("  %-4d %s  %-5s  %s%s%s" % (i, cols, "yes" if mv else "no", r["name"],
+                                       " (from the source)" if r["via"] == "source" else "", verdict(r)))
+        if a.show and r["score"] < 100.0:
             show_diff(r, addr, out)
-    if len(texts) == 1:
-        WORK.mkdir(parents=True, exist_ok=True)
-        state_path.write_text(json.dumps({"src": src_digest, "moved": moved}), encoding="utf-8")
-        out("  %s" % ("moved the output: a set of up to %d variants may run for this source" % MAX_VARIANTS
-                      if moved else "did not move the output: no set runs until one variant does"))
     return 0
 
 

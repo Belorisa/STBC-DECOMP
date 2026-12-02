@@ -19,175 +19,23 @@
 #include "BezierCurve.h"
 #include "DiscCheck.h"
 #include "TGStream.h"
-#include "NiMain.h"
-#include "NiListener.h"
-#include "NiSoundSystem.h"
-#include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0045fe30 _$E424
-// FUNCTION: STBC 0x0045fe50 _$E423
+// FUNCTION: STBC 0x00461120 _$E53
+// FUNCTION: STBC 0x00461140 _$E52
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x0045fa50 _$E32
-// FUNCTION: STBC 0x0045fa60 _$E29
-// FUNCTION: STBC 0x0045fa70 _$E31
-// FUNCTION: STBC 0x0045fa80 _$E30
-// FUNCTION: STBC 0x0045fa90 _$E38
-// FUNCTION: STBC 0x0045faa0 _$E35
-// FUNCTION: STBC 0x0045fab0 _$E37
-// FUNCTION: STBC 0x0045fac0 _$E36
+// FUNCTION: STBC 0x00461150 _$E32
+// FUNCTION: STBC 0x00461160 _$E29
+// FUNCTION: STBC 0x00461170 _$E31
+// FUNCTION: STBC 0x00461180 _$E30
+// FUNCTION: STBC 0x00461190 _$E38
+// FUNCTION: STBC 0x004611a0 _$E35
+// FUNCTION: STBC 0x004611b0 _$E37
+// FUNCTION: STBC 0x004611c0 _$E36
 
 // The disc data's key repeats every 400 bytes.
 #define DISC_DATA_KEY_SIZE	400
-
-// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0045fad0 _$E50
-// FUNCTION: STBC 0x0045fae0 _$E49
-// FUNCTION: STBC 0x0045faf0 _$E54
-// FUNCTION: STBC 0x0045fb00 _$E53
-// FUNCTION: STBC 0x0045fb10 _$E65
-// FUNCTION: STBC 0x0045fb20 _$E64
-// FUNCTION: STBC 0x0045fb30 _$E69
-// FUNCTION: STBC 0x0045fb40 _$E68
-// FUNCTION: STBC 0x0045fb50 _$E73
-// FUNCTION: STBC 0x0045fb60 _$E72
-// FUNCTION: STBC 0x0045fb70 _$E77
-// FUNCTION: STBC 0x0045fb80 _$E76
-// FUNCTION: STBC 0x0045fb90 _$E196
-// FUNCTION: STBC 0x0045fba0 _$E195
-// FUNCTION: STBC 0x0045fbb0 _$E138
-// FUNCTION: STBC 0x0045fbc0 _$E137
-// FUNCTION: STBC 0x0045fbd0 _$E151
-// FUNCTION: STBC 0x0045fbe0 _$E150
-// FUNCTION: STBC 0x0045fbf0 _$E201
-// FUNCTION: STBC 0x0045fc00 _$E200
-// FUNCTION: STBC 0x0045fc10 _$E206
-// FUNCTION: STBC 0x0045fc20 _$E205
-// FUNCTION: STBC 0x0045fc30 _$E210
-// FUNCTION: STBC 0x0045fc40 _$E209
-// FUNCTION: STBC 0x0045fc50 _$E214
-// FUNCTION: STBC 0x0045fc60 _$E213
-// FUNCTION: STBC 0x0045fc70 _$E221
-// FUNCTION: STBC 0x0045fc80 _$E220
-// FUNCTION: STBC 0x0045fc90 _$E246
-// FUNCTION: STBC 0x0045fca0 _$E245
-// FUNCTION: STBC 0x0045fcb0 _$E250
-// FUNCTION: STBC 0x0045fcc0 _$E249
-// FUNCTION: STBC 0x0045fcd0 _$E96
-// FUNCTION: STBC 0x0045fce0 _$E95
-// FUNCTION: STBC 0x0045fcf0 _$E232
-// FUNCTION: STBC 0x0045fd00 _$E231
-// FUNCTION: STBC 0x0045fd10 _$E239
-// FUNCTION: STBC 0x0045fd20 _$E238
-// FUNCTION: STBC 0x0045fd30 _$E262
-// FUNCTION: STBC 0x0045fd40 _$E261
-// FUNCTION: STBC 0x0045fd50 _$E266
-// FUNCTION: STBC 0x0045fd60 _$E265
-// FUNCTION: STBC 0x0045fd70 _$E306
-// FUNCTION: STBC 0x0045fd80 _$E305
-// FUNCTION: STBC 0x0045fd90 _$E312
-// FUNCTION: STBC 0x0045fda0 _$E311
-// FUNCTION: STBC 0x0045fdb0 _$E254
-// FUNCTION: STBC 0x0045fdc0 _$E253
-// FUNCTION: STBC 0x0045fdd0 _$E258
-// FUNCTION: STBC 0x0045fde0 _$E257
-// FUNCTION: STBC 0x0045fdf0 _$E270
-// FUNCTION: STBC 0x0045fe00 _$E269
-// FUNCTION: STBC 0x0045fe10 _$E274
-// FUNCTION: STBC 0x0045fe20 _$E273
-// FUNCTION: STBC 0x0045fe60 _$E278
-// FUNCTION: STBC 0x0045fe70 _$E277
-// FUNCTION: STBC 0x0045fe80 _$E282
-// FUNCTION: STBC 0x0045fe90 _$E281
-// FUNCTION: STBC 0x0045fea0 _$E286
-// FUNCTION: STBC 0x0045feb0 _$E285
-// FUNCTION: STBC 0x0045fec0 _$E290
-// FUNCTION: STBC 0x0045fed0 _$E289
-// FUNCTION: STBC 0x0045fee0 _$E294
-// FUNCTION: STBC 0x0045fef0 _$E293
-// FUNCTION: STBC 0x0045ff00 _$E298
-// FUNCTION: STBC 0x0045ff10 _$E297
-// FUNCTION: STBC 0x0045ff20 _$E101
-// FUNCTION: STBC 0x0045ff30 _$E100
-// FUNCTION: STBC 0x0045ff40 _$E302
-// FUNCTION: STBC 0x0045ff50 _$E301
-// FUNCTION: STBC 0x0045ff60 _$E106
-// FUNCTION: STBC 0x0045ff70 _$E105
-// FUNCTION: STBC 0x0045ff80 _$E316
-// FUNCTION: STBC 0x0045ff90 _$E315
-// FUNCTION: STBC 0x0045ffa0 _$E320
-// FUNCTION: STBC 0x0045ffb0 _$E319
-// FUNCTION: STBC 0x0045ffc0 _$E324
-// FUNCTION: STBC 0x0045ffd0 _$E323
-// FUNCTION: STBC 0x0045ffe0 _$E328
-// FUNCTION: STBC 0x0045fff0 _$E327
-// FUNCTION: STBC 0x00460000 _$E115
-// FUNCTION: STBC 0x00460010 _$E114
-// FUNCTION: STBC 0x00460020 _$E332
-// FUNCTION: STBC 0x00460030 _$E331
-// FUNCTION: STBC 0x00460040 _$E336
-// FUNCTION: STBC 0x00460050 _$E335
-// FUNCTION: STBC 0x00460060 _$E340
-// FUNCTION: STBC 0x00460070 _$E339
-// FUNCTION: STBC 0x00460080 _$E121
-// FUNCTION: STBC 0x00460090 _$E120
-// FUNCTION: STBC 0x004600a0 _$E126
-// FUNCTION: STBC 0x004600b0 _$E125
-// FUNCTION: STBC 0x004600c0 _$E156
-// FUNCTION: STBC 0x004600d0 _$E155
-// FUNCTION: STBC 0x004600e0 _$E344
-// FUNCTION: STBC 0x004600f0 _$E343
-// FUNCTION: STBC 0x00460100 _$E161
-// FUNCTION: STBC 0x00460110 _$E160
-// FUNCTION: STBC 0x00460120 _$E348
-// FUNCTION: STBC 0x00460130 _$E347
-// FUNCTION: STBC 0x00460140 _$E352
-// FUNCTION: STBC 0x00460150 _$E351
-// FUNCTION: STBC 0x00460160 _$E166
-// FUNCTION: STBC 0x00460170 _$E165
-// FUNCTION: STBC 0x00460180 _$E356
-// FUNCTION: STBC 0x00460190 _$E355
-// FUNCTION: STBC 0x004601a0 _$E131
-// FUNCTION: STBC 0x004601b0 _$E130
-// FUNCTION: STBC 0x004601c0 _$E360
-// FUNCTION: STBC 0x004601d0 _$E359
-// FUNCTION: STBC 0x004601e0 _$E364
-// FUNCTION: STBC 0x004601f0 _$E363
-// FUNCTION: STBC 0x00460200 _$E171
-// FUNCTION: STBC 0x00460210 _$E170
-// FUNCTION: STBC 0x00460220 _$E176
-// FUNCTION: STBC 0x00460230 _$E175
-// FUNCTION: STBC 0x00460240 _$E368
-// FUNCTION: STBC 0x00460250 _$E367
-// FUNCTION: STBC 0x00460260 _$E372
-// FUNCTION: STBC 0x00460270 _$E371
-// FUNCTION: STBC 0x00460280 _$E376
-// FUNCTION: STBC 0x00460290 _$E375
-// FUNCTION: STBC 0x004602a0 _$E380
-// FUNCTION: STBC 0x004602b0 _$E379
-// FUNCTION: STBC 0x004602c0 _$E384
-// FUNCTION: STBC 0x004602d0 _$E383
-// FUNCTION: STBC 0x004602e0 _$E388
-// FUNCTION: STBC 0x004602f0 _$E387
-// FUNCTION: STBC 0x00460300 _$E392
-// FUNCTION: STBC 0x00460310 _$E391
-// FUNCTION: STBC 0x00460320 _$E396
-// FUNCTION: STBC 0x00460330 _$E395
-// FUNCTION: STBC 0x00460340 _$E181
-// FUNCTION: STBC 0x00460350 _$E180
-// FUNCTION: STBC 0x00460360 _$E400
-// FUNCTION: STBC 0x00460370 _$E399
-// FUNCTION: STBC 0x00460380 _$E186
-// FUNCTION: STBC 0x00460390 _$E185
-// FUNCTION: STBC 0x004603a0 _$E191
-// FUNCTION: STBC 0x004603b0 _$E190
-// FUNCTION: STBC 0x004603c0 _$E404
-// FUNCTION: STBC 0x004603d0 _$E403
-// FUNCTION: STBC 0x004603e0 _$E409
-// FUNCTION: STBC 0x004603f0 _$E408
-// FUNCTION: STBC 0x00460400 _$E413
-// FUNCTION: STBC 0x00460410 _$E412
 
 /*
 ================
@@ -340,7 +188,7 @@ CheckDisc
 ================
 */
 // FUNCTION: STBC 0x004607f0
-// PATCHED: retail's 0x460867 is xor eax, eax where the original's ? 3 : 0 has sbb eax, eax (neg; sbb; and 3): the patch throws FindDiscWithContents' result away, so the check returns 0 whenever "texture.dat" reads
+// PATCHED: retail's 0x460867 is xor eax, eax where the 1.0 CD's stbc.exe shows the original's sbb al, al (neg; sbb al, al; and eax, 3: the char-typed return 3): the patch throws FindDiscWithContents' result away, so the check returns 0 whenever "texture.dat" reads
 char CheckDisc( char *version ) {
 	DiscData data;
 	if ( version != NULL ) {
@@ -356,9 +204,15 @@ char CheckDisc( char *version ) {
 		}
 		// the table follows the tag: its count leaves out the tag's 8 dwords
 		data.tagged.contents.count = data.tagged.count - 8;
-		return FindDiscWithContents( &data.tagged.contents ) != 0 ? 3 : 0;
+		if ( FindDiscWithContents( &data.tagged.contents ) != 0 ) {
+			return 3;
+		}
+		return 0;
 	}
-	return FindDiscWithContents( &data.contents ) != 0 ? 3 : 0;
+	if ( FindDiscWithContents( &data.contents ) != 0 ) {
+		return 3;
+	}
+	return 0;
 }
 
 /*
@@ -372,11 +226,10 @@ an error code.
 ================
 */
 // FUNCTION: STBC 0x00460880
-// PATCHED: retail's bytes are test; nop; nop; mov eax, 0; return: the patch nopped the jne over the NULL check's return and wrote 0 over its error code, so the check always passes; the body below is retail's dead code after that return
+// PATCHED: retail's bytes are test; nop; nop; mov eax, 0; return: the patch nopped the jne over the NULL check's return and wrote 0 over its error code 0x115, so the check always passes; the 1.0 CD's stbc.exe shows the original, which the body below is
 int FindDiscWithContents( DiscContents *contents ) {
 	if ( contents == NULL ) {
-		// the original error code is lost: the patch wrote 0 over it
-		return 1;
+		return 0x115;
 	}
 
 	int tries = 0;
@@ -648,11 +501,11 @@ NiPoint3 *BezierCurve::GetPoints() {
 
 /*
 ================
-BezierCurve::WriteToStream
+BezierCurve::Serialize
 ================
 */
 // FUNCTION: STBC 0x00460fd0
-bool BezierCurve::WriteToStream( TGStream *stream ) {
+bool BezierCurve::Serialize( TGStream *stream ) {
 	stream->WriteLong( count );
 
 	for ( int i = 0; i < count; i++ ) {
@@ -667,11 +520,11 @@ bool BezierCurve::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-BezierCurve::ReadFromStream
+BezierCurve::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00461050
-bool BezierCurve::ReadFromStream( TGStream *stream ) {
+bool BezierCurve::UnSerialize( TGStream *stream ) {
 	count = stream->ReadLong();
 	points = new NiPoint3[count];
 	coefficients = new float[count];

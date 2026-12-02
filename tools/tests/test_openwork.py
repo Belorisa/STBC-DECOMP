@@ -231,7 +231,7 @@ class PatchedInTheBuild(unittest.TestCase):
 
         class Img:
             text = (0, 0, 1000)
-        # memcpy, strlen and the thunk; _wrap_Breakpoint is annotated, so the report's row counts it
+        # memcpy, strlen and the thunk; _wrap_Breakpoint's row carries no `asm` mark here, so it is counted as written
         s = decomp.summarize([row(0x6F9B60, "_wrap_Breakpoint", 16)], Img(), ledger=LEDGER)
         self.assertEqual((s["original_asm"], s["original_asm_bytes"], s["import_thunks"], s["import_thunk_bytes"]),
                          (2, 944, 1, 6))

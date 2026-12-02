@@ -26,10 +26,10 @@
 // FUNCTION: STBC 0x006eeab0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006eeac0 _$E75
-// FUNCTION: STBC 0x006eead0 _$E74
-// FUNCTION: STBC 0x006eeae0 _$E79
-// FUNCTION: STBC 0x006eeaf0 _$E78
+// FUNCTION: STBC 0x006eeac0 _$E82
+// FUNCTION: STBC 0x006eead0 _$E81
+// FUNCTION: STBC 0x006eeae0 _$E86
+// FUNCTION: STBC 0x006eeaf0 _$E85
 // FUNCTION: STBC 0x006eeb00 _$E90
 // FUNCTION: STBC 0x006eeb10 _$E89
 // FUNCTION: STBC 0x006eeb20 _$E94
@@ -38,14 +38,14 @@
 // FUNCTION: STBC 0x006eeb50 _$E97
 // FUNCTION: STBC 0x006eeb60 _$E102
 // FUNCTION: STBC 0x006eeb70 _$E101
-// FUNCTION: STBC 0x006eeb80 _$E226
-// FUNCTION: STBC 0x006eeb90 _$E225
-// FUNCTION: STBC 0x006eeba0 _$E168
-// FUNCTION: STBC 0x006eebb0 _$E167
-// FUNCTION: STBC 0x006eebc0 _$E181
-// FUNCTION: STBC 0x006eebd0 _$E180
-// FUNCTION: STBC 0x006eebe0 _$E231
-// FUNCTION: STBC 0x006eebf0 _$E230
+// FUNCTION: STBC 0x006eeb80 _$E124
+// FUNCTION: STBC 0x006eeb90 _$E123
+// FUNCTION: STBC 0x006eeba0 _$E131
+// FUNCTION: STBC 0x006eebb0 _$E130
+// FUNCTION: STBC 0x006eebc0 _$E144
+// FUNCTION: STBC 0x006eebd0 _$E143
+// FUNCTION: STBC 0x006eebe0 _$E149
+// FUNCTION: STBC 0x006eebf0 _$E148
 // FUNCTION: STBC 0x006eec00 _$E236
 // FUNCTION: STBC 0x006eec10 _$E235
 // FUNCTION: STBC 0x006eec20 _$E240
@@ -54,28 +54,28 @@
 // FUNCTION: STBC 0x006eec50 _$E243
 // FUNCTION: STBC 0x006eec60 _$E251
 // FUNCTION: STBC 0x006eec70 _$E250
-// FUNCTION: STBC 0x006eec80 _$E276
-// FUNCTION: STBC 0x006eec90 _$E275
-// FUNCTION: STBC 0x006eeca0 _$E280
-// FUNCTION: STBC 0x006eecb0 _$E279
-// FUNCTION: STBC 0x006eecc0 _$E126
-// FUNCTION: STBC 0x006eecd0 _$E125
+// FUNCTION: STBC 0x006eec80 _$E273
+// FUNCTION: STBC 0x006eec90 _$E272
+// FUNCTION: STBC 0x006eeca0 _$E277
+// FUNCTION: STBC 0x006eecb0 _$E276
+// FUNCTION: STBC 0x006eecc0 _$E154
+// FUNCTION: STBC 0x006eecd0 _$E153
 // FUNCTION: STBC 0x006eece0 _$E262
 // FUNCTION: STBC 0x006eecf0 _$E261
-// FUNCTION: STBC 0x006eed00 _$E269
-// FUNCTION: STBC 0x006eed10 _$E268
-// FUNCTION: STBC 0x006eed20 _$E292
-// FUNCTION: STBC 0x006eed30 _$E291
+// FUNCTION: STBC 0x006eed00 _$E266
+// FUNCTION: STBC 0x006eed10 _$E265
+// FUNCTION: STBC 0x006eed20 _$E289
+// FUNCTION: STBC 0x006eed30 _$E288
 // FUNCTION: STBC 0x006eed40 _$E296
 // FUNCTION: STBC 0x006eed50 _$E295
 // FUNCTION: STBC 0x006eed60 _$E336
 // FUNCTION: STBC 0x006eed70 _$E335
 // FUNCTION: STBC 0x006eed80 _$E342
 // FUNCTION: STBC 0x006eed90 _$E341
-// FUNCTION: STBC 0x006eeda0 _$E284
-// FUNCTION: STBC 0x006eedb0 _$E283
-// FUNCTION: STBC 0x006eedc0 _$E288
-// FUNCTION: STBC 0x006eedd0 _$E287
+// FUNCTION: STBC 0x006eeda0 _$E281
+// FUNCTION: STBC 0x006eedb0 _$E280
+// FUNCTION: STBC 0x006eedc0 _$E285
+// FUNCTION: STBC 0x006eedd0 _$E284
 // FUNCTION: STBC 0x006eede0 _$E300
 // FUNCTION: STBC 0x006eedf0 _$E299
 // FUNCTION: STBC 0x006eee00 _$E304
@@ -92,12 +92,12 @@
 // FUNCTION: STBC 0x006eeeb0 _$E323
 // FUNCTION: STBC 0x006eeec0 _$E328
 // FUNCTION: STBC 0x006eeed0 _$E327
-// FUNCTION: STBC 0x006eeee0 _$E131
-// FUNCTION: STBC 0x006eeef0 _$E130
+// FUNCTION: STBC 0x006eeee0 _$E159
+// FUNCTION: STBC 0x006eeef0 _$E158
 // FUNCTION: STBC 0x006eef00 _$E332
 // FUNCTION: STBC 0x006eef10 _$E331
-// FUNCTION: STBC 0x006eef20 _$E136
-// FUNCTION: STBC 0x006eef30 _$E135
+// FUNCTION: STBC 0x006eef20 _$E164
+// FUNCTION: STBC 0x006eef30 _$E163
 // FUNCTION: STBC 0x006eef40 _$E346
 // FUNCTION: STBC 0x006eef50 _$E345
 // FUNCTION: STBC 0x006eef60 _$E350
@@ -106,42 +106,42 @@
 // FUNCTION: STBC 0x006eef90 _$E353
 // FUNCTION: STBC 0x006eefa0 _$E358
 // FUNCTION: STBC 0x006eefb0 _$E357
-// FUNCTION: STBC 0x006eefc0 _$E145
-// FUNCTION: STBC 0x006eefd0 _$E144
+// FUNCTION: STBC 0x006eefc0 _$E173
+// FUNCTION: STBC 0x006eefd0 _$E172
 // FUNCTION: STBC 0x006eefe0 _$E362
 // FUNCTION: STBC 0x006eeff0 _$E361
 // FUNCTION: STBC 0x006ef000 _$E366
 // FUNCTION: STBC 0x006ef010 _$E365
 // FUNCTION: STBC 0x006ef020 _$E370
 // FUNCTION: STBC 0x006ef030 _$E369
-// FUNCTION: STBC 0x006ef040 _$E151
-// FUNCTION: STBC 0x006ef050 _$E150
-// FUNCTION: STBC 0x006ef060 _$E156
-// FUNCTION: STBC 0x006ef070 _$E155
-// FUNCTION: STBC 0x006ef080 _$E186
-// FUNCTION: STBC 0x006ef090 _$E185
+// FUNCTION: STBC 0x006ef040 _$E179
+// FUNCTION: STBC 0x006ef050 _$E178
+// FUNCTION: STBC 0x006ef060 _$E184
+// FUNCTION: STBC 0x006ef070 _$E183
+// FUNCTION: STBC 0x006ef080 _$E194
+// FUNCTION: STBC 0x006ef090 _$E193
 // FUNCTION: STBC 0x006ef0a0 _$E374
 // FUNCTION: STBC 0x006ef0b0 _$E373
-// FUNCTION: STBC 0x006ef0c0 _$E191
-// FUNCTION: STBC 0x006ef0d0 _$E190
+// FUNCTION: STBC 0x006ef0c0 _$E199
+// FUNCTION: STBC 0x006ef0d0 _$E198
 // FUNCTION: STBC 0x006ef0e0 _$E378
 // FUNCTION: STBC 0x006ef0f0 _$E377
 // FUNCTION: STBC 0x006ef100 _$E382
 // FUNCTION: STBC 0x006ef110 _$E381
-// FUNCTION: STBC 0x006ef120 _$E196
-// FUNCTION: STBC 0x006ef130 _$E195
+// FUNCTION: STBC 0x006ef120 _$E204
+// FUNCTION: STBC 0x006ef130 _$E203
 // FUNCTION: STBC 0x006ef140 _$E386
 // FUNCTION: STBC 0x006ef150 _$E385
-// FUNCTION: STBC 0x006ef160 _$E161
-// FUNCTION: STBC 0x006ef170 _$E160
+// FUNCTION: STBC 0x006ef160 _$E189
+// FUNCTION: STBC 0x006ef170 _$E188
 // FUNCTION: STBC 0x006ef180 _$E390
 // FUNCTION: STBC 0x006ef190 _$E389
 // FUNCTION: STBC 0x006ef1a0 _$E394
 // FUNCTION: STBC 0x006ef1b0 _$E393
-// FUNCTION: STBC 0x006ef1c0 _$E201
-// FUNCTION: STBC 0x006ef1d0 _$E200
-// FUNCTION: STBC 0x006ef1e0 _$E206
-// FUNCTION: STBC 0x006ef1f0 _$E205
+// FUNCTION: STBC 0x006ef1c0 _$E209
+// FUNCTION: STBC 0x006ef1d0 _$E208
+// FUNCTION: STBC 0x006ef1e0 _$E214
+// FUNCTION: STBC 0x006ef1f0 _$E213
 // FUNCTION: STBC 0x006ef200 _$E398
 // FUNCTION: STBC 0x006ef210 _$E397
 // FUNCTION: STBC 0x006ef220 _$E402
@@ -158,14 +158,22 @@
 // FUNCTION: STBC 0x006ef2d0 _$E421
 // FUNCTION: STBC 0x006ef2e0 _$E426
 // FUNCTION: STBC 0x006ef2f0 _$E425
-// FUNCTION: STBC 0x006ef300 _$E211
-// FUNCTION: STBC 0x006ef310 _$E210
+// FUNCTION: STBC 0x006ef300 _$E219
+// FUNCTION: STBC 0x006ef310 _$E218
 // FUNCTION: STBC 0x006ef320 _$E430
 // FUNCTION: STBC 0x006ef330 _$E429
-// FUNCTION: STBC 0x006ef340 _$E216
-// FUNCTION: STBC 0x006ef350 _$E215
-// FUNCTION: STBC 0x006ef360 _$E221
-// FUNCTION: STBC 0x006ef370 _$E220
+// FUNCTION: STBC 0x006ef340 _$E224
+// FUNCTION: STBC 0x006ef350 _$E223
+// FUNCTION: STBC 0x006ef360 _$E229
+// FUNCTION: STBC 0x006ef370 _$E228
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x006efdb0 _$E448
+// FUNCTION: STBC 0x006efdd0 _$E447
+
+// Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
+// FUNCTION: STBC 0x006ef380 _$E435
+// FUNCTION: STBC 0x006ef390 _$E432
 
 // DATA: STBC 0x0099a418
 TGPointerMap pointerMap;
@@ -180,14 +188,14 @@ TGObjectModule objectModule;		// invented name
 
 /*
 ================
-TGObjectModule::VirtualSlot00
+TGObjectModule::Initialize
 
 The startup: the creators of the attribute objects, the Python state
 functions and the Python method of TGString.
 ================
 */
 // FUNCTION: STBC 0x006ef5e0
-void TGObjectModule::VirtualSlot00( void ) {
+void TGObjectModule::Initialize( void ) {
 	TGObject::RegisterCreator( TGATTROBJECT_TYPE, CreateTGAttrObject );
 	TGObject::RegisterCreator( TGTEMPLATEDATTROBJECT_TYPE, CreateTGTemplatedAttrObject );
 	RegisterStateFunctions();
@@ -216,34 +224,34 @@ TGObject *TGObjectModule::CreateTGTemplatedAttrObject( long id ) {
 
 /*
 ================
-TGObjectModule::VirtualSlot01
+TGObjectModule::Load
 
 Forgets the saved addresses of the last load.
 ================
 */
 // FUNCTION: STBC 0x006ef7c0
-void TGObjectModule::VirtualSlot01( void ) {
+void TGObjectModule::Load( void ) {
 	pointerMap.RemoveAll();
 }
 
 /*
 ================
-TGObjectModule::VirtualSlot04
+TGObjectModule::Unload
 ================
 */
 // FUNCTION: STBC 0x006ef830
-void TGObjectModule::VirtualSlot04( void ) {
+void TGObjectModule::Unload( void ) {
 }
 
 /*
 ================
-TGObjectModule::VirtualSlot05
+TGObjectModule::Terminate
 
 The end: the table of the objects by ID goes with its last object.
 ================
 */
 // FUNCTION: STBC 0x006ef840
-void TGObjectModule::VirtualSlot05( void ) {
+void TGObjectModule::Terminate( void ) {
 	TGObject::ReleaseObjectTable();
 }
 
@@ -279,7 +287,7 @@ bool TGObjectModule::GetTGObjectState( PyObject *instance, PyObject **state ) {
 	}
 
 	TGObject *object = NULL;
-	PyEmbed::Unknown6F98E0( instance, (void **)&object, "TGObject" );
+	PyEmbed::GetTypedObjectPointer( instance, (void **)&object, "TGObject" );
 	if ( object == NULL ) {
 		return false;
 	}
@@ -339,9 +347,9 @@ bool TGObjectModule::FixUpInstance( void *instance, void *id ) {
 		TGObject *object = TGObject::GetTGObjectPtr( (long)id );
 		PyObject *newPointer;
 		if ( object != NULL ) {
-			newPointer = PyEmbed::Unknown6F9A90( object, pointer );
+			newPointer = PyEmbed::NewPointerStringOfType( object, pointer );
 		} else {
-			newPointer = PyEmbed::Unknown6F9A90( NULL, pointer );
+			newPointer = PyEmbed::NewPointerStringOfType( NULL, pointer );
 			fixed = false;
 		}
 

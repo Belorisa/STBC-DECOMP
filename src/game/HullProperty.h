@@ -19,7 +19,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type HullProperty::Cast (0x682F30) checks.
-#define HULLPROPERTY_TYPE		0x8138
+#define CT_HULL_PROPERTY		0x8138
 
 // FUNCTION: STBC 0x00683150 ??_GHullProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -30,7 +30,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00682fd0 ?GetObjType@HullProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return HULLPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_HULL_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x00683020 ?GetClassName@HullProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "HullProperty"; }
@@ -42,7 +42,7 @@ public:
 	// TGModelProperty
 	virtual void	WriteScript( TGStream *stream );
 	virtual void	WriteInit( TGStream *stream, char *variableName );
-	virtual void	VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent );
+	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
 
 	static HullProperty *	Cast( TGModelProperty * );
@@ -56,7 +56,7 @@ HullProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x00682fe0
 inline bool HullProperty::IsTypeOf( int type ) {
-	if ( type == HULLPROPERTY_TYPE ) {
+	if ( type == CT_HULL_PROPERTY ) {
 		return true;
 	}
 	return SubsystemProperty::IsTypeOf( type );

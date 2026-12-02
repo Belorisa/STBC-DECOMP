@@ -33,7 +33,7 @@ class TGEventHandlerTable;
 class TGStream;
 
 // GetObjType's value for a CinematicWindow.
-#define CINEMATICWINDOW_TYPE		0x8117
+#define CT_CINEMATIC_WINDOW		0x8117
 
 // The window's state flag for taking input during a cinematic (invented name; SetInteractive sets and clears it).
 #define CINEMATICWINDOW_INTERACTIVE	0x80000000
@@ -58,8 +58,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );

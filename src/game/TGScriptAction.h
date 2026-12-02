@@ -26,7 +26,7 @@
 #include "TGAction.h"
 
 // GetObjType's value for a TGScriptAction.
-#define TGSCRIPTACTION_TYPE		0x70A
+#define CT_TG_SCRIPT_ACTION		0x70A
 
 // FUNCTION: STBC 0x00403430 ??_GTGScriptAction@@UAEPAXI@Z @game/LoadMissionAction
 class TGScriptAction : public TGAction {
@@ -38,10 +38,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x004033c0 ?GetObjType@TGScriptAction@@UAEHXZ @game/LoadMissionAction
-	virtual int		GetObjType( void ) { return TGSCRIPTACTION_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_SCRIPT_ACTION; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00403400 ?GetClassName@TGScriptAction@@UAEPADXZ @game/LoadMissionAction
 	virtual char *	GetClassName( void ) { return "TGScriptAction"; }
 	// FUNCTION: STBC 0x00403410 ?GetSwigTypeName@TGScriptAction@@UAEPADXZ @game/LoadMissionAction
@@ -68,7 +68,7 @@ TGScriptAction::IsTypeOf
 */
 // FUNCTION: STBC 0x004033d0 ?IsTypeOf@TGScriptAction@@UAE_NH@Z @game/LoadMissionAction
 inline bool TGScriptAction::IsTypeOf( int type ) {
-	if ( type == TGSCRIPTACTION_TYPE ) {
+	if ( type == CT_TG_SCRIPT_ACTION ) {
 		return true;
 	}
 	return TGAction::IsTypeOf( type );

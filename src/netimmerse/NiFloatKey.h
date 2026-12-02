@@ -58,7 +58,7 @@ public:
 
 	// fills in the NOINTERP entries of the tables, once; 1 on the first call
 	// (name invented)
-	static int				Register();
+	static int				RegisterLoader();
 
 	// the per-type functions; the last argument is 0 for plain float keys
 	// and the number of values of a morph key (NiMorphController's

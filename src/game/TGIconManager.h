@@ -59,12 +59,12 @@ class TGStream;
 class TGIconGroupRegistration {
 public:
 					TGIconGroupRegistration( char *name, char *module, char *function );
-					// For a registration read from a stream (TGFontFamily::ReadFromStream).
+					// For a registration read from a stream (TGFontFamily::UnSerialize).
 					TGIconGroupRegistration( void ) {}
 					~TGIconGroupRegistration( void );
 
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 
 	char *			name;					// 0x04 the group's name
 	char *			module;					// 0x08 the script module
@@ -89,8 +89,8 @@ public:
 					TGFontRegistration( char *name, char *module, char *function, float size_ ) :
 						TGIconGroupRegistration( name, module, function ) { size = size_; }
 
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 
 	float			size;					// 0x10
 };
@@ -120,8 +120,8 @@ public:
 	void	Draw( void );
 	// The registrations, the loaded groups and the scale and screen size
 	// (invented names, as TGObject's; 0x72A960 and 0x72A9F0).
-	bool	WriteToStream( TGStream *stream );
-	bool	ReadFromStream( TGStream *stream );
+	bool	Serialize( TGStream *stream );
+	bool	UnSerialize( TGStream *stream );
 	// Empties the registered groups and runs their script functions again
 	// (invented name).
 	void	ReloadIconGroups( void );
@@ -140,7 +140,7 @@ public:
 	float	GetPixelCenterAdj( void ) { return pixelCenterAdj; }
 	// The images loaded for the groups' textures, by path (invented name).
 	// FUNCTION: STBC 0x0072c250 ?GetImages@TGIconManager@@QAEPAV?$NiTStringMap@V?$NiPointer@VNiImage@@@@@@XZ @game/TGIconGroup
-	NiTStringMap<NiPointer<NiImage> > *	GetImages( void ) { return &unknown6C; }
+	NiTStringMap<NiPointer<NiImage> > *	GetImages( void ) { return &images; }
 	// FUNCTION: STBC 0x42E6C0 ?GetCamera@TGIconManager@@QAE?AV?$NiPointer@VNiCamera@@@@XZ
 	NiPointer<NiCamera>	GetCamera( void ) { return camera; }
 	void	SetCamera( NiCamera *camera_ ) { if ( camera != camera_ ) { camera = camera_; } }
@@ -155,11 +155,11 @@ public:
 	// Puts a poly taken out of its batch on the free list (0x72A850; invented
 	// name): TGUIBatch::RemoveIconPoly passes it each poly it removes.
 	void			FreeIconPoly( TGIconPoly *poly );
-	// The batch of the list drawing from the texture's image, or NULL (0x72A940).
-	TGUIBatch *		Unknown72A940( TGUIBatch *batch, NiTextureProperty *texture );
+	// The batch of the list drawing from the texture's image, or NULL (0x72A940; name invented).
+	TGUIBatch *		FindBatch( TGUIBatch *batch, NiTextureProperty *texture );
 	// A new batch for the texture, appended to the list, or NULL without a
-	// list (0x72A880).
-	TGUIBatch *		Unknown72A880( TGUIBatch **batches, NiTextureProperty *texture, int clamp );
+	// list (0x72A880; name invented).
+	TGUIBatch *		AddBatch( TGUIBatch **batches, NiTextureProperty *texture, int clamp );
 	// A poly from the free list, which grows by 64 when it is empty (0x72A6E0;
 	// invented name).
 	TGIconPoly *	AllocIconPoly( void );
@@ -168,8 +168,8 @@ protected:
 	// TGIconPoly (0x740A30) reads the pixel centre adjustments directly
 	friend class TGIconPoly;
 	// TGFontGroup's GetScreen* inlines divide by the screen size straight
-	// from memory at every inlined site (TGParagraph::Unknown732420,
-	// Unknown732710), which GetScreenWidth/Height's copy level doesn't give
+	// from memory at every inlined site (TGParagraph::CreateCursorPoly,
+	// GetCursorRect), which GetScreenWidth/Height's copy level doesn't give
 	friend class TGFontGroup;
 
 	NiTArray<TGIconGroupRegistration *>	registrations;	// 0x00 invented name; the groups the scripts can create
@@ -184,7 +184,7 @@ protected:
 	float			pixelCenterAdj;			// 0x60 -0.5 at first
 	float			screenCenterAdjX;		// 0x64 pixelCenterAdj in screen widths (invented name); cleared by the constructor
 	float			screenCenterAdjY;		// 0x68 pixelCenterAdj in screen heights (invented name); cleared by the constructor
-	NiTStringMap<NiPointer<NiImage> >	unknown6C;	// 0x6C the icon images loaded, by path (TGIconGroup::LoadIconTexture)
+	NiTStringMap<NiPointer<NiImage> >	images;	// 0x6C the icon images loaded, by path (TGIconGroup::LoadIconTexture; name invented)
 };
 
 // The icon manager (the SWIG variable g_kIconManager).

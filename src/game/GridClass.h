@@ -19,7 +19,7 @@ class SetClass;
 class NiLines;
 
 // GetObjType's value for a GridClass (the type the set's class lookups check).
-#define GRIDCLASS_TYPE		0x80E2
+#define CT_GRID		0x80E2
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // Evidence: Create (0x498F80) allocates 0x70 bytes from the pool and calls
@@ -35,8 +35,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -75,7 +75,7 @@ public:
 protected:
 	// Builds the grid's lines: 125 pairs of lines lineLength long, step
 	// apart along both axes, white and untextured, as the object's model
-	// (Create and ReadFromStream call it; 0x498FD0). The name is a
+	// (Create and UnSerialize call it; 0x498FD0). The name is a
 	// placeholder.
 	void			Unknown498FD0( void );
 	// the object's model as NiLines, or NULL (0x4993C0; invented name)

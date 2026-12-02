@@ -90,12 +90,12 @@ public:
 	// The optimized version of the script's class, if one is filed.
 	virtual ArtificialIntelligence *	VirtualSlot13( void );
 	virtual bool	IsDormant( void );
-	virtual PyObject *	VirtualSlot15( void );
-	virtual bool	WriteToStream( TGStream *stream );
+	virtual PyObject *	CreatePythonInstance( void );
+	virtual bool	Serialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual int		GetAIType( void );
-	virtual bool	VirtualSlot20( int type );
+	virtual bool	IsAIType( int type );
 
 	virtual PyObject *	GetPreprocessingInstance( void );
 	// Calls the preprocessing method when its time has come; returns the
@@ -153,23 +153,23 @@ protected:
 
 /*
 ================
-PreprocessingAI::VirtualSlot15
+PreprocessingAI::CreatePythonInstance
 ================
 */
 // FUNCTION: STBC 0x0047f2d0
-inline PyObject *PreprocessingAI::VirtualSlot15( void ) {
-	return PyEmbed::Unknown6F9920( this, "PreprocessingAI" );
+inline PyObject *PreprocessingAI::CreatePythonInstance( void ) {
+	return PyEmbed::NewShadowInstance( this, "PreprocessingAI" );
 }
 
 /*
 ================
-PreprocessingAI::VirtualSlot20
+PreprocessingAI::IsAIType
 
 BuilderAI's (0x476120) inlines it.
 ================
 */
 // FUNCTION: STBC 0x0048e310 @game/PreprocessingAI
-inline bool PreprocessingAI::VirtualSlot20( int type ) {
+inline bool PreprocessingAI::IsAIType( int type ) {
 	return type == AI_TYPE_PREPROCESSING ? true : false;
 }
 

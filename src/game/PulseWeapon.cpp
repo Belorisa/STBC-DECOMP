@@ -39,14 +39,14 @@
 #include "TGModelUtils.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00577220 _$E526
-// FUNCTION: STBC 0x00577240 _$E525
+// FUNCTION: STBC 0x00577220 _$E527
+// FUNCTION: STBC 0x00577240 _$E526
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00574dd0 _$E101
-// FUNCTION: STBC 0x00574de0 _$E100
-// FUNCTION: STBC 0x00574df0 _$E317
-// FUNCTION: STBC 0x00574e00 _$E316
+// FUNCTION: STBC 0x00574dd0 _$E108
+// FUNCTION: STBC 0x00574de0 _$E107
+// FUNCTION: STBC 0x00574df0 _$E220
+// FUNCTION: STBC 0x00574e00 _$E219
 // FUNCTION: STBC 0x00574e10 _$E112
 // FUNCTION: STBC 0x00574e20 _$E111
 // FUNCTION: STBC 0x00574e30 _$E116
@@ -55,18 +55,18 @@
 // FUNCTION: STBC 0x00574e60 _$E119
 // FUNCTION: STBC 0x00574e70 _$E124
 // FUNCTION: STBC 0x00574e80 _$E123
-// FUNCTION: STBC 0x00574e90 _$E241
-// FUNCTION: STBC 0x00574ea0 _$E240
-// FUNCTION: STBC 0x00576a40 _$E183
-// FUNCTION: STBC 0x00576a50 _$E182
-// FUNCTION: STBC 0x00576a60 _$E196
-// FUNCTION: STBC 0x00576a70 _$E195
-// FUNCTION: STBC 0x00576a80 _$E246
-// FUNCTION: STBC 0x00576a90 _$E245
+// FUNCTION: STBC 0x00574e90 _$E139
+// FUNCTION: STBC 0x00574ea0 _$E138
+// FUNCTION: STBC 0x00576a40 _$E227
+// FUNCTION: STBC 0x00576a50 _$E226
+// FUNCTION: STBC 0x00576a60 _$E240
+// FUNCTION: STBC 0x00576a70 _$E239
+// FUNCTION: STBC 0x00576a80 _$E144
+// FUNCTION: STBC 0x00576a90 _$E143
 // FUNCTION: STBC 0x00576aa0 _$E322
 // FUNCTION: STBC 0x00576ab0 _$E321
-// FUNCTION: STBC 0x00576ac0 _$E250
-// FUNCTION: STBC 0x00576ad0 _$E249
+// FUNCTION: STBC 0x00576ac0 _$E148
+// FUNCTION: STBC 0x00576ad0 _$E147
 // FUNCTION: STBC 0x00576ae0 _$E326
 // FUNCTION: STBC 0x00576af0 _$E325
 // FUNCTION: STBC 0x00576b00 _$E333
@@ -75,20 +75,20 @@
 // FUNCTION: STBC 0x00576b30 _$E365
 // FUNCTION: STBC 0x00576b40 _$E370
 // FUNCTION: STBC 0x00576b50 _$E369
-// FUNCTION: STBC 0x00576b60 _$E141
-// FUNCTION: STBC 0x00576b70 _$E140
-// FUNCTION: STBC 0x00576b80 _$E266
-// FUNCTION: STBC 0x00576b90 _$E265
-// FUNCTION: STBC 0x00576ba0 _$E273
-// FUNCTION: STBC 0x00576bb0 _$E272
-// FUNCTION: STBC 0x00576bc0 _$E277
-// FUNCTION: STBC 0x00576bd0 _$E276
-// FUNCTION: STBC 0x00576be0 _$E281
-// FUNCTION: STBC 0x00576bf0 _$E280
-// FUNCTION: STBC 0x00576c00 _$E285
-// FUNCTION: STBC 0x00576c10 _$E284
-// FUNCTION: STBC 0x00576c20 _$E291
-// FUNCTION: STBC 0x00576c30 _$E290
+// FUNCTION: STBC 0x00576b60 _$E245
+// FUNCTION: STBC 0x00576b70 _$E244
+// FUNCTION: STBC 0x00576b80 _$E169
+// FUNCTION: STBC 0x00576b90 _$E168
+// FUNCTION: STBC 0x00576ba0 _$E173
+// FUNCTION: STBC 0x00576bb0 _$E172
+// FUNCTION: STBC 0x00576bc0 _$E177
+// FUNCTION: STBC 0x00576bd0 _$E176
+// FUNCTION: STBC 0x00576be0 _$E184
+// FUNCTION: STBC 0x00576bf0 _$E183
+// FUNCTION: STBC 0x00576c00 _$E188
+// FUNCTION: STBC 0x00576c10 _$E187
+// FUNCTION: STBC 0x00576c20 _$E194
+// FUNCTION: STBC 0x00576c30 _$E193
 // FUNCTION: STBC 0x00576c40 _$E374
 // FUNCTION: STBC 0x00576c50 _$E373
 // FUNCTION: STBC 0x00576c60 _$E378
@@ -109,12 +109,12 @@
 // FUNCTION: STBC 0x00576d50 _$E405
 // FUNCTION: STBC 0x00576d60 _$E410
 // FUNCTION: STBC 0x00576d70 _$E409
-// FUNCTION: STBC 0x00576d80 _$E146
-// FUNCTION: STBC 0x00576d90 _$E145
+// FUNCTION: STBC 0x00576d80 _$E250
+// FUNCTION: STBC 0x00576d90 _$E249
 // FUNCTION: STBC 0x00576da0 _$E414
 // FUNCTION: STBC 0x00576db0 _$E413
-// FUNCTION: STBC 0x00576dc0 _$E151
-// FUNCTION: STBC 0x00576dd0 _$E150
+// FUNCTION: STBC 0x00576dc0 _$E255
+// FUNCTION: STBC 0x00576dd0 _$E254
 // FUNCTION: STBC 0x00576de0 _$E418
 // FUNCTION: STBC 0x00576df0 _$E417
 // FUNCTION: STBC 0x00576e00 _$E422
@@ -123,42 +123,42 @@
 // FUNCTION: STBC 0x00576e30 _$E425
 // FUNCTION: STBC 0x00576e40 _$E430
 // FUNCTION: STBC 0x00576e50 _$E429
-// FUNCTION: STBC 0x00576e60 _$E160
-// FUNCTION: STBC 0x00576e70 _$E159
+// FUNCTION: STBC 0x00576e60 _$E260
+// FUNCTION: STBC 0x00576e70 _$E259
 // FUNCTION: STBC 0x00576e80 _$E434
 // FUNCTION: STBC 0x00576e90 _$E433
 // FUNCTION: STBC 0x00576ea0 _$E438
 // FUNCTION: STBC 0x00576eb0 _$E437
 // FUNCTION: STBC 0x00576ec0 _$E442
 // FUNCTION: STBC 0x00576ed0 _$E441
-// FUNCTION: STBC 0x00576ee0 _$E166
-// FUNCTION: STBC 0x00576ef0 _$E165
-// FUNCTION: STBC 0x00576f00 _$E171
-// FUNCTION: STBC 0x00576f10 _$E170
-// FUNCTION: STBC 0x00576f20 _$E201
-// FUNCTION: STBC 0x00576f30 _$E200
+// FUNCTION: STBC 0x00576ee0 _$E266
+// FUNCTION: STBC 0x00576ef0 _$E265
+// FUNCTION: STBC 0x00576f00 _$E271
+// FUNCTION: STBC 0x00576f10 _$E270
+// FUNCTION: STBC 0x00576f20 _$E281
+// FUNCTION: STBC 0x00576f30 _$E280
 // FUNCTION: STBC 0x00576f40 _$E446
 // FUNCTION: STBC 0x00576f50 _$E445
-// FUNCTION: STBC 0x00576f60 _$E206
-// FUNCTION: STBC 0x00576f70 _$E205
+// FUNCTION: STBC 0x00576f60 _$E286
+// FUNCTION: STBC 0x00576f70 _$E285
 // FUNCTION: STBC 0x00576f80 _$E450
 // FUNCTION: STBC 0x00576f90 _$E449
 // FUNCTION: STBC 0x00576fa0 _$E454
 // FUNCTION: STBC 0x00576fb0 _$E453
-// FUNCTION: STBC 0x00576fc0 _$E211
-// FUNCTION: STBC 0x00576fd0 _$E210
+// FUNCTION: STBC 0x00576fc0 _$E291
+// FUNCTION: STBC 0x00576fd0 _$E290
 // FUNCTION: STBC 0x00576fe0 _$E458
 // FUNCTION: STBC 0x00576ff0 _$E457
-// FUNCTION: STBC 0x00577000 _$E176
-// FUNCTION: STBC 0x00577010 _$E175
+// FUNCTION: STBC 0x00577000 _$E276
+// FUNCTION: STBC 0x00577010 _$E275
 // FUNCTION: STBC 0x00577020 _$E462
 // FUNCTION: STBC 0x00577030 _$E461
 // FUNCTION: STBC 0x00577040 _$E466
 // FUNCTION: STBC 0x00577050 _$E465
-// FUNCTION: STBC 0x00577060 _$E216
-// FUNCTION: STBC 0x00577070 _$E215
-// FUNCTION: STBC 0x00577080 _$E221
-// FUNCTION: STBC 0x00577090 _$E220
+// FUNCTION: STBC 0x00577060 _$E296
+// FUNCTION: STBC 0x00577070 _$E295
+// FUNCTION: STBC 0x00577080 _$E301
+// FUNCTION: STBC 0x00577090 _$E300
 // FUNCTION: STBC 0x005770a0 _$E470
 // FUNCTION: STBC 0x005770b0 _$E469
 // FUNCTION: STBC 0x005770c0 _$E474
@@ -175,14 +175,14 @@
 // FUNCTION: STBC 0x00577170 _$E493
 // FUNCTION: STBC 0x00577180 _$E498
 // FUNCTION: STBC 0x00577190 _$E497
-// FUNCTION: STBC 0x005771a0 _$E226
-// FUNCTION: STBC 0x005771b0 _$E225
+// FUNCTION: STBC 0x005771a0 _$E306
+// FUNCTION: STBC 0x005771b0 _$E305
 // FUNCTION: STBC 0x005771c0 _$E502
 // FUNCTION: STBC 0x005771d0 _$E501
-// FUNCTION: STBC 0x005771e0 _$E231
-// FUNCTION: STBC 0x005771f0 _$E230
-// FUNCTION: STBC 0x00577200 _$E236
-// FUNCTION: STBC 0x00577210 _$E235
+// FUNCTION: STBC 0x005771e0 _$E311
+// FUNCTION: STBC 0x005771f0 _$E310
+// FUNCTION: STBC 0x00577200 _$E316
+// FUNCTION: STBC 0x00577210 _$E315
 // FUNCTION: STBC 0x00577250 _$E506
 // FUNCTION: STBC 0x00577260 _$E505
 // FUNCTION: STBC 0x00577270 _$E511
@@ -191,14 +191,14 @@
 // FUNCTION: STBC 0x005772a0 _$E351
 
 // Standard streams, handler tables and other file-scope statics.
-// FUNCTION: STBC 0x00574d50 _$E305
-// FUNCTION: STBC 0x00574d60 _$E302
-// FUNCTION: STBC 0x00574d70 _$E304
-// FUNCTION: STBC 0x00574d80 _$E303
-// FUNCTION: STBC 0x00574d90 _$E311
-// FUNCTION: STBC 0x00574da0 _$E308
-// FUNCTION: STBC 0x00574db0 _$E310
-// FUNCTION: STBC 0x00574dc0 _$E309
+// FUNCTION: STBC 0x00574d50 _$E208
+// FUNCTION: STBC 0x00574d60 _$E205
+// FUNCTION: STBC 0x00574d70 _$E207
+// FUNCTION: STBC 0x00574d80 _$E206
+// FUNCTION: STBC 0x00574d90 _$E214
+// FUNCTION: STBC 0x00574da0 _$E211
+// FUNCTION: STBC 0x00574db0 _$E213
+// FUNCTION: STBC 0x00574dc0 _$E212
 // FUNCTION: STBC 0x00574eb0 _$E517
 // FUNCTION: STBC 0x00574ec0 _$E513
 // FUNCTION: STBC 0x00574ed0 _$E516
@@ -221,7 +221,7 @@ The object as a PulseWeapon; NULL when it is none.
 */
 // FUNCTION: STBC 0x00574f00
 PulseWeapon *PulseWeapon::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( PULSEWEAPON_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_PULSE_WEAPON ) ) {
 		return (PulseWeapon *)object;
 	}
 	return NULL;
@@ -330,7 +330,7 @@ PulseWeapon::GetObjType
 */
 // FUNCTION: STBC 0x00575010
 int PulseWeapon::GetObjType( void ) {
-	return PULSEWEAPON_TYPE;
+	return CT_PULSE_WEAPON;
 }
 
 // DATA: STBC 0x0098c918
@@ -475,13 +475,15 @@ The normal discharge rate, scaled by the power setting.
 ================
 */
 // FUNCTION: STBC 0x00575230
-// PARKED: retail calls GetNormalDischargeRate and returns for power setting 1; ours tail-jumps to it
 float PulseWeapon::GetPowerScaled( void ) {
+	// MATCH-PENDING: R17, named local only to stop VC6's tail jmp (retail call; ret); no fld/fstp copy shows it; the original spelling is open
 	switch ( powerSetting ) {
 	case 0:
 		return GetNormalDischargeRate() * 0.5f;
-	case 1:
-		return GetNormalDischargeRate();
+	case 1: {
+		float rate = GetNormalDischargeRate();
+		return rate;
+	}
 	case 2:
 		return GetNormalDischargeRate() * 2.0f;
 	default:
@@ -585,7 +587,7 @@ void PulseWeapon::SendCreatePulseMessage( Torpedo *pulse, bool playSound, NiPoin
 	stream.WriteChar( CREATE_PULSE_MESSAGE );
 	stream.WriteID( GetObjID() );
 	stream.WriteChar( pulse->GetPlayerID() );
-	stream.VirtualSlot34( direction->x, direction->y, direction->z );
+	stream.WriteUnitVector( direction->x, direction->y, direction->z );
 
 	char flags = 0;
 	if ( playSound ) {
@@ -624,12 +626,12 @@ weapon's arc.
 ================
 */
 // FUNCTION: STBC 0x00575610
-// DRAFT: retail calls GetWorldRotation before GetWorldLocation for the launch position yet adds them in this order; retail negates the target's closing speed (fchs) before adding the ship's; the frame is 0x18 bytes larger (retail shares the ship velocity's slot with the offset and copies PredictPosition's result)
+// DRAFT: the launch position as location + rotation * point gives retail's call order and EH states (rotation, its product's TGPoint3 temporary, then the location); left: the y and z sums load the location first (retail the product), the targetObject/product registers are swapped, and the frame is 0xC larger (retail shares the distance's slots)
 bool PulseWeapon::CanHitTarget( NiPoint3 *targetPosition, NiPoint3 *direction ) {
 	ShipClass *ship = parentSubsystem->GetParentShip();
 	PhysicsObjectClass *targetObject = PhysicsObjectClass::GetObjectByID( ship->GetContainingSet(), GetTargetID() );
 	if ( targetObject != NULL ) {
-		NiPoint3 position = ship->GetWorldRotation() * TGPoint3( GetDamagePoint() ) + ship->GetWorldLocation();
+		NiPoint3 position = ship->GetWorldLocation() + ship->GetWorldRotation() * TGPoint3( GetDamagePoint() );
 		NiPoint3 target = *targetPosition;
 		NiPoint3 toTarget = target - position;
 		toTarget.Unitize();
@@ -637,7 +639,9 @@ bool PulseWeapon::CanHitTarget( NiPoint3 *targetPosition, NiPoint3 *direction ) 
 		NiPoint3 shipVelocity = ship->GetVelocity();
 		NiPoint3 targetVelocity = targetObject->GetVelocity();
 		NiPoint3 targetAcceleration = targetObject->GetAcceleration();
-		float speed = -targetVelocity.Dot( toTarget ) + shipVelocity.Dot( toTarget ) + launchSpeed;
+		float speed = -targetVelocity.Dot( toTarget );
+		speed += shipVelocity.Dot( toTarget );
+		speed += launchSpeed;
 		if ( speed > 0.0f ) {
 			NiPoint3 distance = target - position;
 			float time = distance.Length() / speed;
@@ -673,7 +677,6 @@ arcs, measured about the weapon's forward direction.
 ================
 */
 // FUNCTION: STBC 0x00575a60
-// PARKED: calls agree; retail copies each rotated direction into a second local and keeps the up axis on the FPU for its dot product, and lays the ahead <= 0 return directly after the test
 bool PulseWeapon::IsInArc( NiPoint3 position ) {
 	ShipClass *ship = parentShip;
 	NiMatrix3 rotation( ship->GetWorldRotation() );
@@ -681,20 +684,23 @@ bool PulseWeapon::IsInArc( NiPoint3 position ) {
 	NiPoint3 origin = ship->GetWorldLocation() + rotation * GetDamagePoint();
 	NiPoint3 offset = position - origin;
 
-	TGPoint3 forward = rotation * GetProperty()->GetOrientationForward();
-	TGPoint3 right = rotation * GetProperty()->GetOrientationRight();
-	TGPoint3 up = rotation * GetProperty()->GetOrientationUp();
+	TGPoint3 forward, right, up;
+	forward = rotation * GetProperty()->GetOrientationForward();
+	right = rotation * GetProperty()->GetOrientationRight();
+	up = rotation * GetProperty()->GetOrientationUp();
 
 	float ahead = forward * offset;
-	if ( ahead > 0.0f ) {
-		float side = right * offset;
-		float above = up * offset;
-		float horizontal = NiFastATan2( side, ahead );
-		if ( GetArcWidthAngleMin() <= horizontal && horizontal <= GetArcWidthAngleMax() ) {
-			float vertical = NiFastATan2( above, ahead );
-			if ( GetArcHeightAngleMin() <= vertical && vertical <= GetArcHeightAngleMax() ) {
-				return true;
-			}
+	if ( ahead <= 0.0f ) {
+		return false;
+	}
+
+	float side = right * offset;
+	float above = up * offset;
+	float horizontal = NiFastATan2( side, ahead );
+	if ( GetArcWidthAngleMin() <= horizontal && horizontal <= GetArcWidthAngleMax() ) {
+		float vertical = NiFastATan2( above, ahead );
+		if ( GetArcHeightAngleMin() <= vertical && vertical <= GetArcHeightAngleMax() ) {
+			return true;
 		}
 	}
 	return false;
@@ -795,7 +801,7 @@ position. NULL when the weapon has no parent ship in a set.
 ================
 */
 // FUNCTION: STBC 0x005762b0
-// PARKED: inline budget and x87 order: retail calls NiPoint3's copy constructor (0x423480) and constructor (0x414540) out of line for the launch position and the velocity, adds the guidance scale of the lifetime before the turn, and measures the pulse's speed before the target's velocity is read; this build expands them and defers the speed (the wall of CreatePulse)
+// PARKED: inline budget: retail calls NiPoint3's constructor (0x414540) out of line for the launch velocity's sum; here that site [11] has a share of 48 for its cost of 47 (46 needed: one more inline site after it, none with evidence found). Also: retail stores EH state 0 before GetWorldLocation's call, packs the predicted point's copy after the target's velocity and copies its y and z through a temporary
 Torpedo *PulseWeapon::CreateNetPulse( bool playSound, int playerID, long targetID, NiPoint3 *direction ) {
 	ShipClass *ship = parentShip;
 	if ( ship == NULL ) {
@@ -809,8 +815,7 @@ Torpedo *PulseWeapon::CreateNetPulse( bool playSound, int playerID, long targetI
 	NiPoint3 position = ship->GetWorldRotation() * TGPoint3( GetDamagePoint() ) + ship->GetWorldLocation();
 	Torpedo *pulse = Torpedo::Create( GetProperty()->GetModuleName(), position, 0 );
 
-	NiPoint3 velocity = *direction * pulse->GetLaunchSpeed() + ship->GetVelocity();
-	pulse->SetVelocity( &velocity );
+	pulse->SetVelocity( &( *direction * pulse->GetLaunchSpeed() + ship->GetVelocity() ) );
 
 	pulse->SetParent( ship );
 	pulse->SetDamage( GetDamageScale() * pulse->GetDamage() );
@@ -839,8 +844,9 @@ Torpedo *PulseWeapon::CreateNetPulse( bool playSound, int playerID, long targetI
 	float maxAngularAccel = pulse->GetMaxAngularAccel();
 	float guidanceLifetime = pulse->GetGuidanceLifeTime();
 	if ( maxAngularAccel != 0.0f && guidanceLifetime != 0.0f ) {
+		guidanceLifetime *= PULSE_GUIDANCE_SCALE;
 		pulse->SetMaxAngularAccel( maxAngularAccel * PULSE_TURN_SCALE );
-		pulse->SetGuidanceLifetime( guidanceLifetime * PULSE_GUIDANCE_SCALE );
+		pulse->SetGuidanceLifetime( guidanceLifetime );
 	} else {
 		ShipClass *target = ShipClass::GetObjectByID( NULL, targetID );
 		if ( target != NULL ) {
@@ -851,12 +857,13 @@ Torpedo *PulseWeapon::CreateNetPulse( bool playSound, int playerID, long targetI
 			NiPoint3 targetVelocity = target->GetVelocity();
 			NiPoint3 targetAcceleration = target->GetAcceleration();
 			if ( speed > 0.0f ) {
-				float time = ( targetPosition - pulsePosition ).Length() / speed;
+				NiPoint3 offset = targetPosition - pulsePosition;
+				float time = offset.Length() / speed;
 				if ( time > 0.0f ) {
-					NiPoint3 aim = target->PredictPosition( targetPosition, targetVelocity, targetAcceleration, time ) - pulsePosition;
-					aim.Unitize();
-					NiPoint3 aimedVelocity = aim * speed;
-					pulse->SetVelocity( &aimedVelocity );
+					pulseVelocity = target->PredictPosition( targetPosition, targetVelocity, targetAcceleration, time ) - pulsePosition;
+					pulseVelocity.Unitize();
+					pulseVelocity = pulseVelocity * speed;
+					pulse->SetVelocity( &pulseVelocity );
 				}
 			}
 		}
@@ -915,34 +922,34 @@ void PulseWeapon::SetProperty( SubsystemProperty *property_ ) {
 
 /*
 ================
-PulseWeapon::WriteToStream
+PulseWeapon::Serialize
 ================
 */
 // FUNCTION: STBC 0x005769a0
-bool PulseWeapon::WriteToStream( TGStream *stream ) {
-	if ( !EnergyWeapon::WriteToStream( stream ) ) {
+bool PulseWeapon::Serialize( TGStream *stream ) {
+	if ( !EnergyWeapon::Serialize( stream ) ) {
 		return false;
 	}
 
 	stream->WriteFloat( lastFireTime );
 	stream->WriteFloat( launchSpeed );
-	stream->VirtualSlot11( launchSound );
+	stream->WriteAllocatedString( launchSound );
 	return true;
 }
 
 /*
 ================
-PulseWeapon::ReadFromStream
+PulseWeapon::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x005769f0
-bool PulseWeapon::ReadFromStream( TGStream *stream ) {
-	if ( !EnergyWeapon::ReadFromStream( stream ) ) {
+bool PulseWeapon::UnSerialize( TGStream *stream ) {
+	if ( !EnergyWeapon::UnSerialize( stream ) ) {
 		return false;
 	}
 
 	lastFireTime = stream->ReadFloat();
 	launchSpeed = stream->ReadFloat();
-	launchSound = stream->VirtualSlot10( -1 );
+	launchSound = stream->ReadAllocatedString( -1 );
 	return true;
 }

@@ -38,7 +38,7 @@ public:
 	Force			operator-( const Force &other ) const;
 	Force			operator*( float scale ) const;
 	void			SetPosition( const NiPoint3 &position_ ) { position = position_; }	// invented name
-	const NiPoint3 &	GetForce( void ) const { return force; }		// invented name
+	NiPoint3		GetForce( void ) const { return force; }		// invented name
 	void			SetForce( const NiPoint3 &force_ ) { force = force_; }		// invented name
 	const NiPoint3 &	GetTorque( void ) const { return torque; }		// invented name
 	void			SetTorque( const NiPoint3 &torque_ ) { torque = torque_; }	// invented name

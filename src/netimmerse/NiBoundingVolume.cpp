@@ -103,11 +103,11 @@ bool NiBoundingVolume::FindTriIntersect( float deltaTime, const NiBoundingVolume
 
 /*
 ================
-NiBoundingVolume::CreateFromBound
+NiBoundingVolume::ConvertToSphereBV
 ================
 */
 // FUNCTION: STBC 0x8220A0
-NiBoundingVolume *NiBoundingVolume::CreateFromBound( const NiBound &bound ) {
+NiBoundingVolume *NiBoundingVolume::ConvertToSphereBV( const NiBound &bound ) {
 	if ( sphereFunction ) {
 		return sphereFunction( bound.GetRadius(), bound.GetCenter() );
 	}
@@ -116,11 +116,11 @@ NiBoundingVolume *NiBoundingVolume::CreateFromBound( const NiBound &bound ) {
 
 /*
 ================
-NiBoundingVolume::CreateFromData
+NiBoundingVolume::ConvertToBoxBV
 ================
 */
 // FUNCTION: STBC 0x8220D0
-NiBoundingVolume *NiBoundingVolume::CreateFromData( unsigned short count, const NiPoint3 *points ) {
+NiBoundingVolume *NiBoundingVolume::ConvertToBoxBV( unsigned short count, const NiPoint3 *points ) {
 	if ( dataFunction ) {
 		return dataFunction( count, points );
 	}

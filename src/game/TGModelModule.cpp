@@ -21,14 +21,14 @@
 #include "TGAnimationManagerClass.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006c30a0 _$E47
-// FUNCTION: STBC 0x006c30b0 _$E46
-// FUNCTION: STBC 0x006c30c0 _$E51
-// FUNCTION: STBC 0x006c30d0 _$E50
-// FUNCTION: STBC 0x006c30e0 _$E140
-// FUNCTION: STBC 0x006c30f0 _$E139
-// FUNCTION: STBC 0x006c3100 _$E153
-// FUNCTION: STBC 0x006c3110 _$E152
+// FUNCTION: STBC 0x006c30a0 _$E54
+// FUNCTION: STBC 0x006c30b0 _$E53
+// FUNCTION: STBC 0x006c30c0 _$E58
+// FUNCTION: STBC 0x006c30d0 _$E57
+// FUNCTION: STBC 0x006c30e0 _$E103
+// FUNCTION: STBC 0x006c30f0 _$E102
+// FUNCTION: STBC 0x006c3100 _$E116
+// FUNCTION: STBC 0x006c3110 _$E115
 // FUNCTION: STBC 0x006c3120 _$E62
 // FUNCTION: STBC 0x006c3130 _$E61
 // FUNCTION: STBC 0x006c3140 _$E66
@@ -37,10 +37,10 @@
 // FUNCTION: STBC 0x006c3170 _$E69
 // FUNCTION: STBC 0x006c3180 _$E74
 // FUNCTION: STBC 0x006c3190 _$E73
-// FUNCTION: STBC 0x006c31a0 _$E198
-// FUNCTION: STBC 0x006c31b0 _$E197
-// FUNCTION: STBC 0x006c31c0 _$E203
-// FUNCTION: STBC 0x006c31d0 _$E202
+// FUNCTION: STBC 0x006c31a0 _$E96
+// FUNCTION: STBC 0x006c31b0 _$E95
+// FUNCTION: STBC 0x006c31c0 _$E121
+// FUNCTION: STBC 0x006c31d0 _$E120
 // FUNCTION: STBC 0x006c31e0 _$E208
 // FUNCTION: STBC 0x006c31f0 _$E207
 
@@ -69,34 +69,34 @@ TGModelModule modelModule;		// invented name
 
 /*
 ================
-TGModelModule::VirtualSlot00
+TGModelModule::Initialize
 ================
 */
 // FUNCTION: STBC 0x006c2fb0
-void TGModelModule::VirtualSlot00( void ) {
+void TGModelModule::Initialize( void ) {
 }
 
 /*
 ================
-TGModelModule::VirtualSlot04
+TGModelModule::Unload
 
 The models no one uses any more are freed.
 ================
 */
 // FUNCTION: STBC 0x006c2fc0
-void TGModelModule::VirtualSlot04( void ) {
+void TGModelModule::Unload( void ) {
 	g_kModelManager.Purge();
 }
 
 /*
 ================
-TGModelModule::VirtualSlot05
+TGModelModule::Terminate
 
 The animations and every model go.
 ================
 */
 // FUNCTION: STBC 0x006c2fd0
-void TGModelModule::VirtualSlot05( void ) {
+void TGModelModule::Terminate( void ) {
 	g_kAnimationManager.ClearAnimations();
 	g_kModelManager.FreeAllModels();
 }

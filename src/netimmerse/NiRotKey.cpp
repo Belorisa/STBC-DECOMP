@@ -13,8 +13,8 @@
 #include "NiTimeController.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x00791340 _$E202
-// FUNCTION: STBC 0x00791360 _$E201
+// FUNCTION: STBC 0x00791340 _$E100
+// FUNCTION: STBC 0x00791360 _$E99
 // FUNCTION: STBC 0x00791370 _$E17
 // FUNCTION: STBC 0x00791380 _$E14
 // FUNCTION: STBC 0x00791390 _$E16
@@ -25,22 +25,6 @@
 // FUNCTION: STBC 0x007913e0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00790f00 _$E53
-// FUNCTION: STBC 0x00790f10 _$E52
-// FUNCTION: STBC 0x00790f20 _$E57
-// FUNCTION: STBC 0x00790f30 _$E56
-// FUNCTION: STBC 0x00790f40 _$E61
-// FUNCTION: STBC 0x00790f50 _$E60
-// FUNCTION: STBC 0x00790f60 _$E65
-// FUNCTION: STBC 0x00790f70 _$E64
-// FUNCTION: STBC 0x00790f80 _$E69
-// FUNCTION: STBC 0x00790f90 _$E68
-// FUNCTION: STBC 0x00790fa0 _$E186
-// FUNCTION: STBC 0x00790fb0 _$E185
-// FUNCTION: STBC 0x00790fc0 _$E190
-// FUNCTION: STBC 0x00790fd0 _$E189
-// FUNCTION: STBC 0x00790fe0 _$E195
-// FUNCTION: STBC 0x00790ff0 _$E194
 // FUNCTION: STBC 0x007913f0 _$E39
 // FUNCTION: STBC 0x00791400 _$E38
 
@@ -59,11 +43,11 @@ NiRotKey::SaveFunction NiRotKey::saveFunctions[NUMKEYTYPES];
 
 /*
 ================
-NiRotKey::Register
+NiRotKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x791010
-int NiRotKey::Register() {
+int NiRotKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;

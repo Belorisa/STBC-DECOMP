@@ -12,7 +12,7 @@
 #include "NiObject.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00821d40 _$E37
+// FUNCTION: STBC 0x00821d40 _$E44
 // FUNCTION: STBC 0x00821d60 _$E17
 // FUNCTION: STBC 0x00821d80 _$E15
 // FUNCTION: STBC 0x00821d90 _$E23

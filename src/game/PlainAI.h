@@ -47,10 +47,10 @@ public:
 	virtual void	LostFocus( void );
 	virtual int		Update( double time );
 	virtual bool	IsDormant( void );
-	virtual PyObject *	VirtualSlot15( void );
-	virtual bool	WriteToStream( TGStream *stream );
+	virtual PyObject *	CreatePythonInstance( void );
+	virtual bool	Serialize( TGStream *stream );
 	virtual int		GetAIType( void );
-	virtual bool	VirtualSlot20( int type );
+	virtual bool	IsAIType( int type );
 
 	// Makes the script instance of the module's class (invented name for
 	// the module argument).

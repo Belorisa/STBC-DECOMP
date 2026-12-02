@@ -41,27 +41,7 @@
 #include "NiScreenPolygon.h"
 #include "NiStreamMacros.h"
 
-class NiSortedObject;
-
-/*
-================
-NiCameraLoadRecord
-
-The link IDs of the scene, the renderer and the screen polygons, read by
-LoadBinary (0x7EA3F0) and resolved by LinkObject (0x7EA5C0). The class name
-is invented. The link ID array is not an NiTArray<unsigned int>: its vtable
-(0x8990D8) differs from that of NiAVObjectLoadRecord's array (0x88B914).
-================
-*/
-// FUNCTION: STBC 0x007eb220 ??_GNiCameraLoadRecord@@UAEPAXI@Z @netimmerse/NiCamera
-class NiCameraLoadRecord : public NiAVObjectLoadRecord {
-public:
-							NiCameraLoadRecord() { sceneLinkID = 0; rendererLinkID = 0; }
-
-	unsigned int			sceneLinkID;
-	unsigned int			rendererLinkID;
-	NiTArray<unsigned long>	screenPolygonLinkIDs;
-};
+class NiDrawableItem;
 
 /*
 ================
@@ -88,6 +68,26 @@ public:
 
 class NiCamera : public NiAVObject {
 public:
+	/*
+	================
+	NiCamera::LinkRecord
+
+	The link IDs of the scene, the renderer and the screen polygons, read by
+	LoadBinary (0x7EA3F0) and resolved by LinkObject (0x7EA5C0). The class name
+	is DamageTool.exe's. The link ID array is not an NiTArray<unsigned int>: its vtable
+	(0x8990D8) differs from that of NiAVObject::LinkRecord's array (0x88B914).
+	================
+	*/
+	// FUNCTION: STBC 0x007eb220 ??_GLinkRecord@NiCamera@@UAEPAXI@Z @netimmerse/NiCamera
+	class LinkRecord : public NiAVObject::LinkRecord {
+	public:
+								LinkRecord() { sceneLinkID = 0; rendererLinkID = 0; }
+
+		unsigned int			sceneLinkID;
+		unsigned int			rendererLinkID;
+		NiTArray<unsigned long>	screenPolygonLinkIDs;
+	};
+
 	// FUNCTION: STBC 0x7EB1F0 ?GetRTTI@NiCamera@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -104,12 +104,14 @@ public:
 
 	virtual					~NiCamera();
 
-	// FUNCTION: STBC 0x7EB280 ?VirtualSlot26@NiCamera@@UAE_NXZ
-	virtual bool			VirtualSlot26() { return false; }
+protected:
+	// FUNCTION: STBC 0x7EB280 ?IsVisualObject@NiCamera@@MAE_NXZ
+	virtual bool			IsVisualObject() { return false; }
 	virtual void			UpdateWorldData();
 	// a camera has no extent: its world bound is the eye point
-	// FUNCTION: STBC 0x7E8AF0 ?UpdateWorldBound@NiCamera@@UAEXXZ
+	// FUNCTION: STBC 0x7E8AF0 ?UpdateWorldBound@NiCamera@@MAEXXZ
 	virtual void			UpdateWorldBound() { worldBound.center = worldTranslate; }
+public:
 
 							NiCamera();
 
@@ -136,8 +138,8 @@ public:
 
 	// the polygons Click draws over the scene (Gamebryo lineage names);
 	// NiFrameRate's out-of-line copies take the smart pointer by value
-	void					AttachScreenPolygon( NiPointer<NiScreenPolygon> polygon );
-	void					DetachScreenPolygon( NiPointer<NiScreenPolygon> polygon );
+	void					AttachScreenPoly( NiPointer<NiScreenPolygon> polygon );
+	void					DetachScreenPoly( NiPointer<NiScreenPolygon> polygon );
 
 	static float			minNearPlaneDist;
 	static float			maxFarNearRatio;
@@ -147,11 +149,11 @@ public:
 	// (Gamebryo lineage name)
 	void					Click();
 
-	// TODO identity: the cluster accumulator's objects: wraps a geometry
+	// the cluster accumulator's objects (DamageTool.exe's CreateDrawable, DrawDrawable): wraps a geometry
 	// object with the rectangle at 0x208 (0x7E8B10), and draws one in its
 	// rectangle (0x7E8B90)
-	NiSortedObject *		Unknown7E8B10( NiAVObject *geometry );
-	void					Unknown7E8B90( NiSortedObject *object );
+	NiDrawableItem *		CreateDrawable( NiAVObject *geometry );
+	void					DrawDrawable( NiDrawableItem *object );
 
 	// the box a world bound covers in the view, screen x and y and depth z
 	// (Gamebryo 1.2.2 name; 0x7E8E80); TODO identity: the box of a sorted
@@ -159,10 +161,10 @@ public:
 	void					ScreenSpaceBoundBound( const NiBound &bound, NiPoint3 &min, NiPoint3 &max ) const;
 	// the size it covers, not clipped (Gamebryo 1.2.2 name; 0x7E94D0)
 	void					ScreenSpaceBoundSize( const NiBound &bound, NiPoint2 &size ) const;
-	void					Unknown7E9560( NiSortedObject *object, NiPoint3 &min, NiPoint3 &max );
+	void					ScreenSpaceBoundDrawable( NiDrawableItem *object, NiPoint3 &min, NiPoint3 &max );
 
 	// the culling planes and the mask of those out of use (names invented)
-	int						GetPlaneCount() const { return numPlanes; }
+	int						GetPlaneCount() const { return maxPlanes; }
 	const NiPlane &			GetPlane( int index ) const { return *planes.GetAt( index ); }
 	// the planes themselves, for a caller that walks them (name invented;
 	// SpaceCamera::UpdateSpaceDust, 0x42EEC0)
@@ -173,8 +175,8 @@ public:
 	NiBitVector &			GetDisabledPlanes() { return disabledPlanes; }
 	// passes the planes not disabled to the renderer, growing activePlanes
 	// to hold them; the frustum sides among them also as a count and a
-	// bit mask (name invented)
-	void					UpdateActivePlanes();
+	// bit mask (DamageTool.exe's name)
+	void					UpdateRenderClipPlanes();
 
 	// the screen position of a world point, if it is in view
 	bool					WorldPtToScreenPt( const NiPoint3 &pt, float &x, float &y );
@@ -204,11 +206,11 @@ public:
 	// TODO identity: callers in game code; they pass through to renderer
 	// slots 18 (a rect and flags) and 17
 	void					Clear( unsigned int flags );
-	void					Unknown7E81B0();
+	void					SwapBuffers();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
@@ -230,13 +232,15 @@ protected:
 
 	void					CopyMembers( NiCamera *dest );
 
+public:
 	// the frustum planes from the eye and its axes (Gamebryo 1.2.2 names)
-	void					SetNearCullingPlane( float distance, NiPlane *plane ) const;
-	void					SetFarCullingPlane( float distance, NiPlane *plane ) const;
-	void					SetLeftCullingPlane( float left, NiPlane *plane ) const;
-	void					SetRightCullingPlane( float right, NiPlane *plane ) const;
-	void					SetTopCullingPlane( float top, NiPlane *plane ) const;
-	void					SetBottomCullingPlane( float bottom, NiPlane *plane ) const;
+	void					GetNearPlane( float distance, NiPlane *plane ) const;
+	void					GetFarPlane( float distance, NiPlane *plane ) const;
+	void					GetLeftPlane( float left, NiPlane *plane ) const;
+	void					GetRightPlane( float right, NiPlane *plane ) const;
+	void					GetTopPlane( float top, NiPlane *plane ) const;
+	void					GetBottomPlane( float bottom, NiPlane *plane ) const;
+protected:
 	void					WorldToCameraMatrix();	// fills worldToCam and the port scales (Gamebryo 1.2.2 name)
 
 	float					worldToCam[4][4];
@@ -253,12 +257,12 @@ protected:
 	NiTArray<NiPointer<NiScreenPolygon> >	screenPolygons;
 	NiPointer<NiRender>		renderer;
 	NiTArray<NiPlane *>		planes;			// the culling planes: worldPlanes, and any added after them
-	unsigned int			numPlanes;		// TODO identity: MAX_PLANES after construction; 0x7E9710 culls with this many
+	unsigned int			maxPlanes;		// MAX_PLANES after construction; 0x7E9710 culls with this many (AnimOnly.exe 0x425B1B, NiCamera.cpp: m_uiMaxPlanes == MAX_PLANES)
 	NiPlane					worldPlanes[MAX_PLANES];
 	NiBitVector				disabledPlanes;
 	NiPlane **				activePlanes;	// heap block of activePlanesSize, filled by 0x7E9710 for the renderer
 	unsigned int			activePlanesSize;
-	float					lodAdjust;		// the scale of the level-of-detail distances, 1.0 after construction (Gamebryo lineage name; NiLODNode::VirtualSlot35, 0x7FF6B0, squares it)
+	float					lodAdjust;		// the scale of the level-of-detail distances, 1.0 after construction (Gamebryo lineage name; NiLODNode::OnPreDisplay, 0x7FF6B0, squares it)
 };
 
 NiRegisterStream( NiCamera );
@@ -386,23 +390,23 @@ inline NiRender *NiCamera::GetRenderer() const {
 
 /*
 ================
-NiCamera::AttachScreenPolygon
+NiCamera::AttachScreenPoly
 ================
 */
-// FUNCTION: STBC 0x7BCA10 ?AttachScreenPolygon@NiCamera@@QAEXV?$NiPointer@VNiScreenPolygon@@@@@Z
-inline void NiCamera::AttachScreenPolygon( NiPointer<NiScreenPolygon> polygon ) {
+// FUNCTION: STBC 0x7BCA10 ?AttachScreenPoly@NiCamera@@QAEXV?$NiPointer@VNiScreenPolygon@@@@@Z
+inline void NiCamera::AttachScreenPoly( NiPointer<NiScreenPolygon> polygon ) {
 	screenPolygons.AddFirstEmpty( polygon );
 }
 
 /*
 ================
-NiCamera::DetachScreenPolygon
+NiCamera::DetachScreenPoly
 
 Empties the polygon's slot; the array keeps its size.
 ================
 */
-// FUNCTION: STBC 0x7BCE40 ?DetachScreenPolygon@NiCamera@@QAEXV?$NiPointer@VNiScreenPolygon@@@@@Z
-inline void NiCamera::DetachScreenPolygon( NiPointer<NiScreenPolygon> polygon ) {
+// FUNCTION: STBC 0x7BCE40 ?DetachScreenPoly@NiCamera@@QAEXV?$NiPointer@VNiScreenPolygon@@@@@Z
+inline void NiCamera::DetachScreenPoly( NiPointer<NiScreenPolygon> polygon ) {
 	for ( unsigned int i = 0; i < screenPolygons.GetSize(); i++ ) {
 		if ( screenPolygons.GetAt( i ) == polygon ) {
 			screenPolygons.SetAt( i, 0 );

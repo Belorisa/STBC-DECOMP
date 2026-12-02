@@ -31,11 +31,11 @@
 class TGObject;
 
 // GetObjType's value for a TGSequence.
-#define TGSEQUENCE_TYPE			0x707
+#define CT_TG_SEQUENCE			0x707
 
 // One action of a sequence. 0xC bytes.
 struct TGSequenceEntry {				// invented name
-	TGAction *		action;				// 0x00 NULL once it has completed; an ID between ReadFromStream and PostFixUp
+	TGAction *		action;				// 0x00 NULL once it has completed; an ID between UnSerialize and PostFixUp
 	TGAction *		prerequisite;		// 0x04 the action it starts after, NULL to start with the sequence; likewise
 	float			delay;				// 0x08 seconds after that
 };
@@ -50,8 +50,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -102,7 +102,7 @@ TGSequence::IsTypeOf
 */
 // FUNCTION: STBC 0x00700500
 inline bool TGSequence::IsTypeOf( int type ) {
-	if ( type == TGSEQUENCE_TYPE ) {
+	if ( type == CT_TG_SEQUENCE ) {
 		return true;
 	}
 	return TGAction::IsTypeOf( type );

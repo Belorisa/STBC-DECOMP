@@ -1,0 +1,6 @@
+{"date": "2026-10-27", "kind": "score", "lane": "crt", "commit": "1b5184c32c", "from": null, "to": 34.6, "status": "DIFF"}
+{"date": "2026-10-27", "kind": "score", "lane": "crt-2", "commit": "c81fbf8d37", "from": 34.6, "to": 99.1, "status": "DIFF"}
+{"date": "2026-11-16", "kind": "group", "lane": "levers-rework", "by": "opus", "group": "unused-frame-bytes", "how": "framemap: one side reserves frame bytes no instruction touches: a local declared and never used"}
+{"date": "2026-11-18", "kind": "try", "lane": "register-95", "by": "opus", "from": 99.1, "to": 99.1, "how": "free.c/msize.c/realloc.c's V5 locals (preg, ppage, pmap) declared unused in calloc's V5 branch: frame 0x1C against retail's 0x18 (two 4-byte slots needed, three given); the SP CRT text is the missing evidence", "wall": "structure", "group": "unused-frame-bytes"}
+{"date": "2026-11-18", "kind": "try", "lane": "near-miss-2", "by": "opus", "from": 99.1, "to": 99.1, "how": "near-miss-2 (post-/YX) re-diagnosed, skipped: first difference 'sub     esp, 0x10  vs  sub     esp, 0x18' (register), the card's tried spellings cover it and nothing in the build change reaches it", "wall": "register"}
+{"date": "2026-11-20", "kind": "score", "lane": "wrap-crt", "commit": "5a379d7947", "from": 99.1, "to": 100.0, "status": "MATCH"}

@@ -25,25 +25,25 @@
 #include "NiParticlesData.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiParticlesLoadRecord
-
-The record CreateObject hands the stream. The class name is invented.
-
-Evidence: CreateObject (0x7F52D0) allocates 0x2C bytes and stores the vptr
-0x89969C after the link IDs, the property link ID array at 0x10 and the
-model data's link ID at 0x28.
-================
-*/
-// FUNCTION: STBC 0x7F53B0 ??_GNiParticlesLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7F53D0 ??1NiParticlesLoadRecord@@UAE@XZ
-class NiParticlesLoadRecord : public NiTriBasedGeomLoadRecord {
-};
-
 // FUNCTION: STBC 0x007F5700 ??_GNiParticles@@UAEPAXI@Z
 class NiParticles : public NiTriBasedGeom {
 public:
+	/*
+	================
+	NiParticles::LinkRecord
+
+	The record CreateFromStream hands the stream. The class name is DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x7F52D0) allocates 0x2C bytes and stores the vptr
+	0x89969C after the link IDs, the property link ID array at 0x10 and the
+	model data's link ID at 0x28.
+	================
+	*/
+	// FUNCTION: STBC 0x7F53B0 ??_GLinkRecord@NiParticles@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7F53D0 ??1LinkRecord@NiParticles@@UAE@XZ
+	class LinkRecord : public NiTriBasedGeom::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x7F56F0 ?GetRTTI@NiParticles@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -69,7 +69,9 @@ public:
 	// particles take no part in NiTriBasedGeom's slot 34
 	virtual bool			FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiPick &pick );
 
+protected:
 	virtual void			UpdateWorldBound();
+public:
 
 	virtual void			GetModelTriangle( unsigned short index, NiPoint3 *&vertex0, NiPoint3 *&vertex1, NiPoint3 *&vertex2 );
 	virtual void			GetWorldTriangle( unsigned short index, NiPoint3 *&vertex0, NiPoint3 *&vertex1, NiPoint3 *&vertex2 );
@@ -86,10 +88,15 @@ public:
 	// and its setter, held to the vertex count (name invented; AnimOnly.exe
 	// 0x4A44F0)
 	void					SetActiveParticleCount( unsigned short count );
+	// the model data's sizes (Gamebryo 1.2.2's NiParticles.inl; AnimOnly.exe
+	// 0x4A44A0)
+	float *					GetSizes();
+	// the model data's radius (name invented; AnimOnly.exe 0x4A4450)
+	void					SetRadius( float radius );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
@@ -118,6 +125,26 @@ NiParticles::SetActiveParticleCount
 inline void NiParticles::SetActiveParticleCount( unsigned short count ) {
 	NiParticlesData *data = NiSmartPointerCast( NiParticlesData, modelData );
 	data->SetActiveParticleCount( count );
+}
+
+/*
+================
+NiParticles::GetSizes
+================
+*/
+inline float *NiParticles::GetSizes() {
+	NiParticlesData *data = NiSmartPointerCast( NiParticlesData, modelData );
+	return data->GetSizes();
+}
+
+/*
+================
+NiParticles::SetRadius
+================
+*/
+inline void NiParticles::SetRadius( float radius ) {
+	NiParticlesData *data = NiSmartPointerCast( NiParticlesData, modelData );
+	data->SetRadius( radius );
 }
 
 #endif /* !__NIPARTICLES_H__ */

@@ -19,11 +19,45 @@
 #include "renderer/NiImage.h"
 #include "renderer/NiD3DPixelFormat.h"
 #include <iostream>
+#include "renderer/NiRender.h"
 
-// The standard streams' initialisers and exit-time destructors (<iostream>), and the
-// locale id's guard.
-// FUNCTION: STBC 0x00459410 _$E80
-// FUNCTION: STBC 0x00459430 _$E79
+// The standard streams' initialisers and exit-time destructors (<iostream>).
+// FUNCTION: STBC 0x00459390 _$E67
+// FUNCTION: STBC 0x004593a0 _$E64
+// FUNCTION: STBC 0x004593b0 _$E66
+// FUNCTION: STBC 0x004593c0 _$E65
+// FUNCTION: STBC 0x004593d0 _$E73
+// FUNCTION: STBC 0x004593e0 _$E70
+// FUNCTION: STBC 0x004593f0 _$E72
+// FUNCTION: STBC 0x00459400 _$E71
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x00459410 _$E214
+// FUNCTION: STBC 0x00459430 _$E213
+
+// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
+// FUNCTION: STBC 0x00459440 _$E28
+// FUNCTION: STBC 0x00459450 _$E27
+// FUNCTION: STBC 0x00459460 _$E77
+// FUNCTION: STBC 0x00459470 _$E76
+// FUNCTION: STBC 0x00459490 _$E35
+// FUNCTION: STBC 0x004594a0 _$E34
+// FUNCTION: STBC 0x004594b0 _$E48
+// FUNCTION: STBC 0x004594c0 _$E47
+// FUNCTION: STBC 0x004594d0 _$E81
+// FUNCTION: STBC 0x004594e0 _$E80
+// FUNCTION: STBC 0x004594f0 _$E85
+// FUNCTION: STBC 0x00459500 _$E84
+// FUNCTION: STBC 0x00459510 _$E89
+// FUNCTION: STBC 0x00459520 _$E88
+// FUNCTION: STBC 0x00459530 _$E93
+// FUNCTION: STBC 0x00459540 _$E92
+// FUNCTION: STBC 0x00459550 _$E115
+// FUNCTION: STBC 0x00459560 _$E114
+// FUNCTION: STBC 0x00459570 _$E120
+// FUNCTION: STBC 0x00459580 _$E119
+// FUNCTION: STBC 0x00459590 _$E207
+// FUNCTION: STBC 0x004595a0 _$E206
 
 // The TGA file's footer: no extension or developer area, and the signature.
 static const char TGA_SIGNATURE[] = "TRUEVISION-XFILE.";
@@ -43,7 +77,7 @@ bool SaveTGAFile( const char *fileName, NiRawImageData *image ) {
 	if ( fileName == NULL || image == NULL ) {
 		return false;
 	}
-	FILE *file = fopen( fileName, "wb" );
+	FILE *file = fopen( fileName, "w+b" );
 	if ( file == NULL ) {
 		return false;
 	}
@@ -129,14 +163,13 @@ bool SaveTGAFile( const char *fileName, NiRawImageData *image ) {
 		memcpy( format.bits, bits, sizeof( bits ) );
 		memcpy( format.losses, losses, sizeof( losses ) );
 		memcpy( format.shifts, shifts, sizeof( shifts ) );
-		if ( !image->Unknown7DEEE0( format, rowStride, pixels ) ) {
+		if ( !image->ConvertToFormattedData( format, rowStride, pixels ) ) {
 			delete pixels;
 			delete row;
 			fclose( file );
 			return false;
 		}
-		int bottom = image->GetHeight() - 1;
-		for ( int top = 0; top < bottom; top++, bottom-- ) {
+		for ( int bottom = image->GetHeight() - 1, top = 0; bottom > top; bottom--, top++ ) {
 			memcpy( row, pixels + bottom * rowStride, rowStride );
 			memcpy( pixels + bottom * rowStride, pixels + top * rowStride, rowStride );
 			memcpy( pixels + top * rowStride, row, rowStride );
@@ -197,7 +230,7 @@ image's pixel format conversion.
 // DRAFT: retail keeps the file pointer in the name parameter's slot and drops the format constructor's zeroing stores (every field is set after it); this build keeps both
 bool SaveBMPFile( const char *fileName, NiRawImageData *image ) {
 	if ( fileName != NULL && image != NULL ) {
-		FILE *file = fopen( fileName, "wb" );
+		FILE *file = fopen( fileName, "w+b" );
 		if ( file != NULL ) {
 			unsigned int width = image->GetWidth();
 			int padding = 0;
@@ -247,15 +280,14 @@ bool SaveBMPFile( const char *fileName, NiRawImageData *image ) {
 				format.shifts[1] = 8;
 				format.shifts[2] = 0;
 				format.shifts[3] = 0;
-				format.unknown20 = 0;
-				if ( !image->Unknown7DEEE0( format, rowSize, pixels ) ) {
+				format.textureFormat = 0;
+				if ( !image->ConvertToFormattedData( format, rowSize, pixels ) ) {
 					delete pixels;
 					delete row;
 					fclose( file );
 					return false;
 				}
-				int bottom = image->GetHeight() - 1;
-				for ( int top = 0; top < bottom; top++, bottom-- ) {
+				for ( int bottom = image->GetHeight() - 1, top = 0; bottom > top; bottom--, top++ ) {
 					memcpy( row, pixels + bottom * rowSize, rowSize );
 					memcpy( pixels + bottom * rowSize, pixels + top * rowSize, rowSize );
 					memcpy( pixels + top * rowSize, row, rowSize );
@@ -375,7 +407,7 @@ ApplyColorTable
 void ApplyColorTable( NiImage *image, const unsigned char *table ) {
 	if ( image != NULL ) {
 		ApplyColorTable( image->GetRawImageData(), table );
-		image->unknown20++;
-		image->VirtualSlot12();
+		image->changeCount++;
+		image->ReloadFromSource();
 	}
 }

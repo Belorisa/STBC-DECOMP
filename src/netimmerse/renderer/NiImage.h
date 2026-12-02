@@ -34,32 +34,27 @@ class NiRender;
 
 class NiImage;
 
-/*
-================
-NiImageLoadRecord
-
-What LoadBinary (0x7E16B0) reads for CreateObject (0x7E1630) and
-LinkObject (0x7E1790): whether the image names a file, the image already
-loaded from that file in the same stream, and otherwise the link ID of
-the raw pixels. CreateObject builds it inline (vtable 0x898DAC). The
-class and member names are invented.
-================
-*/
-// FUNCTION: STBC 0x007E1FA0 ??_GNiImageLoadRecord@@UAEPAXI@Z
-class NiImageLoadRecord : public NiObjectLoadRecord {
-public:
-							NiImageLoadRecord() { rawLinkID = 0; external = true; sharedImage = 0; }
-
-	bool					external;		// the image names a file rather than linking raw pixels
-	NiImage *				sharedImage;	// the stream's image of the same file, NULL for the first
-	unsigned int			rawLinkID;
-};
-
 class NiImage : public NiObject {
 public:
+	// What LoadBinary (0x7E16B0) reads for CreateFromStream (0x7E1630) and
+	// LinkObject (0x7E1790): whether the image names a file, the image already
+	// loaded from that file in the same stream, and otherwise the link ID of
+	// the raw pixels. CreateFromStream builds it inline (vtable 0x898DAC). The
+	// class name is DamageTool.exe's (~LinkRecord 0x442360); the member names
+	// are invented.
+	// FUNCTION: STBC 0x007E1FA0 ??_GLinkRecord@NiImage@@UAEPAXI@Z
+	class LinkRecord : public NiObject::LinkRecord {
+	public:
+								LinkRecord() { rawLinkID = 0; external = true; sharedImage = 0; }
+
+		bool					external;		// the image names a file rather than linking raw pixels
+		NiImage *				sharedImage;	// the stream's image of the same file, NULL for the first
+		unsigned int			rawLinkID;
+	};
+
 	// registers the class's loader once; every unit that includes this
 	// header calls it from a static initializer (0x7E0990)
-	static int				Register();
+	static int				RegisterLoader();
 
 	// FUNCTION: STBC 0x7E1F70 ?GetRTTI@NiImage@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
@@ -77,8 +72,8 @@ public:
 
 	virtual					~NiImage();
 
-	// FUNCTION: STBC 0x7E1FE0 ?VirtualSlot12@NiImage@@UAE_NXZ
-	virtual bool			VirtualSlot12() { return false; }
+	// FUNCTION: STBC 0x7E1FE0 ?ReloadFromSource@NiImage@@UAE_NXZ
+	virtual bool			ReloadFromSource() { return false; }
 
 	// the preferred texture formats; the viewer strings (0x7E1D10) give
 	// the names by value (type name invented)
@@ -93,11 +88,13 @@ public:
 		TEX_DEFAULT
 	};
 
+protected:
 							NiImage();
+public:
 
 	// streaming: an image of a file already loaded by the stream is that
 	// image
-	static void				CreateObject( NiStream &stream, NiObject *&object );
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
 
 	// the file the image was loaded from, or NULL (Gamebryo lineage: m_pURL)
 	char *					GetURL() const { return url; }
@@ -107,10 +104,10 @@ public:
 	unsigned int			GetHeight() const { return height; }
 	// the serial number (Gamebryo lineage name, as NiPixelData's;
 	// AnimOnly.exe 0x5319E0, which D3DTextureManager.cpp calls)
-	unsigned int			GetRevisionID() const { return unknown1C; }
+	unsigned int			GetRevisionID() const { return revisionID; }
 	// whether any of the flag bits are set: bit 1 asks for mipmaps (name
 	// invented; AnimOnly.exe 0x518490, which CreateSurface and
-	// NiDDImage::Unknown7C5C60 call with 2)
+	// NiDDImage::CreateDDFromSource call with 2)
 	bool					TestFlags( unsigned int mask ) const { return ( flags & mask ) != 0; }
 	// sets flag bits (name invented; AnimOnly.exe 0x410B10)
 	void					AddFlags( unsigned int flags_ ) { flags |= flags_; }
@@ -118,84 +115,91 @@ public:
 	static const NiRTTI		rtti;
 
 	// makes the renderer's kind of image; NiD3DRender::Create (0x7C09C0)
-	// installs NiDDImage::Create, and two functions of the NiImage unit
-	// (0x7E0C50, 0x7E1630) call it (name invented)
-	static NiImage *		(*createFunction)();
+	// installs NiDDImage::CreateDDImage, and two functions of the NiImage unit
+	// (0x7E0C50, 0x7E1630) call it (DamageTool.exe's name)
+	static NiImage *		(*imageCreator)();
 
-	// makes an image of raw pixels through createFunction (0x7E0D60; name
+	// makes an image of raw pixels through imageCreator (0x7E0D60; name
 	// and argument meanings invented)
-	static NiImage *		Create( NiPointer<NiRawImageData> raw, int mipmap, int format, int unknown3 );
+	static NiImage *		Create( NiPointer<NiRawImageData> raw, int mipmap, int format, int compression );
 	// the same for an image file (0x7E0C50)
-	static NiImage *		Create( const char *file, int mipmap, int format, int unknown3 );
+	static NiImage *		Create( const char *file, int mipmap, int format, int compression );
 
-	// what Create does for a mipmap (or unknown3) argument of 2; the
-	// application sets them (names invented)
-	static bool				defaultMipmap;
-	static bool				defaultUnknown3;
+	// what Create does for a mipmap (or compression) argument of 2; the
+	// application sets them (DamageTool.exe's names)
+	static bool				defMipmap;
+	static bool				defCompression;
 
 	// why the last image or surface creation failed: the NiImage unit's
 	// creation functions set 4 to 6, NiDDImage's surface creation 11 and
-	// 12 (name invented)
-	static unsigned int		error;
-	static unsigned int		GetError() { return error; }	// (name invented; AnimOnly.exe 0x531B60)
+	// 12 (DamageTool.exe's name)
+	static unsigned int		lastError;
+	static unsigned int		GetError() { return lastError; }	// (name invented; AnimOnly.exe 0x531B60)
 
+protected:
 	// the pixels of an image file, NULL when it cannot be read; the
-	// object is fileImage, shared by every call (name invented)
-	static NiRawImageData *	Unknown7E15A0( const char *file );
-	// the pixels Unknown7E15A0 reads image files into, shared by every call
-	// (name invented)
-	static NiPointer<NiRawImageData>	fileImage;
+	// object is tempRaw, shared by every call (DamageTool.exe's name)
+	static NiRawImageData *	ReadImageFile( const char *file );
+public:
+	// the pixels ReadImageFile reads image files into, shared by every call
+	// (DamageTool.exe's name)
+	static NiPointer<NiRawImageData>	tempRaw;
 
+protected:
 	// the mipmap levels below the top one for a size: the smaller of the
 	// two powers of two, 0 when a side is not a power of two
 	// (Gamebryo 1.1.2: NiPixelData::ComputeMipmapLevels, which by then counts
 	// the top level and takes the larger side)
-	static unsigned int		ComputeMipmapLevels( unsigned int width, unsigned int height );
+	static unsigned int		ComputeNumMipmapLevels( unsigned int width, unsigned int height );
+public:
 
-	// the renderers told of each new image; the application adds its
-	// renderer (name invented)
-	static NiTList<NiRender *>	renderers;
-	// a position in renderers that RemoveRenderer moves past the renderer
-	// it removes; nothing else in the binary reads it (name invented)
-	static NiTListIterator	rendererPos;
+	// the preloadRenderers told of each new image; the application adds its
+	// renderer (DamageTool.exe's name)
+	static NiTList<NiRender *>	preloadRenderers;
+	// a position in preloadRenderers that DeleteRendererFromPreloadList moves past the renderer
+	// it removes; nothing else in the binary reads it (DamageTool.exe's name)
+	static NiTListIterator	preloadIter;
 
-	// the next image's serial number (unknown1C), from 1 (name invented)
-	static unsigned int		nextSerial;
+	// the next image's serial number (revisionID), from 1 (DamageTool.exe's name)
+	static unsigned int		lastID;
 
 	// SaveBinary saves the file name of an image that has one rather than
-	// its pixels; true unless the application clears it (name invented)
-	static bool				saveFileNames;
-	static void				AddRenderer( NiRender *renderer );
-	// (Gamebryo lineage name; UtopiaModule's VirtualSlot06 calls it)
-	static void				RemoveRenderer( NiRender *renderer );
+	// its pixels; true unless the application clears it (DamageTool.exe's name)
+	static bool				saveURL;
+	static void				AddRendererToPreloadList( NiRender *renderer );
+	// (Gamebryo lineage name; UtopiaModule's ReleaseRenderer calls it)
+	static void				DeleteRendererFromPreloadList( NiRender *renderer );
 	// TODO identity: drops every renderer (0x7E1260), and walks them through
-	// rendererPos: from the first (0x7E12C0), the next or NULL (0x7E12D0)
-	static void				Unknown7E1260();
-	static void				Unknown7E12C0();
-	static NiRender *		Unknown7E12D0();
+	// preloadIter: from the first (0x7E12C0), the next or NULL (0x7E12D0)
+	static void				ClearPreloadList();
+	static void				BrowsePreloadList();
+	static NiRender *		NextPreloaded();
+protected:
 	// the default creation function: a plain image (0x7E1500)
-	static NiImage *		Unknown7E1500();
+	static NiImage *		CreateNiImage();
+public:
 
 	// the image file, as a standardized copy (name invented after GetURL)
 	void					SetURL( const char *file );
-	// the pixels (name invented)
-	void					SetRawImageData( NiRawImageData *raw_ );
-	// a copy of the pixels, NULL when there are none or the copy fails (name
-	// invented)
-	NiRawImageData *		CopyRawImageData();
+	// the pixels (DamageTool.exe's name)
+	void					SetRawData( NiRawImageData *raw_ );
+	// a copy of the pixels, NULL when there are none or the copy fails (DamageTool.exe's name)
+	NiRawImageData *		DuplicateRawImageData();
 
 	// tells every renderer of the image (their slot 53); false as soon as
-	// one refuses it (name invented)
-	bool					Unknown7E0EF0();
+	// one refuses it (DamageTool.exe's name)
+	bool					PreloadImage();
 	// turns the image's file into a NIF file of its pixels beside it and
-	// takes that file instead; false when the file cannot be read (name
-	// invented; 0x7E0F30)
-	bool					Unknown7E0F30();
+	// takes that file instead; false when the file cannot be read (DamageTool.exe's name; 0x7E0F30)
+	bool					ConvertSourceToNIF();
 
 	// the viewer string of a texture format: the prefix and the format's name
 	static char *			GetViewerString( const char *prefix, texFormat_t format );
 
 protected:
+	// empty: images are not cloned (DamageTool.exe's name; 0x7E1620)
+	void					CopyMembers( NiImage *dest );
+
 	char *					url;			// the image file
 	NiPointer<NiRawImageData>	raw;		// the pixels, when not loaded from a file
 	unsigned int			width;
@@ -203,8 +207,8 @@ protected:
 	unsigned int			mipLevels;
 
 public:
-	unsigned int			unknown1C;		// a serial number, unique per image
-	unsigned int			unknown20;		// counts the renderer's presentations of a frame buffer image
+	unsigned int			revisionID;		// a serial number, unique per image (name invented after GetRevisionID)
+	unsigned int			changeCount;	// raised whenever the pixels change (the renderer's frame buffer presents, the game's image edits), so the texture manager fills the texture again (name invented)
 
 protected:
 	unsigned int			flags;

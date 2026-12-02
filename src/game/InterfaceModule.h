@@ -52,11 +52,11 @@ public:
 	void			PlayClickSound( void ) { playClickSound = true; }
 
 	// TGModule
-	virtual void	VirtualSlot00( void );
-	virtual void	VirtualSlot01( void );
-	virtual void	VirtualSlot02( void );
-	virtual void	VirtualSlot04( void );
-	virtual void	VirtualSlot05( void );
+	virtual void	Initialize( void );
+	virtual void	Load( void );
+	virtual void	Update( void );
+	virtual void	Unload( void );
+	virtual void	Terminate( void );
 
 	static bool	IsUIElement( TGUIObject *, int );
 	static bool	HasUIElement( TGUIObject *, int );
@@ -77,8 +77,8 @@ public:
 	// The interface's statics in a saved game: the menus' colour schemes,
 	// the set course menu and the open top-level menu (invented names, after
 	// TGObject's; called by UtopiaModule's save and load).
-	bool			WriteToStream( TGStream *stream );
-	bool			ReadFromStream( TGStream *stream );
+	bool			Serialize( TGStream *stream );
+	bool			UnSerialize( TGStream *stream );
 	bool			FixUpPointers( void );
 	void			PostFixUp( void );
 

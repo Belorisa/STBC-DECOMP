@@ -26,10 +26,10 @@
 // FUNCTION: STBC 0x0072d370 _$E415
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0072d380 _$E33
-// FUNCTION: STBC 0x0072d390 _$E32
-// FUNCTION: STBC 0x0072d3a0 _$E37
-// FUNCTION: STBC 0x0072d3b0 _$E36
+// FUNCTION: STBC 0x0072d380 _$E40
+// FUNCTION: STBC 0x0072d390 _$E39
+// FUNCTION: STBC 0x0072d3a0 _$E44
+// FUNCTION: STBC 0x0072d3b0 _$E43
 // FUNCTION: STBC 0x0072d3c0 _$E48
 // FUNCTION: STBC 0x0072d3d0 _$E47
 // FUNCTION: STBC 0x0072d3e0 _$E52
@@ -38,72 +38,72 @@
 // FUNCTION: STBC 0x0072d410 _$E55
 // FUNCTION: STBC 0x0072d420 _$E60
 // FUNCTION: STBC 0x0072d430 _$E59
-// FUNCTION: STBC 0x0072d440 _$E184
-// FUNCTION: STBC 0x0072d450 _$E183
-// FUNCTION: STBC 0x0072d460 _$E126
-// FUNCTION: STBC 0x0072d470 _$E125
-// FUNCTION: STBC 0x0072d480 _$E139
-// FUNCTION: STBC 0x0072d490 _$E138
+// FUNCTION: STBC 0x0072d440 _$E82
+// FUNCTION: STBC 0x0072d450 _$E81
+// FUNCTION: STBC 0x0072d460 _$E89
+// FUNCTION: STBC 0x0072d470 _$E88
+// FUNCTION: STBC 0x0072d480 _$E102
+// FUNCTION: STBC 0x0072d490 _$E101
 // FUNCTION: STBC 0x0072d4c0 _$E194
 // FUNCTION: STBC 0x0072d4d0 _$E193
 // FUNCTION: STBC 0x0072d500 _$E202
 // FUNCTION: STBC 0x0072d510 _$E201
 // FUNCTION: STBC 0x0072d520 _$E209
 // FUNCTION: STBC 0x0072d530 _$E208
-// FUNCTION: STBC 0x0072d580 _$E84
-// FUNCTION: STBC 0x0072d590 _$E83
-// FUNCTION: STBC 0x0072d7a0 _$E89
-// FUNCTION: STBC 0x0072d7b0 _$E88
-// FUNCTION: STBC 0x0072d7e0 _$E94
-// FUNCTION: STBC 0x0072d7f0 _$E93
-// FUNCTION: STBC 0x0072d880 _$E103
-// FUNCTION: STBC 0x0072d890 _$E102
-// FUNCTION: STBC 0x0072d900 _$E109
-// FUNCTION: STBC 0x0072d910 _$E108
-// FUNCTION: STBC 0x0072d920 _$E114
-// FUNCTION: STBC 0x0072d930 _$E113
-// FUNCTION: STBC 0x0072d940 _$E144
-// FUNCTION: STBC 0x0072d950 _$E143
-// FUNCTION: STBC 0x0072d980 _$E149
-// FUNCTION: STBC 0x0072d990 _$E148
-// FUNCTION: STBC 0x0072d9e0 _$E154
-// FUNCTION: STBC 0x0072d9f0 _$E153
-// FUNCTION: STBC 0x0072da20 _$E119
-// FUNCTION: STBC 0x0072da30 _$E118
-// FUNCTION: STBC 0x0072da80 _$E159
-// FUNCTION: STBC 0x0072da90 _$E158
-// FUNCTION: STBC 0x0072daa0 _$E164
-// FUNCTION: STBC 0x0072dab0 _$E163
-// FUNCTION: STBC 0x0072dbc0 _$E169
-// FUNCTION: STBC 0x0072dbd0 _$E168
-// FUNCTION: STBC 0x0072dc00 _$E174
-// FUNCTION: STBC 0x0072dc10 _$E173
-// FUNCTION: STBC 0x0072dc20 _$E179
-// FUNCTION: STBC 0x0072dc30 _$E178
-// FUNCTION: STBC 0x0072d4a0 _$E189
-// FUNCTION: STBC 0x0072d4b0 _$E188
+// FUNCTION: STBC 0x0072d580 _$E112
+// FUNCTION: STBC 0x0072d590 _$E111
+// FUNCTION: STBC 0x0072d7a0 _$E117
+// FUNCTION: STBC 0x0072d7b0 _$E116
+// FUNCTION: STBC 0x0072d7e0 _$E122
+// FUNCTION: STBC 0x0072d7f0 _$E121
+// FUNCTION: STBC 0x0072d880 _$E131
+// FUNCTION: STBC 0x0072d890 _$E130
+// FUNCTION: STBC 0x0072d900 _$E137
+// FUNCTION: STBC 0x0072d910 _$E136
+// FUNCTION: STBC 0x0072d920 _$E142
+// FUNCTION: STBC 0x0072d930 _$E141
+// FUNCTION: STBC 0x0072d940 _$E152
+// FUNCTION: STBC 0x0072d950 _$E151
+// FUNCTION: STBC 0x0072d980 _$E157
+// FUNCTION: STBC 0x0072d990 _$E156
+// FUNCTION: STBC 0x0072d9e0 _$E162
+// FUNCTION: STBC 0x0072d9f0 _$E161
+// FUNCTION: STBC 0x0072da20 _$E147
+// FUNCTION: STBC 0x0072da30 _$E146
+// FUNCTION: STBC 0x0072da80 _$E167
+// FUNCTION: STBC 0x0072da90 _$E166
+// FUNCTION: STBC 0x0072daa0 _$E172
+// FUNCTION: STBC 0x0072dab0 _$E171
+// FUNCTION: STBC 0x0072dbc0 _$E177
+// FUNCTION: STBC 0x0072dbd0 _$E176
+// FUNCTION: STBC 0x0072dc00 _$E182
+// FUNCTION: STBC 0x0072dc10 _$E181
+// FUNCTION: STBC 0x0072dc20 _$E187
+// FUNCTION: STBC 0x0072dc30 _$E186
+// FUNCTION: STBC 0x0072d4a0 _$E107
+// FUNCTION: STBC 0x0072d4b0 _$E106
 // FUNCTION: STBC 0x0072d4e0 _$E198
 // FUNCTION: STBC 0x0072d4f0 _$E197
-// FUNCTION: STBC 0x0072d540 _$E239
-// FUNCTION: STBC 0x0072d550 _$E238
-// FUNCTION: STBC 0x0072d560 _$E243
-// FUNCTION: STBC 0x0072d570 _$E242
+// FUNCTION: STBC 0x0072d540 _$E236
+// FUNCTION: STBC 0x0072d550 _$E235
+// FUNCTION: STBC 0x0072d560 _$E240
+// FUNCTION: STBC 0x0072d570 _$E239
 // FUNCTION: STBC 0x0072d5a0 _$E225
 // FUNCTION: STBC 0x0072d5b0 _$E224
-// FUNCTION: STBC 0x0072d5c0 _$E232
-// FUNCTION: STBC 0x0072d5d0 _$E231
-// FUNCTION: STBC 0x0072d5e0 _$E255
-// FUNCTION: STBC 0x0072d5f0 _$E254
+// FUNCTION: STBC 0x0072d5c0 _$E229
+// FUNCTION: STBC 0x0072d5d0 _$E228
+// FUNCTION: STBC 0x0072d5e0 _$E252
+// FUNCTION: STBC 0x0072d5f0 _$E251
 // FUNCTION: STBC 0x0072d600 _$E259
 // FUNCTION: STBC 0x0072d610 _$E258
 // FUNCTION: STBC 0x0072d620 _$E299
 // FUNCTION: STBC 0x0072d630 _$E298
 // FUNCTION: STBC 0x0072d640 _$E305
 // FUNCTION: STBC 0x0072d650 _$E304
-// FUNCTION: STBC 0x0072d660 _$E247
-// FUNCTION: STBC 0x0072d670 _$E246
-// FUNCTION: STBC 0x0072d680 _$E251
-// FUNCTION: STBC 0x0072d690 _$E250
+// FUNCTION: STBC 0x0072d660 _$E244
+// FUNCTION: STBC 0x0072d670 _$E243
+// FUNCTION: STBC 0x0072d680 _$E248
+// FUNCTION: STBC 0x0072d690 _$E247
 // FUNCTION: STBC 0x0072d6a0 _$E263
 // FUNCTION: STBC 0x0072d6b0 _$E262
 // FUNCTION: STBC 0x0072d6c0 _$E267
@@ -373,24 +373,24 @@ void TGPane::Layout( void ) {
 
 /*
 ================
-TGPane::VirtualSlot63
+TGPane::RenderBatches
 
 Fills the batches of a completely visible pane that has its own batch,
 then of its visible children that have theirs, back to front.
 ================
 */
 // FUNCTION: STBC 0x0072e0a0
-void TGPane::VirtualSlot63( void *argument ) {
+void TGPane::RenderBatches( void *argument ) {
 	if ( !IsCompletelyVisible() || ( flags & TGUIO_USE_PARENT_BATCH ) ) {
 		return;
 	}
 
-	TGUIObject::VirtualSlot63( argument );
+	TGUIObject::RenderBatches( argument );
 	NiTListIterator pos = children.GetTailPos();
 	while ( pos ) {
 		TGUIObject *child = children.GetPrev( pos );
 		if ( ( child->flags & TGUIO_VISIBLE ) && !( child->flags & TGUIO_USE_PARENT_BATCH ) ) {
-			child->VirtualSlot63( argument );
+			child->RenderBatches( argument );
 		}
 	}
 }
@@ -459,7 +459,7 @@ void TGPane::MouseHandler( TGMouseEvent *event ) {
 		return;
 	}
 
-	g_kRootWindow.Unknown727EE0( this );
+	g_kRootWindow.SetMouseObject( this );
 	g_kRootWindow.mouseDepth++;
 
 	NiPoint2 panePoint = point;
@@ -580,7 +580,7 @@ void TGPane::InsertChild( int index, TGUIObject *child, float x, float y, bool l
 		SetFocus( child, false );
 	}
 	child->SetPosition( x, y, false );
-	child->VirtualSlot59();
+	child->UpdateCompletelyVisible();
 	if ( ( flags & TGUIO_BATCH_CHILD_POLYS ) || ( flags & TGUIO_USE_PARENT_BATCH ) ) {
 		child->SetUseParentBatch( false );
 	}
@@ -725,12 +725,12 @@ void TGPane::MoveTowardsBack( TGUIObject *child, bool layout ) {
 
 /*
 ================
-TGPane::VirtualSlot59
+TGPane::UpdateCompletelyVisible
 ================
 */
 // FUNCTION: STBC 0x0072eb20
-void TGPane::VirtualSlot59( void ) {
-	TGUIObject::VirtualSlot59();
+void TGPane::UpdateCompletelyVisible( void ) {
+	TGUIObject::UpdateCompletelyVisible();
 	UpdateChildVisibility( IsCompletelyVisible() );
 }
 
@@ -838,46 +838,46 @@ TGUIObject *TGPane::GetFocusLeaf( void ) {
 
 /*
 ================
-TGPane::VirtualSlot60
+TGPane::ReleasePolys
 ================
 */
 // FUNCTION: STBC 0x0072ec80
-void TGPane::VirtualSlot60( void ) {
+void TGPane::ReleasePolys( void ) {
 	NiTListIterator pos = children.GetHeadPos();
 	while ( pos ) {
-		children.GetNext( pos )->VirtualSlot60();
+		children.GetNext( pos )->ReleasePolys();
 	}
 }
 
 /*
 ================
-TGPane::VirtualSlot61
+TGPane::MovePolys
 ================
 */
 // FUNCTION: STBC 0x0072ecb0
-void TGPane::VirtualSlot61( NiPoint2 *offset ) {
+void TGPane::MovePolys( NiPoint2 *offset ) {
 	NiTListIterator pos = children.GetHeadPos();
 	while ( pos ) {
-		children.GetNext( pos )->VirtualSlot61( offset );
+		children.GetNext( pos )->MovePolys( offset );
 	}
 }
 
 /*
 ================
-TGPane::VirtualSlot62
+TGPane::ClipPolys
 
 Passes the clip rectangle on to the children in the pane's coordinates.
 ================
 */
 // FUNCTION: STBC 0x0072ece0
-void TGPane::VirtualSlot62( TGRect *clipRect ) {
+void TGPane::ClipPolys( TGRect *clipRect ) {
 	NiPoint2 position;
 	GetPosition( &position );
 	*clipRect -= position;
 
 	NiTListIterator pos = children.GetHeadPos();
 	while ( pos ) {
-		children.GetNext( pos )->VirtualSlot62( clipRect );
+		children.GetNext( pos )->ClipPolys( clipRect );
 	}
 
 	*clipRect += position;
@@ -992,7 +992,7 @@ TGPane::GetNextChild
 */
 // FUNCTION: STBC 0x0072ee30
 TGUIObject *TGPane::GetNextChild( TGUIObject *child ) {
-	NiTListItem<TGUIObject *> *item = (NiTListItem<TGUIObject *> *)children.FindPos( child );
+	NiTList<TGUIObject *>::Node *item = (NiTList<TGUIObject *>::Node *)children.FindPos( child );
 	if ( item != NULL && item->next != NULL ) {
 		return item->next->element;
 	}
@@ -1006,7 +1006,7 @@ TGPane::GetPrevChild
 */
 // FUNCTION: STBC 0x0072ee70
 TGUIObject *TGPane::GetPrevChild( TGUIObject *child ) {
-	NiTListItem<TGUIObject *> *item = (NiTListItem<TGUIObject *> *)children.FindPos( child );
+	NiTList<TGUIObject *>::Node *item = (NiTList<TGUIObject *>::Node *)children.FindPos( child );
 	if ( item != NULL && item->prev != NULL ) {
 		return item->prev->element;
 	}
@@ -1112,14 +1112,14 @@ void TGPane::Print( int indent, int depth ) {
 
 /*
 ================
-TGPane::WriteToStream
+TGPane::Serialize
 
 The focus's ID, the number of children, and each child behind a flag.
 ================
 */
 // FUNCTION: STBC 0x0072f060
-bool TGPane::WriteToStream( TGStream *stream ) {
-	if ( !TGUIObject::WriteToStream( stream ) ) {
+bool TGPane::Serialize( TGStream *stream ) {
+	if ( !TGUIObject::Serialize( stream ) ) {
 		return false;
 	}
 
@@ -1130,7 +1130,7 @@ bool TGPane::WriteToStream( TGStream *stream ) {
 		TGUIObject *child = children.GetNext( pos );
 		if ( child != NULL ) {
 			stream->WriteBool( true );
-			child->WriteToStream( stream );
+			child->Serialize( stream );
 		} else {
 			stream->WriteBool( false );
 		}
@@ -1140,15 +1140,15 @@ bool TGPane::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGPane::ReadFromStream
+TGPane::UnSerialize
 
-Reads what WriteToStream wrote: the child with the focus's ID becomes the
+Reads what Serialize wrote: the child with the focus's ID becomes the
 focus again, and a missing child stays a NULL entry.
 ================
 */
 // FUNCTION: STBC 0x0072f0e0
-bool TGPane::ReadFromStream( TGStream *stream ) {
-	if ( !TGUIObject::ReadFromStream( stream ) ) {
+bool TGPane::UnSerialize( TGStream *stream ) {
+	if ( !TGUIObject::UnSerialize( stream ) ) {
 		return false;
 	}
 

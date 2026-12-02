@@ -44,7 +44,7 @@ class Weapon;
 class WeaponSystemProperty;
 
 // GetObjType's value for a WeaponSystem.
-#define WEAPONSYSTEM_TYPE			0x801D
+#define CT_WEAPON_SYSTEM			0x801D
 
 // Event types, as the SWIG constants of the App module give them (the
 // constant table is in value order).
@@ -64,8 +64,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -77,15 +77,16 @@ public:
 
 	// ShipSubsystem
 	virtual void	Update( float deltaTime );
-	virtual void	VirtualSlot26( TGStream *stream );
-	virtual void	VirtualSlot27( TGStream *stream );
+	virtual void	WriteNetState( TGStream *stream );
+	virtual void	ReadNetState( TGStream *stream );
 
 	// PoweredSubsystem
 	virtual void	TurnOff( void );
 
 	// Adds the target to the target list (with the offset, or the target's
-	// own aim point) and starts trying to fire.
-	virtual void	VirtualSlot34( ObjectClass *target, NiPoint3 *offset );
+	// own aim point) and starts trying to fire (invented name, as
+	// StopFiringAtTarget's pair; StartFiring calls it).
+	virtual void	StartFiringAtTarget( ObjectClass *target, NiPoint3 *offset );
 	virtual void	StartFiring( ObjectClass *target = NULL, NiPoint3 *offset = NULL );
 	virtual void	StopFiring( void );
 	virtual void	SetGroupFireMode( int mode );
@@ -132,11 +133,11 @@ public:
 	// Update 0x40FFB0) before the ship's phasers and tractor beams; it
 	// empties a static list at 0x98D328 and walks the ship's torpedoes,
 	// phasers, pulse weapons, sensors and tractor beams (0x5856D0). Its class
-	// is the unit it lies in.
-	static void		Unknown5856D0( ShipClass *ship );
+	// is the unit it lies in (invented name).
+	static void		UpdateVisibleTargets( ShipClass *ship );
 	// Adds the objects the system has as targets to the list, each once (invented name).
 	static void		GatherTargets( WeaponSystem *system, NiTList<ObjectClass *> *list );
-	// Whether the object is among the targets that Unknown5856D0 found the
+	// Whether the object is among the targets that UpdateVisibleTargets found the
 	// ship's sensors see; a phaser bank fires only at those (invented name).
 	static bool		IsVisibleTarget( ObjectClass *object );
 
@@ -172,7 +173,7 @@ protected:
 	NiTList<FiringChain *>	firingChains;	// 0xD8
 
 	static TGEventHandlerTable	classHandlers;		// invented name
-	// The targets the ship being stepped sees, gathered by Unknown5856D0
+	// The targets the ship being stepped sees, gathered by UpdateVisibleTargets
 	// (invented name).
 	static NiTList<ObjectClass *>	visibleTargets;
 };
@@ -184,7 +185,7 @@ WeaponSystem::IsTypeOf
 */
 // FUNCTION: STBC 0x005841a0
 inline bool WeaponSystem::IsTypeOf( int type ) {
-	if ( type == WEAPONSYSTEM_TYPE ) {
+	if ( type == CT_WEAPON_SYSTEM ) {
 		return true;
 	}
 	return PoweredSubsystem::IsTypeOf( type );
@@ -197,7 +198,7 @@ WeaponSystem::StartFiring
 */
 // FUNCTION: STBC 0x00573cc0
 inline void WeaponSystem::StartFiring( ObjectClass *target, NiPoint3 *offset ) {
-	VirtualSlot34( target, offset );
+	StartFiringAtTarget( target, offset );
 }
 
 /*
@@ -213,7 +214,7 @@ inline void WeaponSystem::SetGroupFireMode( int mode ) {
 struct _object;
 typedef _object PyObject;
 
-// The Python methods WeaponSystem.GetTargetList (UtopiaModule::VirtualSlot00 adds them to the class).
+// The Python methods WeaponSystem.GetTargetList (UtopiaModule::Initialize adds them to the class).
 PyObject *		WeaponSystem_GetTargetList( PyObject *self, PyObject *args );
 
 #endif /* !__WEAPONSYSTEM_H__ */

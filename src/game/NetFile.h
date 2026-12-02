@@ -42,7 +42,7 @@ class TGMessageEvent;
 class TGStream;
 
 // GetObjType's value for a NetFile.
-#define NETFILE_TYPE			0x80D6
+#define CT_NET_FILE			0x80D6
 
 // The App event types the script check uses (the SWIG constant table).
 #define ET_CHECKSUM_COMPLETE			0x8000E6
@@ -71,6 +71,7 @@ class TGStream;
 class NetFileNameList : public NiTList<char *> {
 public:
 					NetFileNameList( void ) : NiTList<char *>( 2 ) {}
+					// Deletes each name, then frees the list's items.
 					// FUNCTION: STBC 0x006a3500 ??1NetFileNameList@@QAE@XZ @game/NetFile
 					// The loop body has no braces: a braced body is a scope, two more
 					// tuples, and NetFile::ReceiveScriptChecksums (0x6A4560) then calls
@@ -98,18 +99,18 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006a31f0 ?GetObjType@NetFile@@UAEHXZ @game/NetFile
-	virtual int		GetObjType( void ) { return NETFILE_TYPE; }
+	virtual int		GetObjType( void ) { return CT_NET_FILE; }
 	// FUNCTION: STBC 0x006a3200 ?IsTypeOf@NetFile@@UAE_NH@Z @game/NetFile
 	virtual bool	IsTypeOf( int type ) {
-						if ( type == NETFILE_TYPE ) {
+						if ( type == CT_NET_FILE ) {
 							return true;
 						}
 						return TGEventHandlerObject::IsTypeOf( type );
 					}
-	// FUNCTION: STBC 0x006a3590 ?WriteToStream@NetFile@@UAE_NPAVTGStream@@@Z @game/NetFile
-	virtual bool	WriteToStream( TGStream *stream ) { return true; }
-	// FUNCTION: STBC 0x006a35a0 ?ReadFromStream@NetFile@@UAE_NPAVTGStream@@@Z @game/NetFile
-	virtual bool	ReadFromStream( TGStream *stream ) { return true; }
+	// FUNCTION: STBC 0x006a3590 ?Serialize@NetFile@@UAE_NPAVTGStream@@@Z @game/NetFile
+	virtual bool	Serialize( TGStream *stream ) { return true; }
+	// FUNCTION: STBC 0x006a35a0 ?UnSerialize@NetFile@@UAE_NPAVTGStream@@@Z @game/NetFile
+	virtual bool	UnSerialize( TGStream *stream ) { return true; }
 	// FUNCTION: STBC 0x006a3240 ?GetClassName@NetFile@@UAEPADXZ @game/NetFile
 	virtual char *	GetClassName( void ) { return "NetFile"; }
 	// FUNCTION: STBC 0x006a3250 ?GetSwigTypeName@NetFile@@UAEPADXZ @game/NetFile

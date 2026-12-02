@@ -31,6 +31,10 @@
 #include "NiSoundSystem.h"
 #include "NiSource.h"
 
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x00532b60 _$E487
+// FUNCTION: STBC 0x00532b80 _$E486
+
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00532500 _$E32
 // FUNCTION: STBC 0x00532510 _$E29
@@ -42,10 +46,10 @@
 // FUNCTION: STBC 0x00532570 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00532580 _$E57
-// FUNCTION: STBC 0x00532590 _$E56
-// FUNCTION: STBC 0x005325a0 _$E61
-// FUNCTION: STBC 0x005325b0 _$E60
+// FUNCTION: STBC 0x00532580 _$E64
+// FUNCTION: STBC 0x00532590 _$E63
+// FUNCTION: STBC 0x005325a0 _$E68
+// FUNCTION: STBC 0x005325b0 _$E67
 // FUNCTION: STBC 0x005325c0 _$E72
 // FUNCTION: STBC 0x005325d0 _$E71
 // FUNCTION: STBC 0x005325e0 _$E76
@@ -54,14 +58,14 @@
 // FUNCTION: STBC 0x00532610 _$E79
 // FUNCTION: STBC 0x00532620 _$E84
 // FUNCTION: STBC 0x00532630 _$E83
-// FUNCTION: STBC 0x00532640 _$E208
-// FUNCTION: STBC 0x00532650 _$E207
-// FUNCTION: STBC 0x00532660 _$E150
-// FUNCTION: STBC 0x00532670 _$E149
-// FUNCTION: STBC 0x00532680 _$E163
-// FUNCTION: STBC 0x00532690 _$E162
-// FUNCTION: STBC 0x005326a0 _$E213
-// FUNCTION: STBC 0x005326b0 _$E212
+// FUNCTION: STBC 0x00532640 _$E106
+// FUNCTION: STBC 0x00532650 _$E105
+// FUNCTION: STBC 0x00532660 _$E113
+// FUNCTION: STBC 0x00532670 _$E112
+// FUNCTION: STBC 0x00532680 _$E126
+// FUNCTION: STBC 0x00532690 _$E125
+// FUNCTION: STBC 0x005326a0 _$E131
+// FUNCTION: STBC 0x005326b0 _$E130
 // FUNCTION: STBC 0x005326c0 _$E218
 // FUNCTION: STBC 0x005326d0 _$E217
 // FUNCTION: STBC 0x005326e0 _$E222
@@ -70,28 +74,28 @@
 // FUNCTION: STBC 0x00532710 _$E225
 // FUNCTION: STBC 0x00532720 _$E233
 // FUNCTION: STBC 0x00532730 _$E232
-// FUNCTION: STBC 0x00532740 _$E310
-// FUNCTION: STBC 0x00532750 _$E309
-// FUNCTION: STBC 0x00532760 _$E314
-// FUNCTION: STBC 0x00532770 _$E313
-// FUNCTION: STBC 0x00532780 _$E108
-// FUNCTION: STBC 0x00532790 _$E107
+// FUNCTION: STBC 0x00532740 _$E307
+// FUNCTION: STBC 0x00532750 _$E306
+// FUNCTION: STBC 0x00532760 _$E311
+// FUNCTION: STBC 0x00532770 _$E310
+// FUNCTION: STBC 0x00532780 _$E136
+// FUNCTION: STBC 0x00532790 _$E135
 // FUNCTION: STBC 0x005327a0 _$E296
 // FUNCTION: STBC 0x005327b0 _$E295
-// FUNCTION: STBC 0x005327c0 _$E303
-// FUNCTION: STBC 0x005327d0 _$E302
-// FUNCTION: STBC 0x005327e0 _$E326
-// FUNCTION: STBC 0x005327f0 _$E325
+// FUNCTION: STBC 0x005327c0 _$E300
+// FUNCTION: STBC 0x005327d0 _$E299
+// FUNCTION: STBC 0x005327e0 _$E323
+// FUNCTION: STBC 0x005327f0 _$E322
 // FUNCTION: STBC 0x00532800 _$E330
 // FUNCTION: STBC 0x00532810 _$E329
 // FUNCTION: STBC 0x00532820 _$E370
 // FUNCTION: STBC 0x00532830 _$E369
 // FUNCTION: STBC 0x00532840 _$E376
 // FUNCTION: STBC 0x00532850 _$E375
-// FUNCTION: STBC 0x00532860 _$E318
-// FUNCTION: STBC 0x00532870 _$E317
-// FUNCTION: STBC 0x00532880 _$E322
-// FUNCTION: STBC 0x00532890 _$E321
+// FUNCTION: STBC 0x00532860 _$E315
+// FUNCTION: STBC 0x00532870 _$E314
+// FUNCTION: STBC 0x00532880 _$E319
+// FUNCTION: STBC 0x00532890 _$E318
 // FUNCTION: STBC 0x005328a0 _$E334
 // FUNCTION: STBC 0x005328b0 _$E333
 // FUNCTION: STBC 0x005328c0 _$E338
@@ -108,12 +112,12 @@
 // FUNCTION: STBC 0x00532970 _$E357
 // FUNCTION: STBC 0x00532980 _$E362
 // FUNCTION: STBC 0x00532990 _$E361
-// FUNCTION: STBC 0x005329a0 _$E113
-// FUNCTION: STBC 0x005329b0 _$E112
+// FUNCTION: STBC 0x005329a0 _$E141
+// FUNCTION: STBC 0x005329b0 _$E140
 // FUNCTION: STBC 0x005329c0 _$E366
 // FUNCTION: STBC 0x005329d0 _$E365
-// FUNCTION: STBC 0x005329e0 _$E118
-// FUNCTION: STBC 0x005329f0 _$E117
+// FUNCTION: STBC 0x005329e0 _$E146
+// FUNCTION: STBC 0x005329f0 _$E145
 // FUNCTION: STBC 0x00532a00 _$E380
 // FUNCTION: STBC 0x00532a10 _$E379
 // FUNCTION: STBC 0x00532a20 _$E384
@@ -122,42 +126,42 @@
 // FUNCTION: STBC 0x00532a50 _$E387
 // FUNCTION: STBC 0x00532a60 _$E392
 // FUNCTION: STBC 0x00532a70 _$E391
-// FUNCTION: STBC 0x00532a80 _$E127
-// FUNCTION: STBC 0x00532a90 _$E126
+// FUNCTION: STBC 0x00532a80 _$E155
+// FUNCTION: STBC 0x00532a90 _$E154
 // FUNCTION: STBC 0x00532aa0 _$E396
 // FUNCTION: STBC 0x00532ab0 _$E395
 // FUNCTION: STBC 0x00532ac0 _$E400
 // FUNCTION: STBC 0x00532ad0 _$E399
 // FUNCTION: STBC 0x00532ae0 _$E404
 // FUNCTION: STBC 0x00532af0 _$E403
-// FUNCTION: STBC 0x00532b00 _$E133
-// FUNCTION: STBC 0x00532b10 _$E132
-// FUNCTION: STBC 0x00532b20 _$E138
-// FUNCTION: STBC 0x00532b30 _$E137
-// FUNCTION: STBC 0x00532b40 _$E168
-// FUNCTION: STBC 0x00532b50 _$E167
+// FUNCTION: STBC 0x00532b00 _$E161
+// FUNCTION: STBC 0x00532b10 _$E160
+// FUNCTION: STBC 0x00532b20 _$E166
+// FUNCTION: STBC 0x00532b30 _$E165
+// FUNCTION: STBC 0x00532b40 _$E176
+// FUNCTION: STBC 0x00532b50 _$E175
 // FUNCTION: STBC 0x00532b90 _$E408
 // FUNCTION: STBC 0x00532ba0 _$E407
-// FUNCTION: STBC 0x00532bb0 _$E173
-// FUNCTION: STBC 0x00532bc0 _$E172
+// FUNCTION: STBC 0x00532bb0 _$E181
+// FUNCTION: STBC 0x00532bc0 _$E180
 // FUNCTION: STBC 0x00532bd0 _$E412
 // FUNCTION: STBC 0x00532be0 _$E411
 // FUNCTION: STBC 0x00532bf0 _$E416
 // FUNCTION: STBC 0x00532c00 _$E415
-// FUNCTION: STBC 0x00532c10 _$E178
-// FUNCTION: STBC 0x00532c20 _$E177
+// FUNCTION: STBC 0x00532c10 _$E186
+// FUNCTION: STBC 0x00532c20 _$E185
 // FUNCTION: STBC 0x00532c30 _$E420
 // FUNCTION: STBC 0x00532c40 _$E419
-// FUNCTION: STBC 0x00532c50 _$E143
-// FUNCTION: STBC 0x00532c60 _$E142
+// FUNCTION: STBC 0x00532c50 _$E171
+// FUNCTION: STBC 0x00532c60 _$E170
 // FUNCTION: STBC 0x00532c70 _$E424
 // FUNCTION: STBC 0x00532c80 _$E423
 // FUNCTION: STBC 0x00532c90 _$E428
 // FUNCTION: STBC 0x00532ca0 _$E427
-// FUNCTION: STBC 0x00532cb0 _$E183
-// FUNCTION: STBC 0x00532cc0 _$E182
-// FUNCTION: STBC 0x00532cd0 _$E188
-// FUNCTION: STBC 0x00532ce0 _$E187
+// FUNCTION: STBC 0x00532cb0 _$E191
+// FUNCTION: STBC 0x00532cc0 _$E190
+// FUNCTION: STBC 0x00532cd0 _$E196
+// FUNCTION: STBC 0x00532ce0 _$E195
 // FUNCTION: STBC 0x00532cf0 _$E432
 // FUNCTION: STBC 0x00532d00 _$E431
 // FUNCTION: STBC 0x00532d10 _$E436
@@ -174,14 +178,14 @@
 // FUNCTION: STBC 0x00532dc0 _$E455
 // FUNCTION: STBC 0x00532dd0 _$E460
 // FUNCTION: STBC 0x00532de0 _$E459
-// FUNCTION: STBC 0x00532df0 _$E193
-// FUNCTION: STBC 0x00532e00 _$E192
+// FUNCTION: STBC 0x00532df0 _$E201
+// FUNCTION: STBC 0x00532e00 _$E200
 // FUNCTION: STBC 0x00532e10 _$E464
 // FUNCTION: STBC 0x00532e20 _$E463
-// FUNCTION: STBC 0x00532e30 _$E198
-// FUNCTION: STBC 0x00532e40 _$E197
-// FUNCTION: STBC 0x00532e50 _$E203
-// FUNCTION: STBC 0x00532e60 _$E202
+// FUNCTION: STBC 0x00532e30 _$E206
+// FUNCTION: STBC 0x00532e40 _$E205
+// FUNCTION: STBC 0x00532e50 _$E211
+// FUNCTION: STBC 0x00532e60 _$E210
 // FUNCTION: STBC 0x00532e70 _$E468
 // FUNCTION: STBC 0x00532e80 _$E467
 // FUNCTION: STBC 0x00532e90 _$E473
@@ -207,7 +211,7 @@ The object as a stylized window; NULL when it is none.
 */
 // FUNCTION: STBC 0x00530d50
 STStylizedWindow *STStylizedWindow::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( STSTYLIZEDWINDOW_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_ST_STYLIZED_WINDOW ) ) {
 		return (STStylizedWindow *)object;
 	}
 	return NULL;
@@ -527,13 +531,16 @@ The thickness is rounded to whole pixels.
 ================
 */
 // FUNCTION: STBC 0x00531810
-// PARKED: x87 residue: retail copies the screen height into its local through fld/fstp (a double-to-float conversion does the same); the spelling that reads it so is not found
 void STStylizedWindow::SetTitleBarThickness( float thickness, bool resize ) {
-	float pixels = g_kIconManager.GetScreenHeight();
-	if ( pixels != 0.0f ) {
-		thickness = (float)(int)( pixels * thickness + 0.5f ) / pixels;
+	// the thickness is rounded to whole pixels of the screen's height
+	float height = g_kIconManager.GetScreenHeight();
+	float value = thickness;
+	if ( height != 0.0f ) {
+		int pixels = (int)( height * thickness + 0.5f );
+		float rounded = (float)pixels;
+		value = rounded / height;
 	}
-	titleBarThickness = thickness;
+	titleBarThickness = value;
 	UpdateBorderWidth();
 	if ( resize ) {
 		InteriorChangedSize( true );
@@ -648,8 +655,8 @@ away. A window bigger than the maximum shrinks to it.
 ================
 */
 // FUNCTION: STBC 0x00531a10
-// PARKED: x87 residue as SetTitleBarThickness: the screen height goes to its local through fld/fstp, and the rounded pixels reuse the size arguments' slots
 void STStylizedWindow::SetMaximumSize( float width, float height ) {
+	// MATCH-PENDING: R17, the rounded size held in one NiPoint2 local; only retail's frame shows it (width at [esp+8], an untouched slot at [esp+0xC]); the original spelling is open
 	lastInteriorWidth = -1.0f;
 	lastInteriorHeight = -1.0f;
 	if ( width < 0.0f || height < 0.0f ) {
@@ -658,23 +665,23 @@ void STStylizedWindow::SetMaximumSize( float width, float height ) {
 	}
 	float screenWidth = g_kIconManager.GetScreenWidth();
 	float screenHeight = g_kIconManager.GetScreenHeight();
-	float roundedWidth;
+	// the size rounded to whole screen pixels
+	NiPoint2 size;
 	int pixels = (int)( screenWidth * width + 0.5f );
 	if ( pixels != 0 ) {
-		roundedWidth = (float)pixels / screenWidth;
+		size.x = (float)pixels / screenWidth;
 	} else {
-		roundedWidth = 0.0f;
+		size.x = 0.0f;
 	}
 	pixels = (int)( screenHeight * height + 0.5f );
-	float roundedHeight;
 	if ( pixels != 0 ) {
-		roundedHeight = (float)pixels / screenHeight;
+		size.y = (float)pixels / screenHeight;
 	} else {
-		roundedHeight = 0.0f;
+		size.y = 0.0f;
 	}
 	hasMaximumSize = true;
-	maximumHeight = roundedHeight;
-	maximumWidth = roundedWidth;
+	maximumHeight = size.y;
+	maximumWidth = size.x;
 
 	bool resized = false;
 	if ( GetWidth() > maximumWidth ) {
@@ -701,7 +708,7 @@ void STStylizedWindow::UpdateBorderWidth( void ) {
 	PyObject *result;
 	if ( CallPythonMethod( methodNames[STSW_METHOD_GET_BORDER_WIDTH], "O", &result ) ) {
 		NiPoint2 *size = NULL;
-		PyEmbed::Unknown6F98E0( result, (void **)&size, "NiPoint2" );
+		PyEmbed::GetTypedObjectPointer( result, (void **)&size, "NiPoint2" );
 		if ( size != NULL ) {
 			borderWidth = size->x;
 			borderHeight = size->y;
@@ -722,7 +729,7 @@ TGParagraph *STStylizedWindow::GetNameParagraph( void ) {
 	PyObject *result;
 	if ( CallPythonMethod( methodNames[STSW_METHOD_GET_NAME_PARAGRAPH], "O", &result ) ) {
 		TGParagraph *paragraph = NULL;
-		PyEmbed::Unknown6F98E0( result, (void **)&paragraph, "TGParagraph" );
+		PyEmbed::GetTypedObjectPointer( result, (void **)&paragraph, "TGParagraph" );
 		Py_DECREF( result );
 		return paragraph;
 	}
@@ -972,17 +979,17 @@ bool STStylizedWindow::Scroll( float amount ) {
 
 /*
 ================
-STStylizedWindow::WriteToStream
+STStylizedWindow::Serialize
 ================
 */
 // FUNCTION: STBC 0x005321c0
-bool STStylizedWindow::WriteToStream( TGStream *stream ) {
-	if ( !TGPane::WriteToStream( stream ) ) {
+bool STStylizedWindow::Serialize( TGStream *stream ) {
+	if ( !TGPane::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot11( pythonModule );
-	stream->VirtualSlot11( pythonFunction );
-	if ( !name.WriteToStream( stream ) ) {
+	stream->WriteAllocatedString( pythonModule );
+	stream->WriteAllocatedString( pythonFunction );
+	if ( !name.Serialize( stream ) ) {
 		return false;
 	}
 	if ( pythonObject != NULL ) {
@@ -1017,17 +1024,17 @@ bool STStylizedWindow::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-STStylizedWindow::ReadFromStream
+STStylizedWindow::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00532330
-bool STStylizedWindow::ReadFromStream( TGStream *stream ) {
-	if ( !TGPane::ReadFromStream( stream ) ) {
+bool STStylizedWindow::UnSerialize( TGStream *stream ) {
+	if ( !TGPane::UnSerialize( stream ) ) {
 		return false;
 	}
-	pythonModule = stream->VirtualSlot10( -1 );
-	pythonFunction = stream->VirtualSlot10( -1 );
-	if ( !name.ReadFromStream( stream ) ) {
+	pythonModule = stream->ReadAllocatedString( -1 );
+	pythonFunction = stream->ReadAllocatedString( -1 );
+	if ( !name.UnSerialize( stream ) ) {
 		return false;
 	}
 	if ( stream->ReadBool() ) {
@@ -1060,18 +1067,6 @@ bool STStylizedWindow::ReadFromStream( TGStream *stream ) {
 	return true;
 }
 
-/*
-================
-STStylizedWindow::GetExteriorPane
-
-The linker folded this into TGPane::GetLastChild (0x72ED70), whose code is
-the same; the address belongs to that function.
-================
-*/
-TGPane *STStylizedWindow::GetExteriorPane( void ) {
-	return (TGPane *)TGPane::GetLastChild();
-}
-
 // The script object's methods (invented name).
 // DATA: STBC 0x008e34c0
 char *STStylizedWindow::methodNames[STSW_NUM_METHODS] = {
@@ -1099,7 +1094,7 @@ PyObject *STStylizedWindow_GetStyleInstance( PyObject *self, PyObject *args ) {
 	PyArg_ParseTuple( args, "O", &instance );
 	if ( instance != NULL ) {
 		STStylizedWindow *window = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&window, "STStylizedWindow" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&window, "STStylizedWindow" );
 		if ( window != NULL ) {
 			Py_XINCREF( window->pythonObject );
 			return window->pythonObject;

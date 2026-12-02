@@ -25,8 +25,13 @@ public:
 
 					NiColor( float r_ = 0.0f, float g_ = 0.0f, float b_ = 0.0f );
 
+					// declared, unlike Gamebryo's NiColor: LightObjectClass::CreateNiPointLight and
+					// CreateNiSpotLight call it out of line to copy into fresh temporaries, and
+					// Nebula::Nebula and D3DLightState::LightObj::Update match only with it
+					// FUNCTION: STBC 0x4342A0 ??0NiColor@@QAE@ABV0@@Z @game/LightObjectClass
+					NiColor( const NiColor &c ) { r = c.r; g = c.g; b = c.b; }
+
 	// FUNCTION: STBC 0x40DB40 ??4NiColor@@QAEAAV0@ABV0@@Z @game/SetClass
-	// FUNCTION: STBC 0x4342A0 ??4NiColor@@QAEAAV0@ABV0@@Z @game/LightObjectClass
 	NiColor &		operator=( const NiColor &c ) { r = c.r; g = c.g; b = c.b; return *this; }
 	bool			operator==( const NiColor &c ) const;
 	bool			operator!=( const NiColor &c ) const { return !( *this == c ); }
@@ -60,7 +65,7 @@ public:
 					// FUNCTION: STBC 0x4E7B10 ??0NiColorA@@QAE@ABV0@@Z @game/PhaserGraphic
 					NiColorA( const NiColorA &c ) { r = c.r; g = c.g; b = c.b; a = c.a; }
 
-	// FUNCTION: STBC 0x494C10 ??4NiColorA@@QAEAAV0@ABV0@@Z @game/EffectController
+	// FUNCTION: STBC 0x494C10 ??4NiColorA@@QAEAAV0@ABV0@@Z @game/AsteroidFieldPlacement
 	NiColorA &		operator=( const NiColorA &c ) { r = c.r; g = c.g; b = c.b; a = c.a; return *this; }
 	bool			operator==( const NiColorA &c ) const;
 	bool			operator!=( const NiColorA &c ) const { return !( *this == c ); }
@@ -118,7 +123,7 @@ inline NiColor &NiColor::operator*=( float scalar ) {
 	return *this;
 }
 
-// FUNCTION: STBC 0x46C280 ??0NiColorA@@QAE@MMMM@Z @game/OBBNode
+// FUNCTION: STBC 0x46C280 ??0NiColorA@@QAE@MMMM@Z @game/OBBRoot
 inline NiColorA::NiColorA( float r_, float g_, float b_, float a_ ) {
 	r = r_;
 	g = g_;

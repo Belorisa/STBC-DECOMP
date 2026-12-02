@@ -36,7 +36,7 @@ class TGHandler;
 class TGEventHandlerTable;
 
 // GetObjType's value for a TGEventHandlerObject.
-#define TGEVENTHANDLEROBJECT_TYPE	0x102
+#define CT_TGEVENTHANDLEROBJECT	0x102
 
 // The event types of the two stages of deleting an event handler: the
 // first posts the second, whose handler deletes the object.
@@ -53,8 +53,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -97,7 +97,7 @@ public:
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
 protected:
-	bool			CreateInstanceHandlers( void );									// invented name
+	bool			CreateFirstInstanceHandlerTableIfNeeded( void );	// SWON's name (Tesla_pt.exe 0xD36841's allocation error)
 	TGHandler *		FindHandlers( int eventType, TGEventHandlerTable **owner );		// invented name
 
 	TGEventHandlerTable *	handlers;		// 0x10 the object's own handlers; NULL until the first is added
@@ -118,7 +118,7 @@ TGEventHandlerObject::IsTypeOf
 */
 // FUNCTION: STBC 0x006d8fc0
 inline bool TGEventHandlerObject::IsTypeOf( int type ) {
-	if ( type == TGEVENTHANDLEROBJECT_TYPE ) {
+	if ( type == CT_TGEVENTHANDLEROBJECT ) {
 		return true;
 	}
 	return TGTemplatedAttrObject::IsTypeOf( type );

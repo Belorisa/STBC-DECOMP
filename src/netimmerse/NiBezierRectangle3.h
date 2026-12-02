@@ -12,7 +12,7 @@
 	NiBezierRectangle's; the creation function (0x84C740) allocates 0x178
 	bytes and a 0x28-byte load record of its own (vtable 0x89AF98).
 	LoadBinary and the clone tessellate at the patch's level unless the
-	patch owns unknownE4.
+	patch owns ctrlIndex.
 
 ===============================================================================
 */
@@ -25,27 +25,27 @@
 
 class NiBezierRectangle2;
 
-/*
-================
-NiBezierRectangle3LoadRecord
-
-The record CreateObject hands the stream: NiAVObject's link IDs only. The
-class name is invented.
-
-Evidence: CreateObject (0x84C740) allocates 0x28 bytes and stores the vptr
-0x89AF98 after the property link ID array at 0x10; its destructor
-(0x84C840) frees the array.
-================
-*/
-// FUNCTION: STBC 0x84C820 ??_GNiBezierRectangle3LoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x84C840 ??1NiBezierRectangle3LoadRecord@@UAE@XZ
-class NiBezierRectangle3LoadRecord : public NiAVObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x8494E0 ??_GNiBezierRectangle3@@UAEPAXI@Z
 // FUNCTION: STBC 0x849500 ??1NiBezierRectangle3@@UAE@XZ
 class NiBezierRectangle3 : public NiBezierRectangle {
 public:
+	/*
+	================
+	NiBezierRectangle3::LinkRecord
+
+	The record CreateFromStream hands the stream: NiAVObject's link IDs only. The
+	class name is DamageTool.exe's convention (no build shows this one).
+
+	Evidence: CreateFromStream (0x84C740) allocates 0x28 bytes and stores the vptr
+	0x89AF98 after the property link ID array at 0x10; its destructor
+	(0x84C840) frees the array.
+	================
+	*/
+	// FUNCTION: STBC 0x84C820 ??_GLinkRecord@NiBezierRectangle3@@UAEPAXI@Z
+	// FUNCTION: STBC 0x84C840 ??1LinkRecord@NiBezierRectangle3@@UAE@XZ
+	class LinkRecord : public NiAVObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x8494D0 ?GetRTTI@NiBezierRectangle3@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -59,27 +59,27 @@ public:
 	virtual void			SaveBinary( NiStream &stream );
 	virtual bool			IsEqual( NiObject *object );
 
-	virtual void			VirtualSlot43( float, float );
-	virtual bool			VirtualSlot46( unsigned short, unsigned short, unsigned short, unsigned short );
+	virtual void			ComputeWeights( float, float );
+	virtual bool			ExceedsFlatnessTolerance( unsigned short, unsigned short, unsigned short, unsigned short );
 
-							NiBezierRectangle3( NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool unknown08 );
-							NiBezierRectangle3( unsigned short *unknownE4_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool unknown08, unsigned short unknownD6_ );
+							NiBezierRectangle3( NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool computeNormals );
+							NiBezierRectangle3( unsigned short *ctrlIndex_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool computeNormals, unsigned short ctrlArraySize_ );
 							NiBezierRectangle3() {}
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
-	// TODO identity: a new biquadratic patch with the same surface (the
+	// (name invented) a new biquadratic patch with the same surface (the
 	// edges' midpoints kept); the texture coordinates and colours are taken
 	// from the patch evaluated at the new control parameters (nothing in
 	// retail calls it)
-	NiBezierRectangle2 *	Unknown84ACF0();
+	NiBezierRectangle2 *	CreateRectangle2();
 
 	static const NiRTTI		rtti;
 
 protected:
-	// the clone is tessellated at its level unless it owns unknownE4
+	// the clone is tessellated at its level unless it owns ctrlIndex
 	void					CopyMembers( NiBezierRectangle3 *dest );
 };
 

@@ -99,24 +99,24 @@ int FiringChain::GetNextGroup( int group ) {
 
 /*
 ================
-FiringChain::WriteToStream
+FiringChain::Serialize
 ================
 */
 // FUNCTION: STBC 0x00586280
-bool FiringChain::WriteToStream( TGStream *stream ) {
+bool FiringChain::Serialize( TGStream *stream ) {
 	stream->WriteInt( groups );
-	stream->VirtualSlot11( name );
+	stream->WriteAllocatedString( name );
 	return true;
 }
 
 /*
 ================
-FiringChain::ReadFromStream
+FiringChain::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x005862b0
-bool FiringChain::ReadFromStream( TGStream *stream ) {
+bool FiringChain::UnSerialize( TGStream *stream ) {
 	groups = stream->ReadInt();
-	name = stream->VirtualSlot10( -1 );
+	name = stream->ReadAllocatedString( -1 );
 	return true;
 }

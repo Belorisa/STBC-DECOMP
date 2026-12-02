@@ -25,26 +25,26 @@
 #include "NiTriStripData.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiTriStripLoadRecord
-
-The record CreateObject hands the stream. The class name is invented.
-
-Evidence: CreateObject (0x80DF90) allocates 0x2C bytes and stores the vptr
-0x89A5D4 after the link IDs, the property link ID array at 0x10 and the
-model data's link ID at 0x28; its destructor (0x80E090) frees the array.
-================
-*/
-// FUNCTION: STBC 0x80E070 ??_GNiTriStripLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x80E090 ??1NiTriStripLoadRecord@@UAE@XZ
-class NiTriStripLoadRecord : public NiTriBasedGeomLoadRecord {
-};
-
 // FUNCTION: STBC 0x80E3C0 ??_GNiTriStrip@@UAEPAXI@Z
 // FUNCTION: STBC 0x80E3E0 ??1NiTriStrip@@UAE@XZ
 class NiTriStrip : public NiTriBasedGeom {
 public:
+	/*
+	================
+	NiTriStrip::LinkRecord
+
+	The record CreateFromStream hands the stream. The class name is DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x80DF90) allocates 0x2C bytes and stores the vptr
+	0x89A5D4 after the link IDs, the property link ID array at 0x10 and the
+	model data's link ID at 0x28; its destructor (0x80E090) frees the array.
+	================
+	*/
+	// FUNCTION: STBC 0x80E070 ??_GLinkRecord@NiTriStrip@@UAEPAXI@Z
+	// FUNCTION: STBC 0x80E090 ??1LinkRecord@NiTriStrip@@UAE@XZ
+	class LinkRecord : public NiTriBasedGeom::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x80E3B0 ?GetRTTI@NiTriStrip@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -60,7 +60,7 @@ public:
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
 	// builds the bounding box tree from the strip's triangle list
-	virtual void			VirtualSlot23( int unknown );
+	virtual void			CreateOBB( int unknown );
 
 	// TODO identity: slot 31 draws the strip through the renderer at the
 	// argument's 0x188 and counts the shapes, triangles and vertices drawn
@@ -68,7 +68,7 @@ public:
 
 	virtual void			GetModelTriangle( unsigned short index, NiPoint3 *&vertex0, NiPoint3 *&vertex1, NiPoint3 *&vertex2 );
 	virtual void			GetWorldTriangle( unsigned short index, NiPoint3 *&vertex0, NiPoint3 *&vertex1, NiPoint3 *&vertex2 );
-	virtual void			GetTriangleIndices( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 ) const;
+	virtual void			GetPickInfo( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 );
 
 	// the strip's vertices: two more than its triangles
 							NiTriStrip( NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_, unsigned short triangleCount_ );
@@ -76,8 +76,8 @@ public:
 							NiTriStrip();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

@@ -26,7 +26,7 @@
 #include "TGPane.h"
 
 // GetObjType's value for a MainWindow.
-#define MAINWINDOW_TYPE			0x810F
+#define CT_MAIN_WINDOW			0x810F
 
 // The main windows (the SWIG constants of the App module).
 #define MWT_BRIDGE				0
@@ -59,8 +59,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -101,7 +101,7 @@ The derived windows expand it into their own IsTypeOf.
 */
 // FUNCTION: STBC 0x0050e960 @game/MainWindow
 inline bool MainWindow::IsTypeOf( int type ) {
-	if ( type == MAINWINDOW_TYPE ) {
+	if ( type == CT_MAIN_WINDOW ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );

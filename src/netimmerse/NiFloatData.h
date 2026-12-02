@@ -23,21 +23,21 @@
 #include "NiFloatKey.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiFloatDataLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a vtable
-of its own (0x898280). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x007952f0 ??_GNiFloatDataLoadRecord@@UAEPAXI@Z @netimmerse/NiFloatData
-class NiFloatDataLoadRecord : public NiObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x00794f10 ??_GNiFloatData@@UAEPAXI@Z @netimmerse/NiFloatController
 class NiFloatData : public NiObject {
 public:
+	/*
+	================
+	NiFloatData::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a vtable
+	of its own (0x898280). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x007952f0 ??_GLinkRecord@NiFloatData@@UAEPAXI@Z @netimmerse/NiFloatData
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x794F00 ?GetRTTI@NiFloatData@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -68,8 +68,8 @@ public:
 	void					ReplaceAnim( NiFloatKey **keys_, unsigned int numKeys_, NiFloatKey::KeyType keyType_ );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

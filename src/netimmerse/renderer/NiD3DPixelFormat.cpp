@@ -1,12 +1,12 @@
 // NiD3DPixelFormat.cpp -- the table of pixel formats met (invented file name)
 //
-// Retail keeps these in a unit of their own after NiTextureManager's: the
+// Retail keeps these in a unit of their own after D3DTextureManager's: the
 // table's statics, its NiTArray copy, the locale pair and the <iostream> quads
-// (0x7D7B70-0x7D7D20). NiTextureManager::VirtualSlot00 is the unit's only
+// (0x7D7B70-0x7D7D20). D3DTextureManager::NextFrame is the unit's only
 // code, ahead of its statics.
 
 #include "NiRTLib.h"
-#include "NiTextureManager.h"
+#include "D3DTextureManager.h"
 #include "NiD3DPixelFormat.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
@@ -49,17 +49,17 @@ static NiDDPixelDescTableCleanup cleanup;
 
 /*
 ================
-NiTextureManager::VirtualSlot00
+D3DTextureManager::NextFrame
 
 Starts a new frame: clears the per-frame counters.
 ================
 */
 // FUNCTION: STBC 0x7D7B70
-void NiTextureManager::VirtualSlot00() {
-	unknownA0 = 1;
-	unknownA4++;
-	unknown94 = 0;
-	unknown98 = 0;
-	unknown90 = 0;
-	unknown9C = 0;
+void D3DTextureManager::NextFrame() {
+	status = 1;
+	frameCount++;
+	stateChanges = 0;
+	newTextures = 0;
+	usedTextures = 0;
+	evictedTextures = 0;
 }

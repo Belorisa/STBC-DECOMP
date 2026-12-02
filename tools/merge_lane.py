@@ -4,8 +4,8 @@
 
 In the lane's slot: rebase onto main (symbols.txt conflicts are resolved by a per-name union; any other conflict
 stops the merge), build, renumber shifted `_$E` annotations (tools/statics.py), prune symbols.txt and commit the prune when it dropped real lines, regress (must be 0),
-gate. Then in the main checkout: fast-forward (main is then the gated lane commit, so the slot's build output is
-copied over rather than built and gated again), update the baseline, the cards' score entries and the README
+gate. Then in the main checkout: fast-forward (main is then the gated lane commit: it is built again for its own
+report, not gated again), update the baseline, the cards' score entries and the README
 counts, commit them
 with the given message, export the Ghidra names, and park the slot at main with its branch deleted.
 
@@ -26,7 +26,6 @@ The pieces are also available on their own:
 import argparse
 import json
 import re
-import shutil
 import subprocess
 import sys
 from collections import Counter
@@ -78,7 +77,14 @@ def unmerged(cwd):
 # compared with. The merge runs them from the lane's slot, so a lane that changed them would be judged by its own
 # rules: a lane may change tools/ or project.json only when the merge says it is a tooling merge (--allow-tooling),
 # and never the baseline, which only the merge itself writes on main.
-JUDGE_PATHS = ("tools", "config/project.json")
+# Beside the tools and the flags: the pristine upstream trees (a line found there is exempt from R2, R4 and R17), the
+# list of functions whose lost match is accepted by itself (only the user adds one), the hook's registration and the
+# agents' own instructions, and the rules and rulings (only the user changes a ruling).
+JUDGE_PATHS = ("tools", "config/project.json", "upstream", "config/declaration_sensitive.txt", ".claude",
+               "AGENTS.md", "docs/rulings.md")
+# Ledgers a lane does write, which change what counts (an identity claim turns REFERENT into MATCH, a vtable row
+# drives R13, an exceptions row moves a routine out of the open work): the merge lists how much each changed.
+LISTED_PATHS = ("config/symbols.txt", "config/vtables.txt", "config/exceptions.md")
 NEVER_IN_LANE = ("config/baseline.json",)
 IGNORED_OK = re.compile(r"^tools/(?:vc6/?|.*__pycache__/.*|.*\.pyc)$")
 
@@ -114,14 +120,17 @@ def require_clean(cwd):
         raise Stop("%s has uncommitted changes:\n%s" % (cwd, dirty))
 
 
-def commit(cwd, message, *paths):
-    """Commit the paths; False, with nothing committed, when they hold no change (a lane of tools or docs leaves
-    the baseline and the README counts as they were)."""
+def commit(cwd, message, *paths, always=False):
+    """Commit the paths; False, with nothing committed, when they hold no change. With always, an empty commit is
+    written all the same and False still says the paths held nothing: the merge's own commit is its record (what
+    was reviewed, what was accepted), and a lane of tools, names or docs that leaves the baseline as it was is a
+    merge like any other."""
     git(cwd, "add", *paths)
-    if subprocess.run(["git", "diff", "--cached", "--quiet", "--", *paths], cwd=str(cwd)).returncode == 0:
+    changed = subprocess.run(["git", "diff", "--cached", "--quiet", "--", *paths], cwd=str(cwd)).returncode != 0
+    if not changed and not always:
         return False
-    git(cwd, "commit", "-q", "-m", message + "\n\n" + TRAILER)
-    return True
+    git(cwd, "commit", "-q", *(["--allow-empty"] if always else []), "-m", message + "\n\n" + TRAILER)
+    return changed
 
 
 # ---------------------------------------------------------------------------
@@ -136,10 +145,62 @@ def write_lines(path, lines):
     Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
-def resolve_symbols(path):
-    """Resolve rebase conflicts in symbols.txt: a per-name union of both sides. A stray continuation line (no address)
+def symbol_claims(text):
+    """name -> address of a symbols.txt text (the first line of a name)."""
+    out = {}
+    for line in text.splitlines():
+        parts = line.split("#")[0].split()
+        if len(parts) >= 2:
+            try:
+                out.setdefault(parts[0], int(parts[1], 16))
+            except ValueError:
+                pass
+    return out
+
+
+def settle_claims(base, ours, theirs):
+    """What a three-way merge makes of each name the common ancestor listed: ({name: address, or None when a side
+    removed the claim}, clashes). A side that leaves a claim as the ancestor had it yields to the other's change or
+    removal; two different changes are a clash for a human."""
+    def show(a):
+        return "removed" if a is None else "0x%X" % a
+    final, clashes = {}, []
+    for name, b in base.items():
+        o, t = ours.get(name), theirs.get(name)
+        if o == t:
+            final[name] = o
+        elif o == b:
+            final[name] = t
+        elif t == b:
+            final[name] = o
+        else:
+            clashes.append("%s: 0x%X in the ancestor, %s on main, %s in the lane" % (name, b, show(o), show(t)))
+            final[name] = o if o is not None else t
+    return final, clashes
+
+
+def conflict_stages(checkout, rel):
+    """(ancestor, main's, lane's) texts of a path unmerged in a rebase, or None when a stage is missing."""
+    texts = []
+    for stage in "123":
+        p = subprocess.run(["git", "show", ":%s:%s" % (stage, rel)], cwd=str(checkout), capture_output=True,
+                           text=True, encoding="utf-8", errors="replace")
+        if p.returncode != 0:
+            return None
+        texts.append(p.stdout)
+    return tuple(texts)
+
+
+def resolve_symbols(path, stages=None):
+    """Resolve rebase conflicts in symbols.txt: a per-name union of both sides. With `stages` (conflict_stages: the
+    ancestor's, main's and the lane's texts) a claim one side removed or moved while the other left it alone follows
+    that side, so a deleted claim doesn't come back through the union. A stray continuation line (no address)
     rejoins the entry above it. Returns the names listed at two different addresses (left for a human)."""
     out, seen, clashes = [], {}, []
+    final = {}
+    if stages:
+        final, clashes = settle_claims(*(symbol_claims(t) for t in stages))
+    skipped = False     # the entry line above was left out: its continuation lines go with it
     for line in read_lines(path):
         if line.startswith(("<<<<<<<", "=======", ">>>>>>>")):
             continue
@@ -149,10 +210,13 @@ def resolve_symbols(path):
             try:
                 addr = int(parts[1], 16)
             except (IndexError, ValueError):
-                if out:
+                if out and not skipped:
                     out[-1] = out[-1].rstrip() + " " + line.strip()
                 continue
             name = parts[0]
+            skipped = name in seen or (name in final and final[name] != addr)
+            if name in final and final[name] != addr:
+                continue    # the claim was removed, or stands at the other side's address
             if name in seen:
                 if seen[name] != addr:
                     clashes.append("%s at 0x%X and 0x%X" % (name, seen[name], addr))
@@ -168,6 +232,10 @@ def prune(checkout):
     Reads the checkout's build/obj, so it must follow a build. Returns (dropped, conflicts)."""
     sys.path.insert(0, str(Path(checkout) / "tools"))
     import decomp as d   # the checkout's own copy
+    if Path(d.ROOT).resolve() != Path(checkout).resolve():
+        # another checkout's decomp is already loaded (this process runs main's tools): its build/obj and source
+        # tree would be read instead of the checkout's
+        raise Stop("prune %s: the loaded decomp.py belongs to %s (use prune_in)" % (checkout, d.ROOT))
     objdir = d.BUILD / "obj"
     all_units = d.source_files()
     objs = {u: objdir / (u + ".obj") for u in all_units if (objdir / (u + ".obj")).exists()}
@@ -202,6 +270,16 @@ def prune(checkout):
     return dropped, conflicts
 
 
+def prune_in(checkout):
+    """prune(checkout) run by the checkout's own tools, in a process of its own: (dropped, conflicts)."""
+    p = subprocess.run([sys.executable, str(Path(checkout) / "tools" / "merge_lane.py"), "prune", str(checkout)],
+                       cwd=str(checkout), capture_output=True, text=True, errors="replace")
+    m = re.search(r"^dropped (\d+)$", p.stdout, re.M)
+    if p.returncode != 0 or not m:
+        raise Stop("prune failed in %s:\n%s" % (checkout, (p.stdout + p.stderr)[-2000:]))
+    return int(m.group(1)), [l[len("CONFLICT "):] for l in p.stdout.splitlines() if l.startswith("CONFLICT ")]
+
+
 # ---------------------------------------------------------------------------
 # README counts
 
@@ -221,8 +299,8 @@ def readme_counts(checkout):
     report = json.loads((Path(checkout) / "build" / "report.json").read_text())
     ruled, exact = Counter(), Counter()
     for f in report["functions"]:
-        if f.get("static"):
-            continue   # compiler-generated static initialisers are counted apart (the line under the table)
+        if f.get("static") or f.get("asm"):
+            continue   # static initialisers and the original's assembly are counted apart (the lines under the table)
         unit = f["unit"]
         module = "game/AppWrap" if unit == "game/AppWrap" else unit.split("/")[0]
         if f["status"] == "MATCH":
@@ -239,9 +317,11 @@ def readme_counts(checkout):
         sum(ruled.values()), sum(exact.values()), sum(exact.values()) - sum(ruled.values()))
     t = re.sub(r"\| \*\*total\*\* \| \*\*\d+\*\* \| \*\*\d+\*\* \|[^\n]*", lambda _: total, t)
     s = report["summary"]
-    t = re.sub(r"`\.text` built from source: [\d,]+ of [\d,]+ bytes \([\d.]+%\)\.",
-               "`.text` built from source: {:,} of {:,} bytes ({:.3f}%).".format(
-                   s["source_bytes"], s["text_bytes"], 100 * s["source_bytes"] / s["text_bytes"]), t)
+    rules_bytes = s.get("rules_bytes", s["source_bytes"])
+    text_line = ("`.text` built from source: {:,} of {:,} bytes ({:.3f}%) under the rules; bytes matched: {:,} "
+                 "({:.3f}%).").format(rules_bytes, s["text_bytes"], 100 * rules_bytes / s["text_bytes"],
+                                      s["source_bytes"], 100 * s["source_bytes"] / s["text_bytes"])
+    t = re.sub(r"`\.text` built from source: [^\n]*", lambda _: text_line, t)
     pending = len(s.get("statics_pending") or [])
     line = "Compiler-generated static initialisers (`_$E`), counted apart: {:,} of {:,} matched{}.".format(
         s.get("statics_matched", 0), s.get("statics", 0), ", %d MATCH-PENDING" % pending if pending else "")
@@ -250,7 +330,18 @@ def readme_counts(checkout):
                    r"(?:, \d+ MATCH-PENDING)?\.", lambda m: line, t)
     else:
         t = re.sub(r"(`\.text` built from source: [^\n]*\n)", lambda m: m.group(1) + line + "\n", t, count=1)
+    t = re.sub(r"Open work: [^\n]*", lambda _: open_work_line(report, checkout), t)
     path.write_text(t, encoding="utf-8", newline="\n")
+
+
+def open_work_line(report, checkout=None):
+    """The README's open-work line, from main's own report: what a new session reads first."""
+    s = report["summary"]
+    pending = sum(1 for f in report["functions"]
+                  if f["status"] == "MATCH" and not f.get("static") and not f.get("asm")
+                  and any(r["tier"] == "match" for r in f.get("rules", [])))
+    return ("Open work: {:,} functions not yet exact, {:,} MATCH-PENDING, {:,} that don't compile or resolve."
+            ).format(s.get("diff", 0), pending, s.get("broken", 0))
 
 
 # ---------------------------------------------------------------------------
@@ -332,7 +423,8 @@ def rebase(slot):
                 say("  %s: both sides only added lines; kept both" % f)
                 git(slot, "add", f)
         if "config/symbols.txt" in files:
-            clashes = resolve_symbols(slot / "config" / "symbols.txt")
+            clashes = resolve_symbols(slot / "config" / "symbols.txt",
+                                      conflict_stages(slot, "config/symbols.txt"))
             if clashes:
                 raise Stop("symbols.txt lists names at two addresses (the slot is mid-rebase):\n  "
                            + "\n  ".join(clashes))
@@ -375,7 +467,7 @@ def renumber_once(slot):
         if cards.card_path(addr, slot).exists():
             cards.append(addr, [{"date": cards.today(), "kind": "try", "lane": cards.lane_name(branch) or branch,
                                  "by": "merge_lane", "from": None, "to": None, "how": c}], slot)
-    commit(slot, "match: renumber shifted _$E static-initialiser annotations (tools/statics.py)", *paths,
+    commit(slot, "merge: renumber shifted _$E static-initialiser annotations (tools/statics.py)", *paths,
            cards.CARDS)
     # Only the renumbered units changed, and only in their annotations: compare those again (`match` refreshes
     # their rows in build/report.json, which the next pass and regress read). The gate builds everything afterwards.
@@ -392,7 +484,7 @@ FLIP_LINE = re.compile(r"^declaration-sensitive (0x[0-9A-Fa-f]+) (.*) lost MATCH
 
 def sensitive_flips(regress_out):
     """[(address, name, status, score, kind)] of the lost matches regress accepted by itself: functions listed in
-    config/declaration_sensitive.txt, source unchanged, diff only of an allowed kind (decomp.sensitive_flip)."""
+    config/declaration_sensitive.txt, source unchanged, in a byte state its line records (decomp.sensitive_flip)."""
     out = []
     for l in regress_out.splitlines():
         m = FLIP_LINE.match(l)
@@ -415,7 +507,7 @@ def record_flips(slot, flips):
         say("  declaration-sensitive flips accepted: none")
         return
     say("  declaration-sensitive flips accepted: %d (listed in config/declaration_sensitive.txt, source unchanged, "
-        "diff only frame slots, registers or schedule)" % len(flips))
+        "a recorded byte state)" % len(flips))
     branch = git(slot, "rev-parse", "--abbrev-ref", "HEAD").strip()
     lane = cards.lane_name(branch) or branch
     for flip in flips:
@@ -444,8 +536,49 @@ def gate(cwd, where):
     say("  " + last_line(out, "GATE OK"))
 
 
+# AGENTS.md, "Policies": what a commit subject starts with. `names:` is a naming lane's commit (names only, bytes
+# unchanged), `baseline:` one that only refreshes config/baseline.json and the README counts.
+COMMIT_PREFIXES = ("match:", "names:", "cards:", "tools:", "rules:", "docs:", "merge:", "baseline:")
+
+
+def bad_subjects(slot, against="main..HEAD"):
+    """[(short hash, subject)] of the lane's commits whose subject starts with none of COMMIT_PREFIXES."""
+    out = []
+    for l in git(slot, "log", "--format=%h%x09%s", against).splitlines():
+        sha, _, subject = l.partition("\t")
+        if subject and not subject.startswith(COMMIT_PREFIXES):
+            out.append((sha, subject))
+    return out
+
+
+def merge_body(lane_commits, regress_lines, flips, notes, ledgers):
+    """The merge commit's record of what the merge listed for review: the lane's commits, what regress accepted or
+    named, the declaration-sensitive flips, the notes block (BUG, LINEAGE, RULE-EXCEPTION, invented, includes) and
+    the ledgers' line counts. The terminal output is gone when the session ends; this is what a later reader has."""
+    out = ["Listed at merge (tools/merge_lane.py):", ""]
+    out.append("lane commits: %d" % len(lane_commits))
+    out += ["  " + c for c in lane_commits[:60]]
+    if len(lane_commits) > 60:
+        out.append("  ... and %d more" % (len(lane_commits) - 60))
+    out.append("regress: " + ("nothing accepted, pending or dipped" if not regress_lines else ""))
+    out += ["  " + l for l in regress_lines]
+    out.append("declaration-sensitive flips accepted: %d" % len(flips))
+    out += ["  %s %s (%s %.1f, %s)" % f for f in flips]
+    out += [l.rstrip() for l in notes]
+    out += [l.rstrip() for l in ledgers]
+    return "\n".join(out)
+
+
+def require_subject(message):
+    """A merge's commit subject is one line that starts with `merge: ` (AGENTS.md, "Policies")."""
+    subject = message.splitlines()[0] if message.strip() else ""
+    if not re.match(r"merge: \S", subject):
+        raise Stop("the merge's subject must read 'merge: <lane> (...)', not %r" % subject)
+
+
 def merge(slot, message, accept=(), allow_tooling=False):
     slot = Path(slot).resolve()
+    require_subject(message)
     branch = git(slot, "rev-parse", "--abbrev-ref", "HEAD").strip()
     if branch in ("HEAD", "main"):
         raise Stop("%s is not on a lane branch (%s)" % (slot, branch))
@@ -458,40 +591,45 @@ def merge(slot, message, accept=(), allow_tooling=False):
     require_judges(slot, "main", allow_tooling)
     check_build(slot, "the lane")
 
-    dropped, conflicts = prune(slot)
+    dropped, conflicts = prune_in(slot)
     for c in conflicts:
         say("  symbols.txt: " + c)
     changed = git(slot, "diff", "--ignore-cr-at-eol", "--numstat", "--", "config/symbols.txt").strip()
     if changed:
         say("  prune dropped %d entries" % dropped)
-        commit(slot, "match: drop symbols.txt entries now defined by annotations", "config/symbols.txt")
+        commit(slot, "merge: drop symbols.txt entries now defined by annotations", "config/symbols.txt")
     else:
         git(slot, "checkout", "--", "config/symbols.txt")
 
     fix_statics(slot)
     rc, out = decomp(slot, "regress", *(["--accept", *accept] if accept else []))
     say("  " + last_line(out, "regressions"))
-    for l in out.splitlines():
-        if l.startswith(("REGRESSION", "accepted")):
-            say("  " + l)
+    echo_regress(out, ("REGRESSION", "accepted", "pending", "dip", "new state"))
     if rc != 0 or not re.search(r"regressions: 0\b", out):
         raise Stop("regress found regressions (fix in the lane or have the user adjudicate):\n" + out[-2000:])
-    record_flips(slot, sensitive_flips(out))
+    regress_lines = [l for l in out.splitlines() if l.startswith(("accepted", "pending", "dip"))]
+    flips = sensitive_flips(out)
+    record_flips(slot, flips)
+    miss = cards.missing("main", slot)
+    if miss:
+        raise Stop("%d open functions changed without a card entry (%s): run merge_lane.py check in the lane" % (
+            len(miss), ", ".join(str(k) for k, _ in miss[:8])))
     gate(slot, "the lane")
-    report_notes(slot)
+    notes, ledgers = report_notes(slot)
+    lane_commits = git(slot, "log", "--reverse", "--format=%h %s", "main..HEAD").splitlines()
+    body = merge_body(lane_commits, regress_lines, flips, notes, ledgers)
 
     say("fast-forward main")
     before = git(MAIN, "rev-parse", "HEAD").strip()
     git(MAIN, "merge", "--ff-only", "-q", branch)
-    # main now holds the very commit the slot just built and gated, so building and gating it again proves
-    # nothing; take the slot's build output instead. A tree mismatch falls back to the full build and gate.
+    # main now holds the very commit the slot just built and gated, so gating it again proves nothing. The baseline
+    # and the README are main's own build's all the same: a declaration-sensitive function may compile differently
+    # at main's path (DisableGlossMaps flips with the path's length), and the slot's report would record the slot's
+    # state. The build reuses main's object cache, so only what the lane changed is compiled.
+    check_build(MAIN, "main")
     if git(MAIN, "rev-parse", "HEAD^{tree}") == git(slot, "rev-parse", "HEAD^{tree}"):
-        shutil.rmtree(MAIN / "build" / "obj", ignore_errors=True)
-        shutil.copytree(slot / "build" / "obj", MAIN / "build" / "obj")
-        shutil.copy2(slot / "build" / "report.json", MAIN / "build" / "report.json")
-        say("  main is the gated lane commit; build output taken from the slot")
+        say("  main is the gated lane commit; built here for its own report")
     else:
-        check_build(MAIN, "main")
         gate(MAIN, "main")
     old_baseline = cards.load_json(MAIN / "config" / "baseline.json")
     decomp(MAIN, "report", "--update-baseline")
@@ -503,8 +641,10 @@ def merge(slot, message, accept=(), allow_tooling=False):
         cards.append(k, [e], MAIN)
     say("  cards: %d score entries" % len(moves))
     readme_counts(MAIN)
-    if not commit(MAIN, message, "config/baseline.json", "README.md", cards.CARDS):
-        say("  baseline and README counts unchanged: main stays at the lane's own commits")
+    # always a commit, with what was listed above in its body: the merge's durable record
+    if not commit(MAIN, message.rstrip() + "\n\n" + body, "config/baseline.json", "README.md", cards.CARDS,
+                  always=True):
+        say("  baseline and README counts unchanged: the merge commit holds the record only")
     # what ApplyStbcAll.java reads: types, function names and signatures, globals
     # The type export reads only the headers (about half a minute): skip it when the merge changed none.
     headers = git(MAIN, "diff", "--name-only", before, "HEAD", "--", "*.h", "*.hpp", "*.inl").strip()
@@ -520,7 +660,9 @@ def merge(slot, message, accept=(), allow_tooling=False):
     say("slot parked at main; %s deleted" % branch)
 
 
-NOTE_KINDS = ("BUG:", "RULE-EXCEPTION:")
+# ORIGINAL-ASM switches R18 off and lists the function apart, PATCHED lists it apart, a `volatile:` note excuses
+# R17's volatile finding and a LINEAGE note any R17 finding on its statement: listed for the reviewer like a BUG note.
+NOTE_KINDS = ("BUG:", "LINEAGE:", "RULE-EXCEPTION:", "ORIGINAL-ASM", "PATCHED:", "volatile:")
 
 
 def note_marked(line, kind):
@@ -596,6 +738,8 @@ def added_notes(slot):
                     out.append((path, line, kind.rstrip(":"), l[1:].strip()))
             if invented_marked(l[1:], line in blocks):
                 out.append((path, line, "invented", l[1:].strip()))
+            if re.match(r"\s*#\s*include\b", l[1:]) and line not in blocks:
+                out.append((path, line, "include", l[1:].strip()))
             line += 1
         elif l.startswith("-") and old_path:
             if note_marked(l[1:], "MATCH-PENDING:"):
@@ -608,8 +752,31 @@ INVENTED_SHOWN = 40   # invented markers printed in full; the rest are counted p
 
 
 def report_notes(slot):
-    for line in notes_lines(added_notes(slot)):
+    """Say, and return as (notes, ledgers), the lines the reviewer reads before merging."""
+    notes = notes_lines(added_notes(slot))
+    ledgers = ledger_lines(git(slot, "diff", "--numstat", "main...HEAD", "--", *LISTED_PATHS))
+    for line in notes + ledgers:
         say(line)
+    return notes, ledgers
+
+
+def ledger_lines(numstat):
+    """One line per ledger the lane changed (LISTED_PATHS), from `git diff --numstat`: lines added and removed."""
+    out = []
+    for l in numstat.splitlines():
+        cells = l.split("\t")
+        if len(cells) == 3:
+            out.append("  %s: +%s -%s lines (review: each claim's evidence, each row's status)" % (
+                cells[2], cells[0], cells[1]))
+    return out
+
+
+def echo_regress(out, kinds):
+    """Say regress's lines of the given kinds: besides the regressions, the counted matches that became
+    MATCH-PENDING and the dips of functions whose source didn't change name what moved the headline."""
+    for l in out.splitlines():
+        if l.startswith(kinds):
+            say("  " + l)
 
 
 def notes_lines(notes, shown=INVENTED_SHOWN):
@@ -617,7 +784,8 @@ def notes_lines(notes, shown=INVENTED_SHOWN):
     in full; then the added lines marked invented (helpers, names, text: AGENTS.md, "Policies"), grouped by file and
     cut after `shown` lines with a count of the rest."""
     out = []
-    reviewed = [n for n in notes if n[2] != "invented"]
+    includes = [n for n in notes if n[2] == "include"]
+    reviewed = [n for n in notes if n[2] not in ("invented", "include")]
     invented = [n for n in notes if n[2] == "invented"]
     if not reviewed:
         out.append("  BUG / RULE-EXCEPTION notes added, MATCH-PENDING notes removed: none")
@@ -626,6 +794,18 @@ def notes_lines(notes, shown=INVENTED_SHOWN):
                    " show the defect, the rule the bytes defeat, the fix of the pending finding?)" % len(reviewed))
         for path, line, kind, text in reviewed:
             out.append("    %s:%d  %s%s" % (path, line, "[removed] " if kind.startswith("removed") else "", text[:150]))
+    # A declaration-count function may be restored by a real include or declaration only, each listed at merge
+    # (docs/rulings.md, "Declaration-count functions"): every include the lane adds is named, for the reviewer to
+    # ask what proves it.
+    if not includes:
+        out.append("  #include lines added: none")
+    else:
+        out.append("  #include lines added: %d (review each: what shows the original included it there?)"
+                   % len(includes))
+        for path, line, _, text in includes[:shown]:
+            out.append("    %s:%d  %s" % (path, line, text[:150]))
+        if len(includes) > shown:
+            out.append("    ... and %d more" % (len(includes) - shown))
     if not invented:
         out.append("  invented helpers, names and text added: none")
         return out
@@ -705,9 +885,8 @@ def check(slot):
     fix_statics(slot)
     rc, out = decomp(slot, "regress")
     say("  " + last_line(out, "regressions"))
-    for l in out.splitlines():
-        if l.startswith("REGRESSION"):
-            say("  " + l)
+    echo_regress(out, ("REGRESSION", "pending", "dip", "new state"))
+    regressed = rc != 0 or not re.search(r"regressions: 0\b", out)
     record_flips(slot, sensitive_flips(out))
     changed_units = sorted({Path(f).with_suffix("").as_posix()[4:] for f in
                             git(slot, "diff", "--name-only", "main...HEAD").split()
@@ -725,14 +904,24 @@ def check(slot):
         for p in parked:
             say("    " + p[:160])
     report_notes(slot)
+    bad = bad_subjects(slot)
+    for sha, subject in bad:
+        say("  SUBJECT %s %s" % (sha, subject[:120]))
+    if bad:
+        say("  note: %d commit subject(s) start with none of %s (AGENTS.md, \"Policies\"): reword before the merge"
+            % (len(bad), " ".join(COMMIT_PREFIXES)))
     miss = cards.missing("main", slot)
     for k, row in miss:
         say("  NO-TRY %s %s (%s %.1f)" % (k, row.get("name"), row.get("status"), row.get("score") or 0))
     if miss:
         raise Stop("%d open functions changed without a card entry: record each try with\n"
                    "  python tools/cards.py add <addr> --by <model> --how \"<what changed, what it showed>\" "
-                   "[--wall <class>]\nand commit cards/" % len(miss))
+                   "[--wall <class>]\n(a naming lane: --rename, for a function whose names changed and whose bytes "
+                   "didn't)\nand commit cards/" % len(miss))
     gate(slot, "the lane")
+    if regressed:
+        raise Stop("regress found regressions: fix them in the lane, or report each for the user to adjudicate "
+                   "(the merge takes --accept only on the user's word)")
     say("ready to merge: %s" % branch)
 
 

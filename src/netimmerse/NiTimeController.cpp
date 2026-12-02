@@ -15,33 +15,33 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007daa30 _$E200
+// FUNCTION: STBC 0x007daa30 _$E98
 // FUNCTION: STBC 0x007da9d0 _$E17
 // FUNCTION: STBC 0x007da9f0 _$E15
 // FUNCTION: STBC 0x007daa00 _$E23
 // FUNCTION: STBC 0x007daa20 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007daa50 _$E30
+// FUNCTION: STBC 0x007daa50 _$E37
 // FUNCTION: STBC 0x007daa80 _$E41
 // FUNCTION: STBC 0x007daa90 _$E45
 // FUNCTION: STBC 0x007daaa0 _$E50
 // FUNCTION: STBC 0x007daab0 _$E54
-// FUNCTION: STBC 0x007daac0 _$E178
-// FUNCTION: STBC 0x007daae0 _$E187
-// FUNCTION: STBC 0x007daad0 _$E183
+// FUNCTION: STBC 0x007daac0 _$E76
+// FUNCTION: STBC 0x007daae0 _$E85
+// FUNCTION: STBC 0x007daad0 _$E81
 
-// FUNCTION: STBC 0x007d99d0 _$E193
-// FUNCTION: STBC 0x007d99f0 _$E190
+// FUNCTION: STBC 0x007d99d0 _$E91
+// FUNCTION: STBC 0x007d99f0 _$E88
 // DATA: STBC 0x9A14E0 ?rtti@NiTimeController@@2VNiRTTI@@B
 const NiRTTI NiTimeController::rtti( "NiTimeController", &NiObject::rtti );
 
 /*
 ================
-NiTimeController::Register
+NiTimeController::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7D9A10 ?Register@NiTimeController@@SAHXZ
+// FUNCTION: STBC 0x7D9A10 ?RegisterLoader@NiTimeController@@SAHXZ
 NiImplementRegister( NiTimeController )
 
 /*
@@ -158,7 +158,7 @@ float NiTimeController::ComputeScaledTime( float time ) {
 		case LOOP: {
 			float span = hiKeyTime - loKeyTime;
 			if ( span != 0.0f ) {
-				cycleTime = fmodf( cycleTime, span ) + loKeyTime;
+				cycleTime = NiFmod( cycleTime, span ) + loKeyTime;
 			} else {
 				cycleTime = loKeyTime;
 			}
@@ -168,7 +168,7 @@ float NiTimeController::ComputeScaledTime( float time ) {
 			float span = hiKeyTime - loKeyTime;
 			if ( span != 0.0f ) {
 				float twoSpan = 2.0f * span;
-				float cycle = fmodf( cycleTime, twoSpan );
+				float cycle = NiFmod( cycleTime, twoSpan );
 				if ( cycle > span ) {
 					cycleTime = twoSpan - cycle + loKeyTime;
 				} else {
@@ -413,27 +413,27 @@ void NiTimeController::ProcessClone( NiObject *clone ) {
 
 /*
 ================
-NiTimeController::VirtualSlot03
+NiTimeController::CleanupClone
 
 Passes the call on along the list.
 ================
 */
 // FUNCTION: STBC 0x7DA440
-void NiTimeController::VirtualSlot03() {
+void NiTimeController::CleanupClone() {
 	if ( next ) {
-		next->VirtualSlot03();
+		next->CleanupClone();
 	}
 }
 
 /*
 ================
-NiTimeController::CreateObject
+NiTimeController::CreateFromStream
 
 NiTimeController is abstract: nothing to create.
 ================
 */
 // FUNCTION: STBC 0x7DA450
-void NiTimeController::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiTimeController::CreateFromStream( NiStream &stream, NiObject *&object ) {
 }
 
 /*
@@ -447,7 +447,7 @@ link ID: the order SaveBinary writes them in.
 // FUNCTION: STBC 0x7DA460
 void NiTimeController::LoadBinary( NiStream &stream ) {
 	NiObject::LoadBinary( stream );
-	NiTimeControllerLoadRecord *record = (NiTimeControllerLoadRecord *)stream.GetLoadRecord();
+	NiTimeController::LinkRecord *record = (NiTimeController::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
 	NiStreamLoadBinary( stream, record->nextLinkID );
 	NiStreamLoadBinary( stream, flags );
@@ -468,7 +468,7 @@ link, so its LinkObject is not called.
 */
 // FUNCTION: STBC 0x7DA4E0
 void NiTimeController::LinkObject( NiStream &stream ) {
-	NiTimeControllerLoadRecord *record = (NiTimeControllerLoadRecord *)stream.GetLoadRecord();
+	NiTimeController::LinkRecord *record = (NiTimeController::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
 	if ( record->nextLinkID ) {
 		next = (NiTimeController *)stream.GetObjectFromLinkID( record->nextLinkID );

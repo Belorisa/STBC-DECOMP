@@ -17,8 +17,13 @@
 	registers the object; the destructor (0x6F0BA0) unregisters it. The
 	SWIG wrappers TGObject_* name GetObjType, IsTypeOf, Print, Destroy,
 	GetObjID, GetIndentString, SetIncrementID, IsIncrementID and
-	GetTGObjectPtr; the other names are invented and say so. Slots 5-7 are
-	pure (__purecall in the vtable).
+	GetTGObjectPtr. Serialize and UnSerialize are the names the SWIG
+	wrappers ProximityEvent_Serialize and ProximityEvent_UnSerialize give the
+	slots they call, and SWON's Placement Tool build has them too
+	("TGTimer::SerializeCollection: ERROR: pTimer->Serialize returned
+	FALSE.", Tesla_pt.exe 0xD37CBD, on the slot TGTimer's SerializeCollection
+	calls here). The other names are invented and say so. Slots 5-7 are pure
+	(__purecall in the vtable).
 
 ===============================================================================
 */
@@ -76,8 +81,8 @@ public:
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
 	virtual void	Print( int indent = 0, int depth = -1 );
-	virtual bool	WriteToStream( TGStream *stream );		// invented name
-	virtual bool	ReadFromStream( TGStream *stream ) = 0;	// invented name
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream ) = 0;
 	virtual bool	FixUpPointers( void ) = 0;				// invented name
 	virtual void	PostFixUp( void ) = 0;					// invented name
 	virtual PyObject *	VirtualSlot08( void );		// a new Python shadow instance of the object

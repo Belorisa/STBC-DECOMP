@@ -18,16 +18,20 @@
 // FUNCTION: STBC 0x007a7360 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
+// FUNCTION: STBC 0x007a7370 _$E35
+// FUNCTION: STBC 0x007a7380 _$E34
+
+// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x007a7390 _$E38
 // FUNCTION: STBC 0x007a73a0 _$E37
 
 /*
 ================
-NiLinColorKey::Register
+NiLinColorKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x7A70F0
-int NiLinColorKey::Register() {
+int NiLinColorKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;

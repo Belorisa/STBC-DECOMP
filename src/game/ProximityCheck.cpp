@@ -36,10 +36,10 @@
 // FUNCTION: STBC 0x005a7270 _$E467
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005a6840 _$E66
-// FUNCTION: STBC 0x005a6850 _$E65
-// FUNCTION: STBC 0x005a6860 _$E241
-// FUNCTION: STBC 0x005a6870 _$E240
+// FUNCTION: STBC 0x005a6840 _$E73
+// FUNCTION: STBC 0x005a6850 _$E72
+// FUNCTION: STBC 0x005a6860 _$E153
+// FUNCTION: STBC 0x005a6870 _$E152
 // FUNCTION: STBC 0x005a6880 _$E77
 // FUNCTION: STBC 0x005a6890 _$E76
 // FUNCTION: STBC 0x005a68a0 _$E81
@@ -48,44 +48,44 @@
 // FUNCTION: STBC 0x005a68d0 _$E84
 // FUNCTION: STBC 0x005a6920 _$E89
 // FUNCTION: STBC 0x005a6930 _$E88
-// FUNCTION: STBC 0x005a6940 _$E206
-// FUNCTION: STBC 0x005a6950 _$E205
-// FUNCTION: STBC 0x005a6960 _$E148
-// FUNCTION: STBC 0x005a6970 _$E147
-// FUNCTION: STBC 0x005a6980 _$E161
-// FUNCTION: STBC 0x005a6990 _$E160
-// FUNCTION: STBC 0x005a69a0 _$E211
-// FUNCTION: STBC 0x005a69b0 _$E210
+// FUNCTION: STBC 0x005a6940 _$E104
+// FUNCTION: STBC 0x005a6950 _$E103
+// FUNCTION: STBC 0x005a6960 _$E160
+// FUNCTION: STBC 0x005a6970 _$E159
+// FUNCTION: STBC 0x005a6980 _$E173
+// FUNCTION: STBC 0x005a6990 _$E172
+// FUNCTION: STBC 0x005a69a0 _$E109
+// FUNCTION: STBC 0x005a69b0 _$E108
 // FUNCTION: STBC 0x005a69c0 _$E246
 // FUNCTION: STBC 0x005a69d0 _$E245
-// FUNCTION: STBC 0x005a69e0 _$E215
-// FUNCTION: STBC 0x005a69f0 _$E214
+// FUNCTION: STBC 0x005a69e0 _$E113
+// FUNCTION: STBC 0x005a69f0 _$E112
 // FUNCTION: STBC 0x005a6a00 _$E250
 // FUNCTION: STBC 0x005a6a10 _$E249
 // FUNCTION: STBC 0x005a6a20 _$E257
 // FUNCTION: STBC 0x005a6a30 _$E256
-// FUNCTION: STBC 0x005a6a40 _$E279
-// FUNCTION: STBC 0x005a6a50 _$E278
-// FUNCTION: STBC 0x005a6a60 _$E283
-// FUNCTION: STBC 0x005a6a70 _$E282
-// FUNCTION: STBC 0x005a6a80 _$E106
-// FUNCTION: STBC 0x005a6a90 _$E105
+// FUNCTION: STBC 0x005a6a40 _$E276
+// FUNCTION: STBC 0x005a6a50 _$E275
+// FUNCTION: STBC 0x005a6a60 _$E280
+// FUNCTION: STBC 0x005a6a70 _$E279
+// FUNCTION: STBC 0x005a6a80 _$E178
+// FUNCTION: STBC 0x005a6a90 _$E177
 // FUNCTION: STBC 0x005a6aa0 _$E265
 // FUNCTION: STBC 0x005a6ab0 _$E264
-// FUNCTION: STBC 0x005a6ac0 _$E272
-// FUNCTION: STBC 0x005a6ad0 _$E271
-// FUNCTION: STBC 0x005a6ae0 _$E295
-// FUNCTION: STBC 0x005a6af0 _$E294
+// FUNCTION: STBC 0x005a6ac0 _$E269
+// FUNCTION: STBC 0x005a6ad0 _$E268
+// FUNCTION: STBC 0x005a6ae0 _$E292
+// FUNCTION: STBC 0x005a6af0 _$E291
 // FUNCTION: STBC 0x005a6b00 _$E299
 // FUNCTION: STBC 0x005a6b10 _$E298
 // FUNCTION: STBC 0x005a6b20 _$E339
 // FUNCTION: STBC 0x005a6b30 _$E338
 // FUNCTION: STBC 0x005a6b40 _$E345
 // FUNCTION: STBC 0x005a6b50 _$E344
-// FUNCTION: STBC 0x005a6b60 _$E287
-// FUNCTION: STBC 0x005a6b70 _$E286
-// FUNCTION: STBC 0x005a6b80 _$E291
-// FUNCTION: STBC 0x005a6b90 _$E290
+// FUNCTION: STBC 0x005a6b60 _$E284
+// FUNCTION: STBC 0x005a6b70 _$E283
+// FUNCTION: STBC 0x005a6b80 _$E288
+// FUNCTION: STBC 0x005a6b90 _$E287
 // FUNCTION: STBC 0x005a6ba0 _$E303
 // FUNCTION: STBC 0x005a6bb0 _$E302
 // FUNCTION: STBC 0x005a6bc0 _$E307
@@ -102,12 +102,12 @@
 // FUNCTION: STBC 0x005a6c70 _$E326
 // FUNCTION: STBC 0x005a6c80 _$E331
 // FUNCTION: STBC 0x005a6c90 _$E330
-// FUNCTION: STBC 0x005a6ca0 _$E111
-// FUNCTION: STBC 0x005a6cb0 _$E110
+// FUNCTION: STBC 0x005a6ca0 _$E183
+// FUNCTION: STBC 0x005a6cb0 _$E182
 // FUNCTION: STBC 0x005a6cc0 _$E335
 // FUNCTION: STBC 0x005a6cd0 _$E334
-// FUNCTION: STBC 0x005a6ce0 _$E116
-// FUNCTION: STBC 0x005a6cf0 _$E115
+// FUNCTION: STBC 0x005a6ce0 _$E188
+// FUNCTION: STBC 0x005a6cf0 _$E187
 // FUNCTION: STBC 0x005a6d00 _$E349
 // FUNCTION: STBC 0x005a6d10 _$E348
 // FUNCTION: STBC 0x005a6d20 _$E353
@@ -116,42 +116,42 @@
 // FUNCTION: STBC 0x005a6d50 _$E356
 // FUNCTION: STBC 0x005a6d60 _$E361
 // FUNCTION: STBC 0x005a6d70 _$E360
-// FUNCTION: STBC 0x005a6d80 _$E125
-// FUNCTION: STBC 0x005a6d90 _$E124
+// FUNCTION: STBC 0x005a6d80 _$E134
+// FUNCTION: STBC 0x005a6d90 _$E133
 // FUNCTION: STBC 0x005a6da0 _$E365
 // FUNCTION: STBC 0x005a6db0 _$E364
 // FUNCTION: STBC 0x005a6dc0 _$E369
 // FUNCTION: STBC 0x005a6dd0 _$E368
 // FUNCTION: STBC 0x005a6de0 _$E373
 // FUNCTION: STBC 0x005a6df0 _$E372
-// FUNCTION: STBC 0x005a6e00 _$E131
-// FUNCTION: STBC 0x005a6e10 _$E130
-// FUNCTION: STBC 0x005a6e90 _$E136
-// FUNCTION: STBC 0x005a6ea0 _$E135
-// FUNCTION: STBC 0x005a6eb0 _$E166
-// FUNCTION: STBC 0x005a6ec0 _$E165
+// FUNCTION: STBC 0x005a6e00 _$E194
+// FUNCTION: STBC 0x005a6e10 _$E193
+// FUNCTION: STBC 0x005a6e90 _$E199
+// FUNCTION: STBC 0x005a6ea0 _$E198
+// FUNCTION: STBC 0x005a6eb0 _$E209
+// FUNCTION: STBC 0x005a6ec0 _$E208
 // FUNCTION: STBC 0x005a6ed0 _$E377
 // FUNCTION: STBC 0x005a6ee0 _$E376
-// FUNCTION: STBC 0x005a6ef0 _$E171
-// FUNCTION: STBC 0x005a6f00 _$E170
+// FUNCTION: STBC 0x005a6ef0 _$E214
+// FUNCTION: STBC 0x005a6f00 _$E213
 // FUNCTION: STBC 0x005a6f10 _$E381
 // FUNCTION: STBC 0x005a6f20 _$E380
 // FUNCTION: STBC 0x005a6f30 _$E385
 // FUNCTION: STBC 0x005a6f40 _$E384
-// FUNCTION: STBC 0x005a6f50 _$E176
-// FUNCTION: STBC 0x005a6f60 _$E175
+// FUNCTION: STBC 0x005a6f50 _$E219
+// FUNCTION: STBC 0x005a6f60 _$E218
 // FUNCTION: STBC 0x005a6f70 _$E389
 // FUNCTION: STBC 0x005a6f80 _$E388
-// FUNCTION: STBC 0x005a6f90 _$E141
-// FUNCTION: STBC 0x005a6fa0 _$E140
+// FUNCTION: STBC 0x005a6f90 _$E204
+// FUNCTION: STBC 0x005a6fa0 _$E203
 // FUNCTION: STBC 0x005a6fb0 _$E393
 // FUNCTION: STBC 0x005a6fc0 _$E392
 // FUNCTION: STBC 0x005a6fd0 _$E397
 // FUNCTION: STBC 0x005a6fe0 _$E396
-// FUNCTION: STBC 0x005a6ff0 _$E181
-// FUNCTION: STBC 0x005a7000 _$E180
-// FUNCTION: STBC 0x005a7010 _$E186
-// FUNCTION: STBC 0x005a7020 _$E185
+// FUNCTION: STBC 0x005a6ff0 _$E224
+// FUNCTION: STBC 0x005a7000 _$E223
+// FUNCTION: STBC 0x005a7010 _$E229
+// FUNCTION: STBC 0x005a7020 _$E228
 // FUNCTION: STBC 0x005a7030 _$E401
 // FUNCTION: STBC 0x005a7040 _$E400
 // FUNCTION: STBC 0x005a7050 _$E405
@@ -168,14 +168,14 @@
 // FUNCTION: STBC 0x005a7100 _$E424
 // FUNCTION: STBC 0x005a7110 _$E429
 // FUNCTION: STBC 0x005a7120 _$E428
-// FUNCTION: STBC 0x005a71f0 _$E191
-// FUNCTION: STBC 0x005a7200 _$E190
+// FUNCTION: STBC 0x005a71f0 _$E234
+// FUNCTION: STBC 0x005a7200 _$E233
 // FUNCTION: STBC 0x005a7210 _$E433
 // FUNCTION: STBC 0x005a7220 _$E432
-// FUNCTION: STBC 0x005a7230 _$E196
-// FUNCTION: STBC 0x005a7240 _$E195
-// FUNCTION: STBC 0x005a7280 _$E201
-// FUNCTION: STBC 0x005a7290 _$E200
+// FUNCTION: STBC 0x005a7230 _$E125
+// FUNCTION: STBC 0x005a7240 _$E124
+// FUNCTION: STBC 0x005a7280 _$E239
+// FUNCTION: STBC 0x005a7290 _$E238
 // FUNCTION: STBC 0x005a72a0 _$E437
 // FUNCTION: STBC 0x005a72b0 _$E436
 // FUNCTION: STBC 0x005a72c0 _$E442
@@ -203,7 +203,7 @@ base classes.
 // FUNCTION: STBC 0x005a51b0
 void ProximityCheck::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, PROXIMITYCHECK_TYPE );
+		set->objectTable.Add( this, CT_PROXIMITY_CHECK );
 		ObjectClass::AddToSet( set );
 	}
 }
@@ -216,7 +216,7 @@ ProximityCheck::RemoveFromSet
 // FUNCTION: STBC 0x005a51e0
 void ProximityCheck::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, PROXIMITYCHECK_TYPE );
+		set->objectTable.Remove( this, CT_PROXIMITY_CHECK );
 		ObjectClass::RemoveFromSet( set );
 	}
 }
@@ -232,7 +232,7 @@ none.
 // FUNCTION: STBC 0x005a5210
 ProximityCheck **ProximityCheck::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return (ProximityCheck **)set->objectTable.GetObjects( PROXIMITYCHECK_TYPE, count );
+		return (ProximityCheck **)set->objectTable.GetObjects( CT_PROXIMITY_CHECK, count );
 	}
 	*count = 0;
 	return NULL;
@@ -248,7 +248,7 @@ The number of the set's proximity checks.
 // FUNCTION: STBC 0x005a5240
 int ProximityCheck::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( PROXIMITYCHECK_TYPE );
+		return set->objectTable.GetNumObjects( CT_PROXIMITY_CHECK );
 	}
 	return 0;
 }
@@ -265,12 +265,12 @@ when the set is NULL; NULL when it is none or not a ProximityCheck.
 ProximityCheck *ProximityCheck::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( PROXIMITYCHECK_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_PROXIMITY_CHECK ) ) {
 			return (ProximityCheck *)object;
 		}
 		return NULL;
 	}
-	return (ProximityCheck *)set->GetClassObject( PROXIMITYCHECK_TYPE, id );
+	return (ProximityCheck *)set->GetClassObject( CT_PROXIMITY_CHECK, id );
 }
 
 /*
@@ -288,11 +288,11 @@ ProximityCheck *ProximityCheck::GetObject( SetClass *set, char *name ) {
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( PROXIMITYCHECK_TYPE, name );
+			object = sets[i]->GetClassObject( CT_PROXIMITY_CHECK, name );
 		}
 		return (ProximityCheck *)object;
 	}
-	return (ProximityCheck *)set->GetClassObject( PROXIMITYCHECK_TYPE, name );
+	return (ProximityCheck *)set->GetClassObject( CT_PROXIMITY_CHECK, name );
 }
 
 /*
@@ -304,7 +304,7 @@ The object as a ProximityCheck; NULL when it is none.
 */
 // FUNCTION: STBC 0x005a5330
 ProximityCheck *ProximityCheck::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( PROXIMITYCHECK_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_PROXIMITY_CHECK ) ) {
 		return (ProximityCheck *)object;
 	}
 	return NULL;
@@ -684,15 +684,15 @@ void ProximityCheck::SendTriggerEvents( ObjectClass *object ) {
 
 /*
 ================
-ProximityCheck::WriteToStream
+ProximityCheck::Serialize
 
 Writes the trigger, the radius, the lists of objects by ID and by type,
 each entry after a true and each list ended by a false.
 ================
 */
 // FUNCTION: STBC 0x005a6460
-bool ProximityCheck::WriteToStream( TGStream *stream ) {
-	if ( !ObjectClass::WriteToStream( stream ) ) {
+bool ProximityCheck::Serialize( TGStream *stream ) {
+	if ( !ObjectClass::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteLong( triggerEventType );
@@ -725,17 +725,17 @@ bool ProximityCheck::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-ProximityCheck::ReadFromStream
+ProximityCheck::UnSerialize
 
-Reads what WriteToStream wrote; the destination and the event stay IDs
+Reads what Serialize wrote; the destination and the event stay IDs
 until PostFixUp. An object type read with a trigger type other than 0
 fails the read.
 ================
 */
 // FUNCTION: STBC 0x005a6600
-bool ProximityCheck::ReadFromStream( TGStream *stream ) {
+bool ProximityCheck::UnSerialize( TGStream *stream ) {
 	manager = NULL;
-	if ( !ObjectClass::ReadFromStream( stream ) ) {
+	if ( !ObjectClass::UnSerialize( stream ) ) {
 		return false;
 	}
 	triggerEventType = stream->ReadLong();
@@ -766,7 +766,7 @@ bool ProximityCheck::ReadFromStream( TGStream *stream ) {
 ================
 ProximityCheck::FixUpPointers
 
-Whether the destination and the event ReadFromStream read as IDs are
+Whether the destination and the event UnSerialize read as IDs are
 loaded.
 ================
 */

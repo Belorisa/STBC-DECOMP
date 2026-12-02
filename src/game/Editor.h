@@ -49,7 +49,7 @@ class TGRect;
 class TGTextButton;
 
 // GetObjType's value for an Editor (the SWIG constant CT_EDITOR).
-#define EDITOR_TYPE			0x80DA
+#define CT_EDITOR			0x80DA
 
 // The editors' menu event: a TGIntEvent whose value is the menu entry (the
 // SWIG constant ET_EDITOR_MENU).
@@ -76,10 +76,10 @@ public:
 
 	// TGObject; the out-of-line copies are at 0x441120 to 0x4411C0
 	// FUNCTION: STBC 0x00441120 ?GetObjType@Editor@@UAEHXZ
-	virtual int		GetObjType( void ) { return EDITOR_TYPE; }
+	virtual int		GetObjType( void ) { return CT_EDITOR; }
 	// FUNCTION: STBC 0x00441130 ?IsTypeOf@Editor@@UAE_NH@Z
 	virtual bool	IsTypeOf( int type ) {
-		if ( type == EDITOR_TYPE ) {
+		if ( type == CT_EDITOR ) {
 			return true;
 		}
 		return MainWindow::IsTypeOf( type );

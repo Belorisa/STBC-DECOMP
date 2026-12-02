@@ -33,11 +33,15 @@
 #include "NiSoundSystem.h"
 #include "NiSource.h"
 
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x005284b0 _$E492
+// FUNCTION: STBC 0x005284d0 _$E491
+
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005270a0 _$E33
-// FUNCTION: STBC 0x005270b0 _$E32
-// FUNCTION: STBC 0x00527150 _$E37
-// FUNCTION: STBC 0x00527160 _$E36
+// FUNCTION: STBC 0x005270a0 _$E40
+// FUNCTION: STBC 0x005270b0 _$E39
+// FUNCTION: STBC 0x00527150 _$E44
+// FUNCTION: STBC 0x00527160 _$E43
 // FUNCTION: STBC 0x00527d70 _$E48
 // FUNCTION: STBC 0x00527d80 _$E47
 // FUNCTION: STBC 0x00527d90 _$E52
@@ -46,14 +50,14 @@
 // FUNCTION: STBC 0x00527dc0 _$E55
 // FUNCTION: STBC 0x00527dd0 _$E60
 // FUNCTION: STBC 0x00527de0 _$E59
-// FUNCTION: STBC 0x00527df0 _$E184
-// FUNCTION: STBC 0x00527e00 _$E183
-// FUNCTION: STBC 0x00527e10 _$E126
-// FUNCTION: STBC 0x00527e20 _$E125
-// FUNCTION: STBC 0x00527e30 _$E139
-// FUNCTION: STBC 0x00527e40 _$E138
-// FUNCTION: STBC 0x00527e50 _$E189
-// FUNCTION: STBC 0x00527e60 _$E188
+// FUNCTION: STBC 0x00527df0 _$E82
+// FUNCTION: STBC 0x00527e00 _$E81
+// FUNCTION: STBC 0x00527e10 _$E89
+// FUNCTION: STBC 0x00527e20 _$E88
+// FUNCTION: STBC 0x00527e30 _$E102
+// FUNCTION: STBC 0x00527e40 _$E101
+// FUNCTION: STBC 0x00527e50 _$E107
+// FUNCTION: STBC 0x00527e60 _$E106
 // FUNCTION: STBC 0x00527e70 _$E194
 // FUNCTION: STBC 0x00527e80 _$E193
 // FUNCTION: STBC 0x00527e90 _$E198
@@ -62,28 +66,28 @@
 // FUNCTION: STBC 0x00527ec0 _$E201
 // FUNCTION: STBC 0x00527ed0 _$E209
 // FUNCTION: STBC 0x00527ee0 _$E208
-// FUNCTION: STBC 0x00527ef0 _$E312
-// FUNCTION: STBC 0x00527f00 _$E311
-// FUNCTION: STBC 0x00527f10 _$E316
-// FUNCTION: STBC 0x00527f20 _$E315
-// FUNCTION: STBC 0x00527f30 _$E84
-// FUNCTION: STBC 0x00527f40 _$E83
+// FUNCTION: STBC 0x00527ef0 _$E309
+// FUNCTION: STBC 0x00527f00 _$E308
+// FUNCTION: STBC 0x00527f10 _$E313
+// FUNCTION: STBC 0x00527f20 _$E312
+// FUNCTION: STBC 0x00527f30 _$E112
+// FUNCTION: STBC 0x00527f40 _$E111
 // FUNCTION: STBC 0x00527f50 _$E298
 // FUNCTION: STBC 0x00527f60 _$E297
-// FUNCTION: STBC 0x00527f70 _$E305
-// FUNCTION: STBC 0x00527f80 _$E304
-// FUNCTION: STBC 0x00527f90 _$E328
-// FUNCTION: STBC 0x00527fa0 _$E327
+// FUNCTION: STBC 0x00527f70 _$E302
+// FUNCTION: STBC 0x00527f80 _$E301
+// FUNCTION: STBC 0x00527f90 _$E325
+// FUNCTION: STBC 0x00527fa0 _$E324
 // FUNCTION: STBC 0x00527fb0 _$E332
 // FUNCTION: STBC 0x00527fc0 _$E331
 // FUNCTION: STBC 0x00527fd0 _$E372
 // FUNCTION: STBC 0x00527fe0 _$E371
 // FUNCTION: STBC 0x00527ff0 _$E378
 // FUNCTION: STBC 0x00528000 _$E377
-// FUNCTION: STBC 0x00528010 _$E320
-// FUNCTION: STBC 0x00528020 _$E319
-// FUNCTION: STBC 0x00528030 _$E324
-// FUNCTION: STBC 0x00528040 _$E323
+// FUNCTION: STBC 0x00528010 _$E317
+// FUNCTION: STBC 0x00528020 _$E316
+// FUNCTION: STBC 0x00528030 _$E321
+// FUNCTION: STBC 0x00528040 _$E320
 // FUNCTION: STBC 0x00528050 _$E336
 // FUNCTION: STBC 0x00528060 _$E335
 // FUNCTION: STBC 0x00528070 _$E340
@@ -100,12 +104,12 @@
 // FUNCTION: STBC 0x00528120 _$E359
 // FUNCTION: STBC 0x00528130 _$E364
 // FUNCTION: STBC 0x00528140 _$E363
-// FUNCTION: STBC 0x00528150 _$E89
-// FUNCTION: STBC 0x00528160 _$E88
+// FUNCTION: STBC 0x00528150 _$E117
+// FUNCTION: STBC 0x00528160 _$E116
 // FUNCTION: STBC 0x00528170 _$E368
 // FUNCTION: STBC 0x00528180 _$E367
-// FUNCTION: STBC 0x00528190 _$E94
-// FUNCTION: STBC 0x005281a0 _$E93
+// FUNCTION: STBC 0x00528190 _$E122
+// FUNCTION: STBC 0x005281a0 _$E121
 // FUNCTION: STBC 0x005281b0 _$E382
 // FUNCTION: STBC 0x005281c0 _$E381
 // FUNCTION: STBC 0x005281d0 _$E386
@@ -114,42 +118,42 @@
 // FUNCTION: STBC 0x00528200 _$E389
 // FUNCTION: STBC 0x00528210 _$E394
 // FUNCTION: STBC 0x00528220 _$E393
-// FUNCTION: STBC 0x00528230 _$E103
-// FUNCTION: STBC 0x00528240 _$E102
+// FUNCTION: STBC 0x00528230 _$E131
+// FUNCTION: STBC 0x00528240 _$E130
 // FUNCTION: STBC 0x00528250 _$E398
 // FUNCTION: STBC 0x00528260 _$E397
 // FUNCTION: STBC 0x00528270 _$E402
 // FUNCTION: STBC 0x00528280 _$E401
 // FUNCTION: STBC 0x00528290 _$E406
 // FUNCTION: STBC 0x005282a0 _$E405
-// FUNCTION: STBC 0x005282b0 _$E109
-// FUNCTION: STBC 0x005282c0 _$E108
-// FUNCTION: STBC 0x005282d0 _$E114
-// FUNCTION: STBC 0x005282e0 _$E113
-// FUNCTION: STBC 0x005282f0 _$E144
-// FUNCTION: STBC 0x00528300 _$E143
+// FUNCTION: STBC 0x005282b0 _$E137
+// FUNCTION: STBC 0x005282c0 _$E136
+// FUNCTION: STBC 0x005282d0 _$E142
+// FUNCTION: STBC 0x005282e0 _$E141
+// FUNCTION: STBC 0x005282f0 _$E152
+// FUNCTION: STBC 0x00528300 _$E151
 // FUNCTION: STBC 0x00528310 _$E410
 // FUNCTION: STBC 0x00528320 _$E409
-// FUNCTION: STBC 0x00528330 _$E149
-// FUNCTION: STBC 0x00528340 _$E148
+// FUNCTION: STBC 0x00528330 _$E157
+// FUNCTION: STBC 0x00528340 _$E156
 // FUNCTION: STBC 0x00528350 _$E414
 // FUNCTION: STBC 0x00528360 _$E413
 // FUNCTION: STBC 0x00528370 _$E418
 // FUNCTION: STBC 0x00528380 _$E417
-// FUNCTION: STBC 0x00528390 _$E154
-// FUNCTION: STBC 0x005283a0 _$E153
+// FUNCTION: STBC 0x00528390 _$E162
+// FUNCTION: STBC 0x005283a0 _$E161
 // FUNCTION: STBC 0x005283b0 _$E422
 // FUNCTION: STBC 0x005283c0 _$E421
-// FUNCTION: STBC 0x005283d0 _$E119
-// FUNCTION: STBC 0x005283e0 _$E118
+// FUNCTION: STBC 0x005283d0 _$E147
+// FUNCTION: STBC 0x005283e0 _$E146
 // FUNCTION: STBC 0x005283f0 _$E426
 // FUNCTION: STBC 0x00528400 _$E425
 // FUNCTION: STBC 0x00528410 _$E430
 // FUNCTION: STBC 0x00528420 _$E429
-// FUNCTION: STBC 0x00528430 _$E159
-// FUNCTION: STBC 0x00528440 _$E158
-// FUNCTION: STBC 0x00528450 _$E164
-// FUNCTION: STBC 0x00528460 _$E163
+// FUNCTION: STBC 0x00528430 _$E167
+// FUNCTION: STBC 0x00528440 _$E166
+// FUNCTION: STBC 0x00528450 _$E172
+// FUNCTION: STBC 0x00528460 _$E171
 // FUNCTION: STBC 0x00528470 _$E434
 // FUNCTION: STBC 0x00528480 _$E433
 // FUNCTION: STBC 0x00528490 _$E438
@@ -166,20 +170,24 @@
 // FUNCTION: STBC 0x00528570 _$E457
 // FUNCTION: STBC 0x00528580 _$E462
 // FUNCTION: STBC 0x00528590 _$E461
-// FUNCTION: STBC 0x005285a0 _$E169
-// FUNCTION: STBC 0x005285b0 _$E168
+// FUNCTION: STBC 0x005285a0 _$E177
+// FUNCTION: STBC 0x005285b0 _$E176
 // FUNCTION: STBC 0x005285c0 _$E466
 // FUNCTION: STBC 0x005285d0 _$E465
-// FUNCTION: STBC 0x005285e0 _$E174
-// FUNCTION: STBC 0x005285f0 _$E173
-// FUNCTION: STBC 0x00528600 _$E179
-// FUNCTION: STBC 0x00528610 _$E178
+// FUNCTION: STBC 0x005285e0 _$E182
+// FUNCTION: STBC 0x005285f0 _$E181
+// FUNCTION: STBC 0x00528600 _$E187
+// FUNCTION: STBC 0x00528610 _$E186
 // FUNCTION: STBC 0x00528620 _$E470
 // FUNCTION: STBC 0x00528630 _$E469
 // FUNCTION: STBC 0x00528640 _$E475
 // FUNCTION: STBC 0x00528650 _$E474
 // FUNCTION: STBC 0x00528660 _$E252
 // FUNCTION: STBC 0x00528670 _$E251
+
+// Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
+// FUNCTION: STBC 0x00525590 _$E484
+// FUNCTION: STBC 0x005255a0 _$E483
 
 // DATA: STBC 0x008e2ffc
 float DEFAULT_ST_INDENT_HORIZ = 0.003f;
@@ -230,7 +238,7 @@ The object as a menu; NULL when it is none.
 */
 // FUNCTION: STBC 0x00525560
 STMenu *STMenu::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( STMENU_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_ST_MENU ) ) {
 		return (STMenu *)object;
 	}
 	return NULL;
@@ -399,7 +407,7 @@ void STMenu::Layout( void ) {
 		if ( uiHeight != height ) {
 			uiHeight = height;
 			colorScheme = g_kSTMenuColors[height];
-			Unknown5273F0();
+			UpdateStateColors();
 		}
 	}
 	TGPane::Layout();
@@ -412,8 +420,8 @@ STMenu::ForceUpdate
 */
 // FUNCTION: STBC 0x00525ce0
 void STMenu::ForceUpdate( bool layout ) {
-	VirtualSlot113();
-	VirtualSlot114();
+	SizeTitleRow();
+	PlaceTitleRow();
 	if ( layout == true ) {
 		Layout();
 	}
@@ -421,17 +429,17 @@ void STMenu::ForceUpdate( bool layout ) {
 
 /*
 ================
-STMenu::VirtualSlot59
+STMenu::UpdateCompletelyVisible
 
 Updates the menu and resizes its sub pane, or itself without one, to
 the contents.
 ================
 */
 // FUNCTION: STBC 0x00525d10
-void STMenu::VirtualSlot59( void ) {
-	TGPane::VirtualSlot59();
-	VirtualSlot113();
-	VirtualSlot114();
+void STMenu::UpdateCompletelyVisible( void ) {
+	TGPane::UpdateCompletelyVisible();
+	SizeTitleRow();
+	PlaceTitleRow();
 	ResetColorScheme();
 	STSubPane *subPane = STSubPane::Cast( GetSubPane() );
 	if ( subPane != NULL ) {
@@ -460,8 +468,8 @@ void STMenu::InsertChild( int index, TGUIObject *child, float x, float y, bool l
 	}
 	STMenu *menu = STMenu::Cast( child );
 	if ( menu != NULL ) {
-		menu->VirtualSlot113();
-		menu->VirtualSlot114();
+		menu->SizeTitleRow();
+		menu->PlaceTitleRow();
 	}
 	if ( layout ) {
 		Layout();
@@ -578,7 +586,7 @@ as the sub pane wants.
 // PARKED: complete; retail copies the left and top inside each branch and loads the parent before the sub pane size call; the parent local and Set in each branch tried
 TGRect STMenu::GetClientArea( void ) {
 	TGUIObject *titleBar = TGPane::GetNthChild( STMENU_TITLE_BAR );
-	float left = Unknown5260B0();
+	float left = GetItemIndent();
 	TGRect area;
 	float top = titleBar->GetHeight() + DEFAULT_ST_INDENT_VERT;
 	TGPane *parentPane = GetParent();
@@ -606,19 +614,19 @@ float STMenu::GetDesiredHeight( void ) {
 
 /*
 ================
-STMenu::Unknown5260B0
+STMenu::GetItemIndent
 
 A third of the left end cap's width, rounded to whole pixels.
 ================
 */
 // FUNCTION: STBC 0x005260b0
-float STMenu::Unknown5260B0( void ) {
+float STMenu::GetItemIndent( void ) {
 	return TGUIModule::PixelAlignValue( TGPane::GetNthChild( STMENU_LEFT_END_CAP )->GetWidth() / 3.0f );
 }
 
 /*
 ================
-STMenu::VirtualSlot113
+STMenu::SizeTitleRow
 
 Sizes the title row to the name: the end caps and arrows keep their
 artwork's proportions at the name's height plus the indents, the title
@@ -631,7 +639,7 @@ can close.
 */
 // FUNCTION: STBC 0x00526120
 // PARKED: complete; residue is FPU stack scheduling of the height and scale temporaries
-void STMenu::VirtualSlot113( void ) {
+void STMenu::SizeTitleRow( void ) {
 	TGPane *subPane = GetSubPane();
 	TGUIObject *text = TGPane::Cast( TGPane::GetNthChild( STMENU_TITLE_PANE ) )->GetFirstChild();
 	TGIcon *leftEndCap = (TGIcon *)TGPane::GetNthChild( STMENU_LEFT_END_CAP );
@@ -674,7 +682,7 @@ void STMenu::VirtualSlot113( void ) {
 		GetDesiredSize( &size );
 		TGUIObject::Resize( parentWidth, size.y, false );
 		if ( STTopLevelMenu::Cast( this ) == NULL ) {
-			subPane->Resize( GetWidth() - Unknown5260B0(), clientArea.GetHeight(), false );
+			subPane->Resize( GetWidth() - GetItemIndent(), clientArea.GetHeight(), false );
 		} else {
 			subPane->Resize( GetWidth(), clientArea.GetHeight(), false );
 		}
@@ -687,7 +695,7 @@ void STMenu::VirtualSlot113( void ) {
 
 /*
 ================
-STMenu::VirtualSlot114
+STMenu::PlaceTitleRow
 
 Places the title row left to right (end cap, marker, title bar, end
 cap), the name in the title bar, the arrows over the left end cap and
@@ -698,7 +706,7 @@ no arrow; the sub pane shows while the menu is open.
 */
 // FUNCTION: STBC 0x00526480
 // PARKED: complete; residue is FPU scheduling of the title pane and arrow positions (GetRight and GetBottom close the first half)
-void STMenu::VirtualSlot114( void ) {
+void STMenu::PlaceTitleRow( void ) {
 	if ( parent == NULL ) {
 		return;
 	}
@@ -725,7 +733,7 @@ void STMenu::VirtualSlot114( void ) {
 	TGRect clientArea = GetClientArea();
 	// Retail copies the top through fld/fstp into its argument slot and the
 	// left with integer moves: the copy level of this named local (the same in
-	// STMenu::VirtualSlot114 and STTopLevelMenu::VirtualSlot114).
+	// STMenu::PlaceTitleRow and STTopLevelMenu::PlaceTitleRow).
 	float top = clientArea.top;
 	subPane->SetPosition( clientArea.left, top, false );
 	leftEndCap->SetVisible( false );
@@ -771,7 +779,7 @@ void STMenu::Resize( float width, float height, bool layout ) {
 	TGPane *subPane = GetSubPane();
 	if ( subPane != NULL ) {
 		if ( STTopLevelMenu::Cast( this ) == NULL ) {
-			subPane->Resize( width - Unknown5260B0(), subPane->GetHeight(), false );
+			subPane->Resize( width - GetItemIndent(), subPane->GetHeight(), false );
 		} else {
 			subPane->Resize( width, subPane->GetHeight(), false );
 		}
@@ -781,8 +789,8 @@ void STMenu::Resize( float width, float height, bool layout ) {
 		STMenu *menu = STMenu::Cast( child );
 		STButton *button = STButton::Cast( child );
 		if ( menu != NULL ) {
-			menu->VirtualSlot113();
-			menu->VirtualSlot114();
+			menu->SizeTitleRow();
+			menu->PlaceTitleRow();
 		}
 		if ( button != NULL ) {
 			button->Resize( subPane->GetWidth(), button->GetHeight(), false );
@@ -1007,13 +1015,13 @@ void STMenu::Open( bool layout ) {
 		subPane->ResizeToContents( true );
 	}
 	ResizeToContents( true );
-	VirtualSlot113();
-	VirtualSlot114();
+	SizeTitleRow();
+	PlaceTitleRow();
 	for ( int i = 0; i < GetNumChildren(); i++ ) {
 		STMenu *menu = STMenu::Cast( GetNthChild( i ) );
 		if ( menu != NULL ) {
-			menu->VirtualSlot113();
-			menu->VirtualSlot114();
+			menu->SizeTitleRow();
+			menu->PlaceTitleRow();
 		}
 	}
 	STStylizedWindow *window = GetContainingWindow();
@@ -1059,8 +1067,8 @@ void STMenu::Close( bool layout ) {
 		subPane->ResizeToContents( true );
 	}
 	ResizeToContents( true );
-	VirtualSlot113();
-	VirtualSlot114();
+	SizeTitleRow();
+	PlaceTitleRow();
 	if ( layout ) {
 		STStylizedWindow *window = GetContainingWindow();
 		if ( window != NULL ) {
@@ -1084,7 +1092,7 @@ void STMenu::SetSelected( bool layout ) {
 		return;
 	}
 	TGWindow::SetSelected( false );
-	Unknown5273F0();
+	UpdateStateColors();
 	if ( layout == true ) {
 		Layout();
 	}
@@ -1098,7 +1106,7 @@ STMenu::SetNotSelected
 // FUNCTION: STBC 0x00526e80
 void STMenu::SetNotSelected( bool layout ) {
 	TGWindow::SetNotSelected( false );
-	Unknown5273F0();
+	UpdateStateColors();
 	if ( layout == true ) {
 		Layout();
 	}
@@ -1113,7 +1121,7 @@ STMenu::SetHighlighted
 void STMenu::SetHighlighted( bool layout ) {
 	if ( !IsHighlighted() ) {
 		TGWindow::SetHighlighted( false );
-		Unknown5273F0();
+		UpdateStateColors();
 		g_kInterfaceModule.playClickSound = true;
 	}
 }
@@ -1127,7 +1135,7 @@ STMenu::SetNotHighlighted
 void STMenu::SetNotHighlighted( bool layout ) {
 	if ( IsHighlighted() ) {
 		TGWindow::SetNotHighlighted( false );
-		Unknown5273F0();
+		UpdateStateColors();
 	}
 }
 
@@ -1142,7 +1150,7 @@ void STMenu::SetEnabled( bool layout ) {
 		return;
 	}
 	TGWindow::SetEnabled( false );
-	Unknown5273F0();
+	UpdateStateColors();
 	if ( layout ) {
 		Layout();
 	}
@@ -1164,7 +1172,7 @@ void STMenu::SetDisabled( bool layout ) {
 		g_kRootWindow.ReleaseMouse( this );
 	}
 	TGWindow::SetDisabled( false );
-	Unknown5273F0();
+	UpdateStateColors();
 	if ( layout ) {
 		Layout();
 	}
@@ -1230,7 +1238,7 @@ STMenu::SetFocus
 // FUNCTION: STBC 0x00527070
 void STMenu::SetFocus( TGUIObject *child, bool layout ) {
 	TGWindow::SetFocus( child, false );
-	VirtualSlot114();
+	PlaceTitleRow();
 	if ( layout == true ) {
 		Layout();
 	}

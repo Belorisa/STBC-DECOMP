@@ -19,7 +19,7 @@
 #include "NiSwitchNode.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007fe190 _$E34
+// FUNCTION: STBC 0x007fe190 _$E41
 // FUNCTION: STBC 0x007fe1a0 _$E45
 // FUNCTION: STBC 0x007fe1b0 _$E49
 // FUNCTION: STBC 0x007fe1c0 _$E53
@@ -40,10 +40,10 @@ const NiRTTI NiFogProperty::rtti( "NiFogProperty", &NiProperty::rtti );
 
 /*
 ================
-NiFogProperty::Register
+NiFogProperty::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7FD8D0 ?Register@NiFogProperty@@SAHXZ
+// FUNCTION: STBC 0x7FD8D0 ?RegisterLoader@NiFogProperty@@SAHXZ
 NiImplementRegister( NiFogProperty )
 
 // FUNCTION: STBC 0x007fda20 _$E226
@@ -54,23 +54,23 @@ NiPointer<NiFogProperty> NiFogProperty::defaultProperty;
 /*
 ===============================================================================
 
-	NiFogPropertyInit (name invented)
+	_NiFogPropertyInit (DamageTool.exe's name)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
 
 ===============================================================================
 */
-class NiFogPropertyInit {
+class _NiFogPropertyInit {
 public:
-	// FUNCTION: STBC 0x7FDAA0 ??0NiFogPropertyInit@@QAE@XZ
-	NiFogPropertyInit() { NiFogProperty::defaultProperty = new NiFogProperty; }
-	~NiFogPropertyInit() { NiFogProperty::defaultProperty = 0; }
+	// FUNCTION: STBC 0x7FDAA0 ??0_NiFogPropertyInit@@QAE@XZ
+	_NiFogPropertyInit() { NiFogProperty::defaultProperty = new NiFogProperty; }
+	~_NiFogPropertyInit() { NiFogProperty::defaultProperty = 0; }
 };
 
 // FUNCTION: STBC 0x007fda80 _$E231
 // FUNCTION: STBC 0x007fdb60 _$E229
-static NiFogPropertyInit init;
+static _NiFogPropertyInit init;
 
 /*
 ================
@@ -98,16 +98,16 @@ void NiFogProperty::CopyMembers( NiFogProperty *dest ) {
 
 /*
 ================
-NiFogProperty::CreateObject
+NiFogProperty::CreateFromStream
 
 Creates the property and loads it, with a record for NiObjectNET's link
 IDs.
 ================
 */
 // FUNCTION: STBC 0x7FDC70
-void NiFogProperty::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiFogProperty::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiFogProperty *fog = new NiFogProperty;
-	stream.SetLoadRecord( new NiFogPropertyLoadRecord );
+	stream.SetLoadRecord( new NiFogProperty::LinkRecord );
 	fog->LoadBinary( stream );
 	object = fog;
 }

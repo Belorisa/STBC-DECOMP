@@ -7,23 +7,23 @@
 #include "NiTriStrip.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080e280 _$E37
+// FUNCTION: STBC 0x0080e280 _$E44
 // FUNCTION: STBC 0x0080e290 _$E52
 // FUNCTION: STBC 0x0080e2a0 _$E56
 // FUNCTION: STBC 0x0080e2b0 _$E60
 // FUNCTION: STBC 0x0080e2c0 _$E64
-// FUNCTION: STBC 0x0080e2d0 _$E181
-// FUNCTION: STBC 0x0080e2e0 _$E41
-// FUNCTION: STBC 0x0080e2f0 _$E123
-// FUNCTION: STBC 0x0080e300 _$E136
-// FUNCTION: STBC 0x0080e310 _$E186
+// FUNCTION: STBC 0x0080e2d0 _$E79
+// FUNCTION: STBC 0x0080e2e0 _$E48
+// FUNCTION: STBC 0x0080e2f0 _$E86
+// FUNCTION: STBC 0x0080e300 _$E99
+// FUNCTION: STBC 0x0080e310 _$E104
 // FUNCTION: STBC 0x0080e320 _$E191
 // FUNCTION: STBC 0x0080e330 _$E195
 // FUNCTION: STBC 0x0080e340 _$E199
 // FUNCTION: STBC 0x0080e350 _$E206
 // FUNCTION: STBC 0x0080e360 _$E214
-// FUNCTION: STBC 0x0080e370 _$E221
-// FUNCTION: STBC 0x0080e380 _$E225
+// FUNCTION: STBC 0x0080e370 _$E218
+// FUNCTION: STBC 0x0080e380 _$E222
 // FUNCTION: STBC 0x0080e390 _$E229
 // FUNCTION: STBC 0x0080e3a0 _$E233
 // FUNCTION: STBC 0x0080e3f0 _$E237
@@ -42,10 +42,10 @@ const NiRTTI NiTriStrip::rtti( "NiTriStrip", &NiTriBasedGeom::rtti );
 
 /*
 ================
-NiTriStrip::Register
+NiTriStrip::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x80DA40 ?Register@NiTriStrip@@SAHXZ
+// FUNCTION: STBC 0x80DA40 ?RegisterLoader@NiTriStrip@@SAHXZ
 NiImplementRegister( NiTriStrip )
 
 /*
@@ -129,10 +129,10 @@ Draws the strip unless the camera's sorter takes it, and counts it.
 void NiTriStrip::Display( NiCamera *camera ) {
 	NiRender *renderer = camera->GetRenderer();
 	assert( renderer );
-	if ( !renderer->RegisterObject( this ) ) {
-		camera->UpdateActivePlanes();
-		renderer->VirtualSlot42( worldTranslate, worldRotate, worldScale );
-		renderer->VirtualSlot47( NiSmartPointerCast( NiTriStripData, modelData ), GetWorldBound() );
+	if ( !renderer->SortObject( this ) ) {
+		camera->UpdateRenderClipPlanes();
+		renderer->SetModelTransform( worldTranslate, worldRotate, worldScale );
+		renderer->RenderTristrip( NiSmartPointerCast( NiTriStripData, modelData ), GetWorldBound() );
 		shapesDrawn++;
 		trianglesDrawn += GetActiveTriangleCount();
 		verticesDrawn += GetActiveVertexCount();
@@ -141,7 +141,7 @@ void NiTriStrip::Display( NiCamera *camera ) {
 
 /*
 ================
-NiTriStrip::VirtualSlot23
+NiTriStrip::CreateOBB
 
 Builds the bounding box tree once, from a triangle list spelled out of the
 strip: the triangles of the whole strip, every other one wound the other
@@ -152,7 +152,7 @@ NiTriBasedGeom's accessors, as the SDK's debug NetImmerse 3.1 reads them
 ================
 */
 // FUNCTION: STBC 0x80DDE0
-void NiTriStrip::VirtualSlot23( int unknown ) {
+void NiTriStrip::CreateOBB( int unknown ) {
 	unsigned short triangleCount = GetVertexCount() - 2;
 	unsigned short listSize = 3 * triangleCount;
 	unsigned short *triList = new unsigned short[listSize];
@@ -200,15 +200,15 @@ void NiTriStrip::CopyMembers( NiTriStrip *dest ) {
 
 /*
 ================
-NiTriStrip::CreateObject
+NiTriStrip::CreateFromStream
 
 Creates the strip and loads it.
 ================
 */
 // FUNCTION: STBC 0x80DF90
-void NiTriStrip::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiTriStrip::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiTriStrip *strip = new NiTriStrip;
-	stream.SetLoadRecord( new NiTriStripLoadRecord );
+	stream.SetLoadRecord( new NiTriStrip::LinkRecord );
 	strip->LoadBinary( stream );
 	object = strip;
 }
@@ -276,13 +276,13 @@ void NiTriStrip::GetViewerStrings( NiTArray<char *> *strings ) {
 
 /*
 ================
-NiTriStrip::GetTriangleIndices
+NiTriStrip::GetPickInfo
 
 The strip's next three vertices, the odd triangles wound the other way.
 ================
 */
 // FUNCTION: STBC 0x80E400
-void NiTriStrip::GetTriangleIndices( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 ) const {
+void NiTriStrip::GetPickInfo( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 ) {
 	index0 = index;
 	if ( index % 2 == 0 ) {
 		index1 = index + 1;

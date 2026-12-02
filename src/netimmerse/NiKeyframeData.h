@@ -11,7 +11,7 @@
 	0x28; NiKeyframeController (0x792FF0) reads each group as a count, an
 	array of keys and a key type, and tests the rotation type against 4
 	(Euler angles, whose first key holds three float-key groups). Its
-	CreateObject (0x792260) allocates 0x2C bytes for it and hands the stream
+	CreateFromStream (0x792260) allocates 0x2C bytes for it and hands the stream
 	a record under the vtable 0x898198. The three Replace functions
 	(0x792080, 0x7920F0, 0x792170) are called by NiKeyframeController and
 	game code. The NiRTTI is named "NiKeyframeData"; the viewer strings
@@ -30,21 +30,21 @@
 #include "NiRotKey.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiKeyframeDataLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a vtable
-of its own (0x898198). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x007922F0 ??_GNiKeyframeDataLoadRecord@@UAEPAXI@Z
-class NiKeyframeDataLoadRecord : public NiObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x00792AA0 ??_GNiKeyframeData@@UAEPAXI@Z
 class NiKeyframeData : public NiObject {
 public:
+	/*
+	================
+	NiKeyframeData::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a vtable
+	of its own (0x898198). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x007922F0 ??_GLinkRecord@NiKeyframeData@@UAEPAXI@Z
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x00792A90 ?GetRTTI@NiKeyframeData@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -97,8 +97,8 @@ public:
 	static void				DeleteRotKeys( NiRotKey **keys, unsigned int numKeys, NiRotKey::KeyType keyType );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

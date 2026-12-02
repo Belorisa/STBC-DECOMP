@@ -23,7 +23,7 @@ operator new
 */
 // FUNCTION: STBC 0x00718cb0 ??2@YAPAXI@Z
 void *operator new( size_t size ) {
-	return g_kPoolManager.Unknown717840( size, TGMEMORY_FILE, TGMEMORY_LINE );
+	return g_kPoolManager.Malloc( size, TGMEMORY_FILE, TGMEMORY_LINE );
 }
 
 /*
@@ -33,7 +33,7 @@ operator delete
 */
 // FUNCTION: STBC 0x00718cf0 ??3@YAXPAX@Z
 void operator delete( void *block ) {
-	g_kPoolManager.Unknown717960( block );
+	g_kPoolManager.Free( block );
 }
 
 /*
@@ -56,7 +56,7 @@ The C malloc of the pool manager, with the caller's file and line.
 */
 // FUNCTION: STBC 0x00718d00
 void *Unknown718D00( size_t size, const char *file, int line ) {
-	return g_kPoolManager.Unknown717840( size, file, line );
+	return g_kPoolManager.Malloc( size, file, line );
 }
 
 /*
@@ -68,7 +68,7 @@ The C calloc of the pool manager, with the caller's file and line.
 */
 // FUNCTION: STBC 0x00718d20
 void *Unknown718D20( size_t count, size_t size, const char *file, int line ) {
-	return g_kPoolManager.Unknown717920( count, size, file, line );
+	return g_kPoolManager.Calloc( count, size, file, line );
 }
 
 /*
@@ -80,7 +80,7 @@ The C realloc of the pool manager, with the caller's file and line.
 */
 // FUNCTION: STBC 0x00718d40
 void *Unknown718D40( void *block, size_t size, const char *file, int line ) {
-	return g_kPoolManager.Unknown7179C0( block, size, file, line );
+	return g_kPoolManager.Realloc( block, size, file, line );
 }
 
 /*
@@ -92,7 +92,7 @@ The C malloc of the pool manager.
 */
 // FUNCTION: STBC 0x00718d60
 void *Unknown718D60( size_t size ) {
-	return g_kPoolManager.Unknown717840( size, "UNKNOWN C malloc()", 0 );
+	return g_kPoolManager.Malloc( size, "UNKNOWN C malloc()", 0 );
 }
 
 /*
@@ -104,7 +104,7 @@ The C calloc of the pool manager.
 */
 // FUNCTION: STBC 0x00718d80
 void *Unknown718D80( size_t count, size_t size ) {
-	return g_kPoolManager.Unknown717920( count, size, "UNKNOWN C calloc()", 0 );
+	return g_kPoolManager.Calloc( count, size, "UNKNOWN C calloc()", 0 );
 }
 
 /*
@@ -116,7 +116,7 @@ The C realloc of the pool manager.
 */
 // FUNCTION: STBC 0x00718da0
 void *Unknown718DA0( void *block, size_t size ) {
-	return g_kPoolManager.Unknown7179C0( block, size, "UNKNOWN C realloc()", 0 );
+	return g_kPoolManager.Realloc( block, size, "UNKNOWN C realloc()", 0 );
 }
 
 /*
@@ -128,5 +128,5 @@ The C free of the pool manager.
 */
 // FUNCTION: STBC 0x00718dc0
 void Unknown718DC0( void *block ) {
-	g_kPoolManager.Unknown717960( block );
+	g_kPoolManager.Free( block );
 }

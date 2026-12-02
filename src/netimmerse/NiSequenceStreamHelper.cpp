@@ -10,8 +10,8 @@
 #include "NiRollController.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007b4770 _$E215
-// FUNCTION: STBC 0x007b4790 _$E214
+// FUNCTION: STBC 0x007b4770 _$E113
+// FUNCTION: STBC 0x007b4790 _$E112
 // FUNCTION: STBC 0x007b47a0 _$E17
 // FUNCTION: STBC 0x007b47b0 _$E14
 // FUNCTION: STBC 0x007b47c0 _$E16
@@ -22,8 +22,8 @@
 // FUNCTION: STBC 0x007b4810 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007b4820 _$E30
-// FUNCTION: STBC 0x007b4830 _$E29
+// FUNCTION: STBC 0x007b4820 _$E37
+// FUNCTION: STBC 0x007b4830 _$E36
 // FUNCTION: STBC 0x007b4840 _$E41
 // FUNCTION: STBC 0x007b4850 _$E40
 // FUNCTION: STBC 0x007b4860 _$E45
@@ -33,30 +33,30 @@
 // FUNCTION: STBC 0x007b48e0 _$E53
 // FUNCTION: STBC 0x007b48f0 _$E52
 
-// FUNCTION: STBC 0x007b44a0 _$E208
-// FUNCTION: STBC 0x007b44b0 _$E204
-// FUNCTION: STBC 0x007b44d0 _$E207
-// FUNCTION: STBC 0x007b44e0 _$E205
+// FUNCTION: STBC 0x007b44a0 _$E106
+// FUNCTION: STBC 0x007b44b0 _$E102
+// FUNCTION: STBC 0x007b44d0 _$E105
+// FUNCTION: STBC 0x007b44e0 _$E103
 // DATA: STBC 0x9A0808 ?rtti@NiSequenceStreamHelper@@2VNiRTTI@@B
 const NiRTTI NiSequenceStreamHelper::rtti( "NiSequenceStreamHelper", &NiObjectNET::rtti );
 
 /*
 ================
-NiSequenceStreamHelper::Register
+NiSequenceStreamHelper::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7B4500 ?Register@NiSequenceStreamHelper@@SAHXZ
+// FUNCTION: STBC 0x7B4500 ?RegisterLoader@NiSequenceStreamHelper@@SAHXZ
 NiImplementRegister( NiSequenceStreamHelper )
 
 /*
 ================
-NiSequenceStreamHelper::CreateObject
+NiSequenceStreamHelper::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7B4650
-void NiSequenceStreamHelper::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiSequenceStreamHelper::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiSequenceStreamHelper *helper = new NiSequenceStreamHelper;
-	stream.SetLoadRecord( new NiSequenceStreamHelperLoadRecord );
+	stream.SetLoadRecord( new NiSequenceStreamHelper::LinkRecord );
 	helper->LoadBinary( stream );
 	object = helper;
 }

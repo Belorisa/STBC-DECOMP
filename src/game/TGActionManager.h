@@ -18,7 +18,7 @@
 	slots); GetObjType returns 0x702. The records are 8 bytes, the action
 	and its name, kept in ascending order of the action pointer: FindAction
 	(0x6FF040) and RemoveAction (0x6FF170) binary-search them and AddAction
-	(0x6FF090) inserts with the doubling and memmove of SortedArray. The
+	(0x6FF090) inserts with the doubling and memmove of TGSortedList. The
 	destructor (0x6FD010) deletes the records and their names.
 
 	Names: TGActionManager, SkipEvents, RegisterAction and KillActions are
@@ -36,7 +36,7 @@
 #include <string.h>
 
 #include "TGEventHandlerObject.h"
-#include "SortedArray.h"
+#include "TGSortedList.h"
 
 class TGAction;
 class TGAnimNode;
@@ -45,7 +45,7 @@ class TGSequence;
 class TGStream;
 
 // GetObjType's value for a TGActionManager.
-#define TGACTIONMANAGER_TYPE			0x702
+#define CT_TG_ACTION_MANAGER			0x702
 
 // The events the manager handles: an action's end and skip (the App
 // constants of those names), and a sequence's start of an action, now or
@@ -65,7 +65,7 @@ class TGStream;
 
 // GetObjType's value for a TGSoundAction (its IsTypeOf at 0x6FD520):
 // sounds are not restarted after a load.
-#define TGSOUNDACTION_TYPE				0x70C
+#define CT_TG_SOUND_ACTION				0x70C
 
 /*
 ================
@@ -80,7 +80,7 @@ public:
 					TGActionRecord( TGAction *action_ ) { name = NULL; action = action_; }
 					~TGActionRecord( void ) { if ( name != NULL ) { delete [] name; } }
 
-	// SortedArray's ordering: by the action's address.
+	// TGSortedList's ordering: by the action's address.
 	int				CompareKey( TGAction *key ) { return (int)action - (int)key; }
 	int				Compare( TGActionRecord *other ) { return (int)action - (int)other->action; }
 
@@ -113,10 +113,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006fcf50 ?GetObjType@TGActionManager@@UAEHXZ
-	virtual int		GetObjType( void ) { return TGACTIONMANAGER_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_ACTION_MANAGER; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x006fcfa0 ?GetClassName@TGActionManager@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "TGActionManager"; }
 	// FUNCTION: STBC 0x006fcfb0 ?GetSwigTypeName@TGActionManager@@UAEPADXZ
@@ -173,7 +173,7 @@ public:
 	void			PlaySequenceActionDelayedHandler( TGEvent *event );
 
 protected:
-	SortedArray<TGActionRecord, TGAction *>	actions;	// 0x14 the live actions, by address
+	TGSortedList<TGActionRecord, TGAction *>	actions;	// 0x14 the live actions, by address
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
@@ -187,7 +187,7 @@ TGActionManager::IsTypeOf
 */
 // FUNCTION: STBC 0x006fcf60 ?IsTypeOf@TGActionManager@@UAE_NH@Z
 inline bool TGActionManager::IsTypeOf( int type ) {
-	if ( type == TGACTIONMANAGER_TYPE ) {
+	if ( type == CT_TG_ACTION_MANAGER ) {
 		return true;
 	}
 	return TGEventHandlerObject::IsTypeOf( type );

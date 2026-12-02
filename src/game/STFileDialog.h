@@ -27,7 +27,7 @@ class STStylizedWindow;
 class TGEventHandlerTable;
 
 // GetObjType's value for an STFileDialog (the SWIG constant CT_ST_FILE_DIALOG).
-#define STFILEDIALOG_TYPE		0x80E7
+#define CT_ST_FILE_DIALOG		0x80E7
 
 // Sent by a file button when it is chosen (the SWIG constant ET_ST_FILE_DIALOG_FILE_CHOSEN).
 #define ET_ST_FILE_DIALOG_FILE_CHOSEN	0x80009A
@@ -48,7 +48,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0051f630 ?GetObjType@STFileDialog@@UAEHXZ @game/STFileDialog
-	virtual int		GetObjType( void ) { return STFILEDIALOG_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_FILE_DIALOG; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x0051f6a0 ?GetClassName@STFileDialog@@UAEPADXZ @game/STFileDialog
 	virtual char *	GetClassName( void ) { return "STFileDialog"; }
@@ -90,7 +90,7 @@ STFileDialog::IsTypeOf
 */
 // FUNCTION: STBC 0x0051f640 @game/STFileDialog
 inline bool STFileDialog::IsTypeOf( int type ) {
-	if ( type == STFILEDIALOG_TYPE ) {
+	if ( type == CT_ST_FILE_DIALOG ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );

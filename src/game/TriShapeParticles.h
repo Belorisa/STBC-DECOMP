@@ -93,7 +93,7 @@ public:
 	virtual NiObject *		CreateClone();
 
 	// builds the quads for the camera before the base's pass
-	virtual void			VirtualSlot35( NiCamera *camera );
+	virtual void			OnPreDisplay( NiCamera *camera );
 	// the model bound is taken over the particles' positions
 	virtual void			UpdateWorldBound();
 

@@ -45,9 +45,9 @@ unsigned int NiStream::linkIDHashSize = 32768;
 static char topLevelObjectMarker[] = "Top Level Object";
 static char endOfFileMarker[] = "End Of File";
 
-// the bytes a LoadStep reads by default (name invented). It and headerSize
+// the bytes a LoadChunk reads by default (name invented). It and headerSize
 // are the unit's own, not NiStream statics: a static data member added to
-// NiStream changes VC6's code for NiTriStrips::GetTriangleIndices.
+// NiStream changes VC6's code for NiTriStrips::GetPickInfo.
 static unsigned int defaultChunkSize = 1024;
 // The two hash constants are one declaration: retail initialises both in one
 // function (0x816BB0), which VC6 emits per declaration.
@@ -122,9 +122,10 @@ NiStream::NiStream() : linkIDs( 1024, 1024 ) {
 	loadBufferRead = 0;
 	loadBufferLeft = 0;
 	loadState = LOAD_DONE;
-	loadBuffer = 0;
-	linkIDTable = new NiLinkIDItem *[linkIDHashSize];
-	memset( linkIDTable, 0, linkIDHashSize * sizeof( NiLinkIDItem * ) );
+	buffer = 0;
+	hash = new NiLinkIDItem *[linkIDHashSize];
+	assert( hash );
+	memset( hash, 0, linkIDHashSize * sizeof( NiLinkIDItem * ) );
 	linkIDCount = 0;
 	unknown3C = false;
 	fileName = 0;
@@ -148,9 +149,9 @@ NiStream::~NiStream() {
 	delete istr;
 	delete ostr;
 	RemoveAllObjects();
-	RemoveAllLinkIDs();
-	delete [] linkIDTable;
-	delete [] loadBuffer;
+	RemoveAllHashObjects();
+	delete [] hash;
+	delete [] buffer;
 	delete [] fileName;
 	if ( unknown6C ) {
 		delete unknown70;
@@ -222,13 +223,13 @@ void NiStream::RemoveAllObjects() {
 
 /*
 ================
-NiStream::Unknown8170F0
+NiStream::IsTopLevelObject
 
 Whether the object is one of the top-level objects.
 ================
 */
 // FUNCTION: STBC 0x8170F0
-bool NiStream::Unknown8170F0( NiObject *object ) {
+bool NiStream::IsTopLevelObject( NiObject *object ) {
 	for ( unsigned int i = 0; i < topObjects.GetSize(); i++ ) {
 		if ( object == topObjects.GetAt( i ) ) {
 			return true;
@@ -239,75 +240,82 @@ bool NiStream::Unknown8170F0( NiObject *object ) {
 
 /*
 ================
-NiStream::LinkIDToHashIndex
+NiStream::HashFunction
 ================
 */
 // FUNCTION: STBC 0x817120
-unsigned int NiStream::LinkIDToHashIndex( unsigned int linkID ) {
+unsigned int NiStream::HashFunction( unsigned int linkID ) {
 	double fraction = fmod( linkID * linkIDHashMultiplier, 1.0 );
 	return (unsigned int)floor( fraction * linkIDHashScale );
 }
 
 /*
 ================
-NiStream::InsertObject
+NiStream::InsertHashObject
 
 Enters an object under its link ID, with the current load record; false
 when the link ID is already in the map.
 ================
 */
-// FUNCTION: STBC 0x817170 ?InsertObject@NiStream@@QAE_NIPAVNiObject@@@Z
-bool NiStream::InsertObject( unsigned int linkID, NiObject *object ) {
-	unsigned int index = LinkIDToHashIndex( linkID );
+// FUNCTION: STBC 0x817170 ?InsertHashObject@NiStream@@QAE_NIPAVNiObject@@@Z
+bool NiStream::InsertHashObject( unsigned int linkID, NiObject *object ) {
+	assert( object );
+	unsigned int index = HashFunction( linkID );
 	NiLinkIDItem *item;
-	for ( item = linkIDTable[index]; item; item = item->next ) {
+	for ( item = hash[index]; item; item = item->next ) {
 		if ( linkID == item->linkID ) {
 			return false;
 		}
 	}
 
 	item = new NiLinkIDItem;
+	assert( item );
 	item->linkID = linkID;
 	item->object = object;
 	item->record = loadRecord;
 	item->unknown0C = false;
-	item->next = linkIDTable[index];
-	linkIDTable[index] = item;
+	item->next = hash[index];
+	hash[index] = item;
 	linkIDCount++;
 	return true;
 }
 
 /*
 ================
-NiStream::SetObjectFromLinkID
+NiStream::ChangeHashObject
 
 Replaces the object entered under linkID, which must be in the map.
 ================
 */
 // FUNCTION: STBC 0x817220
-void NiStream::SetObjectFromLinkID( unsigned int linkID, NiObject *object ) {
-	NiLinkIDItem *item = linkIDTable[LinkIDToHashIndex( linkID )];
-	while ( linkID != item->linkID ) {
-		item = item->next;
+void NiStream::ChangeHashObject( unsigned int linkID, NiObject *object ) {
+	assert( object );
+	// (uiIndex: name invented; fits the /Od frame order; pItem is the debug copy's assert text)
+	unsigned int uiIndex = HashFunction( linkID );
+	NiLinkIDItem *pItem = hash[uiIndex];
+	assert( pItem );
+	while ( linkID != pItem->linkID ) {
+		pItem = pItem->next;
+		assert( pItem );
 	}
-	item->object = object;
+	pItem->object = object;
 }
 
 /*
 ================
-NiStream::RemoveAllLinkIDs
+NiStream::RemoveAllHashObjects
 
 Empties the link ID map, deleting the items' load records.
 ================
 */
 // FUNCTION: STBC 0x8172A0
-void NiStream::RemoveAllLinkIDs() {
+void NiStream::RemoveAllHashObjects() {
 	for ( unsigned int i = 0; i < linkIDHashSize; i++ ) {
-		while ( linkIDTable[i] ) {
-			NiLinkIDItem *next = linkIDTable[i]->next;
-			delete linkIDTable[i]->record;
-			delete linkIDTable[i];
-			linkIDTable[i] = next;
+		while ( hash[i] ) {
+			NiLinkIDItem *next = hash[i]->next;
+			delete hash[i]->record;
+			delete hash[i];
+			hash[i] = next;
 		}
 	}
 	linkIDCount = 0;
@@ -315,7 +323,7 @@ void NiStream::RemoveAllLinkIDs() {
 
 /*
 ================
-NiStream::GetLinkedObjectAt
+NiStream::GetLinkObject
 
 The object at index in the stream order, found through its link ID; makes
 its load record current. The object must be in the map (the debug copy's
@@ -323,10 +331,10 @@ assert( pItem ), AnimOnly.exe 0x419DCB, NiStream.cpp).
 ================
 */
 // FUNCTION: STBC 0x817320
-NiObject *NiStream::GetLinkedObjectAt( unsigned int index ) {
+NiObject *NiStream::GetLinkObject( unsigned int index ) {
 	unsigned int linkID = (unsigned int)linkIDs.GetAt( index );
-	unsigned int hashIndex = LinkIDToHashIndex( linkID );
-	NiLinkIDItem *item = linkIDTable[hashIndex];
+	unsigned int hashIndex = HashFunction( linkID );
+	NiLinkIDItem *item = hash[hashIndex];
 	while ( item && item->linkID != linkID ) {
 		item = item->next;
 	}
@@ -344,7 +352,7 @@ The loaded object saved under linkID; NULL when there is none.
 */
 // FUNCTION: STBC 0x8173A0
 NiObject *NiStream::GetObjectFromLinkID( unsigned int linkID ) {
-	for ( NiLinkIDItem *item = linkIDTable[LinkIDToHashIndex( linkID )]; item; item = item->next ) {
+	for ( NiLinkIDItem *item = hash[HashFunction( linkID )]; item; item = item->next ) {
 		if ( linkID == item->linkID ) {
 			return item->object;
 		}
@@ -434,7 +442,7 @@ bool NiStream::LoadStream() {
 	NiObject *object;
 	while ( true ) {
 		char *name;
-		Unknown818A60( name );
+		LoadInitialString( name );
 		if ( strcmp( name, endOfFileMarker ) == 0 ) {
 			delete [] name;
 			break;
@@ -443,7 +451,7 @@ bool NiStream::LoadStream() {
 		bool topLevel = strcmp( name, topLevelObjectMarker ) == 0;
 		if ( topLevel ) {
 			delete [] name;
-			Unknown818A60( name );
+			LoadInitialString( name );
 		}
 		strcpy( lastClassName, name );
 
@@ -475,18 +483,18 @@ bool NiStream::LoadStream() {
 
 	unsigned int i;
 	for ( i = 0; i < linkIDs.GetSize(); i++ ) {
-		object = GetLinkedObjectAt( i );
+		object = GetLinkObject( i );
 		object->LinkObject( *this );
 	}
 	for ( i = 0; i < linkIDs.GetSize(); i++ ) {
-		object = GetLinkedObjectAt( i );
-		object->VirtualSlot11();
+		object = GetLinkObject( i );
+		object->PostLinkObject();
 	}
 	if ( unknown3C ) {
-		bool successful = Unknown818CB0();
+		bool successful = DebugLoadSuccessful();
 		assert( successful );
 	}
-	RemoveAllLinkIDs();
+	RemoveAllHashObjects();
 	loadRecord = 0;
 	return true;
 }
@@ -502,7 +510,7 @@ bool NiStream::Load( const char *file ) {
 		delete [] fileName;
 		fileName = new char[strlen( file ) + 1];
 		strcpy( fileName, file );
-		NiFile::StandardizeFilePath( &fileName );
+		NiStandardizeFilePath( fileName );
 	}
 
 	istr = new NiFile( fileName, NiFile::READ_ONLY, FILE_BUFFER_SIZE );
@@ -579,14 +587,14 @@ bool NiStream::SaveStream() {
 
 	for ( i = 0; i < linkIDs.GetSize(); i++ ) {
 		object = linkIDs.GetAt( i );
-		if ( Unknown8170F0( object ) ) {
+		if ( IsTopLevelObject( object ) ) {
 			SaveCString( topLevelObjectMarker );
 		}
 		object->SaveBinary( *this );
 	}
 	SaveCString( endOfFileMarker );
 
-	RemoveAllLinkIDs();
+	RemoveAllHashObjects();
 	return true;
 }
 
@@ -601,7 +609,7 @@ bool NiStream::Save( const char *file ) {
 		delete [] fileName;
 		fileName = new char[strlen( file ) + 1];
 		strcpy( fileName, file );
-		NiFile::StandardizeFilePath( &fileName );
+		NiStandardizeFilePath( fileName );
 	}
 
 	ostr = new NiFile( fileName, NiFile::WRITE_ONLY, FILE_BUFFER_SIZE );
@@ -643,23 +651,23 @@ bool NiStream::Save( char *&buffer, int &size ) {
 
 /*
 ================
-NiStream::BeginLoad
+NiStream::IncrementalLoad
 
 Opens the file, reads its header and sets up the memory copy of the rest
-for LoadStep to fill.
+for LoadChunk to fill.
 ================
 */
 // FUNCTION: STBC 0x817F80
-bool NiStream::BeginLoad( const char *file ) {
+bool NiStream::IncrementalLoad( const char *file ) {
 	if ( !file ) {
 		return false;
 	}
 	delete [] fileName;
 	fileName = new char[strlen( file ) + 1];
 	strcpy( fileName, file );
-	NiFile::StandardizeFilePath( &fileName );
+	NiStandardizeFilePath( fileName );
 
-	unsigned int fileSize = NiFile::GetFileSize( fileName );
+	unsigned int fileSize = NiGetFileSize( fileName );
 	if ( !fileSize ) {
 		return false;
 	}
@@ -686,7 +694,8 @@ bool NiStream::BeginLoad( const char *file ) {
 	if ( fileVersion[3] == '0' ) {
 		loadBufferSize++;
 	}
-	loadBuffer = new char[loadBufferSize];
+	buffer = new char[loadBufferSize];
+	assert( buffer );
 	loadBufferLeft = loadBufferSize;
 	loadBufferRead = 0;
 	creatingObjects = false;
@@ -696,22 +705,22 @@ bool NiStream::BeginLoad( const char *file ) {
 
 /*
 ================
-NiStream::LoadNextObject
+NiStream::IncrementalLoadObject
 
 As LoadStream's loop, for one object.
 
 Quirk: a class without a creation function is not caught.
 
-The class names are read through Unknown818A60, as the SDK's debug
+The class names are read through LoadInitialString, as the SDK's debug
 NetImmerse 3.1 reads them here and in LoadStream (AnimOnly.exe 0x41AD44,
 0x41A10E).
 ================
 */
 // FUNCTION: STBC 0x818150
-bool NiStream::LoadNextObject() {
+bool NiStream::IncrementalLoadObject() {
 	if ( creatingObjects ) {
 		char *pName;	// (name invented; fits the /Od frame order)
-		Unknown818A60( pName );
+		LoadInitialString( pName );
 		if ( strcmp( pName, endOfFileMarker ) == 0 ) {
 			delete [] pName;
 			creatingObjects = false;
@@ -723,7 +732,7 @@ bool NiStream::LoadNextObject() {
 		bool bTopLevel = strcmp( pName, topLevelObjectMarker ) == 0;	// (name invented; fits the /Od frame order)
 		if ( bTopLevel ) {
 			delete [] pName;
-			Unknown818A60( pName );
+			LoadInitialString( pName );
 		}
 		strcpy( lastClassName, pName );
 
@@ -743,25 +752,25 @@ bool NiStream::LoadNextObject() {
 
 /*
 ================
-NiStream::LinkNextObject
+NiStream::IncrementalLinkObject
 
 After the last object, lets every object finish, empties the link ID map
 and closes the memory copy.
 ================
 */
 // FUNCTION: STBC 0x8183D0
-bool NiStream::LinkNextObject() {
+bool NiStream::IncrementalLinkObject() {
 	if ( linkingObjects ) {
-		NiObject *object = GetLinkedObjectAt( linkIndex );
+		NiObject *object = GetLinkObject( linkIndex );
 		object->LinkObject( *this );
 		linkIndex++;
 		if ( linkIndex >= linkIDs.GetSize() ) {
 			for ( unsigned int i = 0; i < linkIDs.GetSize(); i++ ) {
-				object = GetLinkedObjectAt( i );
-				object->VirtualSlot11();
+				object = GetLinkObject( i );
+				object->PostLinkObject();
 			}
 			linkingObjects = false;
-			RemoveAllLinkIDs();
+			RemoveAllHashObjects();
 			delete istr;
 			istr = 0;
 		}
@@ -771,13 +780,13 @@ bool NiStream::LinkNextObject() {
 
 /*
 ================
-NiStream::LoadStep
+NiStream::LoadChunk
 
 Reading the file ends by putting the memory copy behind the input stream.
 ================
 */
 // FUNCTION: STBC 0x818560
-NiStream::LoadState NiStream::LoadStep( unsigned int bytes ) {
+NiStream::LoadState NiStream::LoadChunk( unsigned int bytes ) {
 	if ( loadBufferLeft > 0 ) {
 		if ( !bytes ) {
 			bytes = defaultChunkSize;
@@ -785,7 +794,7 @@ NiStream::LoadState NiStream::LoadStep( unsigned int bytes ) {
 		if ( bytes > loadBufferLeft ) {
 			bytes = loadBufferLeft;
 		}
-		unsigned int bytesRead = istr->Read( loadBuffer + loadBufferRead, bytes );
+		unsigned int bytesRead = istr->Read( buffer + loadBufferRead, bytes );
 		assert( bytesRead == bytes );
 		loadBufferRead += bytes;
 		loadBufferLeft -= bytes;
@@ -793,21 +802,21 @@ NiStream::LoadState NiStream::LoadStep( unsigned int bytes ) {
 			// the file is closed as everywhere else, then the copy opened
 			delete istr;
 			istr = 0;
-			istr = new NiMemStream( loadBuffer, loadBufferSize );
+			istr = new NiMemStream( buffer, loadBufferSize );
 			assert( istr );
 			creatingObjects = true;
 		}
 		loadState = LOAD_READING;
 		return LOAD_READING;
 	} else if ( creatingObjects ) {
-		LoadNextObject();
+		IncrementalLoadObject();
 		loadState = LOAD_CREATING;
 		return LOAD_CREATING;
 	} else if ( linkingObjects ) {
-		LinkNextObject();
+		IncrementalLinkObject();
 		if ( !linkingObjects ) {
-			delete [] loadBuffer;
-			loadBuffer = 0;
+			delete [] buffer;
+			buffer = 0;
 			loadBufferSize = 0;
 		}
 		loadState = LOAD_LINKING;
@@ -820,7 +829,7 @@ NiStream::LoadState NiStream::LoadStep( unsigned int bytes ) {
 
 /*
 ================
-NiStream::Unknown818680
+NiStream::ResolveFilePath
 
 Looks for the file at path: as given, then in the current directory (the
 path without its drive and directory), then in the directory of the file
@@ -829,10 +838,10 @@ path. On success path is replaced by a new copy of the path found.
 ================
 */
 // FUNCTION: STBC 0x818680
-bool NiStream::Unknown818680( char *&path ) {
+bool NiStream::ResolveFilePath( char *&path ) {
 	bool found = false;
-	char *streamDir = new char[NiFilename::GetMaxPathLength()];
-	char *fullPath = new char[NiFilename::GetMaxPathLength()];
+	char *streamDir = new char[NiFilename::GetMaxPathLen()];
+	char *fullPath = new char[NiFilename::GetMaxPathLen()];
 
 	streamDir[0] = 0;
 	if ( fileName ) {
@@ -841,23 +850,23 @@ bool NiStream::Unknown818680( char *&path ) {
 		streamFilename.SetExt( "" );
 		streamFilename.GetFullPath( streamDir );
 	}
-	NiFile::StandardizeFilePath( &streamDir );
+	NiStandardizeFilePath( streamDir );
 
 	NiFilename filename( path );
 	filename.GetFullPath( fullPath );
-	NiFile::StandardizeFilePath( &fullPath );
-	if ( NiFile::Access( fullPath, 0 ) == 0 ) {
+	NiStandardizeFilePath( fullPath );
+	if ( NiAccess( fullPath, 0 ) == 0 ) {
 		found = true;
 	} else {
 		filename.SetDrive( "" );
 		filename.SetDir( "" );
 		filename.GetFullPath( fullPath );
-		if ( NiFile::Access( fullPath, 0 ) == 0 ) {
+		if ( NiAccess( fullPath, 0 ) == 0 ) {
 			found = true;
 		} else {
 			filename.SetDir( streamDir );
 			filename.GetFullPath( fullPath );
-			if ( NiFile::Access( fullPath, 0 ) == 0 ) {
+			if ( NiAccess( fullPath, 0 ) == 0 ) {
 				found = true;
 			} else if ( searchPath ) {
 				// the entries are cut out in place, and the separators put back
@@ -872,7 +881,7 @@ bool NiStream::Unknown818680( char *&path ) {
 					}
 					filename.SetDir( dir );
 					filename.GetFullPath( fullPath );
-					if ( NiFile::Access( fullPath, 0 ) == 0 ) {
+					if ( NiAccess( fullPath, 0 ) == 0 ) {
 						found = true;
 						last = true;
 					}
@@ -897,13 +906,13 @@ bool NiStream::Unknown818680( char *&path ) {
 
 /*
 ================
-NiStream::SetSearchPath
+NiStream::SetEnvFilePath
 
 An empty or NULL list clears the search path.
 ================
 */
 // FUNCTION: STBC 0x818990
-void NiStream::SetSearchPath( const char *searchPath_ ) {
+void NiStream::SetEnvFilePath( const char *searchPath_ ) {
 	delete [] searchPath;
 	searchPath = 0;
 	if ( searchPath_ && strlen( searchPath_ ) > 0 ) {
@@ -937,14 +946,14 @@ void NiStream::LoadCString( char *&string ) {
 
 /*
 ================
-NiStream::Unknown818A60
+NiStream::LoadInitialString
 
 Reads a string saved by SaveCString into a new block, which an empty string
 gets too.
 ================
 */
 // FUNCTION: STBC 0x818A60
-void NiStream::Unknown818A60( char *&string ) {
+void NiStream::LoadInitialString( char *&string ) {
 	assert( istr );
 	int length;
 	NiStreamLoadBinary( *this, length );
@@ -977,14 +986,14 @@ void NiStream::SaveCString( const char *string ) {
 
 /*
 ================
-NiStream::SetImageMap
+NiStream::SetImagePalette
 
 Gives the stream the map of shared images to use (the stream no longer owns
 its map), or with NULL goes back to a map of its own, created anew.
 ================
 */
 // FUNCTION: STBC 0x818B00
-void NiStream::SetImageMap( NiTStringMap<NiPointer<NiImage> > *map ) {
+void NiStream::SetImagePalette( NiTStringMap<NiPointer<NiImage> > *map ) {
 	if ( unknown70 != map ) {
 		if ( map != NULL ) {
 			if ( unknown6C ) {
@@ -1032,15 +1041,15 @@ NiImage *NiStream::GetImage( const char *name ) {
 
 /*
 ================
-NiStream::Unknown818CB0
+NiStream::DebugLoadSuccessful
 
 False at the first object that differs from its original.
 ================
 */
 // FUNCTION: STBC 0x818CB0
-bool NiStream::Unknown818CB0() {
+bool NiStream::DebugLoadSuccessful() {
 	for ( unsigned int i = 0; i < linkIDHashSize; i++ ) {
-		for ( NiLinkIDItem *item = linkIDTable[i]; item; item = item->next ) {
+		for ( NiLinkIDItem *item = hash[i]; item; item = item->next ) {
 			if ( !( (NiObject *)item->linkID )->IsEqual( item->object ) ) {
 				return false;
 			}

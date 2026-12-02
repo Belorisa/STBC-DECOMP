@@ -42,6 +42,7 @@ public:
 	// a move inside the read buffer keeps the buffer
 	void					Seek( int offset, int whence );
 
+protected:
 	// writes out a written buffer, or drops a read one; false when the
 	// write fails
 	bool					Flush();
@@ -49,13 +50,7 @@ public:
 	// unbuffered transfers
 	unsigned int			DiskRead( void *buffer_, unsigned int bytes );
 	unsigned int			DiskWrite( const void *buffer_, unsigned int bytes );
-
-	// _access on the name: 0 when the file is accessible in the mode
-	static int				Access( const char *name, int mode );
-	// brings a path to the platform's form; nothing to do on Win32
-	static void				StandardizeFilePath( char **path );
-	// the size of the named file, 0 when it cannot be found (name invented)
-	static unsigned int		GetFileSize( const char *name );
+public:
 
 	// the fseek origins as data, which the image format readers load (Gamebryo
 	// lineage: ms_iSeekSet, ms_iSeekCur, ms_iSeekEnd)

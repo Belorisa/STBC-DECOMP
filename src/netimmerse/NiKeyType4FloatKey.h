@@ -33,7 +33,7 @@ public:
 
 	// fills in the KEYTYPE4 entries of the tables, once; 1 on the first
 	// call (name invented)
-	static int				Register();
+	static int				RegisterLoader();
 
 	// the KEYTYPE4 entries (names invented)
 	static NiFloatKey *		Create( NiStream &stream, int unknown );

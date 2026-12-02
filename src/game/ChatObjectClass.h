@@ -29,7 +29,7 @@ class TGNetwork;
 class TGMessageEvent;
 
 // GetObjType's value for a ChatObjectClass (its creator's type in UtopiaModule's registration).
-#define CHATOBJECTCLASS_TYPE	0x8147
+#define CT_CHAT_OBJECT	0x8147
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x0043ea00 ??_GChatObjectClass@@UAEPAXI@Z @game/UtopiaModule
@@ -43,10 +43,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0043e970 ?GetObjType@ChatObjectClass@@UAEHXZ @game/UtopiaModule
-	virtual int		GetObjType( void ) { return CHATOBJECTCLASS_TYPE; }
+	virtual int		GetObjType( void ) { return CT_CHAT_OBJECT; }
 	// FUNCTION: STBC 0x0043e980 ?IsTypeOf@ChatObjectClass@@UAE_NH@Z @game/UtopiaModule
 	virtual bool	IsTypeOf( int type ) {
-		if ( type == CHATOBJECTCLASS_TYPE ) {
+		if ( type == CT_CHAT_OBJECT ) {
 			return true;
 		}
 		return TGEventHandlerObject::IsTypeOf( type );

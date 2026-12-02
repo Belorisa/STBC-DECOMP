@@ -6,8 +6,8 @@
 #include "NiStream.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007d9010 _$E30
-// FUNCTION: STBC 0x007d9020 _$E34
+// FUNCTION: STBC 0x007d9010 _$E37
+// FUNCTION: STBC 0x007d9020 _$E41
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
 // FUNCTION: STBC 0x007d8f90 _$E54
@@ -23,10 +23,10 @@ const NiRTTI NiAccumulator::rtti( "NiAccumulator", &NiObject::rtti );
 
 /*
 ================
-NiAccumulator::Register
+NiAccumulator::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7D8D70 ?Register@NiAccumulator@@SAHXZ
+// FUNCTION: STBC 0x7D8D70 ?RegisterLoader@NiAccumulator@@SAHXZ
 NiImplementRegister( NiAccumulator )
 
 /*
@@ -93,13 +93,13 @@ void NiAccumulator::CopyMembers( NiAccumulator *dest ) {
 
 /*
 ================
-NiAccumulator::CreateObject
+NiAccumulator::CreateFromStream
 
 NiAccumulator is abstract: nothing to create.
 ================
 */
 // FUNCTION: STBC 0x7D8F30
-void NiAccumulator::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiAccumulator::CreateFromStream( NiStream &stream, NiObject *&object ) {
 }
 
 /*

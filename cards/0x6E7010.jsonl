@@ -3,3 +3,4 @@
 {"date": "2026-11-16", "kind": "score", "lane": "sweep-game-tg", "commit": "10ac37fbdf", "from": 89.4, "to": 92.9, "status": "DIFF"}
 {"date": "2026-11-16", "kind": "group", "lane": "levers-rework", "by": "opus", "group": "slot-shared", "how": "framemap: which values share a frame slot differs (block scope or one variable reused across loops), not declaration order"}
 {"date": "2026-11-18", "kind": "try", "lane": "operand-order-2", "by": "opus", "from": 92.9, "to": 92.9, "how": "operand triage: no fadd/fmul/imul/add operand pair swapped in the diff (2 frame-slot swaps, 10 other instructions): register, schedule or frame, not the sort", "wall": "register", "group": "operand-order"}
+{"date": "2026-11-23", "kind": "score", "lane": "permute-batch", "commit": "f5d1cb33a9", "from": 92.9, "to": 100.0, "status": "MATCH"}

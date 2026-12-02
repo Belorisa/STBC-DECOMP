@@ -20,7 +20,7 @@ class SetClass;
 class TGObject;
 
 // GetObjType's value for a BackdropSphere (the type its Cast checks).
-#define BACKDROPSPHERE_TYPE		0x800C
+#define CT_BACKDROP_SPHERE		0x800C
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x0058d3c0 ??_GBackdropSphere@@UAEPAXI@Z @game/BackdropSphere
@@ -34,8 +34,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
@@ -46,14 +46,16 @@ public:
 	virtual void	RemoveFromSet( SetClass *set );
 
 	// Backdrop's slots 67 to 69, overridden
-	virtual bool	VirtualSlot67( FILE *file );
-	virtual bool	VirtualSlot68( FILE *file );
-	virtual bool	VirtualSlot69( FILE *file );
+	virtual bool	WriteScriptCreate( FILE *file );
+	virtual bool	WriteScriptProperties( FILE *file );
+	virtual bool	WriteScriptEnd( FILE *file );
 
 	// BackdropSphere's own slot (the SWIG wrapper
 	// BackdropSphere_SetTextureFileName calls slot 70).
 	virtual void	SetTextureFileName( char *name );
-	virtual NiPointer<NiAVObject>	VirtualSlot71( void );		// makes the sphere's node
+	// makes the sphere's mesh (invented name): a shape (the unwinds of the result and of
+	// Rebuild's copy reach 0x46C460, NiTriShape's pointer destructor)
+	virtual NiPointer<NiTriShape>	CreateMesh( void );
 
 	static BackdropSphere *	Create( void );
 	static BackdropSphere *	Cast( TGObject * );
@@ -118,7 +120,7 @@ BackdropSphere::GetObjType
 */
 // FUNCTION: STBC 0x0058d320
 inline int BackdropSphere::GetObjType( void ) {
-	return BACKDROPSPHERE_TYPE;
+	return CT_BACKDROP_SPHERE;
 }
 
 /*
@@ -128,7 +130,7 @@ BackdropSphere::IsTypeOf
 */
 // FUNCTION: STBC 0x0058d330
 inline bool BackdropSphere::IsTypeOf( int type ) {
-	if ( type == BACKDROPSPHERE_TYPE ) {
+	if ( type == CT_BACKDROP_SPHERE ) {
 		return true;
 	}
 	return Backdrop::IsTypeOf( type );

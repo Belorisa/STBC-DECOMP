@@ -31,14 +31,14 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004f9360 _$E471
-// FUNCTION: STBC 0x004f9380 _$E470
+// FUNCTION: STBC 0x004f9360 _$E472
+// FUNCTION: STBC 0x004f9380 _$E471
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004f7b60 _$E45
-// FUNCTION: STBC 0x004f7b70 _$E44
-// FUNCTION: STBC 0x004f7b80 _$E285
-// FUNCTION: STBC 0x004f7b90 _$E284
+// FUNCTION: STBC 0x004f7b60 _$E52
+// FUNCTION: STBC 0x004f7b70 _$E51
+// FUNCTION: STBC 0x004f7b80 _$E188
+// FUNCTION: STBC 0x004f7b90 _$E187
 // FUNCTION: STBC 0x004f8230 _$E56
 // FUNCTION: STBC 0x004f8240 _$E55
 // FUNCTION: STBC 0x004f8250 _$E60
@@ -47,18 +47,18 @@
 // FUNCTION: STBC 0x004f8820 _$E63
 // FUNCTION: STBC 0x004f8b10 _$E68
 // FUNCTION: STBC 0x004f8b20 _$E67
-// FUNCTION: STBC 0x004f8b60 _$E192
-// FUNCTION: STBC 0x004f8b70 _$E191
-// FUNCTION: STBC 0x004f8b80 _$E134
-// FUNCTION: STBC 0x004f8b90 _$E133
-// FUNCTION: STBC 0x004f8ba0 _$E147
-// FUNCTION: STBC 0x004f8bb0 _$E146
-// FUNCTION: STBC 0x004f8bc0 _$E197
-// FUNCTION: STBC 0x004f8bd0 _$E196
+// FUNCTION: STBC 0x004f8b60 _$E90
+// FUNCTION: STBC 0x004f8b70 _$E89
+// FUNCTION: STBC 0x004f8b80 _$E195
+// FUNCTION: STBC 0x004f8b90 _$E194
+// FUNCTION: STBC 0x004f8ba0 _$E208
+// FUNCTION: STBC 0x004f8bb0 _$E207
+// FUNCTION: STBC 0x004f8bc0 _$E95
+// FUNCTION: STBC 0x004f8bd0 _$E94
 // FUNCTION: STBC 0x004f8be0 _$E290
 // FUNCTION: STBC 0x004f8bf0 _$E289
-// FUNCTION: STBC 0x004f8c00 _$E201
-// FUNCTION: STBC 0x004f8c10 _$E200
+// FUNCTION: STBC 0x004f8c00 _$E99
+// FUNCTION: STBC 0x004f8c10 _$E98
 // FUNCTION: STBC 0x004f8c20 _$E294
 // FUNCTION: STBC 0x004f8c30 _$E293
 // FUNCTION: STBC 0x004f8c40 _$E301
@@ -67,22 +67,22 @@
 // FUNCTION: STBC 0x004f8c70 _$E315
 // FUNCTION: STBC 0x004f8c80 _$E320
 // FUNCTION: STBC 0x004f8c90 _$E319
-// FUNCTION: STBC 0x004f8ca0 _$E92
-// FUNCTION: STBC 0x004f8cb0 _$E91
-// FUNCTION: STBC 0x004f8cc0 _$E209
-// FUNCTION: STBC 0x004f8cd0 _$E208
-// FUNCTION: STBC 0x004f8ce0 _$E216
-// FUNCTION: STBC 0x004f8cf0 _$E215
-// FUNCTION: STBC 0x004f8d00 _$E220
-// FUNCTION: STBC 0x004f8d10 _$E219
-// FUNCTION: STBC 0x004f8d20 _$E224
-// FUNCTION: STBC 0x004f8d30 _$E223
-// FUNCTION: STBC 0x004f8d40 _$E228
-// FUNCTION: STBC 0x004f8d50 _$E227
-// FUNCTION: STBC 0x004f8d60 _$E234
-// FUNCTION: STBC 0x004f8d70 _$E233
-// FUNCTION: STBC 0x004f8d80 _$E273
-// FUNCTION: STBC 0x004f8d90 _$E272
+// FUNCTION: STBC 0x004f8ca0 _$E213
+// FUNCTION: STBC 0x004f8cb0 _$E212
+// FUNCTION: STBC 0x004f8cc0 _$E112
+// FUNCTION: STBC 0x004f8cd0 _$E111
+// FUNCTION: STBC 0x004f8ce0 _$E116
+// FUNCTION: STBC 0x004f8cf0 _$E115
+// FUNCTION: STBC 0x004f8d00 _$E120
+// FUNCTION: STBC 0x004f8d10 _$E119
+// FUNCTION: STBC 0x004f8d20 _$E127
+// FUNCTION: STBC 0x004f8d30 _$E126
+// FUNCTION: STBC 0x004f8d40 _$E131
+// FUNCTION: STBC 0x004f8d50 _$E130
+// FUNCTION: STBC 0x004f8d60 _$E137
+// FUNCTION: STBC 0x004f8d70 _$E136
+// FUNCTION: STBC 0x004f8d80 _$E176
+// FUNCTION: STBC 0x004f8d90 _$E175
 // FUNCTION: STBC 0x004f8da0 _$E324
 // FUNCTION: STBC 0x004f8db0 _$E323
 // FUNCTION: STBC 0x004f8dc0 _$E328
@@ -93,20 +93,20 @@
 // FUNCTION: STBC 0x004f8e10 _$E335
 // FUNCTION: STBC 0x004f8e20 _$E340
 // FUNCTION: STBC 0x004f8e30 _$E339
-// FUNCTION: STBC 0x004f8e40 _$E238
-// FUNCTION: STBC 0x004f8e50 _$E237
+// FUNCTION: STBC 0x004f8e40 _$E141
+// FUNCTION: STBC 0x004f8e50 _$E140
 // FUNCTION: STBC 0x004f8e60 _$E344
 // FUNCTION: STBC 0x004f8e70 _$E343
 // FUNCTION: STBC 0x004f8e80 _$E348
 // FUNCTION: STBC 0x004f8e90 _$E347
 // FUNCTION: STBC 0x004f8ea0 _$E352
 // FUNCTION: STBC 0x004f8eb0 _$E351
-// FUNCTION: STBC 0x004f8ec0 _$E97
-// FUNCTION: STBC 0x004f8ed0 _$E96
+// FUNCTION: STBC 0x004f8ec0 _$E218
+// FUNCTION: STBC 0x004f8ed0 _$E217
 // FUNCTION: STBC 0x004f8ee0 _$E356
 // FUNCTION: STBC 0x004f8ef0 _$E355
-// FUNCTION: STBC 0x004f8f00 _$E102
-// FUNCTION: STBC 0x004f8f10 _$E101
+// FUNCTION: STBC 0x004f8f00 _$E223
+// FUNCTION: STBC 0x004f8f10 _$E222
 // FUNCTION: STBC 0x004f8f20 _$E360
 // FUNCTION: STBC 0x004f8f30 _$E359
 // FUNCTION: STBC 0x004f8f40 _$E364
@@ -115,42 +115,42 @@
 // FUNCTION: STBC 0x004f8f70 _$E367
 // FUNCTION: STBC 0x004f8f80 _$E372
 // FUNCTION: STBC 0x004f8f90 _$E371
-// FUNCTION: STBC 0x004f8fa0 _$E111
-// FUNCTION: STBC 0x004f8fb0 _$E110
+// FUNCTION: STBC 0x004f8fa0 _$E228
+// FUNCTION: STBC 0x004f8fb0 _$E227
 // FUNCTION: STBC 0x004f8fc0 _$E376
 // FUNCTION: STBC 0x004f8fd0 _$E375
 // FUNCTION: STBC 0x004f8fe0 _$E380
 // FUNCTION: STBC 0x004f8ff0 _$E379
 // FUNCTION: STBC 0x004f9000 _$E384
 // FUNCTION: STBC 0x004f9010 _$E383
-// FUNCTION: STBC 0x004f9020 _$E117
-// FUNCTION: STBC 0x004f9030 _$E116
-// FUNCTION: STBC 0x004f9040 _$E122
-// FUNCTION: STBC 0x004f9050 _$E121
-// FUNCTION: STBC 0x004f9060 _$E152
-// FUNCTION: STBC 0x004f9070 _$E151
-// FUNCTION: STBC 0x004f9080 _$E277
-// FUNCTION: STBC 0x004f9090 _$E276
-// FUNCTION: STBC 0x004f90a0 _$E157
-// FUNCTION: STBC 0x004f90b0 _$E156
+// FUNCTION: STBC 0x004f9020 _$E234
+// FUNCTION: STBC 0x004f9030 _$E233
+// FUNCTION: STBC 0x004f9040 _$E239
+// FUNCTION: STBC 0x004f9050 _$E238
+// FUNCTION: STBC 0x004f9060 _$E249
+// FUNCTION: STBC 0x004f9070 _$E248
+// FUNCTION: STBC 0x004f9080 _$E180
+// FUNCTION: STBC 0x004f9090 _$E179
+// FUNCTION: STBC 0x004f90a0 _$E254
+// FUNCTION: STBC 0x004f90b0 _$E253
 // FUNCTION: STBC 0x004f90c0 _$E388
 // FUNCTION: STBC 0x004f90d0 _$E387
 // FUNCTION: STBC 0x004f90e0 _$E392
 // FUNCTION: STBC 0x004f90f0 _$E391
-// FUNCTION: STBC 0x004f9100 _$E162
-// FUNCTION: STBC 0x004f9110 _$E161
+// FUNCTION: STBC 0x004f9100 _$E259
+// FUNCTION: STBC 0x004f9110 _$E258
 // FUNCTION: STBC 0x004f9120 _$E396
 // FUNCTION: STBC 0x004f9130 _$E395
-// FUNCTION: STBC 0x004f9140 _$E127
-// FUNCTION: STBC 0x004f9150 _$E126
+// FUNCTION: STBC 0x004f9140 _$E244
+// FUNCTION: STBC 0x004f9150 _$E243
 // FUNCTION: STBC 0x004f9160 _$E400
 // FUNCTION: STBC 0x004f9170 _$E399
 // FUNCTION: STBC 0x004f9180 _$E404
 // FUNCTION: STBC 0x004f9190 _$E403
-// FUNCTION: STBC 0x004f91a0 _$E167
-// FUNCTION: STBC 0x004f91b0 _$E166
-// FUNCTION: STBC 0x004f91c0 _$E172
-// FUNCTION: STBC 0x004f91d0 _$E171
+// FUNCTION: STBC 0x004f91a0 _$E264
+// FUNCTION: STBC 0x004f91b0 _$E263
+// FUNCTION: STBC 0x004f91c0 _$E269
+// FUNCTION: STBC 0x004f91d0 _$E268
 // FUNCTION: STBC 0x004f91e0 _$E408
 // FUNCTION: STBC 0x004f91f0 _$E407
 // FUNCTION: STBC 0x004f9200 _$E412
@@ -167,14 +167,14 @@
 // FUNCTION: STBC 0x004f92b0 _$E431
 // FUNCTION: STBC 0x004f92c0 _$E436
 // FUNCTION: STBC 0x004f92d0 _$E435
-// FUNCTION: STBC 0x004f92e0 _$E177
-// FUNCTION: STBC 0x004f92f0 _$E176
+// FUNCTION: STBC 0x004f92e0 _$E274
+// FUNCTION: STBC 0x004f92f0 _$E273
 // FUNCTION: STBC 0x004f9300 _$E440
 // FUNCTION: STBC 0x004f9310 _$E439
-// FUNCTION: STBC 0x004f9320 _$E182
-// FUNCTION: STBC 0x004f9330 _$E181
-// FUNCTION: STBC 0x004f9340 _$E187
-// FUNCTION: STBC 0x004f9350 _$E186
+// FUNCTION: STBC 0x004f9320 _$E279
+// FUNCTION: STBC 0x004f9330 _$E278
+// FUNCTION: STBC 0x004f9340 _$E284
+// FUNCTION: STBC 0x004f9350 _$E283
 // FUNCTION: STBC 0x004f9390 _$E444
 // FUNCTION: STBC 0x004f93a0 _$E443
 // FUNCTION: STBC 0x004f93b0 _$E449
@@ -207,22 +207,22 @@ TractorBeamShape::TractorBeamShape
 
 PhaserBeam's two tubes, the shell and the core, each six rings of numSides
 vertices around half a turn, but placed here: the rings' radii flare from
-unknown6 out to the radius and close to a point over unknown11, the core
-unknown7 times the shell's. The last two rings fade out. The colours and
+taperRadius out to the radius and close to a point over endRadius_, the core
+coreScale times the shell's. The last two rings fade out. The colours and
 the texture's t coordinate are PhaserBeam's.
 ================
 */
 // FUNCTION: STBC 0x004f5e30
 // DRAFT: register picks (this in esi, retail ebp) and frame slots; retail keeps the ring counter and the core index in frame slots and interleaves the radii stores with the member stores; one SetField more out of line in retail (inline budget, as PhaserGlow)
 TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &color1, const NiColorA &color2, const NiColorA &color3,
-									int numSides_, float radius, float unknown6, float unknown7, float unknown8, float unknown9,
-									float unknown10, float unknown11, float unknown12, float unknown13, float textureSpeed_,
+									int numSides_, float radius, float taperRadius, float coreScale, float taperRatio_, float taperMinLength_,
+									float taperMaxLength_, float endRadius_, float lengthTextureTilePerUnit_, float perimeterTile_, float textureSpeed_,
 									char *textureName )
 	: NiTriShape( numSides_ * TRACTOR_BEAM_RINGS * 2, new NiPoint3[numSides_ * TRACTOR_BEAM_RINGS * 2], NULL, new NiColorA[numSides_ * TRACTOR_BEAM_RINGS * 2],
 				  new NiPoint2[numSides_ * TRACTOR_BEAM_RINGS * 2], ( numSides_ - 1 ) * ( TRACTOR_BEAM_RINGS - 1 ) * 4,
 				  new unsigned short[( numSides_ - 1 ) * ( TRACTOR_BEAM_RINGS - 1 ) * 12] ),
-	  unknownE4( true ), unknownE8( 0.7f ), unknownEC( 1.0f ), unknownF4( radius ), unknownF8( unknown11 ), unknownFC( unknown9 ),
-	  unknown100( unknown8 ), unknown104( unknown10 ), unknown108( unknown12 ), unknown10C( unknown13 ), textureSpeed( textureSpeed_ ),
+	  fadePerVertex( true ), sideOnAlpha( 0.7f ), endOnAlpha( 1.0f ), mainRadius( radius ), endRadius( endRadius_ ), taperMinLength( taperMinLength_ ),
+	  taperRatio( taperRatio_ ), taperMaxLength( taperMaxLength_ ), lengthTextureTilePerUnit( lengthTextureTilePerUnit_ ), perimeterTile( perimeterTile_ ), textureSpeed( textureSpeed_ ),
 	  numSides( numSides_ ), sideAlphas( NULL ), sideTextureT( NULL ), textureOffset( 0.0f ) {
 	int i;
 	int ring;
@@ -238,11 +238,11 @@ TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &colo
 	float sides = (float)( numSides_ - 1 );
 	float step = NI_PI / sides;
 	float radii[TRACTOR_BEAM_RINGS];
-	radii[0] = unknown6;
-	radii[1] = radius - ( radius - unknown6 ) * 0.25f;
+	radii[0] = taperRadius;
+	radii[1] = radius - ( radius - taperRadius ) * 0.25f;
 	radii[2] = radius;
-	radii[3] = unknown11;
-	radii[4] = unknown11 * 0.5f;
+	radii[3] = endRadius_;
+	radii[4] = endRadius_ * 0.5f;
 	radii[5] = 0.0f;
 	sideAlphas = new float[numSides_ * TRACTOR_BEAM_RINGS * 2];
 	for ( i = 0; i < numSides; i++ ) {
@@ -260,7 +260,7 @@ TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &colo
 				sideAlphas[index] = sine;
 			}
 			index += shellVertices;
-			vertices[index] = NiPoint3( cosine * radii[ring] * unknown7, 0.0f, sine * radii[ring] * unknown7 );
+			vertices[index] = NiPoint3( cosine * radii[ring] * coreScale, 0.0f, sine * radii[ring] * coreScale );
 			if ( ring == 5 ) {
 				sideAlphas[index] = 0.0f;
 			} else if ( ring == 4 ) {
@@ -304,8 +304,8 @@ TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &colo
 	int count = 0;
 	for ( i = 0; i < numSides_ - 1; i++ ) {
 		for ( ring = 0; ring < TRACTOR_BEAM_RINGS - 1; ring++ ) {
-			int a = ring * numSides_ + i;
-			int b = ( ring + 1 ) * numSides_ + i;
+			unsigned short a = ring * numSides_ + i;
+			unsigned short b = ( ring + 1 ) * numSides_ + i;
 			triangles[count++] = a;
 			triangles[count++] = b + 1;
 			triangles[count++] = a + 1;
@@ -316,8 +316,8 @@ TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &colo
 	}
 	for ( i = 0; i < numSides_ - 1; i++ ) {
 		for ( ring = 0; ring < TRACTOR_BEAM_RINGS - 1; ring++ ) {
-			int a = ring * numSides_ + shellVertices + i;
-			int b = ( ring + 1 ) * numSides_ + shellVertices + i;
+			unsigned short a = ring * numSides_ + shellVertices + i;
+			unsigned short b = ( ring + 1 ) * numSides_ + shellVertices + i;
 			triangles[count++] = a;
 			triangles[count++] = b + 1;
 			triangles[count++] = a + 1;
@@ -332,8 +332,8 @@ TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &colo
 	for ( i = 0; i < numSides_; i++ ) {
 		float t = (float)i / sides;
 		for ( ring = 0; ring < TRACTOR_BEAM_RINGS; ring++ ) {
-			sideTextureT[ring * numSides_ + i] = t * unknown10C;
-			sideTextureT[shellVertices + ring * numSides_ + i] = t * unknown10C;
+			sideTextureT[ring * numSides_ + i] = t * perimeterTile;
+			sideTextureT[shellVertices + ring * numSides_ + i] = t * perimeterTile;
 		}
 	}
 
@@ -371,7 +371,7 @@ TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &colo
 
 	GlowPass *glowPass = new GlowPass;
 	glowPass->unknown14 = false;
-	AddExtraData( glowPass );
+	PrependExtraData( glowPass );
 	UpdateProperties();
 }
 
@@ -409,24 +409,24 @@ void TractorBeamShape::SetDirection( const NiPoint3 &direction_, float length_ )
 	rotation.MakeRotation( angle, axis );
 	SetRotate( rotation );
 
-	float flare = unknown100 * ( length_ * 0.5f );
-	if ( flare < unknownFC ) {
-		flare = unknownFC;
-	} else if ( flare > unknown104 ) {
-		flare = unknown104;
+	float flare = taperRatio * ( length_ * 0.5f );
+	if ( flare < taperMinLength ) {
+		flare = taperMinLength;
+	} else if ( flare > taperMaxLength ) {
+		flare = taperMaxLength;
 	}
-	if ( flare + unknownF8 > length_ ) {
+	if ( flare + endRadius > length_ ) {
 		flare = length_ * 0.35f;
 	}
-	float middle = length_ - flare - unknownF8;
+	float middle = length_ - flare - endRadius;
 
 	float rings[TRACTOR_BEAM_RINGS];
 	rings[0] = 0.0f;
 	rings[1] = flare * 0.5f;
 	rings[2] = flare;
 	rings[3] = flare + middle;
-	rings[4] = unknownF8 * 0.75f + middle + flare;
-	rings[5] = unknownF8 + middle + flare;
+	rings[4] = endRadius * 0.75f + middle + flare;
+	rings[5] = endRadius + middle + flare;
 
 	NiPoint3 *vertices = GetShapeData()->GetVertices();
 	int shellVertices = numSides * TRACTOR_BEAM_RINGS;	// the core's vertices follow the shell's
@@ -442,19 +442,19 @@ void TractorBeamShape::SetDirection( const NiPoint3 &direction_, float length_ )
 
 /*
 ================
-TractorBeamShape::VirtualSlot35
+TractorBeamShape::OnPreDisplay
 
 Rebuilds the tube for the camera before the base's pass. A beam that
 crosses the plane just past the eye is cut there: its near end moves to
 where it leaves the view, widened to cover the frustum's edge. The tube
 is then turned about its axis to face the eye, its texture rolls with the
-view across it, and its sides fade as the beam (or, with unknownE4, each
+view across it, and its sides fade as the beam (or, with fadePerVertex, each
 vertex) is seen end on.
 ================
 */
 // FUNCTION: STBC 0x004f6ea0
 // DRAFT: calls and branches as retail's; the frame is 8 bytes larger (retail shares toEye's y with the direction's z and lays nearPlane apart), so the slots differ throughout, and the near plane's dot product runs in another x87 order
-void TractorBeamShape::VirtualSlot35( NiCamera *camera ) {
+void TractorBeamShape::OnPreDisplay( NiCamera *camera ) {
 	// cut the beam at the plane just past the eye
 	NiPlane nearPlane;
 	NiPoint3 ahead = camera->GetWorldDirection() + camera->GetWorldLocation();
@@ -469,7 +469,7 @@ void TractorBeamShape::VirtualSlot35( NiCamera *camera ) {
 		NiPoint3 segment = end - start;
 		float t = -( ( nearPlane.GetNormal() * ( start - onPlane ) ) / ( nearPlane.GetNormal() * segment ) );
 		NiPoint3 cut = segment * t + start;
-		float cutRadius = unknownF8 / camera->GetViewFrustum().nearDistance;
+		float cutRadius = endRadius / camera->GetViewFrustum().nearDistance;
 		if ( camera->GetPlane( 2 ).Distance( cut ) > -cutRadius && camera->GetPlane( 3 ).Distance( cut ) > -cutRadius
 			 && camera->GetPlane( 4 ).Distance( cut ) > -cutRadius && camera->GetPlane( 5 ).Distance( cut ) > -cutRadius ) {
 			const NiFrustum &frustum = camera->GetViewFrustum();
@@ -535,13 +535,13 @@ void TractorBeamShape::VirtualSlot35( NiCamera *camera ) {
 	NiPoint3 view = -camera->GetWorldDirection() * localRotate;
 	float roll;
 	if ( view.z >= 0.0f ) {
-		roll = (float)asin( view.x ) / NI_PI * unknown10C;
+		roll = (float)asin( view.x ) / NI_PI * perimeterTile;
 	} else {
-		roll = -( (float)asin( view.x ) / NI_PI * unknown10C );
+		roll = -( (float)asin( view.x ) / NI_PI * perimeterTile );
 	}
 
 	// the sides fade as they are seen end on
-	if ( unknownE4 == true ) {
+	if ( fadePerVertex == true ) {
 		NiPoint3 eye = ( 1.0f / worldScale ) * ( ( camera->GetWorldLocation() - worldTranslate ) * worldRotate );
 		int vertexCount = modelData->GetVertexCount();
 		for ( int i = 0; i < vertexCount; i++ ) {
@@ -553,23 +553,23 @@ void TractorBeamShape::VirtualSlot35( NiCamera *camera ) {
 			} else {
 				cosine = 0.0f;
 			}
-			float alpha = ( ( unknownEC - unknownE8 ) * (float)fabs( cosine ) + unknownE8 ) * sideAlphas[i];
+			float alpha = ( ( endOnAlpha - sideOnAlpha ) * (float)fabs( cosine ) + sideOnAlpha ) * sideAlphas[i];
 			colors[i].a = alpha * alpha;
-			textures[i].x = vertices[i].y * unknown108 + textureOffset;
+			textures[i].x = vertices[i].y * lengthTextureTilePerUnit + textureOffset;
 			textures[i].y = roll + sideTextureT[i];
 		}
 	} else {
 		int vertexCount = modelData->GetVertexCount();
 		for ( int i = 0; i < vertexCount; i++ ) {
-			float alpha = ( ( unknownEC - unknownE8 ) * (float)fabs( view.y ) + unknownE8 ) * sideAlphas[i];
+			float alpha = ( ( endOnAlpha - sideOnAlpha ) * (float)fabs( view.y ) + sideOnAlpha ) * sideAlphas[i];
 			colors[i].a = alpha * alpha;
-			textures[i].x = vertices[i].y * unknown108 + textureOffset;
+			textures[i].x = vertices[i].y * lengthTextureTilePerUnit + textureOffset;
 			textures[i].y = roll + sideTextureT[i];
 		}
 	}
 	modelData->IncRevisionID();
 
-	NiTriShape::VirtualSlot35( camera );
+	NiTriShape::OnPreDisplay( camera );
 }
 
 /*
@@ -592,7 +592,6 @@ everything and glowing.
 ================
 */
 // FUNCTION: STBC 0x004f7ba0
-// DRAFT: inline budget, as PhaserGlow's constructor: the outer corners' NiPoint3 constructor sits one inline level down in retail (unidentified wrapper); one more AttachProperty NiPointer constructor goes out of line there
 TractorBeamGlow::TractorBeamGlow( SetClass *set_, ShipClass *ship_, const NiColorA &innerColor, const NiColorA &outerColor ) {
 	SetMode( RIGID_FACE_CAMERA );
 	set = set_;
@@ -600,10 +599,12 @@ TractorBeamGlow::TractorBeamGlow( SetClass *set_, ShipClass *ship_, const NiColo
 	unknown12C = 1.0f;
 
 	NiPoint3 *vertices = new NiPoint3[8];
-	vertices[0] = NiPoint3( -0.75f, -0.75f, 0.0f );
-	vertices[1] = NiPoint3( 0.75f, -0.75f, 0.0f );
-	vertices[2] = NiPoint3( 0.75f, 0.75f, 0.0f );
-	vertices[3] = NiPoint3( -0.75f, 0.75f, 0.0f );
+	// the outer square is the unit square scaled down (retail calls the
+	// constructor inside operator* for these corners), the inner one is literal
+	vertices[0] = NiPoint3( -1.0f, -1.0f, 0.0f ) * 0.75f;
+	vertices[1] = NiPoint3( 1.0f, -1.0f, 0.0f ) * 0.75f;
+	vertices[2] = NiPoint3( 1.0f, 1.0f, 0.0f ) * 0.75f;
+	vertices[3] = NiPoint3( -1.0f, 1.0f, 0.0f ) * 0.75f;
 	vertices[4] = NiPoint3( -0.5f, -0.5f, 0.0f );
 	vertices[5] = NiPoint3( 0.5f, -0.5f, 0.0f );
 	vertices[6] = NiPoint3( 0.5f, 0.5f, 0.0f );
@@ -646,34 +647,35 @@ TractorBeamGlow::TractorBeamGlow( SetClass *set_, ShipClass *ship_, const NiColo
 	triangles[10] = 2;
 	triangles[11] = 3;
 
-	shape = new NiTriShape( 8, vertices, NULL, colors, textures, 4, triangles );
+	NiTriShape *glowShape = new NiTriShape( 8, vertices, NULL, cornerColors, textures, 4, triangles );
+	shape = glowShape;
 
 	NiImage *image = g_kImageManager.GetImage( "Data/Textures/Tactical/PhaserLights.tga", true, true );
 	NiTextureProperty *texture = new NiTextureProperty;
 	texture->SetImage( image );
-	shape->AttachProperty( texture );
+	glowShape->AttachProperty( texture );
 
 	NiZBufferProperty *zBuffer = new NiZBufferProperty;
 	zBuffer->SetZBufferWrite( false );
 	zBuffer->SetZBufferTest( false );
-	shape->AttachProperty( zBuffer );
+	glowShape->AttachProperty( zBuffer );
 
 	NiAlphaProperty *alpha = new NiAlphaProperty;
 	alpha->SetAlphaBlending( true );
 	alpha->SetAlphaTesting( false );
 	alpha->SetSrcBlendMode( NiAlphaProperty::ALPHA_SRCALPHA );
 	alpha->SetDestBlendMode( NiAlphaProperty::ALPHA_ONE );
-	shape->AttachProperty( alpha );
+	glowShape->AttachProperty( alpha );
 
 	NiVertexColorProperty *vertexColor = new NiVertexColorProperty;
 	vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_EMISSIVE );
 	vertexColor->SetLightingMode( NiVertexColorProperty::LIGHTING_E );
-	shape->AttachProperty( vertexColor );
+	glowShape->AttachProperty( vertexColor );
 
 	NiTextureModeProperty *textureMode = new NiTextureModeProperty;
 	textureMode->SetClampMode( NiTextureModeProperty::CLAMP_S_CLAMP_T );
 	textureMode->SetFilterMode( NiTextureModeProperty::FILTER_BILERP );
-	shape->AttachProperty( textureMode );
+	glowShape->AttachProperty( textureMode );
 
 	pick.SetFrontOnly( false );
 	pick.SetIntersectType( NiPick::TRIANGLE_INTERSECT );
@@ -687,8 +689,8 @@ TractorBeamGlow::TractorBeamGlow( SetClass *set_, ShipClass *ship_, const NiColo
 
 	GlowPass *glowPass = new GlowPass;
 	glowPass->unknown14 = false;
-	shape->AddExtraData( glowPass );
-	AttachChild( shape, false );
+	glowShape->PrependExtraData( glowPass );
+	AttachChild( glowShape, false );
 }
 
 // how much a glow brightens (or, hidden, dims) at each draw
@@ -696,7 +698,7 @@ TractorBeamGlow::TractorBeamGlow( SetClass *set_, ShipClass *ship_, const NiColo
 
 /*
 ================
-TractorBeamGlow::VirtualSlot35
+TractorBeamGlow::OnPreDisplay
 
 While the glow is in front of the camera, brightens it a step when a ray
 from the eye reaches it (picked against the ship's model, then against
@@ -705,20 +707,20 @@ something hides it.
 ================
 */
 // FUNCTION: STBC 0x004f82e0
-void TractorBeamGlow::VirtualSlot35( NiCamera *camera ) {
+void TractorBeamGlow::OnPreDisplay( NiCamera *camera ) {
 	const NiPoint3 &eye = camera->GetWorldLocation();
 	NiPoint3 toGlow = GetWorldTranslate() - eye;
 	if ( camera->GetWorldDirection() * toGlow > 0.0f ) {
 		float step = -GLOW_FADE_STEP;
 		NiPick::Record *record;
-		if ( ship->VirtualSlot63( &eye, toGlow, &pick ) && ( record = pick.GetRecord( 0 ) )->GetDistance() < 1.0f ) {
+		if ( ship->PickRay( &eye, toGlow, &pick ) && ( record = pick.GetRecord( 0 ) )->GetDistance() < 1.0f ) {
 			step = GLOW_FADE_STEP;
 		} else {
 			set->StartPick( (NiPoint3 *)&eye, &toGlow, true );
 			ObjectClass *object = set->GetPickedObject( &record );
 			if ( object != NULL ) {
 				while ( true ) {
-					if ( object != ship && !object->IsTypeOf( BACKDROP_TYPE ) && object->VirtualSlot63( &eye, toGlow, &pick ) ) {
+					if ( object != ship && !object->IsTypeOf( CT_BACKDROP ) && object->PickRay( &eye, toGlow, &pick ) ) {
 						record = pick.GetRecord( 0 );
 						if ( record->GetDistance() < 1.0f ) {
 							step = GLOW_FADE_STEP;
@@ -745,7 +747,7 @@ void TractorBeamGlow::VirtualSlot35( NiCamera *camera ) {
 		}
 		shape->GetShapeData()->IncRevisionID();
 	}
-	NiBillboardNode::VirtualSlot35( camera );
+	NiBillboardNode::OnPreDisplay( camera );
 }
 
 /*

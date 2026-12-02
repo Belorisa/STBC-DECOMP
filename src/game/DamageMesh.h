@@ -18,11 +18,15 @@
 	Reset, SetBaseTriBuffer, PushTri and PackTris against the methods here.
 	There the vertex blocks are ??0VertPool(bool, bool, bool) (0x40C300, the
 	instructions of 0x4B2750) held in an NiTArray<VertPool *>, and the
-	triangle blocks are TriPool * in an NiTArray<TriPool *>; DamageVertexBlock
-	keeps its invented name until the NiTArray annotations in
-	src/netimmerse are renamed with it.
+	triangle blocks are TriPool * in an NiTArray<TriPool *>. The vertex
+	blocks take the name VertPool (a class there); retail allocates the
+	triangle blocks as plain unsigned short arrays (new [] of 96), so they
+	have no class here. The method names are DamageTool.exe's too (Purge,
+	SetBaseVertBuffer, SetBaseTriBuffer, SetVert, PushVert, PushTri,
+	CollectVerts and CollectTris, PackVerts and PackTris, paired by
+	sibling.py).
 
-	Evidence: DamageVertexBlock is 0x10 bytes, built by 0x4B2750 (32
+	Evidence: VertPool is 0x10 bytes, built by 0x4B2750 (32
 	vertices, and 32 texture coordinates, normals and colours when asked
 	for). SimpleFeatureCollector is 0x54 bytes without a vtable, built by
 	0x4B27F0 and destroyed by 0x4B28A0; MetaSurfacePolygonizer's statics
@@ -43,7 +47,8 @@
 #include "NiTArray.h"
 
 // the vertices of a mesh past its first arrays, 32 to a block
-struct DamageVertexBlock {
+class VertPool {
+public:
 	enum {
 		SIZE				= 32
 	};
@@ -53,8 +58,8 @@ struct DamageVertexBlock {
 	NiPoint3 *			normals;			// 0x08 owned, or NULL
 	NiColorA *			colors;				// 0x0C owned, or NULL
 
-						DamageVertexBlock( bool hasTextures, bool hasNormals, bool hasColors );
-						~DamageVertexBlock() { delete [] vertices; delete [] textures; delete [] normals; delete [] colors; }
+						VertPool( bool hasTextures, bool hasNormals, bool hasColors );
+						~VertPool() { delete [] vertices; delete [] textures; delete [] normals; delete [] colors; }
 };
 
 /*
@@ -78,21 +83,21 @@ public:
 	// forgets the counts and the first arrays
 	void				Reset();
 	// frees the blocks
-	void				FreeBlocks();
+	void				Purge();
 	// the first arrays: capacity vertices, empty
-	void				SetVertexArrays( unsigned short capacity, NiPoint3 *vertices_, NiPoint2 *textures_, NiPoint3 *normals_,
+	void				SetBaseVertBuffer( unsigned short capacity, NiPoint3 *vertices_, NiPoint2 *textures_, NiPoint3 *normals_,
 										 NiColorA *colors_ );
-	void				SetTriangleArray( unsigned short capacity, unsigned short *triangles_ );
+	void				SetBaseTriBuffer( unsigned short capacity, unsigned short *triangles_ );
 	// appends a vertex, in the first arrays while they have room and then in
 	// the blocks; the optional values may be NULL; returns its index
-	unsigned short		AddVertex( const NiPoint3 *vertex, const NiPoint2 *texture, const NiPoint3 *normal, const NiColorA *color );
+	unsigned short		PushVert( const NiPoint3 *vertex, const NiPoint2 *texture, const NiPoint3 *normal, const NiColorA *color );
 	// appends a triangle; returns its index
-	unsigned short		AddTriangle( unsigned short corner0, unsigned short corner1, unsigned short corner2 );
+	unsigned short		PushTri( unsigned short corner0, unsigned short corner1, unsigned short corner2 );
 	// copies every vertex out, the first arrays then the blocks; the
 	// optional arrays may be NULL
-	void				GetVertices( NiPoint3 *vertices_, NiPoint2 *textures_, NiPoint3 *normals_, NiColorA *colors_ );
+	void				CollectVerts( NiPoint3 *vertices_, NiPoint2 *textures_, NiPoint3 *normals_, NiColorA *colors_ );
 	// copies every triangle's three indices out
-	void				GetTriangles( unsigned short *triangles_ );
+	void				CollectTris( unsigned short *triangles_ );
 
 	bool				hasTextures;		// 0x00
 	bool				hasNormals;			// 0x01
@@ -106,7 +111,7 @@ public:
 	NiColorA *			colors;				// 0x18
 	unsigned short		triangleCapacity;	// 0x1C the first array's triangles
 	unsigned short *	triangles;			// 0x20 three indices each
-	NiTArray<DamageVertexBlock *>	vertexBlocks;	// 0x24 owned
+	NiTArray<VertPool *>	vertexBlocks;	// 0x24 owned
 	NiTArray<unsigned short *>	triangleBlocks;		// 0x3C owned, 32 triangles each
 };
 
@@ -123,24 +128,31 @@ public:
 						FeatureCollector( bool hasTextures_, bool hasNormals_, bool hasColors_ );
 	virtual				~FeatureCollector();
 
+	// the counts (names invented, as SimpleFeatureCollector's): inline
+	// accessors, as MetaVolumePolygonizer::CollectFeatures and DamageTool's
+	// copy (0x414A10) widen the count from a word register ( mov ax, [eax+8];
+	// and eax, 0xffff )
+	unsigned short		GetVertexCount() const { return vertexCount; }
+	unsigned short		GetTriangleCount() const { return triangleCount; }
+
 	// the first arrays: capacity vertices, all in use
-	void				SetVertexArrays( unsigned short capacity, NiPoint3 *vertices_, NiPoint3 *normals_, NiPoint2 *textures_,
+	void				SetBaseVertBuffer( unsigned short capacity, NiPoint3 *vertices_, NiPoint3 *normals_, NiPoint2 *textures_,
 										 NiColorA *colors_ );
-	void				SetTriangleArray( unsigned short capacity, unsigned short *triangles_ );
+	void				SetBaseTriBuffer( unsigned short capacity, unsigned short *triangles_ );
 	// overwrites a vertex; the optional values may be NULL
-	void				SetVertex( unsigned short index, const NiPoint3 *vertex, const NiPoint2 *texture, const NiPoint3 *normal,
+	void				SetVert( unsigned short index, const NiPoint3 *vertex, const NiPoint2 *texture, const NiPoint3 *normal,
 								   const NiColorA *color );
 	// appends a vertex or a triangle, into the blocks once the first arrays
 	// are full; returns its index
-	unsigned short		AddVertex( const NiPoint3 *vertex, const NiPoint2 *texture, const NiPoint3 *normal, const NiColorA *color );
-	unsigned short		AddTriangle( unsigned short corner0, unsigned short corner1, unsigned short corner2 );
+	unsigned short		PushVert( const NiPoint3 *vertex, const NiPoint2 *texture, const NiPoint3 *normal, const NiColorA *color );
+	unsigned short		PushTri( unsigned short corner0, unsigned short corner1, unsigned short corner2 );
 	// frees the blocks and empties their arrays
-	void				FreeBlocks();
+	void				Purge();
 	// copies each vertex out to the slot remap gives it, skipping 0xFFFF
-	void				GetVertices( const unsigned short *remap, NiPoint3 *vertices_, NiPoint2 *textures_, NiPoint3 *normals_,
+	void				PackVerts( const unsigned short *remap, NiPoint3 *vertices_, NiPoint2 *textures_, NiPoint3 *normals_,
 									 NiColorA *colors_ );
 	// copies each triangle out to the slot remap gives it, skipping 0xFFFF
-	void				GetTriangles( unsigned short *triangles_, const unsigned short *remap );
+	void				PackTris( unsigned short *triangles_, const unsigned short *remap );
 
 	bool				hasNormals;			// 0x04
 	bool				hasColors;			// 0x05
@@ -154,23 +166,23 @@ public:
 	NiColorA *			colors;				// 0x1C
 	unsigned short		triangleCapacity;	// 0x20
 	unsigned short *	triangles;			// 0x24
-	NiTArray<DamageVertexBlock *>	vertexBlocks;	// 0x28 owned
+	NiTArray<VertPool *>	vertexBlocks;	// 0x28 owned
 	NiTArray<unsigned short *>	triangleBlocks;		// 0x40 owned, 32 triangles each
 };
 
 /*
 ================
-FeatureCollector::AddVertex
+FeatureCollector::PushVert
 
-AddVertex and AddTriangle are inline: retail expands both in
-MetaVolumePolygonizer::Polygonize( Voxel &, VoxelBSPTree * ) and keeps
+PushVert and PushTri are inline: retail expands both in
+MetaVolumePolygonizer::Polygonize( Voxel &, VoxelBsp * ) and keeps
 their out-of-line copies (0x4C4E10, 0x4C5000) among the polygonizer's
 template copies, where DamageTool.exe has its PushVert and PushTri
 (0x4170B0, 0x4172A0).
 ================
 */
-// FUNCTION: STBC 0x004c4e10 ?AddVertex@FeatureCollector@@QAEGPBVNiPoint3@@PBVNiPoint2@@0PBVNiColorA@@@Z @game/DamagePolygonizer
-inline unsigned short FeatureCollector::AddVertex( const NiPoint3 *vertex, const NiPoint2 *texture, const NiPoint3 *normal,
+// FUNCTION: STBC 0x004c4e10 ?PushVert@FeatureCollector@@QAEGPBVNiPoint3@@PBVNiPoint2@@0PBVNiColorA@@@Z @game/DamagePolygonizer
+inline unsigned short FeatureCollector::PushVert( const NiPoint3 *vertex, const NiPoint2 *texture, const NiPoint3 *normal,
 												 const NiColorA *color ) {
 	if ( vertexCount < vertexCapacity ) {
 		vertices[vertexCount] = *vertex;
@@ -185,11 +197,11 @@ inline unsigned short FeatureCollector::AddVertex( const NiPoint3 *vertex, const
 		}
 	} else {
 		unsigned int extra = vertexCount - vertexCapacity;
-		unsigned int blockIndex = extra / DamageVertexBlock::SIZE;
-		unsigned int slot = extra % DamageVertexBlock::SIZE;
-		DamageVertexBlock *block;
+		unsigned int blockIndex = extra / VertPool::SIZE;
+		unsigned int slot = extra % VertPool::SIZE;
+		VertPool *block;
 		if ( blockIndex + 1 > vertexBlocks.GetSize() ) {
-			block = new DamageVertexBlock( hasTextures, hasNormals, hasColors );
+			block = new VertPool( hasTextures, hasNormals, hasColors );
 			vertexBlocks.Add( block );
 		} else {
 			block = vertexBlocks.GetAt( blockIndex );
@@ -211,12 +223,12 @@ inline unsigned short FeatureCollector::AddVertex( const NiPoint3 *vertex, const
 
 /*
 ================
-FeatureCollector::AddTriangle
+FeatureCollector::PushTri
 ================
 */
-// FUNCTION: STBC 0x004c5000 ?AddTriangle@FeatureCollector@@QAEGGGG@Z @game/DamagePolygonizer
+// FUNCTION: STBC 0x004c5000 ?PushTri@FeatureCollector@@QAEGGGG@Z @game/DamagePolygonizer
 // DRAFT: inline budget: retail calls NiTArray<unsigned short *>::SetSize and SetAt out of line (0x4BBAE0, 0x4BBB60), this build expands SetSize; the in-capacity branch agrees
-inline unsigned short FeatureCollector::AddTriangle( unsigned short corner0, unsigned short corner1, unsigned short corner2 ) {
+inline unsigned short FeatureCollector::PushTri( unsigned short corner0, unsigned short corner1, unsigned short corner2 ) {
 	if ( triangleCount < triangleCapacity ) {
 		int index = triangleCount * 3;
 		triangles[index++] = corner0;
@@ -224,11 +236,11 @@ inline unsigned short FeatureCollector::AddTriangle( unsigned short corner0, uns
 		triangles[index] = corner2;
 	} else {
 		unsigned int extra = triangleCount - triangleCapacity;
-		unsigned int blockIndex = extra / DamageVertexBlock::SIZE;
-		unsigned int slot = extra % DamageVertexBlock::SIZE;
+		unsigned int blockIndex = extra / VertPool::SIZE;
+		unsigned int slot = extra % VertPool::SIZE;
 		unsigned short *block;
 		if ( blockIndex + 1 > triangleBlocks.GetSize() ) {
-			block = new unsigned short[DamageVertexBlock::SIZE * 3];
+			block = new unsigned short[VertPool::SIZE * 3];
 			triangleBlocks.Add( block );
 		} else {
 			block = triangleBlocks.GetAt( blockIndex );

@@ -30,8 +30,8 @@ public:
 					TGSystemModule( void ) : TGModule( 0xA0000000 ) {}
 
 	// TGModule
-	virtual void	VirtualSlot00( void );		// the trace configuration, the window and renderer, the seed
-	virtual void	VirtualSlot05( void );		// the profiling and the trace outputs go
+	virtual void	Initialize( void );		// the trace configuration, the window and renderer, the seed
+	virtual void	Terminate( void );		// the profiling and the trace outputs go
 };
 
 #endif /* !__TGSYSTEMMODULE_H__ */

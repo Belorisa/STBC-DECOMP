@@ -34,7 +34,7 @@ class TGEventHandlerTable;
 class TGHandler;
 
 // GetObjType's value for a TGEvent.
-#define TGEVENT_TYPE			0x101
+#define CT_TGEVENT			0x101
 
 // The flags word: what the SWIG accessors IsLogged, IsPrivate and
 // IsNotSaved test.
@@ -67,8 +67,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -113,7 +113,10 @@ public:
 	// Clears the source and destination of every event that names the object.
 	static void		RemoveObjectReferences( TGObject *object );	// invented name
 
-	static bool		SaveEvents( TGStream *stream );				// invented name
+	// SWON's name: Tesla_pt.exe 0xD30E3E (TGEvent.cpp) counts the saved events, writes
+	// the count, then serializes each, reporting "TGEvent::SerializeCollection: ERROR:
+	// pEvent->Serialize returned false" on a failure, as this does.
+	static bool		SerializeCollection( TGStream *stream );
 	static bool		LoadEvents( TGStream *stream );				// invented name
 	static void		ReleaseEventTable( void );					// invented name
 	static void		RemoveAllEvents( void );					// invented name
@@ -126,12 +129,12 @@ protected:
 	friend class	TGEventQueue;
 	friend class	TGBroadcastHandlerList;
 
-	static bool		AddEvent( TGEvent *event );								// invented name
+	static bool		AddTGEventPtr( TGEvent *event );							// SWON's name (Tesla_pt.exe 0xD30C09: files the event in the table by ID)
 	static bool		RemoveEvent( TGEvent *event );							// invented name
 	static void		AddObjectReference( TGObject *object, TGEvent *event );	// invented name
 	static void		RemoveObjectReference( TGObject *object, TGEvent *event );	// invented name
 
-	TGObject *		source;					// 0x08 an ID between ReadFromStream and PostFixUp
+	TGObject *		source;					// 0x08 an ID between UnSerialize and PostFixUp
 	TGEventHandlerObject *	destination;	// 0x0C likewise
 	int				eventType;				// 0x10
 	float			timestamp;				// 0x14 -1 until the event is sent
@@ -139,12 +142,13 @@ protected:
 	__int16			refCount;				// 0x1A
 	TGEventHandlerTable *	currentTable;	// 0x1C while handled: the table of currentHandler; invented name
 	TGHandler *		currentHandler;			// 0x20 while handled: the handler running; invented name
-	TGEvent *		unknown24;				// 0x24 an ID between ReadFromStream and PostFixUp; the next event while it waits in the event manager's queue
+	TGEvent *		unknown24;				// 0x24 an ID between UnSerialize and PostFixUp; the next event while it waits in the event manager's queue
 
 	// Every live event, by ID.
 	static NiTMap<long, TGEvent *> *	eventTable;
-	// For each object named as a source or destination, the events naming it.
-	static NiTMap<TGObject *, NiTList<TGEvent *> *> *	objectEventTable;
+	// For each object named as a source or destination, the events naming it
+	// (SWON's s_pObjectEventMap: Tesla_pt.exe 0xD309C1's assert, TGEvent.cpp).
+	static NiTMap<TGObject *, NiTList<TGEvent *> *> *	objectEventMap;
 	static bool		keepEventTable;			// cleared at shutdown: the table is deleted once empty
 };
 
@@ -157,7 +161,7 @@ Derived classes inline it into their own.
 */
 // FUNCTION: STBC 0x006d5cf0
 inline bool TGEvent::IsTypeOf( int type ) {
-	if ( type == TGEVENT_TYPE ) {
+	if ( type == CT_TGEVENT ) {
 		return true;
 	}
 	return TGObject::IsTypeOf( type );

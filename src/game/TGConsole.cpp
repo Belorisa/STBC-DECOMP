@@ -32,10 +32,10 @@
 // FUNCTION: STBC 0x00735c60 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00735c70 _$E57
-// FUNCTION: STBC 0x00735c80 _$E56
-// FUNCTION: STBC 0x00735c90 _$E61
-// FUNCTION: STBC 0x00735ca0 _$E60
+// FUNCTION: STBC 0x00735c70 _$E64
+// FUNCTION: STBC 0x00735c80 _$E63
+// FUNCTION: STBC 0x00735c90 _$E68
+// FUNCTION: STBC 0x00735ca0 _$E67
 // FUNCTION: STBC 0x00735cb0 _$E72
 // FUNCTION: STBC 0x00735cc0 _$E71
 // FUNCTION: STBC 0x00735cd0 _$E76
@@ -44,14 +44,14 @@
 // FUNCTION: STBC 0x00735d00 _$E79
 // FUNCTION: STBC 0x00735d10 _$E84
 // FUNCTION: STBC 0x00735d20 _$E83
-// FUNCTION: STBC 0x00735d30 _$E208
-// FUNCTION: STBC 0x00735d40 _$E207
-// FUNCTION: STBC 0x00735d50 _$E150
-// FUNCTION: STBC 0x00735d60 _$E149
-// FUNCTION: STBC 0x00735d70 _$E163
-// FUNCTION: STBC 0x00735d80 _$E162
-// FUNCTION: STBC 0x00735d90 _$E213
-// FUNCTION: STBC 0x00735da0 _$E212
+// FUNCTION: STBC 0x00735d30 _$E106
+// FUNCTION: STBC 0x00735d40 _$E105
+// FUNCTION: STBC 0x00735d50 _$E113
+// FUNCTION: STBC 0x00735d60 _$E112
+// FUNCTION: STBC 0x00735d70 _$E126
+// FUNCTION: STBC 0x00735d80 _$E125
+// FUNCTION: STBC 0x00735d90 _$E131
+// FUNCTION: STBC 0x00735da0 _$E130
 // FUNCTION: STBC 0x00735db0 _$E218
 // FUNCTION: STBC 0x00735dc0 _$E217
 // FUNCTION: STBC 0x00735dd0 _$E222
@@ -60,28 +60,28 @@
 // FUNCTION: STBC 0x00735e00 _$E225
 // FUNCTION: STBC 0x00735e10 _$E233
 // FUNCTION: STBC 0x00735e20 _$E232
-// FUNCTION: STBC 0x00735e30 _$E290
-// FUNCTION: STBC 0x00735e40 _$E289
-// FUNCTION: STBC 0x00735e50 _$E294
-// FUNCTION: STBC 0x00735e60 _$E293
-// FUNCTION: STBC 0x00735e70 _$E108
-// FUNCTION: STBC 0x00735e80 _$E107
+// FUNCTION: STBC 0x00735e30 _$E287
+// FUNCTION: STBC 0x00735e40 _$E286
+// FUNCTION: STBC 0x00735e50 _$E291
+// FUNCTION: STBC 0x00735e60 _$E290
+// FUNCTION: STBC 0x00735e70 _$E136
+// FUNCTION: STBC 0x00735e80 _$E135
 // FUNCTION: STBC 0x00735e90 _$E276
 // FUNCTION: STBC 0x00735ea0 _$E275
-// FUNCTION: STBC 0x00735eb0 _$E283
-// FUNCTION: STBC 0x00735ec0 _$E282
-// FUNCTION: STBC 0x00735ed0 _$E306
-// FUNCTION: STBC 0x00735ee0 _$E305
+// FUNCTION: STBC 0x00735eb0 _$E280
+// FUNCTION: STBC 0x00735ec0 _$E279
+// FUNCTION: STBC 0x00735ed0 _$E303
+// FUNCTION: STBC 0x00735ee0 _$E302
 // FUNCTION: STBC 0x00735ef0 _$E310
 // FUNCTION: STBC 0x00735f00 _$E309
 // FUNCTION: STBC 0x00735f10 _$E350
 // FUNCTION: STBC 0x00735f20 _$E349
 // FUNCTION: STBC 0x00735f30 _$E356
 // FUNCTION: STBC 0x00735f40 _$E355
-// FUNCTION: STBC 0x00735f50 _$E298
-// FUNCTION: STBC 0x00735f60 _$E297
-// FUNCTION: STBC 0x00735f70 _$E302
-// FUNCTION: STBC 0x00735f80 _$E301
+// FUNCTION: STBC 0x00735f50 _$E295
+// FUNCTION: STBC 0x00735f60 _$E294
+// FUNCTION: STBC 0x00735f70 _$E299
+// FUNCTION: STBC 0x00735f80 _$E298
 // FUNCTION: STBC 0x00735f90 _$E314
 // FUNCTION: STBC 0x00735fa0 _$E313
 // FUNCTION: STBC 0x00735fb0 _$E318
@@ -98,12 +98,12 @@
 // FUNCTION: STBC 0x00736060 _$E337
 // FUNCTION: STBC 0x00736070 _$E342
 // FUNCTION: STBC 0x00736080 _$E341
-// FUNCTION: STBC 0x00736090 _$E113
-// FUNCTION: STBC 0x007360a0 _$E112
+// FUNCTION: STBC 0x00736090 _$E141
+// FUNCTION: STBC 0x007360a0 _$E140
 // FUNCTION: STBC 0x007360b0 _$E346
 // FUNCTION: STBC 0x007360c0 _$E345
-// FUNCTION: STBC 0x007360d0 _$E118
-// FUNCTION: STBC 0x007360e0 _$E117
+// FUNCTION: STBC 0x007360d0 _$E146
+// FUNCTION: STBC 0x007360e0 _$E145
 // FUNCTION: STBC 0x007360f0 _$E360
 // FUNCTION: STBC 0x00736100 _$E359
 // FUNCTION: STBC 0x00736110 _$E364
@@ -112,42 +112,42 @@
 // FUNCTION: STBC 0x00736140 _$E367
 // FUNCTION: STBC 0x00736150 _$E372
 // FUNCTION: STBC 0x00736160 _$E371
-// FUNCTION: STBC 0x00736170 _$E127
-// FUNCTION: STBC 0x00736180 _$E126
+// FUNCTION: STBC 0x00736170 _$E155
+// FUNCTION: STBC 0x00736180 _$E154
 // FUNCTION: STBC 0x00736190 _$E376
 // FUNCTION: STBC 0x007361a0 _$E375
 // FUNCTION: STBC 0x007361b0 _$E380
 // FUNCTION: STBC 0x007361c0 _$E379
 // FUNCTION: STBC 0x007361d0 _$E384
 // FUNCTION: STBC 0x007361e0 _$E383
-// FUNCTION: STBC 0x007361f0 _$E133
-// FUNCTION: STBC 0x00736200 _$E132
-// FUNCTION: STBC 0x00736210 _$E138
-// FUNCTION: STBC 0x00736220 _$E137
-// FUNCTION: STBC 0x00736230 _$E168
-// FUNCTION: STBC 0x00736240 _$E167
+// FUNCTION: STBC 0x007361f0 _$E161
+// FUNCTION: STBC 0x00736200 _$E160
+// FUNCTION: STBC 0x00736210 _$E166
+// FUNCTION: STBC 0x00736220 _$E165
+// FUNCTION: STBC 0x00736230 _$E176
+// FUNCTION: STBC 0x00736240 _$E175
 // FUNCTION: STBC 0x00736250 _$E388
 // FUNCTION: STBC 0x00736260 _$E387
-// FUNCTION: STBC 0x00736270 _$E173
-// FUNCTION: STBC 0x00736280 _$E172
+// FUNCTION: STBC 0x00736270 _$E181
+// FUNCTION: STBC 0x00736280 _$E180
 // FUNCTION: STBC 0x00736290 _$E392
 // FUNCTION: STBC 0x007362a0 _$E391
 // FUNCTION: STBC 0x007362b0 _$E396
 // FUNCTION: STBC 0x007362c0 _$E395
-// FUNCTION: STBC 0x007362d0 _$E178
-// FUNCTION: STBC 0x007362e0 _$E177
+// FUNCTION: STBC 0x007362d0 _$E186
+// FUNCTION: STBC 0x007362e0 _$E185
 // FUNCTION: STBC 0x007362f0 _$E400
 // FUNCTION: STBC 0x00736300 _$E399
-// FUNCTION: STBC 0x00736310 _$E143
-// FUNCTION: STBC 0x00736320 _$E142
+// FUNCTION: STBC 0x00736310 _$E171
+// FUNCTION: STBC 0x00736320 _$E170
 // FUNCTION: STBC 0x00736330 _$E404
 // FUNCTION: STBC 0x00736340 _$E403
 // FUNCTION: STBC 0x00736350 _$E408
 // FUNCTION: STBC 0x00736360 _$E407
-// FUNCTION: STBC 0x00736370 _$E183
-// FUNCTION: STBC 0x00736380 _$E182
-// FUNCTION: STBC 0x00736390 _$E188
-// FUNCTION: STBC 0x007363a0 _$E187
+// FUNCTION: STBC 0x00736370 _$E191
+// FUNCTION: STBC 0x00736380 _$E190
+// FUNCTION: STBC 0x00736390 _$E196
+// FUNCTION: STBC 0x007363a0 _$E195
 // FUNCTION: STBC 0x007363b0 _$E412
 // FUNCTION: STBC 0x007363c0 _$E411
 // FUNCTION: STBC 0x007363d0 _$E416
@@ -164,16 +164,20 @@
 // FUNCTION: STBC 0x00736480 _$E435
 // FUNCTION: STBC 0x00736490 _$E440
 // FUNCTION: STBC 0x007364a0 _$E439
-// FUNCTION: STBC 0x007364b0 _$E193
-// FUNCTION: STBC 0x007364c0 _$E192
+// FUNCTION: STBC 0x007364b0 _$E201
+// FUNCTION: STBC 0x007364c0 _$E200
 // FUNCTION: STBC 0x007364d0 _$E444
 // FUNCTION: STBC 0x007364e0 _$E443
-// FUNCTION: STBC 0x007364f0 _$E198
-// FUNCTION: STBC 0x00736500 _$E197
-// FUNCTION: STBC 0x00736510 _$E203
-// FUNCTION: STBC 0x00736520 _$E202
+// FUNCTION: STBC 0x007364f0 _$E206
+// FUNCTION: STBC 0x00736500 _$E205
+// FUNCTION: STBC 0x00736510 _$E211
+// FUNCTION: STBC 0x00736520 _$E210
 
 // The prompt in front of the input line's text.
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x00737260 _$E463
+// FUNCTION: STBC 0x00737280 _$E462
 #define PROMPT_STRING		"> "
 #define PROMPT_LENGTH		2
 
@@ -362,7 +366,7 @@ void TGConsole::KeyboardHandler( TGKeyboardEvent *event ) {
 			if ( prompt != NULL ) {
 				TGString text( PROMPT_STRING );
 				if ( historyPos != NULL ) {
-					text.Unknown6F4A40( lines.Get( historyPos ) );
+					text.AppendC( lines.Get( historyPos ) );
 				}
 				prompt->SetString( &text, true );
 			}
@@ -402,25 +406,25 @@ its parent.
 ================
 */
 // FUNCTION: STBC 0x00736ba0
-// PARKED: schedule: retail stores the bounds' third dword after loading the top for the sum, this build before
 void TGConsole::KeepInView( void ) {
 	TGUIObject *last = GetLastChild();
-	if ( last != NULL ) {
-		TGRect lastBounds;
-		last->GetBounds( &lastBounds );
-		float bottom = lastBounds.GetBottom();
-		float height = GetHeight();
-		if ( bottom > height ) {
-			float width = GetWidth();
-			Resize( width, bottom, false );
-		}
-		if ( parent != NULL ) {
-			float parentHeight = parent->GetHeight();
-			if ( GetBottom() != parentHeight ) {
-				height = GetHeight();
-				SetPosition( 0.0f, parentHeight - height, false );
-				Layout();
-			}
+	if ( last == NULL ) {
+		return;
+	}
+	TGRect lastBounds;
+	last->GetBounds( &lastBounds );
+	float bottom = lastBounds.GetBottom();
+	float height = GetHeight();
+	if ( bottom > height ) {
+		float width = GetWidth();
+		Resize( width, bottom, false );
+	}
+	if ( parent != NULL ) {
+		float parentHeight = parent->GetHeight();
+		if ( GetBottom() != parentHeight ) {
+			height = GetHeight();
+			SetPosition( 0.0f, parentHeight - height, false );
+			Layout();
 		}
 	}
 }
@@ -495,12 +499,12 @@ void TGConsole::Layout( void ) {
 
 /*
 ================
-TGConsole::VirtualSlot59
+TGConsole::UpdateCompletelyVisible
 ================
 */
 // FUNCTION: STBC 0x00736f10
-void TGConsole::VirtualSlot59( void ) {
-	TGPane::VirtualSlot59();
+void TGConsole::UpdateCompletelyVisible( void ) {
+	TGPane::UpdateCompletelyVisible();
 	if ( parent != NULL ) {
 		parent->SetAlwaysHandleEvents();
 	}
@@ -575,7 +579,7 @@ The text without the prompt.
 // FUNCTION: STBC 0x00737090
 void TGPrompt::GetString( TGString *string ) {
 	*string = this->string;
-	string->Unknown6F55C0( 0, PROMPT_LENGTH );
+	string->Remove( 0, PROMPT_LENGTH );
 }
 
 /*
@@ -587,9 +591,9 @@ The text without the prompt, as a new C string.
 */
 // FUNCTION: STBC 0x007370b0
 char *TGPrompt::GetCString( void ) {
-	string.Unknown6F55C0( 0, PROMPT_LENGTH );
-	char *text = string.Unknown6F56F0();
-	string.Unknown6F5020( 0, PROMPT_STRING );
+	string.Remove( 0, PROMPT_LENGTH );
+	char *text = string.GetCString();
+	string.InsertC( 0, PROMPT_STRING );
 	return text;
 }
 
@@ -620,40 +624,40 @@ void TGPrompt::KeyboardHandler( TGKeyboardEvent *event ) {
 
 /*
 ================
-TGConsole::WriteToStream
+TGConsole::Serialize
 ================
 */
 // FUNCTION: STBC 0x00737140
-bool TGConsole::WriteToStream( TGStream *stream ) {
-	if ( !TGPane::WriteToStream( stream ) ) {
+bool TGConsole::Serialize( TGStream *stream ) {
+	if ( !TGPane::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteLong( lines.GetSize() );
 	NiTListIterator pos = lines.GetHeadPos();
 	while ( pos != NULL ) {
-		stream->VirtualSlot11( lines.GetNext( pos ) );
+		stream->WriteAllocatedString( lines.GetNext( pos ) );
 	}
-	stream->VirtualSlot11( fontName );
+	stream->WriteAllocatedString( fontName );
 	stream->WriteFloat( fontSize );
 	return true;
 }
 
 /*
 ================
-TGConsole::ReadFromStream
+TGConsole::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x007371a0
-bool TGConsole::ReadFromStream( TGStream *stream ) {
-	if ( !TGPane::ReadFromStream( stream ) ) {
+bool TGConsole::UnSerialize( TGStream *stream ) {
+	if ( !TGPane::UnSerialize( stream ) ) {
 		return false;
 	}
 	int numLines = stream->ReadLong();
 	for ( int i = numLines; i > 0; i-- ) {
-		lines.AddTail( stream->VirtualSlot10( -1 ) );
+		lines.AddTail( stream->ReadAllocatedString( -1 ) );
 	}
 	historyPos = NULL;
-	fontName = stream->VirtualSlot10( -1 );
+	fontName = stream->ReadAllocatedString( -1 );
 	fontSize = stream->ReadFloat();
 	return true;
 }

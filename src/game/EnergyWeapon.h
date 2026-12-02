@@ -45,8 +45,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -100,7 +100,7 @@ protected:
 };
 
 // GetObjType's value for an EnergyWeapon.
-#define ENERGYWEAPON_TYPE		0x802B
+#define CT_ENERGY_WEAPON		0x802B
 
 /*
 ================
@@ -109,7 +109,7 @@ EnergyWeapon::IsTypeOf
 */
 // FUNCTION: STBC 0x0056fa60
 inline bool EnergyWeapon::IsTypeOf( int type ) {
-	if ( type == ENERGYWEAPON_TYPE ) {
+	if ( type == CT_ENERGY_WEAPON ) {
 		return true;
 	}
 	return Weapon::IsTypeOf( type );

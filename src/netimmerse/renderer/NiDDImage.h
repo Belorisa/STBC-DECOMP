@@ -24,7 +24,7 @@
 #include "NiImage.h"
 #include "NiTList.h"
 #include "NiD3D7.h"
-#include "NiTextureManager.h"
+#include "D3DTextureManager.h"
 
 class NiPixelDesc;
 class NiDDPixelDesc;
@@ -33,10 +33,10 @@ class NiRawImageData;
 // a surface made from the image (name invented)
 class NiDDImageSurface {
 public:
-	IDirectDrawSurface7 *	surface;
+	IDirectDrawSurface7 *	surf;			// AnimOnly.exe 0x517307 (NiDDImage.cpp): assert( pImSurf->pSurf )
 	unsigned int			format;			// the surface's NiDDPixelDesc index
 	IDirectDraw7 *			directDraw;		// the DirectDraw object of the surface
-	bool					unknown0C;		// set for every surface by NiDDImage's slot 12
+	bool					needsReload;	// set for every surface by ReloadFromSource: filled again from the pixels on its next use (name invented)
 };
 
 // the texture entry of the image in one texture manager table. NiDDImage
@@ -44,7 +44,7 @@ public:
 // invented)
 class NiDDImageBlock {
 public:
-	NiTextureManager::_DPSetupTexture *		entry;
+	D3DTextureManager::_DPSetupTexture *		entry;
 	unsigned int			entryId;		// the id of the manager table that holds entry
 	NiDDImageBlock *		next;
 };
@@ -64,70 +64,75 @@ public:
 	// FUNCTION: STBC 0x7C75C0 ?GetRTTI@NiDDImage@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
+protected:
 	virtual					~NiDDImage();
+public:
 
-	virtual bool			VirtualSlot12();
-	virtual bool			VirtualSlot13( void *unknown );	// releases the surfaces
+	virtual bool			ReloadFromSource();
+protected:
+	virtual bool			ClearImages( void *unknown );	// releases the surfaces
 
 							NiDDImage();
+public:
 
 	// the image's texture entry in the manager table of an id; NULL when
 	// it has none (name invented)
-	NiTextureManager::_DPSetupTexture *		GetEntry( unsigned int id ) const;
+	D3DTextureManager::_DPSetupTexture *		GetEntry( unsigned int id ) const;
 
-	// sets the image's texture entry in the manager table of an id (name
-	// invented)
-	void					SetEntry( unsigned int id, NiTextureManager::_DPSetupTexture *entry_ );
+	// sets the image's texture entry in the manager table of an id (DamageTool.exe's name)
+	void					SetRendererData( unsigned int id, D3DTextureManager::_DPSetupTexture *entry_ );
 
-	// drops the texture entries of a manager table from every image (name
-	// invented)
-	static void				RemoveAllEntries( unsigned int id );
+	// drops the texture entries of a manager table from every image (DamageTool.exe's name)
+	static void				ClearAllRenderData( unsigned int id );
 
+protected:
 	// a system-memory texture surface of the image's size in a format,
-	// with the image's mipmaps when it wants them (name invented)
-	bool					CreateSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc &format,
+	// with the image's mipmaps when it wants them (DamageTool.exe's name)
+	bool					CreateDDSurf( IDirectDraw7 *directDraw, const NiDDPixelDesc &format,
 										   IDirectDrawSurface7 *&surface, bool unused );
+public:
 
 	// iteration over the surfaces, through the image's own position
-	IDirectDrawSurface7 *	Unknown7C6610();
-	IDirectDrawSurface7 *	Unknown7C6630();
-	// writes the first surface and its mipmaps to a file (name invented)
-	bool					Save( const char *name );
+	IDirectDrawSurface7 *	FirstDDSurface();
+	IDirectDrawSurface7 *	NextDDSurface();
+	// writes the first surface and its mipmaps to a file (DamageTool.exe's name)
+	bool					WriteFormattedData( const char *name );
 
 	// the surface of the image for a DirectDraw object in one of the
 	// manager's pixel formats, made when there is none, and its format;
-	// false when there is none (name invented)
-	bool					Unknown7C6370( IDirectDraw7 *directDraw, const NiDDPixelDesc **formats, bool unknown3, bool unknown4,
+	// false when there is none (DamageTool.exe's name)
+	bool					GetDDSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc **formats, bool trueColor, bool unknown4,
 										   IDirectDrawSurface7 *&surface, const NiDDPixelDesc *&format );
 
 	// the surface of the image for a DirectDraw object in a pixel format,
-	// made when there is none (name invented)
-	bool					Unknown7C6270( IDirectDraw7 *directDraw, const NiDDPixelDesc *format, bool unknown3,
+	// made when there is none (DamageTool.exe's name)
+	bool					GetDDSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc *format, bool unknown3,
 										   IDirectDrawSurface7 *&surface );
 
-	// makes the image's surface from its buffer (unknown58) or from its
+protected:
+	// makes the image's surface from its buffer (formatted) or from its
 	// pixels; with no single format, in the first of the formats that works
-	bool					Unknown7C59E0( IDirectDraw7 *directDraw, const NiDDPixelDesc *&format, bool unknown3,
+	bool					CreateDDFromFormatted( IDirectDraw7 *directDraw, const NiDDPixelDesc *&format, bool unknown3,
 										   IDirectDrawSurface7 *&surface, const NiDDPixelDesc *single,
 										   const NiDDPixelDesc **formats );
-	bool					Unknown7C5C60( IDirectDraw7 *directDraw, const NiDDPixelDesc *&format, bool unknown3,
+	bool					CreateDDFromSource( IDirectDraw7 *directDraw, const NiDDPixelDesc *&format, bool unknown3,
 										   IDirectDrawSurface7 *&surface, const NiDDPixelDesc *single,
-										   const NiDDPixelDesc **formats, bool unknown7 );
+										   const NiDDPixelDesc **formats, bool trueColor );
 
 	// copies raw pixels into a surface and its mipmap levels
-	bool					Unknown7C5330( NiRawImageData *raw, const NiDDPixelDesc &format, IDirectDrawSurface7 *surface );
+	bool					CopyExtRawDataToDDSurface( NiRawImageData *raw, const NiDDPixelDesc &format, IDirectDrawSurface7 *surface );
 
 	// fills a marked surface again from the image's pixels
-	bool					Unknown7C6080( const NiDDPixelDesc *format, IDirectDrawSurface7 *surface, bool unknown );
+	bool					ReloadDDFromSource( const NiDDPixelDesc *format, IDirectDrawSurface7 *surface, bool unknown );
+public:
 
 	// NiImage's creation function (0x7C6490)
-	static NiImage *		Create();
-	// an image read from a file of raw pixels (name invented)
-	static NiDDImage *		CreateFromRawFile( const char *filename );
+	static NiImage *		CreateDDImage();
+	// an image read from a file of raw pixels (DamageTool.exe's name)
+	static NiDDImage *		CreateFromFormattedData( const char *filename );
 
-	// runs slot 13 on every image, when the DirectDraw object goes (name
-	// invented)
-	static bool				ReleaseAllSurfaces( IDirectDraw7 *directDraw );
+	// runs slot 13 on every image, when the DirectDraw object goes (DamageTool.exe's name)
+	static bool				ClearAllDDImages( IDirectDraw7 *directDraw );
 
 	static const NiRTTI		rtti;
 
@@ -136,10 +141,10 @@ protected:
 	NiTListIterator			surfacePos;	// the iteration's position
 	NiDDImageBlock			entries;		// the entry in the first table to ask (entryId 0 for none), heading the
 											// chain of the entries in other tables (name invented)
-	NiDDImageBuffer *		unknown58;		// freed by the destructor
+	NiDDImageBuffer *		formatted;		// freed by the destructor (AnimOnly.exe 0x516532, NiDDImage.cpp: m_pFormatted)
 
-	static NiTList<NiDDImage *>	images;	// every live NiDDImage
-	static unsigned int		instances;	// live NiDDImages (name invented)
+	static NiTList<NiDDImage *>	allImages;	// every live NiDDImage
+	static unsigned int		numAllocated;	// live NiDDImages (DamageTool.exe: ms_uiNumAllocated)
 };
 
 class NiDDBufferImage : public NiDDImage {
@@ -147,17 +152,19 @@ public:
 	// FUNCTION: STBC 0x7C75D0 ?GetRTTI@NiDDBufferImage@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
+protected:
 	virtual					~NiDDBufferImage();
 
-	virtual bool			VirtualSlot13( void *unknown );
+	virtual bool			ClearImages( void *unknown );
+public:
 
-							NiDDBufferImage() { unknown5C = NULL; }
+							NiDDBufferImage() { bufferSurface = NULL; }
 
-	bool					Unknown7C70C0( IDirectDrawSurface7 **surface );
+	bool					GetDDSourceSurface( IDirectDrawSurface7 **surface );
 
 	// reads the frame buffer surface's pixels into raw pixels; false when
 	// there is no surface or it cannot be read
-	bool					Unknown7C7160( NiRawImageData *raw );
+	bool					CopyBufferToRawData( NiRawImageData *raw );
 
 	// the image of a frame buffer's surface; NULL without a surface
 	static NiDDBufferImage *	Create( IDirectDrawSurface7 *surface, IDirectDraw7 *directDraw );
@@ -165,7 +172,7 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	NiDDImageSurface *		unknown5C;		// the frame buffer surface's record, also in the surface list
+	NiDDImageSurface *		bufferSurface;	// the frame buffer surface's record, also in the surface list (name invented)
 };
 
 /*
@@ -175,7 +182,7 @@ NiDDImage::GetEntry
 As the debug copy has it (AnimOnly.exe 0x531AF0).
 ================
 */
-inline NiTextureManager::_DPSetupTexture *NiDDImage::GetEntry( unsigned int id ) const {
+inline D3DTextureManager::_DPSetupTexture *NiDDImage::GetEntry( unsigned int id ) const {
 	if ( id == entries.entryId ) {
 		return entries.entry;
 	}
@@ -193,11 +200,11 @@ inline NiTextureManager::_DPSetupTexture *NiDDImage::GetEntry( unsigned int id )
 
 /*
 ================
-NiDDImage::SetEntry
+NiDDImage::SetRendererData
 ================
 */
 // FUNCTION: STBC 0x7D7B00
-inline void NiDDImage::SetEntry( unsigned int id, NiTextureManager::_DPSetupTexture *entry_ ) {
+inline void NiDDImage::SetRendererData( unsigned int id, D3DTextureManager::_DPSetupTexture *entry_ ) {
 	if ( id == entries.entryId ) {
 		entries.entry = entry_;
 		return;

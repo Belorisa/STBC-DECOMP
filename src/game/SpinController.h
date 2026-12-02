@@ -29,7 +29,7 @@ class SpinController : public NiTimeController {
 public:
 	// the stream's creation function: a new controller, read with a plain
 	// controller's record
-	static void				CreateObject( NiStream &stream, NiObject *&object );
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
 
 	// cloning
 	virtual NiObject *		CreateClone();

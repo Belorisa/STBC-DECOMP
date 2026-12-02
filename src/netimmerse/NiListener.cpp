@@ -7,8 +7,8 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0078d500 _$E200
-// FUNCTION: STBC 0x0078d520 _$E199
+// FUNCTION: STBC 0x0078d500 _$E98
+// FUNCTION: STBC 0x0078d520 _$E97
 // FUNCTION: STBC 0x0078d480 _$E17
 // FUNCTION: STBC 0x0078d490 _$E14
 // FUNCTION: STBC 0x0078d4a0 _$E16
@@ -19,10 +19,10 @@
 // FUNCTION: STBC 0x0078d4f0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0078d530 _$E30
-// FUNCTION: STBC 0x0078d540 _$E29
-// FUNCTION: STBC 0x0078d550 _$E187
-// FUNCTION: STBC 0x0078d560 _$E186
+// FUNCTION: STBC 0x0078d530 _$E37
+// FUNCTION: STBC 0x0078d540 _$E36
+// FUNCTION: STBC 0x0078d550 _$E85
+// FUNCTION: STBC 0x0078d560 _$E84
 // FUNCTION: STBC 0x0078d570 _$E41
 // FUNCTION: STBC 0x0078d580 _$E40
 // FUNCTION: STBC 0x0078d590 _$E45
@@ -31,25 +31,25 @@
 // FUNCTION: STBC 0x0078d5c0 _$E48
 // FUNCTION: STBC 0x0078d5d0 _$E53
 // FUNCTION: STBC 0x0078d5e0 _$E52
-// FUNCTION: STBC 0x0078d5f0 _$E177
-// FUNCTION: STBC 0x0078d600 _$E176
-// FUNCTION: STBC 0x0078d620 _$E181
-// FUNCTION: STBC 0x0078d630 _$E180
+// FUNCTION: STBC 0x0078d5f0 _$E75
+// FUNCTION: STBC 0x0078d600 _$E74
+// FUNCTION: STBC 0x0078d620 _$E79
+// FUNCTION: STBC 0x0078d630 _$E78
 
 // The rtti's construction and exit destruction.
-// FUNCTION: STBC 0x0078cb70 _$E193
-// FUNCTION: STBC 0x0078cb80 _$E189
-// FUNCTION: STBC 0x0078cba0 _$E192
-// FUNCTION: STBC 0x0078cbb0 _$E190
+// FUNCTION: STBC 0x0078cb70 _$E91
+// FUNCTION: STBC 0x0078cb80 _$E87
+// FUNCTION: STBC 0x0078cba0 _$E90
+// FUNCTION: STBC 0x0078cbb0 _$E88
 // DATA: STBC 0x99FD60 ?rtti@NiListener@@2VNiRTTI@@B
 const NiRTTI NiListener::rtti( "NiListener", &NiAVObject::rtti );
 
 /*
 ================
-NiListener::Register
+NiListener::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x78CBD0 ?Register@NiListener@@SAHXZ
+// FUNCTION: STBC 0x78CBD0 ?RegisterLoader@NiListener@@SAHXZ
 NiImplementRegister( NiListener )
 
 /*
@@ -111,7 +111,6 @@ NiListener::Update
 ================
 */
 // FUNCTION: STBC 0x78CFA0
-// PARKED: x87 scheduling: retail computes 1/scale as fld 1.0; fdiv st(1) and pops the scale after; this build folds it to fdivr [1.0] (operator/, operator*=, a named scale and operator/= tried)
 void NiListener::Update() {
 	if ( listeners.IsEmpty() ) {
 		return;
@@ -121,8 +120,13 @@ void NiListener::Update() {
 	NiPoint3 dir = worldRotate * direction;
 	NiPoint3 upDir = worldRotate * up;
 	NiPoint3 velocity = worldVelocity;
-	velocity *= 1.0f / ( NiSoundSystem::GetSoundSystem()->GetUnitsPerMeter() * 1000.0f );
-	velocity.z = -velocity.z;
+	// Miles wants metres per millisecond, and its z axis points the other way
+	// (the statements are Gamebryo 1.2.2's NiMilesListener/NiMilesSource::Update)
+	float unitsPerMeter = NiSoundSystem::GetSoundSystem()->GetUnitsPerMeter();
+	float thousandUnitsPerMeter = (float)1000.0 * unitsPerMeter;
+	velocity.x = velocity.x / thousandUnitsPerMeter;
+	velocity.y = velocity.y / thousandUnitsPerMeter;
+	velocity.z = -velocity.z / thousandUnitsPerMeter;
 	dir.z *= -1.0;
 	upDir.z *= -1.0;
 	position.z *= -1.0;
@@ -190,15 +194,15 @@ void NiListener::GetListenerOrientation( NiPoint3 &dir, NiPoint3 &upDir ) {
 
 /*
 ================
-NiListener::CreateObject
+NiListener::CreateFromStream
 
 Loads into the sound system's listener rather than a new object.
 ================
 */
 // FUNCTION: STBC 0x78D250
-void NiListener::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiListener::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiListener *listener = NiSoundSystem::GetSoundSystem()->GetListener();
-	stream.SetLoadRecord( new NiListenerLoadRecord );
+	stream.SetLoadRecord( new NiListener::LinkRecord );
 	listener->LoadBinary( stream );
 	object = listener;
 }

@@ -27,7 +27,7 @@
 #include "TGIcon.h"
 
 // GetObjType's value for a RadarBlip.
-#define RADARBLIP_TYPE			0x8105
+#define CT_RADAR_BLIP			0x8105
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x005432b0 ??_GRadarBlip@@UAEPAXI@Z @game/RadarScope
@@ -47,8 +47,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );

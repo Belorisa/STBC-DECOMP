@@ -18,20 +18,20 @@
 // FUNCTION: STBC 0x007ddd80 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007dddb0 _$E30
+// FUNCTION: STBC 0x007dddb0 _$E37
 // FUNCTION: STBC 0x007dddc0 _$E41
 // FUNCTION: STBC 0x007dddd0 _$E45
 // FUNCTION: STBC 0x007ddde0 _$E49
 // FUNCTION: STBC 0x007ddf00 _$E53
-// FUNCTION: STBC 0x007ddfc0 _$E177
-// FUNCTION: STBC 0x007ddfd0 _$E181
-// FUNCTION: STBC 0x007ddfe0 _$E119
-// FUNCTION: STBC 0x007ddff0 _$E132
+// FUNCTION: STBC 0x007ddfc0 _$E75
+// FUNCTION: STBC 0x007ddfd0 _$E79
+// FUNCTION: STBC 0x007ddfe0 _$E86
+// FUNCTION: STBC 0x007ddff0 _$E99
 // FUNCTION: STBC 0x007de010 _$E191
 // FUNCTION: STBC 0x007de020 _$E195
 // FUNCTION: STBC 0x007de030 _$E199
 // FUNCTION: STBC 0x007de040 _$E206
-// FUNCTION: STBC 0x007de000 _$E186
+// FUNCTION: STBC 0x007de000 _$E104
 
 // FUNCTION: STBC 0x007dbf30 _$E212
 // FUNCTION: STBC 0x007dbf50 _$E209
@@ -40,10 +40,10 @@ const NiRTTI NiAVObject::rtti( "NiAVObject", &NiObjectNET::rtti );
 
 /*
 ================
-NiAVObject::Register
+NiAVObject::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7DBF70 ?Register@NiAVObject@@SAHXZ
+// FUNCTION: STBC 0x7DBF70 ?RegisterLoader@NiAVObject@@SAHXZ
 NiImplementRegister( NiAVObject )
 
 /*
@@ -78,6 +78,9 @@ NiAVObject::~NiAVObject
 */
 // FUNCTION: STBC 0x7DC210
 NiAVObject::~NiAVObject() {
+	// AnimOnly.exe 0x414986 calls Gamebryo's DetachAllProperties here (0x417890);
+	// declaring it in NiAVObject.h loses AILogScope::Report (0x474FD0, a
+	// declaration-count flip), so the list is emptied in place
 	properties.RemoveAll();
 	delete modelABV;
 	delete worldABV;
@@ -168,11 +171,13 @@ world transform and bound.
 */
 // FUNCTION: STBC 0x7DC5F0
 void NiAVObject::UpdateDownwardPass( float time ) {
-	for ( NiPropertyList *node = &properties; node; node = node->GetNext() ) {
+	NiPropertyList *node = &properties;
+	while ( node ) {
 		NiProperty *property = node->GetItem();
 		if ( property && property->GetControllers() ) {
 			property->Update( time );
 		}
+		node = node->GetNext();
 	}
 
 	for ( NiTimeController *controller = GetControllers(); controller; controller = controller->GetNext() ) {
@@ -294,7 +299,7 @@ void NiAVObject::UpdateEffectsDownward( NiDynamicEffectState *parentState ) {
 
 /*
 ================
-NiAVObject::Unknown7DCA70
+NiAVObject::CullAgainstPlanes
 
 The culling half of CullShow: true when the world bound lies wholly behind
 a camera plane in use; the planes it lies wholly in front of are disabled
@@ -302,7 +307,7 @@ and set in the mask.
 ================
 */
 // FUNCTION: STBC 0x7DCA70
-bool NiAVObject::Unknown7DCA70( NiCamera *camera, NiBitVector &disabled ) {
+bool NiAVObject::CullAgainstPlanes( NiCamera *camera, NiBitVector &disabled ) {
 	int count = camera->GetPlaneCount();
 	NiTArray<NiPlane *> &planes = camera->GetPlaneArray();
 	NiBitVector &disabledPlanes = camera->GetDisabledPlanes();
@@ -324,13 +329,13 @@ bool NiAVObject::Unknown7DCA70( NiCamera *camera, NiBitVector &disabled ) {
 
 /*
 ================
-NiAVObject::Unknown7DCB00
+NiAVObject::ResetPlanes
 
 The restoring half of CullShow: enables again the planes of the mask.
 ================
 */
 // FUNCTION: STBC 0x7DCB00
-void NiAVObject::Unknown7DCB00( NiCamera *camera, NiBitVector &disabled ) {
+void NiAVObject::ResetPlanes( NiCamera *camera, NiBitVector &disabled ) {
 	int count = camera->GetPlaneCount();
 	NiBitVector &disabledPlanes = camera->GetDisabledPlanes();
 	for ( int i = 0; i < count; i++ ) {
@@ -342,25 +347,25 @@ void NiAVObject::Unknown7DCB00( NiCamera *camera, NiBitVector &disabled ) {
 
 /*
 ================
-NiAVObject::VirtualSlot35
+NiAVObject::OnPreDisplay
 
 Passes the call on to every controller.
 ================
 */
 // FUNCTION: STBC 0x7DCB50
-void NiAVObject::VirtualSlot35( NiCamera *camera ) {
+void NiAVObject::OnPreDisplay( NiCamera *camera ) {
 	for ( NiTimeController *controller = GetControllers(); controller; controller = controller->GetNext() ) {
-		controller->VirtualSlot15();
+		controller->OnPreDisplay();
 	}
 }
 
 /*
 ================
-NiAVObject::VirtualSlot36
+NiAVObject::OnPostDisplay
 ================
 */
 // FUNCTION: STBC 0x7DCB70
-void NiAVObject::VirtualSlot36( NiCamera *camera ) {
+void NiAVObject::OnPostDisplay( NiCamera *camera ) {
 }
 
 /*
@@ -381,38 +386,38 @@ void NiAVObject::CullShow( NiCamera *camera ) {
 	}
 
 	NiBitVector disabled;
-	bool culled = Unknown7DCA70( camera, disabled );
+	bool culled = CullAgainstPlanes( camera, disabled );
 	if ( !culled ) {
-		VirtualSlot35( camera );
+		OnPreDisplay( camera );
 		Display( camera );
-		VirtualSlot36( camera );
+		OnPostDisplay( camera );
 	}
-	Unknown7DCB00( camera, disabled );
+	ResetPlanes( camera, disabled );
 }
 
 /*
 ================
-NiAVObject::Unknown7DCC80
+NiAVObject::ValidateRenderState
 ================
 */
 // FUNCTION: STBC 0x7DCC80
-unsigned int NiAVObject::Unknown7DCC80( NiRender *renderer ) {
+unsigned int NiAVObject::ValidateRenderState( NiRender *renderer ) {
 	if ( !renderer ) {
 		return 0x800000;
 	}
-	return renderer->VirtualSlot15( GetPropertyState(), GetEffectState() );
+	return renderer->ValidateRenderState( GetPropertyState(), GetEffectState() );
 }
 
 /*
 ================
-NiAVObject::SetModelABV
+NiAVObject::SetModelSpaceBoundingVolume
 
 Takes ownership of the volume and replaces the world volume with a new
 volume of the same type.
 ================
 */
 // FUNCTION: STBC 0x7DCD60
-void NiAVObject::SetModelABV( NiBoundingVolume *volume ) {
+void NiAVObject::SetModelSpaceBoundingVolume( NiBoundingVolume *volume ) {
 	delete modelABV;
 	modelABV = volume;
 	delete worldABV;
@@ -421,21 +426,21 @@ void NiAVObject::SetModelABV( NiBoundingVolume *volume ) {
 
 /*
 ================
-NiAVObject::TestBoundIntersect
+NiAVObject::BoundingVolumeTestIntersect
 
 An object without a model volume stands in with a volume around its world
 bound.
 ================
 */
 // FUNCTION: STBC 0x7DCDB0
-bool NiAVObject::TestBoundIntersect( float deltaTime, NiAVObject *other ) {
+bool NiAVObject::BoundingVolumeTestIntersect( float deltaTime, NiAVObject *other ) {
 	if ( !modelABV ) {
 		if ( !other->modelABV ) {
 			return NiBound::TestIntersect( deltaTime, worldBound, worldVelocity, other->worldBound, other->worldVelocity );
 		}
 		other->worldABV->UpdateWorldData( *other->modelABV, other->worldRotate, other->worldTranslate, other->worldScale );
 		// the volume around the bound is never deleted
-		return NiBoundingVolume::TestIntersect( deltaTime, *NiBoundingVolume::CreateFromBound( worldBound ), worldVelocity,
+		return NiBoundingVolume::TestIntersect( deltaTime, *NiBoundingVolume::ConvertToSphereBV( worldBound ), worldVelocity,
 												*other->worldABV, other->worldVelocity );
 	}
 
@@ -447,16 +452,16 @@ bool NiAVObject::TestBoundIntersect( float deltaTime, NiAVObject *other ) {
 	worldABV->UpdateWorldData( *modelABV, worldRotate, worldTranslate, worldScale );
 	// the volume around the bound is never deleted
 	return NiBoundingVolume::TestIntersect( deltaTime, *worldABV, worldVelocity,
-											*NiBoundingVolume::CreateFromBound( other->worldBound ), other->worldVelocity );
+											*NiBoundingVolume::ConvertToSphereBV( other->worldBound ), other->worldVelocity );
 }
 
 /*
 ================
-NiAVObject::FindBoundIntersect
+NiAVObject::BoundingVolumeFindIntersect
 ================
 */
 // FUNCTION: STBC 0x7DCF00
-bool NiAVObject::FindBoundIntersect( float deltaTime, NiAVObject *other, float &time, NiPoint3 &point,
+bool NiAVObject::BoundingVolumeFindIntersect( float deltaTime, NiAVObject *other, float &time, NiPoint3 &point,
 									 bool calcNormals, NiPoint3 &normal0, NiPoint3 &normal1 ) {
 	if ( !modelABV ) {
 		if ( !other->modelABV ) {
@@ -465,7 +470,7 @@ bool NiAVObject::FindBoundIntersect( float deltaTime, NiAVObject *other, float &
 		}
 		other->worldABV->UpdateWorldData( *other->modelABV, other->worldRotate, other->worldTranslate, other->worldScale );
 		// the volume around the bound is never deleted
-		return NiBoundingVolume::FindIntersect( deltaTime, *NiBoundingVolume::CreateFromBound( worldBound ), worldVelocity,
+		return NiBoundingVolume::FindIntersect( deltaTime, *NiBoundingVolume::ConvertToSphereBV( worldBound ), worldVelocity,
 												*other->worldABV, other->worldVelocity, time, point, calcNormals, normal0, normal1 );
 	}
 
@@ -478,20 +483,20 @@ bool NiAVObject::FindBoundIntersect( float deltaTime, NiAVObject *other, float &
 	worldABV->UpdateWorldData( *modelABV, worldRotate, worldTranslate, worldScale );
 	// the volume around the bound is never deleted
 	return NiBoundingVolume::FindIntersect( deltaTime, *worldABV, worldVelocity,
-											*NiBoundingVolume::CreateFromBound( other->worldBound ), other->worldVelocity,
+											*NiBoundingVolume::ConvertToSphereBV( other->worldBound ), other->worldVelocity,
 											time, point, calcNormals, normal0, normal1 );
 }
 
 /*
 ================
-NiAVObject::ReportCollision
+NiAVObject::CollisionCallback
 
 Each root's callback sees the collision from its own side. The swapped
 normals are not swapped back.
 ================
 */
 // FUNCTION: STBC 0x7DD0C0
-int NiAVObject::ReportCollision( NiCollisionIntersect &intersect ) {
+int NiAVObject::CollisionCallback( NiCollisionIntersect &intersect ) {
 	int result0 = 0;
 	int result1 = 0;
 
@@ -523,14 +528,14 @@ int NiAVObject::ReportCollision( NiCollisionIntersect &intersect ) {
 
 /*
 ================
-NiAVObject::TestRayBound
+NiAVObject::FindBoundIntersect
 
 True when the origin lies inside the world bound, or when the ray heads
 toward the bound's centre and passes within its radius.
 ================
 */
 // FUNCTION: STBC 0x7DD170
-bool NiAVObject::TestRayBound( const NiPoint3 &origin, const NiPoint3 &dir ) {
+bool NiAVObject::FindBoundIntersect( const NiPoint3 &origin, const NiPoint3 &dir ) {
 	NiPoint3 diff = origin - worldBound.center;
 	float c = diff.SqrLength() - worldBound.radius * worldBound.radius;
 	if ( c <= 0.0f ) {
@@ -572,16 +577,16 @@ NiObject *NiAVObject::CreateClone() {
 
 /*
 ================
-NiAVObject::CopyProperties
+NiAVObject::CloneProperties
 
 Walks to the end of the list first, so that the clones are attached in the
 original's order.
 ================
 */
 // FUNCTION: STBC 0x7DD2C0
-void NiAVObject::CopyProperties( NiAVObject *dest, NiPropertyList *list ) {
+void NiAVObject::CloneProperties( NiAVObject *dest, NiPropertyList *list ) {
 	if ( list ) {
-		CopyProperties( dest, list->GetNext() );
+		CloneProperties( dest, list->GetNext() );
 		NiProperty *property = list->GetItem();
 		dest->properties.AddHead( (NiProperty *)property->CreateClone() );
 	}
@@ -607,7 +612,7 @@ void NiAVObject::CopyMembers( NiAVObject *dest ) {
 
 	if ( properties.ItemsInList() > 0 ) {
 		NiPropertyList *list = &properties;
-		CopyProperties( dest, list );
+		CloneProperties( dest, list );
 	}
 }
 
@@ -624,19 +629,19 @@ void NiAVObject::ProcessClone( NiObject *clone ) {
 
 /*
 ================
-NiAVObject::VirtualSlot03
+NiAVObject::CleanupClone
 
 Passes the call on to the properties.
 ================
 */
 // FUNCTION: STBC 0x7DD3F0
-void NiAVObject::VirtualSlot03() {
-	NiObjectNET::VirtualSlot03();
+void NiAVObject::CleanupClone() {
+	NiObjectNET::CleanupClone();
 	if ( properties.ItemsInList() > 0 ) {
 		NiPropertyList *node = &properties;
 		while ( node ) {
 			NiProperty *property = node->GetItem();
-			property->VirtualSlot03();
+			property->CleanupClone();
 			node = node->GetNext();
 		}
 	}
@@ -644,13 +649,13 @@ void NiAVObject::VirtualSlot03() {
 
 /*
 ================
-NiAVObject::CreateObject
+NiAVObject::CreateFromStream
 
 NiAVObject is abstract: nothing to create.
 ================
 */
 // FUNCTION: STBC 0x7DD470
-void NiAVObject::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiAVObject::CreateFromStream( NiStream &stream, NiObject *&object ) {
 }
 
 /*
@@ -673,7 +678,7 @@ void NiAVObject::LoadBinary( NiStream &stream ) {
 	NiStreamLoadBinary( stream, localScale );
 	localVelocity.LoadBinary( stream );
 
-	NiAVObjectLoadRecord *linkRecord = (NiAVObjectLoadRecord *)stream.GetLoadRecord();
+	NiAVObject::LinkRecord *linkRecord = (NiAVObject::LinkRecord *)stream.GetLoadRecord();
 	assert( linkRecord );
 	unsigned int uiListSize;
 	NiStreamLoadBinary( stream, uiListSize );
@@ -687,7 +692,7 @@ void NiAVObject::LoadBinary( NiStream &stream ) {
 	NiStreamLoadBinary( stream, pBV );
 	if ( pBV ) {
 		pBV = NiBoundingVolume::CreateFromStream( stream );
-		SetModelABV( pBV );
+		SetModelSpaceBoundingVolume( pBV );
 	}
 }
 
@@ -703,7 +708,7 @@ order.
 void NiAVObject::LinkObject( NiStream &stream ) {
 	NiObjectNET::LinkObject( stream );
 
-	NiAVObjectLoadRecord *linkRecord = (NiAVObjectLoadRecord *)stream.GetLoadRecord();
+	NiAVObject::LinkRecord *linkRecord = (NiAVObject::LinkRecord *)stream.GetLoadRecord();
 	assert( linkRecord );
 	unsigned int uiListSize = linkRecord->propertyLinkIDs.GetSize();
 	for ( int i = uiListSize - 1; i >= 0; i-- ) {

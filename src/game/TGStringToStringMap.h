@@ -27,12 +27,12 @@ public:
 	char *	GetDest( char * );
 	void	DeleteMappings( void );
 
-	// The mappings, saved with their owner (CharacterClass::WriteToStream
+	// The mappings, saved with their owner (CharacterClass::Serialize
 	// 0x66DC60 calls it; invented name).
-	bool	WriteToStream( TGStream *stream );
-	// Reads what WriteToStream saved (CharacterClass::ReadFromStream
+	bool	Serialize( TGStream *stream );
+	// Reads what Serialize saved (CharacterClass::UnSerialize
 	// 0x66E220 calls it; invented name).
-	bool	ReadFromStream( TGStream *stream );
+	bool	UnSerialize( TGStream *stream );
 
 protected:
 	// A mapping: where in the two string pools its strings begin (invented name).

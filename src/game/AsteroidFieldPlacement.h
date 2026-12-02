@@ -23,7 +23,7 @@ class TGObject;
 // 0x74, GetNumAsteroidsPerTile 0x78 and GetAsteroidSizeFactor 0x7C; the
 // setters (0x494760-0x4949E0) write them.
 // GetObjType's value for an AsteroidFieldPlacement (the type its Cast checks).
-#define ASTEROIDFIELDPLACEMENT_TYPE		0x80DF
+#define CT_ASTEROID_FIELD_PLACEMENT		0x80DF
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x004415c0 ??_GAsteroidFieldPlacement@@UAEPAXI@Z
@@ -56,11 +56,11 @@ public:
 	virtual void	Update( float time );
 	virtual void	AddToSet( SetClass *set );
 	virtual void	RemoveFromSet( SetClass *set );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
-	virtual bool	VirtualSlot68( FILE *file, char *setName );
-	virtual bool	VirtualSlot69( FILE *file );
-	virtual bool	VirtualSlot70( FILE *file );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
+	virtual bool	WriteScriptCreate( FILE *file, char *setName );
+	virtual bool	WriteScriptProperties( FILE *file );
+	virtual bool	WriteScriptEnd( FILE *file );
 
 	void	SetFieldRadius( float );
 	void	SetNumTilesPerAxis( int );
@@ -87,9 +87,9 @@ protected:
 	// Makes the node of those rings for the radius: 40 circles across the
 	// sphere along each axis (0x493DD0; invented name).
 	NiNode *		CreateFieldModel( void );
-	// A circle of the radius in the XY plane, as 40 lines (0x493FD0; the
-	// name is a placeholder).
-	NiLines *		Unknown493FD0( float radius );
+	// A circle of the radius in the XY plane, as 40 lines (0x493FD0;
+	// invented name).
+	NiLines *		CreateCircle( float radius );
 
 	float			fieldRadius;			// 0x70
 	int				numTilesPerAxis;		// 0x74
@@ -107,7 +107,7 @@ AsteroidFieldPlacement::GetObjType
 */
 // FUNCTION: STBC 0x00441510
 inline int AsteroidFieldPlacement::GetObjType( void ) {
-	return ASTEROIDFIELDPLACEMENT_TYPE;
+	return CT_ASTEROID_FIELD_PLACEMENT;
 }
 
 /*
@@ -117,7 +117,7 @@ AsteroidFieldPlacement::IsTypeOf
 */
 // FUNCTION: STBC 0x00441520
 inline bool AsteroidFieldPlacement::IsTypeOf( int type ) {
-	if ( type == ASTEROIDFIELDPLACEMENT_TYPE ) {
+	if ( type == CT_ASTEROID_FIELD_PLACEMENT ) {
 		return true;
 	}
 	return PlacementObject::IsTypeOf( type );

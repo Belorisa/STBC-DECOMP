@@ -34,12 +34,12 @@ class TGStream;
 // FUNCTION: STBC 0x00745cb0 ??_GTGUITheme@@UAEPAXI@Z
 class TGUITheme {
 public:
-					TGUITheme( void ) {}		// for ReadFromStream, which sets every member
+					TGUITheme( void ) {}		// for UnSerialize, which sets every member
 					TGUITheme( char *name );
 	virtual			~TGUITheme( void );
 
-	virtual bool	WriteToStream( TGStream *stream );		// invented name, as TGObject's
-	virtual bool	ReadFromStream( TGStream *stream );		// invented name, as TGObject's
+	virtual bool	Serialize( TGStream *stream );		// invented name, as TGObject's
+	virtual bool	UnSerialize( TGStream *stream );		// invented name, as TGObject's
 
 	static TGUITheme *	Create( char *name );
 

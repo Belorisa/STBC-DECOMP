@@ -8,7 +8,7 @@
 #include "NiTrianglesData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0080c820 _$E229
+// FUNCTION: STBC 0x0080c820 _$E132
 // FUNCTION: STBC 0x0080c840 _$E17
 // FUNCTION: STBC 0x0080c860 _$E15
 // FUNCTION: STBC 0x0080c870 _$E23
@@ -21,17 +21,17 @@
 // FUNCTION: STBC 0x0080c8d0 _$E64
 // FUNCTION: STBC 0x0080c910 _$E68
 
-// FUNCTION: STBC 0x0080c250 _$E222
-// FUNCTION: STBC 0x0080c270 _$E219
+// FUNCTION: STBC 0x0080c250 _$E125
+// FUNCTION: STBC 0x0080c270 _$E122
 // DATA: STBC 0x9A25C0 ?rtti@NiTriShapeDynamicData@@2VNiRTTI@@B
 const NiRTTI NiTriShapeDynamicData::rtti( "NiTriShapeDynamicData", &NiTriShapeData::rtti );
 
 /*
 ================
-NiTriShapeDynamicData::Register
+NiTriShapeDynamicData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x80C290 ?Register@NiTriShapeDynamicData@@SAHXZ
+// FUNCTION: STBC 0x80C290 ?RegisterLoader@NiTriShapeDynamicData@@SAHXZ
 NiImplementRegister( NiTriShapeDynamicData )
 
 /*
@@ -107,15 +107,15 @@ void NiTriShapeDynamicData::CopyMembers( NiTriShapeDynamicData *dest ) {
 
 /*
 ================
-NiTriShapeDynamicData::CreateObject
+NiTriShapeDynamicData::CreateFromStream
 
 Creates the data and loads it.
 ================
 */
 // FUNCTION: STBC 0x80C4B0
-void NiTriShapeDynamicData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiTriShapeDynamicData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiTriShapeDynamicData *data = new NiTriShapeDynamicData;
-	stream.SetLoadRecord( new NiTriShapeDynamicDataLoadRecord );
+	stream.SetLoadRecord( new NiTriShapeDynamicData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }

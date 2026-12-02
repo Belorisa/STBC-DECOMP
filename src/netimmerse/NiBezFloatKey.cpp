@@ -28,11 +28,11 @@
 
 /*
 ================
-NiBezFloatKey::Register
+NiBezFloatKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x79C660
-int NiBezFloatKey::Register() {
+int NiBezFloatKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;

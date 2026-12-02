@@ -41,8 +41,8 @@
 // FUNCTION: STBC 0x0068bbc0 _$E433
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0068b7a0 _$E65
-// FUNCTION: STBC 0x0068b7b0 _$E64
+// FUNCTION: STBC 0x0068b7a0 _$E72
+// FUNCTION: STBC 0x0068b7b0 _$E71
 // FUNCTION: STBC 0x0068b7e0 _$E76
 // FUNCTION: STBC 0x0068b7f0 _$E75
 // FUNCTION: STBC 0x0068b800 _$E80
@@ -51,80 +51,80 @@
 // FUNCTION: STBC 0x0068b830 _$E83
 // FUNCTION: STBC 0x0068b840 _$E88
 // FUNCTION: STBC 0x0068b850 _$E87
-// FUNCTION: STBC 0x0068b860 _$E207
-// FUNCTION: STBC 0x0068b870 _$E206
-// FUNCTION: STBC 0x0068b880 _$E149
-// FUNCTION: STBC 0x0068b890 _$E148
-// FUNCTION: STBC 0x0068b8a0 _$E162
-// FUNCTION: STBC 0x0068b8b0 _$E161
-// FUNCTION: STBC 0x0068b900 _$E216
-// FUNCTION: STBC 0x0068b910 _$E215
-// FUNCTION: STBC 0x0068b9a0 _$E107
-// FUNCTION: STBC 0x0068b9b0 _$E106
-// FUNCTION: STBC 0x0068bbf0 _$E112
-// FUNCTION: STBC 0x0068bc00 _$E111
-// FUNCTION: STBC 0x0068bc30 _$E117
-// FUNCTION: STBC 0x0068bc40 _$E116
-// FUNCTION: STBC 0x0068bcd0 _$E126
-// FUNCTION: STBC 0x0068bce0 _$E125
-// FUNCTION: STBC 0x0068bd50 _$E132
-// FUNCTION: STBC 0x0068bd60 _$E131
-// FUNCTION: STBC 0x0068bd70 _$E137
-// FUNCTION: STBC 0x0068bd80 _$E136
-// FUNCTION: STBC 0x0068bd90 _$E167
-// FUNCTION: STBC 0x0068bda0 _$E166
-// FUNCTION: STBC 0x0068bdd0 _$E172
-// FUNCTION: STBC 0x0068bde0 _$E171
-// FUNCTION: STBC 0x0068be30 _$E177
-// FUNCTION: STBC 0x0068be40 _$E176
-// FUNCTION: STBC 0x0068be70 _$E142
-// FUNCTION: STBC 0x0068be80 _$E141
-// FUNCTION: STBC 0x0068bed0 _$E182
-// FUNCTION: STBC 0x0068bee0 _$E181
-// FUNCTION: STBC 0x0068bef0 _$E187
-// FUNCTION: STBC 0x0068bf00 _$E186
-// FUNCTION: STBC 0x0068c010 _$E192
-// FUNCTION: STBC 0x0068c020 _$E191
-// FUNCTION: STBC 0x0068c050 _$E197
-// FUNCTION: STBC 0x0068c060 _$E196
-// FUNCTION: STBC 0x0068c070 _$E202
-// FUNCTION: STBC 0x0068c080 _$E201
+// FUNCTION: STBC 0x0068b860 _$E105
+// FUNCTION: STBC 0x0068b870 _$E104
+// FUNCTION: STBC 0x0068b880 _$E136
+// FUNCTION: STBC 0x0068b890 _$E135
+// FUNCTION: STBC 0x0068b8a0 _$E149
+// FUNCTION: STBC 0x0068b8b0 _$E148
+// FUNCTION: STBC 0x0068b900 _$E114
+// FUNCTION: STBC 0x0068b910 _$E113
+// FUNCTION: STBC 0x0068b9a0 _$E125
+// FUNCTION: STBC 0x0068b9b0 _$E124
+// FUNCTION: STBC 0x0068bbf0 _$E154
+// FUNCTION: STBC 0x0068bc00 _$E153
+// FUNCTION: STBC 0x0068bc30 _$E159
+// FUNCTION: STBC 0x0068bc40 _$E158
+// FUNCTION: STBC 0x0068bcd0 _$E168
+// FUNCTION: STBC 0x0068bce0 _$E167
+// FUNCTION: STBC 0x0068bd50 _$E174
+// FUNCTION: STBC 0x0068bd60 _$E173
+// FUNCTION: STBC 0x0068bd70 _$E179
+// FUNCTION: STBC 0x0068bd80 _$E178
+// FUNCTION: STBC 0x0068bd90 _$E189
+// FUNCTION: STBC 0x0068bda0 _$E188
+// FUNCTION: STBC 0x0068bdd0 _$E194
+// FUNCTION: STBC 0x0068bde0 _$E193
+// FUNCTION: STBC 0x0068be30 _$E199
+// FUNCTION: STBC 0x0068be40 _$E198
+// FUNCTION: STBC 0x0068be70 _$E184
+// FUNCTION: STBC 0x0068be80 _$E183
+// FUNCTION: STBC 0x0068bed0 _$E204
+// FUNCTION: STBC 0x0068bee0 _$E203
+// FUNCTION: STBC 0x0068bef0 _$E209
+// FUNCTION: STBC 0x0068bf00 _$E208
+// FUNCTION: STBC 0x0068c010 _$E120
+// FUNCTION: STBC 0x0068c020 _$E119
+// FUNCTION: STBC 0x0068c050 _$E214
+// FUNCTION: STBC 0x0068c060 _$E213
+// FUNCTION: STBC 0x0068c070 _$E219
+// FUNCTION: STBC 0x0068c080 _$E218
 // FUNCTION: STBC 0x0068c090 _$E417
 // FUNCTION: STBC 0x0068c0a0 _$E416
 // FUNCTION: STBC 0x0068c0b0 _$E422
 // FUNCTION: STBC 0x0068c0c0 _$E421
 // FUNCTION: STBC 0x0068c0d0 _$E426
 // FUNCTION: STBC 0x0068c0e0 _$E425
-// FUNCTION: STBC 0x0068b7c0 _$E221
-// FUNCTION: STBC 0x0068b7d0 _$E220
-// FUNCTION: STBC 0x0068b8c0 _$E212
-// FUNCTION: STBC 0x0068b8d0 _$E211
+// FUNCTION: STBC 0x0068b7c0 _$E129
+// FUNCTION: STBC 0x0068b7d0 _$E128
+// FUNCTION: STBC 0x0068b8c0 _$E110
+// FUNCTION: STBC 0x0068b8d0 _$E109
 // FUNCTION: STBC 0x0068b8e0 _$E226
 // FUNCTION: STBC 0x0068b8f0 _$E225
 // FUNCTION: STBC 0x0068b920 _$E230
 // FUNCTION: STBC 0x0068b930 _$E229
 // FUNCTION: STBC 0x0068b940 _$E237
 // FUNCTION: STBC 0x0068b950 _$E236
-// FUNCTION: STBC 0x0068b960 _$E259
-// FUNCTION: STBC 0x0068b970 _$E258
-// FUNCTION: STBC 0x0068b980 _$E263
-// FUNCTION: STBC 0x0068b990 _$E262
+// FUNCTION: STBC 0x0068b960 _$E256
+// FUNCTION: STBC 0x0068b970 _$E255
+// FUNCTION: STBC 0x0068b980 _$E260
+// FUNCTION: STBC 0x0068b990 _$E259
 // FUNCTION: STBC 0x0068b9c0 _$E245
 // FUNCTION: STBC 0x0068b9d0 _$E244
-// FUNCTION: STBC 0x0068b9e0 _$E252
-// FUNCTION: STBC 0x0068b9f0 _$E251
-// FUNCTION: STBC 0x0068ba00 _$E275
-// FUNCTION: STBC 0x0068ba10 _$E274
+// FUNCTION: STBC 0x0068b9e0 _$E249
+// FUNCTION: STBC 0x0068b9f0 _$E248
+// FUNCTION: STBC 0x0068ba00 _$E272
+// FUNCTION: STBC 0x0068ba10 _$E271
 // FUNCTION: STBC 0x0068ba20 _$E279
 // FUNCTION: STBC 0x0068ba30 _$E278
 // FUNCTION: STBC 0x0068ba40 _$E319
 // FUNCTION: STBC 0x0068ba50 _$E318
 // FUNCTION: STBC 0x0068ba60 _$E325
 // FUNCTION: STBC 0x0068ba70 _$E324
-// FUNCTION: STBC 0x0068ba80 _$E267
-// FUNCTION: STBC 0x0068ba90 _$E266
-// FUNCTION: STBC 0x0068baa0 _$E271
-// FUNCTION: STBC 0x0068bab0 _$E270
+// FUNCTION: STBC 0x0068ba80 _$E264
+// FUNCTION: STBC 0x0068ba90 _$E263
+// FUNCTION: STBC 0x0068baa0 _$E268
+// FUNCTION: STBC 0x0068bab0 _$E267
 // FUNCTION: STBC 0x0068bac0 _$E283
 // FUNCTION: STBC 0x0068bad0 _$E282
 // FUNCTION: STBC 0x0068bae0 _$E287
@@ -200,7 +200,7 @@ The property as a PulseWeaponProperty; NULL when it is none.
 */
 // FUNCTION: STBC 0x0068c0f0 ?Cast@PulseWeaponProperty@@SAPAV1@PAVTGModelProperty@@@Z
 PulseWeaponProperty *PulseWeaponProperty::Cast( TGModelProperty *property ) {
-	if ( property != NULL && property->IsTypeOf( PULSEWEAPONPROPERTY_TYPE ) ) {
+	if ( property != NULL && property->IsTypeOf( CT_PULSE_WEAPON_PROPERTY ) ) {
 		return (PulseWeaponProperty *)property;
 	}
 	return NULL;
@@ -252,13 +252,13 @@ name without its spaces, then the lines of WriteInit.
 */
 // FUNCTION: STBC 0x0068c360
 void PulseWeaponProperty::WriteScript( TGStream *stream ) {
-	char *propertyName = name.Unknown6F56F0();
+	char *propertyName = name.GetCString();
 	TGString variable( propertyName );
 	int space;
 	while ( ( space = variable.FindC( " " ) ) != -1 ) {
-		variable.Unknown6F55C0( space, 1 );
+		variable.Remove( space, 1 );
 	}
-	char *variableName = variable.Unknown6F56F0();
+	char *variableName = variable.GetCString();
 
 	stream->WriteCLine( variableName );
 	stream->WriteCLine( " = App.PulseWeaponProperty_Create(" );
@@ -322,14 +322,14 @@ void PulseWeaponProperty::WriteInit( TGStream *stream, char *variableName ) {
 
 /*
 ================
-PulseWeaponProperty::VirtualSlot15
+PulseWeaponProperty::ShowDisplayModel
 
 Shows the weapon's display model under the viewer's root node, building it
 the first time, or hides it.
 ================
 */
 // FUNCTION: STBC 0x0068c710
-void PulseWeaponProperty::VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent ) {
+void PulseWeaponProperty::ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent ) {
 	if ( !show ) {
 		if ( debugNode != NULL ) {
 			debugNode->SetAppCulled( true );
@@ -338,7 +338,7 @@ void PulseWeaponProperty::VirtualSlot15( bool show, ModelPropertyViewer *viewer,
 	}
 	if ( debugNode == NULL ) {
 		debugNode = new NiNode;
-		debugNode->AddExtraData( new DisplayModelExtraData );
+		debugNode->PrependExtraData( new DisplayModelExtraData );
 		viewer->GetRootNode()->AttachChild( debugNode, false );
 	}
 	debugNode->SetAppCulled( false );
@@ -348,7 +348,7 @@ void PulseWeaponProperty::VirtualSlot15( bool show, ModelPropertyViewer *viewer,
 		viewer->GetRootNode()->AttachChild( debugNode, false );
 		debugNode->DecRefCount();
 	}
-	Unknown68C980( viewer->GetRootNode() );
+	UpdateDisplayModel( viewer->GetRootNode() );
 }
 
 /*
@@ -357,7 +357,6 @@ PulseWeaponProperty::Copy
 ================
 */
 // FUNCTION: STBC 0x0068c8b0
-// PARKED: register schedule: this build loads this into ECX for SetModuleName between the arc copies, retail just before the call
 bool PulseWeaponProperty::Copy( TGModelProperty *property ) {
 	PulseWeaponProperty *pulse = Cast( property );
 	bool copied = EnergyWeaponProperty::Copy( property );
@@ -367,8 +366,12 @@ bool PulseWeaponProperty::Copy( TGModelProperty *property ) {
 		forward = pulse->orientationForward;
 		up = pulse->orientationUp;
 		SetOrientation( forward, up );
-		SetArcHeightAngles( pulse->GetArcHeightAngleMin(), pulse->GetArcHeightAngleMax() );
-		SetArcWidthAngles( pulse->GetArcWidthAngleMin(), pulse->GetArcWidthAngleMax() );
+		float min;
+		float max;
+		pulse->GetArcHeightAngles( &min, &max );
+		SetArcHeightAngles( min, max );
+		pulse->GetArcWidthAngles( &min, &max );
+		SetArcWidthAngles( min, max );
 		SetCooldownTime( pulse->GetCooldownTime() );
 		SetModuleName( pulse->GetModuleName() );
 	}
@@ -377,17 +380,17 @@ bool PulseWeaponProperty::Copy( TGModelProperty *property ) {
 
 /*
 ================
-PulseWeaponProperty::Unknown68C980
+PulseWeaponProperty::UpdateDisplayModel
 
 Builds the display model the first time, an unlit, opaque pair of pieces
-from Unknown68CBE0 (for the radius) and Unknown68D040 (sized to a third of
+from CreateAxisLines (for the radius) and CreateArcLines (sized to a third of
 the root node's bound); later calls update them. Recomputes the right axis
 first.
 ================
 */
 // FUNCTION: STBC 0x0068c980
 // PARKED: retail passes the radius to the piece builders through the FPU, this build with integer moves (the open subsystem-group FPU-copy wall)
-void PulseWeaponProperty::Unknown68C980( NiNode *root ) {
+void PulseWeaponProperty::UpdateDisplayModel( NiNode *root ) {
 	float size = root->GetWorldBound().GetRadius() * 0.33f;
 	orientationRight = orientationForward.Cross( orientationUp );
 	if ( debugNode->GetChildCount() == 0 ) {
@@ -400,27 +403,27 @@ void PulseWeaponProperty::Unknown68C980( NiNode *root ) {
 		alpha->SetAlphaBlending( false );
 		debugNode->AttachProperty( alpha );
 
-		debugNode->AttachChild( Unknown68CBE0( GetRadius() ), false );
-		debugNode->AttachChild( Unknown68D040( size ), false );
+		debugNode->AttachChild( CreateAxisLines( GetRadius() ), false );
+		debugNode->AttachChild( CreateArcLines( size ), false );
 		debugNode->Update( 0.0f );
 		debugNode->UpdateProperties();
 	} else {
-		Unknown68CDF0( GetRadius() );
-		Unknown68D460( size );
+		UpdateAxisLines( GetRadius() );
+		UpdateArcLines( size );
 		debugNode->Update( 0.0f );
 	}
 }
 
 /*
 ================
-PulseWeaponProperty::Unknown68CBE0
+PulseWeaponProperty::CreateAxisLines
 
 The display geometry: three lines of the given length from the position along
 the forward, up and right axes, in red, green and blue.
 ================
 */
 // FUNCTION: STBC 0x0068cbe0
-NiAVObject *PulseWeaponProperty::Unknown68CBE0( float radius ) {
+NiAVObject *PulseWeaponProperty::CreateAxisLines( float radius ) {
 	NiPoint3 *vertices = new NiPoint3[6];
 	vertices[0] = NiPoint3( position.x, position.y, position.z );
 	vertices[1] = NiPoint3( radius * orientationForward.x + position.x, radius * orientationForward.y + position.y, radius * orientationForward.z + position.z );
@@ -455,13 +458,13 @@ NiAVObject *PulseWeaponProperty::Unknown68CBE0( float radius ) {
 
 /*
 ================
-PulseWeaponProperty::Unknown68CDF0
+PulseWeaponProperty::UpdateAxisLines
 
-Moves the three lines of Unknown68CBE0 to the properties' present values.
+Moves the three lines of CreateAxisLines to the properties' present values.
 ================
 */
 // FUNCTION: STBC 0x0068cdf0
-void PulseWeaponProperty::Unknown68CDF0( float radius ) {
+void PulseWeaponProperty::UpdateAxisLines( float radius ) {
 	NiPointer<NiLines> lines = (NiLines *)debugNode->GetAt( 0 );
 	NiPoint3 *vertices = lines->GetLinesData()->GetVertices();
 	vertices[0] = position;
@@ -478,15 +481,15 @@ void PulseWeaponProperty::Unknown68CDF0( float radius ) {
 
 /*
 ================
-PulseWeaponProperty::Unknown68D040
+PulseWeaponProperty::CreateArcLines
 
 The display geometry of the firing arc: lines from the position to the four
 corners of the arc, a size away along the forward axis, and the corners joined.
 ================
 */
 // FUNCTION: STBC 0x0068d040
-// PARKED: register: the inlined memset of flags 8-11 takes its address into edx (lea) before the dword store where retail stores through [edi+8]; the jump offsets follow (same wall as TractorBeamProperty::Unknown697BC0)
-NiAVObject *PulseWeaponProperty::Unknown68D040( float size ) {
+// PARKED: register: the inlined memset of flags 8-11 takes its address into edx (lea) before the dword store where retail stores through [edi+8]; the jump offsets follow (same wall as TractorBeamProperty::CreateArcLines)
+NiAVObject *PulseWeaponProperty::CreateArcLines( float size ) {
 	NiMatrix3 widthMin;
 	NiMatrix3 widthMax;
 	NiMatrix3 heightMin;
@@ -542,13 +545,13 @@ NiAVObject *PulseWeaponProperty::Unknown68D040( float size ) {
 
 /*
 ================
-PulseWeaponProperty::Unknown68D460
+PulseWeaponProperty::UpdateArcLines
 
-Moves the lines of Unknown68D040 to the properties' present values.
+Moves the lines of CreateArcLines to the properties' present values.
 ================
 */
 // FUNCTION: STBC 0x0068d460
-void PulseWeaponProperty::Unknown68D460( float size ) {
+void PulseWeaponProperty::UpdateArcLines( float size ) {
 	NiPointer<NiLines> lines = (NiLines *)debugNode->GetAt( 1 );
 	NiLinesData *data = lines->GetLinesData();
 	NiPoint3 *vertices = data->GetVertices();
@@ -617,17 +620,17 @@ void PulseWeaponProperty::SetModuleName( char *name ) {
 
 /*
 ================
-PulseWeaponProperty::WriteToStream
+PulseWeaponProperty::Serialize
 
 The display model is saved as its address.
 ================
 */
 // FUNCTION: STBC 0x0068d950
-bool PulseWeaponProperty::WriteToStream( TGStream *stream ) {
-	if ( !EnergyWeaponProperty::WriteToStream( stream ) ) {
+bool PulseWeaponProperty::Serialize( TGStream *stream ) {
+	if ( !EnergyWeaponProperty::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot17( (long)debugNode );
+	stream->WritePointer( (long)debugNode );
 	stream->WriteFloat( arcWidthAngleMin );
 	stream->WriteFloat( arcWidthAngleMax );
 	stream->WriteFloat( arcHeightAngleMin );
@@ -642,21 +645,21 @@ bool PulseWeaponProperty::WriteToStream( TGStream *stream ) {
 	stream->WriteFloat( orientationRight.y );
 	stream->WriteFloat( orientationRight.z );
 	stream->WriteFloat( cooldownTime );
-	stream->VirtualSlot11( moduleName );
+	stream->WriteAllocatedString( moduleName );
 	return true;
 }
 
 /*
 ================
-PulseWeaponProperty::ReadFromStream
+PulseWeaponProperty::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x0068da50
-bool PulseWeaponProperty::ReadFromStream( TGStream *stream ) {
-	if ( !EnergyWeaponProperty::ReadFromStream( stream ) ) {
+bool PulseWeaponProperty::UnSerialize( TGStream *stream ) {
+	if ( !EnergyWeaponProperty::UnSerialize( stream ) ) {
 		return false;
 	}
-	debugNode = (NiNode *)stream->VirtualSlot16();
+	debugNode = (NiNode *)stream->ReadPointer();
 	arcWidthAngleMin = stream->ReadFloat();
 	arcWidthAngleMax = stream->ReadFloat();
 	arcHeightAngleMin = stream->ReadFloat();
@@ -671,7 +674,7 @@ bool PulseWeaponProperty::ReadFromStream( TGStream *stream ) {
 	orientationRight.y = stream->ReadFloat();
 	orientationRight.z = stream->ReadFloat();
 	cooldownTime = stream->ReadFloat();
-	moduleName = stream->VirtualSlot10( -1 );
+	moduleName = stream->ReadAllocatedString( -1 );
 	return true;
 }
 

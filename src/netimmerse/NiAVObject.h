@@ -35,39 +35,46 @@
 #include "NiPoint3.h"
 #include "NiQuaternion.h"
 #include "NiBoundingVolume.h"
-#include "NiDynamicEffectState.h"
-#include "NiPropertyState.h"
 #include "NiStreamMacros.h"
 
 class NiCollisionRecord;
+// Gamebryo 1.1.2's NiAVObject.h declares the two states (NiSmartPointer) and
+// the renderer, and includes neither NiPropertyState.h, the property classes
+// it pulls in, nor NiDynamicEffectState.h (NiGeometry.h includes that one):
+// the registration runs of retail's units that include NiAVObject.h without
+// NiMain.h hold none of the fifteen property classes but the ones the unit
+// includes for itself (DamageVoxelGrid's run, 0x4C6590-0x4C6730).
+class NiPropertyState;
+class NiDynamicEffectState;
+class NiRender;
 struct NiCollisionIntersect;
 class NiPick;
 class NiCamera;
 class NiBitVector;
 class NiNode;
 
-/*
-================
-NiAVObjectLoadRecord
-
-The link IDs of the attached properties, read by LoadBinary (0x7DD480)
-and resolved by LinkObject (0x7DD5F0). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x7E6810 ??1NiAVObjectLoadRecord@@UAE@XZ @netimmerse/NiNode
-// FUNCTION: STBC 0x7E6830 ??_GNiAVObjectLoadRecord@@UAEPAXI@Z @netimmerse/NiNode
-class NiAVObjectLoadRecord : public NiObjectNETLoadRecord {
-public:
-	NiTArray<unsigned int>	propertyLinkIDs;
-};
-
 // FUNCTION: STBC 0x007ddfa0 ??_GNiAVObject@@UAEPAXI@Z @netimmerse/NiAVObject
 class NiAVObject : public NiObjectNET {
 public:
+	/*
+	================
+	NiAVObject::LinkRecord
+
+	The link IDs of the attached properties, read by LoadBinary (0x7DD480)
+	and resolved by LinkObject (0x7DD5F0). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x7E6810 ??1LinkRecord@NiAVObject@@UAE@XZ @netimmerse/NiNode
+	// FUNCTION: STBC 0x7E6830 ??_GLinkRecord@NiAVObject@@UAEPAXI@Z @netimmerse/NiNode
+	class LinkRecord : public NiObjectNET::LinkRecord {
+	public:
+		NiTArray<unsigned int>	propertyLinkIDs;
+	};
+
 	// registers the class's loader once; every unit that includes this
 	// header calls it from a static initializer (0x7DBF70)
-	static int				Register();
-	static void				CreateObject( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
 
 	// told of a collision; a nonzero return stops the search (Gamebryo
 	// lineage: NiAVObject's collide callback)
@@ -81,7 +88,7 @@ public:
 	// cloning
 	virtual NiObject *		CreateClone();
 	virtual void			ProcessClone( NiObject *clone );
-	virtual void			VirtualSlot03();
+	virtual void			CleanupClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -117,13 +124,18 @@ public:
 	// FUNCTION: STBC 0x004341a0 ?GetAppCulled@NiAVObject@@UBE_NXZ @game/TGAnimNode
 	virtual bool			GetAppCulled() const { return flags & APP_CULLED_MASK; }
 	virtual NiAVObject *	GetObjectByName( const char *name_ );
-	// FUNCTION: STBC 0x434210 ?VirtualSlot23@NiAVObject@@UAEXH@Z
-	virtual void			VirtualSlot23( int ) {}
-	// FUNCTION: STBC 0x434220 ?VirtualSlot24@NiAVObject@@UAEXXZ
-	virtual void			VirtualSlot24() {}
+	// the oriented-bounding-box tree of the geometry below, and its release;
+	// IsVisualObject is false for an object that draws nothing (cameras,
+	// lights, sound sources); OnPreDisplay and OnPostDisplay run around
+	// Display (names: DamageTool.exe's NiAVObject vtable, 0x4303F0, 0x430400,
+	// 0x438B20, 0x437510, 0x437530)
+	// FUNCTION: STBC 0x434210 ?CreateOBB@NiAVObject@@UAEXH@Z
+	virtual void			CreateOBB( int ) {}
+	// FUNCTION: STBC 0x434220 ?DestroyOBB@NiAVObject@@UAEXXZ
+	virtual void			DestroyOBB() {}
 	virtual void			UpdateDownwardPass( float time );
-	// FUNCTION: STBC 0x456E90 ?VirtualSlot26@NiAVObject@@UAE_NXZ
-	virtual bool			VirtualSlot26() { return true; }
+	// FUNCTION: STBC 0x456E90 ?IsVisualObject@NiAVObject@@UAE_NXZ
+	virtual bool			IsVisualObject() { return true; }
 	// the property and effect states, gathered on the way down
 	virtual void			UpdatePropertiesDownward( NiPropertyState *parentState );
 	virtual void			UpdateEffectsDownward( NiDynamicEffectState *parentState );
@@ -133,19 +145,21 @@ public:
 	// the geometry draws through the camera's renderer)
 	// FUNCTION: STBC 0x4341E0 ?Display@NiAVObject@@UAEXPAVNiCamera@@@Z
 	virtual void			Display( NiCamera *camera ) {}
-	// FUNCTION: STBC 0x4341F0 ?TestCollisions@NiAVObject@@UAE_NMAAVNiCollisionRecord@@0@Z
-	virtual bool			TestCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) { return false; }
+	// FUNCTION: STBC 0x4341F0 ?TestCollision@NiAVObject@@UAE_NMAAVNiCollisionRecord@@0@Z
+	virtual bool			TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) { return false; }
 	// FUNCTION: STBC 0x434200 ?FindCollisions@NiAVObject@@UAEHMAAVNiCollisionRecord@@0@Z
 	virtual int				FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) { return 0; }
 	// FUNCTION: STBC 0x434230 ?FindIntersections@NiAVObject@@UAE_NABVNiPoint3@@0AAVNiPick@@@Z
 	virtual bool			FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiPick &pick ) { return false; }
-	virtual void			VirtualSlot35( NiCamera *camera );
-	virtual void			VirtualSlot36( NiCamera *camera );
+protected:
+	virtual void			OnPreDisplay( NiCamera *camera );
+	virtual void			OnPostDisplay( NiCamera *camera );
 	virtual void			UpdateWorldData();
-	// FUNCTION: STBC 0x4341D0 ?UpdateWorldBound@NiAVObject@@UAEXXZ
+	// FUNCTION: STBC 0x4341D0 ?UpdateWorldBound@NiAVObject@@MAEXXZ
 	virtual void			UpdateWorldBound() {}
 
 							NiAVObject();
+public:
 
 	void					Update( float time );
 
@@ -160,19 +174,21 @@ public:
 	// Display with the camera (0x7DCB80; NiCamera::Click's call)
 	void					CullShow( NiCamera *camera );
 	// TODO identity: the renderer's key for the object's property and effect
-	// states (NiRender::VirtualSlot15), 0x800000 without a renderer; nothing
+	// states (NiRender::ValidateRenderState), 0x800000 without a renderer; nothing
 	// in retail calls it (0x7DCC80)
-	unsigned int			Unknown7DCC80( NiRender *renderer );
+	unsigned int			ValidateRenderState( NiRender *renderer );
+protected:
 	// TODO identity: CullShow's two halves on their own (ViewScreen's
 	// 0x6763B0 calls them): disables the camera planes the world bound lies
 	// wholly in front of, recording them in the mask, and is true when the
 	// bound is wholly behind one (0x7DCA70); enables again the planes of the
 	// mask (0x7DCB00)
-	bool					Unknown7DCA70( NiCamera *camera, NiBitVector &disabled );
-	void					Unknown7DCB00( NiCamera *camera, NiBitVector &disabled );
+	bool					CullAgainstPlanes( NiCamera *camera, NiBitVector &disabled );
+	void					ResetPlanes( NiCamera *camera, NiBitVector &disabled );
+public:
 	// whether a ray from origin along dir can meet the world bound; the
-	// pick's first test (name invented)
-	bool					TestRayBound( const NiPoint3 &origin, const NiPoint3 &dir );
+	// pick's first test (DamageTool.exe's name)
+	bool					FindBoundIntersect( const NiPoint3 &origin, const NiPoint3 &dir );
 	NiNode *				GetParent() const;
 	void					DetachParent();
 
@@ -232,7 +248,7 @@ public:
 	PropagationMode			GetPropagationMode() const { return (PropagationMode)( ( flags & PROPAGATE_MASK ) >> PROPAGATE_POS ); }
 
 	// alternate bounding volumes (Gamebryo lineage: the model and world ABVs)
-	void					SetModelABV( NiBoundingVolume *volume );
+	void					SetModelSpaceBoundingVolume( NiBoundingVolume *volume );
 	NiBoundingVolume *		GetModelABV() const { return modelABV; }
 	NiBoundingVolume *		GetWorldABV() const { return worldABV; }
 	// the properties attached to this object (Gamebryo lineage name)
@@ -241,15 +257,15 @@ public:
 
 	// the collision tests of two moving objects by their world volumes,
 	// the bound sphere standing in for a missing one: whether they meet
-	// within deltaTime, and where and when they first do (names invented
+	// within deltaTime, and where and when they first do (DamageTool.exe's names
 	// after NiBoundingVolume's)
-	bool					TestBoundIntersect( float deltaTime, NiAVObject *other );
-	bool					FindBoundIntersect( float deltaTime, NiAVObject *other, float &time, NiPoint3 &point,
+	bool					BoundingVolumeTestIntersect( float deltaTime, NiAVObject *other );
+	bool					BoundingVolumeFindIntersect( float deltaTime, NiAVObject *other, float &time, NiPoint3 &point,
 												bool calcNormals, NiPoint3 &normal0, NiPoint3 &normal1 );
 
 	// hands a collision to the collide callbacks of both roots, each from
-	// its own side (the name follows NiOBBNode's twin, 0x828F10)
-	int						ReportCollision( NiCollisionIntersect &intersect );
+	// its own side (DamageTool.exe's name, as NiOBBNode's twin 0x828F10 has)
+	int						CollisionCallback( NiCollisionIntersect &intersect );
 
 	// parentState with this object's properties in their type slots; a copy
 	// when a property changes it and copyOnChange is set
@@ -263,9 +279,11 @@ protected:
 
 	// gives dest a clone of each property of the list, the last first
 	// (this goes unused)
-	void					CopyProperties( NiAVObject *dest, NiPropertyList *list );
+	void					CloneProperties( NiAVObject *dest, NiPropertyList *list );
 
+public:
 	static char *			GetViewerString( const char *prefix, PropagationMode mode );
+protected:
 
 	unsigned short			flags;			// the flags above
 	NiNode *				parent;

@@ -24,8 +24,8 @@
 // FUNCTION: STBC 0x00792a20 _$E75
 // FUNCTION: STBC 0x00792a30 _$E84
 // FUNCTION: STBC 0x00792a40 _$E83
-// FUNCTION: STBC 0x00792a50 _$E30
-// FUNCTION: STBC 0x00792a60 _$E29
+// FUNCTION: STBC 0x00792a50 _$E37
+// FUNCTION: STBC 0x00792a60 _$E36
 // FUNCTION: STBC 0x00792a70 _$E56
 // FUNCTION: STBC 0x00792a80 _$E55
 // FUNCTION: STBC 0x00792ac0 _$E80
@@ -40,10 +40,10 @@ const NiRTTI NiKeyframeData::rtti( "NiKeyframeData", &NiObject::rtti );
 
 /*
 ================
-NiKeyframeData::Register
+NiKeyframeData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x791E40 ?Register@NiKeyframeData@@SAHXZ
+// FUNCTION: STBC 0x791E40 ?RegisterLoader@NiKeyframeData@@SAHXZ
 NiImplementRegister( NiKeyframeData )
 
 /*
@@ -190,13 +190,13 @@ NiObject *NiKeyframeData::CreateClone() {
 
 /*
 ================
-NiKeyframeData::CreateObject
+NiKeyframeData::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x792260
-void NiKeyframeData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiKeyframeData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiKeyframeData *data = new NiKeyframeData;
-	stream.SetLoadRecord( new NiKeyframeDataLoadRecord );
+	stream.SetLoadRecord( new NiKeyframeData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }

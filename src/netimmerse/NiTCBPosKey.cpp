@@ -22,16 +22,20 @@
 // FUNCTION: STBC 0x007b5450 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
+// FUNCTION: STBC 0x007b5460 _$E42
+// FUNCTION: STBC 0x007b5470 _$E41
+
+// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x007b5480 _$E45
 // FUNCTION: STBC 0x007b5490 _$E44
 
 /*
 ================
-NiTCBPosKey::Register
+NiTCBPosKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x7B4900
-int NiTCBPosKey::Register() {
+int NiTCBPosKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;

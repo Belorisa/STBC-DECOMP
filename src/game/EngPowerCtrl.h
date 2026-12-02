@@ -35,7 +35,7 @@ class TGKeyboardEvent;
 
 // GetObjType's value for an EngPowerCtrl (its GetObjType 0x54D140; class
 // strings "EngPowerCtrl", "_p_EngPowerCtrl", "EngPowerCtrlPtr").
-#define ENGPOWERCTRL_TYPE		0x8107
+#define CT_ENG_POWER_CTRL		0x8107
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x0054d1f0 ??_GEngPowerCtrl@@UAEPAXI@Z
@@ -52,10 +52,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0054d140 ?GetObjType@EngPowerCtrl@@UAEHXZ
-	virtual int		GetObjType( void ) { return ENGPOWERCTRL_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ENG_POWER_CTRL; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x0054d1b0 ?GetClassName@EngPowerCtrl@@UAEPADXZ
@@ -117,7 +117,7 @@ EngPowerCtrl::IsTypeOf
 */
 // FUNCTION: STBC 0x0054d150 ?IsTypeOf@EngPowerCtrl@@UAE_NH@Z
 inline bool EngPowerCtrl::IsTypeOf( int type ) {
-	if ( type == ENGPOWERCTRL_TYPE ) {
+	if ( type == CT_ENG_POWER_CTRL ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );

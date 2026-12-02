@@ -27,12 +27,15 @@ public:
 				}
 
 	// The angle between two vectors, in angle, and the unit vector perpendicular to both, in axis.
+	// The axis is the second parameter (a reference) and the first vector the fourth (a pointer):
+	// the wrapper's retail bytes write the cross product through its second converted pointer and
+	// take the cross's left operand from its fourth.
 	// The angle is NiACos of the dot product: with the clamp in NiACos and the dot
 	// in NiPoint3's operator* the wrapper's inline budget calls NiPoint3's
 	// three-float constructor out of line inside UnitCross, as retail does.
-	static void	CalcAngularDifferenceSingle( float *angle, const NiPoint3 &from, const NiPoint3 &to, NiPoint3 *axis ) {
-					*axis = from.UnitCross( to );
-					*angle = NiACos( from * to );
+	static void	CalcAngularDifferenceSingle( float *angle, NiPoint3 &axis, const NiPoint3 &to, const NiPoint3 *from ) {
+					axis = from->UnitCross( to );
+					*angle = NiACos( *from * to );
 				}
 };
 

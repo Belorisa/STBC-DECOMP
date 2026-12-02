@@ -66,7 +66,7 @@ public:
 
 	// fills in the NOINTERP entries of the tables, once; 1 on the first call
 	// (name invented)
-	static int				Register();
+	static int				RegisterLoader();
 
 	// the per-type functions
 	typedef float			( *CurvatureFunction )( NiPosKey **keys, unsigned int numKeys );

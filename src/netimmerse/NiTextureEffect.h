@@ -29,6 +29,7 @@
 #define __NITEXTUREEFFECT_H__
 
 #include "NiDynamicEffect.h"
+#include "NiDynamicEffectState.h"
 #include "NiMatrix3.h"
 #include "NiPlane.h"
 #include "NiPoint3.h"
@@ -37,24 +38,24 @@
 #include "renderer/NiImage.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiTextureEffectLoadRecord
-
-The image's link ID, read by LoadBinary (0x809270) and resolved by
-LinkObject (0x809430). CreateObject (0x809120) allocates 0x44 bytes and
-stores the vptr 0x89A284 last. The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x809220 ??_GNiTextureEffectLoadRecord@@UAEPAXI@Z @netimmerse/NiTextureEffect
-// FUNCTION: STBC 0x809240 ??1NiTextureEffectLoadRecord@@UAE@XZ @netimmerse/NiTextureEffect
-class NiTextureEffectLoadRecord : public NiDynamicEffectLoadRecord {
-public:
-	unsigned int			imageLinkID;
-};
-
 class NiTextureEffect : public NiDynamicEffect {
 public:
+	/*
+	================
+	NiTextureEffect::LinkRecord
+
+	The image's link ID, read by LoadBinary (0x809270) and resolved by
+	LinkObject (0x809430). CreateFromStream (0x809120) allocates 0x44 bytes and
+	stores the vptr 0x89A284 last. The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x809220 ??_GLinkRecord@NiTextureEffect@@UAEPAXI@Z @netimmerse/NiTextureEffect
+	// FUNCTION: STBC 0x809240 ??1LinkRecord@NiTextureEffect@@UAE@XZ @netimmerse/NiTextureEffect
+	class LinkRecord : public NiDynamicEffect::LinkRecord {
+	public:
+		unsigned int			imageLinkID;
+	};
+
 	// FUNCTION: STBC 0x809C90 ?GetRTTI@NiTextureEffect@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -71,7 +72,9 @@ public:
 
 	virtual					~NiTextureEffect();
 
+protected:
 	virtual void			UpdateWorldData();
+public:
 
 	// FUNCTION: STBC 0x809CD0 ?GetEffectType@NiTextureEffect@@UBEHXZ
 	virtual int				GetEffectType() const { return TEXTURE_EFFECT; }
@@ -106,8 +109,8 @@ public:
 	const NiPlane &			GetWorldClippingPlane() const { return worldPlane; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

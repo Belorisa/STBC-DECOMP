@@ -45,10 +45,10 @@
 // FUNCTION: STBC 0x00432010 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00432020 _$E66
-// FUNCTION: STBC 0x00432030 _$E65
-// FUNCTION: STBC 0x00432040 _$E236
-// FUNCTION: STBC 0x00432050 _$E235
+// FUNCTION: STBC 0x00432020 _$E73
+// FUNCTION: STBC 0x00432030 _$E72
+// FUNCTION: STBC 0x00432040 _$E148
+// FUNCTION: STBC 0x00432050 _$E147
 // FUNCTION: STBC 0x00432060 _$E77
 // FUNCTION: STBC 0x00432070 _$E76
 // FUNCTION: STBC 0x00432080 _$E81
@@ -57,44 +57,44 @@
 // FUNCTION: STBC 0x004320b0 _$E84
 // FUNCTION: STBC 0x004320c0 _$E89
 // FUNCTION: STBC 0x004320d0 _$E88
-// FUNCTION: STBC 0x004320e0 _$E206
-// FUNCTION: STBC 0x004320f0 _$E205
-// FUNCTION: STBC 0x00432100 _$E148
-// FUNCTION: STBC 0x00432110 _$E147
-// FUNCTION: STBC 0x00432120 _$E161
-// FUNCTION: STBC 0x00432130 _$E160
-// FUNCTION: STBC 0x00432140 _$E211
-// FUNCTION: STBC 0x00432150 _$E210
+// FUNCTION: STBC 0x004320e0 _$E104
+// FUNCTION: STBC 0x004320f0 _$E103
+// FUNCTION: STBC 0x00432100 _$E155
+// FUNCTION: STBC 0x00432110 _$E154
+// FUNCTION: STBC 0x00432120 _$E168
+// FUNCTION: STBC 0x00432130 _$E167
+// FUNCTION: STBC 0x00432140 _$E109
+// FUNCTION: STBC 0x00432150 _$E108
 // FUNCTION: STBC 0x00432160 _$E241
 // FUNCTION: STBC 0x00432170 _$E240
-// FUNCTION: STBC 0x00432180 _$E215
-// FUNCTION: STBC 0x00432190 _$E214
+// FUNCTION: STBC 0x00432180 _$E113
+// FUNCTION: STBC 0x00432190 _$E112
 // FUNCTION: STBC 0x004321f0 _$E245
 // FUNCTION: STBC 0x00432200 _$E244
 // FUNCTION: STBC 0x00432210 _$E252
 // FUNCTION: STBC 0x00432220 _$E251
-// FUNCTION: STBC 0x00432230 _$E291
-// FUNCTION: STBC 0x00432240 _$E290
-// FUNCTION: STBC 0x00432250 _$E295
-// FUNCTION: STBC 0x00432260 _$E294
-// FUNCTION: STBC 0x00432270 _$E106
-// FUNCTION: STBC 0x00432280 _$E105
+// FUNCTION: STBC 0x00432230 _$E288
+// FUNCTION: STBC 0x00432240 _$E287
+// FUNCTION: STBC 0x00432250 _$E292
+// FUNCTION: STBC 0x00432260 _$E291
+// FUNCTION: STBC 0x00432270 _$E173
+// FUNCTION: STBC 0x00432280 _$E172
 // FUNCTION: STBC 0x00432290 _$E277
 // FUNCTION: STBC 0x004322a0 _$E276
-// FUNCTION: STBC 0x004322b0 _$E284
-// FUNCTION: STBC 0x004322c0 _$E283
-// FUNCTION: STBC 0x004322d0 _$E307
-// FUNCTION: STBC 0x004322e0 _$E306
+// FUNCTION: STBC 0x004322b0 _$E281
+// FUNCTION: STBC 0x004322c0 _$E280
+// FUNCTION: STBC 0x004322d0 _$E304
+// FUNCTION: STBC 0x004322e0 _$E303
 // FUNCTION: STBC 0x004322f0 _$E311
 // FUNCTION: STBC 0x00432300 _$E310
 // FUNCTION: STBC 0x00432310 _$E351
 // FUNCTION: STBC 0x00432320 _$E350
 // FUNCTION: STBC 0x00432330 _$E357
 // FUNCTION: STBC 0x00432340 _$E356
-// FUNCTION: STBC 0x00432350 _$E299
-// FUNCTION: STBC 0x00432360 _$E298
-// FUNCTION: STBC 0x00432370 _$E303
-// FUNCTION: STBC 0x00432380 _$E302
+// FUNCTION: STBC 0x00432350 _$E296
+// FUNCTION: STBC 0x00432360 _$E295
+// FUNCTION: STBC 0x00432370 _$E300
+// FUNCTION: STBC 0x00432380 _$E299
 // FUNCTION: STBC 0x00432390 _$E315
 // FUNCTION: STBC 0x004323a0 _$E314
 // FUNCTION: STBC 0x004323b0 _$E319
@@ -111,12 +111,12 @@
 // FUNCTION: STBC 0x00432460 _$E338
 // FUNCTION: STBC 0x00432470 _$E343
 // FUNCTION: STBC 0x00432480 _$E342
-// FUNCTION: STBC 0x00432490 _$E111
-// FUNCTION: STBC 0x004324a0 _$E110
+// FUNCTION: STBC 0x00432490 _$E178
+// FUNCTION: STBC 0x004324a0 _$E177
 // FUNCTION: STBC 0x004324b0 _$E347
 // FUNCTION: STBC 0x004324c0 _$E346
-// FUNCTION: STBC 0x004324d0 _$E116
-// FUNCTION: STBC 0x004324e0 _$E115
+// FUNCTION: STBC 0x004324d0 _$E183
+// FUNCTION: STBC 0x004324e0 _$E182
 // FUNCTION: STBC 0x004324f0 _$E361
 // FUNCTION: STBC 0x00432500 _$E360
 // FUNCTION: STBC 0x00432510 _$E365
@@ -125,42 +125,42 @@
 // FUNCTION: STBC 0x00432540 _$E368
 // FUNCTION: STBC 0x00432550 _$E373
 // FUNCTION: STBC 0x00432560 _$E372
-// FUNCTION: STBC 0x00432570 _$E125
-// FUNCTION: STBC 0x00432580 _$E124
+// FUNCTION: STBC 0x00432570 _$E129
+// FUNCTION: STBC 0x00432580 _$E128
 // FUNCTION: STBC 0x00432590 _$E377
 // FUNCTION: STBC 0x004325a0 _$E376
 // FUNCTION: STBC 0x004325b0 _$E381
 // FUNCTION: STBC 0x004325c0 _$E380
 // FUNCTION: STBC 0x004325d0 _$E385
 // FUNCTION: STBC 0x004325e0 _$E384
-// FUNCTION: STBC 0x004325f0 _$E131
-// FUNCTION: STBC 0x00432600 _$E130
-// FUNCTION: STBC 0x00432610 _$E136
-// FUNCTION: STBC 0x00432620 _$E135
-// FUNCTION: STBC 0x00432630 _$E166
-// FUNCTION: STBC 0x00432640 _$E165
+// FUNCTION: STBC 0x004325f0 _$E189
+// FUNCTION: STBC 0x00432600 _$E188
+// FUNCTION: STBC 0x00432610 _$E194
+// FUNCTION: STBC 0x00432620 _$E193
+// FUNCTION: STBC 0x00432630 _$E204
+// FUNCTION: STBC 0x00432640 _$E203
 // FUNCTION: STBC 0x00432650 _$E389
 // FUNCTION: STBC 0x00432660 _$E388
-// FUNCTION: STBC 0x00432670 _$E171
-// FUNCTION: STBC 0x00432680 _$E170
+// FUNCTION: STBC 0x00432670 _$E209
+// FUNCTION: STBC 0x00432680 _$E208
 // FUNCTION: STBC 0x00432690 _$E393
 // FUNCTION: STBC 0x004326a0 _$E392
 // FUNCTION: STBC 0x004326e0 _$E397
 // FUNCTION: STBC 0x004326f0 _$E396
-// FUNCTION: STBC 0x00432700 _$E176
-// FUNCTION: STBC 0x00432710 _$E175
+// FUNCTION: STBC 0x00432700 _$E214
+// FUNCTION: STBC 0x00432710 _$E213
 // FUNCTION: STBC 0x00432720 _$E401
 // FUNCTION: STBC 0x00432730 _$E400
-// FUNCTION: STBC 0x00432740 _$E141
-// FUNCTION: STBC 0x00432750 _$E140
+// FUNCTION: STBC 0x00432740 _$E199
+// FUNCTION: STBC 0x00432750 _$E198
 // FUNCTION: STBC 0x00432760 _$E405
 // FUNCTION: STBC 0x00432770 _$E404
 // FUNCTION: STBC 0x00432780 _$E409
 // FUNCTION: STBC 0x00432790 _$E408
-// FUNCTION: STBC 0x004327a0 _$E181
-// FUNCTION: STBC 0x004327b0 _$E180
-// FUNCTION: STBC 0x004327c0 _$E186
-// FUNCTION: STBC 0x004327d0 _$E185
+// FUNCTION: STBC 0x004327a0 _$E219
+// FUNCTION: STBC 0x004327b0 _$E218
+// FUNCTION: STBC 0x004327c0 _$E224
+// FUNCTION: STBC 0x004327d0 _$E223
 // FUNCTION: STBC 0x004327e0 _$E413
 // FUNCTION: STBC 0x004327f0 _$E412
 // FUNCTION: STBC 0x00432800 _$E417
@@ -177,14 +177,14 @@
 // FUNCTION: STBC 0x004328b0 _$E436
 // FUNCTION: STBC 0x004328c0 _$E441
 // FUNCTION: STBC 0x004328d0 _$E440
-// FUNCTION: STBC 0x004328e0 _$E191
-// FUNCTION: STBC 0x004328f0 _$E190
+// FUNCTION: STBC 0x004328e0 _$E229
+// FUNCTION: STBC 0x004328f0 _$E228
 // FUNCTION: STBC 0x00432900 _$E445
 // FUNCTION: STBC 0x00432910 _$E444
-// FUNCTION: STBC 0x00432920 _$E196
-// FUNCTION: STBC 0x00432930 _$E195
-// FUNCTION: STBC 0x00432940 _$E201
-// FUNCTION: STBC 0x00432950 _$E200
+// FUNCTION: STBC 0x00432920 _$E120
+// FUNCTION: STBC 0x00432930 _$E119
+// FUNCTION: STBC 0x00432940 _$E234
+// FUNCTION: STBC 0x00432950 _$E233
 // FUNCTION: STBC 0x00432960 _$E449
 // FUNCTION: STBC 0x00432970 _$E448
 // FUNCTION: STBC 0x00432980 _$E454
@@ -210,7 +210,7 @@ it under their own type too and call this.
 // FUNCTION: STBC 0x004306a0
 void BaseObjectClass::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, BASEOBJECTCLASS_TYPE );
+		set->objectTable.Add( this, CT_BASE_OBJECT );
 	}
 }
 
@@ -222,7 +222,7 @@ BaseObjectClass::RemoveFromSet
 // FUNCTION: STBC 0x004306c0
 void BaseObjectClass::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, BASEOBJECTCLASS_TYPE );
+		set->objectTable.Remove( this, CT_BASE_OBJECT );
 	}
 }
 
@@ -237,7 +237,7 @@ are none.
 // FUNCTION: STBC 0x004306e0
 BaseObjectClass **BaseObjectClass::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetObjects( BASEOBJECTCLASS_TYPE, count );
+		return set->objectTable.GetObjects( CT_BASE_OBJECT, count );
 	}
 	*count = 0;
 	return NULL;
@@ -253,7 +253,7 @@ The number of the set's objects of the class.
 // FUNCTION: STBC 0x00430710
 int BaseObjectClass::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( BASEOBJECTCLASS_TYPE );
+		return set->objectTable.GetNumObjects( CT_BASE_OBJECT );
 	}
 	return 0;
 }
@@ -270,12 +270,12 @@ set is NULL; NULL when it is none or not a BaseObjectClass.
 BaseObjectClass *BaseObjectClass::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( BASEOBJECTCLASS_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_BASE_OBJECT ) ) {
 			return (BaseObjectClass *)object;
 		}
 		return NULL;
 	}
-	return set->GetClassObject( BASEOBJECTCLASS_TYPE, id );
+	return set->GetClassObject( CT_BASE_OBJECT, id );
 }
 
 /*
@@ -293,11 +293,11 @@ BaseObjectClass *BaseObjectClass::GetObject( SetClass *set, char *name ) {
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( BASEOBJECTCLASS_TYPE, name );
+			object = sets[i]->GetClassObject( CT_BASE_OBJECT, name );
 		}
 		return object;
 	}
-	return set->GetClassObject( BASEOBJECTCLASS_TYPE, name );
+	return set->GetClassObject( CT_BASE_OBJECT, name );
 }
 
 /*
@@ -309,7 +309,7 @@ The object as a BaseObjectClass; NULL when it is none.
 */
 // FUNCTION: STBC 0x00430800
 BaseObjectClass *BaseObjectClass::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( BASEOBJECTCLASS_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_BASE_OBJECT ) ) {
 		return (BaseObjectClass *)object;
 	}
 	return NULL;
@@ -328,7 +328,7 @@ void BaseObjectClass::InitObject( void ) {
 	lastUpdateTime = -1.0f;
 	containingSet = NULL;
 	deleteMe = false;
-	unknown25 = false;
+	updated = false;
 	name = NULL;
 	node = new NiNode;
 	displayName.AssignC( "{unspecified display name}" );
@@ -351,7 +351,7 @@ BaseObjectClass::GetObjType
 */
 // FUNCTION: STBC 0x00430950
 int BaseObjectClass::GetObjType( void ) {
-	return BASEOBJECTCLASS_TYPE;
+	return CT_BASE_OBJECT;
 }
 
 /*
@@ -761,14 +761,14 @@ int BaseObjectClass::CompareKey( long id_ ) {
 
 /*
 ================
-BaseObjectClass::VirtualSlot41
+BaseObjectClass::GetNodeTranslate
 
 The translation of the named node of the object's animation; the origin
 when there is no such node.
 ================
 */
 // FUNCTION: STBC 0x00431060
-TGPoint3 BaseObjectClass::VirtualSlot41( char *nodeName ) {
+TGPoint3 BaseObjectClass::GetNodeTranslate( char *nodeName ) {
 	TGAnimNode *animNode = BaseObjectClass::GetAnimNode();
 	if ( animNode != NULL ) {
 		NiNode *namedNode = NiDynamicCast( NiNode, animNode->GetObjectByName( nodeName ) );
@@ -781,14 +781,14 @@ TGPoint3 BaseObjectClass::VirtualSlot41( char *nodeName ) {
 
 /*
 ================
-BaseObjectClass::VirtualSlot42
+BaseObjectClass::GetNodeRotation
 
 The rotation of the named node of the object's animation; the identity
 when there is no such node.
 ================
 */
 // FUNCTION: STBC 0x00431130
-TGMatrix3 BaseObjectClass::VirtualSlot42( char *nodeName ) {
+TGMatrix3 BaseObjectClass::GetNodeRotation( char *nodeName ) {
 	TGAnimNode *animNode = BaseObjectClass::GetAnimNode();
 	if ( animNode != NULL ) {
 		NiNode *namedNode = NiDynamicCast( NiNode, animNode->GetObjectByName( nodeName ) );
@@ -808,47 +808,47 @@ Turns the object by the turn that takes its own forward and up onto the given on
 */
 // FUNCTION: STBC 0x004311f0 ?AlignToVectors@BaseObjectClass@@QAEXABVNiPoint3@@0@Z
 void BaseObjectClass::AlignToVectors( const NiPoint3 &forward, const NiPoint3 &up ) {
-	NiMatrix3 turn = Unknown431220( forward, up );
+	NiMatrix3 turn = GetAlignmentMatrix( forward, up );
 	Rotate( turn );
 }
 
 /*
 ================
-BaseObjectClass::Unknown431220
+BaseObjectClass::GetAlignmentMatrix
 
 The matrix of the turn from the object's world frame to the given one.
 ================
 */
 // FUNCTION: STBC 0x00431220
-NiMatrix3 BaseObjectClass::Unknown431220( const NiPoint3 &forward, const NiPoint3 &up ) {
+NiMatrix3 BaseObjectClass::GetAlignmentMatrix( const NiPoint3 &forward, const NiPoint3 &up ) {
 	NiMatrix3 matrix( NiMatrix3::IDENTITY );
-	NiQuaternion turn = Unknown431280( forward, up );
+	NiQuaternion turn = GetAlignmentQuaternion( forward, up );
 	turn.ToRotation( matrix );
 	return matrix;
 }
 
 /*
 ================
-BaseObjectClass::Unknown431280
+BaseObjectClass::GetAlignmentQuaternion
 
 The turn from the object's world frame to the given one.
 ================
 */
 // FUNCTION: STBC 0x00431280
-NiQuaternion BaseObjectClass::Unknown431280( const NiPoint3 &forward, const NiPoint3 &up ) {
+NiQuaternion BaseObjectClass::GetAlignmentQuaternion( const NiPoint3 &forward, const NiPoint3 &up ) {
 	return GetTurnBetweenFrames( GetWorldForward(), GetWorldUp(), forward, up );
 }
 
 /*
 ================
-BaseObjectClass::Unknown4312D0
+BaseObjectClass::GetAlignmentRotationVector
 
 The turn as a vector: its axis scaled by minus its angle.
 ================
 */
 // FUNCTION: STBC 0x004312d0
-NiPoint3 BaseObjectClass::Unknown4312D0( const NiPoint3 &forward, const NiPoint3 &up ) {
-	NiQuaternion turn = Unknown431280( forward, up );
+NiPoint3 BaseObjectClass::GetAlignmentRotationVector( const NiPoint3 &forward, const NiPoint3 &up ) {
+	NiQuaternion turn = GetAlignmentQuaternion( forward, up );
 	float angle;
 	NiPoint3 axis;
 	turn.ToAngleAxis( angle, axis );
@@ -921,7 +921,7 @@ void BaseObjectClass::SetName( char *name_ ) {
 	}
 	if ( name != NULL ) {
 		if ( containingSet != NULL ) {
-			containingSet->Unknown4145E0( name, name_ );
+			containingSet->RenameObject( name, name_ );
 		}
 		delete name;
 		name = NULL;
@@ -1097,28 +1097,28 @@ NiPoint3 BaseObjectClass::GetWorldRight( void ) {
 
 /*
 ================
-BaseObjectClass::WriteToStream
+BaseObjectClass::Serialize
 
-The node is saved by its address, which ReadFromStream files the loaded
+The node is saved by its address, which UnSerialize files the loaded
 node under; the node's parent likewise, for PostFixUp to attach it again.
 ================
 */
 // FUNCTION: STBC 0x00431af0
-bool BaseObjectClass::WriteToStream( TGStream *stream ) {
-	if ( !TGEventHandlerObject::WriteToStream( stream ) ) {
+bool BaseObjectClass::Serialize( TGStream *stream ) {
+	if ( !TGEventHandlerObject::Serialize( stream ) ) {
 		return false;
 	}
 
 	stream->WriteFloat( lastUpdateTime );
-	stream->VirtualSlot17( (long)(NiNode *)node );
+	stream->WritePointer( (long)(NiNode *)node );
 	stream->WriteBool( deleteMe );
-	stream->WriteBool( unknown25 );
-	stream->VirtualSlot11( name );
-	displayName.WriteToStream( stream );
+	stream->WriteBool( updated );
+	stream->WriteAllocatedString( name );
+	displayName.Serialize( stream );
 
 	if ( node != NULL && node->GetParent() != NULL ) {
 		stream->WriteBool( true );
-		stream->VirtualSlot17( (long)node->GetParent() );
+		stream->WritePointer( (long)node->GetParent() );
 	} else {
 		stream->WriteBool( false );
 	}
@@ -1144,30 +1144,30 @@ bool BaseObjectClass::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-BaseObjectClass::ReadFromStream
+BaseObjectClass::UnSerialize
 
 Files the node under its saved address. Until PostFixUp the containing
 set holds the saved address of the node's parent.
 ================
 */
 // FUNCTION: STBC 0x00431cd0
-bool BaseObjectClass::ReadFromStream( TGStream *stream ) {
-	if ( !TGEventHandlerObject::ReadFromStream( stream ) ) {
+bool BaseObjectClass::UnSerialize( TGStream *stream ) {
+	if ( !TGEventHandlerObject::UnSerialize( stream ) ) {
 		return false;
 	}
 
 	GetAnimNode();		// the result is not used
 	lastUpdateTime = stream->ReadFloat();
-	pointerMap.Add( stream->VirtualSlot16(), node );
+	pointerMap.Add( stream->ReadPointer(), node );
 	deleteMe = stream->ReadBool();
-	unknown25 = stream->ReadBool();
-	name = stream->VirtualSlot10( -1 );
-	displayName.ReadFromStream( stream );
+	updated = stream->ReadBool();
+	name = stream->ReadAllocatedString( -1 );
+	displayName.UnSerialize( stream );
 
 	if ( stream->ReadBool() ) {
-		containingSet = (SetClass *)stream->VirtualSlot16();
+		containingSet = (SetClass *)stream->ReadPointer();
 	}
-	unknown26 = stream->ReadBool();
+	loadedHidden = stream->ReadBool();
 
 	NiMatrix3 rotation;
 	NiPoint3 translation;
@@ -1229,7 +1229,7 @@ void BaseObjectClass::PostFixUp( void ) {
 	containingSet = NULL;
 
 	if ( node != NULL ) {
-		node->SetAppCulled( unknown26 );
+		node->SetAppCulled( loadedHidden );
 	}
 	SetMatrixRotation( &rotation );
 	SetTranslate( translation );

@@ -25,8 +25,8 @@
 
 // The locale-id pair and the standard streams' initialisers and exit-time
 // destructors (<iostream>): retail lays them out after the unit's code.
-// FUNCTION: STBC 0x006ccce0 _$E256
-// FUNCTION: STBC 0x006ccd00 _$E255
+// FUNCTION: STBC 0x006ccce0 _$E174
+// FUNCTION: STBC 0x006ccd00 _$E173
 // FUNCTION: STBC 0x006ccd10 _$E32
 // FUNCTION: STBC 0x006ccd20 _$E29
 // FUNCTION: STBC 0x006ccd30 _$E31
@@ -37,10 +37,8 @@
 // FUNCTION: STBC 0x006ccd80 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006cc940 _$E237
-// FUNCTION: STBC 0x006cc950 _$E236
-// FUNCTION: STBC 0x006ccd90 _$E52
-// FUNCTION: STBC 0x006ccda0 _$E51
+// FUNCTION: STBC 0x006ccd90 _$E59
+// FUNCTION: STBC 0x006ccda0 _$E58
 // FUNCTION: STBC 0x006ccdb0 _$E93
 // FUNCTION: STBC 0x006ccdc0 _$E92
 // FUNCTION: STBC 0x006ccdd0 _$E73

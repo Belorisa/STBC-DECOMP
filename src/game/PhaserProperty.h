@@ -32,7 +32,7 @@ class TGModelProperty;
 #define PHASERPROPERTY_STREAM_END		45
 
 // The type PhaserProperty::Cast (0x685800) checks.
-#define PHASERPROPERTY_TYPE		0x8132
+#define CT_PHASER_PROPERTY		0x8132
 
 // FUNCTION: STBC 0x00685cb0 ??_GPhaserProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -43,10 +43,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00685b20 ?GetObjType@PhaserProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return PHASERPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_PHASER_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x00685b80 ?GetClassName@PhaserProperty@@UAEPADXZ
@@ -59,7 +59,7 @@ public:
 	// TGModelProperty
 	virtual void	WriteScript( TGStream *stream );
 	virtual void	WriteInit( TGStream *stream, char *variableName );
-	virtual void	VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent );
+	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
 
 	static PhaserProperty *	Cast( TGModelProperty * );
@@ -111,7 +111,10 @@ public:
 	float			GetArcHeightAngleMin( void ) { return arcHeightAngleMin; }
 	float			GetArcHeightAngleMax( void ) { return arcHeightAngleMax; }
 	int				GetNumSides( void ) { return numSides; }
-	float			GetMainRadius( void ) { return mainRadius; }
+	// The named local is (invented): PhaserGraphic's scale blocks (0x4E6E90)
+	// copy the radius through fld/fstp across the glow getters' calls, which
+	// needs a second copy level here (user's ruling, 2026-11-24).
+	float			GetMainRadius( void ) { float radius = mainRadius; return radius; }
 	float			GetTaperRadius( void ) { return taperRadius; }
 	float			GetCoreScale( void ) { return coreScale; }
 	float			GetTaperRatio( void ) { return taperRatio; }
@@ -125,15 +128,17 @@ public:
 	TGPoint3		GetOrientationUp( void );
 
 protected:
-	// Builds the display model's geometry under the root node (unidentified).
-	void			Unknown6866F0( NiNode *root );
-	// The display model's pieces and their updates (unidentified).
-	NiAVObject *	Unknown686960( float radius );
-	NiAVObject *	Unknown686F00( float size );
-	NiAVObject *	Unknown687730( float size );
-	void			Unknown686C80( float radius );
-	void			Unknown687350( float size );
-	void			Unknown687A60( float size );
+	// Builds the display model's geometry under the root node, or moves it
+	// to the present values (name invented).
+	void			UpdateDisplayModel( NiNode *root );
+	// The display model's pieces, built and then moved (names invented): the
+	// axis lines, the firing arc's lines and the beam section's ellipse.
+	NiAVObject *	CreateAxisLines( float radius );
+	NiAVObject *	CreateArcLines( float size );
+	NiAVObject *	CreateSectionLines( float size );
+	void			UpdateAxisLines( float radius );
+	void			UpdateArcLines( float size );
+	void			UpdateSectionLines( float size );
 
 	NiNode *		debugNode;				// 0x90 built by slot 15, as SubsystemProperty's; NULL until then; saved as its address and resolved on load (invented name)
 	float			arcWidthAngleMin;		// 0x94
@@ -192,7 +197,7 @@ PhaserProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x00685b30
 inline bool PhaserProperty::IsTypeOf( int type ) {
-	if ( type == PHASERPROPERTY_TYPE ) {
+	if ( type == CT_PHASER_PROPERTY ) {
 		return true;
 	}
 	return EnergyWeaponProperty::IsTypeOf( type );

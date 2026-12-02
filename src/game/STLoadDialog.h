@@ -27,7 +27,7 @@ class TGEvent;
 class TGKeyboardEvent;
 
 // GetObjType's value for an STLoadDialog (the SWIG constant CT_ST_LOAD_DIALOG).
-#define STLOADDIALOG_TYPE		0x80E8
+#define CT_ST_LOAD_DIALOG		0x80E8
 
 // Sent to the dialog by its Load Game button (the SWIG constant ET_ST_LOAD_DIALOG_LOAD).
 #define ET_ST_LOAD_DIALOG_LOAD	0x80009E
@@ -47,7 +47,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00523e80 ?GetObjType@STLoadDialog@@UAEHXZ
-	virtual int		GetObjType( void ) { return STLOADDIALOG_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_LOAD_DIALOG; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x00523ef0 ?GetClassName@STLoadDialog@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STLoadDialog"; }
@@ -85,7 +85,7 @@ STLoadDialog::IsTypeOf
 */
 // FUNCTION: STBC 0x00523e90 ?IsTypeOf@STLoadDialog@@UAE_NH@Z
 inline bool STLoadDialog::IsTypeOf( int type ) {
-	if ( type == STLOADDIALOG_TYPE ) {
+	if ( type == CT_ST_LOAD_DIALOG ) {
 		return true;
 	}
 	return STFileDialog::IsTypeOf( type );

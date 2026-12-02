@@ -41,8 +41,8 @@ public:
 	virtual void			DetachEffect();
 
 	// also stretches the particle's tail back along its velocity
-	virtual void			VirtualSlot35( int index, float time, float deltaTime, float lifeFraction );
-	virtual void			VirtualSlot37( int index );
+	virtual void			UpdateParticle( int index, float time, float deltaTime, float lifeFraction );
+	virtual void			RemoveParticle( int index );
 
 							SparkParticleController( float lifeTime_, float emitLife_, float emitFrequency_, float emitVelocity_, float angleVariance_, NiAVObject *emitFrom_ );
 

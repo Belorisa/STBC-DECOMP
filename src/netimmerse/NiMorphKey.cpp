@@ -35,11 +35,11 @@
 
 /*
 ================
-NiMorphKey::Register
+NiMorphKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x79BFC0
-int NiMorphKey::Register() {
+int NiMorphKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;

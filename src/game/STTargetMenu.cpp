@@ -54,10 +54,10 @@
 // FUNCTION: STBC 0x00537b90 _$E494
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00537a80 _$E57
-// FUNCTION: STBC 0x00537a90 _$E56
-// FUNCTION: STBC 0x00537aa0 _$E61
-// FUNCTION: STBC 0x00537ab0 _$E60
+// FUNCTION: STBC 0x00537a80 _$E64
+// FUNCTION: STBC 0x00537a90 _$E63
+// FUNCTION: STBC 0x00537aa0 _$E68
+// FUNCTION: STBC 0x00537ab0 _$E67
 // FUNCTION: STBC 0x00537ac0 _$E72
 // FUNCTION: STBC 0x00537ad0 _$E71
 // FUNCTION: STBC 0x00537ae0 _$E76
@@ -66,14 +66,14 @@
 // FUNCTION: STBC 0x00537b10 _$E79
 // FUNCTION: STBC 0x00537b20 _$E84
 // FUNCTION: STBC 0x00537b30 _$E83
-// FUNCTION: STBC 0x00537b40 _$E208
-// FUNCTION: STBC 0x00537b50 _$E207
-// FUNCTION: STBC 0x00539200 _$E150
-// FUNCTION: STBC 0x00539210 _$E149
-// FUNCTION: STBC 0x00539220 _$E163
-// FUNCTION: STBC 0x00539230 _$E162
-// FUNCTION: STBC 0x00539240 _$E213
-// FUNCTION: STBC 0x00539250 _$E212
+// FUNCTION: STBC 0x00537b40 _$E106
+// FUNCTION: STBC 0x00537b50 _$E105
+// FUNCTION: STBC 0x00539200 _$E113
+// FUNCTION: STBC 0x00539210 _$E112
+// FUNCTION: STBC 0x00539220 _$E126
+// FUNCTION: STBC 0x00539230 _$E125
+// FUNCTION: STBC 0x00539240 _$E131
+// FUNCTION: STBC 0x00539250 _$E130
 // FUNCTION: STBC 0x00539260 _$E218
 // FUNCTION: STBC 0x00539270 _$E217
 // FUNCTION: STBC 0x00539280 _$E222
@@ -86,14 +86,14 @@
 // FUNCTION: STBC 0x005392f0 _$E349
 // FUNCTION: STBC 0x00539300 _$E354
 // FUNCTION: STBC 0x00539310 _$E353
-// FUNCTION: STBC 0x00539320 _$E108
-// FUNCTION: STBC 0x00539330 _$E107
+// FUNCTION: STBC 0x00539320 _$E136
+// FUNCTION: STBC 0x00539330 _$E135
 // FUNCTION: STBC 0x00539340 _$E289
 // FUNCTION: STBC 0x00539350 _$E288
-// FUNCTION: STBC 0x00539360 _$E296
-// FUNCTION: STBC 0x00539370 _$E295
-// FUNCTION: STBC 0x00539380 _$E300
-// FUNCTION: STBC 0x00539390 _$E299
+// FUNCTION: STBC 0x00539360 _$E293
+// FUNCTION: STBC 0x00539370 _$E292
+// FUNCTION: STBC 0x00539380 _$E297
+// FUNCTION: STBC 0x00539390 _$E296
 // FUNCTION: STBC 0x005393a0 _$E304
 // FUNCTION: STBC 0x005393b0 _$E303
 // FUNCTION: STBC 0x005393c0 _$E308
@@ -120,12 +120,12 @@
 // FUNCTION: STBC 0x00539510 _$E381
 // FUNCTION: STBC 0x00539520 _$E386
 // FUNCTION: STBC 0x00539530 _$E385
-// FUNCTION: STBC 0x00539540 _$E113
-// FUNCTION: STBC 0x00539550 _$E112
+// FUNCTION: STBC 0x00539540 _$E141
+// FUNCTION: STBC 0x00539550 _$E140
 // FUNCTION: STBC 0x00539560 _$E390
 // FUNCTION: STBC 0x00539570 _$E389
-// FUNCTION: STBC 0x00539580 _$E118
-// FUNCTION: STBC 0x00539590 _$E117
+// FUNCTION: STBC 0x00539580 _$E146
+// FUNCTION: STBC 0x00539590 _$E145
 // FUNCTION: STBC 0x005395a0 _$E394
 // FUNCTION: STBC 0x005395b0 _$E393
 // FUNCTION: STBC 0x005395c0 _$E398
@@ -134,42 +134,42 @@
 // FUNCTION: STBC 0x005395f0 _$E401
 // FUNCTION: STBC 0x00539600 _$E406
 // FUNCTION: STBC 0x00539610 _$E405
-// FUNCTION: STBC 0x00539620 _$E127
-// FUNCTION: STBC 0x00539630 _$E126
+// FUNCTION: STBC 0x00539620 _$E155
+// FUNCTION: STBC 0x00539630 _$E154
 // FUNCTION: STBC 0x00539640 _$E410
 // FUNCTION: STBC 0x00539650 _$E409
 // FUNCTION: STBC 0x00539660 _$E414
 // FUNCTION: STBC 0x00539670 _$E413
 // FUNCTION: STBC 0x00539680 _$E418
 // FUNCTION: STBC 0x00539690 _$E417
-// FUNCTION: STBC 0x005396a0 _$E133
-// FUNCTION: STBC 0x005396b0 _$E132
-// FUNCTION: STBC 0x005396c0 _$E138
-// FUNCTION: STBC 0x005396d0 _$E137
-// FUNCTION: STBC 0x005396e0 _$E168
-// FUNCTION: STBC 0x005396f0 _$E167
+// FUNCTION: STBC 0x005396a0 _$E161
+// FUNCTION: STBC 0x005396b0 _$E160
+// FUNCTION: STBC 0x005396c0 _$E166
+// FUNCTION: STBC 0x005396d0 _$E165
+// FUNCTION: STBC 0x005396e0 _$E176
+// FUNCTION: STBC 0x005396f0 _$E175
 // FUNCTION: STBC 0x00539700 _$E422
 // FUNCTION: STBC 0x00539710 _$E421
-// FUNCTION: STBC 0x00539720 _$E173
-// FUNCTION: STBC 0x00539730 _$E172
+// FUNCTION: STBC 0x00539720 _$E181
+// FUNCTION: STBC 0x00539730 _$E180
 // FUNCTION: STBC 0x00539740 _$E426
 // FUNCTION: STBC 0x00539750 _$E425
 // FUNCTION: STBC 0x00539760 _$E430
 // FUNCTION: STBC 0x00539770 _$E429
-// FUNCTION: STBC 0x00539780 _$E178
-// FUNCTION: STBC 0x00539790 _$E177
+// FUNCTION: STBC 0x00539780 _$E186
+// FUNCTION: STBC 0x00539790 _$E185
 // FUNCTION: STBC 0x005397a0 _$E434
 // FUNCTION: STBC 0x005397b0 _$E433
-// FUNCTION: STBC 0x005397c0 _$E143
-// FUNCTION: STBC 0x005397d0 _$E142
+// FUNCTION: STBC 0x005397c0 _$E171
+// FUNCTION: STBC 0x005397d0 _$E170
 // FUNCTION: STBC 0x005397e0 _$E438
 // FUNCTION: STBC 0x005397f0 _$E437
 // FUNCTION: STBC 0x00539800 _$E442
 // FUNCTION: STBC 0x00539810 _$E441
-// FUNCTION: STBC 0x00539820 _$E183
-// FUNCTION: STBC 0x00539830 _$E182
-// FUNCTION: STBC 0x00539840 _$E188
-// FUNCTION: STBC 0x00539850 _$E187
+// FUNCTION: STBC 0x00539820 _$E191
+// FUNCTION: STBC 0x00539830 _$E190
+// FUNCTION: STBC 0x00539840 _$E196
+// FUNCTION: STBC 0x00539850 _$E195
 // FUNCTION: STBC 0x00539860 _$E446
 // FUNCTION: STBC 0x00539870 _$E445
 // FUNCTION: STBC 0x00539880 _$E450
@@ -186,14 +186,14 @@
 // FUNCTION: STBC 0x00539930 _$E469
 // FUNCTION: STBC 0x00539940 _$E474
 // FUNCTION: STBC 0x00539950 _$E473
-// FUNCTION: STBC 0x00539960 _$E193
-// FUNCTION: STBC 0x00539970 _$E192
+// FUNCTION: STBC 0x00539960 _$E201
+// FUNCTION: STBC 0x00539970 _$E200
 // FUNCTION: STBC 0x00539980 _$E478
 // FUNCTION: STBC 0x00539990 _$E477
-// FUNCTION: STBC 0x005399a0 _$E198
-// FUNCTION: STBC 0x005399b0 _$E197
-// FUNCTION: STBC 0x005399c0 _$E203
-// FUNCTION: STBC 0x005399d0 _$E202
+// FUNCTION: STBC 0x005399a0 _$E206
+// FUNCTION: STBC 0x005399b0 _$E205
+// FUNCTION: STBC 0x005399c0 _$E211
+// FUNCTION: STBC 0x005399d0 _$E210
 // FUNCTION: STBC 0x00539a10 _$E482
 // FUNCTION: STBC 0x00539a20 _$E481
 // FUNCTION: STBC 0x00539a30 _$E487
@@ -202,8 +202,8 @@
 // FUNCTION: STBC 0x00539a60 _$E490
 
 // Further static initialisers of the unit.
-// FUNCTION: STBC 0x00537740 _$E506
-// FUNCTION: STBC 0x00537760 _$E505
+// FUNCTION: STBC 0x005399e0 _$E507
+// FUNCTION: STBC 0x00539a00 _$E506
 
 // The time between the process's refreshes of the list, in seconds (invented name).
 // DATA: STBC 0x00891138
@@ -221,7 +221,7 @@ The object as a target menu; NULL when it is none.
 */
 // FUNCTION: STBC 0x00537bb0
 STTargetMenu *STTargetMenu::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( STTARGETMENU_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_ST_TARGET_MENU ) ) {
 		return (STTargetMenu *)object;
 	}
 	return NULL;
@@ -428,7 +428,7 @@ void STTargetMenu::ResetAffiliationColors( void ) {
 	for ( int i = 0; i < GetNumChildren(); i++ ) {
 		STSubsystemMenu *menu = STSubsystemMenu::Cast( GetNthChild( i ) );
 		if ( menu ) {
-			menu->Unknown5273F0();
+			menu->UpdateStateColors();
 		}
 	}
 }
@@ -937,8 +937,8 @@ void STTargetMenu::UpdateTargets( void ) {
 					menu->SetNotOpenable();
 				}
 			}
-			menu->VirtualSlot113();
-			menu->VirtualSlot114();
+			menu->SizeTitleRow();
+			menu->PlaceTitleRow();
 		}
 
 		delete objects;
@@ -965,13 +965,14 @@ target that is gone, dying or dead is forgotten.
 ================
 */
 // FUNCTION: STBC 0x00538fc0
-// DRAFT: register residue: retail keeps the player in EBX and the target in EDI, this build the other way round; calls and branches agree
 void STTargetMenu::RestorePersistentTarget( void ) {
 	ShipClass *player = Game::GetCurrentPlayer();
 	if ( player == NULL || player->GetTarget() != NULL || persistentTargetID == 0 ) {
 		return;
 	}
-	ObjectClass *target = ObjectClass::Cast( TGObject::GetTGObjectPtr( persistentTargetID ) );
+	// MATCH-PENDING: R17, the local `object` is shown by the register priorities alone: one more candidate live in the cast's block gives target the tie it needs over player (c2trace --why-retail), so retail's edi/ebx roles follow; no instruction of its own and no evidence shows it
+	TGObject *object = TGObject::GetTGObjectPtr( persistentTargetID );
+	ObjectClass *target = ObjectClass::Cast( object );
 	if ( target != NULL ) {
 		DamageableObject *damageable = DamageableObject::Cast( target );
 		if ( damageable == NULL || ( damageable->GetLifeTime() >= INFINITE_LIFE && !damageable->IsDead() ) ) {
@@ -996,15 +997,15 @@ void STTargetMenu::RestorePersistentTarget( void ) {
 
 /*
 ================
-STTargetMenu::WriteToStream
+STTargetMenu::Serialize
 
 The menu, then the table's size and count, every allocated entry and the
 persistent target's and subsystem's IDs.
 ================
 */
-// FUNCTION: STBC 0x005390e0 ?WriteToStream@STTargetMenu@@UAE_NPAVTGStream@@@Z
-bool STTargetMenu::WriteToStream( TGStream *stream ) {
-	if ( !STTopLevelMenu::WriteToStream( stream ) ) {
+// FUNCTION: STBC 0x005390e0 ?Serialize@STTargetMenu@@UAE_NPAVTGStream@@@Z
+bool STTargetMenu::Serialize( TGStream *stream ) {
+	if ( !STTopLevelMenu::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteInt( maxTargets );
@@ -1020,12 +1021,12 @@ bool STTargetMenu::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-STTargetMenu::ReadFromStream
+STTargetMenu::UnSerialize
 ================
 */
-// FUNCTION: STBC 0x00539170 ?ReadFromStream@STTargetMenu@@UAE_NPAVTGStream@@@Z
-bool STTargetMenu::ReadFromStream( TGStream *stream ) {
-	if ( !STTopLevelMenu::ReadFromStream( stream ) ) {
+// FUNCTION: STBC 0x00539170 ?UnSerialize@STTargetMenu@@UAE_NPAVTGStream@@@Z
+bool STTargetMenu::UnSerialize( TGStream *stream ) {
+	if ( !STTopLevelMenu::UnSerialize( stream ) ) {
 		return false;
 	}
 	maxTargets = stream->ReadInt();

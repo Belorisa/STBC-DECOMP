@@ -129,8 +129,9 @@ public:
 							for ( int i = 0; i < index; i++ ) {
 								previous = previous->next;
 							}
-							node->next = previous->next;
+							Node *next = previous->next;
 							previous->next = node;
+							node->next = next;
 							count++;
 						}
 					}

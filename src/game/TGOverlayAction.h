@@ -32,7 +32,7 @@
 #include "NiPointer.h"
 
 // GetObjType's value for a TGOverlayAction.
-#define TGOVERLAYACTION_TYPE	0x70E
+#define CT_TG_OVERLAY_ACTION	0x70E
 
 // FUNCTION: STBC 0x006fd9c0 ??_GTGOverlayAction@@UAEPAXI@Z @game/TGActionModule
 class TGOverlayAction : public TGTimedAction {
@@ -45,10 +45,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006fd940 ?GetObjType@TGOverlayAction@@UAEHXZ @game/TGActionModule
-	virtual int		GetObjType( void ) { return TGOVERLAYACTION_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_OVERLAY_ACTION; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x006fd990 ?GetClassName@TGOverlayAction@@UAEPADXZ @game/TGActionModule
@@ -75,7 +75,7 @@ TGOverlayAction::IsTypeOf
 */
 // FUNCTION: STBC 0x006fd950 @game/TGActionModule
 inline bool TGOverlayAction::IsTypeOf( int type ) {
-	if ( type == TGOVERLAYACTION_TYPE ) {
+	if ( type == CT_TG_OVERLAY_ACTION ) {
 		return true;
 	}
 	return TGTimedAction::IsTypeOf( type );

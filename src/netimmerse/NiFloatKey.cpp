@@ -35,11 +35,11 @@ NiFloatKey::SaveFunction NiFloatKey::saveFunctions[NUMKEYTYPES];
 
 /*
 ================
-NiFloatKey::Register
+NiFloatKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x791B20
-int NiFloatKey::Register() {
+int NiFloatKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;

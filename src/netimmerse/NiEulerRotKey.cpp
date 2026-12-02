@@ -5,10 +5,13 @@
 
 #include "NiEulerRotKey.h"
 #include "NiStream.h"
+#include "NiLinFloatKey.h"
+#include "NiBezFloatKey.h"
+#include "NiTCBFloatKey.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x00796aa0 _$E66
-// FUNCTION: STBC 0x00796ac0 _$E65
+// FUNCTION: STBC 0x00796aa0 _$E75
+// FUNCTION: STBC 0x00796ac0 _$E74
 // FUNCTION: STBC 0x00796ad0 _$E17
 // FUNCTION: STBC 0x00796ae0 _$E14
 // FUNCTION: STBC 0x00796af0 _$E16
@@ -17,6 +20,14 @@
 // FUNCTION: STBC 0x00796b20 _$E20
 // FUNCTION: STBC 0x00796b30 _$E22
 // FUNCTION: STBC 0x00796b40 _$E21
+
+// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
+// FUNCTION: STBC 0x00796b90 _$E62
+// FUNCTION: STBC 0x00796ba0 _$E61
+// FUNCTION: STBC 0x00796bb0 _$E65
+// FUNCTION: STBC 0x00796bc0 _$E64
+// FUNCTION: STBC 0x00796bd0 _$E68
+// FUNCTION: STBC 0x00796be0 _$E67
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00796a80 _$E32
@@ -41,11 +52,11 @@ int NiEulerRotKey::axisOrderMap[NUMAXISORDERS][3] = {
 
 /*
 ================
-NiEulerRotKey::Register
+NiEulerRotKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x7964B0
-int NiEulerRotKey::Register() {
+int NiEulerRotKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;

@@ -25,7 +25,7 @@ class SetClass;
 class TGStream;
 
 // GetObjType's value for a SpaceCamera (the type its object lists use).
-#define SPACECAMERA_TYPE		0x80BF
+#define CT_SPACE_CAMERA		0x80BF
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x0042eaf0 ??_GSpaceCamera@@UAEPAXI@Z @game/SpaceCamera
@@ -40,8 +40,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );

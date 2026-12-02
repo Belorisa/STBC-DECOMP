@@ -114,8 +114,6 @@ _read                              0x00867a9a   # VC6 CRT: referent at the upstr
 _fdopen                            0x0087065e   # VC6 CRT: referent at the upstream site in byte-identical posix_fdopen (posixmodule)
 __imp__GetVersionExA@4             0x0088811c   # import thunk slot (KERNEL32 GetVersionExA, by the import table): referent at the upstream site in byte-identical PyWin_IsWin32s (import_nt)
 _strnicmp                          0x0086d8a0   # VC6 CRT: referent at the upstream site in byte-identical PyWin_FindRegisteredModule (import_nt)
-?Unknown668A20@CharacterClass@@QAEXPAVTGAnimNode@@0@Z 0x00668a20   # evidence: CharacterClass::Unknown668A00 (0x668A00) passes its two arguments to it with the same this (ret 8); it matches the head's skin bones to the body's by name
-?GetExteriorPane@STStylizedWindow@@QAEPAVTGPane@@XZ 0x0072ed70   # evidence: SWIG wrapper STStylizedWindow_GetExteriorPane
 __imp__CompareStringA@24           0x00888204   # IAT slot: the import table names KERNEL32.dll!CompareStringA at this slot; called through it by the VC6 CRT
 __imp__CompareStringW@24           0x00888200   # IAT slot: the import table names KERNEL32.dll!CompareStringW at this slot; called through it by the VC6 CRT
 __imp__CreateFileA@28              0x00888078   # IAT slot: the import table names KERNEL32.dll!CreateFileA at this slot; called through it by the VC6 CRT
@@ -227,45 +225,25 @@ __CIacos 0x00859e20   # VC6 CRT intrinsic acos (operand on the FPU stack); NiMat
 __EH_prolog 0x0085ffa8   # VC6 LIBCMT.LIB ehprolog.obj (MASM 6.13.7299; no source in VC98\CRT\SRC): its masked bytes occur once in retail
 _memcmp 0x00860920   # VC6 LIBCMT.LIB memcmp.obj (MASM 6.13.7299; no source in VC98\CRT\SRC): its masked bytes occur once in retail
 __imp__InterlockedExchange@8       0x00888150   # IAT slot: the import table names KERNEL32.dll!InterlockedExchange at this slot; called through it by the VC6 CRT
-??_H@YGXPAXIHP6EX0@Z@Z 0x00401dc0   # VC6 compiler-generated `vector constructor iterator'' (__stdcall: calls the constructor at each stride, count times, ret 0x10), which new[] of elements with a constructor and no destructor calls; its only copy in retail, called from NiBezierTriangle3::Unknown83B370, NiBezierRectangle3::Unknown84ACF0 and eleven more sites
+??_H@YGXPAXIHP6EX0@Z@Z 0x00401dc0   # VC6 compiler-generated `vector constructor iterator'' (__stdcall: calls the constructor at each stride, count times, ret 0x10), which new[] of elements with a constructor and no destructor calls; its only copy in retail, called from NiBezierTriangle3::CreateTriangle2, NiBezierRectangle3::CreateRectangle2 and eleven more sites
 ??_7type_info@@6B@ 0x0089b34c   # VC6 LIBCMT.LIB typinfo.obj vtable of type_info (no source in VC98\CRT\SRC): the first pointer of every retail RTTI type descriptor (??_R0) that the byte-identical LIBCPMT throw sites reference
 ?_Stinit@?1??_Init@?$basic_filebuf@DU?$char_traits@D@std@@@std@@IAEXPAU_iobuf@@W4_Initfl@23@@Z@4HA 0x009b3fd0   # function-local static _Stinit of basic_filebuf<char>::_Init (<fstream>), a communal datum with no line to annotate: the byte-identical LIBCPMT _Init (0x856C65) reads it here
 ?_Stinit@?1??_Init@?$basic_filebuf@GU?$char_traits@G@std@@@std@@IAEXPAU_iobuf@@W4_Initfl@23@@Z@4HA 0x009b3fc8   # function-local static _Stinit of basic_filebuf<wchar_t>::_Init (<fstream>), a communal datum with no line to annotate: the byte-identical LIBCPMT _Init (0x857BFD) reads it here
-?Unknown7D0A00@NiD3DTexturePipeline@@QAEIPAVNiPropertyState@@I@Z 0x007d0a00   # NetImmerse renderer: texture pipeline method (ret 8, returns a value); NiD3DRender slot 15 (0x7C29C0) calls it on the pipeline at 0xBC and ORs in the render state's answer
-?VirtualSlot23@NiD3DRender@@UAEXPAX0000@Z 0x007c2b70   # NetImmerse renderer: NiD3DRender vtable 0x898984 slot 23, not reconstructed yet
-?VirtualSlot42@NiD3DRender@@UAEXPAX00@Z 0x007c1a80   # NetImmerse renderer: NiD3DRender vtable 0x898984 slot 42, not reconstructed yet
-?VirtualSlot45@NiD3DRender@@UAEXPAX0@Z 0x007c1ca0   # NetImmerse renderer: NiD3DRender vtable 0x898984 slot 45, not reconstructed yet
-?VirtualSlot46@NiD3DRender@@UAEXPAX0@Z 0x007c1d10   # NetImmerse renderer: NiD3DRender vtable 0x898984 slot 46, not reconstructed yet
-?VirtualSlot47@NiD3DRender@@UAEXPAX0@Z 0x007c1d60   # NetImmerse renderer: NiD3DRender vtable 0x898984 slot 47, not reconstructed yet
-?VirtualSlot48@NiD3DRender@@UAEXPAX0@Z 0x007c1db0   # NetImmerse renderer: NiD3DRender vtable 0x898984 slot 48, not reconstructed yet
-?VirtualSlot49@NiD3DRender@@UAEXPAX0@Z 0x007c1e10   # NetImmerse renderer: NiD3DRender vtable 0x898984 slot 49, not reconstructed yet
-?VirtualSlot50@NiD3DRender@@UAEXPAX0@Z 0x007c28a0   # NetImmerse renderer: NiD3DRender vtable 0x898984 slot 50, not reconstructed yet
-?Unknown7C40D0@NiD3DRender@@QAEXW4_D3DPRIMITIVETYPE@@IPAX111H1@Z 0x007c40d0   # NetImmerse renderer: NiD3DRender method (ret 0x20, 8 arguments) in the renderer's unit, not yet reconstructed; slots 45-48 and 50-51 call it with a D3DPRIMITIVETYPE first (2, 4, 5, 6)
-__imp__ClientToScreen@8 0x0088826c  # IAT slot: the hint/name entry the slot points to (0x4B9D7E) names ClientToScreen (USER32); NiD3DFrameBuffer::SwapBuffers (0x7CAD30) calls through it
-?VirtualSlot19@TGEventHandlerObject@@UAEPAVTGEventHandlerTable@@XZ 0x006d9020   # TGEventHandlerObject vtable 0x896044 slot 19: returns the static handler table 0x998558
+__imp__ClientToScreen@8 0x0088826c  # IAT slot: the hint/name entry the slot points to (0x4B9D7E) names ClientToScreen (USER32); DDFramebuffer::SwapBuffers (0x7CAD30) calls through it
 _IID_IDirect3D7 0x0089dcc0   # dxguid: {F5049E77-4861-11D2-A407-00A0C90629A8}, the GUID ddraw's QueryInterface takes before IDirect3D7::EnumDevices (0x7C8805)
 _IID_IDirectDraw7 0x0089ded0   # dxguid: {15E65EC0-3B9C-11D2-B92F-00609797EA5B}, the GUID DirectDrawCreateEx takes (0x7C81FB)
 _IID_IDirect3DTnLHalDevice 0x0089dc50   # dxguid: {F5049E78-4861-11D2-A407-00A0C90629A8}, the device type 0x7C88D4 picks for D3DDEVCAPS_HWTRANSFORMANDLIGHT
 _IID_IDirect3DHALDevice 0x0089dc90   # dxguid: {84E63DE0-46AA-11CF-816F-0000C020156E}, the device type 0x7C88E6 picks for hardware rasterization
 _IID_IDirect3DRGBDevice 0x0089dca0   # dxguid: {A4665C60-2673-11CF-A31A-00AA00B93356}, the device type 0x7C892C picks without hardware rasterization
-_DirectDrawEnumerateA@8 0x0086efe0   # import thunk (jmp [0x888038], DDRAW.dll!DirectDrawEnumerateA); NiD3DDirectDraw::GetDisplayDevices calls it when DirectDrawEnumerateExA is missing
+_DirectDrawEnumerateA@8 0x0086efe0   # import thunk (jmp [0x888038], DDRAW.dll!DirectDrawEnumerateA); DDDeviceObject::GetDeviceDescriptions calls it when DirectDrawEnumerateExA is missing
 __imp__AllocConsole@0 0x008880a4  # IAT slot: PyEmbed::ShowConsole (0x6F93D0) tail-jumps through it on the first show
 __imp__FreeConsole@0 0x008880a0  # IAT slot: PyEmbed::ShowConsole (0x6F93D0) tail-jumps through it on the last hide
-?Unknown7D5080@NiD3DTextureManager@@SAPAV1@_N0PAUIDirectDraw7@@PAUIDirect3DDevice7@@PBU_D3DDeviceDesc7@@@Z 0x007d5080   # NetImmerse renderer: cdecl, five arguments; NiD3DTextureManager::Create (0x7D4950) makes a manager with it when the DirectDraw object has none
 # decorated-name address   # evidence
-?VirtualSlot79@PhysicsObjectClass@@UAEXH@Z 0x005a22a0   # PhysicsObjectClass vtable 0x894128 slot 79, not reconstructed yet
-?VirtualSlot38@TractorBeamSystem@@UAEXH@Z 0x005825a0   # TractorBeamSystem::VirtualSlot38: slot 38 of the TractorBeamSystem vtable 0x893794
-?VirtualSlot03@NiD3DTextureManager@@UAE_NPAVNiDDImage@@PAX1H@Z 0x007d6f70  # NiD3DTextureManager vtable 0x898B58 slot 3; NiD3DRender::VirtualSlot28 (0x7C2A70) calls it with the image and -1
-?VirtualSlot05@NiD3DTextureManager@@UAEXPAVNiImage@@PAXH@Z 0x007d5e50  # NiD3DTextureManager vtable 0x898B58 slot 5
-?VirtualSlot06@NiD3DTextureManager@@UAE_NIPAVNiImage@@AAV?$NiPointer@VNiObject@@@@AAPAUIDirectDrawSurface7@@AA_N3@Z 0x007d6b50  # NiD3DTextureManager vtable 0x898B58 slot 6
-?Unknown7C5120@NiDDImage@@SAXI@Z 0x007c5120  # NetImmerse renderer: cdecl, one argument; ~NiD3DTextureManager (0x7D4DB0) calls it with each table id; walks NiDDImage's image list (0x9A11E8) dropping the entries of that id
 __imp__DispatchMessageA@4 0x008882b0   # IAT slot (USER32 DispatchMessageA, by the import table): NiApplication::Process
 __imp__PeekMessageA@20 0x0088832c   # IAT slot (USER32 PeekMessageA, by the import table): NiApplication::Process
 __imp__TranslateAcceleratorA@12 0x008882b4   # IAT slot (USER32 TranslateAcceleratorA, by the import table): NiApplication::Process
 __imp__TranslateMessage@4 0x008882b8   # IAT slot (USER32 TranslateMessage, by the import table): NiApplication::Process
-__imp__PostMessageA@16 0x008882ac   # IAT slot (USER32 PostMessageA, by the import table): NiMessageLoop::Quit
-?VirtualSlot28@PowerSubsystem@@UAEXPAVTGStream@@H@Z 0x005644b0   # PowerSubsystem::VirtualSlot28: slot 28 of the PowerSubsystem vtable 0x88A1F0
-?VirtualSlot29@PowerSubsystem@@UAEXPAVTGStream@@H@Z 0x00564530   # PowerSubsystem::VirtualSlot29: slot 29 of the PowerSubsystem vtable 0x88A1F0
+__imp__PostMessageA@16 0x008882ac   # IAT slot (USER32 PostMessageA, by the import table): NiEventHandler::QuitApplication
 __imp__IsWindow@4 0x00888280   # IAT slot (USER32 IsWindow, by the import table): NiAppWindow destructor
 __imp__DestroyWindow@4 0x00888284   # IAT slot (USER32 DestroyWindow, by the import table): NiAppWindow destructor
 __imp__GetWindowRect@8 0x008882f4   # IAT slot (USER32 GetWindowRect, by the import table): NiAppWindow destructor and status bar creation
@@ -274,26 +252,22 @@ __imp__AdjustWindowRect@12 0x00888270   # IAT slot (USER32 AdjustWindowRect, by 
 __imp__CreateWindowExA@48 0x0088827c   # IAT slot (USER32 CreateWindowExA, by the import table): NiAppWindow::CreateMainWindow and the status bar creation
 __imp__ShowWindow@8 0x00888274   # IAT slot (USER32 ShowWindow, by the import table): NiAppWindow::CreateMainWindow
 __imp__UpdateWindow@4 0x00888278   # IAT slot (USER32 UpdateWindow, by the import table): NiAppWindow::CreateMainWindow
-?VirtualSlot32@NiSwitchNode@@UAE_NHHH@Z 0x007fc480   # NetImmerse: NiSwitchNode vtable 0x899BD4 slot 32; with the update-only-active flag (bit 5) tests only the active child (NiNode::GetAt, 0x4321A0) through the object at the second argument's 0x04 (its slot 32), else NiNode's (0x7E4B00)
-?VirtualSlot33@NiSwitchNode@@UAEHHHH@Z 0x007fc510   # NetImmerse: NiSwitchNode vtable 0x899BD4 slot 33; as slot 32 with the object's slot 33, else NiNode's (0x7E4BD0)
-?VirtualSlot34@NiCollisionSwitch@@UAE_NHHH@Z 0x007f8eb0   # NetImmerse: NiCollisionSwitch vtable 0x899920 slot 34; false when the third argument's byte at 0x11 is set and the node is app-culled (slot 21), or without the propagate flag (bit 5); else NiNode's (0x7E4D30)
 __imp__GetClientRect@8 0x008882e4   # IAT slot (USER32 GetClientRect, by the import table): NiApplication::OnWindowResize
 __imp__SendMessageA@16 0x00888320   # IAT slot (USER32 SendMessageA, by the import table): NiApplication::OnWindowResize sizes the status bar
 __imp__lstrlenA@4 0x008880f0   # IAT slot (KERNEL32 lstrlenA, by the import table): the display-settings dialog's template strings
 __imp__SendDlgItemMessageA@20 0x008882a0   # IAT slot (USER32 SendDlgItemMessageA, by the import table): the display-settings dialog's lists
-__imp__DialogBoxIndirectParamA@20 0x008882bc   # IAT slot (USER32 DialogBoxIndirectParamA, by the import table): NiSelectRenderer runs the display-settings dialog
+__imp__DialogBoxIndirectParamA@20 0x008882bc   # IAT slot (USER32 DialogBoxIndirectParamA, by the import table): NiD3DSelect::CreateRenderer runs the display-settings dialog
 __imp__SetWindowTextA@8 0x008882d0   # IAT slot (USER32 SetWindowTextA, by the import table): the display-settings dialog's title
 __imp__EndDialog@8 0x00888300   # IAT slot (USER32 EndDialog, by the import table): the display-settings dialog's OK and CANCEL
-__imp__GetWindowLongA@8 0x00888328   # IAT slot (USER32 GetWindowLongA, by the import table): NiSelectRenderer reads the window's instance
-__imp__GetCursorPos@4 0x0088828c   # IAT slot (USER32 GetCursorPos, by the import table): NiMouse::GetPosition
+__imp__GetWindowLongA@8 0x00888328   # IAT slot (USER32 GetWindowLongA, by the import table): NiD3DSelect::CreateRenderer reads the window's instance
+__imp__GetCursorPos@4 0x0088828c   # IAT slot (USER32 GetCursorPos, by the import table): NiMouse::GetMouseLocation
 __imp__SetCursorPos@8 0x008882ec   # IAT slot: the import table names USER32.dll!SetCursorPos at this slot; TGInputManager 0x6E6430 calls through it (call [0x8882ec] at 0x6E6B2F)
-__imp__ScreenToClient@8 0x00888290   # IAT slot (USER32 ScreenToClient, by the import table): NiMouse::GetPosition outside fullscreen
-__imp__DefWindowProcA@16 0x00888294   # IAT slot (USER32 DefWindowProcA, by the import table): NiMessageLoop::WndProc
-__imp__PostQuitMessage@4 0x00888298   # IAT slot (USER32 PostQuitMessage, by the import table): NiMessageLoop::WndProc on WM_DESTROY
-__imp__BeginPaint@8 0x0088829c   # IAT slot (USER32 BeginPaint, by the import table): NiMessageLoop::WndProc on WM_PAINT
-__imp__EndPaint@8 0x008882a4   # IAT slot (USER32 EndPaint, by the import table): NiMessageLoop::WndProc on WM_PAINT
+__imp__ScreenToClient@8 0x00888290   # IAT slot (USER32 ScreenToClient, by the import table): NiMouse::GetMouseLocation outside fullscreen
+__imp__DefWindowProcA@16 0x00888294   # IAT slot (USER32 DefWindowProcA, by the import table): NiEventHandler::WinProc
+__imp__PostQuitMessage@4 0x00888298   # IAT slot (USER32 PostQuitMessage, by the import table): NiEventHandler::WinProc on WM_DESTROY
+__imp__BeginPaint@8 0x0088829c   # IAT slot (USER32 BeginPaint, by the import table): NiEventHandler::WinProc on WM_PAINT
+__imp__EndPaint@8 0x008882a4   # IAT slot (USER32 EndPaint, by the import table): NiEventHandler::WinProc on WM_PAINT
 __imp__GetTickCount@0 0x0088808c  # IAT slot (KERNEL32 GetTickCount, by the import table): TGRootPane::Init and UpdateFPS call through it for the frame clock
-?Unknown6F56F0@TGString@@QAEPADXZ 0x006f56f0   # evidence: TGParagraph slot 91 (0x726070) tail-calls it on its string (0x50); allocates length + 1 bytes and narrows the characters into them
 __imp__MessageBoxA@16 0x00888318   # IAT slot: USER32 MessageBoxA (Ghidra's import table); NiMessageBox calls through it
 __imp__AIL_open_3D_provider@4 0x00888468   # IAT slot: MSS32 _AIL_open_3D_provider@4 (import table); NiProvider_Info::Open (0x790DE0) calls through it
 __imp__AIL_close_3D_provider@4 0x0088846c   # IAT slot: MSS32 _AIL_close_3D_provider@4 (import table); NiProvider_Info's destructor (0x790DA0) and Close (0x790E00) call through it
@@ -463,15 +437,6 @@ _ioctlsocket@12 0x00855b52   # import thunk: jmp [0x8883b0], WSOCK32 ordinal 12 
 _gethostname@8 0x00855b58   # import thunk: jmp [0x8883b4], WSOCK32 ordinal 57 (gethostname)
 _WSAGetLastError@0 0x00855b5e   # import thunk: jmp [0x8883bc], WSOCK32 ordinal 111 (WSAGetLastError)
 _shutdown@8 0x00855b64   # import thunk: jmp [0x8883c0], WSOCK32 ordinal 22 (shutdown); TGSocket::Close calls it
-?GetShip@WarpSequence@@SAPAVShipClass@@PAV1@@Z 0x005ab5a0   # evidence: SWIG wrapper WarpSequence_GetShip calls it directly
-?SetName@STStylizedWindow@@QAEXPAVTGString@@@Z 0x006f4ee0   # evidence: SWIG wrapper STStylizedWindow_SetName calls it directly
-?SetCaptainName@UtopiaModule@@QAEXPAVTGString@@@Z 0x006f4ee0   # evidence: SWIG wrapper UtopiaModule_SetCaptainName calls it directly
-?Create@TGSequence@@SAPAV1@XZ 0x007004c0   # evidence: SWIG wrapper TGSequence_Create calls it directly
-?Create@TGSoundAction@@SAPAV1@PADH0M@Z 0x00702fa0   # evidence: SWIG wrapper TGSoundAction_Create calls it directly
-?Create@TGAnimAction@@SAPAV1@PAVTGAnimNode@@PADHHHH@Z 0x00703f90   # evidence: SWIG wrapper TGAnimAction_Create calls it directly
-?Create@TGAnimPosition@@SAPAV1@PAVTGAnimNode@@PAD@Z 0x00704730   # evidence: SWIG wrapper TGAnimPosition_Create calls it directly
-?Create@TGConditionAction@@SAPAV1@XZ 0x00704ad0   # evidence: SWIG wrapper TGConditionAction_Create calls it directly
-?Create@TGSoundRegion@@SAPAV1@PAD@Z 0x0070dd90   # evidence: SWIG wrapper TGSoundRegion_Create calls it directly
 __imp__GlobalAlloc@8 0x008880b4   # IAT slot (import name KERNEL32.dll!GlobalAlloc): GetRasConnectionStatus (0x6A8170) allocates the RAS buffers through it
 __imp__GlobalFree@4 0x00888080   # IAT slot (import name KERNEL32.dll!GlobalFree): GetRasConnectionStatus (0x6A8170) frees the RAS buffers through it
 __imp__CreateDirectoryA@8           0x00888068   # IAT slot: the import table names KERNEL32.dll!CreateDirectoryA at this slot (hint/name 0x4B9738); TGSystemWrapperClass::MakeDirectory calls through it
@@ -482,24 +447,21 @@ __imp__CreateDirectoryA@8           0x00888068   # IAT slot: the import table na
 ??_EWaypoint@@UAEPAXI@Z 0x00440f60   # slot 0 of Waypoint's vtable 0x88A804 (the compiled vtable of game/Waypoint)
 __imp__AdjustWindowRectEx@16 0x00888324   # IAT slot (USER32 AdjustWindowRectEx, by the import table): GraphicsMenu::ChangeDisplayMode sizes the window for the mode
 __imp__GetSystemMetrics@4 0x0088831c   # IAT slot (USER32 GetSystemMetrics, by the import table): GraphicsMenu::ChangeDisplayMode reads SM_CXFULLSCREEN and SM_CYFULLSCREEN
-__imp__WriteConsoleA@20 0x008880a8  # IAT slot: the import table names KERNEL32.dll!WriteConsoleA at this slot; PyEmbed::Unknown6F9470 (0x6F9470) writes the debug console's text through it
-__imp__ReadConsoleA@20 0x008880b8  # IAT slot: the import table names KERNEL32.dll!ReadConsoleA at this slot; PyEmbed::Unknown6F9470 (0x6F9470) reads the console's lines through it
+__imp__WriteConsoleA@20 0x008880a8  # IAT slot: the import table names KERNEL32.dll!WriteConsoleA at this slot; PyEmbed::RunExceptionConsole (0x6F9470) writes the debug console's text through it
+__imp__ReadConsoleA@20 0x008880b8  # IAT slot: the import table names KERNEL32.dll!ReadConsoleA at this slot; PyEmbed::RunExceptionConsole (0x6F9470) reads the console's lines through it
 ??_B?1???id@?$ctype@G@std@@$D@@9@51 0x009b3e34   # evidence: guard byte of the local static std::ctype<unsigned short>::id; the unit's initialiser at 0x700F40 tests and sets it
 ??_B?1???id@?$collate@D@std@@$D@@9@51 0x009b3fcc   # evidence: guard byte of the local static std::collate<char>::id; wiostrea's locale initialiser (0x856DCD) tests and sets it after ctype<unsigned short>'s 0x9B3E34
 
-??_G?$NiTListBlock@PAUAvoidanceCandidate@@@@QAEPAXI@Z 0x004817f0  # NiTListBlock<AvoidanceCandidate*> scalar deleting destructor: OptimizedAvoidObstacles::Unknown480250 calls it out of line; not emitted until that draft stops inlining it
 __imp__RegQueryValueExA@24 0x0088800c   # IAT slot: the import table names ADVAPI32.dll!RegQueryValueExA at this slot; GetInstallPath, GetDataPath and GetExecutablePath call through it
 __imp__RegSetValueA@20 0x00888010   # IAT slot: the import table names ADVAPI32.dll!RegSetValueA at this slot; GetInstallPath calls through it
 __imp__RegCreateKeyExA@36 0x00888014   # IAT slot: the import table names ADVAPI32.dll!RegCreateKeyExA at this slot; GetInstallPath calls through it
 __imp__RegOpenKeyExA@20 0x00888018   # IAT slot: the import table names ADVAPI32.dll!RegOpenKeyExA at this slot; GetInstallPath, GetDataPath and GetExecutablePath call through it
 ??_7NiBinaryVoxelExtraData@@6B@ 0x0088b764   # evidence: stored by the inline constructor LODModel's voxelizing routine (0x450996) and VisibleDamage::CloneGrid (0x4B1693) expand after NiExtraData's; slot 0 (0x451290) returns the NiRTTI 0x983910 named "NiBinaryVoxelExtraData"
-?SetAt@?$NiTArray@PAG@@QAEXIPAG@Z 0x004bbb60   # evidence: NiTArray SetAt; called right after the SetSize above (0x4BB820, 0x4C50A0) with the new triangle block
 __imp__FreeLibrary@4 0x00888134   # IAT slot (KERNEL32 FreeLibrary, by the import table): TGApplication's destructor frees "vtuneapi.dll" through it
 __imp__SetCapture@4 0x008882a8   # IAT slot (USER32 SetCapture, by the import table): UtopiaApp::OnDefault on WM_ACTIVATEAPP
 __imp__ReleaseCapture@0 0x00888304   # IAT slot (USER32 ReleaseCapture, by the import table): UtopiaApp::OnDefault on WM_ACTIVATEAPP
 __imp__FindWindowA@8 0x00888334   # IAT slot (USER32 FindWindowA, by the import table): FindDiscWithContents (0x460880) looks for "SJE_CdPlayerClass", the Windows CD Player
 __imp__GetFileSize@8               0x00888074   # IAT slot: the import table names KERNEL32.dll!GetFileSize at this slot; ReadDiscData (0x460660) calls through it
-??8NiPoint3@@QBEHABV0@@Z 0x0056ce70   # NiPoint3::operator==: thiscall, compares x, y and z with fcomp/test ah,0x40 and returns 1 or 0 in eax (int, as NiPoint3.h declares it); ShipSubsystem::UpdateDamagePoint (0x56C8F0) calls the out-of-line copy, which sits right after it in its unit
 __imp__GetActiveWindow@0           0x008882c4   # IAT slot: the import table names USER32.dll!GetActiveWindow at this slot; the assert dialog's handler (0x71ED40) calls through it
 __imp__MessageBeep@4               0x008882cc   # IAT slot: the import table names USER32.dll!MessageBeep at this slot; the assert dialog's handler (0x71ED40) calls through it
 __imp__OpenClipboard@4             0x008882c8   # IAT slot: the import table names USER32.dll!OpenClipboard at this slot; the assert dialog (0x71EB70) calls through it
@@ -897,8 +859,33 @@ _GetCurrentProcessId@0 0x00870fb0   # import thunk: jmp [0x888138], KERNEL32.dll
 
 # MSVC6 runtime (LIBCMT, LIBCPMT): identities only. The runtime's source is Microsoft's and is not part of this
 # tree; each name was matched against retail from the VC6 CRT source (the unit named), which a VC6 install ships.
+_$E18 0x00855db6   # VC6 runtime, cpprt/iostream
+_$E15 0x00855dc0   # VC6 runtime, cpprt/iostream
+_$E17 0x00855dcd   # VC6 runtime, cpprt/iostream
+_$E16 0x00855dd9   # VC6 runtime, cpprt/iostream
+_$E23 0x00855de3   # VC6 runtime, cpprt/iostream
+_$E20 0x00855ded   # VC6 runtime, cpprt/iostream
+_$E22 0x00855dfa   # VC6 runtime, cpprt/iostream
+_$E21 0x00855e06   # VC6 runtime, cpprt/iostream
+_$E28 0x00855e10   # VC6 runtime, cpprt/iostream
+_$E25 0x00855e1a   # VC6 runtime, cpprt/iostream
+_$E27 0x00855e29   # VC6 runtime, cpprt/iostream
+_$E26 0x00855e35   # VC6 runtime, cpprt/iostream
 ??_D?$basic_istream@DU?$char_traits@D@std@@@std@@QAEXXZ 0x00855e3f   # VC6 runtime, cpprt/iostream
+_$E33 0x00855e54   # VC6 runtime, cpprt/iostream
 ??_D?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEXXZ 0x00855e83   # VC6 runtime, cpprt/iostream
+_$E38 0x00855e98   # VC6 runtime, cpprt/iostream
+_$E35 0x00855ea2   # VC6 runtime, cpprt/iostream
+_$E37 0x00855eaf   # VC6 runtime, cpprt/iostream
+_$E36 0x00855ebb   # VC6 runtime, cpprt/iostream
+_$E43 0x00855ec5   # VC6 runtime, cpprt/iostream
+_$E40 0x00855ecf   # VC6 runtime, cpprt/iostream
+_$E42 0x00855ede   # VC6 runtime, cpprt/iostream
+_$E41 0x00855eea   # VC6 runtime, cpprt/iostream
+_$E48 0x00855ef4   # VC6 runtime, cpprt/iostream
+_$E45 0x00855efe   # VC6 runtime, cpprt/iostream
+_$E47 0x00855f0d   # VC6 runtime, cpprt/iostream
+_$E46 0x00855f19   # VC6 runtime, cpprt/iostream
 ??0Init@ios_base@std@@QAE@XZ 0x00855f23   # VC6 runtime, cpprt/iostream
 ??3@YAXPAX0@Z 0x008560a2   # VC6 runtime, cpprt/iostream
 ??1Init@ios_base@std@@QAE@XZ 0x008560a3   # VC6 runtime, cpprt/iostream
@@ -954,8 +941,44 @@ _GetCurrentProcessId@0 0x00870fb0   # import thunk: jmp [0x888138], KERNEL32.dll
 ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z 0x00856d09   # VC6 runtime, cpprt/ios
 ?_Init@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IAEXXZ 0x00856d3e   # VC6 runtime, cpprt/iostream
 ?_Ungetc@std@@YA_NABDPAU_iobuf@@I@Z 0x00856d80   # VC6 runtime, cpprt/iostream
+_$E60 0x00856dcd   # VC6 runtime, cpprt/iostream
+_$E56 0x00856df7   # VC6 runtime, cpprt/iostream
+_$E59 0x00856e03   # VC6 runtime, cpprt/iostream
+_$E18 0x00856e10   # VC6 runtime, cpprt/wiostrea
+_$E15 0x00856e1a   # VC6 runtime, cpprt/wiostrea
+_$E17 0x00856e24   # VC6 runtime, cpprt/wiostrea
+_$E16 0x00856e30   # VC6 runtime, cpprt/wiostrea
+_$E24 0x00856e3a   # VC6 runtime, cpprt/wiostrea
+_$E21 0x00856e44   # VC6 runtime, cpprt/wiostrea
+_$E23 0x00856e4e   # VC6 runtime, cpprt/wiostrea
+_$E22 0x00856e5a   # VC6 runtime, cpprt/wiostrea
+_$E29 0x00856e64   # VC6 runtime, cpprt/wiostrea
+_$E26 0x00856e6e   # VC6 runtime, cpprt/wiostrea
+_$E28 0x00856e7b   # VC6 runtime, cpprt/wiostrea
+_$E27 0x00856e87   # VC6 runtime, cpprt/wiostrea
+_$E34 0x00856e91   # VC6 runtime, cpprt/wiostrea
+_$E31 0x00856e9b   # VC6 runtime, cpprt/wiostrea
+_$E33 0x00856ea8   # VC6 runtime, cpprt/wiostrea
+_$E32 0x00856eb4   # VC6 runtime, cpprt/wiostrea
+_$E39 0x00856ebe   # VC6 runtime, cpprt/wiostrea
+_$E36 0x00856ec8   # VC6 runtime, cpprt/wiostrea
+_$E38 0x00856ed5   # VC6 runtime, cpprt/wiostrea
+_$E37 0x00856ee1   # VC6 runtime, cpprt/wiostrea
+_$E44 0x00856eeb   # VC6 runtime, cpprt/wiostrea
+_$E41 0x00856ef5   # VC6 runtime, cpprt/wiostrea
+_$E43 0x00856f04   # VC6 runtime, cpprt/wiostrea
+_$E42 0x00856f10   # VC6 runtime, cpprt/wiostrea
 ??_D?$basic_istream@GU?$char_traits@G@std@@@std@@QAEXXZ 0x00856f1a   # VC6 runtime, cpprt/wiostrea
+_$E49 0x00856f2f   # VC6 runtime, cpprt/wiostrea
 ??_D?$basic_ostream@GU?$char_traits@G@std@@@std@@QAEXXZ 0x00856f5e   # VC6 runtime, cpprt/wiostrea
+_$E54 0x00856f73   # VC6 runtime, cpprt/wiostrea
+_$E51 0x00856f7d   # VC6 runtime, cpprt/wiostrea
+_$E53 0x00856f8c   # VC6 runtime, cpprt/wiostrea
+_$E52 0x00856f98   # VC6 runtime, cpprt/wiostrea
+_$E59 0x00856fa2   # VC6 runtime, cpprt/wiostrea
+_$E56 0x00856fac   # VC6 runtime, cpprt/wiostrea
+_$E58 0x00856fbb   # VC6 runtime, cpprt/wiostrea
+_$E57 0x00856fc7   # VC6 runtime, cpprt/wiostrea
 ??0_Winit@std@@QAE@XZ 0x00856fd1   # VC6 runtime, cpprt/wiostrea
 ??1_Winit@std@@QAE@XZ 0x00857152   # VC6 runtime, cpprt/wiostrea
 ??0?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@PAV?$basic_streambuf@GU?$char_traits@G@std@@@1@_N1@Z 0x00857195   # VC6 runtime, cpprt/wiostrea
@@ -1002,6 +1025,9 @@ _GetCurrentProcessId@0 0x00870fb0   # import thunk: jmp [0x888138], KERNEL32.dll
 ?close@?$basic_filebuf@GU?$char_traits@G@std@@@std@@QAEPAV12@XZ 0x00857bd6   # VC6 runtime, cpprt/wiostrea
 ?_Init@?$basic_filebuf@GU?$char_traits@G@std@@@std@@IAEXPAU_iobuf@@W4_Initfl@12@@Z 0x00857bfd   # VC6 runtime, cpprt/wiostrea
 ?_Init@?$basic_streambuf@GU?$char_traits@G@std@@@std@@IAEXXZ 0x00857c53   # VC6 runtime, cpprt/wiostrea
+_$E70 0x00857c95   # VC6 runtime, cpprt/wiostrea
+_$E66 0x00857cbf   # VC6 runtime, cpprt/wiostrea
+_$E69 0x00857ccb   # VC6 runtime, cpprt/wiostrea
 ?_Xlen@std@@YAXXZ 0x00857cd7   # VC6 runtime, cpprt/string
 ??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z 0x00857d31   # VC6 runtime, cpprt/string
 ?what@logic_error@std@@UBEPBDXZ 0x00857d95   # VC6 runtime, cpprt/string
@@ -1018,6 +1044,7 @@ _GetCurrentProcessId@0 0x00870fb0   # import thunk: jmp [0x888138], KERNEL32.dll
 ?_Doraise@out_of_range@std@@MBEXXZ 0x00857f9a   # VC6 runtime, cpprt/string
 ??_Gout_of_range@std@@UAEPAXI@Z 0x00857fb7   # VC6 runtime, cpprt/string
 ??0out_of_range@std@@QAE@ABV01@@Z 0x00857fd3   # VC6 runtime, cpprt/string
+_$E24 0x00857feb   # VC6 runtime, cpprt/string
 ?uncaught_exception@std@@YA_NXZ 0x0085802d   # VC6 runtime, cpprt/uncaught
 ?clear@ios_base@std@@QAEXH_N@Z 0x00858030   # VC6 runtime, cpprt/ios
 ??0runtime_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z 0x008580cc   # VC6 runtime, cpprt/ios
@@ -1044,6 +1071,10 @@ _GetCurrentProcessId@0 0x00870fb0   # import thunk: jmp [0x888138], KERNEL32.dll
 ??0_Lockit@std@@QAE@XZ 0x0085861a   # VC6 runtime, cpprt/xlock
 ?_CleanUp@std@@YAXXZ 0x00858698   # VC6 runtime, cpprt/xlock
 ??1_Lockit@std@@QAE@XZ 0x008586b6   # VC6 runtime, cpprt/xlock
+_$E18 0x008586cb   # VC6 runtime, cpprt/locale0
+_$E15 0x008586d5   # VC6 runtime, cpprt/locale0
+_$E17 0x008586d6   # VC6 runtime, cpprt/locale0
+_$E16 0x008586e2   # VC6 runtime, cpprt/locale0
 ?classic@locale@std@@SAABV12@XZ 0x008586ec   # VC6 runtime, cpprt/locale0
 ?empty@locale@std@@SA?AV12@XZ 0x0085870c   # VC6 runtime, cpprt/locale0
 ?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z 0x00858753   # VC6 runtime, cpprt/locale0
@@ -1059,6 +1090,9 @@ _GetCurrentProcessId@0 0x00870fb0   # import thunk: jmp [0x888138], KERNEL32.dll
 ??1_Locimp@locale@std@@UAE@XZ 0x00858ab0   # VC6 runtime, cpprt/locale0
 ?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHABV12@@Z 0x00858b38   # VC6 runtime, cpprt/locale0
 ?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z 0x00858b5a   # VC6 runtime, cpprt/locale0
+_$E29 0x00858bbd   # VC6 runtime, cpprt/locale0
+_$E25 0x00858be7   # VC6 runtime, cpprt/locale0
+_$E28 0x00858bf3   # VC6 runtime, cpprt/locale0
 __Mbrtowc 0x00858bff   # VC6 runtime, crt/xmbtowc
 __Mbrtowc_lk 0x00858c62   # VC6 runtime, crt/xmbtowc
 _btowc 0x00858d75   # VC6 runtime, crt/xmbtowc
@@ -1434,6 +1468,7 @@ ___old_sbh_heap_check 0x0086749d   # VC6 runtime, crt/sbheap
 ?_query_new_handler@@YAP6AHI@ZXZ 0x0086761f   # VC6 runtime, cpprt/handler
 __callnewh 0x00867625   # VC6 runtime, cpprt/handler
 ___crtLCMapStringA 0x00867640   # VC6 runtime, crt/a_map
+_strncnt 0x00867864   # VC6 runtime, crt/a_map
 __filbuf 0x0086788f   # VC6 runtime, crt/_filbuf
 ___loctotime_t 0x008679d8   # VC6 runtime, crt/dtoxtime
 __read 0x00867a9a   # VC6 runtime, crt/read
@@ -1481,6 +1516,7 @@ ___init_numeric 0x0086985b   # VC6 runtime, crt/initnum
 _fix_grouping 0x00869a30   # VC6 runtime, crt/initmon
 ___init_monetary 0x00869a67   # VC6 runtime, crt/initmon
 __get_lc_lconv 0x00869b32   # VC6 runtime, crt/initmon
+_fix_grouping 0x00869c54   # VC6 runtime, crt/initmon
 __free_lc_lconv 0x00869c8b   # VC6 runtime, crt/initmon
 ___init_ctype 0x00869cd9   # VC6 runtime, crt/initctyp
 ___init_collate 0x00869f1e   # VC6 runtime, crt/initcoll

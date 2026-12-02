@@ -83,7 +83,7 @@ public:
 	virtual					~PhaserBeam();
 
 	// rebuilds the tube for the camera before the base's pass
-	virtual void			VirtualSlot35( NiCamera *camera );
+	virtual void			OnPreDisplay( NiCamera *camera );
 
 	// points the beam along direction, length long
 	void					SetDirection( const NiPoint3 &direction_, float length_, bool unknown );
@@ -132,7 +132,7 @@ public:
 
 	// keeps the time since the glow was reset
 	virtual void			UpdateDownwardPass( float time );
-	virtual void			VirtualSlot35( NiCamera *camera );
+	virtual void			OnPreDisplay( NiCamera *camera );
 
 	// restarts the clock and clears the quad's alpha
 	void					Reset();

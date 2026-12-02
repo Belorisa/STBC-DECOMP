@@ -18,7 +18,7 @@
 	"m_pTexture" and "m_pColor". NiCamera keeps its screen polygons in an
 	array and draws them after the scene.
 
-	CreateObject (0x7E6ED0) hands the stream a load record of its own
+	CreateFromStream (0x7E6ED0) hands the stream a load record of its own
 	(vtable 0x899024) with an array of link IDs; LinkObject (0x7E7260) puts
 	each linked property into the property state by its type. The two
 	draw functions (0x7E6C60, 0x7E6CF0) hand the renderer the property
@@ -42,30 +42,32 @@ class NiRender;
 class NiPoint2;
 class NiPoint3;
 
-/*
-================
-NiScreenPolygonLoadRecord
-
-The link IDs of the properties, read by LoadBinary (0x7E7000) and resolved
-by LinkObject (0x7E7260). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x7E6FC0 ??_GNiScreenPolygonLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7E6FE0 ??1NiScreenPolygonLoadRecord@@UAE@XZ
-class NiScreenPolygonLoadRecord : public NiObjectLoadRecord {
-public:
-	NiTArray<unsigned int>	propertyLinkIDs;
-};
-
 // FUNCTION: STBC 0x007e7930 ??_GNiScreenPolygon@@UAEPAXI@Z @netimmerse/NiScreenPolygon
 class NiScreenPolygon : public NiObject {
 public:
+	/*
+	================
+	NiScreenPolygon::LinkRecord
+
+	The link IDs of the properties, read by LoadBinary (0x7E7000) and resolved
+	by LinkObject (0x7E7260). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x7E6FC0 ??_GLinkRecord@NiScreenPolygon@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7E6FE0 ??1LinkRecord@NiScreenPolygon@@UAE@XZ
+	class LinkRecord : public NiObject::LinkRecord {
+	public:
+		NiTArray<unsigned int>	propertyLinkIDs;
+	};
+
 	// FUNCTION: STBC 0x7E7920 ?GetRTTI@NiScreenPolygon@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
 	virtual NiObject *		CreateClone();
+protected:
 	void					CopyMembers( NiScreenPolygon *dest );
+public:
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -86,13 +88,13 @@ public:
 	void					SetProperty( NiProperty *property ) { propertyState->SetProperty( property ); }
 
 	// hand the renderer the property state and the polygon: Draw on its
-	// own, DrawBatched among NiCamera's polygons (names invented)
+	// own, DrawAlreadyPushedTransform among NiCamera's polygons (DamageTool.exe's name)
 	void					Draw( NiRender *renderer );
-	void					DrawBatched( NiRender *renderer );
+	void					DrawAlreadyPushedTransform( NiRender *renderer );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

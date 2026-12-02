@@ -49,8 +49,13 @@ Before beginning matching lanes, identify any tooling that would dramatically im
 
 - **Worktrees:** each worker gets its own git worktree with its own `build/` directory. Reuse a small fixed set of
   worktrees (for example three), parked at the main branch between lanes. Add more only when the user asks, and
-  remove extras after their merge.
-- **Branches:** lane branches stay local until their merge. Delete them afterwards.
+  remove extras after their merge. At the start of a round, re-park every idle slot at main
+  (`git -C <slot> checkout --detach main`): a slot left on an old commit builds an old tree. The slot that holds
+  the linked game for playtests (below) is the one exception, and its commit is named in the session's notes.
+- **Branches:** lane branches stay local until their merge. Delete them afterwards. A backup or held branch
+  (`backup/...`, `lane/held-...`) is deleted once its content is on main or given up; list the ones older than a
+  week to the user at the round's start, and delete with their yes. The same goes for stash entries: lanes never
+  stash, and an old entry is checked against main and dropped.
 - **Preparing a slot:**
   1. Create the lane branch from the main branch.
   2. Run one `build`; a fresh worktree may copy `build/` from a built checkout first.
@@ -62,8 +67,9 @@ Before beginning matching lanes, identify any tooling that would dramatically im
   never two writers on the same files or shared headers. List the lane's functions (address, name, score, rule
   status) in the prompt.
 - **Renames cross units.** A rename of a type, member, global or shared function touches every user of that name.
-  A naming or type-recovery lane owns the shared header it renames. Run such lanes alone, or after the lanes that
-  include that header have merged.
+  A naming or type-recovery lane owns the shared header it renames. Naming lanes on disjoint classes run side by
+  side ("Naming lanes" below); a naming lane and a matching lane that share a header don't, unless the matching
+  lane merges first.
 - **Good lanes:**
   - units close to complete;
   - the lowest-scoring band;
@@ -104,6 +110,75 @@ shows it, and a worker reads it before repeating a try. Cards are a data record 
 documentation (user's ruling, 2026-11-09). Plan phase 2 and 3 lanes from them: the tries spent, the walls
 diagnosed, and the functions that keep moving without closing.
 
+## Naming lanes
+
+Placeholders (`unknown1C`, `VirtualSlot58`, `Class::Unknown5B6170`) are named from direct evidence or lineage
+first; a behaviour-derived name is allowed, in open units too (`docs/rulings.md`, "Names").
+
+- **One Opus lane per class** (`model: "opus"`), so a class's names stay consistent. Several run at once on
+  disjoint classes; a class family that shares virtual slots (a base and its overriders) is one lane.
+  `python tools/names.py <Class>` lists the placeholders with the evidence each could take a name from.
+- **The lane renames with `tools/rename.py`** (whole tokens scoped to the class family, decorated names in
+  annotations updated, unsure sites listed). It checks byte-neutrality itself (`c2il changed`) and undoes a rename
+  that changes code; the gate at merge is the proof.
+- **Marks:** every behaviour-derived name carries `(name invented)` at its definition; one comment may mark the
+  block of declarations it stands directly above. Evidence-backed names say their evidence instead.
+- **Cards:** an open function whose names changed gets `cards.py add <addr> --rename --by opus --how "<which
+  names>"`, not a try: the packet then keeps showing the function's real tries.
+- **Commits** read `names: <class>: <what>`.
+- **Rebase conflicts.** A naming lane touches hundreds of lines, so a later lane conflicts with it wherever both
+  touched a line. `python tools/rename_resolve.py <slot>` rebuilds each such file from the side that changed code,
+  under the new names, stages it, and lists the lines it couldn't decide (a name renamed only in places); read
+  those, then `git rebase --continue`. A file where both sides changed code is resolved per hunk as always.
+- **Review at merge:** the merge lists every added `invented` line. Sample them against the reader test: a name
+  that claims more than the code shows (a confident `GetShieldLevel` for a float nobody identifies) goes back as a
+  placeholder. Keep a list of the least-sure names in the session's notes; evidence replaces them when it turns up.
+
+## Behaviour lanes
+
+`tools/behave.py` runs retail's bytes and ours side by side in an emulator on seeded inputs; `tools/replay.py`
+does the same on inputs captured from the running game. Both are reports.
+
+- A function that `differs` computes something else than retail: that is a wrong reconstruction, whatever its
+  score, and it comes before a codegen wall that behaves like retail. Plan the lane from
+  `python tools/behave.py --all` (by wall and score band) and from `replay.py run`.
+- The fix is ordinary matching work: evidence first, the card records what differed (the smallest differing
+  trial) and what the fix showed. A change that makes the behaviour equal and the score lower is an
+  evidence-backed dip (`--accept` at merge, on its card).
+- The original's bugs stay (`// BUG:`). A behaviour lane never "fixes" what retail also does: equal to retail is
+  the bar, not correct.
+
+## Source link and playtests
+
+The tree links into a runnable game (`tools/sourcelink.py`), which shows what the byte gate can't: whether the
+source is a program. Nothing built here is committed.
+
+- **One slot holds the playtest build** (its `build/link/`, with the copied game data). Before a playtest, bring
+  that slot to the commit under test and relink: `python tools/sourcelink.py --require-clean` refuses a dirty
+  tree, and every link prints and records the commit it was built from (`build/link/source.json`). Say that line
+  when reporting a playtest; a result without it describes an unknown tree.
+- **A playtest fix is a lane like any other**: a `fix/<what>` branch in a slot, tried in the linked game (a dirty
+  link is fine while trying, and is labelled as such), then committed and merged through `merge_lane.py`, so it
+  passes regress and the gate. Nothing found in a playtest goes to main any other way.
+- **What a sighting is worth:** `docs/issues/README.md` holds the open ones with their logs. A sighting counts as
+  ours only when retail, run the same way on the same machine, doesn't show it. `tools/crashprobe.py` names a
+  crash against the link map; an entry leaves the file when its fix is merged and a playtest confirms it.
+
+## Rounds
+
+- **At a round's start:** `python tools/levercheck.py due` (audit the levers when it says DUE, before launching),
+  `python tools/branchload.py --open` (the loads retail keeps on the other side of a branch: cheap, proven leads),
+  `python tools/openwork.py phases`, and the slots re-parked at main.
+- **Pacing:** two rounds of at most three lanes per usage window, then at most two lanes until the window resets.
+  A worker that spawns its own agents breaks this; the `lane-worker` definition forbids it.
+- **What is open** is in the repository, not in a session's memory: `openwork.py phases` and `triage`, the cards,
+  `config/exceptions.md` (the pending matches), `docs/issues/README.md` (playtest sightings) and the README's
+  open-work line. Anything a next session needs that these don't hold is written into one of them before the
+  session ends.
+- **The public export** (`export/public`, its own worktree and history) is refreshed only on the user's word,
+  after a round is merged: the scans and the gate are re-run in the export tree first. Its skill copies are
+  refreshed with it.
+
 ## Worker prompt
 
 Launch a subagent or a separate session in the slot. The prompt holds only:
@@ -124,11 +199,12 @@ Launch a subagent or a separate session in the slot. The prompt holds only:
 
 Do not add per-step verification requirements to a worker prompt; the checks run once, at merge.
 
-**Model per lane.** Launch every worker as `subagent_type: "lane-worker"` (`.claude/agents/lane-worker.md`,
-Sonnet), never as `general-purpose`. The byte gate and the rule checker make a wrong answer harmless, so Sonnet is
-the default. Pass `model: "opus"` only for a lane whose main work is class and layout recovery (vtables, members,
-ownership), shared-header changes or a structural wall; say why in the lane plan. Merge reviews stay in the
-orchestrator session.
+**Model per lane.** Launch every worker as `subagent_type: "lane-worker"` (`.claude/agents/lane-worker.md`),
+never as `general-purpose`. The agent's own default is Sonnet, which suits writing new units and functions for
+classes whose layout is recovered. Pass `model: "opus"` for a lane whose main work is class and layout recovery
+(vtables, members, ownership), shared-header changes, naming, a behaviour difference or a wall; with the ready
+lists down to leftovers that is nearly every lane now, so say in the lane plan when a lane is Sonnet's and why. Never launch a lane on Fable
+(user's ruling, 2026-11-11). Merge reviews stay in the orchestrator session.
 
 Plan Sonnet lanes from `python tools/openwork.py ready`: it lists, per class, the claimed functions whose callees all
 have an identity (ready) and those that call unidentified code (blocked). Give a Sonnet lane the classes with the most
@@ -165,9 +241,12 @@ question to an Opus lane.
 In the lane's slot:
 
 1. **Rebase onto the main branch.**
-   - Conflicts in generated files (reports, the README's numbers): take main's side and regenerate.
-   - Conflicts in the score ledger: merge per row, so each row comes from the side that actually achieved it.
-     Never take either side wholesale; that drops achieved scores or revives stale ones.
+   - The project's merge command does the rebase. It resolves what is mechanical (an identity ledger per name,
+     with a claim one side removed staying removed; two pure additions at one place) and stops on anything else.
+   - A conflict it stops on is resolved per hunk, by reading both sides. Never take a whole file from either side:
+     that drops a match or revives stale text.
+   - The score baseline and the README's numbers don't conflict: a lane never changes them, the merge writes them
+     on main.
    - After rebasing, confirm that the lane's reported scores are still there.
    - If another merge already landed the same fix, drop the duplicate commit, or cherry-pick only the lane's
      unique commits.
@@ -196,18 +275,28 @@ In the lane's slot:
    - quirk labels (R36) without evidence;
    - `RULE-EXCEPTION`s that excuse fake code.
 
-   A lane that changes `tools/` or `config/project.json` merges only with `--allow-tooling`: read that diff first,
-   since the lane's own tools and flags then judge it. A lane never changes `config/baseline.json`.
+   A lane that changes what judges it (`tools/`, `config/project.json`, `upstream/`,
+   `config/declaration_sensitive.txt`, `.claude/`, `AGENTS.md`, `docs/rulings.md`) merges only with
+   `--allow-tooling`: read that diff first, since the lane's own tools, flags and exemptions then judge it. A lane
+   never changes `config/baseline.json`. Read the diff of each ledger the merge lists as changed
+   (`config/symbols.txt`, `config/vtables.txt`, `config/exceptions.md`).
 
-   Read every new `// BUG:` and `RULE-EXCEPTION` note, and every removed `MATCH-PENDING` note, in full:
-   `merge_lane.py` lists each one with its file and line. A BUG note silences R17 on its statement, so it must name a defect retail's code shows (or, for
+   Read every new `// BUG:`, `// LINEAGE:` and `RULE-EXCEPTION` note, and every removed `MATCH-PENDING` note, in
+   full, the added lines marked invented, and the `#include` lines the lane added (an include that restores a
+   declaration-count function needs its evidence in a comment): `merge_lane.py` lists each one with its file and
+   line, and writes the list into the merge commit's body. A BUG note silences R17 on its statement, so it must name a defect retail's code shows (or, for
    `redundant:`, the instruction of its own the statement has in retail); a note that only explains why a
    statement helps the bytes is fake code under a label.
 
    Send fakematches back to the worker as `MATCH-PENDING`. Never rewrite them during the merge.
 6. **Update the baseline and the reports** with both numbers, and commit them.
-7. **Merge** (squash or PR, per project policy), listing each function's change and rule status, then park the
-   slot.
+7. **Merge** as the project's adapter says (here a fast-forward of main to the gated lane commit: no squash, no
+   PR), listing each function's change and rule status, then park the slot. The merge always writes its `merge:`
+   commit, an empty one when the baseline didn't move: its body is the record of what was listed and accepted.
+
+A change the orchestrator itself makes to `src/` (a ruling applied, a mistake reverted) goes the same way: through
+a slot and the merge, or, for a few lines, on main with `gate` and `regress` run on the committed tree and their
+closing lines in the commit body. A lane's mistake found after its merge is reverted under a subject that says so.
 
 Never commit or build in a half-finished rebase: check `git status` for unmerged paths before every build.
 
@@ -224,8 +313,10 @@ Never commit or build in a half-finished rebase: check `git status` for unmerged
     and counted neither way.
 
   Never leave such a decision unrecorded.
-- **Rule changes:** tightening or relaxing a rule is the user's ruling. It is recorded in `AGENTS.md` with the
-  reason, and the checker changes in the same commit.
+- **Rule changes:** tightening or relaxing a rule is the user's ruling. It is recorded in `docs/rulings.md` with
+  its date and reason (and in `AGENTS.md` where it changes a principle), and the checker changes in the same
+  commit. A ruling is written there the day it is given: one that lives only in a commit subject or a ledger row
+  is lost to the next session.
 - **Rulings and tooling fixes:** relay the user's rulings, including style rulings, to every running worker. When
   a tooling fix that affects running lanes lands on main (a gate or rule-checker fix, for example), send each
   worker the commit to cherry-pick.

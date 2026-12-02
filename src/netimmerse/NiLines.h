@@ -24,25 +24,25 @@
 #include "NiLinesData.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiLinesLoadRecord
-
-The record CreateObject hands the stream. The class name is invented.
-
-Evidence: CreateObject (0x7FEC90) allocates 0x2C bytes and stores the vptr
-0x899E3C after the link IDs, the property link ID array at 0x10 and the
-model data's link ID at 0x28.
-================
-*/
-// FUNCTION: STBC 0x7FED70 ??_GNiLinesLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7FED90 ??1NiLinesLoadRecord@@UAE@XZ
-class NiLinesLoadRecord : public NiGeometryLoadRecord {
-};
-
 // FUNCTION: STBC 0x007FF0A0 ??_GNiLines@@UAEPAXI@Z
 class NiLines : public NiGeometry {
 public:
+	/*
+	================
+	NiLines::LinkRecord
+
+	The record CreateFromStream hands the stream. The class name is DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x7FEC90) allocates 0x2C bytes and stores the vptr
+	0x899E3C after the link IDs, the property link ID array at 0x10 and the
+	model data's link ID at 0x28.
+	================
+	*/
+	// FUNCTION: STBC 0x7FED70 ??_GLinkRecord@NiLines@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7FED90 ??1LinkRecord@NiLines@@UAE@XZ
+	class LinkRecord : public NiGeometry::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x7FF090 ?GetRTTI@NiLines@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -66,8 +66,8 @@ public:
 							NiLines();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

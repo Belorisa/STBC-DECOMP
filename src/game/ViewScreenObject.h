@@ -32,7 +32,7 @@ class TGObject;
 class TGStream;
 
 // GetObjType's value for a ViewScreenObject (the type its Cast checks).
-#define VIEWSCREENOBJECT_TYPE		0x801A
+#define CT_VIEWSCREEN		0x801A
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00678650 ??_GViewScreenObject@@UAEPAXI@Z
@@ -45,8 +45,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -93,7 +93,7 @@ public:
 
 	// The object's node as the view screen node it is (invented name).
 	ViewScreenNode *	GetViewScreenNode( void );
-	// Whether the screen shows the camera (BridgeSet::VirtualSlot26 renders
+	// Whether the screen shows the camera (BridgeSet::RenderActiveCamera renders
 	// the set in the view screen's camera mode then; the body is open).
 	bool	Unknown678A80( CameraObjectClass *camera );
 	// A camera that sees what the remote camera sees, drawing with the

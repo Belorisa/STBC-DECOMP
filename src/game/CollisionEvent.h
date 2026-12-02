@@ -30,7 +30,7 @@
 #include "NiTArray.h"
 
 // GetObjType's value for a CollisionEvent (the slot 1 at 0x586D80).
-#define COLLISIONEVENT_TYPE		0x8124
+#define CT_COLLISION_EVENT		0x8124
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00586df0 ??_GCollisionEvent@@UAEPAXI@Z
@@ -42,8 +42,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -60,8 +60,8 @@ public:
 	int				GetNumPoints( void ) { return points.GetEffectiveSize(); }
 	float			GetCollisionForce( void ) { return collisionForce; }
 	void			SetCollisionForce( float force ) { collisionForce = force; }	// invented name
-	// Adds a point of contact; the event owns it (invented name).
-	void			AddPoint( NiPoint3 *point ) { points.Add( point ); }
+	// Adds a copy of a point of contact, which the event owns (invented name).
+	void			AddPoint( const NiPoint3 &point ) { points.Add( new NiPoint3( point ) ); }
 	// FUNCTION: STBC 0x00595410 ?GetPoint@CollisionEvent@@QAE?AVTGPoint3@@H@Z @game/ShipClass
 	TGPoint3		GetPoint( int index ) { return *points.GetAt( index ); }
 

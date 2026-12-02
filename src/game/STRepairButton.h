@@ -32,7 +32,7 @@ class ShipSubsystem;
 class TGObject;
 
 // GetObjType's value for an STRepairButton (the type its Cast checks).
-#define STREPAIRBUTTON_TYPE		0x80EE
+#define CT_ST_REPAIR_BUTTON		0x80EE
 
 // The damage icon's place among the button's children, after STButton's (invented name).
 #define STREPAIRBUTTON_ICON		6
@@ -52,10 +52,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0052c840 ?GetObjType@STRepairButton@@UAEHXZ
-	virtual int		GetObjType( void ) { return STREPAIRBUTTON_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_REPAIR_BUTTON; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x0052c8c0 ?GetClassName@STRepairButton@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STRepairButton"; }
 	// FUNCTION: STBC 0x0052c8d0 ?GetSwigTypeName@STRepairButton@@UAEPADXZ

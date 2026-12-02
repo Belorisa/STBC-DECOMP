@@ -4,3 +4,4 @@
 {"date": "2026-11-17", "kind": "try", "lane": "schedule-verdicts", "by": "opus", "from": 85.7, "to": 85.7, "how": "ctxscan: invariant, 1 state (schedule) over k=0-63: the wall is the function's own source", "wall": "register"}
 {"date": "2026-11-17", "kind": "try", "lane": "sched-b", "by": "sonnet", "from": 85.7, "to": 85.7, "how": "sched triage: (c) register pick (ecx for edx) and one extra reload: allocation", "wall": "register"}
 {"date": "2026-11-18", "kind": "try", "lane": "register-80", "by": "opus", "from": 85.7, "to": 85.7, "how": "named frameName local before Create: no change (85.7); the scratch pick subPane edx/name ecx stays", "wall": "register", "group": "local-alloc"}
+{"date": "2026-11-23", "kind": "try", "lane": "cleanups", "by": "sonnet", "from": 85.7, "to": 85.7, "how": "phase2 notes pass: annotation note added from the card's recorded wall (no source change, no new spelling)", "wall": "register"}

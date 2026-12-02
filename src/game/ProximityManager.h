@@ -137,11 +137,15 @@ public:
 	void				GetPair( int index, int *a, int *b );	// invented name
 	int					Increment( int a, int b );
 	int					Decrement( int a, int b );
-	// the pair's count, and setting it (invented names and helpers): retail's
-	// RemoveObject reads the counts through the pair counts' own pointer, as
-	// Increment and Decrement do, not through the manager (invented)
+	// the pair's count, and clearing it (names invented). Secret Weapons Over
+	// Normandy's Placement Tool build has both as inline functions of
+	// proximitymanager.h, emitted out of line in its debug code: a getter
+	// (Tesla_pt.exe 0xADE700) and a clear of the pair's count taking the two
+	// indices (0xADE7E0), each calling the header's pair index function
+	// (0xADE8D0), and its ProximityManager::RemoveObject (0xADDF80) calls the
+	// getter, tests it against 3, then clears the pair, as retail's does
 	char				GetCount( int a, int b ) { return counts[PairIndex( a, b )]; }
-	void				SetCount( int a, int b, char count ) { counts[PairIndex( a, b )] = count; }
+	void				ClearCount( int a, int b ) { counts[PairIndex( a, b )] = 0; }
 
 	int					numEntries;		// 0x00
 	int					numCounts;		// 0x04 the counts the block holds: one per pair

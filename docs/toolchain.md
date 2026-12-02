@@ -27,7 +27,7 @@ the VC6 headers aren't followed. Entries unused for 14 days are pruned (a sweep 
 never reads the cache: it compiles every unit afresh into `build/gate`.
 
 The rule checker caches the same way. A file's active lines (`cl /E`) are kept in `build/objcache` under the same
-fingerprint (`.lines`), and each function's findings in `build/rulecache.pkl`, keyed by a digest of everything the
+fingerprint (`.lines`), and each function's findings in `build/rulecache/` (256 shards by key, each rewritten only when one of its entries changed), keyed by a digest of everything the
 check reads: `tools/rules.py` itself, the definition's text and line, the module's settings, the pristine upstream,
 the active lines over the definition, the duplicated types and its class's vtable findings. Deleting either is safe,
 and the gate reads neither: it preprocesses and checks every function afresh.
@@ -82,18 +82,14 @@ the cache entry's timestamp and size isn't copied again.
     - **The `<iostream>` run's shape names a unit's inline level** (every NetImmerse unit includes `<iostream>`
       through `NiRTLib.h`): five functions (the locale guard and two init/exit pairs) under `/Ob2`, ten (the guard,
       its atexit and two quads) under `/Ob1`. NiForce and NiBox are `/Ob1` by their run's shape.
-    - Two overrides don't follow their library, and rest on their own unit's bytes alone: **NiOBBLeaf** (`/Ob1` in
-      NiCollision) and the Miles audio units **NiListener, NiSoundSystem, NiSource** (`/Ob1`, where NiProvider_Info, of
-      the same Processor Pack build, loses a match under it). Open: the evidence for these is the outcome, not the
-      library, and the run shapes disagree, so the flags stay as they are:
-      - NiOBBLeaf's run (0x827ED0-0x827F4F, its registrations from 0x827F50) has the `/Ob2` shape: no `jmp` stubs.
-        Under `/Ob2` its stubs match (renumbered one up) but FindSegmentContact (0x8266B0) is expanded into its one
-        caller, FindEdgeContact, where retail calls it; `/Ob2` with `#pragma auto_inline( off )` from
-        FindSegmentContact on matches every function and stub, but no evidence shows that pragma.
-      - NiProvider_Info's run after its code (0x790E50-0x790FFA) has the `/Ob1` shape (the guard's `jmp`, the quads'
-        call-and-`jmp` pairs, a `jmp` stub per registration). Under `/Ob1` its destructor calls Close and a base
-        destructor out of line where retail expands both, and Close (0x790E00) sits in source order, an ordinary
-        function auto-inlined, not a header inline's copy. `netimmerse/renderer/NiTextureManager` adds `/Isrc/game /FITGMemory.h`: it is the only NetImmerse unit
+    - The Miles audio units **NiListener, NiSoundSystem, NiSource, NiProvider_Info** don't follow their library:
+      `/Ob1`, the Processor Pack build. NiProvider_Info's run (its rtti quad 0x790CA0-0x790CFF before its code, the
+      locale pair, the `<iostream>` quads and eight registration pairs 0x790E50-0x790FFA after it, its `.bss`
+      0x99FE14-0x99FE43) has the `/Ob1` shape, and under `/Ob1` all of its functions and 30 initialisers match, the
+      destructor testing the open flag itself (written as Close's body: Close is called from NiSoundSystem, so it is
+      no header inline). NiOBBLeaf is NiCollision's `/Ob2`: its run (0x827ED0-0x827F4F, the registrations from
+      0x827F50) has the `/Ob2` shape, and under `/Ob2` its 15 functions and 17 initialisers match.
+    - `netimmerse/renderer/D3DTextureManager` adds `/Isrc/game /FITGMemory.h`: it is the only NetImmerse unit
     with C allocation calls, and they go to the pool manager (no NetImmerse code calls the CRT's malloc/calloc/free).
   - `src/crt`: the floating-point units, `crt/fpexcept`, `crt/ieeemisc` and `crt/util` (user's ruling, 2026-11-15) and
     the math functions `crt/floor`, `crt/ceil`, `crt/frexp`, `crt/modf`, `crt/ldexp`, `crt/fabs` and `crt/hypot`, add
@@ -102,10 +98,13 @@ the cache entry's timestamp and size isn't copied again.
     don't cover the floating-point tree, so there is no build record. `/Oa` was rejected: nothing else supports it.
   - `"auto_pch"` (a module's switch; on for `src/netimmerse` by the user's ruling of 2026-11-18 night, off for
     `src/game` since the ruling of 2026-11-20: the game units fit retail's order better without it; a module's
-    `"auto_pch_units"` list turns it on for single units, under the ruling's two proofs): build the module with VC6's automatic precompiled header, `/YX`, as the Developer Studio projects of the
+    `"auto_pch_units"` list turns it on for single units, under the ruling's two proofs: DamagePolygonizer by matches
+    and section order; Nebula, PhaserProperty, PositionOrientationProperty, ViewScreenNode, PhaserGraphic and
+    TractorBeamGraphic by retail's EH states and
+    matches, a doubt kept open, `docs/rulings.md`): build the module with VC6's automatic precompiled header, `/YX`, as the Developer Studio projects of the
     time did. It is on because retail's `_$E` stub and inline-copy placement fits it (an explicit `/Yu` contradicts
     it): over the whole tree it gains MetaVolumePolygonizer::CreateUnknown138, ViewScreenNode::SetOffTexture,
-    PositionOrientationProperty::Unknown689830, NiBezierRectangle3::Unknown84ACF0 and NiFile::NiFile, and loses
+    PositionOrientationProperty::UpdateAxisLines, NiBezierRectangle3::Unknown84ACF0 and NiFile::NiFile, and loses
     PhaserBank::GetArcPosition and GameSpy::ServerListCallBack (accepted losses, PARKED). The unit's leading include
     block is precompiled, and that changes where the compiler emits the headers' inline copies relative to the unit's
     own functions, which decides when an inline is known not to throw (an EH state) and where its out-of-line copy
@@ -131,23 +130,48 @@ The verbs `AGENTS.md`'s adapter table doesn't list: reports and leads a lane rea
 
 | verb | meaning | this project's command |
 |---|---|---|
-| `c2trace <function>` | the real back end's decisions for one function (an inline, register or frame wall becomes arithmetic): inline sites in visiting order with cost, budget left and verdict; `--regs` register candidates (named), priorities and choices; `--frame` the packer's locals, slots and offsets; `--cost` the front end's IL tuple count per statement, which is the inline cost (`--worth N`: the statements worth N); under each budget verdict what flips it; `--whatif` replays the inline arithmetic with a site added or removed or another own cost; `--retail` marks the callees whose out-of-line count differs from retail's | `python tools/c2trace.py 0x59A2C0 [--regs] [--frame] [--cost [--worth N]] [--whatif site=K,+1\|-1\|own=+N] [--retail]`, or a scratch `.cpp` and a function name (rules: `docs/c2-backend.md`) |
-| `c2order <function>` | the deciding site of a schedule or operand-order difference: the first divergence's kind (reorder, x87 swap, base and index, register, float copy, frame); for a reorder the scheduler region and nodes, then the real scheduler rerun in retail's input order: INPUT ORDER (the ties and source lines to move) or NOT (the chain, a no-code node on it, the height, or a memory pair retail keeps in order); `triage` prints the kinds only | `python tools/c2order.py 0x6DC490 [--verbose]`, `python tools/c2order.py triage <addr>... \| --group G [--open]` (rules: `docs/c2-backend.md`, "Scheduling") |
+| `c2trace <function>` | the real back end's decisions for one function (an inline, register or frame wall becomes arithmetic): inline sites in visiting order with cost, budget left and verdict; `--regs` register candidates (named), priorities and choices; `--frame` the packer's locals, slots and offsets; `--cost` the front end's IL tuple count per statement, which is the inline cost (`--worth N`: the statements worth N); under each budget verdict what flips it; `--whatif` replays the inline arithmetic with a site added or removed or another own cost; `--retail` marks the callees whose out-of-line count differs from retail's; `--force NAME[#K]=REG` / `--force-retail` narrow register candidates to a register and score the result against retail (a diagnostic, never a match); `--why-retail` the pop order retail's registers need, each gap with the blocks behind it and the source changes worth it, checked by a compile with the priorities shifted (`--prio NAME#K=+N` by hand) | `python tools/c2trace.py 0x59A2C0 [--regs] [--frame] [--cost [--worth N]] [--whatif site=K,+1\|-1\|own=+N] [--retail] [--force count#2=esi \| --force-retail \| --why-retail \| --prio name_#1=+2]`, or a scratch `.cpp` and a function name (rules: `docs/c2-backend.md`) |
+| `c2order <function>` | the deciding site of a schedule or operand-order difference: the first divergence's kind (reorder, x87 swap, base and index, register, float copy, frame); for a reorder the scheduler region and nodes, then the real scheduler rerun in retail's input order: INPUT ORDER (the ties and source lines to move) or NOT (the chain, a no-code node on it, the height, or a memory pair retail keeps in order, with the two accesses' alias facts and what would make them depend); for tied head loads, the variable ids retail's order needs (the allocator emits them in ascending id); `triage` prints the kinds only | `python tools/c2order.py 0x6DC490 [--verbose]`, `python tools/c2order.py triage <addr>... \| --group G [--open]` (rules: `docs/c2-backend.md`, "Scheduling") |
+| `c2keys <function>` | the symbol keys behind an operand-order wall: the back end's allocation stream for one function (each symbol with its class, creator and phase: reader, inline expansion, optimiser), replayed through the allocator model and checked key for key, each comparison the keys decide with the creation of every leaf, and `--flip` the stream edits (k more allocations at a point, a symbol fewer, a first reference moved) that reverse given sites, replayed, with what else each flips; `--variant` traces a candidate definition | `python tools/c2keys.py 0x5B88E0 [--flip S21[,S26]] [--site TEXT] [--stream] [--retail] [--variant FILE]` (rules: `docs/c2-backend.md`, "The symbol keys: the allocator") |
+| `schedwant <function>` | the scheduler's inverse: per region whose order differs from retail's, the first diverging pick (what was ready, the two priorities or the earliest cycle) and the smallest change of the traced graph that makes a replay of the scheduler give retail's order, as a class (tie, tie-loads, memory, height, latency, nocode, cut81, cut, registers, input) with its source levers; `--probe` checks a tie on the real scheduler, `--trial` traces a variant and says whether the pair now goes in retail's order (a report: it never edits `src/`) | `python tools/schedwant.py 0x4E75B0 [--region N] [--verbose] [--probe] [--trial v.cpp] [--json F]` (rules: `docs/c2-backend.md`, "Scheduling", "The inverse") |
+| `branchload <function>` | a read of memory on the other side of a branch: retail's in the block before a conditional jump, ours' in the block after (`retail-above`), or the reverse (`ours-above`); blocks paired by their branch mnemonics; the case the 2026-11-24 ruling closes (`docs/rulings.md`); `--open` runs at the start of every round, in the orchestrator's triage (user, 2026-11-24) | `python tools/branchload.py 0x59A2C0 [...]`, `--open [--min S]` for every DIFF function of the report |
 | `callset` | which inline callees retail and ours disagree on across the open functions: the header bodies to check first | `python tools/callset.py [--min-score N] [--callee NAME\|ADDR]`, `callset.py fn <addr>` |
+| `inlinewant` | one inline wall's solution space: records the function's trace afresh, aligns retail's out-of-line calls to our sites (in, out, or "either" where the alignment is ambiguous), checks that the replay reproduces our verdicts, then the windows of own cost, a callee's cost, top-level sites, units spent before the first differing site or a nested share that give retail's verdicts at all sites at once, alone and in pairs, and one line to act on (`docs/levers/inline.md`, "Reading inlinewant's line") | `python tools/inlinewant.py 0x4E60C0 [--no-pairs] [--seconds S]`, `--walls [--only 0xA,0xB] [--cached] [--json F]`, `--case FILE` |
+| `evidencefit` | per open function (DIFF and MATCH-PENDING): what retail measurably needed (inlinewant's windows, the cards' `inlinewant:` lines, callset's out-of-line differences, the wall) and the candidates evidence shows existed, each tagged by kind (retail-call, nocall, AnimOnly, sibling, similar; pool: retail copy, matched tree, lineage, DamageTool, SWIG) and by fit (yes, no, unchecked against the number), or "no evidenced candidate"; the summary by wall says which functions have an evidenced answer to try before a lane starts (report only; no compile unless `--refresh`) | `python tools/evidencefit.py <addr>... \| --all [--wall W] [--min-score N] [--fit-only] [--brief] [--summary] [--json F]`, `--history DATE`, `--as-of COMMIT <addr>` |
+| `behave` | differential behaviour: retail's bytes and ours run side by side in an x86 emulator on the same seeded inputs and memory; per function `equivalent` (every trial agreed on the writes outside the stack, the calls, the return and the preserved registers), `differs` with the smallest differing trial, `differs?` (only after a call the stub couldn't fill an out-parameter for) or `inconclusive`; the summary by wall and score band says which open functions are codegen walls that behave like retail and which compute something else (a report; needs `unicorn`) | `python tools/behave.py <addr>... \| --all [--wall W] [--trials N] [--seed S] [--budget B] [--json F] [-v]`, `--matched N`, `--mutate N` |
+| `callcost` | over whole-unit inline traces (`c2trace.py <unit> --all`): one shared inline's cost changed at every site against retail's call sets (open functions closer or further, matched ones that move), or each open function's own-cost window for retail's counts | `python tools/callcost.py callee NAME [--deltas=-12..12] [-v]`, `own [--range N] [--callee NAME]`, `units` |
 | `sdkdebug` | the SDK's debug NetImmerse 3.1 (AnimOnly.exe): asserts with the original file and line, the original files' function runs, pairs with our functions, our units compiled at /Od against its bodies (an inline's or a statement's spelling the release bytes can't settle) | `python tools/sdkdebug.py [asserts \| files \| map \| fn <addr> \| od \| cmp <addr> \| find <scratch.cpp> \| rtti]` |
-| `sibling` | other builds of the same code as siblings (the demo, the SDK's ModelPropertyEditor, DamageTool, STBCExporter): paired functions side by side, call sets that differ, sibling-only helpers; per open function, which siblings side with retail's call set against ours; DamageTool's decorated names against ours | `python tools/sibling.py [callsets [--open] \| new \| fn <addr>] [--build demo\|mpe\|damagetool\|exporter\|all]`, `open [--strong] [--unit RE]`, `syms [ADDR ...]` |
+| `sibling` | other builds of the same code as siblings (the demo, the SDK's ModelPropertyEditor, DamageTool, STBCExporter): paired functions side by side, call sets that differ, sibling-only helpers; per open function, which siblings side with retail's call set against ours; DamageTool's decorated names against ours; DamageTool's original objects against our units | `python tools/sibling.py [callsets [--open] \| new \| fn <addr>] [--build demo\|mpe\|damagetool\|exporter\|all]`, `open [--strong] [--unit RE]`, `syms [ADDR ...]`, `objects [--unit RE] [--min N] [--json F]` |
 | `ctxscan` | a frame/register flip that moves with the declarations a unit sees: the counts of dummy declarations before the function that give retail's bytes (a report; it never edits `src/`) | `python tools/ctxscan.py 0x554040 [--top] [--range 0 63]` |
+| `c2imm` | why a declaration count flips a function: the global allocator's immediate table (64 buckets by value or symbol number), the ids the webs take from its free list, the k at which they change, the web pair tied in the frame list or schedule that decides the bytes, and (`--measure`) every k compiled against the prediction (a report; it never edits `src/`) | `python tools/c2imm.py 0x59D5B0 [--top] [--k K] [--pair A/B] [--probe typedef] [--measure]` |
+| `c2memo` | a branch target that flips with the checkout path or a header name: the jcc threading memo of C2 (the last retargeted branch and label, by address, never cleared), each check's verdict (`SKIP` = refused), the same-shape pairs at risk, and (`--force`) whether forcing the coincidence changes a function's bytes (a report; it never edits `src/`) | `python tools/c2memo.py game/ModelHelpers [--force 0x45CD20]`, `--all [--jobs N]` |
 | `dupescan` | unmatched functions and gaps whose retail bytes (relocations masked) equal an already-matched function's: free matches | `python tools/dupescan.py [--kind diff\|claimed\|gap] [--tier exact\|shape] [--json F]` |
 | `nocall` | retail copies of a unit's own helpers that nothing calls (every caller inlined them), with the unit's open callers whose retail body holds the helper's referents: callers that should call the helper instead of writing it out | `python tools/nocall.py [--unit U] [--all] [--gaps] [--json F]` |
-| `c2il` | whether two spellings give identical IL, the same code, or different code (proves a readability edit byte-neutral) | `python tools/c2il.py compare <unit\|0xADDR> A [B]` |
+| `c2il` | whether two spellings give identical IL, the same code, or different code (proves a readability edit byte-neutral); `--rev` compares a unit as it compiles at a revision (its headers too) against the working tree, `changed` every unit an edit reaches (a header rename) | `python tools/c2il.py compare <unit\|0xADDR> A [B]`, `compare <unit> --rev REV`, `changed [--rev REV] [-j N]` |
+| `rename` | a tree-wide rename of a class's member, method, virtual slot (every override) or a method's parameter: whole tokens scoped to the class family, decorated names in annotations updated, other classes' same names left alone, unsure sites listed; writes `src/` only, then runs `c2il changed --rev HEAD` and undoes its own edits when that fails (`--keep` leaves them) | `python tools/rename.py Class::old new [--dry-run] [-v] [--no-check] [--keep]`, `rename.py "Class::Method(param)" new` |
 | `linkcheck` | a link dry-run over the compiled objects: duplicate definitions and unresolved externals (report only) | `python tools/linkcheck.py [--top N] [--all]` |
 | `clanglint` | clang-cl as a linter over the game and NetImmerse units (VC6's headers, each unit's defines): a function that falls off its end, an integer used as a pointer, a member hiding a base virtual, delete without a virtual destructor, constructs clang rejects (report only; VC6 compiles the bytes) | `python tools/clanglint.py [UNIT ...] [--module DIR] [--list] [--flag F] [--all] [--json F]` |
 | `eaxcheck` | functions declared `void` whose callers read EAX after the call in retail: a return type modelled wrong (report only) | `python tools/eaxcheck.py [--callee ADDR] [--json F]` |
+| `funclets` | annotated destructor copies (`??1`) that only bodies call while another copy of the same name is reached only by unwind funclets: a suspect for the destructor's inner callee with identical bytes (`~NiTList` against RemoveAll; report only) | `python tools/funclets.py [--all] [--name TEXT]` |
+| `twins` | identities that rest on bytes another function shares: one name reached at two addresses from one unit (funclets named by their parent through the EH tables), one address reached under two names by matched code (`--aliases`, from build/obj), a caller that calls a twin of retail's callee, a funclet into a non-destructor, and every reference to an address with its function (`--who`); report only; `decomp.py build` prints its `--aliases` result and every C++ name annotated at two or more addresses as `IDENTITY WARNING` lines (a warning, never a failure: user's ruling, 2026-11-24) | `python tools/twins.py [--aliases] [--unproven] [--groups] [--name TEXT] [--who ADDR]` |
+| `ehcompare` | the EH data of every compiled function against retail's grouped `.text$x` (from 0x870FB6): each unwind funclet, catch block and handler stub placed through the prologue's `push offset handler`, compared with its relocations resolved (a callee by its annotation, else `referent`), and the FuncInfo's states and try blocks; a state whose action or `toState` differs is a local declared in another order or missing, a funclet whose destructor differs a wrong local type. `--names`: what each destructor name of the exact functions' funclets reaches in retail, against its annotation (unannotated targets, disagreeing identities). Funclets are not counted (the user's ruling); report only | `python tools/ehcompare.py [--unit U] [--addr 0xADDR] [--all] [--names]` |
+| `typecensus` | type signals counted ours against retail per function: signed/unsigned jumps, sar/shr, movsx/movzx, 16- and 8-bit operands, cdq/idiv, imul, count-down dec, compares with a constant; only the classes that differ are printed (a lead for a misread type; report only) | `python tools/typecensus.py <addr>... \| --open [--min N --max N] [--unit-prefix game/] [--only jsign,juns,w16]` |
 | `linkready` | how far a real link of the objects is from retail's layout: each unit's code sections against retail's order and offsets, its `.data`/`.rdata`/`.bss` against retail's placement, the data's object order against the code's, and the externals a link couldn't resolve (report only) | `python tools/linkready.py [--unit U] [--list text\|data\|order\|unresolved] [--json F]` |
+| `replay` | record and replay: real inputs of the open functions captured from the source-linked game under Frida (registers, arguments, exactly the pages the emulated runs touch, the live call's callee returns), replayed through retail's bytes and ours with `behave`'s comparison; per function equal / differs / inconclusive over the captured calls (a report; captures stay under build/replay/) | `python tools/replay.py capture [--seconds N] [--esc T ...] [--load SAVE] [--matched N] [--functions A ...]`; `python tools/replay.py run [FILE] [--addr A ...] [--seeded] [-v]` |
+| `sourcelink` | the whole tree linked by VC6's LINK.EXE into a runnable stbc.exe under build/link/ (every compiled object, exact or not, in retail's object order; VC6's LIBCMT and system import libraries; generated import libraries for Miles, Bink and DirectInput 7; the tree's DirectX 7 GUIDs), optionally started from a copy of an installed game under `crashprobe` (exceptions named against the link map, OutputDebugString lines, Escape to skip the intro); every link records the commit and uncommitted paths it was built from (`build/link/source.json`, the `linked from` line) | `python tools/sourcelink.py [--no-build] [--require-clean] [--install DIR] [--run SECONDS]` |
+| `crashprobe` | a linked stbc.exe started under Frida: every exception with registers, the faulting function from the link map and a fuzzy backtrace, OutputDebugString lines; Escape, screenshots, a save loaded, a lost device and call counts of the open functions at given times, all confined to the spawned process (a report) | `python tools/crashprobe.py [EXE] [--seconds N] [--esc T ...] [--shot T ...] [--load SAVE [--load-at T]] [--lose T ...] [--cover [FILE]] [--map MAP] [--max N]` |
+| `dataextent` | annotated data whose extents overlap: a datum inside another's (a member annotated as a global of its own), two data at one address, a datum whose type runs over the next annotated datum; each sized by its type (CodeView, else the decorated name), not by the object's spacing. The gate runs it on its own objects and fails on any finding; one whose outer size is only the object extent is a warning (user's ruling, 2026-11-29) | `python tools/dataextent.py [--kind inside\|same\|over\|unmeasured] [--all] [--no-compile] [--json F]` |
 | `layoutcheck` | our class layouts against retail's code: member access widths, signedness and float/integer, member calls by class, allocation sizes, vtable lengths (report only) | `python tools/layoutcheck.py [--class C] [--check member\|size\|vtable] [--weak] [--json FILE]` |
 | `vtslots` | each declared virtual against retail's vtable slot by slot: our slots from CodeView and a vcall-thunk probe (`&Class::Method` compiled with the owning unit's flags), retail's slot targets named by the annotations; moved, wrong or missing overrides, classes whose slots differ between units, and unidentified slot targets with the name our slot gives them (report only) | `python tools/vtslots.py [--class C] [--all] [--leads] [--no-probe] [--json F]` |
 | `advisory` / `finish` | the readability backlog: advisory findings by rule, unit or class; the finished units it can be cleaned in | `python tools/openwork.py advisory [RULE] [UNIT\|Class]`, `finish [N]` |
 | `names` | the evidence a name could come from, for each placeholder of a class or unit (a report; it renames nothing) | `python tools/names.py ShipClass [--direct]`, `--summary [--list direct]` |
+| `swonpair` | TG framework name leads from SWON's Placement Tool build (VC7.0, `docs/evidence.md`): the `TG*::Method` names and Hungarian members its strings give, per class or original source file, beside our placeholders (a report; pairs are checked by hand) | `python tools/swonpair.py classes`, `class C`, `members C`, `file TGX.cpp` `[--tsv F]` |
+| `vtable_ids` | retail identities read through vtables: slot i of a compiled vtable (build/obj) names the function in slot i of the class's retail vtable (`config/vtables.txt`); unambiguous ones proposed, conflicting annotations listed (writes `config/symbols.txt` only with `--write`) | `python tools/vtable_ids.py [--write]` (after `build`) |
+| `od_names` | the /Od frame order of a scope's named locals (VC6's front end orders them by a hash of the name) and the fewest renames that give a target order, for matching AnimOnly's debug frames | `python tools/od_names.py NAME ...`, `--order N1 N2 ...`, `--solve "var:decl=cand,..."`, `--table SPEC` |
+| `localpaths` | not a command: the module every tool reads machine paths to evidence outside the repository from (`config/local_paths.json`, overridden by `STBC_PATH_<KEY>`) | `localpaths.get("animonly")` |
+| `sensitive` | the declaration-sensitive functions in the last build: status, score, kind of diff, byte state, and whether the list records that state | `python tools/decomp.py sensitive` |
+| `toolchain` | `tools/vc6`'s digest (every file's path and content) against `config/toolchain.json`; the gate fails on a difference; `--record` writes the digest (the user's decision, on main) | `python tools/decomp.py toolchain [--record]` |
+| `rename_resolve` | the rebase conflicts of a naming lane: each unmerged file under src/ where one side is a rename and nothing else is rebuilt from the other side under the new names and staged; lines holding a name renamed only in places are listed; other files are left unmerged | `python tools/rename_resolve.py [--dry-run] [checkout]` |
 | `levercheck` | the lever entries whose cited examples disagree with the functions' status, and whether a lever audit is due (every 9 lane merges) | `python tools/levercheck.py [due] [--json F]` |
 | `units` | unit boundaries against retail: static runs inside a unit's code, units split by others' code, definition order | `python tools/units.py [boundaries\|scattered\|order] [UNIT]` |
 | `comdat <unit>` | where retail kept a unit's inline and template copies, and the unit's emission order against retail's | `python tools/comdat.py <unit> [lo hi]`, `comdat.py layout <unit>`, `comdat.py order <unit>` |
@@ -180,7 +204,7 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   addresses in one call share one load (about a second each): write a lane's packets in one go.
 - **`c2trace`** (`tools/c2trace.py <unit|0xADDR|scratch.c[pp]> [name] [--regs] [--frame] [--sched] [--cost [--worth N]]
   [--operands] [--addr] [--all] [--list] [--raw] [--flags "..."] [--header-override HEADER=FILE ...] [--margin N] [--whatif EDIT ...] [--retail]
-  [--recorded JSON]`): compiles the unit with its own flags under a small Win32 debugger (`tools/c2dbg.py`: int3 bytes written
+  [--recorded JSON] [--force NAME[#K]=REG ... | --force-retail]`): compiles the unit with its own flags under a small Win32 debugger (`tools/c2dbg.py`: int3 bytes written
   into CL.EXE's memory once C2.DLL loads, so `tools/vc6` is never modified) and prints what the back end decided for
   the functions whose undecorated name contains `name` (an address takes its annotation's unit and name). Default:
   the inline driver, one line per call site in the order it visits them (depth first, IL order) with the callee's
@@ -218,7 +242,12 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   instruction's sequence number, height, memory-read bit and priority), then each pick cycle by cycle (U and V slot)
   with the instructions it passed over and why (not ready until a later cycle, and the predecessor that bounds it; no
   V pairing), and what decided it against the next ready instruction behind it (a tie broken by input order, or the
-  priority gap in heights), then the output order and the instructions that moved against the input.
+  priority gap in heights), then the output order and the instructions that moved against the input. Under the
+  input order it lists the region's memory accesses as the graph builder recorded them (read or write; an indirect
+  access's alias class with its points-to bits, the locals it may reach, and the part of a refined class; a
+  variable's kind, flags and storage) and each pair the disambiguation was asked about, with its answer (`MAY ALIAS:
+  edge` or `independent`); a variable missing from the list is not address-taken and is ordered like a register
+  (`docs/c2-backend.md`, "Memory dependences").
   `--operands` adds the global optimiser's commutative operand sort (`tools/c2operands.py`): each distinct comparison
   the sort made in the function, the two operands (a variable by its name and symbol number, anything else by its
   IL opcode) with their weights as height, size and hash, the one that goes first on the left (`=` a tie); the
@@ -233,10 +262,60 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   the header's directory is shadowed in `build/c2trace/override/` and takes its place in the include search (the
   unit's own source too, when it sits there), so a header edit is measured without touching `src/`. SP5 units only;
   about 5-20 s a unit. The rules it reads are in `docs/c2-backend.md`.
-- **`trial`** (`tools/trial.py <addr> VARIANT [VARIANT ...] [--show] [--jobs N]`): a few hand-written spellings of
-  one function compiled against retail, bounded as AGENTS.md's ruling says ("Fast variant trials are a bounded
-  tool", 2026-11-18). Its exact hits hold in the tree, but its partial scores can differ from `match` on the real unit
-  (70.4 against 81.0 seen): compare variants with each other, not with `match`. A variant is a file holding the function's whole definition as it would stand in the source.
+  `--force NAME[#K]=REG` (repeatable; an address target) narrows a global-allocator candidate's allowed registers to
+  REG when it pops and lets the chooser do the rest (`tools/c2regs.py`; docs/c2-backend.md, "Forcing a register"). A
+  candidate is named by its source name, or `const`, `temp`, `var` for the back end's own, and `#K` its pop rank among
+  those (no rank: all of them); a register outside its allowed set is refused and the reason printed (not allowed
+  from the start, taken by an interfering candidate that popped earlier, or the candidate left in memory). It first
+  recompiles build/obj's object, compiles the unit unforced twice into `build/c2dbg/` and checks that the object
+  equals build/obj's byte for byte (the COFF timestamp aside) and that the candidates' names, ranks, priorities and
+  spill costs agree across the two; when either fails it refuses to report scores. Then it compiles forced, scores
+  the function in both objects as `decomp.py match` does (tools/trial.py's MatchScorer, about 7 s to load the units;
+  the masked pair, on the old scale, is printed beside it, and a forced compile exact only under the mask is printed
+  `masked-exact, but match says ...`), names walls.py's class and the
+  residue (address order, registers only, order only, order and registers, instructions) and gives a verdict:
+  `exact` (forcing alone closes it: a global-allocation wall, a lead for a later lane), `better`, `unchanged`
+  (identical bytes), `same score`, `worse` or `force-refused`. `--force-retail` takes the forces from `framemap`'s
+  callee-saved table: every value it names (a local, `this`, `constant N`) is paired with the retail register most of
+  its aligned instructions use, and every candidate of that name in our register is forced to it (values named only
+  by a source line's text are skipped and listed); when every forced candidate already has its register the verdict
+  is `agrees` and no forced compile runs. The record goes to `build/c2trace/<unit>--<name>.force.json`. The forced
+  object is never gated and `src/` is never touched.
+  `--why-retail` (an address target) answers what the priorities must become for retail's callee-saved registers:
+  it compiles unforced under the debugger with each block's contribution to each candidate's priority recorded
+  (`sub_10724B25`, per pass: the driver reprioritises after a candidate goes to memory), checks the object against
+  build/obj's and that the block sums give every popped priority, takes retail's registers from `framemap`'s pairs
+  (a value framemap names no candidate after, such as a reload, goes with the candidates in that register), and
+  turns them into pop-order constraints: of two candidates that could each have had the other's register, held
+  different registers unforced and whose order no earlier holder or chooser cost decides, the one retail gives the
+  earlier register of the order table must pop first. For each constraint it prints the gap (priority, then the
+  later last write breaking a tie), a table of the blocks both count in (source lines, weight w, K, each one's
+  contribution) and the single changes worth the gap, smallest first (a reference more or fewer, a live range not
+  crossing a block, one more or fewer candidate referenced in a block). Then it compiles with the planned priority
+  raises written after `sub_10724B25` returns and scores that against retail: `exact` confirms the pop order (the
+  source change worth it still needs its evidence), anything else says the constraints are incomplete.
+  `--prio NAME#K=+N` (repeatable) is the same compile with priorities given by hand: a delta search, e.g. when the
+  constraint rule (which knows interference only through shared registers) proposed a pair that doesn't interfere.
+  Records go to `build/c2trace/<unit>--<name>.why.force.json`.
+- **`schedwant`** (`tools/schedwant.py <addr> [<addr>...] [--region N] [--verbose] [--probe] [--trial VARIANT]
+  [--fresh] [--json FILE]`, report only): traces our source once with c2trace's scheduler hooks (cached in
+  `build/schedwant/<addr>.json` by the source's time; `--fresh` traces again) and replays every region with a model
+  of `sub_1073AF90` (the ready list, the U/V pairing check, unit busy counts, the fmul and after-fxch holds, soft
+  edges), checked against the traced picks: the last line says how many regions the replay reproduces, and a region
+  it doesn't is reported `unmodelled`, never reasoned about. Each region is placed in our listing and retail's (the
+  same instructions at the same offsets); for one in another order it prints the first diverging pick, both nodes'
+  longest paths, and every single change that gives retail's order: `seq` (the input order: class tie, checked on
+  the real scheduler with `--probe`), `unalias:X/Y` and `alias:X>Y` (memory), `drop:X` (nocode), `lat:X>Y-d`
+  (latency), `height:X+k` (height), each also with retail's input order (`with seq`); pairs of the non-height
+  changes when no single one works (else class input). A region beside one of 81 tuples is cut81, one whose
+  instructions differ is cut or registers. `--trial v.cpp` traces the variant (the definition put in the unit's
+  preprocessed text, as trial.py does; not for a function defined in a header) and says, per region, whether the
+  first diverging pair now goes in retail's order; trial.py then scores it. Its classes and their source levers:
+  docs/levers/walls.md, "A schedule-only function: schedwant's class". Tests: `tools/tests/test_schedwant.py` (three
+  recorded regions, `tools/tests/data/schedwant_regions.json`), `--selftest`.
+- **`trial`** (`tools/trial.py <addr> VARIANT [VARIANT ...] [--show] [--masked] [--jobs N]`): spellings of one
+  function compiled against retail. A variant is a file holding the function's whole definition as it would stand in
+  the source.
   The unit is preprocessed once with its flags (`cl /E`, cached in `build/trial/` by the unit's fingerprint); each
   variant replaces the definition's lines in that text and is compiled with the unit's flags minus `/I`, `/D` and
   `/FI` (0.2 s for ObjectGroup, 0.75 s for ShipClass against 0.3 s and 1.5 s from source). A variant that names an
@@ -247,24 +326,84 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   header with the variant (the directory's other headers hard-linked, searched before the original, the unit's
   source unchanged). A member defined in its class ends at its own closing brace. A unit whose compile is large
   (AppWrap: about 25 s a run, base and variant in parallel) costs what `match` on it costs. The unmodified text is compiled as the base, and a base that differs
-  from `build/obj`'s function is warned about. The output ranks the variants by a navigation score (addresses, call
-  targets and zero relocation fields normalised: close to `match`'s score, not equal to it), says whether each
-  moved the bytes against the base, and marks an exact one (relocation fields masked) as a clue, not an answer: the
-  spelling still needs its evidence, and the change is made and matched through `decomp.py match`. The bounds:
-  variants are files (no generator; a file repeating another is refused); a run of one variant records in
-  `build/trial/<ADDR>.json` whether it moved the output, keyed by the function's current source, and a run of more
-  than one is refused until such a record exists for that source; at most 20 variants a run. After the x87 lane's
+  from `build/obj`'s function is warned about. Each object is scored as `match` scores it: the unit's other
+  annotations from the variant's object, every other unit from `build/obj` (loaded once a run, about 7 s, while the
+  compiles run), a fresh resolver per object, the function's whole extent with its padding and its relocations
+  resolved, so the base's `score` and status are the ones `decomp.py match` prints for the unchanged source (when
+  `build/obj` is current) and a variant's are what `match` would print with that variant in `src/`. The `masked`
+  column is the fast comparison (relocation fields zeroed on both sides, trailing padding stripped, addresses
+  normalised), on another scale: 90.4 against `match`'s 86.7 for TGParagraph's 0x732EF0, and as far apart as 60.0
+  against 87.5 on a short function, where the padding weighs most. `--masked` prints it alone, without loading the
+  units (`permute.py` and `permute_group.py` rank by it). The output ranks the variants by `match`'s score, says
+  whether each moved the bytes against the base, and marks `EXACT` only where `match` says MATCH; a variant whose
+  masked bytes equal retail's but that `match` doesn't pass (a call or datum resolved to another address, the
+  padding) is printed `masked-exact, but match says ...`. An exact one is a clue, not an answer: the change is made
+  and matched through `decomp.py match`, where the code rules still decide. Variants are files, hand-written
+  or generated, any number a run (user's ruling, 2026-11-23); a file repeating another is refused. After the x87 lane's
   fast-variant script and bw1-decomp's `tiebreak-probe.py`/`variant-sweep.py` (CC0).
 - **`c2il`** (`tools/c2il.py compare <unit|0xADDR> A [B]`): whether two spellings give the back end the same input.
   `cl /B2 <batch>` runs the batch in place of C2.DLL (the pass's command line in `MSC_CMD_FLAGS`, starting `-il
   <prefix>`); the batch copies the IL files away, so a compile gives its IL and no object. Both sides compile from one
-  scratch path with the unit's flags. `identical` (every IL file equal, the code IL's line markers `4F 01 80 <line>`
-  left out: every function of the unit comes out the same, inline budgets and all; blank lines and comments),
-  `same code` (the code IL equal, the symbol files differ: a renamed local), `different` (the code IL differs, with
-  the first differing byte: a pair of braces is two tuples). With an address the files are definition variants, as
+  scratch path with the unit's flags. `identical` (every IL file equal, the code IL's line markers `4F 01 <line>`
+  left out, the line one byte below 128, else `80` and a u16, none past 65535: every function of the unit comes out
+  the same, inline budgets and all; blank lines and comments), `same code` (the code IL equal, the symbol files
+  differ: a renamed local, or lines moved across 128 or 65535, which resizes a marker), `same object` (the code IL
+  differs, and the two sides' objects, compiled in full, are equal: byte-identical but for the header's timestamp, or
+  equal symbol by symbol and section by section with only names one side alone has paired one to one, the
+  compiler-numbered `$L`/`$SG` labels' numbers left out; the IL numbers the front end's symbols, and that numbering
+  can follow names and even the scratch folder's path: AppWrap's last functions read other symbol numbers after
+  BaseObjectClass's virtual slot 42 was renamed, from some folders and not others, with its object byte-identical; a
+  class moved to another header moves the IL's file markers and symbol numbers the same way), `reordered` (the objects
+  hold the same sections, bytes, relocations and definitions in another order: only the COMDAT order the front end's
+  names decide moved, every function's bytes are the same; not a failure, `comdat.py order` is where order matters),
+  `different` (the code IL and the objects differ, with the first differing IL byte and where the objects differ: a
+  pair of braces is two tuples). With an address the files are definition variants, as
   `trial` takes them. About a second a side. Use it to show a readability edit is byte-neutral for the whole unit,
   not only for the function it touches. After bw1-decomp's `c2-il.py` (CC0). `c2trace --cost` counts one function's
   tuples under a debugger; this compares whole units without one.
+  `compare <unit> --rev REV` and `changed [--rev REV] [-j N]` compare whole trees instead: src/ as it is at the
+  revision (`git archive`, into `build/c2il/<pid>/tree/src`), then the working tree laid over the same folder (each
+  file that differs copied in, each removed one deleted; uncommitted and untracked edits included), every unit compiled
+  in place there, so both sides read their own headers from the same paths. This is what proves a header rename: the
+  old spelling no longer compiles against the new headers, which a two-file `compare` needs. `changed` (default
+  revision: the merge base of HEAD and main) takes the compiled units whose source, forced includes or any `#include`
+  they reach (inside `#if` too, as the object cache's fingerprint walks them) differ, prints one line per unit, a
+  summary, and exits 1 when a unit is `different` or `error` (it doesn't compile on a side: an unrenamed use left
+  behind reads `error` with the compiler's message); `compare --rev` exits 0 unless the verdict is `different` or
+  `error`. Only the units whose code IL differs are then compiled to objects, on a second export of each side. A data member's rename usually reads `identical` (only its offset reaches the IL), a method's or virtual's
+  `same code`. A renamed method or static changes its decorated name, which reaches the bytes through relocations,
+  not the IL: `same code` plus `decomp.py build -s` (or `match` of the units) is the proof of a rename. Measured on
+  this tree with `-j` at the default (one thread per CPU): a member of TGObject (281 units read TGObject.h) 50-60 s,
+  a virtual slot reaching 498 units 105 s; about a second per unit and side with the export (3 s).
+- **`rename`** (`tools/rename.py Class::old new [--dry-run] [-v] [--no-check] [--force] [-j N]`,
+  `"Class::Method(param)" new`, or `Old New --class`): a tree-wide rename of a member, method, virtual slot, nested
+  enum constant or parameter that stays inside the class's scope, token level with comments and literals blanked (no C++ parser). The family is the nearest of Class and its bases declaring the name, and
+  every class derived from it; a virtual is taken from its topmost declaring base with every override; a data member
+  or non-virtual method leaves out a derived class that redeclares the name (a shadow) with its subclasses. A use is
+  renamed when it is `X::old` with X in the family, a bare use inside a family class's body or member function (a
+  parameter or a local of that name, and the uses after it, are left alone: a declaration is a type word at a
+  statement's or a parameter's start, never `a * name`), or `expr->old` / `expr.old` whose object
+  type resolves to a family class: `this`, a local, a parameter, a member, a global, a cast `(T *)`, `new T`, a call's
+  declared return type, chains of these, through typedefs and class template instances (`TGSortedList<SetClass, char *> sets` is
+  TGSortedList's, and its `T *GetItem( KEY )` returns a SetClass; `NiPointer<T>` and `TPtr` read as T; a call the class doesn't declare on a
+  container's template argument is a guess, counted `inferred`). An unresolved object type is renamed (`inferred`) only
+  when no class outside the family declares the name; otherwise the site is listed as ambiguous for the worker to
+  settle. `X::old` in comments and the decorated names of FUNCTION/DATA annotations (`?old@X@@...`) follow; string
+  literals never change. Refused when a family class or a base already declares the new name. Only `src/` is written;
+  mentions in `config/symbols.txt`, `vtables.txt` and `exceptions.md` are printed for the worker (a lane can't edit
+  the protected files: report them). Unless `--dry-run` or `--no-check`, `c2il changed --rev HEAD` runs afterwards
+  (edits already uncommitted are compared too, so commit before renaming); an ambiguous site left unrenamed shows
+  there as an `error`. When a unit reads `different` or `error`, or the check is interrupted, the failing units are
+  listed and every file the rename wrote is restored to its content before it (held in memory; other uncommitted
+  edits are untouched), exit 1; `--keep` leaves the failed rename in the tree for inspection. `--no-check` prints
+  that the rename was not checked: run `c2il changed` and the gate yourself. A member pointer to a function
+  (`void ( X::*name )( int )`, or a typedef's) is a data member, its `( this->*name )( ... )` uses ordinary sites.
+  A writing run holds `build/rename.lock` in its worktree (pid, start time, target) through its check, and a second
+  run there is refused while the holder is alive (each restores what it wrote, undoing the other); a stale lock is
+  taken over, `--dry-run` takes none. `--class` renames a class's own name: every whole token in code and
+  comments (refused when the new name is in use anywhere), annotations' decorated names (`??1?$Old@...`, `?f@Old@@`)
+  and its header's include guard when it spells the name; the file name and #include lines are printed for the
+  worker. Scanning the tree takes about 10 s.
 - **`dupescan`** (`tools/dupescan.py [--kind diff|claimed|gap] [--tier exact|shape] [--min-size N] [--twins N]
   [--json FILE]`): retail functions no matched source covers yet (annotated but not MATCH, claimed without source, or
   found in an unwritten gap, split at each return as `openwork gaps` scans them) whose retail bytes, relocations
@@ -274,6 +413,18 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   `shape`: the bytes agree and some targets differ (a template for it, its referents changed). Bodies under
   `--min-size` (8) are left out. Retail signatures are cached in `build/dupescan_cache.pkl`; reads
   `build/report.json`, so `build` first. After bw1-decomp's `asm-dupe-scan.py` (CC0). A report only.
+- **`dataextent`** (`tools/dataextent.py [--kind inside|same|over|unmeasured] [--all] [--no-compile] [--json F]`): the verifier compares each `DATA` annotation over its own extent and places it on its own, so nothing in the gate
+  sees two annotations claiming the same bytes: a member of a global object annotated as a global of its own (an
+  input manager's cursor fields) compares equal while both hold retail's bytes, and only a link of the source
+  shows it (the game read the cursor at 0,0). The tool binds every annotation as `decomp.py` does (`load_units`
+  over `build/obj/`) and sizes each datum by its type: the S_GDATA32/S_LDATA32 record of the unit's /Z7 object in
+  `build/types/` (export_types' build; recompiled when older than `build/obj/`, which `--no-compile` skips), else the
+  type in the decorated name (VC6 writes no CodeView record for a function-local static), else a communal symbol's
+  value, else the object extent (`~N`, an upper bound: in `.bss` our object's order isn't retail's, so the next
+  symbol says little). `inside`: one datum wholly inside another; `same`: two at one address; `over`: an extent past
+  the next datum's start (a table declared longer than retail's spacing allows). A case that is no defect (an alias
+  retail really has, a union) is written down at the annotation. Run `build` first: a stale object binds stale
+  names. A report only; `tools/tests/test_dataextent.py`.
 - **`nocall`** (`tools/nocall.py [--unit U] [--all] [--gaps] [--limit N] [--json FILE]`): retail out-of-line copies
   of a unit's helpers that nothing calls (no `call`/`jmp`/`jcc` rel32 lands on them, no base-relocated dword holds
   their address), with the unit's open functions. A helper is a header-defined inline or template, a `static` or
@@ -343,7 +494,28 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   (`lineage`, the same class, similarity >= 0.8, significance >= 15, no rival within 0.05). The game scripts only
   corroborate (`[scripts: N files]`). A candidate the class or a base already declares is a conflict (`weak`); a
   candidate already spelled in a file that uses the placeholder is flagged, since a local or parameter there would
-  shadow the member (`this->ship`). Index cached in `build/names.pkl` by `src/`'s timestamps.
+  shadow the member (`this->ship`). Index cached in `build/names.pkl` by `src/`'s timestamps. The external sources
+  are `localpaths` keys (`game_scripts`, `bcsdk`, `gamebryo_sdk`, `gamebryo_appframeworks`, `gamebryo_bsim`); one
+  that isn't there is named on stderr once per run, so its evidence reads as absent, not as none.
+- **`swonpair`** (`tools/swonpair.py classes | class C | members C | file TGX.cpp [--tsv F]`): name leads for TG
+  framework placeholders from SWON's Placement Tool build `Tesla_pt.exe` (VC7.0, 2003; `docs/evidence.md`). It reads
+  a Ghidra export of that build, one line per function (entry, size, name, called entries, the strings it
+  references joined by ` || `; `--tsv`, else the `localpaths` key `swon_funcs`; it stops with a message naming the
+  key when the file is absent), and our headers' placeholders. `classes` lists the TG classes both name, with SWON's
+  method count and our placeholder counts; `class C` SWON's functions whose strings name `C::Method` (entry, size,
+  methods, source file), the Hungarian members (`m_pTimerQueue`) in that class's functions, and our `Unknown<ADDR>`,
+  `VirtualSlotNN` and `unknownNN` names; `members C` the members alone; `file TGX.cpp` every function its asserts
+  attribute to that file, with its strings. A report of leads: no byte compares across the compilers, so a pair
+  rests on the message text, the function's place in its file and its call structure, checked by hand; a function
+  whose messages name no method is invisible to it, and SWON's handler names are its own game's.
+- **`localpaths`** (`tools/localpaths.py`, a module): every path to evidence outside the repository comes from
+  `config/local_paths.json`, a flat `{key: path}` object, and the environment variable `STBC_PATH_<KEY>` overrides one
+  (`STBC_PATH_ANIMONLY`). Keys: `game` (the installed retail stbc.exe: `trace`), `game_scripts` and `bcsdk` (the
+  scripts `names` counts), `gamebryo_sdk`, `gamebryo_appframeworks`, `gamebryo_bsim` (`names`' lineage and BSim),
+  `animonly` (`sdkdebug`), `mpe`, `damagetool`, `exporter`, `demo`, `v10` (`sibling`'s builds; `mpe` also
+  `sdkdebug rtti`), `swon_funcs` (`swonpair`). A tool's own options and older variables (`--exe`, `STBC_ANIMONLY`,
+  `STBC_<BUILD>`, `config/project.json`) still come first. `get(key, default)` reads one; `require(key, what)` stops
+  with a message naming the key; `warn_missing(key, what, path)` prints one stderr line per key and run.
 - **Referent placement** (`tools/decomp.py`, AGENTS.md "Referents"): a unit-local referent takes the address retail
   holds at the first site that places it, and only a site whose instruction is retail's own (the same bytes at the
   same place, the relocation field aside; every site of a function that agrees with retail apart from its fields)
@@ -373,12 +545,59 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   at many sites is one header body to check against lineage. `--callee` lists its functions with scores; `fn` shows
   one function's differing callees. Loads every unit once (about 15 seconds), then caches in `build/callset.json`
   until `build/report.json` changes.
+- **`inlinewant`** (`tools/inlinewant.py <addr> [--no-pairs] [--seconds S] [--cached]`, `--walls [--only A,B]
+  [--json F] [-v]`, `--case FILE`): the solution space of an inline-budget wall. It compiles the function's unit under
+  c2trace's debugger and keeps exactly that function's inline record (by its decorated name), with retail's call data
+  from `callset.py` (counts and code order), in `build/inlinewant/<addr>.case.json`; a c2trace run of any kind
+  (`--header-override` included) leaves that file alone, and `--cached` reuses it only while `build/report.json` and the
+  unit's source are unchanged. Retail's verdict per site: per callee its out-of-line count (a callee without an
+  address counts 0 when retail calls no unidentified code); where our own compiled calls follow the trace's IL order,
+  retail's call sequence is embedded into our site tree (a site out of line retail expands borrows another
+  expansion's copy) and each site of a differing callee, with its ancestors, is printed in, out or "either" (several
+  embeddings fit: ambiguous, not guessed). The replay of the documented rule is checked against every verdict, budget
+  and share of the record first; if it disagrees, nothing else is printed. Then it scans own cost, each differing
+  callee's (and each expanded ancestor's) cost, free sites added or removed at each top-level position, units spent
+  before the first differing top-level site, and each expanded ancestor's nested share, for the values that give
+  retail's call sequence (order trusted) or counts; with no single window it samples pairs of them (dense near zero,
+  coarser further out), and with no pair it names two callees whose counts contradict, or a callee no budget change
+  reaches. The last line, `need:`, is what a card records (`inlinewant: <need>`). `--walls` runs every open function
+  whose wall is inline (about 15 s each: the compile, then the search, at most `--seconds`). Tests:
+  `tools/tests/test_inlinewant.py` on three recorded cases in `tools/tests/data/inlinewant_*.json`.
+- **`evidencefit`** (`tools/evidencefit.py <addr>... | --all [--wall W] [--min-score N] [--fit-only] [--top N]
+  [--limit N] [--brief] [--summary] [--similar] [--json F]`, `--as-of COMMIT <addr>...`, `--history DATE`,
+  `--refresh`; report only): for each open function, the need (each alternative that would give retail's code on its
+  own: `sites`, `spend`, `own`, `cost`, `share` from inlinewant's newest `--walls --json` file in `build/inlinewant/`,
+  else the card's last `inlinewant:` line; `callset` differences; `text` for an unquantified need: a pair or
+  contradiction, a MATCH-PENDING rule finding, a register or control-flow wall note), then the candidates. *Direct*
+  ones are tied to this function's bodies: retail calls X out of line here and nothing of ours has X (the source
+  doesn't name it, our code doesn't call it, our trace has no site of it); a nocall helper whose referents this body
+  holds; X called by the paired AnimOnly /Od body (a callee named by the map pair, or by od.json when its class is
+  one the function touches); X called by a sibling build's paired body (DamageTool by its COFF names, the other
+  builds through their pairs back to retail, skipped when retail and ours both call it here); with `--similar`, X
+  called by a matched look-alike. *Pool* ones are inline members (from every recorded trace, with their costs) of the
+  function's class and bases, the classes its calls and sites name and the classes its source names, kept only with
+  evidence: a retail copy (annotated header inline or symbols.txt), a site in a matched function's trace, the
+  Gamebryo 1.1.2 declaration, an AnimOnly /Od copy, DamageTool's names, a SWIG wrapper; `absent` ones are methods
+  DamageTool, Gamebryo or a SWIG accessor name that no class of ours declares. Fit, against the best alternative:
+  an inline adds a top-level site for `sites +1..3` (more sites than that is `unchecked`), a charged inline whose cost
+  lies in a `spend` window, a nocall helper for a negative `own` window, the callee itself for a `callset` need, an
+  overload of a `cost` callee whose cost lies in the window; `no` where the number can't (a free inline for `spend`,
+  any candidate for fewer sites or units); `unchecked` without a number. Absence of a copy proves nothing (an inline
+  every site expands leaves none). Verdicts per function: `fit-direct`, `fit-pool` (weak: an evidenced accessor of a
+  class the function touches, not tied to this body), `unchecked`, `none`. The open set takes about 20 s from the
+  caches (`--similar` about a minute more); it never compiles unless `--refresh` (which runs `inlinewant --walls
+  --cached` into `build/inlinewant/survey.json` first). `--history DATE` screens each function that reached MATCH
+  since DATE by calling a name its source didn't call when its lane started (the lane's base: the first `merge:`
+  commit before the card's lane tip), with that base's card and source, and says whether the new callee was a
+  candidate; the other inputs are today's, so a hit resting only on tree or copy evidence counts only when the name
+  existed in `src/` at the base. Tests: `tools/tests/test_evidencefit.py`.
 - **`sdkdebug`** (`tools/sdkdebug.py [--exe PATH] asserts [--file RE] [--expr RE]`, `files [--all] [--objects]`, `map
   [--json F]`, `fn <addr>`, `od [--unit RE]`, `cmp <addr> [--debug <addr>]`, `search <addr> | <unit> <symbol>
   [--file RE | --range LO HI] [--top N]`, `search --all-unpaired [--open-only] [--unit RE]`, `find <scratch.cpp>
-  [--flags F] [--only RE]`, `rtti [--prefix RE] [--all]`; `cmp`, `od`, `search` and `find` take `--no-mask-frame`): the BC SDK's `AnimOnly.exe` (`C:/Recomp/bcsdk-1.1/Tools/AnimOnly`, April 2001), a DEBUG
-  build of NetImmerse 3.1, read as evidence (never run, never copied; path from `--exe`, `STBC_ANIMONLY` or
-  `"animonly"` in `config/project.json`). `asserts` lists its 1231 `assert` sites (expression, `__FILE__` path, line,
+  [--flags F] [--only RE]`, `rtti [--prefix RE] [--all]`; `cmp`, `od`, `search` and `find` take `--no-mask-frame`): the BC SDK's `AnimOnly.exe` (`Tools/AnimOnly`, April 2001), a DEBUG
+  build of NetImmerse 3.1, read as evidence (never run, never copied; path from `--exe`, `STBC_ANIMONLY`,
+  `"animonly"` in `config/project.json`, else `"animonly"` in `config/local_paths.json`; `rtti` without `--exe`
+  reads `"mpe"` there). `asserts` lists its 1231 `assert` sites (expression, `__FILE__` path, line,
   containing function); `files` the runs of each original `.cpp` (`--objects` widens a run to its object, from the
   NiRTTI initializers on). `map` pairs AnimOnly's functions with retail's annotated ones (NiRTTI vtables slot by slot,
   CreateObject registrations, unique strings, then calls and definition order to a fixpoint; checked against the
@@ -426,13 +645,14 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   `MSYS_NO_PATHCONV=1` before passing `--flags "/Od ..."`.
 - **`sibling`** (`tools/sibling.py [--build B] [--path PATH] [--refresh]`, `fn <addr>`, `callsets [--open] [--min-score
   N] [--top N]`, `new`, `flips [--all]`, `open [--min-score N] [--top N] [--unit RE] [--strong] [--all]`, `syms [ADDR
-  ...] [--all]`): other builds of the same code read as siblings of retail. `--build` picks one: `demo`
+  ...] [--all]`, `objects [--unit RE] [--min N] [--json F]`): other builds of the same code read as siblings of retail. `--build` picks one: `demo`
   (`stbcdemo.exe`, 2002-02-09, the DEMO branch, same linker; the default), `mpe` (the SDK's
   `ModelPropertyEditor_s.exe`, February 2002: the TG framework, NetImmerse and its own SWIG App module, no symbols
   and no base relocations), `damagetool` (the SDK's `DamageTool.exe`, April 2001, with its COFF symbol table),
   `exporter` (the SDK's `STBCExporter.dlu`, March 2002, NetImmerse 3), or `all`. AnimOnly, the debug build, is
   `sdkdebug`'s. Each path is `--path` (the demo's also `--demo`), else `STBC_<BUILD>`, else `"siblings": {build:
-  path}` in `config/project.json` (the demo's also `"sibling"`), else the default under `C:/Recomp`; the images are
+  path}` in `config/project.json` (the demo's also `"sibling"`), else the build's key in `config/local_paths.json`
+  (`demo`, `v10`, `mpe`, `damagetool`, `exporter`; see `localpaths`); the images are
   only read, never run or copied into the tree. Every image is cut into functions the same way (entry point, code
   pointers in data and pushed as immediates, call targets, and the code after a `ret`/`jmp` that no earlier branch
   or jump table reaches; retail adds every annotated or listed address), hashed with relocated dwords and outside
@@ -444,8 +664,8 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   slot); then unique bytes, references at the same index in paired functions, vtable slots, unique strings, and
   link order between anchors. Once that settles, three passes find what the link order can't, and it settles
   again: `name` (DamageTool) pairs a `Class::Method` both sides give one function, DamageTool's classes renamed as
-  ours (`CLASS_RENAMES` in the tool, from the class comments: `BinaryVoxel` is `NiBinaryVoxelData`, its `Slice`
-  `VoxelSlice`, `Damage` `VisibleDamage`, `OBBForest` `OBBModel`, ...; completed by a class whose functions two or
+  ours (`CLASS_RENAMES` in the tool, from the class comments: `BinaryVoxel` is retail's `NiBinaryVoxelData`, its
+  nested `Slice`, `Dim3` and `Inside` with it; the other damage classes now carry DamageTool's names; completed by a class whose functions two or
   more pairs found without names put in one class of ours, printed as the cache's `renames`); `neighbour` pairs the
   unpaired callees and callers of a pair with its counterpart's, each the other's single most alike candidate;
   `refs` pairs a function whose bytes and code references (every one paired) are the same and unique on both sides,
@@ -477,6 +697,16 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   parameter types, `const`, return type, access, virtual/static, calling convention. DamageTool's linker folded
   identical bodies, so an address can carry several names; the closest to ours is shown, and a year of revisions
   lies between the builds, so a difference is a lead for retail's bytes to confirm, never a correction by itself.
+  `objects` (DamageTool only) reads the COFF table's grouping by original object: each `@comp.id` record starts one
+  object, its `.text` records (with their section lengths) are the object's code sections, and a DamageTool function
+  belongs to the object whose section holds its address. Per object with code it prints the sections, the units of
+  ours the paired retail functions are annotated in (`(headers)` for header inlines), the object's `_$E` numbers
+  and its file-local statics (storage class 3, type 0x20) with the retail function each pairs with. Two lists
+  follow: objects whose functions our tree spreads over several units, and units whose functions DamageTool keeps in
+  several objects. A unit needs `--min` functions (default 2) in an object to count in the lists: a single one is
+  usually a folded or inline copy the linker kept in another object. `--unit RE` keeps the objects with a unit
+  matching RE, `--json F` writes every row (with the pairs). The pairing is the one `syms` uses, so an object's
+  functions the pairing missed are absent; the lists are leads for where the original files lay, never proof.
   First run about two and a half minutes for all four (retail's cut, about 20 seconds, is shared in
   `build/sibling-retail.json`), then cached per sibling in `build/sibling-<build>.json` until its image,
   `build/report.json` or the tool itself changes (`open` about 3 seconds). The demo made the same inlining decisions nearly everywhere:
@@ -492,6 +722,24 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   and deleted afterwards; `src/` is never edited; k = 0 is checked against the unit's object in `build/obj` and a
   difference printed as a warning. About 5 to 20 seconds per function. A dummy declaration is never a fix: a count
   that lands in the window is a lead to the original's own declarations.
+- **`c2imm`** (`tools/c2imm.py <addr|scratch.cpp [function]> [--k K] [--top] [--probe extern|typedef] [--pair A/B]
+  [--measure] [--range LO HI] [--jobs N] [--pops] [--flags F]`, report only): the mechanism behind `ctxscan`'s windows
+  (docs/c2-backend.md, "Candidate ids and the declaration count"). It compiles the function's unit (a scratch copy with
+  k dummy declarations, placed as `ctxscan` places them) under `c2dbg` twice, at k and k + 1, and prints the immediate
+  table at the bucket walk (an immediate whose symbol number grew by one moves with the count), the free order, the
+  ids each web took, the tied pops, the frame list with its size/reference ties, and the predicted edges of the walk
+  for k .. k + 63 with the web pairs each edge swaps. `--pair A/B` prints the k at which web A's id is below web B's:
+  with the pair that decides the function, that is its exact window. `--measure` compiles every k (about 30 seconds
+  for a game unit) and prints where the walk, the ids, the pops, the frame list and the bytes really change, the exact
+  k and the pairs whose order flips only at byte edges. Scratch files: `--flags` (in Git Bash with
+  `MSYS_NO_PATHCONV=1`), the probes at the top of the file.
+- **`c2memo`** (`tools/c2memo.py <unit> | --source <file> [--flags "..."] [--force <addr|name substring>]`, `--all
+  [--jobs N]`): compiles under `c2dbg` with breakpoints at C2.DLL's jcc threading check (`0x1073CE83`) and memo
+  write (`0x1073CE98`) and prints each chain retarget: the function, its branch and label tuples, the memo it met,
+  `retarget` or `SKIP`, `first` and `same-shape` (the function's first check with the previous retarget's
+  branch-label distance). `--force` writes the function's own pair into the memo at its first check, recompiles and
+  says whether its bytes change; `--all` scans every unit in parallel and lists SKIPs and same-shape pairs. Objects go
+  to build/c2memo/. The mechanism: docs/c2-backend.md, "The threading memo and the path's length".
 - **`units`** (`tools/units.py [boundaries|scattered|order] [UNIT]`): unit boundaries read from retail addresses and
   the annotations, a unit's own `.cpp` definitions only. `boundaries`: a static-initialiser run with `<iostream>`
   quads (a call of `ios_base::Init::Init` or `_Winit::_Winit`) or a locale guard between two of a unit's functions,
@@ -501,26 +749,35 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   outside the longest ordered run listed, ranked by how many are open (docs/levers/walls.md, the EH-state entry;
   moving a definition only to move codegen is a fakematch).
 - **`cards`** (`tools/cards.py show|add|tag`): `add <addr> --by <model> --how "<what changed, what it showed>"
-  [--wall <class>] [--group <id>]`, committed with the work. `--wall compiler-state` records a wall proven bounded
+  [--wall <class>] [--group <id>]`, committed with the work. `add --rename` writes a naming lane's entry (kind
+  `rename`: the function's names changed and its score didn't; it refuses a moved score). A rename entry satisfies
+  the merge's card check, isn't counted among the tries, and `show` and the packet count such entries on one
+  closing line (`show --renames` prints them). `--wall compiler-state` records a wall proven bounded
   (several spellings A/B'd, retail's own sites contradicting each other). `--group` puts the function in a
   shared-wall group, a short slug naming one fix that would close or fail them together; `tag <addr>... --group <id>
   --by <model> --how "<why>"` does so without a try. `merge_lane.py check` stops on a changed open function without an
   entry.
 - **`merge_lane.py`**: `check` in a worker's slot runs everything the merge will (build, prune, regress, the lane's
-  [match] findings, the gate) and lists the lane's new PARKED, BUG and RULE-EXCEPTION notes, its removed MATCH-PENDING notes and every added line whose comment says `invented` (`(invented)` helpers, names, text), grouped by file and cut after 40 with a count; `merge <slot> -m "..."
-  [--accept <addr>...] [--allow-tooling]` rebases, gates, fast-forwards main, updates the baseline, cards and README counts, and
-  refreshes the Ghidra exports. The orchestrator reads every listed note before accepting.
+  [match] findings, the gate) and lists the lane's new PARKED, BUG, LINEAGE and RULE-EXCEPTION notes, its removed MATCH-PENDING notes and every added line whose comment says `invented` (`(invented)` helpers, names, text), grouped by file and cut after 40 with a count; `merge <slot> -m "..."
+  [--accept <addr>...] [--allow-tooling]` rebases, gates, fast-forwards main, builds main for its own report (a declaration-sensitive function may
+  compile differently at main's path), updates the baseline, cards and README counts, and refreshes the Ghidra
+  exports. Its subject must start with `merge: `, and an `--accept` address that lost nothing is a regression
+  (a mistyped or stale acceptance). A symbols.txt conflict is settled per name against the common ancestor: a
+  claim one side removed or moved while the other left it alone follows that side. The orchestrator reads every listed note before accepting.
   - **Declaration-sensitive flips.** `config/declaration_sensitive.txt` lists the functions ruled declaration-
     sensitive (address, name, allowed kinds: `frame/register`, `schedule`). For a listed function whose diff
     walls.py classes `register`, `build` and `match` store in its row (`"flip"`) whether the two disassemblies differ
-    only in registers and frame offsets (`frame/register`), or hold the same such instructions in another order
-    (`schedule`). `regress` accepts a listed function's lost match by itself when its source is unchanged and its
-    flip is a kind its line allows, on a `declaration-sensitive <addr> ...` line; anything else is still a
-    regression. `check` and `merge` print those under "declaration-sensitive flips accepted", write each one's card
+    only in registers and frame offsets (`frame/register`), or hold the same such instructions with one run of
+    them moved (`schedule`: one schedule shift; any other reordering is not a flip). `build` and `match` also store the function's byte state (`"state"`: a digest of its compiled bytes as
+    the comparison relocated them). `regress` accepts a listed function's lost match by itself when its source is
+    unchanged and its state is one its line records (`states=<hash>[,<hash>]`), on a `declaration-sensitive <addr> ...`
+    line; in any other state the loss is a regression, named on a `new state` line, that goes to the user.
+    `python tools/decomp.py sensitive` prints each listed function's status, kind and state in the last build and
+    whether the state is recorded. `check` and `merge` print those under "declaration-sensitive flips accepted", write each one's card
     entry (once per lane) and commit the cards. The summary of `build`, `match` and `gate` prints the listed
     functions' state on a line of its own (`declaration-sensitive (listed): N of M matched`); the headline counts them
     as it counts every function, and the line is there to explain the headline's jitter. Only the user adds a
-    function to the list. The merge judges a lane with main's tools, flags and baseline: after the rebase it stops when the lane changes `config/baseline.json` (only the merge writes it), leaves ignored files under `tools/` other than the compiler junction and bytecode caches, or changes `tools/` or `config/project.json` without `--allow-tooling`, which the orchestrator passes only after reviewing that diff (a lane that needs a per-unit flag is such a case). `check` warns the worker of the same.
+    function to the list. The merge judges a lane with main's tools, flags and baseline: after the rebase it stops when the lane changes `config/baseline.json` (only the merge writes it), leaves ignored files under `tools/` other than the compiler junction and bytecode caches, or changes what judges it (`tools/`, `config/project.json`, `upstream/`, `config/declaration_sensitive.txt`, `.claude/`, `AGENTS.md`, `docs/rulings.md`) without `--allow-tooling`, which the orchestrator passes only after reviewing that diff (a lane that needs a per-unit flag is such a case). `check` warns the worker of the same, and stops, after its gate, when regress finds a regression. Both echo regress's `pending` lines (a counted match that became MATCH-PENDING) and `dip` lines, list the added `BUG`, `LINEAGE`, `RULE-EXCEPTION`, `ORIGINAL-ASM`, `PATCHED` and `volatile:` notes, and say how many lines the lane added to and removed from `config/symbols.txt`, `config/vtables.txt` and `config/exceptions.md`; `merge` stops, like `check`, on an open function changed without a card entry.
 - **`comdat`** (`tools/comdat.py <unit> [lo hi]`): candidate `@unit` annotations with their decorated names;
   `layout <unit> [lo hi]` lists the unit's code sections in link order and fits them against retail (relocation
   targets checked); `order <unit> [--all] [--statics] [--search]` reads the unit's code sections in object order with
@@ -537,11 +794,71 @@ The options and procedures behind `AGENTS.md`'s adapter table.
 - **`annotate-inlines`** (`tools/annotate_inlines.py [--apply]`): `--apply` annotates claimed functions whose body is
   already inline in their class header, drops their claims, builds, keeps what matches and commits it (no model).
   Run it whenever new claims land in `config/symbols.txt`, before planning lanes.
-- There is no permuter: spellings are tried by hand with `trial`, after `c2trace` has said what the deciding site
-  needs (the `c2-residue` skill).
+- **`permute`** (`tools/permute.py <addr> [<addr> ...] [--minutes M] [--beam N] [--depth D] [--jobs N] [--list]
+  [--write DIR] [--mode auto|full] [--no-witness] [--json FILE]`, and `--group G` / `--shared HEADER[:NAME]` for a
+  shared header definition): a permuter restricted to rewrites a programmer could have typed (user's ruling,
+  2026-11-23). **v2** narrows the search in four ways before it compiles anything:
+  - *the diagnosis* (`tools/permute_guide.py <addr>` prints it alone): the wall class from the report, then for the
+    register class c2order's first divergence, picks a mode and its focus. `schedule` (a reorder window: the source
+    lines of the nodes c2order names, for either verdict), `operands` (x87 or base/index swap: the first differing
+    instruction's line, and the variables on it, whose first-reference order numbers their symbols), `register`
+    (`c2trace --why-retail`'s pop-order candidates and the lines of the changes worth each gap), `site` (any other first
+    divergence: its line and variables), `inline` (the call multiset differs: only rewrites that can move the own IL
+    cost, i.e. not a comparison's sides, a commuted operand, `++i` for `i++` or a moved plain declaration, and swaps or
+    inverted `if`s that reorder a call), `control-flow` (rewrites that change branches, and swaps of statements that
+    hold one). A rewrite is compiled only when it touches the focus (its replaced or written lines, a moved statement
+    by both places) or, for `operands`/`site`, changes the focus variables' first-reference order; a chain's own new
+    lines join its focus. A focus that admits nothing falls back to v1's set (`full`, also `--mode full`), and the
+    first line names the mode, its reason and the counts cut;
+  - *witnesses* (`tools/permute_witness.py <addr> variant.cpp ...` alone) for every exact candidate: a NetImmerse
+    function with an AnimOnly pair is compiled at /Od, base and candidate, and a candidate that reads AnimOnly's copy
+    worse than the base (`sdkdebug cmp`'s masked ratio) is refuted; a sibling build (demo, 1.0, DamageTool, MPE) whose
+    paired copy is the base's code and not retail's refutes it too (that build compiled the base's spelling into ours'
+    code: the difference is outside the text). Refuted candidates are printed and the search goes on. The first check
+    after a `build` or `match` re-pairs the siblings (`sibling.py` caches against build/report.json): minutes, once;
+  - *habits*: `tools/habits.py`'s per-module counts (cached in build/permute/habits.json) give each rewrite a log
+    prior toward or away from the module's spelling; candidates compile in prior order and equal scores rank by it;
+  - *internal consistency*: a variant that makes one of several parallel constructs the function spells alike (loop
+    conditions' variable side, a constant's side, pointer tests, increments, compound assignments) differ from the
+    rest is rejected before compiling (CameraMode::ReadFromStream's lone `0 <= i`, ruled MATCH-PENDING 2026-11-23).
+  `--group G` (`tools/permute_group.py`) takes a card group's members (or the addresses given) and the headers its
+  cards name (or `--shared`), and permutes each definition of those headers that two members call, once: every
+  variant compiles in each member unit (the preprocessed unit with the header's lines replaced; a scratch header for
+  a `/YX` unit), scored on every member and on the units' other matched functions that call it, and counts only if
+  no member drops; they rank by the group's total. Pruning variants by equal IL (`c2il`) before compiling was
+  measured and not adopted: a front-end-only capture costs 0.31 s against 0.41 s for the whole trial compile, so it
+  pays only above 75% IL-identical variants, which the rewrites never reach. It
+  parses the function's definition from `src/` with a token-level statement parser of its own (the function's text
+  only, so VC6's dialect never stops it; a body with a preprocessor line or a braceless `__asm` is refused) and
+  generates variants from these rewrites, each meaning-preserving: early exit (`if ( c ) { body }` ending a void
+  function's or a loop's block against `if ( !c ) { return; }` / `continue;` and the body), dropping or adding an
+  `else` after a branch that ends in a jump, inverting an `if`/`else`, merging or splitting nested `if`s (`&&`),
+  swapping two adjacent independent statements, moving a declaration without initialiser (to its first use, to its
+  block's top, into or out of the nested block that holds every use, when the first use there assigns it), splitting
+  or joining a scalar's declaration and initialisation, `for` against `while` (no `continue` in the body), a
+  comparison's sides, `p != NULL` / `x != 0` against the implicit test (the reverse only for a pointer local), `x = x
+  + e` against `x += e`, `i++` against `++i` as a statement, a commutative operator's operands as a whole right-hand
+  side, `x = c ? a : b` / `return c ? a : b` against `if`/`else`, and a `for`'s loop variable declared in its init against before the loop. Nothing else: no new local, cast, `volatile`,
+  dummy statement or helper, and only the parentheses the grammar needs. **Independence**: neither statement writes a
+  local the other reads or writes, neither declares a name the other mentions, neither is a jump, label, `__asm` or
+  `try`, and no memory one writes may be memory the other touches. Memory is keyed by the member or object a location
+  belongs to (the name after an access path's last `->`, else its base: `p->box.min` is `box`, `pt.x` the class-typed
+  local `pt`, an unqualified member or global its own name); two different names never alias (unions aside), and a
+  call, `new`/`delete`, `*p`, a subscript, an address-taken local's store and a class object's declaration (its
+  constructor) are ANY, which conflicts with every access. The search compiles every single rewrite (breadth), then
+  carries the best `--beam` (default 8) results with distinct code, and a spread of half as many neutral ones (the base's code: a rewrite can matter only in combination, through a symbol's number or the input order), into the next level and applies every rewrite to
+  each, for `--depth` (default 3) levels or `--minutes` (default 10); it stops after a level that found an exact one
+  and prints every exact chain with its diff, else the five best. Compiles go through `trial`'s machinery (the
+  preprocessed unit, the unit's flags, 16 in parallel): 400 to 900 a minute for a game unit, about 30 for a `/YX`
+  unit, which compiles from the source. `--list` prints the single rewrites without compiling. An exact variant is a
+  clue like any trial's: make the change in `src/`, confirm it with `decomp.py match`, and count it only when it passes
+  the [match] rules and the reader test. Tests: `tools/tests/test_permute.py`. Read `c2trace` first where it says
+  what the deciding site needs (the `c2-residue` skill): a statement order the scheduler ties on, a symbol numbered
+  earlier or later.
 - **`trace`** (`tools/trace.py targets`, then `run` while the user plays, then `report` into
   `build/runtime/report.txt`; Frida, `pip install frida`): the class of `this`, the callers and the argument classes
-  of unidentified functions in the running game. Leads to check against the disassembly, not evidence on their own:
+  of unidentified functions in the running game (the game: `--game`, else `"game"` in `config/project.json`, else in
+  `config/local_paths.json`). Leads to check against the disassembly, not evidence on their own:
   a `this` seen in a derived class names the owner only up to the common base.
 - **`linkcheck`** (`tools/linkcheck.py [--top N] [--all]`, after `build`): a link dry-run over build/obj with
   tools/coff.py, no exe produced. It counts duplicate definitions (an external defined, not as a COMDAT or common
@@ -579,6 +896,35 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   Unresolved: linkcheck's count (the same weak-external, variant and import rules), except that a name an
   annotation gives but no object defines counts here, where linkcheck lists it on a line of its own. Not measured:
   COMDAT selection and folding, padding between objects, imports, resources.
+- **`sourcelink`** (`tools/sourcelink.py [--no-build] [--require-clean] [--install DIR] [--run SECONDS] [--original]`; a build, then about 20 s of LINK): the source link. The flags come from retail's PE header (subsystem Windows 4.00, base 0x400000, 4 KB alignment, relocations kept, entry WinMainCRTStartup, /DEBUG with a PDB plus an explicit /OPT:REF, /NODEFAULTLIB:LIBC since the CRT is the multithreaded one); the module docstring gives the evidence for each. Objects are every unit `decomp.py` compiles but crt/crt0 (the console variant wincrt0.c includes), in retail's object order: LINK runs `.CRT$XCU` initialisers in object order, and the game's global pools, registries and TGObject IDs (a save names objects by ID) depend on it. The units with an annotated initialiser in retail's table (_cinit's `_initterm( 0x8BB000, 0x8D84D0 )`) come in the order its entries first name them; every other unit sits at the lowest retail address of the functions annotated in its own source file (a header's inline or template annotation bound to the unit doesn't count: retail kept that COMDAT where the first object emitting it sits). What the tree lacks comes from libraries, never from src/: LIBCMT (the ORIGINAL-ASM routines and unwritten CRT functions), VC6's system import libraries, import libraries generated from retail's import table for mss32, binkw32 and DINPUT's DirectInputCreateEx (each short import's name type patched so the imported name is retail's), and an object compiled from the tree's own DEFINE_GUID lines for the DirectX 7 GUIDs VC6's dxguid.lib lacks. Everything it writes is under build/link/ (ignored; never committed: executables, the game copy, retail's names). `--install DIR` copies an installed game's data into build/link/game/ once (windowed, its Game Path on the copy; the install is only read). After LINK, retail's binary patches (the `PATCHED` functions: the 1.1 disc-check crack) are written into the linked exe from retail's bytes outside the relocation fields, as the patch was applied to the original's build, so the game doesn't ask for the CD; the source stays the original, and `--original` leaves them out. With them, the 0x4F bytes CDCheckWindow::RunCheck reads at file offset 0x2D0 of the program (zeros fail the check; retail 1.1 passes because its longer DOS stub and five section headers reach there) are copied from retail into our header padding, which the loader never reads. `--run` starts the exe there under `crashprobe` (below), pressing Escape at 12, 18, 24 and 30 seconds.
+  Every link records its source: the commit (`git rev-parse HEAD`), the paths under `src/`, `config/` and `tools/`
+  with uncommitted changes (untracked files included), the time and whether the objects were built for this link
+  (`"built": false` with `--no-build`) go to `build/link/source.json` and, beside the copied exe,
+  `build/link/game/source.json`. The last line printed (also appended to `link.log`) is `linked from <rev> (clean)`,
+  or `linked from <rev> + N uncommitted file(s): ...` framed in asterisks: a playtest of a dirty link tests code no
+  commit holds. Linking a dirty tree is allowed (fixes are tried before they are committed); `--require-clean`
+  refuses to link while `src/` or `config/` has uncommitted changes (`tools/` only is listed, not refused).
+- **`crashprobe`** (`tools/crashprobe.py [EXE] [--cwd DIR] [--seconds N] [--map MAP] [--max N] [--esc T ...]
+  [--shot T ...] [--shot-dir DIR] [--load SAVE [--load-at T]] [--lose T ...] [--cover [FILE]]`; Frida, as `trace`):
+  spawns EXE (default `build/link/game/stbc_source.exe`) in DIR (default the exe's folder) and stops it after N
+  seconds (default 20), killed by its PID. Each exception (at most `--max`, default 8) is printed with its type,
+  address, registers, the faulting function from MAP (default `build/link/stbc.map`) and a fuzzy backtrace, then
+  passed on to the program's own handlers; every OutputDebugString line is printed. Input and screenshots touch only
+  the spawned process (the machine may be running another game): `--esc` posts Escape to its own windows and appends
+  it to its DirectInput keyboard buffer, `--shot` saves PrintWindow of its own window as `shot_<seconds>.png` in
+  `--shot-dir` (default `build/link`). `--load SAVE [--load-at T]` loads a save game (`saves/C-E1M3-Gaunt.BCS`, from
+  the game's folder) with no input: at T seconds (default 20) the agent hands the name to
+  UtopiaModule::SetLoadFromFileName from inside ProcessLoadFromFile's own call, on the game thread, as the load
+  dialog does. `--lose T ...` makes DDFramebuffer::IsLost answer true from each time on, as after Alt-Tab, until
+  NiD3DRender::LostSurfaceRestore has run once: the renderer's lost-surface restore is exercised. `--cover [FILE]`
+  counts the calls of every function not yet matched under the rules (DIFF, and exact ones a [match] rule holds back;
+  from build/report.json, placed by the link map) and writes them to `build/link/coverage.json` (or FILE) with the
+  top 25 printed: which open functions a play session runs, and how often (a hot function stops being counted at
+  1,000,000). When EXE is retail's own image (its SHA-1 is `orig/stbc.exe.sha1`'s) the link map names nothing in
+  it: `--load` hooks the two load functions at their annotated retail addresses, exceptions are named only against
+  an explicit `--map`, and `--cover` is refused. A crash in a matched function usually means memory a non-exact
+  function corrupted earlier: trace the pool or object it read (a Frida hook on the allocator recording each
+  allocation's callers names the last writer) and compare the culprit's retail code, as `behave` does.
 - **`layoutcheck`** (`tools/layoutcheck.py [--class C] [--check member|size|vtable] [--weak] [--top N] [--json FILE]
   [--fresh]`, after `build`; about 30 s warm): our class layouts against what retail's code does with them, to find
   wrong types in the headers. Our side is the compiler's: `ghidra/export_types.py`'s `/Z7` build into build/types/
@@ -625,6 +971,27 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   define them (one class, two definitions; a `<windows.h>` A/W macro renaming a virtual is the usual cause), for
   every polymorphic class. Out of scope: secondary vtables of multiple inheritance (only the vtable at offset 0,
   `??_7C@@6B<base>@@@`, is checked) and classes with virtual bases. A report only.
+- **`c2keys`** (`tools/c2keys.py <0xADDR|unit|scratch.cpp> [name] [--flip S<n>[,S<m>]] [--site TEXT] [--stream
+  [--full]] [--all-sites] [--retail] [--variant FILE] [--flags "..."] [--header-override H=F]`): compiles the unit
+  under `c2dbg` with breakpoints on the back end's symbol allocator (SymInit `0x1071B9B0`, SymAlloc `0x107017EB`,
+  SymAllocPool `0x107079C3`, SymFree `0x10706247`, SymMakeUserVar `0x1071DB20`, SymMakeEquiv `0x10703BA0`), the inline
+  driver's copy and return and the commutative sort's comparator, and prints per traced function: the counts by
+  class, `replay: N of N keys reproduced` (the allocator model of `docs/c2-backend.md`, "The symbol keys", run over
+  the recorded allocations and frees; a miss names the first symbol), `hash: N of M` (each stored weight recomputed
+  from the keys), then each sorted comparison whose two weights share height and size (the ones keys decide; all with
+  `--all-sites`, those containing TEXT with `--site`), heavier first, with every leaf's key traced to its creation
+  (class, name, phase). `--stream` prints the allocations of the reader and the expansions (and the optimiser's that a
+  site reads; all with `--full`) and the splice frees. `--flip` searches the single edits that reverse every named
+  site at once: 1-4 more frame or temp allocations at each named allocation or expansion start before the sites
+  (and 1-4 more value-numbering temporaries before each of the optimiser's, when a site's leaf is one)
+  (runs of points with the same effect as one line), one named symbol fewer, a site's own local first referenced at
+  an earlier point (never before the reader's parameters); each is replayed and the other key-decided sites it
+  flips are listed. A site whose operands differ in height or size is reported as not movable by keys. `--retail`
+  lists ours' `fld A; fop B` against retail's `fld B; fop A` with our source line (`c2order`'s listings).
+  `--variant FILE` (an address target) compiles a copy of the unit, in `build/c2trace/variant/`, with the function's
+  definition replaced by the file's (as `trial.py` takes one), so a spelling's keys are read without touching `src/`.
+  About 5-60 s a function. Tests: `tools/tests/test_c2keys.py` (the model, and live scratch compiles: every key
+  replayed, the reader's order, the splice reuse, and an inserted local's predicted keys against a compile of it).
 - **`c2dbg`** (`tools/c2dbg.py <unit> | --source <file> [--flags "..."]`, then `--bp <addr> [--args N] [--regs
   ecx,edx] [--ret] [--max-hits N] [--stop-after N]`, `--where`, `--function <substring>`, `--warnings`,
   `--functions`, `--cl-output`, `--undecorate`): a debugger harness over the Win32 debug API that compiles one unit
@@ -641,6 +1008,78 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   layout), `arg(i)` and `on_return(cb)`; the module docstring has the contract. Child processes are followed, and the
   compiler is terminated when a handler raises or the run is interrupted. In Git Bash, set `MSYS_NO_PATHCONV=1` so
   `--flags "/O2"` isn't rewritten as a path.
+- **`behave`** (`tools/behave.py <addr>... | --all [--wall W] [--trials N] [--seed S] [--budget B] [--fpcw CW]
+  [--json F] [-v] | --matched N | --mutate N`): a differential behaviour checker (user's ruling of 2026-11-27,
+  `docs/rulings.md` "Process"). Needs the `unicorn` package (2.1.4: `python -m pip install unicorn` into the tools'
+  Python 3.10; `numpy` and `capstone` are already there). Retail's image is mapped at its base with its initial
+  sections; ours is the function's bytes from its object, relocated by `decomp.py`'s own `Resolver.relocate` (the
+  agreeing sites trusted as in the compare), placed in a scratch region with its relative calls and own jump tables
+  rebased. A referent of ours that has no address takes a retail copy with the same bytes when it is a string
+  literal or a float constant, else a poison address: a run that touches, stores, passes or returns it is
+  inconclusive, never a difference. Each of N trials (default 24) gives both runs the same registers, `this`, 16
+  stack argument dwords and memory: a 1 MB heap that random pointers point into, the allocator's blocks and .bss
+  (zero in even trials, seeded in odd ones) are refilled per trial, any other page is mapped on first touch with
+  seeded content, and in a quarter of the trials the low 64 KB reads as memory instead of faulting (so a chain
+  through a NULL field goes on the same way in both). Values come from a structured mix (0, 1, -1, small integers,
+  powers of two, heap pointers, float bit patterns) and from the constants the two codes compare against. Every call
+  is a boundary: recorded (target; `this` only for a thiscall: a member by its decorated name, or an indirect call
+  whose site sets ecx just before it and isn't `call [ecx+N]` (a COM vtable), `call [esp+N]` or followed by `add
+  esp` (a __cdecl pointer); the stack arguments, each at the declared width of the callee's parameter, so a bool or
+  short compares its low bits only; the memory changed since the previous call) and answered by a stub with values
+  drawn from (trial, callee, how many times it was called before), so a call one side makes and the other doesn't
+  shifts no later answer; st0 for a float return (the callee's name, its code, or the caller's use of st0). These
+  run for real, at any depth: an annotated function a header defines (an inline or template member, which one
+  compilation may expand where the other calls it), a leaf callee up to 256 bytes (a constructor, a copy, an
+  operator=, an accessor: a stub wouldn't write its object), the callees the two call sets disagree on, and the
+  CRT's pure helpers (and what they call); operator new/malloc are a bump allocator. A stub pops what retail's
+  callee pops (its `ret N`), an import's `@N`, or for a virtual call what the pushes before it estimate; a run whose
+  esp or callee-saved registers come back wrong is rerun with the other candidates. A stub fills an out-parameter or
+  a returned class's buffer it is passed when the callee's signature says what it points to (the primitives, the
+  math classes of `VALUE_SIZES` and `NiPointer`; a C callee's prototype is read from its definition); a stack byte
+  nothing wrote reads 0 on both sides (the frames differ). A difference after a call that was passed a stack pointer
+  the stub couldn't fill is `differs?`: the two frames may hold different stale bytes there. Compared per trial: the
+  outcome (ok, fault, budget), the calls in order, the memory state at each call and at the end outside the stack,
+  esp and the callee-saved registers, and the return as the function's type reads it (al for bool, st0 for float).
+  Float values written by an x87 store, passed as such or returned in st0 also match within relative 1e-4 (float) or
+  1e-9 (double), and as an overflow when both are beyond 1e15 or one side is an infinity or a NaN (a spill to
+  float32 rounds or overflows where an 80-bit register doesn't): such a trial is `same~` and the function
+  `equivalent~`. When both runs fault or run out of budget only the calls up to there are compared; when one side
+  runs out of budget and the other doesn't, the side that ran out runs again with four times the budget, and if it
+  still runs out both are compared as out of budget (an inline loop one side expands costs blocks the other side's
+  stub doesn't; a loop that never ends on one side only is then missed). Two copies of one string literal passed as
+  arguments compare equal, and in the trials where the low 64 KB reads as memory its stores aren't compared (two
+  NULL objects' fields alias there). The FPU runs at control word 0x027F. `--budget` is in basic blocks (default
+  10000). `--matched N` runs N exact functions (ours = retail's bytes: any `differs` there is the tool's bug);
+  `--mutate N` flips the first branches and changes the first immediates of N exact functions, and each mutant
+  should differ (one on an unreached path or in the stack can't). What it doesn't see: a callee's own behaviour,
+  reads, the order of stores between two calls, and paths the inputs don't reach; each function's `reached` gives
+  the share of each side's bytes the trials executed. Most functions take under a second; loops that run to the
+  budget and the stack search cost more: `--all` (530 functions, 24 trials) takes about 35 minutes, `--matched 400`
+  about 2. Code addresses inside the function compare as one value (`self`), and a compiler constant (string
+  literal, float) goes where retail holds its bytes: the tree's address for it (`decide_copies`) when retail's bytes
+  are there, else the first copy with those bytes, also at a site whose instruction agrees with retail's but pushes
+  another referent.
+- **`replay`** (`tools/replay.py capture ... | run ...`; its docstring has the design): `behave` on real inputs. `capture`
+  spawns build/link/game/stbc_source.exe under Frida as `crashprobe` does (its exception and OutputDebugString report,
+  keys only through its own windows and DirectInput buffer (`--esc`, `--key T:DIK`), `--shot`, `--load SAVE` as
+  `crashprobe --load`, killed by its PID) and hooks every open function (crashprobe's cover set), plus `--matched N` exact
+  ones as the false-positive check, or only `--functions`. A call whose ordinal is on the schedule (1st, 2nd, 5th, 20th,
+  100th; `--per`, `--schedule`) blocks the game thread at entry while this process runs both sides in behave's emulator on
+  the live memory, each page read from the process when Unicorn first faults on it (those pages are the capture: exact
+  and bounded); retail's .data/.bss pages are retail's initial bytes with every datum both sides name replaced by our live
+  one. From the 2nd call on (`--follow-first` for the 1st: startup calls ran for seconds under Stalker and an abandoned
+  one broke the game), the live call is then followed by Stalker with callouts only at its own call sites, recording each
+  callee's target and eax/edx; at its return the two sides run again with the stubs answering those returns, reading the
+  pages that reaches (after the call). The emulator's regions move into a block the agent reserves in the game
+  (`behave.set_regions`). Pointers into our image (in pages, registers, arguments and returns) are translated to retail's
+  by the link map's symbol and the tree's address for the same name; a value inside a function, a string literal's or
+  float constant's bytes, and a symbol without a retail address are left alone. `run` replays a capture (build/replay/
+  capture.pkl.gz by default) through `behave.Checker` (`--seeded`: behave's seeded stub answers instead of the recorded
+  ones) and writes build/replay/result.json; a call whose replay reads a page the capture didn't is inconclusive ("page
+  not captured": our code changed its path since). Not recorded: a callee's writes (out-parameters, the object a
+  stubbed constructor builds) and float returns; a float a function copies with `mov` after an x87 store is compared
+  exactly. Captures hold memory derived from retail: they stay under build/ and are never committed. A capture may end
+  early when D3D's windowed front buffer can't be created (seen while another game ran fullscreen): rerun it.
 - **Import claims**: `build`, `match` and the gate check every `__imp_` entry of `config/symbols.txt` against the
   image's import table, and report a slot that imports another name as a `DATA:` problem.
 

@@ -168,6 +168,11 @@ called, inside `C::C` defined after `inline_depth()` it is expanded).
 
 ### Validation
 
+- The rules above are complete for every function traced so far: `tools/inlinewant.py` replays a function's recorded
+  trace under them (charge, total, the share `left / sites not yet visited`, late rejections charged, static
+  rejections uncharged) and compares each site's verdict, budget left and nested share with what the compiler
+  printed; over all the open functions whose wall is classed inline (144 at the time of the check, 300 to 1,000 sites
+  each in the largest) every value agreed. A disagreement it prints is a case for this section.
 - MetaNebula::CreateExterior (0x59A2C0): ours expands the last `~NiPointer<NiVertexColorProperty>`'s DecRefCount
   (nested budget 68, cost 66), retail calls it. Retail's nested budget there was below 66: three or more budget
   units more were spent before that site in retail, or one site fewer remained (a smaller divisor makes the last
@@ -181,6 +186,14 @@ called, inside `C::C` defined after `inline_depth()` it is expanded).
   or an argument mismatch, so those are depth limits: an `inline_depth` lower than ours in effect where the
   NetImmerse inline functions holding those sites were defined, or a different IL shape (the site not being a direct
   call).
+- No rule keeps a destructor out of line at a scope exit or a `return`: a free destructor there is expanded like any
+  free site, and the late checks after the copy (0x107187DF on) leave it alone. They test the copy's flag word (+0x34,
+  set while its IL is read in `sub_1071BA73`): bits 0x18000 (the `___$ReturnUdt` name loop, freeing at 0x10718418),
+  bit 0 while the global `0x107AC058` is set (1 in every game compile probed; then `sub_1077FB17` scans the copy's
+  0x191 nodes, freeing at 0x10793F40 via 0x10793F5F), and, while it is clear, a callee whose +0x73 word is 0 with bit
+  0x200000 of the copy's +0x18. A probe at 0x107187DF reads +0x34 = 0
+  for every site of TGUIObject::GetCommonAncestor, its ~NiTList copies included. Retail's out-of-line call there is
+  RemoveAll, rejected on its nested share (`docs/levers/inline.md`, "A free destructor that retail calls out of line").
 - Register roles (BaseObjectClass::SetName, 0x4315C0): `--regs` gives `this` to ebx (priority 82, only callee-saved
   registers allowed: live across calls), the string argument to esi, as in retail.
 
@@ -201,12 +214,27 @@ called, inside `C::C` defined after `inline_depth()` it is expanded).
   behind several candidates: each inlined copy of a callee's local and each web of a variable is its own candidate
   (`database` three times in BaseObjectClass::SetName).
 - **Priority** (`sub_10724B25`, per basic block `b`): `w(b)` is 1, or `1 << (block +0x6E)` (the loop nesting) when
-  bit 23 of the optimisation word (`0x107AC0B4`) is set, as it is under `/O2`; `K(b)` = number of candidates live
-  in `b` (a popcount of the live set) plus the ones referenced in `b`. A candidate referenced in `b` gains
-  `w * K * (its reference costs in b)`; one live through `b` without a reference loses `w * K`. The spill cost +0x3C
-  is the same sum without `K`. A reference's cost comes from `sub_107254DC` / `sub_10725751` (2 for a variable
-  reference, less for constants). VC5 agrees (its weights 1/4/8 are `1 << depth` read differently: VC6 shifts by the
-  block's stored depth).
+  bit 23 of the optimisation word (`0x107AC0B4`) is set, as it is under `/O2`; `K(b)` is the number of candidates
+  referenced in `b` (`0x10724C32`: a popcount of the block's referenced set, plus its list of referenced candidates
+  not yet given a register, plus the live ones with a reference; read against SetFloatVarEvent::SetName, whose blocks
+  give K = 3, 2, 3, 2, 4 for 3, 2, 3, 2, 4 referenced candidates, the live-only ones not counted). At the end of the
+  block a referenced candidate gains `w * K * (its reference costs in b)` (+0x18, summed per reference; reset to 0) at
+  `0x1072540E` / `0x1072542D`, and one live through `b` without a reference loses `w * K` at `0x1072545B`. The spill
+  cost +0x3C is the same sum without `K`. A reference's cost comes from `sub_107254DC` / `sub_10725751` (2 for a
+  variable reference, 0 for many constant ones; `this` read from its home slot costs 0 too). VC5 agrees (its weights
+  1/4/8 are `1 << depth` read differently: VC6 shifts by the block's stored depth). So a candidate's priority moves in
+  steps of `w * K`: one more reference in a block where it is referenced adds `2wK`; in a block it only crosses,
+  `2wK + wK` and K grows; a block it crosses without a reference costs `wK`; one more candidate referenced in a block
+  moves the difference of two candidates by `w * (factor of one - factor of the other)`, a factor being the
+  candidate's reference costs there, -1 when it only crosses the block, 0 when it is absent. A single-use local that
+  holds a call's result or a strlen across a block is such a candidate (SetName's `length`: +2 to the argument over
+  `this`).
+- **Passes.** The driver runs `sub_10724B25` again (`0x1072FD62`, looping from `0x1072FDE4`) when a popped candidate
+  went to memory (`sub_10732001` returns non-null); the candidates not yet popped are prioritised afresh over the
+  blocks that remain, so a candidate popped in a later pass was ordered against the earlier pops by its priority in
+  the earlier pass. The driver's two calls return at `0x1072FC35` and `0x1072FD67`, before the sort (`sub_1072158F`).
+- **Lines.** A tuple's +0x10 is its source line counted from the function's definition line (1); block +0x1C is its
+  first tuple, +0x20 the end marker, tuples linked through +0.
 - **Order** (`sub_10731D21`): the worklist is sorted by priority, then by +0x40, both descending; a new candidate is
   inserted before equal ones. VC5 agrees.
 - **Drop**: a popped candidate whose spill cost is below 1 stays in memory (`sub_10732001`, at 0x1072FDC7).
@@ -223,7 +251,7 @@ called, inside `C::C` defined after `inline_depth()` it is expanded).
   so the others move to ebp, esi or edi and the byte value gets ebx even when it has the lowest priority. Scratch A/B
   (four ints and one value live across calls, the value's spill cost 4): as `char` it is allowed only ebx and gets it,
   the ints showing `ebx:400` and the third int going to ebp; as `int` the third int takes ebx and the value ebp.
-  Retail shows it in PhysicsObjectClass::VirtualSlot73 (`unsigned char flags` in ebx across the stream calls,
+  Retail shows it in PhysicsObjectClass::ReadUpdateMessage (`unsigned char flags` in ebx across the stream calls,
   `framemap`). Not live across a call, a byte value has eax, ecx, edx and ebx (TGNetwork::SendMessages's `first`).
 - **Constants compete like locals.** Each constant value used as an operand (a stored 0, -1 or 7, a float's bits) is
   one candidate (`const #N`) in the same sorted worklist as the variables, its priority from the same per-block sum
@@ -234,11 +262,215 @@ called, inside `C::C` defined after `inline_depth()` it is expanded).
   against 0 joined the same candidate (7 references, priority 16, against 5 and 24 for -1, whose tests' 0 was a
   candidate of its own at -1). The `framemap` tables of the packets show `constant 0` in ebx, ebp or edi in many
   matched and open functions (PhaserGraphic::Start's ebx, VirtualSlot73's ebp).
+- **A constant's register is kept only when its spill cost pays for it.** A constant with spill 0 or less goes to
+  memory at the pop ("Drop"). One that pops with a register is still compiled with immediates when that register
+  is callee-saved, no other candidate is given it, and its spill is below 3: the push and pop it would add cost 2
+  (scratch A/Bs, stores of 0 separated by calls, one block: spill 1 and 2 print `-> edi` in `--regs` yet compile to
+  `mov [m], 0`; spill 3 compiles to `xor edi, edi` and register stores; the same spill 1 sharing edi with a loop
+  counter compiles to the register). A scratch register needs spill 1. For the zero constant the spill counts
+  1 per store of 0 to memory less the load (2 in an all-dword web, 1 when a float `0.0f` or byte `false` use is in
+  the web); compares, tests, pushed zeros and a counter's `= 0` add nothing, a float local's `= 0.0f` store isn't
+  a reference, and a compare of a call's result isn't one either. The count is taken before the cross-jump folds
+  identical tails: a store of 0 written in two branches that the code merges into one block counts twice
+  (EngRepairPane::HandleSetPlayer, TGNetwork::QueueReceivedMessage: exact by trial). Read against `sub_10725751` (a constant's
+  reference cost is 0 or 1 by the tuple's operand kinds) only in outline: the costs above are measured, not traced.
+  Source terms that pay: docs/levers/locals.md, "the zero register".
 
-### Temporaries (regasg.c, `sub_10767FA8` / `sub_10768205`)
+### Forcing a register
 
-Expression temporaries use the writable copy of the same order table at `0x107ADFF4` (`0x1079D710` points at it,
-set in `sub_107336F4`); the rotating-pointer rule byte-tactics describes for VC5 was not re-read for VC6.
+`c2trace --force NAME[#K]=REG` and `--force-retail` (`tools/c2regs.py`) answer "would the global allocator's choice
+alone close this function?" by giving a candidate the register retail uses and letting C2 compile the rest. Read
+from C2.DLL (disassembly of the 8966 image):
+
+- **The pop.** At `0x1072FDEA` the driver unlinks the head of the worklist (`0x1079D864`, linked through +0x14; the
+  next head's +0x18 is cleared) into esi; `0x1072FDFF` reads its spill cost (+0x3C) and sends a candidate at or below
+  0 to memory (`sub_10732001`, called at `0x1072FDC7`). Otherwise, when bit 2 of +0x05 is set, `0x1072FE10` sends a
+  candidate with an empty allowed set (+0x20's first chunk null) elsewhere, `sub_10732216` builds the interference
+  and preference sets, `sub_10732F7C` chooses, and `sub_10733230` updates the neighbours.
+- **The allowed set is the candidate's own.** A set is a header {first chunk, pool byte at +4} over chunks
+  {base, next, 32 bits} (`sub_1070251D` tests a member, `sub_10701977` adds one, `sub_107026A6` removes one). Nothing
+  copies a candidate's +0x20 set: `sub_10733230` removes the register just given from each interfering candidate's
+  +0x20 set in place (`0x1073327B`), and the chooser frees the chosen candidate's set (`sub_107023B9`) and clears
+  +0x20 (`0x10733125`). So at its pop a candidate's set is its allowed set at the first pop less the registers
+  interfering candidates popped earlier were given, unless it emptied on the way: a neighbour whose set
+  `sub_10733230` empties takes the path at `0x107332CE` (with bit 2 of +0x05, `sub_1076A63E`, which reads +0x38) and
+  comes back with another set object, which can hold registers its first set didn't (`this` in
+  STTargetMenu::RestorePersistentTarget: ebx at the first pop, ebp and esi at its own); constants are queued again
+  and pop a second time with the same id. The tool keys the first-pop sets by id (+0x1C) and tells a rebuilt set by
+  its pointer.
+- **After the pop** the set is read twice. `sub_10732216` at `0x10732D27` intersects it in place with the global
+  set at `0x107AC194` when the two share a member (`sub_1072547E` tests, `sub_10702545` ANDs), and leaves it alone
+  otherwise; the chooser scans the order table for the class (`0x107A0A0C[class]`) and keeps the cheapest member of
+  +0x20 (`0x107330BD`), then writes `&regs[r]` to +0x10. A set narrowed at the pop to one register survives both: a
+  single member outside `0x107AC194` makes the intersection empty, which leaves the set unchanged, and the chooser
+  has one member to take.
+- **The force.** At `0x1072FDFF`, when the named candidate pops, the tool rewrites the bits of its set's chunks (base
+  0: the one register; any other chunk: none). The neighbours then see the forced register taken through
+  `sub_10733230` as they would any choice, and the single-register penalty (`100 * spill`) other candidates add
+  applies to the forced register only when the forced candidate is still unpopped, which it no longer is. A register
+  not in the set at the pop is refused, never written: not in the first-pop set (live across a call, a byte value,
+  ebp under a frame pointer), taken by an interfering candidate that popped earlier (the tool names the candidates
+  holding it), not in a rebuilt set, or the candidate left in memory. Two values framemap pairs with one retail
+  register often interfere in ours: the second force is refused as taken, which says the original's webs differ
+  (one variable where ours has two, or a narrower live range), not only their order.
+- **Identity.** A candidate is named by its source name (or `const`, `temp`, `var`) and its pop rank among those.
+  The tool checks that the unforced sequence (key, rank, priority, spill cost) is the same across two compiles, and
+  says when the forced compile popped another sequence (a neighbour whose set a force empties takes another path in
+  `sub_10733230`, `0x107332CE`).
+- **Inertia.** With no force, the debugger's compile writes the same object as `decomp.py match` (the COFF
+  timestamp aside): checked on every run, held on five matched functions in game and NetImmerse units (NetImmerse
+  under `/YX`) and on every open function tried. Forcing candidates to the registers they already get leaves the
+  object unchanged (PhaserGraphic::Start, four forces).
+
+Reading the verdict: `exact` is a global-allocation wall (the source change that moves the priorities still needs
+its evidence: c2-residue); `better` leaves another wall, which `residue` names; `unchanged` and `agrees` mean the
+callee-saved registers aren't what differs. `--force-retail` pairs only the callee-saved registers framemap reads,
+by named values: a swap among eax, ecx and edx, or of an unnamed back-end temporary, needs `--force` by hand (its
+`temp`/`var` rank from `--regs`). A residue of `address order` is the two-register address sort ("Base and index of a
+two-register address", `--addr`), `order only` the scheduler.
+
+### What retail's registers need (`--why-retail`)
+
+`c2trace --why-retail` (`tools/c2regs.py`) turns a register wall into a priority gap and the source terms worth it.
+The rule behind its constraints is the chooser's: with no preference weighing in, a candidate takes the first free
+register of the order table (eax ecx edx esi edi ebx ebp), so of two interfering candidates that could both have both
+registers, the one retail gives the earlier register popped first. Interference isn't read; two candidates that held
+one register unforced don't interfere and are left out, and so is a pair whose order an earlier holder of the
+register (in retail too) or the later one's chooser costs decide. Each constraint's gap is `p(y) - p(x)`, plus 1 when
+y's last write (+0x40) is not later than x's. The printed changes are single edits worth the gap by the formula above
+(the K one is approximate when the edit also adds a block or a reference elsewhere). The planned raises are then
+written into +0x0C after `sub_10724B25` returns and the function compiled; `exact` there confirms the pop order (held
+on the twelve functions of the global-alloc group, each with a raise of one candidate by 1 to 20), and `--prio` sets
+the raises by hand when the rule proposes a pair the trace can't tell apart from a real one. The source edits that
+closed seven of them were each one more candidate referenced in a block the readout named: a named local for a
+call's result or a strlen (`length`, `object`, `target`, `soundSystem`, `cinematicWindow`).
+
+### Candidate ids and the declaration count (`sub_10726D75`, `sub_1072F55D`)
+
+Every register candidate has an id (+0x1C). It is the last key of the worklist's order, the order of the reloads the
+allocator puts at one edge follows it, and through those reloads so does the frame list; the declarations a unit makes
+before a function reach its code through these ids, by the route below. Read on our DLL (8966) from the disassembly and
+traced with `tools/c2imm.py` (breakpoints at the addresses named); the lead was c2scope's reading of the Processor Pack
+back end 13.00.9044 (NoahBPeterson/c2scope, MIT: `docs/c2/symkeys.md` 11.5, "The typedef dial", and `regalloc.md` 3.6.2,
+3.6.6, 3.6.9 and 3.6.11), whose routine names are given where 8966's code does the same thing.
+
+- **Numbers.** `sub_10726D75` (c2scope's `Globregs`; called from the per-function driver `sub_10757FC2` before the
+  allocator `sub_1072FB58`) sets the next id `0x1079D74C` to 1, empties the free list `0x107AE038` and clears the 64
+  bucket heads at `0x1079D750`. `sub_10723758` (`GrgNewGlobreg`) makes a candidate: the head of the free list when
+  there is one (the record keeps its old id), else a new 0x44-byte record numbered `[0x1079D74C]++`.
+  `sub_10724A85` (`ColRemoveGlobregFromHashTable`) unhashes a candidate from `0x1079D88C[id & 0x3FF]`, clears it but
+  for its id and pushes it on the free list: last freed, first reused. It has eleven callers (the bucket walk below,
+  spills and splits of the allocator), and `sub_10723758` five (the immediates, the variables' webs, the pieces of a
+  split), so a freed id comes back to whatever candidate is made next.
+- **Immediates first.** `sub_1072795A` (`CmdIdentifyImmedCandidates`) walks the tuples; each integer constant (leaf
+  kind 7), address `&x` (kind 3) or code address (kind 4) it accepts goes through `sub_10727F41`
+  (`GrgRewriteImmedAsReg`), which looks it up in bucket `value % 64` for a constant; `[SSR + 0x28] % 64` for an
+  address, the SSR being the front end's record of x (`[[[leaf + 0x14] + 8]]`: the operand's root symbol's +0x00,
+  the record that holds the name at +0x18) and +0x28 the front end's symbol number; `[[leaf + 0x14] + 0x28] % 64`
+  for a code address. A miss makes a 0x54-byte record of kind 0xD, pushes it at the head of its bucket (chained at
+  +0x2C) and gives it a candidate at once (`sub_10723758`): the immediates take ids 1, 2, ... in first-reference
+  order, whatever the count.
+- **The walk** (`sub_1072F55D`'s first loop): buckets 0 to 63, each chain from its head (the immediate made last
+  first); every immediate whose info (+0x30) counts fewer than one reference (+0x14) has its candidate freed
+  (`0x1072F5E0`). In practice these are addresses passed once (`push offset string`) and constants that stay
+  immediates (`-1`, a `sizeof`).
+- **Then the variables.** The second loop walks the symbol pool (`0x1079BC50`, 0x54-byte symbols) and makes one
+  candidate per web (`0x1072F60A`): the first webs take the freed ids, in the reverse of the walk's order; the rest
+  continue the counter. Records made later in the allocator (split pieces) take the ids freed in between the same
+  way, last freed first.
+- **The order.** `sub_1072158F` inserts the candidates of a class in increasing id (its bit set's order) and
+  `sub_10731D21` puts a new one before its equals in priority and last write, so of two such candidates the larger
+  id pops first: the tied `#0` constants of `_wrap_ObjectGroup_ForceToGroup` pop as ids 28, 10, 6, 5, 1.
+- **The count.** The front end's symbol number (+0x28) is one counter over the unit: a declaration adds to it (an
+  `extern int` or a typedef one each, with the costs `docs/levers/walls.md` lists), and it moves the number of every
+  symbol created after it, not of those created before. A string literal is created at its first use in the unit, a
+  vtable or a global at its declaration. So with k declarations added, an address immediate whose symbol comes after
+  them sits in bucket `(number + k) % 64`, the others stay, and the walk's order changes exactly when a moving one
+  meets another one's bucket or wraps from 63 to 0 (at `k = -number (mod 64)`). The period is 64 because the table
+  has 64 buckets. `c2imm` predicts these edges from one compile at k and one at k + 1 (an immediate whose number grew
+  by one moves); against 64 compiles each the prediction held on every function below and on a scratch file
+  (a function of loops and calls that passes four string literals once each, `use( "alpha" )` to `use( "delta" )`,
+  compiled with k `typedef int dN;` lines at the top and again with k `extern int`s: the strings' numbers 280, 283,
+  294 and 299, the walk's edges at k = 40, 37, 26 and 21, each `-number (mod 64)`, the same for both kinds).
+- **Split rounds** (`sub_107204D6`, c2scope's `ColProcessSplitGlobregs`, called from the allocator `sub_1072FB58`
+  when a pop returns a split set). A web that loses its last register, or that `sub_10732001` (`SpillOrDefer`: a
+  second pop with no benefit) cuts with `sub_10743722` (`ForceSingleBlockLives`) or `sub_1073DF72`
+  (`ForceNoAirlocks`), is split. The round links the parents in ascending id (`sub_1070260E` over the split set),
+  gives them one bit each, 32 to a batch, and per batch runs `sub_1072074E`, `sub_10720A0D`, `sub_10720BC8` and
+  `sub_10720E2A` (c2scope's gen and kill, liveness, `NewLiveRanges` and `FlagSplitAppears`, matched by their place
+  and calls); then `sub_107211B8` (`RewriteSplitGlobregs`) renames the operands block by block; only then are
+  the parents retired through `sub_10724A85` (`0x10720623`), in the same ascending order. `NewLiveRanges` walks the
+  parents in that order and makes each parent's pieces in a row (`sub_10723758` at `0x10720D3E`; the piece's +0x14
+  is its parent, +0x40 the parent's last write), newest region first; `RewriteSplitGlobregs` makes a piece of its
+  own for a use or a def no region reaches (`0x10721460`, `0x1072152B`). So a round's pieces never take its own
+  parents' ids (they are freed after it); the next round's first pieces take them back, the largest first.
+  `sub_10725EED` (`Spill`) retires a web it sends to memory the same way. The parents' id order decides which
+  pieces take the free list's ids and which the counter's.
+- **Reloads at an edge** (`sub_10724689`, `GrgAirlockEnterloads`, called by `RewriteSplitGlobregs` at the top of each
+  block with 1, and before colouring with 0 for the aliased candidates). For each predecessor of the block it takes the
+  pieces live into the block (block +0x40) and not out of the predecessor (its +0x44), walks them in ascending id
+  (`sub_1070260E` at `0x10724718`, then `0x1072494F`) and makes one reload each: `sub_10726230` finds the insertion
+  point (c2scope reads it as before the predecessor's branch, or in an airlock block `sub_10726481` makes when the
+  predecessor has several successors; not traced here) and `sub_107249B8` (`CmdInsertEnter`: ecx the home, edx the
+  piece) builds the load (opcode 0x163) before it. Each goes in before the point, after the one made before it, so the
+  reloads of one edge stand in the tuples in ascending piece id; traced in every group of the four functions below
+  (eight groups whose reloads survive to the frame walk), and it is c2scope's reading of 13.10 and 14.00 (`regalloc.md`
+  3.6.9, 3.6.11).
+- **The frame list takes no id.** No routine creates a spill home: a variable or temporary in memory is its own symbol.
+  After allocation `sub_10733E75` walks the blocks in order and each instruction's destinations, then its sources, and
+  calls `sub_1073C7E4` (ecx the local, edx 1; ebx holds the instruction) for every operand that reads a local in memory
+  (a reload, a store after a def, an operand left in memory). `sub_1073C7E4` keeps the list sorted by size (+0x20) and,
+  within a size, puts a new local at the end of its size's run and moves one whose count (+0x34) grew ahead of those
+  with fewer (strictly fewer: it stays behind its equals). So two locals equal in size and references are in the order
+  in which each reached its final count, which is an order of instructions. In the functions traced the ids reached it
+  only through the reloads: where two locals reach their count at reloads of one edge, the one whose piece has the
+  smaller id is met first. The frame ids (+0x38) and the packer's visiting order follow the list ("Frame layout").
+- **The rule.** Nothing the allocator decides between the walk and the frame list reads an id except three orders:
+  the walk's frees (the bucket order), a split round's pieces and retirements (ascending parent id), and the reloads
+  of one edge (ascending piece id); the tied pops (`sub_10731D21`) are a fourth, which kept their order at every k in
+  the functions measured. So the stream of records one compile makes (each record made, from the free list or the
+  counter, and retired), replayed with those orders redone for the walk at k, gives every record's id at k, and
+  with them every reload group's order and the frame list. A function's bytes change where one of those changes:
+  - `_wrap_ObjectGroup_ForceToGroup` (k above its definition): `object` and `length` (4 bytes, 3 references each) reach
+    their count at the reloads of two edges, the pieces numbered 25 (`length`) and 26 (`object`) at k = 0; the pieces
+    swap at 32 and 45, the frame list with them; exact 32-44 (retail's order, `object` first).
+  - `WeaponSystem_GetTargetList`: the reloads of `pos` and `set` at the list loop's join (no frame tie); `set`'s
+    reload first at 42-46, retail's order. The pair is `set` against `pos`, not `targets`, whose first web's id
+    happens to flip at the same k.
+  - `NiMorphController::CreateObject` (`--top`): `numVertices_` and `numTargets_` (4 bytes, 3 references), reloaded
+    together at one edge (`numVertices_` with a temporary at another); edges 5 10 20 41 44 56, exact 0-4, 10-19,
+    41-43, 56-63. Its 30 walk edges move many first webs' ids and change nothing else.
+  - `PyEmbed::SaveModuleState`: `unsaved` and `dict` (4 bytes, 4 references), reloaded together at three edges;
+    above its definition edges 2 3 4 14 16 18 49 57 58, exact 2, 4-13, 16-17, 49-56, 58-63; with `--top` edges
+    3 49 50, exact 3-48, 50-63.
+  - Scratch (`build/`, not kept): a copy of ForceToGroup's body over stub declarations with three strings passed
+    once added: `object`'s and `length`'s reloads swap at k = 25 and 37, and so do the bytes, for `extern int` and
+    typedef probes alike. A function of two loops whose `a` and `b` (4 bytes, 3 references) are wholly in memory:
+    their webs' ids swap at six k and the bytes never change, because nothing reloads them at one edge and they
+    are met in the order of their uses. The first webs' id order is therefore not the rule.
+  The replay reproduced the traced ids and frame list at k on every function, and the predicted edges were the
+  measured byte edges in all five cases and in CreateObject above its definition (no edge), 64 compiles each.
+- **What it predicts.** `python tools/c2imm.py <addr> [--top]` prints the reloads at one edge, the predicted byte
+  edges with the pair that swaps at each, and the exact window from one compile per predicted state (two on each
+  function above, one for a function with no edge); `--pair A/B` the k at which local A precedes B in the frame list
+  or A's reload precedes B's; `--measure` checks both against 64 compiles. A function without a freed immediate that
+  moves has no edge, and the count doesn't reach it this way. What retail's state says about the original unit is a
+  statement about symbol numbers: the deciding immediates sat in buckets that put the pair in retail's order
+  (ForceToGroup: the `"thisown"` string's number was 0 to 12 mod 64 with the other freed immediates where ours are,
+  ours being 32), so the original unit numbered that string 32 to 44 later, mod 64, than ours does. No single
+  declaration is implied, and dummy declarations that land the window are a fakematch.
+
+### Temporaries (regasg.c, `sub_1073C97C`, `sub_10767FA8` / `sub_10768205`)
+
+Expression temporaries are given registers one at a time by `sub_1073C97C` (c2scope's `RegAssign`, `regalloc.md`
+6.3; read on 8966's code, not traced): first the temporary's preference (+0x2C, derived from a defining copy or a
+`lea` with a base register only), which doesn't move the cursor; then, under `/O2` (`0x107AC0B4`), a rotation over
+the writable copy of the order table at `0x107ADFF4` from the cursor `0x1079D710` (set to the table's start in
+`sub_107336F4`), eax, ecx and edx only (it wraps at an entry 0 or above 3): the first register free and not in the
+temporary's conflicts, the cursor then set to the entry after the one taken; then first fit over the whole table;
+then `sub_10767FA8` and `sub_10768205`, then a spill. So one rotation pick more or fewer earlier in the function
+moves the scratch registers of the picks after it, up to a pick with a single choice (c2scope's 6.4, not measured
+here).
 
 ## Frame layout (stack.c, `sub_1074B617`)
 
@@ -256,9 +488,11 @@ set in `sub_107336F4`); the rotating-pointer rule byte-tactics describes for VC5
 - The packer runs only when some local isn't fixed (`sub_10733BF8`: local count `0x1079F20C` against fixed count
   `0x1079F21C`); otherwise the frame is the fixed slots alone.
 - The list's records are operands (as the register candidates' +0x00: +4 kind, +0x20 size, +0x2C next, +0x34
-  references, +0x38 id; +0x00 the source symbol, whose +0x18 is the name). The order observed with `c2trace --frame`
-  is ascending id, the order the back end created them (fixed slots first in BaseObjectClass::SetName, then
-  `temp #0` to `temp #36` in MetaNebula::CreateExterior), not a size sort. Final offsets: a temporary's goes into its
+  references, +0x38 id; +0x00 the source symbol, whose +0x18 is the name). The list is built by `sub_10733E75`'s
+  walk over the tuples through `sub_1073C7E4`: sorted by size, ascending, then by references, descending, equal
+  ones in the order they reached their count ("Candidate ids and the declaration count"); the ids (+0x38) follow
+  the list (`c2trace --frame` and `c2imm` print it: the 1-byte `bool`s before the 4-byte locals, `char[256]` last in
+  PyEmbed::SaveModuleState). Final offsets: a temporary's goes into its
   symbol record's +0x0C, any other local's to its own +0x28.
 - **A local with a destructor gets its id where the front end first emits its destruction**, not at its declaration:
   an inner block's object closes first, so `TGRect outer; ... { TGRect inner; }` numbers `inner` first and packs it
@@ -291,7 +525,8 @@ Which operand of a commutative operator (`0x107062EC` tells which; checked for f
 evaluated first, and which one a `fmul`/`fadd` takes from memory, is a sort, not the source's spelling. Read by
 bw1-decomp (`docs/msvc6_operand_order.md` there, CC0) on the same C2.DLL build; the addresses, the weight formula for
 leaves and products, and the leaf fields below were confirmed on our DLL by breakpoints with `tools/c2dbg.py` on
-scratch compiles (the constant and memory-reference cases are bw1-decomp's reading, not re-traced).
+scratch compiles, and the hash of every operand kind (`sub_1070DB59`) by `tools/c2keys.py`, which recomputes each
+stored weight from the symbol keys.
 
 - **The sort** (`0x1070D7DD`, under `/Og` only): for every node of every expression tree after inlining, each operand
   gets a 32-bit weight (`sub_1070DA9A`, `ecx` = node, the weight returned in `eax` and kept at node +0x0C); a
@@ -301,29 +536,96 @@ scratch compiles (the constant and memory-reference cases are bw1-decomp's readi
   order, and integer `a*b + c` against `c + b*a`.
 - **The weight** is `height << 24 | size << 16 | hash16`. A leaf has height 0 and size 1; an expression's size is
   its operands' sizes plus one, and its height grows with its tallest operand. `hash16`: for a variable leaf (node
-  kind 2, the low byte of +0x08) `symbol number << 5` (`<< 6` for some descriptor kinds: "Base and index of a
-  two-register address" has the full table); for an expression the sum of `operand hash << i` over its
+  kind 2, the low byte of +0x08) `symbol number << 5`, `<< 6` for a temporary ("The symbol keys" below has the full
+  formula, "Base and index of a two-register address" the table by node kind); for an expression the sum of `operand hash << i` over its
   operands in list order, plus `opcode - 0x145`; a constant's is its value (and constants lose the size bit, so they
   sort last); a memory reference with a non-zero offset is an expression over an address temporary. Measured: in
   `float h( float a, float b ) { return a * b; }` the leaves weigh 0x10040 (`_a`, number 2) and 0x10020 (`_b`,
   number 1), the product (op 0x16F) 0x10300AA = height 1, size 3, `0x40 + (0x20 << 1) + 0x2A`.
-- **The symbol number** is the dword at +0x1C of the leaf's descriptor (node +0x14; the descriptor's +0x00 is the
-  front end's symbol record, name at +0x18, as for the register candidates). Locals and parameters are numbered in
-  order of first reference in the function's IL: `float x = F1(); float y = F2(); return x * y;` gives `_x` 1, `_y`
-  2, so `y` sorts first whichever way the product is written. Descriptors come in chunks of 32 numbered from a
-  counter reset for each function, and freed ones are reused first ("Base and index of a two-register address": a
-  function before it in the unit leaves its numbers alone); bw1-decomp read that the inliner frees a callee's parameter
-  descriptors when it binds them, so the next inline's `this`, parameters and locals take the freed numbers. That is
-  why the same inline sum flips between callers, and why statements and inlines *before* a site move its order
-  (docs/levers/x87.md, "x87 operand order: set by the source before the site").
+- **The symbol number** (the key) is the dword at +0x1C of the leaf's descriptor (node +0x14; the descriptor's
+  +0x00 is the front end's symbol record, name at +0x18, as for the register candidates). It is handed out by the
+  allocator below when the symbol is created, so two same-shaped leaves are ordered by which was created first, with
+  the free lists' reuse; `tools/c2keys.py` traces and replays it.
 - **What code generation does with the sorted list:** a sum evaluates its operands first to last, so the heaviest
   term is computed first and the lightest added last; a binary x87 operation loads the first (heavier) operand and
   takes the second as its memory operand, except when exactly one operand is a memory reference, which then becomes
   the memory operand.
 - So two same-shaped leaves are ordered by their symbol numbers alone, and only a change of numbering (a local
   first referenced earlier or later, another inline expanded before the site, a temporary more or fewer) flips them;
-  a textual swap never does. A helper spelling that moves the order is a lead, and needs its own evidence like any
-  other (R17).
+  a textual swap never does. Two operands of different height or size are not ordered by keys at all: no
+  renumbering moves them, only another shape of one operand. A helper spelling that moves the order is a lead, and
+  needs its own evidence like any other (R17).
+
+### The symbol keys: the allocator (C2.DLL 8966)
+
+Read in the code (Ghidra's decompilation and `notes/c2dis.py` in `C:\Recomp\c2-ghidra`) and traced with breakpoints
+(`tools/c2keys.py`, on scratch files and on 0x53D690, 0x5B88E0, 0x7BF5C0, 0x846420 and 0x7B0330: the model below
+replays every traced key, 16,538 of 16,538 in 0x7B0330). The names in brackets are the routines' names in a peer
+project's reading of later builds of the back end (cl 13.00.9044 and 14.00), given where our code does the same; the
+addresses are ours.
+
+- **One table per function.** `sub_1071B9B0` [SymInit], called for each function from `0x1071B966`, resets the key
+  counter `0x1079BC4C` to 0 and takes four blocks: frame keys 0-31 (current block `0x1079BC70`), global 32-63
+  (`0x1079BC68`), temp 64-95 (`0x1079BC5C`), other 96-127 (`0x1079BC64`). The hash block (`0x1079BC74`) is taken at
+  the first value-numbering temporary. Key 0 is a dummy frame symbol, marked free (kind 0x10) and never listed. So a
+  function earlier in the unit changes no key of a later one; an inline expansion is read into the caller's table.
+- **Blocks.** `sub_107079C3` [SymAllocPool] makes a block of 12 bytes of header and 32 symbols of 0x54 bytes (0x58 on
+  9044, 0x60 on 14.00) and numbers its 32 slots from the counter when it is made. A class whose block is full takes
+  the next 32 keys after every block any class took before it, so in a long function a frame key is block base plus
+  position, and the blocks of all classes interleave (0x7B0330: 165 blocks, keys up to 5142).
+- **Allocation.** `sub_107017EB` [SymAlloc] (fastcall, kind in `cl`; class byte table `0x10702810` indexed by
+  kind - 3, jump table `0x107027F8`): kinds 0-3 and 6 are temp, 4 (a local) and 5 (a parameter) frame, 7-8 global
+  (globals, statics, string literals), 9-11 other, 15 hash; 12-14 have no class. Only temp (free list `0x1079BC60`) and
+  frame (`0x1079BC84`) have a free list, popped before a fresh slot; global, other and hash always take a fresh slot.
+- **Free.** `sub_10706247` [SymFree] (fastcall, `ecx` = symbol) walks the chain (+0x0C: a symbol and its field
+  views): when the head has kind 3 every member goes on the temp list, otherwise on the frame list (a global's key
+  included), each pushed in chain order, last in first out. Traced: frame symbols are freed only at an inline splice
+  (the callee's parameters); locals and their views are never freed, block-scoped ones included; value-numbering
+  temporaries become kind 3 when made and are freed onto the temp list, where later temporaries reuse their keys.
+- **Creators.** `sub_1071DB20` [SymMakeUserVar] (a front-end symbol: local, parameter, global, static, string
+  literal, a c1 temporary `$T`; `ecx` = its record, whose +8 caches the symbol); `sub_10703BA0` [SymMakeEquiv] (a field
+  view, same class as its base); `sub_10702AF5` and `sub_10710033` [SymMakeTmpReg] (a temporary); `sub_10707EBC`
+  [SymMakeHashVar] (kind 15, then stored as kind 3; called from `sub_10707E22`, the value-numbering table).
+- **The order of allocation**, traced:
+  - the reader: the dummy, then the parameters in reverse declaration order (`this` first: `h( a, b )` gives b 1,
+    a 2), then each local, global, field view and temporary at its first reference in the function's IL
+    (evaluation order: `float x = F1(); float y = F2();` gives x 1, y 2; declaration order and names count for
+    nothing). A struct local takes 1 key, its first field read or written 1, and each later field a rest view of the
+    remainder (8 bytes at +4 of a 12-byte point) and then the field: `v.x`, `v.y`, `v.z` written give 6 keys. An array
+    takes 1 and 1 per element touched. A label, a called function and a constant take none;
+  - the inliner, after the reader, site by site in IL order and depth first (a callee's own sites inside its
+    expansion, before the next site of the caller), call arguments right to left (`Pair( G( p ), H( p ) )` expands H,
+    then G, then Pair): the callee's parameters in reverse order, then its locals at first reference, then its
+    temporaries. At the splice each parameter is freed with the temporary that held its argument (`0x1075C539`,
+    `0x1075C52B`), so the next expansion's parameters take the same frame keys, last freed first; the callee's locals
+    keep theirs (one key per expansion);
+  - the optimiser last: temporaries and value-numbering temporaries, with heavy reuse (13,565 temporary allocations in
+    0x7B0330 against 2,292 hash keys).
+- **The hash** of a named leaf is `((v & 0x7FF) << 5) ^ (v >> 11)` with `v = (key >> 16) ^ (key & 0xFFFF)`, of a
+  temporary `key << 6` (16 bits), of a temporary with one definition its definition's hash, of a plain dereference
+  `[p]` `7 + (hash(p) << 8)`: keys 2048 apart hash almost alike (checked on 206 of 207 sites with a key past 2048 in
+  0x7B0330), a temporary counts by `key mod 1024`, and a pointer under a dereference by its low byte (`key mod 8` for
+  a named one, `mod 4` for a temporary). An expression's hash sums its operands' stored hashes, so a memory operand the
+  optimiser formed from a load after weighing it (a stored weight with a height) hashes as that load; c2keys reads it
+  that way and checks every recomputed weight against the stored one (1,280 of 1,282 in 0x7B0330; the two misses hash
+  a call's code-address leaf).
+- **Where the peer's reading of other builds differs:** its five classes with a free list each (14.00) are two lists
+  here, and a freed global goes on the frame list (as on 9044); the two unnamed c1 globals 9044 numbers 32 and 33 at the
+  end of every reader are not made here (a function's first global is key 32); SymFree does not touch the front-end
+  record. Its other rules (blocks of 32 from one counter, parameters reversed, first reference, the splice free,
+  arguments right to left, depth first, the lazy hash block, the periodic hash) hold on 8966 as traced.
+- **What c2keys prints and replays** (`docs/toolchain.md`): the stream per function (each symbol with its class, what
+  made it and the phase: the reader, an expansion by path `Outer#1/Inner#2`, the inliner between sites, the
+  optimiser), the replay check, each comparison the keys decide (same height and size) with every leaf's creation, and
+  `--flip S<n>[,S<m>]`: the single edits of the stream (k frame or temporary allocations more at a point, k more
+  value-numbering temporaries when a site's leaf is one, a named symbol fewer, one of the sites' symbols first
+  referenced earlier) that reverse those sites, each replayed through the allocator, with the other sites each one
+  flips. A value-numbering temporary is one distinct expression of the function's walk; its key counts the hash
+  temporaries made before it (no free list), so only more or fewer distinct expressions before it move it
+  (LensFlare::UnSerialize's list-block store needs 2 or 3 more). A frame insertion moves only the later fresh frame keys (and the
+  blocks taken after a full frame block), not the temporaries: c2addr's uniform shift table is the approximation of
+  this. `--variant FILE` traces a variant of the definition, so a candidate spelling's keys are read before it is
+  compiled for a score.
 
 ## Base and index of a two-register address (code selection)
 
@@ -344,8 +646,8 @@ base.** Read from C2.DLL and checked with breakpoints (`tools/c2trace.py --addr`
 - **The rule.** The sum's add tuple is two-address: the register is loaded with the sort's second operand and the
   first is added to it (as a register or a memory operand). The matcher, chasing that register, makes the added
   operand the base and the register's earlier value the index. So the heavier operand is the base, whether it is a
-  variable, a memory load or a common subexpression: in CharacterClass::ReadFromStream the `items` load sorts first
-  (base `eax`), in CameraMode::ReadFromStream the `size * 12` subexpression does (base `ecx`), with the same registers.
+  variable, a memory load or a common subexpression: in CharacterClass::UnSerialize the `items` load sorts first
+  (base `eax`), in CameraMode::UnSerialize the `size * 12` subexpression does (base `ecx`), with the same registers.
 - **The weights** are those of "Operand order of commutative operations"; two leaves differ only in `hash16`, which
   `sub_1070DB59` computes by node kind (jump table 0x1070E7E0, index table 0x1070E800):
   - a variable or temporary leaf (kinds 1-2) whose descriptor's +4 is 3: `number << 6` (seen on every unnamed
@@ -360,15 +662,10 @@ base.** Read from C2.DLL and checked with breakpoints (`tools/c2trace.py --addr`
   - `fold(x)` is `(x >> 16) ^ (x & 0xFFFF)`; every result is cut to 16 bits.
   So a temporary `#n` against a load through temporary `#m` compares `(n << 6) & 0xFFFF` with
   `((m & 3) << 14) + 7`: the order changes with `n mod 1024` and `m mod 4`.
-- **The numbers.** A symbol's number is fixed when its 0x54-byte descriptor is created, not when it is used:
-  descriptors come in chunks of 32 (`sub_107079C3`), numbered from a counter at `0x1079BC4C` that
-  `sub_1071B9B0` resets to 0 for each function; a freed descriptor goes on a free list (`0x1079BC84`, linked at +0x28,
-  last in first out) and keeps its number, and the next allocation takes it before a fresh one (locals of kind 3 have
-  a list of their own, `0x1079BC60`). Numbers therefore follow creation order with reuse: the back end's own
-  temporaries (common subexpressions, the pointer from `new`, induction variables, reloads) are created after the
-  front end's symbols and take whatever is free, an inlined callee's parameter descriptors are freed when bound
-  (bw1-decomp's reading), and an unused local or a no-code statement usually leaves the numbers as they were
-  (its descriptor comes back to the list).
+- **The numbers** are the keys of "The symbol keys: the allocator" above: fixed when the symbol is created, by
+  class (temporaries and frame symbols apart), with the temp and frame free lists reused first. `c2trace --addr`'s
+  shift table moves every number above a point alike, which is exact only within one class; `tools/c2keys.py --flip`
+  replays the allocator instead.
 - **What `c2trace --addr` prints.** Per function, each two-register address the matcher builds (S1, S2... in build
   order) with its final registers; the two operands as the sort saw them, each hash taken apart (`[temp #1226]` is
   a load through temporary 1226, `temp #9{...}` a common subexpression); and the arithmetic of a flip: the nearest
@@ -482,36 +779,99 @@ our builds). `c2trace --sched` prints every decision below as it happens (`tools
   `-1, 13, -5, -1, -2, 16, 16, 0`) that is **`height * 8192 + 65536 if it reads memory + 65536 if it is a float
   store`**; the successor count (`>> 5`) and the bits shifted right by 1 or 2 add nothing. /G6 (model 3) would
   weigh them otherwise (`fold << 23`, `height << 10`, `successors << 10`, `reads << 15`), and `/G4` and `/G3` give
-  models 1 and 0. The dynamic priority (+0x2C, `sub_1073B368`) adds `1 << shift[4]`, which is 0 under /G5.
-- **The ready list** (`sub_1073B147`, `sub_1073B107`) is kept sorted by dynamic priority, largest first, and **among
-  equal priorities by sequence number, smallest first**: a tie goes to the instruction that came first in the input.
-  A node joins it when its last hard predecessor is scheduled; its earliest cycle (+0x30) is the largest
-  `predecessor's cycle + edge latency + the busy count of the predecessor's pipe`.
-- **Picks** (`sub_1073B176`): cycle by cycle, up to the model's issue width (`0x10799250`: 2 under /G5) instructions.
-  For each slot the first node in list order is taken that the pairing check accepts (`0x1073B3E0`: in the U slot a
-  class below the pipe count, in the V slot only an instruction that pairs with the U instruction, `sub_1073B597`),
-  that `sub_1073B4A8` doesn't hold back (a soft predecessor about to become ready) and whose earliest cycle has come.
-  A node passed over keeps its place; a cycle with nothing eligible issues nothing.
+  models 1 and 0. The dynamic priority (+0x2C, `sub_1073B368`) would add `1 << shift[4]` to a node with a pairing
+  partner ready; under /G5 shift[4] is -2 and the routine returns at once, so the dynamic priority is the static one.
+- **Edges** carry a latency whatever their kind: a register anti or output dependence on the FP stack register
+  (`fld` after an `fmul`, both writing r31) has latency 1 like a true one, `sub esp, N` -> `push` latency 2 (the
+  producer's latency plus one for an address register). Two nodes may have **two edges** (a soft true edge beside a
+  hard anti edge: `lea eax, [ecx+edx]` -> `mov ecx, [eax+0xc]`), so a replay keys edges by more than the pair.
+- **The ready list** (`sub_1073B147`, `sub_1073B107`; bw1/c2scope's `SchAddToReadyList`) is kept sorted by dynamic
+  priority, largest first, and **among equal priorities by sequence number, smallest first**: a tie goes to the
+  instruction that came first in the input. A node joins it when its predecessors left (+0x20) equal its soft
+  predecessors left (+0x24): only soft edges remain. Its earliest cycle (+0x30) is the largest
+  `predecessor's issue cycle + edge latency + the busy count of the unit the predecessor issued on (when positive)`.
+- **Picks** (`sub_1073AF90` per region, `SchSchedGraph`; `sub_1073B176` per cycle, `SchSelectInstrs`): cycle by
+  cycle, up to the model's issue width (`0x10799250`: 2 under /G5). For each slot the ready list is walked from its
+  head and the first node is taken that
+  - gets a unit from `0x1073B3E0` (`SchmdGetFuncUnit`): its class is the opcode table's pairing word's low byte (0
+    for an integer instruction, 2 for an x87 one; four units, limit 1 each). In the U slot the unit and the next one
+    must be free (busy below the limit); in the V slot the node must pair with the U slot's (`sub_1073B597`,
+    `SchmdPairable`: pairing words 0 both slots, 0x100 U only, 0x200 V only, 0x300 neither, and an x87 U instruction
+    pairs only with `fxch`, word 0x102 against op 0x5F) and takes the next unit, busy or not. A tuple that emits
+    nothing (op 0x162 and the others at or above 0x144) has word 0x300: it issues alone;
+  - is not an `fmul` (op 0x46) within a cycle of the previous `fmul` (`sub_1073B695` sets `0x107AC2D8` = 2, each
+    cycle takes one off): one `fmul` every other cycle;
+  - is not held back by `sub_1073B4A8` (`SchmdCauseAGI`): a node with soft predecessors left waits while one of
+    them (edge bits above 0xF) is on the ready list and due by the next cycle;
+  - is not held back by `sub_1073B500` (`SchmdBadForFPSch`, only under `0x107AC0B4`, set by our /O2): while the last
+    tuple emitted in an earlier cycle is an `fxch` (or an op 0x162 right after one), an integer instruction waits when
+    an x87 instruction on the ready list is due by the next cycle and the FPU's unit is at most one cycle busy
+    (NiParticleSystemController's `lea` held two cycles behind an `fxch`);
+  - and whose earliest cycle is at most `cycle + the unit's busy count` (when positive).
+  A node passed over keeps its place; a cycle with nothing eligible issues nothing. An issue adds the opcode's cost
+  to its unit's busy count after the cycle's picks; every cycle takes one off each. A node picked with soft
+  predecessors left breaks those edges (`sub_10751EA0`, `SchmdBreakDep`: the displacement is rewritten), and each
+  predecessor left then keeps the region's final branch behind it (measured, not read: TGMatrix3::QLAlgorithm's loop
+  issues its `jcc` only after the `fstp` its pointer's `add` moved past). `tools/schedwant.py` replays all of this
+  from the traced graph; it gives the real scheduler's picks, node and cycle, on 941 of 941 regions of 38 functions.
 - **What the source controls.** Three inputs, all upstream of the scheduler: the input order (statement order and
   the code generator's order within a statement), which decides every tie; the heights, which follow the dependence
   chains, including the anti-dependences the register choices create (a register reused by a later instruction makes
   its last reader a predecessor of that write); and the region cut (every tuple counts toward the 81, so a tuple that
   emits nothing can move a cut). Nothing keys on symbol ids or declarations: the probe `ctxscan` finding "invariant"
   on the schedule-only cards agrees.
-- **Memory dependences: a store and a later load or store stay in order unless both are addressed from the same
-  pointer variable.** Measured on scratch compiles (`c2trace --sched`, the store's height grows by the load's chain when the
-  edge exists): after `invincible = v;` (a store through `this`), a load of another member through `this`, through a
-  copy `S *p = this` (copy-propagated) or through the class's own inline accessor (`return subs.warp;`, whose `this`
-  is bound to the caller's) has no edge and is hoisted above the store when its height is greater; a load through a
-  pointer parameter, through `Subs *s = &subs`, or through an inline member function *of the embedded object*
-  (`subs.GetWarp()`, whose `this` is the address `&subs`) keeps the edge and the store's place. Offsets don't
-  matter: the rule is per base pointer. Stores order the same way: `x = v; *q = 3; y = v;` chains all three
-  stores (heights 4, 3, 2), `x = v; in.a = 5; y = v;` leaves them free. **An inline setter's store counts as another
-  pointer, an inline getter's load doesn't:** with `T *t` a local, `t->next = 0; if ( t->GetDuration() != 0.0f )`
-  hoists the duration's load above the store, `t->SetNext( 0 ); if ( t->GetDuration() != 0.0f )` keeps the store
-  first (the getter's `this` is substituted by `t`, the setter's is not). TGTimerManager::Update shows it (retail
-  keeps `timer->next`'s store ahead of the duration's load; MATCH-PENDING, the setter is only evidenced by this). ShipClass::SetInvincible shows it: retail keeps the flag's store before the
-  warp engines' load, which only the embedded ShipSubsystems object's own accessor gives.
+- **Memory dependences** (read; `c2trace --sched` prints the lists, each operand's class and every answer). The
+  graph builder `sub_107396F6` walks each instruction's source operands, then its destinations. A register, and a
+  local, temporary or parameter (variable kinds 3, 4, 5) that is not address-taken (the variable's flag `+5 & 2`),
+  gets register dependences only (`sub_10739F84` use, `sub_10739FF1` def): such a variable is never ordered against
+  memory. Every other operand (an address-taken variable, a global, an indirect access `[reg+disp]`, a call's memory
+  effect) joins the region's read list (`0x1079F170`) or write list (`0x1079F144`), newest first (`sub_1073A531`).
+  A memory read is compared with every earlier write (`sub_10739C80` -> `sub_1073A471`, edge kind 0x20); a memory
+  write with every earlier write (`sub_1073A471`, 0x80) and every earlier read (`sub_1073C09D`, 0x40). An edge
+  (`sub_1073A21A`) is made when `sub_10702771` says the two may overlap; a variable read that hits the same variable
+  (`sub_1071D500`) stops the scan, the older writes being covered by that one. An operand flagged volatile (`+0x10`
+  bit 6) makes the instruction a barrier (`sub_1073A59A`: an edge from everything since the last barrier, lists
+  flushed). The overlap test `sub_10702771(a, b)`:
+  - two variables overlap only when they share storage (the variable record's `+8`) and their byte ranges
+    (`+0x24` offset, `+0x20` size) intersect. Distinct variables are always independent: the frame-offset test
+    behind flag `0x107ADFE0` is off in our builds;
+  - a variable against an indirect access (`sub_10702E19`): dependent when the access's alias class is 1 (unknown),
+    or when the variable's storage is address-taken and listed in the class's points-to list (`0x1079D6B0[class]`,
+    entries +0 next, +4 a storage record or an aggregate whose parts hang at its +0x30); globals (storage kinds 7, 8)
+    also against a class that lists the all-globals entry (`0x1079D684`);
+  - two indirect accesses (`sub_107026F4`): dependent when their classes are equal or either is 1; a class at or above
+    the count `0x1079D670` is a *part* of a refined class (12-byte records at `0x1079D6BC`: the class it refines,
+    the part's index, a mask of the parts it overlaps), and two parts of the same class depend only when the second's
+    bit is in the first's mask (flag `0x107ADFF0`, on); otherwise the two (base) classes depend when their points-to
+    bit sets (`0x1079D678[class]`: +0 the words, +8 the bit count) intersect.
+  Where the classes come from was measured, not read (the builder is in the global optimiser): **a call's memory
+  effect, and a pointer the call returns, reach every address-taken local whose block encloses the call**, wherever
+  in that block the local is declared (before or after the call); a local of an inner block or a sibling block
+  isn't reached, and a parameter's or `this`'s class reaches no local. **A pointer that is the only one into its
+  class gets a refined class**: one part per member range it accesses, so `this->a = v;` and a later load of
+  `this->subs.warp` (directly, through a copy `S *p = this`, or through an inline getter whose `this` is substituted)
+  are independent. A second pointer variable into the same class leaves it unrefined and every access through either
+  aliases: another parameter of the same type (`void G( S *q )`: `this` and `q` share class 3), `Sub *s = &subs`, or
+  an inline setter's `this` bound to a pointer variable (`timer->SetNext( NULL )`, whose `this` stays a variable of its
+  own; bound to `&local` or `&member` it folds into the address and adds no pointer). Scratch A/B (`R` with an
+  out-of-line constructor, `GetBounds( R *r ) { *r = bounds; }`): with `O *last = Last(); if ( last ) { R lb; ...
+  last->GetBounds( &lb ); }` the copy's stores into `lb` and its loads through `last` are independent and the loads
+  hoist; with `lb` in the block that holds the call (`if ( last == 0 ) return; R lb;`, `R lb; O *last = Last();`, or
+  both in one inner block) every store/load pair of the copy is chained. TGConsole::KeepInView matches on the early
+  return (retail keeps the copy's third store ahead of the fourth load); ShipClass::SetInvincible, TGTimerManager::Update
+  (the setter's store kept ahead of the duration's load: MATCH-PENDING) show the refinement.
+- **A member read before a branch lands in the block before it only when the source reads it there.** The
+  scheduler never moves a load above a branch, and a member read in the second operand of `||` stays in the second
+  block; retail's `mov al, [flags]; mov ecx, [parent]; test al, 8; je` (TGUIObject::Move and SetPosition,
+  TGIcon::SetPosition) comes only from the parent read into a local before the test. `tools/branchload.py` finds such a read
+  in a diff (MetaNebula::CreateExterior's exterior before its fabs ternary's sign test). The `mov al` / `test al` pair
+  is fused into `test byte [mem], imm` after scheduling when nothing lands between them.
+  The same holds for any instruction across a branch or a join (a store, a `setne`): regions end at both, so the
+  instruction's side is the source's statement order, except where a region was cut at 81 tuples (docs/rulings.md,
+  2026-11-24, widened).
+  The rule doesn't decide a single-use local: the optimiser substitutes it at its use below the test, so a load of
+  a global retail has above the test comes from the allocator keeping it in a register (TGObject::ResetNextID's
+  nextID), and branchload's crossing there is a register wall.
 - **A tuple that emits nothing takes an issue slot.** Under /G5 a no-code node (op 0x162, the float held in a
   register, and the other `opNNN` nodes `c2trace --sched` prints) is scheduled like an instruction: it is picked in
   the U slot of a cycle of its own, and an x87 instruction doesn't pair beside it, so a chain through one is a cycle
@@ -534,7 +894,36 @@ our builds). `c2trace --sched` prints every decision below as it happens (`tools
   wasn't ready (the chain that held it, every no-code node on it marked) or had the lower priority (the heights to
   make up), and a pair of memory operations retail keeps in order with no dependence in ours is named as the memory
   rule above. `python tools/c2order.py triage <addr>... | --group G [--open]` prints the kind only, without the
-  probe.
+  probe. c2order's probe gives *every* node of the region its position in retail's output as its sequence number, so
+  it also reorders the ties among nodes retail didn't move, and can say "not the input order" for a tie:
+  PlacementEditor::CreateSaveDialog's fadd against the AddChild `this` load is one (`schedwant --probe`, which keeps
+  the other nodes' input order, gets retail's order from the real scheduler).
+- **The inverse** (`tools/schedwant.py <addr>`): every region whose order differs from retail's, its first diverging
+  pick from the real scheduler's log (what was ready, the two priorities or the earliest cycle), and the smallest
+  change of the graph that makes the replay above give retail's order. The classes, by what has to differ:
+  - **tie**: the sequence numbers alone (retail's code generator emitted the two in the other order); `--probe`
+    checks it on the real scheduler. **tie-loads**: the tied nodes are the allocator's loads (head loads, reloads
+    after a call), emitted by variable or piece id: they move with the declarations the unit sees (both such cases
+    in the open set, WeaponSystem_GetTargetList and NiMultiTextureProperty::CreateClone, are in
+    `config/declaration_sensitive.txt`);
+  - **memory**: an edge the disambiguation made or didn't (`unalias`, `alias`): TriShapeOrientedParticles'
+    constructor needs its vptr store ordered before the size stores (a store through a second pointer into the
+    object), ObjectClass::GetRelativePositionInfo the argument's `fstp [esp]` before a tuple item's store;
+  - **height**: a node with k more levels (ShieldClass::VirtualSlot29's property load: +2, the loop's charge chain
+    being two edges longer than the property's);
+  - **latency**: an edge a cycle or more shorter. The x87 cases of the open set are mostly here: an x87 instruction
+    retail issues one cycle earlier with the same instructions around it (STButton::JustifyText's fsubp,
+    TGIconGroup::GetIconScreenWidth's fdiv, DamageDisplay, TractorBeamShape::SetDirection, BackdropSphere,
+    OptimizedFireScript::ShouldFirePhasers). Removing the op 0x162 node on the chain (`drop`) is tried as its own
+    class (**nocode**) and doesn't give retail's order in any of them: in GetIconScreenWidth it issues the fmul a
+    cycle earlier but the epilogue's pops still go ahead of the fdiv; retail's needs the fmul -> fdiv edge at 2;
+  - **cut81** (a neighbouring region holds 81 tuples: PhaserGraphic::Start, EngRepairPane::Resize), **cut** (another
+    region boundary), **registers** (the same instructions only with registers masked);
+  - **input**: no single change (nor a pair of the non-height ones) does it: the code generator's order differs in a
+    way that rebuilds the graph (a statement moved changes register dependences, not only ties), or several inputs
+    differ (STMissionLog's constructor, TGTextButton::TileFrame, NiSphericalCollider::Apply).
+  The class says which input differs; the source levers per class are docs/levers/walls.md, "A schedule-only
+  function: schedwant's class".
 - **Expression temporaries rotate.** In STStylizedWindow's constructor the first value loaded into a scratch register
   after a constant took eax and the next one ecx, whatever was free: swapping two assignments swaps their registers
   as well as their order (the rotating-pointer rule byte-tactics read in VC5, `0x107ADFF4`; observed, not re-read).
@@ -545,7 +934,7 @@ our builds). `c2trace --sched` prints every decision below as it happens (`tools
   eight other stores (height 8) and went in input order; assigning the maximum size after the scroll speed matches.
   TGActionModule::RegisterClasses: two hoisted loads tie (priority 0x14000) and go in input order, the order the
   inlined NiTArray::Add's loop names the members (a shared header). TGTextButton::TileFrame,
-  OptimizedFireScript::ShouldFirePhasers and PhysicsObjectClass::VirtualSlot71 differ at an x87 store whose earliest
+  OptimizedFireScript::ShouldFirePhasers and PhysicsObjectClass::ReadNetState differ at an x87 store whose earliest
   cycle (fld/fadd + 2 to 4) or float-store bonus decides the pick; no spelling found *(open)*.
 - **Reloads after a call follow the members' variable numbers.** After the inlined NiTArray::SetSize frees the old
   block, the enregistered size and maximum of a global array are reloaded in an order the front end's numbering of
@@ -553,6 +942,24 @@ our builds). `c2trace --sched` prints every decision below as it happens (`tools
   TGActionModule::RegisterClasses and four other module registrations), while the same Add through an inline
   accessor returning `&tables` (pointer or reference) reloads the maximum first. The order of the statements inside
   the inlines doesn't move it.
+- **Loads at a block's head go in ascending variable id** (read). The global allocator inserts the loads of the
+  values a block holds in registers on entry, each before a fixed position, so they reach the scheduler in insertion
+  order, and they tie (no predecessor in the region, priority 0x14000): the input order decides. `sub_10724689`
+  (block, mode), for each edge into the block: the set of candidates in registers at the block's entry
+  (`block +0x40`) less those in registers at the predecessor's exit (`+0x44`), iterated in ascending bit order
+  (`sub_1070260E`), one load each (`sub_107249B8`: a copy tuple, op 0x163, before the position); in mode 1 the bit is
+  the candidate's id (`sub_107258DA`), in mode 0 a variable's index (`0x1079D85C`). `sub_1072E603` does the same at a
+  loop's entry (mode 0). The allocator numbers the candidates of a function in its variables' order, so the key is the
+  variable id the scheduler trace prints (`mov edx, [temp#23]`: 23), and those ids follow each variable's **first
+  reference in the front end's IL**, not its declaration: on scratch loops, moving a declaration leaves the ids alone,
+  moving a statement renumbers them (`toY = ...` before `fromX = ...` gives toY the lower id); within a statement the
+  front end's evaluation order counts (`a = x < y ? x : y` numbered `y`, `a`, `x`; `a = x > y ? x : y` `a`, `x`, `y`). A load hoisted out of a loop by
+  the global optimiser (`sub_1074775C`) is a separate tuple inserted earlier, ahead of the head loads.
+  `c2order` names the ids a head-load tie needs. DamageVoxelGrid::Overlaps: after the x loop ours reloads toY (#16),
+  z (#22), y (#23) in that order, retail y, toY, z: retail's y was first referenced before toY and z after it, which
+  no loop or declaration order of this body gives *(open)*. MetaSurfacePolygonizer::ProcessMesh: ours hoists the
+  loads of params #9 and #10 and head-loads #5 after them; retail's order (#9, #5, #10) is one hoisted load and two
+  head loads in ascending id, i.e. retail kept #10 a register candidate across the loop *(open)*.
 - **Two null tests on one position merge only when the second tests the caller's own variable:** FocusManager's
   list walks load the next item and the element under one test when `GetNextPos( item )` comes first and
   `item != NULL ? Get( item ) : 0` second (the inline's test is on its parameter copy); written the other way round
@@ -660,7 +1067,7 @@ differ it says so. `tools/comdat.py order <unit>` compares a unit's order with r
   without it. The game's gain is mostly three registration units (UtopiaModule +188, InterfaceModule +42,
   TGActionModule +31); the units better with `/YX` gain 1 to 6 each (TGSoundModule, PlacementEditor). The matches that
   move are declaration-count flips, not order: without the PCH the game loses MetaVolumePolygonizer::CreateUnknown138,
-  PhaserProperty's Unknown686C80 and Unknown687A60, PositionOrientationProperty::Unknown689830,
+  PhaserProperty's Unknown686C80 and Unknown687A60, PositionOrientationProperty::UpdateAxisLines,
   ViewScreenNode::SetOffTexture (and BinaryVoxelizer's ~BinaryVoxelizer::BoundaryData with NiMain.h alone) and gains
   ServerListCallBack, DisableGlossMaps, GetArcPosition (and _wrap_ObjectGroup_ForceToGroup with NiMain.h);
   PhaserProperty's sweep holds its two only with TGPointerMap.h, and then NiMain.h, inside the PCH, whatever the
@@ -676,7 +1083,7 @@ differ it says so. `tools/comdat.py order <unit>` compares a unit's order with r
   |---|---|---|---|
   | game/DamagePolygonizer (CreateUnknown138 0x4C2940) | +1 (51 -> 52 in the unit's own count) | 97 -> 98 | added |
   | game/PhaserProperty (Unknown686C80, Unknown687A60, Unknown687730) | +3 | 126 -> 126 | not added: order unchanged |
-  | game/PositionOrientationProperty (Unknown689830) | +1 | 115 -> 115 | not added: order unchanged |
+  | game/PositionOrientationProperty (UpdateAxisLines) | +1 | 115 -> 115 | not added: order unchanged |
   | game/ViewScreenNode (SetOffTexture 0x676B20) | +1 | 116 -> 116 | not added: order unchanged |
   | game/GameSpyServerList (ServerListCallBack 0x69CF30) | -1 | 116 -> 116 | not added: match lost |
   | game/PhaserBank (GetArcPosition 0x571AB0) | -1 | 155 -> 155 | not added: match lost |
@@ -690,21 +1097,86 @@ differ it says so. `tools/comdat.py order <unit>` compares a unit's order with r
 - **What doesn't change the order**: bw1-decomp found RTTI order follows the front end's heap addresses (the checkout
   path's length moves it); we build without `/GR`, so there is no RTTI to order.
 
+## The threading memo and the path's length (`sub_1073CDF8`)
+
+A conditional branch's target can depend on heap addresses: the back end remembers the last branch it threaded by
+the addresses of its tuples and never forgets them between functions. DisableGlossMaps (0x45CD20) shows it: its
+loop's back edge (`cmp eax, esi; ja`) goes to the block behind the inlined `GetAt`'s bounds test (retail, +0x15A) or
+to the bounds test's own `ja` (+0x154). The two functions are the same in every other byte. Read on our DLL (8966) and
+traced with `tools/c2memo.py`; the lead for the pass names was c2scope's reading of a later back end's
+`FgDoLateFlowOpts` (`docs/c2/il_fg.md` §7 there, MIT).
+
+- **The pass.** `sub_10735042` (called by the per-function driver `sub_10757FC2` and by `sub_10760803`) runs
+  `sub_10735067` until it reports no change, at most 17 times (c2scope's `FgDoLateFlowOpts` and `...Once`). `sub_10735067` walks the tuples; for a conditional branch (kind 0x11) it tries
+  `sub_10723996`, `sub_10723D95`, `sub_1073CCB9`, `sub_1073CD28`, `sub_10723E43`, then `sub_1073CDF8` (c2scope's
+  `FgFixJccToJcc`), then `sub_1073CF09` and `sub_1073D024`.
+- **The threading.** `sub_1073CDF8` takes the first instruction at the branch's target label (`sub_1070399B`). If it is
+  a conditional branch whose condition the bit table at `0x107A2E38` relates to this one's (indexed by the branch's
+  condition at +0x0A, bit = the other's), it retargets at once (`sub_1070429B`). Otherwise it follows up to four
+  conditional branches whose conditions table `0x107A2DF4` admits, each to its target label, and retargets the branch
+  to the last label reached (`0x1073CE8B`). That chain retarget is refused when the pair (branch tuple, new label)
+  equals the pair in `0x107AC728` (branch) and `0x107AC72C` (label), the pair it last retargeted (`0x1073CE83`). The
+  pair is written only after a retarget (`0x1073CE98`). The two globals have no other reference in the DLL, so they
+  are never cleared, between functions included. (What the two tables mean is not decoded. In DisableGlossMaps the
+  back edge's `count > i` and the bounds test's `count > i` are the same condition.)
+- **The coincidence.** Tuples live in pool pages: `sub_10701011(pool, size)` bumps a pointer in the pool's current
+  4 KB page and takes a new page from the free list at `0x1079F4F8` (last freed, first reused) or from `malloc`.
+  The previous function's pages go back on that list, so code of the same shape compiled right after can get its
+  branch and label at the very addresses the previous function's last chain retarget had. Then its first chain
+  retarget is refused at every repetition of the pass, and the branch keeps its target. In ModelHelpers,
+  EnableGlossMaps' last chain retarget (a loop over `node->GetAt( i )`) leaves the pair, and DisableGlossMaps' back
+  edge meets it: branch 0x025A027C, label 0x025A0150 in both functions (the other state), or DisableGlossMaps' pair
+  on another page (0x025345E4/0x025344B8: retail's state). The state follows the refusal exactly: over 1,334
+  compiles of the grow sweep below, the bytes are the other state when, and only when, the check refused, and
+  writing DisableGlossMaps' own pair into the memo at its first check (`c2memo --force 0x45CD20`) at the slot's path,
+  where it is exact, gives the other state's bytes exactly.
+- **What carries the path.** Pool 0 lasts the whole unit and holds the unit's symbol names and file names, copied by
+  `sub_10742499` (a strdup into a pool) from `0x1074244D`. Before the first function it holds 123 full header paths
+  for ModelHelpers (the file names the front end's `#line` records give the IL, `gl`), 80 KB with the symbol names.
+  Each character added to the `src/` root adds about 123 bytes there. Inferred, not traced page by page: that moves
+  the points at which pool 0 takes its next page during the functions (it takes one in EnableGlossMaps and one in
+  DisableGlossMaps), and with them the order in which the free list hands out pages. One input at a time, from a
+  preprocessed copy of the unit:
+  - the `#line` file names alone (the same text, the root in them rewritten): the other state at root lengths
+    37-38 and 59-60, out of 24-75;
+  - the existing header names lengthened by L characters in all, nothing else changed: the other state for L in
+    972-1164, 3576-3876, 5488-5716, 10300-10744, 13012-13864 and 15328-15676 (sampled every 12), out of 0-16,000
+    (203 of 1,334 compiles). The windows are irregular, 1,900 to 4,800 bytes apart, so there is no period;
+  - none of these flips it at the slot's root: the environment's size (0-117 extra characters), the current
+    directory, the `/Fo` path, the name the compiler is given for the main file (pool 7; the `#line` name inside is
+    pool 0's), the command line's length;
+  - unused `typedef`s and `extern`s (0-100 of them, at the top or directly above the definition) never move it, at
+    either state, because they don't reach the back end's pools. Two or more defined globals, or one unused inline
+    function, do (each adds a name to pool 0).
+
+  From copies of the whole tree (headers, `/I` paths and source all moved), at root lengths 40-120: the other state
+  at 44-47, 62-66, 80-83 and 101-103.
+- **Why this function alone.** A coincidence needs two functions in a row whose chain retargets have the same
+  shape: the branch and label the same distance apart, at the same offsets of their pages. `c2memo --all` finds 253
+  functions with a chain retarget in the tree's 1,008 units. Only six are a first retarget with the previous one's
+  distance (0x12C): in ModelHelpers, DisableGlowAlphaMaps, TouchTextureImages, EnableGlossMaps, DisableGlossMaps
+  and UnshareTriShapeData, and DisableSpecularMaps in LODModel (after EnableSpecularMaps). These are the
+  `Enable*`/`Disable*` tree walks. Forced to meet its own pair (`--force`), each of them changes its bytes, so each
+  could flip. At the slot's path none meets it. Over the sweeps above only DisableGlossMaps ever did, and
+  LODModel's copies at root lengths 40-120 never did. Same shape is necessary, not sufficient: the pages must
+  coincide as well (not derived; see "Not read yet").
+- **What retail's state implies.** Retail's bytes are the retarget done: in the original build, DisableGlossMaps'
+  back edge did not meet EnableGlossMaps' pair. That is the common outcome (about 85% of the shifts measured), and it
+  depends on the bytes of every name the back end kept before the function: the developers' header paths, the
+  headers the unit saw, its symbol names. It implies no particular path, and no source spelling fixes it: the
+  function's own text is the same in both states. The earlier reading of the ruling of 2026-11-19 (ctxscan: exact
+  with 1-63 extra `extern`s, the other state with 0) is not reproduced on the current tree. The header change that
+  flipped it then (NiDynamicEffectState.h's inline Get/SetCachedState, NiPropertyState.h's SwapProperties) adds inline
+  functions, which do reach pool 0.
+
 ## Not read yet
 
-- The scheduler's memory disambiguation itself (in `sub_107396F6`'s callees): the rules under "Scheduling" are
-  measured on scratch compiles, not read. Open: when a frame object's store and a pointer load are ordered (retail
-  orders TGConsole::KeepInView's copy of a TGRect through GetBounds' `*rect = bounds`, ours doesn't), and why an
-  inline parameter bound to a variable keeps its own alias class while one bound to `&local` folds.
-- The order the register allocator emits loads at a block's head (a loop's entry): `c2order` finds ties among
-  them decided by input order (MetaSurfacePolygonizer::ProcessMesh, DamageVoxelGrid::Overlaps); on a scratch loop
-  the first-used value takes the first register and is loaded first, but retail and ours differ there with the same
-  registers, so the order has another key.
+- Where the alias classes and points-to lists come from (the global optimiser builds them before the scheduler reads
+  them): the rules under "Memory dependences" for which pointers share a class, which get refined and which locals a
+  class reaches are measured on scratch compiles.
 - The front end's tuples for constructs not measured above (EH, `new`/`delete`, temporaries of class type, string
   literals): measure them with `c2trace --cost` on a scratch file.
-- What sets a local's id (and so its place in the frame list) when the front end creates it: byte-tactics found
-  size, then reference count for VC5's list; VC6's observed order is creation order.
-- The rest of fppeeps.c (the 0x5C-0x5E path and `sub_10763C4E`), the EH candidate list's exact lifetime, the
-  temporary allocator's rotation (regasg.c), EH temporaries (ehgen.c), and how the declaration count reaches a frame
-  or register choice (docs/levers/walls.md: modulo 64 in a front-end count; the operand sort's symbol numbers above are
-  C2's own, per function; byte-tactics: symbol +0x28, ids from one file-wide counter in VC5).
+- The rest of fppeeps.c (the 0x5C-0x5E path and `sub_10763C4E`), the EH candidate list's exact lifetime and EH
+  temporaries (ehgen.c).
+- Which page each pool takes in a given function, from the free list's history: why a coincidence of the threading
+  memo ("The threading memo and the path's length") lands in the windows it does is measured, not derived.

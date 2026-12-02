@@ -23,25 +23,25 @@
 #include "NiPlane.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiBSPNodeLoadRecord
-
-The record CreateObject hands the stream: NiNode's, under its own vtable.
-The class name is invented.
-
-Evidence: CreateObject (0x7F8590) allocates 0x58 bytes, builds NiNode's
-record and stores the vptr 0x89991C last.
-================
-*/
-// FUNCTION: STBC 0x7F86D0 ??_GNiBSPNodeLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7F86F0 ??1NiBSPNodeLoadRecord@@UAE@XZ
-class NiBSPNodeLoadRecord : public NiNodeLoadRecord {
-};
-
 // FUNCTION: STBC 0x007F8C20 ??_GNiBSPNode@@UAEPAXI@Z
 class NiBSPNode : public NiNode {
 public:
+	/*
+	================
+	NiBSPNode::LinkRecord
+
+	The record CreateFromStream hands the stream: NiNode's, under its own vtable.
+	The class name is DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x7F8590) allocates 0x58 bytes, builds NiNode's
+	record and stores the vptr 0x89991C last.
+	================
+	*/
+	// FUNCTION: STBC 0x7F86D0 ??_GLinkRecord@NiBSPNode@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7F86F0 ??1LinkRecord@NiBSPNode@@UAE@XZ
+	class LinkRecord : public NiNode::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x007F8C10 ?GetRTTI@NiBSPNode@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -58,7 +58,9 @@ public:
 
 	virtual void			ApplyTransform( const NiMatrix3 &rotate, const NiPoint3 &translate, bool onLeft );
 	virtual void			Display( NiCamera *camera );
+protected:
 	virtual void			UpdateWorldData();
+public:
 
 	// the children: the left one on the positive side of the plane, the
 	// right one on the negative side
@@ -69,8 +71,8 @@ public:
 	const NiPlane &			GetWorldPlane() const { return worldPlane; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

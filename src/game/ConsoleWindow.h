@@ -27,7 +27,7 @@ class TGConsole;
 class TGEventHandlerTable;
 
 // GetObjType's value for a ConsoleWindow.
-#define CONSOLEWINDOW_TYPE		0x8113
+#define CT_CONSOLE_WINDOW		0x8113
 
 // FUNCTION: STBC 0x0050ed80 ??_GConsoleWindow@@UAEPAXI@Z
 // FUNCTION: STBC 0x0050edb0 ??1ConsoleWindow@@UAE@XZ

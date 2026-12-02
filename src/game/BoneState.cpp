@@ -15,8 +15,8 @@
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0065f7b0 _$E56
 // FUNCTION: STBC 0x0065f7c0 _$E55
-// FUNCTION: STBC 0x0065f7d0 _$E63
-// FUNCTION: STBC 0x0065f7e0 _$E62
+// FUNCTION: STBC 0x0065f7d0 _$E70
+// FUNCTION: STBC 0x0065f7e0 _$E69
 // FUNCTION: STBC 0x0065f7f0 _$E74
 // FUNCTION: STBC 0x0065f800 _$E73
 // FUNCTION: STBC 0x0065f810 _$E78
@@ -25,12 +25,12 @@
 // FUNCTION: STBC 0x0065f840 _$E81
 // FUNCTION: STBC 0x0065f850 _$E86
 // FUNCTION: STBC 0x0065f860 _$E85
-// FUNCTION: STBC 0x0065f870 _$E201
-// FUNCTION: STBC 0x0065f880 _$E200
-// FUNCTION: STBC 0x0065f8b0 _$E241
-// FUNCTION: STBC 0x0065f8c0 _$E240
-// FUNCTION: STBC 0x0065f8d0 _$E245
-// FUNCTION: STBC 0x0065f8e0 _$E244
+// FUNCTION: STBC 0x0065f870 _$E99
+// FUNCTION: STBC 0x0065f880 _$E98
+// FUNCTION: STBC 0x0065f8b0 _$E139
+// FUNCTION: STBC 0x0065f8c0 _$E138
+// FUNCTION: STBC 0x0065f8d0 _$E143
+// FUNCTION: STBC 0x0065f8e0 _$E142
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0065f700 _$E32
@@ -43,8 +43,12 @@
 // FUNCTION: STBC 0x0065f770 _$E36
 
 // The locale-id pair (std::ctype<unsigned short>::id's guard and exit-time registration).
-// FUNCTION: STBC 0x0065f780 _$E252
-// FUNCTION: STBC 0x0065f7a0 _$E251
+// FUNCTION: STBC 0x0065f780 _$E150
+// FUNCTION: STBC 0x0065f7a0 _$E149
+
+// Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
+// FUNCTION: STBC 0x0065f890 _$E135
+// FUNCTION: STBC 0x0065f8a0 _$E134
 
 /*
 ================

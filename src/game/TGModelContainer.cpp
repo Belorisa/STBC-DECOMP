@@ -31,8 +31,8 @@
 // FUNCTION: STBC 0x006c9a10 _$E230
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006c9a20 _$E45
-// FUNCTION: STBC 0x006c9a30 _$E44
+// FUNCTION: STBC 0x006c9a20 _$E52
+// FUNCTION: STBC 0x006c9a30 _$E51
 // FUNCTION: STBC 0x006c9a40 _$E60
 // FUNCTION: STBC 0x006c9a50 _$E59
 // FUNCTION: STBC 0x006c9a60 _$E64
@@ -41,22 +41,26 @@
 // FUNCTION: STBC 0x006c9a90 _$E67
 // FUNCTION: STBC 0x006c9aa0 _$E72
 // FUNCTION: STBC 0x006c9ab0 _$E71
-// FUNCTION: STBC 0x006c9ac0 _$E196
-// FUNCTION: STBC 0x006c9ad0 _$E195
+// FUNCTION: STBC 0x006c9ac0 _$E94
+// FUNCTION: STBC 0x006c9ad0 _$E93
 // FUNCTION: STBC 0x006c9b00 _$E210
 // FUNCTION: STBC 0x006c9b10 _$E209
-// FUNCTION: STBC 0x006c9b20 _$E49
-// FUNCTION: STBC 0x006c9b30 _$E48
-// FUNCTION: STBC 0x006c9b40 _$E138
-// FUNCTION: STBC 0x006c9b50 _$E137
-// FUNCTION: STBC 0x006c9b60 _$E151
-// FUNCTION: STBC 0x006c9b70 _$E150
+// FUNCTION: STBC 0x006c9b20 _$E56
+// FUNCTION: STBC 0x006c9b30 _$E55
+// FUNCTION: STBC 0x006c9b40 _$E101
+// FUNCTION: STBC 0x006c9b50 _$E100
+// FUNCTION: STBC 0x006c9b60 _$E114
+// FUNCTION: STBC 0x006c9b70 _$E113
 // FUNCTION: STBC 0x006c9b80 _$E206
 // FUNCTION: STBC 0x006c9b90 _$E205
 // FUNCTION: STBC 0x006c9ba0 _$E214
 // FUNCTION: STBC 0x006c9bb0 _$E213
 // FUNCTION: STBC 0x006c9bc0 _$E221
 // FUNCTION: STBC 0x006c9bd0 _$E220
+
+// Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
+// FUNCTION: STBC 0x006c9ae0 _$E119
+// FUNCTION: STBC 0x006c9af0 _$E118
 
 /*
 ================
@@ -170,10 +174,10 @@ bool TGModelContainer::Load( char *file_, char *texturePath_ ) {
 
 	NiStream loader;
 	if ( manager != NULL ) {
-		loader.SetImageMap( &manager->unknown00 );
+		loader.SetImagePalette( &manager->sharedImages );
 	}
 	if ( texturePath != NULL && ( NiStream::searchPath == NULL || strcmp( NiStream::searchPath, texturePath ) != 0 ) ) {
-		NiStream::SetSearchPath( texturePath );
+		NiStream::SetEnvFilePath( texturePath );
 	}
 	if ( !loader.Load( file ) || !ExtractModel( &loader ) ) {
 		return false;
@@ -198,15 +202,15 @@ bool TGModelContainer::Unknown6C9300( void ) {
 		if ( stream == NULL ) {
 			stream = new NiStream;
 			if ( texturePath != NULL && ( NiStream::searchPath == NULL || strcmp( NiStream::searchPath, texturePath ) != 0 ) ) {
-				NiStream::SetSearchPath( texturePath );
+				NiStream::SetEnvFilePath( texturePath );
 			}
 			if ( manager != NULL ) {
-				stream->SetImageMap( &manager->unknown00 );
+				stream->SetImagePalette( &manager->sharedImages );
 			}
-			return stream->BeginLoad( file );
+			return stream->IncrementalLoad( file );
 		}
 
-		if ( stream->LoadStep( loadStepSize ) == NiStream::LOAD_DONE ) {
+		if ( stream->LoadChunk( loadStepSize ) == NiStream::LOAD_DONE ) {
 			ExtractModel( stream );
 			delete stream;
 			stream = NULL;
@@ -255,7 +259,7 @@ bool TGModelContainer::ExtractModel( NiStream *stream_ ) {
 	model = new TGAnimNode;
 	model->AttachChild( object, false );
 	model->Unknown6C5680();
-	NiObject::SetDefaultCopyType( NiObject::COPY_EXACT );
+	NiObject::SetCopyType( NiObject::COPY_EXACT );
 	model->Update( 0.0f );
 	model->UpdateProperties();
 
@@ -299,32 +303,32 @@ int TGModelContainer::CompareKey( char *key ) {
 
 /*
 ================
-TGModelContainer::WriteToStream
+TGModelContainer::Serialize
 ================
 */
-// FUNCTION: STBC 0x006c97d0 ?WriteToStream@TGModelContainer@@QAE_NPAVTGStream@@@Z
-bool TGModelContainer::WriteToStream( TGStream *stream_ ) {
-	stream_->VirtualSlot11( file );
-	stream_->VirtualSlot11( texturePath );
-	stream_->VirtualSlot11( nodeName );
+// FUNCTION: STBC 0x006c97d0 ?Serialize@TGModelContainer@@QAE_NPAVTGStream@@@Z
+bool TGModelContainer::Serialize( TGStream *stream_ ) {
+	stream_->WriteAllocatedString( file );
+	stream_->WriteAllocatedString( texturePath );
+	stream_->WriteAllocatedString( nodeName );
 	stream_->WriteLong( users );
 	return true;
 }
 
 /*
 ================
-TGModelContainer::ReadFromStream
+TGModelContainer::UnSerialize
 
-Reads what WriteToStream wrote and loads the model, placing it by the node.
+Reads what Serialize wrote and loads the model, placing it by the node.
 ================
 */
-// FUNCTION: STBC 0x006c9810 ?ReadFromStream@TGModelContainer@@QAE_NPAVTGStream@@@Z
-bool TGModelContainer::ReadFromStream( TGStream *stream_ ) {
+// FUNCTION: STBC 0x006c9810 ?UnSerialize@TGModelContainer@@QAE_NPAVTGStream@@@Z
+bool TGModelContainer::UnSerialize( TGStream *stream_ ) {
 	// BUG: the file name is read and freed unused, so the entry loads with no file
-	char *file_ = stream_->VirtualSlot10( -1 );
+	char *file_ = stream_->ReadAllocatedString( -1 );
 	// the stream's string is kept as is, not copied as SetTexturePath would
-	texturePath = stream_->VirtualSlot10( -1 );
-	char *nodeName_ = stream_->VirtualSlot10( -1 );
+	texturePath = stream_->ReadAllocatedString( -1 );
+	char *nodeName_ = stream_->ReadAllocatedString( -1 );
 	SetNodeName( nodeName_ );
 	Load( NULL, NULL );
 	if ( nodeName_ != NULL && model != NULL ) {

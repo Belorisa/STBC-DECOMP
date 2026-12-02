@@ -50,11 +50,11 @@ public:
 
 	virtual void			CreateTarget( char *textureAnimName );
 
-	virtual void			VirtualSlot35( int index, float time, float deltaTime, float lifeFraction );
-	virtual bool			VirtualSlot36( float time );
+	virtual void			UpdateParticle( int index, float time, float deltaTime, float lifeFraction );
+	virtual bool			EmitParticle( float time );
 	// keeps the order of the particles after the removed one
-	virtual void			VirtualSlot37( int index );
-	virtual void			VirtualSlot38();
+	virtual void			RemoveParticle( int index );
+	virtual void			RemoveAllParticles();
 
 							AnimTSParticleController();
 	// The script-side constructor (the SWIG wrapper AnimTSParticleController_Create).

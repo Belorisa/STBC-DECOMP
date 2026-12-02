@@ -15,7 +15,7 @@
 // FUNCTION: STBC 0x00803460 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00803690 _$E30
+// FUNCTION: STBC 0x00803690 _$E37
 // FUNCTION: STBC 0x008036a0 _$E70
 // FUNCTION: STBC 0x008036b0 _$E83
 // FUNCTION: STBC 0x008036c0 _$E41
@@ -32,10 +32,10 @@ const NiRTTI NiMultiTextureProperty::rtti( "NiMultiTextureProperty", &NiProperty
 
 /*
 ================
-NiMultiTextureProperty::Register
+NiMultiTextureProperty::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x801D30 ?Register@NiMultiTextureProperty@@SAHXZ
+// FUNCTION: STBC 0x801D30 ?RegisterLoader@NiMultiTextureProperty@@SAHXZ
 NiImplementRegister( NiMultiTextureProperty )
 
 // FUNCTION: STBC 0x00801e80 _$E100
@@ -46,23 +46,23 @@ NiPointer<NiMultiTextureProperty> NiMultiTextureProperty::defaultProperty;
 /*
 ===============================================================================
 
-	NiMultiTexturePropertyInit (name invented)
+	_NiMultiTexturePropertyInit (DamageTool.exe's name)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
 
 ===============================================================================
 */
-class NiMultiTexturePropertyInit {
+class _NiMultiTexturePropertyInit {
 public:
-	// FUNCTION: STBC 0x801F00 ??0NiMultiTexturePropertyInit@@QAE@XZ
-	NiMultiTexturePropertyInit() { NiMultiTextureProperty::defaultProperty = new NiMultiTextureProperty; }
-	~NiMultiTexturePropertyInit() { NiMultiTextureProperty::defaultProperty = 0; }
+	// FUNCTION: STBC 0x801F00 ??0_NiMultiTexturePropertyInit@@QAE@XZ
+	_NiMultiTexturePropertyInit() { NiMultiTextureProperty::defaultProperty = new NiMultiTextureProperty; }
+	~_NiMultiTexturePropertyInit() { NiMultiTextureProperty::defaultProperty = 0; }
 };
 
 // FUNCTION: STBC 0x00801ee0 _$E105
 // FUNCTION: STBC 0x00802050 _$E103
-static NiMultiTexturePropertyInit init;
+static _NiMultiTexturePropertyInit init;
 
 /*
 ================
@@ -132,16 +132,16 @@ void NiMultiTextureProperty::CopyMembers( NiMultiTextureProperty *dest ) {
 
 /*
 ================
-NiMultiTextureProperty::CreateObject
+NiMultiTextureProperty::CreateFromStream
 
 Creates the property and loads it, with a record for the maps' image link
 IDs.
 ================
 */
 // FUNCTION: STBC 0x802630
-void NiMultiTextureProperty::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiMultiTextureProperty::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiMultiTextureProperty *property = new NiMultiTextureProperty;
-	stream.SetLoadRecord( new NiMultiTexturePropertyLoadRecord );
+	stream.SetLoadRecord( new NiMultiTextureProperty::LinkRecord );
 	property->LoadBinary( stream );
 	object = property;
 }
@@ -168,7 +168,7 @@ void NiMultiTextureProperty::Map::LoadBinary( NiStream &stream, unsigned int ind
 		NiStreamLoadBinary( stream, unknown15 );
 	}
 
-	NiMultiTexturePropertyLoadRecord *record = (NiMultiTexturePropertyLoadRecord *)stream.GetLoadRecord();
+	NiMultiTextureProperty::LinkRecord *record = (NiMultiTextureProperty::LinkRecord *)stream.GetLoadRecord();
 	record->imageLinkIDs.SetAtGrow( index, imageLinkID );
 }
 
@@ -185,7 +185,7 @@ map. The record starts with no link ID for the first five maps.
 void NiMultiTextureProperty::LoadBinary( NiStream &stream ) {
 	NiProperty::LoadBinary( stream );
 
-	NiMultiTexturePropertyLoadRecord *record = (NiMultiTexturePropertyLoadRecord *)stream.GetLoadRecord();
+	NiMultiTextureProperty::LinkRecord *record = (NiMultiTextureProperty::LinkRecord *)stream.GetLoadRecord();
 	record->imageLinkIDs.SetAtGrow( DARK_INDEX, NULL );
 	record->imageLinkIDs.SetAtGrow( DETAIL_INDEX, NULL );
 	record->imageLinkIDs.SetAtGrow( GLOSS_INDEX, NULL );
@@ -219,7 +219,7 @@ Gives each map its image.
 void NiMultiTextureProperty::LinkObject( NiStream &stream ) {
 	NiProperty::LinkObject( stream );
 
-	NiMultiTexturePropertyLoadRecord *record = (NiMultiTexturePropertyLoadRecord *)stream.GetLoadRecord();
+	NiMultiTextureProperty::LinkRecord *record = (NiMultiTextureProperty::LinkRecord *)stream.GetLoadRecord();
 	for ( unsigned int i = 0; i < record->imageLinkIDs.GetSize(); i++ ) {
 		unsigned int linkID = (unsigned int)record->imageLinkIDs.GetAt( i );
 		if ( linkID ) {
@@ -399,7 +399,10 @@ void NiMultiTextureProperty::GetViewerStrings( NiTArray<char *> *strings ) {
 ================
 NiMultiTextureProperty::Map::IsEqual
 
-The images are equal when both or neither are set.
+The images are equal when both or neither are set. AnimOnly.exe's debug
+copy (0x4462FE) tests the images and the fields in one condition; that body
+is cheaper, and /Ob2 then expands it into NiMultiTextureProperty::IsEqual
+(0x802ED0), which retail calls it from: the bytes keep two tests.
 ================
 */
 // FUNCTION: STBC 0x803280

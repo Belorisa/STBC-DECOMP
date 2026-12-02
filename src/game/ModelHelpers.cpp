@@ -27,171 +27,176 @@
 #include "NiTriShape.h"
 #include "NiTriShapeData.h"
 #include "NiMain.h"
-#include "NiListener.h"
-#include "NiSoundSystem.h"
-#include "NiSource.h"
-
-// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0045be00 _$E475
-// FUNCTION: STBC 0x0045be20 _$E474
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x0045b7c0 _$E32
-// FUNCTION: STBC 0x0045b7d0 _$E29
-// FUNCTION: STBC 0x0045b7e0 _$E31
-// FUNCTION: STBC 0x0045b7f0 _$E30
-// FUNCTION: STBC 0x0045b800 _$E38
-// FUNCTION: STBC 0x0045b810 _$E35
-// FUNCTION: STBC 0x0045b820 _$E37
-// FUNCTION: STBC 0x0045b830 _$E36
+// FUNCTION: STBC 0x0045d920 _$E32
+// FUNCTION: STBC 0x0045d930 _$E29
+// FUNCTION: STBC 0x0045d940 _$E31
+// FUNCTION: STBC 0x0045d950 _$E30
+// FUNCTION: STBC 0x0045d960 _$E38
+// FUNCTION: STBC 0x0045d970 _$E35
+// FUNCTION: STBC 0x0045d980 _$E37
+// FUNCTION: STBC 0x0045d990 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0045b840 _$E45
-// FUNCTION: STBC 0x0045b850 _$E44
-// FUNCTION: STBC 0x0045b860 _$E288
-// FUNCTION: STBC 0x0045b870 _$E287
-// FUNCTION: STBC 0x0045b880 _$E60
-// FUNCTION: STBC 0x0045b890 _$E59
-// FUNCTION: STBC 0x0045b8a0 _$E56
-// FUNCTION: STBC 0x0045b8b0 _$E55
-// FUNCTION: STBC 0x0045b8c0 _$E64
-// FUNCTION: STBC 0x0045b8d0 _$E63
-// FUNCTION: STBC 0x0045b8e0 _$E68
-// FUNCTION: STBC 0x0045b8f0 _$E67
-// FUNCTION: STBC 0x0045b900 _$E192
-// FUNCTION: STBC 0x0045b910 _$E191
-// FUNCTION: STBC 0x0045b920 _$E134
-// FUNCTION: STBC 0x0045b930 _$E133
-// FUNCTION: STBC 0x0045b940 _$E147
-// FUNCTION: STBC 0x0045b950 _$E146
-// FUNCTION: STBC 0x0045b960 _$E197
-// FUNCTION: STBC 0x0045b970 _$E196
-// FUNCTION: STBC 0x0045b980 _$E293
-// FUNCTION: STBC 0x0045b990 _$E292
-// FUNCTION: STBC 0x0045b9a0 _$E201
-// FUNCTION: STBC 0x0045b9b0 _$E200
-// FUNCTION: STBC 0x0045b9c0 _$E297
-// FUNCTION: STBC 0x0045b9d0 _$E296
-// FUNCTION: STBC 0x0045b9e0 _$E304
-// FUNCTION: STBC 0x0045b9f0 _$E303
-// FUNCTION: STBC 0x0045ba00 _$E314
-// FUNCTION: STBC 0x0045ba10 _$E313
-// FUNCTION: STBC 0x0045ba20 _$E318
-// FUNCTION: STBC 0x0045ba30 _$E317
-// FUNCTION: STBC 0x0045ba40 _$E92
-// FUNCTION: STBC 0x0045ba50 _$E91
-// FUNCTION: STBC 0x0045ba60 _$E259
-// FUNCTION: STBC 0x0045ba70 _$E258
-// FUNCTION: STBC 0x0045ba80 _$E266
-// FUNCTION: STBC 0x0045ba90 _$E265
-// FUNCTION: STBC 0x0045baa0 _$E270
-// FUNCTION: STBC 0x0045bab0 _$E269
-// FUNCTION: STBC 0x0045bac0 _$E274
-// FUNCTION: STBC 0x0045bad0 _$E273
-// FUNCTION: STBC 0x0045bae0 _$E278
-// FUNCTION: STBC 0x0045baf0 _$E277
-// FUNCTION: STBC 0x0045bb00 _$E284
-// FUNCTION: STBC 0x0045bb10 _$E283
-// FUNCTION: STBC 0x0045bb20 _$E322
-// FUNCTION: STBC 0x0045bb30 _$E321
-// FUNCTION: STBC 0x0045bb40 _$E326
-// FUNCTION: STBC 0x0045bb50 _$E325
-// FUNCTION: STBC 0x0045bb60 _$E330
-// FUNCTION: STBC 0x0045bb70 _$E329
-// FUNCTION: STBC 0x0045bb80 _$E334
-// FUNCTION: STBC 0x0045bb90 _$E333
-// FUNCTION: STBC 0x0045bba0 _$E338
-// FUNCTION: STBC 0x0045bbb0 _$E337
-// FUNCTION: STBC 0x0045bbc0 _$E342
-// FUNCTION: STBC 0x0045bbd0 _$E341
-// FUNCTION: STBC 0x0045bbe0 _$E346
-// FUNCTION: STBC 0x0045bbf0 _$E345
-// FUNCTION: STBC 0x0045bc00 _$E350
-// FUNCTION: STBC 0x0045bc10 _$E349
-// FUNCTION: STBC 0x0045bc20 _$E354
-// FUNCTION: STBC 0x0045bc30 _$E353
-// FUNCTION: STBC 0x0045bc40 _$E358
-// FUNCTION: STBC 0x0045bc50 _$E357
-// FUNCTION: STBC 0x0045bc60 _$E97
-// FUNCTION: STBC 0x0045bc70 _$E96
-// FUNCTION: STBC 0x0045bc80 _$E362
-// FUNCTION: STBC 0x0045bc90 _$E361
-// FUNCTION: STBC 0x0045bca0 _$E102
-// FUNCTION: STBC 0x0045bcb0 _$E101
-// FUNCTION: STBC 0x0045bcc0 _$E366
-// FUNCTION: STBC 0x0045bcd0 _$E365
-// FUNCTION: STBC 0x0045bce0 _$E370
-// FUNCTION: STBC 0x0045bcf0 _$E369
-// FUNCTION: STBC 0x0045bd00 _$E374
-// FUNCTION: STBC 0x0045bd10 _$E373
-// FUNCTION: STBC 0x0045bd20 _$E378
-// FUNCTION: STBC 0x0045bd30 _$E377
-// FUNCTION: STBC 0x0045bd40 _$E111
-// FUNCTION: STBC 0x0045bd50 _$E110
-// FUNCTION: STBC 0x0045bd60 _$E382
-// FUNCTION: STBC 0x0045bd70 _$E381
-// FUNCTION: STBC 0x0045bd80 _$E386
-// FUNCTION: STBC 0x0045bd90 _$E385
-// FUNCTION: STBC 0x0045bda0 _$E390
-// FUNCTION: STBC 0x0045bdb0 _$E389
-// FUNCTION: STBC 0x0045bdc0 _$E117
-// FUNCTION: STBC 0x0045bdd0 _$E116
-// FUNCTION: STBC 0x0045bde0 _$E122
-// FUNCTION: STBC 0x0045bdf0 _$E121
-// FUNCTION: STBC 0x0045be30 _$E152
-// FUNCTION: STBC 0x0045be40 _$E151
-// FUNCTION: STBC 0x0045be50 _$E394
-// FUNCTION: STBC 0x0045be60 _$E393
-// FUNCTION: STBC 0x0045be70 _$E157
-// FUNCTION: STBC 0x0045be80 _$E156
-// FUNCTION: STBC 0x0045be90 _$E398
-// FUNCTION: STBC 0x0045bea0 _$E397
-// FUNCTION: STBC 0x0045beb0 _$E402
-// FUNCTION: STBC 0x0045bec0 _$E401
-// FUNCTION: STBC 0x0045bed0 _$E162
-// FUNCTION: STBC 0x0045bee0 _$E161
-// FUNCTION: STBC 0x0045bef0 _$E406
-// FUNCTION: STBC 0x0045bf00 _$E405
-// FUNCTION: STBC 0x0045bf10 _$E127
-// FUNCTION: STBC 0x0045bf20 _$E126
-// FUNCTION: STBC 0x0045bf30 _$E410
-// FUNCTION: STBC 0x0045bf40 _$E409
-// FUNCTION: STBC 0x0045bf50 _$E414
-// FUNCTION: STBC 0x0045bf60 _$E413
-// FUNCTION: STBC 0x0045bf70 _$E167
-// FUNCTION: STBC 0x0045bf80 _$E166
-// FUNCTION: STBC 0x0045bf90 _$E172
-// FUNCTION: STBC 0x0045bfa0 _$E171
-// FUNCTION: STBC 0x0045bfb0 _$E418
-// FUNCTION: STBC 0x0045bfc0 _$E417
-// FUNCTION: STBC 0x0045bfd0 _$E422
-// FUNCTION: STBC 0x0045bfe0 _$E421
-// FUNCTION: STBC 0x0045bff0 _$E426
-// FUNCTION: STBC 0x0045c000 _$E425
-// FUNCTION: STBC 0x0045c010 _$E430
-// FUNCTION: STBC 0x0045c020 _$E429
-// FUNCTION: STBC 0x0045c030 _$E434
-// FUNCTION: STBC 0x0045c040 _$E433
-// FUNCTION: STBC 0x0045c050 _$E438
-// FUNCTION: STBC 0x0045c060 _$E437
-// FUNCTION: STBC 0x0045c070 _$E442
-// FUNCTION: STBC 0x0045c080 _$E441
-// FUNCTION: STBC 0x0045c090 _$E446
-// FUNCTION: STBC 0x0045c0a0 _$E445
-// FUNCTION: STBC 0x0045c0b0 _$E177
-// FUNCTION: STBC 0x0045c0c0 _$E176
-// FUNCTION: STBC 0x0045c0d0 _$E450
-// FUNCTION: STBC 0x0045c0e0 _$E449
-// FUNCTION: STBC 0x0045c0f0 _$E182
-// FUNCTION: STBC 0x0045c100 _$E181
-// FUNCTION: STBC 0x0045c110 _$E187
-// FUNCTION: STBC 0x0045c120 _$E186
-// FUNCTION: STBC 0x0045c130 _$E454
-// FUNCTION: STBC 0x0045c140 _$E453
-// FUNCTION: STBC 0x0045c150 _$E459
-// FUNCTION: STBC 0x0045c160 _$E458
-// FUNCTION: STBC 0x0045c170 _$E463
-// FUNCTION: STBC 0x0045c180 _$E462
+// FUNCTION: STBC 0x0045d9e0 _$E52
+// FUNCTION: STBC 0x0045d9f0 _$E51
+// FUNCTION: STBC 0x0045da00 _$E60
+// FUNCTION: STBC 0x0045da10 _$E59
+// FUNCTION: STBC 0x0045da20 _$E56
+// FUNCTION: STBC 0x0045da30 _$E55
+// FUNCTION: STBC 0x0045da40 _$E64
+// FUNCTION: STBC 0x0045da50 _$E63
+// FUNCTION: STBC 0x0045da60 _$E68
+// FUNCTION: STBC 0x0045da70 _$E67
+// FUNCTION: STBC 0x0045da80 _$E90
+// FUNCTION: STBC 0x0045da90 _$E89
+// FUNCTION: STBC 0x0045dad0 _$E231
+// FUNCTION: STBC 0x0045dae0 _$E230
+// FUNCTION: STBC 0x0045daf0 _$E183
+// FUNCTION: STBC 0x0045db00 _$E182
+// FUNCTION: STBC 0x0045db10 _$E196
+// FUNCTION: STBC 0x0045db20 _$E195
+// FUNCTION: STBC 0x0045db30 _$E95
+// FUNCTION: STBC 0x0045db40 _$E94
+// FUNCTION: STBC 0x0045db50 _$E293
+// FUNCTION: STBC 0x0045db60 _$E292
+// FUNCTION: STBC 0x0045db70 _$E99
+// FUNCTION: STBC 0x0045db80 _$E98
+// FUNCTION: STBC 0x0045db90 _$E297
+// FUNCTION: STBC 0x0045dba0 _$E296
+// FUNCTION: STBC 0x0045dbb0 _$E304
+// FUNCTION: STBC 0x0045dbc0 _$E303
+// FUNCTION: STBC 0x0045dbd0 _$E314
+// FUNCTION: STBC 0x0045dbe0 _$E313
+// FUNCTION: STBC 0x0045dbf0 _$E318
+// FUNCTION: STBC 0x0045dc00 _$E317
+// FUNCTION: STBC 0x0045dc10 _$E236
+// FUNCTION: STBC 0x0045dc20 _$E235
+// FUNCTION: STBC 0x0045dc30 _$E162
+// FUNCTION: STBC 0x0045dc40 _$E161
+// FUNCTION: STBC 0x0045dc50 _$E166
+// FUNCTION: STBC 0x0045dc60 _$E165
+// FUNCTION: STBC 0x0045dc70 _$E210
+// FUNCTION: STBC 0x0045dc80 _$E209
+// FUNCTION: STBC 0x0045dc90 _$E217
+// FUNCTION: STBC 0x0045dca0 _$E216
+// FUNCTION: STBC 0x0045dcb0 _$E221
+// FUNCTION: STBC 0x0045dcc0 _$E220
+// FUNCTION: STBC 0x0045dcd0 _$E227
+// FUNCTION: STBC 0x0045dce0 _$E226
+// FUNCTION: STBC 0x0045dcf0 _$E322
+// FUNCTION: STBC 0x0045dd00 _$E321
+// FUNCTION: STBC 0x0045dd10 _$E326
+// FUNCTION: STBC 0x0045dd20 _$E325
+// FUNCTION: STBC 0x0045dd30 _$E330
+// FUNCTION: STBC 0x0045dd40 _$E329
+// FUNCTION: STBC 0x0045dd50 _$E334
+// FUNCTION: STBC 0x0045dd60 _$E333
+// FUNCTION: STBC 0x0045dd70 _$E338
+// FUNCTION: STBC 0x0045dd80 _$E337
+// FUNCTION: STBC 0x0045dd90 _$E342
+// FUNCTION: STBC 0x0045dda0 _$E341
+// FUNCTION: STBC 0x0045ddb0 _$E346
+// FUNCTION: STBC 0x0045ddc0 _$E345
+// FUNCTION: STBC 0x0045ddd0 _$E350
+// FUNCTION: STBC 0x0045dde0 _$E349
+// FUNCTION: STBC 0x0045ddf0 _$E354
+// FUNCTION: STBC 0x0045de00 _$E353
+// FUNCTION: STBC 0x0045de10 _$E358
+// FUNCTION: STBC 0x0045de20 _$E357
+// FUNCTION: STBC 0x0045de30 _$E241
+// FUNCTION: STBC 0x0045de40 _$E240
+// FUNCTION: STBC 0x0045de50 _$E362
+// FUNCTION: STBC 0x0045de60 _$E361
+// FUNCTION: STBC 0x0045de70 _$E246
+// FUNCTION: STBC 0x0045de80 _$E245
+// FUNCTION: STBC 0x0045de90 _$E366
+// FUNCTION: STBC 0x0045dea0 _$E365
+// FUNCTION: STBC 0x0045deb0 _$E370
+// FUNCTION: STBC 0x0045dec0 _$E369
+// FUNCTION: STBC 0x0045ded0 _$E374
+// FUNCTION: STBC 0x0045dee0 _$E373
+// FUNCTION: STBC 0x0045def0 _$E378
+// FUNCTION: STBC 0x0045df00 _$E377
+// FUNCTION: STBC 0x0045df10 _$E251
+// FUNCTION: STBC 0x0045df20 _$E250
+// FUNCTION: STBC 0x0045df30 _$E382
+// FUNCTION: STBC 0x0045df40 _$E381
+// FUNCTION: STBC 0x0045df50 _$E386
+// FUNCTION: STBC 0x0045df60 _$E385
+// FUNCTION: STBC 0x0045df70 _$E390
+// FUNCTION: STBC 0x0045df80 _$E389
+// FUNCTION: STBC 0x0045df90 _$E257
+// FUNCTION: STBC 0x0045dfa0 _$E256
+// FUNCTION: STBC 0x0045dfb0 _$E171
+// FUNCTION: STBC 0x0045dfc0 _$E170
+// FUNCTION: STBC 0x0045dfd0 _$E201
+// FUNCTION: STBC 0x0045dfe0 _$E200
+// FUNCTION: STBC 0x0045e080 _$E394
+// FUNCTION: STBC 0x0045e090 _$E393
+// FUNCTION: STBC 0x0045e0a0 _$E262
+// FUNCTION: STBC 0x0045e0b0 _$E261
+// FUNCTION: STBC 0x0045e0c0 _$E398
+// FUNCTION: STBC 0x0045e0d0 _$E397
+// FUNCTION: STBC 0x0045e0e0 _$E402
+// FUNCTION: STBC 0x0045e0f0 _$E401
+// FUNCTION: STBC 0x0045e100 _$E267
+// FUNCTION: STBC 0x0045e110 _$E266
+// FUNCTION: STBC 0x0045e120 _$E406
+// FUNCTION: STBC 0x0045e130 _$E405
+// FUNCTION: STBC 0x0045e140 _$E176
+// FUNCTION: STBC 0x0045e150 _$E175
+// FUNCTION: STBC 0x0045e160 _$E410
+// FUNCTION: STBC 0x0045e170 _$E409
+// FUNCTION: STBC 0x0045e180 _$E414
+// FUNCTION: STBC 0x0045e190 _$E413
+// FUNCTION: STBC 0x0045e1a0 _$E206
+// FUNCTION: STBC 0x0045e1b0 _$E205
+// FUNCTION: STBC 0x0045e1d0 _$E272
+// FUNCTION: STBC 0x0045e1e0 _$E271
+// FUNCTION: STBC 0x0045e1f0 _$E418
+// FUNCTION: STBC 0x0045e200 _$E417
+// FUNCTION: STBC 0x0045e210 _$E422
+// FUNCTION: STBC 0x0045e220 _$E421
+// FUNCTION: STBC 0x0045e230 _$E426
+// FUNCTION: STBC 0x0045e240 _$E425
+// FUNCTION: STBC 0x0045e250 _$E430
+// FUNCTION: STBC 0x0045e260 _$E429
+// FUNCTION: STBC 0x0045e270 _$E434
+// FUNCTION: STBC 0x0045e280 _$E433
+// FUNCTION: STBC 0x0045e290 _$E438
+// FUNCTION: STBC 0x0045e2a0 _$E437
+// FUNCTION: STBC 0x0045e2b0 _$E442
+// FUNCTION: STBC 0x0045e2c0 _$E441
+// FUNCTION: STBC 0x0045e2d0 _$E446
+// FUNCTION: STBC 0x0045e2e0 _$E445
+// FUNCTION: STBC 0x0045e2f0 _$E277
+// FUNCTION: STBC 0x0045e300 _$E276
+// FUNCTION: STBC 0x0045e310 _$E450
+// FUNCTION: STBC 0x0045e320 _$E449
+// FUNCTION: STBC 0x0045e330 _$E282
+// FUNCTION: STBC 0x0045e340 _$E281
+// FUNCTION: STBC 0x0045e350 _$E287
+// FUNCTION: STBC 0x0045e360 _$E286
+// FUNCTION: STBC 0x0045e370 _$E132
+// FUNCTION: STBC 0x0045e380 _$E131
+// FUNCTION: STBC 0x0045e390 _$E114
+// FUNCTION: STBC 0x0045e3a0 _$E113
+// FUNCTION: STBC 0x0045e3b0 _$E123
+// FUNCTION: STBC 0x0045e3c0 _$E122
+// FUNCTION: STBC 0x0045e3d0 _$E136
+// FUNCTION: STBC 0x0045e3e0 _$E135
+// FUNCTION: STBC 0x0045e3f0 _$E141
+// FUNCTION: STBC 0x0045e400 _$E140
+// FUNCTION: STBC 0x0045e410 _$E145
+// FUNCTION: STBC 0x0045e420 _$E144
+// FUNCTION: STBC 0x0045e430 _$E149
+// FUNCTION: STBC 0x0045e440 _$E148
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x0045daa0 _$E462
+// FUNCTION: STBC 0x0045dac0 _$E461
 
 /*
 ================
@@ -324,30 +329,30 @@ void TouchTextureImages( NiAVObject *object ) {
 
 	NiTextureProperty *texture = (NiTextureProperty *)(NiProperty *)object->GetProperty( NiTextureProperty::TEXTURE );
 	if ( texture != NULL && texture->GetImage() != NULL ) {
-		texture->GetImage()->unknown20++;
+		texture->GetImage()->changeCount++;
 	}
 
 	NiMultiTextureProperty *property = NiDynamicCast( NiMultiTextureProperty, object->GetProperty( NiMultiTextureProperty::MULTI_TEXTURE ) );
 	if ( property != NULL ) {
 		NiMultiTextureProperty::Map *map = property->GetMap( NiMultiTextureProperty::DARK_INDEX );
 		if ( map != NULL && map->image != NULL ) {
-			map->image->unknown20++;
+			map->image->changeCount++;
 		}
 		map = property->GetMap( NiMultiTextureProperty::DETAIL_INDEX );
 		if ( map != NULL && map->image != NULL ) {
-			map->image->unknown20++;
+			map->image->changeCount++;
 		}
 		map = property->GetMap( NiMultiTextureProperty::GLOSS_INDEX );
 		if ( map != NULL && map->image != NULL ) {
-			map->image->unknown20++;
+			map->image->changeCount++;
 		}
 		map = property->GetMap( NiMultiTextureProperty::GLOW_INDEX );
 		if ( map != NULL && map->image != NULL ) {
-			map->image->unknown20++;
+			map->image->changeCount++;
 		}
 		map = property->GetMap( NiMultiTextureProperty::GLOW_ALPHA_INDEX );
 		if ( map != NULL && map->image != NULL ) {
-			map->image->unknown20++;
+			map->image->changeCount++;
 		}
 	}
 
@@ -426,7 +431,7 @@ the name is invented.
 ================
 */
 // FUNCTION: STBC 0x0045cd20
-// PARKED: declaration count: the loop's back edge lands before or after the inlined GetAt's bounds check with the declarations the unit sees (ctxscan: exact with 1-63 more, 99.9 with 0; listed in config/declaration_sensitive.txt)
+// PARKED: C2's jcc threading memo: the loop's back edge skips the inlined GetAt's bounds check unless its tuples reuse the addresses of EnableGlossMaps' last threaded pair, which the path's and the header names' lengths decide (tools/c2memo.py; docs/c2-backend.md, "The threading memo and the path's length"; listed in config/declaration_sensitive.txt)
 void DisableGlossMaps( NiAVObject *object ) {
 	if ( object == NULL ) {
 		return;
@@ -505,6 +510,29 @@ void UnshareTriShapeData( NiObject *object, bool always ) {
 
 /*
 ================
+RemovePropertyFromTree
+
+Takes the property of the type off the object and off every object below it
+(invented name; BaseObjectClass::RemovePropertyFromTree is the same walk
+without the NULL test first).
+================
+*/
+// FUNCTION: STBC 0x0045d1d0 ?RemovePropertyFromTree@@YAXPAVNiAVObject@@H@Z
+void RemovePropertyFromTree( NiAVObject *object, int type ) {
+	if ( object == NULL ) {
+		return;
+	}
+	object->RemoveProperty( type );
+	if ( object->IsKindOf( &NiNode::rtti ) ) {
+		NiNode *node = (NiNode *)object;
+		for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
+			RemovePropertyFromTree( node->GetAt( i ), type );
+		}
+	}
+}
+
+/*
+================
 ClearRevisionIDs
 ================
 */
@@ -523,29 +551,6 @@ void ClearRevisionIDs( NiAVObject *object ) {
 	if ( node != NULL ) {
 		for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
 			ClearRevisionIDs( node->GetAt( i ) );
-		}
-	}
-}
-
-/*
-================
-RemovePropertyFromTree
-
-Takes the property of the type off the object and off every object below it
-(invented name; BaseObjectClass::RemovePropertyFromTree is the same walk
-without the NULL test first).
-================
-*/
-// FUNCTION: STBC 0x0045d1d0 ?RemovePropertyFromTree@@YAXPAVNiAVObject@@H@Z
-void RemovePropertyFromTree( NiAVObject *object, int type ) {
-	if ( object == NULL ) {
-		return;
-	}
-	object->RemoveProperty( type );
-	if ( object->IsKindOf( &NiNode::rtti ) ) {
-		NiNode *node = (NiNode *)object;
-		for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
-			RemovePropertyFromTree( node->GetAt( i ), type );
 		}
 	}
 }

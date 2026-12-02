@@ -40,7 +40,7 @@ class TGIntEvent;
 class TGObject;
 
 // GetObjType's value for an STSubPane.
-#define STSUBPANE_TYPE			0x80EA
+#define CT_ST_SUB_PANE			0x80EA
 
 // The flag SetRadioGroup sets: choosing one button of the pane unchooses
 // the others (invented name).
@@ -62,10 +62,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00532f80 ?GetObjType@STSubPane@@UAEHXZ
-	virtual int		GetObjType( void ) { return STSUBPANE_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_SUB_PANE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00532ff0 ?GetClassName@STSubPane@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STSubPane"; }
 	// FUNCTION: STBC 0x00533000 ?GetSwigTypeName@STSubPane@@UAEPADXZ
@@ -81,7 +81,7 @@ public:
 	virtual void	GotFocus( bool layout = true );
 	virtual void	GetDesiredSize( NiPoint2 *size );
 	virtual void	Layout( void );
-	virtual void	VirtualSlot59( void );
+	virtual void	UpdateCompletelyVisible( void );
 
 	// TGPane
 	virtual void	InsertChild( int index, TGUIObject *child, float x = 0.0f, float y = 0.0f, bool layout = true );
@@ -174,7 +174,7 @@ STSubPane::IsTypeOf
 */
 // FUNCTION: STBC 0x00532f90
 inline bool STSubPane::IsTypeOf( int type ) {
-	if ( type == STSUBPANE_TYPE ) {
+	if ( type == CT_ST_SUB_PANE ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );

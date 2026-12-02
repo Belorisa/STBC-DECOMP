@@ -32,7 +32,7 @@ class TGLocalizationDatabase;
 class TGParagraph;
 
 // GetObjType's value for a SubtitleAction.
-#define SUBTITLEACTION_TYPE		0x811C
+#define CT_SUBTITLE_ACTION		0x811C
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00442ed0 ??_GSubtitleAction@@UAEPAXI@Z @game/UtopiaModule
@@ -55,10 +55,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00442e50 ?GetObjType@SubtitleAction@@UAEHXZ @game/UtopiaModule
-	virtual int		GetObjType( void ) { return SUBTITLEACTION_TYPE; }
+	virtual int		GetObjType( void ) { return CT_SUBTITLE_ACTION; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x00442ea0 ?GetClassName@SubtitleAction@@UAEPADXZ @game/UtopiaModule
@@ -76,7 +76,7 @@ public:
 protected:
 	long			lineID;					// 0x28 the subtitle window's line; 0 before Play
 	TGString		text;					// 0x2C shown when there is no paragraph
-	TGParagraph *	paragraph;				// 0x3C shown instead of the text; its ID between ReadFromStream and PostFixUp once shown
+	TGParagraph *	paragraph;				// 0x3C shown instead of the text; its ID between UnSerialize and PostFixUp once shown
 	float			durationScale;			// 0x40 Play multiplies a positive duration by it
 };
 
@@ -87,7 +87,7 @@ SubtitleAction::IsTypeOf
 */
 // FUNCTION: STBC 0x00442e60 ?IsTypeOf@SubtitleAction@@UAE_NH@Z @game/UtopiaModule
 inline bool SubtitleAction::IsTypeOf( int type ) {
-	if ( type == SUBTITLEACTION_TYPE ) {
+	if ( type == CT_SUBTITLE_ACTION ) {
 		return true;
 	}
 	return TGTimedAction::IsTypeOf( type );

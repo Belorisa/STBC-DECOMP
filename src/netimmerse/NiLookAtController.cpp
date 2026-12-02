@@ -9,8 +9,8 @@
 #include "NiLinFloatKey.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007a8130 _$E30
-// FUNCTION: STBC 0x007a8140 _$E29
+// FUNCTION: STBC 0x007a8130 _$E37
+// FUNCTION: STBC 0x007a8140 _$E36
 // FUNCTION: STBC 0x007a8150 _$E45
 // FUNCTION: STBC 0x007a8160 _$E44
 // FUNCTION: STBC 0x007a8170 _$E41
@@ -19,18 +19,18 @@
 // FUNCTION: STBC 0x007a81a0 _$E48
 // FUNCTION: STBC 0x007a81b0 _$E53
 // FUNCTION: STBC 0x007a81c0 _$E52
-// FUNCTION: STBC 0x007a81d0 _$E177
-// FUNCTION: STBC 0x007a81e0 _$E176
-// FUNCTION: STBC 0x007a8260 _$E181
-// FUNCTION: STBC 0x007a8270 _$E180
-// FUNCTION: STBC 0x007a82b0 _$E186
-// FUNCTION: STBC 0x007a82c0 _$E185
-// FUNCTION: STBC 0x007a82d0 _$E190
-// FUNCTION: STBC 0x007a82e0 _$E189
+// FUNCTION: STBC 0x007a81d0 _$E75
+// FUNCTION: STBC 0x007a81e0 _$E74
+// FUNCTION: STBC 0x007a8260 _$E79
+// FUNCTION: STBC 0x007a8270 _$E78
+// FUNCTION: STBC 0x007a82b0 _$E84
+// FUNCTION: STBC 0x007a82c0 _$E83
+// FUNCTION: STBC 0x007a82d0 _$E88
+// FUNCTION: STBC 0x007a82e0 _$E87
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007a80e0 _$E216
-// FUNCTION: STBC 0x007a8100 _$E215
+// FUNCTION: STBC 0x007a80e0 _$E114
+// FUNCTION: STBC 0x007a8100 _$E113
 // FUNCTION: STBC 0x007a8060 _$E17
 // FUNCTION: STBC 0x007a8070 _$E14
 // FUNCTION: STBC 0x007a8080 _$E16
@@ -40,28 +40,28 @@
 // FUNCTION: STBC 0x007a80c0 _$E22
 // FUNCTION: STBC 0x007a80d0 _$E21
 
-// FUNCTION: STBC 0x007a7610 _$E209
-// FUNCTION: STBC 0x007a7620 _$E205
-// FUNCTION: STBC 0x007a7640 _$E208
-// FUNCTION: STBC 0x007a7650 _$E206
+// FUNCTION: STBC 0x007a7610 _$E107
+// FUNCTION: STBC 0x007a7620 _$E103
+// FUNCTION: STBC 0x007a7640 _$E106
+// FUNCTION: STBC 0x007a7650 _$E104
 // DATA: STBC 0x9A04B8 ?rtti@NiLookAtController@@2VNiRTTI@@B
 const NiRTTI NiLookAtController::rtti( "NiLookAtController", &NiTimeController::rtti );
 
 /*
 ================
-NiLookAtController::Register
+NiLookAtController::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7A7670 ?Register@NiLookAtController@@SAHXZ
+// FUNCTION: STBC 0x7A7670 ?RegisterLoader@NiLookAtController@@SAHXZ
 NiImplementRegister( NiLookAtController )
 
 /*
 ================
-NiLookAtController::FindController
+NiLookAtController::GetController
 ================
 */
 // FUNCTION: STBC 0x7A77C0
-NiLookAtController *NiLookAtController::FindController( NiObjectNET *target ) {
+NiLookAtController *NiLookAtController::GetController( NiObjectNET *target ) {
 	for ( NiTimeController *controller = target->GetControllers(); controller; controller = controller->GetNext() ) {
 		NiLookAtController *lookAtController = NiDynamicCast( NiLookAtController, controller );
 		if ( lookAtController ) {
@@ -209,13 +209,13 @@ void NiLookAtController::ProcessClone( NiObject *clone ) {
 
 /*
 ================
-NiLookAtController::CreateObject
+NiLookAtController::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7A7DC0
-void NiLookAtController::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiLookAtController::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiLookAtController *controller = new NiLookAtController;
-	stream.SetLoadRecord( new NiLookAtControllerLoadRecord );
+	stream.SetLoadRecord( new NiLookAtController::LinkRecord );
 	controller->LoadBinary( stream );
 	object = controller;
 }
@@ -230,7 +230,7 @@ The looked-at object's link ID.
 // FUNCTION: STBC 0x7A7E60
 void NiLookAtController::LoadBinary( NiStream &stream ) {
 	NiTimeController::LoadBinary( stream );
-	NiLookAtControllerLoadRecord *record = (NiLookAtControllerLoadRecord *)stream.GetLoadRecord();
+	NiLookAtController::LinkRecord *record = (NiLookAtController::LinkRecord *)stream.GetLoadRecord();
 	NiStreamLoadBinary( stream, record->lookAtLinkID );
 }
 
@@ -242,7 +242,7 @@ NiLookAtController::LinkObject
 // FUNCTION: STBC 0x7A7E80
 void NiLookAtController::LinkObject( NiStream &stream ) {
 	NiTimeController::LinkObject( stream );
-	NiLookAtControllerLoadRecord *record = (NiLookAtControllerLoadRecord *)stream.GetLoadRecord();
+	NiLookAtController::LinkRecord *record = (NiLookAtController::LinkRecord *)stream.GetLoadRecord();
 	if ( record && record->lookAtLinkID ) {
 		lookAt = (NiAVObject *)stream.GetObjectFromLinkID( record->lookAtLinkID );
 	} else {

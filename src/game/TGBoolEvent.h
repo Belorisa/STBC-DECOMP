@@ -22,7 +22,7 @@
 #include "TGEvent.h"
 
 // GetObjType's value for a TGBoolEvent.
-#define TGBOOLEVENT_TYPE		0x104
+#define CT_TG_BOOL_EVENT		0x104
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00437240 ??_GTGBoolEvent@@UAEPAXI@Z @game/TGParagraph
@@ -34,10 +34,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x004371d0 ?GetObjType@TGBoolEvent@@UAEHXZ @game/TGParagraph
-	virtual int		GetObjType( void ) { return TGBOOLEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_BOOL_EVENT; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00437210 ?GetClassName@TGBoolEvent@@UAEPADXZ @game/TGParagraph
 	virtual char *	GetClassName( void ) { return "TGBoolEvent"; }
 	// FUNCTION: STBC 0x00437220 ?GetSwigTypeName@TGBoolEvent@@UAEPADXZ @game/TGParagraph
@@ -77,7 +77,7 @@ TGBoolEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x004371e0 ?IsTypeOf@TGBoolEvent@@UAE_NH@Z @game/TGParagraph
 inline bool TGBoolEvent::IsTypeOf( int type ) {
-	if ( type == TGBOOLEVENT_TYPE ) {
+	if ( type == CT_TG_BOOL_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );

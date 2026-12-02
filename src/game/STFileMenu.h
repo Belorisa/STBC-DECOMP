@@ -23,7 +23,7 @@
 class TGObject;
 
 // GetObjType's value for an STFileMenu.
-#define STFILEMENU_TYPE			0x80E6
+#define CT_ST_FILE_MENU			0x80E6
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class TGString;
@@ -39,10 +39,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00520f20 ?GetObjType@STFileMenu@@UAEHXZ
-	virtual int		GetObjType( void ) { return STFILEMENU_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_FILE_MENU; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00520fb0 ?GetClassName@STFileMenu@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STFileMenu"; }
 	// FUNCTION: STBC 0x00520fc0 ?GetSwigTypeName@STFileMenu@@UAEPADXZ
@@ -89,7 +89,7 @@ STFileMenu::IsTypeOf
 */
 // FUNCTION: STBC 0x00520f30 ?IsTypeOf@STFileMenu@@UAE_NH@Z
 inline bool STFileMenu::IsTypeOf( int type ) {
-	if ( type == STFILEMENU_TYPE ) {
+	if ( type == CT_ST_FILE_MENU ) {
 		return true;
 	}
 	return STTopLevelMenu::IsTypeOf( type );

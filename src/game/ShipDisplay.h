@@ -25,7 +25,7 @@ class DamageDisplay;
 class STFillGauge;
 
 // GetObjType's value for a ShipDisplay (the type its Cast checks).
-#define SHIPDISPLAY_TYPE		0x811D
+#define CT_SHIP_DISPLAY		0x811D
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00546bf0 ??_GShipDisplay@@UAEPAXI@Z
@@ -45,10 +45,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00546b30 ?GetObjType@ShipDisplay@@UAEHXZ
-	virtual int		GetObjType( void ) { return SHIPDISPLAY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_SHIP_DISPLAY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x00546bb0 ?GetClassName@ShipDisplay@@UAEPADXZ
@@ -99,7 +99,7 @@ ShipDisplay::IsTypeOf
 */
 // FUNCTION: STBC 0x00546b40 ?IsTypeOf@ShipDisplay@@UAE_NH@Z
 inline bool ShipDisplay::IsTypeOf( int type ) {
-	if ( type == SHIPDISPLAY_TYPE ) {
+	if ( type == CT_SHIP_DISPLAY ) {
 		return true;
 	}
 	return STStylizedWindow::IsTypeOf( type );

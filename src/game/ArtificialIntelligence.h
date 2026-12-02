@@ -80,7 +80,7 @@ public:
 	};
 
 					ArtificialIntelligence( PhysicsObjectClass *object, char *name_ );
-	// Reads what WriteToStream wrote, after the type; ok is cleared on a
+	// Reads what Serialize wrote, after the type; ok is cleared on a
 	// failure.
 					ArtificialIntelligence( TGStream *stream, bool *ok );
 	virtual			~ArtificialIntelligence( void );
@@ -102,16 +102,16 @@ public:
 	virtual int		Update( double time );		// an updateStatus_t; the time is passed on to the script (invented name)
 	virtual ArtificialIntelligence *	VirtualSlot13( void );	// the AI the manager files (this one, here)
 	virtual bool	IsDormant( void );
-	virtual PyObject *	VirtualSlot15( void );	// a new Python shadow instance of the AI
+	virtual PyObject *	CreatePythonInstance( void );	// a new Python shadow instance of the AI (invented name)
 	// Writes the AI's state; the type comes first (GetAIType).
-	virtual bool	WriteToStream( TGStream *stream );		// invented name
+	virtual bool	Serialize( TGStream *stream );		// invented name
 	// After a load (TGObject's names: ConditionalAI's overrides fill these
 	// slots and TGConditionHandler's alike, through the thunks 0x47AD00 and
 	// 0x47AD10).
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual int		GetAIType( void ) = 0;		// an aiType_t (invented name)
-	virtual bool	VirtualSlot20( int );
+	virtual bool	IsAIType( int );	// whether the AI is of the aiType_t, as each override tests its own and passes the rest on (invented name)
 
 	PhysicsObjectClass *	GetObject( void );
 	ShipClass *	GetShip( void );

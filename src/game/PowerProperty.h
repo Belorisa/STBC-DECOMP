@@ -21,7 +21,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type PowerProperty::Cast (0x68B290) checks.
-#define POWERPROPERTY_TYPE		0x813E
+#define CT_POWER_PROPERTY		0x813E
 
 // FUNCTION: STBC 0x0068b4d0 ??_GPowerProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -32,10 +32,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0068b350 ?GetObjType@PowerProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return POWERPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_POWER_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x0068b3a0 ?GetClassName@PowerProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "PowerProperty"; }
 	// FUNCTION: STBC 0x0068b3b0 ?GetSwigTypeName@PowerProperty@@UAEPADXZ
@@ -46,7 +46,7 @@ public:
 	// TGModelProperty
 	virtual void	WriteScript( TGStream *stream );
 	virtual void	WriteInit( TGStream *stream, char *variableName );
-	virtual void	VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent );
+	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
 
 	static PowerProperty *	Cast( TGModelProperty * );
@@ -78,7 +78,7 @@ PowerProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x0068b360
 inline bool PowerProperty::IsTypeOf( int type ) {
-	if ( type == POWERPROPERTY_TYPE ) {
+	if ( type == CT_POWER_PROPERTY ) {
 		return true;
 	}
 	return SubsystemProperty::IsTypeOf( type );

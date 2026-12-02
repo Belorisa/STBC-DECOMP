@@ -64,7 +64,7 @@ enum tgNetworkStatus_t {
 #define MAX_PLAYER_ID			0x7E
 
 // GetObjType's value for a TGNetwork.
-#define TGNETWORK_TYPE			0x801
+#define CT_NETWORK			0x801
 
 // The engine's own message types (the SWIG constant App.MAX_MESSAGE_TYPES): the
 // scripts number theirs from here (App.MAX_MESSAGE_TYPES + n).
@@ -119,10 +119,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006b34d0 ?GetObjType@TGNetwork@@UAEHXZ @game/TGNetwork
-	virtual int		GetObjType( void ) { return TGNETWORK_TYPE; }
+	virtual int		GetObjType( void ) { return CT_NETWORK; }
 	// FUNCTION: STBC 0x006b34e0 ?IsTypeOf@TGNetwork@@UAE_NH@Z @game/TGNetwork
 	virtual bool	IsTypeOf( int type ) {
-						if ( type == TGNETWORK_TYPE ) {
+						if ( type == CT_NETWORK ) {
 							return true;
 						}
 						return TGEventHandlerObject::IsTypeOf( type );
@@ -142,14 +142,18 @@ public:
 	virtual char *	GetLocalIPAddress( void ) { return NULL; }
 	// FUNCTION: STBC 0x006b3570 ?GetIPPacketHeaderSize@TGNetwork@@UAEHXZ @game/TGNetwork
 	virtual int		GetIPPacketHeaderSize( void ) { return 0; }
-	// FUNCTION: STBC 0x006b3580 ?VirtualSlot23@TGNetwork@@UAE_NH@Z @game/TGNetwork
-	virtual bool	VirtualSlot23( int ) { return false; }
-	virtual int		VirtualSlot24( char *address, bool isHost, TGString *password );		// Connect opens the connection through it
-	virtual int		VirtualSlot25( void );
-	virtual bool	VirtualSlot26( int );
-	virtual char *	VirtualSlot27( int *length, int *address );		// the next received packet and its size and sender's address; NULL when there is none
-	virtual bool	VirtualSlot28( int address, char *data, int length );
-	virtual void	VirtualSlot29( int playerID );		// the player leaves; DeleteLocalPlayer calls it
+	// The transport (names invented from TGWinsockNetwork's overrides and
+	// the calls here): whether an address is on the ban list, opening and
+	// closing the connection, whether a packet can go to an address now,
+	// receiving and sending one packet, and deleting a player.
+	// FUNCTION: STBC 0x006b3580 ?IsBanned@TGNetwork@@UAE_NH@Z @game/TGNetwork
+	virtual bool	IsBanned( int ) { return false; }
+	virtual int		OpenConnection( char *address, bool isHost, TGString *password );		// Connect opens the connection through it
+	virtual int		CloseConnection( void );
+	virtual bool	CanSend( int );
+	virtual char *	ReceivePacket( int *length, int *address );		// the next received packet and its size and sender's address; NULL when there is none
+	virtual bool	SendPacket( int address, char *data, int length );
+	virtual void	DeletePlayer( int playerID );		// frees the ID and deletes the player; DeleteLocalPlayer calls it
 
 	void	Update( void );
 	int	Connect( char *address, TGString *password );
@@ -169,7 +173,7 @@ public:
 	void	SetPassword( TGString * );
 	int	SetEncryptor( TGEncrypt * );
 	bool	AddGroup( TGNetGroup * );
-	TGNetGroup *	GetGroup( char *name ) { return groups.Get( name ); }
+	TGNetGroup *	GetGroup( char *name ) { return groups.GetItem( name ); }
 	void	DeleteGroup( char *name ) { groups.Delete( name ); }
 	float	GetTimeElapsedSinceLastHostPing( void );
 	static void	RegisterHandlers( void );
@@ -192,7 +196,9 @@ public:
 protected:
 	TGNetPlayer *	CreatePlayer( int netID, int address );	// invented name
 	int				QueueMessage( TGMessage *message, TGNetPlayer *player );	// invented name
-	int				Unknown6B51E0( TGMessage *message );
+	// The host passes a message on to every client still there (invented
+	// name).
+	int				BroadcastToClients( TGMessage *message );
 	int				GetNewPlayerID( void );					// invented name
 	void			FreePlayerID( int playerID );			// invented name
 	// The player is marked gone, and ET_NETWORK_DELETE_PLAYER goes out; an
@@ -236,17 +242,21 @@ public:
 protected:
 	int				connectStatus;		// 0x14 a tgNetworkStatus_t (invented name)
 	int				localID;			// 0x18 the local player's ID (the SWIG wrapper TGNetwork_GetLocalID reads it)
-	int				unknown1C;			// 0x1C
+	int				localAddress;		// 0x1C the local player's address, beside its ID (invented name)
 	int				hostID;				// 0x20 the host's player ID (the SWIG wrapper TGNetwork_GetHostID reads it)
-	int				unknown24;			// 0x24
+	int				hostAddress;		// 0x24 the host's address, beside its ID (invented name)
 	TGPlayerList	playerList;			// 0x28 (invented name)
-	TGLinkedList<TGMessage>	unknown38;	// 0x38 received messages; GetNextMessage takes them from the head
-	TGLinkedList<TGMessage>	unknown54;	// 0x54 received guaranteed messages, kept for their sequence numbers
-	TGLinkedList<TGMessage>	unknown70;	// 0x70
-	TGLinkedList<TGMessage>	unknown8C;	// 0x8C
-	int				unknownA8;			// 0xA8 0x8000 from the constructor
-	int				unknownAC;			// 0xAC 0x400 from the constructor; 0x200 for winsock
-	int				unknownB0;			// 0xB0
+	// The received messages, by queue (QueueReceivedMessage; names invented):
+	// GetNextMessage takes the user messages from the head of the first,
+	// guaranteed ones are kept for their sequence numbers, and the system
+	// messages (types below TGMESSAGE_TYPE) are handled by ProcessMessages.
+	TGLinkedList<TGMessage>	receivedMessages;					// 0x38
+	TGLinkedList<TGMessage>	receivedGuaranteedMessages;			// 0x54
+	TGLinkedList<TGMessage>	receivedSystemMessages;				// 0x70
+	TGLinkedList<TGMessage>	receivedGuaranteedSystemMessages;	// 0x8C
+	int				maxQueuedMessages;	// 0xA8 0x8000; a send that would queue more for a player fails (invented name)
+	int				maxPacketSize;		// 0xAC 0x400; 0x200 for winsock: the packet SendMessages builds, and what is received (invented name)
+	int				sendStartIndex;		// 0xB0 the player SendMessages served first last time (invented name)
 	float			sendTimeout;		// 0xB4 (invented name)
 	float			connectionTimeout;	// 0xB8 SetConnectionTimeout
 	float			lastHostPingTime;	// 0xBC the clock at the host's last ping (invented name)
@@ -254,14 +264,14 @@ protected:
 	TGLinkedList<TGMessage>	unknownC4;	// 0xC4
 	TGString		password;			// 0xE0
 	TGEncrypt *		encryptor;			// 0xF0 owned
-	SortedArray<TGNetGroup, char *>	groups;	// 0xF4 owned, by name (TGNetwork_GetGroup searches it)
+	TGSortedList<TGNetGroup, char *>	groups;	// 0xF4 owned, by name (TGNetwork_GetGroup searches it)
 	int				bootReason;			// 0x100 (TGNetwork_GetBootReason, SetBootReason)
 	int				unknown104;			// 0x104
 	int				nextPlayerID;		// 0x108 where GetNewPlayerID starts looking (invented name)
-	bool			unknown10C;			// 0x10C true from the constructor
-	bool			unknown10D;			// 0x10D
+	bool			sendEnabled;		// 0x10C true from the constructor; SendMessages does nothing without it (invented name)
+	bool			connectionClosed;	// 0x10D our own or the host's disconnect, a boot, a closed socket: Update disconnects (invented name)
 	bool			isHost;				// 0x10E
-	bool			unknown10F;			// 0x10F
+	bool			sendConnectMessage;	// 0x10F a connecting client's connect message is still to go (invented name)
 	bool			profiling;			// 0x110 (TGNetwork_EnableProfiling)
 	bool			playerIDInUse[MAX_PLAYER_ID + 1];	// 0x111 by player ID; 0, 1 and 0x5C are never given out (invented name)
 

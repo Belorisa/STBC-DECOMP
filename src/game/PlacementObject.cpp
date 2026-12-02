@@ -42,10 +42,10 @@
 // FUNCTION: STBC 0x004a34f0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004a3500 _$E66
-// FUNCTION: STBC 0x004a3510 _$E65
-// FUNCTION: STBC 0x004a3520 _$E239
-// FUNCTION: STBC 0x004a3530 _$E238
+// FUNCTION: STBC 0x004a3500 _$E73
+// FUNCTION: STBC 0x004a3510 _$E72
+// FUNCTION: STBC 0x004a3520 _$E151
+// FUNCTION: STBC 0x004a3530 _$E150
 // FUNCTION: STBC 0x004a3540 _$E77
 // FUNCTION: STBC 0x004a3550 _$E76
 // FUNCTION: STBC 0x004a3560 _$E81
@@ -54,18 +54,18 @@
 // FUNCTION: STBC 0x004a3590 _$E84
 // FUNCTION: STBC 0x004a35a0 _$E89
 // FUNCTION: STBC 0x004a35b0 _$E88
-// FUNCTION: STBC 0x004a35c0 _$E206
-// FUNCTION: STBC 0x004a35d0 _$E205
-// FUNCTION: STBC 0x004a35e0 _$E148
-// FUNCTION: STBC 0x004a35f0 _$E147
-// FUNCTION: STBC 0x004a3600 _$E161
-// FUNCTION: STBC 0x004a3610 _$E160
-// FUNCTION: STBC 0x004a3620 _$E211
-// FUNCTION: STBC 0x004a3630 _$E210
+// FUNCTION: STBC 0x004a35c0 _$E104
+// FUNCTION: STBC 0x004a35d0 _$E103
+// FUNCTION: STBC 0x004a35e0 _$E158
+// FUNCTION: STBC 0x004a35f0 _$E157
+// FUNCTION: STBC 0x004a3600 _$E171
+// FUNCTION: STBC 0x004a3610 _$E170
+// FUNCTION: STBC 0x004a3620 _$E109
+// FUNCTION: STBC 0x004a3630 _$E108
 // FUNCTION: STBC 0x004a3640 _$E244
 // FUNCTION: STBC 0x004a3650 _$E243
-// FUNCTION: STBC 0x004a3660 _$E215
-// FUNCTION: STBC 0x004a3670 _$E214
+// FUNCTION: STBC 0x004a3660 _$E113
+// FUNCTION: STBC 0x004a3670 _$E112
 // FUNCTION: STBC 0x004a3680 _$E248
 // FUNCTION: STBC 0x004a3690 _$E247
 // FUNCTION: STBC 0x004a36a0 _$E255
@@ -74,14 +74,14 @@
 // FUNCTION: STBC 0x004a36d0 _$E315
 // FUNCTION: STBC 0x004a36e0 _$E320
 // FUNCTION: STBC 0x004a36f0 _$E319
-// FUNCTION: STBC 0x004a3700 _$E106
-// FUNCTION: STBC 0x004a3710 _$E105
+// FUNCTION: STBC 0x004a3700 _$E176
+// FUNCTION: STBC 0x004a3710 _$E175
 // FUNCTION: STBC 0x004a3720 _$E270
 // FUNCTION: STBC 0x004a3730 _$E269
-// FUNCTION: STBC 0x004a3740 _$E277
-// FUNCTION: STBC 0x004a3750 _$E276
-// FUNCTION: STBC 0x004a3760 _$E281
-// FUNCTION: STBC 0x004a3770 _$E280
+// FUNCTION: STBC 0x004a3740 _$E274
+// FUNCTION: STBC 0x004a3750 _$E273
+// FUNCTION: STBC 0x004a3760 _$E278
+// FUNCTION: STBC 0x004a3770 _$E277
 // FUNCTION: STBC 0x004a3780 _$E285
 // FUNCTION: STBC 0x004a3790 _$E284
 // FUNCTION: STBC 0x004a37a0 _$E368
@@ -108,12 +108,12 @@
 // FUNCTION: STBC 0x004a3b80 _$E355
 // FUNCTION: STBC 0x004a3b90 _$E360
 // FUNCTION: STBC 0x004a3ba0 _$E359
-// FUNCTION: STBC 0x004a3bb0 _$E111
-// FUNCTION: STBC 0x004a3bc0 _$E110
+// FUNCTION: STBC 0x004a3bb0 _$E181
+// FUNCTION: STBC 0x004a3bc0 _$E180
 // FUNCTION: STBC 0x004a3bd0 _$E364
 // FUNCTION: STBC 0x004a3be0 _$E363
-// FUNCTION: STBC 0x004a3bf0 _$E116
-// FUNCTION: STBC 0x004a3c00 _$E115
+// FUNCTION: STBC 0x004a3bf0 _$E186
+// FUNCTION: STBC 0x004a3c00 _$E185
 // FUNCTION: STBC 0x004a3c10 _$E378
 // FUNCTION: STBC 0x004a3c20 _$E377
 // FUNCTION: STBC 0x004a3c30 _$E382
@@ -122,42 +122,42 @@
 // FUNCTION: STBC 0x004a3c60 _$E385
 // FUNCTION: STBC 0x004a3c70 _$E390
 // FUNCTION: STBC 0x004a3c80 _$E389
-// FUNCTION: STBC 0x004a3d30 _$E125
-// FUNCTION: STBC 0x004a3d40 _$E124
+// FUNCTION: STBC 0x004a3d30 _$E134
+// FUNCTION: STBC 0x004a3d40 _$E133
 // FUNCTION: STBC 0x004a3d50 _$E394
 // FUNCTION: STBC 0x004a3d60 _$E393
 // FUNCTION: STBC 0x004a3d70 _$E398
 // FUNCTION: STBC 0x004a3d80 _$E397
 // FUNCTION: STBC 0x004a3d90 _$E402
 // FUNCTION: STBC 0x004a3da0 _$E401
-// FUNCTION: STBC 0x004a3db0 _$E131
-// FUNCTION: STBC 0x004a3dc0 _$E130
-// FUNCTION: STBC 0x004a3e10 _$E136
-// FUNCTION: STBC 0x004a3e20 _$E135
-// FUNCTION: STBC 0x004a3e60 _$E166
-// FUNCTION: STBC 0x004a3e70 _$E165
+// FUNCTION: STBC 0x004a3db0 _$E192
+// FUNCTION: STBC 0x004a3dc0 _$E191
+// FUNCTION: STBC 0x004a3e10 _$E197
+// FUNCTION: STBC 0x004a3e20 _$E196
+// FUNCTION: STBC 0x004a3e60 _$E207
+// FUNCTION: STBC 0x004a3e70 _$E206
 // FUNCTION: STBC 0x004a3e80 _$E406
 // FUNCTION: STBC 0x004a3e90 _$E405
-// FUNCTION: STBC 0x004a3ea0 _$E171
-// FUNCTION: STBC 0x004a3eb0 _$E170
+// FUNCTION: STBC 0x004a3ea0 _$E212
+// FUNCTION: STBC 0x004a3eb0 _$E211
 // FUNCTION: STBC 0x004a3ef0 _$E410
 // FUNCTION: STBC 0x004a3f00 _$E409
 // FUNCTION: STBC 0x004a3f10 _$E414
 // FUNCTION: STBC 0x004a3f20 _$E413
-// FUNCTION: STBC 0x004a3f30 _$E176
-// FUNCTION: STBC 0x004a3f40 _$E175
+// FUNCTION: STBC 0x004a3f30 _$E217
+// FUNCTION: STBC 0x004a3f40 _$E216
 // FUNCTION: STBC 0x004a3f50 _$E418
 // FUNCTION: STBC 0x004a3f60 _$E417
-// FUNCTION: STBC 0x004a3f70 _$E141
-// FUNCTION: STBC 0x004a3f80 _$E140
+// FUNCTION: STBC 0x004a3f70 _$E202
+// FUNCTION: STBC 0x004a3f80 _$E201
 // FUNCTION: STBC 0x004a3f90 _$E422
 // FUNCTION: STBC 0x004a3fa0 _$E421
 // FUNCTION: STBC 0x004a3fb0 _$E426
 // FUNCTION: STBC 0x004a3fc0 _$E425
-// FUNCTION: STBC 0x004a3fd0 _$E181
-// FUNCTION: STBC 0x004a3fe0 _$E180
-// FUNCTION: STBC 0x004a3ff0 _$E186
-// FUNCTION: STBC 0x004a4000 _$E185
+// FUNCTION: STBC 0x004a3fd0 _$E222
+// FUNCTION: STBC 0x004a3fe0 _$E221
+// FUNCTION: STBC 0x004a3ff0 _$E227
+// FUNCTION: STBC 0x004a4000 _$E226
 // FUNCTION: STBC 0x004a4010 _$E289
 // FUNCTION: STBC 0x004a4020 _$E288
 // FUNCTION: STBC 0x004a4030 _$E293
@@ -174,14 +174,14 @@
 // FUNCTION: STBC 0x004a40e0 _$E445
 // FUNCTION: STBC 0x004a40f0 _$E450
 // FUNCTION: STBC 0x004a4100 _$E449
-// FUNCTION: STBC 0x004a4110 _$E191
-// FUNCTION: STBC 0x004a4120 _$E190
+// FUNCTION: STBC 0x004a4110 _$E232
+// FUNCTION: STBC 0x004a4120 _$E231
 // FUNCTION: STBC 0x004a4130 _$E454
 // FUNCTION: STBC 0x004a4140 _$E453
-// FUNCTION: STBC 0x004a4150 _$E196
-// FUNCTION: STBC 0x004a4160 _$E195
-// FUNCTION: STBC 0x004a4170 _$E201
-// FUNCTION: STBC 0x004a4180 _$E200
+// FUNCTION: STBC 0x004a4150 _$E125
+// FUNCTION: STBC 0x004a4160 _$E124
+// FUNCTION: STBC 0x004a4170 _$E237
+// FUNCTION: STBC 0x004a4180 _$E236
 // FUNCTION: STBC 0x004a4190 _$E297
 // FUNCTION: STBC 0x004a41a0 _$E296
 // FUNCTION: STBC 0x004a41b0 _$E302
@@ -207,7 +207,7 @@ The object as a PlacementObject; NULL when it is none.
 */
 // FUNCTION: STBC 0x004a1050
 PlacementObject *PlacementObject::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( PLACEMENTOBJECT_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_PLACEMENT ) ) {
 		return (PlacementObject *)object;
 	}
 	return NULL;
@@ -345,12 +345,13 @@ void PlacementObject::SetModel( char *name ) {
 PlacementObject::SaveObject
 
 Writes the placement through its three save steps; false as soon as one
-fails. The three slots are not identified (0x110, 0x114 and 0x118).
+fails (slots 68 to 70: WriteScriptCreate, WriteScriptProperties and
+WriteScriptEnd).
 ================
 */
 // FUNCTION: STBC 0x004a1840
 bool PlacementObject::SaveObject( FILE *file, char *setName ) {
-	if ( VirtualSlot68( file, setName ) && VirtualSlot69( file ) && VirtualSlot70( file ) ) {
+	if ( WriteScriptCreate( file, setName ) && WriteScriptProperties( file ) && WriteScriptEnd( file ) ) {
 		return true;
 	}
 	return false;
@@ -358,14 +359,14 @@ bool PlacementObject::SaveObject( FILE *file, char *setName ) {
 
 /*
 ================
-PlacementObject::VirtualSlot68
+PlacementObject::WriteScriptCreate
 
 Writes the comment and the line of the saved script that make the
 placement, with its model when it has one.
 ================
 */
 // FUNCTION: STBC 0x004a1890
-bool PlacementObject::VirtualSlot68( FILE *file, char *setName ) {
+bool PlacementObject::WriteScriptCreate( FILE *file, char *setName ) {
 	fprintf( file, "\t# Position \"%s\"\n", GetName() );
 	if ( modelName != NULL ) {
 		fprintf( file, "\tkThis = App.PlacementObject_Create(\"%s\", sSetName, \"%s\")\n", GetName(), modelName );
@@ -377,14 +378,14 @@ bool PlacementObject::VirtualSlot68( FILE *file, char *setName ) {
 
 /*
 ================
-PlacementObject::VirtualSlot69
+PlacementObject::WriteScriptProperties
 
 Writes the lines of the saved script that set the static and nav point
 flags, the position and the orientation.
 ================
 */
 // FUNCTION: STBC 0x004a18f0
-bool PlacementObject::VirtualSlot69( FILE *file ) {
+bool PlacementObject::WriteScriptProperties( FILE *file ) {
 	fprintf( file, "\tkThis.SetStatic(%d)\n", isStatic );
 	fprintf( file, "\tkThis.SetNavPoint(%d)\n", isNavPoint );
 	NiPoint3 position = GetTranslate();
@@ -403,13 +404,13 @@ bool PlacementObject::VirtualSlot69( FILE *file ) {
 
 /*
 ================
-PlacementObject::VirtualSlot70
+PlacementObject::WriteScriptEnd
 
 Writes the closing lines of the placement in the saved script.
 ================
 */
 // FUNCTION: STBC 0x004a1a20
-bool PlacementObject::VirtualSlot70( FILE *file ) {
+bool PlacementObject::WriteScriptEnd( FILE *file ) {
 	fprintf( file, "\tkThis.Update(0)\n" );
 	fprintf( file, "\tkThis = None\n" );
 	fprintf( file, "\t# End position \"%s\"\n\n", GetName() );
@@ -615,7 +616,7 @@ the set.
 // FUNCTION: STBC 0x004a2610
 void PlacementObject::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, PLACEMENTOBJECT_TYPE );
+		set->objectTable.Add( this, CT_PLACEMENT );
 		ObjectClass::AddToSet( set );
 	}
 }
@@ -628,7 +629,7 @@ PlacementObject::RemoveFromSet
 // FUNCTION: STBC 0x004a2640
 void PlacementObject::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, PLACEMENTOBJECT_TYPE );
+		set->objectTable.Remove( this, CT_PLACEMENT );
 		ObjectClass::RemoveFromSet( set );
 	}
 }
@@ -665,7 +666,7 @@ PlacementObject *PlacementObject::GetObjectByID( SetClass *set, long id ) {
 	PlacementObject *object = NULL;
 	PlacementList *list;
 	if ( set != NULL && placementsBySet.GetAt( set->GetName(), list ) ) {
-		object = list->Get( id );
+		object = list->GetItem( id );
 	}
 	return object;
 }
@@ -812,14 +813,14 @@ bool PlacementObject::SaveStatics( TGStream *stream ) {
 		const char *setName;
 		PlacementList *list;
 		placementsBySet.GetNext( pos, setName, list );
-		stream->VirtualSlot11( (char *)setName );
+		stream->WriteAllocatedString( (char *)setName );
 		int count = list->GetCount();
 		PlacementObject **objects = list->GetItems();
 		for ( int i = 0; i < count; i++ ) {
 			PlacementObject *placement = objects[i];
 			if ( placement->GetContainingSet() == NULL ) {
 				stream->WriteBool( true );
-				if ( !placement->WriteToStream( stream ) ) {
+				if ( !placement->Serialize( stream ) ) {
 					return false;
 				}
 			}
@@ -843,13 +844,13 @@ bool PlacementObject::LoadStatics( TGStream *stream ) {
 	placementsShown = stream->ReadBool();
 	int count = stream->ReadInt();
 	while ( --count >= 0 ) {
-		char *setName = stream->VirtualSlot10( -1 );
+		char *setName = stream->ReadAllocatedString( -1 );
 		PlacementList *list = new PlacementList;
 		placementsBySet.SetAt( setName, list );
 		delete setName;
 		while ( stream->ReadBool() ) {
 			TGObject *object = TGObject::LoadObject( stream, 0 );
-			if ( object == NULL || !object->IsTypeOf( PLACEMENTOBJECT_TYPE ) ) {
+			if ( object == NULL || !object->IsTypeOf( CT_PLACEMENT ) ) {
 				return false;
 			}
 			list->Insert( (PlacementObject *)object );
@@ -860,16 +861,16 @@ bool PlacementObject::LoadStatics( TGStream *stream ) {
 
 /*
 ================
-PlacementObject::WriteToStream
+PlacementObject::Serialize
 
 The object, then the model name and the nav point flag.
 ================
 */
 // FUNCTION: STBC 0x004a2f30
-bool PlacementObject::WriteToStream( TGStream *stream ) {
+bool PlacementObject::Serialize( TGStream *stream ) {
 	char text[256];
 
-	if ( !ObjectClass::WriteToStream( stream ) ) {
+	if ( !ObjectClass::Serialize( stream ) ) {
 		return false;
 	}
 	NiPoint3 position = GetTranslate();
@@ -878,7 +879,7 @@ bool PlacementObject::WriteToStream( TGStream *stream ) {
 	sprintf( text, "Saving ID %d: %s of name %s, (%f, %f, %f), model %s\n", GetObjID(), className, GetName(),
 		position.x, position.y, position.z, model );
 	TGObject::Log( text );
-	stream->VirtualSlot11( modelName );
+	stream->WriteAllocatedString( modelName );
 	stream->WriteBool( isStatic );
 	stream->WriteBool( isNavPoint );
 	return true;
@@ -886,20 +887,20 @@ bool PlacementObject::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-PlacementObject::ReadFromStream
+PlacementObject::UnSerialize
 
 The object, then the model name and the nav point flag.
 ================
 */
 // FUNCTION: STBC 0x004a3000
-bool PlacementObject::ReadFromStream( TGStream *stream ) {
+bool PlacementObject::UnSerialize( TGStream *stream ) {
 	char text[256];
 
 	modelName = NULL;
-	if ( !ObjectClass::ReadFromStream( stream ) ) {
+	if ( !ObjectClass::UnSerialize( stream ) ) {
 		return false;
 	}
-	char *model = stream->VirtualSlot10( -1 );
+	char *model = stream->ReadAllocatedString( -1 );
 	SetModel( model );
 	delete model;
 	isStatic = stream->ReadBool();
@@ -928,7 +929,7 @@ bool PlacementObject::FixUpStatics( void ) {
 	for ( int i = 0; i < g_kSetManager.GetNumSets(); i++ ) {
 		SetClass *set = sets[i];
 		int count = 0;
-		PlacementObject **objects = (PlacementObject **)set->objectTable.GetObjects( PLACEMENTOBJECT_TYPE, &count );
+		PlacementObject **objects = (PlacementObject **)set->objectTable.GetObjects( CT_PLACEMENT, &count );
 		while ( --count >= 0 ) {
 			PlacementObject *placement = objects[count];
 			PlacementList *list;

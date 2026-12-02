@@ -6,10 +6,10 @@
 #include "NiMath.h"
 
 // NI_TWO_PI's dynamic initialiser.
-// FUNCTION: STBC 0x00812d70 _$E32
+// FUNCTION: STBC 0x00812d70 _$E29
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00812eb0 _$E39
+// FUNCTION: STBC 0x00812eb0 _$E36
 // FUNCTION: STBC 0x00812ed0 _$E17
 // FUNCTION: STBC 0x00812ef0 _$E15
 // FUNCTION: STBC 0x00812f00 _$E23
@@ -18,10 +18,14 @@
 // DATA: STBC 0x89A730 ?NI_INFINITY@@3MB
 const float NI_INFINITY = FLT_MAX;
 
+// One declaration: retail's single initialiser (0x812D40) stores pi and
+// multiplies the value still loaded by one half, and the SDK's debug build
+// (AnimOnly.exe) has one initialiser for the two as well, computing
+// 0.5f * NI_PI from the stored value.
 // DATA: STBC 0x9A28D4 ?NI_PI@@3MB
-const float NI_PI = (float)( 4.0 * atan( 1.0 ) );
 // DATA: STBC 0x9A28CC ?NI_HALF_PI@@3MB
-const float NI_HALF_PI = NI_PI * 0.5f;
+// FUNCTION: STBC 0x00812d40 _$E26
+const float NI_PI = (float)( 4.0 * atan( 1.0 ) ), NI_HALF_PI = 0.5f * NI_PI;
 // DATA: STBC 0x9A28D0 ?NI_TWO_PI@@3MB
 const float NI_TWO_PI = 2.0f * NI_PI;
 

@@ -19,10 +19,6 @@
 // FUNCTION: STBC 0x0079d790 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0079d460 _$E58
-// FUNCTION: STBC 0x0079d470 _$E57
-// FUNCTION: STBC 0x0079d480 _$E61
-// FUNCTION: STBC 0x0079d490 _$E60
 // FUNCTION: STBC 0x0079d7a0 _$E35
 // FUNCTION: STBC 0x0079d7b0 _$E34
 
@@ -39,11 +35,11 @@ NiColorKey::SaveFunction NiColorKey::saveFunctions[NUMKEYTYPES];
 
 /*
 ================
-NiColorKey::Register
+NiColorKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x79D4A0
-int NiColorKey::Register() {
+int NiColorKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;

@@ -32,7 +32,7 @@ class TGPane;
 class TGObject;
 
 // GetObjType's value for a WeaponsDisplay (the type its Cast checks).
-#define WEAPONSDISPLAY_TYPE		0x8102
+#define CT_WEAPONS_DISPLAY		0x8102
 
 // The event of the display's refresh timer (the SWIG constant).
 #define ET_WEAPON_DISPLAY_REFRESH_TIMER	0x80006A
@@ -62,10 +62,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0054af80 ?GetObjType@WeaponsDisplay@@UAEHXZ
-	virtual int		GetObjType( void ) { return WEAPONSDISPLAY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_WEAPONS_DISPLAY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x0054b000 ?GetClassName@WeaponsDisplay@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "WeaponsDisplay"; }
 	// FUNCTION: STBC 0x0054b010 ?GetSwigTypeName@WeaponsDisplay@@UAEPADXZ
@@ -83,10 +83,11 @@ public:
 	long	GetShipID( void ) { return shipID; }
 	static WeaponsDisplay *	Cast( TGObject * );
 	void	SetShipID( long );
-	void	Unknown54C110( ShipClass *ship );
-	void	Unknown54C200( ShipClass *ship );
-	void	Unknown54BEE0( ShipClass *ship );
-	void	Unknown54BFD0( ShipSubsystem *system, TGPane *above, TGPane *below );
+	// The icons' colours and the speed line (names invented).
+	void	UpdateTorpedoTubes( ShipClass *ship );
+	void	UpdateSpeed( ShipClass *ship );
+	void	UpdateEnergyWeapons( ShipClass *ship );
+	void	UpdateEnergyWeaponIcons( ShipSubsystem *system, TGPane *above, TGPane *below );
 
 	static void		RegisterHandlerNames( void );		// invented name
 	static void		RegisterHandlers( void );			// invented name

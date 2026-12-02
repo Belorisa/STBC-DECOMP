@@ -68,10 +68,10 @@
 // FUNCTION: STBC 0x00559830 _$E460
 // FUNCTION: STBC 0x00559840 _$E462
 // FUNCTION: STBC 0x00559850 _$E461
-// FUNCTION: STBC 0x0055b640 _$E89
-// FUNCTION: STBC 0x0055b650 _$E88
-// FUNCTION: STBC 0x0055b660 _$E245
-// FUNCTION: STBC 0x0055b670 _$E244
+// FUNCTION: STBC 0x0055b640 _$E96
+// FUNCTION: STBC 0x0055b650 _$E95
+// FUNCTION: STBC 0x0055b660 _$E147
+// FUNCTION: STBC 0x0055b670 _$E146
 // FUNCTION: STBC 0x0055b680 _$E100
 // FUNCTION: STBC 0x0055b690 _$E99
 // FUNCTION: STBC 0x0055b6a0 _$E104
@@ -80,44 +80,44 @@
 // FUNCTION: STBC 0x0055b6d0 _$E107
 // FUNCTION: STBC 0x0055b6e0 _$E112
 // FUNCTION: STBC 0x0055b6f0 _$E111
-// FUNCTION: STBC 0x0055b700 _$E232
-// FUNCTION: STBC 0x0055b710 _$E231
-// FUNCTION: STBC 0x0055b720 _$E174
-// FUNCTION: STBC 0x0055b730 _$E173
-// FUNCTION: STBC 0x0055b740 _$E187
-// FUNCTION: STBC 0x0055b750 _$E186
-// FUNCTION: STBC 0x0055b7e0 _$E237
-// FUNCTION: STBC 0x0055b7f0 _$E236
+// FUNCTION: STBC 0x0055b700 _$E134
+// FUNCTION: STBC 0x0055b710 _$E133
+// FUNCTION: STBC 0x0055b720 _$E154
+// FUNCTION: STBC 0x0055b730 _$E153
+// FUNCTION: STBC 0x0055b740 _$E167
+// FUNCTION: STBC 0x0055b750 _$E166
+// FUNCTION: STBC 0x0055b7e0 _$E139
+// FUNCTION: STBC 0x0055b7f0 _$E138
 // FUNCTION: STBC 0x0055b800 _$E250
 // FUNCTION: STBC 0x0055b810 _$E249
-// FUNCTION: STBC 0x0055b820 _$E241
-// FUNCTION: STBC 0x0055b830 _$E240
+// FUNCTION: STBC 0x0055b820 _$E143
+// FUNCTION: STBC 0x0055b830 _$E142
 // FUNCTION: STBC 0x0055b840 _$E254
 // FUNCTION: STBC 0x0055b850 _$E253
 // FUNCTION: STBC 0x0055b860 _$E261
 // FUNCTION: STBC 0x0055b870 _$E260
-// FUNCTION: STBC 0x0055b880 _$E291
-// FUNCTION: STBC 0x0055b890 _$E290
-// FUNCTION: STBC 0x0055b8a0 _$E295
-// FUNCTION: STBC 0x0055b8b0 _$E294
-// FUNCTION: STBC 0x0055b8c0 _$E136
-// FUNCTION: STBC 0x0055b8d0 _$E135
+// FUNCTION: STBC 0x0055b880 _$E288
+// FUNCTION: STBC 0x0055b890 _$E287
+// FUNCTION: STBC 0x0055b8a0 _$E292
+// FUNCTION: STBC 0x0055b8b0 _$E291
+// FUNCTION: STBC 0x0055b8c0 _$E172
+// FUNCTION: STBC 0x0055b8d0 _$E171
 // FUNCTION: STBC 0x0055ba80 _$E277
 // FUNCTION: STBC 0x0055ba90 _$E276
-// FUNCTION: STBC 0x0055bb80 _$E284
-// FUNCTION: STBC 0x0055bb90 _$E283
-// FUNCTION: STBC 0x0055bc20 _$E307
-// FUNCTION: STBC 0x0055bc30 _$E306
+// FUNCTION: STBC 0x0055bb80 _$E281
+// FUNCTION: STBC 0x0055bb90 _$E280
+// FUNCTION: STBC 0x0055bc20 _$E304
+// FUNCTION: STBC 0x0055bc30 _$E303
 // FUNCTION: STBC 0x0055bc40 _$E311
 // FUNCTION: STBC 0x0055bc50 _$E310
 // FUNCTION: STBC 0x0055bc60 _$E351
 // FUNCTION: STBC 0x0055bc70 _$E350
 // FUNCTION: STBC 0x0055bc80 _$E357
 // FUNCTION: STBC 0x0055bc90 _$E356
-// FUNCTION: STBC 0x0055bca0 _$E299
-// FUNCTION: STBC 0x0055bcb0 _$E298
-// FUNCTION: STBC 0x0055bcc0 _$E303
-// FUNCTION: STBC 0x0055bcd0 _$E302
+// FUNCTION: STBC 0x0055bca0 _$E296
+// FUNCTION: STBC 0x0055bcb0 _$E295
+// FUNCTION: STBC 0x0055bcc0 _$E300
+// FUNCTION: STBC 0x0055bcd0 _$E299
 // FUNCTION: STBC 0x0055bce0 _$E315
 // FUNCTION: STBC 0x0055bcf0 _$E314
 // FUNCTION: STBC 0x0055bd00 _$E319
@@ -134,12 +134,12 @@
 // FUNCTION: STBC 0x0055be60 _$E338
 // FUNCTION: STBC 0x0055be70 _$E343
 // FUNCTION: STBC 0x0055be80 _$E342
-// FUNCTION: STBC 0x0055be90 _$E141
-// FUNCTION: STBC 0x0055bea0 _$E140
+// FUNCTION: STBC 0x0055be90 _$E177
+// FUNCTION: STBC 0x0055bea0 _$E176
 // FUNCTION: STBC 0x0055beb0 _$E347
 // FUNCTION: STBC 0x0055bec0 _$E346
-// FUNCTION: STBC 0x0055bed0 _$E146
-// FUNCTION: STBC 0x0055bee0 _$E145
+// FUNCTION: STBC 0x0055bed0 _$E182
+// FUNCTION: STBC 0x0055bee0 _$E181
 // FUNCTION: STBC 0x0055bef0 _$E361
 // FUNCTION: STBC 0x0055bf00 _$E360
 // FUNCTION: STBC 0x0055bf10 _$E365
@@ -148,42 +148,42 @@
 // FUNCTION: STBC 0x0055bf40 _$E368
 // FUNCTION: STBC 0x0055bf50 _$E373
 // FUNCTION: STBC 0x0055bf60 _$E372
-// FUNCTION: STBC 0x0055bf70 _$E151
-// FUNCTION: STBC 0x0055bf80 _$E150
+// FUNCTION: STBC 0x0055bf70 _$E187
+// FUNCTION: STBC 0x0055bf80 _$E186
 // FUNCTION: STBC 0x0055bf90 _$E377
 // FUNCTION: STBC 0x0055bfa0 _$E376
 // FUNCTION: STBC 0x0055bfb0 _$E381
 // FUNCTION: STBC 0x0055bfc0 _$E380
 // FUNCTION: STBC 0x0055bfd0 _$E385
 // FUNCTION: STBC 0x0055bfe0 _$E384
-// FUNCTION: STBC 0x0055bff0 _$E157
-// FUNCTION: STBC 0x0055c000 _$E156
-// FUNCTION: STBC 0x0055c010 _$E162
-// FUNCTION: STBC 0x0055c020 _$E161
-// FUNCTION: STBC 0x0055c1b0 _$E192
-// FUNCTION: STBC 0x0055c1c0 _$E191
+// FUNCTION: STBC 0x0055bff0 _$E193
+// FUNCTION: STBC 0x0055c000 _$E192
+// FUNCTION: STBC 0x0055c010 _$E198
+// FUNCTION: STBC 0x0055c020 _$E197
+// FUNCTION: STBC 0x0055c1b0 _$E208
+// FUNCTION: STBC 0x0055c1c0 _$E207
 // FUNCTION: STBC 0x0055c350 _$E389
 // FUNCTION: STBC 0x0055c360 _$E388
-// FUNCTION: STBC 0x0055c370 _$E197
-// FUNCTION: STBC 0x0055c380 _$E196
+// FUNCTION: STBC 0x0055c370 _$E213
+// FUNCTION: STBC 0x0055c380 _$E212
 // FUNCTION: STBC 0x0055c390 _$E393
 // FUNCTION: STBC 0x0055c3a0 _$E392
 // FUNCTION: STBC 0x0055c3b0 _$E397
 // FUNCTION: STBC 0x0055c3c0 _$E396
-// FUNCTION: STBC 0x0055c3d0 _$E202
-// FUNCTION: STBC 0x0055c3e0 _$E201
+// FUNCTION: STBC 0x0055c3d0 _$E218
+// FUNCTION: STBC 0x0055c3e0 _$E217
 // FUNCTION: STBC 0x0055c3f0 _$E401
 // FUNCTION: STBC 0x0055c400 _$E400
-// FUNCTION: STBC 0x0055c410 _$E167
-// FUNCTION: STBC 0x0055c420 _$E166
+// FUNCTION: STBC 0x0055c410 _$E203
+// FUNCTION: STBC 0x0055c420 _$E202
 // FUNCTION: STBC 0x0055c430 _$E405
 // FUNCTION: STBC 0x0055c440 _$E404
 // FUNCTION: STBC 0x0055c450 _$E409
 // FUNCTION: STBC 0x0055c460 _$E408
-// FUNCTION: STBC 0x0055c470 _$E207
-// FUNCTION: STBC 0x0055c480 _$E206
-// FUNCTION: STBC 0x0055c490 _$E212
-// FUNCTION: STBC 0x0055c4a0 _$E211
+// FUNCTION: STBC 0x0055c470 _$E223
+// FUNCTION: STBC 0x0055c480 _$E222
+// FUNCTION: STBC 0x0055c490 _$E228
+// FUNCTION: STBC 0x0055c4a0 _$E227
 // FUNCTION: STBC 0x0055c4b0 _$E413
 // FUNCTION: STBC 0x0055c4c0 _$E412
 // FUNCTION: STBC 0x0055c4d0 _$E417
@@ -200,14 +200,14 @@
 // FUNCTION: STBC 0x0055c580 _$E436
 // FUNCTION: STBC 0x0055c590 _$E441
 // FUNCTION: STBC 0x0055c5a0 _$E440
-// FUNCTION: STBC 0x0055c5b0 _$E217
-// FUNCTION: STBC 0x0055c5c0 _$E216
+// FUNCTION: STBC 0x0055c5b0 _$E233
+// FUNCTION: STBC 0x0055c5c0 _$E232
 // FUNCTION: STBC 0x0055c5d0 _$E445
 // FUNCTION: STBC 0x0055c5e0 _$E444
-// FUNCTION: STBC 0x0055c5f0 _$E222
-// FUNCTION: STBC 0x0055c600 _$E221
-// FUNCTION: STBC 0x0055c610 _$E227
-// FUNCTION: STBC 0x0055c620 _$E226
+// FUNCTION: STBC 0x0055c5f0 _$E238
+// FUNCTION: STBC 0x0055c600 _$E237
+// FUNCTION: STBC 0x0055c610 _$E243
+// FUNCTION: STBC 0x0055c620 _$E242
 // FUNCTION: STBC 0x0055c630 _$E449
 // FUNCTION: STBC 0x0055c640 _$E448
 // FUNCTION: STBC 0x0055c650 _$E454
@@ -447,19 +447,19 @@ void KeyboardBinding::FindKeyString( TGString *string, int eventType, int eventK
 									 char separator, char close ) {
 	string->SetString( "" );
 	TGString openString( "" );
-	openString.Unknown6F54A0( 0, open );
-	openString.Unknown6F54A0( 1, ' ' );
+	openString.InsertCharC( 0, open );
+	openString.InsertCharC( 1, ' ' );
 	TGString closeString( "" );
-	closeString.Unknown6F54A0( 0, ' ' );
-	closeString.Unknown6F54A0( 1, close );
+	closeString.InsertCharC( 0, ' ' );
+	closeString.InsertCharC( 1, close );
 	TGString separatorString( "" );
-	separatorString.Unknown6F54A0( 0, separator );
-	separatorString.Unknown6F54A0( 1, ' ' );
+	separatorString.InsertCharC( 0, separator );
+	separatorString.InsertCharC( 1, ' ' );
 
 	int numKeys = GetNumKeys( eventType, eventKind, value );
 	int written = 0;
 	if ( numKeys > 0 ) {
-		string->Unknown6F4970( &openString );
+		string->AppendString( &openString );
 
 		NiTList<BoundKey *> boundKeys( 2 );		// the keys bound to the event, newest first
 		NiTMapIterator pos = keyBinds.GetFirstPos();
@@ -491,14 +491,14 @@ void KeyboardBinding::FindKeyString( TGString *string, int eventType, int eventK
 		NiTListIterator keyPos = boundKeys.GetHeadPos();
 		while ( keyPos ) {
 			BoundKey *bound = boundKeys.GetNext( keyPos );
-			string->Unknown6F4970( &g_kInputManager.GetDisplayStringFromUnicode( bound->key ) );
+			string->AppendString( &g_kInputManager.GetDisplayStringFromUnicode( bound->key ) );
 			if ( ++written < numKeys ) {
-				string->Unknown6F4970( &separatorString );
+				string->AppendString( &separatorString );
 			}
 			delete bound;
 		}
 		boundKeys.RemoveAll();
-		string->Unknown6F4970( &closeString );
+		string->AppendString( &closeString );
 	}
 }
 
@@ -675,10 +675,10 @@ its events again with BindKey, led by the version it was written by.
 // FUNCTION: STBC 0x0055b1a0
 void KeyboardBinding::GenerateMappingFile( void ) {
 	TGString version = TGString( "g_pcVersion = \"" ) + TGString( UtopiaModule::GetGameVersion() ) + TGString( "\"\n" );
-	char *versionLine = version.Unknown6F56F0();
+	char *versionLine = version.GetCString();
 
 	TGStream file;
-	file.VirtualSlot00( "scripts//KeyboardBinding.py", "w" );
+	file.Open( "scripts//KeyboardBinding.py", "w" );
 	file.WriteCLine( "###############################################################################\n" );
 	file.WriteCLine( "#\tThis file is automatically generated by KeyboardBinding\n" );
 	file.WriteCLine( "#\tPlease check KeyboardBinding.cpp or KeyboardBinding.h if there is a problem\n" );

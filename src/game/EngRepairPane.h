@@ -26,7 +26,7 @@
 #include "TGPane.h"
 
 // GetObjType's value for an EngRepairPane (the type its Cast checks).
-#define ENGREPAIRPANE_TYPE		0x8109
+#define CT_ENG_REPAIR_PANE		0x8109
 
 class STButton;
 class ShipSubsystem;
@@ -55,10 +55,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00550d00 ?GetObjType@EngRepairPane@@UAEHXZ
-	virtual int		GetObjType( void ) { return ENGREPAIRPANE_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ENG_REPAIR_PANE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00550d70 ?GetClassName@EngRepairPane@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "EngRepairPane"; }
 	// FUNCTION: STBC 0x00550d80 ?GetSwigTypeName@EngRepairPane@@UAEPADXZ

@@ -26,7 +26,7 @@
 class TGObject;
 
 // GetObjType's value for a Sun (the type its Cast checks).
-#define SUN_TYPE		0x8005
+#define CT_SUN		0x8005
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00440bd0 ??_GSun@@UAEPAXI@Z @game/UtopiaModule
@@ -46,16 +46,16 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00440b20 ?GetObjType@Sun@@UAEHXZ @game/UtopiaModule
-	virtual int		GetObjType( void ) { return SUN_TYPE; }
+	virtual int		GetObjType( void ) { return CT_SUN; }
 	// FUNCTION: STBC 0x00440b30 ?IsTypeOf@Sun@@UAE_NH@Z @game/UtopiaModule
 	virtual bool	IsTypeOf( int type ) {
-		if ( type == SUN_TYPE ) {
+		if ( type == CT_SUN ) {
 			return true;
 		}
 		return Planet::IsTypeOf( type );
 	}
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00440b90 ?GetClassName@Sun@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "Sun"; }
 	// FUNCTION: STBC 0x00440ba0 ?GetSwigTypeName@Sun@@UAEPADXZ @game/UtopiaModule

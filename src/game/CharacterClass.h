@@ -62,7 +62,7 @@ class TGSequence;
 class TGStringToStringMap;
 
 // GetObjType's value for a CharacterClass.
-#define CHARACTERCLASS_TYPE		0x8016
+#define CT_CHARACTER		0x8016
 
 // GetPositionZoom's value for a position without a zoom (invented name).
 #define NO_POSITION_ZOOM		( -1.0f )
@@ -111,7 +111,7 @@ struct RandomAnimation {
 	char *			name;			// 0x00 owned copy
 	int				unknown04;		// 0x04
 	int				weight;			// 0x08 the running total of the weights up to this one
-	bool			unknown0C;		// 0x0C AddRandomAnimation's last argument was 1
+	bool			whenActive;		// 0x0C AddRandomAnimation's last argument was 1: an active character may play it too (name invented)
 };
 
 /*
@@ -145,6 +145,11 @@ struct PhonemeList {
 					PhonemeList( void ) : phonemeIDs( 2 ), groups( 2 ) {}
 
 	NiTList<long>	phonemeIDs;		// 0x00
+	// identity-TODO: the element is a 32-bit type other than int: this list's
+	// RemoveAll (0x66F6B0) and block constructor (0x66F7C0) are copies of their
+	// own beside NiTList<int>'s (0x486840, 0x6E7C50), and an inline template
+	// member is one COMDAT per name; the scripts pass the group as an int
+	// (CharacterClass_AddPhoneme's "OO|ii"), so unsigned or an enum, not known
 	NiTList<int>	groups;			// 0x18
 };
 
@@ -179,6 +184,13 @@ public:
 		CAT_TURN_BACK,
 		CAT_GLANCE,
 		CAT_GLANCE_BACK
+	};
+
+	// Where AddRandomAnimation's animation may play (the SWIG constants
+	// CharacterClass_SITTING_ONLY and _STANDING_ONLY); any other value: either.
+	enum {
+		SITTING_ONLY	= 1,
+		STANDING_ONLY	= 2
 	};
 
 	// How a new animation meets one already playing or queued: it replaces
@@ -228,8 +240,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -248,7 +260,7 @@ public:
 	virtual void	RemoveFromSet( SetClass *set );
 
 	// ObjectClass
-	virtual void	VirtualSlot66( void );
+	virtual void	Restore( void );
 
 	static CharacterClass *	Cast( TGObject *object );
 	static bool		IsSomeoneSpeaking( void );
@@ -267,7 +279,7 @@ public:
 	void			AddAnimation( char *name_, char *file );
 	void			ClearAnimations( void );
 	void			ClearExtraAnimations( void );
-	void			AddRandomAnimation( char *name_, int type, int weight, int unknown );
+	void			AddRandomAnimation( char *name_, int type, int weight, int whenActive );
 	void			SetBlinkAnimation( char * );
 	void			SetActive( bool );
 	void			ClearAnimationsOfType( int type );
@@ -327,27 +339,27 @@ public:
 	static int		GetNumClassObjects( SetClass *set );
 	static CharacterClass **	GetClassObjects( SetClass *set, int *count );		// invented name
 	static CharacterClass *	Create( char *bodyFile, char *headFile, bool unknown );
-	// TODO identity: Create's set-up (0x667ED0): copies the body model
+	// Create's set-up (0x667ED0): copies the body model
 	// (g_kModelManager.CopyModel) and clones the head model, builds the
-	// character's NetImmerse objects from them (0x667D60) and keeps copies
-	// of the two names at 0x6C and 0x68; the int is not used
-	void			Unknown667ED0( char *bodyFile, char *headFile, bool unknown );
-	// TODO identity: Unknown667ED0's builder: hands the body to the object,
-	// attaches the head, adds a RotateBonesController and sets up the
-	// properties and the overlays
-	void			Unknown667D60( TGAnimNode *body, TGAnimNode *head );
-	// TODO identity: Unknown667D60's steps: fitting the head on the body
-	// (0x668A00, which calls 0x668A20), replacing the body's vertex colour,
-	// material, texture mode and specular properties (0x668000) and loading
-	// a model file under the body (0x668250)
-	void			Unknown668A00( TGAnimNode *body, TGAnimNode *head );
-	void			Unknown668A20( TGAnimNode *body, NiAVObject *head );
+	// character's NetImmerse objects from them (SetupModel) and keeps copies
+	// of the two names; the bool is not used (name invented)
+	void			LoadModels( char *bodyFile, char *headFile, bool unknown );
+	// LoadModels's builder: hands the body to the object, attaches the head,
+	// adds a RotateBonesController and sets up the properties and the
+	// lighting (name invented)
+	void			SetupModel( TGAnimNode *body, TGAnimNode *head );
+	// SetupModel's steps: fitting the head on the body (FitHead, which calls
+	// FitHeadObject), replacing the body's vertex colour, material, texture
+	// mode and specular properties (ReplaceBodyProperties) and lighting it
+	// with character_lighting.NIF's lights (AddLighting); names invented
+	void			FitHead( TGAnimNode *body, TGAnimNode *head );
+	void			FitHeadObject( TGAnimNode *body, NiAVObject *head );
 	// The first NiBone at or under the object, depth first (invented name).
 	NiBone *		FindBone( NiAVObject *object );
 	// The object's first skin controller (invented name).
 	NiSkinController *	FindSkinController( NiAVObject *object );
-	void			Unknown668000( TGAnimNode *body, TGAnimNode *head );
-	void			Unknown668250( TGAnimNode *body );
+	void			ReplaceBodyProperties( TGAnimNode *body, TGAnimNode *head );
+	void			AddLighting( TGAnimNode *body );
 
 	// Register the class's handler methods by name, and add them to its table.
 	static void		RegisterHandlerNames( void );		// invented name
@@ -422,8 +434,8 @@ protected:
 	bool			AppendGlanceAway( CharacterAnimation *animation );
 	bool			AppendTurnBack( CharacterAnimation *animation );
 
-	char *			unknown68;			// 0x68 owned model name, referred through g_kModelManager
-	char *			unknown6C;			// 0x6C owned model name, referred through g_kModelManager
+	char *			headModel;			// 0x68 owned: the head's model file, referred through g_kModelManager (LoadModels' headFile; name invented)
+	char *			bodyModel;			// 0x6C owned: the body's model file, referred through g_kModelManager (LoadModels' bodyFile; name invented)
 	char *			headTexture;		// 0x70 owned: the head's texture file, ReplaceBodyAndHead's (invented name)
 	char *			yesSir;				// 0x74
 	int				size;				// 0x78 SMALL, MEDIUM or LARGE
@@ -434,7 +446,7 @@ protected:
 	CharacterSpeakingQueue *	speakingQueue;	// 0x8C (invented name)
 	TGStringToStringMap *	animations;	// 0x90 owned: the animation files by name (invented name)
 	bool			watching;			// 0x94 set by WatchMe, cleared by StopWatchingMe (invented name)
-	float			unknown98;			// 0x98 0.5 at first
+	float			watchTurnTime;		// 0x98 0.5 at first and at WatchMe: the time UpdateWatching gives LookToward, falling to 0.15 (name invented)
 	char *			location;			// 0x9C
 	char *			turnTowardsLocation;	// 0xA0
 	char *			glanceAtLocation;	// 0xA4 owned: where a glance looks; freed when a CAT_GLANCE_BACK animation ends (invented name)
@@ -446,20 +458,22 @@ protected:
 	char *			blinkAnimation;		// 0xBC owned copy (invented name)
 	float			unknownC0;			// 0xC0 -2 once a glance or turn back starts
 	bool			extra;				// 0xC4
-	float			unknownC8;			// 0xC8
+	float			extraWalkTimer;		// 0xC8 counts up while an extra stands; past 30 it may walk on or off, and starts again from minus a random wait (name invented)
 	bool			active;				// 0xCC
 	float			unknownD0;			// 0xD0 -1 at first
 	TGPane *		statusBox;			// 0xD4
 	NiTMap<int, TGParagraph *>	statuses;	// 0xD8 by index (invented name)
-	NiTArray<RandomAnimation *>	unknownE8;	// 0xE8 the CAT_NON_INTERRUPTABLE random animations
-	int				unknown100;			// 0x100 the total of unknownE8's weights
-	NiTArray<RandomAnimation *>	unknown104;	// 0x104 the CAT_INTERRUPTABLE random animations
-	int				unknown11C;			// 0x11C the total of unknown104's weights
-	NiTArray<RandomAnimation *>	unknown120;	// 0x120 the other random animations
-	int				unknown138;			// 0x138 the total of unknown120's weights
+	// The random animations by where they may play, with the total of their
+	// weights: STANDING_ONLY, SITTING_ONLY and any other (names invented)
+	NiTArray<RandomAnimation *>	standingRandomAnimations;	// 0xE8
+	int				standingRandomWeight;	// 0x100
+	NiTArray<RandomAnimation *>	sittingRandomAnimations;	// 0x104
+	int				sittingRandomWeight;	// 0x11C
+	NiTArray<RandomAnimation *>	otherRandomAnimations;	// 0x120
+	int				otherRandomWeight;		// 0x138
 	bool			randomAnimationEnabled;	// 0x13C
 	float			randomAnimationChance;	// 0x140
-	float			unknown144;			// 0x144
+	float			randomAnimationDelay;	// 0x144 counts down while the character is idle (twice as fast when active); at 0 a random animation is tried and it starts again at 0.5 (name invented)
 	TGLocalizationDatabase *	database;	// 0x148
 	STTopLevelMenu *	menu;			// 0x14C
 	NiPoint3		lookAtAdj;			// 0x150

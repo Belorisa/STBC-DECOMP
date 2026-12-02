@@ -21,7 +21,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type SensorProperty::Cast (0x68F360) checks.
-#define SENSORPROPERTY_TYPE		0x8139
+#define CT_SENSOR_PROPERTY		0x8139
 
 // FUNCTION: STBC 0x0068f590 ??_GSensorProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -32,10 +32,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0068f410 ?GetObjType@SensorProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return SENSORPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_SENSOR_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x0068f460 ?GetClassName@SensorProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "SensorProperty"; }
 	// FUNCTION: STBC 0x0068f470 ?GetSwigTypeName@SensorProperty@@UAEPADXZ
@@ -46,7 +46,7 @@ public:
 	// TGModelProperty
 	virtual void	WriteScript( TGStream *stream );
 	virtual void	WriteInit( TGStream *stream, char *variableName );
-	virtual void	VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent );
+	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
 
 	static SensorProperty *	Cast( TGModelProperty * );
@@ -69,7 +69,7 @@ SensorProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x0068f420
 inline bool SensorProperty::IsTypeOf( int type ) {
-	if ( type == SENSORPROPERTY_TYPE ) {
+	if ( type == CT_SENSOR_PROPERTY ) {
 		return true;
 	}
 	return PoweredSubsystemProperty::IsTypeOf( type );

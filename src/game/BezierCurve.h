@@ -51,8 +51,8 @@ public:
 	virtual NiPoint3	Evaluate( float t );
 	// the curve's tangent (its derivative along t) at t
 	virtual NiPoint3	EvaluateDerivative( float t );
-	virtual bool		WriteToStream( TGStream *stream );
-	virtual bool		ReadFromStream( TGStream *stream );
+	virtual bool		Serialize( TGStream *stream );
+	virtual bool		UnSerialize( TGStream *stream );
 
 	void				SetPoint( int index, const NiPoint3 &point );
 	// replaces the control points with a copy of count_ points

@@ -15,31 +15,31 @@
 // FUNCTION: STBC 0x00847dc0 _$E15
 // FUNCTION: STBC 0x00847dd0 _$E23
 // FUNCTION: STBC 0x00847df0 _$E21
-// FUNCTION: STBC 0x00847e90 _$E267
+// FUNCTION: STBC 0x00847e90 _$E265
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00842280 _$E260
-// FUNCTION: STBC 0x008422a0 _$E257
+// FUNCTION: STBC 0x00842280 _$E257
+// FUNCTION: STBC 0x008422a0 _$E254
 // FUNCTION: STBC 0x00847e00 _$E37
 // FUNCTION: STBC 0x00847e10 _$E41
 // FUNCTION: STBC 0x00847e20 _$E45
 // FUNCTION: STBC 0x00847e30 _$E49
 // FUNCTION: STBC 0x00847e40 _$E53
-// FUNCTION: STBC 0x00847e50 _$E177
-// FUNCTION: STBC 0x00847e60 _$E220
-// FUNCTION: STBC 0x00847e70 _$E229
-// FUNCTION: STBC 0x00847e80 _$E215
-// FUNCTION: STBC 0x00847eb0 _$E119
-// FUNCTION: STBC 0x00847ec0 _$E132
-// FUNCTION: STBC 0x00847ed0 _$E225
-// FUNCTION: STBC 0x00847ee0 _$E233
-// FUNCTION: STBC 0x00847ef0 _$E240
-// FUNCTION: STBC 0x00847f00 _$E185
-// FUNCTION: STBC 0x00847f10 _$E189
-// FUNCTION: STBC 0x00847f20 _$E193
-// FUNCTION: STBC 0x00847f30 _$E197
-// FUNCTION: STBC 0x00847f40 _$E205
-// FUNCTION: STBC 0x00847f80 _$E211
+// FUNCTION: STBC 0x00847e50 _$E75
+// FUNCTION: STBC 0x00847e60 _$E139
+// FUNCTION: STBC 0x00847e70 _$E226
+// FUNCTION: STBC 0x00847e80 _$E114
+// FUNCTION: STBC 0x00847eb0 _$E121
+// FUNCTION: STBC 0x00847ec0 _$E134
+// FUNCTION: STBC 0x00847ed0 _$E222
+// FUNCTION: STBC 0x00847ee0 _$E230
+// FUNCTION: STBC 0x00847ef0 _$E237
+// FUNCTION: STBC 0x00847f00 _$E87
+// FUNCTION: STBC 0x00847f10 _$E91
+// FUNCTION: STBC 0x00847f20 _$E95
+// FUNCTION: STBC 0x00847f30 _$E99
+// FUNCTION: STBC 0x00847f40 _$E104
+// FUNCTION: STBC 0x00847f80 _$E110
 
 // DATA: STBC 0x9B3208 ?current@NiBezierRectangle@@1PAV1@A
 NiBezierRectangle *NiBezierRectangle::current;
@@ -52,10 +52,10 @@ const NiRTTI NiBezierRectangle::rtti( "NiBezierRectangle", &NiBezierPatch::rtti 
 
 /*
 ================
-NiBezierRectangle::Register
+NiBezierRectangle::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x8422C0 ?Register@NiBezierRectangle@@SAHXZ
+// FUNCTION: STBC 0x8422C0 ?RegisterLoader@NiBezierRectangle@@SAHXZ
 NiImplementRegister( NiBezierRectangle )
 
 /*
@@ -66,13 +66,13 @@ A patch of the given degree on the mesh's arrays.
 ================
 */
 // FUNCTION: STBC 0x842410 ??0NiBezierRectangle@@QAE@GPAVNiPoint3@@PAVNiPoint2@@PAVNiColorA@@_N@Z
-NiBezierRectangle::NiBezierRectangle( unsigned short degree_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool unknown08 )
-	: NiBezierPatch( degree_, ( degree_ + 1 ) * ( degree_ + 1 ), vertices_, textures_, colors_, unknown08 ) {
+NiBezierRectangle::NiBezierRectangle( unsigned short degree_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool computeNormals )
+	: NiBezierPatch( degree_, ( degree_ + 1 ) * ( degree_ + 1 ), vertices_, textures_, colors_, computeNormals ) {
 	neighborEdges[0] = 0;
 	neighborEdges[1] = 0;
 	neighborEdges[2] = 0;
 	neighborEdges[3] = 0;
-	unknown164 = 0;
+	tessellationPass = 0;
 	sideBits[0] = new char[9];
 	sideBits[1] = new char[9];
 	sideBits[2] = new char[9];
@@ -83,17 +83,17 @@ NiBezierRectangle::NiBezierRectangle( unsigned short degree_, NiPoint3 *vertices
 ================
 NiBezierRectangle::NiBezierRectangle
 
-A patch of the given degree that owns unknownE4 (TODO identity).
+A patch of the given degree that owns ctrlIndex (TODO identity).
 ================
 */
 // FUNCTION: STBC 0x8424D0 ??0NiBezierRectangle@@QAE@GPAGPAVNiPoint3@@PAVNiPoint2@@PAVNiColorA@@_NG@Z
-NiBezierRectangle::NiBezierRectangle( unsigned short degree_, unsigned short *unknownE4_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool unknown08, unsigned short unknownD6_ )
-	: NiBezierPatch( degree_, ( degree_ + 1 ) * ( degree_ + 1 ), unknownE4_, vertices_, textures_, colors_, unknown08, unknownD6_ ) {
+NiBezierRectangle::NiBezierRectangle( unsigned short degree_, unsigned short *ctrlIndex_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool computeNormals, unsigned short ctrlArraySize_ )
+	: NiBezierPatch( degree_, ( degree_ + 1 ) * ( degree_ + 1 ), ctrlIndex_, vertices_, textures_, colors_, computeNormals, ctrlArraySize_ ) {
 	neighborEdges[0] = 0;
 	neighborEdges[1] = 0;
 	neighborEdges[2] = 0;
 	neighborEdges[3] = 0;
-	unknown164 = 0;
+	tessellationPass = 0;
 	sideBits[0] = new char[9];
 	sideBits[1] = new char[9];
 	sideBits[2] = new char[9];
@@ -111,7 +111,7 @@ NiBezierRectangle::NiBezierRectangle() {
 	neighborEdges[1] = 0;
 	neighborEdges[2] = 0;
 	neighborEdges[3] = 0;
-	unknown164 = 0;
+	tessellationPass = 0;
 	sideBits[0] = new char[9];
 	sideBits[1] = new char[9];
 	sideBits[2] = new char[9];
@@ -144,7 +144,7 @@ void NiBezierRectangle::SetNeighbor( unsigned short side, unsigned int neighbor,
 
 /*
 ================
-NiBezierRectangle::VirtualSlot44
+NiBezierRectangle::TessellateUniform
 
 Tessellates the patch as a regular grid of 2 ^ level segments a side, two
 triangles to a cell.
@@ -152,7 +152,7 @@ triangles to a cell.
 */
 // FUNCTION: STBC 0x8426C0
 // The statements are the debug copy's (AnimOnly.exe 0x4E8AFE).
-void NiBezierRectangle::VirtualSlot44( unsigned char level_ ) {
+void NiBezierRectangle::TessellateUniform( unsigned char level_ ) {
 	unsigned short segments = 1 << level_;
 	unsigned short i;
 	unsigned short j;
@@ -166,7 +166,7 @@ void NiBezierRectangle::VirtualSlot44( unsigned char level_ ) {
 		float v = i * step;
 		for ( j = 0; j <= segments; j++ ) {
 			float u = j * step;
-			VirtualSlot41( u, v );
+			AddVertex( u, v );
 		}
 	}
 
@@ -196,7 +196,7 @@ void NiBezierRectangle::VirtualSlot44( unsigned char level_ ) {
 
 /*
 ================
-NiBezierRectangle::VirtualSlot45
+NiBezierRectangle::TessellateAdaptive
 
 Tessellates the patch adaptively: evaluates the four corners into the
 vertex cache, has slot 47 refine from them, then records per side which
@@ -205,7 +205,7 @@ points of its edge the refinement made.
 */
 // FUNCTION: STBC 0x842A50
 // The statements before the side loop are the debug copy's (AnimOnly.exe 0x4E8DDA).
-void NiBezierRectangle::VirtualSlot45( unsigned char level_ ) {
+void NiBezierRectangle::TessellateAdaptive( unsigned char level_ ) {
 	unsigned short segments = 1 << level_;
 	unsigned int i;
 	unsigned int j;
@@ -217,7 +217,7 @@ void NiBezierRectangle::VirtualSlot45( unsigned char level_ ) {
 	for ( i = 0; i < 4; i++ ) {
 		float u = ( i & 1 ) ? 1.0f : 0.0f;
 		float v = ( i / 2 ) ? 1.0f : 0.0f;
-		VirtualSlot41( u, v );
+		AddVertex( u, v );
 	}
 
 	vertexCache.cache->NextStamp();
@@ -237,7 +237,7 @@ void NiBezierRectangle::VirtualSlot45( unsigned char level_ ) {
 	memset( sideBits[1], 0, sideBytes );
 	memset( sideBits[2], 0, sideBytes );
 	memset( sideBits[3], 0, sideBytes );
-	VirtualSlot47( 0, level_, 0, corners );
+	Refine( 0, level_, 0, corners );
 
 	for ( i = 0; i < sideBytes; i++ ) {
 		unsigned char firstRow = 0;
@@ -267,7 +267,7 @@ void NiBezierRectangle::VirtualSlot45( unsigned char level_ ) {
 		sideBits[3][i] = lastRow;
 	}
 
-	unknown164 = !unknown164;
+	tessellationPass = !tessellationPass;
 	vertexCount = positions->GetSize();
 	triangleCount = triangles->GetSize() / 3;
 	modelBound.ComputeFromData( vertexCount, positions ? positions->GetBase() : 0 );
@@ -276,7 +276,7 @@ void NiBezierRectangle::VirtualSlot45( unsigned char level_ ) {
 
 /*
 ================
-NiBezierRectangle::VirtualSlot47
+NiBezierRectangle::Refine
 
 Refines one square of the grid with its first corner at the grid point
 first, 2 ^ ( finest level - depth ) grid steps a side. For each of its four
@@ -290,10 +290,10 @@ rest is filled with triangles that fan to the centre, or, with no side
 split, with two triangles.
 ================
 */
-// FUNCTION: STBC 0x842D50 ?VirtualSlot47@NiBezierRectangle@@UAEXEEGPAE@Z
+// FUNCTION: STBC 0x842D50 ?Refine@NiBezierRectangle@@UAEXEEGPAE@Z
 // PARKED: inline budget: /Od identical to the debug copy (AnimOnly.exe 0x4E922E) but for frame slots; retail calls Get and Add out of line from site 196 on (2 Gets, 3 Adds earlier than this build), an own cost 191-227 tuples lower
-void NiBezierRectangle::VirtualSlot47( unsigned char depth, unsigned char level_, unsigned short first, unsigned char *corners ) {
-	unsigned short size = 1 << ( VirtualSlot40() - depth );
+void NiBezierRectangle::Refine( unsigned char depth, unsigned char level_, unsigned short first, unsigned char *corners ) {
+	unsigned short size = 1 << ( GetMaxLevel() - depth );
 	unsigned short half = size >> 1;
 	unsigned short index[9];		// the corners, the midpoints of the sides and the centre, by rows
 	index[0] = first;
@@ -307,7 +307,7 @@ void NiBezierRectangle::VirtualSlot47( unsigned char depth, unsigned char level_
 	index[8] = index[6] + size;
 
 	// the grid coordinates of the first corner
-	unsigned short v = first >> VirtualSlot40();
+	unsigned short v = first >> GetMaxLevel();
 	short column = first - v * GRID_ROW;	// (name invented)
 	while ( column < 0 ) {
 		column += GRID_ROW;
@@ -338,7 +338,7 @@ void NiBezierRectangle::VirtualSlot47( unsigned char depth, unsigned char level_
 	split[3] = 0;
 
 	unsigned short vertex;
-	if ( depth < VirtualSlot40() ) {
+	if ( depth < GetMaxLevel() ) {
 		for ( unsigned short k = 0; k < 4; k++ ) {
 			unsigned short mid = k + k + 1;
 			if ( depth < level_ ) {
@@ -346,9 +346,9 @@ void NiBezierRectangle::VirtualSlot47( unsigned char depth, unsigned char level_
 			} else if ( corners[k] ) {
 				bool cached = vertexCache.cache->Get( index[mid], vertex );	// (name invented)
 				if ( !cached ) {
-					split[k] = VirtualSlot50( us[k], vs[k], us[k + 2], vs[k + 2] )
-						&& VirtualSlot46( us[k], vs[k], us[k + 2], vs[k + 2] )
-						&& VirtualSlot48( us[k], vs[k], us[k + 2], vs[k + 2], level_, k );
+					split[k] = ExceedsScreenTolerance( us[k], vs[k], us[k + 2], vs[k + 2] )
+						&& ExceedsFlatnessTolerance( us[k], vs[k], us[k + 2], vs[k + 2] )
+						&& IsSideSegmentSplit( us[k], vs[k], us[k + 2], vs[k + 2], level_, k );
 				} else {
 					split[k] = vertex != 0xFFFF;
 				}
@@ -358,12 +358,12 @@ void NiBezierRectangle::VirtualSlot47( unsigned char depth, unsigned char level_
 				if ( !vertexCache.cache->Get( index[4], vertex ) ) {
 					float s = ( u + half ) * GRID_STEP;
 					float t = ( v + half ) * GRID_STEP;
-					vertexCache.cache->Set( index[4], VirtualSlot41( s, t ) );
+					vertexCache.cache->Set( index[4], AddVertex( s, t ) );
 				}
 				if ( !vertexCache.cache->Get( index[mid], vertex ) ) {
 					float sideS = ( ( us[k] + us[k + 2] ) >> 1 ) * GRID_STEP;	// (name invented)
 					float sideT = ( ( vs[k] + vs[k + 2] ) >> 1 ) * GRID_STEP;	// (name invented)
-					vertexCache.cache->Set( index[mid], VirtualSlot41( sideS, sideT ) );
+					vertexCache.cache->Set( index[mid], AddVertex( sideS, sideT ) );
 				}
 			} else {
 				vertexCache.cache->Set( index[mid], 0xFFFF );
@@ -375,13 +375,13 @@ void NiBezierRectangle::VirtualSlot47( unsigned char depth, unsigned char level_
 		if ( split[1] ) {
 			if ( split[2] ) {
 				if ( split[3] ) {
-					VirtualSlot47( depth + 1, level_, index[0], split );
-					VirtualSlot47( depth + 1, level_, index[1], split );
-					VirtualSlot47( depth + 1, level_, index[3], split );
-					VirtualSlot47( depth + 1, level_, index[4], split );
+					Refine( depth + 1, level_, index[0], split );
+					Refine( depth + 1, level_, index[1], split );
+					Refine( depth + 1, level_, index[3], split );
+					Refine( depth + 1, level_, index[4], split );
 				} else {
-					VirtualSlot47( depth + 1, level_, index[0], split );
-					VirtualSlot47( depth + 1, level_, index[1], split );
+					Refine( depth + 1, level_, index[0], split );
+					Refine( depth + 1, level_, index[1], split );
 					vertexCache.cache->Get( index[4], vertex );
 					triangles->Add( vertex );
 					vertexCache.cache->Get( index[6], vertex );
@@ -403,8 +403,8 @@ void NiBezierRectangle::VirtualSlot47( unsigned char depth, unsigned char level_
 				}
 			} else {
 				if ( split[3] ) {
-					VirtualSlot47( depth + 1, level_, index[0], split );
-					VirtualSlot47( depth + 1, level_, index[3], split );
+					Refine( depth + 1, level_, index[0], split );
+					Refine( depth + 1, level_, index[3], split );
 					vertexCache.cache->Get( index[4], vertex );
 					triangles->Add( vertex );
 					vertexCache.cache->Get( index[8], vertex );
@@ -424,7 +424,7 @@ void NiBezierRectangle::VirtualSlot47( unsigned char depth, unsigned char level_
 					vertexCache.cache->Get( index[2], vertex );
 					triangles->Add( vertex );
 				} else {
-					VirtualSlot47( depth + 1, level_, index[0], split );
+					Refine( depth + 1, level_, index[0], split );
 					vertexCache.cache->Get( index[4], vertex );
 					triangles->Add( vertex );
 					vertexCache.cache->Get( index[6], vertex );
@@ -454,8 +454,8 @@ void NiBezierRectangle::VirtualSlot47( unsigned char depth, unsigned char level_
 		} else {
 			if ( split[2] ) {
 				if ( split[3] ) {
-					VirtualSlot47( depth + 1, level_, index[1], split );
-					VirtualSlot47( depth + 1, level_, index[4], split );
+					Refine( depth + 1, level_, index[1], split );
+					Refine( depth + 1, level_, index[4], split );
 					vertexCache.cache->Get( index[4], vertex );
 					triangles->Add( vertex );
 					vertexCache.cache->Get( index[0], vertex );
@@ -475,7 +475,7 @@ void NiBezierRectangle::VirtualSlot47( unsigned char depth, unsigned char level_
 					vertexCache.cache->Get( index[6], vertex );
 					triangles->Add( vertex );
 				} else {
-					VirtualSlot47( depth + 1, level_, index[1], split );
+					Refine( depth + 1, level_, index[1], split );
 					vertexCache.cache->Get( index[4], vertex );
 					triangles->Add( vertex );
 					vertexCache.cache->Get( index[0], vertex );
@@ -577,8 +577,8 @@ void NiBezierRectangle::VirtualSlot47( unsigned char depth, unsigned char level_
 		if ( split[1] ) {
 			if ( split[2] ) {
 				if ( split[3] ) {
-					VirtualSlot47( depth + 1, level_, index[3], split );
-					VirtualSlot47( depth + 1, level_, index[4], split );
+					Refine( depth + 1, level_, index[3], split );
+					Refine( depth + 1, level_, index[4], split );
 					vertexCache.cache->Get( index[4], vertex );
 					triangles->Add( vertex );
 					vertexCache.cache->Get( index[3], vertex );
@@ -637,7 +637,7 @@ void NiBezierRectangle::VirtualSlot47( unsigned char depth, unsigned char level_
 				}
 			} else {
 				if ( split[3] ) {
-					VirtualSlot47( depth + 1, level_, index[3], split );
+					Refine( depth + 1, level_, index[3], split );
 					vertexCache.cache->Get( index[4], vertex );
 					triangles->Add( vertex );
 					vertexCache.cache->Get( index[3], vertex );
@@ -698,7 +698,7 @@ void NiBezierRectangle::VirtualSlot47( unsigned char depth, unsigned char level_
 		} else {
 			if ( split[2] ) {
 				if ( split[3] ) {
-					VirtualSlot47( depth + 1, level_, index[4], split );
+					Refine( depth + 1, level_, index[4], split );
 					vertexCache.cache->Get( index[4], vertex );
 					triangles->Add( vertex );
 					vertexCache.cache->Get( index[7], vertex );
@@ -790,7 +790,7 @@ void NiBezierRectangle::VirtualSlot47( unsigned char depth, unsigned char level_
 				} else {
 					// no side split: two triangles, their diagonal alternating with the
 					// square's position on the grid
-					if ( ( first >> ( VirtualSlot40() - depth ) ) & 1 ) {
+					if ( ( first >> ( GetMaxLevel() - depth ) ) & 1 ) {
 						vertexCache.cache->Get( index[0], vertex );
 						triangles->Add( vertex );
 						vertexCache.cache->Get( index[2], vertex );
@@ -825,19 +825,19 @@ void NiBezierRectangle::VirtualSlot47( unsigned char depth, unsigned char level_
 
 /*
 ================
-NiBezierRectangle::VirtualSlot46
+NiBezierRectangle::ExceedsFlatnessTolerance
 
 The class does not do this.
 ================
 */
 // FUNCTION: STBC 0x846410
-bool NiBezierRectangle::VirtualSlot46( unsigned short, unsigned short, unsigned short, unsigned short ) {
+bool NiBezierRectangle::ExceedsFlatnessTolerance( unsigned short, unsigned short, unsigned short, unsigned short ) {
 	return false;
 }
 
 /*
 ================
-NiBezierRectangle::VirtualSlot48
+NiBezierRectangle::IsSideSegmentSplit
 
 For a segment on a grid line parallel to side (sides 0 and 3 are the
 first and last rows, 1 and 2 the first and last columns): unless it is
@@ -848,10 +848,10 @@ side itself asks the neighbour across it instead (slot 42 with the shared
 edge); one with no neighbour splits.
 ================
 */
-// FUNCTION: STBC 0x846420 ?VirtualSlot48@NiBezierRectangle@@UAE_NGGGGEG@Z
+// FUNCTION: STBC 0x846420 ?IsSideSegmentSplit@NiBezierRectangle@@UAE_NGGGGEG@Z
 // PARKED: two-register addresses: the vertex cache stores at the end take [esi+edx] in retail, [edx+esi] here (c2trace --addr: 3 or 4 symbols more or fewer numbered before both); the call set is retail's with the single-statement if and for bodies unbraced (own cost 10 to 26 lower puts ~NiPointer<NiAVObject> [20.4] out of line)
 // The statements are the debug copy's (AnimOnly.exe 0x4EBA5E).
-bool NiBezierRectangle::VirtualSlot48( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned char level_, unsigned short side ) {
+bool NiBezierRectangle::IsSideSegmentSplit( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned char level_, unsigned short side ) {
 	bool odd;
 	bool interior;
 	bool split;
@@ -866,7 +866,7 @@ bool NiBezierRectangle::VirtualSlot48( unsigned short u0, unsigned short v0, uns
 		unsigned short shift = 0;
 		for ( unsigned short rest = length; rest != 1; rest >>= 1 )
 			shift++;
-		if ( shift == VirtualSlot40() - level_ )
+		if ( shift == GetMaxLevel() - level_ )
 			return true;
 		if ( ( v0 >> shift ) & 1 )
 			return true;
@@ -878,7 +878,7 @@ bool NiBezierRectangle::VirtualSlot48( unsigned short u0, unsigned short v0, uns
 					return true;
 				NiPointer<NiBezierPatch> patch = NiDynamicCast( NiBezierPatch, GetParent()->GetAt( neighbors[0] ) );
 				assert( patch );
-				split = patch->VirtualSlot42( u0, u1, VirtualSlot40(), level_, unknown164, neighborEdges[0] );
+				split = patch->IsEdgeSplit( u0, u1, GetMaxLevel(), level_, tessellationPass, neighborEdges[0] );
 				patch = 0;
 				return split;
 			}
@@ -902,7 +902,7 @@ bool NiBezierRectangle::VirtualSlot48( unsigned short u0, unsigned short v0, uns
 					return true;
 				NiPointer<NiBezierPatch> patch = NiDynamicCast( NiBezierPatch, GetParent()->GetAt( neighbors[3] ) );
 				assert( patch );
-				split = patch->VirtualSlot42( u0, u1, VirtualSlot40(), level_, unknown164, neighborEdges[3] );
+				split = patch->IsEdgeSplit( u0, u1, GetMaxLevel(), level_, tessellationPass, neighborEdges[3] );
 				patch = 0;
 				return split;
 			}
@@ -927,7 +927,7 @@ bool NiBezierRectangle::VirtualSlot48( unsigned short u0, unsigned short v0, uns
 		unsigned short shift = 0;
 		for ( unsigned short rest = length; rest != 1; rest >>= 1 )
 			shift++;
-		if ( shift == VirtualSlot40() - level_ )
+		if ( shift == GetMaxLevel() - level_ )
 			return true;
 		if ( ( u0 >> shift ) & 1 )
 			return true;
@@ -939,7 +939,7 @@ bool NiBezierRectangle::VirtualSlot48( unsigned short u0, unsigned short v0, uns
 					return true;
 				NiPointer<NiBezierPatch> patch = NiDynamicCast( NiBezierPatch, GetParent()->GetAt( neighbors[1] ) );
 				assert( patch );
-				split = patch->VirtualSlot42( v0, v1, VirtualSlot40(), level_, unknown164, neighborEdges[1] );
+				split = patch->IsEdgeSplit( v0, v1, GetMaxLevel(), level_, tessellationPass, neighborEdges[1] );
 				patch = 0;
 				return split;
 			}
@@ -963,7 +963,7 @@ bool NiBezierRectangle::VirtualSlot48( unsigned short u0, unsigned short v0, uns
 					return true;
 				NiPointer<NiBezierPatch> patch = NiDynamicCast( NiBezierPatch, GetParent()->GetAt( neighbors[2] ) );
 				assert( patch );
-				split = patch->VirtualSlot42( v0, v1, VirtualSlot40(), level_, unknown164, neighborEdges[2] );
+				split = patch->IsEdgeSplit( v0, v1, GetMaxLevel(), level_, tessellationPass, neighborEdges[2] );
 				patch = 0;
 				return split;
 			}
@@ -997,12 +997,12 @@ bool NiBezierRectangle::VirtualSlot48( unsigned short u0, unsigned short v0, uns
 			return false;
 	}
 
-	split = VirtualSlot50( nextU0, nextV0, nextU1, nextV1 ) && VirtualSlot46( nextU0, nextV0, nextU1, nextV1 );
+	split = ExceedsScreenTolerance( nextU0, nextV0, nextU1, nextV1 ) && ExceedsFlatnessTolerance( nextU0, nextV0, nextU1, nextV1 );
 	if ( split ) {
 		if ( interior ) {
-			split = VirtualSlot49( nextU0, nextV0, nextU1, nextV1, level_, odd );
+			split = IsInnerSegmentSplit( nextU0, nextV0, nextU1, nextV1, level_, odd );
 		} else {
-			split = VirtualSlot48( nextU0, nextV0, nextU1, nextV1, level_, nextSide );
+			split = IsSideSegmentSplit( nextU0, nextV0, nextU1, nextV1, level_, nextSide );
 		}
 	}
 
@@ -1010,7 +1010,7 @@ bool NiBezierRectangle::VirtualSlot48( unsigned short u0, unsigned short v0, uns
 		if ( split ) {
 			float s = u * GRID_STEP;
 			float t = v * GRID_STEP;
-			vertexCache.cache->Set( index, VirtualSlot41( s, t ) );
+			vertexCache.cache->Set( index, AddVertex( s, t ) );
 		} else {
 			vertexCache.cache->Set( index, 0xFFFF );
 		}
@@ -1020,7 +1020,7 @@ bool NiBezierRectangle::VirtualSlot48( unsigned short u0, unsigned short v0, uns
 
 /*
 ================
-NiBezierRectangle::VirtualSlot42
+NiBezierRectangle::IsEdgeSplit
 
 A neighbour asks whether the stretch of the shared edge from start to end,
 on the neighbour's grid of 2 ^ gridLevel segments, is split. A negative
@@ -1032,9 +1032,9 @@ tessellated, its midpoint is evaluated into the vertex cache or marked as
 not split.
 ================
 */
-// FUNCTION: STBC 0x846D00 ?VirtualSlot42@NiBezierRectangle@@UAE_NGGEEEF@Z
+// FUNCTION: STBC 0x846D00 ?IsEdgeSplit@NiBezierRectangle@@UAE_NGGEEEF@Z
 // The statements are the debug copy's (AnimOnly.exe 0x4EC6EB).
-bool NiBezierRectangle::VirtualSlot42( unsigned short start, unsigned short end, unsigned char gridLevel, unsigned char level_, unsigned char pass, short edge ) {
+bool NiBezierRectangle::IsEdgeSplit( unsigned short start, unsigned short end, unsigned char gridLevel, unsigned char level_, unsigned char pass, short edge ) {
 	unsigned short segments = 1 << gridLevel;
 	if ( edge < 0 ) {
 		unsigned short oldEnd = end;
@@ -1054,7 +1054,7 @@ bool NiBezierRectangle::VirtualSlot42( unsigned short start, unsigned short end,
 	unsigned short gridLength = length;	// (name invented)
 
 	if ( segments != gridSegments ) {
-		char levelDiff = gridLevel - VirtualSlot40();
+		char levelDiff = gridLevel - GetMaxLevel();
 		if ( levelDiff > 0 ) {
 			end >>= levelDiff;
 			start >>= levelDiff;
@@ -1067,7 +1067,7 @@ bool NiBezierRectangle::VirtualSlot42( unsigned short start, unsigned short end,
 		}
 	}
 
-	if ( pass != unknown164 ) {
+	if ( pass != tessellationPass ) {
 		unsigned short point = ( end + start ) >> 1;
 		if ( sideBits[edge][point >> 3] & ( 1 << ( point & 7 ) ) ) {
 			return true;
@@ -1130,12 +1130,12 @@ bool NiBezierRectangle::VirtualSlot42( unsigned short start, unsigned short end,
 		}
 	}
 
-	bool split = VirtualSlot50( u0, v0, u1, v1 ) && VirtualSlot46( u0, v0, u1, v1 );
+	bool split = ExceedsScreenTolerance( u0, v0, u1, v1 ) && ExceedsFlatnessTolerance( u0, v0, u1, v1 );
 	if ( split ) {
 		if ( interior ) {
-			split = VirtualSlot49( u0, v0, u1, v1, level_, odd );
+			split = IsInnerSegmentSplit( u0, v0, u1, v1, level_, odd );
 		} else {
-			split = VirtualSlot48( u0, v0, u1, v1, level_, side );
+			split = IsSideSegmentSplit( u0, v0, u1, v1, level_, side );
 		}
 	}
 
@@ -1143,7 +1143,7 @@ bool NiBezierRectangle::VirtualSlot42( unsigned short start, unsigned short end,
 		if ( split ) {
 			float s = u * GRID_STEP;
 			float t = v * GRID_STEP;
-			vertexCache.cache->Set( index, VirtualSlot41( s, t ) );
+			vertexCache.cache->Set( index, AddVertex( s, t ) );
 		} else {
 			vertexCache.cache->Set( index, 0xFFFF );
 		}
@@ -1153,7 +1153,7 @@ bool NiBezierRectangle::VirtualSlot42( unsigned short start, unsigned short end,
 
 /*
 ================
-NiBezierRectangle::VirtualSlot49
+NiBezierRectangle::IsInnerSegmentSplit
 
 For a segment inside the patch: unless it is already at the finest level
 or its line lies on the odd points of its own size, tests the segment of
@@ -1162,9 +1162,9 @@ the vertex cache's midpoint as slot 42 does. An edge of the patch met that
 way goes to slot 48 with its side.
 ================
 */
-// FUNCTION: STBC 0x8470C0 ?VirtualSlot49@NiBezierRectangle@@UAE_NGGGGE_N@Z
+// FUNCTION: STBC 0x8470C0 ?IsInnerSegmentSplit@NiBezierRectangle@@UAE_NGGGGE_N@Z
 // The statements are the debug copy's (AnimOnly.exe 0x4ECD15).
-bool NiBezierRectangle::VirtualSlot49( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned char level_, bool odd ) {
+bool NiBezierRectangle::IsInnerSegmentSplit( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned char level_, bool odd ) {
 	bool interior = false;
 	unsigned short nextU0;
 	unsigned short nextV0;
@@ -1177,7 +1177,7 @@ bool NiBezierRectangle::VirtualSlot49( unsigned short u0, unsigned short v0, uns
 		for ( unsigned short rest = length; rest != 1; rest >>= 1 ) {
 			shift++;
 		}
-		if ( shift == VirtualSlot40() - level_ ) {
+		if ( shift == GetMaxLevel() - level_ ) {
 			return true;
 		}
 		if ( !( ( v0 >> shift ) & 1 ) ) {
@@ -1208,7 +1208,7 @@ bool NiBezierRectangle::VirtualSlot49( unsigned short u0, unsigned short v0, uns
 		for ( unsigned short rest = length; rest != 1; rest >>= 1 ) {
 			shift++;
 		}
-		if ( shift == VirtualSlot40() - level_ ) {
+		if ( shift == GetMaxLevel() - level_ ) {
 			return true;
 		}
 		if ( !( ( u0 >> shift ) & 1 ) ) {
@@ -1250,12 +1250,12 @@ bool NiBezierRectangle::VirtualSlot49( unsigned short u0, unsigned short v0, uns
 		}
 	}
 
-	bool split = VirtualSlot50( nextU0, nextV0, nextU1, nextV1 ) && VirtualSlot46( nextU0, nextV0, nextU1, nextV1 );
+	bool split = ExceedsScreenTolerance( nextU0, nextV0, nextU1, nextV1 ) && ExceedsFlatnessTolerance( nextU0, nextV0, nextU1, nextV1 );
 	if ( split ) {
 		if ( interior ) {
-			split = VirtualSlot49( nextU0, nextV0, nextU1, nextV1, level_, odd );
+			split = IsInnerSegmentSplit( nextU0, nextV0, nextU1, nextV1, level_, odd );
 		} else {
-			split = VirtualSlot48( nextU0, nextV0, nextU1, nextV1, level_, side );
+			split = IsSideSegmentSplit( nextU0, nextV0, nextU1, nextV1, level_, side );
 		}
 	}
 
@@ -1263,7 +1263,7 @@ bool NiBezierRectangle::VirtualSlot49( unsigned short u0, unsigned short v0, uns
 		if ( split ) {
 			float s = u * GRID_STEP;
 			float t = v * GRID_STEP;
-			vertexCache.cache->Set( index, VirtualSlot41( s, t ) );
+			vertexCache.cache->Set( index, AddVertex( s, t ) );
 		} else {
 			vertexCache.cache->Set( index, 0xFFFF );
 		}
@@ -1273,19 +1273,19 @@ bool NiBezierRectangle::VirtualSlot49( unsigned short u0, unsigned short v0, uns
 
 /*
 ================
-NiBezierRectangle::VirtualSlot50
+NiBezierRectangle::ExceedsScreenTolerance
 
 Evaluates the segment's end points, or takes the vertices the cache holds
 for them, carries them into world space and through the camera's
 projection, and splits the segment when either end is in view and its
-length across the port, in pixels, exceeds unknownFC times the summed
+length across the port, in pixels, exceeds screenTolerance times the summed
 depths.
 ================
 */
-// FUNCTION: STBC 0x847450 ?VirtualSlot50@NiBezierRectangle@@UAE_NGGGG@Z
+// FUNCTION: STBC 0x847450 ?ExceedsScreenTolerance@NiBezierRectangle@@UAE_NGGGG@Z
 // The statements are the debug copy's (AnimOnly.exe 0x4ED2D1).
-bool NiBezierRectangle::VirtualSlot50( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1 ) {
-	if ( !unknown128 ) {
+bool NiBezierRectangle::ExceedsScreenTolerance( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1 ) {
+	if ( !lodCamera ) {
 		return false;
 	}
 
@@ -1303,30 +1303,30 @@ bool NiBezierRectangle::VirtualSlot50( unsigned short u0, unsigned short v0, uns
 	} else {
 		float s = u0 * GRID_STEP;
 		float t = v0 * GRID_STEP;
-		VirtualSlot43( s, t );
+		ComputeWeights( s, t );
 		NiPoint3 vertex;
 		float weight;
-		if ( unknownE4 ) {
-			vertex = vertices[unknownE4[0]];
+		if ( ctrlIndex ) {
+			vertex = ctrlPoint[ctrlIndex[0]];
 			weight = weights[0];
 			point0.x = weight * vertex.x;
 			point0.y = weight * vertex.y;
 			point0.z = weight * vertex.z;
 			for ( int i = 1; i < controlPointCount; i++ ) {
-				vertex = vertices[unknownE4[i]];
+				vertex = ctrlPoint[ctrlIndex[i]];
 				weight = weights[i];
 				point0.x += weight * vertex.x;
 				point0.y += weight * vertex.y;
 				point0.z += weight * vertex.z;
 			}
 		} else {
-			vertex = vertices[0];
+			vertex = ctrlPoint[0];
 			weight = weights[0];
 			point0.x = weight * vertex.x;
 			point0.y = weight * vertex.y;
 			point0.z = weight * vertex.z;
 			for ( int i = 1; i < controlPointCount; i++ ) {
-				vertex = vertices[i];
+				vertex = ctrlPoint[i];
 				weight = weights[i];
 				point0.x += weight * vertex.x;
 				point0.y += weight * vertex.y;
@@ -1339,30 +1339,30 @@ bool NiBezierRectangle::VirtualSlot50( unsigned short u0, unsigned short v0, uns
 	} else {
 		float s = u1 * GRID_STEP;
 		float t = v1 * GRID_STEP;
-		VirtualSlot43( s, t );
+		ComputeWeights( s, t );
 		NiPoint3 vertex;
 		float weight;
-		if ( unknownE4 ) {
-			vertex = vertices[unknownE4[0]];
+		if ( ctrlIndex ) {
+			vertex = ctrlPoint[ctrlIndex[0]];
 			weight = weights[0];
 			point1.x = weight * vertex.x;
 			point1.y = weight * vertex.y;
 			point1.z = weight * vertex.z;
 			for ( int i = 1; i < controlPointCount; i++ ) {
-				vertex = vertices[unknownE4[i]];
+				vertex = ctrlPoint[ctrlIndex[i]];
 				weight = weights[i];
 				point1.x += weight * vertex.x;
 				point1.y += weight * vertex.y;
 				point1.z += weight * vertex.z;
 			}
 		} else {
-			vertex = vertices[0];
+			vertex = ctrlPoint[0];
 			weight = weights[0];
 			point1.x = weight * vertex.x;
 			point1.y = weight * vertex.y;
 			point1.z = weight * vertex.z;
 			for ( int i = 1; i < controlPointCount; i++ ) {
-				vertex = vertices[i];
+				vertex = ctrlPoint[i];
 				weight = weights[i];
 				point1.x += weight * vertex.x;
 				point1.y += weight * vertex.y;
@@ -1375,7 +1375,7 @@ bool NiBezierRectangle::VirtualSlot50( unsigned short u0, unsigned short v0, uns
 	NiPoint3 world1 = GetWorldScale() * ( GetWorldRotate() * point1 ) + GetWorldTranslate();
 
 	// project both ends through the camera's world-to-camera rows 0, 1 and 3
-	const float *matrix = unknown128->GetWorldToCameraMatrix();
+	const float *matrix = lodCamera->GetWorldToCameraMatrix();
 	const float *row1 = matrix + 4;
 	const float *row3 = matrix + 12;
 	float px0 = world0.x;
@@ -1395,16 +1395,16 @@ bool NiBezierRectangle::VirtualSlot50( unsigned short u0, unsigned short v0, uns
 		return false;
 	}
 
-	NiRect<float> port = unknown128->GetViewPort();
-	float dx = ( x1 - x0 ) * ( port.right - port.left ) * unknown128->GetRenderer()->VirtualSlot19();
+	NiRect<float> port = lodCamera->GetViewPort();
+	float dx = ( x1 - x0 ) * ( port.right - port.left ) * lodCamera->GetRenderer()->GetBackbufferWidth();
 	if ( dx < 0.0f ) {
 		dx = -dx;
 	}
-	float dy = ( y1 - y0 ) * ( port.top - port.bottom ) * unknown128->GetRenderer()->VirtualSlot20();
+	float dy = ( y1 - y0 ) * ( port.top - port.bottom ) * lodCamera->GetRenderer()->GetBackbufferHeight();
 	if ( dy < 0.0f ) {
 		dy = -dy;
 	}
-	float threshold = ( w0 + w1 ) * unknownFC;
+	float threshold = ( w0 + w1 ) * screenTolerance;
 	return dx > threshold || dy > threshold;
 }
 
@@ -1438,14 +1438,14 @@ void NiBezierRectangle::CopyMembers( NiBezierRectangle *dest ) {
 
 /*
 ================
-NiBezierRectangle::CreateObject
+NiBezierRectangle::CreateFromStream
 
 The stream gets nothing from this class; its derived classes create the
 patches.
 ================
 */
 // FUNCTION: STBC 0x847C90
-void NiBezierRectangle::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiBezierRectangle::CreateFromStream( NiStream &stream, NiObject *&object ) {
 }
 
 /*

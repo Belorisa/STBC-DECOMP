@@ -65,10 +65,10 @@
 // FUNCTION: STBC 0x0042e7d0 _$E325
 // FUNCTION: STBC 0x0042e7e0 _$E330
 // FUNCTION: STBC 0x0042e7f0 _$E329
-// FUNCTION: STBC 0x0042fc20 _$E66
-// FUNCTION: STBC 0x0042fc30 _$E65
-// FUNCTION: STBC 0x0042fc40 _$E269
-// FUNCTION: STBC 0x0042fc50 _$E268
+// FUNCTION: STBC 0x0042fc20 _$E73
+// FUNCTION: STBC 0x0042fc30 _$E72
+// FUNCTION: STBC 0x0042fc40 _$E182
+// FUNCTION: STBC 0x0042fc50 _$E181
 // FUNCTION: STBC 0x0042fc60 _$E77
 // FUNCTION: STBC 0x0042fc70 _$E76
 // FUNCTION: STBC 0x0042fc80 _$E81
@@ -77,18 +77,18 @@
 // FUNCTION: STBC 0x0042fcb0 _$E84
 // FUNCTION: STBC 0x0042fcc0 _$E89
 // FUNCTION: STBC 0x0042fcd0 _$E88
-// FUNCTION: STBC 0x0042fce0 _$E206
-// FUNCTION: STBC 0x0042fcf0 _$E205
-// FUNCTION: STBC 0x0042fd20 _$E148
-// FUNCTION: STBC 0x0042fd30 _$E147
-// FUNCTION: STBC 0x0042fd40 _$E161
-// FUNCTION: STBC 0x0042fd50 _$E160
-// FUNCTION: STBC 0x0042fd60 _$E211
-// FUNCTION: STBC 0x0042fd70 _$E210
+// FUNCTION: STBC 0x0042fce0 _$E104
+// FUNCTION: STBC 0x0042fcf0 _$E103
+// FUNCTION: STBC 0x0042fd20 _$E189
+// FUNCTION: STBC 0x0042fd30 _$E188
+// FUNCTION: STBC 0x0042fd40 _$E202
+// FUNCTION: STBC 0x0042fd50 _$E201
+// FUNCTION: STBC 0x0042fd60 _$E109
+// FUNCTION: STBC 0x0042fd70 _$E108
 // FUNCTION: STBC 0x0042fd80 _$E274
 // FUNCTION: STBC 0x0042fd90 _$E273
-// FUNCTION: STBC 0x0042fda0 _$E215
-// FUNCTION: STBC 0x0042fdb0 _$E214
+// FUNCTION: STBC 0x0042fda0 _$E113
+// FUNCTION: STBC 0x0042fdb0 _$E112
 // FUNCTION: STBC 0x0042fdc0 _$E278
 // FUNCTION: STBC 0x0042fdd0 _$E277
 // FUNCTION: STBC 0x0042fde0 _$E285
@@ -97,16 +97,16 @@
 // FUNCTION: STBC 0x0042fe10 _$E339
 // FUNCTION: STBC 0x0042fe20 _$E344
 // FUNCTION: STBC 0x0042fe30 _$E343
-// FUNCTION: STBC 0x0042fe40 _$E106
-// FUNCTION: STBC 0x0042fe50 _$E105
-// FUNCTION: STBC 0x0042fe60 _$E227
-// FUNCTION: STBC 0x0042fe70 _$E226
-// FUNCTION: STBC 0x0042fe80 _$E234
-// FUNCTION: STBC 0x0042fe90 _$E233
-// FUNCTION: STBC 0x0042fea0 _$E238
-// FUNCTION: STBC 0x0042feb0 _$E237
-// FUNCTION: STBC 0x0042fec0 _$E242
-// FUNCTION: STBC 0x0042fed0 _$E241
+// FUNCTION: STBC 0x0042fe40 _$E207
+// FUNCTION: STBC 0x0042fe50 _$E206
+// FUNCTION: STBC 0x0042fe60 _$E130
+// FUNCTION: STBC 0x0042fe70 _$E129
+// FUNCTION: STBC 0x0042fe80 _$E134
+// FUNCTION: STBC 0x0042fe90 _$E133
+// FUNCTION: STBC 0x0042fea0 _$E138
+// FUNCTION: STBC 0x0042feb0 _$E137
+// FUNCTION: STBC 0x0042fec0 _$E145
+// FUNCTION: STBC 0x0042fed0 _$E144
 // FUNCTION: STBC 0x0042fee0 _$E384
 // FUNCTION: STBC 0x0042fef0 _$E383
 // FUNCTION: STBC 0x0042ff00 _$E390
@@ -115,10 +115,10 @@
 // FUNCTION: STBC 0x0042ff30 _$E347
 // FUNCTION: STBC 0x0042ff40 _$E352
 // FUNCTION: STBC 0x0042ff50 _$E351
-// FUNCTION: STBC 0x0042ff60 _$E246
-// FUNCTION: STBC 0x0042ff70 _$E245
-// FUNCTION: STBC 0x0042ff80 _$E250
-// FUNCTION: STBC 0x0042ff90 _$E249
+// FUNCTION: STBC 0x0042ff60 _$E149
+// FUNCTION: STBC 0x0042ff70 _$E148
+// FUNCTION: STBC 0x0042ff80 _$E153
+// FUNCTION: STBC 0x0042ff90 _$E152
 // FUNCTION: STBC 0x0042ffa0 _$E356
 // FUNCTION: STBC 0x0042ffb0 _$E355
 // FUNCTION: STBC 0x0042ffc0 _$E360
@@ -131,12 +131,12 @@
 // FUNCTION: STBC 0x00430030 _$E371
 // FUNCTION: STBC 0x00430040 _$E376
 // FUNCTION: STBC 0x00430050 _$E375
-// FUNCTION: STBC 0x00430080 _$E111
-// FUNCTION: STBC 0x00430090 _$E110
+// FUNCTION: STBC 0x00430080 _$E212
+// FUNCTION: STBC 0x00430090 _$E211
 // FUNCTION: STBC 0x004300a0 _$E380
 // FUNCTION: STBC 0x004300b0 _$E379
-// FUNCTION: STBC 0x004300c0 _$E116
-// FUNCTION: STBC 0x004300d0 _$E115
+// FUNCTION: STBC 0x004300c0 _$E217
+// FUNCTION: STBC 0x004300d0 _$E216
 // FUNCTION: STBC 0x004300e0 _$E394
 // FUNCTION: STBC 0x004300f0 _$E393
 // FUNCTION: STBC 0x00430100 _$E398
@@ -145,42 +145,42 @@
 // FUNCTION: STBC 0x00430130 _$E401
 // FUNCTION: STBC 0x00430140 _$E406
 // FUNCTION: STBC 0x00430150 _$E405
-// FUNCTION: STBC 0x00430160 _$E125
-// FUNCTION: STBC 0x00430170 _$E124
+// FUNCTION: STBC 0x00430160 _$E169
+// FUNCTION: STBC 0x00430170 _$E168
 // FUNCTION: STBC 0x00430180 _$E410
 // FUNCTION: STBC 0x00430190 _$E409
 // FUNCTION: STBC 0x004301a0 _$E414
 // FUNCTION: STBC 0x004301b0 _$E413
 // FUNCTION: STBC 0x004301c0 _$E418
 // FUNCTION: STBC 0x004301d0 _$E417
-// FUNCTION: STBC 0x004301e0 _$E131
-// FUNCTION: STBC 0x004301f0 _$E130
-// FUNCTION: STBC 0x00430240 _$E136
-// FUNCTION: STBC 0x00430250 _$E135
-// FUNCTION: STBC 0x00430270 _$E166
-// FUNCTION: STBC 0x00430280 _$E165
+// FUNCTION: STBC 0x004301e0 _$E223
+// FUNCTION: STBC 0x004301f0 _$E222
+// FUNCTION: STBC 0x00430240 _$E228
+// FUNCTION: STBC 0x00430250 _$E227
+// FUNCTION: STBC 0x00430270 _$E238
+// FUNCTION: STBC 0x00430280 _$E237
 // FUNCTION: STBC 0x00430290 _$E422
 // FUNCTION: STBC 0x004302a0 _$E421
-// FUNCTION: STBC 0x004302b0 _$E171
-// FUNCTION: STBC 0x004302c0 _$E170
+// FUNCTION: STBC 0x004302b0 _$E243
+// FUNCTION: STBC 0x004302c0 _$E242
 // FUNCTION: STBC 0x004302d0 _$E426
 // FUNCTION: STBC 0x004302e0 _$E425
 // FUNCTION: STBC 0x004302f0 _$E430
 // FUNCTION: STBC 0x00430300 _$E429
-// FUNCTION: STBC 0x00430310 _$E176
-// FUNCTION: STBC 0x00430320 _$E175
+// FUNCTION: STBC 0x00430310 _$E248
+// FUNCTION: STBC 0x00430320 _$E247
 // FUNCTION: STBC 0x00430330 _$E434
 // FUNCTION: STBC 0x00430340 _$E433
-// FUNCTION: STBC 0x00430350 _$E141
-// FUNCTION: STBC 0x00430360 _$E140
+// FUNCTION: STBC 0x00430350 _$E233
+// FUNCTION: STBC 0x00430360 _$E232
 // FUNCTION: STBC 0x004303a0 _$E438
 // FUNCTION: STBC 0x004303b0 _$E437
 // FUNCTION: STBC 0x004303c0 _$E442
 // FUNCTION: STBC 0x004303d0 _$E441
-// FUNCTION: STBC 0x004303e0 _$E181
-// FUNCTION: STBC 0x004303f0 _$E180
-// FUNCTION: STBC 0x00430400 _$E186
-// FUNCTION: STBC 0x00430410 _$E185
+// FUNCTION: STBC 0x004303e0 _$E253
+// FUNCTION: STBC 0x004303f0 _$E252
+// FUNCTION: STBC 0x00430400 _$E258
+// FUNCTION: STBC 0x00430410 _$E257
 // FUNCTION: STBC 0x00430420 _$E446
 // FUNCTION: STBC 0x00430430 _$E445
 // FUNCTION: STBC 0x00430440 _$E450
@@ -197,14 +197,14 @@
 // FUNCTION: STBC 0x004304f0 _$E469
 // FUNCTION: STBC 0x00430500 _$E474
 // FUNCTION: STBC 0x00430510 _$E473
-// FUNCTION: STBC 0x00430560 _$E191
-// FUNCTION: STBC 0x00430570 _$E190
+// FUNCTION: STBC 0x00430560 _$E263
+// FUNCTION: STBC 0x00430570 _$E262
 // FUNCTION: STBC 0x00430590 _$E478
 // FUNCTION: STBC 0x004305a0 _$E477
-// FUNCTION: STBC 0x004305b0 _$E196
-// FUNCTION: STBC 0x004305c0 _$E195
-// FUNCTION: STBC 0x004305d0 _$E201
-// FUNCTION: STBC 0x004305e0 _$E200
+// FUNCTION: STBC 0x004305b0 _$E164
+// FUNCTION: STBC 0x004305c0 _$E163
+// FUNCTION: STBC 0x004305d0 _$E268
+// FUNCTION: STBC 0x004305e0 _$E267
 // FUNCTION: STBC 0x004305f0 _$E482
 // FUNCTION: STBC 0x00430600 _$E481
 // FUNCTION: STBC 0x00430610 _$E487
@@ -244,7 +244,7 @@ base classes.
 // FUNCTION: STBC 0x0042e850
 void SpaceCamera::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, SPACECAMERA_TYPE );
+		set->objectTable.Add( this, CT_SPACE_CAMERA );
 		CameraObjectClass::AddToSet( set );
 	}
 }
@@ -257,7 +257,7 @@ SpaceCamera::RemoveFromSet
 // FUNCTION: STBC 0x0042e880
 void SpaceCamera::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, SPACECAMERA_TYPE );
+		set->objectTable.Remove( this, CT_SPACE_CAMERA );
 		CameraObjectClass::RemoveFromSet( set );
 	}
 }
@@ -272,7 +272,7 @@ The set's space cameras and their number.
 // FUNCTION: STBC 0x0042e8b0
 SpaceCamera **SpaceCamera::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return (SpaceCamera **)set->objectTable.GetObjects( SPACECAMERA_TYPE, count );
+		return (SpaceCamera **)set->objectTable.GetObjects( CT_SPACE_CAMERA, count );
 	}
 	*count = 0;
 	return NULL;
@@ -288,7 +288,7 @@ The number of the set's space cameras.
 // FUNCTION: STBC 0x0042e8e0
 int SpaceCamera::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( SPACECAMERA_TYPE );
+		return set->objectTable.GetNumObjects( CT_SPACE_CAMERA );
 	}
 	return 0;
 }
@@ -305,12 +305,12 @@ the set is NULL; NULL when it is none or not a space camera.
 SpaceCamera *SpaceCamera::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( SPACECAMERA_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_SPACE_CAMERA ) ) {
 			return (SpaceCamera *)object;
 		}
 		return NULL;
 	}
-	return (SpaceCamera *)set->GetClassObject( SPACECAMERA_TYPE, id );
+	return (SpaceCamera *)set->GetClassObject( CT_SPACE_CAMERA, id );
 }
 
 /*
@@ -328,11 +328,11 @@ SpaceCamera *SpaceCamera::GetObject( SetClass *set, char *name ) {
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( SPACECAMERA_TYPE, name );
+			object = sets[i]->GetClassObject( CT_SPACE_CAMERA, name );
 		}
 		return (SpaceCamera *)object;
 	}
-	return (SpaceCamera *)set->GetClassObject( SPACECAMERA_TYPE, name );
+	return (SpaceCamera *)set->GetClassObject( CT_SPACE_CAMERA, name );
 }
 
 /*
@@ -357,7 +357,7 @@ SpaceCamera::GetObjType
 */
 // FUNCTION: STBC 0x0042ea40
 int SpaceCamera::GetObjType( void ) {
-	return SPACECAMERA_TYPE;
+	return CT_SPACE_CAMERA;
 }
 
 /*
@@ -367,7 +367,7 @@ SpaceCamera::IsTypeOf
 */
 // FUNCTION: STBC 0x0042ea50
 bool SpaceCamera::IsTypeOf( int type ) {
-	if ( type == SPACECAMERA_TYPE ) {
+	if ( type == CT_SPACE_CAMERA ) {
 		return true;
 	}
 	return CameraObjectClass::IsTypeOf( type );
@@ -745,12 +745,12 @@ void SpaceCamera::SetContainingSet( SetClass *set ) {
 
 /*
 ================
-SpaceCamera::WriteToStream
+SpaceCamera::Serialize
 ================
 */
 // FUNCTION: STBC 0x0042f9e0
-bool SpaceCamera::WriteToStream( TGStream *stream ) {
-	if ( !CameraObjectClass::WriteToStream( stream ) ) {
+bool SpaceCamera::Serialize( TGStream *stream ) {
+	if ( !CameraObjectClass::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteBool( spaceDustForCamera );
@@ -759,12 +759,12 @@ bool SpaceCamera::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-SpaceCamera::ReadFromStream
+SpaceCamera::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x0042fa10
-bool SpaceCamera::ReadFromStream( TGStream *stream ) {
-	if ( !CameraObjectClass::ReadFromStream( stream ) ) {
+bool SpaceCamera::UnSerialize( TGStream *stream ) {
+	if ( !CameraObjectClass::UnSerialize( stream ) ) {
 		return false;
 	}
 	spaceDustForCamera = stream->ReadBool();
@@ -797,7 +797,7 @@ by the screen's aspect vertically, from 1 to 5000.
 // FUNCTION: STBC 0x0042fab0
 void SpaceCamera::SetDustFrustum( NiCamera *niCamera ) {
 	NiRender *renderer = g_kSystemWrapper.GetRenderer();
-	float aspect = (float)renderer->VirtualSlot20() / (float)renderer->VirtualSlot19();
+	float aspect = (float)renderer->GetBackbufferHeight() / (float)renderer->GetBackbufferWidth();
 	NiFrustum frustum;
 	frustum.left = -DUST_HALF_WIDTH;
 	frustum.right = DUST_HALF_WIDTH;

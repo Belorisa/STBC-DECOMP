@@ -35,8 +35,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0048b3f0 _$E529
-// FUNCTION: STBC 0x0048b410 _$E528
+// FUNCTION: STBC 0x0048b3f0 _$E530
+// FUNCTION: STBC 0x0048b410 _$E529
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004881f0 _$E32
@@ -49,10 +49,10 @@
 // FUNCTION: STBC 0x00488260 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00488270 _$E105
-// FUNCTION: STBC 0x00488280 _$E104
-// FUNCTION: STBC 0x00488290 _$E328
-// FUNCTION: STBC 0x004882a0 _$E327
+// FUNCTION: STBC 0x00488270 _$E112
+// FUNCTION: STBC 0x00488280 _$E111
+// FUNCTION: STBC 0x00488290 _$E241
+// FUNCTION: STBC 0x004882a0 _$E240
 // FUNCTION: STBC 0x00488880 _$E116
 // FUNCTION: STBC 0x00488890 _$E115
 // FUNCTION: STBC 0x00488d80 _$E120
@@ -61,18 +61,18 @@
 // FUNCTION: STBC 0x00489460 _$E123
 // FUNCTION: STBC 0x00489550 _$E128
 // FUNCTION: STBC 0x00489560 _$E127
-// FUNCTION: STBC 0x00489bb0 _$E243
-// FUNCTION: STBC 0x00489bc0 _$E242
-// FUNCTION: STBC 0x0048a930 _$E185
-// FUNCTION: STBC 0x0048a940 _$E184
-// FUNCTION: STBC 0x0048a950 _$E198
-// FUNCTION: STBC 0x0048a960 _$E197
-// FUNCTION: STBC 0x0048a970 _$E248
-// FUNCTION: STBC 0x0048a980 _$E247
+// FUNCTION: STBC 0x00489bb0 _$E145
+// FUNCTION: STBC 0x00489bc0 _$E144
+// FUNCTION: STBC 0x0048a930 _$E248
+// FUNCTION: STBC 0x0048a940 _$E247
+// FUNCTION: STBC 0x0048a950 _$E261
+// FUNCTION: STBC 0x0048a960 _$E260
+// FUNCTION: STBC 0x0048a970 _$E150
+// FUNCTION: STBC 0x0048a980 _$E149
 // FUNCTION: STBC 0x0048a990 _$E333
 // FUNCTION: STBC 0x0048a9a0 _$E332
-// FUNCTION: STBC 0x0048a9b0 _$E263
-// FUNCTION: STBC 0x0048a9c0 _$E262
+// FUNCTION: STBC 0x0048a9b0 _$E165
+// FUNCTION: STBC 0x0048a9c0 _$E164
 // FUNCTION: STBC 0x0048a9d0 _$E337
 // FUNCTION: STBC 0x0048a9e0 _$E336
 // FUNCTION: STBC 0x0048a9f0 _$E344
@@ -81,24 +81,24 @@
 // FUNCTION: STBC 0x0048aa20 _$E361
 // FUNCTION: STBC 0x0048aa30 _$E366
 // FUNCTION: STBC 0x0048aa40 _$E365
-// FUNCTION: STBC 0x0048aa50 _$E147
-// FUNCTION: STBC 0x0048aa60 _$E146
-// FUNCTION: STBC 0x0048aa70 _$E279
-// FUNCTION: STBC 0x0048aa80 _$E278
-// FUNCTION: STBC 0x0048aa90 _$E286
-// FUNCTION: STBC 0x0048aaa0 _$E285
-// FUNCTION: STBC 0x0048aab0 _$E290
-// FUNCTION: STBC 0x0048aac0 _$E289
-// FUNCTION: STBC 0x0048aad0 _$E294
-// FUNCTION: STBC 0x0048aae0 _$E293
-// FUNCTION: STBC 0x0048aaf0 _$E298
-// FUNCTION: STBC 0x0048ab00 _$E297
-// FUNCTION: STBC 0x0048ab10 _$E304
-// FUNCTION: STBC 0x0048ab20 _$E303
-// FUNCTION: STBC 0x0048ab30 _$E252
-// FUNCTION: STBC 0x0048ab40 _$E251
-// FUNCTION: STBC 0x0048ab50 _$E256
-// FUNCTION: STBC 0x0048ab60 _$E255
+// FUNCTION: STBC 0x0048aa50 _$E266
+// FUNCTION: STBC 0x0048aa60 _$E265
+// FUNCTION: STBC 0x0048aa70 _$E182
+// FUNCTION: STBC 0x0048aa80 _$E181
+// FUNCTION: STBC 0x0048aa90 _$E186
+// FUNCTION: STBC 0x0048aaa0 _$E185
+// FUNCTION: STBC 0x0048aab0 _$E190
+// FUNCTION: STBC 0x0048aac0 _$E189
+// FUNCTION: STBC 0x0048aad0 _$E197
+// FUNCTION: STBC 0x0048aae0 _$E196
+// FUNCTION: STBC 0x0048aaf0 _$E201
+// FUNCTION: STBC 0x0048ab00 _$E200
+// FUNCTION: STBC 0x0048ab10 _$E207
+// FUNCTION: STBC 0x0048ab20 _$E206
+// FUNCTION: STBC 0x0048ab30 _$E154
+// FUNCTION: STBC 0x0048ab40 _$E153
+// FUNCTION: STBC 0x0048ab50 _$E158
+// FUNCTION: STBC 0x0048ab60 _$E157
 // FUNCTION: STBC 0x0048ab70 _$E370
 // FUNCTION: STBC 0x0048ab80 _$E369
 // FUNCTION: STBC 0x0048ab90 _$E374
@@ -115,12 +115,12 @@
 // FUNCTION: STBC 0x0048ac40 _$E393
 // FUNCTION: STBC 0x0048ac50 _$E398
 // FUNCTION: STBC 0x0048ac60 _$E397
-// FUNCTION: STBC 0x0048ac70 _$E152
-// FUNCTION: STBC 0x0048ac80 _$E151
+// FUNCTION: STBC 0x0048ac70 _$E271
+// FUNCTION: STBC 0x0048ac80 _$E270
 // FUNCTION: STBC 0x0048ac90 _$E402
 // FUNCTION: STBC 0x0048aca0 _$E401
-// FUNCTION: STBC 0x0048acb0 _$E157
-// FUNCTION: STBC 0x0048acc0 _$E156
+// FUNCTION: STBC 0x0048acb0 _$E276
+// FUNCTION: STBC 0x0048acc0 _$E275
 // FUNCTION: STBC 0x0048acd0 _$E406
 // FUNCTION: STBC 0x0048ace0 _$E405
 // FUNCTION: STBC 0x0048acf0 _$E410
@@ -129,42 +129,42 @@
 // FUNCTION: STBC 0x0048ad20 _$E413
 // FUNCTION: STBC 0x0048ad30 _$E418
 // FUNCTION: STBC 0x0048ad40 _$E417
-// FUNCTION: STBC 0x0048ad50 _$E162
-// FUNCTION: STBC 0x0048ad60 _$E161
+// FUNCTION: STBC 0x0048ad50 _$E229
+// FUNCTION: STBC 0x0048ad60 _$E228
 // FUNCTION: STBC 0x0048ad70 _$E422
 // FUNCTION: STBC 0x0048ad80 _$E421
 // FUNCTION: STBC 0x0048ad90 _$E426
 // FUNCTION: STBC 0x0048ada0 _$E425
 // FUNCTION: STBC 0x0048adb0 _$E430
 // FUNCTION: STBC 0x0048adc0 _$E429
-// FUNCTION: STBC 0x0048add0 _$E168
-// FUNCTION: STBC 0x0048ade0 _$E167
-// FUNCTION: STBC 0x0048adf0 _$E173
-// FUNCTION: STBC 0x0048ae00 _$E172
-// FUNCTION: STBC 0x0048ae10 _$E203
-// FUNCTION: STBC 0x0048ae20 _$E202
+// FUNCTION: STBC 0x0048add0 _$E282
+// FUNCTION: STBC 0x0048ade0 _$E281
+// FUNCTION: STBC 0x0048adf0 _$E287
+// FUNCTION: STBC 0x0048ae00 _$E286
+// FUNCTION: STBC 0x0048ae10 _$E297
+// FUNCTION: STBC 0x0048ae20 _$E296
 // FUNCTION: STBC 0x0048ae30 _$E434
 // FUNCTION: STBC 0x0048ae40 _$E433
-// FUNCTION: STBC 0x0048ae50 _$E208
-// FUNCTION: STBC 0x0048ae60 _$E207
+// FUNCTION: STBC 0x0048ae50 _$E302
+// FUNCTION: STBC 0x0048ae60 _$E301
 // FUNCTION: STBC 0x0048ae70 _$E438
 // FUNCTION: STBC 0x0048ae80 _$E437
 // FUNCTION: STBC 0x0048ae90 _$E442
 // FUNCTION: STBC 0x0048aea0 _$E441
-// FUNCTION: STBC 0x0048aeb0 _$E213
-// FUNCTION: STBC 0x0048aec0 _$E212
+// FUNCTION: STBC 0x0048aeb0 _$E307
+// FUNCTION: STBC 0x0048aec0 _$E306
 // FUNCTION: STBC 0x0048aed0 _$E446
 // FUNCTION: STBC 0x0048aee0 _$E445
-// FUNCTION: STBC 0x0048aef0 _$E178
-// FUNCTION: STBC 0x0048af00 _$E177
+// FUNCTION: STBC 0x0048aef0 _$E292
+// FUNCTION: STBC 0x0048af00 _$E291
 // FUNCTION: STBC 0x0048af70 _$E450
 // FUNCTION: STBC 0x0048af80 _$E449
 // FUNCTION: STBC 0x0048b000 _$E454
 // FUNCTION: STBC 0x0048b010 _$E453
-// FUNCTION: STBC 0x0048b080 _$E218
-// FUNCTION: STBC 0x0048b090 _$E217
-// FUNCTION: STBC 0x0048b0a0 _$E223
-// FUNCTION: STBC 0x0048b0b0 _$E222
+// FUNCTION: STBC 0x0048b080 _$E312
+// FUNCTION: STBC 0x0048b090 _$E311
+// FUNCTION: STBC 0x0048b0a0 _$E317
+// FUNCTION: STBC 0x0048b0b0 _$E316
 // FUNCTION: STBC 0x0048b0c0 _$E458
 // FUNCTION: STBC 0x0048b0d0 _$E457
 // FUNCTION: STBC 0x0048b0e0 _$E462
@@ -181,14 +181,14 @@
 // FUNCTION: STBC 0x0048b190 _$E481
 // FUNCTION: STBC 0x0048b1a0 _$E486
 // FUNCTION: STBC 0x0048b1b0 _$E485
-// FUNCTION: STBC 0x0048b1c0 _$E228
-// FUNCTION: STBC 0x0048b1d0 _$E227
+// FUNCTION: STBC 0x0048b1c0 _$E322
+// FUNCTION: STBC 0x0048b1d0 _$E321
 // FUNCTION: STBC 0x0048b1e0 _$E490
 // FUNCTION: STBC 0x0048b1f0 _$E489
-// FUNCTION: STBC 0x0048b200 _$E233
-// FUNCTION: STBC 0x0048b210 _$E232
-// FUNCTION: STBC 0x0048b220 _$E238
-// FUNCTION: STBC 0x0048b230 _$E237
+// FUNCTION: STBC 0x0048b200 _$E224
+// FUNCTION: STBC 0x0048b210 _$E223
+// FUNCTION: STBC 0x0048b220 _$E327
+// FUNCTION: STBC 0x0048b230 _$E326
 // FUNCTION: STBC 0x0048b490 _$E494
 // FUNCTION: STBC 0x0048b4a0 _$E493
 // FUNCTION: STBC 0x0048b4b0 _$E499
@@ -233,13 +233,13 @@ static const float NO_TARGET_UPDATE_TIME = 45.0f;
 
 /*
 ================
-OSTEventHandlerModule::VirtualSlot00
+OSTEventHandlerModule::Initialize
 
 The startup: the creator, the handler table and the handler names.
 ================
 */
 // FUNCTION: STBC 0x00488470
-void OSTEventHandlerModule::VirtualSlot00( void ) {
+void OSTEventHandlerModule::Initialize( void ) {
 	TGObject::RegisterCreator( CT_OST_EVENT_HANDLER, CreateOSTEventHandler );
 	OSTEventHandler::GetClassTable()->SetParent( TGEventHandlerObject::GetClassTable() );
 	TGEventHandlerObject::classTables.Add( OSTEventHandler::GetClassTable() );
@@ -324,23 +324,23 @@ void OSTEventHandler::DamageEvent( TGEvent *event ) {
 
 /*
 ================
-OSTEventHandlerModule::VirtualSlot05
+OSTEventHandlerModule::Terminate
 ================
 */
 // FUNCTION: STBC 0x004887a0
-void OSTEventHandlerModule::VirtualSlot05( void ) {
+void OSTEventHandlerModule::Terminate( void ) {
 }
 
 /*
 ================
-OSTEventHandler::WriteToStream
+OSTEventHandler::Serialize
 
 The AI is written as its ID.
 ================
 */
 // FUNCTION: STBC 0x004887e0
-bool OSTEventHandler::WriteToStream( TGStream *stream ) {
-	if ( !TGEventHandlerObject::WriteToStream( stream ) ) {
+bool OSTEventHandler::Serialize( TGStream *stream ) {
+	if ( !TGEventHandlerObject::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( ai->GetID() );
@@ -349,14 +349,14 @@ bool OSTEventHandler::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-OSTEventHandler::ReadFromStream
+OSTEventHandler::UnSerialize
 
 The AI's ID waits in the pointer until PostFixUp.
 ================
 */
 // FUNCTION: STBC 0x00488810
-bool OSTEventHandler::ReadFromStream( TGStream *stream ) {
-	if ( !TGEventHandlerObject::ReadFromStream( stream ) ) {
+bool OSTEventHandler::UnSerialize( TGStream *stream ) {
+	if ( !TGEventHandlerObject::UnSerialize( stream ) ) {
 		return false;
 	}
 	ai = (OptimizedSelectTarget *)stream->ReadID();
@@ -455,17 +455,17 @@ instance of itself.
 */
 // FUNCTION: STBC 0x00488d30
 PyObject *OptimizedSelectTarget::GetPreprocessingInstance( void ) {
-	return VirtualSlot15();
+	return CreatePythonInstance();
 }
 
 /*
 ================
-OptimizedSelectTarget::VirtualSlot15
+OptimizedSelectTarget::CreatePythonInstance
 ================
 */
 // FUNCTION: STBC 0x00488d40
-PyObject *OptimizedSelectTarget::VirtualSlot15( void ) {
-	return PyEmbed::Unknown6F9920( this, "OptimizedSelectTarget" );
+PyObject *OptimizedSelectTarget::CreatePythonInstance( void ) {
+	return PyEmbed::NewShadowInstance( this, "OptimizedSelectTarget" );
 }
 
 /*
@@ -480,15 +480,15 @@ int OptimizedSelectTarget::GetAIType( void ) {
 
 /*
 ================
-OptimizedSelectTarget::VirtualSlot20
+OptimizedSelectTarget::IsAIType
 ================
 */
 // FUNCTION: STBC 0x00488d60
-bool OptimizedSelectTarget::VirtualSlot20( int type ) {
+bool OptimizedSelectTarget::IsAIType( int type ) {
 	if ( type == AI_TYPE_OPTIMIZED_SELECT_TARGET ) {
 		return true;
 	}
-	return PreprocessingAI::VirtualSlot20( type );
+	return PreprocessingAI::IsAIType( type );
 }
 
 /*
@@ -849,7 +849,7 @@ float OptimizedSelectTarget::GetTargetRating( ShipClass *ship, ObjectClass *targ
 		NiTListIterator pos = targetShip->GetSubsystemList().GetHeadPos();
 		while ( pos != NULL ) {
 			ShipSubsystem *subsystem = targetShip->GetSubsystemList().GetNext( pos );
-			if ( subsystem != NULL && subsystem->IsTypeOf( WEAPONSYSTEM_TYPE ) ) {
+			if ( subsystem != NULL && subsystem->IsTypeOf( CT_WEAPON_SYSTEM ) ) {
 				weapons++;
 				weaponsRating += subsystem->GetCombinedConditionPercentage();
 			}
@@ -932,20 +932,20 @@ void OptimizedSelectTarget::DamageEvent( WeaponHitEvent *event ) {
 
 /*
 ================
-OptimizedSelectTarget::WriteToStream
+OptimizedSelectTarget::Serialize
 ================
 */
 // FUNCTION: STBC 0x0048a0c0
-bool OptimizedSelectTarget::WriteToStream( TGStream *stream ) {
-	if ( !PreprocessingAI::WriteToStream( stream ) ) {
+bool OptimizedSelectTarget::Serialize( TGStream *stream ) {
+	if ( !PreprocessingAI::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( targetGroup->GetObjID() );
 	if ( !PyEmbed::SerializePython( targetGroupInstance, stream, 0 ) ) {
 		return false;
 	}
-	eventHandler->WriteToStream( stream );
-	stream->VirtualSlot11( currentTarget );
+	eventHandler->Serialize( stream );
+	stream->WriteAllocatedString( currentTarget );
 	stream->WriteID( currentTargetID );
 
 	stream->WriteInt( setTargetTrees.GetEffectiveSize() );
@@ -979,8 +979,8 @@ bool OptimizedSelectTarget::WriteToStream( TGStream *stream ) {
 	stream->WriteFloat( damageFactor );
 	stream->WriteFloat( priorityFactor );
 	stream->WriteFloat( popularityFactor );
-	stream->VirtualSlot11( replacementSetTargetModule );
-	stream->VirtualSlot11( replacementSetTargetFunction );
+	stream->WriteAllocatedString( replacementSetTargetModule );
+	stream->WriteAllocatedString( replacementSetTargetFunction );
 
 	stream->WriteInt( damageTaken.GetCount() );
 	NiTMapIterator damagePos = damageTaken.GetFirstPos();
@@ -1002,7 +1002,7 @@ The group and the event handler are fixed up after the load.
 ================
 */
 // FUNCTION: STBC 0x0048a340 ??0OptimizedSelectTarget@@QAE@PAVTGStream@@PA_N@Z
-// PARKED: addressing: in the inlined NiTListBlock constructor of the second loop retail writes [ecx+eax+4], this build [eax+ecx+4]
+// PARKED: addressing: in the inlined NiTList::Block constructor of the second loop retail writes [ecx+eax+4], this build [eax+ecx+4]
 OptimizedSelectTarget::OptimizedSelectTarget( TGStream *stream, bool *ok ) : PreprocessingAI( stream, ok ), pendingSetTargetAIs( 2 ), damageTaken( 37 ) {
 	if ( !*ok ) {
 		return;
@@ -1018,7 +1018,7 @@ OptimizedSelectTarget::OptimizedSelectTarget( TGStream *stream, bool *ok ) : Pre
 		*ok = false;
 		return;
 	}
-	currentTarget = stream->VirtualSlot10( -1 );
+	currentTarget = stream->ReadAllocatedString( -1 );
 	currentTargetID = stream->ReadID();
 
 	int i;
@@ -1049,8 +1049,8 @@ OptimizedSelectTarget::OptimizedSelectTarget( TGStream *stream, bool *ok ) : Pre
 	damageFactor = stream->ReadFloat();
 	priorityFactor = stream->ReadFloat();
 	popularityFactor = stream->ReadFloat();
-	replacementSetTargetModule = stream->VirtualSlot10( -1 );
-	replacementSetTargetFunction = stream->VirtualSlot10( -1 );
+	replacementSetTargetModule = stream->ReadAllocatedString( -1 );
+	replacementSetTargetFunction = stream->ReadAllocatedString( -1 );
 
 	for ( i = stream->ReadInt() - 1; i >= 0; i-- ) {
 		long attackerID = stream->ReadID();

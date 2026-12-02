@@ -10,10 +10,10 @@
 #include "NiTCBFloatKey.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0079e620 _$E30
-// FUNCTION: STBC 0x0079e630 _$E29
-// FUNCTION: STBC 0x0079e640 _$E34
-// FUNCTION: STBC 0x0079e650 _$E33
+// FUNCTION: STBC 0x0079e620 _$E37
+// FUNCTION: STBC 0x0079e630 _$E36
+// FUNCTION: STBC 0x0079e640 _$E41
+// FUNCTION: STBC 0x0079e650 _$E40
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
 // FUNCTION: STBC 0x0079e570 _$E72
@@ -36,10 +36,10 @@ const NiRTTI NiForce::rtti( "NiForce", &NiObject::rtti );
 
 /*
 ================
-NiForce::Register
+NiForce::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x79E370 ?Register@NiForce@@SAHXZ
+// FUNCTION: STBC 0x79E370 ?RegisterLoader@NiForce@@SAHXZ
 NiImplementRegister( NiForce )
 
 /*
@@ -90,13 +90,13 @@ void NiForce::CopyMembers( NiForce *dest ) {
 
 /*
 ================
-NiForce::CreateObject
+NiForce::CreateFromStream
 
 NiForce is abstract: nothing to create.
 ================
 */
 // FUNCTION: STBC 0x79E510
-void NiForce::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiForce::CreateFromStream( NiStream &stream, NiObject *&object ) {
 }
 
 /*

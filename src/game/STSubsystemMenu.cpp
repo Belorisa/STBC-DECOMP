@@ -74,10 +74,10 @@
 // FUNCTION: STBC 0x005350c0 _$E504
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00534f10 _$E57
-// FUNCTION: STBC 0x00534f20 _$E56
-// FUNCTION: STBC 0x00534f30 _$E61
-// FUNCTION: STBC 0x00534f40 _$E60
+// FUNCTION: STBC 0x00534f10 _$E64
+// FUNCTION: STBC 0x00534f20 _$E63
+// FUNCTION: STBC 0x00534f30 _$E68
+// FUNCTION: STBC 0x00534f40 _$E67
 // FUNCTION: STBC 0x00534f50 _$E72
 // FUNCTION: STBC 0x00534f60 _$E71
 // FUNCTION: STBC 0x00534f70 _$E76
@@ -86,14 +86,14 @@
 // FUNCTION: STBC 0x00534fa0 _$E79
 // FUNCTION: STBC 0x00534fb0 _$E84
 // FUNCTION: STBC 0x00534fc0 _$E83
-// FUNCTION: STBC 0x00534fd0 _$E208
-// FUNCTION: STBC 0x00534fe0 _$E207
-// FUNCTION: STBC 0x00535740 _$E150
-// FUNCTION: STBC 0x00535750 _$E149
-// FUNCTION: STBC 0x00535930 _$E163
-// FUNCTION: STBC 0x00535940 _$E162
-// FUNCTION: STBC 0x00535e50 _$E213
-// FUNCTION: STBC 0x00535e60 _$E212
+// FUNCTION: STBC 0x00534fd0 _$E106
+// FUNCTION: STBC 0x00534fe0 _$E105
+// FUNCTION: STBC 0x00535740 _$E113
+// FUNCTION: STBC 0x00535750 _$E112
+// FUNCTION: STBC 0x00535930 _$E126
+// FUNCTION: STBC 0x00535940 _$E125
+// FUNCTION: STBC 0x00535e50 _$E131
+// FUNCTION: STBC 0x00535e60 _$E130
 // FUNCTION: STBC 0x00536940 _$E218
 // FUNCTION: STBC 0x00536950 _$E217
 // FUNCTION: STBC 0x00536b70 _$E222
@@ -106,14 +106,14 @@
 // FUNCTION: STBC 0x00537000 _$E340
 // FUNCTION: STBC 0x00537010 _$E345
 // FUNCTION: STBC 0x00537020 _$E344
-// FUNCTION: STBC 0x00537030 _$E108
-// FUNCTION: STBC 0x00537040 _$E107
+// FUNCTION: STBC 0x00537030 _$E136
+// FUNCTION: STBC 0x00537040 _$E135
 // FUNCTION: STBC 0x00537050 _$E275
 // FUNCTION: STBC 0x00537060 _$E274
-// FUNCTION: STBC 0x00537070 _$E282
-// FUNCTION: STBC 0x00537080 _$E281
-// FUNCTION: STBC 0x00537090 _$E286
-// FUNCTION: STBC 0x005370a0 _$E285
+// FUNCTION: STBC 0x00537070 _$E279
+// FUNCTION: STBC 0x00537080 _$E278
+// FUNCTION: STBC 0x00537090 _$E283
+// FUNCTION: STBC 0x005370a0 _$E282
 // FUNCTION: STBC 0x005370b0 _$E290
 // FUNCTION: STBC 0x005370c0 _$E289
 // FUNCTION: STBC 0x005370d0 _$E294
@@ -140,12 +140,12 @@
 // FUNCTION: STBC 0x00537220 _$E380
 // FUNCTION: STBC 0x00537230 _$E385
 // FUNCTION: STBC 0x00537240 _$E384
-// FUNCTION: STBC 0x00537250 _$E113
-// FUNCTION: STBC 0x00537260 _$E112
+// FUNCTION: STBC 0x00537250 _$E141
+// FUNCTION: STBC 0x00537260 _$E140
 // FUNCTION: STBC 0x00537270 _$E389
 // FUNCTION: STBC 0x00537280 _$E388
-// FUNCTION: STBC 0x00537290 _$E118
-// FUNCTION: STBC 0x005372a0 _$E117
+// FUNCTION: STBC 0x00537290 _$E146
+// FUNCTION: STBC 0x005372a0 _$E145
 // FUNCTION: STBC 0x005372b0 _$E393
 // FUNCTION: STBC 0x005372c0 _$E392
 // FUNCTION: STBC 0x005372d0 _$E397
@@ -154,42 +154,42 @@
 // FUNCTION: STBC 0x00537300 _$E400
 // FUNCTION: STBC 0x00537310 _$E405
 // FUNCTION: STBC 0x00537320 _$E404
-// FUNCTION: STBC 0x00537330 _$E127
-// FUNCTION: STBC 0x00537340 _$E126
+// FUNCTION: STBC 0x00537330 _$E155
+// FUNCTION: STBC 0x00537340 _$E154
 // FUNCTION: STBC 0x00537350 _$E409
 // FUNCTION: STBC 0x00537360 _$E408
 // FUNCTION: STBC 0x00537370 _$E413
 // FUNCTION: STBC 0x00537380 _$E412
 // FUNCTION: STBC 0x00537390 _$E417
 // FUNCTION: STBC 0x005373a0 _$E416
-// FUNCTION: STBC 0x005373b0 _$E133
-// FUNCTION: STBC 0x005373c0 _$E132
-// FUNCTION: STBC 0x005373d0 _$E138
-// FUNCTION: STBC 0x005373e0 _$E137
-// FUNCTION: STBC 0x005373f0 _$E168
-// FUNCTION: STBC 0x00537400 _$E167
+// FUNCTION: STBC 0x005373b0 _$E161
+// FUNCTION: STBC 0x005373c0 _$E160
+// FUNCTION: STBC 0x005373d0 _$E166
+// FUNCTION: STBC 0x005373e0 _$E165
+// FUNCTION: STBC 0x005373f0 _$E176
+// FUNCTION: STBC 0x00537400 _$E175
 // FUNCTION: STBC 0x00537410 _$E421
 // FUNCTION: STBC 0x00537420 _$E420
-// FUNCTION: STBC 0x00537430 _$E173
-// FUNCTION: STBC 0x00537440 _$E172
+// FUNCTION: STBC 0x00537430 _$E181
+// FUNCTION: STBC 0x00537440 _$E180
 // FUNCTION: STBC 0x00537450 _$E425
 // FUNCTION: STBC 0x00537460 _$E424
 // FUNCTION: STBC 0x00537470 _$E429
 // FUNCTION: STBC 0x00537480 _$E428
-// FUNCTION: STBC 0x00537490 _$E178
-// FUNCTION: STBC 0x005374a0 _$E177
+// FUNCTION: STBC 0x00537490 _$E186
+// FUNCTION: STBC 0x005374a0 _$E185
 // FUNCTION: STBC 0x005374b0 _$E433
 // FUNCTION: STBC 0x005374c0 _$E432
-// FUNCTION: STBC 0x005374d0 _$E143
-// FUNCTION: STBC 0x005374e0 _$E142
+// FUNCTION: STBC 0x005374d0 _$E171
+// FUNCTION: STBC 0x005374e0 _$E170
 // FUNCTION: STBC 0x005374f0 _$E437
 // FUNCTION: STBC 0x00537500 _$E436
 // FUNCTION: STBC 0x00537510 _$E441
 // FUNCTION: STBC 0x00537520 _$E440
-// FUNCTION: STBC 0x00537530 _$E183
-// FUNCTION: STBC 0x00537540 _$E182
-// FUNCTION: STBC 0x00537550 _$E188
-// FUNCTION: STBC 0x00537560 _$E187
+// FUNCTION: STBC 0x00537530 _$E191
+// FUNCTION: STBC 0x00537540 _$E190
+// FUNCTION: STBC 0x00537550 _$E196
+// FUNCTION: STBC 0x00537560 _$E195
 // FUNCTION: STBC 0x00537570 _$E445
 // FUNCTION: STBC 0x00537580 _$E444
 // FUNCTION: STBC 0x00537590 _$E449
@@ -206,14 +206,14 @@
 // FUNCTION: STBC 0x00537640 _$E468
 // FUNCTION: STBC 0x00537650 _$E473
 // FUNCTION: STBC 0x00537660 _$E472
-// FUNCTION: STBC 0x00537670 _$E193
-// FUNCTION: STBC 0x00537680 _$E192
+// FUNCTION: STBC 0x00537670 _$E201
+// FUNCTION: STBC 0x00537680 _$E200
 // FUNCTION: STBC 0x00537690 _$E477
 // FUNCTION: STBC 0x005376a0 _$E476
-// FUNCTION: STBC 0x005376b0 _$E198
-// FUNCTION: STBC 0x005376c0 _$E197
-// FUNCTION: STBC 0x005376d0 _$E203
-// FUNCTION: STBC 0x005376e0 _$E202
+// FUNCTION: STBC 0x005376b0 _$E206
+// FUNCTION: STBC 0x005376c0 _$E205
+// FUNCTION: STBC 0x005376d0 _$E211
+// FUNCTION: STBC 0x005376e0 _$E210
 // FUNCTION: STBC 0x00537870 _$E481
 // FUNCTION: STBC 0x00537880 _$E480
 // FUNCTION: STBC 0x00537890 _$E486
@@ -222,8 +222,8 @@
 // FUNCTION: STBC 0x005378c0 _$E489
 
 // Further static initialisers of the unit.
-// FUNCTION: STBC 0x00534b60 _$E515
-// FUNCTION: STBC 0x00534b80 _$E514
+// FUNCTION: STBC 0x00537740 _$E516
+// FUNCTION: STBC 0x00537760 _$E515
 
 // DATA: STBC 0x00989bb0
 TGEventHandlerTable STSubsystemMenu::classHandlers;
@@ -243,7 +243,7 @@ The object as a subsystem menu; NULL when it is none.
 */
 // FUNCTION: STBC 0x005350e0
 STSubsystemMenu *STSubsystemMenu::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( STSUBSYSTEMMENU_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_ST_SUBSYSTEM_MENU ) ) {
 		return (STSubsystemMenu *)object;
 	}
 	return NULL;
@@ -258,7 +258,7 @@ The object as a component menu; NULL when it is none.
 */
 // FUNCTION: STBC 0x00535110
 STComponentMenu *STComponentMenu::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( STCOMPONENTMENU_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_ST_COMPONENT_MENU ) ) {
 		return (STComponentMenu *)object;
 	}
 	return NULL;
@@ -273,7 +273,7 @@ The object as a component menu item; NULL when it is none.
 */
 // FUNCTION: STBC 0x00535140
 STComponentMenuItem *STComponentMenuItem::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( STCOMPONENTMENUITEM_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_ST_COMPONENT_MENU_ITEM ) ) {
 		return (STComponentMenuItem *)object;
 	}
 	return NULL;
@@ -571,14 +571,14 @@ void STSubsystemMenu::Close( bool layout ) {
 
 /*
 ================
-STSubsystemMenu::VirtualSlot112
+STSubsystemMenu::SetStateColors
 
 Colours the menu for the state, then its end caps with the ship's colour.
 ================
 */
 // FUNCTION: STBC 0x00535d70
-void STSubsystemMenu::VirtualSlot112( int state ) {
-	STMenu::VirtualSlot112( state );
+void STSubsystemMenu::SetStateColors( int state ) {
+	STMenu::SetStateColors( state );
 	if ( GetShip() != NULL ) {
 		NiColorA *color = GetShip()->GetAffiliationColor();
 		TGIcon *leftEndCap = (TGIcon *)TGPane::GetNthChild( STMENU_LEFT_END_CAP );
@@ -597,7 +597,7 @@ STSubsystemMenu::FindItem
 TGUIObject *STSubsystemMenu::FindItem( ShipSubsystem *subsystem ) {
 	for ( int i = 0; i < GetNumChildren(); i++ ) {
 		TGUIObject *child = GetNthChild( i );
-		if ( child != NULL && child->IsTypeOf( STCOMPONENTMENU_TYPE ) ) {
+		if ( child != NULL && child->IsTypeOf( CT_ST_COMPONENT_MENU ) ) {
 			STComponentMenu *menu = (STComponentMenu *)child;
 			if ( menu->GetSubsystem() == subsystem ) {
 				return menu;
@@ -778,7 +778,7 @@ void STSubsystemMenu::TargetButtonClicked( TGEvent *event ) {
 		}
 		if ( subsystem->IsTargetable() ) {
 			// BUG: the subsystem's name is copied to a C string and freed unused.
-			char *cName = subsystem->GetProperty()->GetName().Unknown6F56F0();
+			char *cName = subsystem->GetProperty()->GetName().GetCString();
 			delete cName;
 			player->SetTargetSubsystem( subsystem );
 		}
@@ -805,12 +805,12 @@ void STSubsystemMenu::HandleNameChange( TGEvent *event ) {
 
 /*
 ================
-STSubsystemMenu::WriteToStream
+STSubsystemMenu::Serialize
 ================
 */
 // FUNCTION: STBC 0x00536450
-bool STSubsystemMenu::WriteToStream( TGStream *stream ) {
-	if ( !STMenu::WriteToStream( stream ) ) {
+bool STSubsystemMenu::Serialize( TGStream *stream ) {
+	if ( !STMenu::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( shipID );
@@ -819,12 +819,12 @@ bool STSubsystemMenu::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-STSubsystemMenu::ReadFromStream
+STSubsystemMenu::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00536480
-bool STSubsystemMenu::ReadFromStream( TGStream *stream ) {
-	if ( !STMenu::ReadFromStream( stream ) ) {
+bool STSubsystemMenu::UnSerialize( TGStream *stream ) {
+	if ( !STMenu::UnSerialize( stream ) ) {
 		return false;
 	}
 	shipID = stream->ReadID();
@@ -1006,12 +1006,12 @@ void STComponentMenu::SetFocus( TGUIObject *child, bool layout ) {
 
 /*
 ================
-STComponentMenu::WriteToStream
+STComponentMenu::Serialize
 ================
 */
 // FUNCTION: STBC 0x00536b90
-bool STComponentMenu::WriteToStream( TGStream *stream ) {
-	if ( !STMenu::WriteToStream( stream ) ) {
+bool STComponentMenu::Serialize( TGStream *stream ) {
+	if ( !STMenu::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( shipID );
@@ -1021,12 +1021,12 @@ bool STComponentMenu::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-STComponentMenu::ReadFromStream
+STComponentMenu::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00536bd0
-bool STComponentMenu::ReadFromStream( TGStream *stream ) {
-	if ( !STMenu::ReadFromStream( stream ) ) {
+bool STComponentMenu::UnSerialize( TGStream *stream ) {
+	if ( !STMenu::UnSerialize( stream ) ) {
 		return false;
 	}
 	shipID = stream->ReadID();
@@ -1043,7 +1043,7 @@ STComponentMenu::FindItem
 STComponentMenuItem *STComponentMenu::FindItem( ShipSubsystem *subsystem ) {
 	for ( int i = 0; i < GetNumChildren(); i++ ) {
 		TGUIObject *child = GetNthChild( i );
-		if ( child->IsTypeOf( STCOMPONENTMENUITEM_TYPE ) && ( (STComponentMenuItem *)child )->GetSubsystem() == subsystem ) {
+		if ( child->IsTypeOf( CT_ST_COMPONENT_MENU_ITEM ) && ( (STComponentMenuItem *)child )->GetSubsystem() == subsystem ) {
 			return (STComponentMenuItem *)child;
 		}
 	}
@@ -1090,12 +1090,12 @@ ShipSubsystem *STComponentMenuItem::GetSubsystem( void ) {
 
 /*
 ================
-STComponentMenuItem::WriteToStream
+STComponentMenuItem::Serialize
 ================
 */
 // FUNCTION: STBC 0x00536f50
-bool STComponentMenuItem::WriteToStream( TGStream *stream ) {
-	if ( !STButton::WriteToStream( stream ) ) {
+bool STComponentMenuItem::Serialize( TGStream *stream ) {
+	if ( !STButton::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( subsystemID );
@@ -1104,12 +1104,12 @@ bool STComponentMenuItem::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-STComponentMenuItem::ReadFromStream
+STComponentMenuItem::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00536f80
-bool STComponentMenuItem::ReadFromStream( TGStream *stream ) {
-	if ( !STButton::ReadFromStream( stream ) ) {
+bool STComponentMenuItem::UnSerialize( TGStream *stream ) {
+	if ( !STButton::UnSerialize( stream ) ) {
 		return false;
 	}
 	subsystemID = stream->ReadID();

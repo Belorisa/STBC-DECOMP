@@ -33,7 +33,7 @@ class TGStream;
 
 // A property list with a name: the set's lists (invented name). 0x24 bytes,
 // allocated with operator new. Evidence: AddToSet (0x6EB220) and
-// ReadFromStream (0x6EB780) build it inline: TGModelPropertyList's
+// UnSerialize (0x6EB780) build it inline: TGModelPropertyList's
 // constructor, the vtable 0x8961A8 (one slot, the destructor 0x6EC570) and
 // the name at 0x20, which they free and copy; GetPropertyList (0x6EB4F0)
 // compares the name. The destructor (0x6EC590) frees the name.
@@ -55,8 +55,8 @@ public:
 
 	// The name, then each instance after a true (invented names; the set's
 	// stream functions call them).
-	bool			WriteToStream( TGStream *stream );
-	bool			ReadFromStream( TGStream *stream );
+	bool			Serialize( TGStream *stream );
+	bool			UnSerialize( TGStream *stream );
 
 protected:
 	char *			name;					// 0x20 owned
@@ -80,8 +80,8 @@ public:
 	// FUNCTION: STBC 0x005963a0 ?GetObjType@TGModelPropertySet@@UAEHXZ
 	virtual int		GetObjType( void ) { return TGMODELPROPERTYSET_TYPE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x005963d0 ?GetClassName@TGModelPropertySet@@UAEPADXZ

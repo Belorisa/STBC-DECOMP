@@ -51,8 +51,8 @@ public:
 	// FUNCTION: STBC 0x007267b0 ?GetObjType@TGButtonBase@@UAEHXZ
 	virtual int		GetObjType( void ) { return TGBUTTONBASE_TYPE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x00726820 ?GetClassName@TGButtonBase@@UAEPADXZ
@@ -92,7 +92,7 @@ public:
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
 protected:
-	TGEvent *		activationEvent;		// 0x4C a reference held; an ID between ReadFromStream and PostFixUp
+	TGEvent *		activationEvent;		// 0x4C a reference held; an ID between UnSerialize and PostFixUp
 	TGEvent *		mouseDownEvent;			// 0x50 likewise
 	TGEvent *		mouseUpEvent;			// 0x54 likewise
 

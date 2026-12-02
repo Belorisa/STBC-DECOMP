@@ -26,26 +26,26 @@
 #include "NiLight.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiLightColorControllerLoadRecord
-
-The record CreateObject hands the stream: NiTimeController's link IDs and
-the data's, under a vtable of its own (0x8985A8). The class name is
-invented.
-================
-*/
-// FUNCTION: STBC 0x007a7070 ??_GNiLightColorControllerLoadRecord@@UAEPAXI@Z @netimmerse/NiLightColorController
-class NiLightColorControllerLoadRecord : public NiTimeControllerLoadRecord {
-public:
-							NiLightColorControllerLoadRecord() { dataLinkID = 0; }
-
-	unsigned int			dataLinkID;
-};
-
 // FUNCTION: STBC 0x007a7050 ??_GNiLightColorController@@UAEPAXI@Z @netimmerse/NiLightColorController
 class NiLightColorController : public NiTimeController {
 public:
+	/*
+	================
+	NiLightColorController::LinkRecord
+
+	The record CreateFromStream hands the stream: NiTimeController's link IDs and
+	the data's, under a vtable of its own (0x8985A8). The class name follows
+	DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x007a7070 ??_GLinkRecord@NiLightColorController@@UAEPAXI@Z @netimmerse/NiLightColorController
+	class LinkRecord : public NiTimeController::LinkRecord {
+	public:
+								LinkRecord() { dataLinkID = 0; }
+
+		unsigned int			dataLinkID;
+	};
+
 	// FUNCTION: STBC 0x7A7040 ?GetRTTI@NiLightColorController@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -102,11 +102,11 @@ public:
 
 	// the first NiLightColorController of the target's list (name
 	// invented)
-	static NiLightColorController *	FindController( NiObjectNET *target );
+	static NiLightColorController *	GetController( NiObjectNET *target );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

@@ -32,16 +32,18 @@ class NiColorKey {
 public:
 	// registers the class's loader once; every unit that includes this
 	// header calls it from a static initializer (0x79D4A0)
-	static int				Register();
+	static int				RegisterLoader();
 
 							~NiColorKey() {}
 
-	// the interpolation types (Gamebryo lineage names)
+	// the interpolation types (Gamebryo lineage names); colour keys have
+	// two: each table is two entries long in retail's .bss (0x9A02A0,
+	// 0x9A02A8, 0x9A02B4, 0x9A02C0, 0x9A02C8, eight bytes apart or
+	// with another datum between), and only NOINTERP and LINKEY
+	// (NiLinColorKey::RegisterLoader) are ever stored
 	enum KeyType {
 		NOINTERP,
 		LINKEY,
-		BEZKEY,
-		TCBKEY,
 		NUMKEYTYPES
 	};
 

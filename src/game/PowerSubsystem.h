@@ -35,7 +35,7 @@ class PoweredSubsystem;
 class TGObject;
 
 // GetObjType's value for a PowerSubsystem.
-#define POWERSUBSYSTEM_TYPE		0x8022
+#define CT_POWER_SUBSYSTEM		0x8022
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class PowerSubsystem : public ShipSubsystem {
@@ -48,8 +48,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -62,10 +62,10 @@ public:
 	// ShipSubsystem
 	virtual void	SetParentShip( ShipClass *ship );
 	virtual void	Update( float deltaTime );
-	virtual void	VirtualSlot26( TGStream *stream );
-	virtual void	VirtualSlot27( TGStream *stream );
-	virtual void	VirtualSlot28( TGStream *stream, bool );
-	virtual void	VirtualSlot29( TGStream *stream, float time );
+	virtual void	WriteNetState( TGStream *stream );
+	virtual void	ReadNetState( TGStream *stream );
+	virtual void	WriteUpdateState( TGStream *stream, bool );
+	virtual void	ReadUpdateState( TGStream *stream, float time );
 
 	static PowerSubsystem *	Create( void ) { return new PowerSubsystem; }
 	static PowerSubsystem *	Cast( TGObject * );
@@ -134,7 +134,7 @@ PowerSubsystem::GetObjType
 */
 // FUNCTION: STBC 0x00440130
 inline int PowerSubsystem::GetObjType( void ) {
-	return POWERSUBSYSTEM_TYPE;
+	return CT_POWER_SUBSYSTEM;
 }
 
 /*
@@ -144,7 +144,7 @@ PowerSubsystem::IsTypeOf
 */
 // FUNCTION: STBC 0x00440140
 inline bool PowerSubsystem::IsTypeOf( int type ) {
-	if ( type == POWERSUBSYSTEM_TYPE ) {
+	if ( type == CT_POWER_SUBSYSTEM ) {
 		return true;
 	}
 	return ShipSubsystem::IsTypeOf( type );

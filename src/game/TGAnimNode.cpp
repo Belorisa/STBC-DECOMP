@@ -38,8 +38,8 @@
 // FUNCTION: STBC 0x006c5900 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006c5910 _$E45
-// FUNCTION: STBC 0x006c5920 _$E44
+// FUNCTION: STBC 0x006c5910 _$E52
+// FUNCTION: STBC 0x006c5920 _$E51
 // FUNCTION: STBC 0x006c5930 _$E56
 // FUNCTION: STBC 0x006c5940 _$E55
 // FUNCTION: STBC 0x006c5950 _$E60
@@ -48,54 +48,54 @@
 // FUNCTION: STBC 0x006c5980 _$E63
 // FUNCTION: STBC 0x006c5990 _$E68
 // FUNCTION: STBC 0x006c59a0 _$E67
-// FUNCTION: STBC 0x006c59b0 _$E192
-// FUNCTION: STBC 0x006c59c0 _$E191
-// FUNCTION: STBC 0x006c5a00 _$E197
-// FUNCTION: STBC 0x006c5a10 _$E196
-// FUNCTION: STBC 0x006c5a20 _$E201
-// FUNCTION: STBC 0x006c5a30 _$E200
-// FUNCTION: STBC 0x006c5a80 _$E234
-// FUNCTION: STBC 0x006c5a90 _$E233
-// FUNCTION: STBC 0x006c5aa0 _$E216
-// FUNCTION: STBC 0x006c5ab0 _$E215
-// FUNCTION: STBC 0x006c5ac0 _$E225
-// FUNCTION: STBC 0x006c5ad0 _$E224
-// FUNCTION: STBC 0x006c5ae0 _$E238
-// FUNCTION: STBC 0x006c5af0 _$E237
-// FUNCTION: STBC 0x006c5b00 _$E246
-// FUNCTION: STBC 0x006c5b10 _$E245
-// FUNCTION: STBC 0x006c5b20 _$E134
-// FUNCTION: STBC 0x006c5b30 _$E133
-// FUNCTION: STBC 0x006c5b40 _$E147
-// FUNCTION: STBC 0x006c5b50 _$E146
+// FUNCTION: STBC 0x006c59b0 _$E90
+// FUNCTION: STBC 0x006c59c0 _$E89
+// FUNCTION: STBC 0x006c5a00 _$E95
+// FUNCTION: STBC 0x006c5a10 _$E94
+// FUNCTION: STBC 0x006c5a20 _$E99
+// FUNCTION: STBC 0x006c5a30 _$E98
+// FUNCTION: STBC 0x006c5a80 _$E132
+// FUNCTION: STBC 0x006c5a90 _$E131
+// FUNCTION: STBC 0x006c5aa0 _$E114
+// FUNCTION: STBC 0x006c5ab0 _$E113
+// FUNCTION: STBC 0x006c5ac0 _$E123
+// FUNCTION: STBC 0x006c5ad0 _$E122
+// FUNCTION: STBC 0x006c5ae0 _$E136
+// FUNCTION: STBC 0x006c5af0 _$E135
+// FUNCTION: STBC 0x006c5b00 _$E148
+// FUNCTION: STBC 0x006c5b10 _$E147
+// FUNCTION: STBC 0x006c5b20 _$E155
+// FUNCTION: STBC 0x006c5b30 _$E154
+// FUNCTION: STBC 0x006c5b40 _$E168
+// FUNCTION: STBC 0x006c5b50 _$E167
 // FUNCTION: STBC 0x006c5b60 _$E251
 // FUNCTION: STBC 0x006c5b70 _$E250
 // FUNCTION: STBC 0x006c5b80 _$E255
 // FUNCTION: STBC 0x006c5b90 _$E254
 // FUNCTION: STBC 0x006c5ba0 _$E262
 // FUNCTION: STBC 0x006c5bb0 _$E261
-// FUNCTION: STBC 0x006c5bc0 _$E307
-// FUNCTION: STBC 0x006c5bd0 _$E306
-// FUNCTION: STBC 0x006c5be0 _$E311
-// FUNCTION: STBC 0x006c5bf0 _$E310
-// FUNCTION: STBC 0x006c5c00 _$E92
-// FUNCTION: STBC 0x006c5c10 _$E91
+// FUNCTION: STBC 0x006c5bc0 _$E304
+// FUNCTION: STBC 0x006c5bd0 _$E303
+// FUNCTION: STBC 0x006c5be0 _$E308
+// FUNCTION: STBC 0x006c5bf0 _$E307
+// FUNCTION: STBC 0x006c5c00 _$E173
+// FUNCTION: STBC 0x006c5c10 _$E172
 // FUNCTION: STBC 0x006c5c20 _$E293
 // FUNCTION: STBC 0x006c5c30 _$E292
-// FUNCTION: STBC 0x006c5c40 _$E300
-// FUNCTION: STBC 0x006c5c50 _$E299
-// FUNCTION: STBC 0x006c5c60 _$E323
-// FUNCTION: STBC 0x006c5c70 _$E322
+// FUNCTION: STBC 0x006c5c40 _$E297
+// FUNCTION: STBC 0x006c5c50 _$E296
+// FUNCTION: STBC 0x006c5c60 _$E320
+// FUNCTION: STBC 0x006c5c70 _$E319
 // FUNCTION: STBC 0x006c5c80 _$E327
 // FUNCTION: STBC 0x006c5c90 _$E326
 // FUNCTION: STBC 0x006c5ca0 _$E367
 // FUNCTION: STBC 0x006c5cb0 _$E366
 // FUNCTION: STBC 0x006c5cc0 _$E373
 // FUNCTION: STBC 0x006c5cd0 _$E372
-// FUNCTION: STBC 0x006c5ce0 _$E315
-// FUNCTION: STBC 0x006c5cf0 _$E314
-// FUNCTION: STBC 0x006c5d00 _$E319
-// FUNCTION: STBC 0x006c5d10 _$E318
+// FUNCTION: STBC 0x006c5ce0 _$E312
+// FUNCTION: STBC 0x006c5cf0 _$E311
+// FUNCTION: STBC 0x006c5d00 _$E316
+// FUNCTION: STBC 0x006c5d10 _$E315
 // FUNCTION: STBC 0x006c5d20 _$E331
 // FUNCTION: STBC 0x006c5d30 _$E330
 // FUNCTION: STBC 0x006c5d40 _$E335
@@ -112,12 +112,12 @@
 // FUNCTION: STBC 0x006c5df0 _$E354
 // FUNCTION: STBC 0x006c5e00 _$E359
 // FUNCTION: STBC 0x006c5e10 _$E358
-// FUNCTION: STBC 0x006c5e20 _$E97
-// FUNCTION: STBC 0x006c5e30 _$E96
+// FUNCTION: STBC 0x006c5e20 _$E178
+// FUNCTION: STBC 0x006c5e30 _$E177
 // FUNCTION: STBC 0x006c5e40 _$E363
 // FUNCTION: STBC 0x006c5e50 _$E362
-// FUNCTION: STBC 0x006c5e60 _$E102
-// FUNCTION: STBC 0x006c5e70 _$E101
+// FUNCTION: STBC 0x006c5e60 _$E183
+// FUNCTION: STBC 0x006c5e70 _$E182
 // FUNCTION: STBC 0x006c5e80 _$E377
 // FUNCTION: STBC 0x006c5e90 _$E376
 // FUNCTION: STBC 0x006c5ea0 _$E381
@@ -126,42 +126,42 @@
 // FUNCTION: STBC 0x006c5ed0 _$E384
 // FUNCTION: STBC 0x006c5ee0 _$E389
 // FUNCTION: STBC 0x006c5ef0 _$E388
-// FUNCTION: STBC 0x006c5f00 _$E111
-// FUNCTION: STBC 0x006c5f10 _$E110
+// FUNCTION: STBC 0x006c5f00 _$E188
+// FUNCTION: STBC 0x006c5f10 _$E187
 // FUNCTION: STBC 0x006c5f20 _$E393
 // FUNCTION: STBC 0x006c5f30 _$E392
 // FUNCTION: STBC 0x006c5f40 _$E397
 // FUNCTION: STBC 0x006c5f50 _$E396
 // FUNCTION: STBC 0x006c5f60 _$E401
 // FUNCTION: STBC 0x006c5f70 _$E400
-// FUNCTION: STBC 0x006c5f80 _$E117
-// FUNCTION: STBC 0x006c5f90 _$E116
-// FUNCTION: STBC 0x006c5fa0 _$E122
-// FUNCTION: STBC 0x006c5fb0 _$E121
-// FUNCTION: STBC 0x006c5fc0 _$E152
-// FUNCTION: STBC 0x006c5fd0 _$E151
+// FUNCTION: STBC 0x006c5f80 _$E194
+// FUNCTION: STBC 0x006c5f90 _$E193
+// FUNCTION: STBC 0x006c5fa0 _$E199
+// FUNCTION: STBC 0x006c5fb0 _$E198
+// FUNCTION: STBC 0x006c5fc0 _$E209
+// FUNCTION: STBC 0x006c5fd0 _$E208
 // FUNCTION: STBC 0x006c5fe0 _$E405
 // FUNCTION: STBC 0x006c5ff0 _$E404
-// FUNCTION: STBC 0x006c6000 _$E157
-// FUNCTION: STBC 0x006c6010 _$E156
+// FUNCTION: STBC 0x006c6000 _$E214
+// FUNCTION: STBC 0x006c6010 _$E213
 // FUNCTION: STBC 0x006c6020 _$E409
 // FUNCTION: STBC 0x006c6030 _$E408
 // FUNCTION: STBC 0x006c6040 _$E413
 // FUNCTION: STBC 0x006c6050 _$E412
-// FUNCTION: STBC 0x006c6060 _$E162
-// FUNCTION: STBC 0x006c6070 _$E161
+// FUNCTION: STBC 0x006c6060 _$E219
+// FUNCTION: STBC 0x006c6070 _$E218
 // FUNCTION: STBC 0x006c6080 _$E417
 // FUNCTION: STBC 0x006c6090 _$E416
-// FUNCTION: STBC 0x006c60a0 _$E127
-// FUNCTION: STBC 0x006c60b0 _$E126
+// FUNCTION: STBC 0x006c60a0 _$E204
+// FUNCTION: STBC 0x006c60b0 _$E203
 // FUNCTION: STBC 0x006c60c0 _$E421
 // FUNCTION: STBC 0x006c60d0 _$E420
 // FUNCTION: STBC 0x006c60e0 _$E425
 // FUNCTION: STBC 0x006c60f0 _$E424
-// FUNCTION: STBC 0x006c6100 _$E167
-// FUNCTION: STBC 0x006c6110 _$E166
-// FUNCTION: STBC 0x006c6120 _$E172
-// FUNCTION: STBC 0x006c6130 _$E171
+// FUNCTION: STBC 0x006c6100 _$E224
+// FUNCTION: STBC 0x006c6110 _$E223
+// FUNCTION: STBC 0x006c6120 _$E229
+// FUNCTION: STBC 0x006c6130 _$E228
 // FUNCTION: STBC 0x006c6140 _$E429
 // FUNCTION: STBC 0x006c6150 _$E428
 // FUNCTION: STBC 0x006c6160 _$E433
@@ -178,14 +178,14 @@
 // FUNCTION: STBC 0x006c6210 _$E452
 // FUNCTION: STBC 0x006c6220 _$E457
 // FUNCTION: STBC 0x006c6230 _$E456
-// FUNCTION: STBC 0x006c6240 _$E177
-// FUNCTION: STBC 0x006c6250 _$E176
+// FUNCTION: STBC 0x006c6240 _$E234
+// FUNCTION: STBC 0x006c6250 _$E233
 // FUNCTION: STBC 0x006c6260 _$E461
 // FUNCTION: STBC 0x006c6270 _$E460
-// FUNCTION: STBC 0x006c6280 _$E182
-// FUNCTION: STBC 0x006c6290 _$E181
-// FUNCTION: STBC 0x006c62a0 _$E187
-// FUNCTION: STBC 0x006c62b0 _$E186
+// FUNCTION: STBC 0x006c6280 _$E239
+// FUNCTION: STBC 0x006c6290 _$E238
+// FUNCTION: STBC 0x006c62a0 _$E244
+// FUNCTION: STBC 0x006c62b0 _$E243
 // FUNCTION: STBC 0x006c62c0 _$E274
 // FUNCTION: STBC 0x006c62d0 _$E273
 // FUNCTION: STBC 0x006c62e0 _$E278
@@ -223,7 +223,7 @@ TGAnimBlender *TGAnimNode::FindBlender( bool exclusive ) {
 				if ( exclusive ) {
 					blender->Stop();
 				}
-				if ( g_kUtopiaModule.GetGameTime() - blender->startTime > blender->GetUnknown48() ) {
+				if ( g_kUtopiaModule.GetGameTime() - blender->startTime > blender->GetMaxIdleTime() ) {
 					RemoveController( controller );
 				}
 			}
@@ -382,7 +382,7 @@ void TGAnimNode::SetExclusiveAnimation( char *animation, float time, bool unknow
 		blender->Init();
 		blender->SetBlendTime( blendTime );
 		blender->SetAnimationName( animation );
-		blender->unknown55 = unknown;
+		blender->looping = unknown;
 		blender->rootNode = GetRootNode();
 		blender->SetCallback( callback, id );
 		blender->Start( time );
@@ -433,7 +433,7 @@ void TGAnimNode::SetNonExclusiveAnimation( char *animation, float time, bool unk
 		blender->Init();
 		blender->SetBlendTime( blendTime );
 		blender->SetAnimationName( animation );
-		blender->unknown55 = unknown;
+		blender->looping = unknown;
 		blender->exclusive = false;
 		blender->rootNode = GetRootNode();
 		blender->SetCallback( callback, id );
@@ -471,7 +471,7 @@ void TGAnimNode::SetExclusiveAnimationUseDefault( char *animation, float time, b
 		blender->Init();
 		blender->SetBlendTime( blendTime );
 		blender->SetAnimationName( animation );
-		blender->unknown55 = unknown;
+		blender->looping = unknown;
 		blender->useDefault = true;
 		blender->rootNode = rootNode;
 		blender->SetCallback( callback, id );
@@ -515,12 +515,11 @@ TGAnimNode::Unknown6C5520
 
 Gives the node its own vertex colour property (no vertex colours, lit
 emissive-ambient-diffuse) and a white material in place of the ones its
-model came with; ShipClass::VirtualSlot66 calls it on the animated node
+model came with; ShipClass::Restore calls it on the animated node
 under each child of the ship's node.
 ================
 */
 // FUNCTION: STBC 0x006c5520
-// PARKED: complete (calls, stores and their order agree); retail keeps this in ebx and the property list address in esi across both AttachProperty calls, this build keeps this in edi and the list address in a frame slot: register/frame wall, as CharacterClass::Unknown668000
 void TGAnimNode::Unknown6C5520( void ) {
 	RemovePropertyFromTree( this, NiVertexColorProperty::VERTEX_COLOR );
 	NiVertexColorProperty *vertexColor = new NiVertexColorProperty;

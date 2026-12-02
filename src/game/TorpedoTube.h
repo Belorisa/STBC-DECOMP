@@ -47,8 +47,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -138,7 +138,7 @@ public:
 #define ET_TORPEDO_FIRED		0x800066
 
 // GetObjType's value for a TorpedoTube.
-#define TORPEDOTUBE_TYPE		0x802F
+#define CT_TORPEDO_TUBE		0x802F
 
 /*
 ================
@@ -147,7 +147,7 @@ TorpedoTube::IsTypeOf
 */
 // FUNCTION: STBC 0x0057c500
 inline bool TorpedoTube::IsTypeOf( int type ) {
-	if ( type == TORPEDOTUBE_TYPE ) {
+	if ( type == CT_TORPEDO_TUBE ) {
 		return true;
 	}
 	return Weapon::IsTypeOf( type );

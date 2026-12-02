@@ -21,12 +21,15 @@
 
 #include "TGStream.h"
 
+// the implicit destructor; retail keeps the copy of UtopiaModule's save and load
+// (their unwinds reach it)
+// FUNCTION: STBC 0x00444460 ??1TGBufferedFileStream@@QAE@XZ @game/UtopiaModule
 class TGBufferedFileStream : public TGStream {		// invented name
 public:
 					TGBufferedFileStream( int bufferSize_ );
 
 	// TGStream
-	virtual void	VirtualSlot00( char *fileName, char *mode );
+	virtual void	Open( char *fileName, char *mode );
 	virtual void	Close( void );
 	virtual void	Read( void *data, int size );
 	virtual void	Write( void *data, int size );
@@ -40,6 +43,16 @@ public:
 	virtual short	ReadWChar( void ) { return ReadShort(); }
 	// FUNCTION: STBC 0x006d3880 ?WriteWChar@TGBufferedFileStream@@UAEXG@Z @game/TGBufferedFileStream
 	virtual void	WriteWChar( unsigned short c ) { WriteShort( c ); }
+	// TGStream's bodies again: the vtable's slots 16 to 19 hold these copies,
+	// not TGStream's (0x6CF010, 0x6CF020, 0x6D2030, 0x6D2040)
+	// FUNCTION: STBC 0x006d3310 ?ReadPointer@TGBufferedFileStream@@UAEJXZ @game/TGBufferedFileStream
+	virtual long	ReadPointer( void ) { return ReadLong(); }
+	// FUNCTION: STBC 0x006d3320 ?WritePointer@TGBufferedFileStream@@UAEXJ@Z @game/TGBufferedFileStream
+	virtual void	WritePointer( long value ) { WriteLong( value ); }
+	// FUNCTION: STBC 0x006d3330 ?ReadBool@TGBufferedFileStream@@UAE_NXZ @game/TGBufferedFileStream
+	virtual bool	ReadBool( void ) { return ReadChar() ? true : false; }
+	// FUNCTION: STBC 0x006d3340 ?WriteBool@TGBufferedFileStream@@UAEX_N@Z @game/TGBufferedFileStream
+	virtual void	WriteBool( bool value ) { WriteChar( value ); }
 	virtual char	ReadChar( void );
 	virtual void	WriteChar( char value );
 	virtual short	ReadShort( void );
@@ -55,7 +68,7 @@ public:
 	virtual long	ReadID( void );
 	virtual void	WriteID( long id );
 	virtual long	GetPos( void );
-	virtual void	VirtualSlot55( long offset, int origin );
+	virtual void	SetPos( long offset, int origin );
 	virtual bool	Eof( void );
 
 	// new slots

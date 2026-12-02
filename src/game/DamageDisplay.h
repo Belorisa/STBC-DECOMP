@@ -22,7 +22,7 @@ class TGEvent;
 class TGObject;
 
 // GetObjType's value for a DamageDisplay (the type its Cast checks).
-#define DAMAGEDISPLAY_TYPE		0x8100
+#define CT_DAMAGE_DISPLAY		0x8100
 
 // The event the display's timer sends it (invented name); "DamageDisplay::HandleDamageDisplayRefresh" handles it.
 #define ET_DAMAGE_DISPLAY_REFRESH	0x8000B4
@@ -40,10 +40,10 @@ public:
 	// TGObject
 	virtual			~DamageDisplay( void );
 	// FUNCTION: STBC 0x00540f20 ?GetObjType@DamageDisplay@@UAEHXZ
-	virtual int		GetObjType( void ) { return DAMAGEDISPLAY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_DAMAGE_DISPLAY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00540f90 ?GetClassName@DamageDisplay@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "DamageDisplay"; }
 	// FUNCTION: STBC 0x00540fa0 ?GetSwigTypeName@DamageDisplay@@UAEPADXZ
@@ -93,7 +93,7 @@ DamageDisplay::IsTypeOf
 */
 // FUNCTION: STBC 0x00540f30 ?IsTypeOf@DamageDisplay@@UAE_NH@Z
 inline bool DamageDisplay::IsTypeOf( int type ) {
-	if ( type == DAMAGEDISPLAY_TYPE ) {
+	if ( type == CT_DAMAGE_DISPLAY ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );

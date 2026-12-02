@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import decomp  # noqa: E402
 import funcsource as L  # noqa: E402
 
-ANNOT = re.compile(r"//\s*FUNCTION:\s*STBC\s+0x([0-9A-Fa-f]+)")
+ANNOT = L.function_annotation()
 OPERAND = r"[A-Za-z_][\w.]*(?:->\w+)*(?:\[[^\[\]]+\])?"
 
 # Each habit: (name, the first spelling, the second spelling), as regexes over a body without comments and strings.

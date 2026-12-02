@@ -13,8 +13,8 @@
 #include "NiMain.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x006d9610 _$E431
-// FUNCTION: STBC 0x006d9630 _$E430
+// FUNCTION: STBC 0x006da510 _$E431
+// FUNCTION: STBC 0x006da530 _$E430
 // FUNCTION: STBC 0x006d9640 _$E32
 // FUNCTION: STBC 0x006d9650 _$E29
 // FUNCTION: STBC 0x006d9660 _$E31
@@ -25,10 +25,10 @@
 // FUNCTION: STBC 0x006d96b0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006d96c0 _$E59
-// FUNCTION: STBC 0x006d96d0 _$E58
-// FUNCTION: STBC 0x006d96e0 _$E63
-// FUNCTION: STBC 0x006d96f0 _$E62
+// FUNCTION: STBC 0x006d96c0 _$E66
+// FUNCTION: STBC 0x006d96d0 _$E65
+// FUNCTION: STBC 0x006d96e0 _$E70
+// FUNCTION: STBC 0x006d96f0 _$E69
 // FUNCTION: STBC 0x006d9700 _$E74
 // FUNCTION: STBC 0x006d9710 _$E73
 // FUNCTION: STBC 0x006d9720 _$E78
@@ -37,14 +37,14 @@
 // FUNCTION: STBC 0x006d9750 _$E81
 // FUNCTION: STBC 0x006d9760 _$E86
 // FUNCTION: STBC 0x006d9770 _$E85
-// FUNCTION: STBC 0x006d9780 _$E210
-// FUNCTION: STBC 0x006d9790 _$E209
-// FUNCTION: STBC 0x006d97a0 _$E152
-// FUNCTION: STBC 0x006d97b0 _$E151
-// FUNCTION: STBC 0x006d97c0 _$E165
-// FUNCTION: STBC 0x006d97d0 _$E164
-// FUNCTION: STBC 0x006d97e0 _$E215
-// FUNCTION: STBC 0x006d97f0 _$E214
+// FUNCTION: STBC 0x006d9780 _$E108
+// FUNCTION: STBC 0x006d9790 _$E107
+// FUNCTION: STBC 0x006d97a0 _$E115
+// FUNCTION: STBC 0x006d97b0 _$E114
+// FUNCTION: STBC 0x006d97c0 _$E128
+// FUNCTION: STBC 0x006d97d0 _$E127
+// FUNCTION: STBC 0x006d97e0 _$E133
+// FUNCTION: STBC 0x006d97f0 _$E132
 // FUNCTION: STBC 0x006d9800 _$E220
 // FUNCTION: STBC 0x006d9810 _$E219
 // FUNCTION: STBC 0x006d9820 _$E224
@@ -53,28 +53,28 @@
 // FUNCTION: STBC 0x006d9850 _$E227
 // FUNCTION: STBC 0x006d9860 _$E235
 // FUNCTION: STBC 0x006d9870 _$E234
-// FUNCTION: STBC 0x006d9880 _$E260
-// FUNCTION: STBC 0x006d9890 _$E259
-// FUNCTION: STBC 0x006d98a0 _$E264
-// FUNCTION: STBC 0x006d98b0 _$E263
-// FUNCTION: STBC 0x006d98c0 _$E110
-// FUNCTION: STBC 0x006d98d0 _$E109
+// FUNCTION: STBC 0x006d9880 _$E257
+// FUNCTION: STBC 0x006d9890 _$E256
+// FUNCTION: STBC 0x006d98a0 _$E261
+// FUNCTION: STBC 0x006d98b0 _$E260
+// FUNCTION: STBC 0x006d98c0 _$E138
+// FUNCTION: STBC 0x006d98d0 _$E137
 // FUNCTION: STBC 0x006d98e0 _$E246
 // FUNCTION: STBC 0x006d98f0 _$E245
-// FUNCTION: STBC 0x006d9900 _$E253
-// FUNCTION: STBC 0x006d9910 _$E252
-// FUNCTION: STBC 0x006d9920 _$E276
-// FUNCTION: STBC 0x006d9930 _$E275
+// FUNCTION: STBC 0x006d9900 _$E250
+// FUNCTION: STBC 0x006d9910 _$E249
+// FUNCTION: STBC 0x006d9920 _$E273
+// FUNCTION: STBC 0x006d9930 _$E272
 // FUNCTION: STBC 0x006d9940 _$E280
 // FUNCTION: STBC 0x006d9950 _$E279
 // FUNCTION: STBC 0x006d9960 _$E320
 // FUNCTION: STBC 0x006d9970 _$E319
 // FUNCTION: STBC 0x006d9980 _$E326
 // FUNCTION: STBC 0x006d9990 _$E325
-// FUNCTION: STBC 0x006d99a0 _$E268
-// FUNCTION: STBC 0x006d99b0 _$E267
-// FUNCTION: STBC 0x006d99c0 _$E272
-// FUNCTION: STBC 0x006d99d0 _$E271
+// FUNCTION: STBC 0x006d99a0 _$E265
+// FUNCTION: STBC 0x006d99b0 _$E264
+// FUNCTION: STBC 0x006d99c0 _$E269
+// FUNCTION: STBC 0x006d99d0 _$E268
 // FUNCTION: STBC 0x006d99e0 _$E284
 // FUNCTION: STBC 0x006d99f0 _$E283
 // FUNCTION: STBC 0x006d9a00 _$E288
@@ -91,12 +91,12 @@
 // FUNCTION: STBC 0x006d9ab0 _$E307
 // FUNCTION: STBC 0x006d9ac0 _$E312
 // FUNCTION: STBC 0x006d9ad0 _$E311
-// FUNCTION: STBC 0x006d9ae0 _$E115
-// FUNCTION: STBC 0x006d9af0 _$E114
+// FUNCTION: STBC 0x006d9ae0 _$E143
+// FUNCTION: STBC 0x006d9af0 _$E142
 // FUNCTION: STBC 0x006d9b00 _$E316
 // FUNCTION: STBC 0x006d9b10 _$E315
-// FUNCTION: STBC 0x006d9b20 _$E120
-// FUNCTION: STBC 0x006d9b30 _$E119
+// FUNCTION: STBC 0x006d9b20 _$E148
+// FUNCTION: STBC 0x006d9b30 _$E147
 // FUNCTION: STBC 0x006d9b40 _$E330
 // FUNCTION: STBC 0x006d9b50 _$E329
 // FUNCTION: STBC 0x006d9b60 _$E334
@@ -105,42 +105,42 @@
 // FUNCTION: STBC 0x006d9b90 _$E337
 // FUNCTION: STBC 0x006d9ba0 _$E342
 // FUNCTION: STBC 0x006d9bb0 _$E341
-// FUNCTION: STBC 0x006d9bc0 _$E129
-// FUNCTION: STBC 0x006d9bd0 _$E128
+// FUNCTION: STBC 0x006d9bc0 _$E157
+// FUNCTION: STBC 0x006d9bd0 _$E156
 // FUNCTION: STBC 0x006d9be0 _$E346
 // FUNCTION: STBC 0x006d9bf0 _$E345
 // FUNCTION: STBC 0x006d9c00 _$E350
 // FUNCTION: STBC 0x006d9c10 _$E349
 // FUNCTION: STBC 0x006d9c20 _$E354
 // FUNCTION: STBC 0x006d9c30 _$E353
-// FUNCTION: STBC 0x006d9c40 _$E135
-// FUNCTION: STBC 0x006d9c50 _$E134
-// FUNCTION: STBC 0x006d9c60 _$E140
-// FUNCTION: STBC 0x006d9c70 _$E139
-// FUNCTION: STBC 0x006d9c80 _$E170
-// FUNCTION: STBC 0x006d9c90 _$E169
+// FUNCTION: STBC 0x006d9c40 _$E163
+// FUNCTION: STBC 0x006d9c50 _$E162
+// FUNCTION: STBC 0x006d9c60 _$E168
+// FUNCTION: STBC 0x006d9c70 _$E167
+// FUNCTION: STBC 0x006d9c80 _$E178
+// FUNCTION: STBC 0x006d9c90 _$E177
 // FUNCTION: STBC 0x006d9ca0 _$E358
 // FUNCTION: STBC 0x006d9cb0 _$E357
-// FUNCTION: STBC 0x006d9cc0 _$E175
-// FUNCTION: STBC 0x006d9cd0 _$E174
+// FUNCTION: STBC 0x006d9cc0 _$E183
+// FUNCTION: STBC 0x006d9cd0 _$E182
 // FUNCTION: STBC 0x006d9ce0 _$E362
 // FUNCTION: STBC 0x006d9cf0 _$E361
 // FUNCTION: STBC 0x006d9d00 _$E366
 // FUNCTION: STBC 0x006d9d10 _$E365
-// FUNCTION: STBC 0x006d9d20 _$E180
-// FUNCTION: STBC 0x006d9d30 _$E179
+// FUNCTION: STBC 0x006d9d20 _$E188
+// FUNCTION: STBC 0x006d9d30 _$E187
 // FUNCTION: STBC 0x006d9d40 _$E370
 // FUNCTION: STBC 0x006d9d50 _$E369
-// FUNCTION: STBC 0x006d9d60 _$E145
-// FUNCTION: STBC 0x006d9d70 _$E144
+// FUNCTION: STBC 0x006d9d60 _$E173
+// FUNCTION: STBC 0x006d9d70 _$E172
 // FUNCTION: STBC 0x006d9d80 _$E374
 // FUNCTION: STBC 0x006d9d90 _$E373
 // FUNCTION: STBC 0x006d9da0 _$E378
 // FUNCTION: STBC 0x006d9db0 _$E377
-// FUNCTION: STBC 0x006d9dc0 _$E185
-// FUNCTION: STBC 0x006d9dd0 _$E184
-// FUNCTION: STBC 0x006d9de0 _$E190
-// FUNCTION: STBC 0x006d9df0 _$E189
+// FUNCTION: STBC 0x006d9dc0 _$E193
+// FUNCTION: STBC 0x006d9dd0 _$E192
+// FUNCTION: STBC 0x006d9de0 _$E198
+// FUNCTION: STBC 0x006d9df0 _$E197
 // FUNCTION: STBC 0x006d9e00 _$E382
 // FUNCTION: STBC 0x006d9e10 _$E381
 // FUNCTION: STBC 0x006d9e20 _$E386
@@ -157,14 +157,14 @@
 // FUNCTION: STBC 0x006d9ed0 _$E405
 // FUNCTION: STBC 0x006d9ee0 _$E410
 // FUNCTION: STBC 0x006d9ef0 _$E409
-// FUNCTION: STBC 0x006d9f00 _$E195
-// FUNCTION: STBC 0x006d9f10 _$E194
+// FUNCTION: STBC 0x006d9f00 _$E203
+// FUNCTION: STBC 0x006d9f10 _$E202
 // FUNCTION: STBC 0x006d9f20 _$E414
 // FUNCTION: STBC 0x006d9f30 _$E413
-// FUNCTION: STBC 0x006d9f40 _$E200
-// FUNCTION: STBC 0x006d9f50 _$E199
-// FUNCTION: STBC 0x006d9f60 _$E205
-// FUNCTION: STBC 0x006d9f70 _$E204
+// FUNCTION: STBC 0x006d9f40 _$E208
+// FUNCTION: STBC 0x006d9f50 _$E207
+// FUNCTION: STBC 0x006d9f60 _$E213
+// FUNCTION: STBC 0x006d9f70 _$E212
 
 // The constructors and destructors of classTables and handlerRegistry.
 // FUNCTION: STBC 0x006d9f80 _$E420
@@ -235,23 +235,23 @@ void TGEventManager::RegisterHandlerFunction( TGHandlerFunction function, char *
 
 /*
 ================
-TGEventManager::WriteToStream
+TGEventManager::Serialize
 
 The queues, the handler table at 0x18 and the broadcast handlers.
 ================
 */
 // FUNCTION: STBC 0x006da190
-bool TGEventManager::WriteToStream( TGStream *stream ) {
-	if ( !events.WriteToStream( stream ) ) {
+bool TGEventManager::Serialize( TGStream *stream ) {
+	if ( !events.Serialize( stream ) ) {
 		return false;
 	}
-	if ( !loggedEvents.WriteToStream( stream ) ) {
+	if ( !loggedEvents.Serialize( stream ) ) {
 		return false;
 	}
-	if ( !unknown18.WriteToStream( stream ) ) {
+	if ( !unknown18.Serialize( stream ) ) {
 		return false;
 	}
-	if ( !broadcastHandlers.WriteToStream( stream ) ) {
+	if ( !broadcastHandlers.Serialize( stream ) ) {
 		return false;
 	}
 	return true;
@@ -259,24 +259,24 @@ bool TGEventManager::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGEventManager::ReadFromStream
+TGEventManager::UnSerialize
 
-Reads what WriteToStream wrote; the broadcast handlers there are deleted first.
+Reads what Serialize wrote; the broadcast handlers there are deleted first.
 ================
 */
 // FUNCTION: STBC 0x006da1e0
-bool TGEventManager::ReadFromStream( TGStream *stream ) {
-	if ( !events.ReadFromStream( stream ) ) {
+bool TGEventManager::UnSerialize( TGStream *stream ) {
+	if ( !events.UnSerialize( stream ) ) {
 		return false;
 	}
-	if ( !loggedEvents.ReadFromStream( stream ) ) {
+	if ( !loggedEvents.UnSerialize( stream ) ) {
 		return false;
 	}
-	if ( !unknown18.ReadFromStream( stream ) ) {
+	if ( !unknown18.UnSerialize( stream ) ) {
 		return false;
 	}
 	broadcastHandlers.RemoveAllHandlers();
-	if ( !broadcastHandlers.ReadFromStream( stream ) ) {
+	if ( !broadcastHandlers.UnSerialize( stream ) ) {
 		return false;
 	}
 	return true;
@@ -318,7 +318,7 @@ TGEventManager::ForgetAll
 */
 // FUNCTION: STBC 0x006da280
 void TGEventManager::ForgetAll( void ) {
-	events.Unknown6DE300();
+	events.Forget();
 	broadcastHandlers.ForgetHandlers();
 }
 
@@ -329,36 +329,36 @@ TGEventManager::AddEvent
 */
 // FUNCTION: STBC 0x006da2a0 ?AddEvent@TGEventManager@@QAE_NPAVTGEvent@@@Z
 bool TGEventManager::AddEvent( TGEvent *event ) {
-	return events.Unknown6DE330( event );
+	return events.AddEvent( event );
 }
 
 /*
 ================
-TGEventManager::Unknown6DA2B0
+TGEventManager::LogEvent
 
 Appends the event to the second queue.
 ================
 */
 // FUNCTION: STBC 0x006da2b0
-bool TGEventManager::Unknown6DA2B0( TGEvent *event ) {
-	return loggedEvents.Unknown6DE330( event );
+bool TGEventManager::LogEvent( TGEvent *event ) {
+	return loggedEvents.AddEvent( event );
 }
 
 /*
 ================
-TGEventManager::Unknown6DA2C0
+TGEventManager::ProcessEvents
 
 Sends the queued events one after another, each taken off the queue first;
 false when any of them was refused.
 ================
 */
 // FUNCTION: STBC 0x006da2c0
-bool TGEventManager::Unknown6DA2C0( void ) {
+bool TGEventManager::ProcessEvents( void ) {
 	bool result = true;
 	while ( events.GetCount() != 0 ) {
 		TGEvent *event = events.GetHead();
 		event->IncRefCount();
-		events.Unknown6DE370();
+		events.RemoveHead();
 		result &= ProcessEvent( event );
 		event->DecRefCount();
 	}
@@ -370,7 +370,7 @@ bool TGEventManager::Unknown6DA2C0( void ) {
 TGEventManager::ProcessEvent
 
 Sends the event at once: to its destination, to the broadcast handlers unless
-it is private, and on to Unknown6DA2B0 when it is logged. False when any of
+it is private, and on to LogEvent when it is logged. False when any of
 them refuses it.
 ================
 */
@@ -390,7 +390,7 @@ bool TGEventManager::ProcessEvent( TGEvent *event ) {
 		}
 	}
 	if ( event->IsLogged() ) {
-		if ( !Unknown6DA2B0( event ) ) {
+		if ( !LogEvent( event ) ) {
 			result = false;
 		}
 	}
@@ -404,7 +404,7 @@ TGEventManager::ClearEvents
 */
 // FUNCTION: STBC 0x006da370
 void TGEventManager::ClearEvents( void ) {
-	events.Unknown6DE310();
+	events.Clear();
 }
 
 /*
@@ -414,7 +414,7 @@ TGEventManager::ClearLoggedEvents
 */
 // FUNCTION: STBC 0x006da380
 void TGEventManager::ClearLoggedEvents( void ) {
-	loggedEvents.Unknown6DE310();
+	loggedEvents.Clear();
 }
 
 /*

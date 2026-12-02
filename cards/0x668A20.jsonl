@@ -5,3 +5,5 @@
 {"date": "2026-11-20", "kind": "score", "lane": "ni-headers", "commit": "47442d0b13", "from": 68.3, "to": 68.6, "status": "DIFF"}
 {"date": "2026-11-21", "kind": "try", "lane": "dt-signatures", "by": "opus", "from": 69.6, "to": 69.6, "how": "the property walk reads NiTSimpleList::GetItem (NiPropertyList is now DamageTool's NiTSimpleList<NiPointer<NiProperty> >): rename only, score unchanged"}
 {"date": "2026-11-21", "kind": "try", "lane": "dt-signatures", "by": "opus", "from": 69.6, "to": 69.6, "how": "header src/netimmerse/NiTSimpleList.h: settled, byte-neutral", "group": "hdr-nitsimplelist-template"}
+{"date": "2026-11-25", "kind": "try", "lane": "iskindof", "by": "sonnet", "from": 69.6, "to": 69.6, "how": "NiIsKindOf for every IsKindOf site of the unit (guarded 'x != NULL &&' forms and the unguarded ones): scores flat, bytes same; no macro shape in retail's null tests; reverted", "wall": "register"}
+{"date": "2026-11-30", "kind": "try", "lane": "names-game", "by": "opus", "from": 69.6, "to": 69.6, "how": "rename only, byte-identical (CharacterClass names)"}

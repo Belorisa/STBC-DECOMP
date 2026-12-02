@@ -29,18 +29,27 @@
 class TGObject;
 
 // GetObjType's value for an STTiledIcon.
-#define STTILEDICON_TYPE		0x80FA
-
-// The icon's own state flags, above the TGUIO_* flags (invented names).
-#define STTIF_TILE_SIZE_Y		0x10000000	// IsTileSize( 1 )
-#define STTIF_TILE_SIZE_X		0x20000000	// IsTileSize( 0 )
-#define STTIF_TILING_Y			0x40000000	// IsTiling( 1 )
-#define STTIF_TILING_X			0x80000000	// IsTiling( 0 )
+#define CT_ST_TILED_ICON		0x80FA
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x0053a7d0 ??_GSTTiledIcon@@UAEPAXI@Z
 class STTiledIcon : public TGIcon {
 public:
+	// The axes (the SWIG constants STTiledIcon_DIRECTION_*).
+	enum {
+		DIRECTION_X = 0,
+		DIRECTION_Y = 1
+	};
+	// The icon's own state flags in TGUIObject's flags, above the TGUIO_*
+	// flags (the SWIG constants STTiledIcon_TILE_*: TILE_X is -0x80000000
+	// there, an int; IsTiling's test of it is signed).
+	enum {
+		TILE_X = -0x80000000,
+		TILE_Y = 0x40000000,
+		TILE_SIZE_X = 0x20000000,
+		TILE_SIZE_Y = 0x10000000
+	};
+
 	// The stream loader's: the stream fills the members (InterfaceModule's creator).
 	// FUNCTION: STBC 0x00558330 ??0STTiledIcon@@QAE@J@Z @game/InterfaceModule
 					STTiledIcon( long id ) : TGIcon( id ) {}
@@ -50,10 +59,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0053a730 ?GetObjType@STTiledIcon@@UAEHXZ
-	virtual int		GetObjType( void ) { return STTILEDICON_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_TILED_ICON; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x0053a7a0 ?GetClassName@STTiledIcon@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STTiledIcon"; }
 	// FUNCTION: STBC 0x0053a7b0 ?GetSwigTypeName@STTiledIcon@@UAEPADXZ
@@ -86,7 +95,7 @@ STTiledIcon::IsTypeOf
 */
 // FUNCTION: STBC 0x0053a740
 inline bool STTiledIcon::IsTypeOf( int type ) {
-	if ( type == STTILEDICON_TYPE ) {
+	if ( type == CT_ST_TILED_ICON ) {
 		return true;
 	}
 	return TGIcon::IsTypeOf( type );

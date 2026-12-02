@@ -33,11 +33,11 @@ float NiGetCurrentTimeInSec() {
 
 /*
 ================
-NiUnknown86E3D0
+NiWriteToStdErr
 ================
 */
 // FUNCTION: STBC 0x86E3D0
-void NiUnknown86E3D0( const char *text ) {
+void NiWriteToStdErr( char *text ) {
 	std::cerr << text;
 }
 
@@ -95,32 +95,32 @@ unsigned int NiRotr( unsigned int value, int shift ) {
 
 /*
 ================
-NiFile::Access
+NiAccess
 ================
 */
 // FUNCTION: STBC 0x86E470
-int NiFile::Access( const char *name, int mode ) {
+int NiAccess( const char *name, int mode ) {
 	return _access( name, mode );
 }
 
 /*
 ================
-NiFile::StandardizeFilePath
+NiStandardizeFilePath
 
 Win32 takes the paths as they are.
 ================
 */
 // FUNCTION: STBC 0x86E490
-void NiFile::StandardizeFilePath( char **path ) {
+void NiStandardizeFilePath( char *&path ) {
 }
 
 /*
 ================
-NiFile::GetFileSize
+NiGetFileSize
 ================
 */
 // FUNCTION: STBC 0x86E4A0
-unsigned int NiFile::GetFileSize( const char *name ) {
+unsigned int NiGetFileSize( const char *name ) {
 	struct _stat status;
 	if ( _stat( name, &status ) != 0 ) {
 		return 0;

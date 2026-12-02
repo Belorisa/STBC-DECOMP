@@ -22,29 +22,30 @@
 class NiAVObject;
 class NiPick;
 class NiPlane;
-class VisibleDamage;
+class Damage;
 class CollisionRecorder;
 class VisibleDamagePiece;
 
-// The triangles of one shape that a sphere test touched (invented name).
+// The triangles of one shape that a sphere test touched (DamageTool.exe's
+// TriCollection: NiTArray<TriCollection *>, 0x41ED80 and 0x41EE00).
 // 0x0C bytes. Evidence: the leaf node's sphere test (0x469FC0) finds the
 // shape's list in the array it is given by the smart pointer at 0x00, else
 // makes one with room for every triangle of the shape; its slot 4
 // (0x469F80) appends its own triangles and adds to the count.
 // MetaSurfacePolygonizer::AddVolume (0x4B4B40) reads the lists and deletes
 // them: the triangles, then the smart pointer, then the block.
-struct OBBTriangleList {
-						OBBTriangleList( NiTriShape *shape_ ) {
+struct TriCollection {
+						TriCollection( NiTriShape *shape_ ) {
 							shape = shape_;
 							triangles = new unsigned short[shape_->GetShapeData()->GetTriangleCount()];
 							count = 0;
 						}
-						~OBBTriangleList() { delete [] triangles; }
+						~TriCollection() { delete [] triangles; }
 
 	// the shape's list in lists, or NULL (invented name)
-	static OBBTriangleList *	Find( NiTArray<OBBTriangleList *> *lists, NiTriShape *shape ) {
+	static TriCollection *	Find( NiTArray<TriCollection *> *lists, NiTriShape *shape ) {
 							for ( unsigned int i = 0; i < lists->GetSize(); i++ ) {
-								OBBTriangleList *list = lists->GetAt( i );
+								TriCollection *list = lists->GetAt( i );
 								if ( list->shape == shape ) {
 									return list;
 								}
@@ -66,7 +67,7 @@ struct OBBTriangleList {
 // destructor 0x468760 jumps to this one's, 0x4657F0). The destructor
 // deletes the two subnodes at 0x40 and 0x44. The slots' purposes are
 // known only from OBBRoot's calls: 1 and 2 test a ray in the shape's
-// model space and fill a pick, calling back into a VisibleDamage when one
+// model space and fill a pick, calling back into a Damage when one
 // is given; 3 tests a sphere, gathering the triangles it touches; 5 tests
 // another tree.
 class OBBNode {
@@ -79,21 +80,26 @@ public:
 	// FindSphereIntersections, FindRoughOBBIntersections,
 	// FindBoxIntersections, Update and AddLeafVolumes, with the parameter
 	// lists of these slots before the damage callback was added. Slot 4 has
-	// no counterpart there.
+	// no counterpart there. Retail's lists are the longer ones, as its
+	// slots' ret show (OBBLeaf's 0x20, 0x20, 0x14, 0x18 and 0x18 for the
+	// ray, segment, sphere, pair and box tests: 8, 8, 5, 6 and 6 arguments
+	// against DamageTool's 5, 5, 4, 4 and 3), so they stay fitted to
+	// retail; DamageTool's references to the lists become retail's
+	// pointers, which give the same code.
 	virtual bool		FindRayIntersections( NiTriShape *shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection,
-								const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, VisibleDamage *callback, VisibleDamagePiece *&piece );
+								const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, VisibleDamagePiece *&piece );
 	virtual bool		FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection,
-								const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, VisibleDamage *callback, VisibleDamagePiece *&piece );
-	virtual bool		FindSphereIntersections( NiTriShape *shape, const NiPoint3 &localCenter, float radius, float radiusSquared, NiTArray<OBBTriangleList *> *lists );
+								const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, VisibleDamagePiece *&piece );
+	virtual bool		FindSphereIntersections( NiTriShape *shape, const NiPoint3 &localCenter, float radius, float radiusSquared, NiTArray<TriCollection *> *lists );
 	// adds the triangles under the node to the list (each subnode's slot 4)
-	virtual void		VirtualSlot04( OBBTriangleList *list );
-	virtual bool		FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBNode *other, CollisionRecorder *recorder, VisibleDamage *damage, VisibleDamage *otherDamage );
+	virtual void		VirtualSlot04( TriCollection *list );
+	virtual bool		FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBNode *other, CollisionRecorder *recorder, Damage *damage, Damage *otherDamage );
 	// Gathers the triangles that meet box into the shape's list, through
 	// the callback when one is given. With depth above 0 the node's box is
 	// tested first (0x466850) and the walk stops when it fails; the
 	// subnodes get depth - 1; at depth 0 every triangle below is taken.
-	virtual bool		FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<OBBTriangleList *> *lists, int depth,
-								VisibleDamage *callback, VisibleDamagePiece *&piece );
+	virtual bool		FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> *lists, int depth,
+								Damage *callback, VisibleDamagePiece *&piece );
 
 	// the subnodes, NULL in a leaf (invented names)
 	OBBNode *			GetLeft( void ) const { return left; }

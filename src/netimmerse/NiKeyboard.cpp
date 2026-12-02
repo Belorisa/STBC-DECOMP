@@ -15,31 +15,31 @@
 // FUNCTION: STBC 0x007bdde0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007bddf0 _$E31
-// FUNCTION: STBC 0x007bde00 _$E35
+// FUNCTION: STBC 0x007bddf0 _$E38
+// FUNCTION: STBC 0x007bde00 _$E42
 // FUNCTION: STBC 0x007bde10 _$E46
 // FUNCTION: STBC 0x007bde40 _$E50
 // FUNCTION: STBC 0x007bde50 _$E54
 // FUNCTION: STBC 0x007bde60 _$E58
-// FUNCTION: STBC 0x007bde70 _$E182
-// FUNCTION: STBC 0x007bde80 _$E124
-// FUNCTION: STBC 0x007bde90 _$E137
-// FUNCTION: STBC 0x007bdea0 _$E187
+// FUNCTION: STBC 0x007bde70 _$E80
+// FUNCTION: STBC 0x007bde80 _$E87
+// FUNCTION: STBC 0x007bde90 _$E100
+// FUNCTION: STBC 0x007bdea0 _$E105
 // FUNCTION: STBC 0x007bdeb0 _$E192
 // FUNCTION: STBC 0x007bdec0 _$E196
 // FUNCTION: STBC 0x007bded0 _$E200
 // FUNCTION: STBC 0x007bdee0 _$E207
-// FUNCTION: STBC 0x007bdef0 _$E232
-// FUNCTION: STBC 0x007bdf00 _$E236
-// FUNCTION: STBC 0x007bdf10 _$E82
+// FUNCTION: STBC 0x007bdef0 _$E229
+// FUNCTION: STBC 0x007bdf00 _$E233
+// FUNCTION: STBC 0x007bdf10 _$E110
 // FUNCTION: STBC 0x007bdf20 _$E218
-// FUNCTION: STBC 0x007bdf30 _$E225
-// FUNCTION: STBC 0x007bdf40 _$E248
+// FUNCTION: STBC 0x007bdf30 _$E222
+// FUNCTION: STBC 0x007bdf40 _$E245
 // FUNCTION: STBC 0x007bdf50 _$E252
 // FUNCTION: STBC 0x007bdf60 _$E292
 // FUNCTION: STBC 0x007bdf70 _$E298
-// FUNCTION: STBC 0x007bdf80 _$E240
-// FUNCTION: STBC 0x007bdf90 _$E244
+// FUNCTION: STBC 0x007bdf80 _$E237
+// FUNCTION: STBC 0x007bdf90 _$E241
 // FUNCTION: STBC 0x007bdfa0 _$E256
 // FUNCTION: STBC 0x007bdfb0 _$E260
 // FUNCTION: STBC 0x007bdfc0 _$E264
@@ -48,31 +48,31 @@
 // FUNCTION: STBC 0x007bdff0 _$E276
 // FUNCTION: STBC 0x007be000 _$E280
 // FUNCTION: STBC 0x007be010 _$E284
-// FUNCTION: STBC 0x007be020 _$E87
+// FUNCTION: STBC 0x007be020 _$E115
 // FUNCTION: STBC 0x007be030 _$E288
-// FUNCTION: STBC 0x007be040 _$E92
+// FUNCTION: STBC 0x007be040 _$E120
 // FUNCTION: STBC 0x007be050 _$E302
 // FUNCTION: STBC 0x007be060 _$E306
 // FUNCTION: STBC 0x007be070 _$E310
 // FUNCTION: STBC 0x007be080 _$E314
-// FUNCTION: STBC 0x007be090 _$E101
+// FUNCTION: STBC 0x007be090 _$E129
 // FUNCTION: STBC 0x007be0a0 _$E318
 // FUNCTION: STBC 0x007be0b0 _$E322
 // FUNCTION: STBC 0x007be0c0 _$E326
-// FUNCTION: STBC 0x007be0d0 _$E107
-// FUNCTION: STBC 0x007be0e0 _$E112
-// FUNCTION: STBC 0x007be0f0 _$E142
+// FUNCTION: STBC 0x007be0d0 _$E135
+// FUNCTION: STBC 0x007be0e0 _$E140
+// FUNCTION: STBC 0x007be0f0 _$E150
 // FUNCTION: STBC 0x007be100 _$E330
-// FUNCTION: STBC 0x007be110 _$E147
+// FUNCTION: STBC 0x007be110 _$E155
 // FUNCTION: STBC 0x007be120 _$E334
 // FUNCTION: STBC 0x007be130 _$E338
-// FUNCTION: STBC 0x007be140 _$E152
+// FUNCTION: STBC 0x007be140 _$E160
 // FUNCTION: STBC 0x007be150 _$E342
-// FUNCTION: STBC 0x007be160 _$E117
+// FUNCTION: STBC 0x007be160 _$E145
 // FUNCTION: STBC 0x007be170 _$E346
 // FUNCTION: STBC 0x007be180 _$E350
-// FUNCTION: STBC 0x007be190 _$E157
-// FUNCTION: STBC 0x007be1a0 _$E162
+// FUNCTION: STBC 0x007be190 _$E165
+// FUNCTION: STBC 0x007be1a0 _$E170
 // FUNCTION: STBC 0x007be1b0 _$E354
 // FUNCTION: STBC 0x007be1c0 _$E358
 // FUNCTION: STBC 0x007be1d0 _$E362
@@ -81,10 +81,10 @@
 // FUNCTION: STBC 0x007be200 _$E374
 // FUNCTION: STBC 0x007be210 _$E378
 // FUNCTION: STBC 0x007be220 _$E382
-// FUNCTION: STBC 0x007be230 _$E167
+// FUNCTION: STBC 0x007be230 _$E175
 // FUNCTION: STBC 0x007be240 _$E386
-// FUNCTION: STBC 0x007be250 _$E172
-// FUNCTION: STBC 0x007be260 _$E177
+// FUNCTION: STBC 0x007be250 _$E180
+// FUNCTION: STBC 0x007be260 _$E185
 
 // DATA: STBC 0x9A0F08
 unsigned int *NiKeyboard::keyMap;
@@ -228,11 +228,11 @@ NiKeyboard::~NiKeyboard() {
 
 /*
 ================
-NiKeyboard::GetKeyCode
+NiKeyboard::NiTranslateKeyCode
 ================
 */
 // FUNCTION: STBC 0x7BDC90
-unsigned int NiKeyboard::GetKeyCode( unsigned int virtualKey ) {
+unsigned int NiKeyboard::NiTranslateKeyCode( unsigned int virtualKey ) {
 	return keyMap[virtualKey & 0xFF];
 }
 
@@ -264,13 +264,13 @@ unsigned int NiKeyboard::GetModifiers( unsigned int unused ) {
 
 /*
 ================
-NiKeyboard::IsKeyDown
+NiKeyboard::KeyIsDown
 
 Caps lock counts as down while it is toggled on. Key 0 is never down.
 ================
 */
 // FUNCTION: STBC 0x7BDCF0
-bool NiKeyboard::IsKeyDown( int key ) {
+bool NiKeyboard::KeyIsDown( int key ) {
 	if ( key ) {
 		if ( ( keysDown[key >> 3] >> ( key & 7 ) ) & 1 ) {
 			return true;
@@ -284,21 +284,21 @@ bool NiKeyboard::IsKeyDown( int key ) {
 
 /*
 ================
-NiKeyboard::KeyDown
+NiKeyboard::RecordKeyPress
 ================
 */
 // FUNCTION: STBC 0x7BDD30
-void NiKeyboard::KeyDown( int key ) {
+void NiKeyboard::RecordKeyPress( int key ) {
 	keysDown[key >> 3] |= 1 << ( key & 7 );
 }
 
 /*
 ================
-NiKeyboard::KeyUp
+NiKeyboard::RecordKeyRelease
 ================
 */
 // FUNCTION: STBC 0x7BDD50
-void NiKeyboard::KeyUp( int key ) {
+void NiKeyboard::RecordKeyRelease( int key ) {
 	keysDown[key >> 3] &= ~( 1 << ( key & 7 ) );
 	if ( key == VK_CAPITAL ) {
 		capsLock = !capsLock;

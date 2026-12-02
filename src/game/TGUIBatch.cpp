@@ -26,10 +26,10 @@
 // FUNCTION: STBC 0x00747bb0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00747bc0 _$E45
-// FUNCTION: STBC 0x00747bd0 _$E44
-// FUNCTION: STBC 0x00747be0 _$E233
-// FUNCTION: STBC 0x00747bf0 _$E232
+// FUNCTION: STBC 0x00747bc0 _$E52
+// FUNCTION: STBC 0x00747bd0 _$E51
+// FUNCTION: STBC 0x00747be0 _$E136
+// FUNCTION: STBC 0x00747bf0 _$E135
 // FUNCTION: STBC 0x00747c00 _$E56
 // FUNCTION: STBC 0x00747c10 _$E55
 // FUNCTION: STBC 0x00747c20 _$E60
@@ -38,14 +38,14 @@
 // FUNCTION: STBC 0x00747c50 _$E63
 // FUNCTION: STBC 0x00747c60 _$E68
 // FUNCTION: STBC 0x00747c70 _$E67
-// FUNCTION: STBC 0x00747c80 _$E192
-// FUNCTION: STBC 0x00747c90 _$E191
-// FUNCTION: STBC 0x00747ca0 _$E134
-// FUNCTION: STBC 0x00747cb0 _$E133
-// FUNCTION: STBC 0x00747cc0 _$E147
-// FUNCTION: STBC 0x00747cd0 _$E146
-// FUNCTION: STBC 0x00747ce0 _$E238
-// FUNCTION: STBC 0x00747cf0 _$E237
+// FUNCTION: STBC 0x00747c80 _$E90
+// FUNCTION: STBC 0x00747c90 _$E89
+// FUNCTION: STBC 0x00747ca0 _$E143
+// FUNCTION: STBC 0x00747cb0 _$E142
+// FUNCTION: STBC 0x00747cc0 _$E156
+// FUNCTION: STBC 0x00747cd0 _$E155
+// FUNCTION: STBC 0x00747ce0 _$E161
+// FUNCTION: STBC 0x00747cf0 _$E160
 // FUNCTION: STBC 0x00747d00 _$E243
 // FUNCTION: STBC 0x00747d10 _$E242
 // FUNCTION: STBC 0x00747d20 _$E247
@@ -58,20 +58,20 @@
 // FUNCTION: STBC 0x00747d90 _$E267
 // FUNCTION: STBC 0x00747da0 _$E272
 // FUNCTION: STBC 0x00747db0 _$E271
-// FUNCTION: STBC 0x00747dc0 _$E92
-// FUNCTION: STBC 0x00747dd0 _$E91
-// FUNCTION: STBC 0x00747de0 _$E200
-// FUNCTION: STBC 0x00747df0 _$E199
-// FUNCTION: STBC 0x00747e00 _$E207
-// FUNCTION: STBC 0x00747e10 _$E206
-// FUNCTION: STBC 0x00747e20 _$E211
-// FUNCTION: STBC 0x00747e30 _$E210
-// FUNCTION: STBC 0x00747e40 _$E215
-// FUNCTION: STBC 0x00747e50 _$E214
-// FUNCTION: STBC 0x00747e60 _$E219
-// FUNCTION: STBC 0x00747e70 _$E218
-// FUNCTION: STBC 0x00747e80 _$E225
-// FUNCTION: STBC 0x00747e90 _$E224
+// FUNCTION: STBC 0x00747dc0 _$E166
+// FUNCTION: STBC 0x00747dd0 _$E165
+// FUNCTION: STBC 0x00747de0 _$E103
+// FUNCTION: STBC 0x00747df0 _$E102
+// FUNCTION: STBC 0x00747e00 _$E107
+// FUNCTION: STBC 0x00747e10 _$E106
+// FUNCTION: STBC 0x00747e20 _$E111
+// FUNCTION: STBC 0x00747e30 _$E110
+// FUNCTION: STBC 0x00747e40 _$E118
+// FUNCTION: STBC 0x00747e50 _$E117
+// FUNCTION: STBC 0x00747e60 _$E122
+// FUNCTION: STBC 0x00747e70 _$E121
+// FUNCTION: STBC 0x00747e80 _$E128
+// FUNCTION: STBC 0x00747e90 _$E127
 // FUNCTION: STBC 0x00747ea0 _$E276
 // FUNCTION: STBC 0x00747eb0 _$E275
 // FUNCTION: STBC 0x00747ec0 _$E280
@@ -92,12 +92,12 @@
 // FUNCTION: STBC 0x00747fb0 _$E307
 // FUNCTION: STBC 0x00747fc0 _$E312
 // FUNCTION: STBC 0x00747fd0 _$E311
-// FUNCTION: STBC 0x00747fe0 _$E97
-// FUNCTION: STBC 0x00747ff0 _$E96
+// FUNCTION: STBC 0x00747fe0 _$E171
+// FUNCTION: STBC 0x00747ff0 _$E170
 // FUNCTION: STBC 0x00748000 _$E316
 // FUNCTION: STBC 0x00748010 _$E315
-// FUNCTION: STBC 0x00748020 _$E102
-// FUNCTION: STBC 0x00748030 _$E101
+// FUNCTION: STBC 0x00748020 _$E176
+// FUNCTION: STBC 0x00748030 _$E175
 // FUNCTION: STBC 0x00748040 _$E320
 // FUNCTION: STBC 0x00748050 _$E319
 // FUNCTION: STBC 0x00748060 _$E324
@@ -106,48 +106,48 @@
 // FUNCTION: STBC 0x00748090 _$E327
 // FUNCTION: STBC 0x007480a0 _$E332
 // FUNCTION: STBC 0x007480b0 _$E331
-// FUNCTION: STBC 0x007480c0 _$E111
-// FUNCTION: STBC 0x007480d0 _$E110
+// FUNCTION: STBC 0x007480c0 _$E181
+// FUNCTION: STBC 0x007480d0 _$E180
 // FUNCTION: STBC 0x007480e0 _$E336
 // FUNCTION: STBC 0x007480f0 _$E335
 // FUNCTION: STBC 0x00748100 _$E340
 // FUNCTION: STBC 0x00748110 _$E339
 // FUNCTION: STBC 0x00748120 _$E344
 // FUNCTION: STBC 0x00748130 _$E343
-// FUNCTION: STBC 0x00748140 _$E117
-// FUNCTION: STBC 0x00748150 _$E116
-// FUNCTION: STBC 0x00748160 _$E122
-// FUNCTION: STBC 0x00748170 _$E121
-// FUNCTION: STBC 0x00748180 _$E152
-// FUNCTION: STBC 0x00748190 _$E151
+// FUNCTION: STBC 0x00748140 _$E187
+// FUNCTION: STBC 0x00748150 _$E186
+// FUNCTION: STBC 0x00748160 _$E192
+// FUNCTION: STBC 0x00748170 _$E191
+// FUNCTION: STBC 0x00748180 _$E202
+// FUNCTION: STBC 0x00748190 _$E201
 // FUNCTION: STBC 0x007481a0 _$E348
 // FUNCTION: STBC 0x007481b0 _$E347
-// FUNCTION: STBC 0x007481c0 _$E157
-// FUNCTION: STBC 0x007481d0 _$E156
+// FUNCTION: STBC 0x007481c0 _$E207
+// FUNCTION: STBC 0x007481d0 _$E206
 // FUNCTION: STBC 0x007481e0 _$E352
 // FUNCTION: STBC 0x007481f0 _$E351
 // FUNCTION: STBC 0x00748200 _$E356
 // FUNCTION: STBC 0x00748210 _$E355
-// FUNCTION: STBC 0x00748220 _$E162
-// FUNCTION: STBC 0x00748230 _$E161
+// FUNCTION: STBC 0x00748220 _$E212
+// FUNCTION: STBC 0x00748230 _$E211
 // FUNCTION: STBC 0x00748240 _$E360
 // FUNCTION: STBC 0x00748250 _$E359
-// FUNCTION: STBC 0x00748260 _$E127
-// FUNCTION: STBC 0x00748270 _$E126
+// FUNCTION: STBC 0x00748260 _$E197
+// FUNCTION: STBC 0x00748270 _$E196
 // FUNCTION: STBC 0x00748280 _$E364
 // FUNCTION: STBC 0x00748290 _$E363
 // FUNCTION: STBC 0x007482a0 _$E368
 // FUNCTION: STBC 0x007482b0 _$E367
-// FUNCTION: STBC 0x007482c0 _$E167
-// FUNCTION: STBC 0x007482d0 _$E166
-// FUNCTION: STBC 0x007482e0 _$E172
-// FUNCTION: STBC 0x007482f0 _$E171
+// FUNCTION: STBC 0x007482c0 _$E217
+// FUNCTION: STBC 0x007482d0 _$E216
+// FUNCTION: STBC 0x007482e0 _$E222
+// FUNCTION: STBC 0x007482f0 _$E221
 // FUNCTION: STBC 0x00748300 _$E372
 // FUNCTION: STBC 0x00748310 _$E371
 // FUNCTION: STBC 0x00748320 _$E376
 // FUNCTION: STBC 0x00748330 _$E375
-// FUNCTION: STBC 0x00748340 _$E229
-// FUNCTION: STBC 0x00748350 _$E228
+// FUNCTION: STBC 0x00748340 _$E132
+// FUNCTION: STBC 0x00748350 _$E131
 // FUNCTION: STBC 0x00748360 _$E380
 // FUNCTION: STBC 0x00748370 _$E379
 // FUNCTION: STBC 0x00748380 _$E384
@@ -158,14 +158,18 @@
 // FUNCTION: STBC 0x007483d0 _$E391
 // FUNCTION: STBC 0x007483e0 _$E396
 // FUNCTION: STBC 0x007483f0 _$E395
-// FUNCTION: STBC 0x00748400 _$E177
-// FUNCTION: STBC 0x00748410 _$E176
+// FUNCTION: STBC 0x00748400 _$E227
+// FUNCTION: STBC 0x00748410 _$E226
 // FUNCTION: STBC 0x00748420 _$E400
 // FUNCTION: STBC 0x00748430 _$E399
-// FUNCTION: STBC 0x00748440 _$E182
-// FUNCTION: STBC 0x00748450 _$E181
-// FUNCTION: STBC 0x00748460 _$E187
-// FUNCTION: STBC 0x00748470 _$E186
+// FUNCTION: STBC 0x00748440 _$E232
+// FUNCTION: STBC 0x00748450 _$E231
+// FUNCTION: STBC 0x00748460 _$E237
+// FUNCTION: STBC 0x00748470 _$E236
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x00748de0 _$E411
+// FUNCTION: STBC 0x00748e00 _$E410
 
 /*
 ================
@@ -184,9 +188,9 @@ TGUIBatch::TGUIBatch( NiTextureProperty *texture_, int clamp ) {
 	shape = new NiTriShape( (NiTriShapeData *)NULL );
 	shape->GetWorldBound().SetCenter( 0.5f, 0.5f, 1.5f );
 	shape->GetWorldBound().SetRadius( 1.0f );
-	unknown0C = NULL;
-	unknown10 = 0;
-	unknown12 = 0;
+	iconPolys = NULL;
+	numIconPolys = 0;
+	maxIconPolys = 0;
 	shape->AttachProperty( texture_ );
 
 	NiAlphaProperty *alpha = new NiAlphaProperty;
@@ -227,8 +231,8 @@ Releases the two NetImmerse objects and frees the block.
 TGUIBatch::~TGUIBatch( void ) {
 	texture = NULL;
 	shape = NULL;
-	if ( unknown0C != NULL ) {
-		delete unknown0C;
+	if ( iconPolys != NULL ) {
+		delete iconPolys;
 	}
 }
 
@@ -239,17 +243,17 @@ TGUIBatch::AddIconPoly
 */
 // FUNCTION: STBC 0x00748890
 TGIconPoly *TGUIBatch::AddIconPoly( TGRect *rect, NiPoint2 *textureCoords, NiColorA *color ) {
-	if ( unknown10 == unknown12 ) {
+	if ( numIconPolys == maxIconPolys ) {
 		Grow();
 	}
 	TGIconPoly *poly = g_kIconManager.AllocIconPoly();
 	NiTriShapeData *data = shape->GetShapeData();
-	poly->index = unknown10;
+	poly->index = numIconPolys;
 	poly->batch = this;
-	unknown0C[unknown10] = poly;
-	unknown10++;
-	data->SetActiveTriangleCount( unknown10 * 2 );
-	data->SetActiveVertexCount( unknown10 * 4 );
+	iconPolys[numIconPolys] = poly;
+	numIconPolys++;
+	data->SetActiveTriangleCount( numIconPolys * 2 );
+	data->SetActiveVertexCount( numIconPolys * 4 );
 	poly->rect = *rect;
 	poly->UpdateVertices();
 	poly->SetTextureCoords( textureCoords );
@@ -275,21 +279,21 @@ void TGUIBatch::RemoveIconPoly( TGIconPoly *poly ) {
 	NiPoint2 *textures = data->GetTextures();
 	NiColorA *colors = data->GetColors();
 
-	if ( unknown10 > 1 && index < unknown10 - 1 ) {
+	if ( numIconPolys > 1 && index < numIconPolys - 1 ) {
 		unsigned short to = index * 4;
-		unsigned short from = unknown10 * 4 - 4;
+		unsigned short from = numIconPolys * 4 - 4;
 		for ( int i = 0; i < 4; i++ ) {
 			vertices[to + i] = vertices[from + i];
 			textures[to + i] = textures[from + i];
 			colors[to + i] = colors[from + i];
 		}
-		unknown0C[index] = unknown0C[unknown10 - 1];
-		unknown0C[index]->index = index;
+		iconPolys[index] = iconPolys[numIconPolys - 1];
+		iconPolys[index]->index = index;
 	}
 
-	unknown10--;
-	data->SetActiveVertexCount( unknown10 * 4 );
-	data->SetActiveTriangleCount( unknown10 * 2 );
+	numIconPolys--;
+	data->SetActiveVertexCount( numIconPolys * 4 );
+	data->SetActiveTriangleCount( numIconPolys * 2 );
 	data->IncRevisionID();
 	g_kIconManager.FreeIconPoly( poly );
 }
@@ -306,7 +310,7 @@ each new quad its two triangles.
 // FUNCTION: STBC 0x00748ac0
 // PARKED: register: retail reads the growth into ax and adds the clamped value from its frame slot; this build keeps it in cx on the unclamped path and reloads it at the join
 void TGUIBatch::Grow( void ) {
-	unsigned short growth = unknown12;
+	unsigned short growth = maxIconPolys;
 	if ( growth == 0 ) {
 		growth = 8;
 	} else if ( growth > 64 ) {
@@ -314,19 +318,19 @@ void TGUIBatch::Grow( void ) {
 	}
 
 	NiTriShapeData *oldData = shape->GetShapeData();
-	unsigned short quads = unknown10 + growth;
+	unsigned short quads = numIconPolys + growth;
 	unsigned short numVertices = quads * 4;
 	unsigned short numTriangles = quads * 2;
 	NiPoint3 *vertices = new NiPoint3[numVertices];
 	NiColorA *colors = new NiColorA[numVertices];
 	NiPoint2 *textures = new NiPoint2[numVertices];
 	unsigned short *triangles = new unsigned short[numTriangles * 3];
-	unknown12 += growth;
-	TGIconPoly **polys = new TGIconPoly *[unknown12];
+	maxIconPolys += growth;
+	TGIconPoly **polys = new TGIconPoly *[maxIconPolys];
 	NiTriShapeDynamicData *data = new NiTriShapeDynamicData( numVertices, vertices, NULL, colors, textures, numTriangles, triangles, 0, 0 );
 
-	unsigned short vertex = unknown10 * 4;
-	unsigned short triangle = unknown10 * 6;
+	unsigned short vertex = numIconPolys * 4;
+	unsigned short triangle = numIconPolys * 6;
 	if ( oldData != NULL ) {
 		NiPoint3 *oldVertices = oldData->GetVertices();
 		NiPoint2 *oldTextures = oldData->GetTextures();
@@ -336,11 +340,11 @@ void TGUIBatch::Grow( void ) {
 		memcpy( textures, oldTextures, vertex * sizeof( NiPoint2 ) );
 		memcpy( colors, oldColors, vertex * sizeof( NiColorA ) );
 		memcpy( triangles, oldTriangles, triangle * sizeof( unsigned short ) );
-		memcpy( polys, unknown0C, unknown10 * sizeof( TGIconPoly * ) );
-		delete unknown0C;
+		memcpy( polys, iconPolys, numIconPolys * sizeof( TGIconPoly * ) );
+		delete iconPolys;
 	}
 	shape->SetModelData( data );
-	unknown0C = polys;
+	iconPolys = polys;
 
 	while ( growth-- ) {
 		triangles[triangle] = vertex;
@@ -353,6 +357,6 @@ void TGUIBatch::Grow( void ) {
 		vertex += 4;
 	}
 
-	data->SetActiveVertexCount( unknown10 * 4 );
-	data->SetActiveTriangleCount( unknown10 * 2 );
+	data->SetActiveVertexCount( numIconPolys * 4 );
+	data->SetActiveTriangleCount( numIconPolys * 2 );
 }

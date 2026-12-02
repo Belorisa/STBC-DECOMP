@@ -41,7 +41,7 @@ class TGStream;
 class WeaponHitEvent;
 
 // GetObjType's value for a RadarScope.
-#define RADARSCOPE_TYPE			0x8104
+#define CT_RADAR_SCOPE			0x8104
 
 // The scope's events (the SWIG constants of the same names).
 #define ET_RADAR_DISPLAY_OBJECT_UPDATE		0x8000A8
@@ -88,10 +88,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x005437b0 ?GetObjType@RadarScope@@UAEHXZ
-	virtual int		GetObjType( void ) { return RADARSCOPE_TYPE; }
+	virtual int		GetObjType( void ) { return CT_RADAR_SCOPE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x00543820 ?GetClassName@RadarScope@@UAEPADXZ
@@ -155,7 +155,7 @@ RadarScope::IsTypeOf
 */
 // FUNCTION: STBC 0x005437c0 ?IsTypeOf@RadarScope@@UAE_NH@Z
 inline bool RadarScope::IsTypeOf( int type ) {
-	if ( type == RADARSCOPE_TYPE ) {
+	if ( type == CT_RADAR_SCOPE ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );

@@ -20,6 +20,14 @@ class Targets(unittest.TestCase):
         self.assertEqual(callset.call_targets(ins),
                          Counter({"0x414540": 2, "0x888170": 1, "?_foo": 1}))
 
+    def test_sequence_keeps_code_order_and_places_unresolved_calls(self):
+        ins = [("call", "?_foo"), ("call", "0x414540"), ("call", "eax"), ("call", "dword ptr [0x888170]"),
+               ("call", "?_bar")]
+        seq = callset.call_sequence(ins)
+        self.assertEqual(seq, ["?_foo", "0x414540", "0x888170", "?_bar"])
+        self.assertEqual(callset.placed_sequence(seq, Counter({"0x500010": 1}), {"_foo": [0x500000, 0x500010]}),
+                         ["0x500010", "0x414540", "0x888170", "?_bar"])
+
     def test_addresses_are_upper_case(self):
         self.assertEqual(callset.call_targets([("call", "0x40cfe0")]), Counter({"0x40CFE0": 1}))
 

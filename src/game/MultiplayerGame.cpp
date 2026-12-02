@@ -65,8 +65,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006a3040 _$E551
-// FUNCTION: STBC 0x006a3060 _$E550
+// FUNCTION: STBC 0x006a3040 _$E552
+// FUNCTION: STBC 0x006a3060 _$E551
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0069e0b0 _$E32
@@ -79,10 +79,10 @@
 // FUNCTION: STBC 0x0069e120 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0069e130 _$E86
-// FUNCTION: STBC 0x0069e140 _$E85
-// FUNCTION: STBC 0x0069e150 _$E317
-// FUNCTION: STBC 0x0069e160 _$E316
+// FUNCTION: STBC 0x0069e130 _$E93
+// FUNCTION: STBC 0x0069e140 _$E92
+// FUNCTION: STBC 0x0069e150 _$E220
+// FUNCTION: STBC 0x0069e160 _$E219
 // FUNCTION: STBC 0x0069e170 _$E97
 // FUNCTION: STBC 0x0069e180 _$E96
 // FUNCTION: STBC 0x0069e190 _$E101
@@ -91,18 +91,18 @@
 // FUNCTION: STBC 0x0069e1c0 _$E104
 // FUNCTION: STBC 0x0069e1d0 _$E109
 // FUNCTION: STBC 0x0069e1e0 _$E108
-// FUNCTION: STBC 0x0069e1f0 _$E224
-// FUNCTION: STBC 0x0069e200 _$E223
-// FUNCTION: STBC 0x0069e210 _$E166
-// FUNCTION: STBC 0x0069e220 _$E165
-// FUNCTION: STBC 0x0069e230 _$E179
-// FUNCTION: STBC 0x0069e240 _$E178
-// FUNCTION: STBC 0x0069e250 _$E229
-// FUNCTION: STBC 0x0069e260 _$E228
+// FUNCTION: STBC 0x0069e1f0 _$E126
+// FUNCTION: STBC 0x0069e200 _$E125
+// FUNCTION: STBC 0x0069e210 _$E227
+// FUNCTION: STBC 0x0069e220 _$E226
+// FUNCTION: STBC 0x0069e230 _$E240
+// FUNCTION: STBC 0x0069e240 _$E239
+// FUNCTION: STBC 0x0069e250 _$E131
+// FUNCTION: STBC 0x0069e260 _$E130
 // FUNCTION: STBC 0x0069e270 _$E322
 // FUNCTION: STBC 0x0069e280 _$E321
-// FUNCTION: STBC 0x0069e290 _$E244
-// FUNCTION: STBC 0x0069e2a0 _$E243
+// FUNCTION: STBC 0x0069e290 _$E146
+// FUNCTION: STBC 0x0069e2a0 _$E145
 // FUNCTION: STBC 0x0069e2b0 _$E326
 // FUNCTION: STBC 0x0069e2c0 _$E325
 // FUNCTION: STBC 0x0069e2d0 _$E333
@@ -111,24 +111,24 @@
 // FUNCTION: STBC 0x0069e300 _$E402
 // FUNCTION: STBC 0x0069e310 _$E407
 // FUNCTION: STBC 0x0069e320 _$E406
-// FUNCTION: STBC 0x0069e330 _$E128
-// FUNCTION: STBC 0x0069e340 _$E127
-// FUNCTION: STBC 0x0069e350 _$E260
-// FUNCTION: STBC 0x0069e360 _$E259
-// FUNCTION: STBC 0x0069e370 _$E267
-// FUNCTION: STBC 0x0069e380 _$E266
-// FUNCTION: STBC 0x0069e390 _$E271
-// FUNCTION: STBC 0x0069e3a0 _$E270
-// FUNCTION: STBC 0x0069e3b0 _$E275
-// FUNCTION: STBC 0x0069e3c0 _$E274
-// FUNCTION: STBC 0x0069e3d0 _$E279
-// FUNCTION: STBC 0x0069e3e0 _$E278
-// FUNCTION: STBC 0x0069e3f0 _$E285
-// FUNCTION: STBC 0x0069e400 _$E284
-// FUNCTION: STBC 0x0069e410 _$E233
-// FUNCTION: STBC 0x0069e420 _$E232
-// FUNCTION: STBC 0x0069e430 _$E237
-// FUNCTION: STBC 0x0069e440 _$E236
+// FUNCTION: STBC 0x0069e330 _$E245
+// FUNCTION: STBC 0x0069e340 _$E244
+// FUNCTION: STBC 0x0069e350 _$E163
+// FUNCTION: STBC 0x0069e360 _$E162
+// FUNCTION: STBC 0x0069e370 _$E167
+// FUNCTION: STBC 0x0069e380 _$E166
+// FUNCTION: STBC 0x0069e390 _$E171
+// FUNCTION: STBC 0x0069e3a0 _$E170
+// FUNCTION: STBC 0x0069e3b0 _$E178
+// FUNCTION: STBC 0x0069e3c0 _$E177
+// FUNCTION: STBC 0x0069e3d0 _$E182
+// FUNCTION: STBC 0x0069e3e0 _$E181
+// FUNCTION: STBC 0x0069e3f0 _$E188
+// FUNCTION: STBC 0x0069e400 _$E187
+// FUNCTION: STBC 0x0069e410 _$E135
+// FUNCTION: STBC 0x0069e420 _$E134
+// FUNCTION: STBC 0x0069e430 _$E139
+// FUNCTION: STBC 0x0069e440 _$E138
 // FUNCTION: STBC 0x0069e450 _$E411
 // FUNCTION: STBC 0x0069e460 _$E410
 // FUNCTION: STBC 0x0069e470 _$E415
@@ -145,12 +145,12 @@
 // FUNCTION: STBC 0x0069eb80 _$E434
 // FUNCTION: STBC 0x0069eb90 _$E439
 // FUNCTION: STBC 0x0069eba0 _$E438
-// FUNCTION: STBC 0x0069eda0 _$E133
-// FUNCTION: STBC 0x0069edb0 _$E132
+// FUNCTION: STBC 0x0069eda0 _$E250
+// FUNCTION: STBC 0x0069edb0 _$E249
 // FUNCTION: STBC 0x0069ef50 _$E443
 // FUNCTION: STBC 0x0069ef60 _$E442
-// FUNCTION: STBC 0x0069f230 _$E138
-// FUNCTION: STBC 0x0069f240 _$E137
+// FUNCTION: STBC 0x0069f230 _$E255
+// FUNCTION: STBC 0x0069f240 _$E254
 // FUNCTION: STBC 0x0069f280 _$E447
 // FUNCTION: STBC 0x0069f290 _$E446
 // FUNCTION: STBC 0x0069f5e0 _$E451
@@ -159,42 +159,42 @@
 // FUNCTION: STBC 0x0069f610 _$E454
 // FUNCTION: STBC 0x0069f840 _$E459
 // FUNCTION: STBC 0x0069f850 _$E458
-// FUNCTION: STBC 0x0069f860 _$E143
-// FUNCTION: STBC 0x0069f870 _$E142
+// FUNCTION: STBC 0x0069f860 _$E260
+// FUNCTION: STBC 0x0069f870 _$E259
 // FUNCTION: STBC 0x0069fb90 _$E463
 // FUNCTION: STBC 0x0069fba0 _$E462
 // FUNCTION: STBC 0x0069fd80 _$E467
 // FUNCTION: STBC 0x0069fd90 _$E466
 // FUNCTION: STBC 0x0069ff30 _$E471
 // FUNCTION: STBC 0x0069ff40 _$E470
-// FUNCTION: STBC 0x006a0060 _$E149
-// FUNCTION: STBC 0x006a0070 _$E148
-// FUNCTION: STBC 0x006a0470 _$E154
-// FUNCTION: STBC 0x006a0480 _$E153
-// FUNCTION: STBC 0x006a07b0 _$E184
-// FUNCTION: STBC 0x006a07c0 _$E183
+// FUNCTION: STBC 0x006a0060 _$E266
+// FUNCTION: STBC 0x006a0070 _$E265
+// FUNCTION: STBC 0x006a0470 _$E271
+// FUNCTION: STBC 0x006a0480 _$E270
+// FUNCTION: STBC 0x006a07b0 _$E281
+// FUNCTION: STBC 0x006a07c0 _$E280
 // FUNCTION: STBC 0x006a1e50 _$E389
 // FUNCTION: STBC 0x006a1e60 _$E388
-// FUNCTION: STBC 0x006a2430 _$E189
-// FUNCTION: STBC 0x006a2440 _$E188
+// FUNCTION: STBC 0x006a2430 _$E286
+// FUNCTION: STBC 0x006a2440 _$E285
 // FUNCTION: STBC 0x006a2450 _$E475
 // FUNCTION: STBC 0x006a2460 _$E474
 // FUNCTION: STBC 0x006a2670 _$E479
 // FUNCTION: STBC 0x006a2680 _$E478
-// FUNCTION: STBC 0x006a2810 _$E194
-// FUNCTION: STBC 0x006a2820 _$E193
+// FUNCTION: STBC 0x006a2810 _$E291
+// FUNCTION: STBC 0x006a2820 _$E290
 // FUNCTION: STBC 0x006a2a20 _$E393
 // FUNCTION: STBC 0x006a2a30 _$E392
-// FUNCTION: STBC 0x006a2b70 _$E159
-// FUNCTION: STBC 0x006a2b80 _$E158
+// FUNCTION: STBC 0x006a2b70 _$E276
+// FUNCTION: STBC 0x006a2b80 _$E275
 // FUNCTION: STBC 0x006a2b90 _$E483
 // FUNCTION: STBC 0x006a2ba0 _$E482
 // FUNCTION: STBC 0x006a2bb0 _$E487
 // FUNCTION: STBC 0x006a2bc0 _$E486
-// FUNCTION: STBC 0x006a2bd0 _$E199
-// FUNCTION: STBC 0x006a2be0 _$E198
-// FUNCTION: STBC 0x006a2bf0 _$E204
-// FUNCTION: STBC 0x006a2c00 _$E203
+// FUNCTION: STBC 0x006a2bd0 _$E296
+// FUNCTION: STBC 0x006a2be0 _$E295
+// FUNCTION: STBC 0x006a2bf0 _$E301
+// FUNCTION: STBC 0x006a2c00 _$E300
 // FUNCTION: STBC 0x006a2c10 _$E491
 // FUNCTION: STBC 0x006a2c20 _$E490
 // FUNCTION: STBC 0x006a2c30 _$E495
@@ -211,14 +211,14 @@
 // FUNCTION: STBC 0x006a2ce0 _$E514
 // FUNCTION: STBC 0x006a2cf0 _$E519
 // FUNCTION: STBC 0x006a2d00 _$E518
-// FUNCTION: STBC 0x006a2d10 _$E209
-// FUNCTION: STBC 0x006a2d20 _$E208
+// FUNCTION: STBC 0x006a2d10 _$E306
+// FUNCTION: STBC 0x006a2d20 _$E305
 // FUNCTION: STBC 0x006a2d30 _$E523
 // FUNCTION: STBC 0x006a2d40 _$E522
-// FUNCTION: STBC 0x006a2d50 _$E214
-// FUNCTION: STBC 0x006a2d60 _$E213
-// FUNCTION: STBC 0x006a2d70 _$E219
-// FUNCTION: STBC 0x006a2d80 _$E218
+// FUNCTION: STBC 0x006a2d50 _$E311
+// FUNCTION: STBC 0x006a2d60 _$E310
+// FUNCTION: STBC 0x006a2d70 _$E316
+// FUNCTION: STBC 0x006a2d80 _$E315
 // FUNCTION: STBC 0x006a2eb0 _$E527
 // FUNCTION: STBC 0x006a2ec0 _$E526
 // FUNCTION: STBC 0x006a2ed0 _$E532
@@ -247,10 +247,10 @@ Game's test is expanded here, and ScriptObject's inside it.
 */
 // FUNCTION: STBC 0x004428a0 ?IsTypeOf@MultiplayerGame@@UAE_NH@Z
 bool MultiplayerGame::IsTypeOf( int type ) {
-	if ( type == MULTIPLAYERGAME_TYPE ) {
+	if ( type == CT_MULTIPLAYER_GAME ) {
 		return true;
 	}
-	if ( type == GAME_TYPE ) {
+	if ( type == CT_GAME ) {
 		return true;
 	}
 	return ScriptObject::IsTypeOf( type );
@@ -265,7 +265,7 @@ The object as a MultiplayerGame; NULL when it is none.
 */
 // FUNCTION: STBC 0x0069e560
 MultiplayerGame *MultiplayerGame::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( MULTIPLAYERGAME_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_MULTIPLAYER_GAME ) ) {
 		return (MultiplayerGame *)object;
 	}
 	return NULL;
@@ -427,7 +427,7 @@ void MultiplayerGame::SendShipUpdates( void ) {
 					int count;
 					PhysicsObjectClass **objects = PhysicsObjectClass::GetClassObjects( ship->GetContainingSet(), &count );
 					for ( int j = 0; j < count; j++ ) {
-						TGMessage *message = objects[j]->VirtualSlot72( &players[i] );
+						TGMessage *message = objects[j]->CreateUpdateMessage( &players[i] );
 						if ( message != NULL ) {
 							network->SendTGMessage( players[i].playerID, message, 0 );
 						}
@@ -435,10 +435,14 @@ void MultiplayerGame::SendShipUpdates( void ) {
 				}
 			}
 		}
-	} else if ( player != NULL ) {
-		TGMessage *message = player->VirtualSlot72( &players[g_kUtopiaModule.GetPlayerNumber()] );
-		if ( message != NULL ) {
-			network->SendTGMessage( network->GetHostID(), message, 0 );
+	} else {
+		// the player number is read before the player test: retail loads it ahead of that test's branch, and VC6's scheduler never moves a load above a branch (docs/c2-backend.md), so the original read it here (user's ruling, 2026-11-24)
+		int playerNumber = g_kUtopiaModule.GetPlayerNumber();
+		if ( player != NULL ) {
+			TGMessage *message = player->CreateUpdateMessage( &players[playerNumber] );
+			if ( message != NULL ) {
+				network->SendTGMessage( network->GetHostID(), message, 0 );
+			}
 		}
 	}
 }
@@ -691,18 +695,18 @@ void MultiplayerGame::ReceiveCreateObjectMessage( TGMessage *message, bool playe
 			}
 		}
 		if ( g_kUtopiaModule.IsClient() ) {
-			if ( !playerObject || object->GetObjID() == players[0].shipID || object->GetObjType() == TORPEDO_TYPE ) {
+			if ( !playerObject || object->GetObjID() == players[0].shipID || object->GetObjType() == CT_TORPEDO ) {
 				return;
 			}
 			ai = new NetworkAI( object, "Network" );
 		} else {
-			if ( !playerObject || object->GetObjType() == TORPEDO_TYPE ) {
+			if ( !playerObject || object->GetObjType() == CT_TORPEDO ) {
 				return;
 			}
 			ai = new NetworkAI( object, "Network" );
 		}
 	} else {
-		if ( object->GetObjType() == TORPEDO_TYPE ) {
+		if ( object->GetObjType() == CT_TORPEDO ) {
 			return;
 		}
 		ai = new NetworkAI( object, "Network" );
@@ -777,7 +781,7 @@ void MultiplayerGame::ReceiveCreateTorpMessage( TGMessage *message ) {
 		int playerID = stream.ReadChar();
 		char flags = stream.ReadChar();
 		NiPoint3 direction;
-		stream.VirtualSlot35( &direction.x, &direction.y, &direction.z );
+		stream.ReadUnitVector( &direction.x, &direction.y, &direction.z );
 		bool playSound = flags & CREATE_TORP_PLAY_SOUND;
 		bool skewFire = ( flags & CREATE_TORP_SKEW_FIRE ) != 0;
 		bool noTarget = ( flags & CREATE_TORP_NO_TARGET ) != 0;
@@ -797,7 +801,7 @@ void MultiplayerGame::ReceiveCreateTorpMessage( TGMessage *message ) {
 				} else {
 					noTarget = true;
 				}
-				stream.VirtualSlot39( &offset.x, &offset.y, &offset.z, radius );
+				stream.ReadBoundedVector( &offset.x, &offset.y, &offset.z, radius );
 			}
 			// BUG: the sound flag goes to CreateNetTorpedo's skew parameter and
 			// the skew flag to its sound parameter
@@ -816,7 +820,6 @@ fires it from the weapon the message names.
 ================
 */
 // FUNCTION: STBC 0x0069fbb0
-// PARKED: register wall: the call set and blocks agree with retail; the registers and frame slots of the forward and the stream read differ
 void MultiplayerGame::ReceiveCreatePulseMessage( TGMessage *message ) {
 	TGNetwork *network = g_kUtopiaModule.GetNetwork();
 	if ( network == NULL ) {
@@ -845,7 +848,7 @@ void MultiplayerGame::ReceiveCreatePulseMessage( TGMessage *message ) {
 		long weaponID = stream.ReadID();
 		int playerID = stream.ReadChar();
 		NiPoint3 direction;
-		stream.VirtualSlot35( &direction.x, &direction.y, &direction.z );
+		stream.ReadUnitVector( &direction.x, &direction.y, &direction.z );
 		char flags = stream.ReadChar();
 		bool playSound = flags & CREATE_PULSE_PLAY_SOUND;
 		if ( flags & CREATE_PULSE_HAS_TARGET ) {
@@ -922,7 +925,7 @@ void MultiplayerGame::ReceiveShipUpdateMessage( TGMessage *message ) {
 	stream.ReadChar();
 	PhysicsObjectClass *object = PhysicsObjectClass::GetObjectByID( NULL, stream.ReadLong() );
 	if ( object != NULL ) {
-		object->VirtualSlot73( message );
+		object->ReadUpdateMessage( message );
 	}
 }
 
@@ -958,13 +961,13 @@ void MultiplayerGame::ReceiveDamageVolumeMessage( TGMessage *message ) {
 	DamageableObject *object = DamageableObject::GetObjectByID( NULL, stream.ReadID() );
 	if ( object != NULL ) {
 		float x, y, z;
-		stream.VirtualSlot37( &x, &y, &z, true );
+		stream.ReadVector( &x, &y, &z, true );
 		NiPoint3 center;
 		center.x = x;
 		center.y = y;
 		center.z = z;
-		float radius = Unknown6D3B30( stream.ReadShort() );
-		float strength = Unknown6D3B30( stream.ReadShort() );
+		float radius = UnpackLength( stream.ReadShort() );
+		float strength = UnpackLength( stream.ReadShort() );
 		object->AddMetaVolume( new MetaVolume( center, radius, strength ) );
 	}
 }
@@ -1051,7 +1054,7 @@ void MultiplayerGame::ReceiveSendObjectMessage( TGMessage *message ) {
 				if ( size == 3 ) {
 					buffer[2] = ship->GetNetPlayerID();
 				}
-				size += object->VirtualSlot67( buffer + size, sizeof( buffer ) - size );
+				size += object->WriteToNetBuffer( buffer + size, sizeof( buffer ) - size );
 
 				TGMessage *reply = new TGMessage;
 				reply->SetData( buffer, size );
@@ -1117,7 +1120,7 @@ void MultiplayerGame::ReceiveVerifyExitedWarpMessage( TGMessage *message ) {
 	TGBufferStream stream;
 	stream.VirtualSlot60( data, length - 1 );
 	long id = stream.ReadLong();
-	char *setName = stream.VirtualSlot10( -1 );
+	char *setName = stream.ReadAllocatedString( -1 );
 	ObjectClass *object = ObjectClass::GetObjectByID( NULL, id );
 	if ( object == NULL ) {
 		TGBufferStream requestStream;
@@ -1175,7 +1178,7 @@ void MultiplayerGame::EnterSetHandler( TGEvent *event ) {
 			if ( strcmp( setName, "warp" ) != 0 ) {
 				stream.WriteChar( VERIFY_EXITED_WARP_MESSAGE );
 				stream.WriteLong( ship->GetObjID() );
-				stream.VirtualSlot11( setName );
+				stream.WriteAllocatedString( setName );
 				TGMessage *message = new TGMessage;
 				message->SetData( buffer, stream.GetPos() );
 				message->SetGuaranteed( true );
@@ -1326,7 +1329,7 @@ void MultiplayerGame::DeletePlayerHandler( TGPlayerEvent *event ) {
 						buffer[0] = DELETE_PLAYER_FROM_GAME_MESSAGE;
 						TGNetPlayer *player = network->GetPlayerList()->GetPlayerFromID( event->GetPlayerID() );
 						if ( player != NULL && player->GetName() != NULL ) {
-							char *name = player->GetName()->Unknown6F56F0();
+							char *name = player->GetName()->GetCString();
 							TGBufferStream stream;
 							stream.VirtualSlot60( buffer + 1, sizeof( buffer ) - 1 );
 							stream.WriteCString( name );
@@ -1372,7 +1375,7 @@ its own physics.
 // FUNCTION: STBC 0x006a0f90
 void MultiplayerGame::ObjectCreatedHandler( TGEvent *event ) {
 	TGEventHandlerObject *created = event->GetDestination();
-	if ( created == NULL || !created->IsTypeOf( PHYSICSOBJECTCLASS_TYPE ) || created->IsTypeOf( TORPEDO_TYPE ) ) {
+	if ( created == NULL || !created->IsTypeOf( CT_PHYSICS_OBJECT ) || created->IsTypeOf( CT_TORPEDO ) ) {
 		return;
 	}
 	PhysicsObjectClass *object = (PhysicsObjectClass *)created;
@@ -1392,7 +1395,7 @@ void MultiplayerGame::ObjectCreatedHandler( TGEvent *event ) {
 		playerObject = true;
 	} else {
 		buffer[0] = CREATE_OBJECT_MESSAGE;
-		if ( !g_kUtopiaModule.IsHost() && object->GetObjType() != TORPEDO_TYPE ) {
+		if ( !g_kUtopiaModule.IsHost() && object->GetObjType() != CT_TORPEDO ) {
 			object->SetAI( new NetworkAI( object, "Network" ) );
 			object->SetUsePhysics( false );
 		}
@@ -1403,7 +1406,7 @@ void MultiplayerGame::ObjectCreatedHandler( TGEvent *event ) {
 		buffer[2] = network->GetLocalID();
 		size = 3;
 	}
-	size += object->VirtualSlot67( buffer + size, sizeof( buffer ) - size );
+	size += object->WriteToNetBuffer( buffer + size, sizeof( buffer ) - size );
 
 	TGMessage *message = new TGMessage;
 	message->SetData( buffer, size );
@@ -1519,7 +1522,7 @@ void MultiplayerGame::ReceiveDeletePlayerFromGameMessage( TGMessage *message ) {
 	TGLocalizationDatabase *database = g_kLocalizationManager.Load( "data/TGL/Multiplayer.tgl", true );
 	TGString *format = database->GetString( "Delete Player" );
 	g_kLocalizationManager.Unload( database );
-	char *formatString = format->Unknown6F56F0();
+	char *formatString = format->GetCString();
 	char text[256];
 	sprintf( text, formatString, name );
 	delete formatString;
@@ -1567,11 +1570,11 @@ void MultiplayerGame::NewPlayerInGameHandler( TGEvent *event ) {
 	if ( player->GetName() == NULL ) {
 		return;
 	}
-	char *name = player->GetName()->Unknown6F56F0();
+	char *name = player->GetName()->GetCString();
 	TGLocalizationDatabase *database = g_kLocalizationManager.Load( "data/TGL/Multiplayer.tgl", true );
 	TGString *format = database->GetString( "New Player" );
 	g_kLocalizationManager.Unload( database );
-	char *formatString = format->Unknown6F56F0();
+	char *formatString = format->GetCString();
 	sprintf( buffer, formatString, name );
 	delete name;
 	delete formatString;
@@ -1850,7 +1853,7 @@ new name, if any) and GAME_INITIALIZE_DONE_MESSAGE.
 ================
 */
 // FUNCTION: STBC 0x006a1b10
-// PARKED: complete, control flow as retail; inline budget: retail calls the player list's Get (0x401830) out of line for the new player (share 72 here, 71 needed: one more site after it, or 8 fewer own-cost units) and expands it in the rename loop; this build expands both
+// PARKED: complete, control flow as retail; inline budget: retail calls the player list's GetItem (0x401830) out of line for the new player (share 72 here, 71 needed: one more site after it, or 8 fewer own-cost units) and expands it in the rename loop; this build expands both
 void MultiplayerGame::ChecksumCompleteHandler( TGEvent *event ) {
 	TGNetwork *network = g_kUtopiaModule.GetNetwork();
 	if ( network == NULL || !g_kUtopiaModule.IsHost() ) {
@@ -1870,7 +1873,7 @@ void MultiplayerGame::ChecksumCompleteHandler( TGEvent *event ) {
 				if ( i != playerNumber && players[i].inUse ) {
 					TGNetPlayer *other = network->GetPlayerList()->GetPlayerFromID( players[i].playerID );
 					if ( other != NULL && !other->IsDisconnected() && player->GetName()->Compare( other->GetName(), true ) == 0 ) {
-						char *nameString = name.Unknown6F56F0();
+						char *nameString = name.GetCString();
 						sprintf( buffer, "%s(%d)", nameString, suffix );
 						suffix++;
 						delete nameString;
@@ -1895,7 +1898,7 @@ void MultiplayerGame::ChecksumCompleteHandler( TGEvent *event ) {
 	stream.Write( script, strlen( script ) );
 	stream.WriteBool( renamed );
 	if ( renamed ) {
-		player->GetName()->WriteToStream( &stream );
+		player->GetName()->Serialize( &stream );
 	}
 	TGMessage *message = new TGMessage;
 	message->SetData( buffer, stream.GetPos() );
@@ -1975,7 +1978,7 @@ void MultiplayerGame::ReceiveClientReadyMessage( TGMessage *message ) {
 			if ( size == 3 ) {
 				buffer[2] = ship->GetNetPlayerID();
 			}
-			size += object->VirtualSlot67( buffer + size, sizeof( buffer ) - size );
+			size += object->WriteToNetBuffer( buffer + size, sizeof( buffer ) - size );
 			TGMessage *objectMessage = new TGMessage;
 			objectMessage->SetData( buffer, size );
 			objectMessage->SetGuaranteed( true );
@@ -1984,7 +1987,7 @@ void MultiplayerGame::ReceiveClientReadyMessage( TGMessage *message ) {
 		}
 		for ( j = 0; j < count; j++ ) {
 			PhysicsObjectClass *object = objects[j];
-			if ( object->GetNetType() != 0 && object->IsTypeOf( DAMAGEABLEOBJECT_TYPE ) ) {
+			if ( object->GetNetType() != 0 && object->IsTypeOf( CT_DAMAGEABLE_OBJECT ) ) {
 				( (DamageableObject *)object )->SendDamageVolumes( playerID );
 			}
 		}

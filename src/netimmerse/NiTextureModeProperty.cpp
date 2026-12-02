@@ -15,7 +15,7 @@
 // FUNCTION: STBC 0x00801c80 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00801c90 _$E30
+// FUNCTION: STBC 0x00801c90 _$E37
 // FUNCTION: STBC 0x00801ca0 _$E41
 // FUNCTION: STBC 0x00801cb0 _$E45
 // FUNCTION: STBC 0x00801cc0 _$E49
@@ -29,10 +29,10 @@ const NiRTTI NiTextureModeProperty::rtti( "NiTextureModeProperty", &NiProperty::
 
 /*
 ================
-NiTextureModeProperty::Register
+NiTextureModeProperty::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x801120 ?Register@NiTextureModeProperty@@SAHXZ
+// FUNCTION: STBC 0x801120 ?RegisterLoader@NiTextureModeProperty@@SAHXZ
 NiImplementRegister( NiTextureModeProperty )
 
 // FUNCTION: STBC 0x00801270 _$E80
@@ -43,23 +43,23 @@ NiPointer<NiTextureModeProperty> NiTextureModeProperty::defaultProperty;
 /*
 ===============================================================================
 
-	NiTextureModePropertyInit (name invented)
+	_NiTextureModePropertyInit (DamageTool.exe's name)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
 
 ===============================================================================
 */
-class NiTextureModePropertyInit {
+class _NiTextureModePropertyInit {
 public:
-	// FUNCTION: STBC 0x8012F0 ??0NiTextureModePropertyInit@@QAE@XZ
-	NiTextureModePropertyInit() { NiTextureModeProperty::defaultProperty = new NiTextureModeProperty; }
-	~NiTextureModePropertyInit() { NiTextureModeProperty::defaultProperty = 0; }
+	// FUNCTION: STBC 0x8012F0 ??0_NiTextureModePropertyInit@@QAE@XZ
+	_NiTextureModePropertyInit() { NiTextureModeProperty::defaultProperty = new NiTextureModeProperty; }
+	~_NiTextureModePropertyInit() { NiTextureModeProperty::defaultProperty = 0; }
 };
 
 // FUNCTION: STBC 0x008012d0 _$E85
 // FUNCTION: STBC 0x008013a0 _$E83
-static NiTextureModePropertyInit init;
+static _NiTextureModePropertyInit init;
 
 /*
 ================
@@ -87,16 +87,16 @@ void NiTextureModeProperty::CopyMembers( NiTextureModeProperty *dest ) {
 
 /*
 ================
-NiTextureModeProperty::CreateObject
+NiTextureModeProperty::CreateFromStream
 
 Creates the property and loads it, with a record for NiObjectNET's link
 IDs.
 ================
 */
 // FUNCTION: STBC 0x801490
-void NiTextureModeProperty::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiTextureModeProperty::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiTextureModeProperty *mode = new NiTextureModeProperty;
-	stream.SetLoadRecord( new NiTextureModePropertyLoadRecord );
+	stream.SetLoadRecord( new NiTextureModeProperty::LinkRecord );
 	mode->LoadBinary( stream );
 	object = mode;
 }

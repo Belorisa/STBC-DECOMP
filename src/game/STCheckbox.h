@@ -30,7 +30,7 @@
 class TGObject;
 
 // GetObjType's value for an STCheckbox.
-#define STCHECKBOX_TYPE			0x80F6
+#define CT_ST_CHECKBOX			0x80F6
 
 // The children, in the order the checkbox adds them (invented names).
 #define STCHECKBOX_CHECKMARK		0
@@ -50,10 +50,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0051c220 ?GetObjType@STCheckbox@@UAEHXZ
-	virtual int		GetObjType( void ) { return STCHECKBOX_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_CHECKBOX; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x0051c290 ?GetClassName@STCheckbox@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STCheckbox"; }
 	// FUNCTION: STBC 0x0051c2a0 ?GetSwigTypeName@STCheckbox@@UAEPADXZ
@@ -86,7 +86,7 @@ STCheckbox::IsTypeOf
 */
 // FUNCTION: STBC 0x0051c230
 inline bool STCheckbox::IsTypeOf( int type ) {
-	if ( type == STCHECKBOX_TYPE ) {
+	if ( type == CT_ST_CHECKBOX ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );

@@ -11,8 +11,8 @@
 	The MEF_* values are those
 	of the SWIG constants TGMouseEvent_MEF_*. The load constructor
 	(0x6E3D50, built by TGInputModule's creator 0x6E3D20 in 0x30 bytes)
-	stores the vtable 0x8945D0; it overrides Copy (0x6E8630), WriteToStream
-	(0x6E86C0) and ReadFromStream (0x6E8700), which copy, write and read the
+	stores the vtable 0x8945D0; it overrides Copy (0x6E8630), Serialize
+	(0x6E86C0) and UnSerialize (0x6E8700), which copy, write and read the
 	position. The destructor is implicit.
 
 ===============================================================================
@@ -28,7 +28,7 @@ class NiCamera;
 class NiPoint3;
 
 // GetObjType's value for a TGMouseEvent (its slot 1, 0x5C97F0).
-#define TGMOUSEEVENT_TYPE		0x405
+#define CT_TG_MOUSE_EVENT		0x405
 
 // The event type of mouse events (the SWIG constant ET_MOUSE).
 #define ET_MOUSE				0x30001
@@ -59,10 +59,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x005c97f0 ?GetObjType@TGMouseEvent@@UAEHXZ @game/AppWrap
-	virtual int		GetObjType( void ) { return TGMOUSEEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_MOUSE_EVENT; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x005c9840 ?GetClassName@TGMouseEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetClassName( void ) { return "TGMouseEvent"; }
 	// FUNCTION: STBC 0x005c9850 ?GetSwigTypeName@TGMouseEvent@@UAEPADXZ @game/AppWrap
@@ -97,20 +97,10 @@ TGMouseEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x005c9800 ?IsTypeOf@TGMouseEvent@@UAE_NH@Z @game/AppWrap
 inline bool TGMouseEvent::IsTypeOf( int type ) {
-	if ( type == TGMOUSEEVENT_TYPE ) {
+	if ( type == CT_TG_MOUSE_EVENT ) {
 		return true;
 	}
 	return TGIEvent::IsTypeOf( type );
 }
-
-// Where the input code last saw the mouse, in screen fractions (invented
-// name; written with each mouse event at 0x4A0277, read by
-// TGRootPane::SetMouseCursor).
-extern NiPoint2	lastMousePosition;
-
-// The mouse's movement the editors turn the camera and the objects by
-// (invented name). Retail reads it (0x497F69, 0x4A019E) but no code writes
-// it, so it stays zero.
-extern NiPoint2	mouseMovement;
 
 #endif /* !__TGMOUSEEVENT_H__ */

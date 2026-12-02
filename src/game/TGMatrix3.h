@@ -24,6 +24,7 @@ public:
 			TGMatrix3( void ) {}
 			TGMatrix3( const TGPoint3 &col0, const TGPoint3 &col1, const TGPoint3 &col2 );
 			TGMatrix3( const NiMatrix3 &mat );
+	// FUNCTION: STBC 0x00429670 ??1TGMatrix3@@QAE@XZ @game/CameraMode
 			~TGMatrix3( void ) {}
 
 	void	GetRow( int row, TGPoint3 *pt ) const { pt->x = entry[row][0]; pt->y = entry[row][1]; pt->z = entry[row][2]; }

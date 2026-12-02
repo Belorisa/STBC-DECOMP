@@ -32,9 +32,9 @@ public:
 					TGModelModule( void ) : TGModule( 0x80000000 ) {}
 
 	// TGModule
-	virtual void	VirtualSlot00( void );
-	virtual void	VirtualSlot04( void );		// the unused models go
-	virtual void	VirtualSlot05( void );		// every model and animation goes
+	virtual void	Initialize( void );
+	virtual void	Unload( void );		// the unused models go
+	virtual void	Terminate( void );		// every model and animation goes
 };
 
 #endif /* !__TGMODELMODULE_H__ */

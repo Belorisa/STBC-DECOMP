@@ -21,7 +21,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type BlinkingLightProperty::Cast (0x67B510) checks.
-#define BLINKINGLIGHTPROPERTY_TYPE		0x8145
+#define CT_BLINKING_LIGHT_PROPERTY		0x8145
 
 // FUNCTION: STBC 0x0067b7e0 ??_GBlinkingLightProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -32,10 +32,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0067b660 ?GetObjType@BlinkingLightProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return BLINKINGLIGHTPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_BLINKING_LIGHT_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x0067b6b0 ?GetClassName@BlinkingLightProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "BlinkingLightProperty"; }
 	// FUNCTION: STBC 0x0067b6c0 ?GetSwigTypeName@BlinkingLightProperty@@UAEPADXZ
@@ -80,7 +80,7 @@ BlinkingLightProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x0067b670
 inline bool BlinkingLightProperty::IsTypeOf( int type ) {
-	if ( type == BLINKINGLIGHTPROPERTY_TYPE ) {
+	if ( type == CT_BLINKING_LIGHT_PROPERTY ) {
 		return true;
 	}
 	return EffectEmitterProperty::IsTypeOf( type );

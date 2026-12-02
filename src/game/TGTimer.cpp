@@ -13,8 +13,8 @@
 #include "NiMain.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x006dc5e0 _$E420
-// FUNCTION: STBC 0x006dc600 _$E419
+// FUNCTION: STBC 0x006dd840 _$E420
+// FUNCTION: STBC 0x006dd860 _$E419
 // FUNCTION: STBC 0x006dc610 _$E32
 // FUNCTION: STBC 0x006dc620 _$E29
 // FUNCTION: STBC 0x006dc630 _$E31
@@ -25,10 +25,10 @@
 // FUNCTION: STBC 0x006dc680 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006dc690 _$E57
-// FUNCTION: STBC 0x006dc6a0 _$E56
-// FUNCTION: STBC 0x006dc6b0 _$E61
-// FUNCTION: STBC 0x006dc6c0 _$E60
+// FUNCTION: STBC 0x006dc690 _$E64
+// FUNCTION: STBC 0x006dc6a0 _$E63
+// FUNCTION: STBC 0x006dc6b0 _$E68
+// FUNCTION: STBC 0x006dc6c0 _$E67
 // FUNCTION: STBC 0x006dc6d0 _$E72
 // FUNCTION: STBC 0x006dc6e0 _$E71
 // FUNCTION: STBC 0x006dc6f0 _$E76
@@ -37,14 +37,14 @@
 // FUNCTION: STBC 0x006dc720 _$E79
 // FUNCTION: STBC 0x006dc730 _$E84
 // FUNCTION: STBC 0x006dc740 _$E83
-// FUNCTION: STBC 0x006dc750 _$E208
-// FUNCTION: STBC 0x006dc760 _$E207
-// FUNCTION: STBC 0x006dc770 _$E150
-// FUNCTION: STBC 0x006dc780 _$E149
-// FUNCTION: STBC 0x006dc790 _$E163
-// FUNCTION: STBC 0x006dc7a0 _$E162
-// FUNCTION: STBC 0x006dc7b0 _$E213
-// FUNCTION: STBC 0x006dc7c0 _$E212
+// FUNCTION: STBC 0x006dc750 _$E106
+// FUNCTION: STBC 0x006dc760 _$E105
+// FUNCTION: STBC 0x006dc770 _$E113
+// FUNCTION: STBC 0x006dc780 _$E112
+// FUNCTION: STBC 0x006dc790 _$E126
+// FUNCTION: STBC 0x006dc7a0 _$E125
+// FUNCTION: STBC 0x006dc7b0 _$E131
+// FUNCTION: STBC 0x006dc7c0 _$E130
 // FUNCTION: STBC 0x006dc7d0 _$E218
 // FUNCTION: STBC 0x006dc7e0 _$E217
 // FUNCTION: STBC 0x006dc7f0 _$E222
@@ -53,28 +53,28 @@
 // FUNCTION: STBC 0x006dc820 _$E225
 // FUNCTION: STBC 0x006dc830 _$E233
 // FUNCTION: STBC 0x006dc840 _$E232
-// FUNCTION: STBC 0x006dc850 _$E258
-// FUNCTION: STBC 0x006dc860 _$E257
-// FUNCTION: STBC 0x006dc870 _$E262
-// FUNCTION: STBC 0x006dc880 _$E261
-// FUNCTION: STBC 0x006dc890 _$E108
-// FUNCTION: STBC 0x006dc8a0 _$E107
+// FUNCTION: STBC 0x006dc850 _$E255
+// FUNCTION: STBC 0x006dc860 _$E254
+// FUNCTION: STBC 0x006dc870 _$E259
+// FUNCTION: STBC 0x006dc880 _$E258
+// FUNCTION: STBC 0x006dc890 _$E136
+// FUNCTION: STBC 0x006dc8a0 _$E135
 // FUNCTION: STBC 0x006dc8b0 _$E244
 // FUNCTION: STBC 0x006dc8c0 _$E243
-// FUNCTION: STBC 0x006dc8d0 _$E251
-// FUNCTION: STBC 0x006dc8e0 _$E250
-// FUNCTION: STBC 0x006dc8f0 _$E274
-// FUNCTION: STBC 0x006dc900 _$E273
+// FUNCTION: STBC 0x006dc8d0 _$E248
+// FUNCTION: STBC 0x006dc8e0 _$E247
+// FUNCTION: STBC 0x006dc8f0 _$E271
+// FUNCTION: STBC 0x006dc900 _$E270
 // FUNCTION: STBC 0x006dc910 _$E278
 // FUNCTION: STBC 0x006dc920 _$E277
 // FUNCTION: STBC 0x006dc930 _$E318
 // FUNCTION: STBC 0x006dc940 _$E317
 // FUNCTION: STBC 0x006dc950 _$E324
 // FUNCTION: STBC 0x006dc960 _$E323
-// FUNCTION: STBC 0x006dc970 _$E266
-// FUNCTION: STBC 0x006dc980 _$E265
-// FUNCTION: STBC 0x006dc990 _$E270
-// FUNCTION: STBC 0x006dc9a0 _$E269
+// FUNCTION: STBC 0x006dc970 _$E263
+// FUNCTION: STBC 0x006dc980 _$E262
+// FUNCTION: STBC 0x006dc990 _$E267
+// FUNCTION: STBC 0x006dc9a0 _$E266
 // FUNCTION: STBC 0x006dc9b0 _$E282
 // FUNCTION: STBC 0x006dc9c0 _$E281
 // FUNCTION: STBC 0x006dc9d0 _$E286
@@ -91,12 +91,12 @@
 // FUNCTION: STBC 0x006dca80 _$E305
 // FUNCTION: STBC 0x006dca90 _$E310
 // FUNCTION: STBC 0x006dcaa0 _$E309
-// FUNCTION: STBC 0x006dcab0 _$E113
-// FUNCTION: STBC 0x006dcac0 _$E112
+// FUNCTION: STBC 0x006dcab0 _$E141
+// FUNCTION: STBC 0x006dcac0 _$E140
 // FUNCTION: STBC 0x006dcad0 _$E314
 // FUNCTION: STBC 0x006dcae0 _$E313
-// FUNCTION: STBC 0x006dcaf0 _$E118
-// FUNCTION: STBC 0x006dcb00 _$E117
+// FUNCTION: STBC 0x006dcaf0 _$E146
+// FUNCTION: STBC 0x006dcb00 _$E145
 // FUNCTION: STBC 0x006dcb10 _$E328
 // FUNCTION: STBC 0x006dcb20 _$E327
 // FUNCTION: STBC 0x006dcb30 _$E332
@@ -105,42 +105,42 @@
 // FUNCTION: STBC 0x006dcb60 _$E335
 // FUNCTION: STBC 0x006dcb70 _$E340
 // FUNCTION: STBC 0x006dcb80 _$E339
-// FUNCTION: STBC 0x006dcb90 _$E127
-// FUNCTION: STBC 0x006dcba0 _$E126
+// FUNCTION: STBC 0x006dcb90 _$E155
+// FUNCTION: STBC 0x006dcba0 _$E154
 // FUNCTION: STBC 0x006dcbb0 _$E344
 // FUNCTION: STBC 0x006dcbc0 _$E343
 // FUNCTION: STBC 0x006dcbd0 _$E348
 // FUNCTION: STBC 0x006dcbe0 _$E347
 // FUNCTION: STBC 0x006dcbf0 _$E352
 // FUNCTION: STBC 0x006dcc00 _$E351
-// FUNCTION: STBC 0x006dcc10 _$E133
-// FUNCTION: STBC 0x006dcc20 _$E132
-// FUNCTION: STBC 0x006dcc30 _$E138
-// FUNCTION: STBC 0x006dcc40 _$E137
-// FUNCTION: STBC 0x006dcc50 _$E168
-// FUNCTION: STBC 0x006dcc60 _$E167
+// FUNCTION: STBC 0x006dcc10 _$E161
+// FUNCTION: STBC 0x006dcc20 _$E160
+// FUNCTION: STBC 0x006dcc30 _$E166
+// FUNCTION: STBC 0x006dcc40 _$E165
+// FUNCTION: STBC 0x006dcc50 _$E176
+// FUNCTION: STBC 0x006dcc60 _$E175
 // FUNCTION: STBC 0x006dcc70 _$E356
 // FUNCTION: STBC 0x006dcc80 _$E355
-// FUNCTION: STBC 0x006dcc90 _$E173
-// FUNCTION: STBC 0x006dcca0 _$E172
+// FUNCTION: STBC 0x006dcc90 _$E181
+// FUNCTION: STBC 0x006dcca0 _$E180
 // FUNCTION: STBC 0x006dccb0 _$E360
 // FUNCTION: STBC 0x006dccc0 _$E359
 // FUNCTION: STBC 0x006dccd0 _$E364
 // FUNCTION: STBC 0x006dcce0 _$E363
-// FUNCTION: STBC 0x006dccf0 _$E178
-// FUNCTION: STBC 0x006dcd00 _$E177
+// FUNCTION: STBC 0x006dccf0 _$E186
+// FUNCTION: STBC 0x006dcd00 _$E185
 // FUNCTION: STBC 0x006dcd10 _$E368
 // FUNCTION: STBC 0x006dcd20 _$E367
-// FUNCTION: STBC 0x006dcd30 _$E143
-// FUNCTION: STBC 0x006dcd40 _$E142
+// FUNCTION: STBC 0x006dcd30 _$E171
+// FUNCTION: STBC 0x006dcd40 _$E170
 // FUNCTION: STBC 0x006dcd50 _$E372
 // FUNCTION: STBC 0x006dcd60 _$E371
 // FUNCTION: STBC 0x006dcd70 _$E376
 // FUNCTION: STBC 0x006dcd80 _$E375
-// FUNCTION: STBC 0x006dcd90 _$E183
-// FUNCTION: STBC 0x006dcda0 _$E182
-// FUNCTION: STBC 0x006dcdb0 _$E188
-// FUNCTION: STBC 0x006dcdc0 _$E187
+// FUNCTION: STBC 0x006dcd90 _$E191
+// FUNCTION: STBC 0x006dcda0 _$E190
+// FUNCTION: STBC 0x006dcdb0 _$E196
+// FUNCTION: STBC 0x006dcdc0 _$E195
 // FUNCTION: STBC 0x006dcdd0 _$E380
 // FUNCTION: STBC 0x006dcde0 _$E379
 // FUNCTION: STBC 0x006dcdf0 _$E384
@@ -157,14 +157,14 @@
 // FUNCTION: STBC 0x006dcea0 _$E403
 // FUNCTION: STBC 0x006dceb0 _$E408
 // FUNCTION: STBC 0x006dcec0 _$E407
-// FUNCTION: STBC 0x006dced0 _$E193
-// FUNCTION: STBC 0x006dcee0 _$E192
+// FUNCTION: STBC 0x006dced0 _$E201
+// FUNCTION: STBC 0x006dcee0 _$E200
 // FUNCTION: STBC 0x006dcef0 _$E412
 // FUNCTION: STBC 0x006dcf00 _$E411
-// FUNCTION: STBC 0x006dcf10 _$E198
-// FUNCTION: STBC 0x006dcf20 _$E197
-// FUNCTION: STBC 0x006dcf30 _$E203
-// FUNCTION: STBC 0x006dcf40 _$E202
+// FUNCTION: STBC 0x006dcf10 _$E206
+// FUNCTION: STBC 0x006dcf20 _$E205
+// FUNCTION: STBC 0x006dcf30 _$E211
+// FUNCTION: STBC 0x006dcf40 _$E210
 
 // DATA: STBC 0x00998aa0
 NiTMap<long, TGTimer *> *TGTimer::timerTable;
@@ -187,12 +187,12 @@ TGTimer::TGTimer( long id ) : TGObject( id ) {
 	nextTime = 0.0f;
 	timerStart = 0.0f;
 	event = NULL;
-	next = NULL;
+	nextTimer = NULL;
 
 	if ( timerTable == NULL ) {
 		timerTable = new NiTMap<long, TGTimer *>;
 	}
-	AddTimer( this );
+	AddTGTimerPtr( this );
 }
 
 /*
@@ -202,7 +202,7 @@ TGTimer::GetObjType
 */
 // FUNCTION: STBC 0x006dd030
 int TGTimer::GetObjType( void ) {
-	return TGTIMER_TYPE;
+	return CT_TGTIMER;
 }
 
 /*
@@ -212,7 +212,7 @@ TGTimer::IsTypeOf
 */
 // FUNCTION: STBC 0x006dd040
 bool TGTimer::IsTypeOf( int type ) {
-	if ( type == TGTIMER_TYPE ) {
+	if ( type == CT_TGTIMER ) {
 		return true;
 	}
 	return TGObject::IsTypeOf( type );
@@ -261,15 +261,15 @@ TGTimer::~TGTimer( void ) {
 
 /*
 ================
-TGTimer::WriteToStream
+TGTimer::Serialize
 
 The event and the next timer are written by ID, 0 for one that is gone;
 the next timer as the first one after it whose event is saved.
 ================
 */
 // FUNCTION: STBC 0x006dd120
-bool TGTimer::WriteToStream( TGStream *stream ) {
-	if ( !TGObject::WriteToStream( stream ) ) {
+bool TGTimer::Serialize( TGStream *stream ) {
+	if ( !TGObject::Serialize( stream ) ) {
 		return false;
 	}
 
@@ -284,9 +284,9 @@ bool TGTimer::WriteToStream( TGStream *stream ) {
 		stream->WriteID( 0 );
 	}
 
-	TGTimer *timer = next;
+	TGTimer *timer = nextTimer;
 	while ( timer != NULL && timer->event->IsNotSaved() ) {
-		timer = timer->next;
+		timer = timer->nextTimer;
 	}
 	if ( timer != NULL && GetTGObjectPtr( timer->GetObjID() ) == timer ) {
 		stream->WriteID( timer->GetObjID() );
@@ -298,19 +298,19 @@ bool TGTimer::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGTimer::ReadFromStream
+TGTimer::UnSerialize
 
 Keeps the IDs in the pointers until PostFixUp.
 ================
 */
 // FUNCTION: STBC 0x006dd210
-bool TGTimer::ReadFromStream( TGStream *stream ) {
+bool TGTimer::UnSerialize( TGStream *stream ) {
 	delay = stream->ReadFloat();
 	duration = stream->ReadFloat();
 	nextTime = stream->ReadFloat();
 	timerStart = stream->ReadFloat();
 	event = (TGEvent *)stream->ReadID();
-	next = (TGTimer *)stream->ReadID();
+	nextTimer = (TGTimer *)stream->ReadID();
 	return true;
 }
 
@@ -377,7 +377,7 @@ bool TGTimer::FixUpPointers( void ) {
 	if ( event != NULL && GetTGObjectPtr( (long)event ) == NULL ) {
 		return false;
 	}
-	if ( next != NULL && GetTGObjectPtr( (long)next ) == NULL ) {
+	if ( nextTimer != NULL && GetTGObjectPtr( (long)nextTimer ) == NULL ) {
 		return false;
 	}
 	return true;
@@ -395,8 +395,8 @@ void TGTimer::PostFixUp( void ) {
 	if ( event != NULL ) {
 		event = (TGEvent *)GetTGObjectPtr( (long)event );
 	}
-	if ( next != NULL ) {
-		next = (TGTimer *)GetTGObjectPtr( (long)next );
+	if ( nextTimer != NULL ) {
+		nextTimer = (TGTimer *)GetTGObjectPtr( (long)nextTimer );
 	}
 }
 
@@ -418,11 +418,11 @@ TGTimer *TGTimer::GetTGTimerPtr( long id ) {
 
 /*
 ================
-TGTimer::AddTimer
+TGTimer::AddTGTimerPtr
 ================
 */
 // FUNCTION: STBC 0x006dd3d0
-bool TGTimer::AddTimer( TGTimer *timer ) {
+bool TGTimer::AddTGTimerPtr( TGTimer *timer ) {
 	timerTable->SetAt( timer->id, timer );
 	return true;
 }
@@ -477,14 +477,14 @@ void TGTimer::RemoveAllTimers( void ) {
 
 /*
 ================
-TGTimer::SaveTimers
+TGTimer::SerializeCollection
 
 Every registered timer whose event is saved, each after a true; a false
 ends the list. False when one of them failed.
 ================
 */
 // FUNCTION: STBC 0x006dd5b0
-bool TGTimer::SaveTimers( TGStream *stream ) {
+bool TGTimer::SerializeCollection( TGStream *stream ) {
 	bool saved = true;
 
 	NiTMapIterator pos = timerTable->GetFirstPos();
@@ -494,7 +494,7 @@ bool TGTimer::SaveTimers( TGStream *stream ) {
 		timerTable->GetNext( pos, id, timer );
 		if ( GetTGObjectPtr( id ) == timer && !timer->event->IsNotSaved() ) {
 			stream->WriteBool( true );
-			if ( !timer->WriteToStream( stream ) ) {
+			if ( !timer->Serialize( stream ) ) {
 				saved = false;
 			}
 		}
@@ -508,7 +508,7 @@ bool TGTimer::SaveTimers( TGStream *stream ) {
 ================
 TGTimer::LoadTimers
 
-Reads what SaveTimers wrote; false when an object read is no timer.
+Reads what SerializeCollection wrote; false when an object read is no timer.
 ================
 */
 // FUNCTION: STBC 0x006dd680
@@ -516,7 +516,7 @@ bool TGTimer::LoadTimers( TGStream *stream ) {
 	bool loaded = true;
 	while ( stream->ReadBool() == true && loaded == true ) {
 		TGObject *object = LoadObject( stream, 0 );
-		if ( object == NULL || object->GetObjType() != TGTIMER_TYPE ) {
+		if ( object == NULL || object->GetObjType() != CT_TGTIMER ) {
 			loaded = false;
 		}
 	}

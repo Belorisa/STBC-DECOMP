@@ -48,9 +48,9 @@ class NiCamera;
 class NiPoint3;
 
 // GetObjType's values of the reticles (App's CT_* constants).
-#define RETICLEWINDOW_TYPE				0x810B
-#define PLAYERRETICLEWINDOW_TYPE		0x810C
-#define NAMEDRETICLEWINDOW_TYPE			0x810D
+#define CT_RETICLE_WINDOW				0x810B
+#define CT_PLAYER_RETICLE_WINDOW		0x810C
+#define CT_NAMED_RETICLE_WINDOW			0x810D
 
 // The constructor's unwind in NamedReticleWindow's unit keeps a copy of the
 // compiler's destructor.
@@ -69,8 +69,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );		// 0x515DA0
-	virtual bool	ReadFromStream( TGStream *stream );		// 0x515E30
+	virtual bool	Serialize( TGStream *stream );		// 0x515DA0
+	virtual bool	UnSerialize( TGStream *stream );		// 0x515E30
 	virtual bool	FixUpPointers( void );					// 0x515EA0
 	virtual void	PostFixUp( void );						// 0x515F00
 	virtual char *	GetClassName( void );
@@ -81,9 +81,9 @@ public:
 	virtual TGEventHandlerTable *	GetClassHandlers( void );
 
 	// The reticle's own slots (invented names).
-	virtual void	VirtualSlot82( float time );		// 0x5152B0: follows the object
+	virtual void	UpdateReticle( float time );		// 0x5152B0: follows the object
 	virtual void	SetTargetID( long id );				// 0x515D50: the object to follow; hidden when it is gone
-	virtual void	VirtualSlot84( void );				// 0x515D90: nothing in the class
+	virtual void	RecalcTextBounds( void );			// 0x515D90: nothing in the class; the named reticles lay their name out again once the zoom is restored
 
 	// Register the handler methods by name; the class has none.
 	static void		RegisterHandlerNames( void );		// invented name
@@ -98,12 +98,12 @@ public:
 	// Fits the target arrow's pane to the tactical view's empty area while
 	// the tactical window has the focus, to the whole screen otherwise; the
 	// manager calls it on each reticle when the map window gets the focus.
-	void			Unknown515F70( void );
+	void			FitArrowPane( void );
 
 	// Places the reticle on the object (invented name).
-	void			Unknown515310( ObjectClass *object );
-	// Projects a world point through the camera into its view port.
-	void			Unknown515BC0( NiCamera *camera, const NiPoint3 &point, float &x, float &y );
+	void			PlaceOnObject( ObjectClass *object );
+	// Projects a world point through the camera into its view port (invented name).
+	void			ProjectToViewPort( NiCamera *camera, const NiPoint3 &point, float &x, float &y );
 
 protected:
 	long			targetID;				// 0x4C the object the reticle follows; 0 for none (invented name)
@@ -111,7 +111,7 @@ protected:
 	TGIcon *		targetArrow;			// 0x60 the "TargetArrow" icon, alone in a pane (invented name)
 	float			unknown64;				// 0x64
 	float			unknown68;				// 0x68
-	TGRect			unknown6C;				// 0x6C
+	TGRect			reticleRect;			// 0x6C where PlaceOnObject put the reticle or the target arrow, on the screen (invented name)
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
@@ -136,8 +136,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );		// 0x510AC0
-	virtual bool	ReadFromStream( TGStream *stream );		// 0x510B10
+	virtual bool	Serialize( TGStream *stream );		// 0x510AC0
+	virtual bool	UnSerialize( TGStream *stream );		// 0x510B10
 	virtual bool	FixUpPointers( void );					// 0x510B60
 	virtual void	PostFixUp( void );						// 0x510B90
 	virtual char *	GetClassName( void );
@@ -148,15 +148,15 @@ public:
 	virtual TGEventHandlerTable *	GetClassHandlers( void );
 
 	// ReticleWindow
-	virtual void	VirtualSlot82( float time );			// 0x510360
+	virtual void	UpdateReticle( float time );			// 0x510360
 	virtual void	SetTargetID( long id );					// 0x510870
-	virtual void	VirtualSlot84( void );					// 0x510980
+	virtual void	RecalcTextBounds( void );					// 0x510980
 
 	// The class's own slots: the broadcast handlers. RegisterHandlerNames
 	// registers pointers to these virtuals, so retail keeps the compiler's
 	// vcall thunks for them (0x511440-0x511460).
 	// Colours the name with the object's affiliation (invented name).
-	virtual void	VirtualSlot85( void );
+	virtual void	UpdateNameColor( void );
 	// The ship the event names was identified.
 	virtual void	HandleShipIdentified( TGObjPtrEvent *event );
 	// The object's group changed.
@@ -170,13 +170,13 @@ public:
 
 	// Places the reticle on the object, then the name and the bars
 	// around it (invented name).
-	void			Unknown5103D0( ObjectClass *object );
-	// TODO identity: lays the name and the bars out around the object
-	void			Unknown5103F0( ObjectClass *object );
+	void			PlaceWithName( ObjectClass *object );
+	// Lays the name and the bars out around the object (invented name).
+	void			LayOutName( ObjectClass *object );
 
 
 protected:
-	TGPane *		unknown7C;				// 0x7C
+	TGPane *		namePane;				// 0x7C the name, the two bars and the frame (invented name)
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
@@ -198,8 +198,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );		// 0x513250
-	virtual bool	ReadFromStream( TGStream *stream );		// 0x513320
+	virtual bool	Serialize( TGStream *stream );		// 0x513250
+	virtual bool	UnSerialize( TGStream *stream );		// 0x513320
 	virtual bool	FixUpPointers( void );					// 0x5133C0
 	virtual void	PostFixUp( void );						// 0x513440
 	virtual char *	GetClassName( void );
@@ -210,30 +210,31 @@ public:
 	virtual TGEventHandlerTable *	GetClassHandlers( void );
 
 	// ReticleWindow
-	virtual void	VirtualSlot82( float time );			// 0x511DA0: follows the player's target
-	virtual void	VirtualSlot84( void );					// 0x513020
+	virtual void	UpdateReticle( float time );			// 0x511DA0: follows the player's target
+	virtual void	RecalcTextBounds( void );					// 0x513020
 
 	// Register the handler methods by name; the class has none.
 	static void		RegisterHandlerNames( void );		// invented name
 	static void		RegisterHandlers( void );			// invented name
 
-	// TODO identity: places the reticle on the player's target, with the
-	// subsystem marker, the lead marker and the blinking lock bars
-	void			Unknown511E70( ObjectClass *target, float time );
-	// TODO identity: lays out the lock bars around the target
-	void			Unknown512310( ShipClass *player, ObjectClass *target, float lock );
-	// TODO identity: places the marker on the player's target subsystem
-	void			Unknown513050( ShipClass *player, ObjectClass *target );
+	// Places the reticle on the player's target, with the subsystem marker,
+	// the lead marker and the blinking lock bars; lays out the lock bars
+	// around the target; places the marker on the player's target subsystem
+	// (invented names).
+	void			PlaceOnTarget( ObjectClass *target, float time );
+	void			LayOutLockBars( ShipClass *player, ObjectClass *target, float lock );
+	void			PlaceSubsystemMarker( ShipClass *player, ObjectClass *target );
 
 protected:
-	TGPane *		unknown80;				// 0x80 a pane in front of the reticle: the name, the frame and the bars
+	// (names invented)
+	TGPane *		frontPane;				// 0x80 a pane in front of the reticle: the name, the frame and the bars
 	TGIcon *		subsystemMarker;		// 0x84 "ReticleTextures" icon 4, on the target subsystem (invented name)
-	TGPane *		unknown88;				// 0x88 the bars' icons
-	TGIcon *		unknown8C;				// 0x8C the frame icon
-	bool			unknown90;				// 0x90
-	float			unknown94;				// 0x94 the game time of the last blink
-	float			unknown98;				// 0x98 seconds between blinks, 0.5 after construction
-	bool			unknown9C;				// 0x9C the bars are lit
+	TGPane *		barPane;				// 0x88 the bars' icons
+	TGIcon *		frameIcon;				// 0x8C the frame icon
+	bool			lockBlinking;			// 0x90 the lock bars blink: set once the target is locked
+	float			lastBlinkTime;			// 0x94 the game time of the last blink
+	float			blinkInterval;			// 0x98 seconds between blinks, 0.5 after construction
+	bool			lockBarsLit;			// 0x9C the bars are lit
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
@@ -245,7 +246,7 @@ ReticleWindow::IsTypeOf
 */
 // FUNCTION: STBC 0x005151b0 @game/ReticleWindow
 inline bool ReticleWindow::IsTypeOf( int type ) {
-	if ( type == RETICLEWINDOW_TYPE ) {
+	if ( type == CT_RETICLE_WINDOW ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );
@@ -258,7 +259,7 @@ NamedReticleWindow::IsTypeOf
 */
 // FUNCTION: STBC 0x005101d0 @game/NamedReticleWindow
 inline bool NamedReticleWindow::IsTypeOf( int type ) {
-	if ( type == NAMEDRETICLEWINDOW_TYPE ) {
+	if ( type == CT_NAMED_RETICLE_WINDOW ) {
 		return true;
 	}
 	return ReticleWindow::IsTypeOf( type );

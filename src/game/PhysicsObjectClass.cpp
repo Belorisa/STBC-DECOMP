@@ -27,7 +27,7 @@
 #include <string.h>
 #include "TGStream.h"
 #include "UtopiaModule.h"
-#include "UnknownClass6A8C50.h"
+#include "PlayerUpdateRecord.h"
 #include "Game.h"
 #include "MainWindow.h"
 #include "MultiplayerGame.h"
@@ -43,8 +43,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x005a3a70 _$E497
-// FUNCTION: STBC 0x005a3a90 _$E496
+// FUNCTION: STBC 0x005a3a70 _$E498
+// FUNCTION: STBC 0x005a3a90 _$E497
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0059fa80 _$E32
@@ -57,10 +57,10 @@
 // FUNCTION: STBC 0x0059faf0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0059fb00 _$E66
-// FUNCTION: STBC 0x0059fb10 _$E65
-// FUNCTION: STBC 0x0059fb20 _$E240
-// FUNCTION: STBC 0x0059fb30 _$E239
+// FUNCTION: STBC 0x0059fb00 _$E73
+// FUNCTION: STBC 0x0059fb10 _$E72
+// FUNCTION: STBC 0x0059fb20 _$E152
+// FUNCTION: STBC 0x0059fb30 _$E151
 // FUNCTION: STBC 0x0059fb40 _$E77
 // FUNCTION: STBC 0x0059fb50 _$E76
 // FUNCTION: STBC 0x0059ff00 _$E81
@@ -69,18 +69,18 @@
 // FUNCTION: STBC 0x005a0440 _$E84
 // FUNCTION: STBC 0x005a0770 _$E89
 // FUNCTION: STBC 0x005a0780 _$E88
-// FUNCTION: STBC 0x005a1130 _$E206
-// FUNCTION: STBC 0x005a1140 _$E205
-// FUNCTION: STBC 0x005a2bd0 _$E148
-// FUNCTION: STBC 0x005a2be0 _$E147
-// FUNCTION: STBC 0x005a3010 _$E161
-// FUNCTION: STBC 0x005a3020 _$E160
-// FUNCTION: STBC 0x005a3030 _$E211
-// FUNCTION: STBC 0x005a3040 _$E210
+// FUNCTION: STBC 0x005a1130 _$E104
+// FUNCTION: STBC 0x005a1140 _$E103
+// FUNCTION: STBC 0x005a2bd0 _$E159
+// FUNCTION: STBC 0x005a2be0 _$E158
+// FUNCTION: STBC 0x005a3010 _$E172
+// FUNCTION: STBC 0x005a3020 _$E171
+// FUNCTION: STBC 0x005a3030 _$E109
+// FUNCTION: STBC 0x005a3040 _$E108
 // FUNCTION: STBC 0x005a3050 _$E245
 // FUNCTION: STBC 0x005a3060 _$E244
-// FUNCTION: STBC 0x005a3070 _$E215
-// FUNCTION: STBC 0x005a3080 _$E214
+// FUNCTION: STBC 0x005a3070 _$E113
+// FUNCTION: STBC 0x005a3080 _$E112
 // FUNCTION: STBC 0x005a3090 _$E249
 // FUNCTION: STBC 0x005a30a0 _$E248
 // FUNCTION: STBC 0x005a30b0 _$E256
@@ -89,14 +89,14 @@
 // FUNCTION: STBC 0x005a30e0 _$E332
 // FUNCTION: STBC 0x005a30f0 _$E337
 // FUNCTION: STBC 0x005a3100 _$E336
-// FUNCTION: STBC 0x005a3110 _$E106
-// FUNCTION: STBC 0x005a3120 _$E105
+// FUNCTION: STBC 0x005a3110 _$E177
+// FUNCTION: STBC 0x005a3120 _$E176
 // FUNCTION: STBC 0x005a3130 _$E290
 // FUNCTION: STBC 0x005a3140 _$E289
-// FUNCTION: STBC 0x005a3150 _$E297
-// FUNCTION: STBC 0x005a3160 _$E296
-// FUNCTION: STBC 0x005a3170 _$E301
-// FUNCTION: STBC 0x005a3180 _$E300
+// FUNCTION: STBC 0x005a3150 _$E294
+// FUNCTION: STBC 0x005a3160 _$E293
+// FUNCTION: STBC 0x005a3170 _$E298
+// FUNCTION: STBC 0x005a3180 _$E297
 // FUNCTION: STBC 0x005a3190 _$E305
 // FUNCTION: STBC 0x005a31a0 _$E304
 // FUNCTION: STBC 0x005a31b0 _$E309
@@ -123,12 +123,12 @@
 // FUNCTION: STBC 0x005a3300 _$E372
 // FUNCTION: STBC 0x005a3310 _$E377
 // FUNCTION: STBC 0x005a3320 _$E376
-// FUNCTION: STBC 0x005a3330 _$E111
-// FUNCTION: STBC 0x005a3340 _$E110
+// FUNCTION: STBC 0x005a3330 _$E182
+// FUNCTION: STBC 0x005a3340 _$E181
 // FUNCTION: STBC 0x005a3350 _$E381
 // FUNCTION: STBC 0x005a3360 _$E380
-// FUNCTION: STBC 0x005a3370 _$E116
-// FUNCTION: STBC 0x005a3380 _$E115
+// FUNCTION: STBC 0x005a3370 _$E187
+// FUNCTION: STBC 0x005a3380 _$E186
 // FUNCTION: STBC 0x005a3390 _$E385
 // FUNCTION: STBC 0x005a33a0 _$E384
 // FUNCTION: STBC 0x005a33b0 _$E389
@@ -137,42 +137,42 @@
 // FUNCTION: STBC 0x005a33e0 _$E392
 // FUNCTION: STBC 0x005a33f0 _$E397
 // FUNCTION: STBC 0x005a3400 _$E396
-// FUNCTION: STBC 0x005a3410 _$E125
-// FUNCTION: STBC 0x005a3420 _$E124
+// FUNCTION: STBC 0x005a3410 _$E135
+// FUNCTION: STBC 0x005a3420 _$E134
 // FUNCTION: STBC 0x005a3430 _$E401
 // FUNCTION: STBC 0x005a3440 _$E400
 // FUNCTION: STBC 0x005a3450 _$E405
 // FUNCTION: STBC 0x005a3460 _$E404
 // FUNCTION: STBC 0x005a3470 _$E409
 // FUNCTION: STBC 0x005a3480 _$E408
-// FUNCTION: STBC 0x005a3490 _$E131
-// FUNCTION: STBC 0x005a34a0 _$E130
-// FUNCTION: STBC 0x005a34b0 _$E136
-// FUNCTION: STBC 0x005a34c0 _$E135
-// FUNCTION: STBC 0x005a34d0 _$E166
-// FUNCTION: STBC 0x005a34e0 _$E165
+// FUNCTION: STBC 0x005a3490 _$E193
+// FUNCTION: STBC 0x005a34a0 _$E192
+// FUNCTION: STBC 0x005a34b0 _$E198
+// FUNCTION: STBC 0x005a34c0 _$E197
+// FUNCTION: STBC 0x005a34d0 _$E208
+// FUNCTION: STBC 0x005a34e0 _$E207
 // FUNCTION: STBC 0x005a34f0 _$E413
 // FUNCTION: STBC 0x005a3500 _$E412
-// FUNCTION: STBC 0x005a3510 _$E171
-// FUNCTION: STBC 0x005a3520 _$E170
+// FUNCTION: STBC 0x005a3510 _$E213
+// FUNCTION: STBC 0x005a3520 _$E212
 // FUNCTION: STBC 0x005a3530 _$E417
 // FUNCTION: STBC 0x005a3540 _$E416
 // FUNCTION: STBC 0x005a3550 _$E421
 // FUNCTION: STBC 0x005a3560 _$E420
-// FUNCTION: STBC 0x005a3570 _$E176
-// FUNCTION: STBC 0x005a3580 _$E175
+// FUNCTION: STBC 0x005a3570 _$E218
+// FUNCTION: STBC 0x005a3580 _$E217
 // FUNCTION: STBC 0x005a3590 _$E425
 // FUNCTION: STBC 0x005a35a0 _$E424
-// FUNCTION: STBC 0x005a35b0 _$E141
-// FUNCTION: STBC 0x005a35c0 _$E140
+// FUNCTION: STBC 0x005a35b0 _$E203
+// FUNCTION: STBC 0x005a35c0 _$E202
 // FUNCTION: STBC 0x005a35d0 _$E429
 // FUNCTION: STBC 0x005a35e0 _$E428
 // FUNCTION: STBC 0x005a35f0 _$E433
 // FUNCTION: STBC 0x005a3600 _$E432
-// FUNCTION: STBC 0x005a3610 _$E181
-// FUNCTION: STBC 0x005a3620 _$E180
-// FUNCTION: STBC 0x005a3630 _$E186
-// FUNCTION: STBC 0x005a3640 _$E185
+// FUNCTION: STBC 0x005a3610 _$E223
+// FUNCTION: STBC 0x005a3620 _$E222
+// FUNCTION: STBC 0x005a3630 _$E228
+// FUNCTION: STBC 0x005a3640 _$E227
 // FUNCTION: STBC 0x005a3650 _$E437
 // FUNCTION: STBC 0x005a3660 _$E436
 // FUNCTION: STBC 0x005a3670 _$E441
@@ -189,14 +189,14 @@
 // FUNCTION: STBC 0x005a37f0 _$E460
 // FUNCTION: STBC 0x005a3870 _$E465
 // FUNCTION: STBC 0x005a3880 _$E464
-// FUNCTION: STBC 0x005a3890 _$E191
-// FUNCTION: STBC 0x005a38a0 _$E190
+// FUNCTION: STBC 0x005a3890 _$E233
+// FUNCTION: STBC 0x005a38a0 _$E232
 // FUNCTION: STBC 0x005a3910 _$E469
 // FUNCTION: STBC 0x005a3920 _$E468
-// FUNCTION: STBC 0x005a3930 _$E196
-// FUNCTION: STBC 0x005a3940 _$E195
-// FUNCTION: STBC 0x005a3950 _$E201
-// FUNCTION: STBC 0x005a3960 _$E200
+// FUNCTION: STBC 0x005a3930 _$E126
+// FUNCTION: STBC 0x005a3940 _$E125
+// FUNCTION: STBC 0x005a3950 _$E238
+// FUNCTION: STBC 0x005a3960 _$E237
 // FUNCTION: STBC 0x005a3aa0 _$E473
 // FUNCTION: STBC 0x005a3ab0 _$E472
 // FUNCTION: STBC 0x005a3ac0 _$E478
@@ -233,7 +233,7 @@ base classes.
 // FUNCTION: STBC 0x0059fbb0
 void PhysicsObjectClass::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, PHYSICSOBJECTCLASS_TYPE );
+		set->objectTable.Add( this, CT_PHYSICS_OBJECT );
 		ObjectClass::AddToSet( set );
 	}
 }
@@ -246,7 +246,7 @@ PhysicsObjectClass::RemoveFromSet
 // FUNCTION: STBC 0x0059fbe0
 void PhysicsObjectClass::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, PHYSICSOBJECTCLASS_TYPE );
+		set->objectTable.Remove( this, CT_PHYSICS_OBJECT );
 		ObjectClass::RemoveFromSet( set );
 	}
 }
@@ -262,7 +262,7 @@ are none.
 // FUNCTION: STBC 0x0059fc10
 PhysicsObjectClass **PhysicsObjectClass::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return (PhysicsObjectClass **)set->objectTable.GetObjects( PHYSICSOBJECTCLASS_TYPE, count );
+		return (PhysicsObjectClass **)set->objectTable.GetObjects( CT_PHYSICS_OBJECT, count );
 	}
 	*count = 0;
 	return NULL;
@@ -278,7 +278,7 @@ The number of the set's objects of the class.
 // FUNCTION: STBC 0x0059fc40
 int PhysicsObjectClass::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( PHYSICSOBJECTCLASS_TYPE );
+		return set->objectTable.GetNumObjects( CT_PHYSICS_OBJECT );
 	}
 	return 0;
 }
@@ -295,12 +295,12 @@ set is NULL; NULL when it is none or not a PhysicsObjectClass.
 PhysicsObjectClass *PhysicsObjectClass::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( PHYSICSOBJECTCLASS_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_PHYSICS_OBJECT ) ) {
 			return (PhysicsObjectClass *)object;
 		}
 		return NULL;
 	}
-	return (PhysicsObjectClass *)set->GetClassObject( PHYSICSOBJECTCLASS_TYPE, id );
+	return (PhysicsObjectClass *)set->GetClassObject( CT_PHYSICS_OBJECT, id );
 }
 
 /*
@@ -318,11 +318,11 @@ PhysicsObjectClass *PhysicsObjectClass::GetObject( SetClass *set, char *name_ ) 
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( PHYSICSOBJECTCLASS_TYPE, name_ );
+			object = sets[i]->GetClassObject( CT_PHYSICS_OBJECT, name_ );
 		}
 		return (PhysicsObjectClass *)object;
 	}
-	return (PhysicsObjectClass *)set->GetClassObject( PHYSICSOBJECTCLASS_TYPE, name_ );
+	return (PhysicsObjectClass *)set->GetClassObject( CT_PHYSICS_OBJECT, name_ );
 }
 
 /*
@@ -334,7 +334,7 @@ The object as a PhysicsObjectClass; NULL when it is none.
 */
 // FUNCTION: STBC 0x0059fd30
 PhysicsObjectClass *PhysicsObjectClass::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( PHYSICSOBJECTCLASS_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_PHYSICS_OBJECT ) ) {
 		return (PhysicsObjectClass *)object;
 	}
 	return NULL;
@@ -357,7 +357,7 @@ PhysicsObjectClass::GetObjType
 */
 // FUNCTION: STBC 0x0059fe50
 int PhysicsObjectClass::GetObjType( void ) {
-	return PHYSICSOBJECTCLASS_TYPE;
+	return CT_PHYSICS_OBJECT;
 }
 
 /*
@@ -435,8 +435,8 @@ void PhysicsObjectClass::InitObject( long id ) {
 	angularSpeed = 0.0f;
 	angularDirectionType = 0;
 	angularAcceleration = NiPoint3::ZERO;
-	unknownC0 = NiPoint3::ZERO;
-	unknownE4 = 0;
+	angularAccelerationEnd = NiPoint3::ZERO;
+	angularAccelerationDuration = 0;
 	netType = 0;
 	usePhysics = true;
 	doNetUpdate = true;
@@ -464,29 +464,29 @@ void PhysicsObjectClass::InitObject( long id ) {
 		g_kEventManager.AddEvent( event );
 	}
 
-	unknown78 = 0;
-	unknown7C = 0;
-	unknown80 = 0;
-	unknown84 = 0;
-	unknown88 = 0;
-	unknown8C = 0;
+	lastPositionTime = 0;
+	lastForwardTime = 0;
+	lastUpTime = 0;
+	lastSpeedTime = 0;
+	lastWholePositionTime = 0;
+	lastExtrapolationTime = 0;
 }
 
 /*
 ================
 PhysicsObjectClass::~PhysicsObjectClass
 
-Deletes the values of the map at 0x68.
+Deletes the update records (the values of updateRecords).
 ================
 */
 // FUNCTION: STBC 0x005a0200
 // FUNCTION: STBC 0x0059ff20 ??_GPhysicsObjectClass@@UAEPAXI@Z
 PhysicsObjectClass::~PhysicsObjectClass( void ) {
-	NiTMapIterator pos = unknown68.GetFirstPos();
+	NiTMapIterator pos = updateRecords.GetFirstPos();
 	while ( pos != NULL ) {
 		unsigned int key;
-		UnknownClass6A8C50 *value;
-		unknown68.GetNext( pos, key, value );
+		PlayerUpdateRecord *value;
+		updateRecords.GetNext( pos, key, value );
 		delete value;
 	}
 }
@@ -518,7 +518,7 @@ The object as a PhysicsObjectClass; NULL when it is none.
 */
 // FUNCTION: STBC 0x005a0450
 PhysicsObjectClass *PhysicsObjectClass::ConstCast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( PHYSICSOBJECTCLASS_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_PHYSICS_OBJECT ) ) {
 		return (PhysicsObjectClass *)object;
 	}
 	return NULL;
@@ -613,7 +613,7 @@ void PhysicsObjectClass::Update( float time ) {
 		NiMatrix3 rotation = GetRotation();
 		NiPoint3 position = GetTranslate();
 		NiPoint3 velocity = GetVelocity();
-		Unknown5A09D0( elapsed, &position, &velocity, &acceleration, &angularAxis, &angularSpeed, &angularAcceleration, &unknownC0, &unknownE4, &rotation );
+		AdvanceMotionState( elapsed, &position, &velocity, &acceleration, &angularAxis, &angularSpeed, &angularAcceleration, &angularAccelerationEnd, &angularAccelerationDuration, &rotation );
 		SetVelocity( &velocity );
 		node->SetRotate( rotation );
 		node->SetTranslate( position );
@@ -672,46 +672,46 @@ void PhysicsObjectClass::ApplyForce( Force *force ) {
 
 /*
 ================
-PhysicsObjectClass::Unknown5A08F0
+PhysicsObjectClass::GetMotionState
 ================
 */
 // FUNCTION: STBC 0x005a08f0
-void PhysicsObjectClass::Unknown5A08F0( NiPoint3 *position, NiPoint3 *velocity, NiPoint3 *acceleration_, NiPoint3 *angularAxis_, float *angularSpeed_, NiPoint3 *angularAcceleration_, NiPoint3 *unknownC0_, float *unknownE4_, NiMatrix3 *rotation ) {
+void PhysicsObjectClass::GetMotionState( NiPoint3 *position, NiPoint3 *velocity, NiPoint3 *acceleration_, NiPoint3 *angularAxis_, float *angularSpeed_, NiPoint3 *angularAcceleration_, NiPoint3 *angularAccelerationEnd_, float *angularAccelerationDuration_, NiMatrix3 *rotation ) {
 	*position = node->GetTranslate();
 	*velocity = GetVelocity();
 	*acceleration_ = acceleration;
 	*angularAxis_ = angularAxis;
 	*angularSpeed_ = angularSpeed;
 	*angularAcceleration_ = angularAcceleration;
-	*unknownC0_ = unknownC0;
-	*unknownE4_ = unknownE4;
+	*angularAccelerationEnd_ = angularAccelerationEnd;
+	*angularAccelerationDuration_ = angularAccelerationDuration;
 	*rotation = GetRotation();
 }
 
 /*
 ================
-PhysicsObjectClass::Unknown5A09D0
+PhysicsObjectClass::AdvanceMotionState
 
 The angular step is split at the end of the angular acceleration's
 duration when it falls inside the time.
 ================
 */
 // FUNCTION: STBC 0x005a09d0
-void PhysicsObjectClass::Unknown5A09D0( float time, NiPoint3 *position, NiPoint3 *velocity, NiPoint3 *acceleration_, NiPoint3 *angularAxis_, float *angularSpeed_, NiPoint3 *angularAcceleration_, NiPoint3 *unknownC0_, float *unknownE4_, NiMatrix3 *rotation ) {
+void PhysicsObjectClass::AdvanceMotionState( float time, NiPoint3 *position, NiPoint3 *velocity, NiPoint3 *acceleration_, NiPoint3 *angularAxis_, float *angularSpeed_, NiPoint3 *angularAcceleration_, NiPoint3 *angularAccelerationEnd_, float *angularAccelerationDuration_, NiMatrix3 *rotation ) {
 	*position = PredictPosition( *position, *velocity, *acceleration_, time );
 	NiPoint3 change = time * *acceleration_;
 	velocity->x = change.x + velocity->x;
 	velocity->y = change.y + velocity->y;
 	velocity->z = change.z + velocity->z;
-	if ( *unknownE4_ > 0.0f && *unknownE4_ < time ) {
-		float first = *unknownE4_;
-		Unknown5A0D80( first, angularAxis_, angularSpeed_, angularAcceleration_, unknownC0_, unknownE4_, rotation );
-		Unknown5A1240( first, angularAxis_, angularSpeed_, angularAcceleration_, unknownC0_, unknownE4_ );
-		Unknown5A0D80( time - first, angularAxis_, angularSpeed_, angularAcceleration_, unknownC0_, unknownE4_, rotation );
-		Unknown5A1240( time - first, angularAxis_, angularSpeed_, angularAcceleration_, unknownC0_, unknownE4_ );
+	if ( *angularAccelerationDuration_ > 0.0f && *angularAccelerationDuration_ < time ) {
+		float first = *angularAccelerationDuration_;
+		AdvanceRotation( first, angularAxis_, angularSpeed_, angularAcceleration_, angularAccelerationEnd_, angularAccelerationDuration_, rotation );
+		AdvanceAngularVelocity( first, angularAxis_, angularSpeed_, angularAcceleration_, angularAccelerationEnd_, angularAccelerationDuration_ );
+		AdvanceRotation( time - first, angularAxis_, angularSpeed_, angularAcceleration_, angularAccelerationEnd_, angularAccelerationDuration_, rotation );
+		AdvanceAngularVelocity( time - first, angularAxis_, angularSpeed_, angularAcceleration_, angularAccelerationEnd_, angularAccelerationDuration_ );
 	} else {
-		Unknown5A0D80( time, angularAxis_, angularSpeed_, angularAcceleration_, unknownC0_, unknownE4_, rotation );
-		Unknown5A1240( time, angularAxis_, angularSpeed_, angularAcceleration_, unknownC0_, unknownE4_ );
+		AdvanceRotation( time, angularAxis_, angularSpeed_, angularAcceleration_, angularAccelerationEnd_, angularAccelerationDuration_, rotation );
+		AdvanceAngularVelocity( time, angularAxis_, angularSpeed_, angularAcceleration_, angularAccelerationEnd_, angularAccelerationDuration_ );
 	}
 }
 
@@ -742,16 +742,16 @@ NiMatrix3 PhysicsObjectClass::GetPredictedRotation( float time ) {
 	NiPoint3 axis = angularAxis;
 	float speed = angularSpeed;
 	NiPoint3 accel = angularAcceleration;
-	NiPoint3 accelEnd = unknownC0;
-	float duration = unknownE4;
+	NiPoint3 accelEnd = angularAccelerationEnd;
+	float duration = angularAccelerationDuration;
 	NiMatrix3 rotation = GetRotation();
 	if ( duration > 0.0f && duration < time ) {
 		float first = duration;
-		Unknown5A0D80( duration, &axis, &speed, &accel, &accelEnd, &duration, &rotation );
+		AdvanceRotation( duration, &axis, &speed, &accel, &accelEnd, &duration, &rotation );
 		duration = 0.0f;
-		Unknown5A0D80( time - first, &axis, &speed, &accel, &accelEnd, &duration, &rotation );
+		AdvanceRotation( time - first, &axis, &speed, &accel, &accelEnd, &duration, &rotation );
 	} else {
-		Unknown5A0D80( time, &axis, &speed, &accel, &accelEnd, &duration, &rotation );
+		AdvanceRotation( time, &axis, &speed, &accel, &accelEnd, &duration, &rotation );
 	}
 	return rotation;
 }
@@ -761,15 +761,15 @@ static const float ONE_SIXTH = 1.0f / 6.0f;
 
 /*
 ================
-PhysicsObjectClass::Unknown5A0D80
+PhysicsObjectClass::AdvanceRotation
 ================
 */
 // FUNCTION: STBC 0x005a0d80
 // PARKED: operand order: retail loads the time and divides it into 1.0 (fdivr); this build loads 1.0 first; / time, * ( 1.0f / time ) and ( 1.0f / time ) * ( ... ) compile alike
-void PhysicsObjectClass::Unknown5A0D80( float time, NiPoint3 *angularAxis_, float *angularSpeed_, NiPoint3 *angularAcceleration_, NiPoint3 *unknownC0_, float *unknownE4_, NiMatrix3 *rotation ) {
+void PhysicsObjectClass::AdvanceRotation( float time, NiPoint3 *angularAxis_, float *angularSpeed_, NiPoint3 *angularAcceleration_, NiPoint3 *angularAccelerationEnd_, float *angularAccelerationDuration_, NiMatrix3 *rotation ) {
 	NiPoint3 velocity = *angularSpeed_ * *angularAxis_;
 	NiPoint3 start, end;
-	Unknown5A1150( &start, &end, time, unknownE4_, angularAcceleration_, unknownC0_ );
+	InterpolateAngularAcceleration( &start, &end, time, angularAccelerationDuration_, angularAcceleration_, angularAccelerationEnd_ );
 	NiPoint3 half = start * 0.5f;
 	NiPoint3 change = ( end - start ) / time;
 	NiPoint3 turn = ( ( change * ONE_SIXTH * time + half ) * time + velocity ) * time;
@@ -793,14 +793,14 @@ void PhysicsObjectClass::Unknown5A0D80( float time, NiPoint3 *angularAxis_, floa
 
 /*
 ================
-PhysicsObjectClass::Unknown5A1150
+PhysicsObjectClass::InterpolateAngularAcceleration
 
 The first point is start; the second is the blend of start and end that the
 time reaches through the duration, or start when the duration is spent.
 ================
 */
 // FUNCTION: STBC 0x005a1150
-void PhysicsObjectClass::Unknown5A1150( NiPoint3 *startOut, NiPoint3 *blended, float time, float *duration, NiPoint3 *start, NiPoint3 *end ) {
+void PhysicsObjectClass::InterpolateAngularAcceleration( NiPoint3 *startOut, NiPoint3 *blended, float time, float *duration, NiPoint3 *start, NiPoint3 *end ) {
 	*startOut = *start;
 	if ( *duration > 0.0f ) {
 		float remaining = *duration - time;
@@ -816,15 +816,15 @@ static const double DURATION_EPSILON = 1e-16;
 
 /*
 ================
-PhysicsObjectClass::Unknown5A1240
+PhysicsObjectClass::AdvanceAngularVelocity
 ================
 */
 // FUNCTION: STBC 0x005a1240
 // PARKED: schedule: in the out-of-line NiPoint3 constructor call of ( ... ) * time, retail multiplies the x argument after the lea of the temporary, this build before the push; the operand orders of both products change the inline set (94.0) or the tail
-void PhysicsObjectClass::Unknown5A1240( float time, NiPoint3 *angularAxis_, float *angularSpeed_, NiPoint3 *angularAcceleration_, NiPoint3 *unknownC0_, float *unknownE4_ ) {
+void PhysicsObjectClass::AdvanceAngularVelocity( float time, NiPoint3 *angularAxis_, float *angularSpeed_, NiPoint3 *angularAcceleration_, NiPoint3 *angularAccelerationEnd_, float *angularAccelerationDuration_ ) {
 	NiPoint3 velocity = *angularSpeed_ * *angularAxis_;
 	NiPoint3 start, end;
-	Unknown5A1150( &start, &end, time, unknownE4_, angularAcceleration_, unknownC0_ );
+	InterpolateAngularAcceleration( &start, &end, time, angularAccelerationDuration_, angularAcceleration_, angularAccelerationEnd_ );
 	NiPoint3 slope = ( end - start ) / ( time + time );
 	NiPoint3 turned = ( slope * time + start ) * time + velocity;
 	float speed = turned.Length();
@@ -836,10 +836,10 @@ void PhysicsObjectClass::Unknown5A1240( float time, NiPoint3 *angularAxis_, floa
 	}
 	*angularAxis_ = turned;
 	*angularAcceleration_ = end;
-	*unknownE4_ -= time;
-	if ( *unknownE4_ < DURATION_EPSILON ) {
-		*angularAcceleration_ = *unknownC0_ = NiPoint3::ZERO;
-		*unknownE4_ = 0.0f;
+	*angularAccelerationDuration_ -= time;
+	if ( *angularAccelerationDuration_ < DURATION_EPSILON ) {
+		*angularAcceleration_ = *angularAccelerationEnd_ = NiPoint3::ZERO;
+		*angularAccelerationDuration_ = 0.0f;
 	}
 }
 
@@ -850,8 +850,8 @@ PhysicsObjectClass::SetAngularAcceleration
 */
 // FUNCTION: STBC 0x005a1430
 void PhysicsObjectClass::SetAngularAcceleration( const NiPoint3 *acceleration_ ) {
-	angularAcceleration = unknownC0 = *acceleration_;
-	unknownE4 = 0.0f;
+	angularAcceleration = angularAccelerationEnd = *acceleration_;
+	angularAccelerationDuration = 0.0f;
 }
 
 /*
@@ -860,10 +860,10 @@ PhysicsObjectClass::SetAngularAccelerationLinear
 ================
 */
 // FUNCTION: STBC 0x005a1480
-void PhysicsObjectClass::SetAngularAccelerationLinear( NiPoint3 *acceleration_, NiPoint3 *unknownC0_, float unknownE4_ ) {
+void PhysicsObjectClass::SetAngularAccelerationLinear( NiPoint3 *acceleration_, NiPoint3 *angularAccelerationEnd_, float angularAccelerationDuration_ ) {
 	angularAcceleration = *acceleration_;
-	unknownC0 = *unknownC0_;
-	unknownE4 = unknownE4_;
+	angularAccelerationEnd = *angularAccelerationEnd_;
+	angularAccelerationDuration = angularAccelerationDuration_;
 }
 
 /*
@@ -890,13 +890,13 @@ void PhysicsObjectClass::SetAngularDirectionType( int directionType ) {
 PhysicsObjectClass::SetAI
 
 Gives the object the AI and returns the AI's ID; no AI clears the
-object's AIs. AIs still building are dropped first. With unknown1 an AI
-the object already has is kept, recorded under the new AI's ID;
-otherwise it is cleared.
+object's AIs. AIs still building are dropped first. With keepOldAI an AI
+the object already has is kept, recorded under the new AI's ID until
+that one finishes building; otherwise it is cleared.
 ================
 */
 // FUNCTION: STBC 0x005a15a0
-int PhysicsObjectClass::SetAI( ArtificialIntelligence *ai, bool unknown1, bool unknown2 ) {
+int PhysicsObjectClass::SetAI( ArtificialIntelligence *ai, bool keepOldAI, bool unknown2 ) {
 	if ( ai == NULL ) {
 		ClearAI( true, NULL );
 		return 0;
@@ -904,18 +904,18 @@ int PhysicsObjectClass::SetAI( ArtificialIntelligence *ai, bool unknown1, bool u
 
 	aiManager.RemoveBuildingAIs( this );
 	ArtificialIntelligence *oldAI = GetAI();
-	bool keepOldAI = false;
+	bool keepingOldAI = false;
 	if ( oldAI != NULL ) {
-		if ( !unknown1 ) {
+		if ( !keepOldAI ) {
 			ClearAI( true, NULL );
 		} else {
-			keepOldAI = true;
+			keepingOldAI = true;
 		}
 	}
 
 	long aiID = aiManager.AddAI( ai, false );
-	if ( keepOldAI ) {
-		unknownF4.SetAt( aiID, oldAI->GetID() );
+	if ( keepingOldAI ) {
+		replacedAIs.SetAt( aiID, oldAI->GetID() );
 	}
 	if ( !unknown2 ) {
 		aiManager.Unknown472A00( ai );
@@ -932,17 +932,17 @@ object's AIs.
 ================
 */
 // FUNCTION: STBC 0x005a16b0
-void PhysicsObjectClass::ClearAI( bool unknown, ArtificialIntelligence *ai ) {
+void PhysicsObjectClass::ClearAI( bool deleteAI, ArtificialIntelligence *ai ) {
 	if ( ai != NULL ) {
 		if ( ai->GetObject() == this ) {
-			aiManager.RemoveAI( ai, unknown );
+			aiManager.RemoveAI( ai, deleteAI );
 		}
 		return;
 	}
 
 	aiManager.RemoveBuildingAIs( this );
 	for ( ai = aiManager.GetAI( this ); ai != NULL; ai = aiManager.GetAI( this ) ) {
-		aiManager.RemoveAI( ai, unknown );
+		aiManager.RemoveAI( ai, deleteAI );
 	}
 }
 
@@ -1023,27 +1023,27 @@ removed and deleted, and the replacement is no longer remembered.
 // FUNCTION: STBC 0x005a1800
 void PhysicsObjectClass::AIFinishedBuilding( TGEvent *event ) {
 	long replacedID;
-	if ( unknownF4.GetAt( ( (TGIntEvent *)event )->GetInt(), replacedID ) ) {
+	if ( replacedAIs.GetAt( ( (TGIntEvent *)event )->GetInt(), replacedID ) ) {
 		ArtificialIntelligence *replacedAI = ArtificialIntelligence::GetAIByID( replacedID );
 		if ( replacedAI != NULL ) {
 			aiManager.RemoveAI( replacedAI, true );
 		}
-		unknownF4.RemoveAt( ( (TGIntEvent *)event )->GetInt() );
+		replacedAIs.RemoveAt( ( (TGIntEvent *)event )->GetInt() );
 	}
 }
 
 /*
 ================
-PhysicsObjectClass::WriteToStream
+PhysicsObjectClass::Serialize
 
 Writes ObjectClass's state, then whether the object is static, its
-velocity, its motion state and the map at 0xF4 (the count, then each key
+velocity, its motion state and replacedAIs (the count, then each key
 and value).
 ================
 */
 // FUNCTION: STBC 0x005a18f0
-bool PhysicsObjectClass::WriteToStream( TGStream *stream ) {
-	if ( !ObjectClass::WriteToStream( stream ) ) {
+bool PhysicsObjectClass::Serialize( TGStream *stream ) {
+	if ( !ObjectClass::Serialize( stream ) ) {
 		return false;
 	}
 
@@ -1058,24 +1058,24 @@ bool PhysicsObjectClass::WriteToStream( TGStream *stream ) {
 	stream->WriteFloat( angularAcceleration.x );
 	stream->WriteFloat( angularAcceleration.y );
 	stream->WriteFloat( angularAcceleration.z );
-	stream->WriteFloat( unknownC0.x );
-	stream->WriteFloat( unknownC0.y );
-	stream->WriteFloat( unknownC0.z );
+	stream->WriteFloat( angularAccelerationEnd.x );
+	stream->WriteFloat( angularAccelerationEnd.y );
+	stream->WriteFloat( angularAccelerationEnd.z );
 	stream->WriteFloat( angularAxis.x );
 	stream->WriteFloat( angularAxis.y );
 	stream->WriteFloat( angularAxis.z );
 	stream->WriteFloat( mass );
 	stream->WriteFloat( rotationalInertia );
 	stream->WriteFloat( angularSpeed );
-	stream->WriteFloat( unknownE4 );
+	stream->WriteFloat( angularAccelerationDuration );
 	stream->WriteLong( angularDirectionType );
 
-	stream->WriteInt( unknownF4.GetCount() );
-	NiTMapIterator pos = unknownF4.GetFirstPos();
+	stream->WriteInt( replacedAIs.GetCount() );
+	NiTMapIterator pos = replacedAIs.GetFirstPos();
 	while ( pos ) {
 		long key;
 		long value;
-		unknownF4.GetNext( pos, key, value );
+		replacedAIs.GetNext( pos, key, value );
 		stream->WriteLong( key );
 		stream->WriteLong( value );
 	}
@@ -1084,14 +1084,14 @@ bool PhysicsObjectClass::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-PhysicsObjectClass::ReadFromStream
+PhysicsObjectClass::UnSerialize
 
-Reads what WriteToStream wrote.
+Reads what Serialize wrote.
 ================
 */
 // FUNCTION: STBC 0x005a1af0
-bool PhysicsObjectClass::ReadFromStream( TGStream *stream ) {
-	if ( !ObjectClass::ReadFromStream( stream ) ) {
+bool PhysicsObjectClass::UnSerialize( TGStream *stream ) {
+	if ( !ObjectClass::UnSerialize( stream ) ) {
 		return false;
 	}
 
@@ -1107,54 +1107,54 @@ bool PhysicsObjectClass::ReadFromStream( TGStream *stream ) {
 	angularAcceleration.x = stream->ReadFloat();
 	angularAcceleration.y = stream->ReadFloat();
 	angularAcceleration.z = stream->ReadFloat();
-	unknownC0.x = stream->ReadFloat();
-	unknownC0.y = stream->ReadFloat();
-	unknownC0.z = stream->ReadFloat();
+	angularAccelerationEnd.x = stream->ReadFloat();
+	angularAccelerationEnd.y = stream->ReadFloat();
+	angularAccelerationEnd.z = stream->ReadFloat();
 	angularAxis.x = stream->ReadFloat();
 	angularAxis.y = stream->ReadFloat();
 	angularAxis.z = stream->ReadFloat();
 	mass = stream->ReadFloat();
 	rotationalInertia = stream->ReadFloat();
 	angularSpeed = stream->ReadFloat();
-	unknownE4 = stream->ReadFloat();
+	angularAccelerationDuration = stream->ReadFloat();
 	angularDirectionType = stream->ReadLong();
 
 	int count = stream->ReadInt();
 	for ( int i = count - 1; i >= 0; i-- ) {
 		long key = stream->ReadLong();
 		long value = stream->ReadLong();
-		unknownF4.SetAt( key, value );
+		replacedAIs.SetAt( key, value );
 	}
 	return true;
 }
 
 /*
 ================
-PhysicsObjectClass::VirtualSlot67
+PhysicsObjectClass::WriteToNetBuffer
 
 Writes the object's network header and state into the buffer and returns
 how many bytes they took.
 ================
 */
 // FUNCTION: STBC 0x005a1cf0
-int PhysicsObjectClass::VirtualSlot67( char *buffer, int size ) {
+int PhysicsObjectClass::WriteToNetBuffer( char *buffer, int size ) {
 	TGBufferStream stream;
 	stream.VirtualSlot60( buffer, size );
-	VirtualSlot68( &stream );
-	VirtualSlot69( &stream );
+	WriteNetHeader( &stream );
+	WriteNetState( &stream );
 	return stream.GetPos();
 }
 
 /*
 ================
-PhysicsObjectClass::VirtualSlot68
+PhysicsObjectClass::WriteNetHeader
 
 The object's type, ID and net type, ahead of its state in a network
 message.
 ================
 */
 // FUNCTION: STBC 0x005a1d80
-int PhysicsObjectClass::VirtualSlot68( TGStream *stream ) {
+int PhysicsObjectClass::WriteNetHeader( TGStream *stream ) {
 	stream->WriteLong( GetObjType() );
 	stream->WriteLong( id );
 	stream->WriteChar( GetNetType() );
@@ -1163,7 +1163,7 @@ int PhysicsObjectClass::VirtualSlot68( TGStream *stream ) {
 
 /*
 ================
-PhysicsObjectClass::VirtualSlot69
+PhysicsObjectClass::WriteNetState
 
 The object's state in a network message: the position, the orientation as
 a quaternion, the velocity, then the lengths and the characters of the
@@ -1171,7 +1171,7 @@ object's name and of its set's name. Returns the stream position.
 ================
 */
 // FUNCTION: STBC 0x005a1dc0
-int PhysicsObjectClass::VirtualSlot69( TGStream *stream ) {
+int PhysicsObjectClass::WriteNetState( TGStream *stream ) {
 	NiPoint3 position = GetTranslate();
 	NiMatrix3 rotation;
 	rotation = GetRotation();
@@ -1186,7 +1186,7 @@ int PhysicsObjectClass::VirtualSlot69( TGStream *stream ) {
 	stream->WriteFloat( orientation.GetX() );
 	stream->WriteFloat( orientation.GetY() );
 	stream->WriteFloat( orientation.GetZ() );
-	stream->VirtualSlot36( velocity.x, velocity.y, velocity.z, false );
+	stream->WriteVector( velocity.x, velocity.y, velocity.z, false );
 
 	char *objectName = GetName();
 	if ( objectName == NULL ) {
@@ -1215,8 +1215,8 @@ int PhysicsObjectClass::VirtualSlot69( TGStream *stream ) {
 ================
 PhysicsObjectClass::CreateFromNetBuffer
 
-Makes the object a network message describes (VirtualSlot67 wrote it):
-the type and ID, then slots 70 and 71 read the rest. NULL when an object
+Makes the object a network message describes (WriteToNetBuffer wrote it):
+the type and ID, then ReadNetHeader and ReadNetState read the rest. NULL when an object
 of that ID exists already (invented name).
 ================
 */
@@ -1230,36 +1230,36 @@ PhysicsObjectClass *PhysicsObjectClass::CreateFromNetBuffer( char *buffer, int s
 		return NULL;
 	}
 	PhysicsObjectClass *object = (PhysicsObjectClass *)TGObject::CreateObject( type, id );
-	object->VirtualSlot70( &stream );
-	object->VirtualSlot71( &stream );
+	object->ReadNetHeader( &stream );
+	object->ReadNetState( &stream );
 	return object;
 }
 
 /*
 ================
-PhysicsObjectClass::VirtualSlot70
+PhysicsObjectClass::ReadNetHeader
 
 Reads the net type from a network message; returns the stream position.
 ================
 */
 // FUNCTION: STBC 0x005a2030
-int PhysicsObjectClass::VirtualSlot70( TGStream *stream ) {
+int PhysicsObjectClass::ReadNetHeader( TGStream *stream ) {
 	netType = stream->ReadChar();
 	return stream->GetPos();
 }
 
 /*
 ================
-PhysicsObjectClass::VirtualSlot71
+PhysicsObjectClass::ReadNetState
 
-Reads the state VirtualSlot69 wrote, and files the object in its set under
+Reads the state WriteNetState wrote, and files the object in its set under
 its name. An object of that name already in the set is renamed first.
 Returns the stream position.
 ================
 */
 // FUNCTION: STBC 0x005a2060
 // PARKED: one instruction apart; retail delays the store of the last quaternion component until after the call arguments are set up
-int PhysicsObjectClass::VirtualSlot71( TGStream *stream ) {
+int PhysicsObjectClass::ReadNetState( TGStream *stream ) {
 	NiPoint3 position;
 	NiQuaternion orientation;
 	NiMatrix3 rotation;
@@ -1276,11 +1276,11 @@ int PhysicsObjectClass::VirtualSlot71( TGStream *stream ) {
 	orientation.y = stream->ReadFloat();
 	orientation.z = stream->ReadFloat();
 	orientation.ToRotation( rotation );
-	stream->VirtualSlot37( &velocity.x, &velocity.y, &velocity.z, false );
+	stream->ReadVector( &velocity.x, &velocity.y, &velocity.z, false );
 
 	SetTranslate( &position );
-	unknown90 = position;
-	unknown9C = position;
+	netBasePosition = position;
+	netPosition = position;
 	SetMatrixRotation( rotation );
 	SetVelocity( &velocity );
 	UpdateNodeOnly();
@@ -1320,7 +1320,7 @@ int PhysicsObjectClass::VirtualSlot71( TGStream *stream ) {
 
 /*
 ================
-PhysicsObjectClass::VirtualSlot79
+PhysicsObjectClass::IsUpdateDue
 
 Whether an update of the object's state is due for the player: the
 player's record (made on first use) keeps the game time of the last one.
@@ -1331,15 +1331,15 @@ longer; the record's time is snapped to the interval.
 */
 // FUNCTION: STBC 0x005a22a0
 // PARKED: x87 and registers: retail compares the elapsed time through fld interval/fxch/fcompp where this build uses fcomp, and picks eax/edx the other way round at two loads
-bool PhysicsObjectClass::VirtualSlot79( MultiplayerPlayer *player ) {
+bool PhysicsObjectClass::IsUpdateDue( MultiplayerPlayer *player ) {
 	if ( GetNetType() == 0 ) {
 		return false;
 	}
 
-	UnknownClass6A8C50 *record;
-	if ( !unknown68.GetAt( player->playerID, record ) ) {
-		record = new UnknownClass6A8C50;
-		unknown68.SetAt( player->playerID, record );
+	PlayerUpdateRecord *record;
+	if ( !updateRecords.GetAt( player->playerID, record ) ) {
+		record = new PlayerUpdateRecord;
+		updateRecords.SetAt( player->playerID, record );
 	}
 
 	float now = g_kUtopiaModule.GetGameTime();
@@ -1382,7 +1382,7 @@ bool PhysicsObjectClass::VirtualSlot79( MultiplayerPlayer *player ) {
 		}
 	}
 
-	float elapsed = now - record->unknown00;
+	float elapsed = now - record->lastUpdateTime;
 	if ( elapsed < interval ) {
 		return false;
 	}
@@ -1434,14 +1434,14 @@ bool PhysicsObjectClass::VirtualSlot79( MultiplayerPlayer *player ) {
 	}
 
 	float rate = 1.0f / interval;
-	record->unknown00 = (int)( rate * now ) / rate;
+	record->lastUpdateTime = (int)( rate * now ) / rate;
 	return true;
 }
 /*
 ================
-PhysicsObjectClass::VirtualSlot72
+PhysicsObjectClass::CreateUpdateMessage
 
-The object's state update for the player, when one is due (VirtualSlot79):
+The object's state update for the player, when one is due (IsUpdateDue):
 a SHIP_UPDATE_MESSAGE with the ID, the game time and a byte of flags, then
 the parts that changed since the player's record last saw them. Every
 second the position goes whole (flag 1); otherwise its offset from the
@@ -1451,13 +1451,13 @@ second all of them go. NULL when nothing changed.
 ================
 */
 // FUNCTION: STBC 0x005a26c0
-// DRAFT: retail copies the game time through the FPU, loads the record's position onto the FPU before the offset's subtractions (an inline taking floats is missing) and lays the frame out 0xC larger
-TGMessage *PhysicsObjectClass::VirtualSlot72( MultiplayerPlayer *player ) {
-	if ( !VirtualSlot79( player ) ) {
+// DRAFT: retail copies the game time through the FPU (fld/fstp) where ours uses integer moves; the rest is register choice (the object ID loaded into edi)
+TGMessage *PhysicsObjectClass::CreateUpdateMessage( MultiplayerPlayer *player ) {
+	if ( !IsUpdateDue( player ) ) {
 		return NULL;
 	}
-	UnknownClass6A8C50 *record;
-	if ( !unknown68.GetAt( player->playerID, record ) ) {
+	PlayerUpdateRecord *record;
+	if ( !updateRecords.GetAt( player->playerID, record ) ) {
 		return NULL;
 	}
 
@@ -1467,12 +1467,12 @@ TGMessage *PhysicsObjectClass::VirtualSlot72( MultiplayerPlayer *player ) {
 	bool everything = false;
 	bool positionDue = false;
 	bool notHost = false;
-	if ( now - record->unknown04 > 1.0f ) {
+	if ( now - record->lastFullUpdateTime > 1.0f ) {
 		everything = true;
 	}
-	if ( now - record->unknown24 > 1.0f ) {
+	if ( now - record->positionSentTime > 1.0f ) {
 		positionDue = true;
-		record->unknown24 = now;
+		record->positionSentTime = now;
 	}
 	if ( !g_kUtopiaModule.IsHost() ) {
 		notHost = true;
@@ -1485,39 +1485,43 @@ TGMessage *PhysicsObjectClass::VirtualSlot72( MultiplayerPlayer *player ) {
 	up = GetWorldUp();
 	float speed = GetVelocity().Length();
 
-	NiPoint3 offset( position.x - record->unknown10, position.y - record->unknown14, position.z - record->unknown18 );
+	// the position last sent whole
+	float lastX = record->sentPositionX;
+	float lastY = record->sentPositionY;
+	float lastZ = record->sentPositionZ;
+	NiPoint3 offset( position.x - lastX, position.y - lastY, position.z - lastZ );
 	char offsetX, offsetY, offsetZ;
 	unsigned short offsetLength;
-	stream.VirtualSlot41( offset.x, offset.y, offset.z, &offsetX, &offsetY, &offsetZ, &offsetLength );
+	stream.CompressVectorPackedLength( offset.x, offset.y, offset.z, &offsetX, &offsetY, &offsetZ, &offsetLength );
 	char forwardX, forwardY, forwardZ;
-	stream.VirtualSlot42( forward.x, forward.y, forward.z, &forwardX, &forwardY, &forwardZ );
+	stream.CompressUnitVector( forward.x, forward.y, forward.z, &forwardX, &forwardY, &forwardZ );
 	char upX, upY, upZ;
-	stream.VirtualSlot42( up.x, up.y, up.z, &upX, &upY, &upZ );
+	stream.CompressUnitVector( up.x, up.y, up.z, &upX, &upY, &upZ );
 
 	if ( positionDue ) {
 		flags = 1;
-		record->unknown10 = position.x;
-		record->unknown14 = position.y;
-		record->unknown18 = position.z;
-		record->unknown20 = 0;
-		record->unknown21 = 0;
-		record->unknown22 = 0;
-		record->unknown1C = 0.0f;
-	} else if ( offsetX != record->unknown20 || offsetY != record->unknown21 || offsetZ != record->unknown22 ||
-				offsetLength != record->unknown1C || everything ) {
-		record->unknown20 = offsetX;
-		record->unknown21 = offsetY;
-		record->unknown22 = offsetZ;
+		record->sentPositionX = position.x;
+		record->sentPositionY = position.y;
+		record->sentPositionZ = position.z;
+		record->sentOffsetX = 0;
+		record->sentOffsetY = 0;
+		record->sentOffsetZ = 0;
+		record->sentOffsetLength = 0.0f;
+	} else if ( offsetX != record->sentOffsetX || offsetY != record->sentOffsetY || offsetZ != record->sentOffsetZ ||
+				offsetLength != record->sentOffsetLength || everything ) {
+		record->sentOffsetX = offsetX;
+		record->sentOffsetY = offsetY;
+		record->sentOffsetZ = offsetZ;
 		flags = 2;
-		record->unknown1C = offsetLength;
+		record->sentOffsetLength = offsetLength;
 	}
-	if ( forwardX != record->unknown28 || forwardY != record->unknown29 || forwardZ != record->unknown2A || everything ) {
+	if ( forwardX != record->sentForwardX || forwardY != record->sentForwardY || forwardZ != record->sentForwardZ || everything ) {
 		flags |= 4;
 	}
-	if ( upX != record->unknown2B || upY != record->unknown2C || upZ != record->unknown2D || everything ) {
+	if ( upX != record->sentUpX || upY != record->sentUpY || upZ != record->sentUpZ || everything ) {
 		flags |= 8;
 	}
-	if ( speed != record->unknown0C || everything ) {
+	if ( speed != record->sentSpeed || everything ) {
 		flags |= 0x10;
 	}
 	if ( !notHost ) {
@@ -1527,7 +1531,7 @@ TGMessage *PhysicsObjectClass::VirtualSlot72( MultiplayerPlayer *player ) {
 		return NULL;
 	}
 	if ( everything || ( ( flags & 4 ) && ( flags & 8 ) && ( flags & 0x10 ) && ( flags & 3 ) ) ) {
-		record->unknown04 = now;
+		record->lastFullUpdateTime = now;
 	}
 
 	char buffer[1024];
@@ -1542,16 +1546,16 @@ TGMessage *PhysicsObjectClass::VirtualSlot72( MultiplayerPlayer *player ) {
 		stream.WriteFloat( position.z );
 	}
 	if ( flags & 2 ) {
-		stream.VirtualSlot36( offset.x, offset.y, offset.z, true );
+		stream.WriteVector( offset.x, offset.y, offset.z, true );
 	}
 	if ( flags & 4 ) {
-		stream.VirtualSlot34( forward.x, forward.y, forward.z );
+		stream.WriteUnitVector( forward.x, forward.y, forward.z );
 	}
 	if ( flags & 8 ) {
-		stream.VirtualSlot34( up.x, up.y, up.z );
+		stream.WriteUnitVector( up.x, up.y, up.z );
 	}
 	if ( flags & 0x10 ) {
-		stream.WriteShort( Unknown6D3A90( speed / 100.0f ) );
+		stream.WriteShort( PackLength( speed / 100.0f ) );
 	}
 
 	TGMessage *message = new TGMessage;
@@ -1562,9 +1566,9 @@ TGMessage *PhysicsObjectClass::VirtualSlot72( MultiplayerPlayer *player ) {
 
 /*
 ================
-PhysicsObjectClass::VirtualSlot73
+PhysicsObjectClass::ReadUpdateMessage
 
-Reads a state update VirtualSlot72 made into the object's NetworkAI; each
+Reads a state update CreateUpdateMessage made into the object's NetworkAI; each
 part only when it is newer than the last of its kind. A whole position
 restarts the dead reckoning from it; a packed offset moves it on. Without
 a position for a second, the position is extrapolated from the velocity
@@ -1573,7 +1577,7 @@ and the acceleration.
 */
 // FUNCTION: STBC 0x005a2bf0
 // PARKED: schedule: the PredictPosition time argument's fstp [esp] ranks 0x44000 in ours (height 26 + the float-store bonus) and goes before the accel copy; retail's order needs 0x34000, the same store without the bonus
-void PhysicsObjectClass::VirtualSlot73( TGMessage *message ) {
+void PhysicsObjectClass::ReadUpdateMessage( TGMessage *message ) {
 	NetworkAI *ai = NetworkAI::Cast( GetAI() );
 	if ( ai == NULL ) {
 		return;
@@ -1592,61 +1596,61 @@ void PhysicsObjectClass::VirtualSlot73( TGMessage *message ) {
 		x = stream.ReadFloat();
 		y = stream.ReadFloat();
 		z = stream.ReadFloat();
-		if ( time > unknown88 ) {
-			unknown90.x = x;
-			unknown90.y = y;
-			unknown90.z = z;
-			ai->position = unknown90;
+		if ( time > lastWholePositionTime ) {
+			netBasePosition.x = x;
+			netBasePosition.y = y;
+			netBasePosition.z = z;
+			ai->position = netBasePosition;
 			ai->stateTime = time;
-			unknown88 = time;
-			unknown78 = time;
-			unknown8C = 0.0f;
-			unknown9C.x = x;
-			unknown9C.y = y;
-			unknown9C.z = z;
+			lastWholePositionTime = time;
+			lastPositionTime = time;
+			lastExtrapolationTime = 0.0f;
+			netPosition.x = x;
+			netPosition.y = y;
+			netPosition.z = z;
 		}
 	}
-	if ( time - unknown88 > 1.0f && time - unknown8C > 1.0f && unknown78 > 0.0f ) {
+	if ( time - lastWholePositionTime > 1.0f && time - lastExtrapolationTime > 1.0f && lastPositionTime > 0.0f ) {
 		NiPoint3 velocity = GetVelocity();
 		NiPoint3 accel = acceleration;
-		unknown90 = PredictPosition( unknown9C, velocity, accel, time - unknown78 );
-		unknown9C = unknown90;
-		unknown8C = time;
+		netBasePosition = PredictPosition( netPosition, velocity, accel, time - lastPositionTime );
+		netPosition = netBasePosition;
+		lastExtrapolationTime = time;
 	}
 	if ( flags & 2 ) {
-		stream.VirtualSlot37( &x, &y, &z, true );
-		if ( time > unknown78 ) {
-			unknown9C.x = x + unknown9C.x;
-			unknown9C.y = y + unknown9C.y;
-			unknown9C.z = z + unknown9C.z;
-			NiPoint3 position = unknown90;
+		stream.ReadVector( &x, &y, &z, true );
+		if ( time > lastPositionTime ) {
+			netPosition.x = x + netPosition.x;
+			netPosition.y = y + netPosition.y;
+			netPosition.z = z + netPosition.z;
+			NiPoint3 position = netBasePosition;
 			position.x += x;
 			position.y += y;
 			position.z += z;
 			ai->position = position;
 			ai->stateTime = time;
-			unknown78 = time;
+			lastPositionTime = time;
 		}
 	}
 	if ( flags & 4 ) {
-		stream.VirtualSlot35( &x, &y, &z );
-		if ( time > unknown7C ) {
+		stream.ReadUnitVector( &x, &y, &z );
+		if ( time > lastForwardTime ) {
 			ai->direction = NiPoint3( x, y, z );
-			unknown7C = time;
+			lastForwardTime = time;
 		}
 	}
 	if ( flags & 8 ) {
-		stream.VirtualSlot35( &x, &y, &z );
-		if ( time > unknown80 ) {
+		stream.ReadUnitVector( &x, &y, &z );
+		if ( time > lastUpTime ) {
 			ai->up = NiPoint3( x, y, z );
-			unknown80 = time;
+			lastUpTime = time;
 		}
 	}
 	if ( flags & 0x10 ) {
-		float speed = Unknown6D3B30( stream.ReadShort() ) * 100.0f;
-		if ( time > unknown84 ) {
+		float speed = UnpackLength( stream.ReadShort() ) * 100.0f;
+		if ( time > lastSpeedTime ) {
 			ai->speed = speed;
-			unknown84 = time;
+			lastSpeedTime = time;
 		}
 	}
 }

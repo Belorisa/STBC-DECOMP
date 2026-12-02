@@ -5,9 +5,9 @@
 
 	The engineering power display: a pane of 0x4C bytes the "Bridge.PowerDisplay"
 	script fills with gauges. The vtable 0x8926AC is TGPane's 82 slots with
-	the destructor, the type, name and class handler slots and ReadFromStream
+	the destructor, the type, name and class handler slots and UnSerialize
 	overridden. The one display that exists is kept in a static (0x98B044):
-	the constructor and ReadFromStream set it, the destructor clears it, and
+	the constructor and UnSerialize set it, the destructor clears it, and
 	the SWIG wrapper EngPowerDisplay_GetPowerDisplay returns it.
 
 ===============================================================================
@@ -23,7 +23,7 @@ class TGObject;
 class TGStream;
 
 // GetObjType's value for an EngPowerDisplay (the type its Cast checks).
-#define ENGPOWERDISPLAY_TYPE		0x8108
+#define CT_ENG_POWER_DISPLAY		0x8108
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x0054fac0 ??_GEngPowerDisplay@@UAEPAXI@Z
@@ -40,9 +40,9 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0054fa10 ?GetObjType@EngPowerDisplay@@UAEHXZ
-	virtual int		GetObjType( void ) { return ENGPOWERDISPLAY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ENG_POWER_DISPLAY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x0054fa80 ?GetClassName@EngPowerDisplay@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "EngPowerDisplay"; }
 	// FUNCTION: STBC 0x0054fa90 ?GetSwigTypeName@EngPowerDisplay@@UAEPADXZ
@@ -81,7 +81,7 @@ EngPowerDisplay::IsTypeOf
 */
 // FUNCTION: STBC 0x0054fa20 ?IsTypeOf@EngPowerDisplay@@UAE_NH@Z
 inline bool EngPowerDisplay::IsTypeOf( int type ) {
-	if ( type == ENGPOWERDISPLAY_TYPE ) {
+	if ( type == CT_ENG_POWER_DISPLAY ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );

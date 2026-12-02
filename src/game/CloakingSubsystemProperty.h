@@ -19,7 +19,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type CloakingSubsystemProperty::Cast (0x680270) checks.
-#define CLOAKINGSUBSYSTEMPROPERTY_TYPE		0x813A
+#define CT_CLOAKING_SUBSYSTEM_PROPERTY		0x813A
 
 // FUNCTION: STBC 0x00680490 ??_GCloakingSubsystemProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -30,10 +30,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00680310 ?GetObjType@CloakingSubsystemProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return CLOAKINGSUBSYSTEMPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_CLOAKING_SUBSYSTEM_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00680360 ?GetClassName@CloakingSubsystemProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "CloakingSubsystemProperty"; }
 	// FUNCTION: STBC 0x00680370 ?GetSwigTypeName@CloakingSubsystemProperty@@UAEPADXZ
@@ -44,7 +44,7 @@ public:
 	// TGModelProperty
 	virtual void	WriteScript( TGStream *stream );
 	virtual void	WriteInit( TGStream *stream, char *variableName );
-	virtual void	VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent );
+	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
 
 	static CloakingSubsystemProperty *	Cast( TGModelProperty * );
@@ -64,7 +64,7 @@ CloakingSubsystemProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x00680320
 inline bool CloakingSubsystemProperty::IsTypeOf( int type ) {
-	if ( type == CLOAKINGSUBSYSTEMPROPERTY_TYPE ) {
+	if ( type == CT_CLOAKING_SUBSYSTEM_PROPERTY ) {
 		return true;
 	}
 	return PoweredSubsystemProperty::IsTypeOf( type );

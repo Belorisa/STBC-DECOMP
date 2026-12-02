@@ -13,7 +13,7 @@
 	"NiVertWeightsExtraData" with NiExtraData's as its base; CreateClone
 	allocates 0x1C bytes. The size at 0x08 is kept as the array's size plus
 	two, its size in a file (the count, then the weights). The names follow
-	the Gamebryo lineage (m_usVerts, m_pfWeights); SetData is invented.
+	the Gamebryo lineage (m_usVerts, m_pfWeights); SetWeights is DamageTool.exe's.
 
 ===============================================================================
 */
@@ -24,22 +24,22 @@
 #include "NiExtraData.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiVertWeightsExtraDataLoadRecord
-
-The record CreateObject hands the stream, under a vtable of its own
-(0x89A720). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x8103B0 ??_GNiVertWeightsExtraDataLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x8103D0 ??1NiVertWeightsExtraDataLoadRecord@@UAE@XZ
-class NiVertWeightsExtraDataLoadRecord : public NiExtraDataLoadRecord {
-};
-
 // FUNCTION: STBC 0x008106D0 ??_GNiVertWeightsExtraData@@UAEPAXI@Z
 class NiVertWeightsExtraData : public NiExtraData {
 public:
+	/*
+	================
+	NiVertWeightsExtraData::LinkRecord
+
+	The record CreateFromStream hands the stream, under a vtable of its own
+	(0x89A720). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x8103B0 ??_GLinkRecord@NiVertWeightsExtraData@@UAEPAXI@Z
+	// FUNCTION: STBC 0x8103D0 ??1LinkRecord@NiVertWeightsExtraData@@UAE@XZ
+	class LinkRecord : public NiExtraData::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x8106C0 ?GetRTTI@NiVertWeightsExtraData@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -62,11 +62,11 @@ public:
 	unsigned short			GetVertexCount() const { return vertexCount; }
 	float *					GetWeights() const { return weights; }
 	// copies the weights; no weights or no count clears them
-	void					SetData( unsigned short vertexCount_, float *weights_ );
+	void					SetWeights( unsigned short vertexCount_, float *weights_ );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

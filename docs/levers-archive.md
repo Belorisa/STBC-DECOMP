@@ -114,7 +114,13 @@ record only: workers and tools don't read this file. Each entry keeps its origin
   `--whatif own=+-N` gives an exact window to aim spellings at (PhaserProperty::Unknown686960). Free accessor sites
   still count in the "sites not yet visited" divisor, so removing them changes nested shares: keep the site count when
   trimming cost. A spelling chosen only to land in the window, where the family writes it otherwise, stays MATCH-PENDING
-  (PositionOrientationProperty::Unknown689530's `!( i % 2 )`).
+  (PositionOrientationProperty::CreateAxisLines's `!( i % 2 )`).
 - **Bound the spelling search with `c2trace --whatif own=+N` first:** CreateSurfaces needed its own cost in 533..568
   (below, operator='s share misses; above, SetAtGrow inlines), which picked the candidate spellings before any compile.
   The window only narrows the search: a spelling inside it still needs its own evidence.
+
+## superseded: 0x407DD0 is annotated as `~NiPointer<MetaVolume>` (Game's copy, beside its `??_E` 0x407D60) under the one-address-one-name ruling, and its users, DamageableObject::InitObject among them, match (from data.md)
+
+- **Seven EH vector-iterator calls pass 0x407DD0 as the element destructor** (a `~NiPointer` copy, from
+  NiTArray<NiPointer<T>> `??_G`, `??1` and SetAtGrow). Never annotate a per-type `??1NiPointer<T>` copy there: it
+  repins the referent and breaks matched users (DamageableObject::InitObject, ~MetaVolumePool).

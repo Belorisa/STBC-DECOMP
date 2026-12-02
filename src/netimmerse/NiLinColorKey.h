@@ -27,7 +27,7 @@ class NiLinColorKey : public NiColorKey {
 public:
 	// registers the class's loader once; every unit that includes this
 	// header calls it from a static initializer (0x7A70F0)
-	static int				Register();
+	static int				RegisterLoader();
 
 	// the LINKEY entries (names invented)
 	static NiColorKey *		Create( NiStream &stream );

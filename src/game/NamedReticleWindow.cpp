@@ -35,14 +35,14 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00511410 _$E498
-// FUNCTION: STBC 0x00511430 _$E497
+// FUNCTION: STBC 0x00511410 _$E499
+// FUNCTION: STBC 0x00511430 _$E498
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0050fdf0 _$E33
-// FUNCTION: STBC 0x0050fe00 _$E32
-// FUNCTION: STBC 0x0050fe10 _$E37
-// FUNCTION: STBC 0x0050fe20 _$E36
+// FUNCTION: STBC 0x0050fdf0 _$E40
+// FUNCTION: STBC 0x0050fe00 _$E39
+// FUNCTION: STBC 0x0050fe10 _$E44
+// FUNCTION: STBC 0x0050fe20 _$E43
 // FUNCTION: STBC 0x0050fe30 _$E48
 // FUNCTION: STBC 0x0050fe40 _$E47
 // FUNCTION: STBC 0x005102f0 _$E52
@@ -51,14 +51,14 @@
 // FUNCTION: STBC 0x00510840 _$E55
 // FUNCTION: STBC 0x00510850 _$E60
 // FUNCTION: STBC 0x00510860 _$E59
-// FUNCTION: STBC 0x00510b40 _$E184
-// FUNCTION: STBC 0x00510b50 _$E183
-// FUNCTION: STBC 0x00510c30 _$E126
-// FUNCTION: STBC 0x00510c40 _$E125
-// FUNCTION: STBC 0x00510c50 _$E139
-// FUNCTION: STBC 0x00510c60 _$E138
-// FUNCTION: STBC 0x00510c70 _$E189
-// FUNCTION: STBC 0x00510c80 _$E188
+// FUNCTION: STBC 0x00510b40 _$E82
+// FUNCTION: STBC 0x00510b50 _$E81
+// FUNCTION: STBC 0x00510c30 _$E89
+// FUNCTION: STBC 0x00510c40 _$E88
+// FUNCTION: STBC 0x00510c50 _$E102
+// FUNCTION: STBC 0x00510c60 _$E101
+// FUNCTION: STBC 0x00510c70 _$E107
+// FUNCTION: STBC 0x00510c80 _$E106
 // FUNCTION: STBC 0x00510c90 _$E194
 // FUNCTION: STBC 0x00510ca0 _$E193
 // FUNCTION: STBC 0x00510cb0 _$E198
@@ -71,14 +71,14 @@
 // FUNCTION: STBC 0x00510d20 _$E333
 // FUNCTION: STBC 0x00510d30 _$E338
 // FUNCTION: STBC 0x00510d40 _$E337
-// FUNCTION: STBC 0x00510d50 _$E84
-// FUNCTION: STBC 0x00510d60 _$E83
+// FUNCTION: STBC 0x00510d50 _$E112
+// FUNCTION: STBC 0x00510d60 _$E111
 // FUNCTION: STBC 0x00510d70 _$E271
 // FUNCTION: STBC 0x00510d80 _$E270
-// FUNCTION: STBC 0x00510d90 _$E278
-// FUNCTION: STBC 0x00510da0 _$E277
-// FUNCTION: STBC 0x00510db0 _$E282
-// FUNCTION: STBC 0x00510dc0 _$E281
+// FUNCTION: STBC 0x00510d90 _$E275
+// FUNCTION: STBC 0x00510da0 _$E274
+// FUNCTION: STBC 0x00510db0 _$E279
+// FUNCTION: STBC 0x00510dc0 _$E278
 // FUNCTION: STBC 0x00510dd0 _$E286
 // FUNCTION: STBC 0x00510de0 _$E285
 // FUNCTION: STBC 0x00510df0 _$E290
@@ -105,12 +105,12 @@
 // FUNCTION: STBC 0x00510f40 _$E373
 // FUNCTION: STBC 0x00510f50 _$E378
 // FUNCTION: STBC 0x00510f60 _$E377
-// FUNCTION: STBC 0x00510f70 _$E89
-// FUNCTION: STBC 0x00510f80 _$E88
+// FUNCTION: STBC 0x00510f70 _$E117
+// FUNCTION: STBC 0x00510f80 _$E116
 // FUNCTION: STBC 0x00510f90 _$E382
 // FUNCTION: STBC 0x00510fa0 _$E381
-// FUNCTION: STBC 0x00510fb0 _$E94
-// FUNCTION: STBC 0x00510fc0 _$E93
+// FUNCTION: STBC 0x00510fb0 _$E122
+// FUNCTION: STBC 0x00510fc0 _$E121
 // FUNCTION: STBC 0x00510fd0 _$E386
 // FUNCTION: STBC 0x00510fe0 _$E385
 // FUNCTION: STBC 0x00510ff0 _$E390
@@ -119,42 +119,42 @@
 // FUNCTION: STBC 0x00511020 _$E393
 // FUNCTION: STBC 0x00511030 _$E398
 // FUNCTION: STBC 0x00511040 _$E397
-// FUNCTION: STBC 0x00511050 _$E103
-// FUNCTION: STBC 0x00511060 _$E102
+// FUNCTION: STBC 0x00511050 _$E131
+// FUNCTION: STBC 0x00511060 _$E130
 // FUNCTION: STBC 0x00511070 _$E402
 // FUNCTION: STBC 0x00511080 _$E401
 // FUNCTION: STBC 0x00511090 _$E406
 // FUNCTION: STBC 0x005110a0 _$E405
 // FUNCTION: STBC 0x005110b0 _$E410
 // FUNCTION: STBC 0x005110c0 _$E409
-// FUNCTION: STBC 0x005110d0 _$E109
-// FUNCTION: STBC 0x005110e0 _$E108
-// FUNCTION: STBC 0x005110f0 _$E114
-// FUNCTION: STBC 0x00511100 _$E113
-// FUNCTION: STBC 0x00511110 _$E144
-// FUNCTION: STBC 0x00511120 _$E143
+// FUNCTION: STBC 0x005110d0 _$E137
+// FUNCTION: STBC 0x005110e0 _$E136
+// FUNCTION: STBC 0x005110f0 _$E142
+// FUNCTION: STBC 0x00511100 _$E141
+// FUNCTION: STBC 0x00511110 _$E152
+// FUNCTION: STBC 0x00511120 _$E151
 // FUNCTION: STBC 0x00511130 _$E414
 // FUNCTION: STBC 0x00511140 _$E413
-// FUNCTION: STBC 0x00511150 _$E149
-// FUNCTION: STBC 0x00511160 _$E148
+// FUNCTION: STBC 0x00511150 _$E157
+// FUNCTION: STBC 0x00511160 _$E156
 // FUNCTION: STBC 0x00511170 _$E418
 // FUNCTION: STBC 0x00511180 _$E417
 // FUNCTION: STBC 0x00511190 _$E422
 // FUNCTION: STBC 0x005111a0 _$E421
-// FUNCTION: STBC 0x005111b0 _$E154
-// FUNCTION: STBC 0x005111c0 _$E153
+// FUNCTION: STBC 0x005111b0 _$E162
+// FUNCTION: STBC 0x005111c0 _$E161
 // FUNCTION: STBC 0x005111d0 _$E426
 // FUNCTION: STBC 0x005111e0 _$E425
-// FUNCTION: STBC 0x005111f0 _$E119
-// FUNCTION: STBC 0x00511200 _$E118
+// FUNCTION: STBC 0x005111f0 _$E147
+// FUNCTION: STBC 0x00511200 _$E146
 // FUNCTION: STBC 0x00511210 _$E430
 // FUNCTION: STBC 0x00511220 _$E429
 // FUNCTION: STBC 0x00511230 _$E434
 // FUNCTION: STBC 0x00511240 _$E433
-// FUNCTION: STBC 0x00511250 _$E159
-// FUNCTION: STBC 0x00511260 _$E158
-// FUNCTION: STBC 0x00511270 _$E164
-// FUNCTION: STBC 0x00511280 _$E163
+// FUNCTION: STBC 0x00511250 _$E167
+// FUNCTION: STBC 0x00511260 _$E166
+// FUNCTION: STBC 0x00511270 _$E172
+// FUNCTION: STBC 0x00511280 _$E171
 // FUNCTION: STBC 0x00511290 _$E438
 // FUNCTION: STBC 0x005112a0 _$E437
 // FUNCTION: STBC 0x005112b0 _$E442
@@ -171,14 +171,14 @@
 // FUNCTION: STBC 0x00511360 _$E461
 // FUNCTION: STBC 0x00511370 _$E466
 // FUNCTION: STBC 0x00511380 _$E465
-// FUNCTION: STBC 0x00511390 _$E169
-// FUNCTION: STBC 0x005113a0 _$E168
+// FUNCTION: STBC 0x00511390 _$E177
+// FUNCTION: STBC 0x005113a0 _$E176
 // FUNCTION: STBC 0x005113b0 _$E470
 // FUNCTION: STBC 0x005113c0 _$E469
-// FUNCTION: STBC 0x005113d0 _$E174
-// FUNCTION: STBC 0x005113e0 _$E173
-// FUNCTION: STBC 0x005113f0 _$E179
-// FUNCTION: STBC 0x00511400 _$E178
+// FUNCTION: STBC 0x005113d0 _$E182
+// FUNCTION: STBC 0x005113e0 _$E181
+// FUNCTION: STBC 0x005113f0 _$E187
+// FUNCTION: STBC 0x00511400 _$E186
 // FUNCTION: STBC 0x00511470 _$E474
 // FUNCTION: STBC 0x00511480 _$E473
 // FUNCTION: STBC 0x00511490 _$E479
@@ -229,8 +229,8 @@ follows ship identification, group and name changes.
 */
 // FUNCTION: STBC 0x0050fea0
 NamedReticleWindow::NamedReticleWindow( void ) {
-	unknown7C = new TGPane( 1.0f, 1.0f );
-	unknown7C->AddChild( new TGParagraph( "", 1.0f, NULL, "", 0.0f, TGPF_READ_ONLY ), 0.0f, 0.0f, false );
+	namePane = new TGPane( 1.0f, 1.0f );
+	namePane->AddChild( new TGParagraph( "", 1.0f, NULL, "", 0.0f, TGPF_READ_ONLY ), 0.0f, 0.0f, false );
 
 	float pixelHeight = 1.0f / g_kIconManager.GetScreenHeight();
 	char *lcarsGroup = GraphicsModeInfo::GetCurrentMode()->GetLcarsString();
@@ -239,16 +239,16 @@ NamedReticleWindow::NamedReticleWindow( void ) {
 	color.a = 0.5f;
 	TGIcon *bar = new TGIcon( lcarsGroup, RETICLE_BAR_ICON, &color );
 	bar->Resize( 0.0f, pixelHeight * RETICLE_BAR_PIXELS, false );
-	unknown7C->AddChild( bar, 0.0f, 0.0f, false );
+	namePane->AddChild( bar, 0.0f, 0.0f, false );
 
 	color = g_pConditionColors[1];
 	color.a = 0.5f;
 	bar = new TGIcon( lcarsGroup, RETICLE_BAR_ICON, &color );
 	bar->Resize( 0.0f, pixelHeight * RETICLE_BAR_PIXELS, false );
-	unknown7C->AddChild( bar, 0.0f, 0.0f, false );
+	namePane->AddChild( bar, 0.0f, 0.0f, false );
 
-	unknown7C->AddChild( new TGIcon( lcarsGroup, RETICLE_FRAME_ICON ) );
-	PrependChild( unknown7C );
+	namePane->AddChild( new TGIcon( lcarsGroup, RETICLE_FRAME_ICON ) );
+	PrependChild( namePane );
 
 	g_kEventManager.AddBroadcastMethodHandler( ET_SENSORS_SHIP_IDENTIFIED, this, "NamedReticleWindow::HandleShipIdentified" );
 	g_kEventManager.AddBroadcastMethodHandler( ET_OBJECT_GROUP_CHANGED, this, "NamedReticleWindow::HandleObjectGroupChanged" );
@@ -262,7 +262,7 @@ NamedReticleWindow::GetObjType
 */
 // FUNCTION: STBC 0x005101c0
 int NamedReticleWindow::GetObjType( void ) {
-	return NAMEDRETICLEWINDOW_TYPE;
+	return CT_NAMED_RETICLE_WINDOW;
 }
 
 /*
@@ -328,14 +328,14 @@ void NamedReticleWindow::RegisterHandlers( void ) {
 
 /*
 ================
-NamedReticleWindow::VirtualSlot82
+NamedReticleWindow::UpdateReticle
 
 Hides the reticle when its object is gone, or is outside the rendered set
 while the map is not zoomed; places it otherwise.
 ================
 */
 // FUNCTION: STBC 0x00510360
-void NamedReticleWindow::VirtualSlot82( float time ) {
+void NamedReticleWindow::UpdateReticle( float time ) {
 	if ( targetID == 0 ) {
 		return;
 	}
@@ -349,25 +349,25 @@ void NamedReticleWindow::VirtualSlot82( float time ) {
 		SetNotVisible();
 		return;
 	}
-	Unknown5103D0( object );
+	PlaceWithName( object );
 }
 
 /*
 ================
-NamedReticleWindow::Unknown5103D0
+NamedReticleWindow::PlaceWithName
 
 Places the reticle on the object, then its name and bars.
 ================
 */
 // FUNCTION: STBC 0x005103d0
-void NamedReticleWindow::Unknown5103D0( ObjectClass *object ) {
-	Unknown515310( object );
-	Unknown5103F0( object );
+void NamedReticleWindow::PlaceWithName( ObjectClass *object ) {
+	PlaceOnObject( object );
+	LayOutName( object );
 }
 
 /*
 ================
-NamedReticleWindow::Unknown5103F0
+NamedReticleWindow::LayOutName
 
 Lays the name, the condition bars and the frame out around the reticle.
 While the target arrow shows, the name goes beside the arrow (to the right
@@ -379,18 +379,18 @@ name alone sits above the reticle. The frame covers the name.
 */
 // FUNCTION: STBC 0x005103f0
 // PARKED: the hull's condition is copied through fld/fstp as retail's (GetConditionPercentage's copy level), but the hull pointer and the rectangle loads take other registers (edx/eax swapped); in the unarrowed branch the empty bar's x adds a bar x kept in the name height's slot (-0xC) where ours keeps it in -0x8; the reticle rectangle is read through its fields, as retail's evaluation order needs
-void NamedReticleWindow::Unknown5103F0( ObjectClass *object ) {
-	TGParagraph *name = (TGParagraph *)unknown7C->GetNthChild( 0 );
-	TGIcon *fullBar = (TGIcon *)unknown7C->GetNthChild( 1 );
-	TGIcon *emptyBar = (TGIcon *)unknown7C->GetNthChild( 2 );
-	TGIcon *frame = (TGIcon *)unknown7C->GetNthChild( 3 );
+void NamedReticleWindow::LayOutName( ObjectClass *object ) {
+	TGParagraph *name = (TGParagraph *)namePane->GetNthChild( 0 );
+	TGIcon *fullBar = (TGIcon *)namePane->GetNthChild( 1 );
+	TGIcon *emptyBar = (TGIcon *)namePane->GetNthChild( 2 );
+	TGIcon *frame = (TGIcon *)namePane->GetNthChild( 3 );
 	float pixelHeight = 1.0f / g_kIconManager.GetScreenHeight();
 	float nameWidth = name->GetWidth();
 	float nameHeight = name->GetHeight();
 
 	bool isShip;
 	float condition;
-	if ( object->IsTypeOf( SHIPCLASS_TYPE ) ) {
+	if ( object->IsTypeOf( CT_SHIP ) ) {
 		isShip = true;
 		condition = ShipClass::Cast( object )->GetHull()->GetConditionPercentage();
 	} else {
@@ -407,12 +407,12 @@ void NamedReticleWindow::Unknown5103F0( ObjectClass *object ) {
 		switch ( targetArrow->GetIconNum() ) {
 		case 0:
 		case 3:
-			barX = nameX = pixelWidth * RETICLE_TEXT_GAP + unknown6C.width + unknown6C.left;
-			nameY = unknown6C.top;
+			barX = nameX = pixelWidth * RETICLE_TEXT_GAP + reticleRect.width + reticleRect.left;
+			nameY = reticleRect.top;
 			break;
 		case 5:
-			barX = nameX = pixelWidth * RETICLE_TEXT_GAP + unknown6C.width + unknown6C.left;
-			nameY = unknown6C.top;
+			barX = nameX = pixelWidth * RETICLE_TEXT_GAP + reticleRect.width + reticleRect.left;
+			nameY = reticleRect.top;
 			if ( isShip ) {
 				nameY -= pixelHeight * RETICLE_NAME_RAISE;
 			}
@@ -420,15 +420,15 @@ void NamedReticleWindow::Unknown5103F0( ObjectClass *object ) {
 		case 1:
 		case 2:
 		case 4:
-			nameX = unknown6C.left - nameWidth - pixelWidth * RETICLE_TEXT_GAP;
-			nameY = unknown6C.top;
-			barX = unknown6C.left - pixelWidth * RETICLE_BAR_OFFSET;
+			nameX = reticleRect.left - nameWidth - pixelWidth * RETICLE_TEXT_GAP;
+			nameY = reticleRect.top;
+			barX = reticleRect.left - pixelWidth * RETICLE_BAR_OFFSET;
 			break;
 		case 6:
 		case 7:
-			nameX = unknown6C.left - nameWidth - pixelWidth * RETICLE_TEXT_GAP;
-			nameY = unknown6C.top;
-			barX = unknown6C.left - pixelWidth * RETICLE_BAR_OFFSET;
+			nameX = reticleRect.left - nameWidth - pixelWidth * RETICLE_TEXT_GAP;
+			nameY = reticleRect.top;
+			barX = reticleRect.left - pixelWidth * RETICLE_BAR_OFFSET;
 			if ( isShip ) {
 				nameY -= pixelHeight * RETICLE_NAME_RAISE;
 			}
@@ -450,19 +450,19 @@ void NamedReticleWindow::Unknown5103F0( ObjectClass *object ) {
 		name->Layout();
 	} else if ( isShip ) {
 		float barWidth = 1.0f / g_kIconManager.GetScreenWidth() * RETICLE_BAR_WIDTH;
-		float barX = ( unknown6C.width - barWidth ) * 0.5f;
+		float barX = ( reticleRect.width - barWidth ) * 0.5f;
 		float fullWidth = barWidth * condition;
 		fullBar->SetVisible();
 		float barHeight = pixelHeight * RETICLE_BAR_PIXELS;
 		fullBar->Resize( fullWidth, barHeight );
 		float barGap = pixelHeight * RETICLE_BAR_GAP;
-		fullBar->SetPosition( barX + unknown6C.left, unknown6C.top - barGap );
+		fullBar->SetPosition( barX + reticleRect.left, reticleRect.top - barGap );
 		emptyBar->SetVisible();
 		emptyBar->Resize( barWidth - fullWidth, barHeight );
-		emptyBar->SetPosition( fullWidth + barX + unknown6C.left, unknown6C.top - barGap );
-		name->SetPosition( ( unknown6C.width - nameWidth ) * 0.5f + unknown6C.left, unknown6C.top - nameHeight - pixelHeight * RETICLE_NAME_RAISE );
+		emptyBar->SetPosition( fullWidth + barX + reticleRect.left, reticleRect.top - barGap );
+		name->SetPosition( ( reticleRect.width - nameWidth ) * 0.5f + reticleRect.left, reticleRect.top - nameHeight - pixelHeight * RETICLE_NAME_RAISE );
 	} else {
-		name->SetPosition( ( unknown6C.width - nameWidth ) * 0.5f + unknown6C.left, unknown6C.top - nameHeight );
+		name->SetPosition( ( reticleRect.width - nameWidth ) * 0.5f + reticleRect.left, reticleRect.top - nameHeight );
 		name->RecalcBounds();
 		fullBar->SetNotVisible();
 		emptyBar->SetNotVisible();
@@ -481,7 +481,7 @@ sensors have not identified it.
 */
 // FUNCTION: STBC 0x00510870
 void NamedReticleWindow::SetTargetID( long id ) {
-	TGParagraph *name = (TGParagraph *)unknown7C->GetNthChild( 0 );
+	TGParagraph *name = (TGParagraph *)namePane->GetNthChild( 0 );
 	ObjectClass *oldTarget = ObjectClass::GetObjectByID( NULL, id );
 	if ( oldTarget != NULL ) {
 		g_kEventManager.RemoveBroadcastHandler( ET_SENSORS_SHIP_IDENTIFIED, this, "NamedReticleWindow::HandleShipIdentified", oldTarget );
@@ -490,7 +490,7 @@ void NamedReticleWindow::SetTargetID( long id ) {
 
 	ObjectClass *object = ObjectClass::GetObjectByID( NULL, id );
 	if ( object != NULL ) {
-		VirtualSlot85();
+		UpdateNameColor();
 
 		bool known = true;
 		if ( Game::GetCurrentGame() != NULL ) {
@@ -513,19 +513,19 @@ void NamedReticleWindow::SetTargetID( long id ) {
 
 /*
 ================
-NamedReticleWindow::VirtualSlot84
+NamedReticleWindow::RecalcTextBounds
 
 Passes the call to the reticles among the children, and lays the name out.
 ================
 */
 // FUNCTION: STBC 0x00510980
-void NamedReticleWindow::VirtualSlot84( void ) {
-	TGParagraph *name = (TGParagraph *)unknown7C->GetNthChild( 0 );
+void NamedReticleWindow::RecalcTextBounds( void ) {
+	TGParagraph *name = (TGParagraph *)namePane->GetNthChild( 0 );
 	NiTListIterator pos = children.GetHeadPos();
 	while ( pos != NULL ) {
 		TGUIObject *child = children.GetNext( pos );
-		if ( child->IsTypeOf( RETICLEWINDOW_TYPE ) ) {
-			( (ReticleWindow *)child )->VirtualSlot84();
+		if ( child->IsTypeOf( CT_RETICLE_WINDOW ) ) {
+			( (ReticleWindow *)child )->RecalcTextBounds();
 		}
 	}
 	name->RecalcBounds( false );
@@ -544,7 +544,7 @@ void NamedReticleWindow::HandleShipIdentified( TGObjPtrEvent *event ) {
 	ObjectClass *object = ObjectClass::Cast( event->GetObjPtr() );
 	ObjectClass *target = ObjectClass::GetObjectByID( NULL, targetID );
 	if ( object == target && object != NULL ) {
-		TGParagraph *name = TGParagraph::Cast( unknown7C->GetNthChild( 0 ) );
+		TGParagraph *name = TGParagraph::Cast( namePane->GetNthChild( 0 ) );
 		if ( name != NULL ) {
 			name->SetString( &target->GetDisplayName(), false );
 			name->RecalcBounds( true );
@@ -565,7 +565,7 @@ void NamedReticleWindow::HandleNameChange( TGEvent *event ) {
 	ObjectClass *object = ObjectClass::Cast( event->GetDestination() );
 	ObjectClass *target = ObjectClass::GetObjectByID( NULL, targetID );
 	if ( object == target && object != NULL ) {
-		TGParagraph *name = TGParagraph::Cast( unknown7C->GetNthChild( 0 ) );
+		TGParagraph *name = TGParagraph::Cast( namePane->GetNthChild( 0 ) );
 		if ( name != NULL ) {
 			name->SetString( &target->GetDisplayName(), false );
 			name->RecalcBounds( true );
@@ -575,29 +575,29 @@ void NamedReticleWindow::HandleNameChange( TGEvent *event ) {
 
 /*
 ================
-NamedReticleWindow::WriteToStream
+NamedReticleWindow::Serialize
 ================
 */
 // FUNCTION: STBC 0x00510ac0
-bool NamedReticleWindow::WriteToStream( TGStream *stream ) {
-	if ( !ReticleWindow::WriteToStream( stream ) ) {
+bool NamedReticleWindow::Serialize( TGStream *stream ) {
+	if ( !ReticleWindow::Serialize( stream ) ) {
 		return false;
 	}
-	stream->WriteID( unknown7C != NULL ? unknown7C->GetObjID() : 0 );
+	stream->WriteID( namePane != NULL ? namePane->GetObjID() : 0 );
 	return true;
 }
 
 /*
 ================
-NamedReticleWindow::ReadFromStream
+NamedReticleWindow::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00510b10
-bool NamedReticleWindow::ReadFromStream( TGStream *stream ) {
-	if ( !ReticleWindow::ReadFromStream( stream ) ) {
+bool NamedReticleWindow::UnSerialize( TGStream *stream ) {
+	if ( !ReticleWindow::UnSerialize( stream ) ) {
 		return false;
 	}
-	unknown7C = (TGPane *)stream->ReadID();
+	namePane = (TGPane *)stream->ReadID();
 	return true;
 }
 
@@ -611,7 +611,7 @@ bool NamedReticleWindow::FixUpPointers( void ) {
 	if ( !ReticleWindow::FixUpPointers() ) {
 		return false;
 	}
-	if ( unknown7C != NULL && GetTGObjectPtr( (long)unknown7C ) == NULL ) {
+	if ( namePane != NULL && GetTGObjectPtr( (long)namePane ) == NULL ) {
 		return false;
 	}
 	return true;
@@ -625,21 +625,21 @@ NamedReticleWindow::PostFixUp
 // FUNCTION: STBC 0x00510b90
 void NamedReticleWindow::PostFixUp( void ) {
 	ReticleWindow::PostFixUp();
-	unknown7C = ( unknown7C != NULL ) ? (TGPane *)GetTGObjectPtr( (long)unknown7C ) : NULL;
+	namePane = ( namePane != NULL ) ? (TGPane *)GetTGObjectPtr( (long)namePane ) : NULL;
 }
 
 /*
 ================
-NamedReticleWindow::VirtualSlot85
+NamedReticleWindow::UpdateNameColor
 
 Colours the name with the object's affiliation.
 ================
 */
 // FUNCTION: STBC 0x00510bc0
-void NamedReticleWindow::VirtualSlot85( void ) {
+void NamedReticleWindow::UpdateNameColor( void ) {
 	ObjectClass *object = ObjectClass::GetObjectByID( NULL, targetID );
 	if ( object != NULL ) {
-		TGParagraph *name = (TGParagraph *)unknown7C->GetNthChild( 0 );
+		TGParagraph *name = (TGParagraph *)namePane->GetNthChild( 0 );
 		NiColorA color = *object->GetAffiliationColor();
 		name->SetColor( &color );
 	}
@@ -654,6 +654,6 @@ The object's group changed: the affiliation colour again.
 */
 // FUNCTION: STBC 0x00510c20
 void NamedReticleWindow::HandleObjectGroupChanged( TGEvent *event ) {
-	VirtualSlot85();
+	UpdateNameColor();
 }
 

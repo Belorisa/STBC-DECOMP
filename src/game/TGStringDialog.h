@@ -53,8 +53,8 @@ public:
 	// FUNCTION: STBC 0x00726240 ?GetObjType@TGStringDialog@@UAEHXZ
 	virtual int		GetObjType( void ) { return TGSTRINGDIALOG_TYPE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x007262d0 ?GetClassName@TGStringDialog@@UAEPADXZ
@@ -100,7 +100,7 @@ public:
 
 protected:
 	TGParagraph *	paragraph;				// 0x60 holds the string (invented name)
-	TGEventHandlerObject *	unknown64;		// 0x64 the dialog itself when none is given; an ID between ReadFromStream and PostFixUp
+	TGEventHandlerObject *	unknown64;		// 0x64 the dialog itself when none is given; an ID between UnSerialize and PostFixUp
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };

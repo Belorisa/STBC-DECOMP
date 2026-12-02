@@ -46,7 +46,7 @@ class TGStream;
 class TGString;
 
 // GetObjType's value for a TacticalControlWindow (the type its Cast checks).
-#define TACTICALCONTROLWINDOW_TYPE	0x8112
+#define CT_TACTICAL_CONTROL_WINDOW	0x8112
 
 // The event the radar toggle button sends (the App constant).
 #define ET_RADAR_TOGGLE_CLICKED		0x80009F
@@ -72,8 +72,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -89,10 +89,11 @@ public:
 	virtual void	SetNotVisible( bool layout = true );
 
 	// TGPane
-	// The two slots this class adds after TGPane's 82; neither is reconstructed
-	// yet. Slot 83 refreshes the radar, weapons and target displays.
-	virtual void	VirtualSlot82( void );
-	virtual void	VirtualSlot83( void );
+	// The two slots this class adds after TGPane's 82: slot 82 runs the script
+	// TacticalControlHandlers.Initialize (named after it), slot 83 refreshes the
+	// radar, weapons and target displays each frame (name invented).
+	virtual void	Initialize( void );
+	virtual void	Update( void );
 
 	static void		RegisterHandlerNames( void );		// invented name
 	static void		RegisterHandlers( void );			// invented name
@@ -131,22 +132,24 @@ public:
 	static TacticalControlWindow *	tacticalControlWindow;		// set by the constructor (0x509750), cleared by the destructor; invented name
 
 	// Sets one of the 8 by 8 flags of the table at 0x4C (0x509C70), or clears all of them
-	// for a row of -1 (invented names).
-	void			SetUnknown4C( int row, int column, bool value );
-	// The same for the table at 0x8C (0x509CA0).
-	void			SetUnknown8C( int row, int column, bool value );
+	// for a row of -1: WeaponsDisplay sets a weapon's flag, by kind (phasers 0, pulse
+	// weapons 1) and index, when it can hit the target (invented names).
+	void			SetWeaponCanHit( int row, int column, bool value );
+	// The same for the table at 0x8C (0x509CA0): the weapon can fire (invented name).
+	void			SetWeaponCanFire( int row, int column, bool value );
 	// The mouse's pick of the target (0x509CE0): the cursor over a target picks the point the player's
 	// ship aims at.
-	void			Unknown509CE0( ShipClass *player, ObjectClass *target );
+	void			UpdateMousePick( ShipClass *player, ObjectClass *target );	// name invented
 
 protected:
 	void			HandleRadarToggle( TGEvent *event );		// registered under its name (0x509B20)
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 
-	bool			unknown4C[8][8];		// 0x4C set one at a time by 0x509C70; all cleared by index -1
-	bool			unknown8C[8][8];		// 0x8C set one at a time by 0x509CA0; all cleared by index -1
-	bool			unknownCC;				// 0xCC cleared by the constructor
+	// a weapon in both tables gives the target cursor (names invented)
+	bool			weaponCanHit[8][8];		// 0x4C set one at a time by 0x509C70; all cleared by index -1
+	bool			weaponCanFire[8][8];	// 0x8C set one at a time by 0x509CA0; all cleared by index -1
+	bool			targetCursorShown;		// 0xCC the target cursor is shown (name invented)
 	bool			ignoreNextMouseKeyEvent;	// 0xCD (the SWIG IgnoreNextMouseKeyEvent)
 	ShipDisplay *	shipDisplay;			// 0xD0
 	ShipDisplay *	enemyShipDisplay;		// 0xD4

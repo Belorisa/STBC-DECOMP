@@ -16,8 +16,8 @@
 
 // The unit's static initialisers and exit-time registrations (<iostream> and header statics).
 
-// FUNCTION: STBC 0x00707fd0 _$E215
-// FUNCTION: STBC 0x00707ff0 _$E214
+// FUNCTION: STBC 0x00707fd0 _$E138
+// FUNCTION: STBC 0x00707ff0 _$E137
 #include "NiAVObject.h"
 #include "NiDynamicEffect.h"
 #include "NiExtraData.h"
@@ -43,12 +43,12 @@
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007077b0 _$E52
-// FUNCTION: STBC 0x007077c0 _$E51
-// FUNCTION: STBC 0x007077d0 _$E141
-// FUNCTION: STBC 0x007077e0 _$E140
-// FUNCTION: STBC 0x007077f0 _$E154
-// FUNCTION: STBC 0x00707800 _$E153
+// FUNCTION: STBC 0x007077b0 _$E59
+// FUNCTION: STBC 0x007077c0 _$E58
+// FUNCTION: STBC 0x007077d0 _$E109
+// FUNCTION: STBC 0x007077e0 _$E108
+// FUNCTION: STBC 0x007077f0 _$E122
+// FUNCTION: STBC 0x00707800 _$E121
 // FUNCTION: STBC 0x00707810 _$E63
 // FUNCTION: STBC 0x00707820 _$E62
 // FUNCTION: STBC 0x00707830 _$E67
@@ -57,14 +57,14 @@
 // FUNCTION: STBC 0x00707860 _$E70
 // FUNCTION: STBC 0x00707870 _$E75
 // FUNCTION: STBC 0x00707880 _$E74
-// FUNCTION: STBC 0x00707890 _$E174
-// FUNCTION: STBC 0x007078a0 _$E173
-// FUNCTION: STBC 0x007078b0 _$E199
-// FUNCTION: STBC 0x007078c0 _$E198
-// FUNCTION: STBC 0x007078d0 _$E204
-// FUNCTION: STBC 0x007078e0 _$E203
-// FUNCTION: STBC 0x007078f0 _$E208
-// FUNCTION: STBC 0x00707900 _$E207
+// FUNCTION: STBC 0x00707890 _$E131
+// FUNCTION: STBC 0x007078a0 _$E130
+// FUNCTION: STBC 0x007078b0 _$E97
+// FUNCTION: STBC 0x007078c0 _$E96
+// FUNCTION: STBC 0x007078d0 _$E102
+// FUNCTION: STBC 0x007078e0 _$E101
+// FUNCTION: STBC 0x007078f0 _$E126
+// FUNCTION: STBC 0x00707900 _$E125
 
 /*
 ================
@@ -161,13 +161,13 @@ TGPhoneme *TGPhoneme::Clone( void ) {
 
 /*
 ================
-TGPhoneme::WriteToStream
+TGPhoneme::Serialize
 
 Each entry after a true; a false ends the list.
 ================
 */
 // FUNCTION: STBC 0x00707b80
-bool TGPhoneme::WriteToStream( TGStream *stream ) {
+bool TGPhoneme::Serialize( TGStream *stream ) {
 	char buffer[256];
 
 	NiTListIterator pos = entries.GetHeadPos();
@@ -177,8 +177,8 @@ bool TGPhoneme::WriteToStream( TGStream *stream ) {
 			stream->WriteBool( true );
 			sprintf( buffer, "Saving Phoneme %s on %s\n", entry->overlay, entry->controller );
 			TGObject::Log( buffer );
-			stream->VirtualSlot11( entry->controller );
-			stream->VirtualSlot11( entry->overlay );
+			stream->WriteAllocatedString( entry->controller );
+			stream->WriteAllocatedString( entry->overlay );
 			stream->WriteFloat( entry->time );
 			stream->WriteFloat( entry->unknown0C );
 		}
@@ -189,18 +189,18 @@ bool TGPhoneme::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGPhoneme::ReadFromStream
+TGPhoneme::UnSerialize
 
 The names the stream hands out are copied by AddEntry and never freed.
 ================
 */
 // FUNCTION: STBC 0x00707c20
-bool TGPhoneme::ReadFromStream( TGStream *stream ) {
+bool TGPhoneme::UnSerialize( TGStream *stream ) {
 	char buffer[256];
 
 	while ( stream->ReadBool() ) {
-		char *controller = stream->VirtualSlot10( -1 );
-		char *overlay = stream->VirtualSlot10( -1 );
+		char *controller = stream->ReadAllocatedString( -1 );
+		char *overlay = stream->ReadAllocatedString( -1 );
 		float time = stream->ReadFloat();
 		float unknown = stream->ReadFloat();
 		sprintf( buffer, "Loading Phoneme %s on %s\n", controller, overlay );

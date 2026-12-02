@@ -15,25 +15,25 @@
 #include "NiTriBasedGeom.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007e5d50 _$E30
+// FUNCTION: STBC 0x007e5d50 _$E37
 // FUNCTION: STBC 0x007e5d60 _$E41
 // FUNCTION: STBC 0x007e5d70 _$E45
 // FUNCTION: STBC 0x007e5de0 _$E49
 // FUNCTION: STBC 0x007e5f30 _$E53
-// FUNCTION: STBC 0x007e60b0 _$E77
-// FUNCTION: STBC 0x007e6510 _$E177
-// FUNCTION: STBC 0x007e6650 _$E194
-// FUNCTION: STBC 0x007e6770 _$E119
-// FUNCTION: STBC 0x007e6780 _$E132
-// FUNCTION: STBC 0x007e6790 _$E182
+// FUNCTION: STBC 0x007e60b0 _$E122
+// FUNCTION: STBC 0x007e6510 _$E75
+// FUNCTION: STBC 0x007e6650 _$E97
+// FUNCTION: STBC 0x007e6770 _$E104
+// FUNCTION: STBC 0x007e6780 _$E117
+// FUNCTION: STBC 0x007e6790 _$E80
 // FUNCTION: STBC 0x007e67c0 _$E199
-// FUNCTION: STBC 0x007e67f0 _$E186
+// FUNCTION: STBC 0x007e67f0 _$E84
 // FUNCTION: STBC 0x007e6800 _$E203
 // FUNCTION: STBC 0x007e6850 _$E210
-// FUNCTION: STBC 0x007e6860 _$E232
+// FUNCTION: STBC 0x007e6860 _$E229
 // FUNCTION: STBC 0x007e6870 _$E218
-// FUNCTION: STBC 0x007e6880 _$E225
-// FUNCTION: STBC 0x007e6890 _$E236
+// FUNCTION: STBC 0x007e6880 _$E222
+// FUNCTION: STBC 0x007e6890 _$E233
 // FUNCTION: STBC 0x007e68a0 _$E240
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
@@ -50,10 +50,10 @@ const NiRTTI NiNode::rtti( "NiNode", &NiAVObject::rtti );
 
 /*
 ================
-NiNode::Register
+NiNode::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7E3670 ?Register@NiNode@@SAHXZ
+// FUNCTION: STBC 0x7E3670 ?RegisterLoader@NiNode@@SAHXZ
 NiImplementRegister( NiNode )
 
 /*
@@ -181,13 +181,13 @@ NiPointer<NiAVObject> NiNode::SetAt( unsigned int index, NiAVObject *child ) {
 
 /*
 ================
-NiNode::IsSameShape
+NiNode::SameTopology
 
 Whether two trees have the same classes and child counts at every node.
 ================
 */
-// FUNCTION: STBC 0x7E3D70 ?IsSameShape@NiNode@@SA_NPAVNiAVObject@@0@Z
-bool NiNode::IsSameShape( NiAVObject *object0, NiAVObject *object1 ) {
+// FUNCTION: STBC 0x7E3D70 ?SameTopology@NiNode@@SA_NPAVNiAVObject@@0@Z
+bool NiNode::SameTopology( NiAVObject *object0, NiAVObject *object1 ) {
 	if ( object0 == object1 ) {
 		return true;
 	}
@@ -208,7 +208,7 @@ bool NiNode::IsSameShape( NiAVObject *object0, NiAVObject *object1 ) {
 			if ( ( pChild0 && !pChild1 ) || ( !pChild0 && pChild1 ) ) {
 				return false;
 			}
-			if ( pChild0 && !IsSameShape( pChild0, pChild1 ) ) {
+			if ( pChild0 && !SameTopology( pChild0, pChild1 ) ) {
 				return false;
 			}
 		}
@@ -280,7 +280,7 @@ void NiNode::UpdateDownwardPass( float time ) {
 		NiAVObject *child = children.GetAt( i );
 		if ( child ) {
 			child->UpdateDownwardPass( time );
-			if ( child->VirtualSlot26() ) {
+			if ( child->IsVisualObject() ) {
 				if ( !visible ) {
 					visible = true;
 					*nodeBound = child->GetWorldBound();
@@ -322,7 +322,7 @@ void NiNode::UpdateWorldBound() {
 	NiBound *nodeBound = &worldBound;	// (name invented; fits the /Od frame order)
 	for ( unsigned int i = 0; i < children.GetSize(); i++ ) {
 		NiAVObject *child = children.GetAt( i );
-		if ( child && child->VirtualSlot26() ) {
+		if ( child && child->IsVisualObject() ) {
 			if ( !visible ) {
 				visible = true;
 				*nodeBound = child->GetWorldBound();
@@ -444,7 +444,7 @@ Passes the call on to every child, when the node is displayed.
 */
 // FUNCTION: STBC 0x7E46F0
 void NiNode::Display( NiCamera *camera ) {
-	if ( VirtualSlot26() ) {
+	if ( IsVisualObject() ) {
 		for ( unsigned int i = 0; i < children.GetSize(); i++ ) {
 			NiAVObject *child = children.GetAt( i );
 			if ( child ) {
@@ -603,41 +603,41 @@ void NiNode::DestroyWorldNormals() {
 
 /*
 ================
-NiNode::VirtualSlot23
+NiNode::CreateOBB
 
 Passes the call on to the children.
 ================
 */
 // FUNCTION: STBC 0x7E4A80
-void NiNode::VirtualSlot23( int value ) {
+void NiNode::CreateOBB( int value ) {
 	for ( unsigned int i = 0; i < children.GetSize(); i++ ) {
 		NiAVObject *child = GetAt( i );
 		if ( child ) {
-			child->VirtualSlot23( value );
+			child->CreateOBB( value );
 		}
 	}
 }
 
 /*
 ================
-NiNode::VirtualSlot24
+NiNode::DestroyOBB
 
 Passes the call on to the children.
 ================
 */
 // FUNCTION: STBC 0x7E4AC0
-void NiNode::VirtualSlot24() {
+void NiNode::DestroyOBB() {
 	for ( unsigned int i = 0; i < children.GetSize(); i++ ) {
 		NiAVObject *child = GetAt( i );
 		if ( child ) {
-			child->VirtualSlot24();
+			child->DestroyOBB();
 		}
 	}
 }
 
 /*
 ================
-NiNode::TestCollisions
+NiNode::TestCollision
 
 Whether this subtree meets the object of the other record within
 deltaTime. A node that propagates passes the test on to its children;
@@ -645,12 +645,12 @@ otherwise the other object's tree is descended, or the bounds decide.
 ================
 */
 // FUNCTION: STBC 0x7E4B00
-bool NiNode::TestCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
+bool NiNode::TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
 	assert( record0.GetAVObject() == this );
 	NiAVObject *other = record1.GetAVObject();
 	NiCollisionRecord childRecord( record0.GetRoot(), 0, record0.GetUnknown08(), record0.GetUnknown0C(), 0 );
 
-	if ( !TestBoundIntersect( deltaTime, other ) ) {
+	if ( !BoundingVolumeTestIntersect( deltaTime, other ) ) {
 		return false;
 	}
 
@@ -658,7 +658,7 @@ bool NiNode::TestCollisions( float deltaTime, NiCollisionRecord &record0, NiColl
 		if ( other->GetPropagationMode() == PROPAGATE_NONE ) {
 			return true;
 		}
-		if ( other->TestCollisions( deltaTime, record1, record0 ) ) {
+		if ( other->TestCollision( deltaTime, record1, record0 ) ) {
 			return true;
 		}
 	} else {
@@ -666,7 +666,7 @@ bool NiNode::TestCollisions( float deltaTime, NiCollisionRecord &record0, NiColl
 			NiAVObject *child = GetAt( i );
 			if ( child ) {
 				childRecord.SetObject( child );
-				if ( child->TestCollisions( deltaTime, childRecord, record1 ) ) {
+				if ( child->TestCollision( deltaTime, childRecord, record1 ) ) {
 					return true;
 				}
 			}
@@ -679,7 +679,7 @@ bool NiNode::TestCollisions( float deltaTime, NiCollisionRecord &record0, NiColl
 ================
 NiNode::FindCollisions
 
-As TestCollisions, but two leaves of the descent are met by their bounds
+As TestCollision, but two leaves of the descent are met by their bounds
 and the collision goes to the roots' callbacks.
 ================
 */
@@ -689,20 +689,20 @@ int NiNode::FindCollisions( float deltaTime, NiCollisionRecord &record0, NiColli
 	NiAVObject *other = record1.GetAVObject();
 	NiCollisionRecord childRecord( record0.GetRoot(), 0, record0.GetUnknown08(), record0.GetUnknown0C(), 0 );
 
-	if ( !TestBoundIntersect( deltaTime, other ) ) {
+	if ( !BoundingVolumeTestIntersect( deltaTime, other ) ) {
 		return CONTINUE_COLLISIONS;
 	}
 
 	if ( GetPropagationMode() == PROPAGATE_NONE ) {
 		if ( other->GetPropagationMode() == PROPAGATE_NONE ) {
 			NiCollisionIntersect intersect;
-			if ( FindBoundIntersect( deltaTime, other, intersect.time, intersect.point, true, intersect.normal0,
+			if ( BoundingVolumeFindIntersect( deltaTime, other, intersect.time, intersect.point, true, intersect.normal0,
 									 intersect.normal1 ) ) {
 				intersect.root0 = record0.GetRoot();
 				intersect.object0 = record0.GetAVObject();
 				intersect.root1 = record1.GetRoot();
 				intersect.object1 = record1.GetAVObject();
-				return ReportCollision( intersect );
+				return CollisionCallback( intersect );
 			}
 		} else {
 			return other->FindCollisions( deltaTime, record1, record0 );
@@ -737,7 +737,7 @@ bool NiNode::FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiP
 	if ( pick.GetObserveAppCullFlag() && GetAppCulled() ) {
 		return false;
 	}
-	if ( !TestRayBound( origin, dir ) ) {
+	if ( !FindBoundIntersect( origin, dir ) ) {
 		return false;
 	}
 	if ( pick.GetIntersectType() == NiPick::BOUND_INTERSECT && pick.GetPickType() == NiPick::FIND_FIRST ) {
@@ -836,7 +836,7 @@ void NiNode::ProcessClone( NiObject *clone ) {
 	NiNode *node = NiDynamicCast( NiNode, clone );
 	const NiDynamicEffectList *pList = &GetEffectList();
 	if ( !pList->IsEmpty() ) {
-		node->AttachEffectClones( pList );
+		node->CopyEffectListClones( pList );
 	}
 
 	for ( unsigned int i = 0; i < children.GetSize(); i++ ) {
@@ -852,16 +852,16 @@ void NiNode::ProcessClone( NiObject *clone ) {
 
 /*
 ================
-NiNode::AttachEffectClones
+NiNode::CopyEffectListClones
 
 Attaches, last first, the clone of each effect in list, or the effect
-itself when it was not cloned. The name is invented.
+itself when it was not cloned. The name is DamageTool.exe's.
 ================
 */
 // FUNCTION: STBC 0x7E5300
-void NiNode::AttachEffectClones( const NiDynamicEffectList *list ) {
+void NiNode::CopyEffectListClones( const NiDynamicEffectList *list ) {
 	if ( list ) {
-		AttachEffectClones( list->GetNext() );
+		CopyEffectListClones( list->GetNext() );
 		NiDynamicEffect *pEffect = list->GetItem();
 		NiExtraData *extraData = pEffect->GetExtraData();
 		NiCloneExtraData *pCloneData = NiDynamicCast( NiCloneExtraData, extraData );	// (name invented; fits the /Od frame order)
@@ -876,33 +876,33 @@ void NiNode::AttachEffectClones( const NiDynamicEffectList *list ) {
 
 /*
 ================
-NiNode::VirtualSlot03
+NiNode::CleanupClone
 
 NiAVObject's, then each child's.
 ================
 */
 // FUNCTION: STBC 0x7E53E0
-void NiNode::VirtualSlot03() {
-	NiAVObject::VirtualSlot03();
+void NiNode::CleanupClone() {
+	NiAVObject::CleanupClone();
 	for ( unsigned int i = 0; i < children.GetSize(); i++ ) {
 		NiAVObject *child = children.GetAt( i );
 		if ( child ) {
-			child->VirtualSlot03();
+			child->CleanupClone();
 		}
 	}
 }
 
 /*
 ================
-NiNode::CreateObject
+NiNode::CreateFromStream
 
 Creates the node and loads it.
 ================
 */
 // FUNCTION: STBC 0x7E5450
-void NiNode::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiNode::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiNode *node = new NiNode;
-	stream.SetLoadRecord( new NiNodeLoadRecord );
+	stream.SetLoadRecord( new NiNode::LinkRecord );
 	node->LoadBinary( stream );
 	object = node;
 }
@@ -919,7 +919,7 @@ effects, kept in the load record for LinkObject.
 void NiNode::LoadBinary( NiStream &stream ) {
 	NiAVObject::LoadBinary( stream );
 
-	NiNodeLoadRecord *record = (NiNodeLoadRecord *)stream.GetLoadRecord();
+	NiNode::LinkRecord *record = (NiNode::LinkRecord *)stream.GetLoadRecord();
 	unsigned int linkCount;	// (name invented; fits the /Od frame order)
 	NiStreamLoadBinary( stream, linkCount );
 	unsigned int i;
@@ -949,7 +949,7 @@ first.
 void NiNode::LinkObject( NiStream &stream ) {
 	NiAVObject::LinkObject( stream );
 
-	NiNodeLoadRecord *record = (NiNodeLoadRecord *)stream.GetLoadRecord();
+	NiNode::LinkRecord *record = (NiNode::LinkRecord *)stream.GetLoadRecord();
 	unsigned int i;
 	for ( i = 0; i < record->childLinkIDs.GetSize(); i++ ) {
 		unsigned int childLinkID = (unsigned int)record->childLinkIDs.GetAt( i );	// (name invented; fits the /Od frame order)
@@ -1040,7 +1040,7 @@ bool NiNode::IsEqual( NiObject *object ) {
 	}
 
 	NiNode *pNode = (NiNode *)object;
-	if ( VirtualSlot26() != pNode->VirtualSlot26() ) {
+	if ( IsVisualObject() != pNode->IsVisualObject() ) {
 		return false;
 	}
 
@@ -1098,7 +1098,7 @@ does (AnimOnly.exe 0x41EAC5).
 void NiNode::GetViewerStrings( NiTArray<char *> *strings ) {
 	NiAVObject::GetViewerStrings( strings );
 	strings->Add( NiGetViewerString( rtti.GetName() ) );
-	strings->Add( NiGetViewerString( "m_bVisual", VirtualSlot26() ) );
+	strings->Add( NiGetViewerString( "m_bVisual", IsVisualObject() ) );
 
 	if ( effects.ItemsInList() > 0 ) {
 		char text[64];	// (name invented; fits the /Od frame order)

@@ -7,13 +7,15 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
 
 ### Spelling that changes the inline and call set: accessors
 
+- **An NiTSimpleArray's elements through its `GetAt`, not its raw block** (`GetBase()[i]`): the accessor changes the load
+  order of the base and the index (NiBezierMesh::AddQuarticTriangle, MATCH with `edges->GetAt( i + k )`).
 - **Accessor instead of member read.** Spelling a member read through its inline accessor ( `GetTargetID()`,
   `GetParentSubsystem()`, `GetNumReady()`, `GetTime()`, `GetValue()`) changes register choice, argument width and
   whether a copy goes through the FPU. Closed TorpedoTube::Update, ShipClass::Update, NiKeyframeController::
   ResetTimeExtrema, NiTCBFloatKey::Interpolate, NiLinFloatKey::Interpolate. Try it per comparison on 16-bit flags. A
   base member read as `GetName()` gave retail's reload register (ObjectClass::GetAffiliationColor). A float member
   compared with `fld; fld; fcompp` instead of `fcomp [mem]` is read through its accessor (TGAnimNode::FindBlender;
-  `NiPick::Record::GetDistance()` in OBBModel::SortResults; `GetTime()` on key times in TGAnimationEntry's three key
+  `NiPick::Record::GetDistance()` in OBBForest::SortResults; `GetTime()` on key times in TGAnimationEntry's three key
   blenders), and the converse, `fcom [mem]`, is a direct member read (MetaVolume's radiusSquared in
   MetaSurfacePolygonizer). An int converted through an inline accessor (`(float)GetLineLength()`) is copied through a
   register and a stack temporary before `fild`; a member read directly converts with `fild [mem]`
@@ -24,7 +26,7 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
   Phaser property builders use accessors, the updaters members. Not a blanket fix: a sweep putting accessors in place
   of member reads over 86 open functions matched none. {asm: fld; fld; fcompp}
 - **`shr eax, N; test al, 1` on a flags word is the class's bit accessor** (`IsOpenable()`, `IsOpened()`), not
-  `flags & MASK`: the raw test scored lower (SortedRegionMenu::Unknown517A00). {asm: shr eax; test al, 1}
+  `flags & MASK`: the raw test scored lower (SortedRegionMenu::ArrangeChildren). {asm: shr eax; test al, 1}
 - **Open-coded hit tests are TGUIObject's `IsWithin`** (TGButtonBase::MouseHandler; STTopLevelMenu::MouseHandler kept
   it without a change in score). Didn't help in: STMenu::MouseHandler (retail compares `width < point.x`, the
   open-coded form), TGDialogWindow::MouseHandler.
@@ -45,7 +47,7 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
   `v * k + p` calls the constructor (ShipSubsystem::UpdateDamagePoint); `v = outward * extend; v += cut;` expands where
   `cut + outward * extend` doesn't (PhaserBeam and TractorBeamShape slot 35 *(open)*); `position *= s; position += p;`
   keeps retail's order where `p + position * s` did not (ChaseCameraMode::GetIdealPosition); quad vertex arrays are
-  `vertices[i] = NiPoint3( x, y, z )`, not per-member stores (BlinkingLightUnit::Unknown4DABA0 *(open)*). The reverse
+  `vertices[i] = NiPoint3( x, y, z )`, not per-member stores (BlinkingLightUnit.cpp's Unknown4DABA0 *(open)*). The reverse
   also occurs: in NetImmerse-style code the whole expression written at once (`*direction = a / d * k + -v * f`)
   gave retail's call set where a named temporary moved the scalar multiply's constructor out of line
   (Planet::GetEnvironmentalDamage *(open)*). Pick the spelling by the shape retail shows.
@@ -53,7 +55,7 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
   `NiPoint3::operator*( float )` into every caller that expands it; `scalar * member` (the friend) doesn't
   (PhysicsObjectClass::GetAngularVelocity, in ShipClass::TurnTowardDifference). `forward * scalar` (the member) copies
   the scalar before the call, the friend `scalar * forward` loads it after (a warp-speed velocity,
-  WarpEngineSubsystem::Update). Didn't help in: ExplosionPlumeController::VirtualSlot39 (the friend form scored
+  WarpEngineSubsystem::Update). Didn't help in: ExplosionPlumeController::UpdateEmitPosition (the friend form scored
   lower).
 - **`SetTranslate( <NiPoint3 temporary> )` binds the TGPoint3& overload (slot 31) and adds an EH frame;** retail's
   slot 30 takes a named NiPoint3 by pointer (TractorBeamProjector::DockTarget *(open)*).
@@ -71,7 +73,7 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
   compare is `(float)fabs( x ) < K` with `K` a file-static `const float` (MetaVolumePolygonizer, 0x88B9C8) or `fabsf( x )`
   (VC6's math.h has no float overload of `fabs`; `fmodf` likewise). `fabsf` is itself an inline wrapper in VC6 C++
   (`(float)fabs((double)x)`), one level more: when retail stores an integer before the `fabs`, write `(float)fabs( x )`
-  (BinaryVoxelizer::BuildTree, FindOppositePlane). Didn't help in: BinaryVoxelizer::VoxelBspNode::Split, MetaNebula::CreateExterior (the
+  (BinaryVoxelizer::BuildBSPNode, FindOppositePlane). Didn't help in: BinaryVoxelizer::VoxelBspNode::Clip, MetaNebula::CreateExterior (the
   pointer load moves first as in retail, but `fabs` is emitted), nor in eight other game units where the swap was
   tried.
 - **A TGPoint3 copied into a NiPoint3 frame temporary before a `const NiPoint3 &` call** is an inline overload taking
@@ -90,6 +92,12 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
 
 ### Spelling that changes the inline and call set: helpers
 
+- **A helper's cost decides out-of-line copies two levels away; check where a header inline's copy comes from
+  before trusting its MATCH.** An `unsigned char mask` local costs 5 more units in DamageBitArray::IsSet and 7 in
+  MarkGroupCell (0x4C4C70), and through the budget that flips which sibling sites MetaVolumePolygonizer::FloodRun expands:
+  with both, its call set is retail's, DamageVoxelGrid::Intersect is exact, and Clear 0x4C4BE0 loses the copy that a
+  wrong schedule elsewhere had been emitting (retail emits it from the two Polygonize functions); both are MATCH now.
+
 - **A repeated expression or test is an inline helper the original called.** Retail's bare `fistp` sequence is an
   inline float-to-int helper; the saved-ID lookups are `TGObject::GetSavedID`/ `GetSavedObject`,
   `TGEvent::GetSavedEvent`; group walks go through `TGSound::IsInGroup`; the pixel rounding is `RoundToPixelX/Y`. Two
@@ -98,22 +106,22 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
   resolution menu's mode test, as a file `static inline` helper, left the renderer temporary's DecRefCount out of line
   as retail does (the same test in GraphicsMenu::GetResolutionMenu doesn't move with it). A repeated out-parameter call
   with its own locals is one too: retail's frame fits only with the five stats locals inside the helper
-  (SetClass::VirtualSlot25 *(open)*, 20 bytes over with function-scope locals). A helper wrapping a repeated pair of counter
+  (SetClass::Render *(open)*, 20 bytes over with function-scope locals). A helper wrapping a repeated pair of counter
   updates is an inline site that moves the budget ( `AddBytesSent`, TGNetwork::SendMessages *(open)*).
 - **/Ob2 marks only bodies under 175 IL tuples as automatic inline candidates.** A `.cpp` function (not declared
   `inline`) that retail calls out of line at every site with budget to spare has source of 175 tuples or more;
   `callset.py fn <addr>` finds them (retail calls, ours expands) and `c2trace --cost` gives the callee's cost.
   It is a diagnostic, not a spelling: padding a body to cross the limit (helpers written out by hand where the class
   calls them, `else { return 0; }` arms added only for tuples) is a fakematch. The SDK debug copy
-  (`tools/sdkdebug.py`) is where the longer spelling comes from: NiD3DTexturePipeline's GetBlendPasses through
-  NiD3DRenderState's blend-mode getters, and Unknown7CE580's and Unknown7CE780's stage operations, as AnimOnly writes
-  them, cost over 175 and stay calls as retail's (all three, their caller Unknown7CE040 and
-  NiD3DTexturePipeline::Unknown7CE9C0, whose frame closed with the rest of the debug copy's statements: MATCH).
+  (`tools/sdkdebug.py`) is where the longer spelling comes from: D3DTexturePipeline's ValidateMultipassMode through
+  D3DRenderState's blend-mode getters, and ConfigureStage2's and ConfigureStage0's stage operations, as AnimOnly writes
+  them, cost over 175 and stay calls as retail's (all three, their caller SetupRenderingPass and
+  D3DTexturePipeline::ValidateMultitexturing, whose frame closed with the rest of the debug copy's statements: MATCH).
 - **A Gamebryo inline written out by hand is a budget wall:** a four-arm `fabs(x) < fabs(y)` UnitCross ladder was
   `direction.Perpendicular()`, and per-entry matrix stores `m[r][0..2] = p.x/y/z` were `SetRow( r, p )`; restoring
   the calls changed the call set and the nested shares (EmitterController::SetEmitPositionAndDirection matched).
   A function whose code equals two existing functions inlined calls them: NiAVObject::CullShow is its two culling
-  halves, Unknown7DCA70 and Unknown7DCB00, defined above it and expanded by /Ob2 (MATCH once the halves read their
+  halves, CullAgainstPlanes and ResetPlanes, defined above it and expanded by /Ob2 (MATCH once the halves read their
   locals as the SDK debug copies do).
 - **A SWIG wrapper that loads the object into a callee-saved register before evaluating an argument call** wraps an
   inline member taking the object as `this`, not the expression written out in the wrapper
@@ -128,16 +136,16 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
   name, not for the bytes.
 - **Written out flat, not through a helper.** Some repeated blocks only fit retail open-coded: a flood fill written as eight
   near-identical inline blocks can't come from a helper per row (a header helper stops expanding after about three
-  rows and `__forceinline` isn't honoured; MetaVolumePolygonizer::Unknown4C0830 *(open)*); loop or clip blocks retail expands fully
-  were written out flat, where inline helpers push their nested NiPoint3 operators out of line (BinaryVoxelizer::Step *(open)*);
+  rows and `__forceinline` isn't honoured; MetaVolumePolygonizer::FloodGroup *(open)*); loop or clip blocks retail expands fully
+  were written out flat, where inline helpers push their nested NiPoint3 operators out of line (BinaryVoxelizer::Build *(open)*);
   destructors that repeat a free loop instead of calling it (calling the helper left an EH frame and an out-of-line
   destructor; DamageMesh), with explicit stores and unrolled `delete a[i]; a[i] = NULL;` where Reset() or a loop
   didn't match. Check such a spelling against the reader test before it counts.
 - **An invented helper over 40 tuples is charged at every site.** A one-line helper costing 41 or more is no longer
   free: each of its sites spends its cost from the top-level budget, and its own nested call gets only a share.
-  VoxelPolygon's invented `Add( v ) { vertices[count++] = v; }` (42) left the last of Split's twelve `operator=`
-  8 short and pushed ClipBack's point operators out of line; the store written out at each site (no helper) gave
-  retail's call set (VoxelBSPNode::Split and ClipBack, *(open)* on other walls). When `c2trace` shows a repeated helper of cost 41-60
+  VoxelBsp::ClipedPoly's invented `Add( v ) { vertices[count++] = v; }` (42) left the last of ClipPosNeg's twelve `operator=`
+  8 short and pushed ClipNeg's point operators out of line; the store written out at each site (no helper) gave
+  retail's call set (NiBinaryVoxelData::VoxelPackedBsp::ClipPosNeg and ClipNeg, *(open)* on other walls). When `c2trace` shows a repeated helper of cost 41-60
   whose nested call retail expands, try the body written out before any budget arithmetic.
 - **A braced body is a scope: two IL tuples of own cost, no code.** `{ }` around a single statement adds a
   scope/end-scope pair to the front end's count, so it moves the budget (2 x own) and, in a header inline, the
@@ -151,10 +159,10 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
   verdicts that flip are the ones `callset.py fn` says retail wants. Unbracing every one closed
   CharacterClass::~CharacterClass (nine, the overlay release's DecRefCount) and NiTriIntersect::Find (Gamebryo 1.2.2
   writes `if ( !FindN() ) return false;` there), and gave retail's call set to BridgeObjectClass::CollectTextures and
-  DoCrewReactions, VoxelBspNode::Split, NiBezierRectangle::VirtualSlot48, NiParticleSystemController::Unknown7B0330
+  DoCrewReactions, BinaryVoxelizer::VoxelBspNode::Clip, NiBezierRectangle::IsSideSegmentSplit, NiParticleSystemController::UpdateParticles
   and FlareController::CreateTarget *(open, other walls)*. Unbrace all of a function's single-statement bodies, not a
   chosen few: which pairs go is not evidence, only their count is. A function-local static's decorated name numbers
-  its scope (`?BH@`), so the braces before it are fixed by the DATA annotation (MetaSurfacePolygonizer::Unknown4B5ED0
+  its scope (`?BH@`), so the braces before it are fixed by the DATA annotation (MetaSurfacePolygonizer::SubdivideTri
   keeps them).
 - **A member reached through a nested struct costs two IL tuples more per use than a member array:**
   `*triangle1.vertex[0]` (a `Triangle` struct member) is `this constant member constant member`, `*q[0]` (a
@@ -170,7 +178,7 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
   list, needed exactly that spend to call the list constructor out of line as retail (MATCH). Where retail
   spent 150-200 units more before a site, look at the header constructors of the members built before it.
 - **A NULL test only on a find loop's found path**, the exhausted loop jumping straight to the "make one" code, is an
-  inline find helper returning the element or NULL ( `OBBTriangleList::Find`); a find-or-make helper with `new` inside
+  inline find helper returning the element or NULL ( `TriCollection::Find`); a find-or-make helper with `new` inside
   is not expanded.
 - **A cheap inline called out of line where the budget left is far above its cost sits inside a helper.** A site
   called straight from the function fails only when its cost exceeds the budget left; inside a helper it gets the
@@ -181,7 +189,7 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
   ProcessDamageTri retail's call set, *(open)* on frame and registers). The boundary comes from arithmetic, not
   evidence: such a helper is marked `(invented)`, and a match it closes is MATCH-PENDING.
 - **Out-of-line operator calls at the top of a small function can come from an inline helper, not the budget:**
-  DamageVoxelGrid::GetBox (`origin + NiPoint3( ... )`) moved MetaSurfacePolygonizer::Unknown4BA030 *(open)*.
+  DamageVoxelGrid::GetBox (`origin + NiPoint3( ... )`) moved MetaSurfacePolygonizer::CopyPiecesInGrid *(open)*.
 - **A helper returning NiPoint3 by value stops expanding where the same helper writing through an out-parameter
   expands** (MetaVolumePolygonizer::Polygonize *(open)*).
 - **A cheaper callee out of line while a dearer one after it expands can't come from one falling budget:** once a
@@ -189,10 +197,10 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
   the cheaper one sits at another level (next entry). Count calls per callee, not their layout, before believing it: a
   run of identical blocks ends in one shared call (cross-jumping), so a `Get` with no `Add` after it in the layout is a
   tail jump, not an expanded `Add`, and the object's call count can be one below the out-of-line site count.
-  NiBezierTriangle::VirtualSlot47's tail reads `Get Add x5, Get, jmp, Get Add x3` on both sides: retail only has its
+  NiBezierTriangle::Refine's tail reads `Get Add x5, Get, jmp, Get Add x3` on both sides: retail only has its
   site [65] Get out of line as well, which one falling budget gives at own cost -15..-50 (`--whatif own=-43` gives
-  exactly retail's call set) *(open)*. It and NiBezierRectangle::VirtualSlot47 (own -191..-227 for 198 uses) *(open)*
-  fit about one tuple less per vertex-cache use than the owner's member form; NiBezierCylinder::VirtualSlot49 does not
+  exactly retail's call set) *(open)*. It and NiBezierRectangle::Refine (own -191..-227 for 198 uses) *(open)*
+  fit about one tuple less per vertex-cache use than the owner's member form; NiBezierCylinder::RefineStrip does not
   (own -45 already flips an Add) *(open)*; AnimOnly's plain static pointer is two less and overshoots
   (`hdr-bezier-cache`). IL probes (`c2trace --cost` on a scratch file): a static member, `this->` on it, and a const,
   volatile or array pointer cost what the plain global does, a base-class call through a derived pointer what the
@@ -206,10 +214,11 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
   costs over 40 and fails on its nested share (retail's shares ran 40-49 where ours ran 59); matched functions expand
   the same callees at depth 3-4. When ours expands nested sites retail calls, look for sites retail has and ours
   lacks: point and colour temporaries spelled as constructors, locals, wrapper overloads; each extra site lowers every
-  earlier share. The PhaserGlow::PhaserGlow and TractorBeamGlow::TractorBeamGlow outer corners are this case with the
-  wrapper unidentified *(open)*: `TGPoint3( x, y, z ) : NiPoint3( x, y, z )` fits by the shares but loses
-  TGPoint3::UnitCross 0x581E60 in its cross's construction (y kept on the x87 stack), and UnitCross respelt over it
-  (Cross, member stores, SetXYZ) stays short. NiPoint3::operator= out of line at a top-level site with a budget near
+  earlier share. The PhaserGlow::PhaserGlow and TractorBeamGlow::TractorBeamGlow outer corners looked like this
+  case and were not: the corners are the unit square scaled, `NiPoint3( 1.0f, 1.0f, 0.0f ) * 0.75f`, whose
+  operator* supplies the sites (both exact, with the unit's /YX). A `TGPoint3( x, y, z ) : NiPoint3( x, y, z )`
+  wrapper fits by the shares but loses TGPoint3::UnitCross 0x581E60 in its cross's construction (y kept on the x87
+  stack): don't add it. NiPoint3::operator= out of line at a top-level site with a budget near
   1000 is the same case ("NiPoint3::operator= called out of line" below).
 - **Leading calls of one helper out of line and the trailing ones expanded is a free inline wrapper around it** (the
   budget only falls, so two top-level sites of one callee can't do it): the wrapper (cost 40 or less) is a top-level
@@ -237,13 +246,13 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
 - **A base call is written as the base call once the base member is inline:** `CameraMode::SetAttrPoint( attr,
   point )` matches ChaseCameraMode::SetAttrPoint, CameraMode's being defined in the class.
 - **Default-constructed locals declared before a run of charged sites lower the run's divisor:** NiQuaternion
-  `from` and `to` declared before IdealControlledCameraMode::Unknown421910's two UnitCross calls (their free
+  `from` and `to` declared before IdealControlledCameraMode::PlaceWithLimitedUpTurn's two UnitCross calls (their free
   constructors become earlier sites) give the first UnitCross a share of 118 and retail's expanded Length *(open)*.
 - **A class's own virtual called through the vtable inside its constructor** ( `call [eax+0x100]` on `this`) means an
   inline helper made the call; VC6 calls it directly otherwise (NamedReticleWindow's `PrependChild`, MapWindow's
   `AddChild`).
 - **`NiTList::Remove( element )` rather than FindPos then RemovePos** gives retail's inline FindPos with an
-  out-of-line RemovePos (ShipClass::Unknown5AFD70); it is also what makes the out-of-line RemovePos copy appear
+  out-of-line RemovePos (ShipClass::DamageSubsystemsNear); it is also what makes the out-of-line RemovePos copy appear
   (TGEvent::RemoveObjectReference, NiTList<TGEvent*>::RemovePos, NiTList<int>::RemovePos for
   ProximityAxis::Unknown5A8CC0 *(open)*).
 
@@ -252,15 +261,15 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
   `LocalToWorldVector`/`WorldToLocalVector`. Signature in retail: the out-of-line triple `operator*( float )`
   0x41CBD0, `NiMatrix3 * NiPoint3` 0x813A40, `operator+` 0x426C30 (inverse: `operator-` 0x4695F0, then 0x41CBD0). The
   helper adds an inline level, so budget walls move (PhaserBank::Fire, PulseWeapon::Fire, LockedPositionMode::Update
-  and CollisionEvent::WriteToNetStream matched; ReticleWindow::Unknown515310, AsteroidField::IsShipNearSlot,
+  and CollisionEvent::WriteToNetStream matched; ReticleWindow::PlaceOnObject, AsteroidField::IsShipNearSlot,
   TractorBeamProjector::Fire and DockTarget *(open)*). Pass the node as `object->GetNode()` at each call: a cached local missed
-  DamageCollisionTest::Unknown5884A0's match.
+  DamageCollisionTest::TestTriangles's match.
 - **A transform whose sum constructor sits one level deeper than LocalToWorldPoint's is a budget, not always a helper.**
   `point * scale` (constructor expanded), `rotate * that` (0x813A40), `translate + rotated` (constructor called) needs
   LocalToWorldPoint's share in [201, 223). ShipSubsystem::GetWorldLocation gets it from GetPositionTG as a header
   inline, whose late-rejected UDT return is still charged (above), here 56 at each of two calls (871 / 4 = 217):
   MATCH.
-  ShipClass::Unknown5B3740 (both constructors called, the damage point read in place) needs [129, 176): three or four
+  ShipClass::RecordDamageCells (both constructors called, the damage point read in place) needs [129, 176): three or four
   more sites after the transform, which no evidenced accessor gives yet; the Nebula/MetaNebula texture loops' {scale,
   NiMatrix3, NiPoint3} transform stays an identity-TODO *(open)*. The glow constructors' outer corners are a level
   case: see "A site retail calls out of line where a top-level share would expand it" above.
@@ -280,7 +289,7 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
   *(open: budget)*). A named result is still right where retail's copy keeps part of the point on the FPU
   (TractorBeamProjector::GetBeamOrigin *(open)*).
 - **The helper often closes the gap outright where the open-coded form caches the node** (GetDockingPoint,
-  DamageableObject::AddDamageVolume, ShipClass::ApplyWeaponHit and Unknown5AFAD0 matched). `( 1/s2 ) * ( ( R1 * ( p *
+  DamageableObject::AddDamageVolume, ShipClass::ApplyWeaponHit and ApplyCollisionDamage matched). `( 1/s2 ) * ( ( R1 * ( p *
   s1 ) + T1 - T2 ) * R2 )` is `TGModelUtils::LocalToLocalPoint( from, to, p )`: a repeated `Outer( a, Inner( b, p ) )`
   whose inner body retail calls out of line is that composite (its nested WorldToLocalPoint fails the budget and is
   called: OBBNode::BoxIntersectsBox's call set, OBBLeaf::FindRoughOBBIntersections' corners *(open, other walls)*;
@@ -289,13 +298,13 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
   LocalToLocalUnitVector). When retail copies a point before
   transforming it, keep the copy and transform in place (`point = LocalToWorldPoint( node, point );`). The helper is
   not universal: where retail builds the point through the constructor 0x414540 plus 0x813A40 with no 0x41CBD0/0x426C30,
-  the open-coded form is right (ExplosionPlumeController::VirtualSlot39, MetaSurfacePolygonizer::AddVolume): read
+  the open-coded form is right (ExplosionPlumeController::UpdateEmitPosition, MetaSurfacePolygonizer::AddVolume): read
   retail's call set first. `array[i]->` read at each use, not through a cached element, gives retail's reloads through
   a pointer register (AsteroidTile::IsAsteroidPlaceFree *(open)*).
 - **An out-of-line NiPoint3 constructor (0x414540) at a sum, difference or scale means an operator was written
   there** (its nested constructor goes out of line when the budget runs out). 0x4234A0 is the friend
   `operator*( float, const NiPoint3 & )`: `0.5f * ( a + b )`. Dot products are `NiPoint3::operator*( const NiPoint3 & )`,
-  and operand order matters (`forward * offset` came closer than `offset * forward`, PulseWeapon::IsInArc *(open)*).
+  and operand order matters (`forward * offset` came closer than `offset * forward`; PulseWeapon::IsInArc is MATCH with it).
   `torque.x = added.x + torque.x` code is `operator+=` (Force::operator-=).
 
 - **A copy retail makes of a `TGPoint3` return before a call taking `const NiPoint3 &`** can be the class's inline
@@ -305,10 +314,11 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
 - **`rand() * ( 2.0f / RAND_MAX ) - 1.0f` is NiSymmetricRandom (NiMath.inl):** it gives retail's y, x, z argument
   order in a constructor (TGFuzzyClusterInnerController::Update, MetaNebula::AddSphere *(open)*), and VC6 then reads a
   `static const float` factor from memory as retail does (Nebula::CreateOverlay *(open)*). It is an inline level, so it can cost
-  budget elsewhere (ExplosionPlumeController::VirtualSlot39 stays open-coded).
+  budget elsewhere (ExplosionPlumeController::UpdateEmitPosition stays open-coded).
 - **`position += x; return position;` rather than `return position + x;`** expands retail's sum into the return and
-  moves `operator*=` out of line (ZoomTargetMode::GetIdealPosition *(open)*: its call set agreed before the body took
-  retail's branch structure, which then expanded `operator*=` again).
+  moves `operator*=` out of line (ZoomTargetMode::GetIdealPosition: its call set agreed before the body took retail's
+  branch structure, which then expanded `operator*=` again; the pointer tests written as truth tests closed it, "A
+  test's spelling is inline cost").
 
 - **Two-component maths on NiPoint2 is its operators even where retail shows copy-constructor calls:** `a = b - c`
   gives copy(*this), fsub x/y, copy(return): two NiPoint2 copy calls (0x46C2A0) per result, VC6 having no named return
@@ -326,10 +336,10 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
   inline it: keep the inline; the copy is annotated where a unit still emits it, or parked.
 - **A function defined in the `.cpp` without `inline` is expanded inside its own unit under `/Ob2` and called out of
   line from the others,** and its out-of-line copy appears in that unit: a function written `inline` in a .cpp whose
-  copy retail keeps is a plain definition (NiStream::InsertObject, RemoveAllObjects); small getters defined in the
+  copy retail keeps is a plain definition (NiStream::InsertHashObject, RemoveAllObjects); small getters defined in the
   `.cpp` stay out of line in other units, as retail calls them (TriShapeParticles); a constructor game units call out
   of line whose retail copy lies inside its own class's unit was defined in the `.cpp`, not the header
-  (NiTextureProperty, 0x809FE0; NiRawImageData's 3-argument constructor, expanded in Unknown7DECF0, where moving it to
+  (NiTextureProperty, 0x809FE0; NiRawImageData's 3-argument constructor, expanded in MergeColorAndAlpha, where moving it to
   the header loses its out-of-line copy). Definition order inside the unit doesn't stop it: `/Ob2` expands functions
   defined later in the unit too, file-`static` and member alike (checked on a scratch unit), so an out-of-line copy in
   retail (the TGA reader's GetPixel24) is the inline budget, not definition order or linkage.
@@ -352,6 +362,15 @@ things in is [triage.md](triage.md). Read `README.md` for how entries are writte
   one function and called out of line in another of the same unit (TGIntEvent).
 - **`inline` on template members doesn't matter:** VC6 /Ob2 treats NiTArray and NiTList template members the same
   either way, and `/Ob1` didn't move the template copies behind `Ni3DDeviceDesc::operator=` either.
+- **A nested class's member in a class template is expanded only when defined inside the nested class.** Written out of
+  class (`template <class T> inline NiTList<T>::Block::Block( unsigned int size )`), VC6 calls the constructor out of
+  line from every AllocNode; the same body inside `class Block` expands as retail has it (NiTList<T>::Block,
+  DamageTool.exe's nesting). A top-level template's out-of-class `inline` member is expanded either way.
+- **Implicit conversions at call sites are own cost.** Passing an `NiPointer<T>` to a `const T *` parameter costs one
+  tuple more per site than to a `T *` one, and passing a derived-class pointer to a base-class pointer parameter costs
+  one too; each unit of own cost raises the budget by two. Under NiRawImageData::Halve's const parameter
+  (DamageTool.exe's signature) CopyExtRawDataToDDSurface (0x7C5330) expanded a destructor retail calls, until its
+  file-local CopyToSurface took the caller's own `const NiDDPixelDesc *` instead of `const NiPixelDesc *`.
 - ** `#include <new>`** gives `operator delete` a `throw()` declaration: it removes a spurious EH state store at the
   end of destructors (NiFile, NiProvider_Info, TGFontManager).
 - **A game unit that calls the CRT `_iswspace` (0x85C816) includes `<ctype.h>` before `<iostream>`/`<wchar.h>`:**
@@ -366,16 +385,68 @@ count; 40 or less is free and 128 or more never expands; the budget is max(1000,
 are visited depth first in source order; a nested level gets `budget left / sites not yet visited`, free sites
 counted. The entries below are what was measured from outside before the tool existed: read them as examples.
 
+### Reading inlinewant's line
+
+`python tools/inlinewant.py <addr>` turns an inline wall into the change of numbers that gives retail's verdicts at
+every site at once (`docs/toolchain.md`, "inlinewant"). Read its `need:` line, which the cards record as
+`inlinewant: <need>`, by its form:
+
+- **`callee X must cost a..b (ours c)`**: one shared inline's cost decides every differing verdict. When several
+  functions need the same callee in overlapping windows, one header body is the lead for all of them, and their
+  cards share a `hdr-<slug>` group. Check X's body against its evidence (retail's out-of-line copy is its body,
+  `tools/twins.py --who`; the lineage text, the SDK debug copy) before touching it, and measure the whole tree
+  (`tools/callcost.py callee X`, then a `build -s`): a header is never tuned to hold one caller. A window that only
+  says "at most 40" makes the callee free, which a body of that size can't be.
+- **`own cost +a..+b tuples`** (or `needs N more units spent before site [k]`): a spelling question in the function's
+  own body. Above 500 own cost a tuple is two budget units. `c2trace --cost --worth N` lists the statements worth the
+  difference; the spelling still needs its own evidence (an accessor, a truth test, the lineage text).
+- **`N more top-level sites after [k]`** / **`N fewer free top-level sites before [k]`**: the divisor of the shares
+  before k is off by N: an accessor, a destructor or a helper call retail had at that level, or one ours has too many
+  ("A class's own accessor or setter at every use adds one site per use", below).
+- **`share of [p] X must be a..b`**: the nested budget of one expanded site: sites or charges inside the level above
+  [p], or the callee X's own sites.
+- **`no single quantity; a pair: ...`**: two things differ at once; the nearest point and the sampled region are
+  printed. Often one half is a header and one the body: read the half with evidence first.
+- **`no single quantity or pair: X ... and Y ... contradict`**: the two callees' verdicts can't come from one budget;
+  a site order, a missing level or the structure differs (the "in/out pattern constrains its site order" rule in
+  `docs/c2-backend.md`). **`no budget change gives retail's count of X`**: X's verdict isn't a budget verdict at all
+  (a free callee retail calls: depth or another inline level, a site retail lacks): it is not an inline wall yet.
+- **`replay doesn't reproduce our verdicts`**: the documented rule is incomplete for this function; the trace and the
+  site printed are a case for `docs/c2-backend.md`.
+- **`the out-of-line calls agree with retail's`**: the call sets agree; the wall is elsewhere (the position of an
+  expanded copy, registers).
+
+Retail's verdicts are aligned to our sites by its call order when our own calls follow the trace's IL order, else by
+counts; "either" in the long form marks a site the alignment can't decide (equal calls in a run), and the search then
+tests the sequence, not those sites one by one.
+
+The cards carry the line with a group: `hdr-<callee>-cheaper` / `-dearer` for functions whose best single window is
+the same callee's cost on the same side of ours and overlapping another's; `inlinewant-own`, `-sites`, `-share`,
+`-callee` (a callee window no other function shares), `-pair`, `-contradict`, `-unreachable` and `-agree` for the
+other forms. What the groups show:
+
+- **The shared NiPoint3 inlines and DecRefCount are asked both ways.** NiPoint3( x, y, z ), `operator=`, `Length`,
+  `Unitize` and DecRefCount each have a `-cheaper` and a `-dearer` group, and their bodies are the lineage's (and
+  DecRefCount's the debug copy's, "The shared NetImmerse inlines" below), so no body serves both; each function's
+  window is a measure of its own budget, read as its own-cost or sites alternative.
+- **`NiTArray<char *>::SetAtGrow` is pinned between its callers** (`hdr-nitarray-setatgrow`): the two
+  GetViewerStrings that need 61..68 and 63..68 (ours 69) both match with the body unbraced (67), as does
+  NiMultiTextureProperty's constructor, but LODModel::AddGlowPassTexture then needs at least 69 and
+  NiImage::GetViewerStrings at least 68. A body of exactly 68 tuples would serve all but AddGlowPassTexture, whose own
+  alternative is its Add's share 2 units lower; Gamebryo 1.1.2 braces the body, and no evidenced 68-tuple spelling is
+  known. Read this group's cards before touching NiTArray.h.
+- **A `-contradict` or `-unreachable` function is not an inline wall yet:** a free callee retail calls (another inline
+  level, a depth limit), or two callees no budget orders the same way: the site order or the structure differs first.
+
 - **A class's own accessor or setter at every use adds one site per use:** only the COUNT of sites after a nested site
   moves its share, not their cost, and free sites count in the divisor too, so removing them changes nested shares
   (keep the site count when trimming cost): an accessor written at both uses instead of read into a local adds one
   site and shrinks every earlier share (`unknown0C.GetAt( index )` in both compares,
-  NiKeyframeManager::Sequence::Unknown7A24B0: MATCH). When `c2trace` shows one or two sites missing after a nested
+  NiKeyframeManager::Sequence::RemoveControllers: MATCH). When `c2trace` shows one or two sites missing after a nested
   site, look first for an evidenced accessor beside a raw member access: `GetContainingSet()` in its test and its call
   (SpaceCamera::CreateSpaceDust), `IsStaticOn()` (ViewScreenNode::SetOffTexture), Gamebryo's `SetIndex()` for `index
-  =` (NiLODNode::VirtualSlot35; ViewScreenNode::SetOffTexture's is exact only under /YX, an accepted loss of the
-  no-PCH game build). A missing lineage inline in our headers can be the missing site (NiAVObject::SetTranslate( x, y,
-  z ) closed CameraObjectClass::Unknown42A290; NiTimeController::SetBeginKeyTime gave WarpFlash::CreateFlash retail's
+  =` (NiLODNode::OnPreDisplay; ViewScreenNode::SetOffTexture, exact with `/YX` on its unit, walls.md). A missing lineage inline in our headers can be the missing site (NiAVObject::SetTranslate( x, y,
+  z ) closed CameraObjectClass::Init; NiTimeController::SetBeginKeyTime gave WarpFlash::CreateFlash retail's
   call set *(open)*). When several equal shares straddle a callee's cost, work every site: a site whose nested
   expansion is no longer charged hands its units to the next shares (TacWeaponsCtrl::Unknown548E60's five NiColorA
   copies at exactly 69 *(open)*).
@@ -396,11 +467,35 @@ counted. The entries below are what was measured from outside before the tool ex
   left among fewer sites, keep their deep inlines (AIManager's first TGIntEvent out of line, the second
   inline); sites nested in an inline wrapper that holds the new-expression ( `TGIcon::Create`) forward
   (PlayerReticleWindow's first eight icons inline).
+- **A free destructor that retail calls out of line is its nested callee, rejected on its share.** A callee of cost
+  40 or less never fails on the budget (`docs/c2-backend.md`, "The decision at each site"), so a call where retail
+  leaves scope is not the cheap destructor itself but what that destructor calls, when its body compiles to the same
+  bytes: `~NiTList() { RemoveAll(); }` gives RemoveAll's code, and the copy retail calls is RemoveAll's. The unwind
+  funclet tells them apart: it jumps to the destructor's own copy (in one object a symbol has one address), so a
+  body call to another copy with the same bytes is the inner callee. TGUIObject::GetCommonAncestor's funclet 0x880610
+  jumps to 0x728E50 and its body calls 0x731150: ~NiTList expanded at `return this` and RemoveAll (cost 107) out of
+  line on a share of 576 / 6; the parent walk written as a `while` through `GetParent()` puts its step after the
+  body (a `for` step comes before it in the IL), the two sites after that destructor (MATCH). AIManager::UpdateAI
+  (funclet 0x874040 jumps to 0x471BB0, the body calls 0x473600) needs two more sites after its list's destructor
+  *(open)*. Before reading such a call as a budget or EH puzzle, check which copy the function's own funclet
+  names.
 - **The shared NetImmerse inlines have no evidence-free header fix left; their walls are each caller's own budget.**
   `callset.py` shows NiPoint3's constructor and operators, `NiObject::DecRefCount`, the NiPointer members and
   `NiProperty::SetField`/`SetBit` disagreeing with retail in both directions, yet their bodies equal Gamebryo's and
   retail's own out-of-line copies. Freeing one inline site in a function can expand an earlier site rather than the
-  nearest one (TGAnimNode::SetExclusiveAnimation). Work such a function through its own inline sites. The one header
+  nearest one (TGAnimNode::SetExclusiveAnimation). Work such a function through its own inline sites.
+  Measured over whole-unit traces (`tools/callcost.py`, 81 units, about 1,400 functions): every top callee's current
+  cost is the tree's optimum. A cost change of -12..+12 on NiPoint3( x, y, z ), `operator=`, DecRefCount, the NiPointer
+  constructor, Length, NiProperty's constructor, NiColorA's `operator=`, `operator*( float )`, SetField or SetBit fixes
+  about as many open call sets as it breaks and loses matched callers at almost every delta; real A/B builds agree
+  (`operator=` +1 net -4, NiPoint3( x, y, z ) +2 net -25, a float parenthesis in Length -60, mostly through the
+  scheduler). The open functions' own-cost windows for retail's call set point both ways (50 of 133 have one inside
+  +-150, half above, half below; 83 have none: a site count or order, not a cost), and their differing sites are
+  two-thirds nested and evenly split between "retail expands" and "retail calls". The nested ones bunch at the boundary
+  on both sides (17 that retail calls where our share equals the cost, 18 that retail expands one unit short): one unit
+  of share either way, which is what one site more or fewer at the parent level, or a couple of tuples of the
+  function's own body, gives. So there is no shared cause; each is
+  the function's own spelling. `callcost.py own` lists each window, the cards (`callset-*` groups) record them. The one header
   source that moved them is the SDK debug copy's text (DecRefCount's assert, below; user's ruling).
   Didn't help in: every header variant A/B'd over the tree, each a net loss (measured before the NetImmerse headers
   took the debug copy's text and DecRefCount its assert):
@@ -411,25 +506,34 @@ counted. The entries below are what was measured from outside before the tool ex
     0x429650 copy.
   - Where a NiPointer member is defined is a budget lever: defined outside the class it costs the caller more, and
     the `inline` keyword changes nothing. `~NiPointer` or the `T *` constructor out of class matches
-    PulseWeaponProperty::Unknown68CDF0 and TractorBeamProperty::Unknown697970 and loses more; every member out
+    PulseWeaponProperty::UpdateAxisLines and TractorBeamProperty::UpdateAxisLines and loses more; every member out
     (Gamebryo's layout) and both `operator=` in the class are net losses.
-  - `operator=( T * )` taking the reference through the member (Gamebryo's body) matched GlowRenderer::RenderPass and
-    NiApplication::Terminate and four more, and lost nine (SetClass's constructor and destructor, NiFrameRate
-    Init/Shutdown, NiD3DDirectDraw::Create, NiPropertyState::Reset): it stays the argument form. RenderPass and
-    Terminate matched instead through DecRefCount's assert (next item).
+  - `operator=( T * )` taking the reference through the member (Gamebryo's body, and the debug copy's: AnimOnly
+    0x491790 and 47 more copies are /Od-identical only in that form) costs 97 inline against the argument form's 91.
+    Out of line both compile alike (0x46C4E0, 0x4E1230), so retail's copies decide nothing. With DecRefCount's
+    assert it matches NiRender::NiRender, LensFlare::UnSerialize, NiBezierRectangle::IsSideSegmentSplit,
+    NiParticleSystemController::LinkObject, and NiKeyframeManager::LinkObject in its debug copy's two-read spelling,
+    and loses 14 (SetClass's constructor and destructor, NiFrameRate's constructor, Init, Shutdown and Update,
+    DDDeviceObject::Create, DDFramebuffer::UseAppBuffers, NiPropertyState::Reset, NiMultiTextureProperty::LoadBinary,
+    CombineControllers, SetUpSceneGraph, the copies 0x417270 and 0x7CAF80). In none of them did the loss hide a
+    second error: each loser's /Od body already equals its debug copy or was rewritten to equal it (Create,
+    UseAppBuffers: still short 5 and 19 units), and the rest are game code or NiFrameRate, which has no debug copy.
+    The argument form stays (net -10); the losers sit 1-2 units inside the edge under it (Init's last DecRefCount
+    share 69 for 68, LoadBinary's SetAtGrow 70 for 69), so the 6 units are the version difference, not a compensated
+    spelling. Cards: `--group hdr-nipointer-assign-member`.
   - `DecRefCount`'s body is settled: `int count = --refCount; if ( count == 0 ) delete this; assert( count >= 0 );
     return count;`, the assert from the debug copy (AnimOnly 0x403780). It costs 68 with the assert (66 without), and
     retail's shares need at least that (RenderPass, Terminate); SetClass's and BridgeObjectClass's destructors and
     ~NiTMap 0x417270 are the accepted losses it costs (user's ruling). Moving `IncRefCount` out of the class is
     budget-neutral.
 - **One expression, inline early and out of line late:** in a large function retail expands an inline in the first
-  sites and calls it in the later ones, same source, budget spent: the vertex cache's `Get` and `NiTSet<G>::Add`
-  (NiBezierTriangle::VirtualSlot47 and NiBezierRectangle::VirtualSlot47 *(open)*); NiTArray's `Add`/`SetAtGrow`
+  sites and calls it in the later ones, same source, budget spent: the vertex cache's `Get` and `NiTSimpleArray<G>::Add`
+  (NiBezierTriangle::Refine and NiBezierRectangle::Refine *(open)*); NiTArray's `Add`/`SetAtGrow`
   (RotateBonesController::SetTarget); in 2.5-5 KB functions small inline virtuals late in the body
   (`TGBufferedFileStream::WriteID`/`ReadID` in UtopiaModule::ProcessSave and ProcessInternalLoad *(open)*). Match the
   sites in retail's order, not one spelling for all; accessor spellings earlier in the function didn't reproduce the
   late calls.
-- **A CreateObject that expands its load record's constructors less deeply than ours is missing a record level:**
+- **A CreateFromStream that expands its load record's constructors less deeply than ours is missing a record level:**
   the records mirror the object classes, and each empty level adds its (dead) vtable store to the budget. A class of
   its own (NiBoneLoadRecord: the vtable 0x899868 has one reference), a derivation through the parent's record
   (NiFltAnimationNode's from NiSwitchNode's) and a shared level for a family (NiLightLoadRecord under the four lights,
@@ -438,11 +542,11 @@ counted. The entries below are what was measured from outside before the tool ex
   (one under NiDynamicEffectLoadRecord breaks NiPointLight). NiTextureEffect's, which no level explained, closed once
   the NetImmerse headers took the SDK debug copy's text: compare with the debug copy before inventing a level.
 - **Accessor calls count against the budget.** `GetMenu()`/ `IsMenuEnabled()` instead of member reads left the nested
-  `SortedArray::Get` out of line as in retail (CharacterClass::MenuEventHandler); accessor reads on the source object
+  `TGSortedList::GetItem` out of line as in retail (CharacterClass::MenuEventHandler); accessor reads on the source object
   of an `operator=` ( `mode.GetDevice()`, `GetDesc()`) spend it the way retail does, so the NiTList members behind
   `Ni3DDeviceDesc::operator=` stay out of line (GraphicsModeInfo::operator=, exact through invented setters and so
   MATCH-PENDING; unused accessor calls, `const`, `/Ob1` or dropping `inline` change nothing there). The reverse, in budget-limited NetImmerse units: reading fields
-  directly (with a `friend` declaration where needed) gave NiOBBLeaf::TestTriangles retail's pattern of which
+  directly (with a `friend` declaration where needed) gave NiOBBLeaf::FindIntersection retail's pattern of which
   constructors are expanded (NiOBBLeaf is a `friend` of NiOBBRoot and NiOBBox for this). *Evidence required:* the
   lineage source reads the fields directly, or the class already declares the friend; a `friend` added only to move
   the budget is R17.
@@ -467,10 +571,10 @@ counted. The entries below are what was measured from outside before the tool ex
   TacWeaponsCtrl::Unknown548A00.
 - **A temporary NiPointer from GetAt assigned straight to a raw pointer gets no EH state;** a named `NiPointer<T>`
   loop local does (ViewScreenNode::SetStaticTextureIconGroup).
-- **A chained getter in a `new X( ... )` + AddTail leaves NiTList::NewItem out of line:** reading the member into a
-  local first (`HullClass *hull = ship->GetHull(); if ( hull != NULL ) ...`) inlined NewItem as retail does, with the
-  NiTListBlock constructor out of line (annotate it `@unit`) (WeaponSystem::VirtualSlot34).
-- **A "NiTList::NewItem inline budget" note can hide a structure error:** before parking one, read retail's node
+- **A chained getter in a `new X( ... )` + AddTail leaves NiTList::AllocNode out of line:** reading the member into a
+  local first (`HullClass *hull = ship->GetHull(); if ( hull != NULL ) ...`) inlined AllocNode as retail does, with the
+  NiTListBlock constructor out of line (annotate it `@unit`) (WeaponSystem::StartFiringAtTarget).
+- **A "NiTList::AllocNode inline budget" note can hide a structure error:** before parking one, read retail's node
   links. Data at +0, next at +4 and prev at +8 set to 0 with next taking the old head is `AddHead`; the other way is
   `AddTail`. Look too for a membership test on `this` before a parent walk, and for a member read again after the
   first insert (TGRootPane::GainTrueFocusPath matched; TGUIObject::GetCommonAncestor's call set became retail's).
@@ -481,23 +585,24 @@ counted. The entries below are what was measured from outside before the tool ex
   `/Ob2` takes `/Ob1` on the outcome alone, which is open. The converse, a game unit built `/Ob2`, is taken on /YX's
   terms (user's ruling): both its matches and its retail section order improve, the evidence recorded beside the
   `overrides` entry (statics.md, "The `<iostream>` run's shape names the inline flag").
-- **A dead out-of-line copy in an `/Ob1` unit beside a caller with the same body in place:** write the function
-  (it has its own retail copy) and keep the caller's open-coded body; under `/Ob1` a call would stay a call and lose
-  the caller (NiOBBLeaf::FaceFaceCollision 0x827930 with FindCollisions).
+- **A dead out-of-line copy beside a caller with the same body in place** is usually a call `/Ob2` expanded: read the
+  unit's `<iostream>` run shape before open-coding the body under `/Ob1` (NiOBBLeaf::FaceFaceCollision 0x827930: its
+  unit's run has the `/Ob2` shape, and under `/Ob2` FindCollisions' lineage call matches). Under a proven `/Ob1` the
+  body is written in place, as the destructor of NiProvider_Info tests its open flag where Close would stay a call.
 - **A SWIG wrapper that pushes constants for parsed arguments** means the inline it expands ignores those parameters
   (STButton::Create/CreateW, a `// BUG:`): read the inline's body before calling it a register wall.
 - **`c2trace --whatif` turns an inline wall into a window before any spelling is compiled.** `site=N,+1` applied
   several times turns "which inline went out of line" into a count of sites (TractorBeamProjector::Fire *(open)*,
   DisruptorGraphic, TacWeaponsCtrl); `own=+N` / `own=-N` gives the range of the function's own cost that yields
-  retail's call set (NiD3DFrameBuffer::CreateSurfaces needed 533..568: below it operator='s share misses, above it
-  SetAtGrow inlines; PhaserProperty::Unknown686960); above 500 own cost the budget is twice the own cost. Run it on
+  retail's call set (DDFramebuffer::CreateBuffers needed 533..568: below it operator='s share misses, above it
+  SetAtGrow inlines; PhaserProperty::CreateAxisLines); above 500 own cost the budget is twice the own cost. Run it on
   register-classed walls too: several are inline-budget walls (one callee's call count differs). The window only
   narrows the search: a spelling inside it still needs its own evidence, and one chosen only to land in it, where the
-  family writes it otherwise, stays MATCH-PENDING (PositionOrientationProperty::Unknown689530's `!( i % 2 )`).
+  family writes it otherwise, stays MATCH-PENDING (PositionOrientationProperty::CreateAxisLines's `!( i % 2 )`).
 
 - **A unit's own non-inline helper is expanded under /Ob2 with its arguments evaluated before its body:** an early
-  member load ahead of an inlined memset is that helper's argument (NiD3DFrameBuffer::CreateFlippingSurfaces with
-  GetSurfaceDesc); an argument evaluated ahead of the others is an inline call (NiD3DRender::VirtualSlot23).
+  member load ahead of an inlined memset is that helper's argument (DDFramebuffer::CreateOnscreenFlippingBuffers with
+  GetSurfaceDesc); an argument evaluated ahead of the others is an inline call (NiD3DRender::ImageBlt).
 - **A base class's inline accessors used in a derived method supply missing inline sites;** a bool passed through a
   stack temporary marks an accessor's return (UtopiaApp::Initialize with NiApplication's GetFullscreen *(open)*).
 
@@ -512,57 +617,98 @@ counted. The entries below are what was measured from outside before the tool ex
   allocation as a body assignment is expanded (TextureAnimTrack::TextureAnimTrack).
 - **Retail copying an inlined result from a temporary into a named local** means `T x; x = f();`, not initialisation;
   the operator= site moves the budget (CharacterClass::UpdateWatching; CharacterClass::LookAtMe *(open)*).
+- **NiPoint3.h's copy costs are pinned by the matched tree; never retune the header for a caller.** Over the
+  whole-unit traces of every game and NetImmerse unit (`callcost.py callee`), operator= and the copy constructor hold
+  only at cost 57 and `NiPoint3( x, y, z )` only at 47: one unit either way loses 10/7, 1/1 and 18/11 matched
+  functions, bounded on both sides by clean lineage matches (NiBezierTriangle2::CreateTriangle3,
+  NiBezierTriangle4::CreateTriangle2, the NiTriIntersect face/edge tests). Both copies are user-declared in NetImmerse
+  3.1, though Gamebryo 1.1.2 leaves them implicit: VC6 emits no function for an implicit trivial copy, yet retail keeps
+  0x414560 and 0x423480 and AnimOnly calls its /Od copies 132 times. An open caller that needs another cost is wrong
+  at its own site: classify the site as top-level (the copy sits in a wrapper one level down), nested or a budget
+  tail.
 - **NiPoint3::operator= called out of line at a top-level site with a budget near 1000** can't be a budget decision:
   the copy sits one inline level down in retail, where the share is under 57. Most of `callset.py --callee 0x414560`'s
   functions aren't this case: their differing sites are the last ones of a large function, or follow an out-of-line
   constructor (a budget tail, worked site by site). The real cases, and what decides them:
   - A member store through a setter the class hides: ShipClass's `SetAcceleration( TGPoint3 )` (slot 91) hides
     PhysicsObjectClass's, so ShipClass code stores the acceleration as `PhysicsObjectClass::SetAcceleration( x )`, a
-    non-virtual inline whose copy gets a small share (ShipClass::Unknown5ADBD0, all three stores *(open)*).
+    non-virtual inline whose copy gets a small share (ShipClass::UpdateAcceleration, all three stores *(open)*).
   - TGPoint3's copy assignment is written out member by member (cost 57, like the constructors), not the implicit
-    one that forwards to NiPoint3's (cost 42, with NiPoint3's copy nested under it): ShipClass::VirtualSlot88 calls
-    `??4TGPoint3` (0x5B5B40) out of line, and OptimizedFireScript::PredictTargetLocation's call set agrees (both
-    *(open)*).
+    one that forwards to NiPoint3's (cost 42, with NiPoint3's copy nested under it): ShipClass::SetupProperty calls
+    `??4TGPoint3` (0x5B5B40) out of line *(open)*, and OptimizedFireScript::PredictTargetLocation (MATCH) agrees.
   - The axis copies of TractorBeamProperty::Copy and PhaserProperty::Copy: an inline holding both copies reproduces
     retail's calls in a probe (share 1040/39 = 27), and PulseWeaponProperty::Copy's same spelling expands only because its
     13 sites leave a share near 90. TGPoint3 locals give the same calls but an EH frame retail lacks. *(open: no
     evidence names the wrapper)*
   Didn't help: one struct copy of MetaVolumePolygonizer::SetVoxelData's two corners (share 65, and the expanded
-  DecRefCount at [1] needs more budget, not less); one wrapper for both box copies of ShipClass::Unknown5ABAC0 (only
+  DecRefCount at [1] needs more budget, not less); one wrapper for both box copies of ShipClass::UpdateBox (only
   the first goes out of line).
 
 - **A retail out-of-line copy of a unit's own helper with no callers and no pointer references** means every caller
   inlined it: the callers' hand-written copies of its body are calls to it, which lowers their own cost and moves the
-  budget (NiD3DFrameBuffer::AttachSurfaces with GetSurfaceDesc and GetSurfaceSize matched, and with them the
+  budget (DDFramebuffer::UseAppBuffers with GetSurfaceDesc and GetSurfaceDims matched, and with them the
   NiD3DPixelFormat copies). `tools/nocall.py` lists such copies with the open callers that hold their referents.
   Under /Ob2 (all of NetImmerse) an ordinary member's uncalled copy is the same signal. An uncalled *gap* function is
-  the best lead of all: an unidentified helper a caller writes out (NiD3DTexturePipeline::Unknown7CE4E0, out of
-  Unknown7CE040's else branch).
+  the best lead of all: an unidentified helper a caller writes out (D3DTexturePipeline::LoadSingleTexture, out of
+  SetupRenderingPass's else branch).
 - **An out-of-line copy of a non-inline member sitting among a unit's COMDAT copies** means the member was an inline in
   its header: retail expands it where the budget allows and calls the copy where it doesn't (NiD3DPixelFormat::operator=
-  0x7CAF80: expanded in NiD3DFrameBuffer::CreateSurfaces, called from AttachSurfaces). `tools/comdat.py layout` shows
+  0x7CAF80: expanded in DDFramebuffer::CreateBuffers, called from UseAppBuffers). `tools/comdat.py layout` shows
   the run.
 
 - **Statement order moves the budget:** placing `direction.Unitize()` after the head-vertex copy made VC6 expand
-  Length inline as retail does (SparkParticleController::VirtualSlot35).
+  Length inline as retail does (SparkParticleController::UpdateParticle).
 - **A test's spelling is inline cost: a truth test `if ( p )` rather than `p != NULL`** (and `if ( !p ) return NULL;`
   rather than the `== NULL` form) saves 2 tuples of own cost, on a NiPointer or a raw pointer alike; above 500 own
-  cost that lowers the budget too, and nested budgets tip on it (Editor::HighlightNode, SortedArray::Delete;
+  cost that lowers the budget too, and nested budgets tip on it (Editor::HighlightNode, TGSortedList::Delete;
   MultiplayerGame::DeletePlayerHandler *(open)*). Run
   `c2trace --whatif own=-N` first: when it flips exactly the differing sites, convert the tests
-  (MetaSurfacePolygonizer::Unknown4B8AE0, AddGlowPasses); when it doesn't, they don't help (CloakingSubsystem::Unknown55E840).
+  (MetaSurfacePolygonizer::CopyTextureState, AddGlowPasses); when it doesn't, they don't help (CloakingSubsystem::PrepareFade).
+- **Worked case of the truth-test lever:** `c2trace` asked for "own -6" at site 25 of
+  ZoomTargetMode::GetIdealPosition; three pointer tests written as truth tests (2 tuples each) moved
+  `NiPoint3::operator*=` out of line and closed it. When the budget is floored at 1000 (own cost under 500), own-cost
+  levers move nothing: look for units spent before the site instead (TargetCameraMode::GetIdealDirection
+  *(open: inline)*).
+- **Inline sites follow source order:** when the arithmetic asks for "N more top-level sites after X", look for a
+  statement that can follow X. EffectController::AddColorKey's colour replacement written after the insertion
+  (`goto found;` out of the search loop, the replacement after Insert) gave retail's inline set and its loop's jump
+  straight to the replacement *(open: inline)*.
 - **NiTArray null tests compare against `T( 0 )`:** SetSize compares `base[i] != T( 0 )`, and NiPointer has
   `operator==`/ `operator!=` taking `const NiPointer &`; VC6 keeps the temporary (setne, out-of-line DecRefCount)
-  (NiBSPNode::CreateClone/CreateObject, NiFlipController::SetImage, NiTArray::SetAt, AddFirstEmpty).
+  (NiBSPNode::CreateClone/CreateFromStream, NiFlipController::AttachImage, NiTArray::SetAt, AddFirstEmpty).
 - **The pooled `operator new` is two-level:** TGPOOL_ALLOCATION calls the inline TGPoolManager::AllocateObject
   (invented name; its out-of-line copy is 0x40F030, 30 callers), which calls GetPool()->Allocate(). The extra level
   moves the budget of every allocating function: DamageableObject::DeadObjectRemovalCheck needs `TGEvent::Create()`
   and `SqrLength()`; the faithful header wins over a match it costs (NetFile::SendNextFile).
+  The shape is settled; the functions that differ at it are each their own body's budget:
+  - **The pooled new is free (cost 33), AllocateObject costs 42, GetPool and Allocate are never inline.** Retail
+    has 1,337 pooled allocations: 1,321 with `mov ecx, 0x99C478; call GetPool; mov ecx, eax; call Allocate` in the
+    caller, 16 with ecx set earlier, and no out-of-line copy of any class's operator new; 0x40F030 is the only
+    allocation helper, called 30 times. Five of its callers (SetClass::AddObjectToSet, TGModelContainer::ExtractModel,
+    DamageableObject::BreakOffPiece and VirtualSlot84, TractorBeamProjector::DockTarget) already call it where retail
+    does. A charged operator new (a cost-44 probe) loses 12 matches (SetClass::AddObjectToSet and
+    RemoveObjectFromSet, STSaveDialog::CreateControls, STLoadDialog::CreateButtons, STNumericBar's constructor,
+    SensorData::UpdateObject, Nebula::UpdateObjectsInside, PlacementEditorMode::Update, TGAnimBlender::AddNode,
+    DamageableObject::ConvertToDeadHulk, ReticleWindow's constructor, TGModelManager::FindOrLoadModel).
+  - **TGPane::AddChild's cost (45) is unconstrained by the matched tree:** at 87 no match moves, and the open
+    STButton::Init drops. None of its 222 retail sites (`push 0x7FFFFFFF; call [vtable + 0x100]`) is out of line;
+    PrependChild's one copy (0x513C80) is PlayerReticleWindow's last site.
+  - What each open function needs, from a replay of its recorded trace over every verdict at once:
+    PlayerReticleWindow's constructor needs the budget left at the 8th allocation [17] in [1050, 1053) (ours 1550) and at
+    [38] in [56, 125) (ours 597); no own cost alone (-1000..+1000) and no block of extra free sites gives it; a charged
+    new of cost 41-53 with own cost -36..-88 does (refuted above), and so does AddChild at 85-88 with own cost
+    -116..-130 (no evidence for either half). ShipClass::SetupProperty (14 allocations out, the tube's in, the pulse's
+    out, the projector's in, and Length's six calls, all from one quantity) needs about 55-60 more units charged per
+    case before the first weapon case: a per-new charge of 88-96 at its own cost, or a budget near 3,576 (own cost
+    -710) with the new free. AIManager::UpdateAI's first allocation (share 1493 / 16) does not move with the new's
+    cost; it needs about 20 more top-level sites after it, as its list's RemoveAll needs two. No one change to the
+    pool or pane headers serves the three: PlayerReticleWindow's window for a per-new charge (41-53) and
+    SetupProperty's (88-96) don't overlap, and the tree refutes both.
 - **The verdicts at several sites solve for a shared inline's cost; then look for the spelling with that cost.** Within
   one function, partial expansion across sibling sites bounds it: four SetChannel sites with R and G expanded, B and A
   called need `L >= 2s + 4x`, `L < 3s + 4x` and `L < 4s + 3x` (L the budget left, s SetChannel's cost, x
   GetShiftAndBits'; EnumTextureFormatPalette8). Across functions, matched callers pin it: when sibling functions flip
   expansions in one pattern, or each matched caller's verdict bounds the cost from one side, the window is the cost the
-  header body must have (NiTSet::Realloc with 1.1.2's nested size test, cost 127 against 120, gave three Bezier
+  header body must have (NiTSimpleArray::Realloc with 1.1.2 NiTSet's nested size test, cost 127 against 120, gave three Bezier
   VirtualSlot44s retail's call set; NiTMap::SetAt's 195-196 window: lineage.md, "A brace pair costs two tuples"). The
   spelling with that cost comes from the lineage or the debug copy, never from padding.

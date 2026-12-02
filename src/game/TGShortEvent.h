@@ -21,7 +21,7 @@
 #include "TGEvent.h"
 
 // GetObjType's value for a TGShortEvent.
-#define TGSHORTEVENT_TYPE		0x106
+#define CT_TG_SHORT_EVENT		0x106
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x005c70c0 ??_GTGShortEvent@@UAEPAXI@Z @game/AppWrap
@@ -33,10 +33,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x005c7050 ?GetObjType@TGShortEvent@@UAEHXZ @game/AppWrap
-	virtual int		GetObjType( void ) { return TGSHORTEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_SHORT_EVENT; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x005c7090 ?GetClassName@TGShortEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetClassName( void ) { return "TGShortEvent"; }
 	// FUNCTION: STBC 0x005c70a0 ?GetSwigTypeName@TGShortEvent@@UAEPADXZ @game/AppWrap
@@ -66,7 +66,7 @@ TGShortEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x005c7060 ?IsTypeOf@TGShortEvent@@UAE_NH@Z @game/AppWrap
 inline bool TGShortEvent::IsTypeOf( int type ) {
-	if ( type == TGSHORTEVENT_TYPE ) {
+	if ( type == CT_TG_SHORT_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );

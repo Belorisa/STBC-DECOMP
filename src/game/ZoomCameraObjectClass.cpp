@@ -53,10 +53,10 @@
 // FUNCTION: STBC 0x00679c20 _$E459
 // FUNCTION: STBC 0x00679c30 _$E464
 // FUNCTION: STBC 0x00679c40 _$E463
-// FUNCTION: STBC 0x0067abc0 _$E45
-// FUNCTION: STBC 0x0067abd0 _$E44
-// FUNCTION: STBC 0x0067abe0 _$E49
-// FUNCTION: STBC 0x0067abf0 _$E48
+// FUNCTION: STBC 0x0067abc0 _$E52
+// FUNCTION: STBC 0x0067abd0 _$E51
+// FUNCTION: STBC 0x0067abe0 _$E56
+// FUNCTION: STBC 0x0067abf0 _$E55
 // FUNCTION: STBC 0x0067ac00 _$E60
 // FUNCTION: STBC 0x0067ac10 _$E59
 // FUNCTION: STBC 0x0067ac20 _$E64
@@ -65,14 +65,14 @@
 // FUNCTION: STBC 0x0067ac50 _$E67
 // FUNCTION: STBC 0x0067ac60 _$E72
 // FUNCTION: STBC 0x0067ac70 _$E71
-// FUNCTION: STBC 0x0067ac80 _$E196
-// FUNCTION: STBC 0x0067ac90 _$E195
-// FUNCTION: STBC 0x0067aca0 _$E138
-// FUNCTION: STBC 0x0067acb0 _$E137
-// FUNCTION: STBC 0x0067acc0 _$E151
-// FUNCTION: STBC 0x0067acd0 _$E150
-// FUNCTION: STBC 0x0067ace0 _$E201
-// FUNCTION: STBC 0x0067acf0 _$E200
+// FUNCTION: STBC 0x0067ac80 _$E94
+// FUNCTION: STBC 0x0067ac90 _$E93
+// FUNCTION: STBC 0x0067aca0 _$E101
+// FUNCTION: STBC 0x0067acb0 _$E100
+// FUNCTION: STBC 0x0067acc0 _$E114
+// FUNCTION: STBC 0x0067acd0 _$E113
+// FUNCTION: STBC 0x0067ace0 _$E119
+// FUNCTION: STBC 0x0067acf0 _$E118
 // FUNCTION: STBC 0x0067ad00 _$E206
 // FUNCTION: STBC 0x0067ad10 _$E205
 // FUNCTION: STBC 0x0067ad20 _$E210
@@ -81,28 +81,28 @@
 // FUNCTION: STBC 0x0067ad50 _$E213
 // FUNCTION: STBC 0x0067ad60 _$E221
 // FUNCTION: STBC 0x0067ad70 _$E220
-// FUNCTION: STBC 0x0067ad80 _$E246
-// FUNCTION: STBC 0x0067ad90 _$E245
-// FUNCTION: STBC 0x0067ada0 _$E250
-// FUNCTION: STBC 0x0067adb0 _$E249
-// FUNCTION: STBC 0x0067adc0 _$E96
-// FUNCTION: STBC 0x0067add0 _$E95
+// FUNCTION: STBC 0x0067ad80 _$E243
+// FUNCTION: STBC 0x0067ad90 _$E242
+// FUNCTION: STBC 0x0067ada0 _$E247
+// FUNCTION: STBC 0x0067adb0 _$E246
+// FUNCTION: STBC 0x0067adc0 _$E124
+// FUNCTION: STBC 0x0067add0 _$E123
 // FUNCTION: STBC 0x0067ade0 _$E232
 // FUNCTION: STBC 0x0067adf0 _$E231
-// FUNCTION: STBC 0x0067ae00 _$E239
-// FUNCTION: STBC 0x0067ae10 _$E238
-// FUNCTION: STBC 0x0067ae20 _$E262
-// FUNCTION: STBC 0x0067ae30 _$E261
+// FUNCTION: STBC 0x0067ae00 _$E236
+// FUNCTION: STBC 0x0067ae10 _$E235
+// FUNCTION: STBC 0x0067ae20 _$E259
+// FUNCTION: STBC 0x0067ae30 _$E258
 // FUNCTION: STBC 0x0067ae40 _$E266
 // FUNCTION: STBC 0x0067ae50 _$E265
 // FUNCTION: STBC 0x0067ae60 _$E306
 // FUNCTION: STBC 0x0067ae70 _$E305
 // FUNCTION: STBC 0x0067ae80 _$E312
 // FUNCTION: STBC 0x0067ae90 _$E311
-// FUNCTION: STBC 0x0067aea0 _$E254
-// FUNCTION: STBC 0x0067aeb0 _$E253
-// FUNCTION: STBC 0x0067aec0 _$E258
-// FUNCTION: STBC 0x0067aed0 _$E257
+// FUNCTION: STBC 0x0067aea0 _$E251
+// FUNCTION: STBC 0x0067aeb0 _$E250
+// FUNCTION: STBC 0x0067aec0 _$E255
+// FUNCTION: STBC 0x0067aed0 _$E254
 // FUNCTION: STBC 0x0067aee0 _$E270
 // FUNCTION: STBC 0x0067aef0 _$E269
 // FUNCTION: STBC 0x0067af00 _$E274
@@ -119,12 +119,12 @@
 // FUNCTION: STBC 0x0067afb0 _$E293
 // FUNCTION: STBC 0x0067afc0 _$E298
 // FUNCTION: STBC 0x0067afd0 _$E297
-// FUNCTION: STBC 0x0067afe0 _$E101
-// FUNCTION: STBC 0x0067aff0 _$E100
+// FUNCTION: STBC 0x0067afe0 _$E129
+// FUNCTION: STBC 0x0067aff0 _$E128
 // FUNCTION: STBC 0x0067b000 _$E302
 // FUNCTION: STBC 0x0067b010 _$E301
-// FUNCTION: STBC 0x0067b020 _$E106
-// FUNCTION: STBC 0x0067b030 _$E105
+// FUNCTION: STBC 0x0067b020 _$E134
+// FUNCTION: STBC 0x0067b030 _$E133
 // FUNCTION: STBC 0x0067b040 _$E316
 // FUNCTION: STBC 0x0067b050 _$E315
 // FUNCTION: STBC 0x0067b060 _$E320
@@ -133,42 +133,42 @@
 // FUNCTION: STBC 0x0067b090 _$E323
 // FUNCTION: STBC 0x0067b0a0 _$E328
 // FUNCTION: STBC 0x0067b0b0 _$E327
-// FUNCTION: STBC 0x0067b0c0 _$E115
-// FUNCTION: STBC 0x0067b0d0 _$E114
+// FUNCTION: STBC 0x0067b0c0 _$E143
+// FUNCTION: STBC 0x0067b0d0 _$E142
 // FUNCTION: STBC 0x0067b0e0 _$E332
 // FUNCTION: STBC 0x0067b0f0 _$E331
 // FUNCTION: STBC 0x0067b100 _$E336
 // FUNCTION: STBC 0x0067b110 _$E335
 // FUNCTION: STBC 0x0067b120 _$E340
 // FUNCTION: STBC 0x0067b130 _$E339
-// FUNCTION: STBC 0x0067b140 _$E121
-// FUNCTION: STBC 0x0067b150 _$E120
-// FUNCTION: STBC 0x0067b160 _$E126
-// FUNCTION: STBC 0x0067b170 _$E125
-// FUNCTION: STBC 0x0067b180 _$E156
-// FUNCTION: STBC 0x0067b190 _$E155
+// FUNCTION: STBC 0x0067b140 _$E149
+// FUNCTION: STBC 0x0067b150 _$E148
+// FUNCTION: STBC 0x0067b160 _$E154
+// FUNCTION: STBC 0x0067b170 _$E153
+// FUNCTION: STBC 0x0067b180 _$E164
+// FUNCTION: STBC 0x0067b190 _$E163
 // FUNCTION: STBC 0x0067b1d0 _$E344
 // FUNCTION: STBC 0x0067b1e0 _$E343
-// FUNCTION: STBC 0x0067b1f0 _$E161
-// FUNCTION: STBC 0x0067b200 _$E160
+// FUNCTION: STBC 0x0067b1f0 _$E169
+// FUNCTION: STBC 0x0067b200 _$E168
 // FUNCTION: STBC 0x0067b210 _$E348
 // FUNCTION: STBC 0x0067b220 _$E347
 // FUNCTION: STBC 0x0067b230 _$E352
 // FUNCTION: STBC 0x0067b240 _$E351
-// FUNCTION: STBC 0x0067b250 _$E166
-// FUNCTION: STBC 0x0067b260 _$E165
+// FUNCTION: STBC 0x0067b250 _$E174
+// FUNCTION: STBC 0x0067b260 _$E173
 // FUNCTION: STBC 0x0067b270 _$E356
 // FUNCTION: STBC 0x0067b280 _$E355
-// FUNCTION: STBC 0x0067b290 _$E131
-// FUNCTION: STBC 0x0067b2a0 _$E130
+// FUNCTION: STBC 0x0067b290 _$E159
+// FUNCTION: STBC 0x0067b2a0 _$E158
 // FUNCTION: STBC 0x0067b2b0 _$E360
 // FUNCTION: STBC 0x0067b2c0 _$E359
 // FUNCTION: STBC 0x0067b2d0 _$E364
 // FUNCTION: STBC 0x0067b2e0 _$E363
-// FUNCTION: STBC 0x0067b2f0 _$E171
-// FUNCTION: STBC 0x0067b300 _$E170
-// FUNCTION: STBC 0x0067b310 _$E176
-// FUNCTION: STBC 0x0067b320 _$E175
+// FUNCTION: STBC 0x0067b2f0 _$E179
+// FUNCTION: STBC 0x0067b300 _$E178
+// FUNCTION: STBC 0x0067b310 _$E184
+// FUNCTION: STBC 0x0067b320 _$E183
 // FUNCTION: STBC 0x0067b330 _$E368
 // FUNCTION: STBC 0x0067b340 _$E367
 // FUNCTION: STBC 0x0067b350 _$E372
@@ -185,14 +185,14 @@
 // FUNCTION: STBC 0x0067b400 _$E391
 // FUNCTION: STBC 0x0067b410 _$E396
 // FUNCTION: STBC 0x0067b420 _$E395
-// FUNCTION: STBC 0x0067b430 _$E181
-// FUNCTION: STBC 0x0067b440 _$E180
+// FUNCTION: STBC 0x0067b430 _$E189
+// FUNCTION: STBC 0x0067b440 _$E188
 // FUNCTION: STBC 0x0067b450 _$E400
 // FUNCTION: STBC 0x0067b460 _$E399
-// FUNCTION: STBC 0x0067b470 _$E186
-// FUNCTION: STBC 0x0067b480 _$E185
-// FUNCTION: STBC 0x0067b490 _$E191
-// FUNCTION: STBC 0x0067b4a0 _$E190
+// FUNCTION: STBC 0x0067b470 _$E194
+// FUNCTION: STBC 0x0067b480 _$E193
+// FUNCTION: STBC 0x0067b490 _$E199
+// FUNCTION: STBC 0x0067b4a0 _$E198
 // FUNCTION: STBC 0x0067b4b0 _$E468
 // FUNCTION: STBC 0x0067b4c0 _$E467
 // FUNCTION: STBC 0x0067b4d0 _$E473
@@ -219,7 +219,7 @@ base classes.
 // FUNCTION: STBC 0x00679ca0
 void ZoomCameraObjectClass::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, ZOOMCAMERAOBJECTCLASS_TYPE );
+		set->objectTable.Add( this, CT_ZOOM_CAMERA_OBJECT );
 		CameraObjectClass::AddToSet( set );
 	}
 }
@@ -232,7 +232,7 @@ ZoomCameraObjectClass::RemoveFromSet
 // FUNCTION: STBC 0x00679cd0
 void ZoomCameraObjectClass::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, ZOOMCAMERAOBJECTCLASS_TYPE );
+		set->objectTable.Remove( this, CT_ZOOM_CAMERA_OBJECT );
 		CameraObjectClass::RemoveFromSet( set );
 	}
 }
@@ -247,7 +247,7 @@ The set's zoom cameras and their number; NULL and 0 when there are none.
 // FUNCTION: STBC 0x00679d00
 ZoomCameraObjectClass **ZoomCameraObjectClass::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return (ZoomCameraObjectClass **)set->objectTable.GetObjects( ZOOMCAMERAOBJECTCLASS_TYPE, count );
+		return (ZoomCameraObjectClass **)set->objectTable.GetObjects( CT_ZOOM_CAMERA_OBJECT, count );
 	}
 	*count = 0;
 	return NULL;
@@ -263,7 +263,7 @@ The number of the set's zoom cameras.
 // FUNCTION: STBC 0x00679d30
 int ZoomCameraObjectClass::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( ZOOMCAMERAOBJECTCLASS_TYPE );
+		return set->objectTable.GetNumObjects( CT_ZOOM_CAMERA_OBJECT );
 	}
 	return 0;
 }
@@ -281,12 +281,12 @@ no SWIG wrapper calls it).
 ZoomCameraObjectClass *ZoomCameraObjectClass::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( ZOOMCAMERAOBJECTCLASS_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_ZOOM_CAMERA_OBJECT ) ) {
 			return (ZoomCameraObjectClass *)object;
 		}
 		return NULL;
 	}
-	return (ZoomCameraObjectClass *)set->GetClassObject( ZOOMCAMERAOBJECTCLASS_TYPE, id );
+	return (ZoomCameraObjectClass *)set->GetClassObject( CT_ZOOM_CAMERA_OBJECT, id );
 }
 
 /*
@@ -304,11 +304,11 @@ ZoomCameraObjectClass *ZoomCameraObjectClass::GetObject( SetClass *set, char *na
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( ZOOMCAMERAOBJECTCLASS_TYPE, name );
+			object = sets[i]->GetClassObject( CT_ZOOM_CAMERA_OBJECT, name );
 		}
 		return (ZoomCameraObjectClass *)object;
 	}
-	return (ZoomCameraObjectClass *)set->GetClassObject( ZOOMCAMERAOBJECTCLASS_TYPE, name );
+	return (ZoomCameraObjectClass *)set->GetClassObject( CT_ZOOM_CAMERA_OBJECT, name );
 }
 
 /*
@@ -320,7 +320,7 @@ The object as a ZoomCameraObjectClass; NULL when it is none.
 */
 // FUNCTION: STBC 0x00679e20
 ZoomCameraObjectClass *ZoomCameraObjectClass::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( ZOOMCAMERAOBJECTCLASS_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_ZOOM_CAMERA_OBJECT ) ) {
 		return (ZoomCameraObjectClass *)object;
 	}
 	return NULL;
@@ -358,7 +358,7 @@ ZoomCameraObjectClass::GetObjType
 */
 // FUNCTION: STBC 0x00679ed0
 int ZoomCameraObjectClass::GetObjType( void ) {
-	return ZOOMCAMERAOBJECTCLASS_TYPE;
+	return CT_ZOOM_CAMERA_OBJECT;
 }
 
 /*
@@ -368,7 +368,7 @@ ZoomCameraObjectClass::IsTypeOf
 */
 // FUNCTION: STBC 0x00679ee0
 bool ZoomCameraObjectClass::IsTypeOf( int type ) {
-	if ( type == ZOOMCAMERAOBJECTCLASS_TYPE ) {
+	if ( type == CT_ZOOM_CAMERA_OBJECT ) {
 		return true;
 	}
 	return CameraObjectClass::IsTypeOf( type );
@@ -616,12 +616,12 @@ void ZoomCameraObjectClass::LookForward( void ) {
 
 /*
 ================
-ZoomCameraObjectClass::WriteToStream
+ZoomCameraObjectClass::Serialize
 ================
 */
 // FUNCTION: STBC 0x0067a950
-bool ZoomCameraObjectClass::WriteToStream( TGStream *stream ) {
-	if ( !CameraObjectClass::WriteToStream( stream ) ) {
+bool ZoomCameraObjectClass::Serialize( TGStream *stream ) {
+	if ( !CameraObjectClass::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteFloat( forward.x );
@@ -644,15 +644,15 @@ bool ZoomCameraObjectClass::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-ZoomCameraObjectClass::ReadFromStream
+ZoomCameraObjectClass::UnSerialize
 
-Reads what WriteToStream wrote, names the NetImmerse camera and sets its
+Reads what Serialize wrote, names the NetImmerse camera and sets its
 frustum for the zoom read.
 ================
 */
 // FUNCTION: STBC 0x0067aa40
-bool ZoomCameraObjectClass::ReadFromStream( TGStream *stream ) {
-	if ( !CameraObjectClass::ReadFromStream( stream ) ) {
+bool ZoomCameraObjectClass::UnSerialize( TGStream *stream ) {
+	if ( !CameraObjectClass::UnSerialize( stream ) ) {
 		return false;
 	}
 	camera->SetName( "Camera01" );

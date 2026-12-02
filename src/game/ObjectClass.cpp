@@ -58,10 +58,10 @@
 // FUNCTION: STBC 0x00436240 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004368a0 _$E66
-// FUNCTION: STBC 0x004368b0 _$E65
-// FUNCTION: STBC 0x004368c0 _$E278
-// FUNCTION: STBC 0x004368d0 _$E277
+// FUNCTION: STBC 0x004368a0 _$E73
+// FUNCTION: STBC 0x004368b0 _$E72
+// FUNCTION: STBC 0x004368c0 _$E193
+// FUNCTION: STBC 0x004368d0 _$E192
 // FUNCTION: STBC 0x004368e0 _$E77
 // FUNCTION: STBC 0x004368f0 _$E76
 // FUNCTION: STBC 0x00436900 _$E81
@@ -70,44 +70,44 @@
 // FUNCTION: STBC 0x00436930 _$E84
 // FUNCTION: STBC 0x00436940 _$E89
 // FUNCTION: STBC 0x00436950 _$E88
-// FUNCTION: STBC 0x00436960 _$E206
-// FUNCTION: STBC 0x00436970 _$E205
-// FUNCTION: STBC 0x00436980 _$E148
-// FUNCTION: STBC 0x00436990 _$E147
-// FUNCTION: STBC 0x004369a0 _$E161
-// FUNCTION: STBC 0x004369b0 _$E160
-// FUNCTION: STBC 0x004369c0 _$E211
-// FUNCTION: STBC 0x004369d0 _$E210
-// FUNCTION: STBC 0x004369e0 _$E283
-// FUNCTION: STBC 0x004369f0 _$E282
-// FUNCTION: STBC 0x00436a00 _$E215
-// FUNCTION: STBC 0x00436a10 _$E214
-// FUNCTION: STBC 0x00436a20 _$E287
-// FUNCTION: STBC 0x00436a30 _$E286
-// FUNCTION: STBC 0x00436a40 _$E294
-// FUNCTION: STBC 0x00436a50 _$E293
-// FUNCTION: STBC 0x00436a60 _$E325
-// FUNCTION: STBC 0x00436a70 _$E324
-// FUNCTION: STBC 0x00436a80 _$E329
-// FUNCTION: STBC 0x00436a90 _$E328
-// FUNCTION: STBC 0x00436aa0 _$E106
-// FUNCTION: STBC 0x00436ab0 _$E105
-// FUNCTION: STBC 0x00436ac0 _$E267
-// FUNCTION: STBC 0x00436ad0 _$E266
-// FUNCTION: STBC 0x00436ae0 _$E274
-// FUNCTION: STBC 0x00436af0 _$E273
-// FUNCTION: STBC 0x00436b00 _$E341
-// FUNCTION: STBC 0x00436b10 _$E340
+// FUNCTION: STBC 0x00436960 _$E104
+// FUNCTION: STBC 0x00436970 _$E103
+// FUNCTION: STBC 0x00436980 _$E200
+// FUNCTION: STBC 0x00436990 _$E199
+// FUNCTION: STBC 0x004369a0 _$E213
+// FUNCTION: STBC 0x004369b0 _$E212
+// FUNCTION: STBC 0x004369c0 _$E109
+// FUNCTION: STBC 0x004369d0 _$E108
+// FUNCTION: STBC 0x004369e0 _$E280
+// FUNCTION: STBC 0x004369f0 _$E279
+// FUNCTION: STBC 0x00436a00 _$E113
+// FUNCTION: STBC 0x00436a10 _$E112
+// FUNCTION: STBC 0x00436a20 _$E284
+// FUNCTION: STBC 0x00436a30 _$E283
+// FUNCTION: STBC 0x00436a40 _$E291
+// FUNCTION: STBC 0x00436a50 _$E290
+// FUNCTION: STBC 0x00436a60 _$E322
+// FUNCTION: STBC 0x00436a70 _$E321
+// FUNCTION: STBC 0x00436a80 _$E326
+// FUNCTION: STBC 0x00436a90 _$E325
+// FUNCTION: STBC 0x00436aa0 _$E218
+// FUNCTION: STBC 0x00436ab0 _$E217
+// FUNCTION: STBC 0x00436ac0 _$E185
+// FUNCTION: STBC 0x00436ad0 _$E184
+// FUNCTION: STBC 0x00436ae0 _$E189
+// FUNCTION: STBC 0x00436af0 _$E188
+// FUNCTION: STBC 0x00436b00 _$E338
+// FUNCTION: STBC 0x00436b10 _$E337
 // FUNCTION: STBC 0x00436b20 _$E345
 // FUNCTION: STBC 0x00436b30 _$E344
 // FUNCTION: STBC 0x00436b40 _$E385
 // FUNCTION: STBC 0x00436b50 _$E384
 // FUNCTION: STBC 0x00436b60 _$E391
 // FUNCTION: STBC 0x00436b70 _$E390
-// FUNCTION: STBC 0x00436b80 _$E333
-// FUNCTION: STBC 0x00436b90 _$E332
-// FUNCTION: STBC 0x00436ba0 _$E337
-// FUNCTION: STBC 0x00436bb0 _$E336
+// FUNCTION: STBC 0x00436b80 _$E330
+// FUNCTION: STBC 0x00436b90 _$E329
+// FUNCTION: STBC 0x00436ba0 _$E334
+// FUNCTION: STBC 0x00436bb0 _$E333
 // FUNCTION: STBC 0x00436bc0 _$E349
 // FUNCTION: STBC 0x00436bd0 _$E348
 // FUNCTION: STBC 0x00436be0 _$E353
@@ -124,56 +124,56 @@
 // FUNCTION: STBC 0x00436c90 _$E372
 // FUNCTION: STBC 0x00436ca0 _$E377
 // FUNCTION: STBC 0x00436cb0 _$E376
-// FUNCTION: STBC 0x00436cc0 _$E111
-// FUNCTION: STBC 0x00436cd0 _$E110
+// FUNCTION: STBC 0x00436cc0 _$E223
+// FUNCTION: STBC 0x00436cd0 _$E222
 // FUNCTION: STBC 0x00436ce0 _$E381
 // FUNCTION: STBC 0x00436cf0 _$E380
-// FUNCTION: STBC 0x00436d00 _$E116
-// FUNCTION: STBC 0x00436d10 _$E115
+// FUNCTION: STBC 0x00436d00 _$E228
+// FUNCTION: STBC 0x00436d10 _$E227
 // FUNCTION: STBC 0x00436d20 _$E395
 // FUNCTION: STBC 0x00436d30 _$E394
 // FUNCTION: STBC 0x00436d60 _$E399
 // FUNCTION: STBC 0x00436d70 _$E398
-// FUNCTION: STBC 0x00436d80 _$E298
-// FUNCTION: STBC 0x00436d90 _$E297
+// FUNCTION: STBC 0x00436d80 _$E295
+// FUNCTION: STBC 0x00436d90 _$E294
 // FUNCTION: STBC 0x00436da0 _$E403
 // FUNCTION: STBC 0x00436db0 _$E402
-// FUNCTION: STBC 0x00436dc0 _$E125
-// FUNCTION: STBC 0x00436dd0 _$E124
+// FUNCTION: STBC 0x00436dc0 _$E169
+// FUNCTION: STBC 0x00436dd0 _$E168
 // FUNCTION: STBC 0x00436de0 _$E407
 // FUNCTION: STBC 0x00436df0 _$E406
 // FUNCTION: STBC 0x00436e00 _$E411
 // FUNCTION: STBC 0x00436e10 _$E410
-// FUNCTION: STBC 0x00436e20 _$E302
-// FUNCTION: STBC 0x00436e30 _$E301
-// FUNCTION: STBC 0x00436e40 _$E131
-// FUNCTION: STBC 0x00436e50 _$E130
-// FUNCTION: STBC 0x00436e60 _$E136
-// FUNCTION: STBC 0x00436e70 _$E135
-// FUNCTION: STBC 0x00436e80 _$E166
-// FUNCTION: STBC 0x00436e90 _$E165
+// FUNCTION: STBC 0x00436e20 _$E299
+// FUNCTION: STBC 0x00436e30 _$E298
+// FUNCTION: STBC 0x00436e40 _$E234
+// FUNCTION: STBC 0x00436e50 _$E233
+// FUNCTION: STBC 0x00436e60 _$E122
+// FUNCTION: STBC 0x00436e70 _$E121
+// FUNCTION: STBC 0x00436e80 _$E244
+// FUNCTION: STBC 0x00436e90 _$E243
 // FUNCTION: STBC 0x00436ea0 _$E415
 // FUNCTION: STBC 0x00436eb0 _$E414
-// FUNCTION: STBC 0x00436ec0 _$E171
-// FUNCTION: STBC 0x00436ed0 _$E170
+// FUNCTION: STBC 0x00436ec0 _$E249
+// FUNCTION: STBC 0x00436ed0 _$E248
 // FUNCTION: STBC 0x00436ee0 _$E419
 // FUNCTION: STBC 0x00436ef0 _$E418
 // FUNCTION: STBC 0x00436f00 _$E423
 // FUNCTION: STBC 0x00436f10 _$E422
-// FUNCTION: STBC 0x00436f20 _$E176
-// FUNCTION: STBC 0x00436f30 _$E175
+// FUNCTION: STBC 0x00436f20 _$E254
+// FUNCTION: STBC 0x00436f30 _$E253
 // FUNCTION: STBC 0x00436f40 _$E427
 // FUNCTION: STBC 0x00436f50 _$E426
-// FUNCTION: STBC 0x00436f60 _$E141
-// FUNCTION: STBC 0x00436f70 _$E140
+// FUNCTION: STBC 0x00436f60 _$E239
+// FUNCTION: STBC 0x00436f70 _$E238
 // FUNCTION: STBC 0x00436f80 _$E431
 // FUNCTION: STBC 0x00436f90 _$E430
 // FUNCTION: STBC 0x00436fa0 _$E435
 // FUNCTION: STBC 0x00436fb0 _$E434
-// FUNCTION: STBC 0x00436ff0 _$E181
-// FUNCTION: STBC 0x00437000 _$E180
-// FUNCTION: STBC 0x00437010 _$E186
-// FUNCTION: STBC 0x00437020 _$E185
+// FUNCTION: STBC 0x00436ff0 _$E259
+// FUNCTION: STBC 0x00437000 _$E258
+// FUNCTION: STBC 0x00437010 _$E264
+// FUNCTION: STBC 0x00437020 _$E263
 // FUNCTION: STBC 0x00437030 _$E439
 // FUNCTION: STBC 0x00437040 _$E438
 // FUNCTION: STBC 0x00437050 _$E443
@@ -190,14 +190,14 @@
 // FUNCTION: STBC 0x00437100 _$E462
 // FUNCTION: STBC 0x00437110 _$E467
 // FUNCTION: STBC 0x00437120 _$E466
-// FUNCTION: STBC 0x00437130 _$E191
-// FUNCTION: STBC 0x00437140 _$E190
+// FUNCTION: STBC 0x00437130 _$E269
+// FUNCTION: STBC 0x00437140 _$E268
 // FUNCTION: STBC 0x00437150 _$E471
 // FUNCTION: STBC 0x00437160 _$E470
-// FUNCTION: STBC 0x00437170 _$E196
-// FUNCTION: STBC 0x00437180 _$E195
-// FUNCTION: STBC 0x00437190 _$E201
-// FUNCTION: STBC 0x004371a0 _$E200
+// FUNCTION: STBC 0x00437170 _$E164
+// FUNCTION: STBC 0x00437180 _$E163
+// FUNCTION: STBC 0x00437190 _$E274
+// FUNCTION: STBC 0x004371a0 _$E273
 // FUNCTION: STBC 0x00437280 _$E475
 // FUNCTION: STBC 0x00437290 _$E474
 // FUNCTION: STBC 0x004372a0 _$E480
@@ -226,7 +226,7 @@ base classes.
 // FUNCTION: STBC 0x00434d50
 void ObjectClass::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, OBJECTCLASS_TYPE );
+		set->objectTable.Add( this, CT_OBJECT );
 		BaseObjectClass::AddToSet( set );
 	}
 }
@@ -239,7 +239,7 @@ ObjectClass::RemoveFromSet
 // FUNCTION: STBC 0x00434d80
 void ObjectClass::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, OBJECTCLASS_TYPE );
+		set->objectTable.Remove( this, CT_OBJECT );
 		BaseObjectClass::RemoveFromSet( set );
 	}
 }
@@ -255,7 +255,7 @@ are none.
 // FUNCTION: STBC 0x00434db0
 ObjectClass **ObjectClass::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return (ObjectClass **)set->objectTable.GetObjects( OBJECTCLASS_TYPE, count );
+		return (ObjectClass **)set->objectTable.GetObjects( CT_OBJECT, count );
 	}
 	*count = 0;
 	return NULL;
@@ -271,7 +271,7 @@ The number of the set's objects of the class.
 // FUNCTION: STBC 0x00434de0
 int ObjectClass::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( OBJECTCLASS_TYPE );
+		return set->objectTable.GetNumObjects( CT_OBJECT );
 	}
 	return 0;
 }
@@ -288,12 +288,12 @@ set is NULL; NULL when it is none or not an ObjectClass.
 ObjectClass *ObjectClass::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( OBJECTCLASS_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_OBJECT ) ) {
 			return (ObjectClass *)object;
 		}
 		return NULL;
 	}
-	return (ObjectClass *)set->GetClassObject( OBJECTCLASS_TYPE, id );
+	return (ObjectClass *)set->GetClassObject( CT_OBJECT, id );
 }
 
 /*
@@ -311,11 +311,11 @@ ObjectClass *ObjectClass::GetObject( SetClass *set, char *name_ ) {
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( OBJECTCLASS_TYPE, name_ );
+			object = sets[i]->GetClassObject( CT_OBJECT, name_ );
 		}
 		return (ObjectClass *)object;
 	}
-	return (ObjectClass *)set->GetClassObject( OBJECTCLASS_TYPE, name_ );
+	return (ObjectClass *)set->GetClassObject( CT_OBJECT, name_ );
 }
 
 /*
@@ -327,7 +327,7 @@ The object as an ObjectClass; NULL when it is none.
 */
 // FUNCTION: STBC 0x00434ed0
 ObjectClass *ObjectClass::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( OBJECTCLASS_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_OBJECT ) ) {
 		return (ObjectClass *)object;
 	}
 	return NULL;
@@ -352,7 +352,7 @@ ObjectClass::GetObjType
 */
 // FUNCTION: STBC 0x00434f60
 int ObjectClass::GetObjType( void ) {
-	return OBJECTCLASS_TYPE;
+	return CT_OBJECT;
 }
 
 /*
@@ -416,9 +416,9 @@ flag set.
 // FUNCTION: STBC 0x00435090
 void ObjectClass::InitObject( void ) {
 	collisionFlags = 0x7f;
-	unknown3D = false;
-	unknown40 = NiPoint3::ZERO;
-	unknown4C = NiPoint3::ZERO;
+	lastBoxValid = false;
+	lastBoxMin = NiPoint3::ZERO;
+	lastBoxMax = NiPoint3::ZERO;
 	hailable = true;
 	scannable = true;
 	numReplacedTextures = 0;
@@ -434,9 +434,9 @@ ObjectClass::~ObjectClass
 ObjectClass::~ObjectClass( void ) {
 	if ( replacedTextures != NULL ) {
 		for ( int i = 0; i < numReplacedTextures; i++ ) {
-			g_kPoolManager.Unknown717960( replacedTextures[i] );
+			g_kPoolManager.Free( replacedTextures[i] );
 		}
-		g_kPoolManager.Unknown717960( replacedTextures );
+		g_kPoolManager.Free( replacedTextures );
 		replacedTextures = NULL;
 	}
 }
@@ -479,8 +479,8 @@ ObjectClass::Update
 */
 // FUNCTION: STBC 0x004351f0
 void ObjectClass::Update( float time ) {
-	VirtualSlot58( &unknown40, &unknown4C );
-	unknown3D = true;
+	GetWorldBox( &lastBoxMin, &lastBoxMax );
+	lastBoxValid = true;
 	BaseObjectClass::Update( time );
 }
 
@@ -620,8 +620,8 @@ PyObject *ObjectClass::GetRelativePositionInfo( TGPoint3 *point ) {
 	float angle = NiACos( GetWorldForward().Dot( *direction ) );
 
 	PyObject *tuple = PyTuple_New( 4 );
-	PyObject *offsetObject = PyEmbed::Unknown6F9920( offset, "TGPoint3" );
-	PyObject *directionObject = PyEmbed::Unknown6F9920( direction, "TGPoint3" );
+	PyObject *offsetObject = PyEmbed::NewShadowInstance( offset, "TGPoint3" );
+	PyObject *directionObject = PyEmbed::NewShadowInstance( direction, "TGPoint3" );
 	PyTuple_SET_ITEM( tuple, 0, offsetObject );
 	PyTuple_SET_ITEM( tuple, 1, PyFloat_FromDouble( distance ) );
 	PyTuple_SET_ITEM( tuple, 2, directionObject );
@@ -644,16 +644,16 @@ PyObject *ObjectClass_GetRelativePositionInfo( PyObject *self, PyObject *args ) 
 	PyObject *pointInstance = NULL;
 	if ( PyArg_ParseTuple( args, "OO", &instance, &pointInstance ) != -1 ) {
 		TGPoint3 *point = NULL;
-		PyEmbed::Unknown6F98E0( pointInstance, (void **)&point, "TGPoint3 *" );
+		PyEmbed::GetTypedObjectPointer( pointInstance, (void **)&point, "TGPoint3 *" );
 		ObjectClass *object;
-		PyEmbed::Unknown6F98E0( instance, (void **)&object, "ObjectClass *" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&object, "ObjectClass *" );
 		return object->GetRelativePositionInfo( point );
 	}
 	Py_INCREF( Py_None );
 	return Py_None;
 }
 
-// Declared ahead of their definitions: retail's order (VirtualSlot59 at 0x435670 calls GetRandomVertex at
+// Declared ahead of their definitions: retail's order (GetRandomVertexOnModel at 0x435670 calls GetRandomVertex at
 // 0x435B10, which calls CountVertices and FindVertex after it) shows the original declared them before
 // their callers.
 bool	GetRandomVertex( NiAVObject *object, NiGeometry **geometry, NiPoint3 **vertex, NiPoint3 **normal );
@@ -661,11 +661,11 @@ int		CountVertices( NiAVObject *object );
 
 /*
 ================
-ObjectClass::VirtualSlot59
+ObjectClass::GetRandomVertexOnModel
 ================
 */
 // FUNCTION: STBC 0x00435670
-bool ObjectClass::VirtualSlot59( NiPoint3 **vertex, NiPoint3 **normal, NiGeometry **geometry ) {
+bool ObjectClass::GetRandomVertexOnModel( NiPoint3 **vertex, NiPoint3 **normal, NiGeometry **geometry ) {
 	if ( niObject == NULL ) {
 		return false;
 	}
@@ -690,7 +690,7 @@ NiAVObject *ObjectClass::GetRandomPointOnModel( void ) {
 	NiPoint3 *vertex = NULL;
 	NiPoint3 *normal = NULL;
 	NiGeometry *geometry = NULL;
-	if ( VirtualSlot59( &vertex, &normal, &geometry ) ) {
+	if ( GetRandomVertexOnModel( &vertex, &normal, &geometry ) ) {
 		NiPoint3 translate = TGModelUtils::LocalToLocalPoint( geometry, node, *vertex );
 		point->SetTranslate( translate );
 		float scale = geometry->GetWorldScale() / node->GetWorldScale();
@@ -728,7 +728,7 @@ void ObjectClass::GetLocalRandomPointAndNormalOnModel( NiPoint3 *point, NiPoint3
 	NiPoint3 *vertex = NULL;
 	NiPoint3 *vertexNormal = NULL;
 	NiGeometry *geometry = NULL;
-	if ( VirtualSlot59( &vertex, &vertexNormal, &geometry ) ) {
+	if ( GetRandomVertexOnModel( &vertex, &vertexNormal, &geometry ) ) {
 		*point = TGModelUtils::LocalToLocalPoint( geometry, node, *vertex );
 		*normal = TGModelUtils::LocalToLocalUnitVector( geometry, node, *vertexNormal );
 	} else {
@@ -844,16 +844,16 @@ bool FindVertex( int *index, NiAVObject *object, NiGeometry **geometry, NiPoint3
 
 /*
 ================
-ObjectClass::VirtualSlot62
+ObjectClass::PickSegment
 
 Whether the ray hits the object: the collision model's test when it has
 one, else a pick through the model.
 ================
 */
 // FUNCTION: STBC 0x00435dc0
-bool ObjectClass::VirtualSlot62( NiPoint3 *origin, const NiPoint3 &direction, NiPick *pick ) {
-	if ( unknown58 != NULL ) {
-		return unknown58->FindSegmentIntersections( *origin, direction, *pick );
+bool ObjectClass::PickSegment( NiPoint3 *origin, const NiPoint3 &direction, NiPick *pick ) {
+	if ( collisionModel != NULL ) {
+		return collisionModel->FindSegmentIntersections( *origin, direction, *pick );
 	}
 	pick->SetTarget( GetNiObject() );
 	pick->PickObjects( *origin, direction, false );
@@ -862,16 +862,16 @@ bool ObjectClass::VirtualSlot62( NiPoint3 *origin, const NiPoint3 &direction, Ni
 
 /*
 ================
-ObjectClass::VirtualSlot63
+ObjectClass::PickRay
 
 Picks along the ray through the collision model when there is one, else
 through the model; true when something was hit.
 ================
 */
 // FUNCTION: STBC 0x00435e40
-bool ObjectClass::VirtualSlot63( const NiPoint3 *origin, const NiPoint3 &direction, NiPick *pick ) {
-	if ( unknown58 != NULL ) {
-		return unknown58->FindRayIntersections( *origin, direction, *pick );
+bool ObjectClass::PickRay( const NiPoint3 *origin, const NiPoint3 &direction, NiPick *pick ) {
+	if ( collisionModel != NULL ) {
+		return collisionModel->FindRayIntersections( *origin, direction, *pick );
 	}
 	pick->SetTarget( GetNiObject() );
 	pick->PickObjects( *origin, direction, false );
@@ -888,20 +888,20 @@ Whether the segment between the points hits the object.
 // FUNCTION: STBC 0x00435ec0
 bool ObjectClass::LineCollides( TGPoint3 *start, TGPoint3 *end ) {
 	NiPick pick;
-	return VirtualSlot62( start, *end - *start, &pick );
+	return PickSegment( start, *end - *start, &pick );
 }
 
 /*
 ================
-ObjectClass::Unknown435F50
+ObjectClass::SetCollisionModel
 
 Sets the collision model the ray tests use. Nothing in retail calls it: the
 linker kept it out of line with no references.
 ================
 */
 // FUNCTION: STBC 0x00435f50
-void ObjectClass::Unknown435F50( OBBModel *model ) {
-	unknown58 = model;
+void ObjectClass::SetCollisionModel( OBBForest *model ) {
+	collisionModel = model;
 }
 
 /*
@@ -950,14 +950,14 @@ void ObjectClass::RefreshReplacedTextures( void ) {
 
 /*
 ================
-ObjectClass::VirtualSlot58
+ObjectClass::GetWorldBox
 
 The corners of the box around the world bound: the center less and plus
 the radius on every axis.
 ================
 */
 // FUNCTION: STBC 0x004360c0
-void ObjectClass::VirtualSlot58( NiPoint3 *point1, NiPoint3 *point2 ) {
+void ObjectClass::GetWorldBox( NiPoint3 *point1, NiPoint3 *point2 ) {
 	NiBound &bound = GetWorldBound();
 	NiPoint3 extent( bound.radius, bound.radius, bound.radius );
 	*point1 = bound.center - extent;
@@ -968,31 +968,31 @@ void ObjectClass::VirtualSlot58( NiPoint3 *point1, NiPoint3 *point2 ) {
 ================
 ObjectClass::GetExtents
 
-The corners of the object's box in the world: slot 58's points, widened
-by the box at 0x40 and 0x4C when unknown3D is set.
+The corners of the object's box in the world: GetWorldBox's points, widened
+by the last box when lastBoxValid is set.
 ================
 */
 // FUNCTION: STBC 0x00436130
 void ObjectClass::GetExtents( NiPoint3 *minimum, NiPoint3 *maximum ) {
-	VirtualSlot58( minimum, maximum );
-	if ( unknown3D ) {
-		if ( minimum->x > unknown40.x ) {
-			minimum->x = unknown40.x;
+	GetWorldBox( minimum, maximum );
+	if ( lastBoxValid ) {
+		if ( minimum->x > lastBoxMin.x ) {
+			minimum->x = lastBoxMin.x;
 		}
-		if ( minimum->y > unknown40.y ) {
-			minimum->y = unknown40.y;
+		if ( minimum->y > lastBoxMin.y ) {
+			minimum->y = lastBoxMin.y;
 		}
-		if ( minimum->z > unknown40.z ) {
-			minimum->z = unknown40.z;
+		if ( minimum->z > lastBoxMin.z ) {
+			minimum->z = lastBoxMin.z;
 		}
-		if ( maximum->x < unknown4C.x ) {
-			maximum->x = unknown4C.x;
+		if ( maximum->x < lastBoxMax.x ) {
+			maximum->x = lastBoxMax.x;
 		}
-		if ( maximum->y < unknown4C.y ) {
-			maximum->y = unknown4C.y;
+		if ( maximum->y < lastBoxMax.y ) {
+			maximum->y = lastBoxMax.y;
 		}
-		if ( maximum->z < unknown4C.z ) {
-			maximum->z = unknown4C.z;
+		if ( maximum->z < lastBoxMax.z ) {
+			maximum->z = lastBoxMax.z;
 		}
 	}
 }
@@ -1016,11 +1016,11 @@ NiColorA *ObjectClass::GetAffiliationColor( void ) {
 				Mission *mission = episode->GetCurrentMission();
 				if ( mission != NULL ) {
 					ObjectGroup *friendlyGroup = NULL;
-					PyEmbed::Unknown6F98E0( mission->GetFriendlyGroup(), (void **)&friendlyGroup, "ObjectGroup" );
+					PyEmbed::GetTypedObjectPointer( mission->GetFriendlyGroup(), (void **)&friendlyGroup, "ObjectGroup" );
 					ObjectGroup *enemyGroup = NULL;
-					PyEmbed::Unknown6F98E0( mission->GetEnemyGroup(), (void **)&enemyGroup, "ObjectGroup" );
+					PyEmbed::GetTypedObjectPointer( mission->GetEnemyGroup(), (void **)&enemyGroup, "ObjectGroup" );
 					ObjectGroup *neutralGroup = NULL;
-					PyEmbed::Unknown6F98E0( mission->GetNeutralGroup(), (void **)&neutralGroup, "ObjectGroup" );
+					PyEmbed::GetTypedObjectPointer( mission->GetNeutralGroup(), (void **)&neutralGroup, "ObjectGroup" );
 					if ( friendlyGroup->IsNameInGroup( GetName() ) ) {
 						return &g_kRadarFriendlyColor;
 					}
@@ -1120,42 +1120,42 @@ void ObjectClass::SetScannable( bool scannable_ ) {
 }
 /*
 ================
-ObjectClass::WriteToStream
+ObjectClass::Serialize
 
-The collision flags, the two points of slot 58, the flags that say whether
+The collision flags, the two points of GetWorldBox, the flags that say whether
 the object can be hailed and scanned, and the replaced textures.
 ================
 */
 // FUNCTION: STBC 0x00436640
-bool ObjectClass::WriteToStream( TGStream *stream ) {
-	if ( !BaseObjectClass::WriteToStream( stream ) ) {
+bool ObjectClass::Serialize( TGStream *stream ) {
+	if ( !BaseObjectClass::Serialize( stream ) ) {
 		return false;
 	}
 
 	stream->WriteChar( collisionFlags );
-	stream->WriteBool( unknown3D );
-	stream->WriteFloat( unknown40.x );
-	stream->WriteFloat( unknown40.y );
-	stream->WriteFloat( unknown40.z );
-	stream->WriteFloat( unknown4C.x );
-	stream->WriteFloat( unknown4C.y );
-	stream->WriteFloat( unknown4C.z );
+	stream->WriteBool( lastBoxValid );
+	stream->WriteFloat( lastBoxMin.x );
+	stream->WriteFloat( lastBoxMin.y );
+	stream->WriteFloat( lastBoxMin.z );
+	stream->WriteFloat( lastBoxMax.x );
+	stream->WriteFloat( lastBoxMax.y );
+	stream->WriteFloat( lastBoxMax.z );
 	stream->WriteBool( hailable );
 	stream->WriteBool( scannable );
-	VirtualSlot64( stream );
+	SerializeReplacedTextures( stream );
 	return true;
 }
 
 /*
 ================
-ObjectClass::VirtualSlot64
+ObjectClass::SerializeReplacedTextures
 
 Writes the replaced textures: the count, then for each the length of its
 block and the block.
 ================
 */
-// FUNCTION: STBC 0x004366e0 ?VirtualSlot64@ObjectClass@@UAE_NPAVTGStream@@@Z
-bool ObjectClass::VirtualSlot64( TGStream *stream ) {
+// FUNCTION: STBC 0x004366e0 ?SerializeReplacedTextures@ObjectClass@@UAE_NPAVTGStream@@@Z
+bool ObjectClass::SerializeReplacedTextures( TGStream *stream ) {
 	stream->WriteInt( numReplacedTextures );
 	for ( int i = 0; i < numReplacedTextures; i++ ) {
 		char *textures = replacedTextures[i];
@@ -1169,38 +1169,38 @@ bool ObjectClass::VirtualSlot64( TGStream *stream ) {
 
 /*
 ================
-ObjectClass::ReadFromStream
+ObjectClass::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00436760
-bool ObjectClass::ReadFromStream( TGStream *stream ) {
-	if ( !BaseObjectClass::ReadFromStream( stream ) ) {
+bool ObjectClass::UnSerialize( TGStream *stream ) {
+	if ( !BaseObjectClass::UnSerialize( stream ) ) {
 		return false;
 	}
 
 	collisionFlags = stream->ReadChar();
-	unknown3D = stream->ReadBool();
-	unknown40.x = stream->ReadFloat();
-	unknown40.y = stream->ReadFloat();
-	unknown40.z = stream->ReadFloat();
-	unknown4C.x = stream->ReadFloat();
-	unknown4C.y = stream->ReadFloat();
-	unknown4C.z = stream->ReadFloat();
+	lastBoxValid = stream->ReadBool();
+	lastBoxMin.x = stream->ReadFloat();
+	lastBoxMin.y = stream->ReadFloat();
+	lastBoxMin.z = stream->ReadFloat();
+	lastBoxMax.x = stream->ReadFloat();
+	lastBoxMax.y = stream->ReadFloat();
+	lastBoxMax.z = stream->ReadFloat();
 	hailable = stream->ReadBool();
 	scannable = stream->ReadBool();
-	VirtualSlot65( stream );
+	UnSerializeReplacedTextures( stream );
 	return true;
 }
 
 /*
 ================
-ObjectClass::VirtualSlot65
+ObjectClass::UnSerializeReplacedTextures
 
-Reads the replaced textures VirtualSlot64 writes.
+Reads the replaced textures SerializeReplacedTextures writes.
 ================
 */
-// FUNCTION: STBC 0x004367f0 ?VirtualSlot65@ObjectClass@@UAE_NPAVTGStream@@@Z
-bool ObjectClass::VirtualSlot65( TGStream *stream ) {
+// FUNCTION: STBC 0x004367f0 ?UnSerializeReplacedTextures@ObjectClass@@UAE_NPAVTGStream@@@Z
+bool ObjectClass::UnSerializeReplacedTextures( TGStream *stream ) {
 	numReplacedTextures = stream->ReadInt();
 	if ( numReplacedTextures > 0 ) {
 		replacedTextures = (char **)malloc( numReplacedTextures * sizeof( char * ) );

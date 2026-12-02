@@ -3,7 +3,7 @@
 
 	VisibleDamageBuilder.h
 
-	The part of a VisibleDamage (at 0x20) that keeps, for each triangle
+	The part of a Damage (at 0x20) that keeps, for each triangle
 	shape of the damaged model, the data the damage is built from
 	(VisibleDamagePiece), and answers which triangles a shape is drawn
 	with: its piece's, or the shape's own.
@@ -41,7 +41,7 @@
 #include "NiTriShape.h"
 #include "NiNode.h"
 #include "MetaVolume.h"
-#include "OBBModel.h"
+#include "OBBForest.h"
 
 class DamageVoxelGrid;
 class SimpleFeatureCollector;
@@ -65,7 +65,9 @@ EdgeMap *.
 // FUNCTION: STBC 0x004b7150 ??1EdgeMap@@UAE@XZ @game/VisibleDamageBuilder
 class EdgeMap : public NiTMap<__int64, unsigned short> {
 public:
-	// (retail keeps an out-of-line copy at 0x4B7100 that no unit emits yet)
+	// Out of line in retail, where some of this build's draft callers still
+	// expand it.
+	// FUNCTION: STBC 0x004b7100 ??0EdgeMap@@QAE@XZ @game/VisibleDamageBuilder
 						EdgeMap() {}
 
 	// (invented) records the mesh index of an edge's cut point
@@ -80,7 +82,7 @@ One triangle shape's damage data (invented name). Evidence: the
 destructor (0x4B3C00) frees the triangle lists at 0x78 and 0x7C, then
 destroys six bit arrays (0x70-0x48), four smart pointers (0x44-0x38), a
 list (0x04) and the shape (0x00). Its size and its other members are not
-known yet. The OBB ray tests hand the piece that VisibleDamage's slot 0
+known yet. The OBB ray tests hand the piece that Damage's slot 0
 found to its slots 1 and 2, which weigh its damage volumes at a point of
 its shape (0x4B49B0); 0x4B4B40 adds a volume to the piece of every shape
 the volume's sphere touches.
@@ -88,52 +90,59 @@ the volume's sphere touches.
 */
 class VisibleDamagePiece {
 public:
-						VisibleDamagePiece( NiTriShape *shape_, NiNode *model, float unknown );
+						VisibleDamagePiece( NiTriShape *shape_, NiNode *model, float damageRes );
 						~VisibleDamagePiece();
 
-	// whether the triangle's bit is set in unknown4C (invented name)
-	bool				IsTriangleSet( unsigned short triangle ) const { return unknown48.IsSet( triangle ); }
-	// clears the triangle's bit and takes it out of the list at 0x7C,
-	// moving the last one into its place (invented name)
-	void				Unknown4B45E0( unsigned short triangle );
-	// folds the triangle into its first corner and sets its bit at 0x50,
-	// first giving the shape a copy of its data when the data is shared
-	// (invented name)
-	void				Unknown4B4380( unsigned short triangle );
-	// sets the triangle's bit at 0x58; a triangle newly set leaves the list
-	// and is folded unless its bit at 0x50 is set (invented name)
-	void				Unknown4B4660( unsigned short triangle );
+	// whether the triangle's bit is set in touchedTriangles (invented name)
+	bool				IsTriangleTouched( unsigned short triangle ) const { return touchedTriangles.IsSet( triangle ); }
+	// clears the triangle's bit in touchedTriangles and takes it out of
+	// touchedList, moving the last one into its place (name invented)
+	void				RemoveTouched( unsigned short triangle );
+	// folds the triangle into its first corner and sets its bit in
+	// foldedTriangles, first giving the shape a copy of its data when the
+	// data is shared (name invented)
+	void				FoldTriangle( unsigned short triangle );
+	// sets the triangle's bit in removedTriangles; a triangle newly set is
+	// no longer touched and is folded unless it already is (name invented:
+	// the builder's ClipToGrid removes the triangles outside the grid with it)
+	void				RemoveTriangle( unsigned short triangle );
 	// moves the shape and its damage shapes under other's nodes, the shape
 	// keeping its place in the world against model, and drops the volumes
-	// that miss the box (no caller in retail; invented name)
-	void				Unknown4B3D70( MetaSurfacePolygonizer *other, NiNode *model, const NiPoint3 *boxMin, const NiPoint3 *boxMax );
+	// that miss the box (no caller in retail; name invented)
+	void				MoveTo( MetaSurfacePolygonizer *other, NiNode *model, const NiPoint3 *boxMin, const NiPoint3 *boxMax );
 	// a new piece for other, of a copy of the shape hung under other's
 	// model, with this piece's triangles and marks and the volumes that
-	// meet the box; model is not used (invented name)
-	VisibleDamagePiece *	Unknown4B3FE0( MetaSurfacePolygonizer *other, NiNode *model, const NiPoint3 *boxMin, const NiPoint3 *boxMax );
+	// meet the box; model is not used (name invented: CopyPiecesInGrid
+	// hands the copies to the builder of the piece that breaks off)
+	VisibleDamagePiece *	CopyTo( MetaSurfacePolygonizer *other, NiNode *model, const NiPoint3 *boxMin, const NiPoint3 *boxMax );
 
 	NiPointer<NiTriShape>	shape;			// 0x00 the shape the piece belongs to
 	NiTList<MetaVolume *>	volumes;		// 0x04 the damage volumes that touch the shape
-	int					unknown1C;			// 0x1C
+	int					flags;				// 0x1C bit 0: a volume touched the piece since its last build (name invented)
 	int					unknown20;			// 0x20
 	int					unknown24;			// 0x24
 	int					unknown28;			// 0x28
 	int					unknown2C;			// 0x2C
 	int					unknown30;			// 0x30
 	int					unknown34;			// 0x34
-	NiPointer<NiTriShape>	unknown38;		// 0x38 the damage built from meshes[0], under the builder's unknown24
-	NiPointer<NiTriShape>	unknown3C;		// 0x3C its back faces, under unknown30
-	NiPointer<NiTriShape>	unknown40;		// 0x40 the damage built from meshes[1], under unknown28
-	NiPointer<NiTriShape>	unknown44;		// 0x44 the damage built from meshes[2], under unknown2C
-	DamageBitArray		unknown48;			// 0x48 a bit per triangle
-	DamageBitArray		unknown50;			// 0x50
-	DamageBitArray		unknown58;			// 0x58
-	DamageBitArray		unknown60;			// 0x60
-	DamageBitArray		unknown68;			// 0x68
-	DamageBitArray		unknown70;			// 0x70
+	// The shapes built from the builder's three meshes, DamageTool.exe's
+	// ms_pBaseFeatures, ms_pDamageFeatures and ms_pHoleFeatures (names
+	// invented, after them).
+	NiPointer<NiTriShape>	baseShape;		// 0x38 the damage built from meshes[0], under the builder's baseNode
+	NiPointer<NiTriShape>	insideShape;	// 0x3C its back faces, under insideNode
+	NiPointer<NiTriShape>	damageShape;	// 0x40 the damage built from meshes[1], under damageNode
+	NiPointer<NiTriShape>	holeShape;		// 0x44 the damage built from meshes[2], under holeNode
+	// A bit per triangle, the last per vertex (names invented, from their
+	// writers and readers).
+	DamageBitArray		touchedTriangles;	// 0x48 touched by a volume, waiting for the next build
+	DamageBitArray		foldedTriangles;	// 0x50 folded into a point in the shape's own list
+	DamageBitArray		removedTriangles;	// 0x58 gone with the part that broke off; the OBB tests skip them
+	DamageBitArray		cutTriangles;		// 0x60 cut by the polygonizer's grid
+	DamageBitArray		largeTriangles;		// 0x68 longer than twice the damage resolution
+	DamageBitArray		removedVertices;	// 0x70 outside the grid; weighed as fully damaged
 	unsigned short *	triList;			// 0x78 owned: the triangles the shape is drawn with
-	unsigned short *	unknown7C;			// 0x7C owned: unknown80 triangles
-	unsigned short		unknown80;			// 0x80
+	unsigned short *	touchedList;		// 0x7C owned: the touched triangles, touchedCount of them (name invented)
+	unsigned short		touchedCount;		// 0x80
 };
 
 /*
@@ -152,92 +161,124 @@ public:
 	// When the first corner of a triangle edge is the triangle's own and
 	// the triangle's bit is set in its shape's piece, replaces the edge's
 	// corners with the triangle's other two; the piece is looked up once
-	// and kept in *piece (invented name)
-	bool				Unknown4B48C0( NiTriShape *shape, int triangle, const unsigned short *corner, unsigned short *corner1,
+	// and kept in *piece. DamageTool.exe's Preprocess (0x40D5D0) takes five
+	// arguments, the corners by reference; retail's has the piece as a
+	// sixth (ret 0x18) and reads the corners through pointers
+	bool				Preprocess( NiTriShape *shape, int triangle, const unsigned short *corner, unsigned short *corner1,
 									   unsigned short *corner2, VisibleDamagePiece **piece );
 
-	// the piece's bit arrays at 0x58 and 0x70, or NULL without a piece
-	// (invented names)
-	DamageBitArray *	GetUnknown58( NiTriShape *shape );
-	DamageBitArray *	GetUnknown70( NiTriShape *shape );
+	// the piece's removed triangles and vertices, or NULL without a piece
+	// (names invented, as Damage's slots 3 and 4, which forward here)
+	DamageBitArray *	GetRemovedTriangles( NiTriShape *shape );
+	DamageBitArray *	GetRemovedVertices( NiTriShape *shape );
 
 	// whether the piece's damage volumes add up, at point in the frame of
-	// the piece's shape, to more than unknown08 (invented name)
-	bool				Unknown4B49B0( VisibleDamagePiece *piece, const NiPoint3 *point );
+	// the piece's shape, to more than damageLevel (DamageTool.exe's name,
+	// 0x40D640 ?PointInHole@MetaSurfacePolygonizer@@QAE_NPAVNiTriShape@@AAVNiPoint3@@@Z:
+	// the same place and opening, there taking the shape and summing
+	// through MetaVolumePool::GetSampleAtPoint)
+	bool				PointInHole( VisibleDamagePiece *piece, const NiPoint3 *point );
 
 	// takes the damaged model: a piece for each of its triangle shapes, and
 	// the nodes and properties the damage is drawn with; the three
-	// properties come from VisibleDamage (invented name)
-	void				SetModel( NiNode *model_, NiProperty *property0, NiProperty *property1, NiProperty *property2 );
+	// properties come from Damage. The name is DamageTool.exe's
+	// (SetUpSceneGraph, 0x4119A0, with NiTextureProperty *
+	// arguments); with those this build expands the NiPointer<NiProperty>
+	// copy that retail calls out of line (0x42FD00), so retail's are
+	// NiProperty *
+	void				SetUpSceneGraph( NiNode *model_, NiProperty *property0, NiProperty *property1, NiProperty *property2 );
 	// adds to list the pieces whose shape's world bound, in model's frame,
-	// meets the box (no caller in retail; invented name)
-	void				Unknown4B93D0( NiTList<VisibleDamagePiece *> *list, NiNode *model, const NiPoint3 *boxMin, const NiPoint3 *boxMax );
+	// meets the box (no caller in retail; name invented)
+	void				GetPiecesInBox( NiTList<VisibleDamagePiece *> *list, NiNode *model, const NiPoint3 *boxMin, const NiPoint3 *boxMax );
 	// a piece for each triangle shape under object (invented name)
 	void				AddPieces( NiAVObject *object );
 
 	// gives the volume to the piece of every shape its sphere touches, and
-	// marks the touched triangles that are neither in unknown48 nor in
-	// unknown58 in unknown48 and the list at 0x7C (invented name)
+	// marks the triangles it touches that are neither touched nor removed
+	// yet in touchedTriangles and touchedList (invented name)
 	void				AddVolume( MetaVolume *volume );
 
 	// the shared meshes the pieces are built in, made at startup and freed at
-	// shutdown (invented names)
-	static void			Init();
+	// shutdown (DamageTool.exe 0x40D120 and 0x40D200)
+	static void			Initialize();
 	static void			Shutdown();
 
-	// the settings (invented names)
-	float				GetUnknown08() const { return unknown08; }
-	float				GetUnknown0C() const { return unknown0C; }
-	float				GetUnknown10() const { return unknown10; }
-	bool				GetUnknown18() const { return unknown18; }
-	bool				GetUnknown19() const { return unknown19; }
-	// their setters, which VisibleDamage's SetBuilderUnknown* wrap (DamageTool.exe's
+	// the settings (names invented, after Damage's setters below)
+	float				GetDamageLevel() const { return damageLevel; }
+	float				GetScorchLevel() const { return scorchLevel; }
+	float				GetDamageRes() const { return damageRes; }
+	bool				IsDamageGeometryEnabled() const { return damageGeometryEnabled; }
+	bool				GetGenerateHoleGeometry() const { return generateHoleGeometry; }
+	// their setters, which Damage's wrap (DamageTool.exe's
 	// Damage::SetSurfaceDamageLevel, SetSurfaceScorchLevel, SetSurfaceDamageRes and
-	// SetSurfaceGenerateHoleGeometry, 0x40C010-0x40C040) (invented names)
-	void				SetUnknown08( float value ) { unknown08 = value; }
-	void				SetUnknown0C( float value ) { unknown0C = value; }
-	void				SetUnknown10( float value ) { unknown10 = value; }
-	void				SetUnknown19( bool value ) { unknown19 = value; }
+	// SetSurfaceGenerateHoleGeometry, 0x40C010-0x40C040) (names invented,
+	// after those)
+	void				SetDamageLevel( float value ) { damageLevel = value; }
+	void				SetScorchLevel( float value ) { scorchLevel = value; }
+	void				SetDamageRes( float value ) { damageRes = value; }
+	void				SetGenerateHoleGeometry( bool value ) { generateHoleGeometry = value; }
 
-	// builds the pieces' damage only with the damaged model's data at 0x20
-	// (invented name)
-	void				SetUnknown18( bool enable );
+	// builds the pieces' damage only with the damaged model's data at 0x20;
+	// named after DamageableObject's setting that Damage passes it
+	void				SetDamageGeometryEnabled( bool enable );
 
 	// sorts the pieces' triangles against the polygonizer's current grid
-	// (invented name)
-	void				Unknown4BA250( void );
-	// gives other the pieces that meet the grid's box, cut to it (invented
-	// name)
-	void				Unknown4BA030( DamageVoxelGrid *grid_, MetaSurfacePolygonizer *other );
+	// (name invented, as the polygonizer's ClipToGrid, which Damage calls
+	// first)
+	void				ClipToGrid( void );
+	// gives other the pieces that meet the grid's box, cut to it (name
+	// invented; Damage::CloneGrid calls it)
+	void				CopyPiecesInGrid( DamageVoxelGrid *grid_, MetaSurfacePolygonizer *other );
 	// takes the piece off the model and deletes it (invented name)
 	void				RemovePiece( VisibleDamagePiece *piece );
 	// sample a triangle (three points) against the current grid: no
-	// sample in a set cell; some sample in a cell not set (invented names)
-	bool				Unknown4B98B0( const NiPoint3 *triangle );
-	bool				Unknown4B9C80( const NiPoint3 *triangle );
+	// sample in a set cell; some sample in a cell not set (names invented:
+	// ClipToGrid takes a large triangle as gone or cut by them)
+	bool				IsTriangleOutsideGrid( const NiPoint3 *triangle );
+	bool				IsTrianglePartlyOutsideGrid( const NiPoint3 *triangle );
 
 	// rebuilds the damage of the pieces new volumes touched; with force,
-	// even when none did (invented name)
-	void				Unknown4B4E50( bool force );
-	// draws the piece's rebuilt damage from the shared meshes (invented name)
+	// even when none did (DamageTool.exe's Refresh( void ), 0x40DE40;
+	// retail's takes force, ret 4)
+	void				Refresh( bool force );
+protected:
+	// draws the piece's rebuilt damage from the shared meshes
+	// (DamageTool.exe 0x40E4D0, there with a TriShapeInfo *, its name for
+	// the piece)
 	void				CollectFeatures( VisibleDamagePiece *piece );
 	// gives the damage shape the source shape's texture properties and the
-	// vertex colour and white material it is drawn with (invented name)
-	void				Unknown4B8AE0( NiTriShape *damage, NiTriShape *source );
+	// vertex colour and white material it is drawn with (DamageTool.exe
+	// 0x4113A0)
+	void				CopyTextureState( NiTriShape *damage, NiTriShape *source );
 	// tessellates a large triangle into a grid of small ones weighed one by
 	// one, inside the polygonizer's grid when inGrid; false when the
-	// triangle is small enough or the grid leaves it whole (invented name)
-	bool				Unknown4B5ED0( unsigned short *remap0, unsigned short *remap1, unsigned short *remap2, bool inGrid,
+	// triangle is small enough or the grid leaves it whole.
+	//
+	// SubdivideTri, ProcessTri, ProcessDamageTri, ProcessDamageAndHoleTri
+	// and ProcessMesh are DamageTool.exe's (0x40F0C0, 0x40EDC0-0x4119A0),
+	// whose lists differ from retail's: each takes a float that retail's
+	// lack (retail's SubdivideTri compares the longest edge with twice
+	// damageRes where DamageTool's has the argument), so retail's are one
+	// argument shorter (ret
+	// 0x2C, 0x1C and 0x24 for ProcessTri, ProcessDamageTri and
+	// ProcessDamageAndHoleTri against DamageTool's 12, 8 and 10); retail's
+	// SubdivideTri tests a bool in DamageTool's fourth place and takes the
+	// triangle and the flags after it (it reads the corners from its fifth
+	// argument and stores the flags through its sixth), and its ProcessMesh
+	// adds the two bit arrays (ret 0x3C, 15 against 14). DamageTool's
+	// const pointers and unsigned counts give the same code; these stay
+	// fitted to retail.
+	bool				SubdivideTri( unsigned short *remap0, unsigned short *remap1, unsigned short *remap2, bool inGrid,
 									   unsigned short *triangle, unsigned short *flags, NiPoint3 *vertices, NiPoint2 *textures,
 									   NiPoint3 *normals, int volumeCount, MetaVolume **volumes );
 	// cuts one triangle by its corners' weights into the shared meshes and
-	// returns the classes of its corners (invented name)
+	// returns the classes of its corners
 	unsigned short		ProcessTri( unsigned short *remap0, unsigned short *remap1, unsigned short *remap2, EdgeMap *edges0,
 									   EdgeMap *edges1, EdgeMap *edges2, unsigned short *triangle, float *weights,
 									   NiPoint3 *vertices, NiPoint2 *textures, NiPoint3 *normals );
 	// the second cut of one polygon of a cut triangle's six points, by
-	// unknown08: into meshes[1] only, or with unknown19 into meshes[1] and
-	// meshes[2] (invented names)
+	// damageLevel: into meshes[1] only, or with generateHoleGeometry into meshes[1] and
+	// meshes[2]
 	unsigned short		ProcessDamageTri( unsigned short *remap1, EdgeMap *edges1, const unsigned short *corners, const __int64 *keys,
 									   const float *weights, const NiPoint3 *points, const NiPoint2 *textures );
 	unsigned short		ProcessDamageAndHoleTri( unsigned short *remap1, unsigned short *remap2, EdgeMap *edges1, EdgeMap *edges2,
@@ -245,34 +286,39 @@ public:
 									   const NiPoint2 *textures );
 	// cuts the touched triangles by their corners' weights into the shared
 	// meshes; the remaps take each shape vertex to its copy in the meshes
-	// (invented name)
 	void				ProcessMesh( unsigned short *remap0, unsigned short *remap1, unsigned short *remap2,
 									   DamageBitArray *gridTriangles, DamageBitArray *largeTriangles, unsigned short triangleCount,
 									   unsigned short *triangles, unsigned short *triangleFlags, float *weights, NiPoint3 *vertices,
 									   NiPoint2 *textures, NiPoint3 *normals, int volumeCount, MetaVolume **volumes, bool );
 
-protected:
-	friend class VisibleDamage;		// sets the settings and shares the smart pointers
+	friend class Damage;		// sets the settings and shares the smart pointers
 	friend class VisibleDamagePiece;	// hangs its shapes under another builder's nodes
 
 	// the piece of the shape, or NULL
 	VisibleDamagePiece *	FindPiece( NiTriShape *shape );
 
 	DamageVoxelGrid *	grid;				// 0x04 the polygonizer's current grid
-	float				unknown08;			// 0x08 0.8 at first
-	float				unknown0C;			// 0x0C 0.5 at first
-	float				unknown10;			// 0x10 NI_INFINITY at first
-	float				unknown14;			// 0x14 0.1 at first
-	bool				unknown18;			// 0x18
-	bool				unknown19;			// 0x19
-	NiPointer<OBBModel>	obbModel;			// 0x1C the damaged model's OBBModel (invented name)
+	// 0x08-0x19: the settings, named after Damage's setters (DamageTool.exe's
+	// SetSurfaceDamageLevel, SetSurfaceScorchLevel, SetSurfaceDamageRes and
+	// SetSurfaceGenerateHoleGeometry) and DamageableObject's
+	// IsDamageGeometryEnabled, which SetupModel passes through Damage
+	float				damageLevel;		// 0x08 0.8 at first
+	float				scorchLevel;		// 0x0C 0.5 at first
+	float				damageRes;			// 0x10 NI_INFINITY at first: a triangle longer than twice it is tessellated
+	float				unknown14;			// 0x14 0.1 at first; nothing reads it
+	bool				damageGeometryEnabled;	// 0x18
+	bool				generateHoleGeometry;	// 0x19 build the hole shapes (meshes[2]) apart
+	NiPointer<OBBForest>	obbModel;			// 0x1C the damaged model's OBBForest (invented name)
 	NiPointer<NiNode>	model;				// 0x20 the damaged model
-	NiPointer<NiNode>	unknown24;			// 0x24 a node under the model (TODO identity: what hangs under it)
-	NiPointer<NiNode>	unknown28;			// 0x28 a node under the model, with vertex colours from the emissive colour
-	NiPointer<NiNode>	unknown2C;			// 0x2C a node under unknown28
-	NiPointer<NiNode>	unknown30;			// 0x30 a node under the model, lit only by a white emissive material
+	// The nodes the pieces' shapes hang under, with the textures Damage
+	// passes SetUpSceneGraph (names invented, after the shapes and
+	// textures).
+	NiPointer<NiNode>	baseNode;			// 0x24 a node under the model: the pieces' baseShape
+	NiPointer<NiNode>	damageNode;			// 0x28 a node under the model, with vertex colours from the emissive colour and the surface damage texture
+	NiPointer<NiNode>	holeNode;			// 0x2C a node under damageNode, with the surface hole texture
+	NiPointer<NiNode>	insideNode;			// 0x30 a node under the model, lit only by a white emissive material, with the inside texture
 	NiPointer<MetaVolumePool>	volumeList;	// 0x34 the object's damage volumes
-	bool				unknown38;			// 0x38
+	bool				needsRefresh;		// 0x38 a volume touched the model since the last Refresh (name invented)
 	NiTList<VisibleDamagePiece *>	pieces;	// 0x3C owned: one per shape
 
 	static SimpleFeatureCollector *	meshes[3];	// the first with texture coordinates, normals and colours

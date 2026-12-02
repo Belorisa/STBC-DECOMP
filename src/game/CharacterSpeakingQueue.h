@@ -31,7 +31,7 @@ class TGAction;
 class TGEvent;
 
 // GetObjType's value for a CharacterSpeakingQueue.
-#define CHARACTERSPEAKINGQUEUE_TYPE		0x8017
+#define CT_CHARACTER_SPEAKING_QUEUE		0x8017
 
 /*
 ================
@@ -60,10 +60,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00441af0 ?GetObjType@CharacterSpeakingQueue@@UAEHXZ @game/UtopiaModule
-	virtual int		GetObjType( void ) { return CHARACTERSPEAKINGQUEUE_TYPE; }
+	virtual int		GetObjType( void ) { return CT_CHARACTER_SPEAKING_QUEUE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x00441b40 ?GetClassName@CharacterSpeakingQueue@@UAEPADXZ @game/UtopiaModule
@@ -123,7 +123,7 @@ CharacterSpeakingQueue::IsTypeOf
 */
 // FUNCTION: STBC 0x00441b00 ?IsTypeOf@CharacterSpeakingQueue@@UAE_NH@Z @game/UtopiaModule
 inline bool CharacterSpeakingQueue::IsTypeOf( int type ) {
-	if ( type == CHARACTERSPEAKINGQUEUE_TYPE ) {
+	if ( type == CT_CHARACTER_SPEAKING_QUEUE ) {
 		return true;
 	}
 	return TGEventHandlerObject::IsTypeOf( type );

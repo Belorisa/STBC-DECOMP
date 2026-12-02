@@ -7,3 +7,5 @@
 {"date": "2026-11-18", "kind": "try", "lane": "yx-on", "by": "opus", "from": 96.8, "to": 99.2, "how": "/YX on: 96.8 -> 99.2, the NiColorA EH state now agrees; left: the memset lea (sibling wall of 0x68D040/0x697BC0); not retried", "wall": "register"}
 {"date": "2026-11-18", "kind": "score", "lane": "yx-on", "commit": "b08d7209ce", "from": 96.8, "to": 99.2, "status": "DIFF"}
 {"date": "2026-11-18", "kind": "try", "lane": "yx-moved", "by": "opus", "from": 99.2, "to": 99.2, "how": "memset( flags + 8, true, 4 ) in place of &flags[8]: no move (same IL); the memset lea stays", "wall": "register"}
+{"date": "2026-12-01", "kind": "rename", "lane": "names-objects", "by": "opus", "from": 99.2, "to": 99.2, "how": "Unknown686F00 -> CreateArcLines"}
+{"date": "2026-12-02", "kind": "rename", "lane": "names-sim", "by": "opus", "from": 99.2, "to": 99.2, "how": "PARKED note's citations: PulseWeaponProperty::Unknown68D040, TractorBeamProperty::Unknown697BC0 -> CreateArcLines"}

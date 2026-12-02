@@ -20,21 +20,21 @@
 #include "NiProperty.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiSpecularPropertyLoadRecord
-
-The record CreateObject hands the stream: NiObjectNET's link IDs under a
-vtable of its own (0x89A0D0). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x008067c0 ??_GNiSpecularPropertyLoadRecord@@UAEPAXI@Z @netimmerse/NiSpecularProperty
-class NiSpecularPropertyLoadRecord : public NiObjectNETLoadRecord {
-};
-
 // FUNCTION: STBC 0x0066ef60 ??_GNiSpecularProperty@@UAEPAXI@Z @game/CharacterClass
 class NiSpecularProperty : public NiProperty {
 public:
+	/*
+	================
+	NiSpecularProperty::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObjectNET's link IDs under a
+	vtable of its own (0x89A0D0). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x008067c0 ??_GLinkRecord@NiSpecularProperty@@UAEPAXI@Z @netimmerse/NiSpecularProperty
+	class LinkRecord : public NiObjectNET::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x66EF50 ?GetRTTI@NiSpecularProperty@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -68,8 +68,8 @@ public:
 	static NiPointer<NiSpecularProperty>	GetDefault() { return defaultProperty; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
@@ -77,6 +77,8 @@ public:
 	static NiPointer<NiSpecularProperty>	defaultProperty;	// name invented
 
 protected:
+	void					CopyMembers( NiSpecularProperty *dest );
+
 	// the fields of the flags
 	enum {
 		SPECULAR_POS		= 0

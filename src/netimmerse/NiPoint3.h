@@ -78,10 +78,12 @@ public:
 	static const NiPoint3	UNIT_Y;
 	static const NiPoint3	UNIT_Z;
 
+protected:
 	// The fast square root table: for each of the 128 leading mantissa
 	// values, the mantissa of the square root, for even (first half) and odd
 	// (second half) exponents.
 	static unsigned int *	InitSqrtTable();
+public:
 
 	static unsigned int *	sqrtTable;
 };
@@ -116,7 +118,7 @@ inline NiPoint3 NiPoint3::operator-( const NiPoint3 &pt ) const {
 }
 
 // its out-of-line copy is 0x469620
-// FUNCTION: STBC 0x469620 ??DNiPoint3@@QBEMABV0@@Z @game/OBBNode
+// FUNCTION: STBC 0x469620 ??DNiPoint3@@QBEMABV0@@Z @game/OBBRoot
 inline float NiPoint3::operator*( const NiPoint3 &pt ) const {
 	return x * pt.x + y * pt.y + z * pt.z;
 }

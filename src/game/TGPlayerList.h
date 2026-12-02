@@ -16,7 +16,7 @@
 #ifndef __TGPLAYERLIST_H__
 #define __TGPLAYERLIST_H__
 
-#include "SortedArray.h"
+#include "TGSortedList.h"
 #include "TGNetPlayer.h"
 
 // FUNCTION: STBC 0x006b34b0 ??_GTGPlayerList@@UAEPAXI@Z @game/TGNetwork
@@ -29,11 +29,11 @@ public:
 	int				GetNumPlayers( void ) { return players.GetCount(); }
 	TGNetPlayer **	GetPlayerList( void ) { return players.GetItems(); }
 	TGNetPlayer *	GetPlayerAtIndex( int index );
-	TGNetPlayer *	GetPlayerByNetID( int netID ) { return players.Get( netID ); }		// invented name
+	TGNetPlayer *	GetPlayerByNetID( int netID ) { return players.GetItem( netID ); }		// invented name
 	TGNetPlayer *	GetPlayerFromAddress( int address );
 	bool	ChangePlayerNetID( int address, int netID );
 	// The player with the net ID, found by the binary search; NULL when there is none (invented name).
-	TGNetPlayer *	GetPlayerFromID( int netID ) { return players.Get( netID ); }
+	TGNetPlayer *	GetPlayerFromID( int netID ) { return players.GetItem( netID ); }
 	void	DeletePlayerByAddress( int address );
 	int		AddPlayer( TGNetPlayer *player ) { return players.Insert( player ); }
 	// Deletes the player with the net ID, if there is one.
@@ -41,12 +41,12 @@ public:
 	// Deletes the player at the index of the array.
 	void	DeletePlayerAtIndex( int index ) { players.DeleteAt( index ); }
 	// The player with the net ID, or NULL (the SWIG name).
-	TGNetPlayer *	GetPlayer( int netID ) { return players.Get( netID ); }
+	TGNetPlayer *	GetPlayer( int netID ) { return players.GetItem( netID ); }
 	// Deletes every player (invented name).
 	void	DeleteAllPlayers( void ) { players.DeleteAll(); }
 
 protected:
-	SortedArray<TGNetPlayer, int>	players;		// 0x04 owned, by net ID
+	TGSortedList<TGNetPlayer, int>	players;		// 0x04 owned, by net ID
 };
 
 #endif /* !__TGPLAYERLIST_H__ */

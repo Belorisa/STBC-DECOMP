@@ -16,7 +16,7 @@
 	constructor 0x486FA0 with the scripted AI, which it then deletes; the
 	constructor and the stream constructor (0x487650) store the vtable
 	0x88BEC4 (PreprocessingAI's 23 slots: the destructor 0x487060,
-	WriteToStream 0x487620, GetAIType 0x487030, VirtualSlot20 0x487040 and
+	Serialize 0x487620, GetAIType 0x487030, IsAIType 0x487040 and
 	the preprocessing call 0x487100 are overridden). The constructor reads
 	the script attribute "bConservePower" into 0x4C. The class has no name
 	string: it is named after OptimizedFireScript and OptimizedSelectTarget,
@@ -51,9 +51,9 @@ public:
 	virtual				~OptimizedManagePower( void );
 
 	// ArtificialIntelligence
-	virtual bool		WriteToStream( TGStream *stream );
+	virtual bool		Serialize( TGStream *stream );
 	virtual int			GetAIType( void );
-	virtual bool		VirtualSlot20( int type );
+	virtual bool		IsAIType( int type );
 
 	// PreprocessingAI
 	virtual int			CallPreprocessingMethod( double time );

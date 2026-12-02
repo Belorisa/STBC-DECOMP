@@ -38,8 +38,8 @@
 #include "NiTList.h"
 #include "NiTStringMap.h"
 
-class NiDynamicEffect;
 class NiImage;
+class NiLight;
 class NiMaterialProperty;
 class NiNode;
 class NiRawImageData;
@@ -53,7 +53,7 @@ class TGModelPropertySet;
 class TGObject;
 
 // GetObjType's value for a BridgeObjectClass (the type its Cast checks).
-#define BRIDGEOBJECTCLASS_TYPE		0x8019
+#define CT_BRIDGE_OBJECT		0x8019
 
 // The states of the bridge's LCARS panels (invented names): FlickerLCARs
 // sets LCARS_FLICKERING and keeps the state it interrupts, TurnLCARsOff
@@ -90,8 +90,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -138,14 +138,14 @@ public:
 
 	// Starts a change of the light level (0x84) to the target: stores the
 	// first argument as 0x80, and in 0x7C unless the level is already within
-	// 0.01 of the target. Placeholder name; GoToGreenAllert and its siblings
-	// call it.
-	void			Unknown6638C0( float duration, float target );
+	// 0.01 of the target. GoToGreenAllert and its siblings call it (invented
+	// name).
+	void			StartLightFade( float duration, float target );
 
 	// A new node placed and turned as the property says: its forward axis
-	// along the property's forward. NULL without a property. Placeholder
-	// name.
-	NiNode *		Unknown663F30( PositionOrientationProperty *property );
+	// along the property's forward. NULL without a property. CreateEffect
+	// and DoCrewReactions place the emitters with it (invented name).
+	NiNode *		CreateEmitterNode( PositionOrientationProperty *property );
 
 	// Register the class's handler methods by name, and add them to its table.
 	static void		RegisterHandlerNames( void );		// invented name
@@ -167,7 +167,7 @@ protected:
 	// Attaches the light under the scene root, switched off, with a dimmer
 	// that holds it off, fades it in, holds it on and fades it out again
 	// (invented name).
-	void			AddAlertLight( NiDynamicEffect *light, float offTime, float onTime, float fadeTime );
+	void			AddAlertLight( NiLight *light, float offTime, float onTime, float fadeTime );
 	// Collects the textures of the multi-texture properties at and under
 	// the object, by file name (invented name).
 	void			CollectTextures( NiAVObject *object, NiTStringMap<BridgeTexture *> &textures );
@@ -200,11 +200,12 @@ protected:
 	bool			redAlert;				// 0x70 set by GoToRedAllert, cleared by the green and yellow alerts (invented name)
 	float			alertGlow;				// 0x74 the alpha the blinking textures last took (invented name)
 	float			lastHullDamageTime;		// 0x78 the game time of the last hull hit's bridge damage (invented name)
-	float			unknown7C;				// 0x7C the light level's change per fade (Unknown6638C0); 0 when the level is already at the target
-	float			unknown80;				// 0x80 Unknown6638C0's first argument
-	float			unknown84;				// 0x84 the light level
-	float			unknown88;				// 0x88 the level the fade starts from
-	float			unknown8C;				// 0x8C the level the fade ends at
+	// The light level and its fade (StartLightFade) (invented names).
+	float			fadeTimeLeft;			// 0x7C the fade's time left; 0 when the level is already at the target, -1 once a fade ended
+	float			fadeDuration;			// 0x80 StartLightFade's first argument
+	float			lightLevel;				// 0x84 the light level
+	float			fadeStartLevel;			// 0x88 the level the fade starts from
+	float			fadeEndLevel;			// 0x8C the level the fade ends at
 	int				lcarsState;				// 0x90 an lcarsState_t (invented name)
 	int				flickerReturnState;		// 0x94 the state a flicker ends in (invented name)
 	float			flickerTime;			// 0x98 FlickerLCARs' time (invented name)
@@ -214,9 +215,11 @@ protected:
 	// TODO identity: nothing in the class's unit sets 0xA8 or 0xAC; the red
 	// alert lights set the int at 0xA8's 0x18 (1 on, 0 off), which fits a
 	// vertex colour property's source mode, and give 0xAC a white emittance
-	NiPointer<NiVertexColorProperty>	unknownA8;	// 0xA8
-	NiPointer<NiMaterialProperty>	unknownAC;	// 0xAC
-	NiTList<NiPointer<NiDynamicEffect> >	alertLights;	// 0xB0 the red alert lights (invented name)
+	// (invented names, from those uses)
+	NiPointer<NiVertexColorProperty>	alertVertexColor;	// 0xA8
+	NiPointer<NiMaterialProperty>	alertMaterial;	// 0xAC
+	// Light pointers: their destructor is 0x55FDB0, the light manager's.
+	NiTList<NiPointer<NiLight> >	alertLights;	// 0xB0 the red alert lights (invented name)
 	NiTList<NiPointer<NiTimeController> >	alertDimmers;	// 0xC8 their dimmer controllers (invented name)
 	NiTArray<BridgeTexture *>	normalTextures;		// 0xE0 the "Normal" node's (invented name)
 	NiTArray<BridgeTexture *>	dimMapTextures;		// 0xF8 the "Dim Maps" node's (invented name)

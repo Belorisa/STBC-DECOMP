@@ -80,6 +80,39 @@ def region(nodes, picks):
                       for a, c, r, e, d in picks]}
 
 
+class HeadLoads(unittest.TestCase):
+    def reg(self):
+        return {"nodes": [{"addr": 1, "text": "mov esi, [temp#16]"}, {"addr": 2, "text": "mov ebp, [temp#22]"},
+                          {"addr": 3, "text": "mov edx, [temp#23]"}, {"addr": 4, "text": "mov eax, [ecx+0x4]"}]}
+
+    def test_ids_in_given_order(self):
+        self.assertEqual(O.head_load_ids(self.reg(), [3, 1, 2, 4]), [(3, 23), (1, 16), (2, 22), (4, None)])
+
+    def test_inversions(self):
+        ids = O.head_load_ids(self.reg(), [3, 1, 2])
+        self.assertEqual(O.id_inversions(ids), [(0, 1), (0, 2)])
+        self.assertEqual(O.id_inversions(O.head_load_ids(self.reg(), [1, 2, 3])), [])
+
+
+class Memory(unittest.TestCase):
+    def test_unlisted_access_gives_no_hint(self):
+        # x writes, y reads; ours issued y first; with the lists recorded only listed accesses can be a memory pair
+        reg = {"nodes": [{"addr": 1, "writes": 1, "reads": 0, "preds": []},
+                         {"addr": 2, "writes": 0, "reads": 1, "preds": []}],
+               "picks": [{"addr": 2}, {"addr": 1}]}
+        self.assertEqual(O.memory_hints(reg, [1, 2]), [(1, 2)])
+        reg["memory_ops"] = {1: [("write", "[temp#4] (var kind 4 ...)")]}
+        self.assertEqual(O.memory_hints(reg, [1, 2]), [])
+
+    def test_reason(self):
+        v = [("write", "[temp#21] (var kind 4 flags 0x6; storage 1 kind 4 flags 0x6)")]
+        m = [("read", "[edi+0xc] class 3 {0}")]
+        self.assertIn("points-to", O.memory_reason(v, m))
+        self.assertIn("share storage", O.memory_reason(v, v))
+        p = [("read", "[ecx] class 24 (part 1 of 6, overlaps 0x2) {0}")]
+        self.assertIn("refined", O.memory_reason(p, p))
+
+
 class Nodes(unittest.TestCase):
     def test_keys(self):
         self.assertEqual(O.node_key("_epush ebx"), "push")

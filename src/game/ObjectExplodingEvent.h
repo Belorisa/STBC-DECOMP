@@ -31,7 +31,7 @@
 #include "TGStream.h"
 
 // GetObjType's value for an ObjectExplodingEvent.
-#define OBJECTEXPLODINGEVENT_TYPE	0x8129
+#define CT_OBJECT_EXPLODING_EVENT	0x8129
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x0043f950 ??_GObjectExplodingEvent@@UAEPAXI@Z @game/UtopiaModule
@@ -43,10 +43,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0043f8e0 ?GetObjType@ObjectExplodingEvent@@UAEHXZ @game/UtopiaModule
-	virtual int		GetObjType( void ) { return OBJECTEXPLODINGEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_OBJECT_EXPLODING_EVENT; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x0043f920 ?GetClassName@ObjectExplodingEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "ObjectExplodingEvent"; }
 	// FUNCTION: STBC 0x0043f930 ?GetSwigTypeName@ObjectExplodingEvent@@UAEPADXZ @game/UtopiaModule
@@ -75,7 +75,7 @@ ObjectExplodingEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x0043f8f0 ?IsTypeOf@ObjectExplodingEvent@@UAE_NH@Z @game/UtopiaModule
 inline bool ObjectExplodingEvent::IsTypeOf( int type ) {
-	if ( type == OBJECTEXPLODINGEVENT_TYPE ) {
+	if ( type == CT_OBJECT_EXPLODING_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );
@@ -111,14 +111,14 @@ inline bool ObjectExplodingEvent::ReadFromNetStream( TGStream *stream ) {
 
 /*
 ================
-ObjectExplodingEvent::WriteToStream
+ObjectExplodingEvent::Serialize
 
 The base's result is not checked.
 ================
 */
-// FUNCTION: STBC 0x0043f9f0 ?WriteToStream@ObjectExplodingEvent@@UAE_NPAVTGStream@@@Z @game/UtopiaModule
-inline bool ObjectExplodingEvent::WriteToStream( TGStream *stream ) {
-	TGEvent::WriteToStream( stream );
+// FUNCTION: STBC 0x0043f9f0 ?Serialize@ObjectExplodingEvent@@UAE_NPAVTGStream@@@Z @game/UtopiaModule
+inline bool ObjectExplodingEvent::Serialize( TGStream *stream ) {
+	TGEvent::Serialize( stream );
 	stream->WriteLong( firingPlayerID );
 	stream->WriteFloat( lifetime );
 	return true;
@@ -126,12 +126,12 @@ inline bool ObjectExplodingEvent::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-ObjectExplodingEvent::ReadFromStream
+ObjectExplodingEvent::UnSerialize
 ================
 */
-// FUNCTION: STBC 0x0043fa20 ?ReadFromStream@ObjectExplodingEvent@@UAE_NPAVTGStream@@@Z @game/UtopiaModule
-inline bool ObjectExplodingEvent::ReadFromStream( TGStream *stream ) {
-	TGEvent::ReadFromStream( stream );
+// FUNCTION: STBC 0x0043fa20 ?UnSerialize@ObjectExplodingEvent@@UAE_NPAVTGStream@@@Z @game/UtopiaModule
+inline bool ObjectExplodingEvent::UnSerialize( TGStream *stream ) {
+	TGEvent::UnSerialize( stream );
 	firingPlayerID = stream->ReadLong();
 	lifetime = stream->ReadFloat();
 	return true;

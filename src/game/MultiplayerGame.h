@@ -28,7 +28,7 @@
 #include "MultiplayerPlayer.h"
 
 // GetObjType's value for a MultiplayerGame (the type its Cast checks).
-#define MULTIPLAYERGAME_TYPE	0x80D4
+#define CT_MULTIPLAYER_GAME	0x80D4
 
 // Network message types: the first byte of a game message's data, as the
 // SWIG constants of the App module give them.
@@ -107,7 +107,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00442890 ?GetObjType@MultiplayerGame@@UAEHXZ @game/UtopiaModule
-	virtual int		GetObjType( void ) { return MULTIPLAYERGAME_TYPE; }
+	virtual int		GetObjType( void ) { return CT_MULTIPLAYER_GAME; }
 	// Tests its own type, then Game's, with ScriptObject's chain inline.
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x00442900 ?GetClassName@MultiplayerGame@@UAEPADXZ @game/UtopiaModule
@@ -227,7 +227,7 @@ protected:
 	// Declared for the SWIG wrappers that call them.
 public:
 					MultiplayerGame( char *script, int maxPlayers_ = MAX_PLAYERS );
-	// The loader's: UtopiaModule's creator for MULTIPLAYERGAME_TYPE (0x4427F0) expands it.
+	// The loader's: UtopiaModule's creator for CT_MULTIPLAYER_GAME (0x4427F0) expands it.
 	// FUNCTION: STBC 0x00442830 ??0MultiplayerGame@@QAE@J@Z @game/UtopiaModule
 					MultiplayerGame( long id ) : Game( id ) {}
 	static MultiplayerGame *	Create( char *script ) { return new MultiplayerGame( script ); }	// the SWIG wrapper MultiplayerGame_Create expands it

@@ -15,19 +15,19 @@
 // FUNCTION: STBC 0x008073e0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00807410 _$E30
+// FUNCTION: STBC 0x00807410 _$E37
 // FUNCTION: STBC 0x00807420 _$E41
 // FUNCTION: STBC 0x00807430 _$E50
 // FUNCTION: STBC 0x00807440 _$E54
 // FUNCTION: STBC 0x00807450 _$E58
-// FUNCTION: STBC 0x00807460 _$E178
-// FUNCTION: STBC 0x00807470 _$E183
-// FUNCTION: STBC 0x00807480 _$E187
-// FUNCTION: STBC 0x00807490 _$E191
-// FUNCTION: STBC 0x008074d0 _$E195
-// FUNCTION: STBC 0x008074f0 _$E199
-// FUNCTION: STBC 0x00807500 _$E120
-// FUNCTION: STBC 0x00807510 _$E133
+// FUNCTION: STBC 0x00807460 _$E80
+// FUNCTION: STBC 0x00807470 _$E85
+// FUNCTION: STBC 0x00807480 _$E89
+// FUNCTION: STBC 0x00807490 _$E93
+// FUNCTION: STBC 0x008074d0 _$E97
+// FUNCTION: STBC 0x008074f0 _$E101
+// FUNCTION: STBC 0x00807500 _$E108
+// FUNCTION: STBC 0x00807510 _$E121
 // FUNCTION: STBC 0x00807520 _$E204
 
 // FUNCTION: STBC 0x00806ae0 _$E210
@@ -37,10 +37,10 @@ const NiRTTI NiSpotLight::rtti( "NiSpotLight", &NiPointLight::rtti );
 
 /*
 ================
-NiSpotLight::Register
+NiSpotLight::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x806B20 ?Register@NiSpotLight@@SAHXZ
+// FUNCTION: STBC 0x806B20 ?RegisterLoader@NiSpotLight@@SAHXZ
 NiImplementRegister( NiSpotLight )
 
 /*
@@ -97,7 +97,7 @@ NiObject *NiSpotLight::CreateClone() {
 	if ( !extraData || !NiIsExactKindOf( NiCloneExtraData, extraData ) ) {
 		extraData = new NiCloneExtraData( result );
 		assert( extraData );
-		AddExtraData( extraData );
+		PrependExtraData( extraData );
 	}
 	return result;
 }
@@ -117,15 +117,15 @@ void NiSpotLight::CopyMembers( NiSpotLight *dest ) {
 
 /*
 ================
-NiSpotLight::CreateObject
+NiSpotLight::CreateFromStream
 
 Creates the light and loads it.
 ================
 */
-// FUNCTION: STBC 0x806F10 ?CreateObject@NiSpotLight@@SAXAAVNiStream@@AAPAVNiObject@@@Z
-void NiSpotLight::CreateObject( NiStream &stream, NiObject *&object ) {
+// FUNCTION: STBC 0x806F10 ?CreateFromStream@NiSpotLight@@SAXAAVNiStream@@AAPAVNiObject@@@Z
+void NiSpotLight::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiSpotLight *light = new NiSpotLight;
-	stream.SetLoadRecord( new NiSpotLightLoadRecord );
+	stream.SetLoadRecord( new NiSpotLight::LinkRecord );
 	light->LoadBinary( stream );
 	object = light;
 }

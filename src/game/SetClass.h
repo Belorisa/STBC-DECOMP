@@ -11,8 +11,8 @@
 	of SetClass's own. The SWIG wrappers name AddObjectToSet (slot 21); the
 	wrappers' RemoveObjectFromSet and DeleteObjectFromSet by name call
 	slots 22 and 23 with the object's ID; slot 24 steps the objects, the
-	cameras and the lights by the time (Update); slot 26 calls slot 25 with
-	the active camera's renderer camera. Slots 27 and 28 compare a name
+	cameras and the lights by the time (Update); slot 26 (RenderActiveCamera) calls
+	slot 25 (Render) with the active camera's renderer camera. Slots 27 and 28 compare a name
 	with the set's (strcmp), and a set by its name.
 
 	Evidence: the constructor (0x40D150) calls TGEventHandlerObject's and
@@ -32,7 +32,7 @@
 	0x97E998, GetNebula 0xEC, GetProximityManager 0xF4, SetGlowIntensity
 	0x104, IsRendered 0x10D, Get/SetSplitLargeZRenders the static
 	0x8D8B30. The size, 0x13C, is the pool block SetClass_Create allocates.
-	The arrays at 0x3C-0x5C are SortedArrays like the one at 0x30: the
+	The arrays at 0x3C-0x5C are TGSortedLists like the one at 0x30: the
 	objects added while the set steps its objects (0x40E530 moves them
 	into 0x30), the cameras (AddCameraToSet 0x4128B0 inserts by ID) and
 	the lights. The star sphere at 0xE8 is the backdrop AddBackdropToSet
@@ -48,7 +48,7 @@
 #include "TGEventHandlerObject.h"
 #include "DistanceModifier.h"
 #include "SetObjectTable.h"
-#include "SortedArray.h"
+#include "TGSortedList.h"
 #include "TGString.h"
 #include "TGPoint3.h"
 #include "NiNode.h"
@@ -76,7 +76,7 @@ class TGObject;
 class TGStream;
 
 // GetObjType's value for a SetClass.
-#define SETCLASS_TYPE		0x80D1
+#define CT_SET		0x80D1
 
 // Event types, as the SWIG constants of the App module give them.
 #define ET_TORPEDO_ENTERED_SET	0x80005C	// a torpedo entered a set
@@ -100,8 +100,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -117,13 +117,22 @@ public:
 	virtual ObjectClass *	RemoveObjectFromSet( long id );
 	virtual void	DeleteObjectFromSet( long id );
 	virtual void	Update( float time );
-	virtual void	VirtualSlot25( NiCamera *camera, bool, bool, bool );	// renders the set through the camera
-	virtual void	VirtualSlot26( void );		// renders the set through its active camera
-	// The order of the sets by name (SortedArray's CompareKey and Compare).
+	// Renders the set through the camera; through its active camera (names
+	// invented: SetManager calls RenderActiveCamera for the rendered set each
+	// frame, and the view screen Render with its camera).
+	virtual void	Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers, bool drawIcons );
+	virtual void	RenderActiveCamera( void );
+	// The order of the sets by name (TGSortedList's CompareKey and Compare).
 	virtual int		CompareKey( char *name_ );			// invented name
 	virtual int		Compare( SetClass *other );			// invented name
-	virtual bool	VirtualSlot29( TGStream *stream );	// reads the list of strings at 0x134
-	virtual void	VirtualSlot30( void );		// sets the active camera named at 0x7C, re-attaches the objects
+	// Reads the background model's texture replacements that
+	// ObjectClass's slot 64 wrote (name invented: Restore hands them to
+	// ReplaceTexture).
+	virtual bool	ReadTextureReplacements( TGStream *stream );
+	// After a load: sets the active camera named at 0x7C, re-attaches the
+	// objects and reloads the background model (name invented, after
+	// SetManager::RestoreSets, its caller).
+	virtual void	Restore( void );
 
 	static SetClass *	Cast( TGObject *object );
 	static bool	CanGlowBeEnabled( void );
@@ -132,39 +141,39 @@ public:
 	void	CalcIsRendered( void );
 	bool	AddBackdropToSet( Backdrop *backdrop, char *name_ );
 	bool	RemoveBackdropFromSet( Backdrop *backdrop );
-	// TODO identity: the backdrop's node changes places with the one before
-	// or after it among the backdrop root's children (0x40E6A0, 0x40E810);
-	// Backdrop::MoveForward and MoveBack call them
-	void	Unknown40E6A0( Backdrop *backdrop );
-	void	Unknown40E810( Backdrop *backdrop );
+	// The backdrop's node changes places with the one before or after it
+	// among the backdrop root's children (0x40E6A0, 0x40E810; names
+	// invented, after their callers Backdrop::MoveForward and MoveBack)
+	void	MoveBackdropForward( Backdrop *backdrop );
+	void	MoveBackdropBack( Backdrop *backdrop );
 	bool	SetBackgroundModel( char *file, float x, float y, float z );
 	bool	RemoveBackgroundModel( void );
 	ObjectClass *	RemoveObjectFromSet( char * );
 	void	DeleteObjectFromSet( char * );
 	ObjectClass *	GetObject( char *name_ );
 	ObjectClass *	GetObjectByID( long id );
-	// TODO identity: turns the active camera to the object, from the
-	// object's world translation and bound (CharacterClass's menu handler
+	// Turns the active camera to the object, from the object's world
+	// translation and bound (name invented; CharacterClass's menu handler
 	// calls it for the character's look-at target)
-	void			Unknown414270( ObjectClass *object );
-	// TODO identity: plays a sound for each of the four objects nearest
-	// the active camera (the proximity manager's objects within 35 of it,
-	// those with a 0x2CC member), and stops them when the set is not the
-	// one at 0x97E9C4 (0x413CB0); the destructor and Update call it
-	void			Unknown413CB0( void );
-	// TODO identity: moves an object's entry in the name map from oldName to
-	// newName (0x4145E0; BaseObjectClass::SetName calls it)
-	void			Unknown4145E0( char *oldName, char *newName );
-	// TODO identity: gives the set and everything in it a last update time
-	// shortly before the time (0x410460; SetManager::Unknown418630 passes
-	// the time to every set)
+	void			LookAtObject( ObjectClass *object );
+	// Plays the engine sound of each of the four ships nearest the active
+	// camera (the proximity manager's ships within 35 of it with an impulse
+	// engine), and stops them when the set is not the rendered one
+	// (0x413CB0; name invented); the destructor and Update call it
+	void			UpdateEngineSounds( void );
+	// Moves an object's entry in the name map from oldName to newName
+	// (0x4145E0; name invented: BaseObjectClass::SetName calls it)
+	void			RenameObject( char *oldName, char *newName );
 	// Centres the backdrops and the foreground on the camera (no caller
-	// in retail; 0x410390).
-	void			Unknown410390( NiCamera *camera );
-	void			Unknown410460( float time );
-	// TODO identity: clears 0x25 of every object, camera and light before
-	// Update steps them (0x413C60)
-	void			Unknown413C60( void );
+	// in retail; 0x410390; name invented).
+	void			CenterBackdrops( NiCamera *camera );
+	// Gives the set and everything in it a random last update time up to
+	// a second before the time, so their steps don't fall together
+	// (0x410460; name invented; SetManager passes the time to every set)
+	void			StaggerUpdateTimes( float time );
+	// Clears 0x25 of every object, camera and light before Update steps
+	// them (0x413C60; name invented)
+	void			ClearUpdatedFlags( void );
 	// whether nothing that collides lies within the radius of the location
 	// (name invented, after the SWIG wrapper's IsLocationEmptyTG)
 	bool	IsLocationEmpty( NiPoint3 *location, float radius, bool ignoreNebulas );
@@ -178,7 +187,7 @@ public:
 	ObjectClass **	GetTargetableObjects( int *count, ShipClass *targeter, bool aliveOnly );
 	ObjectClass *	GetNextObject( long id );
 	ObjectClass *	GetPreviousObject( long id );
-	bool	CreateCamera( float x, float y, float z, float unknown4, float unknown5, float unknown6, float unknown7, char *name_ );
+	bool	CreateCamera( float x, float y, float z, float angle, float directionX, float directionY, float directionZ, char *name_ );
 	bool	AddCameraToSet( CameraObjectClass *camera, char *name_ );
 	CameraObjectClass *	GetCamera( char *name_ );
 	void	RemoveCameraFromSet( char *name_ );
@@ -264,20 +273,20 @@ public:
 
 	SetObjectTable	objectTable;		// 0x14 the objects by class type and ID
 	bool			objectsLocked;		// 0x2C objects added meanwhile wait in pendingObjects (invented name)
-	SortedArray<ObjectClass, long>	objects;	// 0x30 the objects by ID
-	SortedArray<ObjectClass, long>	pendingObjects;	// 0x3C added while objectsLocked (invented name)
-	SortedArray<CameraObjectClass, long>	cameras;	// 0x48 by ID
-	SortedArray<LightObjectClass, long>	lights;		// 0x54 by ID
-	bool			unknown60;			// 0x60 true at first: VirtualSlot26 updates the scene root to the game time and clears it
+	TGSortedList<ObjectClass, long>	objects;	// 0x30 the objects by ID
+	TGSortedList<ObjectClass, long>	pendingObjects;	// 0x3C added while objectsLocked (invented name)
+	TGSortedList<CameraObjectClass, long>	cameras;	// 0x48 by ID
+	TGSortedList<LightObjectClass, long>	lights;		// 0x54 by ID
+	bool			sceneUpdatePending;	// 0x60 true at first and after a load: Render updates the scene root to the game time and clears it (name invented)
 	TGString		displayName;		// 0x64
 	char *			name;				// 0x74 owned (SetName 0x40DF80)
 	char *			regionModule;		// 0x78
-	char *			activeCameraName;	// 0x7C owned; the camera VirtualSlot30 makes active (invented name)
+	char *			activeCameraName;	// 0x7C owned; the camera Restore makes active (invented name)
 	NiTStringMap<long>	objectIDs;		// 0x80 the IDs of the objects by name (invented name)
-	float			unknown90;			// 0x90 0.001 at first
-	float			unknown94;			// 0x94 a random fraction at first
-	NiPointer<NiNode>	unknown98;		// 0x98 the nodes at 0xA0-0xAC are attached under it
-	NiPointer<NiNode>	unknown9C;		// 0x9C
+	float			updateInterval;		// 0x90 0.001 at first: Update steps the set at most once per interval (name invented)
+	float			lastUpdateTime;		// 0x94 a random fraction at first; Update moves it on by whole intervals (name invented)
+	NiPointer<NiNode>	rootNode;		// 0x98 the nodes at 0xA0-0xAC are attached under it; the cameras' scene (name invented)
+	NiPointer<NiNode>	unknown9C;		// 0x9C a node the constructor makes and the destructor releases; nothing else reads it
 	NiNode *		sceneRoot;			// 0xA0 the objects' nodes are attached under it
 	NiNode *		effectRoot;			// 0xA4
 	NiNode *		backdropRoot;		// 0xA8
@@ -288,24 +297,24 @@ public:
 	NiPoint3		pickOrigin;			// 0xBC the ray StartPick was given (invented name)
 	NiPoint3		pickDirection;		// 0xC8 (invented name)
 	int				pickIndex;			// 0xD4 the next result GetPickedObject returns (invented name)
-	bool			unknownD8;			// 0xD8 (identity unproven: GetDotProductToVector clears it as a byte; StartPick sets it)
+	bool			picking;			// 0xD8 StartPick sets it; GetPickedObject returns nothing without it and clears it when no object is left (name invented; GetDotProductToVector also clears it as a byte)
 	NiColor			fogColor;			// 0xDC copied to the fog property (invented name)
 	StarSphere *	starSphere;			// 0xE8 the star sphere among the backdrops (invented name)
 	Nebula *		nebula;				// 0xEC
 	bool			sceneChanged;		// 0xF0 set when the scene graph changes: a backdrop or light added or removed, an effect attached (invented name)
-	bool			unknownF1;			// 0xF1 Update steps the objects only when set
+	bool			updateEnabled;		// 0xF1 Update steps the objects only when set; true at first (name invented)
 	ProximityManager *	proximityManager;	// 0xF4
 	int				numDistanceModifiers;	// 0xF8 (invented name)
 	DistanceModifier **	distanceModifiers;	// 0xFC heap block of numDistanceModifiers (invented name)
 	char *			backgroundModel;	// 0x100 owned; the model file SetBackgroundModel loaded (invented name)
 	float			glowIntensity;		// 0x104
-	float			unknown108;			// 0x108 200 at first
-	bool			unknown10C;			// 0x10C true at first
+	float			minSplitDepth;		// 0x108 200 at first: Render splits a large-Z render only beyond it (name invented)
+	bool			splitAllowed;		// 0x10C true at first; a background model and BridgeSet clear it, and Render then never splits (name invented)
 	bool			rendered;			// 0x10D
 	int				numSounds;			// 0x110 the entries of sounds in use (invented name)
 	ObjectSound		sounds[4];			// 0x114 the sounds playing for the nearest objects (invented name)
-	int				unknown134;			// 0x134 the number of strings at 0x138
-	char **			unknown138;			// 0x138 strings VirtualSlot29 reads
+	int				numTextureReplacements;	// 0x134 the number of strings at 0x138 (name invented)
+	char **			textureReplacements;	// 0x138 each a texture name and, after its end, its replacement; ReadTextureReplacements reads them, Restore applies and frees them (name invented)
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 	static bool		glowChecked;		// CanGlowBeEnabled has run since the last ResetGlow
@@ -326,14 +335,14 @@ SetClass::IsTypeOf
 */
 // FUNCTION: STBC 0x0040d980
 inline bool SetClass::IsTypeOf( int type ) {
-	if ( type == SETCLASS_TYPE ) {
+	if ( type == CT_SET ) {
 		return true;
 	}
 	return TGEventHandlerObject::IsTypeOf( type );
 }
 
 // The Python methods SetClass.GetTargetableObjects, GetClassObjectList and
-// GetNavPoints (UtopiaModule::VirtualSlot00 adds them to the class).
+// GetNavPoints (UtopiaModule::Initialize adds them to the class).
 PyObject *	SetClass_GetTargetableObjects( PyObject *self, PyObject *args );
 PyObject *	SetClass_GetClassObjectList( PyObject *self, PyObject *args );
 PyObject *	SetClass_GetNavPoints( PyObject *self, PyObject *args );

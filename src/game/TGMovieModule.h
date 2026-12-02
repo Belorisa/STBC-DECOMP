@@ -36,10 +36,10 @@ public:
 					TGMovieModule( void ) : TGModule( 0x80000000 ) {}
 
 	// TGModule
-	virtual void	VirtualSlot00( void );		// the startup
-	virtual void	VirtualSlot02( void );		// each frame
-	virtual void	VirtualSlot04( void );		// the end: the movies stop
-	virtual void	VirtualSlot05( void );
+	virtual void	Initialize( void );		// the startup
+	virtual void	Update( void );		// each frame
+	virtual void	Unload( void );		// the end: the movies stop
+	virtual void	Terminate( void );
 
 	// The creators: the object of the class with the ID.
 	static TGObject *	CreateTGMovieAction( long id );

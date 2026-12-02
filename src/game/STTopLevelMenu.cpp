@@ -40,10 +40,10 @@
 // FUNCTION: STBC 0x0053e210 _$E503
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0053db30 _$E57
-// FUNCTION: STBC 0x0053db40 _$E56
-// FUNCTION: STBC 0x0053db50 _$E61
-// FUNCTION: STBC 0x0053db60 _$E60
+// FUNCTION: STBC 0x0053db30 _$E64
+// FUNCTION: STBC 0x0053db40 _$E63
+// FUNCTION: STBC 0x0053db50 _$E68
+// FUNCTION: STBC 0x0053db60 _$E67
 // FUNCTION: STBC 0x0053db70 _$E72
 // FUNCTION: STBC 0x0053db80 _$E71
 // FUNCTION: STBC 0x0053db90 _$E76
@@ -52,14 +52,14 @@
 // FUNCTION: STBC 0x0053dbc0 _$E79
 // FUNCTION: STBC 0x0053dbd0 _$E84
 // FUNCTION: STBC 0x0053dbe0 _$E83
-// FUNCTION: STBC 0x0053dbf0 _$E208
-// FUNCTION: STBC 0x0053dc00 _$E207
-// FUNCTION: STBC 0x0053dc10 _$E150
-// FUNCTION: STBC 0x0053dc20 _$E149
-// FUNCTION: STBC 0x0053dc30 _$E163
-// FUNCTION: STBC 0x0053dc40 _$E162
-// FUNCTION: STBC 0x0053dc50 _$E213
-// FUNCTION: STBC 0x0053dc60 _$E212
+// FUNCTION: STBC 0x0053dbf0 _$E106
+// FUNCTION: STBC 0x0053dc00 _$E105
+// FUNCTION: STBC 0x0053dc10 _$E113
+// FUNCTION: STBC 0x0053dc20 _$E112
+// FUNCTION: STBC 0x0053dc30 _$E126
+// FUNCTION: STBC 0x0053dc40 _$E125
+// FUNCTION: STBC 0x0053dc50 _$E131
+// FUNCTION: STBC 0x0053dc60 _$E130
 // FUNCTION: STBC 0x0053dc70 _$E218
 // FUNCTION: STBC 0x0053dc80 _$E217
 // FUNCTION: STBC 0x0053dc90 _$E222
@@ -68,28 +68,28 @@
 // FUNCTION: STBC 0x0053dcc0 _$E225
 // FUNCTION: STBC 0x0053dcd0 _$E233
 // FUNCTION: STBC 0x0053dce0 _$E232
-// FUNCTION: STBC 0x0053dcf0 _$E323
-// FUNCTION: STBC 0x0053dd00 _$E322
-// FUNCTION: STBC 0x0053dd10 _$E327
-// FUNCTION: STBC 0x0053dd20 _$E326
-// FUNCTION: STBC 0x0053dd30 _$E108
-// FUNCTION: STBC 0x0053dd40 _$E107
+// FUNCTION: STBC 0x0053dcf0 _$E320
+// FUNCTION: STBC 0x0053dd00 _$E319
+// FUNCTION: STBC 0x0053dd10 _$E324
+// FUNCTION: STBC 0x0053dd20 _$E323
+// FUNCTION: STBC 0x0053dd30 _$E136
+// FUNCTION: STBC 0x0053dd40 _$E135
 // FUNCTION: STBC 0x0053dd50 _$E309
 // FUNCTION: STBC 0x0053dd60 _$E308
-// FUNCTION: STBC 0x0053dd70 _$E316
-// FUNCTION: STBC 0x0053dd80 _$E315
-// FUNCTION: STBC 0x0053dd90 _$E339
-// FUNCTION: STBC 0x0053dda0 _$E338
+// FUNCTION: STBC 0x0053dd70 _$E313
+// FUNCTION: STBC 0x0053dd80 _$E312
+// FUNCTION: STBC 0x0053dd90 _$E336
+// FUNCTION: STBC 0x0053dda0 _$E335
 // FUNCTION: STBC 0x0053ddb0 _$E343
 // FUNCTION: STBC 0x0053ddc0 _$E342
 // FUNCTION: STBC 0x0053ddd0 _$E383
 // FUNCTION: STBC 0x0053dde0 _$E382
 // FUNCTION: STBC 0x0053ddf0 _$E389
 // FUNCTION: STBC 0x0053de00 _$E388
-// FUNCTION: STBC 0x0053de10 _$E331
-// FUNCTION: STBC 0x0053de20 _$E330
-// FUNCTION: STBC 0x0053de30 _$E335
-// FUNCTION: STBC 0x0053de40 _$E334
+// FUNCTION: STBC 0x0053de10 _$E328
+// FUNCTION: STBC 0x0053de20 _$E327
+// FUNCTION: STBC 0x0053de30 _$E332
+// FUNCTION: STBC 0x0053de40 _$E331
 // FUNCTION: STBC 0x0053de50 _$E347
 // FUNCTION: STBC 0x0053de60 _$E346
 // FUNCTION: STBC 0x0053de70 _$E351
@@ -106,12 +106,12 @@
 // FUNCTION: STBC 0x0053df20 _$E370
 // FUNCTION: STBC 0x0053df30 _$E375
 // FUNCTION: STBC 0x0053df40 _$E374
-// FUNCTION: STBC 0x0053df50 _$E113
-// FUNCTION: STBC 0x0053df60 _$E112
+// FUNCTION: STBC 0x0053df50 _$E141
+// FUNCTION: STBC 0x0053df60 _$E140
 // FUNCTION: STBC 0x0053df70 _$E379
 // FUNCTION: STBC 0x0053df80 _$E378
-// FUNCTION: STBC 0x0053df90 _$E118
-// FUNCTION: STBC 0x0053dfa0 _$E117
+// FUNCTION: STBC 0x0053df90 _$E146
+// FUNCTION: STBC 0x0053dfa0 _$E145
 // FUNCTION: STBC 0x0053dfb0 _$E393
 // FUNCTION: STBC 0x0053dfc0 _$E392
 // FUNCTION: STBC 0x0053dfd0 _$E397
@@ -120,42 +120,42 @@
 // FUNCTION: STBC 0x0053e000 _$E400
 // FUNCTION: STBC 0x0053e010 _$E405
 // FUNCTION: STBC 0x0053e020 _$E404
-// FUNCTION: STBC 0x0053e030 _$E127
-// FUNCTION: STBC 0x0053e040 _$E126
+// FUNCTION: STBC 0x0053e030 _$E155
+// FUNCTION: STBC 0x0053e040 _$E154
 // FUNCTION: STBC 0x0053e050 _$E409
 // FUNCTION: STBC 0x0053e060 _$E408
 // FUNCTION: STBC 0x0053e070 _$E413
 // FUNCTION: STBC 0x0053e080 _$E412
 // FUNCTION: STBC 0x0053e090 _$E417
 // FUNCTION: STBC 0x0053e0a0 _$E416
-// FUNCTION: STBC 0x0053e0b0 _$E133
-// FUNCTION: STBC 0x0053e0c0 _$E132
-// FUNCTION: STBC 0x0053e0d0 _$E138
-// FUNCTION: STBC 0x0053e0e0 _$E137
-// FUNCTION: STBC 0x0053e0f0 _$E168
-// FUNCTION: STBC 0x0053e100 _$E167
+// FUNCTION: STBC 0x0053e0b0 _$E161
+// FUNCTION: STBC 0x0053e0c0 _$E160
+// FUNCTION: STBC 0x0053e0d0 _$E166
+// FUNCTION: STBC 0x0053e0e0 _$E165
+// FUNCTION: STBC 0x0053e0f0 _$E176
+// FUNCTION: STBC 0x0053e100 _$E175
 // FUNCTION: STBC 0x0053e110 _$E421
 // FUNCTION: STBC 0x0053e120 _$E420
-// FUNCTION: STBC 0x0053e130 _$E173
-// FUNCTION: STBC 0x0053e140 _$E172
+// FUNCTION: STBC 0x0053e130 _$E181
+// FUNCTION: STBC 0x0053e140 _$E180
 // FUNCTION: STBC 0x0053e150 _$E425
 // FUNCTION: STBC 0x0053e160 _$E424
 // FUNCTION: STBC 0x0053e170 _$E429
 // FUNCTION: STBC 0x0053e180 _$E428
-// FUNCTION: STBC 0x0053e190 _$E178
-// FUNCTION: STBC 0x0053e1a0 _$E177
+// FUNCTION: STBC 0x0053e190 _$E186
+// FUNCTION: STBC 0x0053e1a0 _$E185
 // FUNCTION: STBC 0x0053e1b0 _$E433
 // FUNCTION: STBC 0x0053e1c0 _$E432
-// FUNCTION: STBC 0x0053e1d0 _$E143
-// FUNCTION: STBC 0x0053e1e0 _$E142
+// FUNCTION: STBC 0x0053e1d0 _$E171
+// FUNCTION: STBC 0x0053e1e0 _$E170
 // FUNCTION: STBC 0x0053e220 _$E437
 // FUNCTION: STBC 0x0053e230 _$E436
 // FUNCTION: STBC 0x0053e240 _$E441
 // FUNCTION: STBC 0x0053e250 _$E440
-// FUNCTION: STBC 0x0053e260 _$E183
-// FUNCTION: STBC 0x0053e270 _$E182
-// FUNCTION: STBC 0x0053e280 _$E188
-// FUNCTION: STBC 0x0053e290 _$E187
+// FUNCTION: STBC 0x0053e260 _$E191
+// FUNCTION: STBC 0x0053e270 _$E190
+// FUNCTION: STBC 0x0053e280 _$E196
+// FUNCTION: STBC 0x0053e290 _$E195
 // FUNCTION: STBC 0x0053e2a0 _$E445
 // FUNCTION: STBC 0x0053e2b0 _$E444
 // FUNCTION: STBC 0x0053e2c0 _$E449
@@ -172,14 +172,14 @@
 // FUNCTION: STBC 0x0053e370 _$E468
 // FUNCTION: STBC 0x0053e380 _$E473
 // FUNCTION: STBC 0x0053e390 _$E472
-// FUNCTION: STBC 0x0053e3a0 _$E193
-// FUNCTION: STBC 0x0053e3b0 _$E192
+// FUNCTION: STBC 0x0053e3a0 _$E201
+// FUNCTION: STBC 0x0053e3b0 _$E200
 // FUNCTION: STBC 0x0053e3c0 _$E477
 // FUNCTION: STBC 0x0053e3d0 _$E476
-// FUNCTION: STBC 0x0053e3e0 _$E198
-// FUNCTION: STBC 0x0053e3f0 _$E197
-// FUNCTION: STBC 0x0053e400 _$E203
-// FUNCTION: STBC 0x0053e410 _$E202
+// FUNCTION: STBC 0x0053e3e0 _$E206
+// FUNCTION: STBC 0x0053e3f0 _$E205
+// FUNCTION: STBC 0x0053e400 _$E211
+// FUNCTION: STBC 0x0053e410 _$E210
 // FUNCTION: STBC 0x0053e420 _$E481
 // FUNCTION: STBC 0x0053e430 _$E480
 // FUNCTION: STBC 0x0053e440 _$E486
@@ -218,7 +218,7 @@ The object as a top level menu; NULL when it is none.
 */
 // FUNCTION: STBC 0x0053cc90
 STTopLevelMenu *STTopLevelMenu::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( STTOPLEVELMENU_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_ST_TOP_LEVEL_MENU ) ) {
 		return (STTopLevelMenu *)object;
 	}
 	return NULL;
@@ -423,14 +423,14 @@ void STTopLevelMenu::CloseMenu( bool layout ) {
 
 /*
 ================
-STTopLevelMenu::VirtualSlot113
+STTopLevelMenu::SizeTitleRow
 
 Sizes the sub pane to its contents while the menu is open; to nothing
 while it is closed.
 ================
 */
 // FUNCTION: STBC 0x0053d330
-void STTopLevelMenu::VirtualSlot113( void ) {
+void STTopLevelMenu::SizeTitleRow( void ) {
 	TGPane *subPane = GetSubPane();
 	// BUG: not used
 	TGUIObject *text = TGPane::Cast( TGPane::GetNthChild( STMENU_TITLE_PANE ) )->GetFirstChild();
@@ -447,14 +447,14 @@ void STTopLevelMenu::VirtualSlot113( void ) {
 
 /*
 ================
-STTopLevelMenu::VirtualSlot114
+STTopLevelMenu::PlaceTitleRow
 
 The title bar at the corner, the title pane beside it and the sub pane
 in the client area.
 ================
 */
 // FUNCTION: STBC 0x0053d400
-void STTopLevelMenu::VirtualSlot114( void ) {
+void STTopLevelMenu::PlaceTitleRow( void ) {
 	TGPane *subPane = GetSubPane();
 	// BUG: not used
 	TGUIObject *text = TGPane::Cast( TGPane::GetNthChild( STMENU_TITLE_PANE ) )->GetFirstChild();
@@ -466,7 +466,7 @@ void STTopLevelMenu::VirtualSlot114( void ) {
 	TGRect clientArea = GetClientArea();
 	// Retail copies the top through fld/fstp into its argument slot and the
 	// left with integer moves: the copy level of this named local (the same in
-	// STMenu::VirtualSlot114 and STTopLevelMenu::VirtualSlot114).
+	// STMenu::PlaceTitleRow and STTopLevelMenu::PlaceTitleRow).
 	float top = clientArea.top;
 	subPane->SetPosition( clientArea.left, top, false );
 }
@@ -569,7 +569,7 @@ void STTopLevelMenu::MouseHandler( TGMouseEvent *event ) {
 	}
 
 	if ( event->IsButtonEvent() && ( event->GetFlags() & MEF_BUTTON_LEFT ) ) {
-		g_kRootWindow.Unknown727EE0( this );
+		g_kRootWindow.SetMouseObject( this );
 		NiPoint2 position;
 		NiPoint2 point;
 		point.x = event->x;
@@ -723,15 +723,15 @@ void STTopLevelMenu::PostFixUpOpenMenu( void ) {
 
 /*
 ================
-STTopLevelMenu::WriteToStream
+STTopLevelMenu::Serialize
 
 The owner is saved as its ID.
 ================
 */
 // FUNCTION: STBC 0x0053da10
-bool STTopLevelMenu::WriteToStream( TGStream *stream ) {
+bool STTopLevelMenu::Serialize( TGStream *stream ) {
 	char message[256];
-	if ( !STMenu::WriteToStream( stream ) ) {
+	if ( !STMenu::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteBool( resizeSubpane );
@@ -745,14 +745,14 @@ bool STTopLevelMenu::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-STTopLevelMenu::ReadFromStream
+STTopLevelMenu::UnSerialize
 
 Keeps the owner's ID in the pointer until PostFixUp.
 ================
 */
 // FUNCTION: STBC 0x0053da90
-bool STTopLevelMenu::ReadFromStream( TGStream *stream ) {
-	if ( !STMenu::ReadFromStream( stream ) ) {
+bool STTopLevelMenu::UnSerialize( TGStream *stream ) {
+	if ( !STMenu::UnSerialize( stream ) ) {
 		return false;
 	}
 	resizeSubpane = stream->ReadBool();

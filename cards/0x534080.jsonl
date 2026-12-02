@@ -3,3 +3,4 @@
 {"date": "2026-11-16", "kind": "score", "lane": "ni-statics-sweep", "commit": "277d5868f5", "from": 70.2, "to": 83.9, "status": "DIFF"}
 {"date": "2026-11-16", "kind": "group", "lane": "levers-rework", "by": "opus", "group": "register-roles", "how": "framemap: same frame, callee-saved register roles or push order differ: no frame evidence"}
 {"date": "2026-11-17", "kind": "try", "lane": "schedule-verdicts", "by": "opus", "from": 83.9, "to": 83.9, "how": "ctxscan: invariant, 1 state (other) over k=0-63: the wall is the function's own source", "wall": "register"}
+{"date": "2026-11-23", "kind": "try", "lane": "c2-regforce", "by": "opus", "from": 83.9, "to": 83.9, "how": "c2trace --force-retail: agrees: the 3 named candidates framemap pairs already hold retail's callee-saved registers, no forced compile; residue instructions: not the global allocator's callee-saved choice", "wall": "register"}

@@ -24,7 +24,7 @@
 #include "TGObjPtrEvent.h"
 
 // GetObjType's value for a TGSequenceEvent.
-#define TGSEQUENCEEVENT_TYPE	0x704
+#define CT_TG_SEQUENCE_EVENT	0x704
 
 // The vtable's inline members and the implicit destructor are emitted with
 // CharacterAction, which makes these events.
@@ -40,10 +40,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00672100 ?GetObjType@TGSequenceEvent@@UAEHXZ @game/CharacterAction
-	virtual int		GetObjType( void ) { return TGSEQUENCEEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_SEQUENCE_EVENT; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00672150 ?GetClassName@TGSequenceEvent@@UAEPADXZ @game/CharacterAction
 	virtual char *	GetClassName( void ) { return "TGSequenceEvent"; }
 	// FUNCTION: STBC 0x00672160 ?GetSwigTypeName@TGSequenceEvent@@UAEPADXZ @game/CharacterAction
@@ -68,7 +68,7 @@ TGSequenceEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x00672110 ?IsTypeOf@TGSequenceEvent@@UAE_NH@Z @game/CharacterAction
 inline bool TGSequenceEvent::IsTypeOf( int type ) {
-	if ( type == TGSEQUENCEEVENT_TYPE ) {
+	if ( type == CT_TG_SEQUENCE_EVENT ) {
 		return true;
 	}
 	return TGObjPtrEvent::IsTypeOf( type );

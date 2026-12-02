@@ -20,8 +20,8 @@
 // FUNCTION: STBC 0x00794530 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00794570 _$E30
-// FUNCTION: STBC 0x00794580 _$E29
+// FUNCTION: STBC 0x00794570 _$E37
+// FUNCTION: STBC 0x00794580 _$E36
 // FUNCTION: STBC 0x00794590 _$E60
 // FUNCTION: STBC 0x007945a0 _$E59
 // FUNCTION: STBC 0x007945b0 _$E73
@@ -48,19 +48,19 @@ const NiRTTI NiFlipController::rtti( "NiFlipController", &NiTimeController::rtti
 
 /*
 ================
-NiFlipController::Register
+NiFlipController::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7938D0 ?Register@NiFlipController@@SAHXZ
+// FUNCTION: STBC 0x7938D0 ?RegisterLoader@NiFlipController@@SAHXZ
 NiImplementRegister( NiFlipController )
 
 /*
 ================
-NiFlipController::FindController
+NiFlipController::GetController
 ================
 */
 // FUNCTION: STBC 0x793A20
-NiFlipController *NiFlipController::FindController( NiObjectNET *target ) {
+NiFlipController *NiFlipController::GetController( NiObjectNET *target ) {
 	for ( NiTimeController *controller = target->GetControllers(); controller; controller = controller->GetNext() ) {
 		NiFlipController *flipController = NiDynamicCast( NiFlipController, controller );
 		if ( flipController ) {
@@ -84,13 +84,13 @@ NiFlipController::NiFlipController()
 
 /*
 ================
-NiFlipController::SetImage
+NiFlipController::AttachImage
 
 Grows the list to hold index first.
 ================
 */
 // FUNCTION: STBC 0x793B20
-void NiFlipController::SetImage( NiImage *image, unsigned int index ) {
+void NiFlipController::AttachImage( NiImage *image, unsigned int index ) {
 	if ( images.GetSize() <= index ) {
 		images.SetSize( index + 1 );
 	}
@@ -140,6 +140,7 @@ the first.
 void NiFlipController::UpdateDuration() {
 	unsigned int count = images.GetSize();
 	duration = count * secondsPerFrame;
+	assert( startTime == loKeyTime );
 	hiKeyTime = startTime + duration;
 	if ( currentIndex >= count ) {
 		currentIndex = 0;
@@ -160,11 +161,11 @@ void NiFlipController::SetStartTime( float startTime_ ) {
 
 /*
 ================
-NiFlipController::SetSecondsPerFrame
+NiFlipController::SetSecsPerFrame
 ================
 */
 // FUNCTION: STBC 0x793DB0
-void NiFlipController::SetSecondsPerFrame( float secondsPerFrame_ ) {
+void NiFlipController::SetSecsPerFrame( float secondsPerFrame_ ) {
 	secondsPerFrame = secondsPerFrame_;
 	UpdateDuration();
 }
@@ -190,7 +191,7 @@ void NiFlipController::Update( float time ) {
 		currentIndex = uiMaxIndex - 1;
 	}
 
-	( (NiTextureProperty *)target )->SetImage( GetCurrentImage() );
+	( (NiTextureProperty *)target )->SetImage( GetImage() );
 }
 
 /*
@@ -216,23 +217,23 @@ The clone shares the images.
 void NiFlipController::CopyMembers( NiFlipController *dest ) {
 	NiTimeController::CopyMembers( dest );
 	dest->SetStartTime( GetStartTime() );
-	dest->SetSecondsPerFrame( GetSecondsPerFrame() );
+	dest->SetSecsPerFrame( GetSecondsPerFrame() );
 	for ( unsigned int i = 0; i < GetImageCount(); i++ ) {
 		NiImage *image = GetImageAt( i );
-		dest->SetImage( image, i );
+		dest->AttachImage( image, i );
 	}
 	dest->UpdateDuration();
 }
 
 /*
 ================
-NiFlipController::CreateObject
+NiFlipController::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x793F20
-void NiFlipController::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiFlipController::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiFlipController *controller = new NiFlipController;
-	stream.SetLoadRecord( new NiFlipControllerLoadRecord );
+	stream.SetLoadRecord( new NiFlipController::LinkRecord );
 	controller->LoadBinary( stream );
 	object = controller;
 }
@@ -250,7 +251,7 @@ void NiFlipController::LoadBinary( NiStream &stream ) {
 	NiStreamLoadBinary( stream, startTime );
 	NiStreamLoadBinary( stream, secondsPerFrame );
 
-	NiFlipControllerLoadRecord *record = (NiFlipControllerLoadRecord *)stream.GetLoadRecord();
+	NiFlipController::LinkRecord *record = (NiFlipController::LinkRecord *)stream.GetLoadRecord();
 	unsigned int count;
 	NiStreamLoadBinary( stream, count );
 	for ( unsigned int i = 0; i < count; i++ ) {
@@ -272,7 +273,7 @@ void NiFlipController::LinkObject( NiStream &stream ) {
 	NiTimeController::LinkObject( stream );
 
 	if ( target ) {
-		NiFlipControllerLoadRecord *record = (NiFlipControllerLoadRecord *)stream.GetLoadRecord();
+		NiFlipController::LinkRecord *record = (NiFlipController::LinkRecord *)stream.GetLoadRecord();
 		unsigned int count = record->imageLinkIDs.GetSize();
 		for ( unsigned int i = 0; i < count; i++ ) {
 			unsigned int linkID = (unsigned int)record->imageLinkIDs.GetAt( i );

@@ -36,6 +36,7 @@
 #include "TGEventManager.h"
 #include "TGLocalizationDatabase.h"
 #include "TGLocalizationManager.h"
+#include "TGInputManager.h"
 #include "TGKeyboardEvent.h"
 #include "TGMouseEvent.h"
 #include "TGStream.h"
@@ -50,10 +51,10 @@
 #include "TGModelUtils.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005095f0 _$E33
-// FUNCTION: STBC 0x00509600 _$E32
-// FUNCTION: STBC 0x00509610 _$E37
-// FUNCTION: STBC 0x00509620 _$E36
+// FUNCTION: STBC 0x005095f0 _$E40
+// FUNCTION: STBC 0x00509600 _$E39
+// FUNCTION: STBC 0x00509610 _$E44
+// FUNCTION: STBC 0x00509620 _$E43
 // FUNCTION: STBC 0x00509630 _$E48
 // FUNCTION: STBC 0x00509640 _$E47
 // FUNCTION: STBC 0x00509650 _$E52
@@ -62,14 +63,14 @@
 // FUNCTION: STBC 0x00509680 _$E55
 // FUNCTION: STBC 0x00509690 _$E60
 // FUNCTION: STBC 0x005096a0 _$E59
-// FUNCTION: STBC 0x005096b0 _$E184
-// FUNCTION: STBC 0x005096c0 _$E183
-// FUNCTION: STBC 0x0050a9a0 _$E126
-// FUNCTION: STBC 0x0050a9b0 _$E125
-// FUNCTION: STBC 0x0050a9c0 _$E139
-// FUNCTION: STBC 0x0050a9d0 _$E138
-// FUNCTION: STBC 0x0050a9e0 _$E189
-// FUNCTION: STBC 0x0050a9f0 _$E188
+// FUNCTION: STBC 0x005096b0 _$E82
+// FUNCTION: STBC 0x005096c0 _$E81
+// FUNCTION: STBC 0x0050a9a0 _$E89
+// FUNCTION: STBC 0x0050a9b0 _$E88
+// FUNCTION: STBC 0x0050a9c0 _$E102
+// FUNCTION: STBC 0x0050a9d0 _$E101
+// FUNCTION: STBC 0x0050a9e0 _$E107
+// FUNCTION: STBC 0x0050a9f0 _$E106
 // FUNCTION: STBC 0x0050aa00 _$E194
 // FUNCTION: STBC 0x0050aa10 _$E193
 // FUNCTION: STBC 0x0050aa20 _$E198
@@ -82,14 +83,14 @@
 // FUNCTION: STBC 0x0050aa90 _$E365
 // FUNCTION: STBC 0x0050aaa0 _$E370
 // FUNCTION: STBC 0x0050aab0 _$E369
-// FUNCTION: STBC 0x0050aac0 _$E84
-// FUNCTION: STBC 0x0050aad0 _$E83
+// FUNCTION: STBC 0x0050aac0 _$E112
+// FUNCTION: STBC 0x0050aad0 _$E111
 // FUNCTION: STBC 0x0050aae0 _$E293
 // FUNCTION: STBC 0x0050aaf0 _$E292
-// FUNCTION: STBC 0x0050ab00 _$E300
-// FUNCTION: STBC 0x0050ab10 _$E299
-// FUNCTION: STBC 0x0050ab20 _$E304
-// FUNCTION: STBC 0x0050ab30 _$E303
+// FUNCTION: STBC 0x0050ab00 _$E297
+// FUNCTION: STBC 0x0050ab10 _$E296
+// FUNCTION: STBC 0x0050ab20 _$E301
+// FUNCTION: STBC 0x0050ab30 _$E300
 // FUNCTION: STBC 0x0050ab40 _$E308
 // FUNCTION: STBC 0x0050ab50 _$E307
 // FUNCTION: STBC 0x0050ab60 _$E312
@@ -116,12 +117,12 @@
 // FUNCTION: STBC 0x0050acb0 _$E405
 // FUNCTION: STBC 0x0050acc0 _$E410
 // FUNCTION: STBC 0x0050acd0 _$E409
-// FUNCTION: STBC 0x0050ace0 _$E89
-// FUNCTION: STBC 0x0050acf0 _$E88
+// FUNCTION: STBC 0x0050ace0 _$E117
+// FUNCTION: STBC 0x0050acf0 _$E116
 // FUNCTION: STBC 0x0050ad00 _$E414
 // FUNCTION: STBC 0x0050ad10 _$E413
-// FUNCTION: STBC 0x0050ad20 _$E94
-// FUNCTION: STBC 0x0050ad30 _$E93
+// FUNCTION: STBC 0x0050ad20 _$E122
+// FUNCTION: STBC 0x0050ad30 _$E121
 // FUNCTION: STBC 0x0050ad40 _$E418
 // FUNCTION: STBC 0x0050ad50 _$E417
 // FUNCTION: STBC 0x0050ad60 _$E422
@@ -130,42 +131,42 @@
 // FUNCTION: STBC 0x0050ad90 _$E425
 // FUNCTION: STBC 0x0050ada0 _$E430
 // FUNCTION: STBC 0x0050adb0 _$E429
-// FUNCTION: STBC 0x0050adc0 _$E103
-// FUNCTION: STBC 0x0050add0 _$E102
+// FUNCTION: STBC 0x0050adc0 _$E131
+// FUNCTION: STBC 0x0050add0 _$E130
 // FUNCTION: STBC 0x0050ade0 _$E434
 // FUNCTION: STBC 0x0050adf0 _$E433
 // FUNCTION: STBC 0x0050ae00 _$E438
 // FUNCTION: STBC 0x0050ae10 _$E437
 // FUNCTION: STBC 0x0050ae20 _$E442
 // FUNCTION: STBC 0x0050ae30 _$E441
-// FUNCTION: STBC 0x0050ae40 _$E109
-// FUNCTION: STBC 0x0050ae50 _$E108
-// FUNCTION: STBC 0x0050ae60 _$E114
-// FUNCTION: STBC 0x0050ae70 _$E113
-// FUNCTION: STBC 0x0050ae80 _$E144
-// FUNCTION: STBC 0x0050ae90 _$E143
+// FUNCTION: STBC 0x0050ae40 _$E137
+// FUNCTION: STBC 0x0050ae50 _$E136
+// FUNCTION: STBC 0x0050ae60 _$E142
+// FUNCTION: STBC 0x0050ae70 _$E141
+// FUNCTION: STBC 0x0050ae80 _$E152
+// FUNCTION: STBC 0x0050ae90 _$E151
 // FUNCTION: STBC 0x0050aea0 _$E446
 // FUNCTION: STBC 0x0050aeb0 _$E445
-// FUNCTION: STBC 0x0050aec0 _$E149
-// FUNCTION: STBC 0x0050aed0 _$E148
+// FUNCTION: STBC 0x0050aec0 _$E157
+// FUNCTION: STBC 0x0050aed0 _$E156
 // FUNCTION: STBC 0x0050aee0 _$E450
 // FUNCTION: STBC 0x0050aef0 _$E449
 // FUNCTION: STBC 0x0050af00 _$E454
 // FUNCTION: STBC 0x0050af10 _$E453
-// FUNCTION: STBC 0x0050af20 _$E154
-// FUNCTION: STBC 0x0050af30 _$E153
+// FUNCTION: STBC 0x0050af20 _$E162
+// FUNCTION: STBC 0x0050af30 _$E161
 // FUNCTION: STBC 0x0050af40 _$E458
 // FUNCTION: STBC 0x0050af50 _$E457
-// FUNCTION: STBC 0x0050af60 _$E119
-// FUNCTION: STBC 0x0050af70 _$E118
+// FUNCTION: STBC 0x0050af60 _$E147
+// FUNCTION: STBC 0x0050af70 _$E146
 // FUNCTION: STBC 0x0050af80 _$E462
 // FUNCTION: STBC 0x0050af90 _$E461
 // FUNCTION: STBC 0x0050afa0 _$E466
 // FUNCTION: STBC 0x0050afb0 _$E465
-// FUNCTION: STBC 0x0050afc0 _$E159
-// FUNCTION: STBC 0x0050afd0 _$E158
-// FUNCTION: STBC 0x0050afe0 _$E164
-// FUNCTION: STBC 0x0050aff0 _$E163
+// FUNCTION: STBC 0x0050afc0 _$E167
+// FUNCTION: STBC 0x0050afd0 _$E166
+// FUNCTION: STBC 0x0050afe0 _$E172
+// FUNCTION: STBC 0x0050aff0 _$E171
 // FUNCTION: STBC 0x0050b000 _$E470
 // FUNCTION: STBC 0x0050b010 _$E469
 // FUNCTION: STBC 0x0050b020 _$E474
@@ -182,14 +183,14 @@
 // FUNCTION: STBC 0x0050b0d0 _$E493
 // FUNCTION: STBC 0x0050b0e0 _$E498
 // FUNCTION: STBC 0x0050b0f0 _$E497
-// FUNCTION: STBC 0x0050b100 _$E169
-// FUNCTION: STBC 0x0050b110 _$E168
+// FUNCTION: STBC 0x0050b100 _$E177
+// FUNCTION: STBC 0x0050b110 _$E176
 // FUNCTION: STBC 0x0050b120 _$E502
 // FUNCTION: STBC 0x0050b130 _$E501
-// FUNCTION: STBC 0x0050b140 _$E174
-// FUNCTION: STBC 0x0050b150 _$E173
-// FUNCTION: STBC 0x0050b160 _$E179
-// FUNCTION: STBC 0x0050b170 _$E178
+// FUNCTION: STBC 0x0050b140 _$E182
+// FUNCTION: STBC 0x0050b150 _$E181
+// FUNCTION: STBC 0x0050b160 _$E187
+// FUNCTION: STBC 0x0050b170 _$E186
 // FUNCTION: STBC 0x0050b1b0 _$E506
 // FUNCTION: STBC 0x0050b1c0 _$E505
 // FUNCTION: STBC 0x0050b1d0 _$E511
@@ -198,8 +199,8 @@
 // FUNCTION: STBC 0x0050b200 _$E514
 
 // The locale's ctype id initialiser and its exit-time destructor (<string>).
-// FUNCTION: STBC 0x005091e0 _$E529
-// FUNCTION: STBC 0x005091c0 _$E530
+// FUNCTION: STBC 0x0050b1a0 _$E530
+// FUNCTION: STBC 0x0050b180 _$E531
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00509580 _$E347
@@ -234,7 +235,7 @@ The object as a TacticalControlWindow; NULL when it is none.
 */
 // FUNCTION: STBC 0x00509720
 TacticalControlWindow *TacticalControlWindow::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( TACTICALCONTROLWINDOW_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_TACTICAL_CONTROL_WINDOW ) ) {
 		return (TacticalControlWindow *)object;
 	}
 	return NULL;
@@ -259,11 +260,11 @@ TacticalControlWindow::TacticalControlWindow( void ) : TGPane( 1.0f, 1.0f ), men
 	radarDisplay = NULL;
 	radarToggle = NULL;
 	tacticalMenu = NULL;
-	SetUnknown4C( -1, 0, false );
-	SetUnknown8C( -1, 0, false );
-	unknownCC = false;
+	SetWeaponCanHit( -1, 0, false );
+	SetWeaponCanFire( -1, 0, false );
+	targetCursorShown = false;
 	ignoreNextMouseKeyEvent = false;
-	VirtualSlot82();
+	Initialize();
 	g_kEventManager.AddBroadcastPythonFuncHandler( ET_UI_SWITCH_ICON_GROUPS, this, "Tactical.Interface.TacticalControlWindow.HandleSwitchIconGroups" );
 	g_kEventManager.AddBroadcastPythonFuncHandler( ET_UI_RESIZE, this, "Tactical.Interface.TacticalControlWindow.HandleResizeUI" );
 	g_kEventManager.AddBroadcastPythonFuncHandler( ET_UI_REPOSITION, this, "Tactical.Interface.TacticalControlWindow.HandleRepositionUI" );
@@ -277,7 +278,7 @@ TacticalControlWindow::GetObjType
 */
 // FUNCTION: STBC 0x005098a0
 int TacticalControlWindow::GetObjType( void ) {
-	return TACTICALCONTROLWINDOW_TYPE;
+	return CT_TACTICAL_CONTROL_WINDOW;
 }
 
 /*
@@ -287,7 +288,7 @@ TacticalControlWindow::IsTypeOf
 */
 // FUNCTION: STBC 0x005098b0
 bool TacticalControlWindow::IsTypeOf( int type ) {
-	if ( type == TACTICALCONTROLWINDOW_TYPE ) {
+	if ( type == CT_TACTICAL_CONTROL_WINDOW ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );
@@ -406,13 +407,13 @@ void TacticalControlWindow::RegisterHandlers( void ) {
 
 /*
 ================
-TacticalControlWindow::VirtualSlot82
+TacticalControlWindow::Initialize
 
 Lets the scripts set up the tactical control interface.
 ================
 */
 // FUNCTION: STBC 0x00509B80
-void TacticalControlWindow::VirtualSlot82( void ) {
+void TacticalControlWindow::Initialize( void ) {
 	PyObject *self = VirtualSlot08();
 	int status = PyEmbed::CallFunction( "TacticalControlHandlers", "Initialize", "", NULL, "(O)", self );
 	Py_DECREF( self );
@@ -440,43 +441,43 @@ void TacticalControlWindow::AddMenuToList( STMenu *menu ) {
 
 /*
 ================
-TacticalControlWindow::SetUnknown4C
+TacticalControlWindow::SetWeaponCanHit
 ================
 */
 // FUNCTION: STBC 0x00509c70
-void TacticalControlWindow::SetUnknown4C( int row, int column, bool value ) {
+void TacticalControlWindow::SetWeaponCanHit( int row, int column, bool value ) {
 	if ( row == -1 ) {
 		for ( int i = 0; i < 8; i++ ) {
 			for ( int j = 0; j < 8; j++ ) {
-				unknown4C[i][j] = false;
+				weaponCanHit[i][j] = false;
 			}
 		}
 		return;
 	}
-	unknown4C[row][column] = value;
+	weaponCanHit[row][column] = value;
 }
 
 /*
 ================
-TacticalControlWindow::SetUnknown8C
+TacticalControlWindow::SetWeaponCanFire
 ================
 */
 // FUNCTION: STBC 0x00509ca0
-void TacticalControlWindow::SetUnknown8C( int row, int column, bool value ) {
+void TacticalControlWindow::SetWeaponCanFire( int row, int column, bool value ) {
 	if ( row == -1 ) {
 		for ( int i = 0; i < 8; i++ ) {
 			for ( int j = 0; j < 8; j++ ) {
-				unknown8C[i][j] = false;
+				weaponCanFire[i][j] = false;
 			}
 		}
 		return;
 	}
-	unknown8C[row][column] = value;
+	weaponCanFire[row][column] = value;
 }
 
 /*
 ================
-TacticalControlWindow::Unknown509CE0
+TacticalControlWindow::UpdateMousePick
 
 While the mouse picks the target: over the window, the cursor turns to the
 target cursor when a flag is set in both tables at once, and back to the
@@ -488,9 +489,9 @@ space.
 */
 // FUNCTION: STBC 0x00509ce0
 // DRAFT: calls and control flow from the asm; retail releases the old camera with DecRefCount inlined where this build calls 0x40CFE0, and lays out the frame differently (viewX/viewY, origin, direction, the pick)
-void TacticalControlWindow::Unknown509CE0( ShipClass *player, ObjectClass *target ) {
+void TacticalControlWindow::UpdateMousePick( ShipClass *player, ObjectClass *target ) {
 	if ( !GetMousePickFire() ) {
-		unknownCC = false;
+		targetCursorShown = false;
 		return;
 	}
 	if ( flags & TGUIO_VISIBLE ) {
@@ -498,27 +499,27 @@ void TacticalControlWindow::Unknown509CE0( ShipClass *player, ObjectClass *targe
 		if ( target != NULL ) {
 			for ( int row = 0; row < 8 && !targetCursor; row++ ) {
 				for ( int column = 0; column < 8 && !targetCursor; column++ ) {
-					if ( unknown4C[row][column] && unknown8C[row][column] ) {
+					if ( weaponCanHit[row][column] && weaponCanFire[row][column] ) {
 						targetCursor = true;
 					}
 				}
 			}
 		}
 		if ( targetCursor ) {
-			if ( !unknownCC ) {
+			if ( !targetCursorShown ) {
 				PyEmbed::CallFunction( "SystemIcons", "SetTargetCursor", NULL, NULL, NULL );
 			}
-		} else if ( unknownCC ) {
+		} else if ( targetCursorShown ) {
 			PyEmbed::CallFunction( "SystemIcons", "SetCircleCursor", NULL, NULL, NULL );
 		}
-		unknownCC = targetCursor;
+		targetCursorShown = targetCursor;
 	}
 	if ( target == NULL ) {
 		return;
 	}
 
 	SetClass *set = g_kSetManager.GetRenderedSet();
-	NiPoint2 cursor = lastMousePosition;
+	NiPoint2 cursor = g_kInputManager.GetMousePos();
 	BridgeSet *bridge = BridgeSet::Cast( set );
 	ViewScreenObject *viewScreen = NULL;
 	CameraObjectClass *camera;
@@ -553,7 +554,7 @@ void TacticalControlWindow::Unknown509CE0( ShipClass *player, ObjectClass *targe
 	if ( niCamera != NULL && niCamera->MapBufferPointToViewPoint( cursor.x, 1.0f - cursor.y, viewX, viewY )
 		&& niCamera->ViewPointToRay( viewX, viewY, origin, direction ) ) {
 		NiPick pick;
-		target->VirtualSlot63( &origin, direction, &pick );
+		target->PickRay( &origin, direction, &pick );
 		float nearest = NI_INFINITY;
 		NiPoint3 point;
 		for ( unsigned int i = 0; i < pick.GetResults().GetSize(); i++ ) {
@@ -637,25 +638,26 @@ void TacticalControlWindow::HandleRadarToggle( TGEvent *event ) {
 
 /*
 ================
-TacticalControlWindow::VirtualSlot83
+TacticalControlWindow::Update
 
 Refreshes the radar, the weapons display with the player's ship and the
 mouse's pick of the player's target.
 ================
 */
 // FUNCTION: STBC 0x0050a200
-// DRAFT: 83.8; register pick: retail keeps this in edi and the weapons display in ebx, here the other way round
-void TacticalControlWindow::VirtualSlot83( void ) {
+void TacticalControlWindow::Update( void ) {
 	if ( radarDisplay != NULL ) {
 		radarDisplay->Update();
 	}
 	WeaponsDisplay *display = weaponsDisplay;
 	ShipClass *player = Game::GetCurrentPlayer();
 	if ( display != NULL && player != NULL ) {
-		display->Unknown54C200( player );
+		display->UpdateSpeed( player );
 	}
 	if ( player != NULL ) {
-		Unknown509CE0( player, player->GetTarget() );
+		// MATCH-PENDING: R17, the local `target` is shown by the register priorities alone: one more candidate referenced in this block gives this the 2 priority it needs over display (c2trace --why-retail), so retail's edi/ebx roles follow; no instruction of its own and no evidence shows it
+		ObjectClass *target = player->GetTarget();
+		UpdateMousePick( player, target );
 	}
 }
 
@@ -670,7 +672,7 @@ A window that shows while the mouse picks the target has the target cursor.
 void TacticalControlWindow::SetVisible( bool layout ) {
 	TGPane::SetVisible( layout );
 	if ( GetMousePickFire() ) {
-		unknownCC = false;
+		targetCursorShown = false;
 		PyEmbed::CallFunction( "SystemIcons", "SetTargetCursor", NULL, NULL, NULL );
 	}
 	InterfaceModule::DoTheRightThing();
@@ -687,7 +689,7 @@ A window that hides while the mouse picks the target gives the cursor back.
 void TacticalControlWindow::SetNotVisible( bool layout ) {
 	TGPane::SetNotVisible( layout );
 	if ( GetMousePickFire() ) {
-		unknownCC = false;
+		targetCursorShown = false;
 		PyEmbed::CallFunction( "SystemIcons", "SetTrekCursor", NULL, NULL, NULL );
 	}
 	InterfaceModule::DoTheRightThing();
@@ -758,12 +760,12 @@ TGPane *TacticalControlWindow::GetMenuParentPane( TGString *name ) {
 
 /*
 ================
-TacticalControlWindow::WriteToStream
+TacticalControlWindow::Serialize
 ================
 */
 // FUNCTION: STBC 0x0050a470
-bool TacticalControlWindow::WriteToStream( TGStream *stream ) {
-	if ( !TGPane::WriteToStream( stream ) ) {
+bool TacticalControlWindow::Serialize( TGStream *stream ) {
+	if ( !TGPane::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( GetSavedID( shipDisplay ) );
@@ -783,14 +785,14 @@ bool TacticalControlWindow::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TacticalControlWindow::ReadFromStream
+TacticalControlWindow::UnSerialize
 
 The displays and menus are IDs until PostFixUp.
 ================
 */
 // FUNCTION: STBC 0x0050a580
-bool TacticalControlWindow::ReadFromStream( TGStream *stream ) {
-	if ( !TGPane::ReadFromStream( stream ) ) {
+bool TacticalControlWindow::UnSerialize( TGStream *stream ) {
+	if ( !TGPane::UnSerialize( stream ) ) {
 		return false;
 	}
 	shipDisplay = (ShipDisplay *)stream->ReadID();

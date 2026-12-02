@@ -27,22 +27,22 @@
 #include "NiPoint3.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiMorphDataLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a vtable
-of its own (0x89868C). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x7AA370 ??_GNiMorphDataLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7AA390 ??1NiMorphDataLoadRecord@@UAE@XZ
-class NiMorphDataLoadRecord : public NiObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x7AAC20 ??_GNiMorphData@@UAEPAXI@Z
 class NiMorphData : public NiObject {
 public:
+	/*
+	================
+	NiMorphData::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a vtable
+	of its own (0x89868C). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x7AA370 ??_GLinkRecord@NiMorphData@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7AA390 ??1LinkRecord@NiMorphData@@UAE@XZ
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	/*
 	================
 	NiMorphData::MorphTarget
@@ -116,8 +116,8 @@ public:
 	void					SetAndAdjustRelativeTargets( bool relativeTargets_ );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

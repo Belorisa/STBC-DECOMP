@@ -35,7 +35,7 @@
 class TGObject;
 
 // GetObjType's value for a ShieldClass.
-#define SHIELDCLASS_TYPE		0x8028
+#define CT_SHIELD_SUBSYSTEM		0x8028
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // The shields are raised or lowered (the SWIG constant ET_SHIELDS_SET_STATE).
@@ -67,8 +67,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -83,10 +83,10 @@ public:
 	// ShipSubsystem
 	virtual void	SetProperty( SubsystemProperty *property_ );
 	virtual void	Update( float deltaTime );
-	virtual void	VirtualSlot26( TGStream *stream );
-	virtual void	VirtualSlot27( TGStream *stream );
-	virtual void	VirtualSlot28( TGStream *stream, bool );
-	virtual void	VirtualSlot29( TGStream *stream, float time );
+	virtual void	WriteNetState( TGStream *stream );
+	virtual void	ReadNetState( TGStream *stream );
+	virtual void	WriteUpdateState( TGStream *stream, bool );
+	virtual void	ReadUpdateState( TGStream *stream, float time );
 
 	// PoweredSubsystem
 	virtual void	TurnOn( void );
@@ -114,11 +114,11 @@ public:
 	int	GetOppositeShield( int );
 	// The facing that a direction in the model's frame points through: the
 	// largest of its components (y forward, z up, x right) and their
-	// negatives.
-	int				Unknown56A8D0( const NiPoint3 *direction );
+	// negatives (name invented).
+	int				GetShieldForDirection( const NiPoint3 *direction );
 	// The facing a line between two points in the world goes through, or -1
-	// (OptimizedFireScript, 0x483ABE: the result indexes curShields).
-	int				Unknown56A690( const NiPoint3 *start, const NiPoint3 *end );
+	// (OptimizedFireScript, 0x483ABE: the result indexes curShields; name invented).
+	int				GetShieldHitByLine( const NiPoint3 *start, const NiPoint3 *end );
 
 	// Register the class's handler methods by name, and add them to its table.
 	static void		RegisterHandlerNames( void );		// invented name
@@ -145,7 +145,7 @@ ShieldClass::IsTypeOf
 */
 // FUNCTION: STBC 0x0056a0c0
 inline bool ShieldClass::IsTypeOf( int type ) {
-	if ( type == SHIELDCLASS_TYPE ) {
+	if ( type == CT_SHIELD_SUBSYSTEM ) {
 		return true;
 	}
 	return PoweredSubsystem::IsTypeOf( type );

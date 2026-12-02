@@ -24,11 +24,11 @@
 
 /*
 ================
-NiLinRotKey::Register
+NiLinRotKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x7961E0
-int NiLinRotKey::Register() {
+int NiLinRotKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;

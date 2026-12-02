@@ -66,8 +66,8 @@ public:
 	void			CheckRanges( void );
 
 	// The TGObject stream protocol, called by the owner's own overrides (names after the slots that call them).
-	bool			WriteToStream( TGStream *stream );
-	bool			ReadFromStream( TGStream *stream );
+	bool			Serialize( TGStream *stream );
+	bool			UnSerialize( TGStream *stream );
 	bool			FixUpPointers( void );
 	void			PostFixUp( void );
 

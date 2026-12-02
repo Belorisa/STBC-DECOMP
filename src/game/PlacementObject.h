@@ -15,14 +15,14 @@
 #include <stdio.h>
 #include "ObjectClass.h"
 #include "NiTStringMap.h"
-#include "SortedArray.h"
+#include "TGSortedList.h"
 
 class SetClass;
 class TGEventHandlerTable;
 class TGObject;
 
 // GetObjType's value for a PlacementObject (the vtable slot 1 at 0x440D60).
-#define PLACEMENTOBJECT_TYPE		0x80DE
+#define CT_PLACEMENT		0x80DE
 
 // The SWIG inline accessors read GetModelName 0x68, IsStatic 0x6C and
 // IsNavPoint 0x6D.
@@ -32,7 +32,7 @@ class NiColorA;
 class NiTriangles;
 class PlacementObject;
 
-typedef SortedArray<PlacementObject, long>	PlacementList;
+typedef TGSortedList<PlacementObject, long>	PlacementList;
 
 class PlacementObject : public ObjectClass {
 public:
@@ -51,8 +51,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );		// 0x4A2F30
-	virtual bool	ReadFromStream( TGStream *stream );		// 0x4A3000
+	virtual bool	Serialize( TGStream *stream );		// 0x4A2F30
+	virtual bool	UnSerialize( TGStream *stream );		// 0x4A3000
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -104,12 +104,14 @@ public:
 	// PlacementObject's own virtual slots (vtable 0x88A6E8, 71 slots; the
 	// next vtable, LightPlacement's, starts after slot 70). Slot 67 is the
 	// SWIG wrapper PlacementObject_SaveObjectSecondPass; Waypoint's override
-	// (0x4A46B0) writes the links between waypoints to the file.
+	// (0x4A46B0) writes the links between waypoints to the file. Slots 68 to
+	// 70 write the placement's script lines in turn (invented names, as
+	// Backdrop's).
 	// FUNCTION: STBC 0x00440e10 ?SaveObjectSecondPass@PlacementObject@@UAE_NPAU_iobuf@@PAD@Z @game/UtopiaModule
 	virtual bool	SaveObjectSecondPass( FILE *file, char *setName ) { return true; }
-	virtual bool	VirtualSlot68( FILE *file, char *setName );		// writes the name and the model name (0x4A1890)
-	virtual bool	VirtualSlot69( FILE *file );					// writes the static and nav point flags (0x4A18F0)
-	virtual bool	VirtualSlot70( FILE *file );					// writes the rest (0x4A1A20)
+	virtual bool	WriteScriptCreate( FILE *file, char *setName );		// writes the name and the model name (0x4A1890)
+	virtual bool	WriteScriptProperties( FILE *file );					// writes the static and nav point flags (0x4A18F0)
+	virtual bool	WriteScriptEnd( FILE *file );						// writes the rest (0x4A1A20)
 
 	char *			GetModelName( void ) { return modelName; }
 	bool			IsStatic( void ) { return isStatic; }
@@ -144,7 +146,7 @@ PlacementObject::GetObjType
 */
 // FUNCTION: STBC 0x00440d60
 inline int PlacementObject::GetObjType( void ) {
-	return PLACEMENTOBJECT_TYPE;
+	return CT_PLACEMENT;
 }
 
 /*
@@ -154,7 +156,7 @@ PlacementObject::IsTypeOf
 */
 // FUNCTION: STBC 0x00440d70
 inline bool PlacementObject::IsTypeOf( int type ) {
-	if ( type == PLACEMENTOBJECT_TYPE ) {
+	if ( type == CT_PLACEMENT ) {
 		return true;
 	}
 	return ObjectClass::IsTypeOf( type );

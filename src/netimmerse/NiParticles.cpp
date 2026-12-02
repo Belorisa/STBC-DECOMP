@@ -8,23 +8,23 @@
 #include "NiParticles.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f55c0 _$E35
+// FUNCTION: STBC 0x007f55c0 _$E42
 // FUNCTION: STBC 0x007f55d0 _$E50
 // FUNCTION: STBC 0x007f55e0 _$E54
 // FUNCTION: STBC 0x007f55f0 _$E58
 // FUNCTION: STBC 0x007f5600 _$E62
-// FUNCTION: STBC 0x007f5610 _$E186
-// FUNCTION: STBC 0x007f5620 _$E39
-// FUNCTION: STBC 0x007f5630 _$E128
-// FUNCTION: STBC 0x007f5640 _$E141
-// FUNCTION: STBC 0x007f5650 _$E191
+// FUNCTION: STBC 0x007f5610 _$E84
+// FUNCTION: STBC 0x007f5620 _$E46
+// FUNCTION: STBC 0x007f5630 _$E91
+// FUNCTION: STBC 0x007f5640 _$E104
+// FUNCTION: STBC 0x007f5650 _$E109
 // FUNCTION: STBC 0x007f5660 _$E196
 // FUNCTION: STBC 0x007f5670 _$E200
 // FUNCTION: STBC 0x007f5680 _$E204
 // FUNCTION: STBC 0x007f5690 _$E211
 // FUNCTION: STBC 0x007f56a0 _$E219
-// FUNCTION: STBC 0x007f56b0 _$E226
-// FUNCTION: STBC 0x007f56c0 _$E230
+// FUNCTION: STBC 0x007f56b0 _$E223
+// FUNCTION: STBC 0x007f56c0 _$E227
 // FUNCTION: STBC 0x007f56d0 _$E234
 // FUNCTION: STBC 0x007f56e0 _$E238
 // FUNCTION: STBC 0x007f5730 _$E242
@@ -43,10 +43,10 @@ const NiRTTI NiParticles::rtti( "NiParticles", &NiTriBasedGeom::rtti );
 
 /*
 ================
-NiParticles::Register
+NiParticles::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7F4E00 ?Register@NiParticles@@SAHXZ
+// FUNCTION: STBC 0x7F4E00 ?RegisterLoader@NiParticles@@SAHXZ
 NiImplementRegister( NiParticles )
 
 /*
@@ -132,10 +132,10 @@ Draws the particles unless the camera's sorter takes them, and counts them.
 void NiParticles::Display( NiCamera *camera ) {
 	NiRender *renderer = camera->GetRenderer();
 	assert( renderer );
-	if ( !renderer->RegisterObject( this ) ) {
-		camera->UpdateActivePlanes();
-		renderer->VirtualSlot42( worldTranslate, worldRotate, worldScale );
-		renderer->VirtualSlot49( NiSmartPointerCast( NiParticlesData, modelData ), GetWorldBound() );
+	if ( !renderer->SortObject( this ) ) {
+		camera->UpdateRenderClipPlanes();
+		renderer->SetModelTransform( worldTranslate, worldRotate, worldScale );
+		renderer->RenderPoints( NiSmartPointerCast( NiParticlesData, modelData ), GetWorldBound() );
 		shapesDrawn++;
 		trianglesDrawn += GetActiveParticleCount();
 		verticesDrawn += GetActiveParticleCount();
@@ -222,15 +222,15 @@ void NiParticles::CopyMembers( NiParticles *dest ) {
 
 /*
 ================
-NiParticles::CreateObject
+NiParticles::CreateFromStream
 
 Creates the particles and loads them.
 ================
 */
 // FUNCTION: STBC 0x7F52D0
-void NiParticles::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiParticles::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiParticles *particles = new NiParticles;
-	stream.SetLoadRecord( new NiParticlesLoadRecord );
+	stream.SetLoadRecord( new NiParticles::LinkRecord );
 	particles->LoadBinary( stream );
 	object = particles;
 }

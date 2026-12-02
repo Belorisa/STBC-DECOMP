@@ -24,34 +24,36 @@
 #include "NiNode.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiBoneLoadRecord
-
-The record CreateObject hands the stream: NiNode's, under its own vtable.
-The class name is invented.
-
-Evidence: CreateObject (0x7F7990) allocates 0x58 bytes, builds NiNode's
-record and stores the vptr 0x899868 last; that vtable's only reference is
-there, and its destructor (0x7F7B10) frees NiNode's two arrays and
-NiAVObject's.
-================
-*/
-// FUNCTION: STBC 0x7F7AF0 ??_GNiBoneLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7F7B10 ??1NiBoneLoadRecord@@UAE@XZ
-class NiBoneLoadRecord : public NiNodeLoadRecord {
-};
-
 // FUNCTION: STBC 0x7F7CD0 ??_GNiBone@@UAEPAXI@Z
 // FUNCTION: STBC 0x7F7CF0 ??1NiBone@@UAE@XZ
 class NiBone : public NiNode {
 public:
+	/*
+	================
+	NiBone::LinkRecord
+
+	The record CreateFromStream hands the stream: NiNode's, under its own vtable.
+	The class name is DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x7F7990) allocates 0x58 bytes, builds NiNode's
+	record and stores the vptr 0x899868 last; that vtable's only reference is
+	there, and its destructor (0x7F7B10) frees NiNode's two arrays and
+	NiAVObject's.
+	================
+	*/
+	// FUNCTION: STBC 0x7F7AF0 ??_GLinkRecord@NiBone@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7F7B10 ??1LinkRecord@NiBone@@UAE@XZ
+	class LinkRecord : public NiNode::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x7F7CC0 ?GetRTTI@NiBone@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
 	virtual NiObject *		CreateClone();
-	virtual void			VirtualSlot03();
+protected:
+	virtual void			CleanupClone();
+public:
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -70,19 +72,21 @@ public:
 	float					GetBoneScale() const { return boneScale; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
 protected:
 	void					CopyMembers( NiBone *dest );
 
+public:
 	// true unless the parent is a bone: the bone is the root of its
-	// skeleton (name invented)
-	int						IsSkeletonRoot() const;
-	// the bone transform from the parent bone's (names invented)
-	void					UpdateBoneTransform( const NiMatrix3 &parentRotate, const NiPoint3 &parentTranslate, float parentScale );
+	// skeleton (DamageTool.exe's name)
+	int						IsRootBone() const;
+	// the bone transform from the parent bone's (DamageTool.exe's name)
+	void					PushBoneStackTransforms( const NiMatrix3 &parentRotate, const NiPoint3 &parentTranslate, float parentScale );
+protected:
 
 	// the transform relative to the skeleton's root (names invented)
 	NiMatrix3				boneRotate;

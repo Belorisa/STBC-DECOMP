@@ -63,6 +63,10 @@
 #include "NiSoundSystem.h"
 #include "NiSource.h"
 
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x00502220 _$E571
+// FUNCTION: STBC 0x00502240 _$E570
+
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004fe300 _$E32
 // FUNCTION: STBC 0x004fe310 _$E29
@@ -74,10 +78,10 @@
 // FUNCTION: STBC 0x004fe370 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004fe380 _$E57
-// FUNCTION: STBC 0x004fe390 _$E56
-// FUNCTION: STBC 0x004fe3a0 _$E61
-// FUNCTION: STBC 0x004fe3b0 _$E60
+// FUNCTION: STBC 0x004fe380 _$E64
+// FUNCTION: STBC 0x004fe390 _$E63
+// FUNCTION: STBC 0x004fe3a0 _$E68
+// FUNCTION: STBC 0x004fe3b0 _$E67
 // FUNCTION: STBC 0x004fe3c0 _$E72
 // FUNCTION: STBC 0x004fe3d0 _$E71
 // FUNCTION: STBC 0x004fe3e0 _$E76
@@ -86,14 +90,14 @@
 // FUNCTION: STBC 0x004fe410 _$E79
 // FUNCTION: STBC 0x004fe420 _$E84
 // FUNCTION: STBC 0x004fe430 _$E83
-// FUNCTION: STBC 0x004fe440 _$E208
-// FUNCTION: STBC 0x004fe450 _$E207
-// FUNCTION: STBC 0x004fe460 _$E150
-// FUNCTION: STBC 0x004fe470 _$E149
-// FUNCTION: STBC 0x004fe480 _$E163
-// FUNCTION: STBC 0x004fe490 _$E162
-// FUNCTION: STBC 0x004fe4a0 _$E213
-// FUNCTION: STBC 0x004fe4b0 _$E212
+// FUNCTION: STBC 0x004fe440 _$E106
+// FUNCTION: STBC 0x004fe450 _$E105
+// FUNCTION: STBC 0x004fe460 _$E113
+// FUNCTION: STBC 0x004fe470 _$E112
+// FUNCTION: STBC 0x004fe480 _$E126
+// FUNCTION: STBC 0x004fe490 _$E125
+// FUNCTION: STBC 0x004fe4a0 _$E131
+// FUNCTION: STBC 0x004fe4b0 _$E130
 // FUNCTION: STBC 0x004fe4c0 _$E218
 // FUNCTION: STBC 0x004fe4d0 _$E217
 // FUNCTION: STBC 0x004fe8b0 _$E222
@@ -106,14 +110,14 @@
 // FUNCTION: STBC 0x00500920 _$E410
 // FUNCTION: STBC 0x00500930 _$E415
 // FUNCTION: STBC 0x00500940 _$E414
-// FUNCTION: STBC 0x00500950 _$E108
-// FUNCTION: STBC 0x00500960 _$E107
+// FUNCTION: STBC 0x00500950 _$E136
+// FUNCTION: STBC 0x00500960 _$E135
 // FUNCTION: STBC 0x00500b80 _$E274
 // FUNCTION: STBC 0x00500b90 _$E273
-// FUNCTION: STBC 0x00501360 _$E281
-// FUNCTION: STBC 0x00501370 _$E280
-// FUNCTION: STBC 0x005018b0 _$E293
-// FUNCTION: STBC 0x005018c0 _$E292
+// FUNCTION: STBC 0x00501360 _$E278
+// FUNCTION: STBC 0x00501370 _$E277
+// FUNCTION: STBC 0x005018b0 _$E290
+// FUNCTION: STBC 0x005018c0 _$E289
 // FUNCTION: STBC 0x005018d0 _$E297
 // FUNCTION: STBC 0x005018e0 _$E296
 // FUNCTION: STBC 0x00501980 _$E301
@@ -140,12 +144,12 @@
 // FUNCTION: STBC 0x00501bd0 _$E450
 // FUNCTION: STBC 0x00501be0 _$E455
 // FUNCTION: STBC 0x00501bf0 _$E454
-// FUNCTION: STBC 0x00501c00 _$E113
-// FUNCTION: STBC 0x00501c10 _$E112
+// FUNCTION: STBC 0x00501c00 _$E141
+// FUNCTION: STBC 0x00501c10 _$E140
 // FUNCTION: STBC 0x00501c20 _$E459
 // FUNCTION: STBC 0x00501c30 _$E458
-// FUNCTION: STBC 0x00501c40 _$E118
-// FUNCTION: STBC 0x00501c50 _$E117
+// FUNCTION: STBC 0x00501c40 _$E146
+// FUNCTION: STBC 0x00501c50 _$E145
 // FUNCTION: STBC 0x00501c60 _$E463
 // FUNCTION: STBC 0x00501c70 _$E462
 // FUNCTION: STBC 0x00501c80 _$E467
@@ -154,42 +158,42 @@
 // FUNCTION: STBC 0x00501cb0 _$E470
 // FUNCTION: STBC 0x00501cc0 _$E475
 // FUNCTION: STBC 0x00501cd0 _$E474
-// FUNCTION: STBC 0x00501ce0 _$E127
-// FUNCTION: STBC 0x00501cf0 _$E126
-// FUNCTION: STBC 0x00501d00 _$E285
-// FUNCTION: STBC 0x00501d10 _$E284
-// FUNCTION: STBC 0x00501d20 _$E289
-// FUNCTION: STBC 0x00501d30 _$E288
+// FUNCTION: STBC 0x00501ce0 _$E155
+// FUNCTION: STBC 0x00501cf0 _$E154
+// FUNCTION: STBC 0x00501d00 _$E282
+// FUNCTION: STBC 0x00501d10 _$E281
+// FUNCTION: STBC 0x00501d20 _$E286
+// FUNCTION: STBC 0x00501d30 _$E285
 // FUNCTION: STBC 0x00501d40 _$E479
 // FUNCTION: STBC 0x00501d50 _$E478
-// FUNCTION: STBC 0x00501d60 _$E133
-// FUNCTION: STBC 0x00501d70 _$E132
-// FUNCTION: STBC 0x00501d80 _$E138
-// FUNCTION: STBC 0x00501d90 _$E137
-// FUNCTION: STBC 0x00501da0 _$E168
-// FUNCTION: STBC 0x00501db0 _$E167
+// FUNCTION: STBC 0x00501d60 _$E161
+// FUNCTION: STBC 0x00501d70 _$E160
+// FUNCTION: STBC 0x00501d80 _$E166
+// FUNCTION: STBC 0x00501d90 _$E165
+// FUNCTION: STBC 0x00501da0 _$E176
+// FUNCTION: STBC 0x00501db0 _$E175
 // FUNCTION: STBC 0x00501dc0 _$E483
 // FUNCTION: STBC 0x00501dd0 _$E482
-// FUNCTION: STBC 0x00501de0 _$E173
-// FUNCTION: STBC 0x00501df0 _$E172
+// FUNCTION: STBC 0x00501de0 _$E181
+// FUNCTION: STBC 0x00501df0 _$E180
 // FUNCTION: STBC 0x00501e00 _$E487
 // FUNCTION: STBC 0x00501e10 _$E486
 // FUNCTION: STBC 0x00501e20 _$E491
 // FUNCTION: STBC 0x00501e30 _$E490
-// FUNCTION: STBC 0x00501e40 _$E178
-// FUNCTION: STBC 0x00501e50 _$E177
+// FUNCTION: STBC 0x00501e40 _$E186
+// FUNCTION: STBC 0x00501e50 _$E185
 // FUNCTION: STBC 0x00501e60 _$E495
 // FUNCTION: STBC 0x00501e70 _$E494
-// FUNCTION: STBC 0x00501e80 _$E143
-// FUNCTION: STBC 0x00501e90 _$E142
+// FUNCTION: STBC 0x00501e80 _$E171
+// FUNCTION: STBC 0x00501e90 _$E170
 // FUNCTION: STBC 0x00501ea0 _$E499
 // FUNCTION: STBC 0x00501eb0 _$E498
 // FUNCTION: STBC 0x00501ec0 _$E503
 // FUNCTION: STBC 0x00501ed0 _$E502
-// FUNCTION: STBC 0x00501ee0 _$E183
-// FUNCTION: STBC 0x00501ef0 _$E182
-// FUNCTION: STBC 0x00501f00 _$E188
-// FUNCTION: STBC 0x00501f10 _$E187
+// FUNCTION: STBC 0x00501ee0 _$E191
+// FUNCTION: STBC 0x00501ef0 _$E190
+// FUNCTION: STBC 0x00501f00 _$E196
+// FUNCTION: STBC 0x00501f10 _$E195
 // FUNCTION: STBC 0x00501f20 _$E507
 // FUNCTION: STBC 0x00501f30 _$E506
 // FUNCTION: STBC 0x00501f40 _$E511
@@ -206,14 +210,14 @@
 // FUNCTION: STBC 0x00501ff0 _$E530
 // FUNCTION: STBC 0x00502000 _$E535
 // FUNCTION: STBC 0x00502010 _$E534
-// FUNCTION: STBC 0x00502020 _$E193
-// FUNCTION: STBC 0x00502030 _$E192
+// FUNCTION: STBC 0x00502020 _$E201
+// FUNCTION: STBC 0x00502030 _$E200
 // FUNCTION: STBC 0x00502040 _$E539
 // FUNCTION: STBC 0x00502050 _$E538
-// FUNCTION: STBC 0x00502060 _$E198
-// FUNCTION: STBC 0x00502070 _$E197
-// FUNCTION: STBC 0x00502080 _$E203
-// FUNCTION: STBC 0x00502090 _$E202
+// FUNCTION: STBC 0x00502060 _$E206
+// FUNCTION: STBC 0x00502070 _$E205
+// FUNCTION: STBC 0x00502080 _$E211
+// FUNCTION: STBC 0x00502090 _$E210
 // FUNCTION: STBC 0x00502280 _$E543
 // FUNCTION: STBC 0x00502290 _$E542
 // FUNCTION: STBC 0x005022a0 _$E548
@@ -244,7 +248,7 @@ The object as a MapWindow; NULL when it is none.
 */
 // FUNCTION: STBC 0x004fe530
 MapWindow *MapWindow::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( MAPWINDOW_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_MAP_MODE_WINDOW ) ) {
 		return (MapWindow *)object;
 	}
 	return NULL;
@@ -266,7 +270,7 @@ MapWindow::MapWindow( void ) : MainWindow( MWT_TACTICAL_MAP, 1.0f, 1.0f ) {
 	g_kEventManager.AddBroadcastMethodHandler( ET_ENTERED_SET, this, "MapWindow::AddShipHandler" );
 	g_kEventManager.AddBroadcastMethodHandler( ET_NAV_POINT_CHANGED, this, "MapWindow::NavPointChanged" );
 	g_kEventManager.AddBroadcastMethodHandler( ET_TARGET_WAS_CHANGED, this, "MapWindow::TargetChangedHandler" );
-	unknown64 = 0;
+	periodicUpdateTimerID = 0;
 
 	char *lcarsGroup = GraphicsModeInfo::GetCurrentMode()->GetLcarsString();
 	TGPane *interference = new TGPane( 1.0f, 1.0f );
@@ -290,8 +294,8 @@ MapWindow::MapWindow( void ) : MainWindow( MWT_TACTICAL_MAP, 1.0f, 1.0f ) {
 	interference->AddChild( icon );
 	interference->SetNotVisible();
 
-	unknown50 = 0.0f;
-	unknown54 = 0.0f;
+	lastUpdateTime = 0.0f;
+	interferenceIconTime = 0.0f;
 }
 
 /*
@@ -324,7 +328,7 @@ void MapWindow::GotFocus( bool layout ) {
 			}
 		}
 	}
-	ReticleManagerWindow::GetReticleManagerWindow()->Unknown514350();
+	ReticleManagerWindow::GetReticleManagerWindow()->FitArrowPanes();
 
 	TGEvent *event = new TGEvent;
 	event->SetSource( this );
@@ -336,7 +340,7 @@ void MapWindow::GotFocus( bool layout ) {
 	timer->SetDuration( TIMER_FOREVER );
 	timer->SetEvent( event );
 	g_kTimerManager.AddTimer( timer );
-	unknown64 = timer->GetObjID();
+	periodicUpdateTimerID = timer->GetObjID();
 
 	Update( g_kUtopiaModule.GetGameTime() );
 	SetVisible( layout );
@@ -365,8 +369,8 @@ void MapWindow::LostFocus( bool layout ) {
 		ReticleManagerWindow::GetReticleManagerWindow()->RemoveAllReticles();
 	}
 	RemovePlayerOrientationGraphics();
-	if ( unknown64 != 0 ) {
-		g_kTimerManager.DeleteTimer( unknown64 );
+	if ( periodicUpdateTimerID != 0 ) {
+		g_kTimerManager.DeleteTimer( periodicUpdateTimerID );
 	}
 	SetNotVisible( layout );
 	TopWindow::GetTopWindow()->MoveToBack( this );
@@ -402,11 +406,11 @@ void MapWindow::Update( float time ) {
 
 	TGPane *pane = (TGPane *)GetFirstChild();
 	if ( pane != NULL && pane->IsCompletelyVisible() ) {
-		if ( unknown50 > 0.0f ) {
-			unknown54 += time - unknown50;
+		if ( lastUpdateTime > 0.0f ) {
+			interferenceIconTime += time - lastUpdateTime;
 		}
-		unknown50 = time;
-		if ( unknown54 > 0.1f ) {
+		lastUpdateTime = time;
+		if ( interferenceIconTime > 0.1f ) {
 			TGIcon *icon = (TGIcon *)pane->GetNthChild( 2 );
 			if ( icon != NULL ) {
 				int iconNum = icon->GetIconNum() + 1;
@@ -415,7 +419,7 @@ void MapWindow::Update( float time ) {
 				}
 				icon->SetIconNum( iconNum );
 			}
-			unknown54 = 0.0f;
+			interferenceIconTime = 0.0f;
 		}
 	}
 }
@@ -503,7 +507,7 @@ void MapWindow::AddReticles( void ) {
 
 /*
 ================
-MapWindow::Unknown4FEE00
+MapWindow::ShowSensorInterference
 
 Shows the "Sensor Interference" pane: the text centred, the grey panel
 behind it with a margin of an eighth of its height.
@@ -511,7 +515,7 @@ behind it with a margin of an eighth of its height.
 */
 // FUNCTION: STBC 0x004fee00
 // PARKED: floats copied through the FPU: retail copies the text's height and width into their locals with fld/fstp, this build with integer moves (TGUIObject::GetHeight/GetWidth, a NiPoint2 and operand orders tried); the rest matches
-void MapWindow::Unknown4FEE00( void ) {
+void MapWindow::ShowSensorInterference( void ) {
 	TGPane *interference = (TGPane *)GetFirstChild();
 	if ( interference == NULL || interference->IsVisible() ) {
 		return;
@@ -532,11 +536,11 @@ void MapWindow::Unknown4FEE00( void ) {
 
 /*
 ================
-MapWindow::Unknown4FEF30
+MapWindow::HideSensorInterference
 ================
 */
 // FUNCTION: STBC 0x004fef30
-void MapWindow::Unknown4FEF30( void ) {
+void MapWindow::HideSensorInterference( void ) {
 	TGUIObject *pane = GetFirstChild();
 	if ( pane != NULL && pane->IsVisible() ) {
 		pane->SetNotVisible( true );
@@ -560,27 +564,27 @@ void MapWindow::UpdatePlayerOrientationGraphics( void ) {
 		RemovePlayerOrientationGraphics();
 		return;
 	}
-	if ( unknown58 == NULL ) {
-		Unknown4FF0F0( player );
+	if ( orientationRings == NULL ) {
+		CreateOrientationRings( player );
 	}
 	SetClass *set = player->GetContainingSet();
 	if ( set == NULL ) {
 		return;
 	}
-	// Inside a nebula the graphics show only while the nebula's VirtualSlot71
+	// Inside a nebula the graphics show only while the nebula's GetDistanceToBound
 	// for their bound is above zero.
 	bool visible = true;
 	if ( set->GetNebula() != NULL ) {
-		unknown58->Update( 0.0f );
-		visible = set->GetNebula()->VirtualSlot71( &unknown58->GetWorldBound() ) > 0.0f;
+		orientationRings->Update( 0.0f );
+		visible = set->GetNebula()->GetDistanceToBound( &orientationRings->GetWorldBound() ) > 0.0f;
 	}
 	if ( visible ) {
-		Unknown4FEF30();
+		HideSensorInterference();
 		int count;
 		ObjectClass **ships = ObjectClass::GetClassObjects( set, &count );
-		Unknown500BA0( player, player->GetTarget(), count, ships );
+		UpdateStalks( player, player->GetTarget(), count, ships );
 	} else {
-		Unknown4FEE00();
+		ShowSensorInterference();
 	}
 }
 
@@ -593,12 +597,12 @@ Detaches the player's orientation graphics from the scene and drops them.
 */
 // FUNCTION: STBC 0x004ff020
 void MapWindow::RemovePlayerOrientationGraphics( void ) {
-	if ( unknown58 != NULL ) {
-		NiNode *parent = unknown58->GetParent();
+	if ( orientationRings != NULL ) {
+		NiNode *parent = orientationRings->GetParent();
 		if ( parent != NULL ) {
-			parent->DetachChild( unknown58 );
+			parent->DetachChild( orientationRings );
 		}
-		unknown58 = NULL;
+		orientationRings = NULL;
 	}
 	if ( unknown60 != NULL ) {
 		NiNode *parent = unknown60->GetParent();
@@ -607,12 +611,12 @@ void MapWindow::RemovePlayerOrientationGraphics( void ) {
 		}
 		unknown60 = NULL;
 	}
-	Unknown501380();
+	RemoveStalks();
 }
 
 /*
 ================
-MapWindow::Unknown4FF0F0
+MapWindow::CreateOrientationRings
 
 Builds the player's orientation graphics from four meshes: the horizontal
 and the vertical ring around the player (a triangular tube of 32 segments
@@ -621,9 +625,9 @@ each, shaded by the segment's angle), the ticks across the horizontal ring
 that is blended. The node holding them hangs under the player's node.
 ================
 */
-// FUNCTION: STBC 0x004ff0f0 ?Unknown4FF0F0@MapWindow@@QAEXPAVShipClass@@@Z
+// FUNCTION: STBC 0x004ff0f0 ?CreateOrientationRings@MapWindow@@QAEXPAVShipClass@@@Z
 // DRAFT: the ring geometry in NiPoint3 operators (retail's out-of-line NiPoint3 constructors sit inside them); inline budget: retail expands the tick textures' NiPoint2::ZERO copies, the NiZBufferProperty constructor and both AttachProperty calls at the end, where this build has run out
-void MapWindow::Unknown4FF0F0( ShipClass *player ) {
+void MapWindow::CreateOrientationRings( ShipClass *player ) {
 	NiPoint3 *ringVertices = new NiPoint3[96];
 	NiPoint3 *ring2Vertices = new NiPoint3[96];
 	NiColorA *ringColors = new NiColorA[192];
@@ -804,28 +808,27 @@ void MapWindow::Unknown4FF0F0( ShipClass *player ) {
 	alpha->SetAlphaBlending( true );
 	disc->AttachProperty( alpha );
 
-	unknown58 = new NiNode;
-	unknown58->AttachChild( ring, false );
-	unknown58->AttachChild( ring2, false );
-	unknown58->AttachChild( ticks, false );
-	unknown58->AttachChild( disc, false );
-	Unknown500990( unknown58 );
-	unknown58->UpdateProperties();
-	unknown58->Update( 0.0f );
-	player->GetNode()->AttachChild( unknown58, false );
+	orientationRings = new NiNode;
+	orientationRings->AttachChild( ring, false );
+	orientationRings->AttachChild( ring2, false );
+	orientationRings->AttachChild( ticks, false );
+	orientationRings->AttachChild( disc, false );
+	ApplyMapProperties( orientationRings );
+	orientationRings->UpdateProperties();
+	orientationRings->Update( 0.0f );
+	player->GetNode()->AttachChild( orientationRings, false );
 }
 
 /*
 ================
-MapWindow::Unknown500990
+MapWindow::ApplyMapProperties
 
 White-textured, depth-tested meshes whose vertex colours are shown as they
 are.
 ================
 */
 // FUNCTION: STBC 0x00500990
-// PARKED: EH states (structure, decided outside this function): retail treats NiProperty::SetBit as non-throwing (no state inside the inline NiZBufferProperty constructor) and SetField as throwing (state 4 inside NiTextureModeProperty's); without /YX this build treats both as non-throwing; the mix follows what the unit compiled before (Unknown4FF0F0 calls NiAlphaProperty's constructor out of line at 0x500970 and never SetField in retail)
-void MapWindow::Unknown500990( NiAVObject *object ) {
+void MapWindow::ApplyMapProperties( NiAVObject *object ) {
 	NiVertexColorProperty *vertexColor = new NiVertexColorProperty;
 	vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_EMISSIVE );
 	vertexColor->SetLightingMode( NiVertexColorProperty::LIGHTING_E );
@@ -847,7 +850,7 @@ void MapWindow::Unknown500990( NiAVObject *object ) {
 
 /*
 ================
-MapWindow::Unknown500BA0
+MapWindow::UpdateStalks
 
 Builds a stalk for each of the ships that the player can target and that
 stands within STALK_RANGE of the player's plane projection, and hangs the
@@ -855,16 +858,16 @@ line graphic they make under the set's scene. Nothing to show drops the
 old graphic.
 ================
 */
-// FUNCTION: STBC 0x00500ba0 ?Unknown500BA0@MapWindow@@QAEXPAVShipClass@@PAVObjectClass@@HPAPAV3@@Z
+// FUNCTION: STBC 0x00500ba0 ?UpdateStalks@MapWindow@@QAEXPAVShipClass@@PAVObjectClass@@HPAPAV3@@Z
 // DRAFT: inline budget: retail expands the dropped point's NiPoint3 constructor and calls flat's (one site fewer after it); the range test as a sum of squares into a local and the widths written at both arguments give 95.5 but expand the list's RemoveAll at the end, losing its out-of-line copy (0x5020E0), so this stays; see the card
-void MapWindow::Unknown500BA0( ShipClass *player, ObjectClass *target, int count, ObjectClass **ships ) {
+void MapWindow::UpdateStalks( ShipClass *player, ObjectClass *target, int count, ObjectClass **ships ) {
 	SetClass *set = player->GetContainingSet();
 	if ( player == NULL || count < 1 || set == NULL ) {
-		Unknown501380();
+		RemoveStalks();
 		return;
 	}
-	if ( unknown5C != NULL ) {
-		Unknown501380();
+	if ( stalkLines != NULL ) {
+		RemoveStalks();
 	}
 
 	NiTList<MapStalk *> stalks( 2 );
@@ -886,26 +889,26 @@ void MapWindow::Unknown500BA0( ShipClass *player, ObjectClass *target, int count
 		}
 	}
 
-	unknown5C = Unknown500F50( &stalks );
-	if ( unknown5C != NULL ) {
-		unknown5C->UpdateProperties();
-		unknown5C->Update( 0.0f );
-		set->GetSceneRoot()->AttachChild( unknown5C, false );
+	stalkLines = CreateStalkLines( &stalks );
+	if ( stalkLines != NULL ) {
+		stalkLines->UpdateProperties();
+		stalkLines->Update( 0.0f );
+		set->GetSceneRoot()->AttachChild( stalkLines, false );
 	}
 }
 
 /*
 ================
-MapWindow::Unknown500F50
+MapWindow::CreateStalkLines
 
 One line segment for each stalk, from its base to its tip, the vertex
 colours of its two ends in white-textured, unlit, depth-tested lines.
 The list is emptied.
 ================
 */
-// FUNCTION: STBC 0x00500f50 ?Unknown500F50@MapWindow@@SAPAVNiLines@@PAV?$NiTList@PAUMapStalk@@@@@Z
-// PARKED: frame slots: the demo's copy of this code (stbcdemo 0x500BF0, same 1036 bytes) differs from retail only in two locals' frame slots and one register pick, so retail's slot order flips between builds; still open besides: retail ORs 3 into the z-buffer property's flags where this calls SetBit twice, and the vertex-flag stores walk a pointer stepped by 2
-NiLines *MapWindow::Unknown500F50( NiTList<MapStalk *> *stalks ) {
+// FUNCTION: STBC 0x00500f50 ?CreateStalkLines@MapWindow@@SAPAVNiLines@@PAV?$NiTList@PAUMapStalk@@@@@Z
+// PARKED: frame slots: the demo's copy of this code (stbcdemo 0x500BF0, same 1036 bytes) differs from retail only in two locals' frame slots and one register pick, so retail's slot order flips between builds; still open besides: with the loop as a for (own +5) the call counts are retail's, but retail expands the alpha AttachProperty's NiPointer and calls the texture one's (c2trace [22.1]/[24.1]: own +2..+4 more), and the vertex-flag stores walk a pointer one ahead
+NiLines *MapWindow::CreateStalkLines( NiTList<MapStalk *> *stalks ) {
 	int count = stalks->GetSize();
 	if ( count == 0 ) {
 		return NULL;
@@ -915,8 +918,7 @@ NiLines *MapWindow::Unknown500F50( NiTList<MapStalk *> *stalks ) {
 	NiColorA *colors = new NiColorA[vertexCount];
 	NiPoint2 *textures = new NiPoint2[vertexCount];
 	bool *flags = new bool[vertexCount];
-	int vertex = 0;
-	while ( stalks->GetSize() != 0 ) {
+	for ( int vertex = 0; stalks->GetSize() != 0; vertex += 2 ) {
 		// BUG: the stalk is never freed.
 		MapStalk *stalk = stalks->RemoveHead();
 		vertices[vertex] = stalk->base;
@@ -925,7 +927,6 @@ NiLines *MapWindow::Unknown500F50( NiTList<MapStalk *> *stalks ) {
 		colors[vertex + 1] = stalk->tipColor;
 		flags[vertex] = true;
 		flags[vertex + 1] = false;
-		vertex += 2;
 	}
 
 	NiLines *lines = new NiLines( vertexCount, vertices, colors, textures, flags );
@@ -957,17 +958,17 @@ NiLines *MapWindow::Unknown500F50( NiTList<MapStalk *> *stalks ) {
 
 /*
 ================
-MapWindow::Unknown501380
+MapWindow::RemoveStalks
 ================
 */
 // FUNCTION: STBC 0x00501380
-void MapWindow::Unknown501380( void ) {
-	if ( unknown5C != NULL ) {
-		NiNode *parent = unknown5C->GetParent();
+void MapWindow::RemoveStalks( void ) {
+	if ( stalkLines != NULL ) {
+		NiNode *parent = stalkLines->GetParent();
 		if ( parent != NULL ) {
-			parent->DetachChild( unknown5C );
+			parent->DetachChild( stalkLines );
 		}
-		unknown5C = NULL;
+		stalkLines = NULL;
 	}
 }
 
@@ -988,11 +989,11 @@ void MapWindow::GroupChangeHandler( TGEvent *event ) {
 		if ( playerSet != NULL ) {
 			Mission *mission = game->GetCurrentEpisode()->GetCurrentMission();
 			void *friendlyGroup = NULL;
-			PyEmbed::Unknown6F98E0( mission->GetFriendlyGroup(), &friendlyGroup, "ObjectGroup" );
+			PyEmbed::GetTypedObjectPointer( mission->GetFriendlyGroup(), &friendlyGroup, "ObjectGroup" );
 			void *enemyGroup = NULL;
-			PyEmbed::Unknown6F98E0( mission->GetEnemyGroup(), &enemyGroup, "ObjectGroup" );
+			PyEmbed::GetTypedObjectPointer( mission->GetEnemyGroup(), &enemyGroup, "ObjectGroup" );
 			void *neutralGroup = NULL;
-			PyEmbed::Unknown6F98E0( mission->GetNeutralGroup(), &neutralGroup, "ObjectGroup" );
+			PyEmbed::GetTypedObjectPointer( mission->GetNeutralGroup(), &neutralGroup, "ObjectGroup" );
 			if ( event->GetDestination() == friendlyGroup || event->GetDestination() == enemyGroup || event->GetDestination() == neutralGroup ) {
 				ReticleManagerWindow *manager = ReticleManagerWindow::GetReticleManagerWindow();
 				// BUG: the walk asks each reticle for its next sibling instead of the manager
@@ -1023,7 +1024,7 @@ void MapWindow::AddShipHandler( TGEvent *event ) {
 		return;
 	}
 	ObjectClass *ship = (ObjectClass *)event->GetDestination();
-	if ( !ship->IsTypeOf( SHIPCLASS_TYPE ) ) {
+	if ( !ship->IsTypeOf( CT_SHIP ) ) {
 		return;
 	}
 	ShipClass *player = Game::GetCurrentPlayer();
@@ -1132,7 +1133,7 @@ void MapWindow::TargetChangedHandler( TGEvent *event ) {
 		return;
 	}
 	ShipClass *player = Game::GetCurrentPlayer();
-	if ( player == NULL || event->GetDestination() != player || !event->IsTypeOf( TGOBJPTREVENT_TYPE ) ) {
+	if ( player == NULL || event->GetDestination() != player || !event->IsTypeOf( CT_TG_OBJ_PTR_EVENT ) ) {
 		return;
 	}
 	ObjectClass *target = player->GetTarget();
@@ -1150,38 +1151,38 @@ void MapWindow::TargetChangedHandler( TGEvent *event ) {
 
 /*
 ================
-MapWindow::WriteToStream
+MapWindow::Serialize
 ================
 */
 // FUNCTION: STBC 0x005019a0
-bool MapWindow::WriteToStream( TGStream *stream ) {
-	if ( !MainWindow::WriteToStream( stream ) ) {
+bool MapWindow::Serialize( TGStream *stream ) {
+	if ( !MainWindow::Serialize( stream ) ) {
 		return false;
 	}
-	stream->WriteID( unknown64 );
-	stream->WriteFloat( unknown50 );
-	stream->WriteFloat( unknown54 );
+	stream->WriteID( periodicUpdateTimerID );
+	stream->WriteFloat( lastUpdateTime );
+	stream->WriteFloat( interferenceIconTime );
 	return true;
 }
 
 /*
 ================
-MapWindow::ReadFromStream
+MapWindow::UnSerialize
 
 The graphics are rebuilt rather than loaded.
 ================
 */
 // FUNCTION: STBC 0x005019f0
-bool MapWindow::ReadFromStream( TGStream *stream ) {
-	if ( !MainWindow::ReadFromStream( stream ) ) {
+bool MapWindow::UnSerialize( TGStream *stream ) {
+	if ( !MainWindow::UnSerialize( stream ) ) {
 		return false;
 	}
-	unknown58 = NULL;
-	unknown5C = NULL;
+	orientationRings = NULL;
+	stalkLines = NULL;
 	unknown60 = NULL;
-	unknown64 = stream->ReadID();
-	unknown50 = stream->ReadFloat();
-	unknown54 = stream->ReadFloat();
+	periodicUpdateTimerID = stream->ReadID();
+	lastUpdateTime = stream->ReadFloat();
+	interferenceIconTime = stream->ReadFloat();
 	return true;
 }
 

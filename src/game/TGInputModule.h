@@ -33,11 +33,11 @@ public:
 					TGInputModule( void ) : TGModule( 0x80000000 ) {}
 
 	// TGModule
-	virtual void	VirtualSlot00( void );		// the startup
-	virtual void	VirtualSlot01( void );
-	virtual void	VirtualSlot02( void );
-	virtual void	VirtualSlot04( void );
-	virtual void	VirtualSlot05( void );
+	virtual void	Initialize( void );		// the startup
+	virtual void	Load( void );
+	virtual void	Update( void );
+	virtual void	Unload( void );
+	virtual void	Terminate( void );
 
 	// Files the creator of each input event class by its type.
 	void			RegisterClasses( void );

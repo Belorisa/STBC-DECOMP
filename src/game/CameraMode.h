@@ -48,17 +48,17 @@ class Waypoint;
 // CT_IDEAL_CONTROLLED_CAMERA_MODE constant of the App module, and the
 // types the SWIG wrappers ChaseCameraMode_Cast and TargetCameraMode_Cast
 // check).
-#define CAMERAMODE_TYPE						0x80C2
-#define IDEALCONTROLLEDCAMERAMODE_TYPE		0x80C3
-#define CHASECAMERAMODE_TYPE				0x80C4
-#define TARGETCAMERAMODE_TYPE				0x80C5
-#define ZOOMTARGETMODE_TYPE					0x80C6
-#define MAPCAMERAMODE_TYPE					0x80C7
-#define DROPANDWATCHMODE_TYPE				0x80C8
-#define PLACEMENTWATCHMODE_TYPE				0x80C9
-#define LOCKEDPOSITIONMODE_TYPE				0x80CA
-#define TORPCAMERAMODE_TYPE					0x80CB
-#define PLACEBYDIRECTIONMODE_TYPE			0x80CC
+#define CT_CAMERA_MODE						0x80C2
+#define CT_IDEAL_CONTROLLED_CAMERA_MODE		0x80C3
+#define CT_CHASE_CAMERA_MODE				0x80C4
+#define CT_TARGET_CAMERA_MODE				0x80C5
+#define CT_ZOOM_TARGET_MODE					0x80C6
+#define CT_MAP_CAMERA_MODE					0x80C7
+#define CT_DROP_AND_WATCH_MODE				0x80C8
+#define CT_PLACEMENT_WATCH_MODE				0x80C9
+#define CT_LOCKED_POSITION_MODE				0x80CA
+#define CT_TORP_CAMERA_MODE					0x80CB
+#define CT_PLACE_BY_DIRECTION_MODE			0x80CC
 
 class CameraLagTracker;
 class TGStream;
@@ -78,8 +78,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -105,11 +105,15 @@ public:
 	virtual void	Reset( void );
 	virtual bool	IsValid( void );
 	virtual void	Update( void );
-	virtual void	VirtualSlot28( void );		// the camera made the mode current: sets the flag at 0x34
-	virtual void	VirtualSlot29( void );		// the camera left the mode: clears the flag at 0x34
-	virtual void	VirtualSlot30( BezierCurve *sweep );			// fills the camera sweep's control points
-	virtual void	VirtualSlot31( NiPoint3 *forward, NiPoint3 *up );	// the direction the camera should face
-	virtual void	VirtualSlot32( const NiMatrix3 &rotation );	// turns the camera by a world-space rotation
+	// The camera made the mode current, and left it; the sweep's control
+	// points and the direction a turn heads for, which the camera's Update
+	// asks of its current mode; CameraObjectClass::Rotate forwards to
+	// Rotate (names invented).
+	virtual void	Activate( void );		// sets active
+	virtual void	Deactivate( void );		// clears active
+	virtual void	UpdateSweepPoints( BezierCurve *sweep );			// fills the camera sweep's control points
+	virtual void	GetTurnDirection( NiPoint3 *forward, NiPoint3 *up );	// the direction the camera should face
+	virtual void	Rotate( const NiMatrix3 &rotation );	// turns the camera by a world-space rotation
 	virtual void	Zoom( float zoom );			// invented name: CameraObjectClass::Zoom forwards to it
 
 	void			SetAttrIDObject( char *, ObjectClass * );
@@ -170,7 +174,7 @@ protected:
 	NiTList<CameraLagTracker *>	lagTrackers;	// 0x14 one per watched object (invented name)
 	CameraObjectClass *	camera;			// 0x2C the camera the mode places (invented name)
 	int				referenceCount;		// 0x30 the camera's stack and name map hold references (invented name)
-	bool			unknown34;			// 0x34 set while the mode is its camera's current one
+	bool			active;				// 0x34 set while the mode is its camera's current one (name invented)
 	char *			name;				// 0x38 the name the camera files the mode under (invented name)
 	NiTStringMap<float>		floatAttrs;		// 0x3C SetAttrFloat's values (invented name)
 	NiTStringMap<long>		idAttrs;		// 0x4C SetAttrID's object IDs (invented name)
@@ -187,7 +191,7 @@ CameraMode::IsTypeOf
 */
 // FUNCTION: STBC 0x0041e970
 inline bool CameraMode::IsTypeOf( int type ) {
-	if ( type == CAMERAMODE_TYPE ) {
+	if ( type == CT_CAMERA_MODE ) {
 		return true;
 	}
 	return TGEventHandlerObject::IsTypeOf( type );
@@ -195,14 +199,14 @@ inline bool CameraMode::IsTypeOf( int type ) {
 
 /*
 ================
-CameraMode::VirtualSlot28
+CameraMode::Activate
 
 The camera made the mode current.
 ================
 */
 // FUNCTION: STBC 0x0041eaf0
-inline void CameraMode::VirtualSlot28( void ) {
-	unknown34 = true;
+inline void CameraMode::Activate( void ) {
+	active = true;
 }
 
 /*
@@ -240,8 +244,8 @@ public:
 					CameraLagTracker( ObjectClass *object, float lagTime_ );
 					~CameraLagTracker( void );
 
-	bool			WriteToStream( TGStream *stream );
-	bool			ReadFromStream( TGStream *stream );
+	bool			Serialize( TGStream *stream );
+	bool			UnSerialize( TGStream *stream );
 
 	// Records where the object is now, and drops the placements older than
 	// the lag time.
@@ -287,8 +291,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -301,24 +305,25 @@ public:
 	// CameraMode
 	virtual void	SnapToIdealPosition( void );
 	virtual void	Update( void );
-	virtual void	VirtualSlot28( void );
-	virtual void	VirtualSlot30( BezierCurve *sweep );
-	virtual void	VirtualSlot31( NiPoint3 *forward, NiPoint3 *up );
+	virtual void	Activate( void );
+	virtual void	UpdateSweepPoints( BezierCurve *sweep );
+	virtual void	GetTurnDirection( NiPoint3 *forward, NiPoint3 *up );
 
 	// Where the camera should be, and how it should face (invented names).
 	virtual NiPoint3	GetIdealPosition( void );
 	virtual void	GetIdealDirection( NiPoint3 *forward, NiPoint3 *up );
 
 	// Moves the camera toward the ideal position when it is too far from
-	// it: at once with no "SweepTime", else over that time. Slot 28 calls
-	// it when the mode becomes current.
-	void			Unknown421410( void );
-	// TODO identity: called by Update when the mode was current already;
-	// true when it placed the camera
-	bool			Unknown421910( void );
+	// it: at once with no "SweepTime", else over that time. Activate calls
+	// it when the mode becomes current (name invented).
+	void			SweepToIdealPosition( void );
+	// Called by Update when the mode was current already: keeps the up
+	// vector's turn within "MaxUpAngleChange"; true when it placed the
+	// camera (name invented)
+	bool			PlaceWithLimitedUpTurn( void );
 
 protected:
-	bool			unknown6C;			// 0x6C cleared by slot 28, set by Update
+	bool			updated;			// 0x6C cleared by Activate, set by Update (name invented)
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
@@ -330,7 +335,7 @@ IdealControlledCameraMode::IsTypeOf
 */
 // FUNCTION: STBC 0x00420fa0
 inline bool IdealControlledCameraMode::IsTypeOf( int type ) {
-	if ( type == IDEALCONTROLLEDCAMERAMODE_TYPE ) {
+	if ( type == CT_IDEAL_CONTROLLED_CAMERA_MODE ) {
 		return true;
 	}
 	return CameraMode::IsTypeOf( type );
@@ -357,8 +362,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -372,7 +377,7 @@ public:
 	virtual void	SetAttrPoint( char *attr, TGPoint3 *point );
 	virtual void	Reset( void );
 	virtual bool	IsValid( void );
-	virtual void	VirtualSlot32( const NiMatrix3 &rotation );
+	virtual void	Rotate( const NiMatrix3 &rotation );
 	virtual void	Zoom( float zoom );
 
 	// IdealControlledCameraMode
@@ -384,7 +389,7 @@ public:
 	static CameraMode *	Create( CameraObjectClass *camera_ );
 
 protected:
-	NiPoint3		unknown70;			// 0x70 saved and loaded with the mode
+	NiPoint3		offsetDirection;	// 0x70 the unit offset of the camera from the target; saved and loaded with the mode (name invented)
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
@@ -420,8 +425,8 @@ public:
 	virtual void	SetAttrID( char *attr, long id );
 	virtual void	Reset( void );
 	virtual bool	IsValid( void );
-	virtual void	VirtualSlot28( void );
-	virtual void	VirtualSlot32( const NiMatrix3 &rotation );
+	virtual void	Activate( void );
+	virtual void	Rotate( const NiMatrix3 &rotation );
 	virtual void	Zoom( float zoom );
 
 	// IdealControlledCameraMode
@@ -499,8 +504,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -512,8 +517,8 @@ public:
 
 	// CameraMode
 	virtual bool	IsValid( void );
-	virtual void	VirtualSlot28( void );
-	virtual void	VirtualSlot32( const NiMatrix3 &rotation );
+	virtual void	Activate( void );
+	virtual void	Rotate( const NiMatrix3 &rotation );
 	virtual void	Zoom( float zoom );
 
 	// IdealControlledCameraMode
@@ -524,7 +529,7 @@ public:
 	static CameraMode *	Create( CameraObjectClass *camera_ );
 
 protected:
-	NiPoint3		unknown70;			// 0x70 saved and loaded with the mode
+	NiPoint3		offsetDirection;	// 0x70 the unit offset of the camera from the target; saved and loaded with the mode (name invented)
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
@@ -559,8 +564,8 @@ public:
 	// CameraMode
 	virtual bool	IsValid( void );
 	virtual void	Update( void );
-	virtual void	VirtualSlot28( void );
-	virtual void	VirtualSlot32( const NiMatrix3 &rotation );
+	virtual void	Activate( void );
+	virtual void	Rotate( const NiMatrix3 &rotation );
 
 	// The registry's function for "DropAndWatch" (invented name).
 	static CameraMode *	Create( CameraObjectClass *camera_ );
@@ -600,7 +605,7 @@ public:
 	virtual void	SetAttrID( char *attr, long id );
 	virtual bool	IsValid( void );
 	virtual void	Update( void );
-	virtual void	VirtualSlot32( const NiMatrix3 &rotation );
+	virtual void	Rotate( const NiMatrix3 &rotation );
 
 	// The registry's function for "PlacementWatch" (invented name).
 	static CameraMode *	Create( CameraObjectClass *camera_ );
@@ -642,7 +647,7 @@ public:
 	// CameraMode
 	virtual bool	IsValid( void );
 	virtual void	Update( void );
-	virtual void	VirtualSlot32( const NiMatrix3 &rotation );
+	virtual void	Rotate( const NiMatrix3 &rotation );
 
 	// The registry's function for "Locked" (invented name).
 	static CameraMode *	Create( CameraObjectClass *camera_ );
@@ -681,7 +686,7 @@ public:
 	// CameraMode
 	virtual bool	IsValid( void );
 	virtual void	Update( void );
-	virtual void	VirtualSlot32( const NiMatrix3 &rotation );
+	virtual void	Rotate( const NiMatrix3 &rotation );
 
 	// IdealControlledCameraMode
 	virtual NiPoint3	GetIdealPosition( void );
@@ -737,10 +742,10 @@ public:
 	// CameraMode
 	virtual void	Update( void );
 
-	// TODO identity: the camera position the mode gives for looking at the
-	// point (0x427E50); SetClass::Unknown414270 and CharacterClass::LookAtMe
-	// call it
-	NiPoint3		Unknown427E50( const NiPoint3 &target );
+	// The camera position the mode gives for looking at the point
+	// (0x427E50; name invented); SetClass::LookAtObject and
+	// CharacterClass::LookAtMe call it
+	NiPoint3		GetLookAtPosition( const NiPoint3 &target );
 
 	// The registry's function for the mode (invented name).
 	static CameraMode *	Create( CameraObjectClass *camera_ );

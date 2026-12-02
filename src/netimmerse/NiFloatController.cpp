@@ -21,8 +21,8 @@
 // FUNCTION: STBC 0x00794e90 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00794ea0 _$E30
-// FUNCTION: STBC 0x00794eb0 _$E29
+// FUNCTION: STBC 0x00794ea0 _$E37
+// FUNCTION: STBC 0x00794eb0 _$E36
 // FUNCTION: STBC 0x00794ec0 _$E41
 // FUNCTION: STBC 0x00794ed0 _$E40
 // FUNCTION: STBC 0x00794ee0 _$E50
@@ -45,19 +45,19 @@ const NiRTTI NiFloatController::rtti( "NiFloatController", &NiTimeController::rt
 
 /*
 ================
-NiFloatController::Register
+NiFloatController::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x794810 ?Register@NiFloatController@@SAHXZ
+// FUNCTION: STBC 0x794810 ?RegisterLoader@NiFloatController@@SAHXZ
 NiImplementRegister( NiFloatController )
 
 /*
 ================
-NiFloatController::FindController
+NiFloatController::GetController
 ================
 */
 // FUNCTION: STBC 0x794960
-NiFloatController *NiFloatController::FindController( NiObjectNET *target ) {
+NiFloatController *NiFloatController::GetController( NiObjectNET *target ) {
 	for ( NiTimeController *controller = target->GetControllers(); controller; controller = controller->GetNext() ) {
 		NiFloatController *floatController = NiDynamicCast( NiFloatController, controller );
 		if ( floatController ) {
@@ -99,6 +99,7 @@ NiFloatController::ReplaceAnim
 */
 // FUNCTION: STBC 0x794A90
 void NiFloatController::ReplaceAnim( unsigned int numKeys, NiFloatKey **keys, NiFloatKey::KeyType keyType ) {
+	assert( numKeys > 0 );
 	if ( !data ) {
 		data = new NiFloatData;
 	}
@@ -137,13 +138,13 @@ void NiFloatController::CopyMembers( NiFloatController *dest ) {
 
 /*
 ================
-NiFloatController::CreateObject
+NiFloatController::CreateFromStream
 
 NiFloatController is abstract: nothing to create.
 ================
 */
 // FUNCTION: STBC 0x794BC0
-void NiFloatController::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiFloatController::CreateFromStream( NiStream &stream, NiObject *&object ) {
 }
 
 /*
@@ -156,7 +157,7 @@ The data's link ID.
 // FUNCTION: STBC 0x794BD0
 void NiFloatController::LoadBinary( NiStream &stream ) {
 	NiTimeController::LoadBinary( stream );
-	NiFloatControllerLoadRecord *record = (NiFloatControllerLoadRecord *)stream.GetLoadRecord();
+	NiFloatController::LinkRecord *record = (NiFloatController::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
 	NiStreamLoadBinary( stream, record->dataLinkID );
 	assert( record->dataLinkID );
@@ -170,7 +171,7 @@ NiFloatController::LinkObject
 // FUNCTION: STBC 0x794BF0
 void NiFloatController::LinkObject( NiStream &stream ) {
 	NiTimeController::LinkObject( stream );
-	NiFloatControllerLoadRecord *record = (NiFloatControllerLoadRecord *)stream.GetLoadRecord();
+	NiFloatController::LinkRecord *record = (NiFloatController::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
 	data = (NiFloatData *)stream.GetObjectFromLinkID( record->dataLinkID );
 }

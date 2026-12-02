@@ -21,11 +21,11 @@
 #define __VARMANAGERCLASS_H__
 
 #include "TGEventHandlerObject.h"
-#include "SortedArray.h"
+#include "TGSortedList.h"
 #include "ScriptVariables.h"
 
 // GetObjType's value for a VarManagerClass.
-#define VARMANAGERCLASS_TYPE		0x811E
+#define CT_VAR_MANAGER		0x811E
 
 // The event a SetFloatVarEvent is sent as (the App constant ET_SET_FLOAT_VAR).
 #define ET_SET_FLOAT_VAR			0x80002A
@@ -43,7 +43,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x43D790 ?GetObjType@VarManagerClass@@UAEHXZ
-	virtual int		GetObjType( void ) { return VARMANAGERCLASS_TYPE; }
+	virtual int		GetObjType( void ) { return CT_VAR_MANAGER; }
 	virtual bool	IsTypeOf( int type );
 	// The event type of the nth episode event: 0x80C001 and on (invented name).
 	int				MakeEpisodeEventType( int n ) { return n + 0x80C001; }
@@ -78,8 +78,8 @@ public:
 	static TGEventHandlerTable	classHandlers;
 
 protected:
-	SortedArray<FloatVariableScope, char *>		floatScopes;	// 0x14 by scope name (invented name)
-	SortedArray<StringVariableScope, char *>	stringScopes;	// 0x20 by scope name (invented name)
+	TGSortedList<FloatVariableScope, char *>		floatScopes;	// 0x14 by scope name (invented name)
+	TGSortedList<StringVariableScope, char *>	stringScopes;	// 0x20 by scope name (invented name)
 
 };
 
@@ -90,7 +90,7 @@ VarManagerClass::IsTypeOf
 */
 // FUNCTION: STBC 0x0043d7a0 ?IsTypeOf@VarManagerClass@@UAE_NH@Z @game/VarManagerClass
 inline bool VarManagerClass::IsTypeOf( int type ) {
-	if ( type == VARMANAGERCLASS_TYPE ) {
+	if ( type == CT_VAR_MANAGER ) {
 		return true;
 	}
 	return TGEventHandlerObject::IsTypeOf( type );

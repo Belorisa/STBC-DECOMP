@@ -25,7 +25,7 @@
 class TGObject;
 
 // GetObjType's value for a HullClass.
-#define HULLCLASS_TYPE			0x8027
+#define CT_HULL_SUBSYSTEM			0x8027
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class HullClass : public ShipSubsystem {
@@ -61,7 +61,7 @@ HullClass::IsTypeOf
 */
 // FUNCTION: STBC 0x005604a0
 inline bool HullClass::IsTypeOf( int type ) {
-	if ( type == HULLCLASS_TYPE ) {
+	if ( type == CT_HULL_SUBSYSTEM ) {
 		return true;
 	}
 	return ShipSubsystem::IsTypeOf( type );

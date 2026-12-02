@@ -13,7 +13,7 @@ the game stays playable with thousands of hooks.
 
 A vtable is named from config/vtables.txt, else from the annotated or claimed function in its slot 0 (the class's
 deleting destructor or its first virtual). Code that never runs gives no sample: play the parts of the game that
-reach it. The game is config/project.json's "game", or --game.
+reach it. The game is --game, else config/project.json's "game", else config/local_paths.json's "game".
 """
 import argparse
 import bisect
@@ -27,10 +27,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import decomp  # noqa: E402
+import localpaths  # noqa: E402
 
 OUT = decomp.ROOT / "build" / "runtime"
 TARGETS = OUT / "targets.txt"
-DEFAULT_GAME = "C:/Recomp/Star Trek Bridge Commander/stbc.exe"
 
 AGENT = r"""
 const targets = %TARGETS%;
@@ -167,7 +167,8 @@ def cmd_run(args):
     img = decomp.pe.Image(decomp.target_image())
     targets = read_targets(args.targets)
     lo, hi = vtable_range(img)
-    game = Path(args.game or decomp.PROJECT.get("game", DEFAULT_GAME))
+    game = Path(args.game or decomp.PROJECT.get("game")
+                or localpaths.require("game", "the installed retail stbc.exe"))
     data = game.read_bytes()
     if decomp.hashlib.sha1(data).hexdigest() != decomp.PROJECT["sha1"]:
         sys.exit("%s is not the retail binary (SHA-1 differs): its addresses would not be retail's" % game)

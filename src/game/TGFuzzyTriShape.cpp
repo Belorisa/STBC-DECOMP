@@ -17,8 +17,8 @@
 #include <iostream>
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00456da0 _$E21
-// FUNCTION: STBC 0x00456db0 _$E20
+// FUNCTION: STBC 0x00456da0 _$E28
+// FUNCTION: STBC 0x00456db0 _$E27
 // FUNCTION: STBC 0x00456dc0 _$E32
 // FUNCTION: STBC 0x00456dd0 _$E31
 // FUNCTION: STBC 0x00456de0 _$E36
@@ -27,26 +27,26 @@
 // FUNCTION: STBC 0x00456e40 _$E39
 // FUNCTION: STBC 0x00456e50 _$E44
 // FUNCTION: STBC 0x00456e60 _$E43
-// FUNCTION: STBC 0x00456e70 _$E168
-// FUNCTION: STBC 0x00456e80 _$E167
-// FUNCTION: STBC 0x00456ea0 _$E176
-// FUNCTION: STBC 0x00456eb0 _$E175
-// FUNCTION: STBC 0x00456ec0 _$E183
-// FUNCTION: STBC 0x00456ed0 _$E182
-// FUNCTION: STBC 0x00456ee0 _$E187
-// FUNCTION: STBC 0x00456ef0 _$E186
-// FUNCTION: STBC 0x00456f00 _$E191
-// FUNCTION: STBC 0x00456f10 _$E190
-// FUNCTION: STBC 0x00456f20 _$E195
-// FUNCTION: STBC 0x00456f30 _$E194
-// FUNCTION: STBC 0x00456f40 _$E201
-// FUNCTION: STBC 0x00456f50 _$E200
-// FUNCTION: STBC 0x00456fd0 _$E206
-// FUNCTION: STBC 0x00456fe0 _$E205
-// FUNCTION: STBC 0x00456ff0 _$E110
-// FUNCTION: STBC 0x00457000 _$E109
-// FUNCTION: STBC 0x00457010 _$E123
-// FUNCTION: STBC 0x00457020 _$E122
+// FUNCTION: STBC 0x00456e70 _$E66
+// FUNCTION: STBC 0x00456e80 _$E65
+// FUNCTION: STBC 0x00456ea0 _$E79
+// FUNCTION: STBC 0x00456eb0 _$E78
+// FUNCTION: STBC 0x00456ec0 _$E83
+// FUNCTION: STBC 0x00456ed0 _$E82
+// FUNCTION: STBC 0x00456ee0 _$E87
+// FUNCTION: STBC 0x00456ef0 _$E86
+// FUNCTION: STBC 0x00456f00 _$E94
+// FUNCTION: STBC 0x00456f10 _$E93
+// FUNCTION: STBC 0x00456f20 _$E98
+// FUNCTION: STBC 0x00456f30 _$E97
+// FUNCTION: STBC 0x00456f40 _$E104
+// FUNCTION: STBC 0x00456f50 _$E103
+// FUNCTION: STBC 0x00456fd0 _$E109
+// FUNCTION: STBC 0x00456fe0 _$E108
+// FUNCTION: STBC 0x00456ff0 _$E116
+// FUNCTION: STBC 0x00457000 _$E115
+// FUNCTION: STBC 0x00457010 _$E129
+// FUNCTION: STBC 0x00457020 _$E128
 // FUNCTION: STBC 0x00457050 _$E216
 // FUNCTION: STBC 0x00457060 _$E215
 // FUNCTION: STBC 0x00457070 _$E220
@@ -66,6 +66,10 @@
 // FUNCTION: STBC 0x00456d20 _$E254
 // FUNCTION: STBC 0x00456d30 _$E253
 
+// Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
+// FUNCTION: STBC 0x00457030 _$E134
+// FUNCTION: STBC 0x00457040 _$E133
+
 // std::ctype<unsigned short>::id (<string>, through <iostream>).
 // FUNCTION: STBC 0x00456d70 _$E268
 // FUNCTION: STBC 0x00456d90 _$E267
@@ -81,10 +85,10 @@ const NiRTTI TGFuzzyTriShape::rtti( "TGFuzzyTriShape", &NiTriShape::rtti );
 
 /*
 ================
-TGFuzzyTriShape::Register
+TGFuzzyTriShape::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x00456740 ?Register@TGFuzzyTriShape@@SAHXZ
+// FUNCTION: STBC 0x00456740 ?RegisterLoader@TGFuzzyTriShape@@SAHXZ
 NiImplementRegister( TGFuzzyTriShape )
 
 /*
@@ -124,15 +128,15 @@ NiObject *TGFuzzyTriShape::CreateClone() {
 
 /*
 ================
-TGFuzzyTriShape::CreateObject
+TGFuzzyTriShape::CreateFromStream
 
 Creates the shape and loads it.
 ================
 */
 // FUNCTION: STBC 0x00456980
-void TGFuzzyTriShape::CreateObject( NiStream &stream, NiObject *&object ) {
+void TGFuzzyTriShape::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	TGFuzzyTriShape *shape = new TGFuzzyTriShape( NULL );
-	stream.SetLoadRecord( new NiTriShapeLoadRecord );
+	stream.SetLoadRecord( new NiTriShape::LinkRecord );
 	shape->LoadBinary( stream );
 	object = shape;
 }
@@ -221,7 +225,7 @@ void TGFuzzyTriShape::AllocateFuzziness() {
 
 /*
 ================
-TGFuzzyTriShape::VirtualSlot35
+TGFuzzyTriShape::OnPreDisplay
 
 Sets each vertex's alpha from the angle between its normal and the
 camera's view, before the shape is drawn. A shape without normals or
@@ -230,7 +234,7 @@ colours is drawn as it is.
 */
 // FUNCTION: STBC 0x00456b70
 // PARKED: x87: retail stores the alpha to its local (fst) before the colour (fstp) and reloads it for the first test; every chain order, a named local and a function-scope alpha keep it on the FPU or copy it through eax
-void TGFuzzyTriShape::VirtualSlot35( NiCamera *camera ) {
+void TGFuzzyTriShape::OnPreDisplay( NiCamera *camera ) {
 	NiPoint3 *normals = GetShapeData()->GetNormals();
 	NiColorA *colors = GetShapeData()->GetColors();
 	if ( normals != NULL && colors != NULL ) {
@@ -257,7 +261,7 @@ void TGFuzzyTriShape::VirtualSlot35( NiCamera *camera ) {
 		}
 		GetShapeData()->IncRevisionID();
 	}
-	NiTriShape::VirtualSlot35( camera );
+	NiTriShape::OnPreDisplay( camera );
 }
 
 /*

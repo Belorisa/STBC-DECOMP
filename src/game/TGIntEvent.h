@@ -21,7 +21,7 @@
 #include "TGEvent.h"
 
 // GetObjType's value for a TGIntEvent.
-#define TGINTEVENT_TYPE		0x107
+#define CT_TG_INT_EVENT		0x107
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00445b80 ??_GTGIntEvent@@UAEPAXI@Z
@@ -33,10 +33,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00445b10 ?GetObjType@TGIntEvent@@UAEHXZ
-	virtual int		GetObjType( void ) { return TGINTEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_INT_EVENT; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00445b50 ?GetClassName@TGIntEvent@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "TGIntEvent"; }
 	// FUNCTION: STBC 0x00445b60 ?GetSwigTypeName@TGIntEvent@@UAEPADXZ
@@ -66,7 +66,7 @@ TGIntEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x00445b20
 inline bool TGIntEvent::IsTypeOf( int type ) {
-	if ( type == TGINTEVENT_TYPE ) {
+	if ( type == CT_TG_INT_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );

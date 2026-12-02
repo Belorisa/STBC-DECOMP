@@ -5,16 +5,10 @@
 #include <string.h>
 
 #include "NiTextKeyExtraData.h"
-#include "NiBezFloatKey.h"
-#include "NiEulerRotKey.h"
-#include "NiFloatKey.h"
-#include "NiLinFloatKey.h"
-#include "NiRotKey.h"
-#include "NiTCBFloatKey.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007973e0 _$E98
-// FUNCTION: STBC 0x00797400 _$E97
+// FUNCTION: STBC 0x007973e0 _$E60
+// FUNCTION: STBC 0x00797400 _$E59
 // FUNCTION: STBC 0x00797410 _$E17
 // FUNCTION: STBC 0x00797420 _$E14
 // FUNCTION: STBC 0x00797430 _$E16
@@ -25,32 +19,26 @@
 // FUNCTION: STBC 0x00797480 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00796b90 _$E80
-// FUNCTION: STBC 0x00796ba0 _$E79
-// FUNCTION: STBC 0x00796bb0 _$E57
-// FUNCTION: STBC 0x00796bc0 _$E56
-// FUNCTION: STBC 0x00796bd0 _$E83
-// FUNCTION: STBC 0x00796be0 _$E82
-// FUNCTION: STBC 0x00797490 _$E30
-// FUNCTION: STBC 0x007974a0 _$E29
+// FUNCTION: STBC 0x00797490 _$E37
+// FUNCTION: STBC 0x007974a0 _$E36
 // FUNCTION: STBC 0x007974b0 _$E41
 // FUNCTION: STBC 0x007974c0 _$E40
 // FUNCTION: STBC 0x00797510 _$E45
 // FUNCTION: STBC 0x00797520 _$E44
 
-// FUNCTION: STBC 0x00796bf0 _$E89
-// FUNCTION: STBC 0x00796c00 _$E85
-// FUNCTION: STBC 0x00796c20 _$E88
-// FUNCTION: STBC 0x00796c30 _$E86
+// FUNCTION: STBC 0x00796bf0 _$E51
+// FUNCTION: STBC 0x00796c00 _$E47
+// FUNCTION: STBC 0x00796c20 _$E50
+// FUNCTION: STBC 0x00796c30 _$E48
 // DATA: STBC 0x9A01C0 ?rtti@NiTextKeyExtraData@@2VNiRTTI@@B
 const NiRTTI NiTextKeyExtraData::rtti( "NiTextKeyExtraData", &NiExtraData::rtti );
 
 /*
 ================
-NiTextKeyExtraData::Register
+NiTextKeyExtraData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x796C50 ?Register@NiTextKeyExtraData@@SAHXZ
+// FUNCTION: STBC 0x796C50 ?RegisterLoader@NiTextKeyExtraData@@SAHXZ
 NiImplementRegister( NiTextKeyExtraData )
 
 /*
@@ -90,13 +78,13 @@ void NiTextKeyExtraData::CopyMembers( NiTextKeyExtraData *dest ) {
 
 /*
 ================
-NiTextKeyExtraData::CreateObject
+NiTextKeyExtraData::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x796F10
-void NiTextKeyExtraData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiTextKeyExtraData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiTextKeyExtraData *data = new NiTextKeyExtraData;
-	stream.SetLoadRecord( new NiTextKeyExtraDataLoadRecord );
+	stream.SetLoadRecord( new NiTextKeyExtraData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }
@@ -174,7 +162,7 @@ bool NiTextKeyExtraData::IsEqual( NiObject *object ) {
 	if ( !NiObject::IsEqual( object ) ) {
 		return false;
 	}
-	if ( size || data || other->GetSize() || other->GetChunk() ) {
+	if ( size || chunk || other->GetSize() || other->GetChunk() ) {
 		return false;
 	}
 	if ( ( next && !other->GetNext() ) || ( !next && other->GetNext() ) ) {

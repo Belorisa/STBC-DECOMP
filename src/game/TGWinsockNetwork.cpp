@@ -33,10 +33,10 @@
 // FUNCTION: STBC 0x006ba320 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006ba330 _$E63
-// FUNCTION: STBC 0x006ba340 _$E62
-// FUNCTION: STBC 0x006ba350 _$E67
-// FUNCTION: STBC 0x006ba360 _$E66
+// FUNCTION: STBC 0x006ba330 _$E70
+// FUNCTION: STBC 0x006ba340 _$E69
+// FUNCTION: STBC 0x006ba350 _$E74
+// FUNCTION: STBC 0x006ba360 _$E73
 // FUNCTION: STBC 0x006ba370 _$E78
 // FUNCTION: STBC 0x006ba380 _$E77
 // FUNCTION: STBC 0x006ba390 _$E82
@@ -45,14 +45,14 @@
 // FUNCTION: STBC 0x006ba3c0 _$E85
 // FUNCTION: STBC 0x006ba3d0 _$E90
 // FUNCTION: STBC 0x006ba3e0 _$E89
-// FUNCTION: STBC 0x006ba3f0 _$E214
-// FUNCTION: STBC 0x006ba400 _$E213
-// FUNCTION: STBC 0x006ba410 _$E156
-// FUNCTION: STBC 0x006ba420 _$E155
-// FUNCTION: STBC 0x006ba430 _$E169
-// FUNCTION: STBC 0x006ba440 _$E168
-// FUNCTION: STBC 0x006ba450 _$E219
-// FUNCTION: STBC 0x006ba460 _$E218
+// FUNCTION: STBC 0x006ba3f0 _$E112
+// FUNCTION: STBC 0x006ba400 _$E111
+// FUNCTION: STBC 0x006ba410 _$E119
+// FUNCTION: STBC 0x006ba420 _$E118
+// FUNCTION: STBC 0x006ba430 _$E132
+// FUNCTION: STBC 0x006ba440 _$E131
+// FUNCTION: STBC 0x006ba450 _$E137
+// FUNCTION: STBC 0x006ba460 _$E136
 // FUNCTION: STBC 0x006ba470 _$E224
 // FUNCTION: STBC 0x006ba480 _$E223
 // FUNCTION: STBC 0x006ba4c0 _$E228
@@ -61,28 +61,28 @@
 // FUNCTION: STBC 0x006ba4f0 _$E231
 // FUNCTION: STBC 0x006ba500 _$E239
 // FUNCTION: STBC 0x006ba510 _$E238
-// FUNCTION: STBC 0x006ba520 _$E264
-// FUNCTION: STBC 0x006ba530 _$E263
-// FUNCTION: STBC 0x006ba540 _$E268
-// FUNCTION: STBC 0x006ba550 _$E267
-// FUNCTION: STBC 0x006ba560 _$E114
-// FUNCTION: STBC 0x006ba570 _$E113
+// FUNCTION: STBC 0x006ba520 _$E261
+// FUNCTION: STBC 0x006ba530 _$E260
+// FUNCTION: STBC 0x006ba540 _$E265
+// FUNCTION: STBC 0x006ba550 _$E264
+// FUNCTION: STBC 0x006ba560 _$E142
+// FUNCTION: STBC 0x006ba570 _$E141
 // FUNCTION: STBC 0x006ba580 _$E250
 // FUNCTION: STBC 0x006ba590 _$E249
-// FUNCTION: STBC 0x006ba5a0 _$E257
-// FUNCTION: STBC 0x006ba5b0 _$E256
-// FUNCTION: STBC 0x006ba5c0 _$E280
-// FUNCTION: STBC 0x006ba5d0 _$E279
+// FUNCTION: STBC 0x006ba5a0 _$E254
+// FUNCTION: STBC 0x006ba5b0 _$E253
+// FUNCTION: STBC 0x006ba5c0 _$E277
+// FUNCTION: STBC 0x006ba5d0 _$E276
 // FUNCTION: STBC 0x006ba5e0 _$E284
 // FUNCTION: STBC 0x006ba5f0 _$E283
 // FUNCTION: STBC 0x006ba600 _$E324
 // FUNCTION: STBC 0x006ba610 _$E323
 // FUNCTION: STBC 0x006ba620 _$E330
 // FUNCTION: STBC 0x006ba630 _$E329
-// FUNCTION: STBC 0x006ba640 _$E272
-// FUNCTION: STBC 0x006ba650 _$E271
-// FUNCTION: STBC 0x006ba660 _$E276
-// FUNCTION: STBC 0x006ba670 _$E275
+// FUNCTION: STBC 0x006ba640 _$E269
+// FUNCTION: STBC 0x006ba650 _$E268
+// FUNCTION: STBC 0x006ba660 _$E273
+// FUNCTION: STBC 0x006ba670 _$E272
 // FUNCTION: STBC 0x006ba680 _$E288
 // FUNCTION: STBC 0x006ba690 _$E287
 // FUNCTION: STBC 0x006ba6a0 _$E292
@@ -99,12 +99,12 @@
 // FUNCTION: STBC 0x006ba750 _$E311
 // FUNCTION: STBC 0x006ba760 _$E316
 // FUNCTION: STBC 0x006ba770 _$E315
-// FUNCTION: STBC 0x006ba780 _$E119
-// FUNCTION: STBC 0x006ba790 _$E118
+// FUNCTION: STBC 0x006ba780 _$E147
+// FUNCTION: STBC 0x006ba790 _$E146
 // FUNCTION: STBC 0x006ba7a0 _$E320
 // FUNCTION: STBC 0x006ba7b0 _$E319
-// FUNCTION: STBC 0x006ba7c0 _$E124
-// FUNCTION: STBC 0x006ba7d0 _$E123
+// FUNCTION: STBC 0x006ba7c0 _$E152
+// FUNCTION: STBC 0x006ba7d0 _$E151
 // FUNCTION: STBC 0x006ba7e0 _$E334
 // FUNCTION: STBC 0x006ba7f0 _$E333
 // FUNCTION: STBC 0x006ba800 _$E338
@@ -113,42 +113,42 @@
 // FUNCTION: STBC 0x006ba830 _$E341
 // FUNCTION: STBC 0x006ba840 _$E346
 // FUNCTION: STBC 0x006ba850 _$E345
-// FUNCTION: STBC 0x006ba860 _$E133
-// FUNCTION: STBC 0x006ba870 _$E132
+// FUNCTION: STBC 0x006ba860 _$E161
+// FUNCTION: STBC 0x006ba870 _$E160
 // FUNCTION: STBC 0x006ba880 _$E350
 // FUNCTION: STBC 0x006ba890 _$E349
 // FUNCTION: STBC 0x006ba8a0 _$E354
 // FUNCTION: STBC 0x006ba8b0 _$E353
 // FUNCTION: STBC 0x006ba8c0 _$E358
 // FUNCTION: STBC 0x006ba8d0 _$E357
-// FUNCTION: STBC 0x006ba8e0 _$E139
-// FUNCTION: STBC 0x006ba8f0 _$E138
-// FUNCTION: STBC 0x006ba900 _$E144
-// FUNCTION: STBC 0x006ba910 _$E143
-// FUNCTION: STBC 0x006ba920 _$E174
-// FUNCTION: STBC 0x006ba930 _$E173
+// FUNCTION: STBC 0x006ba8e0 _$E167
+// FUNCTION: STBC 0x006ba8f0 _$E166
+// FUNCTION: STBC 0x006ba900 _$E172
+// FUNCTION: STBC 0x006ba910 _$E171
+// FUNCTION: STBC 0x006ba920 _$E182
+// FUNCTION: STBC 0x006ba930 _$E181
 // FUNCTION: STBC 0x006ba940 _$E362
 // FUNCTION: STBC 0x006ba950 _$E361
-// FUNCTION: STBC 0x006ba960 _$E179
-// FUNCTION: STBC 0x006ba970 _$E178
+// FUNCTION: STBC 0x006ba960 _$E187
+// FUNCTION: STBC 0x006ba970 _$E186
 // FUNCTION: STBC 0x006ba980 _$E366
 // FUNCTION: STBC 0x006ba990 _$E365
 // FUNCTION: STBC 0x006ba9a0 _$E370
 // FUNCTION: STBC 0x006ba9b0 _$E369
-// FUNCTION: STBC 0x006ba9c0 _$E184
-// FUNCTION: STBC 0x006ba9d0 _$E183
+// FUNCTION: STBC 0x006ba9c0 _$E192
+// FUNCTION: STBC 0x006ba9d0 _$E191
 // FUNCTION: STBC 0x006ba9e0 _$E374
 // FUNCTION: STBC 0x006ba9f0 _$E373
-// FUNCTION: STBC 0x006baa00 _$E149
-// FUNCTION: STBC 0x006baa10 _$E148
+// FUNCTION: STBC 0x006baa00 _$E177
+// FUNCTION: STBC 0x006baa10 _$E176
 // FUNCTION: STBC 0x006baa20 _$E378
 // FUNCTION: STBC 0x006baa30 _$E377
 // FUNCTION: STBC 0x006baa40 _$E382
 // FUNCTION: STBC 0x006baa50 _$E381
-// FUNCTION: STBC 0x006baa60 _$E189
-// FUNCTION: STBC 0x006baa70 _$E188
-// FUNCTION: STBC 0x006baa80 _$E194
-// FUNCTION: STBC 0x006baa90 _$E193
+// FUNCTION: STBC 0x006baa60 _$E197
+// FUNCTION: STBC 0x006baa70 _$E196
+// FUNCTION: STBC 0x006baa80 _$E202
+// FUNCTION: STBC 0x006baa90 _$E201
 // FUNCTION: STBC 0x006baaa0 _$E386
 // FUNCTION: STBC 0x006baab0 _$E385
 // FUNCTION: STBC 0x006baac0 _$E390
@@ -165,14 +165,14 @@
 // FUNCTION: STBC 0x006bab70 _$E409
 // FUNCTION: STBC 0x006bab80 _$E414
 // FUNCTION: STBC 0x006bab90 _$E413
-// FUNCTION: STBC 0x006baba0 _$E199
-// FUNCTION: STBC 0x006babb0 _$E198
+// FUNCTION: STBC 0x006baba0 _$E207
+// FUNCTION: STBC 0x006babb0 _$E206
 // FUNCTION: STBC 0x006babc0 _$E418
 // FUNCTION: STBC 0x006babd0 _$E417
-// FUNCTION: STBC 0x006babe0 _$E204
-// FUNCTION: STBC 0x006babf0 _$E203
-// FUNCTION: STBC 0x006bac00 _$E209
-// FUNCTION: STBC 0x006bac10 _$E208
+// FUNCTION: STBC 0x006babe0 _$E212
+// FUNCTION: STBC 0x006babf0 _$E211
+// FUNCTION: STBC 0x006bac00 _$E217
+// FUNCTION: STBC 0x006bac10 _$E216
 
 // The ports a game may listen on when the port is checked: the first
 // above the well-known ones, and the last of the dynamic range below.
@@ -182,7 +182,7 @@
 
 /*
 ================
-TGWinsockNetwork::VirtualSlot24
+TGWinsockNetwork::OpenConnection
 
 Starts winsock, takes the local address from the host's name and opens
 the socket. A host is connected to itself; a client takes the address it
@@ -190,7 +190,7 @@ connects to, which must not be its own.
 ================
 */
 // FUNCTION: STBC 0x006b9460
-int TGWinsockNetwork::VirtualSlot24( char *address, bool isHost, TGString *password ) {
+int TGWinsockNetwork::OpenConnection( char *address, bool isHost, TGString *password ) {
 	char hostName[0x400];
 	if ( WSAStartup( MAKEWORD( 1, 1 ), &wsaData ) != 0 ) {
 		return TGNETWORK_ERROR_DRIVER_STARTUP;
@@ -201,10 +201,10 @@ int TGWinsockNetwork::VirtualSlot24( char *address, bool isHost, TGString *passw
 	if ( !SetLocalAddress( hostName ) ) {
 		return TGNETWORK_ERROR_DRIVER_STARTUP;
 	}
-	unknown1C = unknown19C.s_addr;
+	localAddress = resolvedAddress.sin_addr.s_addr;
 	OpenSocket( portNumber );
 	if ( this->isHost ) {
-		unknown24 = unknown1C;
+		hostAddress = localAddress;
 		localID = hostID;
 		return TGNETWORK_OKAY;
 	}
@@ -212,8 +212,8 @@ int TGWinsockNetwork::VirtualSlot24( char *address, bool isHost, TGString *passw
 		CloseSocket();
 		return TGNETWORK_ERROR_INVALID_ADDRESS;
 	}
-	unknown24 = unknown19C.s_addr;
-	if ( unknown19C.s_addr == unknown1C ) {
+	hostAddress = resolvedAddress.sin_addr.s_addr;
+	if ( resolvedAddress.sin_addr.s_addr == localAddress ) {
 		CloseSocket();
 		return TGNETWORK_ERROR_INVALID_ADDRESS;
 	}
@@ -222,13 +222,13 @@ int TGWinsockNetwork::VirtualSlot24( char *address, bool isHost, TGString *passw
 
 /*
 ================
-TGWinsockNetwork::VirtualSlot25
+TGWinsockNetwork::CloseConnection
 
 Closes the connection; the packets not yet read are freed.
 ================
 */
 // FUNCTION: STBC 0x006b9560
-int TGWinsockNetwork::VirtualSlot25( void ) {
+int TGWinsockNetwork::CloseConnection( void ) {
 	if ( connectStatus != TGNETWORK_CONNECTED && connectStatus != TGNETWORK_CONNECT_IN_PROGRESS ) {
 		return TGNETWORK_ERROR_NOT_CONNECTED;
 	}
@@ -260,7 +260,7 @@ void TGWinsockNetwork::CloseSocket( void ) {
 
 /*
 ================
-TGWinsockNetwork::VirtualSlot27
+TGWinsockNetwork::ReceivePacket
 
 The next received packet, its size and its sender's address; NULL when
 there is none. Calls take turns between the packets sent to the local
@@ -271,9 +271,9 @@ a closed connection marks the network.
 */
 // FUNCTION: STBC 0x006b95f0
 // PARKED: same calls; retail expands the local-queue pop twice (sharing only its else arm) where this build jumps to one copy, and keeps zero in ebp where this build uses edi
-char *TGWinsockNetwork::VirtualSlot27( int *length, int *address ) {
-	bool localFirst = unknown344;
-	unknown344 = !unknown344;
+char *TGWinsockNetwork::ReceivePacket( int *length, int *address ) {
+	bool localFirst = localPacketFirst;
+	localPacketFirst = !localPacketFirst;
 	if ( localFirst && packetHead != NULL ) {
 		// BUG: the length and the address of a local packet are not filled in.
 		return PopLocalPacket();
@@ -288,8 +288,8 @@ char *TGWinsockNetwork::VirtualSlot27( int *length, int *address ) {
 	if ( select( 0, &readSet, NULL, NULL, &timeout ) > 0 ) {
 		sockaddr_in from;
 		int fromLength = sizeof( from );
-		char *data = new char[unknownAC];
-		int received = recvfrom( socket.handle, data, unknownAC, 0, (sockaddr *)&from, &fromLength );
+		char *data = new char[maxPacketSize];
+		int received = recvfrom( socket.handle, data, maxPacketSize, 0, (sockaddr *)&from, &fromLength );
 		if ( received > 0 ) {
 			*length = received;
 			*address = from.sin_addr.s_addr;
@@ -315,7 +315,7 @@ char *TGWinsockNetwork::VirtualSlot27( int *length, int *address ) {
 		}
 		if ( received == 0 ) {
 			delete [] data;
-			unknown10D = true;
+			connectionClosed = true;
 			return NULL;
 		}
 		WSAGetLastError();
@@ -327,16 +327,16 @@ char *TGWinsockNetwork::VirtualSlot27( int *length, int *address ) {
 
 /*
 ================
-TGWinsockNetwork::VirtualSlot28
+TGWinsockNetwork::SendPacket
 
 Sends the packet to the address: one to the local address is queued for
-VirtualSlot27, others are encrypted (all but the sender's ID) and sent to
+ReceivePacket, others are encrypted (all but the sender's ID) and sent to
 the player's port.
 ================
 */
 // FUNCTION: STBC 0x006b9870
-bool TGWinsockNetwork::VirtualSlot28( int address, char *data, int length ) {
-	if ( address == unknown1C ) {
+bool TGWinsockNetwork::SendPacket( int address, char *data, int length ) {
+	if ( address == localAddress ) {
 		char *copy = new char[length];
 		memcpy( copy, data, length );
 		Packet *packet = new Packet;
@@ -365,13 +365,13 @@ bool TGWinsockNetwork::VirtualSlot28( int address, char *data, int length ) {
 
 /*
 ================
-TGWinsockNetwork::VirtualSlot26
+TGWinsockNetwork::CanSend
 
 Whether the socket can take a packet now; the address is not used.
 ================
 */
 // FUNCTION: STBC 0x006b9950
-bool TGWinsockNetwork::VirtualSlot26( int address ) {
+bool TGWinsockNetwork::CanSend( int address ) {
 	fd_set writeSet;
 	FD_ZERO( &writeSet );
 	FD_SET( socket.handle, &writeSet );
@@ -396,7 +396,7 @@ bool TGWinsockNetwork::SetLocalAddress( char *hostName ) {
 		}
 		int address = inet_addr( name );
 		if ( address != INADDR_NONE ) {
-			unknown19C.s_addr = address;
+			resolvedAddress.sin_addr.s_addr = address;
 		} else {
 			hostent *host = gethostbyname( name );
 			if ( host == NULL ) {
@@ -407,7 +407,7 @@ bool TGWinsockNetwork::SetLocalAddress( char *hostName ) {
 				if ( host->h_addr_list[i] == NULL ) {
 					break;
 				}
-				unknown19C = *(in_addr *)host->h_addr_list[i];
+				resolvedAddress.sin_addr = *(in_addr *)host->h_addr_list[i];
 				i++;
 			}
 		}
@@ -496,8 +496,8 @@ TGWinsockNetwork::TGWinsockNetwork
 ================
 */
 // FUNCTION: STBC 0x006b9bf0 ??0TGWinsockNetwork@@QAE@XZ
-TGWinsockNetwork::TGWinsockNetwork( void ) : packetHead( NULL ), packetTail( NULL ), unknown344( false ), ports( NULL ) {
-	unknownAC = 0x200;
+TGWinsockNetwork::TGWinsockNetwork( void ) : packetHead( NULL ), packetTail( NULL ), localPacketFirst( false ), ports( NULL ) {
+	maxPacketSize = 0x200;
 	portNumber = WINSOCK_PORT;
 }
 
@@ -541,7 +541,7 @@ char *TGWinsockNetwork::GetLocalIPAddress( void ) {
 			return NULL;
 		}
 		SetLocalAddress( hostName );
-		strcpy( localIPAddress, inet_ntoa( unknown19C ) );
+		strcpy( localIPAddress, inet_ntoa( resolvedAddress.sin_addr ) );
 		return localIPAddress;
 	}
 	if ( WSAStartup( MAKEWORD( 1, 1 ), &wsaData ) != 0 ) {
@@ -552,23 +552,23 @@ char *TGWinsockNetwork::GetLocalIPAddress( void ) {
 		return NULL;
 	}
 	SetLocalAddress( hostName );
-	strcpy( localIPAddress, inet_ntoa( unknown19C ) );
+	strcpy( localIPAddress, inet_ntoa( resolvedAddress.sin_addr ) );
 	WSACleanup();
 	return localIPAddress;
 }
 
 /*
 ================
-TGWinsockNetwork::VirtualSlot29
+TGWinsockNetwork::DeletePlayer
 
 The player's port entry goes with it.
 ================
 */
 // FUNCTION: STBC 0x006b9e40
-void TGWinsockNetwork::VirtualSlot29( int playerID ) {
+void TGWinsockNetwork::DeletePlayer( int playerID ) {
 	TGNetPlayer *player = playerList.GetPlayerByNetID( playerID );
 	RemovePlayerPort( player->GetNetAddress() );
-	TGNetwork::VirtualSlot29( playerID );
+	TGNetwork::DeletePlayer( playerID );
 }
 
 /*
@@ -632,7 +632,7 @@ void TGWinsockNetwork::RemovePlayerPort( int address ) {
 
 /*
 ================
-TGWinsockNetwork::VirtualSlot23
+TGWinsockNetwork::IsBanned
 
 Whether the address is on the ban list: each line is a host name or a
 dotted address, where a 255 matches any value of its part.
@@ -640,15 +640,15 @@ dotted address, where a 255 matches any value of its part.
 */
 // FUNCTION: STBC 0x006b9fa0
 // PARKED: same calls and branches; retail reads the third and fourth bytes of the two addresses with a byte load per compare, this build with one word load each (pointer, in_addr field, nested-if and loop spellings tried)
-bool TGWinsockNetwork::VirtualSlot23( int address ) {
+bool TGWinsockNetwork::IsBanned( int address ) {
 	TGStream *stream = new TGStream;
 	bool banned = false;
-	stream->VirtualSlot00( "banlist.txt", "rt" );
-	if ( stream->VirtualSlot58() != 0 ) {
+	stream->Open( "banlist.txt", "rt" );
+	if ( stream->GetErrorCode() != 0 ) {
 		// BUG: the stream is never deleted.
 		return false;
 	}
-	while ( stream->VirtualSlot58() == 0 && !stream->Eof() ) {
+	while ( stream->GetErrorCode() == 0 && !stream->Eof() ) {
 		char line[0x400];
 		strcpy( line, "" );
 		stream->ReadCLine( line, sizeof( line ), '\n' );
@@ -694,8 +694,8 @@ own.
 // FUNCTION: STBC 0x006ba160
 void TGWinsockNetwork::BanPlayerByIP( int address ) {
 	TGStream *stream = new TGStream;
-	stream->VirtualSlot00( "banlist.txt", "at" );
-	if ( stream->VirtualSlot58() == 0 ) {
+	stream->Open( "banlist.txt", "at" );
+	if ( stream->GetErrorCode() == 0 ) {
 		in_addr ip;
 		ip.s_addr = address;
 		char *text = inet_ntoa( ip );
@@ -719,8 +719,8 @@ Appends the name to the ban list file, a line of its own.
 void TGWinsockNetwork::BanPlayerByName( char *name ) {
 	if ( name != NULL ) {
 		TGStream *stream = new TGStream;
-		stream->VirtualSlot00( "banlist.txt", "at" );
-		if ( stream->VirtualSlot58() == 0 ) {
+		stream->Open( "banlist.txt", "at" );
+		if ( stream->GetErrorCode() == 0 ) {
 			stream->WriteCLine( name );
 			if ( name[strlen( name ) - 1] != '\n' ) {
 				stream->WriteCLine( "\r\n" );

@@ -26,10 +26,10 @@ const NiRTTI NiTriShapeData::rtti( "NiTriShapeData", &NiTriBasedGeomData::rtti )
 
 /*
 ================
-NiTriShapeData::Register
+NiTriShapeData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7F12B0 ?Register@NiTriShapeData@@SAHXZ
+// FUNCTION: STBC 0x7F12B0 ?RegisterLoader@NiTriShapeData@@SAHXZ
 NiImplementRegister( NiTriShapeData )
 
 /*
@@ -42,6 +42,7 @@ Takes ownership of the arrays.
 // FUNCTION: STBC 0x7F1400 ??0NiTriShapeData@@QAE@GPAVNiPoint3@@0PAVNiColorA@@PAVNiPoint2@@GPAG@Z
 NiTriShapeData::NiTriShapeData( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_, unsigned short triangleCount_, unsigned short *triList_ )
 	: NiTriBasedGeomData( vertexCount_, vertices_, normals_, colors_, textures_, triangleCount_ ) {
+	assert( triList_ );
 	triListLength = 3 * triangleCount;
 	triList = triList_;
 	sharedNormals = 0;
@@ -193,15 +194,15 @@ void NiTriShapeData::CopyMembers( NiTriShapeData *dest ) {
 
 /*
 ================
-NiTriShapeData::CreateObject
+NiTriShapeData::CreateFromStream
 
 Creates the data and loads it.
 ================
 */
 // FUNCTION: STBC 0x7F1860
-void NiTriShapeData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiTriShapeData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiTriShapeData *data = new NiTriShapeData;
-	stream.SetLoadRecord( new NiTriShapeDataLoadRecord );
+	stream.SetLoadRecord( new NiTriShapeData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }

@@ -39,7 +39,7 @@ class TGEventHandlerTable;
 class WaypointPathDisplay;
 
 // GetObjType's value for a Waypoint (the type its Cast checks).
-#define WAYPOINT_TYPE		0x80E0
+#define CT_WAYPOINT		0x80E0
 
 // The event that sets a waypoint's speed (App constant ET_SET_WAYPOINT_SPEED).
 #define ET_SET_WAYPOINT_SPEED	0x8000C3
@@ -56,8 +56,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -77,8 +77,8 @@ public:
 
 	// PlacementObject
 	virtual bool	SaveObjectSecondPass( FILE *file, char *setName );
-	virtual bool	VirtualSlot68( FILE *file, char *setName );
-	virtual bool	VirtualSlot69( FILE *file );
+	virtual bool	WriteScriptCreate( FILE *file, char *setName );
+	virtual bool	WriteScriptProperties( FILE *file );
 
 	static Waypoint *	Create( char *name, char *setName, char *modelName );
 	static Waypoint *	Cast( TGObject *object );
@@ -134,7 +134,7 @@ Waypoint::GetObjType
 */
 // FUNCTION: STBC 0x00440eb0
 inline int Waypoint::GetObjType( void ) {
-	return WAYPOINT_TYPE;
+	return CT_WAYPOINT;
 }
 
 /*
@@ -144,7 +144,7 @@ Waypoint::IsTypeOf
 */
 // FUNCTION: STBC 0x00440ec0
 inline bool Waypoint::IsTypeOf( int type ) {
-	if ( type == WAYPOINT_TYPE ) {
+	if ( type == CT_WAYPOINT ) {
 		return true;
 	}
 	return PlacementObject::IsTypeOf( type );

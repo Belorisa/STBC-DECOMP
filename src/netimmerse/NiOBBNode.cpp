@@ -15,21 +15,21 @@
 #include "NiTriBasedGeomData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00829680 _$E219
+// FUNCTION: STBC 0x00829680 _$E122
 // FUNCTION: STBC 0x00829620 _$E17
 // FUNCTION: STBC 0x00829640 _$E15
 // FUNCTION: STBC 0x00829650 _$E23
 // FUNCTION: STBC 0x00829670 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008296a0 _$E30
+// FUNCTION: STBC 0x008296a0 _$E37
 // FUNCTION: STBC 0x008296b0 _$E41
 // FUNCTION: STBC 0x008296c0 _$E45
 // FUNCTION: STBC 0x008296d0 _$E49
 // FUNCTION: STBC 0x008296e0 _$E53
-// FUNCTION: STBC 0x008296f0 _$E177
-// FUNCTION: STBC 0x00829700 _$E184
-// FUNCTION: STBC 0x00829710 _$E203
+// FUNCTION: STBC 0x008296f0 _$E75
+// FUNCTION: STBC 0x00829700 _$E82
+// FUNCTION: STBC 0x00829710 _$E103
 
 /*
 ================
@@ -378,8 +378,8 @@ int NiOBBNode::BoxBoxCollision( NiOBBNode *other, NiAVObject *root0, NiAVObject 
 	}
 
 	if ( intersects ) {
-		box.GetNormal( intersect.point, intersect.normal0 );
-		other->box.GetNormal( intersect.point, intersect.normal1 );
+		box.ComputeNormal( intersect.point, intersect.normal0 );
+		other->box.ComputeNormal( intersect.point, intersect.normal1 );
 		return CollisionCallback( intersect );
 	}
 	return 0;
@@ -536,7 +536,7 @@ int NiOBBNode::FindIntersections( const NiPoint3 &origin, const NiPoint3 &direct
 		stamp = stamp_;
 	}
 
-	if ( !box.TestRay( origin, direction ) ) {
+	if ( !box.TestIntersection( origin, direction ) ) {
 		return CONTINUE_COLLISIONS;
 	}
 

@@ -1,14 +1,15 @@
 // NiBillboardNode.cpp -- nodes that face the camera
 
 #include "NiRTLib.h"
+#include <assert.h>
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
 #include "NiBillboardNode.h"
 #include "NiCamera.h"
 #include "NiStream.h"
-#include "NiAutoNormalParticles.h"
-#include "NiAutoNormalParticlesData.h"
+#include "NiAutoParticles.h"
+#include "NiAutoParticlesData.h"
 #include "NiGeometry.h"
 #include "NiGeometryData.h"
 #include "NiParticles.h"
@@ -17,18 +18,18 @@
 #include "NiTriBasedGeomData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f7190 _$E30
+// FUNCTION: STBC 0x007f7190 _$E37
 // FUNCTION: STBC 0x007f71a0 _$E41
 // FUNCTION: STBC 0x007f71b0 _$E45
 // FUNCTION: STBC 0x007f71c0 _$E49
 // FUNCTION: STBC 0x007f71d0 _$E53
-// FUNCTION: STBC 0x007f71e0 _$E177
-// FUNCTION: STBC 0x007f71f0 _$E182
-// FUNCTION: STBC 0x007f7200 _$E186
-// FUNCTION: STBC 0x007f7210 _$E190
-// FUNCTION: STBC 0x007f7220 _$E194
-// FUNCTION: STBC 0x007f7230 _$E119
-// FUNCTION: STBC 0x007f7240 _$E132
+// FUNCTION: STBC 0x007f71e0 _$E75
+// FUNCTION: STBC 0x007f71f0 _$E80
+// FUNCTION: STBC 0x007f7200 _$E84
+// FUNCTION: STBC 0x007f7210 _$E88
+// FUNCTION: STBC 0x007f7220 _$E92
+// FUNCTION: STBC 0x007f7230 _$E99
+// FUNCTION: STBC 0x007f7240 _$E112
 // FUNCTION: STBC 0x007f7250 _$E199
 // FUNCTION: STBC 0x007f7260 _$E203
 // FUNCTION: STBC 0x007f7270 _$E210
@@ -47,10 +48,10 @@ const NiRTTI NiBillboardNode::rtti( "NiBillboardNode", &NiNode::rtti );
 
 /*
 ================
-NiBillboardNode::Register
+NiBillboardNode::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7F65B0 ?Register@NiBillboardNode@@SAHXZ
+// FUNCTION: STBC 0x7F65B0 ?RegisterLoader@NiBillboardNode@@SAHXZ
 NiImplementRegister( NiBillboardNode )
 
 /*
@@ -147,14 +148,14 @@ void NiBillboardNode::RotateToCamera( NiCamera *camera ) {
 
 /*
 ================
-NiBillboardNode::VirtualSlot35
+NiBillboardNode::OnPreDisplay
 
 NiNode's, then the subtree turns to face the camera.
 ================
 */
 // FUNCTION: STBC 0x7F6B90
-void NiBillboardNode::VirtualSlot35( NiCamera *camera ) {
-	NiNode::VirtualSlot35( camera );
+void NiBillboardNode::OnPreDisplay( NiCamera *camera ) {
+	NiNode::OnPreDisplay( camera );
 	RotateToCamera( camera );
 }
 
@@ -199,6 +200,7 @@ NiBillboardNode::CreateClone
 // FUNCTION: STBC 0x7F6C50
 NiObject *NiBillboardNode::CreateClone() {
 	NiBillboardNode *clone = new NiBillboardNode;
+	assert( clone );
 	CopyMembers( clone );
 	return clone;
 }
@@ -217,15 +219,15 @@ void NiBillboardNode::CopyMembers( NiBillboardNode *dest ) {
 
 /*
 ================
-NiBillboardNode::CreateObject
+NiBillboardNode::CreateFromStream
 
 Creates the node and loads it.
 ================
 */
 // FUNCTION: STBC 0x7F6CF0
-void NiBillboardNode::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiBillboardNode::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiBillboardNode *node = new NiBillboardNode;
-	stream.SetLoadRecord( new NiBillboardNodeLoadRecord );
+	stream.SetLoadRecord( new NiBillboardNode::LinkRecord );
 	node->LoadBinary( stream );
 	object = node;
 }

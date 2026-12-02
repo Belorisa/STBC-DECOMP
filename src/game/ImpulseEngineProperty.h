@@ -21,7 +21,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type ImpulseEngineProperty::Cast (0x683BC0) checks.
-#define IMPULSEENGINEPROPERTY_TYPE		0x813C
+#define CT_IMPULSE_ENGINE_PROPERTY		0x813C
 
 // FUNCTION: STBC 0x00683e00 ??_GImpulseEngineProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -32,10 +32,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00683c80 ?GetObjType@ImpulseEngineProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return IMPULSEENGINEPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_IMPULSE_ENGINE_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00683cd0 ?GetClassName@ImpulseEngineProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "ImpulseEngineProperty"; }
 	// FUNCTION: STBC 0x00683ce0 ?GetSwigTypeName@ImpulseEngineProperty@@UAEPADXZ
@@ -57,11 +57,15 @@ public:
 	// local or a value wrapper give the same code, so its spelling is unknown.
 	float			GetMaxSpeed( void ) { float speed = maxSpeed; return speed; }
 	void			SetMaxSpeed( float maxSpeed_ ) { maxSpeed = maxSpeed_; }
-	float			GetMaxAccel( void ) { return maxAccel; }
+	// The same second copy level (invented spelling) in the class's other three
+	// maximum getters: ImpulseEngineSubsystem's GetMaxAccel, GetMaxAngularVelocity
+	// and GetMaxAngularAccel load the maximum after the child count only with it;
+	// no fld/fstp copy of their own shows it, only that schedule.
+	float			GetMaxAccel( void ) { float accel = maxAccel; return accel; }
 	void			SetMaxAccel( float maxAccel_ ) { maxAccel = maxAccel_; }
-	float			GetMaxAngularVelocity( void ) { return maxAngularVelocity; }
+	float			GetMaxAngularVelocity( void ) { float velocity = maxAngularVelocity; return velocity; }
 	void			SetMaxAngularVelocity( float maxAngularVelocity_ ) { maxAngularVelocity = maxAngularVelocity_; }
-	float			GetMaxAngularAccel( void ) { return maxAngularAccel; }
+	float			GetMaxAngularAccel( void ) { float accel = maxAngularAccel; return accel; }
 	void			SetMaxAngularAccel( float maxAngularAccel_ ) { maxAngularAccel = maxAngularAccel_; }
 	char *			GetEngineSound( void ) { return engineSound; }
 
@@ -80,7 +84,7 @@ ImpulseEngineProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x00683c90
 inline bool ImpulseEngineProperty::IsTypeOf( int type ) {
-	if ( type == IMPULSEENGINEPROPERTY_TYPE ) {
+	if ( type == CT_IMPULSE_ENGINE_PROPERTY ) {
 		return true;
 	}
 	return PoweredSubsystemProperty::IsTypeOf( type );

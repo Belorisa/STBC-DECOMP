@@ -19,12 +19,12 @@
 #include <iostream>
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0070ec00 _$E237
-// FUNCTION: STBC 0x0070ec20 _$E236
+// FUNCTION: STBC 0x0070ec00 _$E135
+// FUNCTION: STBC 0x0070ec20 _$E134
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0070ec90 _$E21
-// FUNCTION: STBC 0x0070eca0 _$E20
+// FUNCTION: STBC 0x0070ec90 _$E28
+// FUNCTION: STBC 0x0070eca0 _$E27
 // FUNCTION: STBC 0x0070ecb0 _$E32
 // FUNCTION: STBC 0x0070ecc0 _$E31
 // FUNCTION: STBC 0x0070ecd0 _$E36
@@ -33,32 +33,32 @@
 // FUNCTION: STBC 0x0070ed00 _$E39
 // FUNCTION: STBC 0x0070ed10 _$E44
 // FUNCTION: STBC 0x0070ed20 _$E43
-// FUNCTION: STBC 0x0070ed30 _$E168
-// FUNCTION: STBC 0x0070ed40 _$E167
-// FUNCTION: STBC 0x0070ed50 _$E172
-// FUNCTION: STBC 0x0070ed60 _$E171
-// FUNCTION: STBC 0x0070ed70 _$E177
-// FUNCTION: STBC 0x0070ed80 _$E176
-// FUNCTION: STBC 0x0070ed90 _$E181
-// FUNCTION: STBC 0x0070eda0 _$E180
-// FUNCTION: STBC 0x0070edb0 _$E186
-// FUNCTION: STBC 0x0070edc0 _$E185
-// FUNCTION: STBC 0x0070edd0 _$E190
-// FUNCTION: STBC 0x0070ede0 _$E189
+// FUNCTION: STBC 0x0070ed30 _$E66
+// FUNCTION: STBC 0x0070ed40 _$E65
+// FUNCTION: STBC 0x0070ed50 _$E70
+// FUNCTION: STBC 0x0070ed60 _$E69
+// FUNCTION: STBC 0x0070ed70 _$E75
+// FUNCTION: STBC 0x0070ed80 _$E74
+// FUNCTION: STBC 0x0070ed90 _$E79
+// FUNCTION: STBC 0x0070eda0 _$E78
+// FUNCTION: STBC 0x0070edb0 _$E84
+// FUNCTION: STBC 0x0070edc0 _$E83
+// FUNCTION: STBC 0x0070edd0 _$E88
+// FUNCTION: STBC 0x0070ede0 _$E87
 
 // The unit's static initialisers and exit-time registrations (<iostream> and header statics).
-// FUNCTION: STBC 0x0070e7e0 _$E218
-// FUNCTION: STBC 0x0070e7f0 _$E215
-// FUNCTION: STBC 0x0070e800 _$E217
-// FUNCTION: STBC 0x0070e810 _$E216
-// FUNCTION: STBC 0x0070e820 _$E224
-// FUNCTION: STBC 0x0070e830 _$E221
-// FUNCTION: STBC 0x0070e840 _$E223
-// FUNCTION: STBC 0x0070e850 _$E222
-// FUNCTION: STBC 0x0070dcd0 _$E230
-// FUNCTION: STBC 0x0070dce0 _$E226
-// FUNCTION: STBC 0x0070dcf0 _$E229
-// FUNCTION: STBC 0x0070dd00 _$E227
+// FUNCTION: STBC 0x0070e7e0 _$E116
+// FUNCTION: STBC 0x0070e7f0 _$E113
+// FUNCTION: STBC 0x0070e800 _$E115
+// FUNCTION: STBC 0x0070e810 _$E114
+// FUNCTION: STBC 0x0070e820 _$E122
+// FUNCTION: STBC 0x0070e830 _$E119
+// FUNCTION: STBC 0x0070e840 _$E121
+// FUNCTION: STBC 0x0070e850 _$E120
+// FUNCTION: STBC 0x0070dcd0 _$E128
+// FUNCTION: STBC 0x0070dce0 _$E124
+// FUNCTION: STBC 0x0070dcf0 _$E127
+// FUNCTION: STBC 0x0070dd00 _$E125
 
 // DATA: STBC 0x0099b988
 NiTStringMap<TGSoundRegion *> TGSoundRegion::regions;
@@ -67,7 +67,7 @@ NiTStringMap<TGSoundRegion *> TGSoundRegion::regions;
 ================
 TGSoundRegion::TGSoundRegion
 
-The load constructor: ReadFromStream fills the members.
+The load constructor: UnSerialize fills the members.
 ================
 */
 // FUNCTION: STBC 0x0070dd20 ??0TGSoundRegion@@QAE@J@Z
@@ -227,17 +227,17 @@ void TGSoundRegion::SetTransform( const NiPoint3 &position_, const NiPoint3 &for
 
 /*
 ================
-TGSoundRegion::WriteToStream
+TGSoundRegion::Serialize
 ================
 */
 // FUNCTION: STBC 0x0070e380
-bool TGSoundRegion::WriteToStream( TGStream *stream ) {
-	if ( !TGObject::WriteToStream( stream ) ) {
+bool TGSoundRegion::Serialize( TGStream *stream ) {
+	if ( !TGObject::Serialize( stream ) ) {
 		return false;
 	}
 
-	stream->VirtualSlot17( (long)this );
-	stream->VirtualSlot11( name );
+	stream->WritePointer( (long)this );
+	stream->WriteAllocatedString( name );
 	stream->WriteLong( filter );
 	stream->WriteFloat( position.x );
 	stream->WriteFloat( position.y );
@@ -256,16 +256,16 @@ bool TGSoundRegion::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGSoundRegion::ReadFromStream
+TGSoundRegion::UnSerialize
 
 The region files itself under its saved address and its name.
 ================
 */
 // FUNCTION: STBC 0x0070e460
-bool TGSoundRegion::ReadFromStream( TGStream *stream ) {
-	pointerMap.Add( stream->VirtualSlot16(), this );
+bool TGSoundRegion::UnSerialize( TGStream *stream ) {
+	pointerMap.Add( stream->ReadPointer(), this );
 
-	name = stream->VirtualSlot10( -1 );
+	name = stream->ReadAllocatedString( -1 );
 	regions.SetAt( name, this );
 
 	filter = stream->ReadLong();
@@ -321,7 +321,7 @@ bool TGSoundRegion::SaveRegions( TGStream *stream ) {
 			sprintf( text, "Saving TGSoundRegion %s\n", regionName );
 			TGObject::Log( text );
 			stream->WriteBool( true );
-			if ( !region->WriteToStream( stream ) ) {
+			if ( !region->Serialize( stream ) ) {
 				return false;
 			}
 		}
@@ -374,7 +374,7 @@ bool TGSoundRegion::ApplyFilter( TGSound *sound ) {
 		case SOUND_FILTER_NONE:
 			return true;
 		case SOUND_FILTER_SILENCE:
-			sound->Unknown70CE60( true );
+			sound->SetSilenced( true );
 			return true;
 		case SOUND_FILTER_2:
 			return true;
@@ -391,7 +391,7 @@ TGSoundRegion::RemoveFilter
 void TGSoundRegion::RemoveFilter( TGSound *sound ) {
 	switch ( filter ) {
 		case SOUND_FILTER_SILENCE:
-			sound->Unknown70CE60( false );
+			sound->SetSilenced( false );
 			break;
 	}
 }

@@ -26,8 +26,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004190c0 _$E508
-// FUNCTION: STBC 0x004190e0 _$E507
+// FUNCTION: STBC 0x004190c0 _$E509
+// FUNCTION: STBC 0x004190e0 _$E508
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00418950 _$E32
@@ -40,10 +40,10 @@
 // FUNCTION: STBC 0x004189c0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004189d0 _$E66
-// FUNCTION: STBC 0x004189e0 _$E65
-// FUNCTION: STBC 0x004189f0 _$E249
-// FUNCTION: STBC 0x00418a00 _$E248
+// FUNCTION: STBC 0x004189d0 _$E73
+// FUNCTION: STBC 0x004189e0 _$E72
+// FUNCTION: STBC 0x004189f0 _$E161
+// FUNCTION: STBC 0x00418a00 _$E160
 // FUNCTION: STBC 0x00418a10 _$E77
 // FUNCTION: STBC 0x00418a20 _$E76
 // FUNCTION: STBC 0x00418a30 _$E81
@@ -52,18 +52,18 @@
 // FUNCTION: STBC 0x00418a60 _$E84
 // FUNCTION: STBC 0x00418a70 _$E89
 // FUNCTION: STBC 0x00418a80 _$E88
-// FUNCTION: STBC 0x00418a90 _$E206
-// FUNCTION: STBC 0x00418aa0 _$E205
-// FUNCTION: STBC 0x00418ab0 _$E148
-// FUNCTION: STBC 0x00418ac0 _$E147
-// FUNCTION: STBC 0x00418ad0 _$E161
-// FUNCTION: STBC 0x00418ae0 _$E160
-// FUNCTION: STBC 0x00418af0 _$E211
-// FUNCTION: STBC 0x00418b00 _$E210
+// FUNCTION: STBC 0x00418a90 _$E104
+// FUNCTION: STBC 0x00418aa0 _$E103
+// FUNCTION: STBC 0x00418ab0 _$E168
+// FUNCTION: STBC 0x00418ac0 _$E167
+// FUNCTION: STBC 0x00418ad0 _$E181
+// FUNCTION: STBC 0x00418ae0 _$E180
+// FUNCTION: STBC 0x00418af0 _$E109
+// FUNCTION: STBC 0x00418b00 _$E108
 // FUNCTION: STBC 0x00418b10 _$E254
 // FUNCTION: STBC 0x00418b20 _$E253
-// FUNCTION: STBC 0x00418b30 _$E215
-// FUNCTION: STBC 0x00418b40 _$E214
+// FUNCTION: STBC 0x00418b30 _$E113
+// FUNCTION: STBC 0x00418b40 _$E112
 // FUNCTION: STBC 0x00418b50 _$E258
 // FUNCTION: STBC 0x00418b60 _$E257
 // FUNCTION: STBC 0x00418b70 _$E265
@@ -72,14 +72,14 @@
 // FUNCTION: STBC 0x00418ba0 _$E344
 // FUNCTION: STBC 0x00418bb0 _$E349
 // FUNCTION: STBC 0x00418bc0 _$E348
-// FUNCTION: STBC 0x00418bd0 _$E106
-// FUNCTION: STBC 0x00418be0 _$E105
+// FUNCTION: STBC 0x00418bd0 _$E186
+// FUNCTION: STBC 0x00418be0 _$E185
 // FUNCTION: STBC 0x00418bf0 _$E303
 // FUNCTION: STBC 0x00418c00 _$E302
-// FUNCTION: STBC 0x00418c10 _$E310
-// FUNCTION: STBC 0x00418c20 _$E309
-// FUNCTION: STBC 0x00418c30 _$E314
-// FUNCTION: STBC 0x00418c40 _$E313
+// FUNCTION: STBC 0x00418c10 _$E307
+// FUNCTION: STBC 0x00418c20 _$E306
+// FUNCTION: STBC 0x00418c30 _$E311
+// FUNCTION: STBC 0x00418c40 _$E310
 // FUNCTION: STBC 0x00418c50 _$E318
 // FUNCTION: STBC 0x00418c60 _$E317
 // FUNCTION: STBC 0x00418c70 _$E322
@@ -106,12 +106,12 @@
 // FUNCTION: STBC 0x00418e10 _$E384
 // FUNCTION: STBC 0x00418e20 _$E389
 // FUNCTION: STBC 0x00418e30 _$E388
-// FUNCTION: STBC 0x00418e40 _$E111
-// FUNCTION: STBC 0x00418e50 _$E110
+// FUNCTION: STBC 0x00418e40 _$E191
+// FUNCTION: STBC 0x00418e50 _$E190
 // FUNCTION: STBC 0x00418e60 _$E393
 // FUNCTION: STBC 0x00418e70 _$E392
-// FUNCTION: STBC 0x00418e80 _$E116
-// FUNCTION: STBC 0x00418e90 _$E115
+// FUNCTION: STBC 0x00418e80 _$E196
+// FUNCTION: STBC 0x00418e90 _$E195
 // FUNCTION: STBC 0x00418ea0 _$E397
 // FUNCTION: STBC 0x00418eb0 _$E396
 // FUNCTION: STBC 0x00418ec0 _$E401
@@ -120,42 +120,42 @@
 // FUNCTION: STBC 0x00418ef0 _$E404
 // FUNCTION: STBC 0x00418f00 _$E409
 // FUNCTION: STBC 0x00418f10 _$E408
-// FUNCTION: STBC 0x00418f20 _$E125
-// FUNCTION: STBC 0x00418f30 _$E124
+// FUNCTION: STBC 0x00418f20 _$E129
+// FUNCTION: STBC 0x00418f30 _$E128
 // FUNCTION: STBC 0x00418f40 _$E413
 // FUNCTION: STBC 0x00418f50 _$E412
 // FUNCTION: STBC 0x00418f60 _$E417
 // FUNCTION: STBC 0x00418f70 _$E416
 // FUNCTION: STBC 0x00418f80 _$E421
 // FUNCTION: STBC 0x00418f90 _$E420
-// FUNCTION: STBC 0x00418fa0 _$E131
-// FUNCTION: STBC 0x00418fb0 _$E130
-// FUNCTION: STBC 0x00418fc0 _$E136
-// FUNCTION: STBC 0x00418fd0 _$E135
-// FUNCTION: STBC 0x00418fe0 _$E166
-// FUNCTION: STBC 0x00418ff0 _$E165
+// FUNCTION: STBC 0x00418fa0 _$E202
+// FUNCTION: STBC 0x00418fb0 _$E201
+// FUNCTION: STBC 0x00418fc0 _$E207
+// FUNCTION: STBC 0x00418fd0 _$E206
+// FUNCTION: STBC 0x00418fe0 _$E217
+// FUNCTION: STBC 0x00418ff0 _$E216
 // FUNCTION: STBC 0x00419000 _$E425
 // FUNCTION: STBC 0x00419010 _$E424
-// FUNCTION: STBC 0x00419020 _$E171
-// FUNCTION: STBC 0x00419030 _$E170
+// FUNCTION: STBC 0x00419020 _$E222
+// FUNCTION: STBC 0x00419030 _$E221
 // FUNCTION: STBC 0x00419040 _$E429
 // FUNCTION: STBC 0x00419050 _$E428
 // FUNCTION: STBC 0x00419060 _$E433
 // FUNCTION: STBC 0x00419070 _$E432
-// FUNCTION: STBC 0x00419080 _$E176
-// FUNCTION: STBC 0x00419090 _$E175
+// FUNCTION: STBC 0x00419080 _$E227
+// FUNCTION: STBC 0x00419090 _$E226
 // FUNCTION: STBC 0x004190a0 _$E437
 // FUNCTION: STBC 0x004190b0 _$E436
-// FUNCTION: STBC 0x004190f0 _$E141
-// FUNCTION: STBC 0x00419100 _$E140
+// FUNCTION: STBC 0x004190f0 _$E212
+// FUNCTION: STBC 0x00419100 _$E211
 // FUNCTION: STBC 0x00419110 _$E441
 // FUNCTION: STBC 0x00419120 _$E440
 // FUNCTION: STBC 0x00419130 _$E445
 // FUNCTION: STBC 0x00419140 _$E444
-// FUNCTION: STBC 0x00419150 _$E181
-// FUNCTION: STBC 0x00419160 _$E180
-// FUNCTION: STBC 0x00419170 _$E186
-// FUNCTION: STBC 0x00419180 _$E185
+// FUNCTION: STBC 0x00419150 _$E232
+// FUNCTION: STBC 0x00419160 _$E231
+// FUNCTION: STBC 0x00419170 _$E237
+// FUNCTION: STBC 0x00419180 _$E236
 // FUNCTION: STBC 0x00419190 _$E449
 // FUNCTION: STBC 0x004191a0 _$E448
 // FUNCTION: STBC 0x004191b0 _$E453
@@ -172,14 +172,14 @@
 // FUNCTION: STBC 0x00419260 _$E472
 // FUNCTION: STBC 0x00419270 _$E477
 // FUNCTION: STBC 0x00419280 _$E476
-// FUNCTION: STBC 0x00419290 _$E191
-// FUNCTION: STBC 0x004192a0 _$E190
+// FUNCTION: STBC 0x00419290 _$E242
+// FUNCTION: STBC 0x004192a0 _$E241
 // FUNCTION: STBC 0x004192b0 _$E481
 // FUNCTION: STBC 0x004192c0 _$E480
-// FUNCTION: STBC 0x004192d0 _$E196
-// FUNCTION: STBC 0x004192e0 _$E195
-// FUNCTION: STBC 0x004192f0 _$E201
-// FUNCTION: STBC 0x00419300 _$E200
+// FUNCTION: STBC 0x004192d0 _$E120
+// FUNCTION: STBC 0x004192e0 _$E119
+// FUNCTION: STBC 0x004192f0 _$E247
+// FUNCTION: STBC 0x00419300 _$E246
 // FUNCTION: STBC 0x00419310 _$E485
 // FUNCTION: STBC 0x00419320 _$E484
 // FUNCTION: STBC 0x00419330 _$E490
@@ -191,6 +191,9 @@
 // FUNCTION: STBC 0x00417e00 _$E496
 // FUNCTION: STBC 0x00417e10 _$E498
 // FUNCTION: STBC 0x00417e20 _$E497
+
+// Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
+// FUNCTION: STBC 0x00417df0 _$E499
 // DATA: STBC 0x0097e9c0
 SetManager g_kSetManager;
 
@@ -231,7 +234,7 @@ void SetManager::AddSet( SetClass *set, char *name ) {
 	CameraObjectClass *movedCamera = NULL;
 	bool cameraWasActive = false;
 
-	SetClass *oldSet = sets.Get( name );
+	SetClass *oldSet = sets.GetItem( name );
 	if ( oldSet != NULL ) {
 		Game *game = Game::GetCurrentGame();
 		ShipClass *player = game->GetPlayer();
@@ -274,7 +277,7 @@ sound region filed under its name.
 */
 // FUNCTION: STBC 0x004180e0
 void SetManager::RemoveSet( char *name ) {
-	SetClass *set = sets.Get( name );
+	SetClass *set = sets.GetItem( name );
 	if ( set != NULL && renderedSet == set ) {
 		renderedSet = NULL;
 	}
@@ -292,7 +295,7 @@ name.
 */
 // FUNCTION: STBC 0x004181e0
 void SetManager::DeleteSet( char *name ) {
-	SetClass *set = sets.Get( name );
+	SetClass *set = sets.GetItem( name );
 	if ( set != NULL ) {
 		PlacementObject::DeleteSetPlacements( set );
 		if ( renderedSet == set ) {
@@ -420,7 +423,7 @@ void SetManager::Update( float time ) {
 ================
 SetManager::Unknown418630
 
-Passes the time to every set's Unknown410460.
+Passes the time to every set's StaggerUpdateTimes.
 ================
 */
 // FUNCTION: STBC 0x00418630
@@ -428,7 +431,7 @@ void SetManager::Unknown418630( float time ) {
 	int count = sets.GetCount();
 	SetClass **items = sets.GetItems();
 	for ( int i = 0; i < count; i++ ) {
-		items[i]->Unknown410460( time );
+		items[i]->StaggerUpdateTimes( time );
 	}
 }
 
@@ -436,13 +439,13 @@ void SetManager::Unknown418630( float time ) {
 ================
 SetManager::Unknown418660
 
-Hands the frame to the rendered set by calling its VirtualSlot26, when there is one.
+Hands the frame to the rendered set by calling its RenderActiveCamera, when there is one.
 ================
 */
 // FUNCTION: STBC 0x00418660
 void SetManager::Unknown418660( void ) {
 	if ( renderedSet != NULL ) {
-		renderedSet->VirtualSlot26();
+		renderedSet->RenderActiveCamera();
 	}
 }
 
@@ -462,21 +465,21 @@ void SetManager::Terminate( void ) {
 
 /*
 ================
-SetManager::WriteToStream
+SetManager::Serialize
 
 Writes the rendered set's ID, unknown14 and every set; false when a set
 fails to write itself. The name is invented, after the other managers'.
 ================
 */
 // FUNCTION: STBC 0x004186d0
-bool SetManager::WriteToStream( TGStream *stream ) {
+bool SetManager::Serialize( TGStream *stream ) {
 	stream->WriteID( TGObject::GetSavedID( renderedSet ) );
 	stream->WriteInt( unknown14 );
 	int count = sets.GetCount();
 	SetClass **items = sets.GetItems();
 	stream->WriteLong( count );
 	for ( int i = 0; i < count; i++ ) {
-		if ( !items[i]->WriteToStream( stream ) ) {
+		if ( !items[i]->Serialize( stream ) ) {
 			return false;
 		}
 	}
@@ -485,15 +488,15 @@ bool SetManager::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-SetManager::ReadFromStream
+SetManager::UnSerialize
 
-Reads what WriteToStream wrote. The rendered set's ID waits in renderedSet
+Reads what Serialize wrote. The rendered set's ID waits in renderedSet
 until the set with that ID is loaded. The name is invented, after the
 other managers'.
 ================
 */
 // FUNCTION: STBC 0x00418740
-bool SetManager::ReadFromStream( TGStream *stream ) {
+bool SetManager::UnSerialize( TGStream *stream ) {
 	renderedSet = (SetClass *)stream->ReadID();
 	unknown14 = stream->ReadInt();
 	int count = stream->ReadLong();
@@ -515,7 +518,7 @@ bool SetManager::ReadFromStream( TGStream *stream ) {
 SetManager::RestoreSets
 
 Has every loaded set set its active camera and re-attach its objects
-(SetClass::VirtualSlot30), once the load has fixed up its pointers. The
+(SetClass::Restore), once the load has fixed up its pointers. The
 name is invented.
 ================
 */
@@ -524,7 +527,7 @@ void SetManager::RestoreSets( void ) {
 	int count = sets.GetCount();
 	SetClass **items = sets.GetItems();
 	for ( int i = 0; i < count; i++ ) {
-		items[i]->VirtualSlot30();
+		items[i]->Restore();
 	}
 }
 
@@ -542,7 +545,7 @@ PyObject *SetManager_GetAllSets( PyObject *self, PyObject *args ) {
 	PyObject *instance = NULL;
 	if ( PyArg_ParseTuple( args, "O", &instance ) != -1 ) {
 		SetManager *manager = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&manager, "SetManager" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&manager, "SetManager" );
 		if ( manager != NULL ) {
 			int count = manager->GetNumSets();
 			SetClass **sets = manager->GetSets();

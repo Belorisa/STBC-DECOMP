@@ -115,10 +115,10 @@
 // FUNCTION: STBC 0x004c6c50 _$E559
 // FUNCTION: STBC 0x004c6c60 _$E545
 // FUNCTION: STBC 0x004c6c70 _$E544
-// FUNCTION: STBC 0x004c6c80 _$E45
-// FUNCTION: STBC 0x004c6c90 _$E44
-// FUNCTION: STBC 0x004c6ca0 _$E263
-// FUNCTION: STBC 0x004c6cb0 _$E262
+// FUNCTION: STBC 0x004c6c80 _$E52
+// FUNCTION: STBC 0x004c6c90 _$E51
+// FUNCTION: STBC 0x004c6ca0 _$E211
+// FUNCTION: STBC 0x004c6cb0 _$E210
 // FUNCTION: STBC 0x004c6cc0 _$E573
 // FUNCTION: STBC 0x004c6cd0 _$E572
 // FUNCTION: STBC 0x004c6ce0 _$E569
@@ -143,14 +143,14 @@
 // FUNCTION: STBC 0x004c6e10 _$E602
 // FUNCTION: STBC 0x004c6e20 _$E105
 // FUNCTION: STBC 0x004c6e30 _$E104
-// FUNCTION: STBC 0x004c6e40 _$E218
-// FUNCTION: STBC 0x004c6e50 _$E217
-// FUNCTION: STBC 0x004c78c0 _$E160
-// FUNCTION: STBC 0x004c78d0 _$E159
-// FUNCTION: STBC 0x004c78e0 _$E173
-// FUNCTION: STBC 0x004c78f0 _$E172
-// FUNCTION: STBC 0x004c7900 _$E268
-// FUNCTION: STBC 0x004c7910 _$E267
+// FUNCTION: STBC 0x004c6e40 _$E120
+// FUNCTION: STBC 0x004c6e50 _$E119
+// FUNCTION: STBC 0x004c78c0 _$E168
+// FUNCTION: STBC 0x004c78d0 _$E167
+// FUNCTION: STBC 0x004c78e0 _$E181
+// FUNCTION: STBC 0x004c78f0 _$E180
+// FUNCTION: STBC 0x004c7900 _$E216
+// FUNCTION: STBC 0x004c7910 _$E215
 // FUNCTION: STBC 0x004c7920 _$E273
 // FUNCTION: STBC 0x004c7930 _$E272
 // FUNCTION: STBC 0x004c7940 _$E277
@@ -163,20 +163,20 @@
 // FUNCTION: STBC 0x004c79b0 _$E297
 // FUNCTION: STBC 0x004c79c0 _$E302
 // FUNCTION: STBC 0x004c79d0 _$E301
-// FUNCTION: STBC 0x004c79e0 _$E122
-// FUNCTION: STBC 0x004c79f0 _$E121
-// FUNCTION: STBC 0x004c7a00 _$E228
-// FUNCTION: STBC 0x004c7a10 _$E227
-// FUNCTION: STBC 0x004c7a20 _$E235
-// FUNCTION: STBC 0x004c7a30 _$E234
-// FUNCTION: STBC 0x004c7a40 _$E239
-// FUNCTION: STBC 0x004c7a50 _$E238
-// FUNCTION: STBC 0x004c7a60 _$E243
-// FUNCTION: STBC 0x004c7a70 _$E242
-// FUNCTION: STBC 0x004c7a80 _$E247
-// FUNCTION: STBC 0x004c7a90 _$E246
-// FUNCTION: STBC 0x004c7aa0 _$E253
-// FUNCTION: STBC 0x004c7ab0 _$E252
+// FUNCTION: STBC 0x004c79e0 _$E187
+// FUNCTION: STBC 0x004c79f0 _$E186
+// FUNCTION: STBC 0x004c7a00 _$E131
+// FUNCTION: STBC 0x004c7a10 _$E130
+// FUNCTION: STBC 0x004c7a20 _$E135
+// FUNCTION: STBC 0x004c7a30 _$E134
+// FUNCTION: STBC 0x004c7a40 _$E139
+// FUNCTION: STBC 0x004c7a50 _$E138
+// FUNCTION: STBC 0x004c7a60 _$E146
+// FUNCTION: STBC 0x004c7a70 _$E145
+// FUNCTION: STBC 0x004c7a80 _$E150
+// FUNCTION: STBC 0x004c7a90 _$E149
+// FUNCTION: STBC 0x004c7aa0 _$E156
+// FUNCTION: STBC 0x004c7ab0 _$E155
 // FUNCTION: STBC 0x004c7ac0 _$E306
 // FUNCTION: STBC 0x004c7ad0 _$E305
 // FUNCTION: STBC 0x004c7ae0 _$E310
@@ -197,12 +197,12 @@
 // FUNCTION: STBC 0x004c7bd0 _$E337
 // FUNCTION: STBC 0x004c7be0 _$E342
 // FUNCTION: STBC 0x004c7bf0 _$E341
-// FUNCTION: STBC 0x004c7c00 _$E127
-// FUNCTION: STBC 0x004c7c10 _$E126
+// FUNCTION: STBC 0x004c7c00 _$E221
+// FUNCTION: STBC 0x004c7c10 _$E220
 // FUNCTION: STBC 0x004c7c20 _$E346
 // FUNCTION: STBC 0x004c7c30 _$E345
-// FUNCTION: STBC 0x004c7c40 _$E132
-// FUNCTION: STBC 0x004c7c50 _$E131
+// FUNCTION: STBC 0x004c7c40 _$E226
+// FUNCTION: STBC 0x004c7c50 _$E225
 // FUNCTION: STBC 0x004c7c60 _$E350
 // FUNCTION: STBC 0x004c7c70 _$E349
 // FUNCTION: STBC 0x004c7c80 _$E354
@@ -211,48 +211,48 @@
 // FUNCTION: STBC 0x004c7cb0 _$E357
 // FUNCTION: STBC 0x004c7cc0 _$E362
 // FUNCTION: STBC 0x004c7cd0 _$E361
-// FUNCTION: STBC 0x004c7ce0 _$E137
-// FUNCTION: STBC 0x004c7cf0 _$E136
+// FUNCTION: STBC 0x004c7ce0 _$E231
+// FUNCTION: STBC 0x004c7cf0 _$E230
 // FUNCTION: STBC 0x004c7d00 _$E366
 // FUNCTION: STBC 0x004c7d10 _$E365
 // FUNCTION: STBC 0x004c7d20 _$E370
 // FUNCTION: STBC 0x004c7d30 _$E369
 // FUNCTION: STBC 0x004c7d40 _$E374
 // FUNCTION: STBC 0x004c7d50 _$E373
-// FUNCTION: STBC 0x004c7d60 _$E143
-// FUNCTION: STBC 0x004c7d70 _$E142
-// FUNCTION: STBC 0x004c7d80 _$E148
-// FUNCTION: STBC 0x004c7d90 _$E147
-// FUNCTION: STBC 0x004c7da0 _$E178
-// FUNCTION: STBC 0x004c7db0 _$E177
+// FUNCTION: STBC 0x004c7d60 _$E237
+// FUNCTION: STBC 0x004c7d70 _$E236
+// FUNCTION: STBC 0x004c7d80 _$E192
+// FUNCTION: STBC 0x004c7d90 _$E191
+// FUNCTION: STBC 0x004c7da0 _$E247
+// FUNCTION: STBC 0x004c7db0 _$E246
 // FUNCTION: STBC 0x004c7dc0 _$E378
 // FUNCTION: STBC 0x004c7dd0 _$E377
-// FUNCTION: STBC 0x004c7de0 _$E183
-// FUNCTION: STBC 0x004c7df0 _$E182
+// FUNCTION: STBC 0x004c7de0 _$E252
+// FUNCTION: STBC 0x004c7df0 _$E251
 // FUNCTION: STBC 0x004c7e00 _$E382
 // FUNCTION: STBC 0x004c7e10 _$E381
 // FUNCTION: STBC 0x004c7e20 _$E386
 // FUNCTION: STBC 0x004c7e30 _$E385
-// FUNCTION: STBC 0x004c7e40 _$E188
-// FUNCTION: STBC 0x004c7e50 _$E187
+// FUNCTION: STBC 0x004c7e40 _$E257
+// FUNCTION: STBC 0x004c7e50 _$E256
 // FUNCTION: STBC 0x004c7e60 _$E390
 // FUNCTION: STBC 0x004c7e70 _$E389
-// FUNCTION: STBC 0x004c7e80 _$E153
-// FUNCTION: STBC 0x004c7e90 _$E152
+// FUNCTION: STBC 0x004c7e80 _$E242
+// FUNCTION: STBC 0x004c7e90 _$E241
 // FUNCTION: STBC 0x004c7ea0 _$E394
 // FUNCTION: STBC 0x004c7eb0 _$E393
 // FUNCTION: STBC 0x004c7ec0 _$E398
 // FUNCTION: STBC 0x004c7ed0 _$E397
-// FUNCTION: STBC 0x004c7ee0 _$E193
-// FUNCTION: STBC 0x004c7ef0 _$E192
-// FUNCTION: STBC 0x004c7f00 _$E198
-// FUNCTION: STBC 0x004c7f10 _$E197
+// FUNCTION: STBC 0x004c7ee0 _$E197
+// FUNCTION: STBC 0x004c7ef0 _$E196
+// FUNCTION: STBC 0x004c7f00 _$E262
+// FUNCTION: STBC 0x004c7f10 _$E261
 // FUNCTION: STBC 0x004c7f20 _$E402
 // FUNCTION: STBC 0x004c7f30 _$E401
 // FUNCTION: STBC 0x004c7f40 _$E406
 // FUNCTION: STBC 0x004c7f50 _$E405
-// FUNCTION: STBC 0x004c7fb0 _$E257
-// FUNCTION: STBC 0x004c7fc0 _$E256
+// FUNCTION: STBC 0x004c7fb0 _$E160
+// FUNCTION: STBC 0x004c7fc0 _$E159
 // FUNCTION: STBC 0x004c7fd0 _$E410
 // FUNCTION: STBC 0x004c7fe0 _$E409
 // FUNCTION: STBC 0x004c7ff0 _$E414
@@ -263,14 +263,14 @@
 // FUNCTION: STBC 0x004c8040 _$E421
 // FUNCTION: STBC 0x004c8050 _$E426
 // FUNCTION: STBC 0x004c8060 _$E425
-// FUNCTION: STBC 0x004c8070 _$E203
-// FUNCTION: STBC 0x004c8080 _$E202
+// FUNCTION: STBC 0x004c8070 _$E202
+// FUNCTION: STBC 0x004c8080 _$E201
 // FUNCTION: STBC 0x004c8090 _$E430
 // FUNCTION: STBC 0x004c80a0 _$E429
-// FUNCTION: STBC 0x004c80b0 _$E208
-// FUNCTION: STBC 0x004c80c0 _$E207
-// FUNCTION: STBC 0x004c80d0 _$E213
-// FUNCTION: STBC 0x004c80e0 _$E212
+// FUNCTION: STBC 0x004c80b0 _$E267
+// FUNCTION: STBC 0x004c80c0 _$E266
+// FUNCTION: STBC 0x004c80d0 _$E207
+// FUNCTION: STBC 0x004c80e0 _$E206
 // FUNCTION: STBC 0x004c8120 _$E607
 // FUNCTION: STBC 0x004c8130 _$E606
 // FUNCTION: STBC 0x004c8140 _$E612
@@ -398,11 +398,11 @@ void AnimTSParticleController::Update( float time ) {
 
 /*
 ================
-AnimTSParticleController::VirtualSlot37
+AnimTSParticleController::RemoveParticle
 ================
 */
 // FUNCTION: STBC 0x004c7140
-void AnimTSParticleController::VirtualSlot37( int index ) {
+void AnimTSParticleController::RemoveParticle( int index ) {
 	if ( index != numActive - 1 ) {
 		int following = numActive - index - 1;
 		memmove( &tracks[index], &tracks[index + 1], following * sizeof( TextureAnimTrack * ) );
@@ -425,15 +425,15 @@ void AnimTSParticleController::VirtualSlot37( int index ) {
 
 /*
 ================
-AnimTSParticleController::VirtualSlot36
+AnimTSParticleController::EmitParticle
 
 A new particle takes a random track of the texture animation, from its
 first frame.
 ================
 */
 // FUNCTION: STBC 0x004c7280
-bool AnimTSParticleController::VirtualSlot36( float time ) {
-	if ( EmitterController::VirtualSlot36( time ) ) {
+bool AnimTSParticleController::EmitParticle( float time ) {
+	if ( EmitterController::EmitParticle( time ) ) {
 		AnimatedTriShapeParticles *particles = (AnimatedTriShapeParticles *)target;
 		int track = 0;
 		if ( textureAnim->GetNumTracks() > 1 ) {
@@ -449,14 +449,14 @@ bool AnimTSParticleController::VirtualSlot36( float time ) {
 
 /*
 ================
-AnimTSParticleController::VirtualSlot35
+AnimTSParticleController::UpdateParticle
 
 A particle plays its track once over its life.
 ================
 */
 // FUNCTION: STBC 0x004c7310
-void AnimTSParticleController::VirtualSlot35( int index, float time, float deltaTime, float lifeFraction ) {
-	EmitterController::VirtualSlot35( index, time, deltaTime, lifeFraction );
+void AnimTSParticleController::UpdateParticle( int index, float time, float deltaTime, float lifeFraction ) {
+	EmitterController::UpdateParticle( index, time, deltaTime, lifeFraction );
 	frames[index] = (unsigned short)( ( tracks[index]->GetNumFrames() - 1 ) * lifeFraction );
 }
 
@@ -472,7 +472,7 @@ what is behind it.
 // FUNCTION: STBC 0x004c7360
 void AnimTSParticleController::CreateTarget( char *textureAnimName ) {
 	if ( numParticles <= 0 ) {
-		VirtualSlot34();
+		AllocateParticles();
 		if ( numParticles <= 0 ) {
 			return;
 		}
@@ -541,12 +541,12 @@ void AnimTSParticleController::CreateTarget( char *textureAnimName ) {
 
 /*
 ================
-AnimTSParticleController::VirtualSlot38
+AnimTSParticleController::RemoveAllParticles
 ================
 */
 // FUNCTION: STBC 0x004c78a0
-void AnimTSParticleController::VirtualSlot38() {
-	EmitterController::VirtualSlot38();
+void AnimTSParticleController::RemoveAllParticles() {
+	EmitterController::RemoveAllParticles();
 	if ( target ) {
 		( (AnimatedTriShapeParticles *)target )->SetActiveParticleCount( 0 );
 	}

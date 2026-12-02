@@ -11,8 +11,8 @@
 	number of bits, the bits lost against 8 and the shift of the lowest bit;
 	the frame buffers (at 0x20), the DirectDraw images and the texture
 	format search call it. The constructor (0x7CAF40) and assignment
-	(0x7CAF80) are inline: NiD3DFrameBuffer::CreateSurfaces expands both,
-	and the frame buffer's unit keeps out-of-line copies for AttachSurfaces.
+	(0x7CAF80) are inline: DDFramebuffer::CreateBuffers expands both,
+	and the frame buffer's unit keeps out-of-line copies for UseAppBuffers.
 	The class name is DamageTool.exe's (NiPixelDesc: its constructor,
 	copy, assignment and destructor, and NiRawImageData's conversions that
 	take one by const reference); the member names are invented from that
@@ -53,13 +53,13 @@ public:
 										 unsigned char redBits, unsigned char greenBits, unsigned char blueBits,
 										 unsigned char alphaBits, unsigned char redShift, unsigned char greenShift,
 										 unsigned char blueShift, unsigned char alphaShift );
-	// declared, though empty: NiD3DFrameBuffer's destructor (0x7CABB0) keeps
+	// declared, though empty: DDFramebuffer's destructor (0x7CABB0) keeps
 	// an unwind state for the frame buffer's pixel format; the unwind
 	// funclets call the out-of-line copy
-	// FUNCTION: STBC 0x7C6C30 ??1NiPixelDesc@@QAE@XZ @netimmerse/renderer/NiDDImage
+	// FUNCTION: STBC 0x459480 ??1NiPixelDesc@@QAE@XZ @game/ImageUtils
 							~NiPixelDesc() {}
 	// guards against self-copy as the assignment does, though it copies
-	// unknown20 too
+	// textureFormat too
 							NiPixelDesc( const NiPixelDesc &format );
 
 	NiPixelDesc &		operator=( const NiPixelDesc &format );
@@ -76,7 +76,7 @@ public:
 	unsigned char			bits[4];
 	unsigned char			losses[4];		// 8 - bits; all 8 at construction
 	unsigned char			shifts[4];
-	unsigned int			unknown20;		// not copied by operator=
+	unsigned int			textureFormat;		// the texture manager's kind of format (textureFormat_t); not copied by operator= (name invented)
 };
 
 /*
@@ -84,14 +84,14 @@ public:
 NiPixelDesc::NiPixelDesc
 
 Retail keeps an out-of-line copy at 0x7CAF40 for
-NiD3DFrameBuffer::AttachSurfaces, which does not inline it.
+DDFramebuffer::UseAppBuffers, which does not inline it.
 ================
 */
-// FUNCTION: STBC 0x7CAF40 ??0NiPixelDesc@@QAE@XZ @netimmerse/renderer/NiD3DFrameBuffer
+// FUNCTION: STBC 0x7CAF40 ??0NiPixelDesc@@QAE@XZ @netimmerse/renderer/DDFramebuffer
 inline NiPixelDesc::NiPixelDesc() {
 	palettized = true;
 	bitsPerPixel = 0;
-	unknown20 = 0;
+	textureFormat = 0;
 	memset( masks, 0, sizeof( masks ) );
 	memset( shifts, 0, sizeof( shifts ) );
 	memset( bits, 0, sizeof( bits ) );
@@ -104,7 +104,7 @@ NiPixelDesc::NiPixelDesc
 
 Written as the SDK's debug NetImmerse 3.1 compiles it (AnimOnly.exe
 0x40E460): the fields in order, each loss as 8 less the channel's bits,
-and unknown20 cleared. The parameter names are invented.
+and textureFormat cleared. The parameter names are invented.
 ================
 */
 inline NiPixelDesc::NiPixelDesc( unsigned char bitsPerPixel_, bool palettized_, unsigned int redMask,
@@ -130,7 +130,7 @@ inline NiPixelDesc::NiPixelDesc( unsigned char bitsPerPixel_, bool palettized_, 
 	shifts[1] = greenShift;
 	shifts[2] = blueShift;
 	shifts[3] = alphaShift;
-	unknown20 = 0;
+	textureFormat = 0;
 }
 
 /*
@@ -159,7 +159,7 @@ inline NiPixelDesc::NiPixelDesc( const NiPixelDesc &format ) {
 		shifts[1] = format.shifts[1];
 		shifts[2] = format.shifts[2];
 		shifts[3] = format.shifts[3];
-		unknown20 = format.unknown20;
+		textureFormat = format.textureFormat;
 	}
 }
 
@@ -167,11 +167,11 @@ inline NiPixelDesc::NiPixelDesc( const NiPixelDesc &format ) {
 ================
 NiPixelDesc::operator=
 
-unknown20 is not copied. Retail keeps the out-of-line copy at 0x7CAF80 for
-NiD3DFrameBuffer::AttachSurfaces, which does not inline it.
+textureFormat is not copied. Retail keeps the out-of-line copy at 0x7CAF80 for
+DDFramebuffer::UseAppBuffers, which does not inline it.
 ================
 */
-// FUNCTION: STBC 0x7CAF80 ??4NiPixelDesc@@QAEAAV0@ABV0@@Z @netimmerse/renderer/NiD3DFrameBuffer
+// FUNCTION: STBC 0x7CAF80 ??4NiPixelDesc@@QAEAAV0@ABV0@@Z @netimmerse/renderer/DDFramebuffer
 inline NiPixelDesc &NiPixelDesc::operator=( const NiPixelDesc &format ) {
 	if ( this != &format ) {
 		palettized = format.palettized;
@@ -195,6 +195,7 @@ inline bool NiPixelDesc::operator==( const NiPixelDesc &format ) const {
 
 // the implicit copy constructor; Register's new entry copies the format
 // FUNCTION: STBC 0x7C7600 ??0NiDDPixelDesc@@QAE@ABV0@@Z @netimmerse/renderer/NiDDImage
+// FUNCTION: STBC 0x7C6C30 ??1NiDDPixelDesc@@QAE@XZ @netimmerse/renderer/NiDDImage
 class NiDDPixelDesc : public NiPixelDesc {
 public:
 							NiDDPixelDesc() { index = 0; }
@@ -228,7 +229,7 @@ public:
 	static unsigned int		Register( const NiDDPixelDesc &desc );
 
 protected:
-	// NiDDImage::Save reads an entry directly (retail 0x7C6650 indexes the
+	// NiDDImage::WriteFormattedData reads an entry directly (retail 0x7C6650 indexes the
 	// array inline), so the class grants it access (friend invented)
 	friend class NiDDImage;
 	// deletes the entries at exit (NiD3DPixelFormat.cpp; friend invented)
@@ -272,7 +273,7 @@ The texture format callback 0x7D3960 calls the out-of-line copy 0x7D77F0
 for its last two channels.
 ================
 */
-// FUNCTION: STBC 0x7D77F0 ?MaskToValues@NiDDPixelDesc@@IAEXKAAE0@Z @netimmerse/renderer/NiTextureManager
+// FUNCTION: STBC 0x7D77F0 ?MaskToValues@NiDDPixelDesc@@IAEXKAAE0@Z @netimmerse/renderer/D3DTextureManager
 inline void NiDDPixelDesc::MaskToValues( unsigned long mask, unsigned char &shift, unsigned char &bitCount ) {
 	if ( !mask ) {
 		shift = 0;
@@ -366,7 +367,7 @@ inline NiDDPixelDesc::NiDDPixelDesc( IDirectDrawSurface7 *surface ) {
 NiDDPixelDescTable::Register
 ================
 */
-// FUNCTION: STBC 0x7CAFD0 ?Register@NiDDPixelDescTable@@SAIABVNiDDPixelDesc@@@Z @netimmerse/renderer/NiD3DFrameBuffer
+// FUNCTION: STBC 0x7CAFD0 ?Register@NiDDPixelDescTable@@SAIABVNiDDPixelDesc@@@Z @netimmerse/renderer/DDFramebuffer
 inline unsigned int NiDDPixelDescTable::Register( const NiDDPixelDesc &desc ) {
 	if ( !desc.index ) {
 		unsigned int i;

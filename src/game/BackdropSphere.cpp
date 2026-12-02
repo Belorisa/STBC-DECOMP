@@ -34,7 +34,7 @@ Adds to the set's list of the class, then of the base class.
 // FUNCTION: STBC 0x0058d090
 void BackdropSphere::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, BACKDROPSPHERE_TYPE );
+		set->objectTable.Add( this, CT_BACKDROP_SPHERE );
 		Backdrop::AddToSet( set );
 	}
 }
@@ -47,7 +47,7 @@ BackdropSphere::RemoveFromSet
 // FUNCTION: STBC 0x0058d0c0
 void BackdropSphere::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, BACKDROPSPHERE_TYPE );
+		set->objectTable.Remove( this, CT_BACKDROP_SPHERE );
 		Backdrop::RemoveFromSet( set );
 	}
 }
@@ -62,7 +62,7 @@ The number of the set's objects of the class.
 // FUNCTION: STBC 0x0058d120
 int BackdropSphere::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( BACKDROPSPHERE_TYPE );
+		return set->objectTable.GetNumObjects( CT_BACKDROP_SPHERE );
 	}
 	return 0;
 }
@@ -79,12 +79,12 @@ object when the set is NULL; NULL when it is none or of another class.
 BackdropSphere *BackdropSphere::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( BACKDROPSPHERE_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_BACKDROP_SPHERE ) ) {
 			return (BackdropSphere *)object;
 		}
 		return NULL;
 	}
-	return (BackdropSphere *)set->GetClassObject( BACKDROPSPHERE_TYPE, id );
+	return (BackdropSphere *)set->GetClassObject( CT_BACKDROP_SPHERE, id );
 }
 
 /*
@@ -102,11 +102,11 @@ BackdropSphere *BackdropSphere::GetObject( SetClass *set, char *name ) {
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( BACKDROPSPHERE_TYPE, name );
+			object = sets[i]->GetClassObject( CT_BACKDROP_SPHERE, name );
 		}
 		return (BackdropSphere *)object;
 	}
-	return (BackdropSphere *)set->GetClassObject( BACKDROPSPHERE_TYPE, name );
+	return (BackdropSphere *)set->GetClassObject( CT_BACKDROP_SPHERE, name );
 }
 
 /*
@@ -118,7 +118,7 @@ The object as a BackdropSphere; NULL when it is none.
 */
 // FUNCTION: STBC 0x0058d210
 BackdropSphere *BackdropSphere::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( BACKDROPSPHERE_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_BACKDROP_SPHERE ) ) {
 		return (BackdropSphere *)object;
 	}
 	return NULL;
@@ -399,7 +399,7 @@ is clear.
 // FUNCTION: STBC 0x0058d610
 void BackdropSphere::Rebuild( void ) {
 	if ( image != NULL && !decimate ) {
-		NiPointer<NiAVObject> newObject = VirtualSlot71();
+		NiPointer<NiTriShape> newObject = CreateMesh();
 		SetNiObject( newObject );
 	}
 }
@@ -483,13 +483,13 @@ void BackdropSphere::SetTextureVTile( float tile ) {
 
 /*
 ================
-BackdropSphere::VirtualSlot67
+BackdropSphere::WriteScriptCreate
 
 The first lines of the sphere's script: its name and its creation.
 ================
 */
 // FUNCTION: STBC 0x0058d7d0
-bool BackdropSphere::VirtualSlot67( FILE *file ) {
+bool BackdropSphere::WriteScriptCreate( FILE *file ) {
 	fprintf( file, "\t# Backdrop Sphere \"%s\"\n", name );
 	fprintf( file, "\tkThis = App.BackdropSphere_Create()\n" );
 	return true;
@@ -497,15 +497,15 @@ bool BackdropSphere::VirtualSlot67( FILE *file ) {
 
 /*
 ================
-BackdropSphere::VirtualSlot68
+BackdropSphere::WriteScriptProperties
 
 The lines that give the sphere its texture, polygon count, spans, radius and
 tiles, after the backdrop's own. False when the sphere has no texture.
 ================
 */
 // FUNCTION: STBC 0x0058d800
-bool BackdropSphere::VirtualSlot68( FILE *file ) {
-	Backdrop::VirtualSlot68( file );
+bool BackdropSphere::WriteScriptProperties( FILE *file ) {
+	Backdrop::WriteScriptProperties( file );
 	if ( GetTextureFileName() == NULL ) {
 		return false;
 	}
@@ -529,13 +529,13 @@ bool BackdropSphere::VirtualSlot68( FILE *file ) {
 
 /*
 ================
-BackdropSphere::VirtualSlot69
+BackdropSphere::WriteScriptEnd
 
 The lines that put the sphere in the set, rebuild it and close its script.
 ================
 */
 // FUNCTION: STBC 0x0058d950
-bool BackdropSphere::VirtualSlot69( FILE *file ) {
+bool BackdropSphere::WriteScriptEnd( FILE *file ) {
 	fprintf( file, "\tkThis.Rebuild()\n" );
 	fprintf( file, "\tpSet.AddBackdropToSet(kThis,\"%s\")\n", name );
 	fprintf( file, "\tkThis.Update(0)\n" );
@@ -566,7 +566,7 @@ void BackdropSphere::SetAlphaBlendModes( int srcMode, int destMode ) {
 
 /*
 ================
-BackdropSphere::VirtualSlot71
+BackdropSphere::CreateMesh
 
 Builds the backdrop's mesh: the part of a sphere the spans cover, centred
 on the horizon, at the sphere radius and facing inward through its normals,
@@ -577,7 +577,7 @@ coordinates scaled by the detail tiling.
 */
 // FUNCTION: STBC 0x0058db00
 // PARKED: three residues left: the normals' stores are [index + normals] against retail's [normals + index] (the global optimiser's base/index rewrite, C2 0x1071F93A; StarSphere's identical loop keeps [index + normals]); the detail loop's tile * x loads the coordinate first (operand sort by symbol number); and phiStep's fidiv is scheduled after down - 1's lea (the fmul's 3-cycle latency leaves the lea alone at c16, retail needs the lea ready no earlier than c18)
-NiPointer<NiAVObject> BackdropSphere::VirtualSlot71( void ) {
+NiPointer<NiTriShape> BackdropSphere::CreateMesh( void ) {
 	int across;
 	int down;
 	GetGridSize( &across, &down );
@@ -671,16 +671,16 @@ NiPointer<NiAVObject> BackdropSphere::VirtualSlot71( void ) {
 
 /*
 ================
-BackdropSphere::WriteToStream
+BackdropSphere::Serialize
 ================
 */
 // FUNCTION: STBC 0x0058e200
-bool BackdropSphere::WriteToStream( TGStream *stream ) {
-	if ( !Backdrop::WriteToStream( stream ) ) {
+bool BackdropSphere::Serialize( TGStream *stream ) {
+	if ( !Backdrop::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot11( textureFileName );
-	stream->VirtualSlot11( detailTextureFileName );
+	stream->WriteAllocatedString( textureFileName );
+	stream->WriteAllocatedString( detailTextureFileName );
 	stream->WriteFloat( horizontalSpan );
 	stream->WriteFloat( verticalSpan );
 	stream->WriteFloat( detailTextureHTile );
@@ -697,16 +697,16 @@ bool BackdropSphere::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-BackdropSphere::ReadFromStream
+BackdropSphere::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x0058e2d0
-bool BackdropSphere::ReadFromStream( TGStream *stream ) {
-	if ( !Backdrop::ReadFromStream( stream ) ) {
+bool BackdropSphere::UnSerialize( TGStream *stream ) {
+	if ( !Backdrop::UnSerialize( stream ) ) {
 		return false;
 	}
-	textureFileName = stream->VirtualSlot10( -1 );
-	detailTextureFileName = stream->VirtualSlot10( -1 );
+	textureFileName = stream->ReadAllocatedString( -1 );
+	detailTextureFileName = stream->ReadAllocatedString( -1 );
 	horizontalSpan = stream->ReadFloat();
 	verticalSpan = stream->ReadFloat();
 	detailTextureHTile = stream->ReadFloat();

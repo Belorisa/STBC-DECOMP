@@ -29,7 +29,7 @@
 struct sockaddr_in;
 
 // GetObjType's value for a TGGameSpyEvent.
-#define TGGAMESPYEVENT_TYPE		0x867
+#define CT_GAMESPY_EVENT		0x867
 
 // FUNCTION: STBC 0x006b3860 ??_GTGGameSpyEvent@@UAEPAXI@Z @game/TGNetworkModule
 class TGGameSpyEvent : public TGEvent {
@@ -42,7 +42,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006b37f0 ?GetObjType@TGGameSpyEvent@@UAEHXZ @game/TGNetworkModule
-	virtual int		GetObjType( void ) { return TGGAMESPYEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_GAMESPY_EVENT; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x006b3830 ?GetClassName@TGGameSpyEvent@@UAEPADXZ @game/TGNetworkModule
 	virtual char *	GetClassName( void ) { return "TGGameSpyEvent"; }
@@ -76,7 +76,7 @@ TGGameSpyEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x006b3800 ?IsTypeOf@TGGameSpyEvent@@UAE_NH@Z @game/TGNetworkModule
 inline bool TGGameSpyEvent::IsTypeOf( int type ) {
-	if ( type == TGGAMESPYEVENT_TYPE ) {
+	if ( type == CT_GAMESPY_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );

@@ -3,11 +3,22 @@
 
 	Nebula.cpp
 
+	The nebula and the meta nebula in one unit: retail's code for both lies
+	in one run, 0x597330-0x59C6AF, opened by this unit's <iostream>
+	initialisers and closed by its locale pair, with no initialisers of
+	its own between; MetaNebula::Cast (0x5973E0) sits between
+	Nebula::Cast and TGFuzzyClusterInnerGeom's NiRTTI initialiser, and
+	the registration stubs between the meta nebula's functions store into
+	the same .bss block as the nebula's (0x98DE08-0x98DF34). With /Gy the
+	linker keeps an object's sections together, so the two classes were
+	compiled from one source file.
+
 ===============================================================================
 */
 
 #include <iostream>
 #include "Nebula.h"
+#include "MetaNebula.h"
 #include "SetClass.h"
 #include "SetManager.h"
 #include "NiAccumulator.h"
@@ -40,10 +51,13 @@
 #include "NiSoundSystem.h"
 #include "NiSource.h"
 #include "TGModelUtils.h"
+#include "PyEmbed.h"
+#include "TGPoint3.h"
+#include "NiTriShape.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0059c680 _$E493
-// FUNCTION: STBC 0x0059c6a0 _$E492
+// FUNCTION: STBC 0x0059c680 _$E514
+// FUNCTION: STBC 0x0059c6a0 _$E513
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00597330 _$E32
@@ -56,10 +70,10 @@
 // FUNCTION: STBC 0x005973a0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00598290 _$E66
-// FUNCTION: STBC 0x005982a0 _$E65
-// FUNCTION: STBC 0x00598d30 _$E231
-// FUNCTION: STBC 0x00598d40 _$E230
+// FUNCTION: STBC 0x00598290 _$E73
+// FUNCTION: STBC 0x005982a0 _$E72
+// FUNCTION: STBC 0x00598d30 _$E143
+// FUNCTION: STBC 0x00598d40 _$E142
 // FUNCTION: STBC 0x00599f90 _$E77
 // FUNCTION: STBC 0x00599fa0 _$E76
 // FUNCTION: STBC 0x0059a070 _$E81
@@ -68,18 +82,18 @@
 // FUNCTION: STBC 0x0059aa70 _$E84
 // FUNCTION: STBC 0x0059ab60 _$E89
 // FUNCTION: STBC 0x0059ab70 _$E88
-// FUNCTION: STBC 0x0059b150 _$E206
-// FUNCTION: STBC 0x0059b160 _$E205
-// FUNCTION: STBC 0x0059bda0 _$E148
-// FUNCTION: STBC 0x0059bdb0 _$E147
-// FUNCTION: STBC 0x0059bdc0 _$E161
-// FUNCTION: STBC 0x0059bdd0 _$E160
-// FUNCTION: STBC 0x0059bde0 _$E211
-// FUNCTION: STBC 0x0059bdf0 _$E210
+// FUNCTION: STBC 0x0059b150 _$E104
+// FUNCTION: STBC 0x0059b160 _$E103
+// FUNCTION: STBC 0x0059bda0 _$E203
+// FUNCTION: STBC 0x0059bdb0 _$E202
+// FUNCTION: STBC 0x0059bdc0 _$E216
+// FUNCTION: STBC 0x0059bdd0 _$E215
+// FUNCTION: STBC 0x0059bde0 _$E109
+// FUNCTION: STBC 0x0059bdf0 _$E108
 // FUNCTION: STBC 0x0059be00 _$E288
 // FUNCTION: STBC 0x0059be10 _$E287
-// FUNCTION: STBC 0x0059be20 _$E215
-// FUNCTION: STBC 0x0059be30 _$E214
+// FUNCTION: STBC 0x0059be20 _$E113
+// FUNCTION: STBC 0x0059be30 _$E112
 // FUNCTION: STBC 0x0059be40 _$E292
 // FUNCTION: STBC 0x0059be50 _$E291
 // FUNCTION: STBC 0x0059be60 _$E299
@@ -88,20 +102,20 @@
 // FUNCTION: STBC 0x0059be90 _$E317
 // FUNCTION: STBC 0x0059bea0 _$E322
 // FUNCTION: STBC 0x0059beb0 _$E321
-// FUNCTION: STBC 0x0059bec0 _$E106
-// FUNCTION: STBC 0x0059bed0 _$E105
-// FUNCTION: STBC 0x0059bee0 _$E243
-// FUNCTION: STBC 0x0059bef0 _$E242
-// FUNCTION: STBC 0x0059bf00 _$E250
-// FUNCTION: STBC 0x0059bf10 _$E249
-// FUNCTION: STBC 0x0059bf20 _$E254
-// FUNCTION: STBC 0x0059bf30 _$E253
-// FUNCTION: STBC 0x0059bf40 _$E258
-// FUNCTION: STBC 0x0059bf50 _$E257
-// FUNCTION: STBC 0x0059bf60 _$E262
-// FUNCTION: STBC 0x0059bf70 _$E261
-// FUNCTION: STBC 0x0059bf80 _$E268
-// FUNCTION: STBC 0x0059bf90 _$E267
+// FUNCTION: STBC 0x0059bec0 _$E221
+// FUNCTION: STBC 0x0059bed0 _$E220
+// FUNCTION: STBC 0x0059bee0 _$E156
+// FUNCTION: STBC 0x0059bef0 _$E155
+// FUNCTION: STBC 0x0059bf00 _$E160
+// FUNCTION: STBC 0x0059bf10 _$E159
+// FUNCTION: STBC 0x0059bf20 _$E164
+// FUNCTION: STBC 0x0059bf30 _$E163
+// FUNCTION: STBC 0x0059bf40 _$E171
+// FUNCTION: STBC 0x0059bf50 _$E170
+// FUNCTION: STBC 0x0059bf60 _$E175
+// FUNCTION: STBC 0x0059bf70 _$E174
+// FUNCTION: STBC 0x0059bf80 _$E181
+// FUNCTION: STBC 0x0059bf90 _$E180
 // FUNCTION: STBC 0x0059bfa0 _$E326
 // FUNCTION: STBC 0x0059bfb0 _$E325
 // FUNCTION: STBC 0x0059bfc0 _$E330
@@ -122,12 +136,12 @@
 // FUNCTION: STBC 0x0059c0b0 _$E357
 // FUNCTION: STBC 0x0059c0c0 _$E362
 // FUNCTION: STBC 0x0059c0d0 _$E361
-// FUNCTION: STBC 0x0059c0e0 _$E111
-// FUNCTION: STBC 0x0059c0f0 _$E110
+// FUNCTION: STBC 0x0059c0e0 _$E226
+// FUNCTION: STBC 0x0059c0f0 _$E225
 // FUNCTION: STBC 0x0059c100 _$E366
 // FUNCTION: STBC 0x0059c110 _$E365
-// FUNCTION: STBC 0x0059c120 _$E116
-// FUNCTION: STBC 0x0059c130 _$E115
+// FUNCTION: STBC 0x0059c120 _$E231
+// FUNCTION: STBC 0x0059c130 _$E230
 // FUNCTION: STBC 0x0059c140 _$E370
 // FUNCTION: STBC 0x0059c150 _$E369
 // FUNCTION: STBC 0x0059c160 _$E374
@@ -136,42 +150,42 @@
 // FUNCTION: STBC 0x0059c190 _$E377
 // FUNCTION: STBC 0x0059c1a0 _$E382
 // FUNCTION: STBC 0x0059c1b0 _$E381
-// FUNCTION: STBC 0x0059c1c0 _$E125
-// FUNCTION: STBC 0x0059c1d0 _$E124
+// FUNCTION: STBC 0x0059c1c0 _$E131
+// FUNCTION: STBC 0x0059c1d0 _$E130
 // FUNCTION: STBC 0x0059c1e0 _$E386
 // FUNCTION: STBC 0x0059c1f0 _$E385
 // FUNCTION: STBC 0x0059c200 _$E390
 // FUNCTION: STBC 0x0059c210 _$E389
 // FUNCTION: STBC 0x0059c220 _$E394
 // FUNCTION: STBC 0x0059c230 _$E393
-// FUNCTION: STBC 0x0059c240 _$E131
-// FUNCTION: STBC 0x0059c250 _$E130
-// FUNCTION: STBC 0x0059c260 _$E136
-// FUNCTION: STBC 0x0059c270 _$E135
-// FUNCTION: STBC 0x0059c280 _$E166
-// FUNCTION: STBC 0x0059c290 _$E165
+// FUNCTION: STBC 0x0059c240 _$E237
+// FUNCTION: STBC 0x0059c250 _$E236
+// FUNCTION: STBC 0x0059c260 _$E242
+// FUNCTION: STBC 0x0059c270 _$E241
+// FUNCTION: STBC 0x0059c280 _$E252
+// FUNCTION: STBC 0x0059c290 _$E251
 // FUNCTION: STBC 0x0059c2a0 _$E398
 // FUNCTION: STBC 0x0059c2b0 _$E397
-// FUNCTION: STBC 0x0059c2c0 _$E171
-// FUNCTION: STBC 0x0059c2d0 _$E170
+// FUNCTION: STBC 0x0059c2c0 _$E257
+// FUNCTION: STBC 0x0059c2d0 _$E256
 // FUNCTION: STBC 0x0059c2e0 _$E402
 // FUNCTION: STBC 0x0059c2f0 _$E401
 // FUNCTION: STBC 0x0059c300 _$E406
 // FUNCTION: STBC 0x0059c310 _$E405
-// FUNCTION: STBC 0x0059c320 _$E176
-// FUNCTION: STBC 0x0059c330 _$E175
+// FUNCTION: STBC 0x0059c320 _$E262
+// FUNCTION: STBC 0x0059c330 _$E261
 // FUNCTION: STBC 0x0059c340 _$E410
 // FUNCTION: STBC 0x0059c350 _$E409
-// FUNCTION: STBC 0x0059c360 _$E141
-// FUNCTION: STBC 0x0059c370 _$E140
+// FUNCTION: STBC 0x0059c360 _$E247
+// FUNCTION: STBC 0x0059c370 _$E246
 // FUNCTION: STBC 0x0059c3c0 _$E414
 // FUNCTION: STBC 0x0059c3d0 _$E413
 // FUNCTION: STBC 0x0059c3e0 _$E418
 // FUNCTION: STBC 0x0059c3f0 _$E417
-// FUNCTION: STBC 0x0059c400 _$E181
-// FUNCTION: STBC 0x0059c410 _$E180
-// FUNCTION: STBC 0x0059c420 _$E186
-// FUNCTION: STBC 0x0059c430 _$E185
+// FUNCTION: STBC 0x0059c400 _$E267
+// FUNCTION: STBC 0x0059c410 _$E266
+// FUNCTION: STBC 0x0059c420 _$E272
+// FUNCTION: STBC 0x0059c430 _$E271
 // FUNCTION: STBC 0x0059c440 _$E422
 // FUNCTION: STBC 0x0059c450 _$E421
 // FUNCTION: STBC 0x0059c460 _$E426
@@ -188,14 +202,14 @@
 // FUNCTION: STBC 0x0059c510 _$E445
 // FUNCTION: STBC 0x0059c520 _$E450
 // FUNCTION: STBC 0x0059c530 _$E449
-// FUNCTION: STBC 0x0059c540 _$E191
-// FUNCTION: STBC 0x0059c550 _$E190
+// FUNCTION: STBC 0x0059c540 _$E277
+// FUNCTION: STBC 0x0059c550 _$E276
 // FUNCTION: STBC 0x0059c560 _$E454
 // FUNCTION: STBC 0x0059c570 _$E453
-// FUNCTION: STBC 0x0059c580 _$E196
-// FUNCTION: STBC 0x0059c590 _$E195
-// FUNCTION: STBC 0x0059c5a0 _$E201
-// FUNCTION: STBC 0x0059c5b0 _$E200
+// FUNCTION: STBC 0x0059c580 _$E126
+// FUNCTION: STBC 0x0059c590 _$E125
+// FUNCTION: STBC 0x0059c5a0 _$E282
+// FUNCTION: STBC 0x0059c5b0 _$E281
 // FUNCTION: STBC 0x0059c700 _$E458
 // FUNCTION: STBC 0x0059c710 _$E457
 // FUNCTION: STBC 0x0059c720 _$E463
@@ -211,14 +225,17 @@
 static const float	OVERLAY_RADIUS = 14.0f;
 
 // The inner overlay's fade (TGFuzzyClusterInnerController::Update; invented names).
+// Globals, not file statics: Update copies outerRadius into a temporary before
+// the stores of its scaled point, which VC6 does for a global a store may
+// alias and not for a static whose address is never taken.
 // DATA: STBC 0x008e5d60
-static float	outerRadius = 7.0f;		// a target farther than this comes back
+float		outerRadius = 7.0f;		// a target farther than this comes back
 // DATA: STBC 0x008e5d64
-static float	innerRadius = 5.0f;		// the alpha fades out from here to outerRadius
+float		innerRadius = 5.0f;		// the alpha fades out from here to outerRadius
 // DATA: STBC 0x008e5d68
-static float	fadeTime = 1.0f;		// seconds of the fade in at the center
+float		fadeTime = 1.0f;		// seconds of the fade in at the center
 // DATA: STBC 0x008e5d6c
-static float	maxAlpha = 1.0f;
+float		maxAlpha = 1.0f;
 
 
 /*
@@ -230,17 +247,32 @@ The object as a Nebula; NULL when it is none.
 */
 // FUNCTION: STBC 0x005973b0
 Nebula *Nebula::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( NEBULA_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_NEBULA ) ) {
 		return (Nebula *)object;
 	}
 	return NULL;
 }
 
+/*
+================
+MetaNebula::Cast
+
+The object as a MetaNebula; NULL when it is none.
+================
+*/
+// FUNCTION: STBC 0x005973e0
+MetaNebula *MetaNebula::Cast( TGObject *object ) {
+	if ( object != NULL && object->IsTypeOf( CT_META_NEBULA ) ) {
+		return (MetaNebula *)object;
+	}
+	return NULL;
+}
+
 // The class's NiRTTI: its dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00597410 _$E473
-// FUNCTION: STBC 0x00597420 _$E469
-// FUNCTION: STBC 0x00597440 _$E472
-// FUNCTION: STBC 0x00597450 _$E470
+// FUNCTION: STBC 0x00597410 _$E493
+// FUNCTION: STBC 0x00597420 _$E489
+// FUNCTION: STBC 0x00597440 _$E492
+// FUNCTION: STBC 0x00597450 _$E490
 const NiRTTI TGFuzzyClusterInnerGeom::rtti( "TGFuzzyClusterInnerGeom", &NiTriShape::rtti );
 
 /*
@@ -289,10 +321,10 @@ protected:
 	NiMaterialProperty *	material;			// 0x50 the target's; its alpha fades
 };
 
-// FUNCTION: STBC 0x00597470 _$E479
-// FUNCTION: STBC 0x00597480 _$E475
-// FUNCTION: STBC 0x005974a0 _$E478
-// FUNCTION: STBC 0x005974b0 _$E476
+// FUNCTION: STBC 0x00597470 _$E499
+// FUNCTION: STBC 0x00597480 _$E495
+// FUNCTION: STBC 0x005974a0 _$E498
+// FUNCTION: STBC 0x005974b0 _$E496
 // DATA: STBC 0x98DE98 ?rtti@TGFuzzyClusterGeom@@2VNiRTTI@@B
 const NiRTTI TGFuzzyClusterGeom::rtti( "TGFuzzyClusterGeom", &TGFuzzyTriShape::rtti );
 
@@ -304,7 +336,7 @@ Nebula::AddToSet
 // FUNCTION: STBC 0x005974d0
 void Nebula::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, NEBULA_TYPE );
+		set->objectTable.Add( this, CT_NEBULA );
 		ObjectClass::AddToSet( set );
 	}
 }
@@ -317,7 +349,7 @@ Nebula::RemoveFromSet
 // FUNCTION: STBC 0x00597500
 void Nebula::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, NEBULA_TYPE );
+		set->objectTable.Remove( this, CT_NEBULA );
 		ObjectClass::RemoveFromSet( set );
 	}
 }
@@ -332,7 +364,7 @@ The set's nebulas and their number.
 // FUNCTION: STBC 0x00597530
 Nebula **Nebula::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return (Nebula **)set->objectTable.GetObjects( NEBULA_TYPE, count );
+		return (Nebula **)set->objectTable.GetObjects( CT_NEBULA, count );
 	}
 	*count = 0;
 	return NULL;
@@ -348,7 +380,7 @@ The number of the set's nebulas.
 // FUNCTION: STBC 0x00597560
 int Nebula::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( NEBULA_TYPE );
+		return set->objectTable.GetNumObjects( CT_NEBULA );
 	}
 	return 0;
 }
@@ -365,12 +397,12 @@ set is NULL; NULL when it is none or not a Nebula.
 Nebula *Nebula::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( NEBULA_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_NEBULA ) ) {
 			return (Nebula *)object;
 		}
 		return NULL;
 	}
-	return (Nebula *)set->GetClassObject( NEBULA_TYPE, id );
+	return (Nebula *)set->GetClassObject( CT_NEBULA, id );
 }
 
 /*
@@ -388,11 +420,11 @@ Nebula *Nebula::GetObject( SetClass *set, char *name ) {
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( NEBULA_TYPE, name );
+			object = sets[i]->GetClassObject( CT_NEBULA, name );
 		}
 		return (Nebula *)object;
 	}
-	return (Nebula *)set->GetClassObject( NEBULA_TYPE, name );
+	return (Nebula *)set->GetClassObject( CT_NEBULA, name );
 }
 
 /*
@@ -410,6 +442,39 @@ Nebula *Nebula::Create( float r, float g, float b, float visibility, char *textu
 
 /*
 ================
+TextureTransform
+
+(invented; name invented) The transform the overlay and the spheres map
+their vertices through to get texture coordinates: scale, then rotation,
+then translation, as TGModelUtils::LocalToWorldPoint applies a node's.
+Evidence for an aggregate: Nebula::CreateOverlay (0x5976C0) and
+MetaNebula::AddSphere (0x59B520) both keep the three contiguous in their
+frames (scale, then the matrix, then the point: 0x6C/0x70/0x94 and
+0x54/0x58/0x7C), and both read the scale back from memory at each vertex
+where a scalar local holding 1.0 would be folded. NetImmerse 3.1 has no
+NiTransform (NiAVObject keeps its members apart), and Gamebryo's keeps
+rotation, translation and scale in that order and computes
+( rotation * point ) * scale + translation, which retail's call order
+(the scaling before the rotation) rules out.
+================
+*/
+struct TextureTransform {
+	float		scale;
+	NiMatrix3	rotation;
+	NiPoint3	translation;
+
+	// CreateOverlay's identity: the scale stored before MakeIdentity's call,
+	// the point copied after it, as retail orders them
+	void		MakeIdentity( void ) {
+		scale = 1.0f;
+		rotation.MakeIdentity();
+		translation = NiPoint3::ZERO;
+	}
+	NiPoint3	operator*( const NiPoint3 &point ) const { return rotation * ( point * scale ) + translation; }
+};
+
+/*
+================
 Nebula::CreateOverlay
 
 The nebula's object node, and the overlay drawn around the camera: under
@@ -419,7 +484,7 @@ the glow, which its controller keeps drifting within the overlay radius.
 ================
 */
 // FUNCTION: STBC 0x005976c0
-// DRAFT: inline set: retail keeps NiPoint3's constructor and operator+ (0x426C30) out of line in the texture loop (c2trace margins 58 and 846: not a budget, the loop's source differs) and expands the fog AttachProperty's NiPointer<NiProperty> constructor this build calls (0x42FD00); the property sequence, the jittered colour, the positions, the controller and the constants agree
+// DRAFT: inline set: everything up to the material's AttachProperty agrees; retail expands that site's NiPointer<NiProperty> constructor, which ours calls (0x42FD00: share 50, needs 53: 60 more units left at that site or 2 fewer sites after it, while the fog constructor's NiColor stays out of line at share 46 of 47)
 void Nebula::CreateOverlay( void ) {
 	SetNiObject( new NiNode );
 	overlayNode = new NiNode;
@@ -481,7 +546,7 @@ void Nebula::CreateOverlay( void ) {
 		TGFuzzyClusterInnerGeom *geom = new TGFuzzyClusterInnerGeom( sphere->GetShapeData(), NULL );
 		GlowPass *glow = new GlowPass;
 		glow->unknown14 = true;
-		geom->AddExtraData( glow );
+		geom->PrependExtraData( glow );
 		NiMaterialProperty *material = new NiMaterialProperty;
 		geom->AttachProperty( material );
 
@@ -498,15 +563,13 @@ void Nebula::CreateOverlay( void ) {
 
 		// the texture coordinates: the vertices' x and y under a transform
 		// left at identity
-		float scale = 1.0f;
-		NiMatrix3 rotation;
-		rotation.MakeIdentity();
-		NiPoint3 translation = NiPoint3::ZERO;
+		TextureTransform transform;
+		transform.MakeIdentity();
 		NiGeometryData *data = geom->GetShapeData();
 		NiPoint3 *vertices = data->GetVertices();
 		NiPoint2 *textures = data->GetTextures();
 		for ( unsigned int i = 0; i < geom->GetShapeData()->GetVertexCount(); i++ ) {
-			NiPoint3 mapped = rotation * ( scale * vertices[i] ) + translation;
+			NiPoint3 mapped = transform * vertices[i];
 			textures[i].x = mapped.x;
 			textures[i].y = mapped.y;
 		}
@@ -524,7 +587,6 @@ Nebula::Nebula
 ================
 */
 // FUNCTION: STBC 0x00598180
-// DRAFT: the colour copy: retail stores the three floats straight into the member, this build goes through a pointer to it (lea); the three-float constructor gives the direct stores but copies through the FPU
 Nebula::Nebula( const NiColor &color_, float visibility_, float sensorDensity_, char *textureName_ ) :
 	visibility( visibility_ ),
 	sensorDensity( sensorDensity_ ),
@@ -679,10 +741,9 @@ NiTriShape *Nebula::CreateSphere( float radius, unsigned int subdivisions, bool 
 	NiTriShape *shape = new NiTriShape( numVertices, vertices, NULL, NULL, NULL, numTriangles, triangles );
 	shape->CollapseVertices( 0 );
 
-	NiGeometryData *data = shape->GetShapeData();
-	unsigned short count = data->GetVertexCount();
+	unsigned int count = shape->GetShapeData()->GetVertexCount();
 	NiPoint3 *normals = new NiPoint3[count];
-	memcpy( normals, data->GetVertices(), count * sizeof( NiPoint3 ) );
+	memcpy( normals, shape->GetShapeData()->GetVertices(), count * sizeof( NiPoint3 ) );
 	if ( radius != 1.0f ) {
 		float invRadius = 1.0f / radius;
 		for ( i = 0; i < count; i++ ) {
@@ -694,6 +755,7 @@ NiTriShape *Nebula::CreateSphere( float radius, unsigned int subdivisions, bool 
 		colors[i] = NiColorA( color.r, color.g, color.b, 1.0f );
 	}
 	NiPoint2 *textures = new NiPoint2[count];
+	NiGeometryData *data = shape->GetShapeData();
 	data->SetData( count, data->GetVertices(), normals, colors, textures );
 	return shape;
 }
@@ -832,11 +894,11 @@ void Nebula::AttachToSet( void ) {
 
 /*
 ================
-Nebula::VirtualSlot68
+Nebula::GetFogDistance
 ================
 */
 // FUNCTION: STBC 0x00599260
-float Nebula::VirtualSlot68( NiCamera *camera ) {
+float Nebula::GetFogDistance( NiCamera *camera ) {
 	return visibility;
 }
 
@@ -908,7 +970,7 @@ void TGFuzzyClusterGeom::AllocateColors() {
 
 /*
 ================
-TGFuzzyClusterGeom::VirtualSlot35
+TGFuzzyClusterGeom::OnPreDisplay
 
 While the camera is near the sphere's surface, the vertices near the
 camera fade with their distance from it; the saved colours are put back
@@ -916,7 +978,7 @@ over the data's.
 ================
 */
 // FUNCTION: STBC 0x00599400
-void TGFuzzyClusterGeom::VirtualSlot35( NiCamera *camera ) {
+void TGFuzzyClusterGeom::OnPreDisplay( NiCamera *camera ) {
 	if ( fuzziness == NULL ) {
 		AllocateFuzziness();
 	}
@@ -959,12 +1021,12 @@ void TGFuzzyClusterGeom::VirtualSlot35( NiCamera *camera ) {
 			vertexColors[i].b = colors[i].b;
 		}
 	}
-	TGFuzzyTriShape::VirtualSlot35( camera );
+	TGFuzzyTriShape::OnPreDisplay( camera );
 }
 
 /*
 ================
-TGFuzzyClusterInnerGeom::VirtualSlot35
+TGFuzzyClusterInnerGeom::OnPreDisplay
 
 Sets each vertex's alpha from the nebula's spheres before the base's pass:
 a vertex inside a sphere is opaque, one near its surface fades with the
@@ -973,13 +1035,12 @@ The material's alpha scales the result.
 ================
 */
 // FUNCTION: STBC 0x00599630
-// DRAFT: inline budget: retail destroys NiNode::GetAt's smart pointer temporaries out of line (~NiPointer, 0x401EA0) and expands both NiDynamicCast walks; this build calls NiObject::IsKindOf (0x450530) for one
-void TGFuzzyClusterInnerGeom::VirtualSlot35( NiCamera *camera ) {
+void TGFuzzyClusterInnerGeom::OnPreDisplay( NiCamera *camera ) {
 	NiGeometryData *data = modelData;
 	NiColorA *colors = data->GetColors();
 	NiPoint3 *vertices = data->GetVertices();
-	unsigned int count = data->GetVertexCount();
-	unsigned int i;
+	int count = data->GetVertexCount();
+	int i;
 	if ( clusters != NULL ) {
 		for ( i = 0; i < count; i++ ) {
 			colors[i].a = 0.0f;
@@ -988,14 +1049,19 @@ void TGFuzzyClusterInnerGeom::VirtualSlot35( NiCamera *camera ) {
 		float radius = GetWorldBound().GetRadius();
 		bool inside = false;
 		bool outside = true;
-		for ( unsigned int j = 0; !inside && j < clusters->GetArrayCount(); j++ ) {
+		for ( unsigned int j = 0; j < clusters->GetArrayCount() && !inside; j++ ) {
 			TGFuzzyClusterGeom *sphere = NiDynamicCast( TGFuzzyClusterGeom, clusters->GetAt( j ) );
 			if ( sphere != NULL ) {
 				float sphereRadius = sphere->GetWorldBound().GetRadius();
 				float distance = ( sphere->GetWorldTranslate() - GetWorldTranslate() ).Length();
 				if ( distance < radius + radius + sphereRadius ) {
 					outside = false;
-					if ( distance >= sphereRadius - ( radius + radius ) ) {
+					if ( distance < sphereRadius - ( radius + radius ) ) {
+						for ( i = 0; i < count; i++ ) {
+							colors[i].a = 1.0f;
+						}
+						inside = true;
+					} else {
 						NiPoint3 center = TGModelUtils::WorldToLocalPoint( this, sphere->GetWorldTranslate() );
 						float fade = radius * invScale;
 						float solid = sphereRadius * invScale;
@@ -1010,16 +1076,11 @@ void TGFuzzyClusterInnerGeom::VirtualSlot35( NiCamera *camera ) {
 								}
 							}
 						}
-					} else {
-						for ( i = 0; i < count; i++ ) {
-							colors[i].a = 1.0f;
-						}
-						inside = true;
 					}
 				}
 			}
 		}
-		if ( !inside && !outside ) {
+		if ( !inside && outside != true ) {
 			for ( i = 0; i < count; i++ ) {
 				if ( colors[i].a > 1.0f ) {
 					colors[i].a = 1.0f;
@@ -1037,7 +1098,7 @@ void TGFuzzyClusterInnerGeom::VirtualSlot35( NiCamera *camera ) {
 		}
 		modelData->IncRevisionID();
 	}
-	NiTriShape::VirtualSlot35( camera );
+	NiTriShape::OnPreDisplay( camera );
 }
 
 /*
@@ -1069,7 +1130,6 @@ between the inner and the outer radius, and in over the fade time.
 ================
 */
 // FUNCTION: STBC 0x00599bf0
-// DRAFT: the call set agrees; retail copies outerRadius into a frame temporary before scaling the moved direction, this build multiplies by the static three times
 void TGFuzzyClusterInnerController::Update( float time ) {
 	NiAVObject *object = (NiAVObject *)target;
 	NiNode *parent = object ? object->GetParent() : NULL;
@@ -1123,21 +1183,21 @@ void TGFuzzyClusterInnerController::Update( float time ) {
 
 /*
 ================
-Nebula::WriteToStream
+Nebula::Serialize
 ================
 */
 // FUNCTION: STBC 0x00599fb0
-bool Nebula::WriteToStream( TGStream *stream ) {
-	if ( !ObjectClass::WriteToStream( stream ) ) {
+bool Nebula::Serialize( TGStream *stream ) {
+	if ( !ObjectClass::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteFloat( visibility );
 	stream->WriteFloat( sensorDensity );
-	stream->VirtualSlot17( (long)(NiNode *)overlayNode );
+	stream->WritePointer( (long)(NiNode *)overlayNode );
 	stream->WriteFloat( color.r );
 	stream->WriteFloat( color.g );
 	stream->WriteFloat( color.b );
-	stream->VirtualSlot11( textureName );
+	stream->WriteAllocatedString( textureName );
 	stream->WriteLong( objectIDs.GetSize() );
 	NiTListIterator pos = objectIDs.GetHeadPos();
 	while ( pos ) {
@@ -1150,23 +1210,23 @@ bool Nebula::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-Nebula::ReadFromStream
+Nebula::UnSerialize
 
 The overlay is built again; the saved address of the old one maps to it.
 ================
 */
 // FUNCTION: STBC 0x0059a090
-bool Nebula::ReadFromStream( TGStream *stream ) {
-	if ( !ObjectClass::ReadFromStream( stream ) ) {
+bool Nebula::UnSerialize( TGStream *stream ) {
+	if ( !ObjectClass::UnSerialize( stream ) ) {
 		return false;
 	}
 	visibility = stream->ReadFloat();
 	sensorDensity = stream->ReadFloat();
-	long savedOverlayNode = stream->VirtualSlot16();
+	long savedOverlayNode = stream->ReadPointer();
 	color.r = stream->ReadFloat();
 	color.g = stream->ReadFloat();
 	color.b = stream->ReadFloat();
-	textureName = stream->VirtualSlot10( -1 );
+	textureName = stream->ReadAllocatedString( -1 );
 	int count = stream->ReadLong();
 	for ( int i = 0; i < count; i++ ) {
 		objectIDs.AddTail( stream->ReadID() );
@@ -1176,4 +1236,510 @@ bool Nebula::ReadFromStream( TGStream *stream ) {
 	CreateOverlay();
 	pointerMap.Add( savedOverlayNode, overlayNode );
 	return true;
+}
+
+/*
+================
+MetaNebula::Create
+
+A nebula of the fog colour, the sight distance, the sensor scale, and the
+textures of the spheres seen from inside and from outside.
+================
+*/
+// FUNCTION: STBC 0x0059a250
+MetaNebula *MetaNebula::Create( float r, float g, float b, float visibility, float sensorDensity, char *textureName, char *externalTextureName ) {
+	return new MetaNebula( NiColor( r, g, b ), visibility, sensorDensity, textureName, externalTextureName );
+}
+
+/*
+================
+MetaNebula::CreateExterior
+
+The sensors' distance modifier, and what the nebula shows: the exterior, a
+fuzzy sphere scaled to the visibility, drawn without the depth buffer and
+fog and blended over the scene; and the spheres' own properties, with the
+outside texture when there is one. The overlay's shape learns the node of
+the spheres.
+================
+*/
+// FUNCTION: STBC 0x0059a2c0
+void MetaNebula::CreateExterior( void ) {
+	modifier = new SphereDistanceModifier( sensorDensity );
+
+	{
+		NiPointer<NiTriShape> sphere = CreateSphere( 1.0f, 2, false, color );
+		exterior = new TGFuzzyClusterInnerGeom( sphere->GetShapeData(), (NiNode *)GetNiObject() );
+		// the exterior is read before the scale's sign test: retail loads it ahead of that test's branch, and VC6's scheduler never moves a load above a branch (docs/c2-backend.md), so the original read it here (user's ruling, 2026-11-24)
+		NiAVObject *exteriorObject = exterior;
+		float scale = visibility * 0.8f;
+		exteriorObject->SetScale( scale > 0.0f ? scale : -scale );
+
+		NiPointer<NiZBufferProperty> zBuffer = new NiZBufferProperty;
+		zBuffer->SetZBufferTest( false );
+		zBuffer->SetZBufferWrite( false );
+		exterior->AttachProperty( zBuffer );
+
+		NiPointer<NiVertexColorProperty> vertexColor = new NiVertexColorProperty;
+		vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_EMISSIVE );
+		vertexColor->SetLightingMode( NiVertexColorProperty::LIGHTING_E );
+		exterior->AttachProperty( vertexColor );
+
+		NiPointer<NiFogProperty> fog = new NiFogProperty;
+		fog->SetFog( false );
+		exterior->AttachProperty( fog );
+
+		NiPointer<NiAlphaProperty> alpha = new NiAlphaProperty;
+		alpha->SetAlphaBlending( true );
+		alpha->SetNoSorter( true );
+		alpha->SetSrcBlendMode( NiAlphaProperty::ALPHA_SRCALPHA );
+		alpha->SetDestBlendMode( NiAlphaProperty::ALPHA_INVSRCALPHA );
+		exterior->AttachProperty( alpha );
+
+		exterior->UpdateProperties();
+	}
+
+	if ( externalTextureName != NULL ) {
+		NiPointer<NiTextureProperty> texture = new NiTextureProperty( externalTextureName );
+		niObject->AttachProperty( texture );
+
+		NiPointer<NiTextureModeProperty> textureMode = new NiTextureModeProperty;
+		textureMode->SetFilterMode( NiTextureModeProperty::FILTER_BILERP );
+		textureMode->SetClampMode( NiTextureModeProperty::WRAP_S_WRAP_T );
+		textureMode->SetApplyMode( NiTextureModeProperty::APPLY_MODULATE );
+		niObject->AttachProperty( textureMode );
+	}
+
+	NiPointer<NiVertexColorProperty> vertexColor = new NiVertexColorProperty;
+	vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_AMB_DIFF );
+	vertexColor->SetLightingMode( NiVertexColorProperty::LIGHTING_E_A_D );
+	niObject->AttachProperty( vertexColor );
+
+	NiMaterialProperty *material = new NiMaterialProperty;
+	material->SetAmbientColor( NiColor::WHITE );
+	niObject->AttachProperty( material );
+
+	NiPointer<NiAlphaProperty> alpha = new NiAlphaProperty;
+	alpha->SetAlphaBlending( true );
+	alpha->SetSrcBlendMode( NiAlphaProperty::ALPHA_SRCALPHA );
+	alpha->SetDestBlendMode( NiAlphaProperty::ALPHA_INVSRCALPHA );
+	niObject->AttachProperty( alpha );
+
+	NiPointer<NiZBufferProperty> zBuffer = new NiZBufferProperty;
+	zBuffer->SetZBufferTest( true );
+	zBuffer->SetZBufferWrite( false );
+	niObject->AttachProperty( zBuffer );
+
+	niObject->UpdateProperties();
+	innerGeom->SetClusters( (NiNode *)GetNiObject() );
+}
+
+/*
+================
+MetaNebula::MetaNebula
+================
+*/
+// FUNCTION: STBC 0x0059aa80
+MetaNebula::MetaNebula( const NiColor &color_, float visibility_, float sensorDensity_, char *textureName_, char *externalTextureName_ ) :
+	Nebula( color_, visibility_, sensorDensity_, textureName_ ),
+	spheres( 2 ) {
+	if ( externalTextureName_ != NULL ) {
+		externalTextureName = new char[strlen( externalTextureName_ ) + 1];
+		strcpy( externalTextureName, externalTextureName_ );
+	} else {
+		externalTextureName = NULL;
+	}
+	CreateExterior();
+}
+
+/*
+================
+MetaNebula::~MetaNebula
+================
+*/
+// FUNCTION: STBC 0x0059ab80
+MetaNebula::~MetaNebula( void ) {
+	NiTListIterator pos = spheres.GetHeadPos();
+	while ( pos ) {
+		delete spheres.GetNext( pos );
+	}
+	spheres.RemoveAll();
+	delete [] externalTextureName;
+}
+
+/*
+================
+MetaNebula::GetEntryPoint
+
+Where a line from start to end first comes into a sphere: the start when
+it is inside one.
+================
+*/
+// FUNCTION: STBC 0x0059acb0
+bool MetaNebula::GetEntryPoint( NiPoint3 *start, NiPoint3 *end, NiPoint3 *entry ) {
+	float nearest = NI_INFINITY;
+	bool found = false;
+	NiNode *clusters = (NiNode *)(NiAVObject *)niObject;
+	for ( unsigned int i = 0; i < clusters->GetArrayCount(); i++ ) {
+		TGFuzzyClusterGeom *geom = NiDynamicCast( TGFuzzyClusterGeom, clusters->GetAt( i ) );
+		if ( geom != NULL ) {
+			NiPoint3 center = geom->GetWorldTranslate();
+			float radius = geom->GetWorldBound().GetRadius();
+			if ( ( *start - center ).SqrLength() <= radius * radius ) {
+				*entry = *start;
+				return true;
+			}
+			NiPoint3 hit1;
+			NiPoint3 hit2;
+			NiPoint3 direction = *end - *start;
+			if ( Unknown4570D0( *start, direction, center, radius, &hit1, &hit2 ) ) {
+				found = true;
+				float distance = ( *start - hit1 ).SqrLength();
+				if ( distance < nearest ) {
+					nearest = distance;
+					*entry = hit1;
+				}
+			}
+		}
+	}
+	return found;
+}
+
+/*
+================
+MetaNebula::AttachToSet
+
+Gives the set the overlay, the sensors' distance modifier and the spheres
+seen from outside.
+================
+*/
+// FUNCTION: STBC 0x0059ae80
+void MetaNebula::AttachToSet( void ) {
+	containingSet->GetForegroundRoot()->AttachChild( overlayNode, false );
+	containingSet->GetForegroundRoot()->Update( 0.0f );
+	containingSet->GetForegroundRoot()->UpdateProperties();
+	containingSet->AddDistanceModifier( modifier );
+	containingSet->GetBackdropRoot()->AttachChild( exterior, false );
+}
+
+/*
+================
+MetaNebula::GetFogDistance
+
+How far the camera sees: the nebula's sight distance inside a sphere,
+farther when it only looks into one. Sets the fog of the set to match.
+================
+*/
+// FUNCTION: STBC 0x0059aef0
+float MetaNebula::GetFogDistance( NiCamera *camera ) {
+	float fogDistance = NI_INFINITY;
+	bool inside = false;
+	NiNode *clusters = (NiNode *)(NiAVObject *)niObject;
+	NiPoint3 ahead = camera->GetWorldTranslate() + visibility * camera->GetWorldDirection();
+	for ( unsigned int i = 0; i < clusters->GetArrayCount() && fogDistance > visibility; i++ ) {
+		TGFuzzyClusterGeom *geom = NiDynamicCast( TGFuzzyClusterGeom, clusters->GetAt( i ) );
+		if ( geom != NULL ) {
+			float radius = geom->GetWorldBound().GetRadius();
+			float aheadDistance = ( geom->GetWorldTranslate() - ahead ).Length();
+			float distance = ( geom->GetWorldTranslate() - camera->GetWorldTranslate() ).Length();
+			if ( distance < radius ) {
+				if ( aheadDistance < radius ) {
+					fogDistance = visibility;
+				} else {
+					float fraction = 1.0f - ( aheadDistance - radius ) / visibility;
+					fogDistance = ( 1.0f - fraction ) * fogDistance + fraction * visibility;
+				}
+				inside = true;
+			} else if ( aheadDistance < radius ) {
+				float fraction = ( radius - aheadDistance ) / visibility;
+				fogDistance = ( 1.0f - fraction ) * fogDistance + fraction * visibility;
+				inside = true;
+			}
+		}
+	}
+	if ( inside ) {
+		containingSet->SetFog( true );
+		NiColor fogColor( color * ( visibility / fogDistance ) );
+		containingSet->SetFogColor( &fogColor );
+	} else {
+		containingSet->SetFog( false );
+		containingSet->SetFogColor( (NiColor *)&NiColor::BLACK );
+	}
+	return fogDistance;
+}
+
+/*
+================
+MetaNebula::GetDistanceToBound
+
+The distance from the sphere to the nearest sphere of the nebula; 0 when
+they meet.
+================
+*/
+// FUNCTION: STBC 0x0059b170
+float MetaNebula::GetDistanceToBound( NiBound *bound ) {
+	float nearest = NI_INFINITY;
+	NiTListIterator pos = spheres.GetHeadPos();
+	while ( pos && nearest > 0.0f ) {
+		DistanceSphere *sphere = spheres.GetNext( pos );
+		NiPoint3 offset = bound->GetCenter() - sphere->center;
+		float range = bound->GetRadius() + sphere->radius;
+		float distance = offset.SqrLength() - range * range;
+		if ( nearest > distance ) {
+			nearest = distance;
+		}
+	}
+	if ( nearest > 0.0f ) {
+		return sqrtf( nearest );
+	}
+	return 0.0f;
+}
+
+/*
+================
+MetaNebula::GetDistanceToPoint
+
+The distance from the point to the nearest sphere of the nebula; 0 inside
+one.
+================
+*/
+// FUNCTION: STBC 0x0059b220
+float MetaNebula::GetDistanceToPoint( NiPoint3 *point ) {
+	float nearest = NI_INFINITY;
+	NiTListIterator pos = spheres.GetHeadPos();
+	while ( pos && nearest > 0.0f ) {
+		DistanceSphere *sphere = spheres.GetNext( pos );
+		NiPoint3 offset = *point - sphere->center;
+		float distance = offset.SqrLength() - sphere->radius * sphere->radius;
+		if ( nearest > distance ) {
+			nearest = distance;
+		}
+	}
+	if ( nearest > 0.0f ) {
+		return sqrtf( nearest );
+	}
+	return 0.0f;
+}
+
+/*
+================
+MetaNebula::CanSee
+
+Adds up the parts of the way from start to end that lie inside the
+spheres: the points see each other while that is no more than the sight
+distance.
+================
+*/
+// FUNCTION: STBC 0x0059b2d0
+// DRAFT: retail calls NiPoint3's three-float constructor out of line for the direction, both end differences and the whole way, with an out-of-line operator= and Length in the last branch; this build expands them all
+bool MetaNebula::CanSee( NiPoint3 *end, NiPoint3 *start ) {
+	NiPoint3 direction = *end - *start;
+	float length = 0.0f;
+	NiTListIterator pos = spheres.GetHeadPos();
+	while ( pos && length < visibility ) {
+		DistanceSphere *sphere = spheres.GetNext( pos );
+		NiPoint3 hit1;
+		NiPoint3 hit2;
+		NiPoint3 inside;
+		int hits = Unknown4570D0( *start, direction, sphere->center, sphere->radius, &hit1, &hit2 );
+		if ( hits > 0 ) {
+			if ( hits == 2 ) {
+				inside = hit2 - hit1;
+			} else {
+				inside = *end - hit1;
+			}
+			length += inside.Length();
+		} else {
+			NiPoint3 toStart = sphere->center - *start;
+			NiPoint3 toEnd = sphere->center - *end;
+			float radiusSqr = sphere->radius * sphere->radius;
+			if ( toStart.SqrLength() < radiusSqr && toEnd.SqrLength() < radiusSqr ) {
+				inside = *end - *start;
+				length += inside.Length();
+			}
+		}
+	}
+	return length <= visibility;
+}
+
+/*
+================
+MetaNebula::AddSphere
+
+Shows a white sphere of the radius at the centre, its texture turned a
+random way about a random axis, fading as the camera comes within a fifth
+of the visibility of its surface, and records the sphere for the distance
+modifier and for the nebula.
+================
+*/
+// FUNCTION: STBC 0x0059b520
+// DRAFT: complete, frame as retail's; retail calls the transform's vertex scaling (NiPoint3::operator*, 0x41CBD0) out of line where ours expands it (share 84, needs under 60: inlinewant asks 248 more units spent before the axis), and keeps this in ebp
+void MetaNebula::AddSphere( NiPoint3 *center, float radius ) {
+	NiPointer<NiTriShape> shape = CreateSphere( 1.0f, 2, true, NiColor::WHITE );
+	TGFuzzyClusterGeom *geom = new TGFuzzyClusterGeom( shape );
+	geom->AllocateFuzziness();
+	if ( radius > 0.0f ) {
+		geom->SetScale( radius );
+	} else {
+		geom->SetScale( -radius );
+	}
+	geom->SetTranslate( *center );
+
+	NiPoint3 axis( NiSymmetricRandom(), NiSymmetricRandom(), NiSymmetricRandom() );
+	axis.Unitize();
+	TextureTransform transform;
+	transform.scale = 1.0f;
+	transform.rotation.MakeRotation( rand() * NI_PI * ( 1.0f / RAND_MAX ), axis );
+	transform.translation = NiPoint3::ZERO;
+	NiPoint3 *vertices = geom->GetShapeData()->GetVertices();
+	NiPoint2 *textures = geom->GetShapeData()->GetTextures();
+	for ( unsigned int i = 0; i < geom->GetShapeData()->GetVertexCount(); i++ ) {
+		NiPoint3 texture = transform * vertices[i];
+		textures[i].x = texture.x;
+		textures[i].y = texture.y;
+	}
+	geom->SetFadeDistance( visibility * 0.8f );
+
+	NiNode *clusters = (NiNode *)(NiAVObject *)niObject;
+	clusters->AttachChild( geom, false );
+	geom->UpdateEffects();
+	geom->UpdateProperties();
+	geom->Update( 0.0f );
+
+	DistanceSphere *sphere = new DistanceSphere;
+	sphere->radius = radius;
+	sphere->center = *center;
+	modifier->AddSphere( sphere );
+
+	sphere = new DistanceSphere;
+	sphere->radius = radius;
+	sphere->center = *center;
+	spheres.AddTail( sphere );
+}
+
+/*
+================
+MetaNebula::AddNebulaSphere
+
+Adds a sphere at the world position.
+================
+*/
+// FUNCTION: STBC 0x0059b920
+void MetaNebula::AddNebulaSphere( float x, float y, float z, float radius ) {
+	NiPoint3 center( x, y, z );
+	AddSphere( &center, radius );
+}
+
+/*
+================
+MetaNebula::IsObjectInside
+
+Whether the object's bound reaches into one of the spheres.
+================
+*/
+// FUNCTION: STBC 0x0059b950
+bool MetaNebula::IsObjectInside( ObjectClass *object ) {
+	if ( !Nebula::IsObjectInside( object ) ) {
+		return false;
+	}
+	NiPoint3 location = object->GetWorldLocation();
+	NiNode *clusters = (NiNode *)(NiAVObject *)niObject;
+	for ( unsigned int i = 0; i < clusters->GetArrayCount(); i++ ) {
+		TGFuzzyClusterGeom *geom = NiDynamicCast( TGFuzzyClusterGeom, clusters->GetAt( i ) );
+		if ( geom != NULL ) {
+			float radius = geom->GetWorldBound().GetRadius();
+			float range = object->GetWorldBound().GetRadius() + radius;
+			if ( ( location - geom->GetWorldTranslate() ).SqrLength() <= range * range ) {
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+/*
+================
+MetaNebula::Serialize
+================
+*/
+// FUNCTION: STBC 0x0059ba80
+bool MetaNebula::Serialize( TGStream *stream ) {
+	if ( !Nebula::Serialize( stream ) ) {
+		return false;
+	}
+	stream->WriteAllocatedString( externalTextureName );
+	stream->WritePointer( (long)(NiAVObject *)exterior );
+	stream->WriteInt( spheres.GetSize() );
+	NiTListIterator pos = spheres.GetHeadPos();
+	while ( pos ) {
+		DistanceSphere *sphere = spheres.GetNext( pos );
+		stream->WriteFloat( sphere->center.x );
+		stream->WriteFloat( sphere->center.y );
+		stream->WriteFloat( sphere->center.z );
+		stream->WriteFloat( sphere->radius );
+	}
+	return true;
+}
+
+/*
+================
+MetaNebula::UnSerialize
+
+The exterior is built again, and the spheres added as they were.
+================
+*/
+// FUNCTION: STBC 0x0059bb10
+bool MetaNebula::UnSerialize( TGStream *stream ) {
+	if ( !Nebula::UnSerialize( stream ) ) {
+		return false;
+	}
+	externalTextureName = stream->ReadAllocatedString( -1 );
+	CreateExterior();
+	long savedExterior = stream->ReadPointer();
+	pointerMap.Add( savedExterior, exterior );
+	int count = stream->ReadInt();
+	for ( int i = 0; i < count; i++ ) {
+		NiPoint3 center;
+		center.x = stream->ReadFloat();
+		center.y = stream->ReadFloat();
+		center.z = stream->ReadFloat();
+		float radius = stream->ReadFloat();
+		AddSphere( &center, radius );
+	}
+	return true;
+}
+
+/*
+================
+MetaNebula_GetNebulaSpheres
+
+The Python method MetaNebula.GetNebulaSpheres: a tuple of ( centre, radius )
+pairs, the centre a new TGPoint3 the script owns.
+================
+*/
+// FUNCTION: STBC 0x0059bc60
+PyObject *MetaNebula_GetNebulaSpheres( PyObject *self, PyObject *args ) {
+	PyObject *instance = PyTuple_GetItem( args, 0 );
+	if ( instance == NULL ) {
+		return NULL;
+	}
+	MetaNebula *nebula = NULL;
+	PyEmbed::GetTypedObjectPointer( instance, (void **)&nebula, "MetaNebula" );
+	if ( nebula == NULL ) {
+		return NULL;
+	}
+	NiTList<DistanceSphere *> *spheres = nebula->GetSpheres();
+	PyObject *tuple = PyTuple_New( spheres->GetSize() );
+	int index = 0;
+	NiTListIterator pos = spheres->GetHeadPos();
+	while ( pos ) {
+		DistanceSphere *sphere = spheres->GetNext( pos );
+		PyObject *center = PyEmbed::NewShadowInstance( new NiPoint3( sphere->center ), "TGPoint3" );
+		PyEmbed::SetAttribute( center, "thisown", "i", 1 );
+		PyObject *radius = PyFloat_FromDouble( sphere->radius );
+		PyObject *pair = PyTuple_New( 2 );
+		PyTuple_SetItem( pair, 0, center );
+		PyTuple_SetItem( pair, 1, radius );
+		PyTuple_SetItem( tuple, index++, pair );
+	}
+	return tuple;
 }

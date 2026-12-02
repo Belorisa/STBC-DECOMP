@@ -47,7 +47,7 @@ class TGSequence;
 #define IDENTIFICATION_TIME		4.0f
 
 // GetObjType's value for a SensorSubsystem.
-#define SENSORSUBSYSTEM_TYPE		0x8023
+#define CT_SENSOR_SUBSYSTEM		0x8023
 
 // What the player's sensors report, as the SWIG constants of the App
 // module give them.
@@ -126,8 +126,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -199,7 +199,7 @@ SensorSubsystem::IsTypeOf
 */
 // FUNCTION: STBC 0x00566d80
 inline bool SensorSubsystem::IsTypeOf( int type ) {
-	if ( type == SENSORSUBSYSTEM_TYPE ) {
+	if ( type == CT_SENSOR_SUBSYSTEM ) {
 		return true;
 	}
 	return PoweredSubsystem::IsTypeOf( type );

@@ -36,7 +36,7 @@ class TGSequence;
 class TGString;
 
 // GetObjType's value for a TGAction.
-#define TGACTION_TYPE			0x701
+#define CT_TG_ACTION			0x701
 
 // startTime of an action that is not playing.
 #define ACTION_NOT_PLAYING		-1.0f
@@ -51,8 +51,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -101,7 +101,7 @@ protected:
 
 	int				numCompletedEvents : 15;	// 0x08
 	bool			skippable : 1;				// 0x0C TGActionManager::SkipEvents skips the action
-	TGEvent **		completedEvents;			// 0x10 sent when the action ends; IDs between ReadFromStream and FixUpPointers
+	TGEvent **		completedEvents;			// 0x10 sent when the action ends; IDs between UnSerialize and FixUpPointers
 	TGSequence *	sequence;					// 0x14 the sequence that plays the action, if any
 	float			startTime;					// 0x18 the clock when Play started it; ACTION_NOT_PLAYING
 	bool			useRealTime;				// 0x1C real time rather than game time
@@ -115,7 +115,7 @@ TGAction::IsTypeOf
 */
 // FUNCTION: STBC 0x006fe630
 inline bool TGAction::IsTypeOf( int type ) {
-	if ( type == TGACTION_TYPE ) {
+	if ( type == CT_TG_ACTION ) {
 		return true;
 	}
 	return TGObject::IsTypeOf( type );

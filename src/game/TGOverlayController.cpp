@@ -28,8 +28,8 @@
 // FUNCTION: STBC 0x004586e0 _$E106
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00458790 _$E21
-// FUNCTION: STBC 0x004587a0 _$E20
+// FUNCTION: STBC 0x00458790 _$E28
+// FUNCTION: STBC 0x004587a0 _$E27
 // FUNCTION: STBC 0x004587b0 _$E36
 // FUNCTION: STBC 0x004587c0 _$E35
 // FUNCTION: STBC 0x004587d0 _$E49
@@ -54,11 +54,11 @@ const NiRTTI TGOverlayController::rtti( "TGOverlayController", &NiObject::rtti )
 
 /*
 ================
-TGOverlayImage::TGOverlayImage
+TGImageOverlay::TGImageOverlay
 ================
 */
 // FUNCTION: STBC 0x004575a0
-TGOverlayImage::TGOverlayImage() {
+TGImageOverlay::TGImageOverlay() {
 	pixelStride = 0;
 	runCount = 0;
 	runs = NULL;
@@ -67,24 +67,24 @@ TGOverlayImage::TGOverlayImage() {
 
 /*
 ================
-TGOverlayImage::~TGOverlayImage
+TGImageOverlay::~TGImageOverlay
 ================
 */
 // FUNCTION: STBC 0x004575e0
-TGOverlayImage::~TGOverlayImage() {
+TGImageOverlay::~TGImageOverlay() {
 	delete [] runs;
 	delete [] pixels;
 }
 
 /*
 ================
-TGOverlayImage::Apply
+TGImageOverlay::Apply
 
 Copies each run's packed pixels to its place in the image.
 ================
 */
 // FUNCTION: STBC 0x00457610
-void TGOverlayImage::Apply( NiRawImageData *dest ) {
+void TGImageOverlay::Apply( NiRawImageData *dest ) {
 	for ( unsigned int i = 0; i < runCount; i++ ) {
 		memcpy( dest->GetPixels() + runs[i].destStart * pixelStride, pixels + runs[i].sourceStart * pixelStride,
 			runs[i].length * pixelStride );
@@ -93,7 +93,7 @@ void TGOverlayImage::Apply( NiRawImageData *dest ) {
 
 /*
 ================
-TGOverlayImage::Build
+TGImageOverlay::Build
 
 Walks both images pixel by pixel and collects the runs of pixels that
 differ (at most 0xFFFF pixels a run), then packs those pixels of overlay
@@ -101,11 +101,11 @@ one run after another.
 ================
 */
 // FUNCTION: STBC 0x00457680
-// DRAFT: the call set agrees (NewItem expanded, NiTListBlock's constructor out of line); the first loop's run stores, the GetNext walk's register picks and the list's destructor tail differ
-void TGOverlayImage::Build( NiRawImageData *base, NiRawImageData *overlay ) {
+// DRAFT: the call set agrees (AllocNode expanded, NiTList::Block's constructor out of line); the first loop's run stores, the GetNext walk's register picks and the list's destructor tail differ
+void TGImageOverlay::Build( NiRawImageData *base, NiRawImageData *overlay ) {
 	unsigned int stride = base->GetPixelStride();
 	pixelStride = stride;
-	NiTList<TGOverlayRun> runList( 2 );
+	NiTList<RLEData> runList( 2 );
 	unsigned int pixelCount = base->GetWidth() * base->GetHeight();
 	unsigned char *basePixel = base->GetPixels();
 	unsigned char *overlayPixel = overlay->GetPixels();
@@ -114,7 +114,7 @@ void TGOverlayImage::Build( NiRawImageData *base, NiRawImageData *overlay ) {
 	unsigned int i = 0;
 	do {
 		if ( memcmp( basePixel, overlayPixel, stride ) != 0 ) {
-			TGOverlayRun run;
+			RLEData run;
 			run.destStart = (unsigned short)i;
 			unsigned int length = 0;
 			do {
@@ -138,11 +138,11 @@ void TGOverlayImage::Build( NiRawImageData *base, NiRawImageData *overlay ) {
 	if ( packedCount > 0 ) {
 		pixels = new unsigned char[packedCount * stride];
 		runCount = runList.GetSize();
-		runs = new TGOverlayRun[runCount];
+		runs = (RLEData *)new unsigned char[runCount * sizeof( RLEData )];
 		NiTListIterator pos = runList.GetHeadPos();
 		unsigned int index = 0;
 		while ( pos != NULL ) {
-			TGOverlayRun run = runList.GetNext( pos );
+			RLEData run = runList.GetNext( pos );
 			runs[index] = run;
 			index++;
 			memcpy( pixels + run.sourceStart * stride, overlayPixels + run.destStart * stride, run.length * stride );
@@ -171,7 +171,7 @@ TGOverlayController::~TGOverlayController() {
 	NiTMapIterator pos = overlays.GetFirstPos();
 	while ( pos != NULL ) {
 		const char *name;
-		NiPointer<TGOverlayImage> overlay;
+		NiPointer<TGImageOverlay> overlay;
 		overlays.GetNext( pos, name, overlay );
 		overlay = NULL;
 	}
@@ -179,7 +179,7 @@ TGOverlayController::~TGOverlayController() {
 
 /*
 ================
-TGOverlayController::SetImage
+TGOverlayController::AttachTargetImage
 
 An image without pixels of its own is read again from its file into a new
 image.
@@ -187,7 +187,7 @@ image.
 */
 // FUNCTION: STBC 0x00457b90
 // DRAFT: same blocks; retail lays the Create call and the image assignment out after the image path and jumps back from the file path, and releases raw out of line on the image path's read failure only
-NiImage *TGOverlayController::SetImage( NiImage *newImage, char *file ) {
+NiImage *TGOverlayController::AttachTargetImage( NiImage *newImage, char *file ) {
 	if ( newImage == NULL && file == NULL ) {
 		return NULL;
 	}
@@ -200,7 +200,7 @@ NiImage *TGOverlayController::SetImage( NiImage *newImage, char *file ) {
 				return NULL;
 			}
 			raw = new NiRawImageData;
-			if ( NiReadImageFile( newImage->GetURL(), raw ) ) {
+			if ( NiImageFilter::ReadImageFile( newImage->GetURL(), raw ) ) {
 				newImage = NiImage::Create( raw, 0, NiImage::TEX_DEFAULT, 2 );
 			} else {
 				return NULL;
@@ -208,7 +208,7 @@ NiImage *TGOverlayController::SetImage( NiImage *newImage, char *file ) {
 		}
 	} else {
 		raw = new NiRawImageData;
-		if ( !NiReadImageFile( file, raw ) ) {
+		if ( !NiImageFilter::ReadImageFile( file, raw ) ) {
 			return NULL;
 		}
 		newImage = NiImage::Create( raw, 0, NiImage::TEX_DEFAULT, 2 );
@@ -222,21 +222,21 @@ NiImage *TGOverlayController::SetImage( NiImage *newImage, char *file ) {
 
 /*
 ================
-TGOverlayController::AddImage
+TGOverlayController::AddOverlay
 ================
 */
 // FUNCTION: STBC 0x00457e10
-TGOverlayImage *TGOverlayController::AddImage( char *name, char *file ) {
+TGImageOverlay *TGOverlayController::AddOverlay( const char *name, const char *file ) {
 	if ( baseImage == NULL ) {
 		return NULL;
 	}
 
 	NiPointer<NiRawImageData> raw = new NiRawImageData;
-	if ( !NiReadImageFile( file, raw ) ) {
+	if ( !NiImageFilter::ReadImageFile( file, raw ) ) {
 		return NULL;
 	}
 
-	NiPointer<TGOverlayImage> overlay = new TGOverlayImage;
+	NiPointer<TGImageOverlay> overlay = new TGImageOverlay;
 	overlay->Build( baseImage, raw );
 	overlays.SetAt( name, overlay );
 	return overlay;
@@ -244,23 +244,23 @@ TGOverlayImage *TGOverlayController::AddImage( char *name, char *file ) {
 
 /*
 ================
-TGOverlayController::ResetImage
+TGOverlayController::BeginOverlay
 ================
 */
 // FUNCTION: STBC 0x00457f80
-void TGOverlayController::ResetImage() {
+void TGOverlayController::BeginOverlay() {
 	image->GetRawImageData()->Copy( baseImage );
-	image->unknown20++;
+	image->changeCount++;
 }
 
 /*
 ================
-TGOverlayController::ShowOverlay
+TGOverlayController::ApplyOverlay
 ================
 */
 // FUNCTION: STBC 0x00457fa0
-void TGOverlayController::ShowOverlay( const char *name ) {
-	NiPointer<TGOverlayImage> overlay;
+void TGOverlayController::ApplyOverlay( const char *name ) {
+	NiPointer<TGImageOverlay> overlay;
 	if ( overlays.GetAt( name, overlay ) ) {
 		overlay->Apply( image->GetRawImageData() );
 	}
@@ -268,10 +268,10 @@ void TGOverlayController::ShowOverlay( const char *name ) {
 
 /*
 ================
-TGOverlayController::UpdateImage
+TGOverlayController::EndOverlay
 ================
 */
 // FUNCTION: STBC 0x00458060
-bool TGOverlayController::UpdateImage() {
-	return image->VirtualSlot12();
+void TGOverlayController::EndOverlay() {
+	image->ReloadFromSource();
 }

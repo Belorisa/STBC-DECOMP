@@ -1,55 +1,9 @@
 # Star Trek: Bridge Commander — matching decompilation
 
-C/C++ source for **Star Trek: Bridge Commander** (`stbc.exe`, patch 1.1, 2002) that, built with the original
-compiler and flags, reproduces the retail executable's code byte for byte, function by function. The aim is source
-a reader can understand; matching bytes are the proof that it is faithful.
-
-This repository contains no part of the game. You need your own copy to build or verify anything, and the
-project is not affiliated with the game's authors or rights holders: read [NOTICE.md](NOTICE.md) first.
-What the contributors wrote is in the public domain under CC0 ([LICENSE.md](LICENSE.md)).
-
-## Status
-
-About 84% of the executable's code is written and verified; the table under "Progress" has the numbers this tree
-builds. The statically linked Microsoft runtime (about 2% of the code) is matched too, but its source is
-Microsoft's and is kept out of this repository, so those rows read 0 here. What is left is mostly large
-functions that are written but differ from retail in register choices, frame layout or instruction order.
-
-## What you need
-
-- **The game**, patch 1.1. The reference is the GOG release's `stbc.exe` (hash below), copied to `orig/stbc.exe`.
-- **Microsoft Visual C++ 6.0 with Service Pack 5**, as a portable copy under `tools/vc6/` ("Toolchain status"
-  below says exactly which files). Windows only.
-- **Python 3.10 or later** and `pip install -r requirements.txt` for the tools.
-- **Ghidra** with the GhidraMCP plugin, optional, for analysis: analyse your own `stbc.exe`, then run
-  `tools/ghidra/ApplyStbcAll.java` to load this tree's names and types into it.
-
-The compiler folder holds more than one VC6 build, because retail's objects come from several: SP5 for almost
-everything, and under `tools/vc6/_sp4`, `_pp` (the Processor Pack back end, four NetImmerse sound units) and
-`_rtm_backup` the others. `docs/toolchain.md`, "Compilers and flags", says which files each needs.
-
-Optional evidence that some report tools read, each from a path you can set (`docs/evidence.md` describes them):
-the game's demo, the Bridge Commander SDK 1.1 and its tools, the 1.0 retail executable. None is needed to build,
-compare or match.
-
-## Build and verify
-
-    python tools/decomp.py build      compile every unit, compare every annotated function with retail
-    python tools/decomp.py gate       the proof: every matching function spliced into a copy of retail
-                                      must give back the retail hash
-    python tools/decomp.py diff <function or address>     side by side with retail
-
-Nothing is linked into a playable executable: each unit is compiled on its own and each function compared.
-
-## Contributing
-
-`AGENTS.md` is the project guide: the commands, the statuses, what counts as a match and what does not.
-`docs/rulings.md` holds the decisions made so far, `docs/levers/` what was learned about the compiler, and
-`cards/` each open function's history. `python tools/openwork.py triage` lists what is open. The project is run
-with Claude and the skills in `.claude/skills/`, but nothing depends on that: a function counts when the gate
-says its bytes are retail's and the rule checker passes it, however it was written.
-
-Please do not submit game files, the compiler, Microsoft's runtime source or any engine SDK file.
+Goal: readable C/C++ source of the retail `stbc.exe` and a working game built from it. The measure is the byte
+gate: built with the original compiler and flags, each function reproduces retail's bytes; on top of it, the
+source is checked for behaviour against retail and linked into a runnable game. Method: the skills in `.claude/skills/` (from
+https://github.com/lemiur/Game-Decompilation-Skill-For-Claude). Start a session here and run `/orchestrator`.
 
 ## Game files
 
@@ -97,18 +51,22 @@ Counted by `python tools/decomp.py gate` (see `AGENTS.md`).
 | module | matched under the rules | bytes matched | MATCH-PENDING |
 |---|---|---|---|
 | Python 1.5.2 | 1490 | 1490 | 0 |
-| SWIG `App` wrappers (`game/AppWrap`) | 5575 | 5575 | 0 |
-| Totally Games framework (`src/game`, other units) | 10701 | 10724 | 23 |
-| MSVC6 C runtime (LIBCMT and LIBCPMT C members; not in this tree) | 0 | 0 | 0 |
-| MSVC6 C++ runtime (LIBCPMT and LIBCMT C++ members; not in this tree) | 0 | 0 | 0 |
-| NetImmerse 3.1 | 3588 | 3588 | 0 |
+| SWIG `App` wrappers (`game/AppWrap`) | 5576 | 5576 | 0 |
+| Totally Games framework (`src/game`, other units) | 10824 | 10862 | 38 |
+| MSVC6 C runtime (LIBCMT and LIBCPMT C members, `src/crt`) | 492 | 492 | 0 |
+| MSVC6 C++ runtime (LIBCPMT and LIBCMT C++ members, `src/cpprt`) | 214 | 214 | 0 |
+| NetImmerse 3.1 | 3625 | 3627 | 2 |
 | GameSpy SDK (`src/gamespy`) | 134 | 134 | 0 |
-| **total** | **21488** | **21511** | **23** |
+| **total** | **22355** | **22395** | **40** |
 
-`.text` built from source: 3,909,419 of 4,745,714 bytes (82.378%).
-Compiler-generated static initialisers (`_$E`), counted apart: 59,992 of 59,996 matched, 4 MATCH-PENDING.
-MATCH-PENDING functions (exact bytes, held back by a [match] rule) are listed in `config/exceptions.md`.
-ORIGINAL-ASM (listed apart, not counted): the 53 MASM objects of the CRT.
+`.text` built from source: 4,078,498 of 4,745,714 bytes (85.941%) under the rules; bytes matched: 4,100,557 (86.405%).
+Compiler-generated static initialisers (`_$E`), counted apart: 60,251 of 60,255 matched, 4 MATCH-PENDING.
+Open work: 503 functions not yet exact, 40 MATCH-PENDING, 13 that don't compile or resolve.
+MATCH-PENDING functions (exact bytes, held back by a [match] rule) are listed in `config/exceptions.md`; what is
+open, by class and wall, is `python tools/openwork.py phases` and `triage`, the placeholder names still to give
+`python tools/names.py --summary`, and the playtest sightings `docs/issues/README.md`.
+ORIGINAL-ASM (listed apart, not counted): the 53 MASM objects of the CRT, and the annotated functions written with
+inline `__asm` or as naked functions (compared and spliced by the gate, not counted).
 
 ## Toolchain status
 
@@ -126,8 +84,8 @@ ORIGINAL-ASM (listed apart, not counted): the 53 MASM objects of the CRT.
       - Not covered yet: 4 objects in the Rich header are prod 49, build 9044. `sp598ent.inf` lists a `vcpp.dll`
         13.0.9044 build of `c2.dll`, which is likely the Processor Pack. Only needed if those 4 units are targeted.
 - [x] MSVC 6.0 SP4 compiler in `tools/vc6/_sp4/BIN` (not committed), for the Rich header's build-8799 objects.
-      - Source: the Visual Studio 6.0 Service Pack 4 disc (X05-86594), read from a raw CD image
-        (2448-byte sectors) converted to ISO.
+      - Source: Internet Archive item `X05-86594`, `2000-08_X05-86594_X05-86829_vs6sp4.7z` (MD5
+        `aa8654befa6a002947fc180b1bbaf59f`), a raw CD image (`vs6sp4.mdf`, 2448-byte sectors) converted to ISO.
       - From its `enu` tree, as `sp498ent.inf` installs them: `vc98\bin\cl.exe` (12.00.8804), `c1.dll` and
         `c1xx.dll` (12.0.8867), and `os\system\msvcep.dll` as `C2.DLL` (12.0.8799, the Enterprise optimizer).
         Verified: C++ objects are stamped `@comp.id` prod 11, build 8799.

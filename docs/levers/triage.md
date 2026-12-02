@@ -23,7 +23,7 @@ last. Read `README.md` for how lever entries are written; this file has no lever
    (the EH frame tells). [data.md, SWIG wrappers](data.md#constants-data-and-referents-swig-wrappers);
    [class-model.md, types](class-model.md#the-class-model-types-from-the-code).
 4. **The lineage body and missing class levels:** the Gamebryo 1.1.2 `.INL`/header body of every inline the function
-   expands, a setter that calls `IncRevisionID()`/`SetChanged()`, a load-record level the CreateObject needs.
+   expands, a setter that calls `IncRevisionID()`/`SetChanged()`, a load-record level the CreateFromStream needs.
    [lineage.md](lineage.md#gamebryo-lineage-source-112-sdk-headers-122-source); the load-record entry in
    [inline.md, the inline budget](inline.md#the-inline-budget).
 5. **Unit order and unit boundaries:** what precedes the function in retail's unit decides dropped EH states and
@@ -72,7 +72,7 @@ last. Read `README.md` for how lever entries are written; this file has no lever
    [data.md, float constants](data.md#constants-data-and-referents-float-and-integer-constants)).
 5. The identity of a local: a reused local, a reciprocal in place, a repeated expression
    ([x87.md, which local holds a value](x87.md#x87-operand-order-which-local-holds-a-value)).
-6. **Stop and park** on an x-only flip in a commutative sum, the Processor Pack reciprocal, an FPU copy of an unnamed
+6. **Stop and park** on an x-only flip in a commutative sum, an FPU copy of an unnamed
    one-level value, or when each operand order has been A/B'd once: [walls.md, x87](walls.md#walls-that-are-bounded-x87).
 
 ## Inline walls
@@ -137,8 +137,9 @@ last. Read `README.md` for how lever entries are written; this file has no lever
    string in the pool or beside the vtables, an IAT slot, a COMDAT copy
    ([data.md](data.md#constants-data-and-referents-float-and-integer-constants),
    [strings and imports](data.md#constants-data-and-referents-strings-statics-and-imports)).
-2. COMDAT copies: which unit's copy, which instantiation; annotate every unfolded copy with its `@unit`, and run
-   `build -s` after adding one ([COMDAT copies](data.md#constants-data-and-referents-comdat-copies-and-claims)).
+2. COMDAT copies: which unit's copy retail kept (its `@unit`, strictly), which instantiation; one address is one
+   name, since VC6's linker folded no identical COMDATs of different names (docs/rulings.md); run `build -s` after
+   adding one ([COMDAT copies](data.md#constants-data-and-referents-comdat-copies-and-claims)).
 3. Static initialisers: numbering shifts and run ownership ([statics.md](statics.md)).
 4. **Stop** when the referent needs an identity the evidence doesn't give: leave it REFERENT with an identity-TODO,
    never a guessed claim.

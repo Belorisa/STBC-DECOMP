@@ -34,8 +34,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00560370 _$E500
-// FUNCTION: STBC 0x00560390 _$E499
+// FUNCTION: STBC 0x00560370 _$E501
+// FUNCTION: STBC 0x00560390 _$E500
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0055e160 _$E32
@@ -48,10 +48,10 @@
 // FUNCTION: STBC 0x0055e1d0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0055e1e0 _$E78
-// FUNCTION: STBC 0x0055e1f0 _$E77
-// FUNCTION: STBC 0x0055e200 _$E297
-// FUNCTION: STBC 0x0055e210 _$E296
+// FUNCTION: STBC 0x0055e1e0 _$E85
+// FUNCTION: STBC 0x0055e1f0 _$E84
+// FUNCTION: STBC 0x0055e200 _$E200
+// FUNCTION: STBC 0x0055e210 _$E199
 // FUNCTION: STBC 0x0055e7e0 _$E89
 // FUNCTION: STBC 0x0055e7f0 _$E88
 // FUNCTION: STBC 0x0055edf0 _$E93
@@ -60,18 +60,18 @@
 // FUNCTION: STBC 0x0055f100 _$E96
 // FUNCTION: STBC 0x0055f3c0 _$E101
 // FUNCTION: STBC 0x0055f3d0 _$E100
-// FUNCTION: STBC 0x0055f750 _$E216
-// FUNCTION: STBC 0x0055f760 _$E215
-// FUNCTION: STBC 0x0055fb70 _$E158
-// FUNCTION: STBC 0x0055fb80 _$E157
-// FUNCTION: STBC 0x0055fb90 _$E171
-// FUNCTION: STBC 0x0055fba0 _$E170
-// FUNCTION: STBC 0x0055fbb0 _$E221
-// FUNCTION: STBC 0x0055fbc0 _$E220
+// FUNCTION: STBC 0x0055f750 _$E118
+// FUNCTION: STBC 0x0055f760 _$E117
+// FUNCTION: STBC 0x0055fb70 _$E207
+// FUNCTION: STBC 0x0055fb80 _$E206
+// FUNCTION: STBC 0x0055fb90 _$E220
+// FUNCTION: STBC 0x0055fba0 _$E219
+// FUNCTION: STBC 0x0055fbb0 _$E123
+// FUNCTION: STBC 0x0055fbc0 _$E122
 // FUNCTION: STBC 0x0055fbd0 _$E302
 // FUNCTION: STBC 0x0055fbe0 _$E301
-// FUNCTION: STBC 0x0055fbf0 _$E243
-// FUNCTION: STBC 0x0055fc00 _$E242
+// FUNCTION: STBC 0x0055fbf0 _$E145
+// FUNCTION: STBC 0x0055fc00 _$E144
 // FUNCTION: STBC 0x0055fc10 _$E306
 // FUNCTION: STBC 0x0055fc20 _$E305
 // FUNCTION: STBC 0x0055fc30 _$E313
@@ -80,24 +80,24 @@
 // FUNCTION: STBC 0x0055fc60 _$E346
 // FUNCTION: STBC 0x0055fc70 _$E351
 // FUNCTION: STBC 0x0055fc80 _$E350
-// FUNCTION: STBC 0x0055fc90 _$E120
-// FUNCTION: STBC 0x0055fca0 _$E119
-// FUNCTION: STBC 0x0055fcb0 _$E259
-// FUNCTION: STBC 0x0055fcc0 _$E258
-// FUNCTION: STBC 0x0055fcd0 _$E266
-// FUNCTION: STBC 0x0055fce0 _$E265
-// FUNCTION: STBC 0x0055fcf0 _$E270
-// FUNCTION: STBC 0x0055fd00 _$E269
-// FUNCTION: STBC 0x0055fd10 _$E274
-// FUNCTION: STBC 0x0055fd20 _$E273
-// FUNCTION: STBC 0x0055fd30 _$E278
-// FUNCTION: STBC 0x0055fd40 _$E277
-// FUNCTION: STBC 0x0055fd50 _$E284
-// FUNCTION: STBC 0x0055fd60 _$E283
-// FUNCTION: STBC 0x0055fd70 _$E225
-// FUNCTION: STBC 0x0055fd80 _$E224
-// FUNCTION: STBC 0x0055fd90 _$E229
-// FUNCTION: STBC 0x0055fda0 _$E228
+// FUNCTION: STBC 0x0055fc90 _$E225
+// FUNCTION: STBC 0x0055fca0 _$E224
+// FUNCTION: STBC 0x0055fcb0 _$E162
+// FUNCTION: STBC 0x0055fcc0 _$E161
+// FUNCTION: STBC 0x0055fcd0 _$E166
+// FUNCTION: STBC 0x0055fce0 _$E165
+// FUNCTION: STBC 0x0055fcf0 _$E170
+// FUNCTION: STBC 0x0055fd00 _$E169
+// FUNCTION: STBC 0x0055fd10 _$E177
+// FUNCTION: STBC 0x0055fd20 _$E176
+// FUNCTION: STBC 0x0055fd30 _$E181
+// FUNCTION: STBC 0x0055fd40 _$E180
+// FUNCTION: STBC 0x0055fd50 _$E187
+// FUNCTION: STBC 0x0055fd60 _$E186
+// FUNCTION: STBC 0x0055fd70 _$E127
+// FUNCTION: STBC 0x0055fd80 _$E126
+// FUNCTION: STBC 0x0055fd90 _$E131
+// FUNCTION: STBC 0x0055fda0 _$E130
 // FUNCTION: STBC 0x0055fdd0 _$E355
 // FUNCTION: STBC 0x0055fde0 _$E354
 // FUNCTION: STBC 0x0055fdf0 _$E359
@@ -114,12 +114,12 @@
 // FUNCTION: STBC 0x0055fea0 _$E378
 // FUNCTION: STBC 0x0055feb0 _$E383
 // FUNCTION: STBC 0x0055fec0 _$E382
-// FUNCTION: STBC 0x0055fed0 _$E125
-// FUNCTION: STBC 0x0055fee0 _$E124
+// FUNCTION: STBC 0x0055fed0 _$E230
+// FUNCTION: STBC 0x0055fee0 _$E229
 // FUNCTION: STBC 0x0055fef0 _$E387
 // FUNCTION: STBC 0x0055ff00 _$E386
-// FUNCTION: STBC 0x0055ff10 _$E130
-// FUNCTION: STBC 0x0055ff20 _$E129
+// FUNCTION: STBC 0x0055ff10 _$E235
+// FUNCTION: STBC 0x0055ff20 _$E234
 // FUNCTION: STBC 0x0055ff30 _$E391
 // FUNCTION: STBC 0x0055ff40 _$E390
 // FUNCTION: STBC 0x0055ff50 _$E395
@@ -128,42 +128,42 @@
 // FUNCTION: STBC 0x0055ff80 _$E398
 // FUNCTION: STBC 0x0055ff90 _$E403
 // FUNCTION: STBC 0x0055ffa0 _$E402
-// FUNCTION: STBC 0x0055ffb0 _$E135
-// FUNCTION: STBC 0x0055ffc0 _$E134
+// FUNCTION: STBC 0x0055ffb0 _$E240
+// FUNCTION: STBC 0x0055ffc0 _$E239
 // FUNCTION: STBC 0x0055ffd0 _$E407
 // FUNCTION: STBC 0x0055ffe0 _$E406
 // FUNCTION: STBC 0x0055fff0 _$E411
 // FUNCTION: STBC 0x00560000 _$E410
 // FUNCTION: STBC 0x00560010 _$E415
 // FUNCTION: STBC 0x00560020 _$E414
-// FUNCTION: STBC 0x00560030 _$E141
-// FUNCTION: STBC 0x00560040 _$E140
-// FUNCTION: STBC 0x00560050 _$E146
-// FUNCTION: STBC 0x00560060 _$E145
-// FUNCTION: STBC 0x00560070 _$E176
-// FUNCTION: STBC 0x00560080 _$E175
+// FUNCTION: STBC 0x00560030 _$E246
+// FUNCTION: STBC 0x00560040 _$E245
+// FUNCTION: STBC 0x00560050 _$E251
+// FUNCTION: STBC 0x00560060 _$E250
+// FUNCTION: STBC 0x00560070 _$E261
+// FUNCTION: STBC 0x00560080 _$E260
 // FUNCTION: STBC 0x00560090 _$E419
 // FUNCTION: STBC 0x005600a0 _$E418
-// FUNCTION: STBC 0x005600b0 _$E181
-// FUNCTION: STBC 0x005600c0 _$E180
+// FUNCTION: STBC 0x005600b0 _$E266
+// FUNCTION: STBC 0x005600c0 _$E265
 // FUNCTION: STBC 0x005600d0 _$E423
 // FUNCTION: STBC 0x005600e0 _$E422
 // FUNCTION: STBC 0x005600f0 _$E427
 // FUNCTION: STBC 0x00560100 _$E426
-// FUNCTION: STBC 0x00560110 _$E186
-// FUNCTION: STBC 0x00560120 _$E185
+// FUNCTION: STBC 0x00560110 _$E271
+// FUNCTION: STBC 0x00560120 _$E270
 // FUNCTION: STBC 0x00560130 _$E431
 // FUNCTION: STBC 0x00560140 _$E430
-// FUNCTION: STBC 0x00560150 _$E151
-// FUNCTION: STBC 0x00560160 _$E150
+// FUNCTION: STBC 0x00560150 _$E256
+// FUNCTION: STBC 0x00560160 _$E255
 // FUNCTION: STBC 0x00560170 _$E435
 // FUNCTION: STBC 0x00560180 _$E434
 // FUNCTION: STBC 0x00560190 _$E439
 // FUNCTION: STBC 0x005601a0 _$E438
-// FUNCTION: STBC 0x005601b0 _$E191
-// FUNCTION: STBC 0x005601c0 _$E190
-// FUNCTION: STBC 0x005601d0 _$E196
-// FUNCTION: STBC 0x005601e0 _$E195
+// FUNCTION: STBC 0x005601b0 _$E276
+// FUNCTION: STBC 0x005601c0 _$E275
+// FUNCTION: STBC 0x005601d0 _$E281
+// FUNCTION: STBC 0x005601e0 _$E280
 // FUNCTION: STBC 0x005601f0 _$E443
 // FUNCTION: STBC 0x00560200 _$E442
 // FUNCTION: STBC 0x00560210 _$E447
@@ -180,14 +180,14 @@
 // FUNCTION: STBC 0x005602c0 _$E466
 // FUNCTION: STBC 0x005602d0 _$E471
 // FUNCTION: STBC 0x005602e0 _$E470
-// FUNCTION: STBC 0x005602f0 _$E201
-// FUNCTION: STBC 0x00560300 _$E200
+// FUNCTION: STBC 0x005602f0 _$E286
+// FUNCTION: STBC 0x00560300 _$E285
 // FUNCTION: STBC 0x00560310 _$E475
 // FUNCTION: STBC 0x00560320 _$E474
-// FUNCTION: STBC 0x00560330 _$E206
-// FUNCTION: STBC 0x00560340 _$E205
-// FUNCTION: STBC 0x00560350 _$E211
-// FUNCTION: STBC 0x00560360 _$E210
+// FUNCTION: STBC 0x00560330 _$E291
+// FUNCTION: STBC 0x00560340 _$E290
+// FUNCTION: STBC 0x00560350 _$E296
+// FUNCTION: STBC 0x00560360 _$E295
 // FUNCTION: STBC 0x005603a0 _$E479
 // FUNCTION: STBC 0x005603b0 _$E478
 // FUNCTION: STBC 0x005603c0 _$E484
@@ -231,7 +231,7 @@ The object as a CloakingSubsystem; NULL when it is none.
 */
 // FUNCTION: STBC 0x0055e280
 CloakingSubsystem *CloakingSubsystem::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( CLOAKINGSUBSYSTEM_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_CLOAKING_SUBSYSTEM ) ) {
 		return (CloakingSubsystem *)object;
 	}
 	return NULL;
@@ -250,7 +250,7 @@ CloakingSubsystem::CloakingSubsystem( long id ) : PoweredSubsystem( id ) {
 	cloaked = false;
 	tryingToCloak = false;
 	cloakState = 0;
-	unknownB4 = 0.0f;
+	cloakTimeElapsed = 0.0f;
 	if ( g_kUtopiaModule.IsMultiplayer() ) {
 		if ( !g_kUtopiaModule.IsProcessingPackets() && id == 0 ) {
 			TurnOff();
@@ -268,7 +268,7 @@ CloakingSubsystem::GetObjType
 */
 // FUNCTION: STBC 0x0055e350
 int CloakingSubsystem::GetObjType( void ) {
-	return CLOAKINGSUBSYSTEM_TYPE;
+	return CT_CLOAKING_SUBSYSTEM;
 }
 
 /*
@@ -359,22 +359,22 @@ void CloakingSubsystem::Update( float deltaTime ) {
 	float fraction;
 	switch ( cloakState ) {
 	case 2:
-		unknownB4 += deltaTime;
-		fraction = unknownB4 / cloakTime;
+		cloakTimeElapsed += deltaTime;
+		fraction = cloakTimeElapsed / cloakTime;
 		if ( fraction >= 1.0f ) {
 			fraction = 1.0f;
-			Unknown55F6D0();
+			CompleteCloak();
 		}
-		Unknown55E640( fraction );
+		ApplyCloakFraction( fraction );
 		break;
 	case 5:
-		unknownB4 -= deltaTime;
-		fraction = unknownB4 / cloakTime;
+		cloakTimeElapsed -= deltaTime;
+		fraction = cloakTimeElapsed / cloakTime;
 		if ( fraction <= 0.0f ) {
 			fraction = 0.0f;
-			Unknown55F7F0();
+			CompleteDecloak();
 		}
-		Unknown55E640( fraction );
+		ApplyCloakFraction( fraction );
 		break;
 	}
 	if ( !IsOn() ) {
@@ -385,7 +385,7 @@ void CloakingSubsystem::Update( float deltaTime ) {
 	bool notCloaking = !( cloakState == 1 || cloakState == 2 || cloakState == 3 );
 	bool notDecloaking = !( cloakState == 4 || cloakState == 5 || cloakState == 0 );
 	if ( tryingToCloak == true && notCloaking ) {
-		Unknown55F110( true );
+		StartTransition( true );
 		return;
 	}
 	if ( tryingToCloak || !notDecloaking ) {
@@ -395,31 +395,31 @@ void CloakingSubsystem::Update( float deltaTime ) {
 			return;
 		}
 	}
-	Unknown55F110( false );
+	StartTransition( false );
 }
 
 /*
 ================
-CloakingSubsystem::Unknown55E640
+CloakingSubsystem::ApplyCloakFraction
 
 The cloak is part-way done: the player's ambient light follows the fraction,
 and the ship's tree fades by what is left.
 ================
 */
 // FUNCTION: STBC 0x0055e640
-void CloakingSubsystem::Unknown55E640( float fraction ) {
+void CloakingSubsystem::ApplyCloakFraction( float fraction ) {
 	if ( fraction >= 0.0f && fraction <= 1.0f ) {
 		ShipClass *ship = parentShip;
 		if ( ship == Game::GetCurrentPlayer() ) {
-			ambientLight->SetDimmer( fraction * ( 1.0f / 3.0f ) );
+			ambientLight->SetDimmer( fraction / 3.0f );
 		}
-		Unknown55EE10( 1.0f - fraction, ship->GetNiObject() );
+		SetFadeAlpha( 1.0f - fraction, ship->GetNiObject() );
 	}
 }
 
 /*
 ================
-CloakingSubsystem::Unknown55E6B0
+CloakingSubsystem::MakeShipCloakable
 
 Makes the ship's tree cloakable. The player's ship, whose model stays
 visible, is also lit by an ambient light of its own that fades in with the
@@ -427,11 +427,11 @@ cloak.
 ================
 */
 // FUNCTION: STBC 0x0055e6b0
-void CloakingSubsystem::Unknown55E6B0( void ) {
+void CloakingSubsystem::MakeShipCloakable( void ) {
 	ShipClass *ship = parentShip;
-	ship->Unknown593270();
+	ship->AddClonedModel();
 	NiAVObject *object = ship->GetNiObject();
-	Unknown55E840( object );
+	PrepareFade( object );
 	object->UpdateProperties();
 	if ( ship == Game::GetCurrentPlayer() ) {
 		if ( ambientLight == NULL ) {
@@ -445,16 +445,16 @@ void CloakingSubsystem::Unknown55E6B0( void ) {
 
 /*
 ================
-CloakingSubsystem::Unknown55E800
+CloakingSubsystem::UndoShipCloakable
 
 The decloak's end: the ship's tree gives up what the cloak did to it, and
 the ambient light lets go of the nodes it lit.
 ================
 */
 // FUNCTION: STBC 0x0055e800
-void CloakingSubsystem::Unknown55E800( void ) {
+void CloakingSubsystem::UndoShipCloakable( void ) {
 	ShipClass *ship = parentShip;
-	ship->Unknown593550();
+	ship->RemoveClonedModel();
 	if ( ambientLight != NULL ) {
 		ambientLight->DetachAllAffectedNodes();
 	}
@@ -464,7 +464,7 @@ void CloakingSubsystem::Unknown55E800( void ) {
 
 /*
 ================
-CloakingSubsystem::Unknown55E840
+CloakingSubsystem::PrepareFade
 
 Makes the tree fade-able: every triangle shape gets white vertex colours
 when it has none, alpha blending, a texture mode and a vertex colour
@@ -473,7 +473,7 @@ property that takes the colours into the lighting.
 */
 // FUNCTION: STBC 0x0055e840
 // DRAFT: inline budget: retail expands one more IsKindOf (33.1) and SetField and calls one more NiProperty constructor and NiPointer copy (0x42FD00) out of line; no single own-cost or site edit gives that set
-void CloakingSubsystem::Unknown55E840( NiObject *object ) {
+void CloakingSubsystem::PrepareFade( NiObject *object ) {
 	NiTriShape *shape = NiDynamicCast( NiTriShape, object );
 	if ( shape != NULL ) {
 		NiGeometryData *data = shape->GetShapeData();
@@ -515,14 +515,14 @@ void CloakingSubsystem::Unknown55E840( NiObject *object ) {
 	NiNode *node = NiDynamicCast( NiNode, object );
 	if ( node != NULL ) {
 		for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
-			Unknown55E840( node->GetAt( i ) );
+			PrepareFade( node->GetAt( i ) );
 		}
 	}
 }
 
 /*
 ================
-CloakingSubsystem::Unknown55EE10
+CloakingSubsystem::SetFadeAlpha
 
 Sets the alpha of every vertex colour in the tree for the fade: flickering
 while the cloak is under way. The player's ship is kept visible by a
@@ -531,7 +531,7 @@ floor.
 */
 // FUNCTION: STBC 0x0055ee10
 // DRAFT: inline budget: retail calls NiObject::IsKindOf (0x450530) out of line for the shape test and keeps the alpha on the x87 stack through each loop; this build expands the test inline
-void CloakingSubsystem::Unknown55EE10( float fraction, NiObject *object ) {
+void CloakingSubsystem::SetFadeAlpha( float fraction, NiObject *object ) {
 	if ( object == NULL ) {
 		return;
 	}
@@ -592,7 +592,7 @@ void CloakingSubsystem::Unknown55EE10( float fraction, NiObject *object ) {
 	NiNode *node = NiDynamicCast( NiNode, object );
 	if ( node != NULL ) {
 		for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
-			Unknown55EE10( fraction, node->GetAt( i ) );
+			SetFadeAlpha( fraction, node->GetAt( i ) );
 		}
 	}
 }
@@ -610,7 +610,7 @@ void CloakingSubsystem::SetParentShip( ShipClass *ship ) {
 
 /*
 ================
-CloakingSubsystem::Unknown55F110
+CloakingSubsystem::StartTransition
 
 Starts the cloak (true) or the decloak (false). A cloak that can start is a
 sequence: the shields go off, and after the shield delay the ship is told
@@ -620,7 +620,7 @@ the ship at once.
 */
 // FUNCTION: STBC 0x0055f110
 // DRAFT: register allocation: same instructions; retail keeps the ship in ebx, this in ebp and the shield sequence in edi, and spills the main sequence
-bool CloakingSubsystem::Unknown55F110( bool cloak ) {
+bool CloakingSubsystem::StartTransition( bool cloak ) {
 	ShipClass *ship = parentShip;
 	if ( cloak == true ) {
 		if ( IsDisabled() == true ) {
@@ -651,10 +651,10 @@ bool CloakingSubsystem::Unknown55F110( bool cloak ) {
 		}
 		sequence->Play();
 		if ( cloakState != 5 ) {
-			unknownB4 = 0.0f;
+			cloakTimeElapsed = 0.0f;
 		}
 		cloakState = 2;
-		Unknown55F660();
+		BeginCloak();
 		return true;
 	}
 	TGEvent *event = new TGEvent;
@@ -663,10 +663,10 @@ bool CloakingSubsystem::Unknown55F110( bool cloak ) {
 	event->SetEventType( ET_DECLOAK_BEGINNING );
 	g_kEventManager.AddEvent( event );
 	if ( cloakState != 2 ) {
-		unknownB4 = cloakTime;
+		cloakTimeElapsed = cloakTime;
 	}
 	cloakState = 5;
-	Unknown55F770();
+	BeginDecloak();
 	return true;
 }
 
@@ -694,7 +694,7 @@ is switched off.
 // FUNCTION: STBC 0x0055f380
 void CloakingSubsystem::StopCloaking( void ) {
 	if ( cloakState == 1 || cloakState == 2 || cloaked == true ) {
-		Unknown55F110( false );
+		StartTransition( false );
 	}
 	tryingToCloak = false;
 	TurnOff();
@@ -713,7 +713,7 @@ void CloakingSubsystem::InstantCloak( void ) {
 	ShipClass *ship = parentShip;
 	if ( cloaked != true ) {
 		StartCloaking();
-		Unknown55E6B0();
+		MakeShipCloakable();
 		if ( ship != Game::GetCurrentPlayer() ) {
 			ship->GetNiObject()->SetAppCulled( true );
 		}
@@ -767,7 +767,7 @@ void CloakingSubsystem::InstantDecloak( void ) {
 
 /*
 ================
-CloakingSubsystem::Unknown55F5F0
+CloakingSubsystem::ReapplyCloak
 
 While the ship is cloaked, cloaking or decloaking, makes its tree cloakable
 again and reapplies the fade for the cloak's progress
@@ -775,28 +775,28 @@ again and reapplies the fade for the cloak's progress
 ================
 */
 // FUNCTION: STBC 0x0055f5f0
-void CloakingSubsystem::Unknown55F5F0( void ) {
+void CloakingSubsystem::ReapplyCloak( void ) {
 	if ( cloaked || IsCloaking() || IsDecloaking() ) {
-		Unknown55E6B0();
-		float fraction = unknownB4 / cloakTime;
+		MakeShipCloakable();
+		float fraction = cloakTimeElapsed / cloakTime;
 		if ( fraction >= 1.0f ) {
 			fraction = 1.0f;
 		}
-		Unknown55E640( fraction );
+		ApplyCloakFraction( fraction );
 	}
 }
 
 /*
 ================
-CloakingSubsystem::Unknown55F660
+CloakingSubsystem::BeginCloak
 
 The cloak starts: the ship is made cloakable and the cloak sound plays
 from its node in the region of its set.
 ================
 */
 // FUNCTION: STBC 0x0055f660
-void CloakingSubsystem::Unknown55F660( void ) {
-	Unknown55E6B0();
+void CloakingSubsystem::BeginCloak( void ) {
+	MakeShipCloakable();
 	cloakState = 2;
 	SetClass *set = parentShip->GetContainingSet();
 	if ( set != NULL ) {
@@ -814,14 +814,14 @@ void CloakingSubsystem::Unknown55F660( void ) {
 
 /*
 ================
-CloakingSubsystem::Unknown55F6D0
+CloakingSubsystem::CompleteCloak
 
 The cloak is complete: the ship is told, and its model is hidden, except for
 the player's.
 ================
 */
 // FUNCTION: STBC 0x0055f6d0
-void CloakingSubsystem::Unknown55F6D0( void ) {
+void CloakingSubsystem::CompleteCloak( void ) {
 	ShipClass *ship = parentShip;
 	cloakState = CLOAK_STATE_CLOAKED;
 	TGEvent *event = new TGEvent;
@@ -837,14 +837,14 @@ void CloakingSubsystem::Unknown55F6D0( void ) {
 
 /*
 ================
-CloakingSubsystem::Unknown55F770
+CloakingSubsystem::BeginDecloak
 
 The decloak starts: the ship's model shows again, except for the player's,
 and the uncloak sound plays from its node.
 ================
 */
 // FUNCTION: STBC 0x0055f770
-void CloakingSubsystem::Unknown55F770( void ) {
+void CloakingSubsystem::BeginDecloak( void ) {
 	ShipClass *ship = parentShip;
 	cloaked = false;
 	if ( ship != Game::GetCurrentPlayer() ) {
@@ -867,7 +867,7 @@ void CloakingSubsystem::Unknown55F770( void ) {
 
 /*
 ================
-CloakingSubsystem::Unknown55F7F0
+CloakingSubsystem::CompleteDecloak
 
 The decloak is complete: the ship is told. A ship with shields has them
 switched back on after the shield delay, and the shields are asked for power
@@ -875,7 +875,7 @@ if they have none wanted.
 ================
 */
 // FUNCTION: STBC 0x0055f7f0
-void CloakingSubsystem::Unknown55F7F0( void ) {
+void CloakingSubsystem::CompleteDecloak( void ) {
 	cloakState = 0;
 	TGEvent *event = new TGEvent;
 	event->SetSource( this );
@@ -898,7 +898,7 @@ void CloakingSubsystem::Unknown55F7F0( void ) {
 			shields->SetPowerPercentageWanted( 1.0f );
 		}
 	}
-	Unknown55E800();
+	UndoShipCloakable();
 }
 
 /*
@@ -914,21 +914,21 @@ void CloakingSubsystem::TurnOff( void ) {
 		PoweredSubsystem::TurnOff();
 		if ( cloakState == CLOAK_STATE_CLOAKED || tryingToCloak == true ) {
 			StopCloaking();
-			Unknown55F110( false );
+			StartTransition( false );
 		}
 	}
 }
 
 /*
 ================
-CloakingSubsystem::VirtualSlot26
+CloakingSubsystem::WriteNetState
 
 After PoweredSubsystem's state, whether the subsystem is trying to cloak.
 ================
 */
 // FUNCTION: STBC 0x0055f970
-void CloakingSubsystem::VirtualSlot26( TGStream *stream ) {
-	PoweredSubsystem::VirtualSlot26( stream );
+void CloakingSubsystem::WriteNetState( TGStream *stream ) {
+	PoweredSubsystem::WriteNetState( stream );
 
 	stream->WriteBool( tryingToCloak );
 	stream->GetPos();
@@ -936,14 +936,14 @@ void CloakingSubsystem::VirtualSlot26( TGStream *stream ) {
 
 /*
 ================
-CloakingSubsystem::VirtualSlot27
+CloakingSubsystem::ReadNetState
 
-Reads what VirtualSlot26 writes.
+Reads what WriteNetState writes.
 ================
 */
 // FUNCTION: STBC 0x0055f9a0
-void CloakingSubsystem::VirtualSlot27( TGStream *stream ) {
-	PoweredSubsystem::VirtualSlot27( stream );
+void CloakingSubsystem::ReadNetState( TGStream *stream ) {
+	PoweredSubsystem::ReadNetState( stream );
 
 	tryingToCloak = stream->ReadBool();
 	stream->GetPos();
@@ -961,7 +961,7 @@ made.
 void CloakingSubsystem::StartCloakingHandler( TGEvent *event ) {
 	unknownB8 = false;
 	tryingToCloak = true;
-	Unknown55F110( true );
+	StartTransition( true );
 	unknownB8 = true;
 	CallNextHandler( event );
 }
@@ -978,67 +978,67 @@ it is made.
 void CloakingSubsystem::StopCloakingHandler( TGEvent *event ) {
 	unknownB8 = false;
 	tryingToCloak = false;
-	Unknown55F110( false );
+	StartTransition( false );
 	unknownB8 = true;
 	CallNextHandler( event );
 }
 
 /*
 ================
-CloakingSubsystem::WriteToStream
+CloakingSubsystem::Serialize
 ================
 */
 // FUNCTION: STBC 0x0055fa30
-bool CloakingSubsystem::WriteToStream( TGStream *stream ) {
-	if ( !PoweredSubsystem::WriteToStream( stream ) ) {
+bool CloakingSubsystem::Serialize( TGStream *stream ) {
+	if ( !PoweredSubsystem::Serialize( stream ) ) {
 		return false;
 	}
 
 	stream->WriteBool( cloaked );
 	stream->WriteBool( tryingToCloak );
 	stream->WriteLong( cloakState );
-	stream->WriteFloat( unknownB4 );
+	stream->WriteFloat( cloakTimeElapsed );
 	stream->WriteBool( unknownB8 );
 	return true;
 }
 
 /*
 ================
-CloakingSubsystem::ReadFromStream
+CloakingSubsystem::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x0055faa0
-bool CloakingSubsystem::ReadFromStream( TGStream *stream ) {
-	if ( !PoweredSubsystem::ReadFromStream( stream ) ) {
+bool CloakingSubsystem::UnSerialize( TGStream *stream ) {
+	if ( !PoweredSubsystem::UnSerialize( stream ) ) {
 		return false;
 	}
 
 	cloaked = stream->ReadBool();
 	tryingToCloak = stream->ReadBool();
 	cloakState = stream->ReadLong();
-	unknownB4 = stream->ReadFloat();
+	cloakTimeElapsed = stream->ReadFloat();
 	unknownB8 = stream->ReadBool();
 	return true;
 }
 
 /*
 ================
-CloakingSubsystem::VirtualSlot34
+CloakingSubsystem::RestoreCloakState
 
 A cloaked device is cloaked again at once; one caught cloaking or
 decloaking is snapped to the start of that transition, keeping
-unknownB4.
+cloakTimeElapsed.
 ================
 */
 // FUNCTION: STBC 0x0055fb00
-void CloakingSubsystem::VirtualSlot34( void ) {
+void CloakingSubsystem::RestoreCloakState( void ) {
 	if ( cloaked ) {
 		cloaked = false;
 		InstantCloak();
 		return;
 	}
 
-	float savedB4 = unknownB4;
+	float savedTime = cloakTimeElapsed;
 	if ( cloakState == 2 ) {
 		InstantDecloak();
 		StartCloaking();
@@ -1046,6 +1046,6 @@ void CloakingSubsystem::VirtualSlot34( void ) {
 		InstantCloak();
 		StopCloaking();
 	}
-	unknownB4 = savedB4;
+	cloakTimeElapsed = savedTime;
 }
 

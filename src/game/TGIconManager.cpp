@@ -30,10 +30,10 @@
 // FUNCTION: STBC 0x007290f0 _$E431
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00729100 _$E21
-// FUNCTION: STBC 0x00729110 _$E20
-// FUNCTION: STBC 0x00729120 _$E28
-// FUNCTION: STBC 0x00729130 _$E27
+// FUNCTION: STBC 0x00729100 _$E28
+// FUNCTION: STBC 0x00729110 _$E27
+// FUNCTION: STBC 0x00729120 _$E35
+// FUNCTION: STBC 0x00729130 _$E34
 // FUNCTION: STBC 0x00729140 _$E39
 // FUNCTION: STBC 0x00729150 _$E38
 // FUNCTION: STBC 0x00729160 _$E43
@@ -42,14 +42,14 @@
 // FUNCTION: STBC 0x00729190 _$E46
 // FUNCTION: STBC 0x007291a0 _$E51
 // FUNCTION: STBC 0x007291b0 _$E50
-// FUNCTION: STBC 0x007291c0 _$E175
-// FUNCTION: STBC 0x007291d0 _$E174
-// FUNCTION: STBC 0x007291e0 _$E117
-// FUNCTION: STBC 0x007291f0 _$E116
-// FUNCTION: STBC 0x00729200 _$E130
-// FUNCTION: STBC 0x00729210 _$E129
-// FUNCTION: STBC 0x00729220 _$E180
-// FUNCTION: STBC 0x00729230 _$E179
+// FUNCTION: STBC 0x007291c0 _$E73
+// FUNCTION: STBC 0x007291d0 _$E72
+// FUNCTION: STBC 0x007291e0 _$E80
+// FUNCTION: STBC 0x007291f0 _$E79
+// FUNCTION: STBC 0x00729200 _$E93
+// FUNCTION: STBC 0x00729210 _$E92
+// FUNCTION: STBC 0x00729220 _$E98
+// FUNCTION: STBC 0x00729230 _$E97
 // FUNCTION: STBC 0x00729240 _$E185
 // FUNCTION: STBC 0x00729250 _$E184
 // FUNCTION: STBC 0x00729260 _$E189
@@ -62,14 +62,14 @@
 // FUNCTION: STBC 0x007292d0 _$E272
 // FUNCTION: STBC 0x007292e0 _$E277
 // FUNCTION: STBC 0x007292f0 _$E276
-// FUNCTION: STBC 0x00729300 _$E75
-// FUNCTION: STBC 0x00729310 _$E74
+// FUNCTION: STBC 0x00729300 _$E103
+// FUNCTION: STBC 0x00729310 _$E102
 // FUNCTION: STBC 0x00729320 _$E206
 // FUNCTION: STBC 0x00729330 _$E205
-// FUNCTION: STBC 0x00729340 _$E213
-// FUNCTION: STBC 0x00729350 _$E212
-// FUNCTION: STBC 0x00729360 _$E217
-// FUNCTION: STBC 0x00729370 _$E216
+// FUNCTION: STBC 0x00729340 _$E210
+// FUNCTION: STBC 0x00729350 _$E209
+// FUNCTION: STBC 0x00729360 _$E214
+// FUNCTION: STBC 0x00729370 _$E213
 // FUNCTION: STBC 0x00729380 _$E221
 // FUNCTION: STBC 0x00729390 _$E220
 // FUNCTION: STBC 0x007293a0 _$E225
@@ -96,12 +96,12 @@
 // FUNCTION: STBC 0x007294f0 _$E312
 // FUNCTION: STBC 0x00729500 _$E317
 // FUNCTION: STBC 0x00729510 _$E316
-// FUNCTION: STBC 0x00729520 _$E80
-// FUNCTION: STBC 0x00729530 _$E79
+// FUNCTION: STBC 0x00729520 _$E108
+// FUNCTION: STBC 0x00729530 _$E107
 // FUNCTION: STBC 0x00729540 _$E321
 // FUNCTION: STBC 0x00729550 _$E320
-// FUNCTION: STBC 0x00729560 _$E85
-// FUNCTION: STBC 0x00729570 _$E84
+// FUNCTION: STBC 0x00729560 _$E113
+// FUNCTION: STBC 0x00729570 _$E112
 // FUNCTION: STBC 0x00729580 _$E325
 // FUNCTION: STBC 0x00729590 _$E324
 // FUNCTION: STBC 0x007295a0 _$E329
@@ -110,42 +110,42 @@
 // FUNCTION: STBC 0x007295d0 _$E332
 // FUNCTION: STBC 0x007295e0 _$E337
 // FUNCTION: STBC 0x007295f0 _$E336
-// FUNCTION: STBC 0x00729600 _$E94
-// FUNCTION: STBC 0x00729610 _$E93
+// FUNCTION: STBC 0x00729600 _$E122
+// FUNCTION: STBC 0x00729610 _$E121
 // FUNCTION: STBC 0x00729620 _$E341
 // FUNCTION: STBC 0x00729630 _$E340
 // FUNCTION: STBC 0x00729640 _$E345
 // FUNCTION: STBC 0x00729650 _$E344
 // FUNCTION: STBC 0x00729660 _$E349
 // FUNCTION: STBC 0x00729670 _$E348
-// FUNCTION: STBC 0x00729680 _$E100
-// FUNCTION: STBC 0x00729690 _$E99
-// FUNCTION: STBC 0x007296a0 _$E105
-// FUNCTION: STBC 0x007296b0 _$E104
-// FUNCTION: STBC 0x007296c0 _$E135
-// FUNCTION: STBC 0x007296d0 _$E134
+// FUNCTION: STBC 0x00729680 _$E128
+// FUNCTION: STBC 0x00729690 _$E127
+// FUNCTION: STBC 0x007296a0 _$E133
+// FUNCTION: STBC 0x007296b0 _$E132
+// FUNCTION: STBC 0x007296c0 _$E143
+// FUNCTION: STBC 0x007296d0 _$E142
 // FUNCTION: STBC 0x007296e0 _$E353
 // FUNCTION: STBC 0x007296f0 _$E352
-// FUNCTION: STBC 0x00729700 _$E140
-// FUNCTION: STBC 0x00729710 _$E139
+// FUNCTION: STBC 0x00729700 _$E148
+// FUNCTION: STBC 0x00729710 _$E147
 // FUNCTION: STBC 0x00729720 _$E357
 // FUNCTION: STBC 0x00729730 _$E356
 // FUNCTION: STBC 0x00729740 _$E361
 // FUNCTION: STBC 0x00729750 _$E360
-// FUNCTION: STBC 0x00729760 _$E145
-// FUNCTION: STBC 0x00729770 _$E144
+// FUNCTION: STBC 0x00729760 _$E153
+// FUNCTION: STBC 0x00729770 _$E152
 // FUNCTION: STBC 0x00729780 _$E365
 // FUNCTION: STBC 0x00729790 _$E364
-// FUNCTION: STBC 0x007297a0 _$E110
-// FUNCTION: STBC 0x007297b0 _$E109
+// FUNCTION: STBC 0x007297a0 _$E138
+// FUNCTION: STBC 0x007297b0 _$E137
 // FUNCTION: STBC 0x007297c0 _$E369
 // FUNCTION: STBC 0x007297d0 _$E368
 // FUNCTION: STBC 0x007297e0 _$E373
 // FUNCTION: STBC 0x007297f0 _$E372
-// FUNCTION: STBC 0x00729800 _$E150
-// FUNCTION: STBC 0x00729810 _$E149
-// FUNCTION: STBC 0x00729820 _$E155
-// FUNCTION: STBC 0x00729830 _$E154
+// FUNCTION: STBC 0x00729800 _$E158
+// FUNCTION: STBC 0x00729810 _$E157
+// FUNCTION: STBC 0x00729820 _$E163
+// FUNCTION: STBC 0x00729830 _$E162
 // FUNCTION: STBC 0x00729840 _$E377
 // FUNCTION: STBC 0x00729850 _$E376
 // FUNCTION: STBC 0x00729860 _$E381
@@ -162,14 +162,14 @@
 // FUNCTION: STBC 0x00729910 _$E400
 // FUNCTION: STBC 0x00729920 _$E405
 // FUNCTION: STBC 0x00729930 _$E404
-// FUNCTION: STBC 0x00729940 _$E160
-// FUNCTION: STBC 0x00729950 _$E159
+// FUNCTION: STBC 0x00729940 _$E168
+// FUNCTION: STBC 0x00729950 _$E167
 // FUNCTION: STBC 0x00729960 _$E409
 // FUNCTION: STBC 0x00729970 _$E408
-// FUNCTION: STBC 0x00729980 _$E165
-// FUNCTION: STBC 0x00729990 _$E164
-// FUNCTION: STBC 0x007299a0 _$E170
-// FUNCTION: STBC 0x007299b0 _$E169
+// FUNCTION: STBC 0x00729980 _$E173
+// FUNCTION: STBC 0x00729990 _$E172
+// FUNCTION: STBC 0x007299a0 _$E178
+// FUNCTION: STBC 0x007299b0 _$E177
 
 // The icon manager's constructor and its exit-time destructor.
 // FUNCTION: STBC 0x007299c0 _$E438
@@ -194,7 +194,7 @@ TGIconManager::TGIconManager
 ================
 */
 // FUNCTION: STBC 0x00729b30
-TGIconManager::TGIconManager( void ) : registrations( 1, 1 ), iconGroups( 2 ), polyBlocks( 2 ), unknown6C( 37 ) {
+TGIconManager::TGIconManager( void ) : registrations( 1, 1 ), iconGroups( 2 ), polyBlocks( 2 ), images( 37 ) {
 	freeHead = NULL;
 	freeTail = NULL;
 	camera = NULL;
@@ -239,8 +239,8 @@ void TGIconManager::SetDisplayInfo( NiCamera *camera_, float scale_ ) {
 	if ( camera_ != NULL ) {
 		camera = camera_;
 		NiRender *renderer = camera->GetRenderer();
-		screenWidth = (float)renderer->VirtualSlot19();
-		screenHeight = (float)renderer->VirtualSlot20();
+		screenWidth = (float)renderer->GetBackbufferWidth();
+		screenHeight = (float)renderer->GetBackbufferHeight();
 		SetPixelCenterAdj( GetPixelCenterAdj() );
 	}
 	scale = scale_;
@@ -347,7 +347,7 @@ bool TGIconManager::DeleteIconGroup( char *name ) {
 	if ( iconGroup == NULL ) {
 		return false;
 	}
-	g_kRootWindow.VirtualSlot60();
+	g_kRootWindow.ReleasePolys();
 	for ( unsigned int i = 0; i < registrations.GetSize(); i++ ) {
 		TGIconGroupRegistration *registration = registrations.GetAt( i );
 		if ( strcmp( name, registration->name ) == 0 ) {
@@ -413,9 +413,9 @@ TGIconPoly *TGIconManager::CreateIconPoly( TGUIBatch **batches, char *groupName,
 		textureCoords[i].x = location->corners[i][0];
 		textureCoords[i].y = location->corners[i][1];
 	}
-	TGUIBatch *batch = Unknown72A940( *batches, location->texture );
+	TGUIBatch *batch = FindBatch( *batches, location->texture );
 	if ( batch == NULL ) {
-		batch = Unknown72A880( batches, location->texture, clamp );
+		batch = AddBatch( batches, location->texture, clamp );
 		if ( batch == NULL ) {
 			return NULL;
 		}
@@ -433,7 +433,7 @@ for the current display mode, then lays the root window out again.
 */
 // FUNCTION: STBC 0x0072a600
 void TGIconManager::ReloadIconGroups( void ) {
-	g_kRootWindow.VirtualSlot60();
+	g_kRootWindow.ReleasePolys();
 	unsigned int count = registrations.GetSize();
 	for ( unsigned int i = 0; i < count; i++ ) {
 		TGIconGroupRegistration *registration = registrations.GetAt( i );
@@ -458,11 +458,11 @@ void TGIconManager::Draw( void ) {
 	if ( camera != NULL ) {
 		NiRender *renderer = camera->GetRenderer();
 		if ( renderer != NULL ) {
-			renderer->VirtualSlot38( camera );
-			renderer->VirtualSlot43( true );
-			g_kRootWindow.VirtualSlot63( renderer );
-			renderer->VirtualSlot44();
-			renderer->VirtualSlot39();
+			renderer->BeginPaint( camera );
+			renderer->PushScreenPolyTransform( true );
+			g_kRootWindow.RenderBatches( renderer );
+			renderer->PopScreenPolyTransform();
+			renderer->EndPaint();
 		}
 	}
 }
@@ -509,13 +509,13 @@ void TGIconManager::FreeIconPoly( TGIconPoly *poly ) {
 
 /*
 ================
-TGIconManager::Unknown72A880
+TGIconManager::AddBatch
 
 Appends a new batch for the texture to the list.
 ================
 */
 // FUNCTION: STBC 0x0072a880
-TGUIBatch *TGIconManager::Unknown72A880( TGUIBatch **batches, NiTextureProperty *texture, int clamp ) {
+TGUIBatch *TGIconManager::AddBatch( TGUIBatch **batches, NiTextureProperty *texture, int clamp ) {
 	if ( batches == NULL ) {
 		return NULL;
 	}
@@ -549,13 +549,13 @@ void TGIconManager::SetPixelCenterAdj( float adj ) {
 
 /*
 ================
-TGIconManager::Unknown72A940
+TGIconManager::FindBatch
 
 The batch of the list that draws from the texture's image.
 ================
 */
 // FUNCTION: STBC 0x0072a940
-TGUIBatch *TGIconManager::Unknown72A940( TGUIBatch *batch, NiTextureProperty *texture ) {
+TGUIBatch *TGIconManager::FindBatch( TGUIBatch *batch, NiTextureProperty *texture ) {
 	while ( batch != NULL && batch->texture->GetImage() != texture->GetImage() ) {
 		batch = batch->next;
 	}
@@ -568,16 +568,16 @@ TGUIBatch *TGIconManager::Unknown72A940( TGUIBatch *batch, NiTextureProperty *te
 
 /*
 ================
-TGIconManager::WriteToStream
+TGIconManager::Serialize
 ================
 */
 // FUNCTION: STBC 0x0072a960
-bool TGIconManager::WriteToStream( TGStream *stream ) {
+bool TGIconManager::Serialize( TGStream *stream ) {
 	stream->WriteLong( registrations.GetSize() );
 	for ( unsigned int i = 0; i < registrations.GetSize(); i++ ) {
 		TGIconGroupRegistration *registration = registrations.GetAt( i );
 		if ( registration != NULL ) {
-			registration->WriteToStream( stream );
+			registration->Serialize( stream );
 		}
 	}
 	stream->WriteLong( iconGroups.GetSize() );
@@ -585,7 +585,7 @@ bool TGIconManager::WriteToStream( TGStream *stream ) {
 	while ( pos ) {
 		TGIconGroup *iconGroup = iconGroups.GetNext( pos );
 		if ( iconGroup != NULL ) {
-			iconGroup->WriteToStream( stream );
+			iconGroup->Serialize( stream );
 		}
 	}
 	stream->WriteFloat( scale );
@@ -596,21 +596,21 @@ bool TGIconManager::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGIconManager::ReadFromStream
+TGIconManager::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x0072a9f0
-bool TGIconManager::ReadFromStream( TGStream *stream ) {
+bool TGIconManager::UnSerialize( TGStream *stream ) {
 	long count = stream->ReadLong();
 	for ( ; count > 0; count-- ) {
 		TGIconGroupRegistration *registration = new TGIconGroupRegistration;
-		registration->ReadFromStream( stream );
+		registration->UnSerialize( stream );
 		registrations.Add( registration );
 	}
 	count = stream->ReadLong();
 	for ( ; count > 0; count-- ) {
 		TGIconGroup *iconGroup = new TGIconGroup;
-		iconGroup->ReadFromStream( stream );
+		iconGroup->UnSerialize( stream );
 		iconGroups.AddTail( iconGroup );
 	}
 	scale = stream->ReadFloat();

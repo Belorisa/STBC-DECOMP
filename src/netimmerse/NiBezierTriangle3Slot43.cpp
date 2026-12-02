@@ -1,4 +1,4 @@
-// NiBezierTriangle3Slot43.cpp -- NiBezierTriangle3::VirtualSlot43, in a unit of its own
+// NiBezierTriangle3Slot43.cpp -- NiBezierTriangle3::ComputeWeights, in a unit of its own
 //
 // The file name is invented: retail keeps this function in a unit of its own,
 // after the Bezier patch units, holding only it, its <iostream> run and the
@@ -12,24 +12,24 @@
 #include "NiBezierTriangle4.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008545c0 _$E223
+// FUNCTION: STBC 0x008545c0 _$E122
 // FUNCTION: STBC 0x008548a0 _$E48
 // FUNCTION: STBC 0x008548b0 _$E72
 // FUNCTION: STBC 0x008548c0 _$E76
 // FUNCTION: STBC 0x008548d0 _$E80
 // FUNCTION: STBC 0x008548e0 _$E84
-// FUNCTION: STBC 0x008548f0 _$E197
+// FUNCTION: STBC 0x008548f0 _$E99
 // FUNCTION: STBC 0x00854900 _$E56
 // FUNCTION: STBC 0x00854910 _$E60
 // FUNCTION: STBC 0x00854920 _$E64
 // FUNCTION: STBC 0x00854930 _$E68
-// FUNCTION: STBC 0x00854940 _$E205
-// FUNCTION: STBC 0x00854950 _$E211
-// FUNCTION: STBC 0x00854960 _$E215
-// FUNCTION: STBC 0x00854970 _$E219
+// FUNCTION: STBC 0x00854940 _$E104
+// FUNCTION: STBC 0x00854950 _$E110
+// FUNCTION: STBC 0x00854960 _$E114
+// FUNCTION: STBC 0x00854970 _$E118
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00854820 _$E230
+// FUNCTION: STBC 0x00854820 _$E130
 // FUNCTION: STBC 0x00854840 _$E17
 // FUNCTION: STBC 0x00854860 _$E15
 // FUNCTION: STBC 0x00854870 _$E23
@@ -37,7 +37,7 @@
 
 /*
 ================
-NiBezierTriangle3::VirtualSlot43
+NiBezierTriangle3::ComputeWeights
 
 Sets the weights of the ten control points at barycentric (u, v) from the
 cubic Bernstein basis, and their derivatives with u and v when the patch
@@ -45,7 +45,7 @@ has normals.
 ================
 */
 // FUNCTION: STBC 0x8545D0
-void NiBezierTriangle3::VirtualSlot43( float u, float v ) {
+void NiBezierTriangle3::ComputeWeights( float u, float v ) {
 	float w = 1.0f - u - v;
 	float u2 = u * u;
 	float v2 = v * v;
@@ -70,26 +70,26 @@ void NiBezierTriangle3::VirtualSlot43( float u, float v ) {
 		float sixWU = 6.0f * w * u;
 		float sixWV = 6.0f * w * v;
 
-		uDerivatives[0] = -threeW2;
-		uDerivatives[1] = threeW2 - sixWU;
-		uDerivatives[2] = sixWU - threeU2;
-		uDerivatives[3] = threeU2;
-		uDerivatives[4] = -sixWV;
-		uDerivatives[5] = sixWV - sixUV;
-		uDerivatives[6] = sixUV;
-		uDerivatives[7] = -threeV2;
-		uDerivatives[8] = threeV2;
-		uDerivatives[9] = 0.0f;
+		duWeight[0] = -threeW2;
+		duWeight[1] = threeW2 - sixWU;
+		duWeight[2] = sixWU - threeU2;
+		duWeight[3] = threeU2;
+		duWeight[4] = -sixWV;
+		duWeight[5] = sixWV - sixUV;
+		duWeight[6] = sixUV;
+		duWeight[7] = -threeV2;
+		duWeight[8] = threeV2;
+		duWeight[9] = 0.0f;
 
-		vDerivatives[0] = -threeW2;
-		vDerivatives[1] = -sixWU;
-		vDerivatives[2] = -threeU2;
-		vDerivatives[3] = 0.0f;
-		vDerivatives[4] = threeW2 - sixWV;
-		vDerivatives[5] = sixWU - sixUV;
-		vDerivatives[6] = threeU2;
-		vDerivatives[7] = sixWV - threeV2;
-		vDerivatives[8] = sixUV;
-		vDerivatives[9] = threeV2;
+		dvWeight[0] = -threeW2;
+		dvWeight[1] = -sixWU;
+		dvWeight[2] = -threeU2;
+		dvWeight[3] = 0.0f;
+		dvWeight[4] = threeW2 - sixWV;
+		dvWeight[5] = sixWU - sixUV;
+		dvWeight[6] = threeU2;
+		dvWeight[7] = sixWV - threeV2;
+		dvWeight[8] = sixUV;
+		dvWeight[9] = threeV2;
 	}
 }

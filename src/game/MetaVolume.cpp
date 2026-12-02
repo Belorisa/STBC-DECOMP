@@ -29,8 +29,8 @@
 // FUNCTION: STBC 0x004bc990 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004bc9d0 _$E45
-// FUNCTION: STBC 0x004bc9e0 _$E44
+// FUNCTION: STBC 0x004bc9d0 _$E52
+// FUNCTION: STBC 0x004bc9e0 _$E51
 // FUNCTION: STBC 0x004bc9f0 _$E63
 // FUNCTION: STBC 0x004bca00 _$E62
 // FUNCTION: STBC 0x004bca10 _$E67
@@ -39,26 +39,26 @@
 // FUNCTION: STBC 0x004bca40 _$E70
 // FUNCTION: STBC 0x004bca50 _$E75
 // FUNCTION: STBC 0x004bca60 _$E74
-// FUNCTION: STBC 0x004bca70 _$E194
-// FUNCTION: STBC 0x004bca80 _$E193
-// FUNCTION: STBC 0x004bcaa0 _$E199
-// FUNCTION: STBC 0x004bcab0 _$E198
-// FUNCTION: STBC 0x004bcac0 _$E203
-// FUNCTION: STBC 0x004bcad0 _$E202
-// FUNCTION: STBC 0x004bcae0 _$E211
-// FUNCTION: STBC 0x004bcaf0 _$E210
-// FUNCTION: STBC 0x004bcb00 _$E218
-// FUNCTION: STBC 0x004bcb10 _$E217
-// FUNCTION: STBC 0x004bcb20 _$E222
-// FUNCTION: STBC 0x004bcb30 _$E221
-// FUNCTION: STBC 0x004bcb40 _$E226
-// FUNCTION: STBC 0x004bcb50 _$E225
-// FUNCTION: STBC 0x004bcb60 _$E230
-// FUNCTION: STBC 0x004bcb70 _$E229
-// FUNCTION: STBC 0x004bcb80 _$E236
-// FUNCTION: STBC 0x004bcb90 _$E235
-// FUNCTION: STBC 0x004bcba0 _$E184
-// FUNCTION: STBC 0x004bcbb0 _$E183
+// FUNCTION: STBC 0x004bca70 _$E92
+// FUNCTION: STBC 0x004bca80 _$E91
+// FUNCTION: STBC 0x004bcaa0 _$E97
+// FUNCTION: STBC 0x004bcab0 _$E96
+// FUNCTION: STBC 0x004bcac0 _$E101
+// FUNCTION: STBC 0x004bcad0 _$E100
+// FUNCTION: STBC 0x004bcae0 _$E114
+// FUNCTION: STBC 0x004bcaf0 _$E113
+// FUNCTION: STBC 0x004bcb00 _$E118
+// FUNCTION: STBC 0x004bcb10 _$E117
+// FUNCTION: STBC 0x004bcb20 _$E122
+// FUNCTION: STBC 0x004bcb30 _$E121
+// FUNCTION: STBC 0x004bcb40 _$E129
+// FUNCTION: STBC 0x004bcb50 _$E128
+// FUNCTION: STBC 0x004bcb60 _$E133
+// FUNCTION: STBC 0x004bcb70 _$E132
+// FUNCTION: STBC 0x004bcb80 _$E139
+// FUNCTION: STBC 0x004bcb90 _$E138
+// FUNCTION: STBC 0x004bcba0 _$E144
+// FUNCTION: STBC 0x004bcbb0 _$E143
 
 // The class's NiRTTI: its dynamic initialiser and exit-time destructor.
 // FUNCTION: STBC 0x004bbd10 _$E408
@@ -83,7 +83,7 @@ MetaVolume::MetaVolume
 // FUNCTION: STBC 0x004bbde0
 MetaVolume::MetaVolume( const NiPoint3 &center_, float radius_, float strength_ )
 	: center( center_ ), radius( radius_ ), radiusSquared( radius_ * radius_ ), strength( strength_ ) {
-	UpdateBounds();
+	CalculateBounds();
 }
 
 /*
@@ -97,14 +97,14 @@ MetaVolume::~MetaVolume() {
 
 /*
 ================
-MetaVolume::SetRadius
+MetaVolume::SetInfluRad
 ================
 */
 // FUNCTION: STBC 0x004bbe90
-void MetaVolume::SetRadius( float radius_ ) {
+void MetaVolume::SetInfluRad( float radius_ ) {
 	radius = radius_;
 	radiusSquared = radius_ * radius_;
-	UpdateBounds();
+	CalculateBounds();
 }
 
 /*
@@ -119,11 +119,11 @@ void MetaVolume::SetStrength( float strength_ ) {
 
 /*
 ================
-MetaVolume::UpdateBounds
+MetaVolume::CalculateBounds
 ================
 */
 // FUNCTION: STBC 0x004bbec0
-void MetaVolume::UpdateBounds( void ) {
+void MetaVolume::CalculateBounds( void ) {
 	boxMin = boxMax = center;
 	float extent = radius;
 	boxMin.x -= extent;
@@ -136,15 +136,15 @@ void MetaVolume::UpdateBounds( void ) {
 
 /*
 ================
-MetaVolume::CreateDebugNode
+MetaVolume::GetInfluenceGeometry
 
 A new node holding a copy of the sphere model, scaled to the radius.
 ================
 */
 // FUNCTION: STBC 0x004bbf20
-NiNode *MetaVolume::CreateDebugNode( void ) {
+NiAVObject *MetaVolume::GetInfluenceGeometry( void ) const {
 	if ( sphereModel == NULL ) {
-		BuildSphereModel();
+		BuildUnitSphere();
 	}
 	NiNode *node = new NiNode;
 	node->AttachChild( (NiAVObject *)sphereModel->Clone(), false );
@@ -160,7 +160,7 @@ NiNode *MetaVolume::CreateDebugNode( void ) {
 
 /*
 ================
-MetaVolume::BuildSphereModel
+MetaVolume::BuildUnitSphere
 
 The unit sphere of the debug nodes: an icosahedron whose twenty faces are
 each split in four at their edges' midpoints, every vertex pushed out to
@@ -169,7 +169,7 @@ the unit sphere, drawn in wireframe.
 */
 // FUNCTION: STBC 0x004bbfd0
 // DRAFT: inline budget: this build calls NiProperty::SetBit out of line in the wireframe property's constructor (44 nested units short), where retail expands and folds it; vertexCount and vertices swap ebx and ebp; the face table's stores and the second and third edges' Length squares are ordered differently
-void MetaVolume::BuildSphereModel( void ) {
+void MetaVolume::BuildUnitSphere( void ) {
 	// the icosahedron's faces, and its corners on three golden rectangles
 	NiPoint3 corners[12] = {
 		NiPoint3( 1.618034f, 1.0f, 0.0f ),	NiPoint3( -1.618034f, 1.0f, 0.0f ),
@@ -239,18 +239,20 @@ void MetaVolume::BuildSphereModel( void ) {
 
 /*
 ================
-MetaVolume::GetTotalStrength
+MetaVolumePool::GetSampleAtPoint
 
 The sum of the volumes' strengths at the point. The list is never empty.
+The name, the owner and the references are DamageTool.exe's (0x413850,
+the same instructions).
 ================
 */
 // FUNCTION: STBC 0x004bc750
-float MetaVolume::GetTotalStrength( const NiPoint3 *point, NiTArray< NiPointer<MetaVolume> > *volumes ) {
+float MetaVolumePool::GetSampleAtPoint( const NiPoint3 &point, NiTArray< NiPointer<MetaVolume> > &volumes ) {
 	float total = 0.0f;
-	NiPointer<MetaVolume> *volume = volumes->GetBase();
-	unsigned int count = volumes->GetSize();
+	NiPointer<MetaVolume> *volume = volumes.GetBase();
+	unsigned int count = volumes.GetSize();
 	do {
-		total += ( *volume )->GetSampleAt( *point );
+		total += ( *volume )->GetSampleAt( point );
 		volume++;
 	} while ( --count );
 	return total;
@@ -258,15 +260,16 @@ float MetaVolume::GetTotalStrength( const NiPoint3 *point, NiTArray< NiPointer<M
 
 /*
 ================
-MetaVolume::Unknown4BC7C0
+MetaVolume::GetSampleAndNormalAtPoint
 
-GetTotalStrength that also adds up, in direction, each volume's offset to
-the point scaled by its strength there. The list is never empty.
+MetaVolumePool::GetSampleAtPoint's sum that also adds up, in direction, each volume's offset to
+the point scaled by its strength there. The list is never empty (name
+invented, from what it sums).
 ================
 */
 // FUNCTION: STBC 0x004bc7c0
 // DRAFT: x87 order: retail squares the offset's x, z, then y from its stack copy and scales y and x off the stack; this build keeps z on the stack top
-float MetaVolume::Unknown4BC7C0( const NiPoint3 *point, NiTArray< NiPointer<MetaVolume> > *volumes, NiPoint3 *direction ) {
+float MetaVolume::GetSampleAndNormalAtPoint( const NiPoint3 *point, NiTArray< NiPointer<MetaVolume> > *volumes, NiPoint3 *direction ) {
 	float total = 0.0f;
 	NiPointer<MetaVolume> *volume = volumes->GetBase();
 	unsigned int count = volumes->GetSize();
@@ -290,18 +293,20 @@ float MetaVolume::Unknown4BC7C0( const NiPoint3 *point, NiTArray< NiPointer<Meta
 
 /*
 ================
-MetaVolumePool::GetVolumesInBox
+MetaVolumePool::GetInfluencing
+
+The name and the references are DamageTool.exe's (0x4138C0).
 ================
 */
 // FUNCTION: STBC 0x004bc890
-void MetaVolumePool::GetVolumesInBox( const NiPoint3 *boxMin, const NiPoint3 *boxMax, NiTArray< NiPointer<MetaVolume> > *volumes ) {
+void MetaVolumePool::GetInfluencing( const NiPoint3 &boxMin, const NiPoint3 &boxMax, NiTArray< NiPointer<MetaVolume> > &volumes ) {
 	NiPointer<MetaVolume> *volume = objects.GetBase();
 	unsigned int count = objects.GetSize();
 	do {
-		if ( boxMin->x <= ( *volume )->GetBoxMax().x && boxMax->x >= ( *volume )->GetBoxMin().x
-		  && boxMin->y <= ( *volume )->GetBoxMax().y && boxMax->y >= ( *volume )->GetBoxMin().y
-		  && boxMin->z <= ( *volume )->GetBoxMax().z && boxMax->z >= ( *volume )->GetBoxMin().z ) {
-			volumes->Add( *volume );
+		if ( boxMin.x <= ( *volume )->GetBoxMax().x && boxMax.x >= ( *volume )->GetBoxMin().x
+		  && boxMin.y <= ( *volume )->GetBoxMax().y && boxMax.y >= ( *volume )->GetBoxMin().y
+		  && boxMin.z <= ( *volume )->GetBoxMax().z && boxMax.z >= ( *volume )->GetBoxMin().z ) {
+			volumes.Add( *volume );
 		}
 		volume++;
 	} while ( --count );

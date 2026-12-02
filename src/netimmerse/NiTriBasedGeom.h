@@ -29,33 +29,35 @@
 class NiOBBRoot;
 struct NiCollisionIntersect;
 
-/*
-================
-NiTriBasedGeomLoadRecord
-
-The record level of the triangle geometry classes: NiGeometry's, adding
-nothing. The class name is invented.
-
-Evidence: the load records mirror the object classes, and the creation
-functions of NiTriShape's and NiParticles's subclasses expand their records'
-constructors as deep as a record two levels under NiGeometry's allows
-(NiEnvMappedTriShape::CreateObject, 0x7FB610, NiAutoNormalParticles's,
-0x7F60F0); the vtable stores of this level are dead in every inlined
-constructor.
-================
-*/
-class NiTriBasedGeomLoadRecord : public NiGeometryLoadRecord {
-};
-
 // FUNCTION: STBC 0x007F1230 ??_GNiTriBasedGeom@@UAEPAXI@Z
 class NiTriBasedGeom : public NiGeometry {
 public:
+	/*
+	================
+	NiTriBasedGeom::LinkRecord
+
+	The record level of the triangle geometry classes: NiGeometry's, adding
+	nothing. The class name follows DamageTool.exe's records (no build shows this one).
+
+	Evidence: the load records mirror the object classes, and the creation
+	functions of NiTriShape's and NiParticles's subclasses expand their records'
+	constructors as deep as a record two levels under NiGeometry's allows
+	(NiEnvMappedTriShape::CreateFromStream, 0x7FB610, NiAutoNormalParticles's,
+	0x7F60F0); the vtable stores of this level are dead in every inlined
+	constructor.
+	================
+	*/
+	class LinkRecord : public NiGeometry::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x007F1220 ?GetRTTI@NiTriBasedGeom@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
 	virtual NiObject *		CreateClone();
+protected:
 	virtual void			ProcessClone( NiObject *clone );
+public:
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -68,11 +70,11 @@ public:
 	virtual					~NiTriBasedGeom();
 
 	// deletes the bounding box tree
-	virtual void			VirtualSlot24();
+	virtual void			DestroyOBB();
 
 	// TODO identity: the collision tests against another object, through
 	// the bounding box trees or the triangles
-	virtual bool			TestCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
+	virtual bool			TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
 	virtual int				FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
 	virtual bool			FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiPick &pick );
 
@@ -82,30 +84,42 @@ public:
 	// a triangle's three vertices, in model or world space
 	virtual void			GetModelTriangle( unsigned short index, NiPoint3 *&vertex0, NiPoint3 *&vertex1, NiPoint3 *&vertex2 ) = 0;
 	virtual void			GetWorldTriangle( unsigned short index, NiPoint3 *&vertex0, NiPoint3 *&vertex1, NiPoint3 *&vertex2 ) = 0;
-	// a triangle's three vertex indices. DamageTool.exe declares it
-	// non-const (GetPickInfo, UAE), its NiTriStrips copy byte-identical to
-	// retail's 0x80EF80; non-const here costs that copy its match, so the
-	// body's spelling differs from the original somewhere and const stays
-	// FUNCTION: STBC 0x007F1260 ?GetTriangleIndices@NiTriBasedGeom@@UBEXGAAG00@Z
-	virtual void			GetTriangleIndices( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 ) const {}
+	// a triangle's three vertex indices: DamageTool.exe's name and its
+	// non-const declaration (UAE), which NiTriStrips's copy (0x80EF80, whose
+	// local statics' names carry the function's) needs to match
+	// FUNCTION: STBC 0x007F1260 ?GetPickInfo@NiTriBasedGeom@@UAEXGAAG00@Z
+	virtual void			GetPickInfo( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 ) {}
 
+protected:
 							NiTriBasedGeom( NiTriBasedGeomData *data );
 							NiTriBasedGeom();
+public:
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	// whether a ray meets a triangle (only its front face when frontOnly is
 	// set): the point, the distance along the ray and the barycentric
-	// coordinates of the hit (name invented)
+	// coordinates of the hit (DamageTool.exe's name)
 	static bool				IntersectTriangle( const NiPoint3 &origin, const NiPoint3 &dir, const NiPoint3 &vertex0,
 											   const NiPoint3 &vertex1, const NiPoint3 &vertex2, bool frontOnly,
 											   NiPoint3 &intersect, float &distance, float &u, float &v );
 
+	// Clears the counts, and reads them (DamageTool.exe's ClearStatistics
+	// and GetStatistics, which place them in this class; UtopiaModule's
+	// frame calls them around the rendered set's draw).
+	static void				ClearStatistics();
+	static void				GetStatistics( unsigned int &shapes, unsigned int &triangles, unsigned int &vertices );
+
 	static const NiRTTI		rtti;
 
 protected:
+	// what the Display functions have drawn (names invented from their use)
+	static unsigned int		shapesDrawn;
+	static unsigned int		trianglesDrawn;
+	static unsigned int		verticesDrawn;
+
 	void					CopyMembers( NiTriBasedGeom *dest );
 
 	NiTriBasedGeomData *	GetTriData() const { return (NiTriBasedGeomData *)(NiGeometryData *)modelData; }
@@ -128,14 +142,16 @@ protected:
 								return data->GetActiveVertexCount();
 							}
 
-	// the triangle collision tests (names invented): every world triangle
+public:
+	// the triangle collision tests (DamageTool.exe's names): every world triangle
 	// against the other object's triangles, or against its world volume
-	bool					TestTriangles( float deltaTime, NiTriBasedGeom *other );
-	int						FindTriangles( float deltaTime, NiTriBasedGeom *other, bool calcNormals,
+	bool					TriTriTestIntersect( float deltaTime, NiTriBasedGeom *other );
+	int						TriTriFindIntersect( float deltaTime, NiTriBasedGeom *other, bool calcNormals,
 										   NiCollisionIntersect &intersect );
-	bool					TestVolumeTriangles( float deltaTime, NiAVObject *other );
-	int						FindVolumeTriangles( float deltaTime, NiAVObject *other, bool calcNormals,
+	bool					TriToBndVolTestIntersect( float deltaTime, NiAVObject *other );
+	int						TriToBndVolFindIntersect( float deltaTime, NiAVObject *other, bool calcNormals,
 												 NiCollisionIntersect &intersect );
+protected:
 
 	NiOBBRoot *				obbRoot;		// owned, or NULL
 };

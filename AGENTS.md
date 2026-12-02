@@ -38,19 +38,19 @@ the rules that always apply. Read the rest when the task needs it:
 | `gate` | the checks that must hold before a commit or merge | `python tools/decomp.py gate`, then `python tools/decomp.py regress` |
 | `disasm` / `xref` / `class` | retail assembly, callers and callees, vtables | the `ghidra` MCP tools (`disassemble_function`, `get_xrefs_to`, `decompile_function_by_address`, `list_strings`) |
 | `ghidra names` | push the source's names and types into Ghidra | refreshed at every merge; then `ApplyStbcAll.java` in Ghidra |
-| `permute <function>` | a permuter | none: the `c2-residue` skill reads the back end's decisions with `c2trace`, then tries hand-written spellings with `trial` |
+| `permute <function>` | a permuter restricted to reader-safe rewrites (user's ruling, 2026-11-23) | `python tools/permute.py 0x41F350 [--minutes M] [--beam N] [--depth D]`: diagnosis-guided (`--mode full` for every rewrite; `python tools/permute_guide.py <addr>` prints the diagnosis alone), witnesses on exact candidates (AnimOnly at /Od, sibling builds), `--group hdr-x` / `--shared HEADER[:NAME]` for a shared header definition; an exact hit still answers to the code rules |
 | `merge <slot>` | the orchestrator's lane merge | `python tools/merge_lane.py merge <slot> -m "merge: lane/x (...)"`; a worker runs `merge_lane.py check` first |
 | `packet <function>` | everything a worker needs for one function, in one file | `python tools/packet.py 0x6C4D90 [...]`: read it instead of exploring |
 | `c2trace <function>` | the real back end's decisions for one function: an inline, register or frame wall becomes arithmetic (inline sites with cost, budget and verdict; `--regs`, `--frame`, `--cost`, `--whatif`, `--retail`) | `python tools/c2trace.py 0x59A2C0 [--regs] [--frame] [--cost]` (options: `docs/toolchain.md`; rules: `docs/c2-backend.md`) |
 | `framemap <function>` | a frame or register wall: retail's frame slots and callee-saved registers beside ours, ours named, with a one-line reading | `python tools/framemap.py 0x712A60` (`--rev <rev>`, `--source <file>`) |
 | `similar <function>` | matched functions whose retail code looks alike: worked examples | `python tools/similar.py 0x5AD450` |
-| `trial` | fast variant compiles of one function from a preprocessed unit, bounded by the user's ruling (one variant shown to move the output first, at most 20 hand-written variants a run; an exact one is a clue, not an answer) | `python tools/trial.py 0x59D5B0 a.cpp [b.cpp ...] [--show]` |
+| `trial` | fast variant compiles of one function from a preprocessed unit: any number of variants, hand-written or generated (user's ruling, 2026-11-23); an exact one is applied to `src/` and still answers to the code rules | `python tools/trial.py 0x59D5B0 a.cpp [b.cpp ...] [--show]` |
 | `openwork` / `triage` / `phases` | what is open, and who takes it | `python tools/openwork.py class ShipClass`, `triage [Class]`, `phases`, `groups [ID]` (shared walls), `headers [NAME]` (header leads across the cards: changed or only pointed at), `untried [LO HI] [MIN]` |
 | `rules [<unit>]` | the rule checker: [match] and advisory findings | `python tools/decomp.py rules [<unit>]` |
-| `cards` | each open function's history | `python tools/cards.py show <addr>`; after a try that didn't match, `cards.py add <addr> --by <model> --how "..." [--wall <class>] [--group <id>]` |
+| `cards` | each open function's history | `python tools/cards.py show <addr>`; after a try that didn't match, `cards.py add <addr> --by <model> --how "..." [--wall <class>] [--group <id>]`; a naming lane's entry is `--rename` (bytes unchanged: kept out of the tries a worker reads) |
 | `levers` | what earlier lanes learned | `docs/levers/` (index: `docs/levers/README.md`); `packet` quotes the closest entries |
 
-The report and lead tools (`callset`, `sdkdebug`, `sibling`, `ctxscan`, `dupescan`, `nocall`, `c2il`, `linkcheck`,
+The report and lead tools (`callset`, `evidencefit`, `sdkdebug`, `sibling`, `ctxscan`, `dupescan`, `nocall`, `c2il`, `linkcheck`,
 `clanglint`, `eaxcheck`, `linkready`, `layoutcheck`, `vtslots`, `advisory`, `names`, `levercheck`, `units`,
 `comdat`, `statics`, `annotate-inlines`, `trace`) are in `docs/toolchain.md`, "Report and lead tools"; options and
 procedures for every tool are in its "Tools in detail".
@@ -61,6 +61,9 @@ compiled. Generated output goes to `build/` (ignored): `build/obj/`, `build/repo
 **Statuses** printed by `build`/`match`:
 - `MATCH`: instructions, constants and every relocation target identical; the padding up to the next boundary
   of the object section's own alignment (16 bytes for `/O2` code, 1 for the packed CRT library) is fill. Shown as `MATCH-PENDING` when the rule checker has a [match] finding.
+- `DATA` lines of `build`: an annotated datum that doesn't hold: its content differs, or a pointer in it has no
+  recorded referent (a datum has no `REFERENT` state: an unrecorded pointer carries retail's own value through the
+  comparison, so it fails until the referent is recorded). The gate fails on one.
 - `REFERENT`: bytes identical, but a referent's identity isn't recorded yet (`unknown referent _Name (retail
   0x...)`). Record it (see "Referents") and it becomes `MATCH`. Not counted until then.
 - `WRONG-REFERENT`: bytes identical, but a referent resolves to the wrong address or holds different content.
@@ -70,6 +73,10 @@ compiled. Generated output goes to `build/` (ignored): `build/obj/`, `build/repo
   read from the two disassemblies (`tools/walls.py`): where to look first, not a verdict that the wall is bounded.
 - `PATCHED <score>`: a function under a `// PATCHED:` note (Policies): the original, compared with retail's patched
   bytes. Never spliced by the gate; the summary, `openwork` and `rules` list it apart, neither matched nor open.
+- `NOTE WARNING` lines of `build`: a `// PARKED:` or `// DRAFT:` note on a function that is exact (remove it), a
+  MATCH-PENDING or annotated ORIGINAL-ASM function without its row in `config/exceptions.md`, a MATCH-PENDING row
+  whose function is no longer pending. `regress` names, on a `pending` line, a function the baseline counted that
+  is MATCH-PENDING now.
 
 **Referents.** Every relocation target is resolved, never masked:
 - functions and data annotated anywhere in `src/` resolve to their annotated address;
@@ -100,7 +107,7 @@ compiled. Generated output goes to `build/` (ignored): `build/obj/`, `build/repo
   return-type line). Only comment lines may come between. The decorated name is needed only for overloads,
   templates and operators.
 - `// DATA: STBC 0x<address> [decorated-name]` goes directly above a global's definition. Initialised data is
-  verified by content. A function-local `static` needs its compiled name, which VC6 prefixes with an underscore
+  verified by content, over the datum's whole extent (a zero tail of ours is compared like any other byte). A function-local `static` needs its compiled name, which VC6 prefixes with an underscore
   (`_?roots@?1??PathLength@NiPathController@@IBEMIIM@Z@4PAMA`).
 - A compiler-generated member (an implicit destructor, its `??_G`) is annotated directly above its class
   definition, and the decorated name is required.
@@ -112,10 +119,17 @@ compiled. Generated output goes to `build/` (ignored): `build/obj/`, `build/repo
 - `@<unit>` at the end of an annotation (`// FUNCTION: STBC 0x0085ad7b @crt/wincrt0`) binds it to that including
   unit explicitly, when the file's own unit compiles a different variant of the same function. In a header it
   names the unit whose copy of an inline or template instance retail kept, when several units emit it. When retail
-  kept more than one unit's copy (the linker didn't fold them: `TGStream::ReadBool` at 0x6D2030 and 0x6D3330), each
+  kept more than one unit's copy (the linker didn't fold them; no case is proven yet: every second copy checked so
+  far was another name, an override, a copy constructor or another template argument, so settle one with vtable slots
+  and funclet parents, `tools/twins.py --who`, before annotating it twice), each
   copy gets its own annotation with its unit's `@unit`, and each unit's references resolve to its own copy; a unit
   without an annotated copy takes the copy retail names, the same one at every use. Only a COMDAT (inline or
-  template) symbol may have several addresses, and one unit annotates it at one.
+  template) symbol may have several addresses, and one unit annotates it at one. The other way round never holds:
+  **VC6's linker didn't fold identical COMDATs of different names** (user's ruling, 2026-11-25: retail keeps 64
+  byte-identical 27-byte `~NiPointer<T>` copies at distinct addresses, `tools/twins.py --groups --name NiPointer`), so
+  one address is one name. An address our compiled code reaches under two names (`tools/ehcompare.py --names`) means
+  one of them is wrong in our source: a local's or member's type, or the annotation. The callers' evidence decides
+  which side is fixed.
 - `// MATCH-PENDING: <rule>, <reason>` inside a function records a reviewer's verdict the checker can't see (for
   example an unused local kept only to reproduce a frame slot): the checker reports it as a [match] finding.
 - `// PARKED: <one-line reason>` directly under a `FUNCTION` annotation marks a bounded stop.
@@ -123,8 +137,10 @@ compiled. Generated output goes to `build/` (ignored): `build/obj/`, `build/repo
   evidence, score short of exact, budget spent (orchestrator skill, "Phases"). Like any non-exact function it stays
   out of the gate. `PARKED` replaces it once someone has worked the function and named its wall.
 - `// ORIGINAL-ASM` under a `FUNCTION` annotation: the evidence shows the function was written in assembly, or is C
-  with an inline `__asm` block of the original's (user's ruling, 2026-11-03: the block stays in the source and the
-  function is listed apart, counted neither matched nor open; NetFile::GetFileChecksum's `rol`).
+  with an inline `__asm` block of the original's (user's rulings, 2026-11-03 and 2026-11-26: the block stays in the
+  source and the function is listed apart, counted neither matched nor open; NetFile::GetFileChecksum's `rol`). It is
+  still compared and spliced by the gate; the summary counts it on the ORIGINAL-ASM line, and it has a row in
+  `config/exceptions.md`.
 
 ### Policies
 
@@ -133,32 +149,54 @@ section before relying on one (a merge acceptance, an invented helper, a flag, a
 
 - Ghidra, decompiler included, is allowed for analysis. Its output is evidence, never source to paste.
 - Running the game is allowed for behaviour questions.
-- Commit messages: `match: <what>`, `cards: <what>` (a commit that only adds card entries), `tools: <what>`,
-  `rules: <what>`, `docs: <what>`, `merge: <lane>`. A subject is one line; a merge's list of matches and raised
-  scores goes in the body.
+- Commit messages: `match: <what>`, `names: <what>` (a naming lane's commit: names only, bytes unchanged),
+  `cards: <what>` (a commit that only adds card entries), `tools: <what>`, `rules: <what>`, `docs: <what>`,
+  `baseline: <what>` (only `config/baseline.json` and the README counts), `merge: <lane>`. A subject is one line; a
+  merge's list of matches and raised scores goes in the body, above the record `merge_lane.py` appends (what it
+  listed for review). Every merge has its `merge:` commit, an empty one when the baseline didn't move.
+- A change to `src/` on main goes through a slot and the merge, or, for a few lines applying a ruling, is committed
+  on main with `gate` and `regress` run on the committed tree and their closing lines quoted in the commit body.
 - Only the orchestrator updates `config/baseline.json` and the README numbers, at merge. A lane can't change the
-  verifier: a hook refuses, inside a slot worktree, writes to the baseline, `tools/decomp.py`, `tools/rules.py`,
-  `tools/merge_lane.py`, `orig/` and `build/gate/`. A lane that needs one changed reports it.
-- **Lost matches go to the user**, with two standing exceptions accepted at merge and listed. A function in
-  `config/declaration_sensitive.txt` (only the user adds one) may flip between its known byte states when its source
-  is unchanged. A score dip in an edited, non-matching function is accepted with `--accept` when the change is an
-  evidence-backed correction recorded on its card; a dip from a spelling experiment is not.
+  verifier: a hook (`tools/hooks/protect_verifier.py`) refuses, inside a slot worktree, writes to the baseline,
+  `config/declaration_sensitive.txt`, `config/toolchain.json`, `tools/decomp.py` and what it imports (`coff.py`,
+  `pe.py`, `walls.py`, `vc6.py`, `dataextent.py`, `funcsource.py`, `twins.py`), `tools/rules.py`,
+  `tools/merge_lane.py`, the hook and its registration (`.claude/settings.json`, `settings.local.json`),
+  `tools/vc6/`, `orig/` and `build/gate/`; it refuses any write outside the slot's own worktree (temp files aside)
+  and `git apply`, `git am` and `patch`, and it refuses when it fails. A lane that
+  needs one changed reports it. The merge is the
+  backstop: it stops on a lane that changes what judges it (`tools/`, `config/project.json`, `upstream/`,
+  `config/declaration_sensitive.txt`, `.claude/`, `AGENTS.md`, `docs/rulings.md`) unless the orchestrator has read
+  that diff (`--allow-tooling`), and lists how much the lane changed `config/symbols.txt`, `config/vtables.txt` and
+  `config/exceptions.md`.
+- **Lost matches go to the user**, with the standing exceptions `docs/rulings.md` lists, each accepted at merge
+  and listed. A function in `config/declaration_sensitive.txt` (only the user adds one) may flip between its known
+  byte states when its source is unchanged: the states are recorded on its line by hash, and a state not recorded
+  is a regression that goes to the user. A score dip in an edited, non-matching function is accepted with
+  `--accept` when the change is an evidence-backed correction recorded on its card; a dip from a spelling
+  experiment is not. A `_$E` stub lost by re-placing a static-initialiser run, and a match lost to a statement the
+  lineage or the debug build proves, are accepted as their rulings say.
 - **Declaration-count walls**: a function under 1000 bytes is never parked as declaration-sensitive without a
   `ctxscan` run or a header-only A/B that flips it. It may be restored by a real declaration or include only, with
   its evidence in a comment; dummy declarations are a fakematch, and headers are never tuned to hold a function.
 - **Invented helpers** are marked `(invented)` at the code and listed at merge. The function a helper closes is
-  `MATCH` when a sibling build, a debug copy, the lineage text, the inline `unsigned short` widening idiom or a
-  `fld`/`fstp` copy retail has as an instruction of its own shows the helper or the named local existed, and `MATCH-PENDING` when only budget arithmetic, the schedule or the bytes do (the test and
+  `MATCH` when a sibling build, a debug copy, the lineage text, the inline `unsigned short` widening idiom, a
+  `fld`/`fstp` copy retail has as an instruction of its own, a proven compiler rule that places the statement or
+  retail's EH states show the helper or the named local existed, and `MATCH-PENDING` when only budget arithmetic,
+  the schedule, the frame's size or the bytes do (a bare scope block included) (the test and
   its cases: `docs/rulings.md`, "Invented helpers and invented text").
-- **Names**: a placeholder is named from direct evidence or lineage. Behaviour-derived names wait until the tree
-  matches; before then one is written only where it actively helps open work, marked `(name invented)` and proven
-  byte-neutral with `c2il` and the gate.
+- **Names**: a placeholder is named from direct evidence or lineage first. Behaviour-derived names are allowed
+  (user's ruling, 2026-11-30), in open units too (2026-12-01), each marked `(name invented)`, proven byte-neutral
+  with `c2il` and the gate, and given by one Opus lane per class.
 - **Listed apart**, counted neither matched nor open and recorded in `config/exceptions.md`: `PATCHED` (binary-patched
   in retail, written as the original), `ORIGINAL-ASM` (assembly sources, CRT `.asm` routines included; no assembler
   is added), `IMPORT-THUNK`, `LIBRARY-DATA`.
 - **Build flags are the user's**: game units build without a precompiled header, NetImmerse with `/YX`. A unit gets
   its own `/YX` or `/Ob2` only when both its matches and its retail section order (`comdat.py order`) improve, the
-  evidence recorded beside the entry in `config/project.json`.
+  evidence recorded under the key's entry in `docs/toolchain.md` ("config/project.json"; the JSON holds no
+  comments). For `/YX`, retail's own EH states may stand in for
+  section order when they show deferred inline copies and the unit gains with nothing lost (six units; one more,
+  DamagePolygonizer, is in on matches and section order;
+  a doubt is kept on record and the rule is not generalised: `docs/rulings.md`).
 - **NetImmerse evidence**: the SDK's debug build (`tools/sdkdebug.py`) proves names, files and statements; the
   Gamebryo lineage text is followed, and where retail's bytes disagree with it the bytes win, with a comment at the
   code naming the functions that decide it.
@@ -167,9 +205,9 @@ section before relying on one (a merge acceptance, an invented helper, a flag, a
   definition has no `static`; `@unit` names the unit whose copy retail kept, strictly.
 - **A constant retail keeps in two copies is two spellings**, chased in the source, never accepted by relaxing the
   referent rule.
-- **Fast variant trials are bounded**: one variant first shown to move the output, then at most about 20
-  hand-written variants per function, never generated mutations. A result is a clue; the spelling still needs
-  evidence.
+- **Variant trials and permuters are allowed** (user's ruling, 2026-11-23): generated variants, any number, and a
+  permuter. The gate, the [match] rules and the reader test still decide what counts; a fakematch is MATCH-PENDING
+  whatever produced it.
 - **Cards** (`cards/<addr>.jsonl`) are a data record, not documentation. The merge writes their score entries;
   workers append tries with `tools/cards.py add`, never by editing old lines. A try that changes or A/B's a shared
   header carries `--group hdr-<slug>` on every card it moved, and names the header file.
@@ -183,7 +221,15 @@ These are the generic rules' load-bearing lines (the template has them in full).
   every relocation target identical to retail's, and the retail image with every such function spliced in still
   hashes to the retail hash. Nothing else counts: not "looks equivalent", not a local diff of zero, not a closeness
   score, not an agent's verdict. Unmatched or non-matching source never enters the gated build. Write "matched" or
-  "banked" only from the gate's printed success line. What that line does not prove is below.
+  "banked" only from the gate's printed success line. What that line does not prove is below. The image hash is not
+  a second, independent check of the comparison: the gate splices only bytes the comparison already found equal to
+  retail's, so the hash proves the splice (addresses, sizes, the matched set's consistency), and the comparison
+  itself (relocations resolved, referents verified by content, fill, claims) is guarded by the verifier's mutation
+  tests, `tools/tests/test_verifier_mutations.py` (run them after any change to `decomp.py`). Before it compiles,
+  the gate requires `tools/vc6` to be the recorded toolchain (a digest of the folder against
+  `config/toolchain.json`: the compiler and its headers are in no diff). It also fails on a symbol conflict, on an
+  annotated datum that doesn't hold (content, or a pointer whose referent isn't recorded) and on annotated data
+  that overlap (`tools/dataextent.py`).
 - **Commit matched work the moment it exists**, and never gate on a dirty tree (other than tool-database churn).
   Stage only your own unit of work, and never commit build state.
 - **Levers are disposable experiments.** Never keep probes, unused declarations, fake locals, `volatile` carriers,
@@ -207,6 +253,12 @@ These are the generic rules' load-bearing lines (the template has them in full).
   instruction of its own in retail, stays R17 fake code. The checker can't tell a real BUG note from an excuse, so
   an empty note excuses nothing, and `merge_lane.py` lists every new BUG and RULE-EXCEPTION note, and every
   removed MATCH-PENDING note, for the orchestrator to read before merging.
+- **A statement the engine's own text has is kept and labelled** (user's ruling, 2026-11-26). Where the Gamebryo
+  lineage source or the SDK's debug build shows a statement that compiles to nothing in retail (an empty `if` above an
+  assert, an index written `j - 0`, a local the debug copy computes and never reads), the statement carries a
+  `// LINEAGE: <source, file, what it shows>` note on its line or in the comment block directly above it, and R17
+  doesn't count it as fake code. The note names text that exists; an empty one excuses nothing, it is never used for
+  game code (no lineage), and `merge_lane.py` lists every new one beside the BUG notes.
 - **Pick work from the notes first**: `tools/packet.py` for one function (it quotes the closest levers),
   `tools/openwork.py` for what a class or address range still needs, and the section of `docs/levers/` the packet
   points to when its quotes don't explain the wall.
@@ -229,6 +281,11 @@ its own evidence:
 - **That the source is a program.** Nothing is linked: the gate splices the exact functions into a copy of retail.
   It doesn't prove that the units link together, that `.bss` data the source declares lands where retail's does
   (it is placed at retail's address), or that the tree builds a working executable on its own.
+- **That the function ends where ours does.** The comparison covers our function's bytes and the fill up to its
+  section's alignment boundary. A reconstruction that stopped at an early `ret` on that boundary would compare equal
+  while retail's function runs on. The next annotated or listed start rules it out for every function followed by
+  one; only a function followed by an unwritten gap (`openwork.py gaps`) is exposed, and its end is read in Ghidra
+  when the gap is mapped.
 - Matching work runs no test suites: comparing against retail is the verification. Tooling changes run the touched
   tool's own tests.
 - Docs describe current usage and contracts only: no diaries, score snapshots or campaign logs. Source comments
@@ -236,13 +293,14 @@ its own evidence:
 
 ## Code rules
 
-The two laws and the [match] rules are the template's "Code rules" section (the catalogue is the user-level
-`decomp-code-rules` skill, `references/rules.md`): the bytes win, with a `// RULE-EXCEPTION: <rule>, <reason>` where a
+The two laws and the [match] rules are the template's "Code rules" section (the catalogue is the project's
+`decomp-code-rules` skill, `.claude/skills/decomp-code-rules/references/rules.md`): the bytes win, with a `// RULE-EXCEPTION: <rule>, <reason>` where a
 style rule loses to them; and a function counts as matched only when its bytes match *and* it passes R1, R2, R4,
 R13, R17 and R18, else it is `MATCH-PENDING`. Naming (R7) is not required for a match.
 
 Progress reports two numbers: **matched under the rules** (the headline) and **bytes matched**. Both count written
-functions. Compiler-generated `_$E` static initialisers (the `<iostream>` quads, handler tables, the NetImmerse
+functions. The `.text` percentage is given the same two ways: the headline's leaves out the bytes of the functions a
+[match] rule holds back (user's ruling, 2026-11-26). Compiler-generated `_$E` static initialisers (the `<iostream>` quads, handler tables, the NetImmerse
 headers' class registrations) are counted apart, on a line of their own, and `.text` from source includes their bytes
 (user's ruling, 2026-11-09).
 

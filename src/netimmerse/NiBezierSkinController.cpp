@@ -8,37 +8,37 @@
 // FUNCTION: STBC 0x00835010 _$E15
 // FUNCTION: STBC 0x00835020 _$E23
 // FUNCTION: STBC 0x00835040 _$E21
-// FUNCTION: STBC 0x00835050 _$E239
+// FUNCTION: STBC 0x00835050 _$E139
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00834c20 _$E232
-// FUNCTION: STBC 0x00834c40 _$E229
-// FUNCTION: STBC 0x00835070 _$E30
+// FUNCTION: STBC 0x00834c20 _$E131
+// FUNCTION: STBC 0x00834c40 _$E128
+// FUNCTION: STBC 0x00835070 _$E37
 // FUNCTION: STBC 0x00835080 _$E41
 // FUNCTION: STBC 0x00835090 _$E52
 // FUNCTION: STBC 0x008350a0 _$E56
 // FUNCTION: STBC 0x008350b0 _$E60
 // FUNCTION: STBC 0x008350c0 _$E64
-// FUNCTION: STBC 0x008350d0 _$E181
-// FUNCTION: STBC 0x008350e0 _$E186
-// FUNCTION: STBC 0x008350f0 _$E190
-// FUNCTION: STBC 0x00835100 _$E198
-// FUNCTION: STBC 0x00835110 _$E202
-// FUNCTION: STBC 0x00835120 _$E206
-// FUNCTION: STBC 0x00835130 _$E210
-// FUNCTION: STBC 0x00835140 _$E218
-// FUNCTION: STBC 0x00835150 _$E222
-// FUNCTION: STBC 0x00835170 _$E226
+// FUNCTION: STBC 0x008350d0 _$E79
+// FUNCTION: STBC 0x008350e0 _$E84
+// FUNCTION: STBC 0x008350f0 _$E88
+// FUNCTION: STBC 0x00835100 _$E100
+// FUNCTION: STBC 0x00835110 _$E104
+// FUNCTION: STBC 0x00835120 _$E108
+// FUNCTION: STBC 0x00835130 _$E112
+// FUNCTION: STBC 0x00835140 _$E117
+// FUNCTION: STBC 0x00835150 _$E121
+// FUNCTION: STBC 0x00835170 _$E125
 
 // DATA: STBC 0x9B2FE8 ?rtti@NiBezierSkinController@@2VNiRTTI@@B
 const NiRTTI NiBezierSkinController::rtti( "NiBezierSkinController", &NiSkinController::rtti );
 
 /*
 ================
-NiBezierSkinController::Register
+NiBezierSkinController::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x834C60 ?Register@NiBezierSkinController@@SAHXZ
+// FUNCTION: STBC 0x834C60 ?RegisterLoader@NiBezierSkinController@@SAHXZ
 NiImplementRegister( NiBezierSkinController )
 
 /*
@@ -57,21 +57,21 @@ void NiBezierSkinController::Update( float time ) {
 		NiBezierMesh *mesh = (NiBezierMesh *)target;
 		NiPoint3 *vertices = mesh->GetVertices();
 		Deform( vertices );
-		mesh->Unknown830B80();
-		mesh->Unknown82FA40();
+		mesh->PlaceEdgePoints();
+		mesh->Retessellate();
 		mesh->UpdateWorldBound();
 	}
 }
 
 /*
 ================
-NiBezierSkinController::CreateObject
+NiBezierSkinController::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x834EC0
-void NiBezierSkinController::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiBezierSkinController::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiBezierSkinController *controller = new NiBezierSkinController;
-	stream.SetLoadRecord( new NiBezierSkinControllerLoadRecord );
+	stream.SetLoadRecord( new NiBezierSkinController::LinkRecord );
 	controller->LoadBinary( stream );
 	object = controller;
 }

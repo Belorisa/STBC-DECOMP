@@ -12,9 +12,9 @@
 // FUNCTION: STBC 0x0080b780 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080b790 _$E41
-// FUNCTION: STBC 0x0080b7a0 _$E49
-// FUNCTION: STBC 0x0080b7b0 _$E53
+// FUNCTION: STBC 0x0080b790 _$E48
+// FUNCTION: STBC 0x0080b7a0 _$E56
+// FUNCTION: STBC 0x0080b7b0 _$E60
 // FUNCTION: STBC 0x0080b800 _$E64
 
 // FUNCTION: STBC 0x0080b130 _$E70
@@ -24,10 +24,10 @@ const NiRTTI NiTrianglesData::rtti( "NiTrianglesData", &NiTriBasedGeomData::rtti
 
 /*
 ================
-NiTrianglesData::Register
+NiTrianglesData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x80B170 ?Register@NiTrianglesData@@SAHXZ
+// FUNCTION: STBC 0x80B170 ?RegisterLoader@NiTrianglesData@@SAHXZ
 NiImplementRegister( NiTrianglesData )
 
 /*
@@ -67,16 +67,16 @@ as NiPoint3::UnitizeVectors does.
 void NiTrianglesData::CalculateNormals() {
 	CreateNormals( true );
 
-	NiPoint3 *vert = vertices;	// (name invented; fits the /Od frame order)
-	NiPoint3 *normal = normals;
+	NiPoint3 *vert = vertex;	// (name invented; fits the /Od frame order)
+	NiPoint3 *pNormal = normal;	// (name invented; fits the /Od frame order)
 	for ( unsigned short i = 0; i < triangleCount; i++ ) {
 		NiPoint3 e0 = vert[1] - vert[0];	// (name invented; fits the /Od frame order)
 		NiPoint3 e1 = vert[2] - vert[1];	// (name invented; fits the /Od frame order)
 		NiPoint3 unitNormal = e0.Cross( e1 );	// (name invented; fits the /Od frame order)
 		NiPoint3::UnitizeVector( unitNormal );
-		*normal++ = unitNormal;
-		*normal++ = unitNormal;
-		*normal++ = unitNormal;
+		*pNormal++ = unitNormal;
+		*pNormal++ = unitNormal;
+		*pNormal++ = unitNormal;
 		vert += 3;
 	}
 }
@@ -105,15 +105,15 @@ void NiTrianglesData::CopyMembers( NiTrianglesData *dest ) {
 
 /*
 ================
-NiTrianglesData::CreateObject
+NiTrianglesData::CreateFromStream
 
 Creates the data and loads it.
 ================
 */
 // FUNCTION: STBC 0x80B4B0
-void NiTrianglesData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiTrianglesData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiTrianglesData *data = new NiTrianglesData;
-	stream.SetLoadRecord( new NiTrianglesDataLoadRecord );
+	stream.SetLoadRecord( new NiTrianglesData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }

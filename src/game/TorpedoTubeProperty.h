@@ -20,7 +20,7 @@
 class TGModelProperty;
 
 // The type TorpedoTubeProperty::Cast (0x694FE0) checks.
-#define TORPEDOTUBEPROPERTY_TYPE		0x8134
+#define CT_TORPEDO_TUBE_PROPERTY		0x8134
 
 // FUNCTION: STBC 0x00695290 ??_GTorpedoTubeProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -31,10 +31,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00695110 ?GetObjType@TorpedoTubeProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return TORPEDOTUBEPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TORPEDO_TUBE_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00695160 ?GetClassName@TorpedoTubeProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "TorpedoTubeProperty"; }
 	// FUNCTION: STBC 0x00695170 ?GetSwigTypeName@TorpedoTubeProperty@@UAEPADXZ
@@ -45,7 +45,7 @@ public:
 	// TGModelProperty
 	virtual void	WriteScript( TGStream *stream );
 	virtual void	WriteInit( TGStream *stream, char *variableName );
-	virtual void	VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent );
+	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
 
 	static TorpedoTubeProperty *	Cast( TGModelProperty * );
@@ -66,8 +66,8 @@ public:
 	void			SetMaxReady( int maxReady_ ) { maxReady = maxReady_; }
 
 protected:
-	// Builds the display model's geometry under the root node (unidentified).
-	void			Unknown695560( NiNode *root );
+	// Builds the display model's geometry under the root node (invented name, as PhaserProperty's).
+	void			UpdateDisplayModel( NiNode *root );
 
 	NiNode *		debugNode;				// 0x68 built by slot 15, as SubsystemProperty's; NULL until then (invented name)
 	TGPoint3		direction;				// 0x6C the launch direction, in the ship's frame
@@ -84,7 +84,7 @@ TorpedoTubeProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x00695120
 inline bool TorpedoTubeProperty::IsTypeOf( int type ) {
-	if ( type == TORPEDOTUBEPROPERTY_TYPE ) {
+	if ( type == CT_TORPEDO_TUBE_PROPERTY ) {
 		return true;
 	}
 	return WeaponProperty::IsTypeOf( type );

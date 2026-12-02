@@ -33,34 +33,35 @@
 #include "renderer/NiImage.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiMultiTexturePropertyLoadRecord
-
-The link IDs of the maps' images, by map index, read by LoadBinary
-(0x8029D0) and resolved by LinkObject (0x802C60). The class name is
-invented.
-
-Evidence: CreateObject (0x802630) allocates 0x28 bytes: NiObjectNET's link
-IDs, then an array at 0x10 (vtable 0x89824C, NiFlipControllerLoadRecord's
-image array) of the default sizes. Between NiObjectNET's record and this
-one CreateObject stores the vtable 0x899F78, the one NiStencilProperty's
-record has, and this unit emits that class's scalar deleting destructor
-(0x8027F0) beside this record's (0x8027A0): it is the base. TODO identity:
-both names are invented; the shared base is likely a record of NiProperty's
-own that NiStencilProperty uses unchanged.
-================
-*/
-// FUNCTION: STBC 0x8027A0 ??_GNiMultiTexturePropertyLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x8027D0 ??1NiMultiTexturePropertyLoadRecord@@UAE@XZ
-class NiMultiTexturePropertyLoadRecord : public NiStencilPropertyLoadRecord {
-public:
-	NiTArray<NiImage *>		imageLinkIDs;
-};
-
 // FUNCTION: STBC 0x803720 ??_GNiMultiTextureProperty@@UAEPAXI@Z
 class NiMultiTextureProperty : public NiProperty {
 public:
+	/*
+	================
+	NiMultiTextureProperty::LinkRecord
+
+	The link IDs of the maps' images, by map index, read by LoadBinary
+	(0x8029D0) and resolved by LinkObject (0x802C60). The class name is
+	DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x802630) allocates 0x28 bytes: NiObjectNET's link
+	IDs, then an array at 0x10 (vtable 0x89824C, NiFlipController::LinkRecord's
+	image array) of the default sizes. Between NiObjectNET's record and this
+	one CreateFromStream stores the vtable 0x899F78, the one NiStencilProperty's
+	record has, and this unit emits that class's scalar deleting destructor
+	(0x8027F0) beside this record's (0x8027A0): it is the base, NiProperty's
+	own record, which NiStencilProperty uses unchanged (DamageTool.exe's
+	NiMultiTextureProperty::CreateFromStream stores ??_7LinkRecord@NiProperty@@6B@
+	the same way).
+	================
+	*/
+	// FUNCTION: STBC 0x8027A0 ??_GLinkRecord@NiMultiTextureProperty@@UAEPAXI@Z
+	// FUNCTION: STBC 0x8027D0 ??1LinkRecord@NiMultiTextureProperty@@UAE@XZ
+	class LinkRecord : public NiProperty::LinkRecord {
+	public:
+		NiTArray<NiImage *>		imageLinkIDs;
+	};
+
 	// one texture map (the class name is invented)
 	class Map {
 	public:
@@ -212,8 +213,8 @@ public:
 	static NiPointer<NiMultiTextureProperty>	GetDefault() { return defaultProperty; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

@@ -25,10 +25,26 @@
 	empty inline functions in the base (0x4863E0, 0x4863F0, 0x486400,
 	0x43AD60, 0x486410, 0x486420); slot 7 takes one argument.
 
-	No string names the class or its slots: every name here is invented,
-	and the slots keep placeholder names. The actions module fills slot 0
-	with its setup, slot 2 with its per-frame update and slot 5 with
-	deleting the actions.
+	No string of BC's names the class or its slots. SWON's Placement Tool
+	build (Tesla_pt.exe, the same framework a year later) names both: its
+	TGModuleManager's messages name the class ("TGModuleManager::RegisterLoader:
+	TGModule pointer passed as NULL", 0xCF9C80), and its modules' traces
+	name four slots ("TGUserInterfaceModule::Initialize() called." and its
+	Load, Unload and Terminate, 0xCB1810 to 0xCB1C10). SWON's module vtable
+	(0x11593B0) has two more slots in front (setting and clearing a flag at
+	0x04); after them it is ours slot for slot: Initialize (SWON's slot 2,
+	our 0), Load (3, our 1), Unload (6, our 4) and Terminate (7, our 5).
+	The callers agree: SWON's startup (0x89DC50) runs Initialize then Load
+	forward, its shutdown (0x89DD20) runs slots 5 and 6 backward, then
+	Terminate backward (0xCFA11A, 0xCFA0C3), as UtopiaApp's start, its
+	Terminate (0x438E00) and TGModule's statics (0x71E3F0 to 0x71E430) do;
+	and BC's Autoexec.py says its Terminate "is called on
+	UtopiaModule::Terminate", the slot 5 that calls it. Slots 2 (each
+	frame, from OnIdle), 3 (backward, before Unload), 6 and 7 (backward,
+	around a change of renderer) have no name in either build. The statics'
+	names are invented after the slots they run. The actions module fills
+	Initialize with its setup, slot 2 with its per-frame update and
+	Terminate with deleting the actions.
 
 ===============================================================================
 */
@@ -57,20 +73,23 @@ public:
 					TGModule( unsigned int priority_ );
 					~TGModule( void );
 
-	virtual void	VirtualSlot00( void ) = 0;
-	// FUNCTION: STBC 0x4863E0 ?VirtualSlot01@TGModule@@UAEXXZ
-	virtual void	VirtualSlot01( void ) {}
-	// FUNCTION: STBC 0x4863F0 ?VirtualSlot02@TGModule@@UAEXXZ
-	virtual void	VirtualSlot02( void ) {}
-	// FUNCTION: STBC 0x486400 ?VirtualSlot03@TGModule@@UAEXXZ
-	virtual void	VirtualSlot03( void ) {}
-	// FUNCTION: STBC 0x43AD60 ?VirtualSlot04@TGModule@@UAEXXZ
-	virtual void	VirtualSlot04( void ) {}
-	virtual void	VirtualSlot05( void ) = 0;
-	// FUNCTION: STBC 0x486410 ?VirtualSlot06@TGModule@@UAEXXZ
-	virtual void	VirtualSlot06( void ) {}
-	// FUNCTION: STBC 0x486420 ?VirtualSlot07@TGModule@@UAEXH@Z
-	virtual void	VirtualSlot07( int ) {}
+	virtual void	Initialize( void ) = 0;
+	// FUNCTION: STBC 0x4863E0 ?Load@TGModule@@UAEXXZ
+	virtual void	Load( void ) {}
+	// Slots 2, 3, 6 and 7 (names invented): each frame; before Unload at the
+	// shutdown; before the display mode changes, letting go of the renderer;
+	// after it, with the new renderer.
+	// FUNCTION: STBC 0x4863F0 ?Update@TGModule@@UAEXXZ
+	virtual void	Update( void ) {}
+	// FUNCTION: STBC 0x486400 ?PreUnload@TGModule@@UAEXXZ
+	virtual void	PreUnload( void ) {}
+	// FUNCTION: STBC 0x43AD60 ?Unload@TGModule@@UAEXXZ
+	virtual void	Unload( void ) {}
+	virtual void	Terminate( void ) = 0;
+	// FUNCTION: STBC 0x486410 ?ReleaseRenderer@TGModule@@UAEXXZ
+	virtual void	ReleaseRenderer( void ) {}
+	// FUNCTION: STBC 0x486420 ?AttachRenderer@TGModule@@UAEXH@Z
+	virtual void	AttachRenderer( int ) {}
 
 	// Inserts the module before the first one of a lower priority; a
 	// module already linked is left alone.
@@ -85,13 +104,13 @@ public:
 	static void		ForEachReverseWithArgument( moduleFunctionWithArgument_t function, int argument );
 
 	// Each slot over every module, in the order the program uses.
-	static void		CallVirtualSlot00( void );			// forward
-	static void		CallVirtualSlot05( void );			// backward
-	static void		CallVirtualSlot01( void );			// forward
-	static void		CallVirtualSlot02( void );			// forward
-	static void		CallVirtualSlots03And04( void );	// backward, slot 3 then slot 4
-	static void		CallVirtualSlot06( void );			// backward
-	static void		CallVirtualSlot07( int argument );	// backward
+	static void		CallInitialize( void );				// forward
+	static void		CallTerminate( void );				// backward
+	static void		CallLoad( void );					// forward
+	static void		CallUpdate( void );			// forward
+	static void		CallPreUnloadAndUnload( void );	// backward, PreUnload then Unload
+	static void		CallReleaseRenderer( void );			// backward
+	static void		CallAttachRenderer( int argument );	// backward
 
 protected:
 	int				unknown04;			// 0x04 not set by the base

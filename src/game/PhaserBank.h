@@ -59,8 +59,8 @@ public:
 	virtual			~PhaserPayload( void );
 
 	// WeaponPayload
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 
 	NiPoint3		start;					// 0x10 NiPoint3::ZERO at first
 	NiPoint3		direction;				// 0x1C NiPoint3::UNIT_Y at first
@@ -74,7 +74,7 @@ public:
 };
 
 // GetObjType's value for a PhaserBank.
-#define PHASERBANK_TYPE			0x802C
+#define CT_PHASER_BANK			0x802C
 
 // The bank's beam events (the SWIG constants of the same names).
 #define ET_PHASER_STARTED_FIRING	0x800081
@@ -91,8 +91,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -162,7 +162,7 @@ public:
 	// How much of the full rate a firing bank discharges at, by its system's power level (invented name).
 	float	GetDischargeFactor( void );
 
-	// Puts the bank in the middle of its arc (invented name; ShipClass::VirtualSlot88 calls it).
+	// Puts the bank in the middle of its arc (invented name; ShipClass::SetupProperty calls it).
 	void	Unknown572F00( void );
 
 	// Whether a point is in reach: within the maximum phaser range unless the
@@ -210,7 +210,7 @@ PhaserBank::IsTypeOf
 */
 // FUNCTION: STBC 0x00570de0
 inline bool PhaserBank::IsTypeOf( int type ) {
-	if ( type == PHASERBANK_TYPE ) {
+	if ( type == CT_PHASER_BANK ) {
 		return true;
 	}
 	return EnergyWeapon::IsTypeOf( type );

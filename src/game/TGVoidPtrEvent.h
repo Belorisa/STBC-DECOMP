@@ -4,7 +4,7 @@
 	TGVoidPtrEvent.h
 
 	An event carrying a pointer that means nothing outside the process: it
-	is neither saved nor read back (WriteToStream and ReadFromStream fail),
+	is neither saved nor read back (Serialize and UnSerialize fail),
 	and sent over the network without it.
 
 	0x2C bytes. Evidence: the inline constructor (0x5C7C50) calls TGEvent's,
@@ -20,7 +20,7 @@
 #include "TGEvent.h"
 
 // GetObjType's value for a TGVoidPtrEvent.
-#define TGVOIDPTREVENT_TYPE		0x10A
+#define CT_TG_VOID_PTR_EVENT		0x10A
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x005c7d00 ??_GTGVoidPtrEvent@@UAEPAXI@Z @game/AppWrap
@@ -31,12 +31,12 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x005C7C70 ?GetObjType@TGVoidPtrEvent@@UAEHXZ @game/AppWrap
-	virtual int		GetObjType( void ) { return TGVOIDPTREVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_VOID_PTR_EVENT; }
 	virtual bool	IsTypeOf( int type );
-	// FUNCTION: STBC 0x005c7ce0 ?WriteToStream@TGVoidPtrEvent@@UAE_NPAVTGStream@@@Z @game/AppWrap
-	virtual bool	WriteToStream( TGStream *stream ) { return false; }
-	// FUNCTION: STBC 0x005c7cf0 ?ReadFromStream@TGVoidPtrEvent@@UAE_NPAVTGStream@@@Z @game/AppWrap
-	virtual bool	ReadFromStream( TGStream *stream ) { return false; }
+	// FUNCTION: STBC 0x005c7ce0 ?Serialize@TGVoidPtrEvent@@UAE_NPAVTGStream@@@Z @game/AppWrap
+	virtual bool	Serialize( TGStream *stream ) { return false; }
+	// FUNCTION: STBC 0x005c7cf0 ?UnSerialize@TGVoidPtrEvent@@UAE_NPAVTGStream@@@Z @game/AppWrap
+	virtual bool	UnSerialize( TGStream *stream ) { return false; }
 	// FUNCTION: STBC 0x005c7cb0 ?GetClassName@TGVoidPtrEvent@@UAEPADXZ @game/AppWrap
 	virtual char *	GetClassName( void ) { return "TGVoidPtrEvent"; }
 	// FUNCTION: STBC 0x005c7cc0 ?GetSwigTypeName@TGVoidPtrEvent@@UAEPADXZ @game/AppWrap
@@ -73,7 +73,7 @@ TGVoidPtrEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x005c7c80
 inline bool TGVoidPtrEvent::IsTypeOf( int type ) {
-	if ( type == TGVOIDPTREVENT_TYPE ) {
+	if ( type == CT_TG_VOID_PTR_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );

@@ -59,8 +59,8 @@ protected:
 	static int				FindIntersection( const NiPoint3 *const *edges, const NiPoint3 *const *triangle,
 											  const NiPoint3 &velocity, float deltaTime, float &time, NiPoint3 &point );
 	// whether two leaves' triangles meet while their shapes move over the
-	// step; the first contact's time and point when they do (name invented)
-	static int				TestTriangles( NiOBBLeaf *leaf0, NiOBBLeaf *leaf1, float &time, NiPoint3 &point );
+	// step; the first contact's time and point when they do (DamageTool.exe's name)
+	static int				FindIntersection( NiOBBLeaf *leaf0, NiOBBLeaf *leaf1, float &time, NiPoint3 &point );
 	// the triangles of this leaf and other, as moving; the callback's
 	// verdict when they meet (Gamebryo 1.2.2 name)
 	int						FaceFaceCollision( NiOBBLeaf *other, NiAVObject *root0, NiAVObject *root1, NiAVObject *object0,

@@ -5,3 +5,4 @@
 {"date": "2026-11-16", "kind": "score", "lane": "refine95", "commit": "b1297d8424", "from": 41.8, "to": 40.6, "status": "DIFF"}
 {"date": "2026-11-17", "kind": "try", "lane": "nipoint3-lineage", "by": "opus", "from": 40.6, "to": 45.4, "how": "NiPoint3::VectorLength written as Gamebryo 1.1.2 (non-const ref, the sum written out, not SqrLength()): the length inlines as retail's (40.6 -> 45.4); left: EH frame/state, frame size, difference operand order", "wall": "structure"}
 {"date": "2026-11-17", "kind": "score", "lane": "nipoint3-lineage", "commit": "b9be354a82", "from": 40.6, "to": 45.4, "status": "DIFF"}
+{"date": "2026-11-27", "kind": "score", "lane": "struct-actors", "commit": "37818ffa42", "from": 52.6, "to": 100.0, "status": "MATCH"}

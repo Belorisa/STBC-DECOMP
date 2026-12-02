@@ -1,4 +1,4 @@
-// NiTGAReader.cpp -- the Targa reader of NiReadImageFile (unit name invented)
+// NiTGAReader.cpp -- the Targa reader of NiImageFilter::ReadImageFile (unit name invented)
 //
 // The reader follows netpbm's tgatoppm (Jef Poskanzer's get_pixel,
 // get_map_entry and readtga, with its static decoder state), changed to
@@ -17,7 +17,7 @@
 // FUNCTION: STBC 0x008257c0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008257d0 _$E33
+// FUNCTION: STBC 0x008257d0 _$E40
 // FUNCTION: STBC 0x008257e0 _$E47
 
 // the image types
@@ -323,7 +323,7 @@ bool NiReadTGA( NiFile &file, NiRawImageData *image ) {
 		rlEncoded = false;
 	}
 
-	if ( !image->Create( alpha ? NiRawImageData::FORMAT_RGBA : NiRawImageData::FORMAT_RGB, cols, rows ) ) {
+	if ( !image->Reset( alpha ? NiRawImageData::FORMAT_RGBA : NiRawImageData::FORMAT_RGB, cols, rows ) ) {
 		return false;
 	}
 

@@ -14,9 +14,9 @@
 #include "SetClass.h"
 #include "SetManager.h"
 #include "NiNode.h"
-#include "NiAutoNormalParticles.h"
-#include "NiAutoNormalParticlesData.h"
-#include "OBBModel.h"
+#include "NiAutoParticles.h"
+#include "NiAutoParticlesData.h"
+#include "OBBForest.h"
 #include "NiTriShape.h"
 #include "NiPointer.h"
 #include "NiMain.h"
@@ -31,8 +31,8 @@
 #include "TGModelUtils.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00589f50 _$E468
-// FUNCTION: STBC 0x00589f70 _$E467
+// FUNCTION: STBC 0x00589f50 _$E469
+// FUNCTION: STBC 0x00589f70 _$E468
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00589730 _$E32
@@ -45,10 +45,10 @@
 // FUNCTION: STBC 0x005897a0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005897b0 _$E66
-// FUNCTION: STBC 0x005897c0 _$E65
-// FUNCTION: STBC 0x005897d0 _$E288
-// FUNCTION: STBC 0x005897e0 _$E287
+// FUNCTION: STBC 0x005897b0 _$E73
+// FUNCTION: STBC 0x005897c0 _$E72
+// FUNCTION: STBC 0x005897d0 _$E201
+// FUNCTION: STBC 0x005897e0 _$E200
 // FUNCTION: STBC 0x005897f0 _$E77
 // FUNCTION: STBC 0x00589800 _$E76
 // FUNCTION: STBC 0x00589810 _$E81
@@ -57,18 +57,18 @@
 // FUNCTION: STBC 0x00589840 _$E84
 // FUNCTION: STBC 0x00589850 _$E89
 // FUNCTION: STBC 0x00589860 _$E88
-// FUNCTION: STBC 0x00589870 _$E206
-// FUNCTION: STBC 0x00589880 _$E205
-// FUNCTION: STBC 0x00589930 _$E148
-// FUNCTION: STBC 0x00589940 _$E147
-// FUNCTION: STBC 0x00589950 _$E161
-// FUNCTION: STBC 0x00589960 _$E160
-// FUNCTION: STBC 0x00589970 _$E211
-// FUNCTION: STBC 0x00589980 _$E210
+// FUNCTION: STBC 0x00589870 _$E104
+// FUNCTION: STBC 0x00589880 _$E103
+// FUNCTION: STBC 0x00589930 _$E208
+// FUNCTION: STBC 0x00589940 _$E207
+// FUNCTION: STBC 0x00589950 _$E221
+// FUNCTION: STBC 0x00589960 _$E220
+// FUNCTION: STBC 0x00589970 _$E109
+// FUNCTION: STBC 0x00589980 _$E108
 // FUNCTION: STBC 0x00589990 _$E293
 // FUNCTION: STBC 0x005899a0 _$E292
-// FUNCTION: STBC 0x005899b0 _$E215
-// FUNCTION: STBC 0x005899c0 _$E214
+// FUNCTION: STBC 0x005899b0 _$E113
+// FUNCTION: STBC 0x005899c0 _$E112
 // FUNCTION: STBC 0x005899d0 _$E297
 // FUNCTION: STBC 0x005899e0 _$E296
 // FUNCTION: STBC 0x005899f0 _$E304
@@ -77,32 +77,32 @@
 // FUNCTION: STBC 0x00589a20 _$E313
 // FUNCTION: STBC 0x00589a30 _$E318
 // FUNCTION: STBC 0x00589a40 _$E317
-// FUNCTION: STBC 0x00589a50 _$E106
-// FUNCTION: STBC 0x00589a60 _$E105
-// FUNCTION: STBC 0x00589a70 _$E234
-// FUNCTION: STBC 0x00589a80 _$E233
-// FUNCTION: STBC 0x00589a90 _$E241
-// FUNCTION: STBC 0x00589aa0 _$E240
-// FUNCTION: STBC 0x00589ab0 _$E245
-// FUNCTION: STBC 0x00589ac0 _$E244
-// FUNCTION: STBC 0x00589ad0 _$E249
-// FUNCTION: STBC 0x00589ae0 _$E248
-// FUNCTION: STBC 0x00589af0 _$E253
-// FUNCTION: STBC 0x00589b00 _$E252
-// FUNCTION: STBC 0x00589b10 _$E259
-// FUNCTION: STBC 0x00589b20 _$E258
+// FUNCTION: STBC 0x00589a50 _$E226
+// FUNCTION: STBC 0x00589a60 _$E225
+// FUNCTION: STBC 0x00589a70 _$E137
+// FUNCTION: STBC 0x00589a80 _$E136
+// FUNCTION: STBC 0x00589a90 _$E141
+// FUNCTION: STBC 0x00589aa0 _$E140
+// FUNCTION: STBC 0x00589ab0 _$E145
+// FUNCTION: STBC 0x00589ac0 _$E144
+// FUNCTION: STBC 0x00589ad0 _$E152
+// FUNCTION: STBC 0x00589ae0 _$E151
+// FUNCTION: STBC 0x00589af0 _$E156
+// FUNCTION: STBC 0x00589b00 _$E155
+// FUNCTION: STBC 0x00589b10 _$E162
+// FUNCTION: STBC 0x00589b20 _$E161
 // FUNCTION: STBC 0x00589b30 _$E322
 // FUNCTION: STBC 0x00589b40 _$E321
 // FUNCTION: STBC 0x00589b50 _$E326
 // FUNCTION: STBC 0x00589b60 _$E325
-// FUNCTION: STBC 0x00589b70 _$E272
-// FUNCTION: STBC 0x00589b80 _$E271
-// FUNCTION: STBC 0x00589b90 _$E276
-// FUNCTION: STBC 0x00589ba0 _$E275
-// FUNCTION: STBC 0x00589bb0 _$E280
-// FUNCTION: STBC 0x00589bc0 _$E279
-// FUNCTION: STBC 0x00589bd0 _$E284
-// FUNCTION: STBC 0x00589be0 _$E283
+// FUNCTION: STBC 0x00589b70 _$E185
+// FUNCTION: STBC 0x00589b80 _$E184
+// FUNCTION: STBC 0x00589b90 _$E189
+// FUNCTION: STBC 0x00589ba0 _$E188
+// FUNCTION: STBC 0x00589bb0 _$E193
+// FUNCTION: STBC 0x00589bc0 _$E192
+// FUNCTION: STBC 0x00589bd0 _$E197
+// FUNCTION: STBC 0x00589be0 _$E196
 // FUNCTION: STBC 0x00589bf0 _$E330
 // FUNCTION: STBC 0x00589c00 _$E329
 // FUNCTION: STBC 0x00589c10 _$E334
@@ -111,12 +111,12 @@
 // FUNCTION: STBC 0x00589c40 _$E337
 // FUNCTION: STBC 0x00589c50 _$E342
 // FUNCTION: STBC 0x00589c60 _$E341
-// FUNCTION: STBC 0x00589c70 _$E111
-// FUNCTION: STBC 0x00589c80 _$E110
+// FUNCTION: STBC 0x00589c70 _$E231
+// FUNCTION: STBC 0x00589c80 _$E230
 // FUNCTION: STBC 0x00589c90 _$E346
 // FUNCTION: STBC 0x00589ca0 _$E345
-// FUNCTION: STBC 0x00589cb0 _$E116
-// FUNCTION: STBC 0x00589cc0 _$E115
+// FUNCTION: STBC 0x00589cb0 _$E236
+// FUNCTION: STBC 0x00589cc0 _$E235
 // FUNCTION: STBC 0x00589cd0 _$E350
 // FUNCTION: STBC 0x00589ce0 _$E349
 // FUNCTION: STBC 0x00589cf0 _$E354
@@ -125,42 +125,42 @@
 // FUNCTION: STBC 0x00589d20 _$E357
 // FUNCTION: STBC 0x00589d30 _$E362
 // FUNCTION: STBC 0x00589d40 _$E361
-// FUNCTION: STBC 0x00589d50 _$E125
-// FUNCTION: STBC 0x00589d60 _$E124
+// FUNCTION: STBC 0x00589d50 _$E176
+// FUNCTION: STBC 0x00589d60 _$E175
 // FUNCTION: STBC 0x00589d70 _$E366
 // FUNCTION: STBC 0x00589d80 _$E365
 // FUNCTION: STBC 0x00589d90 _$E370
 // FUNCTION: STBC 0x00589da0 _$E369
 // FUNCTION: STBC 0x00589db0 _$E374
 // FUNCTION: STBC 0x00589dc0 _$E373
-// FUNCTION: STBC 0x00589dd0 _$E131
-// FUNCTION: STBC 0x00589de0 _$E130
-// FUNCTION: STBC 0x00589df0 _$E136
-// FUNCTION: STBC 0x00589e00 _$E135
-// FUNCTION: STBC 0x00589e10 _$E166
-// FUNCTION: STBC 0x00589e20 _$E165
+// FUNCTION: STBC 0x00589dd0 _$E242
+// FUNCTION: STBC 0x00589de0 _$E241
+// FUNCTION: STBC 0x00589df0 _$E247
+// FUNCTION: STBC 0x00589e00 _$E246
+// FUNCTION: STBC 0x00589e10 _$E257
+// FUNCTION: STBC 0x00589e20 _$E256
 // FUNCTION: STBC 0x00589e30 _$E378
 // FUNCTION: STBC 0x00589e40 _$E377
-// FUNCTION: STBC 0x00589e50 _$E171
-// FUNCTION: STBC 0x00589e60 _$E170
+// FUNCTION: STBC 0x00589e50 _$E262
+// FUNCTION: STBC 0x00589e60 _$E261
 // FUNCTION: STBC 0x00589e70 _$E382
 // FUNCTION: STBC 0x00589e80 _$E381
 // FUNCTION: STBC 0x00589e90 _$E386
 // FUNCTION: STBC 0x00589ea0 _$E385
-// FUNCTION: STBC 0x00589eb0 _$E176
-// FUNCTION: STBC 0x00589ec0 _$E175
+// FUNCTION: STBC 0x00589eb0 _$E267
+// FUNCTION: STBC 0x00589ec0 _$E266
 // FUNCTION: STBC 0x00589ed0 _$E390
 // FUNCTION: STBC 0x00589ee0 _$E389
-// FUNCTION: STBC 0x00589ef0 _$E141
-// FUNCTION: STBC 0x00589f00 _$E140
+// FUNCTION: STBC 0x00589ef0 _$E252
+// FUNCTION: STBC 0x00589f00 _$E251
 // FUNCTION: STBC 0x00589f10 _$E394
 // FUNCTION: STBC 0x00589f20 _$E393
 // FUNCTION: STBC 0x00589f30 _$E398
 // FUNCTION: STBC 0x00589f40 _$E397
-// FUNCTION: STBC 0x00589f80 _$E181
-// FUNCTION: STBC 0x00589f90 _$E180
-// FUNCTION: STBC 0x00589fa0 _$E186
-// FUNCTION: STBC 0x00589fb0 _$E185
+// FUNCTION: STBC 0x00589f80 _$E272
+// FUNCTION: STBC 0x00589f90 _$E271
+// FUNCTION: STBC 0x00589fa0 _$E277
+// FUNCTION: STBC 0x00589fb0 _$E276
 // FUNCTION: STBC 0x00589fc0 _$E402
 // FUNCTION: STBC 0x00589fd0 _$E401
 // FUNCTION: STBC 0x00589fe0 _$E406
@@ -177,14 +177,14 @@
 // FUNCTION: STBC 0x0058a090 _$E425
 // FUNCTION: STBC 0x0058a0a0 _$E430
 // FUNCTION: STBC 0x0058a0b0 _$E429
-// FUNCTION: STBC 0x0058a0c0 _$E191
-// FUNCTION: STBC 0x0058a0d0 _$E190
+// FUNCTION: STBC 0x0058a0c0 _$E282
+// FUNCTION: STBC 0x0058a0d0 _$E281
 // FUNCTION: STBC 0x0058a0e0 _$E434
 // FUNCTION: STBC 0x0058a0f0 _$E433
-// FUNCTION: STBC 0x0058a100 _$E196
-// FUNCTION: STBC 0x0058a110 _$E195
-// FUNCTION: STBC 0x0058a120 _$E201
-// FUNCTION: STBC 0x0058a130 _$E200
+// FUNCTION: STBC 0x0058a100 _$E171
+// FUNCTION: STBC 0x0058a110 _$E170
+// FUNCTION: STBC 0x0058a120 _$E287
+// FUNCTION: STBC 0x0058a130 _$E286
 // FUNCTION: STBC 0x0058a140 _$E438
 // FUNCTION: STBC 0x0058a150 _$E437
 // FUNCTION: STBC 0x0058a160 _$E443
@@ -216,7 +216,7 @@ struct ShapeTriangle {
 };
 
 static NiPointer<NiTriShape>	CreateBoxShape( const NiBox &box );
-bool						TestTriangle( NiTriShape *shape, const ShapeTriangle *triangle, DamageableObject *object, VisibleDamage *damage, CollisionRecorder *recorder );
+bool						TestTriangle( NiTriShape *shape, const ShapeTriangle *triangle, DamageableObject *object, Damage *damage, CollisionRecorder *recorder );
 
 // DATA: STBC 0x0098d674
 static int	pointsTested;		// invented name: the points the current test of two sides tried
@@ -247,14 +247,14 @@ void DisplayCollisionTests( bool show ) {
 
 /*
 ================
-DamageCollisionTest::VirtualSlot01
+DamageCollisionTest::TestDamage
 
 The damage that is set up is tested: when both sides have it, the
 smaller object's model is tested against the larger one's damage.
 ================
 */
 // FUNCTION: STBC 0x00588150
-bool DamageCollisionTest::VirtualSlot01( DamageCollisionTest *other, CollisionRecorder *recorder ) {
+bool DamageCollisionTest::TestDamage( DamageCollisionTest *other, CollisionRecorder *recorder ) {
 	bool hit = false;
 	trianglesSplit = 0;
 	pointsTested = 0;
@@ -262,12 +262,12 @@ bool DamageCollisionTest::VirtualSlot01( DamageCollisionTest *other, CollisionRe
 
 	// the model tested and the damage it is tested against
 	DamageableObject *modelObject = NULL;
-	OBBModel *model = NULL;
+	OBBForest *model = NULL;
 	DamageCollisionTest *modelSide = NULL;
 	DamageableObject *damagedObject = NULL;
-	OBBModel *damagedModel = NULL;
-	VisibleDamage *targetDamage = NULL;
-	if ( damage != NULL && damage->Unknown4B1B50() && other->damage != NULL && other->damage->Unknown4B1B50() ) {
+	OBBForest *damagedModel = NULL;
+	Damage *targetDamage = NULL;
+	if ( damage != NULL && damage->HasVoxelData() && other->damage != NULL && other->damage->HasVoxelData() ) {
 		if ( object->GetWorldBound().GetRadius() > other->object->GetWorldBound().GetRadius() ) {
 			modelObject = other->object;
 			model = other->obbModel;
@@ -283,14 +283,14 @@ bool DamageCollisionTest::VirtualSlot01( DamageCollisionTest *other, CollisionRe
 			damagedModel = other->obbModel;
 			targetDamage = other->damage;
 		}
-	} else if ( damage != NULL && damage->Unknown4B1B50() ) {
+	} else if ( damage != NULL && damage->HasVoxelData() ) {
 		modelObject = other->object;
 		model = other->obbModel;
 		modelSide = other;
 		damagedObject = object;
 		damagedModel = obbModel;
 		targetDamage = damage;
-	} else if ( other->damage != NULL && other->damage->Unknown4B1B50() ) {
+	} else if ( other->damage != NULL && other->damage->HasVoxelData() ) {
 		modelObject = object;
 		model = obbModel;
 		modelSide = this;
@@ -300,10 +300,10 @@ bool DamageCollisionTest::VirtualSlot01( DamageCollisionTest *other, CollisionRe
 	}
 
 	if ( modelObject != NULL ) {
-		if ( modelSide->unknown10 == 0 ) {
+		if ( modelSide->boxTestDepth == 0 ) {
 			hit = TestVertices( modelObject, model, modelSide, damagedObject, damagedModel, targetDamage, recorder );
 		} else {
-			hit = Unknown5884A0( modelObject, model, modelSide, damagedObject, damagedModel, targetDamage, recorder );
+			hit = TestTriangles( modelObject, model, modelSide, damagedObject, damagedModel, targetDamage, recorder );
 		}
 		if ( testDisplayRoot != NULL ) {
 			testDisplayRoot->UpdateProperties();
@@ -323,7 +323,7 @@ there is one, and a point that hits is recorded (invented name).
 ================
 */
 // FUNCTION: STBC 0x00588380
-static bool TestPoint( VisibleDamage *damage, NiPoint3 *point, CollisionRecorder *recorder ) {
+static bool TestPoint( Damage *damage, NiPoint3 *point, CollisionRecorder *recorder ) {
 	NiAutoNormalParticles *particles;
 	if ( testDisplayRoot != NULL ) {
 		NiPoint3 *vertex = new NiPoint3;
@@ -333,7 +333,7 @@ static bool TestPoint( VisibleDamage *damage, NiPoint3 *point, CollisionRecorder
 		testDisplayRoot->AttachChild( particles, false );
 	}
 	pointsTested++;
-	if ( damage->Unknown4B1940( point, false ) ) {
+	if ( damage->IsPointInside( point, false ) ) {
 		NiPoint3 *hitPoint = new NiPoint3( *point );
 		recorder->AddPoint( hitPoint );
 		return true;
@@ -350,7 +350,7 @@ damage; true at the first that hits.
 ================
 */
 // FUNCTION: STBC 0x00588280
-bool DamageCollisionTest::TestVertices( DamageableObject *modelObject, OBBModel *model, DamageCollisionTest *modelSide, DamageableObject *damagedObject, OBBModel *damagedModel, VisibleDamage *damage, CollisionRecorder *recorder ) {
+bool DamageCollisionTest::TestVertices( DamageableObject *modelObject, OBBForest *model, DamageCollisionTest *modelSide, DamageableObject *damagedObject, OBBForest *damagedModel, Damage *damage, CollisionRecorder *recorder ) {
 	bool hit = false;
 	for ( unsigned int i = 0; i < model->shapes.GetSize(); i++ ) {
 		NiTriShape *shape = model->shapes.GetAt( i );
@@ -372,7 +372,7 @@ bool DamageCollisionTest::TestVertices( DamageableObject *modelObject, OBBModel 
 
 /*
 ================
-DamageCollisionTest::Unknown5884A0
+DamageCollisionTest::TestTriangles
 
 Tests the model's triangles that meet the damaged model's world box
 against the damage: the model's box test gathers the triangles, each is
@@ -381,7 +381,7 @@ tested by its center. The box is shown in the display when there is one.
 ================
 */
 // FUNCTION: STBC 0x005884a0
-bool DamageCollisionTest::Unknown5884A0( DamageableObject *modelObject, OBBModel *model, DamageCollisionTest *modelSide, DamageableObject *damagedObject, OBBModel *damagedModel, VisibleDamage *damage, CollisionRecorder *recorder ) {
+bool DamageCollisionTest::TestTriangles( DamageableObject *modelObject, OBBForest *model, DamageCollisionTest *modelSide, DamageableObject *damagedObject, OBBForest *damagedModel, Damage *damage, CollisionRecorder *recorder ) {
 	bool hit = false;
 
 	// the damaged model's box in the world
@@ -395,10 +395,10 @@ bool DamageCollisionTest::Unknown5884A0( DamageableObject *modelObject, OBBModel
 	box.extent[2] = damagedObject->GetNiObject()->GetWorldScale() * box.extent[2];
 
 	// only the array is freed: the lists it holds are never deleted
-	NiTArray<OBBTriangleList *> lists;
-	model->FindBoxIntersections( box, &lists, modelSide->unknown10 );
+	NiTArray<TriCollection *> lists;
+	model->FindBoxIntersections( box, &lists, modelSide->boxTestDepth );
 
-	VisibleDamage *callback = model->callback;
+	Damage *callback = model->callback;
 	VisibleDamagePiece *piece = NULL;
 	if ( testDisplayRoot != NULL ) {
 		testDisplayRoot->RemoveAllChildren();
@@ -406,7 +406,7 @@ bool DamageCollisionTest::Unknown5884A0( DamageableObject *modelObject, OBBModel
 	}
 
 	for ( unsigned int i = 0; i < lists.GetSize(); i++ ) {
-		OBBTriangleList *list = lists.GetAt( i );
+		TriCollection *list = lists.GetAt( i );
 		if ( list != NULL ) {
 			NiTriShapeData *data = list->shape->GetShapeData();
 			unsigned short *triList = data->GetTriList();
@@ -418,7 +418,7 @@ bool DamageCollisionTest::Unknown5884A0( DamageableObject *modelObject, OBBModel
 				corners[1] = triList[3 * triangle + 1];
 				corners[2] = triList[3 * triangle + 2];
 				if ( callback != NULL ) {
-					callback->VirtualSlot00( list->shape, triangle, &corners[0], &corners[1], &corners[2], &piece );
+					callback->Preprocess( list->shape, triangle, &corners[0], &corners[1], &corners[2], &piece );
 				}
 				ShapeTriangle points;
 				points.corner[0] = &vertices[corners[0]];
@@ -442,7 +442,6 @@ triangles, for the display (invented name).
 ================
 */
 // FUNCTION: STBC 0x005888c0
-// DRAFT: complete; the green emittance passed as a temporary gives retail's 0x58 frame (as its twin OBBRoot's Unknown4635B0); left: NiColor's constructor goes out of line where retail expands it (needs own cost +6, c2trace --whatif own=+6)
 static NiPointer<NiTriShape> CreateBoxShape( const NiBox &box ) {
 	NiPoint3 *corners = new NiPoint3[8];
 	corners[0] = box.center + box.axis[0] * box.extent[0] - box.axis[1] * box.extent[1] - box.axis[2] * box.extent[2];
@@ -470,18 +469,25 @@ static NiPointer<NiTriShape> CreateBoxShape( const NiBox &box ) {
 
 	NiTriShape *shape = new NiTriShape( 8, corners, NULL, NULL, NULL, 12, triangles );
 
-	NiWireframeProperty *wireframe = new NiWireframeProperty;
-	wireframe->SetWireframe( true );
-	shape->AttachProperty( wireframe );
+	// MATCH-PENDING: R17, each property built in a block of its own: the three scopes are 6 tuples of own cost, what retail needed (c2trace --whatif own=+6) to expand the green colour's NiColor constructor; no other evidence shows the blocks
+	{
+		NiWireframeProperty *wireframe = new NiWireframeProperty;
+		wireframe->SetWireframe( true );
+		shape->AttachProperty( wireframe );
+	}
 
-	NiVertexColorProperty *vertexColor = new NiVertexColorProperty;
-	vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_IGNORE );
-	vertexColor->SetLightingMode( NiVertexColorProperty::LIGHTING_E );
-	shape->AttachProperty( vertexColor );
+	{
+		NiVertexColorProperty *vertexColor = new NiVertexColorProperty;
+		vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_IGNORE );
+		vertexColor->SetLightingMode( NiVertexColorProperty::LIGHTING_E );
+		shape->AttachProperty( vertexColor );
+	}
 
-	NiMaterialProperty *material = new NiMaterialProperty;
-	material->SetEmittance( NiColor( 0.0f, 1.0f, 0.0f ) );
-	shape->AttachProperty( material );
+	{
+		NiMaterialProperty *material = new NiMaterialProperty;
+		material->SetEmittance( NiColor( 0.0f, 1.0f, 0.0f ) );
+		shape->AttachProperty( material );
+	}
 
 	shape->UpdateProperties();
 	return shape;
@@ -521,7 +527,7 @@ name).
 */
 // FUNCTION: STBC 0x00589340
 // DRAFT: complete; inline budget: retail calls the centre's first operator+ constructor out of line (share 48 here, retail's under 47: one more inline site after it, or about 20 tuples less own cost)
-bool TestTriangle( NiTriShape *shape, const ShapeTriangle *triangle, DamageableObject *object, VisibleDamage *damage, CollisionRecorder *recorder ) {
+bool TestTriangle( NiTriShape *shape, const ShapeTriangle *triangle, DamageableObject *object, Damage *damage, CollisionRecorder *recorder ) {
 	if ( !IsTriangleLarge( triangle, shape->GetWorldScale() ) ) {
 		NiPoint3 center = ( *triangle->corner[0] + *triangle->corner[1] + *triangle->corner[2] ) / 3.0f;
 		center = TGModelUtils::LocalToWorldPoint( shape, center );

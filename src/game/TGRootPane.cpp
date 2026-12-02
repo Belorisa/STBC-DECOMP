@@ -15,6 +15,7 @@
 #include "TGRootPane.h"
 #include "TGIcon.h"
 #include "TGIconManager.h"
+#include "TGInputManager.h"
 #include "TGParagraph.h"
 #include "TGMouseEvent.h"
 #include "TGKeyboardEvent.h"
@@ -35,10 +36,10 @@
 // FUNCTION: STBC 0x00726cc0 _$E421
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00726cd0 _$E33
-// FUNCTION: STBC 0x00726ce0 _$E32
-// FUNCTION: STBC 0x00726cf0 _$E37
-// FUNCTION: STBC 0x00726d00 _$E36
+// FUNCTION: STBC 0x00726cd0 _$E40
+// FUNCTION: STBC 0x00726ce0 _$E39
+// FUNCTION: STBC 0x00726cf0 _$E44
+// FUNCTION: STBC 0x00726d00 _$E43
 // FUNCTION: STBC 0x00726d10 _$E48
 // FUNCTION: STBC 0x00726d20 _$E47
 // FUNCTION: STBC 0x00726d30 _$E52
@@ -47,72 +48,72 @@
 // FUNCTION: STBC 0x00726d60 _$E55
 // FUNCTION: STBC 0x00726d70 _$E60
 // FUNCTION: STBC 0x00726d80 _$E59
-// FUNCTION: STBC 0x00726d90 _$E184
-// FUNCTION: STBC 0x00726da0 _$E183
-// FUNCTION: STBC 0x00726db0 _$E126
-// FUNCTION: STBC 0x00726dc0 _$E125
-// FUNCTION: STBC 0x00726dd0 _$E139
-// FUNCTION: STBC 0x00726de0 _$E138
+// FUNCTION: STBC 0x00726d90 _$E82
+// FUNCTION: STBC 0x00726da0 _$E81
+// FUNCTION: STBC 0x00726db0 _$E89
+// FUNCTION: STBC 0x00726dc0 _$E88
+// FUNCTION: STBC 0x00726dd0 _$E102
+// FUNCTION: STBC 0x00726de0 _$E101
 // FUNCTION: STBC 0x00726e10 _$E194
 // FUNCTION: STBC 0x00726e20 _$E193
 // FUNCTION: STBC 0x00726e50 _$E202
 // FUNCTION: STBC 0x00726e60 _$E201
 // FUNCTION: STBC 0x00726e70 _$E209
 // FUNCTION: STBC 0x00726e80 _$E208
-// FUNCTION: STBC 0x00726ed0 _$E84
-// FUNCTION: STBC 0x00726ee0 _$E83
-// FUNCTION: STBC 0x007270f0 _$E89
-// FUNCTION: STBC 0x00727100 _$E88
-// FUNCTION: STBC 0x00727130 _$E94
-// FUNCTION: STBC 0x00727140 _$E93
-// FUNCTION: STBC 0x007271d0 _$E103
-// FUNCTION: STBC 0x007271e0 _$E102
-// FUNCTION: STBC 0x00727250 _$E109
-// FUNCTION: STBC 0x00727260 _$E108
-// FUNCTION: STBC 0x00727270 _$E114
-// FUNCTION: STBC 0x00727280 _$E113
-// FUNCTION: STBC 0x00727290 _$E144
-// FUNCTION: STBC 0x007272a0 _$E143
-// FUNCTION: STBC 0x007272d0 _$E149
-// FUNCTION: STBC 0x007272e0 _$E148
-// FUNCTION: STBC 0x00727330 _$E154
-// FUNCTION: STBC 0x00727340 _$E153
-// FUNCTION: STBC 0x00727370 _$E119
-// FUNCTION: STBC 0x00727380 _$E118
-// FUNCTION: STBC 0x007273d0 _$E159
-// FUNCTION: STBC 0x007273e0 _$E158
-// FUNCTION: STBC 0x007273f0 _$E164
-// FUNCTION: STBC 0x00727400 _$E163
-// FUNCTION: STBC 0x00727510 _$E169
-// FUNCTION: STBC 0x00727520 _$E168
-// FUNCTION: STBC 0x00727550 _$E174
-// FUNCTION: STBC 0x00727560 _$E173
-// FUNCTION: STBC 0x00727570 _$E179
-// FUNCTION: STBC 0x00727580 _$E178
-// FUNCTION: STBC 0x00726df0 _$E189
-// FUNCTION: STBC 0x00726e00 _$E188
+// FUNCTION: STBC 0x00726ed0 _$E112
+// FUNCTION: STBC 0x00726ee0 _$E111
+// FUNCTION: STBC 0x007270f0 _$E117
+// FUNCTION: STBC 0x00727100 _$E116
+// FUNCTION: STBC 0x00727130 _$E122
+// FUNCTION: STBC 0x00727140 _$E121
+// FUNCTION: STBC 0x007271d0 _$E131
+// FUNCTION: STBC 0x007271e0 _$E130
+// FUNCTION: STBC 0x00727250 _$E137
+// FUNCTION: STBC 0x00727260 _$E136
+// FUNCTION: STBC 0x00727270 _$E142
+// FUNCTION: STBC 0x00727280 _$E141
+// FUNCTION: STBC 0x00727290 _$E152
+// FUNCTION: STBC 0x007272a0 _$E151
+// FUNCTION: STBC 0x007272d0 _$E157
+// FUNCTION: STBC 0x007272e0 _$E156
+// FUNCTION: STBC 0x00727330 _$E162
+// FUNCTION: STBC 0x00727340 _$E161
+// FUNCTION: STBC 0x00727370 _$E147
+// FUNCTION: STBC 0x00727380 _$E146
+// FUNCTION: STBC 0x007273d0 _$E167
+// FUNCTION: STBC 0x007273e0 _$E166
+// FUNCTION: STBC 0x007273f0 _$E172
+// FUNCTION: STBC 0x00727400 _$E171
+// FUNCTION: STBC 0x00727510 _$E177
+// FUNCTION: STBC 0x00727520 _$E176
+// FUNCTION: STBC 0x00727550 _$E182
+// FUNCTION: STBC 0x00727560 _$E181
+// FUNCTION: STBC 0x00727570 _$E187
+// FUNCTION: STBC 0x00727580 _$E186
+// FUNCTION: STBC 0x00726df0 _$E107
+// FUNCTION: STBC 0x00726e00 _$E106
 // FUNCTION: STBC 0x00726e30 _$E198
 // FUNCTION: STBC 0x00726e40 _$E197
-// FUNCTION: STBC 0x00726e90 _$E258
-// FUNCTION: STBC 0x00726ea0 _$E257
-// FUNCTION: STBC 0x00726eb0 _$E262
-// FUNCTION: STBC 0x00726ec0 _$E261
+// FUNCTION: STBC 0x00726e90 _$E255
+// FUNCTION: STBC 0x00726ea0 _$E254
+// FUNCTION: STBC 0x00726eb0 _$E259
+// FUNCTION: STBC 0x00726ec0 _$E258
 // FUNCTION: STBC 0x00726ef0 _$E244
 // FUNCTION: STBC 0x00726f00 _$E243
-// FUNCTION: STBC 0x00726f10 _$E251
-// FUNCTION: STBC 0x00726f20 _$E250
-// FUNCTION: STBC 0x00726f30 _$E274
-// FUNCTION: STBC 0x00726f40 _$E273
+// FUNCTION: STBC 0x00726f10 _$E248
+// FUNCTION: STBC 0x00726f20 _$E247
+// FUNCTION: STBC 0x00726f30 _$E271
+// FUNCTION: STBC 0x00726f40 _$E270
 // FUNCTION: STBC 0x00726f50 _$E278
 // FUNCTION: STBC 0x00726f60 _$E277
 // FUNCTION: STBC 0x00726f70 _$E318
 // FUNCTION: STBC 0x00726f80 _$E317
 // FUNCTION: STBC 0x00726f90 _$E324
 // FUNCTION: STBC 0x00726fa0 _$E323
-// FUNCTION: STBC 0x00726fb0 _$E266
-// FUNCTION: STBC 0x00726fc0 _$E265
-// FUNCTION: STBC 0x00726fd0 _$E270
-// FUNCTION: STBC 0x00726fe0 _$E269
+// FUNCTION: STBC 0x00726fb0 _$E263
+// FUNCTION: STBC 0x00726fc0 _$E262
+// FUNCTION: STBC 0x00726fd0 _$E267
+// FUNCTION: STBC 0x00726fe0 _$E266
 // FUNCTION: STBC 0x00726ff0 _$E282
 // FUNCTION: STBC 0x00727000 _$E281
 // FUNCTION: STBC 0x00727010 _$E286
@@ -176,7 +177,7 @@
 // FUNCTION: STBC 0x00727530 _$E412
 // FUNCTION: STBC 0x00727540 _$E411
 
-// The icon number of the cursor ReadFromStream read, for PostFixUp (invented name).
+// The icon number of the cursor UnSerialize read, for PostFixUp (invented name).
 static int		loadedCursorIconNum;
 
 /*
@@ -358,7 +359,7 @@ void TGRootPane::ShowFPS( void ) {
 	showFPS = true;
 	fpsText = new TGParagraph( "", 1.0f, NULL, "", 0.0f, TGPF_READ_ONLY );
 	fpsText->SetParent( this, true );
-	fpsText->VirtualSlot59();
+	fpsText->UpdateCompletelyVisible();
 	fpsText->SetString( "0:0", true );
 	fpsText->SetPosition( 1.0f / g_kIconManager.GetScreenWidth(), 1.0f - fpsText->GetHeight() - 1.0f / g_kIconManager.GetScreenHeight(), true );
 }
@@ -411,11 +412,6 @@ void TGRootPane::UpdateFPS( void ) {
 	}
 }
 
-// The last mouse position, by value (invented, with its named local:
-// SetMouseCursor's second NiPoint2 slot needs the copy level; no evidence
-// shows it).
-static inline NiPoint2 GetLastMousePosition( void ) { NiPoint2 position = lastMousePosition; return position; }
-
 /*
 ================
 TGRootPane::SetMouseCursor
@@ -426,8 +422,8 @@ it was shown. The hot spot is placed in the icon by the MCPP_* flags.
 */
 // FUNCTION: STBC 0x00727b30
 void TGRootPane::SetMouseCursor( char *iconGroupName, int iconNum, int hotSpot, float scale ) {
-	// MATCH-PENDING: R17, exact only through the invented by-value accessor GetLastMousePosition (above, with its named local), whose copy level is retail's second NiPoint2 slot; no evidence shows it (user's ruling, 2026-11-18)
-	NiPoint2 position = GetLastMousePosition();
+	NiPoint2 position;
+	position = g_kInputManager.GetMousePos();
 	bool wasVisible = false;
 	if ( cursor != NULL ) {
 		wasVisible = cursor->IsVisible() ? true : false;
@@ -442,7 +438,7 @@ void TGRootPane::SetMouseCursor( char *iconGroupName, int iconNum, int hotSpot, 
 		return;
 	}
 	cursor->SetParent( this, true );
-	cursor->VirtualSlot59();
+	cursor->UpdateCompletelyVisible();
 
 	float width = cursor->GetWidth();
 	float height = cursor->GetHeight();
@@ -562,7 +558,7 @@ void TGRootPane::Layout( void ) {
 
 /*
 ================
-TGRootPane::Unknown727EE0
+TGRootPane::SetMouseObject
 
 Records the object under the mouse at the current depth, growing the
 stack as the tree deepens, and tells the object it replaces that the mouse
@@ -570,7 +566,7 @@ left it and the new one that the mouse entered it.
 ================
 */
 // FUNCTION: STBC 0x00727ee0
-void TGRootPane::Unknown727EE0( TGUIObject *object ) {
+void TGRootPane::SetMouseObject( TGUIObject *object ) {
 	if ( mouseDepth > deepestMouseDepth ) {
 		deepestMouseDepth = mouseDepth;
 	}
@@ -597,11 +593,11 @@ void TGRootPane::Unknown727EE0( TGUIObject *object ) {
 
 /*
 ================
-TGRootPane::Unknown727FA0
+TGRootPane::RemoveMouseObject
 ================
 */
 // FUNCTION: STBC 0x00727fa0
-void TGRootPane::Unknown727FA0( TGUIObject *object ) {
+void TGRootPane::RemoveMouseObject( TGUIObject *object ) {
 	if ( mouseObjects == NULL ) {
 		return;
 	}
@@ -672,7 +668,7 @@ void TGRootPane::MouseHandler( TGMouseEvent *event ) {
 		event->SetDestination( mouseGrabOwner );
 		mouseDepth = grabDepth;
 		if ( position.x < 0.0f || bounds.width < position.x || position.y < 0.0f || bounds.height < position.y ) {
-			Unknown727EE0( NULL );
+			SetMouseObject( NULL );
 		}
 		mouseGrabOwner->ProcessEvent( event );
 		event->x = screenPosition.x;
@@ -697,7 +693,7 @@ void TGRootPane::PassMouseEvent( TGMouseEvent *event ) {
 	CallNextHandler( event );
 	for ( int depth = deepestMouseDepth + 1; depth < numMouseObjects; depth++ ) {
 		mouseDepth = depth;
-		Unknown727EE0( NULL );
+		SetMouseObject( NULL );
 	}
 }
 
@@ -741,23 +737,23 @@ void TGRootPane::GamepadHandler( TGIEvent *event ) {
 
 /*
 ================
-TGRootPane::VirtualSlot60
+TGRootPane::ReleasePolys
 
 Takes the cursors out of their batches too.
 ================
 */
 // FUNCTION: STBC 0x00728270
-void TGRootPane::VirtualSlot60( void ) {
-	TGPane::VirtualSlot60();
+void TGRootPane::ReleasePolys( void ) {
+	TGPane::ReleasePolys();
 	if ( cursor != NULL ) {
-		cursor->VirtualSlot60();
+		cursor->ReleasePolys();
 	}
 
 	TGQueue<TGIcon *> pushed;
 	while ( !cursorStack.IsEmpty() ) {
 		TGIcon *icon = cursorStack.Pop();
 		if ( icon != NULL ) {
-			icon->VirtualSlot60();
+			icon->ReleasePolys();
 		}
 		pushed.Push( icon );
 	}
@@ -768,19 +764,19 @@ void TGRootPane::VirtualSlot60( void ) {
 
 /*
 ================
-TGRootPane::VirtualSlot63
+TGRootPane::RenderBatches
 
 The frame rate display and the cursor fill the batches too.
 ================
 */
 // FUNCTION: STBC 0x00728420
-void TGRootPane::VirtualSlot63( void *argument ) {
-	TGPane::VirtualSlot63( argument );
+void TGRootPane::RenderBatches( void *argument ) {
+	TGPane::RenderBatches( argument );
 	if ( fpsText != NULL ) {
-		fpsText->VirtualSlot63( argument );
+		fpsText->RenderBatches( argument );
 	}
 	if ( cursor != NULL ) {
-		cursor->VirtualSlot63( argument );
+		cursor->RenderBatches( argument );
 	}
 }
 
@@ -903,27 +899,27 @@ bool TGRootPane::ReleaseMouse( TGUIObject *object ) {
 
 /*
 ================
-TGRootPane::WriteToStream
+TGRootPane::Serialize
 
 The cursor is written as its group, scale, hot spot and number; the pushed
 cursors as objects, each after a true, then a false.
 ================
 */
 // FUNCTION: STBC 0x00728740
-bool TGRootPane::WriteToStream( TGStream *stream ) {
-	VirtualSlot60();
-	if ( !TGPane::WriteToStream( stream ) ) {
+bool TGRootPane::Serialize( TGStream *stream ) {
+	ReleasePolys();
+	if ( !TGPane::Serialize( stream ) ) {
 		Layout();
 		return false;
 	}
 
 	if ( cursor != NULL ) {
-		stream->VirtualSlot11( cursor->GetIconGroupName() );
+		stream->WriteAllocatedString( cursor->GetIconGroupName() );
 		stream->WriteFloat( cursorScale );
 		stream->WriteLong( cursorHotSpot );
 		stream->WriteLong( cursor->GetIconNum() );
 	} else {
-		stream->VirtualSlot11( NULL );
+		stream->WriteAllocatedString( NULL );
 	}
 	stream->WriteInt( cursorVisible );
 
@@ -933,7 +929,7 @@ bool TGRootPane::WriteToStream( TGStream *stream ) {
 		pushed.Push( icon );
 		if ( icon != NULL ) {
 			stream->WriteBool( true );
-			icon->WriteToStream( stream );
+			icon->Serialize( stream );
 		}
 	}
 	stream->WriteBool( false );
@@ -956,21 +952,21 @@ bool TGRootPane::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGRootPane::ReadFromStream
+TGRootPane::UnSerialize
 
 Keeps the cursor's group name in the cursor pointer, and the IDs in the
 object pointers, until PostFixUp.
 ================
 */
 // FUNCTION: STBC 0x00728a40
-bool TGRootPane::ReadFromStream( TGStream *stream ) {
+bool TGRootPane::UnSerialize( TGStream *stream ) {
 	Shutdown();
 	Init();
-	if ( !TGPane::ReadFromStream( stream ) ) {
+	if ( !TGPane::UnSerialize( stream ) ) {
 		return false;
 	}
 
-	cursor = (TGIcon *)stream->VirtualSlot10( -1 );
+	cursor = (TGIcon *)stream->ReadAllocatedString( -1 );
 	if ( cursor != NULL ) {
 		cursorScale = stream->ReadFloat();
 		cursorHotSpot = stream->ReadLong();
@@ -1044,7 +1040,7 @@ void TGRootPane::PostFixUp( void ) {
 
 	trueFocus = (TGUIObject *)GetSavedObject( (long)trueFocus );
 	for ( unsigned short depth = 0; depth < numMouseObjects; depth++ ) {
-		// ReadFromStream left the saved ID in the slot
+		// UnSerialize left the saved ID in the slot
 		long id = (long)mouseObjects[depth];
 		if ( id == 0 ) {
 			mouseObjects[depth] = NULL;
@@ -1057,14 +1053,14 @@ void TGRootPane::PostFixUp( void ) {
 
 /*
 ================
-TGRootPane::Unknown728D90
+TGRootPane::ForgetAll
 
 Forgets the children, the cursors and the objects under the mouse without
 destroying them.
 ================
 */
 // FUNCTION: STBC 0x00728d90
-void TGRootPane::Unknown728D90( void ) {
+void TGRootPane::ForgetAll( void ) {
 	children.RemoveAll();
 	while ( !cursorStack.IsEmpty() ) {
 		cursorStack.Pop();

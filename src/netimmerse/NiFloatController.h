@@ -23,24 +23,24 @@
 #include "NiFloatData.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiFloatControllerLoadRecord
-
-NiTimeController's link IDs and the data's. The class name is invented;
-NiFloatController is abstract, so only the derived records have vtables.
-================
-*/
-class NiFloatControllerLoadRecord : public NiTimeControllerLoadRecord {
-public:
-							NiFloatControllerLoadRecord() { dataLinkID = 0; }
-
-	unsigned int			dataLinkID;
-};
-
 // FUNCTION: STBC 0x004db140 ??_GNiFloatController@@UAEPAXI@Z @netimmerse/NiFloatController
 class NiFloatController : public NiTimeController {
 public:
+	/*
+	================
+	NiFloatController::LinkRecord
+
+	NiTimeController's link IDs and the data's. The class name is DamageTool.exe's convention (no build shows this one);
+	NiFloatController is abstract, so only the derived records have vtables.
+	================
+	*/
+	class LinkRecord : public NiTimeController::LinkRecord {
+	public:
+								LinkRecord() { dataLinkID = 0; }
+
+		unsigned int			dataLinkID;
+	};
+
 	// FUNCTION: STBC 0x4DB130 ?GetRTTI@NiFloatController@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -74,11 +74,11 @@ public:
 	NiFloatData *			GetFloatData() { return data; }
 
 	// the first NiFloatController of the target's list (name invented)
-	static NiFloatController *	FindController( NiObjectNET *target );
+	static NiFloatController *	GetController( NiObjectNET *target );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

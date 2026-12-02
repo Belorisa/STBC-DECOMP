@@ -31,7 +31,7 @@ class TGEvent;
 class TGStream;
 
 // GetObjType's value for an Episode.
-#define EPISODE_TYPE				0x80CF
+#define CT_EPISODE				0x80CF
 
 // Event types (the SWIG constants of the App module).
 #define ET_LOAD_MISSION				0x80000D	// the episode loads a mission
@@ -50,8 +50,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );

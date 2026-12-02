@@ -19,6 +19,9 @@
 #include "ImageManagerClass.h"
 #include "TGColorA.h"
 #include "NiAlphaProperty.h"
+// Nothing here uses the fog property, but retail's run registers it, after the
+// material property (0x4F5D70); the header that brought it is unknown.
+#include "NiFogProperty.h"
 #include "NiMaterialProperty.h"
 #include "NiTextureModeProperty.h"
 #include "NiTextureProperty.h"
@@ -26,8 +29,8 @@
 #include "NiZBufferProperty.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004f59d0 _$E45
-// FUNCTION: STBC 0x004f59e0 _$E44
+// FUNCTION: STBC 0x004f59d0 _$E52
+// FUNCTION: STBC 0x004f59e0 _$E51
 // FUNCTION: STBC 0x004f59f0 _$E56
 // FUNCTION: STBC 0x004f5a00 _$E55
 // FUNCTION: STBC 0x004f5a10 _$E60
@@ -36,48 +39,48 @@
 // FUNCTION: STBC 0x004f5a40 _$E63
 // FUNCTION: STBC 0x004f5a50 _$E68
 // FUNCTION: STBC 0x004f5a60 _$E67
-// FUNCTION: STBC 0x004f5a70 _$E192
-// FUNCTION: STBC 0x004f5a80 _$E191
-// FUNCTION: STBC 0x004f5a90 _$E197
-// FUNCTION: STBC 0x004f5aa0 _$E196
-// FUNCTION: STBC 0x004f5ab0 _$E201
-// FUNCTION: STBC 0x004f5ac0 _$E200
-// FUNCTION: STBC 0x004f5ad0 _$E209
-// FUNCTION: STBC 0x004f5ae0 _$E208
-// FUNCTION: STBC 0x004f5af0 _$E216
-// FUNCTION: STBC 0x004f5b00 _$E215
-// FUNCTION: STBC 0x004f5b10 _$E220
-// FUNCTION: STBC 0x004f5b20 _$E219
-// FUNCTION: STBC 0x004f5b30 _$E224
-// FUNCTION: STBC 0x004f5b40 _$E223
-// FUNCTION: STBC 0x004f5b50 _$E228
-// FUNCTION: STBC 0x004f5b60 _$E227
-// FUNCTION: STBC 0x004f5b70 _$E234
-// FUNCTION: STBC 0x004f5b80 _$E233
-// FUNCTION: STBC 0x004f5c50 _$E134
-// FUNCTION: STBC 0x004f5c60 _$E133
-// FUNCTION: STBC 0x004f5c70 _$E147
-// FUNCTION: STBC 0x004f5c80 _$E146
-// FUNCTION: STBC 0x004f5c90 _$E167
-// FUNCTION: STBC 0x004f5ca0 _$E166
-// FUNCTION: STBC 0x004f5cb0 _$E122
-// FUNCTION: STBC 0x004f5cc0 _$E121
-// FUNCTION: STBC 0x004f5cd0 _$E247
-// FUNCTION: STBC 0x004f5ce0 _$E246
-// FUNCTION: STBC 0x004f5cf0 _$E177
-// FUNCTION: STBC 0x004f5d00 _$E176
-// FUNCTION: STBC 0x004f5d10 _$E187
-// FUNCTION: STBC 0x004f5d20 _$E186
-// FUNCTION: STBC 0x004f5d30 _$E92
-// FUNCTION: STBC 0x004f5d40 _$E91
-// FUNCTION: STBC 0x004f5d50 _$E117
-// FUNCTION: STBC 0x004f5d60 _$E116
-// FUNCTION: STBC 0x004f5d70 _$E111
-// FUNCTION: STBC 0x004f5d80 _$E110
-// FUNCTION: STBC 0x004f5d90 _$E239
-// FUNCTION: STBC 0x004f5da0 _$E238
-// FUNCTION: STBC 0x004f5db0 _$E243
-// FUNCTION: STBC 0x004f5dc0 _$E242
+// FUNCTION: STBC 0x004f5a70 _$E90
+// FUNCTION: STBC 0x004f5a80 _$E89
+// FUNCTION: STBC 0x004f5a90 _$E95
+// FUNCTION: STBC 0x004f5aa0 _$E94
+// FUNCTION: STBC 0x004f5ab0 _$E99
+// FUNCTION: STBC 0x004f5ac0 _$E98
+// FUNCTION: STBC 0x004f5ad0 _$E112
+// FUNCTION: STBC 0x004f5ae0 _$E111
+// FUNCTION: STBC 0x004f5af0 _$E116
+// FUNCTION: STBC 0x004f5b00 _$E115
+// FUNCTION: STBC 0x004f5b10 _$E120
+// FUNCTION: STBC 0x004f5b20 _$E119
+// FUNCTION: STBC 0x004f5b30 _$E127
+// FUNCTION: STBC 0x004f5b40 _$E126
+// FUNCTION: STBC 0x004f5b50 _$E131
+// FUNCTION: STBC 0x004f5b60 _$E130
+// FUNCTION: STBC 0x004f5b70 _$E137
+// FUNCTION: STBC 0x004f5b80 _$E136
+// FUNCTION: STBC 0x004f5c50 _$E179
+// FUNCTION: STBC 0x004f5c60 _$E178
+// FUNCTION: STBC 0x004f5c70 _$E192
+// FUNCTION: STBC 0x004f5c80 _$E191
+// FUNCTION: STBC 0x004f5c90 _$E197
+// FUNCTION: STBC 0x004f5ca0 _$E196
+// FUNCTION: STBC 0x004f5cb0 _$E156
+// FUNCTION: STBC 0x004f5cc0 _$E155
+// FUNCTION: STBC 0x004f5cd0 _$E150
+// FUNCTION: STBC 0x004f5ce0 _$E149
+// FUNCTION: STBC 0x004f5cf0 _$E202
+// FUNCTION: STBC 0x004f5d00 _$E201
+// FUNCTION: STBC 0x004f5d10 _$E207
+// FUNCTION: STBC 0x004f5d20 _$E206
+// FUNCTION: STBC 0x004f5d30 _$E161
+// FUNCTION: STBC 0x004f5d40 _$E160
+// FUNCTION: STBC 0x004f5d50 _$E172
+// FUNCTION: STBC 0x004f5d60 _$E171
+// FUNCTION: STBC 0x004f5d70 _$E166
+// FUNCTION: STBC 0x004f5d80 _$E165
+// FUNCTION: STBC 0x004f5d90 _$E142
+// FUNCTION: STBC 0x004f5da0 _$E141
+// FUNCTION: STBC 0x004f5db0 _$E146
+// FUNCTION: STBC 0x004f5dc0 _$E145
 
 // The standard streams' initialisers and exit-time destructors (<iostream>),
 // and the guard of std::ctype<unsigned short>::id with its exit-time thunk.
@@ -89,15 +92,15 @@
 // FUNCTION: STBC 0x004f5970 _$E35
 // FUNCTION: STBC 0x004f5980 _$E37
 // FUNCTION: STBC 0x004f5990 _$E36
-// FUNCTION: STBC 0x004f59a0 _$E264
-// FUNCTION: STBC 0x004f59c0 _$E263
+// FUNCTION: STBC 0x004f59a0 _$E223
+// FUNCTION: STBC 0x004f59c0 _$E222
 
 // The NiRTTI's static initialiser, its exit-time thunk, the exit-time
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x004f45d0 _$E254
-// FUNCTION: STBC 0x004f45e0 _$E250
-// FUNCTION: STBC 0x004f4600 _$E253
-// FUNCTION: STBC 0x004f4610 _$E251
+// FUNCTION: STBC 0x004f45d0 _$E213
+// FUNCTION: STBC 0x004f45e0 _$E209
+// FUNCTION: STBC 0x004f4600 _$E212
+// FUNCTION: STBC 0x004f4610 _$E210
 // DATA: STBC 0x986970 ?rtti@TorpedoGraphic@@2VNiRTTI@@B
 const NiRTTI TorpedoGraphic::rtti( "TorpedoGraphic", &NiNode::rtti );
 
@@ -158,7 +161,7 @@ TorpedoGraphic::TorpedoGraphic( char *coreTexture, TGColorA *coreColor, float co
 	NiTriShape *glow = new NiTriShape( 4, vertices, NULL, NULL, textures, 2, triangles );
 	GlowPass *glowPass = new GlowPass;
 	glowPass->unknown14 = false;
-	glow->AddExtraData( glowPass );
+	glow->PrependExtraData( glowPass );
 	NiTriShape *core = (NiTriShape *)glow->Clone();
 
 	NiImage *image = g_kImageManager.GetImage( glowTexture, true, true );
@@ -189,7 +192,7 @@ TorpedoGraphic::TorpedoGraphic( char *coreTexture, TGColorA *coreColor, float co
 
 	glowPass = new GlowPass;
 	glowPass->unknown14 = true;
-	core->AddExtraData( glowPass );
+	core->PrependExtraData( glowPass );
 
 	NiAlphaProperty *alpha = new NiAlphaProperty;
 	alpha->SetSrcBlendMode( NiAlphaProperty::ALPHA_SRCALPHA );
@@ -300,7 +303,7 @@ TorpedoGraphic::TorpedoGraphic( char *coreTexture, TGColorA *coreColor, float co
 
 	glowPass = new GlowPass;
 	glowPass->unknown14 = false;
-	flares->AddExtraData( glowPass );
+	flares->PrependExtraData( glowPass );
 
 	TorpedoController *controller = new TorpedoController( coreRotationSpeed, this, glowMinScale, glowMaxScale, glowPulseRate,
 		glow, flareLife, flareLife * 2.0f, numFlares, flares );
@@ -431,7 +434,7 @@ void TorpedoController::Update( float time ) {
 	while ( pulsePhase > NI_PI ) {
 		pulsePhase -= NI_PI;
 	}
-	// MATCH-PENDING: R17, single-use local pulse renames pulseObject only to move its load before the sign test; the original's spelling is unknown
+	// the pulse object is read before the scale's sign test: retail loads it ahead of that test's branch, and VC6's scheduler never moves a load above a branch (docs/c2-backend.md), so the original read it here (user's ruling, 2026-11-24)
 	NiAVObject *pulse = pulseObject;
 	float scale = (float)sin( pulsePhase ) * ( maxScale - minScale ) + minScale;
 	if ( scale <= 0.0f ) {

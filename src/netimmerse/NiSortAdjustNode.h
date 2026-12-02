@@ -26,27 +26,27 @@
 #include "NiAccumulator.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiSortAdjustNodeLoadRecord
-
-The accumulator's link ID, read by LoadBinary (0x805FE0) and resolved by
-LinkObject (0x806070). The class name is invented.
-
-Evidence: CreateObject (0x805E40) allocates 0x5C bytes and stores the vptr
-0x89A0CC after NiNode's record.
-================
-*/
-// FUNCTION: STBC 0x805F80 ??_GNiSortAdjustNodeLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x805FA0 ??1NiSortAdjustNodeLoadRecord@@UAE@XZ
-class NiSortAdjustNodeLoadRecord : public NiNodeLoadRecord {
-public:
-	unsigned int			accumulatorLinkID;
-};
-
 // FUNCTION: STBC 0x806320 ??_GNiSortAdjustNode@@UAEPAXI@Z
 class NiSortAdjustNode : public NiNode {
 public:
+	/*
+	================
+	NiSortAdjustNode::LinkRecord
+
+	The accumulator's link ID, read by LoadBinary (0x805FE0) and resolved by
+	LinkObject (0x806070). The class name is DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x805E40) allocates 0x5C bytes and stores the vptr
+	0x89A0CC after NiNode's record.
+	================
+	*/
+	// FUNCTION: STBC 0x805F80 ??_GLinkRecord@NiSortAdjustNode@@UAEPAXI@Z
+	// FUNCTION: STBC 0x805FA0 ??1LinkRecord@NiSortAdjustNode@@UAE@XZ
+	class LinkRecord : public NiNode::LinkRecord {
+	public:
+		unsigned int			accumulatorLinkID;
+	};
+
 	// FUNCTION: STBC 0x806310 ?GetRTTI@NiSortAdjustNode@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -80,8 +80,8 @@ public:
 	NiAccumulator *			GetAccumulator() const { return accumulator; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

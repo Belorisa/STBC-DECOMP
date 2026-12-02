@@ -63,10 +63,10 @@
 // FUNCTION: STBC 0x005b7ab0 _$E483
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005b5be0 _$E78
-// FUNCTION: STBC 0x005b5bf0 _$E77
-// FUNCTION: STBC 0x005b5c00 _$E313
-// FUNCTION: STBC 0x005b5c10 _$E312
+// FUNCTION: STBC 0x005b5be0 _$E85
+// FUNCTION: STBC 0x005b5bf0 _$E84
+// FUNCTION: STBC 0x005b5c00 _$E216
+// FUNCTION: STBC 0x005b5c10 _$E215
 // FUNCTION: STBC 0x005b5c20 _$E89
 // FUNCTION: STBC 0x005b5c30 _$E88
 // FUNCTION: STBC 0x005b5c40 _$E93
@@ -75,18 +75,18 @@
 // FUNCTION: STBC 0x005b5c70 _$E96
 // FUNCTION: STBC 0x005b5c80 _$E101
 // FUNCTION: STBC 0x005b5c90 _$E100
-// FUNCTION: STBC 0x005b5ca0 _$E216
-// FUNCTION: STBC 0x005b5cb0 _$E215
-// FUNCTION: STBC 0x005b5cc0 _$E158
-// FUNCTION: STBC 0x005b5cd0 _$E157
-// FUNCTION: STBC 0x005b5ce0 _$E171
-// FUNCTION: STBC 0x005b5cf0 _$E170
-// FUNCTION: STBC 0x005b5d60 _$E221
-// FUNCTION: STBC 0x005b5d70 _$E220
+// FUNCTION: STBC 0x005b5ca0 _$E118
+// FUNCTION: STBC 0x005b5cb0 _$E117
+// FUNCTION: STBC 0x005b5cc0 _$E223
+// FUNCTION: STBC 0x005b5cd0 _$E222
+// FUNCTION: STBC 0x005b5ce0 _$E236
+// FUNCTION: STBC 0x005b5cf0 _$E235
+// FUNCTION: STBC 0x005b5d60 _$E123
+// FUNCTION: STBC 0x005b5d70 _$E122
 // FUNCTION: STBC 0x005b6bd0 _$E318
 // FUNCTION: STBC 0x005b6be0 _$E317
-// FUNCTION: STBC 0x005b6bf0 _$E241
-// FUNCTION: STBC 0x005b6c00 _$E240
+// FUNCTION: STBC 0x005b6bf0 _$E143
+// FUNCTION: STBC 0x005b6c00 _$E142
 // FUNCTION: STBC 0x005b7140 _$E322
 // FUNCTION: STBC 0x005b7150 _$E321
 // FUNCTION: STBC 0x005b7370 _$E329
@@ -95,24 +95,24 @@
 // FUNCTION: STBC 0x005b73a0 _$E338
 // FUNCTION: STBC 0x005b73b0 _$E343
 // FUNCTION: STBC 0x005b73c0 _$E342
-// FUNCTION: STBC 0x005b73d0 _$E120
-// FUNCTION: STBC 0x005b73e0 _$E119
-// FUNCTION: STBC 0x005b73f0 _$E246
-// FUNCTION: STBC 0x005b7400 _$E245
-// FUNCTION: STBC 0x005b7410 _$E253
-// FUNCTION: STBC 0x005b7420 _$E252
-// FUNCTION: STBC 0x005b7430 _$E257
-// FUNCTION: STBC 0x005b7440 _$E256
-// FUNCTION: STBC 0x005b7450 _$E261
-// FUNCTION: STBC 0x005b7460 _$E260
-// FUNCTION: STBC 0x005b7470 _$E265
-// FUNCTION: STBC 0x005b7480 _$E264
-// FUNCTION: STBC 0x005b7490 _$E271
-// FUNCTION: STBC 0x005b74a0 _$E270
-// FUNCTION: STBC 0x005b74b0 _$E225
-// FUNCTION: STBC 0x005b74c0 _$E224
-// FUNCTION: STBC 0x005b74d0 _$E229
-// FUNCTION: STBC 0x005b74e0 _$E228
+// FUNCTION: STBC 0x005b73d0 _$E241
+// FUNCTION: STBC 0x005b73e0 _$E240
+// FUNCTION: STBC 0x005b73f0 _$E149
+// FUNCTION: STBC 0x005b7400 _$E148
+// FUNCTION: STBC 0x005b7410 _$E153
+// FUNCTION: STBC 0x005b7420 _$E152
+// FUNCTION: STBC 0x005b7430 _$E157
+// FUNCTION: STBC 0x005b7440 _$E156
+// FUNCTION: STBC 0x005b7450 _$E164
+// FUNCTION: STBC 0x005b7460 _$E163
+// FUNCTION: STBC 0x005b7470 _$E168
+// FUNCTION: STBC 0x005b7480 _$E167
+// FUNCTION: STBC 0x005b7490 _$E174
+// FUNCTION: STBC 0x005b74a0 _$E173
+// FUNCTION: STBC 0x005b74b0 _$E127
+// FUNCTION: STBC 0x005b74c0 _$E126
+// FUNCTION: STBC 0x005b74d0 _$E131
+// FUNCTION: STBC 0x005b74e0 _$E130
 // FUNCTION: STBC 0x005b74f0 _$E347
 // FUNCTION: STBC 0x005b7500 _$E346
 // FUNCTION: STBC 0x005b7510 _$E351
@@ -121,20 +121,20 @@
 // FUNCTION: STBC 0x005b7540 _$E354
 // FUNCTION: STBC 0x005b7550 _$E359
 // FUNCTION: STBC 0x005b7560 _$E358
-// FUNCTION: STBC 0x005b7570 _$E275
-// FUNCTION: STBC 0x005b7580 _$E274
+// FUNCTION: STBC 0x005b7570 _$E178
+// FUNCTION: STBC 0x005b7580 _$E177
 // FUNCTION: STBC 0x005b7590 _$E363
 // FUNCTION: STBC 0x005b75a0 _$E362
 // FUNCTION: STBC 0x005b75b0 _$E367
 // FUNCTION: STBC 0x005b75c0 _$E366
 // FUNCTION: STBC 0x005b75d0 _$E371
 // FUNCTION: STBC 0x005b75e0 _$E370
-// FUNCTION: STBC 0x005b75f0 _$E125
-// FUNCTION: STBC 0x005b7600 _$E124
+// FUNCTION: STBC 0x005b75f0 _$E246
+// FUNCTION: STBC 0x005b7600 _$E245
 // FUNCTION: STBC 0x005b7610 _$E375
 // FUNCTION: STBC 0x005b7620 _$E374
-// FUNCTION: STBC 0x005b7630 _$E130
-// FUNCTION: STBC 0x005b7640 _$E129
+// FUNCTION: STBC 0x005b7630 _$E251
+// FUNCTION: STBC 0x005b7640 _$E250
 // FUNCTION: STBC 0x005b7650 _$E379
 // FUNCTION: STBC 0x005b7660 _$E378
 // FUNCTION: STBC 0x005b7670 _$E383
@@ -143,42 +143,42 @@
 // FUNCTION: STBC 0x005b76a0 _$E386
 // FUNCTION: STBC 0x005b76b0 _$E391
 // FUNCTION: STBC 0x005b76c0 _$E390
-// FUNCTION: STBC 0x005b76d0 _$E135
-// FUNCTION: STBC 0x005b76e0 _$E134
+// FUNCTION: STBC 0x005b76d0 _$E256
+// FUNCTION: STBC 0x005b76e0 _$E255
 // FUNCTION: STBC 0x005b76f0 _$E395
 // FUNCTION: STBC 0x005b7700 _$E394
 // FUNCTION: STBC 0x005b7710 _$E399
 // FUNCTION: STBC 0x005b7720 _$E398
 // FUNCTION: STBC 0x005b7730 _$E403
 // FUNCTION: STBC 0x005b7740 _$E402
-// FUNCTION: STBC 0x005b7750 _$E141
-// FUNCTION: STBC 0x005b7760 _$E140
-// FUNCTION: STBC 0x005b7770 _$E146
-// FUNCTION: STBC 0x005b7780 _$E145
-// FUNCTION: STBC 0x005b7790 _$E176
-// FUNCTION: STBC 0x005b77a0 _$E175
+// FUNCTION: STBC 0x005b7750 _$E262
+// FUNCTION: STBC 0x005b7760 _$E261
+// FUNCTION: STBC 0x005b7770 _$E267
+// FUNCTION: STBC 0x005b7780 _$E266
+// FUNCTION: STBC 0x005b7790 _$E277
+// FUNCTION: STBC 0x005b77a0 _$E276
 // FUNCTION: STBC 0x005b77b0 _$E407
 // FUNCTION: STBC 0x005b77c0 _$E406
-// FUNCTION: STBC 0x005b77d0 _$E181
-// FUNCTION: STBC 0x005b77e0 _$E180
+// FUNCTION: STBC 0x005b77d0 _$E282
+// FUNCTION: STBC 0x005b77e0 _$E281
 // FUNCTION: STBC 0x005b77f0 _$E411
 // FUNCTION: STBC 0x005b7800 _$E410
 // FUNCTION: STBC 0x005b7810 _$E415
 // FUNCTION: STBC 0x005b7820 _$E414
-// FUNCTION: STBC 0x005b7830 _$E186
-// FUNCTION: STBC 0x005b7840 _$E185
+// FUNCTION: STBC 0x005b7830 _$E287
+// FUNCTION: STBC 0x005b7840 _$E286
 // FUNCTION: STBC 0x005b7850 _$E419
 // FUNCTION: STBC 0x005b7860 _$E418
-// FUNCTION: STBC 0x005b7870 _$E151
-// FUNCTION: STBC 0x005b7880 _$E150
+// FUNCTION: STBC 0x005b7870 _$E272
+// FUNCTION: STBC 0x005b7880 _$E271
 // FUNCTION: STBC 0x005b7890 _$E423
 // FUNCTION: STBC 0x005b78a0 _$E422
 // FUNCTION: STBC 0x005b78b0 _$E427
 // FUNCTION: STBC 0x005b78c0 _$E426
-// FUNCTION: STBC 0x005b78d0 _$E191
-// FUNCTION: STBC 0x005b78e0 _$E190
-// FUNCTION: STBC 0x005b78f0 _$E196
-// FUNCTION: STBC 0x005b7900 _$E195
+// FUNCTION: STBC 0x005b78d0 _$E292
+// FUNCTION: STBC 0x005b78e0 _$E291
+// FUNCTION: STBC 0x005b78f0 _$E297
+// FUNCTION: STBC 0x005b7900 _$E296
 // FUNCTION: STBC 0x005b7910 _$E431
 // FUNCTION: STBC 0x005b7920 _$E430
 // FUNCTION: STBC 0x005b7930 _$E435
@@ -195,14 +195,14 @@
 // FUNCTION: STBC 0x005b79e0 _$E454
 // FUNCTION: STBC 0x005b79f0 _$E459
 // FUNCTION: STBC 0x005b7a00 _$E458
-// FUNCTION: STBC 0x005b7a10 _$E201
-// FUNCTION: STBC 0x005b7a20 _$E200
+// FUNCTION: STBC 0x005b7a10 _$E302
+// FUNCTION: STBC 0x005b7a20 _$E301
 // FUNCTION: STBC 0x005b7a30 _$E463
 // FUNCTION: STBC 0x005b7a40 _$E462
-// FUNCTION: STBC 0x005b7a50 _$E206
-// FUNCTION: STBC 0x005b7a60 _$E205
-// FUNCTION: STBC 0x005b7a70 _$E211
-// FUNCTION: STBC 0x005b7a80 _$E210
+// FUNCTION: STBC 0x005b7a50 _$E307
+// FUNCTION: STBC 0x005b7a60 _$E306
+// FUNCTION: STBC 0x005b7a70 _$E312
+// FUNCTION: STBC 0x005b7a80 _$E311
 // FUNCTION: STBC 0x005b7ac0 _$E467
 // FUNCTION: STBC 0x005b7ad0 _$E466
 // FUNCTION: STBC 0x005b7ae0 _$E472
@@ -216,7 +216,7 @@ ShipSubsystems::ShipSubsystems
 ================
 */
 // FUNCTION: STBC 0x005b5d00
-ShipSubsystems::ShipSubsystems( void ) : list( 2 ), unknown1C( 2 ) {
+ShipSubsystems::ShipSubsystems( void ) : list( 2 ), updateList( 2 ) {
 	powerSubsystem = NULL;
 	hull = NULL;
 	shields = NULL;
@@ -248,7 +248,7 @@ ShipSubsystems::~ShipSubsystems( void ) {
 		}
 	}
 	list.RemoveAll();
-	unknown1C.RemoveAll();
+	updateList.RemoveAll();
 }
 
 // The tag written before each subsystem in the stream; the reader skips it.
@@ -256,137 +256,137 @@ ShipSubsystems::~ShipSubsystems( void ) {
 
 /*
 ================
-ShipSubsystems::Unknown5B5EB0
+ShipSubsystems::GetChecksum
 ================
 */
 // FUNCTION: STBC 0x005b5eb0
 // PARKED: register allocation: retail rotates the scratch register that forms &checksum (ecx/edx/eax) differently from the sensors on, and loads the impulse engines before the property's register move; calls, loads and branches match
-int ShipSubsystems::Unknown5B5EB0( void ) {
+int ShipSubsystems::GetChecksum( void ) {
 	int checksum = 0;
 	if ( hull != NULL ) {
-		Unknown5B6C10( Unknown5B6170( hull ), &checksum );
+		AddToChecksum( GetSubsystemChecksum( hull ), &checksum );
 	}
 	if ( shields != NULL ) {
 		ShieldProperty *shieldProperty = shields->GetProperty();
-		Unknown5B6C10( Unknown5B6170( shields ), &checksum );
+		AddToChecksum( GetSubsystemChecksum( shields ), &checksum );
 		for ( int i = 0; i < ShieldClass::NUM_SHIELDS; i++ ) {
-			Unknown5B6C10( shieldProperty->GetMaxShields( i ), &checksum );
-			Unknown5B6C10( shieldProperty->GetShieldChargePerSecond( i ), &checksum );
+			AddToChecksum( shieldProperty->GetMaxShields( i ), &checksum );
+			AddToChecksum( shieldProperty->GetShieldChargePerSecond( i ), &checksum );
 		}
 	}
 	if ( powerSubsystem != NULL ) {
 		PowerProperty *powerProperty = powerSubsystem->GetProperty();
-		Unknown5B6C10( Unknown5B6170( powerSubsystem ), &checksum );
-		Unknown5B6C10( powerProperty->GetBackupBatteryLimit(), &checksum );
-		Unknown5B6C10( powerProperty->GetMainBatteryLimit(), &checksum );
-		Unknown5B6C10( powerProperty->GetBackupConduitCapacity(), &checksum );
-		Unknown5B6C10( powerProperty->GetMainConduitCapacity(), &checksum );
-		Unknown5B6C10( powerProperty->GetPowerOutput(), &checksum );
+		AddToChecksum( GetSubsystemChecksum( powerSubsystem ), &checksum );
+		AddToChecksum( powerProperty->GetBackupBatteryLimit(), &checksum );
+		AddToChecksum( powerProperty->GetMainBatteryLimit(), &checksum );
+		AddToChecksum( powerProperty->GetBackupConduitCapacity(), &checksum );
+		AddToChecksum( powerProperty->GetMainConduitCapacity(), &checksum );
+		AddToChecksum( powerProperty->GetPowerOutput(), &checksum );
 	}
 	if ( sensorSubsystem != NULL ) {
 		SensorProperty *sensorProperty = sensorSubsystem->GetProperty();
-		Unknown5B6C10( Unknown5B6170( sensorSubsystem ), &checksum );
-		Unknown5B6C10( sensorProperty->GetBaseSensorRange(), &checksum );
+		AddToChecksum( GetSubsystemChecksum( sensorSubsystem ), &checksum );
+		AddToChecksum( sensorProperty->GetBaseSensorRange(), &checksum );
 	}
 	if ( impulseEngineSubsystem != NULL ) {
 		ImpulseEngineProperty *impulseProperty = impulseEngineSubsystem->GetProperty();
-		Unknown5B6C10( Unknown5B6170( impulseEngineSubsystem ), &checksum );
-		Unknown5B6C10( impulseProperty->GetMaxAccel(), &checksum );
-		Unknown5B6C10( impulseProperty->GetMaxAngularAccel(), &checksum );
-		Unknown5B6C10( impulseProperty->GetMaxAngularVelocity(), &checksum );
-		Unknown5B6C10( impulseProperty->GetMaxSpeed(), &checksum );
+		AddToChecksum( GetSubsystemChecksum( impulseEngineSubsystem ), &checksum );
+		AddToChecksum( impulseProperty->GetMaxAccel(), &checksum );
+		AddToChecksum( impulseProperty->GetMaxAngularAccel(), &checksum );
+		AddToChecksum( impulseProperty->GetMaxAngularVelocity(), &checksum );
+		AddToChecksum( impulseProperty->GetMaxSpeed(), &checksum );
 	}
 	if ( warpEngineSubsystem != NULL ) {
-		Unknown5B6C10( Unknown5B6170( warpEngineSubsystem ), &checksum );
+		AddToChecksum( GetSubsystemChecksum( warpEngineSubsystem ), &checksum );
 	}
 	if ( repairSubsystem != NULL ) {
 		RepairSubsystemProperty *repairProperty = repairSubsystem->GetProperty();
-		Unknown5B6C10( Unknown5B6170( repairSubsystem ), &checksum );
-		Unknown5B6C10( repairProperty->GetMaxRepairPoints(), &checksum );
+		AddToChecksum( GetSubsystemChecksum( repairSubsystem ), &checksum );
+		AddToChecksum( repairProperty->GetMaxRepairPoints(), &checksum );
 	}
 	if ( cloakingSubsystem != NULL ) {
 		// BUG: redundant: the cloak's property is fetched and never used
 		cloakingSubsystem->GetProperty();
-		Unknown5B6C10( Unknown5B6170( cloakingSubsystem ), &checksum );
+		AddToChecksum( GetSubsystemChecksum( cloakingSubsystem ), &checksum );
 	}
 	if ( torpedoSystem != NULL ) {
-		Unknown5B6C10( Unknown5B6330( torpedoSystem ), &checksum );
+		AddToChecksum( GetWeaponSystemChecksum( torpedoSystem ), &checksum );
 	}
 	if ( phaserSystem != NULL ) {
-		Unknown5B6C10( Unknown5B6330( phaserSystem ), &checksum );
+		AddToChecksum( GetWeaponSystemChecksum( phaserSystem ), &checksum );
 	}
 	if ( pulseWeaponSystem != NULL ) {
-		Unknown5B6C10( Unknown5B6330( pulseWeaponSystem ), &checksum );
+		AddToChecksum( GetWeaponSystemChecksum( pulseWeaponSystem ), &checksum );
 	}
 	if ( tractorBeamSystem != NULL ) {
-		Unknown5B6C10( Unknown5B6330( tractorBeamSystem ), &checksum );
+		AddToChecksum( GetWeaponSystemChecksum( tractorBeamSystem ), &checksum );
 	}
 	return checksum;
 }
 
 /*
 ================
-ShipSubsystems::Unknown5B6170
+ShipSubsystems::GetSubsystemChecksum
 ================
 */
 // FUNCTION: STBC 0x005b6170
-// PARKED: register allocation: retail keeps zero in EBX from the entry (for the checksum's first store and the child count's test) and so reuses it as the loop counter; this build stores an immediate. A counter declared at the top drops the second count test. Calls, constants and branches match
-float ShipSubsystems::Unknown5B6170( ShipSubsystem *subsystem ) {
-	float checksum = 0.0f;
+float ShipSubsystems::GetSubsystemChecksum( ShipSubsystem *subsystem ) {
+	// MATCH-PENDING: R17, the checksum is an int returned through `*(float *)&checksum`: the int's `= 0` is the store that gives retail's zero register its spill cost (docs/c2-backend.md); the checksum helper and the sibling 0x5B5EB0 treat it as an int, but nothing shows the float return was spelt through it (user's ruling, 2026-11-25)
+	int checksum = 0;
 	SubsystemProperty *property = subsystem->GetProperty();
 	NiPoint3 position = property->GetPosition();
-	Unknown5B6C10( property->GetMaxCondition(), &checksum );
-	Unknown5B6C10( property->GetDisabledPercentage(), &checksum );
-	Unknown5B6C10( position.x, &checksum );
-	Unknown5B6C10( position.y, &checksum );
-	Unknown5B6C10( position.z, &checksum );
-	Unknown5B6C10( property->GetRadius(), &checksum );
-	Unknown5B6C10( property->GetRepairComplexity(), &checksum );
+	AddToChecksum( property->GetMaxCondition(), &checksum );
+	AddToChecksum( property->GetDisabledPercentage(), &checksum );
+	AddToChecksum( position.x, &checksum );
+	AddToChecksum( position.y, &checksum );
+	AddToChecksum( position.z, &checksum );
+	AddToChecksum( property->GetRadius(), &checksum );
+	AddToChecksum( property->GetRepairComplexity(), &checksum );
 	if ( subsystem->GetNumChildSubsystems() > 0 ) {
 		for ( int i = 0; i < subsystem->GetNumChildSubsystems(); i++ ) {
-			Unknown5B6C10( Unknown5B6170( subsystem->GetChildSubsystem( i ) ), &checksum );
+			AddToChecksum( GetSubsystemChecksum( subsystem->GetChildSubsystem( i ) ), &checksum );
 		}
 	}
-	Unknown5B6C10( subsystem->IsCritical() == true ? 64.001f : 76.6f, &checksum );
-	Unknown5B6C10( subsystem->IsInvincible() == true ? 98.6f : 100.0f, &checksum );
-	Unknown5B6C10( subsystem->IsTargetable() == true ? 14.3f : 456.1f, &checksum );
-	Unknown5B6C10( property->IsPrimary() == true ? 27.3f : 16.1f, &checksum );
+	AddToChecksum( subsystem->IsCritical() == true ? 64.001f : 76.6f, &checksum );
+	AddToChecksum( subsystem->IsInvincible() == true ? 98.6f : 100.0f, &checksum );
+	AddToChecksum( subsystem->IsTargetable() == true ? 14.3f : 456.1f, &checksum );
+	AddToChecksum( property->IsPrimary() == true ? 27.3f : 16.1f, &checksum );
 	PoweredSubsystem *powered = PoweredSubsystem::Cast( subsystem );
 	if ( powered != NULL ) {
 		PoweredSubsystemProperty *poweredProperty = powered->GetProperty();
-		Unknown5B6C10( poweredProperty->GetNormalPowerPerSecond(), &checksum );
+		AddToChecksum( poweredProperty->GetNormalPowerPerSecond(), &checksum );
 	}
-	return checksum;
+	return *(float *)&checksum;
 }
 
 /*
 ================
-ShipSubsystems::Unknown5B6330
+ShipSubsystems::GetWeaponSystemChecksum
 ================
 */
 // FUNCTION: STBC 0x005b6330
-float ShipSubsystems::Unknown5B6330( WeaponSystem *system ) {
+float ShipSubsystems::GetWeaponSystemChecksum( WeaponSystem *system ) {
 	float checksum = 0.0f;
 	WeaponSystemProperty *property = system->GetProperty();
-	Unknown5B6C10( Unknown5B6170( system ), &checksum );
-	Unknown5B6C10( property->IsSingleFire() ? 0.4f : 99.1f, &checksum );
-	Unknown5B6C10( property->IsAimedWeapon() ? 32.6f : 487.1f, &checksum );
+	AddToChecksum( GetSubsystemChecksum( system ), &checksum );
+	AddToChecksum( property->IsSingleFire() ? 0.4f : 99.1f, &checksum );
+	AddToChecksum( property->IsAimedWeapon() ? 32.6f : 487.1f, &checksum );
 	for ( int i = 0; i < system->GetNumChildSubsystems(); i++ ) {
 		Weapon *weapon = Weapon::Cast( system->GetChildSubsystem( i ) );
-		Unknown5B6C10( Unknown5B6560( weapon ), &checksum );
+		AddToChecksum( GetWeaponChecksum( weapon ), &checksum );
 	}
 
 	TorpedoSystem *torpedoes = TorpedoSystem::Cast( system );
 	if ( torpedoes != NULL ) {
 		TorpedoSystemProperty *torpedoProperty = torpedoes->GetProperty();
 		for ( int type = 0; type < torpedoProperty->GetNumAmmoTypes(); type++ ) {
-			Unknown5B6C10( (float)torpedoProperty->GetMaxTorpedoes( type ), &checksum );
+			AddToChecksum( (float)torpedoProperty->GetMaxTorpedoes( type ), &checksum );
 
 			char *script = torpedoProperty->GetTorpedoScript( type );
 			int length = strlen( script );
 			for ( int j = 0; j < length; j++ ) {
 				int product = script[j] * script[length - 1 - j];
-				Unknown5B6C10( (float)product, &checksum );
+				AddToChecksum( (float)product, &checksum );
 			}
 
 			TorpedoAmmoType *ammo = torpedoProperty->GetAmmoType( type );
@@ -394,10 +394,10 @@ float ShipSubsystems::Unknown5B6330( WeaponSystem *system ) {
 			length = strlen( name );
 			for ( int k = 0; k < length; k++ ) {
 				int product = name[k] * name[length - 1 - k];
-				Unknown5B6C10( (float)product, &checksum );
+				AddToChecksum( (float)product, &checksum );
 			}
 
-			Unknown5B6C10( ammo->GetLaunchSpeed() * ammo->GetMaxTorpedoes(), &checksum );
+			AddToChecksum( ammo->GetLaunchSpeed() * ammo->GetMaxTorpedoes(), &checksum );
 		}
 	}
 	return checksum;
@@ -405,7 +405,7 @@ float ShipSubsystems::Unknown5B6330( WeaponSystem *system ) {
 
 /*
 ================
-ShipSubsystems::Unknown5B6560
+ShipSubsystems::GetWeaponChecksum
 
 The checksum of a weapon's figures: those of every subsystem, an energy
 weapon's charge and damage figures, and the orientation, size, arcs and
@@ -413,20 +413,20 @@ timing of its kind's property.
 ================
 */
 // FUNCTION: STBC 0x005b6560
-// DRAFT: register allocation: retail keeps zero in EBP from the entry (the checksum's first store, the casts' NULL tests, the module name's sum) and so shifts the frame by a slot; calls, loads and branches match (as in Unknown5B6170)
-float ShipSubsystems::Unknown5B6560( Weapon *weapon ) {
-	float checksum = 0.0f;
-	Unknown5B6C10( Unknown5B6170( weapon ), &checksum );
+float ShipSubsystems::GetWeaponChecksum( Weapon *weapon ) {
+	// MATCH-PENDING: R17, the checksum is an int returned through `*(float *)&checksum`: the int's `= 0` is the store that gives retail's zero register its spill cost (docs/c2-backend.md); the checksum helper and the sibling 0x5B5EB0 treat it as an int, but nothing shows the float return was spelt through it (user's ruling, 2026-11-25)
+	int checksum = 0;
+	AddToChecksum( GetSubsystemChecksum( weapon ), &checksum );
 
 	EnergyWeapon *energyWeapon = EnergyWeapon::Cast( weapon );
 	if ( energyWeapon != NULL ) {
-		Unknown5B6C10( energyWeapon->GetDamageRadiusFactor(), &checksum );
-		Unknown5B6C10( energyWeapon->GetMaxCharge(), &checksum );
-		Unknown5B6C10( energyWeapon->GetMaxDamage(), &checksum );
-		Unknown5B6C10( energyWeapon->GetMaxDamageDistance(), &checksum );
-		Unknown5B6C10( energyWeapon->GetMinFiringCharge(), &checksum );
-		Unknown5B6C10( energyWeapon->GetNormalDischargeRate(), &checksum );
-		Unknown5B6C10( energyWeapon->GetRechargeRate(), &checksum );
+		AddToChecksum( energyWeapon->GetDamageRadiusFactor(), &checksum );
+		AddToChecksum( energyWeapon->GetMaxCharge(), &checksum );
+		AddToChecksum( energyWeapon->GetMaxDamage(), &checksum );
+		AddToChecksum( energyWeapon->GetMaxDamageDistance(), &checksum );
+		AddToChecksum( energyWeapon->GetMinFiringCharge(), &checksum );
+		AddToChecksum( energyWeapon->GetNormalDischargeRate(), &checksum );
+		AddToChecksum( energyWeapon->GetRechargeRate(), &checksum );
 	}
 
 	PhaserBank *phaser = PhaserBank::Cast( weapon );
@@ -434,18 +434,18 @@ float ShipSubsystems::Unknown5B6560( Weapon *weapon ) {
 		PhaserProperty *property = phaser->GetProperty();
 		NiPoint3 forward = property->GetOrientationForward();
 		NiPoint3 up = property->GetOrientationUp();
-		Unknown5B6C10( forward.x, &checksum );
-		Unknown5B6C10( forward.y, &checksum );
-		Unknown5B6C10( forward.z, &checksum );
-		Unknown5B6C10( up.x, &checksum );
-		Unknown5B6C10( up.y, &checksum );
-		Unknown5B6C10( up.z, &checksum );
-		Unknown5B6C10( property->GetWidth(), &checksum );
-		Unknown5B6C10( property->GetLength(), &checksum );
-		Unknown5B6C10( property->GetArcHeightAngleMax(), &checksum );
-		Unknown5B6C10( property->GetArcHeightAngleMin(), &checksum );
-		Unknown5B6C10( property->GetArcWidthAngleMax(), &checksum );
-		Unknown5B6C10( property->GetArcWidthAngleMin(), &checksum );
+		AddToChecksum( forward.x, &checksum );
+		AddToChecksum( forward.y, &checksum );
+		AddToChecksum( forward.z, &checksum );
+		AddToChecksum( up.x, &checksum );
+		AddToChecksum( up.y, &checksum );
+		AddToChecksum( up.z, &checksum );
+		AddToChecksum( property->GetWidth(), &checksum );
+		AddToChecksum( property->GetLength(), &checksum );
+		AddToChecksum( property->GetArcHeightAngleMax(), &checksum );
+		AddToChecksum( property->GetArcHeightAngleMin(), &checksum );
+		AddToChecksum( property->GetArcWidthAngleMax(), &checksum );
+		AddToChecksum( property->GetArcWidthAngleMin(), &checksum );
 	}
 
 	TorpedoTube *tube = TorpedoTube::Cast( weapon );
@@ -453,15 +453,15 @@ float ShipSubsystems::Unknown5B6560( Weapon *weapon ) {
 		TorpedoTubeProperty *property = tube->GetProperty();
 		NiPoint3 direction = property->GetDirection();
 		NiPoint3 right = property->GetRight();
-		Unknown5B6C10( direction.x, &checksum );
-		Unknown5B6C10( direction.y, &checksum );
-		Unknown5B6C10( direction.z, &checksum );
-		Unknown5B6C10( right.x, &checksum );
-		Unknown5B6C10( right.y, &checksum );
-		Unknown5B6C10( right.z, &checksum );
-		Unknown5B6C10( property->GetImmediateDelay(), &checksum );
-		Unknown5B6C10( property->GetReloadDelay(), &checksum );
-		Unknown5B6C10( (float)property->GetMaxReady(), &checksum );
+		AddToChecksum( direction.x, &checksum );
+		AddToChecksum( direction.y, &checksum );
+		AddToChecksum( direction.z, &checksum );
+		AddToChecksum( right.x, &checksum );
+		AddToChecksum( right.y, &checksum );
+		AddToChecksum( right.z, &checksum );
+		AddToChecksum( property->GetImmediateDelay(), &checksum );
+		AddToChecksum( property->GetReloadDelay(), &checksum );
+		AddToChecksum( (float)property->GetMaxReady(), &checksum );
 	}
 
 	PulseWeapon *pulse = PulseWeapon::Cast( weapon );
@@ -470,20 +470,20 @@ float ShipSubsystems::Unknown5B6560( Weapon *weapon ) {
 		NiPoint3 forward = property->GetOrientationForward();
 		NiPoint3 up = property->GetOrientationUp();
 		NiPoint3 right = property->GetOrientationRight();
-		Unknown5B6C10( forward.x, &checksum );
-		Unknown5B6C10( forward.y, &checksum );
-		Unknown5B6C10( forward.z, &checksum );
-		Unknown5B6C10( up.x, &checksum );
-		Unknown5B6C10( up.y, &checksum );
-		Unknown5B6C10( up.z, &checksum );
-		Unknown5B6C10( right.x, &checksum );
-		Unknown5B6C10( right.y, &checksum );
-		Unknown5B6C10( right.z, &checksum );
-		Unknown5B6C10( property->GetArcHeightAngleMax(), &checksum );
-		Unknown5B6C10( property->GetArcHeightAngleMin(), &checksum );
-		Unknown5B6C10( property->GetArcWidthAngleMax(), &checksum );
-		Unknown5B6C10( property->GetArcWidthAngleMin(), &checksum );
-		Unknown5B6C10( property->GetCooldownTime(), &checksum );
+		AddToChecksum( forward.x, &checksum );
+		AddToChecksum( forward.y, &checksum );
+		AddToChecksum( forward.z, &checksum );
+		AddToChecksum( up.x, &checksum );
+		AddToChecksum( up.y, &checksum );
+		AddToChecksum( up.z, &checksum );
+		AddToChecksum( right.x, &checksum );
+		AddToChecksum( right.y, &checksum );
+		AddToChecksum( right.z, &checksum );
+		AddToChecksum( property->GetArcHeightAngleMax(), &checksum );
+		AddToChecksum( property->GetArcHeightAngleMin(), &checksum );
+		AddToChecksum( property->GetArcWidthAngleMax(), &checksum );
+		AddToChecksum( property->GetArcWidthAngleMin(), &checksum );
+		AddToChecksum( property->GetCooldownTime(), &checksum );
 
 		char *moduleName = property->GetModuleName();
 		int length = strlen( moduleName );
@@ -491,7 +491,7 @@ float ShipSubsystems::Unknown5B6560( Weapon *weapon ) {
 		for ( int i = 0; i < length; i++ ) {
 			sum += moduleName[i] * moduleName[length - 1 - i];
 		}
-		Unknown5B6C10( (float)sum, &checksum );
+		AddToChecksum( (float)sum, &checksum );
 	}
 
 	TractorBeamProjector *projector = TractorBeamProjector::Cast( weapon );
@@ -500,24 +500,24 @@ float ShipSubsystems::Unknown5B6560( Weapon *weapon ) {
 		NiPoint3 forward = property->GetOrientationForward();
 		NiPoint3 up = property->GetOrientationUp();
 		NiPoint3 right = property->GetOrientationRight();
-		Unknown5B6C10( forward.x, &checksum );
-		Unknown5B6C10( forward.y, &checksum );
-		Unknown5B6C10( forward.z, &checksum );
-		Unknown5B6C10( up.x, &checksum );
-		Unknown5B6C10( up.y, &checksum );
-		Unknown5B6C10( up.z, &checksum );
-		Unknown5B6C10( right.x, &checksum );
-		Unknown5B6C10( right.y, &checksum );
-		Unknown5B6C10( right.z, &checksum );
-		Unknown5B6C10( property->GetArcHeightAngleMax(), &checksum );
-		Unknown5B6C10( property->GetArcHeightAngleMin(), &checksum );
-		Unknown5B6C10( property->GetArcWidthAngleMax(), &checksum );
-		Unknown5B6C10( property->GetArcWidthAngleMin(), &checksum );
+		AddToChecksum( forward.x, &checksum );
+		AddToChecksum( forward.y, &checksum );
+		AddToChecksum( forward.z, &checksum );
+		AddToChecksum( up.x, &checksum );
+		AddToChecksum( up.y, &checksum );
+		AddToChecksum( up.z, &checksum );
+		AddToChecksum( right.x, &checksum );
+		AddToChecksum( right.y, &checksum );
+		AddToChecksum( right.z, &checksum );
+		AddToChecksum( property->GetArcHeightAngleMax(), &checksum );
+		AddToChecksum( property->GetArcHeightAngleMin(), &checksum );
+		AddToChecksum( property->GetArcWidthAngleMax(), &checksum );
+		AddToChecksum( property->GetArcWidthAngleMin(), &checksum );
 	}
-	return checksum;
+	return *(float *)&checksum;
 }
 
-// The scales Unknown5B6C10 applies to small figures before it truncates
+// The scales AddToChecksum applies to small figures before it truncates
 // them.
 // DATA: STBC 0x008944d8
 static const float CHECKSUM_SCALE = 8192.0f;
@@ -526,12 +526,12 @@ static const float CHECKSUM_FRACTION_SCALE = 65536.0f;
 
 /*
 ================
-ShipSubsystems::Unknown5B6C10
+ShipSubsystems::AddToChecksum
 ================
 */
 // FUNCTION: STBC 0x005b6c10
 // ORIGINAL-ASM: the rotation is the original's inline `__asm rol` (an EBP frame and `rol dword ptr [ebp+8],1` that VC6 emits only for inline assembly), as in NetFile::GetFileChecksum
-void ShipSubsystems::Unknown5B6C10( float value, void *checksum ) {
+void ShipSubsystems::AddToChecksum( float value, void *checksum ) {
 	bool negative = false;
 	if ( value < 0.0f ) {
 		value = -value;
@@ -558,29 +558,29 @@ void ShipSubsystems::Unknown5B6C10( float value, void *checksum ) {
 
 /*
 ================
-ShipSubsystems::WriteToStream
+ShipSubsystems::Serialize
 
 Each subsystem in the list is written whole, behind a continue flag and
 the tag the reader skips; the second list and the main subsystems are
 written as IDs.
 ================
 */
-// FUNCTION: STBC 0x005b6ca0 ?WriteToStream@ShipSubsystems@@UAE_NPAVTGStream@@@Z
-bool ShipSubsystems::WriteToStream( TGStream *stream ) {
+// FUNCTION: STBC 0x005b6ca0 ?Serialize@ShipSubsystems@@UAE_NPAVTGStream@@@Z
+bool ShipSubsystems::Serialize( TGStream *stream ) {
 	NiTListIterator pos = list.GetHeadPos();
 	while ( pos ) {
 		ShipSubsystem *subsystem = list.GetNext( pos );
 		if ( subsystem != NULL ) {
 			stream->WriteBool( true );
 			stream->WriteLong( SUBSYSTEM_STREAM_TAG );
-			subsystem->WriteToStream( stream );
+			subsystem->Serialize( stream );
 		}
 	}
 	stream->WriteBool( false );
 
-	pos = unknown1C.GetHeadPos();
+	pos = updateList.GetHeadPos();
 	while ( pos ) {
-		ShipSubsystem *subsystem = unknown1C.GetNext( pos );
+		ShipSubsystem *subsystem = updateList.GetNext( pos );
 		if ( subsystem != NULL ) {
 			stream->WriteBool( true );
 			stream->WriteID( subsystem->GetObjID() );
@@ -605,14 +605,14 @@ bool ShipSubsystems::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-ShipSubsystems::ReadFromStream
+ShipSubsystems::UnSerialize
 
-Reads what WriteToStream wrote. The second list and the main subsystems
-hold the IDs until the fix-up pass (VirtualSlot02) checks them.
+Reads what Serialize wrote. The second list and the main subsystems
+hold the IDs until the fix-up pass (FixUpPointers) checks them.
 ================
 */
-// FUNCTION: STBC 0x005b6e40 ?ReadFromStream@ShipSubsystems@@UAE_NPAVTGStream@@@Z
-bool ShipSubsystems::ReadFromStream( TGStream *stream ) {
+// FUNCTION: STBC 0x005b6e40 ?UnSerialize@ShipSubsystems@@UAE_NPAVTGStream@@@Z
+bool ShipSubsystems::UnSerialize( TGStream *stream ) {
 	if ( stream->ReadBool() == true ) {
 		do {
 			stream->ReadLong();
@@ -621,7 +621,7 @@ bool ShipSubsystems::ReadFromStream( TGStream *stream ) {
 	}
 	if ( stream->ReadBool() == true ) {
 		do {
-			unknown1C.AddTail( (ShipSubsystem *)stream->ReadID() );
+			updateList.AddTail( (ShipSubsystem *)stream->ReadID() );
 		} while ( stream->ReadBool() == true );
 	}
 	powerSubsystem = (PowerSubsystem *)stream->ReadID();
@@ -641,16 +641,16 @@ bool ShipSubsystems::ReadFromStream( TGStream *stream ) {
 
 /*
 ================
-ShipSubsystems::VirtualSlot02
+ShipSubsystems::FixUpPointers
 
-Whether every ID read by ReadFromStream names a loaded object.
+Whether every ID read by UnSerialize names a loaded object.
 ================
 */
-// FUNCTION: STBC 0x005b6fe0 ?VirtualSlot02@ShipSubsystems@@UAE_NXZ
-bool ShipSubsystems::VirtualSlot02( void ) {
-	NiTListIterator pos = unknown1C.GetHeadPos();
+// FUNCTION: STBC 0x005b6fe0 ?FixUpPointers@ShipSubsystems@@UAE_NXZ
+bool ShipSubsystems::FixUpPointers( void ) {
+	NiTListIterator pos = updateList.GetHeadPos();
 	while ( pos ) {
-		ShipSubsystem *subsystem = unknown1C.GetNext( pos );
+		ShipSubsystem *subsystem = updateList.GetNext( pos );
 		if ( subsystem != NULL && TGObject::GetTGObjectPtr( (long)subsystem ) == NULL ) {
 			return false;
 		}
@@ -696,23 +696,23 @@ bool ShipSubsystems::VirtualSlot02( void ) {
 
 /*
 ================
-ShipSubsystems::VirtualSlot03
+ShipSubsystems::PostFixUp
 
-Turns the IDs ReadFromStream read into the objects they name; the second
+Turns the IDs UnSerialize read into the objects they name; the second
 list is rebuilt from the subsystems among them.
 ================
 */
 // FUNCTION: STBC 0x005b7160
-void ShipSubsystems::VirtualSlot03( void ) {
-	NiTListIterator pos = unknown1C.GetHeadPos();
+void ShipSubsystems::PostFixUp( void ) {
+	NiTListIterator pos = updateList.GetHeadPos();
 	while ( pos ) {
-		ShipSubsystem *id = unknown1C.Get( pos );
-		NiTListIterator next = unknown1C.GetNextPos( pos );
+		ShipSubsystem *id = updateList.Get( pos );
+		NiTListIterator next = updateList.GetNextPos( pos );
 		ShipSubsystem *subsystem = ShipSubsystem::Cast( TGObject::GetTGObjectPtr( (long)id ) );
 		if ( subsystem != NULL ) {
-			unknown1C.AddHead( subsystem );
+			updateList.AddHead( subsystem );
 		}
-		unknown1C.RemovePos( pos );
+		updateList.RemovePos( pos );
 		pos = next;
 	}
 	if ( powerSubsystem != NULL ) {

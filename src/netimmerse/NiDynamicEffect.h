@@ -32,37 +32,39 @@ class NiNode;
 // the nodes an effect affects (Gamebryo lineage typedef)
 typedef NiTSimpleList<NiNode *>	NiNodeList;
 
-/*
-================
-NiDynamicEffectLoadRecord
-
-The link IDs of the affected nodes. LoadBinary (0x7E2540) reads them and
-drops them, so the array stays empty. The class name is invented.
-
-Evidence: the creation functions of the texture effect (0x809120) and the
-lights (NiAmbientLight's, 0x7F4130) build the array at 0x28 under the
-vtable 0x8987F0 (scalar deleting destructor 0x7B3560), after NiAVObject's
-record; NiAmbientLight's record (destructor 0x7F4250) ends there.
-================
-*/
-class NiDynamicEffectLoadRecord : public NiAVObjectLoadRecord {
-public:
-	// TODO identity: the element type; a 4-byte type whose array vtable
-	// differs from those of NiTArray<unsigned int> (0x88B914) and
-	// NiTArray<unsigned long> (0x8990D8). The particle system controller's
-	// record (0x7B2320) has another array of the same type.
-	NiTArray<int>			affectedNodeLinkIDs;
-};
-
 // FUNCTION: STBC 0x007e2980 ??_GNiDynamicEffect@@UAEPAXI@Z @netimmerse/NiDynamicEffect
 class NiDynamicEffect : public NiAVObject {
 public:
+	/*
+	================
+	NiDynamicEffect::LinkRecord
+
+	The link IDs of the affected nodes. LoadBinary (0x7E2540) reads them and
+	drops them, so the array stays empty. The class name follows DamageTool.exe's records (no build shows this one).
+
+	Evidence: the creation functions of the texture effect (0x809120) and the
+	lights (NiAmbientLight's, 0x7F4130) build the array at 0x28 under the
+	vtable 0x8987F0 (scalar deleting destructor 0x7B3560), after NiAVObject's
+	record; NiAmbientLight's record (destructor 0x7F4250) ends there.
+	================
+	*/
+	class LinkRecord : public NiAVObject::LinkRecord {
+	public:
+		// TODO identity: the element type; a 4-byte type whose array vtable
+		// differs from those of NiTArray<unsigned int> (0x88B914) and
+		// NiTArray<unsigned long> (0x8990D8). The particle system controller's
+		// record (0x7B2320) has another array of the same type.
+		NiTArray<int>			affectedNodeLinkIDs;
+	};
+
 	// FUNCTION: STBC 0x7E2970 ?GetRTTI@NiDynamicEffect@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
 	virtual NiObject *		CreateClone();
-	virtual void			VirtualSlot03();
+protected:
+	virtual void			CleanupClone();
+public:
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -74,8 +76,10 @@ public:
 
 	virtual					~NiDynamicEffect();
 
-	// FUNCTION: STBC 0x434320 ?VirtualSlot26@NiDynamicEffect@@UAE_NXZ
-	virtual bool			VirtualSlot26() { return false; }
+protected:
+	// FUNCTION: STBC 0x434320 ?IsVisualObject@NiDynamicEffect@@MAE_NXZ
+	virtual bool			IsVisualObject() { return false; }
+public:
 
 	// the kind of effect (Gamebryo lineage names); the lights come first
 	enum EffectType {
@@ -106,8 +110,8 @@ public:
 	void					DetachAllAffectedNodes();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

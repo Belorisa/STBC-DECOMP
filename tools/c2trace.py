@@ -3,6 +3,8 @@
     python tools/c2trace.py <unit|0xADDRESS> [function] [--inline] [--regs] [--frame] [--all] [--raw]
     python tools/c2trace.py 0x661E40 --whatif site=30,-1 --whatif own=+31 --retail
     python tools/c2trace.py 0x662460 --cost --worth 7
+    python tools/c2trace.py 0x4E75B0 --force this=edi --force light#2=esi
+    python tools/c2trace.py 0x4E75B0 --force-retail
 
 The unit is compiled with its own flags by the real CL.EXE, run under a small debugger (tools/c2dbg.py) that stops
 C2.DLL at the routines whose rules docs/c2-backend.md describes and prints what they decided:
@@ -17,6 +19,10 @@ C2.DLL at the routines whose rules docs/c2-backend.md describes and prints what 
   (tools/c2operands.py; docs/c2-backend.md, "Operand order of commutative operations").
 - sched: the instruction scheduler, per region: input order, priorities, each pick and what decided it
   (tools/c2sched.py; docs/c2-backend.md, "Scheduling").
+
+--force NAME[#K]=REG narrows a register candidate's allowed set to REG when it pops (tools/c2regs.py), after checking
+that an unforced compile under the debugger reproduces build/obj's object, and scores the forced compile against
+retail; --force-retail takes the forces from tools/framemap.py's pairs (docs/c2-backend.md, "Forcing a register").
 
 --header-override HEADER=FILE compiles the unit with a header replaced by a scratch copy (src/ untouched). In Git
 Bash, write a scratch file as C:/... (a /c/... path is converted) and set MSYS_NO_PATHCONV=1 for --flags.
@@ -85,7 +91,7 @@ def undecorate(name):
 
 
 # --- unit lookup ------------------------------------------------------------------------------------------------------
-ANNOT = re.compile(r"//\s*FUNCTION:\s*STBC\s+0x([0-9A-Fa-f]+)")
+ANNOT = re.compile(r"^[ \t]*//[ \t]*FUNCTION:[ \t]*STBC[ \t]+0x0*([0-9A-Fa-f]+)\b", re.I)   # funcsource.function_annotation's
 
 
 def find_address(addr):
@@ -428,7 +434,7 @@ def shadow_includes(args, overrides, source):
     return out
 
 
-def build_command(unit, extra=(), overrides=()):
+def build_command(unit, extra=(), overrides=(), obj=None):
     if os.path.isfile(unit):      # a scratch file: compiled with --flags only
         OUT.mkdir(parents=True, exist_ok=True)
         src = os.path.abspath(unit)
@@ -446,7 +452,7 @@ def build_command(unit, extra=(), overrides=()):
     if comp is not None:
         raise SystemExit("unit %s is built with compiler %r; c2trace knows SP5's C2.DLL only" % (unit, comp))
     OUT.mkdir(parents=True, exist_ok=True)
-    obj = OUT / (unit.replace("/", "_") + ".obj")
+    obj = obj or OUT / (unit.replace("/", "_") + ".obj")
     args = ["/c", *decomp.cl_args(unit, path, pch=obj.with_suffix(".pch")), "/Fo" + str(obj), *extra]
     decomp.fresh_pch(args)   # a /YX unit creates its .pch beside the object, afresh
     if overrides:
@@ -491,6 +497,20 @@ def main(argv=None):
     ap.add_argument("--recorded", metavar="JSON", help="--whatif/--retail on this recorded trace, without compiling")
     ap.add_argument("--retail", action="store_true",
                     help="compare the trace's out-of-line sites with retail's calls per callee (tools/callset.py)")
+    ap.add_argument("--force", action="append", metavar="NAME[#K]=REG",
+                    help="with --regs: narrow a register candidate's allowed set to REG when it pops (the source name "
+                         "or const/temp/var, #K its pop rank among those; no rank: all of them), compile into "
+                         "build/c2dbg/ and score the function against retail; repeatable (tools/c2regs.py)")
+    ap.add_argument("--force-retail", action="store_true",
+                    help="force every named candidate framemap pairs with a retail callee-saved register to that "
+                         "register, compile and score: exact, better, unchanged or force-refused")
+    ap.add_argument("--why-retail", action="store_true",
+                    help="the pop order retail's callee-saved registers need (framemap's pairs), each gap with the "
+                         "blocks behind both priorities and the source changes worth it, then a compile with the "
+                         "priorities shifted to that order, scored against retail (tools/c2regs.py)")
+    ap.add_argument("--prio", action="append", metavar="NAME#K=+N",
+                    help="add N to a register candidate's priority after sub_10724B25 (a delta search), compile and "
+                         "score against retail; repeatable")
     ap.add_argument("--worth", type=int, metavar="N",
                     help="with --cost: the statements worth exactly N tuples, and adjacent pairs summing to N")
     a = ap.parse_args(argv)
@@ -498,6 +518,8 @@ def main(argv=None):
         a.cost = True
     if a.recorded:
         return replay_recorded(a)
+    if a.force or a.force_retail or a.why_retail or a.prio:
+        return forced(a)
 
     want = set()
     if a.inline:
@@ -580,6 +602,52 @@ def main(argv=None):
             print("  " + n)
     if rc:
         print("cl exited with %d" % rc)
+    return 0
+
+
+def forced(a):
+    """--force / --force-retail: tools/c2regs.py's run_forced with this tool's compile under the debugger."""
+    import io
+    import c2regs
+    if not re.fullmatch(r"0x[0-9A-Fa-f]+", a.target):
+        raise SystemExit("--force and --force-retail score against retail: name the function by its address")
+    if a.force and a.force_retail:
+        raise SystemExit("--force and --force-retail don't combine")
+    try:
+        forces = [c2regs.parse_force(x) for x in a.force or ()]
+    except ValueError as e:
+        raise SystemExit(str(e))
+    addr = int(a.target, 16)
+    unit, name = find_address(addr)
+    if unit is None:
+        raise SystemExit("no FUNCTION annotation for %s (or it sits in a header without @unit)" % a.target)
+    fname = a.function or name
+    if os.path.isfile(unit):
+        raise SystemExit("--force needs a unit")
+
+    def compile_trace(force_list, obj, quiet, decorated, shifts=()):
+        out = io.StringIO() if quiet else None
+        tracer = InlineTracer(lambda raw, n: raw == decorated, {"regs"}, raw=a.raw, out=out)
+        tracer = c2regs.extend(tracer, {"regs"}, force_list, shifts)
+        if obj.exists():
+            obj.unlink()
+        cmd = build_command(unit, obj=obj, overrides=parse_overrides(a.header_override))
+        dbg = c2dbg.Debugger(cmd, env=vc6.env(), cwd=str(obj.parent))
+        dbg.on_module("c2.dll", lambda base: tracer.install(dbg, base))
+        rc = dbg.run()
+        return tracer, (rc if obj.exists() else (rc or 1))
+
+    print("unit %s" % unit)
+    if a.why_retail or a.prio:
+        if a.force or a.force_retail:
+            raise SystemExit("--why-retail/--prio and --force/--force-retail don't combine")
+        try:
+            prio = [c2regs.parse_prio(x) for x in a.prio or ()]
+        except ValueError as e:
+            raise SystemExit(str(e))
+        c2regs.run_why(addr, fname, unit, compile_trace, prio=prio)
+        return 0
+    c2regs.run_forced(addr, fname, unit, compile_trace, forces=forces, retail=a.force_retail)
     return 0
 
 

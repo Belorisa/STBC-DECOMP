@@ -113,7 +113,7 @@ PyObject *TGConditionAction_SetEvaluationFunction( PyObject *self, PyObject *arg
 	PyObject *function = NULL;
 	if ( PyArg_ParseTuple( args, "OO", &instance, &function ) != -1 ) {
 		TGConditionAction *action;
-		PyEmbed::Unknown6F98E0( instance, (void **)&action, "TGConditionAction" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&action, "TGConditionAction" );
 		action->SetEvaluationFunction( function );
 	}
 	Py_INCREF( Py_None );
@@ -176,15 +176,15 @@ void TGConditionAction::CheckConditions( void ) {
 
 /*
 ================
-TGConditionAction::WriteToStream
+TGConditionAction::Serialize
 ================
 */
-// FUNCTION: STBC 0x00704e30 ?WriteToStream@TGConditionAction@@UAE_NPAVTGStream@@@Z
-bool TGConditionAction::WriteToStream( TGStream *stream ) {
-	if ( !TGAction::WriteToStream( stream ) ) {
+// FUNCTION: STBC 0x00704e30 ?Serialize@TGConditionAction@@UAE_NPAVTGStream@@@Z
+bool TGConditionAction::Serialize( TGStream *stream ) {
+	if ( !TGAction::Serialize( stream ) ) {
 		return false;
 	}
-	if ( !TGConditionHandler::WriteToStream( stream ) ) {
+	if ( !TGConditionHandler::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteBool( playing );
@@ -200,15 +200,15 @@ bool TGConditionAction::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGConditionAction::ReadFromStream
+TGConditionAction::UnSerialize
 ================
 */
-// FUNCTION: STBC 0x00704eb0 ?ReadFromStream@TGConditionAction@@UAE_NPAVTGStream@@@Z
-bool TGConditionAction::ReadFromStream( TGStream *stream ) {
-	if ( !TGAction::ReadFromStream( stream ) ) {
+// FUNCTION: STBC 0x00704eb0 ?UnSerialize@TGConditionAction@@UAE_NPAVTGStream@@@Z
+bool TGConditionAction::UnSerialize( TGStream *stream ) {
+	if ( !TGAction::UnSerialize( stream ) ) {
 		return false;
 	}
-	if ( !TGConditionHandler::ReadFromStream( stream ) ) {
+	if ( !TGConditionHandler::UnSerialize( stream ) ) {
 		return false;
 	}
 	playing = stream->ReadBool();

@@ -39,7 +39,7 @@ class TGMatrix3;
 class TGPoint3;
 
 // GetObjType's value for a WarpFlash (the SWIG constant CT_WARP_FLASH).
-#define WARPFLASH_TYPE		0x8013
+#define CT_WARP_FLASH		0x8013
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x004418b0 ??_GWarpFlash@@UAEPAXI@Z @game/UtopiaModule
@@ -53,10 +53,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00441810 ?GetObjType@WarpFlash@@UAEHXZ @game/UtopiaModule
-	virtual int		GetObjType( void ) { return WARPFLASH_TYPE; }
+	virtual int		GetObjType( void ) { return CT_WARP_FLASH; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00441880 ?GetClassName@WarpFlash@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "WarpFlash"; }
 	// FUNCTION: STBC 0x00441890 ?GetSwigTypeName@WarpFlash@@UAEPADXZ @game/UtopiaModule
@@ -100,7 +100,7 @@ WarpFlash::IsTypeOf
 */
 // FUNCTION: STBC 0x00441820 ?IsTypeOf@WarpFlash@@UAE_NH@Z @game/UtopiaModule
 inline bool WarpFlash::IsTypeOf( int type ) {
-	if ( type == WARPFLASH_TYPE ) {
+	if ( type == CT_WARP_FLASH ) {
 		return true;
 	}
 	return ObjectClass::IsTypeOf( type );

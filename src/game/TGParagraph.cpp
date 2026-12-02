@@ -47,10 +47,10 @@
 // FUNCTION: STBC 0x00731260 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00731270 _$E57
-// FUNCTION: STBC 0x00731280 _$E56
-// FUNCTION: STBC 0x00731290 _$E61
-// FUNCTION: STBC 0x007312a0 _$E60
+// FUNCTION: STBC 0x00731270 _$E64
+// FUNCTION: STBC 0x00731280 _$E63
+// FUNCTION: STBC 0x00731290 _$E68
+// FUNCTION: STBC 0x007312a0 _$E67
 // FUNCTION: STBC 0x007312b0 _$E72
 // FUNCTION: STBC 0x007312c0 _$E71
 // FUNCTION: STBC 0x007312d0 _$E76
@@ -59,14 +59,14 @@
 // FUNCTION: STBC 0x00731300 _$E79
 // FUNCTION: STBC 0x00731310 _$E84
 // FUNCTION: STBC 0x00731320 _$E83
-// FUNCTION: STBC 0x00731330 _$E208
-// FUNCTION: STBC 0x00731340 _$E207
-// FUNCTION: STBC 0x00731350 _$E150
-// FUNCTION: STBC 0x00731360 _$E149
-// FUNCTION: STBC 0x00731370 _$E163
-// FUNCTION: STBC 0x00731380 _$E162
-// FUNCTION: STBC 0x00731390 _$E213
-// FUNCTION: STBC 0x007313a0 _$E212
+// FUNCTION: STBC 0x00731330 _$E106
+// FUNCTION: STBC 0x00731340 _$E105
+// FUNCTION: STBC 0x00731350 _$E113
+// FUNCTION: STBC 0x00731360 _$E112
+// FUNCTION: STBC 0x00731370 _$E126
+// FUNCTION: STBC 0x00731380 _$E125
+// FUNCTION: STBC 0x00731390 _$E131
+// FUNCTION: STBC 0x007313a0 _$E130
 // FUNCTION: STBC 0x007313b0 _$E218
 // FUNCTION: STBC 0x007313c0 _$E217
 // FUNCTION: STBC 0x007313d0 _$E222
@@ -79,14 +79,14 @@
 // FUNCTION: STBC 0x00731440 _$E318
 // FUNCTION: STBC 0x00731450 _$E323
 // FUNCTION: STBC 0x00731460 _$E322
-// FUNCTION: STBC 0x00731470 _$E108
-// FUNCTION: STBC 0x00731480 _$E107
+// FUNCTION: STBC 0x00731470 _$E136
+// FUNCTION: STBC 0x00731480 _$E135
 // FUNCTION: STBC 0x00731490 _$E246
 // FUNCTION: STBC 0x007314a0 _$E245
-// FUNCTION: STBC 0x007314b0 _$E253
-// FUNCTION: STBC 0x007314c0 _$E252
-// FUNCTION: STBC 0x007314d0 _$E257
-// FUNCTION: STBC 0x007314e0 _$E256
+// FUNCTION: STBC 0x007314b0 _$E250
+// FUNCTION: STBC 0x007314c0 _$E249
+// FUNCTION: STBC 0x007314d0 _$E254
+// FUNCTION: STBC 0x007314e0 _$E253
 // FUNCTION: STBC 0x007314f0 _$E261
 // FUNCTION: STBC 0x00731500 _$E260
 // FUNCTION: STBC 0x00731510 _$E265
@@ -113,12 +113,12 @@
 // FUNCTION: STBC 0x00731660 _$E358
 // FUNCTION: STBC 0x00731670 _$E363
 // FUNCTION: STBC 0x00731680 _$E362
-// FUNCTION: STBC 0x00731690 _$E113
-// FUNCTION: STBC 0x007316a0 _$E112
+// FUNCTION: STBC 0x00731690 _$E141
+// FUNCTION: STBC 0x007316a0 _$E140
 // FUNCTION: STBC 0x007316b0 _$E367
 // FUNCTION: STBC 0x007316c0 _$E366
-// FUNCTION: STBC 0x007316d0 _$E118
-// FUNCTION: STBC 0x007316e0 _$E117
+// FUNCTION: STBC 0x007316d0 _$E146
+// FUNCTION: STBC 0x007316e0 _$E145
 // FUNCTION: STBC 0x007316f0 _$E371
 // FUNCTION: STBC 0x00731700 _$E370
 // FUNCTION: STBC 0x00731710 _$E375
@@ -127,42 +127,42 @@
 // FUNCTION: STBC 0x00731740 _$E378
 // FUNCTION: STBC 0x00731750 _$E383
 // FUNCTION: STBC 0x00731760 _$E382
-// FUNCTION: STBC 0x00731770 _$E127
-// FUNCTION: STBC 0x00731780 _$E126
+// FUNCTION: STBC 0x00731770 _$E155
+// FUNCTION: STBC 0x00731780 _$E154
 // FUNCTION: STBC 0x00731790 _$E387
 // FUNCTION: STBC 0x007317a0 _$E386
 // FUNCTION: STBC 0x007317b0 _$E391
 // FUNCTION: STBC 0x007317c0 _$E390
 // FUNCTION: STBC 0x007317d0 _$E395
 // FUNCTION: STBC 0x007317e0 _$E394
-// FUNCTION: STBC 0x007317f0 _$E133
-// FUNCTION: STBC 0x00731800 _$E132
-// FUNCTION: STBC 0x00731810 _$E138
-// FUNCTION: STBC 0x00731820 _$E137
-// FUNCTION: STBC 0x00731830 _$E168
-// FUNCTION: STBC 0x00731840 _$E167
+// FUNCTION: STBC 0x007317f0 _$E161
+// FUNCTION: STBC 0x00731800 _$E160
+// FUNCTION: STBC 0x00731810 _$E166
+// FUNCTION: STBC 0x00731820 _$E165
+// FUNCTION: STBC 0x00731830 _$E176
+// FUNCTION: STBC 0x00731840 _$E175
 // FUNCTION: STBC 0x00731850 _$E399
 // FUNCTION: STBC 0x00731860 _$E398
-// FUNCTION: STBC 0x00731870 _$E173
-// FUNCTION: STBC 0x00731880 _$E172
+// FUNCTION: STBC 0x00731870 _$E181
+// FUNCTION: STBC 0x00731880 _$E180
 // FUNCTION: STBC 0x00731890 _$E403
 // FUNCTION: STBC 0x007318a0 _$E402
 // FUNCTION: STBC 0x007318b0 _$E407
 // FUNCTION: STBC 0x007318c0 _$E406
-// FUNCTION: STBC 0x007318d0 _$E178
-// FUNCTION: STBC 0x007318e0 _$E177
+// FUNCTION: STBC 0x007318d0 _$E186
+// FUNCTION: STBC 0x007318e0 _$E185
 // FUNCTION: STBC 0x007318f0 _$E411
 // FUNCTION: STBC 0x00731900 _$E410
-// FUNCTION: STBC 0x00731910 _$E143
-// FUNCTION: STBC 0x00731920 _$E142
+// FUNCTION: STBC 0x00731910 _$E171
+// FUNCTION: STBC 0x00731920 _$E170
 // FUNCTION: STBC 0x00731930 _$E415
 // FUNCTION: STBC 0x00731940 _$E414
 // FUNCTION: STBC 0x00731950 _$E419
 // FUNCTION: STBC 0x00731960 _$E418
-// FUNCTION: STBC 0x00731970 _$E183
-// FUNCTION: STBC 0x00731980 _$E182
-// FUNCTION: STBC 0x00731990 _$E188
-// FUNCTION: STBC 0x007319a0 _$E187
+// FUNCTION: STBC 0x00731970 _$E191
+// FUNCTION: STBC 0x00731980 _$E190
+// FUNCTION: STBC 0x00731990 _$E196
+// FUNCTION: STBC 0x007319a0 _$E195
 // FUNCTION: STBC 0x007319b0 _$E423
 // FUNCTION: STBC 0x007319c0 _$E422
 // FUNCTION: STBC 0x007319d0 _$E427
@@ -179,14 +179,18 @@
 // FUNCTION: STBC 0x00731a80 _$E446
 // FUNCTION: STBC 0x00731a90 _$E451
 // FUNCTION: STBC 0x00731aa0 _$E450
-// FUNCTION: STBC 0x00731ab0 _$E193
-// FUNCTION: STBC 0x00731ac0 _$E192
+// FUNCTION: STBC 0x00731ab0 _$E201
+// FUNCTION: STBC 0x00731ac0 _$E200
 // FUNCTION: STBC 0x00731ad0 _$E455
 // FUNCTION: STBC 0x00731ae0 _$E454
-// FUNCTION: STBC 0x00731af0 _$E198
-// FUNCTION: STBC 0x00731b00 _$E197
-// FUNCTION: STBC 0x00731b10 _$E203
-// FUNCTION: STBC 0x00731b20 _$E202
+// FUNCTION: STBC 0x00731af0 _$E206
+// FUNCTION: STBC 0x00731b00 _$E205
+// FUNCTION: STBC 0x00731b10 _$E211
+// FUNCTION: STBC 0x00731b20 _$E210
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x00733e60 _$E470
+// FUNCTION: STBC 0x00733e80 _$E469
 
 /*
 ================
@@ -245,7 +249,7 @@ void TGParagraph::Init( TGString *string, float width, NiColorA *color, char *fo
 	}
 
 	maxChars = 0x7FFFFFFF;
-	this->string.Unknown6F4D90( string );
+	this->string.Assign( string );
 	numPolys = string->GetLength();
 	cursorPosition = numPolys;
 	polys = (TGIconPoly **)malloc( numPolys * sizeof( TGIconPoly * ) );
@@ -281,7 +285,7 @@ TGParagraph::~TGParagraph
 */
 // FUNCTION: STBC 0x00731e20
 TGParagraph::~TGParagraph( void ) {
-	VirtualSlot60();
+	ReleasePolys();
 	if ( polys != NULL ) {
 		free( polys );
 		polys = NULL;
@@ -294,14 +298,14 @@ TGParagraph::~TGParagraph( void ) {
 
 /*
 ================
-TGParagraph::VirtualSlot60
+TGParagraph::ReleasePolys
 
 Takes the cursor (when the paragraph has the true focus) and the
 characters' polys out of their batches.
 ================
 */
 // FUNCTION: STBC 0x00731ed0
-void TGParagraph::VirtualSlot60( void ) {
+void TGParagraph::ReleasePolys( void ) {
 	if ( cursorPoly != NULL && HasTrueFocus() ) {
 		cursorPoly->batch->RemoveIconPoly( cursorPoly );
 		cursorPoly = NULL;
@@ -315,19 +319,19 @@ void TGParagraph::VirtualSlot60( void ) {
 			polys[i] = NULL;
 		}
 	}
-	TGPane::VirtualSlot60();
+	TGPane::ReleasePolys();
 }
 
 /*
 ================
-TGParagraph::VirtualSlot61
+TGParagraph::MovePolys
 
 Moves the characters' polys with the paragraph.
 ================
 */
 // FUNCTION: STBC 0x00731f40
-void TGParagraph::VirtualSlot61( NiPoint2 *offset ) {
-	TGPane::VirtualSlot61( offset );
+void TGParagraph::MovePolys( NiPoint2 *offset ) {
+	TGPane::MovePolys( offset );
 	for ( unsigned int i = 0; i < numPolys; i++ ) {
 		if ( (unsigned int)polys[i] > numPolys ) {
 			polys[i]->Move( offset );
@@ -337,14 +341,14 @@ void TGParagraph::VirtualSlot61( NiPoint2 *offset ) {
 
 /*
 ================
-TGParagraph::VirtualSlot62
+TGParagraph::ClipPolys
 
 Clips the characters' polys to the paragraph's new clip rectangle.
 ================
 */
 // FUNCTION: STBC 0x00731f80
-void TGParagraph::VirtualSlot62( TGRect *clipRect ) {
-	TGPane::VirtualSlot62( clipRect );
+void TGParagraph::ClipPolys( TGRect *clipRect ) {
+	TGPane::ClipPolys( clipRect );
 	for ( unsigned int i = 0; i < numPolys; i++ ) {
 		if ( (unsigned int)polys[i] > numPolys ) {
 			polys[i]->SetClipRect( clipRect );
@@ -376,7 +380,7 @@ block to the new length.
 */
 // FUNCTION: STBC 0x00731ff0 ?SetString@TGParagraph@@UAEXPAVTGString@@_N@Z
 void TGParagraph::SetString( TGString *string, bool layout ) {
-	VirtualSlot60();
+	ReleasePolys();
 	this->string = *string;
 	numPolys = this->string.GetLength();
 	if ( cursorPosition > numPolys ) {
@@ -443,7 +447,7 @@ void TGParagraph::RecalcBounds( bool layout ) {
 			paragraph->RecalcBounds( false );
 		}
 	}
-	Unknown7337F0();
+	ResetBounds();
 	Layout();
 	flags &= ~TGPF_RECALC_BOUNDS;
 	if ( layout == true ) {
@@ -474,7 +478,7 @@ void TGParagraph::Layout( void ) {
 			cursorPoly->batch->RemoveIconPoly( cursorPoly );
 			cursorPoly = NULL;
 		}
-		Unknown732420();
+		CreateCursorPoly();
 	}
 
 	float spacing = fontGroup->GetScreenVerticalSpacing();
@@ -493,17 +497,17 @@ void TGParagraph::Layout( void ) {
 	NiPoint2 start;
 	start.x = 0.0f;
 	start.y = spacing;
-	VirtualSlot92( &start );
+	PlaceChars( &start );
 
 	if ( !recalcBounds ) {
-		Unknown732550();
+		PlaceCursorPoly();
 		TGPane::Layout();
 	}
 }
 
 /*
 ================
-TGParagraph::VirtualSlot92
+TGParagraph::PlaceChars
 
 Places the characters from start, line by line, and (unless the bounds are
 being recalculated) gives each one its poly, or puts the embedded child it
@@ -511,10 +515,10 @@ stands for in its place.
 ================
 */
 // FUNCTION: STBC 0x007322b0
-void TGParagraph::VirtualSlot92( NiPoint2 *start ) {
+void TGParagraph::PlaceChars( NiPoint2 *start ) {
 	bool recalcBounds = ( flags & TGPF_RECALC_BOUNDS ) != 0;
 	if ( !recalcBounds ) {
-		VirtualSlot60();
+		ReleasePolys();
 	}
 	float lineHeight = fontGroup->GetScreenMaxHeight();
 
@@ -526,10 +530,10 @@ void TGParagraph::VirtualSlot92( NiPoint2 *start ) {
 
 	int child = 0;
 	for ( unsigned int i = 0; i < numPolys; i++ ) {
-		unsigned short c = string.Unknown6F4C20( i );
+		unsigned short c = string.GetChar( i );
 		TGRect rect;
 		TGIconPoly *poly = NULL;
-		bool lineBreak = VirtualSlot93( i, start, &rect, &lineHeight, child );
+		bool lineBreak = PlaceChar( i, start, &rect, &lineHeight, child );
 		if ( recalcBounds ) {
 			continue;
 		}
@@ -540,7 +544,7 @@ void TGParagraph::VirtualSlot92( NiPoint2 *start ) {
 				float top = rect.top;	// (invented)
 				object->SetPosition( rect.left, top, true );
 			} else {
-				poly = Unknown7328A0( i, &rect, &clipRect );
+				poly = CreateCharPoly( i, &rect, &clipRect );
 			}
 		}
 		polys[i] = poly;
@@ -549,14 +553,14 @@ void TGParagraph::VirtualSlot92( NiPoint2 *start ) {
 
 /*
 ================
-TGParagraph::Unknown732420
+TGParagraph::CreateCursorPoly
 
 Makes the cursor poly, at the origin, while the paragraph has the true
 focus, takes text and the cursor is on; the bounds grow to hold it.
 ================
 */
 // FUNCTION: STBC 0x00732420
-void TGParagraph::Unknown732420( void ) {
+void TGParagraph::CreateCursorPoly( void ) {
 	if ( cursorTimer == NULL || parent == NULL || ( flags & TGPF_READ_ONLY ) || !HasTrueFocus() ) {
 		return;
 	}
@@ -579,7 +583,7 @@ void TGParagraph::Unknown732420( void ) {
 
 /*
 ================
-TGParagraph::Unknown732550
+TGParagraph::PlaceCursorPoly
 
 Moves the cursor poly to the cursor while the paragraph has the true focus
 and takes text, making it again when it was clipped.
@@ -587,7 +591,7 @@ and takes text, making it again when it was clipped.
 */
 // FUNCTION: STBC 0x00732550
 // DRAFT: frame packing: retail shares the argument-copy pointer's slot with position and keeps the difference's temporary above offset; it also copies the poly's left to position and oldRect through the FPU, and zeroes position in a block at the end
-void TGParagraph::Unknown732550( void ) {
+void TGParagraph::PlaceCursorPoly( void ) {
 	if ( parent == NULL || !HasTrueFocus() || ( flags & TGPF_READ_ONLY ) ) {
 		return;
 	}
@@ -599,7 +603,7 @@ void TGParagraph::Unknown732550( void ) {
 	parent->GetScreenOffset( &offset );
 	clipRect += offset;
 
-	int within = Unknown732710( &cursorRect, &clipRect );
+	int within = GetCursorRect( &cursorRect, &clipRect );
 	if ( within == RECT_OUTSIDE ) {
 		return;
 	}
@@ -613,12 +617,12 @@ void TGParagraph::Unknown732550( void ) {
 				cursorPoly->batch->RemoveIconPoly( cursorPoly );
 				cursorPoly = NULL;
 			}
-			Unknown732420();
+			CreateCursorPoly();
 		}
 	} else {
 		position.x = 0.0f;
 		position.y = 0.0f;
-		Unknown732420();
+		CreateCursorPoly();
 	}
 	if ( cursorPoly != NULL ) {
 		NiPoint2 corner;
@@ -633,7 +637,7 @@ void TGParagraph::Unknown732550( void ) {
 
 /*
 ================
-TGParagraph::Unknown732710
+TGParagraph::GetCursorRect
 
 The cursor's rectangle on the screen, between the character before the
 cursor and the one after it, and how much of it clipRect holds; the cursor
@@ -641,7 +645,7 @@ poly goes when none.
 ================
 */
 // FUNCTION: STBC 0x00732710
-int TGParagraph::Unknown732710( TGRect *cursorRect, TGRect *clipRect ) {
+int TGParagraph::GetCursorRect( TGRect *cursorRect, TGRect *clipRect ) {
 	cursorRect->width = fontGroup->GetIconScreenWidth( CURSOR_ICON );
 	cursorRect->height = fontGroup->GetScreenMaxHeight();
 
@@ -652,7 +656,7 @@ int TGParagraph::Unknown732710( TGRect *cursorRect, TGRect *clipRect ) {
 	TGRect rect( 0.0f, 0.0f, 0.0f, 0.0f );
 	unsigned int i;
 	for ( i = 0; i <= cursorPosition && i < numPolys && cursorPosition != 0; i++ ) {
-		VirtualSlot93( i, &position, &rect, &lineHeight, i );
+		PlaceChar( i, &position, &rect, &lineHeight, i );
 	}
 
 	float halfGap = ( fontGroup->GetScreenHorizontalSpacing() - cursorRect->width ) * 0.5f + cursorRect->width;
@@ -678,19 +682,19 @@ int TGParagraph::Unknown732710( TGRect *cursorRect, TGRect *clipRect ) {
 
 /*
 ================
-TGParagraph::Unknown7328A0
+TGParagraph::CreateCharPoly
 
 The poly of character index in rect, clipped to clipRect, or NULL when
 the rectangle is outside it.
 ================
 */
 // FUNCTION: STBC 0x007328a0
-TGIconPoly *TGParagraph::Unknown7328A0( unsigned int index, TGRect *rect, TGRect *clipRect ) {
+TGIconPoly *TGParagraph::CreateCharPoly( unsigned int index, TGRect *rect, TGRect *clipRect ) {
 	int within = clipRect->Unknown739F00( rect );
 	if ( within == RECT_OUTSIDE ) {
 		return NULL;
 	}
-	unsigned short icon = fontGroup->MapChar( string.Unknown6F4C20( index ) );
+	unsigned short icon = fontGroup->MapChar( string.GetChar( index ) );
 	if ( icon == CURSOR_ICON ) {
 		icon = 0;
 	}
@@ -710,26 +714,26 @@ TGIconPoly *TGParagraph::Unknown7328A0( unsigned int index, TGRect *rect, TGRect
 
 /*
 ================
-TGParagraph::VirtualSlot93
+TGParagraph::PlaceChar
 ================
 */
 // FUNCTION: STBC 0x00732a00
-// DRAFT: retail calls NiPoint2's copy constructor out of line for PixelAlignPoint's result and keeps the aligned point in memory; the screen height load differs as in Unknown7328A0
-bool TGParagraph::VirtualSlot93( unsigned int index, NiPoint2 *position, TGRect *rect, float *lineHeight, int child ) {
+// DRAFT: retail calls NiPoint2's copy constructor out of line for PixelAlignPoint's result and keeps the aligned point in memory; the screen height load differs as in CreateCharPoly
+bool TGParagraph::PlaceChar( unsigned int index, NiPoint2 *position, TGRect *rect, float *lineHeight, int child ) {
 	if ( fontGroup == NULL ) {
 		return true;
 	}
-	if ( Unknown732C60( index, position, lineHeight, child ) ) {
+	if ( WrapBeforeWord( index, position, lineHeight, child ) ) {
 		return true;
 	}
-	unsigned short c = string.Unknown6F4C20( index );
+	unsigned short c = string.GetChar( index );
 	TGUIObject *object = NULL;
 	if ( c == CURSOR_ICON ) {
 		object = GetNthChild( child );
 	}
 	float width;
 	float height;
-	Unknown732EF0( index, position, &width, &height, object );
+	GetCharSize( index, position, &width, &height, object );
 	rect->left = position->x;
 	rect->top = position->y;
 	if ( height > *lineHeight ) {
@@ -763,17 +767,17 @@ bool TGParagraph::VirtualSlot93( unsigned int index, NiPoint2 *position, TGRect 
 
 /*
 ================
-TGParagraph::Unknown732C60
+TGParagraph::WrapBeforeWord
 
 With word wrap, starts a new line at a space before a word that doesn't
 fit the rest of the line; true when it did.
 ================
 */
 // FUNCTION: STBC 0x00732c60
-bool TGParagraph::Unknown732C60( unsigned int index, NiPoint2 *position, float *lineHeight, int child ) {
+bool TGParagraph::WrapBeforeWord( unsigned int index, NiPoint2 *position, float *lineHeight, int child ) {
 	if ( flags & TGPF_WORD_WRAP ) {
-		Unknown732D50( index, position, lineHeight, child );
-		if ( iswspace( string.Unknown6F4C20( index ) ) && Unknown732EA0( index, position ) ) {
+		WrapWord( index, position, lineHeight, child );
+		if ( iswspace( string.GetChar( index ) ) && IsPastWrapWidth( index, position ) ) {
 			position->x = 0.0f;
 			float spacing = fontGroup->GetScreenVerticalSpacing();
 			position->y += spacing + *lineHeight;
@@ -787,19 +791,19 @@ bool TGParagraph::Unknown732C60( unsigned int index, NiPoint2 *position, float *
 
 /*
 ================
-TGParagraph::Unknown732D50
+TGParagraph::WrapWord
 
 Measures the word that starts at index and, when it runs past the wrap
 width, moves position to the start of the next line.
 ================
 */
 // FUNCTION: STBC 0x00732d50
-void TGParagraph::Unknown732D50( unsigned int index, NiPoint2 *position, float *lineHeight, int child ) {
+void TGParagraph::WrapWord( unsigned int index, NiPoint2 *position, float *lineHeight, int child ) {
 	float wordHeight = *lineHeight;
 	NiPoint2 end = *position;
 	float spacing = fontGroup->GetScreenHorizontalSpacing();
 	for ( unsigned int i = index; i < numPolys; i++ ) {
-		unsigned short c = string.Unknown6F4C20( i );
+		unsigned short c = string.GetChar( i );
 		if ( c == '\r' || c == '\n' || iswspace( c ) ) {
 			return;
 		}
@@ -809,7 +813,7 @@ void TGParagraph::Unknown732D50( unsigned int index, NiPoint2 *position, float *
 		}
 		float width;
 		float height;
-		Unknown732EF0( i, &end, &width, &height, object );
+		GetCharSize( i, &end, &width, &height, object );
 		if ( height > wordHeight ) {
 			wordHeight = height;
 		}
@@ -826,18 +830,18 @@ void TGParagraph::Unknown732D50( unsigned int index, NiPoint2 *position, float *
 
 /*
 ================
-TGParagraph::Unknown732EA0
+TGParagraph::IsPastWrapWidth
 
 Whether the character at index, placed at position, ends past the wrap
 width.
 ================
 */
 // FUNCTION: STBC 0x00732ea0
-bool TGParagraph::Unknown732EA0( unsigned int index, NiPoint2 *position ) {
+bool TGParagraph::IsPastWrapWidth( unsigned int index, NiPoint2 *position ) {
 	float x = position->x;
 	float width;
 	float height;
-	Unknown732EF0( index, position, &width, &height, NULL );
+	GetCharSize( index, position, &width, &height, NULL );
 	float right = x + width;
 	// BUG: the width is added twice
 	if ( right + width > wrapWidth ) {
@@ -848,7 +852,7 @@ bool TGParagraph::Unknown732EA0( unsigned int index, NiPoint2 *position ) {
 
 /*
 ================
-TGParagraph::Unknown732EF0
+TGParagraph::GetCharSize
 
 The size of character index at position: an embedded child's size, the
 distance to the next tab stop, nothing for a line break, the font's
@@ -857,13 +861,13 @@ space or the character's icon.
 */
 // FUNCTION: STBC 0x00732ef0
 // DRAFT: retail copies the character into edi whole before masking it (mov edi, eax), a 16-bit mov here
-void TGParagraph::Unknown732EF0( unsigned int index, NiPoint2 *position, float *width, float *height, TGUIObject *child ) {
+void TGParagraph::GetCharSize( unsigned int index, NiPoint2 *position, float *width, float *height, TGUIObject *child ) {
 	if ( child != NULL ) {
 		*width = child->GetWidth();
 		*height = child->GetHeight();
 		return;
 	}
-	int c = string.Unknown6F4C20( index );
+	int c = string.GetChar( index );
 	unsigned short icon = fontGroup->MapChar( c );
 	switch ( c ) {
 		case '\t': {
@@ -1112,8 +1116,8 @@ void TGParagraph::KeyboardHandler( TGKeyboardEvent *event ) {
 		case WC_DELETE:
 			used = true;
 			if ( cursorPosition < numPolys ) {
-				string.Unknown6F55C0( cursorPosition, 1 );
-				VirtualSlot60();
+				string.Remove( cursorPosition, 1 );
+				ReleasePolys();
 				numPolys--;
 				polys = (TGIconPoly **)realloc( polys, numPolys * sizeof( TGIconPoly * ) );
 				for ( unsigned int i = 0; i < numPolys; i++ ) {
@@ -1125,8 +1129,8 @@ void TGParagraph::KeyboardHandler( TGKeyboardEvent *event ) {
 		case WC_CTRL_K:
 			used = true;
 			if ( cursorPosition < numPolys ) {
-				VirtualSlot60();
-				string.Unknown6F55C0( cursorPosition, numPolys - cursorPosition );
+				ReleasePolys();
+				string.Remove( cursorPosition, numPolys - cursorPosition );
 				numPolys = cursorPosition;
 				polys = (TGIconPoly **)realloc( polys, numPolys * sizeof( TGIconPoly * ) );
 				for ( unsigned int i = 0; i < numPolys; i++ ) {
@@ -1175,7 +1179,7 @@ void TGParagraph::KeyboardHandler( TGKeyboardEvent *event ) {
 			} else {
 				int length = ignoreString.GetLength();
 				for ( int i = 0; i < length; i++ ) {
-					if ( c == ignoreString.Unknown6F4C20( i ) ) {
+					if ( c == ignoreString.GetChar( i ) ) {
 						changed = false;
 						break;
 					}
@@ -1186,8 +1190,8 @@ void TGParagraph::KeyboardHandler( TGKeyboardEvent *event ) {
 			}
 		} else {
 			if ( cursorPosition > 0 ) {
-				VirtualSlot60();
-				string.Unknown6F55C0( cursorPosition - 1, 1 );
+				ReleasePolys();
+				string.Remove( cursorPosition - 1, 1 );
 				cursorPosition--;
 				numPolys--;
 				polys = (TGIconPoly **)realloc( polys, numPolys * sizeof( TGIconPoly * ) );
@@ -1200,7 +1204,7 @@ void TGParagraph::KeyboardHandler( TGKeyboardEvent *event ) {
 
 	event->SetHandled();
 	if ( cursorKey == true && !changed ) {
-		Unknown732550();
+		PlaceCursorPoly();
 	} else if ( changed == true ) {
 		RecalcBounds( true );
 	}
@@ -1244,13 +1248,13 @@ void TGParagraph::CursorBlinkHandler( TGEvent *event ) {
 
 /*
 ================
-TGParagraph::Unknown7337F0
+TGParagraph::ResetBounds
 
 Empties the bounds to the height of one line of the font.
 ================
 */
 // FUNCTION: STBC 0x007337f0
-void TGParagraph::Unknown7337F0( void ) {
+void TGParagraph::ResetBounds( void ) {
 	bounds.width = 0.0f;
 	bounds.height = 0.0f;
 	if ( fontGroup != NULL ) {
@@ -1313,12 +1317,12 @@ paragraph is not in insert mode, and moves the cursor past it.
 // FUNCTION: STBC 0x007338e0
 void TGParagraph::InsertChar( short c, bool layout ) {
 	unsigned int oldNumPolys = numPolys;
-	VirtualSlot60();
+	ReleasePolys();
 	if ( !( flags & TGPF_INSERT_MODE ) && cursorPosition < numPolys ) {
-		string.Unknown6F55C0( cursorPosition, 1 );
+		string.Remove( cursorPosition, 1 );
 		numPolys--;
 	}
-	string.Unknown6F54C0( cursorPosition, c );
+	string.InsertChar( cursorPosition, c );
 	numPolys++;
 	cursorPosition++;
 	if ( oldNumPolys != numPolys ) {
@@ -1343,16 +1347,16 @@ past it.
 void TGParagraph::InsertString( TGString *string, bool layout ) {
 	int length = string->GetLength();
 	unsigned int oldNumPolys = numPolys;
-	VirtualSlot60();
+	ReleasePolys();
 	if ( !( flags & TGPF_INSERT_MODE ) && cursorPosition < numPolys ) {
 		int count = numPolys - cursorPosition;
 		if ( count > length ) {
 			count = length;
 		}
-		this->string.Unknown6F55C0( cursorPosition, count );
+		this->string.Remove( cursorPosition, count );
 		numPolys -= count;
 	}
-	this->string.Unknown6F5160( cursorPosition, string );
+	this->string.Insert( cursorPosition, string );
 	numPolys += length;
 	cursorPosition += length;
 	if ( oldNumPolys != numPolys ) {
@@ -1425,21 +1429,21 @@ void TGParagraph::SetFontGroup( TGFontGroup *group, bool layout ) {
 
 /*
 ================
-TGParagraph::WriteToStream
+TGParagraph::Serialize
 ================
 */
 // FUNCTION: STBC 0x00733b30
-bool TGParagraph::WriteToStream( TGStream *stream ) {
-	if ( !TGPane::WriteToStream( stream ) ) {
+bool TGParagraph::Serialize( TGStream *stream ) {
+	if ( !TGPane::Serialize( stream ) ) {
 		return false;
 	}
 	if ( fontGroup != NULL ) {
-		stream->VirtualSlot11( fontGroup->GetFontName() );
+		stream->WriteAllocatedString( fontGroup->GetFontName() );
 		stream->WriteFloat( fontGroup->GetFontSize() );
 	} else {
-		stream->VirtualSlot11( NULL );
+		stream->WriteAllocatedString( NULL );
 	}
-	string.WriteToStream( stream );
+	string.Serialize( stream );
 	stream->WriteFloat( wrapWidth );
 	stream->WriteLong( numPolys );
 	stream->WriteLong( cursorPosition );
@@ -1448,30 +1452,30 @@ bool TGParagraph::WriteToStream( TGStream *stream ) {
 	stream->WriteFloat( color.g );
 	stream->WriteFloat( color.b );
 	stream->WriteFloat( color.a );
-	ignoreString.WriteToStream( stream );
+	ignoreString.Serialize( stream );
 	return true;
 }
 
 /*
 ================
-TGParagraph::ReadFromStream
+TGParagraph::UnSerialize
 
 The font group is looked up in PostFixUp: until then fontGroup holds the
 font's name and size.
 ================
 */
 // FUNCTION: STBC 0x00733bf0
-bool TGParagraph::ReadFromStream( TGStream *stream ) {
-	if ( !TGPane::ReadFromStream( stream ) ) {
+bool TGParagraph::UnSerialize( TGStream *stream ) {
+	if ( !TGPane::UnSerialize( stream ) ) {
 		return false;
 	}
 	FontRecord *record = (FontRecord *)malloc( sizeof( FontRecord ) );
-	record->name = stream->VirtualSlot10( -1 );
+	record->name = stream->ReadAllocatedString( -1 );
 	if ( record->name != NULL ) {
 		record->size = stream->ReadFloat();
 	}
 	fontGroup = (TGFontGroup *)record;
-	string.ReadFromStream( stream );
+	string.UnSerialize( stream );
 	wrapWidth = stream->ReadFloat();
 	numPolys = stream->ReadLong();
 	cursorPosition = stream->ReadLong();
@@ -1480,7 +1484,7 @@ bool TGParagraph::ReadFromStream( TGStream *stream ) {
 	color.g = stream->ReadFloat();
 	color.b = stream->ReadFloat();
 	color.a = stream->ReadFloat();
-	ignoreString.ReadFromStream( stream );
+	ignoreString.UnSerialize( stream );
 	polys = (TGIconPoly **)malloc( numPolys * sizeof( TGIconPoly * ) );
 	for ( unsigned int i = 0; i < numPolys; i++ ) {
 		polys[i] = NULL;
@@ -1602,7 +1606,7 @@ PyObject *TGParagraph_GetCString( PyObject *self, PyObject *args ) {
 	PyObject *instance = PyTuple_GetItem( args, 0 );
 	if ( instance != NULL ) {
 		TGParagraph *paragraph = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&paragraph, "TGParagraph" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&paragraph, "TGParagraph" );
 		if ( paragraph != NULL ) {
 			char *string = paragraph->GetCString();
 			if ( string != NULL ) {

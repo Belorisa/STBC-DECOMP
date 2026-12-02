@@ -11,8 +11,8 @@
 	TGPythonInstanceWrapper_Create allocate 0x18 bytes from the pool and
 	call the constructor 0x6DFC90, which runs TGEventHandlerObject's with ID
 	0, clears 0x14 and stores the vtable 0x895F78 (TGEventHandlerObject's 21
-	slots: the destructor, GetObjType, IsTypeOf, WriteToStream, slot 8, the
-	class strings and GetClassHandlers overridden; WriteToStream is 0x6DFD40,
+	slots: the destructor, GetObjType, IsTypeOf, Serialize, slot 8, the
+	class strings and GetClassHandlers overridden; Serialize is 0x6DFD40,
 	beside the constructor). GetObjType returns 0x10B, the SWIG constant
 	CT_TG_PYTHON_INSTANCE_WRAPPER. The class strings are
 	"TGPythonInstanceWrapper", "_p_TGPythonInstanceWrapper" and
@@ -30,7 +30,7 @@
 #include "TGEventHandlerObject.h"
 
 // GetObjType's value for a TGPythonInstanceWrapper (the SWIG constant CT_TG_PYTHON_INSTANCE_WRAPPER).
-#define TGPYTHONINSTANCEWRAPPER_TYPE	0x10B
+#define CT_TG_PYTHON_INSTANCE_WRAPPER	0x10B
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x006d4ae0 ??_GTGPythonInstanceWrapper@@UAEPAXI@Z @game/TGPythonInstanceWrapper
@@ -43,10 +43,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006d4a40 ?GetObjType@TGPythonInstanceWrapper@@UAEHXZ @game/TGPythonInstanceWrapper
-	virtual int		GetObjType( void ) { return TGPYTHONINSTANCEWRAPPER_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_PYTHON_INSTANCE_WRAPPER; }
 	// FUNCTION: STBC 0x006d4a50 ?IsTypeOf@TGPythonInstanceWrapper@@UAE_NH@Z @game/TGPythonInstanceWrapper
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
 	// The wrapped instance, with a new reference.
 	// FUNCTION: STBC 0x006d4ad0 ?VirtualSlot08@TGPythonInstanceWrapper@@UAEPAU_object@@XZ @game/TGPythonInstanceWrapper
 	virtual PyObject *	VirtualSlot08( void ) { Py_INCREF( instance ); return instance; }
@@ -90,7 +90,7 @@ TGPythonInstanceWrapper::IsTypeOf
 ================
 */
 inline bool TGPythonInstanceWrapper::IsTypeOf( int type ) {
-	if ( type == TGPYTHONINSTANCEWRAPPER_TYPE ) {
+	if ( type == CT_TG_PYTHON_INSTANCE_WRAPPER ) {
 		return true;
 	}
 	return TGEventHandlerObject::IsTypeOf( type );

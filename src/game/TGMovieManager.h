@@ -21,7 +21,7 @@
 	device. Each movie entry is 0x0C bytes: the action (its Skip and the
 	action manager's FindAction are called on it), the Bink handle
 	(BinkClose) and the BinkWait result of the last frame. UtopiaModule's
-	save and load (0x443940) call WriteToStream, ReadFromStream,
+	save and load (0x443940) call Serialize, UnSerialize,
 	FixUpPointers and PostFixUp (0x6AFD40 to 0x6AFEC0). The member names
 	are invented.
 
@@ -39,7 +39,7 @@ class TGStream;
 
 // One movie playing (invented name).
 struct TGMovieEntry {
-	TGMovieAction *	action;				// 0x00 the action that plays it; its ID between ReadFromStream and PostFixUp
+	TGMovieAction *	action;				// 0x00 the action that plays it; its ID between UnSerialize and PostFixUp
 	BINK *			bink;				// 0x04 NULL for a free entry
 	bool			waiting;			// 0x08 the last frame is not due yet (BinkWait)
 };
@@ -88,8 +88,8 @@ public:
 	bool			OpenBuffer( void );
 
 	// The save and load of the movies playing and of the movie mode.
-	bool			WriteToStream( TGStream *stream );
-	bool			ReadFromStream( TGStream *stream );
+	bool			Serialize( TGStream *stream );
+	bool			UnSerialize( TGStream *stream );
 	bool			FixUpPointers( void );
 	void			PostFixUp( void );
 

@@ -30,7 +30,7 @@
 // FUNCTION: STBC 0x0080fef0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080ff00 _$E30
+// FUNCTION: STBC 0x0080ff00 _$E37
 // FUNCTION: STBC 0x0080ff10 _$E41
 // FUNCTION: STBC 0x0080ff20 _$E45
 // FUNCTION: STBC 0x0080ff30 _$E49
@@ -44,10 +44,10 @@ const NiRTTI NiVertexColorProperty::rtti( "NiVertexColorProperty", &NiProperty::
 
 /*
 ================
-NiVertexColorProperty::Register
+NiVertexColorProperty::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x80F6D0 ?Register@NiVertexColorProperty@@SAHXZ
+// FUNCTION: STBC 0x80F6D0 ?RegisterLoader@NiVertexColorProperty@@SAHXZ
 NiImplementRegister( NiVertexColorProperty )
 
 // FUNCTION: STBC 0x0080f820 _$E249
@@ -58,23 +58,23 @@ NiPointer<NiVertexColorProperty> NiVertexColorProperty::defaultProperty;
 /*
 ===============================================================================
 
-	NiVertexColorPropertyInit (name invented)
+	_NiVertexColorPropertyInit (DamageTool.exe's name)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
 
 ===============================================================================
 */
-class NiVertexColorPropertyInit {
+class _NiVertexColorPropertyInit {
 public:
-	// FUNCTION: STBC 0x80F8A0 ??0NiVertexColorPropertyInit@@QAE@XZ
-	NiVertexColorPropertyInit() { NiVertexColorProperty::defaultProperty = new NiVertexColorProperty; }
-	~NiVertexColorPropertyInit() { NiVertexColorProperty::defaultProperty = 0; }
+	// FUNCTION: STBC 0x80F8A0 ??0_NiVertexColorPropertyInit@@QAE@XZ
+	_NiVertexColorPropertyInit() { NiVertexColorProperty::defaultProperty = new NiVertexColorProperty; }
+	~_NiVertexColorPropertyInit() { NiVertexColorProperty::defaultProperty = 0; }
 };
 
 // FUNCTION: STBC 0x0080f880 _$E254
 // FUNCTION: STBC 0x0080f950 _$E252
-static NiVertexColorPropertyInit init;
+static _NiVertexColorPropertyInit init;
 
 /*
 ================
@@ -102,16 +102,16 @@ void NiVertexColorProperty::CopyMembers( NiVertexColorProperty *dest ) {
 
 /*
 ================
-NiVertexColorProperty::CreateObject
+NiVertexColorProperty::CreateFromStream
 
 Creates the property and loads it, with a record for NiObjectNET's link
 IDs.
 ================
 */
 // FUNCTION: STBC 0x80FA30
-void NiVertexColorProperty::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiVertexColorProperty::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiVertexColorProperty *vertexColor = new NiVertexColorProperty;
-	stream.SetLoadRecord( new NiVertexColorPropertyLoadRecord );
+	stream.SetLoadRecord( new NiVertexColorProperty::LinkRecord );
 	vertexColor->LoadBinary( stream );
 	object = vertexColor;
 }
@@ -200,7 +200,7 @@ NiVertexColorProperty::GetViewerString
 The block is left unwritten for a mode out of range.
 ================
 */
-// FUNCTION: STBC 0x80FDB0 ?GetViewerString@NiVertexColorProperty@@KAPADPBDW4SourceVertexMode@1@@Z
+// FUNCTION: STBC 0x80FDB0 ?GetViewerString@NiVertexColorProperty@@SAPADPBDW4SourceVertexMode@1@@Z
 char *NiVertexColorProperty::GetViewerString( const char *prefix, SourceVertexMode mode ) {
 	char *string = new char[strlen( prefix ) + 26];
 	switch ( mode ) {
@@ -224,7 +224,7 @@ NiVertexColorProperty::GetViewerString
 The block is left unwritten for a mode out of range.
 ================
 */
-// FUNCTION: STBC 0x80FE20 ?GetViewerString@NiVertexColorProperty@@KAPADPBDW4LightingMode@1@@Z
+// FUNCTION: STBC 0x80FE20 ?GetViewerString@NiVertexColorProperty@@SAPADPBDW4LightingMode@1@@Z
 char *NiVertexColorProperty::GetViewerString( const char *prefix, LightingMode mode ) {
 	char *string = new char[strlen( prefix ) + 26];
 	switch ( mode ) {

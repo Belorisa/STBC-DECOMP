@@ -13,37 +13,44 @@
 #include "NiTriIntersect.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f1110 _$E35
+// FUNCTION: STBC 0x007f1110 _$E42
 // FUNCTION: STBC 0x007f1120 _$E46
 // FUNCTION: STBC 0x007f1130 _$E50
 // FUNCTION: STBC 0x007f1140 _$E54
 // FUNCTION: STBC 0x007f1150 _$E58
-// FUNCTION: STBC 0x007f1160 _$E177
-// FUNCTION: STBC 0x007f1170 _$E182
-// FUNCTION: STBC 0x007f1180 _$E186
-// FUNCTION: STBC 0x007f11f0 _$E194
-// FUNCTION: STBC 0x007f1200 _$E201
-// FUNCTION: STBC 0x007f1210 _$E205
-// FUNCTION: STBC 0x007f1250 _$E209
+// FUNCTION: STBC 0x007f1160 _$E75
+// FUNCTION: STBC 0x007f1170 _$E80
+// FUNCTION: STBC 0x007f1180 _$E84
+// FUNCTION: STBC 0x007f11f0 _$E97
+// FUNCTION: STBC 0x007f1200 _$E101
+// FUNCTION: STBC 0x007f1210 _$E105
+// FUNCTION: STBC 0x007f1250 _$E112
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f10f0 _$E223
+// FUNCTION: STBC 0x007f10f0 _$E126
 // FUNCTION: STBC 0x007f0f90 _$E17
 // FUNCTION: STBC 0x007f0fb0 _$E15
 // FUNCTION: STBC 0x007f0fc0 _$E23
 // FUNCTION: STBC 0x007f0fe0 _$E21
 
-// FUNCTION: STBC 0x007ef0a0 _$E216
-// FUNCTION: STBC 0x007ef0c0 _$E213
+// FUNCTION: STBC 0x007ef0a0 _$E119
+// FUNCTION: STBC 0x007ef0c0 _$E116
 // DATA: STBC 0x9A1AF8 ?rtti@NiTriBasedGeom@@2VNiRTTI@@B
 const NiRTTI NiTriBasedGeom::rtti( "NiTriBasedGeom", &NiGeometry::rtti );
 
+// DATA: STBC 0x9A1B2C ?shapesDrawn@NiTriBasedGeom@@1IA
+unsigned int NiTriBasedGeom::shapesDrawn;
+// DATA: STBC 0x9A1B30 ?trianglesDrawn@NiTriBasedGeom@@1IA
+unsigned int NiTriBasedGeom::trianglesDrawn;
+// DATA: STBC 0x9A1B34 ?verticesDrawn@NiTriBasedGeom@@1IA
+unsigned int NiTriBasedGeom::verticesDrawn;
+
 /*
 ================
-NiTriBasedGeom::Register
+NiTriBasedGeom::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7EF0E0 ?Register@NiTriBasedGeom@@SAHXZ
+// FUNCTION: STBC 0x7EF0E0 ?RegisterLoader@NiTriBasedGeom@@SAHXZ
 NiImplementRegister( NiTriBasedGeom )
 
 /*
@@ -51,7 +58,7 @@ NiImplementRegister( NiTriBasedGeom )
 NiTriBasedGeom::NiTriBasedGeom
 ================
 */
-// FUNCTION: STBC 0x7EF230 ??0NiTriBasedGeom@@QAE@PAVNiTriBasedGeomData@@@Z
+// FUNCTION: STBC 0x7EF230 ??0NiTriBasedGeom@@IAE@PAVNiTriBasedGeomData@@@Z
 NiTriBasedGeom::NiTriBasedGeom( NiTriBasedGeomData *data ) : NiGeometry( data ) {
 	obbRoot = 0;
 }
@@ -61,7 +68,7 @@ NiTriBasedGeom::NiTriBasedGeom( NiTriBasedGeomData *data ) : NiGeometry( data ) 
 NiTriBasedGeom::NiTriBasedGeom
 ================
 */
-// FUNCTION: STBC 0x7EF260 ??0NiTriBasedGeom@@QAE@XZ
+// FUNCTION: STBC 0x7EF260 ??0NiTriBasedGeom@@IAE@XZ
 NiTriBasedGeom::NiTriBasedGeom() {
 	obbRoot = 0;
 }
@@ -86,7 +93,31 @@ The bounding box tree belongs to the old data.
 // FUNCTION: STBC 0x7EF2E0
 void NiTriBasedGeom::SetModelData( NiGeometryData *data ) {
 	NiGeometry::SetModelData( data );
-	VirtualSlot24();
+	DestroyOBB();
+}
+
+/*
+================
+NiTriBasedGeom::ClearStatistics
+================
+*/
+// FUNCTION: STBC 0x7EF300
+void NiTriBasedGeom::ClearStatistics() {
+	shapesDrawn = 0;
+	trianglesDrawn = 0;
+	verticesDrawn = 0;
+}
+
+/*
+================
+NiTriBasedGeom::GetStatistics
+================
+*/
+// FUNCTION: STBC 0x7EF320
+void NiTriBasedGeom::GetStatistics( unsigned int &shapes, unsigned int &triangles, unsigned int &vertices ) {
+	shapes = shapesDrawn;
+	triangles = trianglesDrawn;
+	vertices = verticesDrawn;
 }
 
 /*
@@ -163,7 +194,7 @@ bool NiTriBasedGeom::FindIntersections( const NiPoint3 &origin, const NiPoint3 &
 	if ( pick.GetObserveAppCullFlag() && GetAppCulled() ) {
 		return false;
 	}
-	if ( !TestRayBound( origin, dir ) ) {
+	if ( !FindBoundIntersect( origin, dir ) ) {
 		return false;
 	}
 
@@ -176,7 +207,7 @@ bool NiTriBasedGeom::FindIntersections( const NiPoint3 &origin, const NiPoint3 &
 	}
 
 	if ( pick.GetUnknown12() && GetPropagationMode() == PROPAGATE_USE_OBBS ) {
-		VirtualSlot23( 1 );
+		CreateOBB( 1 );
 		if ( !obbRoot ) {
 			return false;
 		}
@@ -193,11 +224,11 @@ bool NiTriBasedGeom::FindIntersections( const NiPoint3 &origin, const NiPoint3 &
 	NiPoint3 modelDir = dir * worldRotate * invWorldScale;
 
 	bool found = false;
-	unsigned short triangles = ( (NiTriBasedGeomData *)GetModelData() )->GetActiveTriangleCount();
+	unsigned short triangles = ( (NiTriBasedGeomData *)GetPackedModelData() )->GetActiveTriangleCount();
 
 	for ( unsigned short i = 0; i < triangles; i++ ) {
 		unsigned short i0, i1, i2;
-		GetTriangleIndices( i, i0, i1, i2 );
+		GetPickInfo( i, i0, i1, i2 );
 
 		NiPoint3 intersect;
 		NiPoint3 *vertices = GetPackedVertices();
@@ -282,25 +313,25 @@ bool NiTriBasedGeom::FindIntersections( const NiPoint3 &origin, const NiPoint3 &
 
 /*
 ================
-NiTriBasedGeom::VirtualSlot24
+NiTriBasedGeom::DestroyOBB
 ================
 */
 // FUNCTION: STBC 0x7F0090
-void NiTriBasedGeom::VirtualSlot24() {
+void NiTriBasedGeom::DestroyOBB() {
 	delete obbRoot;
 	obbRoot = 0;
 }
 
 /*
 ================
-NiTriBasedGeom::TestTriangles
+NiTriBasedGeom::TriTriTestIntersect
 
 Every world triangle of this object against every world triangle of the
 other, both moving.
 ================
 */
 // FUNCTION: STBC 0x7F00B0
-bool NiTriBasedGeom::TestTriangles( float deltaTime, NiTriBasedGeom *other ) {
+bool NiTriBasedGeom::TriTriTestIntersect( float deltaTime, NiTriBasedGeom *other ) {
 	// thisTriCount, otherTriCount, thisTriangle, otherTriangle: (names invented; fit the /Od frame order)
 	unsigned short thisTriCount = GetTriangleCount();
 	unsigned short otherTriCount = other->GetTriangleCount();
@@ -321,14 +352,14 @@ bool NiTriBasedGeom::TestTriangles( float deltaTime, NiTriBasedGeom *other ) {
 
 /*
 ================
-NiTriBasedGeom::FindTriangles
+NiTriBasedGeom::TriTriFindIntersect
 
 Reports each pair of world triangles that meet; a callback's nonzero
 return stops the search.
 ================
 */
 // FUNCTION: STBC 0x7F01B0
-int NiTriBasedGeom::FindTriangles( float deltaTime, NiTriBasedGeom *other, bool calcNormals,
+int NiTriBasedGeom::TriTriFindIntersect( float deltaTime, NiTriBasedGeom *other, bool calcNormals,
 								   NiCollisionIntersect &intersect ) {
 	// thisTriCount, otherTriCount, thisTriangle, otherTriangle, triangleIntersection: (names invented; fit the /Od frame order)
 	unsigned short thisTriCount = GetTriangleCount();
@@ -342,7 +373,7 @@ int NiTriBasedGeom::FindTriangles( float deltaTime, NiTriBasedGeom *other, bool 
 			NiTriIntersect triangleIntersection( thisTriangle, worldVelocity, otherTriangle, other->worldVelocity );
 			if ( triangleIntersection.Find( deltaTime, intersect.time, intersect.point, calcNormals, &intersect.normal0,
 									&intersect.normal1 ) ) {
-				int result = ReportCollision( intersect );
+				int result = CollisionCallback( intersect );
 				if ( result == TERMINATE_COLLISIONS ) {
 					return TERMINATE_COLLISIONS;
 				}
@@ -354,14 +385,14 @@ int NiTriBasedGeom::FindTriangles( float deltaTime, NiTriBasedGeom *other, bool 
 
 /*
 ================
-NiTriBasedGeom::TestVolumeTriangles
+NiTriBasedGeom::TriToBndVolTestIntersect
 
 Every world triangle of this object against the other object's world
 volume; an object without a model volume never meets the triangles.
 ================
 */
 // FUNCTION: STBC 0x7F0300
-bool NiTriBasedGeom::TestVolumeTriangles( float deltaTime, NiAVObject *other ) {
+bool NiTriBasedGeom::TriToBndVolTestIntersect( float deltaTime, NiAVObject *other ) {
 	// triCount, pos0, pos1, pos2: (names invented; fit the /Od frame order)
 	if ( !other->GetModelABV() ) {
 		return false;
@@ -386,14 +417,14 @@ bool NiTriBasedGeom::TestVolumeTriangles( float deltaTime, NiAVObject *other ) {
 
 /*
 ================
-NiTriBasedGeom::FindVolumeTriangles
+NiTriBasedGeom::TriToBndVolFindIntersect
 
 Reports each world triangle that meets the other object's world volume,
 the volume's normal first.
 ================
 */
 // FUNCTION: STBC 0x7F03C0
-int NiTriBasedGeom::FindVolumeTriangles( float deltaTime, NiAVObject *other, bool calcNormals,
+int NiTriBasedGeom::TriToBndVolFindIntersect( float deltaTime, NiAVObject *other, bool calcNormals,
 										 NiCollisionIntersect &intersect ) {
 	// triCount, pos0, pos1, pos2: (names invented; fit the /Od frame order)
 	if ( !other->GetModelABV() ) {
@@ -412,7 +443,7 @@ int NiTriBasedGeom::FindVolumeTriangles( float deltaTime, NiAVObject *other, boo
 		if ( NiBoundingVolume::FindTriIntersect( deltaTime, *volume, other->GetWorldVelocity(), *pos0, *pos1,
 												 *pos2, worldVelocity, intersect.time, intersect.point, calcNormals,
 												 intersect.normal1, intersect.normal0 ) ) {
-			int result = ReportCollision( intersect );
+			int result = CollisionCallback( intersect );
 			if ( result == TERMINATE_COLLISIONS ) {
 				return TERMINATE_COLLISIONS;
 			}
@@ -423,7 +454,7 @@ int NiTriBasedGeom::FindVolumeTriangles( float deltaTime, NiAVObject *other, boo
 
 /*
 ================
-NiTriBasedGeom::TestCollisions
+NiTriBasedGeom::TestCollision
 
 The bounds first; then by the two objects' propagation modes: a node
 that propagates is descended, triangles meet triangles or volumes, and
@@ -431,7 +462,7 @@ two bounding box trees are tested against each other.
 ================
 */
 // FUNCTION: STBC 0x7F04B0
-bool NiTriBasedGeom::TestCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
+bool NiTriBasedGeom::TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
 	// AnimOnly.exe 0x431052 (NiTriBasedGeom.cpp): each case returns its
 	// own result and creates a missing model volume in place
 	// (its GetVertices is NiGeometry's non-virtual inline, a sibling of the
@@ -439,27 +470,27 @@ bool NiTriBasedGeom::TestCollisions( float deltaTime, NiCollisionRecord &record0
 	// model data's array is read directly, the same release code)
 	assert( record0.GetAVObject() == this );
 	NiAVObject *other = record1.GetAVObject();
-	if ( !TestBoundIntersect( deltaTime, other ) ) {
+	if ( !BoundingVolumeTestIntersect( deltaTime, other ) ) {
 		return false;
 	}
 
 	if ( NiIsKindOf( NiNode, other ) ) {
 		NiNode *node = (NiNode *)other;
 		if ( node->GetPropagationMode() != PROPAGATE_NONE ) {
-			return other->TestCollisions( deltaTime, record1, record0 );
+			return other->TestCollision( deltaTime, record1, record0 );
 		}
 		switch ( GetPropagationMode() ) {
 		case PROPAGATE_NONE:
 			return true;
 		case PROPAGATE_USE_TRIANGLES:
 			UpdateWorldVertices();
-			return TestVolumeTriangles( deltaTime, node );
+			return TriToBndVolTestIntersect( deltaTime, node );
 		case PROPAGATE_USE_OBBS:
 			if ( !GetModelABV() ) {
-				NiBoundingVolume *volume = NiBoundingVolume::CreateFromData( GetVertexCount(), GetVertices() );
+				NiBoundingVolume *volume = NiBoundingVolume::ConvertToBoxBV( GetVertexCount(), GetVertices() );
 				if ( volume ) {
-					SetModelABV( volume );
-					return TestBoundIntersect( deltaTime, other );
+					SetModelSpaceBoundingVolume( volume );
+					return BoundingVolumeTestIntersect( deltaTime, other );
 				}
 			}
 			return true;
@@ -476,14 +507,14 @@ bool NiTriBasedGeom::TestCollisions( float deltaTime, NiCollisionRecord &record0
 				return true;
 			case PROPAGATE_USE_TRIANGLES:
 				otherGeom->UpdateWorldVertices();
-				return otherGeom->TestVolumeTriangles( deltaTime, this );
+				return otherGeom->TriToBndVolTestIntersect( deltaTime, this );
 			case PROPAGATE_USE_OBBS:
 				if ( !otherGeom->GetModelABV() ) {
-					NiBoundingVolume *volume = NiBoundingVolume::CreateFromData( otherGeom->GetVertexCount(),
+					NiBoundingVolume *volume = NiBoundingVolume::ConvertToBoxBV( otherGeom->GetVertexCount(),
 																				 otherGeom->GetVertices() );
 					if ( volume ) {
-						otherGeom->SetModelABV( volume );
-						return TestBoundIntersect( deltaTime, other );
+						otherGeom->SetModelSpaceBoundingVolume( volume );
+						return BoundingVolumeTestIntersect( deltaTime, other );
 					}
 				}
 				return true;
@@ -493,44 +524,44 @@ bool NiTriBasedGeom::TestCollisions( float deltaTime, NiCollisionRecord &record0
 			UpdateWorldVertices();
 			switch ( otherGeom->GetPropagationMode() ) {
 			case PROPAGATE_NONE:
-				return TestVolumeTriangles( deltaTime, otherGeom );
+				return TriToBndVolTestIntersect( deltaTime, otherGeom );
 			case PROPAGATE_USE_TRIANGLES:
 				otherGeom->UpdateWorldVertices();
-				return TestTriangles( deltaTime, otherGeom );
+				return TriTriTestIntersect( deltaTime, otherGeom );
 			case PROPAGATE_USE_OBBS:
 				if ( !otherGeom->GetModelABV() ) {
-					NiBoundingVolume *volume = NiBoundingVolume::CreateFromData( otherGeom->GetVertexCount(),
+					NiBoundingVolume *volume = NiBoundingVolume::ConvertToBoxBV( otherGeom->GetVertexCount(),
 																				 otherGeom->GetVertices() );
 					if ( volume ) {
-						otherGeom->SetModelABV( volume );
+						otherGeom->SetModelSpaceBoundingVolume( volume );
 					}
 				}
-				return TestVolumeTriangles( deltaTime, otherGeom );
+				return TriToBndVolTestIntersect( deltaTime, otherGeom );
 			}
 			return true;
 		case PROPAGATE_USE_OBBS:
 			switch ( otherGeom->GetPropagationMode() ) {
 			case PROPAGATE_NONE:
 				if ( !GetModelABV() ) {
-					NiBoundingVolume *volume = NiBoundingVolume::CreateFromData( GetVertexCount(), GetVertices() );
+					NiBoundingVolume *volume = NiBoundingVolume::ConvertToBoxBV( GetVertexCount(), GetVertices() );
 					if ( volume ) {
-						SetModelABV( volume );
-						return TestBoundIntersect( deltaTime, other );
+						SetModelSpaceBoundingVolume( volume );
+						return BoundingVolumeTestIntersect( deltaTime, other );
 					}
 				}
 				return true;
 			case PROPAGATE_USE_TRIANGLES:
 				otherGeom->UpdateWorldVertices();
 				if ( !GetModelABV() ) {
-					NiBoundingVolume *volume = NiBoundingVolume::CreateFromData( GetVertexCount(), GetVertices() );
+					NiBoundingVolume *volume = NiBoundingVolume::ConvertToBoxBV( GetVertexCount(), GetVertices() );
 					if ( volume ) {
-						SetModelABV( volume );
+						SetModelSpaceBoundingVolume( volume );
 					}
 				}
-				return otherGeom->TestVolumeTriangles( deltaTime, this );
+				return otherGeom->TriToBndVolTestIntersect( deltaTime, this );
 			case PROPAGATE_USE_OBBS: {
-				VirtualSlot23( record0.GetUnknown0C() );
-				otherGeom->VirtualSlot23( record1.GetUnknown0C() );
+				CreateOBB( record0.GetUnknown0C() );
+				otherGeom->CreateOBB( record1.GetUnknown0C() );
 				if ( !obbRoot ) {
 					return false;
 				}
@@ -562,16 +593,16 @@ bool NiTriBasedGeom::TestCollisions( float deltaTime, NiCollisionRecord &record0
 ================
 NiTriBasedGeom::FindCollisions
 
-As TestCollisions, reporting what meets to the roots' callbacks.
+As TestCollision, reporting what meets to the roots' callbacks.
 ================
 */
 // FUNCTION: STBC 0x7F0820
 int NiTriBasedGeom::FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
 	// collision: (name invented; fits the /Od frame order)
-	// AnimOnly.exe 0x431592 (NiTriBasedGeom.cpp), written as TestCollisions
+	// AnimOnly.exe 0x431592 (NiTriBasedGeom.cpp), written as TestCollision
 	assert( record0.GetAVObject() == this );
 	NiAVObject *other = record1.GetAVObject();
-	if ( !TestBoundIntersect( deltaTime, other ) ) {
+	if ( !BoundingVolumeTestIntersect( deltaTime, other ) ) {
 		return CONTINUE_COLLISIONS;
 	}
 
@@ -589,24 +620,24 @@ int NiTriBasedGeom::FindCollisions( float deltaTime, NiCollisionRecord &record0,
 		}
 		switch ( GetPropagationMode() ) {
 		case PROPAGATE_NONE:
-			if ( FindBoundIntersect( deltaTime, other, collision.time, collision.point, true, collision.normal0,
+			if ( BoundingVolumeFindIntersect( deltaTime, other, collision.time, collision.point, true, collision.normal0,
 									 collision.normal1 ) ) {
-				return ReportCollision( collision );
+				return CollisionCallback( collision );
 			}
 			return CONTINUE_COLLISIONS;
 		case PROPAGATE_USE_TRIANGLES:
 			UpdateWorldVertices();
-			return FindVolumeTriangles( deltaTime, node, true, collision );
+			return TriToBndVolFindIntersect( deltaTime, node, true, collision );
 		case PROPAGATE_USE_OBBS:
 			if ( !GetModelABV() ) {
-				NiBoundingVolume *volume = NiBoundingVolume::CreateFromData( GetVertexCount(), GetVertices() );
+				NiBoundingVolume *volume = NiBoundingVolume::ConvertToBoxBV( GetVertexCount(), GetVertices() );
 				if ( volume ) {
-					SetModelABV( volume );
+					SetModelSpaceBoundingVolume( volume );
 				}
 			}
-			if ( FindBoundIntersect( deltaTime, other, collision.time, collision.point, true, collision.normal0,
+			if ( BoundingVolumeFindIntersect( deltaTime, other, collision.time, collision.point, true, collision.normal0,
 									 collision.normal1 ) ) {
-				return ReportCollision( collision );
+				return CollisionCallback( collision );
 			}
 			return CONTINUE_COLLISIONS;
 		}
@@ -619,25 +650,25 @@ int NiTriBasedGeom::FindCollisions( float deltaTime, NiCollisionRecord &record0,
 		case PROPAGATE_NONE:
 			switch ( otherGeom->GetPropagationMode() ) {
 			case PROPAGATE_NONE:
-				if ( FindBoundIntersect( deltaTime, other, collision.time, collision.point, true, collision.normal0,
+				if ( BoundingVolumeFindIntersect( deltaTime, other, collision.time, collision.point, true, collision.normal0,
 										 collision.normal1 ) ) {
-					return ReportCollision( collision );
+					return CollisionCallback( collision );
 				}
 				return CONTINUE_COLLISIONS;
 			case PROPAGATE_USE_TRIANGLES:
 				otherGeom->UpdateWorldVertices();
-				return otherGeom->FindVolumeTriangles( deltaTime, this, true, collision );
+				return otherGeom->TriToBndVolFindIntersect( deltaTime, this, true, collision );
 			case PROPAGATE_USE_OBBS:
 				if ( !otherGeom->GetModelABV() ) {
-					NiBoundingVolume *volume = NiBoundingVolume::CreateFromData( otherGeom->GetVertexCount(),
+					NiBoundingVolume *volume = NiBoundingVolume::ConvertToBoxBV( otherGeom->GetVertexCount(),
 																				 otherGeom->GetVertices() );
 					if ( volume ) {
-						otherGeom->SetModelABV( volume );
+						otherGeom->SetModelSpaceBoundingVolume( volume );
 					}
 				}
-				if ( FindBoundIntersect( deltaTime, other, collision.time, collision.point, true, collision.normal0,
+				if ( BoundingVolumeFindIntersect( deltaTime, other, collision.time, collision.point, true, collision.normal0,
 										 collision.normal1 ) ) {
-					return ReportCollision( collision );
+					return CollisionCallback( collision );
 				}
 				return CONTINUE_COLLISIONS;
 			}
@@ -646,47 +677,47 @@ int NiTriBasedGeom::FindCollisions( float deltaTime, NiCollisionRecord &record0,
 			UpdateWorldVertices();
 			switch ( otherGeom->GetPropagationMode() ) {
 			case PROPAGATE_NONE:
-				return FindVolumeTriangles( deltaTime, otherGeom, true, collision );
+				return TriToBndVolFindIntersect( deltaTime, otherGeom, true, collision );
 			case PROPAGATE_USE_TRIANGLES:
 				otherGeom->UpdateWorldVertices();
-				return FindTriangles( deltaTime, otherGeom, true, collision );
+				return TriTriFindIntersect( deltaTime, otherGeom, true, collision );
 			case PROPAGATE_USE_OBBS:
 				if ( !otherGeom->GetModelABV() ) {
-					NiBoundingVolume *volume = NiBoundingVolume::CreateFromData( otherGeom->GetVertexCount(),
+					NiBoundingVolume *volume = NiBoundingVolume::ConvertToBoxBV( otherGeom->GetVertexCount(),
 																				 otherGeom->GetVertices() );
 					if ( volume ) {
-						otherGeom->SetModelABV( volume );
+						otherGeom->SetModelSpaceBoundingVolume( volume );
 					}
 				}
-				return FindVolumeTriangles( deltaTime, otherGeom, true, collision );
+				return TriToBndVolFindIntersect( deltaTime, otherGeom, true, collision );
 			}
 			break;
 		case PROPAGATE_USE_OBBS:
 			switch ( otherGeom->GetPropagationMode() ) {
 			case PROPAGATE_NONE:
 				if ( !GetModelABV() ) {
-					NiBoundingVolume *volume = NiBoundingVolume::CreateFromData( GetVertexCount(), GetVertices() );
+					NiBoundingVolume *volume = NiBoundingVolume::ConvertToBoxBV( GetVertexCount(), GetVertices() );
 					if ( volume ) {
-						SetModelABV( volume );
+						SetModelSpaceBoundingVolume( volume );
 					}
 				}
-				if ( FindBoundIntersect( deltaTime, other, collision.time, collision.point, true, collision.normal0,
+				if ( BoundingVolumeFindIntersect( deltaTime, other, collision.time, collision.point, true, collision.normal0,
 										 collision.normal1 ) ) {
-					return ReportCollision( collision );
+					return CollisionCallback( collision );
 				}
 				return CONTINUE_COLLISIONS;
 			case PROPAGATE_USE_TRIANGLES:
 				otherGeom->UpdateWorldVertices();
 				if ( !GetModelABV() ) {
-					NiBoundingVolume *volume = NiBoundingVolume::CreateFromData( GetVertexCount(), GetVertices() );
+					NiBoundingVolume *volume = NiBoundingVolume::ConvertToBoxBV( GetVertexCount(), GetVertices() );
 					if ( volume ) {
-						SetModelABV( volume );
+						SetModelSpaceBoundingVolume( volume );
 					}
 				}
-				return otherGeom->FindVolumeTriangles( deltaTime, this, true, collision );
+				return otherGeom->TriToBndVolFindIntersect( deltaTime, this, true, collision );
 			case PROPAGATE_USE_OBBS: {
-				VirtualSlot23( record0.GetUnknown0C() );
-				otherGeom->VirtualSlot23( record1.GetUnknown0C() );
+				CreateOBB( record0.GetUnknown0C() );
+				otherGeom->CreateOBB( record1.GetUnknown0C() );
 				if ( !obbRoot ) {
 					return CONTINUE_COLLISIONS;
 				}
@@ -744,7 +775,7 @@ A clone of an object with a bounding box tree builds its own.
 void NiTriBasedGeom::CopyMembers( NiTriBasedGeom *dest ) {
 	NiGeometry::CopyMembers( dest );
 	if ( obbRoot ) {
-		dest->VirtualSlot23( 1 );
+		dest->CreateOBB( 1 );
 	}
 }
 
@@ -761,13 +792,13 @@ void NiTriBasedGeom::ProcessClone( NiObject *clone ) {
 
 /*
 ================
-NiTriBasedGeom::CreateObject
+NiTriBasedGeom::CreateFromStream
 
 The class is abstract: the stream creates nothing for it.
 ================
 */
 // FUNCTION: STBC 0x7F0D50
-void NiTriBasedGeom::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiTriBasedGeom::CreateFromStream( NiStream &stream, NiObject *&object ) {
 }
 
 /*

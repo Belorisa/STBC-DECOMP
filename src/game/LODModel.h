@@ -27,9 +27,10 @@
 
 class NiAVObject;
 class NiImage;
-class OBBModel;
+class NiLODNode;
+class OBBForest;
 class TGStream;
-class VisibleDamage;
+class Damage;
 
 /*
 ================
@@ -45,14 +46,14 @@ class name is invented, and so are the member names unless noted.
 class LODModelPart {
 public:
 							LODModelPart();
-							LODModelPart( char *file_, int unknown4C_, float distance_, float unknown38_, float unknown3C_,
-										  float unknown40_, float unknown44_, char *glowSuffix_, char *unknown0C_,
-										  char *specularSuffix_, char *damageTexture_, char *unknown18_,
-										  char *damageMap_, char *unknown24_, char *damageTextures_,
-										  char *unknown2C_, char *unknown30_ );
+							LODModelPart( char *file_, int obbLeafSize_, float distance_, float surfaceDamageRes_, float voxelCellSize_,
+										  float surfaceScorchLevel_, float surfaceDamageLevel_, char *glowSuffix_, char *specularFilter_,
+										  char *specularSuffix_, char *damageTexture_, char *damageTextureGroup_,
+										  char *damageMap_, char *damageMapGroup_, char *insideTexture_,
+										  char *insideTextureGroup_, char *unknown30_ );
 							~LODModelPart();
 
-	// reads the model file (and the voxel file, when unknown3C is
+	// reads the model file (and the voxel file, when voxelCellSize is
 	// positive) through the model manager, once
 	void					Load();
 	void					LoadIncremental();
@@ -62,65 +63,65 @@ public:
 
 	// Builds the level's model (a clone of the model file's, with its glow
 	// passes, specular maps, a specular and a motion blur pass), its
-	// collision model when 0x4C is positive and its visible damage, making
-	// and saving the voxel file first when there is none. LODModel's
-	// Unknown451AC0 calls it per level with the model's glow names and
-	// images; the float is its last argument. The body (0x450580) waits on
-	// BinaryVoxelizer's steps; the name is a placeholder.
-	void					Unknown450580( NiPointer<NiAVObject> &model, NiPointer<OBBModel> &collisionModel,
-										   VisibleDamage *&damage, float unknown, NiTArray<char *> &glowNames,
+	// collision model when obbLeafSize is positive and its visible damage,
+	// making and saving the voxel file first when there is none.
+	// LODModel::BuildModel calls it per level with the model's glow names
+	// and images; the float is its last argument (name invented, after what
+	// it does).
+	void					BuildModel( NiPointer<NiAVObject> &model, NiPointer<OBBForest> &collisionModel,
+										   Damage *&damage, float unknown, NiTArray<char *> &glowNames,
 										   NiTArray< NiPointer<NiImage> > &glowImages );
 
-	bool					ReadFromStream( TGStream *stream );
-	bool					WriteToStream( TGStream *stream );
+	bool					UnSerialize( TGStream *stream );
+	bool					Serialize( TGStream *stream );
 
 	char *					file;				// 0x00 the model file
 	char *					voxelFile;			// 0x04
 	char *					glowSuffix;			// 0x08 "_glow" in the scripts
-	char *					unknown0C;			// 0x0C
+	char *					specularFilter;		// 0x0C only textures whose file names have it get a specular map (EnableSpecularMaps' filter; name invented)
 	char *					specularSuffix;		// 0x10 "_specular" in the scripts
 	char *					damageTexture;		// 0x14 "data/Textures/Effects/Damage.tga" by default
-	char *					unknown18;			// 0x18
+	char *					damageTextureGroup;	// 0x18 the constructor's alternative to damageTexture, kept and saved but never read (name invented, after insideTextureGroup's place beside insideTexture)
 	char *					unknown1C;			// 0x1C never set
 	char *					damageMap;			// 0x20 "data/Damage1.tga" by default
-	char *					unknown24;			// 0x24
-	char *					damageTextures;		// 0x28 "DamageTextures" by default
-	char *					unknown2C;			// 0x2C
+	char *					damageMapGroup;		// 0x24 the alternative to damageMap, as damageTextureGroup is to damageTexture (name invented)
+	char *					insideTexture;		// 0x28 the image file of the damage's inside texture (Damage::SetInsideTexture; name invented)
+	char *					insideTextureGroup;	// 0x2C without insideTexture, the icon group the inside texture flips through; "DamageTextures" by default (name invented)
 	char *					unknown30;			// 0x30
 	char *					textureSharePath;	// 0x34 the model's (not owned)
-	float					unknown38;			// 0x38
-	float					unknown3C;			// 0x3C positive: the level has a voxel file
-	float					unknown40;			// 0x40
-	float					unknown44;			// 0x44
+	float					surfaceDamageRes;	// 0x38 the damage's Damage::SetSurfaceDamageRes (name invented, after it)
+	float					voxelCellSize;		// 0x3C the voxelizer's cell size (SetCellSize); positive: the level has a voxel file (name invented)
+	float					surfaceScorchLevel;	// 0x40 the damage's Damage::SetSurfaceScorchLevel (name invented, after it)
+	float					surfaceDamageLevel;	// 0x44 the damage's Damage::SetSurfaceDamageLevel (name invented, after it)
 	float					distance;			// 0x48 the level's switch distance
-	int						unknown4C;			// 0x4C
+	int						obbLeafSize;		// 0x4C the collision model's OBBForest leaf size; positive: the level has one (name invented)
 	bool					loaded;				// 0x50
 };
 
 class LODModel {
 public:
 	// LODModelManager::Create's arguments (Create inlines it)
-			LODModel( float unknown04_, int unknown54_, int maxDropLODLevel_, int unknown58_ ) :
-				users( 0 ), unknown04( unknown04_ ), textureSharePath( NULL ), unknown54( unknown54_ ),
-				unknown58( unknown58_ ), maxDropLODLevel( maxDropLODLevel_ ) {}
-	// a model for ReadFromStream to fill (LODModelManager::ReadFromStream
+			LODModel( float modelScale_, int boxTestDepth_, int maxDropLODLevel_, int damageRefreshLevel_ ) :
+				users( 0 ), modelScale( modelScale_ ), textureSharePath( NULL ), boxTestDepth( boxTestDepth_ ),
+				damageRefreshLevel( damageRefreshLevel_ ), maxDropLODLevel( maxDropLODLevel_ ) {}
+	// a model for UnSerialize to fill (LODModelManager::UnSerialize
 	// inlines it)
-			LODModel() : users( 0 ), unknown04( 1.0f ), textureSharePath( NULL ), unknown54( 0 ), unknown58( 0 ),
+			LODModel() : users( 0 ), modelScale( 1.0f ), textureSharePath( NULL ), boxTestDepth( 0 ), damageRefreshLevel( 0 ),
 				maxDropLODLevel( 0 ) {}
 	// The destructor is not inline; the model manager deletes models.
 	~LODModel();
 
 	// Takes a user off the model (name invented; 0x451EE0).
 	void	Unrefer( void );
-	// Adds a user (name invented; Unknown451AC0 calls it).
+	// Adds a user (name invented; BuildModel calls it).
 	void	Refer( void );
 	// Forgets the users (name invented; no caller in retail).
 	void	ClearUsers( void );
 
 	// The model's settings and levels, for LODModelManager's saves; reading
 	// loads the levels (names invented).
-	bool	WriteToStream( TGStream *stream );
-	bool	ReadFromStream( TGStream *stream );
+	bool	Serialize( TGStream *stream );
+	bool	UnSerialize( TGStream *stream );
 
 	int		users;						// 0x00 (invented name)
 
@@ -131,14 +132,18 @@ public:
 
 	// Builds the model's NiLODNode of its levels (past the dropped LOD
 	// level) into model, sizes the collision models and the visible
-	// damages to the levels, and gives the two LOD indices
+	// damages to the levels, and gives the level whose damage is refreshed
+	// with the shown one and the box test depth, which
 	// DamageableObject::SetupModel keeps (0x1B0, 0x1B4). The last argument
-	// is a float, 0 there. Unidentified.
-	void	Unknown451AC0( NiPointer<NiAVObject> &model, NiTArray< NiPointer<OBBModel> > &collisionModels, NiTArray<VisibleDamage *> &damages, int &unknown1B0, int &unknown1B4, float );
+	// is a float, 0 there (name invented, after what it does; the level
+	// parts' BuildModel builds each level). The model is an NiLODNode pointer: its two
+	// callers' unwinds destroy it with a NiPointer destructor of its own (0x596270),
+	// not the NiAVObject pointer's (0x401EA0).
+	void	BuildModel( NiPointer<NiLODNode> &model, NiTArray< NiPointer<OBBForest> > &collisionModels, NiTArray<Damage *> &damages, int &refreshLevel, int &testDepth, float );
 
-	void	AddLOD( char *file, int unknown4C, float distance, float unknown38, float unknown3C, float unknown40,
-					float unknown44, char *glowSuffix, char *unknown0C, char *specularSuffix, char *damageTexture,
-					char *unknown18, char *damageMap, char *unknown24, char *damageTextures, char *unknown2C,
+	void	AddLOD( char *file, int obbLeafSize, float distance, float surfaceDamageRes, float voxelCellSize, float surfaceScorchLevel,
+					float surfaceDamageLevel, char *glowSuffix, char *specularFilter, char *specularSuffix, char *damageTexture,
+					char *damageTextureGroup, char *damageMap, char *damageMapGroup, char *insideTexture, char *insideTextureGroup,
 					char *unknown30 );
 
 	// The levels, the most detailed first (invented names).
@@ -146,13 +151,13 @@ public:
 	LODModelPart *			GetLevel( unsigned int index ) { return parts.GetAt( index ); }
 
 protected:
-	float						unknown04;			// 0x04 Create's float (0.01 by default)
+	float						modelScale;			// 0x04 Create's float (0.01 by default): the NiLODNode's scale, the switch distances divided by it (name invented)
 	char *						textureSharePath;	// 0x08 a heap copy of the path other models' textures are shared from (invented name)
 	NiTArray<char *>			glowNames;			// 0x0C AddGlowPassTexture's names, heap copies (invented name)
 	NiTArray<char *>			glowFiles;			// 0x24 AddGlowPassTexture's image files, heap copies (invented name)
 	NiTArray< NiPointer<NiImage> >	glowImages;		// 0x3C AddGlowPassTexture's images (invented name)
-	int							unknown54;			// 0x54 Create's first int (0 by default)
-	int							unknown58;			// 0x58 Create's third int (10000 by default)
+	int							boxTestDepth;		// 0x54 Create's first int (0 by default; 10000 for asteroids, the dry dock and the starbase): DamageableObject's boxTestDepth (name invented)
+	int							damageRefreshLevel;	// 0x58 Create's third int (10000 by default): DamageableObject's damageRefreshLevel, at most the last level (name invented)
 	int							maxDropLODLevel;	// 0x5C Create's second int: the most levels Load drops (invented name)
 	NiTArray<LODModelPart *>	parts;				// 0x60 the levels (invented name)
 };

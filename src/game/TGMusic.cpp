@@ -6,6 +6,7 @@
 ===============================================================================
 */
 
+#include <iostream>
 #include <string.h>
 #include "TGEventManager.h"
 #include "TGMusicFadeEvent.h"
@@ -18,80 +19,186 @@
 #include "TGTimer.h"
 #include "TGTimerManager.h"
 #include "UtopiaApp.h"
+#include "NiMain.h"
+#include "NiListener.h"
+#include "NiSoundSystem.h"
+#include "NiSource.h"
+
+// The standard streams' initialisers and exit-time destructors (<iostream>).
+// FUNCTION: STBC 0x00715190 _$E32
+// FUNCTION: STBC 0x007151a0 _$E29
+// FUNCTION: STBC 0x007151b0 _$E31
+// FUNCTION: STBC 0x007151c0 _$E30
+// FUNCTION: STBC 0x007151d0 _$E38
+// FUNCTION: STBC 0x007151e0 _$E35
+// FUNCTION: STBC 0x007151f0 _$E37
+// FUNCTION: STBC 0x00715200 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00715210 _$E57
-// FUNCTION: STBC 0x00715220 _$E56
-// FUNCTION: STBC 0x00715230 _$E219
-// FUNCTION: STBC 0x00715240 _$E218
-// FUNCTION: STBC 0x00715250 _$E68
-// FUNCTION: STBC 0x00715260 _$E67
-// FUNCTION: STBC 0x00715270 _$E72
-// FUNCTION: STBC 0x00715280 _$E71
-// FUNCTION: STBC 0x00715290 _$E76
-// FUNCTION: STBC 0x007152a0 _$E75
-// FUNCTION: STBC 0x007152b0 _$E80
-// FUNCTION: STBC 0x007152c0 _$E79
-// FUNCTION: STBC 0x007152d0 _$E197
-// FUNCTION: STBC 0x007152e0 _$E196
+// FUNCTION: STBC 0x00715210 _$E75
+// FUNCTION: STBC 0x00715220 _$E74
+// FUNCTION: STBC 0x00715230 _$E132
+// FUNCTION: STBC 0x00715240 _$E131
+// FUNCTION: STBC 0x00715250 _$E79
+// FUNCTION: STBC 0x00715260 _$E78
+// FUNCTION: STBC 0x00715270 _$E83
+// FUNCTION: STBC 0x00715280 _$E82
+// FUNCTION: STBC 0x00715290 _$E87
+// FUNCTION: STBC 0x007152a0 _$E86
+// FUNCTION: STBC 0x007152b0 _$E91
+// FUNCTION: STBC 0x007152c0 _$E90
+// FUNCTION: STBC 0x007152d0 _$E106
+// FUNCTION: STBC 0x007152e0 _$E105
 // FUNCTION: STBC 0x007152f0 _$E139
 // FUNCTION: STBC 0x00715300 _$E138
 // FUNCTION: STBC 0x00715310 _$E152
 // FUNCTION: STBC 0x00715320 _$E151
-// FUNCTION: STBC 0x00715350 _$E224
-// FUNCTION: STBC 0x00715360 _$E223
-// FUNCTION: STBC 0x00715370 _$E206
-// FUNCTION: STBC 0x00715380 _$E205
-// FUNCTION: STBC 0x00715490 _$E228
-// FUNCTION: STBC 0x007154a0 _$E227
-// FUNCTION: STBC 0x00715590 _$E235
-// FUNCTION: STBC 0x007155a0 _$E234
-// FUNCTION: STBC 0x00715620 _$E97
-// FUNCTION: STBC 0x00715630 _$E96
-// FUNCTION: STBC 0x00715840 _$E102
-// FUNCTION: STBC 0x00715850 _$E101
-// FUNCTION: STBC 0x00715880 _$E107
-// FUNCTION: STBC 0x00715890 _$E106
-// FUNCTION: STBC 0x00715920 _$E116
-// FUNCTION: STBC 0x00715930 _$E115
-// FUNCTION: STBC 0x007159a0 _$E122
-// FUNCTION: STBC 0x007159b0 _$E121
-// FUNCTION: STBC 0x007159c0 _$E127
-// FUNCTION: STBC 0x007159d0 _$E126
-// FUNCTION: STBC 0x007159e0 _$E157
-// FUNCTION: STBC 0x007159f0 _$E156
-// FUNCTION: STBC 0x00715a20 _$E162
-// FUNCTION: STBC 0x00715a30 _$E161
-// FUNCTION: STBC 0x00715a80 _$E167
-// FUNCTION: STBC 0x00715a90 _$E166
-// FUNCTION: STBC 0x00715ac0 _$E132
-// FUNCTION: STBC 0x00715ad0 _$E131
-// FUNCTION: STBC 0x00715b20 _$E172
-// FUNCTION: STBC 0x00715b30 _$E171
-// FUNCTION: STBC 0x00715b40 _$E177
-// FUNCTION: STBC 0x00715b50 _$E176
-// FUNCTION: STBC 0x00715c60 _$E182
-// FUNCTION: STBC 0x00715c70 _$E181
-// FUNCTION: STBC 0x00715ca0 _$E187
-// FUNCTION: STBC 0x00715cb0 _$E186
-// FUNCTION: STBC 0x00715cc0 _$E192
-// FUNCTION: STBC 0x00715cd0 _$E191
-// FUNCTION: STBC 0x00715d20 _$E210
-// FUNCTION: STBC 0x00715d30 _$E209
+// FUNCTION: STBC 0x00715330 _$E111
+// FUNCTION: STBC 0x00715340 _$E110
+// FUNCTION: STBC 0x00715350 _$E235
+// FUNCTION: STBC 0x00715360 _$E234
+// FUNCTION: STBC 0x00715370 _$E115
+// FUNCTION: STBC 0x00715380 _$E114
+// FUNCTION: STBC 0x00715490 _$E239
+// FUNCTION: STBC 0x007154a0 _$E238
+// FUNCTION: STBC 0x00715590 _$E246
+// FUNCTION: STBC 0x007155a0 _$E245
+// FUNCTION: STBC 0x007155e0 _$E273
+// FUNCTION: STBC 0x007155f0 _$E272
+// FUNCTION: STBC 0x00715600 _$E277
+// FUNCTION: STBC 0x00715610 _$E276
+// FUNCTION: STBC 0x00715620 _$E157
+// FUNCTION: STBC 0x00715630 _$E156
+// FUNCTION: STBC 0x00715640 _$E262
+// FUNCTION: STBC 0x00715650 _$E261
+// FUNCTION: STBC 0x00715660 _$E266
+// FUNCTION: STBC 0x00715670 _$E265
+// FUNCTION: STBC 0x00715680 _$E289
+// FUNCTION: STBC 0x00715690 _$E288
+// FUNCTION: STBC 0x007156a0 _$E296
+// FUNCTION: STBC 0x007156b0 _$E295
+// FUNCTION: STBC 0x007156c0 _$E336
+// FUNCTION: STBC 0x007156d0 _$E335
+// FUNCTION: STBC 0x007156e0 _$E342
+// FUNCTION: STBC 0x007156f0 _$E341
+// FUNCTION: STBC 0x00715700 _$E281
+// FUNCTION: STBC 0x00715710 _$E280
+// FUNCTION: STBC 0x00715720 _$E285
+// FUNCTION: STBC 0x00715730 _$E284
+// FUNCTION: STBC 0x00715740 _$E300
+// FUNCTION: STBC 0x00715750 _$E299
+// FUNCTION: STBC 0x00715760 _$E304
+// FUNCTION: STBC 0x00715770 _$E303
+// FUNCTION: STBC 0x00715780 _$E308
+// FUNCTION: STBC 0x00715790 _$E307
+// FUNCTION: STBC 0x007157a0 _$E312
+// FUNCTION: STBC 0x007157b0 _$E311
+// FUNCTION: STBC 0x007157c0 _$E316
+// FUNCTION: STBC 0x007157d0 _$E315
+// FUNCTION: STBC 0x007157e0 _$E320
+// FUNCTION: STBC 0x007157f0 _$E319
+// FUNCTION: STBC 0x00715800 _$E324
+// FUNCTION: STBC 0x00715810 _$E323
+// FUNCTION: STBC 0x00715820 _$E328
+// FUNCTION: STBC 0x00715830 _$E327
+// FUNCTION: STBC 0x00715840 _$E162
+// FUNCTION: STBC 0x00715850 _$E161
+// FUNCTION: STBC 0x00715860 _$E332
+// FUNCTION: STBC 0x00715870 _$E331
+// FUNCTION: STBC 0x00715880 _$E167
+// FUNCTION: STBC 0x00715890 _$E166
+// FUNCTION: STBC 0x007158a0 _$E346
+// FUNCTION: STBC 0x007158b0 _$E345
+// FUNCTION: STBC 0x007158c0 _$E350
+// FUNCTION: STBC 0x007158d0 _$E349
+// FUNCTION: STBC 0x007158e0 _$E354
+// FUNCTION: STBC 0x007158f0 _$E353
+// FUNCTION: STBC 0x00715900 _$E358
+// FUNCTION: STBC 0x00715910 _$E357
+// FUNCTION: STBC 0x00715920 _$E172
+// FUNCTION: STBC 0x00715930 _$E171
+// FUNCTION: STBC 0x00715940 _$E362
+// FUNCTION: STBC 0x00715950 _$E361
+// FUNCTION: STBC 0x00715960 _$E366
+// FUNCTION: STBC 0x00715970 _$E365
+// FUNCTION: STBC 0x00715980 _$E370
+// FUNCTION: STBC 0x00715990 _$E369
+// FUNCTION: STBC 0x007159a0 _$E178
+// FUNCTION: STBC 0x007159b0 _$E177
+// FUNCTION: STBC 0x007159c0 _$E183
+// FUNCTION: STBC 0x007159d0 _$E182
+// FUNCTION: STBC 0x007159e0 _$E193
+// FUNCTION: STBC 0x007159f0 _$E192
+// FUNCTION: STBC 0x00715a00 _$E374
+// FUNCTION: STBC 0x00715a10 _$E373
+// FUNCTION: STBC 0x00715a20 _$E198
+// FUNCTION: STBC 0x00715a30 _$E197
+// FUNCTION: STBC 0x00715a40 _$E378
+// FUNCTION: STBC 0x00715a50 _$E377
+// FUNCTION: STBC 0x00715a60 _$E382
+// FUNCTION: STBC 0x00715a70 _$E381
+// FUNCTION: STBC 0x00715a80 _$E203
+// FUNCTION: STBC 0x00715a90 _$E202
+// FUNCTION: STBC 0x00715aa0 _$E386
+// FUNCTION: STBC 0x00715ab0 _$E385
+// FUNCTION: STBC 0x00715ac0 _$E188
+// FUNCTION: STBC 0x00715ad0 _$E187
+// FUNCTION: STBC 0x00715ae0 _$E390
+// FUNCTION: STBC 0x00715af0 _$E389
+// FUNCTION: STBC 0x00715b00 _$E394
+// FUNCTION: STBC 0x00715b10 _$E393
+// FUNCTION: STBC 0x00715b20 _$E208
+// FUNCTION: STBC 0x00715b30 _$E207
+// FUNCTION: STBC 0x00715b40 _$E213
+// FUNCTION: STBC 0x00715b50 _$E212
+// FUNCTION: STBC 0x00715b60 _$E398
+// FUNCTION: STBC 0x00715b70 _$E397
+// FUNCTION: STBC 0x00715b80 _$E402
+// FUNCTION: STBC 0x00715b90 _$E401
+// FUNCTION: STBC 0x00715ba0 _$E406
+// FUNCTION: STBC 0x00715bb0 _$E405
+// FUNCTION: STBC 0x00715bc0 _$E410
+// FUNCTION: STBC 0x00715bd0 _$E409
+// FUNCTION: STBC 0x00715be0 _$E414
+// FUNCTION: STBC 0x00715bf0 _$E413
+// FUNCTION: STBC 0x00715c00 _$E418
+// FUNCTION: STBC 0x00715c10 _$E417
+// FUNCTION: STBC 0x00715c20 _$E422
+// FUNCTION: STBC 0x00715c30 _$E421
+// FUNCTION: STBC 0x00715c40 _$E426
+// FUNCTION: STBC 0x00715c50 _$E425
+// FUNCTION: STBC 0x00715c60 _$E218
+// FUNCTION: STBC 0x00715c70 _$E217
+// FUNCTION: STBC 0x00715c80 _$E430
+// FUNCTION: STBC 0x00715c90 _$E429
+// FUNCTION: STBC 0x00715ca0 _$E223
+// FUNCTION: STBC 0x00715cb0 _$E222
+// FUNCTION: STBC 0x00715cc0 _$E228
+// FUNCTION: STBC 0x00715cd0 _$E227
+// FUNCTION: STBC 0x00715ce0 _$E434
+// FUNCTION: STBC 0x00715cf0 _$E433
+// FUNCTION: STBC 0x00715d00 _$E439
+// FUNCTION: STBC 0x00715d10 _$E438
+// FUNCTION: STBC 0x00715d20 _$E119
+// FUNCTION: STBC 0x00715d30 _$E118
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x007155b0 _$E458
+// FUNCTION: STBC 0x007155d0 _$E457
 
 // The music player's construction and exit-time destruction.
-// FUNCTION: STBC 0x007136d0 _$E245
-// FUNCTION: STBC 0x007136e0 _$E242
-// FUNCTION: STBC 0x007136f0 _$E244
-// FUNCTION: STBC 0x00713700 _$E243
+// FUNCTION: STBC 0x007136d0 _$E444
+// FUNCTION: STBC 0x007136e0 _$E441
+// FUNCTION: STBC 0x007136f0 _$E443
+// FUNCTION: STBC 0x00713700 _$E442
 // DATA: STBC 0x0099bda0
 TGMusic g_kMusicManager;
 
 // The class handler table's initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00713710 _$E251
-// FUNCTION: STBC 0x00713720 _$E247
-// FUNCTION: STBC 0x00713730 _$E250
-// FUNCTION: STBC 0x00713740 _$E248
+// FUNCTION: STBC 0x00713710 _$E450
+// FUNCTION: STBC 0x00713720 _$E446
+// FUNCTION: STBC 0x00713730 _$E449
+// FUNCTION: STBC 0x00713740 _$E447
 // DATA: STBC 0x0099be88
 TGEventHandlerTable TGMusic::classHandlers;
 
@@ -581,15 +688,15 @@ void TGMusic::HandleFadeEvent( TGEvent *event ) {
 
 /*
 ================
-TGMusic::WriteToStream
+TGMusic::Serialize
 ================
 */
-// FUNCTION: STBC 0x00714b50 ?WriteToStream@TGMusic@@UAE_NPAVTGStream@@@Z
-bool TGMusic::WriteToStream( TGStream *stream ) {
-	if ( !TGEventHandlerObject::WriteToStream( stream ) ) {
+// FUNCTION: STBC 0x00714b50 ?Serialize@TGMusic@@UAE_NPAVTGStream@@@Z
+bool TGMusic::Serialize( TGStream *stream ) {
+	if ( !TGEventHandlerObject::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot11( musicName );
+	stream->WriteAllocatedString( musicName );
 	stream->WriteLong( soundID );
 	stream->WriteFloat( volume );
 	stream->WriteFloat( lastUpdateTime );
@@ -599,7 +706,7 @@ bool TGMusic::WriteToStream( TGStream *stream ) {
 	NiTListIterator fadePos = fades.GetHeadPos();
 	while ( fadePos ) {
 		TGMusicFade *fade = fades.GetNext( fadePos );
-		if ( !fade->WriteToStream( stream ) ) {
+		if ( !fade->Serialize( stream ) ) {
 			return false;
 		}
 	}
@@ -610,8 +717,8 @@ bool TGMusic::WriteToStream( TGStream *stream ) {
 		const char *name;
 		TGMusicPeriod *period;
 		periods.GetNext( periodPos, name, period );
-		stream->VirtualSlot11( (char *)name );
-		if ( !period->WriteToStream( stream ) ) {
+		stream->WriteAllocatedString( (char *)name );
+		if ( !period->Serialize( stream ) ) {
 			return false;
 		}
 	}
@@ -623,8 +730,8 @@ bool TGMusic::WriteToStream( TGStream *stream ) {
 	}
 
 	stream->WriteBool( fanfarePlaying );
-	stream->VirtualSlot11( fanfareName );
-	stream->VirtualSlot11( resumeName );
+	stream->WriteAllocatedString( fanfareName );
+	stream->WriteAllocatedString( resumeName );
 	stream->WriteBool( resumeLooping );
 	stream->WriteFloat( resumePosition );
 	return true;
@@ -632,17 +739,17 @@ bool TGMusic::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGMusic::ReadFromStream
+TGMusic::UnSerialize
 ================
 */
-// FUNCTION: STBC 0x00714ce0 ?ReadFromStream@TGMusic@@UAE_NPAVTGStream@@@Z
-bool TGMusic::ReadFromStream( TGStream *stream ) {
+// FUNCTION: STBC 0x00714ce0 ?UnSerialize@TGMusic@@UAE_NPAVTGStream@@@Z
+bool TGMusic::UnSerialize( TGStream *stream ) {
 	int i;
 
-	if ( !TGEventHandlerObject::ReadFromStream( stream ) ) {
+	if ( !TGEventHandlerObject::UnSerialize( stream ) ) {
 		return false;
 	}
-	musicName = stream->VirtualSlot10( -1 );
+	musicName = stream->ReadAllocatedString( -1 );
 	soundID = stream->ReadLong();
 	volume = stream->ReadFloat();
 	lastUpdateTime = stream->ReadFloat();
@@ -650,16 +757,16 @@ bool TGMusic::ReadFromStream( TGStream *stream ) {
 
 	for ( i = stream->ReadInt() - 1; i >= 0; i-- ) {
 		TGMusicFade *fade = new TGMusicFade;
-		if ( !fade->ReadFromStream( stream ) ) {
+		if ( !fade->UnSerialize( stream ) ) {
 			return false;
 		}
 		fades.AddTail( fade );
 	}
 
 	for ( i = stream->ReadInt() - 1; i >= 0; i-- ) {
-		char *name = stream->VirtualSlot10( -1 );
+		char *name = stream->ReadAllocatedString( -1 );
 		TGMusicPeriod *period = new TGMusicPeriod;
-		if ( !period->ReadFromStream( stream ) ) {
+		if ( !period->UnSerialize( stream ) ) {
 			return false;
 		}
 		periods.SetAt( name, period );
@@ -671,8 +778,8 @@ bool TGMusic::ReadFromStream( TGStream *stream ) {
 	}
 
 	fanfarePlaying = stream->ReadBool();
-	fanfareName = stream->VirtualSlot10( -1 );
-	resumeName = stream->VirtualSlot10( -1 );
+	fanfareName = stream->ReadAllocatedString( -1 );
+	resumeName = stream->ReadAllocatedString( -1 );
 	resumeLooping = stream->ReadBool();
 	resumePosition = stream->ReadFloat();
 	return true;
@@ -680,11 +787,11 @@ bool TGMusic::ReadFromStream( TGStream *stream ) {
 
 /*
 ================
-TGMusicFade::WriteToStream
+TGMusicFade::Serialize
 ================
 */
-// FUNCTION: STBC 0x00714f50 ?WriteToStream@TGMusicFade@@QAE_NPAVTGStream@@@Z
-bool TGMusicFade::WriteToStream( TGStream *stream ) {
+// FUNCTION: STBC 0x00714f50 ?Serialize@TGMusicFade@@QAE_NPAVTGStream@@@Z
+bool TGMusicFade::Serialize( TGStream *stream ) {
 	stream->WriteLong( soundID );
 	stream->WriteFloat( duration );
 	stream->WriteFloat( timeLeft );
@@ -695,11 +802,11 @@ bool TGMusicFade::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGMusicFade::ReadFromStream
+TGMusicFade::UnSerialize
 ================
 */
-// FUNCTION: STBC 0x00714fa0 ?ReadFromStream@TGMusicFade@@QAE_NPAVTGStream@@@Z
-bool TGMusicFade::ReadFromStream( TGStream *stream ) {
+// FUNCTION: STBC 0x00714fa0 ?UnSerialize@TGMusicFade@@QAE_NPAVTGStream@@@Z
+bool TGMusicFade::UnSerialize( TGStream *stream ) {
 	soundID = stream->ReadLong();
 	duration = stream->ReadFloat();
 	timeLeft = stream->ReadFloat();
@@ -710,22 +817,22 @@ bool TGMusicFade::ReadFromStream( TGStream *stream ) {
 
 /*
 ================
-TGMusicPeriod::WriteToStream
+TGMusicPeriod::Serialize
 ================
 */
-// FUNCTION: STBC 0x00714fe0 ?WriteToStream@TGMusicPeriod@@QAE_NPAVTGStream@@@Z
-bool TGMusicPeriod::WriteToStream( TGStream *stream ) {
+// FUNCTION: STBC 0x00714fe0 ?Serialize@TGMusicPeriod@@QAE_NPAVTGStream@@@Z
+bool TGMusicPeriod::Serialize( TGStream *stream ) {
 	stream->WriteFloat( period );
 	return true;
 }
 
 /*
 ================
-TGMusicPeriod::ReadFromStream
+TGMusicPeriod::UnSerialize
 ================
 */
-// FUNCTION: STBC 0x00715000 ?ReadFromStream@TGMusicPeriod@@QAE_NPAVTGStream@@@Z
-bool TGMusicPeriod::ReadFromStream( TGStream *stream ) {
+// FUNCTION: STBC 0x00715000 ?UnSerialize@TGMusicPeriod@@QAE_NPAVTGStream@@@Z
+bool TGMusicPeriod::UnSerialize( TGStream *stream ) {
 	period = stream->ReadFloat();
 	return true;
 }
@@ -782,4 +889,3 @@ void TGMusic::ClearFanfare( void ) {
 	resumePosition = 0.0f;
 	resumeLooping = true;
 }
-

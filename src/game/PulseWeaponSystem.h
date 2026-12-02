@@ -22,7 +22,7 @@
 class TGObject;
 
 // The type PulseWeaponSystem::Cast (0x577380) checks.
-#define PULSEWEAPONSYSTEM_TYPE		0x8020
+#define CT_PULSE_WEAPON_SYSTEM		0x8020
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class PulseWeaponSystem : public WeaponSystem {
@@ -43,7 +43,7 @@ public:
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
 	// ShipSubsystem
-	virtual void	VirtualSlot27( TGStream *stream );
+	virtual void	ReadNetState( TGStream *stream );
 
 	static PulseWeaponSystem *	Create( void ) { return new PulseWeaponSystem; }
 	static PulseWeaponSystem *	Cast( TGObject * );
@@ -58,7 +58,7 @@ PulseWeaponSystem::IsTypeOf
 */
 // FUNCTION: STBC 0x005773e0
 inline bool PulseWeaponSystem::IsTypeOf( int type ) {
-	if ( type == PULSEWEAPONSYSTEM_TYPE ) {
+	if ( type == CT_PULSE_WEAPON_SYSTEM ) {
 		return true;
 	}
 	return WeaponSystem::IsTypeOf( type );

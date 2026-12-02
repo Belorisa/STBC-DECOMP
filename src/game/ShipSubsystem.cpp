@@ -31,8 +31,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0056dca0 _$E478
-// FUNCTION: STBC 0x0056dcc0 _$E477
+// FUNCTION: STBC 0x0056dca0 _$E479
+// FUNCTION: STBC 0x0056dcc0 _$E478
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0056b820 _$E32
@@ -51,10 +51,10 @@
 // FUNCTION: STBC 0x0056b8d0 _$E466
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0056c030 _$E72
-// FUNCTION: STBC 0x0056c040 _$E71
-// FUNCTION: STBC 0x0056c110 _$E278
-// FUNCTION: STBC 0x0056c120 _$E277
+// FUNCTION: STBC 0x0056c030 _$E79
+// FUNCTION: STBC 0x0056c040 _$E78
+// FUNCTION: STBC 0x0056c110 _$E181
+// FUNCTION: STBC 0x0056c120 _$E180
 // FUNCTION: STBC 0x0056d420 _$E83
 // FUNCTION: STBC 0x0056d430 _$E82
 // FUNCTION: STBC 0x0056d440 _$E87
@@ -63,18 +63,18 @@
 // FUNCTION: STBC 0x0056d470 _$E90
 // FUNCTION: STBC 0x0056d480 _$E95
 // FUNCTION: STBC 0x0056d490 _$E94
-// FUNCTION: STBC 0x0056d4a0 _$E212
-// FUNCTION: STBC 0x0056d4b0 _$E211
-// FUNCTION: STBC 0x0056d4c0 _$E154
-// FUNCTION: STBC 0x0056d4d0 _$E153
-// FUNCTION: STBC 0x0056d4e0 _$E167
-// FUNCTION: STBC 0x0056d4f0 _$E166
-// FUNCTION: STBC 0x0056d500 _$E217
-// FUNCTION: STBC 0x0056d510 _$E216
+// FUNCTION: STBC 0x0056d4a0 _$E110
+// FUNCTION: STBC 0x0056d4b0 _$E109
+// FUNCTION: STBC 0x0056d4c0 _$E188
+// FUNCTION: STBC 0x0056d4d0 _$E187
+// FUNCTION: STBC 0x0056d4e0 _$E201
+// FUNCTION: STBC 0x0056d4f0 _$E200
+// FUNCTION: STBC 0x0056d500 _$E115
+// FUNCTION: STBC 0x0056d510 _$E114
 // FUNCTION: STBC 0x0056d520 _$E283
 // FUNCTION: STBC 0x0056d530 _$E282
-// FUNCTION: STBC 0x0056d540 _$E221
-// FUNCTION: STBC 0x0056d550 _$E220
+// FUNCTION: STBC 0x0056d540 _$E119
+// FUNCTION: STBC 0x0056d550 _$E118
 // FUNCTION: STBC 0x0056d560 _$E287
 // FUNCTION: STBC 0x0056d570 _$E286
 // FUNCTION: STBC 0x0056d580 _$E294
@@ -83,20 +83,20 @@
 // FUNCTION: STBC 0x0056d5b0 _$E313
 // FUNCTION: STBC 0x0056d5c0 _$E318
 // FUNCTION: STBC 0x0056d5d0 _$E317
-// FUNCTION: STBC 0x0056d5e0 _$E112
-// FUNCTION: STBC 0x0056d5f0 _$E111
-// FUNCTION: STBC 0x0056d600 _$E240
-// FUNCTION: STBC 0x0056d610 _$E239
-// FUNCTION: STBC 0x0056d620 _$E247
-// FUNCTION: STBC 0x0056d630 _$E246
-// FUNCTION: STBC 0x0056d640 _$E251
-// FUNCTION: STBC 0x0056d650 _$E250
-// FUNCTION: STBC 0x0056d660 _$E255
-// FUNCTION: STBC 0x0056d670 _$E254
-// FUNCTION: STBC 0x0056d680 _$E259
-// FUNCTION: STBC 0x0056d690 _$E258
-// FUNCTION: STBC 0x0056d6a0 _$E265
-// FUNCTION: STBC 0x0056d6b0 _$E264
+// FUNCTION: STBC 0x0056d5e0 _$E206
+// FUNCTION: STBC 0x0056d5f0 _$E205
+// FUNCTION: STBC 0x0056d600 _$E143
+// FUNCTION: STBC 0x0056d610 _$E142
+// FUNCTION: STBC 0x0056d620 _$E147
+// FUNCTION: STBC 0x0056d630 _$E146
+// FUNCTION: STBC 0x0056d640 _$E151
+// FUNCTION: STBC 0x0056d650 _$E150
+// FUNCTION: STBC 0x0056d660 _$E158
+// FUNCTION: STBC 0x0056d670 _$E157
+// FUNCTION: STBC 0x0056d680 _$E162
+// FUNCTION: STBC 0x0056d690 _$E161
+// FUNCTION: STBC 0x0056d6a0 _$E168
+// FUNCTION: STBC 0x0056d6b0 _$E167
 // FUNCTION: STBC 0x0056d6c0 _$E322
 // FUNCTION: STBC 0x0056d6d0 _$E321
 // FUNCTION: STBC 0x0056d6e0 _$E326
@@ -117,12 +117,12 @@
 // FUNCTION: STBC 0x0056d7d0 _$E353
 // FUNCTION: STBC 0x0056d7e0 _$E358
 // FUNCTION: STBC 0x0056d7f0 _$E357
-// FUNCTION: STBC 0x0056d800 _$E117
-// FUNCTION: STBC 0x0056d810 _$E116
+// FUNCTION: STBC 0x0056d800 _$E211
+// FUNCTION: STBC 0x0056d810 _$E210
 // FUNCTION: STBC 0x0056d820 _$E362
 // FUNCTION: STBC 0x0056d830 _$E361
-// FUNCTION: STBC 0x0056d840 _$E122
-// FUNCTION: STBC 0x0056d850 _$E121
+// FUNCTION: STBC 0x0056d840 _$E216
+// FUNCTION: STBC 0x0056d850 _$E215
 // FUNCTION: STBC 0x0056d860 _$E366
 // FUNCTION: STBC 0x0056d870 _$E365
 // FUNCTION: STBC 0x0056d880 _$E370
@@ -131,42 +131,42 @@
 // FUNCTION: STBC 0x0056d8b0 _$E373
 // FUNCTION: STBC 0x0056d8c0 _$E378
 // FUNCTION: STBC 0x0056d8d0 _$E377
-// FUNCTION: STBC 0x0056d8e0 _$E131
-// FUNCTION: STBC 0x0056d8f0 _$E130
+// FUNCTION: STBC 0x0056d8e0 _$E221
+// FUNCTION: STBC 0x0056d8f0 _$E220
 // FUNCTION: STBC 0x0056d900 _$E382
 // FUNCTION: STBC 0x0056d910 _$E381
 // FUNCTION: STBC 0x0056d920 _$E386
 // FUNCTION: STBC 0x0056d930 _$E385
 // FUNCTION: STBC 0x0056d940 _$E390
 // FUNCTION: STBC 0x0056d950 _$E389
-// FUNCTION: STBC 0x0056d960 _$E137
-// FUNCTION: STBC 0x0056d970 _$E136
-// FUNCTION: STBC 0x0056d980 _$E142
-// FUNCTION: STBC 0x0056d990 _$E141
-// FUNCTION: STBC 0x0056d9a0 _$E172
-// FUNCTION: STBC 0x0056d9b0 _$E171
+// FUNCTION: STBC 0x0056d960 _$E227
+// FUNCTION: STBC 0x0056d970 _$E226
+// FUNCTION: STBC 0x0056d980 _$E232
+// FUNCTION: STBC 0x0056d990 _$E231
+// FUNCTION: STBC 0x0056d9a0 _$E242
+// FUNCTION: STBC 0x0056d9b0 _$E241
 // FUNCTION: STBC 0x0056d9c0 _$E394
 // FUNCTION: STBC 0x0056d9d0 _$E393
-// FUNCTION: STBC 0x0056d9e0 _$E177
-// FUNCTION: STBC 0x0056d9f0 _$E176
+// FUNCTION: STBC 0x0056d9e0 _$E247
+// FUNCTION: STBC 0x0056d9f0 _$E246
 // FUNCTION: STBC 0x0056da00 _$E398
 // FUNCTION: STBC 0x0056da10 _$E397
 // FUNCTION: STBC 0x0056da20 _$E402
 // FUNCTION: STBC 0x0056da30 _$E401
-// FUNCTION: STBC 0x0056da40 _$E182
-// FUNCTION: STBC 0x0056da50 _$E181
+// FUNCTION: STBC 0x0056da40 _$E252
+// FUNCTION: STBC 0x0056da50 _$E251
 // FUNCTION: STBC 0x0056da60 _$E406
 // FUNCTION: STBC 0x0056da70 _$E405
-// FUNCTION: STBC 0x0056da80 _$E147
-// FUNCTION: STBC 0x0056da90 _$E146
+// FUNCTION: STBC 0x0056da80 _$E237
+// FUNCTION: STBC 0x0056da90 _$E236
 // FUNCTION: STBC 0x0056daa0 _$E410
 // FUNCTION: STBC 0x0056dab0 _$E409
 // FUNCTION: STBC 0x0056dac0 _$E414
 // FUNCTION: STBC 0x0056dad0 _$E413
-// FUNCTION: STBC 0x0056dae0 _$E187
-// FUNCTION: STBC 0x0056daf0 _$E186
-// FUNCTION: STBC 0x0056db00 _$E192
-// FUNCTION: STBC 0x0056db10 _$E191
+// FUNCTION: STBC 0x0056dae0 _$E257
+// FUNCTION: STBC 0x0056daf0 _$E256
+// FUNCTION: STBC 0x0056db00 _$E262
+// FUNCTION: STBC 0x0056db10 _$E261
 // FUNCTION: STBC 0x0056db20 _$E418
 // FUNCTION: STBC 0x0056db30 _$E417
 // FUNCTION: STBC 0x0056db40 _$E422
@@ -183,14 +183,14 @@
 // FUNCTION: STBC 0x0056dbf0 _$E441
 // FUNCTION: STBC 0x0056dc00 _$E446
 // FUNCTION: STBC 0x0056dc10 _$E445
-// FUNCTION: STBC 0x0056dc20 _$E197
-// FUNCTION: STBC 0x0056dc30 _$E196
+// FUNCTION: STBC 0x0056dc20 _$E267
+// FUNCTION: STBC 0x0056dc30 _$E266
 // FUNCTION: STBC 0x0056dc40 _$E450
 // FUNCTION: STBC 0x0056dc50 _$E449
-// FUNCTION: STBC 0x0056dc60 _$E202
-// FUNCTION: STBC 0x0056dc70 _$E201
-// FUNCTION: STBC 0x0056dc80 _$E207
-// FUNCTION: STBC 0x0056dc90 _$E206
+// FUNCTION: STBC 0x0056dc60 _$E272
+// FUNCTION: STBC 0x0056dc70 _$E271
+// FUNCTION: STBC 0x0056dc80 _$E277
+// FUNCTION: STBC 0x0056dc90 _$E276
 // FUNCTION: STBC 0x0056dcd0 _$E454
 // FUNCTION: STBC 0x0056dce0 _$E453
 // FUNCTION: STBC 0x0056dcf0 _$E459
@@ -213,7 +213,7 @@ The object as a ShipSubsystem; NULL when it is none.
 */
 // FUNCTION: STBC 0x0056b8f0
 ShipSubsystem *ShipSubsystem::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( SHIPSUBSYSTEM_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_SHIP_SUBSYSTEM ) ) {
 		return (ShipSubsystem *)object;
 	}
 	return NULL;
@@ -271,9 +271,9 @@ In multiplayer a subsystem created without an ID takes the next client ID.
 */
 // FUNCTION: STBC 0x0056b970
 ShipSubsystem::ShipSubsystem( long id ) : TGEventHandlerObject( id ) {
-	unknown28 = 0xFFFF;
-	unknown2A = 0xFFFF;
-	unknown2C = 0xFFFF;
+	damageCellX = 0xFFFF;
+	damageCellY = 0xFFFF;
+	damageCellZ = 0xFFFF;
 	condition = 1.0f;
 	conditionPercentage = 1.0f;
 	combinedConditionPercentage = 1.0f;
@@ -283,8 +283,8 @@ ShipSubsystem::ShipSubsystem( long id ) : TGEventHandlerObject( id ) {
 	name = NULL;
 	invincible = false;
 	disabled = false;
-	unknown48 = rand() * UPDATE_INTERVAL * ( 1.0f / RAND_MAX );
-	unknown84 = 0.0f;
+	timeSinceUpdate = rand() * UPDATE_INTERVAL * ( 1.0f / RAND_MAX );
+	lastStateTime = 0.0f;
 	numChildSubsystems = 0;
 	childSubsystems = NULL;
 	parentSubsystem = NULL;
@@ -311,7 +311,7 @@ ShipSubsystem::GetObjType
 */
 // FUNCTION: STBC 0x0056bad0
 int ShipSubsystem::GetObjType( void ) {
-	return SHIPSUBSYSTEM_TYPE;
+	return CT_SHIP_SUBSYSTEM;
 }
 
 /*
@@ -554,7 +554,7 @@ char *ShipSubsystem::GetName( void ) {
 		name = NULL;
 	}
 	if ( property != NULL ) {
-		name = property->GetName().Unknown6F56F0();
+		name = property->GetName().GetCString();
 	}
 	return name;
 }
@@ -572,7 +572,7 @@ TGString ShipSubsystem::GetDisplayName( void ) {
 	TGString displayName;
 	if ( database != NULL ) {
 		if ( database->HasString( GetName() ) ) {
-			displayName.Unknown6F4D90( database->GetString( GetName() ) );
+			displayName.Assign( database->GetString( GetName() ) );
 		} else {
 			displayName.AssignC( GetName() );
 		}
@@ -666,7 +666,7 @@ bool ShipSubsystem::IsHittableFromLocation( TGPoint3 *location ) {
 		NiPoint3 worldLocation = GetWorldLocation();
 		NiPoint3 hitPoint;
 		NiPoint3 hitNormal;
-		if ( ship->VirtualSlot80( location, &worldLocation, &hitPoint, &hitNormal, 1 ) ) {
+		if ( ship->TestLineHit( location, &worldLocation, &hitPoint, &hitNormal, 1 ) ) {
 			NiPoint3 offset = hitPoint - worldLocation;
 			float radius = GetRadius();
 			if ( offset.SqrLength() < radius * radius ) {
@@ -922,8 +922,8 @@ station's subsystem that is not a weapon.
 void ShipSubsystem::UpdateDamagePoint( void ) {
 	ShipClass *ship = parentShip;
 	ShipProperty *shipProperty = ship->GetShipProperty();
-	if ( ship->Unknown595440( &GetPosition() ) == true
-		|| ( shipProperty != NULL && shipProperty->GetGenus() == GENUS_STATION && !IsTypeOf( WEAPON_TYPE ) ) ) {
+	if ( ship->IsPointInsideModel( &GetPosition() ) == true
+		|| ( shipProperty != NULL && shipProperty->GetGenus() == GENUS_STATION && !IsTypeOf( CT_WEAPON ) ) ) {
 		damagePoint = GetPosition();
 		return;
 	}
@@ -953,7 +953,7 @@ void ShipSubsystem::UpdateDamagePoint( void ) {
 		rayDirection *= -10.0f;
 		rayDirection += position;
 		NiPoint3 worldEnd = TGModelUtils::LocalToWorldPoint( ship->GetNode(), rayDirection );
-		if ( !ship->VirtualSlot63( &worldPosition, worldEnd, &pick ) ) {
+		if ( !ship->PickRay( &worldPosition, worldEnd, &pick ) ) {
 			break;
 		}
 
@@ -983,7 +983,7 @@ void ShipSubsystem::UpdateDamagePoint( void ) {
 
 /*
 ================
-ShipSubsystem::WriteToStream
+ShipSubsystem::Serialize
 
 The name, the property's ID, the children (each writing itself), the
 parent subsystem's ID, the condition figures, the ship's ID, the two
@@ -991,26 +991,26 @@ watchers, the flags, the range check IDs and damagePoint.
 ================
 */
 // FUNCTION: STBC 0x0056ceb0
-bool ShipSubsystem::WriteToStream( TGStream *stream ) {
-	if ( !TGEventHandlerObject::WriteToStream( stream ) ) {
+bool ShipSubsystem::Serialize( TGStream *stream ) {
+	if ( !TGEventHandlerObject::Serialize( stream ) ) {
 		return false;
 	}
 
-	stream->VirtualSlot11( name );
+	stream->WriteAllocatedString( name );
 	stream->WriteID( GetSavedID( property ) );
 	stream->WriteLong( numChildSubsystems );
 	for ( int i = 0; i < numChildSubsystems; i++ ) {
-		childSubsystems[i]->WriteToStream( stream );
+		childSubsystems[i]->Serialize( stream );
 	}
 	stream->WriteID( GetSavedID( parentSubsystem ) );
 	stream->WriteFloat( condition );
 	stream->WriteFloat( conditionPercentage );
 	stream->WriteFloat( combinedConditionPercentage );
 	stream->WriteFloat( lastUpdateLength );
-	stream->WriteFloat( unknown48 );
+	stream->WriteFloat( timeSinceUpdate );
 	stream->WriteID( GetSavedID( parentShip ) );
-	conditionWatcher.WriteToStream( stream );
-	combinedPercentageWatcher.WriteToStream( stream );
+	conditionWatcher.Serialize( stream );
+	combinedPercentageWatcher.Serialize( stream );
 	stream->WriteBool( invincible );
 	stream->WriteBool( disabled );
 	stream->WriteID( disabledCheck );
@@ -1026,19 +1026,19 @@ bool ShipSubsystem::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-ShipSubsystem::ReadFromStream
+ShipSubsystem::UnSerialize
 
-Reads what WriteToStream writes; the children are loaded whole, the
+Reads what Serialize writes; the children are loaded whole, the
 other objects are held as their IDs until PostFixUp.
 ================
 */
 // FUNCTION: STBC 0x0056d010
-bool ShipSubsystem::ReadFromStream( TGStream *stream ) {
-	if ( !TGEventHandlerObject::ReadFromStream( stream ) ) {
+bool ShipSubsystem::UnSerialize( TGStream *stream ) {
+	if ( !TGEventHandlerObject::UnSerialize( stream ) ) {
 		return false;
 	}
 
-	name = stream->VirtualSlot10( -1 );
+	name = stream->ReadAllocatedString( -1 );
 	property = (SubsystemProperty *)stream->ReadID();
 	int numChildren = stream->ReadLong();
 	childSubsystems = new ShipSubsystem *[numChildren];
@@ -1055,11 +1055,11 @@ bool ShipSubsystem::ReadFromStream( TGStream *stream ) {
 	conditionPercentage = stream->ReadFloat();
 	combinedConditionPercentage = stream->ReadFloat();
 	lastUpdateLength = stream->ReadFloat();
-	unknown48 = stream->ReadFloat();
+	timeSinceUpdate = stream->ReadFloat();
 	parentShip = (ShipClass *)stream->ReadID();
-	conditionWatcher.ReadFromStream( stream );
+	conditionWatcher.UnSerialize( stream );
 	conditionWatcher.SetVariable( &conditionPercentage );
-	combinedPercentageWatcher.ReadFromStream( stream );
+	combinedPercentageWatcher.UnSerialize( stream );
 	combinedPercentageWatcher.SetVariable( &combinedConditionPercentage );
 	invincible = stream->ReadBool();
 	disabled = stream->ReadBool();
@@ -1109,7 +1109,7 @@ bool ShipSubsystem::FixUpPointers( void ) {
 ================
 ShipSubsystem::PostFixUp
 
-Turns the IDs ReadFromStream read back into objects.
+Turns the IDs UnSerialize read back into objects.
 ================
 */
 // FUNCTION: STBC 0x0056d1f0
@@ -1124,14 +1124,14 @@ void ShipSubsystem::PostFixUp( void ) {
 
 /*
 ================
-ShipSubsystem::VirtualSlot26
+ShipSubsystem::WriteNetState
 
 Writes the subsystem's condition as a fraction of its maximum, in 255ths,
 then the children's.
 ================
 */
 // FUNCTION: STBC 0x0056d250
-void ShipSubsystem::VirtualSlot26( TGStream *stream ) {
+void ShipSubsystem::WriteNetState( TGStream *stream ) {
 	float maxCondition = GetMaxCondition();
 	stream->WriteChar( (char)( condition / maxCondition * 255.0f ) );
 
@@ -1139,7 +1139,7 @@ void ShipSubsystem::VirtualSlot26( TGStream *stream ) {
 	for ( int i = 0; i < numChildren; i++ ) {
 		ShipSubsystem *child = GetChildSubsystem( i );
 		if ( child != NULL ) {
-			child->VirtualSlot26( stream );
+			child->WriteNetState( stream );
 		}
 	}
 	stream->GetPos();
@@ -1147,13 +1147,13 @@ void ShipSubsystem::VirtualSlot26( TGStream *stream ) {
 
 /*
 ================
-ShipSubsystem::VirtualSlot27
+ShipSubsystem::ReadNetState
 
-Reads what VirtualSlot26 writes.
+Reads what WriteNetState writes.
 ================
 */
 // FUNCTION: STBC 0x0056d2b0
-void ShipSubsystem::VirtualSlot27( TGStream *stream ) {
+void ShipSubsystem::ReadNetState( TGStream *stream ) {
 	unsigned char value = stream->ReadChar();
 	condition = GetMaxCondition() * ( value * ( 1.0f / 255.0f ) );
 
@@ -1161,7 +1161,7 @@ void ShipSubsystem::VirtualSlot27( TGStream *stream ) {
 	for ( int i = 0; i < numChildren; i++ ) {
 		ShipSubsystem *child = GetChildSubsystem( i );
 		if ( child != NULL ) {
-			child->VirtualSlot27( stream );
+			child->ReadNetState( stream );
 		}
 	}
 	stream->GetPos();
@@ -1169,13 +1169,13 @@ void ShipSubsystem::VirtualSlot27( TGStream *stream ) {
 
 /*
 ================
-ShipSubsystem::VirtualSlot28
+ShipSubsystem::WriteUpdateState
 
-Writes the condition as VirtualSlot26 does, then the children's.
+Writes the condition as WriteNetState does, then the children's.
 ================
 */
 // FUNCTION: STBC 0x0056d320
-void ShipSubsystem::VirtualSlot28( TGStream *stream, bool flag ) {
+void ShipSubsystem::WriteUpdateState( TGStream *stream, bool playersShip ) {
 	float maxCondition = GetMaxCondition();
 	stream->WriteChar( (char)( condition / maxCondition * 255.0f ) );
 
@@ -1183,7 +1183,7 @@ void ShipSubsystem::VirtualSlot28( TGStream *stream, bool flag ) {
 	for ( int i = 0; i < numChildren; i++ ) {
 		ShipSubsystem *child = GetChildSubsystem( i );
 		if ( child != NULL ) {
-			child->VirtualSlot28( stream, flag );
+			child->WriteUpdateState( stream, playersShip );
 		}
 	}
 	stream->GetPos();
@@ -1191,25 +1191,25 @@ void ShipSubsystem::VirtualSlot28( TGStream *stream, bool flag ) {
 
 /*
 ================
-ShipSubsystem::VirtualSlot29
+ShipSubsystem::ReadUpdateState
 
-Reads what VirtualSlot28 writes; the condition is taken only when the
+Reads what WriteUpdateState writes; the condition is taken only when the
 state is newer than the last one taken.
 ================
 */
 // FUNCTION: STBC 0x0056d390
-void ShipSubsystem::VirtualSlot29( TGStream *stream, float time ) {
+void ShipSubsystem::ReadUpdateState( TGStream *stream, float time ) {
 	unsigned char value = stream->ReadChar();
-	if ( time > unknown84 ) {
+	if ( time > lastStateTime ) {
 		condition = GetMaxCondition() * ( value * ( 1.0f / 255.0f ) );
-		unknown84 = time;
+		lastStateTime = time;
 	}
 
 	int numChildren = numChildSubsystems;
 	for ( int i = 0; i < numChildren; i++ ) {
 		ShipSubsystem *child = GetChildSubsystem( i );
 		if ( child != NULL ) {
-			child->VirtualSlot29( stream, time );
+			child->ReadUpdateState( stream, time );
 		}
 	}
 	stream->GetPos();

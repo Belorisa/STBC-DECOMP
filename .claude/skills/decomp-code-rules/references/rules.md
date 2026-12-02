@@ -719,7 +719,9 @@ None of these may remain in a matched function:
 - padding fields or members;
 - arbitrary blocks, or statements that exist only to steer the compiler.
 
-A permuter result is a clue to the original source, never source to copy. Section F lists fakematch patterns and
+A permuter result is a clue to the original source. Where a project allows permuters, a result is kept only
+when it passes the [match] rules and the reader test like any hand-written spelling; one that doesn't is
+`MATCH-PENDING`, whatever produced it. Section F lists fakematch patterns and
 their human counterparts.
 
 Code the binary contains is not fake, however odd it is. Duplicated statements, dead stores and bugs that the
@@ -881,11 +883,11 @@ blocks a match only where its row here fires. Each row is narrow enough not to f
 
 | rule | how the checker tests it |
 |---|---|
-| R1 | the same type name defined in two files with different bodies; a struct whose fields copy a prefix of another struct's fields **and** that is accessed through a cast to or from that struct; a `class`/`struct` keyword mismatch |
-| R2 | an `extern` of a global outside its header, unless the profile relaxes this; one global declared with different types |
-| R4 | a constant offset added to a `(char *)` / `(BYTE *)` cast, followed by a dereference cast; `this` used in such arithmetic; offset macros outside `offsetof` field tables |
-| R13 | a declared virtual with no matching slot in the binary's vtable (the project's vtable data drives this); virtuals named `pad`/`dummy` |
-| R17 | `volatile` on locals, or on members and globals without a `// volatile: <evidence>` note; locals unused in every `#if` branch, unless marked R36; statements marked as probes; empty `if`/`else` blocks and bare `;` statements (empty loop bodies, `case X: ;` and `label: ;` are allowed); `do { } while ( 0 )` outside a macro; self-assignment; the token-bounded literals `+ 0` and `* 1`; padding members (`pad\d*`, `_pad`) not named by the SDK or file format |
+| R1 | the same type name defined in two files with different bodies. Review only (no checker row yet): a struct whose fields copy a prefix of another struct's fields **and** that is accessed through a cast to or from that struct; a `class`/`struct` keyword mismatch |
+| R2 | an `extern` declaration inside a function body, unless the profile relaxes this; listed per file: a global declared `extern` at file scope in a source file. Review only: one global declared with different types |
+| R4 | a constant offset added to a `(char *)` / `(BYTE *)` cast; `this` used in such arithmetic; a constant index on a parenthesised pointer cast (`((float *)p)[5]`). Review only: offset macros outside `offsetof` field tables |
+| R13 | a class whose compiled vtable has another slot count than the binary's (the project's vtable data drives this; simple class names only: template, nested and multiple-inheritance vtables are review only); listed per file: virtuals named `pad`/`dummy` |
+| R17 | `volatile` without a `// volatile: <evidence>` note that says what the evidence is (in a function; listed per file for a header's members and globals); plain-typed locals (numbers, pointers, arrays of them, each declarator of a list) never named again, in the function or a macro of its file, unless initialised by a call; statements marked as probes; empty `if`/`else` blocks on one line or several (an empty branch followed by `else` is control flow) and bare `;` statements (empty loop bodies, `case X: ;` and `label: ;` are allowed); `do { } while ( 0 )` outside a macro; self-assignment; the token-bounded literals `+ 0`, `* 1`, `- 0`, `\| 0`, `<< 0`, `>> 0` and `/ 1`; `(void)name;`; `if ( 0 )` / `if ( 1 )`; listed per file: padding members (`pad\d*`, `_pad`, `dummy`) not named by the SDK or file format. A statement under a `// BUG:` or `// LINEAGE:` note that says what it claims (the project's profile defines both) is not counted |
 | R18 | the inline-assembly tokens of the dialect, outside `ORIGINAL-ASM` functions and listed helpers |
 
 Progress then reports both numbers: **bytes matched** and **matched under the rules** (bytes matched, and every

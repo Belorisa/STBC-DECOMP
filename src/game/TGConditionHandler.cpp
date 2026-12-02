@@ -97,11 +97,11 @@ void TGConditionHandler::RemoveCondition( TGCondition *condition ) {
 
 /*
 ================
-TGConditionHandler::WriteToStream
+TGConditionHandler::Serialize
 ================
 */
 // FUNCTION: STBC 0x00701700
-bool TGConditionHandler::WriteToStream( TGStream *stream ) {
+bool TGConditionHandler::Serialize( TGStream *stream ) {
 	stream->WriteInt( numConditions );
 	for ( int i = 0; i < numConditions; i++ ) {
 		stream->WriteID( conditions[i]->GetObjID() );
@@ -111,14 +111,14 @@ bool TGConditionHandler::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGConditionHandler::ReadFromStream
+TGConditionHandler::UnSerialize
 
 The conditions held before are removed; the array then holds the IDs read
 until PostFixUp.
 ================
 */
 // FUNCTION: STBC 0x00701750
-bool TGConditionHandler::ReadFromStream( TGStream *stream ) {
+bool TGConditionHandler::UnSerialize( TGStream *stream ) {
 	while ( numConditions > 0 ) {
 		RemoveCondition( conditions[0] );
 	}
@@ -167,7 +167,7 @@ void TGConditionHandler::PostFixUp( void ) {
 	numConditions = 0;
 	for ( i = 0; i < count; i++ ) {
 		TGObject *object = TGObject::GetTGObjectPtr( ids[i] );
-		if ( object != NULL && object->IsTypeOf( TGCONDITION_TYPE ) ) {
+		if ( object != NULL && object->IsTypeOf( CT_TG_CONDITION ) ) {
 			AddCondition( (TGCondition *)object );
 		}
 	}

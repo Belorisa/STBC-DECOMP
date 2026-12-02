@@ -48,10 +48,10 @@ public:
 					TGIconLocation( void );
 
 	// The stream pair of the group's icons (invented names, as TGObject's).
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 
-	// The copy TGIconGroup::Unknown72C990 gives each icon (invented: written
+	// The copy TGIconGroup::CopyTo gives each icon (invented: written
 	// out because retail block-copies the corners, rep movsd of 8 dwords, as
 	// the constructor clears them; the implicit copy would loop over them).
 	TGIconLocation &	operator=( const TGIconLocation &location ) {
@@ -74,30 +74,31 @@ public:
 class TGIconGroup {
 public:
 					TGIconGroup( char *name );
-					// For a group read from a stream (TGFontFamily::ReadFromStream).
+					// For a group read from a stream (TGFontFamily::UnSerialize).
 					TGIconGroup( void ) {}
 	virtual			~TGIconGroup( void );
 
 	virtual void	SetIconLocation( int iconNum, long textureNum, float x, float y, float width, float height, int rotation = 0, int mirror = 0 );
 	virtual _object *	GetPyWrapper( void );
-	virtual bool	WriteToStream( TGStream *stream );		// invented name, as TGObject's
-	virtual bool	ReadFromStream( TGStream *stream );		// invented name, as TGObject's
+	virtual bool	Serialize( TGStream *stream );		// invented name, as TGObject's
+	virtual bool	UnSerialize( TGStream *stream );		// invented name, as TGObject's
 
 	void	Reset( void );
 	void	SetName( char * );
 	char *	GetName( void ) { return name; }
 	int	GetCount( void ) { return icons.GetCount(); }
-	NiTArray<NiPointer<NiTextureProperty> > *	GetTextures( void ) { return &unknown1C; }
+	NiTArray<NiPointer<NiTextureProperty> > *	GetTextures( void ) { return &textures; }
 	int	LoadIconTexture( char *, bool );
 	// Turns the icon's corners by a quarter turn per step (1 to 3), swapping
-	// its width and height for an odd number (0x72C530).
-	void	Unknown72C530( int iconNum, int rotation );
+	// its width and height for an odd number (0x72C530; name invented).
+	void	RotateIcon( int iconNum, int rotation );
 	// Mirrors the icon's corners across the vertical (1) or the horizontal
-	// (2) axis (0x72C690).
-	void	Unknown72C690( int iconNum, int mirror );
+	// (2) axis (0x72C690; name invented).
+	void	MirrorIcon( int iconNum, int mirror );
 	// Gives group copies of this group's name, icons and textures
-	// (0x72C990; the font groups' scaled copy, 0x744430, starts with it).
-	void	Unknown72C990( TGIconGroup *group );
+	// (0x72C990; the font groups' scaled copy, 0x744430, starts with it;
+	// name invented).
+	void	CopyTo( TGIconGroup *group );
 	// The texture the icon lies in; NULL for an icon the group lacks (invented name).
 	NiTextureProperty *	GetIconTexture( int iconNum );
 	float	GetIconPixelWidth( int );
@@ -120,7 +121,7 @@ protected:
 	char *			name;					// 0x04 a heap copy, or NULL
 	int				refCount;				// 0x08
 	NiTMap<int, TGIconLocation *>	icons;	// 0x0C the icons by number (invented name)
-	NiTArray<NiPointer<NiTextureProperty> >	unknown1C;	// 0x1C the textures by number: ViewScreenNode::SetStaticTextureIconGroup (0x676940) hands each one's image (0x18) to a flip controller (invented name)
+	NiTArray<NiPointer<NiTextureProperty> >	textures;	// 0x1C the textures by number: ViewScreenNode::SetStaticTextureIconGroup (0x676940) hands each one's image (0x18) to a flip controller (invented name)
 
 	static NiTMapIterator	iconPos;		// where GoToFirstPos and GetNext are in the icons of the group in use (invented name)
 };

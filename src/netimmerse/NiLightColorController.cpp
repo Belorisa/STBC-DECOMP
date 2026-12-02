@@ -6,8 +6,8 @@
 #include "NiObjectNET.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007a6ed0 _$E221
-// FUNCTION: STBC 0x007a6ef0 _$E220
+// FUNCTION: STBC 0x007a6ed0 _$E123
+// FUNCTION: STBC 0x007a6ef0 _$E122
 // FUNCTION: STBC 0x007a6e50 _$E17
 // FUNCTION: STBC 0x007a6e60 _$E14
 // FUNCTION: STBC 0x007a6e70 _$E16
@@ -18,8 +18,8 @@
 // FUNCTION: STBC 0x007a6ec0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007a6f00 _$E30
-// FUNCTION: STBC 0x007a6f10 _$E29
+// FUNCTION: STBC 0x007a6f00 _$E37
+// FUNCTION: STBC 0x007a6f10 _$E36
 // FUNCTION: STBC 0x007a6f20 _$E72
 // FUNCTION: STBC 0x007a6f30 _$E71
 // FUNCTION: STBC 0x007a6f40 _$E41
@@ -28,41 +28,41 @@
 // FUNCTION: STBC 0x007a6f70 _$E75
 // FUNCTION: STBC 0x007a6f80 _$E80
 // FUNCTION: STBC 0x007a6f90 _$E79
-// FUNCTION: STBC 0x007a6fa0 _$E195
-// FUNCTION: STBC 0x007a6fb0 _$E194
-// FUNCTION: STBC 0x007a6fc0 _$E200
-// FUNCTION: STBC 0x007a6fd0 _$E199
-// FUNCTION: STBC 0x007a6fe0 _$E204
-// FUNCTION: STBC 0x007a6ff0 _$E203
+// FUNCTION: STBC 0x007a6fa0 _$E97
+// FUNCTION: STBC 0x007a6fb0 _$E96
+// FUNCTION: STBC 0x007a6fc0 _$E102
+// FUNCTION: STBC 0x007a6fd0 _$E101
+// FUNCTION: STBC 0x007a6fe0 _$E106
+// FUNCTION: STBC 0x007a6ff0 _$E105
 // FUNCTION: STBC 0x007a7000 _$E60
 // FUNCTION: STBC 0x007a7010 _$E59
 // FUNCTION: STBC 0x007a7020 _$E64
 // FUNCTION: STBC 0x007a7030 _$E63
-// FUNCTION: STBC 0x007a70a0 _$E208
-// FUNCTION: STBC 0x007a70b0 _$E207
+// FUNCTION: STBC 0x007a70a0 _$E110
+// FUNCTION: STBC 0x007a70b0 _$E109
 
-// FUNCTION: STBC 0x007a6490 _$E214
-// FUNCTION: STBC 0x007a64a0 _$E210
-// FUNCTION: STBC 0x007a64c0 _$E213
-// FUNCTION: STBC 0x007a64d0 _$E211
+// FUNCTION: STBC 0x007a6490 _$E116
+// FUNCTION: STBC 0x007a64a0 _$E112
+// FUNCTION: STBC 0x007a64c0 _$E115
+// FUNCTION: STBC 0x007a64d0 _$E113
 // DATA: STBC 0x9A0478 ?rtti@NiLightColorController@@2VNiRTTI@@B
 const NiRTTI NiLightColorController::rtti( "NiLightColorController", &NiTimeController::rtti );
 
 /*
 ================
-NiLightColorController::Register
+NiLightColorController::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7A64F0 ?Register@NiLightColorController@@SAHXZ
+// FUNCTION: STBC 0x7A64F0 ?RegisterLoader@NiLightColorController@@SAHXZ
 NiImplementRegister( NiLightColorController )
 
 /*
 ================
-NiLightColorController::FindController
+NiLightColorController::GetController
 ================
 */
 // FUNCTION: STBC 0x7A6640
-NiLightColorController *NiLightColorController::FindController( NiObjectNET *target ) {
+NiLightColorController *NiLightColorController::GetController( NiObjectNET *target ) {
 	for ( NiTimeController *controller = target->GetControllers(); controller; controller = controller->GetNext() ) {
 		NiLightColorController *colorController = NiDynamicCast( NiLightColorController, controller );
 		if ( colorController ) {
@@ -190,13 +190,13 @@ void NiLightColorController::CopyMembers( NiLightColorController *dest ) {
 
 /*
 ================
-NiLightColorController::CreateObject
+NiLightColorController::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7A6B80
-void NiLightColorController::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiLightColorController::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiLightColorController *controller = new NiLightColorController;
-	stream.SetLoadRecord( new NiLightColorControllerLoadRecord );
+	stream.SetLoadRecord( new NiLightColorController::LinkRecord );
 	controller->LoadBinary( stream );
 	object = controller;
 }
@@ -211,7 +211,7 @@ The data's link ID.
 // FUNCTION: STBC 0x7A6C10
 void NiLightColorController::LoadBinary( NiStream &stream ) {
 	NiTimeController::LoadBinary( stream );
-	NiLightColorControllerLoadRecord *record = (NiLightColorControllerLoadRecord *)stream.GetLoadRecord();
+	NiLightColorController::LinkRecord *record = (NiLightColorController::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
 	NiStreamLoadBinary( stream, record->dataLinkID );
 	assert( record->dataLinkID );
@@ -225,7 +225,7 @@ NiLightColorController::LinkObject
 // FUNCTION: STBC 0x7A6C30
 void NiLightColorController::LinkObject( NiStream &stream ) {
 	NiTimeController::LinkObject( stream );
-	NiLightColorControllerLoadRecord *record = (NiLightColorControllerLoadRecord *)stream.GetLoadRecord();
+	NiLightColorController::LinkRecord *record = (NiLightColorController::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
 	data = (NiPosData *)stream.GetObjectFromLinkID( record->dataLinkID );
 }

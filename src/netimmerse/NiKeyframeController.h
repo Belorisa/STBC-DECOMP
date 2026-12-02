@@ -23,26 +23,26 @@
 #include "NiKeyframeData.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiKeyframeControllerLoadRecord
-
-The record CreateObject hands the stream: NiTimeController's link IDs and
-the data's, under a vtable of its own (0x8981F4). The class name is
-invented.
-================
-*/
-// FUNCTION: STBC 0x007937f0 ??_GNiKeyframeControllerLoadRecord@@UAEPAXI@Z @netimmerse/NiKeyframeController
-class NiKeyframeControllerLoadRecord : public NiTimeControllerLoadRecord {
-public:
-							NiKeyframeControllerLoadRecord() { dataLinkID = 0; }
-
-	unsigned int			dataLinkID;
-};
-
 // FUNCTION: STBC 0x007937d0 ??_GNiKeyframeController@@UAEPAXI@Z @netimmerse/NiKeyframeController
 class NiKeyframeController : public NiTimeController {
 public:
+	/*
+	================
+	NiKeyframeController::LinkRecord
+
+	The record CreateFromStream hands the stream: NiTimeController's link IDs and
+	the data's, under a vtable of its own (0x8981F4). The class name follows
+	DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x007937f0 ??_GLinkRecord@NiKeyframeController@@UAEPAXI@Z @netimmerse/NiKeyframeController
+	class LinkRecord : public NiTimeController::LinkRecord {
+	public:
+								LinkRecord() { dataLinkID = 0; }
+
+		unsigned int			dataLinkID;
+	};
+
 	// FUNCTION: STBC 0x7937C0 ?GetRTTI@NiKeyframeController@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -134,8 +134,8 @@ public:
 	void					ReplaceScaleAnim( NiFloatKey **keys, unsigned int numKeys, NiFloatKey::KeyType keyType, bool resetTimes );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

@@ -59,8 +59,8 @@ public:
 	// FUNCTION: STBC 0x0048bb40 ?GetObjType@OTREventHandler@@UAEHXZ @game/OptimizedTorpsReady
 	virtual int		GetObjType( void ) { return CT_OPT_TR_EVENT_HANDLER; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x0048bb90 ?GetClassName@OTREventHandler@@UAEPADXZ @game/OptimizedTorpsReady
@@ -117,8 +117,8 @@ public:
 					OTREventHandlerModule( void ) : TGModule( 0x20000000 ) {}
 
 	// TGModule
-	virtual void	VirtualSlot00( void );		// the startup
-	virtual void	VirtualSlot05( void );
+	virtual void	Initialize( void );		// the startup
+	virtual void	Terminate( void );
 
 	static TGObject *	CreateOptimizedTorpsReady( long id );
 	static TGObject *	CreateOTREventHandler( long id );
@@ -136,8 +136,8 @@ public:
 	// FUNCTION: STBC 0x0048ba40 ?GetObjType@OptimizedTorpsReady@@UAEHXZ @game/OptimizedTorpsReady
 	virtual int		GetObjType( void ) { return CT_OPT_TORPS_READY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual PyObject *	VirtualSlot08( void );
 	// FUNCTION: STBC 0x0048ba80 ?GetClassName@OptimizedTorpsReady@@UAEPADXZ @game/OptimizedTorpsReady
 	virtual char *	GetClassName( void ) { return "OptimizedTorpsReady"; }

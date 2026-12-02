@@ -6,7 +6,7 @@
 	Vertex data drawn as particles: one billboard per active vertex.
 
 	Evidence: the NiRTTI (0x9A1C80, initialised at 0x7F4560) is named
-	"NiParticlesData" with NiTriBasedGeomData's as its base; CreateObject
+	"NiParticlesData" with NiTriBasedGeomData's as its base; CreateFromStream
 	(0x7F4830) allocates 0x44 bytes, runs NiTriBasedGeomData's constructor,
 	stores the vtable 0x89958C (18 slots; the load record's follows), sets
 	the float at 0x38 to 1 and clears the word at 0x3C and the pointer at
@@ -27,20 +27,20 @@
 #include "NiStream.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiParticlesDataLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a
-vtable of its own (0x8995D4). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x007F48D0 ??_GNiParticlesDataLoadRecord@@UAEPAXI@Z
-class NiParticlesDataLoadRecord : public NiObjectLoadRecord {
-};
-
 class NiParticlesData : public NiTriBasedGeomData {
 public:
+	/*
+	================
+	NiParticlesData::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a
+	vtable of its own (0x8995D4). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x007F48D0 ??_GLinkRecord@NiParticlesData@@UAEPAXI@Z
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x7F4D70 ?GetRTTI@NiParticlesData@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -83,8 +83,8 @@ public:
 	void					SetData( float *sizes_ );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

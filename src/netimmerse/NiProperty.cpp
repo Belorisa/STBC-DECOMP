@@ -13,7 +13,7 @@
 // FUNCTION: STBC 0x007dbed0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007dbee0 _$E30
+// FUNCTION: STBC 0x007dbee0 _$E37
 // FUNCTION: STBC 0x007dbef0 _$E41
 // FUNCTION: STBC 0x007dbf00 _$E45
 // FUNCTION: STBC 0x007dbf10 _$E49
@@ -26,10 +26,10 @@ const NiRTTI NiProperty::rtti( "NiProperty", &NiObjectNET::rtti );
 
 /*
 ================
-NiProperty::Register
+NiProperty::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7DBB00 ?Register@NiProperty@@SAHXZ
+// FUNCTION: STBC 0x7DBB00 ?RegisterLoader@NiProperty@@SAHXZ
 NiImplementRegister( NiProperty )
 
 /*
@@ -72,23 +72,23 @@ void NiProperty::CopyMembers( NiProperty *dest ) {
 
 /*
 ================
-NiProperty::VirtualSlot03
+NiProperty::CleanupClone
 ================
 */
 // FUNCTION: STBC 0x7DBCB0
-void NiProperty::VirtualSlot03() {
-	NiObjectNET::VirtualSlot03();
+void NiProperty::CleanupClone() {
+	NiObjectNET::CleanupClone();
 }
 
 /*
 ================
-NiProperty::CreateObject
+NiProperty::CreateFromStream
 
 NiProperty is abstract: nothing to create.
 ================
 */
 // FUNCTION: STBC 0x7DBCC0
-void NiProperty::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiProperty::CreateFromStream( NiStream &stream, NiObject *&object ) {
 }
 
 /*

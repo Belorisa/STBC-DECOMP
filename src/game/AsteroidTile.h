@@ -23,7 +23,7 @@
 #include "ObjectClass.h"
 
 // GetObjType's value for an AsteroidTile (its creator's type in the registration).
-#define ASTEROIDTILE_TYPE		0x8015
+#define CT_ASTEROID_TILE		0x8015
 
 class AsteroidField;
 class SetClass;
@@ -41,8 +41,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );

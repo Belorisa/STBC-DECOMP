@@ -20,7 +20,7 @@
 #include "UtopiaApp.h"
 #include "NiAppWindow.h"
 #include "NiCamera.h"
-#include "renderer/NiD3DRender.h"
+#include "renderer/NiDirect3D.h"
 #include "renderer/NiDDImage.h"
 #include "TGBinkImports.h"
 #include "NiMain.h"
@@ -43,10 +43,10 @@
 // FUNCTION: STBC 0x006ae360 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006ae370 _$E54
-// FUNCTION: STBC 0x006ae380 _$E53
-// FUNCTION: STBC 0x006ae390 _$E61
-// FUNCTION: STBC 0x006ae3a0 _$E60
+// FUNCTION: STBC 0x006ae370 _$E61
+// FUNCTION: STBC 0x006ae380 _$E60
+// FUNCTION: STBC 0x006ae390 _$E68
+// FUNCTION: STBC 0x006ae3a0 _$E67
 // FUNCTION: STBC 0x006ae3b0 _$E72
 // FUNCTION: STBC 0x006ae3c0 _$E71
 // FUNCTION: STBC 0x006ae3d0 _$E76
@@ -55,14 +55,14 @@
 // FUNCTION: STBC 0x006ae400 _$E79
 // FUNCTION: STBC 0x006ae410 _$E84
 // FUNCTION: STBC 0x006ae420 _$E83
-// FUNCTION: STBC 0x006ae430 _$E208
-// FUNCTION: STBC 0x006ae440 _$E207
-// FUNCTION: STBC 0x006ae450 _$E150
-// FUNCTION: STBC 0x006ae460 _$E149
-// FUNCTION: STBC 0x006ae470 _$E163
-// FUNCTION: STBC 0x006ae480 _$E162
-// FUNCTION: STBC 0x006ae490 _$E213
-// FUNCTION: STBC 0x006ae4a0 _$E212
+// FUNCTION: STBC 0x006ae430 _$E106
+// FUNCTION: STBC 0x006ae440 _$E105
+// FUNCTION: STBC 0x006ae450 _$E113
+// FUNCTION: STBC 0x006ae460 _$E112
+// FUNCTION: STBC 0x006ae470 _$E126
+// FUNCTION: STBC 0x006ae480 _$E125
+// FUNCTION: STBC 0x006ae490 _$E131
+// FUNCTION: STBC 0x006ae4a0 _$E130
 // FUNCTION: STBC 0x006ae4b0 _$E218
 // FUNCTION: STBC 0x006ae4c0 _$E217
 // FUNCTION: STBC 0x006ae4d0 _$E222
@@ -71,18 +71,18 @@
 // FUNCTION: STBC 0x006ae500 _$E225
 // FUNCTION: STBC 0x006ae510 _$E233
 // FUNCTION: STBC 0x006ae520 _$E232
-// FUNCTION: STBC 0x006ae530 _$E284
-// FUNCTION: STBC 0x006ae540 _$E283
-// FUNCTION: STBC 0x006ae550 _$E288
-// FUNCTION: STBC 0x006ae560 _$E287
-// FUNCTION: STBC 0x006ae570 _$E108
-// FUNCTION: STBC 0x006ae580 _$E107
+// FUNCTION: STBC 0x006ae530 _$E281
+// FUNCTION: STBC 0x006ae540 _$E280
+// FUNCTION: STBC 0x006ae550 _$E285
+// FUNCTION: STBC 0x006ae560 _$E284
+// FUNCTION: STBC 0x006ae570 _$E136
+// FUNCTION: STBC 0x006ae580 _$E135
 // FUNCTION: STBC 0x006ae590 _$E270
 // FUNCTION: STBC 0x006ae5a0 _$E269
-// FUNCTION: STBC 0x006ae5b0 _$E277
-// FUNCTION: STBC 0x006ae5c0 _$E276
-// FUNCTION: STBC 0x006ae5d0 _$E296
-// FUNCTION: STBC 0x006ae5e0 _$E295
+// FUNCTION: STBC 0x006ae5b0 _$E274
+// FUNCTION: STBC 0x006ae5c0 _$E273
+// FUNCTION: STBC 0x006ae5d0 _$E293
+// FUNCTION: STBC 0x006ae5e0 _$E292
 // FUNCTION: STBC 0x006ae5f0 _$E300
 // FUNCTION: STBC 0x006ae600 _$E299
 // FUNCTION: STBC 0x006ae610 _$E340
@@ -91,8 +91,8 @@
 // FUNCTION: STBC 0x006ae640 _$E345
 // FUNCTION: STBC 0x006ae650 _$E260
 // FUNCTION: STBC 0x006ae660 _$E259
-// FUNCTION: STBC 0x006ae670 _$E292
-// FUNCTION: STBC 0x006ae680 _$E291
+// FUNCTION: STBC 0x006ae670 _$E289
+// FUNCTION: STBC 0x006ae680 _$E288
 // FUNCTION: STBC 0x006ae690 _$E304
 // FUNCTION: STBC 0x006ae6a0 _$E303
 // FUNCTION: STBC 0x006ae6b0 _$E308
@@ -109,12 +109,12 @@
 // FUNCTION: STBC 0x006ae760 _$E327
 // FUNCTION: STBC 0x006ae770 _$E332
 // FUNCTION: STBC 0x006ae780 _$E331
-// FUNCTION: STBC 0x006ae790 _$E113
-// FUNCTION: STBC 0x006ae7a0 _$E112
+// FUNCTION: STBC 0x006ae790 _$E141
+// FUNCTION: STBC 0x006ae7a0 _$E140
 // FUNCTION: STBC 0x006ae7b0 _$E336
 // FUNCTION: STBC 0x006ae7c0 _$E335
-// FUNCTION: STBC 0x006ae7d0 _$E118
-// FUNCTION: STBC 0x006ae7e0 _$E117
+// FUNCTION: STBC 0x006ae7d0 _$E146
+// FUNCTION: STBC 0x006ae7e0 _$E145
 // FUNCTION: STBC 0x006ae7f0 _$E350
 // FUNCTION: STBC 0x006ae800 _$E349
 // FUNCTION: STBC 0x006ae810 _$E354
@@ -123,42 +123,42 @@
 // FUNCTION: STBC 0x006ae840 _$E357
 // FUNCTION: STBC 0x006ae850 _$E362
 // FUNCTION: STBC 0x006ae860 _$E361
-// FUNCTION: STBC 0x006ae870 _$E127
-// FUNCTION: STBC 0x006ae880 _$E126
+// FUNCTION: STBC 0x006ae870 _$E155
+// FUNCTION: STBC 0x006ae880 _$E154
 // FUNCTION: STBC 0x006ae890 _$E366
 // FUNCTION: STBC 0x006ae8a0 _$E365
 // FUNCTION: STBC 0x006ae8b0 _$E370
 // FUNCTION: STBC 0x006ae8c0 _$E369
 // FUNCTION: STBC 0x006ae8d0 _$E374
 // FUNCTION: STBC 0x006ae8e0 _$E373
-// FUNCTION: STBC 0x006ae8f0 _$E133
-// FUNCTION: STBC 0x006ae900 _$E132
-// FUNCTION: STBC 0x006ae910 _$E138
-// FUNCTION: STBC 0x006ae920 _$E137
-// FUNCTION: STBC 0x006ae930 _$E168
-// FUNCTION: STBC 0x006ae940 _$E167
+// FUNCTION: STBC 0x006ae8f0 _$E161
+// FUNCTION: STBC 0x006ae900 _$E160
+// FUNCTION: STBC 0x006ae910 _$E166
+// FUNCTION: STBC 0x006ae920 _$E165
+// FUNCTION: STBC 0x006ae930 _$E176
+// FUNCTION: STBC 0x006ae940 _$E175
 // FUNCTION: STBC 0x006ae950 _$E378
 // FUNCTION: STBC 0x006ae960 _$E377
-// FUNCTION: STBC 0x006ae970 _$E173
-// FUNCTION: STBC 0x006ae980 _$E172
+// FUNCTION: STBC 0x006ae970 _$E181
+// FUNCTION: STBC 0x006ae980 _$E180
 // FUNCTION: STBC 0x006ae990 _$E382
 // FUNCTION: STBC 0x006ae9a0 _$E381
 // FUNCTION: STBC 0x006ae9b0 _$E386
 // FUNCTION: STBC 0x006ae9c0 _$E385
-// FUNCTION: STBC 0x006ae9d0 _$E178
-// FUNCTION: STBC 0x006ae9e0 _$E177
+// FUNCTION: STBC 0x006ae9d0 _$E186
+// FUNCTION: STBC 0x006ae9e0 _$E185
 // FUNCTION: STBC 0x006ae9f0 _$E390
 // FUNCTION: STBC 0x006aea00 _$E389
-// FUNCTION: STBC 0x006aea10 _$E143
-// FUNCTION: STBC 0x006aea20 _$E142
+// FUNCTION: STBC 0x006aea10 _$E171
+// FUNCTION: STBC 0x006aea20 _$E170
 // FUNCTION: STBC 0x006aea30 _$E394
 // FUNCTION: STBC 0x006aea40 _$E393
 // FUNCTION: STBC 0x006aea50 _$E398
 // FUNCTION: STBC 0x006aea60 _$E397
-// FUNCTION: STBC 0x006aea70 _$E183
-// FUNCTION: STBC 0x006aea80 _$E182
-// FUNCTION: STBC 0x006aea90 _$E188
-// FUNCTION: STBC 0x006aeaa0 _$E187
+// FUNCTION: STBC 0x006aea70 _$E191
+// FUNCTION: STBC 0x006aea80 _$E190
+// FUNCTION: STBC 0x006aea90 _$E196
+// FUNCTION: STBC 0x006aeaa0 _$E195
 // FUNCTION: STBC 0x006aeab0 _$E402
 // FUNCTION: STBC 0x006aeac0 _$E401
 // FUNCTION: STBC 0x006aead0 _$E406
@@ -175,14 +175,14 @@
 // FUNCTION: STBC 0x006aeb80 _$E425
 // FUNCTION: STBC 0x006aeb90 _$E430
 // FUNCTION: STBC 0x006aeba0 _$E429
-// FUNCTION: STBC 0x006aebb0 _$E193
-// FUNCTION: STBC 0x006aebc0 _$E192
+// FUNCTION: STBC 0x006aebb0 _$E201
+// FUNCTION: STBC 0x006aebc0 _$E200
 // FUNCTION: STBC 0x006aebd0 _$E434
 // FUNCTION: STBC 0x006aebe0 _$E433
-// FUNCTION: STBC 0x006aebf0 _$E198
-// FUNCTION: STBC 0x006aec00 _$E197
-// FUNCTION: STBC 0x006aec10 _$E203
-// FUNCTION: STBC 0x006aec20 _$E202
+// FUNCTION: STBC 0x006aebf0 _$E206
+// FUNCTION: STBC 0x006aec00 _$E205
+// FUNCTION: STBC 0x006aec10 _$E211
+// FUNCTION: STBC 0x006aec20 _$E210
 // FUNCTION: STBC 0x006aec30 _$E438
 // FUNCTION: STBC 0x006aec40 _$E437
 // FUNCTION: STBC 0x006aec50 _$E443
@@ -319,18 +319,18 @@ bool TGMovieManager::OpenBuffer( void ) {
 		return false;
 	}
 
-	IDirectDraw7 *directDraw = renderer->Unknown7C1320();
-	NiPointer<NiImage> image = (NiImage *)renderer->VirtualSlot22( 1 );
+	IDirectDraw7 *directDraw = renderer->GetDirectDraw();
+	NiPointer<NiImage> image = (NiImage *)renderer->GetBuffer( 1 );
 	NiPointer<NiDDBufferImage> bufferImage = NiDynamicCast( NiDDBufferImage, image );
 
 	IDirectDrawSurface7 *surface;
-	bufferImage->Unknown7C70C0( &surface );
+	bufferImage->GetDDSourceSurface( &surface );
 	IDirectDrawSurface *primary;
 	surface->QueryInterface( IID_IDirectDrawSurface, (void **)&primary );
 	BinkBufferSetDirectDraw( directDraw, primary );
 
-	unsigned int width = renderer->VirtualSlot19();
-	unsigned int height = renderer->VirtualSlot20();
+	unsigned int width = renderer->GetBackbufferWidth();
+	unsigned int height = renderer->GetBackbufferHeight();
 	buffer = BinkBufferOpen( NiApplication::application->GetAppWindow()->GetWindow(), width, height, 0 );
 	if ( buffer == NULL ) {
 		return false;
@@ -359,13 +359,13 @@ void TGMovieManager::PlayNextFrame( void ) {
 		return;
 	}
 
-	NiTList<TGMovieAction *> finished( 2 );
-	renderer->Unknown7C1320();
-	NiPointer<NiImage> image = (NiImage *)renderer->VirtualSlot22( 1 );
+	NiTList<TGAction *> finished( 2 );
+	renderer->GetDirectDraw();
+	NiPointer<NiImage> image = (NiImage *)renderer->GetBuffer( 1 );
 	NiPointer<NiDDBufferImage> bufferImage = NiDynamicCast( NiDDBufferImage, image );
 
 	IDirectDrawSurface7 *surface;
-	bufferImage->Unknown7C70C0( &surface );
+	bufferImage->GetDDSourceSurface( &surface );
 	DDSURFACEDESC2 desc;
 	desc.dwSize = sizeof( desc );
 	int surfaceType = BinkDDSurfaceType( surface );
@@ -396,8 +396,8 @@ void TGMovieManager::PlayNextFrame( void ) {
 		if ( bink != NULL ) {
 			float offsetX = movies[i].action->GetOffsetX();
 			float offsetY = movies[i].action->GetOffsetY();
-			unsigned int height = renderer->VirtualSlot20();
-			unsigned int width = renderer->VirtualSlot19();
+			unsigned int height = renderer->GetBackbufferHeight();
+			unsigned int width = renderer->GetBackbufferWidth();
 			unsigned int x;
 			if ( offsetX < 0.0f ) {
 				x = ( width - bink->Width ) >> 1;
@@ -440,7 +440,7 @@ void TGMovieManager::PlayNextFrame( void ) {
 
 	NiTListIterator pos = finished.GetHeadPos();
 	while ( pos != NULL ) {
-		TGMovieAction *action = finished.GetNext( pos );
+		TGAction *action = finished.GetNext( pos );
 		if ( action != NULL ) {
 			action->Completed();
 		}
@@ -500,7 +500,7 @@ Saves the display device, size and depth and recreates the renderer at
 ================
 */
 // FUNCTION: STBC 0x006af650
-// PARKED: schedule: calls, frame and registers as retail; retail loads the mode for NiD3DRender::Create after the window handle and stores the height's 64-bit conversion temporary before popping CallVirtualSlot07's argument
+// PARKED: schedule: calls, frame and registers as retail; retail loads the mode for NiD3DRender::Create after the window handle and stores the height's 64-bit conversion temporary before popping CallAttachRenderer's argument
 void TGMovieManager::SwitchToMovieMode( void ) {
 	if ( movieMode )
 		return;
@@ -511,8 +511,8 @@ void TGMovieManager::SwitchToMovieMode( void ) {
 		if ( renderer == NULL )
 			return;
 
-		*savedDevice = *renderer->Unknown7C2EE0();
-		if ( renderer->VirtualSlot13() & 0x100 )
+		*savedDevice = *renderer->GetCurrentDeviceDesc();
+		if ( renderer->GetFlags() & 0x100 )
 			savedBitDepth = 32;
 		else
 			savedBitDepth = 16;
@@ -521,8 +521,8 @@ void TGMovieManager::SwitchToMovieMode( void ) {
 		else
 			savedWindowed = true;
 		unknown5D = false;
-		savedWidth = render->VirtualSlot19();
-		savedHeight = render->VirtualSlot20();
+		savedWidth = render->GetBackbufferWidth();
+		savedHeight = render->GetBackbufferHeight();
 	}
 
 	int mode = GetRendererMode();
@@ -536,18 +536,18 @@ void TGMovieManager::SwitchToMovieMode( void ) {
 	if ( device == NULL )
 		return;
 
-	TGModule::CallVirtualSlot06();
+	TGModule::CallReleaseRenderer();
 	NiD3DRender *renderer = NiD3DRender::Create( mode, width, height, flags, (HWND)window,
 												 NiApplication::application->GetAppWindow()->GetWindow(), device );
 	if ( renderer == NULL )
 		SwitchOutOfMovieMode();
-	TGModule::CallVirtualSlot07( (int)renderer );
+	TGModule::CallAttachRenderer( (int)renderer );
 
 	g_kIconManager.SetScreenWidth( (float)width );
 	g_kIconManager.SetScreenHeight( (float)height );
 	NiApplication::application->GetCamera()->Clear( 1 );
 	NiApplication::application->GetCamera()->Click();
-	NiApplication::application->GetCamera()->Unknown7E81B0();
+	NiApplication::application->GetCamera()->SwapBuffers();
 	movieMode = true;
 }
 
@@ -580,20 +580,20 @@ void TGMovieManager::SwitchOutOfMovieMode( void ) {
 		return;
 	}
 
-	TGModule::CallVirtualSlot06();
+	TGModule::CallReleaseRenderer();
 	NiD3DRender *renderer = NiD3DRender::Create( mode, width, height, flags, (HWND)window,
 												 NiApplication::application->GetAppWindow()->GetWindow(), device );
 	if ( renderer == NULL ) {
-		TGModule::CallVirtualSlots03And04();
-		TGModule::CallVirtualSlot05();
+		TGModule::CallPreUnloadAndUnload();
+		TGModule::CallTerminate();
 	}
-	TGModule::CallVirtualSlot07( (int)renderer );
+	TGModule::CallAttachRenderer( (int)renderer );
 
 	g_kIconManager.SetScreenWidth( (float)width );
 	g_kIconManager.SetScreenHeight( (float)height );
 	NiApplication::application->GetCamera()->Clear( 1 );
 	NiApplication::application->GetCamera()->Click();
-	NiApplication::application->GetCamera()->Unknown7E81B0();
+	NiApplication::application->GetCamera()->SwapBuffers();
 	movieMode = false;
 }
 
@@ -695,18 +695,18 @@ Ni3DDeviceDesc *TGMovieManager::GetDisplayDevice( void ) {
 
 /*
 ================
-TGMovieManager::WriteToStream
+TGMovieManager::Serialize
 
 Each movie's action, file and frame, then the movie mode.
 ================
 */
 // FUNCTION: STBC 0x006afd40
-bool TGMovieManager::WriteToStream( TGStream *stream ) {
+bool TGMovieManager::Serialize( TGStream *stream ) {
 	stream->WriteInt( numMovies );
 	for ( int i = 0; i < numMovies; i++ ) {
 		stream->WriteID( TGObject::GetSavedID( movies[i].action ) );
 		if ( movies[i].action != NULL ) {
-			stream->VirtualSlot11( movies[i].action->GetMovie() );
+			stream->WriteAllocatedString( movies[i].action->GetMovie() );
 			BINKREALTIME realtime;
 			BinkGetRealtime( movies[i].bink, &realtime, 0 );
 			stream->WriteLong( realtime.FrameNum );
@@ -718,20 +718,20 @@ bool TGMovieManager::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGMovieManager::ReadFromStream
+TGMovieManager::UnSerialize
 
 The actions are read as IDs; PostFixUp turns them into pointers.
 ================
 */
 // FUNCTION: STBC 0x006afdd0
-bool TGMovieManager::ReadFromStream( TGStream *stream ) {
+bool TGMovieManager::UnSerialize( TGStream *stream ) {
 	StopAllMovies();
 	int count = stream->ReadInt();
 	numMovies = 0;
 	for ( int i = 0; i < count; i++ ) {
 		TGMovieAction *action = (TGMovieAction *)stream->ReadID();
 		if ( action != NULL ) {
-			bool added = AddMovie( stream->VirtualSlot10( -1 ), action, true );
+			bool added = AddMovie( stream->ReadAllocatedString( -1 ), action, true );
 			long frame = stream->ReadLong();
 			if ( added ) {
 				BinkGoto( movies[numMovies - 1].bink, frame, BINKGOTOQUICK );
@@ -795,7 +795,7 @@ void TGMovieManager::LoadForcedMovie( char *file ) {
 	NiRender *renderer = UtopiaApp::GetRenderer();
 	camera->SetRenderer( renderer );
 	camera->Clear( 1 );
-	camera->Unknown7E81B0();
+	camera->SwapBuffers();
 	camera->Clear( 1 );
 	camera->Click();
 }
@@ -810,7 +810,7 @@ due.
 ================
 */
 // FUNCTION: STBC 0x006b0030
-// PARKED: inline budget and tail duplication: retail releases the renderer temporary through the out-of-line DecRefCount (0x40CFE0), keeps one more frame slot, and gives each give-up return of the two retry loops its own copy of the NiPointer releases where this build shares one
+// PARKED: register allocation: retail keeps 0 in ebp for the early NULL tests and spills the surface type, so its give-up returns get differently coloured NiPointer releases that VC6 does not cross-jump; this build colours them alike, shares the tails and rotates both retry loops
 void TGMovieManager::PlayForcedMovieFrame( void ) {
 	if ( forcedMovie == NULL ) {
 		return;
@@ -822,12 +822,12 @@ void TGMovieManager::PlayForcedMovieFrame( void ) {
 	}
 
 	// BUG: fetched as OpenBuffer does, and never used
-	IDirectDraw7 *directDraw = renderer->Unknown7C1320();
-	NiPointer<NiImage> image = (NiImage *)renderer->VirtualSlot22( 1 );
+	IDirectDraw7 *directDraw = renderer->GetDirectDraw();
+	NiPointer<NiImage> image = (NiImage *)renderer->GetBuffer( 1 );
 	NiPointer<NiDDBufferImage> bufferImage = NiDynamicCast( NiDDBufferImage, image );
 
 	IDirectDrawSurface7 *surface;
-	bufferImage->Unknown7C70C0( &surface );
+	bufferImage->GetDDSourceSurface( &surface );
 	DDSURFACEDESC2 desc;
 	desc.dwSize = sizeof( desc );
 	int surfaceType = BinkDDSurfaceType( surface );
@@ -851,8 +851,8 @@ void TGMovieManager::PlayForcedMovieFrame( void ) {
 		}
 	}
 
-	unsigned int height = renderer->VirtualSlot20();
-	unsigned int width = renderer->VirtualSlot19();
+	unsigned int height = renderer->GetBackbufferHeight();
+	unsigned int width = renderer->GetBackbufferWidth();
 	BinkCopyToBuffer( bink, desc.lpSurface, desc.lPitch, desc.dwHeight, ( width - bink->Width ) >> 1,
 					  ( height - bink->Height ) >> 1, surfaceType | BINKCOPYALL );
 	if ( bink->FrameNum == bink->Frames - 1 ) {
@@ -862,14 +862,17 @@ void TGMovieManager::PlayForcedMovieFrame( void ) {
 	}
 
 	int unlockTries = 0;
-	while ( surface->Unlock( NULL ) != DD_OK ) {
+	for ( ;; ) {
+		if ( surface->Unlock( NULL ) == DD_OK ) {
+			break;
+		}
 		if ( unlockTries++ > 5 ) {
 			return;
 		}
 	}
 
 	if ( !waiting ) {
-		NiApplication::application->GetCamera()->Unknown7E81B0();
+		NiApplication::application->GetCamera()->SwapBuffers();
 	}
 }
 

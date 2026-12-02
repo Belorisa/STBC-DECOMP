@@ -51,10 +51,10 @@
 // FUNCTION: STBC 0x006a5280 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006a6170 _$E78
-// FUNCTION: STBC 0x006a6180 _$E77
-// FUNCTION: STBC 0x006a62d0 _$E82
-// FUNCTION: STBC 0x006a62e0 _$E81
+// FUNCTION: STBC 0x006a6170 _$E85
+// FUNCTION: STBC 0x006a6180 _$E84
+// FUNCTION: STBC 0x006a62d0 _$E89
+// FUNCTION: STBC 0x006a62e0 _$E88
 // FUNCTION: STBC 0x006a6860 _$E93
 // FUNCTION: STBC 0x006a6870 _$E92
 // FUNCTION: STBC 0x006a6880 _$E97
@@ -63,14 +63,14 @@
 // FUNCTION: STBC 0x006a68b0 _$E100
 // FUNCTION: STBC 0x006a68c0 _$E105
 // FUNCTION: STBC 0x006a68d0 _$E104
-// FUNCTION: STBC 0x006a68e0 _$E229
-// FUNCTION: STBC 0x006a68f0 _$E228
-// FUNCTION: STBC 0x006a6900 _$E171
-// FUNCTION: STBC 0x006a6910 _$E170
-// FUNCTION: STBC 0x006a6920 _$E184
-// FUNCTION: STBC 0x006a6930 _$E183
-// FUNCTION: STBC 0x006a6940 _$E234
-// FUNCTION: STBC 0x006a6950 _$E233
+// FUNCTION: STBC 0x006a68e0 _$E127
+// FUNCTION: STBC 0x006a68f0 _$E126
+// FUNCTION: STBC 0x006a6900 _$E134
+// FUNCTION: STBC 0x006a6910 _$E133
+// FUNCTION: STBC 0x006a6920 _$E147
+// FUNCTION: STBC 0x006a6930 _$E146
+// FUNCTION: STBC 0x006a6940 _$E152
+// FUNCTION: STBC 0x006a6950 _$E151
 // FUNCTION: STBC 0x006a6960 _$E239
 // FUNCTION: STBC 0x006a6970 _$E238
 // FUNCTION: STBC 0x006a6980 _$E243
@@ -79,28 +79,28 @@
 // FUNCTION: STBC 0x006a69b0 _$E246
 // FUNCTION: STBC 0x006a69c0 _$E254
 // FUNCTION: STBC 0x006a69d0 _$E253
-// FUNCTION: STBC 0x006a69e0 _$E303
-// FUNCTION: STBC 0x006a69f0 _$E302
-// FUNCTION: STBC 0x006a6a00 _$E307
-// FUNCTION: STBC 0x006a6a10 _$E306
-// FUNCTION: STBC 0x006a6a20 _$E129
-// FUNCTION: STBC 0x006a6a30 _$E128
+// FUNCTION: STBC 0x006a69e0 _$E300
+// FUNCTION: STBC 0x006a69f0 _$E299
+// FUNCTION: STBC 0x006a6a00 _$E304
+// FUNCTION: STBC 0x006a6a10 _$E303
+// FUNCTION: STBC 0x006a6a20 _$E157
+// FUNCTION: STBC 0x006a6a30 _$E156
 // FUNCTION: STBC 0x006a6a40 _$E289
 // FUNCTION: STBC 0x006a6a50 _$E288
-// FUNCTION: STBC 0x006a6a60 _$E296
-// FUNCTION: STBC 0x006a6a70 _$E295
-// FUNCTION: STBC 0x006a6a80 _$E319
-// FUNCTION: STBC 0x006a6a90 _$E318
+// FUNCTION: STBC 0x006a6a60 _$E293
+// FUNCTION: STBC 0x006a6a70 _$E292
+// FUNCTION: STBC 0x006a6a80 _$E316
+// FUNCTION: STBC 0x006a6a90 _$E315
 // FUNCTION: STBC 0x006a6aa0 _$E323
 // FUNCTION: STBC 0x006a6ab0 _$E322
 // FUNCTION: STBC 0x006a6ac0 _$E363
 // FUNCTION: STBC 0x006a6ad0 _$E362
 // FUNCTION: STBC 0x006a6ae0 _$E369
 // FUNCTION: STBC 0x006a6af0 _$E368
-// FUNCTION: STBC 0x006a6b00 _$E311
-// FUNCTION: STBC 0x006a6b10 _$E310
-// FUNCTION: STBC 0x006a6b20 _$E315
-// FUNCTION: STBC 0x006a6b30 _$E314
+// FUNCTION: STBC 0x006a6b00 _$E308
+// FUNCTION: STBC 0x006a6b10 _$E307
+// FUNCTION: STBC 0x006a6b20 _$E312
+// FUNCTION: STBC 0x006a6b30 _$E311
 // FUNCTION: STBC 0x006a6b60 _$E327
 // FUNCTION: STBC 0x006a6b70 _$E326
 // FUNCTION: STBC 0x006a6b80 _$E331
@@ -117,12 +117,12 @@
 // FUNCTION: STBC 0x006a6c30 _$E350
 // FUNCTION: STBC 0x006a6c40 _$E355
 // FUNCTION: STBC 0x006a6c50 _$E354
-// FUNCTION: STBC 0x006a6c60 _$E134
-// FUNCTION: STBC 0x006a6c70 _$E133
+// FUNCTION: STBC 0x006a6c60 _$E162
+// FUNCTION: STBC 0x006a6c70 _$E161
 // FUNCTION: STBC 0x006a6c80 _$E359
 // FUNCTION: STBC 0x006a6c90 _$E358
-// FUNCTION: STBC 0x006a6ca0 _$E139
-// FUNCTION: STBC 0x006a6cb0 _$E138
+// FUNCTION: STBC 0x006a6ca0 _$E167
+// FUNCTION: STBC 0x006a6cb0 _$E166
 // FUNCTION: STBC 0x006a6cc0 _$E373
 // FUNCTION: STBC 0x006a6cd0 _$E372
 // FUNCTION: STBC 0x006a6ce0 _$E377
@@ -131,42 +131,42 @@
 // FUNCTION: STBC 0x006a6d10 _$E380
 // FUNCTION: STBC 0x006a6d20 _$E385
 // FUNCTION: STBC 0x006a6d30 _$E384
-// FUNCTION: STBC 0x006a6d40 _$E148
-// FUNCTION: STBC 0x006a6d50 _$E147
+// FUNCTION: STBC 0x006a6d40 _$E176
+// FUNCTION: STBC 0x006a6d50 _$E175
 // FUNCTION: STBC 0x006a6d60 _$E389
 // FUNCTION: STBC 0x006a6d70 _$E388
 // FUNCTION: STBC 0x006a6d80 _$E393
 // FUNCTION: STBC 0x006a6d90 _$E392
 // FUNCTION: STBC 0x006a6da0 _$E397
 // FUNCTION: STBC 0x006a6db0 _$E396
-// FUNCTION: STBC 0x006a6dc0 _$E154
-// FUNCTION: STBC 0x006a6dd0 _$E153
-// FUNCTION: STBC 0x006a6eb0 _$E159
-// FUNCTION: STBC 0x006a6ec0 _$E158
-// FUNCTION: STBC 0x006a6fa0 _$E189
-// FUNCTION: STBC 0x006a6fb0 _$E188
+// FUNCTION: STBC 0x006a6dc0 _$E182
+// FUNCTION: STBC 0x006a6dd0 _$E181
+// FUNCTION: STBC 0x006a6eb0 _$E187
+// FUNCTION: STBC 0x006a6ec0 _$E186
+// FUNCTION: STBC 0x006a6fa0 _$E197
+// FUNCTION: STBC 0x006a6fb0 _$E196
 // FUNCTION: STBC 0x006a71f0 _$E401
 // FUNCTION: STBC 0x006a7200 _$E400
-// FUNCTION: STBC 0x006a7210 _$E194
-// FUNCTION: STBC 0x006a7220 _$E193
+// FUNCTION: STBC 0x006a7210 _$E202
+// FUNCTION: STBC 0x006a7220 _$E201
 // FUNCTION: STBC 0x006a7230 _$E405
 // FUNCTION: STBC 0x006a7240 _$E404
 // FUNCTION: STBC 0x006a73d0 _$E409
 // FUNCTION: STBC 0x006a73e0 _$E408
-// FUNCTION: STBC 0x006a73f0 _$E199
-// FUNCTION: STBC 0x006a7400 _$E198
+// FUNCTION: STBC 0x006a73f0 _$E207
+// FUNCTION: STBC 0x006a7400 _$E206
 // FUNCTION: STBC 0x006a7410 _$E413
 // FUNCTION: STBC 0x006a7420 _$E412
-// FUNCTION: STBC 0x006a7430 _$E164
-// FUNCTION: STBC 0x006a7440 _$E163
+// FUNCTION: STBC 0x006a7430 _$E192
+// FUNCTION: STBC 0x006a7440 _$E191
 // FUNCTION: STBC 0x006a7450 _$E417
 // FUNCTION: STBC 0x006a7460 _$E416
 // FUNCTION: STBC 0x006a7470 _$E421
 // FUNCTION: STBC 0x006a7480 _$E420
-// FUNCTION: STBC 0x006a7490 _$E204
-// FUNCTION: STBC 0x006a74a0 _$E203
-// FUNCTION: STBC 0x006a74b0 _$E209
-// FUNCTION: STBC 0x006a74c0 _$E208
+// FUNCTION: STBC 0x006a7490 _$E212
+// FUNCTION: STBC 0x006a74a0 _$E211
+// FUNCTION: STBC 0x006a74b0 _$E217
+// FUNCTION: STBC 0x006a74c0 _$E216
 // FUNCTION: STBC 0x006a74d0 _$E425
 // FUNCTION: STBC 0x006a74e0 _$E424
 // FUNCTION: STBC 0x006a74f0 _$E429
@@ -183,14 +183,14 @@
 // FUNCTION: STBC 0x006a75a0 _$E448
 // FUNCTION: STBC 0x006a75b0 _$E453
 // FUNCTION: STBC 0x006a75c0 _$E452
-// FUNCTION: STBC 0x006a75d0 _$E214
-// FUNCTION: STBC 0x006a75e0 _$E213
+// FUNCTION: STBC 0x006a75d0 _$E222
+// FUNCTION: STBC 0x006a75e0 _$E221
 // FUNCTION: STBC 0x006a7630 _$E457
 // FUNCTION: STBC 0x006a7640 _$E456
-// FUNCTION: STBC 0x006a7680 _$E219
-// FUNCTION: STBC 0x006a7690 _$E218
-// FUNCTION: STBC 0x006a76a0 _$E224
-// FUNCTION: STBC 0x006a76b0 _$E223
+// FUNCTION: STBC 0x006a7680 _$E227
+// FUNCTION: STBC 0x006a7690 _$E226
+// FUNCTION: STBC 0x006a76a0 _$E232
+// FUNCTION: STBC 0x006a76b0 _$E231
 // FUNCTION: STBC 0x006a76c0 _$E461
 // FUNCTION: STBC 0x006a76d0 _$E460
 // FUNCTION: STBC 0x006a76e0 _$E466
@@ -283,7 +283,7 @@ A copy of the request is kept until the answer comes.
 ================
 */
 // FUNCTION: STBC 0x006a35b0
-// PARKED: inline budget wall: retail calls SortedArray<TGNetPlayer, int>::Find (0x401CC0) out of line inside the player lookup, this build expands it; the rest is identical
+// PARKED: inline budget wall: retail calls TGSortedList<TGNetPlayer, int>::Find (0x401CC0) out of line inside the player lookup, this build expands it; the rest is identical
 bool NetFile::RequestSystemChecksum( int playerID, char *directory, char *filter, bool recursive ) {
 	TGNetwork *network = g_kUtopiaModule.GetNetwork();
 	if ( network == NULL ) {
@@ -515,7 +515,7 @@ void NetFile::ReceiveFile( TGMessage *message ) {
 	TGString *receiving = database->GetString( "Receiving File" );
 	TGString status;
 	status = *receiving;
-	status.Unknown6F4A40( name );
+	status.AppendC( name );
 	MultiplayerWindow::SetStatusMessage( &status );
 
 	int nameEnd = strlen( name );
@@ -1101,7 +1101,7 @@ complete. With SkipChecksum the list is emptied without sending.
 ================
 */
 // FUNCTION: STBC 0x006a5860
-// PARKED: inline budget: under the two-level pooled operator new this build expands ~NiTList inside `delete list` and calls NiTListBlock's ??_G and RemoveAll out of line, where retail inlines ??_G and calls ~NiTList (0x478480); TGMessage::Create / TGPlayerEvent::Create for one or two of the three allocations change nothing (97.1), for all three 94.7
+// PARKED: inline budget: under the two-level pooled operator new this build expands ~NiTList inside `delete list` and calls NiTList::Block's ??_G and RemoveAll out of line, where retail inlines ??_G and calls RemoveAll (0x478480, annotated as ~NiTList<long>: its bytes are RemoveAll's, and the unwind funclets name 0x434410 as the destructor); TGMessage::Create / TGPlayerEvent::Create for one or two of the three allocations change nothing (97.1), for all three 94.7
 void NetFile::SendNextFile( int playerID ) {
 	while ( true ) {
 		TGNetwork *network = g_kUtopiaModule.GetNetwork();

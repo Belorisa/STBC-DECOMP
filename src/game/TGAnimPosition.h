@@ -29,7 +29,7 @@
 #include "NiPointer.h"
 
 // GetObjType's value for a TGAnimPosition.
-#define TGANIMPOSITION_TYPE		0x70B
+#define CT_TG_ANIM_POSITION		0x70B
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x006fd490 ??_GTGAnimPosition@@UAEPAXI@Z @game/TGActionModule
@@ -43,10 +43,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006fd420 ?GetObjType@TGAnimPosition@@UAEHXZ @game/TGActionModule
-	virtual int		GetObjType( void ) { return TGANIMPOSITION_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_ANIM_POSITION; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x006fd460 ?GetClassName@TGAnimPosition@@UAEPADXZ @game/TGActionModule
@@ -77,7 +77,7 @@ TGAnimPosition::IsTypeOf
 */
 // FUNCTION: STBC 0x006fd430 @game/TGActionModule
 inline bool TGAnimPosition::IsTypeOf( int type ) {
-	if ( type == TGANIMPOSITION_TYPE ) {
+	if ( type == CT_TG_ANIM_POSITION ) {
 		return true;
 	}
 	return TGAction::IsTypeOf( type );

@@ -65,8 +65,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -78,8 +78,8 @@ public:
 
 	// TGUIObject
 	virtual void	Layout( void );
-	virtual void	VirtualSlot60( void );
-	virtual void	VirtualSlot63( void *argument );
+	virtual void	ReleasePolys( void );
+	virtual void	RenderBatches( void *argument );
 
 	void			SetMouseCursor( char *iconGroupName, int iconNum, int hotSpot, float scale );
 	void			SetCursorVisible( bool visible, bool layout = true );
@@ -98,9 +98,10 @@ public:
 
 	void			Init( void );									// invented name
 	void			Shutdown( void );								// invented name
-	void			Unknown728D90( void );							// forgets everything without destroying it
-	void			Unknown727EE0( TGUIObject *object );			// the object under the mouse at the current depth
-	void			Unknown727FA0( TGUIObject *object );			// forgets the object as being under the mouse
+	// (names invented; ForgetAll as the other managers' the load calls with it)
+	void			ForgetAll( void );								// forgets everything without destroying it
+	void			SetMouseObject( TGUIObject *object );			// the object under the mouse at the current depth
+	void			RemoveMouseObject( TGUIObject *object );		// forgets the object as being under the mouse
 
 	static void		RegisterHandlerNames( void );					// invented name
 	static void		RegisterHandlers( void );						// invented name
@@ -130,7 +131,7 @@ protected:
 	float			hotSpotY;				// 0x70 from the cursor's top
 	TGUIObject *	trueFocus;				// 0x74
 	TGUIObject *	mouseGrabOwner;			// 0x78
-	unsigned short	mouseDepth;				// 0x7C the depth Unknown727EE0 stores at
+	unsigned short	mouseDepth;				// 0x7C the depth SetMouseObject stores at
 	unsigned short	deepestMouseDepth;		// 0x7E
 	unsigned short	grabDepth;				// 0x80 the grab owner's depth
 	unsigned short	numMouseObjects;		// 0x82 entries of mouseObjects

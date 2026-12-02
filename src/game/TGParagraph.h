@@ -86,8 +86,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -101,9 +101,9 @@ public:
 	virtual void	GotTrueFocus( bool layout = true );
 	virtual void	LostTrueFocus( bool layout = true );
 	virtual void	Layout( void );
-	virtual void	VirtualSlot60( void );
-	virtual void	VirtualSlot61( NiPoint2 *offset );
-	virtual void	VirtualSlot62( TGRect *clipRect );
+	virtual void	ReleasePolys( void );
+	virtual void	MovePolys( NiPoint2 *offset );
+	virtual void	ClipPolys( TGRect *clipRect );
 
 	// TGPane
 	virtual void	InsertChild( int index, TGUIObject *child, float x = 0.0f, float y = 0.0f, bool layout = true );
@@ -120,12 +120,12 @@ public:
 	// TGParagraph_MoveCursorToEnd: the cursor after the last character.
 	void			MoveCursorToEnd( void ) { SetCursorPosition( numPolys ); }
 	virtual char *	GetCString( void );							// the string as a new C string (the Python method TGParagraph.GetCString)
-	virtual void	VirtualSlot92( NiPoint2 *start );			// places the characters from start
+	virtual void	PlaceChars( NiPoint2 *start );			// places the characters from start (name invented)
 	// Places character index at *position in rect, wrapping to the next line
 	// (the tallest character of the line so far in *lineHeight); true when the
 	// line breaks after it. child is the number of the embedded child a
-	// CURSOR_ICON character stands for.
-	virtual bool	VirtualSlot93( unsigned int index, NiPoint2 *position, TGRect *rect, float *lineHeight, int child );
+	// CURSOR_ICON character stands for (name invented).
+	virtual bool	PlaceChar( unsigned int index, NiPoint2 *position, TGRect *rect, float *lineHeight, int child );
 
 	static TGParagraph *	Cast( TGObject *object );
 
@@ -168,7 +168,7 @@ public:
 	static void	SetCursorBlinkInterval( float interval ) { cursorBlinkInterval = interval; }
 
 protected:
-	// What ReadFromStream keeps of the font group in fontGroup until
+	// What UnSerialize keeps of the font group in fontGroup until
 	// PostFixUp looks the group up (invented name).
 	struct FontRecord {
 		char *		name;					// from the stream, or NULL
@@ -176,15 +176,16 @@ protected:
 	};
 
 	void			Init( TGString *string, float width, NiColorA *color, char *fontGroupName, float fontSize, int flags );	// invented name
-	void			Unknown7337F0( void );		// empties the bounds to one line of the font
-	void			Unknown732420( void );		// makes the cursor poly when the cursor is on
-	void			Unknown732550( void );		// moves the cursor poly to the cursor
-	int				Unknown732710( TGRect *cursorRect, TGRect *clipRect );	// RECT_*: the cursor's rectangle on the screen
-	TGIconPoly *	Unknown7328A0( unsigned int index, TGRect *rect, TGRect *clipRect );	// the poly of a character, or NULL when clipped away
-	bool			Unknown732C60( unsigned int index, NiPoint2 *position, float *lineHeight, int child );	// wraps before a word that doesn't fit
-	void			Unknown732D50( unsigned int index, NiPoint2 *position, float *lineHeight, int child );	// a new line when the word at index doesn't fit
-	bool			Unknown732EA0( unsigned int index, NiPoint2 *position );	// whether the character at index runs past the wrap width
-	void			Unknown732EF0( unsigned int index, NiPoint2 *position, float *width, float *height, TGUIObject *child );	// a character's size
+	// Layout's steps (names invented from what each one does).
+	void			ResetBounds( void );		// empties the bounds to one line of the font
+	void			CreateCursorPoly( void );		// makes the cursor poly when the cursor is on
+	void			PlaceCursorPoly( void );		// moves the cursor poly to the cursor
+	int				GetCursorRect( TGRect *cursorRect, TGRect *clipRect );	// RECT_*: the cursor's rectangle on the screen
+	TGIconPoly *	CreateCharPoly( unsigned int index, TGRect *rect, TGRect *clipRect );	// the poly of a character, or NULL when clipped away
+	bool			WrapBeforeWord( unsigned int index, NiPoint2 *position, float *lineHeight, int child );	// wraps before a word that doesn't fit
+	void			WrapWord( unsigned int index, NiPoint2 *position, float *lineHeight, int child );	// a new line when the word at index doesn't fit
+	bool			IsPastWrapWidth( unsigned int index, NiPoint2 *position );	// whether the character at index runs past the wrap width
+	void			GetCharSize( unsigned int index, NiPoint2 *position, float *width, float *height, TGUIObject *child );	// a character's size
 
 	TGFontGroup *	fontGroup;				// 0x4C
 	TGString		string;					// 0x50 the text
@@ -323,7 +324,7 @@ TGParagraph::GetCString
 */
 // FUNCTION: STBC 0x00726070
 inline char *TGParagraph::GetCString( void ) {
-	return string.Unknown6F56F0();
+	return string.GetCString();
 }
 
 #endif /* !__TGPARAGRAPH_H__ */

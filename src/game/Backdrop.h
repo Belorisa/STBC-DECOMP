@@ -21,7 +21,7 @@ class SetClass;
 class TGObject;
 
 // GetObjType's value for a Backdrop (the type its Cast checks).
-#define BACKDROP_TYPE		0x800B
+#define CT_BACKDROP		0x800B
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x0058b5a0 ??_GBackdrop@@UAEPAXI@Z @game/Backdrop
@@ -42,8 +42,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -59,11 +59,12 @@ public:
 	virtual void	AddToSet( SetClass *set );
 	virtual void	RemoveFromSet( SetClass *set );
 
-	// Backdrop's own slots: SaveToFile calls them in turn with the file,
+	// Backdrop's own slots (invented names, after the lines each writes):
+	// SaveToFile calls them in turn with the file,
 	// each writing part of the backdrop's script lines.
-	virtual bool	VirtualSlot67( FILE *file );
-	virtual bool	VirtualSlot68( FILE *file );
-	virtual bool	VirtualSlot69( FILE *file );
+	virtual bool	WriteScriptCreate( FILE *file );
+	virtual bool	WriteScriptProperties( FILE *file );
+	virtual bool	WriteScriptEnd( FILE *file );
 
 	// The backdrop of the name, through the class's map of every backdrop
 	// by name (0x58C2E0; invented name).
@@ -121,7 +122,7 @@ Backdrop::IsTypeOf
 */
 // FUNCTION: STBC 0x0058b500
 inline bool Backdrop::IsTypeOf( int type ) {
-	if ( type == BACKDROP_TYPE ) {
+	if ( type == CT_BACKDROP ) {
 		return true;
 	}
 	return ObjectClass::IsTypeOf( type );

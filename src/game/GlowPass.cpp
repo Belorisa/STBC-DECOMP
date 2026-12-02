@@ -10,8 +10,8 @@
 #include <iostream>
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004e1a70 _$E21
-// FUNCTION: STBC 0x004e1a80 _$E20
+// FUNCTION: STBC 0x004e1a70 _$E28
+// FUNCTION: STBC 0x004e1a80 _$E27
 // FUNCTION: STBC 0x004e1a90 _$E32
 // FUNCTION: STBC 0x004e1aa0 _$E31
 // FUNCTION: STBC 0x004e1ab0 _$E36

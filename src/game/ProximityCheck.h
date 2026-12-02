@@ -30,7 +30,7 @@ class ProximityManager;
 
 // GetObjType's value for a ProximityCheck (0x43F400, beside the class-name
 // getters that return "ProximityCheck").
-#define PROXIMITYCHECK_TYPE		0x8125
+#define CT_PROXIMITY_CHECK		0x8125
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class TGEvent;
@@ -48,10 +48,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0043f400 ?GetObjType@ProximityCheck@@UAEHXZ @game/UtopiaModule
-	virtual int		GetObjType( void ) { return PROXIMITYCHECK_TYPE; }
+	virtual int		GetObjType( void ) { return CT_PROXIMITY_CHECK; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );		// 0x5A6460
-	virtual bool	ReadFromStream( TGStream *stream );		// 0x5A6600
+	virtual bool	Serialize( TGStream *stream );		// 0x5A6460
+	virtual bool	UnSerialize( TGStream *stream );		// 0x5A6600
 	virtual bool	FixUpPointers( void );					// 0x5A67B0
 	virtual void	PostFixUp( void );						// 0x5A6800
 	// FUNCTION: STBC 0x0043f470 ?GetClassName@ProximityCheck@@UAEPADXZ @game/UtopiaModule
@@ -147,7 +147,7 @@ ProximityCheck::IsTypeOf
 */
 // FUNCTION: STBC 0x0043f410 ?IsTypeOf@ProximityCheck@@UAE_NH@Z @game/UtopiaModule
 inline bool ProximityCheck::IsTypeOf( int type ) {
-	if ( type == PROXIMITYCHECK_TYPE ) {
+	if ( type == CT_PROXIMITY_CHECK ) {
 		return true;
 	}
 	return ObjectClass::IsTypeOf( type );

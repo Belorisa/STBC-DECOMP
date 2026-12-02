@@ -7,7 +7,7 @@
 	offscreen frame buffer, blurred through smaller ones and added over the
 	scene. SetClass keeps one (0x97E91C) while glow is enabled and the card
 	can do it (SetClass::CanGlowBeEnabled, "CanDoEnhancedGlows"), and its
-	draw (SetClass::VirtualSlot25) drives it.
+	draw (SetClass::Render) drives it.
 
 	Evidence: GlowRenderer::Create (0x4DF510), which SetClass::SetGlowEnabled
 	and SetClass::CanGlowBeEnabled call with the renderer, allocates 0x54
@@ -29,7 +29,7 @@
 #include "GlowPass.h"
 #include "NiPointer.h"
 #include "NiTriShape.h"
-#include "renderer/NiD3DRender.h"
+#include "renderer/NiDirect3D.h"
 #include "renderer/NiImage.h"
 
 class NiCamera;
@@ -95,7 +95,9 @@ protected:
 	unsigned int			frameBuffers[5];	// 0x0C the renderer's frame buffer indices: 256, 128, 64, 32 and 256 pixels
 	NiPointer<NiImage>		images[5];			// 0x20 what each frame buffer draws into
 	NiPointer<NiTriShape>	shapes[7];			// 0x34 the screen quads
-	NiPointer<GlowAccumulator>	accumulator;	// 0x50
+	// An accumulator pointer: its constructor (0x4E1270) and destructor (0x4E1290)
+	// are the ones the renderer's and the camera's sorter pointers use.
+	NiPointer<NiAccumulator>	accumulator;	// 0x50 a GlowAccumulator
 };
 
 #endif /* !__GLOW_H__ */

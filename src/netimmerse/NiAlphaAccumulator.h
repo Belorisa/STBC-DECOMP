@@ -29,22 +29,22 @@
 #include "NiCamera.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiAlphaAccumulatorLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a vtable
-of its own (0x89911C). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x7EBE20 ??_GNiAlphaAccumulatorLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7EBE40 ??1NiAlphaAccumulatorLoadRecord@@UAE@XZ
-class NiAlphaAccumulatorLoadRecord : public NiObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x439220 ??_GNiAlphaAccumulator@@UAEPAXI@Z
 class NiAlphaAccumulator : public NiClusterAccumulator {
 public:
+	/*
+	================
+	NiAlphaAccumulator::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a vtable
+	of its own (0x89911C). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x7EBE20 ??_GLinkRecord@NiAlphaAccumulator@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7EBE40 ??1LinkRecord@NiAlphaAccumulator@@UAE@XZ
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x439210 ?GetRTTI@NiAlphaAccumulator@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -69,8 +69,8 @@ public:
 	bool					GetObserveNoSortHint() const { return observeNoSortHint; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
@@ -98,7 +98,7 @@ inline bool NiAlphaAccumulator::RegisterObject( NiAVObject *geometry ) {
 	if ( observeNoSortHint && alpha->GetNoSorter() ) {
 		return false;
 	}
-	objects->AddTail( camera->Unknown7E8B10( geometry ) );
+	items->AddTail( camera->CreateDrawable( geometry ) );
 	return true;
 }
 

@@ -50,8 +50,8 @@ public:
 	// FUNCTION: STBC 0x006ed220 ?GetObjType@TGModelProperty@@UAEHXZ
 	virtual int		GetObjType( void ) { return TGMODELPROPERTY_TYPE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// The copies kept from BlinkingLightProperty's unit, the first property
 	// unit that does not override them.
 	// FUNCTION: STBC 0x0067c560 ?FixUpPointers@TGModelProperty@@UAE_NXZ @game/BlinkingLightProperty
@@ -76,8 +76,9 @@ public:
 	// Opens the property's editor dialog; false when there is none.
 	virtual bool	Edit( HWND parent );
 	// Shows or hides the property on a model (the debug geometry of the
-	// subsystem properties).
-	virtual void	VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent );
+	// subsystem properties, flagged with a DisplayModelExtraData; name
+	// invented after that class's).
+	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	// Takes the settings of another property of the same type (invented name).
 	virtual bool	Copy( TGModelProperty *property );
 

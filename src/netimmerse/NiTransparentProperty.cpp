@@ -13,7 +13,7 @@
 // FUNCTION: STBC 0x0080b070 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080b080 _$E30
+// FUNCTION: STBC 0x0080b080 _$E37
 // FUNCTION: STBC 0x0080b090 _$E41
 // FUNCTION: STBC 0x0080b0a0 _$E45
 // FUNCTION: STBC 0x0080b0b0 _$E49
@@ -27,10 +27,10 @@ const NiRTTI NiTransparentProperty::rtti( "NiTransparentProperty", &NiProperty::
 
 /*
 ================
-NiTransparentProperty::Register
+NiTransparentProperty::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x80A920 ?Register@NiTransparentProperty@@SAHXZ
+// FUNCTION: STBC 0x80A920 ?RegisterLoader@NiTransparentProperty@@SAHXZ
 NiImplementRegister( NiTransparentProperty )
 
 // FUNCTION: STBC 0x0080aa70 _$E95
@@ -41,23 +41,23 @@ NiPointer<NiTransparentProperty> NiTransparentProperty::defaultProperty;
 /*
 ===============================================================================
 
-	NiTransparentPropertyInit (name invented)
+	_NiTransparentPropertyInit (DamageTool.exe's name)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
 
 ===============================================================================
 */
-class NiTransparentPropertyInit {
+class _NiTransparentPropertyInit {
 public:
-	// FUNCTION: STBC 0x80AAF0 ??0NiTransparentPropertyInit@@QAE@XZ
-	NiTransparentPropertyInit() { NiTransparentProperty::defaultProperty = new NiTransparentProperty; }
-	~NiTransparentPropertyInit() { NiTransparentProperty::defaultProperty = 0; }
+	// FUNCTION: STBC 0x80AAF0 ??0_NiTransparentPropertyInit@@QAE@XZ
+	_NiTransparentPropertyInit() { NiTransparentProperty::defaultProperty = new NiTransparentProperty; }
+	~_NiTransparentPropertyInit() { NiTransparentProperty::defaultProperty = 0; }
 };
 
 // FUNCTION: STBC 0x0080aad0 _$E100
 // FUNCTION: STBC 0x0080ab90 _$E98
-static NiTransparentPropertyInit init;
+static _NiTransparentPropertyInit init;
 
 /*
 ================
@@ -85,16 +85,16 @@ void NiTransparentProperty::CopyMembers( NiTransparentProperty *dest ) {
 
 /*
 ================
-NiTransparentProperty::CreateObject
+NiTransparentProperty::CreateFromStream
 
 Creates the property and loads it, with a record for NiObjectNET's link
 IDs.
 ================
 */
 // FUNCTION: STBC 0x80AC60
-void NiTransparentProperty::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiTransparentProperty::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiTransparentProperty *transparent = new NiTransparentProperty;
-	stream.SetLoadRecord( new NiTransparentPropertyLoadRecord );
+	stream.SetLoadRecord( new NiTransparentProperty::LinkRecord );
 	transparent->LoadBinary( stream );
 	object = transparent;
 }
@@ -166,7 +166,6 @@ NiTransparentProperty::GetViewerStrings
 ================
 */
 // FUNCTION: STBC 0x80ADF0
-// PARKED: inline budget; retail inlines the third Add's SetAt too, this build calls it out of line
 void NiTransparentProperty::GetViewerStrings( NiTArray<char *> *strings ) {
 	NiProperty::GetViewerStrings( strings );
 	strings->Add( NiGetViewerString( rtti.GetName() ) );

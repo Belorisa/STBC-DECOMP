@@ -27,25 +27,25 @@
 #include "NiSwitchNode.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiLODNodeLoadRecord
-
-The record CreateObject hands the stream: NiNode's, under its own vtable.
-The class name is invented.
-
-Evidence: CreateObject (0x7FFD00) allocates 0x58 bytes, builds NiNode's
-record and stores the vptr 0x899EF4 last.
-================
-*/
-// FUNCTION: STBC 0x7FFE40 ??_GNiLODNodeLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7FFE60 ??1NiLODNodeLoadRecord@@UAE@XZ
-class NiLODNodeLoadRecord : public NiNodeLoadRecord {
-};
-
 // FUNCTION: STBC 0x00800610 ??_GNiLODNode@@UAEPAXI@Z
 class NiLODNode : public NiSwitchNode {
 public:
+	/*
+	================
+	NiLODNode::LinkRecord
+
+	The record CreateFromStream hands the stream: NiNode's, under its own vtable.
+	The class name is DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x7FFD00) allocates 0x58 bytes, builds NiNode's
+	record and stores the vptr 0x899EF4 last.
+	================
+	*/
+	// FUNCTION: STBC 0x7FFE40 ??_GLinkRecord@NiLODNode@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7FFE60 ??1LinkRecord@NiLODNode@@UAE@XZ
+	class LinkRecord : public NiNode::LinkRecord {
+	};
+
 	/*
 	================
 	NiLODNode::Range
@@ -83,11 +83,13 @@ public:
 
 	virtual					~NiLODNode();
 
-	virtual bool			TestCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
+	virtual bool			TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
 	virtual int				FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
-	virtual void			VirtualSlot35( NiCamera *camera );
-	virtual void			VirtualSlot36( NiCamera *camera );
+protected:
+	virtual void			OnPreDisplay( NiCamera *camera );
+	virtual void			OnPostDisplay( NiCamera *camera );
 	virtual void			UpdateWorldData();
+public:
 
 							NiLODNode();
 
@@ -104,8 +106,8 @@ public:
 	bool					GetPositionInRange() const { return ( flags >> POSITION_IN_RANGE_POS ) & 1; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
@@ -118,8 +120,8 @@ protected:
 
 	void					CopyMembers( NiLODNode *dest );
 
-	// the world members of the ranges from the model ones (name invented)
-	void					UpdateWorldRanges();
+	// the world members of the ranges from the model ones (DamageTool.exe's name)
+	void					UpdateRangeWorldLocations();
 
 	NiTArray<Range *>		ranges;		// owned, one per child
 };

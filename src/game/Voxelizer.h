@@ -20,7 +20,16 @@
 	SliceData counters (0x4080C0, 0x4080D0) and BinaryVoxelizer's
 	constructor (0x408BF0). Retail's debug log is "VoxelizerDebug.txt"
 	(0x88C5CC), or "<model>_VoxelizerDebug.txt" (0x88C5B8) beside the model
-	file. The method names and VoxelizerCellBlock are invented.
+	file. The method names are DamageTool.exe's too, where its symbols
+	pair with retail's functions by bytes, order or calls (sibling.py);
+	PackSelf, PackNodes, the two CollectBsps, BoundaryBspsData::Collect,
+	GetBspSize, SliceData::Unrefer, UnmarkRefered, GetBoundaryAndBspSizes,
+	Flush, Finalize and GetDataSizes have no pair and take the DamageTool
+	name of the same role at the same place in its object. ClipPoly,
+	VoxelBspNode, VoxelBspRoot and BoundaryBspsData are classes there.
+	Where the parameter lists differ (the planes passed down, int offsets
+	for DamageTool's void * and unsigned int), they stay fitted to retail.
+	VoxelizerCellBlock is invented.
 
 	A BinaryVoxelizer is 0x5C bytes, built by 0x4AE900 and destroyed by
 	0x4AE940; the model viewer's voxelizing routine (0x450580) creates one,
@@ -38,7 +47,7 @@
 #include "NiBinaryVoxelData.h"
 #include "NiPointer.h"
 #include "NiPoint3.h"
-#include "OBBModel.h"
+#include "OBBForest.h"
 
 class NiAVObject;
 class NiNode;
@@ -79,24 +88,24 @@ public:
 		// FUNCTION: STBC 0x004b1120 ?GetSize@InsideData@BinaryVoxelizer@@UBEIXZ
 		virtual unsigned int	GetSize() const { return GetSize( count ); }
 
-		void				AddRef();
-		void				Release();
+		void				Refer();
+		void				Unrefer();
 
 		// whether the rows hold the same runs (DamageTool.exe's operator==,
 		// 0x406D70)
 		bool				operator==( const InsideData &row );
 		// appends the run from start up to end
-		void				Add( unsigned short start, unsigned short end );
-		// the bytes a VoxelRow of count runs takes
+		void				AddRange( unsigned short start, unsigned short end );
+		// the bytes a NiBinaryVoxelData::Inside of count runs takes
 		unsigned int		GetSize( int spanCount ) const;
-		// writes the row as a VoxelRow at offset in the block, and moves offset past it
-		void				Write( char *block, int &offset );
+		// writes the row as a NiBinaryVoxelData::Inside at offset in the block, and moves offset past it
+		void				Collect( char *block, int &offset );
 
 		int					count;			// 0x04 runs
 		InsideChunk *		head;			// 0x08 owned
 		InsideChunk *		tail;			// 0x0C the block being filled
-		bool				written;		// 0x10 Write has placed it
-		int					offset;			// 0x14 where Write placed it; -1 before
+		bool				written;		// 0x10 Collect has placed it
+		int					offset;			// 0x14 where Collect placed it; -1 before
 		int					refs;			// 0x18
 	};
 
@@ -105,7 +114,8 @@ public:
 	// and destroyed through the vector iterators, so the constructor and
 	// destructor have out-of-line copies.
 	// FUNCTION: STBC 0x004af440 ??_EClipPoly@BinaryVoxelizer@@QAEPAXI@Z
-	struct ClipPoly {
+	class ClipPoly {
+	public:
 		int					plane;			// 0x00 index into the voxelizer's planes
 		int					count;			// 0x04 corners
 		int					capacity;		// 0x08 corners the array holds
@@ -123,10 +133,11 @@ public:
 	};
 
 	// A node of a surface cell's tree while it is built: the plane that
-	// splits the cell's triangles and the subtrees on either side. Write
-	// turns it into the data's VoxelBSPNode, with the subtrees as indices.
+	// splits the cell's triangles and the subtrees on either side. PackSelf
+	// turns it into the data's NiBinaryVoxelData::VoxelPackedBsp, with the subtrees as indices.
 	// FUNCTION: STBC 0x004ad9d0 ??1VoxelBspRoot@BinaryVoxelizer@@QAE@XZ
-	struct VoxelBspNode {
+	class VoxelBspNode {
+	public:
 		int					plane;			// 0x00 index into the voxelizer's planes
 		int					frontIndex;		// 0x04 the front subtree's index once numbered; 0 for none
 		VoxelBspNode *		front;			// 0x08 owned
@@ -137,31 +148,33 @@ public:
 							// FUNCTION: STBC 0x004b1130 ??1VoxelBspNode@BinaryVoxelizer@@QAE@XZ
 							~VoxelBspNode() { delete front; delete back; }
 
-		// stores the node as a VoxelBSPNode
-		void				Write( VoxelBSPNode *node, NiPlane *planes_ );
+		// stores the node as a NiBinaryVoxelData::VoxelPackedBsp
+		void				PackSelf( NiBinaryVoxelData::VoxelPackedBsp *node, NiPlane *planes_ );
 		// numbers the subtrees from next on, children before their parents,
 		// and writes them into nodes
-		void				Number( VoxelBSPNode *nodes, int &next, NiPlane *planes_ );
+		void				PackNodes( NiBinaryVoxelData::VoxelPackedBsp *nodes, int &next, NiPlane *planes_ );
 		// the nodes of the subtree, this one included
 		int					CountNodes();
 		// whether the point is behind the planes down to an empty side
-		bool				IsInside( const NiPoint3 &point, NiPlane *planes );
+		bool				PointInsideBsp( const NiPoint3 &point, NiPlane *planes );
 		// whether some part of the segment is behind the planes down to an
 		// empty side (invented name)
 		bool				IsSegmentInside( const NiPoint3 &start, const NiPoint3 &end, NiPlane *planes );
 		// splits a polygon by the node's plane into the corners in front and
 		// behind; front and back hold count + 1 corners at least
-		void				Split( NiPoint3 *corners, unsigned short count, NiPoint3 *front, unsigned short &frontCount,
+		void				Clip( NiPoint3 *corners, unsigned short count, NiPoint3 *front, unsigned short &frontCount,
 								   NiPoint3 *back, unsigned short &backCount, NiPlane *planes );
 	};
 
 	// a cell's tree, with the cell's center
-	struct VoxelBspRoot : public VoxelBspNode {
+	class VoxelBspRoot : public VoxelBspNode {
+	public:
 		NiPoint3			point;			// 0x14
 	};
 
 	// The trees of the cells of one surface run, in order.
-	struct BoundaryBspsData {
+	class BoundaryBspsData {
+	public:
 		// eight trees of a run being built, and the next eight
 		struct BspChunk {
 			VoxelBspRoot *		trees[8];		// 0x00 owned
@@ -180,13 +193,13 @@ public:
 							BoundaryBspsData();
 							~BoundaryBspsData() { delete head; }
 
-		void				Add( VoxelBspRoot *tree );
+		void				AddBsp( VoxelBspRoot *tree );
 		// the nodes below the roots
 		int					CountNodes();
 		// the bytes the trees take in the data's nodes
-		int					GetNodeSize() { int nodes = count; nodes += CountNodes(); return nodes * sizeof( VoxelBSPNode ); }
+		int					GetNodeSize() { int nodes = count; nodes += CountNodes(); return nodes * sizeof( NiBinaryVoxelData::VoxelPackedBsp ); }
 		// writes the roots from next on and their subtrees from nextChild on
-		void				Write( VoxelBSPNode *nodes, int &next, int &nextChild, NiPlane *planes_ );
+		void				Collect( NiBinaryVoxelData::VoxelPackedBsp *nodes, int &next, int &nextChild, NiPlane *planes_ );
 	};
 
 	// One row's runs of surface cells, with the trees of each run's cells.
@@ -201,14 +214,14 @@ public:
 		virtual unsigned int	GetSize() const { return count * sizeof( VoxelSurfaceSpan ) + sizeof( int ); }
 
 		// appends the run from start up to end with the trees of its cells
-		void				Add( unsigned short start, unsigned short end, BoundaryBspsData *cells );
+		void				AddBoundaryRange( unsigned short start, unsigned short end, BoundaryBspsData *cells );
 		// the bytes the trees of all runs take in the data's nodes
-		int					GetNodeSize();
+		int					GetBspSize();
 		// writes the trees of all runs, the roots of each run from next on
-		void				WriteNodes( VoxelBSPNode *nodes, int &next, NiPlane *planes_ );
-		// writes the row as a VoxelSurfaceRow at offset in the block, and
+		void				CollectBsps( NiBinaryVoxelData::VoxelPackedBsp *nodes, int &next, NiPlane *planes_ );
+		// writes the row as a NiBinaryVoxelData::Boundary at offset in the block, and
 		// moves offset past it
-		void				Write( char *block, int &offset );
+		void				Collect( char *block, int &offset );
 
 		VoxelizerCellBlock *	cellHead;	// 0x1C owned
 		VoxelizerCellBlock *	cellTail;	// 0x20 the block being filled
@@ -232,43 +245,44 @@ public:
 							SliceData();
 							~SliceData();
 
-		void				AddRef();
-		void				Release();
+		void				Refer();
+		void				Unrefer();
 
-		void				AddSolidRow( unsigned short y, InsideData *row );
-		void				AddSurfaceRow( unsigned short y, InsideData *row );
+		void				AddInside( unsigned short y, InsideData *row );
+		void				AddBoundary( unsigned short y, BoundaryData *row );
 
+protected:
 		// the written rows' offsets in the data's block, in order; returns
 		// their count
-		int					GetSolidRowOffsets( int *offsets ) const;
-		int					GetSurfaceRowOffsets( int *offsets ) const;
+		int					CollectInsideEntries( int *offsets ) const;
+		int					CollectBoundaryEntries( int *offsets ) const;
 		// the runs of consecutive y among count rows from block on
-		int					CountRuns( const SliceChunk *block, int count ) const;
-		int					CountSolidRuns() const;
-		int					CountSurfaceRuns() const;
+		int					CountSliceRanges( const SliceChunk *block, int count ) const;
+		int					CountInsideSliceRanges() const;
+		int					CountBoundarySliceRanges() const;
 		// fills runs with the runs of consecutive y; returns their count
-		// (DamageTool.exe's CollectInsideSliceRanges and
-		// CollectBoundarySliceRanges take the slice's own runs,
-		// BinaryVoxel::Slice::Range *)
-		int					GetSolidRuns( VoxelSliceSpan *runs ) const;
-		int					GetSurfaceRuns( VoxelSliceSpan *runs ) const;
+		int					CollectInsideSliceRanges( NiBinaryVoxelData::Slice::Range *runs ) const;
+		int					CollectBoundarySliceRanges( NiBinaryVoxelData::Slice::Range *runs ) const;
+public:
 
 		// writes the trees of every surface row
-		void				WriteSurfaceNodes( VoxelBSPNode *nodes, int &next, NiPlane *planes_ );
+		void				CollectBsps( NiBinaryVoxelData::VoxelPackedBsp *nodes, int &next, NiPlane *planes_ );
 		// the bytes of the solid rows not counted yet, which are then marked
-		unsigned int		CountSolidRowSize() const;
+		unsigned int		GetInsideSize() const;
 		// the same for the surface rows, with the bytes of their trees
-		void				CountSurfaceRowSize( unsigned int &rowSize, unsigned int &nodeSize ) const;
+		void				GetBoundaryAndBspSizes( unsigned int &rowSize, unsigned int &nodeSize ) const;
+protected:
 		// clears the marks of count rows from block on
-		void				ClearWritten( const SliceChunk *block, int count ) const;
-		void				ClearWritten() const;
+		void				Unmark( const SliceChunk *block, int count ) const;
+public:
+		void				UnmarkRefered() const;
 		// the bytes the slice takes in the data's block
 		unsigned int		GetSize() const;
 		// writes the rows not written yet at offset in the block
-		void				WriteSolidRows( char *block, int &offset_ );
-		void				WriteSurfaceRows( char *block, int &offset_ );
+		void				CollectInsides( char *block, int &offset_ );
+		void				CollectBoundaries( char *block, int &offset_ );
 		// writes the slice's runs and row offsets; returns the bytes written
-		unsigned int		Write( VoxelSlice *slice ) const;
+		unsigned int		Convert( NiBinaryVoxelData::Slice *slice ) const;
 
 		bool				written;			// 0x00
 		int					refs;				// 0x04
@@ -285,25 +299,25 @@ public:
 						~BinaryVoxelizer();
 
 	// releases the model and everything built from it, and goes back to a
-	// cell size of 1 (invented name)
-	void				Reset();
+	// cell size of 1 (DamageTool.exe's Flush, 0x408D50)
+	void				Flush();
 
-	// detaches the model from its parent, builds its OBBModel and fits the
+	// detaches the model from its parent, builds its OBBForest and fits the
 	// grid around it: cells of cellSize, centered on the model's bound
-	// (invented name)
-	void				Begin();
+	// (DamageTool.exe's SetUp, 0x4090C0)
+	void				SetUp();
 
-	// slices the next row of cells along x, beginning with Begin when
+	// slices the next row of cells along x, beginning with SetUp when
 	// nothing is under way; progress is the share of the rows done. False
-	// once the last row is done and BuildData has built the data
-	// (invented name)
-	bool				Step( float *progress );
+	// once the last row is done and Finalize has built the data
+	// (DamageTool.exe's Build( float & ), 0x409880)
+	bool				Build( float &progress );
 
-	// the model to voxelize, its OBBModel and the grid step, and the data
-	// Step builds, as the LOD loader (0x450580) uses them; retail calls
+	// the model to voxelize, its OBBForest and the grid step, and the data
+	// Build builds, as the LOD loader (0x450580) uses them; retail calls
 	// the smart pointers' assignments out of line there (invented names);
 	// the model's is NiPointer<NiNode>'s (0x416FA0), so the model is a node
-	void				SetOBBModel( OBBModel *obbModel_ ) { obbModel = obbModel_; }
+	void				SetOBBForest( OBBForest *obbModel_ ) { obbModel = obbModel_; }
 	void				SetModel( NiNode *model_ ) { model = model_; }
 	void				SetCellSize( float cellSize_ ) { cellSize = cellSize_; }
 	NiBinaryVoxelData *	GetVoxelData() const { return voxelData; }
@@ -318,29 +332,35 @@ public:
 protected:
 	static char *		GetDebugFileName();
 
+public:
 	// grows the bound around the world vertices of every shape under
-	// object (invented name)
-	void				ExpandBound( NiAVObject *object );
+	// object (DamageTool.exe 0x408EA0)
+	void				CalculateAABBoxRecursive( NiAVObject *object );
+protected:
 	// the triangles of every shape under object (invented name)
 	int					CountTriangles( NiAVObject *object );
-	// builds node's subtree from count polygons (invented name)
-	void				BuildTree( VoxelBspNode *node, ClipPoly *polygons, int count, NiPlane *planes_ );
+	// builds node's subtree from count polygons (DamageTool.exe's
+	// BuildBSPNode, 0x409300, without the planes argument)
+	void				BuildBSPNode( VoxelBspNode *node, ClipPoly *polygons, int count, NiPlane *planes_ );
 	// the index of a plane equal to plane, which is added when there is
 	// none (invented name)
 	int					AddPlane( const NiPlane &plane );
 	// the index of the plane facing the other way in the same place, or -1
 	// (invented name)
 	int					FindOppositePlane( const NiPlane &plane );
+public:
 	// the bytes the data's block takes: the slices, the solid rows, the
 	// surface rows and the nodes, after a reference per grid plane
-	// (invented name)
-	int					GetDataSize( unsigned int &sliceSize, unsigned int &solidRowSize, unsigned int &surfaceRowSize ) const;
+	// (DamageTool.exe's GetDataSizes, 0x40B3B0)
+	int					GetDataSizes( unsigned int &sliceSize, unsigned int &solidRowSize, unsigned int &surfaceRowSize ) const;
+protected:
 	// builds the NiBinaryVoxelData from the slices, gives the model back to
-	// its parent and finishes (invented name)
-	void				BuildData();
+	// its parent and finishes (DamageTool.exe's Finalize, 0x40B070)
+	void				Finalize();
 
-	// a surface cell's tree from its polygons (invented name)
-	VoxelBspRoot *		BuildCellTree( ClipPoly *polygons, int count, const NiPoint3 &point );
+	// a surface cell's tree from its polygons (DamageTool.exe's BuildBSP,
+	// 0x4097E0)
+	VoxelBspRoot *		BuildBSP( ClipPoly *polygons, int count, const NiPoint3 &point );
 
 	float				cellSize;			// 0x00 the grid step
 	float				cellDiagonal;		// 0x04 sqrt( 3 ) times the step
@@ -349,18 +369,19 @@ protected:
 	int					cellsX;				// 0x20 the grid's size in cells
 	int					cellsY;				// 0x24
 	int					cellsZ;				// 0x28
-	NiPointer<OBBModel>	obbModel;			// 0x2C the model's shapes, for the line tests
+	NiPointer<OBBForest>	obbModel;			// 0x2C the model's shapes, for the line tests
 	NiPointer<NiNode>	model;			// 0x30
-	int					unknown34;			// 0x34 the step reached: 3 once BuildData is done
+	// The slicing's progress (invented names).
+	int					state;				// 0x34 the step reached: 3 once Finalize is done
 	SliceData **		slices;				// 0x38 owned, cellsZ of them
-	SliceData *			unknown3C;			// 0x3C the slice of the plane being sliced; NULL until it has a row
-	int					unknown40;			// 0x40 the row being sliced: its y
-	int					unknown44;			// 0x44 its z
+	SliceData *			currentSlice;		// 0x3C the slice of the plane being sliced; NULL until it has a row
+	int					rowY;				// 0x40 the row being sliced: its y
+	int					rowZ;				// 0x44 its z
 	int					planeCount;			// 0x48
 	NiPlane *			planes;				// 0x4C owned, one per triangle
 	NiPointer<NiNode>	parent;				// 0x50 the model's parent while it is detached
-	NiPointer<NiBinaryVoxelData>	voxelData;	// 0x54 the data BuildData builds
-	NiPointer<NiObject>	unknown58;			// 0x58
+	NiPointer<NiBinaryVoxelData>	voxelData;	// 0x54 the data Finalize builds
+	NiPointer<NiNode>	unknown58;			// 0x58 a node: the destructor releases it through 0x416F80, NiNode's pointer destructor
 
 	static char *		fileName;
 	static FILE *		debugFile;

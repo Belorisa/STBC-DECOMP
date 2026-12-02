@@ -7,16 +7,16 @@
 #include "NiStream.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007fd6f0 _$E30
+// FUNCTION: STBC 0x007fd6f0 _$E37
 // FUNCTION: STBC 0x007fd700 _$E45
 // FUNCTION: STBC 0x007fd710 _$E49
 // FUNCTION: STBC 0x007fd720 _$E53
 // FUNCTION: STBC 0x007fd730 _$E57
-// FUNCTION: STBC 0x007fd740 _$E181
-// FUNCTION: STBC 0x007fd750 _$E34
-// FUNCTION: STBC 0x007fd760 _$E123
-// FUNCTION: STBC 0x007fd770 _$E136
-// FUNCTION: STBC 0x007fd780 _$E186
+// FUNCTION: STBC 0x007fd740 _$E79
+// FUNCTION: STBC 0x007fd750 _$E41
+// FUNCTION: STBC 0x007fd760 _$E86
+// FUNCTION: STBC 0x007fd770 _$E99
+// FUNCTION: STBC 0x007fd780 _$E104
 // FUNCTION: STBC 0x007fd790 _$E191
 // FUNCTION: STBC 0x007fd7a0 _$E195
 // FUNCTION: STBC 0x007fd7b0 _$E199
@@ -38,15 +38,15 @@ const NiRTTI NiFltAnimationNode::rtti( "NiFltAnimationNode", &NiSwitchNode::rtti
 
 /*
 ================
-NiFltAnimationNode::Register
+NiFltAnimationNode::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7FCF30 ?Register@NiFltAnimationNode@@SAHXZ
+// FUNCTION: STBC 0x7FCF30 ?RegisterLoader@NiFltAnimationNode@@SAHXZ
 NiImplementRegister( NiFltAnimationNode )
 
 /*
 ================
-NiFltAnimationNode::SetIndexFromTime
+NiFltAnimationNode::SelectIndex
 
 The time within the period picks the child, the children sharing the
 period evenly; bouncing runs forward over the first half of the period
@@ -55,7 +55,7 @@ is left alone.
 ================
 */
 // FUNCTION: STBC 0x7FD080
-void NiFltAnimationNode::SetIndexFromTime( double time ) {
+void NiFltAnimationNode::SelectIndex( double time ) {
 	if ( !children.GetSize() ) {
 		return;
 	}
@@ -93,7 +93,7 @@ active.
 */
 // FUNCTION: STBC 0x7FD130
 void NiFltAnimationNode::Display( NiCamera *camera ) {
-	SetIndexFromTime( savedTime );
+	SelectIndex( savedTime );
 	NiSwitchNode::Display( camera );
 	index = -1;
 }
@@ -124,15 +124,15 @@ void NiFltAnimationNode::CopyMembers( NiFltAnimationNode *dest ) {
 
 /*
 ================
-NiFltAnimationNode::CreateObject
+NiFltAnimationNode::CreateFromStream
 
 Creates the node and loads it.
 ================
 */
 // FUNCTION: STBC 0x7FD230
-void NiFltAnimationNode::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiFltAnimationNode::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiFltAnimationNode *node = new NiFltAnimationNode;
-	stream.SetLoadRecord( new NiFltAnimationNodeLoadRecord );
+	stream.SetLoadRecord( new NiFltAnimationNode::LinkRecord );
 	node->LoadBinary( stream );
 	object = node;
 }

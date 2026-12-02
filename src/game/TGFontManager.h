@@ -71,8 +71,8 @@ public:
 	void			Purge( void );					// invented name; deletes the groups nothing holds
 	// The name, then each registration and each group (invented names; the
 	// manager's stream functions call them).
-	bool			WriteToStream( TGStream *stream );
-	bool			ReadFromStream( TGStream *stream );
+	bool			Serialize( TGStream *stream );
+	bool			UnSerialize( TGStream *stream );
 
 	char *			name;					// 0x00 a heap copy, or NULL
 	NiTList<TGFontRegistration *>	registrations;	// 0x04 the sizes the scripts can create
@@ -84,8 +84,8 @@ public:
 					TGFontManager( void );
 					~TGFontManager( void );
 
-	virtual bool	WriteToStream( TGStream *stream );		// invented name, as TGObject's
-	virtual bool	ReadFromStream( TGStream *stream );		// invented name, as TGObject's
+	virtual bool	Serialize( TGStream *stream );		// invented name, as TGObject's
+	virtual bool	UnSerialize( TGStream *stream );		// invented name, as TGObject's
 
 	void	RegisterFont( char *name, float size, char *module, char *function );
 	TGFontGroup *	CreateFontGroup( char *name, float size );

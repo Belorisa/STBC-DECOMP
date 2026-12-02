@@ -5,8 +5,9 @@
 
 	A geometry object registered with the cluster sorter during a camera's
 	click, with the camera's disabled culling planes at the time. The
-	objects come from a pool of their own. The class and member names are
-	invented.
+	objects come from a pool of their own. The class name and DisplaySorted
+	are DamageTool.exe's (NiDrawableItem, 0x42BD50 to 0x470A80); the member
+	names and the file name are invented.
 
 	Evidence: NiCamera's 0x7E8B10 allocates one (0x1C bytes) through the
 	pooled operator new (0x822300, "UNKNOWN", 0), builds it (0x7EB290: the
@@ -32,9 +33,9 @@
 #include "NiCamera.h"
 #include "NiTSimpleList.h"
 
-// FUNCTION: STBC 0x7EB290 ??0NiSortedObject@@QAE@XZ @netimmerse/NiCamera
-// FUNCTION: STBC 0x7EB6F0 ??1NiSortedObject@@QAE@XZ @netimmerse/NiClusterAccumulator
-class NiSortedObject {
+// FUNCTION: STBC 0x7EB290 ??0NiDrawableItem@@QAE@XZ @netimmerse/NiCamera
+// FUNCTION: STBC 0x7EB6F0 ??1NiDrawableItem@@QAE@XZ @netimmerse/NiClusterAccumulator
+class NiDrawableItem {
 public:
 	// the pool of 0x1C-byte objects
 	static void *			operator new( size_t size, const char *file, int line );
@@ -42,14 +43,14 @@ public:
 
 	// runs the geometry's first controller's slot 15 and displays the
 	// geometry
-	void					Display( NiCamera *camera );
+	void					DisplaySorted( NiCamera *camera );
 
 	unsigned int			unknown00;		// TODO identity: never written by the camera or the accumulator
 	NiPointer<NiAVObject>	geometry;
 	NiBitVector				disabledPlanes;	// the camera's when the object was registered
-	NiSortedObject *		nextFree;		// the pool's free list
+	NiDrawableItem *		nextFree;		// the pool's free list
 
-	static NiSortedObject *	freeList;
+	static NiDrawableItem *	freeList;
 	static NiTSimpleList<char *>	blocks;	// every heap block, to be freed at exit
 	static int				blockSize;		// objects per heap block
 };

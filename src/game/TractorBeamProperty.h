@@ -21,7 +21,7 @@
 class TGModelProperty;
 
 // The type TractorBeamProperty::Cast (0x6966B0) checks.
-#define TRACTORBEAMPROPERTY_TYPE		0x8136
+#define CT_TRACTOR_BEAM_PROPERTY		0x8136
 
 // FUNCTION: STBC 0x00696b20 ??_GTractorBeamProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -32,10 +32,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00696990 ?GetObjType@TractorBeamProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return TRACTORBEAMPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TRACTOR_BEAM_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x006969f0 ?GetClassName@TractorBeamProperty@@UAEPADXZ
@@ -48,7 +48,7 @@ public:
 	// TGModelProperty
 	virtual void	WriteScript( TGStream *stream );
 	virtual void	WriteInit( TGStream *stream, char *variableName );
-	virtual void	VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent );
+	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
 
 	static TractorBeamProperty *	Cast( TGModelProperty * );
@@ -111,13 +111,13 @@ public:
 	void			SetTractorBeamWidth( float tractorBeamWidth_ ) { tractorBeamWidth = tractorBeamWidth_; }
 
 protected:
-	// Builds the display model's geometry under the root node (unidentified).
-	void			Unknown697500( NiNode *root );
-	// The display model's pieces and their updates (unidentified).
-	NiAVObject *	Unknown697760( float radius );
-	NiAVObject *	Unknown697BC0( float size );
-	void			Unknown697970( float radius );
-	void			Unknown697FE0( float size );
+	// Builds the display model's geometry under the root node (invented name, as PhaserProperty's).
+	void			UpdateDisplayModel( NiNode *root );
+	// The display model's pieces and their updates (invented name, as PhaserProperty's).
+	NiAVObject *	CreateAxisLines( float radius );
+	NiAVObject *	CreateArcLines( float size );
+	void			UpdateAxisLines( float radius );
+	void			UpdateArcLines( float size );
 
 	NiNode *		debugNode;				// 0x90 built by slot 15, as SubsystemProperty's; NULL until then; saved as its address and resolved on load (invented name)
 	float			arcWidthAngleMin;		// 0x94
@@ -184,7 +184,7 @@ TractorBeamProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x006969a0
 inline bool TractorBeamProperty::IsTypeOf( int type ) {
-	if ( type == TRACTORBEAMPROPERTY_TYPE ) {
+	if ( type == CT_TRACTOR_BEAM_PROPERTY ) {
 		return true;
 	}
 	return EnergyWeaponProperty::IsTypeOf( type );

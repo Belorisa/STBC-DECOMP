@@ -73,8 +73,8 @@ unsigned char *GetDiscDataKey( void ) {
 }
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0044cc10 _$E436
-// FUNCTION: STBC 0x0044cc30 _$E435
+// FUNCTION: STBC 0x0044cc10 _$E437
+// FUNCTION: STBC 0x0044cc30 _$E436
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0044c7d0 _$E32
@@ -87,10 +87,10 @@ unsigned char *GetDiscDataKey( void ) {
 // FUNCTION: STBC 0x0044c840 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0044c850 _$E60
-// FUNCTION: STBC 0x0044c860 _$E59
-// FUNCTION: STBC 0x0044c870 _$E64
-// FUNCTION: STBC 0x0044c880 _$E63
+// FUNCTION: STBC 0x0044c850 _$E67
+// FUNCTION: STBC 0x0044c860 _$E66
+// FUNCTION: STBC 0x0044c870 _$E71
+// FUNCTION: STBC 0x0044c880 _$E70
 // FUNCTION: STBC 0x0044c890 _$E75
 // FUNCTION: STBC 0x0044c8a0 _$E74
 // FUNCTION: STBC 0x0044c8b0 _$E79
@@ -99,14 +99,14 @@ unsigned char *GetDiscDataKey( void ) {
 // FUNCTION: STBC 0x0044c8e0 _$E82
 // FUNCTION: STBC 0x0044c8f0 _$E87
 // FUNCTION: STBC 0x0044c900 _$E86
-// FUNCTION: STBC 0x0044c910 _$E211
-// FUNCTION: STBC 0x0044c920 _$E210
-// FUNCTION: STBC 0x0044c930 _$E153
-// FUNCTION: STBC 0x0044c940 _$E152
-// FUNCTION: STBC 0x0044c950 _$E166
-// FUNCTION: STBC 0x0044c960 _$E165
-// FUNCTION: STBC 0x0044c970 _$E216
-// FUNCTION: STBC 0x0044c980 _$E215
+// FUNCTION: STBC 0x0044c910 _$E109
+// FUNCTION: STBC 0x0044c920 _$E108
+// FUNCTION: STBC 0x0044c930 _$E116
+// FUNCTION: STBC 0x0044c940 _$E115
+// FUNCTION: STBC 0x0044c950 _$E129
+// FUNCTION: STBC 0x0044c960 _$E128
+// FUNCTION: STBC 0x0044c970 _$E134
+// FUNCTION: STBC 0x0044c980 _$E133
 // FUNCTION: STBC 0x0044c990 _$E221
 // FUNCTION: STBC 0x0044c9a0 _$E220
 // FUNCTION: STBC 0x0044c9b0 _$E225
@@ -115,28 +115,28 @@ unsigned char *GetDiscDataKey( void ) {
 // FUNCTION: STBC 0x0044c9e0 _$E228
 // FUNCTION: STBC 0x0044c9f0 _$E236
 // FUNCTION: STBC 0x0044ca00 _$E235
-// FUNCTION: STBC 0x0044ca10 _$E261
-// FUNCTION: STBC 0x0044ca20 _$E260
-// FUNCTION: STBC 0x0044ca30 _$E265
-// FUNCTION: STBC 0x0044ca40 _$E264
-// FUNCTION: STBC 0x0044ca50 _$E111
-// FUNCTION: STBC 0x0044ca60 _$E110
+// FUNCTION: STBC 0x0044ca10 _$E258
+// FUNCTION: STBC 0x0044ca20 _$E257
+// FUNCTION: STBC 0x0044ca30 _$E262
+// FUNCTION: STBC 0x0044ca40 _$E261
+// FUNCTION: STBC 0x0044ca50 _$E139
+// FUNCTION: STBC 0x0044ca60 _$E138
 // FUNCTION: STBC 0x0044ca70 _$E247
 // FUNCTION: STBC 0x0044ca80 _$E246
-// FUNCTION: STBC 0x0044ca90 _$E254
-// FUNCTION: STBC 0x0044caa0 _$E253
-// FUNCTION: STBC 0x0044cab0 _$E277
-// FUNCTION: STBC 0x0044cac0 _$E276
+// FUNCTION: STBC 0x0044ca90 _$E251
+// FUNCTION: STBC 0x0044caa0 _$E250
+// FUNCTION: STBC 0x0044cab0 _$E274
+// FUNCTION: STBC 0x0044cac0 _$E273
 // FUNCTION: STBC 0x0044cad0 _$E281
 // FUNCTION: STBC 0x0044cae0 _$E280
 // FUNCTION: STBC 0x0044caf0 _$E321
 // FUNCTION: STBC 0x0044cb00 _$E320
 // FUNCTION: STBC 0x0044cb10 _$E327
 // FUNCTION: STBC 0x0044cb20 _$E326
-// FUNCTION: STBC 0x0044cb30 _$E269
-// FUNCTION: STBC 0x0044cb40 _$E268
-// FUNCTION: STBC 0x0044cb50 _$E273
-// FUNCTION: STBC 0x0044cb60 _$E272
+// FUNCTION: STBC 0x0044cb30 _$E266
+// FUNCTION: STBC 0x0044cb40 _$E265
+// FUNCTION: STBC 0x0044cb50 _$E270
+// FUNCTION: STBC 0x0044cb60 _$E269
 // FUNCTION: STBC 0x0044cb70 _$E285
 // FUNCTION: STBC 0x0044cb80 _$E284
 // FUNCTION: STBC 0x0044cb90 _$E289
@@ -153,12 +153,12 @@ unsigned char *GetDiscDataKey( void ) {
 // FUNCTION: STBC 0x0044cc70 _$E308
 // FUNCTION: STBC 0x0044cc80 _$E313
 // FUNCTION: STBC 0x0044cc90 _$E312
-// FUNCTION: STBC 0x0044cca0 _$E116
-// FUNCTION: STBC 0x0044ccb0 _$E115
+// FUNCTION: STBC 0x0044cca0 _$E144
+// FUNCTION: STBC 0x0044ccb0 _$E143
 // FUNCTION: STBC 0x0044ccc0 _$E317
 // FUNCTION: STBC 0x0044ccd0 _$E316
-// FUNCTION: STBC 0x0044cce0 _$E121
-// FUNCTION: STBC 0x0044ccf0 _$E120
+// FUNCTION: STBC 0x0044cce0 _$E149
+// FUNCTION: STBC 0x0044ccf0 _$E148
 // FUNCTION: STBC 0x0044cd00 _$E331
 // FUNCTION: STBC 0x0044cd10 _$E330
 // FUNCTION: STBC 0x0044cd20 _$E335
@@ -167,42 +167,42 @@ unsigned char *GetDiscDataKey( void ) {
 // FUNCTION: STBC 0x0044cd50 _$E338
 // FUNCTION: STBC 0x0044cd60 _$E343
 // FUNCTION: STBC 0x0044cd70 _$E342
-// FUNCTION: STBC 0x0044cd80 _$E130
-// FUNCTION: STBC 0x0044cd90 _$E129
+// FUNCTION: STBC 0x0044cd80 _$E158
+// FUNCTION: STBC 0x0044cd90 _$E157
 // FUNCTION: STBC 0x0044cda0 _$E347
 // FUNCTION: STBC 0x0044cdb0 _$E346
 // FUNCTION: STBC 0x0044cdc0 _$E351
 // FUNCTION: STBC 0x0044cdd0 _$E350
 // FUNCTION: STBC 0x0044cde0 _$E355
 // FUNCTION: STBC 0x0044cdf0 _$E354
-// FUNCTION: STBC 0x0044ce00 _$E136
-// FUNCTION: STBC 0x0044ce10 _$E135
-// FUNCTION: STBC 0x0044ce20 _$E141
-// FUNCTION: STBC 0x0044ce30 _$E140
-// FUNCTION: STBC 0x0044ce40 _$E171
-// FUNCTION: STBC 0x0044ce50 _$E170
+// FUNCTION: STBC 0x0044ce00 _$E164
+// FUNCTION: STBC 0x0044ce10 _$E163
+// FUNCTION: STBC 0x0044ce20 _$E169
+// FUNCTION: STBC 0x0044ce30 _$E168
+// FUNCTION: STBC 0x0044ce40 _$E179
+// FUNCTION: STBC 0x0044ce50 _$E178
 // FUNCTION: STBC 0x0044ce60 _$E359
 // FUNCTION: STBC 0x0044ce70 _$E358
-// FUNCTION: STBC 0x0044ce80 _$E176
-// FUNCTION: STBC 0x0044ce90 _$E175
+// FUNCTION: STBC 0x0044ce80 _$E184
+// FUNCTION: STBC 0x0044ce90 _$E183
 // FUNCTION: STBC 0x0044cea0 _$E363
 // FUNCTION: STBC 0x0044ceb0 _$E362
 // FUNCTION: STBC 0x0044cec0 _$E367
 // FUNCTION: STBC 0x0044ced0 _$E366
-// FUNCTION: STBC 0x0044cee0 _$E181
-// FUNCTION: STBC 0x0044cef0 _$E180
+// FUNCTION: STBC 0x0044cee0 _$E189
+// FUNCTION: STBC 0x0044cef0 _$E188
 // FUNCTION: STBC 0x0044cf00 _$E371
 // FUNCTION: STBC 0x0044cf10 _$E370
-// FUNCTION: STBC 0x0044cf20 _$E146
-// FUNCTION: STBC 0x0044cf30 _$E145
+// FUNCTION: STBC 0x0044cf20 _$E174
+// FUNCTION: STBC 0x0044cf30 _$E173
 // FUNCTION: STBC 0x0044cf40 _$E375
 // FUNCTION: STBC 0x0044cf50 _$E374
 // FUNCTION: STBC 0x0044cf60 _$E379
 // FUNCTION: STBC 0x0044cf70 _$E378
-// FUNCTION: STBC 0x0044cf80 _$E186
-// FUNCTION: STBC 0x0044cf90 _$E185
-// FUNCTION: STBC 0x0044cfa0 _$E191
-// FUNCTION: STBC 0x0044cfb0 _$E190
+// FUNCTION: STBC 0x0044cf80 _$E194
+// FUNCTION: STBC 0x0044cf90 _$E193
+// FUNCTION: STBC 0x0044cfa0 _$E199
+// FUNCTION: STBC 0x0044cfb0 _$E198
 // FUNCTION: STBC 0x0044cfc0 _$E383
 // FUNCTION: STBC 0x0044cfd0 _$E382
 // FUNCTION: STBC 0x0044cfe0 _$E387
@@ -219,14 +219,14 @@ unsigned char *GetDiscDataKey( void ) {
 // FUNCTION: STBC 0x0044d090 _$E406
 // FUNCTION: STBC 0x0044d0a0 _$E411
 // FUNCTION: STBC 0x0044d0b0 _$E410
-// FUNCTION: STBC 0x0044d0c0 _$E196
-// FUNCTION: STBC 0x0044d0d0 _$E195
+// FUNCTION: STBC 0x0044d0c0 _$E204
+// FUNCTION: STBC 0x0044d0d0 _$E203
 // FUNCTION: STBC 0x0044d0e0 _$E415
 // FUNCTION: STBC 0x0044d0f0 _$E414
-// FUNCTION: STBC 0x0044d100 _$E201
-// FUNCTION: STBC 0x0044d110 _$E200
-// FUNCTION: STBC 0x0044d120 _$E206
-// FUNCTION: STBC 0x0044d130 _$E205
+// FUNCTION: STBC 0x0044d100 _$E209
+// FUNCTION: STBC 0x0044d110 _$E208
+// FUNCTION: STBC 0x0044d120 _$E214
+// FUNCTION: STBC 0x0044d130 _$E213
 // FUNCTION: STBC 0x0044d140 _$E419
 // FUNCTION: STBC 0x0044d150 _$E418
 // FUNCTION: STBC 0x0044d160 _$E424
@@ -406,11 +406,13 @@ it enters that is set to report the crossing.
 ================
 */
 // FUNCTION: STBC 0x0044c470 ?CheckRanges@FloatRangeWatcher@@QAEXXZ
-// PARKED: register/x87 copy: retail copies the variable through the FPU (fld/fstp: no single-use intermediate found; GetWatchedVariable() and *variable both give integer moves) and keeps the current interval in EAX in the downward loop, so it reloads it at the loop top where this build keeps ECX and tail-duplicates the previous test
 void FloatRangeWatcher::CheckRanges( void ) {
-	float value = GetWatchedVariable();
+	const float &value = GetWatchedVariable();
 	if ( value < current->low ) {
-		while ( current->previous != NULL ) {
+		while ( true ) {
+			if ( current->previous == NULL ) {
+				break;
+			}
 			if ( current->mode == FRW_BELOW || current->mode == FRW_BOTH ) {
 				SendEvent( value, current->event );
 			}
@@ -442,14 +444,14 @@ void FloatRangeWatcher::SendEvent( float value, TGFloatEvent *event ) {
 
 /*
 ================
-FloatRangeWatcher::WriteToStream
+FloatRangeWatcher::Serialize
 
 The range checks from the lowest up, each after a true and with the ID of
 its event; then a false, the ID of the current range check and the next ID.
 ================
 */
 // FUNCTION: STBC 0x0044c540
-bool FloatRangeWatcher::WriteToStream( TGStream *stream ) {
+bool FloatRangeWatcher::Serialize( TGStream *stream ) {
 	char message[256];
 	sprintf( message, "FloatRangeWatcher mem address = %d\n", this );
 	TGObject::Log( message );
@@ -476,13 +478,13 @@ bool FloatRangeWatcher::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-FloatRangeWatcher::ReadFromStream
+FloatRangeWatcher::UnSerialize
 
-Reads what WriteToStream wrote. The events stay IDs until PostFixUp.
+Reads what Serialize wrote. The events stay IDs until PostFixUp.
 ================
 */
 // FUNCTION: STBC 0x0044c620
-bool FloatRangeWatcher::ReadFromStream( TGStream *stream ) {
+bool FloatRangeWatcher::UnSerialize( TGStream *stream ) {
 	char message[256];
 	sprintf( message, "FloatRangeWatcher mem address = %d\n", this );
 	TGObject::Log( message );

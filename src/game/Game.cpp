@@ -61,14 +61,20 @@
 #include "NiBinaryVoxelExtraData.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00407df0 _$E581
-// FUNCTION: STBC 0x00407e10 _$E580
+// FUNCTION: STBC 0x00407df0 _$E582
+// FUNCTION: STBC 0x00407e10 _$E581
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004058e0 _$E62
-// FUNCTION: STBC 0x004058f0 _$E61
-// FUNCTION: STBC 0x00405900 _$E225
-// FUNCTION: STBC 0x00405910 _$E224
+// FUNCTION: STBC 0x00405820 _$E562
+// FUNCTION: STBC 0x00405830 _$E561
+// FUNCTION: STBC 0x00405840 _$E566
+// FUNCTION: STBC 0x00405850 _$E565
+
+// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
+// FUNCTION: STBC 0x004058e0 _$E69
+// FUNCTION: STBC 0x004058f0 _$E68
+// FUNCTION: STBC 0x00405900 _$E123
+// FUNCTION: STBC 0x00405910 _$E122
 // FUNCTION: STBC 0x00405920 _$E73
 // FUNCTION: STBC 0x00405930 _$E72
 // FUNCTION: STBC 0x00405940 _$E77
@@ -77,18 +83,18 @@
 // FUNCTION: STBC 0x00405970 _$E80
 // FUNCTION: STBC 0x00405980 _$E85
 // FUNCTION: STBC 0x00405990 _$E84
-// FUNCTION: STBC 0x004059a0 _$E202
-// FUNCTION: STBC 0x004059b0 _$E201
-// FUNCTION: STBC 0x004059c0 _$E144
-// FUNCTION: STBC 0x004059d0 _$E143
-// FUNCTION: STBC 0x004059e0 _$E157
-// FUNCTION: STBC 0x004059f0 _$E156
-// FUNCTION: STBC 0x00405a00 _$E207
-// FUNCTION: STBC 0x00405a10 _$E206
+// FUNCTION: STBC 0x004059a0 _$E100
+// FUNCTION: STBC 0x004059b0 _$E99
+// FUNCTION: STBC 0x004059c0 _$E130
+// FUNCTION: STBC 0x004059d0 _$E129
+// FUNCTION: STBC 0x004059e0 _$E143
+// FUNCTION: STBC 0x004059f0 _$E142
+// FUNCTION: STBC 0x00405a00 _$E105
+// FUNCTION: STBC 0x00405a10 _$E104
 // FUNCTION: STBC 0x00405a20 _$E230
 // FUNCTION: STBC 0x00405a30 _$E229
-// FUNCTION: STBC 0x00405a40 _$E211
-// FUNCTION: STBC 0x00405a50 _$E210
+// FUNCTION: STBC 0x00405a40 _$E109
+// FUNCTION: STBC 0x00405a50 _$E108
 // FUNCTION: STBC 0x00405a60 _$E234
 // FUNCTION: STBC 0x00405a70 _$E233
 // FUNCTION: STBC 0x00406020 _$E241
@@ -97,14 +103,14 @@
 // FUNCTION: STBC 0x00406610 _$E412
 // FUNCTION: STBC 0x004066b0 _$E417
 // FUNCTION: STBC 0x004066c0 _$E416
-// FUNCTION: STBC 0x00406750 _$E102
-// FUNCTION: STBC 0x00406760 _$E101
+// FUNCTION: STBC 0x00406750 _$E148
+// FUNCTION: STBC 0x00406760 _$E147
 // FUNCTION: STBC 0x00406c70 _$E295
 // FUNCTION: STBC 0x00406c80 _$E294
-// FUNCTION: STBC 0x00406f10 _$E302
-// FUNCTION: STBC 0x00406f20 _$E301
-// FUNCTION: STBC 0x00407560 _$E306
-// FUNCTION: STBC 0x00407570 _$E305
+// FUNCTION: STBC 0x00406f10 _$E299
+// FUNCTION: STBC 0x00406f20 _$E298
+// FUNCTION: STBC 0x00407560 _$E303
+// FUNCTION: STBC 0x00407570 _$E302
 // FUNCTION: STBC 0x00407600 _$E310
 // FUNCTION: STBC 0x00407610 _$E309
 // FUNCTION: STBC 0x00407630 _$E314
@@ -131,12 +137,12 @@
 // FUNCTION: STBC 0x00407780 _$E452
 // FUNCTION: STBC 0x00407790 _$E457
 // FUNCTION: STBC 0x004077a0 _$E456
-// FUNCTION: STBC 0x004077b0 _$E107
-// FUNCTION: STBC 0x004077c0 _$E106
+// FUNCTION: STBC 0x004077b0 _$E153
+// FUNCTION: STBC 0x004077c0 _$E152
 // FUNCTION: STBC 0x004077d0 _$E461
 // FUNCTION: STBC 0x004077e0 _$E460
-// FUNCTION: STBC 0x004077f0 _$E112
-// FUNCTION: STBC 0x00407800 _$E111
+// FUNCTION: STBC 0x004077f0 _$E158
+// FUNCTION: STBC 0x00407800 _$E157
 // FUNCTION: STBC 0x00407810 _$E465
 // FUNCTION: STBC 0x00407820 _$E464
 // FUNCTION: STBC 0x00407830 _$E469
@@ -145,42 +151,42 @@
 // FUNCTION: STBC 0x00407860 _$E472
 // FUNCTION: STBC 0x00407870 _$E477
 // FUNCTION: STBC 0x00407880 _$E476
-// FUNCTION: STBC 0x00407890 _$E121
-// FUNCTION: STBC 0x004078a0 _$E120
+// FUNCTION: STBC 0x00407890 _$E167
+// FUNCTION: STBC 0x004078a0 _$E166
 // FUNCTION: STBC 0x004078b0 _$E481
 // FUNCTION: STBC 0x004078c0 _$E480
 // FUNCTION: STBC 0x004078d0 _$E485
 // FUNCTION: STBC 0x004078e0 _$E484
 // FUNCTION: STBC 0x004078f0 _$E489
 // FUNCTION: STBC 0x00407900 _$E488
-// FUNCTION: STBC 0x00407910 _$E127
-// FUNCTION: STBC 0x00407920 _$E126
-// FUNCTION: STBC 0x00407930 _$E132
-// FUNCTION: STBC 0x00407940 _$E131
-// FUNCTION: STBC 0x00407950 _$E162
-// FUNCTION: STBC 0x00407960 _$E161
+// FUNCTION: STBC 0x00407910 _$E173
+// FUNCTION: STBC 0x00407920 _$E172
+// FUNCTION: STBC 0x00407930 _$E178
+// FUNCTION: STBC 0x00407940 _$E177
+// FUNCTION: STBC 0x00407950 _$E188
+// FUNCTION: STBC 0x00407960 _$E187
 // FUNCTION: STBC 0x00407970 _$E493
 // FUNCTION: STBC 0x00407980 _$E492
-// FUNCTION: STBC 0x00407990 _$E167
-// FUNCTION: STBC 0x004079a0 _$E166
+// FUNCTION: STBC 0x00407990 _$E193
+// FUNCTION: STBC 0x004079a0 _$E192
 // FUNCTION: STBC 0x004079b0 _$E497
 // FUNCTION: STBC 0x004079c0 _$E496
 // FUNCTION: STBC 0x004079d0 _$E501
 // FUNCTION: STBC 0x004079e0 _$E500
-// FUNCTION: STBC 0x004079f0 _$E172
-// FUNCTION: STBC 0x00407a00 _$E171
+// FUNCTION: STBC 0x004079f0 _$E198
+// FUNCTION: STBC 0x00407a00 _$E197
 // FUNCTION: STBC 0x00407a10 _$E505
 // FUNCTION: STBC 0x00407a20 _$E504
-// FUNCTION: STBC 0x00407a30 _$E137
-// FUNCTION: STBC 0x00407a40 _$E136
+// FUNCTION: STBC 0x00407a30 _$E183
+// FUNCTION: STBC 0x00407a40 _$E182
 // FUNCTION: STBC 0x00407a50 _$E509
 // FUNCTION: STBC 0x00407a60 _$E508
 // FUNCTION: STBC 0x00407a70 _$E513
 // FUNCTION: STBC 0x00407a80 _$E512
-// FUNCTION: STBC 0x00407a90 _$E177
-// FUNCTION: STBC 0x00407aa0 _$E176
-// FUNCTION: STBC 0x00407ab0 _$E182
-// FUNCTION: STBC 0x00407ac0 _$E181
+// FUNCTION: STBC 0x00407a90 _$E203
+// FUNCTION: STBC 0x00407aa0 _$E202
+// FUNCTION: STBC 0x00407ab0 _$E208
+// FUNCTION: STBC 0x00407ac0 _$E207
 // FUNCTION: STBC 0x00407ad0 _$E517
 // FUNCTION: STBC 0x00407ae0 _$E516
 // FUNCTION: STBC 0x00407af0 _$E521
@@ -197,24 +203,20 @@
 // FUNCTION: STBC 0x00407ba0 _$E540
 // FUNCTION: STBC 0x00407bb0 _$E545
 // FUNCTION: STBC 0x00407bc0 _$E544
-// FUNCTION: STBC 0x00407bd0 _$E187
-// FUNCTION: STBC 0x00407be0 _$E186
+// FUNCTION: STBC 0x00407bd0 _$E213
+// FUNCTION: STBC 0x00407be0 _$E212
 // FUNCTION: STBC 0x00407bf0 _$E549
 // FUNCTION: STBC 0x00407c00 _$E548
-// FUNCTION: STBC 0x00407c10 _$E192
-// FUNCTION: STBC 0x00407c20 _$E191
-// FUNCTION: STBC 0x00407c30 _$E197
-// FUNCTION: STBC 0x00407c40 _$E196
+// FUNCTION: STBC 0x00407c10 _$E218
+// FUNCTION: STBC 0x00407c20 _$E217
+// FUNCTION: STBC 0x00407c30 _$E223
+// FUNCTION: STBC 0x00407c40 _$E222
 // FUNCTION: STBC 0x00407e20 _$E553
 // FUNCTION: STBC 0x00407e30 _$E552
 // FUNCTION: STBC 0x00407e40 _$E558
 // FUNCTION: STBC 0x00407e50 _$E557
 // FUNCTION: STBC 0x00407e60 _$E376
 // FUNCTION: STBC 0x00407e70 _$E375
-// FUNCTION: STBC 0x00407e80 _$E562
-// FUNCTION: STBC 0x00407e90 _$E561
-// FUNCTION: STBC 0x00407ea0 _$E566
-// FUNCTION: STBC 0x00407eb0 _$E565
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00405860 _$E397
@@ -268,9 +270,9 @@ void Game::Init( void ) {
 	player = NULL;
 	godMode = false;
 	missionLoaded = false;
-	unknown64 = NULL;
+	episodeLoadedEvent = NULL;
 	preLoadDoneEvent = NULL;
-	unknown6C = NULL;
+	pendingTerminateEvent = NULL;
 }
 
 /*
@@ -293,7 +295,7 @@ Game::GetObjType
 */
 // FUNCTION: STBC 0x00405b40
 int Game::GetObjType( void ) {
-	return GAME_TYPE;
+	return CT_GAME;
 }
 
 /*
@@ -303,7 +305,7 @@ Game::IsTypeOf
 */
 // FUNCTION: STBC 0x00405b50
 bool Game::IsTypeOf( int type ) {
-	if ( type == GAME_TYPE ) {
+	if ( type == CT_GAME ) {
 		return true;
 	}
 	return ScriptObject::IsTypeOf( type );
@@ -472,7 +474,7 @@ Game::~Game( void ) {
 Game::Start
 
 The main menu is told, the player's camera is made, and the CD check
-runs; CDCheckPassed goes on from there.
+runs; Initialize goes on from there.
 ================
 */
 // FUNCTION: STBC 0x00406040
@@ -493,7 +495,7 @@ void Game::Start( TGEvent *event ) {
 
 /*
 ================
-Game::CDCheckPassed
+Game::Initialize
 
 The script is initialized behind the loading movie (outside
 multiplayer), the player's reticle is made, and the viewscreen and the
@@ -501,9 +503,10 @@ friendly-fire counts are reset.
 ================
 */
 // FUNCTION: STBC 0x004060c0
-void Game::CDCheckPassed( void ) {
+void Game::Initialize( void ) {
 	TGEvent *event = initializeEvent;
 	initializeEvent = NULL;
+	// mainmenu.py:4489 says SetupGameFont is "called from Game::Initialize(), to set our default flight font".
 	PyEmbed::CallFunction( "MainMenu.mainmenu", "SetupGameFont", NULL, NULL, NULL, NULL );
 	PyErr_Print();
 	if ( !g_kUtopiaModule.IsMultiplayer() ) {
@@ -576,7 +579,7 @@ The event is kept for ReallyTerminate.
 */
 // FUNCTION: STBC 0x004062b0
 void Game::Terminate( TGEvent *event ) {
-	unknown6C = event;
+	pendingTerminateEvent = event;
 	ReallyTerminate( NULL );
 }
 
@@ -601,10 +604,10 @@ void Game::ReallyTerminate( TGEvent *event ) {
 		topWindow->AllowMouseInput( true );
 	}
 	if ( event != NULL && !( (TGBoolEvent *)event )->GetBool() ) {
-		if ( unknown6C != NULL ) {
-			unknown6C->DecRefCount();
+		if ( pendingTerminateEvent != NULL ) {
+			pendingTerminateEvent->DecRefCount();
 		}
-		unknown6C = NULL;
+		pendingTerminateEvent = NULL;
 		return;
 	}
 
@@ -616,9 +619,9 @@ void Game::ReallyTerminate( TGEvent *event ) {
 	Backdrop::DeleteAll();
 	PyEmbed::CallFunction( "LoadBridge", "Terminate", NULL, NULL, NULL, NULL );
 	PyEmbed::CallFunction( "Camera", "ClearGlobals", NULL, NULL, NULL, NULL );
-	ScriptObject::Terminate( unknown6C );
-	if ( unknown6C != NULL ) {
-		unknown6C->DecRefCount();
+	ScriptObject::Terminate( pendingTerminateEvent );
+	if ( pendingTerminateEvent != NULL ) {
+		pendingTerminateEvent->DecRefCount();
 	}
 	g_kLODModelManager.ForgetAll();
 	g_kModelManager.FreeAllModels();
@@ -667,7 +670,7 @@ void Game::LoadEpisode( char *name, TGEvent *doneEvent ) {
 			event->SetString( name );
 			episode->Terminate( event );
 			currentEpisode = NULL;
-			unknown64 = doneEvent;
+			episodeLoadedEvent = doneEvent;
 			if ( doneEvent != NULL ) {
 				doneEvent->IncRefCount();
 			}
@@ -683,8 +686,8 @@ void Game::LoadEpisode( char *name, TGEvent *doneEvent ) {
 		return;
 	}
 	currentEpisode = episode;
-	if ( unknown64 == NULL ) {
-		unknown64 = doneEvent;
+	if ( episodeLoadedEvent == NULL ) {
+		episodeLoadedEvent = doneEvent;
 		if ( doneEvent != NULL ) {
 			doneEvent->IncRefCount();
 		}
@@ -1077,14 +1080,14 @@ TGSound *Game::LoadSoundInGroup( char *fileName, char *name, char *group, long f
 
 /*
 ================
-Game::WriteToStream
+Game::Serialize
 
 The tactical window is saved with the game when it is not shown.
 ================
 */
 // FUNCTION: STBC 0x00406d80
-bool Game::WriteToStream( TGStream *stream ) {
-	if ( !ScriptObject::WriteToStream( stream ) ) {
+bool Game::Serialize( TGStream *stream ) {
+	if ( !ScriptObject::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteLong( score );
@@ -1093,16 +1096,16 @@ bool Game::WriteToStream( TGStream *stream ) {
 	stream->WriteLong( torpsFired );
 	stream->WriteLong( torpsHit );
 	stream->WriteFloat( unknown4C );
-	stream->VirtualSlot11( lastSavedGame );
+	stream->WriteAllocatedString( lastSavedGame );
 	stream->WriteID( GetSavedID( player ) );
 	stream->WriteID( playerGroup != NULL ? playerGroup->GetObjID() : 0 );
 	stream->WriteID( playerCameraID );
 	stream->WriteBool( godMode );
 	stream->WriteBool( missionLoaded );
-	stream->WriteID( GetSavedID( unknown64 ) );
+	stream->WriteID( GetSavedID( episodeLoadedEvent ) );
 	stream->WriteID( GetSavedID( preLoadDoneEvent ) );
 	stream->WriteBool( currentEpisode != NULL );
-	if ( currentEpisode != NULL && !currentEpisode->WriteToStream( stream ) ) {
+	if ( currentEpisode != NULL && !currentEpisode->Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteInt( difficulty );
@@ -1110,7 +1113,7 @@ bool Game::WriteToStream( TGStream *stream ) {
 	if ( window != NULL ) {
 		if ( window->GetParent() == NULL ) {
 			stream->WriteBool( true );
-			window->WriteToStream( stream );
+			window->Serialize( stream );
 		} else {
 			stream->WriteBool( false );
 		}
@@ -1121,21 +1124,21 @@ bool Game::WriteToStream( TGStream *stream ) {
 		stream->WriteFloat( difficultyMultipliers[i] );
 		stream->WriteFloat( defaultDifficultyMultipliers[i] );
 	}
-	stream->VirtualSlot11( playerHardpointFileName );
+	stream->WriteAllocatedString( playerHardpointFileName );
 	return true;
 }
 
 /*
 ================
-Game::ReadFromStream
+Game::UnSerialize
 
 The loaded game becomes the current one. A saved tactical window is
 read back as an object of its own.
 ================
 */
 // FUNCTION: STBC 0x00406f30
-bool Game::ReadFromStream( TGStream *stream ) {
-	if ( !ScriptObject::ReadFromStream( stream ) ) {
+bool Game::UnSerialize( TGStream *stream ) {
+	if ( !ScriptObject::UnSerialize( stream ) ) {
 		return false;
 	}
 	score = stream->ReadLong();
@@ -1144,13 +1147,13 @@ bool Game::ReadFromStream( TGStream *stream ) {
 	torpsFired = stream->ReadLong();
 	torpsHit = stream->ReadLong();
 	unknown4C = stream->ReadFloat();
-	lastSavedGame = stream->VirtualSlot10( -1 );
+	lastSavedGame = stream->ReadAllocatedString( -1 );
 	player = (ShipClass *)stream->ReadID();
 	playerGroup = (ObjectGroup *)stream->ReadID();
 	playerCameraID = stream->ReadID();
 	godMode = stream->ReadBool();
 	missionLoaded = stream->ReadBool();
-	unknown64 = (TGEvent *)stream->ReadID();
+	episodeLoadedEvent = (TGEvent *)stream->ReadID();
 	preLoadDoneEvent = (TGEvent *)stream->ReadID();
 	currentEpisode = NULL;
 	if ( stream->ReadBool() == true ) {
@@ -1165,7 +1168,7 @@ bool Game::ReadFromStream( TGStream *stream ) {
 		difficultyMultipliers[i] = stream->ReadFloat();
 		defaultDifficultyMultipliers[i] = stream->ReadFloat();
 	}
-	playerHardpointFileName = stream->VirtualSlot10( -1 );
+	playerHardpointFileName = stream->ReadAllocatedString( -1 );
 	return true;
 }
 
@@ -1185,7 +1188,7 @@ bool Game::FixUpPointers( void ) {
 	if ( playerGroup != NULL && GetTGObjectPtr( (long)playerGroup ) == NULL ) {
 		return false;
 	}
-	if ( unknown64 != NULL && TGEvent::GetTGEventPtr( (long)unknown64 ) == NULL ) {
+	if ( episodeLoadedEvent != NULL && TGEvent::GetTGEventPtr( (long)episodeLoadedEvent ) == NULL ) {
 		return false;
 	}
 	if ( preLoadDoneEvent != NULL && TGEvent::GetTGEventPtr( (long)preLoadDoneEvent ) == NULL ) {
@@ -1204,7 +1207,7 @@ void Game::PostFixUp( void ) {
 	ScriptObject::PostFixUp();
 	player = (ShipClass *)GetSavedObject( (long)player );
 	playerGroup = (ObjectGroup *)GetSavedObject( (long)playerGroup );
-	unknown64 = TGEvent::GetSavedEvent( (long)unknown64 );
+	episodeLoadedEvent = TGEvent::GetSavedEvent( (long)episodeLoadedEvent );
 	preLoadDoneEvent = TGEvent::GetSavedEvent( (long)preLoadDoneEvent );
 }
 
@@ -1289,10 +1292,10 @@ void Game::MissionLoaded( void ) {
 		PyErr_Print();
 		g_kUtopiaModule.ForceUnpause();
 	}
-	if ( unknown64 != NULL ) {
-		g_kEventManager.AddEvent( unknown64 );
-		unknown64->DecRefCount();
-		unknown64 = NULL;
+	if ( episodeLoadedEvent != NULL ) {
+		g_kEventManager.AddEvent( episodeLoadedEvent );
+		episodeLoadedEvent->DecRefCount();
+		episodeLoadedEvent = NULL;
 	}
 }
 

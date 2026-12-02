@@ -60,8 +60,8 @@ public:
 				sampleBytesSentWithHeaders += bytes + headerSize;
 			}
 
-	float	GetLastReceiveTime( void ) { return unknown2C; }	// invented name
-	float	GetLastSendTime( void ) { return unknown30; }		// invented name
+	float	GetLastReceiveTime( void ) { return lastReceiveTime; }	// invented name
+	float	GetLastSendTime( void ) { return lastSendTime; }		// invented name
 
 	int				GetConnectAddress( void ) { return connectAddress; }
 	TGString *		GetName( void ) { return &name; }
@@ -84,12 +84,12 @@ public:
 	int				netID;				// 0x18 the key of TGPlayerList; ChangePlayerNetID sets it (TGNetPlayer_GetNetID)
 	int				address;			// 0x1C what GetPlayerFromAddress matches (TGNetPlayer_GetNetAddress)
 	int				connectUID;			// 0x20 (TGNetPlayer_GetConnectUID, SetConnectUID)
-	unsigned short	unknown24;			// 0x24
-	unsigned short	unknown26;			// 0x26
-	unsigned short	unknown28;			// 0x28 the sequence number of the next guaranteed message expected from the player
-	unsigned short	unknown2A;			// 0x2A
-	float			unknown2C;			// 0x2C the clock when the player was made, and when a message last came from it
-	float			unknown30;			// 0x30 the clock when the player was made, and when a message last went to it
+	unsigned short	expectedSystemSequence;	// 0x24 the sequence number of the next guaranteed system message expected from the player (name invented)
+	unsigned short	nextSystemSequence;	// 0x26 the sequence number QueueMessage gives the next guaranteed system message to the player (name invented)
+	unsigned short	expectedSequence;			// 0x28 the sequence number of the next guaranteed message expected from the player (name invented)
+	unsigned short	nextSequence;		// 0x2A the same for the other guaranteed messages (name invented)
+	float			lastReceiveTime;			// 0x2C the clock when the player was made, and when a message last came from it (name invented)
+	float			lastSendTime;			// 0x30 the clock when the player was made, and when a message last went to it (name invented)
 	int				bytesReceived;		// 0x34 the profile's totals and the counts of the open sample ("Received BPS")
 	int				sampleBytesReceived;	// 0x38
 	int				bytesReceivedWithHeaders;	// 0x3C ("Received Plus Header BPS")
@@ -102,9 +102,9 @@ public:
 	int				bytesPerSecondFrom;	// 0x58 (TGNetPlayer_GetBytesPerSecondFrom)
 	int				bytesPerSecondTo;	// 0x5C (TGNetPlayer_GetBytesPerSecondTo)
 	float			lastSampleTime;		// 0x60 the time of the last profile sample
-	TGLinkedList<TGMessage>	unknown64;	// 0x64
-	TGLinkedList<TGMessage>	unknown80;	// 0x80
-	TGLinkedList<TGMessage>	unknown9C;	// 0x9C the acknowledgements (TGAckMessage) to send to the player; a message list (SendMessages removes from it through the message list's RemoveAt 0x6B78D0)
+	TGLinkedList<TGMessage>	queuedMessages;	// 0x64 the messages QueueMessage queued for the player, not yet sent (name invented)
+	TGLinkedList<TGMessage>	unacknowledgedMessages;	// 0x80 the guaranteed messages sent and not yet acknowledged, resent until they are (name invented)
+	TGLinkedList<TGMessage>	queuedAcks;	// 0x9C (name invented) the acknowledgements (TGAckMessage) to send to the player; a message list (SendMessages removes from it through the message list's RemoveAt 0x6B78D0)
 	float			disconnectTime;		// 0xB8 the clock when the network marked the player disconnected (invented name)
 	bool			disconnected;		// 0xBC set by TGNetwork when the player is to go (invented name)
 };

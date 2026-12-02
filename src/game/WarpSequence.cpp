@@ -29,8 +29,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004d75a0 _$E511
-// FUNCTION: STBC 0x004d75c0 _$E510
+// FUNCTION: STBC 0x004d75a0 _$E512
+// FUNCTION: STBC 0x004d75c0 _$E511
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004d5990 _$E32
@@ -43,10 +43,10 @@
 // FUNCTION: STBC 0x004d5a00 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004d5a10 _$E66
-// FUNCTION: STBC 0x004d5a20 _$E65
-// FUNCTION: STBC 0x004d5a30 _$E307
-// FUNCTION: STBC 0x004d5a40 _$E306
+// FUNCTION: STBC 0x004d5a10 _$E73
+// FUNCTION: STBC 0x004d5a20 _$E72
+// FUNCTION: STBC 0x004d5a30 _$E220
+// FUNCTION: STBC 0x004d5a40 _$E219
 // FUNCTION: STBC 0x004d5a50 _$E77
 // FUNCTION: STBC 0x004d5a60 _$E76
 // FUNCTION: STBC 0x004d5a70 _$E81
@@ -55,18 +55,18 @@
 // FUNCTION: STBC 0x004d5aa0 _$E84
 // FUNCTION: STBC 0x004d5ab0 _$E89
 // FUNCTION: STBC 0x004d5ac0 _$E88
-// FUNCTION: STBC 0x004d6020 _$E206
-// FUNCTION: STBC 0x004d6030 _$E205
-// FUNCTION: STBC 0x004d6d90 _$E148
-// FUNCTION: STBC 0x004d6da0 _$E147
-// FUNCTION: STBC 0x004d6db0 _$E161
-// FUNCTION: STBC 0x004d6dc0 _$E160
-// FUNCTION: STBC 0x004d6dd0 _$E211
-// FUNCTION: STBC 0x004d6de0 _$E210
+// FUNCTION: STBC 0x004d6020 _$E104
+// FUNCTION: STBC 0x004d6030 _$E103
+// FUNCTION: STBC 0x004d6d90 _$E227
+// FUNCTION: STBC 0x004d6da0 _$E226
+// FUNCTION: STBC 0x004d6db0 _$E240
+// FUNCTION: STBC 0x004d6dc0 _$E239
+// FUNCTION: STBC 0x004d6dd0 _$E109
+// FUNCTION: STBC 0x004d6de0 _$E108
 // FUNCTION: STBC 0x004d6df0 _$E312
 // FUNCTION: STBC 0x004d6e00 _$E311
-// FUNCTION: STBC 0x004d6e10 _$E215
-// FUNCTION: STBC 0x004d6e20 _$E214
+// FUNCTION: STBC 0x004d6e10 _$E113
+// FUNCTION: STBC 0x004d6e20 _$E112
 // FUNCTION: STBC 0x004d6e30 _$E316
 // FUNCTION: STBC 0x004d6e40 _$E315
 // FUNCTION: STBC 0x004d6e50 _$E323
@@ -75,20 +75,20 @@
 // FUNCTION: STBC 0x004d6e80 _$E351
 // FUNCTION: STBC 0x004d6e90 _$E356
 // FUNCTION: STBC 0x004d6ea0 _$E355
-// FUNCTION: STBC 0x004d6eb0 _$E106
-// FUNCTION: STBC 0x004d6ec0 _$E105
-// FUNCTION: STBC 0x004d6ed0 _$E234
-// FUNCTION: STBC 0x004d6ee0 _$E233
-// FUNCTION: STBC 0x004d6ef0 _$E241
-// FUNCTION: STBC 0x004d6f00 _$E240
-// FUNCTION: STBC 0x004d6f10 _$E245
-// FUNCTION: STBC 0x004d6f20 _$E244
-// FUNCTION: STBC 0x004d6f30 _$E249
-// FUNCTION: STBC 0x004d6f40 _$E248
-// FUNCTION: STBC 0x004d6f50 _$E253
-// FUNCTION: STBC 0x004d6f60 _$E252
-// FUNCTION: STBC 0x004d6f70 _$E259
-// FUNCTION: STBC 0x004d6f80 _$E258
+// FUNCTION: STBC 0x004d6eb0 _$E245
+// FUNCTION: STBC 0x004d6ec0 _$E244
+// FUNCTION: STBC 0x004d6ed0 _$E137
+// FUNCTION: STBC 0x004d6ee0 _$E136
+// FUNCTION: STBC 0x004d6ef0 _$E141
+// FUNCTION: STBC 0x004d6f00 _$E140
+// FUNCTION: STBC 0x004d6f10 _$E145
+// FUNCTION: STBC 0x004d6f20 _$E144
+// FUNCTION: STBC 0x004d6f30 _$E152
+// FUNCTION: STBC 0x004d6f40 _$E151
+// FUNCTION: STBC 0x004d6f50 _$E156
+// FUNCTION: STBC 0x004d6f60 _$E155
+// FUNCTION: STBC 0x004d6f70 _$E162
+// FUNCTION: STBC 0x004d6f80 _$E161
 // FUNCTION: STBC 0x004d6f90 _$E360
 // FUNCTION: STBC 0x004d6fa0 _$E359
 // FUNCTION: STBC 0x004d6fb0 _$E364
@@ -109,12 +109,12 @@
 // FUNCTION: STBC 0x004d70a0 _$E391
 // FUNCTION: STBC 0x004d70b0 _$E396
 // FUNCTION: STBC 0x004d70c0 _$E395
-// FUNCTION: STBC 0x004d70d0 _$E111
-// FUNCTION: STBC 0x004d70e0 _$E110
+// FUNCTION: STBC 0x004d70d0 _$E250
+// FUNCTION: STBC 0x004d70e0 _$E249
 // FUNCTION: STBC 0x004d70f0 _$E400
 // FUNCTION: STBC 0x004d7100 _$E399
-// FUNCTION: STBC 0x004d7110 _$E116
-// FUNCTION: STBC 0x004d7120 _$E115
+// FUNCTION: STBC 0x004d7110 _$E255
+// FUNCTION: STBC 0x004d7120 _$E254
 // FUNCTION: STBC 0x004d7130 _$E404
 // FUNCTION: STBC 0x004d7140 _$E403
 // FUNCTION: STBC 0x004d7150 _$E408
@@ -123,42 +123,42 @@
 // FUNCTION: STBC 0x004d7180 _$E411
 // FUNCTION: STBC 0x004d7190 _$E416
 // FUNCTION: STBC 0x004d71a0 _$E415
-// FUNCTION: STBC 0x004d71b0 _$E125
-// FUNCTION: STBC 0x004d71c0 _$E124
+// FUNCTION: STBC 0x004d71b0 _$E197
+// FUNCTION: STBC 0x004d71c0 _$E196
 // FUNCTION: STBC 0x004d71d0 _$E420
 // FUNCTION: STBC 0x004d71e0 _$E419
 // FUNCTION: STBC 0x004d71f0 _$E424
 // FUNCTION: STBC 0x004d7200 _$E423
 // FUNCTION: STBC 0x004d7210 _$E428
 // FUNCTION: STBC 0x004d7220 _$E427
-// FUNCTION: STBC 0x004d7230 _$E131
-// FUNCTION: STBC 0x004d7240 _$E130
-// FUNCTION: STBC 0x004d7250 _$E136
-// FUNCTION: STBC 0x004d7260 _$E135
-// FUNCTION: STBC 0x004d7270 _$E166
-// FUNCTION: STBC 0x004d7280 _$E165
+// FUNCTION: STBC 0x004d7230 _$E261
+// FUNCTION: STBC 0x004d7240 _$E260
+// FUNCTION: STBC 0x004d7250 _$E266
+// FUNCTION: STBC 0x004d7260 _$E265
+// FUNCTION: STBC 0x004d7270 _$E276
+// FUNCTION: STBC 0x004d7280 _$E275
 // FUNCTION: STBC 0x004d72c0 _$E432
 // FUNCTION: STBC 0x004d72d0 _$E431
-// FUNCTION: STBC 0x004d72e0 _$E171
-// FUNCTION: STBC 0x004d72f0 _$E170
+// FUNCTION: STBC 0x004d72e0 _$E281
+// FUNCTION: STBC 0x004d72f0 _$E280
 // FUNCTION: STBC 0x004d7300 _$E436
 // FUNCTION: STBC 0x004d7310 _$E435
 // FUNCTION: STBC 0x004d7320 _$E440
 // FUNCTION: STBC 0x004d7330 _$E439
-// FUNCTION: STBC 0x004d7340 _$E176
-// FUNCTION: STBC 0x004d7350 _$E175
+// FUNCTION: STBC 0x004d7340 _$E286
+// FUNCTION: STBC 0x004d7350 _$E285
 // FUNCTION: STBC 0x004d7360 _$E444
 // FUNCTION: STBC 0x004d7370 _$E443
-// FUNCTION: STBC 0x004d7380 _$E141
-// FUNCTION: STBC 0x004d7390 _$E140
+// FUNCTION: STBC 0x004d7380 _$E271
+// FUNCTION: STBC 0x004d7390 _$E270
 // FUNCTION: STBC 0x004d73a0 _$E448
 // FUNCTION: STBC 0x004d73b0 _$E447
 // FUNCTION: STBC 0x004d73c0 _$E452
 // FUNCTION: STBC 0x004d73d0 _$E451
-// FUNCTION: STBC 0x004d73e0 _$E181
-// FUNCTION: STBC 0x004d73f0 _$E180
-// FUNCTION: STBC 0x004d7400 _$E186
-// FUNCTION: STBC 0x004d7410 _$E185
+// FUNCTION: STBC 0x004d73e0 _$E291
+// FUNCTION: STBC 0x004d73f0 _$E290
+// FUNCTION: STBC 0x004d7400 _$E296
+// FUNCTION: STBC 0x004d7410 _$E295
 // FUNCTION: STBC 0x004d7420 _$E456
 // FUNCTION: STBC 0x004d7430 _$E455
 // FUNCTION: STBC 0x004d7440 _$E460
@@ -175,14 +175,14 @@
 // FUNCTION: STBC 0x004d74f0 _$E479
 // FUNCTION: STBC 0x004d7500 _$E484
 // FUNCTION: STBC 0x004d7510 _$E483
-// FUNCTION: STBC 0x004d7520 _$E191
-// FUNCTION: STBC 0x004d7530 _$E190
+// FUNCTION: STBC 0x004d7520 _$E301
+// FUNCTION: STBC 0x004d7530 _$E300
 // FUNCTION: STBC 0x004d7540 _$E488
 // FUNCTION: STBC 0x004d7550 _$E487
-// FUNCTION: STBC 0x004d7560 _$E196
-// FUNCTION: STBC 0x004d7570 _$E195
-// FUNCTION: STBC 0x004d7580 _$E201
-// FUNCTION: STBC 0x004d7590 _$E200
+// FUNCTION: STBC 0x004d7560 _$E192
+// FUNCTION: STBC 0x004d7570 _$E191
+// FUNCTION: STBC 0x004d7580 _$E306
+// FUNCTION: STBC 0x004d7590 _$E305
 // FUNCTION: STBC 0x004d75d0 _$E492
 // FUNCTION: STBC 0x004d75e0 _$E491
 // FUNCTION: STBC 0x004d75f0 _$E497
@@ -199,7 +199,7 @@ The object as a WarpSequence; NULL when it is none.
 */
 // FUNCTION: STBC 0x004d5ad0
 WarpSequence *WarpSequence::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( WARPSEQUENCE_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_WARP_SEQUENCE ) ) {
 		return (WarpSequence *)object;
 	}
 	return NULL;
@@ -600,7 +600,6 @@ placement.
 ================
 */
 // FUNCTION: STBC 0x004d66b0
-// PARKED: register allocation: retail keeps the warp engines in ebp and the event type / zero constants in edi, this build the reverse; calls, frame and the exit point's copy agree
 void WarpSequence::Play( void ) {
 	ShipClass *ship = ShipClass::GetObjectByID( NULL, shipID );
 	if ( ship == NULL ) {
@@ -665,18 +664,18 @@ void WarpSequence::Play( void ) {
 
 /*
 ================
-WarpSequence::WriteToStream
+WarpSequence::Serialize
 ================
 */
 // FUNCTION: STBC 0x004d6a70
-bool WarpSequence::WriteToStream( TGStream *stream ) {
-	if ( !TGSequence::WriteToStream( stream ) ) {
+bool WarpSequence::Serialize( TGStream *stream ) {
+	if ( !TGSequence::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( shipID );
 	stream->WriteID( GetSavedID( origin ) );
-	stream->VirtualSlot11( destination );
-	stream->VirtualSlot11( placementName );
+	stream->WriteAllocatedString( destination );
+	stream->WriteAllocatedString( placementName );
 	stream->WriteFloat( timeToWarp );
 	stream->WriteID( beforeWarpID );
 	stream->WriteID( duringWarpID );
@@ -691,8 +690,8 @@ bool WarpSequence::WriteToStream( TGStream *stream ) {
 	stream->WriteID( moveAction1ID );
 	stream->WriteID( moveAction2ID );
 	stream->WriteID( eventDestinationID );
-	stream->VirtualSlot11( destinationMission );
-	stream->VirtualSlot11( destinationEpisode );
+	stream->WriteAllocatedString( destinationMission );
+	stream->WriteAllocatedString( destinationEpisode );
 	stream->WriteFloat( exitPoint.x );
 	stream->WriteFloat( exitPoint.y );
 	stream->WriteFloat( exitPoint.z );
@@ -701,18 +700,18 @@ bool WarpSequence::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-WarpSequence::ReadFromStream
+WarpSequence::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x004d6bd0
-bool WarpSequence::ReadFromStream( TGStream *stream ) {
-	if ( !TGSequence::ReadFromStream( stream ) ) {
+bool WarpSequence::UnSerialize( TGStream *stream ) {
+	if ( !TGSequence::UnSerialize( stream ) ) {
 		return false;
 	}
 	shipID = stream->ReadID();
 	origin = (SetClass *)stream->ReadID();
-	destination = stream->VirtualSlot10( -1 );
-	placementName = stream->VirtualSlot10( -1 );
+	destination = stream->ReadAllocatedString( -1 );
+	placementName = stream->ReadAllocatedString( -1 );
 	timeToWarp = stream->ReadFloat();
 	beforeWarpID = stream->ReadID();
 	duringWarpID = stream->ReadID();
@@ -727,8 +726,8 @@ bool WarpSequence::ReadFromStream( TGStream *stream ) {
 	moveAction1ID = stream->ReadID();
 	moveAction2ID = stream->ReadID();
 	eventDestinationID = stream->ReadID();
-	destinationMission = stream->VirtualSlot10( -1 );
-	destinationEpisode = stream->VirtualSlot10( -1 );
+	destinationMission = stream->ReadAllocatedString( -1 );
+	destinationEpisode = stream->ReadAllocatedString( -1 );
 	exitPoint.x = stream->ReadFloat();
 	exitPoint.y = stream->ReadFloat();
 	exitPoint.z = stream->ReadFloat();

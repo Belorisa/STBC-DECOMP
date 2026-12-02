@@ -27,8 +27,8 @@
 #include "NiSource.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004e34d0 _$E45
-// FUNCTION: STBC 0x004e34e0 _$E44
+// FUNCTION: STBC 0x004e34d0 _$E52
+// FUNCTION: STBC 0x004e34e0 _$E51
 // FUNCTION: STBC 0x004e3510 _$E56
 // FUNCTION: STBC 0x004e3520 _$E55
 // FUNCTION: STBC 0x004e3540 _$E60
@@ -37,46 +37,46 @@
 // FUNCTION: STBC 0x004e3570 _$E63
 // FUNCTION: STBC 0x004e3580 _$E68
 // FUNCTION: STBC 0x004e3590 _$E67
-// FUNCTION: STBC 0x004e34f0 _$E234
-// FUNCTION: STBC 0x004e3500 _$E233
-// FUNCTION: STBC 0x004e35a0 _$E192
-// FUNCTION: STBC 0x004e35b0 _$E191
-// FUNCTION: STBC 0x004e35c0 _$E134
-// FUNCTION: STBC 0x004e35d0 _$E133
-// FUNCTION: STBC 0x004e35e0 _$E147
-// FUNCTION: STBC 0x004e35f0 _$E146
-// FUNCTION: STBC 0x004e3600 _$E197
-// FUNCTION: STBC 0x004e3610 _$E196
+// FUNCTION: STBC 0x004e34f0 _$E157
+// FUNCTION: STBC 0x004e3500 _$E156
+// FUNCTION: STBC 0x004e35a0 _$E90
+// FUNCTION: STBC 0x004e35b0 _$E89
+// FUNCTION: STBC 0x004e35c0 _$E164
+// FUNCTION: STBC 0x004e35d0 _$E163
+// FUNCTION: STBC 0x004e35e0 _$E177
+// FUNCTION: STBC 0x004e35f0 _$E176
+// FUNCTION: STBC 0x004e3600 _$E95
+// FUNCTION: STBC 0x004e3610 _$E94
 // FUNCTION: STBC 0x004e3620 _$E239
 // FUNCTION: STBC 0x004e3630 _$E238
-// FUNCTION: STBC 0x004e3650 _$E201
-// FUNCTION: STBC 0x004e3660 _$E200
+// FUNCTION: STBC 0x004e3650 _$E99
+// FUNCTION: STBC 0x004e3660 _$E98
 // FUNCTION: STBC 0x004e3670 _$E243
 // FUNCTION: STBC 0x004e3680 _$E242
 // FUNCTION: STBC 0x004e3690 _$E250
 // FUNCTION: STBC 0x004e36a0 _$E249
-// FUNCTION: STBC 0x004e36b0 _$E272
-// FUNCTION: STBC 0x004e36c0 _$E271
-// FUNCTION: STBC 0x004e36d0 _$E276
-// FUNCTION: STBC 0x004e36e0 _$E275
-// FUNCTION: STBC 0x004e36f0 _$E92
-// FUNCTION: STBC 0x004e3700 _$E91
+// FUNCTION: STBC 0x004e36b0 _$E269
+// FUNCTION: STBC 0x004e36c0 _$E268
+// FUNCTION: STBC 0x004e36d0 _$E273
+// FUNCTION: STBC 0x004e36e0 _$E272
+// FUNCTION: STBC 0x004e36f0 _$E182
+// FUNCTION: STBC 0x004e3700 _$E181
 // FUNCTION: STBC 0x004e3710 _$E258
 // FUNCTION: STBC 0x004e3720 _$E257
-// FUNCTION: STBC 0x004e3730 _$E265
-// FUNCTION: STBC 0x004e3740 _$E264
-// FUNCTION: STBC 0x004e3750 _$E288
-// FUNCTION: STBC 0x004e3760 _$E287
+// FUNCTION: STBC 0x004e3730 _$E262
+// FUNCTION: STBC 0x004e3740 _$E261
+// FUNCTION: STBC 0x004e3750 _$E285
+// FUNCTION: STBC 0x004e3760 _$E284
 // FUNCTION: STBC 0x004e3770 _$E292
 // FUNCTION: STBC 0x004e3780 _$E291
 // FUNCTION: STBC 0x004e3790 _$E332
 // FUNCTION: STBC 0x004e37a0 _$E331
 // FUNCTION: STBC 0x004e37b0 _$E338
 // FUNCTION: STBC 0x004e37c0 _$E337
-// FUNCTION: STBC 0x004e3810 _$E280
-// FUNCTION: STBC 0x004e3820 _$E279
-// FUNCTION: STBC 0x004e3830 _$E284
-// FUNCTION: STBC 0x004e3840 _$E283
+// FUNCTION: STBC 0x004e3810 _$E277
+// FUNCTION: STBC 0x004e3820 _$E276
+// FUNCTION: STBC 0x004e3830 _$E281
+// FUNCTION: STBC 0x004e3840 _$E280
 // FUNCTION: STBC 0x004e3850 _$E296
 // FUNCTION: STBC 0x004e3860 _$E295
 // FUNCTION: STBC 0x004e3870 _$E300
@@ -93,12 +93,12 @@
 // FUNCTION: STBC 0x004e3920 _$E319
 // FUNCTION: STBC 0x004e3930 _$E324
 // FUNCTION: STBC 0x004e3940 _$E323
-// FUNCTION: STBC 0x004e3950 _$E97
-// FUNCTION: STBC 0x004e3960 _$E96
+// FUNCTION: STBC 0x004e3950 _$E187
+// FUNCTION: STBC 0x004e3960 _$E186
 // FUNCTION: STBC 0x004e3970 _$E328
 // FUNCTION: STBC 0x004e3980 _$E327
-// FUNCTION: STBC 0x004e3990 _$E102
-// FUNCTION: STBC 0x004e39a0 _$E101
+// FUNCTION: STBC 0x004e3990 _$E192
+// FUNCTION: STBC 0x004e39a0 _$E191
 // FUNCTION: STBC 0x004e39b0 _$E342
 // FUNCTION: STBC 0x004e39c0 _$E341
 // FUNCTION: STBC 0x004e39d0 _$E346
@@ -107,42 +107,42 @@
 // FUNCTION: STBC 0x004e3a00 _$E349
 // FUNCTION: STBC 0x004e3a10 _$E354
 // FUNCTION: STBC 0x004e3a20 _$E353
-// FUNCTION: STBC 0x004e3a30 _$E111
-// FUNCTION: STBC 0x004e3a40 _$E110
+// FUNCTION: STBC 0x004e3a30 _$E145
+// FUNCTION: STBC 0x004e3a40 _$E144
 // FUNCTION: STBC 0x004e3a50 _$E358
 // FUNCTION: STBC 0x004e3a60 _$E357
 // FUNCTION: STBC 0x004e3a70 _$E362
 // FUNCTION: STBC 0x004e3a80 _$E361
 // FUNCTION: STBC 0x004e3a90 _$E366
 // FUNCTION: STBC 0x004e3aa0 _$E365
-// FUNCTION: STBC 0x004e3ab0 _$E117
-// FUNCTION: STBC 0x004e3ac0 _$E116
-// FUNCTION: STBC 0x004e3ad0 _$E122
-// FUNCTION: STBC 0x004e3ae0 _$E121
-// FUNCTION: STBC 0x004e3af0 _$E152
-// FUNCTION: STBC 0x004e3b00 _$E151
+// FUNCTION: STBC 0x004e3ab0 _$E112
+// FUNCTION: STBC 0x004e3ac0 _$E111
+// FUNCTION: STBC 0x004e3ad0 _$E117
+// FUNCTION: STBC 0x004e3ae0 _$E116
+// FUNCTION: STBC 0x004e3af0 _$E202
+// FUNCTION: STBC 0x004e3b00 _$E201
 // FUNCTION: STBC 0x004e3c40 _$E370
 // FUNCTION: STBC 0x004e3c50 _$E369
-// FUNCTION: STBC 0x004e3c60 _$E157
-// FUNCTION: STBC 0x004e3c70 _$E156
+// FUNCTION: STBC 0x004e3c60 _$E207
+// FUNCTION: STBC 0x004e3c70 _$E206
 // FUNCTION: STBC 0x004e3c80 _$E374
 // FUNCTION: STBC 0x004e3c90 _$E373
 // FUNCTION: STBC 0x004e3ca0 _$E378
 // FUNCTION: STBC 0x004e3cb0 _$E377
-// FUNCTION: STBC 0x004e3cc0 _$E162
-// FUNCTION: STBC 0x004e3cd0 _$E161
+// FUNCTION: STBC 0x004e3cc0 _$E212
+// FUNCTION: STBC 0x004e3cd0 _$E211
 // FUNCTION: STBC 0x004e3ce0 _$E382
 // FUNCTION: STBC 0x004e3cf0 _$E381
-// FUNCTION: STBC 0x004e3d00 _$E127
-// FUNCTION: STBC 0x004e3d10 _$E126
+// FUNCTION: STBC 0x004e3d00 _$E197
+// FUNCTION: STBC 0x004e3d10 _$E196
 // FUNCTION: STBC 0x004e3d20 _$E386
 // FUNCTION: STBC 0x004e3d30 _$E385
 // FUNCTION: STBC 0x004e3d40 _$E390
 // FUNCTION: STBC 0x004e3d50 _$E389
-// FUNCTION: STBC 0x004e3d60 _$E167
-// FUNCTION: STBC 0x004e3d70 _$E166
-// FUNCTION: STBC 0x004e3d80 _$E172
-// FUNCTION: STBC 0x004e3d90 _$E171
+// FUNCTION: STBC 0x004e3d60 _$E217
+// FUNCTION: STBC 0x004e3d70 _$E216
+// FUNCTION: STBC 0x004e3d80 _$E222
+// FUNCTION: STBC 0x004e3d90 _$E221
 // FUNCTION: STBC 0x004e3da0 _$E394
 // FUNCTION: STBC 0x004e3db0 _$E393
 // FUNCTION: STBC 0x004e3dc0 _$E398
@@ -159,14 +159,14 @@
 // FUNCTION: STBC 0x004e3e70 _$E417
 // FUNCTION: STBC 0x004e3e80 _$E422
 // FUNCTION: STBC 0x004e3e90 _$E421
-// FUNCTION: STBC 0x004e3ea0 _$E177
-// FUNCTION: STBC 0x004e3eb0 _$E176
+// FUNCTION: STBC 0x004e3ea0 _$E227
+// FUNCTION: STBC 0x004e3eb0 _$E226
 // FUNCTION: STBC 0x004e3ec0 _$E426
 // FUNCTION: STBC 0x004e3ed0 _$E425
-// FUNCTION: STBC 0x004e3ee0 _$E182
-// FUNCTION: STBC 0x004e3ef0 _$E181
-// FUNCTION: STBC 0x004e3f00 _$E187
-// FUNCTION: STBC 0x004e3f10 _$E186
+// FUNCTION: STBC 0x004e3ee0 _$E140
+// FUNCTION: STBC 0x004e3ef0 _$E139
+// FUNCTION: STBC 0x004e3f00 _$E232
+// FUNCTION: STBC 0x004e3f10 _$E231
 // FUNCTION: STBC 0x004e3f20 _$E430
 // FUNCTION: STBC 0x004e3f30 _$E429
 // FUNCTION: STBC 0x004e3f40 _$E435
@@ -227,7 +227,7 @@ bool LensFlare::SaveStatics( TGStream *stream ) {
 	NiTListIterator pos = lensFlares.GetHeadPos();
 	stream->WriteInt( lensFlares.GetSize() );
 	while ( pos ) {
-		if ( !lensFlares.GetNext( pos )->WriteToStream( stream ) ) {
+		if ( !lensFlares.GetNext( pos )->Serialize( stream ) ) {
 			return false;
 		}
 	}
@@ -247,7 +247,7 @@ bool LensFlare::LoadStatics( TGStream *stream ) {
 	int count = stream->ReadInt();
 	for ( int i = 0; i < count; i++ ) {
 		LensFlare *flare = new LensFlare;
-		if ( !flare->ReadFromStream( stream ) ) {
+		if ( !flare->UnSerialize( stream ) ) {
 			return false;
 		}
 	}
@@ -325,7 +325,7 @@ Keeps the time and puts the bound back to everywhere.
 */
 // FUNCTION: STBC 0x004e1e40
 void LensFlareNode::UpdateDownwardPass( float time ) {
-	unknown12C = time;
+	lastUpdateTime = time;
 	NiNode::UpdateDownwardPass( time );
 	UpdateWorldBound();
 }
@@ -353,12 +353,12 @@ texturing, and sets the pick up for the occlusion test.
 */
 // FUNCTION: STBC 0x004e1ea0
 LensFlareNode::LensFlareNode( SetClass *set_ ) {
-	unknown130 = 0;
+	sourceAxis = 0;
 	set = set_;
-	unknown128 = 1.0f;
+	occlusion = 1.0f;
 
 	material = new NiMaterialProperty;
-	material->SetAlpha( unknown128 );
+	material->SetAlpha( occlusion );
 	material->SetEmittance( NiColor( 1.0f, 1.0f, 1.0f ) );
 	AttachProperty( material );
 
@@ -403,15 +403,15 @@ LensFlareNode::~LensFlareNode
 */
 // FUNCTION: STBC 0x004e2250
 LensFlareNode::~LensFlareNode() {
-	delete [] unknown138;
-	delete [] unknown13C;
+	delete [] positions;
+	delete [] sizes;
 }
 
 /*
 ================
-LensFlareNode::VirtualSlot35
+LensFlareNode::OnPreDisplay
 
-Places the flare for the camera: unknown130 picks the direction of the
+Places the flare for the camera: sourceAxis picks the direction of the
 flare's source (0 to 5: along the source's +x, +y, +z, -x, -y or -z axis;
 6: toward the source); the node sits five units from the eye that way.
 While the source is in front of the camera the flare fades out a step
@@ -421,12 +421,12 @@ screen with the angle.
 ================
 */
 // FUNCTION: STBC 0x004e22f0
-// DRAFT: control flow and frame: the call set and statements agree; retail's tail merge keeps the first positive and negative axis case's copy (ours the last), both pick loops end in je exit / jmp top with the step block after both, and the temporaries sit 4 bytes apart
-void LensFlareNode::VirtualSlot35( NiCamera *camera ) {
+// DRAFT: the pick loops' layout is retail's; left: retail's switch tail merge keeps the first positive and negative axis case's copy (ours the last), case 6's NiPoint3 temporary is a call in retail (its share at operator- is 47, retail needs 46 or less) and the temporaries sit 4 bytes apart
+void LensFlareNode::OnPreDisplay( NiCamera *camera ) {
 	ObjectClass *source = set->GetObjectByID( sourceID );
 	if ( source != NULL ) {
 		NiPoint3 direction;
-		switch ( unknown130 ) {
+		switch ( sourceAxis ) {
 			case 0:
 				direction = source->GetNode()->GetWorldRotate() * NiPoint3::UNIT_X;
 				break;
@@ -464,39 +464,49 @@ void LensFlareNode::VirtualSlot35( NiCamera *camera ) {
 			if ( camera->WorldPtToScreenPt( position, x, y ) ) {
 				set->StartPick( (NiPoint3 *)&camera->GetWorldLocation(), &direction, true );
 				ObjectClass *object = set->GetPickedObject();
-				if ( unknown130 != 6 ) {
-					while ( object != NULL ) {
-						if ( !object->IsTypeOf( BACKDROP_TYPE ) && object->VirtualSlot63( &camera->GetWorldLocation(), direction, &pick ) ) {
-							step = 0.15f;
-							break;
+				if ( sourceAxis != 6 ) {
+					if ( object != NULL ) {
+						while ( true ) {
+							if ( !object->IsTypeOf( CT_BACKDROP ) && object->PickRay( &camera->GetWorldLocation(), direction, &pick ) ) {
+								step = 0.15f;
+								break;
+							}
+							object = set->GetPickedObject();
+							if ( object == NULL ) {
+								break;
+							}
 						}
-						object = set->GetPickedObject();
 					}
 				} else {
 					NiPoint3 toSource = source->GetNode()->GetWorldTranslate() - camera->GetWorldTranslate();
-					while ( object != NULL ) {
-						if ( !object->IsTypeOf( BACKDROP_TYPE ) && object != source
-							&& object->VirtualSlot63( &camera->GetWorldLocation(), toSource, &pick )
-							&& pick.GetRecord( 0 )->GetDistance() <= 1.0f ) {
-							step = 0.15f;
-							break;
+					if ( object != NULL ) {
+						while ( true ) {
+							if ( !object->IsTypeOf( CT_BACKDROP ) && object != source
+								&& object->PickRay( &camera->GetWorldLocation(), toSource, &pick )
+								&& pick.GetRecord( 0 )->GetDistance() <= 1.0f ) {
+								step = 0.15f;
+								break;
+							}
+							object = set->GetPickedObject();
+							if ( object == NULL ) {
+								break;
+							}
 						}
-						object = set->GetPickedObject();
 					}
 				}
 			} else {
 				step = 0.15f;
 			}
 
-			unknown128 += step;
-			if ( unknown128 > 1.0f ) {
-				unknown128 = 1.0f;
-			} else if ( unknown128 < 0.0f ) {
-				unknown128 = 0.0f;
+			occlusion += step;
+			if ( occlusion > 1.0f ) {
+				occlusion = 1.0f;
+			} else if ( occlusion < 0.0f ) {
+				occlusion = 0.0f;
 			}
-			material->SetAlpha( 1.0f - unknown128 );
+			material->SetAlpha( 1.0f - occlusion );
 
-			if ( unknown128 < 1.0f ) {
+			if ( occlusion < 1.0f ) {
 				NiMatrix3 rotation;
 				NiPoint3 view = camera->GetWorldDirection();
 				NiPoint3 up = camera->GetWorldUpVector();
@@ -507,23 +517,23 @@ void LensFlareNode::VirtualSlot35( NiCamera *camera ) {
 				for ( unsigned int i = 0; i < GetArrayCount(); i++ ) {
 					NiAVObject *child = children.GetAt( i );
 					if ( child != NULL ) {
-						float scale = facing * unknown13C[i] * 5.0f;
+						float scale = facing * sizes[i] * 5.0f;
 						if ( scale <= 0.0f ) {
 							scale = -scale;
 						}
 						child->SetScale( scale );
-						if ( unknown138[i] != 0.0f ) {
-							child->SetTranslate( NiPoint3( 0.0f, camera->GetWorldRightVector() * direction * unknown138[i] * 5.0f,
-								camera->GetWorldUpVector() * direction * unknown138[i] * -5.0f ) );
+						if ( positions[i] != 0.0f ) {
+							child->SetTranslate( NiPoint3( 0.0f, camera->GetWorldRightVector() * direction * positions[i] * 5.0f,
+								camera->GetWorldUpVector() * direction * positions[i] * -5.0f ) );
 						}
 						child->SetRotate( rotation );
-						child->UpdateDownwardPass( unknown12C );
+						child->UpdateDownwardPass( lastUpdateTime );
 					}
 				}
 			}
 		}
 	}
-	NiAVObject::VirtualSlot35( camera );
+	NiAVObject::OnPreDisplay( camera );
 }
 
 /*
@@ -614,71 +624,71 @@ to the node once it is built.
 ================
 */
 // FUNCTION: STBC 0x004e2d50 ?SetSource@LensFlare@@QAEXPAVObjectClass@@H@Z
-void LensFlare::SetSource( ObjectClass *source, int unknown1C_ ) {
-	unknown1C = unknown1C_;
+void LensFlare::SetSource( ObjectClass *source, int sourceAxis_ ) {
+	sourceAxis = sourceAxis_;
 	sourceID = source->GetObjID();
 	if ( node != NULL ) {
-		node->SetSource( sourceID, unknown1C );
+		NiSmartPointerCast( LensFlareNode, node )->SetSource( sourceID, sourceAxis );
 	}
 }
 
 /*
 ================
-LensFlare::WriteToStream
+LensFlare::Serialize
 
 Writes the set's and the source's IDs, the second argument of SetSource
 and each flare.
 ================
 */
-// FUNCTION: STBC 0x004e2d80 ?WriteToStream@LensFlare@@QAE_NPAVTGStream@@@Z
-bool LensFlare::WriteToStream( TGStream *stream ) {
+// FUNCTION: STBC 0x004e2d80 ?Serialize@LensFlare@@QAE_NPAVTGStream@@@Z
+bool LensFlare::Serialize( TGStream *stream ) {
 	stream->WriteID( set->GetObjID() );
 	stream->WriteID( sourceID );
-	stream->WriteInt( unknown1C );
+	stream->WriteInt( sourceAxis );
 	stream->WriteInt( images.GetSize() );
 	NiTListIterator pos = images.GetHeadPos();
 	while ( pos ) {
 		LensFlareImage *flare = images.GetNext( pos );
-		stream->WriteFloat( flare->unknown08 );
-		stream->WriteFloat( flare->unknown0C );
-		stream->WriteInt( flare->unknown04 );
+		stream->WriteFloat( flare->position );
+		stream->WriteFloat( flare->size );
+		stream->WriteInt( flare->wedgeCount );
 		if ( flare->image ) {
-			stream->VirtualSlot11( flare->image->GetURL() );
+			stream->WriteAllocatedString( flare->image->GetURL() );
 		} else {
-			stream->VirtualSlot11( NULL );
+			stream->WriteAllocatedString( NULL );
 		}
-		stream->WriteFloat( flare->unknown10 );
-		stream->WriteFloat( flare->unknown14 );
+		stream->WriteFloat( flare->frequency );
+		stream->WriteFloat( flare->amplitude );
 	}
 	return true;
 }
 
 /*
 ================
-LensFlare::ReadFromStream
+LensFlare::UnSerialize
 
-Reads what WriteToStream wrote; the set stays an ID until FixUp.
+Reads what Serialize wrote; the set stays an ID until FixUp.
 ================
 */
-// FUNCTION: STBC 0x004e2e30 ?ReadFromStream@LensFlare@@QAE_NPAVTGStream@@@Z
-// PARKED: register: the inlined list block constructor (shared NiTList.h) addresses the last item as [eax+ecx-8] where retail has [ecx+eax-8]; CameraMode::ReadFromStream has the same wall the other way round
-bool LensFlare::ReadFromStream( TGStream *stream ) {
+// FUNCTION: STBC 0x004e2e30 ?UnSerialize@LensFlare@@QAE_NPAVTGStream@@@Z
+// PARKED: register: the inlined list block constructor (shared NiTList.h) addresses the last item as [eax+ecx-8] where retail has [ecx+eax-8]; CameraMode::UnSerialize has the same wall the other way round
+bool LensFlare::UnSerialize( TGStream *stream ) {
 	set = (SetClass *)stream->ReadID();
 	sourceID = stream->ReadID();
-	unknown1C = stream->ReadInt();
+	sourceAxis = stream->ReadInt();
 	int count = stream->ReadInt();
 	for ( int i = 0; i < count; i++ ) {
 		LensFlareImage *flare = new LensFlareImage;
-		flare->unknown08 = stream->ReadFloat();
-		flare->unknown0C = stream->ReadFloat();
-		flare->unknown04 = stream->ReadInt();
-		char *imageName = stream->VirtualSlot10( -1 );
+		flare->position = stream->ReadFloat();
+		flare->size = stream->ReadFloat();
+		flare->wedgeCount = stream->ReadInt();
+		char *imageName = stream->ReadAllocatedString( -1 );
 		if ( imageName ) {
 			flare->image = g_kImageManager.GetImage( imageName, true, true );
 			delete [] imageName;
 		}
-		flare->unknown10 = stream->ReadFloat();
-		flare->unknown14 = stream->ReadFloat();
+		flare->frequency = stream->ReadFloat();
+		flare->amplitude = stream->ReadFloat();
 		images.AddTail( flare );
 	}
 	return true;
@@ -706,14 +716,14 @@ Appends a flare to the list; its image comes from the image manager by name.
 ================
 */
 // FUNCTION: STBC 0x4E3050 ?AddFlare@LensFlare@@QAEXHPADMMMM@Z
-void LensFlare::AddFlare( int arg1, char *imageName, float arg3, float arg4, float arg5, float arg6 ) {
+void LensFlare::AddFlare( int wedgeCount, char *imageName, float position, float size, float frequency, float amplitude ) {
 	LensFlareImage *flare = new LensFlareImage;
 
-	flare->unknown04 = arg1;
-	flare->unknown08 = arg3;
-	flare->unknown0C = arg4;
-	flare->unknown10 = arg5;
-	flare->unknown14 = arg6;
+	flare->wedgeCount = wedgeCount;
+	flare->position = position;
+	flare->size = size;
+	flare->frequency = frequency;
+	flare->amplitude = amplitude;
 	if ( imageName ) {
 		flare->image = g_kImageManager.GetImage( imageName, true, true );
 	}
@@ -734,27 +744,27 @@ draws.
 void LensFlare::Build( void ) {
 	LensFlareNode *flareNode = new LensFlareNode( set );
 	node = flareNode;
-	flareNode->SetSource( sourceID, unknown1C );
+	flareNode->SetSource( sourceID, sourceAxis );
 
 	NiTListIterator pos = images.GetHeadPos();
-	float *values138 = new float[images.GetSize()];
-	float *values13C = new float[images.GetSize()];
-	flareNode->unknown138 = values138;
-	flareNode->unknown13C = values13C;
+	float *imagePositions = new float[images.GetSize()];
+	float *imageSizes = new float[images.GetSize()];
+	flareNode->positions = imagePositions;
+	flareNode->sizes = imageSizes;
 	int i = 0;
 	while ( pos ) {
 		LensFlareImage *flare = images.GetNext( pos );
-		values138[i] = flare->unknown08;
-		values13C[i] = flare->unknown0C;
+		imagePositions[i] = flare->position;
+		imageSizes[i] = flare->size;
 		i++;
-		NiTriShape *shape = CreateFan( flare->unknown04 );
+		NiTriShape *shape = CreateFan( flare->wedgeCount );
 		if ( flare->image ) {
 			NiTextureProperty *texture = new NiTextureProperty;
 			texture->SetImage( flare->image );
 			shape->AttachProperty( texture );
 		}
-		if ( flare->unknown14 != 0.0f ) {
-			LensFlareController *controller = new LensFlareController( flare->unknown10, flare->unknown14 );
+		if ( flare->amplitude != 0.0f ) {
+			LensFlareController *controller = new LensFlareController( flare->frequency, flare->amplitude );
 			controller->SetTarget( shape );
 		}
 		flareNode->AttachChild( shape, false );

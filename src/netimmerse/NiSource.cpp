@@ -2,14 +2,15 @@
 
 #include "NiRTLib.h"
 #include <string.h>
+#include "NiListener.h"
 #include "NiProvider_Info.h"
 #include "NiSoundSystem.h"
 #include "NiSource.h"
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x00790b10 _$E200
-// FUNCTION: STBC 0x00790b30 _$E199
+// FUNCTION: STBC 0x00790b10 _$E102
+// FUNCTION: STBC 0x00790b30 _$E101
 // FUNCTION: STBC 0x00790a90 _$E17
 // FUNCTION: STBC 0x00790aa0 _$E14
 // FUNCTION: STBC 0x00790ab0 _$E16
@@ -20,36 +21,38 @@
 // FUNCTION: STBC 0x00790b00 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00790b40 _$E30
-// FUNCTION: STBC 0x00790b50 _$E29
-// FUNCTION: STBC 0x00790b60 _$E47
-// FUNCTION: STBC 0x00790b70 _$E46
-// FUNCTION: STBC 0x00790b80 _$E51
-// FUNCTION: STBC 0x00790b90 _$E50
-// FUNCTION: STBC 0x00790ba0 _$E55
-// FUNCTION: STBC 0x00790bb0 _$E54
-// FUNCTION: STBC 0x00790bc0 _$E59
-// FUNCTION: STBC 0x00790bd0 _$E58
-// FUNCTION: STBC 0x00790be0 _$E183
-// FUNCTION: STBC 0x00790bf0 _$E182
-// FUNCTION: STBC 0x00790c20 _$E43
-// FUNCTION: STBC 0x00790c30 _$E42
-// FUNCTION: STBC 0x00790c70 _$E187
-// FUNCTION: STBC 0x00790c80 _$E186
+// FUNCTION: STBC 0x00790b40 _$E37
+// FUNCTION: STBC 0x00790b50 _$E36
+// FUNCTION: STBC 0x00790b60 _$E41
+// FUNCTION: STBC 0x00790b70 _$E40
+// FUNCTION: STBC 0x00790b80 _$E45
+// FUNCTION: STBC 0x00790b90 _$E44
+// FUNCTION: STBC 0x00790ba0 _$E49
+// FUNCTION: STBC 0x00790bb0 _$E48
+// FUNCTION: STBC 0x00790bc0 _$E53
+// FUNCTION: STBC 0x00790bd0 _$E52
+// FUNCTION: STBC 0x00790be0 _$E75
+// FUNCTION: STBC 0x00790bf0 _$E74
+// FUNCTION: STBC 0x00790c20 _$E85
+// FUNCTION: STBC 0x00790c30 _$E84
+// FUNCTION: STBC 0x00790c70 _$E89
+// FUNCTION: STBC 0x00790c80 _$E88
+// FUNCTION: STBC 0x00790c00 _$E79
+// FUNCTION: STBC 0x00790c10 _$E78
 
-// FUNCTION: STBC 0x0078f1d0 _$E193
-// FUNCTION: STBC 0x0078f1e0 _$E189
-// FUNCTION: STBC 0x0078f200 _$E192
-// FUNCTION: STBC 0x0078f210 _$E190
+// FUNCTION: STBC 0x0078f1d0 _$E95
+// FUNCTION: STBC 0x0078f1e0 _$E91
+// FUNCTION: STBC 0x0078f200 _$E94
+// FUNCTION: STBC 0x0078f210 _$E92
 // DATA: STBC 0x99FDF4 ?rtti@NiSource@@2VNiRTTI@@B
 const NiRTTI NiSource::rtti( "NiSource", &NiAVObject::rtti );
 
 /*
 ================
-NiSource::Register
+NiSource::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x78F230 ?Register@NiSource@@SAHXZ
+// FUNCTION: STBC 0x78F230 ?RegisterLoader@NiSource@@SAHXZ
 NiImplementRegister( NiSource )
 
 /*
@@ -642,7 +645,6 @@ velocities are in metres per millisecond.
 ================
 */
 // FUNCTION: STBC 0x78FF80
-// PARKED: x87 scheduling, as NiListener::Update: retail computes 1/scale as fld 1.0; fdiv st(1) and pops the scale after; this build folds it to fdivr [1.0]
 void NiSource::Update() {
 	if ( !handle || type != TYPE_3D ) {
 		return;
@@ -650,8 +652,13 @@ void NiSource::Update() {
 
 	NiPoint3 position = worldTranslate;
 	NiPoint3 velocity = worldVelocity;
-	velocity *= 1.0f / ( NiSoundSystem::GetSoundSystem()->GetUnitsPerMeter() * 1000.0f );
-	velocity.z = -velocity.z;
+	// Miles wants metres per millisecond, and its z axis points the other way
+	// (the statements are Gamebryo 1.2.2's NiMilesListener/NiMilesSource::Update)
+	float unitsPerMeter = NiSoundSystem::GetSoundSystem()->GetUnitsPerMeter();
+	float thousandUnitsPerMeter = (float)1000.0 * unitsPerMeter;
+	velocity.x = velocity.x / thousandUnitsPerMeter;
+	velocity.y = velocity.y / thousandUnitsPerMeter;
+	velocity.z = -velocity.z / thousandUnitsPerMeter;
 	position.z *= -1.0;
 	AIL_set_3D_position( handle, position.x, position.y, position.z );
 	AIL_set_3D_velocity_vector( handle, velocity.x, velocity.y, velocity.z );
@@ -834,13 +841,13 @@ void NiSource::CopyMembers( NiSource *dest ) {
 
 /*
 ================
-NiSource::CreateObject
+NiSource::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7904C0
-void NiSource::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiSource::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiSource *source = new NiSource;
-	stream.SetLoadRecord( new NiSourceLoadRecord );
+	stream.SetLoadRecord( new NiSource::LinkRecord );
 	source->LoadBinary( stream );
 	object = source;
 }

@@ -14,10 +14,10 @@
 // FUNCTION: STBC 0x007933a0 _$E68
 // FUNCTION: STBC 0x00793640 _$E80
 // FUNCTION: STBC 0x00793650 _$E79
-// FUNCTION: STBC 0x00793660 _$E230
-// FUNCTION: STBC 0x00793670 _$E229
-// FUNCTION: STBC 0x00793680 _$E30
-// FUNCTION: STBC 0x00793690 _$E29
+// FUNCTION: STBC 0x00793660 _$E128
+// FUNCTION: STBC 0x00793670 _$E127
+// FUNCTION: STBC 0x00793680 _$E37
+// FUNCTION: STBC 0x00793690 _$E36
 // FUNCTION: STBC 0x007936a0 _$E92
 // FUNCTION: STBC 0x007936b0 _$E91
 // FUNCTION: STBC 0x007936c0 _$E41
@@ -26,12 +26,12 @@
 // FUNCTION: STBC 0x007936f0 _$E95
 // FUNCTION: STBC 0x00793700 _$E100
 // FUNCTION: STBC 0x00793710 _$E99
-// FUNCTION: STBC 0x00793720 _$E217
-// FUNCTION: STBC 0x00793730 _$E216
-// FUNCTION: STBC 0x00793740 _$E222
-// FUNCTION: STBC 0x00793750 _$E221
-// FUNCTION: STBC 0x00793760 _$E226
-// FUNCTION: STBC 0x00793770 _$E225
+// FUNCTION: STBC 0x00793720 _$E115
+// FUNCTION: STBC 0x00793730 _$E114
+// FUNCTION: STBC 0x00793740 _$E120
+// FUNCTION: STBC 0x00793750 _$E119
+// FUNCTION: STBC 0x00793760 _$E124
+// FUNCTION: STBC 0x00793770 _$E123
 // FUNCTION: STBC 0x00793780 _$E60
 // FUNCTION: STBC 0x00793790 _$E59
 // FUNCTION: STBC 0x007937a0 _$E84
@@ -40,8 +40,8 @@
 // FUNCTION: STBC 0x00793830 _$E87
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x00793610 _$E243
-// FUNCTION: STBC 0x00793630 _$E242
+// FUNCTION: STBC 0x00793610 _$E141
+// FUNCTION: STBC 0x00793630 _$E140
 // FUNCTION: STBC 0x00793590 _$E17
 // FUNCTION: STBC 0x007935a0 _$E14
 // FUNCTION: STBC 0x007935b0 _$E16
@@ -51,19 +51,19 @@
 // FUNCTION: STBC 0x007935f0 _$E22
 // FUNCTION: STBC 0x00793600 _$E21
 
-// FUNCTION: STBC 0x00792ae0 _$E236
-// FUNCTION: STBC 0x00792af0 _$E232
-// FUNCTION: STBC 0x00792b10 _$E235
-// FUNCTION: STBC 0x00792b20 _$E233
+// FUNCTION: STBC 0x00792ae0 _$E134
+// FUNCTION: STBC 0x00792af0 _$E130
+// FUNCTION: STBC 0x00792b10 _$E133
+// FUNCTION: STBC 0x00792b20 _$E131
 // DATA: STBC 0x9A0058 ?rtti@NiKeyframeController@@2VNiRTTI@@B
 const NiRTTI NiKeyframeController::rtti( "NiKeyframeController", &NiTimeController::rtti );
 
 /*
 ================
-NiKeyframeController::Register
+NiKeyframeController::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x792B40 ?Register@NiKeyframeController@@SAHXZ
+// FUNCTION: STBC 0x792B40 ?RegisterLoader@NiKeyframeController@@SAHXZ
 NiImplementRegister( NiKeyframeController )
 
 /*
@@ -291,13 +291,13 @@ void NiKeyframeController::CopyMembers( NiKeyframeController *dest ) {
 
 /*
 ================
-NiKeyframeController::CreateObject
+NiKeyframeController::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7932E0
-void NiKeyframeController::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiKeyframeController::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiKeyframeController *controller = new NiKeyframeController;
-	stream.SetLoadRecord( new NiKeyframeControllerLoadRecord );
+	stream.SetLoadRecord( new NiKeyframeController::LinkRecord );
 	controller->LoadBinary( stream );
 	object = controller;
 }
@@ -312,7 +312,7 @@ The data's link ID.
 // FUNCTION: STBC 0x793370
 void NiKeyframeController::LoadBinary( NiStream &stream ) {
 	NiTimeController::LoadBinary( stream );
-	NiKeyframeControllerLoadRecord *record = (NiKeyframeControllerLoadRecord *)stream.GetLoadRecord();
+	NiKeyframeController::LinkRecord *record = (NiKeyframeController::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
 	NiStreamLoadBinary( stream, record->dataLinkID );
 }
@@ -325,7 +325,7 @@ NiKeyframeController::LinkObject
 // FUNCTION: STBC 0x7933B0
 void NiKeyframeController::LinkObject( NiStream &stream ) {
 	NiTimeController::LinkObject( stream );
-	NiKeyframeControllerLoadRecord *record = (NiKeyframeControllerLoadRecord *)stream.GetLoadRecord();
+	NiKeyframeController::LinkRecord *record = (NiKeyframeController::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
 	data = (NiKeyframeData *)stream.GetObjectFromLinkID( record->dataLinkID );
 }

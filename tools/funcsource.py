@@ -17,9 +17,17 @@ DECOMP = [sys.executable, str(ROOT / "tools" / "decomp.py")]
 ROW = re.compile(r"^\s*(\S+)\s+([\d.]+)\s+(0x[0-9A-Fa-f]+)\s")
 
 
+def function_annotation(addr=None):
+    """The pattern of a FUNCTION annotation line, for the tools that look one up in a file's text: the whole comment
+    line, as decomp.ANNOTATION reads it, so a mention of an annotation inside another comment or a string is never
+    taken for one. With addr, that address's line (leading zeros allowed); without, any, the address in group 1."""
+    where = (r"0*%x\b" % addr) if addr is not None else r"0*([0-9A-Fa-f]+)\b"
+    return re.compile(r"^[ \t]*//[ \t]*FUNCTION:[ \t]*STBC[ \t]+0x" + where, re.I | re.M)
+
+
 def find_annotation(addr):
     """(path, line index) of the FUNCTION annotation for addr."""
-    pat = re.compile(r"//\s*FUNCTION:\s*STBC\s+0x0*%x\b" % addr, re.I)
+    pat = function_annotation(addr)
     for p in sorted(SRC.rglob("*")):
         if p.suffix.lower() not in (".c", ".cpp", ".h", ".hpp", ".inl"):
             continue

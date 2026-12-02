@@ -30,7 +30,7 @@ MainWindow::GetObjType
 */
 // FUNCTION: STBC 0x0050e950
 int MainWindow::GetObjType( void ) {
-	return MAINWINDOW_TYPE;
+	return CT_MAIN_WINDOW;
 }
 
 /*
@@ -149,12 +149,12 @@ void MainWindow::GotTrueFocusPath( bool layout ) {
 
 /*
 ================
-MainWindow::WriteToStream
+MainWindow::Serialize
 ================
 */
 // FUNCTION: STBC 0x0050eb60
-bool MainWindow::WriteToStream( TGStream *stream ) {
-	if ( !TGPane::WriteToStream( stream ) ) {
+bool MainWindow::Serialize( TGStream *stream ) {
+	if ( !TGPane::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteLong( windowType );
@@ -163,12 +163,12 @@ bool MainWindow::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-MainWindow::ReadFromStream
+MainWindow::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x0050eb90
-bool MainWindow::ReadFromStream( TGStream *stream ) {
-	if ( !TGPane::ReadFromStream( stream ) ) {
+bool MainWindow::UnSerialize( TGStream *stream ) {
+	if ( !TGPane::UnSerialize( stream ) ) {
 		return false;
 	}
 	windowType = stream->ReadLong();

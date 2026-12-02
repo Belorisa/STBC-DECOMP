@@ -8,7 +8,8 @@
 	functions of TGObject and NiAVObject shadow instances and the Python
 	method TGString.GetCString; after a load it clears the map of the
 	loaded objects' saved addresses; at the end it releases the table of
-	the objects by ID. The class and its names are invented.
+	the objects by ID. The class name is SWON's (Tesla_pt.exe 0xD49FC0,
+	"TGObjectModule::Initialize() done."); the instance's name is invented.
 
 	Evidence: the one instance at 0x99A4E8 is built by 0x6EF5C0 (TGModule's
 	constructor with the priority 0x80000000, then the vtable 0x89621C) and
@@ -34,10 +35,10 @@ public:
 					TGObjectModule( void ) : TGModule( 0x80000000 ) {}
 
 	// TGModule
-	virtual void	VirtualSlot00( void );		// the startup
-	virtual void	VirtualSlot01( void );
-	virtual void	VirtualSlot04( void );
-	virtual void	VirtualSlot05( void );		// the end
+	virtual void	Initialize( void );		// the startup
+	virtual void	Load( void );
+	virtual void	Unload( void );
+	virtual void	Terminate( void );		// the end
 
 	// Files the Python state functions of the shadow instances.
 	void			RegisterStateFunctions( void );

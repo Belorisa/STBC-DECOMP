@@ -43,7 +43,7 @@ def unit_functions(unit, rows):
     if not path.exists():
         return {}
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines(keepends=True)
-    pat = re.compile(r"//\s*FUNCTION:\s*STBC\s+0x0*([0-9A-Fa-f]+)\b")
+    pat = L.function_annotation()
     out = {}
     for i, line in enumerate(lines):
         m = pat.search(line)

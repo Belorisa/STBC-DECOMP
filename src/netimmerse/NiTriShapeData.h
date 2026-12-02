@@ -28,24 +28,24 @@
 #include "NiTriBasedGeomData.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiTriShapeDataLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a
-vtable of its own (0x899370). The class name is invented.
-
-Evidence: CreateObject (0x7F1860) clears the link ID before it stores the
-vptr, the order a derived class's inline constructor leaves.
-================
-*/
-// FUNCTION: STBC 0x007F1900 ??_GNiTriShapeDataLoadRecord@@UAEPAXI@Z
-class NiTriShapeDataLoadRecord : public NiObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x007F1E60 ??_GNiTriShapeData@@UAEPAXI@Z
 class NiTriShapeData : public NiTriBasedGeomData {
 public:
+	/*
+	================
+	NiTriShapeData::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a
+	vtable of its own (0x899370). The class name is DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x7F1860) clears the link ID before it stores the
+	vptr, the order a derived class's inline constructor leaves.
+	================
+	*/
+	// FUNCTION: STBC 0x007F1900 ??_GLinkRecord@NiTriShapeData@@UAEPAXI@Z
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	// the vertices that share one vertex's normal
 	// FUNCTION: STBC 0x7F1500 ??_ESharedNormalArray@NiTriShapeData@@QAEPAXI@Z
 	class SharedNormalArray {
@@ -99,8 +99,8 @@ public:
 	void					LetVerticesShareNormal( unsigned short index0, unsigned short index1 );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

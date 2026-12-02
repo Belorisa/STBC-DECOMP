@@ -30,7 +30,7 @@
 #include "NiTStringMap.h"
 
 // GetObjType's value for a TGMusic.
-#define TGMUSIC_TYPE			0x302
+#define CT_MUSIC			0x302
 
 // The events the player handles (invented names): a fade step, and the end
 // of a piece.
@@ -52,8 +52,8 @@ that order (0x714F50).
 ================
 */
 struct TGMusicFade {
-	bool			WriteToStream( TGStream *stream );
-	bool			ReadFromStream( TGStream *stream );
+	bool			Serialize( TGStream *stream );
+	bool			UnSerialize( TGStream *stream );
 
 	long			soundID;		// 0x00 the playing ID of the sound
 	float			duration;		// 0x04 seconds
@@ -72,14 +72,14 @@ saved as a float (0x714FE0).
 ================
 */
 struct TGMusicPeriod {
-	bool			WriteToStream( TGStream *stream );
-	bool			ReadFromStream( TGStream *stream );
+	bool			Serialize( TGStream *stream );
+	bool			UnSerialize( TGStream *stream );
 
 	float			period;
 };
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
-// FUNCTION: STBC 0x0070ae70 ??_GTGMusic@@UAEPAXI@Z
+// FUNCTION: STBC 0x0070ae70 ??_GTGMusic@@UAEPAXI@Z @game/TGSoundModule
 class TGMusic : public TGEventHandlerObject {
 public:
 					TGMusic( void );
@@ -88,20 +88,20 @@ public:
 	virtual			~TGMusic( void );
 
 	// TGObject
-	// FUNCTION: STBC 0x0070ade0 ?GetObjType@TGMusic@@UAEHXZ
-	virtual int		GetObjType( void ) { return TGMUSIC_TYPE; }
+	// FUNCTION: STBC 0x0070ade0 ?GetObjType@TGMusic@@UAEHXZ @game/TGSoundModule
+	virtual int		GetObjType( void ) { return CT_MUSIC; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
-	// FUNCTION: STBC 0x0070ae30 ?GetClassName@TGMusic@@UAEPADXZ
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
+	// FUNCTION: STBC 0x0070ae30 ?GetClassName@TGMusic@@UAEPADXZ @game/TGSoundModule
 	virtual char *	GetClassName( void ) { return "TGMusic"; }
-	// FUNCTION: STBC 0x0070ae40 ?GetSwigTypeName@TGMusic@@UAEPADXZ
+	// FUNCTION: STBC 0x0070ae40 ?GetSwigTypeName@TGMusic@@UAEPADXZ @game/TGSoundModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGMusic"; }
-	// FUNCTION: STBC 0x0070ae50 ?GetPythonClassName@TGMusic@@UAEPADXZ
+	// FUNCTION: STBC 0x0070ae50 ?GetPythonClassName@TGMusic@@UAEPADXZ @game/TGSoundModule
 	virtual char *	GetPythonClassName( void ) { return "TGMusicPtr"; }
 
 	// TGEventHandlerObject
-	// FUNCTION: STBC 0x0070ae60 ?GetClassHandlers@TGMusic@@UAEPAVTGEventHandlerTable@@XZ
+	// FUNCTION: STBC 0x0070ae60 ?GetClassHandlers@TGMusic@@UAEPAVTGEventHandlerTable@@XZ @game/TGSoundModule
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	bool			StartMusic( char *, bool );
@@ -161,9 +161,9 @@ public:
 TGMusic::IsTypeOf
 ================
 */
-// FUNCTION: STBC 0x0070adf0 ?IsTypeOf@TGMusic@@UAE_NH@Z
+// FUNCTION: STBC 0x0070adf0 ?IsTypeOf@TGMusic@@UAE_NH@Z @game/TGSoundModule
 inline bool TGMusic::IsTypeOf( int type ) {
-	if ( type == TGMUSIC_TYPE ) {
+	if ( type == CT_MUSIC ) {
 		return true;
 	}
 	return TGEventHandlerObject::IsTypeOf( type );

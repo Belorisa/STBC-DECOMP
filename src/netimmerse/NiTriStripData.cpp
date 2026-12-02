@@ -11,9 +11,9 @@
 // FUNCTION: STBC 0x0080d860 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080d900 _$E41
-// FUNCTION: STBC 0x0080d910 _$E49
-// FUNCTION: STBC 0x0080d920 _$E53
+// FUNCTION: STBC 0x0080d900 _$E48
+// FUNCTION: STBC 0x0080d910 _$E56
+// FUNCTION: STBC 0x0080d920 _$E60
 // FUNCTION: STBC 0x0080d970 _$E64
 
 // FUNCTION: STBC 0x0080cfc0 _$E70
@@ -23,10 +23,10 @@ const NiRTTI NiTriStripData::rtti( "NiTriStripData", &NiTriBasedGeomData::rtti )
 
 /*
 ================
-NiTriStripData::Register
+NiTriStripData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x80D000 ?Register@NiTriStripData@@SAHXZ
+// FUNCTION: STBC 0x80D000 ?RegisterLoader@NiTriStripData@@SAHXZ
 NiImplementRegister( NiTriStripData )
 
 /*
@@ -63,7 +63,8 @@ then the odd one left; the sums are then made unit length.
 
 Gamebryo 1.2.2's NiTriStripsData::CalculateNormals names e1, e2 and normal;
 AnimOnly.exe 0x4524F4's frame order fits them with pVertex, pNormal and
-usTris.
+usTris. Its `normal` is the member's name here, so the face normal is
+surfaceNormal (name invented; fits the /Od frame order).
 ================
 */
 // FUNCTION: STBC 0x80D1B0 ?CalculateNormals@NiTriStripData@@UAEXXZ
@@ -71,31 +72,31 @@ usTris.
 void NiTriStripData::CalculateNormals() {
 	CreateNormals( true );
 
-	NiPoint3 *pVertex = vertices;	// (name invented; fits the /Od frame order)
-	NiPoint3 *pNormal = normals;	// (name invented; fits the /Od frame order)
+	NiPoint3 *pVertex = vertex;	// (name invented; fits the /Od frame order)
+	NiPoint3 *pNormal = normal;	// (name invented; fits the /Od frame order)
 	unsigned short usTris = GetActiveTriangleCount() >> 1;	// (name invented; fits the /Od frame order)
 	NiPoint3 e1;
 	NiPoint3 e2;
-	NiPoint3 normal;
+	NiPoint3 surfaceNormal;
 
 	for ( unsigned short i = 0; i < usTris; i++ ) {
 		e1 = pVertex[1] - pVertex[0];
 		e2 = pVertex[2] - pVertex[1];
-		normal = e1.Cross( e2 );
-		NiPoint3::UnitizeVector( normal );
-		pNormal[0] += normal;
-		pNormal[1] += normal;
-		pNormal[2] += normal;
+		surfaceNormal = e1.Cross( e2 );
+		NiPoint3::UnitizeVector( surfaceNormal );
+		pNormal[0] += surfaceNormal;
+		pNormal[1] += surfaceNormal;
+		pNormal[2] += surfaceNormal;
 		pVertex++;
 		pNormal++;
 
 		e1 = pVertex[1] - pVertex[0];
 		e2 = pVertex[2] - pVertex[1];
-		normal = e2.Cross( e1 );
-		NiPoint3::UnitizeVector( normal );
-		pNormal[0] += normal;
-		pNormal[1] += normal;
-		pNormal[2] += normal;
+		surfaceNormal = e2.Cross( e1 );
+		NiPoint3::UnitizeVector( surfaceNormal );
+		pNormal[0] += surfaceNormal;
+		pNormal[1] += surfaceNormal;
+		pNormal[2] += surfaceNormal;
 		pVertex++;
 		pNormal++;
 	}
@@ -103,11 +104,11 @@ void NiTriStripData::CalculateNormals() {
 	if ( GetActiveTriangleCount() & 1 ) {
 		e1 = pVertex[1] - pVertex[0];
 		e2 = pVertex[2] - pVertex[1];
-		normal = e1.Cross( e2 );
-		NiPoint3::UnitizeVector( normal );
-		pNormal[0] += normal;
-		pNormal[1] += normal;
-		pNormal[2] += normal;
+		surfaceNormal = e1.Cross( e2 );
+		NiPoint3::UnitizeVector( surfaceNormal );
+		pNormal[0] += surfaceNormal;
+		pNormal[1] += surfaceNormal;
+		pNormal[2] += surfaceNormal;
 	}
 
 	NiPoint3::UnitizeVectors( pNormal, GetActiveVertexCount() );	// BUG: unitizes from the walked pointer, not from the first normal
@@ -137,15 +138,15 @@ void NiTriStripData::CopyMembers( NiTriStripData *dest ) {
 
 /*
 ================
-NiTriStripData::CreateObject
+NiTriStripData::CreateFromStream
 
 Creates the data and loads it.
 ================
 */
 // FUNCTION: STBC 0x80D590
-void NiTriStripData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiTriStripData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiTriStripData *data = new NiTriStripData;
-	stream.SetLoadRecord( new NiTriStripDataLoadRecord );
+	stream.SetLoadRecord( new NiTriStripData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }

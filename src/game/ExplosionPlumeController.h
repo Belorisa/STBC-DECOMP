@@ -36,7 +36,7 @@ public:
 
 	virtual void			Update( float time );
 
-	virtual void			VirtualSlot39();
+	virtual void			UpdateEmitPosition();
 
 							ExplosionPlumeController();
 	// The script-side constructor (the SWIG wrapper ExplosionPlumeController_Create).

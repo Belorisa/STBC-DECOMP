@@ -6,9 +6,59 @@
 ===============================================================================
 */
 
+#include <iostream>
 #include <stddef.h>
 
 #include "TGModule.h"
+#include "NiAVObject.h"
+#include "NiAccumulator.h"
+#include "NiDynamicEffect.h"
+#include "NiExtraData.h"
+#include "renderer/NiImage.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "NiProperty.h"
+#include "NiRawImageData.h"
+#include "renderer/NiRender.h"
+#include "NiTimeController.h"
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x0071e4e0 _$E215
+// FUNCTION: STBC 0x0071e500 _$E214
+
+// The standard streams' initialisers and exit-time destructors (<iostream>).
+// FUNCTION: STBC 0x0071e590 _$E32
+// FUNCTION: STBC 0x0071e5a0 _$E29
+// FUNCTION: STBC 0x0071e5b0 _$E31
+// FUNCTION: STBC 0x0071e5c0 _$E30
+// FUNCTION: STBC 0x0071e5d0 _$E38
+// FUNCTION: STBC 0x0071e5e0 _$E35
+// FUNCTION: STBC 0x0071e5f0 _$E37
+// FUNCTION: STBC 0x0071e600 _$E36
+
+// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
+// FUNCTION: STBC 0x0071e610 _$E54
+// FUNCTION: STBC 0x0071e620 _$E53
+// FUNCTION: STBC 0x0071e630 _$E96
+// FUNCTION: STBC 0x0071e640 _$E95
+// FUNCTION: STBC 0x0071e650 _$E108
+// FUNCTION: STBC 0x0071e660 _$E107
+// FUNCTION: STBC 0x0071e670 _$E121
+// FUNCTION: STBC 0x0071e680 _$E120
+// FUNCTION: STBC 0x0071e690 _$E58
+// FUNCTION: STBC 0x0071e6a0 _$E57
+// FUNCTION: STBC 0x0071e6b0 _$E62
+// FUNCTION: STBC 0x0071e6c0 _$E61
+// FUNCTION: STBC 0x0071e6d0 _$E66
+// FUNCTION: STBC 0x0071e6e0 _$E65
+// FUNCTION: STBC 0x0071e6f0 _$E70
+// FUNCTION: STBC 0x0071e700 _$E69
+// FUNCTION: STBC 0x0071e710 _$E92
+// FUNCTION: STBC 0x0071e720 _$E91
+// FUNCTION: STBC 0x0071e730 _$E101
+// FUNCTION: STBC 0x0071e740 _$E100
+// FUNCTION: STBC 0x0071e750 _$E208
+// FUNCTION: STBC 0x0071e760 _$E207
 
 // DATA: STBC 0x0099c8a4
 TGModule *TGModule::first;
@@ -130,53 +180,53 @@ void TGModule::ForEachReverse( moduleFunction_t function ) {
 
 /*
 ================
-TGModule::CallVirtualSlot00
+TGModule::CallInitialize
 ================
 */
 // FUNCTION: STBC 0x0071e3f0
-void TGModule::CallVirtualSlot00( void ) {
-	ForEach( &TGModule::VirtualSlot00 );
+void TGModule::CallInitialize( void ) {
+	ForEach( &TGModule::Initialize );
 }
 
 /*
 ================
-TGModule::CallVirtualSlot05
+TGModule::CallTerminate
 ================
 */
 // FUNCTION: STBC 0x0071e400
-void TGModule::CallVirtualSlot05( void ) {
-	ForEachReverse( &TGModule::VirtualSlot05 );
+void TGModule::CallTerminate( void ) {
+	ForEachReverse( &TGModule::Terminate );
 }
 
 /*
 ================
-TGModule::CallVirtualSlot01
+TGModule::CallLoad
 ================
 */
 // FUNCTION: STBC 0x0071e410
-void TGModule::CallVirtualSlot01( void ) {
-	ForEach( &TGModule::VirtualSlot01 );
+void TGModule::CallLoad( void ) {
+	ForEach( &TGModule::Load );
 }
 
 /*
 ================
-TGModule::CallVirtualSlot02
+TGModule::CallUpdate
 ================
 */
 // FUNCTION: STBC 0x0071e420
-void TGModule::CallVirtualSlot02( void ) {
-	ForEach( &TGModule::VirtualSlot02 );
+void TGModule::CallUpdate( void ) {
+	ForEach( &TGModule::Update );
 }
 
 /*
 ================
-TGModule::CallVirtualSlots03And04
+TGModule::CallPreUnloadAndUnload
 ================
 */
 // FUNCTION: STBC 0x0071e430
-void TGModule::CallVirtualSlots03And04( void ) {
-	ForEachReverse( &TGModule::VirtualSlot03 );
-	ForEachReverse( &TGModule::VirtualSlot04 );
+void TGModule::CallPreUnloadAndUnload( void ) {
+	ForEachReverse( &TGModule::PreUnload );
+	ForEachReverse( &TGModule::Unload );
 }
 
 /*
@@ -205,20 +255,20 @@ void TGModule::ForEachReverseWithArgument( moduleFunctionWithArgument_t function
 
 /*
 ================
-TGModule::CallVirtualSlot06
+TGModule::CallReleaseRenderer
 ================
 */
 // FUNCTION: STBC 0x0071e4b0
-void TGModule::CallVirtualSlot06( void ) {
-	ForEachReverse( &TGModule::VirtualSlot06 );
+void TGModule::CallReleaseRenderer( void ) {
+	ForEachReverse( &TGModule::ReleaseRenderer );
 }
 
 /*
 ================
-TGModule::CallVirtualSlot07
+TGModule::CallAttachRenderer
 ================
 */
 // FUNCTION: STBC 0x0071e4c0
-void TGModule::CallVirtualSlot07( int argument ) {
-	ForEachReverseWithArgument( &TGModule::VirtualSlot07, argument );
+void TGModule::CallAttachRenderer( int argument ) {
+	ForEachReverseWithArgument( &TGModule::AttachRenderer, argument );
 }

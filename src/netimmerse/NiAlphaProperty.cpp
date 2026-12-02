@@ -15,7 +15,7 @@
 // FUNCTION: STBC 0x007ec940 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007ec950 _$E30
+// FUNCTION: STBC 0x007ec950 _$E37
 // FUNCTION: STBC 0x007ec960 _$E41
 // FUNCTION: STBC 0x007ec970 _$E45
 // FUNCTION: STBC 0x007ec980 _$E49
@@ -29,10 +29,10 @@ const NiRTTI NiAlphaProperty::rtti( "NiAlphaProperty", &NiProperty::rtti );
 
 /*
 ================
-NiAlphaProperty::Register
+NiAlphaProperty::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7EC080 ?Register@NiAlphaProperty@@SAHXZ
+// FUNCTION: STBC 0x7EC080 ?RegisterLoader@NiAlphaProperty@@SAHXZ
 NiImplementRegister( NiAlphaProperty )
 
 // FUNCTION: STBC 0x007ec1d0 _$E70
@@ -43,23 +43,23 @@ NiPointer<NiAlphaProperty> NiAlphaProperty::defaultProperty;
 /*
 ===============================================================================
 
-	NiAlphaPropertyInit (name invented)
+	_NiAlphaPropertyInit (DamageTool.exe's name)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
 
 ===============================================================================
 */
-class NiAlphaPropertyInit {
+class _NiAlphaPropertyInit {
 public:
-	// FUNCTION: STBC 0x7EC250 ??0NiAlphaPropertyInit@@QAE@XZ
-	NiAlphaPropertyInit() { NiAlphaProperty::defaultProperty = new NiAlphaProperty; }
-	~NiAlphaPropertyInit() { NiAlphaProperty::defaultProperty = 0; }
+	// FUNCTION: STBC 0x7EC250 ??0_NiAlphaPropertyInit@@QAE@XZ
+	_NiAlphaPropertyInit() { NiAlphaProperty::defaultProperty = new NiAlphaProperty; }
+	~_NiAlphaPropertyInit() { NiAlphaProperty::defaultProperty = 0; }
 };
 
 // FUNCTION: STBC 0x007ec230 _$E75
 // FUNCTION: STBC 0x007ec2f0 _$E73
-static NiAlphaPropertyInit init;
+static _NiAlphaPropertyInit init;
 
 /*
 ================
@@ -86,16 +86,16 @@ void NiAlphaProperty::CopyMembers( NiAlphaProperty *dest ) {
 
 /*
 ================
-NiAlphaProperty::CreateObject
+NiAlphaProperty::CreateFromStream
 
 Creates the property and loads it, with a record for NiObjectNET's link
 IDs.
 ================
 */
 // FUNCTION: STBC 0x7EC3C0
-void NiAlphaProperty::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiAlphaProperty::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiAlphaProperty *alpha = new NiAlphaProperty;
-	stream.SetLoadRecord( new NiAlphaPropertyLoadRecord );
+	stream.SetLoadRecord( new NiAlphaProperty::LinkRecord );
 	alpha->LoadBinary( stream );
 	object = alpha;
 }

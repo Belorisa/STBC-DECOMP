@@ -41,7 +41,7 @@ class TGEvent;
 class TGLocalizationDatabase;
 
 // GetObjType's value for a GameSpy (its creator's type in UtopiaModule's registration).
-#define GAMESPY_TYPE		0x80D7
+#define CT_GAMESPY		0x80D7
 
 // The events of the server list the multiplayer window gets (the App constants).
 #define ET_SET_GAME_MODE				0x8000F2
@@ -69,18 +69,18 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0069c080 ?GetObjType@GameSpy@@UAEHXZ @game/GameSpy
-	virtual int		GetObjType( void ) { return GAMESPY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_GAMESPY; }
 	// FUNCTION: STBC 0x0069c090 ?IsTypeOf@GameSpy@@UAE_NH@Z @game/GameSpy
 	virtual bool	IsTypeOf( int type ) {
-						if ( type == GAMESPY_TYPE ) {
+						if ( type == CT_GAMESPY ) {
 							return true;
 						}
 						return TGEventHandlerObject::IsTypeOf( type );
 					}
-	// FUNCTION: STBC 0x0069c530 ?WriteToStream@GameSpy@@UAE_NPAVTGStream@@@Z @game/GameSpy
-	virtual bool	WriteToStream( TGStream *stream ) { return true; }
-	// FUNCTION: STBC 0x0069c540 ?ReadFromStream@GameSpy@@UAE_NPAVTGStream@@@Z @game/GameSpy
-	virtual bool	ReadFromStream( TGStream *stream ) { return true; }
+	// FUNCTION: STBC 0x0069c530 ?Serialize@GameSpy@@UAE_NPAVTGStream@@@Z @game/GameSpy
+	virtual bool	Serialize( TGStream *stream ) { return true; }
+	// FUNCTION: STBC 0x0069c540 ?UnSerialize@GameSpy@@UAE_NPAVTGStream@@@Z @game/GameSpy
+	virtual bool	UnSerialize( TGStream *stream ) { return true; }
 	// FUNCTION: STBC 0x0069c0d0 ?GetClassName@GameSpy@@UAEPADXZ @game/GameSpy
 	virtual char *	GetClassName( void ) { return "GameSpy"; }
 	// FUNCTION: STBC 0x0069c0e0 ?GetSwigTypeName@GameSpy@@UAEPADXZ @game/GameSpy

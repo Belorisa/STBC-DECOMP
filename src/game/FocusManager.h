@@ -29,8 +29,8 @@ public:
 					FocusManager( void );
 					~FocusManager( void );
 
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 
 	void	AddObjectToTabOrder( TGUIObject * );
 	void	RemoveObjectFromTabOrder( TGUIObject * );

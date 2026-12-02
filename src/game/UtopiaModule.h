@@ -75,7 +75,7 @@ int		GetRasConnectionStatus( void );
 
 // The game's paths from its registry key, as new strings, and the drive
 // letter of the CD with the game's data (invented names; UtopiaModule's
-// VirtualSlot00 hands the first two to SetGamePath and SetDataPath).
+// Initialize hands the first two to SetGamePath and SetDataPath).
 char *	GetRegistryInstallPath( void );
 char *	GetRegistryDataPath( void );
 char *	GetRegistryExecutablePath( void );
@@ -89,13 +89,13 @@ public:
 					UtopiaModule( void );
 
 	// TGModule
-	virtual void	VirtualSlot00( void );
-	virtual void	VirtualSlot01( void );
-	virtual void	VirtualSlot02( void );
-	virtual void	VirtualSlot03( void );
-	virtual void	VirtualSlot05( void );
-	virtual void	VirtualSlot06( void );
-	virtual void	VirtualSlot07( int argument );
+	virtual void	Initialize( void );
+	virtual void	Load( void );
+	virtual void	Update( void );
+	virtual void	PreUnload( void );
+	virtual void	Terminate( void );
+	virtual void	ReleaseRenderer( void );
+	virtual void	AttachRenderer( int argument );
 
 	void	RenderDefaultCamera( void );
 	// Files the creators of the game's classes and links their handler tables
@@ -333,13 +333,13 @@ private:
 	char *			gameName;			// 0x14 a heap copy
 	char *			gamePath;			// 0x18 a heap copy
 	char *			dataPath;			// 0x1C a heap copy
-	char *			unknown20;			// 0x20 a heap block, freed by VirtualSlot03
-	char *			unknown24;			// 0x24 a heap block, freed by VirtualSlot03
+	char *			unknown20;			// 0x20 a heap block, freed by PreUnload
+	char *			unknown24;			// 0x24 a heap block, freed by PreUnload
 	NiPointer<NiCamera>	camera;			// 0x28 the camera RenderDefaultCamera draws through
 	char *			saveToFileName;		// 0x2C a heap copy: the file SaveToFile names (invented name)
 	char *			loadFromFileName;	// 0x30 a heap copy (invented name)
 	char *			internalLoadFileName;	// 0x34 a heap copy (invented name)
-	char *			unknown38;			// 0x38 the name the two load names fall back on
+	char *			lastSaveFileName;	// 0x38 the file last saved or loaded: the name the two load names fall back on (name invented)
 	int				pauseCount;			// 0x3C Pause( true ) less Pause( false ), never below 0 (invented name)
 	float			friendlyFireTolerance;		// 0x40
 	float			currentFriendlyFire;		// 0x44
@@ -359,7 +359,7 @@ private:
 	bool	processingPackets;			// 0x8B
 	long	unusedClientID;				// 0x8C the ID the next object created in multiplayer takes
 	TGString	captainName;			// 0x90 "Player" after construction (UtopiaModule_SetCaptainName)
-	bool	unknownA0;					// 0xA0
+	bool	loadedOnce;					// 0xA0 set by the first Load: the opening movies play only before it (name invented)
 	bool	ignoreClientIDForObjectCreation;	// 0xA1
 	bool	modemConnection;			// 0xA2
 	int		programChecksum;			// 0xA4 NetFile::GetFileChecksum of the program file (invented name)

@@ -62,9 +62,11 @@ public:
 };
 
 // The 16-bit length codec of the compressed vectors, in the unit after
-// TGStream's (0x6D3290..); its owner and names are unknown.
-unsigned short		Unknown6D3A90( float length );
-float				Unknown6D3B30( unsigned short packed );
+// TGStream's (0x6D3290..); its owner is unknown, and the names are
+// invented from what the two do (the speed of a state update goes
+// through it too).
+unsigned short		PackLength( float length );
+float				UnpackLength( unsigned short packed );
 
 /*
 ===============================================================================
@@ -81,7 +83,8 @@ public:
 					TGStream( void );
 					~TGStream( void );
 
-	virtual void	VirtualSlot00( char *fileName, char *mode );
+	// fopen()s the file (name invented).
+	virtual void	Open( char *fileName, char *mode );
 	virtual void	Close( void );
 	virtual void	SetWriteMode( int writeMode );
 	virtual int		GetWriteMode( void );
@@ -91,14 +94,19 @@ public:
 	virtual void	WriteCLine( char *string );
 	virtual void	ReadCString( char *buffer, int size );
 	virtual void	WriteCString( char *string );
-	virtual char *	VirtualSlot10( int maxLength );
-	virtual void	VirtualSlot11( char *string );
+	virtual char *	ReadAllocatedString( int maxLength );
+	// Writes what ReadAllocatedString reads: the length, then the string
+	// with its terminator (name invented).
+	virtual void	WriteAllocatedString( char *string );
 	virtual void	ReadCWLine( unsigned short *buffer, int size, unsigned short terminator );
 	virtual void	WriteCWLine( unsigned short *string );
 	virtual short	ReadWChar( void );
 	virtual void	WriteWChar( unsigned short c );
-	virtual long	VirtualSlot16( void );
-	virtual void	VirtualSlot17( long value );
+	// A pointer saved as a long: the Save/Load code of the game objects
+	// writes its nodes' addresses and maps the saved ones to the loaded
+	// nodes (names invented).
+	virtual long	ReadPointer( void );
+	virtual void	WritePointer( long value );
 	virtual bool	ReadBool( void );
 	virtual void	WriteBool( bool value );
 	virtual char	ReadChar( void );
@@ -115,32 +123,41 @@ public:
 	virtual void	WriteDouble( double value );
 	virtual long	ReadID( void );
 	virtual void	WriteID( long id );
-	virtual void	VirtualSlot34( float x, float y, float z );
-	virtual void	VirtualSlot35( float *x, float *y, float *z );
-	virtual void	VirtualSlot36( float x, float y, float z, bool packedLength );
-	virtual void	VirtualSlot37( float *x, float *y, float *z, bool packedLength );
-	virtual void	VirtualSlot38( float x, float y, float z, float maxLength );
-	virtual void	VirtualSlot39( float *x, float *y, float *z, float maxLength );
-	virtual void	VirtualSlot40( float x, float y, float z, char *outX, char *outY, char *outZ, float *outLength );
-	virtual void	VirtualSlot41( float x, float y, float z, char *outX, char *outY, char *outZ, unsigned short *outLength );
-	virtual void	VirtualSlot42( float x, float y, float z, char *outX, char *outY, char *outZ );
-	virtual void	VirtualSlot43( float x, float y, float z, char *outX, char *outY, char *outZ, unsigned char *outLength, float maxLength );
-	virtual void	VirtualSlot44( float *outX, float *outY, float *outZ, char x, char y, char z, float length );
-	virtual void	VirtualSlot45( float *outX, float *outY, float *outZ, char x, char y, char z, unsigned short length );
-	virtual void	VirtualSlot46( float *outX, float *outY, float *outZ, char x, char y, char z );
-	virtual void	VirtualSlot47( float *outX, float *outY, float *outZ, char x, char y, char z, unsigned char length, float maxLength );
-	virtual void	VirtualSlot48( float maxLength );
-	virtual void	VirtualSlot49( void );
-	virtual void	VirtualSlot50( void );
-	virtual float	VirtualSlot51( void );
-	virtual float	VirtualSlot52( void );
-	virtual float	VirtualSlot53( void );
+	// The compressed vectors (names invented): a unit vector in three
+	// bytes, a vector with its length as a float or a packed 16-bit value,
+	// and a vector with its length as a byte of maxLength (bounded). The
+	// Compress/Expand slots convert without reading or writing.
+	virtual void	WriteUnitVector( float x, float y, float z );
+	virtual void	ReadUnitVector( float *x, float *y, float *z );
+	virtual void	WriteVector( float x, float y, float z, bool packedLength );
+	virtual void	ReadVector( float *x, float *y, float *z, bool packedLength );
+	virtual void	WriteBoundedVector( float x, float y, float z, float maxLength );
+	virtual void	ReadBoundedVector( float *x, float *y, float *z, float maxLength );
+	virtual void	CompressVector( float x, float y, float z, char *outX, char *outY, char *outZ, float *outLength );
+	virtual void	CompressVectorPackedLength( float x, float y, float z, char *outX, char *outY, char *outZ, unsigned short *outLength );
+	virtual void	CompressUnitVector( float x, float y, float z, char *outX, char *outY, char *outZ );
+	virtual void	CompressBoundedVector( float x, float y, float z, char *outX, char *outY, char *outZ, unsigned char *outLength, float maxLength );
+	virtual void	ExpandVector( float *outX, float *outY, float *outZ, char x, char y, char z, float length );
+	virtual void	ExpandVectorPackedLength( float *outX, float *outY, float *outZ, char x, char y, char z, unsigned short length );
+	virtual void	ExpandUnitVector( float *outX, float *outY, float *outZ, char x, char y, char z );
+	virtual void	ExpandBoundedVector( float *outX, float *outY, float *outZ, char x, char y, char z, unsigned char length, float maxLength );
+	// Read a compressed vector into vectorX..vectorZ, and return its axes
+	// (names invented).
+	virtual void	LoadBoundedVector( float maxLength );
+	virtual void	LoadUnitVector( void );
+	virtual void	LoadVector( void );
+	virtual float	GetVectorX( void );
+	virtual float	GetVectorY( void );
+	virtual float	GetVectorZ( void );
 	virtual long	GetPos( void );
-	virtual void	VirtualSlot55( long offset, int origin );
+	// fseek()s: GetPos's counterpart (name invented; SWON's later
+	// TGBufferStream asserts on a "SetPosition()", Tesla_pt.exe 0x977578).
+	virtual void	SetPos( long offset, int origin );
 	virtual int		GetLength( void );
 	virtual bool	Eof( void );
-	virtual int		VirtualSlot58( void );
-	virtual void	VirtualSlot59( void );
+	// The code of the last failure, and clearing it (names invented).
+	virtual int		GetErrorCode( void );
+	virtual void	ClearError( void );
 
 protected:
 	void			Fail( int code );
@@ -150,9 +167,9 @@ protected:
 	TGStreamException *	exception;		// 0x04 thrown on every failure
 	FILE *			file;			// 0x08
 	int				writeMode;		// 0x0C
-	float			unknown10;		// 0x10 the vector slots 48-53 read into
-	float			unknown14;		// 0x14
-	float			unknown18;		// 0x18
+	float			vectorX;		// 0x10 the vector LoadVector and its kind read (names invented)
+	float			vectorY;		// 0x14
+	float			vectorZ;		// 0x18
 };
 
 /*
@@ -193,23 +210,21 @@ inline unsigned short TGStream::GetWChar( void ) {
 
 /*
 ================
-TGStream::VirtualSlot16
+TGStream::ReadPointer
 ================
 */
 // FUNCTION: STBC 0x006cf010 @game/TGBufferStream
-// FUNCTION: STBC 0x006d3310 @game/TGBufferedFileStream
-inline long TGStream::VirtualSlot16( void ) {
+inline long TGStream::ReadPointer( void ) {
 	return ReadLong();
 }
 
 /*
 ================
-TGStream::VirtualSlot17
+TGStream::WritePointer
 ================
 */
 // FUNCTION: STBC 0x006cf020 @game/TGBufferStream
-// FUNCTION: STBC 0x006d3320 @game/TGBufferedFileStream
-inline void TGStream::VirtualSlot17( long value ) {
+inline void TGStream::WritePointer( long value ) {
 	WriteLong( value );
 }
 
@@ -219,7 +234,6 @@ TGStream::ReadBool
 ================
 */
 // FUNCTION: STBC 0x006d2030 @game/TGStream
-// FUNCTION: STBC 0x006d3330 @game/TGBufferedFileStream
 inline bool TGStream::ReadBool( void ) {
 	return ReadChar() ? true : false;
 }
@@ -230,75 +244,74 @@ TGStream::WriteBool
 ================
 */
 // FUNCTION: STBC 0x006d2040 @game/TGStream
-// FUNCTION: STBC 0x006d3340 @game/TGBufferedFileStream
 inline void TGStream::WriteBool( bool value ) {
 	WriteChar( value );
 }
 
 /*
 ================
-TGStream::VirtualSlot48
+TGStream::LoadBoundedVector
 
-Reads a vector of slot 39 into unknown10..unknown18.
+Reads a vector of slot 39 into vectorX..vectorZ.
 ================
 */
 // FUNCTION: STBC 0x006cf030
-inline void TGStream::VirtualSlot48( float maxLength ) {
-	VirtualSlot39( &unknown10, &unknown14, &unknown18, maxLength );
+inline void TGStream::LoadBoundedVector( float maxLength ) {
+	ReadBoundedVector( &vectorX, &vectorY, &vectorZ, maxLength );
 }
 
 /*
 ================
-TGStream::VirtualSlot49
+TGStream::LoadUnitVector
 
-Reads a vector of slot 35 into unknown10..unknown18.
+Reads a vector of slot 35 into vectorX..vectorZ.
 ================
 */
 // FUNCTION: STBC 0x006cf050
-inline void TGStream::VirtualSlot49( void ) {
-	VirtualSlot35( &unknown10, &unknown14, &unknown18 );
+inline void TGStream::LoadUnitVector( void ) {
+	ReadUnitVector( &vectorX, &vectorY, &vectorZ );
 }
 
 /*
 ================
-TGStream::VirtualSlot50
+TGStream::LoadVector
 
-Reads a vector of slot 37 into unknown10..unknown18.
+Reads a vector of slot 37 into vectorX..vectorZ.
 ================
 */
 // FUNCTION: STBC 0x006cf070
-inline void TGStream::VirtualSlot50( void ) {
-	VirtualSlot37( &unknown10, &unknown14, &unknown18, false );
+inline void TGStream::LoadVector( void ) {
+	ReadVector( &vectorX, &vectorY, &vectorZ, false );
 }
 
 /*
 ================
-TGStream::VirtualSlot51
+TGStream::GetVectorX
 ================
 */
 // FUNCTION: STBC 0x006cf090
-inline float TGStream::VirtualSlot51( void ) {
-	return unknown10;
+inline float TGStream::GetVectorX( void ) {
+	return vectorX;
 }
 
 /*
 ================
-TGStream::VirtualSlot52
+TGStream::GetVectorY
 ================
 */
 // FUNCTION: STBC 0x006cf0a0
-inline float TGStream::VirtualSlot52( void ) {
-	return unknown14;
+inline float TGStream::GetVectorY( void ) {
+	return vectorY;
 }
 
 /*
 ================
-TGStream::VirtualSlot53
+TGStream::GetVectorZ
 ================
 */
 // FUNCTION: STBC 0x006cf0b0
-inline float TGStream::VirtualSlot53( void ) {
-	return unknown18;
+inline float TGStream::GetVectorZ( void ) {
+	return vectorZ;
 }
 
 #endif /* !__TGSTREAM_H__ */

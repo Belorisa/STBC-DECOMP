@@ -29,10 +29,10 @@
 // FUNCTION: STBC 0x006ea4a0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006ea4b0 _$E53
-// FUNCTION: STBC 0x006ea4c0 _$E52
-// FUNCTION: STBC 0x006ea4d0 _$E57
-// FUNCTION: STBC 0x006ea4e0 _$E56
+// FUNCTION: STBC 0x006ea4b0 _$E60
+// FUNCTION: STBC 0x006ea4c0 _$E59
+// FUNCTION: STBC 0x006ea4d0 _$E64
+// FUNCTION: STBC 0x006ea4e0 _$E63
 // FUNCTION: STBC 0x006ea4f0 _$E68
 // FUNCTION: STBC 0x006ea500 _$E67
 // FUNCTION: STBC 0x006ea510 _$E72
@@ -41,14 +41,14 @@
 // FUNCTION: STBC 0x006ea540 _$E75
 // FUNCTION: STBC 0x006ea550 _$E80
 // FUNCTION: STBC 0x006ea560 _$E79
-// FUNCTION: STBC 0x006ea570 _$E204
-// FUNCTION: STBC 0x006ea580 _$E203
-// FUNCTION: STBC 0x006ea590 _$E146
-// FUNCTION: STBC 0x006ea5a0 _$E145
-// FUNCTION: STBC 0x006ea730 _$E159
-// FUNCTION: STBC 0x006ea740 _$E158
-// FUNCTION: STBC 0x006ea840 _$E209
-// FUNCTION: STBC 0x006ea850 _$E208
+// FUNCTION: STBC 0x006ea570 _$E102
+// FUNCTION: STBC 0x006ea580 _$E101
+// FUNCTION: STBC 0x006ea590 _$E109
+// FUNCTION: STBC 0x006ea5a0 _$E108
+// FUNCTION: STBC 0x006ea730 _$E122
+// FUNCTION: STBC 0x006ea740 _$E121
+// FUNCTION: STBC 0x006ea840 _$E127
+// FUNCTION: STBC 0x006ea850 _$E126
 // FUNCTION: STBC 0x006ea8c0 _$E214
 // FUNCTION: STBC 0x006ea8d0 _$E213
 // FUNCTION: STBC 0x006ea8e0 _$E218
@@ -57,28 +57,28 @@
 // FUNCTION: STBC 0x006ea910 _$E221
 // FUNCTION: STBC 0x006ea920 _$E229
 // FUNCTION: STBC 0x006ea930 _$E228
-// FUNCTION: STBC 0x006ea940 _$E254
-// FUNCTION: STBC 0x006ea950 _$E253
-// FUNCTION: STBC 0x006ea960 _$E258
-// FUNCTION: STBC 0x006ea970 _$E257
-// FUNCTION: STBC 0x006ea980 _$E104
-// FUNCTION: STBC 0x006ea990 _$E103
+// FUNCTION: STBC 0x006ea940 _$E251
+// FUNCTION: STBC 0x006ea950 _$E250
+// FUNCTION: STBC 0x006ea960 _$E255
+// FUNCTION: STBC 0x006ea970 _$E254
+// FUNCTION: STBC 0x006ea980 _$E132
+// FUNCTION: STBC 0x006ea990 _$E131
 // FUNCTION: STBC 0x006ea9a0 _$E240
 // FUNCTION: STBC 0x006ea9b0 _$E239
-// FUNCTION: STBC 0x006ea9c0 _$E247
-// FUNCTION: STBC 0x006ea9d0 _$E246
-// FUNCTION: STBC 0x006ea9e0 _$E270
-// FUNCTION: STBC 0x006ea9f0 _$E269
+// FUNCTION: STBC 0x006ea9c0 _$E244
+// FUNCTION: STBC 0x006ea9d0 _$E243
+// FUNCTION: STBC 0x006ea9e0 _$E267
+// FUNCTION: STBC 0x006ea9f0 _$E266
 // FUNCTION: STBC 0x006eaa00 _$E274
 // FUNCTION: STBC 0x006eaa10 _$E273
 // FUNCTION: STBC 0x006eaa20 _$E314
 // FUNCTION: STBC 0x006eaa30 _$E313
 // FUNCTION: STBC 0x006eaa40 _$E320
 // FUNCTION: STBC 0x006eaa50 _$E319
-// FUNCTION: STBC 0x006eaa60 _$E262
-// FUNCTION: STBC 0x006eaa70 _$E261
-// FUNCTION: STBC 0x006eaa80 _$E266
-// FUNCTION: STBC 0x006eaa90 _$E265
+// FUNCTION: STBC 0x006eaa60 _$E259
+// FUNCTION: STBC 0x006eaa70 _$E258
+// FUNCTION: STBC 0x006eaa80 _$E263
+// FUNCTION: STBC 0x006eaa90 _$E262
 // FUNCTION: STBC 0x006eaaa0 _$E278
 // FUNCTION: STBC 0x006eaab0 _$E277
 // FUNCTION: STBC 0x006eaac0 _$E282
@@ -95,12 +95,12 @@
 // FUNCTION: STBC 0x006eab70 _$E301
 // FUNCTION: STBC 0x006eab80 _$E306
 // FUNCTION: STBC 0x006eab90 _$E305
-// FUNCTION: STBC 0x006eaba0 _$E109
-// FUNCTION: STBC 0x006eabb0 _$E108
+// FUNCTION: STBC 0x006eaba0 _$E137
+// FUNCTION: STBC 0x006eabb0 _$E136
 // FUNCTION: STBC 0x006eabc0 _$E310
 // FUNCTION: STBC 0x006eabd0 _$E309
-// FUNCTION: STBC 0x006eabe0 _$E114
-// FUNCTION: STBC 0x006eabf0 _$E113
+// FUNCTION: STBC 0x006eabe0 _$E142
+// FUNCTION: STBC 0x006eabf0 _$E141
 // FUNCTION: STBC 0x006eac00 _$E324
 // FUNCTION: STBC 0x006eac10 _$E323
 // FUNCTION: STBC 0x006eac20 _$E328
@@ -109,42 +109,42 @@
 // FUNCTION: STBC 0x006eac50 _$E331
 // FUNCTION: STBC 0x006eac60 _$E336
 // FUNCTION: STBC 0x006eac70 _$E335
-// FUNCTION: STBC 0x006eac80 _$E123
-// FUNCTION: STBC 0x006eac90 _$E122
+// FUNCTION: STBC 0x006eac80 _$E151
+// FUNCTION: STBC 0x006eac90 _$E150
 // FUNCTION: STBC 0x006eaca0 _$E340
 // FUNCTION: STBC 0x006eacb0 _$E339
 // FUNCTION: STBC 0x006eacc0 _$E344
 // FUNCTION: STBC 0x006eacd0 _$E343
 // FUNCTION: STBC 0x006eace0 _$E348
 // FUNCTION: STBC 0x006eacf0 _$E347
-// FUNCTION: STBC 0x006ead00 _$E129
-// FUNCTION: STBC 0x006ead10 _$E128
-// FUNCTION: STBC 0x006ead20 _$E134
-// FUNCTION: STBC 0x006ead30 _$E133
-// FUNCTION: STBC 0x006ead40 _$E164
-// FUNCTION: STBC 0x006ead50 _$E163
+// FUNCTION: STBC 0x006ead00 _$E157
+// FUNCTION: STBC 0x006ead10 _$E156
+// FUNCTION: STBC 0x006ead20 _$E162
+// FUNCTION: STBC 0x006ead30 _$E161
+// FUNCTION: STBC 0x006ead40 _$E172
+// FUNCTION: STBC 0x006ead50 _$E171
 // FUNCTION: STBC 0x006ead60 _$E352
 // FUNCTION: STBC 0x006ead70 _$E351
-// FUNCTION: STBC 0x006ead80 _$E169
-// FUNCTION: STBC 0x006ead90 _$E168
+// FUNCTION: STBC 0x006ead80 _$E177
+// FUNCTION: STBC 0x006ead90 _$E176
 // FUNCTION: STBC 0x006eada0 _$E356
 // FUNCTION: STBC 0x006eadb0 _$E355
 // FUNCTION: STBC 0x006eadc0 _$E360
 // FUNCTION: STBC 0x006eadd0 _$E359
-// FUNCTION: STBC 0x006eade0 _$E174
-// FUNCTION: STBC 0x006eadf0 _$E173
+// FUNCTION: STBC 0x006eade0 _$E182
+// FUNCTION: STBC 0x006eadf0 _$E181
 // FUNCTION: STBC 0x006eae00 _$E364
 // FUNCTION: STBC 0x006eae10 _$E363
-// FUNCTION: STBC 0x006eae20 _$E139
-// FUNCTION: STBC 0x006eae30 _$E138
+// FUNCTION: STBC 0x006eae20 _$E167
+// FUNCTION: STBC 0x006eae30 _$E166
 // FUNCTION: STBC 0x006eae40 _$E368
 // FUNCTION: STBC 0x006eae50 _$E367
 // FUNCTION: STBC 0x006eae60 _$E372
 // FUNCTION: STBC 0x006eae70 _$E371
-// FUNCTION: STBC 0x006eae80 _$E179
-// FUNCTION: STBC 0x006eae90 _$E178
-// FUNCTION: STBC 0x006eaea0 _$E184
-// FUNCTION: STBC 0x006eaeb0 _$E183
+// FUNCTION: STBC 0x006eae80 _$E187
+// FUNCTION: STBC 0x006eae90 _$E186
+// FUNCTION: STBC 0x006eaea0 _$E192
+// FUNCTION: STBC 0x006eaeb0 _$E191
 // FUNCTION: STBC 0x006eaec0 _$E376
 // FUNCTION: STBC 0x006eaed0 _$E375
 // FUNCTION: STBC 0x006eaee0 _$E380
@@ -161,14 +161,14 @@
 // FUNCTION: STBC 0x006eaf90 _$E399
 // FUNCTION: STBC 0x006eafa0 _$E404
 // FUNCTION: STBC 0x006eafb0 _$E403
-// FUNCTION: STBC 0x006eafc0 _$E189
-// FUNCTION: STBC 0x006eafd0 _$E188
+// FUNCTION: STBC 0x006eafc0 _$E197
+// FUNCTION: STBC 0x006eafd0 _$E196
 // FUNCTION: STBC 0x006eafe0 _$E408
 // FUNCTION: STBC 0x006eaff0 _$E407
-// FUNCTION: STBC 0x006eb000 _$E194
-// FUNCTION: STBC 0x006eb010 _$E193
-// FUNCTION: STBC 0x006eb020 _$E199
-// FUNCTION: STBC 0x006eb030 _$E198
+// FUNCTION: STBC 0x006eb000 _$E202
+// FUNCTION: STBC 0x006eb010 _$E201
+// FUNCTION: STBC 0x006eb020 _$E207
+// FUNCTION: STBC 0x006eb030 _$E206
 
 /*
 ================
@@ -189,7 +189,7 @@ Adds the template to the global ones, letting go of the one it replaces
 */
 // FUNCTION: STBC 0x006e96b0 ?RegisterGlobalTemplate@TGModelPropertyManager@@QAE_NPAVTGModelProperty@@@Z
 bool TGModelPropertyManager::RegisterGlobalTemplate( TGModelProperty *property ) {
-	char *name = property->GetName().Unknown6F56F0();
+	char *name = property->GetName().GetCString();
 	TGModelProperty *existing = FindByNameAndType( name, property->GetObjType(), false );
 	if ( existing != NULL ) {
 		GetGlobalTemplates()->Remove( existing );
@@ -210,7 +210,7 @@ Adds the template to the local ones, letting go of the one it replaces
 */
 // FUNCTION: STBC 0x006e9880 ?RegisterLocalTemplate@TGModelPropertyManager@@QAE_NPAVTGModelProperty@@@Z
 bool TGModelPropertyManager::RegisterLocalTemplate( TGModelProperty *property ) {
-	char *name = property->GetName().Unknown6F56F0();
+	char *name = property->GetName().GetCString();
 	TGModelProperty *existing = FindByNameAndType( name, property->GetObjType(), true );
 	if ( existing != NULL ) {
 		GetLocalTemplates()->Remove( existing );
@@ -503,20 +503,20 @@ bool TGModelPropertyManager::IsLocalTemplate( TGModelProperty *property ) {
 
 /*
 ================
-TGModelPropertyManager::WriteToStream
+TGModelPropertyManager::Serialize
 
 Writes the local templates, then the global ones, each preceded by a true
 flag and the list ended by a false one.
 ================
 */
-// FUNCTION: STBC 0x006ea2a0 ?WriteToStream@TGModelPropertyManager@@UAE_NPAVTGStream@@@Z
-bool TGModelPropertyManager::WriteToStream( TGStream *stream ) {
+// FUNCTION: STBC 0x006ea2a0 ?Serialize@TGModelPropertyManager@@UAE_NPAVTGStream@@@Z
+bool TGModelPropertyManager::Serialize( TGStream *stream ) {
 	NiTListIterator pos = localTemplates.GetHeadPos();
 	while ( pos != NULL ) {
 		TGModelProperty *property = localTemplates.GetNext( pos );
 		if ( property != NULL ) {
 			stream->WriteBool( true );
-			if ( !property->WriteToStream( stream ) ) {
+			if ( !property->Serialize( stream ) ) {
 				return false;
 			}
 		}
@@ -528,7 +528,7 @@ bool TGModelPropertyManager::WriteToStream( TGStream *stream ) {
 		TGModelProperty *property = globalTemplates.GetNext( pos );
 		if ( property != NULL ) {
 			stream->WriteBool( true );
-			if ( !property->WriteToStream( stream ) ) {
+			if ( !property->Serialize( stream ) ) {
 				return false;
 			}
 		}
@@ -539,13 +539,13 @@ bool TGModelPropertyManager::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGModelPropertyManager::ReadFromStream
+TGModelPropertyManager::UnSerialize
 
-Reads what WriteToStream wrote: the local templates, then the global ones.
+Reads what Serialize wrote: the local templates, then the global ones.
 ================
 */
 // FUNCTION: STBC 0x006ea320
-bool TGModelPropertyManager::ReadFromStream( TGStream *stream ) {
+bool TGModelPropertyManager::UnSerialize( TGStream *stream ) {
 	TGObject::Log( "\nLoading TGModelPropertyManager\n\n" );
 	while ( stream->ReadBool() == true ) {
 		localTemplates.AddTail( (TGModelProperty *)TGObject::LoadObject( stream, 0 ) );

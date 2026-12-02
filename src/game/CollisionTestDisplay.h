@@ -28,8 +28,8 @@ void	DisplayCollisionTests( bool show );
 class CollisionRecorder;
 class DamageCollisionTest;
 class DamageableObject;
-class OBBModel;
-class VisibleDamage;
+class OBBForest;
+class Damage;
 
 // One side of a collision test, which the two sides run by double
 // dispatch: slot 0 hands the other side this one as its concrete type, and
@@ -44,8 +44,10 @@ public:
 	CollisionTest( DamageableObject *object_ ) { object = object_; }
 	~CollisionTest() {}
 
-	virtual bool	VirtualSlot00( CollisionTest *other, CollisionRecorder *recorder ) = 0;
-	virtual bool	VirtualSlot01( DamageCollisionTest *other, CollisionRecorder *recorder ) = 0;
+	// The double dispatch of a test between two sides (invented names): slot
+	// 0 hands this side to the other's slot 1. TODO identity: slot 2.
+	virtual bool	TestAgainst( CollisionTest *other, CollisionRecorder *recorder ) = 0;
+	virtual bool	TestDamage( DamageCollisionTest *other, CollisionRecorder *recorder ) = 0;
 	virtual bool	VirtualSlot02( DamageCollisionTest *other, CollisionRecorder *recorder ) = 0;
 
 	DamageableObject *	object;			// 0x04
@@ -54,7 +56,7 @@ public:
 // A DamageableObject's side of a collision test (invented name):
 // DamageableObject's slots 82 and 83 (0x594440, 0x5945B0) build one on the
 // stack for the object, with its first OBB model (0x594540), the first of
-// its visible damages whose polygonizer is set up, and its unknown1B4, and
+// its visible damages whose polygonizer is set up, and its boxTestDepth, and
 // hand it to the other object. 0x14 bytes; vtable 0x893F04: slot 0
 // (0x594510, kept in DamageableObject's unit) dispatches to the other
 // side's slot 1, which tests the vertices of one side's model against the
@@ -62,28 +64,29 @@ public:
 // FUNCTION: STBC 0x00594530 ??1DamageCollisionTest@@QAE@XZ @game/DamageableObject
 class DamageCollisionTest : public CollisionTest {
 public:
-	DamageCollisionTest( DamageableObject *object_, OBBModel *obbModel_, VisibleDamage *damage_, int unknown10_ ) : CollisionTest( object_ ) {
+	DamageCollisionTest( DamageableObject *object_, OBBForest *obbModel_, Damage *damage_, int boxTestDepth_ ) : CollisionTest( object_ ) {
 		obbModel = obbModel_;
 		damage = damage_;
-		unknown10 = unknown10_;
+		boxTestDepth = boxTestDepth_;
 	}
 
 	// Lets the other side test itself against this one.
-	// FUNCTION: STBC 0x00594510 ?VirtualSlot00@DamageCollisionTest@@UAE_NPAVCollisionTest@@PAVCollisionRecorder@@@Z @game/DamageableObject
-	virtual bool	VirtualSlot00( CollisionTest *other, CollisionRecorder *recorder ) { return other->VirtualSlot01( this, recorder ); }
+	// FUNCTION: STBC 0x00594510 ?TestAgainst@DamageCollisionTest@@UAE_NPAVCollisionTest@@PAVCollisionRecorder@@@Z @game/DamageableObject
+	virtual bool	TestAgainst( CollisionTest *other, CollisionRecorder *recorder ) { return other->TestDamage( this, recorder ); }
 	// Tests the model of the side with the smaller bound against the damage
 	// of the other, recording the points that hit as type 2.
-	virtual bool	VirtualSlot01( DamageCollisionTest *other, CollisionRecorder *recorder );
+	virtual bool	TestDamage( DamageCollisionTest *other, CollisionRecorder *recorder );
 	virtual bool	VirtualSlot02( DamageCollisionTest *other, CollisionRecorder *recorder );
 
 	// Test the model's side against the damaged side: by vertex when the
-	// model's side has unknown10 clear, else by 0x5884A0's test.
-	bool			TestVertices( DamageableObject *modelObject, OBBModel *model, DamageCollisionTest *modelSide, DamageableObject *damagedObject, OBBModel *damagedModel, VisibleDamage *damage, CollisionRecorder *recorder );
-	bool			Unknown5884A0( DamageableObject *modelObject, OBBModel *model, DamageCollisionTest *modelSide, DamageableObject *damagedObject, OBBModel *damagedModel, VisibleDamage *damage, CollisionRecorder *recorder );
+	// model's side has boxTestDepth clear, else by its triangles (invented
+	// name: TestTriangles).
+	bool			TestVertices( DamageableObject *modelObject, OBBForest *model, DamageCollisionTest *modelSide, DamageableObject *damagedObject, OBBForest *damagedModel, Damage *damage, CollisionRecorder *recorder );
+	bool			TestTriangles( DamageableObject *modelObject, OBBForest *model, DamageCollisionTest *modelSide, DamageableObject *damagedObject, OBBForest *damagedModel, Damage *damage, CollisionRecorder *recorder );
 
-	OBBModel *		obbModel;			// 0x08
-	VisibleDamage *	damage;				// 0x0C NULL when no damage is set up
-	int				unknown10;			// 0x10 the object's unknown1B4
+	OBBForest *		obbModel;			// 0x08
+	Damage *	damage;				// 0x0C NULL when no damage is set up
+	int				boxTestDepth;		// 0x10 the object's boxTestDepth: FindBoxIntersections' depth (name invented)
 };
 
 #endif /* !__COLLISIONTESTDISPLAY_H__ */

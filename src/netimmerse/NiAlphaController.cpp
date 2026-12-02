@@ -18,8 +18,8 @@
 // FUNCTION: STBC 0x00795da0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00795db0 _$E30
-// FUNCTION: STBC 0x00795dc0 _$E29
+// FUNCTION: STBC 0x00795db0 _$E37
+// FUNCTION: STBC 0x00795dc0 _$E36
 // FUNCTION: STBC 0x00795dd0 _$E66
 // FUNCTION: STBC 0x00795de0 _$E65
 // FUNCTION: STBC 0x00795df0 _$E41
@@ -48,19 +48,19 @@ const NiRTTI NiAlphaController::rtti( "NiAlphaController", &NiFloatController::r
 
 /*
 ================
-NiAlphaController::Register
+NiAlphaController::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x795830 ?Register@NiAlphaController@@SAHXZ
+// FUNCTION: STBC 0x795830 ?RegisterLoader@NiAlphaController@@SAHXZ
 NiImplementRegister( NiAlphaController )
 
 /*
 ================
-NiAlphaController::FindController
+NiAlphaController::GetController
 ================
 */
 // FUNCTION: STBC 0x795980
-NiAlphaController *NiAlphaController::FindController( NiObjectNET *target ) {
+NiAlphaController *NiAlphaController::GetController( NiObjectNET *target ) {
 	for ( NiTimeController *controller = target->GetControllers(); controller; controller = controller->GetNext() ) {
 		NiAlphaController *alphaController = NiDynamicCast( NiAlphaController, controller );
 		if ( alphaController ) {
@@ -116,13 +116,13 @@ void NiAlphaController::CopyMembers( NiAlphaController *dest ) {
 
 /*
 ================
-NiAlphaController::CreateObject
+NiAlphaController::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x795AE0
-void NiAlphaController::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiAlphaController::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiAlphaController *controller = new NiAlphaController;
-	stream.SetLoadRecord( new NiAlphaControllerLoadRecord );
+	stream.SetLoadRecord( new NiAlphaController::LinkRecord );
 	controller->LoadBinary( stream );
 	object = controller;
 }

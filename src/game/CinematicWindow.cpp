@@ -25,8 +25,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004fe270 _$E528
-// FUNCTION: STBC 0x004fe290 _$E527
+// FUNCTION: STBC 0x004fe270 _$E529
+// FUNCTION: STBC 0x004fe290 _$E528
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004fd540 _$E32
@@ -39,10 +39,10 @@
 // FUNCTION: STBC 0x004fd5b0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004fd5c0 _$E57
-// FUNCTION: STBC 0x004fd5d0 _$E56
-// FUNCTION: STBC 0x004fd5e0 _$E61
-// FUNCTION: STBC 0x004fd5f0 _$E60
+// FUNCTION: STBC 0x004fd5c0 _$E64
+// FUNCTION: STBC 0x004fd5d0 _$E63
+// FUNCTION: STBC 0x004fd5e0 _$E68
+// FUNCTION: STBC 0x004fd5f0 _$E67
 // FUNCTION: STBC 0x004fd600 _$E72
 // FUNCTION: STBC 0x004fd610 _$E71
 // FUNCTION: STBC 0x004fd620 _$E76
@@ -51,14 +51,14 @@
 // FUNCTION: STBC 0x004fd650 _$E79
 // FUNCTION: STBC 0x004fd660 _$E84
 // FUNCTION: STBC 0x004fd670 _$E83
-// FUNCTION: STBC 0x004fd680 _$E208
-// FUNCTION: STBC 0x004fd690 _$E207
-// FUNCTION: STBC 0x004fda90 _$E150
-// FUNCTION: STBC 0x004fdaa0 _$E149
-// FUNCTION: STBC 0x004fdab0 _$E163
-// FUNCTION: STBC 0x004fdac0 _$E162
-// FUNCTION: STBC 0x004fdad0 _$E213
-// FUNCTION: STBC 0x004fdae0 _$E212
+// FUNCTION: STBC 0x004fd680 _$E106
+// FUNCTION: STBC 0x004fd690 _$E105
+// FUNCTION: STBC 0x004fda90 _$E113
+// FUNCTION: STBC 0x004fdaa0 _$E112
+// FUNCTION: STBC 0x004fdab0 _$E126
+// FUNCTION: STBC 0x004fdac0 _$E125
+// FUNCTION: STBC 0x004fdad0 _$E131
+// FUNCTION: STBC 0x004fdae0 _$E130
 // FUNCTION: STBC 0x004fdaf0 _$E218
 // FUNCTION: STBC 0x004fdb00 _$E217
 // FUNCTION: STBC 0x004fdb10 _$E222
@@ -71,14 +71,14 @@
 // FUNCTION: STBC 0x004fdb80 _$E363
 // FUNCTION: STBC 0x004fdb90 _$E368
 // FUNCTION: STBC 0x004fdba0 _$E367
-// FUNCTION: STBC 0x004fdbb0 _$E108
-// FUNCTION: STBC 0x004fdbc0 _$E107
+// FUNCTION: STBC 0x004fdbb0 _$E136
+// FUNCTION: STBC 0x004fdbc0 _$E135
 // FUNCTION: STBC 0x004fdbd0 _$E292
 // FUNCTION: STBC 0x004fdbe0 _$E291
-// FUNCTION: STBC 0x004fdbf0 _$E299
-// FUNCTION: STBC 0x004fdc00 _$E298
-// FUNCTION: STBC 0x004fdc10 _$E303
-// FUNCTION: STBC 0x004fdc20 _$E302
+// FUNCTION: STBC 0x004fdbf0 _$E296
+// FUNCTION: STBC 0x004fdc00 _$E295
+// FUNCTION: STBC 0x004fdc10 _$E300
+// FUNCTION: STBC 0x004fdc20 _$E299
 // FUNCTION: STBC 0x004fdc30 _$E307
 // FUNCTION: STBC 0x004fdc40 _$E306
 // FUNCTION: STBC 0x004fdc50 _$E311
@@ -105,12 +105,12 @@
 // FUNCTION: STBC 0x004fdda0 _$E403
 // FUNCTION: STBC 0x004fddb0 _$E408
 // FUNCTION: STBC 0x004fddc0 _$E407
-// FUNCTION: STBC 0x004fddd0 _$E113
-// FUNCTION: STBC 0x004fdde0 _$E112
+// FUNCTION: STBC 0x004fddd0 _$E141
+// FUNCTION: STBC 0x004fdde0 _$E140
 // FUNCTION: STBC 0x004fddf0 _$E412
 // FUNCTION: STBC 0x004fde00 _$E411
-// FUNCTION: STBC 0x004fde10 _$E118
-// FUNCTION: STBC 0x004fde20 _$E117
+// FUNCTION: STBC 0x004fde10 _$E146
+// FUNCTION: STBC 0x004fde20 _$E145
 // FUNCTION: STBC 0x004fde30 _$E416
 // FUNCTION: STBC 0x004fde40 _$E415
 // FUNCTION: STBC 0x004fde50 _$E420
@@ -119,42 +119,42 @@
 // FUNCTION: STBC 0x004fde80 _$E423
 // FUNCTION: STBC 0x004fde90 _$E428
 // FUNCTION: STBC 0x004fdea0 _$E427
-// FUNCTION: STBC 0x004fdeb0 _$E127
-// FUNCTION: STBC 0x004fdec0 _$E126
+// FUNCTION: STBC 0x004fdeb0 _$E155
+// FUNCTION: STBC 0x004fdec0 _$E154
 // FUNCTION: STBC 0x004fded0 _$E432
 // FUNCTION: STBC 0x004fdee0 _$E431
 // FUNCTION: STBC 0x004fdef0 _$E436
 // FUNCTION: STBC 0x004fdf00 _$E435
 // FUNCTION: STBC 0x004fdf10 _$E440
 // FUNCTION: STBC 0x004fdf20 _$E439
-// FUNCTION: STBC 0x004fdf30 _$E133
-// FUNCTION: STBC 0x004fdf40 _$E132
-// FUNCTION: STBC 0x004fdf50 _$E138
-// FUNCTION: STBC 0x004fdf60 _$E137
-// FUNCTION: STBC 0x004fdf70 _$E168
-// FUNCTION: STBC 0x004fdf80 _$E167
+// FUNCTION: STBC 0x004fdf30 _$E161
+// FUNCTION: STBC 0x004fdf40 _$E160
+// FUNCTION: STBC 0x004fdf50 _$E166
+// FUNCTION: STBC 0x004fdf60 _$E165
+// FUNCTION: STBC 0x004fdf70 _$E176
+// FUNCTION: STBC 0x004fdf80 _$E175
 // FUNCTION: STBC 0x004fdf90 _$E444
 // FUNCTION: STBC 0x004fdfa0 _$E443
-// FUNCTION: STBC 0x004fdfb0 _$E173
-// FUNCTION: STBC 0x004fdfc0 _$E172
+// FUNCTION: STBC 0x004fdfb0 _$E181
+// FUNCTION: STBC 0x004fdfc0 _$E180
 // FUNCTION: STBC 0x004fdfd0 _$E448
 // FUNCTION: STBC 0x004fdfe0 _$E447
 // FUNCTION: STBC 0x004fdff0 _$E452
 // FUNCTION: STBC 0x004fe000 _$E451
-// FUNCTION: STBC 0x004fe010 _$E178
-// FUNCTION: STBC 0x004fe020 _$E177
+// FUNCTION: STBC 0x004fe010 _$E186
+// FUNCTION: STBC 0x004fe020 _$E185
 // FUNCTION: STBC 0x004fe030 _$E456
 // FUNCTION: STBC 0x004fe040 _$E455
-// FUNCTION: STBC 0x004fe050 _$E143
-// FUNCTION: STBC 0x004fe060 _$E142
+// FUNCTION: STBC 0x004fe050 _$E171
+// FUNCTION: STBC 0x004fe060 _$E170
 // FUNCTION: STBC 0x004fe070 _$E460
 // FUNCTION: STBC 0x004fe080 _$E459
 // FUNCTION: STBC 0x004fe090 _$E464
 // FUNCTION: STBC 0x004fe0a0 _$E463
-// FUNCTION: STBC 0x004fe0b0 _$E183
-// FUNCTION: STBC 0x004fe0c0 _$E182
-// FUNCTION: STBC 0x004fe0d0 _$E188
-// FUNCTION: STBC 0x004fe0e0 _$E187
+// FUNCTION: STBC 0x004fe0b0 _$E191
+// FUNCTION: STBC 0x004fe0c0 _$E190
+// FUNCTION: STBC 0x004fe0d0 _$E196
+// FUNCTION: STBC 0x004fe0e0 _$E195
 // FUNCTION: STBC 0x004fe0f0 _$E468
 // FUNCTION: STBC 0x004fe100 _$E467
 // FUNCTION: STBC 0x004fe110 _$E472
@@ -171,14 +171,14 @@
 // FUNCTION: STBC 0x004fe1c0 _$E491
 // FUNCTION: STBC 0x004fe1d0 _$E496
 // FUNCTION: STBC 0x004fe1e0 _$E495
-// FUNCTION: STBC 0x004fe1f0 _$E193
-// FUNCTION: STBC 0x004fe200 _$E192
+// FUNCTION: STBC 0x004fe1f0 _$E201
+// FUNCTION: STBC 0x004fe200 _$E200
 // FUNCTION: STBC 0x004fe210 _$E500
 // FUNCTION: STBC 0x004fe220 _$E499
-// FUNCTION: STBC 0x004fe230 _$E198
-// FUNCTION: STBC 0x004fe240 _$E197
-// FUNCTION: STBC 0x004fe250 _$E203
-// FUNCTION: STBC 0x004fe260 _$E202
+// FUNCTION: STBC 0x004fe230 _$E206
+// FUNCTION: STBC 0x004fe240 _$E205
+// FUNCTION: STBC 0x004fe250 _$E211
+// FUNCTION: STBC 0x004fe260 _$E210
 // FUNCTION: STBC 0x004fe2a0 _$E504
 // FUNCTION: STBC 0x004fe2b0 _$E503
 // FUNCTION: STBC 0x004fe2c0 _$E509
@@ -214,7 +214,7 @@ CinematicWindow::GetObjType
 */
 // FUNCTION: STBC 0x004fd750
 int CinematicWindow::GetObjType( void ) {
-	return CINEMATICWINDOW_TYPE;
+	return CT_CINEMATIC_WINDOW;
 }
 
 /*
@@ -224,7 +224,7 @@ CinematicWindow::IsTypeOf
 */
 // FUNCTION: STBC 0x004fd760
 bool CinematicWindow::IsTypeOf( int type ) {
-	if ( type == CINEMATICWINDOW_TYPE ) {
+	if ( type == CT_CINEMATIC_WINDOW ) {
 		return true;
 	}
 	return MainWindow::IsTypeOf( type );
@@ -390,12 +390,12 @@ void CinematicWindow::RegisterHandlers( void ) {
 
 /*
 ================
-CinematicWindow::WriteToStream
+CinematicWindow::Serialize
 ================
 */
 // FUNCTION: STBC 0x004fda50
-bool CinematicWindow::WriteToStream( TGStream *stream ) {
-	if ( !MainWindow::WriteToStream( stream ) ) {
+bool CinematicWindow::Serialize( TGStream *stream ) {
+	if ( !MainWindow::Serialize( stream ) ) {
 		return false;
 	}
 	return true;
@@ -403,12 +403,12 @@ bool CinematicWindow::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-CinematicWindow::ReadFromStream
+CinematicWindow::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x004fda70
-bool CinematicWindow::ReadFromStream( TGStream *stream ) {
-	if ( !MainWindow::ReadFromStream( stream ) ) {
+bool CinematicWindow::UnSerialize( TGStream *stream ) {
+	if ( !MainWindow::UnSerialize( stream ) ) {
 		return false;
 	}
 	return true;

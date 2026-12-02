@@ -6,7 +6,7 @@
 	A firing chain: the weapon groups that fire together, as a bit per group
 	(group 1 is bit 0), and the chain's name.
 
-	8 bytes: WeaponSystem::ReadFromStream (0x585B80) allocates that much and
+	8 bytes: WeaponSystem::UnSerialize (0x585B80) allocates that much and
 	calls the constructor (0x586190), which clears both members. The SWIG
 	wrappers FiringChain_* call SetName, GetFirstGroup and GetNextGroup;
 	SetName copies the name into the pools, and the destructor (0x5861A0)
@@ -38,8 +38,8 @@ public:
 	void	SetWeaponGroups( int groups_ ) { groups = groups_; }
 
 	// Writes the chain to a saved game, and reads it back (invented names).
-	bool	WriteToStream( TGStream *stream );
-	bool	ReadFromStream( TGStream *stream );
+	bool	Serialize( TGStream *stream );
+	bool	UnSerialize( TGStream *stream );
 
 protected:
 	int				groups;					// 0x00 a bit per group in the chain (invented name)

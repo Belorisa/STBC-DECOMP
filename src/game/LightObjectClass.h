@@ -22,7 +22,7 @@
 #include "NiTList.h"
 
 // IsTypeOf's value for a light object.
-#define LIGHTOBJECTCLASS_TYPE		0x80BC
+#define CT_LIGHT_OBJECT		0x80BC
 
 class NiLight;
 class TGStream;
@@ -48,8 +48,8 @@ public:
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 
 	// BaseObjectClass
 	virtual void	Update( float time );
@@ -73,7 +73,7 @@ public:
 	static NiLight *	CreateNiAmbientLight( float red, float green, float blue, float dimmer, char *name );
 	static NiLight *	CreateNiDirectionalLight( float red, float green, float blue, float dimmer, float directionX, float directionY,
 											 float directionZ, char *name );
-	// The point and spot lights ReadFromStream makes (0x432DC0 and 0x432F90; invented names).
+	// The point and spot lights UnSerialize makes (0x432DC0 and 0x432F90; invented names).
 	static NiLight *	CreateNiPointLight( float red, float green, float blue, float dimmer, float linearAttenuation, char *name );
 	static NiLight *	CreateNiSpotLight( float red, float green, float blue, float dimmer, float directionX, float directionY,
 										  float directionZ, float angle, char *name );
@@ -115,7 +115,7 @@ Inline: PulsingLight's IsTypeOf (0x4416B0) expands it.
 */
 // FUNCTION: STBC 0x00432c50 @game/LightObjectClass
 inline bool LightObjectClass::IsTypeOf( int type ) {
-	if ( type == LIGHTOBJECTCLASS_TYPE ) {
+	if ( type == CT_LIGHT_OBJECT ) {
 		return true;
 	}
 	return BaseObjectClass::IsTypeOf( type );

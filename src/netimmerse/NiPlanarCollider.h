@@ -30,23 +30,23 @@
 #include "NiStream.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiPlanarColliderLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a vtable
-of its own (0x898488). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x7A1050 ??_GNiPlanarColliderLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7A1070 ??1NiPlanarColliderLoadRecord@@UAE@XZ
-class NiPlanarColliderLoadRecord : public NiObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x7A13F0 ??_GNiPlanarCollider@@UAEPAXI@Z
 // FUNCTION: STBC 0x7A1410 ??1NiPlanarCollider@@UAE@XZ
 class NiPlanarCollider : public NiForce {
 public:
+	/*
+	================
+	NiPlanarCollider::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a vtable
+	of its own (0x898488). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x7A1050 ??_GLinkRecord@NiPlanarCollider@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7A1070 ??1LinkRecord@NiPlanarCollider@@UAE@XZ
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x7A13E0 ?GetRTTI@NiPlanarCollider@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -67,8 +67,8 @@ public:
 							NiPlanarCollider();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

@@ -18,8 +18,8 @@
 	the AI type 7. 0x47F380 calls the constructor 0x47F270 with the
 	scripted AI, which it then deletes; the constructor and the stream
 	constructor (0x480BE0) store the vtable 0x88BD9C (PreprocessingAI's 23
-	slots: the destructor 0x47F310, WriteToStream 0x480B70, GetAIType
-	0x47F2E0, VirtualSlot20 0x47F2F0 and the preprocessing call 0x47F3F0
+	slots: the destructor 0x47F310, Serialize 0x480B70, GetAIType
+	0x47F2E0, IsAIType 0x47F2F0 and the preprocessing call 0x47F3F0
 	are overridden). The class has no name string: it is named after
 	OptimizedFireScript and OptimizedSelectTarget, the optimized versions
 	the SWIG interface names. Member names are invented.
@@ -53,7 +53,7 @@ struct AvoidedObstacle {
 ================
 AvoidanceCandidate
 
-An object near the ship's way, as the steering weighs it (0x20 bytes: 0x480250
+An object near the ship's way, as the steering weighs it (0x20 bytes: ChooseAvoidanceDirection
 allocates and fills them; the name and the member names are invented).
 ================
 */
@@ -72,9 +72,9 @@ public:
 	virtual				~OptimizedAvoidObstacles( void );
 
 	// ArtificialIntelligence
-	virtual bool		WriteToStream( TGStream *stream );
+	virtual bool		Serialize( TGStream *stream );
 	virtual int			GetAIType( void );
-	virtual bool		VirtualSlot20( int type );
+	virtual bool		IsAIType( int type );
 
 	// PreprocessingAI
 	virtual int			CallPreprocessingMethod( double time );
@@ -86,31 +86,32 @@ public:
 	static ArtificialIntelligence *	Create( TGStream *stream );
 
 protected:
+	// The steps of the avoiding (invented names, from what each does).
 	// Looks for objects in the way of the ship's motion; true when there
 	// is one, with the direction to steer and the impulse to use.
-	bool				Unknown47F5F0( ShipClass *ship, NiPoint3 *direction, float *impulse );
+	bool				FindAvoidanceDirection( ShipClass *ship, NiPoint3 *direction, float *impulse );
 
 	// Drops the noted obstacles that aren't among the found objects when
 	// their object is gone or was noted over a second ago, and adds the ones
 	// that stay to the found objects.
-	void				Unknown47FB00( NiTList<ObjectClass *> *found );
+	void				KeepNotedObstacles( NiTList<ObjectClass *> *found );
 
 	// Whether the ship, with the radius, would come near the object within
 	// the look-ahead time: true at once for one already close, else both are
 	// stepped and tested with WillCollide.
-	bool				Unknown47FCA0( ShipClass *ship, float radius, ObjectClass *object );
+	bool				IsOnCollisionCourse( ShipClass *ship, float radius, ObjectClass *object );
 
 	// Picks the direction to steer and the impulse to use among the
 	// candidates the objects make: the best of the ones away from each object
 	// and of the 26 directions of a 3x3x3 cube.
-	void				Unknown480250( ShipClass *ship, NiTList<ObjectClass *> *objects, NiPoint3 *direction, float *impulse );
+	void				ChooseAvoidanceDirection( ShipClass *ship, NiTList<ObjectClass *> *objects, NiPoint3 *direction, float *impulse );
 
 	// The rating of a direction against the candidates (invented split of
-	// 0x480250's work).
-	float				Unknown4806F0( ShipClass *ship, NiPoint3 *direction, NiTList<AvoidanceCandidate *> *candidates );
+	// ChooseAvoidanceDirection's work).
+	float				RateDirection( ShipClass *ship, NiPoint3 *direction, NiTList<AvoidanceCandidate *> *candidates );
 
 	// Whether the direction is out of every candidate's cone.
-	bool				Unknown480B20( const NiPoint3 &direction, NiTList<AvoidanceCandidate *> *candidates );
+	bool				IsDirectionClear( const NiPoint3 &direction, NiTList<AvoidanceCandidate *> *candidates );
 
 	// Whether two spheres, the first of the radius, each moving by the given
 	// step from its position, touch within the fraction maxTime of the step

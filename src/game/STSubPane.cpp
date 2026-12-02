@@ -37,10 +37,10 @@
 // FUNCTION: STBC 0x00534410 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00534540 _$E57
-// FUNCTION: STBC 0x00534550 _$E56
-// FUNCTION: STBC 0x00534560 _$E61
-// FUNCTION: STBC 0x00534570 _$E60
+// FUNCTION: STBC 0x00534540 _$E64
+// FUNCTION: STBC 0x00534550 _$E63
+// FUNCTION: STBC 0x00534560 _$E68
+// FUNCTION: STBC 0x00534570 _$E67
 // FUNCTION: STBC 0x00534580 _$E72
 // FUNCTION: STBC 0x00534590 _$E71
 // FUNCTION: STBC 0x005345a0 _$E76
@@ -49,14 +49,14 @@
 // FUNCTION: STBC 0x005345d0 _$E79
 // FUNCTION: STBC 0x005345e0 _$E84
 // FUNCTION: STBC 0x005345f0 _$E83
-// FUNCTION: STBC 0x00534600 _$E208
-// FUNCTION: STBC 0x00534610 _$E207
-// FUNCTION: STBC 0x00534620 _$E150
-// FUNCTION: STBC 0x00534630 _$E149
-// FUNCTION: STBC 0x00534640 _$E163
-// FUNCTION: STBC 0x00534650 _$E162
-// FUNCTION: STBC 0x00534660 _$E213
-// FUNCTION: STBC 0x00534670 _$E212
+// FUNCTION: STBC 0x00534600 _$E106
+// FUNCTION: STBC 0x00534610 _$E105
+// FUNCTION: STBC 0x00534620 _$E113
+// FUNCTION: STBC 0x00534630 _$E112
+// FUNCTION: STBC 0x00534640 _$E126
+// FUNCTION: STBC 0x00534650 _$E125
+// FUNCTION: STBC 0x00534660 _$E131
+// FUNCTION: STBC 0x00534670 _$E130
 // FUNCTION: STBC 0x00534680 _$E218
 // FUNCTION: STBC 0x00534690 _$E217
 // FUNCTION: STBC 0x005346a0 _$E222
@@ -65,28 +65,28 @@
 // FUNCTION: STBC 0x005346d0 _$E225
 // FUNCTION: STBC 0x005346e0 _$E233
 // FUNCTION: STBC 0x005346f0 _$E232
-// FUNCTION: STBC 0x00534700 _$E282
-// FUNCTION: STBC 0x00534710 _$E281
-// FUNCTION: STBC 0x00534720 _$E286
-// FUNCTION: STBC 0x00534730 _$E285
-// FUNCTION: STBC 0x00534740 _$E108
-// FUNCTION: STBC 0x00534750 _$E107
+// FUNCTION: STBC 0x00534700 _$E279
+// FUNCTION: STBC 0x00534710 _$E278
+// FUNCTION: STBC 0x00534720 _$E283
+// FUNCTION: STBC 0x00534730 _$E282
+// FUNCTION: STBC 0x00534740 _$E136
+// FUNCTION: STBC 0x00534750 _$E135
 // FUNCTION: STBC 0x00534760 _$E268
 // FUNCTION: STBC 0x00534770 _$E267
-// FUNCTION: STBC 0x00534780 _$E275
-// FUNCTION: STBC 0x00534790 _$E274
-// FUNCTION: STBC 0x005347a0 _$E298
-// FUNCTION: STBC 0x005347b0 _$E297
+// FUNCTION: STBC 0x00534780 _$E272
+// FUNCTION: STBC 0x00534790 _$E271
+// FUNCTION: STBC 0x005347a0 _$E295
+// FUNCTION: STBC 0x005347b0 _$E294
 // FUNCTION: STBC 0x005347c0 _$E302
 // FUNCTION: STBC 0x005347d0 _$E301
 // FUNCTION: STBC 0x005347e0 _$E342
 // FUNCTION: STBC 0x005347f0 _$E341
 // FUNCTION: STBC 0x00534800 _$E348
 // FUNCTION: STBC 0x00534810 _$E347
-// FUNCTION: STBC 0x00534820 _$E290
-// FUNCTION: STBC 0x00534830 _$E289
-// FUNCTION: STBC 0x00534840 _$E294
-// FUNCTION: STBC 0x00534850 _$E293
+// FUNCTION: STBC 0x00534820 _$E287
+// FUNCTION: STBC 0x00534830 _$E286
+// FUNCTION: STBC 0x00534840 _$E291
+// FUNCTION: STBC 0x00534850 _$E290
 // FUNCTION: STBC 0x00534860 _$E306
 // FUNCTION: STBC 0x00534870 _$E305
 // FUNCTION: STBC 0x00534880 _$E310
@@ -103,12 +103,12 @@
 // FUNCTION: STBC 0x00534930 _$E329
 // FUNCTION: STBC 0x00534940 _$E334
 // FUNCTION: STBC 0x00534950 _$E333
-// FUNCTION: STBC 0x00534960 _$E113
-// FUNCTION: STBC 0x00534970 _$E112
+// FUNCTION: STBC 0x00534960 _$E141
+// FUNCTION: STBC 0x00534970 _$E140
 // FUNCTION: STBC 0x00534980 _$E338
 // FUNCTION: STBC 0x00534990 _$E337
-// FUNCTION: STBC 0x005349a0 _$E118
-// FUNCTION: STBC 0x005349b0 _$E117
+// FUNCTION: STBC 0x005349a0 _$E146
+// FUNCTION: STBC 0x005349b0 _$E145
 // FUNCTION: STBC 0x005349c0 _$E352
 // FUNCTION: STBC 0x005349d0 _$E351
 // FUNCTION: STBC 0x005349e0 _$E356
@@ -117,42 +117,42 @@
 // FUNCTION: STBC 0x00534a10 _$E359
 // FUNCTION: STBC 0x00534a20 _$E364
 // FUNCTION: STBC 0x00534a30 _$E363
-// FUNCTION: STBC 0x00534a40 _$E127
-// FUNCTION: STBC 0x00534a50 _$E126
+// FUNCTION: STBC 0x00534a40 _$E155
+// FUNCTION: STBC 0x00534a50 _$E154
 // FUNCTION: STBC 0x00534a60 _$E368
 // FUNCTION: STBC 0x00534a70 _$E367
 // FUNCTION: STBC 0x00534a80 _$E372
 // FUNCTION: STBC 0x00534a90 _$E371
 // FUNCTION: STBC 0x00534aa0 _$E376
 // FUNCTION: STBC 0x00534ab0 _$E375
-// FUNCTION: STBC 0x00534ac0 _$E133
-// FUNCTION: STBC 0x00534ad0 _$E132
-// FUNCTION: STBC 0x00534ae0 _$E138
-// FUNCTION: STBC 0x00534af0 _$E137
-// FUNCTION: STBC 0x00534b00 _$E168
-// FUNCTION: STBC 0x00534b10 _$E167
+// FUNCTION: STBC 0x00534ac0 _$E161
+// FUNCTION: STBC 0x00534ad0 _$E160
+// FUNCTION: STBC 0x00534ae0 _$E166
+// FUNCTION: STBC 0x00534af0 _$E165
+// FUNCTION: STBC 0x00534b00 _$E176
+// FUNCTION: STBC 0x00534b10 _$E175
 // FUNCTION: STBC 0x00534b20 _$E380
 // FUNCTION: STBC 0x00534b30 _$E379
-// FUNCTION: STBC 0x00534b40 _$E173
-// FUNCTION: STBC 0x00534b50 _$E172
+// FUNCTION: STBC 0x00534b40 _$E181
+// FUNCTION: STBC 0x00534b50 _$E180
 // FUNCTION: STBC 0x00534b90 _$E384
 // FUNCTION: STBC 0x00534ba0 _$E383
 // FUNCTION: STBC 0x00534bb0 _$E388
 // FUNCTION: STBC 0x00534bc0 _$E387
-// FUNCTION: STBC 0x00534bd0 _$E178
-// FUNCTION: STBC 0x00534be0 _$E177
+// FUNCTION: STBC 0x00534bd0 _$E186
+// FUNCTION: STBC 0x00534be0 _$E185
 // FUNCTION: STBC 0x00534bf0 _$E392
 // FUNCTION: STBC 0x00534c00 _$E391
-// FUNCTION: STBC 0x00534c10 _$E143
-// FUNCTION: STBC 0x00534c20 _$E142
+// FUNCTION: STBC 0x00534c10 _$E171
+// FUNCTION: STBC 0x00534c20 _$E170
 // FUNCTION: STBC 0x00534c30 _$E396
 // FUNCTION: STBC 0x00534c40 _$E395
 // FUNCTION: STBC 0x00534c50 _$E400
 // FUNCTION: STBC 0x00534c60 _$E399
-// FUNCTION: STBC 0x00534c70 _$E183
-// FUNCTION: STBC 0x00534c80 _$E182
-// FUNCTION: STBC 0x00534c90 _$E188
-// FUNCTION: STBC 0x00534ca0 _$E187
+// FUNCTION: STBC 0x00534c70 _$E191
+// FUNCTION: STBC 0x00534c80 _$E190
+// FUNCTION: STBC 0x00534c90 _$E196
+// FUNCTION: STBC 0x00534ca0 _$E195
 // FUNCTION: STBC 0x00534cb0 _$E404
 // FUNCTION: STBC 0x00534cc0 _$E403
 // FUNCTION: STBC 0x00534cd0 _$E408
@@ -169,14 +169,14 @@
 // FUNCTION: STBC 0x00534d80 _$E427
 // FUNCTION: STBC 0x00534d90 _$E432
 // FUNCTION: STBC 0x00534da0 _$E431
-// FUNCTION: STBC 0x00534db0 _$E193
-// FUNCTION: STBC 0x00534dc0 _$E192
+// FUNCTION: STBC 0x00534db0 _$E201
+// FUNCTION: STBC 0x00534dc0 _$E200
 // FUNCTION: STBC 0x00534dd0 _$E436
 // FUNCTION: STBC 0x00534de0 _$E435
-// FUNCTION: STBC 0x00534df0 _$E198
-// FUNCTION: STBC 0x00534e00 _$E197
-// FUNCTION: STBC 0x00534e10 _$E203
-// FUNCTION: STBC 0x00534e20 _$E202
+// FUNCTION: STBC 0x00534df0 _$E206
+// FUNCTION: STBC 0x00534e00 _$E205
+// FUNCTION: STBC 0x00534e10 _$E211
+// FUNCTION: STBC 0x00534e20 _$E210
 // FUNCTION: STBC 0x00534e30 _$E440
 // FUNCTION: STBC 0x00534e40 _$E439
 // FUNCTION: STBC 0x00534e50 _$E445
@@ -185,8 +185,8 @@
 // FUNCTION: STBC 0x00534e80 _$E448
 
 // Further static initialisers of the unit.
-// FUNCTION: STBC 0x00532b60 _$E463
-// FUNCTION: STBC 0x00532b80 _$E462
+// FUNCTION: STBC 0x00534b60 _$E463
+// FUNCTION: STBC 0x00534b80 _$E462
 // FUNCTION: STBC 0x00532ed0 _$E455
 // FUNCTION: STBC 0x00532ee0 _$E451
 // FUNCTION: STBC 0x00532ef0 _$E454
@@ -204,7 +204,7 @@ The object as a sub pane; NULL when it is none.
 */
 // FUNCTION: STBC 0x00532f20
 STSubPane *STSubPane::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( STSUBPANE_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_ST_SUB_PANE ) ) {
 		return (STSubPane *)object;
 	}
 	return NULL;
@@ -396,12 +396,12 @@ void STSubPane::SetRadioGroup( bool radioGroup ) {
 
 /*
 ================
-STSubPane::VirtualSlot59
+STSubPane::UpdateCompletelyVisible
 ================
 */
 // FUNCTION: STBC 0x005334b0
-void STSubPane::VirtualSlot59( void ) {
-	TGPane::VirtualSlot59();
+void STSubPane::UpdateCompletelyVisible( void ) {
+	TGPane::UpdateCompletelyVisible();
 	ResizeToContents( true );
 }
 
@@ -434,7 +434,7 @@ void STSubPane::Layout( void ) {
 				|| clipRect.height + clipRect.top < child->GetTop()
 				|| clipRect.width + clipRect.left < child->GetLeft()
 				|| child->GetWidth() + child->GetLeft() < clipRect.left ) {
-				child->VirtualSlot60();
+				child->ReleasePolys();
 			} else {
 				child->Layout();
 			}
@@ -563,13 +563,13 @@ STButton *STSubPane::GetButtonW( TGString *name ) {
 	int numChildren = GetNumChildren();
 	for ( int i = 0; i < numChildren; i++ ) {
 		TGUIObject *child = GetNthChild( i );
-		if ( child->IsTypeOf( STBUTTON_TYPE ) ) {
+		if ( child->IsTypeOf( CT_ST_BUTTON ) ) {
 			( (STButton *)child )->GetName( &buttonName );
 			if ( buttonName.Compare( name, true ) == 0 ) {
 				return (STButton *)child;
 			}
 		}
-		if ( child->IsTypeOf( STTOGGLE_TYPE ) ) {
+		if ( child->IsTypeOf( CT_ST_TOGGLE ) ) {
 			buttonName = ( (STToggle *)child )->GetPrimaryCaption();
 			TGString label = *name + TGString( " " );
 			if ( buttonName.Compare( &label, true ) == 0 ) {
@@ -593,14 +593,14 @@ void STSubPane::RemoveItemW( TGString *name ) {
 	int numChildren = GetNumChildren();
 	for ( int i = 0; i < numChildren; i++ ) {
 		TGUIObject *child = GetNthChild( i );
-		if ( child->IsTypeOf( STMENU_TYPE ) ) {
+		if ( child->IsTypeOf( CT_ST_MENU ) ) {
 			( (STMenu *)child )->GetName( &itemName );
 			if ( itemName.Compare( name, true ) == 0 ) {
 				DeleteChild( child, true );
 				return;
 			}
 		}
-		if ( child->IsTypeOf( STBUTTON_TYPE ) ) {
+		if ( child->IsTypeOf( CT_ST_BUTTON ) ) {
 			( (STButton *)child )->GetName( &itemName );
 			if ( itemName.Compare( name, true ) == 0 ) {
 				DeleteChild( child, true );
@@ -661,7 +661,7 @@ float STSubPane::GetMenuIndent( void ) {
 		STMenu *menu = STMenu::Cast( pane );
 		STTopLevelMenu *topLevelMenu = STTopLevelMenu::Cast( menu );
 		if ( menu != NULL && topLevelMenu == NULL ) {
-			return menu->Unknown5260B0();
+			return menu->GetItemIndent();
 		}
 		pane = pane->GetParent();
 	}
@@ -813,11 +813,11 @@ bool STSubPane::SelectOption( int index ) {
 		child->SetHighlighted( true );
 		SetFocus( child, true );
 		selected = true;
-		if ( child->IsTypeOf( STBUTTON_TYPE ) && ( child->GetFlags() & TGUIO_ENABLED ) ) {
+		if ( child->IsTypeOf( CT_ST_BUTTON ) && ( child->GetFlags() & TGUIO_ENABLED ) ) {
 			( (STButton *)child )->SendActivationEvent();
 		}
-		if ( child->IsTypeOf( STMENU_TYPE ) && ( child->GetFlags() & TGUIO_ENABLED ) ) {
-			( (STMenu *)child )->Unknown527480();
+		if ( child->IsTypeOf( CT_ST_MENU ) && ( child->GetFlags() & TGUIO_ENABLED ) ) {
+			( (STMenu *)child )->Activate();
 		}
 	}
 	Layout();
@@ -893,7 +893,7 @@ bool STSubPane::MoveToNeighbourMenu( int offset ) {
 	if ( container == NULL ) {
 		return true;
 	}
-	if ( menu->IsTypeOf( STSTYLIZEDWINDOW_TYPE ) || container->IsTypeOf( STSTYLIZEDWINDOW_TYPE ) ) {
+	if ( menu->IsTypeOf( CT_ST_STYLIZED_WINDOW ) || container->IsTypeOf( CT_ST_STYLIZED_WINDOW ) ) {
 		return true;
 	}
 

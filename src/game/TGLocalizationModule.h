@@ -31,10 +31,10 @@ public:
 					TGLocalizationModule( void ) : TGModule( (unsigned int)-1 ) {}
 
 	// TGModule
-	virtual void	VirtualSlot00( void );		// the startup
-	virtual void	VirtualSlot01( void );
-	virtual void	VirtualSlot04( void );		// drops every database
-	virtual void	VirtualSlot05( void );		// the end
+	virtual void	Initialize( void );		// the startup
+	virtual void	Load( void );
+	virtual void	Unload( void );		// drops every database
+	virtual void	Terminate( void );		// the end
 
 	// Files the state functions of the databases' shadow instances (invented name).
 	void			RegisterStateFunctions( void );

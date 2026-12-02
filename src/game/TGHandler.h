@@ -9,7 +9,7 @@
 	of each list.
 
 	0x14 bytes. Evidence: the constructor (0x6E09E0) stores the vtable
-	0x8960F4 (4 slots: WriteToStream, ReadFromStream and two fix-up hooks;
+	0x8960F4 (4 slots: Serialize, UnSerialize and two fix-up hooks;
 	the destructor is not virtual, and the table deletes handlers with a
 	direct call to 0x6E0A00) and sets the target to ANY_TARGET. The name is
 	that of the messages "Saving TGHandler to ANY_TARGET" and "Loading
@@ -75,8 +75,8 @@ public:
 					TGHandler( void );
 					~TGHandler( void );
 
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );		// invented name, as TGObject's
 	virtual void	PostFixUp( void );			// invented name, as TGObject's
 
@@ -84,11 +84,15 @@ public:
 	void			Call( TGEvent *event, TGEventHandlerObject *object );		// invented name
 	void			CallPython( PyObject *event, PyObject *object );			// invented name
 	bool			SetPythonFunction( char *name, bool method );				// invented name
-	bool			SetFunction( char *name, bool method );						// invented name
+	// SWON's name: Tesla_pt.exe 0xD3E6F3 (TGHandler.cpp) looks the name's hash up in
+	// the registry, stores it at 0x10 and sets the method flag, as this does, and
+	// reports "TGHandler::SetCHandler, Attempt to add handler %s but no
+	// function/method ptr found." when the registry has none.
+	bool			SetCHandler( char *name, bool method );
 	void			SetPython( bool python );									// invented name
 	void			SetMethod( bool method );									// invented name
 
-	TGHandlerFunction	GetFunction( void ) { return function; }			// invented name
+	TGHandlerFunction	GetFunction( void ) { return cFunction; }			// invented name
 	bool			IsMethod( void ) { return flags & HANDLER_METHOD; }			// invented name
 	bool			IsPython( void ) { return ( flags >> 1 ) & 1; }				// invented name
 	bool			IsCalling( void ) { return ( flags >> 2 ) & 1; }			// invented name
@@ -97,11 +101,11 @@ public:
 
 	unsigned int	flags;				// 0x04 HANDLER_*
 	TGHandler *		next;				// 0x08 the next handler of the same event type
-	TGEventHandlerObject *	target;		// 0x0C ANY_TARGET, or the object whose events it takes; an ID between ReadFromStream and PostFixUp
+	TGEventHandlerObject *	target;		// 0x0C ANY_TARGET, or the object whose events it takes; an ID between UnSerialize and PostFixUp
 	union {
 		char *			pythonName;		// 0x10 HANDLER_PYTHON: "module.function", heap copy
-		TGHandlerFunction	function;	// 0x10 a registered function
-		TGHandlerMethod	method;			// 0x10 HANDLER_METHOD: a registered method
+		TGHandlerFunction	cFunction;	// 0x10 a registered function (SWON's m_pCFunction: Tesla_pt.exe 0xD3E5E7, TGHandler.cpp)
+		TGHandlerMethod	cMethod;		// 0x10 HANDLER_METHOD: a registered method (SWON's m_pCMethod)
 	};
 };
 

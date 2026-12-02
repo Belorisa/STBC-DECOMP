@@ -12,16 +12,20 @@ how entries are written.
 - **Gamebryo 1.2.2's DX8 renderer (`CoreLibs/NiDX8Renderer/`) is lineage for BC's NiD3D renderer:**
   NiDX8LightManager's local flags (`bAttenuation`, `bChanged`) produce retail's shared blocks, the compiler threading
   the constant flag into a jump to the shared SetLight or attenuation code, and its constants settle referents
-  (`GetDimmer() < 0.01f`: NiD3DLightEntry::Update and NiD3DLightManager::Unknown7D1570, both *(open)*, with
-  UpdateLights' `NiColorA` ambient accumulator (alpha never read: retail's 4 extra frame bytes) and the LightEntry
+  (`GetDimmer() < 0.01f`: D3DLightState::LightObj::Update, now MATCH, and D3DLightState::UpdateLights, with
+  its `NiColorA` ambient accumulator (alpha never read: retail's 4 extra frame bytes) and the LightEntry
   `GetIndex()`/`GetD3DLight()` accessors). NiDX8VBManager::GenerateVertexParameters' single stride accumulator moved
-  NiD3DVertexBufferManager::Unknown7CB8E0. Coverage ends there: 1.1.2 ships no DX7 renderer (DX8/DX9 headers only),
-  and the texture manager, texture pipeline, NiDDImage and NiD3DDirectDraw have no DX8 counterpart.
+  D3DVBManager::PackUntransformedVB. Coverage ends there: 1.1.2 ships no DX7 renderer (DX8/DX9 headers only),
+  and the texture manager, texture pipeline, NiDDImage and DDDeviceObject have no DX8 counterpart.
+- **More lineage than the headers:** Gamebryo 1.2.2's `CoreLibs/NiAudio` Miles classes (NiMilesListener,
+  NiMilesSource) are the text of BC's NiListener and NiSource (`Update`'s velocity divided per component: walls.md,
+  "Processor Pack reciprocal"); 1.1.2's `AppFrameworks` ships NIAPPLICATION, NIAPPWINDOW, NIEVENTHANDLER and
+  NIFRAMERATE .CPP, the lineage for NiApplication and its helpers. Read them before inventing a statement there.
 - **Moving an out-of-line body into its header as an inline** keeps its matched copy when `comdat.py layout` places the
   address in a unit's template run; annotate it with that `@unit` (SetFromDDPixelFormat 0x7C7830 @NiDDImage).
 - **A 1.2.2 assert can be live code in BC's older NetImmerse:** NiTriIntersect's parallel-edge tests end in
   `else if ( fabsf( m.Dot( diff0 ) ) <= epsilon ) contactPoint = ...;` in retail, an assert plus an unconditional tail
-  in 1.2.2 (PEdgeQFaceIntersect, PFaceQEdgeIntersect *(open)*).
+  in 1.2.2 (PEdgeQFaceIntersect, PFaceQEdgeIntersect).
 - **A frame copy of a member passed to a `const &` setter** is `SetX( GetX() )` through a by-value lineage getter
   (NiParticleSystemController::CopyMembers with GetInitialNormal).
 - **Restore header and `.INL` bodies from the lineage literally:** a header inline that differs from its lineage body
@@ -39,11 +43,11 @@ how entries are written.
   accessors (`GetStencilOn()`, `GetSourceMode()`), and `NiBool` (unsigned char) picks another NiGetViewerString
   overload.
 - **Setters that add a lineage level.** NiLight-family setters call `IncRevisionID()` (NILIGHT.INL, NIPOINTLIGHT.INL,
-  NISPOTLIGHT.INL), not `revision++`; the extra inline level moves callers' budgets (PhaserGraphic::Start rose with
-  it). NiMaterialProperty's setters call `SetChanged( true )` (NIMATERIALPROPERTY.INL; the user's ruling takes the
+  NISPOTLIGHT.INL), not `revision++`; the extra inline level moves callers' budgets (PhaserGraphic::Start moved
+  toward retail with it). NiMaterialProperty's setters call `SetChanged( true )` (NIMATERIALPROPERTY.INL; the user's ruling takes the
   lineage over the declaration-sensitive match it flipped): it matched TGAnimNode::Unknown6C5520 and
-  MetaVolumePolygonizer::CreateDebugNode (MATCH-PENDING on its invented SetDebugNode) and moved
-  CharacterClass::Unknown668000 *(open)* toward retail (SetBit out of line); Editor::HighlightNode, which it lost,
+  MetaVolumePolygonizer::SetUpSceneGraph (MATCH-PENDING on its invented SetDebugNode) and moved
+  CharacterClass::ReplaceBodyProperties *(open)* toward retail (SetBit out of line); Editor::HighlightNode, which it lost,
   matched again from its own NiPointer tests. Didn't help in: WarpTrail::WarpTrail (IncRevisionID;
   BridgeObjectClass::SetupLighting matched later from its own NiPointer test), and it dipped
   LightObjectClass::CreateNiSpotLight, PhaserBeam::PhaserBeam and MetaNebula::CreateExterior with their source
@@ -65,9 +69,9 @@ how entries are written.
   matches and the braced form doesn't (NiOBBNode::ComputeOBB, `RULE-EXCEPTION: R35`).
 - **A saved pointer read as a "has data" flag**, the local then reused for the created object, explains a slot shared
   by two meanings (NiAVObject::LoadBinary).
-- **Retail can be a subset of 1.2.2:** NiOBBox::TestIntersection lacks 1.2.2's motion axes *(open)*. 1.2.2 does not
+- **Retail can be a subset of 1.2.2:** NiOBBox::TestIntersection lacks 1.2.2's motion axes (MATCH without them). 1.2.2 does not
   help pure x87 walls where its expression equals ours (its NiOBBox world accessors and `operator*` dot product
-  compile like ours in TestRay), inline-budget walls (GetViewerStrings, CreateObject), or bodies whose algorithm
+  compile like ours in TestRay), inline-budget walls (GetViewerStrings, CreateFromStream), or bodies whose algorithm
   changed (QLAlgorithm, Slerp, the particle modifiers).
 - **Gamebryo 1.2.2's NiOptimize tool functions (`ToolLibs/NiOptimization`) and the NiGeometryData index sort were
   NiTriShape members in NetImmerse 3.1** (the weld family: IndexSort, IndexQSort, ChoosePivot, CollapseVertices).
@@ -86,7 +90,7 @@ how entries are written.
   and math accessors after their classes as Gamebryo's .INL files place them (NiCamera, NiAVObject, NiNode,
   NiTimeController, NiProperty, NiGeometryData, NiTriShapeData, NiPoint2/3, NiMatrix3, NiColor, NiPlane) moved no real
   match, only the declaration-count functions (walls.md). Writing NiNode::GetAt as NINODE.INL does (`if ( size <= i )
-  return 0; else return ...;`) closed PulseWeaponProperty::Unknown68CDF0 and TractorBeamProperty::Unknown697970.
+  return 0; else return ...;`) closed PulseWeaponProperty::UpdateAxisLines and TractorBeamProperty::UpdateAxisLines.
   A lineage type can settle an identity: NiCamera::SetScene( NiNode * ) made 0x416FA0 NiPointer<NiNode>::operator=.
 - **Where BC's NetImmerse differs from the 1.1.2 text** (the bytes win, by the user's ruling, with a comment at the code
   naming the deciding functions): UnitCross keeps its early return without 1.1.2's `else` (the `else` loses
@@ -97,23 +101,23 @@ how entries are written.
   a folded 2/RAND_MAX; NiRect's viewer string uses `%f`; NiMatrix3::MakeZero and MakeRotation( angle, axis ) and the
   NiQuaternion members are out of line in retail. NiTArray::SetSize stores the new maximum before it saves the old
   block (the store and the copy tie in the scheduler: TGIconGroup::TGIconGroup, TGUIModule::RegisterClasses,
-  OTREventHandlerModule::VirtualSlot00) and writes its early return without braces (two tuples of inline cost:
+  OTREventHandlerModule::Initialize) and writes its early return without braces (two tuples of inline cost:
   NiTransparentProperty::GetViewerStrings expands its third Add's SetAt, LODModel::AddGlowPassTexture keeps SetSize out
   of line). The same saving in SetAtGrow is not taken (user's ruling): it would match NiGeometryData::GetViewerStrings,
   NiRawImageData::GetViewerStrings and NiMultiTextureProperty's constructor, and lose LODModel::AddGlowPassTexture,
-  NiImage::GetViewerStrings, NiMultiTexturePropertyInit and NiMultiTextureProperty::CreateClone. NiTList::Get tests
+  NiImage::GetViewerStrings, _NiMultiTexturePropertyInit and NiMultiTextureProperty::CreateClone. NiTList::Get tests
   its position (`pos ? element : T()`, as GetNextPos does; 1.1.2's Get only asserts): the walk shapes it gives are in
   control-flow.md, "NiTList walks".
 
 - **A brace pair costs two tuples of inline cost, so a lineage body's unbraced `if`/`else` is the bytes' evidence, one
   body at a time.** NiTList::RemoveHead and RemoveTail are unbraced as in NiTPointerListBase (four units less:
   ConditionalAI's destructor expands NiTMap::RemoveAll after four RemoveHead sites). The rest of the lineage's unbraced
-  bodies don't carry over: AddTail's if/else (gains UtopiaModule::AddStateFunctions, loses TGFontFamily::ReadFromStream
-  and NiTListBlock's constructor copy), RemovePos's and FindPos's ifs (lose NiD3DLightManager::RemoveLight) and
+  bodies don't carry over: AddTail's if/else (gains UtopiaModule::AddStateFunctions, loses TGFontFamily::UnSerialize
+  and NiTListBlock's constructor copy), RemovePos's and FindPos's ifs (lose D3DLightState::RemoveLight) and
   NiTMap::GetFirstPos's if (loses BridgeObjectClass::SetupLighting) stay braced. A compiled-out `assert` still costs
   two units (`((void)0)`), and a dead local costs its declaration and uses. Gamebryo's `const` on NiTMap's getters and
   hooks adds one unit each and moves nothing. NiTMap::SetAt is bounded at 195-196 units by LODModelManager::
-  ReadFromStream (out of line at its second site) and SetClass::ReadFromStream (TGPointerMap's sites); Gamebryo's
+  UnSerialize (out of line at its second site) and SetClass::UnSerialize (TGPointerMap's sites); Gamebryo's
   uiDepth counter and assert give 200 *(open)*.
 
 - **NiMath.h and NiPoint2.h carry Gamebryo 1.1.2's members** (NiAbs, NiSin, NiCos, NiExp, NiATan2, NiSqr, NiMin/NiMax...;
@@ -131,7 +135,9 @@ how entries are written.
   locals across groups ( `RULE-EXCEPTION` R30); a Miles out-parameter is filled straight into an NiPoint3; bool
   results are `if ( !x ) return false; return true;`; a named float result in one branch blocks tail merging.
 - **Precompiled headers:** game units build without one, NetImmerse units with VC6's automatic `/YX` (user's ruling); a
-  game unit takes `/YX` alone (`"auto_pch_units"`) only when both its matches and its section order improve with it.
+  game unit takes `/YX` alone (`"auto_pch_units"`) only when both its matches and its section order improve with it,
+  or when its own EH states show deferred inline copies and it gains with nothing lost (docs/rulings.md, "Build flags
+  and precompiled headers"; walls.md, the EH-state entry).
 - **SP4 is a dead end:** SP4, SP5 and RTM generate identical code for the game units.
 - **The GameSpy SDK C module is `/O2 /G6`:** without `/G6` darray matched 5 of 19 functions, with it 19 of 19
   (trivial functions whose only residue was schedule). A third-party C library can carry its own CPU-tuning flag.
@@ -140,22 +146,45 @@ how entries are written.
 
 ## The SDK's debug NetImmerse 3.1 (AnimOnly.exe) statement by statement
 
+- **Two tables a function uses in different `switch` cases are two block-scoped arrays, not a union:** the debug
+  copy gives each its own slot, release shares one (retail's frame holds only the larger). The debug copy's `shr` on a
+  widened byte channel is an `(unsigned int)` cast, the constant `0xFF` included, and its rows are `bits + pitch * y`,
+  not a stepped row pointer (NiRawImageData::ConvertToFormattedData, from AnimOnly 0x40BC86).
 - **Write the debug copy's statements first, then read the release diff.** `sdkdebug.py cmp <retail> --debug <addr>`
   with the copy's listing beside it (callees and constants read from AnimOnly) closed release walls that looked like
   register, x87 or loop residue, because a statement the release bytes can't see moves the inline costs and the
   operand numbering after it: NiBezierPatch::CreateSets' `unknown11C |= SETS_TEXTURES` after `= 0` (an imul's
   operand order), NiMatrix3::QLAlgorithm's NiAbs/NiSqrt and tqli's `cs *= ( sn = 1.0f / r )` (the x87 stack),
   NiTriShape's Collapse/ReallocateVertexArrays reading `this`'s NiGeometry accessors instead of a data local, the
-  loop test folded into the `for` (CollapseVertices), NiD3DLightManager::UpdateLights' `pos = 0; if ( effects )`,
-  NiD3DTextureManager::Unknown7D5B30's first eviction through Unknown7D5910 (expanded there, called for the second)
-  and Unknown7D5640's `? true : false` for a comparison returned as `bool` (control-flow.md, "Bool results").
+  loop test folded into the `for` (CollapseVertices), D3DLightState::UpdateLights' `pos = 0; if ( effects )`,
+  D3DLRUTextureManager::GetDestinationTextureSurface's first eviction through ReplaceExistingTextureSurfaces (expanded there, called for the second)
+  and FindCooptableTextureSurface's `? true : false` for a comparison returned as `bool` (control-flow.md, "Bool results").
+  Transcribe the whole body before judging it: NiParticleSystemController::UpdateParticles came within a residue of
+  retail *(open)* only with every statement in (a first batch had moved it away): the class's own accessors where it read
+  bits, NiParticles' GetSizes/SetRadius wrappers, NiUnitRandom (AnimOnly 0x4A3720) for every `rand() * ( 1.0f /
+  RAND_MAX )`, NiSin/NiCos/NiAbs wrappers for the CRT calls, one loop index and one force pointer reused across the
+  loops, the copy's operand order of the vector sums and a dead nested test the release drops.
+- **Where the copy calls through a wrapper retail's bytes contradict, keep retail's:** AnimOnly's NiAVObject::SetScale
+  carries a sign test (`assert( scale > 0 ); if ( scale > 0 ) ... else -scale`) that BC's SetScale lacks (its callers
+  match a plain store), so the particle step keeps the explicit `growFade > 0.0f` branch retail shows at the call.
 - **A statement in the debug copy that retail's bytes contradict is another revision; one they are silent on is the
   original's.** When the debug copy has statements retail lacks and adding them changes the release bytes (NiBox::
-  CreateFromData's fabs and covariance difference, NiD3DRender::SetFrameBuffer without the restore, both *(open)*),
+  CreateFromData's fabs and covariance difference, NiD3DRender::SetCurrentFramebuffer without the restore, both *(open)*),
   the copy is another revision there: compare the release call set before adopting one. A redundant statement the
   debug copy proves and the release build drops without a byte of difference stays, with its `// BUG: redundant:`
-  note naming the debug copy as its instruction (user's ruling: NiBezierCylinder::VirtualSlot49's second `split =
+  note naming the debug copy as its instruction (user's ruling: NiBezierCylinder::RefineStrip's second `split =
   true`, AnimOnly 0x4F40A1); the label still never excuses a statement no build shows.
+- **A search hit ranked low can still be the debug copy:** `sdkdebug search` ranks our /Od body against the copies,
+  so a body whose statements differ ranks its own copy at 50%. Read the file's assert run and its neighbours before
+  dismissing it: NiVisibilityMatrix::ComputeMatrix's copy (AnimOnly 0x466DD2, 49% in the search, between the
+  constructor's and the resize's NiVisibilityMatrix.cpp asserts) gave a local copy of the items pointer, the diagonal as
+  `i * ( count + 1 )` and named pair locals, and closed the release match (a register wall on four cards).
+- **A debug-copy body that is cheaper than ours can move a caller's /Ob2 decision:** NiMultiTextureProperty::Map::
+  IsEqual in one condition, as AnimOnly 0x4462FE has it, keeps its own bytes but expands into NiMultiTextureProperty::
+  IsEqual (0x802ED0), which retail calls it from: compare the callers' call sets (`build -s`) before keeping a
+  matched function's debug spelling. Likewise a lineage inline added to a shared header for one call
+  (NiAVObject::DetachAllProperties, AnimOnly 0x417890) can flip a declaration-count function elsewhere
+  (AILogScope::Report, 0x474FD0).
 - **Slot differences alone don't reach /O2.** When our /Od slots map one to one onto the copy's (same census), only
-  local names and declaration order differ, and the release build sees neither (NiD3DLightEntry::Update *(open)* on
-  other walls); for the names the /Od order narrows, class-model.md, "Under `/Od` a local's frame slot order".
+  local names and declaration order differ, and the release build sees neither (D3DLightState::LightObj::Update, now MATCH on
+  other levers); for the names the /Od order narrows, class-model.md, "Under `/Od` a local's frame slot order".

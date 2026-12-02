@@ -30,10 +30,21 @@
 #include "NiSoundSystem.h"
 #include "NiSource.h"
 #include "TGModelUtils.h"
+// retail's run registers the voxel classes (0x41BD40, 0x41BDE0)
+#include "NiBinaryVoxelData.h"
+#include "NiBinaryVoxelExtraData.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0041d6c0 _$E486
-// FUNCTION: STBC 0x0041d6e0 _$E485
+// FUNCTION: STBC 0x0041d6c0 _$E494
+// FUNCTION: STBC 0x0041d6e0 _$E493
+
+// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
+// FUNCTION: STBC 0x0041bde0 _$E478
+// FUNCTION: STBC 0x0041bdf0 _$E477
+
+// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
+// FUNCTION: STBC 0x0041bd40 _$E474
+// FUNCTION: STBC 0x0041bd50 _$E473
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0041bd60 _$E32
@@ -46,10 +57,10 @@
 // FUNCTION: STBC 0x0041bdd0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0041c140 _$E66
-// FUNCTION: STBC 0x0041c150 _$E65
-// FUNCTION: STBC 0x0041c250 _$E287
-// FUNCTION: STBC 0x0041c260 _$E286
+// FUNCTION: STBC 0x0041c140 _$E73
+// FUNCTION: STBC 0x0041c150 _$E72
+// FUNCTION: STBC 0x0041c250 _$E200
+// FUNCTION: STBC 0x0041c260 _$E199
 // FUNCTION: STBC 0x0041ce40 _$E77
 // FUNCTION: STBC 0x0041ce50 _$E76
 // FUNCTION: STBC 0x0041ce60 _$E81
@@ -58,18 +69,18 @@
 // FUNCTION: STBC 0x0041ce90 _$E84
 // FUNCTION: STBC 0x0041cea0 _$E89
 // FUNCTION: STBC 0x0041ceb0 _$E88
-// FUNCTION: STBC 0x0041cec0 _$E206
-// FUNCTION: STBC 0x0041ced0 _$E205
-// FUNCTION: STBC 0x0041cee0 _$E148
-// FUNCTION: STBC 0x0041cef0 _$E147
-// FUNCTION: STBC 0x0041cf00 _$E161
-// FUNCTION: STBC 0x0041cf10 _$E160
-// FUNCTION: STBC 0x0041cf20 _$E211
-// FUNCTION: STBC 0x0041cf30 _$E210
+// FUNCTION: STBC 0x0041cec0 _$E104
+// FUNCTION: STBC 0x0041ced0 _$E103
+// FUNCTION: STBC 0x0041cee0 _$E207
+// FUNCTION: STBC 0x0041cef0 _$E206
+// FUNCTION: STBC 0x0041cf00 _$E220
+// FUNCTION: STBC 0x0041cf10 _$E219
+// FUNCTION: STBC 0x0041cf20 _$E109
+// FUNCTION: STBC 0x0041cf30 _$E108
 // FUNCTION: STBC 0x0041cf40 _$E292
 // FUNCTION: STBC 0x0041cf50 _$E291
-// FUNCTION: STBC 0x0041cf60 _$E215
-// FUNCTION: STBC 0x0041cf70 _$E214
+// FUNCTION: STBC 0x0041cf60 _$E113
+// FUNCTION: STBC 0x0041cf70 _$E112
 // FUNCTION: STBC 0x0041cf80 _$E296
 // FUNCTION: STBC 0x0041cf90 _$E295
 // FUNCTION: STBC 0x0041cfa0 _$E303
@@ -78,20 +89,20 @@
 // FUNCTION: STBC 0x0041cfd0 _$E320
 // FUNCTION: STBC 0x0041cfe0 _$E325
 // FUNCTION: STBC 0x0041cff0 _$E324
-// FUNCTION: STBC 0x0041d000 _$E106
-// FUNCTION: STBC 0x0041d010 _$E105
-// FUNCTION: STBC 0x0041d020 _$E237
-// FUNCTION: STBC 0x0041d030 _$E236
-// FUNCTION: STBC 0x0041d040 _$E244
-// FUNCTION: STBC 0x0041d050 _$E243
-// FUNCTION: STBC 0x0041d060 _$E248
-// FUNCTION: STBC 0x0041d070 _$E247
-// FUNCTION: STBC 0x0041d080 _$E252
-// FUNCTION: STBC 0x0041d090 _$E251
-// FUNCTION: STBC 0x0041d0a0 _$E256
-// FUNCTION: STBC 0x0041d0b0 _$E255
-// FUNCTION: STBC 0x0041d0c0 _$E262
-// FUNCTION: STBC 0x0041d0d0 _$E261
+// FUNCTION: STBC 0x0041d000 _$E225
+// FUNCTION: STBC 0x0041d010 _$E224
+// FUNCTION: STBC 0x0041d020 _$E140
+// FUNCTION: STBC 0x0041d030 _$E139
+// FUNCTION: STBC 0x0041d040 _$E144
+// FUNCTION: STBC 0x0041d050 _$E143
+// FUNCTION: STBC 0x0041d060 _$E148
+// FUNCTION: STBC 0x0041d070 _$E147
+// FUNCTION: STBC 0x0041d080 _$E155
+// FUNCTION: STBC 0x0041d090 _$E154
+// FUNCTION: STBC 0x0041d0a0 _$E159
+// FUNCTION: STBC 0x0041d0b0 _$E158
+// FUNCTION: STBC 0x0041d0c0 _$E165
+// FUNCTION: STBC 0x0041d0d0 _$E164
 // FUNCTION: STBC 0x0041d0e0 _$E329
 // FUNCTION: STBC 0x0041d0f0 _$E328
 // FUNCTION: STBC 0x0041d100 _$E333
@@ -112,12 +123,12 @@
 // FUNCTION: STBC 0x0041d1f0 _$E360
 // FUNCTION: STBC 0x0041d200 _$E365
 // FUNCTION: STBC 0x0041d210 _$E364
-// FUNCTION: STBC 0x0041d220 _$E111
-// FUNCTION: STBC 0x0041d230 _$E110
+// FUNCTION: STBC 0x0041d220 _$E230
+// FUNCTION: STBC 0x0041d230 _$E229
 // FUNCTION: STBC 0x0041d240 _$E369
 // FUNCTION: STBC 0x0041d250 _$E368
-// FUNCTION: STBC 0x0041d260 _$E116
-// FUNCTION: STBC 0x0041d270 _$E115
+// FUNCTION: STBC 0x0041d260 _$E235
+// FUNCTION: STBC 0x0041d270 _$E234
 // FUNCTION: STBC 0x0041d280 _$E373
 // FUNCTION: STBC 0x0041d290 _$E372
 // FUNCTION: STBC 0x0041d2a0 _$E377
@@ -126,42 +137,42 @@
 // FUNCTION: STBC 0x0041d2d0 _$E380
 // FUNCTION: STBC 0x0041d2e0 _$E385
 // FUNCTION: STBC 0x0041d2f0 _$E384
-// FUNCTION: STBC 0x0041d300 _$E125
-// FUNCTION: STBC 0x0041d310 _$E124
+// FUNCTION: STBC 0x0041d300 _$E184
+// FUNCTION: STBC 0x0041d310 _$E183
 // FUNCTION: STBC 0x0041d320 _$E389
 // FUNCTION: STBC 0x0041d330 _$E388
 // FUNCTION: STBC 0x0041d340 _$E393
 // FUNCTION: STBC 0x0041d350 _$E392
 // FUNCTION: STBC 0x0041d360 _$E397
 // FUNCTION: STBC 0x0041d370 _$E396
-// FUNCTION: STBC 0x0041d380 _$E131
-// FUNCTION: STBC 0x0041d390 _$E130
-// FUNCTION: STBC 0x0041d3a0 _$E136
-// FUNCTION: STBC 0x0041d3b0 _$E135
-// FUNCTION: STBC 0x0041d3c0 _$E166
-// FUNCTION: STBC 0x0041d3d0 _$E165
+// FUNCTION: STBC 0x0041d380 _$E241
+// FUNCTION: STBC 0x0041d390 _$E240
+// FUNCTION: STBC 0x0041d3a0 _$E246
+// FUNCTION: STBC 0x0041d3b0 _$E245
+// FUNCTION: STBC 0x0041d3c0 _$E256
+// FUNCTION: STBC 0x0041d3d0 _$E255
 // FUNCTION: STBC 0x0041d3e0 _$E401
 // FUNCTION: STBC 0x0041d3f0 _$E400
-// FUNCTION: STBC 0x0041d400 _$E171
-// FUNCTION: STBC 0x0041d410 _$E170
+// FUNCTION: STBC 0x0041d400 _$E261
+// FUNCTION: STBC 0x0041d410 _$E260
 // FUNCTION: STBC 0x0041d420 _$E405
 // FUNCTION: STBC 0x0041d430 _$E404
 // FUNCTION: STBC 0x0041d440 _$E409
 // FUNCTION: STBC 0x0041d450 _$E408
-// FUNCTION: STBC 0x0041d460 _$E176
-// FUNCTION: STBC 0x0041d470 _$E175
+// FUNCTION: STBC 0x0041d460 _$E266
+// FUNCTION: STBC 0x0041d470 _$E265
 // FUNCTION: STBC 0x0041d480 _$E413
 // FUNCTION: STBC 0x0041d490 _$E412
-// FUNCTION: STBC 0x0041d4a0 _$E141
-// FUNCTION: STBC 0x0041d4b0 _$E140
+// FUNCTION: STBC 0x0041d4a0 _$E251
+// FUNCTION: STBC 0x0041d4b0 _$E250
 // FUNCTION: STBC 0x0041d4c0 _$E417
 // FUNCTION: STBC 0x0041d4d0 _$E416
 // FUNCTION: STBC 0x0041d4e0 _$E421
 // FUNCTION: STBC 0x0041d4f0 _$E420
-// FUNCTION: STBC 0x0041d500 _$E181
-// FUNCTION: STBC 0x0041d510 _$E180
-// FUNCTION: STBC 0x0041d520 _$E186
-// FUNCTION: STBC 0x0041d530 _$E185
+// FUNCTION: STBC 0x0041d500 _$E271
+// FUNCTION: STBC 0x0041d510 _$E270
+// FUNCTION: STBC 0x0041d520 _$E276
+// FUNCTION: STBC 0x0041d530 _$E275
 // FUNCTION: STBC 0x0041d540 _$E425
 // FUNCTION: STBC 0x0041d550 _$E424
 // FUNCTION: STBC 0x0041d560 _$E429
@@ -178,14 +189,14 @@
 // FUNCTION: STBC 0x0041d610 _$E448
 // FUNCTION: STBC 0x0041d620 _$E453
 // FUNCTION: STBC 0x0041d630 _$E452
-// FUNCTION: STBC 0x0041d640 _$E191
-// FUNCTION: STBC 0x0041d650 _$E190
+// FUNCTION: STBC 0x0041d640 _$E281
+// FUNCTION: STBC 0x0041d650 _$E280
 // FUNCTION: STBC 0x0041d660 _$E457
 // FUNCTION: STBC 0x0041d670 _$E456
-// FUNCTION: STBC 0x0041d680 _$E196
-// FUNCTION: STBC 0x0041d690 _$E195
-// FUNCTION: STBC 0x0041d6a0 _$E201
-// FUNCTION: STBC 0x0041d6b0 _$E200
+// FUNCTION: STBC 0x0041d680 _$E179
+// FUNCTION: STBC 0x0041d690 _$E178
+// FUNCTION: STBC 0x0041d6a0 _$E286
+// FUNCTION: STBC 0x0041d6b0 _$E285
 // FUNCTION: STBC 0x0041d6f0 _$E461
 // FUNCTION: STBC 0x0041d700 _$E460
 // FUNCTION: STBC 0x0041d710 _$E466
@@ -198,10 +209,10 @@
 
 // The handler table's dynamic initialiser, the registration of its exit-time
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x0041be00 _$E476
-// FUNCTION: STBC 0x0041be10 _$E472
-// FUNCTION: STBC 0x0041be20 _$E475
-// FUNCTION: STBC 0x0041be30 _$E473
+// FUNCTION: STBC 0x0041be00 _$E484
+// FUNCTION: STBC 0x0041be10 _$E480
+// FUNCTION: STBC 0x0041be20 _$E483
+// FUNCTION: STBC 0x0041be30 _$E481
 // DATA: STBC 0x0097ece8
 TGEventHandlerTable AsteroidTile::classHandlers;
 
@@ -219,7 +230,7 @@ base classes.
 // FUNCTION: STBC 0x0041be50
 void AsteroidTile::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, ASTEROIDTILE_TYPE );
+		set->objectTable.Add( this, CT_ASTEROID_TILE );
 		ObjectClass::AddToSet( set );
 	}
 }
@@ -232,7 +243,7 @@ AsteroidTile::RemoveFromSet
 // FUNCTION: STBC 0x0041be80
 void AsteroidTile::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, ASTEROIDTILE_TYPE );
+		set->objectTable.Remove( this, CT_ASTEROID_TILE );
 		ObjectClass::RemoveFromSet( set );
 	}
 }
@@ -245,7 +256,7 @@ AsteroidTile::GetClassObjects
 // FUNCTION: STBC 0x0041beb0
 AsteroidTile **AsteroidTile::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return (AsteroidTile **)set->objectTable.GetObjects( ASTEROIDTILE_TYPE, count );
+		return (AsteroidTile **)set->objectTable.GetObjects( CT_ASTEROID_TILE, count );
 	}
 	*count = 0;
 	return NULL;
@@ -259,7 +270,7 @@ AsteroidTile::GetNumClassObjects
 // FUNCTION: STBC 0x0041bee0
 int AsteroidTile::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( ASTEROIDTILE_TYPE );
+		return set->objectTable.GetNumObjects( CT_ASTEROID_TILE );
 	}
 	return 0;
 }
@@ -273,12 +284,12 @@ AsteroidTile::GetObjectByID
 AsteroidTile *AsteroidTile::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( ASTEROIDTILE_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_ASTEROID_TILE ) ) {
 			return (AsteroidTile *)object;
 		}
 		return NULL;
 	}
-	return (AsteroidTile *)set->GetClassObject( ASTEROIDTILE_TYPE, id );
+	return (AsteroidTile *)set->GetClassObject( CT_ASTEROID_TILE, id );
 }
 
 /*
@@ -296,11 +307,11 @@ AsteroidTile *AsteroidTile::GetObject( SetClass *set, char *name_ ) {
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( ASTEROIDTILE_TYPE, name_ );
+			object = sets[i]->GetClassObject( CT_ASTEROID_TILE, name_ );
 		}
 		return (AsteroidTile *)object;
 	}
-	return (AsteroidTile *)set->GetClassObject( ASTEROIDTILE_TYPE, name_ );
+	return (AsteroidTile *)set->GetClassObject( CT_ASTEROID_TILE, name_ );
 }
 
 /*
@@ -332,7 +343,7 @@ AsteroidTile::GetObjType
 */
 // FUNCTION: STBC 0x0041c090
 int AsteroidTile::GetObjType( void ) {
-	return ASTEROIDTILE_TYPE;
+	return CT_ASTEROID_TILE;
 }
 
 /*
@@ -342,7 +353,7 @@ AsteroidTile::IsTypeOf
 */
 // FUNCTION: STBC 0x0041c0a0
 bool AsteroidTile::IsTypeOf( int type ) {
-	if ( type == ASTEROIDTILE_TYPE ) {
+	if ( type == CT_ASTEROID_TILE ) {
 		return true;
 	}
 	return ObjectClass::IsTypeOf( type );
@@ -458,6 +469,7 @@ bool AsteroidTile::IsAsteroidPlaceFree( NiPoint3 *location, float radius ) {
 	float diameter = radius + radius;
 	float diameterSquared = diameter * diameter;
 	for ( int i = 0; i < count; i++ ) {
+		// CT_PLACEMENT or CT_WAYPOINT
 		if ( placements[i]->GetObjType() == 0x80DE || placements[i]->GetObjType() == 0x80E0 ) {
 			NiPoint3 placementLocation = placements[i]->GetWorldLocation();
 			NiPoint3 offset = *location - placementLocation;
@@ -539,7 +551,7 @@ AsteroidTile::CreateAsteroid
 ================
 */
 // FUNCTION: STBC 0x0041c6c0
-// DRAFT: retail loads the node before the scale's sign test and copies the tile width through the FPU (fld; fst; fmul for the half width) where this build copies it with integer moves
+// DRAFT: retail copies the tile width through the FPU (fld; fst; fmul for the half width) where this build copies it with integer moves
 ObjectClass *AsteroidTile::CreateAsteroid( void ) {
 	if ( !g_kLODModelManager.Contains( "Asteroid" ) ) {
 		LODModel *model = g_kLODModelManager.Create( "Asteroid", 10000, 10000, 10000, 0.01f, NULL );
@@ -588,10 +600,12 @@ ObjectClass *AsteroidTile::CreateAsteroid( void ) {
 	float size = ( rand() * ( 1.0f / RAND_MAX ) + 0.05f ) * asteroidSizeFactor ;
 	size = UtopiaModule::ConvertKilometersToGameUnits( size );
 	float scale = size / asteroid->GetRadius();
+	// the node is read before the scale's sign test: retail loads it ahead of that test's branch, and VC6's scheduler never moves a load above a branch (docs/c2-backend.md), so the original read it here (user's ruling, 2026-11-24)
+	NiNode *node = asteroid->GetNode();
 	if ( scale <= 0.0f ) {
 		scale = -scale;
 	}
-	asteroid->GetNode()->SetScale( scale );
+	node->SetScale( scale );
 	asteroid->UpdateNodeOnly();
 
 	float width = tileSize;
@@ -621,12 +635,12 @@ ObjectClass *AsteroidTile::CreateAsteroid( void ) {
 
 /*
 ================
-AsteroidTile::WriteToStream
+AsteroidTile::Serialize
 ================
 */
 // FUNCTION: STBC 0x0041cc00
-bool AsteroidTile::WriteToStream( TGStream *stream ) {
-	if ( !ObjectClass::WriteToStream( stream ) ) {
+bool AsteroidTile::Serialize( TGStream *stream ) {
+	if ( !ObjectClass::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( GetSavedID( field ) );
@@ -643,12 +657,12 @@ bool AsteroidTile::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-AsteroidTile::ReadFromStream
+AsteroidTile::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x0041cca0
-bool AsteroidTile::ReadFromStream( TGStream *stream ) {
-	if ( !ObjectClass::ReadFromStream( stream ) ) {
+bool AsteroidTile::UnSerialize( TGStream *stream ) {
+	if ( !ObjectClass::UnSerialize( stream ) ) {
 		return false;
 	}
 	field = (AsteroidField *)stream->ReadID();

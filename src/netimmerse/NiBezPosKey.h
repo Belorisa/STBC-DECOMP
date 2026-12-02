@@ -36,7 +36,7 @@ public:
 
 	// fills in the BEZKEY entries of the tables, once; 1 on the first call
 	// (name invented)
-	static int				Register();
+	static int				RegisterLoader();
 
 	// the BEZKEY entries (names invented)
 	static NiPosKey *		Create( NiStream &stream );

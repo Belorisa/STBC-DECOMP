@@ -22,21 +22,21 @@
 #include "NiProperty.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiFogPropertyLoadRecord
-
-The record CreateObject hands the stream: NiObjectNET's link IDs under a
-vtable of its own (0x899D3C). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x007fdd40 ??_GNiFogPropertyLoadRecord@@UAEPAXI@Z @netimmerse/NiFogProperty
-class NiFogPropertyLoadRecord : public NiObjectNETLoadRecord {
-};
-
 // FUNCTION: STBC 0x004127c0 ??_GNiFogProperty@@UAEPAXI@Z @netimmerse/NiFogProperty
 class NiFogProperty : public NiProperty {
 public:
+	/*
+	================
+	NiFogProperty::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObjectNET's link IDs under a
+	vtable of its own (0x899D3C). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x007fdd40 ??_GLinkRecord@NiFogProperty@@UAEPAXI@Z @netimmerse/NiFogProperty
+	class LinkRecord : public NiObjectNET::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x4127B0 ?GetRTTI@NiFogProperty@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -99,17 +99,17 @@ public:
 	static NiPointer<NiFogProperty>	GetDefault() { return defaultProperty; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
 	// the default property, which the file-scope init object creates
 	static NiPointer<NiFogProperty>	defaultProperty;	// name invented
 
-protected:
 	// "<prefix> = <function>" in a new string that the caller deletes
 	static char *			GetViewerString( const char *prefix, FogFunction function );
+protected:
 
 	void					CopyMembers( NiFogProperty *dest );
 	float					depth;		// 1.0 after construction

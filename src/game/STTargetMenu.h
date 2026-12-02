@@ -52,7 +52,7 @@ class TGString;
 class TGUIObject;
 
 // GetObjType's value for an STTargetMenu.
-#define STTARGETMENU_TYPE		0x80F2
+#define CT_ST_TARGET_MENU		0x80F2
 
 // The target list's events (the SWIG constants of the same names).
 #define ET_RESTORE_PERSISTENT_TARGET	0x80005B
@@ -108,10 +108,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00537e70 ?GetObjType@STTargetMenu@@UAEHXZ
-	virtual int		GetObjType( void ) { return STTARGETMENU_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_TARGET_MENU; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00537f00 ?GetClassName@STTargetMenu@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STTargetMenu"; }
 	// FUNCTION: STBC 0x00537f10 ?GetSwigTypeName@STTargetMenu@@UAEPADXZ
@@ -196,7 +196,7 @@ STTargetMenu::IsTypeOf
 */
 // FUNCTION: STBC 0x00537e80 ?IsTypeOf@STTargetMenu@@UAE_NH@Z
 inline bool STTargetMenu::IsTypeOf( int type ) {
-	if ( type == STTARGETMENU_TYPE ) {
+	if ( type == CT_ST_TARGET_MENU ) {
 		return true;
 	}
 	return STTopLevelMenu::IsTypeOf( type );

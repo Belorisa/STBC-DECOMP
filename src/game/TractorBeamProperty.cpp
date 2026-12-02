@@ -41,8 +41,8 @@
 // FUNCTION: STBC 0x00696240 _$E433
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00695d60 _$E69
-// FUNCTION: STBC 0x00695d70 _$E68
+// FUNCTION: STBC 0x00695d60 _$E76
+// FUNCTION: STBC 0x00695d70 _$E75
 // FUNCTION: STBC 0x00695da0 _$E80
 // FUNCTION: STBC 0x00695db0 _$E79
 // FUNCTION: STBC 0x00695dc0 _$E84
@@ -51,80 +51,80 @@
 // FUNCTION: STBC 0x00695df0 _$E87
 // FUNCTION: STBC 0x00695e00 _$E92
 // FUNCTION: STBC 0x00695e10 _$E91
-// FUNCTION: STBC 0x00695e20 _$E207
-// FUNCTION: STBC 0x00695e30 _$E206
-// FUNCTION: STBC 0x00695e40 _$E149
-// FUNCTION: STBC 0x00695e50 _$E148
-// FUNCTION: STBC 0x00695e60 _$E162
-// FUNCTION: STBC 0x00695e70 _$E161
-// FUNCTION: STBC 0x00695ec0 _$E216
-// FUNCTION: STBC 0x00695ed0 _$E215
-// FUNCTION: STBC 0x00695f60 _$E111
-// FUNCTION: STBC 0x00695f70 _$E110
-// FUNCTION: STBC 0x00696180 _$E116
-// FUNCTION: STBC 0x00696190 _$E115
-// FUNCTION: STBC 0x006961c0 _$E121
-// FUNCTION: STBC 0x006961d0 _$E120
-// FUNCTION: STBC 0x00696290 _$E126
-// FUNCTION: STBC 0x006962a0 _$E125
-// FUNCTION: STBC 0x00696310 _$E132
-// FUNCTION: STBC 0x00696320 _$E131
-// FUNCTION: STBC 0x00696330 _$E137
-// FUNCTION: STBC 0x00696340 _$E136
-// FUNCTION: STBC 0x00696350 _$E167
-// FUNCTION: STBC 0x00696360 _$E166
-// FUNCTION: STBC 0x00696390 _$E172
-// FUNCTION: STBC 0x006963a0 _$E171
-// FUNCTION: STBC 0x006963f0 _$E177
-// FUNCTION: STBC 0x00696400 _$E176
-// FUNCTION: STBC 0x00696430 _$E142
-// FUNCTION: STBC 0x00696440 _$E141
-// FUNCTION: STBC 0x00696490 _$E182
-// FUNCTION: STBC 0x006964a0 _$E181
-// FUNCTION: STBC 0x006964b0 _$E187
-// FUNCTION: STBC 0x006964c0 _$E186
-// FUNCTION: STBC 0x006965d0 _$E192
-// FUNCTION: STBC 0x006965e0 _$E191
-// FUNCTION: STBC 0x00696610 _$E197
-// FUNCTION: STBC 0x00696620 _$E196
-// FUNCTION: STBC 0x00696630 _$E202
-// FUNCTION: STBC 0x00696640 _$E201
+// FUNCTION: STBC 0x00695e20 _$E109
+// FUNCTION: STBC 0x00695e30 _$E108
+// FUNCTION: STBC 0x00695e40 _$E140
+// FUNCTION: STBC 0x00695e50 _$E139
+// FUNCTION: STBC 0x00695e60 _$E153
+// FUNCTION: STBC 0x00695e70 _$E152
+// FUNCTION: STBC 0x00695ec0 _$E118
+// FUNCTION: STBC 0x00695ed0 _$E117
+// FUNCTION: STBC 0x00695f60 _$E129
+// FUNCTION: STBC 0x00695f70 _$E128
+// FUNCTION: STBC 0x00696180 _$E158
+// FUNCTION: STBC 0x00696190 _$E157
+// FUNCTION: STBC 0x006961c0 _$E163
+// FUNCTION: STBC 0x006961d0 _$E162
+// FUNCTION: STBC 0x00696290 _$E168
+// FUNCTION: STBC 0x006962a0 _$E167
+// FUNCTION: STBC 0x00696310 _$E174
+// FUNCTION: STBC 0x00696320 _$E173
+// FUNCTION: STBC 0x00696330 _$E179
+// FUNCTION: STBC 0x00696340 _$E178
+// FUNCTION: STBC 0x00696350 _$E189
+// FUNCTION: STBC 0x00696360 _$E188
+// FUNCTION: STBC 0x00696390 _$E194
+// FUNCTION: STBC 0x006963a0 _$E193
+// FUNCTION: STBC 0x006963f0 _$E199
+// FUNCTION: STBC 0x00696400 _$E198
+// FUNCTION: STBC 0x00696430 _$E184
+// FUNCTION: STBC 0x00696440 _$E183
+// FUNCTION: STBC 0x00696490 _$E204
+// FUNCTION: STBC 0x006964a0 _$E203
+// FUNCTION: STBC 0x006964b0 _$E209
+// FUNCTION: STBC 0x006964c0 _$E208
+// FUNCTION: STBC 0x006965d0 _$E124
+// FUNCTION: STBC 0x006965e0 _$E123
+// FUNCTION: STBC 0x00696610 _$E214
+// FUNCTION: STBC 0x00696620 _$E213
+// FUNCTION: STBC 0x00696630 _$E219
+// FUNCTION: STBC 0x00696640 _$E218
 // FUNCTION: STBC 0x00696650 _$E417
 // FUNCTION: STBC 0x00696660 _$E416
 // FUNCTION: STBC 0x00696670 _$E422
 // FUNCTION: STBC 0x00696680 _$E421
 // FUNCTION: STBC 0x00696690 _$E426
 // FUNCTION: STBC 0x006966a0 _$E425
-// FUNCTION: STBC 0x00695d80 _$E221
-// FUNCTION: STBC 0x00695d90 _$E220
-// FUNCTION: STBC 0x00695e80 _$E212
-// FUNCTION: STBC 0x00695e90 _$E211
+// FUNCTION: STBC 0x00695d80 _$E133
+// FUNCTION: STBC 0x00695d90 _$E132
+// FUNCTION: STBC 0x00695e80 _$E114
+// FUNCTION: STBC 0x00695e90 _$E113
 // FUNCTION: STBC 0x00695ea0 _$E226
 // FUNCTION: STBC 0x00695eb0 _$E225
 // FUNCTION: STBC 0x00695ee0 _$E230
 // FUNCTION: STBC 0x00695ef0 _$E229
 // FUNCTION: STBC 0x00695f00 _$E237
 // FUNCTION: STBC 0x00695f10 _$E236
-// FUNCTION: STBC 0x00695f20 _$E259
-// FUNCTION: STBC 0x00695f30 _$E258
-// FUNCTION: STBC 0x00695f40 _$E263
-// FUNCTION: STBC 0x00695f50 _$E262
+// FUNCTION: STBC 0x00695f20 _$E256
+// FUNCTION: STBC 0x00695f30 _$E255
+// FUNCTION: STBC 0x00695f40 _$E260
+// FUNCTION: STBC 0x00695f50 _$E259
 // FUNCTION: STBC 0x00695f80 _$E245
 // FUNCTION: STBC 0x00695f90 _$E244
-// FUNCTION: STBC 0x00695fa0 _$E252
-// FUNCTION: STBC 0x00695fb0 _$E251
-// FUNCTION: STBC 0x00695fc0 _$E275
-// FUNCTION: STBC 0x00695fd0 _$E274
+// FUNCTION: STBC 0x00695fa0 _$E249
+// FUNCTION: STBC 0x00695fb0 _$E248
+// FUNCTION: STBC 0x00695fc0 _$E272
+// FUNCTION: STBC 0x00695fd0 _$E271
 // FUNCTION: STBC 0x00695fe0 _$E279
 // FUNCTION: STBC 0x00695ff0 _$E278
 // FUNCTION: STBC 0x00696000 _$E319
 // FUNCTION: STBC 0x00696010 _$E318
 // FUNCTION: STBC 0x00696020 _$E325
 // FUNCTION: STBC 0x00696030 _$E324
-// FUNCTION: STBC 0x00696040 _$E267
-// FUNCTION: STBC 0x00696050 _$E266
-// FUNCTION: STBC 0x00696060 _$E271
-// FUNCTION: STBC 0x00696070 _$E270
+// FUNCTION: STBC 0x00696040 _$E264
+// FUNCTION: STBC 0x00696050 _$E263
+// FUNCTION: STBC 0x00696060 _$E268
+// FUNCTION: STBC 0x00696070 _$E267
 // FUNCTION: STBC 0x00696080 _$E283
 // FUNCTION: STBC 0x00696090 _$E282
 // FUNCTION: STBC 0x006960a0 _$E287
@@ -200,7 +200,7 @@ The property as a TractorBeamProperty; NULL when it is none.
 */
 // FUNCTION: STBC 0x006966b0 ?Cast@TractorBeamProperty@@SAPAV1@PAVTGModelProperty@@@Z
 TractorBeamProperty *TractorBeamProperty::Cast( TGModelProperty *property ) {
-	if ( property != NULL && property->IsTypeOf( TRACTORBEAMPROPERTY_TYPE ) ) {
+	if ( property != NULL && property->IsTypeOf( CT_TRACTOR_BEAM_PROPERTY ) ) {
 		return (TractorBeamProperty *)property;
 	}
 	return NULL;
@@ -266,13 +266,13 @@ name without its spaces, then the lines of WriteInit.
 */
 // FUNCTION: STBC 0x00696a20
 void TractorBeamProperty::WriteScript( TGStream *stream ) {
-	char *propertyName = name.Unknown6F56F0();
+	char *propertyName = name.GetCString();
 	TGString variable( propertyName );
 	int space;
 	while ( ( space = variable.FindC( " " ) ) != -1 ) {
-		variable.Unknown6F55C0( space, 1 );
+		variable.Remove( space, 1 );
 	}
-	char *variableName = variable.Unknown6F56F0();
+	char *variableName = variable.GetCString();
 
 	stream->WriteCLine( variableName );
 	stream->WriteCLine( " = App.TractorBeamProperty_Create(" );
@@ -402,14 +402,14 @@ void TractorBeamProperty::WriteInit( TGStream *stream, char *variableName ) {
 
 /*
 ================
-TractorBeamProperty::VirtualSlot15
+TractorBeamProperty::ShowDisplayModel
 
 Shows the projector's display model under the viewer's root node, building
 it the first time, or hides it.
 ================
 */
 // FUNCTION: STBC 0x006971c0
-void TractorBeamProperty::VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent ) {
+void TractorBeamProperty::ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent ) {
 	if ( !show ) {
 		if ( debugNode != NULL ) {
 			debugNode->SetAppCulled( true );
@@ -418,7 +418,7 @@ void TractorBeamProperty::VirtualSlot15( bool show, ModelPropertyViewer *viewer,
 	}
 	if ( debugNode == NULL ) {
 		debugNode = new NiNode;
-		debugNode->AddExtraData( new DisplayModelExtraData );
+		debugNode->PrependExtraData( new DisplayModelExtraData );
 		viewer->GetRootNode()->AttachChild( debugNode, false );
 	}
 	debugNode->SetAppCulled( false );
@@ -428,7 +428,7 @@ void TractorBeamProperty::VirtualSlot15( bool show, ModelPropertyViewer *viewer,
 		viewer->GetRootNode()->AttachChild( debugNode, false );
 		debugNode->DecRefCount();
 	}
-	Unknown697500( viewer->GetRootNode() );
+	UpdateDisplayModel( viewer->GetRootNode() );
 }
 
 /*
@@ -473,17 +473,17 @@ bool TractorBeamProperty::Copy( TGModelProperty *property ) {
 
 /*
 ================
-TractorBeamProperty::Unknown697500
+TractorBeamProperty::UpdateDisplayModel
 
 Builds the display model the first time, an unlit, opaque pair of pieces
-from Unknown697760 (for the radius) and Unknown697BC0 (sized to a third of
+from CreateAxisLines (for the radius) and CreateArcLines (sized to a third of
 the root node's bound); later calls update them. Recomputes the right axis
 first.
 ================
 */
 // FUNCTION: STBC 0x00697500
 // PARKED: retail passes the radius to the piece builders through the FPU, this build with integer moves (the open subsystem-group FPU-copy wall)
-void TractorBeamProperty::Unknown697500( NiNode *root ) {
+void TractorBeamProperty::UpdateDisplayModel( NiNode *root ) {
 	float size = root->GetWorldBound().GetRadius() * 0.33f;
 	orientationRight = orientationForward.Cross( orientationUp );
 	if ( debugNode->GetChildCount() == 0 ) {
@@ -496,27 +496,27 @@ void TractorBeamProperty::Unknown697500( NiNode *root ) {
 		alpha->SetAlphaBlending( false );
 		debugNode->AttachProperty( alpha );
 
-		debugNode->AttachChild( Unknown697760( GetRadius() ), false );
-		debugNode->AttachChild( Unknown697BC0( size ), false );
+		debugNode->AttachChild( CreateAxisLines( GetRadius() ), false );
+		debugNode->AttachChild( CreateArcLines( size ), false );
 		debugNode->Update( 0.0f );
 		debugNode->UpdateProperties();
 	} else {
-		Unknown697970( GetRadius() );
-		Unknown697FE0( size );
+		UpdateAxisLines( GetRadius() );
+		UpdateArcLines( size );
 		debugNode->Update( 0.0f );
 	}
 }
 
 /*
 ================
-TractorBeamProperty::Unknown697760
+TractorBeamProperty::CreateAxisLines
 
 The display geometry: three lines of the given length from the position along
 the forward, up and right axes, in red, green and blue.
 ================
 */
 // FUNCTION: STBC 0x00697760
-NiAVObject *TractorBeamProperty::Unknown697760( float radius ) {
+NiAVObject *TractorBeamProperty::CreateAxisLines( float radius ) {
 	NiPoint3 *vertices = new NiPoint3[6];
 	vertices[0] = NiPoint3( position.x, position.y, position.z );
 	vertices[1] = NiPoint3( radius * orientationForward.x + position.x, radius * orientationForward.y + position.y, radius * orientationForward.z + position.z );
@@ -551,13 +551,13 @@ NiAVObject *TractorBeamProperty::Unknown697760( float radius ) {
 
 /*
 ================
-TractorBeamProperty::Unknown697970
+TractorBeamProperty::UpdateAxisLines
 
-Moves the three lines of Unknown697760 to the properties' present values.
+Moves the three lines of CreateAxisLines to the properties' present values.
 ================
 */
 // FUNCTION: STBC 0x00697970
-void TractorBeamProperty::Unknown697970( float radius ) {
+void TractorBeamProperty::UpdateAxisLines( float radius ) {
 	NiPointer<NiLines> lines = (NiLines *)debugNode->GetAt( 0 );
 	NiPoint3 *vertices = lines->GetLinesData()->GetVertices();
 	vertices[0] = position;
@@ -574,7 +574,7 @@ void TractorBeamProperty::Unknown697970( float radius ) {
 
 /*
 ================
-TractorBeamProperty::Unknown697BC0
+TractorBeamProperty::CreateArcLines
 
 The display geometry of the firing arc: lines from the position to the four
 corners of the arc, a size away along the forward axis, and the corners joined.
@@ -582,7 +582,7 @@ corners of the arc, a size away along the forward axis, and the corners joined.
 */
 // FUNCTION: STBC 0x00697bc0
 // PARKED: register: the inlined memset of flags 8-11 takes its address into edx (lea) before the dword store where retail stores through [edi+8]; the corner sums are exact and the jump offsets follow
-NiAVObject *TractorBeamProperty::Unknown697BC0( float size ) {
+NiAVObject *TractorBeamProperty::CreateArcLines( float size ) {
 	NiMatrix3 widthMin;
 	NiMatrix3 widthMax;
 	NiMatrix3 heightMin;
@@ -638,13 +638,13 @@ NiAVObject *TractorBeamProperty::Unknown697BC0( float size ) {
 
 /*
 ================
-TractorBeamProperty::Unknown697FE0
+TractorBeamProperty::UpdateArcLines
 
-Moves the lines of Unknown697BC0 to the properties' present values.
+Moves the lines of CreateArcLines to the properties' present values.
 ================
 */
 // FUNCTION: STBC 0x00697fe0
-void TractorBeamProperty::Unknown697FE0( float size ) {
+void TractorBeamProperty::UpdateArcLines( float size ) {
 	NiPointer<NiLines> lines = (NiLines *)debugNode->GetAt( 1 );
 	NiLinesData *data = lines->GetLinesData();
 	NiPoint3 *vertices = data->GetVertices();
@@ -694,17 +694,17 @@ void TractorBeamProperty::SetOrientation( const NiPoint3 &forward, const NiPoint
 
 /*
 ================
-TractorBeamProperty::WriteToStream
+TractorBeamProperty::Serialize
 
 The display model is saved as its address.
 ================
 */
 // FUNCTION: STBC 0x00698460
-bool TractorBeamProperty::WriteToStream( TGStream *stream ) {
-	if ( !EnergyWeaponProperty::WriteToStream( stream ) ) {
+bool TractorBeamProperty::Serialize( TGStream *stream ) {
+	if ( !EnergyWeaponProperty::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot17( (long)debugNode );
+	stream->WritePointer( (long)debugNode );
 	stream->WriteFloat( arcWidthAngleMin );
 	stream->WriteFloat( arcWidthAngleMax );
 	stream->WriteFloat( arcHeightAngleMin );
@@ -747,21 +747,21 @@ bool TractorBeamProperty::WriteToStream( TGStream *stream ) {
 	stream->WriteFloat( lengthTextureTilePerUnit );
 	stream->WriteFloat( perimeterTile );
 	stream->WriteFloat( textureSpeed );
-	stream->VirtualSlot11( textureName );
+	stream->WriteAllocatedString( textureName );
 	return true;
 }
 
 /*
 ================
-TractorBeamProperty::ReadFromStream
+TractorBeamProperty::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x006986f0
-bool TractorBeamProperty::ReadFromStream( TGStream *stream ) {
-	if ( !EnergyWeaponProperty::ReadFromStream( stream ) ) {
+bool TractorBeamProperty::UnSerialize( TGStream *stream ) {
+	if ( !EnergyWeaponProperty::UnSerialize( stream ) ) {
 		return false;
 	}
-	debugNode = (NiNode *)stream->VirtualSlot16();
+	debugNode = (NiNode *)stream->ReadPointer();
 	arcWidthAngleMin = stream->ReadFloat();
 	arcWidthAngleMax = stream->ReadFloat();
 	arcHeightAngleMin = stream->ReadFloat();
@@ -804,7 +804,7 @@ bool TractorBeamProperty::ReadFromStream( TGStream *stream ) {
 	lengthTextureTilePerUnit = stream->ReadFloat();
 	perimeterTile = stream->ReadFloat();
 	textureSpeed = stream->ReadFloat();
-	textureName = stream->VirtualSlot10( -1 );
+	textureName = stream->ReadAllocatedString( -1 );
 	return true;
 }
 

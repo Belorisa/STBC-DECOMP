@@ -10,8 +10,8 @@
 	NiObject's NiRTTI as its base; the constructor (0x7E2C40) stores the
 	vtable at 0x898E50 (55 slots, 34 of them _purecall) and adds the renderer
 	to a static list; the scalar deleting destructor is slot 10 (0x7E2D80).
-	No string names the virtual functions, so the slots NiRender adds keep
-	placeholder names.
+	No string names the virtual functions; the slot names are DamageTool.exe's,
+	except the three slots retail adds (16, 21 and 37), named below.
 
 	This header lives with the renderer until the NiRender unit itself is
 	reconstructed.
@@ -50,7 +50,7 @@ class NiTriStripsData;
 class NiParticlesData;
 class NiLinesData;
 class NiCamera;
-class NiSortedObject;
+class NiDrawableItem;
 
 class NiBound;
 
@@ -64,10 +64,10 @@ class NiRender : public NiObject {
 public:
 	// registers the class's loader once; every unit that includes this
 	// header calls it from a static initializer (0x7E2A40)
-	static int				Register();
-	// the loader Register registers; it creates nothing, the class being
+	static int				RegisterLoader();
+	// the loader RegisterLoader registers; it creates nothing, the class being
 	// abstract (0x7E31B0)
-	static void				CreateObject( NiStream &stream, NiObject *&object );
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
 
 	// FUNCTION: STBC 0x7E3520 ?GetRTTI@NiRender@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
@@ -82,70 +82,79 @@ public:
 
 	virtual					~NiRender();
 
-	virtual const char *	VirtualSlot12() = 0;	// the display device's name
-	virtual unsigned int	VirtualSlot13() = 0;
-	virtual bool			VirtualSlot14( NiImage::texFormat_t format ) = 0;
-	// FUNCTION: STBC 0x7E35E0 ?VirtualSlot15@NiRender@@UAEIPAVNiPropertyState@@PAVNiDynamicEffectState@@@Z
-	virtual unsigned int	VirtualSlot15( NiPropertyState *state, NiDynamicEffectState *effects ) { return 0x800000; }
-	// FUNCTION: STBC 0x7E3530 ?VirtualSlot16@NiRender@@UAEIPAVNiPropertyState@@@Z
-	virtual unsigned int	VirtualSlot16( NiPropertyState *state ) { return 0x800000; }
-	virtual bool			VirtualSlot17() = 0;
+	virtual const char *	GetDriverInfo() = 0;	// the display device's name
+	virtual unsigned int	GetFlags() = 0;
+	virtual bool			IsTextureFormatAvailable( NiImage::texFormat_t format ) = 0;
+	// FUNCTION: STBC 0x7E35E0 ?ValidateRenderState@NiRender@@UAEIPAVNiPropertyState@@PAVNiDynamicEffectState@@@Z
+	virtual unsigned int	ValidateRenderState( NiPropertyState *state, NiDynamicEffectState *effects ) { return 0x800000; }
+	// the render state's half of ValidateRenderState: what the properties ask
+	// for that the device can't give (name invented; NiD3DRender's override)
+	// FUNCTION: STBC 0x7E3530 ?ValidateProperties@NiRender@@UAEIPAVNiPropertyState@@@Z
+	virtual unsigned int	ValidateProperties( NiPropertyState *state ) { return 0x800000; }
+	virtual bool			SwapBuffers() = 0;
 	virtual void			ClearBuffer( const NiRect<float> *rect, unsigned int flags ) = 0;
-	virtual unsigned int	VirtualSlot19() = 0;
-	virtual unsigned int	VirtualSlot20() = 0;
-	// FUNCTION: STBC 0x7E3540 ?VirtualSlot21@NiRender@@UAEIXZ
-	virtual unsigned int	VirtualSlot21() { return 0; }
-	virtual void *			VirtualSlot22( int which ) = 0;
-	virtual void			VirtualSlot23( NiImage *image, const NiRect<unsigned int> *rect, unsigned int x, unsigned int y, bool keyed ) = 0;
+	virtual unsigned int	GetBackbufferWidth() = 0;
+	virtual unsigned int	GetBackbufferHeight() = 0;
+	// the frame buffer's bits per pixel (Gamebryo 1.2.2: NiRenderer::
+	// GetBackbufferBitsPerPixel, after GetBackbufferHeight as here)
+	// FUNCTION: STBC 0x7E3540 ?GetBackbufferBitsPerPixel@NiRender@@UAEIXZ
+	virtual unsigned int	GetBackbufferBitsPerPixel() { return 0; }
+	virtual NiImage *		GetBuffer( int which ) = 0;
+	virtual void			ImageBlt( NiImage *image, const NiRect<unsigned int> *rect, unsigned int x, unsigned int y, bool keyed ) = 0;
 	virtual bool			SetBackgroundColor( const NiColor &color ) = 0;
-	// FUNCTION: STBC 0x7E3550 ?VirtualSlot25@NiRender@@UAEXI@Z
-	virtual void			VirtualSlot25( unsigned int unknown ) {}
-	// FUNCTION: STBC 0x7E3560 ?VirtualSlot26@NiRender@@UAEMXZ
-	virtual float			VirtualSlot26() { return 1.0f; }
-	// FUNCTION: STBC 0x7E3570 ?VirtualSlot27@NiRender@@UAEXM@Z
-	virtual void			VirtualSlot27( float unknown ) {}
-	virtual bool			VirtualSlot28( NiObject *object, bool unknown1, bool keep ) = 0;
-	virtual void			VirtualSlot29( bool kept ) = 0;
-	virtual void			VirtualSlot30( NiImage *image ) = 0;	// purges an image from the texture manager
-	// FUNCTION: STBC 0x7E35F0 ?VirtualSlot31@NiRender@@UAE_NPAI0@Z
-	virtual bool			VirtualSlot31( unsigned int *unknown1, unsigned int *unknown2 ) { return false; }
-	// FUNCTION: STBC 0x7E3600 ?VirtualSlot32@NiRender@@UAE_NPAI0000@Z
-	virtual bool			VirtualSlot32( unsigned int *unknown1, unsigned int *unknown2, unsigned int *unknown3, unsigned int *unknown4, unsigned int *unknown5 ) { return false; }
-	// FUNCTION: STBC 0x7E3610 ?VirtualSlot33@NiRender@@UAEIXZ
-	virtual unsigned int	VirtualSlot33() { return 0; }
-	virtual bool			VirtualSlot34( unsigned int unknown ) = 0;
-	virtual unsigned int	VirtualSlot35() = 0;
-	// FUNCTION: STBC 0x7E3580 ?VirtualSlot36@NiRender@@UAEXI@Z
-	virtual void			VirtualSlot36( unsigned int unknown ) {}
-	// FUNCTION: STBC 0x7E3590 ?VirtualSlot37@NiRender@@UAEXPAI0@Z
-	virtual void			VirtualSlot37( unsigned int *unknown1, unsigned int *unknown2 ) {}
-	virtual void			VirtualSlot38( void *unknown );
-	virtual void			VirtualSlot39();
+	// FUNCTION: STBC 0x7E3550 ?SetStencilClear@NiRender@@UAEXI@Z
+	virtual void			SetStencilClear( unsigned int clear ) {}
+	// FUNCTION: STBC 0x7E3560 ?GetMaxFogValue@NiRender@@UAEMXZ
+	virtual float			GetMaxFogValue() { return 1.0f; }
+	// FUNCTION: STBC 0x7E3570 ?SetMaxFogValue@NiRender@@UAEXM@Z
+	virtual void			SetMaxFogValue( float fogValue ) {}
+	virtual bool			PrecacheTexture( NiObject *object, bool forceLoad, bool locked ) = 0;
+	virtual void			PurgeAllTextures( bool purgeLocked ) = 0;
+	virtual void			PurgeTexture( NiImage *image ) = 0;	// purges an image from the texture manager
+	// the argument names of the texture slots are the lineage's (Gamebryo
+	// 1.2.2: NiRenderer::PrecacheTexture, PurgeAllTextures, GetTextureMemoryStats,
+	// GetTextureStats, SetMipmapSkipLevel, SetStencilClear, SetMaxFogValue)
+	// FUNCTION: STBC 0x7E35F0 ?GetTextureMemoryStats@NiRender@@UAE_NPAI0@Z
+	virtual bool			GetTextureMemoryStats( unsigned int *total, unsigned int *available ) { return false; }
+	// FUNCTION: STBC 0x7E3600 ?GetTextureStats@NiRender@@UAE_NPAI0000@Z
+	virtual bool			GetTextureStats( unsigned int *loadedTextures, unsigned int *usedTextures, unsigned int *stateChanges, unsigned int *newTextures, unsigned int *evictedTextures ) { return false; }
+	// FUNCTION: STBC 0x7E3610 ?GetTextureManagerStatus@NiRender@@UAEIXZ
+	virtual unsigned int	GetTextureManagerStatus() { return 0; }
+	virtual bool			SetMipmapSkipLevel( unsigned int skip ) = 0;
+	virtual unsigned int	GetMipmapSkipLevel() = 0;
+	// FUNCTION: STBC 0x7E3580 ?SetMaxTextureSize@NiRender@@UAEXI@Z
+	virtual void			SetMaxTextureSize( unsigned int size ) {}
+	// the texture size limits SetMaxTextureSize set, else the device's (name
+	// invented: the slot after SetMaxTextureSize, its counterpart)
+	// FUNCTION: STBC 0x7E3590 ?GetMaxTextureSize@NiRender@@UAEXPAI0@Z
+	virtual void			GetMaxTextureSize( unsigned int *width, unsigned int *height ) {}
+	virtual void			BeginPaint( NiCamera *camera );
+	virtual void			EndPaint();
 	// the effect is being deleted
 	// FUNCTION: STBC 0x7E35A0 ?PurgeEffect@NiRender@@UAEXPAVNiDynamicEffect@@@Z
 	virtual void			PurgeEffect( NiDynamicEffect *effect ) {}
 	// the camera: location, direction, up and right vectors, frustum and
 	// view port
-	virtual void			VirtualSlot41( const NiPoint3 &location, const NiPoint3 &direction, const NiPoint3 &up,
+	virtual void			SetCameraData( const NiPoint3 &location, const NiPoint3 &direction, const NiPoint3 &up,
 										   const NiPoint3 &right, const NiFrustum &frustum, const NiRect<float> &port ) = 0;
 	// the world transform of the object drawn next
-	virtual void			VirtualSlot42( const NiPoint3 &translate, const NiMatrix3 &rotate, float scale ) = 0;
-	virtual void			VirtualSlot43( bool unknown );									// releases unknown10
-	virtual void			VirtualSlot44() = 0;
+	virtual void			SetModelTransform( const NiPoint3 &translate, const NiMatrix3 &rotate, float scale ) = 0;
+	virtual void			PushScreenPolyTransform( bool orthographic );									// releases unknown10
+	virtual void			PopScreenPolyTransform() = 0;
 	// the draw functions take the geometry data and its world bound
-	virtual void			VirtualSlot45( NiTriShapeData *data, const NiBound &bound ) = 0;
+	virtual void			RenderShape( NiTriShapeData *data, const NiBound &bound ) = 0;
 	// TODO identity: the data of slots 46 and 47 are by their use the
 	// NiTrianglesData and NiTriStripData the image names, not yet declared
-	virtual void			VirtualSlot46( NiTriBasedGeomData *data, const NiBound &bound ) = 0;
-	virtual void			VirtualSlot47( NiTriBasedGeomData *data, const NiBound &bound ) = 0;
-	virtual void			VirtualSlot48( NiTriStripsData *data, const NiBound &bound ) = 0;
-	virtual void			VirtualSlot49( NiParticlesData *data, const NiBound &bound ) = 0;	// draws particles
-	virtual void			VirtualSlot50( NiLinesData *data, const NiBound &bound ) = 0;
-	virtual void			VirtualSlot51( unsigned int vertexCount, NiPoint3 *vertices, NiPoint2 *textures, NiColorA *colors ) = 0;
+	virtual void			RenderTriangles( NiTriBasedGeomData *data, const NiBound &bound ) = 0;
+	virtual void			RenderTristrip( NiTriBasedGeomData *data, const NiBound &bound ) = 0;
+	virtual void			RenderTristrips( NiTriStripsData *data, const NiBound &bound ) = 0;
+	virtual void			RenderPoints( NiParticlesData *data, const NiBound &bound ) = 0;	// draws particles
+	virtual void			RenderLines( NiLinesData *data, const NiBound &bound ) = 0;
+	virtual void			RenderScreenPolyAlreadyPushedTransform( unsigned int vertexCount, NiPoint3 *vertices, NiPoint2 *textures, NiColorA *colors ) = 0;
 	// the camera's active culling planes (NiCamera's call)
-	virtual void			VirtualSlot52( NiPlane **planes, unsigned int count, unsigned int sideCount, unsigned int planeMask ) = 0;
-	// FUNCTION: STBC 0x7E35B0 ?VirtualSlot53@NiRender@@UAE_NPAVNiObject@@@Z
-	virtual bool			VirtualSlot53( NiObject *object ) { return true; }
+	virtual void			UseClipPlanes( NiPlane **planes, unsigned int count, unsigned int sideCount, unsigned int planeMask ) = 0;
+	// FUNCTION: STBC 0x7E35B0 ?PreloadTexture@NiRender@@UAE_NPAVNiObject@@@Z
+	virtual bool			PreloadTexture( NiObject *object ) { return true; }
 	// the data is being deleted
 	// FUNCTION: STBC 0x7E35C0 ?PurgeGeometryData@NiRender@@UAEXPAVNiGeometryData@@@Z
 	virtual void			PurgeGeometryData( NiGeometryData *data ) {}
@@ -165,7 +174,7 @@ public:
 
 	static const NiRTTI		rtti;
 
-	static NiTList<NiRender *>	renderers;	// every live renderer, added to by the constructor
+	static NiTList<NiRender *>	allRenderers;	// every live renderer, added to by the constructor
 
 	// the accumulator that sorts what a camera draws; NiCamera::Click
 	// (0x7E7FA0) brackets the scene with its slots 12 and 13 (names after
@@ -174,7 +183,7 @@ public:
 	// hands a geometry object to the sorter; false when there is none or it
 	// does not take the object, and the caller draws it at once (name
 	// invented after the accumulator slot it forwards to)
-	bool					RegisterObject( NiAVObject *geometry );
+	bool					SortObject( NiAVObject *geometry );
 	void					SetSorter( NiAccumulator *sorter_ ) { sorter = sorter_; }
 
 	// the properties the next object is drawn with (Gamebryo lineage name)
@@ -188,14 +197,14 @@ public:
 	// invented); NiCamera draws its polygons through slot 51 between its
 	// own calls
 	void					DrawScreenPolygon( unsigned int vertices, NiPoint3 *vertex, NiPoint2 *texture, NiColorA *color ) {
-								VirtualSlot43( false );
-								VirtualSlot51( vertices, vertex, texture, color );
-								VirtualSlot44();
+								PushScreenPolyTransform( false );
+								RenderScreenPolyAlreadyPushedTransform( vertices, vertex, texture, color );
+								PopScreenPolyTransform();
 							}
 
 	// TODO identity: draws a cluster-sorted object with its own properties
 	// and effects (0x7E2FD0); NiCamera's 0x7E8B90 calls it
-	void					Unknown7E2FD0( NiCamera *camera, NiSortedObject *object );
+	void					DrawDrawable( NiCamera *camera, NiDrawableItem *object );
 
 protected:
 	NiPointer<NiAccumulator>	sorter;

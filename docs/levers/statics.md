@@ -17,12 +17,17 @@ describes.
   cl, [0x9B3E34]`) and a 16-byte atexit (`push 0x402330`), sharing the guard byte of `std::ctype<unsigned short>::id`.
   Dynamic initialisers of the unit's own globals are annotated with the names its `.obj` gives them (`_$E173`,
   ArtificialIntelligence's aiMap): the higher number of a body/`jmp` pair is the `jmp`.
-- **Runs of `jmp; call NiXxx::Register; mov [static], eax; ret` are the NetImmerse headers' class registrations**
+- **Runs of `jmp; call NiXxx::RegisterLoader; mov [static], eax; ret` are the NetImmerse headers' class registrations**
   (`NiRegisterStream` in NiStreamMacros.h, a header static per streamable class; Gamebryo 1.1.2 keeps the form in
   NiAnimationKeyMacros.h). A unit's run is the post-order of its NetImmerse includes; NiMain.h gives the alphabetical
   full set (140 slots). The stubs are byte-identical and `.bss` resolves at retail's address, so a byte match doesn't
   prove placement. Registration runs give header include order: NiNode.h includes NiDynamicEffect.h; NiCamera.h
   includes NiRender.h, NiNode.h, then NiScreenPolygon.h (Gamebryo 1.2.2 agrees).
+- **NiAVObject.h includes no property headers** (Gamebryo 1.1.2's declares NiPropertyState and NiRenderer): a unit
+  that includes NiAVObject.h without NiMain.h registers only the property classes it includes for itself. A property
+  registration in such a unit's retail run that its code doesn't explain is an include of its own, written with the
+  run's address beside it (DamageVoxelGrid's NiAlphaProperty, TorpedoGraphic's NiFogProperty, NiSoundSystem's
+  NiMaterialProperty, TGPhonemeSequence's NiImage and NiTextureProperty).
 - **Run sizes name the headers:** a 70-stub NetImmerse run is NiMain.h; 73 adds NiListener/NiSoundSystem/NiSource;
   117-120 add NiAnimation.h. A run the unit's `.bss` owns but its object fits only in part means the unit lacks one
   of those includes. A UI or ST unit whose registration run has holes
@@ -47,7 +52,7 @@ describes.
   MATCH-PENDING (user's ruling; `config/exceptions.md`).
 - **`??_H` (vector constructor iterator) is emitted wherever a local array or `new[]` of a class with a constructor
   and no destructor is compiled, even when the empty constructor's loop is inlined away** (CameraMode's
-  `NiPoint3 points[4]` in IdealControlledCameraMode::Unknown421410, itself *(open)* on a register wall; the inline
+  `NiPoint3 points[4]` in IdealControlledCameraMode::SweepToIdealPosition, itself *(open)* on a register wall; the inline
   constructors of NiOBBox.h and TextureAnimManager.h's TextureAnimTrack): the object retail kept it from had such
   code (ChangeRenderedSetAction's copy at 0x401DC0, which nothing in that unit now explains).
 - **`_$E` numbers count every static initialiser a unit sees, its headers' included,** so they shift whenever a header
@@ -87,7 +92,7 @@ describes.
   unguarded exit beside guarded ones in one constant group means namespace-scope globals mixed with class statics
   (TGPoint3's MODEL_* are `extern const` globals, ZERO and UNIT_X..UNIT_Z class statics on guard 0x980E00).
 - **The default-property init object:** a file-scope object whose constructor runs `new` and whose unguarded exit
-  releases it (the 15 properties' `<X>PropertyInit`, NiSoundSystem).
+  releases it (the 15 properties' `_<X>PropertyInit`, NiSoundSystem).
 - **A unit's registration objects are defined before its handler table and module;** `.text` follows definition order
   (OptimizedSelectTarget).
 
@@ -111,7 +116,7 @@ describes.
 - **A class's NiRTTI can sit just before its unit's stores; its `$S` guard byte, among those stores, is the reliable
   evidence** (BoneStateController's rtti 0x9916E0 after BoneState's stores, its guard 0x991704 in its own run).
 - **Header copies bound to a unit (`@unit`) are weak evidence of where its code is:** `.bss` data outranks them
-  across blocks (Game's TGObjPtrEvent copies at 0x403290, SortedArray at 0x44B980 pulled runs into the wrong unit).
+  across blocks (Game's TGObjPtrEvent copies at 0x403290, TGSortedList at 0x44B980 pulled runs into the wrong unit).
 
 ### Static initialisers and unit layout: unit boundaries
 
@@ -119,25 +124,58 @@ describes.
   holds the class factories and inline copies such as the PowerSubsystem getters and MainWindow's destructor) and the
   static initialisers of the NetImmerse headers it includes; that tells you which unit to annotate a copy in. A
   factory registration followed by NiTMap SetAt calls is `<X>Module::RegisterClasses` (TGNetworkModule).
-  NiXxx::Register static initialisers sit between a unit's functions at 16-byte slots (0x69EF60): not unit boundaries.
+  NiXxx::RegisterLoader static initialisers sit between a unit's functions at 16-byte slots (0x69EF60): not unit boundaries.
   Template copies the first object emits sit after that unit's run: TGAction's inline virtuals at 0x402770 place
   0x401450-0x40276F in ChangeRenderedSetAction. A template whose members retail keeps all out of line, unreferenced
   ones included, among one unit's code is an explicit instantiation in that unit: `template class
-  SortedArray<TGNetPlayer, int>;` in ChangeRenderedSetAction.cpp (0x401630-0x401DB2; user's ruling), the placement
+  TGSortedList<TGNetPlayer, int>;` in ChangeRenderedSetAction.cpp (0x401630-0x401DB2; user's ruling), the placement
   evidence stated in a comment at the line, the original file that held it unknown.
-- **A game unit's code follows its own quads and run; a NetImmerse unit's code precedes them.** A game unit usually
-  has the `<iostream>` quads, the NiMain run, the handler-table or global-object quad, then code and template copies,
-  then the locale-id pair at the end; but code can come first with the quad after it (TGOverlayController,
-  TGDimmerController), and some game units are laid out functions first: global quad, code, `<iostream>` quads, then
-  the run with the locale pair inside it (SayLineEvent, ViewScreenNode, TGModelManager, TGModelPropertyModule). A TG
-  unit opens with its `<iostream>` cluster (the ctype guard and its atexit, then eight ios/Winit initialisers), with
-  template COMDATs possibly between the guard and the eight; that marks unit boundaries (TGTimerList split from
-  TGEventQueue at 0x6DE4F0), and quads after one unit's code open the next (TGConditionHandler 0x701500,
-  TGScriptAction 0x6FF660). A game unit's run can end in its own global-object quad and code before the locale pair:
-  the module's DATA beside the stores owns the run, not the next `.cpp` (TGLocalizationModule 0x6CE440-0x6CEFB0). A
-  NetImmerse unit is laid out code, then its `<iostream>` run, then its registrations and inline copies: the run
-  belongs to the code before it; its `<iostream>` bytes sit beside that unit's `rtti` data, the registrations' stores
-  surround them, and the inline copies after it are called by the code before it (NiBezierPatch::UpdateWorldSets).
+- **A `NiPointer<T>` vector deleting destructor (`??_E`) with its `~NiPointer<T>` in a unit's tail places a header in
+  the unit's include order:** a unit that compiles an inline building or deleting an `NiTArray<NiPointer<T> >` emits
+  the pair, and it lands among the unit's `_$E` initialisers and header copies in the order the headers came in. Game
+  keeps NiPointer<NiImage>'s pair (0x407CD0, 0x407D40; LODModel.h's inline constructors build the glow images'
+  array) between NiCamera.h's copies and MetaVolume.h's pair (0x407D60, 0x407DD0), with `_$E` stubs before and
+  after: LODModel.h came in on Game's include path there. The pair proves the position, not the includer:
+  DamageableObject.h includes LODModel.h as a best guess at the host, with a comment at the include saying so, kept by
+  the user's ruling until the real includer is found ("An include that retail's COMDAT order proves"). Read an
+  unexplained `??_E`/`~NiPointer` pair in a unit's run as a missing include before annotating it to another unit.
+  *Evidence required:* retail's pair at that place in the unit's run; one worked example (Game) so far.
+- **A unit's run sits either before its code or after it; read which from the evidence, not from the layout.** Both
+  orders occur among game units: run first (SetClass, Episode, ModelHelpers' neighbours in the property units) and
+  code first, the run after the last function or before the last few (ScriptObject, SetObjectTable, TGNetPlayer, whose
+  Copy follows its run, TGModelProperty's WriteScript). A NetImmerse unit is laid out code, then its `<iostream>` run,
+  registrations and inline copies, often with its class's rtti quad just before its code (NiTextKeyExtraData 0x796BF0,
+  NiMaterialColorController 0x7ABFC0, NiRollController 0x7B3CB0). Where a region's units are code first, a run
+  annotated in the unit after it belongs to the unit before it, and the error runs on as a chain to an invented
+  stub-only unit at its end: VisibleDamage 0x4B2070 and DamageMesh 0x4B3510 (StaticsUnit4B3510); TGPlayerEvent
+  0x6BB8E0 and TGPlayerList 0x6BBC30; TGGameSpyEvent 0x6C1910 and TGSocket 0x6C25D0; TGModelPropertyInstance 0x6ED680
+  and TGModelPropertyList 0x6EE0D0; ImageUtils 0x459390 through BezierCurve 0x461120 (StreamInitUnit);
+  TGSystemWrapperClass 0x71BD20 and TGConfigMapping 0x71DCE0 (TGConfigUnit); TGModule 0x71E4E0. What decides it, in
+  order: data among a block's stores (TGPoint3's constants inside the 0x45EC70 run's stores; TGSystemWrapperClass's
+  handler object 0x99C6B0 inside 0x71BD20's), stores that interleave around one unit's `<iostream>` bytes (NiBezRotKey,
+  NiEulerRotKey, NiMorpherController, NiParticleSystemController, D3DMaterialState), the registered classes the unit's
+  code uses (ImageUtils' NiRender and NiImage, ModelHelpers' keyframe and visibility classes, NiEulerRotKey's float
+  keys, the particle controller's forces and colliders; DamageMesh uses no streamable class), then the retail
+  `.CRT$XCU` order below. A unit's include list padded with headers its code never uses is the mark of a run fitted
+  one unit off (TGPoint3 had 70 of them; DamageMesh, TGMatrix3, NiMtlColorController, NiRollController,
+  NiTextKeyExtraData): move the headers with the run, to the unit whose run registers them.
+- **Retail's `.CRT$XCU` table (0x8BB000-0x8D84D0, `_cinit`'s `_initterm`) lists each object's initialisers together,
+  in object order, and every object's list ends with its locale-id pair.** Cut the table at its locale pairs and each
+  segment is one unit's: a pair annotated in the unit after the segment's is a shift (eight chains ran one unit late,
+  MapWindow to TopWindow, STFileDialog to STNumericBar, STStylizedWindow to STToggle, PhaserBank to PhaserSystem,
+  TGEventModule to TGBroadcastHandler, TGAttrTable to PyEmbedModule, TGPhonemeSequence to TGSoundModule; the last pair
+  of each chain was left unannotated). One exception is systematic: a class-static or global-object quad defined in
+  the `.cpp` can be listed after the next object's run, and its `.bss` object and guard byte land among the next
+  object's stores, though its code sits in its own unit's text (GameSpy::classHandlers 0x69BF50 in
+  GameSpyServerList's segment and stores; TGModelPropertyModule 0x6E9530; DisplayModelExtraData 0x680FA0). So the
+  table proves ownership for locale pairs and registrations, and for a quad only together with its text.
+- **Some retail objects hold several classes' `.cpp` code:** one `.CRT$XCU` list closed by one locale-id pair, with
+  two classes' initialisers in it (their NiRTTIs, handler tables) or one class's code between the other's code and
+  the pair, is one object, written as one `.cpp` in retail's definition order: SparkParticleController.cpp
+  (with TexturedSparksController, 0x4D1C60-0x4D4120), TriShapeParticles.cpp (with TriShapeOrientedParticles),
+  Planet.cpp (with Sun), TGMouseEvent.cpp (with TGKeyboardEvent and TGGamepadEvent), TGPhonemeSequence.cpp (with
+  TGOverlayAction). Two locale pairs are two objects, whatever their classes: GameSpy and GameSpyServerList stay
+  apart, GameSpy::classHandlers' quad being the class-static exception above.
 - **An `<iostream>` quad is not always at the head of its unit's stub run:** it can sit inside the unit's code
   (STTopLevelMenu 0x53CDC0), trail it (STTargetMenuSubPane, STTiledIcon, STToggle) or come before it (STWarpButton,
   DamageDisplay). An `<iostream>` pair right after one unit's code and right before a registration run is usually the
@@ -149,7 +187,7 @@ describes.
 - **A quad/guard pair bounds a unit** (ShipClass.cpp spans three retail units by its pairs). A unit whose run sits
   apart from its code is two units (TGIconGroupRegistration at 0x747A60 was inside TGIconManager.cpp). A second run
   after a unit's code means the `.cpp` is two retail units (NiAVObject, NiBound, NiTriShapeData and NiTriStripsData,
-  split into `_Win32.cpp` halves; NiApplication, NiTextureManager, NiPropertyState and others not split yet). Gamebryo
+  split into `_Win32.cpp` halves; NiApplication, D3DTextureManager, NiPropertyState and others not split yet). Gamebryo
   1.2.2's `CoreLibs/NiMain/Win32/*_Win32.cpp` name the platform halves of split NetImmerse units (UpdateWorldData,
   CalculateNormals, Merge/Update). A run in the middle of a `.cpp`'s code is a unit boundary only when functions follow
   it before the next unit's own quads. Two COMDAT copies of one destructor don't prove two units: check that each unit
@@ -158,9 +196,13 @@ describes.
   unit's own, not the next unit's leading one (StartFiringEvent, 0x5B8440).
 - **Stub-only units.** A run with its own quads and no code beside either neighbour is a stub-only unit. A unit can be
   only its `<iostream>` bytes: a locale pair plus quads whose `.bss` is just the two `<iostream>` bytes, between two
-  units' blocks, is a stub-only unit even when code follows it directly (StaticsUnit4B3510). A stub-only NiMain unit is
+  units' blocks, is usually the unit before it (DamageMesh's 0x4B3510, BezierCurve's 0x461120). A stub-only NiMain unit is
   a 2,416-byte gap of an `<iostream>` quad, a locale pair and 70 stub pairs whose `<iostream>` bytes lie inside its own
-  stores (StaticsUnit6BBC30, StaticsUnit6EE0D0). An unowned statics-only run belongs to the unit whose NiMain.h
+  stores (StaticsUnit5BA010, after WeaponPayload's run, whose nextID follows its stores). Functions that sit between two
+  runs, each run closed by its own locale-id pair in `.CRT$XCU`, are an object of their own with the run after them:
+  a unit keeps its functions together on one side of its run (the compiler emits them together, under /YX before the
+  header initialisers, the locale pair inside the run as in retail), so SetObjectTypeList's four functions at 0x40BF40,
+  after SetObjectTable's run and before 0x40C020's, are SetObjectTypeList.cpp with that run. An unowned statics-only run belongs to the unit whose NiMain.h
   include places it whole (OBBRoot); a stub that fits only with one more include is evidence for that include
   (TGFuzzyTriShape's NiNode.h).
 - **A class's vtable places its constructor:** the vtable sits in the `.rdata` of the first unit that emits it; one

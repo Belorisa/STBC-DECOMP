@@ -15,6 +15,13 @@
 	tests the target against NiTextureProperty's NiRTTI. The NiRTTI is
 	0x9A00D0, named "NiFlipController".
 
+	Names: AttachImage, GetImage, SetSecsPerFrame, GetController,
+	RegisterLoader and CreateFromStream are DamageTool.exe's (its
+	NiFlipController, 0x47E470 and the bodies sibling.py pairs with
+	retail's); the static GetController of the other NetImmerse controllers
+	takes the same name, as DamageTool's NiSkinController (0x45C590) and
+	NiTriShapeSkinController do.
+
 ===============================================================================
 */
 
@@ -25,30 +32,30 @@
 #include "NiTextureProperty.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiFlipControllerLoadRecord
-
-The link IDs of the images, read by LoadBinary (0x794030) and resolved by
-LinkObject (0x794170). The class name is invented.
-
-Evidence: the creation function (0x793F20) allocates 0x28 bytes: the
-controller record, then an array at 0x10 (vtable 0x89824C) of the default
-sizes. That vtable is the array's own; the element type is taken as the
-pointer type the IDs stand for, as NiNodeLoadRecord's are.
-================
-*/
-// FUNCTION: STBC 0x793FF0 ??_GNiFlipControllerLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x794010 ??1NiFlipControllerLoadRecord@@UAE@XZ
-class NiFlipControllerLoadRecord : public NiTimeControllerLoadRecord {
-public:
-	NiTArray<NiImage *>		imageLinkIDs;
-};
-
 // FUNCTION: STBC 0x00794680 ??_GNiFlipController@@UAEPAXI@Z @netimmerse/NiFlipController
 // FUNCTION: STBC 0x7946A0 ??1NiFlipController@@UAE@XZ
 class NiFlipController : public NiTimeController {
 public:
+	/*
+	================
+	NiFlipController::LinkRecord
+
+	The link IDs of the images, read by LoadBinary (0x794030) and resolved by
+	LinkObject (0x794170). The class name is DamageTool.exe's.
+
+	Evidence: the creation function (0x793F20) allocates 0x28 bytes: the
+	controller record, then an array at 0x10 (vtable 0x89824C) of the default
+	sizes. That vtable is the array's own; the element type is taken as the
+	pointer type the IDs stand for, as NiNode::LinkRecord's are.
+	================
+	*/
+	// FUNCTION: STBC 0x793FF0 ??_GLinkRecord@NiFlipController@@UAEPAXI@Z
+	// FUNCTION: STBC 0x794010 ??1LinkRecord@NiFlipController@@UAE@XZ
+	class LinkRecord : public NiTimeController::LinkRecord {
+	public:
+		NiTArray<NiImage *>		imageLinkIDs;
+	};
+
 	// FUNCTION: STBC 0x794670 ?GetRTTI@NiFlipController@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -63,40 +70,44 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 
 	virtual void			Update( float time );
-	// FUNCTION: STBC 0x794780 ?TargetIsRequiredType@NiFlipController@@UBE_NXZ
+protected:
+	// FUNCTION: STBC 0x794780 ?TargetIsRequiredType@NiFlipController@@MBE_NXZ
 	virtual bool			TargetIsRequiredType() const {
 								return NiIsKindOf( NiTextureProperty, target );
 							}
+public:
 
 							NiFlipController();
 
-	// puts an image at an index, growing the list (name invented)
-	void					SetImage( NiImage *image, unsigned int index );
+	// puts an image at an index, growing the list
+	void					AttachImage( NiImage *image, unsigned int index );
 	// takes the image at index out of the list
 	NiPointer<NiImage>		DetachImage( unsigned int index );
 
 	NiImage *				GetImageAt( unsigned int index );
 	unsigned int			GetImageCount() const { return images.GetSize(); }
 
-	// the image at the current index (name invented; not inlined, for the
-	// smart pointer temporary's unwind state)
-	// FUNCTION: STBC 0x794740 ?GetCurrentImage@NiFlipController@@QBEPAVNiImage@@XZ
-	NiImage *				GetCurrentImage() const { return images.GetAt( currentIndex ); }
+	// the image at the current index (not inlined, for the smart pointer
+	// temporary's unwind state)
+	// FUNCTION: STBC 0x794740 ?GetImage@NiFlipController@@QBEPAVNiImage@@XZ
+	NiImage *				GetImage() const { return images.GetAt( currentIndex ); }
 
+protected:
 	// the duration and the high key time follow the image count and rate
-	// (names invented)
+	// (GetSecondsPerFrame's name is invented: DamageTool.exe inlines it)
 	void					UpdateDuration();
+public:
 	void					SetStartTime( float startTime_ );
 	float					GetStartTime() const { return startTime; }
-	void					SetSecondsPerFrame( float secondsPerFrame_ );
+	void					SetSecsPerFrame( float secondsPerFrame_ );
 	float					GetSecondsPerFrame() const { return secondsPerFrame; }
 
-	// the first NiFlipController of the target's list (name invented)
-	static NiFlipController *	FindController( NiObjectNET *target );
+	// the first NiFlipController of the target's list
+	static NiFlipController *	GetController( NiObjectNET *target );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

@@ -50,21 +50,21 @@ struct NiPaletteEntry {
 	unsigned char			alpha;
 };
 
-/*
-================
-NiRawImageDataLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a vtable
-of its own (0x898D74). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x7E03D0 ??_GNiRawImageDataLoadRecord@@UAEPAXI@Z
-class NiRawImageDataLoadRecord : public NiObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x7E0900 ??_GNiRawImageData@@UAEPAXI@Z
 class NiRawImageData : public NiObject {
 public:
+	/*
+	================
+	NiRawImageData::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a vtable
+	of its own (0x898D74). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x7E03D0 ??_GLinkRecord@NiRawImageData@@UAEPAXI@Z
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x7E08F0 ?GetRTTI@NiRawImageData@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -94,53 +94,58 @@ public:
 
 	// reallocates the image for a format and size, keeping it when they do
 	// not change; false when an allocation fails
-	bool					Create( Format format_, unsigned int width_, unsigned int height_ );
+	bool					Reset( Format format_, unsigned int width_, unsigned int height_ );
 
 	// a copy of another image's format, size, palette and pixels
-	bool					Copy( NiRawImageData *source );
+	bool					Copy( const NiRawImageData *source );
 
 	// resizes the pixels to a size that fits the buffer; false when it
 	// does not
-	bool					Unknown7DE640( unsigned int width_, unsigned int height_ );
+	bool					Downsize( unsigned int width_, unsigned int height_ );
 
 	// a copy of another image at a new size, each pixel the nearest to its
-	// place in the source (name invented)
-	bool					Unknown7DE760( NiRawImageData *source, unsigned int newWidth, unsigned int newHeight );
+	// place in the source
+	bool					Resize( const NiRawImageData *source, unsigned int newWidth, unsigned int newHeight );
 
 	// reduces the pixels of another image into these
-	bool					Unknown7DE990( NiRawImageData *source );
+	bool					Halve( const NiRawImageData *source );
 
 	// a new RGBA image from two of one size: the color of the first and
 	// the first channel of the second as alpha; NULL when they differ or
-	// either is missing (name invented)
-	static NiRawImageData *	Unknown7DECF0( NiRawImageData *color, NiRawImageData *alpha );
+	// either is missing
+	static NiRawImageData *	MergeColorAndAlpha( const NiRawImageData *color, const NiRawImageData *alpha );
 
 	// takes over another image's format, size and pixels; the other image
 	// keeps no buffers
-	void					Unknown7DEEA0( NiRawImageData *source );
+	void					KidnapDataFrom( NiRawImageData *source );
 
 	// copies the pixels, converted to a pixel format, into locked surface
 	// memory of a pitch
-	bool					Unknown7DEEE0( const NiPixelDesc &format, unsigned int pitch, unsigned char *bits );
+	bool					ConvertToFormattedData( const NiPixelDesc &format, unsigned int pitch, unsigned char *bits );
 	// takes the pixels of locked surface memory of a pixel format, pitch
-	// and size (NiDDBufferImage::Unknown7C7160 reads a frame buffer with it)
-	bool					Unknown7DF9A0( const NiPixelDesc &format, unsigned int pitch, unsigned int width, unsigned int height,
+	// and size (NiDDBufferImage::CopyBufferToRawData reads a frame buffer with it)
+	bool					ConvertFromFormattedData( const NiPixelDesc &format, unsigned int pitch, unsigned int width, unsigned int height,
 										   const unsigned char *bits );
 
 	// an RGBA copy of another image, the alpha of each pixel keyAlpha when
-	// its color lies within the ranges given, else alpha (name invented)
-	bool					Unknown7DFE40( NiRawImageData *source, unsigned char redMin, unsigned char redMax,
+	// its color lies within the ranges given, else alpha (DamageTool.exe's
+	// name)
+	bool					ConvertColorkeyToAlpha( const NiRawImageData *source, unsigned char redMin, unsigned char redMax,
 										   unsigned char greenMin, unsigned char greenMax, unsigned char blueMin,
 										   unsigned char blueMax, unsigned char keyAlpha, unsigned char alpha );
 
 	// copies another image from a column and row on into this one's top
 	// left corner, converting the format; alpha (0 to 1) fills an RGBA
 	// image from an RGB or palettized one
-	bool					Unknown7DFFF0( NiRawImageData *source, unsigned int x, unsigned int y, float alpha );
+	bool					Blt( const NiRawImageData *source, unsigned int x, unsigned int y, float alpha );
 
+	// the pixels (Gamebryo lineage: NiPixelData's const and non-const GetPixels)
+	const unsigned char *	GetPixels() const { return data; }
 	unsigned char *			GetPixels() { return data; }
 	// the pixel at a column and row; NiFrameRate's digit textures call the
 	// out-of-line copy 0x7BC990 (DamageTool.exe's symbol: operator())
+	// (the const overload as Gamebryo's NiPixelData::operator() has it)
+	const unsigned char *	operator()( unsigned int x, unsigned int y ) const { return data + x * pixelStride + y * rowStride; }
 	// FUNCTION: STBC 0x7BC990 ??RNiRawImageData@@QAEPAEII@Z @netimmerse/NiFrameRate
 	// PARKED: no out-of-line copy until NiFrameRate::SetupProperties stops inlining it (inline budget wall there)
 	unsigned char *			operator()( unsigned int x, unsigned int y ) { return data + x * pixelStride + y * rowStride; }
@@ -155,8 +160,8 @@ public:
 	static char *			GetViewerString( const char *prefix, Format format_ );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
@@ -166,15 +171,18 @@ public:
 	static const NiPixelDesc	RGBA_DESC;
 
 protected:
+	// empty: an image is shared by its clones (DamageTool.exe's name; 0x7E0310)
+	void					CopyMembers( NiRawImageData *dest );
+
 	// the image file readers fill the image in place
-	friend bool				NiReadBMPFile( NiFile &file, NiRawImageData *image );
-	friend bool				NiReadSGIFile( NiFile &file, NiRawImageData *image );
+	friend bool				NiReadBMP( NiFile &file, NiRawImageData *image );
+	friend bool				NiReadSGI( NiFile &file, NiRawImageData *image );
 	friend bool				NiReadTGA( NiFile &file, NiRawImageData *image );
 
 	// the pixel buffer of a size in bytes, and its release (defined in
 	// another unit, 0x8221F0 and 0x822210)
-	void					AllocateData( unsigned int size );
-	void					FreeData();
+	void					AllocateImage( unsigned int size );
+	void					FreeImage();
 
 	Format					format;
 	unsigned int			width;

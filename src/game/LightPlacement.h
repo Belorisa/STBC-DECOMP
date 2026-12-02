@@ -30,7 +30,7 @@ class TGObject;
 class TGEventHandlerTable;
 
 // GetObjType's value for a LightPlacement (the type Cast checks, 0x49A150).
-#define LIGHTPLACEMENT_TYPE		0x80E1
+#define CT_LIGHT_PLACEMENT		0x80E1
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // The kinds of light GetLightType tells apart (invented names).
@@ -54,8 +54,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -69,8 +69,8 @@ public:
 	virtual void	Update( float time );
 
 	// PlacementObject
-	virtual bool	VirtualSlot68( FILE *file, char *setName );
-	virtual bool	VirtualSlot69( FILE *file );
+	virtual bool	WriteScriptCreate( FILE *file, char *setName );
+	virtual bool	WriteScriptProperties( FILE *file );
 
 	static LightPlacement *	Cast( TGObject * );
 	void	ConfigAmbientLight( float, float, float, float );
@@ -97,7 +97,7 @@ LightPlacement::GetObjType
 */
 // FUNCTION: STBC 0x00440fe0
 inline int LightPlacement::GetObjType( void ) {
-	return LIGHTPLACEMENT_TYPE;
+	return CT_LIGHT_PLACEMENT;
 }
 
 /*
@@ -107,7 +107,7 @@ LightPlacement::IsTypeOf
 */
 // FUNCTION: STBC 0x00440ff0
 inline bool LightPlacement::IsTypeOf( int type ) {
-	if ( type == LIGHTPLACEMENT_TYPE ) {
+	if ( type == CT_LIGHT_PLACEMENT ) {
 		return true;
 	}
 	return PlacementObject::IsTypeOf( type );

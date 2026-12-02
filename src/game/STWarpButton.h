@@ -35,7 +35,7 @@ class WarpSequence;
 class TGStream;
 
 // GetObjType's value for an STWarpButton.
-#define STWARPBUTTON_TYPE			0x80FD
+#define CT_ST_WARP_BUTTON			0x80FD
 
 // The event the button sends itself (invented name; the SWIG constant is not
 // known). It also listens for ET_EXITED_WARP (ShipClass.h).
@@ -59,10 +59,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0053e710 ?GetObjType@STWarpButton@@UAEHXZ
-	virtual int		GetObjType( void ) { return STWARPBUTTON_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_WARP_BUTTON; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x0053e790 ?GetClassName@STWarpButton@@UAEPADXZ
@@ -117,7 +117,7 @@ protected:
 	char *			placementName;			// 0x124 a copy, or NULL
 	bool			useLargeLoadingScreen;				// 0x128
 	long			destinationButtonID;				// 0x12C an ID
-	WarpSequence *	warpSequence;			// 0x130 the warp HandleWarpEvent started (invented name); an ID between ReadFromStream and PostFixUp
+	WarpSequence *	warpSequence;			// 0x130 the warp HandleWarpEvent started (invented name); an ID between UnSerialize and PostFixUp
 	TGObject *		courseMenu;				// 0x134 the same
 	TGObject *		ship;					// 0x138 the same
 	float			warpTime;				// 0x13C
@@ -140,7 +140,7 @@ STWarpButton::IsTypeOf
 */
 // FUNCTION: STBC 0x0053e720
 inline bool STWarpButton::IsTypeOf( int type ) {
-	if ( type == STWARPBUTTON_TYPE ) {
+	if ( type == CT_ST_WARP_BUTTON ) {
 		return true;
 	}
 	return STButton::IsTypeOf( type );

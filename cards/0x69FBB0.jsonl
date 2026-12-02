@@ -2,3 +2,4 @@
 {"date": "2026-11-18", "kind": "try", "lane": "control-flow3", "by": "opus", "from": 48.4, "to": 73.0, "how": "SortedArray::Delete(KEY) with its items test (if ( items )) and DeletePlayerFromGroup as players.Delete: call set now agrees (DeleteAt out of line as retail), 48.4 -> 73.0; the rest is registers", "wall": "register"}
 {"date": "2026-11-18", "kind": "score", "lane": "control-flow3", "commit": "15bb4890aa", "from": 48.4, "to": 73.0, "status": "DIFF"}
 {"date": "2026-11-18", "kind": "score", "lane": "sortedarray", "commit": "fe927f871a", "from": 73.0, "to": 100.0, "status": "MATCH"}
+{"date": "2026-11-24", "kind": "try", "lane": "header-hypotheses", "by": "opus", "from": 100.0, "to": 100.0, "how": "header hypothesis S2 (SortedArray.h, lane header-hypotheses): Get nested inside if ( items != NULL ) as Remove/Delete(KEY): this match is lost (with 9 others in 8 units); the early return is solid, reverted", "wall": "control-flow", "group": "hdr-sortedarray-get"}

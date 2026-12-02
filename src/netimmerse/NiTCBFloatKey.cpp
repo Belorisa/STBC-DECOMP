@@ -13,8 +13,8 @@
 #include "NiTextKeyExtraData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0079bcd0 _$E245
-// FUNCTION: STBC 0x0079bcf0 _$E244
+// FUNCTION: STBC 0x0079bcd0 _$E143
+// FUNCTION: STBC 0x0079bcf0 _$E142
 // FUNCTION: STBC 0x0079bd00 _$E17
 // FUNCTION: STBC 0x0079bd10 _$E14
 // FUNCTION: STBC 0x0079bd20 _$E16
@@ -32,11 +32,11 @@
 
 /*
 ================
-NiTCBFloatKey::Register
+NiTCBFloatKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x79B920
-int NiTCBFloatKey::Register() {
+int NiTCBFloatKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;

@@ -27,10 +27,10 @@
 // FUNCTION: STBC 0x006d0900 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006d0910 _$E75
-// FUNCTION: STBC 0x006d0920 _$E74
-// FUNCTION: STBC 0x006d0930 _$E79
-// FUNCTION: STBC 0x006d0940 _$E78
+// FUNCTION: STBC 0x006d0910 _$E82
+// FUNCTION: STBC 0x006d0920 _$E81
+// FUNCTION: STBC 0x006d0930 _$E86
+// FUNCTION: STBC 0x006d0940 _$E85
 // FUNCTION: STBC 0x006d0950 _$E90
 // FUNCTION: STBC 0x006d0960 _$E89
 // FUNCTION: STBC 0x006d0970 _$E94
@@ -39,14 +39,14 @@
 // FUNCTION: STBC 0x006d09a0 _$E97
 // FUNCTION: STBC 0x006d09b0 _$E102
 // FUNCTION: STBC 0x006d09c0 _$E101
-// FUNCTION: STBC 0x006d09d0 _$E226
-// FUNCTION: STBC 0x006d09e0 _$E225
-// FUNCTION: STBC 0x006d09f0 _$E168
-// FUNCTION: STBC 0x006d0a00 _$E167
-// FUNCTION: STBC 0x006d0a10 _$E181
-// FUNCTION: STBC 0x006d0a20 _$E180
-// FUNCTION: STBC 0x006d0a30 _$E231
-// FUNCTION: STBC 0x006d0a40 _$E230
+// FUNCTION: STBC 0x006d09d0 _$E124
+// FUNCTION: STBC 0x006d09e0 _$E123
+// FUNCTION: STBC 0x006d09f0 _$E131
+// FUNCTION: STBC 0x006d0a00 _$E130
+// FUNCTION: STBC 0x006d0a10 _$E144
+// FUNCTION: STBC 0x006d0a20 _$E143
+// FUNCTION: STBC 0x006d0a30 _$E149
+// FUNCTION: STBC 0x006d0a40 _$E148
 // FUNCTION: STBC 0x006d0a50 _$E236
 // FUNCTION: STBC 0x006d0a60 _$E235
 // FUNCTION: STBC 0x006d0a70 _$E240
@@ -55,28 +55,28 @@
 // FUNCTION: STBC 0x006d0aa0 _$E243
 // FUNCTION: STBC 0x006d0ab0 _$E251
 // FUNCTION: STBC 0x006d0ac0 _$E250
-// FUNCTION: STBC 0x006d0ad0 _$E276
-// FUNCTION: STBC 0x006d0ae0 _$E275
-// FUNCTION: STBC 0x006d0af0 _$E280
-// FUNCTION: STBC 0x006d0b00 _$E279
-// FUNCTION: STBC 0x006d0b10 _$E126
-// FUNCTION: STBC 0x006d0b20 _$E125
+// FUNCTION: STBC 0x006d0ad0 _$E273
+// FUNCTION: STBC 0x006d0ae0 _$E272
+// FUNCTION: STBC 0x006d0af0 _$E277
+// FUNCTION: STBC 0x006d0b00 _$E276
+// FUNCTION: STBC 0x006d0b10 _$E154
+// FUNCTION: STBC 0x006d0b20 _$E153
 // FUNCTION: STBC 0x006d0b30 _$E262
 // FUNCTION: STBC 0x006d0b40 _$E261
-// FUNCTION: STBC 0x006d0b50 _$E269
-// FUNCTION: STBC 0x006d0b60 _$E268
-// FUNCTION: STBC 0x006d0b70 _$E292
-// FUNCTION: STBC 0x006d0b80 _$E291
+// FUNCTION: STBC 0x006d0b50 _$E266
+// FUNCTION: STBC 0x006d0b60 _$E265
+// FUNCTION: STBC 0x006d0b70 _$E289
+// FUNCTION: STBC 0x006d0b80 _$E288
 // FUNCTION: STBC 0x006d0b90 _$E296
 // FUNCTION: STBC 0x006d0ba0 _$E295
 // FUNCTION: STBC 0x006d0bb0 _$E336
 // FUNCTION: STBC 0x006d0bc0 _$E335
 // FUNCTION: STBC 0x006d0bd0 _$E342
 // FUNCTION: STBC 0x006d0be0 _$E341
-// FUNCTION: STBC 0x006d0bf0 _$E284
-// FUNCTION: STBC 0x006d0c00 _$E283
-// FUNCTION: STBC 0x006d0c10 _$E288
-// FUNCTION: STBC 0x006d0c20 _$E287
+// FUNCTION: STBC 0x006d0bf0 _$E281
+// FUNCTION: STBC 0x006d0c00 _$E280
+// FUNCTION: STBC 0x006d0c10 _$E285
+// FUNCTION: STBC 0x006d0c20 _$E284
 // FUNCTION: STBC 0x006d0c30 _$E300
 // FUNCTION: STBC 0x006d0c40 _$E299
 // FUNCTION: STBC 0x006d0c50 _$E304
@@ -93,12 +93,12 @@
 // FUNCTION: STBC 0x006d0d00 _$E323
 // FUNCTION: STBC 0x006d0d10 _$E328
 // FUNCTION: STBC 0x006d0d20 _$E327
-// FUNCTION: STBC 0x006d0d30 _$E131
-// FUNCTION: STBC 0x006d0d40 _$E130
+// FUNCTION: STBC 0x006d0d30 _$E159
+// FUNCTION: STBC 0x006d0d40 _$E158
 // FUNCTION: STBC 0x006d0d50 _$E332
 // FUNCTION: STBC 0x006d0d60 _$E331
-// FUNCTION: STBC 0x006d0d70 _$E136
-// FUNCTION: STBC 0x006d0d80 _$E135
+// FUNCTION: STBC 0x006d0d70 _$E164
+// FUNCTION: STBC 0x006d0d80 _$E163
 // FUNCTION: STBC 0x006d0d90 _$E346
 // FUNCTION: STBC 0x006d0da0 _$E345
 // FUNCTION: STBC 0x006d0db0 _$E350
@@ -107,42 +107,42 @@
 // FUNCTION: STBC 0x006d0de0 _$E353
 // FUNCTION: STBC 0x006d0df0 _$E358
 // FUNCTION: STBC 0x006d0e00 _$E357
-// FUNCTION: STBC 0x006d0e10 _$E145
-// FUNCTION: STBC 0x006d0e20 _$E144
+// FUNCTION: STBC 0x006d0e10 _$E173
+// FUNCTION: STBC 0x006d0e20 _$E172
 // FUNCTION: STBC 0x006d0e30 _$E362
 // FUNCTION: STBC 0x006d0e40 _$E361
 // FUNCTION: STBC 0x006d0e50 _$E366
 // FUNCTION: STBC 0x006d0e60 _$E365
 // FUNCTION: STBC 0x006d0e70 _$E370
 // FUNCTION: STBC 0x006d0e80 _$E369
-// FUNCTION: STBC 0x006d0e90 _$E151
-// FUNCTION: STBC 0x006d0ea0 _$E150
-// FUNCTION: STBC 0x006d0eb0 _$E156
-// FUNCTION: STBC 0x006d0ec0 _$E155
-// FUNCTION: STBC 0x006d0ed0 _$E186
-// FUNCTION: STBC 0x006d0ee0 _$E185
+// FUNCTION: STBC 0x006d0e90 _$E179
+// FUNCTION: STBC 0x006d0ea0 _$E178
+// FUNCTION: STBC 0x006d0eb0 _$E184
+// FUNCTION: STBC 0x006d0ec0 _$E183
+// FUNCTION: STBC 0x006d0ed0 _$E194
+// FUNCTION: STBC 0x006d0ee0 _$E193
 // FUNCTION: STBC 0x006d0ef0 _$E374
 // FUNCTION: STBC 0x006d0f00 _$E373
-// FUNCTION: STBC 0x006d0f10 _$E191
-// FUNCTION: STBC 0x006d0f20 _$E190
+// FUNCTION: STBC 0x006d0f10 _$E199
+// FUNCTION: STBC 0x006d0f20 _$E198
 // FUNCTION: STBC 0x006d0f30 _$E378
 // FUNCTION: STBC 0x006d0f40 _$E377
 // FUNCTION: STBC 0x006d0f50 _$E382
 // FUNCTION: STBC 0x006d0f60 _$E381
-// FUNCTION: STBC 0x006d0f70 _$E196
-// FUNCTION: STBC 0x006d0f80 _$E195
+// FUNCTION: STBC 0x006d0f70 _$E204
+// FUNCTION: STBC 0x006d0f80 _$E203
 // FUNCTION: STBC 0x006d0f90 _$E386
 // FUNCTION: STBC 0x006d0fa0 _$E385
-// FUNCTION: STBC 0x006d0fb0 _$E161
-// FUNCTION: STBC 0x006d0fc0 _$E160
+// FUNCTION: STBC 0x006d0fb0 _$E189
+// FUNCTION: STBC 0x006d0fc0 _$E188
 // FUNCTION: STBC 0x006d0fd0 _$E390
 // FUNCTION: STBC 0x006d0fe0 _$E389
 // FUNCTION: STBC 0x006d0ff0 _$E394
 // FUNCTION: STBC 0x006d1000 _$E393
-// FUNCTION: STBC 0x006d1010 _$E201
-// FUNCTION: STBC 0x006d1020 _$E200
-// FUNCTION: STBC 0x006d1030 _$E206
-// FUNCTION: STBC 0x006d1040 _$E205
+// FUNCTION: STBC 0x006d1010 _$E209
+// FUNCTION: STBC 0x006d1020 _$E208
+// FUNCTION: STBC 0x006d1030 _$E214
+// FUNCTION: STBC 0x006d1040 _$E213
 // FUNCTION: STBC 0x006d1050 _$E398
 // FUNCTION: STBC 0x006d1060 _$E397
 // FUNCTION: STBC 0x006d1070 _$E402
@@ -159,14 +159,18 @@
 // FUNCTION: STBC 0x006d1120 _$E421
 // FUNCTION: STBC 0x006d1130 _$E426
 // FUNCTION: STBC 0x006d1140 _$E425
-// FUNCTION: STBC 0x006d1150 _$E211
-// FUNCTION: STBC 0x006d1160 _$E210
+// FUNCTION: STBC 0x006d1150 _$E219
+// FUNCTION: STBC 0x006d1160 _$E218
 // FUNCTION: STBC 0x006d1170 _$E430
 // FUNCTION: STBC 0x006d1180 _$E429
-// FUNCTION: STBC 0x006d1190 _$E216
-// FUNCTION: STBC 0x006d11a0 _$E215
-// FUNCTION: STBC 0x006d11b0 _$E221
-// FUNCTION: STBC 0x006d11c0 _$E220
+// FUNCTION: STBC 0x006d1190 _$E224
+// FUNCTION: STBC 0x006d11a0 _$E223
+// FUNCTION: STBC 0x006d11b0 _$E229
+// FUNCTION: STBC 0x006d11c0 _$E228
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x006d1f90 _$E439
+// FUNCTION: STBC 0x006d1fb0 _$E438
 
 /*
 ================
@@ -210,8 +214,8 @@ TGLocalizationDatabase::~TGLocalizationDatabase( void ) {
 	if ( entries != NULL ) {
 		delete[] entries;
 	}
-	if ( unknown18 != NULL ) {
-		delete unknown18;
+	if ( fileNameBlock != NULL ) {
+		delete fileNameBlock;
 	}
 }
 
@@ -324,8 +328,8 @@ bool TGLocalizationDatabase::ReadHeader( FILE *file, char *fileName ) {
 	strcpy( name, fileName );
 	int magic;
 	if ( fread( &magic, 1, 4, file ) == 4 && magic == 0x1701 &&
-			fread( &unknown08, 4, 1, file ) == 1 && unknown08 == 1 &&
-			fread( &unknown0C, 4, 1, file ) == 1 && unknown0C == 0 &&
+			fread( &majorVersion, 4, 1, file ) == 1 && majorVersion == 1 &&
+			fread( &minorVersion, 4, 1, file ) == 1 && minorVersion == 0 &&
 			fread( &entryCount, 4, 1, file ) == 1 && entryCount != 0 ) {
 		return true;
 	}
@@ -371,8 +375,8 @@ bool TGLocalizationDatabase::ReadBlocks( FILE *file, char *fileName, int **table
 	if ( fread( &fileNameSize, 4, 1, file ) != 1 ) {
 		return FailLoad( file, fileName, table, keys, texts );
 	}
-	unknown18 = new char[fileNameSize];
-	if ( fread( unknown18, fileNameSize, 1, file ) != 1 ) {
+	fileNameBlock = new char[fileNameSize];
+	if ( fread( fileNameBlock, fileNameSize, 1, file ) != 1 ) {
 		return FailLoad( file, fileName, table, keys, texts );
 	}
 	return true;
@@ -416,15 +420,15 @@ place. Fails on two keys of one hash.
 // DRAFT: register: retail keeps table in ebx and the entry offset in edi (ours swaps them) and advances table after the body, where ours folds the step into the first load
 bool TGLocalizationDatabase::BuildEntries( FILE *file, char *fileName, int *table, char *keys, unsigned short *texts ) {
 	entries[0].keyHash = TGHashString( keys + table[0] );
-	entries[0].text.Unknown6F4CE0( texts + table[1] );
-	entries[0].fileName = unknown18 + table[2];
+	entries[0].text.AssignW( texts + table[1] );
+	entries[0].fileName = fileNameBlock + table[2];
 	for ( unsigned int i = 1; i < (unsigned int)entryCount; i++ ) {
 		table += 3;
 		unsigned int lastHash = entries[i - 1].keyHash;
 		if ( (unsigned int)TGHashString( keys + table[0] ) > lastHash ) {
 			entries[i].keyHash = TGHashString( keys + table[0] );
-			entries[i].text.Unknown6F4CE0( texts + table[1] );
-			entries[i].fileName = unknown18 + table[2];
+			entries[i].text.AssignW( texts + table[1] );
+			entries[i].fileName = fileNameBlock + table[2];
 		} else {
 			unsigned int index = FindInsertIndex( TGHashString( keys + table[0] ), i );
 			unsigned int foundHash = entries[index].keyHash;
@@ -433,8 +437,8 @@ bool TGLocalizationDatabase::BuildEntries( FILE *file, char *fileName, int *tabl
 			}
 			memmove( &entries[index + 1], &entries[index], ( i - index ) * sizeof( TGLocalizedString ) );
 			entries[index].keyHash = TGHashString( keys + table[0] );
-			entries[index].text.Unknown6F4CE0( texts + table[1] );
-			entries[index].fileName = unknown18 + table[2];
+			entries[index].text.AssignW( texts + table[1] );
+			entries[index].fileName = fileNameBlock + table[2];
 		}
 	}
 	return true;
@@ -543,7 +547,7 @@ TGLocDBWrapperSerialize
 // FUNCTION: STBC 0x006d1ef0
 bool TGLocDBWrapperSerialize( PyObject *instance, PyObject **state ) {
 	TGLocalizationDatabase *database = NULL;
-	PyEmbed::Unknown6F98E0( instance, (void **)&database, "TGLocalizationDatabase" );
+	PyEmbed::GetTypedObjectPointer( instance, (void **)&database, "TGLocalizationDatabase" );
 	if ( database == NULL ) {
 		return false;
 	}

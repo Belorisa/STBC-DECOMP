@@ -19,7 +19,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type WarpEngineProperty::Cast (0x6993E0) checks.
-#define WARPENGINEPROPERTY_TYPE		0x813B
+#define CT_WARP_ENGINE_PROPERTY		0x813B
 
 // FUNCTION: STBC 0x00699600 ??_GWarpEngineProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -30,7 +30,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00699480 ?GetObjType@WarpEngineProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return WARPENGINEPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_WARP_ENGINE_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x006994d0 ?GetClassName@WarpEngineProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "WarpEngineProperty"; }
@@ -42,7 +42,7 @@ public:
 	// TGModelProperty
 	virtual void	WriteScript( TGStream *stream );
 	virtual void	WriteInit( TGStream *stream, char *variableName );
-	virtual void	VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent );
+	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
 
 	static WarpEngineProperty *	Cast( TGModelProperty * );
@@ -56,7 +56,7 @@ WarpEngineProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x00699490
 inline bool WarpEngineProperty::IsTypeOf( int type ) {
-	if ( type == WARPENGINEPROPERTY_TYPE ) {
+	if ( type == CT_WARP_ENGINE_PROPERTY ) {
 		return true;
 	}
 	return PoweredSubsystemProperty::IsTypeOf( type );

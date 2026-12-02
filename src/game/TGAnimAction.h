@@ -30,7 +30,7 @@
 #include "NiPointer.h"
 
 // GetObjType's value for a TGAnimAction.
-#define TGANIMACTION_TYPE		0x709
+#define CT_TG_ANIM_ACTION		0x709
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x006fd3a0 ??_GTGAnimAction@@UAEPAXI@Z @game/TGActionModule
@@ -44,10 +44,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006fd320 ?GetObjType@TGAnimAction@@UAEHXZ @game/TGActionModule
-	virtual int		GetObjType( void ) { return TGANIMACTION_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_ANIM_ACTION; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x006fd370 ?GetClassName@TGAnimAction@@UAEPADXZ @game/TGActionModule
@@ -95,7 +95,7 @@ TGAnimAction::IsTypeOf
 */
 // FUNCTION: STBC 0x006fd330 ?IsTypeOf@TGAnimAction@@UAE_NH@Z @game/TGActionModule
 inline bool TGAnimAction::IsTypeOf( int type ) {
-	if ( type == TGANIMACTION_TYPE ) {
+	if ( type == CT_TG_ANIM_ACTION ) {
 		return true;
 	}
 	return TGTimedAction::IsTypeOf( type );

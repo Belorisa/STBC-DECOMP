@@ -27,7 +27,7 @@
 #include "TGAction.h"
 
 // GetObjType's value for a ChangeRenderedSetAction.
-#define CHANGERENDEREDSETACTION_TYPE	0x80FB
+#define CT_CHANGE_RENDERED_SET_ACTION	0x80FB
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class SetClass;
@@ -40,8 +40,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );

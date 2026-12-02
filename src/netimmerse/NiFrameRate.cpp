@@ -12,24 +12,24 @@
 #include "NiRawImageData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007bc8c0 _$E30
+// FUNCTION: STBC 0x007bc8c0 _$E37
 // FUNCTION: STBC 0x007bc8d0 _$E45
 // FUNCTION: STBC 0x007bc8e0 _$E49
 // FUNCTION: STBC 0x007bc8f0 _$E53
 // FUNCTION: STBC 0x007bc900 _$E57
-// FUNCTION: STBC 0x007bc910 _$E81
-// FUNCTION: STBC 0x007bc940 _$E111
-// FUNCTION: STBC 0x007bc950 _$E166
-// FUNCTION: STBC 0x007bc960 _$E181
-// FUNCTION: STBC 0x007bc970 _$E34
-// FUNCTION: STBC 0x007bc980 _$E123
-// FUNCTION: STBC 0x007bc9b0 _$E136
-// FUNCTION: STBC 0x007bc9c0 _$E186
+// FUNCTION: STBC 0x007bc910 _$E109
+// FUNCTION: STBC 0x007bc940 _$E139
+// FUNCTION: STBC 0x007bc950 _$E174
+// FUNCTION: STBC 0x007bc960 _$E79
+// FUNCTION: STBC 0x007bc970 _$E41
+// FUNCTION: STBC 0x007bc980 _$E86
+// FUNCTION: STBC 0x007bc9b0 _$E99
+// FUNCTION: STBC 0x007bc9c0 _$E104
 // FUNCTION: STBC 0x007bc9d0 _$E191
 // FUNCTION: STBC 0x007bc9e0 _$E195
 // FUNCTION: STBC 0x007bc9f0 _$E199
 // FUNCTION: STBC 0x007bca00 _$E206
-// FUNCTION: STBC 0x007bcf40 _$E156
+// FUNCTION: STBC 0x007bcf40 _$E164
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
 // FUNCTION: STBC 0x007bc920 _$E219
@@ -186,7 +186,7 @@ Hands the polygons to the camera, when Init built them.
 void NiFrameRate::AddToCamera( NiCamera *camera ) {
 	if ( display ) {
 		for ( int i = 0; i < DIGITS; i++ ) {
-			camera->AttachScreenPolygon( polygons[i] );
+			camera->AttachScreenPoly( polygons[i] );
 		}
 	}
 }
@@ -200,7 +200,7 @@ NiFrameRate::RemoveFromCamera
 void NiFrameRate::RemoveFromCamera( NiCamera *camera ) {
 	if ( display ) {
 		for ( int i = 0; i < DIGITS; i++ ) {
-			camera->DetachScreenPolygon( polygons[i] );
+			camera->DetachScreenPoly( polygons[i] );
 		}
 	}
 }
@@ -214,7 +214,6 @@ polygon is the leftmost.
 ================
 */
 // FUNCTION: STBC 0x7BBB40
-// PARKED: schedule only: in the last digit's first corner retail loads x into ecx before the y store and stores z after x; this build the reverse
 void NiFrameRate::SetScreenPolyCoords() {
 	float x = left;
 
@@ -222,13 +221,13 @@ void NiFrameRate::SetScreenPolyCoords() {
 	vertices[2][1] = NiPoint3( x + digitWidth, top, 0.0f );
 	vertices[2][2] = NiPoint3( x + digitWidth, top + digitHeight, 0.0f );
 	vertices[2][3] = NiPoint3( x, top + digitHeight, 0.0f );
-	x += digitSpacing + digitWidth;
+	x = x + ( digitSpacing + digitWidth );
 
 	vertices[1][0] = NiPoint3( x, top, 0.0f );
 	vertices[1][1] = NiPoint3( x + digitWidth, top, 0.0f );
 	vertices[1][2] = NiPoint3( x + digitWidth, top + digitHeight, 0.0f );
 	vertices[1][3] = NiPoint3( x, top + digitHeight, 0.0f );
-	x += digitSpacing + digitWidth;
+	x = x + ( digitSpacing + digitWidth );
 
 	vertices[0][0] = NiPoint3( x, top, 0.0f );
 	vertices[0][1] = NiPoint3( x + digitWidth, top, 0.0f );
@@ -414,7 +413,6 @@ of the frame time either side of the average frame time.
 ================
 */
 // FUNCTION: STBC 0x7BC4C0
-// PARKED: schedule only: retail stores the divisor count * ( count - 1 ) for its fild before the numerator's subtraction, this build after it; a divisor local and its other spellings do not move it
 void NiFrameRate::GetStats( double &averageRate, double &rateDeviation, double &minRate, double &maxRate,
 							int *histogram_ ) {
 	rateDeviation = 0.0;
@@ -429,7 +427,10 @@ void NiFrameRate::GetStats( double &averageRate, double &rateDeviation, double &
 	double deviation = 0.0;
 	if ( count > 1 ) {
 		double averageTime = 1.0 / average;
-		double timeDeviation = sqrt( ( count * sumTimeSquared - sumTime * sumTime ) / ( count * ( count - 1 ) ) );
+		// MATCH-PENDING: R17, the two products are named in single-use locals only because their no-code float holds delay the subtraction a cycle each, which lets the divisor's store go first as in retail (c2trace --sched); Gamebryo 1.2.2 writes the difference in one expression and no copy of the locals shows in retail
+		double squares = count * sumTimeSquared;
+		double sums = sumTime * sumTime;
+		double timeDeviation = sqrt( ( squares - sums ) / ( count * ( count - 1 ) ) );
 		deviation = ( timeDeviation + timeDeviation ) / ( ( averageTime - timeDeviation ) * ( averageTime + timeDeviation ) );
 	}
 	averageRate = average;

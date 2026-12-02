@@ -60,8 +60,8 @@ public:
 	virtual			~TractorBeamPayload( void );
 
 	// WeaponPayload
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 
 	NiPoint3		start;					// 0x10 NiPoint3::ZERO at first
 	NiPoint3		direction;				// 0x1C NiPoint3::UNIT_Y at first
@@ -71,7 +71,7 @@ public:
 };
 
 // GetObjType's value for a TractorBeamProjector.
-#define TRACTORBEAMPROJECTOR_TYPE	0x802E
+#define CT_TRACTOR_BEAM_PROJECTOR	0x802E
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // The projector has started firing (the SWIG constant ET_TRACTOR_BEAM_STARTED_FIRING).
@@ -89,8 +89,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -133,7 +133,7 @@ public:
 	bool			IsInArc( NiPoint3 offset );
 	// The charge that gives the beam its full range (invented name: a
 	// constant 1, which only CanReach calls).
-	float			Unknown581010( void );
+	float			GetFullCharge( void );
 	// The nearest damageable object, other than the ship, the segment from
 	// start to end hits, and its distance; NULL when none (invented name).
 	DamageableObject *	FindHitObject( const NiPoint3 *start, const NiPoint3 *end, float *distance );
@@ -167,7 +167,7 @@ public:
 
 protected:
 	TractorBeamPayload	payload;			// 0xC8
-	bool			unknownFC;				// 0xFC true at first
+	bool			couldCollide;			// 0xFC whether the ship could collide with the target when a docking beam took it, restored when the beam stops (invented name); true at first
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
@@ -179,7 +179,7 @@ TractorBeamProjector::IsTypeOf
 */
 // FUNCTION: STBC 0x0057ece0
 inline bool TractorBeamProjector::IsTypeOf( int type ) {
-	if ( type == TRACTORBEAMPROJECTOR_TYPE ) {
+	if ( type == CT_TRACTOR_BEAM_PROJECTOR ) {
 		return true;
 	}
 	return EnergyWeapon::IsTypeOf( type );

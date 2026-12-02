@@ -19,7 +19,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type SmokeEmitterProperty::Cast (0x67EA10) checks.
-#define SMOKEEMITTERPROPERTY_TYPE		0x8142
+#define CT_SMOKE_EMITTER_PROPERTY		0x8142
 
 // FUNCTION: STBC 0x0067ec30 ??_GSmokeEmitterProperty@@UAEPAXI@Z
 // FUNCTION: STBC 0x0067ec60 ??1SmokeEmitterProperty@@UAE@XZ
@@ -30,7 +30,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0067eab0 ?GetObjType@SmokeEmitterProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return SMOKEEMITTERPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_SMOKE_EMITTER_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x0067eb00 ?GetClassName@SmokeEmitterProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "SmokeEmitterProperty"; }
@@ -53,7 +53,7 @@ SmokeEmitterProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x0067eac0
 inline bool SmokeEmitterProperty::IsTypeOf( int type ) {
-	if ( type == SMOKEEMITTERPROPERTY_TYPE ) {
+	if ( type == CT_SMOKE_EMITTER_PROPERTY ) {
 		return true;
 	}
 	return EffectEmitterProperty::IsTypeOf( type );

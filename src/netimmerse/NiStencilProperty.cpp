@@ -24,7 +24,7 @@
 // FUNCTION: STBC 0x008080f0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00808100 _$E30
+// FUNCTION: STBC 0x00808100 _$E37
 // FUNCTION: STBC 0x00808110 _$E41
 // FUNCTION: STBC 0x00808120 _$E45
 // FUNCTION: STBC 0x00808130 _$E49
@@ -38,10 +38,10 @@ const NiRTTI NiStencilProperty::rtti( "NiStencilProperty", &NiProperty::rtti );
 
 /*
 ================
-NiStencilProperty::Register
+NiStencilProperty::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x807570 ?Register@NiStencilProperty@@SAHXZ
+// FUNCTION: STBC 0x807570 ?RegisterLoader@NiStencilProperty@@SAHXZ
 NiImplementRegister( NiStencilProperty )
 
 // FUNCTION: STBC 0x008076c0 _$E215
@@ -52,23 +52,23 @@ NiPointer<NiStencilProperty> NiStencilProperty::defaultProperty;
 /*
 ===============================================================================
 
-	NiStencilPropertyInit (name invented)
+	_NiStencilPropertyInit (DamageTool.exe's name)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
 
 ===============================================================================
 */
-class NiStencilPropertyInit {
+class _NiStencilPropertyInit {
 public:
-	// FUNCTION: STBC 0x807740 ??0NiStencilPropertyInit@@QAE@XZ
-	NiStencilPropertyInit() { NiStencilProperty::defaultProperty = new NiStencilProperty; }
-	~NiStencilPropertyInit() { NiStencilProperty::defaultProperty = 0; }
+	// FUNCTION: STBC 0x807740 ??0_NiStencilPropertyInit@@QAE@XZ
+	_NiStencilPropertyInit() { NiStencilProperty::defaultProperty = new NiStencilProperty; }
+	~_NiStencilPropertyInit() { NiStencilProperty::defaultProperty = 0; }
 };
 
 // FUNCTION: STBC 0x00807720 _$E220
 // FUNCTION: STBC 0x00807800 _$E218
-static NiStencilPropertyInit init;
+static _NiStencilPropertyInit init;
 
 /*
 ================
@@ -101,16 +101,16 @@ void NiStencilProperty::CopyMembers( NiStencilProperty *dest ) {
 
 /*
 ================
-NiStencilProperty::CreateObject
+NiStencilProperty::CreateFromStream
 
 Creates the property and loads it, with a record for NiObjectNET's link
 IDs.
 ================
 */
 // FUNCTION: STBC 0x807930
-void NiStencilProperty::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiStencilProperty::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiStencilProperty *stencil = new NiStencilProperty;
-	stream.SetLoadRecord( new NiStencilPropertyLoadRecord );
+	stream.SetLoadRecord( new NiProperty::LinkRecord );
 	stencil->LoadBinary( stream );
 	object = stencil;
 }

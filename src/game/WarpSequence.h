@@ -34,7 +34,7 @@ class TGAction;
 class TGObject;
 
 // GetObjType's value for a WarpSequence (the type its Cast checks).
-#define WARPSEQUENCE_TYPE		0x80FE
+#define CT_WARP_SEQUENCE		0x80FE
 
 // The event that deletes its destination (the SWIG constant of the App module).
 #define ET_DELETE_OBJECT_PUBLIC	1
@@ -72,10 +72,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00441940 ?GetObjType@WarpSequence@@UAEHXZ
-	virtual int		GetObjType( void ) { return WARPSEQUENCE_TYPE; }
+	virtual int		GetObjType( void ) { return CT_WARP_SEQUENCE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x00441990 ?GetClassName@WarpSequence@@UAEPADXZ
@@ -155,7 +155,7 @@ WarpSequence::IsTypeOf
 */
 // FUNCTION: STBC 0x00441950
 inline bool WarpSequence::IsTypeOf( int type ) {
-	if ( type == WARPSEQUENCE_TYPE ) {
+	if ( type == CT_WARP_SEQUENCE ) {
 		return true;
 	}
 	return TGSequence::IsTypeOf( type );

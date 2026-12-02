@@ -74,10 +74,10 @@ public:
 									const NiPoint3 &vertex0, const NiPoint3 &vertex1, const NiPoint3 &vertex2, const NiPoint3 &velocity1,
 									float &time, NiPoint3 &point, bool calcNormals, NiPoint3 &normal0, NiPoint3 &normal1 );
 
-	// a volume around a bound sphere, and around points (names invented);
+	// a volume around a bound sphere, and around points (DamageTool.exe's names);
 	// NULL with no shape to create
-	static NiBoundingVolume *	CreateFromBound( const NiBound &bound );
-	static NiBoundingVolume *	CreateFromData( unsigned short count, const NiPoint3 *points );
+	static NiBoundingVolume *	ConvertToSphereBV( const NiBound &bound );
+	static NiBoundingVolume *	ConvertToBoxBV( unsigned short count, const NiPoint3 *points );
 
 	// the tables the shapes fill in: the pair tests by type0 * MAX_TYPES
 	// + type1, the triangle tests by type, and the two creation functions

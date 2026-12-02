@@ -7,6 +7,17 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
 
 ### The class model: types from the code
 
+- **A `new T[n]` tested for NULL (`p ? p : 0`, no constructor call left) means T or its element type has an empty
+  inline constructor;** the same template over pointers has no test. NiTListBlock<RLEData> (0x458710, as DamageTool's
+  copy) needs `RLEData() {}`; Build's untested allocation of the same type is then raw bytes, else its vector
+  constructor site takes the inline share AllocNode needs (TGImageOverlay::Build *(open: registers)*).
+  *Evidence required:* the test in retail (or a sibling build) and its absence for another argument of the template.
+- **A COMDAT name has one address: a second annotated copy with the same bytes is another name** (an override with
+  the base's body, a copy constructor next to `operator=`, another template argument). TGBufferedFileStream's
+  vtable holds 0x6D3310-0x6D3340, its own inline overrides with TGStream's bodies; 0x4342A0 is NiColor's copy
+  constructor, not a second `operator=` (it closed Nebula::Nebula and D3DLightState::LightObj::Update). Settle it with the
+  vtable slots and the funclet parents (`tools/twins.py --who ADDR`, `--aliases`).
+
 - **Return and parameter types from the calls.** A "void" stream slot ending in a discarded `GetPos()` returns int;
   one override's `xor eax,eax` on failure proves it (PhysicsObjectClass slots 68–72). A vtable slot called with
   `ret 4` that returns `mov al,1` is `bool Xxx( TGStream * )` (ObjectClass slots 64/65). An early-return epilogue with
@@ -19,27 +30,33 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   function returns `int` (MetaVolumePolygonizer::GetCornerBits). TGStream's slots 0x68/0x6C are ReadLong/WriteLong and
   0x60/0x64 ReadInt/WriteInt: pick the call from the slot (SubtitleWindow's stream).
 - **Parameter types from the pushes.** A parameter pushed with `fstp` is a float, whatever the callee's draft said
-  (VisibleDamage::SetUnknown00). A parameter pushed as a raw dword from a word array and masked to 16 bits by the
-  callee is `unsigned short` (the NiBezier patch slots' first-corner argument, NiBezierRectangle::VirtualSlot47
-  `...EEGPAE`). A claim's "bool" argument can be a NULL pointer: `Unknown45C290( object, false )` compiled the same
+  (Damage::SetVolumeIsoLevel, MetaVolumePolygonizer::SetIsoLevel). A parameter pushed as a raw dword from a word array and masked to 16 bits by the
+  callee is `unsigned short` (the NiBezier patch slots' first-corner argument, NiBezierRectangle::Refine
+  `...EEGPAE`). A claim's "bool" argument can be a NULL pointer: `EnableGlowAlphaMaps( object, false )` compiled the same
   with the real `const char *` suffix; read how the body uses a flag before trusting its type (EnableGlowAlphaMaps).
   "Retail keeps X in ebx and tests Y from eax" in a two-pointer guard can mean swapped parameters: read which argument
   the callee hashes or uses as the key (TGOverlayManager::AddController's `( controller, name )`).
-- **A parameter type the bytes don't see** can still be wrong: `DamageableObject::VirtualSlot81`'s source is a
+- **A top-bit flag test kept as `test eax, 0x80000000; setne`** (where an unsigned test folds to `shr eax, 31`) is a
+  signed operand: an `int` accessor and an `int` enum constant. The SWIG wrapper's cast gives the accessor's return
+  type (`result = (int )arg0->GetFlags()`) and the constant table gives the value's sign (`STTiledIcon_TILE_X`
+  `-0x80000000`): `GetFlags() & TILE_X ? true : false` closed STTiledIcon::IsTiling. The member itself
+  stays `unsigned int` (as `int` it costs 17 ST-menu matches); a caller shifting the accessor's result
+  (`GetFlags() >> 3`) becomes `sar`: write the mask test (MultiplayerWindow::IsChatWindowActive).
+- **A parameter type the bytes don't see** can still be wrong: `DamageableObject::HandleWeaponHit`'s source is a
   `TGObject *` (Torpedo and PhaserBank pass themselves; the body only calls IsTypeOf and the Cast functions).
   Retyping it changed no byte and unblocked the whole PhaserBank beam cluster. A pointer parameter that receives an
   object of another class (the camera passed to RegisterObject) means the parameter type is a common base: retype it,
-  don't cast (NiRender::RegisterObject takes `NiAVObject *`). The reverse also happens: one parameter threaded through
+  don't cast (NiRender::SortObject takes `NiAVObject *`). The reverse also happens: one parameter threaded through
   a chain can be two different parameters. Check every leaf use before choosing a common type (the OBB ray tests carry
-  the VisibleDamage callback, the sphere tests an array of OBBTriangleList).
+  the Damage callback, the sphere tests an array of TriCollection).
 - **The calling convention from the caller and the `ret`.** A `mov ecx, this` before a call marks a non-static member,
   even when the callee never reads ecx (`ret N`): UtopiaModule::RegisterHandlerNames, AddStateFunctions,
-  CloakingSubsystem::Unknown55E840; a claim decorated `SA` for such a function is wrong (`QAE`). No `add esp` after the
+  CloakingSubsystem::PrepareFade; a claim decorated `SA` for such a function is wrong (`QAE`). No `add esp` after the
   call means thiscall, even when the callee overwrites ECX at once and never uses `this` (OBBLeaf 0x46B020, 0x468770).
   A thiscall member that never touches `this` but returns through `ret N` is a non-static member
   (FloatRangeWatcher::SendEvent), and so is a member that reads nothing but whose callers load ecx
   (GraphicsMenu::GetChosenMode*); a "static" member that ends in `ret 4` and whose caller loads `ecx` is `__thiscall`
-  (MapWindow::Unknown500990).
+  (MapWindow::ApplyMapProperties).
 - **Member types from their uses.** Signed/unsigned of IDs and counts decides `jl` versus `jb`; retail's
   `and eax,0xFFFF` then dword store means a 32-bit member (TGKeyboardEvent's character). A float-looking member
   compared with `ja` is an `unsigned int` (GraphicsModeInfo::width). A byte store of a zero result into a member (
@@ -49,10 +66,10 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
 - **Aggregates.** A `mov word; mov byte` zero pair is a 3-byte memset of an array or struct member (TGInputManager's
   mouse buttons); a count reloaded after an indexed store into a static array means the array and count are one
   aggregate (TGGamepad's joystick list). A dword store of 0x01010101 into a bool array is `memset( &flags[8], true, 4
-  )`; separate stores stay four byte stores (TractorBeamProperty::Unknown697BC0 *(open)*). {asm: mov word; mov byte}
+  )`; separate stores stay four byte stores (TractorBeamProperty::CreateArcLines *(open)*). {asm: mov word; mov byte}
 - **A vtable pointer followed by a double pads the first member to 8:** retail's members at 0x08 and 0x10 with nothing
   stored at 0x04 mean no member there (TimeSliceProcess's `double delay`).
-- **A key type's Register filling table index 6** means the tables have 7 entries; check the table size before
+- **A key type's RegisterLoader filling table index 6** means the tables have 7 entries; check the table size before
   treating a register as an overrun (NiKeyType6FloatKey).
 - **VC6 rejecting `delete p[i][j][k]`** on a `T ***` means one pointer level is missing from the declared type.
 - **A by-value class argument filled through an out-of-line 16-byte copy** proves the parameter is an object, not four
@@ -64,15 +81,15 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   reused rather than several ( `NiPoint3 direction = camera->GetWorldLocation(); direction = head->GetWorldTranslate()
   - direction;`, CharacterClass::Update; AsteroidTile::CreateAsteroid). A zeroed return-constructed flag or frame slot
   at entry in a function returning a vector by value means the return type is `TGPoint3` (CameraMode::GetAttrPoint,
-  BaseObjectClass::VirtualSlot41); a by-value argument copied with no EH state store is `NiPoint3`
-  (ShipClass::VirtualSlot90 *(open)*, from PlanetCollisionHandler), and so is a point returned by value into a local
-  with no destructor EH state (OptimizedFireScript::PredictTargetLocation *(open)*, which fixed CheckGoodShot's state
+  BaseObjectClass::GetNodeTranslate); a by-value argument copied with no EH state store is `NiPoint3`
+  (ShipClass::SetLimitedAcceleration *(open)*, from PlanetCollisionHandler), and so is a point returned by value into a local
+  with no destructor EH state (OptimizedFireScript::PredictTargetLocation, which fixed CheckGoodShot's state
   numbering) and a temporary with no unwind state of its own (ChaseCameraMode::GetIdealDirection's view offset). A
   handler copying an event's point into an EH-free local before a virtual call means the callee takes `NiPoint3 *`,
   not `TGPoint3 *` (WeaponSystem StartFiring). A `TGMatrix3 * TGPoint3` product assigned to an `NiPoint3` local
-  reproduces retail's extra 12-byte copy (ChaseCameraMode::VirtualSlot32).
+  reproduces retail's extra 12-byte copy (ChaseCameraMode::Rotate).
 - **NiPoint3's copy constructor (0x423480) called out of line with a member's address** can be `NiPoint3 x =
-  GetPosition();` where the inline accessor returns TGPoint3 by value (PhaserProperty::Unknown687350).
+  GetPosition();` where the inline accessor returns TGPoint3 by value (PhaserProperty::UpdateArcLines).
 - **A pointer-to-member data member** ( `void ( Class::*fn )( float, float )`, called `( this->*fn )( u, v )`) gives a
   thiscall through a table-chosen pointer without changing the layout (NiBezierPatch).
 - **A destroy-once guard on an exit destructor means a static data member;** without one it is a namespace-scope
@@ -81,7 +98,10 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   unit (TGUIObject::DeleteBatches).
 - **Names shadow silently.** Inside a member function, a free function named like a member accessor is shadowed
   (UtopiaModule's `GetDataPath()` compiled to a load of `dataPath`): give the free helper another name. Renaming a
-  member to a name a parameter already uses shadows the member: rename the parameter (STWarpButton::Unknown53E990).
+  member to a name a parameter already uses shadows the member: rename the parameter (STWarpButton::SetDestination).
+- **One field read through a cached base and the others at `this+offset` is two field setters, not one struct
+  setter:** TorpedoTube::Fire sets the torpedo's target with `SetTarget( target.targetID ); SetTargetOffset(
+  target.offset );` (both in the SWIG wrappers), not a `SetTarget( const WeaponSystemTarget & )` overload.
 
 ### The class model: vtables and slots
 
@@ -117,7 +137,7 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   `$BBFI`), annotated above the class with `@unit`, one address per name (NamedReticleWindow's handlers).
   {asm: mov eax, ecx; jmp eax}
 - **`call [<vtable address>]` on a stack object** is a virtual call through a pointer with a known vptr; a direct
-  member call is expanded inline (DamageableObject::VirtualSlot83, MATCH-PENDING: the original spelling is unknown).
+  member call is expanded inline (DamageableObject::TestCollisionWith, MATCH-PENDING: the original spelling is unknown).
 - **Ghidra names a bare `jmp` stub after its target** (0x403350 shown as `TGEvent::~TGEvent`): read the bytes.
 
 ### The class model: constructors and destructors
@@ -129,7 +149,7 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   class's, set by the base constructor (CollisionTest).
 - **NiPointer members in constructors.** An inline constructor assigning a NiPointer member in its body gives
   `mov [p], 0`, the EH state, then a conditional refcount load/inc/store; an init list `: shape( shape_ )` gives `inc
-  dword ptr` (OBBTriangleList). A constructor that assigns `member = NULL` to a NiPointer member keeps the EH state
+  dword ptr` (TriCollection). A constructor that assigns `member = NULL` to a NiPointer member keeps the EH state
   retail shows around the `new`; without the assignment the EH frame disappears (NiMultiTextureProperty::Map, used by
   LoadBinary).
 - **A `new X` emits an EH frame only when X's constructor isn't known to be nothrow:** a constructor of the same
@@ -137,7 +157,7 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   frame appears (FloatRangeWatcher's constructor, FloatRangeCheck defined after it). The same mechanism drops EH-state
   stores after an inline's out-of-line copy: walls.md, the unit-order entry.
 - **Building an object through the constructor that takes the source,** rather than default construction plus a
-  setter, adds the EH state retail shows (NiD3DPixelFormatEntry: NiDDImage::CreateFromRawFile).
+  setter, adds the EH state retail shows (NiD3DPixelFormatEntry: NiDDImage::CreateFromFormattedData).
 - **A derived class whose constructor only stores its vptr after the base's** (vtable slots 1..n the base's) is a
   game class with an empty constructor (EdgeMap over NiTMap<__int64, unsigned short>).
 - **Destructors.** An explicit destructor, empty or not, inline or in the `.cpp`, stores the vptr first (`mov [ecx],
@@ -174,7 +194,7 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
 - **A default argument shows in a closure:** retail's default-constructor closure for an array calling `TGString("")`
   means the constructor was declared `TGString( char *string = "" )`.
 - **`delete [] elems` over 4-byte elements through the vector-delete helper with `0x402020`** is an array of
-  `NiPointer<...>`: 0x402020 is every NiPointer's destructor body (TGIconGroup).
+  `NiPointer<...>`: 0x402020 is every NiPointer's destructor body (TGIconGroup), *(open: this tree's headers don't emit retail's shared copy, so the annotation sits on ~NiPointer<NiTextureProperty> and the function is NO-SYMBOL)*.
 - **The TG message family:** the type slot (an inline returning the type), Serialize and GetBufferSpaceRequired in the
   NameChange shape, and a copy constructor that copies only TGMessage; Copy is `new X( *this )`, then copies the
   class's own members (TGBootPlayerMessage's `bootReason`).
@@ -233,7 +253,7 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
 - **Empty statics reached by a tail jump** are another class's empty RegisterHandlerNames/RegisterHandlers, defined
   out of line in that class's unit (PhaserBank).
 - **A large helper whose only copy sits in the caller's unit and is called out of line from every site** is a
-  non-inline member defined in that .cpp, not a header inline (SimpleFeatureCollector::AddVertex / AddTriangle).
+  non-inline member defined in that .cpp, not a header inline (SimpleFeatureCollector::PushVert / PushTri).
 - **A retail function that nothing calls has external linkage:** VC6 drops an unreferenced `static` function, so
   the dead helper is a plain free function (CharacterClass.cpp's texture-property walker 0x66D830 *(open)*).
 - **Header math helpers seen whole inside SWIG wrappers** are inline statics of a utility class named by the SWIG
@@ -250,7 +270,7 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   `TGPane::GetNthChild`: TGWindow's overrides go to the subpane (STMenu_GetText, STButton_GetText).
 - **In broadcast handlers, the object is the event's destination (+0x0C),** not its source (ObjectGroup).
 - **A stream writer loading `[ebx]` twice** (once for the ID, once for the test) is `WriteID( GetSavedID(
-  entry->tile ) )` followed by a fresh local `T *tile = entry->tile; if ( tile != NULL )` (AsteroidField::WriteToStream).
+  entry->tile ) )` followed by a fresh local `T *tile = entry->tile; if ( tile != NULL )` (AsteroidField::Serialize).
 - **Hand-written `%native` App functions live in PyEmbed.cpp** as `extern "C" _wrap_X`, parsing a bare "O" with no
   ":name" (IsNull, DeleteBuffer; Breakpoint is ORIGINAL-ASM `__asm int 3`).
 - **A Python method whose shared `Py_None` tail sits at the end** is `if ( PyArg_ParseTuple( ... ) != -1 ) { ...;
@@ -265,8 +285,8 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   `<windows.h>` (NiApplication). A unit that reaches `<windows.h>` through a third-party header renames
   `GetClassName`/`GetMessage` methods: an extra vtable slot (R13) or a broken call elsewhere; keep the SDK header out
   of shared game headers and include it last in the `.cpp` (GameSpy). Include the renderer (Windows/D3D) headers after
-  the game headers: with `Glow.h` (NiD3DRender.h) first in SetClass.cpp every `ObjectClass` virtual call shifted by 4,
-  and RemoveObjectFromSet and VirtualSlot30 lost their match; last, both match (lead, not traced: VC6 groups
+  the game headers: with `Glow.h` (NiDirect3D.h) first in SetClass.cpp every `ObjectClass` virtual call shifted by 4,
+  and RemoveObjectFromSet and Restore lost their match; last, both match (lead, not traced: VC6 groups
   same-named virtuals, so a `GetClassName` renamed to `GetClassNameA` can move slots).
 - **Header dependencies.** Keep NiApplication.h out of widely included headers (in TGInputManager.h it broke
   TGInputModule's string-pool referents). A header inline assigning an `NiPointer<T>` needs T complete in that header:
@@ -280,7 +300,7 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   The hash narrows a name without proving it: a name chosen only for the slot order is marked `(name invented; fits
   the /Od frame order)`, as for AnimOnly's /Od copies; a lineage name that fits it is the original's (Gamebryo's
   `pFMatrix` in NiProcessorSpecificCode's Basic transforms, NiOBBox's `A`, `extA`, `rsum`, `C`, `D`, `V`, `dt`, the
-  DX8 lineage's in NiD3DLightEntry::Update, *(open)* on its release walls).
+  DX8 lineage's in D3DLightState::LightObj::Update, now MATCH).
 - **Under `/Od`, `*( p + 1 )` and `p[1]` are different code**: in a product `m[1] * *( p + 1 )` the dereference
   form loads `p` and pushes the coordinate before loading `m`, the subscript loads both pointers first
   (NiProcessorSpecificCode's TransformPointsBasic and TransformVectorsBasic, Gamebryo 1.1.2's text).

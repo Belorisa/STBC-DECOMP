@@ -27,27 +27,27 @@
 #include "NiMorphData.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiMorpherControllerLoadRecord
-
-The record CreateObject hands the stream: NiTimeController's link IDs and
-the data's, under a vtable of its own (0x8986E0). The class name is
-invented.
-================
-*/
-// FUNCTION: STBC 0x7ABC60 ??_GNiMorpherControllerLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7ABC80 ??1NiMorpherControllerLoadRecord@@UAE@XZ
-class NiMorpherControllerLoadRecord : public NiTimeControllerLoadRecord {
-public:
-							NiMorpherControllerLoadRecord() { dataLinkID = 0; }
-
-	unsigned int			dataLinkID;
-};
-
 // FUNCTION: STBC 0x7ABC40 ??_GNiMorpherController@@UAEPAXI@Z
 class NiMorpherController : public NiTimeController {
 public:
+	/*
+	================
+	NiMorpherController::LinkRecord
+
+	The record CreateFromStream hands the stream: NiTimeController's link IDs and
+	the data's, under a vtable of its own (0x8986E0). The class name follows
+	DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x7ABC60 ??_GLinkRecord@NiMorpherController@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7ABC80 ??1LinkRecord@NiMorpherController@@UAE@XZ
+	class LinkRecord : public NiTimeController::LinkRecord {
+	public:
+								LinkRecord() { dataLinkID = 0; }
+
+		unsigned int			dataLinkID;
+	};
+
 	// flags, past NiTimeController's
 	enum {
 		UNKNOWN_10_POS		= 4		// an NiTriBasedGeom target's normals are recalculated after a morph
@@ -68,12 +68,12 @@ public:
 
 	virtual					~NiMorpherController();
 
-	// notes the time; the morph waits for VirtualSlot15
+	// notes the time; the morph waits for OnPreDisplay
 	virtual void			Update( float time );
 	// morphs the target at the time Update noted
-	virtual void			VirtualSlot15();
-	// FUNCTION: STBC 0x7ABCB0 ?VirtualSlot17@NiMorpherController@@UAEXXZ
-	virtual void			VirtualSlot17() { NiTimeController::VirtualSlot17(); updatePending = false; }
+	virtual void			OnPreDisplay();
+	// FUNCTION: STBC 0x7ABCB0 ?DisplayComplete@NiMorpherController@@UAEXXZ
+	virtual void			DisplayComplete() { NiTimeController::DisplayComplete(); updatePending = false; }
 	// FUNCTION: STBC 0x7ABCD0 ?TargetIsRequiredType@NiMorpherController@@UBE_NXZ
 	virtual bool			TargetIsRequiredType() const {
 								return NiIsKindOf( NiAVObject, target );
@@ -100,11 +100,11 @@ public:
 	void					ReplaceTargets( NiMorphData::MorphTarget *targets, unsigned int numTargets, unsigned int numVertsPerTarget, bool resetTimes );
 
 	// the first morpher controller of target, or NULL (name invented)
-	static NiMorpherController *	FindController( NiObjectNET *target );
+	static NiMorpherController *	GetController( NiObjectNET *target );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

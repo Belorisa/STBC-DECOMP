@@ -12,9 +12,9 @@
 // FUNCTION: STBC 0x007f4d30 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f4d40 _$E41
-// FUNCTION: STBC 0x007f4d50 _$E49
-// FUNCTION: STBC 0x007f4d60 _$E53
+// FUNCTION: STBC 0x007f4d40 _$E48
+// FUNCTION: STBC 0x007f4d50 _$E56
+// FUNCTION: STBC 0x007f4d60 _$E60
 // FUNCTION: STBC 0x007f4da0 _$E64
 
 // FUNCTION: STBC 0x007f4560 _$E70
@@ -24,10 +24,10 @@ const NiRTTI NiParticlesData::rtti( "NiParticlesData", &NiTriBasedGeomData::rtti
 
 /*
 ================
-NiParticlesData::Register
+NiParticlesData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7F45A0 ?Register@NiParticlesData@@SAHXZ
+// FUNCTION: STBC 0x7F45A0 ?RegisterLoader@NiParticlesData@@SAHXZ
 NiImplementRegister( NiParticlesData )
 
 /*
@@ -117,15 +117,15 @@ void NiParticlesData::CopyMembers( NiParticlesData *dest ) {
 
 /*
 ================
-NiParticlesData::CreateObject
+NiParticlesData::CreateFromStream
 
 Creates the data and loads it.
 ================
 */
 // FUNCTION: STBC 0x7F4830
-void NiParticlesData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiParticlesData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiParticlesData *data = new NiParticlesData;
-	stream.SetLoadRecord( new NiParticlesDataLoadRecord );
+	stream.SetLoadRecord( new NiParticlesData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }

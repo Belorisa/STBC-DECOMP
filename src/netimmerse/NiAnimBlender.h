@@ -8,7 +8,7 @@
 	or morphing from the sequence playing to the next.
 
 	Evidence: the NiRTTI at 0x9A0220 is named "NiAnimBlender" with
-	NiTimeController's as parent; Register (0x797660) registers CreateObject
+	NiTimeController's as parent; RegisterLoader (0x797660) registers CreateFromStream
 	(0x79A630), which allocates 0xAC bytes. The vtable at 0x8982BC has
 	NiTimeController's 20 slots and none added. The constructor (0x7977B0)
 	and destructor (0x797880) give the layout: one array per node of the
@@ -35,30 +35,31 @@
 #include "NiAVObject.h"
 #include "NiStreamMacros.h"
 
+class NiLinPosKey;
 class NiNode;
-
-/*
-================
-NiAnimBlenderLoadRecord
-
-NiTimeController's link IDs, the root's, and one link ID array each for
-the nodes and their controllers, which LinkObject frees. The record's
-vtable is 0x898310. The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x0079b8a0 ??_GNiAnimBlenderLoadRecord@@UAEPAXI@Z @netimmerse/NiAnimBlender
-class NiAnimBlenderLoadRecord : public NiTimeControllerLoadRecord {
-public:
-							NiAnimBlenderLoadRecord() { rootLinkID = 0; nodeLinkIDs = 0; controllerLinkIDs = 0; }
-
-	unsigned int			rootLinkID;
-	unsigned int *			nodeLinkIDs;		// heap array of numNodes link IDs
-	unsigned int *			controllerLinkIDs;	// heap array of numNodes link IDs
-};
 
 // FUNCTION: STBC 0x79B880 ??_GNiAnimBlender@@UAEPAXI@Z
 class NiAnimBlender : public NiTimeController {
 public:
+	/*
+	================
+	NiAnimBlender::LinkRecord
+
+	NiTimeController's link IDs, the root's, and one link ID array each for
+	the nodes and their controllers, which LinkObject frees. The record's
+	vtable is 0x898310. The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x0079b8a0 ??_GLinkRecord@NiAnimBlender@@UAEPAXI@Z @netimmerse/NiAnimBlender
+	class LinkRecord : public NiTimeController::LinkRecord {
+	public:
+								LinkRecord() { rootLinkID = 0; nodeLinkIDs = 0; controllerLinkIDs = 0; }
+
+		unsigned int			rootLinkID;
+		unsigned int *			nodeLinkIDs;		// heap array of numNodes link IDs
+		unsigned int *			controllerLinkIDs;	// heap array of numNodes link IDs
+	};
+
 	// FUNCTION: STBC 0x79B870 ?GetRTTI@NiAnimBlender@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -115,8 +116,8 @@ public:
 	void					ApplySequencePose( int sequence, float time );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
@@ -128,13 +129,13 @@ protected:
 	static void				CountNodes( NiNode *node, unsigned int &count );
 
 	// fills the node and controller arrays from index on with the tree
-	// under node
-	void					GatherNodes( NiNode *node, unsigned int &index );
+	// under toNode (name invented, after GatherKeys' pToNode)
+	void					GatherNodes( NiNode *toNode, unsigned int &index );
 
 	// fills one sequence's per-node key arrays from index on with the keys
 	// of the tree under object, widening loTime and hiTime by the key
 	// times; a node without keys gets one key of its current transform
-	void					GatherKeys( NiNode *object, NiNode *node, unsigned int *numPos, NiPosKey::KeyType *posTypes,
+	void					GatherKeys( NiNode *object, NiNode *toNode, unsigned int *numPos, NiPosKey::KeyType *posTypes,
 										NiPosKey ***pos, unsigned int *numRot, NiRotKey::KeyType *rotTypes, NiRotKey ***rot,
 										unsigned int &index, float &loTime, float &hiTime, bool copyKeys );
 
@@ -154,13 +155,13 @@ protected:
 	void					ApplyActiveSequence();
 	// a sequence to play ends any blend or morph
 	void					SetActiveSequence( int sequence ) {
-								assert( -1 <= sequence && sequence < (int)numSequences );	// NiAnimBlender.inl, AnimOnly.exe 0x485560
+								assert( -1 <= sequence && sequence < (int)numAnims );	// NiAnimBlender.inl, AnimOnly.exe 0x485560
 								if ( sequence >= 0 ) {
 									blending = false;
 									morphing = false;
 								}
-								if ( activeSequence != sequence ) {
-									activeSequence = sequence;
+								if ( animID != sequence ) {
+									animID = sequence;
 									ApplyActiveSequence();
 								}
 							}
@@ -194,10 +195,10 @@ protected:
 
 	NiNode *				root;				// the tree the sequences animate
 	unsigned int			numNodes;			// m_uiNumNodes (AnimOnly.exe 0x47F64F's assert)
-	NiNode **				nodes;				// numNodes, the tree's nodes in depth-first order
+	NiNode **				node;				// numNodes, the tree's nodes in depth-first order (m_apNode: AnimOnly.exe 0x47F900's assert)
 	NiKeyframeController **	controllers;		// numNodes, each node's keyframe controller
-	unsigned int			numSequences;
-	int						activeSequence;		// the sequence the controllers play, or -1
+	unsigned int			numAnims;			// the sequences (m_uiNumAnims: AnimOnly.exe 0x481DE4's assert)
+	int						animID;				// the sequence the controllers play, or -1 (m_iAnimID: AnimOnly.exe 0x48158B's assert)
 
 	// per sequence, per node: the keys and their count and type
 	unsigned int **			numPosKeys;
@@ -209,7 +210,7 @@ protected:
 
 	// per sequence
 	float *					sequenceLengths;	// the keys' time span
-	unsigned int *			numTextKeys;
+	unsigned int *			numNoteKeys;		// the text keys' count (m_aNumNoteKeys: AnimOnly.exe 0x481DE4's assert)
 	NiTextKey **			textKeys;			// owned, from the tree's NiTextKeyExtraData
 	CycleType *				cycleTypes;
 
@@ -227,10 +228,13 @@ protected:
 	float					morphStartTime;
 	float					morphDuration;
 
-	// the blend's source and destination poses, one key per node
-	NiPosKey *				sourcePos;
+	// the blend's source and destination poses, one key per node; the
+	// positions are linear keys (AnimOnly.exe's SetRoot, 0x47F64F, builds
+	// them with 0x47D1C0, a constructor calling NiPosKey's, and retail's
+	// arrays construct and destroy through NiLinPosKey's 0x4D3550/0x4D3560)
+	NiLinPosKey *			sourcePos;
 	NiRotKey *				sourceRot;
-	NiPosKey *				destinationPos;
+	NiLinPosKey *			destinationPos;
 	NiRotKey *				destinationRot;
 
 	bool					blending;

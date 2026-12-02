@@ -16,7 +16,7 @@
 	vtables 0x88B608, 0x88B610, 0x88B658 and 0x88B660 sit beside
 	SetFloatVarEvent's, in the order of the units.
 
-	The elements of a SortedArray compare themselves: CompareKey( name ) and
+	The elements of a TGSortedList compare themselves: CompareKey( name ) and
 	Compare( other ), both virtual. The variables have no virtual destructor;
 	the scopes do.
 
@@ -26,7 +26,7 @@
 #ifndef __SCRIPTVARIABLES_H__
 #define __SCRIPTVARIABLES_H__
 
-#include "SortedArray.h"
+#include "TGSortedList.h"
 
 // A float variable of a scope (invented name).
 class FloatVariable {
@@ -62,7 +62,7 @@ public:
 	// The variable's value; 0 when the scope has none of the name.
 	float			GetVariable( char *variableName );
 
-	SortedArray<FloatVariable, char *>	variables;	// 0x04
+	TGSortedList<FloatVariable, char *>	variables;	// 0x04
 	char *			name;		// 0x10 owned copy
 };
 
@@ -100,7 +100,7 @@ public:
 	// The variable's value; NULL when the scope has none of the name.
 	char *			GetVariable( char *variableName );
 
-	SortedArray<StringVariable, char *>	variables;	// 0x04
+	TGSortedList<StringVariable, char *>	variables;	// 0x04
 	char *			name;		// 0x10 owned copy
 };
 

@@ -24,7 +24,7 @@
 #include "TGEvent.h"
 
 // GetObjType's value for a TGPlayerEvent.
-#define TGPLAYEREVENT_TYPE		0x866
+#define CT_PLAYER_EVENT		0x866
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x006b3770 ??_GTGPlayerEvent@@UAEPAXI@Z @game/TGNetworkModule
@@ -38,7 +38,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006b3700 ?GetObjType@TGPlayerEvent@@UAEHXZ @game/TGNetworkModule
-	virtual int		GetObjType( void ) { return TGPLAYEREVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_PLAYER_EVENT; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x006b3740 ?GetClassName@TGPlayerEvent@@UAEPADXZ @game/TGNetworkModule
 	virtual char *	GetClassName( void ) { return "TGPlayerEvent"; }
@@ -68,7 +68,7 @@ TGPlayerEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x006b3710 ?IsTypeOf@TGPlayerEvent@@UAE_NH@Z @game/TGNetworkModule
 inline bool TGPlayerEvent::IsTypeOf( int type ) {
-	if ( type == TGPLAYEREVENT_TYPE ) {
+	if ( type == CT_PLAYER_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );

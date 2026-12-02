@@ -26,11 +26,11 @@
 
 /*
 ================
-NiBezPosKey::Register
+NiBezPosKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x79C940
-int NiBezPosKey::Register() {
+int NiBezPosKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;

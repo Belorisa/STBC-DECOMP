@@ -26,18 +26,6 @@
 #include "NiProperty.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiStencilPropertyLoadRecord
-
-The record CreateObject hands the stream: NiObjectNET's link IDs under a
-vtable of its own (0x899F78). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x008027f0 ??_GNiStencilPropertyLoadRecord@@UAEPAXI@Z @netimmerse/NiStencilProperty
-class NiStencilPropertyLoadRecord : public NiObjectNETLoadRecord {
-};
-
 class NiStencilProperty : public NiProperty {
 public:
 	// FUNCTION: STBC 0x808150 ?GetRTTI@NiStencilProperty@@UBEPBVNiRTTI@@XZ
@@ -113,8 +101,8 @@ public:
 	static NiPointer<NiStencilProperty>	GetDefault() { return defaultProperty; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

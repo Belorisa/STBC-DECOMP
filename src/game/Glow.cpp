@@ -35,14 +35,14 @@
 // FUNCTION: STBC 0x004e14b0 _$E286
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004e1360 _$E21
-// FUNCTION: STBC 0x004e1370 _$E20
-// FUNCTION: STBC 0x004e13a0 _$E114
-// FUNCTION: STBC 0x004e13b0 _$E113
-// FUNCTION: STBC 0x004e13e0 _$E127
-// FUNCTION: STBC 0x004e13f0 _$E126
-// FUNCTION: STBC 0x004e1470 _$E25
-// FUNCTION: STBC 0x004e1480 _$E24
+// FUNCTION: STBC 0x004e1360 _$E28
+// FUNCTION: STBC 0x004e1370 _$E27
+// FUNCTION: STBC 0x004e13a0 _$E116
+// FUNCTION: STBC 0x004e13b0 _$E115
+// FUNCTION: STBC 0x004e13e0 _$E129
+// FUNCTION: STBC 0x004e13f0 _$E128
+// FUNCTION: STBC 0x004e1470 _$E32
+// FUNCTION: STBC 0x004e1480 _$E31
 // FUNCTION: STBC 0x004e14c0 _$E36
 // FUNCTION: STBC 0x004e14d0 _$E35
 // FUNCTION: STBC 0x004e14e0 _$E40
@@ -51,10 +51,10 @@
 // FUNCTION: STBC 0x004e1510 _$E43
 // FUNCTION: STBC 0x004e1520 _$E48
 // FUNCTION: STBC 0x004e1530 _$E47
-// FUNCTION: STBC 0x004e1540 _$E172
-// FUNCTION: STBC 0x004e1550 _$E171
-// FUNCTION: STBC 0x004e1560 _$E211
-// FUNCTION: STBC 0x004e1570 _$E210
+// FUNCTION: STBC 0x004e1540 _$E70
+// FUNCTION: STBC 0x004e1550 _$E69
+// FUNCTION: STBC 0x004e1560 _$E134
+// FUNCTION: STBC 0x004e1570 _$E133
 // FUNCTION: STBC 0x004e15f0 _$E216
 // FUNCTION: STBC 0x004e1600 _$E215
 // FUNCTION: STBC 0x004e1610 _$E265
@@ -63,36 +63,36 @@
 // FUNCTION: STBC 0x004e1640 _$E268
 // FUNCTION: STBC 0x004e1650 _$E276
 // FUNCTION: STBC 0x004e1660 _$E275
-// FUNCTION: STBC 0x004e1670 _$E181
-// FUNCTION: STBC 0x004e1680 _$E180
-// FUNCTION: STBC 0x004e1690 _$E188
-// FUNCTION: STBC 0x004e16a0 _$E187
-// FUNCTION: STBC 0x004e16b0 _$E192
-// FUNCTION: STBC 0x004e16c0 _$E191
-// FUNCTION: STBC 0x004e16d0 _$E196
-// FUNCTION: STBC 0x004e16e0 _$E195
-// FUNCTION: STBC 0x004e16f0 _$E200
-// FUNCTION: STBC 0x004e1700 _$E199
-// FUNCTION: STBC 0x004e1710 _$E206
-// FUNCTION: STBC 0x004e1720 _$E205
-// FUNCTION: STBC 0x004e1760 _$E147
-// FUNCTION: STBC 0x004e1770 _$E146
-// FUNCTION: STBC 0x004e1780 _$E102
-// FUNCTION: STBC 0x004e1790 _$E101
-// FUNCTION: STBC 0x004e17a0 _$E157
-// FUNCTION: STBC 0x004e17b0 _$E156
-// FUNCTION: STBC 0x004e17c0 _$E72
-// FUNCTION: STBC 0x004e17d0 _$E71
-// FUNCTION: STBC 0x004e17e0 _$E137
-// FUNCTION: STBC 0x004e17f0 _$E136
-// FUNCTION: STBC 0x004e1800 _$E97
-// FUNCTION: STBC 0x004e1810 _$E96
-// FUNCTION: STBC 0x004e1820 _$E132
-// FUNCTION: STBC 0x004e1830 _$E131
-// FUNCTION: STBC 0x004e1840 _$E91
-// FUNCTION: STBC 0x004e1850 _$E90
-// FUNCTION: STBC 0x004e1860 _$E167
-// FUNCTION: STBC 0x004e1870 _$E166
+// FUNCTION: STBC 0x004e1670 _$E84
+// FUNCTION: STBC 0x004e1680 _$E83
+// FUNCTION: STBC 0x004e1690 _$E88
+// FUNCTION: STBC 0x004e16a0 _$E87
+// FUNCTION: STBC 0x004e16b0 _$E92
+// FUNCTION: STBC 0x004e16c0 _$E91
+// FUNCTION: STBC 0x004e16d0 _$E99
+// FUNCTION: STBC 0x004e16e0 _$E98
+// FUNCTION: STBC 0x004e16f0 _$E103
+// FUNCTION: STBC 0x004e1700 _$E102
+// FUNCTION: STBC 0x004e1710 _$E109
+// FUNCTION: STBC 0x004e1720 _$E108
+// FUNCTION: STBC 0x004e1760 _$E190
+// FUNCTION: STBC 0x004e1770 _$E189
+// FUNCTION: STBC 0x004e1780 _$E165
+// FUNCTION: STBC 0x004e1790 _$E164
+// FUNCTION: STBC 0x004e17a0 _$E200
+// FUNCTION: STBC 0x004e17b0 _$E199
+// FUNCTION: STBC 0x004e17c0 _$E139
+// FUNCTION: STBC 0x004e17d0 _$E138
+// FUNCTION: STBC 0x004e17e0 _$E180
+// FUNCTION: STBC 0x004e17f0 _$E179
+// FUNCTION: STBC 0x004e1800 _$E160
+// FUNCTION: STBC 0x004e1810 _$E159
+// FUNCTION: STBC 0x004e1820 _$E175
+// FUNCTION: STBC 0x004e1830 _$E174
+// FUNCTION: STBC 0x004e1840 _$E154
+// FUNCTION: STBC 0x004e1850 _$E153
+// FUNCTION: STBC 0x004e1860 _$E210
+// FUNCTION: STBC 0x004e1870 _$E209
 
 /*
 ================
@@ -126,7 +126,7 @@ its flag set is skipped.
 ================
 */
 // FUNCTION: STBC 0x004df290
-// DRAFT: inline budget: retail expands IsEmpty but calls its NiPointer( 0 ) and the loop's NiPointer copy, assignment and destructor out of line; the extra data search keeps NiIsExactKindOf's NULL test apart (as OBBModel::AddShapes)
+// DRAFT: inline budget: retail expands IsEmpty but calls its NiPointer( 0 ) and the loop's NiPointer copy, assignment and destructor out of line; the extra data search keeps NiIsExactKindOf's NULL test apart (as OBBForest::AddShapes)
 bool GlowAccumulator::RegisterObject( NiAVObject *geometry ) {
 	NiRender *renderer = camera->GetRenderer();
 
@@ -220,28 +220,28 @@ GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 	for ( i = 0; i < 5; i++ ) {
 		glow->frameBuffers[i] = 0;
 	}
-	glow->frameBuffers[0] = glow->renderer->CreateOffscreenFrameBuffer( 256, 256 );
+	glow->frameBuffers[0] = glow->renderer->CreateOffscreenFramebuffer( 256, 256 );
 	if ( glow->frameBuffers[0] == 0 ) {
 		goto fail;
 	}
-	glow->frameBuffers[1] = glow->renderer->CreateOffscreenFrameBuffer( 128, 128 );
-	glow->frameBuffers[2] = glow->renderer->CreateOffscreenFrameBuffer( 64, 64 );
-	glow->frameBuffers[3] = glow->renderer->CreateOffscreenFrameBuffer( 32, 32 );
-	glow->frameBuffers[4] = glow->renderer->CreateOffscreenFrameBuffer( 256, 256 );
+	glow->frameBuffers[1] = glow->renderer->CreateOffscreenFramebuffer( 128, 128 );
+	glow->frameBuffers[2] = glow->renderer->CreateOffscreenFramebuffer( 64, 64 );
+	glow->frameBuffers[3] = glow->renderer->CreateOffscreenFramebuffer( 32, 32 );
+	glow->frameBuffers[4] = glow->renderer->CreateOffscreenFramebuffer( 256, 256 );
 	if ( glow->frameBuffers[1] == 0 || glow->frameBuffers[2] == 0 || glow->frameBuffers[3] == 0 || glow->frameBuffers[4] == 0 ) {
 		goto fail;
 	}
 
 	bool is16Bit;
 	for ( i = 0; i < 5; i++ ) {
-		if ( !glow->renderer->SetFrameBuffer( glow->frameBuffers[i] ) ) {
-			glow->renderer->SetFrameBuffer( 0 );
+		if ( !glow->renderer->SetCurrentFramebuffer( glow->frameBuffers[i] ) ) {
+			glow->renderer->SetCurrentFramebuffer( 0 );
 			goto fail;
 		}
-		is16Bit = glow->renderer->VirtualSlot21() == 16;
-		glow->images[i] = (NiImage *)glow->renderer->VirtualSlot22( 2 );
+		is16Bit = glow->renderer->GetBackbufferBitsPerPixel() == 16;
+		glow->images[i] = (NiImage *)glow->renderer->GetBuffer( 2 );
 	}
-	glow->renderer->SetFrameBuffer( 0 );
+	glow->renderer->SetCurrentFramebuffer( 0 );
 
 	{
 		NiPointer<NiTextureModeProperty> textureMode = new NiTextureModeProperty;
@@ -311,7 +311,7 @@ GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 			glow->shapes[6]->Update( 0.0f );
 			glow->shapes[6]->UpdateProperties();
 			// a card that can't blend this way adds the glow plainly, and more faintly
-			unsigned int caps = renderer_->VirtualSlot16( glow->shapes[6]->GetPropertyState() );
+			unsigned int caps = renderer_->ValidateProperties( glow->shapes[6]->GetPropertyState() );
 			if ( caps != 0 && ( caps & 2 ) != 0 ) {
 				alpha->SetSrcBlendMode( NiAlphaProperty::ALPHA_ONE );
 				if ( !is16Bit ) {
@@ -460,7 +460,7 @@ GlowRenderer::~GlowRenderer() {
 	if ( renderer ) {
 		for ( i = 0; i < 5; i++ ) {
 			if ( frameBuffers[i] ) {
-				renderer->RemoveFrameBuffer( frameBuffers[i] );
+				renderer->DestroyFramebuffer( frameBuffers[i] );
 			}
 		}
 	}
@@ -484,7 +484,7 @@ GlowRenderer::BeginPass
 */
 // FUNCTION: STBC 0x004e0c20
 void GlowRenderer::BeginPass() {
-	renderer->SetFrameBuffer( frameBuffers[0] );
+	renderer->SetCurrentFramebuffer( frameBuffers[0] );
 }
 
 /*
@@ -494,7 +494,7 @@ GlowRenderer::EndPass
 */
 // FUNCTION: STBC 0x004e0c30
 void GlowRenderer::EndPass() {
-	renderer->VirtualSlot17();
+	renderer->SwapBuffers();
 	Blur();
 }
 
@@ -506,7 +506,6 @@ Clicks the camera with the glow's sorter in place of the renderer's.
 ================
 */
 // FUNCTION: STBC 0x004e0c50
-// DRAFT: inline budget: retail calls NiObject::DecRefCount out of line in the first SetSorter and expands the second; this build expands both, and keeps this in esi
 void GlowRenderer::RenderPass( NiCamera *camera, bool clear ) {
 	NiPointer<NiAccumulator> sorter = renderer->GetSorter();
 	renderer->SetSorter( accumulator );
@@ -536,28 +535,28 @@ void GlowRenderer::Blur() {
 
 	int i;
 	for ( i = 0; i < 4; i++ ) {
-		renderer->SetFrameBuffer( frameBuffers[i + 1] );
+		renderer->SetCurrentFramebuffer( frameBuffers[i + 1] );
 		renderer->ClearBuffer( NULL, 1 );
-		renderer->VirtualSlot38( NULL );
-		renderer->VirtualSlot43( true );
+		renderer->BeginPaint( NULL );
+		renderer->PushScreenPolyTransform( true );
 		renderer->SetPropertyState( shapes[i]->GetPropertyState() );
-		renderer->VirtualSlot45( shapes[i]->GetShapeData(), shapes[i]->GetWorldBound() );
-		renderer->VirtualSlot44();
-		renderer->VirtualSlot39();
+		renderer->RenderShape( shapes[i]->GetShapeData(), shapes[i]->GetWorldBound() );
+		renderer->PopScreenPolyTransform();
+		renderer->EndPaint();
 	}
 
-	renderer->SetFrameBuffer( frameBuffers[4] );
-	renderer->VirtualSlot38( NULL );
-	renderer->VirtualSlot43( true );
+	renderer->SetCurrentFramebuffer( frameBuffers[4] );
+	renderer->BeginPaint( NULL );
+	renderer->PushScreenPolyTransform( true );
 	renderer->ClearBuffer( NULL, 1 );
 	for ( i = 0; i < 3; i++ ) {
 		renderer->SetPropertyState( shapes[i + 3]->GetPropertyState() );
-		renderer->VirtualSlot45( shapes[i + 3]->GetShapeData(), shapes[i + 3]->GetWorldBound() );
+		renderer->RenderShape( shapes[i + 3]->GetShapeData(), shapes[i + 3]->GetWorldBound() );
 	}
-	renderer->VirtualSlot44();
-	renderer->VirtualSlot39();
+	renderer->PopScreenPolyTransform();
+	renderer->EndPaint();
 
-	renderer->SetFrameBuffer( 0 );
+	renderer->SetCurrentFramebuffer( 0 );
 	renderer->SetSorter( sorter );
 }
 
@@ -570,10 +569,10 @@ Draws the last quad, the blurred glow, over the scene.
 */
 // FUNCTION: STBC 0x004e0fa0
 void GlowRenderer::Composite() {
-	renderer->VirtualSlot38( NULL );
-	renderer->VirtualSlot43( true );
+	renderer->BeginPaint( NULL );
+	renderer->PushScreenPolyTransform( true );
 	renderer->SetPropertyState( shapes[6]->GetPropertyState() );
-	renderer->VirtualSlot45( shapes[6]->GetShapeData(), shapes[6]->GetWorldBound() );
-	renderer->VirtualSlot44();
-	renderer->VirtualSlot39();
+	renderer->RenderShape( shapes[6]->GetShapeData(), shapes[6]->GetWorldBound() );
+	renderer->PopScreenPolyTransform();
+	renderer->EndPaint();
 }

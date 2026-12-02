@@ -4,16 +4,44 @@
 #include <string.h>
 
 #include "NiMorphController.h"
+#include "NiBezFloatKey.h"
+#include "NiBezPosKey.h"
+#include "NiBezRotKey.h"
+#include "NiBezierCylinder.h"
 #include "NiBezierMesh.h"
+#include "NiBezierPatch.h"
+#include "NiBezierRectangle.h"
+#include "NiBezierRectangle2.h"
+#include "NiBezierRectangle3.h"
+#include "NiBezierSkinController.h"
+#include "NiBezierTriangle.h"
+#include "NiBezierTriangle2.h"
+#include "NiBezierTriangle3.h"
+#include "NiBezierTriangle4.h"
 #include "NiBound.h"
-#include "NiMorphKey.h"
+#include "NiColorKey.h"
+#include "NiDynamicEffect.h"
+#include "NiEulerRotKey.h"
 #include "NiKeyType6FloatKey.h"
+#include "NiLinColorKey.h"
+#include "NiLinFloatKey.h"
+#include "NiLinPosKey.h"
+#include "NiLinRotKey.h"
+#include "NiMorphKey.h"
 #include "NiMorpherController.h"
+#include "NiNode.h"
+#include "NiPosKey.h"
+#include "NiRotKey.h"
+#include "NiSkinController.h"
 #include "NiTCBFloatKey.h"
+#include "NiTCBPosKey.h"
+#include "NiTCBRotKey.h"
+#include "NiTriShape.h"
+#include "NiTriShapeDynamicData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007a97e0 _$E30
-// FUNCTION: STBC 0x007a97f0 _$E29
+// FUNCTION: STBC 0x007a97e0 _$E37
+// FUNCTION: STBC 0x007a97f0 _$E36
 // FUNCTION: STBC 0x007a9800 _$E41
 // FUNCTION: STBC 0x007a9810 _$E40
 // FUNCTION: STBC 0x007a9840 _$E45
@@ -22,48 +50,96 @@
 // FUNCTION: STBC 0x007a9870 _$E48
 // FUNCTION: STBC 0x007a9880 _$E53
 // FUNCTION: STBC 0x007a9890 _$E52
-// FUNCTION: STBC 0x007a98a0 _$E177
-// FUNCTION: STBC 0x007a98b0 _$E176
-// FUNCTION: STBC 0x007a98c0 _$E186
-// FUNCTION: STBC 0x007a98d0 _$E185
-// FUNCTION: STBC 0x007a98e0 _$E245
-// FUNCTION: STBC 0x007a98f0 _$E244
-// FUNCTION: STBC 0x007a9900 _$E248
-// FUNCTION: STBC 0x007a9910 _$E247
-// FUNCTION: STBC 0x007a9950 _$E213
-// FUNCTION: STBC 0x007a9960 _$E212
-// FUNCTION: STBC 0x007a99a0 _$E194
-// FUNCTION: STBC 0x007a99b0 _$E193
-// FUNCTION: STBC 0x007a99c0 _$E201
-// FUNCTION: STBC 0x007a99d0 _$E200
-// FUNCTION: STBC 0x007a99e0 _$E205
-// FUNCTION: STBC 0x007a99f0 _$E204
-// FUNCTION: STBC 0x007a9a00 _$E209
-// FUNCTION: STBC 0x007a9a10 _$E208
-// FUNCTION: STBC 0x007a9a20 _$E226
-// FUNCTION: STBC 0x007a9a30 _$E225
+// FUNCTION: STBC 0x007a98a0 _$E75
+// FUNCTION: STBC 0x007a98b0 _$E74
+// FUNCTION: STBC 0x007a98c0 _$E84
+// FUNCTION: STBC 0x007a98d0 _$E83
+// FUNCTION: STBC 0x007a98e0 _$E233
+// FUNCTION: STBC 0x007a98f0 _$E232
+// FUNCTION: STBC 0x007a9900 _$E236
+// FUNCTION: STBC 0x007a9910 _$E235
+// FUNCTION: STBC 0x007a9950 _$E116
+// FUNCTION: STBC 0x007a9960 _$E115
+// FUNCTION: STBC 0x007a99a0 _$E97
+// FUNCTION: STBC 0x007a99b0 _$E96
+// FUNCTION: STBC 0x007a99c0 _$E101
+// FUNCTION: STBC 0x007a99d0 _$E100
+// FUNCTION: STBC 0x007a99e0 _$E105
+// FUNCTION: STBC 0x007a99f0 _$E104
+// FUNCTION: STBC 0x007a9a00 _$E112
+// FUNCTION: STBC 0x007a9a10 _$E111
+// FUNCTION: STBC 0x007a9a20 _$E152
+// FUNCTION: STBC 0x007a9a30 _$E151
+// FUNCTION: STBC 0x007a9a40 _$E274
+// FUNCTION: STBC 0x007a9a50 _$E273
 // FUNCTION: STBC 0x007a9a60 _$E258
 // FUNCTION: STBC 0x007a9a70 _$E257
 // FUNCTION: STBC 0x007a9a80 _$E262
 // FUNCTION: STBC 0x007a9a90 _$E261
-// FUNCTION: STBC 0x007a9c40 _$E251
-// FUNCTION: STBC 0x007a9c50 _$E250
-// FUNCTION: STBC 0x007a9c60 _$E254
-// FUNCTION: STBC 0x007a9c70 _$E253
-// FUNCTION: STBC 0x007a9ca0 _$E218
-// FUNCTION: STBC 0x007a9cb0 _$E217
-// FUNCTION: STBC 0x007a9cc0 _$E222
-// FUNCTION: STBC 0x007a9cd0 _$E221
-// FUNCTION: STBC 0x007a9ce0 _$E230
-// FUNCTION: STBC 0x007a9cf0 _$E229
-// FUNCTION: STBC 0x007a9d00 _$E238
-// FUNCTION: STBC 0x007a9d10 _$E237
-// FUNCTION: STBC 0x007a9d20 _$E242
-// FUNCTION: STBC 0x007a9d30 _$E241
+// FUNCTION: STBC 0x007a9aa0 _$E133
+// FUNCTION: STBC 0x007a9ab0 _$E132
+// FUNCTION: STBC 0x007a9ac0 _$E248
+// FUNCTION: STBC 0x007a9ad0 _$E247
+// FUNCTION: STBC 0x007a9ae0 _$E136
+// FUNCTION: STBC 0x007a9af0 _$E135
+// FUNCTION: STBC 0x007a9b00 _$E265
+// FUNCTION: STBC 0x007a9b10 _$E264
+// FUNCTION: STBC 0x007a9b20 _$E145
+// FUNCTION: STBC 0x007a9b30 _$E144
+// FUNCTION: STBC 0x007a9b40 _$E251
+// FUNCTION: STBC 0x007a9b50 _$E250
+// FUNCTION: STBC 0x007a9b60 _$E148
+// FUNCTION: STBC 0x007a9b70 _$E147
+// FUNCTION: STBC 0x007a9b80 _$E268
+// FUNCTION: STBC 0x007a9b90 _$E267
+// FUNCTION: STBC 0x007a9ba0 _$E230
+// FUNCTION: STBC 0x007a9bb0 _$E229
+// FUNCTION: STBC 0x007a9bc0 _$E245
+// FUNCTION: STBC 0x007a9bd0 _$E244
+// FUNCTION: STBC 0x007a9be0 _$E119
+// FUNCTION: STBC 0x007a9bf0 _$E118
+// FUNCTION: STBC 0x007a9c00 _$E226
+// FUNCTION: STBC 0x007a9c10 _$E225
+// FUNCTION: STBC 0x007a9c20 _$E242
+// FUNCTION: STBC 0x007a9c30 _$E241
+// FUNCTION: STBC 0x007a9c40 _$E254
+// FUNCTION: STBC 0x007a9c50 _$E253
+// FUNCTION: STBC 0x007a9c60 _$E239
+// FUNCTION: STBC 0x007a9c70 _$E238
+// FUNCTION: STBC 0x007a9c80 _$E196
+// FUNCTION: STBC 0x007a9c90 _$E195
+// FUNCTION: STBC 0x007a9ca0 _$E170
+// FUNCTION: STBC 0x007a9cb0 _$E169
+// FUNCTION: STBC 0x007a9cc0 _$E174
+// FUNCTION: STBC 0x007a9cd0 _$E173
+// FUNCTION: STBC 0x007a9ce0 _$E156
+// FUNCTION: STBC 0x007a9cf0 _$E155
+// FUNCTION: STBC 0x007a9d00 _$E161
+// FUNCTION: STBC 0x007a9d10 _$E160
+// FUNCTION: STBC 0x007a9d20 _$E178
+// FUNCTION: STBC 0x007a9d30 _$E177
+// FUNCTION: STBC 0x007a9d40 _$E200
+// FUNCTION: STBC 0x007a9d50 _$E199
+// FUNCTION: STBC 0x007a9d60 _$E206
+// FUNCTION: STBC 0x007a9d70 _$E205
+// FUNCTION: STBC 0x007a9d80 _$E210
+// FUNCTION: STBC 0x007a9d90 _$E209
+// FUNCTION: STBC 0x007a9da0 _$E214
+// FUNCTION: STBC 0x007a9db0 _$E213
+// FUNCTION: STBC 0x007a9dc0 _$E218
+// FUNCTION: STBC 0x007a9dd0 _$E217
+// FUNCTION: STBC 0x007a9de0 _$E184
+// FUNCTION: STBC 0x007a9df0 _$E183
+// FUNCTION: STBC 0x007a9e00 _$E188
+// FUNCTION: STBC 0x007a9e10 _$E187
+// FUNCTION: STBC 0x007a9e20 _$E192
+// FUNCTION: STBC 0x007a9e30 _$E191
+// FUNCTION: STBC 0x007a9e40 _$E165
+// FUNCTION: STBC 0x007a9e50 _$E164
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007a97b0 _$E279
-// FUNCTION: STBC 0x007a97d0 _$E278
+// FUNCTION: STBC 0x007a97b0 _$E292
+// FUNCTION: STBC 0x007a97d0 _$E291
 // FUNCTION: STBC 0x007a9730 _$E17
 // FUNCTION: STBC 0x007a9740 _$E14
 // FUNCTION: STBC 0x007a9750 _$E16
@@ -73,30 +149,30 @@
 // FUNCTION: STBC 0x007a9790 _$E22
 // FUNCTION: STBC 0x007a97a0 _$E21
 
-// FUNCTION: STBC 0x007a82f0 _$E268
-// FUNCTION: STBC 0x007a8300 _$E264
-// FUNCTION: STBC 0x007a8320 _$E267
-// FUNCTION: STBC 0x007a8330 _$E265
+// FUNCTION: STBC 0x007a82f0 _$E280
+// FUNCTION: STBC 0x007a8300 _$E276
+// FUNCTION: STBC 0x007a8320 _$E279
+// FUNCTION: STBC 0x007a8330 _$E277
 // DATA: STBC 0x9A0558 ?rtti@NiMorphController@@2VNiRTTI@@B
 const NiRTTI NiMorphController::rtti( "NiMorphController", &NiTimeController::rtti );
 
 /*
 ================
-NiMorphController::Register
+NiMorphController::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7A8350 ?Register@NiMorphController@@SAHXZ
+// FUNCTION: STBC 0x7A8350 ?RegisterLoader@NiMorphController@@SAHXZ
 NiImplementRegister( NiMorphController )
 
 /*
 ================
-NiMorphController::FindController
+NiMorphController::GetController
 
 The first NiMorphController of the target's controllers.
 ================
 */
 // FUNCTION: STBC 0x7A84A0
-NiMorphController *NiMorphController::FindController( NiObjectNET *target ) {
+NiMorphController *NiMorphController::GetController( NiObjectNET *target ) {
 	for ( NiTimeController *controller = target->GetControllers(); controller; controller = controller->GetNext() ) {
 		NiMorphController *morphController = NiDynamicCast( NiMorphController, controller );
 		if ( morphController ) {
@@ -119,11 +195,11 @@ NiMorphController::NiMorphController() {
 	numTargets = 0;
 	numVertices = 0;
 	numKeys = 0;
-	unknown40 = 0;
-	bound = 0;
+	lastIndex = 0;
+	morphBound = 0;
 	keys = 0;
 	targets = 0;
-	keyType = NiFloatKey::NOINTERP;
+	type = NiFloatKey::NOINTERP;
 	triBasedTarget = false;
 }
 
@@ -145,7 +221,7 @@ NiMorphController::~NiMorphController() {
 	}
 
 	if ( keys ) {
-		if ( keyType == NiFloatKey::MORPHKEY ) {
+		if ( type == NiFloatKey::MORPHKEY ) {
 			for ( i = 0; i < numKeys; i++ ) {
 				delete (NiMorphKey *)keys[i];
 			}
@@ -157,7 +233,7 @@ NiMorphController::~NiMorphController() {
 		delete [] keys;
 	}
 
-	delete bound;
+	delete morphBound;
 }
 
 /*
@@ -177,7 +253,7 @@ void NiMorphController::SetTarget( NiObjectNET *target_ ) {
 		triBasedTarget = false;
 	}
 	NiTimeController::SetTarget( target_ );
-	VirtualSlot20();
+	CalculateMorphBound();
 }
 
 /*
@@ -192,13 +268,13 @@ void NiMorphController::SetKeys( NiFloatKey **keys_, unsigned int numKeys_, NiFl
 	if ( !keys_ || !numKeys_ ) {
 		numKeys = 0;
 		keys = 0;
-		keyType = NiFloatKey::NOINTERP;
+		type = NiFloatKey::NOINTERP;
 		return;
 	}
 
 	numKeys = numKeys_;
 	keys = keys_;
-	keyType = keyType_;
+	type = keyType_;
 	loKeyTime = keys[0]->GetTime();
 	hiKeyTime = keys[numKeys - 1]->GetTime();
 }
@@ -220,7 +296,7 @@ void NiMorphController::SetTargets( NiPoint3 **targets_, unsigned int numTargets
 	numTargets = numTargets_;
 	numVertices = numVertices_;
 	targets = targets_;
-	Unknown7A8AE0();
+	ComputeMorphBound();
 }
 
 /*
@@ -239,7 +315,7 @@ void NiMorphController::Update( float time ) {
 	}
 
 	// morph keys weight offsets from the first vertex set
-	if ( GetUnknown10() && keyType == NiFloatKey::MORPHKEY ) {
+	if ( GetUnknown10() && type == NiFloatKey::MORPHKEY ) {
 		SetUnknown10( false );
 		for ( unsigned int i = 1; i < numTargets; i++ ) {
 			for ( unsigned int j = 0; j < numVertices; j++ ) {
@@ -248,12 +324,12 @@ void NiMorphController::Update( float time ) {
 		}
 	}
 
-	if ( !bound ) {
-		Unknown7A8AE0();
+	if ( !morphBound ) {
+		ComputeMorphBound();
 	}
 
 	float scaledTime = ComputeScaledTime( time );
-	Unknown7A8880( scaledTime );
+	GenMorphInterp( scaledTime );
 
 	if ( triBasedTarget ) {
 		NiTriBasedGeom *geom = (NiTriBasedGeom *)target;
@@ -263,15 +339,15 @@ void NiMorphController::Update( float time ) {
 		geom->GetModelDataPointer()->IncRevisionID();
 	} else {
 		NiBezierMesh *mesh = (NiBezierMesh *)target;
-		mesh->Unknown830B80();
-		mesh->Unknown82FA40();
+		mesh->PlaceEdgePoints();
+		mesh->Retessellate();
 		mesh->UpdateWorldBound();
 	}
 }
 
 /*
 ================
-NiMorphController::Unknown7A8880
+NiMorphController::GenMorphInterp
 
 Morphs the target's vertices to the time (statements as the debug copy,
 AnimOnly.exe 0x4960F9): finds the keys around it
@@ -281,7 +357,7 @@ the base; the other keys start from zero.
 ================
 */
 // FUNCTION: STBC 0x7A8880
-void NiMorphController::Unknown7A8880( float time ) {
+void NiMorphController::GenMorphInterp( float time ) {
 	if ( numKeys < 2 ) {
 		return;
 	}
@@ -290,30 +366,30 @@ void NiMorphController::Unknown7A8880( float time ) {
 	float nextTime;
 	float lastTime;
 	if ( keys[0]->GetTime() >= time ) {
-		unknown40 = 0;
+		lastIndex = 0;
 		next = 1;
 		lastTime = keys[0]->GetTime();
 		nextTime = keys[1]->GetTime();
 	} else if ( keys[numKeys - 1]->GetTime() <= time ) {
-		unknown40 = numKeys - 2;
+		lastIndex = numKeys - 2;
 		next = numKeys - 1;
-		lastTime = keys[unknown40]->GetTime();
+		lastTime = keys[lastIndex]->GetTime();
 		nextTime = keys[next]->GetTime();
 	} else {
-		if ( keys[unknown40]->GetTime() > time ) {
-			unknown40 = 0;
+		if ( keys[lastIndex]->GetTime() > time ) {
+			lastIndex = 0;
 			next = 1;
 		} else {
-			next = unknown40 + 1;
+			next = lastIndex + 1;
 		}
-		lastTime = keys[unknown40]->GetTime();
+		lastTime = keys[lastIndex]->GetTime();
 		nextTime = keys[next]->GetTime();
 		for ( ; next <= numKeys - 1; next++ ) {
 			nextTime = keys[next]->GetTime();
 			if ( time < nextTime ) {
 				break;
 			}
-			unknown40++;
+			lastIndex++;
 			lastTime = nextTime;
 		}
 		assert( nextTime != lastTime );
@@ -321,12 +397,12 @@ void NiMorphController::Unknown7A8880( float time ) {
 
 	float t = ( time - lastTime ) / ( nextTime - lastTime );
 	float *weights;
-	if ( keyType == NiFloatKey::MORPHKEY ) {
-		weights = NiMorphKey::InterpolateValues( t, (NiMorphKey *)keys[unknown40], (NiMorphKey *)keys[next], numTargets );
+	if ( type == NiFloatKey::MORPHKEY ) {
+		weights = NiMorphKey::InterpolateValues( t, (NiMorphKey *)keys[lastIndex], (NiMorphKey *)keys[next], numTargets );
 	} else {
 		// KEYTYPE6 is CUBICKEY in the original
-		assert( keyType == NiFloatKey::KEYTYPE6 );
-		weights = NiKeyType6FloatKey::InterpolateValues( t, keys[unknown40], keys[next], numTargets );
+		assert( type == NiFloatKey::KEYTYPE6 );
+		weights = NiKeyType6FloatKey::InterpolateValues( t, keys[lastIndex], keys[next], numTargets );
 	}
 
 	unsigned short vertexCount;
@@ -343,7 +419,7 @@ void NiMorphController::Unknown7A8880( float time ) {
 
 	unsigned int first;	// the first target summed (name invented)
 	unsigned short j;
-	if ( keyType == NiFloatKey::MORPHKEY ) {
+	if ( type == NiFloatKey::MORPHKEY ) {
 		for ( j = 0; j < vertexCount; j++ ) {
 			vertices[j] = targets[0][j];
 		}
@@ -365,7 +441,7 @@ void NiMorphController::Unknown7A8880( float time ) {
 
 /*
 ================
-NiMorphController::Unknown7A8AE0
+NiMorphController::ComputeMorphBound
 
 Rebuilds the bound: the target morphed at each key's time, the bounds of
 its vertices merged. An NiTriBasedGeom takes the result as its model
@@ -373,16 +449,16 @@ bound.
 ================
 */
 // FUNCTION: STBC 0x7A8AE0
-void NiMorphController::Unknown7A8AE0() {
+void NiMorphController::ComputeMorphBound() {
 	if ( !keys || !target ) {
 		return;
 	}
 
-	if ( !bound ) {
-		bound = new NiBound;
+	if ( !morphBound ) {
+		morphBound = new NiBound;
 	}
 	for ( unsigned int i = 0; i < numKeys; i++ ) {
-		Unknown7A8880( keys[i]->GetTime() );
+		GenMorphInterp( keys[i]->GetTime() );
 
 		unsigned short vertexCount;
 		NiPoint3 *vertices;
@@ -399,14 +475,14 @@ void NiMorphController::Unknown7A8AE0() {
 		NiBound keyBound;
 		keyBound.ComputeFromData( vertexCount, vertices );
 		if ( i == 0 ) {
-			*bound = keyBound;
+			*morphBound = keyBound;
 		} else {
-			bound->Merge( &keyBound );
+			morphBound->Merge( &keyBound );
 		}
 	}
 
 	if ( triBasedTarget ) {
-		( (NiTriBasedGeom *)target )->SetModelBound( *bound );
+		( (NiTriBasedGeom *)target )->SetModelBound( *morphBound );
 	}
 }
 
@@ -436,11 +512,11 @@ void NiMorphController::CopyMembers( NiMorphController *dest ) {
 	dest->numTargets = numTargets;
 	dest->numVertices = numVertices;
 	dest->numKeys = numKeys;
-	dest->keyType = keyType;
+	dest->type = type;
 
 	dest->keys = new NiFloatKey *[numKeys];
 	assert( dest->keys );
-	NiFloatKey::CopyFunction copy = NiFloatKey::GetCopyFunction( keyType );
+	NiFloatKey::CopyFunction copy = NiFloatKey::GetCopyFunction( type );
 	assert( copy );
 	unsigned int i;
 	for ( i = 0; i < numKeys; i++ ) {
@@ -455,14 +531,14 @@ void NiMorphController::CopyMembers( NiMorphController *dest ) {
 		memcpy( dest->targets[i], targets[i], numVertices * sizeof( NiPoint3 ) );
 	}
 
-	dest->bound = new NiBound;
-	assert( dest->bound );
-	*dest->bound = *bound;
+	dest->morphBound = new NiBound;
+	assert( dest->morphBound );
+	*dest->morphBound = *morphBound;
 }
 
 /*
 ================
-NiMorphController::CreateObject
+NiMorphController::CreateFromStream
 
 A file of the old format holds the controller itself: it is loaded, then
 converted at once to an NiMorpherController over an NiMorphData. Its keys
@@ -474,9 +550,9 @@ timing and, once the old one is released, nothing else.
 */
 // FUNCTION: STBC 0x7A8DD0
 // PARKED: declaration count: the frame slots flip with the declarations the unit sees (ctxscan: exact only at 13, 26-33 and 39-60 more; listed in config/declaration_sensitive.txt)
-void NiMorphController::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiMorphController::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiMorphController *controller = new NiMorphController;
-	stream.SetLoadRecord( new NiMorphControllerLoadRecord );
+	stream.SetLoadRecord( new NiMorphController::LinkRecord );
 	controller->LoadBinary( stream );
 
 	unsigned int numTargets_;
@@ -531,8 +607,8 @@ void NiMorphController::CreateObject( NiStream &stream, NiObject *&object ) {
 	morpher->SetBeginKeyTime( controller->GetBeginKeyTime() );
 	morpher->SetEndKeyTime( controller->GetEndKeyTime() );
 	object = morpher;
-	NiLoadRecord *record = stream.GetLoadRecord();
-	stream.SetObjectFromLinkID( record->linkID, object );
+	NiStream::LinkRecord *record = stream.GetLoadRecord();
+	stream.ChangeHashObject( record->linkID, object );
 	delete controller;
 }
 
@@ -559,17 +635,17 @@ void NiMorphController::LoadBinary( NiStream &stream ) {
 	unsigned int uiNumKeys;
 	NiStreamLoadBinary( stream, uiNumKeys );
 
-	bound = new NiBound;
-	assert( bound );
-	bound->LoadBinary( stream );
+	morphBound = new NiBound;
+	assert( morphBound );
+	morphBound->LoadBinary( stream );
 
 	NiFloatKey::KeyType eType;
 	NiStreamLoadEnum( stream, eType );
-	keyType = eType;
+	type = eType;
 
 	NiFloatKey **ppKeys = new NiFloatKey *[uiNumKeys];
 	assert( ppKeys );
-	NiFloatKey::CreateFunction cf = NiFloatKey::GetCreateFunction( keyType );
+	NiFloatKey::CreateFunction cf = NiFloatKey::GetCreateFunction( type );
 	unsigned int uiI;
 	for ( uiI = 0; uiI < uiNumKeys; uiI++ ) {
 		ppKeys[uiI] = cf( stream, uiNumTargets );
@@ -634,16 +710,16 @@ void NiMorphController::SaveBinary( NiStream &stream ) {
 	NiStreamSaveBinary( stream, numVertices );
 	NiStreamSaveBinary( stream, numKeys );
 
-	if ( !bound ) {
-		bound = new NiBound;
-		assert( bound );
-		bound->SetCenter( NiPoint3::ZERO );
-		bound->SetRadius( 0.0f );
+	if ( !morphBound ) {
+		morphBound = new NiBound;
+		assert( morphBound );
+		morphBound->SetCenter( NiPoint3::ZERO );
+		morphBound->SetRadius( 0.0f );
 	}
-	bound->SaveBinary( stream );
+	morphBound->SaveBinary( stream );
 
-	NiStreamSaveEnum( stream, keyType );
-	NiFloatKey::SaveFunction saveFunc = NiFloatKey::GetSaveFunction( keyType );	// (name invented; fits the /Od frame order)
+	NiStreamSaveEnum( stream, type );
+	NiFloatKey::SaveFunction saveFunc = NiFloatKey::GetSaveFunction( type );	// (name invented; fits the /Od frame order)
 	unsigned int i;
 	for ( i = 0; i < numKeys; i++ ) {
 		saveFunc( stream, keys[i], numTargets );
@@ -675,15 +751,15 @@ bool NiMorphController::IsEqual( NiObject *object ) {
 		|| numTargets != other->numTargets
 		|| numVertices != other->numVertices
 		|| numKeys != other->numKeys
-		|| keyType != other->keyType ) {
+		|| type != other->type ) {
 		return false;
 	}
 
-	if ( *bound != *other->bound ) {
+	if ( *morphBound != *other->morphBound ) {
 		return false;
 	}
 
-	NiFloatKey::EqualFunction equal = NiFloatKey::GetEqualFunction( keyType );
+	NiFloatKey::EqualFunction equal = NiFloatKey::GetEqualFunction( type );
 	assert( equal );
 	unsigned int i;
 	for ( i = 0; i < numKeys; i++ ) {

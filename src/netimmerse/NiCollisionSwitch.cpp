@@ -16,15 +16,15 @@
 // FUNCTION: STBC 0x007f9370 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f93a0 _$E30
+// FUNCTION: STBC 0x007f93a0 _$E37
 // FUNCTION: STBC 0x007f93b0 _$E41
 // FUNCTION: STBC 0x007f93c0 _$E45
 // FUNCTION: STBC 0x007f93d0 _$E49
 // FUNCTION: STBC 0x007f93e0 _$E53
-// FUNCTION: STBC 0x007f93f0 _$E177
-// FUNCTION: STBC 0x007f9410 _$E186
-// FUNCTION: STBC 0x007f9460 _$E190
-// FUNCTION: STBC 0x007f9400 _$E182
+// FUNCTION: STBC 0x007f93f0 _$E75
+// FUNCTION: STBC 0x007f9410 _$E84
+// FUNCTION: STBC 0x007f9460 _$E88
+// FUNCTION: STBC 0x007f9400 _$E80
 
 // FUNCTION: STBC 0x007f8cc0 _$E219
 // FUNCTION: STBC 0x007f8ce0 _$E216
@@ -33,23 +33,23 @@ const NiRTTI NiCollisionSwitch::rtti( "NiCollisionSwitch", &NiNode::rtti );
 
 /*
 ================
-NiCollisionSwitch::Register
+NiCollisionSwitch::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7F8D00 ?Register@NiCollisionSwitch@@SAHXZ
+// FUNCTION: STBC 0x7F8D00 ?RegisterLoader@NiCollisionSwitch@@SAHXZ
 NiImplementRegister( NiCollisionSwitch )
 
 /*
 ================
-NiCollisionSwitch::TestCollisions
+NiCollisionSwitch::TestCollision
 
 NiNode's test while propagating, else no collision.
 ================
 */
 // FUNCTION: STBC 0x7F8E50
-bool NiCollisionSwitch::TestCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
+bool NiCollisionSwitch::TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
 	if ( GetPropagate() ) {
-		return NiNode::TestCollisions( deltaTime, record0, record1 );
+		return NiNode::TestCollision( deltaTime, record0, record1 );
 	}
 	return false;
 }
@@ -114,15 +114,15 @@ void NiCollisionSwitch::CopyMembers( NiCollisionSwitch *dest ) {
 
 /*
 ================
-NiCollisionSwitch::CreateObject
+NiCollisionSwitch::CreateFromStream
 
 Creates the node and loads it.
 ================
 */
 // FUNCTION: STBC 0x7F8F90
-void NiCollisionSwitch::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiCollisionSwitch::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiCollisionSwitch *node = new NiCollisionSwitch;
-	stream.SetLoadRecord( new NiCollisionSwitchLoadRecord );
+	stream.SetLoadRecord( new NiCollisionSwitch::LinkRecord );
 	node->LoadBinary( stream );
 	object = node;
 }

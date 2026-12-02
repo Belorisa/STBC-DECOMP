@@ -8,7 +8,7 @@
 	(key, value) pairs.
 
 	0x14 bytes: a vtable (0x896340: the scalar deleting destructor, then
-	WriteToStream and ReadFromStream) and the map (vtable 0x89634C).
+	Serialize and UnSerialize) and the map (vtable 0x89634C).
 
 	Evidence: TGAttrObject's SetAttrValue (0x6F3400) allocates 0x14 bytes
 	and constructs this (0x6F65C0) on first use; LookupAttrValue,
@@ -43,8 +43,8 @@ public:
 					TGAttrTable( void );
 	virtual			~TGAttrTable( void );
 
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 
 	bool			CopyFrom( TGAttrTable *other );
 	bool			Merge( TGAttrTable *other, bool overwrite );

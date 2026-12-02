@@ -44,12 +44,12 @@ public:
 	virtual void	LostFocus( void );
 	virtual int		Update( double time );
 	virtual bool	IsDormant( void );
-	virtual PyObject *	VirtualSlot15( void );
-	virtual bool	WriteToStream( TGStream *stream );
+	virtual PyObject *	CreatePythonInstance( void );
+	virtual bool	Serialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual int		GetAIType( void );
-	virtual bool	VirtualSlot20( int type );
+	virtual bool	IsAIType( int type );
 
 	// The AI joins the choice; the RandomAI owns it.
 	void			AddAI( ArtificialIntelligence *ai );

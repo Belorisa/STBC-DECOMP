@@ -7,7 +7,7 @@
 	whether it connects to the next.
 
 	Evidence: the NiRTTI (0x9A2100, initialised at 0x7FE1F0) is named
-	"NiLinesData" with NiGeometryData's as its base; CreateObject
+	"NiLinesData" with NiGeometryData's as its base; CreateFromStream
 	(0x7FE4C0) allocates 0x38 bytes, runs NiGeometryData's constructor,
 	stores the vtable 0x899D40 (16 slots; the load record's follows) and
 	clears the pointer at 0x34. Only slot 14 is overridden past the
@@ -24,20 +24,20 @@
 #include "NiStream.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiLinesDataLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a
-vtable of its own (0x899D80). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x007FE560 ??_GNiLinesDataLoadRecord@@UAEPAXI@Z
-class NiLinesDataLoadRecord : public NiObjectLoadRecord {
-};
-
 class NiLinesData : public NiGeometryData {
 public:
+	/*
+	================
+	NiLinesData::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a
+	vtable of its own (0x899D80). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x007FE560 ??_GLinkRecord@NiLinesData@@UAEPAXI@Z
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x7FE900 ?GetRTTI@NiLinesData@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -68,8 +68,8 @@ public:
 	void					SetData( bool *flags_ );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

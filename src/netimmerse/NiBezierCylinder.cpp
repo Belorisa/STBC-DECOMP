@@ -14,35 +14,35 @@
 // FUNCTION: STBC 0x00850ce0 _$E15
 // FUNCTION: STBC 0x00850cf0 _$E23
 // FUNCTION: STBC 0x00850d10 _$E21
-// FUNCTION: STBC 0x00851070 _$E243
+// FUNCTION: STBC 0x00851070 _$E144
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0084ca20 _$E234
-// FUNCTION: STBC 0x0084ca40 _$E231
+// FUNCTION: STBC 0x0084ca20 _$E133
+// FUNCTION: STBC 0x0084ca40 _$E130
 // FUNCTION: STBC 0x00850e80 _$E37
 // FUNCTION: STBC 0x00850e90 _$E41
 // FUNCTION: STBC 0x00850ea0 _$E45
 // FUNCTION: STBC 0x00850eb0 _$E49
 // FUNCTION: STBC 0x00851060 _$E53
-// FUNCTION: STBC 0x00851090 _$E177
-// FUNCTION: STBC 0x00851130 _$E185
-// FUNCTION: STBC 0x00851140 _$E189
-// FUNCTION: STBC 0x00851150 _$E193
-// FUNCTION: STBC 0x00851160 _$E197
-// FUNCTION: STBC 0x00851170 _$E205
-// FUNCTION: STBC 0x008511b0 _$E209
-// FUNCTION: STBC 0x008511c0 _$E224
-// FUNCTION: STBC 0x008511d0 _$E228
+// FUNCTION: STBC 0x00851090 _$E75
+// FUNCTION: STBC 0x00851130 _$E87
+// FUNCTION: STBC 0x00851140 _$E91
+// FUNCTION: STBC 0x00851150 _$E95
+// FUNCTION: STBC 0x00851160 _$E99
+// FUNCTION: STBC 0x00851170 _$E104
+// FUNCTION: STBC 0x008511b0 _$E108
+// FUNCTION: STBC 0x008511c0 _$E123
+// FUNCTION: STBC 0x008511d0 _$E127
 
 // DATA: STBC 0x9B32C0 ?rtti@NiBezierCylinder@@2VNiRTTI@@B
 const NiRTTI NiBezierCylinder::rtti( "NiBezierCylinder", &NiBezierPatch::rtti );
 
 /*
 ================
-NiBezierCylinder::Register
+NiBezierCylinder::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x84CA60 ?Register@NiBezierCylinder@@SAHXZ
+// FUNCTION: STBC 0x84CA60 ?RegisterLoader@NiBezierCylinder@@SAHXZ
 NiImplementRegister( NiBezierCylinder )
 
 /*
@@ -54,11 +54,11 @@ control points.
 ================
 */
 // FUNCTION: STBC 0x84CBB0 ??0NiBezierCylinder@@QAE@GPAVNiPoint3@@PAVNiPoint2@@PAVNiColorA@@_N@Z
-NiBezierCylinder::NiBezierCylinder( unsigned short degree_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool unknown08 )
-	: NiBezierPatch( degree_, 2 * ( degree_ + 1 ), vertices_, textures_, colors_, unknown08 ) {
+NiBezierCylinder::NiBezierCylinder( unsigned short degree_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool computeNormals )
+	: NiBezierPatch( degree_, 2 * ( degree_ + 1 ), vertices_, textures_, colors_, computeNormals ) {
 	order = degree_ + 1;
-	unknown14E = degree_ - 1;
-	unknown160 = 0;
+	bendOrder = degree_ - 1;
+	innerRows = 0;
 	AllocatePowers();
 	ComputeBinomials();
 }
@@ -71,12 +71,12 @@ NiBezierCylinder::NiBezierCylinder
 // FUNCTION: STBC 0x84CC80 ??0NiBezierCylinder@@QAE@XZ
 NiBezierCylinder::NiBezierCylinder() {
 	order = 0;
-	unknown14E = 0;
+	bendOrder = 0;
 	binomials = 0;
-	unknown154 = 0;
+	bendBinomials = 0;
 	powers = 0;
 	complementPowers = 0;
-	unknown160 = 0;
+	innerRows = 0;
 }
 
 /*
@@ -89,7 +89,7 @@ NiBezierCylinder::~NiBezierCylinder() {
 	delete [] powers;
 	delete [] complementPowers;
 	delete [] binomials;
-	delete [] unknown154;
+	delete [] bendBinomials;
 }
 
 /*
@@ -135,12 +135,12 @@ void NiBezierCylinder::ComputeBinomials() {
 	}
 
 	binomials = new float[order];
-	unknown154 = new float[unknown14E];
-	for ( i = 0; i < unknown14E; i++ ) {
-		unknown154[i] = triangle[degree - 2][i];
+	bendBinomials = new float[bendOrder];
+	for ( i = 0; i < bendOrder; i++ ) {
+		bendBinomials[i] = triangle[degree - 2][i];
 		binomials[i] = triangle[degree][i];
 	}
-	binomials[unknown14E] = triangle[degree][unknown14E];
+	binomials[bendOrder] = triangle[degree][bendOrder];
 	binomials[degree] = triangle[degree][degree];
 
 	delete [] triangle[0];
@@ -149,91 +149,91 @@ void NiBezierCylinder::ComputeBinomials() {
 
 /*
 ================
-NiBezierCylinder::VirtualSlot40
+NiBezierCylinder::GetMaxLevel
 
 The level is computed into a float local first, as the SDK's debug copy
 shows (AnimOnly.exe 0x4F2F57, NiBezierCylinder.cpp).
 ================
 */
 // FUNCTION: STBC 0x84CF20
-unsigned char NiBezierCylinder::VirtualSlot40() {
-	float maxLevel = 15.0f - logf( 3.0f * ( unknown160 + 1 ) ) / logf( 2.0f );
+unsigned char NiBezierCylinder::GetMaxLevel() {
+	float maxLevel = 15.0f - logf( 3.0f * ( innerRows + 1 ) ) / logf( 2.0f );
 	return (unsigned char)maxLevel;
 }
 
 /*
 ================
-NiBezierCylinder::VirtualSlot47
+NiBezierCylinder::GetCurvePointCount
 ================
 */
 // FUNCTION: STBC 0x84CF60
-unsigned short NiBezierCylinder::VirtualSlot47() {
-	return ( 1 << VirtualSlot40() ) + 1;
+unsigned short NiBezierCylinder::GetCurvePointCount() {
+	return ( 1 << GetMaxLevel() ) + 1;
 }
 
 /*
 ================
-NiBezierCylinder::VirtualSlot39
+NiBezierCylinder::SetLevel
 ================
 */
 // FUNCTION: STBC 0x84CF80
-void NiBezierCylinder::VirtualSlot39( unsigned char level_ ) {
-	if ( level != level_ && level_ <= VirtualSlot40() ) {
+void NiBezierCylinder::SetLevel( unsigned char level_ ) {
+	if ( level != level_ && level_ <= GetMaxLevel() ) {
 		level = level_;
-		Unknown8330E0( level_ );
+		Tessellate( level_ );
 	}
 }
 
 /*
 ================
-NiBezierCylinder::Unknown84CFB0
+NiBezierCylinder::SetInnerRows
 ================
 */
 // FUNCTION: STBC 0x84CFB0
-void NiBezierCylinder::Unknown84CFB0( unsigned char unknown160_ ) {
-	if ( unknown160 == unknown160_ || unknown160_ > Unknown84D020() ) {
+void NiBezierCylinder::SetInnerRows( unsigned char innerRows_ ) {
+	if ( innerRows == innerRows_ || innerRows_ > GetMaxInnerRows() ) {
 		return;
 	}
 
-	unknown160 = unknown160_;
-	Unknown8330E0( level );
+	innerRows = innerRows_;
+	Tessellate( level );
 }
 
 /*
 ================
-NiBezierCylinder::Unknown84D020
+NiBezierCylinder::GetMaxInnerRows
 
-The SDK's debug copy (AnimOnly.exe 0x4F3114) writes powf( 2.0f, ... ) / 3.0f
-into a float local; that spelling reads C2's folded reciprocal instead of the
-1/3 constant the tree's other readers share, so the release spelling stays.
+The SDK's debug copy (AnimOnly.exe 0x4F3114) has this body statement for
+statement: powf, the division by three and the float local.
 ================
 */
 // FUNCTION: STBC 0x84D020
-unsigned char NiBezierCylinder::Unknown84D020() {
-	return (unsigned char)( (float)pow( 2.0, 15.0f - level ) * ( 1.0f / 3.0f ) - 1.0f );
+unsigned char NiBezierCylinder::GetMaxInnerRows() {
+	float maxLevel = powf( 2.0f, 15.0f - level ) / 3.0f - 1.0f;	// (name invented)
+	return (unsigned char)maxLevel;
 }
 
 /*
 ================
-NiBezierCylinder::VirtualSlot48
+NiBezierCylinder::GetEdgePointCount
 ================
 */
 // FUNCTION: STBC 0x84D060
-unsigned short NiBezierCylinder::VirtualSlot48() {
-	return unknown160 + 2;
+unsigned short NiBezierCylinder::GetEdgePointCount() {
+	return innerRows + 2;
 }
 
 /*
 ================
-NiBezierCylinder::VirtualSlot43
+NiBezierCylinder::ComputeWeights
 
 Fills the power tables for the parameter and builds the Bernstein weights
 of the control points (weights) and, when the patch has normals, their
-derivative weights (uDerivatives). The second argument is unused.
+derivative weights (duWeight). The second argument is unused.
 ================
 */
 // FUNCTION: STBC 0x84D070
-void NiBezierCylinder::VirtualSlot43( float t, float ) {
+void NiBezierCylinder::ComputeWeights( float t, float ) {
 	float complement = 1.0f - t;
 	int i;
 	int j;
@@ -246,17 +246,17 @@ void NiBezierCylinder::VirtualSlot43( float t, float ) {
 		weights[i] = binomials[i] * powers[i] * complementPowers[j];
 	}
 	if ( normals != NULL ) {
-		uDerivatives[0] = -(int)degree * complementPowers[unknown14E];
-		uDerivatives[degree] = degree * powers[unknown14E];
-		for ( i = 1, j = unknown14E; i < degree; i++, j-- ) {
-			uDerivatives[i] = binomials[i] * ( i * complement - j * t ) * powers[i - 1] * complementPowers[j - 1];
+		duWeight[0] = -(int)degree * complementPowers[bendOrder];
+		duWeight[degree] = degree * powers[bendOrder];
+		for ( i = 1, j = bendOrder; i < degree; i++, j-- ) {
+			duWeight[i] = binomials[i] * ( i * complement - j * t ) * powers[i - 1] * complementPowers[j - 1];
 		}
 	}
 }
 
 /*
 ================
-NiBezierCylinder::VirtualSlot41
+NiBezierCylinder::AddVertex
 
 The evaluator: the point at ( u, v ) lies between the two rows' curves at
 u, blended linearly in v. Adds its position, its texture coordinates in
@@ -265,55 +265,55 @@ row's tangent and the rule between the rows) to the tessellated sets and
 returns the index of the new vertex.
 ================
 */
-// FUNCTION: STBC 0x84D1F0 ?VirtualSlot41@NiBezierCylinder@@UAEIMM@Z
+// FUNCTION: STBC 0x84D1F0 ?AddVertex@NiBezierCylinder@@UAEIMM@Z
 // The statements are the debug copy's (AnimOnly.exe 0x4F33C6).
-unsigned int NiBezierCylinder::VirtualSlot41( float u, float v ) {
+unsigned int NiBezierCylinder::AddVertex( float u, float v ) {
 	float w = 1.0f - v;
-	VirtualSlot43( u, v );
+	ComputeWeights( u, v );
 
 	int i;
 	int j;
-	NiPoint3 point0 = weights[0] * vertices[0];	// (name invented; fits the /Od frame order)
-	NiPoint3 point1 = weights[0] * vertices[order];	// (name invented; fits the /Od frame order)
+	NiPoint3 point0 = weights[0] * ctrlPoint[0];	// (name invented; fits the /Od frame order)
+	NiPoint3 point1 = weights[0] * ctrlPoint[order];	// (name invented; fits the /Od frame order)
 	for ( i = 1, j = order + 1; i <= degree; i++, j++ ) {
-		point0 += weights[i] * vertices[i];
-		point1 += weights[i] * vertices[j];
+		point0 += weights[i] * ctrlPoint[i];
+		point1 += weights[i] * ctrlPoint[j];
 	}
 	unsigned int vertex = positions->Add( w * point0 + v * point1 );	// (name invented; fits the /Od frame order)
 
 	if ( textureCoordinates ) {
 		for ( unsigned short set = 0; set < textureSets; set++ ) {
-			unsigned short offset = set * unknownD6;	// (name invented; fits the /Od frame order)
-			NiPoint2 textureCoord0 = weights[0] * textures[offset];	// (name invented; fits the /Od frame order)
-			NiPoint2 textureCoord1 = weights[0] * textures[order + offset];	// (name invented; fits the /Od frame order)
+			unsigned short offset = set * ctrlArraySize;	// (name invented; fits the /Od frame order)
+			NiPoint2 textureCoord0 = weights[0] * ctrlTexture[offset];	// (name invented; fits the /Od frame order)
+			NiPoint2 textureCoord1 = weights[0] * ctrlTexture[order + offset];	// (name invented; fits the /Od frame order)
 			// BUG: the later control points are read from the first set
 			// whatever set is being evaluated
 			for ( i = 1, j = order + 1; i <= degree; i++, j++ ) {
-				textureCoord0 += weights[i] * textures[i];
-				textureCoord1 += weights[i] * textures[j];
+				textureCoord0 += weights[i] * ctrlTexture[i];
+				textureCoord1 += weights[i] * ctrlTexture[j];
 			}
 			textureCoordinates->Add( set, w * textureCoord0 + v * textureCoord1 );
 		}
 	}
 
 	if ( vertexColors ) {
-		NiColorA color0 = weights[0] * colors[0];
-		NiColorA color1 = weights[0] * colors[order];
+		NiColorA color0 = weights[0] * ctrlColor[0];
+		NiColorA color1 = weights[0] * ctrlColor[order];
 		for ( i = 1, j = order + 1; i <= degree; i++, j++ ) {
-			color0 += weights[i] * colors[i];
-			color1 += weights[i] * colors[j];
+			color0 += weights[i] * ctrlColor[i];
+			color1 += weights[i] * ctrlColor[j];
 		}
 		vertexColors->Add( w * color0 + v * color1 );
 	}
 
 	if ( normals ) {
-		NiPoint3 tangent = uDerivatives[0] * vertices[0];
+		NiPoint3 tangent = duWeight[0] * ctrlPoint[0];
 		for ( i = 1; i <= degree; i++ ) {
-			tangent += uDerivatives[i] * vertices[i];
+			tangent += duWeight[i] * ctrlPoint[i];
 		}
-		NiPoint3 rule = weights[0] * ( vertices[order] - vertices[0] );
+		NiPoint3 rule = weights[0] * ( ctrlPoint[order] - ctrlPoint[0] );
 		for ( i = 1, j = order + 1; i <= degree; i++, j++ ) {
-			rule += weights[i] * ( vertices[j] - vertices[i] );
+			rule += weights[i] * ( ctrlPoint[j] - ctrlPoint[i] );
 		}
 		normals->Add( tangent.UnitCross( rule ) );
 	}
@@ -322,17 +322,17 @@ unsigned int NiBezierCylinder::VirtualSlot41( float u, float v ) {
 
 /*
 ================
-NiBezierCylinder::VirtualSlot44
+NiBezierCylinder::TessellateUniform
 
 Tessellates the patch as a regular grid at the level: 2 ^ level segments
-along the curve and unknown160 + 1 rows across it, two triangles to a cell.
+along the curve and innerRows + 1 rows across it, two triangles to a cell.
 ================
 */
 // FUNCTION: STBC 0x84D9F0
 // The statements are the debug copy's (AnimOnly.exe 0x4F3B02).
-void NiBezierCylinder::VirtualSlot44( unsigned char level_ ) {
+void NiBezierCylinder::TessellateUniform( unsigned char level_ ) {
 	unsigned short segments = 1 << level_;
-	unsigned short rowCount = unknown160 + 1;	// (name invented; fits the /Od frame order)
+	unsigned short rowCount = innerRows + 1;	// (name invented; fits the /Od frame order)
 	unsigned short row;	// (name invented; fits the /Od frame order)
 	unsigned short segment;	// (name invented; fits the /Od frame order)
 
@@ -346,7 +346,7 @@ void NiBezierCylinder::VirtualSlot44( unsigned char level_ ) {
 		float v = row * rowStep;
 		for ( segment = 0; segment <= segments; segment++ ) {
 			float u = segment * segmentStep;
-			VirtualSlot41( u, v );
+			AddVertex( u, v );
 		}
 	}
 
@@ -380,7 +380,7 @@ void NiBezierCylinder::VirtualSlot44( unsigned char level_ ) {
 
 /*
 ================
-NiBezierCylinder::VirtualSlot45
+NiBezierCylinder::TessellateAdaptive
 
 Sizes the sets for the level, evaluates the points of the two edge curves
 into the vertex cache, then has slot 49 build the rest, and recomputes the
@@ -389,26 +389,26 @@ model bound.
 */
 // FUNCTION: STBC 0x84DDA0
 // The statements are the debug copy's (AnimOnly.exe 0x4F3E03).
-void NiBezierCylinder::VirtualSlot45( unsigned char level_ ) {
+void NiBezierCylinder::TessellateAdaptive( unsigned char level_ ) {
 	unsigned short segments = 1 << level_;
-	unsigned short rowCount = unknown160 + 1;	// (name invented; fits the /Od frame order)
+	unsigned short rowCount = innerRows + 1;	// (name invented; fits the /Od frame order)
 
 	vertexCount = ( segments + 1 ) * ( rowCount + 1 );
 	triangleCount = 2 * segments * rowCount;
 	float rowStep = 1.0f / rowCount;	// (name invented; fits the /Od frame order)
-	unsigned short curvePoints = VirtualSlot47();
-	unsigned short edgeCount = VirtualSlot48();	// (name invented; fits the /Od frame order)
+	unsigned short curvePoints = GetCurvePointCount();
+	unsigned short edgeCount = GetEdgePointCount();	// (name invented; fits the /Od frame order)
 	CreateSets();
 
 	vertexCache.cache->NextStamp();
 	for ( int i = 0; i < 2 * edgeCount; i++ ) {
 		float u = ( i % 2 ) ? 1.0f : 0.0f;
 		float v = i / 2 * rowStep;
-		vertexCache.cache->Set( curvePoints * ( i / 2 ) + ( curvePoints - 1 ) * ( i % 2 ), VirtualSlot41( u, v ) );
+		vertexCache.cache->Set( curvePoints * ( i / 2 ) + ( curvePoints - 1 ) * ( i % 2 ), AddVertex( u, v ) );
 	}
 
 	unsigned short *scratch = new unsigned short[3 * edgeCount];	// (name invented; fits the /Od frame order)
-	VirtualSlot49( 0, level_, 0, scratch );
+	RefineStrip( 0, level_, 0, scratch );
 	delete [] scratch;
 
 	vertexCount = positions->GetSize();
@@ -419,7 +419,7 @@ void NiBezierCylinder::VirtualSlot45( unsigned char level_ ) {
 
 /*
 ================
-NiBezierCylinder::VirtualSlot49
+NiBezierCylinder::RefineStrip
 
 Refines the strip of the tessellation grid that starts at the grid point
 first and spans 2 ^ ( finest level - depth ) steps along the curve, over
@@ -437,11 +437,11 @@ alternating from cell to cell.
 // FUNCTION: STBC 0x84DF60
 // PARKED: frame and inline budget: /Od identical to the debug copy but for frame slots; retail packs the cell index arrays 0x10 higher and the row bounds one slot apart, calls one Add out of line where this build expands it, and schedules one copy in the seam differently
 // The statements are the debug copy's (AnimOnly.exe 0x4F40A1).
-void NiBezierCylinder::VirtualSlot49( unsigned char depth, unsigned char level_, unsigned short first, unsigned short *columns ) {
-	unsigned short rows = unknown160 + 1;
-	unsigned short size = 1 << ( VirtualSlot40() - depth );
-	unsigned short curvePoints = VirtualSlot47();
-	unsigned short edgePoints = VirtualSlot48();
+void NiBezierCylinder::RefineStrip( unsigned char depth, unsigned char level_, unsigned short first, unsigned short *columns ) {
+	unsigned short rows = innerRows + 1;
+	unsigned short size = 1 << ( GetMaxLevel() - depth );
+	unsigned short curvePoints = GetCurvePointCount();
+	unsigned short edgePoints = GetEdgePointCount();
 	float uStep = 1.0f / ( curvePoints - 1 );
 	float vStep = 1.0f / rows;
 	unsigned short half = size >> 1;
@@ -466,20 +466,20 @@ void NiBezierCylinder::VirtualSlot49( unsigned char depth, unsigned char level_,
 			if ( !vertexCache.cache->Get( columns[middle], vertex ) ) {
 				float s = columns[middle] % curvePoints * uStep;
 				float t = row * vStep;
-				vertexCache.cache->Set( columns[middle], VirtualSlot41( s, t ) );
+				vertexCache.cache->Set( columns[middle], AddVertex( s, t ) );
 			}
 		}
-	} else if ( depth >= VirtualSlot40() ) {
+	} else if ( depth >= GetMaxLevel() ) {
 		split = false;
 	} else {
 		unsigned int row;
 		for ( row = 0; row < edgePoints; row++ ) {
-			if ( VirtualSlot46( columns[row] % curvePoints, columns[row] / curvePoints, columns[row + edgePoints] % curvePoints, columns[row + edgePoints] / curvePoints ) ) {
+			if ( ExceedsFlatnessTolerance( columns[row] % curvePoints, columns[row] / curvePoints, columns[row + edgePoints] % curvePoints, columns[row + edgePoints] / curvePoints ) ) {
 				unsigned short middle = row + 2 * edgePoints;
 				if ( !vertexCache.cache->Get( columns[middle], vertex ) ) {
 					float s = columns[middle] % curvePoints * uStep;
 					float t = row * vStep;
-					vertexCache.cache->Set( columns[middle], VirtualSlot41( s, t ) );
+					vertexCache.cache->Set( columns[middle], AddVertex( s, t ) );
 				}
 			} else {
 				split = false;
@@ -491,12 +491,12 @@ void NiBezierCylinder::VirtualSlot49( unsigned char depth, unsigned char level_,
 		if ( lower != edgePoints ) {
 			unsigned int back;	// (name invented)
 			for ( back = rows; back > lower; back-- ) {
-				if ( VirtualSlot46( columns[back] % curvePoints, columns[back] / curvePoints, columns[back + edgePoints] % curvePoints, columns[back + edgePoints] / curvePoints ) ) {
+				if ( ExceedsFlatnessTolerance( columns[back] % curvePoints, columns[back] / curvePoints, columns[back + edgePoints] % curvePoints, columns[back + edgePoints] / curvePoints ) ) {
 					unsigned short middle = back + 2 * edgePoints;
 					if ( !vertexCache.cache->Get( columns[middle], vertex ) ) {
 						float s = columns[middle] % curvePoints * uStep;
 						float t = back * vStep;
-						vertexCache.cache->Set( columns[middle], VirtualSlot41( s, t ) );
+						vertexCache.cache->Set( columns[middle], AddVertex( s, t ) );
 					}
 				} else {
 					break;
@@ -509,8 +509,8 @@ void NiBezierCylinder::VirtualSlot49( unsigned char depth, unsigned char level_,
 	if ( split ) {
 		// the recursion rewrites columns
 		unsigned short second = columns[2 * edgePoints];
-		VirtualSlot49( depth + 1, level_, columns[0], columns );
-		VirtualSlot49( depth + 1, level_, second, columns );
+		RefineStrip( depth + 1, level_, columns[0], columns );
+		RefineStrip( depth + 1, level_, second, columns );
 		return;
 	}
 
@@ -739,30 +739,30 @@ void NiBezierCylinder::VirtualSlot49( unsigned char depth, unsigned char level_,
 
 /*
 ================
-NiBezierCylinder::VirtualSlot46
+NiBezierCylinder::ExceedsFlatnessTolerance
 
 Whether the curve segment from u0 to u1 on row v0 of the tessellation grid
 bends enough to split: the second derivative of the blended curve at the
 segment's midpoint (the rows' second differences weighted by the Bernstein
 basis of degree - 2), scaled by the segment's parameter length squared,
-against unknownF8 times the squared chord between the vertices already
+against flatnessTolerance times the squared chord between the vertices already
 made for its ends. A split adds the midpoint's vertex to the cache; a
 midpoint already there splits at once.
 ================
 */
-// FUNCTION: STBC 0x8500F0 ?VirtualSlot46@NiBezierCylinder@@UAE_NGGGG@Z
+// FUNCTION: STBC 0x8500F0 ?ExceedsFlatnessTolerance@NiBezierCylinder@@UAE_NGGGG@Z
 // The statements are the debug copy's (AnimOnly.exe 0x4F5C09).
-bool NiBezierCylinder::VirtualSlot46( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1 ) {
+bool NiBezierCylinder::ExceedsFlatnessTolerance( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1 ) {
 	assert( v0 == v1 );
 	unsigned short u = ( u1 + u0 ) >> 1;
-	unsigned short curvePoints = VirtualSlot47();
+	unsigned short curvePoints = GetCurvePointCount();
 	unsigned short index = v0 * curvePoints + u;
 	bool split = true;
 	unsigned short vertex;
 	if ( !vertexCache.cache->Get( index, vertex ) ) {
 		unsigned short length = u1 - u0;
 		float step = 1.0f / ( curvePoints - 1 );
-		float rowStep = 1.0f / ( GetUnknown160() + 1 );
+		float rowStep = 1.0f / ( GetInnerRows() + 1 );
 		float t = u * step;
 		float s = 1.0f - t;
 		float row = v0 * rowStep;
@@ -773,22 +773,22 @@ bool NiBezierCylinder::VirtualSlot46( unsigned short u0, unsigned short v0, unsi
 			powers[i + 1] = t * powers[i];
 			complementPowers[i + 1] = s * complementPowers[i];
 		}
-		float *basis = new float[unknown14E];
+		float *basis = new float[bendOrder];
 		int j;
-		for ( i = 0, j = degree - 2; i < unknown14E; i++, j-- ) {
-			basis[i] = unknown154[i] * powers[i] * complementPowers[j];
+		for ( i = 0, j = degree - 2; i < bendOrder; i++, j-- ) {
+			basis[i] = bendBinomials[i] * powers[i] * complementPowers[j];
 		}
 
-		NiPoint3 bend0 = basis[0] * ( vertices[2] - 2.0f * vertices[1] + vertices[0] );
-		NiPoint3 bend1 = basis[0] * ( vertices[order + 2] - 2.0f * vertices[order + 1] + vertices[order] );
+		NiPoint3 bend0 = basis[0] * ( ctrlPoint[2] - 2.0f * ctrlPoint[1] + ctrlPoint[0] );
+		NiPoint3 bend1 = basis[0] * ( ctrlPoint[order + 2] - 2.0f * ctrlPoint[order + 1] + ctrlPoint[order] );
 		// BUG: the second row's later differences start at vertices[degree],
 		// one control point before that row's own
-		for ( i = 1, j = degree; i < unknown14E; i++, j++ ) {
-			bend0 += basis[i] * ( vertices[i + 2] - 2.0f * vertices[i + 1] + vertices[i] );
-			bend1 += basis[i] * ( vertices[j + 2] - 2.0f * vertices[j + 1] + vertices[j] );
+		for ( i = 1, j = degree; i < bendOrder; i++, j++ ) {
+			bend0 += basis[i] * ( ctrlPoint[i + 2] - 2.0f * ctrlPoint[i + 1] + ctrlPoint[i] );
+			bend1 += basis[i] * ( ctrlPoint[j + 2] - 2.0f * ctrlPoint[j + 1] + ctrlPoint[j] );
 		}
 		delete [] basis;
-		NiPoint3 bend = (float)( degree * unknown14E ) * ( rowComplement * bend0 + row * bend1 );
+		NiPoint3 bend = (float)( degree * bendOrder ) * ( rowComplement * bend0 + row * bend1 );
 		float bendLength = bend.x * bend.x + bend.y * bend.y + bend.z * bend.z;	// squared
 
 		NiPoint3 start;
@@ -802,13 +802,13 @@ bool NiBezierCylinder::VirtualSlot46( unsigned short u0, unsigned short v0, unsi
 		NiPoint3 chord = end - start;
 		float chordLength = chord.x * chord.x + chord.y * chord.y + chord.z * chord.z;	// squared
 		float segment = step * step * ( length * length );
-		if ( bendLength * segment * segment > chordLength * unknownF8 ) {
+		if ( bendLength * segment * segment > chordLength * flatnessTolerance ) {
 			split = true;
 		} else {
 			split = false;
 		}
 		if ( split ) {
-			vertexCache.cache->Set( index, VirtualSlot41( t, row ) );
+			vertexCache.cache->Set( index, AddVertex( t, row ) );
 		}
 	}
 	return split;
@@ -831,7 +831,7 @@ NiObject *NiBezierCylinder::CreateClone() {
 ================
 NiBezierCylinder::CopyMembers
 
-A bug of the original: after copying unknown160 it rebuilds the tables and
+A bug of the original: after copying innerRows it rebuilds the tables and
 the tessellation of the original, not of the clone, so the clone keeps no
 tables and the original leaks its old ones.
 ================
@@ -840,25 +840,25 @@ tables and the original leaks its old ones.
 void NiBezierCylinder::CopyMembers( NiBezierCylinder *dest ) {
 	NiBezierPatch::CopyMembers( dest );
 
-	dest->unknown160 = unknown160;
+	dest->innerRows = innerRows;
 	order = degree + 1;
-	unknown14E = degree - 1;
+	bendOrder = degree - 1;
 	AllocatePowers();
 	ComputeBinomials();
-	Unknown8330E0( level );
+	Tessellate( level );
 }
 
 /*
 ================
-NiBezierCylinder::CreateObject
+NiBezierCylinder::CreateFromStream
 
 Creates the patch and loads it.
 ================
 */
 // FUNCTION: STBC 0x850A30
-void NiBezierCylinder::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiBezierCylinder::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiBezierCylinder *cylinder = new NiBezierCylinder;
-	stream.SetLoadRecord( new NiBezierCylinderLoadRecord );
+	stream.SetLoadRecord( new NiBezierCylinder::LinkRecord );
 	cylinder->LoadBinary( stream );
 	object = cylinder;
 }
@@ -874,12 +874,12 @@ Builds the tables for the loaded degree and tessellates at the loaded level.
 void NiBezierCylinder::LoadBinary( NiStream &stream ) {
 	NiBezierPatch::LoadBinary( stream );
 
-	NiStreamLoadBinary( stream, unknown160 );
+	NiStreamLoadBinary( stream, innerRows );
 	order = degree + 1;
-	unknown14E = degree - 1;
+	bendOrder = degree - 1;
 	AllocatePowers();
 	ComputeBinomials();
-	Unknown8330E0( level );
+	Tessellate( level );
 }
 
 /*
@@ -911,7 +911,7 @@ NiBezierCylinder::SaveBinary
 void NiBezierCylinder::SaveBinary( NiStream &stream ) {
 	NiBezierPatch::SaveBinary( stream );
 
-	NiStreamSaveBinary( stream, unknown160 );
+	NiStreamSaveBinary( stream, innerRows );
 }
 
 /*
@@ -926,7 +926,7 @@ bool NiBezierCylinder::IsEqual( NiObject *object ) {
 	}
 
 	NiBezierCylinder *cylinder = (NiBezierCylinder *)object;
-	if ( unknown160 != cylinder->unknown160 || order != cylinder->order || unknown14E != cylinder->unknown14E ) {
+	if ( innerRows != cylinder->innerRows || order != cylinder->order || bendOrder != cylinder->bendOrder ) {
 		return false;
 	}
 	return true;

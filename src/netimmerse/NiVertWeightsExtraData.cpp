@@ -26,10 +26,10 @@ const NiRTTI NiVertWeightsExtraData::rtti( "NiVertWeightsExtraData", &NiExtraDat
 
 /*
 ================
-NiVertWeightsExtraData::Register
+NiVertWeightsExtraData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x80FFA0 ?Register@NiVertWeightsExtraData@@SAHXZ
+// FUNCTION: STBC 0x80FFA0 ?RegisterLoader@NiVertWeightsExtraData@@SAHXZ
 NiImplementRegister( NiVertWeightsExtraData )
 
 /*
@@ -41,24 +41,25 @@ NiVertWeightsExtraData::NiVertWeightsExtraData
 NiVertWeightsExtraData::NiVertWeightsExtraData( unsigned short vertexCount_, float *weights_ ) {
 	weights = 0;
 	vertexCount = 0;
-	SetData( vertexCount_, weights_ );
+	SetWeights( vertexCount_, weights_ );
 }
 
 /*
 ================
-NiVertWeightsExtraData::SetData
+NiVertWeightsExtraData::SetWeights
 
 The size is the weights' size in a file: the count, then the weights.
 ================
 */
 // FUNCTION: STBC 0x8101A0
-void NiVertWeightsExtraData::SetData( unsigned short vertexCount_, float *weights_ ) {
+void NiVertWeightsExtraData::SetWeights( unsigned short vertexCount_, float *weights_ ) {
 	delete [] weights;
 	weights = 0;
 	vertexCount = 0;
 	if ( weights_ && vertexCount_ ) {
 		unsigned int bytes = vertexCount_ * sizeof( float );
 		weights = new float[vertexCount_];
+		assert( weights );
 		memcpy( weights, weights_, bytes );
 		vertexCount = vertexCount_;
 		size = bytes + sizeof( unsigned short );
@@ -98,15 +99,15 @@ void NiVertWeightsExtraData::CopyMembers( NiVertWeightsExtraData *dest ) {
 
 /*
 ================
-NiVertWeightsExtraData::CreateObject
+NiVertWeightsExtraData::CreateFromStream
 
 Creates the data and loads it.
 ================
 */
 // FUNCTION: STBC 0x810310
-void NiVertWeightsExtraData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiVertWeightsExtraData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiVertWeightsExtraData *data = new NiVertWeightsExtraData;
-	stream.SetLoadRecord( new NiVertWeightsExtraDataLoadRecord );
+	stream.SetLoadRecord( new NiVertWeightsExtraData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }

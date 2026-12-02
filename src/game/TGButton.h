@@ -47,8 +47,8 @@ public:
 	// FUNCTION: STBC 0x007268e0 ?GetObjType@TGButton@@UAEHXZ
 	virtual int		GetObjType( void ) { return TGBUTTON_TYPE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00726950 ?GetClassName@TGButton@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "TGButton"; }
 	// FUNCTION: STBC 0x00726960 ?GetSwigTypeName@TGButton@@UAEPADXZ

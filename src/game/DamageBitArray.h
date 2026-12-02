@@ -50,11 +50,13 @@ struct DamageBitArray {
 	// FUNCTION: STBC 0x004bb2f0 ?IsSet@DamageBitArray@@QBE_NI@Z @game/DamagePolygonizer
 	bool				IsSet( unsigned int index ) const {
 							unsigned int byteIndex = index >> 3;
-							return ( bits[byteIndex] & (unsigned char)( 1 << ( index & 7 ) ) ) != 0;
+							unsigned char mask = 1 << ( index & 7 );
+							return ( bits[byteIndex] & mask ) != 0;
 						}
 	void				Set( unsigned int index ) {
 							unsigned int byteIndex = index >> 3;
-							bits[byteIndex] |= 1 << ( index & 7 );
+							unsigned char mask = 1 << ( index & 7 );
+							bits[byteIndex] |= mask;
 						}
 	// clears every bit (invented name)
 	void				ClearAll() { if ( bits != NULL ) { memset( bits, 0, GetByteCount() ); } }

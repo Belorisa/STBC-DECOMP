@@ -20,8 +20,8 @@
 #include "TGModelUtils.h"
 
 // A static of an included header: its initialiser with a guard byte, and the exit-time registration.
-// FUNCTION: STBC 0x005b90d0 _$E455
-// FUNCTION: STBC 0x005b90f0 _$E454
+// FUNCTION: STBC 0x005b90d0 _$E456
+// FUNCTION: STBC 0x005b90f0 _$E455
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x005b8bd0 _$E32
@@ -34,10 +34,10 @@
 // FUNCTION: STBC 0x005b8c40 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005b8c50 _$E69
-// FUNCTION: STBC 0x005b8c60 _$E68
-// FUNCTION: STBC 0x005b8c70 _$E271
-// FUNCTION: STBC 0x005b8c80 _$E270
+// FUNCTION: STBC 0x005b8c50 _$E76
+// FUNCTION: STBC 0x005b8c60 _$E75
+// FUNCTION: STBC 0x005b8c70 _$E174
+// FUNCTION: STBC 0x005b8c80 _$E173
 // FUNCTION: STBC 0x005b8c90 _$E80
 // FUNCTION: STBC 0x005b8ca0 _$E79
 // FUNCTION: STBC 0x005b8cb0 _$E84
@@ -46,18 +46,18 @@
 // FUNCTION: STBC 0x005b8ce0 _$E87
 // FUNCTION: STBC 0x005b8cf0 _$E92
 // FUNCTION: STBC 0x005b8d00 _$E91
-// FUNCTION: STBC 0x005b8d10 _$E209
-// FUNCTION: STBC 0x005b8d20 _$E208
-// FUNCTION: STBC 0x005b8d30 _$E151
-// FUNCTION: STBC 0x005b8d40 _$E150
-// FUNCTION: STBC 0x005b8d50 _$E164
-// FUNCTION: STBC 0x005b8d60 _$E163
-// FUNCTION: STBC 0x005b8d70 _$E214
-// FUNCTION: STBC 0x005b8d80 _$E213
+// FUNCTION: STBC 0x005b8d10 _$E107
+// FUNCTION: STBC 0x005b8d20 _$E106
+// FUNCTION: STBC 0x005b8d30 _$E181
+// FUNCTION: STBC 0x005b8d40 _$E180
+// FUNCTION: STBC 0x005b8d50 _$E194
+// FUNCTION: STBC 0x005b8d60 _$E193
+// FUNCTION: STBC 0x005b8d70 _$E112
+// FUNCTION: STBC 0x005b8d80 _$E111
 // FUNCTION: STBC 0x005b8d90 _$E276
 // FUNCTION: STBC 0x005b8da0 _$E275
-// FUNCTION: STBC 0x005b8db0 _$E218
-// FUNCTION: STBC 0x005b8dc0 _$E217
+// FUNCTION: STBC 0x005b8db0 _$E116
+// FUNCTION: STBC 0x005b8dc0 _$E115
 // FUNCTION: STBC 0x005b8dd0 _$E280
 // FUNCTION: STBC 0x005b8de0 _$E279
 // FUNCTION: STBC 0x005b8df0 _$E287
@@ -66,20 +66,20 @@
 // FUNCTION: STBC 0x005b8e20 _$E296
 // FUNCTION: STBC 0x005b8e30 _$E301
 // FUNCTION: STBC 0x005b8e40 _$E300
-// FUNCTION: STBC 0x005b8e50 _$E109
-// FUNCTION: STBC 0x005b8e60 _$E108
-// FUNCTION: STBC 0x005b8e70 _$E237
-// FUNCTION: STBC 0x005b8e80 _$E236
-// FUNCTION: STBC 0x005b8e90 _$E244
-// FUNCTION: STBC 0x005b8ea0 _$E243
-// FUNCTION: STBC 0x005b8eb0 _$E248
-// FUNCTION: STBC 0x005b8ec0 _$E247
-// FUNCTION: STBC 0x005b8ed0 _$E252
-// FUNCTION: STBC 0x005b8ee0 _$E251
-// FUNCTION: STBC 0x005b8ef0 _$E256
-// FUNCTION: STBC 0x005b8f00 _$E255
-// FUNCTION: STBC 0x005b8f10 _$E262
-// FUNCTION: STBC 0x005b8f20 _$E261
+// FUNCTION: STBC 0x005b8e50 _$E199
+// FUNCTION: STBC 0x005b8e60 _$E198
+// FUNCTION: STBC 0x005b8e70 _$E140
+// FUNCTION: STBC 0x005b8e80 _$E139
+// FUNCTION: STBC 0x005b8e90 _$E144
+// FUNCTION: STBC 0x005b8ea0 _$E143
+// FUNCTION: STBC 0x005b8eb0 _$E148
+// FUNCTION: STBC 0x005b8ec0 _$E147
+// FUNCTION: STBC 0x005b8ed0 _$E155
+// FUNCTION: STBC 0x005b8ee0 _$E154
+// FUNCTION: STBC 0x005b8ef0 _$E159
+// FUNCTION: STBC 0x005b8f00 _$E158
+// FUNCTION: STBC 0x005b8f10 _$E165
+// FUNCTION: STBC 0x005b8f20 _$E164
 // FUNCTION: STBC 0x005b8f30 _$E305
 // FUNCTION: STBC 0x005b8f40 _$E304
 // FUNCTION: STBC 0x005b8f50 _$E309
@@ -100,12 +100,12 @@
 // FUNCTION: STBC 0x005b9040 _$E336
 // FUNCTION: STBC 0x005b9050 _$E341
 // FUNCTION: STBC 0x005b9060 _$E340
-// FUNCTION: STBC 0x005b9070 _$E114
-// FUNCTION: STBC 0x005b9080 _$E113
+// FUNCTION: STBC 0x005b9070 _$E204
+// FUNCTION: STBC 0x005b9080 _$E203
 // FUNCTION: STBC 0x005b9090 _$E345
 // FUNCTION: STBC 0x005b90a0 _$E344
-// FUNCTION: STBC 0x005b90b0 _$E119
-// FUNCTION: STBC 0x005b90c0 _$E118
+// FUNCTION: STBC 0x005b90b0 _$E209
+// FUNCTION: STBC 0x005b90c0 _$E208
 // FUNCTION: STBC 0x005b9100 _$E349
 // FUNCTION: STBC 0x005b9110 _$E348
 // FUNCTION: STBC 0x005b9120 _$E353
@@ -114,42 +114,42 @@
 // FUNCTION: STBC 0x005b9150 _$E356
 // FUNCTION: STBC 0x005b9160 _$E361
 // FUNCTION: STBC 0x005b9170 _$E360
-// FUNCTION: STBC 0x005b9180 _$E128
-// FUNCTION: STBC 0x005b9190 _$E127
+// FUNCTION: STBC 0x005b9180 _$E214
+// FUNCTION: STBC 0x005b9190 _$E213
 // FUNCTION: STBC 0x005b91a0 _$E365
 // FUNCTION: STBC 0x005b91b0 _$E364
 // FUNCTION: STBC 0x005b91c0 _$E369
 // FUNCTION: STBC 0x005b91d0 _$E368
 // FUNCTION: STBC 0x005b91e0 _$E373
 // FUNCTION: STBC 0x005b91f0 _$E372
-// FUNCTION: STBC 0x005b9200 _$E134
-// FUNCTION: STBC 0x005b9210 _$E133
-// FUNCTION: STBC 0x005b9220 _$E139
-// FUNCTION: STBC 0x005b9230 _$E138
-// FUNCTION: STBC 0x005b9240 _$E169
-// FUNCTION: STBC 0x005b9250 _$E168
+// FUNCTION: STBC 0x005b9200 _$E220
+// FUNCTION: STBC 0x005b9210 _$E219
+// FUNCTION: STBC 0x005b9220 _$E225
+// FUNCTION: STBC 0x005b9230 _$E224
+// FUNCTION: STBC 0x005b9240 _$E235
+// FUNCTION: STBC 0x005b9250 _$E234
 // FUNCTION: STBC 0x005b9260 _$E377
 // FUNCTION: STBC 0x005b9270 _$E376
-// FUNCTION: STBC 0x005b9280 _$E174
-// FUNCTION: STBC 0x005b9290 _$E173
+// FUNCTION: STBC 0x005b9280 _$E240
+// FUNCTION: STBC 0x005b9290 _$E239
 // FUNCTION: STBC 0x005b92a0 _$E381
 // FUNCTION: STBC 0x005b92b0 _$E380
 // FUNCTION: STBC 0x005b92c0 _$E385
 // FUNCTION: STBC 0x005b92d0 _$E384
-// FUNCTION: STBC 0x005b92e0 _$E179
-// FUNCTION: STBC 0x005b92f0 _$E178
+// FUNCTION: STBC 0x005b92e0 _$E245
+// FUNCTION: STBC 0x005b92f0 _$E244
 // FUNCTION: STBC 0x005b9300 _$E389
 // FUNCTION: STBC 0x005b9310 _$E388
-// FUNCTION: STBC 0x005b9320 _$E144
-// FUNCTION: STBC 0x005b9330 _$E143
+// FUNCTION: STBC 0x005b9320 _$E230
+// FUNCTION: STBC 0x005b9330 _$E229
 // FUNCTION: STBC 0x005b9340 _$E393
 // FUNCTION: STBC 0x005b9350 _$E392
 // FUNCTION: STBC 0x005b9360 _$E397
 // FUNCTION: STBC 0x005b9370 _$E396
-// FUNCTION: STBC 0x005b9380 _$E184
-// FUNCTION: STBC 0x005b9390 _$E183
-// FUNCTION: STBC 0x005b93a0 _$E189
-// FUNCTION: STBC 0x005b93b0 _$E188
+// FUNCTION: STBC 0x005b9380 _$E250
+// FUNCTION: STBC 0x005b9390 _$E249
+// FUNCTION: STBC 0x005b93a0 _$E255
+// FUNCTION: STBC 0x005b93b0 _$E254
 // FUNCTION: STBC 0x005b93c0 _$E401
 // FUNCTION: STBC 0x005b93d0 _$E400
 // FUNCTION: STBC 0x005b93e0 _$E405
@@ -166,14 +166,14 @@
 // FUNCTION: STBC 0x005b9490 _$E424
 // FUNCTION: STBC 0x005b94a0 _$E429
 // FUNCTION: STBC 0x005b94b0 _$E428
-// FUNCTION: STBC 0x005b94c0 _$E194
-// FUNCTION: STBC 0x005b94d0 _$E193
+// FUNCTION: STBC 0x005b94c0 _$E260
+// FUNCTION: STBC 0x005b94d0 _$E259
 // FUNCTION: STBC 0x005b94e0 _$E433
 // FUNCTION: STBC 0x005b94f0 _$E432
-// FUNCTION: STBC 0x005b9500 _$E199
-// FUNCTION: STBC 0x005b9510 _$E198
-// FUNCTION: STBC 0x005b9520 _$E204
-// FUNCTION: STBC 0x005b9530 _$E203
+// FUNCTION: STBC 0x005b9500 _$E265
+// FUNCTION: STBC 0x005b9510 _$E264
+// FUNCTION: STBC 0x005b9520 _$E270
+// FUNCTION: STBC 0x005b9530 _$E269
 // FUNCTION: STBC 0x005b9540 _$E437
 // FUNCTION: STBC 0x005b9550 _$E436
 // FUNCTION: STBC 0x005b9560 _$E442
@@ -208,7 +208,7 @@ WeaponHitEvent::GetObjType
 */
 // FUNCTION: STBC 0x005b87d0
 int WeaponHitEvent::GetObjType( void ) {
-	return WEAPONHITEVENT_TYPE;
+	return CT_WEAPON_HIT_EVENT;
 }
 
 /*
@@ -218,7 +218,7 @@ WeaponHitEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x005b87e0
 bool WeaponHitEvent::IsTypeOf( int type ) {
-	if ( type == WEAPONHITEVENT_TYPE ) {
+	if ( type == CT_WEAPON_HIT_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );
@@ -289,7 +289,7 @@ The event's destination when it is an object; the object hit.
 */
 // FUNCTION: STBC 0x005b88b0
 ObjectClass *WeaponHitEvent::GetTargetObject( void ) {
-	if ( destination != NULL && destination->IsTypeOf( OBJECTCLASS_TYPE ) ) {
+	if ( destination != NULL && destination->IsTypeOf( CT_OBJECT ) ) {
 		return (ObjectClass *)destination;
 	}
 	return NULL;
@@ -303,7 +303,7 @@ WeaponHitEvent::GetWorldHitPoint
 // FUNCTION: STBC 0x005b88e0
 // PARKED: x87 operand order: retail adds the translate y and z first and x second (t.z + r.z, t.y + r.y, r.x + t.x); `R * p + t` gives all three as retail but x, `t + R * p` all but y and z; a named result copies
 NiPoint3 WeaponHitEvent::GetWorldHitPoint( void ) {
-	if ( destination != NULL && destination->IsTypeOf( OBJECTCLASS_TYPE ) ) {
+	if ( destination != NULL && destination->IsTypeOf( CT_OBJECT ) ) {
 		return TGModelUtils::LocalToWorldPoint( ( (ObjectClass *)destination )->GetNode(), objectHitPoint );
 	}
 	return objectHitPoint;
@@ -316,7 +316,7 @@ WeaponHitEvent::GetWorldHitNormal
 */
 // FUNCTION: STBC 0x005b8980
 NiPoint3 WeaponHitEvent::GetWorldHitNormal( void ) {
-	if ( destination != NULL && destination->IsTypeOf( OBJECTCLASS_TYPE ) ) {
+	if ( destination != NULL && destination->IsTypeOf( CT_OBJECT ) ) {
 		return ( (ObjectClass *)destination )->GetNode()->GetWorldRotate() * objectHitNormal;
 	}
 	return objectHitNormal;
@@ -331,7 +331,7 @@ Copies the hit; the firing object and the weapon instance are not copied.
 */
 // FUNCTION: STBC 0x005b89d0
 bool WeaponHitEvent::Copy( TGEvent *event ) {
-	if ( event->IsTypeOf( WEAPONHITEVENT_TYPE ) ) {
+	if ( event->IsTypeOf( CT_WEAPON_HIT_EVENT ) ) {
 		WeaponHitEvent *other = (WeaponHitEvent *)event;
 		objectHitNormal = other->objectHitNormal;
 		objectHitPoint = other->objectHitPoint;
@@ -348,12 +348,12 @@ bool WeaponHitEvent::Copy( TGEvent *event ) {
 
 /*
 ================
-WeaponHitEvent::WriteToStream
+WeaponHitEvent::Serialize
 ================
 */
 // FUNCTION: STBC 0x005b8a50
-bool WeaponHitEvent::WriteToStream( TGStream *stream ) {
-	if ( !TGEvent::WriteToStream( stream ) ) {
+bool WeaponHitEvent::Serialize( TGStream *stream ) {
+	if ( !TGEvent::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( firingObjectID );
@@ -375,12 +375,12 @@ bool WeaponHitEvent::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-WeaponHitEvent::ReadFromStream
+WeaponHitEvent::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x005b8b10
-bool WeaponHitEvent::ReadFromStream( TGStream *stream ) {
-	if ( !TGEvent::ReadFromStream( stream ) ) {
+bool WeaponHitEvent::UnSerialize( TGStream *stream ) {
+	if ( !TGEvent::UnSerialize( stream ) ) {
 		return false;
 	}
 	firingObjectID = stream->ReadID();

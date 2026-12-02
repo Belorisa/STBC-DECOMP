@@ -28,28 +28,28 @@
 #include "TGEvent.h"
 
 // GetObjType's value for a TGMusicFadeEvent.
-#define TGMUSICFADEEVENT_TYPE	0x367
+#define CT_MUSIC_FADE_EVENT	0x367
 
-// FUNCTION: STBC 0x0070af60 ??_GTGMusicFadeEvent@@UAEPAXI@Z
+// FUNCTION: STBC 0x0070af60 ??_GTGMusicFadeEvent@@UAEPAXI@Z @game/TGSoundModule
 class TGMusicFadeEvent : public TGEvent {
 	friend class TGMusic;		// the player fills in the fades it starts
 public:
-	// FUNCTION: STBC 0x0070aed0 ??0TGMusicFadeEvent@@QAE@J@Z
+	// FUNCTION: STBC 0x0070aed0 ??0TGMusicFadeEvent@@QAE@J@Z @game/TGSoundModule
 					TGMusicFadeEvent( long id = 0 ) : TGEvent( id ) { musicName = NULL; }
-	// FUNCTION: STBC 0x0070af90 ??1TGMusicFadeEvent@@UAE@XZ
+	// FUNCTION: STBC 0x0070af90 ??1TGMusicFadeEvent@@UAE@XZ @game/TGSoundModule
 	virtual			~TGMusicFadeEvent( void ) { delete musicName; }
 
 	// TGObject
-	// FUNCTION: STBC 0x0070aef0 ?GetObjType@TGMusicFadeEvent@@UAEHXZ
-	virtual int		GetObjType( void ) { return TGMUSICFADEEVENT_TYPE; }
+	// FUNCTION: STBC 0x0070aef0 ?GetObjType@TGMusicFadeEvent@@UAEHXZ @game/TGSoundModule
+	virtual int		GetObjType( void ) { return CT_MUSIC_FADE_EVENT; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
-	// FUNCTION: STBC 0x0070af30 ?GetClassName@TGMusicFadeEvent@@UAEPADXZ
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
+	// FUNCTION: STBC 0x0070af30 ?GetClassName@TGMusicFadeEvent@@UAEPADXZ @game/TGSoundModule
 	virtual char *	GetClassName( void ) { return "TGMusicFadeEvent"; }
-	// FUNCTION: STBC 0x0070af40 ?GetSwigTypeName@TGMusicFadeEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x0070af40 ?GetSwigTypeName@TGMusicFadeEvent@@UAEPADXZ @game/TGSoundModule
 	virtual char *	GetSwigTypeName( void ) { return "_p_TGMusicFadeEvent"; }
-	// FUNCTION: STBC 0x0070af50 ?GetPythonClassName@TGMusicFadeEvent@@UAEPADXZ
+	// FUNCTION: STBC 0x0070af50 ?GetPythonClassName@TGMusicFadeEvent@@UAEPADXZ @game/TGSoundModule
 	virtual char *	GetPythonClassName( void ) { return "TGMusicFadeEventPtr"; }
 
 	// TGEvent
@@ -82,9 +82,9 @@ protected:
 TGMusicFadeEvent::IsTypeOf
 ================
 */
-// FUNCTION: STBC 0x0070af00 ?IsTypeOf@TGMusicFadeEvent@@UAE_NH@Z
+// FUNCTION: STBC 0x0070af00 ?IsTypeOf@TGMusicFadeEvent@@UAE_NH@Z @game/TGSoundModule
 inline bool TGMusicFadeEvent::IsTypeOf( int type ) {
-	if ( type == TGMUSICFADEEVENT_TYPE ) {
+	if ( type == CT_MUSIC_FADE_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );

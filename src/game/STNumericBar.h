@@ -40,7 +40,7 @@ class TGMouseEvent;
 class TGObject;
 
 // GetObjType's value for an STNumericBar.
-#define STNUMERICBAR_TYPE				0x80F1
+#define CT_ST_NUMERIC_BAR				0x80F1
 
 // The event the arrow buttons send (invented name; the SWIG constant is not known).
 #define ET_ST_NUMERIC_BAR_ARROW			0x80008F
@@ -66,10 +66,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0043ed30 ?GetObjType@STNumericBar@@UAEHXZ
-	virtual int		GetObjType( void ) { return STNUMERICBAR_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_NUMERIC_BAR; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x0043eda0 ?GetClassName@STNumericBar@@UAEPADXZ
@@ -141,7 +141,7 @@ protected:
 	float			keyInterval;				// 0x64 the value a click on an arrow changes
 	NiColorA		normalColor;			// 0x68 the filled part
 	NiColorA		emptyColor;				// 0x78 the rest
-	TGFloatEvent *	updateEvent;			// 0x88 a copy held; an ID between ReadFromStream and PostFixUp
+	TGFloatEvent *	updateEvent;			// 0x88 a copy held; an ID between UnSerialize and PostFixUp
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 
@@ -157,7 +157,7 @@ STNumericBar::IsTypeOf
 */
 // FUNCTION: STBC 0x0043ed40
 inline bool STNumericBar::IsTypeOf( int type ) {
-	if ( type == STNUMERICBAR_TYPE ) {
+	if ( type == CT_ST_NUMERIC_BAR ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );

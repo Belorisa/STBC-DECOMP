@@ -1,0 +1,4 @@
+{"date": "2026-11-15", "kind": "try", "lane": "runtimes", "by": "opus", "from": null, "to": 93.3, "how": "reconstructed from ieee87.obj; only diff: ours reloads excptinfoptrs->ContextRecord after the StatusWord store (aliasing), retail reuses eax", "wall": "register"}
+{"date": "2026-11-15", "kind": "score", "lane": "runtimes", "commit": "af376c1efd", "from": null, "to": 93.3, "status": "DIFF"}
+{"date": "2026-11-15", "kind": "try", "lane": "runtimes2", "by": "opus", "from": 93.3, "to": 100.0, "how": "ContextRecord read once into a PCONTEXT local: matches (retail keeps it in eax across the StatusWord store); /Oa on the unit also matches with the original two-level spelling, rejected as a flag without other evidence"}
+{"date": "2026-11-15", "kind": "score", "lane": "runtimes2", "commit": "1c20460a22", "from": 93.3, "to": 100.0, "status": "MATCH"}

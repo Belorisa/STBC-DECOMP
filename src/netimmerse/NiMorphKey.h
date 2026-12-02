@@ -34,7 +34,7 @@ public:
 
 	// fills in the MORPHKEY entries of the tables, once; 1 on the first
 	// call (name invented)
-	static int				Register();
+	static int				RegisterLoader();
 
 	// the MORPHKEY entries; the last argument is the number of values
 	// (names invented)

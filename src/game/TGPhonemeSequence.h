@@ -43,7 +43,7 @@
 #include "NiTList.h"
 
 // GetObjType's value for a TGPhonemeSequence.
-#define TGPHONEMESEQUENCE_TYPE	0x70F
+#define CT_TG_PHONEME_SEQUENCE	0x70F
 
 // One phoneme of a sequence.
 struct TGPhonemeSequenceEntry {
@@ -63,10 +63,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006fd7e0 ?GetObjType@TGPhonemeSequence@@UAEHXZ @game/TGActionModule
-	virtual int		GetObjType( void ) { return TGPHONEMESEQUENCE_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_PHONEME_SEQUENCE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x006fd830 ?GetClassName@TGPhonemeSequence@@UAEPADXZ @game/TGActionModule
@@ -107,7 +107,7 @@ TGPhonemeSequence::IsTypeOf
 */
 // FUNCTION: STBC 0x006fd7f0 @game/TGActionModule
 inline bool TGPhonemeSequence::IsTypeOf( int type ) {
-	if ( type == TGPHONEMESEQUENCE_TYPE ) {
+	if ( type == CT_TG_PHONEME_SEQUENCE ) {
 		return true;
 	}
 	return TGTimedAction::IsTypeOf( type );

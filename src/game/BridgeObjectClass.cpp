@@ -71,16 +71,16 @@
 // FUNCTION: STBC 0x006608e0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00660690 _$E302
-// FUNCTION: STBC 0x006606a0 _$E301
-// FUNCTION: STBC 0x006606b0 _$E339
-// FUNCTION: STBC 0x006606c0 _$E338
-// FUNCTION: STBC 0x006606d0 _$E343
-// FUNCTION: STBC 0x006606e0 _$E342
-// FUNCTION: STBC 0x006606f0 _$E351
-// FUNCTION: STBC 0x00660700 _$E350
-// FUNCTION: STBC 0x00660710 _$E305
-// FUNCTION: STBC 0x00660720 _$E304
+// FUNCTION: STBC 0x00660690 _$E205
+// FUNCTION: STBC 0x006606a0 _$E204
+// FUNCTION: STBC 0x006606b0 _$E258
+// FUNCTION: STBC 0x006606c0 _$E257
+// FUNCTION: STBC 0x006606d0 _$E262
+// FUNCTION: STBC 0x006606e0 _$E261
+// FUNCTION: STBC 0x006606f0 _$E270
+// FUNCTION: STBC 0x00660700 _$E269
+// FUNCTION: STBC 0x00660710 _$E208
+// FUNCTION: STBC 0x00660720 _$E207
 // FUNCTION: STBC 0x00660730 _$E531
 // FUNCTION: STBC 0x00660740 _$E530
 // FUNCTION: STBC 0x00660750 _$E554
@@ -113,8 +113,8 @@
 // FUNCTION: STBC 0x00660980 _$E571
 // FUNCTION: STBC 0x00660990 _$E575
 // FUNCTION: STBC 0x006609a0 _$E574
-// FUNCTION: STBC 0x006609b0 _$E290
-// FUNCTION: STBC 0x006609c0 _$E289
+// FUNCTION: STBC 0x006609b0 _$E193
+// FUNCTION: STBC 0x006609c0 _$E192
 // FUNCTION: STBC 0x006609d0 _$E579
 // FUNCTION: STBC 0x006609e0 _$E578
 // FUNCTION: STBC 0x006609f0 _$E612
@@ -123,12 +123,12 @@
 // FUNCTION: STBC 0x00660a20 _$E586
 // FUNCTION: STBC 0x00660a30 _$E591
 // FUNCTION: STBC 0x00660a40 _$E590
-// FUNCTION: STBC 0x00660a50 _$E66
-// FUNCTION: STBC 0x00660a60 _$E65
+// FUNCTION: STBC 0x00660a50 _$E73
+// FUNCTION: STBC 0x00660a60 _$E72
 // FUNCTION: STBC 0x00660a70 _$E595
 // FUNCTION: STBC 0x00660a80 _$E594
-// FUNCTION: STBC 0x00660a90 _$E360
-// FUNCTION: STBC 0x00660aa0 _$E359
+// FUNCTION: STBC 0x00660a90 _$E279
+// FUNCTION: STBC 0x00660aa0 _$E278
 // FUNCTION: STBC 0x00660ab0 _$E653
 // FUNCTION: STBC 0x00660ac0 _$E652
 // FUNCTION: STBC 0x00660ad0 _$E678
@@ -143,8 +143,8 @@
 // FUNCTION: STBC 0x00660b60 _$E76
 // FUNCTION: STBC 0x00660b70 _$E620
 // FUNCTION: STBC 0x00660b80 _$E619
-// FUNCTION: STBC 0x00660b90 _$E293
-// FUNCTION: STBC 0x00660ba0 _$E292
+// FUNCTION: STBC 0x00660b90 _$E196
+// FUNCTION: STBC 0x00660ba0 _$E195
 // FUNCTION: STBC 0x00660bb0 _$E81
 // FUNCTION: STBC 0x00660bc0 _$E80
 // FUNCTION: STBC 0x00660bd0 _$E630
@@ -159,8 +159,8 @@
 // FUNCTION: STBC 0x00660c60 _$E88
 // FUNCTION: STBC 0x00660c70 _$E649
 // FUNCTION: STBC 0x00660c80 _$E648
-// FUNCTION: STBC 0x00660c90 _$E206
-// FUNCTION: STBC 0x00660ca0 _$E205
+// FUNCTION: STBC 0x00660c90 _$E104
+// FUNCTION: STBC 0x00660ca0 _$E103
 // FUNCTION: STBC 0x00660cb0 _$E634
 // FUNCTION: STBC 0x00660cc0 _$E633
 // FUNCTION: STBC 0x00660cd0 _$E662
@@ -175,20 +175,20 @@
 // FUNCTION: STBC 0x00660d60 _$E680
 // FUNCTION: STBC 0x00660d70 _$E684
 // FUNCTION: STBC 0x00660d80 _$E683
-// FUNCTION: STBC 0x00660d90 _$E148
-// FUNCTION: STBC 0x00660da0 _$E147
+// FUNCTION: STBC 0x00660d90 _$E286
+// FUNCTION: STBC 0x00660da0 _$E285
 // FUNCTION: STBC 0x00660db0 _$E688
 // FUNCTION: STBC 0x00660dc0 _$E687
 // FUNCTION: STBC 0x00660dd0 _$E692
 // FUNCTION: STBC 0x00660de0 _$E691
-// FUNCTION: STBC 0x00660df0 _$E161
-// FUNCTION: STBC 0x00660e00 _$E160
-// FUNCTION: STBC 0x00660e10 _$E211
-// FUNCTION: STBC 0x00660e20 _$E210
+// FUNCTION: STBC 0x00660df0 _$E299
+// FUNCTION: STBC 0x00660e00 _$E298
+// FUNCTION: STBC 0x00660e10 _$E109
+// FUNCTION: STBC 0x00660e20 _$E108
 // FUNCTION: STBC 0x00660e30 _$E365
 // FUNCTION: STBC 0x00660e40 _$E364
-// FUNCTION: STBC 0x00660e50 _$E215
-// FUNCTION: STBC 0x00660e60 _$E214
+// FUNCTION: STBC 0x00660e50 _$E113
+// FUNCTION: STBC 0x00660e60 _$E112
 // FUNCTION: STBC 0x00660e70 _$E369
 // FUNCTION: STBC 0x00660e80 _$E368
 // FUNCTION: STBC 0x00660e90 _$E376
@@ -197,22 +197,22 @@
 // FUNCTION: STBC 0x00660ec0 _$E398
 // FUNCTION: STBC 0x00660ed0 _$E403
 // FUNCTION: STBC 0x00660ee0 _$E402
-// FUNCTION: STBC 0x00660ef0 _$E106
-// FUNCTION: STBC 0x00660f00 _$E105
-// FUNCTION: STBC 0x00660f10 _$E252
-// FUNCTION: STBC 0x00660f20 _$E251
-// FUNCTION: STBC 0x00660f30 _$E259
-// FUNCTION: STBC 0x00660f40 _$E258
-// FUNCTION: STBC 0x00660f50 _$E263
-// FUNCTION: STBC 0x00660f60 _$E262
-// FUNCTION: STBC 0x00660f70 _$E267
-// FUNCTION: STBC 0x00660f80 _$E266
-// FUNCTION: STBC 0x00660f90 _$E271
-// FUNCTION: STBC 0x00660fa0 _$E270
-// FUNCTION: STBC 0x00660fb0 _$E277
-// FUNCTION: STBC 0x00660fc0 _$E276
-// FUNCTION: STBC 0x00660fd0 _$E347
-// FUNCTION: STBC 0x00660fe0 _$E346
+// FUNCTION: STBC 0x00660ef0 _$E304
+// FUNCTION: STBC 0x00660f00 _$E303
+// FUNCTION: STBC 0x00660f10 _$E155
+// FUNCTION: STBC 0x00660f20 _$E154
+// FUNCTION: STBC 0x00660f30 _$E159
+// FUNCTION: STBC 0x00660f40 _$E158
+// FUNCTION: STBC 0x00660f50 _$E163
+// FUNCTION: STBC 0x00660f60 _$E162
+// FUNCTION: STBC 0x00660f70 _$E170
+// FUNCTION: STBC 0x00660f80 _$E169
+// FUNCTION: STBC 0x00660f90 _$E174
+// FUNCTION: STBC 0x00660fa0 _$E173
+// FUNCTION: STBC 0x00660fb0 _$E180
+// FUNCTION: STBC 0x00660fc0 _$E179
+// FUNCTION: STBC 0x00660fd0 _$E266
+// FUNCTION: STBC 0x00660fe0 _$E265
 // FUNCTION: STBC 0x00660ff0 _$E389
 // FUNCTION: STBC 0x00661000 _$E388
 // FUNCTION: STBC 0x00661010 _$E407
@@ -231,12 +231,12 @@
 // FUNCTION: STBC 0x006619d0 _$E430
 // FUNCTION: STBC 0x00662420 _$E435
 // FUNCTION: STBC 0x00662430 _$E434
-// FUNCTION: STBC 0x00662440 _$E111
-// FUNCTION: STBC 0x00662450 _$E110
+// FUNCTION: STBC 0x00662440 _$E309
+// FUNCTION: STBC 0x00662450 _$E308
 // FUNCTION: STBC 0x00662600 _$E439
 // FUNCTION: STBC 0x00662610 _$E438
-// FUNCTION: STBC 0x00662620 _$E116
-// FUNCTION: STBC 0x00662630 _$E115
+// FUNCTION: STBC 0x00662620 _$E314
+// FUNCTION: STBC 0x00662630 _$E313
 // FUNCTION: STBC 0x006627e0 _$E443
 // FUNCTION: STBC 0x006627f0 _$E442
 // FUNCTION: STBC 0x00662800 _$E447
@@ -245,42 +245,42 @@
 // FUNCTION: STBC 0x00662a30 _$E450
 // FUNCTION: STBC 0x00662c60 _$E455
 // FUNCTION: STBC 0x00662c70 _$E454
-// FUNCTION: STBC 0x006631b0 _$E125
-// FUNCTION: STBC 0x006631c0 _$E124
+// FUNCTION: STBC 0x006631b0 _$E229
+// FUNCTION: STBC 0x006631c0 _$E228
 // FUNCTION: STBC 0x00663560 _$E459
 // FUNCTION: STBC 0x00663570 _$E458
 // FUNCTION: STBC 0x006635c0 _$E463
 // FUNCTION: STBC 0x006635d0 _$E462
 // FUNCTION: STBC 0x00663770 _$E467
 // FUNCTION: STBC 0x00663780 _$E466
-// FUNCTION: STBC 0x00663a20 _$E131
-// FUNCTION: STBC 0x00663a30 _$E130
-// FUNCTION: STBC 0x00663d90 _$E136
-// FUNCTION: STBC 0x00663da0 _$E135
-// FUNCTION: STBC 0x006641a0 _$E166
-// FUNCTION: STBC 0x006641b0 _$E165
+// FUNCTION: STBC 0x00663a20 _$E219
+// FUNCTION: STBC 0x00663a30 _$E218
+// FUNCTION: STBC 0x00663d90 _$E319
+// FUNCTION: STBC 0x00663da0 _$E318
+// FUNCTION: STBC 0x006641a0 _$E329
+// FUNCTION: STBC 0x006641b0 _$E328
 // FUNCTION: STBC 0x00664d10 _$E471
 // FUNCTION: STBC 0x00664d20 _$E470
-// FUNCTION: STBC 0x00664d30 _$E171
-// FUNCTION: STBC 0x00664d40 _$E170
+// FUNCTION: STBC 0x00664d30 _$E334
+// FUNCTION: STBC 0x00664d40 _$E333
 // FUNCTION: STBC 0x00664d50 _$E475
 // FUNCTION: STBC 0x00664d60 _$E474
 // FUNCTION: STBC 0x00664d70 _$E479
 // FUNCTION: STBC 0x00664d80 _$E478
-// FUNCTION: STBC 0x00664d90 _$E176
-// FUNCTION: STBC 0x00664da0 _$E175
+// FUNCTION: STBC 0x00664d90 _$E339
+// FUNCTION: STBC 0x00664da0 _$E338
 // FUNCTION: STBC 0x00664db0 _$E483
 // FUNCTION: STBC 0x00664dc0 _$E482
-// FUNCTION: STBC 0x00664dd0 _$E141
-// FUNCTION: STBC 0x00664de0 _$E140
+// FUNCTION: STBC 0x00664dd0 _$E324
+// FUNCTION: STBC 0x00664de0 _$E323
 // FUNCTION: STBC 0x00664df0 _$E487
 // FUNCTION: STBC 0x00664e00 _$E486
 // FUNCTION: STBC 0x00664e10 _$E491
 // FUNCTION: STBC 0x00664e20 _$E490
-// FUNCTION: STBC 0x00664e30 _$E181
-// FUNCTION: STBC 0x00664e40 _$E180
-// FUNCTION: STBC 0x00664e50 _$E186
-// FUNCTION: STBC 0x00664e60 _$E185
+// FUNCTION: STBC 0x00664e30 _$E344
+// FUNCTION: STBC 0x00664e40 _$E343
+// FUNCTION: STBC 0x00664e50 _$E349
+// FUNCTION: STBC 0x00664e60 _$E348
 // FUNCTION: STBC 0x00664e70 _$E495
 // FUNCTION: STBC 0x00664e80 _$E494
 // FUNCTION: STBC 0x00664e90 _$E499
@@ -297,14 +297,14 @@
 // FUNCTION: STBC 0x00664f40 _$E518
 // FUNCTION: STBC 0x00664f50 _$E523
 // FUNCTION: STBC 0x00664f60 _$E522
-// FUNCTION: STBC 0x00664f70 _$E191
-// FUNCTION: STBC 0x00664f80 _$E190
+// FUNCTION: STBC 0x00664f70 _$E354
+// FUNCTION: STBC 0x00664f80 _$E353
 // FUNCTION: STBC 0x00664f90 _$E527
 // FUNCTION: STBC 0x00664fa0 _$E526
-// FUNCTION: STBC 0x00664fd0 _$E196
-// FUNCTION: STBC 0x00664fe0 _$E195
-// FUNCTION: STBC 0x00664ff0 _$E201
-// FUNCTION: STBC 0x00665000 _$E200
+// FUNCTION: STBC 0x00664fd0 _$E224
+// FUNCTION: STBC 0x00664fe0 _$E223
+// FUNCTION: STBC 0x00664ff0 _$E359
+// FUNCTION: STBC 0x00665000 _$E358
 // FUNCTION: STBC 0x00665810 _$E696
 // FUNCTION: STBC 0x00665820 _$E695
 // FUNCTION: STBC 0x00665830 _$E701
@@ -316,17 +316,21 @@
 // FUNCTION: STBC 0x00661030 _$E711
 // FUNCTION: STBC 0x00661040 _$E707
 // FUNCTION: STBC 0x00661050 _$E710
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x00665ae0 _$E721
+// FUNCTION: STBC 0x00665b00 _$E720
 // DATA: STBC 0x00991928
 TGEventHandlerTable BridgeObjectClass::classHandlers;
 
 // A light level target nearer than this to the current level needs no fade
-// (Unknown6638C0). A variable, not a constant: retail reads it from the unit's
+// (StartLightFade). A variable, not a constant: retail reads it from the unit's
 // .data, before the detail directories (invented name).
 // DATA: STBC 0x00956fa4
 static float lightLevelTolerance = 0.01f;
 
 // The texture directories of the image details, under the model's own
-// (ReadFromStream).
+// (UnSerialize).
 // DATA: STBC 0x00956fa8
 static char *detailDirectories[] = { "Low/", "Medium/", "High/" };
 
@@ -341,7 +345,7 @@ base classes.
 // FUNCTION: STBC 0x00661080
 void BridgeObjectClass::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, BRIDGEOBJECTCLASS_TYPE );
+		set->objectTable.Add( this, CT_BRIDGE_OBJECT );
 		ObjectClass::AddToSet( set );
 	}
 }
@@ -354,7 +358,7 @@ BridgeObjectClass::RemoveFromSet
 // FUNCTION: STBC 0x006610d0
 void BridgeObjectClass::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, BRIDGEOBJECTCLASS_TYPE );
+		set->objectTable.Remove( this, CT_BRIDGE_OBJECT );
 		ObjectClass::RemoveFromSet( set );
 	}
 }
@@ -369,7 +373,7 @@ The set's bridge objects and their number; NULL and 0 when there are none.
 // FUNCTION: STBC 0x00661100
 BridgeObjectClass **BridgeObjectClass::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return (BridgeObjectClass **)set->objectTable.GetObjects( BRIDGEOBJECTCLASS_TYPE, count );
+		return (BridgeObjectClass **)set->objectTable.GetObjects( CT_BRIDGE_OBJECT, count );
 	}
 	*count = 0;
 	return NULL;
@@ -385,7 +389,7 @@ The number of the set's objects of the class.
 // FUNCTION: STBC 0x00661130
 int BridgeObjectClass::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( BRIDGEOBJECTCLASS_TYPE );
+		return set->objectTable.GetNumObjects( CT_BRIDGE_OBJECT );
 	}
 	return 0;
 }
@@ -402,12 +406,12 @@ the set is NULL; NULL when it is none or not a BridgeObjectClass.
 BridgeObjectClass *BridgeObjectClass::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( BRIDGEOBJECTCLASS_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_BRIDGE_OBJECT ) ) {
 			return (BridgeObjectClass *)object;
 		}
 		return NULL;
 	}
-	return (BridgeObjectClass *)set->GetClassObject( BRIDGEOBJECTCLASS_TYPE, id );
+	return (BridgeObjectClass *)set->GetClassObject( CT_BRIDGE_OBJECT, id );
 }
 
 /*
@@ -425,11 +429,11 @@ BridgeObjectClass *BridgeObjectClass::GetObject( SetClass *set, char *name ) {
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( BRIDGEOBJECTCLASS_TYPE, name );
+			object = sets[i]->GetClassObject( CT_BRIDGE_OBJECT, name );
 		}
 		return (BridgeObjectClass *)object;
 	}
-	return (BridgeObjectClass *)set->GetClassObject( BRIDGEOBJECTCLASS_TYPE, name );
+	return (BridgeObjectClass *)set->GetClassObject( CT_BRIDGE_OBJECT, name );
 }
 
 /*
@@ -441,7 +445,7 @@ The object as a BridgeObjectClass; NULL when it is none.
 */
 // FUNCTION: STBC 0x00661220
 BridgeObjectClass *BridgeObjectClass::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( BRIDGEOBJECTCLASS_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_BRIDGE_OBJECT ) ) {
 		return (BridgeObjectClass *)object;
 	}
 	return NULL;
@@ -535,8 +539,8 @@ player's ship changes and sets its lighting up.
 */
 // FUNCTION: STBC 0x00661460 ??0BridgeObjectClass@@QAE@PAVNiAVObject@@@Z
 BridgeObjectClass::BridgeObjectClass( NiAVObject *model ) : alertLights( 2 ), alertDimmers( 2 ) {
-	unknown84 = 1.0f;
-	unknown7C = 0.0f;
+	lightLevel = 1.0f;
+	fadeTimeLeft = 0.0f;
 	lastHullDamageTime = 0.0f;
 	lcarsState = LCARS_ON;
 	redAlert = false;
@@ -557,7 +561,7 @@ BridgeObjectClass::GetObjType
 */
 // FUNCTION: STBC 0x006616c0
 int BridgeObjectClass::GetObjType( void ) {
-	return BRIDGEOBJECTCLASS_TYPE;
+	return CT_BRIDGE_OBJECT;
 }
 
 /*
@@ -567,7 +571,7 @@ BridgeObjectClass::IsTypeOf
 */
 // FUNCTION: STBC 0x006616d0
 bool BridgeObjectClass::IsTypeOf( int type ) {
-	if ( type == BRIDGEOBJECTCLASS_TYPE ) {
+	if ( type == CT_BRIDGE_OBJECT ) {
 		return true;
 	}
 	return ObjectClass::IsTypeOf( type );
@@ -623,8 +627,8 @@ A new one (no ID) follows the player's ship changes.
 */
 // FUNCTION: STBC 0x006617e0 ??0BridgeObjectClass@@QAE@J@Z
 BridgeObjectClass::BridgeObjectClass( long id ) : ObjectClass( id ), alertLights( 2 ), alertDimmers( 2 ) {
-	unknown84 = 1.0f;
-	unknown7C = 0.0f;
+	lightLevel = 1.0f;
+	fadeTimeLeft = 0.0f;
 	lastHullDamageTime = 0.0f;
 	lcarsState = LCARS_ON;
 	redAlert = false;
@@ -784,7 +788,7 @@ time, a fade out and off for the other half, looping.
 ================
 */
 // FUNCTION: STBC 0x00662460
-void BridgeObjectClass::AddAlertLight( NiDynamicEffect *light, float offTime, float onTime, float fadeTime ) {
+void BridgeObjectClass::AddAlertLight( NiLight *light, float offTime, float onTime, float fadeTime ) {
 	alertLights.AddTail( light );
 	NiNode *root = GetNode();
 	while ( root->GetParent() != NULL ) {
@@ -871,7 +875,7 @@ void BridgeObjectClass::CreateTexture( BridgeTexture *&texture, NiImage *image )
 		raw = image->GetRawImageData();
 	} else {
 		raw = new NiRawImageData;
-		if ( !NiReadImageFile( image->GetURL(), raw ) ) {
+		if ( !NiImageFilter::ReadImageFile( image->GetURL(), raw ) ) {
 			texture = NULL;
 			return;
 		}
@@ -899,7 +903,7 @@ void BridgeObjectClass::CreateAlphaTexture( BridgeTexture *&texture, NiImage *im
 		raw = image->GetRawImageData();
 	} else {
 		raw = new NiRawImageData;
-		if ( !NiReadImageFile( image->GetURL(), raw ) ) {
+		if ( !NiImageFilter::ReadImageFile( image->GetURL(), raw ) ) {
 			return;
 		}
 		image = NiImage::Create( raw, 0, NiImage::TEX_DEFAULT, 2 );
@@ -1038,16 +1042,16 @@ void BridgeObjectClass::Update( float time ) {
 		alertGlow = glow;
 	}
 
-	if ( unknown7C > 0.0f ) {
-		unknown7C -= delta;
-		if ( unknown7C < 0.0f )
-			unknown7C = 0.0f;
-		float fraction = unknown7C / unknown80;
-		unknown84 = ( 1.0f - fraction ) * unknown8C + fraction * unknown88;
+	if ( fadeTimeLeft > 0.0f ) {
+		fadeTimeLeft -= delta;
+		if ( fadeTimeLeft < 0.0f )
+			fadeTimeLeft = 0.0f;
+		float fraction = fadeTimeLeft / fadeDuration;
+		lightLevel = ( 1.0f - fraction ) * fadeEndLevel + fraction * fadeStartLevel;
 		ApplyLightLevel();
-		if ( unknown7C == 0.0f ) {
-			unknown7C = -1.0f;
-			unknown84 = unknown88 = unknown8C;
+		if ( fadeTimeLeft == 0.0f ) {
+			fadeTimeLeft = -1.0f;
+			lightLevel = fadeStartLevel = fadeEndLevel;
 		}
 	}
 
@@ -1114,12 +1118,12 @@ Switches the red alert lights on and starts their dimmers.
 */
 // FUNCTION: STBC 0x00663660
 void BridgeObjectClass::AlertLightsOn( void ) {
-	if ( unknownA8 != NULL ) {
-		unknownA8->SetSourceMode( NiVertexColorProperty::SOURCE_EMISSIVE );
+	if ( alertVertexColor != NULL ) {
+		alertVertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_EMISSIVE );
 	}
 	NiTListIterator pos = alertLights.GetHeadPos();
 	while ( pos != NULL ) {
-		NiPointer<NiDynamicEffect> light = alertLights.GetNext( pos );
+		NiPointer<NiLight> light = alertLights.GetNext( pos );
 		light->SetSwitch( true );
 	}
 	pos = alertDimmers.GetHeadPos();
@@ -1138,15 +1142,15 @@ Switches the red alert lights off and stops their dimmers.
 */
 // FUNCTION: STBC 0x00663790
 void BridgeObjectClass::AlertLightsOff( void ) {
-	if ( unknownA8 != NULL ) {
-		unknownA8->SetSourceMode( NiVertexColorProperty::SOURCE_IGNORE );
-		if ( unknownAC != NULL ) {
-			unknownAC->SetEmittance( NiColor::WHITE );
+	if ( alertVertexColor != NULL ) {
+		alertVertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_IGNORE );
+		if ( alertMaterial != NULL ) {
+			alertMaterial->SetEmittance( NiColor::WHITE );
 		}
 	}
 	NiTListIterator pos = alertLights.GetHeadPos();
 	while ( pos != NULL ) {
-		NiPointer<NiDynamicEffect> light = alertLights.GetNext( pos );
+		NiPointer<NiLight> light = alertLights.GetNext( pos );
 		light->SetSwitch( false );
 	}
 	pos = alertDimmers.GetHeadPos();
@@ -1158,19 +1162,19 @@ void BridgeObjectClass::AlertLightsOff( void ) {
 
 /*
 ================
-BridgeObjectClass::Unknown6638C0
+BridgeObjectClass::StartLightFade
 ================
 */
 // FUNCTION: STBC 0x006638c0
-void BridgeObjectClass::Unknown6638C0( float duration, float target ) {
-	if ( fabsf( target - unknown84 ) > lightLevelTolerance ) {
-		unknown7C = duration;
+void BridgeObjectClass::StartLightFade( float duration, float target ) {
+	if ( fabsf( target - lightLevel ) > lightLevelTolerance ) {
+		fadeTimeLeft = duration;
 	} else {
-		unknown7C = 0.0f;
+		fadeTimeLeft = 0.0f;
 	}
-	unknown88 = unknown84;
-	unknown8C = target;
-	unknown80 = duration;
+	fadeStartLevel = lightLevel;
+	fadeEndLevel = target;
+	fadeDuration = duration;
 }
 
 /*
@@ -1188,21 +1192,21 @@ void BridgeObjectClass::ApplyLightLevel( void ) {
 	unsigned char gammaTable[256];
 
 	if ( dimMaterial != NULL ) {
-		float level = unknown84;
+		float level = lightLevel;
 		if ( level > 1.0f ) {
 			level = 1.0f;
 		}
 		dimMaterial->SetEmittance( NiColor( level, level, level ) );
 	}
 
-	float glow = ( unknown84 - 0.4f ) * ( 1.0f / 0.6f );
+	float glow = ( lightLevel - 0.4f ) * ( 1.0f / 0.6f );
 	if ( glow > 1.0f ) {
 		glow = 1.0f;
 	} else if ( glow < 0.0f ) {
 		glow = 0.0f;
 	}
 	BuildScaleTable( glowTable, glow );
-	BuildGammaTable( gammaTable, unknown84 );
+	BuildGammaTable( gammaTable, lightLevel );
 	ApplyAlphaTable( &redOffTextures, glowTable );
 	ApplyColorTable( &normalTextures, gammaTable );
 	ApplyColorTable( &dimMapTextures, glowTable );
@@ -1276,8 +1280,8 @@ void BridgeObjectClass::ApplyColorTable( NiTArray<BridgeTexture *> *textures, un
 				dest += destStride;
 			}
 		}
-		texture->image->unknown20++;
-		texture->image->VirtualSlot12();
+		texture->image->changeCount++;
+		texture->image->ReloadFromSource();
 	}
 }
 
@@ -1306,8 +1310,8 @@ void BridgeObjectClass::ApplyAlphaTable( NiTArray<BridgeTexture *> *textures, un
 				offset += pixelStride;
 			}
 		}
-		texture->image->unknown20++;
-		texture->image->VirtualSlot12();
+		texture->image->changeCount++;
+		texture->image->ReloadFromSource();
 	}
 }
 
@@ -1317,29 +1321,29 @@ BridgeObjectClass::GetHardpointProperty
 ================
 */
 // FUNCTION: STBC 0x00663db0
-// PARKED: register allocation: retail keeps the result in a frame slot across the name compare's EH region and returns it from there; this build keeps it in EBX and folds the not-found return to NULL
+// PARKED: register allocation: the result now lives in its frame slot as retail's, but the found path keeps the new value in EDI where retail stores it to the slot, retail holds the NULL in EDI (returned on a NULL list) and pushes EBX late, and retail copies the delete-and-return tail into the loop's exit
 TGModelProperty *BridgeObjectClass::GetHardpointProperty( int propertyType, char *name ) {
 	TGModelProperty *property = NULL;
 	TGModelPropertyList *list;
 	if ( name != NULL ) {
-		list = propertySet->GetPropertiesByType( EFFECTEMITTERPROPERTY_TYPE );
+		list = propertySet->GetPropertiesByType( CT_EFFECT_EMITTER_PROPERTY );
 	} else {
 		list = propertySet->GetPropertiesByType( propertyType );
 	}
-	if ( list != NULL ) {
-		if ( list->GetSize() > 0 ) {
-			if ( name != NULL ) {
-				list->TGBeginIteration();
-				for ( TGModelPropertyInstance *instance = list->TGGetNext(); instance != NULL; instance = list->TGGetNext() ) {
-					if ( instance->GetProperty() != NULL && instance->GetProperty()->GetName().CompareC( name, true ) == 0 ) {
-						property = instance->GetProperty();
-						delete list;
-						return property;
-					}
+	if ( list == NULL ) {
+		return property;
+	}
+	if ( list->GetSize() > 0 ) {
+		if ( name != NULL ) {
+			list->TGBeginIteration();
+			for ( TGModelPropertyInstance *instance = list->TGGetNext(); instance != NULL; instance = list->TGGetNext() ) {
+				if ( instance->GetProperty() != NULL && instance->GetProperty()->GetName().CompareC( name, true ) == 0 ) {
+					property = instance->GetProperty();
+					delete list;
+					return property;
 				}
-				delete list;
-				return property;
 			}
+		} else {
 			int index = g_kSystemWrapper.GetRandomNumber( list->GetSize() );
 			list->TGBeginIteration();
 			property = list->TGGetNext()->GetProperty();
@@ -1348,19 +1352,19 @@ TGModelProperty *BridgeObjectClass::GetHardpointProperty( int propertyType, char
 				index--;
 			}
 		}
-		delete list;
 	}
+	delete list;
 	return property;
 }
 
 /*
 ================
-BridgeObjectClass::Unknown663F30
+BridgeObjectClass::CreateEmitterNode
 ================
 */
 // FUNCTION: STBC 0x00663f30
 // PARKED: inline budget: retail calls NiPoint3::operator= (0x414560) out of line for SetTranslate and reuses a getter temporary's slot for the reference axis; this build inlines the copy and allocates a larger frame
-NiNode *BridgeObjectClass::Unknown663F30( PositionOrientationProperty *property ) {
+NiNode *BridgeObjectClass::CreateEmitterNode( PositionOrientationProperty *property ) {
 	if ( property == NULL ) {
 		return NULL;
 	}
@@ -1392,10 +1396,10 @@ BridgeObjectClass::CreateEffect
 char *BridgeObjectClass::CreateEffect( PointParticleController *controller, int propertyType, char *textureName, char *propertyName ) {
 	TGModelProperty *property = GetHardpointProperty( propertyType, propertyName );
 	if ( property != NULL ) {
-		controller->emitFrom = Unknown663F30( (PositionOrientationProperty *)property );
+		controller->emitFrom = CreateEmitterNode( (PositionOrientationProperty *)property );
 		controller->CreateTarget( textureName );
 		controller->AttachEffect( GetNode() );
-		return property->GetName().Unknown6F56F0();
+		return property->GetName().GetCString();
 	}
 	return NULL;
 }
@@ -1414,7 +1418,7 @@ nothing. A crew member standing plays the standing form of the animation.
 ================
 */
 // FUNCTION: STBC 0x006642b0 ?DoCrewReactions@BridgeObjectClass@@QAEXPAD@Z
-// DRAFT: call set as retail (single-statement bodies unbraced: the emitter's release at the unknown-type return calls DecRefCount); frame slots of the flags, origin and offset differ
+// DRAFT: the smoke emitter has its own case (retail tests 0x8142 and jumps to the default's release-and-return); inline budget: the default's ~NiPointer DecRefCount expands with share 68 where retail calls it, so the two returns don't merge (one more site after it, or 10 fewer units left there); frame slots of the flags, origin and offset differ
 void BridgeObjectClass::DoCrewReactions( char *propertyName ) {
 	char reaction[64];
 	char animation[256];
@@ -1431,23 +1435,24 @@ void BridgeObjectClass::DoCrewReactions( char *propertyName ) {
 	float range;
 	float flyRange;
 	if ( propertyName != NULL ) {
-		TGModelProperty *property = GetHardpointProperty( EFFECTEMITTERPROPERTY_TYPE, propertyName );
+		TGModelProperty *property = GetHardpointProperty( CT_EFFECT_EMITTER_PROPERTY, propertyName );
 		if ( property == NULL )
 			return;
-		emitter = Unknown663F30( (PositionOrientationProperty *)property );
+		emitter = CreateEmitterNode( (PositionOrientationProperty *)property );
 		switch ( property->GetObjType() ) {
-			case SPARKEMITTERPROPERTY_TYPE:
+			case CT_SPARK_EMITTER_PROPERTY:
 				strcpy( reaction, "React" );
 				range = 36.0f;
 				sideways = true;
 				break;
-			case EXPLODEEMITTERPROPERTY_TYPE:
+			case CT_EXPLODE_EMITTER_PROPERTY:
 				strcpy( reaction, "HitHard" );
 				range = 100000000.0f;
 				hitHard = true;
 				flyRange = 60.0f;
 				break;
-			case SMOKEEMITTERPROPERTY_TYPE:
+			case CT_SMOKE_EMITTER_PROPERTY:
+				return;
 			default:
 				return;
 		}
@@ -1577,7 +1582,7 @@ The red alert lights go off and the light level comes up to full.
 void BridgeObjectClass::GoToGreenAllert( void ) {
 	redAlert = false;
 	AlertLightsOff();
-	Unknown6638C0( 0.5f, 1.0f );
+	StartLightFade( 0.5f, 1.0f );
 }
 
 /*
@@ -1591,7 +1596,7 @@ The red alert lights pulse at full light level.
 void BridgeObjectClass::GoToYellowAllert( void ) {
 	redAlert = false;
 	AlertLightsOn();
-	Unknown6638C0( 0.5f, 1.0f );
+	StartLightFade( 0.5f, 1.0f );
 }
 
 /*
@@ -1606,7 +1611,7 @@ light level dims to 0.4.
 void BridgeObjectClass::GoToRedAllert( void ) {
 	redAlert = true;
 	AlertLightsOn();
-	Unknown6638C0( 0.5f, 0.4f );
+	StartLightFade( 0.5f, 0.4f );
 }
 
 /*
@@ -1620,7 +1625,6 @@ the bridge, at most twice a second.
 ================
 */
 // FUNCTION: STBC 0x006648a0
-// DRAFT: register allocation: retail hoists both arguments of the two ZoomCameraObjectClass::GetObject calls above the condition test (this build only the name), and loads the application in EAX
 void BridgeObjectClass::CreateEffectHandler( TGEvent *event ) {
 	if ( Game::GetCurrentPlayer() == NULL ) {
 		return;
@@ -1629,13 +1633,13 @@ void BridgeObjectClass::CreateEffectHandler( TGEvent *event ) {
 	if ( hit->GetWeaponType() == WeaponHitEvent::TORPEDO && !hit->IsHullHit() ) {
 		float condition = hit->GetCondition();
 		if ( condition > 0.25f ) {
-			ZoomCameraObjectClass *camera = ZoomCameraObjectClass::GetObject( containingSet, "maincamera" );
+			ZoomCameraObjectClass *camera = ZoomCameraObjectClass::GetObject( GetContainingSet(), "maincamera" );
 			if ( camera != NULL ) {
 				camera->SetShake( 2.0f, 1.0f );
 			}
 			ShakeCrew( false );
 		} else {
-			ZoomCameraObjectClass *camera = ZoomCameraObjectClass::GetObject( containingSet, "maincamera" );
+			ZoomCameraObjectClass *camera = ZoomCameraObjectClass::GetObject( GetContainingSet(), "maincamera" );
 			if ( camera != NULL ) {
 				camera->SetShake( 4.0f, 2.0f );
 			}
@@ -1659,50 +1663,50 @@ void BridgeObjectClass::CreateEffectHandler( TGEvent *event ) {
 
 /*
 ================
-BridgeObjectClass::WriteToStream
+BridgeObjectClass::Serialize
 ================
 */
 // FUNCTION: STBC 0x006649d0
-bool BridgeObjectClass::WriteToStream( TGStream *stream ) {
-	if ( !ObjectClass::WriteToStream( stream ) ) {
+bool BridgeObjectClass::Serialize( TGStream *stream ) {
+	if ( !ObjectClass::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot11( modelName );
+	stream->WriteAllocatedString( modelName );
 	if ( propertySet != NULL ) {
 		stream->WriteBool( true );
-		propertySet->WriteToStream( stream );
+		propertySet->Serialize( stream );
 	} else {
 		stream->WriteBool( false );
 	}
 	stream->WriteFloat( alertGlow );
 	stream->WriteFloat( lastHullDamageTime );
-	stream->WriteFloat( unknown7C );
-	stream->WriteFloat( unknown80 );
-	stream->WriteFloat( unknown88 );
-	stream->WriteFloat( unknown8C );
+	stream->WriteFloat( fadeTimeLeft );
+	stream->WriteFloat( fadeDuration );
+	stream->WriteFloat( fadeStartLevel );
+	stream->WriteFloat( fadeEndLevel );
 	stream->WriteLong( lcarsState );
 	stream->WriteLong( flickerReturnState );
 	stream->WriteFloat( flickerTime );
-	stream->VirtualSlot17( (long)GetAnimNode() );
+	stream->WritePointer( (long)GetAnimNode() );
 	return true;
 }
 
 /*
 ================
-BridgeObjectClass::ReadFromStream
+BridgeObjectClass::UnSerialize
 
 Loads the model again, with the textures of the current image detail, and
 sets the lighting up again; the light level starts at full.
 ================
 */
 // FUNCTION: STBC 0x00664ab0
-bool BridgeObjectClass::ReadFromStream( TGStream *stream ) {
+bool BridgeObjectClass::UnSerialize( TGStream *stream ) {
 	char texturePath[256];
 
-	if ( !ObjectClass::ReadFromStream( stream ) ) {
+	if ( !ObjectClass::UnSerialize( stream ) ) {
 		return false;
 	}
-	modelName = stream->VirtualSlot10( -1 );
+	modelName = stream->ReadAllocatedString( -1 );
 	strcpy( texturePath, modelName );
 	char *directory = texturePath + strlen( texturePath );
 	while ( *directory != '/' && *directory != '\\' && directory != texturePath ) {
@@ -1721,15 +1725,15 @@ bool BridgeObjectClass::ReadFromStream( TGStream *stream ) {
 	redAlert = false;
 	alertGlow = stream->ReadFloat();
 	lastHullDamageTime = stream->ReadFloat();
-	unknown7C = stream->ReadFloat();
-	unknown80 = stream->ReadFloat();
-	unknown84 = 1.0f;
-	unknown88 = stream->ReadFloat();
-	unknown8C = stream->ReadFloat();
+	fadeTimeLeft = stream->ReadFloat();
+	fadeDuration = stream->ReadFloat();
+	lightLevel = 1.0f;
+	fadeStartLevel = stream->ReadFloat();
+	fadeEndLevel = stream->ReadFloat();
 	lcarsState = stream->ReadLong();
 	flickerReturnState = stream->ReadLong();
 	flickerTime = stream->ReadFloat();
-	long savedAnimNode = stream->VirtualSlot16();
+	long savedAnimNode = stream->ReadPointer();
 	pointerMap.Add( savedAnimNode, GetAnimNode() );
 	SetupLighting();
 	return true;

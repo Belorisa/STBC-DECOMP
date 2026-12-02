@@ -35,8 +35,8 @@
 // FUNCTION: STBC 0x004b0930 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004b0e10 _$E45
-// FUNCTION: STBC 0x004b0e20 _$E44
+// FUNCTION: STBC 0x004b0e10 _$E52
+// FUNCTION: STBC 0x004b0e20 _$E51
 // FUNCTION: STBC 0x004b0e30 _$E67
 // FUNCTION: STBC 0x004b0e40 _$E66
 // FUNCTION: STBC 0x004b0e50 _$E71
@@ -45,28 +45,28 @@
 // FUNCTION: STBC 0x004b0e80 _$E74
 // FUNCTION: STBC 0x004b0e90 _$E79
 // FUNCTION: STBC 0x004b0ea0 _$E78
-// FUNCTION: STBC 0x004b0eb0 _$E198
-// FUNCTION: STBC 0x004b0ec0 _$E197
-// FUNCTION: STBC 0x004b0ed0 _$E203
-// FUNCTION: STBC 0x004b0ee0 _$E202
-// FUNCTION: STBC 0x004b0ef0 _$E207
-// FUNCTION: STBC 0x004b0f00 _$E206
-// FUNCTION: STBC 0x004b0f30 _$E215
-// FUNCTION: STBC 0x004b0f40 _$E214
-// FUNCTION: STBC 0x004b0fd0 _$E222
-// FUNCTION: STBC 0x004b0fe0 _$E221
-// FUNCTION: STBC 0x004b0ff0 _$E226
-// FUNCTION: STBC 0x004b1000 _$E225
-// FUNCTION: STBC 0x004b1010 _$E230
-// FUNCTION: STBC 0x004b1020 _$E229
-// FUNCTION: STBC 0x004b1030 _$E234
-// FUNCTION: STBC 0x004b1040 _$E233
-// FUNCTION: STBC 0x004b1050 _$E240
-// FUNCTION: STBC 0x004b1060 _$E239
-// FUNCTION: STBC 0x004b1070 _$E54
-// FUNCTION: STBC 0x004b1080 _$E53
-// FUNCTION: STBC 0x004b1090 _$E244
-// FUNCTION: STBC 0x004b10a0 _$E243
+// FUNCTION: STBC 0x004b0eb0 _$E96
+// FUNCTION: STBC 0x004b0ec0 _$E95
+// FUNCTION: STBC 0x004b0ed0 _$E101
+// FUNCTION: STBC 0x004b0ee0 _$E100
+// FUNCTION: STBC 0x004b0ef0 _$E105
+// FUNCTION: STBC 0x004b0f00 _$E104
+// FUNCTION: STBC 0x004b0f30 _$E118
+// FUNCTION: STBC 0x004b0f40 _$E117
+// FUNCTION: STBC 0x004b0fd0 _$E122
+// FUNCTION: STBC 0x004b0fe0 _$E121
+// FUNCTION: STBC 0x004b0ff0 _$E126
+// FUNCTION: STBC 0x004b1000 _$E125
+// FUNCTION: STBC 0x004b1010 _$E133
+// FUNCTION: STBC 0x004b1020 _$E132
+// FUNCTION: STBC 0x004b1030 _$E137
+// FUNCTION: STBC 0x004b1040 _$E136
+// FUNCTION: STBC 0x004b1050 _$E143
+// FUNCTION: STBC 0x004b1060 _$E142
+// FUNCTION: STBC 0x004b1070 _$E61
+// FUNCTION: STBC 0x004b1080 _$E60
+// FUNCTION: STBC 0x004b1090 _$E147
+// FUNCTION: STBC 0x004b10a0 _$E146
 // FUNCTION: STBC 0x004b1280 _$E343
 // FUNCTION: STBC 0x004b1290 _$E342
 // FUNCTION: STBC 0x004b12a0 _$E347
@@ -148,17 +148,18 @@ static const float SPLIT_EPSILON = 0.002f;
 
 /*
 ================
-BinaryVoxelizer::VoxelBspNode::Split
+BinaryVoxelizer::VoxelBspNode::Clip
 
 Splits a polygon by the node's plane into the corners in front of it and
 the corners behind it, adding the points where its edges cross the plane
 to both sides. A corner on the plane goes to the side of the corner
-before it.
+before it. The name is DamageTool.exe's (Clip, 0x4066B0), which takes six
+arguments; retail's takes the planes as a seventh (ret 0x1C).
 ================
 */
 // FUNCTION: STBC 0x004ac920
 // PARKED: control flow: the call set is retail's (the single-statement bodies unbraced: own cost -12 leaves the first crossing's NiPoint3 constructor out of line); the corner in front is tested first as retail's branch sense shows (jne on distance < 0); left the crossing's x87 product order and which single copies join the shared tail
-void BinaryVoxelizer::VoxelBspNode::Split( NiPoint3 *corners, unsigned short count, NiPoint3 *front, unsigned short &frontCount,
+void BinaryVoxelizer::VoxelBspNode::Clip( NiPoint3 *corners, unsigned short count, NiPoint3 *front, unsigned short &frontCount,
 							  NiPoint3 *back, unsigned short &backCount, NiPlane *planes ) {
 	frontCount = 0;
 	backCount = 0;
@@ -212,11 +213,11 @@ void BinaryVoxelizer::VoxelBspNode::Split( NiPoint3 *corners, unsigned short cou
 
 /*
 ================
-BinaryVoxelizer::VoxelBspNode::Write
+BinaryVoxelizer::VoxelBspNode::PackSelf
 ================
 */
 // FUNCTION: STBC 0x004acd50
-void BinaryVoxelizer::VoxelBspNode::Write( VoxelBSPNode *node, NiPlane *planes_ ) {
+void BinaryVoxelizer::VoxelBspNode::PackSelf( NiBinaryVoxelData::VoxelPackedBsp *node, NiPlane *planes_ ) {
 	node->front = frontIndex;
 	node->back = backIndex;
 	node->plane = plane;
@@ -224,22 +225,22 @@ void BinaryVoxelizer::VoxelBspNode::Write( VoxelBSPNode *node, NiPlane *planes_ 
 
 /*
 ================
-BinaryVoxelizer::VoxelBspNode::Number
+BinaryVoxelizer::VoxelBspNode::PackNodes
 ================
 */
 // FUNCTION: STBC 0x004acd70
-void BinaryVoxelizer::VoxelBspNode::Number( VoxelBSPNode *nodes, int &next, NiPlane *planes_ ) {
+void BinaryVoxelizer::VoxelBspNode::PackNodes( NiBinaryVoxelData::VoxelPackedBsp *nodes, int &next, NiPlane *planes_ ) {
 	if ( front != NULL ) {
-		front->Number( nodes, next, planes_ );
-		front->Write( &nodes[next], planes_ );
+		front->PackNodes( nodes, next, planes_ );
+		front->PackSelf( &nodes[next], planes_ );
 		frontIndex = next;
 		next++;
 	} else {
 		frontIndex = 0;
 	}
 	if ( back != NULL ) {
-		back->Number( nodes, next, planes_ );
-		back->Write( &nodes[next], planes_ );
+		back->PackNodes( nodes, next, planes_ );
+		back->PackSelf( &nodes[next], planes_ );
 		backIndex = next;
 		next++;
 	} else {
@@ -266,32 +267,32 @@ int BinaryVoxelizer::VoxelBspNode::CountNodes() {
 
 /*
 ================
-BinaryVoxelizer::VoxelBspNode::IsInside
+BinaryVoxelizer::VoxelBspNode::PointInsideBsp
 
 A point on a plane counts as behind it. Where the plane has subtrees on
 both sides, a point on it is tried down both.
 ================
 */
 // FUNCTION: STBC 0x004ace30
-bool BinaryVoxelizer::VoxelBspNode::IsInside( const NiPoint3 &point, NiPlane *planes ) {
+bool BinaryVoxelizer::VoxelBspNode::PointInsideBsp( const NiPoint3 &point, NiPlane *planes ) {
 	bool inside = false;
 	float distance = planes[plane].GetNormal().Dot( point ) - planes[plane].GetConstant();
 	if ( back != NULL && front != NULL ) {
 		if ( distance >= 0.0f ) {
-			inside = front->IsInside( point, planes );
+			inside = front->PointInsideBsp( point, planes );
 		}
 		if ( !inside && distance <= 0.0f ) {
-			inside = back->IsInside( point, planes );
+			inside = back->PointInsideBsp( point, planes );
 		}
 	} else if ( front != NULL ) {
 		if ( distance <= 0.0f ) {
 			inside = true;
 		} else {
-			inside = front->IsInside( point, planes );
+			inside = front->PointInsideBsp( point, planes );
 		}
 	} else if ( distance <= 0.0f ) {
 		if ( back != NULL ) {
-			inside = back->IsInside( point, planes );
+			inside = back->PointInsideBsp( point, planes );
 		} else {
 			inside = true;
 		}
@@ -401,21 +402,21 @@ BinaryVoxelizer::InsideData::~InsideData() {
 
 /*
 ================
-BinaryVoxelizer::InsideData::AddRef
+BinaryVoxelizer::InsideData::Refer
 ================
 */
 // FUNCTION: STBC 0x004ad3c0
-void BinaryVoxelizer::InsideData::AddRef() {
+void BinaryVoxelizer::InsideData::Refer() {
 	refs++;
 }
 
 /*
 ================
-BinaryVoxelizer::InsideData::Release
+BinaryVoxelizer::InsideData::Unrefer
 ================
 */
 // FUNCTION: STBC 0x004ad3d0
-void BinaryVoxelizer::InsideData::Release() {
+void BinaryVoxelizer::InsideData::Unrefer() {
 	if ( --refs < 1 ) {
 		delete this;
 	}
@@ -459,11 +460,11 @@ bool BinaryVoxelizer::InsideData::operator==( const InsideData &row ) {
 
 /*
 ================
-BinaryVoxelizer::InsideData::Add
+BinaryVoxelizer::InsideData::AddRange
 ================
 */
 // FUNCTION: STBC 0x004ad4a0
-void BinaryVoxelizer::InsideData::Add( unsigned short start, unsigned short end ) {
+void BinaryVoxelizer::InsideData::AddRange( unsigned short start, unsigned short end ) {
 	tail->values[count % 8 * 2] = start;
 	tail->values[count % 8 * 2 + 1] = end;
 	count++;
@@ -485,13 +486,13 @@ unsigned int BinaryVoxelizer::InsideData::GetSize( int spanCount ) const {
 
 /*
 ================
-BinaryVoxelizer::InsideData::Write
+BinaryVoxelizer::InsideData::Collect
 ================
 */
 // FUNCTION: STBC 0x004ad550
 // DamageTool.exe 0x406ED0 (InsideData::Collect)
-void BinaryVoxelizer::InsideData::Write( char *block, int &offset_ ) {
-	VoxelRow *row = (VoxelRow *)( block + offset_ );
+void BinaryVoxelizer::InsideData::Collect( char *block, int &offset_ ) {
+	NiBinaryVoxelData::Inside *row = (NiBinaryVoxelData::Inside *)( block + offset_ );
 	InsideData::InsideChunk *chunk = head;
 	int n = 0;
 	int i;
@@ -519,11 +520,11 @@ void BinaryVoxelizer::InsideData::Write( char *block, int &offset_ ) {
 
 /*
 ================
-BinaryVoxelizer::BoundaryData::GetNodeSize
+BinaryVoxelizer::BoundaryData::GetBspSize
 ================
 */
 // FUNCTION: STBC 0x004ad630
-int BinaryVoxelizer::BoundaryData::GetNodeSize() {
+int BinaryVoxelizer::BoundaryData::GetBspSize() {
 	VoxelizerCellBlock *block = cellHead;
 	int size = 0;
 	int blocks = count / 8;
@@ -544,12 +545,12 @@ int BinaryVoxelizer::BoundaryData::GetNodeSize() {
 
 /*
 ================
-BinaryVoxelizer::BoundaryData::Add
+BinaryVoxelizer::BoundaryData::AddBoundaryRange
 ================
 */
 // FUNCTION: STBC 0x004ad6d0
-void BinaryVoxelizer::BoundaryData::Add( unsigned short start, unsigned short end, BoundaryBspsData *cells ) {
-	InsideData::Add( start, end );
+void BinaryVoxelizer::BoundaryData::AddBoundaryRange( unsigned short start, unsigned short end, BoundaryBspsData *cells ) {
+	InsideData::AddRange( start, end );
 	int index = count - 1;
 	cellTail->lists[index % 8] = cells;
 	if ( ( index + 1 ) % 8 == 0 ) {
@@ -560,11 +561,11 @@ void BinaryVoxelizer::BoundaryData::Add( unsigned short start, unsigned short en
 
 /*
 ================
-BinaryVoxelizer::BoundaryData::WriteNodes
+BinaryVoxelizer::BoundaryData::CollectBsps
 ================
 */
 // FUNCTION: STBC 0x004ad760
-void BinaryVoxelizer::BoundaryData::WriteNodes( VoxelBSPNode *nodes, int &next, NiPlane *planes_ ) {
+void BinaryVoxelizer::BoundaryData::CollectBsps( NiBinaryVoxelData::VoxelPackedBsp *nodes, int &next, NiPlane *planes_ ) {
 	VoxelizerCellBlock *block = cellHead;
 	int blocks = count / 8;
 	int i;
@@ -575,7 +576,7 @@ void BinaryVoxelizer::BoundaryData::WriteNodes( VoxelBSPNode *nodes, int &next, 
 			int nextChild = next + block->lists[j]->count;
 			// the count is not used
 			block->lists[j]->CountNodes();
-			block->lists[j]->Write( nodes, first, nextChild, planes_ );
+			block->lists[j]->Collect( nodes, first, nextChild, planes_ );
 			next = nextChild;
 		}
 		block = block->next;
@@ -585,21 +586,21 @@ void BinaryVoxelizer::BoundaryData::WriteNodes( VoxelBSPNode *nodes, int &next, 
 		int first = next;
 		int nextChild = next + block->lists[j]->count;
 		block->lists[j]->CountNodes();
-		block->lists[j]->Write( nodes, first, nextChild, planes_ );
+		block->lists[j]->Collect( nodes, first, nextChild, planes_ );
 		next = nextChild;
 	}
 }
 
 /*
 ================
-BinaryVoxelizer::BoundaryData::Write
+BinaryVoxelizer::BoundaryData::Collect
 ================
 */
 // FUNCTION: STBC 0x004ad850
 // DamageTool.exe 0x4075F0 (BoundaryData::Collect)
-void BinaryVoxelizer::BoundaryData::Write( char *block, int &offset_ ) {
+void BinaryVoxelizer::BoundaryData::Collect( char *block, int &offset_ ) {
 	VoxelizerCellBlock *cellBlock = cellHead;
-	VoxelSurfaceRow *row = (VoxelSurfaceRow *)( block + offset_ );
+	NiBinaryVoxelData::Boundary *row = (NiBinaryVoxelData::Boundary *)( block + offset_ );
 	InsideData::InsideChunk *chunk = head;
 	int n = 0;
 	int i;
@@ -609,7 +610,7 @@ void BinaryVoxelizer::BoundaryData::Write( char *block, int &offset_ ) {
 		for ( j = 0; j < 8; j++ ) {
 			row->spans[n].start = chunk->values[j * 2];
 			row->spans[n].end = chunk->values[j * 2 + 1];
-			row->spans[n].cells = (VoxelBSPNode *)cellBlock->lists[j]->offset;
+			row->spans[n].cells = (NiBinaryVoxelData::VoxelPackedBsp *)cellBlock->lists[j]->offset;
 			n++;
 		}
 		cellBlock = cellBlock->next;
@@ -619,7 +620,7 @@ void BinaryVoxelizer::BoundaryData::Write( char *block, int &offset_ ) {
 	for ( j = 0; j < rest; j++ ) {
 		row->spans[n].start = chunk->values[j * 2];
 		row->spans[n].end = chunk->values[j * 2 + 1];
-		row->spans[n].cells = (VoxelBSPNode *)cellBlock->lists[j]->offset;
+		row->spans[n].cells = (NiBinaryVoxelData::VoxelPackedBsp *)cellBlock->lists[j]->offset;
 		n++;
 	}
 	row->count = count;
@@ -667,11 +668,11 @@ BinaryVoxelizer::BoundaryBspsData::BoundaryBspsData() {
 
 /*
 ================
-BinaryVoxelizer::BoundaryBspsData::Add
+BinaryVoxelizer::BoundaryBspsData::AddBsp
 ================
 */
 // FUNCTION: STBC 0x004ada50
-void BinaryVoxelizer::BoundaryBspsData::Add( VoxelBspRoot *tree ) {
+void BinaryVoxelizer::BoundaryBspsData::AddBsp( VoxelBspRoot *tree ) {
 	tail->trees[count % 8] = tree;
 	count++;
 	if ( count % 8 == 0 ) {
@@ -707,11 +708,11 @@ int BinaryVoxelizer::BoundaryBspsData::CountNodes() {
 
 /*
 ================
-BinaryVoxelizer::BoundaryBspsData::Write
+BinaryVoxelizer::BoundaryBspsData::Collect
 ================
 */
 // FUNCTION: STBC 0x004adb40
-void BinaryVoxelizer::BoundaryBspsData::Write( VoxelBSPNode *nodes, int &next, int &nextChild, NiPlane *planes_ ) {
+void BinaryVoxelizer::BoundaryBspsData::Collect( NiBinaryVoxelData::VoxelPackedBsp *nodes, int &next, int &nextChild, NiPlane *planes_ ) {
 	offset = next;
 	BoundaryBspsData::BspChunk *block = head;
 	int blocks = count / 8;
@@ -719,16 +720,16 @@ void BinaryVoxelizer::BoundaryBspsData::Write( VoxelBSPNode *nodes, int &next, i
 	int j;
 	for ( i = 0; i < blocks; i++ ) {
 		for ( j = 0; j < 8; j++ ) {
-			block->trees[j]->Number( nodes, nextChild, planes_ );
-			block->trees[j]->Write( &nodes[next], planes_ );
+			block->trees[j]->PackNodes( nodes, nextChild, planes_ );
+			block->trees[j]->PackSelf( &nodes[next], planes_ );
 			next++;
 		}
 		block = block->next;
 	}
 	int rest = count % 8;
 	for ( j = 0; j < rest; j++ ) {
-		block->trees[j]->Number( nodes, nextChild, planes_ );
-		block->trees[j]->Write( &nodes[next], planes_ );
+		block->trees[j]->PackNodes( nodes, nextChild, planes_ );
+		block->trees[j]->PackSelf( &nodes[next], planes_ );
 		next++;
 	}
 }
@@ -772,7 +773,7 @@ BinaryVoxelizer::SliceData::SliceChunk::~SliceChunk
 BinaryVoxelizer::SliceData::SliceChunk::~SliceChunk() {
 	for ( int i = 0; i < 32; i++ ) {
 		if ( rows[i] != NULL ) {
-			rows[i]->Release();
+			rows[i]->Unrefer();
 		}
 	}
 	delete next;
@@ -807,21 +808,21 @@ BinaryVoxelizer::SliceData::~SliceData() {
 
 /*
 ================
-BinaryVoxelizer::SliceData::AddRef
+BinaryVoxelizer::SliceData::Refer
 ================
 */
 // FUNCTION: STBC 0x004add50
-void BinaryVoxelizer::SliceData::AddRef() {
+void BinaryVoxelizer::SliceData::Refer() {
 	refs++;
 }
 
 /*
 ================
-BinaryVoxelizer::SliceData::Release
+BinaryVoxelizer::SliceData::Unrefer
 ================
 */
 // FUNCTION: STBC 0x004add60
-void BinaryVoxelizer::SliceData::Release() {
+void BinaryVoxelizer::SliceData::Unrefer() {
 	if ( --refs < 1 ) {
 		delete this;
 	}
@@ -829,12 +830,12 @@ void BinaryVoxelizer::SliceData::Release() {
 
 /*
 ================
-BinaryVoxelizer::SliceData::AddSolidRow
+BinaryVoxelizer::SliceData::AddInside
 ================
 */
 // FUNCTION: STBC 0x004add90
-void BinaryVoxelizer::SliceData::AddSolidRow( unsigned short y, InsideData *row ) {
-	row->AddRef();
+void BinaryVoxelizer::SliceData::AddInside( unsigned short y, InsideData *row ) {
+	row->Refer();
 	SliceData::SliceChunk *block = solidTail;
 	block->ys[solidCount % 32] = y;
 	block->rows[solidCount % 32] = row;
@@ -846,12 +847,12 @@ void BinaryVoxelizer::SliceData::AddSolidRow( unsigned short y, InsideData *row 
 
 /*
 ================
-BinaryVoxelizer::SliceData::AddSurfaceRow
+BinaryVoxelizer::SliceData::AddBoundary
 ================
 */
 // FUNCTION: STBC 0x004ade20
-void BinaryVoxelizer::SliceData::AddSurfaceRow( unsigned short y, InsideData *row ) {
-	row->AddRef();
+void BinaryVoxelizer::SliceData::AddBoundary( unsigned short y, BoundaryData *row ) {
+	row->Refer();
 	SliceData::SliceChunk *block = surfaceTail;
 	block->ys[surfaceCount % 32] = y;
 	block->rows[surfaceCount % 32] = row;
@@ -863,11 +864,11 @@ void BinaryVoxelizer::SliceData::AddSurfaceRow( unsigned short y, InsideData *ro
 
 /*
 ================
-BinaryVoxelizer::SliceData::GetSolidRowOffsets
+BinaryVoxelizer::SliceData::CollectInsideEntries
 ================
 */
 // FUNCTION: STBC 0x004adec0
-int BinaryVoxelizer::SliceData::GetSolidRowOffsets( int *offsets ) const {
+int BinaryVoxelizer::SliceData::CollectInsideEntries( int *offsets ) const {
 	const SliceData::SliceChunk *block = solidHead;
 	int count = 0;
 	int blocks = solidCount / 32;
@@ -888,11 +889,11 @@ int BinaryVoxelizer::SliceData::GetSolidRowOffsets( int *offsets ) const {
 
 /*
 ================
-BinaryVoxelizer::SliceData::GetSurfaceRowOffsets
+BinaryVoxelizer::SliceData::CollectBoundaryEntries
 ================
 */
 // FUNCTION: STBC 0x004adf60
-int BinaryVoxelizer::SliceData::GetSurfaceRowOffsets( int *offsets ) const {
+int BinaryVoxelizer::SliceData::CollectBoundaryEntries( int *offsets ) const {
 	const SliceData::SliceChunk *block = surfaceHead;
 	int count = 0;
 	int blocks = surfaceCount / 32;
@@ -913,11 +914,11 @@ int BinaryVoxelizer::SliceData::GetSurfaceRowOffsets( int *offsets ) const {
 
 /*
 ================
-BinaryVoxelizer::SliceData::CountRuns
+BinaryVoxelizer::SliceData::CountSliceRanges
 ================
 */
 // FUNCTION: STBC 0x004ae000
-int BinaryVoxelizer::SliceData::CountRuns( const SliceData::SliceChunk *block, int count ) const {
+int BinaryVoxelizer::SliceData::CountSliceRanges( const SliceData::SliceChunk *block, int count ) const {
 	int runs = 0;
 	int last = block->ys[0] - 2;
 	int i;
@@ -942,32 +943,32 @@ int BinaryVoxelizer::SliceData::CountRuns( const SliceData::SliceChunk *block, i
 
 /*
 ================
-BinaryVoxelizer::SliceData::CountSolidRuns
+BinaryVoxelizer::SliceData::CountInsideSliceRanges
 ================
 */
 // FUNCTION: STBC 0x004ae0a0
-int BinaryVoxelizer::SliceData::CountSolidRuns() const {
-	return CountRuns( solidHead, solidCount );
+int BinaryVoxelizer::SliceData::CountInsideSliceRanges() const {
+	return CountSliceRanges( solidHead, solidCount );
 }
 
 /*
 ================
-BinaryVoxelizer::SliceData::CountSurfaceRuns
+BinaryVoxelizer::SliceData::CountBoundarySliceRanges
 ================
 */
 // FUNCTION: STBC 0x004ae0b0
-int BinaryVoxelizer::SliceData::CountSurfaceRuns() const {
-	return CountRuns( surfaceHead, surfaceCount );
+int BinaryVoxelizer::SliceData::CountBoundarySliceRanges() const {
+	return CountSliceRanges( surfaceHead, surfaceCount );
 }
 
 /*
 ================
-BinaryVoxelizer::SliceData::GetSolidRuns
+BinaryVoxelizer::SliceData::CollectInsideSliceRanges
 ================
 */
 // FUNCTION: STBC 0x004ae0c0
 // PARKED: register allocation: retail keeps the row count in a frame slot and the ys cursor in ebp; c2trace --regs: row (prio 185) and run (182) outrank the cursor (156), retail needs the cursor above row
-int BinaryVoxelizer::SliceData::GetSolidRuns( VoxelSliceSpan *runs ) const {
+int BinaryVoxelizer::SliceData::CollectInsideSliceRanges( NiBinaryVoxelData::Slice::Range *runs ) const {
 	if ( solidCount < 1 ) {
 		return 0;
 	}
@@ -1011,18 +1012,18 @@ int BinaryVoxelizer::SliceData::GetSolidRuns( VoxelSliceSpan *runs ) const {
 	runs[run].firstRow = row - ( last + 1 - start );
 
 	// the count is not used
-	CountSolidRuns();
+	CountInsideSliceRanges();
 	return run + 1;
 }
 
 /*
 ================
-BinaryVoxelizer::SliceData::GetSurfaceRuns
+BinaryVoxelizer::SliceData::CollectBoundarySliceRanges
 ================
 */
 // FUNCTION: STBC 0x004ae220
 // PARKED: register allocation: retail keeps the row count in a frame slot and the ys cursor in ebp; c2trace --regs: row (prio 185) and run (182) outrank the cursor (156), retail needs the cursor above row
-int BinaryVoxelizer::SliceData::GetSurfaceRuns( VoxelSliceSpan *runs ) const {
+int BinaryVoxelizer::SliceData::CollectBoundarySliceRanges( NiBinaryVoxelData::Slice::Range *runs ) const {
 	if ( surfaceCount < 1 ) {
 		return 0;
 	}
@@ -1066,40 +1067,40 @@ int BinaryVoxelizer::SliceData::GetSurfaceRuns( VoxelSliceSpan *runs ) const {
 	runs[run].firstRow = row - ( last + 1 - start );
 
 	// the count is not used
-	CountSurfaceRuns();
+	CountBoundarySliceRanges();
 	return run + 1;
 }
 
 /*
 ================
-BinaryVoxelizer::SliceData::WriteSurfaceNodes
+BinaryVoxelizer::SliceData::CollectBsps
 ================
 */
 // FUNCTION: STBC 0x004ae380
-void BinaryVoxelizer::SliceData::WriteSurfaceNodes( VoxelBSPNode *nodes, int &next, NiPlane *planes_ ) {
+void BinaryVoxelizer::SliceData::CollectBsps( NiBinaryVoxelData::VoxelPackedBsp *nodes, int &next, NiPlane *planes_ ) {
 	SliceData::SliceChunk *block = surfaceHead;
 	int blocks = surfaceCount / 32;
 	int i;
 	int j;
 	for ( i = 0; i < blocks; i++ ) {
 		for ( j = 0; j < 32; j++ ) {
-			static_cast<BoundaryData *>( block->rows[j] )->WriteNodes( nodes, next, planes_ );
+			static_cast<BoundaryData *>( block->rows[j] )->CollectBsps( nodes, next, planes_ );
 		}
 		block = block->next;
 	}
 	int rest = surfaceCount % 32;
 	for ( j = 0; j < rest; j++ ) {
-		static_cast<BoundaryData *>( block->rows[j] )->WriteNodes( nodes, next, planes_ );
+		static_cast<BoundaryData *>( block->rows[j] )->CollectBsps( nodes, next, planes_ );
 	}
 }
 
 /*
 ================
-BinaryVoxelizer::SliceData::CountSolidRowSize
+BinaryVoxelizer::SliceData::GetInsideSize
 ================
 */
 // FUNCTION: STBC 0x004ae430
-unsigned int BinaryVoxelizer::SliceData::CountSolidRowSize() const {
+unsigned int BinaryVoxelizer::SliceData::GetInsideSize() const {
 	SliceData::SliceChunk *block = solidHead;
 	int size = 0;
 	int blocks = solidCount / 32;
@@ -1126,11 +1127,11 @@ unsigned int BinaryVoxelizer::SliceData::CountSolidRowSize() const {
 
 /*
 ================
-BinaryVoxelizer::SliceData::CountSurfaceRowSize
+BinaryVoxelizer::SliceData::GetBoundaryAndBspSizes
 ================
 */
 // FUNCTION: STBC 0x004ae4d0
-void BinaryVoxelizer::SliceData::CountSurfaceRowSize( unsigned int &rowSize, unsigned int &nodeSize ) const {
+void BinaryVoxelizer::SliceData::GetBoundaryAndBspSizes( unsigned int &rowSize, unsigned int &nodeSize ) const {
 	rowSize = 0;
 	nodeSize = 0;
 	SliceData::SliceChunk *block = surfaceHead;
@@ -1141,7 +1142,7 @@ void BinaryVoxelizer::SliceData::CountSurfaceRowSize( unsigned int &rowSize, uns
 		for ( j = 0; j < 32; j++ ) {
 			if ( !block->rows[j]->written ) {
 				rowSize += block->rows[j]->GetSize();
-				nodeSize += static_cast<BoundaryData *>( block->rows[j] )->GetNodeSize();
+				nodeSize += static_cast<BoundaryData *>( block->rows[j] )->GetBspSize();
 				block->rows[j]->written = true;
 			}
 		}
@@ -1151,7 +1152,7 @@ void BinaryVoxelizer::SliceData::CountSurfaceRowSize( unsigned int &rowSize, uns
 	for ( j = 0; j < rest; j++ ) {
 		if ( !block->rows[j]->written ) {
 			rowSize += block->rows[j]->GetSize();
-			nodeSize += static_cast<BoundaryData *>( block->rows[j] )->GetNodeSize();
+			nodeSize += static_cast<BoundaryData *>( block->rows[j] )->GetBspSize();
 			block->rows[j]->written = true;
 		}
 	}
@@ -1159,12 +1160,12 @@ void BinaryVoxelizer::SliceData::CountSurfaceRowSize( unsigned int &rowSize, uns
 
 /*
 ================
-BinaryVoxelizer::SliceData::ClearWritten
+BinaryVoxelizer::SliceData::Unmark
 ================
 */
-// FUNCTION: STBC 0x004ae5c0 ?ClearWritten@SliceData@BinaryVoxelizer@@QBEXPBUSliceChunk@12@H@Z
+// FUNCTION: STBC 0x004ae5c0
 // DamageTool.exe 0x408810 (SliceData::Unmark): const, the chunk list walked through a local
-void BinaryVoxelizer::SliceData::ClearWritten( const SliceData::SliceChunk *first, int count ) const {
+void BinaryVoxelizer::SliceData::Unmark( const SliceData::SliceChunk *first, int count ) const {
 	const SliceChunk *chunk = first;
 	int j;
 	for ( int i = 0; i < count / 32; i++ ) {
@@ -1180,13 +1181,13 @@ void BinaryVoxelizer::SliceData::ClearWritten( const SliceData::SliceChunk *firs
 
 /*
 ================
-BinaryVoxelizer::SliceData::ClearWritten
+BinaryVoxelizer::SliceData::UnmarkRefered
 ================
 */
-// FUNCTION: STBC 0x004ae630 ?ClearWritten@SliceData@BinaryVoxelizer@@QBEXXZ
-void BinaryVoxelizer::SliceData::ClearWritten() const {
-	ClearWritten( solidHead, solidCount );
-	ClearWritten( surfaceHead, surfaceCount );
+// FUNCTION: STBC 0x004ae630
+void BinaryVoxelizer::SliceData::UnmarkRefered() const {
+	Unmark( solidHead, solidCount );
+	Unmark( surfaceHead, surfaceCount );
 }
 
 /*
@@ -1199,18 +1200,18 @@ Two counts, the runs, then a row pointer per row.
 // FUNCTION: STBC 0x004ae660
 // PARKED: register allocation: which register holds the run sum (operand orders and run locals tried)
 unsigned int BinaryVoxelizer::SliceData::GetSize() const {
-	int solidRuns = CountSolidRuns();
-	int surfaceRuns = CountSurfaceRuns();
-	return ( surfaceRuns + solidRuns ) * sizeof( VoxelSliceSpan ) + ( surfaceCount + solidCount ) * sizeof( VoxelRow * ) + sizeof( int );
+	int solidRuns = CountInsideSliceRanges();
+	int surfaceRuns = CountBoundarySliceRanges();
+	return ( surfaceRuns + solidRuns ) * sizeof( NiBinaryVoxelData::Slice::Range ) + ( surfaceCount + solidCount ) * sizeof( NiBinaryVoxelData::Inside * ) + sizeof( int );
 }
 
 /*
 ================
-BinaryVoxelizer::SliceData::WriteSolidRows
+BinaryVoxelizer::SliceData::CollectInsides
 ================
 */
 // FUNCTION: STBC 0x004ae690
-void BinaryVoxelizer::SliceData::WriteSolidRows( char *block, int &offset_ ) {
+void BinaryVoxelizer::SliceData::CollectInsides( char *block, int &offset_ ) {
 	SliceData::SliceChunk *rowBlock = solidHead;
 	int blocks = solidCount / 32;
 	int i;
@@ -1218,7 +1219,7 @@ void BinaryVoxelizer::SliceData::WriteSolidRows( char *block, int &offset_ ) {
 	for ( i = 0; i < blocks; i++ ) {
 		for ( j = 0; j < 32; j++ ) {
 			if ( !rowBlock->rows[j]->written ) {
-				rowBlock->rows[j]->Write( block, offset_ );
+				rowBlock->rows[j]->Collect( block, offset_ );
 			}
 		}
 		rowBlock = rowBlock->next;
@@ -1226,18 +1227,18 @@ void BinaryVoxelizer::SliceData::WriteSolidRows( char *block, int &offset_ ) {
 	int rest = solidCount % 32;
 	for ( j = 0; j < rest; j++ ) {
 		if ( !rowBlock->rows[j]->written ) {
-			rowBlock->rows[j]->Write( block, offset_ );
+			rowBlock->rows[j]->Collect( block, offset_ );
 		}
 	}
 }
 
 /*
 ================
-BinaryVoxelizer::SliceData::WriteSurfaceRows
+BinaryVoxelizer::SliceData::CollectBoundaries
 ================
 */
 // FUNCTION: STBC 0x004ae730
-void BinaryVoxelizer::SliceData::WriteSurfaceRows( char *block, int &offset_ ) {
+void BinaryVoxelizer::SliceData::CollectBoundaries( char *block, int &offset_ ) {
 	SliceData::SliceChunk *rowBlock = surfaceHead;
 	int blocks = surfaceCount / 32;
 	int i;
@@ -1245,7 +1246,7 @@ void BinaryVoxelizer::SliceData::WriteSurfaceRows( char *block, int &offset_ ) {
 	for ( i = 0; i < blocks; i++ ) {
 		for ( j = 0; j < 32; j++ ) {
 			if ( !rowBlock->rows[j]->written ) {
-				static_cast<BoundaryData *>( rowBlock->rows[j] )->Write( block, offset_ );
+				static_cast<BoundaryData *>( rowBlock->rows[j] )->Collect( block, offset_ );
 			}
 		}
 		rowBlock = rowBlock->next;
@@ -1253,25 +1254,25 @@ void BinaryVoxelizer::SliceData::WriteSurfaceRows( char *block, int &offset_ ) {
 	int rest = surfaceCount % 32;
 	for ( j = 0; j < rest; j++ ) {
 		if ( !rowBlock->rows[j]->written ) {
-			static_cast<BoundaryData *>( rowBlock->rows[j] )->Write( block, offset_ );
+			static_cast<BoundaryData *>( rowBlock->rows[j] )->Collect( block, offset_ );
 		}
 	}
 }
 
 /*
 ================
-BinaryVoxelizer::SliceData::Write
+BinaryVoxelizer::SliceData::Convert
 
 The runs are written over the slice's spans.
 ================
 */
 // FUNCTION: STBC 0x004ae7d0
 // PARKED: retail keeps &slice->spans in ebx across the calls and reads GetRowCount's run through it ([ebx + i*12 + 8]); this build folds the base into slice + 4 (a spans local tried); body complete
-unsigned int BinaryVoxelizer::SliceData::Write( VoxelSlice *slice ) const {
-	slice->solidCount = GetSolidRuns( slice->spans );
-	slice->surfaceCount = GetSurfaceRuns( slice->GetSurfaceSpans() );
-	GetSolidRowOffsets( reinterpret_cast<int *>( slice->GetRows() ) );
-	GetSurfaceRowOffsets( reinterpret_cast<int *>( slice->GetSurfaceRows() ) );
+unsigned int BinaryVoxelizer::SliceData::Convert( NiBinaryVoxelData::Slice *slice ) const {
+	slice->solidCount = CollectInsideSliceRanges( slice->spans );
+	slice->surfaceCount = CollectBoundarySliceRanges( slice->GetSurfaceSpans() );
+	CollectInsideEntries( reinterpret_cast<int *>( slice->GetRows() ) );
+	CollectBoundaryEntries( reinterpret_cast<int *>( slice->GetSurfaceRows() ) );
 	return (char *)( slice->GetSurfaceRows() + slice->GetNumBoundaryEntries() ) - (char *)slice;
 }
 
@@ -1282,12 +1283,12 @@ BinaryVoxelizer::BinaryVoxelizer
 */
 // FUNCTION: STBC 0x004ae900
 BinaryVoxelizer::BinaryVoxelizer() {
-	unknown34 = 0;
+	state = 0;
 	cellSize = 1.0f;
 	cellsX = 0;
 	cellsY = 0;
 	cellsZ = 0;
-	unknown3C = 0;
+	currentSlice = 0;
 	slices = NULL;
 	planeCount = 0;
 	planes = NULL;
@@ -1300,16 +1301,16 @@ BinaryVoxelizer::~BinaryVoxelizer
 */
 // FUNCTION: STBC 0x004ae940
 BinaryVoxelizer::~BinaryVoxelizer() {
-	Reset();
+	Flush();
 }
 
 /*
 ================
-BinaryVoxelizer::Reset
+BinaryVoxelizer::Flush
 ================
 */
 // FUNCTION: STBC 0x004aea30
-void BinaryVoxelizer::Reset() {
+void BinaryVoxelizer::Flush() {
 	obbModel = NULL;
 	model = NULL;
 
@@ -1324,7 +1325,7 @@ void BinaryVoxelizer::Reset() {
 	cellsX = 0;
 	cellsY = 0;
 	cellsZ = 0;
-	unknown34 = 0;
+	state = 0;
 	cellSize = 1.0f;
 
 	delete [] planes;
@@ -1334,11 +1335,11 @@ void BinaryVoxelizer::Reset() {
 
 /*
 ================
-BinaryVoxelizer::ExpandBound
+BinaryVoxelizer::CalculateAABBoxRecursive
 ================
 */
 // FUNCTION: STBC 0x004aeae0
-void BinaryVoxelizer::ExpandBound( NiAVObject *object ) {
+void BinaryVoxelizer::CalculateAABBoxRecursive( NiAVObject *object ) {
 	NiGeometry *geometry = NiDynamicCast( NiGeometry, object );
 	if ( geometry != NULL ) {
 		geometry->CreateWorldVertices();
@@ -1371,7 +1372,7 @@ void BinaryVoxelizer::ExpandBound( NiAVObject *object ) {
 	NiNode *node = NiDynamicCast( NiNode, object );
 	if ( node != NULL ) {
 		for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
-			ExpandBound( node->GetAt( i ) );
+			CalculateAABBoxRecursive( node->GetAt( i ) );
 		}
 	}
 }
@@ -1401,12 +1402,14 @@ int BinaryVoxelizer::CountTriangles( NiAVObject *object ) {
 
 /*
 ================
-BinaryVoxelizer::Begin
+BinaryVoxelizer::SetUp
+
+The name is DamageTool.exe's (?SetUp@BinaryVoxelizer@@QAEXXZ, 0x4090C0).
 ================
 */
 // FUNCTION: STBC 0x004aece0
 // PARKED: x87 schedule: retail pushes the slice array's size between the center's halving multiplies
-void BinaryVoxelizer::Begin() {
+void BinaryVoxelizer::SetUp() {
 	parent = model->GetParent();
 	if ( parent != NULL ) {
 		parent->DetachChild( model );
@@ -1414,12 +1417,12 @@ void BinaryVoxelizer::Begin() {
 	model->Update( 0.0f );
 
 	if ( obbModel == NULL ) {
-		obbModel = new OBBModel( model, 8 );
+		obbModel = new OBBForest( model, 8 );
 	}
 
 	boundMax = NiPoint3( -NI_INFINITY, -NI_INFINITY, -NI_INFINITY );
 	boundMin = NiPoint3( NI_INFINITY, NI_INFINITY, NI_INFINITY );
-	ExpandBound( model );
+	CalculateAABBoxRecursive( model );
 
 	float sizeX = boundMax.x - boundMin.x;
 	float sizeY = boundMax.y - boundMin.y;
@@ -1442,15 +1445,15 @@ void BinaryVoxelizer::Begin() {
 
 	slices = new SliceData *[cellsZ];
 	memset( slices, 0, cellsZ * sizeof( SliceData * ) );
-	unknown44 = 0;
-	unknown40 = 0;
+	rowZ = 0;
+	rowY = 0;
 
 	planes = new NiPlane[CountTriangles( model )];
 }
 
 /*
 ================
-BinaryVoxelizer::BuildTree
+BinaryVoxelizer::BuildBSPNode
 
 Builds the subtree of node from count polygons: the polygon whose plane
 faces x most closely splits the others into the pieces in front of it and
@@ -1459,7 +1462,7 @@ plane are dropped.
 ================
 */
 // FUNCTION: STBC 0x004af000
-void BinaryVoxelizer::BuildTree( VoxelBspNode *node, ClipPoly *polygons, int count, NiPlane *planes_ ) {
+void BinaryVoxelizer::BuildBSPNode( VoxelBspNode *node, ClipPoly *polygons, int count, NiPlane *planes_ ) {
 	if ( count > 1 ) {
 		int best = 0;
 		float bestValue = (float)fabs( planes_[polygons[0].plane].GetNormal().x );
@@ -1489,7 +1492,7 @@ void BinaryVoxelizer::BuildTree( VoxelBspNode *node, ClipPoly *polygons, int cou
 			NiPoint3 *backCorners = new NiPoint3[capacity];
 			unsigned short frontCornerCount;
 			unsigned short backCornerCount;
-			node->Split( polygons[i].corners, polygons[i].count, frontCorners, frontCornerCount, backCorners, backCornerCount, planes_ );
+			node->Clip( polygons[i].corners, polygons[i].count, frontCorners, frontCornerCount, backCorners, backCornerCount, planes_ );
 
 			if ( frontCornerCount > 0 ) {
 				if ( frontCornerCount <= front[frontCount].capacity ) {
@@ -1530,13 +1533,13 @@ void BinaryVoxelizer::BuildTree( VoxelBspNode *node, ClipPoly *polygons, int cou
 
 		if ( frontCount != 0 ) {
 			node->front = new VoxelBspNode;
-			BuildTree( node->front, front, frontCount, planes_ );
+			BuildBSPNode( node->front, front, frontCount, planes_ );
 		} else {
 			node->front = NULL;
 		}
 		if ( backCount != 0 ) {
 			node->back = new VoxelBspNode;
-			BuildTree( node->back, back, backCount, planes_ );
+			BuildBSPNode( node->back, back, backCount, planes_ );
 		} else {
 			node->back = NULL;
 		}
@@ -1552,55 +1555,25 @@ void BinaryVoxelizer::BuildTree( VoxelBspNode *node, ClipPoly *polygons, int cou
 
 /*
 ================
-BinaryVoxelizer::BuildCellTree
+BinaryVoxelizer::BuildBSP
 
 The tree of a surface cell's polygons, with the cell's center (invented
 name).
 ================
 */
 // FUNCTION: STBC 0x004af4a0
-BinaryVoxelizer::VoxelBspRoot *BinaryVoxelizer::BuildCellTree( ClipPoly *polygons, int count, const NiPoint3 &point ) {
+BinaryVoxelizer::VoxelBspRoot *BinaryVoxelizer::BuildBSP( ClipPoly *polygons, int count, const NiPoint3 &point ) {
 	VoxelBspRoot *tree = new VoxelBspRoot;
 	tree->point = point;
-	BuildTree( tree, polygons, count, planes );
+	BuildBSPNode( tree, polygons, count, planes );
 	return tree;
 }
 
 /*
 ================
-BinaryVoxelizer::ClipPoly::CompareMinX
+BinaryVoxelizer::Build
 
-qsort's order for the row's polygons: by their least x
-================
-*/
-// FUNCTION: STBC 0x004b10f0
-int BinaryVoxelizer::ClipPoly::CompareMinX( const void *a, const void *b ) {
-	const ClipPoly *first = (const ClipPoly *)a;
-	const ClipPoly *second = (const ClipPoly *)b;
-	if ( first->minX < second->minX ) {
-		return -1;
-	}
-	if ( first->minX > second->minX ) {
-		return 1;
-	}
-	return 0;
-}
-
-/*
-================
-BinaryVoxelizer::BoundaryData::~BoundaryData
-================
-*/
-// FUNCTION: STBC 0x004b11d0
-BinaryVoxelizer::BoundaryData::~BoundaryData() {
-	delete cellHead;
-}
-
-/*
-================
-BinaryVoxelizer::Step
-
-Slices one row of cells, the one at unknown40 and unknown44: the model's
+Slices one row of cells, the one at rowY and rowZ: the model's
 triangles that meet the row's box are clipped to it, and a triangle whose
 plane faces another one's the other way is taken for double sided and
 drops both. The polygons left are grouped into runs that overlap along x;
@@ -1608,23 +1581,25 @@ each run is a run of surface cells, each cell with the tree of its
 polygons clipped to it, and the gap after a run that lies inside the model
 is a run of solid cells. The rows go into the plane's slice, and the next
 call takes the next row. Once the last plane is done the data is built and
-false comes back (invented name).
+false comes back. The name and the float & are DamageTool.exe's
+(Build( float & ), 0x409880, the same role and place); a reference and a
+pointer give the same code here and in the one caller (0x450580).
 ================
 */
 // FUNCTION: STBC 0x004af4f0
 // DRAFT: calls and branches as retail but one (an extra jmp after the solid run's Add); the frame is 12 bytes larger (0x1B4 against 0x1A8) and the registers differ throughout (retail keeps this in ESI and spills it at 0x28)
-bool BinaryVoxelizer::Step( float *progress ) {
-	if ( unknown34 == 0 || unknown34 == 3 ) {
-		Begin();
-		unknown34 = 1;
+bool BinaryVoxelizer::Build( float &progress ) {
+	if ( state == 0 || state == 3 ) {
+		SetUp();
+		state = 1;
 	}
-	int row = cellsY * unknown44 + unknown40;
+	int row = cellsY * rowZ + rowY;
 
 	// the row's box: the grid's width, a cell high and deep
 	float width = boundMax.x - boundMin.x;
 	NiBox box;
-	box.center = NiPoint3( width * 0.5f + boundMin.x, ( unknown40 + 0.5f ) * cellSize + boundMin.y,
-						   ( unknown44 + 0.5f ) * cellSize + boundMin.z );
+	box.center = NiPoint3( width * 0.5f + boundMin.x, ( rowY + 0.5f ) * cellSize + boundMin.y,
+						   ( rowZ + 0.5f ) * cellSize + boundMin.z );
 	box.axis[0] = NiPoint3::UNIT_X;
 	box.axis[1] = NiPoint3::UNIT_Y;
 	box.axis[2] = NiPoint3::UNIT_Z;
@@ -1633,7 +1608,7 @@ bool BinaryVoxelizer::Step( float *progress ) {
 	box.extent[1] = half;
 	box.extent[2] = half;
 
-	NiTArray<OBBTriangleList *> lists;
+	NiTArray<TriCollection *> lists;
 	if ( obbModel->FindBoxIntersections( box, &lists, 64000 ) ) {
 		int listCount = lists.GetSize();
 		int triangleCount = 0;
@@ -1654,7 +1629,7 @@ bool BinaryVoxelizer::Step( float *progress ) {
 		float t;
 		for ( l = 0; l < listCount; l++ ) {
 			int doubleSided = 0;
-			OBBTriangleList *list = lists.GetAt( l );
+			TriCollection *list = lists.GetAt( l );
 			int count = list->count;
 			NiTriShape *shape = list->shape;
 			NiPoint3 *vertices = shape->GetWorldVertices();
@@ -1809,7 +1784,7 @@ bool BinaryVoxelizer::Step( float *progress ) {
 				}
 			}
 			BoundaryBspsData *cells = new BoundaryBspsData;
-			surfaceRow->Add( x, end, cells );
+			surfaceRow->AddBoundaryRange( x, end, cells );
 
 			// each cell's tree, from the run's polygons clipped to it
 			int runCount = next - first;
@@ -1859,18 +1834,18 @@ bool BinaryVoxelizer::Step( float *progress ) {
 						cellCount++;
 					}
 				}
-				tree = BuildCellTree( cellPolygons, cellCount, NiPoint3( x * cellSize, unknown40 * cellSize, unknown44 * cellSize ) + boundMin );
-				cells->Add( tree );
+				tree = BuildBSP( cellPolygons, cellCount, NiPoint3( x * cellSize, rowY * cellSize, rowZ * cellSize ) + boundMin );
+				cells->AddBsp( tree );
 			}
 
 			// the cells up to the next run are solid when the corner past
 			// the run is inside the last cell's tree
 			if ( next < polygonCount ) {
-				if ( tree->IsInside( NiPoint3( x * cellSize, unknown40 * cellSize, unknown44 * cellSize ) + boundMin, planes ) ) {
+				if ( tree->PointInsideBsp( NiPoint3( x * cellSize, rowY * cellSize, rowZ * cellSize ) + boundMin, planes ) ) {
 					if ( solidRow == NULL ) {
 						solidRow = new InsideData;
 					}
-					solidRow->Add( x - 1, (int)( ( polygons[next].minX - boundMin.x ) / cellSize ) );
+					solidRow->AddRange( x - 1, (int)( ( polygons[next].minX - boundMin.x ) / cellSize ) );
 				}
 			}
 			delete [] cellPolygons;
@@ -1879,13 +1854,13 @@ bool BinaryVoxelizer::Step( float *progress ) {
 		delete [] polygons;
 
 		if ( surfaceRow->count > 0 ) {
-			if ( unknown3C == NULL ) {
-				unknown3C = new SliceData;
-				slices[unknown44] = unknown3C;
+			if ( currentSlice == NULL ) {
+				currentSlice = new SliceData;
+				slices[rowZ] = currentSlice;
 			}
-			unknown3C->AddSurfaceRow( unknown40, surfaceRow );
+			currentSlice->AddBoundary( rowY, surfaceRow );
 			if ( solidRow != NULL && solidRow->count > 0 ) {
-				unknown3C->AddSolidRow( unknown40, solidRow );
+				currentSlice->AddInside( rowY, solidRow );
 			}
 		} else {
 			delete surfaceRow;
@@ -1893,19 +1868,19 @@ bool BinaryVoxelizer::Step( float *progress ) {
 		}
 	}
 
-	if ( unknown40 < cellsY ) {
-		unknown40++;
+	if ( rowY < cellsY ) {
+		rowY++;
 	} else {
-		unknown3C = NULL;
-		unknown40 = 0;
-		unknown44++;
+		currentSlice = NULL;
+		rowY = 0;
+		rowZ++;
 	}
 	int rows = cellsZ * cellsY;
-	*progress = (float)row / rows;
+	progress = (float)row / rows;
 	if ( row == rows ) {
-		unknown34 = 2;
+		state = 2;
 		CloseDebugFile();
-		BuildData();
+		Finalize();
 		return false;
 	}
 	return true;
@@ -1913,7 +1888,7 @@ bool BinaryVoxelizer::Step( float *progress ) {
 
 /*
 ================
-BinaryVoxelizer::BuildData
+BinaryVoxelizer::Finalize
 
 Builds the NiBinaryVoxelData: the grid and the planes, then one block that
 holds a reference per grid plane, the slices, the solid rows, the surface
@@ -1923,16 +1898,16 @@ written once.
 */
 // FUNCTION: STBC 0x004b0940
 // DRAFT: retail keeps the counter in EBX and spills the reference pointer (ours: the counter stays in memory, spill cost 0 in c2trace --regs); the slice block's start is shl/add, not lea
-void BinaryVoxelizer::BuildData() {
+void BinaryVoxelizer::Finalize() {
 	voxelData = new NiBinaryVoxelData;
-	voxelData->unknown14 = boundMin;
-	voxelData->unknown20 = boundMax;
-	voxelData->unknown10 = cellSize;
+	voxelData->boundMin = boundMin;
+	voxelData->boundMax = boundMax;
+	voxelData->cellSize = cellSize;
 
 	unsigned int sliceSize;
 	unsigned int solidRowSize;
 	unsigned int surfaceRowSize;
-	int size = GetDataSize( sliceSize, solidRowSize, surfaceRowSize );
+	int size = GetDataSizes( sliceSize, solidRowSize, surfaceRowSize );
 	voxelData->sizeX = cellsX;
 	voxelData->sizeY = cellsY;
 	voxelData->sizeZ = cellsZ;
@@ -1944,18 +1919,18 @@ void BinaryVoxelizer::BuildData() {
 	char *block = new char[size];
 	voxelData->block = block;
 	voxelData->blockSize = size;
-	voxelData->sliceRefs = (VoxelSliceRef *)block;
-	block += cellsZ * sizeof( VoxelSliceRef );
-	voxelData->slices = (VoxelSlice *)block;
+	voxelData->sliceRefs = (NiBinaryVoxelData::Dim3 *)block;
+	block += cellsZ * sizeof( NiBinaryVoxelData::Dim3 );
+	voxelData->slices = (NiBinaryVoxelData::Slice *)block;
 	voxelData->rows = block + sliceSize;
 	voxelData->surfaceRows = block + sliceSize + solidRowSize;
-	voxelData->nodes = (VoxelBSPNode *)( block + sliceSize + solidRowSize + surfaceRowSize );
+	voxelData->nodes = (NiBinaryVoxelData::VoxelPackedBsp *)( block + sliceSize + solidRowSize + surfaceRowSize );
 
 	int offset = 0;
 	int solidOffset = 0;
 	int surfaceOffset = 0;
 	int nextNode = 0;
-	VoxelSliceRef *refs = voxelData->sliceRefs;
+	NiBinaryVoxelData::Dim3 *refs = voxelData->sliceRefs;
 	char *sliceBlock = (char *)voxelData->slices;
 	char *rows = voxelData->rows;
 	SliceData **list = slices;
@@ -1964,23 +1939,23 @@ void BinaryVoxelizer::BuildData() {
 			if ( !list[i]->written ) {
 				list[i]->written = true;
 				list[i]->offset = offset;
-				list[i]->WriteSurfaceNodes( voxelData->nodes, nextNode, planes );
-				list[i]->WriteSurfaceRows( voxelData->surfaceRows, surfaceOffset );
-				list[i]->WriteSolidRows( rows, solidOffset );
-				offset += list[i]->Write( (VoxelSlice *)( sliceBlock + offset ) );
+				list[i]->CollectBsps( voxelData->nodes, nextNode, planes );
+				list[i]->CollectBoundaries( voxelData->surfaceRows, surfaceOffset );
+				list[i]->CollectInsides( rows, solidOffset );
+				offset += list[i]->Convert( (NiBinaryVoxelData::Slice *)( sliceBlock + offset ) );
 			}
-			refs->slice = (VoxelSlice *)list[i]->offset;
+			refs->slice = (NiBinaryVoxelData::Slice *)list[i]->offset;
 		} else {
-			refs->slice = (VoxelSlice *)-1;
+			refs->slice = (NiBinaryVoxelData::Slice *)-1;
 		}
 	}
-	voxelData->OffsetsToPointers();
+	voxelData->ConvertToPointers();
 	voxelData->BuildBits();
 
 	if ( parent != NULL ) {
 		parent->AttachChild( model, false );
 	}
-	unknown34 = 3;
+	state = 3;
 }
 
 /*
@@ -2018,7 +1993,7 @@ int BinaryVoxelizer::FindOppositePlane( const NiPlane &plane ) {
 
 /*
 ================
-BinaryVoxelizer::GetDataSize
+BinaryVoxelizer::GetDataSizes
 
 Counts each shared slice and row once: the marks are cleared before and
 after.
@@ -2026,7 +2001,7 @@ after.
 */
 // FUNCTION: STBC 0x004b0cf0
 // DRAFT: register choice (retail keeps the count in EDI and the node bytes in EBX) and the total's order (retail adds count * 4 after the row bytes)
-int BinaryVoxelizer::GetDataSize( unsigned int &sliceSize, unsigned int &solidRowSize, unsigned int &surfaceRowSize ) const {
+int BinaryVoxelizer::GetDataSizes( unsigned int &sliceSize, unsigned int &solidRowSize, unsigned int &surfaceRowSize ) const {
 	unsigned int count = cellsZ;
 	sliceSize = 0;
 	solidRowSize = 0;
@@ -2036,28 +2011,58 @@ int BinaryVoxelizer::GetDataSize( unsigned int &sliceSize, unsigned int &solidRo
 	unsigned int i;
 	for ( i = 0; i < count; i++ ) {
 		if ( list[i] != NULL ) {
-			list[i]->ClearWritten();
+			list[i]->UnmarkRefered();
 			list[i]->written = false;
 		}
 	}
 	for ( i = 0; i < count; i++ ) {
 		if ( list[i] != NULL ) {
-			solidRowSize += list[i]->CountSolidRowSize();
+			solidRowSize += list[i]->GetInsideSize();
 			unsigned int rowSize;
 			unsigned int nodes;
-			list[i]->CountSurfaceRowSize( rowSize, nodes );
+			list[i]->GetBoundaryAndBspSizes( rowSize, nodes );
 			surfaceRowSize += rowSize;
 			nodeSize += nodes;
 			sliceSize += list[i]->GetSize();
 			list[i]->written = true;
 		}
 	}
-	int size = sliceSize + solidRowSize + surfaceRowSize + count * sizeof( VoxelSliceRef ) + nodeSize;
+	int size = sliceSize + solidRowSize + surfaceRowSize + count * sizeof( NiBinaryVoxelData::Dim3 ) + nodeSize;
 	for ( i = 0; i < count; i++ ) {
 		if ( list[i] != NULL ) {
-			list[i]->ClearWritten();
+			list[i]->UnmarkRefered();
 			list[i]->written = false;
 		}
 	}
 	return size;
+}
+
+/*
+================
+BinaryVoxelizer::ClipPoly::CompareMinX
+
+qsort's order for the row's polygons: by their least x
+================
+*/
+// FUNCTION: STBC 0x004b10f0
+int BinaryVoxelizer::ClipPoly::CompareMinX( const void *a, const void *b ) {
+	const ClipPoly *first = (const ClipPoly *)a;
+	const ClipPoly *second = (const ClipPoly *)b;
+	if ( first->minX < second->minX ) {
+		return -1;
+	}
+	if ( first->minX > second->minX ) {
+		return 1;
+	}
+	return 0;
+}
+
+/*
+================
+BinaryVoxelizer::BoundaryData::~BoundaryData
+================
+*/
+// FUNCTION: STBC 0x004b11d0
+BinaryVoxelizer::BoundaryData::~BoundaryData() {
+	delete cellHead;
 }

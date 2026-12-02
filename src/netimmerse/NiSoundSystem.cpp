@@ -6,12 +6,16 @@
 #include "NiSource.h"
 #include "NiSoundSystem.h"
 #include "NiStream.h"
+// Retail's run registers the material property, before NiAVObject (0x78F020);
+// Gamebryo's NiMilesAudio library names it in its precompiled header's object
+// (NiMilesAudioPCH.obj), the header that brought it here is unknown.
+#include "NiMaterialProperty.h"
 #include "NiNode.h"
 #include "NiTriShape.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0078ed90 _$E30
-// FUNCTION: STBC 0x0078eda0 _$E29
+// FUNCTION: STBC 0x0078ed90 _$E37
+// FUNCTION: STBC 0x0078eda0 _$E36
 // FUNCTION: STBC 0x0078edb0 _$E41
 // FUNCTION: STBC 0x0078edc0 _$E40
 // FUNCTION: STBC 0x0078efc0 _$E45
@@ -20,36 +24,36 @@
 // FUNCTION: STBC 0x0078eff0 _$E48
 // FUNCTION: STBC 0x0078f000 _$E53
 // FUNCTION: STBC 0x0078f010 _$E52
-// FUNCTION: STBC 0x0078f020 _$E102
-// FUNCTION: STBC 0x0078f030 _$E101
-// FUNCTION: STBC 0x0078f040 _$E177
-// FUNCTION: STBC 0x0078f050 _$E176
-// FUNCTION: STBC 0x0078f060 _$E196
-// FUNCTION: STBC 0x0078f070 _$E195
-// FUNCTION: STBC 0x0078f080 _$E200
-// FUNCTION: STBC 0x0078f090 _$E199
-// FUNCTION: STBC 0x0078f0a0 _$E208
-// FUNCTION: STBC 0x0078f0b0 _$E207
-// FUNCTION: STBC 0x0078f0c0 _$E215
-// FUNCTION: STBC 0x0078f0d0 _$E214
-// FUNCTION: STBC 0x0078f0e0 _$E219
-// FUNCTION: STBC 0x0078f0f0 _$E218
-// FUNCTION: STBC 0x0078f100 _$E223
-// FUNCTION: STBC 0x0078f110 _$E222
-// FUNCTION: STBC 0x0078f120 _$E227
-// FUNCTION: STBC 0x0078f130 _$E226
-// FUNCTION: STBC 0x0078f140 _$E233
-// FUNCTION: STBC 0x0078f150 _$E232
-// FUNCTION: STBC 0x0078f160 _$E181
-// FUNCTION: STBC 0x0078f170 _$E180
-// FUNCTION: STBC 0x0078f190 _$E191
-// FUNCTION: STBC 0x0078f1a0 _$E190
-// FUNCTION: STBC 0x0078f1b0 _$E186
-// FUNCTION: STBC 0x0078f1c0 _$E185
+// FUNCTION: STBC 0x0078f020 _$E99
+// FUNCTION: STBC 0x0078f030 _$E98
+// FUNCTION: STBC 0x0078f040 _$E75
+// FUNCTION: STBC 0x0078f050 _$E74
+// FUNCTION: STBC 0x0078f060 _$E104
+// FUNCTION: STBC 0x0078f070 _$E103
+// FUNCTION: STBC 0x0078f080 _$E108
+// FUNCTION: STBC 0x0078f090 _$E107
+// FUNCTION: STBC 0x0078f0a0 _$E117
+// FUNCTION: STBC 0x0078f0b0 _$E116
+// FUNCTION: STBC 0x0078f0c0 _$E121
+// FUNCTION: STBC 0x0078f0d0 _$E120
+// FUNCTION: STBC 0x0078f0e0 _$E125
+// FUNCTION: STBC 0x0078f0f0 _$E124
+// FUNCTION: STBC 0x0078f100 _$E132
+// FUNCTION: STBC 0x0078f110 _$E131
+// FUNCTION: STBC 0x0078f120 _$E136
+// FUNCTION: STBC 0x0078f130 _$E135
+// FUNCTION: STBC 0x0078f140 _$E142
+// FUNCTION: STBC 0x0078f150 _$E141
+// FUNCTION: STBC 0x0078f160 _$E79
+// FUNCTION: STBC 0x0078f170 _$E78
+// FUNCTION: STBC 0x0078f190 _$E89
+// FUNCTION: STBC 0x0078f1a0 _$E88
+// FUNCTION: STBC 0x0078f1b0 _$E84
+// FUNCTION: STBC 0x0078f1c0 _$E83
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0078edd0 _$E251
-// FUNCTION: STBC 0x0078edf0 _$E250
+// FUNCTION: STBC 0x0078edd0 _$E160
+// FUNCTION: STBC 0x0078edf0 _$E159
 // FUNCTION: STBC 0x0078e830 _$E17
 // FUNCTION: STBC 0x0078e840 _$E14
 // FUNCTION: STBC 0x0078e850 _$E16
@@ -76,17 +80,17 @@ public:
 	~NiSoundSystemInit() { delete NiSoundSystem::soundSystem; }
 };
 
-// FUNCTION: STBC 0x0078d650 _$E238
-// FUNCTION: STBC 0x0078d660 _$E235
-// FUNCTION: STBC 0x0078d6d0 _$E237
-// FUNCTION: STBC 0x0078d6e0 _$E236
+// FUNCTION: STBC 0x0078d650 _$E147
+// FUNCTION: STBC 0x0078d660 _$E144
+// FUNCTION: STBC 0x0078d6d0 _$E146
+// FUNCTION: STBC 0x0078d6e0 _$E145
 // DATA: STBC 0x99FDC8
 static NiSoundSystemInit init;
 
-// FUNCTION: STBC 0x0078d700 _$E244
-// FUNCTION: STBC 0x0078d710 _$E240
-// FUNCTION: STBC 0x0078d730 _$E243
-// FUNCTION: STBC 0x0078d740 _$E241
+// FUNCTION: STBC 0x0078d700 _$E153
+// FUNCTION: STBC 0x0078d710 _$E149
+// FUNCTION: STBC 0x0078d730 _$E152
+// FUNCTION: STBC 0x0078d740 _$E150
 // DATA: STBC 0x99FD88 ?rtti@NiSoundSystem@@2VNiRTTI@@B
 const NiRTTI NiSoundSystem::rtti( "NiSoundSystem", &NiObject::rtti );
 
@@ -95,10 +99,10 @@ NiSoundSystem *NiSoundSystem::soundSystem;
 
 /*
 ================
-NiSoundSystem::Register
+NiSoundSystem::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x78D760 ?Register@NiSoundSystem@@SAHXZ
+// FUNCTION: STBC 0x78D760 ?RegisterLoader@NiSoundSystem@@SAHXZ
 NiImplementRegister( NiSoundSystem )
 
 /*
@@ -473,15 +477,15 @@ int NiSoundSystem::GetRoomType( NiProvider_Info *provider ) {
 
 /*
 ================
-NiSoundSystem::CreateObject
+NiSoundSystem::CreateFromStream
 
 Loads into the one sound system rather than a new object.
 ================
 */
 // FUNCTION: STBC 0x78E6E0
-void NiSoundSystem::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiSoundSystem::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiSoundSystem *system = soundSystem;
-	stream.SetLoadRecord( new NiSoundSystemLoadRecord );
+	stream.SetLoadRecord( new NiSoundSystem::LinkRecord );
 	system->LoadBinary( stream );
 	object = system;
 }

@@ -108,12 +108,12 @@
 // FUNCTION: STBC 0x004cb8d0 _$E549
 // FUNCTION: STBC 0x004cb8e0 _$E557
 // FUNCTION: STBC 0x004cb8f0 _$E556
-// FUNCTION: STBC 0x004cb900 _$E45
-// FUNCTION: STBC 0x004cb910 _$E44
+// FUNCTION: STBC 0x004cb900 _$E52
+// FUNCTION: STBC 0x004cb910 _$E51
 // FUNCTION: STBC 0x004cb920 _$E542
 // FUNCTION: STBC 0x004cb930 _$E541
-// FUNCTION: STBC 0x004cb940 _$E232
-// FUNCTION: STBC 0x004cb950 _$E231
+// FUNCTION: STBC 0x004cb940 _$E134
+// FUNCTION: STBC 0x004cb950 _$E133
 // FUNCTION: STBC 0x004cb960 _$E570
 // FUNCTION: STBC 0x004cb970 _$E569
 // FUNCTION: STBC 0x004cb980 _$E566
@@ -138,44 +138,44 @@
 // FUNCTION: STBC 0x004cbab0 _$E599
 // FUNCTION: STBC 0x004cbac0 _$E105
 // FUNCTION: STBC 0x004cbad0 _$E104
-// FUNCTION: STBC 0x004cbae0 _$E218
-// FUNCTION: STBC 0x004cbaf0 _$E217
-// FUNCTION: STBC 0x004ccc00 _$E160
-// FUNCTION: STBC 0x004ccc10 _$E159
-// FUNCTION: STBC 0x004ccc20 _$E173
-// FUNCTION: STBC 0x004ccc30 _$E172
-// FUNCTION: STBC 0x004ccc40 _$E224
-// FUNCTION: STBC 0x004ccc50 _$E223
+// FUNCTION: STBC 0x004cbae0 _$E120
+// FUNCTION: STBC 0x004cbaf0 _$E119
+// FUNCTION: STBC 0x004ccc00 _$E141
+// FUNCTION: STBC 0x004ccc10 _$E140
+// FUNCTION: STBC 0x004ccc20 _$E154
+// FUNCTION: STBC 0x004ccc30 _$E153
+// FUNCTION: STBC 0x004ccc40 _$E126
+// FUNCTION: STBC 0x004ccc50 _$E125
 // FUNCTION: STBC 0x004ccc60 _$E237
 // FUNCTION: STBC 0x004ccc70 _$E236
-// FUNCTION: STBC 0x004ccc80 _$E228
-// FUNCTION: STBC 0x004ccc90 _$E227
+// FUNCTION: STBC 0x004ccc80 _$E130
+// FUNCTION: STBC 0x004ccc90 _$E129
 // FUNCTION: STBC 0x004ccca0 _$E241
 // FUNCTION: STBC 0x004cccb0 _$E240
 // FUNCTION: STBC 0x004cccc0 _$E248
 // FUNCTION: STBC 0x004cccd0 _$E247
-// FUNCTION: STBC 0x004ccce0 _$E273
-// FUNCTION: STBC 0x004cccf0 _$E272
-// FUNCTION: STBC 0x004ccd00 _$E277
-// FUNCTION: STBC 0x004ccd10 _$E276
-// FUNCTION: STBC 0x004ccd20 _$E122
-// FUNCTION: STBC 0x004ccd30 _$E121
+// FUNCTION: STBC 0x004ccce0 _$E270
+// FUNCTION: STBC 0x004cccf0 _$E269
+// FUNCTION: STBC 0x004ccd00 _$E274
+// FUNCTION: STBC 0x004ccd10 _$E273
+// FUNCTION: STBC 0x004ccd20 _$E159
+// FUNCTION: STBC 0x004ccd30 _$E158
 // FUNCTION: STBC 0x004ccd40 _$E259
 // FUNCTION: STBC 0x004ccd50 _$E258
-// FUNCTION: STBC 0x004ccd60 _$E266
-// FUNCTION: STBC 0x004ccd70 _$E265
-// FUNCTION: STBC 0x004ccd80 _$E289
-// FUNCTION: STBC 0x004ccd90 _$E288
+// FUNCTION: STBC 0x004ccd60 _$E263
+// FUNCTION: STBC 0x004ccd70 _$E262
+// FUNCTION: STBC 0x004ccd80 _$E286
+// FUNCTION: STBC 0x004ccd90 _$E285
 // FUNCTION: STBC 0x004ccda0 _$E293
 // FUNCTION: STBC 0x004ccdb0 _$E292
 // FUNCTION: STBC 0x004ccdc0 _$E333
 // FUNCTION: STBC 0x004ccdd0 _$E332
 // FUNCTION: STBC 0x004ccde0 _$E339
 // FUNCTION: STBC 0x004ccdf0 _$E338
-// FUNCTION: STBC 0x004cce00 _$E281
-// FUNCTION: STBC 0x004cce10 _$E280
-// FUNCTION: STBC 0x004cce20 _$E285
-// FUNCTION: STBC 0x004cce30 _$E284
+// FUNCTION: STBC 0x004cce00 _$E278
+// FUNCTION: STBC 0x004cce10 _$E277
+// FUNCTION: STBC 0x004cce20 _$E282
+// FUNCTION: STBC 0x004cce30 _$E281
 // FUNCTION: STBC 0x004cce40 _$E297
 // FUNCTION: STBC 0x004cce50 _$E296
 // FUNCTION: STBC 0x004cce60 _$E301
@@ -192,12 +192,12 @@
 // FUNCTION: STBC 0x004ccf10 _$E320
 // FUNCTION: STBC 0x004ccf20 _$E325
 // FUNCTION: STBC 0x004ccf30 _$E324
-// FUNCTION: STBC 0x004ccf40 _$E127
-// FUNCTION: STBC 0x004ccf50 _$E126
+// FUNCTION: STBC 0x004ccf40 _$E164
+// FUNCTION: STBC 0x004ccf50 _$E163
 // FUNCTION: STBC 0x004ccf60 _$E329
 // FUNCTION: STBC 0x004ccf70 _$E328
-// FUNCTION: STBC 0x004ccf80 _$E132
-// FUNCTION: STBC 0x004ccf90 _$E131
+// FUNCTION: STBC 0x004ccf80 _$E169
+// FUNCTION: STBC 0x004ccf90 _$E168
 // FUNCTION: STBC 0x004ccfa0 _$E343
 // FUNCTION: STBC 0x004ccfb0 _$E342
 // FUNCTION: STBC 0x004ccfc0 _$E347
@@ -206,42 +206,42 @@
 // FUNCTION: STBC 0x004ccff0 _$E350
 // FUNCTION: STBC 0x004cd000 _$E355
 // FUNCTION: STBC 0x004cd010 _$E354
-// FUNCTION: STBC 0x004cd020 _$E137
-// FUNCTION: STBC 0x004cd030 _$E136
+// FUNCTION: STBC 0x004cd020 _$E174
+// FUNCTION: STBC 0x004cd030 _$E173
 // FUNCTION: STBC 0x004cd040 _$E359
 // FUNCTION: STBC 0x004cd050 _$E358
 // FUNCTION: STBC 0x004cd060 _$E363
 // FUNCTION: STBC 0x004cd070 _$E362
 // FUNCTION: STBC 0x004cd080 _$E367
 // FUNCTION: STBC 0x004cd090 _$E366
-// FUNCTION: STBC 0x004cd0a0 _$E143
-// FUNCTION: STBC 0x004cd0b0 _$E142
-// FUNCTION: STBC 0x004cd0c0 _$E148
-// FUNCTION: STBC 0x004cd0d0 _$E147
-// FUNCTION: STBC 0x004cd0e0 _$E178
-// FUNCTION: STBC 0x004cd0f0 _$E177
+// FUNCTION: STBC 0x004cd0a0 _$E180
+// FUNCTION: STBC 0x004cd0b0 _$E179
+// FUNCTION: STBC 0x004cd0c0 _$E185
+// FUNCTION: STBC 0x004cd0d0 _$E184
+// FUNCTION: STBC 0x004cd0e0 _$E195
+// FUNCTION: STBC 0x004cd0f0 _$E194
 // FUNCTION: STBC 0x004cd100 _$E371
 // FUNCTION: STBC 0x004cd110 _$E370
-// FUNCTION: STBC 0x004cd120 _$E183
-// FUNCTION: STBC 0x004cd130 _$E182
+// FUNCTION: STBC 0x004cd120 _$E200
+// FUNCTION: STBC 0x004cd130 _$E199
 // FUNCTION: STBC 0x004cd140 _$E375
 // FUNCTION: STBC 0x004cd150 _$E374
 // FUNCTION: STBC 0x004cd160 _$E379
 // FUNCTION: STBC 0x004cd170 _$E378
-// FUNCTION: STBC 0x004cd180 _$E188
-// FUNCTION: STBC 0x004cd190 _$E187
+// FUNCTION: STBC 0x004cd180 _$E205
+// FUNCTION: STBC 0x004cd190 _$E204
 // FUNCTION: STBC 0x004cd1a0 _$E383
 // FUNCTION: STBC 0x004cd1b0 _$E382
-// FUNCTION: STBC 0x004cd1c0 _$E153
-// FUNCTION: STBC 0x004cd1d0 _$E152
+// FUNCTION: STBC 0x004cd1c0 _$E190
+// FUNCTION: STBC 0x004cd1d0 _$E189
 // FUNCTION: STBC 0x004cd1e0 _$E387
 // FUNCTION: STBC 0x004cd1f0 _$E386
 // FUNCTION: STBC 0x004cd200 _$E391
 // FUNCTION: STBC 0x004cd210 _$E390
-// FUNCTION: STBC 0x004cd220 _$E193
-// FUNCTION: STBC 0x004cd230 _$E192
-// FUNCTION: STBC 0x004cd240 _$E198
-// FUNCTION: STBC 0x004cd250 _$E197
+// FUNCTION: STBC 0x004cd220 _$E210
+// FUNCTION: STBC 0x004cd230 _$E209
+// FUNCTION: STBC 0x004cd240 _$E215
+// FUNCTION: STBC 0x004cd250 _$E214
 // FUNCTION: STBC 0x004cd260 _$E395
 // FUNCTION: STBC 0x004cd270 _$E394
 // FUNCTION: STBC 0x004cd280 _$E399
@@ -258,14 +258,14 @@
 // FUNCTION: STBC 0x004cd330 _$E418
 // FUNCTION: STBC 0x004cd340 _$E423
 // FUNCTION: STBC 0x004cd350 _$E422
-// FUNCTION: STBC 0x004cd360 _$E203
-// FUNCTION: STBC 0x004cd370 _$E202
+// FUNCTION: STBC 0x004cd360 _$E220
+// FUNCTION: STBC 0x004cd370 _$E219
 // FUNCTION: STBC 0x004cd380 _$E427
 // FUNCTION: STBC 0x004cd390 _$E426
-// FUNCTION: STBC 0x004cd3a0 _$E208
-// FUNCTION: STBC 0x004cd3b0 _$E207
-// FUNCTION: STBC 0x004cd3c0 _$E213
-// FUNCTION: STBC 0x004cd3d0 _$E212
+// FUNCTION: STBC 0x004cd3a0 _$E225
+// FUNCTION: STBC 0x004cd3b0 _$E224
+// FUNCTION: STBC 0x004cd3c0 _$E230
+// FUNCTION: STBC 0x004cd3d0 _$E229
 // FUNCTION: STBC 0x004cd410 _$E604
 // FUNCTION: STBC 0x004cd420 _$E603
 // FUNCTION: STBC 0x004cd430 _$E609
@@ -383,7 +383,7 @@ void EmitterController::CopyMembers( EmitterController *dest ) {
 
 /*
 ================
-EmitterController::VirtualSlot34
+EmitterController::AllocateParticles
 
 Sizes the particle arrays for as many particles as can live at once, and
 counts the particles to emit over the effect's life, which is stretched to
@@ -391,8 +391,8 @@ hold at least one particle's longest life.
 ================
 */
 // FUNCTION: STBC 0x004cbeb0
-void EmitterController::VirtualSlot34() {
-	VirtualSlot38();
+void EmitterController::AllocateParticles() {
+	RemoveAllParticles();
 	float maxLife = emitLife + emitLifeVariance * 0.5f;
 	float rate = 1.0f / ( emitFrequency - emitFrequencyVariance * 0.5f );
 	int oldCount = numParticles;
@@ -460,17 +460,17 @@ EmitterController::Stop
 */
 // FUNCTION: STBC 0x004cc0a0
 void EmitterController::Stop() {
-	VirtualSlot38();
+	RemoveAllParticles();
 	EffectController::Stop();
 }
 
 /*
 ================
-EmitterController::VirtualSlot35
+EmitterController::UpdateParticle
 ================
 */
 // FUNCTION: STBC 0x004cc0c0
-void EmitterController::VirtualSlot35( int index, float time, float deltaTime, float lifeFraction ) {
+void EmitterController::UpdateParticle( int index, float time, float deltaTime, float lifeFraction ) {
 	if ( colors ) {
 		GetColor( lifeFraction, colors[index].r, colors[index].g, colors[index].b );
 		GetAlpha( lifeFraction, colors[index].a );
@@ -485,13 +485,13 @@ void EmitterController::VirtualSlot35( int index, float time, float deltaTime, f
 
 /*
 ================
-EmitterController::VirtualSlot37
+EmitterController::RemoveParticle
 
 Removes the particle at the index, moving the last live one into its place.
 ================
 */
 // FUNCTION: STBC 0x004cc200
-void EmitterController::VirtualSlot37( int index ) {
+void EmitterController::RemoveParticle( int index ) {
 	if ( index != numActive - 1 ) {
 		positions[index] = positions[numActive - 1];
 		if ( colors ) {
@@ -509,19 +509,19 @@ void EmitterController::VirtualSlot37( int index ) {
 
 /*
 ================
-EmitterController::VirtualSlot38
+EmitterController::RemoveAllParticles
 
 Drops the live particles.
 ================
 */
 // FUNCTION: STBC 0x004cc300
-void EmitterController::VirtualSlot38() {
+void EmitterController::RemoveAllParticles() {
 	numActive = 0;
 }
 
 /*
 ================
-EmitterController::VirtualSlot36
+EmitterController::EmitParticle
 
 Emits one particle, unless its random life would end within the time
 already owed: at the emit position, spread over the emit radius, heading
@@ -532,7 +532,7 @@ was emitted.
 */
 // FUNCTION: STBC 0x004cc310
 // PARKED: inline budget: retail calls NiPoint3::Length (0x4145B0) out of line inside Unitize; the remaining residue is x87 operand order (the angle product, the inherited-velocity add)
-bool EmitterController::VirtualSlot36( float time ) {
+bool EmitterController::EmitParticle( float time ) {
 	float life = ( rand() * ( 1.0f / RAND_MAX ) - 0.5f ) * emitLifeVariance + emitLife;
 	if ( life > emitTimer ) {
 		positions[numActive] = modelEmitPosition;
@@ -565,7 +565,7 @@ bool EmitterController::VirtualSlot36( float time ) {
 
 /*
 ================
-EmitterController::VirtualSlot39
+EmitterController::UpdateEmitPosition
 
 Brings the emit position and direction, and the emit object's velocity,
 into the target's model space, where the particles live.
@@ -573,7 +573,7 @@ into the target's model space, where the particles live.
 */
 // FUNCTION: STBC 0x004cc640
 // PARKED: register allocation: retail reloads the emit object from the member at each use and saves EBX only around the velocity block; this build keeps it in EBX throughout (accessor reads and a split expression tried)
-void EmitterController::VirtualSlot39() {
+void EmitterController::UpdateEmitPosition() {
 	NiAVObject *targetObject = (NiAVObject *)target;
 	if ( !targetObject ) {
 		return;
@@ -615,21 +615,21 @@ void EmitterController::Update( float time ) {
 	if ( deltaTime < 0.0f ) {
 		return;
 	}
-	VirtualSlot39();
+	UpdateEmitPosition();
 	for ( int i = 0; i < numActive; i++ ) {
 		float age = time - birthTimes[i];
 		if ( age > lifeSpans[i] ) {
-			VirtualSlot37( i );
+			RemoveParticle( i );
 			i--;
 		} else {
-			VirtualSlot35( i, time, deltaTime, age / lifeSpans[i] );
+			UpdateParticle( i, time, deltaTime, age / lifeSpans[i] );
 		}
 	}
 	emitTimer += deltaTime;
 	while ( emitTimer >= emitFrequency && numToEmit > 0 && numActive < numParticles ) {
 		emitTimer -= emitFrequency + ( rand() * ( 1.0f / RAND_MAX ) - 0.5f ) * emitFrequencyVariance;
-		if ( VirtualSlot36( time ) ) {
-			VirtualSlot35( numActive - 1, time, emitTimer, ( time - birthTimes[numActive - 1] ) / lifeSpans[numActive - 1] );
+		if ( EmitParticle( time ) ) {
+			UpdateParticle( numActive - 1, time, emitTimer, ( time - birthTimes[numActive - 1] ) / lifeSpans[numActive - 1] );
 		}
 		numToEmit--;
 	}

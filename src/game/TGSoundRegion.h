@@ -35,7 +35,7 @@
 class TGSound;
 
 // GetObjType's value for a TGSoundRegion.
-#define TGSOUNDREGION_TYPE		0x303
+#define CT_SOUND_REGION		0x303
 
 // The filters a region applies to its sounds (invented names).
 #define SOUND_FILTER_NONE		0
@@ -52,10 +52,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0070ec30 ?GetObjType@TGSoundRegion@@UAEHXZ
-	virtual int		GetObjType( void ) { return TGSOUNDREGION_TYPE; }
+	virtual int		GetObjType( void ) { return CT_SOUND_REGION; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x0070ec60 ?GetClassName@TGSoundRegion@@UAEPADXZ
@@ -111,7 +111,7 @@ TGSoundRegion::IsTypeOf
 */
 // FUNCTION: STBC 0x0070ec40 ?IsTypeOf@TGSoundRegion@@UAE_NH@Z
 inline bool TGSoundRegion::IsTypeOf( int type ) {
-	if ( type == TGSOUNDREGION_TYPE ) {
+	if ( type == CT_SOUND_REGION ) {
 		return true;
 	}
 	return TGObject::IsTypeOf( type );

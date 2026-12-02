@@ -42,8 +42,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00542180 _$E544
-// FUNCTION: STBC 0x005421a0 _$E543
+// FUNCTION: STBC 0x00542180 _$E545
+// FUNCTION: STBC 0x005421a0 _$E544
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x005403d0 _$E32
@@ -56,10 +56,10 @@
 // FUNCTION: STBC 0x00540440 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00540450 _$E57
-// FUNCTION: STBC 0x00540460 _$E56
-// FUNCTION: STBC 0x00540470 _$E61
-// FUNCTION: STBC 0x00540480 _$E60
+// FUNCTION: STBC 0x00540450 _$E64
+// FUNCTION: STBC 0x00540460 _$E63
+// FUNCTION: STBC 0x00540470 _$E68
+// FUNCTION: STBC 0x00540480 _$E67
 // FUNCTION: STBC 0x00540490 _$E72
 // FUNCTION: STBC 0x005404a0 _$E71
 // FUNCTION: STBC 0x005404b0 _$E76
@@ -68,14 +68,14 @@
 // FUNCTION: STBC 0x005404e0 _$E79
 // FUNCTION: STBC 0x005404f0 _$E84
 // FUNCTION: STBC 0x00540500 _$E83
-// FUNCTION: STBC 0x00540a80 _$E208
-// FUNCTION: STBC 0x00540a90 _$E207
-// FUNCTION: STBC 0x005418a0 _$E150
-// FUNCTION: STBC 0x005418b0 _$E149
-// FUNCTION: STBC 0x005418c0 _$E163
-// FUNCTION: STBC 0x005418d0 _$E162
-// FUNCTION: STBC 0x005418e0 _$E213
-// FUNCTION: STBC 0x005418f0 _$E212
+// FUNCTION: STBC 0x00540a80 _$E106
+// FUNCTION: STBC 0x00540a90 _$E105
+// FUNCTION: STBC 0x005418a0 _$E113
+// FUNCTION: STBC 0x005418b0 _$E112
+// FUNCTION: STBC 0x005418c0 _$E126
+// FUNCTION: STBC 0x005418d0 _$E125
+// FUNCTION: STBC 0x005418e0 _$E131
+// FUNCTION: STBC 0x005418f0 _$E130
 // FUNCTION: STBC 0x00541900 _$E218
 // FUNCTION: STBC 0x00541910 _$E217
 // FUNCTION: STBC 0x00541920 _$E222
@@ -88,14 +88,14 @@
 // FUNCTION: STBC 0x00541990 _$E377
 // FUNCTION: STBC 0x005419a0 _$E382
 // FUNCTION: STBC 0x005419b0 _$E381
-// FUNCTION: STBC 0x005419c0 _$E108
-// FUNCTION: STBC 0x005419d0 _$E107
+// FUNCTION: STBC 0x005419c0 _$E136
+// FUNCTION: STBC 0x005419d0 _$E135
 // FUNCTION: STBC 0x005419e0 _$E264
 // FUNCTION: STBC 0x005419f0 _$E263
-// FUNCTION: STBC 0x00541a00 _$E271
-// FUNCTION: STBC 0x00541a10 _$E270
-// FUNCTION: STBC 0x00541a20 _$E275
-// FUNCTION: STBC 0x00541a30 _$E274
+// FUNCTION: STBC 0x00541a00 _$E268
+// FUNCTION: STBC 0x00541a10 _$E267
+// FUNCTION: STBC 0x00541a20 _$E272
+// FUNCTION: STBC 0x00541a30 _$E271
 // FUNCTION: STBC 0x00541a40 _$E279
 // FUNCTION: STBC 0x00541a50 _$E278
 // FUNCTION: STBC 0x00541a60 _$E283
@@ -122,12 +122,12 @@
 // FUNCTION: STBC 0x00541bb0 _$E413
 // FUNCTION: STBC 0x00541bc0 _$E418
 // FUNCTION: STBC 0x00541bd0 _$E417
-// FUNCTION: STBC 0x00541be0 _$E113
-// FUNCTION: STBC 0x00541bf0 _$E112
+// FUNCTION: STBC 0x00541be0 _$E141
+// FUNCTION: STBC 0x00541bf0 _$E140
 // FUNCTION: STBC 0x00541c00 _$E422
 // FUNCTION: STBC 0x00541c10 _$E421
-// FUNCTION: STBC 0x00541c20 _$E118
-// FUNCTION: STBC 0x00541c30 _$E117
+// FUNCTION: STBC 0x00541c20 _$E146
+// FUNCTION: STBC 0x00541c30 _$E145
 // FUNCTION: STBC 0x00541c40 _$E426
 // FUNCTION: STBC 0x00541c50 _$E425
 // FUNCTION: STBC 0x00541c60 _$E430
@@ -136,42 +136,42 @@
 // FUNCTION: STBC 0x00541c90 _$E433
 // FUNCTION: STBC 0x00541ca0 _$E438
 // FUNCTION: STBC 0x00541cb0 _$E437
-// FUNCTION: STBC 0x00541cc0 _$E127
-// FUNCTION: STBC 0x00541cd0 _$E126
+// FUNCTION: STBC 0x00541cc0 _$E155
+// FUNCTION: STBC 0x00541cd0 _$E154
 // FUNCTION: STBC 0x00541ce0 _$E442
 // FUNCTION: STBC 0x00541cf0 _$E441
 // FUNCTION: STBC 0x00541d00 _$E446
 // FUNCTION: STBC 0x00541d10 _$E445
 // FUNCTION: STBC 0x00541d20 _$E450
 // FUNCTION: STBC 0x00541d30 _$E449
-// FUNCTION: STBC 0x00541d40 _$E133
-// FUNCTION: STBC 0x00541d50 _$E132
-// FUNCTION: STBC 0x00541d60 _$E138
-// FUNCTION: STBC 0x00541d70 _$E137
-// FUNCTION: STBC 0x00541d80 _$E168
-// FUNCTION: STBC 0x00541d90 _$E167
+// FUNCTION: STBC 0x00541d40 _$E161
+// FUNCTION: STBC 0x00541d50 _$E160
+// FUNCTION: STBC 0x00541d60 _$E166
+// FUNCTION: STBC 0x00541d70 _$E165
+// FUNCTION: STBC 0x00541d80 _$E176
+// FUNCTION: STBC 0x00541d90 _$E175
 // FUNCTION: STBC 0x00541da0 _$E454
 // FUNCTION: STBC 0x00541db0 _$E453
-// FUNCTION: STBC 0x00541dc0 _$E173
-// FUNCTION: STBC 0x00541dd0 _$E172
+// FUNCTION: STBC 0x00541dc0 _$E181
+// FUNCTION: STBC 0x00541dd0 _$E180
 // FUNCTION: STBC 0x00541de0 _$E458
 // FUNCTION: STBC 0x00541df0 _$E457
 // FUNCTION: STBC 0x00541e00 _$E462
 // FUNCTION: STBC 0x00541e10 _$E461
-// FUNCTION: STBC 0x00541e20 _$E178
-// FUNCTION: STBC 0x00541e30 _$E177
+// FUNCTION: STBC 0x00541e20 _$E186
+// FUNCTION: STBC 0x00541e30 _$E185
 // FUNCTION: STBC 0x00541e40 _$E466
 // FUNCTION: STBC 0x00541e50 _$E465
-// FUNCTION: STBC 0x00541e60 _$E143
-// FUNCTION: STBC 0x00541e70 _$E142
+// FUNCTION: STBC 0x00541e60 _$E171
+// FUNCTION: STBC 0x00541e70 _$E170
 // FUNCTION: STBC 0x00541ec0 _$E470
 // FUNCTION: STBC 0x00541ed0 _$E469
 // FUNCTION: STBC 0x00541ee0 _$E474
 // FUNCTION: STBC 0x00541ef0 _$E473
-// FUNCTION: STBC 0x00541f00 _$E183
-// FUNCTION: STBC 0x00541f10 _$E182
-// FUNCTION: STBC 0x00541f20 _$E188
-// FUNCTION: STBC 0x00541f30 _$E187
+// FUNCTION: STBC 0x00541f00 _$E191
+// FUNCTION: STBC 0x00541f10 _$E190
+// FUNCTION: STBC 0x00541f20 _$E196
+// FUNCTION: STBC 0x00541f30 _$E195
 // FUNCTION: STBC 0x00541f40 _$E478
 // FUNCTION: STBC 0x00541f50 _$E477
 // FUNCTION: STBC 0x00541f60 _$E482
@@ -188,14 +188,14 @@
 // FUNCTION: STBC 0x00542010 _$E501
 // FUNCTION: STBC 0x00542020 _$E506
 // FUNCTION: STBC 0x00542030 _$E505
-// FUNCTION: STBC 0x00542040 _$E193
-// FUNCTION: STBC 0x00542050 _$E192
+// FUNCTION: STBC 0x00542040 _$E201
+// FUNCTION: STBC 0x00542050 _$E200
 // FUNCTION: STBC 0x00542060 _$E510
 // FUNCTION: STBC 0x00542070 _$E509
-// FUNCTION: STBC 0x00542080 _$E198
-// FUNCTION: STBC 0x00542090 _$E197
-// FUNCTION: STBC 0x005420a0 _$E203
-// FUNCTION: STBC 0x005420b0 _$E202
+// FUNCTION: STBC 0x00542080 _$E206
+// FUNCTION: STBC 0x00542090 _$E205
+// FUNCTION: STBC 0x005420a0 _$E211
+// FUNCTION: STBC 0x005420b0 _$E210
 // FUNCTION: STBC 0x005421b0 _$E514
 // FUNCTION: STBC 0x005421c0 _$E513
 // FUNCTION: STBC 0x005421d0 _$E519
@@ -236,7 +236,7 @@ The object as a DamageIcon; NULL when it is none.
 */
 // FUNCTION: STBC 0x005405b0
 DamageIcon *DamageIcon::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( DAMAGEICON_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_DAMAGE_ICON ) ) {
 		return (DamageIcon *)object;
 	}
 	return NULL;
@@ -251,7 +251,7 @@ The object as a DamageDisplay; NULL when it is none.
 */
 // FUNCTION: STBC 0x005405E0
 DamageDisplay *DamageDisplay::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( DAMAGEDISPLAY_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_DAMAGE_DISPLAY ) ) {
 		return (DamageDisplay *)object;
 	}
 	return NULL;
@@ -491,14 +491,14 @@ void DamageIcon::StopExpireTimer( void ) {
 
 /*
 ================
-DamageIcon::WriteToStream
+DamageIcon::Serialize
 
 The icon, then the subsystem's ID, the timers and the blink flag.
 ================
 */
-// FUNCTION: STBC 0x00540d60 ?WriteToStream@DamageIcon@@UAE_NPAVTGStream@@@Z
-bool DamageIcon::WriteToStream( TGStream *stream ) {
-	if ( !TGIcon::WriteToStream( stream ) ) {
+// FUNCTION: STBC 0x00540d60 ?Serialize@DamageIcon@@UAE_NPAVTGStream@@@Z
+bool DamageIcon::Serialize( TGStream *stream ) {
+	if ( !TGIcon::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( subsystem != NULL ? subsystem->GetObjID() : 0 );
@@ -511,14 +511,14 @@ bool DamageIcon::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-DamageIcon::ReadFromStream
+DamageIcon::UnSerialize
 
 The icon, then the subsystem's ID, the timers and the blink flag.
 ================
 */
-// FUNCTION: STBC 0x00540dd0 ?ReadFromStream@DamageIcon@@UAE_NPAVTGStream@@@Z
-bool DamageIcon::ReadFromStream( TGStream *stream ) {
-	if ( !TGIcon::ReadFromStream( stream ) ) {
+// FUNCTION: STBC 0x00540dd0 ?UnSerialize@DamageIcon@@UAE_NPAVTGStream@@@Z
+bool DamageIcon::UnSerialize( TGStream *stream ) {
+	if ( !TGIcon::UnSerialize( stream ) ) {
 		return false;
 	}
 	subsystem = (ShipSubsystem *)stream->ReadID();
@@ -850,44 +850,44 @@ The number of the subsystem's icon in the "DamageIcons" group, by its kind.
 */
 // FUNCTION: STBC 0x00541660
 int DamageDisplay::GetIconNumber( ShipSubsystem *subsystem ) {
-	if ( subsystem->IsTypeOf( HULLCLASS_TYPE ) ) {
-		return 0;
+	if ( subsystem->IsTypeOf( CT_HULL_SUBSYSTEM ) ) {
+		return DamageIcon::DI_HULL;
 	}
-	if ( subsystem->IsTypeOf( PHASERBANK_TYPE ) ) {
-		return 2;
+	if ( subsystem->IsTypeOf( CT_PHASER_BANK ) ) {
+		return DamageIcon::DI_PHASER;
 	}
-	if ( subsystem->IsTypeOf( POWERSUBSYSTEM_TYPE ) ) {
-		return 3;
+	if ( subsystem->IsTypeOf( CT_POWER_SUBSYSTEM ) ) {
+		return DamageIcon::DI_POWER;
 	}
-	if ( subsystem->IsTypeOf( SENSORSUBSYSTEM_TYPE ) ) {
-		return 4;
+	if ( subsystem->IsTypeOf( CT_SENSOR_SUBSYSTEM ) ) {
+		return DamageIcon::DI_SENSOR;
 	}
-	if ( subsystem->IsTypeOf( SHIELDCLASS_TYPE ) ) {
-		return 5;
+	if ( subsystem->IsTypeOf( CT_SHIELD_SUBSYSTEM ) ) {
+		return DamageIcon::DI_SHIELD;
 	}
-	if ( subsystem->IsTypeOf( TORPEDOTUBE_TYPE ) ) {
-		return 7;
+	if ( subsystem->IsTypeOf( CT_TORPEDO_TUBE ) ) {
+		return DamageIcon::DI_TORPEDO;
 	}
-	if ( subsystem->IsTypeOf( PULSEWEAPON_TYPE ) ) {
-		return 9;
+	if ( subsystem->IsTypeOf( CT_PULSE_WEAPON ) ) {
+		return DamageIcon::DI_DISRUPTOR;
 	}
 	EngineProperty *engine = EngineProperty::Cast( subsystem->GetProperty() );
 	if ( engine != NULL ) {
-		return engine->GetEngineType() != EngineProperty::EP_IMPULSE ? 8 : 1;
+		return engine->GetEngineType() != EngineProperty::EP_IMPULSE ? DamageIcon::DI_WARP : DamageIcon::DI_IMPULSE;
 	}
-	return 6;
+	return DamageIcon::DI_SYSTEM;
 }
 
 /*
 ================
-DamageDisplay::WriteToStream
+DamageDisplay::Serialize
 
 The pane, then the icons: a flag per entry, and the icon itself when there is one.
 ================
 */
-// FUNCTION: STBC 0x00541730 ?WriteToStream@DamageDisplay@@UAE_NPAVTGStream@@@Z
-bool DamageDisplay::WriteToStream( TGStream *stream ) {
-	if ( !TGPane::WriteToStream( stream ) ) {
+// FUNCTION: STBC 0x00541730 ?Serialize@DamageDisplay@@UAE_NPAVTGStream@@@Z
+bool DamageDisplay::Serialize( TGStream *stream ) {
+	if ( !TGPane::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteLong( damageIcons.GetSize() );
@@ -896,7 +896,7 @@ bool DamageDisplay::WriteToStream( TGStream *stream ) {
 		DamageIcon *icon = damageIcons.GetNext( pos );
 		if ( icon != NULL ) {
 			stream->WriteBool( true );
-			icon->WriteToStream( stream );
+			icon->Serialize( stream );
 		} else {
 			stream->WriteBool( false );
 		}
@@ -906,14 +906,14 @@ bool DamageDisplay::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-DamageDisplay::ReadFromStream
+DamageDisplay::UnSerialize
 
 The pane, then the icons: a flag per entry, and the icon itself when there is one.
 ================
 */
-// FUNCTION: STBC 0x00541790 ?ReadFromStream@DamageDisplay@@UAE_NPAVTGStream@@@Z
-bool DamageDisplay::ReadFromStream( TGStream *stream ) {
-	if ( !TGPane::ReadFromStream( stream ) ) {
+// FUNCTION: STBC 0x00541790 ?UnSerialize@DamageDisplay@@UAE_NPAVTGStream@@@Z
+bool DamageDisplay::UnSerialize( TGStream *stream ) {
+	if ( !TGPane::UnSerialize( stream ) ) {
 		return false;
 	}
 	int count = stream->ReadLong();

@@ -19,7 +19,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type EffectEmitterProperty::Cast (0x67C580) checks.
-#define EFFECTEMITTERPROPERTY_TYPE		0x8141
+#define CT_EFFECT_EMITTER_PROPERTY		0x8141
 
 // FUNCTION: STBC 0x0067c7a0 ??_GEffectEmitterProperty@@UAEPAXI@Z
 // The implicit destructor: retail kept the copy in BlinkingLightProperty's unit range, which this
@@ -32,7 +32,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0067c620 ?GetObjType@EffectEmitterProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return EFFECTEMITTERPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_EFFECT_EMITTER_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x0067c670 ?GetClassName@EffectEmitterProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "EffectEmitterProperty"; }
@@ -55,7 +55,7 @@ EffectEmitterProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x0067c630
 inline bool EffectEmitterProperty::IsTypeOf( int type ) {
-	if ( type == EFFECTEMITTERPROPERTY_TYPE ) {
+	if ( type == CT_EFFECT_EMITTER_PROPERTY ) {
 		return true;
 	}
 	return PositionOrientationProperty::IsTypeOf( type );

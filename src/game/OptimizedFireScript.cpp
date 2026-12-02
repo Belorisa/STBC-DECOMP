@@ -63,10 +63,10 @@
 // FUNCTION: STBC 0x004818f0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00481900 _$E104
-// FUNCTION: STBC 0x00481910 _$E103
-// FUNCTION: STBC 0x00481920 _$E362
-// FUNCTION: STBC 0x00481930 _$E361
+// FUNCTION: STBC 0x00481900 _$E111
+// FUNCTION: STBC 0x00481910 _$E110
+// FUNCTION: STBC 0x00481920 _$E275
+// FUNCTION: STBC 0x00481930 _$E274
 // FUNCTION: STBC 0x00481940 _$E115
 // FUNCTION: STBC 0x00481950 _$E114
 // FUNCTION: STBC 0x00481960 _$E119
@@ -75,18 +75,18 @@
 // FUNCTION: STBC 0x00481990 _$E122
 // FUNCTION: STBC 0x004819a0 _$E127
 // FUNCTION: STBC 0x004819b0 _$E126
-// FUNCTION: STBC 0x004819c0 _$E242
-// FUNCTION: STBC 0x004819d0 _$E241
-// FUNCTION: STBC 0x004819e0 _$E184
-// FUNCTION: STBC 0x004819f0 _$E183
-// FUNCTION: STBC 0x00481a00 _$E197
-// FUNCTION: STBC 0x00481a10 _$E196
-// FUNCTION: STBC 0x00481a20 _$E247
-// FUNCTION: STBC 0x00481a30 _$E246
+// FUNCTION: STBC 0x004819c0 _$E144
+// FUNCTION: STBC 0x004819d0 _$E143
+// FUNCTION: STBC 0x004819e0 _$E282
+// FUNCTION: STBC 0x004819f0 _$E281
+// FUNCTION: STBC 0x00481a00 _$E295
+// FUNCTION: STBC 0x00481a10 _$E294
+// FUNCTION: STBC 0x00481a20 _$E149
+// FUNCTION: STBC 0x00481a30 _$E148
 // FUNCTION: STBC 0x00481a40 _$E367
 // FUNCTION: STBC 0x00481a50 _$E366
-// FUNCTION: STBC 0x00481a60 _$E262
-// FUNCTION: STBC 0x00481a70 _$E261
+// FUNCTION: STBC 0x00481a60 _$E164
+// FUNCTION: STBC 0x00481a70 _$E163
 // FUNCTION: STBC 0x00481a80 _$E371
 // FUNCTION: STBC 0x00481a90 _$E370
 // FUNCTION: STBC 0x00481aa0 _$E378
@@ -95,24 +95,24 @@
 // FUNCTION: STBC 0x00482270 _$E395
 // FUNCTION: STBC 0x00482280 _$E400
 // FUNCTION: STBC 0x00482290 _$E399
-// FUNCTION: STBC 0x004822a0 _$E146
-// FUNCTION: STBC 0x004822b0 _$E145
-// FUNCTION: STBC 0x00482760 _$E278
-// FUNCTION: STBC 0x00482770 _$E277
-// FUNCTION: STBC 0x00483070 _$E285
-// FUNCTION: STBC 0x00483080 _$E284
-// FUNCTION: STBC 0x004834c0 _$E289
-// FUNCTION: STBC 0x004834d0 _$E288
-// FUNCTION: STBC 0x004834e0 _$E293
-// FUNCTION: STBC 0x004834f0 _$E292
-// FUNCTION: STBC 0x004836b0 _$E297
-// FUNCTION: STBC 0x004836c0 _$E296
-// FUNCTION: STBC 0x00483920 _$E303
-// FUNCTION: STBC 0x00483930 _$E302
-// FUNCTION: STBC 0x00483e10 _$E251
-// FUNCTION: STBC 0x00483e20 _$E250
-// FUNCTION: STBC 0x00483e30 _$E255
-// FUNCTION: STBC 0x00483e40 _$E254
+// FUNCTION: STBC 0x004822a0 _$E300
+// FUNCTION: STBC 0x004822b0 _$E299
+// FUNCTION: STBC 0x00482760 _$E181
+// FUNCTION: STBC 0x00482770 _$E180
+// FUNCTION: STBC 0x00483070 _$E185
+// FUNCTION: STBC 0x00483080 _$E184
+// FUNCTION: STBC 0x004834c0 _$E189
+// FUNCTION: STBC 0x004834d0 _$E188
+// FUNCTION: STBC 0x004834e0 _$E196
+// FUNCTION: STBC 0x004834f0 _$E195
+// FUNCTION: STBC 0x004836b0 _$E200
+// FUNCTION: STBC 0x004836c0 _$E199
+// FUNCTION: STBC 0x00483920 _$E206
+// FUNCTION: STBC 0x00483930 _$E205
+// FUNCTION: STBC 0x00483e10 _$E153
+// FUNCTION: STBC 0x00483e20 _$E152
+// FUNCTION: STBC 0x00483e30 _$E157
+// FUNCTION: STBC 0x00483e40 _$E156
 // FUNCTION: STBC 0x004844f0 _$E404
 // FUNCTION: STBC 0x00484500 _$E403
 // FUNCTION: STBC 0x00484510 _$E408
@@ -121,20 +121,20 @@
 // FUNCTION: STBC 0x00484540 _$E411
 // FUNCTION: STBC 0x00484550 _$E416
 // FUNCTION: STBC 0x00484560 _$E415
-// FUNCTION: STBC 0x00484a50 _$E326
-// FUNCTION: STBC 0x00484a60 _$E325
+// FUNCTION: STBC 0x00484a50 _$E229
+// FUNCTION: STBC 0x00484a60 _$E228
 // FUNCTION: STBC 0x00484a70 _$E420
 // FUNCTION: STBC 0x00484a80 _$E419
 // FUNCTION: STBC 0x00484d20 _$E424
 // FUNCTION: STBC 0x00484d30 _$E423
 // FUNCTION: STBC 0x00485210 _$E428
 // FUNCTION: STBC 0x00485220 _$E427
-// FUNCTION: STBC 0x00485340 _$E151
-// FUNCTION: STBC 0x00485350 _$E150
+// FUNCTION: STBC 0x00485340 _$E305
+// FUNCTION: STBC 0x00485350 _$E304
 // FUNCTION: STBC 0x004856c0 _$E432
 // FUNCTION: STBC 0x004856d0 _$E431
-// FUNCTION: STBC 0x00485c00 _$E156
-// FUNCTION: STBC 0x00485c10 _$E155
+// FUNCTION: STBC 0x00485c00 _$E310
+// FUNCTION: STBC 0x00485c10 _$E309
 // FUNCTION: STBC 0x00485c20 _$E436
 // FUNCTION: STBC 0x00485c30 _$E435
 // FUNCTION: STBC 0x00485c40 _$E440
@@ -143,42 +143,42 @@
 // FUNCTION: STBC 0x00485e30 _$E443
 // FUNCTION: STBC 0x00485fc0 _$E448
 // FUNCTION: STBC 0x00485fd0 _$E447
-// FUNCTION: STBC 0x00485fe0 _$E161
-// FUNCTION: STBC 0x00485ff0 _$E160
+// FUNCTION: STBC 0x00485fe0 _$E259
+// FUNCTION: STBC 0x00485ff0 _$E258
 // FUNCTION: STBC 0x00486000 _$E452
 // FUNCTION: STBC 0x00486010 _$E451
 // FUNCTION: STBC 0x00486020 _$E456
 // FUNCTION: STBC 0x00486030 _$E455
 // FUNCTION: STBC 0x00486040 _$E460
 // FUNCTION: STBC 0x00486050 _$E459
-// FUNCTION: STBC 0x00486060 _$E167
-// FUNCTION: STBC 0x00486070 _$E166
-// FUNCTION: STBC 0x00486080 _$E172
-// FUNCTION: STBC 0x00486090 _$E171
-// FUNCTION: STBC 0x004860a0 _$E202
-// FUNCTION: STBC 0x004860b0 _$E201
+// FUNCTION: STBC 0x00486060 _$E316
+// FUNCTION: STBC 0x00486070 _$E315
+// FUNCTION: STBC 0x00486080 _$E321
+// FUNCTION: STBC 0x00486090 _$E320
+// FUNCTION: STBC 0x004860a0 _$E331
+// FUNCTION: STBC 0x004860b0 _$E330
 // FUNCTION: STBC 0x004860c0 _$E464
 // FUNCTION: STBC 0x004860d0 _$E463
-// FUNCTION: STBC 0x004860e0 _$E207
-// FUNCTION: STBC 0x004860f0 _$E206
+// FUNCTION: STBC 0x004860e0 _$E336
+// FUNCTION: STBC 0x004860f0 _$E335
 // FUNCTION: STBC 0x00486100 _$E468
 // FUNCTION: STBC 0x00486110 _$E467
 // FUNCTION: STBC 0x00486120 _$E472
 // FUNCTION: STBC 0x00486130 _$E471
-// FUNCTION: STBC 0x00486140 _$E212
-// FUNCTION: STBC 0x00486150 _$E211
+// FUNCTION: STBC 0x00486140 _$E341
+// FUNCTION: STBC 0x00486150 _$E340
 // FUNCTION: STBC 0x00486160 _$E476
 // FUNCTION: STBC 0x00486170 _$E475
-// FUNCTION: STBC 0x00486180 _$E177
-// FUNCTION: STBC 0x00486190 _$E176
+// FUNCTION: STBC 0x00486180 _$E326
+// FUNCTION: STBC 0x00486190 _$E325
 // FUNCTION: STBC 0x004861a0 _$E480
 // FUNCTION: STBC 0x004861b0 _$E479
 // FUNCTION: STBC 0x004861c0 _$E484
 // FUNCTION: STBC 0x004861d0 _$E483
-// FUNCTION: STBC 0x004861e0 _$E217
-// FUNCTION: STBC 0x004861f0 _$E216
-// FUNCTION: STBC 0x00486200 _$E222
-// FUNCTION: STBC 0x00486210 _$E221
+// FUNCTION: STBC 0x004861e0 _$E346
+// FUNCTION: STBC 0x004861f0 _$E345
+// FUNCTION: STBC 0x00486200 _$E351
+// FUNCTION: STBC 0x00486210 _$E350
 // FUNCTION: STBC 0x00486220 _$E488
 // FUNCTION: STBC 0x00486230 _$E487
 // FUNCTION: STBC 0x00486240 _$E492
@@ -195,20 +195,24 @@
 // FUNCTION: STBC 0x004862f0 _$E511
 // FUNCTION: STBC 0x00486300 _$E516
 // FUNCTION: STBC 0x00486310 _$E515
-// FUNCTION: STBC 0x00486320 _$E227
-// FUNCTION: STBC 0x00486330 _$E226
+// FUNCTION: STBC 0x00486320 _$E356
+// FUNCTION: STBC 0x00486330 _$E355
 // FUNCTION: STBC 0x00486340 _$E520
 // FUNCTION: STBC 0x00486350 _$E519
-// FUNCTION: STBC 0x00486360 _$E232
-// FUNCTION: STBC 0x00486370 _$E231
-// FUNCTION: STBC 0x00486380 _$E237
-// FUNCTION: STBC 0x00486390 _$E236
+// FUNCTION: STBC 0x00486360 _$E254
+// FUNCTION: STBC 0x00486370 _$E253
+// FUNCTION: STBC 0x00486380 _$E361
+// FUNCTION: STBC 0x00486390 _$E360
 // FUNCTION: STBC 0x00486940 _$E524
 // FUNCTION: STBC 0x00486950 _$E523
 // FUNCTION: STBC 0x00486960 _$E529
 // FUNCTION: STBC 0x00486970 _$E528
 // FUNCTION: STBC 0x00486980 _$E533
 // FUNCTION: STBC 0x00486990 _$E532
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x00486cc0 _$E557
+// FUNCTION: STBC 0x00486ce0 _$E556
 
 // A quarter turn, in radians.
 static const float HALF_PI = 1.5707964f;
@@ -255,21 +259,21 @@ OptimizedFireScriptModule optimizedFireScriptModule;		// invented name
 
 /*
 ================
-OptimizedFireScriptModule::VirtualSlot00
+OptimizedFireScriptModule::Initialize
 ================
 */
 // FUNCTION: STBC 0x00481c60
-void OptimizedFireScriptModule::VirtualSlot00( void ) {
+void OptimizedFireScriptModule::Initialize( void ) {
 	PyEmbed::AddClassMethod( OptimizedFireScript_GetWeapons, "OptimizedFireScript", "GetWeapons" );
 }
 
 /*
 ================
-OptimizedFireScriptModule::VirtualSlot05
+OptimizedFireScriptModule::Terminate
 ================
 */
 // FUNCTION: STBC 0x00481c80
-void OptimizedFireScriptModule::VirtualSlot05( void ) {
+void OptimizedFireScriptModule::Terminate( void ) {
 }
 
 /*
@@ -278,7 +282,7 @@ OptimizedFireScript::OptimizedFireScript
 ================
 */
 // FUNCTION: STBC 0x00481cc0 ??0OptimizedFireScript@@QAE@PAVPreprocessingAI@@@Z
-// PARKED: register: base/index operand order in the inlined NiTListBlock constructors (eax + ecx against retail's ecx + eax, differing even between two addresses of one loop in retail); the rest agrees
+// PARKED: register: base/index operand order in the inlined NiTList::Block constructors (eax + ecx against retail's ecx + eax, differing even between two addresses of one loop in retail); the rest agrees
 OptimizedFireScript::OptimizedFireScript( PreprocessingAI *ai ) : PreprocessingAI( ai->GetObject(), ai->name ),
 		targetSubsystems( 2 ), ignoreSubsystemTargets( false ), weapons( 2 ), torpsTooDangerous( false ),
 		targetedSubsystemID( 0 ), lastUpdate( -2 ), targetSubsystemUpdateNum( 0 ), targetVisible( false ) {
@@ -323,7 +327,7 @@ OptimizedFireScript::OptimizedFireScript( PreprocessingAI *ai ) : PreprocessingA
 			PyObject *item = PyList_GetItem( weaponList, i );
 			if ( item != NULL && PyInstance_Check( item ) ) {
 				WeaponSystem *system = NULL;
-				PyEmbed::Unknown6F98E0( item, (void **)&system, "WeaponSystem" );
+				PyEmbed::GetTypedObjectPointer( item, (void **)&system, "WeaponSystem" );
 				PyErr_Clear();
 				if ( system != NULL ) {
 					weapons.AddTail( system );
@@ -356,17 +360,17 @@ instance of itself.
 */
 // FUNCTION: STBC 0x00482210
 PyObject *OptimizedFireScript::GetPreprocessingInstance( void ) {
-	return VirtualSlot15();
+	return CreatePythonInstance();
 }
 
 /*
 ================
-OptimizedFireScript::VirtualSlot15
+OptimizedFireScript::CreatePythonInstance
 ================
 */
 // FUNCTION: STBC 0x00482220
-PyObject *OptimizedFireScript::VirtualSlot15( void ) {
-	return PyEmbed::Unknown6F9920( this, "OptimizedFireScript" );
+PyObject *OptimizedFireScript::CreatePythonInstance( void ) {
+	return PyEmbed::NewShadowInstance( this, "OptimizedFireScript" );
 }
 
 /*
@@ -381,15 +385,15 @@ int OptimizedFireScript::GetAIType( void ) {
 
 /*
 ================
-OptimizedFireScript::VirtualSlot20
+OptimizedFireScript::IsAIType
 ================
 */
 // FUNCTION: STBC 0x00482240
-bool OptimizedFireScript::VirtualSlot20( int type ) {
+bool OptimizedFireScript::IsAIType( int type ) {
 	if ( type == AI_TYPE_FIRE_SCRIPT ) {
 		return true;
 	}
-	return PreprocessingAI::VirtualSlot20( type );
+	return PreprocessingAI::IsAIType( type );
 }
 
 /*
@@ -582,7 +586,7 @@ PyObject *OptimizedFireScript_GetWeapons( PyObject *self, PyObject *args ) {
 	PyObject *instance = NULL;
 	if ( PyArg_ParseTuple( args, "O", &instance ) != -1 ) {
 		OptimizedFireScript *ai = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&ai, "OptimizedFireScript" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&ai, "OptimizedFireScript" );
 		if ( ai != NULL ) {
 			result = PyTuple_New( ai->GetWeapons().GetSize() );
 			int index = 0;
@@ -598,15 +602,15 @@ PyObject *OptimizedFireScript_GetWeapons( PyObject *self, PyObject *args ) {
 
 /*
 ================
-OptimizedFireScript::WriteToStream
+OptimizedFireScript::Serialize
 ================
 */
 // FUNCTION: STBC 0x004828d0
-bool OptimizedFireScript::WriteToStream( TGStream *stream ) {
-	if ( !PreprocessingAI::WriteToStream( stream ) ) {
+bool OptimizedFireScript::Serialize( TGStream *stream ) {
+	if ( !PreprocessingAI::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot11( target );
+	stream->WriteAllocatedString( target );
 	stream->WriteFloat( maxFiringRange );
 	stream->WriteBool( highPower );
 	stream->WriteBool( changePowerSetting );
@@ -673,7 +677,7 @@ The weapon systems are listed by their IDs until PostFixUp.
 OptimizedFireScript::OptimizedFireScript( TGStream *stream, bool *ok ) : PreprocessingAI( stream, ok ),
 		targetSubsystems( 2 ), weapons( 2 ) {
 	if ( *ok ) {
-		target = stream->VirtualSlot10( -1 );
+		target = stream->ReadAllocatedString( -1 );
 		maxFiringRange = stream->ReadFloat();
 		highPower = stream->ReadBool();
 		changePowerSetting = stream->ReadBool();
@@ -883,7 +887,7 @@ void OptimizedFireScript::FireSystemAtTarget( WeaponSystem *system, ObjectClass 
 		} else {
 			offset = NiPoint3::ZERO;
 		}
-		system->VirtualSlot34( target, &offset );
+		system->StartFiringAtTarget( target, &offset );
 	}
 }
 
@@ -898,13 +902,13 @@ Sets the tractor beam's mode, the phasers' power and the torpedo type.
 // FUNCTION: STBC 0x004836d0
 bool OptimizedFireScript::ConfigureWeaponSystem( WeaponSystem *system, ObjectClass *target, ShipSubsystem *subsystem ) {
 	if ( WeaponTooDangerous( system, target, subsystem ) ) {
-		if ( system->IsTypeOf( TORPEDOSYSTEM_TYPE ) && !torpsTooDangerous ) {
+		if ( system->IsTypeOf( CT_TORPEDO_SYSTEM ) && !torpsTooDangerous ) {
 			torpsTooDangerous = true;
 			callUsingWeaponTypeFunc = true;
 		}
 		return false;
 	}
-	if ( system->IsTypeOf( TORPEDOSYSTEM_TYPE ) && torpsTooDangerous ) {
+	if ( system->IsTypeOf( CT_TORPEDO_SYSTEM ) && torpsTooDangerous ) {
 		torpsTooDangerous = false;
 		callUsingWeaponTypeFunc = true;
 	}
@@ -1010,7 +1014,7 @@ bool OptimizedFireScript::ShouldFirePhasers( WeaponSystem *system, ObjectClass *
 	if ( targetShip != NULL ) {
 		ShieldClass *shields = targetShip->GetShields();
 		if ( shields != NULL && shields->IsOn() && !shields->IsDisabled() ) {
-			int facing = shields->Unknown56A690( &system->GetWorldLocation(), &targetLocation );
+			int facing = shields->GetShieldHitByLine( &system->GetWorldLocation(), &targetLocation );
 			if ( facing != -1 ) {
 				float others = 0.0f;
 				float shield = shields->GetCurShields( facing );
@@ -1285,23 +1289,17 @@ Where the target, or its subsystem, will be when a shot of the speed arrives.
 ================
 */
 // FUNCTION: STBC 0x00484a90
-// DRAFT: the length now inlines as retail's; retail has an EH frame (a destructed local) and a 0x64 frame, and computes the difference's x, y, z in order where ours starts at z
 NiPoint3 OptimizedFireScript::PredictTargetLocation( ShipClass *ship, ObjectClass *target, ShipSubsystem *subsystem, float speed ) {
-	NiPoint3 location;
-	if ( subsystem != NULL ) {
-		location = subsystem->GetWorldLocation();
-	} else {
-		location = target->GetWorldLocation();
-	}
+	NiPoint3 location = subsystem != NULL ? subsystem->GetWorldLocation() : target->GetWorldLocation();
 	if ( speed == 0.0f ) {
 		return location;
 	}
 	float time = NiPoint3::VectorLength( location - ship->GetWorldLocation() ) / speed;
 
-	TGPoint3 predicted = location;
+	NiPoint3 predicted = location;
 	PhysicsObjectClass *physicsTarget = PhysicsObjectClass::Cast( target );
 	if ( physicsTarget != NULL ) {
-		TGPoint3 position = physicsTarget->GetWorldLocation();
+		NiPoint3 position = physicsTarget->GetWorldLocation();
 		predicted = physicsTarget->PredictPosition( position, physicsTarget->GetVelocity(), physicsTarget->GetAcceleration(), time );
 		if ( subsystem != NULL ) {
 			NiPoint3 offset = subsystem->GetDamagePoint();
@@ -1370,7 +1368,7 @@ void OptimizedFireScript::CallUsingWeaponTypeFunc( void ) {
 			numSystems = 0;
 			pos = weapons.GetHeadPos();
 			while ( pos != NULL ) {
-				if ( !weapons.GetNext( pos )->IsTypeOf( TORPEDOSYSTEM_TYPE ) ) {
+				if ( !weapons.GetNext( pos )->IsTypeOf( CT_TORPEDO_SYSTEM ) ) {
 					numSystems++;
 				}
 			}
@@ -1380,7 +1378,7 @@ void OptimizedFireScript::CallUsingWeaponTypeFunc( void ) {
 		pos = weapons.GetHeadPos();
 		while ( pos != NULL ) {
 			WeaponSystem *system = weapons.GetNext( pos );
-			if ( !torpsTooDangerous || !system->IsTypeOf( TORPEDOSYSTEM_TYPE ) ) {
+			if ( !torpsTooDangerous || !system->IsTypeOf( CT_TORPEDO_SYSTEM ) ) {
 				PyList_SetItem( list, index++, system->VirtualSlot08() );
 			}
 		}
@@ -1401,7 +1399,7 @@ The ObjectGroup of a Python shadow instance (invented name).
 */
 inline ObjectGroup *ObjectGroupOf( PyObject *instance ) {
 	ObjectGroup *group = NULL;
-	PyEmbed::Unknown6F98E0( instance, (void **)&group, "ObjectGroup" );
+	PyEmbed::GetTypedObjectPointer( instance, (void **)&group, "ObjectGroup" );
 	return group;
 }
 
@@ -1467,11 +1465,12 @@ bool OptimizedFireScript::IsLineOfFireBlocked( ShipClass *ship, const NiPoint3 &
 		}
 		if ( object != ship && object != target && ShipClass::Cast( object ) != NULL && object->GetName() != NULL
 				&& group->IsNameInGroup( object->GetName() ) ) {
-			// The end point is a temporary: retail destroys it before the test.
+			// The end point is a TGPoint3 temporary, as NetworkAI and the camera modes pass
+			// a TGPoint3 * of a value: retail ends its destructor's EH state once, before
+			// the test's branch (0x4851D5), where a named copy ends it at the block's exits.
 			// TODO structure: retail calls the NiPoint3 GetLineIntersectObjects with the
 			// ship's location as is, which the TGPoint3 overload in ProximityManager.h
 			// makes ambiguous without the cast above.
-			// MATCH-PENDING: R17, the address of the TGPoint3( point ) temporary is taken only to reproduce retail's destroyed-before-the-test copy; no other evidence for the spelling yet (user's ruling, 2026-11-18)
 			if ( object->LineCollides( (TGPoint3 *)&ship->GetWorldLocation(), &TGPoint3( point ) ) ) {
 				blocked = true;
 				break;
@@ -1503,7 +1502,7 @@ void OptimizedFireScript::ChooseTargetSubsystem( ShipClass *ship, ObjectClass *t
 		subsystem = ChooseRatedSubsystem( ship, targetShip );
 	} else {
 		subsystem = ship->GetTargetSubsystem();
-		if ( hullSelectedChooseAlternate && subsystem != NULL && subsystem->IsTypeOf( HULLCLASS_TYPE ) ) {
+		if ( hullSelectedChooseAlternate && subsystem != NULL && subsystem->IsTypeOf( CT_HULL_SUBSYSTEM ) ) {
 			subsystem = ChooseRatedSubsystem( ship, targetShip );
 		} else if ( subsystem != NULL && subsystem->IsDisabled() && !attackDisabledSubsystems ) {
 			// a sibling that still works
@@ -1533,21 +1532,23 @@ there are candidates. The match iterators are not freed.
 ================
 */
 // FUNCTION: STBC 0x00485360
-// DRAFT: first write, not diagnosed (list clean-up paths differ)
 ShipSubsystem *OptimizedFireScript::ChooseListedSubsystem( ShipClass *ship, ShipClass *targetShip ) {
 	float currentPriority = targetSubsystems.GetHead()->priority;
-	int numDisabled = 0;
+	int numDisabled;	// BUG: never initialised: retail stores no zero, and the counts add to whatever the slot held
 	NiTList<ShipSubsystem *> possibleTargets( 2 );
 	NiTListIterator pos = targetSubsystems.GetHeadPos();
 	while ( pos != NULL ) {
 		FireTargetSubsystem *targetSubsystem = targetSubsystems.GetNext( pos );
-		if ( possibleTargets.GetSize() != 0 && targetSubsystem->priority < currentPriority ) {
+		// the type and the priority are read before the candidates test: retail loads both ahead of that test's branch, and VC6's scheduler never moves a load above a branch (docs/c2-backend.md), so the original read them here (user's ruling, 2026-11-24)
+		long type = targetSubsystem->type;
+		float priority = targetSubsystem->priority;
+		if ( possibleTargets.GetSize() != 0 && priority < currentPriority ) {
 			if ( !disableFirst || numDisabled < (int)possibleTargets.GetSize() ) {
 				break;
 			}
 		}
-		currentPriority = targetSubsystem->priority;
-		ShipClass::MatchIterator *iterator = targetShip->StartGetSubsystemMatch( targetSubsystem->type );
+		currentPriority = priority;
+		ShipClass::MatchIterator *iterator = targetShip->StartGetSubsystemMatch( type );
 		ShipSubsystem *subsystem;
 		while ( ( subsystem = targetShip->GetNextSubsystemMatch( iterator ) ) != NULL ) {
 			if ( subsystem->GetCondition() > 0.0f && ( attackDisabledSubsystems || !subsystem->IsDisabled() ) ) {
@@ -1562,23 +1563,23 @@ ShipSubsystem *OptimizedFireScript::ChooseListedSubsystem( ShipClass *ship, Ship
 			}
 		}
 	}
-	if ( possibleTargets.GetSize() == 0 ) {
-		return NULL;
-	}
-	if ( disableFirst ) {
-		NiTList<ShipSubsystem *> nonDisabled( 2 );
-		pos = possibleTargets.GetHeadPos();
-		while ( pos != NULL ) {
-			ShipSubsystem *subsystem = possibleTargets.GetNext( pos );
-			if ( !subsystem->IsDisabled() ) {
-				nonDisabled.AddTail( subsystem );
+	if ( possibleTargets.GetSize() != 0 ) {
+		if ( disableFirst ) {
+			NiTList<ShipSubsystem *> nonDisabled( 2 );
+			pos = possibleTargets.GetHeadPos();
+			while ( pos != NULL ) {
+				ShipSubsystem *subsystem = possibleTargets.GetNext( pos );
+				if ( !subsystem->IsDisabled() ) {
+					nonDisabled.AddTail( subsystem );
+				}
+			}
+			if ( nonDisabled.GetSize() != 0 ) {
+				return PickTargetSubsystemFromList( &nonDisabled );
 			}
 		}
-		if ( nonDisabled.GetSize() != 0 ) {
-			return PickTargetSubsystemFromList( &nonDisabled );
-		}
+		return PickTargetSubsystemFromList( &possibleTargets );
 	}
-	return PickTargetSubsystemFromList( &possibleTargets );
+	return NULL;
 }
 
 /*
@@ -1762,17 +1763,17 @@ float OptimizedFireScript::RateSubsystemForTargeting( ShipClass *ship, ShipClass
 	float hittable = subsystem->IsHittableFromLocation( (TGPoint3 *)&ship->GetWorldLocation() );
 
 	float systemRating = 0.0f;
-	if ( subsystem->IsTypeOf( WEAPONSYSTEM_TYPE ) ) {
+	if ( subsystem->IsTypeOf( CT_WEAPON_SYSTEM ) ) {
 		systemRating = 5.0f;
-	} else if ( subsystem->IsTypeOf( WEAPON_TYPE ) ) {
+	} else if ( subsystem->IsTypeOf( CT_WEAPON ) ) {
 		systemRating = 5.0f;
-	} else if ( subsystem->IsTypeOf( SHIELDCLASS_TYPE ) ) {
+	} else if ( subsystem->IsTypeOf( CT_SHIELD_SUBSYSTEM ) ) {
 		systemRating = 5.0f;
-	} else if ( subsystem->IsTypeOf( CLOAKINGSUBSYSTEM_TYPE ) ) {
+	} else if ( subsystem->IsTypeOf( CT_CLOAKING_SUBSYSTEM ) ) {
 		systemRating = 4.0f;
-	} else if ( subsystem->IsTypeOf( IMPULSEENGINESUBSYSTEM_TYPE ) ) {
+	} else if ( subsystem->IsTypeOf( CT_IMPULSE_ENGINE_SUBSYSTEM ) ) {
 		systemRating = 3.0f;
-	} else if ( subsystem->IsTypeOf( HULLCLASS_TYPE ) ) {
+	} else if ( subsystem->IsTypeOf( CT_HULL_SUBSYSTEM ) ) {
 		systemRating = -200.0f;
 	}
 

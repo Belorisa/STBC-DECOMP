@@ -22,14 +22,14 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00563230 _$E479
-// FUNCTION: STBC 0x00563250 _$E478
+// FUNCTION: STBC 0x00563230 _$E480
+// FUNCTION: STBC 0x00563250 _$E479
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00562360 _$E78
-// FUNCTION: STBC 0x00562370 _$E77
-// FUNCTION: STBC 0x00562410 _$E281
-// FUNCTION: STBC 0x00562420 _$E280
+// FUNCTION: STBC 0x00562360 _$E85
+// FUNCTION: STBC 0x00562370 _$E84
+// FUNCTION: STBC 0x00562410 _$E184
+// FUNCTION: STBC 0x00562420 _$E183
 // FUNCTION: STBC 0x00562a70 _$E89
 // FUNCTION: STBC 0x00562a80 _$E88
 // FUNCTION: STBC 0x00562a90 _$E93
@@ -38,18 +38,18 @@
 // FUNCTION: STBC 0x00562ac0 _$E96
 // FUNCTION: STBC 0x00562ad0 _$E101
 // FUNCTION: STBC 0x00562ae0 _$E100
-// FUNCTION: STBC 0x00562af0 _$E218
-// FUNCTION: STBC 0x00562b00 _$E217
-// FUNCTION: STBC 0x00562b10 _$E160
-// FUNCTION: STBC 0x00562b20 _$E159
-// FUNCTION: STBC 0x00562b30 _$E173
-// FUNCTION: STBC 0x00562b40 _$E172
-// FUNCTION: STBC 0x00562b50 _$E223
-// FUNCTION: STBC 0x00562b60 _$E222
+// FUNCTION: STBC 0x00562af0 _$E116
+// FUNCTION: STBC 0x00562b00 _$E115
+// FUNCTION: STBC 0x00562b10 _$E191
+// FUNCTION: STBC 0x00562b20 _$E190
+// FUNCTION: STBC 0x00562b30 _$E204
+// FUNCTION: STBC 0x00562b40 _$E203
+// FUNCTION: STBC 0x00562b50 _$E121
+// FUNCTION: STBC 0x00562b60 _$E120
 // FUNCTION: STBC 0x00562b70 _$E286
 // FUNCTION: STBC 0x00562b80 _$E285
-// FUNCTION: STBC 0x00562b90 _$E227
-// FUNCTION: STBC 0x00562ba0 _$E226
+// FUNCTION: STBC 0x00562b90 _$E125
+// FUNCTION: STBC 0x00562ba0 _$E124
 // FUNCTION: STBC 0x00562bb0 _$E290
 // FUNCTION: STBC 0x00562bc0 _$E289
 // FUNCTION: STBC 0x00562bd0 _$E297
@@ -58,20 +58,20 @@
 // FUNCTION: STBC 0x00562c00 _$E314
 // FUNCTION: STBC 0x00562c10 _$E319
 // FUNCTION: STBC 0x00562c20 _$E318
-// FUNCTION: STBC 0x00562c30 _$E118
-// FUNCTION: STBC 0x00562c40 _$E117
-// FUNCTION: STBC 0x00562c50 _$E243
-// FUNCTION: STBC 0x00562c60 _$E242
-// FUNCTION: STBC 0x00562c70 _$E250
-// FUNCTION: STBC 0x00562c80 _$E249
-// FUNCTION: STBC 0x00562c90 _$E254
-// FUNCTION: STBC 0x00562ca0 _$E253
-// FUNCTION: STBC 0x00562cb0 _$E258
-// FUNCTION: STBC 0x00562cc0 _$E257
-// FUNCTION: STBC 0x00562cd0 _$E262
-// FUNCTION: STBC 0x00562ce0 _$E261
-// FUNCTION: STBC 0x00562cf0 _$E268
-// FUNCTION: STBC 0x00562d00 _$E267
+// FUNCTION: STBC 0x00562c30 _$E209
+// FUNCTION: STBC 0x00562c40 _$E208
+// FUNCTION: STBC 0x00562c50 _$E146
+// FUNCTION: STBC 0x00562c60 _$E145
+// FUNCTION: STBC 0x00562c70 _$E150
+// FUNCTION: STBC 0x00562c80 _$E149
+// FUNCTION: STBC 0x00562c90 _$E154
+// FUNCTION: STBC 0x00562ca0 _$E153
+// FUNCTION: STBC 0x00562cb0 _$E161
+// FUNCTION: STBC 0x00562cc0 _$E160
+// FUNCTION: STBC 0x00562cd0 _$E165
+// FUNCTION: STBC 0x00562ce0 _$E164
+// FUNCTION: STBC 0x00562cf0 _$E171
+// FUNCTION: STBC 0x00562d00 _$E170
 // FUNCTION: STBC 0x00562d10 _$E323
 // FUNCTION: STBC 0x00562d20 _$E322
 // FUNCTION: STBC 0x00562d30 _$E327
@@ -92,12 +92,12 @@
 // FUNCTION: STBC 0x00562e20 _$E354
 // FUNCTION: STBC 0x00562e30 _$E359
 // FUNCTION: STBC 0x00562e40 _$E358
-// FUNCTION: STBC 0x00562e50 _$E123
-// FUNCTION: STBC 0x00562e60 _$E122
+// FUNCTION: STBC 0x00562e50 _$E214
+// FUNCTION: STBC 0x00562e60 _$E213
 // FUNCTION: STBC 0x00562e70 _$E363
 // FUNCTION: STBC 0x00562e80 _$E362
-// FUNCTION: STBC 0x00562e90 _$E128
-// FUNCTION: STBC 0x00562ea0 _$E127
+// FUNCTION: STBC 0x00562e90 _$E219
+// FUNCTION: STBC 0x00562ea0 _$E218
 // FUNCTION: STBC 0x00562eb0 _$E367
 // FUNCTION: STBC 0x00562ec0 _$E366
 // FUNCTION: STBC 0x00562ed0 _$E371
@@ -106,42 +106,42 @@
 // FUNCTION: STBC 0x00562f00 _$E374
 // FUNCTION: STBC 0x00562f10 _$E379
 // FUNCTION: STBC 0x00562f20 _$E378
-// FUNCTION: STBC 0x00562f30 _$E137
-// FUNCTION: STBC 0x00562f40 _$E136
+// FUNCTION: STBC 0x00562f30 _$E224
+// FUNCTION: STBC 0x00562f40 _$E223
 // FUNCTION: STBC 0x00562f50 _$E383
 // FUNCTION: STBC 0x00562f60 _$E382
 // FUNCTION: STBC 0x00562f70 _$E387
 // FUNCTION: STBC 0x00562f80 _$E386
 // FUNCTION: STBC 0x00562f90 _$E391
 // FUNCTION: STBC 0x00562fa0 _$E390
-// FUNCTION: STBC 0x00562fb0 _$E143
-// FUNCTION: STBC 0x00562fc0 _$E142
-// FUNCTION: STBC 0x00562fd0 _$E148
-// FUNCTION: STBC 0x00562fe0 _$E147
-// FUNCTION: STBC 0x00562ff0 _$E178
-// FUNCTION: STBC 0x00563000 _$E177
+// FUNCTION: STBC 0x00562fb0 _$E230
+// FUNCTION: STBC 0x00562fc0 _$E229
+// FUNCTION: STBC 0x00562fd0 _$E235
+// FUNCTION: STBC 0x00562fe0 _$E234
+// FUNCTION: STBC 0x00562ff0 _$E245
+// FUNCTION: STBC 0x00563000 _$E244
 // FUNCTION: STBC 0x00563010 _$E395
 // FUNCTION: STBC 0x00563020 _$E394
-// FUNCTION: STBC 0x00563030 _$E183
-// FUNCTION: STBC 0x00563040 _$E182
+// FUNCTION: STBC 0x00563030 _$E250
+// FUNCTION: STBC 0x00563040 _$E249
 // FUNCTION: STBC 0x00563050 _$E399
 // FUNCTION: STBC 0x00563060 _$E398
 // FUNCTION: STBC 0x00563070 _$E403
 // FUNCTION: STBC 0x00563080 _$E402
-// FUNCTION: STBC 0x00563090 _$E188
-// FUNCTION: STBC 0x005630a0 _$E187
+// FUNCTION: STBC 0x00563090 _$E255
+// FUNCTION: STBC 0x005630a0 _$E254
 // FUNCTION: STBC 0x005630b0 _$E407
 // FUNCTION: STBC 0x005630c0 _$E406
-// FUNCTION: STBC 0x005630d0 _$E153
-// FUNCTION: STBC 0x005630e0 _$E152
+// FUNCTION: STBC 0x005630d0 _$E240
+// FUNCTION: STBC 0x005630e0 _$E239
 // FUNCTION: STBC 0x005630f0 _$E411
 // FUNCTION: STBC 0x00563100 _$E410
 // FUNCTION: STBC 0x00563110 _$E415
 // FUNCTION: STBC 0x00563120 _$E414
-// FUNCTION: STBC 0x00563130 _$E193
-// FUNCTION: STBC 0x00563140 _$E192
-// FUNCTION: STBC 0x00563150 _$E198
-// FUNCTION: STBC 0x00563160 _$E197
+// FUNCTION: STBC 0x00563130 _$E260
+// FUNCTION: STBC 0x00563140 _$E259
+// FUNCTION: STBC 0x00563150 _$E265
+// FUNCTION: STBC 0x00563160 _$E264
 // FUNCTION: STBC 0x00563170 _$E419
 // FUNCTION: STBC 0x00563180 _$E418
 // FUNCTION: STBC 0x00563190 _$E423
@@ -158,14 +158,14 @@
 // FUNCTION: STBC 0x00563270 _$E442
 // FUNCTION: STBC 0x00563280 _$E447
 // FUNCTION: STBC 0x00563290 _$E446
-// FUNCTION: STBC 0x005632a0 _$E203
-// FUNCTION: STBC 0x005632b0 _$E202
+// FUNCTION: STBC 0x005632a0 _$E270
+// FUNCTION: STBC 0x005632b0 _$E269
 // FUNCTION: STBC 0x005632c0 _$E451
 // FUNCTION: STBC 0x005632d0 _$E450
-// FUNCTION: STBC 0x005632e0 _$E208
-// FUNCTION: STBC 0x005632f0 _$E207
-// FUNCTION: STBC 0x00563300 _$E213
-// FUNCTION: STBC 0x00563310 _$E212
+// FUNCTION: STBC 0x005632e0 _$E275
+// FUNCTION: STBC 0x005632f0 _$E274
+// FUNCTION: STBC 0x00563300 _$E280
+// FUNCTION: STBC 0x00563310 _$E279
 // FUNCTION: STBC 0x00563320 _$E455
 // FUNCTION: STBC 0x00563330 _$E454
 // FUNCTION: STBC 0x00563340 _$E460
@@ -211,7 +211,7 @@ The object as a PoweredSubsystem; NULL when it is none.
 */
 // FUNCTION: STBC 0x00562210
 PoweredSubsystem *PoweredSubsystem::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( POWEREDSUBSYSTEM_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_POWERED_SUBSYSTEM ) ) {
 		return (PoweredSubsystem *)object;
 	}
 	return NULL;
@@ -242,7 +242,7 @@ PoweredSubsystem::GetObjType
 */
 // FUNCTION: STBC 0x00562290
 int PoweredSubsystem::GetObjType( void ) {
-	return POWEREDSUBSYSTEM_TYPE;
+	return CT_POWERED_SUBSYSTEM;
 }
 
 /*
@@ -497,12 +497,12 @@ void PoweredSubsystem::StateChangedHandler( TGEvent *event ) {
 
 /*
 ================
-PoweredSubsystem::WriteToStream
+PoweredSubsystem::Serialize
 ================
 */
 // FUNCTION: STBC 0x005627b0
-bool PoweredSubsystem::WriteToStream( TGStream *stream ) {
-	if ( !ShipSubsystem::WriteToStream( stream ) ) {
+bool PoweredSubsystem::Serialize( TGStream *stream ) {
+	if ( !ShipSubsystem::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteFloat( powerReceived );
@@ -517,12 +517,12 @@ bool PoweredSubsystem::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-PoweredSubsystem::ReadFromStream
+PoweredSubsystem::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00562830
-bool PoweredSubsystem::ReadFromStream( TGStream *stream ) {
-	if ( !ShipSubsystem::ReadFromStream( stream ) ) {
+bool PoweredSubsystem::UnSerialize( TGStream *stream ) {
+	if ( !ShipSubsystem::UnSerialize( stream ) ) {
 		return false;
 	}
 	powerReceived = stream->ReadFloat();
@@ -537,15 +537,15 @@ bool PoweredSubsystem::ReadFromStream( TGStream *stream ) {
 
 /*
 ================
-PoweredSubsystem::VirtualSlot26
+PoweredSubsystem::WriteNetState
 
 After ShipSubsystem's state, the power percentage wanted, in percent,
 negative while the subsystem is off.
 ================
 */
 // FUNCTION: STBC 0x005628b0
-void PoweredSubsystem::VirtualSlot26( TGStream *stream ) {
-	ShipSubsystem::VirtualSlot26( stream );
+void PoweredSubsystem::WriteNetState( TGStream *stream ) {
+	ShipSubsystem::WriteNetState( stream );
 
 	int power = (int)( powerPercentageWanted * 100.0f );
 	if ( !on ) {
@@ -557,14 +557,14 @@ void PoweredSubsystem::VirtualSlot26( TGStream *stream ) {
 
 /*
 ================
-PoweredSubsystem::VirtualSlot27
+PoweredSubsystem::ReadNetState
 
-Reads what VirtualSlot26 writes.
+Reads what WriteNetState writes.
 ================
 */
 // FUNCTION: STBC 0x00562900
-void PoweredSubsystem::VirtualSlot27( TGStream *stream ) {
-	ShipSubsystem::VirtualSlot27( stream );
+void PoweredSubsystem::ReadNetState( TGStream *stream ) {
+	ShipSubsystem::ReadNetState( stream );
 
 	int power = stream->ReadChar();
 	if ( power <= 0 ) {
@@ -579,17 +579,17 @@ void PoweredSubsystem::VirtualSlot27( TGStream *stream ) {
 
 /*
 ================
-PoweredSubsystem::VirtualSlot28
+PoweredSubsystem::WriteUpdateState
 
 After ShipSubsystem's state, whether the power percentage wanted follows,
 and unless the flag is set, the percentage itself.
 ================
 */
 // FUNCTION: STBC 0x00562960
-void PoweredSubsystem::VirtualSlot28( TGStream *stream, bool flag ) {
-	ShipSubsystem::VirtualSlot28( stream, flag );
+void PoweredSubsystem::WriteUpdateState( TGStream *stream, bool playersShip ) {
+	ShipSubsystem::WriteUpdateState( stream, playersShip );
 
-	if ( !flag ) {
+	if ( !playersShip ) {
 		stream->WriteBool( true );
 		stream->WriteChar( (char)(int)( powerPercentageWanted * 100.0f ) );
 	} else {
@@ -600,16 +600,16 @@ void PoweredSubsystem::VirtualSlot28( TGStream *stream, bool flag ) {
 
 /*
 ================
-PoweredSubsystem::VirtualSlot29
+PoweredSubsystem::ReadUpdateState
 
-Reads what VirtualSlot28 writes; the percentage is taken only when the
+Reads what WriteUpdateState writes; the percentage is taken only when the
 state is newer than the last one taken.
 ================
 */
 // FUNCTION: STBC 0x005629d0
-void PoweredSubsystem::VirtualSlot29( TGStream *stream, float time ) {
-	float lastTime = unknown84;
-	ShipSubsystem::VirtualSlot29( stream, time );
+void PoweredSubsystem::ReadUpdateState( TGStream *stream, float time ) {
+	float lastTime = lastStateTime;
+	ShipSubsystem::ReadUpdateState( stream, time );
 
 	if ( stream->ReadBool() ) {
 		int power = stream->ReadChar();
@@ -630,8 +630,8 @@ last state taken.
 */
 // FUNCTION: STBC 0x00562a40
 bool PoweredSubsystem::VirtualSlot33( float percentage, float time ) {
-	if ( time > unknown84 ) {
-		unknown84 = time;
+	if ( time > lastStateTime ) {
+		lastStateTime = time;
 		SetPowerPercentageWanted( percentage );
 	}
 	return true;

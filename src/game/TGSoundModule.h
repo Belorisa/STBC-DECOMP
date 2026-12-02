@@ -9,7 +9,8 @@
 	tables of the manager and the player and their handler names, and
 	starts the sound manager on the application's window; each frame it
 	updates the CD player and the music; at the end it shuts the sound
-	manager down. The class and its names are invented.
+	manager down. The class name is SWON's (Tesla_pt.exe 0xD60F60,
+	"TGSoundModule::Initialize() called."); the instance's name is invented.
 
 	Evidence: the one instance at 0x99B748 is built by 0x7096C0 (TGModule's
 	constructor with the priority 0x80000000, then the vtable 0x8968B0) and
@@ -34,11 +35,11 @@ public:
 					TGSoundModule( void ) : TGModule( 0x80000000 ) {}
 
 	// TGModule
-	virtual void	VirtualSlot00( void );		// the startup
-	virtual void	VirtualSlot01( void );
-	virtual void	VirtualSlot02( void );		// each frame
-	virtual void	VirtualSlot03( void );
-	virtual void	VirtualSlot05( void );		// the end
+	virtual void	Initialize( void );		// the startup
+	virtual void	Load( void );
+	virtual void	Update( void );		// each frame
+	virtual void	PreUnload( void );
+	virtual void	Terminate( void );		// the end
 
 	// Files the creator of each sound class by its type, and the handler
 	// tables of the classes that handle events.

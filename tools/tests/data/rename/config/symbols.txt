@@ -1,0 +1,1 @@
+?CountShapes@Shape@@SAHXZ 0x00401030  # fixture: a claim naming the method

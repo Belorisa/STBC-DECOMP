@@ -13,6 +13,8 @@ import ghidra.app.util.demangler.microsoft.MicrosoftDemangler;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.listing.Function;
 import ghidra.program.model.symbol.Namespace;
+import ghidra.program.model.symbol.Symbol;
+import ghidra.program.model.symbol.SymbolTable;
 import ghidra.program.model.symbol.SourceType;
 
 import java.io.BufferedReader;
@@ -31,7 +33,7 @@ public class ApplyStbcNames extends GhidraScript {
 		options.setApplySignature(true);
 		options.setApplyCallingConvention(true);
 		options.setDoDisassembly(false);
-		int created = 0, renamed = 0, typed = 0, untyped = 0, failed = 0;
+		int created = 0, renamed = 0, labelled = 0, typed = 0, untyped = 0, failed = 0;
 		try (BufferedReader reader = new BufferedReader(new FileReader(csv))) {
 			String line;
 			while ((line = reader.readLine()) != null && !monitor.isCancelled()) {
@@ -57,9 +59,13 @@ public class ApplyStbcNames extends GhidraScript {
 				if (function == null) {
 					Function containing = getFunctionContaining(address);
 					if (containing != null) {
-						// Ghidra's analysis folded this address into another function; leave that for a human.
-						println("inside " + containing.getName() + " at " + containing.getEntryPoint() + ": " + address + " " + name);
-						failed++;
+						// A second entry point inside another function (the CRT's assembly routines have them:
+						// _NLG_Return2, _rttospop): a label, not a function of its own.
+						String label = (name.isEmpty() ? decorated : name.substring(name.lastIndexOf("::") + 1 > 0 ? name.lastIndexOf("::") + 2 : 0)).replace(' ', '_');
+						if (currentProgram.getSymbolTable().getSymbol(label, address, null) == null) {
+							currentProgram.getSymbolTable().createLabel(address, label, SourceType.USER_DEFINED);
+						}
+						labelled++;
 						continue;
 					}
 					disassemble(address);
@@ -92,7 +98,11 @@ public class ApplyStbcNames extends GhidraScript {
 						function.setParentNamespace(namespace);
 						name = name.substring(scope + 2);
 					}
-					function.setName(name, SourceType.USER_DEFINED);
+					// Ghidra refuses spaces in a symbol name; its own demangler writes `scalar_deleting_destructor'
+					name = name.replace(' ', '_');
+					if (!name.equals(function.getName())) {
+						function.setName(name, SourceType.USER_DEFINED);
+					}
 					renamed++;
 				}
 				catch (Exception e) {
@@ -101,7 +111,7 @@ public class ApplyStbcNames extends GhidraScript {
 				}
 			}
 		}
-		println("created " + created + ", renamed " + renamed + ", signatures applied " + typed +
+		println("created " + created + ", renamed " + renamed + ", labelled " + labelled + ", signatures applied " + typed +
 			" (not applied " + untyped + "), failed " + failed);
 	}
 
@@ -115,6 +125,16 @@ public class ApplyStbcNames extends GhidraScript {
 			// The demangler skips an address that already has a symbol of the demangled name in a namespace (the
 			// project's own name from an earlier run) and reports success without applying anything: give the
 			// function its decorated name first, as a fresh import would have it.
+			// An earlier run can leave a label of a decorated name at the address (this one, or a name the source
+			// has since changed), and setName or the demangler then refuses: remove such labels first. There is no
+			// PDB, so every decorated label at a function's entry is one of ours.
+			SymbolTable symbols = currentProgram.getSymbolTable();
+			Symbol primary = function.getSymbol();
+			for (Symbol other : symbols.getSymbols(address)) {
+				if (!other.equals(primary) && other.getName().startsWith("?")) {
+					other.delete();
+				}
+			}
 			function.setParentNamespace(currentProgram.getGlobalNamespace());
 			function.setName(decorated, SourceType.IMPORTED);
 			if (!demangled.applyUsingContext(monitor)) {

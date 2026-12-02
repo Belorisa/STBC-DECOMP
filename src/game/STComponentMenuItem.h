@@ -28,7 +28,7 @@ class ShipSubsystem;
 class TGObject;
 
 // GetObjType's value for an STComponentMenuItem.
-#define STCOMPONENTMENUITEM_TYPE	0x80F5
+#define CT_ST_COMPONENT_MENU_ITEM	0x80F5
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00536ef0 ??_GSTComponentMenuItem@@UAEPAXI@Z
@@ -46,10 +46,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00536e30 ?GetObjType@STComponentMenuItem@@UAEHXZ
-	virtual int		GetObjType( void ) { return STCOMPONENTMENUITEM_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_COMPONENT_MENU_ITEM; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00536eb0 ?GetClassName@STComponentMenuItem@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STComponentMenuItem"; }
 	// FUNCTION: STBC 0x00536ec0 ?GetSwigTypeName@STComponentMenuItem@@UAEPADXZ
@@ -77,7 +77,7 @@ STComponentMenuItem::IsTypeOf
 */
 // FUNCTION: STBC 0x00536e40
 inline bool STComponentMenuItem::IsTypeOf( int type ) {
-	if ( type == STCOMPONENTMENUITEM_TYPE ) {
+	if ( type == CT_ST_COMPONENT_MENU_ITEM ) {
 		return true;
 	}
 	return STButton::IsTypeOf( type );

@@ -27,26 +27,26 @@
 #include "NiNode.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiSwitchNodeLoadRecord
-
-The record CreateObject hands the stream: NiNode's, under its own vtable.
-The class name is invented.
-
-Evidence: CreateObject (0x7FC850) allocates 0x58 bytes, builds NiNode's
-record and stores the vptr 0x899C84 last.
-================
-*/
-// FUNCTION: STBC 0x7FC9B0 ??_GNiSwitchNodeLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7FC9D0 ??1NiSwitchNodeLoadRecord@@UAE@XZ
-class NiSwitchNodeLoadRecord : public NiNodeLoadRecord {
-};
-
 // FUNCTION: STBC 0x7FCE50 ??_GNiSwitchNode@@UAEPAXI@Z @netimmerse/NiSwitchNode
 // FUNCTION: STBC 0x7FCE70 ??1NiSwitchNode@@UAE@XZ @netimmerse/NiSwitchNode
 class NiSwitchNode : public NiNode {
 public:
+	/*
+	================
+	NiSwitchNode::LinkRecord
+
+	The record CreateFromStream hands the stream: NiNode's, under its own vtable.
+	The class name is DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x7FC850) allocates 0x58 bytes, builds NiNode's
+	record and stores the vptr 0x899C84 last.
+	================
+	*/
+	// FUNCTION: STBC 0x7FC9B0 ??_GLinkRecord@NiSwitchNode@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7FC9D0 ??1LinkRecord@NiSwitchNode@@UAE@XZ
+	class LinkRecord : public NiNode::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x7FCE40 ?GetRTTI@NiSwitchNode@@UBEPBVNiRTTI@@XZ @netimmerse/NiSwitchNode
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -63,10 +63,12 @@ public:
 
 	virtual void			UpdateDownwardPass( float time );
 	virtual void			Display( NiCamera *camera );
-	virtual bool			TestCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
+	virtual bool			TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
 	virtual int				FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
 	virtual bool			FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiPick &pick );
-	virtual void			VirtualSlot35( NiCamera *camera );
+protected:
+	virtual void			OnPreDisplay( NiCamera *camera );
+public:
 
 	// children: each change starts a new revision
 	virtual void			AttachChild( NiAVObject *child, bool firstAvail );
@@ -83,7 +85,7 @@ public:
 	int						GetIndex() const { return index; }
 	// the child at the index, or NULL when the index is out of range
 	// (Gamebryo lineage name). Retail compares the size against the index
-	// unsigned (cmp size, index; jbe: DamageableObject::Unknown593270),
+	// unsigned (cmp size, index; jbe: DamageableObject::AddClonedModel),
 	// where Gamebryo 1.1.2 tests index < int( size ).
 	NiAVObject *			GetActiveChild() const {
 								if ( index >= 0 && children.GetSize() > (unsigned int)index ) {
@@ -96,8 +98,8 @@ public:
 	bool					GetUpdateOnlyActive() const { return ( flags >> UPDATE_ONLY_ACTIVE_POS ) & 1; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

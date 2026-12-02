@@ -27,7 +27,7 @@ class TGEventHandlerObject;
 class TGEventHandlerTable;
 
 // GetObjType's value for an STSaveDialog (the SWIG constant CT_ST_SAVE_DIALOG).
-#define STSAVEDIALOG_TYPE		0x80E9
+#define CT_ST_SAVE_DIALOG		0x80E9
 
 // Sent to the dialog by its Save button (the SWIG constant ET_ST_SAVE_DIALOG_SAVE).
 #define ET_ST_SAVE_DIALOG_SAVE	0x80009D
@@ -47,7 +47,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0052f670 ?GetObjType@STSaveDialog@@UAEHXZ
-	virtual int		GetObjType( void ) { return STSAVEDIALOG_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_SAVE_DIALOG; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x0052f6e0 ?GetClassName@STSaveDialog@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STSaveDialog"; }
@@ -89,7 +89,7 @@ STSaveDialog::IsTypeOf
 */
 // FUNCTION: STBC 0x0052f680 ?IsTypeOf@STSaveDialog@@UAE_NH@Z
 inline bool STSaveDialog::IsTypeOf( int type ) {
-	if ( type == STSAVEDIALOG_TYPE ) {
+	if ( type == CT_ST_SAVE_DIALOG ) {
 		return true;
 	}
 	return STFileDialog::IsTypeOf( type );

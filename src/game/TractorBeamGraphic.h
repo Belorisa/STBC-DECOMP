@@ -72,13 +72,13 @@ The beam's tube, its texture scrolled with time.
 class TractorBeamShape : public NiTriShape {
 public:
 							TractorBeamShape( const NiColorA &color0, const NiColorA &color1, const NiColorA &color2, const NiColorA &color3,
-											  int numSides_, float radius, float unknown6, float unknown7, float unknown8, float unknown9,
-											  float unknown10, float unknown11, float unknown12, float unknown13, float textureSpeed_,
+											  int numSides_, float radius, float taperRadius, float coreScale, float taperRatio_, float taperMinLength_,
+											  float taperMaxLength_, float endRadius_, float lengthTextureTilePerUnit_, float perimeterTile_, float textureSpeed_,
 											  char *textureName );
 	virtual					~TractorBeamShape();
 
 	// rebuilds the tube for the camera before the base's pass
-	virtual void			VirtualSlot35( NiCamera *camera );
+	virtual void			OnPreDisplay( NiCamera *camera );
 
 	// points the beam along direction, length long
 	void					SetDirection( const NiPoint3 &direction_, float length_ );
@@ -86,17 +86,20 @@ public:
 	void					SetTextureTime( float time );
 
 protected:
-	bool					unknownE4;			// 0xE4 true at first
-	float					unknownE8;			// 0xE8 0.7 at first
-	float					unknownEC;			// 0xEC 1.0 at first
-	float					unknownF0;			// 0xF0
-	float					unknownF4;			// 0xF4 the constructor's sixth argument: the radius
-	float					unknownF8;			// 0xF8
-	float					unknownFC;			// 0xFC
-	float					unknown100;			// 0x100
-	float					unknown104;			// 0x104
-	float					unknown108;			// 0x108
-	float					unknown10C;			// 0x10C
+	// The names from 0xE4 to 0x10C are invented: those PhaserBeam's members
+	// of the same use have (the phaser property's names) where there is one,
+	// else after what OnPreDisplay and SetDirection do with them.
+	bool					fadePerVertex;		// 0xE4 true at first: OnPreDisplay fades each vertex by its own view angle, not the beam's
+	float					sideOnAlpha;		// 0xE8 0.7 at first: the alpha factor seen side on
+	float					endOnAlpha;			// 0xEC 1.0 at first: the alpha factor seen end on
+	float					unknownF0;			// 0xF0 never set or read
+	float					mainRadius;			// 0xF4 the constructor's sixth argument: the radius
+	float					endRadius;			// 0xF8 the far end's radius, and the length it closes to a point over
+	float					taperMinLength;		// 0xFC the shortest the near end's flare is
+	float					taperRatio;			// 0x100 the near end's flare as a part of half the length
+	float					taperMaxLength;		// 0x104 the longest the near end's flare is
+	float					lengthTextureTilePerUnit;	// 0x108 texture lengths per unit of beam length
+	float					perimeterTile;		// 0x10C texture widths around the tube
 	float					textureSpeed;		// 0x110 texture lengths a second
 	int						numSides;			// 0x114
 	float *					sideAlphas;			// 0x118 owned: each vertex's alpha, the sine of its side's angle, less on the last two rings
@@ -122,7 +125,7 @@ class TractorBeamGlow : public NiBillboardNode {
 public:
 							TractorBeamGlow( SetClass *set_, ShipClass *ship_, const NiColorA &innerColor, const NiColorA &outerColor );
 
-	virtual void			VirtualSlot35( NiCamera *camera );
+	virtual void			OnPreDisplay( NiCamera *camera );
 
 	void					SetSet( SetClass *set_ ) { set = set_; }
 	void					SetUnknown12C( float value ) { unknown12C = value; }

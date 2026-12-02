@@ -62,10 +62,10 @@ struct BuilderAIBlock {
 // FUNCTION: STBC 0x00477b40 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00477b50 _$E90
-// FUNCTION: STBC 0x00477b60 _$E89
-// FUNCTION: STBC 0x00477b70 _$E250
-// FUNCTION: STBC 0x00477b80 _$E249
+// FUNCTION: STBC 0x00477b50 _$E97
+// FUNCTION: STBC 0x00477b60 _$E96
+// FUNCTION: STBC 0x00477b70 _$E152
+// FUNCTION: STBC 0x00477b80 _$E151
 // FUNCTION: STBC 0x00477b90 _$E101
 // FUNCTION: STBC 0x00477ba0 _$E100
 // FUNCTION: STBC 0x00477bb0 _$E105
@@ -74,44 +74,44 @@ struct BuilderAIBlock {
 // FUNCTION: STBC 0x00477be0 _$E108
 // FUNCTION: STBC 0x00477bf0 _$E113
 // FUNCTION: STBC 0x00477c00 _$E112
-// FUNCTION: STBC 0x00477c10 _$E230
-// FUNCTION: STBC 0x00477c20 _$E229
-// FUNCTION: STBC 0x00477c30 _$E172
-// FUNCTION: STBC 0x00477c40 _$E171
-// FUNCTION: STBC 0x00477c50 _$E185
-// FUNCTION: STBC 0x00477c60 _$E184
-// FUNCTION: STBC 0x00477c70 _$E235
-// FUNCTION: STBC 0x00477c80 _$E234
+// FUNCTION: STBC 0x00477c10 _$E128
+// FUNCTION: STBC 0x00477c20 _$E127
+// FUNCTION: STBC 0x00477c30 _$E159
+// FUNCTION: STBC 0x00477c40 _$E158
+// FUNCTION: STBC 0x00477c50 _$E172
+// FUNCTION: STBC 0x00477c60 _$E171
+// FUNCTION: STBC 0x00477c70 _$E133
+// FUNCTION: STBC 0x00477c80 _$E132
 // FUNCTION: STBC 0x00477d40 _$E255
 // FUNCTION: STBC 0x00477d50 _$E254
-// FUNCTION: STBC 0x00477d60 _$E239
-// FUNCTION: STBC 0x00477d70 _$E238
+// FUNCTION: STBC 0x00477d60 _$E137
+// FUNCTION: STBC 0x00477d70 _$E136
 // FUNCTION: STBC 0x00477d80 _$E259
 // FUNCTION: STBC 0x00477d90 _$E258
 // FUNCTION: STBC 0x00477da0 _$E266
 // FUNCTION: STBC 0x00477db0 _$E265
-// FUNCTION: STBC 0x00477dc0 _$E299
-// FUNCTION: STBC 0x00477dd0 _$E298
-// FUNCTION: STBC 0x00477de0 _$E303
-// FUNCTION: STBC 0x00477df0 _$E302
-// FUNCTION: STBC 0x00477e00 _$E130
-// FUNCTION: STBC 0x00477e10 _$E129
+// FUNCTION: STBC 0x00477dc0 _$E296
+// FUNCTION: STBC 0x00477dd0 _$E295
+// FUNCTION: STBC 0x00477de0 _$E300
+// FUNCTION: STBC 0x00477df0 _$E299
+// FUNCTION: STBC 0x00477e00 _$E177
+// FUNCTION: STBC 0x00477e10 _$E176
 // FUNCTION: STBC 0x00477e20 _$E285
 // FUNCTION: STBC 0x00477e30 _$E284
-// FUNCTION: STBC 0x00477ed0 _$E292
-// FUNCTION: STBC 0x00477ee0 _$E291
-// FUNCTION: STBC 0x00477ef0 _$E315
-// FUNCTION: STBC 0x00477f00 _$E314
+// FUNCTION: STBC 0x00477ed0 _$E289
+// FUNCTION: STBC 0x00477ee0 _$E288
+// FUNCTION: STBC 0x00477ef0 _$E312
+// FUNCTION: STBC 0x00477f00 _$E311
 // FUNCTION: STBC 0x00477f20 _$E319
 // FUNCTION: STBC 0x00477f30 _$E318
 // FUNCTION: STBC 0x00478060 _$E359
 // FUNCTION: STBC 0x00478070 _$E358
 // FUNCTION: STBC 0x00478140 _$E365
 // FUNCTION: STBC 0x00478150 _$E364
-// FUNCTION: STBC 0x00478160 _$E307
-// FUNCTION: STBC 0x00478170 _$E306
-// FUNCTION: STBC 0x00478180 _$E311
-// FUNCTION: STBC 0x00478190 _$E310
+// FUNCTION: STBC 0x00478160 _$E304
+// FUNCTION: STBC 0x00478170 _$E303
+// FUNCTION: STBC 0x00478180 _$E308
+// FUNCTION: STBC 0x00478190 _$E307
 // FUNCTION: STBC 0x004781a0 _$E323
 // FUNCTION: STBC 0x004781b0 _$E322
 // FUNCTION: STBC 0x004781c0 _$E327
@@ -128,12 +128,12 @@ struct BuilderAIBlock {
 // FUNCTION: STBC 0x00478310 _$E346
 // FUNCTION: STBC 0x00478320 _$E351
 // FUNCTION: STBC 0x00478330 _$E350
-// FUNCTION: STBC 0x00478340 _$E135
-// FUNCTION: STBC 0x00478350 _$E134
+// FUNCTION: STBC 0x00478340 _$E182
+// FUNCTION: STBC 0x00478350 _$E181
 // FUNCTION: STBC 0x00478360 _$E355
 // FUNCTION: STBC 0x00478370 _$E354
-// FUNCTION: STBC 0x00478380 _$E140
-// FUNCTION: STBC 0x00478390 _$E139
+// FUNCTION: STBC 0x00478380 _$E187
+// FUNCTION: STBC 0x00478390 _$E186
 // FUNCTION: STBC 0x004783a0 _$E369
 // FUNCTION: STBC 0x004783b0 _$E368
 // FUNCTION: STBC 0x004783c0 _$E373
@@ -142,42 +142,42 @@ struct BuilderAIBlock {
 // FUNCTION: STBC 0x004783f0 _$E376
 // FUNCTION: STBC 0x00478400 _$E381
 // FUNCTION: STBC 0x00478410 _$E380
-// FUNCTION: STBC 0x00478420 _$E149
-// FUNCTION: STBC 0x00478430 _$E148
+// FUNCTION: STBC 0x00478420 _$E192
+// FUNCTION: STBC 0x00478430 _$E191
 // FUNCTION: STBC 0x00478440 _$E385
 // FUNCTION: STBC 0x00478450 _$E384
 // FUNCTION: STBC 0x00478460 _$E389
 // FUNCTION: STBC 0x00478470 _$E388
 // FUNCTION: STBC 0x00478580 _$E393
 // FUNCTION: STBC 0x00478590 _$E392
-// FUNCTION: STBC 0x004785a0 _$E155
-// FUNCTION: STBC 0x004785b0 _$E154
-// FUNCTION: STBC 0x004785c0 _$E160
-// FUNCTION: STBC 0x004785d0 _$E159
-// FUNCTION: STBC 0x004785e0 _$E190
-// FUNCTION: STBC 0x004785f0 _$E189
+// FUNCTION: STBC 0x004785a0 _$E198
+// FUNCTION: STBC 0x004785b0 _$E197
+// FUNCTION: STBC 0x004785c0 _$E203
+// FUNCTION: STBC 0x004785d0 _$E202
+// FUNCTION: STBC 0x004785e0 _$E213
+// FUNCTION: STBC 0x004785f0 _$E212
 // FUNCTION: STBC 0x004786b0 _$E397
 // FUNCTION: STBC 0x004786c0 _$E396
-// FUNCTION: STBC 0x004786d0 _$E195
-// FUNCTION: STBC 0x004786e0 _$E194
+// FUNCTION: STBC 0x004786d0 _$E218
+// FUNCTION: STBC 0x004786e0 _$E217
 // FUNCTION: STBC 0x004786f0 _$E401
 // FUNCTION: STBC 0x00478700 _$E400
 // FUNCTION: STBC 0x00478710 _$E405
 // FUNCTION: STBC 0x00478720 _$E404
-// FUNCTION: STBC 0x00478730 _$E200
-// FUNCTION: STBC 0x00478740 _$E199
+// FUNCTION: STBC 0x00478730 _$E223
+// FUNCTION: STBC 0x00478740 _$E222
 // FUNCTION: STBC 0x00478750 _$E409
 // FUNCTION: STBC 0x00478760 _$E408
-// FUNCTION: STBC 0x00478770 _$E165
-// FUNCTION: STBC 0x00478780 _$E164
+// FUNCTION: STBC 0x00478770 _$E208
+// FUNCTION: STBC 0x00478780 _$E207
 // FUNCTION: STBC 0x00478790 _$E413
 // FUNCTION: STBC 0x004787a0 _$E412
 // FUNCTION: STBC 0x004787b0 _$E417
 // FUNCTION: STBC 0x004787c0 _$E416
-// FUNCTION: STBC 0x004787d0 _$E205
-// FUNCTION: STBC 0x004787e0 _$E204
-// FUNCTION: STBC 0x004787f0 _$E210
-// FUNCTION: STBC 0x00478800 _$E209
+// FUNCTION: STBC 0x004787d0 _$E228
+// FUNCTION: STBC 0x004787e0 _$E227
+// FUNCTION: STBC 0x004787f0 _$E233
+// FUNCTION: STBC 0x00478800 _$E232
 // FUNCTION: STBC 0x00478810 _$E421
 // FUNCTION: STBC 0x00478820 _$E420
 // FUNCTION: STBC 0x00478830 _$E425
@@ -194,14 +194,14 @@ struct BuilderAIBlock {
 // FUNCTION: STBC 0x004788e0 _$E444
 // FUNCTION: STBC 0x004788f0 _$E449
 // FUNCTION: STBC 0x00478900 _$E448
-// FUNCTION: STBC 0x00478910 _$E215
-// FUNCTION: STBC 0x00478920 _$E214
+// FUNCTION: STBC 0x00478910 _$E238
+// FUNCTION: STBC 0x00478920 _$E237
 // FUNCTION: STBC 0x00478930 _$E453
 // FUNCTION: STBC 0x00478940 _$E452
-// FUNCTION: STBC 0x00478950 _$E220
-// FUNCTION: STBC 0x00478960 _$E219
-// FUNCTION: STBC 0x00478970 _$E225
-// FUNCTION: STBC 0x00478980 _$E224
+// FUNCTION: STBC 0x00478950 _$E243
+// FUNCTION: STBC 0x00478960 _$E242
+// FUNCTION: STBC 0x00478970 _$E248
+// FUNCTION: STBC 0x00478980 _$E247
 // FUNCTION: STBC 0x00478990 _$E457
 // FUNCTION: STBC 0x004789a0 _$E456
 // FUNCTION: STBC 0x004789b0 _$E462
@@ -226,12 +226,12 @@ BuilderAI::BuilderAI( PhysicsObjectClass *object, char *name_, char *moduleName_
 
 /*
 ================
-BuilderAI::VirtualSlot15
+BuilderAI::CreatePythonInstance
 ================
 */
 // FUNCTION: STBC 0x00476100
-PyObject *BuilderAI::VirtualSlot15( void ) {
-	return PyEmbed::Unknown6F9920( this, "BuilderAI" );
+PyObject *BuilderAI::CreatePythonInstance( void ) {
+	return PyEmbed::NewShadowInstance( this, "BuilderAI" );
 }
 
 /*
@@ -246,15 +246,15 @@ int BuilderAI::GetAIType( void ) {
 
 /*
 ================
-BuilderAI::VirtualSlot20
+BuilderAI::IsAIType
 ================
 */
 // FUNCTION: STBC 0x00476120
-bool BuilderAI::VirtualSlot20( int type ) {
+bool BuilderAI::IsAIType( int type ) {
 	if ( type == AI_TYPE_BUILDER ) {
 		return true;
 	}
-	return PreprocessingAI::VirtualSlot20( type );
+	return PreprocessingAI::IsAIType( type );
 }
 
 /*
@@ -446,7 +446,7 @@ ArtificialIntelligence *BuilderAI::BuildBlock( char *blockName ) {
 		if ( !blocks.GetAt( block->dependencies.GetNext( pos ), dependency ) || dependency->ai == NULL ) {
 			return NULL;
 		}
-		PyTuple_SetItem( arguments, index++, dependency->ai->VirtualSlot15() );
+		PyTuple_SetItem( arguments, index++, dependency->ai->CreatePythonInstance() );
 	}
 
 	pos = block->objectNames.GetHeadPos();
@@ -469,7 +469,7 @@ ArtificialIntelligence *BuilderAI::BuildBlock( char *blockName ) {
 		return NULL;
 	}
 	Py_DECREF( function );
-	PyEmbed::Unknown6F98E0( result, (void **)&block->ai, "ArtificialIntelligence" );
+	PyEmbed::GetTypedObjectPointer( result, (void **)&block->ai, "ArtificialIntelligence" );
 	Py_DECREF( result );
 	if ( block->ai != NULL ) {
 		block->ai = block->ai->VirtualSlot13();
@@ -479,20 +479,20 @@ ArtificialIntelligence *BuilderAI::BuildBlock( char *blockName ) {
 
 /*
 ================
-BuilderAI::WriteToStream
+BuilderAI::Serialize
 ================
 */
 // FUNCTION: STBC 0x00476f30
-bool BuilderAI::WriteToStream( TGStream *stream ) {
-	if ( !PreprocessingAI::WriteToStream( stream ) ) {
+bool BuilderAI::Serialize( TGStream *stream ) {
+	if ( !PreprocessingAI::Serialize( stream ) ) {
 		return false;
 	}
 
-	stream->VirtualSlot11( moduleName );
+	stream->WriteAllocatedString( moduleName );
 	stream->WriteInt( pendingBlocks.GetSize() );
 	NiTListIterator pos = pendingBlocks.GetHeadPos();
 	while ( pos != NULL ) {
-		stream->VirtualSlot11( pendingBlocks.GetNext( pos ) );
+		stream->WriteAllocatedString( pendingBlocks.GetNext( pos ) );
 	}
 
 	stream->WriteInt( blocks.GetCount() );
@@ -501,11 +501,11 @@ bool BuilderAI::WriteToStream( TGStream *stream ) {
 		const char *blockName;
 		BuilderAIBlock *block;
 		blocks.GetNext( blockPos, blockName, block );
-		stream->VirtualSlot11( (char *)blockName );
-		stream->VirtualSlot11( block->function );
+		stream->WriteAllocatedString( (char *)blockName );
+		stream->WriteAllocatedString( block->function );
 		if ( block->ai != NULL ) {
 			stream->WriteBool( true );
-			if ( !block->ai->WriteToStream( stream ) ) {
+			if ( !block->ai->Serialize( stream ) ) {
 				return false;
 			}
 		} else {
@@ -514,12 +514,12 @@ bool BuilderAI::WriteToStream( TGStream *stream ) {
 		stream->WriteInt( block->dependencies.GetSize() );
 		pos = block->dependencies.GetHeadPos();
 		while ( pos != NULL ) {
-			stream->VirtualSlot11( block->dependencies.GetNext( pos ) );
+			stream->WriteAllocatedString( block->dependencies.GetNext( pos ) );
 		}
 		stream->WriteInt( block->objectNames.GetSize() );
 		pos = block->objectNames.GetHeadPos();
 		while ( pos != NULL ) {
-			stream->VirtualSlot11( block->objectNames.GetNext( pos ) );
+			stream->WriteAllocatedString( block->objectNames.GetNext( pos ) );
 		}
 	}
 
@@ -529,7 +529,7 @@ bool BuilderAI::WriteToStream( TGStream *stream ) {
 		const char *name;
 		PyObject *object;
 		dependencyObjects.GetNext( objectPos, name, object );
-		stream->VirtualSlot11( (char *)name );
+		stream->WriteAllocatedString( (char *)name );
 		if ( !PyEmbed::SerializePython( object, stream, 0 ) ) {
 			return false;
 		}
@@ -541,7 +541,7 @@ bool BuilderAI::WriteToStream( TGStream *stream ) {
 ================
 BuilderAI::BuilderAI
 
-Reads what WriteToStream wrote, after the type; ok is cleared on a
+Reads what Serialize wrote, after the type; ok is cleared on a
 failure.
 ================
 */
@@ -551,17 +551,17 @@ BuilderAI::BuilderAI( TGStream *stream, bool *ok ) : PreprocessingAI( stream, ok
 		return;
 	}
 
-	moduleName = stream->VirtualSlot10( -1 );
+	moduleName = stream->ReadAllocatedString( -1 );
 	int numPending = stream->ReadInt();
 	while ( --numPending >= 0 ) {
-		pendingBlocks.AddTail( stream->VirtualSlot10( -1 ) );
+		pendingBlocks.AddTail( stream->ReadAllocatedString( -1 ) );
 	}
 
 	int numBlocks = stream->ReadInt();
 	while ( --numBlocks >= 0 ) {
 		BuilderAIBlock *block = new BuilderAIBlock;
-		char *blockName = stream->VirtualSlot10( -1 );
-		block->function = stream->VirtualSlot10( -1 );
+		char *blockName = stream->ReadAllocatedString( -1 );
+		block->function = stream->ReadAllocatedString( -1 );
 		if ( stream->ReadBool() ) {
 			block->ai = CreateFromStream( stream );
 			if ( block->ai == NULL ) {
@@ -573,11 +573,11 @@ BuilderAI::BuilderAI( TGStream *stream, bool *ok ) : PreprocessingAI( stream, ok
 		}
 		int numDependencies = stream->ReadInt();
 		while ( --numDependencies >= 0 ) {
-			block->dependencies.AddTail( stream->VirtualSlot10( -1 ) );
+			block->dependencies.AddTail( stream->ReadAllocatedString( -1 ) );
 		}
 		int numObjectNames = stream->ReadInt();
 		while ( --numObjectNames >= 0 ) {
-			block->objectNames.AddTail( stream->VirtualSlot10( -1 ) );
+			block->objectNames.AddTail( stream->ReadAllocatedString( -1 ) );
 		}
 		blocks.SetAt( blockName, block );
 		delete [] blockName;
@@ -585,7 +585,7 @@ BuilderAI::BuilderAI( TGStream *stream, bool *ok ) : PreprocessingAI( stream, ok
 
 	int numObjects = stream->ReadInt();
 	while ( --numObjects >= 0 && *ok ) {
-		char *name = stream->VirtualSlot10( -1 );
+		char *name = stream->ReadAllocatedString( -1 );
 		PyObject *object = PyEmbed::UnserializePython( stream, 0 );
 		if ( object == NULL ) {
 			*ok = false;
@@ -697,7 +697,7 @@ PyObject *BuilderAI_AddDependencyObject( PyObject *self, PyObject *args ) {
 		return NULL;
 	}
 	BuilderAI *ai = NULL;
-	PyEmbed::Unknown6F98E0( aiInstance, (void **)&ai, "BuilderAI" );
+	PyEmbed::GetTypedObjectPointer( aiInstance, (void **)&ai, "BuilderAI" );
 	if ( ai == NULL ) {
 		return NULL;
 	}

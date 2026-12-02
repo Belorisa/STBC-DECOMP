@@ -659,7 +659,7 @@ void NiMatrix3::EigenSolveSymmetric( float eigenvalue[3], NiPoint3 eigenvector[3
 	mat.Tridiagonal( eigenvalue, subd );
 	mat.QLAlgorithm( eigenvalue, subd );
 
-	for ( unsigned int i = 0; i < 3; i++ ) {
+	for ( int i = 0; i < 3; i++ ) {
 		eigenvector[i].x = mat.entry[0][i];
 		eigenvector[i].y = mat.entry[1][i];
 		eigenvector[i].z = mat.entry[2][i];

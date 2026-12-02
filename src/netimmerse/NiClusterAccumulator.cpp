@@ -6,40 +6,40 @@
 #include "NiCamera.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007eba10 _$E30
-// FUNCTION: STBC 0x007eba20 _$E34
+// FUNCTION: STBC 0x007eba10 _$E37
+// FUNCTION: STBC 0x007eba20 _$E41
 // FUNCTION: STBC 0x007eba50 _$E45
 // FUNCTION: STBC 0x007eba60 _$E49
 // FUNCTION: STBC 0x007eba70 _$E53
 // FUNCTION: STBC 0x007eba80 _$E57
-// FUNCTION: STBC 0x007eba90 _$E181
-// FUNCTION: STBC 0x007ebaa0 _$E123
-// FUNCTION: STBC 0x007ebab0 _$E136
-// FUNCTION: STBC 0x007ebac0 _$E186
+// FUNCTION: STBC 0x007eba90 _$E79
+// FUNCTION: STBC 0x007ebaa0 _$E86
+// FUNCTION: STBC 0x007ebab0 _$E99
+// FUNCTION: STBC 0x007ebac0 _$E104
 // FUNCTION: STBC 0x007ebad0 _$E191
 // FUNCTION: STBC 0x007ebae0 _$E195
 // FUNCTION: STBC 0x007ebaf0 _$E199
 // FUNCTION: STBC 0x007ebb00 _$E206
-// FUNCTION: STBC 0x007ebb40 _$E231
+// FUNCTION: STBC 0x007ebb40 _$E228
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007eba30 _$E244
+// FUNCTION: STBC 0x007eba30 _$E241
 // FUNCTION: STBC 0x007eb9b0 _$E17
 // FUNCTION: STBC 0x007eb9d0 _$E15
 // FUNCTION: STBC 0x007eb9e0 _$E23
 // FUNCTION: STBC 0x007eba00 _$E21
 
-// FUNCTION: STBC 0x007eb2b0 _$E237
-// FUNCTION: STBC 0x007eb2d0 _$E234
+// FUNCTION: STBC 0x007eb2b0 _$E234
+// FUNCTION: STBC 0x007eb2d0 _$E231
 // DATA: STBC 0x9A1960 ?rtti@NiClusterAccumulator@@2VNiRTTI@@B
 const NiRTTI NiClusterAccumulator::rtti( "NiClusterAccumulator", &NiAccumulator::rtti );
 
 /*
 ================
-NiClusterAccumulator::Register
+NiClusterAccumulator::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7EB2F0 ?Register@NiClusterAccumulator@@SAHXZ
+// FUNCTION: STBC 0x7EB2F0 ?RegisterLoader@NiClusterAccumulator@@SAHXZ
 NiImplementRegister( NiClusterAccumulator )
 
 /*
@@ -49,8 +49,8 @@ NiClusterAccumulator::NiClusterAccumulator
 */
 // FUNCTION: STBC 0x7EB440
 NiClusterAccumulator::NiClusterAccumulator() : sorter( 0 ) {
-	objects = new NiTList<NiSortedObject *>( 2 );
-	assert( objects );
+	items = new NiTList<NiDrawableItem *>( 2 );
+	assert( items );
 }
 
 /*
@@ -62,10 +62,10 @@ Deletes the objects still in the list, then the list.
 */
 // FUNCTION: STBC 0x7EB4D0
 NiClusterAccumulator::~NiClusterAccumulator() {
-	while ( objects->GetSize() ) {
-		delete objects->RemoveHead();
+	while ( items->GetSize() ) {
+		delete items->RemoveHead();
 	}
-	delete objects;
+	delete items;
 }
 
 /*
@@ -98,17 +98,17 @@ void NiClusterAccumulator::FinishAccumulating() {
 		return;
 	}
 
-	sorter.Sort( objects );
-	sorter.StartIteration();
-	NiSortedObject *object = sorter.GetNext();
+	sorter.SortNewList( items );
+	sorter.BrowseSortedDrawables();
+	NiDrawableItem *object = sorter.GetNextDrawable();
 	while ( object ) {
-		camera->Unknown7E8B90( object );
-		object = sorter.GetNext();
+		camera->DrawDrawable( object );
+		object = sorter.GetNextDrawable();
 	}
-	sorter.RemoveAllEntries();
+	sorter.FinishedWithList();
 
-	while ( objects->GetSize() ) {
-		delete objects->RemoveHead();
+	while ( items->GetSize() ) {
+		delete items->RemoveHead();
 	}
 	sorter.SetCamera( 0 );
 	NiAccumulator::FinishAccumulating();
@@ -122,9 +122,9 @@ NiClusterAccumulator::RegisterObject
 // FUNCTION: STBC 0x7EB710
 bool NiClusterAccumulator::RegisterObject( NiAVObject *geometry ) {
 	assert( camera );
-	NiSortedObject *object = camera->Unknown7E8B10( geometry );
+	NiDrawableItem *object = camera->CreateDrawable( geometry );
 	assert( object );
-	objects->AddTail( object );
+	items->AddTail( object );
 	return true;
 }
 
@@ -152,15 +152,15 @@ void NiClusterAccumulator::CopyMembers( NiClusterAccumulator *dest ) {
 
 /*
 ================
-NiClusterAccumulator::CreateObject
+NiClusterAccumulator::CreateFromStream
 
 Creates the accumulator and loads it.
 ================
 */
 // FUNCTION: STBC 0x7EB850
-void NiClusterAccumulator::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiClusterAccumulator::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiClusterAccumulator *accumulator = new NiClusterAccumulator;
-	stream.SetLoadRecord( new NiClusterAccumulatorLoadRecord );
+	stream.SetLoadRecord( new NiClusterAccumulator::LinkRecord );
 	accumulator->LoadBinary( stream );
 	object = accumulator;
 }

@@ -25,7 +25,7 @@
 class TGMessage;
 
 // GetObjType's value for a TGMessageEvent.
-#define TGMESSAGEEVENT_TYPE		0x865
+#define CT_MESSAGE_EVENT		0x865
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x006b3680 ??_GTGMessageEvent@@UAEPAXI@Z @game/TGNetworkModule
@@ -39,7 +39,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006b3610 ?GetObjType@TGMessageEvent@@UAEHXZ @game/TGNetworkModule
-	virtual int		GetObjType( void ) { return TGMESSAGEEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_MESSAGE_EVENT; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x006b3650 ?GetClassName@TGMessageEvent@@UAEPADXZ @game/TGNetworkModule
 	virtual char *	GetClassName( void ) { return "TGMessageEvent"; }
@@ -67,7 +67,7 @@ TGMessageEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x006b3620 ?IsTypeOf@TGMessageEvent@@UAE_NH@Z @game/TGNetworkModule
 inline bool TGMessageEvent::IsTypeOf( int type ) {
-	if ( type == TGMESSAGEEVENT_TYPE ) {
+	if ( type == CT_MESSAGE_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );

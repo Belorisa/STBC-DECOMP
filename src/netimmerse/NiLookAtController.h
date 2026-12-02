@@ -22,26 +22,26 @@
 #include "NiAVObject.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiLookAtControllerLoadRecord
-
-The record CreateObject hands the stream: NiTimeController's link IDs and
-the looked-at object's, under a vtable of its own (0x898600). The class
-name is invented.
-================
-*/
-// FUNCTION: STBC 0x007a8220 ??_GNiLookAtControllerLoadRecord@@UAEPAXI@Z @netimmerse/NiLookAtController
-class NiLookAtControllerLoadRecord : public NiTimeControllerLoadRecord {
-public:
-							NiLookAtControllerLoadRecord() { lookAtLinkID = 0; }
-
-	unsigned int			lookAtLinkID;
-};
-
 // FUNCTION: STBC 0x007a8200 ??_GNiLookAtController@@UAEPAXI@Z @netimmerse/NiLookAtController
 class NiLookAtController : public NiTimeController {
 public:
+	/*
+	================
+	NiLookAtController::LinkRecord
+
+	The record CreateFromStream hands the stream: NiTimeController's link IDs and
+	the looked-at object's, under a vtable of its own (0x898600). The class
+	name is DamageTool.exe's convention (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x007a8220 ??_GLinkRecord@NiLookAtController@@UAEPAXI@Z @netimmerse/NiLookAtController
+	class LinkRecord : public NiTimeController::LinkRecord {
+	public:
+								LinkRecord() { lookAtLinkID = 0; }
+
+		unsigned int			lookAtLinkID;
+	};
+
 	// FUNCTION: STBC 0x7A81F0 ?GetRTTI@NiLookAtController@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -97,11 +97,11 @@ public:
 	NiAVObject *			GetLookAt() const { return lookAt; }
 
 	// the first NiLookAtController of the target's list (name invented)
-	static NiLookAtController *	FindController( NiObjectNET *target );
+	static NiLookAtController *	GetController( NiObjectNET *target );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

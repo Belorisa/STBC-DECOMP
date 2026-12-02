@@ -28,6 +28,16 @@
 // FUNCTION: STBC 0x006810e0 _$E37
 // FUNCTION: STBC 0x006810f0 _$E36
 
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x00681050 _$E83
+// FUNCTION: STBC 0x00681070 _$E82
+
+// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
+// FUNCTION: STBC 0x00681100 _$E72
+// FUNCTION: STBC 0x00681110 _$E71
+// FUNCTION: STBC 0x00681120 _$E76
+// FUNCTION: STBC 0x00681130 _$E75
+
 /*
 ================
 EnergyWeaponProperty::Cast
@@ -37,7 +47,7 @@ The property as a EnergyWeaponProperty; NULL when it is none.
 */
 // FUNCTION: STBC 0x00681150 ?Cast@EnergyWeaponProperty@@SAPAV1@PAVTGModelProperty@@@Z
 EnergyWeaponProperty *EnergyWeaponProperty::Cast( TGModelProperty *property ) {
-	if ( property != NULL && property->IsTypeOf( ENERGYWEAPONPROPERTY_TYPE ) ) {
+	if ( property != NULL && property->IsTypeOf( CT_ENERGY_WEAPON_PROPERTY ) ) {
 		return (EnergyWeaponProperty *)property;
 	}
 	return NULL;
@@ -86,13 +96,13 @@ name without its spaces, then the lines of WriteInit.
 */
 // FUNCTION: STBC 0x006812c0
 void EnergyWeaponProperty::WriteScript( TGStream *stream ) {
-	char *propertyName = name.Unknown6F56F0();
+	char *propertyName = name.GetCString();
 	TGString variable( propertyName );
 	int space;
 	while ( ( space = variable.FindC( " " ) ) != -1 ) {
-		variable.Unknown6F55C0( space, 1 );
+		variable.Remove( space, 1 );
 	}
-	char *variableName = variable.Unknown6F56F0();
+	char *variableName = variable.GetCString();
 
 	stream->WriteCLine( variableName );
 	stream->WriteCLine( " = App.EnergyWeaponProperty_Create(" );
@@ -200,12 +210,12 @@ void EnergyWeaponProperty::WriteInit( TGStream *stream, char *variableName ) {
 
 /*
 ================
-EnergyWeaponProperty::WriteToStream
+EnergyWeaponProperty::Serialize
 ================
 */
 // FUNCTION: STBC 0x006816c0
-bool EnergyWeaponProperty::WriteToStream( TGStream *stream ) {
-	if ( !WeaponProperty::WriteToStream( stream ) ) {
+bool EnergyWeaponProperty::Serialize( TGStream *stream ) {
+	if ( !WeaponProperty::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteFloat( maxCharge );
@@ -214,7 +224,7 @@ bool EnergyWeaponProperty::WriteToStream( TGStream *stream ) {
 	stream->WriteFloat( minFiringCharge );
 	stream->WriteFloat( maxDamage );
 	stream->WriteFloat( maxDamageDistance );
-	stream->VirtualSlot11( fireSound );
+	stream->WriteAllocatedString( fireSound );
 	stream->WriteInt( indicatorIconNum );
 	stream->WriteFloat( indicatorIconPositionX );
 	stream->WriteFloat( indicatorIconPositionY );
@@ -223,12 +233,12 @@ bool EnergyWeaponProperty::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-EnergyWeaponProperty::ReadFromStream
+EnergyWeaponProperty::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00681760
-bool EnergyWeaponProperty::ReadFromStream( TGStream *stream ) {
-	if ( !WeaponProperty::ReadFromStream( stream ) ) {
+bool EnergyWeaponProperty::UnSerialize( TGStream *stream ) {
+	if ( !WeaponProperty::UnSerialize( stream ) ) {
 		return false;
 	}
 	maxCharge = stream->ReadFloat();
@@ -237,7 +247,7 @@ bool EnergyWeaponProperty::ReadFromStream( TGStream *stream ) {
 	minFiringCharge = stream->ReadFloat();
 	maxDamage = stream->ReadFloat();
 	maxDamageDistance = stream->ReadFloat();
-	fireSound = stream->VirtualSlot10( -1 );
+	fireSound = stream->ReadAllocatedString( -1 );
 	indicatorIconNum = stream->ReadInt();
 	indicatorIconPositionX = stream->ReadFloat();
 	indicatorIconPositionY = stream->ReadFloat();

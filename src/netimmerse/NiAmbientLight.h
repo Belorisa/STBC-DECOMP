@@ -22,23 +22,23 @@
 #include "NiLight.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiAmbientLightLoadRecord
-
-CreateObject (0x7F4130) allocates 0x40 bytes and stores the vptr 0x899588
-last (destructor 0x7F4250); it adds nothing to the effect's record. The
-class name is invented.
-================
-*/
-// FUNCTION: STBC 0x7F4230 ??_GNiAmbientLightLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7F4250 ??1NiAmbientLightLoadRecord@@UAE@XZ
-class NiAmbientLightLoadRecord : public NiLightLoadRecord {
-};
-
 // FUNCTION: STBC 0x007F44E0 ??_GNiAmbientLight@@UAEPAXI@Z
 class NiAmbientLight : public NiLight {
 public:
+	/*
+	================
+	NiAmbientLight::LinkRecord
+
+	CreateFromStream (0x7F4130) allocates 0x40 bytes and stores the vptr 0x899588
+	last (destructor 0x7F4250); it adds nothing to the effect's record. The
+	class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x7F4230 ??_GLinkRecord@NiAmbientLight@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7F4250 ??1LinkRecord@NiAmbientLight@@UAE@XZ
+	class LinkRecord : public NiLight::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x007F44D0 ?GetRTTI@NiAmbientLight@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -61,8 +61,8 @@ public:
 							NiAmbientLight();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

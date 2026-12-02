@@ -1,9 +1,9 @@
 """The /Od frame order of a scope's named locals, as VC6's front end lays them out (docs/c2-backend.md, "Frame layout
 at /Od"), and a solver for names that give a target order (used against the SDK's debug NetImmerse, AnimOnly.exe).
 
-hb.py name ...            : each name's /Od frame bucket (lower bucket = closer to ebp; ties: later declaration first)
-hb.py --order n1 n2 ...      : predicted slot order (closest to ebp first) of one scope, names given in declaration order
-hb.py --solve SPEC           : SPEC = "var:decl=cand1,cand2,... var2:decl=..." listed in the TARGET slot order (closest
+od_names.py name ...            : each name's /Od frame bucket (lower bucket = closer to ebp; ties: later declaration first)
+od_names.py --order n1 n2 ...      : predicted slot order (closest to ebp first) of one scope, names given in declaration order
+od_names.py --solve SPEC           : SPEC = "var:decl=cand1,cand2,... var2:decl=..." listed in the TARGET slot order (closest
                                first); decl = declaration index; the first candidate is the current name. Prints the
                                assignment with the fewest renames (then earliest candidates) that gives the target order."""
 import sys

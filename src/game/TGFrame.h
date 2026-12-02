@@ -76,8 +76,8 @@ public:
 	// FUNCTION: STBC 0x00725c90 ?GetObjType@TGFrame@@UAEHXZ
 	virtual int		GetObjType( void ) { return TGFRAME_TYPE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00725cf0 ?GetClassName@TGFrame@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "TGFrame"; }
 	// FUNCTION: STBC 0x00725d00 ?GetSwigTypeName@TGFrame@@UAEPADXZ
@@ -91,9 +91,9 @@ public:
 
 	// TGUIObject
 	virtual void	Layout( void );
-	virtual void	VirtualSlot60( void );
-	virtual void	VirtualSlot61( NiPoint2 *offset );
-	virtual void	VirtualSlot62( TGRect *clipRect );
+	virtual void	ReleasePolys( void );
+	virtual void	MovePolys( NiPoint2 *offset );
+	virtual void	ClipPolys( TGRect *clipRect );
 
 	static TGFrame *	Cast( TGObject *object );
 	void	SetIconGroupName( char *iconGroupName, bool layout );

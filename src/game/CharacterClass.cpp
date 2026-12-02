@@ -62,10 +62,10 @@
 #include "NiSource.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00666b00 _$E66
-// FUNCTION: STBC 0x00666b10 _$E65
-// FUNCTION: STBC 0x00666b20 _$E334
-// FUNCTION: STBC 0x00666b30 _$E333
+// FUNCTION: STBC 0x00666b00 _$E73
+// FUNCTION: STBC 0x00666b10 _$E72
+// FUNCTION: STBC 0x00666b20 _$E247
+// FUNCTION: STBC 0x00666b30 _$E246
 // FUNCTION: STBC 0x00666b40 _$E77
 // FUNCTION: STBC 0x00666b50 _$E76
 // FUNCTION: STBC 0x00666b60 _$E81
@@ -74,28 +74,28 @@
 // FUNCTION: STBC 0x00666b90 _$E84
 // FUNCTION: STBC 0x00666ba0 _$E89
 // FUNCTION: STBC 0x00666bb0 _$E88
-// FUNCTION: STBC 0x00666bc0 _$E206
-// FUNCTION: STBC 0x00666bd0 _$E205
+// FUNCTION: STBC 0x00666bc0 _$E104
+// FUNCTION: STBC 0x00666bd0 _$E103
 // FUNCTION: STBC 0x00666be0 _$E401
 // FUNCTION: STBC 0x00666bf0 _$E400
 // FUNCTION: STBC 0x00666c00 _$E383
 // FUNCTION: STBC 0x00666c10 _$E382
-// FUNCTION: STBC 0x00666c20 _$E148
-// FUNCTION: STBC 0x00666c30 _$E147
+// FUNCTION: STBC 0x00666c20 _$E254
+// FUNCTION: STBC 0x00666c30 _$E253
 // FUNCTION: STBC 0x00666c40 _$E392
 // FUNCTION: STBC 0x00666c50 _$E391
-// FUNCTION: STBC 0x00666c60 _$E161
-// FUNCTION: STBC 0x00666c70 _$E160
+// FUNCTION: STBC 0x00666c60 _$E267
+// FUNCTION: STBC 0x00666c70 _$E266
 // FUNCTION: STBC 0x00666c80 _$E405
 // FUNCTION: STBC 0x00666c90 _$E404
 // FUNCTION: STBC 0x00666ca0 _$E410
 // FUNCTION: STBC 0x00666cb0 _$E409
-// FUNCTION: STBC 0x00666cc0 _$E211
-// FUNCTION: STBC 0x00666cd0 _$E210
+// FUNCTION: STBC 0x00666cc0 _$E109
+// FUNCTION: STBC 0x00666cd0 _$E108
 // FUNCTION: STBC 0x006679b0 _$E339
 // FUNCTION: STBC 0x006679c0 _$E338
-// FUNCTION: STBC 0x00667b80 _$E215
-// FUNCTION: STBC 0x00667b90 _$E214
+// FUNCTION: STBC 0x00667b80 _$E113
+// FUNCTION: STBC 0x00667b90 _$E112
 // FUNCTION: STBC 0x006689e0 _$E343
 // FUNCTION: STBC 0x006689f0 _$E342
 // FUNCTION: STBC 0x00668ed0 _$E350
@@ -104,20 +104,20 @@
 // FUNCTION: STBC 0x00669470 _$E443
 // FUNCTION: STBC 0x00669630 _$E448
 // FUNCTION: STBC 0x00669640 _$E447
-// FUNCTION: STBC 0x00669650 _$E106
-// FUNCTION: STBC 0x00669660 _$E105
-// FUNCTION: STBC 0x00669ca0 _$E251
-// FUNCTION: STBC 0x00669cb0 _$E250
-// FUNCTION: STBC 0x0066a1e0 _$E258
-// FUNCTION: STBC 0x0066a1f0 _$E257
-// FUNCTION: STBC 0x0066a680 _$E262
-// FUNCTION: STBC 0x0066a690 _$E261
-// FUNCTION: STBC 0x0066a7d0 _$E266
-// FUNCTION: STBC 0x0066a7e0 _$E265
-// FUNCTION: STBC 0x0066aa90 _$E270
-// FUNCTION: STBC 0x0066aaa0 _$E269
-// FUNCTION: STBC 0x0066aae0 _$E276
-// FUNCTION: STBC 0x0066aaf0 _$E275
+// FUNCTION: STBC 0x00669650 _$E272
+// FUNCTION: STBC 0x00669660 _$E271
+// FUNCTION: STBC 0x00669ca0 _$E154
+// FUNCTION: STBC 0x00669cb0 _$E153
+// FUNCTION: STBC 0x0066a1e0 _$E158
+// FUNCTION: STBC 0x0066a1f0 _$E157
+// FUNCTION: STBC 0x0066a680 _$E162
+// FUNCTION: STBC 0x0066a690 _$E161
+// FUNCTION: STBC 0x0066a7d0 _$E169
+// FUNCTION: STBC 0x0066a7e0 _$E168
+// FUNCTION: STBC 0x0066aa90 _$E173
+// FUNCTION: STBC 0x0066aaa0 _$E172
+// FUNCTION: STBC 0x0066aae0 _$E179
+// FUNCTION: STBC 0x0066aaf0 _$E178
 // FUNCTION: STBC 0x0066b170 _$E430
 // FUNCTION: STBC 0x0066b180 _$E429
 // FUNCTION: STBC 0x0066b390 _$E452
@@ -132,18 +132,18 @@
 // FUNCTION: STBC 0x0066b830 _$E467
 // FUNCTION: STBC 0x0066b970 _$E472
 // FUNCTION: STBC 0x0066b980 _$E471
-// FUNCTION: STBC 0x0066bb80 _$E285
-// FUNCTION: STBC 0x0066bb90 _$E284
+// FUNCTION: STBC 0x0066bb80 _$E188
+// FUNCTION: STBC 0x0066bb90 _$E187
 // FUNCTION: STBC 0x0066bcf0 _$E476
 // FUNCTION: STBC 0x0066bd00 _$E475
 // FUNCTION: STBC 0x0066c0a0 _$E480
 // FUNCTION: STBC 0x0066c0b0 _$E479
-// FUNCTION: STBC 0x0066c1c0 _$E111
-// FUNCTION: STBC 0x0066c1d0 _$E110
+// FUNCTION: STBC 0x0066c1c0 _$E277
+// FUNCTION: STBC 0x0066c1d0 _$E276
 // FUNCTION: STBC 0x0066c4f0 _$E484
 // FUNCTION: STBC 0x0066c500 _$E483
-// FUNCTION: STBC 0x0066c510 _$E116
-// FUNCTION: STBC 0x0066c520 _$E115
+// FUNCTION: STBC 0x0066c510 _$E282
+// FUNCTION: STBC 0x0066c520 _$E281
 // FUNCTION: STBC 0x0066c7a0 _$E488
 // FUNCTION: STBC 0x0066c7b0 _$E487
 // FUNCTION: STBC 0x0066c9a0 _$E492
@@ -152,42 +152,42 @@
 // FUNCTION: STBC 0x0066c9d0 _$E495
 // FUNCTION: STBC 0x0066cb70 _$E500
 // FUNCTION: STBC 0x0066cb80 _$E499
-// FUNCTION: STBC 0x0066cdd0 _$E125
-// FUNCTION: STBC 0x0066cde0 _$E124
+// FUNCTION: STBC 0x0066cdd0 _$E218
+// FUNCTION: STBC 0x0066cde0 _$E217
 // FUNCTION: STBC 0x0066d170 _$E504
 // FUNCTION: STBC 0x0066d180 _$E503
 // FUNCTION: STBC 0x0066d1c0 _$E508
 // FUNCTION: STBC 0x0066d1d0 _$E507
 // FUNCTION: STBC 0x0066d330 _$E512
 // FUNCTION: STBC 0x0066d340 _$E511
-// FUNCTION: STBC 0x0066d430 _$E131
-// FUNCTION: STBC 0x0066d440 _$E130
-// FUNCTION: STBC 0x0066daa0 _$E136
-// FUNCTION: STBC 0x0066dab0 _$E135
-// FUNCTION: STBC 0x0066e200 _$E166
-// FUNCTION: STBC 0x0066e210 _$E165
+// FUNCTION: STBC 0x0066d430 _$E288
+// FUNCTION: STBC 0x0066d440 _$E287
+// FUNCTION: STBC 0x0066daa0 _$E293
+// FUNCTION: STBC 0x0066dab0 _$E292
+// FUNCTION: STBC 0x0066e200 _$E303
+// FUNCTION: STBC 0x0066e210 _$E302
 // FUNCTION: STBC 0x0066eed0 _$E516
 // FUNCTION: STBC 0x0066eee0 _$E515
-// FUNCTION: STBC 0x0066eef0 _$E171
-// FUNCTION: STBC 0x0066ef00 _$E170
+// FUNCTION: STBC 0x0066eef0 _$E308
+// FUNCTION: STBC 0x0066ef00 _$E307
 // FUNCTION: STBC 0x0066ef10 _$E434
 // FUNCTION: STBC 0x0066ef20 _$E433
 // FUNCTION: STBC 0x0066ef30 _$E520
 // FUNCTION: STBC 0x0066ef40 _$E519
-// FUNCTION: STBC 0x0066ef90 _$E176
-// FUNCTION: STBC 0x0066efa0 _$E175
+// FUNCTION: STBC 0x0066ef90 _$E313
+// FUNCTION: STBC 0x0066efa0 _$E312
 // FUNCTION: STBC 0x0066efc0 _$E524
 // FUNCTION: STBC 0x0066efd0 _$E523
-// FUNCTION: STBC 0x0066efe0 _$E141
-// FUNCTION: STBC 0x0066eff0 _$E140
+// FUNCTION: STBC 0x0066efe0 _$E298
+// FUNCTION: STBC 0x0066eff0 _$E297
 // FUNCTION: STBC 0x0066f000 _$E528
 // FUNCTION: STBC 0x0066f010 _$E527
 // FUNCTION: STBC 0x0066f020 _$E532
 // FUNCTION: STBC 0x0066f030 _$E531
-// FUNCTION: STBC 0x0066f040 _$E181
-// FUNCTION: STBC 0x0066f050 _$E180
-// FUNCTION: STBC 0x0066f060 _$E186
-// FUNCTION: STBC 0x0066f070 _$E185
+// FUNCTION: STBC 0x0066f040 _$E318
+// FUNCTION: STBC 0x0066f050 _$E317
+// FUNCTION: STBC 0x0066f060 _$E323
+// FUNCTION: STBC 0x0066f070 _$E322
 // FUNCTION: STBC 0x0066f080 _$E536
 // FUNCTION: STBC 0x0066f090 _$E535
 // FUNCTION: STBC 0x0066f0a0 _$E540
@@ -204,14 +204,14 @@
 // FUNCTION: STBC 0x0066f150 _$E559
 // FUNCTION: STBC 0x0066f160 _$E564
 // FUNCTION: STBC 0x0066f170 _$E563
-// FUNCTION: STBC 0x0066f180 _$E191
-// FUNCTION: STBC 0x0066f190 _$E190
+// FUNCTION: STBC 0x0066f180 _$E328
+// FUNCTION: STBC 0x0066f190 _$E327
 // FUNCTION: STBC 0x0066f1a0 _$E568
 // FUNCTION: STBC 0x0066f1b0 _$E567
-// FUNCTION: STBC 0x0066f1c0 _$E196
-// FUNCTION: STBC 0x0066f1d0 _$E195
-// FUNCTION: STBC 0x0066f1e0 _$E201
-// FUNCTION: STBC 0x0066f1f0 _$E200
+// FUNCTION: STBC 0x0066f1c0 _$E213
+// FUNCTION: STBC 0x0066f1d0 _$E212
+// FUNCTION: STBC 0x0066f1e0 _$E333
+// FUNCTION: STBC 0x0066f1f0 _$E332
 // FUNCTION: STBC 0x0066f4e0 _$E572
 // FUNCTION: STBC 0x0066f4f0 _$E571
 // FUNCTION: STBC 0x0066f500 _$E577
@@ -228,8 +228,8 @@
 // FUNCTION: STBC 0x00666ad0 _$E35
 // FUNCTION: STBC 0x00666ae0 _$E37
 // FUNCTION: STBC 0x00666af0 _$E36
-// FUNCTION: STBC 0x0066f790 _$E596
-// FUNCTION: STBC 0x0066f7b0 _$E595
+// FUNCTION: STBC 0x0066f790 _$E597
+// FUNCTION: STBC 0x0066f7b0 _$E596
 
 // The class handler table's construction and its destruction at exit.
 // FUNCTION: STBC 0x00666ce0 _$E587
@@ -270,7 +270,7 @@ base classes.
 // FUNCTION: STBC 0x00666d30
 void CharacterClass::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, CHARACTERCLASS_TYPE );
+		set->objectTable.Add( this, CT_CHARACTER );
 		ObjectClass::AddToSet( set );
 	}
 }
@@ -283,7 +283,7 @@ CharacterClass::RemoveFromSet
 // FUNCTION: STBC 0x00666d60
 void CharacterClass::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, CHARACTERCLASS_TYPE );
+		set->objectTable.Remove( this, CT_CHARACTER );
 		ObjectClass::RemoveFromSet( set );
 	}
 }
@@ -298,7 +298,7 @@ The set's characters and their number; NULL and 0 when there are none.
 // FUNCTION: STBC 0x00666d90
 CharacterClass **CharacterClass::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return (CharacterClass **)set->objectTable.GetObjects( CHARACTERCLASS_TYPE, count );
+		return (CharacterClass **)set->objectTable.GetObjects( CT_CHARACTER, count );
 	}
 	*count = 0;
 	return NULL;
@@ -314,7 +314,7 @@ The number of the set's characters.
 // FUNCTION: STBC 0x00666dc0
 int CharacterClass::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( CHARACTERCLASS_TYPE );
+		return set->objectTable.GetNumObjects( CT_CHARACTER );
 	}
 	return 0;
 }
@@ -331,12 +331,12 @@ set is NULL; NULL when it is none or not a CharacterClass.
 CharacterClass *CharacterClass::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CHARACTERCLASS_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_CHARACTER ) ) {
 			return (CharacterClass *)object;
 		}
 		return NULL;
 	}
-	return (CharacterClass *)set->GetClassObject( CHARACTERCLASS_TYPE, id );
+	return (CharacterClass *)set->GetClassObject( CT_CHARACTER, id );
 }
 
 /*
@@ -354,11 +354,11 @@ CharacterClass *CharacterClass::GetObject( SetClass *set, char *name_ ) {
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( CHARACTERCLASS_TYPE, name_ );
+			object = sets[i]->GetClassObject( CT_CHARACTER, name_ );
 		}
 		return (CharacterClass *)object;
 	}
-	return (CharacterClass *)set->GetClassObject( CHARACTERCLASS_TYPE, name_ );
+	return (CharacterClass *)set->GetClassObject( CT_CHARACTER, name_ );
 }
 
 /*
@@ -370,7 +370,7 @@ The object as a CharacterClass; NULL when it is none.
 */
 // FUNCTION: STBC 0x00666eb0
 CharacterClass *CharacterClass::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( CHARACTERCLASS_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_CHARACTER ) ) {
 		return (CharacterClass *)object;
 	}
 	return NULL;
@@ -409,10 +409,9 @@ is being loaded (the stream supplies the queue); it takes the initiative.
 ================
 */
 // FUNCTION: STBC 0x00666f10 ??0CharacterClass@@QAE@J@Z
-// PARKED: inline budget: retail calls the speaking queue's second list constructor out of line (0x66F4B0), this build inlines it
 CharacterClass::CharacterClass( long id ) : ObjectClass( id ), queuedAnimations( 2 ) {
-	unknown68 = NULL;
-	unknown6C = NULL;
+	headModel = NULL;
+	bodyModel = NULL;
 	headTexture = NULL;
 	yesSir = NULL;
 	animations = new TGStringToStringMap;
@@ -426,7 +425,7 @@ CharacterClass::CharacterClass( long id ) : ObjectClass( id ), queuedAnimations(
 		speakingQueue = new CharacterSpeakingQueue;
 	}
 	watching = false;
-	unknown98 = 0.5f;
+	watchTurnTime = 0.5f;
 	location = NULL;
 	turnTowardsLocation = NULL;
 	glanceAtLocation = NULL;
@@ -441,16 +440,16 @@ CharacterClass::CharacterClass( long id ) : ObjectClass( id ), queuedAnimations(
 	extra = false;
 	// The random number is unsigned in retail (GetRandomNumber divides
 	// unsigned); the shared declaration says int.
-	unknownC8 = -(float)(unsigned int)g_kSystemWrapper.GetRandomNumber( 30 );
+	extraWalkTimer = -(float)(unsigned int)g_kSystemWrapper.GetRandomNumber( 30 );
 	active = false;
 	unknownD0 = -1.0f;
 	statusBox = NULL;
-	unknown100 = 0;
-	unknown11C = 0;
-	unknown138 = 0;
+	standingRandomWeight = 0;
+	sittingRandomWeight = 0;
+	otherRandomWeight = 0;
 	randomAnimationEnabled = true;
 	randomAnimationChance = 0.0f;
-	unknown144 = 0.0f;
+	randomAnimationDelay = 0.0f;
 	database = NULL;
 	menu = NULL;
 	overlayController = NULL;
@@ -469,7 +468,7 @@ CharacterClass::GetObjType
 */
 // FUNCTION: STBC 0x00667340
 int CharacterClass::GetObjType( void ) {
-	return CHARACTERCLASS_TYPE;
+	return CT_CHARACTER;
 }
 
 /*
@@ -479,7 +478,7 @@ CharacterClass::IsTypeOf
 */
 // FUNCTION: STBC 0x00667350
 bool CharacterClass::IsTypeOf( int type ) {
-	if ( type == CHARACTERCLASS_TYPE ) {
+	if ( type == CT_CHARACTER ) {
 		return true;
 	}
 	return ObjectClass::IsTypeOf( type );
@@ -560,12 +559,12 @@ CharacterClass::~CharacterClass( void ) {
 
 	delete speakingQueue;
 	delete characterName;
-	if ( unknown6C != NULL )
-		g_kModelManager.Unrefer( unknown6C );
-	if ( unknown68 != NULL )
-		g_kModelManager.Unrefer( unknown68 );
-	delete unknown6C;
-	delete unknown68;
+	if ( bodyModel != NULL )
+		g_kModelManager.Unrefer( bodyModel );
+	if ( headModel != NULL )
+		g_kModelManager.Unrefer( headModel );
+	delete bodyModel;
+	delete headModel;
 	delete headTexture;
 
 	for ( unsigned int i = 0; i < statuses.GetCount(); i++ ) {
@@ -719,29 +718,29 @@ A new character with the body and head models.
 // FUNCTION: STBC 0x00667d10
 CharacterClass *CharacterClass::Create( char *bodyFile, char *headFile, bool unknown ) {
 	CharacterClass *character = new CharacterClass;
-	character->Unknown667ED0( bodyFile, headFile, unknown );
+	character->LoadModels( bodyFile, headFile, unknown );
 	return character;
 }
 
 /*
 ================
-CharacterClass::Unknown667D60
+CharacterClass::SetupModel
 
 Makes the body the character's object, fits the head on it, starts a
 RotateBonesController on it and sets up its properties and its model.
 ================
 */
 // FUNCTION: STBC 0x00667d60
-void CharacterClass::Unknown667D60( TGAnimNode *body, TGAnimNode *head ) {
+void CharacterClass::SetupModel( TGAnimNode *body, TGAnimNode *head ) {
 	SetNiObject( body );
 	if ( head != NULL ) {
-		Unknown668A00( body, head );
+		FitHead( body, head );
 	}
 	rotateBonesController = new RotateBonesController;
 	rotateBonesController->SetTarget( body );
 	rotateBonesController->VirtualSlot20();
-	Unknown668000( body, head );
-	Unknown668250( body );
+	ReplaceBodyProperties( body, head );
+	AddLighting( body );
 }
 
 /*
@@ -773,33 +772,33 @@ void CharacterClass::MorphBody( float scale, char *boneName ) {
 
 /*
 ================
-CharacterClass::Unknown667ED0
+CharacterClass::LoadModels
 
 Builds the character from a copy of the body model and a clone of the
 head model, and keeps the two model names.
 ================
 */
 // FUNCTION: STBC 0x00667ed0
-void CharacterClass::Unknown667ED0( char *bodyFile, char *headFile, bool unknown ) {
+void CharacterClass::LoadModels( char *bodyFile, char *headFile, bool unknown ) {
 	NiPointer<TGAnimNode> head;
 	TGAnimNode *body = g_kModelManager.CopyModel( bodyFile );
 	if ( body != NULL ) {
 		if ( headFile != NULL ) {
 			head = g_kModelManager.CloneModel( headFile );
 		}
-		Unknown667D60( body, head );
+		SetupModel( body, head );
 		head = NULL;
 	}
-	unknown6C = new char[strlen( bodyFile ) + 1];
-	strcpy( unknown6C, bodyFile );
+	bodyModel = new char[strlen( bodyFile ) + 1];
+	strcpy( bodyModel, bodyFile );
 	// BUG: headFile is copied without the NULL test made above
-	unknown68 = new char[strlen( headFile ) + 1];
-	strcpy( unknown68, headFile );
+	headModel = new char[strlen( headFile ) + 1];
+	strcpy( headModel, headFile );
 }
 
 /*
 ================
-CharacterClass::Unknown668000
+CharacterClass::ReplaceBodyProperties
 
 Gives the body its own vertex colour, material, texture mode and specular
 properties in place of the ones its model came with.
@@ -807,7 +806,7 @@ properties in place of the ones its model came with.
 */
 // FUNCTION: STBC 0x00668000
 // PARKED: inline budget: retail calls NiColor::operator= (0x40DB40) out of line in the material setters except the black emittance copy, and expands the texture mode's two setters, its constructor's clamp SetField and SetSpecular, where this build calls them; the SetBit calls match
-void CharacterClass::Unknown668000( TGAnimNode *body, TGAnimNode *head ) {
+void CharacterClass::ReplaceBodyProperties( TGAnimNode *body, TGAnimNode *head ) {
 	BaseObjectClass::RemovePropertyFromTree( body, NiVertexColorProperty::VERTEX_COLOR );
 	NiVertexColorProperty *vertexColor = new NiVertexColorProperty;
 	vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_IGNORE );
@@ -836,14 +835,14 @@ void CharacterClass::Unknown668000( TGAnimNode *body, TGAnimNode *head ) {
 
 /*
 ================
-CharacterClass::Unknown668250
+CharacterClass::AddLighting
 
 Lights the body with the lights of the character lighting model: their
 clones go under a node that undoes the root node's world transform.
 ================
 */
 // FUNCTION: STBC 0x00668250
-void CharacterClass::Unknown668250( TGAnimNode *body ) {
+void CharacterClass::AddLighting( TGAnimNode *body ) {
 	MarkSkinControllers( body );
 	NiNode *rootNode = body->GetRootNode();
 	body->Update( 0.0f );
@@ -887,7 +886,7 @@ void CharacterClass::ReplaceBodyAndHead( char *bodyTexture, char *headTexture_ )
 	}
 
 	overlayController = new TGOverlayController;
-	NiImage *headImage = overlayController->SetImage( NULL, headTexture );
+	NiImage *headImage = overlayController->AttachTargetImage( NULL, headTexture );
 	ReplaceTextureImages( niObject, headImage, "head.tga" );
 
 	overlayManager = new TGOverlayManager;
@@ -954,19 +953,19 @@ void CharacterClass::ReplaceBodyAndHead( char *bodyTexture, char *headTexture_ )
 
 /*
 ================
-CharacterClass::Unknown668A00
+CharacterClass::FitHead
 
 Fits the head on the body.
 ================
 */
 // FUNCTION: STBC 0x00668a00
-void CharacterClass::Unknown668A00( TGAnimNode *body, TGAnimNode *head ) {
-	Unknown668A20( body, head );
+void CharacterClass::FitHead( TGAnimNode *body, TGAnimNode *head ) {
+	FitHeadObject( body, head );
 }
 
 /*
 ================
-CharacterClass::Unknown668A20
+CharacterClass::FitHeadObject
 
 Fits the head (and, recursively, each object under it) on the body: a
 skinned head takes the body's bones of the same names, or has its bones
@@ -979,7 +978,7 @@ unless the body has a node of the target's own name.
 */
 // FUNCTION: STBC 0x00668a20
 // DRAFT: register picks: retail keeps the body in ebp and reuses its parameter slot for IsEmpty's NULL NiPointer (a frame 4 bytes smaller), where this build keeps 0 in ebp; and one GetProperty temporary of the texture test is released through an inline DecRefCount where retail calls NiObject::DecRefCount (0x40CFE0). The calls, the casts and the three passes agree
-void CharacterClass::Unknown668A20( TGAnimNode *body, NiAVObject *head ) {
+void CharacterClass::FitHeadObject( TGAnimNode *body, NiAVObject *head ) {
 	NiSkinController *skin = FindSkinController( head );
 	if ( skin != NULL ) {
 		unsigned int boneCount = skin->GetBoneCount();
@@ -1034,7 +1033,7 @@ void CharacterClass::Unknown668A20( TGAnimNode *body, NiAVObject *head ) {
 		for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
 			NiAVObject *child = node->GetAt( i );
 			if ( child != NULL && child->IsKindOf( &NiAVObject::rtti ) ) {
-				Unknown668A20( body, child );
+				FitHeadObject( body, child );
 			}
 		}
 	}
@@ -1069,7 +1068,7 @@ a copy of the file name under it.
 // FUNCTION: STBC 0x00668f60
 void CharacterClass::AddFacialImage( char *name_, char *file ) {
 	if ( overlayController != NULL ) {
-		overlayController->AddImage( name_, file );
+		overlayController->AddOverlay( name_, file );
 		char *copy = new char[strlen( file ) + 1];
 		strcpy( copy, file );
 		facialImages.SetAt( name_, copy );
@@ -1283,7 +1282,7 @@ wait is over, and lets an extra walk on or off the bridge.
 ================
 */
 // FUNCTION: STBC 0x00669680
-// DRAFT: the tool tip's Python call and None reference count differ in order; the speaking overlay update after the head test is one shared tail in retail (push 1 or 0 from a test), here two copies
+// DRAFT: the tool tip's Python call and None reference count differ in order; the not-facing block is laid inside the head cast's IsKindOf blocks in retail (after the walk's back jump), after the facing block here
 void CharacterClass::Update( float time ) {
 	float elapsed;
 	if ( lastUpdateTime < 0.0f ) {
@@ -1321,7 +1320,10 @@ void CharacterClass::Update( float time ) {
 	if ( watching ) {
 		UpdateWatching( elapsed );
 	}
-	if ( currentToolTipOwner == this && TopWindow::GetTopWindow() != NULL && TopWindow::GetTopWindow()->IsBridgeVisible() ) {
+	// the top window is read before the tool tip owner test: retail loads it ahead of that test's branch, and VC6's scheduler never moves a load above a branch (docs/c2-backend.md), so the original read it here (user's ruling, 2026-11-24)
+	TopWindow *topWindow;
+	topWindow = TopWindow::GetTopWindow();
+	if ( currentToolTipOwner == this && topWindow != NULL && topWindow->IsBridgeVisible() ) {
 		PyObject *self = VirtualSlot08();
 		char function[256];
 		sprintf( function, "%sUpdateToolTip", name );
@@ -1348,7 +1350,11 @@ void CharacterClass::Update( float time ) {
 			seen = direction.Dot( axis ) > 0.0f;
 		}
 		if ( seen ) {
-			overlayManager->Unknown707240( IsSpeaking() != 0 );
+			if ( IsSpeaking() ) {
+				overlayManager->Unknown707240( true );
+			} else {
+				overlayManager->Unknown707240( false );
+			}
 		} else {
 			overlayManager->Unknown707240( true );
 			blinkDelay -= elapsed;
@@ -1364,14 +1370,18 @@ void CharacterClass::Update( float time ) {
 			}
 			goto walkExtra;
 		}
-		overlayManager->Unknown707240( IsSpeaking() != 0 );
+		if ( IsSpeaking() ) {
+			overlayManager->Unknown707240( true );
+		} else {
+			overlayManager->Unknown707240( false );
+		}
 	}
 	if ( !animating && !hasQueued && !IsStateSet( CS_TURNED ) && !IsStateSet( CS_GLANCING ) && ( facing || wasActive ) ) {
-		unknown144 -= elapsed;
+		randomAnimationDelay -= elapsed;
 		if ( active ) {
-			unknown144 -= elapsed;
+			randomAnimationDelay -= elapsed;
 		}
-		if ( unknown144 <= 0.0f ) {
+		if ( randomAnimationDelay <= 0.0f ) {
 			if ( !speakingQueue->IsReadyToSpeak() && !IsStateSet( CS_TURNED ) && !IsStateSet( CS_GLANCING ) && !IsAnimating()
 				&& ( randomAnimationEnabled || wasActive ) && ( facing || wasActive ) ) {
 				TGSequence *sequence = CreateRandomAnimation();
@@ -1380,25 +1390,25 @@ void CharacterClass::Update( float time ) {
 					SetCurrentAnimation( sequence, CAT_BREATHE, 0, NULL );
 				}
 			}
-			unknown144 = 0.5f;
+			randomAnimationDelay = 0.5f;
 		}
 	}
 
 walkExtra:
 	if ( extra && !animating && extraWalkingEnabled ) {
-		if ( unknownC8 > 30.0f && walkingExtra == NULL
+		if ( extraWalkTimer > 30.0f && walkingExtra == NULL
 			&& (float)(unsigned int)( g_kSystemWrapper.GetRandomNumber( 100 ) + 1 ) * 0.01f < extraWalkChance ) {
 			if ( node != NULL && node->GetAppCulled() ) {
 				if ( MoveTo( "G" ) ) {
-					unknownC8 = -(float)(unsigned int)g_kSystemWrapper.GetRandomNumber( 60 );
+					extraWalkTimer = -(float)(unsigned int)g_kSystemWrapper.GetRandomNumber( 60 );
 					walkingExtra = this;
 				}
 			} else if ( MoveTo( "L" ) ) {
-				unknownC8 = -(float)(unsigned int)g_kSystemWrapper.GetRandomNumber( 30 );
+				extraWalkTimer = -(float)(unsigned int)g_kSystemWrapper.GetRandomNumber( 30 );
 				walkingExtra = this;
 			}
 		} else {
-			unknownC8 += elapsed;
+			extraWalkTimer += elapsed;
 		}
 	}
 	ObjectClass::Update( time );
@@ -1562,11 +1572,11 @@ void CharacterClass::UpdateWatching( float time ) {
 	NiPoint3 right;
 	right = forward.UnitCross( up );
 	NiPoint3 newUp = right.UnitCross( forward );
-	unknown98 -= time * 0.5f;
-	if ( unknown98 < 0.15f ) {
-		unknown98 = 0.15f;
+	watchTurnTime -= time * 0.5f;
+	if ( watchTurnTime < 0.15f ) {
+		watchTurnTime = 0.15f;
 	}
-	camera->LookToward( &forward, &newUp, unknown98 );
+	camera->LookToward( &forward, &newUp, watchTurnTime );
 }
 
 /*
@@ -1760,10 +1770,10 @@ void CharacterClass::ClearAnimations( void ) {
 	turnTowardsLocation = NULL;
 	speakingQueue->ClearQueue();
 
-	int count = unknownE8.GetSize();
+	int count = standingRandomAnimations.GetSize();
 	int i;
 	for ( i = 0; i < count; i++ ) {
-		RandomAnimation *randomAnimation = unknownE8.GetAt( i );
+		RandomAnimation *randomAnimation = standingRandomAnimations.GetAt( i );
 		if ( randomAnimation != NULL ) {
 			if ( randomAnimation->name != NULL ) {
 				delete randomAnimation->name;
@@ -1771,12 +1781,12 @@ void CharacterClass::ClearAnimations( void ) {
 			delete randomAnimation;
 		}
 	}
-	unknownE8.RemoveAll();
-	unknown100 = 0;
+	standingRandomAnimations.RemoveAll();
+	standingRandomWeight = 0;
 
-	count = unknown104.GetSize();
+	count = sittingRandomAnimations.GetSize();
 	for ( i = 0; i < count; i++ ) {
-		RandomAnimation *randomAnimation = unknown104.GetAt( i );
+		RandomAnimation *randomAnimation = sittingRandomAnimations.GetAt( i );
 		if ( randomAnimation != NULL ) {
 			if ( randomAnimation->name != NULL ) {
 				delete randomAnimation->name;
@@ -1784,12 +1794,12 @@ void CharacterClass::ClearAnimations( void ) {
 			delete randomAnimation;
 		}
 	}
-	unknown104.RemoveAll();
-	unknown11C = 0;
+	sittingRandomAnimations.RemoveAll();
+	sittingRandomWeight = 0;
 
-	count = unknown120.GetSize();
+	count = otherRandomAnimations.GetSize();
 	for ( i = 0; i < count; i++ ) {
-		RandomAnimation *randomAnimation = unknown120.GetAt( i );
+		RandomAnimation *randomAnimation = otherRandomAnimations.GetAt( i );
 		if ( randomAnimation != NULL ) {
 			if ( randomAnimation->name != NULL ) {
 				delete randomAnimation->name;
@@ -1797,8 +1807,8 @@ void CharacterClass::ClearAnimations( void ) {
 			delete randomAnimation;
 		}
 	}
-	unknown120.RemoveAll();
-	unknown138 = 0;
+	otherRandomAnimations.RemoveAll();
+	otherRandomWeight = 0;
 
 	animations->DeleteMappings();
 	if ( positionZooms != NULL ) {
@@ -1840,23 +1850,23 @@ category, weighted by the weight.
 ================
 */
 // FUNCTION: STBC 0x0066ab00
-void CharacterClass::AddRandomAnimation( char *name_, int type, int weight, int unknown ) {
+void CharacterClass::AddRandomAnimation( char *name_, int type, int weight, int whenActive ) {
 	RandomAnimation *randomAnimation = new RandomAnimation;
 	randomAnimation->name = new char[strlen( name_ ) + 1];
 	strcpy( randomAnimation->name, name_ );
-	randomAnimation->unknown0C = unknown == 1;
-	if ( type == CAT_NON_INTERRUPTABLE ) {
-		randomAnimation->weight = unknown100 + weight;
-		unknownE8.Add( randomAnimation );
-		unknown100 += weight;
-	} else if ( type == CAT_INTERRUPTABLE ) {
-		randomAnimation->weight = unknown11C + weight;
-		unknown104.Add( randomAnimation );
-		unknown11C += weight;
+	randomAnimation->whenActive = whenActive == 1;
+	if ( type == STANDING_ONLY ) {
+		randomAnimation->weight = standingRandomWeight + weight;
+		standingRandomAnimations.Add( randomAnimation );
+		standingRandomWeight += weight;
+	} else if ( type == SITTING_ONLY ) {
+		randomAnimation->weight = sittingRandomWeight + weight;
+		sittingRandomAnimations.Add( randomAnimation );
+		sittingRandomWeight += weight;
 	} else {
-		randomAnimation->weight = unknown138 + weight;
-		unknown120.Add( randomAnimation );
-		unknown138 += weight;
+		randomAnimation->weight = otherRandomWeight + weight;
+		otherRandomAnimations.Add( randomAnimation );
+		otherRandomWeight += weight;
 	}
 }
 
@@ -2742,7 +2752,7 @@ current one plays on.
 ================
 */
 // FUNCTION: STBC 0x0066c860
-// PARKED: register allocation: retail loads the added type once into eax before the first branch, so the flag goes to BL; this build loads it per branch and keeps the flag in AL (a local for it gives ecx)
+// PARKED: register allocation: retail reads the added type once, before the first branch (it faults on a bad added pointer whatever the existing type), as the local does; retail keeps it in EAX, existing in EDX and the flag in BL, where this build gives the local ECX
 CharacterClass::animationConflict_t CharacterClass::ResolveConflict( CharacterAnimation *existing, CharacterAnimation *added ) {
 	if ( existing == NULL ) {
 		return AC_QUEUE;
@@ -2751,37 +2761,38 @@ CharacterClass::animationConflict_t CharacterClass::ResolveConflict( CharacterAn
 	if ( existing == currentAnimation ) {
 		isCurrent = true;
 	}
+	int addedType = added->type;
 	if ( existing->type == CAT_BREATHE ) {
-		return added->type != CAT_BREATHE ? AC_REPLACE : AC_DROP;
+		return addedType != CAT_BREATHE ? AC_REPLACE : AC_DROP;
 	}
 	if ( existing->type == CAT_INTERRUPTABLE ) {
-		if ( added->type == CAT_TURN || added->type == CAT_NON_INTERRUPTABLE ) {
+		if ( addedType == CAT_TURN || addedType == CAT_NON_INTERRUPTABLE ) {
 			return AC_REPLACE;
 		}
-		return added->type != CAT_INTERRUPTABLE ? AC_QUEUE : AC_DROP;
+		return addedType != CAT_INTERRUPTABLE ? AC_QUEUE : AC_DROP;
 	}
 	if ( existing->type == CAT_GLANCE ) {
-		if ( added->type == CAT_GLANCE ) {
+		if ( addedType == CAT_GLANCE ) {
 			return AC_QUEUE;
 		}
-		if ( added->type == CAT_GLANCE_BACK ) {
+		if ( addedType == CAT_GLANCE_BACK ) {
 			if ( existing->name != NULL && added->name != NULL && strcmp( existing->name, added->name ) == 0 ) {
 				return isCurrent ? AC_QUEUE : AC_CANCEL;
 			}
 			return AC_QUEUE;
 		}
-		if ( added->type == CAT_TURN || added->type == CAT_TURN_BACK || added->type == CAT_NON_INTERRUPTABLE ) {
+		if ( addedType == CAT_TURN || addedType == CAT_TURN_BACK || addedType == CAT_NON_INTERRUPTABLE ) {
 			return AC_REPLACE;
 		}
 		return AC_QUEUE;
 	}
 	if ( existing->type == CAT_GLANCE_BACK ) {
-		if ( added->type == CAT_TURN || added->type == CAT_TURN_BACK || added->type == CAT_NON_INTERRUPTABLE ) {
+		if ( addedType == CAT_TURN || addedType == CAT_TURN_BACK || addedType == CAT_NON_INTERRUPTABLE ) {
 			return AC_REPLACE;
 		}
 		return AC_QUEUE;
 	}
-	if ( existing->type == CAT_TURN && added->type == CAT_TURN_BACK && existing->name != NULL && added->name != NULL && strcmp( existing->name, added->name ) == 0 ) {
+	if ( existing->type == CAT_TURN && addedType == CAT_TURN_BACK && existing->name != NULL && added->name != NULL && strcmp( existing->name, added->name ) == 0 ) {
 		return isCurrent ? AC_QUEUE : AC_CANCEL;
 	}
 	return AC_QUEUE;
@@ -2855,8 +2866,8 @@ void CharacterClass::AddSoundToQueue( TGAction *action, int type, int unknown ) 
 CharacterClass::CreateRandomAnimation
 
 A sequence playing one of the character's random animations, chosen by
-weight: three times in four from unknown120 when it has any, else from the
-standing or the seated ones; an inactive character breathes after it. NULL
+weight: three times in four from those that play anywhere when there are
+any, else from the standing or the seated ones; an inactive character breathes after it. NULL
 while animating, with random animations off, or when the active character
 may not play the one chosen.
 ================
@@ -2867,32 +2878,32 @@ TGSequence *CharacterClass::CreateRandomAnimation( void ) {
 		return NULL;
 	}
 	RandomAnimation *animation = NULL;
-	if ( unknown138 > 0 && (unsigned int)g_kSystemWrapper.GetRandomNumber( 1000 ) < 750 ) {
-		int choice = g_kSystemWrapper.GetRandomNumber( unknown138 );
-		int count = unknown120.GetSize();
+	if ( otherRandomWeight > 0 && (unsigned int)g_kSystemWrapper.GetRandomNumber( 1000 ) < 750 ) {
+		int choice = g_kSystemWrapper.GetRandomNumber( otherRandomWeight );
+		int count = otherRandomAnimations.GetSize();
 		for ( int i = 0; i < count; i++ ) {
-			animation = unknown120.GetAt( i );
+			animation = otherRandomAnimations.GetAt( i );
 			if ( choice < animation->weight ) {
 				break;
 			}
 		}
 	} else if ( IsStateSet( CS_STANDING ) ) {
-		if ( unknown100 > 0 ) {
-			int choice = g_kSystemWrapper.GetRandomNumber( unknown100 );
-			int count = unknownE8.GetSize();
+		if ( standingRandomWeight > 0 ) {
+			int choice = g_kSystemWrapper.GetRandomNumber( standingRandomWeight );
+			int count = standingRandomAnimations.GetSize();
 			for ( int i = 0; i < count; i++ ) {
-				animation = unknownE8.GetAt( i );
+				animation = standingRandomAnimations.GetAt( i );
 				if ( choice < animation->weight ) {
 					break;
 				}
 			}
 		}
 	} else {
-		if ( unknown11C > 0 ) {
-			int choice = g_kSystemWrapper.GetRandomNumber( unknown11C );
-			int count = unknown104.GetSize();
+		if ( sittingRandomWeight > 0 ) {
+			int choice = g_kSystemWrapper.GetRandomNumber( sittingRandomWeight );
+			int count = sittingRandomAnimations.GetSize();
 			for ( int i = 0; i < count; i++ ) {
-				animation = unknown104.GetAt( i );
+				animation = sittingRandomAnimations.GetAt( i );
 				if ( choice < animation->weight ) {
 					break;
 				}
@@ -2902,7 +2913,7 @@ TGSequence *CharacterClass::CreateRandomAnimation( void ) {
 	if ( animation == NULL ) {
 		return NULL;
 	}
-	if ( active && !animation->unknown0C ) {
+	if ( active && !animation->whenActive ) {
 		return NULL;
 	}
 
@@ -2983,7 +2994,7 @@ void CharacterClass::LookAtMe( void ) {
 	NiPoint3 position = camera->GetWorldLocation();
 	PlaceByDirectionMode *mode = PlaceByDirectionMode::Cast( camera->GetCurrentCameraMode( true ) );
 	if ( mode != NULL ) {
-		position = mode->Unknown427E50( target );
+		position = mode->GetLookAtPosition( target );
 	}
 	NiPoint3 forward = target - position;
 	forward.Unitize();
@@ -3007,7 +3018,7 @@ Drops the bridge menus and has the character follow the camera
 void CharacterClass::WatchMe( void ) {
 	PyEmbed::CallFunction( "BridgeHandlers", "DropMenusTurnBack", NULL, NULL, NULL, NULL );
 	watching = true;
-	unknown98 = 0.5f;
+	watchTurnTime = 0.5f;
 }
 
 /*
@@ -3165,7 +3176,8 @@ void CharacterClass::MenuEventHandler( TGEvent *event ) {
 
 	SetClass *bridge = g_kSetManager.GetSet( "bridge" );
 	ZoomCameraObjectClass *camera = ZoomCameraObjectClass::GetObject( bridge, "maincamera" );
-	TopWindow *topWindow = TopWindow::GetTopWindow();
+	TopWindow *topWindow;
+	topWindow = TopWindow::GetTopWindow();
 	GetMenu()->SetOwner( this );
 	NiPoint3 translate = NiPoint3::ZERO;
 	TGAnimNode *animNode = NiDynamicCast( TGAnimNode, GetNiObject() );
@@ -3183,7 +3195,7 @@ void CharacterClass::MenuEventHandler( TGEvent *event ) {
 			if ( lookAtName == NULL ) {
 				LookAtMe();
 			} else {
-				bridge->Unknown414270( bridge->GetObject( lookAtName ) );
+				bridge->LookAtObject( bridge->GetObject( lookAtName ) );
 			}
 			// BUG: the node is put back at the origin, not where it was
 			if ( lookAtAdj != NiPoint3::ZERO && animNode != NULL ) {
@@ -3337,7 +3349,7 @@ TGLocalizationDatabase *CharacterClass::SetDatabase( char *file ) {
 
 /*
 ================
-CharacterClass::WriteToStream
+CharacterClass::Serialize
 
 Saves the character: its models, state, animations and phonemes, with
 the objects it points at saved by ID. The status box is saved with the
@@ -3345,8 +3357,8 @@ character when it has no parent pane.
 ================
 */
 // FUNCTION: STBC 0x0066dc60
-bool CharacterClass::WriteToStream( TGStream *stream ) {
-	if ( !ObjectClass::WriteToStream( stream ) ) {
+bool CharacterClass::Serialize( TGStream *stream ) {
+	if ( !ObjectClass::Serialize( stream ) ) {
 		return false;
 	}
 
@@ -3354,30 +3366,30 @@ bool CharacterClass::WriteToStream( TGStream *stream ) {
 	sprintf( message, "Saving character %s w/anim node %d\n", GetCharacterName(), GetAnimNode() );
 	TGObject::Log( message );
 
-	stream->VirtualSlot11( (char *)GetAnimNode()->GetRootNode()->GetName() );
+	stream->WriteAllocatedString( (char *)GetAnimNode()->GetRootNode()->GetName() );
 	stream->WriteID( GetSavedID( menu ) );
 	stream->WriteLong( size );
 	stream->WriteLong( gender );
 	stream->WriteLong( flags );
 	stream->WriteLong( audioMode );
-	if ( !speakingQueue->WriteToStream( stream ) ) {
+	if ( !speakingQueue->Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot11( unknown68 );
-	stream->VirtualSlot11( unknown6C );
-	stream->VirtualSlot11( headTexture );
-	stream->VirtualSlot11( yesSir );
+	stream->WriteAllocatedString( headModel );
+	stream->WriteAllocatedString( bodyModel );
+	stream->WriteAllocatedString( headTexture );
+	stream->WriteAllocatedString( yesSir );
 	stream->WriteBool( watching );
-	stream->WriteFloat( unknown98 );
-	stream->VirtualSlot11( location );
-	stream->VirtualSlot11( turnTowardsLocation );
-	if ( !animations->WriteToStream( stream ) ) {
+	stream->WriteFloat( watchTurnTime );
+	stream->WriteAllocatedString( location );
+	stream->WriteAllocatedString( turnTowardsLocation );
+	if ( !animations->Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteFloat( blinkChance );
-	stream->VirtualSlot11( blinkAnimation );
+	stream->WriteAllocatedString( blinkAnimation );
 
-	NiTArray<RandomAnimation *> *randomAnimations[3] = { &unknownE8, &unknown104, &unknown120 };
+	NiTArray<RandomAnimation *> *randomAnimations[3] = { &standingRandomAnimations, &sittingRandomAnimations, &otherRandomAnimations };
 	int i;
 	for ( i = 0; i < 3; i++ ) {
 		NiTArray<RandomAnimation *> *array = randomAnimations[i];
@@ -3389,26 +3401,26 @@ bool CharacterClass::WriteToStream( TGStream *stream ) {
 				stream->WriteBool( false );
 			} else {
 				stream->WriteBool( true );
-				stream->VirtualSlot11( animations[j]->name );
+				stream->WriteAllocatedString( animations[j]->name );
 				stream->WriteLong( animations[j]->unknown04 );
 				stream->WriteLong( animations[j]->weight );
 			}
 		}
 	}
-	stream->WriteLong( unknown100 );
-	stream->WriteLong( unknown11C );
-	stream->WriteLong( unknown138 );
+	stream->WriteLong( standingRandomWeight );
+	stream->WriteLong( sittingRandomWeight );
+	stream->WriteLong( otherRandomWeight );
 	stream->WriteBool( randomAnimationEnabled );
 	stream->WriteFloat( randomAnimationChance );
-	stream->WriteFloat( unknown144 );
+	stream->WriteFloat( randomAnimationDelay );
 	stream->WriteBool( extra );
-	stream->WriteFloat( unknownC8 );
+	stream->WriteFloat( extraWalkTimer );
 
 	if ( currentAnimation != NULL ) {
 		stream->WriteID( currentAnimation->actionID );
 		stream->WriteLong( currentAnimation->type );
 		stream->WriteLong( currentAnimation->flags );
-		stream->VirtualSlot11( currentAnimation->name );
+		stream->WriteAllocatedString( currentAnimation->name );
 	} else {
 		stream->WriteID( 0 );
 	}
@@ -3420,7 +3432,7 @@ bool CharacterClass::WriteToStream( TGStream *stream ) {
 			stream->WriteID( animation->actionID );
 			stream->WriteLong( animation->type );
 			stream->WriteLong( animation->flags );
-			stream->VirtualSlot11( animation->name );
+			stream->WriteAllocatedString( animation->name );
 		}
 	}
 	stream->WriteBool( false );
@@ -3431,15 +3443,15 @@ bool CharacterClass::WriteToStream( TGStream *stream ) {
 
 	stream->WriteLong( numPositionZooms );
 	for ( i = 0; i < numPositionZooms; i++ ) {
-		stream->VirtualSlot11( positionZooms[i].position );
+		stream->WriteAllocatedString( positionZooms[i].position );
 		stream->WriteFloat( positionZooms[i].zoom );
-		stream->VirtualSlot11( positionZooms[i].lookAtName );
+		stream->WriteAllocatedString( positionZooms[i].lookAtName );
 	}
-	stream->VirtualSlot11( characterName );
+	stream->WriteAllocatedString( characterName );
 	stream->WriteFloat( lookAtAdj.x );
 	stream->WriteFloat( lookAtAdj.y );
 	stream->WriteFloat( lookAtAdj.z );
-	stream->VirtualSlot17( (long)GetAnimNode() );
+	stream->WritePointer( (long)GetAnimNode() );
 
 	NiTMapIterator imagePos = facialImages.GetFirstPos();
 	while ( imagePos != NULL ) {
@@ -3447,19 +3459,19 @@ bool CharacterClass::WriteToStream( TGStream *stream ) {
 		const char *name_;
 		char *image;
 		facialImages.GetNext( imagePos, name_, image );
-		stream->VirtualSlot11( (char *)name_ );
-		stream->VirtualSlot11( image );
+		stream->WriteAllocatedString( (char *)name_ );
+		stream->WriteAllocatedString( image );
 	}
 	stream->WriteBool( false );
-	stream->VirtualSlot17( (long)(TGOverlayManager *)overlayManager );
+	stream->WritePointer( (long)(TGOverlayManager *)overlayManager );
 	stream->WriteBool( menuEnabled );
-	stream->VirtualSlot11( database == NULL ? NULL : database->GetName() );
+	stream->WriteAllocatedString( database == NULL ? NULL : database->GetName() );
 
 	stream->WriteID( GetSavedID( statusBox ) );
 	if ( statusBox != NULL ) {
 		if ( statusBox->GetParent() == NULL ) {
 			stream->WriteBool( true );
-			statusBox->WriteToStream( stream );
+			statusBox->Serialize( stream );
 		} else {
 			stream->WriteBool( false );
 		}
@@ -3478,21 +3490,21 @@ bool CharacterClass::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-CharacterClass::ReadFromStream
+CharacterClass::UnSerialize
 
-Loads what WriteToStream saved. The menu, the status box and the status
+Loads what Serialize saved. The menu, the status box and the status
 lines are read as saved IDs, which PostFixUp turns back into objects; the
 models are loaded again from their saved names, and the animation node and
 the overlay manager are filed under their saved addresses.
 ================
 */
 // FUNCTION: STBC 0x0066e220
-bool CharacterClass::ReadFromStream( TGStream *stream ) {
-	if ( !ObjectClass::ReadFromStream( stream ) ) {
+bool CharacterClass::UnSerialize( TGStream *stream ) {
+	if ( !ObjectClass::UnSerialize( stream ) ) {
 		return false;
 	}
 
-	char *animNodeName = stream->VirtualSlot10( -1 );
+	char *animNodeName = stream->ReadAllocatedString( -1 );
 	menu = (STTopLevelMenu *)stream->ReadID();
 	size = stream->ReadLong();
 	gender = stream->ReadLong();
@@ -3502,21 +3514,21 @@ bool CharacterClass::ReadFromStream( TGStream *stream ) {
 	if ( speakingQueue == NULL ) {
 		return false;
 	}
-	char *headFile = stream->VirtualSlot10( -1 );
-	char *bodyFile = stream->VirtualSlot10( -1 );
-	char *replacementFile = stream->VirtualSlot10( -1 );
-	yesSir = stream->VirtualSlot10( -1 );
+	char *headFile = stream->ReadAllocatedString( -1 );
+	char *bodyFile = stream->ReadAllocatedString( -1 );
+	char *replacementFile = stream->ReadAllocatedString( -1 );
+	yesSir = stream->ReadAllocatedString( -1 );
 	watching = stream->ReadBool();
-	unknown98 = stream->ReadFloat();
-	location = stream->VirtualSlot10( -1 );
-	turnTowardsLocation = stream->VirtualSlot10( -1 );
-	if ( !animations->ReadFromStream( stream ) ) {
+	watchTurnTime = stream->ReadFloat();
+	location = stream->ReadAllocatedString( -1 );
+	turnTowardsLocation = stream->ReadAllocatedString( -1 );
+	if ( !animations->UnSerialize( stream ) ) {
 		return false;
 	}
 	blinkChance = stream->ReadFloat();
-	blinkAnimation = stream->VirtualSlot10( -1 );
+	blinkAnimation = stream->ReadAllocatedString( -1 );
 
-	NiTArray<RandomAnimation *> *randomAnimations[3] = { &unknownE8, &unknown104, &unknown120 };
+	NiTArray<RandomAnimation *> *randomAnimations[3] = { &standingRandomAnimations, &sittingRandomAnimations, &otherRandomAnimations };
 	int i;
 	for ( i = 0; i < 3; i++ ) {
 		int count = stream->ReadLong();
@@ -3525,7 +3537,7 @@ bool CharacterClass::ReadFromStream( TGStream *stream ) {
 			for ( int j = 0; j < count; j++ ) {
 				if ( stream->ReadBool() ) {
 					RandomAnimation *animation = new RandomAnimation;
-					animation->name = stream->VirtualSlot10( -1 );
+					animation->name = stream->ReadAllocatedString( -1 );
 					animation->unknown04 = stream->ReadLong();
 					animation->weight = stream->ReadLong();
 					randomAnimations[i]->SetAt( j, animation );
@@ -3535,14 +3547,14 @@ bool CharacterClass::ReadFromStream( TGStream *stream ) {
 			}
 		}
 	}
-	unknown100 = stream->ReadLong();
-	unknown11C = stream->ReadLong();
-	unknown138 = stream->ReadLong();
+	standingRandomWeight = stream->ReadLong();
+	sittingRandomWeight = stream->ReadLong();
+	otherRandomWeight = stream->ReadLong();
 	randomAnimationEnabled = stream->ReadBool();
 	randomAnimationChance = stream->ReadFloat();
-	unknown144 = stream->ReadFloat();
+	randomAnimationDelay = stream->ReadFloat();
 	extra = stream->ReadBool();
-	unknownC8 = stream->ReadFloat();
+	extraWalkTimer = stream->ReadFloat();
 
 	long actionID = stream->ReadID();
 	if ( actionID != 0 ) {
@@ -3550,7 +3562,7 @@ bool CharacterClass::ReadFromStream( TGStream *stream ) {
 		currentAnimation->actionID = actionID;
 		currentAnimation->type = stream->ReadLong();
 		currentAnimation->flags = stream->ReadLong();
-		currentAnimation->name = stream->VirtualSlot10( -1 );
+		currentAnimation->name = stream->ReadAllocatedString( -1 );
 	} else {
 		currentAnimation = NULL;
 	}
@@ -3559,7 +3571,7 @@ bool CharacterClass::ReadFromStream( TGStream *stream ) {
 		animation->actionID = stream->ReadID();
 		animation->type = stream->ReadLong();
 		animation->flags = stream->ReadLong();
-		animation->name = stream->VirtualSlot10( -1 );
+		animation->name = stream->ReadAllocatedString( -1 );
 		queuedAnimations.AddTail( animation );
 	}
 
@@ -3578,25 +3590,25 @@ bool CharacterClass::ReadFromStream( TGStream *stream ) {
 	numPositionZooms = stream->ReadLong();
 	positionZooms = numPositionZooms == 0 ? NULL : (PositionZoom *)malloc( numPositionZooms * sizeof( PositionZoom ) );
 	for ( i = 0; i < numPositionZooms; i++ ) {
-		positionZooms[i].position = stream->VirtualSlot10( -1 );
+		positionZooms[i].position = stream->ReadAllocatedString( -1 );
 		positionZooms[i].zoom = stream->ReadFloat();
-		positionZooms[i].lookAtName = stream->VirtualSlot10( -1 );
+		positionZooms[i].lookAtName = stream->ReadAllocatedString( -1 );
 	}
-	characterName = stream->VirtualSlot10( -1 );
+	characterName = stream->ReadAllocatedString( -1 );
 	lookAtAdj.x = stream->ReadFloat();
 	lookAtAdj.y = stream->ReadFloat();
 	lookAtAdj.z = stream->ReadFloat();
 
 	g_kModelManager.LoadModel( bodyFile, animNodeName, NULL );
-	Unknown667ED0( bodyFile, headFile, 0 );
+	LoadModels( bodyFile, headFile, 0 );
 	ReplaceBodyAndHead( NULL, replacementFile );
 	delete animNodeName;
-	long savedAnimNode = stream->VirtualSlot16();
+	long savedAnimNode = stream->ReadPointer();
 	pointerMap.Add( savedAnimNode, GetAnimNode() );
 
 	while ( stream->ReadBool() == true ) {
-		char *name_ = stream->VirtualSlot10( -1 );
-		char *image = stream->VirtualSlot10( -1 );
+		char *name_ = stream->ReadAllocatedString( -1 );
+		char *image = stream->ReadAllocatedString( -1 );
 		if ( name_ != NULL ) {
 			if ( image != NULL ) {
 				AddFacialImage( name_, image );
@@ -3607,10 +3619,10 @@ bool CharacterClass::ReadFromStream( TGStream *stream ) {
 			delete image;
 		}
 	}
-	pointerMap.Add( stream->VirtualSlot16(), overlayManager );
+	pointerMap.Add( stream->ReadPointer(), overlayManager );
 	menuEnabled = stream->ReadBool();
 
-	char *databaseName = stream->VirtualSlot10( -1 );
+	char *databaseName = stream->ReadAllocatedString( -1 );
 	if ( databaseName != NULL ) {
 		database = g_kLocalizationManager.Load( databaseName, false );
 	} else {
@@ -3692,14 +3704,14 @@ void CharacterClass::PostFixUp( void ) {
 
 /*
 ================
-CharacterClass::VirtualSlot66
+CharacterClass::Restore
 
 Puts the character back at its location, as if it had just been set
 there, and hides its status box.
 ================
 */
 // FUNCTION: STBC 0x0066ee50
-void CharacterClass::VirtualSlot66( void ) {
+void CharacterClass::Restore( void ) {
 	UpdateNodeOnly();
 	char *location_ = location;
 	location = NULL;

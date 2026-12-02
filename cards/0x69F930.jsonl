@@ -1,3 +1,4 @@
 {"date": "2026-11-04", "kind": "score", "lane": "game-72", "commit": "393e86d24d", "from": null, "to": 86.1, "status": "DIFF"}
 {"date": "2026-11-16", "kind": "group", "lane": "levers-rework", "by": "opus", "group": "slot-reuse", "how": "framemap: retail keeps some of one variable's values in another's slot: one variable reused, or scopes that let them share"}
 {"date": "2026-11-19", "kind": "score", "lane": "untried-game", "commit": "d062175954", "from": 95.4, "to": 100.0, "status": "MATCH"}
+{"date": "2026-11-24", "kind": "try", "lane": "header-hypotheses", "by": "opus", "from": 100.0, "to": 100.0, "how": "header hypothesis S2 (SortedArray.h, lane header-hypotheses): Get nested inside if ( items != NULL ) as Remove/Delete(KEY): this match is lost (with 9 others in 8 units); the early return is solid, reverted", "wall": "control-flow", "group": "hdr-sortedarray-get"}

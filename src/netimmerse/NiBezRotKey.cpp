@@ -18,13 +18,19 @@
 // FUNCTION: STBC 0x0079d440 _$E22
 // FUNCTION: STBC 0x0079d450 _$E21
 
+// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
+// FUNCTION: STBC 0x0079d460 _$E39
+// FUNCTION: STBC 0x0079d470 _$E38
+// FUNCTION: STBC 0x0079d480 _$E42
+// FUNCTION: STBC 0x0079d490 _$E41
+
 /*
 ================
-NiBezRotKey::Register
+NiBezRotKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x79D0C0
-int NiBezRotKey::Register() {
+int NiBezRotKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;
@@ -95,21 +101,19 @@ The end keys take themselves for the missing neighbour.
 */
 // FUNCTION: STBC 0x79D230
 void NiBezRotKey::FillDerivedValues( NiRotKey **keys, unsigned int numKeys ) {
-	if ( numKeys < 2 ) {
-		return;
+	if ( numKeys >= 2 ) {
+		NiRotKey::FillDerivedValues( keys, numKeys );
+
+		NiBezRotKey **bezKeys = (NiBezRotKey **)keys;
+		bezKeys[0]->intQuat = NiQuaternion::Intermediate( bezKeys[0]->quat, bezKeys[0]->quat, bezKeys[1]->quat );
+
+		unsigned int last = numKeys - 1;
+		for ( unsigned int i = 1; i < last; i++ ) {
+			bezKeys[i]->intQuat = NiQuaternion::Intermediate( bezKeys[i - 1]->quat, bezKeys[i]->quat, bezKeys[i + 1]->quat );
+		}
+
+		bezKeys[last]->intQuat = NiQuaternion::Intermediate( bezKeys[numKeys - 2]->quat, bezKeys[last]->quat, bezKeys[last]->quat );
 	}
-
-	NiRotKey::FillDerivedValues( keys, numKeys );
-
-	NiBezRotKey **bezKeys = (NiBezRotKey **)keys;
-	bezKeys[0]->intQuat = NiQuaternion::Intermediate( bezKeys[0]->quat, bezKeys[0]->quat, bezKeys[1]->quat );
-
-	unsigned int last = numKeys - 1;
-	for ( unsigned int i = 1; i < last; i++ ) {
-		bezKeys[i]->intQuat = NiQuaternion::Intermediate( bezKeys[i - 1]->quat, bezKeys[i]->quat, bezKeys[i + 1]->quat );
-	}
-
-	bezKeys[last]->intQuat = NiQuaternion::Intermediate( bezKeys[numKeys - 2]->quat, bezKeys[last]->quat, bezKeys[last]->quat );
 }
 
 /*

@@ -28,7 +28,7 @@
 #include "TGStream.h"
 
 // GetObjType's value for a WarpEvent (the slot 1 at 0x43FAB0).
-#define WARPEVENT_TYPE		0x812A
+#define CT_WARP_EVENT		0x812A
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x0043fb20 ??_GWarpEvent@@UAEPAXI@Z @game/UtopiaModule
@@ -47,8 +47,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -102,7 +102,7 @@ WarpEvent::GetObjType
 */
 // FUNCTION: STBC 0x0043fab0 ?GetObjType@WarpEvent@@UAEHXZ @game/UtopiaModule
 inline int WarpEvent::GetObjType( void ) {
-	return WARPEVENT_TYPE;
+	return CT_WARP_EVENT;
 }
 
 /*
@@ -112,7 +112,7 @@ WarpEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x0043fac0 ?IsTypeOf@WarpEvent@@UAE_NH@Z @game/UtopiaModule
 inline bool WarpEvent::IsTypeOf( int type ) {
-	if ( type == WARPEVENT_TYPE ) {
+	if ( type == CT_WARP_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );
@@ -213,12 +213,12 @@ inline bool WarpEvent::ReadFromNetStream( TGStream *stream ) {
 
 /*
 ================
-WarpEvent::WriteToStream
+WarpEvent::Serialize
 ================
 */
-// FUNCTION: STBC 0x0043fca0 ?WriteToStream@WarpEvent@@UAE_NPAVTGStream@@@Z @game/UtopiaModule
-inline bool WarpEvent::WriteToStream( TGStream *stream ) {
-	TGEvent::WriteToStream( stream );
+// FUNCTION: STBC 0x0043fca0 ?Serialize@WarpEvent@@UAE_NPAVTGStream@@@Z @game/UtopiaModule
+inline bool WarpEvent::Serialize( TGStream *stream ) {
+	TGEvent::Serialize( stream );
 	if ( destinationSetName != NULL ) {
 		stream->WriteChar( (char)strlen( destinationSetName ) );
 		stream->Write( destinationSetName, strlen( destinationSetName ) );
@@ -240,12 +240,12 @@ inline bool WarpEvent::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-WarpEvent::ReadFromStream
+WarpEvent::UnSerialize
 ================
 */
-// FUNCTION: STBC 0x0043fd70 ?ReadFromStream@WarpEvent@@UAE_NPAVTGStream@@@Z @game/UtopiaModule
-inline bool WarpEvent::ReadFromStream( TGStream *stream ) {
-	TGEvent::ReadFromStream( stream );
+// FUNCTION: STBC 0x0043fd70 ?UnSerialize@WarpEvent@@UAE_NPAVTGStream@@@Z @game/UtopiaModule
+inline bool WarpEvent::UnSerialize( TGStream *stream ) {
+	TGEvent::UnSerialize( stream );
 	int length = stream->ReadChar();
 	if ( length == 0 ) {
 		destinationSetName = NULL;

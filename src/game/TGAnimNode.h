@@ -79,7 +79,7 @@ public:
 
 	// Gives the node a new vertex colour property and a new material
 	// property (white, with no emittance) in place of its own; retail
-	// 0x6C5520, no source yet. ShipClass::VirtualSlot66 calls it.
+	// 0x6C5520, no source yet. ShipClass::Restore calls it.
 	void	Unknown6C5520( void );
 	void	Unknown6C5680( void );
 

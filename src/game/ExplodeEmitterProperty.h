@@ -19,7 +19,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type ExplodeEmitterProperty::Cast (0x67DDE0) checks.
-#define EXPLODEEMITTERPROPERTY_TYPE		0x8144
+#define CT_EXPLODE_EMITTER_PROPERTY		0x8144
 
 // FUNCTION: STBC 0x0067e000 ??_GExplodeEmitterProperty@@UAEPAXI@Z
 // FUNCTION: STBC 0x0067e030 ??1ExplodeEmitterProperty@@UAE@XZ
@@ -30,7 +30,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0067de80 ?GetObjType@ExplodeEmitterProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return EXPLODEEMITTERPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_EXPLODE_EMITTER_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x0067ded0 ?GetClassName@ExplodeEmitterProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "ExplodeEmitterProperty"; }
@@ -53,7 +53,7 @@ ExplodeEmitterProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x0067de90
 inline bool ExplodeEmitterProperty::IsTypeOf( int type ) {
-	if ( type == EXPLODEEMITTERPROPERTY_TYPE ) {
+	if ( type == CT_EXPLODE_EMITTER_PROPERTY ) {
 		return true;
 	}
 	return EffectEmitterProperty::IsTypeOf( type );

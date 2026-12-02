@@ -19,8 +19,8 @@
 #include "NiTimeController.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007a7540 _$E238
-// FUNCTION: STBC 0x007a7560 _$E237
+// FUNCTION: STBC 0x007a7540 _$E140
+// FUNCTION: STBC 0x007a7560 _$E139
 // FUNCTION: STBC 0x007a7570 _$E17
 // FUNCTION: STBC 0x007a7580 _$E14
 // FUNCTION: STBC 0x007a7590 _$E16
@@ -31,8 +31,6 @@
 // FUNCTION: STBC 0x007a75e0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007a7370 _$E197
-// FUNCTION: STBC 0x007a7380 _$E196
 // FUNCTION: STBC 0x007a7520 _$E32
 // FUNCTION: STBC 0x007a7530 _$E31
 // FUNCTION: STBC 0x007a75f0 _$E35
@@ -40,11 +38,11 @@
 
 /*
 ================
-NiLinFloatKey::Register
+NiLinFloatKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x7A73D0
-int NiLinFloatKey::Register() {
+int NiLinFloatKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;

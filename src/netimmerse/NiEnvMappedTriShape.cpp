@@ -11,18 +11,18 @@
 // FUNCTION: STBC 0x007fb920 _$E49
 // FUNCTION: STBC 0x007fb930 _$E53
 // FUNCTION: STBC 0x007fb940 _$E57
-// FUNCTION: STBC 0x007fb950 _$E181
+// FUNCTION: STBC 0x007fb950 _$E79
 // FUNCTION: STBC 0x007fb960 _$E41
-// FUNCTION: STBC 0x007fb970 _$E123
-// FUNCTION: STBC 0x007fb980 _$E136
-// FUNCTION: STBC 0x007fb990 _$E186
+// FUNCTION: STBC 0x007fb970 _$E86
+// FUNCTION: STBC 0x007fb980 _$E99
+// FUNCTION: STBC 0x007fb990 _$E104
 // FUNCTION: STBC 0x007fb9a0 _$E191
 // FUNCTION: STBC 0x007fb9b0 _$E195
 // FUNCTION: STBC 0x007fb9c0 _$E199
 // FUNCTION: STBC 0x007fb9d0 _$E206
 // FUNCTION: STBC 0x007fb9e0 _$E214
-// FUNCTION: STBC 0x007fb9f0 _$E221
-// FUNCTION: STBC 0x007fba00 _$E225
+// FUNCTION: STBC 0x007fb9f0 _$E218
+// FUNCTION: STBC 0x007fba00 _$E222
 // FUNCTION: STBC 0x007fba10 _$E229
 // FUNCTION: STBC 0x007fba20 _$E233
 // FUNCTION: STBC 0x007fba30 _$E239
@@ -43,10 +43,10 @@ const NiRTTI NiEnvMappedTriShape::rtti( "NiEnvMappedTriShape", &NiTriShape::rtti
 
 /*
 ================
-NiEnvMappedTriShape::Register
+NiEnvMappedTriShape::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7FB0D0 ?Register@NiEnvMappedTriShape@@SAHXZ
+// FUNCTION: STBC 0x7FB0D0 ?RegisterLoader@NiEnvMappedTriShape@@SAHXZ
 NiImplementRegister( NiEnvMappedTriShape )
 
 /*
@@ -93,11 +93,11 @@ and counts it.
 // FUNCTION: STBC 0x7FB330
 void NiEnvMappedTriShape::Display( NiCamera *camera ) {
 	NiRender *renderer = camera->GetRenderer();
-	if ( !renderer->RegisterObject( this ) ) {
-		UpdateEnvMapTextures( camera->GetWorldLocation() );
-		camera->UpdateActivePlanes();
-		renderer->VirtualSlot42( worldTranslate, worldRotate, worldScale );
-		renderer->VirtualSlot45( GetShapeData(), GetWorldBound() );
+	if ( !renderer->SortObject( this ) ) {
+		UpdateReflection( camera->GetWorldLocation() );
+		camera->UpdateRenderClipPlanes();
+		renderer->SetModelTransform( worldTranslate, worldRotate, worldScale );
+		renderer->RenderShape( GetShapeData(), GetWorldBound() );
 		shapesDrawn++;
 		trianglesDrawn += GetShapeData()->GetTriangleCount();
 		verticesDrawn += GetShapeData()->GetVertexCount();
@@ -106,7 +106,7 @@ void NiEnvMappedTriShape::Display( NiCamera *camera ) {
 
 /*
 ================
-NiEnvMappedTriShape::UpdateEnvMapTextures
+NiEnvMappedTriShape::UpdateReflection
 
 Reflects the direction from the shape's world bound to the camera about
 each world normal and sphere-maps the reflection into the vertex's texture
@@ -115,7 +115,7 @@ is generated.
 ================
 */
 // FUNCTION: STBC 0x7FB3F0
-void NiEnvMappedTriShape::UpdateEnvMapTextures( const NiPoint3 &cameraLocation ) {
+void NiEnvMappedTriShape::UpdateReflection( const NiPoint3 &cameraLocation ) {
 	NiPoint3 view = cameraLocation - GetWorldBound().GetCenter();
 	view.Unitize();
 
@@ -169,15 +169,15 @@ void NiEnvMappedTriShape::CopyMembers( NiEnvMappedTriShape *dest ) {
 
 /*
 ================
-NiEnvMappedTriShape::CreateObject
+NiEnvMappedTriShape::CreateFromStream
 
 Creates the shape and loads it.
 ================
 */
 // FUNCTION: STBC 0x7FB610
-void NiEnvMappedTriShape::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiEnvMappedTriShape::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiEnvMappedTriShape *shape = new NiEnvMappedTriShape;
-	stream.SetLoadRecord( new NiEnvMappedTriShapeLoadRecord );
+	stream.SetLoadRecord( new NiEnvMappedTriShape::LinkRecord );
 	shape->LoadBinary( stream );
 	object = shape;
 }

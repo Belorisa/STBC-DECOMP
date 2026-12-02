@@ -3,7 +3,7 @@
 
 	DamagePolygonizer.cpp
 
-	Turns a VisibleDamage's volumes into triangles.
+	Turns a Damage's volumes into triangles.
 
 ===============================================================================
 */
@@ -17,10 +17,16 @@
 #include "NiLines.h"
 #include "NiLinesData.h"
 #include "NiMain.h"
+// retail's run registers NiFlipController (0x4C50F0)
+#include "NiFlipController.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004c4bb0 _$E447
-// FUNCTION: STBC 0x004c4bd0 _$E446
+// FUNCTION: STBC 0x004c4bb0 _$E451
+// FUNCTION: STBC 0x004c4bd0 _$E450
+
+// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
+// FUNCTION: STBC 0x004c50f0 _$E434
+// FUNCTION: STBC 0x004c5100 _$E433
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004c2510 _$E32
@@ -33,8 +39,8 @@
 // FUNCTION: STBC 0x004c2930 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004c3b00 _$E45
-// FUNCTION: STBC 0x004c3b10 _$E44
+// FUNCTION: STBC 0x004c3b00 _$E52
+// FUNCTION: STBC 0x004c3b10 _$E51
 // FUNCTION: STBC 0x004c3b20 _$E70
 // FUNCTION: STBC 0x004c3b30 _$E69
 // FUNCTION: STBC 0x004c3b40 _$E82
@@ -43,55 +49,60 @@
 // FUNCTION: STBC 0x004c3b70 _$E85
 // FUNCTION: STBC 0x004c3b80 _$E90
 // FUNCTION: STBC 0x004c3b90 _$E89
-// FUNCTION: STBC 0x004c3ba0 _$E205
-// FUNCTION: STBC 0x004c3bb0 _$E204
-// FUNCTION: STBC 0x004c3c90 _$E219
-// FUNCTION: STBC 0x004c3ca0 _$E218
-// FUNCTION: STBC 0x004c3f90 _$E226
-// FUNCTION: STBC 0x004c3fa0 _$E225
-// FUNCTION: STBC 0x004c4150 _$E230
-// FUNCTION: STBC 0x004c4160 _$E229
-// FUNCTION: STBC 0x004c4170 _$E234
-// FUNCTION: STBC 0x004c4180 _$E233
-// FUNCTION: STBC 0x004c41d0 _$E238
-// FUNCTION: STBC 0x004c41e0 _$E237
-// FUNCTION: STBC 0x004c42a0 _$E244
-// FUNCTION: STBC 0x004c42b0 _$E243
-// FUNCTION: STBC 0x004c42c0 _$E210
-// FUNCTION: STBC 0x004c42d0 _$E209
-// FUNCTION: STBC 0x004c42e0 _$E214
-// FUNCTION: STBC 0x004c42f0 _$E213
-// FUNCTION: STBC 0x004c43c0 _$E147
-// FUNCTION: STBC 0x004c43d0 _$E146
-// FUNCTION: STBC 0x004c43e0 _$E160
-// FUNCTION: STBC 0x004c43f0 _$E159
-// FUNCTION: STBC 0x004c45d0 _$E180
-// FUNCTION: STBC 0x004c45e0 _$E179
+// FUNCTION: STBC 0x004c3ba0 _$E107
+// FUNCTION: STBC 0x004c3bb0 _$E106
+// FUNCTION: STBC 0x004c3c90 _$E122
+// FUNCTION: STBC 0x004c3ca0 _$E121
+// FUNCTION: STBC 0x004c3f90 _$E126
+// FUNCTION: STBC 0x004c3fa0 _$E125
+// FUNCTION: STBC 0x004c4150 _$E130
+// FUNCTION: STBC 0x004c4160 _$E129
+// FUNCTION: STBC 0x004c4170 _$E137
+// FUNCTION: STBC 0x004c4180 _$E136
+// FUNCTION: STBC 0x004c41d0 _$E141
+// FUNCTION: STBC 0x004c41e0 _$E140
+// FUNCTION: STBC 0x004c42a0 _$E147
+// FUNCTION: STBC 0x004c42b0 _$E146
+// FUNCTION: STBC 0x004c42c0 _$E112
+// FUNCTION: STBC 0x004c42d0 _$E111
+// FUNCTION: STBC 0x004c42e0 _$E116
+// FUNCTION: STBC 0x004c42f0 _$E115
+// FUNCTION: STBC 0x004c43c0 _$E207
+// FUNCTION: STBC 0x004c43d0 _$E206
+// FUNCTION: STBC 0x004c43e0 _$E220
+// FUNCTION: STBC 0x004c43f0 _$E219
+// FUNCTION: STBC 0x004c45d0 _$E265
+// FUNCTION: STBC 0x004c45e0 _$E264
 // FUNCTION: STBC 0x004c4890 _$E74
 // FUNCTION: STBC 0x004c48a0 _$E73
 // FUNCTION: STBC 0x004c4b90 _$E78
 // FUNCTION: STBC 0x004c4ba0 _$E77
-// FUNCTION: STBC 0x004c5110 _$E135
-// FUNCTION: STBC 0x004c5120 _$E134
-// FUNCTION: STBC 0x004c5130 _$E165
-// FUNCTION: STBC 0x004c5140 _$E164
-// FUNCTION: STBC 0x004c5150 _$E130
-// FUNCTION: STBC 0x004c5160 _$E129
-// FUNCTION: STBC 0x004c5170 _$E190
-// FUNCTION: STBC 0x004c5180 _$E189
-// FUNCTION: STBC 0x004c5190 _$E109
-// FUNCTION: STBC 0x004c51a0 _$E108
-// FUNCTION: STBC 0x004c51b0 _$E200
-// FUNCTION: STBC 0x004c51c0 _$E199
-// FUNCTION: STBC 0x004c51d0 _$E268
-// FUNCTION: STBC 0x004c51e0 _$E267
-// FUNCTION: STBC 0x004c51f0 _$E272
-// FUNCTION: STBC 0x004c5200 _$E271
+// FUNCTION: STBC 0x004c5110 _$E178
+// FUNCTION: STBC 0x004c5120 _$E177
+// FUNCTION: STBC 0x004c5130 _$E250
+// FUNCTION: STBC 0x004c5140 _$E249
+// FUNCTION: STBC 0x004c5150 _$E173
+// FUNCTION: STBC 0x004c5160 _$E172
+// FUNCTION: STBC 0x004c5170 _$E183
+// FUNCTION: STBC 0x004c5180 _$E182
+// FUNCTION: STBC 0x004c5190 _$E225
+// FUNCTION: STBC 0x004c51a0 _$E224
+// FUNCTION: STBC 0x004c51b0 _$E188
+// FUNCTION: STBC 0x004c51c0 _$E187
+// FUNCTION: STBC 0x004c51d0 _$E192
+// FUNCTION: STBC 0x004c51e0 _$E191
+// FUNCTION: STBC 0x004c51f0 _$E196
+// FUNCTION: STBC 0x004c5200 _$E195
+
+// Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
+// FUNCTION: STBC 0x004bcbc0 _$E437
 
 // DATA: STBC 0x00983c60
-// FUNCTION: STBC 0x004bcbd0 _$E432
+// FUNCTION: STBC 0x004bcbd0 _$E436
 FeatureCollector *MetaVolumePolygonizer::mesh = new FeatureCollector( false, false, false );
 // DATA: STBC 0x00984478
+// FUNCTION: STBC 0x004bcc40 _$E440
+// FUNCTION: STBC 0x004bcc50 _$E439
 NiColor MetaVolumePolygonizer::gridColors[5];
 // DATA: STBC 0x0098454c
 int MetaVolumePolygonizer::gridColorIndex;
@@ -102,19 +113,19 @@ unsigned int MetaVolumePolygonizer::cellBufferSize;
 // DATA: STBC 0x0098406c
 unsigned int MetaVolumePolygonizer::cubeEdges[256];
 // DATA: STBC 0x00983c68
-unsigned int MetaVolumePolygonizer::cubeTable983C68[256];
+unsigned int MetaVolumePolygonizer::cubeNeighbours[256];
 // DATA: STBC 0x00984504
 DamageBitArray *MetaVolumePolygonizer::unknown984504;
 // DATA: STBC 0x00984508
-unsigned int *MetaVolumePolygonizer::unknown984508;
+unsigned int *MetaVolumePolygonizer::runMasks;
 // DATA: STBC 0x0098450c
-unsigned short MetaVolumePolygonizer::unknown98450C;
+unsigned short MetaVolumePolygonizer::runMaskCount;
 // DATA: STBC 0x00984510
 unsigned char *MetaVolumePolygonizer::unknown984510;
 // DATA: STBC 0x00984520
-unsigned char *MetaVolumePolygonizer::unknown984520;
+unsigned char *MetaVolumePolygonizer::pointBuffer;
 // DATA: STBC 0x00984524
-unsigned int MetaVolumePolygonizer::unknown984524;
+unsigned int MetaVolumePolygonizer::pointBufferSize;
 // DATA: STBC 0x00984528
 float *MetaVolumePolygonizer::layerWeightBlocks[2];
 // DATA: STBC 0x00984530
@@ -132,11 +143,11 @@ int MetaVolumePolygonizer::usedBufferSize;
 
 /*
 ================
-MetaVolumePolygonizer::Init
+MetaVolumePolygonizer::Initialize
 ================
 */
 // FUNCTION: STBC 0x004bcc70
-void MetaVolumePolygonizer::Init() {
+void MetaVolumePolygonizer::Initialize() {
 	if ( mesh == NULL ) {
 		mesh = new FeatureCollector( false, false, false );
 	}
@@ -150,17 +161,17 @@ void MetaVolumePolygonizer::Init() {
 
 /*
 ================
-MetaVolumePolygonizer::Shutdown
+MetaVolumePolygonizer::Terminate
 ================
 */
 // FUNCTION: STBC 0x004bcd80
 // PARKED: register choice: retail loads the bit array pointer into EAX and copies it to EDI for its delete, this build loads EDI directly; the rest is exact
-void MetaVolumePolygonizer::Shutdown() {
+void MetaVolumePolygonizer::Terminate() {
 	delete mesh;
 	mesh = NULL;
-	delete [] unknown984508;
-	unknown984508 = NULL;
-	unknown98450C = 0;
+	delete [] runMasks;
+	runMasks = NULL;
+	runMaskCount = 0;
 	delete [] unknown984510;
 	unknown984510 = NULL;
 	delete unknown984504;
@@ -179,8 +190,8 @@ void MetaVolumePolygonizer::Shutdown() {
 	delete [] layerWeighedBlocks[1];
 	layerWeighedBlocks[1] = NULL;
 	layerBlockSize = 0;
-	delete [] unknown984520;
-	unknown984524 = 0;
+	delete [] pointBuffer;
+	pointBufferSize = 0;
 }
 
 /*
@@ -191,14 +202,14 @@ For each pattern of a cell's eight corners (bit n is corner n, x fastest),
 one bit per part of the cell's 3x3x3 lattice other than its centre: the
 corners, the edges' midpoints and the faces' centres, in lattice order.
 cubeEdges has a part's bit when every corner it touches is set,
-cubeTable983C68 when any is.
+cubeNeighbours when any is.
 ================
 */
 // FUNCTION: STBC 0x004bce80
 void MetaVolumePolygonizer::BuildTables() {
 	for ( int i = 0; i < 256; i++ ) {
 		cubeEdges[i] = 0;
-		cubeTable983C68[i] = 0;
+		cubeNeighbours[i] = 0;
 		bool c0 = ( i & 0x1 ) != 0;
 		bool c1 = ( i & 0x2 ) != 0;
 		bool c2 = ( i & 0x4 ) != 0;
@@ -208,52 +219,52 @@ void MetaVolumePolygonizer::BuildTables() {
 		bool c6 = ( i & 0x40 ) != 0;
 		bool c7 = ( i & 0x80 ) != 0;
 
-		if ( c0 ) { cubeEdges[i] |= 0x1; cubeTable983C68[i] |= 0x1; }
+		if ( c0 ) { cubeEdges[i] |= 0x1; cubeNeighbours[i] |= 0x1; }
 		if ( c0 && c1 ) { cubeEdges[i] |= 0x2; }
-		if ( c0 || c1 ) { cubeTable983C68[i] |= 0x2; }
-		if ( c1 ) { cubeEdges[i] |= 0x4; cubeTable983C68[i] |= 0x4; }
+		if ( c0 || c1 ) { cubeNeighbours[i] |= 0x2; }
+		if ( c1 ) { cubeEdges[i] |= 0x4; cubeNeighbours[i] |= 0x4; }
 		if ( c0 && c2 ) { cubeEdges[i] |= 0x8; }
-		if ( c0 || c2 ) { cubeTable983C68[i] |= 0x8; }
+		if ( c0 || c2 ) { cubeNeighbours[i] |= 0x8; }
 		if ( c0 && c1 && c2 && c3 ) { cubeEdges[i] |= 0x10; }
-		if ( c0 || c1 || c2 || c3 ) { cubeTable983C68[i] |= 0x10; }
+		if ( c0 || c1 || c2 || c3 ) { cubeNeighbours[i] |= 0x10; }
 		if ( c1 && c3 ) { cubeEdges[i] |= 0x20; }
-		if ( c1 || c3 ) { cubeTable983C68[i] |= 0x20; }
-		if ( c2 ) { cubeEdges[i] |= 0x40; cubeTable983C68[i] |= 0x40; }
+		if ( c1 || c3 ) { cubeNeighbours[i] |= 0x20; }
+		if ( c2 ) { cubeEdges[i] |= 0x40; cubeNeighbours[i] |= 0x40; }
 		if ( c2 && c3 ) { cubeEdges[i] |= 0x80; }
-		if ( c2 || c3 ) { cubeTable983C68[i] |= 0x80; }
-		if ( c3 ) { cubeEdges[i] |= 0x100; cubeTable983C68[i] |= 0x100; }
+		if ( c2 || c3 ) { cubeNeighbours[i] |= 0x80; }
+		if ( c3 ) { cubeEdges[i] |= 0x100; cubeNeighbours[i] |= 0x100; }
 
 		if ( c0 && c4 ) { cubeEdges[i] |= 0x200; }
-		if ( c0 || c4 ) { cubeTable983C68[i] |= 0x200; }
+		if ( c0 || c4 ) { cubeNeighbours[i] |= 0x200; }
 		if ( c0 && c1 && c4 && c5 ) { cubeEdges[i] |= 0x400; }
-		if ( c0 || c1 || c4 || c5 ) { cubeTable983C68[i] |= 0x400; }
+		if ( c0 || c1 || c4 || c5 ) { cubeNeighbours[i] |= 0x400; }
 		if ( c1 && c5 ) { cubeEdges[i] |= 0x800; }
-		if ( c1 || c5 ) { cubeTable983C68[i] |= 0x800; }
+		if ( c1 || c5 ) { cubeNeighbours[i] |= 0x800; }
 		if ( c0 && c2 && c4 && c6 ) { cubeEdges[i] |= 0x1000; }
-		if ( c0 || c2 || c4 || c6 ) { cubeTable983C68[i] |= 0x1000; }
+		if ( c0 || c2 || c4 || c6 ) { cubeNeighbours[i] |= 0x1000; }
 		if ( c1 && c3 && c5 && c7 ) { cubeEdges[i] |= 0x2000; }
-		if ( c1 || c3 || c5 || c7 ) { cubeTable983C68[i] |= 0x2000; }
+		if ( c1 || c3 || c5 || c7 ) { cubeNeighbours[i] |= 0x2000; }
 		if ( c2 && c6 ) { cubeEdges[i] |= 0x4000; }
-		if ( c2 || c6 ) { cubeTable983C68[i] |= 0x4000; }
+		if ( c2 || c6 ) { cubeNeighbours[i] |= 0x4000; }
 		if ( c2 && c3 && c6 && c7 ) { cubeEdges[i] |= 0x8000; }
-		if ( c2 || c3 || c6 || c7 ) { cubeTable983C68[i] |= 0x8000; }
+		if ( c2 || c3 || c6 || c7 ) { cubeNeighbours[i] |= 0x8000; }
 		if ( c3 && c7 ) { cubeEdges[i] |= 0x10000; }
-		if ( c3 || c7 ) { cubeTable983C68[i] |= 0x10000; }
+		if ( c3 || c7 ) { cubeNeighbours[i] |= 0x10000; }
 
-		if ( c4 ) { cubeEdges[i] |= 0x20000; cubeTable983C68[i] |= 0x20000; }
+		if ( c4 ) { cubeEdges[i] |= 0x20000; cubeNeighbours[i] |= 0x20000; }
 		if ( c4 && c5 ) { cubeEdges[i] |= 0x40000; }
-		if ( c4 || c5 ) { cubeTable983C68[i] |= 0x40000; }
-		if ( c5 ) { cubeEdges[i] |= 0x80000; cubeTable983C68[i] |= 0x80000; }
+		if ( c4 || c5 ) { cubeNeighbours[i] |= 0x40000; }
+		if ( c5 ) { cubeEdges[i] |= 0x80000; cubeNeighbours[i] |= 0x80000; }
 		if ( c4 && c6 ) { cubeEdges[i] |= 0x100000; }
-		if ( c4 || c6 ) { cubeTable983C68[i] |= 0x100000; }
+		if ( c4 || c6 ) { cubeNeighbours[i] |= 0x100000; }
 		if ( c4 && c5 && c6 && c7 ) { cubeEdges[i] |= 0x200000; }
-		if ( c4 || c5 || c6 || c7 ) { cubeTable983C68[i] |= 0x200000; }
+		if ( c4 || c5 || c6 || c7 ) { cubeNeighbours[i] |= 0x200000; }
 		if ( c5 && c7 ) { cubeEdges[i] |= 0x400000; }
-		if ( c5 || c7 ) { cubeTable983C68[i] |= 0x400000; }
-		if ( c6 ) { cubeEdges[i] |= 0x800000; cubeTable983C68[i] |= 0x800000; }
+		if ( c5 || c7 ) { cubeNeighbours[i] |= 0x400000; }
+		if ( c6 ) { cubeEdges[i] |= 0x800000; cubeNeighbours[i] |= 0x800000; }
 		if ( c6 && c7 ) { cubeEdges[i] |= 0x1000000; }
-		if ( c6 || c7 ) { cubeTable983C68[i] |= 0x1000000; }
-		if ( c7 ) { cubeEdges[i] |= 0x2000000; cubeTable983C68[i] |= 0x2000000; }
+		if ( c6 || c7 ) { cubeNeighbours[i] |= 0x1000000; }
+		if ( c7 ) { cubeEdges[i] |= 0x2000000; cubeNeighbours[i] |= 0x2000000; }
 	}
 }
 
@@ -263,13 +274,13 @@ MetaVolumePolygonizer::MetaVolumePolygonizer
 ================
 */
 // FUNCTION: STBC 0x004bd2d0
-MetaVolumePolygonizer::MetaVolumePolygonizer() : volumes( 2 ), unknownAC( 50 ), grids( 2 ) {
-	unknown108 = NULL;
+MetaVolumePolygonizer::MetaVolumePolygonizer() : volumes( 2 ), floodQueue( 50 ), grids( 2 ) {
+	intactPoints = NULL;
 	grid = NULL;
-	unknown08 = false;
-	unknown09 = false;
+	breakableComponentsEnabled = false;
+	volumeDamageGeometryEnabled = false;
 	cellCount = 0;
-	unknownC4 = 0;
+	seedCount = 0;
 }
 
 /*
@@ -279,12 +290,12 @@ MetaVolumePolygonizer::~MetaVolumePolygonizer
 */
 // FUNCTION: STBC 0x004bd4d0
 MetaVolumePolygonizer::~MetaVolumePolygonizer() {
-	NiTMapIterator pos = unknown88.GetFirstPos();
-	delete unknown108;
+	NiTMapIterator pos = clippedVoxelTris.GetFirstPos();
+	delete intactPoints;
 	while ( pos ) {
 		__int64 key;
-		DamageIndexBlock *block;
-		unknown88.GetNext( pos, key, block );
+		IndexChunk *block;
+		clippedVoxelTris.GetNext( pos, key, block );
 		delete block;
 	}
 	delete grid;
@@ -321,11 +332,16 @@ static const int cubeCornerOrder[4] = { 0, 1, 3, 2 };
 
 /*
 ================
-MetaVolumePolygonizer::CreateDebugNode
+MetaVolumePolygonizer::SetUpSceneGraph
+
+The name is DamageTool.exe's (?SetUpSceneGraph@MetaVolumePolygonizer@@QAEXPAVNiNode@@PAVNiTextureProperty@@@Z,
+0x413FA0: the same node, its properties and its attachment, in an
+earlier revision without the material and the grid), and so is the
+NiTextureProperty * (the same code as an NiProperty * here).
 ================
 */
 // FUNCTION: STBC 0x004bd7a0
-void MetaVolumePolygonizer::CreateDebugNode( NiNode *parent, NiProperty *property ) {
+void MetaVolumePolygonizer::SetUpSceneGraph( NiNode *parent, NiTextureProperty *property ) {
 	// MATCH-PENDING: R17, exact only through the invented DamageVoxelGrid::SetDebugNode (DamageVoxelGrid.h), the one more inline site after the AttachChild that keeps SetClampMode's SetField out of line as retail's; no evidence shows it (user's ruling, 2026-11-18)
 	debugNode = new NiNode;
 	debugNode->AttachProperty( property );
@@ -367,14 +383,15 @@ void MetaVolumePolygonizer::AddVolume( MetaVolume *volume ) {
 
 /*
 ================
-MetaVolumePolygonizer::NextVolume
+MetaVolumePolygonizer::GatherLiveVolumes
 
 The cells around the volume run from its box less one cell up to its box
-plus two, clamped to the grid.
+plus two, clamped to the grid. The name is DamageTool.exe's
+(GatherLiveVolumes, 0x414230, which takes the box as parameters).
 ================
 */
 // FUNCTION: STBC 0x004bdab0
-bool MetaVolumePolygonizer::NextVolume( void ) {
+bool MetaVolumePolygonizer::GatherLiveVolumes( void ) {
 	nearVolumes.RemoveAll();
 	if ( volumes.GetSize() == 0 ) {
 		return false;
@@ -391,7 +408,7 @@ bool MetaVolumePolygonizer::NextVolume( void ) {
 	}
 	NiPoint3 low( boxLower[0] * cellSize + boundMin.x, boxLower[1] * cellSize + boundMin.y, boxLower[2] * cellSize + boundMin.z );
 	NiPoint3 high( boxUpper[0] * cellSize + boundMin.x, boxUpper[1] * cellSize + boundMin.y, boxUpper[2] * cellSize + boundMin.z );
-	volumeList->GetVolumesInBox( &low, &high, &nearVolumes );
+	volumeList->GetInfluencing( low, high, nearVolumes );
 	return true;
 }
 
@@ -401,11 +418,10 @@ MetaVolumePolygonizer::UpdateVoxel
 
 The corners' weights are kept per layer of the box, so each grid point is
 weighed once; a point weighed here for the first time loses its bit in
-unknown108 when its weight passes unknown04.
+intactPoints when its weight passes breakLevel.
 ================
 */
 // FUNCTION: STBC 0x004bdc30
-// PARKED: x87 operand order of the corner offsets (retail loads the corner, then adds cellSize; += and both explicit orders give fld cellSize first)
 void MetaVolumePolygonizer::UpdateVoxel( Voxel &cube, unsigned short x, unsigned short y, unsigned short z ) {
 	cube.x = x;
 	cube.y = y;
@@ -413,25 +429,26 @@ void MetaVolumePolygonizer::UpdateVoxel( Voxel &cube, unsigned short x, unsigned
 	float cornerX = x * cellSize + boundMin.x;
 	float cornerY = y * cellSize + boundMin.y;
 	float cornerZ = z * cellSize + boundMin.z;
+	NiPoint3 *cubeCorners = cube.corners;
 	int i;
 	for ( i = 0; i < 8; i++ ) {
-		cube.corners[i].x = cornerX;
-		cube.corners[i].y = cornerY;
-		cube.corners[i].z = cornerZ;
+		cubeCorners[i].x = cornerX;
+		cubeCorners[i].y = cornerY;
+		cubeCorners[i].z = cornerZ;
 	}
-	cube.corners[1].y += cellSize;
-	cube.corners[2].x += cellSize;
-	cube.corners[2].y += cellSize;
-	cube.corners[3].x += cellSize;
-	cube.corners[4].z += cellSize;
-	cube.corners[5].y += cellSize;
-	cube.corners[5].z += cellSize;
-	cube.corners[6].x += cellSize;
-	cube.corners[6].y += cellSize;
-	cube.corners[6].z += cellSize;
-	cube.corners[7].x += cellSize;
-	cube.corners[7].z += cellSize;
-	if ( unknown09 ) {
+	cubeCorners[1].y += cellSize;
+	cubeCorners[2].x += cellSize;
+	cubeCorners[2].y += cellSize;
+	cubeCorners[3].x += cellSize;
+	cubeCorners[4].z += cellSize;
+	cubeCorners[5].y += cellSize;
+	cubeCorners[5].z += cellSize;
+	cubeCorners[6].x += cellSize;
+	cubeCorners[6].y += cellSize;
+	cubeCorners[6].z += cellSize;
+	cubeCorners[7].x += cellSize;
+	cubeCorners[7].z += cellSize;
+	if ( volumeDamageGeometryEnabled ) {
 		cube.key = ( (__int64)x << 32 ) | ( (__int64)y << 16 ) | z;
 	}
 
@@ -440,31 +457,31 @@ void MetaVolumePolygonizer::UpdateVoxel( Voxel &cube, unsigned short x, unsigned
 		int index = ( y + cubeCornerOffsets[i][1] - boxLower[1] ) * layerSize[0] - boxLower[0] + x + cubeCornerOffsets[i][0];
 		if ( !layerWeighed[0][index] ) {
 			weighed[i] = true;
-			layerWeights[0][index] = MetaVolume::GetTotalStrength( &cube.corners[i], &nearVolumes );
+			layerWeights[0][index] = MetaVolumePool::GetSampleAtPoint( cube.corners[i], nearVolumes );
 			layerWeighed[0][index] = true;
 		}
 		cube.weights[i] = layerWeights[0][index];
 		if ( !layerWeighed[1][index] ) {
 			weighed[i] = true;
-			layerWeights[1][index] = MetaVolume::GetTotalStrength( &cube.corners[i + 4], &nearVolumes );
+			layerWeights[1][index] = MetaVolumePool::GetSampleAtPoint( cube.corners[i + 4], nearVolumes );
 			layerWeighed[1][index] = true;
 		}
 		cube.weights[i + 4] = layerWeights[1][index];
 	}
-	if ( !unknown08 ) {
+	if ( !breakableComponentsEnabled ) {
 		return;
 	}
 
 	unsigned int corners = 0;
 	for ( i = 0; i < 4; i++ ) {
 		int corner = cubeCornerOrder[i];
-		if ( cube.weights[corner] > unknown04 ) {
+		if ( cube.weights[corner] > breakLevel ) {
 			if ( weighed[corner] ) {
 				ClearPoint( x + cubeCornerOffsets[corner][0], y + cubeCornerOffsets[corner][1], z );
 			}
 			corners |= 1 << corner;
 		}
-		if ( cube.weights[corner + 4] > unknown04 ) {
+		if ( cube.weights[corner + 4] > breakLevel ) {
 			if ( weighed[corner] ) {
 				ClearPoint( x + cubeCornerOffsets[corner][0], y + cubeCornerOffsets[corner][1], z + 1 );
 			}
@@ -475,16 +492,16 @@ void MetaVolumePolygonizer::UpdateVoxel( Voxel &cube, unsigned short x, unsigned
 		return;
 	}
 	if ( corners == 0xFF ) {
-		if ( !unknown09 ) {
+		if ( !volumeDamageGeometryEnabled ) {
 			grid->Clear( x, y, z );
 		}
 		return;
 	}
-	unsigned int edges = voxelData->GetVoxelData()->Unknown4A9190( x, y, z );
-	if ( ( cubeEdges[~corners & 0xFF] & edges ) && ( cubeTable983C68[corners] & edges ) ) {
+	unsigned int edges = voxelData->GetVoxelData()->GetSurfaceCrossings( x, y, z );
+	if ( ( cubeEdges[~corners & 0xFF] & edges ) && ( cubeNeighbours[corners] & edges ) ) {
 		GetCornerBits( x, y, z );
-		unknownC8.Set( GetCellIndex( x, y, z ) );
-		if ( ++unknownC4 == 1 ) {
+		seedCells.Set( ( size[1] * z + y ) * size[0] + x );
+		if ( ++seedCount == 1 ) {
 			searchLower[0] = x;
 			searchLower[1] = y;
 			searchLower[2] = z;
@@ -513,18 +530,20 @@ void MetaVolumePolygonizer::UpdateVoxel( Voxel &cube, unsigned short x, unsigned
 
 /*
 ================
-MetaVolumePolygonizer::Unknown4BE1B0
+MetaVolumePolygonizer::WalkVoxels
 
-Builds the first kind of damage around the volume being worked on: each
+Builds the volume damage geometry around the volume being worked on: each
 cell of the box that the current grid has set and that no earlier volume
-reached (unknownA4) is weighed and turned into triangles, from the surface
-cell's tree when the voxel data has one and the second kind of damage is on.
-The weights are kept per layer of z and handed on to the next.
+reached (visitedCells) is weighed and turned into triangles, from the surface
+cell's tree when the voxel data has one and the volume damage geometry is on.
+The weights are kept per layer of z and handed on to the next. The name is
+DamageTool.exe's: its WalkVoxels (0x414650) is the same walk (the layer
+buffers, UpdateVoxel and both Polygonize forms), with the box passed in.
 ================
 */
 // FUNCTION: STBC 0x004be1b0
 // DRAFT: reload order at the x loop's exit: retail reloads y before z, this build z before y (one instruction apart); the rest is exact
-void MetaVolumePolygonizer::Unknown4BE1B0( void ) {
+void MetaVolumePolygonizer::WalkVoxels( void ) {
 	layerSize[0] = boxUpper[0] - boxLower[0] + 1;
 	layerSize[1] = boxUpper[1] - boxLower[1] + 1;
 	int count = layerSize[1] * layerSize[0];
@@ -549,15 +568,15 @@ void MetaVolumePolygonizer::Unknown4BE1B0( void ) {
 	Voxel cube;
 	float *weights;
 	unsigned char *weighed;
-	if ( unknown09 ) {
+	if ( volumeDamageGeometryEnabled ) {
 		for ( unsigned short z = boxLower[2]; z < boxUpper[2]; z++ ) {
 			for ( unsigned short y = boxLower[1]; y < boxUpper[1]; y++ ) {
 				for ( unsigned short x = boxLower[0]; x < boxUpper[0]; x++ ) {
-					if ( grid->IsSet( x, y, z ) && !unknownA4.TestAndSet( GetCellIndex( x, y, z ) ) ) {
+					if ( grid->IsSet( x, y, z ) && !visitedCells.TestAndSet( ( size[1] * z + y ) * size[0] + x ) ) {
 						UpdateVoxel( cube, x, y, z );
-						const VoxelBSPNode *cell;
-						if ( voxelData->GetVoxelData()->GetSurfaceCell( x, y, z, cell ) ) {
-							Polygonize( cube, voxelData->GetVoxelData()->GetTree( cell ) );
+						const NiBinaryVoxelData::VoxelPackedBsp *cell;
+						if ( voxelData->GetVoxelData()->VoxelIsBoundary( x, y, z, cell ) ) {
+							Polygonize( cube, voxelData->GetVoxelData()->Unpack( cell ) );
 						} else {
 							Polygonize( cube );
 						}
@@ -576,7 +595,7 @@ void MetaVolumePolygonizer::Unknown4BE1B0( void ) {
 		for ( unsigned short z = boxLower[2]; z < boxUpper[2]; z++ ) {
 			for ( unsigned short y = boxLower[1]; y < boxUpper[1]; y++ ) {
 				for ( unsigned short x = boxLower[0]; x < boxUpper[0]; x++ ) {
-					if ( grid->IsSet( x, y, z ) && !unknownA4.TestAndSet( GetCellIndex( x, y, z ) ) ) {
+					if ( grid->IsSet( x, y, z ) && !visitedCells.TestAndSet( ( size[1] * z + y ) * size[0] + x ) ) {
 						UpdateVoxel( cube, x, y, z );
 					}
 				}
@@ -602,9 +621,9 @@ follow, and the packed arrays become the shape's new data.
 ================
 */
 // FUNCTION: STBC 0x004be640
-// DRAFT: structure matches (both packs, the map walks with inline SetAt/RemoveAt, the shape rebuild); retail keeps the remap pointer and the vertex/triangle counts in frame slots and loads the mesh counts before copying this, 4 bytes more frame, register and slot order differ
+// DRAFT: structure matches (both packs, the map walks with inline SetAt/RemoveAt, the do-while block walk, the corner cursors, the shape rebuild); retail keeps this in EBX (ours ESI), the triangle list in EBP and the vertex/new-vertex counts in frame slots, 4 bytes more frame (one more 4-byte local, framemap)
 void MetaVolumePolygonizer::CollectFeatures( void ) {
-	int meshTriangles = mesh->triangleCount;
+	int meshTriangles = mesh->GetTriangleCount();
 	if ( meshTriangles == 0 ) {
 		return;
 	}
@@ -618,34 +637,35 @@ void MetaVolumePolygonizer::CollectFeatures( void ) {
 		remap = remapBuffer;
 	}
 	memset( remap, 0xFF, meshTriangles * 2 );
-	NiTMapIterator pos = unknown68.GetFirstPos();
+	NiTMapIterator pos = voxelTris.GetFirstPos();
 	int triangleCount = 0;
 	while ( pos ) {
 		__int64 key;
-		DamageVertexIndices triangles;
-		unknown68.GetNext( pos, key, triangles );
+		TriIndex triangles;
+		voxelTris.GetNext( pos, key, triangles );
 		for ( int i = 0; triangles.indices[i] != 0xFFFF; i++ ) {
 			remap[triangles.indices[i]] = triangleCount;
 			triangles.indices[i] = triangleCount++;
 		}
-		unknown68.SetAt( key, triangles );
+		voxelTris.SetAt( key, triangles );
 	}
-	pos = unknown88.GetFirstPos();
+	pos = clippedVoxelTris.GetFirstPos();
 	while ( pos ) {
 		__int64 key;
-		DamageIndexBlock *block;
-		unknown88.GetNext( pos, key, block );
-		for ( ; block != NULL; block = block->next ) {
+		IndexChunk *block;
+		clippedVoxelTris.GetNext( pos, key, block );
+		do {
 			for ( int i = 0; i < 12 && block->indices[i] != 0xFFFF; i++ ) {
 				remap[block->indices[i]] = triangleCount;
 				block->indices[i] = triangleCount++;
 			}
-		}
+			block = block->next;
+		} while ( block != NULL );
 	}
 	unsigned short *triList = new unsigned short[triangleCount * 3];
-	mesh->GetTriangles( triList, remap );
+	mesh->PackTris( triList, remap );
 
-	int vertexCount = mesh->vertexCount;
+	int vertexCount = mesh->GetVertexCount();
 	unsigned char *used;
 	if ( usedBufferSize < vertexCount ) {
 		delete [] usedBuffer;
@@ -656,11 +676,12 @@ void MetaVolumePolygonizer::CollectFeatures( void ) {
 		used = usedBuffer;
 	}
 	memset( used, 0, vertexCount );
+	unsigned short *corner = triList;
 	int t;
 	for ( t = 0; t < triangleCount; t++ ) {
-		used[triList[t * 3]] = 1;
-		used[triList[t * 3 + 1]] = 1;
-		used[triList[t * 3 + 2]] = 1;
+		used[*corner++] = 1;
+		used[*corner++] = 1;
+		used[*corner++] = 1;
 	}
 	if ( remapBufferSize < vertexCount * 2 ) {
 		delete [] remapBuffer;
@@ -678,77 +699,85 @@ void MetaVolumePolygonizer::CollectFeatures( void ) {
 			remap[v] = newVertexCount++;
 		}
 	}
-	pos = unknown78.GetFirstPos();
+	pos = sharedVertices.GetFirstPos();
 	while ( pos ) {
 		__int64 key;
 		VertexInfo vertex;
-		unknown78.GetNext( pos, key, vertex );
+		sharedVertices.GetNext( pos, key, vertex );
 		unsigned short moved = remap[vertex.index];
 		if ( moved == 0xFFFF ) {
-			unknown78.RemoveAt( key );
+			sharedVertices.RemoveAt( key );
 		} else {
 			vertex.index = moved;
-			vertex.unknown02 = 0;
-			unknown78.SetAt( key, vertex );
+			vertex.placed = 0;
+			sharedVertices.SetAt( key, vertex );
 		}
 	}
 	NiPoint3 *vertices = new NiPoint3[newVertexCount];
-	mesh->GetVertices( remap, vertices, NULL, NULL, NULL );
+	mesh->PackVerts( remap, vertices, NULL, NULL, NULL );
+	corner = triList;
 	for ( t = 0; t < triangleCount; t++ ) {
-		triList[t * 3] = remap[triList[t * 3]];
-		triList[t * 3 + 1] = remap[triList[t * 3 + 1]];
-		triList[t * 3 + 2] = remap[triList[t * 3 + 2]];
+		*corner = remap[*corner];
+		corner++;
+		*corner = remap[*corner];
+		corner++;
+		*corner = remap[*corner];
+		corner++;
 	}
-	if ( unknown9C != NULL && unknown9C->GetParent() != NULL ) {
-		unknown9C->GetParent()->DetachChild( unknown9C );
+	if ( damageShape != NULL && damageShape->GetParent() != NULL ) {
+		damageShape->GetParent()->DetachChild( damageShape );
 	}
 	NiPoint2 *textures = new NiPoint2[newVertexCount];
 	for ( v = 0; v < newVertexCount; v++ ) {
 		textures[v] = NiPoint2( ( vertices[v].z - boundMin.z ) / 20.0f, ( vertices[v].y - boundMin.y ) / 20.0f );
 	}
-	unknown9C = new NiTriShape( newVertexCount, vertices, NULL, NULL, textures, triangleCount, triList );
-	debugNode->AttachChild( unknown9C, false );
-	unknown9C->Update( 0.0f );
-	unknown9C->UpdateProperties();
-	unknown9C->UpdateEffects();
+	damageShape = new NiTriShape( newVertexCount, vertices, NULL, NULL, textures, triangleCount, triList );
+	debugNode->AttachChild( damageShape, false );
+	damageShape->Update( 0.0f );
+	damageShape->UpdateProperties();
+	damageShape->UpdateEffects();
 }
 
 /*
 ================
-MetaVolumePolygonizer::SetUnknown09
+MetaVolumePolygonizer::SetVolumeDamageGeometryEnabled
+
+(named after DamageableObject's setting that SetupModel hands it through
+Damage)
 ================
 */
 // FUNCTION: STBC 0x004bee40
-void MetaVolumePolygonizer::SetUnknown09( bool enable ) {
+void MetaVolumePolygonizer::SetVolumeDamageGeometryEnabled( bool enable ) {
 	if ( enable == true && voxelData != NULL && debugNode != NULL ) {
-		unknown09 = true;
+		volumeDamageGeometryEnabled = true;
 	} else {
-		unknown09 = false;
+		volumeDamageGeometryEnabled = false;
 	}
 }
 
 /*
 ================
-MetaVolumePolygonizer::SetUnknown08
+MetaVolumePolygonizer::SetBreakableComponentsEnabled
 
-Starts with every grid point's bit set and every cell's bit clear.
+Starts with every grid point's bit set and every cell's bit clear. Named
+after DamageableObject's setting that SetupModel hands it through Damage.
 ================
 */
 // FUNCTION: STBC 0x004bee70
-void MetaVolumePolygonizer::SetUnknown08( bool enable ) {
+void MetaVolumePolygonizer::SetBreakableComponentsEnabled( bool enable ) {
 	if ( enable == true && voxelData != NULL ) {
-		delete [] unknown108;
+		delete [] intactPoints;
 		unsigned int points = ( size[0] + 1 ) * ( size[1] + 1 ) * ( size[2] + 1 );
 		unsigned int bytes = ( points >> 3 ) + 1;
-		unknown108 = new unsigned char[bytes];
-		memset( unknown108, 0xFF, bytes );
-		unknownC8.SetSize( size[0] * size[1] * size[2] );
-		if ( unknownC8.bits != NULL ) {
-			memset( unknownC8.bits, 0, unknownC8.GetByteCount() );
+		intactPoints = new unsigned char[bytes];
+		memset( intactPoints, 0xFF, bytes );
+		seedCells.SetSize( size[0] * size[1] * size[2] );
+		if ( seedCells.bits != NULL ) {
+			memset( seedCells.bits, 0, seedCells.GetByteCount() );
 		}
-		unknown08 = true;
+		breakableComponentsEnabled = true;
 	} else {
-		unknown08 = false;
+		breakableComponentsEnabled = false;
 	}
 }
 
@@ -760,44 +789,44 @@ MetaVolumePolygonizer::Refresh
 // FUNCTION: STBC 0x004befa0
 // PARKED: inline budget: in the children's RemoveAll retail keeps the null smart pointer temporary in memory and destroys it out of line (0x401EA0), so it has no register free for zero; this build folds the temporary and caches zero in EBP; the rest follows
 void MetaVolumePolygonizer::Refresh( void ) {
-	if ( !unknown09 && !unknown08 ) {
+	if ( !volumeDamageGeometryEnabled && !breakableComponentsEnabled ) {
 		return;
 	}
-	if ( unknown08 ) {
-		if ( unknownC8.bits != NULL ) {
-			memset( unknownC8.bits, 0, unknownC8.GetByteCount() );
+	if ( breakableComponentsEnabled ) {
+		if ( seedCells.bits != NULL ) {
+			memset( seedCells.bits, 0, seedCells.GetByteCount() );
 		}
-		unknownC4 = 0;
+		seedCount = 0;
 		DeleteGrids();
 	}
 	if ( volumes.GetSize() == 0 ) {
 		return;
 	}
-	if ( unknown09 ) {
-		if ( unknown9C != NULL ) {
-			mesh->SetVertexArrays( unknown9C->GetShapeData()->GetVertexCount(), unknown9C->GetShapeData()->GetVertices(), NULL, NULL, NULL );
-			mesh->SetTriangleArray( unknown9C->GetShapeData()->GetTriangleCount(), unknown9C->GetTriList() );
+	if ( volumeDamageGeometryEnabled ) {
+		if ( damageShape != NULL ) {
+			mesh->SetBaseVertBuffer( damageShape->GetShapeData()->GetVertexCount(), damageShape->GetShapeData()->GetVertices(), NULL, NULL, NULL );
+			mesh->SetBaseTriBuffer( damageShape->GetShapeData()->GetTriangleCount(), damageShape->GetTriList() );
 		} else {
-			mesh->SetVertexArrays( 0, NULL, NULL, NULL, NULL );
-			mesh->SetTriangleArray( 0, NULL );
+			mesh->SetBaseVertBuffer( 0, NULL, NULL, NULL, NULL );
+			mesh->SetBaseTriBuffer( 0, NULL );
 		}
 	}
-	if ( unknownA4.bits != NULL ) {
-		memset( unknownA4.bits, 0, unknownA4.GetByteCount() );
+	if ( visitedCells.bits != NULL ) {
+		memset( visitedCells.bits, 0, visitedCells.GetByteCount() );
 	}
-	while ( NextVolume() ) {
-		Unknown4BE1B0();
+	while ( GatherLiveVolumes() ) {
+		WalkVoxels();
 	}
-	if ( unknown09 ) {
+	if ( volumeDamageGeometryEnabled ) {
 		CollectFeatures();
 	}
-	if ( !unknown08 ) {
+	if ( !breakableComponentsEnabled ) {
 		return;
 	}
-	if ( unknown138 != NULL ) {
-		unknown138->RemoveAllChildren();
+	if ( gridLinesNode != NULL ) {
+		gridLinesNode->RemoveAllChildren();
 	}
-	if ( unknownC4 == 0 ) {
+	if ( seedCount == 0 ) {
 		return;
 	}
 	int cells = size[2] * size[1] * size[0];
@@ -809,27 +838,27 @@ void MetaVolumePolygonizer::Refresh( void ) {
 		cellBuffers[1] = new unsigned char[bytes];
 		cellBufferSize = bytes;
 	}
-	unknownE4 = cellBuffers[0];
-	unknownE8 = cellBuffers[1];
+	groupCells = cellBuffers[0];
+	neighbourCells = cellBuffers[1];
 	do {
 		unsigned short cell[3];
 		FindSetCell( &cell[0], &cell[1], &cell[2] );
-		memset( unknownE4, 0, bytes );
-		memset( unknownE8, 0, bytes );
-		unknownF0[1] = cell[1];
-		unknownF6[1] = cell[1];
-		unknownEC = 0;
-		unknownF0[0] = cell[0];
-		unknownF0[2] = cell[2];
-		unknownF6[0] = cell[0];
-		unknownF6[2] = cell[2];
-		Unknown4C0830( cell[0], cell[1], cell[2] );
-		DamageVoxelGrid *grid_ = new DamageVoxelGrid( unknownE4, size, unknownEC, unknownF0, unknownF6, boundMin, cellSize, debugNode );
+		memset( groupCells, 0, bytes );
+		memset( neighbourCells, 0, bytes );
+		groupLower[1] = cell[1];
+		groupUpper[1] = cell[1];
+		groupCellCount = 0;
+		groupLower[0] = cell[0];
+		groupLower[2] = cell[2];
+		groupUpper[0] = cell[0];
+		groupUpper[2] = cell[2];
+		FloodGroup( cell[0], cell[1], cell[2] );
+		DamageVoxelGrid *grid_ = new DamageVoxelGrid( groupCells, size, groupCellCount, groupLower, groupUpper, boundMin, cellSize, debugNode );
 		grids.AddTail( grid_ );
-		if ( unknown138 != NULL ) {
-			unknown138->AttachChild( grid_->CreateLines( &gridColors[gridColorIndex++ % 5] ), false );
+		if ( gridLinesNode != NULL ) {
+			gridLinesNode->AttachChild( grid_->CreateLines( &gridColors[gridColorIndex++ % 5] ), false );
 		}
-	} while ( unknownC4 > 0 );
+	} while ( seedCount > 0 );
 }
 
 /*
@@ -841,11 +870,11 @@ MetaVolumePolygonizer::SetVoxelData
 // PARKED: inline budget: the corners go through SetExtents (DamageTool.exe 0x415380) as retail's nested level shows, each argument read through a fresh GetVoxelData as retail reads the sizes after the copies; retail calls both copies out of line (share < 57 at SetExtents, here 99) yet expands DecRefCount in the first assignment (share >= 68, here 51): about 200 units charged between them that this build doesn't have
 void MetaVolumePolygonizer::SetVoxelData( NiBinaryVoxelExtraData *data, bool clear ) {
 	voxelData = data;
-	SetExtents( voxelData->GetVoxelData()->unknown14, voxelData->GetVoxelData()->unknown20, voxelData->GetVoxelData()->sizeX,
+	SetExtents( voxelData->GetVoxelData()->boundMin, voxelData->GetVoxelData()->boundMax, voxelData->GetVoxelData()->sizeX,
 				voxelData->GetVoxelData()->sizeY, voxelData->GetVoxelData()->sizeZ );
-	cellSize = voxelData->GetVoxelData()->unknown10;
+	cellSize = voxelData->GetVoxelData()->cellSize;
 	cellCount = size[0] * size[1] * size[2];
-	unknownA4.SetSize( cellCount );
+	visitedCells.SetSize( cellCount );
 
 	unsigned short lower[3];
 	unsigned short upper[3];
@@ -861,8 +890,8 @@ void MetaVolumePolygonizer::SetVoxelData( NiBinaryVoxelExtraData *data, bool cle
 		for ( unsigned short z = 0; z < size[2]; z++ ) {
 			for ( unsigned short y = 0; y < size[1]; y++ ) {
 				for ( unsigned short x = 0; x < size[0]; x++ ) {
-					const VoxelBSPNode *cell;
-					if ( !voxelData->GetVoxelData()->IsSolid( x, y, z ) && !voxelData->GetVoxelData()->GetSurfaceCell( x, y, z, cell ) ) {
+					const NiBinaryVoxelData::VoxelPackedBsp *cell;
+					if ( !voxelData->GetVoxelData()->VoxelIsInside( x, y, z ) && !voxelData->GetVoxelData()->VoxelIsBoundary( x, y, z, cell ) ) {
 						grid->Clear( x, y, z );
 					}
 				}
@@ -1238,7 +1267,9 @@ static int cubeEdgeMidpoints[12][3] = {
 	{ 2, 0, 1 },
 };
 
-static const float EDGE_EPSILON = 1.0e-5f;
+// the weight difference below which an edge's crossing is taken at a corner
+// (invented name): a literal, as retail reads the shared 1e-5f constant
+#define EDGE_EPSILON	1.0e-5f
 
 /*
 ================
@@ -1250,11 +1281,11 @@ inline NiPoint3 MetaVolumePolygonizer::GetEdgePoint( const Voxel &cube, int from
 	const NiPoint3 &b = cube.corners[to];
 	float weightA = cube.weights[from];
 	float weightB = cube.weights[to];
-	float below = unknown00 - weightA;
+	float below = isoLevel - weightA;
 	if ( (float)fabs( below ) < EDGE_EPSILON ) {
 		return a;
 	}
-	return (float)fabs( unknown00 - weightB ) < EDGE_EPSILON ? b
+	return (float)fabs( isoLevel - weightB ) < EDGE_EPSILON ? b
 		: (float)fabs( weightA - weightB ) < EDGE_EPSILON ? a : a + below / ( weightB - weightA ) * ( b - a );
 }
 
@@ -1266,21 +1297,21 @@ Builds the triangles of a cell the model's surface crosses: the surface
 cell's tree cuts what the corner pattern gives, and the parts inside the
 model are added to the mesh as fans; the cell's key then lists the
 triangles added, in blocks of twelve. A cell with every corner set, with
-the second kind of damage off, is cleared from the grid.
+the breakable components off, is cleared from the grid.
 ================
 */
-// FUNCTION: STBC 0x004bf700 ?Polygonize@MetaVolumePolygonizer@@QAEXAAVVoxel@@PAUVoxelBSPTree@@@Z
-// DRAFT: inline budget: the call set is retail's except two sites: retail expands the closing NiTMap<__int64, DamageIndexBlock *>::SetAt (ours is 103 units short at it) and calls DamageVoxelGrid::Clear's DamageBitArray::Clear out of line (its share here is 85, retail's under 74: a cheap wrapper around the grid's Clear, or 5 more sites after it); the frame is 4 bytes larger and the registers differ from the edge loop on
-void MetaVolumePolygonizer::Polygonize( Voxel &cube, VoxelBSPTree *tree ) {
+// FUNCTION: STBC 0x004bf700 ?Polygonize@MetaVolumePolygonizer@@IAEXAAVVoxel@@PAVVoxelBsp@@@Z
+// PARKED: inline budget: the call set is retail's except the closing NiTMap<__int64, IndexChunk *>::SetAt, which retail expands (ours has 182 units at it, needs 192); with it expanded the list destructor's RemoveAll goes out of line by itself, as retail's; the frame is 4 bytes larger and the registers differ from the edge loop on
+void MetaVolumePolygonizer::Polygonize( Voxel &cube, VoxelBsp *tree ) {
 	unsigned int pattern = 0;
 	for ( int i = 0; i < 8; i++ ) {
-		if ( cube.weights[i] > unknown00 ) {
+		if ( cube.weights[i] > isoLevel ) {
 			pattern |= 1 << i;
 		}
 	}
 	PopVoxelClipedTris( cube.key );
 	if ( cubeEdgeFlags[pattern] == 0 ) {
-		if ( pattern == 0xFF && !unknown08 ) {
+		if ( pattern == 0xFF && !breakableComponentsEnabled ) {
 			grid->Clear( cube.x, cube.y, cube.z );
 		}
 		return;
@@ -1288,44 +1319,44 @@ void MetaVolumePolygonizer::Polygonize( Voxel &cube, VoxelBSPTree *tree ) {
 	unsigned int inverse = ~pattern & 0xFF;
 	for ( int edge = 0; edge < 12; edge++ ) {
 		if ( cubeEdgeFlags[inverse] & ( 1 << edge ) ) {
-			cube.unknown80[edge] = GetEdgePoint( cube, cubeEdgeCorners[edge][0], cubeEdgeCorners[edge][1] );
+			cube.edgePoints[edge] = GetEdgePoint( cube, cubeEdgeCorners[edge][0], cubeEdgeCorners[edge][1] );
 			cube.edgeVertices[edge] = -1;
 		} else {
 			cube.edgeVertices[edge] = -2;
 		}
 	}
-	VoxelPolygonList clipped( 2 );
+	NiTList<VoxelBsp::ClipedPoly *> clipped( 2 );
 	if ( cubeTriangleTable[inverse][0] != -1 ) {
 		int entry = 0;
 		do {
-			VoxelPolygon *polygon = new VoxelPolygon( 12 );
-			polygon->vertices[0] = cube.unknown80[cubeTriangleTable[inverse][entry]];
-			polygon->vertices[1] = cube.unknown80[cubeTriangleTable[inverse][entry + 1]];
-			polygon->vertices[2] = cube.unknown80[cubeTriangleTable[inverse][entry + 2]];
+			VoxelBsp::ClipedPoly *polygon = new VoxelBsp::ClipedPoly( 12 );
+			polygon->vertices[0] = cube.edgePoints[cubeTriangleTable[inverse][entry]];
+			polygon->vertices[1] = cube.edgePoints[cubeTriangleTable[inverse][entry + 1]];
+			polygon->vertices[2] = cube.edgePoints[cubeTriangleTable[inverse][entry + 2]];
 			polygon->count = 3;
-			tree->ClipInside( polygon, &clipped );
+			tree->Clip( polygon, &clipped );
 			entry += 3;
 		} while ( cubeTriangleTable[inverse][entry] != -1 );
 		if ( clipped.GetSize() > 0 ) {
 			int slot = 0;
-			DamageIndexBlock *list = new DamageIndexBlock;
-			DamageIndexBlock *block = list;
+			IndexChunk *list = new IndexChunk;
+			IndexChunk *block = list;
 			NiTListIterator pos = clipped.GetHeadPos();
 			while ( pos ) {
-				VoxelPolygon *polygon = clipped.GetNext( pos );
+				VoxelBsp::ClipedPoly *polygon = clipped.GetNext( pos );
 				unsigned short *indices = new unsigned short[polygon->count];
 				int i;
 				for ( i = 0; i < polygon->count; i++ ) {
-					indices[i] = mesh->AddVertex( &polygon->vertices[i], NULL, NULL, NULL );
+					indices[i] = mesh->PushVert( &polygon->vertices[i], NULL, NULL, NULL );
 				}
 				unsigned short first = indices[0];
 				for ( i = 2; i < polygon->count; i++ ) {
 					if ( slot == 12 ) {
 						slot = 0;
-						block->next = new DamageIndexBlock;
+						block->next = new IndexChunk;
 						block = block->next;
 					}
-					block->indices[slot++] = mesh->AddTriangle( first, indices[i - 1], indices[i] );
+					block->indices[slot++] = mesh->PushTri( first, indices[i - 1], indices[i] );
 				}
 				delete [] indices;
 				delete polygon;
@@ -1333,7 +1364,7 @@ void MetaVolumePolygonizer::Polygonize( Voxel &cube, VoxelBSPTree *tree ) {
 			if ( slot < 12 ) {
 				block->indices[slot] = 0xFFFF;
 			}
-			unknown88.SetAt( cube.key, list );
+			clippedVoxelTris.SetAt( cube.key, list );
 		}
 	}
 }
@@ -1345,22 +1376,22 @@ MetaVolumePolygonizer::Polygonize
 Builds the triangles of a cell from its corner pattern alone: the edges
 the surface crosses get a vertex in the mesh (one the neighbouring cells
 share, found by the edge's key), and the cell's key then lists the
-triangles added. A cell with every corner set, with the second kind of
-damage off, is cleared from the grid.
+triangles added. A cell with every corner set, with the breakable
+components off, is cleared from the grid.
 ================
 */
-// FUNCTION: STBC 0x004bfe80 ?Polygonize@MetaVolumePolygonizer@@QAEXAAVVoxel@@@Z
-// DRAFT: inline budget: retail calls NiTMap<__int64, VertexInfo>::SetAt (0x4C3E10) out of line at both sites with 468 units left (nested, or not a candidate: an empty VertexInfo() constructor gives exactly that, no evidence for it), calls DamageBitArray::Clear out of line (share 116 here, needs under 74) and expands the closing SetAt of unknown68 (needs 192, has 49); the interpolated edge point through one out-of-line copy constructor is retail's
+// FUNCTION: STBC 0x004bfe80 ?Polygonize@MetaVolumePolygonizer@@IAEXAAVVoxel@@@Z
+// PARKED: inline budget: retail calls NiTMap<__int64, VertexInfo>::SetAt (0x4C3E10) out of line at both sites with 505 units left yet expands the closing SetAt of voxelTris (same cost 192, 86 left here): impossible by budget in this order, so retail's two sites are no candidates (an empty VertexInfo() constructor does that; no evidence for it); the interpolated edge point through one out-of-line copy constructor is retail's
 void MetaVolumePolygonizer::Polygonize( Voxel &cube ) {
 	unsigned int pattern = 0;
 	for ( int i = 0; i < 8; i++ ) {
-		if ( cube.weights[i] > unknown00 ) {
+		if ( cube.weights[i] > isoLevel ) {
 			pattern |= 1 << i;
 		}
 	}
-	unknown68.RemoveAt( cube.key );
+	voxelTris.RemoveAt( cube.key );
 	if ( cubeEdgeFlags[pattern] == 0 ) {
-		if ( pattern == 0xFF && !unknown08 ) {
+		if ( pattern == 0xFF && !breakableComponentsEnabled ) {
 			grid->Clear( cube.x, cube.y, cube.z );
 		}
 		return;
@@ -1374,29 +1405,29 @@ void MetaVolumePolygonizer::Polygonize( Voxel &cube ) {
 			key = ( key << 16 ) | (unsigned short)( cube.y * 2 + cubeEdgeMidpoints[edge][1] );
 			key = ( key << 16 ) | (unsigned short)( cube.z * 2 + cubeEdgeMidpoints[edge][2] );
 			VertexInfo vertex;
-			if ( !unknown78.GetAt( key, vertex ) ) {
+			if ( !sharedVertices.GetAt( key, vertex ) ) {
 				NiPoint3 point = GetEdgePoint( cube, from, to );
-				vertex.index = mesh->AddVertex( &point, NULL, NULL, NULL );
-				vertex.unknown02 = 1;
-				unknown78.SetAt( key, vertex );
-			} else if ( vertex.unknown02 != 1 ) {
+				vertex.index = mesh->PushVert( &point, NULL, NULL, NULL );
+				vertex.placed = 1;
+				sharedVertices.SetAt( key, vertex );
+			} else if ( vertex.placed != 1 ) {
 				NiPoint3 point = GetEdgePoint( cube, from, to );
-				vertex.unknown02 = 1;
-				unknown78.SetAt( key, vertex );
-				mesh->SetVertex( vertex.index, &point, NULL, NULL, NULL );
+				vertex.placed = 1;
+				sharedVertices.SetAt( key, vertex );
+				mesh->SetVert( vertex.index, &point, NULL, NULL, NULL );
 			}
 			cube.edgeVertices[edge] = vertex.index;
 		}
 	}
-	DamageVertexIndices triangles;
+	TriIndex triangles;
 	memset( &triangles, 0xFF, sizeof( triangles ) );
 	const int *edges = cubeTriangleTable[inverse];
 	int added = 0;
 	while ( *edges != -1 ) {
-		triangles.indices[added++] = mesh->AddTriangle( (unsigned short)cube.edgeVertices[edges[0]], (unsigned short)cube.edgeVertices[edges[1]], (unsigned short)cube.edgeVertices[edges[2]] );
+		triangles.indices[added++] = mesh->PushTri( (unsigned short)cube.edgeVertices[edges[0]], (unsigned short)cube.edgeVertices[edges[1]], (unsigned short)cube.edgeVertices[edges[2]] );
 		edges += 3;
 	}
-	unknown68.SetAt( cube.key, triangles );
+	voxelTris.SetAt( cube.key, triangles );
 }
 
 
@@ -1437,12 +1468,15 @@ int MetaVolumePolygonizer::GetCornerBits( unsigned short x, unsigned short y, un
 
 /*
 ================
-MetaVolumePolygonizer::Unknown4C0650
+MetaVolumePolygonizer::GetNeighbourMask
+
+(name invented: FloodRun keeps the result per cell as the run's
+neighbour mask)
 ================
 */
 // FUNCTION: STBC 0x004c0650
-unsigned int MetaVolumePolygonizer::Unknown4C0650( unsigned short x, unsigned short y, unsigned short z ) {
-	unsigned int edges = voxelData->GetVoxelData()->Unknown4A9190( x, y, z );
+unsigned int MetaVolumePolygonizer::GetNeighbourMask( unsigned short x, unsigned short y, unsigned short z ) {
+	unsigned int edges = voxelData->GetVoxelData()->GetSurfaceCrossings( x, y, z );
 	if ( edges != 0 && grid->IsSet( x, y, z ) ) {
 		return cubeEdges[GetCornerBits( x, y, z )] & edges;
 	}
@@ -1458,9 +1492,9 @@ MetaVolumePolygonizer::FindSetCell
 void MetaVolumePolygonizer::FindSetCell( unsigned short *x, unsigned short *y, unsigned short *z ) {
 	for ( unsigned short cellZ = searchLower[2]; cellZ < searchUpper[2]; cellZ++ ) {
 		for ( unsigned short cellY = searchLower[1]; cellY < searchUpper[1]; cellY++ ) {
-			unsigned int index = GetCellIndex( searchLower[0], cellY, cellZ );
+			unsigned int index = ( size[1] * cellZ + cellY ) * size[0] + searchLower[0];
 			for ( unsigned short cellX = searchLower[0]; cellX < searchUpper[0]; index++, cellX++ ) {
-				if ( unknownC8.IsSet( index ) ) {
+				if ( seedCells.IsSet( index ) ) {
 					*x = cellX;
 					*y = cellY;
 					*z = cellZ;
@@ -1473,42 +1507,43 @@ void MetaVolumePolygonizer::FindSetCell( unsigned short *x, unsigned short *y, u
 
 /*
 ================
-MetaVolumePolygonizer::Unknown4C0830
+MetaVolumePolygonizer::FloodGroup
 
-Marks in unknownE4 the cells of unknownC8 connected to the cell, through
-the 26 neighbours, widening the box of unknownF0 and unknownF6 around
+Marks in groupCells the cells of seedCells connected to the cell, through
+the 26 neighbours, widening the box of groupLower and groupUpper around
 them: a run along x at a time, queueing the cells beside it. Then the
 cells of the box that the voxel data gives neighbours are marked in
-unknownE8, and unknownE8 is merged into unknownE4.
+neighbourCells, and neighbourCells is merged into groupCells (name
+invented, from the flood fill).
 ================
 */
 // FUNCTION: STBC 0x004c0830
-// DRAFT: retail keeps the row index in a frame slot and reads masks[cx] per row where this build strength-reduces a pointer; structure matches (the run, the eight neighbour rows written out as retail has them, the queue pop, the box scan marking the voxel data's neighbours in unknownE8, the merge; 191 branches against retail's 193); retail keeps NewItem out of line (0x4C47C0) at all 24 queued cells while this build expands it inside AddTail, and keeps the row flags and masks in frame slots; as a helper per row the inline budget ran out (12.5)
-void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, unsigned short z ) {
-	if ( unknown98450C < size[0] ) {
-		delete [] unknown984508;
-		unknown984508 = new unsigned int[size[0]];
-		unknown98450C = size[0];
+// DRAFT: the call set agrees (AllocNode 0x4C47C0 out of line at all 24 cells in both builds); retail keeps cx in a frame slot and EBP and reads masks[cx] through the masks slot per cell, where this build strength-reduces a pointer into masks; retail reuses start masked to 16 bits as the loop start, and its frame is 4 bytes smaller (0x158); the closing box scan now has retail's shape (int cell loops, a signed row index stepped with cx), its registers and frame slots differ, and the run loops before it moved with them
+void MetaVolumePolygonizer::FloodGroup( unsigned short x, unsigned short y, unsigned short z ) {
+	if ( runMaskCount < size[0] ) {
+		delete [] runMasks;
+		runMasks = new unsigned int[size[0]];
+		runMaskCount = size[0];
 	}
-	// Unknown4C2550 leaves each run cell's neighbour bits here
-	unsigned int *masks = unknown984508;
+	// FloodRun leaves each run cell's neighbour bits here
+	unsigned int *masks = runMasks;
 	for ( ;; ) {
 		unsigned int start;
 		unsigned int end;
-		Unknown4C2550( x, y, z, &start, &end );
+		FloodRun( x, y, z, &start, &end );
 		if ( z > 0 ) {
 			if ( y > 0 ) {
 				{
 					bool previousOpen = (int)start > 0 && !IsCellMarked( start - 1, y - 1, z - 1 );
 					bool open = !IsCellMarked( start, y - 1, z - 1 );
-					for ( int cx = start; cx < (int)end; cx++ ) {
+					for ( unsigned short cx = start; cx < (int)end; cx++ ) {
 						unsigned int mask = masks[cx];
 						if ( previousOpen && ( mask & 0x1 ) ) {
 							DamageCell cell;
 							cell.x = cx - 1;
 							cell.y = y - 1;
 							cell.z = z - 1;
-							unknownAC.AddTail( cell );
+							floodQueue.AddTail( cell );
 						}
 						if ( open ) {
 							if ( mask & 0x2 ) {
@@ -1516,7 +1551,7 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 								cell.x = cx;
 								cell.y = y - 1;
 								cell.z = z - 1;
-								unknownAC.AddTail( cell );
+								floodQueue.AddTail( cell );
 								previousOpen = false;
 							} else {
 								previousOpen = true;
@@ -1534,7 +1569,7 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 								cell.x = cx + 1;
 								cell.y = y - 1;
 								cell.z = z - 1;
-								unknownAC.AddTail( cell );
+								floodQueue.AddTail( cell );
 							}
 							open = false;
 						}
@@ -1544,14 +1579,14 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 			{
 				bool previousOpen = (int)start > 0 && !IsCellMarked( start - 1, y, z - 1 );
 				bool open = !IsCellMarked( start, y, z - 1 );
-				for ( int cx = start; cx < (int)end; cx++ ) {
+				for ( unsigned short cx = start; cx < (int)end; cx++ ) {
 					unsigned int mask = masks[cx];
 					if ( previousOpen && ( mask & 0x8 ) ) {
 						DamageCell cell;
 						cell.x = cx - 1;
 						cell.y = y;
 						cell.z = z - 1;
-						unknownAC.AddTail( cell );
+						floodQueue.AddTail( cell );
 					}
 					if ( open ) {
 						if ( mask & 0x10 ) {
@@ -1559,7 +1594,7 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 							cell.x = cx;
 							cell.y = y;
 							cell.z = z - 1;
-							unknownAC.AddTail( cell );
+							floodQueue.AddTail( cell );
 							previousOpen = false;
 						} else {
 							previousOpen = true;
@@ -1577,7 +1612,7 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 							cell.x = cx + 1;
 							cell.y = y;
 							cell.z = z - 1;
-							unknownAC.AddTail( cell );
+							floodQueue.AddTail( cell );
 						}
 						open = false;
 					}
@@ -1587,14 +1622,14 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 				{
 					bool previousOpen = (int)start > 0 && !IsCellMarked( start - 1, y + 1, z - 1 );
 					bool open = !IsCellMarked( start, y + 1, z - 1 );
-					for ( int cx = start; cx < (int)end; cx++ ) {
+					for ( unsigned short cx = start; cx < (int)end; cx++ ) {
 						unsigned int mask = masks[cx];
 						if ( previousOpen && ( mask & 0x40 ) ) {
 							DamageCell cell;
 							cell.x = cx - 1;
 							cell.y = y + 1;
 							cell.z = z - 1;
-							unknownAC.AddTail( cell );
+							floodQueue.AddTail( cell );
 						}
 						if ( open ) {
 							if ( mask & 0x80 ) {
@@ -1602,7 +1637,7 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 								cell.x = cx;
 								cell.y = y + 1;
 								cell.z = z - 1;
-								unknownAC.AddTail( cell );
+								floodQueue.AddTail( cell );
 								previousOpen = false;
 							} else {
 								previousOpen = true;
@@ -1620,7 +1655,7 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 								cell.x = cx + 1;
 								cell.y = y + 1;
 								cell.z = z - 1;
-								unknownAC.AddTail( cell );
+								floodQueue.AddTail( cell );
 							}
 							open = false;
 						}
@@ -1632,14 +1667,14 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 			{
 				bool previousOpen = (int)start > 0 && !IsCellMarked( start - 1, y - 1, z );
 				bool open = !IsCellMarked( start, y - 1, z );
-				for ( int cx = start; cx < (int)end; cx++ ) {
+				for ( unsigned short cx = start; cx < (int)end; cx++ ) {
 					unsigned int mask = masks[cx];
 					if ( previousOpen && ( mask & 0x200 ) ) {
 						DamageCell cell;
 						cell.x = cx - 1;
 						cell.y = y - 1;
 						cell.z = z;
-						unknownAC.AddTail( cell );
+						floodQueue.AddTail( cell );
 					}
 					if ( open ) {
 						if ( mask & 0x400 ) {
@@ -1647,7 +1682,7 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 							cell.x = cx;
 							cell.y = y - 1;
 							cell.z = z;
-							unknownAC.AddTail( cell );
+							floodQueue.AddTail( cell );
 							previousOpen = false;
 						} else {
 							previousOpen = true;
@@ -1665,7 +1700,7 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 							cell.x = cx + 1;
 							cell.y = y - 1;
 							cell.z = z;
-							unknownAC.AddTail( cell );
+							floodQueue.AddTail( cell );
 						}
 						open = false;
 					}
@@ -1676,14 +1711,14 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 			{
 				bool previousOpen = (int)start > 0 && !IsCellMarked( start - 1, y + 1, z );
 				bool open = !IsCellMarked( start, y + 1, z );
-				for ( int cx = start; cx < (int)end; cx++ ) {
+				for ( unsigned short cx = start; cx < (int)end; cx++ ) {
 					unsigned int mask = masks[cx];
 					if ( previousOpen && ( mask & 0x4000 ) ) {
 						DamageCell cell;
 						cell.x = cx - 1;
 						cell.y = y + 1;
 						cell.z = z;
-						unknownAC.AddTail( cell );
+						floodQueue.AddTail( cell );
 					}
 					if ( open ) {
 						if ( mask & 0x8000 ) {
@@ -1691,7 +1726,7 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 							cell.x = cx;
 							cell.y = y + 1;
 							cell.z = z;
-							unknownAC.AddTail( cell );
+							floodQueue.AddTail( cell );
 							previousOpen = false;
 						} else {
 							previousOpen = true;
@@ -1709,7 +1744,7 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 							cell.x = cx + 1;
 							cell.y = y + 1;
 							cell.z = z;
-							unknownAC.AddTail( cell );
+							floodQueue.AddTail( cell );
 						}
 						open = false;
 					}
@@ -1721,14 +1756,14 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 				{
 					bool previousOpen = (int)start > 0 && !IsCellMarked( start - 1, y - 1, z + 1 );
 					bool open = !IsCellMarked( start, y - 1, z + 1 );
-					for ( int cx = start; cx < (int)end; cx++ ) {
+					for ( unsigned short cx = start; cx < (int)end; cx++ ) {
 						unsigned int mask = masks[cx];
 						if ( previousOpen && ( mask & 0x20000 ) ) {
 							DamageCell cell;
 							cell.x = cx - 1;
 							cell.y = y - 1;
 							cell.z = z + 1;
-							unknownAC.AddTail( cell );
+							floodQueue.AddTail( cell );
 						}
 						if ( open ) {
 							if ( mask & 0x40000 ) {
@@ -1736,7 +1771,7 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 								cell.x = cx;
 								cell.y = y - 1;
 								cell.z = z + 1;
-								unknownAC.AddTail( cell );
+								floodQueue.AddTail( cell );
 								previousOpen = false;
 							} else {
 								previousOpen = true;
@@ -1754,7 +1789,7 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 								cell.x = cx + 1;
 								cell.y = y - 1;
 								cell.z = z + 1;
-								unknownAC.AddTail( cell );
+								floodQueue.AddTail( cell );
 							}
 							open = false;
 						}
@@ -1764,14 +1799,14 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 			{
 				bool previousOpen = (int)start > 0 && !IsCellMarked( start - 1, y, z + 1 );
 				bool open = !IsCellMarked( start, y, z + 1 );
-				for ( int cx = start; cx < (int)end; cx++ ) {
+				for ( unsigned short cx = start; cx < (int)end; cx++ ) {
 					unsigned int mask = masks[cx];
 					if ( previousOpen && ( mask & 0x100000 ) ) {
 						DamageCell cell;
 						cell.x = cx - 1;
 						cell.y = y;
 						cell.z = z + 1;
-						unknownAC.AddTail( cell );
+						floodQueue.AddTail( cell );
 					}
 					if ( open ) {
 						if ( mask & 0x200000 ) {
@@ -1779,7 +1814,7 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 							cell.x = cx;
 							cell.y = y;
 							cell.z = z + 1;
-							unknownAC.AddTail( cell );
+							floodQueue.AddTail( cell );
 							previousOpen = false;
 						} else {
 							previousOpen = true;
@@ -1797,7 +1832,7 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 							cell.x = cx + 1;
 							cell.y = y;
 							cell.z = z + 1;
-							unknownAC.AddTail( cell );
+							floodQueue.AddTail( cell );
 						}
 						open = false;
 					}
@@ -1807,14 +1842,14 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 				{
 					bool previousOpen = (int)start > 0 && !IsCellMarked( start - 1, y + 1, z + 1 );
 					bool open = !IsCellMarked( start, y + 1, z + 1 );
-					for ( int cx = start; cx < (int)end; cx++ ) {
+					for ( unsigned short cx = start; cx < (int)end; cx++ ) {
 						unsigned int mask = masks[cx];
 						if ( previousOpen && ( mask & 0x800000 ) ) {
 							DamageCell cell;
 							cell.x = cx - 1;
 							cell.y = y + 1;
 							cell.z = z + 1;
-							unknownAC.AddTail( cell );
+							floodQueue.AddTail( cell );
 						}
 						if ( open ) {
 							if ( mask & 0x1000000 ) {
@@ -1822,7 +1857,7 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 								cell.x = cx;
 								cell.y = y + 1;
 								cell.z = z + 1;
-								unknownAC.AddTail( cell );
+								floodQueue.AddTail( cell );
 								previousOpen = false;
 							} else {
 								previousOpen = true;
@@ -1840,7 +1875,7 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 								cell.x = cx + 1;
 								cell.y = y + 1;
 								cell.z = z + 1;
-								unknownAC.AddTail( cell );
+								floodQueue.AddTail( cell );
 							}
 							open = false;
 						}
@@ -1849,20 +1884,21 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 			}
 		}
 		for ( ;; ) {
-			if ( unknownAC.GetSize() == 0 ) {
+			if ( floodQueue.GetSize() == 0 ) {
 				unsigned short lower[3];
 				unsigned short upper[3];
-				memcpy( lower, unknownF0, sizeof( lower ) );
+				memcpy( lower, groupLower, sizeof( lower ) );
 				int i;
 				for ( i = 0; i < 3; i++ ) {
-					upper[i] = unknownF6[i] + 1;
+					upper[i] = groupUpper[i] + 1;
 				}
-				for ( unsigned short cz = lower[2]; cz < upper[2]; cz++ ) {
-					for ( unsigned short cy = lower[1]; cy < upper[1]; cy++ ) {
-						for ( unsigned short cx = lower[0]; cx < upper[0]; cx++ ) {
-							unsigned int index = ( size[1] * cz + cy ) * size[0] + cx;
-							if ( unknownE4[index >> 3] & ( 1 << ( index & 7 ) ) ) {
-								unsigned int neighbours = voxelData->GetVoxelData()->Unknown4A9190( cx, cy, cz );
+				for ( int cz = lower[2]; cz < upper[2]; cz++ ) {
+					for ( int cy = lower[1]; cy < upper[1]; cy++ ) {
+						// the row's first cell; the index steps along the row with cx
+						int index = ( size[1] * cz + cy ) * size[0] + lower[0];
+						for ( int cx = lower[0]; cx < upper[0]; cx++, index++ ) {
+							if ( groupCells[index / 8] & (unsigned char)( 1 << ( index % 8 ) ) ) {
+								unsigned int neighbours = voxelData->GetVoxelData()->GetSurfaceCrossings( cx, cy, cz );
 								if ( neighbours != 0 ) {
 									for ( i = 0; i < 26; i++ ) {
 										if ( neighbours & ( 1 << i ) ) {
@@ -1870,21 +1906,21 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 											unsigned short ny = cy + neighbourOffsets[i][1];
 											unsigned short nz = cz + neighbourOffsets[i][2];
 											unsigned int cell = ( size[1] * nz + ny ) * size[0] + nx;
-											unknownE8[cell >> 3] |= 1 << ( cell & 7 );
-											if ( nx < unknownF0[0] ) {
-												unknownF0[0] = nx;
-											} else if ( unknownF6[0] < nx ) {
-												unknownF6[0] = nx;
+											neighbourCells[cell >> 3] |= 1 << ( cell & 7 );
+											if ( nx < groupLower[0] ) {
+												groupLower[0] = nx;
+											} else if ( groupUpper[0] < nx ) {
+												groupUpper[0] = nx;
 											}
-											if ( ny < unknownF0[1] ) {
-												unknownF0[1] = ny;
-											} else if ( unknownF6[1] < ny ) {
-												unknownF6[1] = ny;
+											if ( ny < groupLower[1] ) {
+												groupLower[1] = ny;
+											} else if ( groupUpper[1] < ny ) {
+												groupUpper[1] = ny;
 											}
-											if ( nz < unknownF0[2] ) {
-												unknownF0[2] = nz;
-											} else if ( unknownF6[2] < nz ) {
-												unknownF6[2] = nz;
+											if ( nz < groupLower[2] ) {
+												groupLower[2] = nz;
+											} else if ( groupUpper[2] < nz ) {
+												groupUpper[2] = nz;
 											}
 										}
 									}
@@ -1895,18 +1931,18 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 				}
 				int bytes = (int)( size[2] * size[1] * size[0] ) / 8 + 1;
 				int words = bytes / 4;
-				unsigned int *marked = (unsigned int *)unknownE4;
-				unsigned int *added = (unsigned int *)unknownE8;
+				unsigned int *marked = (unsigned int *)groupCells;
+				unsigned int *added = (unsigned int *)neighbourCells;
 				for ( i = 0; i < words; i++ ) {
 					*marked++ |= *added++;
 				}
 				int rest = bytes % 4;
 				for ( i = 0; i < rest; i++ ) {
-					unknownE4[words * 4 + i] |= unknownE8[words * 4 + i];
+					groupCells[words * 4 + i] |= neighbourCells[words * 4 + i];
 				}
 				return;
 			}
-			DamageCell cell = unknownAC.RemoveHead();
+			DamageCell cell = floodQueue.RemoveHead();
 			x = cell.x;
 			y = cell.y;
 			z = cell.z;
@@ -1919,74 +1955,73 @@ void MetaVolumePolygonizer::Unknown4C0830( unsigned short x, unsigned short y, u
 
 /*
 ================
-MetaVolumePolygonizer::Unknown4C2550
+MetaVolumePolygonizer::FloodRun
 
 Grows a run of the current grid's cells along x from the cell, marking each
-in unknownE4 and clearing it in unknownC8 while the edge masks
-(Unknown4C0650, kept per x in unknown984508) say the surface goes on to
+in groupCells and clearing it in seedCells while the edge masks
+(GetNeighbourMask, kept per x in runMasks) say the surface goes on to
 the next cell; the run is from *start up to *end. A cell not set in the
-grid gives an empty run (invented name).
+grid gives an empty run (name invented: FloodGroup's step).
 ================
 */
 // FUNCTION: STBC 0x004c2550
-// DRAFT: inline budget: the right loop's Unknown4C4D70 is expanded here (77 left, cost 75) where retail calls it, and then IsSet too: retail had 17 to 77 more units spent before it (c2trace)
-void MetaVolumePolygonizer::Unknown4C2550( unsigned short x, unsigned short y, unsigned short z, unsigned int *start, unsigned int *end ) {
-	if ( unknownC4 != 0 ) {
-		Unknown4C4D70( x, y, z );
+void MetaVolumePolygonizer::FloodRun( unsigned short x, unsigned short y, unsigned short z, unsigned int *start, unsigned int *end ) {
+	if ( seedCount != 0 ) {
+		ClearSeedCell( x, y, z );
 	}
 	if ( !grid->IsSet( x, y, z ) ) {
 		*start = x;
 		*end = x;
 		return;
 	}
-	Unknown4C4C70( x, y, z );
-	unknown984508[x] = Unknown4C0650( x, y, z );
-
+	MarkGroupCell( x, y, z );
 	unsigned short right = x;
-	while ( unknown984508[right] & 0x2000 ) {
+	runMasks[x] = GetNeighbourMask( x, y, z );
+
+	while ( runMasks[right] & 0x2000 ) {
 		right++;
 		if ( !grid->IsSet( right, y, z ) ) {
 			right--;
 			break;
 		}
-		Unknown4C4C70( right, y, z );
-		if ( unknownC4 != 0 ) {
-			Unknown4C4D70( right, y, z );
+		MarkGroupCell( right, y, z );
+		if ( seedCount != 0 ) {
+			ClearSeedCell( right, y, z );
 		}
-		unknown984508[right] = Unknown4C0650( right, y, z );
+		runMasks[right] = GetNeighbourMask( right, y, z );
 	}
 	*end = right + 1;
 
-	unsigned short left = x;
-	while ( unknown984508[left] & 0x1000 ) {
-		left--;
-		if ( !grid->IsSet( left, y, z ) ) {
-			left++;
+	while ( runMasks[x] & 0x1000 ) {
+		x--;
+		if ( !grid->IsSet( x, y, z ) ) {
+			x++;
 			break;
 		}
-		Unknown4C4C70( left, y, z );
-		if ( unknownC4 != 0 ) {
-			Unknown4C4D70( left, y, z );
+		MarkGroupCell( x, y, z );
+		if ( seedCount != 0 ) {
+			ClearSeedCell( x, y, z );
 		}
-		unknown984508[left] = Unknown4C0650( left, y, z );
+		runMasks[x] = GetNeighbourMask( x, y, z );
 	}
-	*start = left;
+	*start = x;
 }
 
 /*
 ================
-MetaVolumePolygonizer::CreateUnknown138
+MetaVolumePolygonizer::CreateGridLinesNode
+
+(name invented: Refresh hangs the grids' lines under the node)
 ================
 */
 // FUNCTION: STBC 0x004c2940
-// PARKED: PCH boundary: exact only with the unit's leading include block inside the precompiled block (/YX); the game units build without a precompiled header (accepted loss, user's ruling 2026-11-20; docs/c2-backend.md, "A/B over the tree")
-NiNode *MetaVolumePolygonizer::CreateUnknown138( void ) {
-	unknown138 = new NiNode;
+NiNode *MetaVolumePolygonizer::CreateGridLinesNode( void ) {
+	gridLinesNode = new NiNode;
 	NiZBufferProperty *zBuffer = new NiZBufferProperty;
 	zBuffer->SetZBufferTest( true );
 	zBuffer->SetZBufferWrite( true );
-	unknown138->AttachProperty( zBuffer );
-	return unknown138;
+	gridLinesNode->AttachProperty( zBuffer );
+	return gridLinesNode;
 }
 
 /*
@@ -2021,16 +2056,16 @@ void MetaVolumePolygonizer::GetCell( const NiPoint3 *point, unsigned short *x, u
 
 /*
 ================
-MetaVolumePolygonizer::Unknown4C2AF0
+MetaVolumePolygonizer::IsPointInside
 
 Whether a point in the model's frame lies in a cell of the current grid
 that is set. With the flag, the cell must also be solid in the voxel data,
 or a surface cell whose tree holds the point. Without voxel data the
-result is the flag's opposite.
+result is the flag's opposite (name invented, from what it tests).
 ================
 */
 // FUNCTION: STBC 0x004c2af0
-bool MetaVolumePolygonizer::Unknown4C2AF0( const NiPoint3 *point, bool exact ) {
+bool MetaVolumePolygonizer::IsPointInside( const NiPoint3 *point, bool exact ) {
 	if ( !voxelData ) {
 		return exact ? false : true;
 	}
@@ -2041,14 +2076,14 @@ bool MetaVolumePolygonizer::Unknown4C2AF0( const NiPoint3 *point, bool exact ) {
 		return false;
 	}
 	if ( exact ) {
-		if ( voxelData->GetVoxelData()->IsSolid( x, y, z ) ) {
+		if ( voxelData->GetVoxelData()->VoxelIsInside( x, y, z ) ) {
 			return true;
 		}
-		const VoxelBSPNode *cell;
-		if ( !voxelData->GetVoxelData()->GetSurfaceCell( x, y, z, cell ) ) {
+		const NiBinaryVoxelData::VoxelPackedBsp *cell;
+		if ( !voxelData->GetVoxelData()->VoxelIsBoundary( x, y, z, cell ) ) {
 			return false;
 		}
-		VoxelBSPTree *tree = voxelData->GetVoxelData()->GetTree( cell );
+		VoxelBsp *tree = voxelData->GetVoxelData()->Unpack( cell );
 		return tree->IsInside( *point );
 	}
 	return true;
@@ -2056,40 +2091,40 @@ bool MetaVolumePolygonizer::Unknown4C2AF0( const NiPoint3 *point, bool exact ) {
 
 /*
 ================
-MetaVolumePolygonizer::Unknown4C2C40
+MetaVolumePolygonizer::SetBufferPoint
 
 Sets the grid point's bit in the shared point buffer; the points on the
 grid's lower faces and beyond its size are left out (invented name).
 ================
 */
 // FUNCTION: STBC 0x004c2c40
-void MetaVolumePolygonizer::Unknown4C2C40( unsigned short x, unsigned short y, unsigned short z ) {
+void MetaVolumePolygonizer::SetBufferPoint( unsigned short x, unsigned short y, unsigned short z ) {
 	if ( x > 0 && y > 0 && z > 0 && x < size[0] && y < size[1] && z < size[2] ) {
 		unsigned int index = ( ( size[1] - 1 ) * ( z - 1 ) + y - 1 ) * ( size[0] - 1 ) + x - 1;
 		unsigned int byteIndex = index >> 3;
-		unknown984520[byteIndex] |= 1 << ( index & 7 );
+		pointBuffer[byteIndex] |= 1 << ( index & 7 );
 	}
 }
 
 /*
 ================
-MetaVolumePolygonizer::Unknown4C2CC0
+MetaVolumePolygonizer::ClipPoints
 
-Keeps in unknown108 only the grid points of the cells the other grid has
+Keeps in intactPoints only the grid points of the cells the other grid has
 set within the box both grids share (no caller in retail; invented name).
 ================
 */
 // FUNCTION: STBC 0x004c2cc0
 // DRAFT: the box loop walks four element pointers in retail (the three grid-plane minimum and maximum pairs through one base); the cell loop and the word AND agree
-void MetaVolumePolygonizer::Unknown4C2CC0( DamageVoxelGrid *other ) {
+void MetaVolumePolygonizer::ClipPoints( DamageVoxelGrid *other ) {
 	DamageVoxelGrid *current = grid;
 	unsigned int byteCount = ( size[2] - 1 ) * ( size[1] - 1 ) * ( size[0] - 1 ) / 8 + 1;
-	if ( byteCount > unknown984524 ) {
-		delete [] unknown984520;
-		unknown984520 = new unsigned char[byteCount];
-		unknown984524 = byteCount;
+	if ( byteCount > pointBufferSize ) {
+		delete [] pointBuffer;
+		pointBuffer = new unsigned char[byteCount];
+		pointBufferSize = byteCount;
 	}
-	memset( unknown984520, 0, byteCount );
+	memset( pointBuffer, 0, byteCount );
 
 	unsigned short lower[3];
 	unsigned short upper[3];
@@ -2102,73 +2137,75 @@ void MetaVolumePolygonizer::Unknown4C2CC0( DamageVoxelGrid *other ) {
 		for ( unsigned short y = lower[1]; y < upper[1]; y++ ) {
 			for ( unsigned short x = lower[0]; x < upper[0]; x++ ) {
 				if ( other->IsSet( x, y, z ) ) {
-					Unknown4C2C40( x, y, z );
-					Unknown4C2C40( x + 1, y, z );
-					Unknown4C2C40( x, y + 1, z );
-					Unknown4C2C40( x + 1, y + 1, z );
-					Unknown4C2C40( x, y, z + 1 );
-					Unknown4C2C40( x + 1, y, z + 1 );
-					Unknown4C2C40( x, y + 1, z + 1 );
-					Unknown4C2C40( x + 1, y + 1, z + 1 );
+					SetBufferPoint( x, y, z );
+					SetBufferPoint( x + 1, y, z );
+					SetBufferPoint( x, y + 1, z );
+					SetBufferPoint( x + 1, y + 1, z );
+					SetBufferPoint( x, y, z + 1 );
+					SetBufferPoint( x + 1, y, z + 1 );
+					SetBufferPoint( x, y + 1, z + 1 );
+					SetBufferPoint( x + 1, y + 1, z + 1 );
 				}
 			}
 		}
 	}
 
 	int words = (int)byteCount / 4;
-	unsigned int *points = (unsigned int *)unknown108;
-	unsigned int *buffer = (unsigned int *)unknown984520;
+	unsigned int *points = (unsigned int *)intactPoints;
+	unsigned int *buffer = (unsigned int *)pointBuffer;
 	for ( i = 0; i < words; i++ ) {
 		*points++ &= *buffer++;
 	}
 	int rest = (int)byteCount % 4;
 	for ( i = 0; i < rest; i++ ) {
-		unknown108[words * 4 + i] &= unknown984520[words * 4 + i];
+		intactPoints[words * 4 + i] &= pointBuffer[words * 4 + i];
 	}
 }
 
 /*
 ================
-MetaVolumePolygonizer::Unknown4C2F80
+MetaVolumePolygonizer::ClipToGrid
 
 Keeps only the current grid's cells that the other grid has set and
-narrows the box to the other's. With the first kind of damage on, the
+narrows the box to the other's. With the volume damage geometry on, the
 triangles built in the cells the other grid doesn't have are dropped from
-the two maps and collapsed to a point in the shape's triangle list.
+the two maps and collapsed to a point in the shape's triangle list (name
+invented: the polygonizer is clipped to the grid that stays).
 ================
 */
 // FUNCTION: STBC 0x004c2f80
-// DRAFT: structure matches (the AND, the box narrowing, the two map walks collecting the dropped triangles and keys, the removals, the collapse); retail inlines DamageVoxelGrid::IsSet's index (this build calls GetIndex out of line), reloads grid at each box step and keeps the list nodes' links in other registers
-void MetaVolumePolygonizer::Unknown4C2F80( DamageVoxelGrid *other ) {
-	int words = (int)grid->cells.GetByteCount() / 4;
+// DRAFT: structure matches (the AND over one byte count, the box narrowing, the two map walks collecting the dropped triangles and keys, the do-while block walk, the removals, the collapse); retail keeps this in EBP, counts the box loop 3 down through pointers fixed before it (grid reloaded only for the stores), inlines DamageVoxelGrid::IsSet's index (this build calls GetIndex out of line) and keeps the list nodes' links in other registers
+void MetaVolumePolygonizer::ClipToGrid( DamageVoxelGrid *other ) {
+	int byteCount = (int)grid->cells.GetByteCount();
+	int words = byteCount / 4;
 	unsigned int *bits = (unsigned int *)grid->cells.bits;
 	unsigned int *otherBits = (unsigned int *)other->cells.bits;
 	int i;
 	for ( i = 0; i < words; i++ ) {
-		*bits++ &= *otherBits++;
+		bits[i] &= otherBits[i];
 	}
-	int rest = (int)grid->cells.GetByteCount() % 4;
+	int rest = byteCount % 4;
 	for ( i = 0; i < rest; i++ ) {
 		grid->cells.bits[words * 4 + i] &= other->cells.bits[words * 4 + i];
 	}
 	for ( i = 0; i < 3; i++ ) {
-		if ( grid->lower[i] < other->lower[i] ) {
+		if ( other->lower[i] > grid->lower[i] ) {
 			grid->lower[i] = other->lower[i];
 		}
 		if ( other->upper[i] < grid->upper[i] ) {
 			grid->upper[i] = other->upper[i];
 		}
 	}
-	if ( !unknown09 ) {
+	if ( !volumeDamageGeometryEnabled ) {
 		return;
 	}
-	NiTMapIterator pos = unknown68.GetFirstPos();
+	NiTMapIterator pos = voxelTris.GetFirstPos();
 	NiTList<__int64> keys( 2 );
 	NiTList<int> dropped( 2 );
 	while ( pos ) {
 		__int64 key;
-		DamageVertexIndices triangles;
-		unknown68.GetNext( pos, key, triangles );
+		TriIndex triangles;
+		voxelTris.GetNext( pos, key, triangles );
 		__int64 xy = key >> 16;
 		if ( !other->IsSet( (unsigned short)( xy >> 16 ), (unsigned short)xy, (unsigned short)key ) ) {
 			for ( i = 0; triangles.indices[i] != 0xFFFF; i++ ) {
@@ -2179,32 +2216,34 @@ void MetaVolumePolygonizer::Unknown4C2F80( DamageVoxelGrid *other ) {
 	}
 	NiTListIterator keyPos = keys.GetHeadPos();
 	while ( keyPos ) {
-		unknown68.RemoveAt( keys.GetNext( keyPos ) );
+		voxelTris.RemoveAt( keys.GetNext( keyPos ) );
 	}
 	keys.RemoveAll();
-	pos = unknown88.GetFirstPos();
+	pos = clippedVoxelTris.GetFirstPos();
 	while ( pos ) {
 		__int64 key;
-		DamageIndexBlock *block;
-		unknown88.GetNext( pos, key, block );
+		IndexChunk *block;
+		clippedVoxelTris.GetNext( pos, key, block );
 		__int64 xy = key >> 16;
 		if ( !other->IsSet( (unsigned short)( xy >> 16 ), (unsigned short)xy, (unsigned short)key ) ) {
-			for ( DamageIndexBlock *b = block; b != NULL; b = b->next ) {
+			IndexChunk *b = block;
+			do {
 				for ( i = 0; i < 12 && b->indices[i] != 0xFFFF; i++ ) {
 					dropped.AddTail( b->indices[i] );
 				}
-			}
+				b = b->next;
+			} while ( b != NULL );
 			delete block;
 			keys.AddTail( key );
 		}
 	}
 	keyPos = keys.GetHeadPos();
 	while ( keyPos ) {
-		unknown88.RemoveAt( keys.GetNext( keyPos ) );
+		clippedVoxelTris.RemoveAt( keys.GetNext( keyPos ) );
 	}
 	keys.RemoveAll();
 	if ( dropped.GetSize() != 0 ) {
-		unsigned short *triList = unknown9C->GetTriList();
+		unsigned short *triList = damageShape->GetTriList();
 		NiTListIterator triPos = dropped.GetHeadPos();
 		while ( triPos ) {
 			int triangle = dropped.GetNext( triPos );
@@ -2216,13 +2255,15 @@ void MetaVolumePolygonizer::Unknown4C2F80( DamageVoxelGrid *other ) {
 
 /*
 ================
-MetaVolumePolygonizer::Unknown4C3680
+MetaVolumePolygonizer::RayIntersectsGrid
+
+(name invented, after Damage::RayIntersectsTriangle, whose callback it is)
 ================
 */
 // FUNCTION: STBC 0x004c3680
 // PARKED: register allocation: the call set and the frame (0x40) are retail's through the invented IsInGrid (one charged site after Unitize: Length's share 57 -> 45, operator+='s budget 65 -> under 54); retail keeps this in EBX and x, y in ESI, EDI where this build picks ESI for this (the allocator takes this first)
-bool MetaVolumePolygonizer::Unknown4C3680( const NiPoint3 *origin, const NiPoint3 *direction, const NiPoint3 *, int, const float *t, int, int ) {
-	if ( !unknown09 ) {
+bool MetaVolumePolygonizer::RayIntersectsGrid( const NiPoint3 *origin, const NiPoint3 *direction, const NiPoint3 *, int, const float *t, int, int ) {
+	if ( !volumeDamageGeometryEnabled ) {
 		return true;
 	}
 	NiNode *node = grid->debugNode;
@@ -2248,13 +2289,15 @@ bool MetaVolumePolygonizer::Unknown4C3680( const NiPoint3 *origin, const NiPoint
 
 /*
 ================
-MetaVolumePolygonizer::Unknown4C38C0
+MetaVolumePolygonizer::SegmentIntersectsGrid
+
+(name invented, after Damage::SegmentIntersectsTriangle, whose callback it is)
 ================
 */
 // FUNCTION: STBC 0x004c38c0
 // PARKED: register allocation: the call set and the frame (0x40) are retail's through the invented IsInGrid (one charged site after Unitize: Length's share 57 -> 45, operator+='s budget 65 -> under 54); retail keeps this in EBX and x, y in ESI, EDI where this build picks ESI for this (the allocator takes this first)
-bool MetaVolumePolygonizer::Unknown4C38C0( const NiPoint3 *origin, const NiPoint3 *direction, const NiPoint3 *, int, const float *t, int, int ) {
-	if ( !unknown09 ) {
+bool MetaVolumePolygonizer::SegmentIntersectsGrid( const NiPoint3 *origin, const NiPoint3 *direction, const NiPoint3 *, int, const float *t, int, int ) {
+	if ( !volumeDamageGeometryEnabled ) {
 		return true;
 	}
 	NiNode *node = grid->debugNode;

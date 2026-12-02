@@ -1,6 +1,7 @@
 // NiGeometryData.cpp -- the shareable vertex data of geometry objects
 
 #include "NiRTLib.h"
+#include <assert.h>
 #include <string.h>
 
 #include "NiGeometryData.h"
@@ -8,8 +9,8 @@
 #include "renderer/NiRender.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007eda20 _$E41
-// FUNCTION: STBC 0x007eda60 _$E49
+// FUNCTION: STBC 0x007eda20 _$E48
+// FUNCTION: STBC 0x007eda60 _$E56
 // FUNCTION: STBC 0x007eda90 _$E60
 // FUNCTION: STBC 0x007edaa0 _$E67
 // FUNCTION: STBC 0x007edab0 _$E80
@@ -17,8 +18,8 @@
 // FUNCTION: STBC 0x007edad0 _$E88
 // FUNCTION: STBC 0x007edae0 _$E92
 // FUNCTION: STBC 0x007edaf0 _$E96
-// FUNCTION: STBC 0x007edb00 _$E189
-// FUNCTION: STBC 0x007edb10 _$E194
+// FUNCTION: STBC 0x007edb00 _$E111
+// FUNCTION: STBC 0x007edb10 _$E116
 // FUNCTION: STBC 0x007edb20 _$E199
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
@@ -38,10 +39,10 @@ unsigned short NiGeometryData::nextID = 1;
 
 /*
 ================
-NiGeometryData::Register
+NiGeometryData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7EC9F0 ?Register@NiGeometryData@@SAHXZ
+// FUNCTION: STBC 0x7EC9F0 ?RegisterLoader@NiGeometryData@@SAHXZ
 NiImplementRegister( NiGeometryData )
 
 /*
@@ -51,16 +52,16 @@ NiGeometryData::NiGeometryData
 Takes ownership of the arrays.
 ================
 */
-// FUNCTION: STBC 0x7ECB40 ??0NiGeometryData@@QAE@GPAVNiPoint3@@0PAVNiColorA@@PAVNiPoint2@@@Z
-NiGeometryData::NiGeometryData( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_ ) {
+// FUNCTION: STBC 0x7ECB40 ??0NiGeometryData@@IAE@GPAVNiPoint3@@0PAVNiColorA@@PAVNiPoint2@@@Z
+NiGeometryData::NiGeometryData( unsigned short vertexCount_, NiPoint3 *vertex_, NiPoint3 *normal_, NiColorA *color_, NiPoint2 *texture_ ) {
 	vertexCount = vertexCount_;
-	textureSets = textures_ ? 1 : 0;
-	vertices = vertices_;
-	normals = normals_;
-	colors = colors_;
-	textures = textures_;
-	if ( vertexCount > 0 && vertices ) {
-		bound.ComputeFromData( vertexCount, vertices );
+	textureSets = texture_ ? 1 : 0;
+	vertex = vertex_;
+	normal = normal_;
+	color = color_;
+	texture = texture_;
+	if ( vertexCount > 0 && vertex ) {
+		bound.ComputeFromData( vertexCount, vertex );
 	}
 	id = nextID;
 	nextID++;
@@ -72,14 +73,14 @@ NiGeometryData::NiGeometryData( unsigned short vertexCount_, NiPoint3 *vertices_
 NiGeometryData::NiGeometryData
 ================
 */
-// FUNCTION: STBC 0x7ECC00 ??0NiGeometryData@@QAE@XZ
+// FUNCTION: STBC 0x7ECC00 ??0NiGeometryData@@IAE@XZ
 NiGeometryData::NiGeometryData() {
 	vertexCount = 0;
 	textureSets = 0;
-	vertices = 0;
-	normals = 0;
-	colors = 0;
-	textures = 0;
+	vertex = 0;
+	normal = 0;
+	color = 0;
+	texture = 0;
 	id = nextID;
 	nextID++;
 	revisionID = 0;
@@ -95,10 +96,10 @@ Tells the renderers to drop their copies first.
 // FUNCTION: STBC 0x7ECC80 ??1NiGeometryData@@UAE@XZ
 NiGeometryData::~NiGeometryData() {
 	NiRender::RemoveGeometryData( this );
-	delete [] vertices;
-	delete [] normals;
-	delete [] colors;
-	delete [] textures;
+	delete [] vertex;
+	delete [] normal;
+	delete [] color;
+	delete [] texture;
 }
 
 /*
@@ -108,11 +109,11 @@ NiGeometryData::CreateVertices
 */
 // FUNCTION: STBC 0x7ECD10
 void NiGeometryData::CreateVertices( bool initialize ) {
-	if ( !vertices ) {
-		vertices = new NiPoint3[vertexCount];
+	if ( !vertex ) {
+		vertex = new NiPoint3[vertexCount];
 	}
 	if ( initialize ) {
-		memset( vertices, 0, vertexCount * sizeof( NiPoint3 ) );
+		memset( vertex, 0, vertexCount * sizeof( NiPoint3 ) );
 	}
 }
 
@@ -123,11 +124,11 @@ NiGeometryData::CreateNormals
 */
 // FUNCTION: STBC 0x7ECD70
 void NiGeometryData::CreateNormals( bool initialize ) {
-	if ( !normals ) {
-		normals = new NiPoint3[vertexCount];
+	if ( !normal ) {
+		normal = new NiPoint3[vertexCount];
 	}
 	if ( initialize ) {
-		memset( normals, 0, vertexCount * sizeof( NiPoint3 ) );
+		memset( normal, 0, vertexCount * sizeof( NiPoint3 ) );
 	}
 }
 
@@ -140,12 +141,12 @@ initialize sets every colour to opaque black.
 */
 // FUNCTION: STBC 0x7ECDD0
 void NiGeometryData::CreateColors( bool initialize ) {
-	if ( !colors ) {
-		colors = new NiColorA[vertexCount];
+	if ( !color ) {
+		color = new NiColorA[vertexCount];
 	}
 	if ( initialize ) {
 		for ( unsigned short i = 0; i < vertexCount; i++ ) {
-			colors[i] = NiColorA::BLACK;
+			color[i] = NiColorA::BLACK;
 		}
 	}
 }
@@ -159,17 +160,17 @@ A different set count frees the old coordinates first.
 */
 // FUNCTION: STBC 0x7ECE70
 void NiGeometryData::CreateTextures( bool initialize, unsigned short sets ) {
-	if ( textures && sets != textureSets ) {
-		delete [] textures;
-		textures = 0;
+	if ( texture && sets != textureSets ) {
+		delete [] texture;
+		texture = 0;
 	}
 	unsigned short count = vertexCount * sets;
-	if ( !textures ) {
-		textures = new NiPoint2[count];
+	if ( !texture ) {
+		texture = new NiPoint2[count];
 		textureSets = sets;
 	}
 	if ( initialize ) {
-		memset( textures, 0, count * sizeof( NiPoint2 ) );
+		memset( texture, 0, count * sizeof( NiPoint2 ) );
 	}
 }
 
@@ -182,10 +183,10 @@ The coordinates of one set; NULL when there is no such set.
 */
 // FUNCTION: STBC 0x7ECF00 ?GetTextureSet@NiGeometryData@@QAEPAVNiPoint2@@G@Z
 NiPoint2 *NiGeometryData::GetTextureSet( unsigned short set ) {
-	if ( !textures || set >= textureSets ) {
+	if ( !texture || set >= textureSets ) {
 		return 0;
 	}
-	return &textures[vertexCount * set];
+	return &texture[vertexCount * set];
 }
 
 /*
@@ -195,10 +196,10 @@ NiGeometryData::GetTextureSet
 */
 // FUNCTION: STBC 0x7ECF30 ?GetTextureSet@NiGeometryData@@QBEPBVNiPoint2@@G@Z
 const NiPoint2 *NiGeometryData::GetTextureSet( unsigned short set ) const {
-	if ( !textures || set >= textureSets ) {
+	if ( !texture || set >= textureSets ) {
 		return 0;
 	}
-	return &textures[vertexCount * set];
+	return &texture[vertexCount * set];
 }
 
 /*
@@ -211,24 +212,26 @@ first set when there are none. The name is invented.
 */
 // FUNCTION: STBC 0x7ECF60
 void NiGeometryData::AppendTextureSet( NiPoint2 *set ) {
-	if ( textures == NULL ) {
-		textures = new NiPoint2[vertexCount];
+	assert( set );
+	if ( texture == NULL ) {
+		texture = new NiPoint2[vertexCount];
+		assert( texture );
 		textureSets = 1;
 		for ( unsigned short i = 0; i < vertexCount; i++ ) {
-			textures[i] = set[i];
+			texture[i] = set[i];
 		}
 		return;
 	}
 
-	unsigned short count = textureSets * vertexCount;
+	unsigned short count = vertexCount * textureSets;
 	NiPoint2 *newTextures = new NiPoint2[vertexCount + count];
 	for ( unsigned short i = 0; i < count; i++ ) {
-		newTextures[i] = textures[i];
+		newTextures[i] = texture[i];
 	}
-	delete [] textures;
-	textures = newTextures;
+	delete [] texture;
+	texture = newTextures;
 	for ( i = 0; i < vertexCount; i++ ) {
-		textures[count + i] = set[i];
+		texture[count + i] = set[i];
 	}
 	textureSets++;
 }
@@ -239,12 +242,12 @@ NiGeometryData::Replace
 ================
 */
 // FUNCTION: STBC 0x7ED080
-void NiGeometryData::Replace( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_ ) {
-	delete [] vertices;
-	delete [] normals;
-	delete [] colors;
-	delete [] textures;
-	SetData( vertexCount_, vertices_, normals_, colors_, textures_ );
+void NiGeometryData::Replace( unsigned short vertexCount_, NiPoint3 *vertex_, NiPoint3 *normal_, NiColorA *color_, NiPoint2 *texture_ ) {
+	delete [] vertex;
+	delete [] normal;
+	delete [] color;
+	delete [] texture;
+	SetData( vertexCount_, vertex_, normal_, color_, texture_ );
 }
 
 /*
@@ -255,16 +258,16 @@ Recomputes the bound from the new positions.
 ================
 */
 // FUNCTION: STBC 0x7ED110
-void NiGeometryData::SetData( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_ ) {
+void NiGeometryData::SetData( unsigned short vertexCount_, NiPoint3 *vertex_, NiPoint3 *normal_, NiColorA *color_, NiPoint2 *texture_ ) {
 	vertexCount = vertexCount_;
-	textureSets = textures_ ? 1 : 0;
-	vertices = vertices_;
-	normals = normals_;
+	textureSets = texture_ ? 1 : 0;
+	vertex = vertex_;
+	normal = normal_;
 	if ( vertexCount > 0 ) {
-		bound.ComputeFromData( vertexCount, vertices );
+		bound.ComputeFromData( vertexCount, vertex );
 	}
-	colors = colors_;
-	textures = textures_;
+	color = color_;
+	texture = texture_;
 }
 
 /*
@@ -296,13 +299,13 @@ void NiGeometryData::CopyMembers( NiGeometryData *dest ) {
 
 /*
 ================
-NiGeometryData::CreateObject
+NiGeometryData::CreateFromStream
 
 The class is abstract: the stream creates nothing for it.
 ================
 */
 // FUNCTION: STBC 0x7ED190
-void NiGeometryData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiGeometryData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 }
 
 /*
@@ -321,44 +324,44 @@ void NiGeometryData::LoadBinary( NiStream &stream ) {
 	NiObject::LoadBinary( stream );
 	NiStreamLoadBinary( stream, vertexCount );
 
-	NiStreamLoadBinary( stream, vertices );
-	if ( vertices ) {
-		vertices = new NiPoint3[vertexCount];
-		assert( vertices );
+	NiStreamLoadBinary( stream, vertex );
+	if ( vertex ) {
+		vertex = new NiPoint3[vertexCount];
+		assert( vertex );
 		for ( i = 0; i < vertexCount; i++ ) {
-			vertices[i].LoadBinary( stream );
+			vertex[i].LoadBinary( stream );
 		}
 	}
 
-	NiStreamLoadBinary( stream, normals );
-	if ( normals ) {
-		normals = new NiPoint3[vertexCount];
-		assert( normals );
+	NiStreamLoadBinary( stream, normal );
+	if ( normal ) {
+		normal = new NiPoint3[vertexCount];
+		assert( normal );
 		for ( i = 0; i < vertexCount; i++ ) {
-			normals[i].LoadBinary( stream );
+			normal[i].LoadBinary( stream );
 		}
 	}
 
 	bound.LoadBinary( stream );
 
-	NiStreamLoadBinary( stream, colors );
-	if ( colors ) {
-		colors = new NiColorA[vertexCount];
-		assert( colors );
+	NiStreamLoadBinary( stream, color );
+	if ( color ) {
+		color = new NiColorA[vertexCount];
+		assert( color );
 		for ( i = 0; i < vertexCount; i++ ) {
-			colors[i].LoadBinary( stream );
+			color[i].LoadBinary( stream );
 		}
 	}
 
 	NiStreamLoadBinary( stream, textureSets );
-	NiStreamLoadBinary( stream, textures );
-	if ( textures ) {
+	NiStreamLoadBinary( stream, texture );
+	if ( texture ) {
 		// quantity: (name invented; fits the /Od frame order)
 		unsigned short quantity = vertexCount * textureSets;
-		textures = new NiPoint2[quantity];
-		assert( textures );
+		texture = new NiPoint2[quantity];
+		assert( texture );
 		for ( i = 0; i < quantity; i++ ) {
-			textures[i].LoadBinary( stream );
+			texture[i].LoadBinary( stream );
 		}
 	}
 }
@@ -396,35 +399,35 @@ void NiGeometryData::SaveBinary( NiStream &stream ) {
 	NiObject::SaveBinary( stream );
 	NiStreamSaveBinary( stream, vertexCount );
 
-	NiStreamSaveBinary( stream, vertices );
-	if ( vertices ) {
+	NiStreamSaveBinary( stream, vertex );
+	if ( vertex ) {
 		for ( i = 0; i < vertexCount; i++ ) {
-			vertices[i].SaveBinary( stream );
+			vertex[i].SaveBinary( stream );
 		}
 	}
 
-	NiStreamSaveBinary( stream, normals );
-	if ( normals ) {
+	NiStreamSaveBinary( stream, normal );
+	if ( normal ) {
 		for ( i = 0; i < vertexCount; i++ ) {
-			normals[i].SaveBinary( stream );
+			normal[i].SaveBinary( stream );
 		}
 	}
 
 	bound.SaveBinary( stream );
 
-	NiStreamSaveBinary( stream, colors );
-	if ( colors ) {
+	NiStreamSaveBinary( stream, color );
+	if ( color ) {
 		for ( i = 0; i < vertexCount; i++ ) {
-			colors[i].SaveBinary( stream );
+			color[i].SaveBinary( stream );
 		}
 	}
 
 	NiStreamSaveBinary( stream, textureSets );
-	NiStreamSaveBinary( stream, textures );
-	if ( textures ) {
+	NiStreamSaveBinary( stream, texture );
+	if ( texture ) {
 		unsigned short count = vertexCount * textureSets;
 		for ( i = 0; i < count; i++ ) {
-			textures[i].SaveBinary( stream );
+			texture[i].SaveBinary( stream );
 		}
 	}
 }
@@ -448,23 +451,23 @@ bool NiGeometryData::IsEqual( NiObject *object ) {
 		return false;
 	}
 
-	if ( ( vertices && !data->vertices ) || ( !vertices && data->vertices ) ) {
+	if ( ( vertex && !data->vertex ) || ( !vertex && data->vertex ) ) {
 		return false;
 	}
-	if ( vertices ) {
+	if ( vertex ) {
 		for ( i = 0; i < vertexCount; i++ ) {
-			if ( vertices[i] != data->vertices[i] ) {
+			if ( vertex[i] != data->vertex[i] ) {
 				return false;
 			}
 		}
 	}
 
-	if ( ( normals && !data->normals ) || ( !normals && data->normals ) ) {
+	if ( ( normal && !data->normal ) || ( !normal && data->normal ) ) {
 		return false;
 	}
-	if ( normals ) {
+	if ( normal ) {
 		for ( i = 0; i < vertexCount; i++ ) {
-			if ( normals[i] != data->normals[i] ) {
+			if ( normal[i] != data->normal[i] ) {
 				return false;
 			}
 		}
@@ -476,27 +479,27 @@ bool NiGeometryData::IsEqual( NiObject *object ) {
 
 	// NOTE: the second half tests the texture coordinates where the colours
 	// were meant: data with colours on one side only can compare equal
-	if ( ( colors && !data->colors ) || ( !textures && data->textures ) ) {
+	if ( ( color && !data->color ) || ( !texture && data->texture ) ) {
 		return false;
 	}
-	if ( colors ) {
+	if ( color ) {
 		for ( i = 0; i < vertexCount; i++ ) {
-			if ( colors[i] != data->colors[i] ) {
+			if ( color[i] != data->color[i] ) {
 				return false;
 			}
 		}
 	}
 
-	if ( ( textures && !data->textures ) || ( !textures && data->textures ) ) {
+	if ( ( texture && !data->texture ) || ( !texture && data->texture ) ) {
 		return false;
 	}
-	if ( textures ) {
+	if ( texture ) {
 		if ( textureSets != data->textureSets ) {
 			return false;
 		}
 		unsigned short count = vertexCount * textureSets;
 		for ( i = 0; i < count; i++ ) {
-			if ( textures[i] != data->textures[i] ) {
+			if ( texture[i] != data->texture[i] ) {
 				return false;
 			}
 		}
@@ -515,10 +518,10 @@ void NiGeometryData::GetViewerStrings( NiTArray<char *> *strings ) {
 	NiObject::GetViewerStrings( strings );
 	strings->Add( NiGetViewerString( rtti.GetName() ) );
 	strings->Add( NiGetViewerString( "m_usVertices", vertexCount ) );
-	strings->Add( NiGetViewerString( "m_pVertex", vertices ) );
-	strings->Add( NiGetViewerString( "m_pNormal", normals ) );
+	strings->Add( NiGetViewerString( "m_pVertex", vertex ) );
+	strings->Add( NiGetViewerString( "m_pNormal", normal ) );
 	strings->Add( bound.GetViewerString( "m_bound" ) );
-	strings->Add( NiGetViewerString( "m_pColor", colors ) );
+	strings->Add( NiGetViewerString( "m_pColor", color ) );
 	strings->Add( NiGetViewerString( "m_usTextureSets", textureSets ) );
-	strings->Add( NiGetViewerString( "m_pTexture", textures ) );
+	strings->Add( NiGetViewerString( "m_pTexture", texture ) );
 }

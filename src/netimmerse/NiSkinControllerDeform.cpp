@@ -12,23 +12,23 @@
 #include "NiDynamicEffect.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00823b30 _$E201
+// FUNCTION: STBC 0x00823b30 _$E99
 // FUNCTION: STBC 0x00823b50 _$E17
 // FUNCTION: STBC 0x00823b70 _$E15
 // FUNCTION: STBC 0x00823b80 _$E23
 // FUNCTION: STBC 0x00823ba0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00823bb0 _$E30
+// FUNCTION: STBC 0x00823bb0 _$E37
 // FUNCTION: STBC 0x00823bc0 _$E41
 // FUNCTION: STBC 0x00823bd0 _$E52
 // FUNCTION: STBC 0x00823be0 _$E56
 // FUNCTION: STBC 0x00823bf0 _$E60
 // FUNCTION: STBC 0x00823c00 _$E64
-// FUNCTION: STBC 0x00823c10 _$E181
-// FUNCTION: STBC 0x00823c20 _$E186
-// FUNCTION: STBC 0x00823c30 _$E190
-// FUNCTION: STBC 0x00823c40 _$E194
+// FUNCTION: STBC 0x00823c10 _$E79
+// FUNCTION: STBC 0x00823c20 _$E84
+// FUNCTION: STBC 0x00823c30 _$E88
+// FUNCTION: STBC 0x00823c40 _$E92
 
 /*
 ================
@@ -40,7 +40,7 @@ offsets, weighted, to the vertices they move.
 */
 // FUNCTION: STBC 0x8239D0
 void NiSkinController::Deform( NiPoint3 *vertices ) {
-	memset( vertices, 0, GetVertexCount() * sizeof( NiPoint3 ) );
+	memset( vertices, 0, GetMaxVertexCount() * sizeof( NiPoint3 ) );
 
 	for ( unsigned int i = 0; i < boneCount; i++ ) {
 		NiBone *bone = bones[i];

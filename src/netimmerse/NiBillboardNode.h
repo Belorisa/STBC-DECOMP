@@ -25,26 +25,26 @@
 #include "NiNode.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiBillboardNodeLoadRecord
-
-The record CreateObject hands the stream: NiNode's, under its own vtable.
-The class name is invented.
-
-Evidence: CreateObject (0x7F6CF0) allocates 0x58 bytes, builds NiNode's
-record and stores the vptr 0x8997B4 last.
-================
-*/
-// FUNCTION: STBC 0x7F6E20 ??_GNiBillboardNodeLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7F6E40 ??1NiBillboardNodeLoadRecord@@UAE@XZ
-class NiBillboardNodeLoadRecord : public NiNodeLoadRecord {
-};
-
 // FUNCTION: STBC 0x4D53B0 ??_GNiBillboardNode@@UAEPAXI@Z @game/WarpFlash
 // FUNCTION: STBC 0x4D53D0 ??1NiBillboardNode@@UAE@XZ @game/WarpFlash
 class NiBillboardNode : public NiNode {
 public:
+	/*
+	================
+	NiBillboardNode::LinkRecord
+
+	The record CreateFromStream hands the stream: NiNode's, under its own vtable.
+	The class name is DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x7F6CF0) allocates 0x58 bytes, builds NiNode's
+	record and stores the vptr 0x8997B4 last.
+	================
+	*/
+	// FUNCTION: STBC 0x7F6E20 ??_GLinkRecord@NiBillboardNode@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7F6E40 ??1LinkRecord@NiBillboardNode@@UAE@XZ
+	class LinkRecord : public NiNode::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x4D53A0 ?GetRTTI@NiBillboardNode@@UBEPBVNiRTTI@@XZ @netimmerse/NiBillboardNode
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -60,7 +60,9 @@ public:
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
 	virtual void			UpdateDownwardPass( float time );
-	virtual void			VirtualSlot35( NiCamera *camera );
+protected:
+	virtual void			OnPreDisplay( NiCamera *camera );
+public:
 	virtual void			UpdateWorldBound();
 
 	// how the subtree faces the camera
@@ -76,8 +78,8 @@ public:
 	FaceMode				GetMode() const { return (FaceMode)( ( flags & MODE_MASK ) >> MODE_POS ); }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
@@ -96,7 +98,9 @@ protected:
 	// name)
 	void					RotateToCamera( NiCamera *camera );
 
+public:
 	static char *			GetViewerString( const char *prefix, FaceMode mode );
+protected:
 
 	float					savedTime;		// the time of the last update, for the children's update when drawn
 };

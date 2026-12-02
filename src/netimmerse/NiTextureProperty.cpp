@@ -8,14 +8,14 @@
 #include "NiTextureEffect.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0080a7a0 _$E210
+// FUNCTION: STBC 0x0080a7a0 _$E139
 // FUNCTION: STBC 0x0080a7c0 _$E17
 // FUNCTION: STBC 0x0080a7e0 _$E15
 // FUNCTION: STBC 0x0080a7f0 _$E23
 // FUNCTION: STBC 0x0080a810 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080a820 _$E30
+// FUNCTION: STBC 0x0080a820 _$E37
 // FUNCTION: STBC 0x0080a830 _$E60
 // FUNCTION: STBC 0x0080a840 _$E73
 // FUNCTION: STBC 0x0080a850 _$E41
@@ -24,51 +24,51 @@
 // FUNCTION: STBC 0x0080a880 _$E53
 // FUNCTION: STBC 0x0080a8c0 _$E78
 
-// FUNCTION: STBC 0x00809ce0 _$E192
-// FUNCTION: STBC 0x00809d00 _$E189
+// FUNCTION: STBC 0x00809ce0 _$E121
+// FUNCTION: STBC 0x00809d00 _$E118
 // DATA: STBC 0x9A24D8 ?rtti@NiTextureProperty@@2VNiRTTI@@B
 const NiRTTI NiTextureProperty::rtti( "NiTextureProperty", &NiProperty::rtti );
 
 /*
 ================
-NiTextureProperty::Register
+NiTextureProperty::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x809D20 ?Register@NiTextureProperty@@SAHXZ
+// FUNCTION: STBC 0x809D20 ?RegisterLoader@NiTextureProperty@@SAHXZ
 NiImplementRegister( NiTextureProperty )
 
-// FUNCTION: STBC 0x00809e70 _$E198
-// FUNCTION: STBC 0x00809e90 _$E195
+// FUNCTION: STBC 0x00809e70 _$E127
+// FUNCTION: STBC 0x00809e90 _$E124
 // DATA: STBC 0x9A24E8
 NiPointer<NiTextureProperty> NiTextureProperty::defaultProperty;
 
 /*
 ===============================================================================
 
-	NiTexturePropertyInit (name invented)
+	_NiTexturePropertyInit (DamageTool.exe's name)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
 
 ===============================================================================
 */
-class NiTexturePropertyInit {
+class _NiTexturePropertyInit {
 public:
-	// FUNCTION: STBC 0x809EF0 ??0NiTexturePropertyInit@@QAE@XZ
-	NiTexturePropertyInit() { NiTextureProperty::defaultProperty = new NiTextureProperty; }
-	~NiTexturePropertyInit() { NiTextureProperty::defaultProperty = 0; }
+	// FUNCTION: STBC 0x809EF0 ??0_NiTexturePropertyInit@@QAE@XZ
+	_NiTexturePropertyInit() { NiTextureProperty::defaultProperty = new NiTextureProperty; }
+	~_NiTexturePropertyInit() { NiTextureProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x00809ed0 _$E203
-// FUNCTION: STBC 0x00809fb0 _$E201
-static NiTexturePropertyInit init;
+// FUNCTION: STBC 0x00809ed0 _$E132
+// FUNCTION: STBC 0x00809fb0 _$E130
+static _NiTexturePropertyInit init;
 
 /*
 ================
 NiTextureProperty::NiTextureProperty
 
 Defined here, not in the header: the game units call it out of line
-(0x809FE0), while this unit's CreateClone and CreateObject expand it.
+(0x809FE0), while this unit's CreateClone and CreateFromStream expand it.
 ================
 */
 // FUNCTION: STBC 0x809FE0 ??0NiTextureProperty@@QAE@XZ
@@ -138,15 +138,15 @@ void NiTextureProperty::CopyMembers( NiTextureProperty *dest ) {
 
 /*
 ================
-NiTextureProperty::CreateObject
+NiTextureProperty::CreateFromStream
 
 Creates the property and loads it, with a record for the link IDs.
 ================
 */
 // FUNCTION: STBC 0x80A390
-void NiTextureProperty::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiTextureProperty::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiTextureProperty *texture = new NiTextureProperty;
-	stream.SetLoadRecord( new NiTexturePropertyLoadRecord );
+	stream.SetLoadRecord( new NiTextureProperty::LinkRecord );
 	texture->LoadBinary( stream );
 	object = texture;
 }
@@ -162,7 +162,7 @@ store two more values, which are skipped.
 // FUNCTION: STBC 0x80A480
 void NiTextureProperty::LoadBinary( NiStream &stream ) {
 	NiProperty::LoadBinary( stream );
-	NiTexturePropertyLoadRecord *record = (NiTexturePropertyLoadRecord *)stream.GetLoadRecord();
+	NiTextureProperty::LinkRecord *record = (NiTextureProperty::LinkRecord *)stream.GetLoadRecord();
 	NiStreamLoadBinary( stream, record->imageLinkID );
 
 	if ( strcmp( stream.GetFileVersion(), "3.04" ) < 0 ) {
@@ -180,7 +180,7 @@ NiTextureProperty::LinkObject
 // FUNCTION: STBC 0x80A500
 void NiTextureProperty::LinkObject( NiStream &stream ) {
 	NiProperty::LinkObject( stream );
-	NiTexturePropertyLoadRecord *record = (NiTexturePropertyLoadRecord *)stream.GetLoadRecord();
+	NiTextureProperty::LinkRecord *record = (NiTextureProperty::LinkRecord *)stream.GetLoadRecord();
 	image = (NiImage *)stream.GetObjectFromLinkID( record->imageLinkID );
 }
 

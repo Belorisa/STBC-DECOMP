@@ -18,10 +18,10 @@
 // FUNCTION: STBC 0x007a1390 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007a13a0 _$E30
-// FUNCTION: STBC 0x007a13b0 _$E29
-// FUNCTION: STBC 0x007a13c0 _$E34
-// FUNCTION: STBC 0x007a13d0 _$E33
+// FUNCTION: STBC 0x007a13a0 _$E37
+// FUNCTION: STBC 0x007a13b0 _$E36
+// FUNCTION: STBC 0x007a13c0 _$E41
+// FUNCTION: STBC 0x007a13d0 _$E40
 // FUNCTION: STBC 0x007a1420 _$E50
 // FUNCTION: STBC 0x007a1430 _$E49
 
@@ -34,10 +34,10 @@ const NiRTTI NiPlanarCollider::rtti( "NiPlanarCollider", &NiForce::rtti );
 
 /*
 ================
-NiPlanarCollider::Register
+NiPlanarCollider::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7A06D0 ?Register@NiPlanarCollider@@SAHXZ
+// FUNCTION: STBC 0x7A06D0 ?RegisterLoader@NiPlanarCollider@@SAHXZ
 NiImplementRegister( NiPlanarCollider )
 
 /*
@@ -215,13 +215,13 @@ void NiPlanarCollider::CopyMembers( NiPlanarCollider *dest ) {
 
 /*
 ================
-NiPlanarCollider::CreateObject
+NiPlanarCollider::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7A0FC0
-void NiPlanarCollider::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiPlanarCollider::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiPlanarCollider *collider = new NiPlanarCollider;
-	stream.SetLoadRecord( new NiPlanarColliderLoadRecord );
+	stream.SetLoadRecord( new NiPlanarCollider::LinkRecord );
 	collider->LoadBinary( stream );
 	object = collider;
 }

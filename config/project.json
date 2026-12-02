@@ -7,7 +7,7 @@
    "path": "src/python",
    "flags": ["/O2", "/W3", "/MT"],
    "include": ["src/python/Include", "src/python/PC"],
-   "defines": ["NDEBUG", "WIN32", "_WINDOWS", "USE_DL_EXPORT", "MS_NO_COREDLL"],
+   "defines": ["NDEBUG", "WIN32", "_WINDOWS", "MS_NO_COREDLL"],
    "upstream": "upstream/python-1.5.2",
    "upstream_exempt": ["R2", "R4", "R17"],
    "advisory_off": ["R33"],
@@ -27,10 +27,10 @@
   },
   {
    "path": "src/game",
-   "auto_pch_units": ["game/DamagePolygonizer"],
+   "auto_pch_units": ["game/DamagePolygonizer", "game/Nebula", "game/PhaserGraphic", "game/PhaserProperty", "game/PositionOrientationProperty", "game/TractorBeamGraphic", "game/ViewScreenNode"],
    "flags": ["/O2", "/W3", "/GX", "/MT", "/FITGMemory.h"],
    "include": ["src/game", "src/netimmerse", "src/python/Include", "src/python/PC", "src/gamespy", "src/gamespy/goaceng", "src/gamespy/qr"],
-   "defines": ["NDEBUG", "WIN32", "_WINDOWS", "USE_DL_EXPORT", "MS_NO_COREDLL"],
+   "defines": ["NDEBUG", "WIN32", "_WINDOWS", "MS_NO_COREDLL"],
    "overrides": {"game/AppWrap": ["/DSWIG_GLOBAL", "/DSTATIC_LINKED"], "game/TGFontGroup": ["/Ob2"]},
    "upstream_units": {"game/AppWrap": ["upstream/swig-1.3.6-r1429/Lib/python/python.swg", "upstream/swig-1.3.6-r1429/Lib/common.swg", "upstream/swig-1.3.6-r1429/Lib/python/embed15.i"]},
    "upstream_exempt": ["R2", "R4", "R17"],
@@ -71,7 +71,7 @@
    "defines": ["NDEBUG", "WIN32", "_WINDOWS"],
    "overrides": {
     "netimmerse/NiListener": ["/Ob1"],
-    "netimmerse/NiOBBLeaf": ["/Ob1"],
+    "netimmerse/NiProvider_Info": ["/Ob1"],
     "netimmerse/NiSoundSystem": ["/Ob1"],
     "netimmerse/NiSource": ["/Ob1"],
     "netimmerse/NiLinRotKey": ["/Ob1"],
@@ -95,7 +95,7 @@
     "netimmerse/NiKeyframeManager": ["/Ob1"],
     "netimmerse/NiLookAtController": ["/Ob1"],
     "netimmerse/NiLightColorController": ["/Ob1"],
-    "netimmerse/NiMaterialColorController": ["/Ob1"],
+    "netimmerse/NiMtlColorController": ["/Ob1"],
     "netimmerse/NiPathController": ["/Ob1"],
     "netimmerse/NiPosData": ["/Ob1"],
     "netimmerse/NiRollController": ["/Ob1"],
@@ -116,14 +116,14 @@
     "netimmerse/NiMorpherController": ["/Ob1"],
     "netimmerse/NiGravity": ["/Ob1"],
     "netimmerse/NiParticleBomb": ["/Ob1"],
-    "netimmerse/NiParticleSystemController": ["/Ob1"],
+    "netimmerse/NiPSysController": ["/Ob1"],
     "netimmerse/NiSphericalCollider": ["/Ob1"],
     "netimmerse/NiPlanarCollider": ["/Ob1"],
     "netimmerse/NiTextKey": ["/Ob1"],
     "netimmerse/NiKeyType6FloatKey": ["/Ob1"],
     "netimmerse/NiForce": ["/Ob1"],
     "netimmerse/NiBox": ["/Ob1"],
-    "netimmerse/renderer/NiTextureManager": ["/Isrc/game", "/FITGMemory.h"]
+    "netimmerse/renderer/D3DTextureManager": ["/Isrc/game", "/FITGMemory.h"]
    }
   }
  ]

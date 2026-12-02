@@ -31,7 +31,7 @@
 #include "NiPointer.h"
 
 // GetObjType's value for a TGSoundAction.
-#define TGSOUNDACTION_TYPE		0x70C
+#define CT_TG_SOUND_ACTION		0x70C
 
 // How the sound plays (the SWIG constants of the App module).
 #define TGSAF_DEFAULTS			0x03		// TGSAF_RESTART | TGSAF_ALLOW_DUPLICATES
@@ -52,10 +52,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006fd510 ?GetObjType@TGSoundAction@@UAEHXZ @game/TGActionModule
-	virtual int		GetObjType( void ) { return TGSOUNDACTION_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_SOUND_ACTION; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x006fd550 ?GetClassName@TGSoundAction@@UAEPADXZ @game/TGActionModule
@@ -98,7 +98,7 @@ TGSoundAction::IsTypeOf
 */
 // FUNCTION: STBC 0x006fd520 @game/TGActionModule
 inline bool TGSoundAction::IsTypeOf( int type ) {
-	if ( type == TGSOUNDACTION_TYPE ) {
+	if ( type == CT_TG_SOUND_ACTION ) {
 		return true;
 	}
 	return TGAction::IsTypeOf( type );

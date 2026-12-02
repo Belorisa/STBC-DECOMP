@@ -14,21 +14,21 @@
 #include "NiTimeController.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0082e010 _$E195
+// FUNCTION: STBC 0x0082e010 _$E93
 // FUNCTION: STBC 0x0082df80 _$E17
 // FUNCTION: STBC 0x0082dfa0 _$E15
 // FUNCTION: STBC 0x0082dfb0 _$E23
 // FUNCTION: STBC 0x0082dfd0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0082dfe0 _$E39
+// FUNCTION: STBC 0x0082dfe0 _$E46
 // FUNCTION: STBC 0x0082dff0 _$E50
 // FUNCTION: STBC 0x0082e000 _$E54
 // FUNCTION: STBC 0x0082e030 _$E58
 // FUNCTION: STBC 0x0082e040 _$E62
-// FUNCTION: STBC 0x0082e050 _$E179
-// FUNCTION: STBC 0x0082e060 _$E184
-// FUNCTION: STBC 0x0082e070 _$E188
+// FUNCTION: STBC 0x0082e050 _$E77
+// FUNCTION: STBC 0x0082e060 _$E82
+// FUNCTION: STBC 0x0082e070 _$E86
 
 // DATA: STBC 0x89A7D4
 const float NiOBBox::PARALLEL_EPSILON = 1.0e-07f;
@@ -62,9 +62,9 @@ the end of the step. Gamebryo 1.2.2 adds the axes orthogonal to the
 relative motion after these; this version has none.
 ================
 */
-// FUNCTION: STBC 0x829860
-// PARKED: x87 schedule: in four of the edge-edge tests retail evaluates the other box's radius before this box's; same calls, CFG and frame
-// Gamebryo 1.2.2: NiOBBox::TestIntersection
+// FUNCTION: STBC 0x829860 ?TestIntersection@NiOBBox@@QAEHABV1@@Z
+// Gamebryo 1.2.2: NiOBBox::TestIntersection, whose text it follows (NiAbs, and the dot products
+// as NiPoint3::operator*)
 // The locals keep Gamebryo 1.2.2's names (A, B, extA, extB, rsum, C, D, V, dt): the debug
 // NetImmerse 3.1's /Od frame order (AnimOnly 0x46B415) needs them.
 int NiOBBox::TestIntersection( const NiOBBox &box ) {
@@ -86,77 +86,77 @@ int NiOBBox::TestIntersection( const NiOBBox &box ) {
 	float dt = root->GetDeltaTime();
 
 	// L = A0
-	C[0][0] = A[0].Dot( B[0] );
-	C[0][1] = A[0].Dot( B[1] );
-	C[0][2] = A[0].Dot( B[2] );
-	d0[0] = A[0].Dot( D );
-	d1[0] = d0[0] + dt * A[0].Dot( V );
-	r0 = fabsf( extA[0] );
-	r1 = fabsf( extB[0] * C[0][0] ) + fabsf( extB[1] * C[0][1] ) + fabsf( extB[2] * C[0][2] );
+	C[0][0] = A[0] * B[0];
+	C[0][1] = A[0] * B[1];
+	C[0][2] = A[0] * B[2];
+	d0[0] = A[0] * D;
+	d1[0] = d0[0] + dt * ( A[0] * V );
+	r0 = NiAbs( extA[0] );
+	r1 = NiAbs( extB[0] * C[0][0] ) + NiAbs( extB[1] * C[0][1] ) + NiAbs( extB[2] * C[0][2] );
 	rsum = r0 + r1;
 	if ( ( d0[0] > rsum && d1[0] > rsum ) || ( d0[0] < -rsum && d1[0] < -rsum ) ) {
 		return 0;
 	}
 
 	// L = A1
-	C[1][0] = A[1].Dot( B[0] );
-	C[1][1] = A[1].Dot( B[1] );
-	C[1][2] = A[1].Dot( B[2] );
-	d0[1] = A[1].Dot( D );
-	d1[1] = d0[1] + dt * A[1].Dot( V );
-	r0 = fabsf( extA[1] );
-	r1 = fabsf( extB[0] * C[1][0] ) + fabsf( extB[1] * C[1][1] ) + fabsf( extB[2] * C[1][2] );
+	C[1][0] = A[1] * B[0];
+	C[1][1] = A[1] * B[1];
+	C[1][2] = A[1] * B[2];
+	d0[1] = A[1] * D;
+	d1[1] = d0[1] + dt * ( A[1] * V );
+	r0 = NiAbs( extA[1] );
+	r1 = NiAbs( extB[0] * C[1][0] ) + NiAbs( extB[1] * C[1][1] ) + NiAbs( extB[2] * C[1][2] );
 	rsum = r0 + r1;
 	if ( ( d0[1] > rsum && d1[1] > rsum ) || ( d0[1] < -rsum && d1[1] < -rsum ) ) {
 		return 0;
 	}
 
 	// L = A2
-	C[2][0] = A[2].Dot( B[0] );
-	C[2][1] = A[2].Dot( B[1] );
-	C[2][2] = A[2].Dot( B[2] );
-	d0[2] = A[2].Dot( D );
-	d1[2] = d0[2] + dt * A[2].Dot( V );
-	r0 = fabsf( extA[2] );
-	r1 = fabsf( extB[0] * C[2][0] ) + fabsf( extB[1] * C[2][1] ) + fabsf( extB[2] * C[2][2] );
+	C[2][0] = A[2] * B[0];
+	C[2][1] = A[2] * B[1];
+	C[2][2] = A[2] * B[2];
+	d0[2] = A[2] * D;
+	d1[2] = d0[2] + dt * ( A[2] * V );
+	r0 = NiAbs( extA[2] );
+	r1 = NiAbs( extB[0] * C[2][0] ) + NiAbs( extB[1] * C[2][1] ) + NiAbs( extB[2] * C[2][2] );
 	rsum = r0 + r1;
 	if ( ( d0[2] > rsum && d1[2] > rsum ) || ( d0[2] < -rsum && d1[2] < -rsum ) ) {
 		return 0;
 	}
 
 	// L = B0
-	r0 = fabsf( extA[0] * C[0][0] ) + fabsf( extA[1] * C[1][0] ) + fabsf( extA[2] * C[2][0] );
-	r1 = fabsf( extB[0] );
+	r0 = NiAbs( extA[0] * C[0][0] ) + NiAbs( extA[1] * C[1][0] ) + NiAbs( extA[2] * C[2][0] );
+	r1 = NiAbs( extB[0] );
 	rsum = r0 + r1;
-	u0 = B[0].Dot( D );
-	u1 = u0 + dt * B[0].Dot( V );
+	u0 = B[0] * D;
+	u1 = u0 + dt * ( B[0] * V );
 	if ( ( u0 > rsum && u1 > rsum ) || ( u0 < -rsum && u1 < -rsum ) ) {
 		return 0;
 	}
 
 	// L = B1
-	r0 = fabsf( extA[0] * C[0][1] ) + fabsf( extA[1] * C[1][1] ) + fabsf( extA[2] * C[2][1] );
-	r1 = fabsf( extB[1] );
+	r0 = NiAbs( extA[0] * C[0][1] ) + NiAbs( extA[1] * C[1][1] ) + NiAbs( extA[2] * C[2][1] );
+	r1 = NiAbs( extB[1] );
 	rsum = r0 + r1;
-	u0 = B[1].Dot( D );
-	u1 = u0 + dt * B[1].Dot( V );
+	u0 = B[1] * D;
+	u1 = u0 + dt * ( B[1] * V );
 	if ( ( u0 > rsum && u1 > rsum ) || ( u0 < -rsum && u1 < -rsum ) ) {
 		return 0;
 	}
 
 	// L = B2
-	r0 = fabsf( extA[0] * C[0][2] ) + fabsf( extA[1] * C[1][2] ) + fabsf( extA[2] * C[2][2] );
-	r1 = fabsf( extB[2] );
+	r0 = NiAbs( extA[0] * C[0][2] ) + NiAbs( extA[1] * C[1][2] ) + NiAbs( extA[2] * C[2][2] );
+	r1 = NiAbs( extB[2] );
 	rsum = r0 + r1;
-	u0 = B[2].Dot( D );
-	u1 = u0 + dt * B[2].Dot( V );
+	u0 = B[2] * D;
+	u1 = u0 + dt * ( B[2] * V );
 	if ( ( u0 > rsum && u1 > rsum ) || ( u0 < -rsum && u1 < -rsum ) ) {
 		return 0;
 	}
 
 	// L = A0 x B0
-	r0 = fabsf( extA[1] * C[2][0] ) + fabsf( extA[2] * C[1][0] );
-	r1 = fabsf( extB[1] * C[0][2] ) + fabsf( extB[2] * C[0][1] );
+	r0 = NiAbs( extA[1] * C[2][0] ) + NiAbs( extA[2] * C[1][0] );
+	r1 = NiAbs( extB[1] * C[0][2] ) + NiAbs( extB[2] * C[0][1] );
 	rsum = r0 + r1;
 	u0 = d0[2] * C[1][0] - d0[1] * C[2][0];
 	if ( u0 > rsum ) {
@@ -172,8 +172,8 @@ int NiOBBox::TestIntersection( const NiOBBox &box ) {
 	}
 
 	// L = A0 x B1
-	r0 = fabsf( extA[1] * C[2][1] ) + fabsf( extA[2] * C[1][1] );
-	r1 = fabsf( extB[0] * C[0][2] ) + fabsf( extB[2] * C[0][0] );
+	r0 = NiAbs( extA[1] * C[2][1] ) + NiAbs( extA[2] * C[1][1] );
+	r1 = NiAbs( extB[0] * C[0][2] ) + NiAbs( extB[2] * C[0][0] );
 	rsum = r0 + r1;
 	u0 = d0[2] * C[1][1] - d0[1] * C[2][1];
 	if ( u0 > rsum ) {
@@ -189,8 +189,8 @@ int NiOBBox::TestIntersection( const NiOBBox &box ) {
 	}
 
 	// L = A0 x B2
-	r0 = fabsf( extA[1] * C[2][2] ) + fabsf( extA[2] * C[1][2] );
-	r1 = fabsf( extB[0] * C[0][1] ) + fabsf( extB[1] * C[0][0] );
+	r0 = NiAbs( extA[1] * C[2][2] ) + NiAbs( extA[2] * C[1][2] );
+	r1 = NiAbs( extB[0] * C[0][1] ) + NiAbs( extB[1] * C[0][0] );
 	rsum = r0 + r1;
 	u0 = d0[2] * C[1][2] - d0[1] * C[2][2];
 	if ( u0 > rsum ) {
@@ -206,8 +206,8 @@ int NiOBBox::TestIntersection( const NiOBBox &box ) {
 	}
 
 	// L = A1 x B0
-	r0 = fabsf( extA[0] * C[2][0] ) + fabsf( extA[2] * C[0][0] );
-	r1 = fabsf( extB[1] * C[1][2] ) + fabsf( extB[2] * C[1][1] );
+	r0 = NiAbs( extA[0] * C[2][0] ) + NiAbs( extA[2] * C[0][0] );
+	r1 = NiAbs( extB[1] * C[1][2] ) + NiAbs( extB[2] * C[1][1] );
 	rsum = r0 + r1;
 	u0 = d0[0] * C[2][0] - d0[2] * C[0][0];
 	if ( u0 > rsum ) {
@@ -223,8 +223,8 @@ int NiOBBox::TestIntersection( const NiOBBox &box ) {
 	}
 
 	// L = A1 x B1
-	r0 = fabsf( extA[0] * C[2][1] ) + fabsf( extA[2] * C[0][1] );
-	r1 = fabsf( extB[0] * C[1][2] ) + fabsf( extB[2] * C[1][0] );
+	r0 = NiAbs( extA[0] * C[2][1] ) + NiAbs( extA[2] * C[0][1] );
+	r1 = NiAbs( extB[0] * C[1][2] ) + NiAbs( extB[2] * C[1][0] );
 	rsum = r0 + r1;
 	u0 = d0[0] * C[2][1] - d0[2] * C[0][1];
 	if ( u0 > rsum ) {
@@ -240,8 +240,8 @@ int NiOBBox::TestIntersection( const NiOBBox &box ) {
 	}
 
 	// L = A1 x B2
-	r0 = fabsf( extA[0] * C[2][2] ) + fabsf( extA[2] * C[0][2] );
-	r1 = fabsf( extB[0] * C[1][1] ) + fabsf( extB[1] * C[1][0] );
+	r0 = NiAbs( extA[0] * C[2][2] ) + NiAbs( extA[2] * C[0][2] );
+	r1 = NiAbs( extB[0] * C[1][1] ) + NiAbs( extB[1] * C[1][0] );
 	rsum = r0 + r1;
 	u0 = d0[0] * C[2][2] - d0[2] * C[0][2];
 	if ( u0 > rsum ) {
@@ -257,8 +257,8 @@ int NiOBBox::TestIntersection( const NiOBBox &box ) {
 	}
 
 	// L = A2 x B0
-	r0 = fabsf( extA[0] * C[1][0] ) + fabsf( extA[1] * C[0][0] );
-	r1 = fabsf( extB[1] * C[2][2] ) + fabsf( extB[2] * C[2][1] );
+	r0 = NiAbs( extA[0] * C[1][0] ) + NiAbs( extA[1] * C[0][0] );
+	r1 = NiAbs( extB[1] * C[2][2] ) + NiAbs( extB[2] * C[2][1] );
 	rsum = r0 + r1;
 	u0 = d0[1] * C[0][0] - d0[0] * C[1][0];
 	if ( u0 > rsum ) {
@@ -274,8 +274,8 @@ int NiOBBox::TestIntersection( const NiOBBox &box ) {
 	}
 
 	// L = A2 x B1
-	r0 = fabsf( extA[0] * C[1][1] ) + fabsf( extA[1] * C[0][1] );
-	r1 = fabsf( extB[0] * C[2][2] ) + fabsf( extB[2] * C[2][0] );
+	r0 = NiAbs( extA[0] * C[1][1] ) + NiAbs( extA[1] * C[0][1] );
+	r1 = NiAbs( extB[0] * C[2][2] ) + NiAbs( extB[2] * C[2][0] );
 	rsum = r0 + r1;
 	u0 = d0[1] * C[0][1] - d0[0] * C[1][1];
 	if ( u0 > rsum ) {
@@ -291,8 +291,8 @@ int NiOBBox::TestIntersection( const NiOBBox &box ) {
 	}
 
 	// L = A2 x B2
-	r0 = fabsf( extA[0] * C[1][2] ) + fabsf( extA[1] * C[0][2] );
-	r1 = fabsf( extB[0] * C[2][1] ) + fabsf( extB[1] * C[2][0] );
+	r0 = NiAbs( extA[0] * C[1][2] ) + NiAbs( extA[1] * C[0][2] );
+	r1 = NiAbs( extB[0] * C[2][1] ) + NiAbs( extB[1] * C[2][0] );
 	rsum = r0 + r1;
 	u0 = d0[1] * C[0][2] - d0[0] * C[1][2];
 	if ( u0 > rsum ) {
@@ -384,9 +384,9 @@ contact, and the axis says which corner, edge or face of each box
 touches, which gives the contact point.
 ================
 */
-// FUNCTION: STBC 0x82A440
-// PARKED: x87 order: retail sums the first axis's offset dot product z, y, x (this build x, z, y), and one edge case's contact offset dot z, x, y (this build x, z, y); same calls, CFG and jump table
-// Gamebryo 1.2.2: NiOBBox::FindIntersection
+// FUNCTION: STBC 0x82A440 ?FindIntersection@NiOBBox@@QAEHABV1@AAMAAVNiPoint3@@@Z
+// Gamebryo 1.2.2: NiOBBox::FindIntersection, whose text it follows: the dot products as
+// NiPoint3::operator* (Dot gives other operand numbers and the first axis's offset sum z, y, x)
 // The locals keep Gamebryo 1.2.2's names (A, B, extA, extB, rsum, C, D, V, dt, type, tintr, tmax, tmp, DTW, V0, V1): the debug
 // NetImmerse 3.1's /Od frame order (AnimOnly 0x46C2F5) needs them.
 int NiOBBox::FindIntersection( const NiOBBox &box, float &time, NiPoint3 &point ) {
@@ -412,33 +412,33 @@ int NiOBBox::FindIntersection( const NiOBBox &box, float &time, NiPoint3 &point 
 	float tintr, tmax = 0.0f;
 
 	// L = A0
-	C[0][0] = A[0].Dot( B[0] );
-	C[0][1] = A[0].Dot( B[1] );
-	C[0][2] = A[0].Dot( B[2] );
-	u0 = d0[0] = A[0].Dot( D );
-	u1 = d1[0] = d0[0] + dt * V.Dot( A[0] );
+	C[0][0] = A[0] * B[0];
+	C[0][1] = A[0] * B[1];
+	C[0][2] = A[0] * B[2];
+	u0 = d0[0] = A[0] * D;
+	u1 = d1[0] = d0[0] + dt * ( V * A[0] );
 	r0 = NiAbs( extA[0] );
 	r1 = NiAbs( extB[0] * C[0][0] ) + NiAbs( extB[1] * C[0][1] ) + NiAbs( extB[2] * C[0][2] );
 	rsum = r0 + r1;
 	UPDATE_TIME( SEPARATING_A0 );
 
 	// L = A1
-	C[1][0] = A[1].Dot( B[0] );
-	C[1][1] = A[1].Dot( B[1] );
-	C[1][2] = A[1].Dot( B[2] );
-	d0[1] = A[1].Dot( D );
-	d1[1] = d0[1] + dt * A[1].Dot( V );
+	C[1][0] = A[1] * B[0];
+	C[1][1] = A[1] * B[1];
+	C[1][2] = A[1] * B[2];
+	d0[1] = A[1] * D;
+	d1[1] = d0[1] + dt * ( A[1] * V );
 	r0 = NiAbs( extA[1] );
 	r1 = NiAbs( extB[0] * C[1][0] ) + NiAbs( extB[1] * C[1][1] ) + NiAbs( extB[2] * C[1][2] );
 	rsum = r0 + r1;
 	UPDATE_TIME( SEPARATING_A1 );	// BUG: tests A0's projections again, u0 and u1 are not updated
 
 	// L = A2
-	C[2][0] = A[2].Dot( B[0] );
-	C[2][1] = A[2].Dot( B[1] );
-	C[2][2] = A[2].Dot( B[2] );
-	d0[2] = A[2].Dot( D );
-	d1[2] = d0[2] + dt * A[2].Dot( V );
+	C[2][0] = A[2] * B[0];
+	C[2][1] = A[2] * B[1];
+	C[2][2] = A[2] * B[2];
+	d0[2] = A[2] * D;
+	d1[2] = d0[2] + dt * ( A[2] * V );
 	r0 = NiAbs( extA[2] );
 	r1 = NiAbs( extB[0] * C[2][0] ) + NiAbs( extB[1] * C[2][1] ) + NiAbs( extB[2] * C[2][2] );
 	rsum = r0 + r1;
@@ -448,24 +448,24 @@ int NiOBBox::FindIntersection( const NiOBBox &box, float &time, NiPoint3 &point 
 	r0 = NiAbs( extA[0] * C[0][0] ) + NiAbs( extA[1] * C[1][0] ) + NiAbs( extA[2] * C[2][0] );
 	r1 = NiAbs( extB[0] );
 	rsum = r0 + r1;
-	u0 = B[0].Dot( D );
-	u1 = u0 + dt * B[0].Dot( V );
+	u0 = B[0] * D;
+	u1 = u0 + dt * ( B[0] * V );
 	UPDATE_TIME( SEPARATING_B0 );
 
 	// L = B1
 	r0 = NiAbs( extA[0] * C[0][1] ) + NiAbs( extA[1] * C[1][1] ) + NiAbs( extA[2] * C[2][1] );
 	r1 = NiAbs( extB[1] );
 	rsum = r0 + r1;
-	u0 = B[1].Dot( D );
-	u1 = u0 + dt * B[1].Dot( V );
+	u0 = B[1] * D;
+	u1 = u0 + dt * ( B[1] * V );
 	UPDATE_TIME( SEPARATING_B1 );
 
 	// L = B2
 	r0 = NiAbs( extA[0] * C[0][2] ) + NiAbs( extA[1] * C[1][2] ) + NiAbs( extA[2] * C[2][2] );
 	r1 = NiAbs( extB[2] );
 	rsum = r0 + r1;
-	u0 = B[2].Dot( D );
-	u1 = u0 + dt * B[2].Dot( V );
+	u0 = B[2] * D;
+	u1 = u0 + dt * ( B[2] * V );
 	UPDATE_TIME( SEPARATING_B2 );
 
 	// L = A0 x B0
@@ -582,8 +582,8 @@ int NiOBBox::FindIntersection( const NiOBBox &box, float &time, NiPoint3 &point 
 			div = 1.0f - C[0][0] * C[0][0];
 			if ( NiAbs( div ) > epsilon ) {
 				DTW = D + time * V;
-				ad = A[0].Dot( DTW );
-				bd = B[0].Dot( DTW );
+				ad = A[0] * DTW;
+				bd = B[0] * DTW;
 				tmp = C[1][0] * x[1] + C[2][0] * x[2] - bd;
 				x[0] = ( ad + C[0][0] * tmp + C[0][1] * y[1] + C[0][2] * y[2] ) / div;
 			} else {
@@ -600,8 +600,8 @@ int NiOBBox::FindIntersection( const NiOBBox &box, float &time, NiPoint3 &point 
 			div = 1.0f - C[0][1] * C[0][1];
 			if ( NiAbs( div ) > epsilon ) {
 				DTW = D + time * V;
-				ad = A[0].Dot( DTW );
-				bd = B[1].Dot( DTW );
+				ad = A[0] * DTW;
+				bd = B[1] * DTW;
 				tmp = C[1][1] * x[1] + C[2][1] * x[2] - bd;
 				x[0] = ( ad + C[0][1] * tmp + C[0][0] * y[0] + C[0][2] * y[2] ) / div;
 			} else {
@@ -618,8 +618,8 @@ int NiOBBox::FindIntersection( const NiOBBox &box, float &time, NiPoint3 &point 
 			div = 1.0f - C[0][2] * C[0][2];
 			if ( NiAbs( div ) > epsilon ) {
 				DTW = D + time * V;
-				ad = A[0].Dot( DTW );
-				bd = B[2].Dot( DTW );
+				ad = A[0] * DTW;
+				bd = B[2] * DTW;
 				tmp = C[1][2] * x[1] + C[2][2] * x[2] - bd;
 				x[0] = ( ad + C[0][2] * tmp + C[0][0] * y[0] + C[0][1] * y[1] ) / div;
 			} else {
@@ -636,8 +636,8 @@ int NiOBBox::FindIntersection( const NiOBBox &box, float &time, NiPoint3 &point 
 			div = 1.0f - C[1][0] * C[1][0];
 			if ( NiAbs( div ) > epsilon ) {
 				DTW = D + time * V;
-				ad = A[1].Dot( DTW );
-				bd = B[0].Dot( DTW );
+				ad = A[1] * DTW;
+				bd = B[0] * DTW;
 				tmp = C[0][0] * x[0] + C[2][0] * x[2] - bd;
 				x[1] = ( ad + C[1][0] * tmp + C[1][1] * y[1] + C[1][2] * y[2] ) / div;
 			} else {
@@ -654,8 +654,8 @@ int NiOBBox::FindIntersection( const NiOBBox &box, float &time, NiPoint3 &point 
 			div = 1.0f - C[1][1] * C[1][1];
 			if ( NiAbs( div ) > epsilon ) {
 				DTW = D + time * V;
-				ad = A[1].Dot( DTW );
-				bd = B[1].Dot( DTW );
+				ad = A[1] * DTW;
+				bd = B[1] * DTW;
 				tmp = C[0][1] * x[0] + C[2][1] * x[2] - bd;
 				x[1] = ( ad + C[1][1] * tmp + C[1][0] * y[0] + C[1][2] * y[2] ) / div;
 			} else {
@@ -672,8 +672,8 @@ int NiOBBox::FindIntersection( const NiOBBox &box, float &time, NiPoint3 &point 
 			div = 1.0f - C[1][2] * C[1][2];
 			if ( NiAbs( div ) > epsilon ) {
 				DTW = D + time * V;
-				ad = A[1].Dot( DTW );
-				bd = B[2].Dot( DTW );
+				ad = A[1] * DTW;
+				bd = B[2] * DTW;
 				tmp = C[0][2] * x[0] + C[2][2] * x[2] - bd;
 				x[1] = ( ad + C[1][2] * tmp + C[1][0] * y[0] + C[1][1] * y[1] ) / div;
 			} else {
@@ -690,8 +690,8 @@ int NiOBBox::FindIntersection( const NiOBBox &box, float &time, NiPoint3 &point 
 			div = 1.0f - C[2][0] * C[2][0];
 			if ( NiAbs( div ) > epsilon ) {
 				DTW = D + time * V;
-				ad = A[2].Dot( DTW );
-				bd = B[0].Dot( DTW );
+				ad = A[2] * DTW;
+				bd = B[0] * DTW;
 				tmp = C[0][0] * x[0] + C[1][0] * x[1] - bd;
 				x[2] = ( ad + C[2][0] * tmp + C[2][1] * y[1] + C[2][2] * y[2] ) / div;
 			} else {
@@ -708,8 +708,8 @@ int NiOBBox::FindIntersection( const NiOBBox &box, float &time, NiPoint3 &point 
 			div = 1.0f - C[2][1] * C[2][1];
 			if ( NiAbs( div ) > epsilon ) {
 				DTW = D + time * V;
-				ad = A[2].Dot( DTW );
-				bd = B[1].Dot( DTW );
+				ad = A[2] * DTW;
+				bd = B[1] * DTW;
 				tmp = C[0][1] * x[0] + C[1][1] * x[1] - bd;
 				x[2] = ( ad + C[2][1] * tmp + C[2][0] * y[0] + C[2][2] * y[2] ) / div;
 			} else {
@@ -726,8 +726,8 @@ int NiOBBox::FindIntersection( const NiOBBox &box, float &time, NiPoint3 &point 
 			div = 1.0f - C[2][2] * C[2][2];
 			if ( NiAbs( div ) > epsilon ) {
 				DTW = D + time * V;
-				ad = A[2].Dot( DTW );
-				bd = B[2].Dot( DTW );
+				ad = A[2] * DTW;
+				bd = B[2] * DTW;
 				tmp = C[0][2] * x[0] + C[1][2] * x[1] - bd;
 				x[2] = ( ad + C[2][2] * tmp + C[2][0] * y[0] + C[2][1] * y[1] ) / div;
 			} else {
@@ -743,7 +743,7 @@ int NiOBBox::FindIntersection( const NiOBBox &box, float &time, NiPoint3 &point 
 
 /*
 ================
-NiOBBox::GetNormal
+NiOBBox::ComputeNormal
 
 A box that is thin along an axis has that axis as its normal everywhere.
 Otherwise the normal is the gradient of the box's ellipsoid at the point;
@@ -752,7 +752,7 @@ space (the original's quirk, kept).
 ================
 */
 // FUNCTION: STBC 0x82DA30
-void NiOBBox::GetNormal( const NiPoint3 &point, NiPoint3 &normal ) const {
+void NiOBBox::ComputeNormal( const NiPoint3 &point, NiPoint3 &normal ) const {
 	NiPoint3 shape( worldExtent[0], worldExtent[1], worldExtent[2] );
 	shape.Unitize();
 	if ( shape.x <= 1.0e-04f ) {
@@ -777,14 +777,14 @@ void NiOBBox::GetNormal( const NiPoint3 &point, NiPoint3 &normal ) const {
 
 /*
 ================
-NiOBBox::TestRay
+NiOBBox::TestIntersection
 
 Narrows the ray's parameter interval by each pair of face planes.
 ================
 */
-// FUNCTION: STBC 0x82DBF0
+// FUNCTION: STBC 0x82DBF0 ?TestIntersection@NiOBBox@@QAEHABVNiPoint3@@0@Z
 // Gamebryo 1.2.2: NiOBBox::TestIntersection (ray)
-int NiOBBox::TestRay( const NiPoint3 &origin, const NiPoint3 &direction ) {
+int NiOBBox::TestIntersection( const NiPoint3 &origin, const NiPoint3 &direction ) {
 	float tMin = -MAX_DISTANCE;
 	float tMax = MAX_DISTANCE;
 	float absExtent[3];
@@ -824,15 +824,15 @@ int NiOBBox::TestRay( const NiPoint3 &origin, const NiPoint3 &direction ) {
 
 /*
 ================
-NiOBBox::FindRayIntersection
+NiOBBox::FindIntersection
 
-The slab test of TestRay, keeping the axes of the planes that narrow the
+The slab test of TestIntersection, keeping the axes of the planes that narrow the
 interval. A ray that starts inside the box leaves it through the far face.
 ================
 */
-// FUNCTION: STBC 0x82DD60
+// FUNCTION: STBC 0x82DD60 ?FindIntersection@NiOBBox@@QAEHABVNiPoint3@@0AAMAAV2@@Z
 // Gamebryo 1.2.2: NiOBBox::FindIntersection (ray)
-int NiOBBox::FindRayIntersection( const NiPoint3 &origin, const NiPoint3 &direction, float &distance,
+int NiOBBox::FindIntersection( const NiPoint3 &origin, const NiPoint3 &direction, float &distance,
 								  NiPoint3 &normal ) {
 	float tMin = -MAX_DISTANCE;
 	float tMax = MAX_DISTANCE;

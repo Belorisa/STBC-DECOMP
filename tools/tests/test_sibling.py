@@ -398,5 +398,77 @@ class OpenFunctions(unittest.TestCase):
         self.assertEqual(v.map_sibling(0x2900), "mpe:0x2900")
 
 
+def coff_image(records, base=0x400000):
+    """An image shell holding a COFF symbol table of `records` [(name, value, section, type, class, aux bytes)]."""
+    import struct as st
+    strs = b""
+    syms = b""
+    count = 0
+    for name, val, sec, typ, sc, aux in records:
+        raw = name.encode().ljust(8, b"\0") if len(name) <= 8 else b"\0\0\0\0" + st.pack("<I", 4 + len(strs))
+        if len(name) > 8:
+            strs += name.encode() + b"\0"
+        naux = len(aux) // 18
+        syms += st.pack("<8sIhHBB", raw, val, sec, typ, sc, naux) + aux
+        count += 1 + naux
+    head = bytearray(0x100)
+    st.pack_into("<I", head, 0x3C, 0x40)
+    st.pack_into("<II", head, 0x40 + 12, 0x100, count)
+
+    class Img:
+        pass
+    img = Img()
+    img.base = base
+    img.data = bytes(head) + syms + st.pack("<I", 4 + len(strs)) + strs
+    return img
+
+
+def text_aux(length):
+    import struct as st
+    return st.pack("<IHHIHBBB", length, 0, 0, 0, 0, 0, 0, 0)[:18].ljust(18, b"\0")
+
+
+class Objects(unittest.TestCase):
+    def setUp(self):
+        self.img = coff_image([
+            ("@comp.id", 0, -1, 0, 3, b""),
+            (".text", 0x1000, 1, 0, 3, text_aux(0x40)),
+            ("_$E1", 0x1030, 1, 0x20, 3, b""),
+            ("?GetBytePixel@@YAEAAPAE@Z", 0x1000, 1, 0x20, 3, b""),
+            ("@comp.id", 0, -1, 0, 3, b""),
+            (".text", 0x2000, 1, 0, 3, text_aux(0x10)),
+            (".text", 0x3000, 1, 0, 3, text_aux(0x10)),
+        ])
+
+    def test_objects_group_by_comp_id(self):
+        objs = sibling.coff_objects(self.img)
+        self.assertEqual(len(objs), 2)
+        self.assertEqual(objs[0]["text"], [(0x401000, 0x40)])
+        self.assertEqual(objs[0]["E"], ["_$E1"])
+        self.assertEqual(objs[0]["static"], [("?GetBytePixel@@YAEAAPAE@Z", 0x401000)])
+        self.assertEqual(len(objs[1]["text"]), 2)
+
+    def test_report_places_functions_pairs_units_and_splits(self):
+        objs = sibling.coff_objects(self.img)
+        data = {"retail": {}, "sibling": {"0x401000": fn("a"), "0x401010": fn("b"), "0x402000": fn("c"),
+                                          "0x403000": fn("d")},
+                "pairs": {"0x501000": ["0x401000", "bytes"], "0x501010": ["0x401010", "bytes"],
+                          "0x502000": ["0x402000", "bytes"], "0x503000": ["0x403000", "bytes"]},
+                "data": {}, "imports": {}, "build": "damagetool",
+                "symbols": {"0x401000": ["?GetBytePixel@@YAEAAPAE@Z"]}}
+        rows = [{"addr": "0x501000", "name": "A", "status": "MATCH", "unit": "u/one"},
+                {"addr": "0x501010", "name": "B", "status": "MATCH", "unit": "u/two"},
+                {"addr": "0x502000", "name": "C", "status": "MATCH", "unit": "u/one"},
+                {"addr": "0x503000", "name": "D", "status": "MATCH", "unit": "u/one"}]
+        v = sibling.View(data, rows, extra={})
+        rep = sibling.object_report(v, objs, min_functions=1)
+        self.assertEqual(rep["objects"][0]["units"], {"u/one": 1, "u/two": 1})
+        self.assertEqual(rep["objects"][0]["static"][0]["retail"], "0x501000")
+        self.assertEqual(rep["objects"][1]["units"], {"u/one": 2})
+        self.assertEqual([r["index"] for r in rep["split_objects"]], [0])
+        self.assertEqual(rep["split_units"], [{"unit": "u/one", "objects": {0: 1, 1: 2}}])
+        self.assertEqual(sibling.object_report(v, objs)["split_objects"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

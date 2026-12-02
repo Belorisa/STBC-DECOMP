@@ -24,23 +24,23 @@
 #include "NiBezierMesh.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiBezierSkinControllerLoadRecord
-
-The record CreateObject hands the stream: NiSkinController's, under a
-vtable of its own (0x89A9C0). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x834F70 ??_GNiBezierSkinControllerLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x834F90 ??1NiBezierSkinControllerLoadRecord@@UAE@XZ
-class NiBezierSkinControllerLoadRecord : public NiSkinControllerLoadRecord {
-};
-
 // FUNCTION: STBC 0x834E40 ??_GNiBezierSkinController@@UAEPAXI@Z
 // FUNCTION: STBC 0x834E60 ??1NiBezierSkinController@@UAE@XZ
 class NiBezierSkinController : public NiSkinController {
 public:
+	/*
+	================
+	NiBezierSkinController::LinkRecord
+
+	The record CreateFromStream hands the stream: NiSkinController's, under a
+	vtable of its own (0x89A9C0). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x834F70 ??_GLinkRecord@NiBezierSkinController@@UAEPAXI@Z
+	// FUNCTION: STBC 0x834F90 ??1LinkRecord@NiBezierSkinController@@UAE@XZ
+	class LinkRecord : public NiSkinController::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x835160 ?GetRTTI@NiBezierSkinController@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -57,15 +57,15 @@ public:
 								return NiIsKindOf( NiBezierMesh, target );
 							}
 
-	// FUNCTION: STBC 0x834DB0 ?GetVertexCount@NiBezierSkinController@@UBEGXZ
-	virtual unsigned short	GetVertexCount() const { return ( (NiBezierMesh *)target )->GetVertexCount(); }
+	// FUNCTION: STBC 0x834DB0 ?GetMaxVertexCount@NiBezierSkinController@@UBEGXZ
+	virtual unsigned short	GetMaxVertexCount() const { return ( (NiBezierMesh *)target )->GetVertexCount(); }
 	// a new default object, which NiSkinController::CreateClone fills
-	// FUNCTION: STBC 0x834DC0 ?CreateNew@NiBezierSkinController@@UAEPAVNiSkinController@@XZ
-	virtual NiSkinController *	CreateNew() { return new NiBezierSkinController; }
+	// FUNCTION: STBC 0x834DC0 ?AllocateClone@NiBezierSkinController@@UAEPAVNiSkinController@@XZ
+	virtual NiSkinController *	AllocateClone() { return new NiBezierSkinController; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 };

@@ -31,7 +31,7 @@
 
 #include "BaseObjectClass.h"
 #include "NiBound.h"
-#include "OBBModel.h"
+#include "OBBForest.h"
 
 class NiColorA;
 class NiDynamicEffect;
@@ -48,7 +48,7 @@ class TGObject;
 #define ET_SCANNABLE_CHANGE		0x80010A
 
 // GetObjType's value for an ObjectClass.
-#define OBJECTCLASS_TYPE		0x8003
+#define CT_OBJECT		0x8003
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00435000 ??_GObjectClass@@UAEPAXI@Z @game/ObjectClass
@@ -77,8 +77,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
@@ -107,25 +107,35 @@ public:
 	virtual bool	IsLitBy( NiDynamicEffect *light );			// invented name
 	// FUNCTION: STBC 0x00419960 ?GetWorldBound@ObjectClass@@UAEAAVNiBound@@XZ
 	virtual NiBound &	GetWorldBound( void ) { return niObject->GetWorldBound(); }	// invented name
-	virtual void	VirtualSlot58( NiPoint3 *point1, NiPoint3 *point2 );		// fills the points at 0x40 and 0x4C on Update
-	// a random vertex of the model: its position, its normal (when normal
+	// The corners of the box in the world around the object; Update keeps
+	// them in lastBoxMin and lastBoxMax (name invented).
+	virtual void	GetWorldBox( NiPoint3 *point1, NiPoint3 *point2 );
+	// (name invented) a random vertex of the model: its position, its normal (when normal
 	// is not NULL and the data has normals) and its geometry; false when the
 	// model has no vertices
-	virtual bool	VirtualSlot59( NiPoint3 **vertex, NiPoint3 **normal, NiGeometry **geometry );
+	virtual bool	GetRandomVertexOnModel( NiPoint3 **vertex, NiPoint3 **normal, NiGeometry **geometry );
 	virtual NiAVObject *	GetRandomPointOnModel( void );
 	virtual void	GetLocalRandomPointAndNormalOnModel( NiPoint3 *point, NiPoint3 *normal );	// types from the SWIG wrapper
-	virtual bool	VirtualSlot62( NiPoint3 *origin, const NiPoint3 &direction, NiPick *pick );	// whether the ray hits the object
-	virtual bool	VirtualSlot63( const NiPoint3 *origin, const NiPoint3 &direction, NiPick *pick );	// picks along the ray through the object's model (0x435E40)
-	virtual bool	VirtualSlot64( TGStream *stream );	// writes the replaced textures
-	virtual bool	VirtualSlot65( TGStream *stream );	// reads them back
-	// FUNCTION: STBC 0x00419970 ?VirtualSlot66@ObjectClass@@UAEXXZ
-	virtual void	VirtualSlot66( void ) { UpdateNodeOnly(); }
+	// The picks through the collision model, else the model (names invented):
+	// LineCollides tests a segment, the lens flares and phaser glows test
+	// their line of sight with the ray.
+	virtual bool	PickSegment( NiPoint3 *origin, const NiPoint3 &direction, NiPick *pick );	// whether the segment hits the object
+	virtual bool	PickRay( const NiPoint3 *origin, const NiPoint3 &direction, NiPick *pick );	// picks along the ray through the object's model (0x435E40)
+	// The replaced textures in the save, after Serialize's and UnSerialize's
+	// own figures (names invented).
+	virtual bool	SerializeReplacedTextures( TGStream *stream );	// writes the replaced textures
+	virtual bool	UnSerializeReplacedTextures( TGStream *stream );	// reads them back
+	// After a load, the object puts itself together again (name invented:
+	// SetClass::Restore calls it for each object; the character's override
+	// logs "Reseting position")
+	// FUNCTION: STBC 0x00419970 ?Restore@ObjectClass@@UAEXXZ
+	virtual void	Restore( void ) { UpdateNodeOnly(); }
 
 	static ObjectClass *	Cast( TGObject *object );
 	static ObjectClass *	Create( TGAnimNode *animNode );
 
 	float			GetRadius( void ) { return GetWorldBound().GetRadius(); }
-	// The corners of the object's box in the world: slot 58's points, widened by the box at 0x40 and 0x4C when unknown3D is set (0x436130; invented name).
+	// The corners of the object's box in the world: GetWorldBox's points, widened by the last box when lastBoxValid is set (0x436130; invented name).
 	void			GetExtents( NiPoint3 *minimum, NiPoint3 *maximum );
 	unsigned char	GetCollisionFlags( void ) { return collisionFlags; }
 	void			SetCollisionFlags( unsigned char flags ) { collisionFlags = flags; }
@@ -138,9 +148,9 @@ public:
 	void			SetHailable( bool hailable_ );
 	void			SetScannable( bool scannable_ );
 	bool			LineCollides( TGPoint3 *start, TGPoint3 *end );
-	// Sets the collision model the ray tests use (unknown58); nothing in
-	// retail calls it.
-	void			Unknown435F50( OBBModel *model );
+	// Sets the collision model the ray tests use (collisionModel); nothing in
+	// retail calls it (name invented).
+	void			SetCollisionModel( OBBForest *model );
 	// The point relative to the object for Python: (offset, distance,
 	// direction, angle off the forward axis) (0x4353F0).
 	PyObject *		GetRelativePositionInfo( TGPoint3 *point );
@@ -168,10 +178,12 @@ protected:
 	void			InitObject( void );			// invented name
 
 	unsigned char	collisionFlags;			// 0x3C 0x7F at first
-	bool			unknown3D;				// 0x3D
-	NiPoint3		unknown40;				// 0x40 filled by slot 58 on Update
-	NiPoint3		unknown4C;				// 0x4C filled by slot 58 on Update
-	NiPointer<OBBModel>	unknown58;			// 0x58 the collision model the ray tests (slots 62 and 63) use instead of the model; DamageableObject sets it to its LOD level's
+	// The world box of the last Update (GetWorldBox), which GetExtents widens
+	// the present one by; saved with the object (names invented).
+	bool			lastBoxValid;				// 0x3D
+	NiPoint3		lastBoxMin;				// 0x40
+	NiPoint3		lastBoxMax;				// 0x4C
+	NiPointer<OBBForest>	collisionModel;		// 0x58 (name invented) the collision model the ray tests (PickSegment, PickRay) use instead of the model; DamageableObject sets it to its LOD level's
 	bool			hailable;				// 0x5C
 	bool			scannable;				// 0x5D
 	int				numReplacedTextures;	// 0x60 the number of blocks at replacedTextures (invented name)
@@ -188,7 +200,7 @@ ObjectClass::IsTypeOf
 */
 // FUNCTION: STBC 0x00434f70
 inline bool ObjectClass::IsTypeOf( int type ) {
-	if ( type == OBJECTCLASS_TYPE ) {
+	if ( type == CT_OBJECT ) {
 		return true;
 	}
 	return BaseObjectClass::IsTypeOf( type );
@@ -198,7 +210,7 @@ inline bool ObjectClass::IsTypeOf( int type ) {
 struct _object;
 typedef _object PyObject;
 
-// The Python methods ObjectClass.GetRelativePositionInfo (UtopiaModule::VirtualSlot00 adds them to the class).
+// The Python methods ObjectClass.GetRelativePositionInfo (UtopiaModule::Initialize adds them to the class).
 PyObject *		ObjectClass_GetRelativePositionInfo( PyObject *self, PyObject *args );
 
 #endif /* !__OBJECTCLASS_H__ */

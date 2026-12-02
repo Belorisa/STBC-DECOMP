@@ -44,9 +44,12 @@ public:
 	unsigned int		GetIndex( unsigned short x, unsigned short y, unsigned short z ) const { return ( size[1] * z + y ) * size[0] + x; }
 	// FUNCTION: STBC 0x004c4c10 ?IsSet@DamageVoxelGrid@@QBE_NGGG@Z @game/DamagePolygonizer
 	bool				IsSet( unsigned short x, unsigned short y, unsigned short z ) const { return cells.IsSet( ( size[1] * z + y ) * size[0] + x ); }
-	// clears the cell's bit, counting it out when it was set
+	// clears the cell's bit, counting it out when it was set. The index
+	// comes from GetIndex: its expansion spends the share both Polygonize
+	// functions give this body, so they call DamageBitArray::Clear out of
+	// line (0x4C4BE0), as retail does
 	void				Clear( unsigned short x, unsigned short y, unsigned short z ) {
-							if ( cells.Clear( ( size[1] * z + y ) * size[0] + x ) ) {
+							if ( cells.Clear( GetIndex( x, y, z ) ) ) {
 								setCount--;
 							}
 						}
@@ -67,7 +70,7 @@ public:
 							boxMax = origin + NiPoint3( upper[0] * cellSize, upper[1] * cellSize, upper[2] * cellSize );
 						}
 	// the node the grid draws its lines under (invented: name and helper;
-	// MetaVolumePolygonizer::CreateDebugNode's inline budget counts the site)
+	// MetaVolumePolygonizer::SetUpSceneGraph's inline budget counts the site)
 	void				SetDebugNode( NiNode *debugNode_ ) { debugNode = debugNode_; }
 	bool				IsInBox( unsigned short x, unsigned short y, unsigned short z ) const {
 							return x >= lower[0] && x < upper[0] && y >= lower[1] && y < upper[1] && z >= lower[2] && z < upper[2];

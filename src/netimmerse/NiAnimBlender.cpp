@@ -16,8 +16,8 @@
 #include "NiTextKeyExtraData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0079b620 _$E30
-// FUNCTION: STBC 0x0079b630 _$E29
+// FUNCTION: STBC 0x0079b620 _$E37
+// FUNCTION: STBC 0x0079b630 _$E36
 // FUNCTION: STBC 0x0079b640 _$E41
 // FUNCTION: STBC 0x0079b650 _$E40
 // FUNCTION: STBC 0x0079b660 _$E92
@@ -26,12 +26,12 @@
 // FUNCTION: STBC 0x0079b690 _$E95
 // FUNCTION: STBC 0x0079b6a0 _$E100
 // FUNCTION: STBC 0x0079b6b0 _$E99
-// FUNCTION: STBC 0x0079b6c0 _$E217
-// FUNCTION: STBC 0x0079b6d0 _$E216
-// FUNCTION: STBC 0x0079b6e0 _$E237
-// FUNCTION: STBC 0x0079b6f0 _$E236
-// FUNCTION: STBC 0x0079b700 _$E241
-// FUNCTION: STBC 0x0079b710 _$E240
+// FUNCTION: STBC 0x0079b6c0 _$E115
+// FUNCTION: STBC 0x0079b6d0 _$E114
+// FUNCTION: STBC 0x0079b6e0 _$E135
+// FUNCTION: STBC 0x0079b6f0 _$E134
+// FUNCTION: STBC 0x0079b700 _$E139
+// FUNCTION: STBC 0x0079b710 _$E138
 // FUNCTION: STBC 0x0079b720 _$E80
 // FUNCTION: STBC 0x0079b730 _$E79
 // FUNCTION: STBC 0x0079b740 _$E60
@@ -42,20 +42,20 @@
 // FUNCTION: STBC 0x0079b790 _$E83
 // FUNCTION: STBC 0x0079b7a0 _$E88
 // FUNCTION: STBC 0x0079b7b0 _$E87
-// FUNCTION: STBC 0x0079b7f0 _$E225
-// FUNCTION: STBC 0x0079b800 _$E224
-// FUNCTION: STBC 0x0079b810 _$E228
-// FUNCTION: STBC 0x0079b820 _$E227
-// FUNCTION: STBC 0x0079b830 _$E232
-// FUNCTION: STBC 0x0079b840 _$E231
-// FUNCTION: STBC 0x0079b850 _$E245
-// FUNCTION: STBC 0x0079b860 _$E244
-// FUNCTION: STBC 0x0079b8d0 _$E221
-// FUNCTION: STBC 0x0079b8e0 _$E220
+// FUNCTION: STBC 0x0079b7f0 _$E123
+// FUNCTION: STBC 0x0079b800 _$E122
+// FUNCTION: STBC 0x0079b810 _$E126
+// FUNCTION: STBC 0x0079b820 _$E125
+// FUNCTION: STBC 0x0079b830 _$E130
+// FUNCTION: STBC 0x0079b840 _$E129
+// FUNCTION: STBC 0x0079b850 _$E143
+// FUNCTION: STBC 0x0079b860 _$E142
+// FUNCTION: STBC 0x0079b8d0 _$E119
+// FUNCTION: STBC 0x0079b8e0 _$E118
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0079b7c0 _$E273
-// FUNCTION: STBC 0x0079b7e0 _$E272
+// FUNCTION: STBC 0x0079b7c0 _$E171
+// FUNCTION: STBC 0x0079b7e0 _$E170
 // FUNCTION: STBC 0x0079b280 _$E17
 // FUNCTION: STBC 0x0079b290 _$E14
 // FUNCTION: STBC 0x0079b2a0 _$E16
@@ -65,10 +65,10 @@
 // FUNCTION: STBC 0x0079b2e0 _$E22
 // FUNCTION: STBC 0x0079b2f0 _$E21
 
-// FUNCTION: STBC 0x00797600 _$E251
-// FUNCTION: STBC 0x00797610 _$E247
-// FUNCTION: STBC 0x00797630 _$E250
-// FUNCTION: STBC 0x00797640 _$E248
+// FUNCTION: STBC 0x00797600 _$E149
+// FUNCTION: STBC 0x00797610 _$E145
+// FUNCTION: STBC 0x00797630 _$E148
+// FUNCTION: STBC 0x00797640 _$E146
 // DATA: STBC 0x9A0220 ?rtti@NiAnimBlender@@2VNiRTTI@@B
 const NiRTTI NiAnimBlender::rtti( "NiAnimBlender", &NiTimeController::rtti );
 
@@ -78,10 +78,10 @@ const char MORPH_PREFIX[] = "morph:";
 
 /*
 ================
-NiAnimBlender::Register
+NiAnimBlender::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x797660 ?Register@NiAnimBlender@@SAHXZ
+// FUNCTION: STBC 0x797660 ?RegisterLoader@NiAnimBlender@@SAHXZ
 NiImplementRegister( NiAnimBlender )
 
 /*
@@ -94,10 +94,10 @@ NiAnimBlender::NiAnimBlender() {
 	loKeyTime = 0.0f;
 	numNodes = 0;
 	root = 0;
-	nodes = 0;
+	node = 0;
 	controllers = 0;
-	numSequences = 0;
-	activeSequence = -1;
+	numAnims = 0;
+	animID = -1;
 	posKeys = 0;
 	numPosKeys = 0;
 	posKeyTypes = 0;
@@ -106,7 +106,7 @@ NiAnimBlender::NiAnimBlender() {
 	rotKeyTypes = 0;
 	sequenceLengths = 0;
 	textKeys = 0;
-	numTextKeys = 0;
+	numNoteKeys = 0;
 	cycleTypes = 0;
 	blendSequence = -1;
 	blendDestinationTime = NI_INFINITY;
@@ -137,13 +137,13 @@ frees first.
 */
 // FUNCTION: STBC 0x797880
 NiAnimBlender::~NiAnimBlender() {
-	delete [] nodes;
+	delete [] node;
 	delete [] controllers;
 
 	unsigned int i, j, k;
 
 	if ( posKeys ) {
-		for ( i = 0; i < numSequences; i++ ) {
+		for ( i = 0; i < numAnims; i++ ) {
 			for ( j = 0; j < numNodes; j++ ) {
 				for ( k = 0; k < numPosKeys[i][j]; k++ ) {
 					delete posKeys[i][j][k];
@@ -160,7 +160,7 @@ NiAnimBlender::~NiAnimBlender() {
 	}
 
 	if ( rotKeys ) {
-		for ( i = 0; i < numSequences; i++ ) {
+		for ( i = 0; i < numAnims; i++ ) {
 			for ( j = 0; j < numNodes; j++ ) {
 				if ( rotKeyTypes[i][j] == NiRotKey::EULERKEY ) {
 					( (NiEulerRotKey *)rotKeys[i][j][0] )->Cleanup();
@@ -182,12 +182,12 @@ NiAnimBlender::~NiAnimBlender() {
 	delete [] sequenceLengths;
 
 	if ( textKeys ) {
-		for ( i = 0; i < numSequences; i++ ) {
+		for ( i = 0; i < numAnims; i++ ) {
 			delete [] textKeys[i];
 		}
 		delete [] textKeys;
 	}
-	delete [] numTextKeys;
+	delete [] numNoteKeys;
 	delete [] cycleTypes;
 
 	delete [] sourcePos;
@@ -220,17 +220,17 @@ A node without a keyframe controller gets a new one.
 ================
 */
 // FUNCTION: STBC 0x797BF0
-void NiAnimBlender::GatherNodes( NiNode *node, unsigned int &index ) {
-	nodes[index] = node;
-	controllers[index] = NiKeyframeController::FindKeyframeController( node );
+void NiAnimBlender::GatherNodes( NiNode *toNode, unsigned int &index ) {
+	node[index] = toNode;
+	controllers[index] = NiKeyframeController::FindKeyframeController( toNode );
 	if ( !controllers[index] ) {
 		controllers[index] = new NiKeyframeController;
-		controllers[index]->SetTarget( node );
+		controllers[index]->SetTarget( toNode );
 	}
 	index++;
 
-	for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
-		NiNode *child = NiDynamicCast( NiNode, node->GetAt( i ) );
+	for ( unsigned int i = 0; i < toNode->GetArrayCount(); i++ ) {
+		NiNode *child = NiDynamicCast( NiNode, toNode->GetAt( i ) );
 		if ( child ) {
 			GatherNodes( child, index );
 		}
@@ -249,15 +249,15 @@ void NiAnimBlender::SetRoot( NiNode *root_ ) {
 	numNodes = 0;
 	CountNodes( root, numNodes );
 
-	nodes = new NiNode *[numNodes];
+	node = new NiNode *[numNodes];
 	controllers = new NiKeyframeController *[numNodes];
 	unsigned int uiIndex = 0;
 	GatherNodes( root, uiIndex );
 	assert( uiIndex == numNodes );
 
-	sourcePos = new NiPosKey[numNodes];
+	sourcePos = new NiLinPosKey[numNodes];
 	sourceRot = new NiRotKey[numNodes];
-	destinationPos = new NiPosKey[numNodes];
+	destinationPos = new NiLinPosKey[numNodes];
 	destinationRot = new NiRotKey[numNodes];
 }
 
@@ -275,10 +275,10 @@ tree's NiPosKey and NiRotKey don't declare yet.
 ================
 */
 // FUNCTION: STBC 0x797F30
-void NiAnimBlender::GatherKeys( NiNode *object, NiNode *node, unsigned int *numPos, NiPosKey::KeyType *posTypes,
+void NiAnimBlender::GatherKeys( NiNode *object, NiNode *toNode, unsigned int *numPos, NiPosKey::KeyType *posTypes,
 								NiPosKey ***pos, unsigned int *numRot, NiRotKey::KeyType *rotTypes, NiRotKey ***rot,
 								unsigned int &index, float &loTime, float &hiTime, bool copyKeys ) {
-	assert( node == nodes[index] );
+	assert( toNode == node[index] );
 
 	NiKeyframeController *controller = NiKeyframeController::FindKeyframeController( object );
 	if ( controller ) {
@@ -392,7 +392,7 @@ void NiAnimBlender::GatherKeys( NiNode *object, NiNode *node, unsigned int *numP
 	for ( unsigned int i = 0; i < object->GetArrayCount(); i++ ) {
 		NiNode *child = NiDynamicCast( NiNode, object->GetAt( i ) );
 		if ( child ) {
-			NiNode *nodeChild = NiDynamicCast( NiNode, node->GetAt( i ) );
+			NiNode *nodeChild = NiDynamicCast( NiNode, toNode->GetAt( i ) );
 			assert( nodeChild );
 			index++;
 			GatherKeys( child, nodeChild, numPos, posTypes, pos, numRot, rotTypes, rot, index, loTime, hiTime, copyKeys );
@@ -413,68 +413,68 @@ copies, the result read back from the member).
 */
 // FUNCTION: STBC 0x7988E0
 int NiAnimBlender::AddSequence( NiNode *sequence, CycleType cycleType, bool copyKeys ) {
-	bool sameTopology = NiNode::IsSameShape( root, sequence );
+	bool sameTopology = NiNode::SameTopology( root, sequence );
 	assert( sameTopology );
 	if ( !sameTopology ) {
 		return -1;
 	}
 
-	unsigned int count = numSequences + 1;
+	unsigned int count = numAnims + 1;
 
 	unsigned int **newNumPosKeys = new unsigned int *[count];
-	newNumPosKeys[numSequences] = new unsigned int[numNodes];
+	newNumPosKeys[numAnims] = new unsigned int[numNodes];
 	NiPosKey::KeyType **newPosKeyTypes = new NiPosKey::KeyType *[count];
-	newPosKeyTypes[numSequences] = new NiPosKey::KeyType[numNodes];
+	newPosKeyTypes[numAnims] = new NiPosKey::KeyType[numNodes];
 	NiPosKey ****newPosKeys = new NiPosKey ***[count];
-	newPosKeys[numSequences] = new NiPosKey **[numNodes];
+	newPosKeys[numAnims] = new NiPosKey **[numNodes];
 	unsigned int **newNumRotKeys = new unsigned int *[count];
-	newNumRotKeys[numSequences] = new unsigned int[numNodes];
+	newNumRotKeys[numAnims] = new unsigned int[numNodes];
 	NiRotKey::KeyType **newRotKeyTypes = new NiRotKey::KeyType *[count];
-	newRotKeyTypes[numSequences] = new NiRotKey::KeyType[numNodes];
+	newRotKeyTypes[numAnims] = new NiRotKey::KeyType[numNodes];
 	NiRotKey ****newRotKeys = new NiRotKey ***[count];
-	newRotKeys[numSequences] = new NiRotKey **[numNodes];
+	newRotKeys[numAnims] = new NiRotKey **[numNodes];
 	float *newSequenceLengths = new float[count];
 	unsigned int *newNumTextKeys = new unsigned int[count];
 	NiTextKey **newTextKeys = new NiTextKey *[count];
 	CycleType *newCycleTypes = new CycleType[count];
 
-	if ( numSequences ) {
+	if ( numAnims ) {
 		unsigned int size;
-		size = numSequences * sizeof( unsigned int * );
+		size = numAnims * sizeof( unsigned int * );
 		memcpy( newNumPosKeys, numPosKeys, size );
-		size = numSequences * sizeof( NiPosKey *** );
+		size = numAnims * sizeof( NiPosKey *** );
 		memcpy( newPosKeys, posKeys, size );
-		size = numSequences * sizeof( NiPosKey::KeyType * );
+		size = numAnims * sizeof( NiPosKey::KeyType * );
 		memcpy( newPosKeyTypes, posKeyTypes, size );
-		size = numSequences * sizeof( unsigned int * );
+		size = numAnims * sizeof( unsigned int * );
 		memcpy( newNumRotKeys, numRotKeys, size );
-		size = numSequences * sizeof( NiRotKey *** );
+		size = numAnims * sizeof( NiRotKey *** );
 		memcpy( newRotKeys, rotKeys, size );
-		size = numSequences * sizeof( NiRotKey::KeyType * );
+		size = numAnims * sizeof( NiRotKey::KeyType * );
 		memcpy( newRotKeyTypes, rotKeyTypes, size );
-		size = numSequences * sizeof( float );
+		size = numAnims * sizeof( float );
 		memcpy( newSequenceLengths, sequenceLengths, size );
-		size = numSequences * sizeof( unsigned int );
-		memcpy( newNumTextKeys, numTextKeys, size );
-		size = numSequences * sizeof( NiTextKey * );
+		size = numAnims * sizeof( unsigned int );
+		memcpy( newNumTextKeys, numNoteKeys, size );
+		size = numAnims * sizeof( NiTextKey * );
 		memcpy( newTextKeys, textKeys, size );
-		size = numSequences * sizeof( CycleType );
+		size = numAnims * sizeof( CycleType );
 		memcpy( newCycleTypes, cycleTypes, size );
 	}
 
-	newNumTextKeys[numSequences] = 0;
-	newTextKeys[numSequences] = 0;
+	newNumTextKeys[numAnims] = 0;
+	newTextKeys[numAnims] = 0;
 	for ( NiExtraData *extra = sequence->GetExtraData(); extra; extra = extra->GetNext() ) {
 		if ( NiIsKindOf( NiTextKeyExtraData, extra ) ) {
 			NiTextKeyExtraData *textKeyData = (NiTextKeyExtraData *)extra;
 			unsigned int numKeys;
 			NiTextKey *keys = textKeyData->GetKeys( numKeys );
 			if ( numKeys ) {
-				newTextKeys[numSequences] = new NiTextKey[numKeys];
-				newNumTextKeys[numSequences] = numKeys;
+				newTextKeys[numAnims] = new NiTextKey[numKeys];
+				newNumTextKeys[numAnims] = numKeys;
 				for ( unsigned int i = 0; i < numKeys; i++ ) {
-					newTextKeys[numSequences][i].SetTime( keys[i].GetTime() );
-					newTextKeys[numSequences][i].SetText( keys[i].GetText() );
+					newTextKeys[numAnims][i].SetTime( keys[i].GetTime() );
+					newTextKeys[numAnims][i].SetText( keys[i].GetText() );
 				}
 				break;
 			}
@@ -484,13 +484,13 @@ int NiAnimBlender::AddSequence( NiNode *sequence, CycleType cycleType, bool copy
 	float loTime = NI_INFINITY;
 	float hiTime = -NI_INFINITY;
 	unsigned int index = 0;
-	GatherKeys( sequence, root, newNumPosKeys[numSequences], newPosKeyTypes[numSequences], newPosKeys[numSequences],
-				newNumRotKeys[numSequences], newRotKeyTypes[numSequences], newRotKeys[numSequences], index, loTime, hiTime,
+	GatherKeys( sequence, root, newNumPosKeys[numAnims], newPosKeyTypes[numAnims], newPosKeys[numAnims],
+				newNumRotKeys[numAnims], newRotKeyTypes[numAnims], newRotKeys[numAnims], index, loTime, hiTime,
 				copyKeys );
-	newSequenceLengths[numSequences] = hiTime - loTime;
-	newCycleTypes[numSequences] = cycleType;
+	newSequenceLengths[numAnims] = hiTime - loTime;
+	newCycleTypes[numAnims] = cycleType;
 
-	if ( numSequences ) {
+	if ( numAnims ) {
 		delete [] posKeys;
 		delete [] numPosKeys;
 		delete [] posKeyTypes;
@@ -499,7 +499,7 @@ int NiAnimBlender::AddSequence( NiNode *sequence, CycleType cycleType, bool copy
 		delete [] rotKeyTypes;
 		delete [] sequenceLengths;
 		delete [] textKeys;
-		delete [] numTextKeys;
+		delete [] numNoteKeys;
 		delete [] cycleTypes;
 	}
 
@@ -510,11 +510,11 @@ int NiAnimBlender::AddSequence( NiNode *sequence, CycleType cycleType, bool copy
 	rotKeyTypes = newRotKeyTypes;
 	rotKeys = newRotKeys;
 	sequenceLengths = newSequenceLengths;
-	numTextKeys = newNumTextKeys;
+	numNoteKeys = newNumTextKeys;
 	textKeys = newTextKeys;
 	cycleTypes = newCycleTypes;
-	numSequences = count;
-	return numSequences - 1;
+	numAnims = count;
+	return numAnims - 1;
 }
 
 /*
@@ -544,10 +544,10 @@ NiAnimBlender::ApplyActiveSequence
 void NiAnimBlender::ApplyActiveSequence() {
 	for ( unsigned int i = 0; i < numNodes; i++ ) {
 		NiKeyframeController *controller = controllers[i];
-		if ( activeSequence >= 0 ) {
-			controller->ReplacePosAnim( posKeys[activeSequence][i], numPosKeys[activeSequence][i], posKeyTypes[activeSequence][i], true );
-			controller->ReplaceRotAnim( rotKeys[activeSequence][i], numRotKeys[activeSequence][i], rotKeyTypes[activeSequence][i], true );
-			controller->SetCycleType( cycleTypes[activeSequence] );
+		if ( animID >= 0 ) {
+			controller->ReplacePosAnim( posKeys[animID][i], numPosKeys[animID][i], posKeyTypes[animID][i], true );
+			controller->ReplaceRotAnim( rotKeys[animID][i], numRotKeys[animID][i], rotKeyTypes[animID][i], true );
+			controller->SetCycleType( cycleTypes[animID] );
 		} else {
 			controller->ReplacePosAnim( 0, 0, NiPosKey::NOINTERP, true );
 			controller->ReplaceRotAnim( 0, 0, NiRotKey::NOINTERP, true );
@@ -653,7 +653,7 @@ NiAnimBlender::SetBlendDestination
 // FUNCTION: STBC 0x7991E0
 void NiAnimBlender::SetBlendDestination( const char *textKey ) {
 	if ( textKey ) {
-		unsigned int numKeys = numTextKeys[blendSequence];
+		unsigned int numKeys = numNoteKeys[blendSequence];
 		unsigned int i;
 		for ( i = 0; i < numKeys; i++ ) {
 			if ( !strcmp( textKeys[blendSequence][i].GetText(), textKey ) ) {
@@ -683,9 +683,9 @@ NiAnimBlender::CapturePose
 void NiAnimBlender::CapturePose() {
 	for ( unsigned int i = 0; i < numNodes; i++ ) {
 		sourcePos[i].time = 0.0f;
-		sourcePos[i].pos = nodes[i]->GetTranslate();
+		sourcePos[i].pos = node[i]->GetTranslate();
 		NiQuaternion quat;
-		nodes[i]->GetRotate( quat );
+		node[i]->GetRotate( quat );
 		sourceRot[i].time = 0.0f;
 		sourceRot[i].quat = quat;
 		AlignRotation( &sourceRot[i], &destinationRot[i] );
@@ -699,7 +699,7 @@ NiAnimBlender::BlendToSequence
 */
 // FUNCTION: STBC 0x7993E0
 void NiAnimBlender::BlendToSequence( int sequence, const char *textKey, float startTime, float duration ) {
-	assert( 0 <= sequence && sequence < ( (int)numSequences ) );
+	assert( 0 <= sequence && sequence < ( (int)numAnims ) );
 	blendSequence = sequence;
 	blendStartTime = startTime;
 	blendDuration = duration;
@@ -727,7 +727,7 @@ void NiAnimBlender::UpdateBlend( float time ) {
 	}
 	t /= blendDuration;
 
-	if ( activeSequence >= 0 ) {
+	if ( animID >= 0 ) {
 		StopAnimations( root );
 		SetActiveSequence( -1 );
 		CapturePose();
@@ -744,9 +744,9 @@ void NiAnimBlender::UpdateBlend( float time ) {
 	NiRotKey::InterpFunction rotInterp = NiRotKey::interpFunctions[NiRotKey::LINKEY];
 	for ( unsigned int i = 0; i < numNodes; i++ ) {
 		NiPoint3 translate = posInterp( t, &sourcePos[i], &destinationPos[i] );
-		nodes[i]->SetTranslate( translate );
+		node[i]->SetTranslate( translate );
 		NiQuaternion quat = rotInterp( t, &sourceRot[i], &destinationRot[i] );
-		nodes[i]->SetRotate( quat );
+		node[i]->SetRotate( quat );
 	}
 }
 
@@ -855,28 +855,28 @@ sequence argument only fed an assert there.
 // FUNCTION: STBC 0x799830
 float NiAnimBlender::GetTimeToTextKey( int sequence, float time, const char *name ) {
 	float start = controllers[0]->GetStartTime();
-	float phase = fmodf( time - start, sequenceLengths[activeSequence] );
+	float phase = NiFmod( time - start, sequenceLengths[animID] );
 
 	unsigned int i;
-	for ( i = 0; i < numTextKeys[activeSequence]; i++ ) {
-		if ( textKeys[activeSequence][i].GetTime() > phase ) {
+	for ( i = 0; i < numNoteKeys[animID]; i++ ) {
+		if ( textKeys[animID][i].GetTime() > phase ) {
 			break;
 		}
 	}
 
-	i %= numTextKeys[activeSequence];
-	for ( unsigned int tries = 0; tries < numTextKeys[activeSequence];
-		tries++, i = ( i + 1 ) % numTextKeys[activeSequence] ) {
-		if ( !strcmp( name, textKeys[activeSequence][i].GetText() ) ) {
+	i %= numNoteKeys[animID];
+	for ( unsigned int tries = 0; tries < numNoteKeys[animID];
+		tries++, i = ( i + 1 ) % numNoteKeys[animID] ) {
+		if ( !strcmp( name, textKeys[animID][i].GetText() ) ) {
 			break;
 		}
 	}
 
 	float result;
-	if ( textKeys[activeSequence][i].GetTime() > phase ) {
-		result = textKeys[activeSequence][i].GetTime() - phase;
+	if ( textKeys[animID][i].GetTime() > phase ) {
+		result = textKeys[animID][i].GetTime() - phase;
 	} else {
-		result = sequenceLengths[activeSequence] - phase + textKeys[activeSequence][i].GetTime();
+		result = sequenceLengths[animID] - phase + textKeys[animID][i].GetTime();
 	}
 	return result;
 }
@@ -891,24 +891,26 @@ point between them. Without a duration the destination plays at once.
 ================
 */
 // FUNCTION: STBC 0x799930
-// PARKED: schedule: the fmodf result's store to phase comes two loads after retail's (c2trace --sched: the fstp needs 7 more height to pass the cycle-type loads); statements as the debug copy, AnimOnly.exe 0x481DE4
 void NiAnimBlender::MorphToSequence( int sequence, float time, float duration ) {
 	if ( blending || morphing ) {
 		return;
 	}
 
-	assert( 0 <= activeSequence && activeSequence < (int)numSequences );
-	assert( 0 <= sequence && sequence < (int)numSequences );
-	assert( numTextKeys[activeSequence] > 0 );
-	assert( numTextKeys[sequence] > 0 );
+	assert( 0 <= animID && animID < (int)numAnims );
+	assert( 0 <= sequence && sequence < (int)numAnims );
+	assert( numNoteKeys[animID] > 0 );
+	assert( numNoteKeys[sequence] > 0 );
 
-	morphSource = activeSequence;
+	morphSource = animID;
 	morphDestination = sequence;
 
 	float startTime = controllers[0]->GetStartTime();
-	float phase = fmodf( time - startTime, sequenceLengths[morphSource] );
+	// NiFmod, as Gamebryo 1.2.2's NiControllerSequence::ComputeScaledTime takes the same phase (NiMath.inl):
+	// the debug copy (AnimOnly.exe 0x481DE4) calls 0x412D00, NiFmod's /Od body to the byte (fmodf's is the
+	// same); in the release build fmodf schedules the phase's store two loads late, NiFmod as retail
+	float phase = NiFmod( time - startTime, sequenceLengths[morphSource] );
 	int next, previous;
-	FindMorphKeys( phase, next, previous, textKeys[morphSource], numTextKeys[morphSource], cycleTypes[morphSource] );
+	FindMorphKeys( phase, next, previous, textKeys[morphSource], numNoteKeys[morphSource], cycleTypes[morphSource] );
 
 	float nextTime = textKeys[morphSource][next].GetTime();
 	float previousTime = textKeys[morphSource][previous].GetTime();
@@ -924,7 +926,7 @@ void NiAnimBlender::MorphToSequence( int sequence, float time, float duration ) 
 
 	int destinationNext, destinationPrevious;
 	FindTextKeys( textKeys[morphSource][previous].GetText(), textKeys[morphSource][next].GetText(), destinationNext, destinationPrevious,
-				  textKeys[morphDestination], numTextKeys[morphDestination], cycleTypes[morphDestination] );
+				  textKeys[morphDestination], numNoteKeys[morphDestination], cycleTypes[morphDestination] );
 
 	float destinationNextTime = textKeys[morphDestination][destinationNext].GetTime();
 	float destinationPreviousTime = textKeys[morphDestination][destinationPrevious].GetTime();
@@ -959,7 +961,6 @@ running at their matching times; at the end the destination plays on.
 ================
 */
 // FUNCTION: STBC 0x799B20
-// PARKED: register: in the blend loop two of the key-array addresses take base and index in the other order; statements as the debug copy, AnimOnly.exe 0x4821E6 (/Od identical but for frame slots)
 void NiAnimBlender::UpdateMorph( float time ) {
 	assert( !blending && morphing );
 
@@ -972,13 +973,13 @@ void NiAnimBlender::UpdateMorph( float time ) {
 	}
 	t /= morphDuration;
 
-	if ( activeSequence >= 0 ) {
+	if ( animID >= 0 ) {
 		StopAnimations( GetRoot() );
 		SetActiveSequence( -1 );
 	}
-	assert( activeSequence < 0 );
+	assert( animID < 0 );
 
-	float phase = fmodf( time - morphPhase, sequenceLengths[morphDestination] );
+	float phase = NiFmod( time - morphPhase, sequenceLengths[morphDestination] );
 	if ( t >= 1.0f ) {
 		SetActiveSequence( morphDestination );
 		StartAnimations( GetRoot(), time - phase );
@@ -987,7 +988,7 @@ void NiAnimBlender::UpdateMorph( float time ) {
 	}
 
 	int previous, next;
-	FindMorphKeys( phase, next, previous, textKeys[morphDestination], numTextKeys[morphDestination], cycleTypes[morphDestination] );
+	FindMorphKeys( phase, next, previous, textKeys[morphDestination], numNoteKeys[morphDestination], cycleTypes[morphDestination] );
 
 	float nextTime = textKeys[morphDestination][next].GetTime();
 	float previousTime = textKeys[morphDestination][previous].GetTime();
@@ -1003,7 +1004,7 @@ void NiAnimBlender::UpdateMorph( float time ) {
 
 	int sourcePrevious, sourceNext;
 	FindTextKeys( textKeys[morphDestination][previous].GetText(), textKeys[morphDestination][next].GetText(), sourceNext, sourcePrevious,
-				  textKeys[morphSource], numTextKeys[morphSource], cycleTypes[morphSource] );
+				  textKeys[morphSource], numNoteKeys[morphSource], cycleTypes[morphSource] );
 
 	float sourceNextTime = textKeys[morphSource][sourceNext].GetTime();
 	float sourcePreviousTime = textKeys[morphSource][sourcePrevious].GetTime();
@@ -1023,9 +1024,9 @@ void NiAnimBlender::UpdateMorph( float time ) {
 	for ( unsigned int i = 0; i < numNodes; i++ ) {
 		AlignRotation( &sourceRot[i], &destinationRot[i] );
 		NiPoint3 translate = posInterp( t, &sourcePos[i], &destinationPos[i] );
-		nodes[i]->SetTranslate( translate );
+		node[i]->SetTranslate( translate );
 		NiQuaternion quat = rotInterp( t, &sourceRot[i], &destinationRot[i] );
-		nodes[i]->SetRotate( quat );
+		node[i]->SetRotate( quat );
 	}
 }
 
@@ -1039,8 +1040,8 @@ the keys again.
 */
 // FUNCTION: STBC 0x799E50
 void NiAnimBlender::ApplySequencePose( int sequence, float time ) {
-	assert( activeSequence < 0 );
-	assert( 0 <= sequence && sequence < ( (int)numSequences ) );
+	assert( animID < 0 );
+	assert( 0 <= sequence && sequence < ( (int)numAnims ) );
 	for ( unsigned int i = 0; i < numNodes; i++ ) {
 		NiKeyframeController *controller = controllers[i];
 		controller->ReplacePosAnim( posKeys[sequence][i], numPosKeys[sequence][i], posKeyTypes[sequence][i], true );
@@ -1079,33 +1080,33 @@ void NiAnimBlender::CopyMembers( NiAnimBlender *dest ) {
 
 	dest->root = root;
 	dest->numNodes = numNodes;
-	dest->numSequences = numSequences;
+	dest->numAnims = numAnims;
 
 	unsigned int i, j, k;
 
-	dest->nodes = new NiNode *[numNodes];
+	dest->node = new NiNode *[numNodes];
 	dest->controllers = new NiKeyframeController *[numNodes];
 	for ( i = 0; i < numNodes; i++ ) {
-		dest->nodes[i] = nodes[i];
+		dest->node[i] = node[i];
 		dest->controllers[i] = controllers[i];
 	}
 
-	dest->numPosKeys = new unsigned int *[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
+	dest->numPosKeys = new unsigned int *[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
 		dest->numPosKeys[i] = new unsigned int[numNodes];
 		for ( j = 0; j < numNodes; j++ ) {
 			dest->numPosKeys[i][j] = numPosKeys[i][j];
 		}
 	}
-	dest->posKeyTypes = new NiPosKey::KeyType *[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
+	dest->posKeyTypes = new NiPosKey::KeyType *[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
 		dest->posKeyTypes[i] = new NiPosKey::KeyType[numNodes];
 		for ( j = 0; j < numNodes; j++ ) {
 			dest->posKeyTypes[i][j] = posKeyTypes[i][j];
 		}
 	}
-	dest->posKeys = new NiPosKey ***[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
+	dest->posKeys = new NiPosKey ***[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
 		dest->posKeys[i] = new NiPosKey **[numNodes];
 		for ( j = 0; j < numNodes; j++ ) {
 			if ( dest->numPosKeys[i][j] > 0 ) {
@@ -1117,22 +1118,22 @@ void NiAnimBlender::CopyMembers( NiAnimBlender *dest ) {
 		}
 	}
 
-	dest->numRotKeys = new unsigned int *[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
+	dest->numRotKeys = new unsigned int *[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
 		dest->numRotKeys[i] = new unsigned int[numNodes];
 		for ( j = 0; j < numNodes; j++ ) {
 			dest->numRotKeys[i][j] = numRotKeys[i][j];
 		}
 	}
-	dest->rotKeyTypes = new NiRotKey::KeyType *[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
+	dest->rotKeyTypes = new NiRotKey::KeyType *[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
 		dest->rotKeyTypes[i] = new NiRotKey::KeyType[numNodes];
 		for ( j = 0; j < numNodes; j++ ) {
 			dest->rotKeyTypes[i][j] = rotKeyTypes[i][j];
 		}
 	}
-	dest->rotKeys = new NiRotKey ***[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
+	dest->rotKeys = new NiRotKey ***[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
 		dest->rotKeys[i] = new NiRotKey **[numNodes];
 		for ( j = 0; j < numNodes; j++ ) {
 			if ( dest->numRotKeys[i][j] > 0 ) {
@@ -1144,37 +1145,37 @@ void NiAnimBlender::CopyMembers( NiAnimBlender *dest ) {
 		}
 	}
 
-	dest->sequenceLengths = new float[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
+	dest->sequenceLengths = new float[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
 		dest->sequenceLengths[i] = sequenceLengths[i];
 	}
-	dest->numTextKeys = new unsigned int[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
-		dest->numTextKeys[i] = numTextKeys[i];
+	dest->numNoteKeys = new unsigned int[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
+		dest->numNoteKeys[i] = numNoteKeys[i];
 	}
-	dest->textKeys = new NiTextKey *[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
-		if ( !numTextKeys[i] ) {
+	dest->textKeys = new NiTextKey *[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
+		if ( !numNoteKeys[i] ) {
 			// BUG: clears this blender's empty entry, leaving the clone's
 			// unset
 			textKeys[i] = 0;
 		} else {
-			dest->textKeys[i] = new NiTextKey[numTextKeys[i]];
-			for ( j = 0; j < numTextKeys[i]; j++ ) {
+			dest->textKeys[i] = new NiTextKey[numNoteKeys[i]];
+			for ( j = 0; j < numNoteKeys[i]; j++ ) {
 				// BUG: the copy shares the text with this blender's key, and
 				// both free it
 				dest->textKeys[i][j] = textKeys[i][j];
 			}
 		}
 	}
-	dest->cycleTypes = new CycleType[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
+	dest->cycleTypes = new CycleType[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
 		dest->cycleTypes[i] = cycleTypes[i];
 	}
 
-	dest->sourcePos = new NiPosKey[dest->numNodes];
+	dest->sourcePos = new NiLinPosKey[dest->numNodes];
 	dest->sourceRot = new NiRotKey[dest->numNodes];
-	dest->destinationPos = new NiPosKey[dest->numNodes];
+	dest->destinationPos = new NiLinPosKey[dest->numNodes];
 	dest->destinationRot = new NiRotKey[dest->numNodes];
 }
 
@@ -1197,11 +1198,11 @@ void NiAnimBlender::ProcessClone( NiObject *clone ) {
 	NiCloneExtraData *cloneData = (NiCloneExtraData *)extraData;
 	pBlender->root = (NiNode *)cloneData->GetClone();
 	for ( unsigned int i = 0; i < numNodes; i++ ) {
-		NiExtraData *extraData = pBlender->nodes[i]->GetExtraData();
+		NiExtraData *extraData = pBlender->node[i]->GetExtraData();
 		assert( extraData && NiIsExactKindOf( NiCloneExtraData, extraData ) );
 		NiCloneExtraData *cloneData = (NiCloneExtraData *)extraData;
-		pBlender->nodes[i] = (NiNode *)cloneData->GetClone();
-		for ( NiTimeController *controller = pBlender->nodes[i]->GetControllers(); controller;
+		pBlender->node[i] = (NiNode *)cloneData->GetClone();
+		for ( NiTimeController *controller = pBlender->node[i]->GetControllers(); controller;
 			  controller = controller->GetNext() ) {
 			if ( NiIsExactKindOf( NiKeyframeController, controller ) ) {
 				break;
@@ -1214,13 +1215,13 @@ void NiAnimBlender::ProcessClone( NiObject *clone ) {
 
 /*
 ================
-NiAnimBlender::CreateObject
+NiAnimBlender::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x79A630
-void NiAnimBlender::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiAnimBlender::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiAnimBlender *blender = new NiAnimBlender;
-	stream.SetLoadRecord( new NiAnimBlenderLoadRecord );
+	stream.SetLoadRecord( new NiAnimBlender::LinkRecord );
 	blender->LoadBinary( stream );
 	object = blender;
 }
@@ -1238,7 +1239,7 @@ has keys), the length, the text keys and the cycle type.
 void NiAnimBlender::LoadBinary( NiStream &stream ) {
 	NiTimeController::LoadBinary( stream );
 
-	NiAnimBlenderLoadRecord *record = (NiAnimBlenderLoadRecord *)stream.GetLoadRecord();
+	NiAnimBlender::LinkRecord *record = (NiAnimBlender::LinkRecord *)stream.GetLoadRecord();
 	NiStreamLoadBinary( stream, record->rootLinkID );
 	NiStreamLoadBinary( stream, numNodes );
 	record->nodeLinkIDs = new unsigned int[numNodes];
@@ -1253,24 +1254,24 @@ void NiAnimBlender::LoadBinary( NiStream &stream ) {
 		NiStreamLoadBinary( stream, record->controllerLinkIDs[i] );
 	}
 
-	NiStreamLoadBinary( stream, numSequences );
+	NiStreamLoadBinary( stream, numAnims );
 
-	numPosKeys = new unsigned int *[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
+	numPosKeys = new unsigned int *[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
 		numPosKeys[i] = new unsigned int[numNodes];
 		for ( j = 0; j < numNodes; j++ ) {
 			NiStreamLoadBinary( stream, numPosKeys[i][j] );
 		}
 	}
-	posKeyTypes = new NiPosKey::KeyType *[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
+	posKeyTypes = new NiPosKey::KeyType *[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
 		posKeyTypes[i] = new NiPosKey::KeyType[numNodes];
 		for ( j = 0; j < numNodes; j++ ) {
 			posKeyTypes[i][j] = NiPosKey::NOINTERP;
 		}
 	}
-	posKeys = new NiPosKey ***[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
+	posKeys = new NiPosKey ***[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
 		posKeys[i] = new NiPosKey **[numNodes];
 		for ( j = 0; j < numNodes; j++ ) {
 			if ( numPosKeys[i][j] > 0 ) {
@@ -1288,22 +1289,22 @@ void NiAnimBlender::LoadBinary( NiStream &stream ) {
 		}
 	}
 
-	numRotKeys = new unsigned int *[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
+	numRotKeys = new unsigned int *[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
 		numRotKeys[i] = new unsigned int[numNodes];
 		for ( j = 0; j < numNodes; j++ ) {
 			NiStreamLoadBinary( stream, numRotKeys[i][j] );
 		}
 	}
-	rotKeyTypes = new NiRotKey::KeyType *[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
+	rotKeyTypes = new NiRotKey::KeyType *[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
 		rotKeyTypes[i] = new NiRotKey::KeyType[numNodes];
 		for ( j = 0; j < numNodes; j++ ) {
 			rotKeyTypes[i][j] = NiRotKey::NOINTERP;
 		}
 	}
-	rotKeys = new NiRotKey ***[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
+	rotKeys = new NiRotKey ***[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
 		rotKeys[i] = new NiRotKey **[numNodes];
 		for ( j = 0; j < numNodes; j++ ) {
 			if ( numRotKeys[i][j] > 0 ) {
@@ -1321,34 +1322,34 @@ void NiAnimBlender::LoadBinary( NiStream &stream ) {
 		}
 	}
 
-	sequenceLengths = new float[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
+	sequenceLengths = new float[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
 		NiStreamLoadBinary( stream, sequenceLengths[i] );
 	}
-	numTextKeys = new unsigned int[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
-		NiStreamLoadBinary( stream, numTextKeys[i] );
+	numNoteKeys = new unsigned int[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
+		NiStreamLoadBinary( stream, numNoteKeys[i] );
 	}
-	textKeys = new NiTextKey *[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
-		unsigned int numKeys = numTextKeys[i];
+	textKeys = new NiTextKey *[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
+		unsigned int numKeys = numNoteKeys[i];
 		if ( !numKeys ) {
 			textKeys[i] = 0;
 		} else {
 			textKeys[i] = new NiTextKey[numKeys];
-			for ( j = 0; j < numTextKeys[i]; j++ ) {
+			for ( j = 0; j < numNoteKeys[i]; j++ ) {
 				textKeys[i][j].LoadBinary( stream );
 			}
 		}
 	}
-	cycleTypes = new CycleType[numSequences];
-	for ( i = 0; i < numSequences; i++ ) {
+	cycleTypes = new CycleType[numAnims];
+	for ( i = 0; i < numAnims; i++ ) {
 		NiStreamLoadEnum( stream, cycleTypes[i] );
 	}
 
-	sourcePos = new NiPosKey[numNodes];
+	sourcePos = new NiLinPosKey[numNodes];
 	sourceRot = new NiRotKey[numNodes];
-	destinationPos = new NiPosKey[numNodes];
+	destinationPos = new NiLinPosKey[numNodes];
 	destinationRot = new NiRotKey[numNodes];
 }
 
@@ -1361,7 +1362,7 @@ NiAnimBlender::LinkObject
 void NiAnimBlender::LinkObject( NiStream &stream ) {
 	NiTimeController::LinkObject( stream );
 
-	NiAnimBlenderLoadRecord *record = (NiAnimBlenderLoadRecord *)stream.GetLoadRecord();
+	NiAnimBlender::LinkRecord *record = (NiAnimBlender::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
 	assert( record->rootLinkID );
 	assert( record->nodeLinkIDs );
@@ -1370,9 +1371,9 @@ void NiAnimBlender::LinkObject( NiStream &stream ) {
 
 	unsigned int i;
 
-	nodes = new NiNode *[numNodes];
+	node = new NiNode *[numNodes];
 	for ( i = 0; i < numNodes; i++ ) {
-		nodes[i] = (NiNode *)stream.GetObjectFromLinkID( record->nodeLinkIDs[i] );
+		node[i] = (NiNode *)stream.GetObjectFromLinkID( record->nodeLinkIDs[i] );
 	}
 	delete [] record->nodeLinkIDs;
 	record->nodeLinkIDs = 0;
@@ -1396,7 +1397,7 @@ bool NiAnimBlender::RegisterStreamables( NiStream &stream ) {
 		return false;
 	}
 	for ( unsigned int i = 0; i < numNodes; i++ ) {
-		nodes[i]->RegisterStreamables( stream );
+		node[i]->RegisterStreamables( stream );
 		controllers[i]->RegisterStreamables( stream );
 	}
 	return true;
@@ -1417,20 +1418,20 @@ void NiAnimBlender::SaveBinary( NiStream &stream ) {
 	unsigned int i, j, k;
 
 	for ( i = 0; i < numNodes; i++ ) {
-		NiStreamSaveBinary( stream, nodes[i] );
+		NiStreamSaveBinary( stream, node[i] );
 	}
 	for ( i = 0; i < numNodes; i++ ) {
 		NiStreamSaveBinary( stream, controllers[i] );
 	}
 
-	NiStreamSaveBinary( stream, numSequences );
+	NiStreamSaveBinary( stream, numAnims );
 
-	for ( i = 0; i < numSequences; i++ ) {
+	for ( i = 0; i < numAnims; i++ ) {
 		for ( j = 0; j < numNodes; j++ ) {
 			NiStreamSaveBinary( stream, numPosKeys[i][j] );
 		}
 	}
-	for ( i = 0; i < numSequences; i++ ) {
+	for ( i = 0; i < numAnims; i++ ) {
 		for ( j = 0; j < numNodes; j++ ) {
 			if ( numPosKeys[i][j] > 0 ) {
 				NiStreamSaveEnum( stream, posKeyTypes[i][j] );
@@ -1442,12 +1443,12 @@ void NiAnimBlender::SaveBinary( NiStream &stream ) {
 		}
 	}
 
-	for ( i = 0; i < numSequences; i++ ) {
+	for ( i = 0; i < numAnims; i++ ) {
 		for ( j = 0; j < numNodes; j++ ) {
 			NiStreamSaveBinary( stream, numRotKeys[i][j] );
 		}
 	}
-	for ( i = 0; i < numSequences; i++ ) {
+	for ( i = 0; i < numAnims; i++ ) {
 		for ( j = 0; j < numNodes; j++ ) {
 			if ( numRotKeys[i][j] > 0 ) {
 				NiStreamSaveEnum( stream, rotKeyTypes[i][j] );
@@ -1459,18 +1460,18 @@ void NiAnimBlender::SaveBinary( NiStream &stream ) {
 		}
 	}
 
-	for ( i = 0; i < numSequences; i++ ) {
+	for ( i = 0; i < numAnims; i++ ) {
 		NiStreamSaveBinary( stream, sequenceLengths[i] );
 	}
-	for ( i = 0; i < numSequences; i++ ) {
-		NiStreamSaveBinary( stream, numTextKeys[i] );
+	for ( i = 0; i < numAnims; i++ ) {
+		NiStreamSaveBinary( stream, numNoteKeys[i] );
 	}
-	for ( i = 0; i < numSequences; i++ ) {
-		for ( j = 0; j < numTextKeys[i]; j++ ) {
+	for ( i = 0; i < numAnims; i++ ) {
+		for ( j = 0; j < numNoteKeys[i]; j++ ) {
 			textKeys[i][j].SaveBinary( stream );
 		}
 	}
-	for ( i = 0; i < numSequences; i++ ) {
+	for ( i = 0; i < numAnims; i++ ) {
 		NiStreamSaveEnum( stream, cycleTypes[i] );
 	}
 }
@@ -1495,17 +1496,17 @@ bool NiAnimBlender::IsEqual( NiObject *object ) {
 	if ( numNodes != blender->numNodes ) {
 		return false;
 	}
-	if ( numSequences != blender->numSequences ) {
+	if ( numAnims != blender->numAnims ) {
 		return false;
 	}
 
 	unsigned int i, j, k;
 
 	for ( i = 0; i < numNodes; i++ ) {
-		if ( ( nodes[i] && !blender->nodes[i] ) || ( !nodes[i] && blender->nodes[i] ) ) {
+		if ( ( node[i] && !blender->node[i] ) || ( !node[i] && blender->node[i] ) ) {
 			return false;
 		}
-		if ( nodes[i] && !nodes[i]->IsEqual( blender->nodes[i] ) ) {
+		if ( node[i] && !node[i]->IsEqual( blender->node[i] ) ) {
 			return false;
 		}
 		if ( ( controllers[i] && !blender->controllers[i] ) || ( !controllers[i] && blender->controllers[i] ) ) {
@@ -1516,7 +1517,7 @@ bool NiAnimBlender::IsEqual( NiObject *object ) {
 		}
 	}
 
-	for ( i = 0; i < numSequences; i++ ) {
+	for ( i = 0; i < numAnims; i++ ) {
 		for ( j = 0; j < numNodes; j++ ) {
 			if ( numPosKeys[i][j] != blender->numPosKeys[i][j] ) {
 				return false;
@@ -1544,7 +1545,7 @@ bool NiAnimBlender::IsEqual( NiObject *object ) {
 				}
 			}
 
-			for ( k = 0; k < numTextKeys[i]; k++ ) {
+			for ( k = 0; k < numNoteKeys[i]; k++ ) {
 				if ( textKeys[i][k].time != blender->textKeys[i][k].time ) {
 					return false;
 				}
@@ -1557,7 +1558,7 @@ bool NiAnimBlender::IsEqual( NiObject *object ) {
 		if ( sequenceLengths[i] != blender->sequenceLengths[i] ) {
 			return false;
 		}
-		if ( numTextKeys[i] != blender->numTextKeys[i] ) {
+		if ( numNoteKeys[i] != blender->numNoteKeys[i] ) {
 			return false;
 		}
 		if ( cycleTypes[i] != blender->cycleTypes[i] ) {

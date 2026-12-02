@@ -23,6 +23,7 @@
 #include "TGDialogWindow.h"
 #include "TGEventHandlerTable.h"
 #include "TGEventManager.h"
+#include "TGInputManager.h"
 #include "TGIntEvent.h"
 #include "TGParagraph.h"
 #include "TGStringDialog.h"
@@ -48,8 +49,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004a0f70 _$E535
-// FUNCTION: STBC 0x004a0f90 _$E534
+// FUNCTION: STBC 0x004a0f70 _$E536
+// FUNCTION: STBC 0x004a0f90 _$E535
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0049b200 _$E32
@@ -62,10 +63,10 @@
 // FUNCTION: STBC 0x0049b270 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0049b280 _$E57
-// FUNCTION: STBC 0x0049b290 _$E56
-// FUNCTION: STBC 0x0049b2a0 _$E61
-// FUNCTION: STBC 0x0049b2b0 _$E60
+// FUNCTION: STBC 0x0049b280 _$E64
+// FUNCTION: STBC 0x0049b290 _$E63
+// FUNCTION: STBC 0x0049b2a0 _$E68
+// FUNCTION: STBC 0x0049b2b0 _$E67
 // FUNCTION: STBC 0x0049c3f0 _$E72
 // FUNCTION: STBC 0x0049c400 _$E71
 // FUNCTION: STBC 0x0049c650 _$E76
@@ -74,14 +75,14 @@
 // FUNCTION: STBC 0x0049cb00 _$E79
 // FUNCTION: STBC 0x0049ce20 _$E84
 // FUNCTION: STBC 0x0049ce30 _$E83
-// FUNCTION: STBC 0x0049d190 _$E208
-// FUNCTION: STBC 0x0049d1a0 _$E207
-// FUNCTION: STBC 0x0049efc0 _$E150
-// FUNCTION: STBC 0x0049efd0 _$E149
-// FUNCTION: STBC 0x0049f210 _$E163
-// FUNCTION: STBC 0x0049f220 _$E162
-// FUNCTION: STBC 0x0049f600 _$E213
-// FUNCTION: STBC 0x0049f610 _$E212
+// FUNCTION: STBC 0x0049d190 _$E106
+// FUNCTION: STBC 0x0049d1a0 _$E105
+// FUNCTION: STBC 0x0049efc0 _$E113
+// FUNCTION: STBC 0x0049efd0 _$E112
+// FUNCTION: STBC 0x0049f210 _$E126
+// FUNCTION: STBC 0x0049f220 _$E125
+// FUNCTION: STBC 0x0049f600 _$E131
+// FUNCTION: STBC 0x0049f610 _$E130
 // FUNCTION: STBC 0x0049fff0 _$E218
 // FUNCTION: STBC 0x004a0000 _$E217
 // FUNCTION: STBC 0x004a0290 _$E222
@@ -94,14 +95,14 @@
 // FUNCTION: STBC 0x004a07b0 _$E370
 // FUNCTION: STBC 0x004a07c0 _$E375
 // FUNCTION: STBC 0x004a07d0 _$E374
-// FUNCTION: STBC 0x004a07e0 _$E108
-// FUNCTION: STBC 0x004a07f0 _$E107
+// FUNCTION: STBC 0x004a07e0 _$E136
+// FUNCTION: STBC 0x004a07f0 _$E135
 // FUNCTION: STBC 0x004a0800 _$E290
 // FUNCTION: STBC 0x004a0810 _$E289
-// FUNCTION: STBC 0x004a0820 _$E297
-// FUNCTION: STBC 0x004a0830 _$E296
-// FUNCTION: STBC 0x004a0840 _$E301
-// FUNCTION: STBC 0x004a0850 _$E300
+// FUNCTION: STBC 0x004a0820 _$E294
+// FUNCTION: STBC 0x004a0830 _$E293
+// FUNCTION: STBC 0x004a0840 _$E298
+// FUNCTION: STBC 0x004a0850 _$E297
 // FUNCTION: STBC 0x004a0860 _$E305
 // FUNCTION: STBC 0x004a0870 _$E304
 // FUNCTION: STBC 0x004a0880 _$E309
@@ -128,12 +129,12 @@
 // FUNCTION: STBC 0x004a09d0 _$E410
 // FUNCTION: STBC 0x004a09e0 _$E415
 // FUNCTION: STBC 0x004a09f0 _$E414
-// FUNCTION: STBC 0x004a0a00 _$E113
-// FUNCTION: STBC 0x004a0a10 _$E112
+// FUNCTION: STBC 0x004a0a00 _$E141
+// FUNCTION: STBC 0x004a0a10 _$E140
 // FUNCTION: STBC 0x004a0a20 _$E419
 // FUNCTION: STBC 0x004a0a30 _$E418
-// FUNCTION: STBC 0x004a0a40 _$E118
-// FUNCTION: STBC 0x004a0a50 _$E117
+// FUNCTION: STBC 0x004a0a40 _$E146
+// FUNCTION: STBC 0x004a0a50 _$E145
 // FUNCTION: STBC 0x004a0a60 _$E423
 // FUNCTION: STBC 0x004a0a70 _$E422
 // FUNCTION: STBC 0x004a0a80 _$E427
@@ -142,42 +143,42 @@
 // FUNCTION: STBC 0x004a0ab0 _$E430
 // FUNCTION: STBC 0x004a0ac0 _$E435
 // FUNCTION: STBC 0x004a0ad0 _$E434
-// FUNCTION: STBC 0x004a0ae0 _$E127
-// FUNCTION: STBC 0x004a0af0 _$E126
+// FUNCTION: STBC 0x004a0ae0 _$E155
+// FUNCTION: STBC 0x004a0af0 _$E154
 // FUNCTION: STBC 0x004a0b00 _$E439
 // FUNCTION: STBC 0x004a0b10 _$E438
 // FUNCTION: STBC 0x004a0b20 _$E443
 // FUNCTION: STBC 0x004a0b30 _$E442
 // FUNCTION: STBC 0x004a0b40 _$E447
 // FUNCTION: STBC 0x004a0b50 _$E446
-// FUNCTION: STBC 0x004a0b60 _$E133
-// FUNCTION: STBC 0x004a0b70 _$E132
-// FUNCTION: STBC 0x004a0b80 _$E138
-// FUNCTION: STBC 0x004a0b90 _$E137
-// FUNCTION: STBC 0x004a0ba0 _$E168
-// FUNCTION: STBC 0x004a0bb0 _$E167
+// FUNCTION: STBC 0x004a0b60 _$E161
+// FUNCTION: STBC 0x004a0b70 _$E160
+// FUNCTION: STBC 0x004a0b80 _$E166
+// FUNCTION: STBC 0x004a0b90 _$E165
+// FUNCTION: STBC 0x004a0ba0 _$E176
+// FUNCTION: STBC 0x004a0bb0 _$E175
 // FUNCTION: STBC 0x004a0bc0 _$E451
 // FUNCTION: STBC 0x004a0bd0 _$E450
-// FUNCTION: STBC 0x004a0be0 _$E173
-// FUNCTION: STBC 0x004a0bf0 _$E172
+// FUNCTION: STBC 0x004a0be0 _$E181
+// FUNCTION: STBC 0x004a0bf0 _$E180
 // FUNCTION: STBC 0x004a0c00 _$E455
 // FUNCTION: STBC 0x004a0c10 _$E454
 // FUNCTION: STBC 0x004a0c20 _$E459
 // FUNCTION: STBC 0x004a0c30 _$E458
-// FUNCTION: STBC 0x004a0c40 _$E178
-// FUNCTION: STBC 0x004a0c50 _$E177
+// FUNCTION: STBC 0x004a0c40 _$E186
+// FUNCTION: STBC 0x004a0c50 _$E185
 // FUNCTION: STBC 0x004a0c60 _$E463
 // FUNCTION: STBC 0x004a0c70 _$E462
-// FUNCTION: STBC 0x004a0c80 _$E143
-// FUNCTION: STBC 0x004a0c90 _$E142
+// FUNCTION: STBC 0x004a0c80 _$E171
+// FUNCTION: STBC 0x004a0c90 _$E170
 // FUNCTION: STBC 0x004a0ca0 _$E467
 // FUNCTION: STBC 0x004a0cb0 _$E466
 // FUNCTION: STBC 0x004a0cc0 _$E471
 // FUNCTION: STBC 0x004a0cd0 _$E470
-// FUNCTION: STBC 0x004a0ce0 _$E183
-// FUNCTION: STBC 0x004a0cf0 _$E182
-// FUNCTION: STBC 0x004a0d00 _$E188
-// FUNCTION: STBC 0x004a0d10 _$E187
+// FUNCTION: STBC 0x004a0ce0 _$E191
+// FUNCTION: STBC 0x004a0cf0 _$E190
+// FUNCTION: STBC 0x004a0d00 _$E196
+// FUNCTION: STBC 0x004a0d10 _$E195
 // FUNCTION: STBC 0x004a0d20 _$E475
 // FUNCTION: STBC 0x004a0d30 _$E474
 // FUNCTION: STBC 0x004a0d40 _$E479
@@ -194,14 +195,14 @@
 // FUNCTION: STBC 0x004a0df0 _$E498
 // FUNCTION: STBC 0x004a0e00 _$E503
 // FUNCTION: STBC 0x004a0e10 _$E502
-// FUNCTION: STBC 0x004a0e20 _$E193
-// FUNCTION: STBC 0x004a0e30 _$E192
+// FUNCTION: STBC 0x004a0e20 _$E201
+// FUNCTION: STBC 0x004a0e30 _$E200
 // FUNCTION: STBC 0x004a0e40 _$E507
 // FUNCTION: STBC 0x004a0e50 _$E506
-// FUNCTION: STBC 0x004a0e60 _$E198
-// FUNCTION: STBC 0x004a0e70 _$E197
-// FUNCTION: STBC 0x004a0e80 _$E203
-// FUNCTION: STBC 0x004a0e90 _$E202
+// FUNCTION: STBC 0x004a0e60 _$E206
+// FUNCTION: STBC 0x004a0e70 _$E205
+// FUNCTION: STBC 0x004a0e80 _$E211
+// FUNCTION: STBC 0x004a0e90 _$E210
 // FUNCTION: STBC 0x004a0fa0 _$E511
 // FUNCTION: STBC 0x004a0fb0 _$E510
 // FUNCTION: STBC 0x004a0fc0 _$E516
@@ -515,7 +516,7 @@ void PlacementEditor::SaveDialogHandler( TGEvent *event ) {
 	case TGDialogWindow::DFT_OK: {
 		char *regionFile = saveDialog->GetCString();
 		saveFileName->GetString( &placementsName );
-		char *placementsFile = placementsName.Unknown6F56F0();
+		char *placementsFile = placementsName.GetCString();
 		char *name;
 		int length;
 		GetBaseName( regionFile, &name, &length );
@@ -617,7 +618,6 @@ dialog down.
 ================
 */
 // FUNCTION: STBC 0x0049bfc0
-// PARKED: register allocation and tail merge: retail keeps the dialog in EDI and gives SetManager::GetSet's two NULL returns separate exits, this build merges them and uses ESI (SortedArray::Get is game-72's header)
 void PlacementEditor::SwitchSetsDialogHandler( TGEvent *event ) {
 	TGStringDialog *dialog = (TGStringDialog *)event->GetSource();
 	if ( ( (TGIntEvent *)event )->GetInt() == TGDialogWindow::DFT_OK ) {
@@ -627,7 +627,7 @@ void PlacementEditor::SwitchSetsDialogHandler( TGEvent *event ) {
 			if ( PyEmbed::CallFunction( name, "Initialize", "", NULL, "()" ) != -1 ) {
 				PyObject *result = NULL;
 				if ( PyEmbed::CallFunction( name, "GetSet", "O", &result, "()" ) != -1 && result != NULL ) {
-					PyEmbed::Unknown6F98E0( result, (void **)&set, "SetClass" );
+					PyEmbed::GetTypedObjectPointer( result, (void **)&set, "SetClass" );
 				}
 				Py_XDECREF( result );
 			}
@@ -664,7 +664,7 @@ void PlacementEditor::MoveObjectToCamera( void ) {
 			object->UpdateNodeOnly();
 		}
 		CameraMode *mode = camera->GetCurrentCameraMode( true );
-		if ( mode == NULL || mode->GetObjType() != CAMERAMODE_TYPE ) {
+		if ( mode == NULL || mode->GetObjType() != CT_CAMERA_MODE ) {
 			camera->PushCameraMode( new CameraMode( camera ) );
 		}
 	}
@@ -690,7 +690,7 @@ void PlacementEditor::MoveCameraToObject( void ) {
 			niCamera->LookAtWorldPoint( object->GetTranslate() + object->GetWorldForward(), object->GetWorldUp() );
 		}
 		CameraMode *mode = camera->GetCurrentCameraMode( true );
-		if ( mode == NULL || mode->GetObjType() != CAMERAMODE_TYPE ) {
+		if ( mode == NULL || mode->GetObjType() != CT_CAMERA_MODE ) {
 			camera->PushCameraMode( new CameraMode( camera ) );
 		}
 	}
@@ -708,13 +708,13 @@ void PlacementEditor::ChaseSelected( void ) {
 	CameraObjectClass *camera = g_kSetManager.GetRenderedSet()->GetActiveCamera();
 	if ( camera != NULL ) {
 		CameraMode *mode = camera->GetCurrentCameraMode( true );
-		if ( mode != NULL && mode->GetObjType() == CAMERAMODE_TYPE ) {
+		if ( mode != NULL && mode->GetObjType() == CT_CAMERA_MODE ) {
 			camera->PopCameraMode( NULL );
 		}
 		ChaseCameraMode *chase = ChaseCameraMode::Cast( camera->GetNamedCameraMode( "Chase" ) );
 		if ( chase != NULL ) {
 			chase->SetAttrIDObject( "Target", GetSelectedObject() );
-			chase->Unknown421410();
+			chase->SweepToIdealPosition();
 			if ( camera->GetCurrentCameraMode( true ) != chase ) {
 				camera->PopCameraMode( NULL );
 				camera->PushCameraMode( chase );
@@ -1075,7 +1075,7 @@ above where it is, looking down.
 void PlacementEditor::OverheadView( void ) {
 	CameraObjectClass *camera = g_kSetManager.GetRenderedSet()->GetActiveCamera();
 	CameraMode *mode = camera->GetCurrentCameraMode( true );
-	if ( mode == NULL || mode->GetObjType() != CAMERAMODE_TYPE ) {
+	if ( mode == NULL || mode->GetObjType() != CT_CAMERA_MODE ) {
 		camera->PushCameraMode( new CameraMode( camera ) );
 	}
 	NiPoint3 forward = -NiPoint3::UNIT_Z;
@@ -1100,7 +1100,7 @@ Leaves the mode, or enters it when a waypoint is selected.
 void PlacementEditor::ToggleAttachWaypointMode( void ) {
 	if ( mode == attachWaypointMode ) {
 		SetMode( selectMode );
-	} else if ( GetSelectedObject()->IsTypeOf( WAYPOINT_TYPE ) ) {
+	} else if ( GetSelectedObject()->IsTypeOf( CT_WAYPOINT ) ) {
 		SetMode( attachWaypointMode );
 	}
 }
@@ -1325,7 +1325,7 @@ void PlacementEditor::ConfigureLight( char *title, LightPlacement *light ) {
 	dialog->GetSubPane()->GetBounds( &bounds );
 	float overflow = done->GetBottom() - bounds.GetHeight();
 	if ( overflow > 0.0f ) {
-		dialog->Resize( dialog->GetWidth(), dialog->GetHeight() + overflow );
+		dialog->Resize( dialog->GetWidth(), dialog->GetHeight() + overflow, false );
 	}
 	AddChild( dialog, 1.0f - dialog->GetWidth(), 0.0f, false );
 	SetFocus( dialog, false );
@@ -1548,7 +1548,7 @@ void PlacementEditor::HandleLightConfig( TGEvent *event ) {
 		TGParagraph *nameText = (TGParagraph *)pane->GetNthChild( CONFIG_NAME );
 		TGString string;
 		nameText->GetString( &string );
-		char *name = string.Unknown6F56F0();
+		char *name = string.GetCString();
 		LightPlacement *light = (LightPlacement *)PlacementObject::GetObject( g_kSetManager.GetRenderedSet(), name );
 		delete [] name;
 		if ( light != NULL ) {
@@ -1557,7 +1557,7 @@ void PlacementEditor::HandleLightConfig( TGEvent *event ) {
 			float blue = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_BLUE ) );
 			float dimmer = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_DIMMER ) );
 			dialog->GetText()->GetString( &string );
-			char *title = string.Unknown6F56F0();
+			char *title = string.GetCString();
 			if ( strstr( title, "Ambient" ) != NULL ) {
 				light->ConfigAmbientLight( red, green, blue, dimmer );
 			} else if ( strstr( title, "Directional" ) != NULL ) {
@@ -1600,7 +1600,7 @@ void PlacementEditor::HandleAsteroidFieldConfig( TGEvent *event ) {
 		TGParagraph *nameText = (TGParagraph *)pane->GetNthChild( CONFIG_NAME );
 		TGString string;
 		nameText->GetString( &string );
-		char *name = string.Unknown6F56F0();
+		char *name = string.GetCString();
 		AsteroidFieldPlacement *field = AsteroidFieldPlacement::GetObject( g_kSetManager.GetRenderedSet(), name );
 		delete [] name;
 		switch ( ( (TGIntEvent *)event )->GetInt() ) {
@@ -1636,7 +1636,7 @@ PlacementEditor::GetParagraphValue
 float PlacementEditor::GetParagraphValue( TGParagraph *paragraph ) {
 	TGString string;
 	paragraph->GetString( &string );
-	char *text = string.Unknown6F56F0();
+	char *text = string.GetCString();
 	float value = (float)atof( text );
 	delete [] text;
 	return value;
@@ -1682,7 +1682,6 @@ name, after "scripts/", with its slashes made dots.
 ================
 */
 // FUNCTION: STBC 0x0049ebd0
-// PARKED: register: the module loop's i++ goes through ecx here and eax in retail (strlen's `or ecx, -1` scheduled between); unsigned i 97.6, a cast strlen 98.2, unsigned length flat
 bool PlacementEditor::WriteRegionScript( char *fileName, char *setName ) {
 	bool result = true;
 	FILE *file = g_kSystemWrapper.FileOpen( fileName, "w" );
@@ -1702,7 +1701,7 @@ bool PlacementEditor::WriteRegionScript( char *fileName, char *setName ) {
 		i = 8;
 	}
 	int length = 0;
-	for ( ; i < strlen( fileName ); i++ ) {
+	for ( ; i < strlen( fileName ); i++, length++ ) {
 		char c = fileName[i];
 		if ( c == '\\' || c == '/' ) {
 			module[length] = '.';
@@ -1711,7 +1710,6 @@ bool PlacementEditor::WriteRegionScript( char *fileName, char *setName ) {
 		} else {
 			module[length] = c;
 		}
-		length++;
 	}
 	module[length] = '\0';
 	fprintf( file, "\n\t# Save the name of the region file that's creating the set.\n" );
@@ -2060,7 +2058,7 @@ void PlacementEditorMode::Update( void ) {
 		movement -= held * camera->GetWorldUp();
 		movement *= frameTime * GetEditor()->speed;
 		CameraMode *mode = camera->GetCurrentCameraMode( true );
-		if ( mode == NULL || mode->GetObjType() != CAMERAMODE_TYPE ) {
+		if ( mode == NULL || mode->GetObjType() != CT_CAMERA_MODE ) {
 			camera->PushCameraMode( new CameraMode( camera ) );
 		}
 	}
@@ -2073,7 +2071,7 @@ void PlacementEditorMode::Update( void ) {
 		rotation.MakeRotation( (float)( endKey - pageDownKey ) * GetEditor()->speed * frameTime * 0.05f, forward );
 		camera->Rotate( rotation );
 		CameraMode *mode = camera->GetCurrentCameraMode( true );
-		if ( mode == NULL || mode->GetObjType() != CAMERAMODE_TYPE ) {
+		if ( mode == NULL || mode->GetObjType() != CT_CAMERA_MODE ) {
 			camera->PushCameraMode( new CameraMode( camera ) );
 		}
 	}
@@ -2088,7 +2086,7 @@ Ships and placement objects.
 */
 // FUNCTION: STBC 0x0049fb00
 bool PlacementEditorMode::CanSelect( ObjectClass *object ) {
-	if ( object->IsTypeOf( SHIPCLASS_TYPE ) || object->IsTypeOf( PLACEMENTOBJECT_TYPE ) ) {
+	if ( object->IsTypeOf( CT_SHIP ) || object->IsTypeOf( CT_PLACEMENT ) ) {
 		return true;
 	}
 	return false;
@@ -2175,7 +2173,7 @@ void AttachWaypointMode::LeftClick( TGMouseEvent *event ) {
 	ObjectClass *object = editor->PickObject( &origin, &direction );
 	if ( object != NULL ) {
 		ObjectClass *selected = editor->GetSelectedObject();
-		if ( selected->IsTypeOf( WAYPOINT_TYPE ) ) {
+		if ( selected->IsTypeOf( CT_WAYPOINT ) ) {
 			( (Waypoint *)selected )->InsertAfterObj( (Waypoint *)object );
 			editor->SelectObject( object );
 		}
@@ -2190,7 +2188,7 @@ AttachWaypointMode::CanSelect
 */
 // FUNCTION: STBC 0x0049fdc0
 bool AttachWaypointMode::CanSelect( ObjectClass *object ) {
-	return object->IsTypeOf( WAYPOINT_TYPE );
+	return object->IsTypeOf( CT_WAYPOINT );
 }
 
 /*
@@ -2274,8 +2272,8 @@ The new waypoint follows the selected one.
 ObjectClass *InsertWaypointsMode::CreateWaypoint( void ) {
 	ObjectClass *selected = editor->GetSelectedObject();
 	ObjectClass *waypoint = PlacementEditorMode::CreateWaypoint();
-	if ( waypoint->IsTypeOf( WAYPOINT_TYPE ) ) {
-		if ( selected->IsTypeOf( WAYPOINT_TYPE ) ) {
+	if ( waypoint->IsTypeOf( CT_WAYPOINT ) ) {
+		if ( selected->IsTypeOf( CT_WAYPOINT ) ) {
 			( (Waypoint *)selected )->InsertAfterObj( (Waypoint *)waypoint );
 		}
 		editor->SelectObject( waypoint );
@@ -2315,15 +2313,15 @@ where the drag started; with nothing selected, turns the camera.
 ================
 */
 // FUNCTION: STBC 0x004a0170
-// PARKED: frame slots, as EditorMode::LeftDrag: retail's frame is 8 bytes larger and copies the drag position's y through a float slot; float locals and an NiPoint2 copy tried
+// PARKED: schedule: retail stores the drag position's y to a float slot and copies it to the event as an integer move; an NiPoint2 local, SetMousePosition( *lastPosition ) and the float locals tried
 void MoveMode::LeftDrag( NiPoint2 *lastPosition, TGMouseEvent *event ) {
 	ObjectClass *object = editor->GetSelectedObject();
 	if ( object == NULL ) {
 		EditorMode::LeftDrag( lastPosition, event );
 		return;
 	}
-	float dx = mouseMovement.x;
-	float dy = mouseMovement.y;
+	float dx = g_kInputManager.GetMouseDelta().x;
+	float dy = g_kInputManager.GetMouseDelta().y;
 	if ( dx != 0.0f ) {
 		NiPoint3 axis;
 		axis = object->GetWorldUp();
@@ -2340,8 +2338,7 @@ void MoveMode::LeftDrag( NiPoint2 *lastPosition, TGMouseEvent *event ) {
 	}
 	float x = lastPosition->x;
 	float y = lastPosition->y;
-	lastMousePosition.x = x;
-	lastMousePosition.y = y;
+	g_kInputManager.SetMousePosition( NiPoint2( x, y ) );
 	event->x = x;
 	event->y = y;
 }
@@ -2380,7 +2377,7 @@ void MoveMode::Update( void ) {
 		movement -= held * object->GetWorldUp();
 		movement *= frameTime * GetEditor()->speed;
 		CameraMode *mode = camera->GetCurrentCameraMode( true );
-		if ( mode == NULL || mode->GetObjType() != CAMERAMODE_TYPE ) {
+		if ( mode == NULL || mode->GetObjType() != CT_CAMERA_MODE ) {
 			camera->PushCameraMode( new CameraMode( camera ) );
 		}
 	}
@@ -2392,7 +2389,7 @@ void MoveMode::Update( void ) {
 		rotation.MakeRotation( (float)( endKey - pageDownKey ) * GetEditor()->speed * frameTime * 0.05f, forward );
 		object->Rotate( rotation );
 		CameraMode *mode = camera->GetCurrentCameraMode( true );
-		if ( mode == NULL || mode->GetObjType() != CAMERAMODE_TYPE ) {
+		if ( mode == NULL || mode->GetObjType() != CT_CAMERA_MODE ) {
 			camera->PushCameraMode( new CameraMode( camera ) );
 		}
 	}

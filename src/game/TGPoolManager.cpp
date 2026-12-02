@@ -39,10 +39,10 @@
 // FUNCTION: STBC 0x007183b0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007183c0 _$E45
-// FUNCTION: STBC 0x007183d0 _$E44
-// FUNCTION: STBC 0x007183e0 _$E49
-// FUNCTION: STBC 0x007183f0 _$E48
+// FUNCTION: STBC 0x007183c0 _$E52
+// FUNCTION: STBC 0x007183d0 _$E51
+// FUNCTION: STBC 0x007183e0 _$E56
+// FUNCTION: STBC 0x007183f0 _$E55
 // FUNCTION: STBC 0x00718400 _$E60
 // FUNCTION: STBC 0x00718410 _$E59
 // FUNCTION: STBC 0x00718420 _$E64
@@ -51,14 +51,14 @@
 // FUNCTION: STBC 0x00718450 _$E67
 // FUNCTION: STBC 0x00718460 _$E72
 // FUNCTION: STBC 0x00718470 _$E71
-// FUNCTION: STBC 0x007184b0 _$E196
-// FUNCTION: STBC 0x007184c0 _$E195
-// FUNCTION: STBC 0x007184d0 _$E138
-// FUNCTION: STBC 0x007184e0 _$E137
-// FUNCTION: STBC 0x007184f0 _$E151
-// FUNCTION: STBC 0x00718500 _$E150
-// FUNCTION: STBC 0x00718510 _$E201
-// FUNCTION: STBC 0x00718520 _$E200
+// FUNCTION: STBC 0x007184b0 _$E94
+// FUNCTION: STBC 0x007184c0 _$E93
+// FUNCTION: STBC 0x007184d0 _$E101
+// FUNCTION: STBC 0x007184e0 _$E100
+// FUNCTION: STBC 0x007184f0 _$E114
+// FUNCTION: STBC 0x00718500 _$E113
+// FUNCTION: STBC 0x00718510 _$E119
+// FUNCTION: STBC 0x00718520 _$E118
 // FUNCTION: STBC 0x00718530 _$E206
 // FUNCTION: STBC 0x00718540 _$E205
 // FUNCTION: STBC 0x00718550 _$E210
@@ -67,28 +67,28 @@
 // FUNCTION: STBC 0x00718580 _$E213
 // FUNCTION: STBC 0x00718590 _$E221
 // FUNCTION: STBC 0x007185a0 _$E220
-// FUNCTION: STBC 0x007185b0 _$E246
-// FUNCTION: STBC 0x007185c0 _$E245
-// FUNCTION: STBC 0x007185d0 _$E250
-// FUNCTION: STBC 0x007185e0 _$E249
-// FUNCTION: STBC 0x007185f0 _$E96
-// FUNCTION: STBC 0x00718600 _$E95
+// FUNCTION: STBC 0x007185b0 _$E243
+// FUNCTION: STBC 0x007185c0 _$E242
+// FUNCTION: STBC 0x007185d0 _$E247
+// FUNCTION: STBC 0x007185e0 _$E246
+// FUNCTION: STBC 0x007185f0 _$E124
+// FUNCTION: STBC 0x00718600 _$E123
 // FUNCTION: STBC 0x00718610 _$E232
 // FUNCTION: STBC 0x00718620 _$E231
-// FUNCTION: STBC 0x00718630 _$E239
-// FUNCTION: STBC 0x00718640 _$E238
-// FUNCTION: STBC 0x00718650 _$E262
-// FUNCTION: STBC 0x00718660 _$E261
+// FUNCTION: STBC 0x00718630 _$E236
+// FUNCTION: STBC 0x00718640 _$E235
+// FUNCTION: STBC 0x00718650 _$E259
+// FUNCTION: STBC 0x00718660 _$E258
 // FUNCTION: STBC 0x00718670 _$E266
 // FUNCTION: STBC 0x00718680 _$E265
 // FUNCTION: STBC 0x00718690 _$E306
 // FUNCTION: STBC 0x007186a0 _$E305
 // FUNCTION: STBC 0x007186b0 _$E312
 // FUNCTION: STBC 0x007186c0 _$E311
-// FUNCTION: STBC 0x007186d0 _$E254
-// FUNCTION: STBC 0x007186e0 _$E253
-// FUNCTION: STBC 0x007186f0 _$E258
-// FUNCTION: STBC 0x00718700 _$E257
+// FUNCTION: STBC 0x007186d0 _$E251
+// FUNCTION: STBC 0x007186e0 _$E250
+// FUNCTION: STBC 0x007186f0 _$E255
+// FUNCTION: STBC 0x00718700 _$E254
 // FUNCTION: STBC 0x00718710 _$E270
 // FUNCTION: STBC 0x00718720 _$E269
 // FUNCTION: STBC 0x00718730 _$E274
@@ -105,12 +105,12 @@
 // FUNCTION: STBC 0x007187e0 _$E293
 // FUNCTION: STBC 0x007187f0 _$E298
 // FUNCTION: STBC 0x00718800 _$E297
-// FUNCTION: STBC 0x00718810 _$E101
-// FUNCTION: STBC 0x00718820 _$E100
+// FUNCTION: STBC 0x00718810 _$E129
+// FUNCTION: STBC 0x00718820 _$E128
 // FUNCTION: STBC 0x00718830 _$E302
 // FUNCTION: STBC 0x00718840 _$E301
-// FUNCTION: STBC 0x00718850 _$E106
-// FUNCTION: STBC 0x00718860 _$E105
+// FUNCTION: STBC 0x00718850 _$E134
+// FUNCTION: STBC 0x00718860 _$E133
 // FUNCTION: STBC 0x00718870 _$E316
 // FUNCTION: STBC 0x00718880 _$E315
 // FUNCTION: STBC 0x00718890 _$E320
@@ -119,42 +119,42 @@
 // FUNCTION: STBC 0x007188c0 _$E323
 // FUNCTION: STBC 0x007188d0 _$E328
 // FUNCTION: STBC 0x007188e0 _$E327
-// FUNCTION: STBC 0x007188f0 _$E115
-// FUNCTION: STBC 0x00718900 _$E114
+// FUNCTION: STBC 0x007188f0 _$E143
+// FUNCTION: STBC 0x00718900 _$E142
 // FUNCTION: STBC 0x00718910 _$E332
 // FUNCTION: STBC 0x00718920 _$E331
 // FUNCTION: STBC 0x00718930 _$E336
 // FUNCTION: STBC 0x00718940 _$E335
 // FUNCTION: STBC 0x00718950 _$E340
 // FUNCTION: STBC 0x00718960 _$E339
-// FUNCTION: STBC 0x00718970 _$E121
-// FUNCTION: STBC 0x00718980 _$E120
-// FUNCTION: STBC 0x00718990 _$E126
-// FUNCTION: STBC 0x007189a0 _$E125
-// FUNCTION: STBC 0x007189b0 _$E156
-// FUNCTION: STBC 0x007189c0 _$E155
+// FUNCTION: STBC 0x00718970 _$E149
+// FUNCTION: STBC 0x00718980 _$E148
+// FUNCTION: STBC 0x00718990 _$E154
+// FUNCTION: STBC 0x007189a0 _$E153
+// FUNCTION: STBC 0x007189b0 _$E164
+// FUNCTION: STBC 0x007189c0 _$E163
 // FUNCTION: STBC 0x007189d0 _$E344
 // FUNCTION: STBC 0x007189e0 _$E343
-// FUNCTION: STBC 0x007189f0 _$E161
-// FUNCTION: STBC 0x00718a00 _$E160
+// FUNCTION: STBC 0x007189f0 _$E169
+// FUNCTION: STBC 0x00718a00 _$E168
 // FUNCTION: STBC 0x00718a10 _$E348
 // FUNCTION: STBC 0x00718a20 _$E347
 // FUNCTION: STBC 0x00718a30 _$E352
 // FUNCTION: STBC 0x00718a40 _$E351
-// FUNCTION: STBC 0x00718a50 _$E166
-// FUNCTION: STBC 0x00718a60 _$E165
+// FUNCTION: STBC 0x00718a50 _$E174
+// FUNCTION: STBC 0x00718a60 _$E173
 // FUNCTION: STBC 0x00718a70 _$E356
 // FUNCTION: STBC 0x00718a80 _$E355
-// FUNCTION: STBC 0x00718a90 _$E131
-// FUNCTION: STBC 0x00718aa0 _$E130
+// FUNCTION: STBC 0x00718a90 _$E159
+// FUNCTION: STBC 0x00718aa0 _$E158
 // FUNCTION: STBC 0x00718ab0 _$E360
 // FUNCTION: STBC 0x00718ac0 _$E359
 // FUNCTION: STBC 0x00718ad0 _$E364
 // FUNCTION: STBC 0x00718ae0 _$E363
-// FUNCTION: STBC 0x00718af0 _$E171
-// FUNCTION: STBC 0x00718b00 _$E170
-// FUNCTION: STBC 0x00718b10 _$E176
-// FUNCTION: STBC 0x00718b20 _$E175
+// FUNCTION: STBC 0x00718af0 _$E179
+// FUNCTION: STBC 0x00718b00 _$E178
+// FUNCTION: STBC 0x00718b10 _$E184
+// FUNCTION: STBC 0x00718b20 _$E183
 // FUNCTION: STBC 0x00718b30 _$E368
 // FUNCTION: STBC 0x00718b40 _$E367
 // FUNCTION: STBC 0x00718b50 _$E372
@@ -171,14 +171,14 @@
 // FUNCTION: STBC 0x00718c00 _$E391
 // FUNCTION: STBC 0x00718c10 _$E396
 // FUNCTION: STBC 0x00718c20 _$E395
-// FUNCTION: STBC 0x00718c30 _$E181
-// FUNCTION: STBC 0x00718c40 _$E180
+// FUNCTION: STBC 0x00718c30 _$E189
+// FUNCTION: STBC 0x00718c40 _$E188
 // FUNCTION: STBC 0x00718c50 _$E400
 // FUNCTION: STBC 0x00718c60 _$E399
-// FUNCTION: STBC 0x00718c70 _$E186
-// FUNCTION: STBC 0x00718c80 _$E185
-// FUNCTION: STBC 0x00718c90 _$E191
-// FUNCTION: STBC 0x00718ca0 _$E190
+// FUNCTION: STBC 0x00718c70 _$E194
+// FUNCTION: STBC 0x00718c80 _$E193
+// FUNCTION: STBC 0x00718c90 _$E199
+// FUNCTION: STBC 0x00718ca0 _$E198
 
 // The pools' own buffers come from the C runtime heap.
 #undef malloc
@@ -284,13 +284,13 @@ static inline void *StoreSize( void *header, size_t size ) {
 
 /*
 ================
-TGPoolManager::Unknown717840
+TGPoolManager::Malloc
 
 Allocates size bytes: game code's malloc.
 ================
 */
 // FUNCTION: STBC 0x00717840
-void *TGPoolManager::Unknown717840( size_t size, const char *file, int line ) {
+void *TGPoolManager::Malloc( size_t size, const char *file, int line ) {
 	if ( size == 0 ) {
 		size = 1;
 	}
@@ -312,15 +312,15 @@ void *TGPoolManager::Unknown717840( size_t size, const char *file, int line ) {
 
 /*
 ================
-TGPoolManager::Unknown717920
+TGPoolManager::Calloc
 
 Allocates count zeroed elements of size bytes: game code's calloc.
 ================
 */
 // FUNCTION: STBC 0x00717920
-void *TGPoolManager::Unknown717920( size_t count, size_t size, const char *file, int line ) {
+void *TGPoolManager::Calloc( size_t count, size_t size, const char *file, int line ) {
 	size_t total = count * size;
-	void *block = Unknown717840( total, file, line );
+	void *block = Malloc( total, file, line );
 	if ( total != 0 ) {
 		memset( block, 0, total );
 	}
@@ -329,13 +329,13 @@ void *TGPoolManager::Unknown717920( size_t count, size_t size, const char *file,
 
 /*
 ================
-TGPoolManager::Unknown717960
+TGPoolManager::Free
 
-Frees a block of Unknown717840: game code's free.
+Frees a block of Malloc: game code's free.
 ================
 */
 // FUNCTION: STBC 0x00717960
-void TGPoolManager::Unknown717960( void *block ) {
+void TGPoolManager::Free( void *block ) {
 	if ( block != NULL ) {
 		size_t *header = (size_t *)block - 1;
 		size_t size = *header;
@@ -352,15 +352,15 @@ void TGPoolManager::Unknown717960( void *block ) {
 
 /*
 ================
-TGPoolManager::Unknown7179C0
+TGPoolManager::Realloc
 
-Resizes a block of Unknown717840: game code's realloc. A pooled block
+Resizes a block of Malloc: game code's realloc. A pooled block
 that shrinks by less than half, and by less than 32 bytes, stays where
 it is.
 ================
 */
 // FUNCTION: STBC 0x007179c0
-void *TGPoolManager::Unknown7179C0( void *block, size_t size, const char *file, int line ) {
+void *TGPoolManager::Realloc( void *block, size_t size, const char *file, int line ) {
 	if ( block == NULL && size == 0 ) {
 		return NULL;
 	}
@@ -391,13 +391,13 @@ void *TGPoolManager::Unknown7179C0( void *block, size_t size, const char *file, 
 
 	void *newBlock = NULL;
 	if ( size != 0 ) {
-		newBlock = Unknown717840( size, file, line );
+		newBlock = Malloc( size, file, line );
 		if ( block != NULL ) {
 			memcpy( newBlock, block, oldSize < size ? oldSize : size );
 		}
 	}
 	if ( block != NULL ) {
-		Unknown717960( block );
+		Free( block );
 	}
 	return newBlock;
 }
@@ -471,13 +471,13 @@ void TGPoolManager::Purge( void ) {
 	int count = numPools;
 	for ( int i = numPools - 1; i >= 0; i-- ) {
 		if ( pools[i].numUsed == 0 ) {
-			pools[i].Unknown717F50();
+			pools[i].Release();
 			count--;
 			if ( count > i ) {
 				memmove( &pools[i], &pools[i + 1], ( count - i ) * sizeof( TGPool ) );
 			}
 		} else {
-			pools[i].Unknown7181E0();
+			pools[i].Purge();
 		}
 	}
 
@@ -505,7 +505,7 @@ TGPoolManager_WalkObjects calls it.
 // FUNCTION: STBC 0x00717cf0
 void TGPoolManager::WalkObjects( TGPoolObjectCallback callback, void *userData ) {
 	for ( unsigned int i = 0; i < numPools; i++ ) {
-		pools[i].Unknown718260( callback, userData );
+		pools[i].WalkObjects( callback, userData );
 	}
 }
 
@@ -640,13 +640,13 @@ void TGPool::Init( unsigned int objectSize ) {
 
 /*
 ================
-TGPool::Unknown717F50
+TGPool::Release
 
 Releases every block and the block array. totalBytes is left as it was.
 ================
 */
 // FUNCTION: STBC 0x00717f50
-void TGPool::Unknown717F50( void ) {
+void TGPool::Release( void ) {
 	if ( numBlocks != 0 ) {
 		for ( unsigned int i = 0; i < numBlocks; i++ ) {
 			unsigned int count = blocks[i].numObjects;
@@ -758,14 +758,14 @@ void TGPool::Free( void *object ) {
 
 /*
 ================
-TGPool::Unknown7181E0
+TGPool::Purge
 
 Releases the blocks' buffers of a pool with no object in use. Purge only
 calls it for pools that have objects in use, so it never does anything.
 ================
 */
 // FUNCTION: STBC 0x007181e0
-void TGPool::Unknown7181E0( void ) {
+void TGPool::Purge( void ) {
 	if ( numUsed == 0 ) {
 		for ( unsigned int i = 0; i < numBlocks; i++ ) {
 			unsigned int count = blocks[i].numObjects;
@@ -782,7 +782,7 @@ void TGPool::Unknown7181E0( void ) {
 
 /*
 ================
-TGPool::Unknown718260
+TGPool::WalkObjects
 
 Calls callback for each slot in use, that is, each slot not on the free
 list. Found free slots are moved out of the part of the list still to
@@ -790,7 +790,7 @@ be searched.
 ================
 */
 // FUNCTION: STBC 0x00718260
-void TGPool::Unknown718260( TGPoolObjectCallback callback, void *userData ) {
+void TGPool::WalkObjects( TGPoolObjectCallback callback, void *userData ) {
 	if ( numUsed == 0 ) {
 		return;
 	}

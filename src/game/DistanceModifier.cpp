@@ -26,33 +26,33 @@
 
 /*
 ================
-DistanceModifier::WriteToStream
+DistanceModifier::Serialize
 ================
 */
 // FUNCTION: STBC 0x0046ca70
-bool DistanceModifier::WriteToStream( TGStream *stream ) {
+bool DistanceModifier::Serialize( TGStream *stream ) {
 	stream->WriteLong( type );
 	return true;
 }
 
 /*
 ================
-DistanceModifier::ReadFromStream
+DistanceModifier::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x0046ca90
-bool DistanceModifier::ReadFromStream( TGStream *stream ) {
+bool DistanceModifier::UnSerialize( TGStream *stream ) {
 	return true;
 }
 
 /*
 ================
-ScaleDistanceModifier::WriteToStream
+ScaleDistanceModifier::Serialize
 ================
 */
 // FUNCTION: STBC 0x0046caa0
-bool ScaleDistanceModifier::WriteToStream( TGStream *stream ) {
-	if ( !DistanceModifier::WriteToStream( stream ) ) {
+bool ScaleDistanceModifier::Serialize( TGStream *stream ) {
+	if ( !DistanceModifier::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteFloat( factor );
@@ -61,12 +61,12 @@ bool ScaleDistanceModifier::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-ScaleDistanceModifier::ReadFromStream
+ScaleDistanceModifier::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x0046cad0
-bool ScaleDistanceModifier::ReadFromStream( TGStream *stream ) {
-	if ( !DistanceModifier::ReadFromStream( stream ) ) {
+bool ScaleDistanceModifier::UnSerialize( TGStream *stream ) {
+	if ( !DistanceModifier::UnSerialize( stream ) ) {
 		return false;
 	}
 	factor = stream->ReadFloat();
@@ -133,14 +133,14 @@ void PlaneDistanceModifier::SetPlane( const NiPoint3 &point, const NiPoint3 &nor
 
 /*
 ================
-PlaneDistanceModifier::WriteToStream
+PlaneDistanceModifier::Serialize
 
 BUG: the factors are not written.
 ================
 */
 // FUNCTION: STBC 0x0046ccb0
-bool PlaneDistanceModifier::WriteToStream( TGStream *stream ) {
-	if ( !DistanceModifier::WriteToStream( stream ) ) {
+bool PlaneDistanceModifier::Serialize( TGStream *stream ) {
+	if ( !DistanceModifier::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteFloat( normal.x );
@@ -152,12 +152,12 @@ bool PlaneDistanceModifier::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-PlaneDistanceModifier::ReadFromStream
+PlaneDistanceModifier::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x0046cd00
-bool PlaneDistanceModifier::ReadFromStream( TGStream *stream ) {
-	if ( !DistanceModifier::ReadFromStream( stream ) ) {
+bool PlaneDistanceModifier::UnSerialize( TGStream *stream ) {
+	if ( !DistanceModifier::UnSerialize( stream ) ) {
 		return false;
 	}
 	normal.x = stream->ReadFloat();
@@ -286,14 +286,14 @@ float SphereDistanceModifier::ModifyDistance( float distance, NiPoint3 *from, Ni
 
 /*
 ================
-SphereDistanceModifier::WriteToStream
+SphereDistanceModifier::Serialize
 
 Each sphere follows a true; a false ends the list.
 ================
 */
 // FUNCTION: STBC 0x0046d3f0
-bool SphereDistanceModifier::WriteToStream( TGStream *stream ) {
-	if ( !DistanceModifier::WriteToStream( stream ) ) {
+bool SphereDistanceModifier::Serialize( TGStream *stream ) {
+	if ( !DistanceModifier::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteFloat( factor );
@@ -314,14 +314,14 @@ bool SphereDistanceModifier::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-SphereDistanceModifier::ReadFromStream
+SphereDistanceModifier::UnSerialize
 
 The factor was read by DistanceModifier::Read, for the constructor.
 ================
 */
 // FUNCTION: STBC 0x0046d470
-bool SphereDistanceModifier::ReadFromStream( TGStream *stream ) {
-	if ( !DistanceModifier::ReadFromStream( stream ) ) {
+bool SphereDistanceModifier::UnSerialize( TGStream *stream ) {
+	if ( !DistanceModifier::UnSerialize( stream ) ) {
 		return false;
 	}
 	while ( stream->ReadBool() == true ) {
@@ -342,7 +342,7 @@ DistanceModifier::Write
 */
 // FUNCTION: STBC 0x0046d5e0
 bool DistanceModifier::Write( DistanceModifier *modifier, TGStream *stream ) {
-	return modifier->WriteToStream( stream );
+	return modifier->Serialize( stream );
 }
 
 /*
@@ -373,7 +373,7 @@ DistanceModifier *DistanceModifier::Read( TGStream *stream ) {
 	if ( modifier == NULL ) {
 		return NULL;
 	}
-	if ( !modifier->ReadFromStream( stream ) ) {
+	if ( !modifier->UnSerialize( stream ) ) {
 		delete modifier;
 		return NULL;
 	}

@@ -22,7 +22,7 @@
 #include "TGEvent.h"
 
 // GetObjType's value for a TGObjPtrEvent.
-#define TGOBJPTREVENT_TYPE		0x10C
+#define CT_TG_OBJ_PTR_EVENT		0x10C
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00403320 ??_GTGObjPtrEvent@@UAEPAXI@Z @game/Game
@@ -34,10 +34,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x004032b0 ?GetObjType@TGObjPtrEvent@@UAEHXZ @game/Game
-	virtual int		GetObjType( void ) { return TGOBJPTREVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_OBJ_PTR_EVENT; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x004032f0 ?GetClassName@TGObjPtrEvent@@UAEPADXZ @game/Game
 	virtual char *	GetClassName( void ) { return "TGObjPtrEvent"; }
 	// FUNCTION: STBC 0x00403300 ?GetSwigTypeName@TGObjPtrEvent@@UAEPADXZ @game/Game
@@ -67,7 +67,7 @@ TGObjPtrEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x004032c0 ?IsTypeOf@TGObjPtrEvent@@UAE_NH@Z @game/Game
 inline bool TGObjPtrEvent::IsTypeOf( int type ) {
-	if ( type == TGOBJPTREVENT_TYPE ) {
+	if ( type == CT_TG_OBJ_PTR_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );

@@ -21,7 +21,7 @@ class TGMouseEvent;
 class TGObject;
 
 // GetObjType's value for a RadarDisplay (the type its Cast checks).
-#define RADARDISPLAY_TYPE		0x8103
+#define CT_RADAR_DISPLAY		0x8103
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00542480 ??_GRadarDisplay@@UAEPAXI@Z
@@ -38,7 +38,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x005423c0 ?GetObjType@RadarDisplay@@UAEHXZ
-	virtual int		GetObjType( void ) { return RADARDISPLAY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_RADAR_DISPLAY; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x00542440 ?GetClassName@RadarDisplay@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "RadarDisplay"; }
@@ -82,7 +82,7 @@ RadarDisplay::IsTypeOf
 */
 // FUNCTION: STBC 0x005423d0 ?IsTypeOf@RadarDisplay@@UAE_NH@Z
 inline bool RadarDisplay::IsTypeOf( int type ) {
-	if ( type == RADARDISPLAY_TYPE ) {
+	if ( type == CT_RADAR_DISPLAY ) {
 		return true;
 	}
 	return STStylizedWindow::IsTypeOf( type );

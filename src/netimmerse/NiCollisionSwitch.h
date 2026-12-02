@@ -22,26 +22,26 @@
 #include "NiNode.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiCollisionSwitchLoadRecord
-
-The record CreateObject hands the stream: NiNode's, under its own vtable.
-The class name is invented.
-
-Evidence: CreateObject (0x7F8F90) allocates 0x58 bytes, builds NiNode's
-record and stores the vptr 0x8999D0 last.
-================
-*/
-// FUNCTION: STBC 0x7F90B0 ??_GNiCollisionSwitchLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7F90D0 ??1NiCollisionSwitchLoadRecord@@UAE@XZ
-class NiCollisionSwitchLoadRecord : public NiNodeLoadRecord {
-};
-
 // FUNCTION: STBC 0x7F9430 ??_GNiCollisionSwitch@@UAEPAXI@Z
 // FUNCTION: STBC 0x7F9450 ??1NiCollisionSwitch@@UAE@XZ
 class NiCollisionSwitch : public NiNode {
 public:
+	/*
+	================
+	NiCollisionSwitch::LinkRecord
+
+	The record CreateFromStream hands the stream: NiNode's, under its own vtable.
+	The class name is DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x7F8F90) allocates 0x58 bytes, builds NiNode's
+	record and stores the vptr 0x8999D0 last.
+	================
+	*/
+	// FUNCTION: STBC 0x7F90B0 ??_GLinkRecord@NiCollisionSwitch@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7F90D0 ??1LinkRecord@NiCollisionSwitch@@UAE@XZ
+	class LinkRecord : public NiNode::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x7F9420 ?GetRTTI@NiCollisionSwitch@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -56,7 +56,7 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	virtual bool			TestCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
+	virtual bool			TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
 	virtual int				FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
 	virtual bool			FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiPick &pick );
 
@@ -67,8 +67,8 @@ public:
 	bool					GetPropagate() const { return ( flags >> PROPAGATE_SWITCH_POS ) & 1; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

@@ -38,7 +38,7 @@ class TGEvent;
 	A 0xC-byte member of the event manager (the constructor 0x6DE1B0 builds
 	two). AddEvent (0x6DA2A0) hands its event to the one at offset 0,
 	ProcessEvent passes the logged events to the one at 0x0C. The
-	constructor, the destructor and Unknown6DE300 are out of line in the
+	constructor, the destructor and Forget are out of line in the
 	queue's unit (0x6DE1B0, 0x6DE1C0, 0x6DE300). Invented name.
 
 ===============================================================================
@@ -49,12 +49,12 @@ public:
 					TGEventQueue( void );
 					~TGEventQueue( void );
 	// Appends the event, which the queue holds a reference to (invented name).
-	bool			Unknown6DE330( TGEvent *event );
+	bool			AddEvent( TGEvent *event );
 	// Drops the first event and its reference (invented name).
-	void			Unknown6DE370( void );
+	void			RemoveHead( void );
 	// Takes the event with the ID out of the queue and drops its reference
 	// (invented name).
-	bool			Unknown6DE3A0( long eventID );
+	bool			RemoveEventByID( long eventID );
 	// Takes the event out of the queue (invented name).
 	bool			RemoveEvent( TGEvent *event );
 	// Takes out the events sent to the destination, of the type when it is not 0 (invented name).
@@ -63,13 +63,13 @@ public:
 	bool			ClearSource( TGObject *source );
 
 	// Drops every event (invented name).
-	void			Unknown6DE310( void );
-	bool			WriteToStream( TGStream *stream );
-	bool			ReadFromStream( TGStream *stream );
+	void			Clear( void );
+	bool			Serialize( TGStream *stream );
+	bool			UnSerialize( TGStream *stream );
 	bool			FixUpPointers( void );
 	void			PostFixUp( void );
 	// Empties the queue without dropping the references (invented name).
-	void			Unknown6DE300( void );
+	void			Forget( void );
 
 	TGEvent *		GetHead( void ) { return head; }
 	int				GetCount( void ) { return count; }
@@ -85,8 +85,8 @@ public:
 					TGEventManager( void );
 					~TGEventManager( void );
 
-	bool			WriteToStream( TGStream *stream );
-	bool			ReadFromStream( TGStream *stream );
+	bool			Serialize( TGStream *stream );
+	bool			UnSerialize( TGStream *stream );
 	bool			FixUpPointers( void );		// invented name, as TGObject's
 	void			PostFixUp( void );			// invented name, as TGObject's
 	// Empties the queues and the broadcast handlers without dropping or deleting
@@ -102,14 +102,14 @@ public:
 
 	bool			AddEvent( TGEvent * );
 	bool			ProcessEvent( TGEvent *event );		// invented name: sends the event to its handlers at once
-	bool			Unknown6DA2C0( void );				// processes the queued events (OptionsWindow::SetVisible calls it)
-	bool			RemoveQueuedEvent( long eventID ) { return events.Unknown6DE3A0( eventID ); }	// invented name
+	bool			ProcessEvents( void );				// processes the queued events (OptionsWindow::SetVisible calls it; invented name)
+	bool			RemoveQueuedEvent( long eventID ) { return events.RemoveEventByID( eventID ); }	// invented name
 	// Takes the queued events sent to the destination out, of the type when it is not 0 (invented name).
 	bool			RemoveQueuedEvents( TGEventHandlerObject *destination, int eventType ) { return events.RemoveEvents( destination, eventType ); }
 	int				GetNumQueuedEvents( void ) { return events.GetCount(); }	// invented name
 
 private:
-	bool			Unknown6DA2B0( TGEvent *event );
+	bool			LogEvent( TGEvent *event );	// appends the event to loggedEvents (invented name)
 
 public:
 

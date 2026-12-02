@@ -26,7 +26,7 @@
 #include "TGAction.h"
 
 // GetObjType's value for a TGTimedAction.
-#define TGTIMEDACTION_TYPE		0x708
+#define CT_TG_TIMED_ACTION		0x708
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class TGTimedAction : public TGAction {
@@ -36,10 +36,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x004dd180 ?GetObjType@TGTimedAction@@UAEHXZ @game/BridgeEffectAction
-	virtual int		GetObjType( void ) { return TGTIMEDACTION_TYPE; }
+	virtual int		GetObjType( void ) { return CT_TG_TIMED_ACTION; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x004dd1c0 ?GetClassName@TGTimedAction@@UAEPADXZ @game/BridgeEffectAction
 	virtual char *	GetClassName( void ) { return "TGTimedAction"; }
 	// FUNCTION: STBC 0x004dd1d0 ?GetSwigTypeName@TGTimedAction@@UAEPADXZ @game/BridgeEffectAction
@@ -68,7 +68,7 @@ TGTimedAction::IsTypeOf
 */
 // FUNCTION: STBC 0x004dd190 ?IsTypeOf@TGTimedAction@@UAE_NH@Z @game/BridgeEffectAction
 inline bool TGTimedAction::IsTypeOf( int type ) {
-	if ( type == TGTIMEDACTION_TYPE ) {
+	if ( type == CT_TG_TIMED_ACTION ) {
 		return true;
 	}
 	return TGAction::IsTypeOf( type );

@@ -21,7 +21,7 @@
 
 /*
 ================
-NiReadImageFile
+NiImageFilter::ReadImageFile
 
 A NIF file must hold exactly one top-level object, a NiRawImageData, whose
 pixels the image takes over. The other formats go to their readers.
@@ -31,7 +31,7 @@ kind with NiIsKindOf, as the SDK's debug NetImmerse 3.1 compiles it
 ================
 */
 // FUNCTION: STBC 0x819000
-bool NiReadImageFile( const char *file, NiRawImageData *image ) {
+bool NiImageFilter::ReadImageFile( const char *file, NiRawImageData *image ) {
 	if ( !file ) {
 		return false;
 	}
@@ -62,7 +62,7 @@ bool NiReadImageFile( const char *file, NiRawImageData *image ) {
 		if ( !NiIsKindOf( NiRawImageData, object ) ) {
 			return false;
 		}
-		image->Unknown7DEEA0( (NiRawImageData *)object );
+		image->KidnapDataFrom( (NiRawImageData *)object );
 		return true;
 	}
 
@@ -75,10 +75,10 @@ bool NiReadImageFile( const char *file, NiRawImageData *image ) {
 	if ( NiStricmp( extension, ".tga" ) == 0 ) {
 		bResult = NiReadTGA( imageFile, image );
 	} else if ( NiStricmp( extension, ".bmp" ) == 0 ) {
-		bResult = NiReadBMPFile( imageFile, image );
+		bResult = NiReadBMP( imageFile, image );
 	} else if ( NiStricmp( extension, ".rgb" ) == 0 || NiStricmp( extension, ".rgba" ) == 0
 			|| NiStricmp( extension, ".int" ) == 0 || NiStricmp( extension, ".inta" ) == 0 ) {
-		bResult = NiReadSGIFile( imageFile, image );
+		bResult = NiReadSGI( imageFile, image );
 	} else {
 		bResult = false;
 	}

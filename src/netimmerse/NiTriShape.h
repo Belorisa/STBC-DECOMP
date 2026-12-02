@@ -27,33 +27,36 @@
 #include "NiTriShapeData.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiTriShapeLoadRecord
-
-The record CreateObject hands the stream. The class name is invented.
-
-Evidence: CreateObject (0x7F31F0) allocates 0x2C bytes and stores the vptr
-0x88B910 after the link IDs, the property link ID array at 0x10 and the
-model data's link ID at 0x28; its destructor (0x456A80) frees the array.
-The copies the record's vtable (0x88B910) keeps come from TGFuzzyTriShape's
-unit, the first in link order to create the record.
-================
-*/
-// FUNCTION: STBC 0x456A60 ??_GNiTriShapeLoadRecord@@UAEPAXI@Z @game/TGFuzzyTriShape
-// FUNCTION: STBC 0x456A80 ??1NiTriShapeLoadRecord@@UAE@XZ @game/TGFuzzyTriShape
-class NiTriShapeLoadRecord : public NiTriBasedGeomLoadRecord {
-};
-
 // FUNCTION: STBC 0x007F35E0 ??_GNiTriShape@@UAEPAXI@Z
+// FUNCTION: STBC 0x004e7d20 ??1NiTriShape@@UAE@XZ @game/PhaserGraphic
 class NiTriShape : public NiTriBasedGeom {
 public:
+	/*
+	================
+	NiTriShape::LinkRecord
+
+	The record CreateFromStream hands the stream. The class name is DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x7F31F0) allocates 0x2C bytes and stores the vptr
+	0x88B910 after the link IDs, the property link ID array at 0x10 and the
+	model data's link ID at 0x28; its destructor (0x456A80) frees the array.
+	The copies the record's vtable (0x88B910) keeps come from TGFuzzyTriShape's
+	unit, the first in link order to create the record.
+	================
+	*/
+	// FUNCTION: STBC 0x456A60 ??_GLinkRecord@NiTriShape@@UAEPAXI@Z @game/TGFuzzyTriShape
+	// FUNCTION: STBC 0x456A80 ??1LinkRecord@NiTriShape@@UAE@XZ @game/TGFuzzyTriShape
+	class LinkRecord : public NiTriBasedGeom::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x4E7D10 ?GetRTTI@NiTriShape@@UBEPBVNiRTTI@@XZ @netimmerse/NiTriShape
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
 	virtual NiObject *		CreateClone();
+protected:
 	virtual void			ProcessClone( NiObject *clone );
+public:
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -65,7 +68,7 @@ public:
 
 
 	// builds the bounding box tree
-	virtual void			VirtualSlot23( int unknown );
+	virtual void			CreateOBB( int unknown );
 
 	// TODO identity: slot 31 draws the shape through the renderer at the
 	// argument's 0x188 and counts the shapes, triangles and vertices drawn
@@ -73,7 +76,7 @@ public:
 
 	virtual void			GetModelTriangle( unsigned short index, NiPoint3 *&vertex0, NiPoint3 *&vertex1, NiPoint3 *&vertex2 );
 	virtual void			GetWorldTriangle( unsigned short index, NiPoint3 *&vertex0, NiPoint3 *&vertex1, NiPoint3 *&vertex2 );
-	virtual void			GetTriangleIndices( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 ) const;
+	virtual void			GetPickInfo( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 );
 
 	// the model data's normals from its triangles (the out-of-line copy the
 	// linker kept, 0x456F60, comes from a game unit)
@@ -89,6 +92,7 @@ public:
 		TEXTURE_MASK	= 0x08
 	};
 
+protected:
 	// Gamebryo 1.2.2: NiGeometryData::VertexCompare, there on the data and
 	// not virtual: compares two vertices member by member, over the members
 	// the mask selects; the first difference as memcmp reports it, else 0
@@ -97,6 +101,7 @@ public:
 	// function: moves the vertices to the positions the map gives, into
 	// arrays of newVertexCount; a map entry of -1 drops the vertex
 	virtual void			ReallocateVertexArrays( unsigned short newVertexCount, int *map );
+public:
 
 	// the vertex weld; Gamebryo 1.2.2 has these as NiOptimize tool functions
 	// (CollapseVertices, RemoveUnusedVertices, RemoveDegenerateTriangles,
@@ -109,9 +114,11 @@ public:
 	bool					RemoveDegenerateTriangles();
 	void					CollapseVertices( unsigned short **newToOld );
 	void					IndexSort( unsigned short *&index0, unsigned short *&index1, unsigned char mask );
+protected:
 	void					IndexQSort( unsigned short *index, unsigned char mask, int l, int r );
 	int						ChoosePivot( unsigned short *index, unsigned char mask, int l, int r );
 	void					RemoveUnusedVertices( unsigned short **newToOld );
+public:
 
 	// the texture coordinate distance under which CollapseVertices merges
 	// two vertices, and its square (names invented; nothing in retail
@@ -124,8 +131,8 @@ public:
 							NiTriShape();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

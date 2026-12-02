@@ -30,10 +30,10 @@
 #include <math.h>
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00684eb0 _$E69
-// FUNCTION: STBC 0x00684ec0 _$E68
-// FUNCTION: STBC 0x00684ed0 _$E221
-// FUNCTION: STBC 0x00684ee0 _$E220
+// FUNCTION: STBC 0x00684eb0 _$E76
+// FUNCTION: STBC 0x00684ec0 _$E75
+// FUNCTION: STBC 0x00684ed0 _$E133
+// FUNCTION: STBC 0x00684ee0 _$E132
 // FUNCTION: STBC 0x00684ef0 _$E80
 // FUNCTION: STBC 0x00684f00 _$E79
 // FUNCTION: STBC 0x00684f10 _$E84
@@ -42,44 +42,44 @@
 // FUNCTION: STBC 0x00684f40 _$E87
 // FUNCTION: STBC 0x00684f50 _$E92
 // FUNCTION: STBC 0x00684f60 _$E91
-// FUNCTION: STBC 0x00684f70 _$E207
-// FUNCTION: STBC 0x00684f80 _$E206
-// FUNCTION: STBC 0x00684f90 _$E149
-// FUNCTION: STBC 0x00684fa0 _$E148
-// FUNCTION: STBC 0x00684fb0 _$E162
-// FUNCTION: STBC 0x00684fc0 _$E161
-// FUNCTION: STBC 0x00684fd0 _$E212
-// FUNCTION: STBC 0x00684fe0 _$E211
+// FUNCTION: STBC 0x00684f70 _$E109
+// FUNCTION: STBC 0x00684f80 _$E108
+// FUNCTION: STBC 0x00684f90 _$E140
+// FUNCTION: STBC 0x00684fa0 _$E139
+// FUNCTION: STBC 0x00684fb0 _$E153
+// FUNCTION: STBC 0x00684fc0 _$E152
+// FUNCTION: STBC 0x00684fd0 _$E114
+// FUNCTION: STBC 0x00684fe0 _$E113
 // FUNCTION: STBC 0x00684ff0 _$E226
 // FUNCTION: STBC 0x00685000 _$E225
-// FUNCTION: STBC 0x00685010 _$E216
-// FUNCTION: STBC 0x00685020 _$E215
+// FUNCTION: STBC 0x00685010 _$E118
+// FUNCTION: STBC 0x00685020 _$E117
 // FUNCTION: STBC 0x00685030 _$E230
 // FUNCTION: STBC 0x00685040 _$E229
 // FUNCTION: STBC 0x00685050 _$E237
 // FUNCTION: STBC 0x00685060 _$E236
-// FUNCTION: STBC 0x00685070 _$E259
-// FUNCTION: STBC 0x00685080 _$E258
-// FUNCTION: STBC 0x00685090 _$E263
-// FUNCTION: STBC 0x006850a0 _$E262
-// FUNCTION: STBC 0x006850b0 _$E111
-// FUNCTION: STBC 0x006850c0 _$E110
+// FUNCTION: STBC 0x00685070 _$E256
+// FUNCTION: STBC 0x00685080 _$E255
+// FUNCTION: STBC 0x00685090 _$E260
+// FUNCTION: STBC 0x006850a0 _$E259
+// FUNCTION: STBC 0x006850b0 _$E129
+// FUNCTION: STBC 0x006850c0 _$E128
 // FUNCTION: STBC 0x006850d0 _$E245
 // FUNCTION: STBC 0x006850e0 _$E244
-// FUNCTION: STBC 0x006850f0 _$E252
-// FUNCTION: STBC 0x00685100 _$E251
-// FUNCTION: STBC 0x00685110 _$E275
-// FUNCTION: STBC 0x00685120 _$E274
+// FUNCTION: STBC 0x006850f0 _$E249
+// FUNCTION: STBC 0x00685100 _$E248
+// FUNCTION: STBC 0x00685110 _$E272
+// FUNCTION: STBC 0x00685120 _$E271
 // FUNCTION: STBC 0x00685130 _$E279
 // FUNCTION: STBC 0x00685140 _$E278
 // FUNCTION: STBC 0x00685150 _$E319
 // FUNCTION: STBC 0x00685160 _$E318
 // FUNCTION: STBC 0x00685170 _$E325
 // FUNCTION: STBC 0x00685180 _$E324
-// FUNCTION: STBC 0x00685190 _$E267
-// FUNCTION: STBC 0x006851a0 _$E266
-// FUNCTION: STBC 0x006851b0 _$E271
-// FUNCTION: STBC 0x006851c0 _$E270
+// FUNCTION: STBC 0x00685190 _$E264
+// FUNCTION: STBC 0x006851a0 _$E263
+// FUNCTION: STBC 0x006851b0 _$E268
+// FUNCTION: STBC 0x006851c0 _$E267
 // FUNCTION: STBC 0x006851d0 _$E283
 // FUNCTION: STBC 0x006851e0 _$E282
 // FUNCTION: STBC 0x006851f0 _$E287
@@ -96,12 +96,12 @@
 // FUNCTION: STBC 0x006852d0 _$E306
 // FUNCTION: STBC 0x006852e0 _$E311
 // FUNCTION: STBC 0x006852f0 _$E310
-// FUNCTION: STBC 0x00685300 _$E116
-// FUNCTION: STBC 0x00685310 _$E115
+// FUNCTION: STBC 0x00685300 _$E158
+// FUNCTION: STBC 0x00685310 _$E157
 // FUNCTION: STBC 0x00685320 _$E315
 // FUNCTION: STBC 0x00685330 _$E314
-// FUNCTION: STBC 0x00685340 _$E121
-// FUNCTION: STBC 0x00685350 _$E120
+// FUNCTION: STBC 0x00685340 _$E163
+// FUNCTION: STBC 0x00685350 _$E162
 // FUNCTION: STBC 0x00685360 _$E329
 // FUNCTION: STBC 0x00685370 _$E328
 // FUNCTION: STBC 0x00685380 _$E333
@@ -110,42 +110,42 @@
 // FUNCTION: STBC 0x006853b0 _$E336
 // FUNCTION: STBC 0x006853c0 _$E341
 // FUNCTION: STBC 0x006853d0 _$E340
-// FUNCTION: STBC 0x006853e0 _$E126
-// FUNCTION: STBC 0x006853f0 _$E125
+// FUNCTION: STBC 0x006853e0 _$E168
+// FUNCTION: STBC 0x006853f0 _$E167
 // FUNCTION: STBC 0x00685400 _$E345
 // FUNCTION: STBC 0x00685410 _$E344
 // FUNCTION: STBC 0x00685420 _$E349
 // FUNCTION: STBC 0x00685430 _$E348
 // FUNCTION: STBC 0x00685440 _$E353
 // FUNCTION: STBC 0x00685450 _$E352
-// FUNCTION: STBC 0x00685460 _$E132
-// FUNCTION: STBC 0x00685470 _$E131
-// FUNCTION: STBC 0x00685480 _$E137
-// FUNCTION: STBC 0x00685490 _$E136
-// FUNCTION: STBC 0x006854a0 _$E167
-// FUNCTION: STBC 0x006854b0 _$E166
+// FUNCTION: STBC 0x00685460 _$E174
+// FUNCTION: STBC 0x00685470 _$E173
+// FUNCTION: STBC 0x00685480 _$E179
+// FUNCTION: STBC 0x00685490 _$E178
+// FUNCTION: STBC 0x006854a0 _$E189
+// FUNCTION: STBC 0x006854b0 _$E188
 // FUNCTION: STBC 0x006854c0 _$E357
 // FUNCTION: STBC 0x006854d0 _$E356
-// FUNCTION: STBC 0x006854e0 _$E172
-// FUNCTION: STBC 0x006854f0 _$E171
+// FUNCTION: STBC 0x006854e0 _$E194
+// FUNCTION: STBC 0x006854f0 _$E193
 // FUNCTION: STBC 0x00685500 _$E361
 // FUNCTION: STBC 0x00685510 _$E360
 // FUNCTION: STBC 0x00685520 _$E365
 // FUNCTION: STBC 0x00685530 _$E364
-// FUNCTION: STBC 0x00685540 _$E177
-// FUNCTION: STBC 0x00685550 _$E176
+// FUNCTION: STBC 0x00685540 _$E199
+// FUNCTION: STBC 0x00685550 _$E198
 // FUNCTION: STBC 0x00685560 _$E369
 // FUNCTION: STBC 0x00685570 _$E368
-// FUNCTION: STBC 0x00685580 _$E142
-// FUNCTION: STBC 0x00685590 _$E141
+// FUNCTION: STBC 0x00685580 _$E184
+// FUNCTION: STBC 0x00685590 _$E183
 // FUNCTION: STBC 0x006855a0 _$E373
 // FUNCTION: STBC 0x006855b0 _$E372
 // FUNCTION: STBC 0x006855c0 _$E377
 // FUNCTION: STBC 0x006855d0 _$E376
-// FUNCTION: STBC 0x006855e0 _$E182
-// FUNCTION: STBC 0x006855f0 _$E181
-// FUNCTION: STBC 0x00685600 _$E187
-// FUNCTION: STBC 0x00685610 _$E186
+// FUNCTION: STBC 0x006855e0 _$E204
+// FUNCTION: STBC 0x006855f0 _$E203
+// FUNCTION: STBC 0x00685600 _$E209
+// FUNCTION: STBC 0x00685610 _$E208
 // FUNCTION: STBC 0x00685620 _$E381
 // FUNCTION: STBC 0x00685630 _$E380
 // FUNCTION: STBC 0x00685640 _$E385
@@ -162,14 +162,14 @@
 // FUNCTION: STBC 0x006856f0 _$E404
 // FUNCTION: STBC 0x00685700 _$E409
 // FUNCTION: STBC 0x00685710 _$E408
-// FUNCTION: STBC 0x00685720 _$E192
-// FUNCTION: STBC 0x00685730 _$E191
+// FUNCTION: STBC 0x00685720 _$E124
+// FUNCTION: STBC 0x00685730 _$E123
 // FUNCTION: STBC 0x00685740 _$E413
 // FUNCTION: STBC 0x00685750 _$E412
-// FUNCTION: STBC 0x00685760 _$E197
-// FUNCTION: STBC 0x00685770 _$E196
-// FUNCTION: STBC 0x00685780 _$E202
-// FUNCTION: STBC 0x00685790 _$E201
+// FUNCTION: STBC 0x00685760 _$E214
+// FUNCTION: STBC 0x00685770 _$E213
+// FUNCTION: STBC 0x00685780 _$E219
+// FUNCTION: STBC 0x00685790 _$E218
 // FUNCTION: STBC 0x006857a0 _$E417
 // FUNCTION: STBC 0x006857b0 _$E416
 // FUNCTION: STBC 0x006857c0 _$E422
@@ -201,7 +201,7 @@ The property as a PhaserProperty; NULL when it is none.
 */
 // FUNCTION: STBC 0x00685800 ?Cast@PhaserProperty@@SAPAV1@PAVTGModelProperty@@@Z
 PhaserProperty *PhaserProperty::Cast( TGModelProperty *property ) {
-	if ( property != NULL && property->IsTypeOf( PHASERPROPERTY_TYPE ) ) {
+	if ( property != NULL && property->IsTypeOf( CT_PHASER_PROPERTY ) ) {
 		return (PhaserProperty *)property;
 	}
 	return NULL;
@@ -270,13 +270,13 @@ name without its spaces, then the lines of WriteInit.
 */
 // FUNCTION: STBC 0x00685bb0
 void PhaserProperty::WriteScript( TGStream *stream ) {
-	char *propertyName = name.Unknown6F56F0();
+	char *propertyName = name.GetCString();
 	TGString variable( propertyName );
 	int space;
 	while ( ( space = variable.FindC( " " ) ) != -1 ) {
-		variable.Unknown6F55C0( space, 1 );
+		variable.Remove( space, 1 );
 	}
-	char *variableName = variable.Unknown6F56F0();
+	char *variableName = variable.GetCString();
 
 	stream->WriteCLine( variableName );
 	stream->WriteCLine( " = App.PhaserProperty_Create(" );
@@ -402,14 +402,14 @@ void PhaserProperty::WriteInit( TGStream *stream, char *variableName ) {
 
 /*
 ================
-PhaserProperty::VirtualSlot15
+PhaserProperty::ShowDisplayModel
 
 Shows the bank's display model under the viewer's root node, building it the
 first time, or hides it.
 ================
 */
 // FUNCTION: STBC 0x00686360
-void PhaserProperty::VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent ) {
+void PhaserProperty::ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent ) {
 	if ( !show ) {
 		if ( debugNode != NULL ) {
 			debugNode->SetAppCulled( true );
@@ -418,7 +418,7 @@ void PhaserProperty::VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNo
 	}
 	if ( debugNode == NULL ) {
 		debugNode = new NiNode;
-		debugNode->AddExtraData( new DisplayModelExtraData );
+		debugNode->PrependExtraData( new DisplayModelExtraData );
 		viewer->GetRootNode()->AttachChild( debugNode, false );
 	}
 	debugNode->SetAppCulled( false );
@@ -428,7 +428,7 @@ void PhaserProperty::VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNo
 		viewer->GetRootNode()->AttachChild( debugNode, false );
 		debugNode->DecRefCount();
 	}
-	Unknown6866F0( viewer->GetRootNode() );
+	UpdateDisplayModel( viewer->GetRootNode() );
 }
 
 /*
@@ -475,17 +475,17 @@ bool PhaserProperty::Copy( TGModelProperty *property ) {
 
 /*
 ================
-PhaserProperty::Unknown6866F0
+PhaserProperty::UpdateDisplayModel
 
 Builds the display model the first time, an unlit, opaque set of three
-pieces: one from Unknown686960 for the radius and two sized to a third of
-the root node's bound (Unknown686F00, Unknown687730); later calls update
+pieces: one from CreateAxisLines for the radius and two sized to a third of
+the root node's bound (CreateArcLines, CreateSectionLines); later calls update
 them. Recomputes the right axis first.
 ================
 */
 // FUNCTION: STBC 0x006866f0
 // PARKED: retail passes the radius to the piece builders through the FPU, this build with integer moves (the open subsystem-group FPU-copy wall)
-void PhaserProperty::Unknown6866F0( NiNode *root ) {
+void PhaserProperty::UpdateDisplayModel( NiNode *root ) {
 	float size = root->GetWorldBound().GetRadius() * 0.33f;
 	orientationRight = orientationForward.Cross( orientationUp );
 	if ( debugNode->GetChildCount() == 0 ) {
@@ -498,22 +498,22 @@ void PhaserProperty::Unknown6866F0( NiNode *root ) {
 		alpha->SetAlphaBlending( false );
 		debugNode->AttachProperty( alpha );
 
-		debugNode->AttachChild( Unknown686960( GetRadius() ), false );
-		debugNode->AttachChild( Unknown686F00( size ), false );
-		debugNode->AttachChild( Unknown687730( size ), false );
+		debugNode->AttachChild( CreateAxisLines( GetRadius() ), false );
+		debugNode->AttachChild( CreateArcLines( size ), false );
+		debugNode->AttachChild( CreateSectionLines( size ), false );
 		debugNode->Update( 0.0f );
 		debugNode->UpdateProperties();
 	} else {
-		Unknown686C80( GetRadius() );
-		Unknown687350( size );
-		Unknown687A60( size );
+		UpdateAxisLines( GetRadius() );
+		UpdateArcLines( size );
+		UpdateSectionLines( size );
 		debugNode->Update( 0.0f );
 	}
 }
 
 /*
 ================
-PhaserProperty::Unknown686960
+PhaserProperty::CreateAxisLines
 
 The display geometry: three lines from the position along the forward, up and
 right axes, in red, green and blue. The forward axis is as long as the length,
@@ -524,7 +524,7 @@ the up axis as the radius and the right axis as the width.
 // RULE-EXCEPTION: R35, the flag loop and the radius clamp are written without braces: each braced statement adds
 // two tuples of inline cost, and with any of the four the budget (2 * own cost) leaves enough to expand the blue
 // colour's NiColorA constructor, which retail calls (0x46C280); c2trace: own cost 629 flips it, 631 doesn't
-NiAVObject *PhaserProperty::Unknown686960( float radius ) {
+NiAVObject *PhaserProperty::CreateAxisLines( float radius ) {
 	NiPoint3 *vertices = new NiPoint3[6];
 	NiPoint3 upAxis = radius * orientationUp;
 	NiPoint3 rightAxis = width * orientationRight;
@@ -563,14 +563,13 @@ NiAVObject *PhaserProperty::Unknown686960( float radius ) {
 
 /*
 ================
-PhaserProperty::Unknown686C80
+PhaserProperty::UpdateAxisLines
 
-Moves the three lines of Unknown686960 to the properties' present values.
+Moves the three lines of CreateAxisLines to the properties' present values.
 ================
 */
 // FUNCTION: STBC 0x00686c80
-// PARKED: PCH boundary: exact only with TGPointerMap.h, then NiMain.h, inside the precompiled block (/YX); the game units build without a precompiled header (accepted loss, user's ruling 2026-11-20; docs/c2-backend.md, "A/B over the tree")
-void PhaserProperty::Unknown686C80( float radius ) {
+void PhaserProperty::UpdateAxisLines( float radius ) {
 	NiPointer<NiLines> lines = (NiLines *)debugNode->GetAt( 0 );
 	if ( lines == NULL ) {
 		return;
@@ -597,15 +596,15 @@ void PhaserProperty::Unknown686C80( float radius ) {
 
 /*
 ================
-PhaserProperty::Unknown686F00
+PhaserProperty::CreateArcLines
 
 The display geometry of the firing arc: lines from the position to the four
 corners of the arc, a size away along the forward axis, and the corners joined.
 ================
 */
 // FUNCTION: STBC 0x00686f00
-// PARKED: register: the inlined memset of flags 8-11 takes its address into edx (lea) before the dword store where retail stores through [edi+8] (same wall as PulseWeaponProperty::Unknown68D040, TractorBeamProperty::Unknown697BC0)
-NiAVObject *PhaserProperty::Unknown686F00( float size ) {
+// PARKED: register: the inlined memset of flags 8-11 takes its address into edx (lea) before the dword store where retail stores through [edi+8] (same wall as PulseWeaponProperty::CreateArcLines, TractorBeamProperty::CreateArcLines)
+NiAVObject *PhaserProperty::CreateArcLines( float size ) {
 	NiPoint3 origin = position;
 	NiMatrix3 widthMin;
 	NiMatrix3 widthMax;
@@ -662,16 +661,16 @@ NiAVObject *PhaserProperty::Unknown686F00( float size ) {
 
 /*
 ================
-PhaserProperty::Unknown687350
+PhaserProperty::UpdateArcLines
 
-Moves the lines of Unknown686F00 to the properties' present values.
+Moves the lines of CreateArcLines to the properties' present values.
 ================
 */
 // FUNCTION: STBC 0x00687350
 // RULE-EXCEPTION: R35, the early return is written without braces: a braced body adds two tuples of inline cost,
 // and with them the budget (2 * own cost) leaves enough to expand IncRevisionID, which retail calls (0x4D9050);
 // c2trace: own cost 589 keeps it out of line (budget 38 < 41)
-void PhaserProperty::Unknown687350( float size ) {
+void PhaserProperty::UpdateArcLines( float size ) {
 	NiPointer<NiLines> lines = (NiLines *)debugNode->GetAt( 1 );
 	if ( !lines )
 		return;
@@ -711,7 +710,7 @@ void PhaserProperty::Unknown687350( float size ) {
 
 /*
 ================
-PhaserProperty::Unknown687730
+PhaserProperty::CreateSectionLines
 
 The display geometry of the beam's section: an ellipse around the position,
 one degree of arc per two points, with the width along the right axis and the
@@ -719,8 +718,7 @@ length along the forward axis.
 ================
 */
 // FUNCTION: STBC 0x00687730
-// PARKED: PCH boundary: exact with /YX (the call set closes with the GetWidth/GetLength reads and NiSinCos: free sites that drop the up axis's share to 46 and keep the right axis's at 47); without the precompiled header the NiColorA array's EH state and a 12-byte frame slot differ (accepted loss, user's ruling 2026-11-20)
-NiAVObject *PhaserProperty::Unknown687730( float size ) {
+NiAVObject *PhaserProperty::CreateSectionLines( float size ) {
 	NiPoint3 *vertices = new NiPoint3[180];
 	// BUG: redundant: the up axis is built and never used
 	NiPoint3 upAxis = size * orientationUp;
@@ -760,14 +758,13 @@ NiAVObject *PhaserProperty::Unknown687730( float size ) {
 
 /*
 ================
-PhaserProperty::Unknown687A60
+PhaserProperty::UpdateSectionLines
 
-Moves the points of Unknown687730 to the properties' present values.
+Moves the points of CreateSectionLines to the properties' present values.
 ================
 */
 // FUNCTION: STBC 0x00687a60
-// PARKED: PCH boundary: exact only with TGPointerMap.h, then NiMain.h, inside the precompiled block (/YX); the game units build without a precompiled header (accepted loss, user's ruling 2026-11-20; docs/c2-backend.md, "A/B over the tree")
-void PhaserProperty::Unknown687A60( float size ) {
+void PhaserProperty::UpdateSectionLines( float size ) {
 	NiPointer<NiLines> lines = (NiLines *)debugNode->GetAt( 2 );
 	if ( lines == NULL ) {
 		return;
@@ -798,18 +795,18 @@ void PhaserProperty::Unknown687A60( float size ) {
 
 /*
 ================
-PhaserProperty::WriteToStream
+PhaserProperty::Serialize
 
 The display model is saved as its address. The record ends with the marker
-45, which ReadFromStream reads back and drops.
+45, which UnSerialize reads back and drops.
 ================
 */
 // FUNCTION: STBC 0x00687d40
-bool PhaserProperty::WriteToStream( TGStream *stream ) {
-	if ( !EnergyWeaponProperty::WriteToStream( stream ) ) {
+bool PhaserProperty::Serialize( TGStream *stream ) {
+	if ( !EnergyWeaponProperty::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot17( (long)debugNode );
+	stream->WritePointer( (long)debugNode );
 	stream->WriteFloat( arcWidthAngleMin );
 	stream->WriteFloat( arcWidthAngleMax );
 	stream->WriteFloat( arcHeightAngleMin );
@@ -854,22 +851,22 @@ bool PhaserProperty::WriteToStream( TGStream *stream ) {
 	stream->WriteFloat( lengthTextureTilePerUnit );
 	stream->WriteFloat( perimeterTile );
 	stream->WriteFloat( textureSpeed );
-	stream->VirtualSlot11( textureName );
+	stream->WriteAllocatedString( textureName );
 	stream->WriteInt( PHASERPROPERTY_STREAM_END );
 	return true;
 }
 
 /*
 ================
-PhaserProperty::ReadFromStream
+PhaserProperty::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00687ff0
-bool PhaserProperty::ReadFromStream( TGStream *stream ) {
-	if ( !EnergyWeaponProperty::ReadFromStream( stream ) ) {
+bool PhaserProperty::UnSerialize( TGStream *stream ) {
+	if ( !EnergyWeaponProperty::UnSerialize( stream ) ) {
 		return false;
 	}
-	debugNode = (NiNode *)stream->VirtualSlot16();
+	debugNode = (NiNode *)stream->ReadPointer();
 	arcWidthAngleMin = stream->ReadFloat();
 	arcWidthAngleMax = stream->ReadFloat();
 	arcHeightAngleMin = stream->ReadFloat();
@@ -914,7 +911,7 @@ bool PhaserProperty::ReadFromStream( TGStream *stream ) {
 	lengthTextureTilePerUnit = stream->ReadFloat();
 	perimeterTile = stream->ReadFloat();
 	textureSpeed = stream->ReadFloat();
-	textureName = stream->VirtualSlot10( -1 );
+	textureName = stream->ReadAllocatedString( -1 );
 	// The end marker; its value is not checked.
 	stream->ReadInt();
 	return true;

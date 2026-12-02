@@ -255,7 +255,7 @@ def asm_rows(rows):
     """The ORIGINAL-ASM routines, IMPORT-THUNK stubs and LIBRARY-DATA blocks not annotated in `rows`, as rows: they
     bound gaps."""
     annotated = {int(r["addr"], 16) for r in rows}
-    return [{"addr": "0x%X" % a, "name": n, "size": size, "asm": True, "status": "MATCH"}
+    return [{"addr": "0x%X" % a, "name": n, "size": size, "apart": True, "status": "MATCH"}
             for a, (_, n, size) in apart(annotated=annotated).items()]
 
 
@@ -277,7 +277,8 @@ def cmd_gaps(limit, rows):
     gaps, tails, asm, _ = unwritten_gaps(rows)
     owner = {}
     for r in sorted(rows + asm, key=lambda r: int(r["addr"], 16)):
-        c = None if r.get("asm") else class_of_row(r)
+        # a ledger row has no source, so no class; an annotated ORIGINAL-ASM function (the report's "asm") has one
+        c = None if r.get("apart") else class_of_row(r)
         if c:
             last_cls = c
         owner[r["addr"]] = last_cls
@@ -587,7 +588,9 @@ def header_lines(addr, table=None):
 
 
 def is_open_row(row):
-    return row is not None and status_of(row) in ("draft", "diff", "parked", "pending")
+    """Open with a body to compare: cards.comparable, the tools' one definition (status_of names its phase)."""
+    import cards
+    return cards.comparable(row)
 
 
 UNTRIED_SINCE = "2026-11-05"

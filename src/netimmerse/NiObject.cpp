@@ -18,7 +18,7 @@
 // FUNCTION: STBC 0x007d8d00 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007d8430 _$E30
+// FUNCTION: STBC 0x007d84b0 _$E37
 
 // DATA: STBC 0x9A1468 ?rtti@NiObject@@2VNiRTTI@@B
 const NiRTTI NiObject::rtti( "NiObject", 0 );
@@ -32,41 +32,41 @@ char NiObject::defaultAppendCharacter = '$';
 
 /*
 ================
-NiObject::SetDefaultCopyType
+NiObject::SetCopyType
 ================
 */
 // FUNCTION: STBC 0x7D8500
-void NiObject::SetDefaultCopyType( CopyType copyType ) {
+void NiObject::SetCopyType( CopyType copyType ) {
 	defaultCopyType = copyType;
 }
 
 /*
 ================
-NiObject::GetDefaultCopyType
+NiObject::GetCopyType
 ================
 */
 // FUNCTION: STBC 0x7D8510
-NiObject::CopyType NiObject::GetDefaultCopyType() {
+NiObject::CopyType NiObject::GetCopyType() {
 	return defaultCopyType;
 }
 
 /*
 ================
-NiObject::SetDefaultAppendCharacter
+NiObject::SetAppendCharacter
 ================
 */
 // FUNCTION: STBC 0x7D8520
-void NiObject::SetDefaultAppendCharacter( char appendCharacter ) {
+void NiObject::SetAppendCharacter( char appendCharacter ) {
 	defaultAppendCharacter = appendCharacter;
 }
 
 /*
 ================
-NiObject::GetDefaultAppendCharacter
+NiObject::GetAppendCharacter
 ================
 */
 // FUNCTION: STBC 0x7D8530
-char NiObject::GetDefaultAppendCharacter() {
+char NiObject::GetAppendCharacter() {
 	return defaultAppendCharacter;
 }
 
@@ -81,7 +81,7 @@ Returns a copy of the object (of the whole subtree for scene graph nodes).
 NiObject *NiObject::Clone() {
 	NiObject *clone = CreateClone();
 	ProcessClone( clone );
-	VirtualSlot03();
+	CleanupClone();
 	return clone;
 }
 
@@ -111,10 +111,10 @@ NiPointer<NiObject> NiObject::CreateDeepCopy() {
 
 /*
 ================
-NiObject::Register
+NiObject::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7D8650 ?Register@NiObject@@SAHXZ
+// FUNCTION: STBC 0x7D8650 ?RegisterLoader@NiObject@@SAHXZ
 NiImplementRegister( NiObject )
 
 /*
@@ -140,13 +140,13 @@ NiObject::~NiObject() {
 
 /*
 ================
-NiObject::CreateObject
+NiObject::CreateFromStream
 
 NiObject is abstract: nothing to create.
 ================
 */
 // FUNCTION: STBC 0x7D8810
-void NiObject::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiObject::CreateFromStream( NiStream &stream, NiObject *&object ) {
 }
 
 /*
@@ -162,9 +162,9 @@ the object's load record.
 void NiObject::LoadBinary( NiStream &stream ) {
 	unsigned int linkID;
 	NiStreamLoadBinary( stream, linkID );
-	stream.InsertObject( linkID, this );
+	stream.InsertHashObject( linkID, this );
 	stream.AddLinkedObject( (NiObject *)linkID );
-	NiLoadRecord *record = stream.GetLoadRecord();
+	NiStream::LinkRecord *record = stream.GetLoadRecord();
 	record->linkID = linkID;
 }
 
@@ -189,7 +189,7 @@ is already there, so that shared objects are saved once.
 */
 // FUNCTION: STBC 0x7D8940
 bool NiObject::RegisterStreamables( NiStream &stream ) {
-	if ( !stream.InsertObject( (unsigned int)this, this ) ) {
+	if ( !stream.InsertHashObject( (unsigned int)this, this ) ) {
 		return false;
 	}
 	stream.AddLinkedObject( this );

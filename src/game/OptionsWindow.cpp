@@ -17,7 +17,7 @@
 #include "OptionsWindow.h"
 #include "Game.h"
 #include "ModalDialogWindow.h"
-#include "NiMessageLoop.h"
+#include "NiEventHandler.h"
 #include "PyEmbed.h"
 #include "TGConfigMapping.h"
 #include "TGEventManager.h"
@@ -134,7 +134,7 @@ void OptionsWindow::QuitHandler( TGIntEvent *event ) {
 		}
 	}
 	if ( g_kEventManager.GetNumQueuedEvents() == 0 ) {
-		NiApplication::application->GetMessageLoop()->Quit();
+		NiApplication::application->QuitApplication();
 	} else {
 		g_kEventManager.AddEvent( event );
 	}
@@ -186,7 +186,7 @@ the window and brings it to the front.
 */
 // FUNCTION: STBC 0x0050F180
 void OptionsWindow::SetVisible( bool layout ) {
-	g_kEventManager.Unknown6DA2C0();
+	g_kEventManager.ProcessEvents();
 
 	PyObject *self = VirtualSlot08();
 	int status = PyEmbed::CallFunction( "MainMenu.mainmenu", "SetVisible", "", NULL, "(Oi)", self, layout );

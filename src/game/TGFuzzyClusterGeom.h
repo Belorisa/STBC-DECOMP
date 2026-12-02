@@ -48,7 +48,7 @@ public:
 	virtual					~TGFuzzyClusterGeom();
 
 	// sets the vertices' fuzziness for the camera before the base's pass
-	virtual void			VirtualSlot35( NiCamera *camera );
+	virtual void			OnPreDisplay( NiCamera *camera );
 
 							TGFuzzyClusterGeom( NiTriShape *shape );
 
@@ -71,7 +71,7 @@ public:
 	// FUNCTION: STBC 0x00598080 ?GetRTTI@TGFuzzyClusterInnerGeom@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
-	virtual void			VirtualSlot35( NiCamera *camera );
+	virtual void			OnPreDisplay( NiCamera *camera );
 
 							TGFuzzyClusterInnerGeom( NiTriShapeData *data, NiNode *clusters_ ) : NiTriShape( data ), clusters( clusters_ ) {}
 
@@ -80,7 +80,7 @@ public:
 	static const NiRTTI		rtti;
 
 protected:
-	NiPointer<NiNode>		clusters;			// 0xE4 the nebula's object: the node of its spheres (VirtualSlot35 reads its children; MetaNebula::CreateExterior stores it through NiPointer<NiNode>'s constructor, 0x46C560)
+	NiPointer<NiNode>		clusters;			// 0xE4 the nebula's object: the node of its spheres (OnPreDisplay reads its children; MetaNebula::CreateExterior stores it through NiPointer<NiNode>'s constructor, 0x46C560)
 };
 
 #endif /* !__TGFUZZYCLUSTERGEOM_H__ */

@@ -40,7 +40,7 @@ class SubsystemProperty;
 class TGObject;
 
 // GetObjType's value for a ShipSubsystem.
-#define SHIPSUBSYSTEM_TYPE		0x801B
+#define CT_SHIP_SUBSYSTEM		0x801B
 
 // Event types, as the SWIG constants of the App module give them.
 #define ET_SUBSYSTEM_DAMAGED				0x80006B
@@ -66,8 +66,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -84,16 +84,25 @@ public:
 	virtual void	SetParentSubsystem( ShipSubsystem *parent );
 	virtual void	SetProperty( SubsystemProperty *property_ );
 	virtual void	Update( float deltaTime );
-	virtual void	VirtualSlot26( TGStream *stream );
-	virtual void	VirtualSlot27( TGStream *stream );
-	virtual void	VirtualSlot28( TGStream *stream, bool );
-	virtual void	VirtualSlot29( TGStream *stream, float time );
+	// The subsystem's state on the network, its children's after it (names
+	// invented): ShipClass::WriteNetState and ReadNetState send the full
+	// state through slots 26 and 27; CreateUpdateMessage and
+	// ReadUpdateMessage a few subsystems per message through 28 and 29,
+	// which skip the power setting when the message goes to the ship's own
+	// player and take a state only when it is newer than lastStateTime.
+	virtual void	WriteNetState( TGStream *stream );
+	virtual void	ReadNetState( TGStream *stream );
+	virtual void	WriteUpdateState( TGStream *stream, bool playersShip );
+	virtual void	ReadUpdateState( TGStream *stream, float time );
 
 	static ShipSubsystem *	Create( void ) { return new ShipSubsystem; }
 
 	// Adds the time and, once UPDATE_INTERVAL has accumulated, updates the
-	// subsystem for the whole intervals in it (invented name).
-	void			TimeSlicedUpdate( float deltaTime );
+	// subsystem for the whole intervals in it (invented name). The time is a
+	// double: both inlined sites (WeaponSystem::Update, ShipClass::UpdateSubsystems)
+	// add a converted addend, loading the member before it (fld member; fadd
+	// time), where a float addend is loaded first.
+	void			TimeSlicedUpdate( double deltaTime );
 
 	SubsystemProperty *	GetProperty( void ) { return property; }
 	ShipClass *		GetParentShip( void ) { return parentShip; }
@@ -158,9 +167,12 @@ protected:
 	int				numChildSubsystems;		// 0x1C
 	ShipSubsystem **	childSubsystems;	// 0x20 (invented name)
 	ShipSubsystem *	parentSubsystem;		// 0x24 the subsystem this one is a child of
-	unsigned short	unknown28;				// 0x28 0xFFFF at first
-	unsigned short	unknown2A;				// 0x2A 0xFFFF at first
-	unsigned short	unknown2C;				// 0x2C 0xFFFF at first
+	// The cell of the ship's damage volume the damage point lies in, 0xFFFF
+	// at first (ShipClass::RecordDamageCells sets it, FindBrokenSubsystems
+	// tests it; names invented).
+	unsigned short	damageCellX;			// 0x28
+	unsigned short	damageCellY;			// 0x2A
+	unsigned short	damageCellZ;			// 0x2C
 	float			condition;				// 0x30
 	float			conditionPercentage;	// 0x34 condition / max condition
 	float			combinedConditionPercentage;	// 0x38 with the children's
@@ -168,7 +180,7 @@ protected:
 	ShipClass *		parentShip;				// 0x40 the events' destination
 	bool			invincible;				// 0x44
 	bool			disabled;				// 0x45 as the last update found it (invented name)
-	float			unknown48;				// 0x48 time since the last Update, random in [0, UPDATE_INTERVAL) at first
+	float			timeSinceUpdate;		// 0x48 time since the last Update, random in [0, UPDATE_INTERVAL) at first (name invented)
 	FloatRangeWatcher	conditionWatcher;			// 0x4C watches conditionPercentage
 	FloatRangeWatcher	combinedPercentageWatcher;	// 0x58 watches combinedConditionPercentage
 	int				disabledCheck;			// 0x64 range check IDs, RID_INVALID without one (invented names)
@@ -177,12 +189,12 @@ protected:
 	int				rebuiltCheck;			// 0x70
 	int				completelyDestroyedCheck;	// 0x74
 	NiPoint3		damagePoint;			// 0x78 NiPoint3::ZERO at first (the SWIG wrapper ShipSubsystem_GetDamagePoint copies it)
-	float			unknown84;				// 0x84 the time of the newest state that VirtualSlot29 (and PoweredSubsystem's slot 33) took
+	float			lastStateTime;			// 0x84 the time of the newest state that ReadUpdateState (and PoweredSubsystem's slot 33) took (name invented)
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 
 	// The ship steps the warp engines, the cloak and the other subsystems
-	// itself (ShipClass::Unknown5B0900 reads and writes unknown48).
+	// itself (ShipClass::UpdateSubsystems reads and writes timeSinceUpdate).
 	friend class	ShipClass;
 
 public:
@@ -201,7 +213,7 @@ ShipSubsystem::IsTypeOf
 */
 // FUNCTION: STBC 0x0056bae0
 inline bool ShipSubsystem::IsTypeOf( int type ) {
-	if ( type == SHIPSUBSYSTEM_TYPE ) {
+	if ( type == CT_SHIP_SUBSYSTEM ) {
 		return true;
 	}
 	return TGEventHandlerObject::IsTypeOf( type );
@@ -224,13 +236,13 @@ inline void ShipSubsystem::SetParentSubsystem( ShipSubsystem *parent ) {
 ShipSubsystem::TimeSlicedUpdate
 ================
 */
-inline void ShipSubsystem::TimeSlicedUpdate( float deltaTime ) {
-	unknown48 += deltaTime;
-	float elapsed = unknown48;
+inline void ShipSubsystem::TimeSlicedUpdate( double deltaTime ) {
+	timeSinceUpdate += deltaTime;
+	float elapsed = timeSinceUpdate;
 	if ( elapsed > UPDATE_INTERVAL ) {
 		float remainder = (float)fmod( elapsed, UPDATE_INTERVAL );
 		Update( elapsed - remainder );
-		unknown48 = remainder;
+		timeSinceUpdate = remainder;
 	}
 }
 

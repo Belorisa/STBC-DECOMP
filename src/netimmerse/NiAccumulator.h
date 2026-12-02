@@ -14,7 +14,7 @@
 	already set, and says whether it did; slot 13 (0x7D8F00) clears it.
 	NiCamera::Click (0x7E7FA0) calls slots 12 and 13 around the drawing and
 	keeps the sorter in the renderer. Slot 14 takes a geometry object
-	(NiClusterAccumulator's, 0x7EB710, hands it to the camera's 0x7E8B10). The CreateObject is empty (the class
+	(NiClusterAccumulator's, 0x7EB710, hands it to the camera's 0x7E8B10). The CreateFromStream is empty (the class
 	is abstract) and CreateClone returns NULL. Names follow the Gamebryo
 	lineage (m_pkCamera, StartAccumulating, FinishAccumulating).
 
@@ -46,6 +46,7 @@ public:
 	virtual void			SaveBinary( NiStream &stream );
 	virtual bool			IsEqual( NiObject *object );
 
+	// FUNCTION: STBC 0x004e1440 ??1NiAccumulator@@UAE@XZ @game/Glow
 	virtual					~NiAccumulator() {}
 
 	// the accumulation for one camera
@@ -59,8 +60,8 @@ public:
 							NiAccumulator();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

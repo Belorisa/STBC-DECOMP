@@ -32,7 +32,7 @@ public:
 	void			SetGrowBy( unsigned int growBy_ ) { growBy = growBy_; }
 	// FUNCTION: STBC 0x803310 ?GetAt@?$NiTArray@PAVMap@NiMultiTextureProperty@@@@QBEPAVMap@NiMultiTextureProperty@@I@Z @netimmerse/NiMultiTextureProperty
 	// FUNCTION: STBC 0x7A4DC0 ?GetAt@?$NiTArray@V?$NiPointer@VNiKeyframeController@@@@@@QBE?AV?$NiPointer@VNiKeyframeController@@@@I@Z
-	// FUNCTION: STBC 0x5961C0 ?GetAt@?$NiTArray@V?$NiPointer@VOBBModel@@@@@@QBE?AV?$NiPointer@VOBBModel@@@@I@Z @game/ShipClass
+	// FUNCTION: STBC 0x5961C0 ?GetAt@?$NiTArray@V?$NiPointer@VOBBForest@@@@@@QBE?AV?$NiPointer@VOBBForest@@@@I@Z @game/ShipClass
 	// FUNCTION: STBC 0x416F50 ?GetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBE?AV?$NiPointer@VNiAVObject@@@@I@Z @game/CharacterClass
 	// FUNCTION: STBC 0x4D7290 ?GetAt@?$NiTArray@V?$NiPointer@VNiTextureProperty@@@@@@QBE?AV?$NiPointer@VNiTextureProperty@@@@I@Z @game/ViewScreenNode
 	// FUNCTION: STBC 0x4B20F0 ?GetAt@?$NiTArray@V?$NiPointer@VMetaVolume@@@@@@QBE?AV?$NiPointer@VMetaVolume@@@@I@Z @game/VisibleDamage
@@ -104,7 +104,7 @@ NiTArray::~NiTArray
 // FUNCTION: STBC 0x4546A0 ??_G?$NiTArray@V?$NiPointer@VNiImage@@@@@@UAEPAXI@Z @game/LODModel
 // FUNCTION: STBC 0x6FDAC0 ??_G?$NiTArray@PAUTGPhonemeSequenceEntry@@@@UAEPAXI@Z @game/TGActionModule
 // FUNCTION: STBC 0x794490 ??_G?$NiTArray@PAVNiImage@@@@UAEPAXI@Z @netimmerse/NiFlipController
-// FUNCTION: STBC 0x7C4910 ??1?$NiTArray@PAVNiD3DFrameBuffer@@@@UAE@XZ
+// FUNCTION: STBC 0x7C4910 ??1?$NiTArray@PAVDDFramebuffer@@@@UAE@XZ
 // FUNCTION: STBC 0x48AF10 ??1?$NiTArray@PAJ@@UAE@XZ @game/OptimizedSelectTarget
 // FUNCTION: STBC 0x812130 ??1?$NiTArray@PAVRecord@NiPick@@@@UAE@XZ @netimmerse/NiPick
 // FUNCTION: STBC 0x812190 ??_G?$NiTArray@PAVRecord@NiPick@@@@UAEPAXI@Z @netimmerse/NiPick
@@ -113,12 +113,12 @@ NiTArray::~NiTArray
 // FUNCTION: STBC 0x46FCB0 ??_G?$NiTArray@PAVTimeSliceProcess@@@@UAEPAXI@Z @game/TimeSliceProcess
 // FUNCTION: STBC 0x5376F0 ??1?$NiTArray@PAVShipSubsystem@@@@UAE@XZ @game/STSubsystemMenu
 // FUNCTION: STBC 0x537710 ??_G?$NiTArray@PAVShipSubsystem@@@@UAEPAXI@Z @game/STSubsystemMenu
-// FUNCTION: STBC 0x4B3490 ??1?$NiTArray@PAUDamageVertexBlock@@@@UAE@XZ @game/DamageMesh
-// FUNCTION: STBC 0x4B0F50 ??1?$NiTArray@PAUOBBTriangleList@@@@UAE@XZ @game/Voxelizer
-// FUNCTION: STBC 0x4B0F70 ??_G?$NiTArray@PAUOBBTriangleList@@@@UAEPAXI@Z @game/Voxelizer
+// FUNCTION: STBC 0x4B3490 ??1?$NiTArray@PAVVertPool@@@@UAE@XZ @game/DamageMesh
+// FUNCTION: STBC 0x4B0F50 ??1?$NiTArray@PAUTriCollection@@@@UAE@XZ @game/Voxelizer
+// FUNCTION: STBC 0x4B0F70 ??_G?$NiTArray@PAUTriCollection@@@@UAEPAXI@Z @game/Voxelizer
 // FUNCTION: STBC 0x41BA90 ??_G?$NiTArray@PAUAsteroidTileEntry@@@@UAEPAXI@Z @game/AsteroidField
 // FUNCTION: STBC 0x41BAC0 ??_G?$NiTArray@PAUAsteroidTileSlot@@@@UAEPAXI@Z @game/AsteroidField
-// FUNCTION: STBC 0x4B34B0 ??_G?$NiTArray@PAUDamageVertexBlock@@@@UAEPAXI@Z @game/DamageMesh
+// FUNCTION: STBC 0x4B34B0 ??_G?$NiTArray@PAVVertPool@@@@UAEPAXI@Z @game/DamageMesh
 // FUNCTION: STBC 0x4B34E0 ??_G?$NiTArray@PAG@@UAEPAXI@Z @game/DamageMesh
 // FUNCTION: STBC 0x7EAE50 ??1?$NiTArray@V?$NiPointer@VNiScreenPolygon@@@@@@UAE@XZ
 // FUNCTION: STBC 0x7EAF10 ??1?$NiTArray@PAVNiPlane@@@@UAE@XZ
@@ -126,7 +126,7 @@ NiTArray::~NiTArray
 // FUNCTION: STBC 0x4732B0 ??1?$NiTArray@PAUAIManagerEntry@@@@UAE@XZ @game/AIManager
 // FUNCTION: STBC 0x48B240 ??_G?$NiTArray@PAJ@@UAEPAXI@Z @game/OptimizedSelectTarget
 // FUNCTION: STBC 0x4733D0 ??_G?$NiTArray@PAUAIManagerEntry@@@@UAEPAXI@Z @game/AIManager
-// FUNCTION: STBC 0x7C4B10 ??_G?$NiTArray@PAVNiD3DFrameBuffer@@@@UAEPAXI@Z
+// FUNCTION: STBC 0x7C4B10 ??_G?$NiTArray@PAVDDFramebuffer@@@@UAEPAXI@Z
 // FUNCTION: STBC 0x818DB0 ??_G?$NiTArray@PAVNiObject@@@@UAEPAXI@Z
 // FUNCTION: STBC 0x7EAF50 ??_G?$NiTArray@K@@UAEPAXI@Z
 // FUNCTION: STBC 0x456D40 ??_G?$NiTArray@I@@UAEPAXI@Z @game/TGFuzzyTriShape
@@ -166,16 +166,22 @@ NiTArray::~NiTArray
 // FUNCTION: STBC 0x6E24B0 ??1?$NiTArray@PAVTGBroadcastHandler@@@@UAE@XZ @game/TGBroadcastHandlerList
 // FUNCTION: STBC 0x6E2540 ??_G?$NiTArray@PAVTGBroadcastHandler@@@@UAEPAXI@Z @game/TGBroadcastHandlerList
 // FUNCTION: STBC 0x454080 ??1?$NiTArray@V?$NiPointer@VNiImage@@@@@@UAE@XZ @game/LODModel
-// FUNCTION: STBC 0x596190 ??1?$NiTArray@V?$NiPointer@VOBBModel@@@@@@UAE@XZ @game/DamageableObject
-// FUNCTION: STBC 0x5961F0 ??1?$NiTArray@PAVVisibleDamage@@@@UAE@XZ @game/DamageableObject
+// FUNCTION: STBC 0x596190 ??1?$NiTArray@V?$NiPointer@VOBBForest@@@@@@UAE@XZ @game/DamageableObject
+// FUNCTION: STBC 0x5961F0 ??1?$NiTArray@PAVDamage@@@@UAE@XZ @game/DamageableObject
 // FUNCTION: STBC 0x726BD0 ??1?$NiTArray@PAVTGIconPoly@@@@UAE@XZ @game/TGUIModule
 // FUNCTION: STBC 0x726BF0 ??_G?$NiTArray@PAVTGIconPoly@@@@UAEPAXI@Z @game/TGUIModule
 // FUNCTION: STBC 0x72AD70 ??1?$NiTArray@PAVTGIconGroupRegistration@@@@UAE@XZ @game/TGIconManager
 // FUNCTION: STBC 0x72CEA0 ??1?$NiTArray@V?$NiPointer@VNiTextureProperty@@@@@@UAE@XZ @game/TGIconGroup
-// FUNCTION: STBC 0x5962F0 ??_G?$NiTArray@V?$NiPointer@VOBBModel@@@@@@UAEPAXI@Z @game/DamageableObject
-// FUNCTION: STBC 0x596340 ??_G?$NiTArray@PAVVisibleDamage@@@@UAEPAXI@Z @game/DamageableObject
+// FUNCTION: STBC 0x5962F0 ??_G?$NiTArray@V?$NiPointer@VOBBForest@@@@@@UAEPAXI@Z @game/DamageableObject
+// FUNCTION: STBC 0x596340 ??_G?$NiTArray@PAVDamage@@@@UAEPAXI@Z @game/DamageableObject
 // FUNCTION: STBC 0x72AEE0 ??_G?$NiTArray@PAVTGIconGroupRegistration@@@@UAEPAXI@Z @game/TGIconManager
 // FUNCTION: STBC 0x72AF90 ??_G?$NiTArray@V?$NiPointer@VNiTextureProperty@@@@@@UAEPAXI@Z @game/TGIconManager
+// FUNCTION: STBC 0x41B990 ??1?$NiTArray@PAUAsteroidTileEntry@@@@UAE@XZ @game/AsteroidField
+// FUNCTION: STBC 0x41B9D0 ??1?$NiTArray@PAUAsteroidTileSlot@@@@UAE@XZ @game/AsteroidField
+// FUNCTION: STBC 0x454190 ??1?$NiTArray@PAVLODModelPart@@@@UAE@XZ @game/LODModel
+// FUNCTION: STBC 0x46C540 ??1?$NiTArray@PAVNiTriShape@@@@UAE@XZ @game/OBBRoot
+// FUNCTION: STBC 0x59E100 ??1?$NiTArray@PAVObjectClass@@@@UAE@XZ @game/ObjectGroup
+// FUNCTION: STBC 0x7E5DF0 ??1?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@UAE@XZ @netimmerse/NiNode
 template <class T> inline NiTArray<T>::~NiTArray() {
 	delete [] base;
 }
@@ -188,7 +194,7 @@ Reallocates the block for maxSize_ elements; elements past the new end are
 dropped. The new maximum is stored before the old block is saved, the other
 way round from Gamebryo 1.1.2's text: the store and the saved-block copy tie
 in the scheduler, and only this order gives retail's store before the push
-(OTREventHandlerModule::VirtualSlot00, TGUIModule::RegisterClasses,
+(OTREventHandlerModule::Initialize, TGUIModule::RegisterClasses,
 TGIconGroup::TGIconGroup). Not declared inline: the /Ob1 game units call
 their instances out of line (NiTArray<AIManagerEntry *>'s at 0x473750),
 while the /Ob2 NetImmerse units still expand it (NiBSPNode::CreateClone,
@@ -196,7 +202,7 @@ while the /Ob2 NetImmerse units still expand it (NiBSPNode::CreateClone,
 ================
 */
 // FUNCTION: STBC 0x8034A0 ?SetSize@?$NiTArray@PAVNiImage@@@@QAEXI@Z @netimmerse/NiMultiTextureProperty
-// FUNCTION: STBC 0x4BB9F0 ?SetSize@?$NiTArray@PAUDamageVertexBlock@@@@QAEXI@Z @game/VisibleDamageBuilder
+// FUNCTION: STBC 0x4BB9F0 ?SetSize@?$NiTArray@PAVVertPool@@@@QAEXI@Z @game/VisibleDamageBuilder
 // FUNCTION: STBC 0x4BBAE0 ?SetSize@?$NiTArray@PAG@@QAEXI@Z @game/VisibleDamageBuilder
 // FUNCTION: STBC 0x41BB70 ?SetSize@?$NiTArray@PAUAsteroidTileEntry@@@@QAEXI@Z @game/AsteroidField
 // FUNCTION: STBC 0x41BC60 ?SetSize@?$NiTArray@PAUAsteroidTileSlot@@@@QAEXI@Z @game/AsteroidField
@@ -205,13 +211,13 @@ while the /Ob2 NetImmerse units still expand it (NiBSPNode::CreateClone,
 // FUNCTION: STBC 0x803590 ?SetSize@?$NiTArray@PAVMap@NiMultiTextureProperty@@@@QAEXI@Z @netimmerse/NiMultiTextureProperty
 // FUNCTION: STBC 0x537770 ?SetSize@?$NiTArray@PAVShipSubsystem@@@@QAEXI@Z @game/STSubsystemMenu
 // FUNCTION: STBC 0x7EB010 ?SetSize@?$NiTArray@PAVNiPlane@@@@QAEXI@Z
-// FUNCTION: STBC 0x7C4BC0 ?SetSize@?$NiTArray@PAVNiD3DFrameBuffer@@@@QAEXI@Z
+// FUNCTION: STBC 0x7C4BC0 ?SetSize@?$NiTArray@PAVDDFramebuffer@@@@QAEXI@Z
 // FUNCTION: STBC 0x73C840 ?SetSize@?$NiTArray@PAVTGIconPoly@@@@QAEXI@Z @game/TGTextButton
 // FUNCTION: STBC 0x7A5840 ?SetSize@?$NiTArray@J@@QAEXI@Z
 // FUNCTION: STBC 0x7A5950 ?SetSize@?$NiTArray@PAVNiTextKeyExtraData@@@@QAEXI@Z
 // FUNCTION: STBC 0x46C810 ?SetSize@?$NiTArray@PAVNiTriShape@@@@QAEXI@Z @game/OBBRoot
-// FUNCTION: STBC 0x46C900 ?SetSize@?$NiTArray@PAVRecord@NiPick@@@@QAEXI@Z @game/OBBNode
-// FUNCTION: STBC 0x46C980 ?SetSize@?$NiTArray@PAUOBBTriangleList@@@@QAEXI@Z @game/OBBNode
+// FUNCTION: STBC 0x46C900 ?SetSize@?$NiTArray@PAVRecord@NiPick@@@@QAEXI@Z @game/OBBRoot
+// FUNCTION: STBC 0x46C980 ?SetSize@?$NiTArray@PAUTriCollection@@@@QAEXI@Z @game/OBBRoot
 // FUNCTION: STBC 0x508DB0 ?SetSize@?$NiTArray@PAVTGParagraph@@@@QAEXI@Z @game/SubtitleWindow
 // FUNCTION: STBC 0x7F89B0 ?SetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QAEXI@Z @netimmerse/NiBSPNode
 // FUNCTION: STBC 0x6E25A0 ?SetSize@?$NiTArray@PAVTGBroadcastHandler@@@@QAEXI@Z @game/TGBroadcastHandlerList
@@ -219,7 +225,7 @@ while the /Ob2 NetImmerse units still expand it (NiBSPNode::CreateClone,
 // FUNCTION: STBC 0x674C60 ?SetSize@?$NiTArray@PAVBoneStateController@@@@QAEXI@Z @game/RotateBonesController
 // FUNCTION: STBC 0x7E6680 ?SetSize@?$NiTArray@PAVNiAVObject@@@@QAEXI@Z @netimmerse/NiNode
 // FUNCTION: STBC 0x7DDF10 ?SetSize@?$NiTArray@I@@QAEXI@Z @netimmerse/NiAVObject
-// FUNCTION: STBC 0x7B3850 ?SetSize@?$NiTArray@PAVNiForce@@@@QAEXI@Z @netimmerse/NiParticleSystemController
+// FUNCTION: STBC 0x7B3850 ?SetSize@?$NiTArray@PAVNiForce@@@@QAEXI@Z @netimmerse/NiPSysController
 template <class T> void NiTArray<T>::SetSize( unsigned int maxSize_ ) {
 	// RULE-EXCEPTION: R35, the early return has no braces, unlike Gamebryo
 	// 1.1.2's text: the braces cost two tuples of inline cost, and only the
@@ -262,7 +268,7 @@ which for a smart pointer element is a compare with a null NiPointer.
 ================
 */
 // FUNCTION: STBC 0x800480 ?SetAt@?$NiTArray@PAVRange@NiLODNode@@@@QAEXIPAVRange@NiLODNode@@@Z @netimmerse/NiLODNode
-// FUNCTION: STBC 0x46C580 ?SetAt@?$NiTArray@PAVRecord@NiPick@@@@QAEXIPAVRecord@NiPick@@@Z @game/OBBNode
+// FUNCTION: STBC 0x46C580 ?SetAt@?$NiTArray@PAVRecord@NiPick@@@@QAEXIPAVRecord@NiPick@@@Z @game/OBBRoot
 // FUNCTION: STBC 0x803520 ?SetAt@?$NiTArray@PAVNiImage@@@@QAEXIPAVNiImage@@@Z @netimmerse/NiMultiTextureProperty
 // FUNCTION: STBC 0x7A56A0 ?SetAt@?$NiTArray@V?$NiPointer@VNiKeyframeController@@@@@@QAEXIV?$NiPointer@VNiKeyframeController@@@@@Z @netimmerse/NiKeyframeManager
 // FUNCTION: STBC 0x454D10 ?SetAt@?$NiTArray@PAD@@QAEXIPAD@Z
@@ -271,7 +277,7 @@ which for a smart pointer element is a compare with a null NiPointer.
 // FUNCTION: STBC 0x5377F0 ?SetAt@?$NiTArray@PAVShipSubsystem@@@@QAEXIPAVShipSubsystem@@@Z @game/STSubsystemMenu
 // FUNCTION: STBC 0x7EB090 ?SetAt@?$NiTArray@PAVNiPlane@@@@QAEXIPAVNiPlane@@@Z
 // FUNCTION: STBC 0x7EB120 ?SetAt@?$NiTArray@K@@QAEXIK@Z @netimmerse/NiCamera
-// FUNCTION: STBC 0x7C4930 ?SetAt@?$NiTArray@PAVNiD3DFrameBuffer@@@@QAEXIPAVNiD3DFrameBuffer@@@Z
+// FUNCTION: STBC 0x7C4930 ?SetAt@?$NiTArray@PAVDDFramebuffer@@@@QAEXIPAVDDFramebuffer@@@Z
 // FUNCTION: STBC 0x7BCCF0 ?SetAt@?$NiTArray@V?$NiPointer@VNiScreenPolygon@@@@@@QAEXIV?$NiPointer@VNiScreenPolygon@@@@@Z
 // FUNCTION: STBC 0x73C8C0 ?SetAt@?$NiTArray@PAVTGIconPoly@@@@QAEXIPAVTGIconPoly@@@Z @game/TGTextButton
 // FUNCTION: STBC 0x7A58E0 ?SetAt@?$NiTArray@J@@QAEXIJ@Z
@@ -279,9 +285,10 @@ which for a smart pointer element is a compare with a null NiPointer.
 // FUNCTION: STBC 0x7A59D0 ?SetAt@?$NiTArray@PAVNiTextKeyExtraData@@@@QAEXIPAVNiTextKeyExtraData@@@Z
 // FUNCTION: STBC 0x48B420 ?SetAt@?$NiTArray@PAJ@@QAEXIPAJ@Z @game/OptimizedSelectTarget
 // FUNCTION: STBC 0x46C890 ?SetAt@?$NiTArray@PAVNiTriShape@@@@QAEXIPAVNiTriShape@@@Z @game/OBBRoot
-// FUNCTION: STBC 0x46CA00 ?SetAt@?$NiTArray@PAUOBBTriangleList@@@@QAEXIPAUOBBTriangleList@@@Z @game/OBBNode
+// FUNCTION: STBC 0x46CA00 ?SetAt@?$NiTArray@PAUTriCollection@@@@QAEXIPAUTriCollection@@@Z @game/OBBRoot
 // FUNCTION: STBC 0x7A5A60 ?SetAt@?$NiTArray@PAVNiKeyframeController@@@@QAEXIPAVNiKeyframeController@@@Z @netimmerse/NiKeyframeManager
-// FUNCTION: STBC 0x4BBA70 ?SetAt@?$NiTArray@PAUDamageVertexBlock@@@@QAEXIPAUDamageVertexBlock@@@Z @game/VisibleDamageBuilder
+// FUNCTION: STBC 0x4BBA70 ?SetAt@?$NiTArray@PAVVertPool@@@@QAEXIPAVVertPool@@@Z @game/VisibleDamageBuilder
+// FUNCTION: STBC 0x4BBB60 ?SetAt@?$NiTArray@PAG@@QAEXIPAG@Z @game/VisibleDamageBuilder
 // FUNCTION: STBC 0x4B2480 ?SetAt@?$NiTArray@V?$NiPointer@VMetaVolume@@@@@@QAEXIV?$NiPointer@VMetaVolume@@@@@Z @game/MetaVolume
 // FUNCTION: STBC 0x453AE0 ?SetAt@?$NiTArray@PAVMap@NiMultiTextureProperty@@@@QAEXIPAVMap@NiMultiTextureProperty@@@Z @game/ModelHelpers
 // FUNCTION: STBC 0x66F310 ?SetAt@?$NiTArray@PAURandomAnimation@@@@QAEXIPAURandomAnimation@@@Z @game/CharacterClass
@@ -291,9 +298,9 @@ which for a smart pointer element is a compare with a null NiPointer.
 // FUNCTION: STBC 0x72B170 ?SetAt@?$NiTArray@PAVTGIconGroupRegistration@@@@QAEXIPAVTGIconGroupRegistration@@@Z @game/TGIconManager
 // FUNCTION: STBC 0x72D1F0 ?SetAt@?$NiTArray@V?$NiPointer@VNiTextureProperty@@@@@@QAEXIV?$NiPointer@VNiTextureProperty@@@@@Z @game/TGIconGroup
 // FUNCTION: STBC 0x454D80 ?SetAt@?$NiTArray@V?$NiPointer@VNiImage@@@@@@QAEXIV?$NiPointer@VNiImage@@@@@Z @game/LODModel
-// FUNCTION: STBC 0x454E90 ?SetAt@?$NiTArray@V?$NiPointer@VOBBModel@@@@@@QAEXIV?$NiPointer@VOBBModel@@@@@Z @game/LODModel
+// FUNCTION: STBC 0x454E90 ?SetAt@?$NiTArray@V?$NiPointer@VOBBForest@@@@@@QAEXIV?$NiPointer@VOBBForest@@@@@Z @game/LODModel
 // FUNCTION: STBC 0x7E6700 ?SetAt@?$NiTArray@PAVNiAVObject@@@@QAEXIPAVNiAVObject@@@Z @netimmerse/NiNode
-// FUNCTION: STBC 0x7B38D0 ?SetAt@?$NiTArray@PAVNiForce@@@@QAEXIPAVNiForce@@@Z @netimmerse/NiParticleSystemController
+// FUNCTION: STBC 0x7B38D0 ?SetAt@?$NiTArray@PAVNiForce@@@@QAEXIPAVNiForce@@@Z @netimmerse/NiPSysController
 template <class T> inline void NiTArray<T>::SetAt( unsigned int index, T element ) {
 	// NiTArray.inl's "uiIndex < m_uiMaxSize" assert is left out: it costs
 	// NiMaterialProperty's and NiTransparentProperty's GetViewerStrings
@@ -323,13 +330,13 @@ NiTArray::SetAtGrow
 Stores an element, growing the block first when the index is past its end.
 ================
 */
-// FUNCTION: STBC 0x7B35C0 ?SetAtGrow@?$NiTArray@H@@QAEIIH@Z @netimmerse/NiParticleSystemController
-// FUNCTION: STBC 0x7B36B0 ?SetAtGrow@?$NiTArray@PAE@@QAEIIPAE@Z @netimmerse/NiParticleSystemController
+// FUNCTION: STBC 0x7B35C0 ?SetAtGrow@?$NiTArray@H@@QAEIIH@Z @netimmerse/NiPSysController
+// FUNCTION: STBC 0x7B36B0 ?SetAtGrow@?$NiTArray@PAVNiTriShape@@@@QAEIIPAVNiTriShape@@@Z @netimmerse/NiPSysController
 // FUNCTION: STBC 0x7E5F40 ?SetAtGrow@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QAEIIV?$NiPointer@VNiAVObject@@@@@Z
 // FUNCTION: STBC 0x596470 ?SetAtGrow@?$NiTArray@PAVNiPoint3@@@@QAEIIPAVNiPoint3@@@Z @game/DamageableObject
 // FUNCTION: STBC 0x454850 ?SetAtGrow@?$NiTArray@V?$NiPointer@VNiImage@@@@@@QAEIIV?$NiPointer@VNiImage@@@@@Z @game/LODModel
-// FUNCTION: STBC 0x454A00 ?SetAtGrow@?$NiTArray@V?$NiPointer@VOBBModel@@@@@@QAEIIV?$NiPointer@VOBBModel@@@@@Z @game/LODModel
-// FUNCTION: STBC 0x454B70 ?SetAtGrow@?$NiTArray@PAVVisibleDamage@@@@QAEIIPAVVisibleDamage@@@Z @game/LODModel
+// FUNCTION: STBC 0x454A00 ?SetAtGrow@?$NiTArray@V?$NiPointer@VOBBForest@@@@@@QAEIIV?$NiPointer@VOBBForest@@@@@Z @game/LODModel
+// FUNCTION: STBC 0x454B70 ?SetAtGrow@?$NiTArray@PAVDamage@@@@QAEIIPAVDamage@@@Z @game/LODModel
 // FUNCTION: STBC 0x7BCB80 ?SetAtGrow@?$NiTArray@V?$NiPointer@VNiScreenPolygon@@@@@@QAEIIV?$NiPointer@VNiScreenPolygon@@@@@Z
 // FUNCTION: STBC 0x4B2270 ?SetAtGrow@?$NiTArray@V?$NiPointer@VMetaVolume@@@@@@QAEIIV?$NiPointer@VMetaVolume@@@@@Z @game/MetaVolume
 // FUNCTION: STBC 0x7C7420 ?SetAtGrow@?$NiTArray@PBVNiDDPixelDesc@@@@QAEIIPBVNiDDPixelDesc@@@Z @netimmerse/renderer/NiDDImage
@@ -338,11 +345,11 @@ Stores an element, growing the block first when the index is past its end.
 // FUNCTION: STBC 0x803320 ?SetAtGrow@?$NiTArray@PAVMap@NiMultiTextureProperty@@@@QAEIIPAVMap@NiMultiTextureProperty@@@Z @netimmerse/NiMultiTextureProperty
 // FUNCTION: STBC 0x7DDDF0 ?SetAtGrow@?$NiTArray@PAD@@QAEIIPAD@Z @netimmerse/NiAVObject
 // FUNCTION: STBC 0x818DF0 ?SetAtGrow@?$NiTArray@PAVNiObject@@@@QAEIIPAVNiObject@@@Z @netimmerse/NiStream
-// FUNCTION: STBC 0x46C6F0 ?SetAtGrow@?$NiTArray@PAUOBBTriangleList@@@@QAEIIPAUOBBTriangleList@@@Z @game/OBBRoot
+// FUNCTION: STBC 0x46C6F0 ?SetAtGrow@?$NiTArray@PAUTriCollection@@@@QAEIIPAUTriCollection@@@Z @game/OBBRoot
 // FUNCTION: STBC 0x6659A0 ?SetAtGrow@?$NiTArray@PAUBridgeTexture@@@@QAEIIPAUBridgeTexture@@@Z @game/BridgeObjectClass
 // FUNCTION: STBC 0x4470C0 ?SetAtGrow@?$NiTArray@PAVTGEventHandlerTable@@@@QAEIIPAVTGEventHandlerTable@@@Z @game/UtopiaModule
 // FUNCTION: STBC 0x72D050 ?SetAtGrow@?$NiTArray@V?$NiPointer@VNiTextureProperty@@@@@@QAEIIV?$NiPointer@VNiTextureProperty@@@@@Z @game/TGIconGroup
-// FUNCTION: STBC 0x4C48B0 ?SetAtGrow@?$NiTArray@PAUDamageVertexBlock@@@@QAEIIPAUDamageVertexBlock@@@Z @game/DamagePolygonizer
+// FUNCTION: STBC 0x4C48B0 ?SetAtGrow@?$NiTArray@PAVVertPool@@@@QAEIIPAVVertPool@@@Z @game/DamagePolygonizer
 // FUNCTION: STBC 0x4C49A0 ?SetAtGrow@?$NiTArray@PAG@@QAEIIPAG@Z @game/DamagePolygonizer
 template <class T> inline unsigned int NiTArray<T>::SetAtGrow( unsigned int index, T element ) {
 	if ( index >= maxSize ) {
@@ -362,7 +369,7 @@ element in a register across the reallocation.
 */
 // FUNCTION: STBC 0x7E60C0 ?Add@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QAEXV?$NiPointer@VNiAVObject@@@@@Z
 // FUNCTION: STBC 0x4540E0 ?Add@?$NiTArray@V?$NiPointer@VNiImage@@@@@@QAEXV?$NiPointer@VNiImage@@@@@Z @game/LODModel
-// FUNCTION: STBC 0x454610 ?Add@?$NiTArray@V?$NiPointer@VOBBModel@@@@@@QAEXV?$NiPointer@VOBBModel@@@@@Z @game/LODModel
+// FUNCTION: STBC 0x454610 ?Add@?$NiTArray@V?$NiPointer@VOBBForest@@@@@@QAEXV?$NiPointer@VOBBForest@@@@@Z @game/LODModel
 // FUNCTION: STBC 0x4B2120 ?Add@?$NiTArray@V?$NiPointer@VMetaVolume@@@@@@QAEXV?$NiPointer@VMetaVolume@@@@@Z @game/MetaVolume
 // FUNCTION: STBC 0x72CED0 ?Add@?$NiTArray@V?$NiPointer@VNiTextureProperty@@@@@@QAEXV?$NiPointer@VNiTextureProperty@@@@@Z @game/TGIconGroup
 // FUNCTION: STBC 0x7EAE90 ?Add@?$NiTArray@V?$NiPointer@VNiScreenPolygon@@@@@@QAEXV?$NiPointer@VNiScreenPolygon@@@@@Z @netimmerse/NiCamera

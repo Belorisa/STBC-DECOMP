@@ -30,7 +30,7 @@ class TGEventHandlerTable;
 class TGObject;
 
 // GetObjType's value for a TacticalWindow (the type its Cast checks).
-#define TACTICALWINDOW_TYPE		0x8111
+#define CT_TACTICAL_WINDOW		0x8111
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x0050b360 ??_GTacticalWindow@@UAEPAXI@Z

@@ -28,19 +28,36 @@
 #include "NiTSimpleList.h"
 
 // FUNCTION: STBC 0x0040db00 ??_GNiProperty@@UAEPAXI@Z @game/CharacterClass
+// FUNCTION: STBC 0x0040dac0 ??1NiProperty@@UAE@XZ @game/AnimTSParticleController
 class NiProperty : public NiObjectNET {
 public:
+	/*
+	================
+	NiProperty::LinkRecord
+
+	The record NiStencilProperty's CreateFromStream (0x807920) hands the stream:
+	NiObjectNET's link IDs under a vtable of its own (0x899F78), and the base of
+	NiMultiTextureProperty's. The class name is DamageTool.exe's, whose
+	NiStencilProperty and NiMultiTextureProperty creation functions build this
+	record's vtable (??_7LinkRecord@NiProperty@@6B@) too.
+	================
+	*/
+	// FUNCTION: STBC 0x008027f0 ??_GLinkRecord@NiProperty@@UAEPAXI@Z @netimmerse/NiStencilProperty
+	// FUNCTION: STBC 0x008027c0 ??1LinkRecord@NiProperty@@UAE@XZ @netimmerse/NiStencilProperty
+	class LinkRecord : public NiObjectNET::LinkRecord {
+	};
+
 	// registers the class's loader once; every unit that includes this
 	// header calls it from a static initializer (0x7DBB00)
-	static int				Register();
-	static void				CreateObject( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
 
 	// FUNCTION: STBC 0x40DAF0 ?GetRTTI@NiProperty@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
 	virtual NiObject *		CreateClone();
-	virtual void			VirtualSlot03();
+	virtual void			CleanupClone();
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );

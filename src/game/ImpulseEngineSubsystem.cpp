@@ -19,8 +19,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00561f40 _$E469
-// FUNCTION: STBC 0x00561f60 _$E468
+// FUNCTION: STBC 0x00561f40 _$E470
+// FUNCTION: STBC 0x00561f60 _$E469
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00560f40 _$E32
@@ -33,10 +33,10 @@
 // FUNCTION: STBC 0x00560fb0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00561780 _$E77
-// FUNCTION: STBC 0x00561790 _$E76
-// FUNCTION: STBC 0x00561800 _$E279
-// FUNCTION: STBC 0x00561810 _$E278
+// FUNCTION: STBC 0x00561780 _$E84
+// FUNCTION: STBC 0x00561790 _$E83
+// FUNCTION: STBC 0x00561800 _$E182
+// FUNCTION: STBC 0x00561810 _$E181
 // FUNCTION: STBC 0x00561820 _$E88
 // FUNCTION: STBC 0x00561830 _$E87
 // FUNCTION: STBC 0x00561840 _$E92
@@ -45,18 +45,18 @@
 // FUNCTION: STBC 0x00561870 _$E95
 // FUNCTION: STBC 0x00561880 _$E100
 // FUNCTION: STBC 0x00561890 _$E99
-// FUNCTION: STBC 0x005618a0 _$E217
-// FUNCTION: STBC 0x005618b0 _$E216
-// FUNCTION: STBC 0x005618c0 _$E159
-// FUNCTION: STBC 0x005618d0 _$E158
-// FUNCTION: STBC 0x005618e0 _$E172
-// FUNCTION: STBC 0x005618f0 _$E171
-// FUNCTION: STBC 0x00561900 _$E222
-// FUNCTION: STBC 0x00561910 _$E221
+// FUNCTION: STBC 0x005618a0 _$E115
+// FUNCTION: STBC 0x005618b0 _$E114
+// FUNCTION: STBC 0x005618c0 _$E189
+// FUNCTION: STBC 0x005618d0 _$E188
+// FUNCTION: STBC 0x005618e0 _$E202
+// FUNCTION: STBC 0x005618f0 _$E201
+// FUNCTION: STBC 0x00561900 _$E120
+// FUNCTION: STBC 0x00561910 _$E119
 // FUNCTION: STBC 0x00561920 _$E284
 // FUNCTION: STBC 0x00561930 _$E283
-// FUNCTION: STBC 0x00561940 _$E226
-// FUNCTION: STBC 0x00561950 _$E225
+// FUNCTION: STBC 0x00561940 _$E124
+// FUNCTION: STBC 0x00561950 _$E123
 // FUNCTION: STBC 0x00561960 _$E288
 // FUNCTION: STBC 0x00561970 _$E287
 // FUNCTION: STBC 0x00561980 _$E295
@@ -65,20 +65,20 @@
 // FUNCTION: STBC 0x005619b0 _$E304
 // FUNCTION: STBC 0x005619c0 _$E309
 // FUNCTION: STBC 0x005619d0 _$E308
-// FUNCTION: STBC 0x005619e0 _$E117
-// FUNCTION: STBC 0x005619f0 _$E116
-// FUNCTION: STBC 0x00561a00 _$E242
-// FUNCTION: STBC 0x00561a10 _$E241
-// FUNCTION: STBC 0x00561a20 _$E249
-// FUNCTION: STBC 0x00561a30 _$E248
-// FUNCTION: STBC 0x00561a40 _$E253
-// FUNCTION: STBC 0x00561a50 _$E252
-// FUNCTION: STBC 0x00561a60 _$E257
-// FUNCTION: STBC 0x00561a70 _$E256
-// FUNCTION: STBC 0x00561a80 _$E261
-// FUNCTION: STBC 0x00561a90 _$E260
-// FUNCTION: STBC 0x00561aa0 _$E267
-// FUNCTION: STBC 0x00561ab0 _$E266
+// FUNCTION: STBC 0x005619e0 _$E207
+// FUNCTION: STBC 0x005619f0 _$E206
+// FUNCTION: STBC 0x00561a00 _$E145
+// FUNCTION: STBC 0x00561a10 _$E144
+// FUNCTION: STBC 0x00561a20 _$E149
+// FUNCTION: STBC 0x00561a30 _$E148
+// FUNCTION: STBC 0x00561a40 _$E153
+// FUNCTION: STBC 0x00561a50 _$E152
+// FUNCTION: STBC 0x00561a60 _$E160
+// FUNCTION: STBC 0x00561a70 _$E159
+// FUNCTION: STBC 0x00561a80 _$E164
+// FUNCTION: STBC 0x00561a90 _$E163
+// FUNCTION: STBC 0x00561aa0 _$E170
+// FUNCTION: STBC 0x00561ab0 _$E169
 // FUNCTION: STBC 0x00561ac0 _$E313
 // FUNCTION: STBC 0x00561ad0 _$E312
 // FUNCTION: STBC 0x00561ae0 _$E317
@@ -99,12 +99,12 @@
 // FUNCTION: STBC 0x00561bd0 _$E344
 // FUNCTION: STBC 0x00561be0 _$E349
 // FUNCTION: STBC 0x00561bf0 _$E348
-// FUNCTION: STBC 0x00561c00 _$E122
-// FUNCTION: STBC 0x00561c10 _$E121
+// FUNCTION: STBC 0x00561c00 _$E212
+// FUNCTION: STBC 0x00561c10 _$E211
 // FUNCTION: STBC 0x00561c20 _$E353
 // FUNCTION: STBC 0x00561c30 _$E352
-// FUNCTION: STBC 0x00561c40 _$E127
-// FUNCTION: STBC 0x00561c50 _$E126
+// FUNCTION: STBC 0x00561c40 _$E217
+// FUNCTION: STBC 0x00561c50 _$E216
 // FUNCTION: STBC 0x00561c60 _$E357
 // FUNCTION: STBC 0x00561c70 _$E356
 // FUNCTION: STBC 0x00561c80 _$E361
@@ -113,42 +113,42 @@
 // FUNCTION: STBC 0x00561cb0 _$E364
 // FUNCTION: STBC 0x00561cc0 _$E369
 // FUNCTION: STBC 0x00561cd0 _$E368
-// FUNCTION: STBC 0x00561ce0 _$E136
-// FUNCTION: STBC 0x00561cf0 _$E135
+// FUNCTION: STBC 0x00561ce0 _$E222
+// FUNCTION: STBC 0x00561cf0 _$E221
 // FUNCTION: STBC 0x00561d00 _$E373
 // FUNCTION: STBC 0x00561d10 _$E372
 // FUNCTION: STBC 0x00561d20 _$E377
 // FUNCTION: STBC 0x00561d30 _$E376
 // FUNCTION: STBC 0x00561d40 _$E381
 // FUNCTION: STBC 0x00561d50 _$E380
-// FUNCTION: STBC 0x00561d60 _$E142
-// FUNCTION: STBC 0x00561d70 _$E141
-// FUNCTION: STBC 0x00561d80 _$E147
-// FUNCTION: STBC 0x00561d90 _$E146
-// FUNCTION: STBC 0x00561da0 _$E177
-// FUNCTION: STBC 0x00561db0 _$E176
+// FUNCTION: STBC 0x00561d60 _$E228
+// FUNCTION: STBC 0x00561d70 _$E227
+// FUNCTION: STBC 0x00561d80 _$E233
+// FUNCTION: STBC 0x00561d90 _$E232
+// FUNCTION: STBC 0x00561da0 _$E243
+// FUNCTION: STBC 0x00561db0 _$E242
 // FUNCTION: STBC 0x00561dc0 _$E385
 // FUNCTION: STBC 0x00561dd0 _$E384
-// FUNCTION: STBC 0x00561de0 _$E182
-// FUNCTION: STBC 0x00561df0 _$E181
+// FUNCTION: STBC 0x00561de0 _$E248
+// FUNCTION: STBC 0x00561df0 _$E247
 // FUNCTION: STBC 0x00561e00 _$E389
 // FUNCTION: STBC 0x00561e10 _$E388
 // FUNCTION: STBC 0x00561e20 _$E393
 // FUNCTION: STBC 0x00561e30 _$E392
-// FUNCTION: STBC 0x00561e40 _$E187
-// FUNCTION: STBC 0x00561e50 _$E186
+// FUNCTION: STBC 0x00561e40 _$E253
+// FUNCTION: STBC 0x00561e50 _$E252
 // FUNCTION: STBC 0x00561e60 _$E397
 // FUNCTION: STBC 0x00561e70 _$E396
-// FUNCTION: STBC 0x00561e80 _$E152
-// FUNCTION: STBC 0x00561e90 _$E151
+// FUNCTION: STBC 0x00561e80 _$E238
+// FUNCTION: STBC 0x00561e90 _$E237
 // FUNCTION: STBC 0x00561ea0 _$E401
 // FUNCTION: STBC 0x00561eb0 _$E400
 // FUNCTION: STBC 0x00561ec0 _$E405
 // FUNCTION: STBC 0x00561ed0 _$E404
-// FUNCTION: STBC 0x00561ee0 _$E192
-// FUNCTION: STBC 0x00561ef0 _$E191
-// FUNCTION: STBC 0x00561f00 _$E197
-// FUNCTION: STBC 0x00561f10 _$E196
+// FUNCTION: STBC 0x00561ee0 _$E258
+// FUNCTION: STBC 0x00561ef0 _$E257
+// FUNCTION: STBC 0x00561f00 _$E263
+// FUNCTION: STBC 0x00561f10 _$E262
 // FUNCTION: STBC 0x00561f20 _$E409
 // FUNCTION: STBC 0x00561f30 _$E408
 // FUNCTION: STBC 0x00561f70 _$E413
@@ -165,14 +165,14 @@
 // FUNCTION: STBC 0x00562020 _$E432
 // FUNCTION: STBC 0x00562030 _$E437
 // FUNCTION: STBC 0x00562040 _$E436
-// FUNCTION: STBC 0x00562050 _$E202
-// FUNCTION: STBC 0x00562060 _$E201
+// FUNCTION: STBC 0x00562050 _$E268
+// FUNCTION: STBC 0x00562060 _$E267
 // FUNCTION: STBC 0x00562070 _$E441
 // FUNCTION: STBC 0x00562080 _$E440
-// FUNCTION: STBC 0x00562090 _$E207
-// FUNCTION: STBC 0x005620a0 _$E206
-// FUNCTION: STBC 0x005620b0 _$E212
-// FUNCTION: STBC 0x005620c0 _$E211
+// FUNCTION: STBC 0x00562090 _$E273
+// FUNCTION: STBC 0x005620a0 _$E272
+// FUNCTION: STBC 0x005620b0 _$E278
+// FUNCTION: STBC 0x005620c0 _$E277
 // FUNCTION: STBC 0x005620d0 _$E445
 // FUNCTION: STBC 0x005620e0 _$E444
 // FUNCTION: STBC 0x005620f0 _$E450
@@ -207,7 +207,7 @@ The object as an ImpulseEngineSubsystem; NULL when it is none.
 */
 // FUNCTION: STBC 0x00561020
 ImpulseEngineSubsystem *ImpulseEngineSubsystem::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( IMPULSEENGINESUBSYSTEM_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_IMPULSE_ENGINE_SUBSYSTEM ) ) {
 		return (ImpulseEngineSubsystem *)object;
 	}
 	return NULL;
@@ -234,7 +234,7 @@ ImpulseEngineSubsystem::GetObjType
 */
 // FUNCTION: STBC 0x00561090
 int ImpulseEngineSubsystem::GetObjType( void ) {
-	return IMPULSEENGINESUBSYSTEM_TYPE;
+	return CT_IMPULSE_ENGINE_SUBSYSTEM;
 }
 
 /*
@@ -367,8 +367,8 @@ or off.
 ================
 */
 // FUNCTION: STBC 0x00561330
-// PARKED: schedule residue: retail loads the property's maximum after the child count; ours one instruction earlier
 float ImpulseEngineSubsystem::GetMaxAccel( void ) {
+	// MATCH-PENDING: R17, exact only through the property getter's second copy level (ImpulseEngineProperty.h), which moves the maximum's load after the child count; retail shows no fld/fstp copy of its own here, only the schedule, though the class's GetMaxSpeed has the level on fld/fstp evidence
 	if ( IsDisabled() || !IsOn() ) {
 		return 0.0f;
 	}
@@ -411,8 +411,8 @@ or off.
 ================
 */
 // FUNCTION: STBC 0x00561430
-// PARKED: schedule residue: retail loads the property's maximum after the child count; ours one instruction earlier
 float ImpulseEngineSubsystem::GetMaxAngularVelocity( void ) {
+	// MATCH-PENDING: R17, exact only through the property getter's second copy level (ImpulseEngineProperty.h), which moves the maximum's load after the child count; retail shows no fld/fstp copy of its own here, only the schedule, though the class's GetMaxSpeed has the level on fld/fstp evidence
 	if ( IsDisabled() || !IsOn() ) {
 		return 0.0f;
 	}
@@ -455,8 +455,8 @@ or off.
 ================
 */
 // FUNCTION: STBC 0x00561530
-// PARKED: schedule residue: retail loads the property's maximum after the child count; ours one instruction earlier
 float ImpulseEngineSubsystem::GetMaxAngularAccel( void ) {
+	// MATCH-PENDING: R17, exact only through the property getter's second copy level (ImpulseEngineProperty.h), which moves the maximum's load after the child count; retail shows no fld/fstp copy of its own here, only the schedule, though the class's GetMaxSpeed has the level on fld/fstp evidence
 	if ( IsDisabled() || !IsOn() ) {
 		return 0.0f;
 	}
@@ -514,14 +514,14 @@ void ImpulseEngineSubsystem::SetParentShip( ShipClass *ship ) {
 
 /*
 ================
-ImpulseEngineSubsystem::WriteToStream
+ImpulseEngineSubsystem::Serialize
 
 The tractor beam system is written by ID, 0 without one.
 ================
 */
 // FUNCTION: STBC 0x005616a0
-bool ImpulseEngineSubsystem::WriteToStream( TGStream *stream ) {
-	if ( !PoweredSubsystem::WriteToStream( stream ) ) {
+bool ImpulseEngineSubsystem::Serialize( TGStream *stream ) {
+	if ( !PoweredSubsystem::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( GetSavedID( tractorBeamSystem ) );
@@ -534,14 +534,14 @@ bool ImpulseEngineSubsystem::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-ImpulseEngineSubsystem::ReadFromStream
+ImpulseEngineSubsystem::UnSerialize
 
 The tractor beam system stays an ID until FixUpPointers.
 ================
 */
 // FUNCTION: STBC 0x00561710
-bool ImpulseEngineSubsystem::ReadFromStream( TGStream *stream ) {
-	if ( !PoweredSubsystem::ReadFromStream( stream ) ) {
+bool ImpulseEngineSubsystem::UnSerialize( TGStream *stream ) {
+	if ( !PoweredSubsystem::UnSerialize( stream ) ) {
 		return false;
 	}
 	tractorBeamSystem = (TractorBeamSystem *)stream->ReadID();

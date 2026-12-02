@@ -29,7 +29,7 @@ class TGEventHandlerTable;
 class TGObject;
 
 // GetObjType's value for a BridgeWindow (the type its Cast checks).
-#define BRIDGEWINDOW_TYPE		0x8110
+#define CT_BRIDGE_WINDOW		0x8110
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x004fb830 ??_GBridgeWindow@@UAEPAXI@Z

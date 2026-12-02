@@ -9,8 +9,8 @@
 #include "NiAVObject.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007ae710 _$E226
-// FUNCTION: STBC 0x007ae730 _$E225
+// FUNCTION: STBC 0x007ae710 _$E124
+// FUNCTION: STBC 0x007ae730 _$E123
 // FUNCTION: STBC 0x007ae610 _$E17
 // FUNCTION: STBC 0x007ae620 _$E14
 // FUNCTION: STBC 0x007ae630 _$E16
@@ -21,8 +21,8 @@
 // FUNCTION: STBC 0x007ae680 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007ae760 _$E30
-// FUNCTION: STBC 0x007ae770 _$E29
+// FUNCTION: STBC 0x007ae760 _$E37
+// FUNCTION: STBC 0x007ae770 _$E36
 // FUNCTION: STBC 0x007ae780 _$E85
 // FUNCTION: STBC 0x007ae790 _$E84
 // FUNCTION: STBC 0x007ae7a0 _$E41
@@ -31,8 +31,8 @@
 // FUNCTION: STBC 0x007ae7d0 _$E88
 // FUNCTION: STBC 0x007ae7e0 _$E93
 // FUNCTION: STBC 0x007ae7f0 _$E92
-// FUNCTION: STBC 0x007ae800 _$E212
-// FUNCTION: STBC 0x007ae810 _$E211
+// FUNCTION: STBC 0x007ae800 _$E110
+// FUNCTION: STBC 0x007ae810 _$E109
 // FUNCTION: STBC 0x007ae820 _$E60
 // FUNCTION: STBC 0x007ae830 _$E59
 // FUNCTION: STBC 0x007ae840 _$E64
@@ -44,30 +44,30 @@
 // FUNCTION: STBC 0x007ae920 _$E81
 // FUNCTION: STBC 0x007ae930 _$E80
 
-// FUNCTION: STBC 0x007acb20 _$E218
-// FUNCTION: STBC 0x007acb30 _$E214
-// FUNCTION: STBC 0x007acb50 _$E217
-// FUNCTION: STBC 0x007acb60 _$E215
+// FUNCTION: STBC 0x007acb20 _$E116
+// FUNCTION: STBC 0x007acb30 _$E112
+// FUNCTION: STBC 0x007acb50 _$E115
+// FUNCTION: STBC 0x007acb60 _$E113
 // DATA: STBC 0x9A0720 ?rtti@NiPathController@@2VNiRTTI@@B
 const NiRTTI NiPathController::rtti( "NiPathController", &NiTimeController::rtti );
 
 /*
 ================
-NiPathController::Register
+NiPathController::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7ACB80 ?Register@NiPathController@@SAHXZ
+// FUNCTION: STBC 0x7ACB80 ?RegisterLoader@NiPathController@@SAHXZ
 NiImplementRegister( NiPathController )
 
 /*
 ================
-NiPathController::FindController
+NiPathController::GetController
 
 The first NiPathController of the target's controllers.
 ================
 */
 // FUNCTION: STBC 0x7ACCD0
-NiPathController *NiPathController::FindController( NiObjectNET *target ) {
+NiPathController *NiPathController::GetController( NiObjectNET *target ) {
 	for ( NiTimeController *controller = target->GetControllers(); controller; controller = controller->GetNext() ) {
 		NiPathController *pathController = NiDynamicCast( NiPathController, controller );
 		if ( pathController ) {
@@ -99,7 +99,7 @@ NiPathController::NiPathController( NiPosData *pathData_, NiFloatData *pctData_ 
 	maxCurvature = 0.0f;
 
 	// constant velocity data
-	pathLengths = 0;
+	partialLength = 0;
 	totalLength = -1.0f;
 	SetCVDataNeedsUpdate( true );
 }
@@ -113,7 +113,7 @@ NiPathController::~NiPathController
 NiPathController::~NiPathController() {
 	pathData = 0;
 	pctData = 0;
-	delete [] pathLengths;
+	delete [] partialLength;
 }
 
 /*
@@ -176,16 +176,16 @@ float NiPathController::GetTotalPathLength() {
 		NiPosKey **keys;
 		GetPathData( keys, uiNumPathKeys, keyType );
 		assert( uiNumPathKeys >= 1 );
-		delete [] pathLengths;
-		pathLengths = new float[uiNumPathKeys];
-		assert( pathLengths );
+		delete [] partialLength;
+		partialLength = new float[uiNumPathKeys];
+		assert( partialLength );
 
-		pathLengths[0] = 0.0f;
+		partialLength[0] = 0.0f;
 		for ( unsigned int ui0 = 0, ui1 = 1; ui0 < uiNumPathKeys - 1; ui0++, ui1++ ) {
 			float length = PathLength( ui0, ui1, 1.0f );
-			pathLengths[ui1] = pathLengths[ui0] + length;
+			partialLength[ui1] = partialLength[ui0] + length;
 		}
-		totalLength = pathLengths[uiNumPathKeys - 1];
+		totalLength = partialLength[uiNumPathKeys - 1];
 	}
 	return totalLength;
 }
@@ -290,9 +290,9 @@ void NiPathController::GetPercentLoc( float pct, unsigned int &index0, unsigned 
 	float fTime;
 	unsigned int ui0, ui1;
 	for ( ui0 = 0, ui1 = 1; ui0 < uiNumPathKeys - 1; ui0++, ui1++ ) {
-		if ( fLength <= pathLengths[ui1] ) {
-			fDist = fLength - pathLengths[ui0];
-			fTime = fDist / ( pathLengths[ui1] - pathLengths[ui0] );
+		if ( fLength <= partialLength[ui1] ) {
+			fDist = fLength - partialLength[ui0];
+			fTime = fDist / ( partialLength[ui1] - partialLength[ui0] );
 			break;
 		}
 	}
@@ -610,13 +610,13 @@ void NiPathController::CopyMembers( NiPathController *dest ) {
 
 /*
 ================
-NiPathController::CreateObject
+NiPathController::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7AE150
-void NiPathController::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiPathController::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiPathController *controller = new NiPathController;
-	stream.SetLoadRecord( new NiPathControllerLoadRecord );
+	stream.SetLoadRecord( new NiPathController::LinkRecord );
 	controller->LoadBinary( stream );
 	object = controller;
 }
@@ -636,7 +636,7 @@ void NiPathController::LoadBinary( NiStream &stream ) {
 	NiStreamLoadBinary( stream, maxBankAngle );
 	NiStreamLoadBinary( stream, smoothing );
 	NiStreamLoadBinary( stream, followAxis );
-	NiPathControllerLoadRecord *linkRecord = (NiPathControllerLoadRecord *)stream.GetLoadRecord();
+	NiPathController::LinkRecord *linkRecord = (NiPathController::LinkRecord *)stream.GetLoadRecord();
 	assert( linkRecord );
 	NiStreamLoadBinary( stream, linkRecord->pathDataLinkID );
 	NiStreamLoadBinary( stream, linkRecord->pctDataLinkID );
@@ -650,7 +650,7 @@ NiPathController::LinkObject
 // FUNCTION: STBC 0x7AE270
 void NiPathController::LinkObject( NiStream &stream ) {
 	NiTimeController::LinkObject( stream );
-	NiPathControllerLoadRecord *linkRecord = (NiPathControllerLoadRecord *)stream.GetLoadRecord();
+	NiPathController::LinkRecord *linkRecord = (NiPathController::LinkRecord *)stream.GetLoadRecord();
 	assert( linkRecord );
 	pathData = (NiPosData *)stream.GetObjectFromLinkID( linkRecord->pathDataLinkID );
 	pctData = (NiFloatData *)stream.GetObjectFromLinkID( linkRecord->pctDataLinkID );
@@ -711,17 +711,17 @@ bool NiPathController::IsEqual( NiObject *object ) {
 		return false;
 	}
 
-	if ( ( pathLengths && !controller->pathLengths ) || ( !pathLengths && controller->pathLengths ) ) {
+	if ( ( partialLength && !controller->partialLength ) || ( !partialLength && controller->partialLength ) ) {
 		return false;
 	}
-	if ( pathLengths ) {
+	if ( partialLength ) {
 		unsigned int uiNumPathKeys;
 		NiPosKey::KeyType ePathType;
 		NiPosKey **ppPathKeys;
 		GetPathData( ppPathKeys, uiNumPathKeys, ePathType );
 
 		unsigned int uiCount = uiNumPathKeys * sizeof( float );
-		if ( memcmp( pathLengths, controller->pathLengths, uiCount ) != 0 ) {
+		if ( memcmp( partialLength, controller->partialLength, uiCount ) != 0 ) {
 			return false;
 		}
 	}

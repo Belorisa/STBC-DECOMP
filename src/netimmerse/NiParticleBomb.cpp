@@ -21,10 +21,10 @@
 // FUNCTION: STBC 0x0079faf0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0079fb00 _$E30
-// FUNCTION: STBC 0x0079fb10 _$E29
-// FUNCTION: STBC 0x0079fb20 _$E34
-// FUNCTION: STBC 0x0079fb30 _$E33
+// FUNCTION: STBC 0x0079fb00 _$E37
+// FUNCTION: STBC 0x0079fb10 _$E36
+// FUNCTION: STBC 0x0079fb20 _$E41
+// FUNCTION: STBC 0x0079fb30 _$E40
 // FUNCTION: STBC 0x0079fb80 _$E50
 // FUNCTION: STBC 0x0079fb90 _$E49
 
@@ -37,10 +37,10 @@ const NiRTTI NiParticleBomb::rtti( "NiParticleBomb", &NiForce::rtti );
 
 /*
 ================
-NiParticleBomb::Register
+NiParticleBomb::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x79F110 ?Register@NiParticleBomb@@SAHXZ
+// FUNCTION: STBC 0x79F110 ?RegisterLoader@NiParticleBomb@@SAHXZ
 NiImplementRegister( NiParticleBomb )
 
 /*
@@ -181,13 +181,13 @@ void NiParticleBomb::CopyMembers( NiParticleBomb *dest ) {
 
 /*
 ================
-NiParticleBomb::CreateObject
+NiParticleBomb::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x79F760
-void NiParticleBomb::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiParticleBomb::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiParticleBomb *bomb = new NiParticleBomb;
-	stream.SetLoadRecord( new NiParticleBombLoadRecord );
+	stream.SetLoadRecord( new NiParticleBomb::LinkRecord );
 	bomb->LoadBinary( stream );
 	object = bomb;
 }

@@ -35,11 +35,11 @@ public:
 					TGNetworkModule( void ) : TGModule( 0x80000000 ) {}
 
 	// TGModule
-	virtual void	VirtualSlot00( void );		// the startup
-	virtual void	VirtualSlot01( void );
-	virtual void	VirtualSlot02( void );		// each frame
-	virtual void	VirtualSlot04( void );
-	virtual void	VirtualSlot05( void );		// the end
+	virtual void	Initialize( void );		// the startup
+	virtual void	Load( void );
+	virtual void	Update( void );		// each frame
+	virtual void	Unload( void );
+	virtual void	Terminate( void );		// the end
 
 	// Files the creator of each network class by its type, and the
 	// network's handler table.

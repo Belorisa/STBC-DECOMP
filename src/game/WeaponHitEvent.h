@@ -28,7 +28,7 @@
 class ObjectClass;
 
 // GetObjType's value for a WeaponHitEvent (the slot 1 at 0x5B87D0).
-#define WEAPONHITEVENT_TYPE		0x8127
+#define CT_WEAPON_HIT_EVENT		0x8127
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x005b8840 ??_GWeaponHitEvent@@UAEPAXI@Z
@@ -47,8 +47,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );

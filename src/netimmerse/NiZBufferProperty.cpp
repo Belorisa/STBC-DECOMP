@@ -3,62 +3,60 @@
 #include "NiRTLib.h"
 #include "NiZBufferProperty.h"
 #include "NiStream.h"
-#include "NiWireframeProperty.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x008114c0 _$E87
+// FUNCTION: STBC 0x008114c0 _$E82
 // FUNCTION: STBC 0x008114e0 _$E17
 // FUNCTION: STBC 0x00811500 _$E15
 // FUNCTION: STBC 0x00811510 _$E23
 // FUNCTION: STBC 0x00811530 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00810e30 _$E63
-// FUNCTION: STBC 0x00811540 _$E30
+// FUNCTION: STBC 0x00811540 _$E37
 // FUNCTION: STBC 0x00811550 _$E41
 // FUNCTION: STBC 0x00811560 _$E45
 // FUNCTION: STBC 0x00811570 _$E49
 // FUNCTION: STBC 0x00811580 _$E53
 // FUNCTION: STBC 0x00811590 _$E58
 
-// FUNCTION: STBC 0x00810e40 _$E69
-// FUNCTION: STBC 0x00810e60 _$E66
+// FUNCTION: STBC 0x00810e40 _$E64
+// FUNCTION: STBC 0x00810e60 _$E61
 // DATA: STBC 0x9A27E8 ?rtti@NiZBufferProperty@@2VNiRTTI@@B
 const NiRTTI NiZBufferProperty::rtti( "NiZBufferProperty", &NiProperty::rtti );
 
 /*
 ================
-NiZBufferProperty::Register
+NiZBufferProperty::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x810E80 ?Register@NiZBufferProperty@@SAHXZ
+// FUNCTION: STBC 0x810E80 ?RegisterLoader@NiZBufferProperty@@SAHXZ
 NiImplementRegister( NiZBufferProperty )
 
-// FUNCTION: STBC 0x00810fd0 _$E75
-// FUNCTION: STBC 0x00810ff0 _$E72
+// FUNCTION: STBC 0x00810fd0 _$E70
+// FUNCTION: STBC 0x00810ff0 _$E67
 // DATA: STBC 0x9A27D4
 NiPointer<NiZBufferProperty> NiZBufferProperty::defaultProperty;
 
 /*
 ===============================================================================
 
-	NiZBufferPropertyInit (name invented)
+	_NiZBufferPropertyInit (DamageTool.exe's name)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
 
 ===============================================================================
 */
-class NiZBufferPropertyInit {
+class _NiZBufferPropertyInit {
 public:
-	// FUNCTION: STBC 0x811050 ??0NiZBufferPropertyInit@@QAE@XZ
-	NiZBufferPropertyInit() { NiZBufferProperty::defaultProperty = new NiZBufferProperty; }
-	~NiZBufferPropertyInit() { NiZBufferProperty::defaultProperty = 0; }
+	// FUNCTION: STBC 0x811050 ??0_NiZBufferPropertyInit@@QAE@XZ
+	_NiZBufferPropertyInit() { NiZBufferProperty::defaultProperty = new NiZBufferProperty; }
+	~_NiZBufferPropertyInit() { NiZBufferProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x00811030 _$E80
-// FUNCTION: STBC 0x008110f0 _$E78
-static NiZBufferPropertyInit init;
+// FUNCTION: STBC 0x00811030 _$E75
+// FUNCTION: STBC 0x008110f0 _$E73
+static _NiZBufferPropertyInit init;
 
 /*
 ================
@@ -76,16 +74,29 @@ NiObject *NiZBufferProperty::CreateClone() {
 
 /*
 ================
-NiZBufferProperty::CreateObject
+NiZBufferProperty::CopyMembers
+
+NiZBufferProperty has no members of its own: NiProperty's are copied.
+CreateClone expands it. The name is DamageTool.exe's, as for the other properties' copies.
+================
+*/
+// FUNCTION: STBC 0x811190
+void NiZBufferProperty::CopyMembers( NiZBufferProperty *dest ) {
+	NiProperty::CopyMembers( dest );
+}
+
+/*
+================
+NiZBufferProperty::CreateFromStream
 
 Creates the property and loads it, with a record for NiObjectNET's link
 IDs.
 ================
 */
 // FUNCTION: STBC 0x8111A0
-void NiZBufferProperty::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiZBufferProperty::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiZBufferProperty *zbuffer = new NiZBufferProperty;
-	stream.SetLoadRecord( new NiZBufferPropertyLoadRecord );
+	stream.SetLoadRecord( new NiZBufferProperty::LinkRecord );
 	zbuffer->LoadBinary( stream );
 	object = zbuffer;
 }

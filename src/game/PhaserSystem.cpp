@@ -23,20 +23,20 @@
 #include "NiMain.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x005742b0 _$E279
-// FUNCTION: STBC 0x005742c0 _$E276
-// FUNCTION: STBC 0x005742d0 _$E278
-// FUNCTION: STBC 0x005742e0 _$E277
-// FUNCTION: STBC 0x005742f0 _$E285
-// FUNCTION: STBC 0x00574300 _$E282
-// FUNCTION: STBC 0x00574310 _$E284
-// FUNCTION: STBC 0x00574320 _$E283
+// FUNCTION: STBC 0x005742b0 _$E182
+// FUNCTION: STBC 0x005742c0 _$E179
+// FUNCTION: STBC 0x005742d0 _$E181
+// FUNCTION: STBC 0x005742e0 _$E180
+// FUNCTION: STBC 0x005742f0 _$E188
+// FUNCTION: STBC 0x00574300 _$E185
+// FUNCTION: STBC 0x00574310 _$E187
+// FUNCTION: STBC 0x00574320 _$E186
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00574330 _$E66
-// FUNCTION: STBC 0x00574340 _$E65
-// FUNCTION: STBC 0x00574350 _$E291
-// FUNCTION: STBC 0x00574360 _$E290
+// FUNCTION: STBC 0x00574330 _$E73
+// FUNCTION: STBC 0x00574340 _$E72
+// FUNCTION: STBC 0x00574350 _$E194
+// FUNCTION: STBC 0x00574360 _$E193
 // FUNCTION: STBC 0x00574370 _$E77
 // FUNCTION: STBC 0x00574380 _$E76
 // FUNCTION: STBC 0x00574390 _$E81
@@ -45,18 +45,18 @@
 // FUNCTION: STBC 0x005743c0 _$E84
 // FUNCTION: STBC 0x005743d0 _$E89
 // FUNCTION: STBC 0x005743e0 _$E88
-// FUNCTION: STBC 0x005743f0 _$E208
-// FUNCTION: STBC 0x00574400 _$E207
-// FUNCTION: STBC 0x00574410 _$E150
-// FUNCTION: STBC 0x00574420 _$E149
-// FUNCTION: STBC 0x00574430 _$E163
-// FUNCTION: STBC 0x00574440 _$E162
-// FUNCTION: STBC 0x00574450 _$E213
-// FUNCTION: STBC 0x00574460 _$E212
+// FUNCTION: STBC 0x005743f0 _$E106
+// FUNCTION: STBC 0x00574400 _$E105
+// FUNCTION: STBC 0x00574410 _$E201
+// FUNCTION: STBC 0x00574420 _$E200
+// FUNCTION: STBC 0x00574430 _$E214
+// FUNCTION: STBC 0x00574440 _$E213
+// FUNCTION: STBC 0x00574450 _$E111
+// FUNCTION: STBC 0x00574460 _$E110
 // FUNCTION: STBC 0x00574470 _$E296
 // FUNCTION: STBC 0x00574480 _$E295
-// FUNCTION: STBC 0x00574490 _$E217
-// FUNCTION: STBC 0x005744a0 _$E216
+// FUNCTION: STBC 0x00574490 _$E115
+// FUNCTION: STBC 0x005744a0 _$E114
 // FUNCTION: STBC 0x005744b0 _$E300
 // FUNCTION: STBC 0x005744c0 _$E299
 // FUNCTION: STBC 0x005744d0 _$E307
@@ -65,20 +65,20 @@
 // FUNCTION: STBC 0x00574500 _$E337
 // FUNCTION: STBC 0x00574510 _$E342
 // FUNCTION: STBC 0x00574520 _$E341
-// FUNCTION: STBC 0x00574530 _$E108
-// FUNCTION: STBC 0x00574540 _$E107
-// FUNCTION: STBC 0x00574550 _$E225
-// FUNCTION: STBC 0x00574560 _$E224
-// FUNCTION: STBC 0x00574570 _$E232
-// FUNCTION: STBC 0x00574580 _$E231
-// FUNCTION: STBC 0x00574590 _$E236
-// FUNCTION: STBC 0x005745a0 _$E235
-// FUNCTION: STBC 0x005745b0 _$E240
-// FUNCTION: STBC 0x005745c0 _$E239
-// FUNCTION: STBC 0x005745d0 _$E244
-// FUNCTION: STBC 0x005745e0 _$E243
-// FUNCTION: STBC 0x005745f0 _$E250
-// FUNCTION: STBC 0x00574600 _$E249
+// FUNCTION: STBC 0x00574530 _$E219
+// FUNCTION: STBC 0x00574540 _$E218
+// FUNCTION: STBC 0x00574550 _$E128
+// FUNCTION: STBC 0x00574560 _$E127
+// FUNCTION: STBC 0x00574570 _$E132
+// FUNCTION: STBC 0x00574580 _$E131
+// FUNCTION: STBC 0x00574590 _$E136
+// FUNCTION: STBC 0x005745a0 _$E135
+// FUNCTION: STBC 0x005745b0 _$E143
+// FUNCTION: STBC 0x005745c0 _$E142
+// FUNCTION: STBC 0x005745d0 _$E147
+// FUNCTION: STBC 0x005745e0 _$E146
+// FUNCTION: STBC 0x005745f0 _$E153
+// FUNCTION: STBC 0x00574600 _$E152
 // FUNCTION: STBC 0x00574610 _$E346
 // FUNCTION: STBC 0x00574620 _$E345
 // FUNCTION: STBC 0x00574630 _$E350
@@ -91,20 +91,20 @@
 // FUNCTION: STBC 0x005746a0 _$E361
 // FUNCTION: STBC 0x005746b0 _$E366
 // FUNCTION: STBC 0x005746c0 _$E365
-// FUNCTION: STBC 0x005746d0 _$E254
-// FUNCTION: STBC 0x005746e0 _$E253
+// FUNCTION: STBC 0x005746d0 _$E157
+// FUNCTION: STBC 0x005746e0 _$E156
 // FUNCTION: STBC 0x005746f0 _$E370
 // FUNCTION: STBC 0x00574700 _$E369
 // FUNCTION: STBC 0x00574710 _$E374
 // FUNCTION: STBC 0x00574720 _$E373
 // FUNCTION: STBC 0x00574730 _$E378
 // FUNCTION: STBC 0x00574740 _$E377
-// FUNCTION: STBC 0x00574750 _$E113
-// FUNCTION: STBC 0x00574760 _$E112
+// FUNCTION: STBC 0x00574750 _$E224
+// FUNCTION: STBC 0x00574760 _$E223
 // FUNCTION: STBC 0x00574770 _$E382
 // FUNCTION: STBC 0x00574780 _$E381
-// FUNCTION: STBC 0x00574790 _$E118
-// FUNCTION: STBC 0x005747a0 _$E117
+// FUNCTION: STBC 0x00574790 _$E229
+// FUNCTION: STBC 0x005747a0 _$E228
 // FUNCTION: STBC 0x005747b0 _$E386
 // FUNCTION: STBC 0x005747c0 _$E385
 // FUNCTION: STBC 0x005747d0 _$E390
@@ -113,42 +113,42 @@
 // FUNCTION: STBC 0x00574800 _$E393
 // FUNCTION: STBC 0x00574810 _$E398
 // FUNCTION: STBC 0x00574820 _$E397
-// FUNCTION: STBC 0x00574830 _$E127
-// FUNCTION: STBC 0x00574840 _$E126
+// FUNCTION: STBC 0x00574830 _$E234
+// FUNCTION: STBC 0x00574840 _$E233
 // FUNCTION: STBC 0x00574850 _$E402
 // FUNCTION: STBC 0x00574860 _$E401
 // FUNCTION: STBC 0x00574870 _$E406
 // FUNCTION: STBC 0x00574880 _$E405
 // FUNCTION: STBC 0x00574890 _$E410
 // FUNCTION: STBC 0x005748a0 _$E409
-// FUNCTION: STBC 0x005748b0 _$E133
-// FUNCTION: STBC 0x005748c0 _$E132
-// FUNCTION: STBC 0x005748d0 _$E138
-// FUNCTION: STBC 0x005748e0 _$E137
-// FUNCTION: STBC 0x005748f0 _$E168
-// FUNCTION: STBC 0x00574900 _$E167
+// FUNCTION: STBC 0x005748b0 _$E240
+// FUNCTION: STBC 0x005748c0 _$E239
+// FUNCTION: STBC 0x005748d0 _$E245
+// FUNCTION: STBC 0x005748e0 _$E244
+// FUNCTION: STBC 0x005748f0 _$E255
+// FUNCTION: STBC 0x00574900 _$E254
 // FUNCTION: STBC 0x00574940 _$E414
 // FUNCTION: STBC 0x00574950 _$E413
-// FUNCTION: STBC 0x00574960 _$E173
-// FUNCTION: STBC 0x00574970 _$E172
+// FUNCTION: STBC 0x00574960 _$E260
+// FUNCTION: STBC 0x00574970 _$E259
 // FUNCTION: STBC 0x00574980 _$E418
 // FUNCTION: STBC 0x00574990 _$E417
 // FUNCTION: STBC 0x005749a0 _$E422
 // FUNCTION: STBC 0x005749b0 _$E421
-// FUNCTION: STBC 0x005749c0 _$E178
-// FUNCTION: STBC 0x005749d0 _$E177
+// FUNCTION: STBC 0x005749c0 _$E265
+// FUNCTION: STBC 0x005749d0 _$E264
 // FUNCTION: STBC 0x005749e0 _$E426
 // FUNCTION: STBC 0x005749f0 _$E425
-// FUNCTION: STBC 0x00574a00 _$E143
-// FUNCTION: STBC 0x00574a10 _$E142
+// FUNCTION: STBC 0x00574a00 _$E250
+// FUNCTION: STBC 0x00574a10 _$E249
 // FUNCTION: STBC 0x00574a20 _$E430
 // FUNCTION: STBC 0x00574a30 _$E429
 // FUNCTION: STBC 0x00574a40 _$E434
 // FUNCTION: STBC 0x00574a50 _$E433
-// FUNCTION: STBC 0x00574a60 _$E183
-// FUNCTION: STBC 0x00574a70 _$E182
-// FUNCTION: STBC 0x00574a80 _$E188
-// FUNCTION: STBC 0x00574a90 _$E187
+// FUNCTION: STBC 0x00574a60 _$E270
+// FUNCTION: STBC 0x00574a70 _$E269
+// FUNCTION: STBC 0x00574a80 _$E275
+// FUNCTION: STBC 0x00574a90 _$E274
 // FUNCTION: STBC 0x00574aa0 _$E438
 // FUNCTION: STBC 0x00574ab0 _$E437
 // FUNCTION: STBC 0x00574ac0 _$E442
@@ -165,14 +165,14 @@
 // FUNCTION: STBC 0x00574b70 _$E461
 // FUNCTION: STBC 0x00574b80 _$E466
 // FUNCTION: STBC 0x00574b90 _$E465
-// FUNCTION: STBC 0x00574ba0 _$E193
-// FUNCTION: STBC 0x00574bb0 _$E192
+// FUNCTION: STBC 0x00574ba0 _$E280
+// FUNCTION: STBC 0x00574bb0 _$E279
 // FUNCTION: STBC 0x00574bc0 _$E470
 // FUNCTION: STBC 0x00574bd0 _$E469
-// FUNCTION: STBC 0x00574be0 _$E198
-// FUNCTION: STBC 0x00574bf0 _$E197
-// FUNCTION: STBC 0x00574c00 _$E203
-// FUNCTION: STBC 0x00574c10 _$E202
+// FUNCTION: STBC 0x00574be0 _$E285
+// FUNCTION: STBC 0x00574bf0 _$E284
+// FUNCTION: STBC 0x00574c00 _$E290
+// FUNCTION: STBC 0x00574c10 _$E289
 // FUNCTION: STBC 0x00574cf0 _$E319
 // FUNCTION: STBC 0x00574d00 _$E318
 // FUNCTION: STBC 0x00574d10 _$E324
@@ -181,8 +181,8 @@
 // FUNCTION: STBC 0x00574d40 _$E327
 
 // Standard streams, handler tables and other file-scope statics.
-// FUNCTION: STBC 0x00573b80 _$E484
-// FUNCTION: STBC 0x00573ba0 _$E483
+// FUNCTION: STBC 0x00574910 _$E484
+// FUNCTION: STBC 0x00574930 _$E483
 // FUNCTION: STBC 0x00573c10 _$E476
 // FUNCTION: STBC 0x00573c20 _$E472
 // FUNCTION: STBC 0x00573c30 _$E475
@@ -197,7 +197,7 @@ The object as a PhaserSystem; NULL when it is none.
 */
 // FUNCTION: STBC 0x00573c60
 PhaserSystem *PhaserSystem::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( PHASERSYSTEM_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_PHASER_SYSTEM ) ) {
 		return (PhaserSystem *)object;
 	}
 	return NULL;
@@ -224,7 +224,7 @@ PhaserSystem::GetObjType
 */
 // FUNCTION: STBC 0x00573cf0
 int PhaserSystem::GetObjType( void ) {
-	return PHASERSYSTEM_TYPE;
+	return CT_PHASER_SYSTEM;
 }
 
 /*
@@ -311,15 +311,15 @@ void PhaserSystem::RegisterHandlers( void ) {
 
 /*
 ================
-PhaserSystem::VirtualSlot34
+PhaserSystem::StartFiringAtTarget
 
 Starts firing at the target and offset; in a multiplayer game, a system that is
 trying to fire tells the others with a StartFiringEvent (ET_START_FIRING_NOTIFY).
 ================
 */
 // FUNCTION: STBC 0x00573ea0
-void PhaserSystem::VirtualSlot34( ObjectClass *target, NiPoint3 *offset ) {
-	WeaponSystem::VirtualSlot34( target, offset );
+void PhaserSystem::StartFiringAtTarget( ObjectClass *target, NiPoint3 *offset ) {
+	WeaponSystem::StartFiringAtTarget( target, offset );
 	if ( g_kUtopiaModule.IsMultiplayer() && tryingToFire && unknownA4 ) {
 		StartFiringEvent *event = new StartFiringEvent;
 		event->SetEventType( ET_START_FIRING_NOTIFY );
@@ -351,12 +351,12 @@ void PhaserSystem::StopFiring( void ) {
 
 /*
 ================
-PhaserSystem::WriteToStream
+PhaserSystem::Serialize
 ================
 */
 // FUNCTION: STBC 0x00573fb0
-bool PhaserSystem::WriteToStream( TGStream *stream ) {
-	if ( !WeaponSystem::WriteToStream( stream ) ) {
+bool PhaserSystem::Serialize( TGStream *stream ) {
+	if ( !WeaponSystem::Serialize( stream ) ) {
 		return false;
 	}
 
@@ -366,12 +366,12 @@ bool PhaserSystem::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-PhaserSystem::ReadFromStream
+PhaserSystem::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x00573fe0
-bool PhaserSystem::ReadFromStream( TGStream *stream ) {
-	if ( !WeaponSystem::ReadFromStream( stream ) ) {
+bool PhaserSystem::UnSerialize( TGStream *stream ) {
+	if ( !WeaponSystem::UnSerialize( stream ) ) {
 		return false;
 	}
 
@@ -381,7 +381,7 @@ bool PhaserSystem::ReadFromStream( TGStream *stream ) {
 
 /*
 ================
-PhaserSystem::VirtualSlot38
+PhaserSystem::StopFiringAtTargetNotify
 
 In a multiplayer game, a firing system that was trying to fire tells the
 others which target it stopped firing at, with
@@ -390,7 +390,7 @@ at it.
 ================
 */
 // FUNCTION: STBC 0x00574010
-void PhaserSystem::VirtualSlot38( ObjectClass *target ) {
+void PhaserSystem::StopFiringAtTargetNotify( ObjectClass *target ) {
 	WeaponSystem::StopFiringAtTarget( target );
 	if ( g_kUtopiaModule.IsMultiplayer() && unknownA4 && tryingToFire ) {
 		TGObjPtrEvent *event = new TGObjPtrEvent;
@@ -414,7 +414,7 @@ void PhaserSystem::StartFiringHandler( TGEvent *event ) {
 	StartFiringEvent *startEvent = (StartFiringEvent *)event;
 	unknownA4 = false;
 	NiPoint3 offset = *startEvent->GetOffset();
-	VirtualSlot34( startEvent->GetTarget(), &offset );
+	StartFiringAtTarget( startEvent->GetTarget(), &offset );
 	unknownA4 = true;
 	CallNextHandler( event );
 }
@@ -445,7 +445,7 @@ event is handled.
 // FUNCTION: STBC 0x00574140
 void PhaserSystem::StopFiringAtTargetHandler( TGEvent *event ) {
 	unknownA4 = false;
-	VirtualSlot38( (ObjectClass *)( (TGObjPtrEvent *)event )->GetObjPtr() );
+	StopFiringAtTargetNotify( (ObjectClass *)( (TGObjPtrEvent *)event )->GetObjPtr() );
 	unknownA4 = true;
 	CallNextHandler( event );
 }
@@ -465,14 +465,14 @@ void PhaserSystem::SetPhaserLevelHandler( TGEvent *event ) {
 
 /*
 ================
-PhaserSystem::VirtualSlot26
+PhaserSystem::WriteNetState
 
 After WeaponSystem's state, the power level.
 ================
 */
 // FUNCTION: STBC 0x005741a0
-void PhaserSystem::VirtualSlot26( TGStream *stream ) {
-	WeaponSystem::VirtualSlot26( stream );
+void PhaserSystem::WriteNetState( TGStream *stream ) {
+	WeaponSystem::WriteNetState( stream );
 
 	stream->WriteChar( (char)powerLevel );
 	stream->GetPos();
@@ -480,14 +480,14 @@ void PhaserSystem::VirtualSlot26( TGStream *stream ) {
 
 /*
 ================
-PhaserSystem::VirtualSlot27
+PhaserSystem::ReadNetState
 
-Reads what VirtualSlot26 writes.
+Reads what WriteNetState writes.
 ================
 */
 // FUNCTION: STBC 0x005741d0
-void PhaserSystem::VirtualSlot27( TGStream *stream ) {
-	WeaponSystem::VirtualSlot27( stream );
+void PhaserSystem::ReadNetState( TGStream *stream ) {
+	WeaponSystem::ReadNetState( stream );
 
 	powerLevel = stream->ReadChar();
 	stream->GetPos();

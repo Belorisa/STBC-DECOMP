@@ -34,7 +34,7 @@ class TGSound;
 class TGStringEvent;
 
 // GetObjType's value for a TGSoundManager.
-#define TGSOUNDMANAGER_TYPE		0x301
+#define CT_SOUND_MANAGER		0x301
 
 // The event that deletes the sound its string names (invented name).
 #define ET_DELETE_SOUND			0x20005
@@ -80,10 +80,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0070a960 ?GetObjType@TGSoundManager@@UAEHXZ @game/TGSoundModule
-	virtual int		GetObjType( void ) { return TGSOUNDMANAGER_TYPE; }
+	virtual int		GetObjType( void ) { return CT_SOUND_MANAGER; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x0070a9b0 ?GetClassName@TGSoundManager@@UAEPADXZ @game/TGSoundModule
@@ -239,7 +239,7 @@ TGSoundManager::IsTypeOf
 */
 // FUNCTION: STBC 0x0070a970 ?IsTypeOf@TGSoundManager@@UAE_NH@Z @game/TGSoundModule
 inline bool TGSoundManager::IsTypeOf( int type ) {
-	if ( type == TGSOUNDMANAGER_TYPE ) {
+	if ( type == CT_SOUND_MANAGER ) {
 		return true;
 	}
 	return TGEventHandlerObject::IsTypeOf( type );

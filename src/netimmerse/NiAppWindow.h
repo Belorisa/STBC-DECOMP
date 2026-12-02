@@ -38,7 +38,7 @@ public:
 	// down again (Gamebryo lineage names)
 	void					StatusWindowCreate();
 	void					StatusWindowDestroy();
-	void					SetStatusPaneText( unsigned int pane, const char *text );
+	void					WriteToStatusWindow( unsigned int pane, const char *text );
 	// copies the caption into the title bar (Gamebryo lineage name)
 	void					SetWindowCaption( char *caption_ );
 

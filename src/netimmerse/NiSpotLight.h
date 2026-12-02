@@ -24,23 +24,23 @@
 #include "NiPointLight.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiSpotLightLoadRecord
-
-CreateObject (0x806F10) allocates 0x40 bytes and stores the effect's record
-layout under its own vptr (0x89A174); it adds nothing to it. The class name
-is invented, after NiPointLightLoadRecord.
-================
-*/
-// FUNCTION: STBC 0x807020 ??_GNiSpotLightLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x807040 ??1NiSpotLightLoadRecord@@UAE@XZ
-class NiSpotLightLoadRecord : public NiPointLightLoadRecord {
-};
-
 // FUNCTION: STBC 0x008074B0 ??_GNiSpotLight@@UAEPAXI@Z
 class NiSpotLight : public NiPointLight {
 public:
+	/*
+	================
+	NiSpotLight::LinkRecord
+
+	CreateFromStream (0x806F10) allocates 0x40 bytes and stores the effect's record
+	layout under its own vptr (0x89A174); it adds nothing to it. The class name
+	is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x807020 ??_GLinkRecord@NiSpotLight@@UAEPAXI@Z
+	// FUNCTION: STBC 0x807040 ??1LinkRecord@NiSpotLight@@UAE@XZ
+	class LinkRecord : public NiPointLight::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x008074A0 ?GetRTTI@NiSpotLight@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -57,7 +57,9 @@ public:
 
 	virtual					~NiSpotLight();
 
+protected:
 	virtual void			UpdateWorldData();
+public:
 
 	// FUNCTION: STBC 0x008074E0 ?GetEffectType@NiSpotLight@@UBEHXZ
 	virtual int				GetEffectType() const { return SPOT_LIGHT; }
@@ -71,8 +73,8 @@ public:
 	void					SetSpotAngle( float angle ) { spotAngle = angle; IncRevisionID(); }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

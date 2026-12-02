@@ -13,7 +13,7 @@ gives, per wall class, the order to check things in and when to stop and park.
 | [locals.md](locals.md) | `register` | Named locals, declaration order and evaluation order: what moves loads, frame slots and register choices |
 | [x87.md](x87.md) | `register` | Operand order on the FPU stack, and whether a float is copied through the FPU or with integer moves |
 | [data.md](data.md) | `referent` | Float constants, string pools, IAT slots, COMDAT copies and identity claims |
-| [statics.md](statics.md) | `referent` | `_$E` numbering, registration stubs, guard bytes, the inline flag a run's shape names, and what the static layout says about unit boundaries |
+| [statics.md](statics.md) | `referent` | `_$E` numbering, registration stubs, guard bytes, the inline flag a run's shape names, and what the static layout (initialiser runs, COMDAT pairs among them) says about unit boundaries and include order |
 | [class-model.md](class-model.md) | `structure` | Vtables, constructors and destructors, member and parameter types read from the code |
 | [lineage.md](lineage.md) |  | What the Gamebryo 1.1.2 SDK headers, the 1.2.2 source and the SDK's debug NetImmerse 3.1 (AnimOnly) give, and which compiler builds which units |
 | [crt.md](crt.md) |  | The C runtime, the C++ EH runtime and the floating-point library: what the VC6 sources lack |

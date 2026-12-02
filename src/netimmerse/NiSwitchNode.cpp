@@ -18,16 +18,16 @@
 #include "NiTriShapeData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007fcd60 _$E30
+// FUNCTION: STBC 0x007fcd60 _$E37
 // FUNCTION: STBC 0x007fcd70 _$E45
 // FUNCTION: STBC 0x007fcd80 _$E49
 // FUNCTION: STBC 0x007fcd90 _$E53
 // FUNCTION: STBC 0x007fcda0 _$E57
-// FUNCTION: STBC 0x007fcdb0 _$E181
-// FUNCTION: STBC 0x007fcdc0 _$E34
-// FUNCTION: STBC 0x007fcdd0 _$E123
-// FUNCTION: STBC 0x007fcde0 _$E136
-// FUNCTION: STBC 0x007fcdf0 _$E186
+// FUNCTION: STBC 0x007fcdb0 _$E79
+// FUNCTION: STBC 0x007fcdc0 _$E41
+// FUNCTION: STBC 0x007fcdd0 _$E86
+// FUNCTION: STBC 0x007fcde0 _$E99
+// FUNCTION: STBC 0x007fcdf0 _$E104
 // FUNCTION: STBC 0x007fce00 _$E191
 // FUNCTION: STBC 0x007fce10 _$E195
 // FUNCTION: STBC 0x007fce20 _$E199
@@ -48,10 +48,10 @@ const NiRTTI NiSwitchNode::rtti( "NiSwitchNode", &NiNode::rtti );
 
 /*
 ================
-NiSwitchNode::Register
+NiSwitchNode::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7FBAE0 ?Register@NiSwitchNode@@SAHXZ
+// FUNCTION: STBC 0x7FBAE0 ?RegisterLoader@NiSwitchNode@@SAHXZ
 NiImplementRegister( NiSwitchNode )
 
 /*
@@ -63,8 +63,8 @@ No child is active, and every child is updated.
 */
 // FUNCTION: STBC 0x7FBC30
 NiSwitchNode::NiSwitchNode() {
-	SetUpdateOnlyActive( false );
 	index = -1;
+	SetUpdateOnlyActive( false );
 	revisionID = 1;
 	savedTime = 0.0f;
 }
@@ -130,15 +130,15 @@ NiPointer<NiAVObject> NiSwitchNode::SetAt( unsigned int index_, NiAVObject *chil
 
 /*
 ================
-NiSwitchNode::VirtualSlot35
+NiSwitchNode::OnPreDisplay
 
 NiNode's, then an active child that missed updates while inactive is
 updated at the last update time.
 ================
 */
 // FUNCTION: STBC 0x7FC050
-void NiSwitchNode::VirtualSlot35( NiCamera *camera ) {
-	NiNode::VirtualSlot35( camera );
+void NiSwitchNode::OnPreDisplay( NiCamera *camera ) {
+	NiNode::OnPreDisplay( camera );
 	if ( index >= 0 && GetUpdateOnlyActive() ) {
 		NiAVObject *child = children.GetAt( index );
 		if ( childRevisionIDs.GetAt( index ) != revisionID ) {
@@ -224,7 +224,7 @@ void NiSwitchNode::UpdateModelBound() {
 	bool visible = false;	// (name invented; fits the /Od frame order)
 	for ( unsigned int i = 0; i < children.GetSize(); i++ ) {
 		NiAVObject *avObject = children.GetAt( i );	// (name invented; fits the /Od frame order)
-		if ( avObject && avObject->VirtualSlot26() ) {
+		if ( avObject && avObject->IsVisualObject() ) {
 			const NiBound &childWorldBound = avObject->GetWorldBound();	// (name invented; fits the /Od frame order)
 			NiPoint3 delta = childWorldBound.GetCenter() - worldTranslate;	// (name invented; fits the /Od frame order)
 			float oneOverScale = 1.0f / worldScale;	// (name invented; fits the /Od frame order)
@@ -246,27 +246,27 @@ void NiSwitchNode::UpdateModelBound() {
 
 /*
 ================
-NiSwitchNode::TestCollisions
+NiSwitchNode::TestCollision
 
 With only the active child updated, only the active child is tested;
 otherwise NiNode's test of every child.
 ================
 */
 // FUNCTION: STBC 0x7FC480
-bool NiSwitchNode::TestCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
+bool NiSwitchNode::TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
 	assert( record0.GetAVObject() == this );
 	if ( GetUpdateOnlyActive() ) {
 		if ( index >= 0 ) {
 			NiAVObject *child = GetAt( index );
 			if ( child ) {
 				NiCollisionRecord record( record0.GetRoot(), child, record0.GetUnknown08(), record0.GetUnknown0C(), -1 );
-				if ( record1.GetAVObject()->TestCollisions( deltaTime, record1, record ) ) {
+				if ( record1.GetAVObject()->TestCollision( deltaTime, record1, record ) ) {
 					return true;
 				}
 			}
 		}
 	} else {
-		return NiNode::TestCollisions( deltaTime, record0, record1 );
+		return NiNode::TestCollision( deltaTime, record0, record1 );
 	}
 	return false;
 }
@@ -275,7 +275,7 @@ bool NiSwitchNode::TestCollisions( float deltaTime, NiCollisionRecord &record0, 
 ================
 NiSwitchNode::FindCollisions
 
-As TestCollisions.
+As TestCollision.
 ================
 */
 // FUNCTION: STBC 0x7FC510
@@ -310,7 +310,7 @@ bool NiSwitchNode::FindIntersections( const NiPoint3 &origin, const NiPoint3 &di
 	if ( pick.GetObserveAppCullFlag() && GetAppCulled() ) {
 		return false;
 	}
-	if ( !TestRayBound( origin, dir ) ) {
+	if ( !FindBoundIntersect( origin, dir ) ) {
 		return false;
 	}
 	if ( pick.GetIntersectType() == NiPick::BOUND_INTERSECT && pick.GetPickType() == NiPick::FIND_FIRST ) {
@@ -361,15 +361,15 @@ void NiSwitchNode::CopyMembers( NiSwitchNode *dest ) {
 
 /*
 ================
-NiSwitchNode::CreateObject
+NiSwitchNode::CreateFromStream
 
 Creates the node and loads it.
 ================
 */
 // FUNCTION: STBC 0x7FC850
-void NiSwitchNode::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiSwitchNode::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiSwitchNode *node = new NiSwitchNode;
-	stream.SetLoadRecord( new NiSwitchNodeLoadRecord );
+	stream.SetLoadRecord( new NiSwitchNode::LinkRecord );
 	node->LoadBinary( stream );
 	object = node;
 }

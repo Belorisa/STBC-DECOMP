@@ -23,21 +23,21 @@
 #include "NiColorKey.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiColorDataLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a vtable
-of its own (0x898344). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x0079dac0 ??_GNiColorDataLoadRecord@@UAEPAXI@Z @netimmerse/NiColorData
-class NiColorDataLoadRecord : public NiObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x0079df90 ??_GNiColorData@@UAEPAXI@Z @netimmerse/NiColorData
 class NiColorData : public NiObject {
 public:
+	/*
+	================
+	NiColorData::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a vtable
+	of its own (0x898344). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x0079dac0 ??_GLinkRecord@NiColorData@@UAEPAXI@Z @netimmerse/NiColorData
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x79DF80 ?GetRTTI@NiColorData@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -80,8 +80,8 @@ public:
 							}
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

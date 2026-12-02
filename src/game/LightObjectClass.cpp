@@ -42,14 +42,14 @@
 // FUNCTION: STBC 0x00434090 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004329c0 _$E252
-// FUNCTION: STBC 0x004329d0 _$E251
-// FUNCTION: STBC 0x004329e0 _$E256
-// FUNCTION: STBC 0x004329f0 _$E255
-// FUNCTION: STBC 0x004340a0 _$E66
-// FUNCTION: STBC 0x004340b0 _$E65
-// FUNCTION: STBC 0x004340c0 _$E260
-// FUNCTION: STBC 0x004340d0 _$E259
+// FUNCTION: STBC 0x004329c0 _$E164
+// FUNCTION: STBC 0x004329d0 _$E163
+// FUNCTION: STBC 0x004329e0 _$E168
+// FUNCTION: STBC 0x004329f0 _$E167
+// FUNCTION: STBC 0x004340a0 _$E73
+// FUNCTION: STBC 0x004340b0 _$E72
+// FUNCTION: STBC 0x004340c0 _$E172
+// FUNCTION: STBC 0x004340d0 _$E171
 // FUNCTION: STBC 0x004340e0 _$E77
 // FUNCTION: STBC 0x004340f0 _$E76
 // FUNCTION: STBC 0x00434100 _$E81
@@ -58,44 +58,44 @@
 // FUNCTION: STBC 0x00434130 _$E84
 // FUNCTION: STBC 0x00434140 _$E89
 // FUNCTION: STBC 0x00434150 _$E88
-// FUNCTION: STBC 0x00434160 _$E206
-// FUNCTION: STBC 0x00434170 _$E205
-// FUNCTION: STBC 0x004342c0 _$E148
-// FUNCTION: STBC 0x004342d0 _$E147
-// FUNCTION: STBC 0x004342e0 _$E161
-// FUNCTION: STBC 0x004342f0 _$E160
-// FUNCTION: STBC 0x00434300 _$E211
-// FUNCTION: STBC 0x00434310 _$E210
+// FUNCTION: STBC 0x00434160 _$E104
+// FUNCTION: STBC 0x00434170 _$E103
+// FUNCTION: STBC 0x004342c0 _$E179
+// FUNCTION: STBC 0x004342d0 _$E178
+// FUNCTION: STBC 0x004342e0 _$E192
+// FUNCTION: STBC 0x004342f0 _$E191
+// FUNCTION: STBC 0x00434300 _$E109
+// FUNCTION: STBC 0x00434310 _$E108
 // FUNCTION: STBC 0x00434330 _$E265
 // FUNCTION: STBC 0x00434340 _$E264
-// FUNCTION: STBC 0x00434350 _$E215
-// FUNCTION: STBC 0x00434360 _$E214
+// FUNCTION: STBC 0x00434350 _$E113
+// FUNCTION: STBC 0x00434360 _$E112
 // FUNCTION: STBC 0x00434370 _$E269
 // FUNCTION: STBC 0x00434380 _$E268
 // FUNCTION: STBC 0x00434390 _$E276
 // FUNCTION: STBC 0x004343a0 _$E275
-// FUNCTION: STBC 0x004343b0 _$E298
-// FUNCTION: STBC 0x004343c0 _$E297
-// FUNCTION: STBC 0x004343d0 _$E302
-// FUNCTION: STBC 0x004343e0 _$E301
-// FUNCTION: STBC 0x004343f0 _$E106
-// FUNCTION: STBC 0x00434400 _$E105
+// FUNCTION: STBC 0x004343b0 _$E295
+// FUNCTION: STBC 0x004343c0 _$E294
+// FUNCTION: STBC 0x004343d0 _$E299
+// FUNCTION: STBC 0x004343e0 _$E298
+// FUNCTION: STBC 0x004343f0 _$E197
+// FUNCTION: STBC 0x00434400 _$E196
 // FUNCTION: STBC 0x00434450 _$E284
 // FUNCTION: STBC 0x00434460 _$E283
-// FUNCTION: STBC 0x00434470 _$E291
-// FUNCTION: STBC 0x00434480 _$E290
-// FUNCTION: STBC 0x00434490 _$E306
-// FUNCTION: STBC 0x004344a0 _$E305
+// FUNCTION: STBC 0x00434470 _$E288
+// FUNCTION: STBC 0x00434480 _$E287
+// FUNCTION: STBC 0x00434490 _$E303
+// FUNCTION: STBC 0x004344a0 _$E302
 // FUNCTION: STBC 0x004344b0 _$E310
 // FUNCTION: STBC 0x004344c0 _$E309
 // FUNCTION: STBC 0x004344d0 _$E346
 // FUNCTION: STBC 0x004344e0 _$E345
 // FUNCTION: STBC 0x004344f0 _$E352
 // FUNCTION: STBC 0x00434500 _$E351
-// FUNCTION: STBC 0x00434510 _$E230
-// FUNCTION: STBC 0x00434520 _$E229
-// FUNCTION: STBC 0x00434530 _$E234
-// FUNCTION: STBC 0x00434540 _$E233
+// FUNCTION: STBC 0x00434510 _$E142
+// FUNCTION: STBC 0x00434520 _$E141
+// FUNCTION: STBC 0x00434530 _$E146
+// FUNCTION: STBC 0x00434540 _$E145
 // FUNCTION: STBC 0x00434550 _$E314
 // FUNCTION: STBC 0x00434560 _$E313
 // FUNCTION: STBC 0x00434570 _$E318
@@ -112,12 +112,12 @@
 // FUNCTION: STBC 0x00434620 _$E337
 // FUNCTION: STBC 0x00434630 _$E342
 // FUNCTION: STBC 0x00434640 _$E341
-// FUNCTION: STBC 0x00434650 _$E111
-// FUNCTION: STBC 0x00434660 _$E110
-// FUNCTION: STBC 0x00434670 _$E238
-// FUNCTION: STBC 0x00434680 _$E237
-// FUNCTION: STBC 0x00434690 _$E116
-// FUNCTION: STBC 0x004346a0 _$E115
+// FUNCTION: STBC 0x00434650 _$E202
+// FUNCTION: STBC 0x00434660 _$E201
+// FUNCTION: STBC 0x00434670 _$E150
+// FUNCTION: STBC 0x00434680 _$E149
+// FUNCTION: STBC 0x00434690 _$E207
+// FUNCTION: STBC 0x004346a0 _$E206
 // FUNCTION: STBC 0x004346b0 _$E356
 // FUNCTION: STBC 0x004346c0 _$E355
 // FUNCTION: STBC 0x004346d0 _$E360
@@ -126,42 +126,42 @@
 // FUNCTION: STBC 0x00434700 _$E363
 // FUNCTION: STBC 0x00434710 _$E368
 // FUNCTION: STBC 0x00434720 _$E367
-// FUNCTION: STBC 0x00434730 _$E125
-// FUNCTION: STBC 0x00434740 _$E124
+// FUNCTION: STBC 0x00434730 _$E130
+// FUNCTION: STBC 0x00434740 _$E129
 // FUNCTION: STBC 0x00434750 _$E372
 // FUNCTION: STBC 0x00434760 _$E371
 // FUNCTION: STBC 0x00434770 _$E376
 // FUNCTION: STBC 0x00434780 _$E375
 // FUNCTION: STBC 0x00434790 _$E380
 // FUNCTION: STBC 0x004347a0 _$E379
-// FUNCTION: STBC 0x004347b0 _$E131
-// FUNCTION: STBC 0x004347c0 _$E130
-// FUNCTION: STBC 0x004347d0 _$E136
-// FUNCTION: STBC 0x004347e0 _$E135
-// FUNCTION: STBC 0x004347f0 _$E166
-// FUNCTION: STBC 0x00434800 _$E165
-// FUNCTION: STBC 0x00434900 _$E242
-// FUNCTION: STBC 0x00434910 _$E241
-// FUNCTION: STBC 0x00434930 _$E171
-// FUNCTION: STBC 0x00434940 _$E170
+// FUNCTION: STBC 0x004347b0 _$E213
+// FUNCTION: STBC 0x004347c0 _$E212
+// FUNCTION: STBC 0x004347d0 _$E218
+// FUNCTION: STBC 0x004347e0 _$E217
+// FUNCTION: STBC 0x004347f0 _$E228
+// FUNCTION: STBC 0x00434800 _$E227
+// FUNCTION: STBC 0x00434900 _$E154
+// FUNCTION: STBC 0x00434910 _$E153
+// FUNCTION: STBC 0x00434930 _$E233
+// FUNCTION: STBC 0x00434940 _$E232
 // FUNCTION: STBC 0x00434950 _$E384
 // FUNCTION: STBC 0x00434960 _$E383
 // FUNCTION: STBC 0x004349a0 _$E388
 // FUNCTION: STBC 0x004349b0 _$E387
-// FUNCTION: STBC 0x004349c0 _$E176
-// FUNCTION: STBC 0x004349d0 _$E175
-// FUNCTION: STBC 0x004349e0 _$E246
-// FUNCTION: STBC 0x004349f0 _$E245
-// FUNCTION: STBC 0x00434a50 _$E141
-// FUNCTION: STBC 0x00434a60 _$E140
+// FUNCTION: STBC 0x004349c0 _$E238
+// FUNCTION: STBC 0x004349d0 _$E237
+// FUNCTION: STBC 0x004349e0 _$E158
+// FUNCTION: STBC 0x004349f0 _$E157
+// FUNCTION: STBC 0x00434a50 _$E223
+// FUNCTION: STBC 0x00434a60 _$E222
 // FUNCTION: STBC 0x00434a70 _$E392
 // FUNCTION: STBC 0x00434a80 _$E391
 // FUNCTION: STBC 0x00434a90 _$E396
 // FUNCTION: STBC 0x00434aa0 _$E395
-// FUNCTION: STBC 0x00434ab0 _$E181
-// FUNCTION: STBC 0x00434ac0 _$E180
-// FUNCTION: STBC 0x00434ad0 _$E186
-// FUNCTION: STBC 0x00434ae0 _$E185
+// FUNCTION: STBC 0x00434ab0 _$E243
+// FUNCTION: STBC 0x00434ac0 _$E242
+// FUNCTION: STBC 0x00434ad0 _$E248
+// FUNCTION: STBC 0x00434ae0 _$E247
 // FUNCTION: STBC 0x00434af0 _$E400
 // FUNCTION: STBC 0x00434b00 _$E399
 // FUNCTION: STBC 0x00434b10 _$E404
@@ -178,14 +178,14 @@
 // FUNCTION: STBC 0x00434bc0 _$E423
 // FUNCTION: STBC 0x00434bd0 _$E428
 // FUNCTION: STBC 0x00434be0 _$E427
-// FUNCTION: STBC 0x00434bf0 _$E191
-// FUNCTION: STBC 0x00434c00 _$E190
+// FUNCTION: STBC 0x00434bf0 _$E253
+// FUNCTION: STBC 0x00434c00 _$E252
 // FUNCTION: STBC 0x00434c10 _$E432
 // FUNCTION: STBC 0x00434c20 _$E431
-// FUNCTION: STBC 0x00434c30 _$E196
-// FUNCTION: STBC 0x00434c40 _$E195
-// FUNCTION: STBC 0x00434c50 _$E201
-// FUNCTION: STBC 0x00434c60 _$E200
+// FUNCTION: STBC 0x00434c30 _$E121
+// FUNCTION: STBC 0x00434c40 _$E120
+// FUNCTION: STBC 0x00434c50 _$E258
+// FUNCTION: STBC 0x00434c60 _$E257
 // FUNCTION: STBC 0x00434c70 _$E436
 // FUNCTION: STBC 0x00434c80 _$E435
 // FUNCTION: STBC 0x00434c90 _$E441
@@ -204,7 +204,7 @@ base classes.
 // FUNCTION: STBC 0x00432a50
 void LightObjectClass::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, LIGHTOBJECTCLASS_TYPE );
+		set->objectTable.Add( this, CT_LIGHT_OBJECT );
 		BaseObjectClass::AddToSet( set );
 	}
 }
@@ -217,7 +217,7 @@ LightObjectClass::RemoveFromSet
 // FUNCTION: STBC 0x00432a80
 void LightObjectClass::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, LIGHTOBJECTCLASS_TYPE );
+		set->objectTable.Remove( this, CT_LIGHT_OBJECT );
 		BaseObjectClass::RemoveFromSet( set );
 	}
 }
@@ -232,7 +232,7 @@ The set's light objects and their number; NULL and 0 when there are none.
 // FUNCTION: STBC 0x00432ab0
 LightObjectClass **LightObjectClass::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return (LightObjectClass **)set->objectTable.GetObjects( LIGHTOBJECTCLASS_TYPE, count );
+		return (LightObjectClass **)set->objectTable.GetObjects( CT_LIGHT_OBJECT, count );
 	}
 	*count = 0;
 	return NULL;
@@ -248,7 +248,7 @@ The number of the set's lights.
 // FUNCTION: STBC 0x00432ae0 ?GetNumClassObjects@LightObjectClass@@SAHPAVSetClass@@@Z
 int LightObjectClass::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( LIGHTOBJECTCLASS_TYPE );
+		return set->objectTable.GetNumObjects( CT_LIGHT_OBJECT );
 	}
 	return 0;
 }
@@ -265,12 +265,12 @@ the set is NULL; NULL when it is none or not a light object.
 LightObjectClass *LightObjectClass::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( LIGHTOBJECTCLASS_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_LIGHT_OBJECT ) ) {
 			return (LightObjectClass *)object;
 		}
 		return NULL;
 	}
-	return (LightObjectClass *)set->GetClassObject( LIGHTOBJECTCLASS_TYPE, id );
+	return (LightObjectClass *)set->GetClassObject( CT_LIGHT_OBJECT, id );
 }
 
 /*
@@ -288,11 +288,11 @@ LightObjectClass *LightObjectClass::GetObject( SetClass *set, char *name_ ) {
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( LIGHTOBJECTCLASS_TYPE, name_ );
+			object = sets[i]->GetClassObject( CT_LIGHT_OBJECT, name_ );
 		}
 		return (LightObjectClass *)object;
 	}
-	return (LightObjectClass *)set->GetClassObject( LIGHTOBJECTCLASS_TYPE, name_ );
+	return (LightObjectClass *)set->GetClassObject( CT_LIGHT_OBJECT, name_ );
 }
 
 /*
@@ -304,7 +304,7 @@ The object as a LightObjectClass; NULL when it is none.
 */
 // FUNCTION: STBC 0x00432bd0 ?Cast@LightObjectClass@@SAPAV1@PAVTGObject@@@Z
 LightObjectClass *LightObjectClass::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( LIGHTOBJECTCLASS_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_LIGHT_OBJECT ) ) {
 		return (LightObjectClass *)object;
 	}
 	return NULL;
@@ -333,7 +333,7 @@ LightObjectClass::GetObjType
 */
 // FUNCTION: STBC 0x00432c40
 int LightObjectClass::GetObjType( void ) {
-	return LIGHTOBJECTCLASS_TYPE;
+	return CT_LIGHT_OBJECT;
 }
 
 /*
@@ -685,7 +685,7 @@ void LightObjectClass::SetContainingSet( SetClass *set ) {
 
 /*
 ================
-LightObjectClass::WriteToStream
+LightObjectClass::Serialize
 
 The colours and the dimmer of the light, the position and attenuation of
 a point light, the direction and cone of a spot light, a code for the kind
@@ -695,8 +695,8 @@ is not written.
 ================
 */
 // FUNCTION: STBC 0x00433880
-bool LightObjectClass::WriteToStream( TGStream *stream ) {
-	if ( !BaseObjectClass::WriteToStream( stream ) ) {
+bool LightObjectClass::Serialize( TGStream *stream ) {
+	if ( !BaseObjectClass::Serialize( stream ) ) {
 		return false;
 	}
 	NiLight *light = GetNiLight();
@@ -756,7 +756,7 @@ bool LightObjectClass::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-LightObjectClass::ReadFromStream
+LightObjectClass::UnSerialize
 
 Makes the light the stream describes and lists the IDs of the objects it
 shines on alone. A directional light is made with the diffuse colour, the
@@ -767,8 +767,8 @@ the factories derive them again.
 */
 // FUNCTION: STBC 0x00433b40
 // DRAFT: frame now retail's; left: argument push order and loads in the spot and point cases (the creation calls' operands read in another order), and the count loop's layout
-bool LightObjectClass::ReadFromStream( TGStream *stream ) {
-	if ( !BaseObjectClass::ReadFromStream( stream ) ) {
+bool LightObjectClass::UnSerialize( TGStream *stream ) {
+	if ( !BaseObjectClass::UnSerialize( stream ) ) {
 		return false;
 	}
 	if ( !stream->ReadBool() ) {
@@ -835,7 +835,7 @@ bool LightObjectClass::ReadFromStream( TGStream *stream ) {
 LightObjectClass::VirtualSlot50
 
 Lights the objects of the list afresh, now that they may exist: the list
-holds the IDs ReadFromStream loaded.
+holds the IDs UnSerialize loaded.
 ================
 */
 // FUNCTION: STBC 0x00433e90

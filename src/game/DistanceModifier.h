@@ -51,9 +51,9 @@ public:
 	virtual float	ModifyDistance( float distance, NiPoint3 *from, NiPoint3 *to ) = 0;
 
 	// The base writes the type; the reader below has already taken it when
-	// ReadFromStream runs.
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	// UnSerialize runs.
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 
 	// A modifier in a stream: the type, then what the kind writes.
 	static bool		Write( DistanceModifier *modifier, TGStream *stream );
@@ -79,8 +79,8 @@ public:
 
 	// FUNCTION: STBC 0x0046d9b0 ?ModifyDistance@ScaleDistanceModifier@@UAEMMPAVNiPoint3@@0@Z
 	virtual float	ModifyDistance( float distance, NiPoint3 *from, NiPoint3 *to ) { return distance * factor; }
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 
 	void			SetFactor( float factor_ ) { factor = factor_; }
 
@@ -103,8 +103,8 @@ public:
 	virtual			~PlaneDistanceModifier( void );
 
 	virtual float	ModifyDistance( float distance, NiPoint3 *from, NiPoint3 *to );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 
 	// the plane through point with the given normal
 	void			SetPlane( const NiPoint3 &point, const NiPoint3 &normal_ );
@@ -142,8 +142,8 @@ public:
 	virtual			~SphereDistanceModifier( void );
 
 	virtual float	ModifyDistance( float distance, NiPoint3 *from, NiPoint3 *to );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 
 protected:
 	float			factor;					// 0x08
@@ -152,7 +152,7 @@ protected:
 public:
 	// takes over the sphere (invented name). Evidence: MetaNebula::AddSphere
 	// (0x59B520) expands an AddTail on the list at 0xC of its modifier, with
-	// the out-of-line NewItem 0x59C5C0.
+	// the out-of-line AllocNode 0x59C5C0.
 	void			AddSphere( DistanceSphere *sphere ) { spheres.AddTail( sphere ); }
 };
 

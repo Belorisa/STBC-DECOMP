@@ -30,7 +30,9 @@
 #include <string.h>
 #include "NiAVObject.h"
 #include "NiTriShapeDynamicData.h"
-#include "NiTSet.h"
+#include "NiTSimpleArray.h"
+#include "NiTSimpleMultArray.h"
+#include "NiBezierHash.h"
 
 class NiColorA;
 #include "NiPoint2.h"
@@ -39,191 +41,31 @@ class NiTriShapeData;
 
 /*
 ================
-NiBezierTextureSets
+NiBezierHashOwner
 
-The tessellated texture coordinates: setCount sets in one block, each with
-room for maxSize coordinates and its own used count, growing all sets
-together. An NiTSet of NiPoint2 per texture set; the class name is
-invented.
-
-Evidence: NiBezierPatch's buffer allocation (0x832C30) builds it (0x18
-bytes, vtable 0x89A958) when the patch has texture coordinates; the
-destructor (0x834B60) frees the counts, then the coordinates. Add
-(0x850D50) appends to one set and Realloc (0x850EC0) moves every set into
-a larger block. Retail keeps the NiBezierCylinder unit's out-of-line
-copies (its slot 41 calls Add); the evaluators' unit emits the same
-bodies.
-================
-*/
-// FUNCTION: STBC 0x834B60 ??_GNiBezierTextureSets@@UAEPAXI@Z @netimmerse/NiBezierPatch
-class NiBezierTextureSets {
-public:
-							// as its debug copy (AnimOnly.exe 0x4D4D80, NiTSimpleMultArray.inl)
-							NiBezierTextureSets( unsigned int setCount_, unsigned int maxSize_, unsigned int growBy_ ) {
-								assert( maxSize_ > 0 );
-								setCount = setCount_;
-								maxSize = maxSize_;
-								growBy = growBy_;
-								sizes = new unsigned int[setCount];
-								assert( sizes );
-								memset( sizes, 0, setCount * sizeof( unsigned int ) );
-								base = new NiPoint2[maxSize * setCount];
-								assert( base );
-							}
-	virtual					~NiBezierTextureSets() { delete [] sizes; delete [] base; }
-
-	NiPoint2 *				GetBase() const { return base; }
-	// the coordinate at the index of the set
-	// (out of line at 0x83A520, the NiBezierTriangle2 unit's copy)
-	// FUNCTION: STBC 0x83A520 ?GetAt@NiBezierTextureSets@@QBE?AVNiPoint2@@II@Z @netimmerse/NiBezierTriangle2
-	NiPoint2				GetAt( unsigned int set, unsigned int index ) const { return base[set * maxSize + index]; }
-	// appends the coordinate to the set and returns its index there
-	unsigned int			Add( unsigned int set, NiPoint2 coord );
-	// moves the sets into blocks of newMaxSize (Gamebryo lineage name)
-	void					Realloc( unsigned int newMaxSize );
-	// TODO identity: takes setCount_ sets (keeping the count when it is 0)
-	// and allocates every set anew, empty
-	// (out of line at 0x83A680, the NiBezierTriangle2 unit's copy)
-	// FUNCTION: STBC 0x83A680 ?Unknown83A680@NiBezierTextureSets@@QAEXI@Z @netimmerse/NiBezierTriangle2
-	void					Unknown83A680( unsigned int setCount_ ) {
-								if ( setCount_ ) {
-									setCount = setCount_;
-								}
-								delete [] base;
-								base = new NiPoint2[setCount * maxSize];
-								delete [] sizes;
-								sizes = new unsigned int[setCount];
-								memset( sizes, 0, setCount * sizeof( unsigned int ) );
-							}
-
-protected:
-	NiPoint2 *				base;			// setCount blocks of maxSize coordinates
-	unsigned int			setCount;
-	unsigned int			maxSize;		// coordinates each set has room for
-	unsigned int *			sizes;			// the used coordinates per set
-	unsigned int			growBy;			// 2, as NiTSet's
-};
-
-/*
-================
-NiBezierTextureSets::Add
-================
-*/
-// FUNCTION: STBC 0x850D50 ?Add@NiBezierTextureSets@@QAEIIVNiPoint2@@@Z @netimmerse/NiBezierCylinder
-inline unsigned int NiBezierTextureSets::Add( unsigned int set, NiPoint2 coord ) {
-	while ( sizes[set] >= maxSize ) {
-		Realloc( sizes[set] * growBy );
-	}
-	base[set * maxSize + sizes[set]] = coord;
-	return sizes[set]++;
-}
-
-/*
-================
-NiBezierTextureSets::Realloc
-
-Moves each set into a block of newMaxSize coordinates, unless that is the
-current size or would not hold the first set.
-================
-*/
-// FUNCTION: STBC 0x850EC0 ?Realloc@NiBezierTextureSets@@QAEXI@Z @netimmerse/NiBezierCylinder
-inline void NiBezierTextureSets::Realloc( unsigned int newMaxSize ) {
-	// BUG: only the first set's count is checked; a newMaxSize below a
-	// later set's count overruns that set's new block in the copy
-	if ( newMaxSize != maxSize && newMaxSize >= sizes[0] ) {
-		unsigned int oldMaxSize = maxSize;
-		maxSize = newMaxSize;
-		NiPoint2 *oldBase = base;
-		base = new NiPoint2[setCount * maxSize];
-		for ( unsigned int i = 0; i < setCount; i++ ) {
-			memcpy( base + i * maxSize, oldBase + i * oldMaxSize, sizes[i] * sizeof( NiPoint2 ) );
-		}
-		delete [] oldBase;
-	}
-}
-
-/*
-================
-NiBezierVertexCache
-
-The tessellators' map from a point of the parameter grid to the index of
-the vertex made for it, so that the triangles meeting at a point share its
-vertex. An entry holds while its stamp is the cache's; NextStamp empties
-the whole cache at once by moving to a new stamp, skipping 0. The class
-and member names are invented.
-
-Evidence: the tessellators reach it through the pointer at 0x9B2F80,
-bump the word at 0x04 (wrapping to 1) and store a value word and the stamp
-word into 4-byte entries; Get is out of line in the NiBezierTriangle unit
-(0x838D90) and Set in the NiBezierCylinder unit (0x850D20); the static
-destructor (0x8324D0) frees the entries, then the cache.
-================
-*/
-class NiBezierVertexCache {
-public:
-							~NiBezierVertexCache() { delete [] entries; }
-
-	// the vertex cached for the grid point, when it was set under the
-	// current stamp
-	// (out of line at 0x838D90, the NiBezierTriangle unit's copy)
-	// FUNCTION: STBC 0x838D90 ?Get@NiBezierVertexCache@@QAE_NGAAG@Z @netimmerse/NiBezierTriangle
-	bool					Get( unsigned short index, unsigned short &value ) {
-								if ( entries[index].stamp != stamp ) {
-									return false;
-								}
-								value = entries[index].value;
-								return true;
-							}
-	// whether the grid point has a vertex under the current stamp
-	bool					IsSet( unsigned short index ) const { return entries[index].stamp == stamp; }
-	// (out of line at 0x850D20, the NiBezierCylinder unit's copy)
-	// FUNCTION: STBC 0x850D20 ?Set@NiBezierVertexCache@@QAEXGG@Z @netimmerse/NiBezierCylinder
-	void					Set( unsigned short index, unsigned short value ) {
-								entries[index].value = value;
-								entries[index].stamp = stamp;
-							}
-	// empties the cache
-	void					NextStamp() {
-								if ( ++stamp == 0 ) {
-									stamp = 1;
-								}
-							}
-
-protected:
-	struct Entry {
-		unsigned short		value;		// the vertex index
-		unsigned short		stamp;		// the cache's stamp when it was set
-	};
-
-	Entry *					entries;	// one per grid point
-	unsigned short			stamp;
-};
-
-/*
-================
-NiBezierVertexCacheOwner
-
-Holds the one cache the tessellators share and frees it at exit. The class
-name is invented.
+Holds the one NiBezierHash the tessellators share and frees it at exit.
+The class name is invented.
 
 Evidence: the static initialiser (0x8324B0) zeroes the pointer at
 0x9B2F80 and registers a destructor (0x8324D0) that deletes the cache
-through it. Nothing in retail stores a cache into it. The owner is a
+through it. Nothing in retail stores a hash into it (the SDK's debug
+build, AnimOnly.exe, has the static object's constructor at 0x4D49C0
+store a new NiBezierHash into a pointer of its own). The owner is a
 global, not a static member of NiBezierPatch: that destructor has no
 destroy-once guard, which VC6 gives the exit destructors of static data
 members (the NiRTTI objects' at 0x832340).
 ================
 */
-class NiBezierVertexCacheOwner {
+class NiBezierHashOwner {
 public:
-							NiBezierVertexCacheOwner() { cache = 0; }
-							~NiBezierVertexCacheOwner() { delete cache; }
+							NiBezierHashOwner() { cache = 0; }
+							~NiBezierHashOwner() { delete cache; }
 
-	NiBezierVertexCache *	cache;
+	NiBezierHash *			cache;
 };
 
 // the grid-point vertex cache the tessellators share (name invented)
-extern NiBezierVertexCacheOwner	vertexCache;
+extern NiBezierHashOwner	vertexCache;
 
 // FUNCTION: STBC 0x8326A0 ??_GNiBezierPatch@@UAEPAXI@Z
 class NiBezierPatch : public NiAVObject {
@@ -249,35 +91,46 @@ public:
 	virtual NiPointer<NiPropertyState>	GetPropertyState();
 	virtual NiPointer<NiDynamicEffectState>	GetEffectState();
 	virtual void			Display( NiCamera *camera );
-	virtual bool			TestCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
+	virtual bool			TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
 	virtual int				FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
 	virtual bool			FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiPick &pick );
-	virtual void			VirtualSlot35( NiCamera *camera );
+	virtual void			OnPreDisplay( NiCamera *camera );
 	virtual void			UpdateWorldData();
 	virtual void			UpdateWorldBound();
 
-	// TODO identity: retessellates at the level, when it differs from the
-	// current one and does not exceed slot 40's
-	virtual void			VirtualSlot39( unsigned char level_ );
-	// TODO identity: the highest level slot 39 accepts
-	// FUNCTION: STBC 0x8326C0 ?VirtualSlot40@NiBezierPatch@@UAEEXZ
-	virtual unsigned char	VirtualSlot40() { return 0; }
-	// slot 43, then the evaluator: returns the index of the vertex added
-	virtual unsigned int	VirtualSlot41( float, float );
-	virtual bool			VirtualSlot42( unsigned short, unsigned short, unsigned char, unsigned char, unsigned char, short );
-	virtual void			VirtualSlot43( float, float );
-	// TODO identity: the two tessellators slot 39 picks by flag 0x10
-	virtual void			VirtualSlot44( unsigned char level_ );
-	virtual void			VirtualSlot45( unsigned char level_ );
-	virtual bool			VirtualSlot46( unsigned short, unsigned short, unsigned short, unsigned short );
+	// The tessellation interface the derived patches fill in. No build names
+	// these slots: every name of slots 39-50 below and in the derived patches
+	// is invented from what the code does.
+	// retessellates at the level, when it differs from the current one and
+	// does not exceed GetMaxLevel's (name invented)
+	virtual void			SetLevel( unsigned char level_ );
+	// the highest level SetLevel accepts (name invented)
+	// FUNCTION: STBC 0x8326C0 ?GetMaxLevel@NiBezierPatch@@UAEEXZ
+	virtual unsigned char	GetMaxLevel() { return 0; }
+	// ComputeWeights, then the evaluator: returns the index of the vertex
+	// added (name invented)
+	virtual unsigned int	AddVertex( float, float );
+	// a neighbour's question: whether the stretch of the shared edge is split
+	// (name invented)
+	virtual bool			IsEdgeSplit( unsigned short, unsigned short, unsigned char, unsigned char, unsigned char, short );
+	// the control points' blending weights at a parameter (name invented)
+	virtual void			ComputeWeights( float, float );
+	// the two tessellators Tessellate picks by the ADAPTIVE flag: a regular
+	// grid, or a refinement by the on-screen and flatness tests (names
+	// invented)
+	virtual void			TessellateUniform( unsigned char level_ );
+	virtual void			TessellateAdaptive( unsigned char level_ );
+	// whether a grid segment bends more than flatnessTolerance allows (name
+	// invented)
+	virtual bool			ExceedsFlatnessTolerance( unsigned short, unsigned short, unsigned short, unsigned short );
 
-							NiBezierPatch( unsigned short degree_, unsigned short controlPointCount_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool unknown08 );
-							NiBezierPatch( unsigned short degree_, unsigned short controlPointCount_, unsigned short *unknownE4_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool unknown08, unsigned short unknownD6_ );
+							NiBezierPatch( unsigned short degree_, unsigned short controlPointCount_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool computeNormals );
+							NiBezierPatch( unsigned short degree_, unsigned short controlPointCount_, unsigned short *ctrlIndex_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool computeNormals, unsigned short ctrlArraySize_ );
 							NiBezierPatch();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	// the mesh's control vertex arrays, which the patch does not own
 	void					SetArrays( NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_ );
@@ -286,56 +139,59 @@ public:
 	// 0x4DA120, 0x4DA140 and 0x4DA160, which NiBezierMesh's patch linking
 	// calls)
 	unsigned short			GetDegree() const { return degree; }
-	NiPoint3 *				GetCtrlPoint() const { return vertices; }
-	unsigned short *		GetCtrlIndex() const { return unknownE4; }
+	NiPoint3 *				GetCtrlPoint() const { return ctrlPoint; }
+	unsigned short *		GetCtrlIndex() const { return ctrlIndex; }
 	// the setters and the retessellation at the current level that
-	// NiBezierMesh's loops call (names invented; AnimOnly.exe 0x4DA370,
+	// NiBezierMesh's loops call (names invented after the members; AnimOnly.exe 0x4DA370,
 	// 0x4DA390, 0x4DA3D0 and 0x4DA340)
-	void					SetUnknown128( NiCamera *camera ) { unknown128 = camera; }
-	void					SetUnknownF8( float value ) {
-								if ( unknownF8 != value ) {
-									unknownF8 = value;
+	void					SetLodCamera( NiCamera *camera ) { lodCamera = camera; }
+	void					SetFlatnessTolerance( float value ) {
+								if ( flatnessTolerance != value ) {
+									flatnessTolerance = value;
 								}
 							}
-	void					SetUnknownFC( float value ) {
-								if ( unknownFC != value ) {
-									unknownFC = value;
+	void					SetScreenTolerance( float value ) {
+								if ( screenTolerance != value ) {
+									screenTolerance = value;
 								}
 							}
-	void					Retessellate() { Unknown8330E0( level ); }
-	// TODO identity: the texture set count, handed to the tessellated
-	// coordinates
+	void					Retessellate() { Tessellate( level ); }
+	// the texture set count, handed to the tessellated coordinates (name
+	// invented)
 	// (out of line at 0x83A650, the NiBezierTriangle2 unit's copy)
-	// FUNCTION: STBC 0x83A650 ?Unknown83A650@NiBezierPatch@@QAEXG@Z @netimmerse/NiBezierTriangle2
-	void					Unknown83A650( unsigned short textureSets_ ) {
+	// FUNCTION: STBC 0x83A650 ?SetTextureSets@NiBezierPatch@@QAEXG@Z @netimmerse/NiBezierTriangle2
+	void					SetTextureSets( unsigned short textureSets_ ) {
 								textureSets = textureSets_;
 								if ( textureCoordinates ) {
 									textureCoordinates->Unknown83A680( textureSets_ );
 								}
 							}
-	// TODO identity: sets flag 0x10 and retessellates when it changes
-	void					SetUnknown10( int unknown10 );
+	// sets the ADAPTIVE flag and retessellates when it changes (name invented)
+	void					SetAdaptive( int adaptive );
 	// the tessellated positions and normals in world space, updated first
 	// when the world transform has changed (names invented; nothing in
 	// retail calls them)
 	NiPoint3 *				GetWorldPositions();
 	NiPoint3 *				GetWorldNormals();
 
-	// TODO identity: flag 0x08, the constructors' last flag argument
-	bool					GetUnknown08() const { return ( flags >> UNKNOWN_08_POS ) & 1; }
+	// flag 0x08, the constructors' flag argument: the patch tessellates
+	// normals too (CreateSets adds SETS_NORMALS for it; name invented)
+	bool					GetComputeNormals() const { return ( flags >> UNKNOWN_08_POS ) & 1; }
+	// the constructors' setter (AnimOnly.exe 0x4D4C30: SetBit( value, 3 ))
+	void					SetComputeNormals( bool value ) { SetBit( value, UNKNOWN_08_POS ); }
 
 	// flags, past NiAVObject's
 	enum {
-		UNKNOWN_10_MASK		= 0x0010,	// picks slot 45 over slot 44 to tessellate
-		UNKNOWN_10_POS		= 4
+		ADAPTIVE_MASK		= 0x0010,	// picks TessellateAdaptive over TessellateUniform (name invented)
+		ADAPTIVE_POS		= 4
 	};
 
-	// unknown11C: the tessellated sets the patch has
+	// setFlags: the tessellated sets the patch has
 	enum {
 		SETS_TEXTURES		= 0x0001,
 		SETS_COLORS			= 0x0002,
 		SETS_NORMALS		= 0x0004,
-		SETS_UNKNOWN_E4		= 0x0008
+		SETS_INDEXED		= 0x0008	// the patch reads its points through ctrlIndex (name invented)
 	};
 
 	static const NiRTTI		rtti;
@@ -350,30 +206,32 @@ protected:
 	// invented)
 	void					CreateSets();
 
-	// the evaluators slot 41 calls, one per combination of SETS_ bits: each
+	// the evaluators AddVertex calls, one per combination of SETS_ bits: each
 	// adds the point at the parameters to the sets and returns the index of
-	// its vertex (TODO identity)
-	unsigned int			Unknown851330( float u, float v );
-	unsigned int			Unknown851400( float u, float v );
-	unsigned int			Unknown851620( float u, float v );
-	unsigned int			Unknown851840( float u, float v );
-	unsigned int			Unknown851B80( float u, float v );
-	unsigned int			Unknown851D90( float u, float v );
-	unsigned int			Unknown852130( float u, float v );
-	unsigned int			Unknown8524D0( float u, float v );
-	unsigned int			Unknown852980( float u, float v );
-	unsigned int			Unknown852A80( float u, float v );
-	unsigned int			Unknown852CD0( float u, float v );
-	unsigned int			Unknown852F00( float u, float v );
-	unsigned int			Unknown853260( float u, float v );
-	unsigned int			Unknown8534B0( float u, float v );
-	unsigned int			Unknown853870( float u, float v );
-	unsigned int			Unknown853C20( float u, float v );
+	// its vertex (names invented: Evaluate, Indexed for SETS_INDEXED, then P
+	// for the position and N, T and C for the normal, texture coordinates and
+	// color sets it fills)
+	unsigned int			EvaluateP( float u, float v );
+	unsigned int			EvaluatePT( float u, float v );
+	unsigned int			EvaluatePC( float u, float v );
+	unsigned int			EvaluatePTC( float u, float v );
+	unsigned int			EvaluatePN( float u, float v );
+	unsigned int			EvaluatePNT( float u, float v );
+	unsigned int			EvaluatePNC( float u, float v );
+	unsigned int			EvaluatePNTC( float u, float v );
+	unsigned int			EvaluateIndexedP( float u, float v );
+	unsigned int			EvaluateIndexedPT( float u, float v );
+	unsigned int			EvaluateIndexedPC( float u, float v );
+	unsigned int			EvaluateIndexedPTC( float u, float v );
+	unsigned int			EvaluateIndexedPN( float u, float v );
+	unsigned int			EvaluateIndexedPNT( float u, float v );
+	unsigned int			EvaluateIndexedPNC( float u, float v );
+	unsigned int			EvaluateIndexedPNTC( float u, float v );
 	static unsigned int		( NiBezierPatch::*evaluators[16] )( float u, float v );
 
-	// TODO identity: rebuilds the vertex sets at the level and hands them
-	// to the triangle data
-	void					Unknown8330E0( unsigned char level_ );
+	// rebuilds the vertex sets at the level and hands them to the triangle
+	// data (name invented)
+	void					Tessellate( unsigned char level_ );
 
 	// carries the tessellated sets into world space (name invented)
 	void					UpdateWorldSets();
@@ -383,35 +241,42 @@ protected:
 	unsigned short			degree;				// of the surface: NiBezierTriangle has ( degree + 1 ) * ( degree + 2 ) / 2 control points, NiBezierRectangle ( degree + 1 ) squared
 	unsigned short			controlPointCount;
 	unsigned short			textureSets;		// 1 with texture coordinates, else 0
-	unsigned short			unknownD6;
-	NiPoint3 *				vertices;			// the mesh's arrays, not owned when unknownE4 is set
-	NiPoint2 *				textures;
-	NiColorA *				colors;
-	unsigned short *		unknownE4;			// owned: the control points' indices into the arrays (the evaluators read vertices[unknownE4[i]]); freed in place of the arrays when set
-	// heap arrays of controlPointCount words, set by slot 43: the control
+	unsigned short			ctrlArraySize;		// the points in each control array, the stride of a texture set (name invented; the debug copy's second constructor asserts pSharedCtrlPoint)
+	// the control point arrays, their indices and their weights: AnimOnly.exe
+	// 0x4D3B60 (NiBezierPatch.cpp, CopyMembers) asserts m_pCtrlIndex,
+	// m_pCtrlPoint, m_pCtrlTexture, m_pCtrlColor, m_pWeight, m_pDuWeight and
+	// m_pDvWeight (weights keeps its plural: the evaluators' local weight)
+	NiPoint3 *				ctrlPoint;			// the mesh's arrays, not owned when ctrlIndex is set
+	NiPoint2 *				ctrlTexture;
+	NiColorA *				ctrlColor;
+	unsigned short *		ctrlIndex;			// owned: the control points' indices into the arrays (the evaluators read ctrlPoint[ctrlIndex[i]]); freed in place of the arrays when set
+	// heap arrays of controlPointCount words, set by ComputeWeights: the control
 	// points' blending weights at a parameter, and their derivatives with
 	// each of the two parameters (the latter when the patch has normals)
 	float *				weights;
-	float *				uDerivatives;
-	float *				vDerivatives;
+	float *				duWeight;
+	float *				dvWeight;
 	unsigned char			level;
-	float					unknownF8;			// 0.1 (TODO identity)
-	float					unknownFC;			// 4.0 (TODO identity)
+	// 0.1: ExceedsFlatnessTolerance splits a segment whose bend exceeds this
+	// fraction of its chord; 4.0: a segment splits whose length on screen, in
+	// pixels, exceeds this many times its summed depths (names invented)
+	float					flatnessTolerance;
+	float					screenTolerance;
 	unsigned short			vertexCount;		// of the tessellated sets
-	NiTSet<NiPoint3> *		positions;			// owned tessellated sets
-	NiTSet<NiPoint3> *		normals;
-	NiBezierTextureSets *	textureCoordinates;
-	NiTSet<NiColorA> *		vertexColors;
+	NiTSimpleArray<NiPoint3> *		positions;			// owned tessellated sets
+	NiTSimpleArray<NiPoint3> *		normals;
+	NiTSimpleMultArray<NiPoint2> *	textureCoordinates;
+	NiTSimpleArray<NiColorA> *		vertexColors;
 	unsigned short			triangleCount;
-	NiTSet<unsigned short> *	triangles;
-	unsigned short			unknown11C;			// SETS_ bits
-	unsigned int			( NiBezierPatch::*unknown120 )( float, float );	// evaluators[unknown11C]
+	NiTSimpleArray<unsigned short> *	triangles;
+	unsigned short			setFlags;			// SETS_ bits (name invented)
+	unsigned int			( NiBezierPatch::*evaluator )( float, float );	// evaluators[setFlags] (name invented)
 	NiPointer<NiTriShapeData>	data;
-	NiCamera *				unknown128;			// the first camera slot 35 is given (TODO identity)
+	NiCamera *				lodCamera;			// the first camera OnPreDisplay is given: the on-screen tests project through it (name invented)
 	NiBound					modelBound;
 	bool					worldSetsStale;		// set by UpdateWorldData, cleared by UpdateWorldSets
-	NiTSet<NiPoint3> *		worldPositions;		// owned: the tessellated sets in world space
-	NiTSet<NiPoint3> *		worldNormals;
+	NiTSimpleArray<NiPoint3> *		worldPositions;		// owned: the tessellated sets in world space
+	NiTSimpleArray<NiPoint3> *		worldNormals;
 };
 
 NiRegisterStream( NiBezierPatch );

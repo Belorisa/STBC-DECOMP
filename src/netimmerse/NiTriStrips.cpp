@@ -7,22 +7,22 @@
 #include "NiTriStrips.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080f510 _$E30
+// FUNCTION: STBC 0x0080f510 _$E37
 // FUNCTION: STBC 0x0080f520 _$E45
 // FUNCTION: STBC 0x0080f530 _$E49
 // FUNCTION: STBC 0x0080f540 _$E53
 // FUNCTION: STBC 0x0080f550 _$E57
-// FUNCTION: STBC 0x0080f560 _$E181
+// FUNCTION: STBC 0x0080f560 _$E79
 // FUNCTION: STBC 0x0080f570 _$E214
-// FUNCTION: STBC 0x0080f580 _$E221
-// FUNCTION: STBC 0x0080f590 _$E225
+// FUNCTION: STBC 0x0080f580 _$E218
+// FUNCTION: STBC 0x0080f590 _$E222
 // FUNCTION: STBC 0x0080f5a0 _$E229
 // FUNCTION: STBC 0x0080f5b0 _$E233
 // FUNCTION: STBC 0x0080f600 _$E237
-// FUNCTION: STBC 0x0080f610 _$E34
-// FUNCTION: STBC 0x0080f620 _$E123
-// FUNCTION: STBC 0x0080f630 _$E136
-// FUNCTION: STBC 0x0080f640 _$E186
+// FUNCTION: STBC 0x0080f610 _$E41
+// FUNCTION: STBC 0x0080f620 _$E86
+// FUNCTION: STBC 0x0080f630 _$E99
+// FUNCTION: STBC 0x0080f640 _$E104
 // FUNCTION: STBC 0x0080f650 _$E191
 // FUNCTION: STBC 0x0080f660 _$E195
 // FUNCTION: STBC 0x0080f670 _$E199
@@ -42,10 +42,10 @@ const NiRTTI NiTriStrips::rtti( "NiTriStrips", &NiTriBasedGeom::rtti );
 
 /*
 ================
-NiTriStrips::Register
+NiTriStrips::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x80EC30 ?Register@NiTriStrips@@SAHXZ
+// FUNCTION: STBC 0x80EC30 ?RegisterLoader@NiTriStrips@@SAHXZ
 NiImplementRegister( NiTriStrips )
 
 /*
@@ -90,7 +90,7 @@ void NiTriStrips::GetWorldTriangle( unsigned short index, NiPoint3 *&vertex0, Ni
 	assert( index < GetTriangleCount() );
 	if ( worldVertices ) {
 		unsigned short i0, i1, i2;	// (names invented; they fit the /Od frame order)
-		GetTriangleIndices( index, i0, i1, i2 );
+		GetPickInfo( index, i0, i1, i2 );
 		vertex0 = &worldVertices[i0];
 		vertex1 = &worldVertices[i1];
 		vertex2 = &worldVertices[i2];
@@ -113,7 +113,7 @@ void NiTriStrips::GetModelTriangle( unsigned short index, NiPoint3 *&vertex0, Ni
 	assert( index < data->GetTriangleCount() );
 	NiPoint3 *vertices = data->GetVertices();
 	unsigned short i0, i1, i2;
-	GetTriangleIndices( index, i0, i1, i2 );
+	GetPickInfo( index, i0, i1, i2 );
 	vertex0 = &vertices[i0];
 	vertex1 = &vertices[i1];
 	vertex2 = &vertices[i2];
@@ -121,7 +121,7 @@ void NiTriStrips::GetModelTriangle( unsigned short index, NiPoint3 *&vertex0, Ni
 
 /*
 ================
-NiTriStrips::GetTriangleIndices
+NiTriStrips::GetPickInfo
 
 The vertex indices of a triangle of the strips, in the winding of the
 first: every other triangle of a strip swaps its first two. The search
@@ -130,7 +130,7 @@ are asked for in order on the same data.
 ================
 */
 // FUNCTION: STBC 0x80EF80
-void NiTriStrips::GetTriangleIndices( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 ) const {
+void NiTriStrips::GetPickInfo( unsigned short index, unsigned short &index0, unsigned short &index1, unsigned short &index2 ) {
 	// lengths, triangles: (names invented; fit the /Od frame order)
 	static unsigned short lastID = 0xffff;
 	static unsigned short lastIndex = 0xffff;
@@ -181,10 +181,10 @@ Draws the strips unless the camera's sorter takes them, and counts them.
 void NiTriStrips::Display( NiCamera *camera ) {
 	NiRender *renderer = camera->GetRenderer();
 	assert( renderer );
-	if ( !renderer->RegisterObject( this ) ) {
-		camera->UpdateActivePlanes();
-		renderer->VirtualSlot42( worldTranslate, worldRotate, worldScale );
-		renderer->VirtualSlot48( NiSmartPointerCast( NiTriStripsData, modelData ), GetWorldBound() );
+	if ( !renderer->SortObject( this ) ) {
+		camera->UpdateRenderClipPlanes();
+		renderer->SetModelTransform( worldTranslate, worldRotate, worldScale );
+		renderer->RenderTristrips( NiSmartPointerCast( NiTriStripsData, modelData ), GetWorldBound() );
 		shapesDrawn++;
 		trianglesDrawn += GetTriangleCount();
 		verticesDrawn += GetVertexCount();
@@ -193,13 +193,13 @@ void NiTriStrips::Display( NiCamera *camera ) {
 
 /*
 ================
-NiTriStrips::VirtualSlot23
+NiTriStrips::CreateOBB
 
 Strips build no bounding box tree.
 ================
 */
 // FUNCTION: STBC 0x80F180
-void NiTriStrips::VirtualSlot23( int unknown ) {
+void NiTriStrips::CreateOBB( int unknown ) {
 }
 
 /*
@@ -207,7 +207,7 @@ void NiTriStrips::VirtualSlot23( int unknown ) {
 NiTriStrips::CalculateNormals
 
 The model data's normals from its strips (AnimOnly.exe 0x454867, defined
-here after VirtualSlot23).
+here after CreateOBB).
 ================
 */
 // FUNCTION: STBC 0x80F190
@@ -241,15 +241,15 @@ void NiTriStrips::CopyMembers( NiTriStrips *dest ) {
 
 /*
 ================
-NiTriStrips::CreateObject
+NiTriStrips::CreateFromStream
 
 Creates the strips and loads them.
 ================
 */
 // FUNCTION: STBC 0x80F220
-void NiTriStrips::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiTriStrips::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiTriStrips *strips = new NiTriStrips;
-	stream.SetLoadRecord( new NiTriStripsLoadRecord );
+	stream.SetLoadRecord( new NiTriStrips::LinkRecord );
 	strips->LoadBinary( stream );
 	object = strips;
 }

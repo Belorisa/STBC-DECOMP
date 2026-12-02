@@ -19,6 +19,10 @@
 #include "NiLines.h"
 #include "NiMaterialProperty.h"
 #include "NiVertexColorProperty.h"
+// Nothing here uses the alpha property, but retail's run registers it, between
+// the vertex colour and z-buffer properties (0x4C6700); the header that brought it
+// is unknown.
+#include "NiAlphaProperty.h"
 #include "NiZBufferProperty.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
@@ -32,12 +36,12 @@
 // FUNCTION: STBC 0x004c6540 _$E36
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004c6550 _$E223
-// FUNCTION: STBC 0x004c6570 _$E222
+// FUNCTION: STBC 0x004c6550 _$E144
+// FUNCTION: STBC 0x004c6570 _$E143
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004c6580 _$E50
-// FUNCTION: STBC 0x004c6590 _$E49
+// FUNCTION: STBC 0x004c6580 _$E57
+// FUNCTION: STBC 0x004c6590 _$E56
 // FUNCTION: STBC 0x004c65a0 _$E61
 // FUNCTION: STBC 0x004c65b0 _$E60
 // FUNCTION: STBC 0x004c65c0 _$E65
@@ -46,24 +50,24 @@
 // FUNCTION: STBC 0x004c65f0 _$E68
 // FUNCTION: STBC 0x004c6600 _$E73
 // FUNCTION: STBC 0x004c6610 _$E72
-// FUNCTION: STBC 0x004c6620 _$E192
-// FUNCTION: STBC 0x004c6630 _$E191
-// FUNCTION: STBC 0x004c6640 _$E200
-// FUNCTION: STBC 0x004c6650 _$E199
-// FUNCTION: STBC 0x004c6660 _$E207
-// FUNCTION: STBC 0x004c6670 _$E206
-// FUNCTION: STBC 0x004c6680 _$E211
-// FUNCTION: STBC 0x004c6690 _$E210
-// FUNCTION: STBC 0x004c66a0 _$E215
-// FUNCTION: STBC 0x004c66b0 _$E214
-// FUNCTION: STBC 0x004c66c0 _$E117
-// FUNCTION: STBC 0x004c66d0 _$E116
-// FUNCTION: STBC 0x004c66e0 _$E177
-// FUNCTION: STBC 0x004c66f0 _$E176
-// FUNCTION: STBC 0x004c6700 _$E92
-// FUNCTION: STBC 0x004c6710 _$E91
-// FUNCTION: STBC 0x004c6720 _$E187
-// FUNCTION: STBC 0x004c6730 _$E186
+// FUNCTION: STBC 0x004c6620 _$E90
+// FUNCTION: STBC 0x004c6630 _$E89
+// FUNCTION: STBC 0x004c6640 _$E103
+// FUNCTION: STBC 0x004c6650 _$E102
+// FUNCTION: STBC 0x004c6660 _$E107
+// FUNCTION: STBC 0x004c6670 _$E106
+// FUNCTION: STBC 0x004c6680 _$E111
+// FUNCTION: STBC 0x004c6690 _$E110
+// FUNCTION: STBC 0x004c66a0 _$E115
+// FUNCTION: STBC 0x004c66b0 _$E114
+// FUNCTION: STBC 0x004c66c0 _$E121
+// FUNCTION: STBC 0x004c66d0 _$E120
+// FUNCTION: STBC 0x004c66e0 _$E126
+// FUNCTION: STBC 0x004c66f0 _$E125
+// FUNCTION: STBC 0x004c6700 _$E131
+// FUNCTION: STBC 0x004c6710 _$E130
+// FUNCTION: STBC 0x004c6720 _$E136
+// FUNCTION: STBC 0x004c6730 _$E135
 
 /*
 ================
@@ -103,7 +107,6 @@ DamageVoxelGrid::Intersect
 ================
 */
 // FUNCTION: STBC 0x004c53e0
-// PARKED: register allocation and the branch layout of the six __min selections (retail spills each bound to its own frame slot); the body is complete
 DamageVoxelGrid *DamageVoxelGrid::Intersect( DamageVoxelGrid *other ) {
 	DamageVoxelGrid *result = NULL;
 	if ( other->lower[0] < upper[0] && other->lower[1] < upper[1] && other->lower[2] < upper[2]
@@ -121,12 +124,12 @@ DamageVoxelGrid *DamageVoxelGrid::Intersect( DamageVoxelGrid *other ) {
 						if ( result == NULL ) {
 							unsigned short cell[3];
 							unsigned short cellUpper[3];
-							cellUpper[0] = x;
-							cellUpper[1] = y;
-							cellUpper[2] = z;
 							cell[0] = x;
 							cell[1] = y;
 							cell[2] = z;
+							cellUpper[0] = x;
+							cellUpper[1] = y;
+							cellUpper[2] = z;
 							result = new DamageVoxelGrid( NULL, size, 0, cell, cellUpper, origin, cellSize, debugNode );
 						}
 						if ( !result->cells.TestAndSet( result->GetIndex( x, y, z ) ) ) {
@@ -188,12 +191,12 @@ DamageVoxelGrid *DamageVoxelGrid::Difference( DamageVoxelGrid *other ) {
 						if ( result == NULL ) {
 							unsigned short cell[3];
 							unsigned short cellUpper[3];
-							cellUpper[0] = x;
-							cellUpper[1] = y;
-							cellUpper[2] = z;
 							cell[0] = x;
 							cell[1] = y;
 							cell[2] = z;
+							cellUpper[0] = x;
+							cellUpper[1] = y;
+							cellUpper[2] = z;
 							result = new DamageVoxelGrid( NULL, size, 0, cell, cellUpper, origin, cellSize, debugNode );
 						}
 						if ( !result->cells.TestAndSet( result->GetIndex( x, y, z ) ) ) {
@@ -277,7 +280,7 @@ A vertex's flag joins it to the next one (invented name).
 ================
 */
 // FUNCTION: STBC 0x004c5d00
-// DRAFT: calls, branches and stores as retail; the counting loop keeps its inner trip count in a register where retail spills it, and the cell loop rotates its entry differently (ours jumps into the x loop and keeps vertices in ebp, retail in ebx)
+// PARKED: schedule and temporaries: the cell body's first region sits at the 81-tuple cap and retail's cut falls one tuple elsewhere (the fifth connect store before its inc); the cell test's [ebx+esi] base/index and the vertex array size's scratch register (ecx, retail eax) are temporary numbering
 NiAVObject *DamageVoxelGrid::CreateLines( const NiColor *color ) {
 	unsigned int setCells = 0;
 	unsigned short x, y, z;

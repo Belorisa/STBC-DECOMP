@@ -1,0 +1,4 @@
+{"date": "2026-11-15", "kind": "try", "lane": "runtimes", "by": "opus", "from": null, "to": 91.6, "how": "reconstructed from util.obj; same branches and calls, retail spills man to [ebp-8] per branch and reloads it, ours keeps it in st0", "wall": "register"}
+{"date": "2026-11-15", "kind": "score", "lane": "runtimes", "commit": "af376c1efd", "from": null, "to": 91.6, "status": "DIFF"}
+{"date": "2026-11-15", "kind": "try", "lane": "runtimes2", "by": "opus", "from": 91.6, "to": 100.0, "how": "util.c compiled with /Op (the fp library's flag, as fpexcept and ieeemisc): retail's per-branch store and reload of man is /Op's; matches"}
+{"date": "2026-11-15", "kind": "score", "lane": "runtimes2", "commit": "1c20460a22", "from": 91.6, "to": 100.0, "status": "MATCH"}

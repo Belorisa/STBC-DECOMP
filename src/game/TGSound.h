@@ -114,15 +114,15 @@ public:
 	void	ClearFadePoints( void );
 
 	// Starts the sound's source, from the start when rewind is set; while
-	// the manager pauses the sounds, a pausable sound is only marked paused.
-	bool	Unknown70BB80( bool rewind );
+	// the manager pauses the sounds, a pausable sound is only marked paused (name invented).
+	bool	StartSource( bool rewind );
 	// Silences the sound or lets it be heard again: the filter of the sound
-	// regions (TGSoundRegion's filter 1).
-	void	Unknown70CE60( bool silenced );
+	// regions (TGSoundRegion's filter 1; name invented: the setter of silenced).
+	void	SetSilenced( bool silenced );
 
 	// The state of a playing copy, for the manager's save (invented names).
-	bool	WriteToStream( TGStream *stream );
-	bool	ReadFromStream( TGStream *stream );
+	bool	Serialize( TGStream *stream );
+	bool	UnSerialize( TGStream *stream );
 	bool	FixUpPointers( void );
 	void	PostFixUp( void );
 
@@ -175,8 +175,8 @@ protected:
 	bool			voice;				// 0x0D a voice, not an effect: TGSoundAction sets it for TGSAF_VOICE (invented name)
 	bool			interfaceSound;			// 0x0E
 	bool			loaded;				// 0x0F Load's result (invented name)
-	bool			unknown10;			// 0x10 Load failed (invented name)
-	bool			unknown11;			// 0x11 a played copy of a filed sound: the manager deletes it once it stops
+	bool			loadFailed;			// 0x10 Load failed (invented name)
+	bool			isCopy;			// 0x11 a played copy of a filed sound: the manager deletes it once it stops (name invented)
 	bool			looping;			// 0x12 (the SWIG wrappers TGSound_SetLooping and _GetLooping)
 	bool			streamed;			// 0x13 LS_STREAMED
 	bool			is3D;				// 0x14 LS_3D (Is3D)

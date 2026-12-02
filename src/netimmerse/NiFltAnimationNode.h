@@ -24,28 +24,28 @@
 #include "NiSwitchNode.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiFltAnimationNodeLoadRecord
-
-The record CreateObject hands the stream: NiSwitchNode's, under its own
-vtable, as the node derives from NiSwitchNode. The class name is invented.
-
-Evidence: CreateObject (0x7FD230) allocates 0x58 bytes, builds NiNode's
-record and stores the vptr 0x899D38 last; the extra level of constructor
-nesting shows in what CreateObject expands (it calls NiObjectNETLoadRecord's
-constructor, 0x7F7C50, out of line).
-================
-*/
-// FUNCTION: STBC 0x7FD350 ??_GNiFltAnimationNodeLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7FD370 ??1NiFltAnimationNodeLoadRecord@@UAE@XZ
-class NiFltAnimationNodeLoadRecord : public NiSwitchNodeLoadRecord {
-};
-
 // FUNCTION: STBC 0x7FD7F0 ??_GNiFltAnimationNode@@UAEPAXI@Z
 // FUNCTION: STBC 0x7FD810 ??1NiFltAnimationNode@@UAE@XZ
 class NiFltAnimationNode : public NiSwitchNode {
 public:
+	/*
+	================
+	NiFltAnimationNode::LinkRecord
+
+	The record CreateFromStream hands the stream: NiSwitchNode's, under its own
+	vtable, as the node derives from NiSwitchNode. The class name is DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x7FD230) allocates 0x58 bytes, builds NiNode's
+	record and stores the vptr 0x899D38 last; the extra level of constructor
+	nesting shows in what CreateFromStream expands (it calls NiObjectNET::LinkRecord's
+	constructor, 0x7F7C50, out of line).
+	================
+	*/
+	// FUNCTION: STBC 0x7FD350 ??_GLinkRecord@NiFltAnimationNode@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7FD370 ??1LinkRecord@NiFltAnimationNode@@UAE@XZ
+	class LinkRecord : public NiSwitchNode::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x7FD7E0 ?GetRTTI@NiFltAnimationNode@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -74,8 +74,8 @@ public:
 	bool					GetBounce() const { return ( flags >> BOUNCE_POS ) & 1; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
@@ -88,8 +88,8 @@ protected:
 
 	void					CopyMembers( NiFltAnimationNode *dest );
 
-	// makes the child for the time active (name invented)
-	void					SetIndexFromTime( double time );
+	// makes the child for the time active (DamageTool.exe's name)
+	void					SelectIndex( double time );
 
 	double					period;
 };

@@ -4,102 +4,33 @@
 #include <assert.h>
 #include "NiMorphData.h"
 #include "NiBezFloatKey.h"
-#include "NiBezPosKey.h"
-#include "NiBezRotKey.h"
-#include "NiBezierCylinder.h"
-#include "NiBezierMesh.h"
-#include "NiBezierPatch.h"
-#include "NiBezierRectangle.h"
-#include "NiBezierRectangle2.h"
-#include "NiBezierRectangle3.h"
-#include "NiBezierSkinController.h"
-#include "NiBezierTriangle.h"
-#include "NiBezierTriangle2.h"
-#include "NiBezierTriangle3.h"
-#include "NiBezierTriangle4.h"
-#include "NiColorKey.h"
-#include "NiDynamicEffect.h"
-#include "NiEulerRotKey.h"
 #include "NiKeyType6FloatKey.h"
-#include "NiLinColorKey.h"
 #include "NiLinFloatKey.h"
-#include "NiLinPosKey.h"
-#include "NiLinRotKey.h"
 #include "NiMorphKey.h"
-#include "NiMorpherController.h"
-#include "NiNode.h"
-#include "NiPosKey.h"
-#include "NiRotKey.h"
-#include "NiSkinController.h"
-#include "NiTCBPosKey.h"
-#include "NiTCBRotKey.h"
-#include "NiTriShapeDynamicData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007a9aa0 _$E72
-// FUNCTION: STBC 0x007a9ab0 _$E71
-// FUNCTION: STBC 0x007a9ac0 _$E337
-// FUNCTION: STBC 0x007a9ad0 _$E336
-// FUNCTION: STBC 0x007a9ae0 _$E75
-// FUNCTION: STBC 0x007a9af0 _$E74
-// FUNCTION: STBC 0x007a9b00 _$E350
-// FUNCTION: STBC 0x007a9b10 _$E349
-// FUNCTION: STBC 0x007a9b20 _$E86
-// FUNCTION: STBC 0x007a9b30 _$E85
-// FUNCTION: STBC 0x007a9b40 _$E340
-// FUNCTION: STBC 0x007a9b50 _$E339
-// FUNCTION: STBC 0x007a9b60 _$E89
-// FUNCTION: STBC 0x007a9b70 _$E88
-// FUNCTION: STBC 0x007a9b80 _$E353
-// FUNCTION: STBC 0x007a9b90 _$E352
-// FUNCTION: STBC 0x007a9ba0 _$E319
-// FUNCTION: STBC 0x007a9bb0 _$E318
-// FUNCTION: STBC 0x007a9c00 _$E315
-// FUNCTION: STBC 0x007a9c10 _$E314
-// FUNCTION: STBC 0x007a9c20 _$E331
-// FUNCTION: STBC 0x007a9c30 _$E330
-// FUNCTION: STBC 0x007a9c80 _$E285
-// FUNCTION: STBC 0x007a9c90 _$E284
-// FUNCTION: STBC 0x007a9d40 _$E289
-// FUNCTION: STBC 0x007a9d50 _$E288
-// FUNCTION: STBC 0x007a9d60 _$E295
-// FUNCTION: STBC 0x007a9d70 _$E294
-// FUNCTION: STBC 0x007a9d80 _$E299
-// FUNCTION: STBC 0x007a9d90 _$E298
-// FUNCTION: STBC 0x007a9da0 _$E303
-// FUNCTION: STBC 0x007a9db0 _$E302
-// FUNCTION: STBC 0x007a9dc0 _$E307
-// FUNCTION: STBC 0x007a9dd0 _$E306
-// FUNCTION: STBC 0x007a9de0 _$E273
-// FUNCTION: STBC 0x007a9df0 _$E272
-// FUNCTION: STBC 0x007a9e00 _$E277
-// FUNCTION: STBC 0x007a9e10 _$E276
-// FUNCTION: STBC 0x007a9e20 _$E281
-// FUNCTION: STBC 0x007a9e30 _$E280
-// FUNCTION: STBC 0x007a9e40 _$E254
-// FUNCTION: STBC 0x007a9e50 _$E253
 // FUNCTION: STBC 0x007aab10 _$E46
 // FUNCTION: STBC 0x007aab20 _$E45
-// FUNCTION: STBC 0x007aab30 _$E322
-// FUNCTION: STBC 0x007aab40 _$E321
-// FUNCTION: STBC 0x007aab50 _$E325
-// FUNCTION: STBC 0x007aab60 _$E324
-// FUNCTION: STBC 0x007aab70 _$E343
-// FUNCTION: STBC 0x007aab80 _$E342
-// FUNCTION: STBC 0x007aab90 _$E328
-// FUNCTION: STBC 0x007aaba0 _$E327
-// FUNCTION: STBC 0x007aabb0 _$E334
-// FUNCTION: STBC 0x007aabc0 _$E333
+// FUNCTION: STBC 0x007aab30 _$E61
+// FUNCTION: STBC 0x007aab40 _$E60
+// FUNCTION: STBC 0x007aab50 _$E64
+// FUNCTION: STBC 0x007aab60 _$E63
+// FUNCTION: STBC 0x007aab70 _$E73
+// FUNCTION: STBC 0x007aab80 _$E72
+// FUNCTION: STBC 0x007aab90 _$E67
+// FUNCTION: STBC 0x007aaba0 _$E66
+// FUNCTION: STBC 0x007aabb0 _$E70
+// FUNCTION: STBC 0x007aabc0 _$E69
 // FUNCTION: STBC 0x007aabd0 _$E58
 // FUNCTION: STBC 0x007aabe0 _$E57
-// FUNCTION: STBC 0x007aabf0 _$E30
-// FUNCTION: STBC 0x007aac00 _$E29
+// FUNCTION: STBC 0x007aabf0 _$E37
+// FUNCTION: STBC 0x007aac00 _$E36
 // FUNCTION: STBC 0x007aac40 _$E55
 // FUNCTION: STBC 0x007aac50 _$E54
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007aaa60 _$E368
-// FUNCTION: STBC 0x007aaa80 _$E367
+// FUNCTION: STBC 0x007aaa60 _$E88
+// FUNCTION: STBC 0x007aaa80 _$E87
 // FUNCTION: STBC 0x007aaa90 _$E17
 // FUNCTION: STBC 0x007aaaa0 _$E14
 // FUNCTION: STBC 0x007aaab0 _$E16
@@ -109,19 +40,19 @@
 // FUNCTION: STBC 0x007aaaf0 _$E22
 // FUNCTION: STBC 0x007aab00 _$E21
 
-// FUNCTION: STBC 0x007a9e60 _$E359
-// FUNCTION: STBC 0x007a9e70 _$E355
-// FUNCTION: STBC 0x007a9e90 _$E358
-// FUNCTION: STBC 0x007a9ea0 _$E356
+// FUNCTION: STBC 0x007a9e60 _$E79
+// FUNCTION: STBC 0x007a9e70 _$E75
+// FUNCTION: STBC 0x007a9e90 _$E78
+// FUNCTION: STBC 0x007a9ea0 _$E76
 // DATA: STBC 0x9A05D0 ?rtti@NiMorphData@@2VNiRTTI@@B
 const NiRTTI NiMorphData::rtti( "NiMorphData", &NiObject::rtti );
 
 /*
 ================
-NiMorphData::Register
+NiMorphData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7A9EC0 ?Register@NiMorphData@@SAHXZ
+// FUNCTION: STBC 0x7A9EC0 ?RegisterLoader@NiMorphData@@SAHXZ
 NiImplementRegister( NiMorphData )
 
 /*
@@ -262,13 +193,13 @@ NiObject *NiMorphData::CreateClone() {
 
 /*
 ================
-NiMorphData::CreateObject
+NiMorphData::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7AA2E0
-void NiMorphData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiMorphData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiMorphData *data = new NiMorphData;
-	stream.SetLoadRecord( new NiMorphDataLoadRecord );
+	stream.SetLoadRecord( new NiMorphData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }

@@ -35,7 +35,7 @@ class TGStream;
 class STStylizedWindow;
 
 // GetObjType's value for an STMissionLog.
-#define STMISSIONLOG_TYPE		0x80F8
+#define CT_ST_MISSION_LOG		0x80F8
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00528ad0 ??_GSTMissionLog@@UAEPAXI@Z
@@ -49,10 +49,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00528a20 ?GetObjType@STMissionLog@@UAEHXZ
-	virtual int		GetObjType( void ) { return STMISSIONLOG_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_MISSION_LOG; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00528a90 ?GetClassName@STMissionLog@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STMissionLog"; }
 	// FUNCTION: STBC 0x00528aa0 ?GetSwigTypeName@STMissionLog@@UAEPADXZ
@@ -106,7 +106,7 @@ STMissionLog::IsTypeOf
 */
 // FUNCTION: STBC 0x00528a30 ?IsTypeOf@STMissionLog@@UAE_NH@Z
 inline bool STMissionLog::IsTypeOf( int type ) {
-	if ( type == STMISSIONLOG_TYPE ) {
+	if ( type == CT_ST_MISSION_LOG ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );

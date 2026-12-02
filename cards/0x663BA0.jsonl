@@ -2,3 +2,6 @@
 {"date": "2026-11-11", "kind": "score", "lane": "bridge-lighting", "commit": "cc945dd3db", "from": null, "to": 67.7, "status": "DIFF"}
 {"date": "2026-11-19", "kind": "try", "lane": "drafts-owned", "by": "opus", "from": 67.7, "to": 81.4, "how": "row pointers from y * rowStride (ApplyAlphaTable's form): inner loop exact 67.7 -> 78.4; dest's row first 81.4; int offsets for both images 74.4. Left: width/height loaded after destStride in ours, row-pointer update order", "wall": "register"}
 {"date": "2026-11-19", "kind": "score", "lane": "drafts-owned", "commit": "b14ecec9b2", "from": 67.7, "to": 81.4, "status": "DIFF"}
+{"date": "2026-11-25", "kind": "try", "lane": "d3d-names", "by": "opus", "from": 81.4, "to": 81.4, "how": "rename only: renderer classes/members take DamageTool.exe's names (lane/d3d-names); score unchanged"}
+{"date": "2026-11-29", "kind": "try", "lane": "fewtries-2", "by": "opus", "from": 81.4, "to": 81.4, "how": "destStride declared before width and height (retail loads width/height first anyway): 81.4 -> 77.4, reverted; declaration order does not give retail's load order", "wall": "register"}
+{"date": "2026-11-30", "kind": "try", "lane": "names-renderer", "by": "opus", "from": 81.4, "to": 81.4, "how": "names-renderer lane: renderer placeholder renames only (no statement changed); objects byte-identical, score unchanged"}

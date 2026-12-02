@@ -38,8 +38,8 @@ public:
 					TGUIThemeManager( void );
 	virtual			~TGUIThemeManager( void );
 
-	virtual bool	WriteToStream( TGStream *stream );		// invented name, as TGObject's
-	virtual bool	ReadFromStream( TGStream *stream );		// invented name, as TGObject's
+	virtual bool	Serialize( TGStream *stream );		// invented name, as TGObject's
+	virtual bool	UnSerialize( TGStream *stream );		// invented name, as TGObject's
 
 	TGUITheme *		FindTheme( char *name );
 	bool			SetCurrentTheme( char *name );

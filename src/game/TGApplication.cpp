@@ -30,10 +30,10 @@
 // FUNCTION: STBC 0x006ccec0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006cced0 _$E49
-// FUNCTION: STBC 0x006ccee0 _$E48
-// FUNCTION: STBC 0x006ccef0 _$E205
-// FUNCTION: STBC 0x006ccf00 _$E204
+// FUNCTION: STBC 0x006cced0 _$E56
+// FUNCTION: STBC 0x006ccee0 _$E55
+// FUNCTION: STBC 0x006ccef0 _$E107
+// FUNCTION: STBC 0x006ccf00 _$E106
 // FUNCTION: STBC 0x006ccf10 _$E60
 // FUNCTION: STBC 0x006ccf20 _$E59
 // FUNCTION: STBC 0x006ccf30 _$E64
@@ -42,72 +42,72 @@
 // FUNCTION: STBC 0x006ccf60 _$E67
 // FUNCTION: STBC 0x006ccf70 _$E72
 // FUNCTION: STBC 0x006ccf80 _$E71
-// FUNCTION: STBC 0x006ccf90 _$E192
-// FUNCTION: STBC 0x006ccfa0 _$E191
-// FUNCTION: STBC 0x006ccfb0 _$E134
-// FUNCTION: STBC 0x006ccfc0 _$E133
-// FUNCTION: STBC 0x006ccfd0 _$E147
-// FUNCTION: STBC 0x006ccfe0 _$E146
+// FUNCTION: STBC 0x006ccf90 _$E94
+// FUNCTION: STBC 0x006ccfa0 _$E93
+// FUNCTION: STBC 0x006ccfb0 _$E114
+// FUNCTION: STBC 0x006ccfc0 _$E113
+// FUNCTION: STBC 0x006ccfd0 _$E127
+// FUNCTION: STBC 0x006ccfe0 _$E126
 // FUNCTION: STBC 0x006cd010 _$E210
 // FUNCTION: STBC 0x006cd020 _$E209
-// FUNCTION: STBC 0x006cd030 _$E201
-// FUNCTION: STBC 0x006cd040 _$E200
+// FUNCTION: STBC 0x006cd030 _$E103
+// FUNCTION: STBC 0x006cd040 _$E102
 // FUNCTION: STBC 0x006cd050 _$E214
 // FUNCTION: STBC 0x006cd060 _$E213
 // FUNCTION: STBC 0x006cd070 _$E221
 // FUNCTION: STBC 0x006cd080 _$E220
-// FUNCTION: STBC 0x006cd0d0 _$E96
-// FUNCTION: STBC 0x006cd0e0 _$E95
-// FUNCTION: STBC 0x006cd2f0 _$E101
-// FUNCTION: STBC 0x006cd300 _$E100
-// FUNCTION: STBC 0x006cd330 _$E106
-// FUNCTION: STBC 0x006cd340 _$E105
-// FUNCTION: STBC 0x006cd3d0 _$E111
-// FUNCTION: STBC 0x006cd3e0 _$E110
-// FUNCTION: STBC 0x006cd450 _$E117
-// FUNCTION: STBC 0x006cd460 _$E116
-// FUNCTION: STBC 0x006cd470 _$E122
-// FUNCTION: STBC 0x006cd480 _$E121
-// FUNCTION: STBC 0x006cd490 _$E152
-// FUNCTION: STBC 0x006cd4a0 _$E151
-// FUNCTION: STBC 0x006cd4d0 _$E157
-// FUNCTION: STBC 0x006cd4e0 _$E156
-// FUNCTION: STBC 0x006cd530 _$E162
-// FUNCTION: STBC 0x006cd540 _$E161
-// FUNCTION: STBC 0x006cd570 _$E127
-// FUNCTION: STBC 0x006cd580 _$E126
-// FUNCTION: STBC 0x006cd5d0 _$E167
-// FUNCTION: STBC 0x006cd5e0 _$E166
-// FUNCTION: STBC 0x006cd5f0 _$E172
-// FUNCTION: STBC 0x006cd600 _$E171
-// FUNCTION: STBC 0x006cd710 _$E177
-// FUNCTION: STBC 0x006cd720 _$E176
-// FUNCTION: STBC 0x006cd750 _$E182
-// FUNCTION: STBC 0x006cd760 _$E181
-// FUNCTION: STBC 0x006cd770 _$E187
-// FUNCTION: STBC 0x006cd780 _$E186
-// FUNCTION: STBC 0x006ccff0 _$E197
-// FUNCTION: STBC 0x006cd000 _$E196
-// FUNCTION: STBC 0x006cd090 _$E262
-// FUNCTION: STBC 0x006cd0a0 _$E261
-// FUNCTION: STBC 0x006cd0b0 _$E266
-// FUNCTION: STBC 0x006cd0c0 _$E265
+// FUNCTION: STBC 0x006cd0d0 _$E132
+// FUNCTION: STBC 0x006cd0e0 _$E131
+// FUNCTION: STBC 0x006cd2f0 _$E137
+// FUNCTION: STBC 0x006cd300 _$E136
+// FUNCTION: STBC 0x006cd330 _$E142
+// FUNCTION: STBC 0x006cd340 _$E141
+// FUNCTION: STBC 0x006cd3d0 _$E147
+// FUNCTION: STBC 0x006cd3e0 _$E146
+// FUNCTION: STBC 0x006cd450 _$E153
+// FUNCTION: STBC 0x006cd460 _$E152
+// FUNCTION: STBC 0x006cd470 _$E158
+// FUNCTION: STBC 0x006cd480 _$E157
+// FUNCTION: STBC 0x006cd490 _$E168
+// FUNCTION: STBC 0x006cd4a0 _$E167
+// FUNCTION: STBC 0x006cd4d0 _$E173
+// FUNCTION: STBC 0x006cd4e0 _$E172
+// FUNCTION: STBC 0x006cd530 _$E178
+// FUNCTION: STBC 0x006cd540 _$E177
+// FUNCTION: STBC 0x006cd570 _$E163
+// FUNCTION: STBC 0x006cd580 _$E162
+// FUNCTION: STBC 0x006cd5d0 _$E183
+// FUNCTION: STBC 0x006cd5e0 _$E182
+// FUNCTION: STBC 0x006cd5f0 _$E188
+// FUNCTION: STBC 0x006cd600 _$E187
+// FUNCTION: STBC 0x006cd710 _$E193
+// FUNCTION: STBC 0x006cd720 _$E192
+// FUNCTION: STBC 0x006cd750 _$E198
+// FUNCTION: STBC 0x006cd760 _$E197
+// FUNCTION: STBC 0x006cd770 _$E203
+// FUNCTION: STBC 0x006cd780 _$E202
+// FUNCTION: STBC 0x006ccff0 _$E99
+// FUNCTION: STBC 0x006cd000 _$E98
+// FUNCTION: STBC 0x006cd090 _$E259
+// FUNCTION: STBC 0x006cd0a0 _$E258
+// FUNCTION: STBC 0x006cd0b0 _$E263
+// FUNCTION: STBC 0x006cd0c0 _$E262
 // FUNCTION: STBC 0x006cd0f0 _$E248
 // FUNCTION: STBC 0x006cd100 _$E247
-// FUNCTION: STBC 0x006cd110 _$E255
-// FUNCTION: STBC 0x006cd120 _$E254
-// FUNCTION: STBC 0x006cd130 _$E278
-// FUNCTION: STBC 0x006cd140 _$E277
+// FUNCTION: STBC 0x006cd110 _$E252
+// FUNCTION: STBC 0x006cd120 _$E251
+// FUNCTION: STBC 0x006cd130 _$E275
+// FUNCTION: STBC 0x006cd140 _$E274
 // FUNCTION: STBC 0x006cd150 _$E282
 // FUNCTION: STBC 0x006cd160 _$E281
 // FUNCTION: STBC 0x006cd170 _$E322
 // FUNCTION: STBC 0x006cd180 _$E321
 // FUNCTION: STBC 0x006cd190 _$E328
 // FUNCTION: STBC 0x006cd1a0 _$E327
-// FUNCTION: STBC 0x006cd1b0 _$E270
-// FUNCTION: STBC 0x006cd1c0 _$E269
-// FUNCTION: STBC 0x006cd1d0 _$E274
-// FUNCTION: STBC 0x006cd1e0 _$E273
+// FUNCTION: STBC 0x006cd1b0 _$E267
+// FUNCTION: STBC 0x006cd1c0 _$E266
+// FUNCTION: STBC 0x006cd1d0 _$E271
+// FUNCTION: STBC 0x006cd1e0 _$E270
 // FUNCTION: STBC 0x006cd1f0 _$E286
 // FUNCTION: STBC 0x006cd200 _$E285
 // FUNCTION: STBC 0x006cd210 _$E290
@@ -170,6 +170,10 @@
 // FUNCTION: STBC 0x006cd700 _$E411
 // FUNCTION: STBC 0x006cd730 _$E416
 // FUNCTION: STBC 0x006cd740 _$E415
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x006ce410 _$E424
+// FUNCTION: STBC 0x006ce430 _$E423
 
 // NiMouse's buttons, as the message loop numbers them (invented names).
 #define NIMOUSE_BUTTON_LEFT		1
@@ -403,15 +407,15 @@ void TGApplication::OnIdle() {
 
 /*
 ================
-TGApplication::VirtualSlot21
+TGApplication::OnKeyPress
 
-A key went down: hand it to the input manager as a press, unless the keyboard
-messages are being ignored.
+A key went down: hand it to the input manager as a press, unless the input
+manager reads the keyboard through DirectInput.
 ================
 */
 // FUNCTION: STBC 0x006cddd0
-bool TGApplication::VirtualSlot21( unsigned int key, unsigned int modifiers ) {
-	if ( ! ignoreKeyboardMessages ) {
+bool TGApplication::OnKeyPress( unsigned int key, unsigned int modifiers ) {
+	if ( g_kInputManager.keyboard == NULL ) {
 		return g_kInputManager.KeyEvent( key, modifiers, TGInputManager::KS_DOWN );
 	}
 	return true;
@@ -419,15 +423,15 @@ bool TGApplication::VirtualSlot21( unsigned int key, unsigned int modifiers ) {
 
 /*
 ================
-TGApplication::VirtualSlot22
+TGApplication::OnKeyRelease
 
 A key came up: hand it to the input manager as both a release (KS_UP) and a
 normal-up event (KS_RELEASED), and report success only if both took the key.
 ================
 */
 // FUNCTION: STBC 0x006cde00
-bool TGApplication::VirtualSlot22( unsigned int key, unsigned int modifiers ) {
-	if ( ! ignoreKeyboardMessages ) {
+bool TGApplication::OnKeyRelease( unsigned int key, unsigned int modifiers ) {
+	if ( g_kInputManager.keyboard == NULL ) {
 		bool handled = true;
 		handled &= g_kInputManager.KeyEvent( key, modifiers, TGInputManager::KS_UP );
 		handled &= g_kInputManager.KeyEvent( key, modifiers, TGInputManager::KS_RELEASED );
@@ -438,18 +442,18 @@ bool TGApplication::VirtualSlot22( unsigned int key, unsigned int modifiers ) {
 
 /*
 ================
-TGApplication::VirtualSlot24
+TGApplication::OnMousePress
 
 A mouse button went down: the message carries no coordinates, so the press is
 recorded at the position the mouse was last at, and handed to the input manager
-unless the mouse messages are being ignored.
+unless the input manager reads the mouse through DirectInput.
 ================
 */
 // FUNCTION: STBC 0x006cde50
-bool TGApplication::VirtualSlot24( unsigned int, unsigned int, unsigned int button, unsigned int ) {
-	if ( ! ignoreMouseMessages ) {
+bool TGApplication::OnMousePress( unsigned int, unsigned int, unsigned int button, unsigned int ) {
+	if ( g_kInputManager.mouse == NULL ) {
 		// the message arrives at whatever position the mouse was last at
-		NiPoint2 position = lastMousePosition;
+		NiPoint2 position = g_kInputManager.GetMousePos();
 		// the message's button code maps onto the input manager's; anything
 		// else gets 4, a code with no name
 		int inputButton;
@@ -475,17 +479,17 @@ bool TGApplication::VirtualSlot24( unsigned int, unsigned int, unsigned int butt
 
 /*
 ================
-TGApplication::VirtualSlot25
+TGApplication::OnMouseRelease
 
 A mouse button came up: the same mapping as the press, handed to the input
-manager as a release unless the mouse messages are being ignored.
+manager as a release unless the input manager reads the mouse through DirectInput.
 ================
 */
 // FUNCTION: STBC 0x006cdec0
-bool TGApplication::VirtualSlot25( unsigned int, unsigned int, unsigned int button, unsigned int ) {
-	if ( ! ignoreMouseMessages ) {
+bool TGApplication::OnMouseRelease( unsigned int, unsigned int, unsigned int button, unsigned int ) {
+	if ( g_kInputManager.mouse == NULL ) {
 		// the message arrives at whatever position the mouse was last at
-		NiPoint2 position = lastMousePosition;
+		NiPoint2 position = g_kInputManager.GetMousePos();
 		// the message's button code maps onto the input manager's; anything
 		// else gets 4, a code with no name
 		int inputButton;
@@ -511,16 +515,16 @@ bool TGApplication::VirtualSlot25( unsigned int, unsigned int, unsigned int butt
 
 /*
 ================
-TGApplication::VirtualSlot26
+TGApplication::OnMouseMove
 
 The mouse moved: handed to the input manager at the last position, with no
-button, unless the mouse messages are being ignored.
+button, unless the input manager reads the mouse through DirectInput.
 ================
 */
 // FUNCTION: STBC 0x006cdf30
-bool TGApplication::VirtualSlot26( unsigned int, unsigned int, unsigned int ) {
-	if ( ! ignoreMouseMessages ) {
-		NiPoint2 position = lastMousePosition;
+bool TGApplication::OnMouseMove( unsigned int, unsigned int, unsigned int ) {
+	if ( g_kInputManager.mouse == NULL ) {
+		NiPoint2 position = g_kInputManager.GetMousePos();
 		return g_kInputManager.MouseEvent( TGInputManager::TG_NO_BUTTONS, position.x, position.y, TGInputManager::KS_MOVE );
 	}
 	return true;
@@ -528,7 +532,7 @@ bool TGApplication::VirtualSlot26( unsigned int, unsigned int, unsigned int ) {
 
 /*
 ================
-TGApplication::VirtualSlot42
+TGApplication::OnMouseWheel
 
 A mouse-wheel step: the scroll amount says which way the wheel turned, and the step
 is handed to the input manager as a press, a release and a normal-up event on the
@@ -536,7 +540,7 @@ matching wheel key; success only when all three took it. A zero scroll does noth
 ================
 */
 // FUNCTION: STBC 0x006cdf70
-bool TGApplication::VirtualSlot42( int delta, unsigned int ) {
+bool TGApplication::OnMouseWheel( int delta, unsigned int ) {
 	if ( delta == 0 ) {
 		return false;
 	}
@@ -581,41 +585,41 @@ bool TGApplication::OnDefault( NiEventRecord *event ) {
 			if ( !inClient ) {
 				return false;
 			}
-			return VirtualSlot24( x, y, NIMOUSE_BUTTON_LEFT, event->wParam );
+			return OnMousePress( x, y, NIMOUSE_BUTTON_LEFT, event->wParam );
 		case WM_NCLBUTTONUP:
 			if ( !inClient ) {
 				return false;
 			}
-			return VirtualSlot25( x, y, NIMOUSE_BUTTON_LEFT, event->wParam );
+			return OnMouseRelease( x, y, NIMOUSE_BUTTON_LEFT, event->wParam );
 		case WM_NCRBUTTONDOWN:
 			if ( !inClient ) {
 				return false;
 			}
-			return VirtualSlot24( x, y, NIMOUSE_BUTTON_RIGHT, event->wParam );
+			return OnMousePress( x, y, NIMOUSE_BUTTON_RIGHT, event->wParam );
 		case WM_NCRBUTTONUP:
 			if ( !inClient ) {
 				return false;
 			}
-			return VirtualSlot25( x, y, NIMOUSE_BUTTON_RIGHT, event->wParam );
+			return OnMouseRelease( x, y, NIMOUSE_BUTTON_RIGHT, event->wParam );
 		case WM_NCMBUTTONDOWN:
 		// BUG: the middle button's release is passed on as a press.
 		case WM_NCMBUTTONUP:
 			if ( !inClient ) {
 				return false;
 			}
-			return VirtualSlot24( x, y, NIMOUSE_BUTTON_MIDDLE, event->wParam );
+			return OnMousePress( x, y, NIMOUSE_BUTTON_MIDDLE, event->wParam );
 		case WM_NCMOUSEMOVE:
 			if ( !inClient ) {
 				return false;
 			}
-			return VirtualSlot26( x, y, 0 );
+			return OnMouseMove( x, y, 0 );
 		case WM_MBUTTONDOWN: {
 			NiMouse *mouse = GetMouse();
 			unsigned int modifiers = mouse->GetModifiers( event->wParam );
 			NiEventRecord record = *event;
-			modifiers |= VirtualSlot23( &record ) << 16;
-			mouse->ButtonDown( NIMOUSE_BUTTON_MIDDLE );
-			return VirtualSlot24( x, y, NIMOUSE_BUTTON_MIDDLE, modifiers );
+			modifiers |= GetMouseModifiers( &record ) << 16;
+			mouse->RecordButtonPress( NIMOUSE_BUTTON_MIDDLE );
+			return OnMousePress( x, y, NIMOUSE_BUTTON_MIDDLE, modifiers );
 		}
 		case WM_MOUSEWHEEL: {
 			// BUG: the wheel's delta is the high word of wParam; dividing the
@@ -623,16 +627,16 @@ bool TGApplication::OnDefault( NiEventRecord *event ) {
 			int delta = (int)event->wParam / WHEEL_DELTA / 0xFFFF;
 			unsigned int modifiers = mouse->GetModifiers( event->wParam );
 			NiEventRecord record = *event;
-			modifiers |= VirtualSlot23( &record ) << 16;
-			return VirtualSlot42( delta, modifiers );
+			modifiers |= GetMouseModifiers( &record ) << 16;
+			return OnMouseWheel( delta, modifiers );
 		}
 		case WM_MBUTTONUP: {
 			NiMouse *mouse = GetMouse();
 			unsigned int modifiers = mouse->GetModifiers( event->wParam );
 			NiEventRecord record = *event;
-			modifiers |= VirtualSlot23( &record ) << 16;
-			mouse->ButtonUp( NIMOUSE_BUTTON_MIDDLE );
-			return VirtualSlot25( x, y, NIMOUSE_BUTTON_MIDDLE, modifiers );
+			modifiers |= GetMouseModifiers( &record ) << 16;
+			mouse->RecordButtonRelease( NIMOUSE_BUTTON_MIDDLE );
+			return OnMouseRelease( x, y, NIMOUSE_BUTTON_MIDDLE, modifiers );
 		}
 	}
 	return false;

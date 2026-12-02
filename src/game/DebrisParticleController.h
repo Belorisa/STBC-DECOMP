@@ -33,8 +33,8 @@ public:
 	// cloning
 	virtual NiObject *		CreateClone();
 
-	virtual void			VirtualSlot35( int index, float time, float deltaTime, float lifeFraction );
-	virtual bool			VirtualSlot36( float time );
+	virtual void			UpdateParticle( int index, float time, float deltaTime, float lifeFraction );
+	virtual bool			EmitParticle( float time );
 
 							DebrisParticleController( float lifeTime_, float emitLife_, float emitFrequency_, float emitVelocity_, float angleVariance_, NiAVObject *emitFrom_ );
 

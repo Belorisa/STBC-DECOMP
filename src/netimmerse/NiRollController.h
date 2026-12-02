@@ -22,21 +22,21 @@
 #include "NiAVObject.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiRollControllerLoadRecord
-
-The record CreateObject hands the stream, under a vtable of its own
-(0x898844). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x007b40c0 ??_GNiRollControllerLoadRecord@@UAEPAXI@Z @netimmerse/NiRollController
-class NiRollControllerLoadRecord : public NiFloatControllerLoadRecord {
-};
-
 // FUNCTION: STBC 0x007b4420 ??_GNiRollController@@UAEPAXI@Z @netimmerse/NiRollController
 class NiRollController : public NiFloatController {
 public:
+	/*
+	================
+	NiRollController::LinkRecord
+
+	The record CreateFromStream hands the stream, under a vtable of its own
+	(0x898844). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x007b40c0 ??_GLinkRecord@NiRollController@@UAEPAXI@Z @netimmerse/NiRollController
+	class LinkRecord : public NiFloatController::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x7B4410 ?GetRTTI@NiRollController@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -62,11 +62,11 @@ public:
 							NiRollController( NiFloatData *data_ = 0 ) : NiFloatController( data_ ) {}
 
 	// the first NiRollController of the target's list (name invented)
-	static NiRollController *	FindController( NiObjectNET *target );
+	static NiRollController *	GetController( NiObjectNET *target );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

@@ -27,8 +27,8 @@
 // FUNCTION: STBC 0x004f44a0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004f44b0 _$E48
-// FUNCTION: STBC 0x004f44c0 _$E47
+// FUNCTION: STBC 0x004f44b0 _$E55
+// FUNCTION: STBC 0x004f44c0 _$E54
 // FUNCTION: STBC 0x004f44d0 _$E62
 // FUNCTION: STBC 0x004f44e0 _$E61
 // FUNCTION: STBC 0x004f44f0 _$E75

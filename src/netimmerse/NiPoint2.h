@@ -29,7 +29,7 @@ public:
 	// FUNCTION: STBC 0x00620680 ??0NiPoint2@@QAE@XZ @game/AppWrap
 					NiPoint2() {}
 					NiPoint2( float x_, float y_ );
-					// FUNCTION: STBC 0x46C2A0 ??0NiPoint2@@QAE@ABV0@@Z @game/OBBNode
+					// FUNCTION: STBC 0x46C2A0 ??0NiPoint2@@QAE@ABV0@@Z @game/OBBRoot
 					NiPoint2( const NiPoint2 &pt ) { x = pt.x; y = pt.y; }
 
 	// FUNCTION: STBC 0x4BAF30 ??4NiPoint2@@QAEAAV0@ABV0@@Z @game/FlareController

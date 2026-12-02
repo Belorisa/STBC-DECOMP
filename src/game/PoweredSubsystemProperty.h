@@ -22,7 +22,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type PoweredSubsystemProperty::Cast (0x68A580) checks.
-#define POWEREDSUBSYSTEMPROPERTY_TYPE		0x812C
+#define CT_POWERED_SUBSYSTEM_PROPERTY		0x812C
 
 // FUNCTION: STBC 0x0068a7a0 ??_GPoweredSubsystemProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -33,10 +33,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0068a620 ?GetObjType@PoweredSubsystemProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return POWEREDSUBSYSTEMPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_POWERED_SUBSYSTEM_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x0068a670 ?GetClassName@PoweredSubsystemProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "PoweredSubsystemProperty"; }
 	// FUNCTION: STBC 0x0068a680 ?GetSwigTypeName@PoweredSubsystemProperty@@UAEPADXZ
@@ -66,7 +66,7 @@ PoweredSubsystemProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x0068a630
 inline bool PoweredSubsystemProperty::IsTypeOf( int type ) {
-	if ( type == POWEREDSUBSYSTEMPROPERTY_TYPE ) {
+	if ( type == CT_POWERED_SUBSYSTEM_PROPERTY ) {
 		return true;
 	}
 	return SubsystemProperty::IsTypeOf( type );

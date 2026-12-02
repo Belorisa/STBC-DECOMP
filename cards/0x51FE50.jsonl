@@ -5,3 +5,5 @@
 {"date": "2026-11-19", "kind": "try", "lane": "drafts80", "by": "opus", "from": 88.6, "to": 94.0, "how": "framemap: retail's block height has two more reads and the small height two fewer: the bars are sized to MAIN_MENU_HORIZONTAL_BLOCK_HEIGHT (Resize( ..., blockHeight )), not the curve height: frame now agrees, 88.6 -> 94.0. Left: x87 operand order of GetRight() + DEFAULT_ST_INDENT_HORIZ * 2.0f (ours indent first) and a load schedule in the bar width", "wall": "register"}
 {"date": "2026-11-19", "kind": "score", "lane": "drafts80", "commit": "12adbbcb6c", "from": 88.6, "to": 94.0, "status": "DIFF"}
 {"date": "2026-11-22", "kind": "try", "lane": "c2-schedule", "by": "opus", "from": 94.0, "to": 94.0, "how": "c2order: reorder, NOT the input order (retail's node needs more height)", "wall": "register", "group": "operand-order"}
+{"date": "2026-12-02", "kind": "rename", "lane": "names-app-ui", "by": "opus", "from": 94.0, "to": 94.0, "how": "TGRootPane/PyEmbed callee names"}
+{"date": "2026-12-02", "kind": "rename", "lane": "names-app-ui", "by": "opus", "from": 94.0, "to": 94.0, "how": "correction: the name changed is PyEmbed::NewShadowInstance only"}

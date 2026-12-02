@@ -29,15 +29,15 @@ public:
 							~NiKeyboard();
 
 	// the framework's key code of a virtual-key code
-	unsigned int			GetKeyCode( unsigned int virtualKey );
+	unsigned int			NiTranslateKeyCode( unsigned int virtualKey );
 	// the modifier bits of the keys down: 1 Control, 2 Alt, 4 Windows,
 	// 8 Shift, 0x10 caps lock (the argument is not read)
 	unsigned int			GetModifiers( unsigned int unused );
 
-	bool					IsKeyDown( int key );
-	void					KeyDown( int key );
+	bool					KeyIsDown( int key );
+	void					RecordKeyPress( int key );
 	// releasing caps lock toggles it
-	void					KeyUp( int key );
+	void					RecordKeyRelease( int key );
 
 protected:
 	bool					capsLock;				// 0x00 the caps-lock toggle

@@ -17,18 +17,18 @@
 #include "NiTriShapeData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f3d30 _$E34
+// FUNCTION: STBC 0x007f3d30 _$E41
 // FUNCTION: STBC 0x007f3d40 _$E45
 // FUNCTION: STBC 0x007f3d50 _$E49
 // FUNCTION: STBC 0x007f3d60 _$E53
 // FUNCTION: STBC 0x007f3d70 _$E57
-// FUNCTION: STBC 0x007f3d80 _$E177
-// FUNCTION: STBC 0x007f3d90 _$E182
-// FUNCTION: STBC 0x007f3dd0 _$E186
+// FUNCTION: STBC 0x007f3d80 _$E79
+// FUNCTION: STBC 0x007f3d90 _$E84
+// FUNCTION: STBC 0x007f3dd0 _$E88
 // FUNCTION: STBC 0x007f3de0 _$E199
-// FUNCTION: STBC 0x007f3df0 _$E190
-// FUNCTION: STBC 0x007f3e00 _$E119
-// FUNCTION: STBC 0x007f3e10 _$E132
+// FUNCTION: STBC 0x007f3df0 _$E92
+// FUNCTION: STBC 0x007f3e00 _$E99
+// FUNCTION: STBC 0x007f3e10 _$E112
 // FUNCTION: STBC 0x007f3e20 _$E195
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
@@ -45,10 +45,10 @@ const NiRTTI NiLight::rtti( "NiLight", &NiDynamicEffect::rtti );
 
 /*
 ================
-NiLight::Register
+NiLight::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7F3650 ?Register@NiLight@@SAHXZ
+// FUNCTION: STBC 0x7F3650 ?RegisterLoader@NiLight@@SAHXZ
 NiImplementRegister( NiLight )
 
 /*
@@ -105,13 +105,13 @@ void NiLight::CopyMembers( NiLight *dest ) {
 
 /*
 ================
-NiLight::CreateObject
+NiLight::CreateFromStream
 
 The class is abstract: the stream creates nothing for it.
 ================
 */
 // FUNCTION: STBC 0x7F38E0
-void NiLight::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiLight::CreateFromStream( NiStream &stream, NiObject *&object ) {
 }
 
 /*

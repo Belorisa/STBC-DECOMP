@@ -31,7 +31,7 @@ class TGLocalizationDatabase;
 class TGObject;
 
 // GetObjType's value for a CharacterAction (the type its Cast checks).
-#define CHARACTERACTION_TYPE		0x8018
+#define CT_CHARACTER_ACTION		0x8018
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00441db0 ??_GCharacterAction@@UAEPAXI@Z @game/CharacterAction
@@ -86,8 +86,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -142,7 +142,7 @@ CharacterAction::GetObjType
 */
 // FUNCTION: STBC 0x00441d40 @game/CharacterAction
 inline int CharacterAction::GetObjType( void ) {
-	return CHARACTERACTION_TYPE;
+	return CT_CHARACTER_ACTION;
 }
 
 /*
@@ -152,7 +152,7 @@ CharacterAction::IsTypeOf
 */
 // FUNCTION: STBC 0x00441d50 @game/CharacterAction
 inline bool CharacterAction::IsTypeOf( int type ) {
-	if ( type == CHARACTERACTION_TYPE ) {
+	if ( type == CT_CHARACTER_ACTION ) {
 		return true;
 	}
 	return TGAction::IsTypeOf( type );

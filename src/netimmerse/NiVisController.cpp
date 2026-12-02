@@ -8,8 +8,8 @@
 #include "NiAVObject.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007b6b00 _$E198
-// FUNCTION: STBC 0x007b6b20 _$E197
+// FUNCTION: STBC 0x007b6b00 _$E96
+// FUNCTION: STBC 0x007b6b20 _$E95
 // FUNCTION: STBC 0x007b6a80 _$E17
 // FUNCTION: STBC 0x007b6a90 _$E14
 // FUNCTION: STBC 0x007b6aa0 _$E16
@@ -20,8 +20,8 @@
 // FUNCTION: STBC 0x007b6af0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007b6b30 _$E30
-// FUNCTION: STBC 0x007b6b40 _$E29
+// FUNCTION: STBC 0x007b6b30 _$E37
+// FUNCTION: STBC 0x007b6b40 _$E36
 // FUNCTION: STBC 0x007b6b50 _$E41
 // FUNCTION: STBC 0x007b6b60 _$E40
 // FUNCTION: STBC 0x007b6b70 _$E53
@@ -30,37 +30,37 @@
 // FUNCTION: STBC 0x007b6ba0 _$E56
 // FUNCTION: STBC 0x007b6bb0 _$E61
 // FUNCTION: STBC 0x007b6bc0 _$E60
-// FUNCTION: STBC 0x007b6bd0 _$E185
-// FUNCTION: STBC 0x007b6be0 _$E184
+// FUNCTION: STBC 0x007b6bd0 _$E83
+// FUNCTION: STBC 0x007b6be0 _$E82
 // FUNCTION: STBC 0x007b6bf0 _$E45
 // FUNCTION: STBC 0x007b6c00 _$E44
 // FUNCTION: STBC 0x007b6c70 _$E49
 // FUNCTION: STBC 0x007b6c80 _$E48
 
-// FUNCTION: STBC 0x007b62a0 _$E191
-// FUNCTION: STBC 0x007b62b0 _$E187
-// FUNCTION: STBC 0x007b62d0 _$E190
-// FUNCTION: STBC 0x007b62e0 _$E188
+// FUNCTION: STBC 0x007b62a0 _$E89
+// FUNCTION: STBC 0x007b62b0 _$E85
+// FUNCTION: STBC 0x007b62d0 _$E88
+// FUNCTION: STBC 0x007b62e0 _$E86
 // DATA: STBC 0x9A0890 ?rtti@NiVisController@@2VNiRTTI@@B
 const NiRTTI NiVisController::rtti( "NiVisController", &NiTimeController::rtti );
 
 /*
 ================
-NiVisController::Register
+NiVisController::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7B6300 ?Register@NiVisController@@SAHXZ
+// FUNCTION: STBC 0x7B6300 ?RegisterLoader@NiVisController@@SAHXZ
 NiImplementRegister( NiVisController )
 
 /*
 ================
-NiVisController::FindController
+NiVisController::GetController
 
 The first NiVisController of the target's controllers.
 ================
 */
 // FUNCTION: STBC 0x7B6450
-NiVisController *NiVisController::FindController( NiObjectNET *target ) {
+NiVisController *NiVisController::GetController( NiObjectNET *target ) {
 	for ( NiTimeController *controller = target->GetControllers(); controller; controller = controller->GetNext() ) {
 		NiVisController *visController = NiDynamicCast( NiVisController, controller );
 		if ( visController ) {
@@ -185,13 +185,13 @@ void NiVisController::CopyMembers( NiVisController *dest ) {
 
 /*
 ================
-NiVisController::CreateObject
+NiVisController::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7B67E0
-void NiVisController::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiVisController::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiVisController *controller = new NiVisController;
-	stream.SetLoadRecord( new NiVisControllerLoadRecord );
+	stream.SetLoadRecord( new NiVisController::LinkRecord );
 	controller->LoadBinary( stream );
 	object = controller;
 }
@@ -206,7 +206,7 @@ The data's link ID.
 // FUNCTION: STBC 0x7B6870
 void NiVisController::LoadBinary( NiStream &stream ) {
 	NiTimeController::LoadBinary( stream );
-	NiVisControllerLoadRecord *record = (NiVisControllerLoadRecord *)stream.GetLoadRecord();
+	NiVisController::LinkRecord *record = (NiVisController::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
 	NiStreamLoadBinary( stream, record->dataLinkID );
 	assert( record->dataLinkID );
@@ -221,7 +221,7 @@ NiVisController::LinkObject
 // FUNCTION: STBC 0x7B68A0
 void NiVisController::LinkObject( NiStream &stream ) {
 	NiTimeController::LinkObject( stream );
-	NiVisControllerLoadRecord *record = (NiVisControllerLoadRecord *)stream.GetLoadRecord();
+	NiVisController::LinkRecord *record = (NiVisController::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
 	data = (NiVisData *)stream.GetObjectFromLinkID( record->dataLinkID );
 }

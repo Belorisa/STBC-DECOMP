@@ -40,7 +40,8 @@ public:
 	static EffectAction *	Create( EffectController *controller );
 
 protected:
-	NiPointer<NiObjectNET>	target;			// 0x28 the controller's target, held while the effect plays
+	// An object pointer: its destructor (0x4DEAA0) is NiObject::CreateDeepCopy's.
+	NiPointer<NiObject>		target;			// 0x28 the controller's target, held while the effect plays
 	EffectController *		controller;		// 0x2C
 };
 

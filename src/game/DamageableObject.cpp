@@ -15,6 +15,7 @@
 #include "LODModel.h"
 #include "MetaVolume.h"
 #include "ModelHelpers.h"
+#include "NiLODNode.h"
 #include "NiPick.h"
 #include "CameraObjectClass.h"
 #include "Game.h"
@@ -67,10 +68,10 @@
 // FUNCTION: STBC 0x005906a0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005906b0 _$E66
-// FUNCTION: STBC 0x005906c0 _$E65
-// FUNCTION: STBC 0x005906d0 _$E272
-// FUNCTION: STBC 0x005906e0 _$E271
+// FUNCTION: STBC 0x005906b0 _$E73
+// FUNCTION: STBC 0x005906c0 _$E72
+// FUNCTION: STBC 0x005906d0 _$E175
+// FUNCTION: STBC 0x005906e0 _$E174
 // FUNCTION: STBC 0x005906f0 _$E77
 // FUNCTION: STBC 0x00590700 _$E76
 // FUNCTION: STBC 0x00590710 _$E81
@@ -79,22 +80,22 @@
 // FUNCTION: STBC 0x00590740 _$E84
 // FUNCTION: STBC 0x00590750 _$E89
 // FUNCTION: STBC 0x00590760 _$E88
-// FUNCTION: STBC 0x00590770 _$E206
-// FUNCTION: STBC 0x00590780 _$E205
+// FUNCTION: STBC 0x00590770 _$E104
+// FUNCTION: STBC 0x00590780 _$E103
 // FUNCTION: STBC 0x00590790 _$E364
 // FUNCTION: STBC 0x005907a0 _$E363
 // FUNCTION: STBC 0x005907b0 _$E368
 // FUNCTION: STBC 0x005907c0 _$E367
-// FUNCTION: STBC 0x005907d0 _$E148
-// FUNCTION: STBC 0x005907e0 _$E147
-// FUNCTION: STBC 0x005907f0 _$E161
-// FUNCTION: STBC 0x00590800 _$E160
-// FUNCTION: STBC 0x00590810 _$E211
-// FUNCTION: STBC 0x00590820 _$E210
+// FUNCTION: STBC 0x005907d0 _$E182
+// FUNCTION: STBC 0x005907e0 _$E181
+// FUNCTION: STBC 0x005907f0 _$E195
+// FUNCTION: STBC 0x00590800 _$E194
+// FUNCTION: STBC 0x00590810 _$E109
+// FUNCTION: STBC 0x00590820 _$E108
 // FUNCTION: STBC 0x00590830 _$E277
 // FUNCTION: STBC 0x00590840 _$E276
-// FUNCTION: STBC 0x00590850 _$E215
-// FUNCTION: STBC 0x00590860 _$E214
+// FUNCTION: STBC 0x00590850 _$E113
+// FUNCTION: STBC 0x00590860 _$E112
 // FUNCTION: STBC 0x00590870 _$E281
 // FUNCTION: STBC 0x00590880 _$E280
 // FUNCTION: STBC 0x00590890 _$E288
@@ -103,20 +104,20 @@
 // FUNCTION: STBC 0x005908c0 _$E397
 // FUNCTION: STBC 0x005908d0 _$E402
 // FUNCTION: STBC 0x005908e0 _$E401
-// FUNCTION: STBC 0x005908f0 _$E106
-// FUNCTION: STBC 0x00590900 _$E105
-// FUNCTION: STBC 0x00590910 _$E234
-// FUNCTION: STBC 0x00590920 _$E233
-// FUNCTION: STBC 0x00590a10 _$E241
-// FUNCTION: STBC 0x00590a20 _$E240
-// FUNCTION: STBC 0x00590c30 _$E245
-// FUNCTION: STBC 0x00590c40 _$E244
-// FUNCTION: STBC 0x00590c50 _$E249
-// FUNCTION: STBC 0x00590c60 _$E248
-// FUNCTION: STBC 0x00590c70 _$E253
-// FUNCTION: STBC 0x00590c80 _$E252
-// FUNCTION: STBC 0x005911b0 _$E259
-// FUNCTION: STBC 0x005911c0 _$E258
+// FUNCTION: STBC 0x005908f0 _$E200
+// FUNCTION: STBC 0x00590900 _$E199
+// FUNCTION: STBC 0x00590910 _$E137
+// FUNCTION: STBC 0x00590920 _$E136
+// FUNCTION: STBC 0x00590a10 _$E141
+// FUNCTION: STBC 0x00590a20 _$E140
+// FUNCTION: STBC 0x00590c30 _$E145
+// FUNCTION: STBC 0x00590c40 _$E144
+// FUNCTION: STBC 0x00590c50 _$E152
+// FUNCTION: STBC 0x00590c60 _$E151
+// FUNCTION: STBC 0x00590c70 _$E156
+// FUNCTION: STBC 0x00590c80 _$E155
+// FUNCTION: STBC 0x005911b0 _$E162
+// FUNCTION: STBC 0x005911c0 _$E161
 // FUNCTION: STBC 0x005918d0 _$E406
 // FUNCTION: STBC 0x005918e0 _$E405
 // FUNCTION: STBC 0x00591b40 _$E410
@@ -137,56 +138,56 @@
 // FUNCTION: STBC 0x005927d0 _$E437
 // FUNCTION: STBC 0x00592bc0 _$E442
 // FUNCTION: STBC 0x00592bd0 _$E441
-// FUNCTION: STBC 0x00592be0 _$E111
-// FUNCTION: STBC 0x00592bf0 _$E110
+// FUNCTION: STBC 0x00592be0 _$E205
+// FUNCTION: STBC 0x00592bf0 _$E204
 // FUNCTION: STBC 0x00592e70 _$E446
 // FUNCTION: STBC 0x00592e80 _$E445
-// FUNCTION: STBC 0x00593080 _$E116
-// FUNCTION: STBC 0x00593090 _$E115
+// FUNCTION: STBC 0x00593080 _$E210
+// FUNCTION: STBC 0x00593090 _$E209
 // FUNCTION: STBC 0x00593230 _$E450
 // FUNCTION: STBC 0x00593240 _$E449
 // FUNCTION: STBC 0x00593250 _$E454
 // FUNCTION: STBC 0x00593260 _$E453
-// FUNCTION: STBC 0x00593530 _$E356
-// FUNCTION: STBC 0x00593540 _$E355
+// FUNCTION: STBC 0x00593530 _$E293
+// FUNCTION: STBC 0x00593540 _$E292
 // FUNCTION: STBC 0x00593630 _$E458
 // FUNCTION: STBC 0x00593640 _$E457
-// FUNCTION: STBC 0x00593bf0 _$E125
-// FUNCTION: STBC 0x00593c00 _$E124
+// FUNCTION: STBC 0x00593bf0 _$E215
+// FUNCTION: STBC 0x00593c00 _$E214
 // FUNCTION: STBC 0x00593e30 _$E462
 // FUNCTION: STBC 0x00593e40 _$E461
 // FUNCTION: STBC 0x00593f10 _$E466
 // FUNCTION: STBC 0x00593f20 _$E465
-// FUNCTION: STBC 0x00594000 _$E360
-// FUNCTION: STBC 0x00594010 _$E359
-// FUNCTION: STBC 0x005942b0 _$E131
-// FUNCTION: STBC 0x005942c0 _$E130
-// FUNCTION: STBC 0x00594680 _$E136
-// FUNCTION: STBC 0x00594690 _$E135
-// FUNCTION: STBC 0x00595290 _$E166
-// FUNCTION: STBC 0x005952a0 _$E165
+// FUNCTION: STBC 0x00594000 _$E297
+// FUNCTION: STBC 0x00594010 _$E296
+// FUNCTION: STBC 0x005942b0 _$E221
+// FUNCTION: STBC 0x005942c0 _$E220
+// FUNCTION: STBC 0x00594680 _$E226
+// FUNCTION: STBC 0x00594690 _$E225
+// FUNCTION: STBC 0x00595290 _$E236
+// FUNCTION: STBC 0x005952a0 _$E235
 // FUNCTION: STBC 0x00595e50 _$E470
 // FUNCTION: STBC 0x00595e60 _$E469
-// FUNCTION: STBC 0x00595e70 _$E171
-// FUNCTION: STBC 0x00595e80 _$E170
+// FUNCTION: STBC 0x00595e70 _$E241
+// FUNCTION: STBC 0x00595e80 _$E240
 // FUNCTION: STBC 0x00595e90 _$E474
 // FUNCTION: STBC 0x00595ea0 _$E473
 // FUNCTION: STBC 0x00595eb0 _$E478
 // FUNCTION: STBC 0x00595ec0 _$E477
-// FUNCTION: STBC 0x00595ed0 _$E176
-// FUNCTION: STBC 0x00595ee0 _$E175
+// FUNCTION: STBC 0x00595ed0 _$E246
+// FUNCTION: STBC 0x00595ee0 _$E245
 // FUNCTION: STBC 0x00595ef0 _$E482
 // FUNCTION: STBC 0x00595f00 _$E481
-// FUNCTION: STBC 0x00595f10 _$E141
-// FUNCTION: STBC 0x00595f20 _$E140
+// FUNCTION: STBC 0x00595f10 _$E231
+// FUNCTION: STBC 0x00595f20 _$E230
 // FUNCTION: STBC 0x00595f30 _$E486
 // FUNCTION: STBC 0x00595f40 _$E485
 // FUNCTION: STBC 0x00595f50 _$E490
 // FUNCTION: STBC 0x00595f60 _$E489
-// FUNCTION: STBC 0x00595f70 _$E181
-// FUNCTION: STBC 0x00595f80 _$E180
-// FUNCTION: STBC 0x00595f90 _$E186
-// FUNCTION: STBC 0x00595fa0 _$E185
+// FUNCTION: STBC 0x00595f70 _$E251
+// FUNCTION: STBC 0x00595f80 _$E250
+// FUNCTION: STBC 0x00595f90 _$E256
+// FUNCTION: STBC 0x00595fa0 _$E255
 // FUNCTION: STBC 0x00595fb0 _$E494
 // FUNCTION: STBC 0x00595fc0 _$E493
 // FUNCTION: STBC 0x00595fd0 _$E498
@@ -203,14 +204,14 @@
 // FUNCTION: STBC 0x00596080 _$E517
 // FUNCTION: STBC 0x00596090 _$E522
 // FUNCTION: STBC 0x005960a0 _$E521
-// FUNCTION: STBC 0x005960b0 _$E191
-// FUNCTION: STBC 0x005960c0 _$E190
+// FUNCTION: STBC 0x005960b0 _$E261
+// FUNCTION: STBC 0x005960c0 _$E260
 // FUNCTION: STBC 0x005960d0 _$E526
 // FUNCTION: STBC 0x005960e0 _$E525
-// FUNCTION: STBC 0x005960f0 _$E196
-// FUNCTION: STBC 0x00596100 _$E195
-// FUNCTION: STBC 0x00596110 _$E201
-// FUNCTION: STBC 0x00596120 _$E200
+// FUNCTION: STBC 0x005960f0 _$E266
+// FUNCTION: STBC 0x00596100 _$E265
+// FUNCTION: STBC 0x00596110 _$E271
+// FUNCTION: STBC 0x00596120 _$E270
 // FUNCTION: STBC 0x00596290 _$E530
 // FUNCTION: STBC 0x005962a0 _$E529
 // FUNCTION: STBC 0x005962b0 _$E535
@@ -223,6 +224,10 @@
 // FUNCTION: STBC 0x00590940 _$E541
 // FUNCTION: STBC 0x00590950 _$E544
 // FUNCTION: STBC 0x00590960 _$E542
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x00596560 _$E556
+// FUNCTION: STBC 0x00596580 _$E555
 // DATA: STBC 0x0098dc38
 TGEventHandlerTable DamageableObject::classHandlers;
 
@@ -256,7 +261,7 @@ base classes.
 // FUNCTION: STBC 0x00590980
 void DamageableObject::AddToSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Add( this, DAMAGEABLEOBJECT_TYPE );
+		set->objectTable.Add( this, CT_DAMAGEABLE_OBJECT );
 		PhysicsObjectClass::AddToSet( set );
 	}
 }
@@ -269,7 +274,7 @@ DamageableObject::RemoveFromSet
 // FUNCTION: STBC 0x005909b0
 void DamageableObject::RemoveFromSet( SetClass *set ) {
 	if ( set != NULL ) {
-		set->objectTable.Remove( this, DAMAGEABLEOBJECT_TYPE );
+		set->objectTable.Remove( this, CT_DAMAGEABLE_OBJECT );
 		PhysicsObjectClass::RemoveFromSet( set );
 	}
 }
@@ -285,7 +290,7 @@ are none.
 // FUNCTION: STBC 0x005909e0
 DamageableObject **DamageableObject::GetClassObjects( SetClass *set, int *count ) {
 	if ( set != NULL ) {
-		return (DamageableObject **)set->objectTable.GetObjects( DAMAGEABLEOBJECT_TYPE, count );
+		return (DamageableObject **)set->objectTable.GetObjects( CT_DAMAGEABLE_OBJECT, count );
 	}
 	*count = 0;
 	return NULL;
@@ -301,7 +306,7 @@ The number of the set's objects of the class.
 // FUNCTION: STBC 0x00590a30
 int DamageableObject::GetNumClassObjects( SetClass *set ) {
 	if ( set != NULL ) {
-		return set->objectTable.GetNumObjects( DAMAGEABLEOBJECT_TYPE );
+		return set->objectTable.GetNumObjects( CT_DAMAGEABLE_OBJECT );
 	}
 	return 0;
 }
@@ -318,12 +323,12 @@ set is NULL; NULL when it is none or not a DamageableObject.
 DamageableObject *DamageableObject::GetObjectByID( SetClass *set, long id ) {
 	if ( set == NULL ) {
 		TGObject *object;
-		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( DAMAGEABLEOBJECT_TYPE ) ) {
+		if ( TGObject::objectTable->GetAt( id, object ) && object->IsTypeOf( CT_DAMAGEABLE_OBJECT ) ) {
 			return (DamageableObject *)object;
 		}
 		return NULL;
 	}
-	return (DamageableObject *)set->GetClassObject( DAMAGEABLEOBJECT_TYPE, id );
+	return (DamageableObject *)set->GetClassObject( CT_DAMAGEABLE_OBJECT, id );
 }
 
 /*
@@ -341,11 +346,11 @@ DamageableObject *DamageableObject::GetObject( SetClass *set, char *name_ ) {
 		SetClass **sets = g_kSetManager.GetSets();
 		BaseObjectClass *object = NULL;
 		for ( int i = count - 1; i >= 0 && object == NULL; i-- ) {
-			object = sets[i]->GetClassObject( DAMAGEABLEOBJECT_TYPE, name_ );
+			object = sets[i]->GetClassObject( CT_DAMAGEABLE_OBJECT, name_ );
 		}
 		return (DamageableObject *)object;
 	}
-	return (DamageableObject *)set->GetClassObject( DAMAGEABLEOBJECT_TYPE, name_ );
+	return (DamageableObject *)set->GetClassObject( CT_DAMAGEABLE_OBJECT, name_ );
 }
 
 /*
@@ -357,7 +362,7 @@ The object as a DamageableObject; NULL when it is none.
 */
 // FUNCTION: STBC 0x00590b20
 DamageableObject *DamageableObject::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( DAMAGEABLEOBJECT_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_DAMAGEABLE_OBJECT ) ) {
 		return (DamageableObject *)object;
 	}
 	return NULL;
@@ -418,20 +423,20 @@ a unit radius, and the damage modifiers at 1.
 // FUNCTION: STBC 0x00590cb0
 void DamageableObject::InitObject( void ) {
 	specularKs = 1.0f;
-	unknown108 = NULL;
-	unknown15C = true;
-	unknown1C4 = NULL;
-	unknown13C = new MetaVolumePool;
-	unknown140 = 0;
+	lodModelName = NULL;
+	breakPiecesNext = true;
+	refreshProcess = NULL;
+	metaVolumePool = new MetaVolumePool;
+	damageModel = 0;
 	propertySet = NULL;
 	lifeTime = INFINITE_LIFE;
 	dead = false;
 	splashDamage = 0.0f;
 	splashDamageRadius = 1.0f;
 	collisionsOn = true;
-	unknown1AC = 0;
-	unknown1B0 = 0;
-	unknown1B4 = 0;
+	removalCheckTimerID = 0;
+	damageRefreshLevel = 0;
+	boxTestDepth = 0;
 	visibleDamageRadiusModifier = 1.0f;
 	visibleDamageStrengthModifier = 1.0f;
 	clonedModelCount = 0;
@@ -445,7 +450,7 @@ An object loaded by ID; only a multiplayer game gives it properties here.
 ================
 */
 // FUNCTION: STBC 0x00590ec0 ??0DamageableObject@@QAE@J@Z
-DamageableObject::DamageableObject( long id ) : PhysicsObjectClass( id ), unknown160( 2 ), unknown178( 2 ), unknown190( 2 ), unknown1C8( 2 ) {
+DamageableObject::DamageableObject( long id ) : PhysicsObjectClass( id ), lastTouchingIDs( 2 ), touchingIDs( 2 ), noCollisionIDs( 2 ), unknown1C8( 2 ) {
 	InitObject();
 	if ( g_kUtopiaModule.IsMultiplayer() ) {
 		propertySet = new TGModelPropertySet;
@@ -459,7 +464,7 @@ DamageableObject::GetObjType
 */
 // FUNCTION: STBC 0x005910e0
 int DamageableObject::GetObjType( void ) {
-	return DAMAGEABLEOBJECT_TYPE;
+	return CT_DAMAGEABLE_OBJECT;
 }
 
 /*
@@ -510,7 +515,7 @@ An object showing a NetImmerse object.
 ================
 */
 // FUNCTION: STBC 0x00591200 ??0DamageableObject@@QAE@PAVNiAVObject@@@Z
-DamageableObject::DamageableObject( NiAVObject *object ) : PhysicsObjectClass( object ), unknown160( 2 ), unknown178( 2 ), unknown190( 2 ), unknown1C8( 2 ) {
+DamageableObject::DamageableObject( NiAVObject *object ) : PhysicsObjectClass( object ), lastTouchingIDs( 2 ), touchingIDs( 2 ), noCollisionIDs( 2 ), unknown1C8( 2 ) {
 	InitObject();
 	propertySet = new TGModelPropertySet;
 }
@@ -523,7 +528,7 @@ An object showing a clone of the named model.
 ================
 */
 // FUNCTION: STBC 0x00591410 ??0DamageableObject@@QAE@PAD@Z
-DamageableObject::DamageableObject( char *modelName ) : unknown160( 2 ), unknown178( 2 ), unknown190( 2 ), unknown1C8( 2 ) {
+DamageableObject::DamageableObject( char *modelName ) : lastTouchingIDs( 2 ), touchingIDs( 2 ), noCollisionIDs( 2 ), unknown1C8( 2 ) {
 	InitObject();
 	SetupModel( modelName );
 	propertySet = new TGModelPropertySet;
@@ -537,9 +542,9 @@ DamageableObject::~DamageableObject
 // FUNCTION: STBC 0x00591620
 // FUNCTION: STBC 0x005911d0 ??_GDamageableObject@@UAEPAXI@Z
 DamageableObject::~DamageableObject( void ) {
-	if ( unknown108 != NULL ) {
-		g_kLODModelManager.Unrefer( unknown108 );
-		delete unknown108;
+	if ( lodModelName != NULL ) {
+		g_kLODModelManager.Unrefer( lodModelName );
+		delete lodModelName;
 	}
 
 	for ( unsigned int i = 0; i < visibleDamage.GetSize(); i++ ) {
@@ -550,10 +555,10 @@ DamageableObject::~DamageableObject( void ) {
 	delete propertySet;
 	propertySet = NULL;
 
-	if ( unknown1AC != 0 ) {
-		g_kTimerManager.DeleteTimer( unknown1AC );
+	if ( removalCheckTimerID != 0 ) {
+		g_kTimerManager.DeleteTimer( removalCheckTimerID );
 	}
-	delete unknown1C4;
+	delete refreshProcess;
 }
 
 /*
@@ -571,21 +576,21 @@ void DamageableObject::RemoveVisibleDamage( void ) {
 		delete visibleDamage.GetAt( i );
 	}
 	visibleDamage.RemoveAll();
-	unknown10C.RemoveAll();
-	unknown13C->objects.RemoveAll();
+	collisionModels.RemoveAll();
+	metaVolumePool->objects.RemoveAll();
 
-	LODModel *lodModel = g_kLODModelManager.GetModel( unknown108 );
-	NiPointer<NiAVObject> model;
-	lodModel->Unknown451AC0( model, unknown10C, visibleDamage, unknown1B0, unknown1B4, 0.0f );
-	unknown58 = unknown10C.GetAt( 0 );
+	LODModel *lodModel = g_kLODModelManager.GetModel( lodModelName );
+	NiPointer<NiLODNode> model;
+	lodModel->BuildModel( model, collisionModels, visibleDamage, damageRefreshLevel, boxTestDepth, 0.0f );
+	collisionModel = collisionModels.GetAt( 0 );
 	for ( i = 0; i < visibleDamage.GetSize(); i++ ) {
 		if ( visibleDamage.GetAt( i ) != NULL ) {
-			visibleDamage.GetAt( i )->SetVolumeList( unknown13C );
+			visibleDamage.GetAt( i )->SetMetaVolumePool( metaVolumePool );
 		}
 	}
 	ClearRevisionIDs( model );
 	SetNiObject( model );
-	unknown140 = model;
+	damageModel = model;
 	model->UpdateEffects();
 	RefreshReplacedTextures();
 }
@@ -600,47 +605,46 @@ file.
 ================
 */
 // FUNCTION: STBC 0x00591b60
-// PARKED: complete; calls agree (the static Is*Enabled accessors give retail's inline set); register: retail keeps the name in EBX and zero in EDI, this build the reverse
 void DamageableObject::SetupModel( char *modelName ) {
 	if ( modelName != NULL ) {
-		if ( unknown108 != modelName ) {
-			delete unknown108;
-			unknown108 = new char[strlen( modelName ) + 1];
-			strcpy( unknown108, modelName );
+		if ( lodModelName != modelName ) {
+			delete lodModelName;
+			lodModelName = new char[strlen( modelName ) + 1];
+			strcpy( lodModelName, modelName );
 		}
 
-		LODModel *lodModel = g_kLODModelManager.GetModel( unknown108 );
+		LODModel *lodModel = g_kLODModelManager.GetModel( lodModelName );
 		if ( lodModel != NULL ) {
-			unknown10C.RemoveAll();
+			collisionModels.RemoveAll();
 			unsigned int i;
 			for ( i = 0; i < visibleDamage.GetSize(); i++ ) {
 				delete visibleDamage.GetAt( i );
 			}
 			visibleDamage.RemoveAll();
-			unknown13C->objects.RemoveAll();
+			metaVolumePool->objects.RemoveAll();
 
-			NiPointer<NiAVObject> model;
-			lodModel->Unknown451AC0( model, unknown10C, visibleDamage, unknown1B0, unknown1B4, 0.0f );
-			unknown58 = unknown10C.GetAt( 0 );
+			NiPointer<NiLODNode> model;
+			lodModel->BuildModel( model, collisionModels, visibleDamage, damageRefreshLevel, boxTestDepth, 0.0f );
+			collisionModel = collisionModels.GetAt( 0 );
 			for ( i = 0; i < visibleDamage.GetSize(); i++ ) {
 				if ( visibleDamage.GetAt( i ) != NULL ) {
-					visibleDamage.GetAt( i )->SetVolumeList( unknown13C );
-					visibleDamage.GetAt( i )->SetBuilderUnknown18( IsDamageGeometryEnabled() );
-					visibleDamage.GetAt( i )->SetPolygonizerUnknown09( IsVolumeDamageGeometryEnabled() );
-					visibleDamage.GetAt( i )->SetPolygonizerUnknown08( IsBreakableComponentsEnabled() );
+					visibleDamage.GetAt( i )->SetMetaVolumePool( metaVolumePool );
+					visibleDamage.GetAt( i )->SetDamageGeometryEnabled( IsDamageGeometryEnabled() );
+					visibleDamage.GetAt( i )->SetVolumeDamageGeometryEnabled( IsVolumeDamageGeometryEnabled() );
+					visibleDamage.GetAt( i )->SetBreakableComponentsEnabled( IsBreakableComponentsEnabled() );
 				}
 			}
 			SetNiObject( model );
-			unknown140 = model;
+			damageModel = model;
 			ClearRevisionIDs( model );
 		} else {
-			NiPointer<NiAVObject> model = g_kModelManager.CloneModel( unknown108 );
+			NiPointer<TGAnimNode> model = g_kModelManager.CloneModel( modelName );
 			if ( model != NULL ) {
 				SetNiObject( model );
 			}
 		}
 	} else {
-		unknown108 = NULL;
+		lodModelName = NULL;
 	}
 }
 
@@ -665,8 +669,8 @@ void DamageableObject::BreakOffPiece( DamageVoxelGrid *grid, bool pushOut ) {
 	}
 
 	DamageableObject *piece = new DamageableObject( 0L );
-	VisibleDamage *damage = visibleDamage.GetAt( 0 );
-	VisibleDamage *clone = damage->CloneGrid( grid, piece->unknown13C );
+	Damage *damage = visibleDamage.GetAt( 0 );
+	Damage *clone = damage->CloneGrid( grid, piece->metaVolumePool );
 	piece->visibleDamage.Add( clone );
 
 	float scale = GetNiObject()->GetScale();
@@ -697,9 +701,9 @@ void DamageableObject::BreakOffPiece( DamageVoxelGrid *grid, bool pushOut ) {
 	piece->SetVelocity( &GetVelocity() );
 	piece->DisableGlowAlphaMaps();
 	piece->GetNode()->Update( UtopiaApp::GetApp()->GetGameTime() );
-	piece->unknown1B0 = 0;
-	piece->unknown1B4 = unknown1B4;
-	piece->unknown10C.Add( clone->GetOBBModel() );
+	piece->damageRefreshLevel = 0;
+	piece->boxTestDepth = boxTestDepth;
+	piece->collisionModels.Add( clone->GetOBBForest() );
 	piece->SetCollisionFlags( 0 );
 	GetContainingSet()->AddObjectToSet( piece, NULL );
 	piece->GetNode()->UpdateProperties();
@@ -723,17 +727,17 @@ void DamageableObject::BreakOffPiece( DamageVoxelGrid *grid, bool pushOut ) {
 
 /*
 ================
-DamageableObject::Unknown592580
+DamageableObject::RebuildDamage
 
 Pieces break off only while breakable components are on, and never in a
 multiplayer game.
 ================
 */
 // FUNCTION: STBC 0x00592580
-bool DamageableObject::Unknown592580( VisibleDamage *damage, bool breakOff, bool pushOut ) {
-	damage->Polygonize();
+bool DamageableObject::RebuildDamage( Damage *damage, bool breakOff, bool pushOut ) {
+	damage->Refresh();
 	if ( !breakableComponentsEnabled || damage->GetGrids()->GetSize() <= 1 || g_kUtopiaModule.IsMultiplayer() ) {
-		damage->Unknown4B2050();
+		damage->RefreshSurface();
 		return false;
 	}
 
@@ -760,8 +764,8 @@ bool DamageableObject::Unknown592580( VisibleDamage *damage, bool breakOff, bool
 			}
 		}
 	}
-	damage->Unknown4B1B90( largest );
-	damage->Unknown4B2050();
+	damage->ClipToGrid( largest );
+	damage->RefreshSurface();
 	return true;
 }
 
@@ -782,36 +786,36 @@ void DamageableObject::DamageRefresh( bool allLevels, bool ) {
 	NiLODNode *lod = NiDynamicCast( NiLODNode, niObject );
 	bool split = false;
 	if ( lod == NULL ) {
-		if ( Unknown592580( visibleDamage.GetAt( 0 ), true, false ) ) {
-			VirtualSlot87();
+		if ( RebuildDamage( visibleDamage.GetAt( 0 ), true, false ) ) {
+			DamageRefreshed();
 		}
 		return;
 	}
 
 	if ( allLevels ) {
 		for ( unsigned int i = 0; i < visibleDamage.GetSize(); i++ ) {
-			if ( Unknown592580( visibleDamage.GetAt( i ), i == 0, false ) ) {
+			if ( RebuildDamage( visibleDamage.GetAt( i ), i == 0, false ) ) {
 				split = true;
 			}
 		}
 	} else {
-		split = Unknown592580( visibleDamage.GetAt( 0 ), true, false );
+		split = RebuildDamage( visibleDamage.GetAt( 0 ), true, false );
 		int level = lod->GetIndex();
 		if ( level > 0 && level < (int)visibleDamage.GetSize() ) {
-			Unknown592580( visibleDamage.GetAt( level ), false, false );
+			RebuildDamage( visibleDamage.GetAt( level ), false, false );
 		}
-		if ( unknown1B0 != 0 && unknown1B0 != level && unknown1B0 < (int)visibleDamage.GetSize() && visibleDamage.GetAt( unknown1B0 ) != NULL ) {
-			visibleDamage.GetAt( unknown1B0 )->Polygonize();
+		if ( damageRefreshLevel != 0 && damageRefreshLevel != level && damageRefreshLevel < (int)visibleDamage.GetSize() && visibleDamage.GetAt( damageRefreshLevel ) != NULL ) {
+			visibleDamage.GetAt( damageRefreshLevel )->Refresh();
 		}
 	}
 	if ( split ) {
-		VirtualSlot87();
+		DamageRefreshed();
 	}
 }
 
 /*
 ================
-DamageableObject::Unknown5927E0
+DamageableObject::UpdateRefreshProcess
 
 The damage-refresh process's function: with damage geometry on, one step
 of the object's refresh; when it rebuilt a LOD level, the LOD node is
@@ -819,12 +823,12 @@ brought up to the game time.
 ================
 */
 // FUNCTION: STBC 0x005927e0
-void DamageableObject::Unknown5927E0( double time, void *data ) {
+void DamageableObject::UpdateRefreshProcess( double time, void *data ) {
 	if ( !damageGeometryEnabled ) {
 		return;
 	}
 	DamageableObject *object = (DamageableObject *)data;
-	if ( object->Unknown592960( time ) ) {
+	if ( object->RefreshDamageStep( time ) ) {
 		NiLODNode *lod = NiDynamicCast( NiLODNode, object->niObject );
 		if ( lod != NULL ) {
 			lod->Update( UtopiaApp::GetApp()->GetGameTime() );
@@ -834,13 +838,13 @@ void DamageableObject::Unknown5927E0( double time, void *data ) {
 
 /*
 ================
-DamageableObject::Unknown592850
+DamageableObject::BreakOffPieces
 ================
 */
 // FUNCTION: STBC 0x00592850
-void DamageableObject::Unknown592850( double ) {
-	VisibleDamage *damage = visibleDamage.GetAt( 0 );
-	damage->Polygonize();
+void DamageableObject::BreakOffPieces( double ) {
+	Damage *damage = visibleDamage.GetAt( 0 );
+	damage->Refresh();
 	if ( damage->GetGrids()->GetSize() <= 1 ) {
 		return;
 	}
@@ -866,18 +870,18 @@ void DamageableObject::Unknown592850( double ) {
 			BreakOffPiece( grid, false );
 		}
 	}
-	damage->Unknown4B1B90( largest );
-	damage->Unknown4B2050();
-	VirtualSlot87();
+	damage->ClipToGrid( largest );
+	damage->RefreshSurface();
+	DamageRefreshed();
 }
 
 /*
 ================
-DamageableObject::Unknown592910
+DamageableObject::KeepLargestGrid
 ================
 */
 // FUNCTION: STBC 0x00592910
-void DamageableObject::Unknown592910( VisibleDamage *damage ) {
+void DamageableObject::KeepLargestGrid( Damage *damage ) {
 	NiTList<DamageVoxelGrid *> *grids = damage->GetGrids();
 	if ( grids->GetSize() <= 1 ) {
 		return;
@@ -896,28 +900,28 @@ void DamageableObject::Unknown592910( VisibleDamage *damage ) {
 			largestCount = count;
 		}
 	}
-	damage->Unknown4B1B90( largest );
+	damage->ClipToGrid( largest );
 }
 
 /*
 ================
-DamageableObject::Unknown592960
+DamageableObject::RefreshDamageStep
 ================
 */
 // FUNCTION: STBC 0x00592960
-bool DamageableObject::Unknown592960( double time ) {
+bool DamageableObject::RefreshDamageStep( double time ) {
 	if ( visibleDamage.GetSize() == 0 ) {
-		delete unknown1C4;
-		unknown1C4 = NULL;
+		delete refreshProcess;
+		refreshProcess = NULL;
 		return false;
 	}
 
 	bool breakOff;
 	if ( breakableComponentsEnabled && !g_kUtopiaModule.IsMultiplayer() ) {
 		breakOff = true;
-		if ( unknown15C ) {
-			Unknown592850( time );
-			unknown15C = false;
+		if ( breakPiecesNext ) {
+			BreakOffPieces( time );
+			breakPiecesNext = false;
 			if ( g_kSystemWrapper.GetTimeSinceFrameStart() >= time ) {
 				return true;
 			}
@@ -931,28 +935,28 @@ bool DamageableObject::Unknown592960( double time ) {
 		int level = lod->GetIndex();
 		bool refreshed = false;
 		if ( level > -1 && level < (int)visibleDamage.GetSize() ) {
-			VisibleDamage *damage = visibleDamage.GetAt( level );
+			Damage *damage = visibleDamage.GetAt( level );
 			if ( damage != NULL ) {
-				damage->Polygonize();
+				damage->Refresh();
 				if ( breakOff ) {
-					Unknown592910( damage );
+					KeepLargestGrid( damage );
 				}
-				damage->Unknown4B2050();
+				damage->RefreshSurface();
 				refreshed = true;
 			}
 		}
-		if ( unknown1B0 != 0 && unknown1B0 != level && unknown1B0 < (int)visibleDamage.GetSize() ) {
-			VisibleDamage *damage = visibleDamage.GetAt( unknown1B0 );
+		if ( damageRefreshLevel != 0 && damageRefreshLevel != level && damageRefreshLevel < (int)visibleDamage.GetSize() ) {
+			Damage *damage = visibleDamage.GetAt( damageRefreshLevel );
 			if ( damage != NULL ) {
-				damage->Polygonize();
+				damage->Refresh();
 				if ( breakOff ) {
-					Unknown592910( damage );
+					KeepLargestGrid( damage );
 				}
 			}
 		}
-		unknown15C = true;
+		breakPiecesNext = true;
 		if ( g_kSystemWrapper.GetTimeSinceFrameStart() >= time ) {
-			Unknown593F30( 1 );
+			StartRefreshProcess( 1 );
 			return refreshed;
 		}
 
@@ -962,43 +966,43 @@ bool DamageableObject::Unknown592960( double time ) {
 			level = 1;
 		}
 		if ( level == 1 ) {
-			VisibleDamage *damage = visibleDamage.GetAt( 0 );
+			Damage *damage = visibleDamage.GetAt( 0 );
 			if ( damage != NULL ) {
-				damage->Unknown4B2050();
+				damage->RefreshSurface();
 				refreshed = true;
 			}
 		} else if ( level > 1 ) {
-			VisibleDamage *damage = visibleDamage.GetAt( level - 1 );
+			Damage *damage = visibleDamage.GetAt( level - 1 );
 			if ( damage != NULL ) {
-				damage->Polygonize();
+				damage->Refresh();
 				if ( breakOff ) {
-					Unknown592910( damage );
+					KeepLargestGrid( damage );
 				}
-				damage->Unknown4B2050();
+				damage->RefreshSurface();
 				refreshed = true;
 			}
 		}
 		if ( g_kSystemWrapper.GetTimeSinceFrameStart() >= time ) {
-			Unknown593F30( 3 );
+			StartRefreshProcess( 3 );
 			return refreshed;
 		}
 
 		// the level after it
 		if ( level + 1 < visibleDamage.GetSize() ) {
-			VisibleDamage *damage = visibleDamage.GetAt( level + 1 );
+			Damage *damage = visibleDamage.GetAt( level + 1 );
 			if ( damage != NULL ) {
-				damage->Polygonize();
+				damage->Refresh();
 				if ( breakOff ) {
-					Unknown592910( damage );
+					KeepLargestGrid( damage );
 				}
-				damage->Unknown4B2050();
+				damage->RefreshSurface();
 				refreshed = true;
 			}
 		}
 		// nothing left to rebuild: the process goes
 		if ( !refreshed ) {
-			delete unknown1C4;
-			unknown1C4 = NULL;
+			delete refreshProcess;
+			refreshProcess = NULL;
 		}
 		return refreshed;
 	}
@@ -1030,9 +1034,9 @@ void DamageableObject::Update( float time ) {
 		}
 	}
 
-	unknown160.RemoveAll();
-	while ( unknown178.GetSize() != 0 ) {
-		unknown160.AddTail( unknown178.RemoveHead() );
+	lastTouchingIDs.RemoveAll();
+	while ( touchingIDs.GetSize() != 0 ) {
+		lastTouchingIDs.AddTail( touchingIDs.RemoveHead() );
 	}
 
 	PhysicsObjectClass::Update( time );
@@ -1086,7 +1090,7 @@ void DamageableObject::ObjectDestroyedHandler( TGEvent *event ) {
 				timer->SetDuration( TIMER_FOREVER );
 				timer->SetDelay( 20.0f );
 				timer->SetEvent( removalCheck );
-				standIn->unknown1AC = timer->GetObjID();
+				standIn->removalCheckTimerID = timer->GetObjID();
 				g_kTimerManager.AddTimer( timer );
 			}
 			TGEvent *deleteEvent = new TGEvent;
@@ -1112,8 +1116,8 @@ else a delete event is queued.
 // FUNCTION: STBC 0x005930a0
 void DamageableObject::DeadObjectRemovalCheck( TGEvent *event ) {
 	bool keep = false;
-	if ( !g_kUtopiaModule.IsMultiplayer() && unknown108 != NULL
-		&& strncmp( "Asteroid", unknown108, 8 ) != 0 && Game::GetCurrentGame() != NULL ) {
+	if ( !g_kUtopiaModule.IsMultiplayer() && lodModelName != NULL
+		&& strncmp( "Asteroid", lodModelName, 8 ) != 0 && Game::GetCurrentGame() != NULL ) {
 		ShipClass *player = Game::GetCurrentGame()->GetPlayer();
 		if ( player != NULL ) {
 			if ( player->GetTarget() == this ) {
@@ -1147,16 +1151,16 @@ void DamageableObject::DeadObjectRemovalCheck( TGEvent *event ) {
 
 /*
 ================
-DamageableObject::Unknown593270
+DamageableObject::AddClonedModel
 
 The first hold clones the model (a LOD node's active child, else its first
 child, at the node's scale) and shows the clone in its place, lit through
-its vertex colours; the model waits in clonedModel for Unknown593550.
+its vertex colours; the model waits in clonedModel for RemoveClonedModel.
 ================
 */
 // FUNCTION: STBC 0x00593270
 // DRAFT: frame slots (clone and scale swapped) and the clone pointers' reference increments take other registers
-void DamageableObject::Unknown593270( void ) {
+void DamageableObject::AddClonedModel( void ) {
 	clonedModelCount++;
 	if ( niObject == NULL || clonedModel != NULL || clonedModelCount > 1 ) {
 		return;
@@ -1199,11 +1203,11 @@ void DamageableObject::Unknown593270( void ) {
 
 /*
 ================
-DamageableObject::Unknown593550
+DamageableObject::RemoveClonedModel
 ================
 */
 // FUNCTION: STBC 0x00593550
-void DamageableObject::Unknown593550( void ) {
+void DamageableObject::RemoveClonedModel( void ) {
 	if ( clonedModelCount > 0 && --clonedModelCount <= 0 && clonedModel != NULL ) {
 		SetNiObject( clonedModel );
 		clonedModel->UpdateEffects();
@@ -1216,8 +1220,8 @@ void DamageableObject::Unknown593550( void ) {
 ================
 DamageableObject::SetupProperties
 
-Hands slot 88 every property of every list of the property set, then
-calls slot 89.
+Hands SetupProperty every property of every list of the property set, then
+calls FinishSetupProperties.
 ================
 */
 // FUNCTION: STBC 0x005935d0
@@ -1228,10 +1232,10 @@ void DamageableObject::SetupProperties( void ) {
 		TGNamedModelPropertyList *list = lists->GetNext( pos );
 		NiTListIterator instancePos = list->GetHeadPos();
 		while ( instancePos ) {
-			VirtualSlot88( list->GetNext( instancePos )->GetProperty() );
+			SetupProperty( list->GetNext( instancePos )->GetProperty() );
 		}
 	}
-	VirtualSlot89();
+	FinishSetupProperties();
 }
 
 /*
@@ -1283,8 +1287,8 @@ void DamageableObject::ConvertToDeadHulk( TGStringEvent *event ) {
 		node = NULL;
 		hulk->niObject = niObject;
 		niObject = NULL;
-		hulk->unknown58 = unknown58;
-		unknown58 = NULL;
+		hulk->collisionModel = collisionModel;
+		collisionModel = NULL;
 
 		hulk->SetAcceleration( NiPoint3::ZERO );
 		hulk->SetAngularAcceleration( &NiPoint3::ZERO );
@@ -1311,23 +1315,23 @@ void DamageableObject::ConvertToDeadHulk( TGStringEvent *event ) {
 		hulk->splashDamage = 0.0f;
 		hulk->splashDamageRadius = 1.0f;
 
-		hulk->unknown108 = unknown108;
-		unknown108 = NULL;
+		hulk->lodModelName = lodModelName;
+		lodModelName = NULL;
 		unsigned int i;
-		for ( i = 0; i < unknown10C.GetSize(); i++ ) {
-			hulk->unknown10C.Add( unknown10C.GetAt( i ) );
+		for ( i = 0; i < collisionModels.GetSize(); i++ ) {
+			hulk->collisionModels.Add( collisionModels.GetAt( i ) );
 		}
-		unknown10C.RemoveAll();
+		collisionModels.RemoveAll();
 		for ( i = 0; i < visibleDamage.GetSize(); i++ ) {
 			hulk->visibleDamage.Add( visibleDamage.GetAt( i ) );
 		}
 		visibleDamage.RemoveAll();
-		hulk->unknown13C = unknown13C;
-		unknown13C = NULL;
+		hulk->metaVolumePool = metaVolumePool;
+		metaVolumePool = NULL;
 		hulk->clonedModel = clonedModel;
 		clonedModel = NULL;
-		hulk->unknown1B0 = unknown1B0;
-		hulk->unknown1B4 = unknown1B4;
+		hulk->damageRefreshLevel = damageRefreshLevel;
+		hulk->boxTestDepth = boxTestDepth;
 		hulk->DisableGlowAlphaMaps();
 		set->AddObjectToSet( hulk, NULL );
 	}
@@ -1390,7 +1394,7 @@ void DamageableObject::ApplySplashDamage( float fraction ) {
 		if ( damage <= 0.0f ) {
 			continue;
 		}
-		ship->Unknown5AFD70( GetWorldLocation(), &damage, splashDamageRadius, this, true );
+		ship->DamageSubsystemsNear( GetWorldLocation(), &damage, splashDamageRadius, this, true );
 	}
 	proximity->EndObjectIteration( iterator );
 }
@@ -1407,7 +1411,7 @@ the refresh process at the priority 1 (invented name).
 // FUNCTION: STBC 0x00593e50
 void DamageableObject::AddMetaVolume( MetaVolume *volume ) {
 	if ( visibleDamageRadiusModifier != 1.0f ) {
-		volume->SetRadius( volume->GetRadius() * visibleDamageRadiusModifier );
+		volume->SetInfluRad( volume->GetRadius() * visibleDamageRadiusModifier );
 	}
 	if ( visibleDamageStrengthModifier != 1.0f ) {
 		volume->SetStrength( volume->GetStrength() * visibleDamageStrengthModifier );
@@ -1417,13 +1421,13 @@ void DamageableObject::AddMetaVolume( MetaVolume *volume ) {
 			visibleDamage.GetAt( i )->AddVolume( volume );
 		}
 	}
-	unknown13C->AddVolume( volume );
-	Unknown593F30( 1 );
+	metaVolumePool->AddVolume( volume );
+	StartRefreshProcess( 1 );
 }
 
 /*
 ================
-DamageableObject::Unknown593F30
+DamageableObject::StartRefreshProcess
 
 With damage geometry on outside multiplayer, the object has a time-slice
 process of the priority that runs its refresh function; one of another
@@ -1431,15 +1435,15 @@ priority is replaced (invented name).
 ================
 */
 // FUNCTION: STBC 0x00593f30
-void DamageableObject::Unknown593F30( int priority ) {
-	if ( unknown1C4 != NULL && unknown1C4->GetPriority() != priority ) {
-		delete unknown1C4;
-		unknown1C4 = NULL;
+void DamageableObject::StartRefreshProcess( int priority ) {
+	if ( refreshProcess != NULL && refreshProcess->GetPriority() != priority ) {
+		delete refreshProcess;
+		refreshProcess = NULL;
 	}
-	if ( unknown1C4 == NULL && damageGeometryEnabled && !g_kUtopiaModule.IsMultiplayer() ) {
-		unknown1C4 = new STTargetMenuProcess( Unknown5927E0, this );
-		unknown1C4->SetDelayUsesGameTime( false );
-		unknown1C4->SetPriority( priority );
+	if ( refreshProcess == NULL && damageGeometryEnabled && !g_kUtopiaModule.IsMultiplayer() ) {
+		refreshProcess = new STTargetMenuProcess( UpdateRefreshProcess, this );
+		refreshProcess->SetDelayUsesGameTime( false );
+		refreshProcess->SetPriority( priority );
 	}
 }
 
@@ -1454,10 +1458,10 @@ frame of the model the volumes are expressed in.
 // FUNCTION: STBC 0x00594020
 void DamageableObject::AddDamageVolume( const NiPoint3 &center, float radius, float strength ) {
 	NiNode *node = GetNode();
-	if ( node != NULL && unknown140 != NULL ) {
+	if ( node != NULL && damageModel != NULL ) {
 		AddMetaVolume( new MetaVolume(
-			TGModelUtils::LocalToLocalPoint( node, unknown140, center ),
-			( 1.0f / unknown140->GetWorldScale() ) * radius, strength ) );
+			TGModelUtils::LocalToLocalPoint( node, damageModel, center ),
+			( 1.0f / damageModel->GetWorldScale() ) * radius, strength ) );
 	}
 }
 
@@ -1483,11 +1487,11 @@ suffix.
 */
 // FUNCTION: STBC 0x005941f0
 void DamageableObject::EnableGlowAlphaMaps( void ) {
-	if ( unknown108 == NULL ) {
+	if ( lodModelName == NULL ) {
 		return;
 	}
 	NiAVObject *model = clonedModel != NULL ? (NiAVObject *)clonedModel : (NiAVObject *)niObject;
-	LODModel *lodModel = g_kLODModelManager.GetModel( unknown108 );
+	LODModel *lodModel = g_kLODModelManager.GetModel( lodModelName );
 	if ( lodModel == NULL ) {
 		return;
 	}
@@ -1531,7 +1535,7 @@ void DamageableObject::DisableGlowAlphaMaps( void ) {
 
 /*
 ================
-DamageableObject::VirtualSlot80
+DamageableObject::TestLineHit
 
 Tests a hit along the segment from start to end, nearest triangle first.
 Gives the point and the face normal of the hit; false when the ray misses
@@ -1539,7 +1543,7 @@ or hits beyond the end.
 ================
 */
 // FUNCTION: STBC 0x00594310
-bool DamageableObject::VirtualSlot80( const NiPoint3 *start, const NiPoint3 *end, NiPoint3 *hitPoint, NiPoint3 *hitNormal, bool ) {
+bool DamageableObject::TestLineHit( const NiPoint3 *start, const NiPoint3 *end, NiPoint3 *hitPoint, NiPoint3 *hitNormal, bool ) {
 	NiPick pick;
 	pick.SetSortType( NiPick::SORT );
 	pick.SetFrontOnly( false );
@@ -1550,7 +1554,7 @@ bool DamageableObject::VirtualSlot80( const NiPoint3 *start, const NiPoint3 *end
 	pick.SetReturnNormal( true );
 
 	NiPoint3 direction = *end - *start;
-	if ( VirtualSlot63( start, direction, &pick ) ) {
+	if ( PickRay( start, direction, &pick ) ) {
 		NiPick::Record *hit = pick.GetRecord( 0 );
 		if ( hit->distance < 1.0f ) {
 			*hitPoint = hit->intersection;
@@ -1563,7 +1567,7 @@ bool DamageableObject::VirtualSlot80( const NiPoint3 *start, const NiPoint3 *end
 
 /*
 ================
-DamageableObject::VirtualSlot81
+DamageableObject::HandleWeaponHit
 
 An object that is not a ship takes no damage from the hit: the amount
 left over (the fifth argument) is cleared, and the hit counts as handled.
@@ -1571,27 +1575,27 @@ ShipClass overrides it.
 ================
 */
 // FUNCTION: STBC 0x00594430
-bool DamageableObject::VirtualSlot81( const NiPoint3 *, const NiPoint3 *, NiPoint3 *, NiPoint3 *, float *damage, WeaponPayload *, TGObject *, ObjectClass * ) {
+bool DamageableObject::HandleWeaponHit( const NiPoint3 *, const NiPoint3 *, NiPoint3 *, NiPoint3 *, float *damage, WeaponPayload *, TGObject *, ObjectClass * ) {
 	*damage = 0.0f;
 	return true;
 }
 
 /*
 ================
-DamageableObject::VirtualSlot82
+DamageableObject::TestCollision
 
 Hands the other object this object's side of the collision test.
 ================
 */
 // FUNCTION: STBC 0x00594440
-bool DamageableObject::VirtualSlot82( DamageableObject *other, CollisionRecorder *recorder ) {
-	OBBModel *model = GetFirstCollisionModel();
+bool DamageableObject::TestCollision( DamageableObject *other, CollisionRecorder *recorder ) {
+	OBBForest *model = GetFirstCollisionModel();
 	if ( model == NULL ) {
 		return false;
 	}
 
-	DamageCollisionTest test( this, model, GetFirstSetUpDamage(), unknown1B4 );
-	return other->VirtualSlot83( &test, recorder );
+	DamageCollisionTest test( this, model, GetFirstSetUpDamage(), boxTestDepth );
+	return other->TestCollisionWith( &test, recorder );
 }
 
 /*
@@ -1600,10 +1604,10 @@ DamageableObject::GetFirstCollisionModel
 ================
 */
 // FUNCTION: STBC 0x00594540
-OBBModel *DamageableObject::GetFirstCollisionModel( void ) {
-	OBBModel *model = NULL;
-	for ( unsigned int i = 0; i < unknown10C.GetSize(); i++ ) {
-		model = unknown10C.GetAt( i );
+OBBForest *DamageableObject::GetFirstCollisionModel( void ) {
+	OBBForest *model = NULL;
+	for ( unsigned int i = 0; i < collisionModels.GetSize(); i++ ) {
+		model = collisionModels.GetAt( i );
 		if ( model != NULL ) {
 			break;
 		}
@@ -1613,22 +1617,22 @@ OBBModel *DamageableObject::GetFirstCollisionModel( void ) {
 
 /*
 ================
-DamageableObject::VirtualSlot83
+DamageableObject::TestCollisionWith
 
 Tests this object's side of the collision test against the other's.
 ================
 */
 // FUNCTION: STBC 0x005945b0
-bool DamageableObject::VirtualSlot83( CollisionTest *other, CollisionRecorder *recorder ) {
-	OBBModel *model = GetFirstCollisionModel();
+bool DamageableObject::TestCollisionWith( CollisionTest *other, CollisionRecorder *recorder ) {
+	OBBForest *model = GetFirstCollisionModel();
 	if ( model == NULL ) {
 		return false;
 	}
 
-	DamageCollisionTest test( this, model, GetFirstSetUpDamage(), unknown1B4 );
+	DamageCollisionTest test( this, model, GetFirstSetUpDamage(), boxTestDepth );
 	// MATCH-PENDING: R17, retail calls slot 0 through the side's known vtable (call [0x893F04]) rather than directly; the pointer reproduces that call, the original's spelling of it is not known
 	CollisionTest *side = &test;
-	return side->VirtualSlot00( other, recorder );
+	return side->TestAgainst( other, recorder );
 }
 
 /*
@@ -1646,9 +1650,9 @@ bool DamageableObject::CanCollide( DamageableObject *object ) {
 	}
 
 	long id = object->GetObjID();
-	NiTListIterator pos = unknown190.GetHeadPos();
+	NiTListIterator pos = noCollisionIDs.GetHeadPos();
 	while ( pos ) {
-		if ( unknown190.GetNext( pos ) == id ) {
+		if ( noCollisionIDs.GetNext( pos ) == id ) {
 			return false;
 		}
 	}
@@ -1671,9 +1675,9 @@ void DamageableObject::EnableCollisionsWith( DamageableObject *object, bool enab
 
 	long id = object->GetObjID();
 	if ( enable ) {
-		unknown190.Remove( id );
-	} else if ( unknown190.FindPos( id ) == NULL ) {
-		unknown190.AddTail( id );
+		noCollisionIDs.Remove( id );
+	} else if ( noCollisionIDs.FindPos( id ) == NULL ) {
+		noCollisionIDs.AddTail( id );
 	}
 
 	if ( enable != object->CanCollide( this ) ) {
@@ -1693,7 +1697,7 @@ void DamageableObject::SetCollisionsOn( bool on ) {
 
 /*
 ================
-DamageableObject::VirtualSlot84
+DamageableObject::ApplyCollision
 
 Takes the collision the recorder holds with the other object, once per
 contact: the object pushes back at each point of contact, by the
@@ -1705,23 +1709,24 @@ force and the point of contact (the two farthest apart, for several).
 ================
 */
 // FUNCTION: STBC 0x00594840
-// DRAFT: inline budget: retail calls NiPoint3's copy constructor (0x423480) out of line for the total force and the single point (both nested somewhere: later copies expand) and expands the farthest pair's two operator= stores; the call set and block order agree otherwise
-void DamageableObject::VirtualSlot84( CollisionRecorder *recorder, DamageableObject *other, int index ) {
+// DRAFT: inline budget: retail rejects the inner loop's (b - a) nested NiPoint3 constructor (ours expands it with 2 units to spare) and so has the budget to expand the last AddPoint; the frame is 4 bytes short (retail keeps first apart from direction)
+void DamageableObject::ApplyCollision( CollisionRecorder *recorder, DamageableObject *other, int index ) {
 	NiTList<NiPoint3 *> points( 2 );
 	if ( !recorder->GetPoints( &points, 2, this, other ) ) {
 		return;
 	}
-	if ( unknown178.FindPos( other->GetObjID() ) != 0 ) {
+	if ( touchingIDs.FindPos( other->GetObjID() ) != 0 ) {
 		return;
 	}
-	unknown178.AddTail( other->GetObjID() );
+	touchingIDs.AddTail( other->GetObjID() );
 
 	CollisionState state = recorder->GetState( index );
 	CollisionState otherState = recorder->GetState( !index );
-	float share = ( 1.0f - state.mass / ( otherState.mass + state.mass ) ) * 2.0f;
+	float totalMass = otherState.mass + state.mass;	// (name invented)
+	float share = ( 1.0f - state.mass / totalMass ) * 2.0f;
 
 	Force total;
-	if ( unknown160.FindPos( other->GetObjID() ) != 0 ) {
+	if ( lastTouchingIDs.FindPos( other->GetObjID() ) != 0 ) {
 		if ( share > 0.001 ) {
 			NiPoint3 direction = GetWorldLocation() - other->GetWorldLocation();
 			float distance = direction.Unitize();
@@ -1734,9 +1739,8 @@ void DamageableObject::VirtualSlot84( CollisionRecorder *recorder, DamageableObj
 			direction *= scale;
 			direction *= share / (float)points.GetSize();
 
-			NiTListIterator pos = points.GetHeadPos();
-			while ( pos ) {
-				NiPoint3 *point = points.GetNext( pos );
+			for ( NiTListIterator pos = points.GetHeadPos(); pos; pos = points.GetNextPos( pos ) ) {
+				NiPoint3 *point = points.Get( pos );
 				Force force( *point, direction * GetMass(), NiPoint3::ZERO );
 				total += force;
 			}
@@ -1767,19 +1771,18 @@ void DamageableObject::VirtualSlot84( CollisionRecorder *recorder, DamageableObj
 	event->SetDestination( this );
 	event->SetCollisionForce( magnitude );
 	if ( points.GetSize() == 1 ) {
-		event->AddPoint( new NiPoint3( *points.GetHead() ) );
+		event->AddPoint( *points.GetHead() );
 	} else {
 		// the two points farthest apart
 		NiTListIterator pos = points.GetHeadPos();
-		NiPoint3 first = *points.GetNext( pos );
-		NiPoint3 second = *points.GetNext( pos );
+		NiTListIterator next = points.GetNextPos( pos );
+		NiPoint3 first = *points.Get( pos );
+		NiPoint3 second = *points.Get( next );
 		float farthest = ( first - second ).SqrLength();
-		NiTListIterator outer = points.GetHeadPos();
-		while ( outer ) {
-			NiPoint3 a = *points.GetNext( outer );
-			NiTListIterator inner = outer;
-			while ( inner ) {
-				NiPoint3 b = *points.GetNext( inner );
+		for ( ; pos; pos = points.GetNextPos( pos ) ) {
+			NiPoint3 a = *points.Get( pos );
+			for ( NiTListIterator inner = points.GetNextPos( pos ); inner; inner = points.GetNextPos( inner ) ) {
+				NiPoint3 b = *points.Get( inner );
 				float distance = ( b - a ).SqrLength();
 				if ( distance > farthest ) {
 					first = a;
@@ -1788,8 +1791,8 @@ void DamageableObject::VirtualSlot84( CollisionRecorder *recorder, DamageableObj
 				}
 			}
 		}
-		event->AddPoint( new NiPoint3( first ) );
-		event->AddPoint( new NiPoint3( second ) );
+		event->AddPoint( first );
+		event->AddPoint( second );
 	}
 	g_kEventManager.AddEvent( event );
 	ApplyForce( &total );
@@ -1802,13 +1805,13 @@ DamageableObject::CollisionEffectHandler
 */
 // FUNCTION: STBC 0x005952b0
 void DamageableObject::CollisionEffectHandler( TGEvent *event ) {
-	Unknown5952D0( event );
+	AddCollisionDamage( event );
 	CallNextHandler( event );
 }
 
 /*
 ================
-DamageableObject::Unknown5952D0
+DamageableObject::AddCollisionDamage
 
 Damages the object at each point of contact of the collision, with a
 radius from the collision force per unit of mass, shared among the points,
@@ -1817,7 +1820,7 @@ of at most 0.5.
 */
 // FUNCTION: STBC 0x005952d0
 // PARKED: x87 schedule: retail pops the mass right after the first divide and compares the radius still on the stack (fst; fcomp), this build pops the mass after storing the radius and reloads it
-void DamageableObject::Unknown5952D0( TGEvent *event ) {
+void DamageableObject::AddCollisionDamage( TGEvent *event ) {
 	CollisionEvent *collision = (CollisionEvent *)event;
 	float mass = GetMass();
 	float radius = collision->GetCollisionForce() / mass / collision->GetNumPoints() * COLLISION_DAMAGE_RADIUS_SCALE + 0.1f;
@@ -1833,16 +1836,16 @@ void DamageableObject::Unknown5952D0( TGEvent *event ) {
 
 /*
 ================
-DamageableObject::Unknown595440
+DamageableObject::IsPointInsideModel
 ================
 */
 // FUNCTION: STBC 0x00595440
-bool DamageableObject::Unknown595440( const NiPoint3 *point ) {
-	VisibleDamage *damage = GetFirstSetUpDamage();
+bool DamageableObject::IsPointInsideModel( const NiPoint3 *point ) {
+	Damage *damage = GetFirstSetUpDamage();
 	if ( damage != NULL ) {
 		NiNode *node = GetNode();
 		NiPoint3 worldPoint = node->GetWorldRotate() * ( node->GetWorldScale() * *point ) + node->GetWorldTranslate();
-		return damage->Unknown4B1940( &worldPoint, true );
+		return damage->IsPointInside( &worldPoint, true );
 	}
 	return false;
 }
@@ -1869,13 +1872,13 @@ WeaponHitEvent *DamageableObject::CreateWeaponHitEvent( const NiPoint3 *point, c
 	event->SetWeaponInstanceID( payload->GetID() );
 	event->SetRadius( payload->GetDamageRadiusFactor() );
 	if ( g_kUtopiaModule.IsMultiplayer() && g_kUtopiaModule.IsHost() ) {
-		if ( source->IsTypeOf( TORPEDO_TYPE ) ) {
+		if ( source->IsTypeOf( CT_TORPEDO ) ) {
 			event->SetFiringPlayerID( Torpedo::Cast( source )->GetPlayerID() );
 			return event;
 		}
-		if ( source->IsTypeOf( WEAPON_TYPE ) || source->IsTypeOf( SHIPCLASS_TYPE ) ) {
+		if ( source->IsTypeOf( CT_WEAPON ) || source->IsTypeOf( CT_SHIP ) ) {
 			ShipClass *ship;
-			if ( source->IsTypeOf( WEAPON_TYPE ) ) {
+			if ( source->IsTypeOf( CT_WEAPON ) ) {
 				ship = Weapon::Cast( source )->GetParentShip();
 			} else {
 				ship = ShipClass::Cast( firingObject );
@@ -1892,7 +1895,7 @@ WeaponHitEvent *DamageableObject::CreateWeaponHitEvent( const NiPoint3 *point, c
 
 /*
 ================
-DamageableObject::WriteToStream
+DamageableObject::Serialize
 
 PhysicsObjectClass's state, then the model name, the property set (after
 whether there is one), the life and damage values, the two ID lists (each
@@ -1901,15 +1904,15 @@ true; a false ends them.
 ================
 */
 // FUNCTION: STBC 0x00595650
-bool DamageableObject::WriteToStream( TGStream *stream ) {
-	if ( !PhysicsObjectClass::WriteToStream( stream ) ) {
+bool DamageableObject::Serialize( TGStream *stream ) {
+	if ( !PhysicsObjectClass::Serialize( stream ) ) {
 		return false;
 	}
 
-	stream->VirtualSlot11( unknown108 );
+	stream->WriteAllocatedString( lodModelName );
 	if ( propertySet != NULL ) {
 		stream->WriteBool( true );
-		propertySet->WriteToStream( stream );
+		propertySet->Serialize( stream );
 	} else {
 		stream->WriteBool( false );
 	}
@@ -1922,24 +1925,24 @@ bool DamageableObject::WriteToStream( TGStream *stream ) {
 	stream->WriteFloat( visibleDamageStrengthModifier );
 	stream->WriteFloat( specularKs );
 
-	stream->WriteInt( unknown178.GetSize() );
-	NiTListIterator pos = unknown178.GetHeadPos();
+	stream->WriteInt( touchingIDs.GetSize() );
+	NiTListIterator pos = touchingIDs.GetHeadPos();
 	while ( pos ) {
-		stream->WriteID( unknown178.GetNext( pos ) );
+		stream->WriteID( touchingIDs.GetNext( pos ) );
 	}
-	stream->WriteInt( unknown190.GetSize() );
-	pos = unknown190.GetHeadPos();
+	stream->WriteInt( noCollisionIDs.GetSize() );
+	pos = noCollisionIDs.GetHeadPos();
 	while ( pos ) {
-		stream->WriteID( unknown190.GetNext( pos ) );
+		stream->WriteID( noCollisionIDs.GetNext( pos ) );
 	}
 
 	stream->WriteBool( collisionsOn );
-	stream->WriteID( unknown1AC );
-	stream->WriteInt( unknown1B0 );
-	stream->WriteInt( unknown1B4 );
+	stream->WriteID( removalCheckTimerID );
+	stream->WriteInt( damageRefreshLevel );
+	stream->WriteInt( boxTestDepth );
 	stream->WriteInt( clonedModelCount );
 
-	NiTArray< NiPointer<MetaVolume> > &volumes = unknown13C->objects;
+	NiTArray< NiPointer<MetaVolume> > &volumes = metaVolumePool->objects;
 	int count = volumes.GetSize();
 	for ( int i = 0; i < count; i++ ) {
 		MetaVolume *volume = volumes.GetAt( i );
@@ -1959,19 +1962,19 @@ bool DamageableObject::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-DamageableObject::ReadFromStream
+DamageableObject::UnSerialize
 
-Reads what WriteToStream wrote, sets up the model under the streamed name
+Reads what Serialize wrote, sets up the model under the streamed name
 and adds the damage volumes; the clone count starts again from zero.
 ================
 */
 // FUNCTION: STBC 0x00595890
-bool DamageableObject::ReadFromStream( TGStream *stream ) {
-	if ( !PhysicsObjectClass::ReadFromStream( stream ) ) {
+bool DamageableObject::UnSerialize( TGStream *stream ) {
+	if ( !PhysicsObjectClass::UnSerialize( stream ) ) {
 		return false;
 	}
 
-	char *modelName = stream->VirtualSlot10( -1 );
+	char *modelName = stream->ReadAllocatedString( -1 );
 	if ( stream->ReadBool() == true ) {
 		propertySet = (TGModelPropertySet *)TGObject::LoadObject( stream, 0 );
 	} else {
@@ -1988,16 +1991,16 @@ bool DamageableObject::ReadFromStream( TGStream *stream ) {
 
 	int i;
 	for ( i = stream->ReadInt() - 1; i >= 0; i-- ) {
-		unknown178.AddTail( stream->ReadID() );
+		touchingIDs.AddTail( stream->ReadID() );
 	}
 	for ( i = stream->ReadInt() - 1; i >= 0; i-- ) {
-		unknown190.AddTail( stream->ReadID() );
+		noCollisionIDs.AddTail( stream->ReadID() );
 	}
 
 	collisionsOn = stream->ReadBool();
-	unknown1AC = stream->ReadID();
-	unknown1B0 = stream->ReadInt();
-	unknown1B4 = stream->ReadInt();
+	removalCheckTimerID = stream->ReadID();
+	damageRefreshLevel = stream->ReadInt();
+	boxTestDepth = stream->ReadInt();
 	clonedModelCount = stream->ReadInt();
 
 	SetupModel( modelName );
@@ -2030,7 +2033,7 @@ void DamageableObject::SendDamageVolumes( int playerID ) {
 		return;
 	}
 
-	NiTArray< NiPointer<MetaVolume> > &volumes = unknown13C->objects;
+	NiTArray< NiPointer<MetaVolume> > &volumes = metaVolumePool->objects;
 	int count = volumes.GetSize();
 	TGBufferStream stream;
 	for ( int i = 0; i < count; i++ ) {
@@ -2045,11 +2048,11 @@ void DamageableObject::SendDamageVolumes( int playerID ) {
 			stream.WriteChar( DAMAGE_VOLUME_MESSAGE );
 			stream.WriteID( GetObjID() );
 			NiPoint3 center = volume->GetCenter();
-			stream.VirtualSlot36( center.x, center.y, center.z, true );
+			stream.WriteVector( center.x, center.y, center.z, true );
 			float radius = volume->GetRadius();
-			unsigned short packedRadius = Unknown6D3A90( radius );
+			unsigned short packedRadius = PackLength( radius );
 			float strength = volume->GetStrength();
-			unsigned short packedStrength = Unknown6D3A90( strength );
+			unsigned short packedStrength = PackLength( strength );
 			stream.WriteShort( packedRadius );
 			stream.WriteShort( packedStrength );
 			message->SetData( buffer, stream.GetPos() );
@@ -2061,12 +2064,12 @@ void DamageableObject::SendDamageVolumes( int playerID ) {
 
 /*
 ================
-DamageableObject::VirtualSlot87
+DamageableObject::DamageRefreshed
 
 Nothing for an object that is not a ship; ShipClass overrides it.
 ================
 */
 // FUNCTION: STBC 0x00595e40
-void DamageableObject::VirtualSlot87( void ) {
+void DamageableObject::DamageRefreshed( void ) {
 }
 

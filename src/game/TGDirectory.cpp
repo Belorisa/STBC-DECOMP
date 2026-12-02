@@ -6,57 +6,11 @@
 ===============================================================================
 */
 
-#include <iostream>
 #include <string.h>
 #include <windows.h>
 
 #include "TGDirectory.h"
 #include "TGSystemWrapperClass.h"
-#include "NiAVObject.h"
-#include "NiAccumulator.h"
-#include "NiDynamicEffect.h"
-#include "NiExtraData.h"
-#include "renderer/NiImage.h"
-#include "NiObject.h"
-#include "NiObjectNET.h"
-#include "NiProperty.h"
-#include "NiRawImageData.h"
-#include "renderer/NiRender.h"
-#include "NiTimeController.h"
-
-// The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x0071e590 _$E32
-// FUNCTION: STBC 0x0071e5a0 _$E29
-// FUNCTION: STBC 0x0071e5b0 _$E31
-// FUNCTION: STBC 0x0071e5c0 _$E30
-// FUNCTION: STBC 0x0071e5d0 _$E38
-// FUNCTION: STBC 0x0071e5e0 _$E35
-// FUNCTION: STBC 0x0071e5f0 _$E37
-// FUNCTION: STBC 0x0071e600 _$E36
-
-// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0071e610 _$E45
-// FUNCTION: STBC 0x0071e620 _$E44
-// FUNCTION: STBC 0x0071e630 _$E196
-// FUNCTION: STBC 0x0071e640 _$E195
-// FUNCTION: STBC 0x0071e650 _$E134
-// FUNCTION: STBC 0x0071e660 _$E133
-// FUNCTION: STBC 0x0071e670 _$E147
-// FUNCTION: STBC 0x0071e680 _$E146
-// FUNCTION: STBC 0x0071e690 _$E56
-// FUNCTION: STBC 0x0071e6a0 _$E55
-// FUNCTION: STBC 0x0071e6b0 _$E60
-// FUNCTION: STBC 0x0071e6c0 _$E59
-// FUNCTION: STBC 0x0071e6d0 _$E64
-// FUNCTION: STBC 0x0071e6e0 _$E63
-// FUNCTION: STBC 0x0071e6f0 _$E68
-// FUNCTION: STBC 0x0071e700 _$E67
-// FUNCTION: STBC 0x0071e710 _$E192
-// FUNCTION: STBC 0x0071e720 _$E191
-// FUNCTION: STBC 0x0071e730 _$E201
-// FUNCTION: STBC 0x0071e740 _$E200
-// FUNCTION: STBC 0x0071e750 _$E206
-// FUNCTION: STBC 0x0071e760 _$E205
 
 /*
 ================

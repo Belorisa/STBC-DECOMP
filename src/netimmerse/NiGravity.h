@@ -27,23 +27,23 @@
 #include "NiStream.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiGravityLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a vtable
-of its own (0x8983C4). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x79ED60 ??_GNiGravityLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x79ED80 ??1NiGravityLoadRecord@@UAE@XZ
-class NiGravityLoadRecord : public NiObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x79F060 ??_GNiGravity@@UAEPAXI@Z
 // FUNCTION: STBC 0x79F080 ??1NiGravity@@UAE@XZ
 class NiGravity : public NiForce {
 public:
+	/*
+	================
+	NiGravity::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a vtable
+	of its own (0x8983C4). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x79ED60 ??_GLinkRecord@NiGravity@@UAEPAXI@Z
+	// FUNCTION: STBC 0x79ED80 ??1LinkRecord@NiGravity@@UAE@XZ
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	enum ForceType {
 		FORCE_PLANAR,
 		FORCE_SPHERICAL
@@ -69,8 +69,8 @@ public:
 							NiGravity();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

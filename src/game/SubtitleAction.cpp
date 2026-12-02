@@ -19,10 +19,10 @@
 #include "NiSource.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0055caf0 _$E58
-// FUNCTION: STBC 0x0055cb00 _$E57
-// FUNCTION: STBC 0x0055cb10 _$E62
-// FUNCTION: STBC 0x0055cb20 _$E61
+// FUNCTION: STBC 0x0055caf0 _$E65
+// FUNCTION: STBC 0x0055cb00 _$E64
+// FUNCTION: STBC 0x0055cb10 _$E69
+// FUNCTION: STBC 0x0055cb20 _$E68
 // FUNCTION: STBC 0x0055cb30 _$E73
 // FUNCTION: STBC 0x0055cb40 _$E72
 // FUNCTION: STBC 0x0055cb50 _$E77
@@ -31,14 +31,14 @@
 // FUNCTION: STBC 0x0055cb80 _$E80
 // FUNCTION: STBC 0x0055cb90 _$E85
 // FUNCTION: STBC 0x0055cba0 _$E84
-// FUNCTION: STBC 0x0055cbb0 _$E209
-// FUNCTION: STBC 0x0055cbc0 _$E208
-// FUNCTION: STBC 0x0055cbd0 _$E151
-// FUNCTION: STBC 0x0055cbe0 _$E150
-// FUNCTION: STBC 0x0055cbf0 _$E164
-// FUNCTION: STBC 0x0055cc00 _$E163
-// FUNCTION: STBC 0x0055cc10 _$E214
-// FUNCTION: STBC 0x0055cc20 _$E213
+// FUNCTION: STBC 0x0055cbb0 _$E107
+// FUNCTION: STBC 0x0055cbc0 _$E106
+// FUNCTION: STBC 0x0055cbd0 _$E114
+// FUNCTION: STBC 0x0055cbe0 _$E113
+// FUNCTION: STBC 0x0055cbf0 _$E127
+// FUNCTION: STBC 0x0055cc00 _$E126
+// FUNCTION: STBC 0x0055cc10 _$E132
+// FUNCTION: STBC 0x0055cc20 _$E131
 // FUNCTION: STBC 0x0055cc30 _$E219
 // FUNCTION: STBC 0x0055cc40 _$E218
 // FUNCTION: STBC 0x0055cc50 _$E223
@@ -47,28 +47,28 @@
 // FUNCTION: STBC 0x0055cc80 _$E226
 // FUNCTION: STBC 0x0055cc90 _$E234
 // FUNCTION: STBC 0x0055cca0 _$E233
-// FUNCTION: STBC 0x0055ccb0 _$E285
-// FUNCTION: STBC 0x0055ccc0 _$E284
-// FUNCTION: STBC 0x0055ccd0 _$E289
-// FUNCTION: STBC 0x0055cce0 _$E288
-// FUNCTION: STBC 0x0055ccf0 _$E109
-// FUNCTION: STBC 0x0055cd00 _$E108
+// FUNCTION: STBC 0x0055ccb0 _$E282
+// FUNCTION: STBC 0x0055ccc0 _$E281
+// FUNCTION: STBC 0x0055ccd0 _$E286
+// FUNCTION: STBC 0x0055cce0 _$E285
+// FUNCTION: STBC 0x0055ccf0 _$E137
+// FUNCTION: STBC 0x0055cd00 _$E136
 // FUNCTION: STBC 0x0055cd10 _$E271
 // FUNCTION: STBC 0x0055cd20 _$E270
-// FUNCTION: STBC 0x0055cd30 _$E278
-// FUNCTION: STBC 0x0055cd40 _$E277
-// FUNCTION: STBC 0x0055cd50 _$E301
-// FUNCTION: STBC 0x0055cd60 _$E300
+// FUNCTION: STBC 0x0055cd30 _$E275
+// FUNCTION: STBC 0x0055cd40 _$E274
+// FUNCTION: STBC 0x0055cd50 _$E298
+// FUNCTION: STBC 0x0055cd60 _$E297
 // FUNCTION: STBC 0x0055cd70 _$E305
 // FUNCTION: STBC 0x0055cd80 _$E304
 // FUNCTION: STBC 0x0055cd90 _$E345
 // FUNCTION: STBC 0x0055cda0 _$E344
 // FUNCTION: STBC 0x0055cdb0 _$E351
 // FUNCTION: STBC 0x0055cdc0 _$E350
-// FUNCTION: STBC 0x0055cdd0 _$E293
-// FUNCTION: STBC 0x0055cde0 _$E292
-// FUNCTION: STBC 0x0055cdf0 _$E297
-// FUNCTION: STBC 0x0055ce00 _$E296
+// FUNCTION: STBC 0x0055cdd0 _$E290
+// FUNCTION: STBC 0x0055cde0 _$E289
+// FUNCTION: STBC 0x0055cdf0 _$E294
+// FUNCTION: STBC 0x0055ce00 _$E293
 // FUNCTION: STBC 0x0055ce10 _$E309
 // FUNCTION: STBC 0x0055ce20 _$E308
 // FUNCTION: STBC 0x0055ce30 _$E313
@@ -85,12 +85,12 @@
 // FUNCTION: STBC 0x0055cee0 _$E332
 // FUNCTION: STBC 0x0055cef0 _$E337
 // FUNCTION: STBC 0x0055cf00 _$E336
-// FUNCTION: STBC 0x0055cf10 _$E114
-// FUNCTION: STBC 0x0055cf20 _$E113
+// FUNCTION: STBC 0x0055cf10 _$E142
+// FUNCTION: STBC 0x0055cf20 _$E141
 // FUNCTION: STBC 0x0055cf60 _$E341
 // FUNCTION: STBC 0x0055cf70 _$E340
-// FUNCTION: STBC 0x0055cf80 _$E119
-// FUNCTION: STBC 0x0055cf90 _$E118
+// FUNCTION: STBC 0x0055cf80 _$E147
+// FUNCTION: STBC 0x0055cf90 _$E146
 // FUNCTION: STBC 0x0055cfa0 _$E355
 // FUNCTION: STBC 0x0055cfb0 _$E354
 // FUNCTION: STBC 0x0055cfc0 _$E359
@@ -99,42 +99,42 @@
 // FUNCTION: STBC 0x0055cff0 _$E362
 // FUNCTION: STBC 0x0055d000 _$E367
 // FUNCTION: STBC 0x0055d010 _$E366
-// FUNCTION: STBC 0x0055d020 _$E128
-// FUNCTION: STBC 0x0055d030 _$E127
+// FUNCTION: STBC 0x0055d020 _$E156
+// FUNCTION: STBC 0x0055d030 _$E155
 // FUNCTION: STBC 0x0055d040 _$E371
 // FUNCTION: STBC 0x0055d050 _$E370
 // FUNCTION: STBC 0x0055d060 _$E375
 // FUNCTION: STBC 0x0055d070 _$E374
 // FUNCTION: STBC 0x0055d080 _$E379
 // FUNCTION: STBC 0x0055d090 _$E378
-// FUNCTION: STBC 0x0055d0a0 _$E134
-// FUNCTION: STBC 0x0055d0b0 _$E133
-// FUNCTION: STBC 0x0055d0c0 _$E139
-// FUNCTION: STBC 0x0055d0d0 _$E138
-// FUNCTION: STBC 0x0055d0e0 _$E169
-// FUNCTION: STBC 0x0055d0f0 _$E168
+// FUNCTION: STBC 0x0055d0a0 _$E162
+// FUNCTION: STBC 0x0055d0b0 _$E161
+// FUNCTION: STBC 0x0055d0c0 _$E167
+// FUNCTION: STBC 0x0055d0d0 _$E166
+// FUNCTION: STBC 0x0055d0e0 _$E177
+// FUNCTION: STBC 0x0055d0f0 _$E176
 // FUNCTION: STBC 0x0055d100 _$E383
 // FUNCTION: STBC 0x0055d110 _$E382
-// FUNCTION: STBC 0x0055d120 _$E174
-// FUNCTION: STBC 0x0055d130 _$E173
+// FUNCTION: STBC 0x0055d120 _$E182
+// FUNCTION: STBC 0x0055d130 _$E181
 // FUNCTION: STBC 0x0055d140 _$E387
 // FUNCTION: STBC 0x0055d150 _$E386
 // FUNCTION: STBC 0x0055d160 _$E391
 // FUNCTION: STBC 0x0055d170 _$E390
-// FUNCTION: STBC 0x0055d180 _$E179
-// FUNCTION: STBC 0x0055d190 _$E178
+// FUNCTION: STBC 0x0055d180 _$E187
+// FUNCTION: STBC 0x0055d190 _$E186
 // FUNCTION: STBC 0x0055d1a0 _$E395
 // FUNCTION: STBC 0x0055d1b0 _$E394
-// FUNCTION: STBC 0x0055d1c0 _$E144
-// FUNCTION: STBC 0x0055d1d0 _$E143
+// FUNCTION: STBC 0x0055d1c0 _$E172
+// FUNCTION: STBC 0x0055d1d0 _$E171
 // FUNCTION: STBC 0x0055d1e0 _$E399
 // FUNCTION: STBC 0x0055d1f0 _$E398
 // FUNCTION: STBC 0x0055d200 _$E403
 // FUNCTION: STBC 0x0055d210 _$E402
-// FUNCTION: STBC 0x0055d220 _$E184
-// FUNCTION: STBC 0x0055d230 _$E183
-// FUNCTION: STBC 0x0055d240 _$E189
-// FUNCTION: STBC 0x0055d250 _$E188
+// FUNCTION: STBC 0x0055d220 _$E192
+// FUNCTION: STBC 0x0055d230 _$E191
+// FUNCTION: STBC 0x0055d240 _$E197
+// FUNCTION: STBC 0x0055d250 _$E196
 // FUNCTION: STBC 0x0055d260 _$E407
 // FUNCTION: STBC 0x0055d270 _$E406
 // FUNCTION: STBC 0x0055d280 _$E411
@@ -151,14 +151,14 @@
 // FUNCTION: STBC 0x0055d330 _$E430
 // FUNCTION: STBC 0x0055d340 _$E435
 // FUNCTION: STBC 0x0055d350 _$E434
-// FUNCTION: STBC 0x0055d360 _$E194
-// FUNCTION: STBC 0x0055d370 _$E193
+// FUNCTION: STBC 0x0055d360 _$E202
+// FUNCTION: STBC 0x0055d370 _$E201
 // FUNCTION: STBC 0x0055d380 _$E439
 // FUNCTION: STBC 0x0055d390 _$E438
-// FUNCTION: STBC 0x0055d3a0 _$E199
-// FUNCTION: STBC 0x0055d3b0 _$E198
-// FUNCTION: STBC 0x0055d3c0 _$E204
-// FUNCTION: STBC 0x0055d3d0 _$E203
+// FUNCTION: STBC 0x0055d3a0 _$E207
+// FUNCTION: STBC 0x0055d3b0 _$E206
+// FUNCTION: STBC 0x0055d3c0 _$E212
+// FUNCTION: STBC 0x0055d3d0 _$E211
 // FUNCTION: STBC 0x0055d3e0 _$E443
 // FUNCTION: STBC 0x0055d3f0 _$E442
 // FUNCTION: STBC 0x0055d400 _$E448
@@ -188,7 +188,7 @@ The text is the database's string for the key.
 // FUNCTION: STBC 0x0055c690 ??0SubtitleAction@@QAE@PAVTGLocalizationDatabase@@PADM@Z
 SubtitleAction::SubtitleAction( TGLocalizationDatabase *database, char *key, float durationScale_ ) : text( "" ) {
 	paragraph = NULL;
-	text.Unknown6F4D90( database->GetString( key ) );
+	text.Assign( database->GetString( key ) );
 	lineID = 0;
 	durationScale = durationScale_;
 }
@@ -268,25 +268,25 @@ void SubtitleAction::Skip( void ) {
 
 /*
 ================
-SubtitleAction::WriteToStream
+SubtitleAction::Serialize
 
 A paragraph not shown yet is saved whole; a shown one by its ID, the
 window holding it.
 ================
 */
 // FUNCTION: STBC 0x0055c8c0
-bool SubtitleAction::WriteToStream( TGStream *stream ) {
-	if ( !TGTimedAction::WriteToStream( stream ) ) {
+bool SubtitleAction::Serialize( TGStream *stream ) {
+	if ( !TGTimedAction::Serialize( stream ) ) {
 		return false;
 	}
 	TGObject::Log( "Saving SubtitleAction\n" );
 	stream->WriteID( lineID );
-	text.WriteToStream( stream );
+	text.Serialize( stream );
 	stream->WriteFloat( durationScale );
 	if ( paragraph != NULL ) {
 		stream->WriteBool( true );
 		if ( lineID == 0 ) {
-			paragraph->WriteToStream( stream );
+			paragraph->Serialize( stream );
 		} else {
 			stream->WriteID( paragraph->GetObjID() );
 		}
@@ -298,17 +298,17 @@ bool SubtitleAction::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-SubtitleAction::ReadFromStream
+SubtitleAction::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x0055c960
-bool SubtitleAction::ReadFromStream( TGStream *stream ) {
-	if ( !TGTimedAction::ReadFromStream( stream ) ) {
+bool SubtitleAction::UnSerialize( TGStream *stream ) {
+	if ( !TGTimedAction::UnSerialize( stream ) ) {
 		return false;
 	}
 	TGObject::Log( "Loading SubtitleAction\n" );
 	lineID = stream->ReadID();
-	text.ReadFromStream( stream );
+	text.UnSerialize( stream );
 	durationScale = stream->ReadFloat();
 	if ( stream->ReadBool() ) {
 		if ( lineID == 0 ) {

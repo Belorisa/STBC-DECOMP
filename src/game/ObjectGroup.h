@@ -37,7 +37,7 @@ struct _object;
 typedef _object PyObject;
 
 // GetObjType's value for an ObjectGroup.
-#define OBJECTGROUP_TYPE			0x8011
+#define CT_OBJECT_GROUP			0x8011
 
 // An event telling the group's present objects changed (the App constant).
 #define ET_OBJECT_GROUP_CHANGED		0x800010
@@ -61,16 +61,16 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0043f010 ?GetObjType@ObjectGroup@@UAEHXZ @game/UtopiaModule
-	virtual int		GetObjType( void ) { return OBJECTGROUP_TYPE; }
+	virtual int		GetObjType( void ) { return CT_OBJECT_GROUP; }
 	// FUNCTION: STBC 0x0043f020 ?IsTypeOf@ObjectGroup@@UAE_NH@Z @game/UtopiaModule
 	virtual bool	IsTypeOf( int type ) {
-		if ( type == OBJECTGROUP_TYPE ) {
+		if ( type == CT_OBJECT_GROUP ) {
 			return true;
 		}
 		return TGEventHandlerObject::IsTypeOf( type );
 	}
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x0043f060 ?GetClassName@ObjectGroup@@UAEPADXZ @game/UtopiaModule

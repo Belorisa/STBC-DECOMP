@@ -15,21 +15,21 @@
 // FUNCTION: STBC 0x00806200 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00806230 _$E30
+// FUNCTION: STBC 0x00806230 _$E37
 // FUNCTION: STBC 0x00806240 _$E41
 // FUNCTION: STBC 0x00806250 _$E45
 // FUNCTION: STBC 0x00806260 _$E49
 // FUNCTION: STBC 0x00806270 _$E53
-// FUNCTION: STBC 0x00806280 _$E177
-// FUNCTION: STBC 0x00806290 _$E190
-// FUNCTION: STBC 0x008062a0 _$E119
-// FUNCTION: STBC 0x008062b0 _$E132
+// FUNCTION: STBC 0x00806280 _$E75
+// FUNCTION: STBC 0x00806290 _$E88
+// FUNCTION: STBC 0x008062a0 _$E99
+// FUNCTION: STBC 0x008062b0 _$E112
 // FUNCTION: STBC 0x008062d0 _$E199
-// FUNCTION: STBC 0x008062e0 _$E186
+// FUNCTION: STBC 0x008062e0 _$E84
 // FUNCTION: STBC 0x008062f0 _$E203
 // FUNCTION: STBC 0x00806300 _$E210
-// FUNCTION: STBC 0x00806340 _$E194
-// FUNCTION: STBC 0x008062c0 _$E182
+// FUNCTION: STBC 0x00806340 _$E92
+// FUNCTION: STBC 0x008062c0 _$E80
 
 // FUNCTION: STBC 0x00805a10 _$E220
 // FUNCTION: STBC 0x00805a30 _$E217
@@ -38,10 +38,10 @@ const NiRTTI NiSortAdjustNode::rtti( "NiSortAdjustNode", &NiNode::rtti );
 
 /*
 ================
-NiSortAdjustNode::Register
+NiSortAdjustNode::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x805A50 ?Register@NiSortAdjustNode@@SAHXZ
+// FUNCTION: STBC 0x805A50 ?RegisterLoader@NiSortAdjustNode@@SAHXZ
 NiImplementRegister( NiSortAdjustNode )
 
 /*
@@ -109,15 +109,15 @@ void NiSortAdjustNode::CopyMembers( NiSortAdjustNode *dest ) {
 
 /*
 ================
-NiSortAdjustNode::CreateObject
+NiSortAdjustNode::CreateFromStream
 
 Creates the node and loads it.
 ================
 */
 // FUNCTION: STBC 0x805E40
-void NiSortAdjustNode::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiSortAdjustNode::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiSortAdjustNode *node = new NiSortAdjustNode;
-	stream.SetLoadRecord( new NiSortAdjustNodeLoadRecord );
+	stream.SetLoadRecord( new NiSortAdjustNode::LinkRecord );
 	node->LoadBinary( stream );
 	object = node;
 }
@@ -132,7 +132,7 @@ The mode; the accumulator's link ID from "3.01" on (older files get none).
 // FUNCTION: STBC 0x805FE0
 void NiSortAdjustNode::LoadBinary( NiStream &stream ) {
 	NiNode::LoadBinary( stream );
-	NiSortAdjustNodeLoadRecord *record = (NiSortAdjustNodeLoadRecord *)stream.GetLoadRecord();
+	NiSortAdjustNode::LinkRecord *record = (NiSortAdjustNode::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
 
 	NiStreamLoadEnum( stream, sortingMode );
@@ -152,7 +152,7 @@ NiSortAdjustNode::LinkObject
 // FUNCTION: STBC 0x806070
 void NiSortAdjustNode::LinkObject( NiStream &stream ) {
 	NiNode::LinkObject( stream );
-	NiSortAdjustNodeLoadRecord *record = (NiSortAdjustNodeLoadRecord *)stream.GetLoadRecord();
+	NiSortAdjustNode::LinkRecord *record = (NiSortAdjustNode::LinkRecord *)stream.GetLoadRecord();
 	accumulator = (NiAccumulator *)stream.GetObjectFromLinkID( record->accumulatorLinkID );
 }
 

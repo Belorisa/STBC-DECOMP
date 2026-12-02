@@ -9,15 +9,15 @@
 #include "NiScreenPolygon.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f7c20 _$E30
+// FUNCTION: STBC 0x007f7c20 _$E37
 // FUNCTION: STBC 0x007f7c30 _$E41
 // FUNCTION: STBC 0x007f7c40 _$E45
 // FUNCTION: STBC 0x007f7c70 _$E49
 // FUNCTION: STBC 0x007f7c80 _$E53
-// FUNCTION: STBC 0x007f7c90 _$E177
-// FUNCTION: STBC 0x007f7ca0 _$E182
-// FUNCTION: STBC 0x007f7cb0 _$E186
-// FUNCTION: STBC 0x007f7d00 _$E190
+// FUNCTION: STBC 0x007f7c90 _$E75
+// FUNCTION: STBC 0x007f7ca0 _$E80
+// FUNCTION: STBC 0x007f7cb0 _$E84
+// FUNCTION: STBC 0x007f7d00 _$E88
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
 // FUNCTION: STBC 0x007f7c00 _$E224
@@ -33,10 +33,10 @@ const NiRTTI NiBone::rtti( "NiBone", &NiNode::rtti );
 
 /*
 ================
-NiBone::Register
+NiBone::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7F72C0 ?Register@NiBone@@SAHXZ
+// FUNCTION: STBC 0x7F72C0 ?RegisterLoader@NiBone@@SAHXZ
 NiImplementRegister( NiBone )
 
 /*
@@ -55,16 +55,23 @@ NiBone::NiBone() {
 
 /*
 ================
-NiBone::IsSkeletonRoot
+NiBone::IsRootBone
+
+Written as AnimOnly.exe's debug copy (0x43A319): the parent through
+GetParent and NiIsExactKindOf. The debug copy returns a bool; retail's
+returns an int (xor eax, eax / mov eax, 1 at 0x7F74A2), and its caller
+tests the whole register.
 ================
 */
 // FUNCTION: STBC 0x7F7490
-int NiBone::IsSkeletonRoot() const {
-	if ( parent && parent->GetRTTI() == &rtti ) {
+int NiBone::IsRootBone() const {
+	NiNode *parentNode = GetParent();
+	if ( parentNode && NiIsExactKindOf( NiBone, parentNode ) ) {
 		return 0;
 	}
 	return 1;
 }
+
 
 /*
 ================
@@ -94,11 +101,11 @@ void NiBone::UpdateDownwardPass( float time ) {
 
 	UpdateWorldData();
 
-	if ( IsSkeletonRoot() ) {
-		UpdateBoneTransform( NiMatrix3::IDENTITY, NiPoint3::ZERO, 1.0f );
+	if ( IsRootBone() ) {
+		PushBoneStackTransforms( NiMatrix3::IDENTITY, NiPoint3::ZERO, 1.0f );
 	} else {
 		NiBone *parentBone = (NiBone *)GetParent();
-		UpdateBoneTransform( parentBone->GetBoneRotate(), parentBone->GetBoneTranslate(), parentBone->GetBoneScale() );
+		PushBoneStackTransforms( parentBone->GetBoneRotate(), parentBone->GetBoneTranslate(), parentBone->GetBoneScale() );
 	}
 
 	bool hasBound = false;
@@ -107,7 +114,7 @@ void NiBone::UpdateDownwardPass( float time ) {
 		NiAVObject *child = children.GetAt( i );
 		if ( child ) {
 			child->UpdateDownwardPass( time );
-			if ( child->VirtualSlot26() ) {
+			if ( child->IsVisualObject() ) {
 				if ( !hasBound ) {
 					hasBound = true;
 					*bound = child->GetWorldBound();
@@ -123,13 +130,13 @@ void NiBone::UpdateDownwardPass( float time ) {
 
 /*
 ================
-NiBone::UpdateBoneTransform
+NiBone::PushBoneStackTransforms
 
 The local transform composed with the parent bone's.
 ================
 */
 // FUNCTION: STBC 0x7F7700
-void NiBone::UpdateBoneTransform( const NiMatrix3 &parentRotate, const NiPoint3 &parentTranslate, float parentScale ) {
+void NiBone::PushBoneStackTransforms( const NiMatrix3 &parentRotate, const NiPoint3 &parentTranslate, float parentScale ) {
 	boneRotate = parentRotate * GetRotate();
 	boneTranslate = ( parentRotate * GetTranslate() ) * parentScale + parentTranslate;
 	boneScale = parentScale * GetScale();
@@ -151,7 +158,7 @@ NiObject *NiBone::CreateClone() {
 	if ( !extraData || !NiIsExactKindOf( NiCloneExtraData, extraData ) ) {
 		extraData = new NiCloneExtraData( result );
 		assert( extraData );
-		AddExtraData( extraData );
+		PrependExtraData( extraData );
 	}
 	return result;
 }
@@ -171,15 +178,15 @@ void NiBone::CopyMembers( NiBone *dest ) {
 
 /*
 ================
-NiBone::VirtualSlot03
+NiBone::CleanupClone
 
 Also drops the NiCloneExtraData that cloning left at the head of the
 extra data list.
 ================
 */
 // FUNCTION: STBC 0x7F7960
-void NiBone::VirtualSlot03() {
-	NiNode::VirtualSlot03();
+void NiBone::CleanupClone() {
+	NiNode::CleanupClone();
 	NiExtraData *extraData = GetExtraData();
 	if ( extraData && NiIsExactKindOf( NiCloneExtraData, extraData ) ) {
 		assert( extraData->GetRefCount() == 1 );
@@ -189,15 +196,15 @@ void NiBone::VirtualSlot03() {
 
 /*
 ================
-NiBone::CreateObject
+NiBone::CreateFromStream
 
 Creates the bone and loads it.
 ================
 */
 // FUNCTION: STBC 0x7F7990
-void NiBone::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiBone::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiBone *bone = new NiBone;
-	stream.SetLoadRecord( new NiBoneLoadRecord );
+	stream.SetLoadRecord( new NiBone::LinkRecord );
 	bone->LoadBinary( stream );
 	object = bone;
 }

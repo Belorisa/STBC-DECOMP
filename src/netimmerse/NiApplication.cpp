@@ -5,14 +5,14 @@
 #include "NiAppWindow.h"
 #include "NiCommand.h"
 #include "NiSystem.h"
-#include "NiMessageLoop.h"
+#include "NiEventHandler.h"
 #include "NiKeyboard.h"
 #include "NiMouse.h"
 #include "NiGamePad.h"
 #include "NiFrameRate.h"
 #include <commctrl.h>
 #include "NiRendererDialog.h"
-#include "renderer/NiD3DRender.h"
+#include "renderer/NiDirect3D.h"
 #include "renderer/NiImage.h"
 #include <stdio.h>
 #include <string.h>
@@ -26,45 +26,45 @@
 // FUNCTION: STBC 0x007b7f70 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007b7f80 _$E34
-// FUNCTION: STBC 0x007b7f90 _$E190
+// FUNCTION: STBC 0x007b7f80 _$E41
+// FUNCTION: STBC 0x007b7f90 _$E92
 // FUNCTION: STBC 0x007b7fa0 _$E45
 // FUNCTION: STBC 0x007b7fb0 _$E49
 // FUNCTION: STBC 0x007b7fc0 _$E53
 // FUNCTION: STBC 0x007b7fd0 _$E57
-// FUNCTION: STBC 0x007b7fe0 _$E177
-// FUNCTION: STBC 0x007b8010 _$E119
-// FUNCTION: STBC 0x007b8020 _$E132
-// FUNCTION: STBC 0x007b8030 _$E182
+// FUNCTION: STBC 0x007b7fe0 _$E79
+// FUNCTION: STBC 0x007b8010 _$E99
+// FUNCTION: STBC 0x007b8020 _$E112
+// FUNCTION: STBC 0x007b8030 _$E84
 // FUNCTION: STBC 0x007b8040 _$E195
-// FUNCTION: STBC 0x007b8050 _$E186
+// FUNCTION: STBC 0x007b8050 _$E88
 // FUNCTION: STBC 0x007b8060 _$E199
 // FUNCTION: STBC 0x007b8070 _$E206
-// FUNCTION: STBC 0x007b80a0 _$E81
+// FUNCTION: STBC 0x007b80a0 _$E117
 // FUNCTION: STBC 0x007b8110 _$E235
-// FUNCTION: STBC 0x007b81b0 _$E86
-// FUNCTION: STBC 0x007b81d0 _$E91
-// FUNCTION: STBC 0x007b8220 _$E96
-// FUNCTION: STBC 0x007b8260 _$E102
-// FUNCTION: STBC 0x007b8270 _$E107
-// FUNCTION: STBC 0x007b8280 _$E137
-// FUNCTION: STBC 0x007b82a0 _$E142
-// FUNCTION: STBC 0x007b82d0 _$E147
-// FUNCTION: STBC 0x007b82f0 _$E112
-// FUNCTION: STBC 0x007b8320 _$E152
-// FUNCTION: STBC 0x007b8330 _$E157
-// FUNCTION: STBC 0x007b83c0 _$E162
-// FUNCTION: STBC 0x007b83e0 _$E167
-// FUNCTION: STBC 0x007b83f0 _$E172
-// FUNCTION: STBC 0x007b8080 _$E262
-// FUNCTION: STBC 0x007b8090 _$E266
+// FUNCTION: STBC 0x007b81b0 _$E122
+// FUNCTION: STBC 0x007b81d0 _$E127
+// FUNCTION: STBC 0x007b8220 _$E132
+// FUNCTION: STBC 0x007b8260 _$E138
+// FUNCTION: STBC 0x007b8270 _$E143
+// FUNCTION: STBC 0x007b8280 _$E153
+// FUNCTION: STBC 0x007b82a0 _$E158
+// FUNCTION: STBC 0x007b82d0 _$E163
+// FUNCTION: STBC 0x007b82f0 _$E148
+// FUNCTION: STBC 0x007b8320 _$E168
+// FUNCTION: STBC 0x007b8330 _$E173
+// FUNCTION: STBC 0x007b83c0 _$E178
+// FUNCTION: STBC 0x007b83e0 _$E183
+// FUNCTION: STBC 0x007b83f0 _$E188
+// FUNCTION: STBC 0x007b8080 _$E259
+// FUNCTION: STBC 0x007b8090 _$E263
 // FUNCTION: STBC 0x007b80b0 _$E248
-// FUNCTION: STBC 0x007b80c0 _$E255
-// FUNCTION: STBC 0x007b80d0 _$E274
+// FUNCTION: STBC 0x007b80c0 _$E252
+// FUNCTION: STBC 0x007b80d0 _$E271
 // FUNCTION: STBC 0x007b80e0 _$E278
 // FUNCTION: STBC 0x007b80f0 _$E318
 // FUNCTION: STBC 0x007b8100 _$E324
-// FUNCTION: STBC 0x007b8120 _$E270
+// FUNCTION: STBC 0x007b8120 _$E267
 // FUNCTION: STBC 0x007b8130 _$E282
 // FUNCTION: STBC 0x007b8140 _$E286
 // FUNCTION: STBC 0x007b8150 _$E290
@@ -127,7 +127,7 @@ Quirk: the Windows version is queried and never looked at.
 NiApplication::NiApplication( const char *caption, unsigned int width, unsigned int height,
 							  unsigned int menuID, unsigned int numStatusPanes, unsigned int bitDepth ) {
 	appWindow = new NiAppWindow( caption, width, height, numStatusPanes, WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX );
-	messageLoop = new NiMessageLoop;
+	eventHandler = new NiEventHandler;
 	this->menuID = menuID;
 	this->bitDepth = bitDepth;
 
@@ -155,11 +155,11 @@ NiApplication::NiApplication( const char *caption, unsigned int width, unsigned 
 	} else {
 		fullscreen = true;
 	}
-	unknown2D = true;
-	unknown2E = false;
+	hardware = true;
+	stencil = false;
 	unknown2F = false;
-	unknown30 = false;
-	unknown31 = true;
+	multitexture = false;
+	rendererDialog = true;
 	backgroundColor = NiColor( 0.5f, 0.5f, 0.5f );
 	frameRateDisplay = 0;
 	frameRateEnabled = false;
@@ -185,7 +185,7 @@ NiApplication::~NiApplication() {
 	delete mouse;
 	delete gamePad;
 	delete appWindow;
-	delete messageLoop;
+	delete eventHandler;
 	application = 0;
 	command = 0;
 }
@@ -276,27 +276,27 @@ bool NiApplication::CreateRenderer() {
 	HWND window = fullscreen ? appWindow->GetWindow() : appWindow->GetRenderWindow();
 	char errorText[512];
 
-	NiImage::defaultMipmap = true;
+	NiImage::defMipmap = true;
 	if ( rendererType == RENDERER_DIRECT3D ) {
 		unknown9A09CC = true;
-		if ( unknown31 && bitDepth == 0 ) {
-			NiPointer<NiD3DRender> selected = NiSelectRenderer( appWindow->GetWindow(), appWindow->GetRenderWindow(), unknown2E, fullscreen );
+		if ( rendererDialog && bitDepth == 0 ) {
+			NiPointer<NiD3DRender> selected = NiD3DSelect::CreateRenderer( appWindow->GetWindow(), appWindow->GetRenderWindow(), stencil, fullscreen );
 			renderer = selected;
 			if ( !renderer ) {
 				return false;
 			}
 		} else {
 			unsigned int flags = 1;
-			if ( unknown2E ) {
+			if ( stencil ) {
 				flags = 5;
 			}
 			Ni3DDeviceDesc *device;
-			if ( unknown2D ) {
-				device = fullscreen ? NiD3DRender::GetFullscreenDevice() : NiD3DRender::GetWindowedDevice();
+			if ( hardware ) {
+				device = fullscreen ? NiD3DRender::GetDefaultFullscreenDeviceDesc() : NiD3DRender::GetDefaultWindowedDeviceDesc();
 			} else {
-				device = NiD3DRender::GetSoftwareDevice();
+				device = NiD3DRender::GetDefaultSoftwareDeviceDesc();
 			}
-			if ( !unknown30 ) {
+			if ( !multitexture ) {
 				flags |= 0x40;
 			}
 			if ( bitDepth == 16 || bitDepth == 32 ) {
@@ -316,10 +316,10 @@ bool NiApplication::CreateRenderer() {
 			}
 		}
 		if ( renderer ) {
-			if ( renderer->VirtualSlot13() & 8 ) {
-				unknown2D = true;
+			if ( renderer->GetFlags() & 8 ) {
+				hardware = true;
 			} else {
-				unknown2D = false;
+				hardware = false;
 			}
 		}
 	} else if ( rendererType == RENDERER_OPENGL ) {
@@ -340,7 +340,7 @@ bool NiApplication::CreateRenderer() {
 		NiMessageBox( errorText, "Renderer Creation Failure" );
 		return false;
 	}
-	NiImage::AddRenderer( renderer );
+	NiImage::AddRendererToPreloadList( renderer );
 	renderer->SetBackgroundColor( backgroundColor );
 	return true;
 }
@@ -386,7 +386,7 @@ void NiApplication::DrawFrameRate() {
 		}
 		char message[32];
 		sprintf( message, "fps: %.1f", frameRate );
-		appWindow->SetStatusPaneText( 0, message );
+		appWindow->WriteToStatusWindow( 0, message );
 		timer = maxTimer;
 		lastFrameRateTime = accumTime;
 		lastFrameRateClicks = clicks;
@@ -443,7 +443,6 @@ Quirk: the deleted overlay stays in frameRateDisplay.
 ================
 */
 // FUNCTION: STBC 0x7B7DD0
-// PARKED: inline-state wall: retail releases the camera's scene through the out-of-line NiObject::DecRefCount (0x40CFE0); this unit inlines it
 void NiApplication::Terminate() {
 	if ( frameRateDisplay ) {
 		frameRateDisplay->Shutdown();

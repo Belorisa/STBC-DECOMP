@@ -6,7 +6,7 @@
 	Triangle data drawn as several triangle strips over shared vertices.
 
 	Evidence: the NiRTTI (0x9A26C8, initialised at 0x80E450) is named
-	"NiTriStripsData" with NiTriBasedGeomData's as its base; CreateObject
+	"NiTriStripsData" with NiTriBasedGeomData's as its base; CreateFromStream
 	(0x80E6B0) allocates 0x44 bytes, runs NiTriBasedGeomData's constructor,
 	stores the vtable 0x89A5D8 (18 slots; the load record's follows) and
 	clears the word at 0x38 and the pointers at 0x3C and 0x40. Only slot 14
@@ -25,20 +25,20 @@
 #include "NiTriBasedGeomData.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiTriStripsDataLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a
-vtable of its own (0x89A620). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x0080E750 ??_GNiTriStripsDataLoadRecord@@UAEPAXI@Z
-class NiTriStripsDataLoadRecord : public NiObjectLoadRecord {
-};
-
 class NiTriStripsData : public NiTriBasedGeomData {
 public:
+	/*
+	================
+	NiTriStripsData::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a
+	vtable of its own (0x89A620). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x0080E750 ??_GLinkRecord@NiTriStripsData@@UAEPAXI@Z
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x80EBB0 ?GetRTTI@NiTriStripsData@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -69,8 +69,8 @@ public:
 	unsigned short *		GetStripLists() const { return stripLists; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

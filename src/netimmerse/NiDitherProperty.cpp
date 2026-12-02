@@ -20,7 +20,7 @@
 // FUNCTION: STBC 0x007faab0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007faac0 _$E30
+// FUNCTION: STBC 0x007faac0 _$E37
 // FUNCTION: STBC 0x007faad0 _$E41
 // FUNCTION: STBC 0x007faae0 _$E45
 // FUNCTION: STBC 0x007faaf0 _$E49
@@ -34,10 +34,10 @@ const NiRTTI NiDitherProperty::rtti( "NiDitherProperty", &NiProperty::rtti );
 
 /*
 ================
-NiDitherProperty::Register
+NiDitherProperty::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7FA440 ?Register@NiDitherProperty@@SAHXZ
+// FUNCTION: STBC 0x7FA440 ?RegisterLoader@NiDitherProperty@@SAHXZ
 NiImplementRegister( NiDitherProperty )
 
 // FUNCTION: STBC 0x007fa590 _$E211
@@ -48,23 +48,23 @@ NiPointer<NiDitherProperty> NiDitherProperty::defaultProperty;
 /*
 ===============================================================================
 
-	NiDitherPropertyInit (name invented)
+	_NiDitherPropertyInit (DamageTool.exe's name)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
 
 ===============================================================================
 */
-class NiDitherPropertyInit {
+class _NiDitherPropertyInit {
 public:
-	// FUNCTION: STBC 0x7FA610 ??0NiDitherPropertyInit@@QAE@XZ
-	NiDitherPropertyInit() { NiDitherProperty::defaultProperty = new NiDitherProperty; }
-	~NiDitherPropertyInit() { NiDitherProperty::defaultProperty = 0; }
+	// FUNCTION: STBC 0x7FA610 ??0_NiDitherPropertyInit@@QAE@XZ
+	_NiDitherPropertyInit() { NiDitherProperty::defaultProperty = new NiDitherProperty; }
+	~_NiDitherPropertyInit() { NiDitherProperty::defaultProperty = 0; }
 };
 
 // FUNCTION: STBC 0x007fa5f0 _$E216
 // FUNCTION: STBC 0x007fa6b0 _$E214
-static NiDitherPropertyInit init;
+static _NiDitherPropertyInit init;
 
 /*
 ================
@@ -82,16 +82,29 @@ NiObject *NiDitherProperty::CreateClone() {
 
 /*
 ================
-NiDitherProperty::CreateObject
+NiDitherProperty::CopyMembers
+
+NiDitherProperty has no members of its own: NiProperty's are copied.
+CreateClone expands it. The name is DamageTool.exe's (0x452080).
+================
+*/
+// FUNCTION: STBC 0x7FA750
+void NiDitherProperty::CopyMembers( NiDitherProperty *dest ) {
+	NiProperty::CopyMembers( dest );
+}
+
+/*
+================
+NiDitherProperty::CreateFromStream
 
 Creates the property and loads it, with a record for NiObjectNET's link
 IDs.
 ================
 */
 // FUNCTION: STBC 0x7FA760
-void NiDitherProperty::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiDitherProperty::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiDitherProperty *dither = new NiDitherProperty;
-	stream.SetLoadRecord( new NiDitherPropertyLoadRecord );
+	stream.SetLoadRecord( new NiDitherProperty::LinkRecord );
 	dither->LoadBinary( stream );
 	object = dither;
 }

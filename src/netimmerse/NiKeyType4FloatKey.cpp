@@ -25,11 +25,11 @@
 
 /*
 ================
-NiKeyType4FloatKey::Register
+NiKeyType4FloatKey::RegisterLoader
 ================
 */
 // FUNCTION: STBC 0x79BDA0
-int NiKeyType4FloatKey::Register() {
+int NiKeyType4FloatKey::RegisterLoader() {
 	static bool registered = false;
 	if ( registered ) {
 		return 0;

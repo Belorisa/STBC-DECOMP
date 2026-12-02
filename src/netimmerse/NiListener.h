@@ -29,22 +29,22 @@
 
 class NiProvider_Info;
 
-/*
-================
-NiListenerLoadRecord
-
-The record CreateObject hands the stream: NiAVObject's, under a vtable of
-its own (0x898018). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x78D300 ??_GNiListenerLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x78D320 ??1NiListenerLoadRecord@@UAE@XZ
-class NiListenerLoadRecord : public NiAVObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x0078CDF0 ??_GNiListener@@UAEPAXI@Z
 class NiListener : public NiAVObject {
 public:
+	/*
+	================
+	NiListener::LinkRecord
+
+	The record CreateFromStream hands the stream: NiAVObject's, under a vtable of
+	its own (0x898018). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x78D300 ??_GLinkRecord@NiListener@@UAEPAXI@Z
+	// FUNCTION: STBC 0x78D320 ??1LinkRecord@NiListener@@UAE@XZ
+	class LinkRecord : public NiAVObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x78D610 ?GetRTTI@NiListener@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -57,8 +57,8 @@ public:
 
 	virtual					~NiListener();
 
-	// FUNCTION: STBC 0x78D640 ?VirtualSlot26@NiListener@@UAE_NXZ
-	virtual bool			VirtualSlot26() { return false; }
+	// FUNCTION: STBC 0x78D640 ?IsVisualObject@NiListener@@UAE_NXZ
+	virtual bool			IsVisualObject() { return false; }
 
 							NiListener();
 
@@ -79,8 +79,8 @@ public:
 	void					GetListenerOrientation( NiPoint3 &dir, NiPoint3 &upDir );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

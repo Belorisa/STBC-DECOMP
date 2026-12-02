@@ -22,7 +22,7 @@
 // FUNCTION: STBC 0x00806a70 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00806a80 _$E30
+// FUNCTION: STBC 0x00806a80 _$E37
 // FUNCTION: STBC 0x00806a90 _$E41
 // FUNCTION: STBC 0x00806aa0 _$E45
 // FUNCTION: STBC 0x00806ab0 _$E49
@@ -36,10 +36,10 @@ const NiRTTI NiSpecularProperty::rtti( "NiSpecularProperty", &NiProperty::rtti )
 
 /*
 ================
-NiSpecularProperty::Register
+NiSpecularProperty::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x806400 ?Register@NiSpecularProperty@@SAHXZ
+// FUNCTION: STBC 0x806400 ?RegisterLoader@NiSpecularProperty@@SAHXZ
 NiImplementRegister( NiSpecularProperty )
 
 // FUNCTION: STBC 0x00806550 _$E222
@@ -50,23 +50,23 @@ NiPointer<NiSpecularProperty> NiSpecularProperty::defaultProperty;
 /*
 ===============================================================================
 
-	NiSpecularPropertyInit (name invented)
+	_NiSpecularPropertyInit (DamageTool.exe's name)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
 
 ===============================================================================
 */
-class NiSpecularPropertyInit {
+class _NiSpecularPropertyInit {
 public:
-	// FUNCTION: STBC 0x8065D0 ??0NiSpecularPropertyInit@@QAE@XZ
-	NiSpecularPropertyInit() { NiSpecularProperty::defaultProperty = new NiSpecularProperty; }
-	~NiSpecularPropertyInit() { NiSpecularProperty::defaultProperty = 0; }
+	// FUNCTION: STBC 0x8065D0 ??0_NiSpecularPropertyInit@@QAE@XZ
+	_NiSpecularPropertyInit() { NiSpecularProperty::defaultProperty = new NiSpecularProperty; }
+	~_NiSpecularPropertyInit() { NiSpecularProperty::defaultProperty = 0; }
 };
 
 // FUNCTION: STBC 0x008065b0 _$E227
 // FUNCTION: STBC 0x00806670 _$E225
-static NiSpecularPropertyInit init;
+static _NiSpecularPropertyInit init;
 
 /*
 ================
@@ -84,16 +84,29 @@ NiObject *NiSpecularProperty::CreateClone() {
 
 /*
 ================
-NiSpecularProperty::CreateObject
+NiSpecularProperty::CopyMembers
+
+NiSpecularProperty has no members of its own: NiProperty's are copied.
+CreateClone expands it. The name is DamageTool.exe's (0x45E300).
+================
+*/
+// FUNCTION: STBC 0x806710
+void NiSpecularProperty::CopyMembers( NiSpecularProperty *dest ) {
+	NiProperty::CopyMembers( dest );
+}
+
+/*
+================
+NiSpecularProperty::CreateFromStream
 
 Creates the property and loads it, with a record for NiObjectNET's link
 IDs.
 ================
 */
 // FUNCTION: STBC 0x806720
-void NiSpecularProperty::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiSpecularProperty::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiSpecularProperty *specular = new NiSpecularProperty;
-	stream.SetLoadRecord( new NiSpecularPropertyLoadRecord );
+	stream.SetLoadRecord( new NiSpecularProperty::LinkRecord );
 	specular->LoadBinary( stream );
 	object = specular;
 }

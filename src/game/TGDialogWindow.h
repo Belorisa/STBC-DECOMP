@@ -87,8 +87,8 @@ public:
 	// FUNCTION: STBC 0x00726100 ?GetObjType@TGDialogWindow@@UAEHXZ
 	virtual int		GetObjType( void ) { return TGDIALOGWINDOW_TYPE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x00726180 ?GetClassName@TGDialogWindow@@UAEPADXZ
@@ -134,7 +134,7 @@ protected:
 
 	int				eventType;				// 0x4C the type of the event sent to the destination (invented name)
 	bool			draggable;				// 0x50 DFT_DRAGGABLE: the body drags the dialog (invented name)
-	TGEventHandlerObject *	destination;	// 0x54 (invented name); an ID between ReadFromStream and PostFixUp
+	TGEventHandlerObject *	destination;	// 0x54 (invented name); an ID between UnSerialize and PostFixUp
 	TGParagraph *	text;					// 0x58 the message, the window's second child (invented name)
 	TGPane *		buttonPane;				// 0x5C the pane holding the buttons (invented name)
 

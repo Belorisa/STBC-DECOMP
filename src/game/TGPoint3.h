@@ -37,8 +37,9 @@ public:
 				TGPoint3( const TGPoint3 &pt ) { x = pt.x; y = pt.y; z = pt.z; }
 	// FUNCTION: STBC 0x00429650 ??0TGPoint3@@QAE@ABVNiPoint3@@@Z @game/TractorBeamProjector
 				TGPoint3( const NiPoint3 &pt ) { x = pt.x; y = pt.y; z = pt.z; }
+	// FUNCTION: STBC 0x00429640 ??1TGPoint3@@QAE@XZ @game/CameraMode
 				~TGPoint3( void ) {}
-	// Written out member by member like the constructors: ShipClass::VirtualSlot88
+	// Written out member by member like the constructors: ShipClass::SetupProperty
 	// calls this copy out of line for the torpedo tube's axes where the implicit
 	// assignment (forwarding to NiPoint3's, a cheaper inline) would be expanded.
 	// FUNCTION: STBC 0x005b5b40 ??4TGPoint3@@QAEAAV0@ABV0@@Z @game/ShipClassSetup

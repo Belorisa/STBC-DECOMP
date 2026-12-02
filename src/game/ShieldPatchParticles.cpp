@@ -28,8 +28,8 @@
 #include "NiZBufferProperty.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004ec6e0 _$E45
-// FUNCTION: STBC 0x004ec6f0 _$E44
+// FUNCTION: STBC 0x004ec6e0 _$E52
+// FUNCTION: STBC 0x004ec6f0 _$E51
 // FUNCTION: STBC 0x004ec700 _$E56
 // FUNCTION: STBC 0x004ec710 _$E55
 // FUNCTION: STBC 0x004ec720 _$E60
@@ -38,40 +38,40 @@
 // FUNCTION: STBC 0x004ec780 _$E63
 // FUNCTION: STBC 0x004ec790 _$E68
 // FUNCTION: STBC 0x004ec7a0 _$E67
-// FUNCTION: STBC 0x004ec7b0 _$E192
-// FUNCTION: STBC 0x004ec7c0 _$E191
-// FUNCTION: STBC 0x004ec7d0 _$E197
-// FUNCTION: STBC 0x004ec7e0 _$E196
-// FUNCTION: STBC 0x004ec7f0 _$E201
-// FUNCTION: STBC 0x004ec800 _$E200
-// FUNCTION: STBC 0x004ec810 _$E209
-// FUNCTION: STBC 0x004ec820 _$E208
-// FUNCTION: STBC 0x004ec830 _$E216
-// FUNCTION: STBC 0x004ec840 _$E215
-// FUNCTION: STBC 0x004ec850 _$E220
-// FUNCTION: STBC 0x004ec860 _$E219
-// FUNCTION: STBC 0x004ec870 _$E224
-// FUNCTION: STBC 0x004ec880 _$E223
-// FUNCTION: STBC 0x004ec890 _$E228
-// FUNCTION: STBC 0x004ec8a0 _$E227
-// FUNCTION: STBC 0x004ec8b0 _$E234
-// FUNCTION: STBC 0x004ec8c0 _$E233
-// FUNCTION: STBC 0x004ec8e0 _$E177
-// FUNCTION: STBC 0x004ec8f0 _$E176
-// FUNCTION: STBC 0x004ec900 _$E92
-// FUNCTION: STBC 0x004ec910 _$E91
-// FUNCTION: STBC 0x004ec920 _$E117
-// FUNCTION: STBC 0x004ec930 _$E116
-// FUNCTION: STBC 0x004ec940 _$E134
-// FUNCTION: STBC 0x004ec950 _$E133
-// FUNCTION: STBC 0x004ec960 _$E147
-// FUNCTION: STBC 0x004ec970 _$E146
-// FUNCTION: STBC 0x004ec980 _$E167
-// FUNCTION: STBC 0x004ec990 _$E166
-// FUNCTION: STBC 0x004ec9a0 _$E122
-// FUNCTION: STBC 0x004ec9b0 _$E121
-// FUNCTION: STBC 0x004ec9c0 _$E187
-// FUNCTION: STBC 0x004ec9d0 _$E186
+// FUNCTION: STBC 0x004ec7b0 _$E90
+// FUNCTION: STBC 0x004ec7c0 _$E89
+// FUNCTION: STBC 0x004ec7d0 _$E95
+// FUNCTION: STBC 0x004ec7e0 _$E94
+// FUNCTION: STBC 0x004ec7f0 _$E99
+// FUNCTION: STBC 0x004ec800 _$E98
+// FUNCTION: STBC 0x004ec810 _$E112
+// FUNCTION: STBC 0x004ec820 _$E111
+// FUNCTION: STBC 0x004ec830 _$E116
+// FUNCTION: STBC 0x004ec840 _$E115
+// FUNCTION: STBC 0x004ec850 _$E120
+// FUNCTION: STBC 0x004ec860 _$E119
+// FUNCTION: STBC 0x004ec870 _$E127
+// FUNCTION: STBC 0x004ec880 _$E126
+// FUNCTION: STBC 0x004ec890 _$E131
+// FUNCTION: STBC 0x004ec8a0 _$E130
+// FUNCTION: STBC 0x004ec8b0 _$E137
+// FUNCTION: STBC 0x004ec8c0 _$E136
+// FUNCTION: STBC 0x004ec8e0 _$E185
+// FUNCTION: STBC 0x004ec8f0 _$E184
+// FUNCTION: STBC 0x004ec900 _$E150
+// FUNCTION: STBC 0x004ec910 _$E149
+// FUNCTION: STBC 0x004ec920 _$E145
+// FUNCTION: STBC 0x004ec930 _$E144
+// FUNCTION: STBC 0x004ec940 _$E162
+// FUNCTION: STBC 0x004ec950 _$E161
+// FUNCTION: STBC 0x004ec960 _$E175
+// FUNCTION: STBC 0x004ec970 _$E174
+// FUNCTION: STBC 0x004ec980 _$E180
+// FUNCTION: STBC 0x004ec990 _$E179
+// FUNCTION: STBC 0x004ec9a0 _$E155
+// FUNCTION: STBC 0x004ec9b0 _$E154
+// FUNCTION: STBC 0x004ec9c0 _$E190
+// FUNCTION: STBC 0x004ec9d0 _$E189
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004ec660 _$E32
@@ -84,8 +84,8 @@
 // FUNCTION: STBC 0x004ec6d0 _$E36
 
 // The guard of std::ctype<unsigned short>::id and its exit-time thunk (<iostream>).
-// FUNCTION: STBC 0x004ec740 _$E259
-// FUNCTION: STBC 0x004ec760 _$E258
+// FUNCTION: STBC 0x004ec740 _$E213
+// FUNCTION: STBC 0x004ec760 _$E212
 
 // how long a patch stays lit, in seconds
 // DATA: STBC 0x88D658
@@ -93,10 +93,10 @@ static const float PATCH_LIFE = 3.0f;
 
 // The RTTI's dynamic initialiser, its construction, the registration of its
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x004e9c00 _$E242
-// FUNCTION: STBC 0x004e9c10 _$E238
-// FUNCTION: STBC 0x004e9c30 _$E241
-// FUNCTION: STBC 0x004e9c40 _$E239
+// FUNCTION: STBC 0x004e9c00 _$E196
+// FUNCTION: STBC 0x004e9c10 _$E192
+// FUNCTION: STBC 0x004e9c30 _$E195
+// FUNCTION: STBC 0x004e9c40 _$E193
 // DATA: STBC 0x9865C8 ?rtti@PatchInstance@ShieldPatchParticles@@2VNiRTTI@@B
 const NiRTTI ShieldPatchParticles::PatchInstance::rtti( "ShieldPatchParticles::PatchInstance", &NiTriShape::rtti );
 
@@ -203,7 +203,7 @@ The patch glows: its GlowPass draws it into the glow half transparent.
 ShieldPatchParticles::PatchInstance::PatchInstance( const NiPoint3 &extent_, const NiColorA &color_ ) : extent( extent_ ), color( color_ ), size( 0 ), scale( 0.0f ), baseVertices( NULL ) {
 	GlowPass *glowPass = new GlowPass;
 	glowPass->unknown14 = false;
-	AddExtraData( glowPass );
+	PrependExtraData( glowPass );
 
 	NiMaterialProperty *material = new NiMaterialProperty;
 	material->SetAlpha( 0.5f );
@@ -327,7 +327,7 @@ holds the back faces.
 ================
 */
 // FUNCTION: STBC 0x004ea690
-// PARKED: register/frame: arithmetic, calls and loops agree; retail keeps this in EBP, triList in a register and one temporary in column's slot (frame 0x4C against 0x50), where this build spills an extra value
+// PARKED: register: frame, calls and branches agree; retail keeps vertexCount in EBX, triangleCount in ESI and vertices in EDI, ours rotates the three (ESI, EDI, EBX)
 void ShieldPatchParticles::PatchInstance::BuildGeometry() {
 	int columns;
 	int rows;
@@ -355,26 +355,30 @@ void ShieldPatchParticles::PatchInstance::BuildGeometry() {
 			float sinYaw = sin( yaw );
 			float cosYaw = cos( yaw );
 			int vertex = row * columns + column;
-			vertices[vertex].z = cosPitch;
 			vertices[vertex].x = sinYaw * sinPitch;
 			vertices[vertex].y = cosYaw * sinPitch;
+			vertices[vertex].z = cosPitch;
 			textures[vertex].x = (float)column / ( columns - 1 );
 			textures[vertex].y = v;
 			colors[vertex] = color;
 			if ( row > 0 && column > 0 ) {
+				// the quad's other corners: the row before, the column before, and both
+				int above = vertex - columns;
+				int before = vertex - 1;
+				int aboveBefore = above - 1;
 				triList[index] = vertex;
-				triList[index + 1] = vertex - columns;
-				triList[index + 2] = vertex - 1;
-				triList[index + 3] = vertex - columns;
-				triList[index + 4] = vertex - columns - 1;
-				triList[index + 5] = vertex - 1;
+				triList[index + 1] = above;
+				triList[index + 2] = before;
+				triList[index + 3] = above;
+				triList[index + 4] = aboveBefore;
+				triList[index + 5] = before;
 
 				triList[backFaces + index] = vertex;
-				triList[backFaces + index + 1] = vertex - 1;
-				triList[backFaces + index + 2] = vertex - columns;
-				triList[backFaces + index + 3] = vertex - columns;
-				triList[backFaces + index + 4] = vertex - 1;
-				triList[backFaces + index + 5] = vertex - columns - 1;
+				triList[backFaces + index + 1] = before;
+				triList[backFaces + index + 2] = above;
+				triList[backFaces + index + 3] = above;
+				triList[backFaces + index + 4] = before;
+				triList[backFaces + index + 5] = aboveBefore;
 				index += 6;
 			}
 			yaw += yawStep;
@@ -562,9 +566,9 @@ AtmosphereShockWave::AtmosphereShockWave( float time_, float intensity_, const N
 	extent = extent_;
 
 	float cells = (float)( count >> 1 );
-	int numColumns = (int)sqrt( cells * 2.0f );
+	int numColumns = (int)NiSqrt( cells * 2.0f );
 	columns = numColumns;
-	int numRows = (int)sqrt( cells * 0.5f );
+	int numRows = (int)NiSqrt( cells * 0.5f );
 	rows = numRows;
 
 	int triangleCount = ( numColumns * 2 - 2 ) * ( numRows - 1 ) - numColumns + 1;
@@ -750,7 +754,7 @@ triangle from both sides. The texture wraps around the rings.
 ================
 */
 // FUNCTION: STBC 0x004eb9b0
-// DRAFT: retail computes numTailRows before the column term and swaps the two dead parameter homes it reuses for the strip pointers and the random number (frame and register picks)
+// DRAFT: retail swaps the two dead parameter homes it reuses for the strip pointers and the random number (frame), and keeps three more EH states in the inline property constructors
 AtmosphereStreaks::AtmosphereStreaks( float time_, float intensity_, const NiPoint3 &extent_, NiImage *image, unsigned int textureTurns_, int tailRows_, unsigned int count ) {
 	time = time_;
 	intensity = intensity_;
@@ -759,13 +763,13 @@ AtmosphereStreaks::AtmosphereStreaks( float time_, float intensity_, const NiPoi
 	extent = extent_;
 
 	float cells = (float)( count / 3 );
-	int numColumns = (int)sqrt( cells * 1.5f );
+	int numColumns = (int)NiSqrt( cells * 1.5f );
 	columns = numColumns;
-	int numRows = (int)sqrt( cells * ( 2.0f / 3.0f ) );
+	int numRows = (int)NiSqrt( cells * ( 2.0f / 3.0f ) );
 	int numTailRows = tailRows_ + 1;
 	rows = numRows;
 
-	int triangleCount = ( numRows + numTailRows - 2 ) * ( numColumns * 2 - 2 ) + numColumns - 1;
+	int triangleCount = ( numRows + numTailRows - 2 ) * ( numColumns - 1 ) * 2 + numColumns - 1;
 	unsigned short *triList = new unsigned short[triangleCount * 6];
 	int index = 0;
 	int backFaces = triangleCount * 3;

@@ -9,59 +9,59 @@
 #include "NiNode.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f9ab0 _$E214
+// FUNCTION: STBC 0x007f9ab0 _$E117
 // FUNCTION: STBC 0x007f9ad0 _$E17
 // FUNCTION: STBC 0x007f9af0 _$E15
 // FUNCTION: STBC 0x007f9b00 _$E23
 // FUNCTION: STBC 0x007f9b20 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f9b30 _$E30
+// FUNCTION: STBC 0x007f9b30 _$E37
 // FUNCTION: STBC 0x007f9b40 _$E41
 // FUNCTION: STBC 0x007f9b50 _$E45
 // FUNCTION: STBC 0x007f9b60 _$E49
 // FUNCTION: STBC 0x007f9b70 _$E53
 // FUNCTION: STBC 0x007f9bc0 _$E58
 
-// FUNCTION: STBC 0x007f9470 _$E196
-// FUNCTION: STBC 0x007f9490 _$E193
+// FUNCTION: STBC 0x007f9470 _$E99
+// FUNCTION: STBC 0x007f9490 _$E96
 // DATA: STBC 0x9A1ED0 ?rtti@NiCorrectionProperty@@2VNiRTTI@@B
 const NiRTTI NiCorrectionProperty::rtti( "NiCorrectionProperty", &NiProperty::rtti );
 
 /*
 ================
-NiCorrectionProperty::Register
+NiCorrectionProperty::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7F94B0 ?Register@NiCorrectionProperty@@SAHXZ
+// FUNCTION: STBC 0x7F94B0 ?RegisterLoader@NiCorrectionProperty@@SAHXZ
 NiImplementRegister( NiCorrectionProperty )
 
-// FUNCTION: STBC 0x007f9600 _$E202
-// FUNCTION: STBC 0x007f9620 _$E199
+// FUNCTION: STBC 0x007f9600 _$E105
+// FUNCTION: STBC 0x007f9620 _$E102
 // DATA: STBC 0x9A1EEC
 NiPointer<NiCorrectionProperty> NiCorrectionProperty::defaultProperty;
 
 /*
 ===============================================================================
 
-	NiCorrectionPropertyInit (name invented)
+	_NiCorrectionPropertyInit (DamageTool.exe's name)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
 
 ===============================================================================
 */
-class NiCorrectionPropertyInit {
+class _NiCorrectionPropertyInit {
 public:
-	// FUNCTION: STBC 0x7F9680 ??0NiCorrectionPropertyInit@@QAE@XZ
-	NiCorrectionPropertyInit() { NiCorrectionProperty::defaultProperty = new NiCorrectionProperty; }
-	~NiCorrectionPropertyInit() { NiCorrectionProperty::defaultProperty = 0; }
+	// FUNCTION: STBC 0x7F9680 ??0_NiCorrectionPropertyInit@@QAE@XZ
+	_NiCorrectionPropertyInit() { NiCorrectionProperty::defaultProperty = new NiCorrectionProperty; }
+	~_NiCorrectionPropertyInit() { NiCorrectionProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x007f9660 _$E207
-// FUNCTION: STBC 0x007f9720 _$E205
+// FUNCTION: STBC 0x007f9660 _$E110
+// FUNCTION: STBC 0x007f9720 _$E108
 // DATA: STBC 0x9A1ED8
-static NiCorrectionPropertyInit init;
+static _NiCorrectionPropertyInit init;
 
 /*
 ================
@@ -79,16 +79,29 @@ NiObject *NiCorrectionProperty::CreateClone() {
 
 /*
 ================
-NiCorrectionProperty::CreateObject
+NiCorrectionProperty::CopyMembers
+
+NiCorrectionProperty has no members of its own: NiProperty's are copied.
+CreateClone expands it. The name is DamageTool.exe's (0x451910).
+================
+*/
+// FUNCTION: STBC 0x7F97C0
+void NiCorrectionProperty::CopyMembers( NiCorrectionProperty *dest ) {
+	NiProperty::CopyMembers( dest );
+}
+
+/*
+================
+NiCorrectionProperty::CreateFromStream
 
 Creates the property and loads it, with a record for NiObjectNET's link
 IDs.
 ================
 */
 // FUNCTION: STBC 0x7F97D0
-void NiCorrectionProperty::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiCorrectionProperty::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiCorrectionProperty *correction = new NiCorrectionProperty;
-	stream.SetLoadRecord( new NiCorrectionPropertyLoadRecord );
+	stream.SetLoadRecord( new NiCorrectionProperty::LinkRecord );
 	correction->LoadBinary( stream );
 	object = correction;
 }

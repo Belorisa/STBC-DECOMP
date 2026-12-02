@@ -1,4 +1,4 @@
-// the leaf pairs OBBNode's pair test has reached; OBBModel's model test
+// the leaf pairs OBBNode's pair test has reached; OBBForest's model test
 // resets it (defined in OBBNode.cpp; invented name)
 extern int obbLeafTests;
 
@@ -9,7 +9,7 @@ extern int obbLeafTests;
 
 	The extra data block that gives a triangle shape a tree of oriented
 	bounding boxes around its triangles, for line and collision tests
-	against the model (OBBModel).
+	against the model (OBBForest).
 
 	0x18 bytes. Evidence: its NiRTTI at 0x981330 is built with the name
 	"OBBRoot" (0x8DB128) and NiExtraData's NiRTTI as its base (0x463F70).
@@ -79,16 +79,16 @@ public:
 	// node slots of the same names as these do; the sphere and box tests
 	// have no counterpart there.
 	bool					FindRayIntersections( NiTriShape *shape, const NiPoint3 &origin, const NiPoint3 &direction,
-										NiPick &pick, VisibleDamage *callback );
+										NiPick &pick, Damage *callback );
 	bool					FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &origin, const NiPoint3 &direction,
-										NiPick &pick, VisibleDamage *callback );
-	bool					Unknown465150( NiTriShape *shape, const NiPoint3 &center, float radius, NiTArray<OBBTriangleList *> *lists );
-	bool					FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBRoot *other, CollisionRecorder *recorder, VisibleDamage *damage, VisibleDamage *otherDamage );
+										NiPick &pick, Damage *callback );
+	bool					Unknown465150( NiTriShape *shape, const NiPoint3 &center, float radius, NiTArray<TriCollection *> *lists );
+	bool					FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBRoot *other, CollisionRecorder *recorder, Damage *damage, Damage *otherDamage );
 	// Gathers the triangles that meet a world box into the shape's list
 	// (the tree's slot 6, with the box taken into the shape's model space);
 	// with depth below 1, every triangle of the shape.
-	bool					Unknown465250( NiTriShape *shape, const NiBox &box, NiTArray<OBBTriangleList *> *lists, int depth,
-										VisibleDamage *callback );
+	bool					Unknown465250( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> *lists, int depth,
+										Damage *callback );
 
 
 	static const NiRTTI		rtti;

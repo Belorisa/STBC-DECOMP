@@ -12,8 +12,8 @@
 	added (67, 68), up to Sun's vtable at 0x88A5D4. GetObjType (0x4409B0)
 	returns 0x8004, the type Cast checks. UtopiaModule's loader creator
 	(0x440960) expands the loading constructor (0x440990), so its unit keeps
-	the inline virtuals and both destructors. WriteToStream's and
-	ReadFromStream's log strings ("Saving planet %s") name the class.
+	the inline virtuals and both destructors. Serialize's and
+	UnSerialize's log strings ("Saving planet %s") name the class.
 
 ===============================================================================
 */
@@ -28,7 +28,7 @@ class TGObject;
 class ProximityEvent;
 
 // GetObjType's value for a Planet (the type its Cast, 0x5A3D90, checks).
-#define PLANET_TYPE		0x8004
+#define CT_PLANET		0x8004
 
 // The event type the proximity manager files the atmosphere handler under.
 #define ET_PROXIMITY_PLANET		0x800063
@@ -47,16 +47,16 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x004409b0 ?GetObjType@Planet@@UAEHXZ @game/UtopiaModule
-	virtual int		GetObjType( void ) { return PLANET_TYPE; }
+	virtual int		GetObjType( void ) { return CT_PLANET; }
 	// FUNCTION: STBC 0x004409c0 ?IsTypeOf@Planet@@UAE_NH@Z @game/UtopiaModule
 	virtual bool	IsTypeOf( int type ) {
-		if ( type == PLANET_TYPE ) {
+		if ( type == CT_PLANET ) {
 			return true;
 		}
 		return ObjectClass::IsTypeOf( type );
 	}
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00440a20 ?GetClassName@Planet@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "Planet"; }
 	// FUNCTION: STBC 0x00440a30 ?GetSwigTypeName@Planet@@UAEPADXZ @game/UtopiaModule

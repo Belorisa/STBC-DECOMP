@@ -23,22 +23,22 @@
 #include "NiProperty.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiVertexColorPropertyLoadRecord
-
-The record CreateObject hands the stream: NiObjectNET's link IDs under a
-vtable of its own (0x89A6EC). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x0080fad0 ??_GNiVertexColorPropertyLoadRecord@@UAEPAXI@Z @netimmerse/NiVertexColorProperty
-class NiVertexColorPropertyLoadRecord : public NiObjectNETLoadRecord {
-};
-
 // FUNCTION: STBC 0x430530 ??_GNiVertexColorProperty@@UAEPAXI@Z @game/AnimTSParticleController
 // FUNCTION: STBC 0x430550 ??1NiVertexColorProperty@@UAE@XZ @game/AnimTSParticleController
 class NiVertexColorProperty : public NiProperty {
 public:
+	/*
+	================
+	NiVertexColorProperty::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObjectNET's link IDs under a
+	vtable of its own (0x89A6EC). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x0080fad0 ??_GLinkRecord@NiVertexColorProperty@@UAEPAXI@Z @netimmerse/NiVertexColorProperty
+	class LinkRecord : public NiObjectNET::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x430520 ?GetRTTI@NiVertexColorProperty@@UBEPBVNiRTTI@@XZ @game/AnimTSParticleController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -91,8 +91,8 @@ public:
 	static NiPointer<NiVertexColorProperty>	GetDefault() { return defaultProperty; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
@@ -102,9 +102,11 @@ public:
 protected:
 	void					CopyMembers( NiVertexColorProperty *dest );
 
+public:
 	// "prefix = MODE" in a new block
 	static char *			GetViewerString( const char *prefix, SourceVertexMode mode );
 	static char *			GetViewerString( const char *prefix, LightingMode mode );
+protected:
 
 	SourceVertexMode		source;
 	LightingMode			lighting;

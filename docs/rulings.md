@@ -6,18 +6,24 @@ cases they decided, by topic. Each keeps its date. A ruling that a later one rep
 
 ## Merge acceptance: lost matches and dips
 
-- **Declaration-sensitive lost matches are accepted at merge** (user's ruling, 2026-11-11). Some functions' frame-slot
-  order flips with the declarations their unit sees (GraphicsMenu::ChangeDisplayMode, PyEmbed::SaveModuleState). A
-  lost match is accepted with `merge_lane.py merge --accept <addr>` when all three hold: the function's source is
-  unchanged, its diff is only frame slots or register picks, and the trigger is an evidence-backed header addition
-  the lane needs. The function gets a `// PARKED:` note naming the wall and a card entry, and the merge report lists
-  it. Never tune headers to hold such a function. One named function is covered for a schedule shift too: in
-  WeaponSystem_GetTargetList (0x585F40), one load scheduled one instruction apart, which flips with other units'
-  headers (user's ruling, 2026-11-15). Any other lost match still goes to the user.
+- **A declaration-sensitive lost match of a function not yet on the list goes to the user** (user's rulings,
+  2026-11-11 and 2026-11-26). Some functions' frame-slot order flips with the declarations their unit sees. For a
+  function that `config/declaration_sensitive.txt` doesn't list, the user decides: the loss is accepted with
+  `merge_lane.py merge --accept <addr>` when all three hold (the function's source is unchanged, its diff is only
+  frame slots or register picks, and the trigger is an evidence-backed header addition the lane needs), the function
+  gets a `// PARKED:` note naming the wall and a card entry, and the merge report lists it. Never tune headers to hold
+  such a function. Any other lost match still goes to the user. A listed function follows the next paragraph
+  instead: no `--accept`, no `PARKED` note (the 2026-11-16 text stands where the two disagreed; user's ruling,
+  2026-11-26).
 - **The functions ruled declaration-sensitive are listed in `config/declaration_sensitive.txt`** (user's ruling,
   2026-11-16). `merge_lane.py` accepts a listed function's lost match by itself when its source is unchanged and its
-  diff is only frame slots, register picks or (for the functions so marked) one schedule shift; it writes the card
-  entry and lists the flip. The summary prints the listed functions' state on a line of their own, which explains
+  bytes are one of the known states its line records (`states=<hash>`, user's ruling, 2026-12-01: "between its known
+  byte states" is checked, where before any frame, register or schedule-only diff passed); it writes the card entry
+  and lists the flip. A listed function in a state not yet recorded is a regression that `regress` names as a new
+  state: it goes to the user, and with their OK its hash joins the line (`decomp.py sensitive` prints the states).
+  The kinds on a line (frame/register, schedule) describe the flip; one schedule shift is one run of instructions
+  moved, and WeaponSystem_GetTargetList (0x585F40) was the first so marked (user's ruling, 2026-11-15). The
+  summary prints the listed functions' state on a line of their own, which explains
   the headline's moves when they flip (they stay counted in it; a frame-size change is still a regression). Only the
   user adds a function to the list.
 - **Evidence-backed dips in drafts are accepted at merge** (user's ruling, 2026-11-11). A score dip in an edited,
@@ -33,17 +39,37 @@ cases they decided, by topic. Each keeps its date. A ruling that a later one rep
   count-decided function may be restored by a REAL declaration or include only: a header the original plausibly
   included, or a declaration that exists in the lineage or the tree, with its evidence in a comment; each use is
   listed at merge like an invented helper. Dummy declarations stay a fakematch.
-- **DisableGlossMaps is declaration-sensitive** (user's ruling, 2026-11-19): its loop's back edge lands before or after
-  the inlined GetAt's bounds check with the declarations ModelHelpers sees (ctxscan: exact with 1-63 more, 99.9 with
-  0), flipped by NiDynamicEffectState.h's lineage Get/SetCachedState with NiPropertyState.h's SwapProperties; 0x45CD20
-  joins `config/declaration_sensitive.txt`.
-- **NiMorphController::CreateObject is declaration-sensitive** (user's ruling, 2026-11-20): exact only at some
+- **An include that retail's COMDAT order proves, at a host header that is a best guess, is kept** (user's ruling,
+  2026-11-30). DamageableObject.h includes LODModel.h: Game keeps NiPointer<NiImage>'s `??_E` and destructor
+  (0x407CD0, 0x407D40) between NiCamera.h's and MetaVolume.h's copies, which proves LODModel.h came in there, though
+  not through which header. The comment at the include says so; a later find of the real includer moves it.
+- **DisableGlossMaps stays on the list, for a cause that is not a declaration count** (user's rulings, 2026-11-19 and
+  2026-11-26). Its loop's back edge skips the inlined GetAt's bounds check or stays on the check's own branch. The
+  2026-11-19 reading (flipped by NiDynamicEffectState.h's lineage Get/SetCachedState with NiPropertyState.h's
+  SwapProperties) is explained by C2's jcc threading memo: the retarget is refused when the branch and label reuse,
+  by address, the last pair retargeted in EnableGlossMaps, which the names and inline functions the back end keeps
+  before the function decide (docs/c2-backend.md, "The threading memo and the path's length"; `tools/c2memo.py`).
+  Unused externs and typedefs never move it, and no source spelling holds it; 0x45CD20 keeps its line in
+  `config/declaration_sensitive.txt`.
+- **PyEmbed::SaveModuleState is declaration-sensitive** (user's ruling, 2026-11-29, replacing the 2026-11-26 one
+  that took it off the list). Its immediate table is exact only in windows of the declaration count above the
+  definition; game/PyEmbed.cpp reaches NiClusterSorter.h through NiMain.h, and the four NiClusterSorter static
+  members DamageTool proved moved it out of a window (DIFF 97.2, frame slots only). The loss is accepted, no dummy
+  declaration restores it, and 0x6FA560 is back in `config/declaration_sensitive.txt`. The unit's definitions still
+  follow retail's address order, as every unit's do.
+- **NiMorphController::CreateFromStream is declaration-sensitive** (user's ruling, 2026-11-20; the function was
+  named CreateObject then): exact only at some
   declaration counts (ctxscan: 13, 26-33, 39-60), at the edge of a window, so NetImmerse header additions flip it;
   0x7A8DD0 joins `config/declaration_sensitive.txt` (frame/register).
+- **The checkout path's length flips DisableGlossMaps, and no path is fixed for it** (user's ruling, 2026-11-25). A
+  sweep of path lengths 12 to 50 moves no other function: 0x45CD20 is 99.9 at lengths 20, 21 and 40 and exact at
+  12-19, 22-30 and 50, so a slot's build and main's differ from one commit. The function stays declaration-sensitive
+  with the path noted beside its line; the baseline and the README are main's own build's.
 
 ## Invented helpers and invented text
 
-One test, stated from the user's rulings of 2026-11-16, 2026-11-18, 2026-11-21 and 2026-11-22. An inline helper,
+One test, stated from the user's rulings of 2026-11-16, 2026-11-18, 2026-11-21, 2026-11-22, 2026-11-24, 2026-11-25
+and 2026-11-26 (the table's rows for the compiler rule and the EH state, which the cases below already used). An inline helper,
 accessor or macro that nothing in retail names is marked `(invented)` in a comment at the code, and `merge_lane.py`
 lists every new one beside the BUG and RULE-EXCEPTION notes. Whether the function it closes counts depends on what
 proves that the helper *existed*; the name may be invented in every row, and stays marked.
@@ -54,7 +80,10 @@ proves that the helper *existed*; the name may be invented in every row, and sta
 | retail's inline `unsigned short` widening idiom (`mov reg16, [m]; and reg32, 0xffff`, which VC6 emits only for an inline function's `unsigned short` result), even without a sibling | `MATCH` |
 | an existing accessor whose callers copy its `float` result through `fld`/`fstp` in retail: the spill shows a second copy level inside the accessor, and only its spelling is unknown (an inner inline, a named local or a value wrapper give the same code) | `MATCH`; the spelling is marked `(invented)` at the accessor |
 | retail copies a `float` through `fld`/`fstp` where the plain expression gives integer moves: the copy is an instruction of its own in retail, so the copy level is the original's, whether it sits in the accessor (a second or a third level) or in the caller as a member or an accessor result read into a named local (`float top = clientArea.top;`) | `MATCH`; an invented spelling inside an accessor is marked `(invented)` |
-| only inline-budget arithmetic, the schedule, or the bytes closing | `MATCH-PENDING`: the exact bytes kept in the tree, a ledger row in `config/exceptions.md` |
+| a proven rule of the compiler places the statement: an instruction retail has on the other side of a branch or a join from ours, which C2's scheduler never moves across (docs/c2-backend.md, "Regions"); the rule decides the statement's place, not its spelling | `MATCH` |
+| retail's EH states show the temporary or the copy: a state retail ends where only that spelling ends it | `MATCH` |
+| the register priorities need one more candidate in the block (`c2trace --why-retail`) **and** the same file spells the same call's result as a named local elsewhere (the file's habit): the weakest row, never widened | `MATCH` for the two functions ruled on 2026-11-23; the priorities alone, or a habit alone, are `MATCH-PENDING` |
+| only inline-budget arithmetic, the schedule, the frame's size, or the bytes closing (a bare scope block included) | `MATCH-PENDING`: the exact bytes kept in the tree, a ledger row in `config/exceptions.md` |
 | the evidence points at a call, and the callee's body is written out by hand instead | `MATCH-PENDING` |
 | retail's bytes show the member read directly | no helper: the callers read the member |
 
@@ -63,7 +92,7 @@ trace) are marked `(invented)` and listed at merge.
 
 The cases ruled so far:
 
-- `MATCH` on a sibling: VoxelSlice's solid and surface count accessors (retail re-extends the word at each use;
+- `MATCH` on a sibling: NiBinaryVoxelData::Slice's (then VoxelSlice's) solid and surface count accessors (retail re-extends the word at each use;
   DamageTool shows the class had such accessors) close GetSpan, IsSolid and CreateSolidLines (2026-11-21, confirmed
   after a correction).
 - `MATCH` on the widening idiom alone: SimpleFeatureCollector's GetVertexCount and GetTriangleCount close
@@ -74,17 +103,88 @@ The cases ruled so far:
   TGIconManager's GetScreenWidth and GetScreenHeight, EnergyWeapon::GetChargeLevel, and the 20 callers they close.
 - `MATCH` on a copy retail shows as its own instruction (2026-11-22): GetPowerPercentage's third copy level
   (ImpulseEngineSubsystem::Update's four spills), and a member read into a named local before the call
-  (STTopLevelMenu::VirtualSlot114 and TGParagraph::VirtualSlot92, both `top`). A local that only moves a load, with
+  (STTopLevelMenu::VirtualSlot114 and TGParagraph::PlaceChars (then VirtualSlot92), both `top`). A local that only moves a load, with
   no copy of its own in retail, is still a carrier and stays MATCH-PENDING (STMenu::GetDesiredSize,
-  ReticleWindow::ReticleWindow, TorpedoController::Update).
-- `MATCH-PENDING`, evidence-free (2026-11-18, 2026-11-22): GraphicsModeInfo's setters, SetHasSurfaces,
-  TGRootPane's by-value accessor,
-  StartFiringEvent::GetTargetID, NiNode::SetVisual, DamagePolygonizer's debugNode accessor, the Property::Copy
-  axis-copy wrapper, GlowAccumulator::SwapProperties, TGObject's sprintf wrappers, TGModelManager's AddUser;
-  OptimizedFireScript::IsLineOfFireBlocked's `&TGPoint3( point )` until other evidence.
+  ReticleWindow::ReticleWindow; TorpedoController::Update left this list on 2026-11-24, below).
+- `MATCH` on a proven compiler rule (2026-11-24): a member read into a local before a branch, where retail's load
+  sits in the block before the branch: VC6's scheduler never moves a load above a branch (docs/c2-backend.md), so the
+  original read it there. TGUIObject::Move, TGUIObject::SetPosition and TGIcon::SetPosition (`parentPane`, read
+  before the visibility test), TorpedoController::Update (`pulse`, read before the scale's sign test), and MetaNebula::CreateExterior
+  (`exteriorObject`, read before the scale's sign test; 0x59A2C0, found by tools/branchload.py). A load ordered only by the scheduler's input-order tie is not this case and stays a
+  carrier (STMenu::GetDesiredSize, ReticleWindow::ReticleWindow).
+  Widened (user's ruling, 2026-11-24, same day): any instruction, not only a member read. C2's scheduler reorders
+  only inside a region, and a region ends at every label and branch (docs/c2-backend.md, "Regions": sub_10737A43;
+  a call doesn't end one), so an instruction retail places on the other side of a branch or a join from ours (a
+  store, a `setne`, a computation) sits where the code generator emitted it: the source's statement order. The rule
+  decides the statement's place, not its spelling. It doesn't apply where the region was cut by its 81-tuple limit
+  instead of a branch or label: that cut follows the tuple count, not the source.
+  GraphicsMenu::UpdateToggles (0x5548D0, 94.4 -> 100): retail's colour-depth `setne` sits before the toggle's NULL
+  test; the state written as an if/else (as the function's windowed arm sets it) is emitted there, where
+  `state = depth != 16` was sunk below the test.
+- `MATCH` on the copy level (2026-11-24): PhaserProperty::GetMainRadius's second level, from PhaserGraphic's
+  fld/fstp radius copies across the glow getters' calls (0x4E6E90, 96.0 -> 98.7).
+- `MATCH-PENDING`, kept in the tree (2026-11-24): ProximityManager::ProximityManager's three axis pointer locals. The
+  back end shows a second pointer into the object, not its form.
+- Identity warnings in the build (2026-11-24): `decomp.py build` warns, without failing, on a C++ name annotated at
+  two or more addresses and on one retail address matched code reaches under two names (tools/twins.py). Three wrong
+  identities (RemoveAll as ~NiTList, TGBufferedFileStream's overrides, NiColor's copy constructor) hid that way.
+- Kept out (2026-11-24): GetBottom's named local in TGUIObject.h and TGRect.h (group `hdr-tguiobject-getbottom`):
+  retail has no fld/fstp copy there, only the schedule asks for it.
+- `MATCH` on the file's habit (2026-11-23): a call's result held in a named local, where the register priorities
+  need one more candidate in that block (`c2trace --why-retail`) and the same file spells the same call that way
+  elsewhere: TGSoundManager::OpenReservedProviders (`soundSystem`, as six other functions of the file) and
+  TopWindow::ForceBridgeVisible (`cinematicWindow`, as ToggleCinematicWindow). Without such a habit the priorities
+  alone don't show which reference the original had, and the local stays MATCH-PENDING (SetFloatVarEvent::SetName
+  and ExplodeParticleController::SetSceneRoot's `length`, RestorePersistentTarget's `object`,
+  TacticalControlWindow::Update's `target`).
+- `MATCH-PENDING`, evidence-free (2026-11-18, 2026-11-22): GraphicsModeInfo's setters,
+  StartFiringEvent::GetTargetID, DamagePolygonizer's debugNode accessor, the Property::Copy
+  axis-copy wrapper, TGObject's sprintf wrappers, TGModelManager's AddUser.
+- `MATCH-PENDING` on the count of locals (user's ruling, 2026-12-01, replacing the 2026-11-18 `MATCH`):
+  PhaserBank::Fire (0x570FE0), whose named `WeaponSystem *system` follows another file's idiom
+  (TractorBeamProjector::UpdateTarget) where the bytes fix only how many locals the function has. A habit counts
+  only inside its own file, and only with the register priorities beside it (the weakest row above).
+- `MATCH-PENDING` on a local that only stops a tail call (user's ruling, 2026-11-29):
+  TractorBeamSystem::GetNormalPowerWanted (0x582260) and PulseWeapon::GetPowerScaled (0x575230) hold a call's
+  `float` result in a local before the return so VC6 emits retail's `call; ret`; no fld/fstp copy shows the local.
+- `MATCH-PENDING` on a merged variable only the frame shows (user's ruling, 2026-11-29): Torpedo::HitPlanet
+  (0x5791D0), the hit normal held in the start point's local, as STStylizedWindow::SetMaximumSize's `NiPoint2 size`
+  (0x531A10).
+- `MATCH-PENDING` on a permuter's spelling (user's ruling, 2026-11-23): CameraMode::UnSerialize (0x41F350), one
+  loop of four written `0 <= i`; the compare is the same either way and only the symbol numbering moves.
+- `MATCH-PENDING` through an invented helper (2026-11-25): MetaVolume::GetSampleAt (0x4BAED0), whose out-of-line
+  copy needs the invented `SumStrengths`.
+- `MATCH` on evidence found later (user's ruling, 2026-11-25): TGRootPane's by-value accessor (SetMouseCursor's x is
+  copied through fld/fstp, 0x727B39/0x727B42: a copy instruction of retail's own) and OptimizedFireScript::
+  IsLineOfFireBlocked's `&TGPoint3( point )` (retail ends the temporary's EH state once, before the test's branch,
+  0x4851D5, where a named copy ends it at the block's exits; the tree's idiom for a TGPoint3 * of a value).
+- `MATCH-PENDING` without other evidence (user's ruling, 2026-11-25): ShipSubsystems::Unknown5B6170 and
+  Unknown5B6560's `int checksum` returned as `*(float *)&checksum` (the int's `= 0` gives the zero register's
+  spill cost; the checksum helper and the sibling 0x5B5EB0 treat it as an int, but nothing shows the float return
+  was spelt through the int). Kept on 2026-12-02 (user's ruling): the third getter, GetWeaponSystemChecksum
+  0x5B6330, also matches written the same way, but one idiom across siblings is still only the bytes.
 - `MATCH-PENDING`, a body written out where the evidence points at a call: ViewScreenObject's GetRemoteCam
-  (2026-11-16).
+  (2026-11-21).
 - Read directly: TGEventHandlerObject's `classTables`; the invented `GetClassTables()` accessor went (2026-11-18).
+- `MATCH-PENDING` on a bare scope block (user's ruling, 2026-11-26): PhaserBank::FindFiringPosition (0x5714A0), whose
+  angle computation sits in a block so its three NiPoint3 locals give their slots to the planet tests' temporaries
+  (retail's 0x50 frame, 0x5C without), as OBBRoot's BuildVolume and CollisionTestDisplay's CreateBoxShape.
+- `MATCH` on an invented class retail's own code shows (user's ruling, 2026-12-02): TGTraceOptions::logFileName
+  (0x720B50) is `TGTraceFileName : public std::string`, name invented. Retail's own destructor copy for the class
+  proves it exists; whether it derives from or holds the string rests on inline-budget arithmetic, a type shape the
+  bytes don't decide, so it doesn't hold the match back.
+- `MATCH` through a later TG build's out-of-line helper (user's ruling, 2026-12-02): Tesla_pt.exe, SWON's Placement
+  Tool build of Totally Games' later TG framework, counts as "a sibling or debug build shows it" when the same header
+  keeps the helper out of line and its own caller has retail's call pattern. ProximityManager::RemoveObject
+  (0x5A7720): proximitymanager.h's pair-count getter and clear (0xADE700, 0xADE7E0), called by SWON's RemoveObject
+  (0xADDF80) as retail's: get, test against 3, clear. Names stay marked invented; where SWON's design differs
+  (AIManager, icon groups) it shows nothing.
+- A type taken from layout and idiom (user's ruling, 2026-12-02): TGWinsockNetwork 0x198-0x1A7 is a `sockaddr_in`
+  (16 bytes, only `sin_addr` at +4 used, copied from a resolved host and passed to `inet_ntoa`), kept until contrary
+  evidence appears.
+- Undecided, kept as it is (2026-11-22): NiReadTGA's static `ReadHeader` (NiTGAReader.cpp), marked invented. netpbm's `readtga()`,
+  which the reader appears to follow, is not ruled a lineage source; if NiReadTGA becomes exact before a ruling it is
+  `MATCH-PENDING`.
 
 - **A loop whose body compiles to nothing is a release-empty trace macro** (user's ruling, 2026-11-16): one invented,
   marked macro in a shared game header that expands to nothing in the release build, used as the original's
@@ -92,17 +192,25 @@ The cases ruled so far:
 
 ## Names
 
-- **Placeholder names wait for evidence while their unit is open** (user's ruling, 2026-11-16). The mechanical name
-  evidence is used up (`tools/names.py`): in a unit with open functions, lanes name a placeholder only from direct
-  evidence or Gamebryo lineage.
-- **Behaviour-derived names wait until the tree matches, unless a rename helps the remaining work** (user's
-  ruling, 2026-11-22, after the naming pilot). The pilot's 21 names (7 fully matched game units, marked
-  `(name invented)`, byte-neutral) are accepted and stay. No further naming lane runs until matching is complete or
-  as close as it can get. Before then a placeholder takes a behaviour-derived name only where the name actively
-  helps open work (an open function's reading depends on knowing what the member, slot or function is): the lane
-  doing that work makes the rename, marks it `(name invented)`, proves it byte-neutral (`tools/c2il.py compare`,
-  then the gate, since a name reaches the bytes through stringizing and decorated names) and says in its report what
-  the name unblocked. Direct evidence and lineage name a placeholder at any time, as before.
+- **Behaviour-derived names are allowed now, with guards** (user's ruling, 2026-11-30; it replaces the 2026-11-22
+  ruling that made them wait until the tree matched, since the evidence-backed names are used up and about 1,400
+  placeholders remained, and, by the ruling of 2026-12-01, the 2026-11-16 one that kept a unit with open functions
+  to evidence-backed names: a class is named whole, open functions included). A placeholder (member, local, function, virtual slot) may take a name derived from what
+  the code does: its callers and callees, its data flow, the strings and script calls around it. Each such name is
+  marked `(name invented)` at its definition (one comment may mark a block of declarations it stands directly
+  above), proven byte-neutral (`tools/c2il.py compare`, then the gate, since a
+  name reaches the bytes through stringizing and decorated names), and given by one Opus lane per class, so a
+  class's names stay consistent: several naming lanes may run at once on disjoint classes. An open function a
+  rename touches gets a `rename` card entry (`cards.py add --rename`), not a try, and a naming lane's commits
+  read `names: <what>`. Direct evidence and lineage still come first and replace an invented name whenever
+  they turn up. The 2026-11-22 pilot's 21 names stay.
+- **A name a tool's false objection forced goes back to the first choice** (user's ruling, 2026-12-02): GetNodeRotate,
+  hasLastBox and Move*Lines were picked on 2026-12-01 only to pass rename.py's faulty check; once the check is
+  fixed they return to GetNodeRotation, lastBoxValid and Update*Lines. A tool's objection never chooses a name.
+- **Taken from evidence (user's ruling, 2026-12-02):** SortedArray is TGSortedList (the SWON debug build,
+  Tesla_pt.exe, names its header `c:\tgshared\tgmisc\tgsortedlist.h`); NiBezierVertexCache is NiBezierHash
+  (AnimOnly's assert `NiSurface\NiBezierHash.inl:21`, `m_pHashTable`), and NiSurface's NiTSet uses are
+  NiTSimpleArray.
 - **A NetImmerse local keeps its original Hungarian name where the debug copy's frame order proves it** (user's
   ruling, 2026-11-20): `uiWidth`, `pSaveBase`, `bResult` where AnimOnly's /Od slot order needs that name; every other
   local and every member stays in the project's style. Asserts are restored with `<assert.h>`'s `assert()`.
@@ -118,10 +226,20 @@ The cases ruled so far:
   the return; no compiler emits that. Its source is the original function, reconstructed from the dead body, under a
   `// PATCHED: <what retail's bytes show instead>` note below the annotation. It is recorded in `config/exceptions.md`
   with status PATCHED and counted neither matched nor open, like ORIGINAL-ASM.
+- **PATCHED functions stay listed apart, whatever the 1.0 executable proves** (user's ruling, 2026-11-22). The 1.0
+  retail executable holds the three disc-check functions as the compiler emitted them (`docs/evidence.md`), so their
+  source is corrected to that original; they are still counted neither matched nor open, and the verifier keeps one
+  reference, retail 1.1. The disc check's removal is the state the game ships in today; the original functions are
+  kept in the source for preservation, and a card records whether each compiles to 1.0's instructions.
 - **CRT routines written wholly in assembly are listed as ORIGINAL-ASM, not written** (user's ruling, 2026-11-15).
   memcpy, strlen, _ftol, the ll* helpers, chkstk, exsup and the like come from VC6's own `.asm` sources: each is
   recorded in `config/exceptions.md` (address, name, the VC6 `.asm` file) with status ORIGINAL-ASM, keeps its
   `config/symbols.txt` identity, and is counted neither matched nor open. No assembler is added to the toolchain.
+- **The original's assembly doesn't count** (user's ruling, 2026-11-26: "the asm doesn't count, we don't modify
+  them"). A function under `// ORIGINAL-ASM` (written in assembly, or C with an inline `__asm` block of the
+  original's) is still compared and spliced by the gate, but it is counted on the ORIGINAL-ASM line with the CRT's
+  routines: not in the headline, not in the source bytes, not in the README's table. Each has a row in
+  `config/exceptions.md`.
 - **Import thunks are listed apart as IMPORT-THUNK** (user's ruling, 2026-11-16). The 6-byte `jmp [__imp_X]` stubs come
   from the import libraries, not from source: each keeps its `config/symbols.txt` identity, is recorded in
   `config/exceptions.md` with status IMPORT-THUNK, and is counted neither matched nor open, like ORIGINAL-ASM. CRT
@@ -135,15 +253,35 @@ The cases ruled so far:
 
 - **Game units build without a precompiled header; NetImmerse keeps /YX** (user's ruling, 2026-11-20, replacing the
   2026-11-18 ruling that put both on /YX): `auto_pch` off for src/game, on for src/netimmerse. Over the tree it puts 344 more
-  game sections in retail's order; it regains GetArcPosition, ServerListCallBack and DisableGlossMaps and loses
-  DamagePolygonizer::CreateUnknown138, PhaserProperty's Unknown686C80 and Unknown687A60,
-  PositionOrientationProperty::Unknown689830 and ViewScreenNode::SetOffTexture: accepted losses, PARKED with cards
-  (declaration-count flips; `docs/c2-backend.md`, "A/B over the tree"). A game unit may build with /YX on its own
+  game sections in retail's order and regains GetArcPosition, ServerListCallBack and DisableGlossMaps; the five
+  functions it lost came back through their units' own /YX, below. A game unit may build with /YX on its own
   (`"auto_pch_units"` in config/project.json) only when BOTH its matches and its retail section order
-  (`comdat.py order`) improve with it, the evidence recorded beside the entry (user's ruling, 2026-11-20).
+  (`comdat.py order`) improve with it (user's ruling, 2026-11-20). game/DamagePolygonizer is the one unit admitted
+  on those two (2026-11-20). The evidence for every per-unit flag is recorded in `docs/toolchain.md`, under the
+  key's entry in "config/project.json" (the JSON file holds no comments): no entry without its evidence there.
+- **A second proof for a game unit's /YX: retail's own EH states** (user's ruling, 2026-11-25, with a doubt kept
+  open). Where section order can't place a PCH boundary (the inline copies retail kept come from other units, so
+  `comdat.py order` counts the same either way), a unit may take /YX when retail's EH states show the header inlines'
+  copies were deferred: a later function of the unit keeps a state for an inline an earlier function calls out of
+  line, which no source order reaches without a PCH (docs/levers/walls.md, "A missing EH-state store or EH frame"),
+  AND /YX on the unit alone gains matches and loses none. Admitted on it: game/Nebula (MetaNebula::CreateExterior),
+  game/PhaserProperty (Unknown686C80, Unknown687730, Unknown687A60), game/PositionOrientationProperty
+  (UpdateAxisLines), game/ViewScreenNode (SetOffTexture): +6, nothing lost. **The doubt stays recorded:** the proof
+  shows the inline copies were deferred, not that a PCH did it, nor where the original boundary sat; the build mode
+  is inferred from a mechanism measured on scratch files. **It is not generalised:** each further unit needs both
+  proofs of its own, named here; never /YX on a unit because a neighbour has it, or to move a score. MapWindow,
+  GameSpyServerList and PhaserBank stay without (their states, or a loss, say so).
+  Admitted on the same two proofs, with the same doubt (user's ruling, 2026-11-27): game/PhaserGraphic
+  (PhaserGlow::PhaserGlow 0x4E60C0) and game/TractorBeamGraphic (TractorBeamGlow::TractorBeamGlow 0x4F7BA0). Without
+  /YX each constructor differs from retail only in EH state numbers: retail keeps a state for the body of each
+  inlined property constructor (NiZBufferProperty, NiAlphaProperty, NiTextureModeProperty: states 8, 0xA, 0xB,
+  0xD and 0xE where ours count 7 to 0xB), which our unit drops because an earlier function compiled those inline
+  copies. /YX on the unit alone makes each exact and loses nothing (+1 each).
+- **Nebula and MetaNebula are one unit** (user's ruling, 2026-11-25): MetaNebula's functions are compiled in
+  game/Nebula: retail holds their code, static initialisers and `.bss` contiguously.
 - **A game unit may build with /Ob2 on its own on the same terms as /YX** (user's ruling, 2026-11-22): an `"overrides"`
   entry in config/project.json only when both its matches and its retail section order (`comdat.py order`) improve, the
-  evidence recorded (TGFontGroup: the only game unit whose `<iostream>` quads have /Ob2's merged shape; 75/75 initialisers,
+  evidence recorded in `docs/toolchain.md` (TGFontGroup: the only game unit whose `<iostream>` quads have /Ob2's merged shape; 75/75 initialisers,
   order 52/75 against 47/140). HullClass's size-optimisation pragma around its handler table (0x560400) is kept as
   MATCH-PENDING (bytes-only evidence), recorded in config/exceptions.md.
 
@@ -175,6 +313,17 @@ The cases ruled so far:
   resulting flip joins `config/declaration_sensitive.txt`. The SetAtGrow brace trade and a NiColor copy constructor are
   not taken. WarpEvent is header-only, its copies annotated `@game/UtopiaModule`. TGDirectory's 0x280-byte find data
   stays an identity-TODO.
+
+- **A statement the engine's own text has is kept under a LINEAGE note** (user's ruling, 2026-11-26). Where the
+  Gamebryo lineage source or the SDK's debug build shows a statement that compiles to nothing in retail, the
+  statement stays and carries `// LINEAGE: <source, file, what it shows>` on its line or in the comment block directly
+  above it; R17 then doesn't count it as fake code, and the function stays `MATCH`. The first three:
+  NiBinaryStreamLoad's empty `if ( count == 0 ) { }` (Gamebryo 1.1.2, NiBinaryLoadSave.h, above its assert; six
+  copies), NiTriStripsData::CalculateNormals' `base[j - 0]` (Gamebryo 1.2.2, `pStripLists[jj - 0]`), and
+  D3DTexturePipeline::ValidateMultitexturing's unused `alphaFormat` (AnimOnly.exe 0x5279AC computes it). An empty
+  note excuses nothing, and `merge_lane.py` lists every new note. The note is for NetImmerse: game and TG code has
+  no engine text to cite. The upstream sources of other modules (Python, the CRT, SWIG's runtime, GameSpy's SDK)
+  are covered by the upstream exemption, not by this note.
 
 ## Source shape and placement
 
@@ -214,15 +363,63 @@ The cases ruled so far:
   free.c, heapinit.c, malloc.c, msize.c, realloc.c, sbheap.c, strftime.c, tzset.c, winheap.h) and the RTM text of the
   rest; a `src/crt` unit of those files is written from the SP5 text (realloc.c).
 
+- **One address, one name: VC6's linker didn't fold identical COMDATs** (user's ruling, 2026-11-25). Retail keeps
+  64 byte-identical 27-byte `~NiPointer<T>` copies at distinct addresses (`tools/twins.py --groups --name NiPointer`),
+  so no `/OPT:ICF` folding happened. An address that compiled code reaches under two names (`tools/ehcompare.py
+  --names`, `tools/twins.py --who ADDR`) means one name is wrong in our source: a wrong local or member type at the
+  caller, or a wrong annotation. The callers' evidence (Ghidra, vtables, the SDK debug build, the lineage) decides
+  which side is fixed; neither is relaxed to keep a match.
+
 ## Process
 
-- **Fast variant trials are a bounded tool** (user's ruling, 2026-11-18): one variant first shown to move the output, then
-  at most about 20 hand-written variants per function, never generated mutations; results are clues, and the spelling
-  still needs evidence.
+- **The goal is readable source and a working game** (user's ruling, 2026-11-27, replacing "byte matching only" of
+  2026-11-03): "the goal right now should be to make the code readable and have a working game". Byte matching, the
+  gate, the counts, the [match] rules and the reader test stay exactly as they are. On top of them, behaviour checking
+  (retail's function and ours run side by side in an emulator, `tools/behave.py`), lanes that fix the semantic
+  differences it finds, and later a link of the tree into a runnable executable and playtests are in scope. A
+  behaviour fix is honest code like any other; the original's bugs stay and are labelled `// BUG:`, never fixed on
+  this branch.
+
+- **Variant trials and permuters** (user's ruling, 2026-11-23, replacing the 2026-11-18 bounds and the 2026-11-05 /
+  2026-11-19 permuter ban): "at this stage anything is worth taking as long as it is reliable". Variants may be
+  generated as well as hand-written, in any number, and a permuter may be built and run. Reliability is what it
+  always was: the byte gate decides, and a result counts only when it also passes the [match] rules (R17 fake code
+  included) and the reader test; whatever produced it, a fakematch is MATCH-PENDING.
 - **A lane can't change the verifier** (user's ruling, 2026-11-19). A PreToolUse hook (`.claude/settings.json`,
   `tools/hooks/protect_verifier.py`) refuses, inside a slot worktree, any write to `config/baseline.json`,
-  `tools/decomp.py`, `tools/rules.py`, `tools/merge_lane.py`, `orig/` or `build/gate/`, and `decomp.py report
-  --update-baseline`. A lane that needs one changed reports it; the main checkout is not covered.
+  `config/declaration_sensitive.txt`, `config/toolchain.json`, `tools/decomp.py` and what it imports (`coff.py`,
+  `pe.py`, `walls.py`, `vc6.py`, `dataextent.py`, `funcsource.py`, `twins.py`), `tools/rules.py`,
+  `tools/merge_lane.py`, the hook and its registration (`.claude/settings.json`, `settings.local.json`),
+  `tools/vc6/`, `orig/` or `build/gate/`, and `decomp.py report --update-baseline`. Since 2026-12-01 it also refuses
+  any write outside the slot's own worktree (temp files aside), `git apply`, `git am` and `patch`, and it refuses
+  when it fails. A lane that needs one changed reports it; the main checkout is not covered.
+- **The toolchain is pinned** (user's ruling, 2026-12-01). `tools/vc6` is outside version control and every slot
+  reaches main's through a junction, so the gate compares a digest of the whole folder with
+  `config/toolchain.json` and fails on a difference. Only the user's decision records a new digest
+  (`decomp.py toolchain --record`, on main).
+- **The gate refuses annotated data that overlap** (user's ruling, 2026-11-29; `tools/dataextent.py`). A global that
+  is really another object's member compares equal at its address and would get storage of its own in a link: one
+  annotated datum lying inside, over or at another's bytes fails the gate.
+- **An annotated datum with an unrecorded referent doesn't hold** (user's ruling, 2026-12-01). A pointer whose
+  target has no recorded identity carries retail's own value through the comparison, so it is equal by
+  construction; a function in that state is `REFERENT` and uncounted, and a datum fails until the referent is
+  recorded.
+- **Every merge leaves its record in a commit** (user's ruling, 2026-12-01). `merge_lane.py merge` always writes
+  the `merge:` commit, an empty one when the baseline didn't move, and its body holds what the merge listed for
+  review: the lane's commits, what regress accepted, the declaration-sensitive flips, the BUG, LINEAGE,
+  RULE-EXCEPTION and invented notes, the includes added and the ledgers' line counts.
+- **A change to `src/` on main is gated like a lane's** (user's ruling, 2026-12-01). The orchestrator applies a
+  ruling or reverts a mistake through a slot and the merge, or, for a change of a few lines, on main with `gate`
+  and `regress` run on the committed tree and their closing lines quoted in the commit body.
+- **Commit subjects** (user's ruling, 2026-12-01): `names:` for a naming lane's commit (names only, bytes
+  unchanged) and `baseline:` for one that only refreshes `config/baseline.json` and the README counts join
+  `match:`, `cards:`, `tools:`, `rules:`, `docs:` and `merge:`. `merge_lane.py check` names a lane commit with
+  another subject.
+- **Lane workers** (user's rulings, 2026-11-11 and 2026-11-16): a lane is never run on Fable; Opus takes structure,
+  naming and hard walls, Sonnet plain matching. A worker spawns no agents, forks or workflows, writes only inside
+  its slot, and never uses `git stash` (the stash list is shared across worktrees).
+- **The campaign has three phases** (user's ruling, 2026-11-09): draft everything, refine in groups, then the walls
+  (the orchestrator skill, "Phases").
 - **The levers are audited every 9 lane merges** (user's ruling, 2026-11-21): `tools/levercheck.py due` counts the
   merges since the last `docs: lever audit` commit. The orchestrator then checks every entry's claims against the
   functions' current status and the rulings, removes score snapshots and diary text, merges duplicates, and archives
@@ -233,3 +430,28 @@ The cases ruled so far:
   A try that changes or A/B's a shared header carries a `--group hdr-<slug>` (`hdr-nitlistblock-ctor`) on every card it
   moved, and names the header file; `openwork.py headers` and the packet then show other lanes that the header
   question was settled, or that no lane has taken it (2026-11-21).
+
+## The first rulings (2026-10-26 to 2026-11-17)
+
+AGENTS.md states these in full where they apply; they are listed here so every ruling it cites has its line.
+
+- **Naming and layout style** (2026-10-26): game and TG code follows `style-defaults.md` Table 2, evidence first;
+  NetImmerse keeps the engine's class names and takes the game's style for the rest (AGENTS.md, "Project profile").
+- **Surviving upstream source is exempt from R2, R4 and R17 line by line** (2026-10-26/27): a finding on a line
+  identical to the committed pristine upstream is skipped; changed lines stay checked ("Project profile", rule
+  changes).
+- **The original's bugs are kept and labelled, not fixed** (2026-10-30): this branch is the byte-exact
+  preservation build; `// BUG:` marks each, and fixes belong on a separate branch.
+- **A function written in assembly, or C with the original's inline `__asm` block, keeps it** (2026-11-03): the
+  block stays in the source and the function is listed apart as ORIGINAL-ASM.
+- **Redundant code of the original is kept** (2026-11-08): a statement whose own instruction retail has carries
+  `// BUG: redundant: <what it repeats>`; one that only steers the compiler stays R17 fake code.
+- **`_$E` static initialisers are counted apart** (2026-11-09), on a line of their own; `.text` from source
+  includes their bytes.
+- **Header comments** (2026-11-17): compiler-generated members and members defined on one line inside their class
+  need none.
+- **The `.text` percentage follows the rules** (2026-11-26): the headline's leaves out the bytes of the functions a
+  [match] rule holds back, and the bytes-matched percentage is printed beside it.
+- **Definition order against a match**: a unit's definitions follow retail's address order (2026-11-19); a move
+  that would cost a match waits, and the function is chased first, since the order is the original's and the
+  spelling that loses to it is the open question.

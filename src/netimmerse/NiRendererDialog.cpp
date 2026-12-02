@@ -5,8 +5,8 @@
 
 #include "NiRendererDialog.h"
 #include "NiSystem.h"
-#include "renderer/NiD3DRender.h"
-#include "renderer/NiD3DDirectDraw.h"
+#include "renderer/NiDirect3D.h"
+#include "renderer/DDDevice.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
 // FUNCTION: STBC 0x007ba4c0 _$E219
@@ -16,23 +16,23 @@
 // FUNCTION: STBC 0x007ba4b0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007ba4e0 _$E30
-// FUNCTION: STBC 0x007ba4f0 _$E34
-// FUNCTION: STBC 0x007ba500 _$E48
-// FUNCTION: STBC 0x007ba510 _$E61
-// FUNCTION: STBC 0x007ba520 _$E65
-// FUNCTION: STBC 0x007ba530 _$E69
-// FUNCTION: STBC 0x007ba540 _$E73
-// FUNCTION: STBC 0x007ba550 _$E77
-// FUNCTION: STBC 0x007ba560 _$E181
-// FUNCTION: STBC 0x007ba570 _$E186
-// FUNCTION: STBC 0x007ba580 _$E191
+// FUNCTION: STBC 0x007ba4e0 _$E37
+// FUNCTION: STBC 0x007ba4f0 _$E72
+// FUNCTION: STBC 0x007ba500 _$E44
+// FUNCTION: STBC 0x007ba510 _$E57
+// FUNCTION: STBC 0x007ba520 _$E76
+// FUNCTION: STBC 0x007ba530 _$E80
+// FUNCTION: STBC 0x007ba540 _$E84
+// FUNCTION: STBC 0x007ba550 _$E88
+// FUNCTION: STBC 0x007ba560 _$E110
+// FUNCTION: STBC 0x007ba570 _$E115
+// FUNCTION: STBC 0x007ba580 _$E202
 
 // DATA: STBC 0x9A0B34
 static Ni3DDeviceDesc *selectedDevice;
 
 // DATA: STBC 0x9A0B38
-static NiD3DDisplayMode *selectedMode;
+static Ni3DDeviceDesc::DisplayMode *selectedMode;
 
 // DATA: STBC 0x9A0B3C
 static bool fullscreenSelected;
@@ -42,17 +42,17 @@ static bool deepZBufferSelected;
 
 /*
 ================
-FillDeviceList
+NiD3DSelect::EnumerateDrivers
 
 Lists the display devices that can render in the chosen mode and selects
 the first.
 ================
 */
 // FUNCTION: STBC 0x7B9880
-void FillDeviceList( HWND dialog ) {
+void NiD3DSelect::EnumerateDrivers( HWND dialog ) {
 	SendDlgItemMessage( dialog, IDC_DEVICE, CB_RESETCONTENT, 0, 0 );
 
-	NiTList<Ni3DDeviceDesc *> *devices = NiD3DRender::GetDisplayDevices();
+	NiTList<Ni3DDeviceDesc *> *devices = NiD3DRender::GetDeviceDescriptions();
 	bool listed = false;
 	if ( devices ) {
 		NiTListIterator pos = devices->GetHeadPos();
@@ -77,7 +77,7 @@ void FillDeviceList( HWND dialog ) {
 
 /*
 ================
-FillModeList
+NiD3DSelect::EnumerateResolutions
 
 Lists the selected device's fullscreen modes, selecting 640 x 480 x 16
 when the device has it. The selected mode is read from the first entry,
@@ -85,19 +85,19 @@ whichever one the list shows (a bug of the original).
 ================
 */
 // FUNCTION: STBC 0x7B9940
-void FillModeList( HWND dialog ) {
+void NiD3DSelect::EnumerateResolutions( HWND dialog ) {
 	SendDlgItemMessage( dialog, IDC_DISPLAY_MODE, CB_RESETCONTENT, 0, 0 );
 	if ( !fullscreenSelected ) {
 		return;
 	}
 
-	NiTList<NiD3DDisplayMode *> *modes = selectedDevice ? selectedDevice->modes : 0;
+	NiTList<Ni3DDeviceDesc::DisplayMode *> *modes = selectedDevice ? selectedDevice->modes : 0;
 	int defaultIndex = 0;
 	bool listed = false;
 	if ( modes ) {
 		NiTListIterator pos = modes->GetHeadPos();
 		while ( pos ) {
-			NiD3DDisplayMode *mode = modes->GetNext( pos );
+			Ni3DDeviceDesc::DisplayMode *mode = modes->GetNext( pos );
 			char text[256];
 			sprintf( text, "%u x %u x %u bpp", mode->width, mode->height, mode->bitDepth );
 			int index = SendDlgItemMessage( dialog, IDC_DISPLAY_MODE, CB_ADDSTRING, 0, (LPARAM)text );
@@ -111,7 +111,7 @@ void FillModeList( HWND dialog ) {
 
 	SendDlgItemMessage( dialog, IDC_DISPLAY_MODE, CB_SETCURSEL, defaultIndex, 0 );
 	if ( listed ) {
-		selectedMode = (NiD3DDisplayMode *)SendDlgItemMessage( dialog, IDC_DISPLAY_MODE, CB_GETITEMDATA, 0, 0 );
+		selectedMode = (Ni3DDeviceDesc::DisplayMode *)SendDlgItemMessage( dialog, IDC_DISPLAY_MODE, CB_GETITEMDATA, 0, 0 );
 	} else {
 		selectedMode = 0;
 	}
@@ -119,11 +119,11 @@ void FillModeList( HWND dialog ) {
 
 /*
 ================
-NiReadDeviceSelection
+NiD3DSelect::UpdateDriver
 ================
 */
 // FUNCTION: STBC 0x7B9A80
-void NiReadDeviceSelection( HWND dialog ) {
+void NiD3DSelect::UpdateDriver( HWND dialog ) {
 	int index = SendDlgItemMessage( dialog, IDC_DEVICE, CB_GETCURSEL, 0, 0 );
 	if ( index >= 0 ) {
 		selectedDevice = (Ni3DDeviceDesc *)SendDlgItemMessage( dialog, IDC_DEVICE, CB_GETITEMDATA, index, 0 );
@@ -134,14 +134,14 @@ void NiReadDeviceSelection( HWND dialog ) {
 
 /*
 ================
-NiReadModeSelection
+NiD3DSelect::UpdateResolution
 ================
 */
 // FUNCTION: STBC 0x7B9AD0
-void NiReadModeSelection( HWND dialog ) {
+void NiD3DSelect::UpdateResolution( HWND dialog ) {
 	int index = SendDlgItemMessage( dialog, IDC_DISPLAY_MODE, CB_GETCURSEL, 0, 0 );
 	if ( index >= 0 ) {
-		selectedMode = (NiD3DDisplayMode *)SendDlgItemMessage( dialog, IDC_DISPLAY_MODE, CB_GETITEMDATA, index, 0 );
+		selectedMode = (Ni3DDeviceDesc::DisplayMode *)SendDlgItemMessage( dialog, IDC_DISPLAY_MODE, CB_GETITEMDATA, index, 0 );
 	} else {
 		selectedMode = 0;
 	}
@@ -161,14 +161,14 @@ void ReadWindowedSelection( HWND dialog ) {
 
 /*
 ================
-DisplaySettingsProc
+NiD3DSelect::Callback
 
 The dialog procedure. A double click on a device accepts the dialog.
 ================
 */
 // FUNCTION: STBC 0x7B9B20
 // PARKED: register/store forwarding: in the windowed-combo case retail keeps the new fullscreen flag in CL and compares it with the old one; this build compares against memory
-BOOL CALLBACK DisplaySettingsProc( HWND dialog, UINT message, WPARAM wParam, LPARAM lParam ) {
+BOOL CALLBACK NiD3DSelect::Callback( HWND dialog, UINT message, WPARAM wParam, LPARAM lParam ) {
 	switch ( message ) {
 		case WM_INITDIALOG: {
 			SetWindowText( dialog, "Select Display Device" );
@@ -179,16 +179,16 @@ BOOL CALLBACK DisplaySettingsProc( HWND dialog, UINT message, WPARAM wParam, LPA
 			fullscreenSelected = false;
 			index = SendDlgItemMessage( dialog, IDC_WINDOWED, CB_ADDSTRING, 0, (LPARAM)"Fullscreen" );
 			SendDlgItemMessage( dialog, IDC_WINDOWED, CB_SETITEMDATA, index, TRUE );
-			FillDeviceList( dialog );
-			FillModeList( dialog );
+			EnumerateDrivers( dialog );
+			EnumerateResolutions( dialog );
 			return TRUE;
 		}
 
 		case WM_COMMAND:
 			switch ( LOWORD( wParam ) ) {
 				case IDOK:
-					NiReadDeviceSelection( dialog );
-					NiReadModeSelection( dialog );
+					UpdateDriver( dialog );
+					UpdateResolution( dialog );
 					deepZBufferSelected = ( SendDlgItemMessage( dialog, IDC_DEEP_Z_BUFFER, BM_GETSTATE, 0, 0 ) & BST_CHECKED ) != 0;
 					SendDlgItemMessage( dialog, IDC_WINDOWED, CB_RESETCONTENT, 0, 0 );
 					SendDlgItemMessage( dialog, IDC_DEVICE, CB_RESETCONTENT, 0, 0 );
@@ -207,16 +207,16 @@ BOOL CALLBACK DisplaySettingsProc( HWND dialog, UINT message, WPARAM wParam, LPA
 					if ( HIWORD( wParam ) == CBN_DBLCLK ) {
 						SendMessage( dialog, WM_COMMAND, IDOK, 0 );
 					}
-					NiReadDeviceSelection( dialog );
-					FillModeList( dialog );
+					UpdateDriver( dialog );
+					EnumerateResolutions( dialog );
 					return TRUE;
 
 				case IDC_WINDOWED: {
 					bool wasFullscreen = fullscreenSelected;
 					ReadWindowedSelection( dialog );
 					if ( wasFullscreen != fullscreenSelected ) {
-						FillDeviceList( dialog );
-						FillModeList( dialog );
+						EnumerateDrivers( dialog );
+						EnumerateResolutions( dialog );
 					}
 					return TRUE;
 				}
@@ -228,13 +228,13 @@ BOOL CALLBACK DisplaySettingsProc( HWND dialog, UINT message, WPARAM wParam, LPA
 
 /*
 ================
-CopyToWideChar
+NiD3DSelect::CopyToWideChar
 
 Appends a string to a dialog template as a terminated wide string.
 ================
 */
 // FUNCTION: STBC 0x7B9DF0
-void CopyToWideChar( WCHAR **out, const char *string ) {
+void NiD3DSelect::CopyToWideChar( WCHAR **out, const char *string ) {
 	int length = lstrlen( string );
 	WCHAR *wide = *out;
 	if ( length ) {
@@ -246,13 +246,13 @@ void CopyToWideChar( WCHAR **out, const char *string ) {
 
 /*
 ================
-AddDialogControl
+NiD3DSelect::AddDialogControl
 
 Appends a visible child control to a dialog template, DWORD aligned.
 ================
 */
 // FUNCTION: STBC 0x7B9E30
-void AddDialogControl( WORD **out, DWORD style, short x, short y, short cx, short cy, WORD id,
+void NiD3DSelect::AddDialogControl( WORD **out, DWORD style, short x, short y, short cx, short cy, WORD id,
 							  const char *className, const char *title ) {
 	DLGITEMTEMPLATE *item = (DLGITEMTEMPLATE *)( ( (ULONG)*out + 3 ) & ~3 );
 	item->style = style | WS_CHILD | WS_VISIBLE;
@@ -273,13 +273,13 @@ void AddDialogControl( WORD **out, DWORD style, short x, short y, short cx, shor
 
 /*
 ================
-NiBuildDisplaySettingsTemplate
+NiD3DSelect::BuildDriverSelectTemplate
 
 The dialog, built in a heap block the caller deletes.
 ================
 */
 // FUNCTION: STBC 0x7B9EF0
-DLGTEMPLATE *NiBuildDisplaySettingsTemplate() {
+DLGTEMPLATE *NiD3DSelect::BuildDriverSelectTemplate() {
 	DLGTEMPLATE *dlgTemplate = new DLGTEMPLATE[50];
 	if ( !dlgTemplate ) {
 		return 0;
@@ -320,32 +320,32 @@ DLGTEMPLATE *NiBuildDisplaySettingsTemplate() {
 
 /*
 ================
-NiSelectDisplaySettings
+NiD3DSelect::Select
 ================
 */
 // FUNCTION: STBC 0x7BA250
-int NiSelectDisplaySettings( HWND window, bool &fullscreen, bool &deepZBuffer, Ni3DDeviceDesc *&device,
-							 NiD3DDisplayMode *&mode ) {
+NiD3DSelect::ReturnVal NiD3DSelect::Select( HWND window, bool &fullscreen, bool &deepZBuffer, Ni3DDeviceDesc *&device,
+							 Ni3DDeviceDesc::DisplayMode *&mode ) {
 	fullscreen = false;
 	HINSTANCE instance = (HINSTANCE)GetWindowLong( window, GWL_HINSTANCE );
-	DLGTEMPLATE *dlgTemplate = NiBuildDisplaySettingsTemplate();
+	DLGTEMPLATE *dlgTemplate = BuildDriverSelectTemplate();
 	if ( dlgTemplate ) {
-		int result = DialogBoxIndirectParam( instance, dlgTemplate, window, DisplaySettingsProc, 0 );
+		int result = DialogBoxIndirectParam( instance, dlgTemplate, window, Callback, 0 );
 		delete [] dlgTemplate;
 		if ( result ) {
 			device = selectedDevice;
 			fullscreen = fullscreenSelected;
 			mode = fullscreenSelected ? selectedMode : 0;
 			deepZBuffer = deepZBufferSelected;
-			return 0;
+			return RETURN_OK;
 		}
 	}
-	return DISPLAY_SETTINGS_CANCELLED;
+	return RETURN_CANCEL;
 }
 
 /*
 ================
-NiSelectRenderer
+NiD3DSelect::CreateRenderer
 
 Runs the dialog until the chosen renderer can be created. A failure puts
 the window back where it was and reports the renderer's error; the retry
@@ -353,8 +353,8 @@ loses the stencil flag (a quirk of the original).
 ================
 */
 // FUNCTION: STBC 0x7BA2E0
-// PARKED: store forwarding: retail re-reads the fullscreen flag through the reference after the inlined NiSelectDisplaySettings; this build tests the global it just reloaded
-NiD3DRender *NiSelectRenderer( HWND window, HWND renderWindow, bool stencil, bool &fullscreen ) {
+// PARKED: store forwarding: retail re-reads the fullscreen flag through the reference after the inlined Select; this build tests the global it just reloaded
+NiD3DRender *NiD3DSelect::CreateRenderer( HWND window, HWND renderWindow, bool stencil, bool &fullscreen ) {
 	RECT rect;
 	GetWindowRect( window, &rect );
 
@@ -364,9 +364,9 @@ NiD3DRender *NiSelectRenderer( HWND window, HWND renderWindow, bool stencil, boo
 	}
 	for ( ;; ) {
 		Ni3DDeviceDesc *device;
-		NiD3DDisplayMode *mode;
+		Ni3DDeviceDesc::DisplayMode *mode;
 		bool deepZBuffer;
-		if ( NiSelectDisplaySettings( window, fullscreen, deepZBuffer, device, mode ) != 0 ) {
+		if ( Select( window, fullscreen, deepZBuffer, device, mode ) != RETURN_OK ) {
 			return 0;
 		}
 

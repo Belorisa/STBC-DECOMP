@@ -36,7 +36,7 @@ public:
 // FUNCTION: STBC 0x70CFF0 ??0?$NiTStringMap@PAVTGSoundFile@@@@QAE@I@Z @game/TGSound
 // FUNCTION: STBC 0x719960 ??0?$NiTStringMap@PAUTGTimingSamples@@@@QAE@I@Z @game/TGProfilingInfo
 	// FUNCTION: STBC 0x723430 ??0?$NiTStringMap@_N@@QAE@I@Z @game/TGTraceStream
-	// FUNCTION: STBC 0x4A3820 ??0?$NiTStringMap@PAV?$SortedArray@VPlacementObject@@J@@@@QAE@I@Z @game/PlacementObject
+	// FUNCTION: STBC 0x4A3820 ??0?$NiTStringMap@PAV?$TGSortedList@VPlacementObject@@J@@@@QAE@I@Z @game/PlacementObject
 						NiTStringMap( unsigned int hashSize_ = 37 ) : NiTMap<const char *, TVAL>( hashSize_ ) {}
 	virtual				~NiTStringMap();
 
@@ -63,7 +63,7 @@ its own ClearValue, which no longer reaches this class's.
 // FUNCTION: STBC 0x42E1C0 ??_G?$NiTStringMap@PAD@@UAEPAXI@Z @game/TGAnimationManagerClass
 // FUNCTION: STBC 0x4557C0 ??1?$NiTStringMap@P6AXAAVNiStream@@AAPAVNiObject@@@Z@@UAE@XZ
 // FUNCTION: STBC 0x42DD50 ??1?$NiTStringMap@PAVCameraMode@@@@UAE@XZ @game/CameraObjectClass
-// FUNCTION: STBC 0x70AD40 ??1?$NiTStringMap@PAUTGMusicPeriod@@@@UAE@XZ @game/TGMusic
+// FUNCTION: STBC 0x70AD40 ??1?$NiTStringMap@PAUTGMusicPeriod@@@@UAE@XZ @game/TGSoundModule
 // FUNCTION: STBC 0x719A10 ??1?$NiTStringMap@PAUTGTimingSamples@@@@UAE@XZ @game/TGProfilingInfo
 // FUNCTION: STBC 0x7072C0 ??1?$NiTStringMap@PAUTGOverlayEntry@@@@UAE@XZ @game/TGOverlayManager
 // FUNCTION: STBC 0x58C780 ??1?$NiTStringMap@PAVBackdrop@@@@UAE@XZ @game/Backdrop
@@ -110,14 +110,14 @@ its own ClearValue, which no longer reaches this class's.
 // FUNCTION: STBC 0x665920 ??_G?$NiTStringMap@PAUBridgeTexture@@@@UAEPAXI@Z @game/BridgeObjectClass
 // FUNCTION: STBC 0x475490 ??1?$NiTStringMap@PAUAILogScope@@@@UAE@XZ @game/AILog
 // FUNCTION: STBC 0x475740 ??_G?$NiTStringMap@PAUAILogScope@@@@UAEPAXI@Z @game/AILog
-// FUNCTION: STBC 0x4582B0 ??1?$NiTStringMap@V?$NiPointer@VTGOverlayImage@@@@@@UAE@XZ @game/TGOverlayController
-// FUNCTION: STBC 0x4585B0 ??_G?$NiTStringMap@V?$NiPointer@VTGOverlayImage@@@@@@UAEPAXI@Z @game/TGOverlayController
+// FUNCTION: STBC 0x4582B0 ??1?$NiTStringMap@V?$NiPointer@VTGImageOverlay@@@@@@UAE@XZ @game/TGOverlayController
+// FUNCTION: STBC 0x4585B0 ??_G?$NiTStringMap@V?$NiPointer@VTGImageOverlay@@@@@@UAEPAXI@Z @game/TGOverlayController
 // FUNCTION: STBC 0x7237E0 ??_G?$NiTStringMap@_N@@UAEPAXI@Z @game/TGTraceStream
-// FUNCTION: STBC 0x4A3D10 ??_G?$NiTStringMap@PAV?$SortedArray@VPlacementObject@@J@@@@UAEPAXI@Z @game/PlacementObject
+// FUNCTION: STBC 0x4A3D10 ??_G?$NiTStringMap@PAV?$TGSortedList@VPlacementObject@@J@@@@UAEPAXI@Z @game/PlacementObject
 // FUNCTION: STBC 0x71E1C0 ??_G?$NiTStringMap@PAVTGConfigValue@@@@UAEPAXI@Z @game/TGConfigMapping
-// FUNCTION: STBC 0x70AD20 ??_G?$NiTStringMap@PAUTGMusicPeriod@@@@UAEPAXI@Z @game/TGMusic
+// FUNCTION: STBC 0x70AD20 ??_G?$NiTStringMap@PAUTGMusicPeriod@@@@UAEPAXI@Z @game/TGSoundModule
 // FUNCTION: STBC 0x7234E0 ??1?$NiTStringMap@_N@@UAE@XZ @game/TGTraceStream
-// FUNCTION: STBC 0x4A38D0 ??1?$NiTStringMap@PAV?$SortedArray@VPlacementObject@@J@@@@UAE@XZ @game/PlacementObject
+// FUNCTION: STBC 0x4A38D0 ??1?$NiTStringMap@PAV?$TGSortedList@VPlacementObject@@J@@@@UAE@XZ @game/PlacementObject
 // FUNCTION: STBC 0x70D0A0 ??1?$NiTStringMap@PAVTGSoundFile@@@@UAE@XZ @game/TGSound
 template <class TVAL> inline NiTStringMap<TVAL>::~NiTStringMap() {
 	for ( unsigned int i = 0; i < hashSize; i++ ) {
@@ -155,10 +155,10 @@ NiTStringMap::KeyToHashIndex
 // FUNCTION: STBC 0x719AB0 ?KeyToHashIndex@?$NiTStringMap@PAUTGTimingSamples@@@@MBEIPBD@Z @game/TGProfilingInfo
 // FUNCTION: STBC 0x665720 ?KeyToHashIndex@?$NiTStringMap@PAUBridgeTexture@@@@MBEIPBD@Z @game/BridgeObjectClass
 // FUNCTION: STBC 0x475530 ?KeyToHashIndex@?$NiTStringMap@PAUAILogScope@@@@MBEIPBD@Z @game/AILog
-// FUNCTION: STBC 0x458370 ?KeyToHashIndex@?$NiTStringMap@V?$NiPointer@VTGOverlayImage@@@@@@MBEIPBD@Z @game/TGOverlayController
+// FUNCTION: STBC 0x458370 ?KeyToHashIndex@?$NiTStringMap@V?$NiPointer@VTGImageOverlay@@@@@@MBEIPBD@Z @game/TGOverlayController
 // FUNCTION: STBC 0x723580 ?KeyToHashIndex@?$NiTStringMap@_N@@MBEIPBD@Z @game/TGTraceStream
-// FUNCTION: STBC 0x4A3990 ?KeyToHashIndex@?$NiTStringMap@PAV?$SortedArray@VPlacementObject@@J@@@@MBEIPBD@Z @game/PlacementObject
-// FUNCTION: STBC 0x70ABB0 ?KeyToHashIndex@?$NiTStringMap@PAUTGMusicPeriod@@@@MBEIPBD@Z @game/TGMusic
+// FUNCTION: STBC 0x4A3990 ?KeyToHashIndex@?$NiTStringMap@PAV?$TGSortedList@VPlacementObject@@J@@@@MBEIPBD@Z @game/PlacementObject
+// FUNCTION: STBC 0x70ABB0 ?KeyToHashIndex@?$NiTStringMap@PAUTGMusicPeriod@@@@MBEIPBD@Z @game/TGSoundModule
 // FUNCTION: STBC 0x70D140 ?KeyToHashIndex@?$NiTStringMap@PAVTGSoundFile@@@@MBEIPBD@Z @game/TGSound
 template <class TVAL> inline unsigned int NiTStringMap<TVAL>::KeyToHashIndex( const char *key ) const {
 	unsigned int hash = 0;
@@ -193,10 +193,10 @@ NiTStringMap::IsKeysEqual
 // FUNCTION: STBC 0x719AE0 ?IsKeysEqual@?$NiTStringMap@PAUTGTimingSamples@@@@MBE_NPBD0@Z @game/TGProfilingInfo
 // FUNCTION: STBC 0x665750 ?IsKeysEqual@?$NiTStringMap@PAUBridgeTexture@@@@MBE_NPBD0@Z @game/BridgeObjectClass
 // FUNCTION: STBC 0x475560 ?IsKeysEqual@?$NiTStringMap@PAUAILogScope@@@@MBE_NPBD0@Z @game/AILog
-// FUNCTION: STBC 0x4583A0 ?IsKeysEqual@?$NiTStringMap@V?$NiPointer@VTGOverlayImage@@@@@@MBE_NPBD0@Z @game/TGOverlayController
+// FUNCTION: STBC 0x4583A0 ?IsKeysEqual@?$NiTStringMap@V?$NiPointer@VTGImageOverlay@@@@@@MBE_NPBD0@Z @game/TGOverlayController
 // FUNCTION: STBC 0x7235B0 ?IsKeysEqual@?$NiTStringMap@_N@@MBE_NPBD0@Z @game/TGTraceStream
-// FUNCTION: STBC 0x4A39C0 ?IsKeysEqual@?$NiTStringMap@PAV?$SortedArray@VPlacementObject@@J@@@@MBE_NPBD0@Z @game/PlacementObject
-// FUNCTION: STBC 0x70ABE0 ?IsKeysEqual@?$NiTStringMap@PAUTGMusicPeriod@@@@MBE_NPBD0@Z @game/TGMusic
+// FUNCTION: STBC 0x4A39C0 ?IsKeysEqual@?$NiTStringMap@PAV?$TGSortedList@VPlacementObject@@J@@@@MBE_NPBD0@Z @game/PlacementObject
+// FUNCTION: STBC 0x70ABE0 ?IsKeysEqual@?$NiTStringMap@PAUTGMusicPeriod@@@@MBE_NPBD0@Z @game/TGSoundModule
 // FUNCTION: STBC 0x70D170 ?IsKeysEqual@?$NiTStringMap@PAVTGSoundFile@@@@MBE_NPBD0@Z @game/TGSound
 template <class TVAL> inline bool NiTStringMap<TVAL>::IsKeysEqual( const char *key1, const char *key2 ) const {
 	return strcmp( key1, key2 ) == 0;
@@ -229,10 +229,10 @@ Stores a copy of the key.
 // FUNCTION: STBC 0x719B40 ?SetValue@?$NiTStringMap@PAUTGTimingSamples@@@@MAEXPAV?$NiTMapItem@PBDPAUTGTimingSamples@@@@PBDPAUTGTimingSamples@@@Z @game/TGProfilingInfo
 // FUNCTION: STBC 0x6657B0 ?SetValue@?$NiTStringMap@PAUBridgeTexture@@@@MAEXPAV?$NiTMapItem@PBDPAUBridgeTexture@@@@PBDPAUBridgeTexture@@@Z @game/BridgeObjectClass
 // FUNCTION: STBC 0x4755C0 ?SetValue@?$NiTStringMap@PAUAILogScope@@@@MAEXPAV?$NiTMapItem@PBDPAUAILogScope@@@@PBDPAUAILogScope@@@Z @game/AILog
-// FUNCTION: STBC 0x458400 ?SetValue@?$NiTStringMap@V?$NiPointer@VTGOverlayImage@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VTGOverlayImage@@@@@@PBDV?$NiPointer@VTGOverlayImage@@@@@Z @game/TGOverlayController
+// FUNCTION: STBC 0x458400 ?SetValue@?$NiTStringMap@V?$NiPointer@VTGImageOverlay@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VTGImageOverlay@@@@@@PBDV?$NiPointer@VTGImageOverlay@@@@@Z @game/TGOverlayController
 // FUNCTION: STBC 0x723610 ?SetValue@?$NiTStringMap@_N@@MAEXPAV?$NiTMapItem@PBD_N@@PBD_N@Z @game/TGTraceStream
-// FUNCTION: STBC 0x4A3A20 ?SetValue@?$NiTStringMap@PAV?$SortedArray@VPlacementObject@@J@@@@MAEXPAV?$NiTMapItem@PBDPAV?$SortedArray@VPlacementObject@@J@@@@PBDPAV?$SortedArray@VPlacementObject@@J@@@Z @game/PlacementObject
-// FUNCTION: STBC 0x70AC40 ?SetValue@?$NiTStringMap@PAUTGMusicPeriod@@@@MAEXPAV?$NiTMapItem@PBDPAUTGMusicPeriod@@@@PBDPAUTGMusicPeriod@@@Z @game/TGMusic
+// FUNCTION: STBC 0x4A3A20 ?SetValue@?$NiTStringMap@PAV?$TGSortedList@VPlacementObject@@J@@@@MAEXPAV?$NiTMapItem@PBDPAV?$TGSortedList@VPlacementObject@@J@@@@PBDPAV?$TGSortedList@VPlacementObject@@J@@@Z @game/PlacementObject
+// FUNCTION: STBC 0x70AC40 ?SetValue@?$NiTStringMap@PAUTGMusicPeriod@@@@MAEXPAV?$NiTMapItem@PBDPAUTGMusicPeriod@@@@PBDPAUTGMusicPeriod@@@Z @game/TGSoundModule
 // FUNCTION: STBC 0x70D1D0 ?SetValue@?$NiTStringMap@PAVTGSoundFile@@@@MAEXPAV?$NiTMapItem@PBDPAVTGSoundFile@@@@PBDPAVTGSoundFile@@@Z @game/TGSound
 template <class TVAL> inline void NiTStringMap<TVAL>::SetValue( NiTMapItem<const char *, TVAL> *item, const char *key, TVAL val ) {
 	item->key = new char[strlen( key ) + 1];
@@ -267,11 +267,11 @@ Deletes the key copy.
 // FUNCTION: STBC 0x719B90 ?ClearValue@?$NiTStringMap@PAUTGTimingSamples@@@@MAEXPAV?$NiTMapItem@PBDPAUTGTimingSamples@@@@@Z @game/TGProfilingInfo
 // FUNCTION: STBC 0x665800 ?ClearValue@?$NiTStringMap@PAUBridgeTexture@@@@MAEXPAV?$NiTMapItem@PBDPAUBridgeTexture@@@@@Z @game/BridgeObjectClass
 // FUNCTION: STBC 0x475610 ?ClearValue@?$NiTStringMap@PAUAILogScope@@@@MAEXPAV?$NiTMapItem@PBDPAUAILogScope@@@@@Z @game/AILog
-// FUNCTION: STBC 0x4584D0 ?ClearValue@?$NiTStringMap@V?$NiPointer@VTGOverlayImage@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VTGOverlayImage@@@@@@@Z @game/TGOverlayController
+// FUNCTION: STBC 0x4584D0 ?ClearValue@?$NiTStringMap@V?$NiPointer@VTGImageOverlay@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VTGImageOverlay@@@@@@@Z @game/TGOverlayController
 // FUNCTION: STBC 0x723660 ?ClearValue@?$NiTStringMap@_N@@MAEXPAV?$NiTMapItem@PBD_N@@@Z @game/TGTraceStream
-// FUNCTION: STBC 0x4A3A70 ?ClearValue@?$NiTStringMap@PAV?$SortedArray@VPlacementObject@@J@@@@MAEXPAV?$NiTMapItem@PBDPAV?$SortedArray@VPlacementObject@@J@@@@@Z @game/PlacementObject
+// FUNCTION: STBC 0x4A3A70 ?ClearValue@?$NiTStringMap@PAV?$TGSortedList@VPlacementObject@@J@@@@MAEXPAV?$NiTMapItem@PBDPAV?$TGSortedList@VPlacementObject@@J@@@@@Z @game/PlacementObject
 // FUNCTION: STBC 0x71DF40 ?ClearValue@?$NiTStringMap@PAVTGConfigValue@@@@MAEXPAV?$NiTMapItem@PBDPAVTGConfigValue@@@@@Z @game/TGConfigMapping
-// FUNCTION: STBC 0x70AC90 ?ClearValue@?$NiTStringMap@PAUTGMusicPeriod@@@@MAEXPAV?$NiTMapItem@PBDPAUTGMusicPeriod@@@@@Z @game/TGMusic
+// FUNCTION: STBC 0x70AC90 ?ClearValue@?$NiTStringMap@PAUTGMusicPeriod@@@@MAEXPAV?$NiTMapItem@PBDPAUTGMusicPeriod@@@@@Z @game/TGSoundModule
 template <class TVAL> inline void NiTStringMap<TVAL>::ClearValue( NiTMapItem<const char *, TVAL> *item ) {
 	delete [] (char *)item->key;
 }

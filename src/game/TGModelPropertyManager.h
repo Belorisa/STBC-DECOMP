@@ -48,8 +48,8 @@ class TGModelPropertyManager {
 public:
 					TGModelPropertyManager( void );
 
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 
 	bool	IsLocalTemplate( TGModelProperty *property );
 	bool	IsGlobalTemplate( TGModelProperty *property );

@@ -32,23 +32,23 @@
 #include "NiStream.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiParticleBombLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a vtable
-of its own (0x898404). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x79F7F0 ??_GNiParticleBombLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x79F810 ??1NiParticleBombLoadRecord@@UAE@XZ
-class NiParticleBombLoadRecord : public NiObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x79FB50 ??_GNiParticleBomb@@UAEPAXI@Z
 // FUNCTION: STBC 0x79FB70 ??1NiParticleBomb@@UAE@XZ
 class NiParticleBomb : public NiForce {
 public:
+	/*
+	================
+	NiParticleBomb::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a vtable
+	of its own (0x898404). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x79F7F0 ??_GLinkRecord@NiParticleBomb@@UAEPAXI@Z
+	// FUNCTION: STBC 0x79F810 ??1LinkRecord@NiParticleBomb@@UAE@XZ
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	enum DecayType {
 		NONE,
 		LINEAR,
@@ -81,8 +81,8 @@ public:
 							NiParticleBomb();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

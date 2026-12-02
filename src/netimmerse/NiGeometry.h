@@ -29,33 +29,36 @@
 #define __NIGEOMETRY_H__
 
 #include "NiAVObject.h"
+#include "NiDynamicEffectState.h"
 #include "NiGeometryData.h"
 #include "NiStreamMacros.h"
-
-/*
-================
-NiGeometryLoadRecord
-
-The link ID of the model data, read by LoadBinary and resolved by
-LinkObject. The class name is invented.
-================
-*/
-class NiGeometryLoadRecord : public NiAVObjectLoadRecord {
-public:
-							NiGeometryLoadRecord() { modelDataLinkID = 0; }
-
-	unsigned int			modelDataLinkID;
-};
 
 // FUNCTION: STBC 0x007EEAB0 ??_GNiGeometry@@UAEPAXI@Z
 class NiGeometry : public NiAVObject {
 public:
+	/*
+	================
+	NiGeometry::LinkRecord
+
+	The link ID of the model data, read by LoadBinary and resolved by
+	LinkObject. The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	class LinkRecord : public NiAVObject::LinkRecord {
+	public:
+								LinkRecord() { modelDataLinkID = 0; }
+
+		unsigned int			modelDataLinkID;
+	};
+
 	// FUNCTION: STBC 0x007EEAA0 ?GetRTTI@NiGeometry@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
 	virtual NiObject *		CreateClone();
+protected:
 	virtual void			ProcessClone( NiObject *clone );
+public:
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -78,12 +81,14 @@ public:
 	virtual void			UpdateEffectsDownward( NiDynamicEffectState *parentState );
 	virtual NiPointer<NiPropertyState>	GetPropertyState();
 	virtual NiPointer<NiDynamicEffectState>	GetEffectState();
+protected:
 	// TODO identity: slot 35 takes the object whose 0x188 holds the
 	// renderer (a camera?); this override hands the renderer the property
 	// and effect states
-	virtual void			VirtualSlot35( NiCamera *camera );
+	virtual void			OnPreDisplay( NiCamera *camera );
 	virtual void			UpdateWorldData();
 	virtual void			UpdateWorldBound();
+public:
 
 	// the model data's arrays, virtual (DamageTool.exe's symbols name them
 	// GetPacked*)
@@ -99,10 +104,10 @@ public:
 	// the model data: a new one of another vertex count rebuilds the world
 	// copies
 	virtual void			SetModelData( NiGeometryData *data );
-	virtual NiGeometryData *	GetModelData() const;
+	virtual NiGeometryData *	GetPackedModelData() const;
 	// the model data member as a pointer, called directly (name invented;
 	// AnimOnly.exe 0x498040, from NiMorphController::Update and
-	// NiMorpherController::VirtualSlot15)
+	// NiMorpherController::OnPreDisplay)
 	NiGeometryData *		GetModelDataPointer() const { return modelData; }
 	// the model data's bound (Gamebryo lineage names; AnimOnly.exe 0x452290)
 	void					SetModelBound( const NiBound &bound );
@@ -124,27 +129,21 @@ public:
 	NiPoint3 *				GetWorldVertices() const { return worldVertices; }
 	NiPoint3 *				GetWorldNormals() const { return worldNormals; }		// ModelMerge_Merge (0x46DF8D) reads it beside the vertices
 
+protected:
 							NiGeometry( NiGeometryData *data );
 							NiGeometry();
+public:
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
-	// what the Display functions have drawn (names invented from their use)
-	static unsigned int		shapesDrawn;
-	static unsigned int		trianglesDrawn;
-	static unsigned int		verticesDrawn;
-	// Clears the counts, and reads them (invented names; UtopiaModule's
-	// frame calls them around the rendered set's draw).
-	static void				ResetDrawCounts();
-	static void				GetDrawCounts( unsigned int *shapes, unsigned int *triangles, unsigned int *vertices );
 
 protected:
 	// TODO identity: BaseObjectClass::MarkGeometryChanged (0x431910) reads
-	// the model data member directly, not through the virtual GetModelData
+	// the model data member directly, not through the virtual GetPackedModelData
 	friend class BaseObjectClass;
 	// TODO identity: so does NiTriShapeSkinController (0x80CB00, 0x80CBC0,
 	// 0x80CC60)

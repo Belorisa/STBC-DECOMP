@@ -29,7 +29,7 @@ The property as a BlinkingLightProperty; NULL when it is none.
 */
 // FUNCTION: STBC 0x0067b510 ?Cast@BlinkingLightProperty@@SAPAV1@PAVTGModelProperty@@@Z
 BlinkingLightProperty *BlinkingLightProperty::Cast( TGModelProperty *property ) {
-	if ( property != NULL && property->IsTypeOf( BLINKINGLIGHTPROPERTY_TYPE ) ) {
+	if ( property != NULL && property->IsTypeOf( CT_BLINKING_LIGHT_PROPERTY ) ) {
 		return (BlinkingLightProperty *)property;
 	}
 	return NULL;
@@ -73,13 +73,13 @@ name without its spaces, then the lines of WriteInit.
 */
 // FUNCTION: STBC 0x0067b6e0
 void BlinkingLightProperty::WriteScript( TGStream *stream ) {
-	char *propertyName = name.Unknown6F56F0();
+	char *propertyName = name.GetCString();
 	TGString variable( propertyName );
 	int space;
 	while ( ( space = variable.FindC( " " ) ) != -1 ) {
-		variable.Unknown6F55C0( space, 1 );
+		variable.Remove( space, 1 );
 	}
-	char *variableName = variable.Unknown6F56F0();
+	char *variableName = variable.GetCString();
 
 	stream->WriteCLine( variableName );
 	stream->WriteCLine( " = App.BlinkingLightProperty_Create(" );
@@ -171,12 +171,12 @@ void BlinkingLightProperty::SetTextureName( char *name ) {
 
 /*
 ================
-BlinkingLightProperty::WriteToStream
+BlinkingLightProperty::Serialize
 ================
 */
 // FUNCTION: STBC 0x0067ba60
-bool BlinkingLightProperty::WriteToStream( TGStream *stream ) {
-	if ( !EffectEmitterProperty::WriteToStream( stream ) ) {
+bool BlinkingLightProperty::Serialize( TGStream *stream ) {
+	if ( !EffectEmitterProperty::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteFloat( color.GetR() );
@@ -186,24 +186,24 @@ bool BlinkingLightProperty::WriteToStream( TGStream *stream ) {
 	stream->WriteFloat( radius );
 	stream->WriteFloat( period );
 	stream->WriteFloat( duration );
-	stream->VirtualSlot11( textureName );
+	stream->WriteAllocatedString( textureName );
 	return true;
 }
 
 /*
 ================
-BlinkingLightProperty::ReadFromStream
+BlinkingLightProperty::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x0067baf0
-bool BlinkingLightProperty::ReadFromStream( TGStream *stream ) {
-	if ( !EffectEmitterProperty::ReadFromStream( stream ) ) {
+bool BlinkingLightProperty::UnSerialize( TGStream *stream ) {
+	if ( !EffectEmitterProperty::UnSerialize( stream ) ) {
 		return false;
 	}
 	color.SetRGBA( stream->ReadFloat(), stream->ReadFloat(), stream->ReadFloat(), stream->ReadFloat() );
 	radius = stream->ReadFloat();
 	period = stream->ReadFloat();
 	duration = stream->ReadFloat();
-	textureName = stream->VirtualSlot10( -1 );
+	textureName = stream->ReadAllocatedString( -1 );
 	return true;
 }

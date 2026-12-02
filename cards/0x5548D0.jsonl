@@ -3,3 +3,5 @@
 {"date": "2026-11-16", "kind": "group", "lane": "levers-rework", "by": "opus", "group": "schedule-only", "how": "framemap: frame and callee-saved registers agree; not a declaration-order wall"}
 {"date": "2026-11-17", "kind": "try", "lane": "schedule-verdicts", "by": "opus", "from": 94.4, "to": 94.4, "how": "ctxscan: invariant, 1 state (other) over k=0-63: the wall is the function's own source", "wall": "register"}
 {"date": "2026-11-17", "kind": "try", "lane": "sched-a", "by": "sonnet", "from": 94.4, "to": 94.4, "how": "sched triage: (c) not-schedule, the instruction stream differs before the order does: first ours \"mov edx, dword ptr [ecx + 0x14]\" retail \"push eax\"", "wall": "register"}
+{"date": "2026-11-24", "kind": "try", "lane": "type-census", "by": "opus", "from": 94.4, "to": 100.0, "how": "colour-depth state as if ( GetColorDepth() == 16 ) state = 0; else state = 1; (the windowed arm's form): the setne lands before the toggle's NULL test as retail: 94.4 -> 100 (widened 2026-11-24 ruling)", "group": "h6-types"}
+{"date": "2026-11-24", "kind": "score", "lane": "type-census", "commit": "f3208f05ea", "from": 94.4, "to": 100.0, "status": "MATCH"}

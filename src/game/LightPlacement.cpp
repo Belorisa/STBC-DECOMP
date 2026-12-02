@@ -39,10 +39,10 @@
 // FUNCTION: STBC 0x0049a8a0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0049a8b0 _$E66
-// FUNCTION: STBC 0x0049a8c0 _$E65
-// FUNCTION: STBC 0x0049a8d0 _$E256
-// FUNCTION: STBC 0x0049a8e0 _$E255
+// FUNCTION: STBC 0x0049a8b0 _$E73
+// FUNCTION: STBC 0x0049a8c0 _$E72
+// FUNCTION: STBC 0x0049a8d0 _$E168
+// FUNCTION: STBC 0x0049a8e0 _$E167
 // FUNCTION: STBC 0x0049a8f0 _$E77
 // FUNCTION: STBC 0x0049a900 _$E76
 // FUNCTION: STBC 0x0049a910 _$E81
@@ -51,44 +51,44 @@
 // FUNCTION: STBC 0x0049a940 _$E84
 // FUNCTION: STBC 0x0049a950 _$E89
 // FUNCTION: STBC 0x0049a960 _$E88
-// FUNCTION: STBC 0x0049a970 _$E206
-// FUNCTION: STBC 0x0049a980 _$E205
-// FUNCTION: STBC 0x0049a990 _$E148
-// FUNCTION: STBC 0x0049a9a0 _$E147
-// FUNCTION: STBC 0x0049a9b0 _$E161
-// FUNCTION: STBC 0x0049a9c0 _$E160
-// FUNCTION: STBC 0x0049a9d0 _$E211
-// FUNCTION: STBC 0x0049a9e0 _$E210
+// FUNCTION: STBC 0x0049a970 _$E104
+// FUNCTION: STBC 0x0049a980 _$E103
+// FUNCTION: STBC 0x0049a990 _$E175
+// FUNCTION: STBC 0x0049a9a0 _$E174
+// FUNCTION: STBC 0x0049a9b0 _$E188
+// FUNCTION: STBC 0x0049a9c0 _$E187
+// FUNCTION: STBC 0x0049a9d0 _$E109
+// FUNCTION: STBC 0x0049a9e0 _$E108
 // FUNCTION: STBC 0x0049a9f0 _$E261
 // FUNCTION: STBC 0x0049aa00 _$E260
-// FUNCTION: STBC 0x0049aa10 _$E215
-// FUNCTION: STBC 0x0049aa20 _$E214
+// FUNCTION: STBC 0x0049aa10 _$E113
+// FUNCTION: STBC 0x0049aa20 _$E112
 // FUNCTION: STBC 0x0049aa30 _$E265
 // FUNCTION: STBC 0x0049aa40 _$E264
 // FUNCTION: STBC 0x0049aa50 _$E272
 // FUNCTION: STBC 0x0049aa60 _$E271
-// FUNCTION: STBC 0x0049aa70 _$E294
-// FUNCTION: STBC 0x0049aa80 _$E293
-// FUNCTION: STBC 0x0049aa90 _$E298
-// FUNCTION: STBC 0x0049aaa0 _$E297
-// FUNCTION: STBC 0x0049aab0 _$E106
-// FUNCTION: STBC 0x0049aac0 _$E105
+// FUNCTION: STBC 0x0049aa70 _$E291
+// FUNCTION: STBC 0x0049aa80 _$E290
+// FUNCTION: STBC 0x0049aa90 _$E295
+// FUNCTION: STBC 0x0049aaa0 _$E294
+// FUNCTION: STBC 0x0049aab0 _$E193
+// FUNCTION: STBC 0x0049aac0 _$E192
 // FUNCTION: STBC 0x0049aad0 _$E280
 // FUNCTION: STBC 0x0049aae0 _$E279
-// FUNCTION: STBC 0x0049aaf0 _$E287
-// FUNCTION: STBC 0x0049ab00 _$E286
-// FUNCTION: STBC 0x0049ab10 _$E302
-// FUNCTION: STBC 0x0049ab20 _$E301
+// FUNCTION: STBC 0x0049aaf0 _$E284
+// FUNCTION: STBC 0x0049ab00 _$E283
+// FUNCTION: STBC 0x0049ab10 _$E299
+// FUNCTION: STBC 0x0049ab20 _$E298
 // FUNCTION: STBC 0x0049ab30 _$E306
 // FUNCTION: STBC 0x0049ab40 _$E305
 // FUNCTION: STBC 0x0049ab50 _$E342
 // FUNCTION: STBC 0x0049ab60 _$E341
 // FUNCTION: STBC 0x0049ab70 _$E348
 // FUNCTION: STBC 0x0049ab80 _$E347
-// FUNCTION: STBC 0x0049ab90 _$E236
-// FUNCTION: STBC 0x0049aba0 _$E235
-// FUNCTION: STBC 0x0049abb0 _$E240
-// FUNCTION: STBC 0x0049abc0 _$E239
+// FUNCTION: STBC 0x0049ab90 _$E148
+// FUNCTION: STBC 0x0049aba0 _$E147
+// FUNCTION: STBC 0x0049abb0 _$E152
+// FUNCTION: STBC 0x0049abc0 _$E151
 // FUNCTION: STBC 0x0049abd0 _$E310
 // FUNCTION: STBC 0x0049abe0 _$E309
 // FUNCTION: STBC 0x0049abf0 _$E314
@@ -105,12 +105,12 @@
 // FUNCTION: STBC 0x0049aca0 _$E333
 // FUNCTION: STBC 0x0049acb0 _$E338
 // FUNCTION: STBC 0x0049acc0 _$E337
-// FUNCTION: STBC 0x0049acd0 _$E111
-// FUNCTION: STBC 0x0049ace0 _$E110
-// FUNCTION: STBC 0x0049acf0 _$E244
-// FUNCTION: STBC 0x0049ad00 _$E243
-// FUNCTION: STBC 0x0049ad10 _$E116
-// FUNCTION: STBC 0x0049ad20 _$E115
+// FUNCTION: STBC 0x0049acd0 _$E198
+// FUNCTION: STBC 0x0049ace0 _$E197
+// FUNCTION: STBC 0x0049acf0 _$E156
+// FUNCTION: STBC 0x0049ad00 _$E155
+// FUNCTION: STBC 0x0049ad10 _$E203
+// FUNCTION: STBC 0x0049ad20 _$E202
 // FUNCTION: STBC 0x0049ad30 _$E352
 // FUNCTION: STBC 0x0049ad40 _$E351
 // FUNCTION: STBC 0x0049ad50 _$E356
@@ -119,42 +119,42 @@
 // FUNCTION: STBC 0x0049ad80 _$E359
 // FUNCTION: STBC 0x0049ad90 _$E364
 // FUNCTION: STBC 0x0049ada0 _$E363
-// FUNCTION: STBC 0x0049adb0 _$E125
-// FUNCTION: STBC 0x0049adc0 _$E124
+// FUNCTION: STBC 0x0049adb0 _$E136
+// FUNCTION: STBC 0x0049adc0 _$E135
 // FUNCTION: STBC 0x0049add0 _$E368
 // FUNCTION: STBC 0x0049ade0 _$E367
 // FUNCTION: STBC 0x0049adf0 _$E372
 // FUNCTION: STBC 0x0049ae00 _$E371
 // FUNCTION: STBC 0x0049ae10 _$E376
 // FUNCTION: STBC 0x0049ae20 _$E375
-// FUNCTION: STBC 0x0049ae30 _$E131
-// FUNCTION: STBC 0x0049ae40 _$E130
-// FUNCTION: STBC 0x0049ae50 _$E136
-// FUNCTION: STBC 0x0049ae60 _$E135
-// FUNCTION: STBC 0x0049aea0 _$E166
-// FUNCTION: STBC 0x0049aeb0 _$E165
-// FUNCTION: STBC 0x0049aec0 _$E248
-// FUNCTION: STBC 0x0049aed0 _$E247
-// FUNCTION: STBC 0x0049aee0 _$E171
-// FUNCTION: STBC 0x0049aef0 _$E170
+// FUNCTION: STBC 0x0049ae30 _$E209
+// FUNCTION: STBC 0x0049ae40 _$E208
+// FUNCTION: STBC 0x0049ae50 _$E214
+// FUNCTION: STBC 0x0049ae60 _$E213
+// FUNCTION: STBC 0x0049aea0 _$E224
+// FUNCTION: STBC 0x0049aeb0 _$E223
+// FUNCTION: STBC 0x0049aec0 _$E160
+// FUNCTION: STBC 0x0049aed0 _$E159
+// FUNCTION: STBC 0x0049aee0 _$E229
+// FUNCTION: STBC 0x0049aef0 _$E228
 // FUNCTION: STBC 0x0049af00 _$E380
 // FUNCTION: STBC 0x0049af10 _$E379
 // FUNCTION: STBC 0x0049af20 _$E384
 // FUNCTION: STBC 0x0049af30 _$E383
-// FUNCTION: STBC 0x0049af40 _$E176
-// FUNCTION: STBC 0x0049af50 _$E175
-// FUNCTION: STBC 0x0049af60 _$E252
-// FUNCTION: STBC 0x0049af70 _$E251
-// FUNCTION: STBC 0x0049af80 _$E141
-// FUNCTION: STBC 0x0049af90 _$E140
+// FUNCTION: STBC 0x0049af40 _$E234
+// FUNCTION: STBC 0x0049af50 _$E233
+// FUNCTION: STBC 0x0049af60 _$E164
+// FUNCTION: STBC 0x0049af70 _$E163
+// FUNCTION: STBC 0x0049af80 _$E219
+// FUNCTION: STBC 0x0049af90 _$E218
 // FUNCTION: STBC 0x0049afa0 _$E388
 // FUNCTION: STBC 0x0049afb0 _$E387
 // FUNCTION: STBC 0x0049afc0 _$E392
 // FUNCTION: STBC 0x0049afd0 _$E391
-// FUNCTION: STBC 0x0049afe0 _$E181
-// FUNCTION: STBC 0x0049aff0 _$E180
-// FUNCTION: STBC 0x0049b000 _$E186
-// FUNCTION: STBC 0x0049b010 _$E185
+// FUNCTION: STBC 0x0049afe0 _$E239
+// FUNCTION: STBC 0x0049aff0 _$E238
+// FUNCTION: STBC 0x0049b000 _$E244
+// FUNCTION: STBC 0x0049b010 _$E243
 // FUNCTION: STBC 0x0049b020 _$E396
 // FUNCTION: STBC 0x0049b030 _$E395
 // FUNCTION: STBC 0x0049b040 _$E400
@@ -171,14 +171,14 @@
 // FUNCTION: STBC 0x0049b0f0 _$E419
 // FUNCTION: STBC 0x0049b100 _$E424
 // FUNCTION: STBC 0x0049b110 _$E423
-// FUNCTION: STBC 0x0049b120 _$E191
-// FUNCTION: STBC 0x0049b130 _$E190
+// FUNCTION: STBC 0x0049b120 _$E249
+// FUNCTION: STBC 0x0049b130 _$E248
 // FUNCTION: STBC 0x0049b140 _$E428
 // FUNCTION: STBC 0x0049b150 _$E427
-// FUNCTION: STBC 0x0049b160 _$E196
-// FUNCTION: STBC 0x0049b170 _$E195
-// FUNCTION: STBC 0x0049b180 _$E201
-// FUNCTION: STBC 0x0049b190 _$E200
+// FUNCTION: STBC 0x0049b160 _$E127
+// FUNCTION: STBC 0x0049b170 _$E126
+// FUNCTION: STBC 0x0049b180 _$E254
+// FUNCTION: STBC 0x0049b190 _$E253
 // FUNCTION: STBC 0x0049b1a0 _$E432
 // FUNCTION: STBC 0x0049b1b0 _$E431
 // FUNCTION: STBC 0x0049b1c0 _$E437
@@ -203,7 +203,7 @@ The object as a LightPlacement; NULL when it is none.
 */
 // FUNCTION: STBC 0x0049a150
 LightPlacement *LightPlacement::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( LIGHTPLACEMENT_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_LIGHT_PLACEMENT ) ) {
 		return (LightPlacement *)object;
 	}
 	return NULL;
@@ -401,13 +401,13 @@ LightObjectClass *LightPlacement::GetLight( void ) {
 
 /*
 ================
-LightPlacement::VirtualSlot68
+LightPlacement::WriteScriptCreate
 
 Writes the line of the saved script that creates the placement.
 ================
 */
 // FUNCTION: STBC 0x0049a660
-bool LightPlacement::VirtualSlot68( FILE *file, char *setName ) {
+bool LightPlacement::WriteScriptCreate( FILE *file, char *setName ) {
 	fprintf( file, "\t# Light position \"%s\"\n", GetName() );
 	if ( modelName != NULL ) {
 		fprintf( file, "\tkThis = App.LightPlacement_Create(\"%s\", sSetName, \"%s\")\n", GetName(), modelName );
@@ -419,7 +419,7 @@ bool LightPlacement::VirtualSlot68( FILE *file, char *setName ) {
 
 /*
 ================
-LightPlacement::VirtualSlot69
+LightPlacement::WriteScriptProperties
 
 Writes PlacementObject's lines, then the line that configures the light.
 PlacementObject's result is not checked.
@@ -427,8 +427,8 @@ PlacementObject's result is not checked.
 */
 // FUNCTION: STBC 0x0049a6c0
 // PARKED: x87 order: retail loads the three colour floats and the dimmer before converting any of them for fprintf; this build loads and converts each argument right to left (a copied NiColor local scored lower)
-bool LightPlacement::VirtualSlot69( FILE *file ) {
-	PlacementObject::VirtualSlot69( file );
+bool LightPlacement::WriteScriptProperties( FILE *file ) {
+	PlacementObject::WriteScriptProperties( file );
 	LightObjectClass *light = GetLight();
 	if ( light != NULL ) {
 		NiLight *niLight = light->GetNiLight();
@@ -450,12 +450,12 @@ bool LightPlacement::VirtualSlot69( FILE *file ) {
 
 /*
 ================
-LightPlacement::WriteToStream
+LightPlacement::Serialize
 ================
 */
 // FUNCTION: STBC 0x0049a7d0
-bool LightPlacement::WriteToStream( TGStream *stream ) {
-	if ( !PlacementObject::WriteToStream( stream ) ) {
+bool LightPlacement::Serialize( TGStream *stream ) {
+	if ( !PlacementObject::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( lightID );
@@ -464,12 +464,12 @@ bool LightPlacement::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-LightPlacement::ReadFromStream
+LightPlacement::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x0049a800
-bool LightPlacement::ReadFromStream( TGStream *stream ) {
-	if ( !PlacementObject::ReadFromStream( stream ) ) {
+bool LightPlacement::UnSerialize( TGStream *stream ) {
+	if ( !PlacementObject::UnSerialize( stream ) ) {
 		return false;
 	}
 	lightID = stream->ReadID();

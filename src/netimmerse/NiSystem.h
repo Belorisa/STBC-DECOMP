@@ -18,8 +18,15 @@
 // QueryPerformanceFrequency)
 float						NiGetCurrentTimeInSec();
 
-// writes a string to the standard error stream (no callers; name invented)
-void						NiUnknown86E3D0( const char *text );
+// writes a string to the standard error stream (no callers)
+void						NiWriteToStdErr( char *text );
+
+// _access on the name: 0 when the file is accessible in the mode
+int							NiAccess( const char *name, int mode );
+// brings a path to the platform's form; nothing to do on Win32
+void						NiStandardizeFilePath( char *&path );
+// the size of the named file, 0 when it cannot be found
+unsigned int				NiGetFileSize( const char *name );
 
 // writes a string to the debugger
 void						NiOutputDebugString( const char *text );

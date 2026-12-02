@@ -7,7 +7,8 @@ whether an audit is due (one every AUDIT_EVERY lane merges, user's ruling 2026-1
 
 An entry is one top-level bullet of docs/levers/*.md. It cites a function by address (0x...) or by Class::Method.
 Two kinds of entry are suspect (a report; it edits nothing):
-  - every cited function is open, and the entry has no "(open)" mark: it may claim a lever closed what is open;
+  - every cited function is open (a MATCH-PENDING one counts as open), and the entry has no "(open)" or
+    "MATCH-PENDING" mark: it may claim a lever closed what is open;
   - the entry marks something "(open)" and a cited function now matches: the mark may be out of date.
 Statuses come from build/report.json (run `decomp.py build` first). The last audit is the latest commit whose
 subject starts with "docs: lever audit"; the count is the "merge: lane/" commits after it.
@@ -28,6 +29,8 @@ AUDIT_SUBJECT = 'docs: lever audit'
 ADDR_RE = re.compile(r'0x([0-9A-Fa-f]{6,8})\b')
 NAME_RE = re.compile(r'\b([A-Z][A-Za-z0-9_]*::~?[A-Za-z_][A-Za-z0-9_]*)\b')
 OPEN_RE = re.compile(r'\(open\b')
+# naming the pending status marks an entry open, but is no stale "(open)" mark when its examples match
+PENDING_RE = re.compile(r'MATCH-PENDING')
 
 
 def split_entries(text):
@@ -55,7 +58,8 @@ def split_entries(text):
 
 
 def is_matched(f):
-    return f['status'] == 'MATCH'
+    # MATCH-PENDING (exact bytes, a [match] rule finding) is open work, not a match
+    return f['status'] == 'MATCH' and not any(r.get('tier') == 'match' for r in f.get('rules', []))
 
 
 def status_text(f):
@@ -95,7 +99,7 @@ def classify(text, cites):
         return None
     has_open = bool(OPEN_RE.search(text))
     matched = [f for f in cites if is_matched(f)]
-    if not matched and not has_open:
+    if not matched and not has_open and not PENDING_RE.search(text):
         return 'all-open-unmarked'
     if has_open and matched and len(matched) == len(cites):
         return 'open-mark-all-matched'

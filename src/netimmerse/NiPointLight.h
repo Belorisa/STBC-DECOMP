@@ -25,23 +25,23 @@
 #include "NiLight.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiPointLightLoadRecord
-
-CreateObject (0x803AD0) allocates 0x40 bytes and stores the effect's record
-layout under its own vptr; it adds nothing to it. The class name is
-invented.
-================
-*/
-// FUNCTION: STBC 0x803BF0 ??_GNiPointLightLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x803C10 ??1NiPointLightLoadRecord@@UAE@XZ
-class NiPointLightLoadRecord : public NiLightLoadRecord {
-};
-
 // FUNCTION: STBC 0x004348E0 ??_GNiPointLight@@UAEPAXI@Z @game/LightObjectClass
 class NiPointLight : public NiLight {
 public:
+	/*
+	================
+	NiPointLight::LinkRecord
+
+	CreateFromStream (0x803AD0) allocates 0x40 bytes and stores the effect's record
+	layout under its own vptr; it adds nothing to it. The class name is
+	DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x803BF0 ??_GLinkRecord@NiPointLight@@UAEPAXI@Z
+	// FUNCTION: STBC 0x803C10 ??1LinkRecord@NiPointLight@@UAE@XZ
+	class LinkRecord : public NiLight::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x004348D0 ?GetRTTI@NiPointLight@@UBEPBVNiRTTI@@XZ @game/LightObjectClass
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -58,7 +58,9 @@ public:
 
 	virtual					~NiPointLight();
 
+protected:
 	virtual void			UpdateWorldData();
+public:
 
 	// FUNCTION: STBC 0x00434920 ?GetEffectType@NiPointLight@@UBEHXZ @game/LightObjectClass
 	virtual int				GetEffectType() const { return POINT_LIGHT; }
@@ -74,8 +76,8 @@ public:
 	void					SetQuadraticAttenuation( float q ) { quadraticAttenuation = q; IncRevisionID(); }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

@@ -60,11 +60,11 @@ public:
 
 	// NiApplication
 	virtual bool			OnWindowResize( int width, int height, unsigned int sizeType, HWND window );
-	virtual bool			VirtualSlot21( unsigned int unknown1, unsigned int unknown2 );
-	virtual bool			VirtualSlot22( unsigned int unknown1, unsigned int unknown2 );
-	virtual bool			VirtualSlot24( unsigned int unknown1, unsigned int unknown2, unsigned int unknown3, unsigned int unknown4 );
-	virtual bool			VirtualSlot25( unsigned int unknown1, unsigned int unknown2, unsigned int unknown3, unsigned int unknown4 );
-	virtual bool			VirtualSlot26( unsigned int unknown1, unsigned int unknown2, unsigned int unknown3 );
+	virtual bool			OnKeyPress( unsigned int key, unsigned int modifiers );
+	virtual bool			OnKeyRelease( unsigned int key, unsigned int modifiers );
+	virtual bool			OnMousePress( unsigned int x, unsigned int y, unsigned int button, unsigned int modifiers );
+	virtual bool			OnMouseRelease( unsigned int x, unsigned int y, unsigned int button, unsigned int modifiers );
+	virtual bool			OnMouseMove( unsigned int x, unsigned int y, unsigned int modifiers );
 	virtual bool			OnDefault( NiEventRecord *event );
 	virtual void			OnIdle();
 	virtual void			MeasureTime();
@@ -77,7 +77,8 @@ public:
 	virtual void			OnPause() {}
 	// the pause has ended
 	virtual void			OnUnpause();
-	virtual bool			VirtualSlot42( int unknown1, unsigned int unknown2 );
+	// a wheel step from OnDefault's WM_MOUSEWHEEL (name invented)
+	virtual bool			OnMouseWheel( int delta, unsigned int modifiers );
 
 	// FUNCTION: STBC 0x005af400 ?GetGameTime@TGApplication@@QAEMXZ @game/ShipClass
 	float					GetGameTime( void ) { return gameTime; }

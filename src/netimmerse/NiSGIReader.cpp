@@ -1,4 +1,4 @@
-// NiSGIReader.cpp -- the SGI image reader of NiReadImageFile (unit name invented)
+// NiSGIReader.cpp -- the SGI image reader of NiImageFilter::ReadImageFile (unit name invented)
 
 #include "NiRTLib.h"
 #include "NiFile.h"
@@ -13,7 +13,7 @@
 // FUNCTION: STBC 0x008246e0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008246f0 _$E33
+// FUNCTION: STBC 0x008246f0 _$E40
 // FUNCTION: STBC 0x00824700 _$E47
 
 // the SGI image file's magic number
@@ -25,7 +25,8 @@
 #define SGI_HEADER_SIZE			512
 
 // the leading fields of the 512 byte SGI header, in the file's order
-struct NiSGIHeader {
+// (DamageTool.exe's name: ProcessNormalRow takes a _SGIHeader *)
+struct _SGIHeader {
 	unsigned short			magic;
 	unsigned char			storage;		// SGI_STORAGE_VERBATIM or SGI_STORAGE_RLE
 	unsigned char			bpc;			// bytes per channel: 1 or 2
@@ -44,7 +45,7 @@ struct NiSGIHeader {
 typedef unsigned char ( *NiSGIGetChannel )( unsigned char *&cursor );
 
 // reads one row of one channel into dest, a channel value every stride bytes
-typedef void ( *NiSGIReadRow )( unsigned char *dest, int row, int channel, NiSGIHeader *header,
+typedef void ( *NiSGIReadRow )( unsigned char *dest, int row, int channel, _SGIHeader *header,
 	unsigned long *starts, NiSGIGetChannel getChannel, unsigned char *&cursor, int stride );
 
 /*
@@ -84,23 +85,27 @@ static unsigned int GetLong( NiFile &file ) {
 
 /*
 ================
-GetByteChannel
+GetBytePixel
+
+The name is DamageTool.exe's (0x474740, a file-local function in its symbol table).
 ================
 */
 // FUNCTION: STBC 0x824500
-static unsigned char GetByteChannel( unsigned char *&cursor ) {
+static unsigned char GetBytePixel( unsigned char *&cursor ) {
 	return *cursor++;
 }
 
 /*
 ================
-GetShortChannel
+GetWordPixel
+
+The name is DamageTool.exe's (0x474750, a file-local function in its symbol table).
 
 A 16 bit value, scaled down to a byte (as 255 to 1).
 ================
 */
 // FUNCTION: STBC 0x824510
-static unsigned char GetShortChannel( unsigned char *&cursor ) {
+static unsigned char GetWordPixel( unsigned char *&cursor ) {
 	unsigned short value;
 	unsigned char *bytes = (unsigned char *)&value;
 	bytes[1] = *cursor++;
@@ -110,13 +115,15 @@ static unsigned char GetShortChannel( unsigned char *&cursor ) {
 
 /*
 ================
-ReadVerbatimRow
+ProcessNormalRow
+
+The name is DamageTool.exe's (0x474790, a file-local function in its symbol table).
 
 The values follow one another in the data.
 ================
 */
 // FUNCTION: STBC 0x824550
-static void ReadVerbatimRow( unsigned char *dest, int row, int channel, NiSGIHeader *header,
+static void ProcessNormalRow( unsigned char *dest, int row, int channel, _SGIHeader *header,
 	unsigned long *starts, NiSGIGetChannel getChannel, unsigned char *&cursor, int stride ) {
 	unsigned short width = header->xsize;
 	for ( unsigned short x = 0; x < width; x++ ) {
@@ -127,7 +134,9 @@ static void ReadVerbatimRow( unsigned char *dest, int row, int channel, NiSGIHea
 
 /*
 ================
-ReadRLERow
+ProcessRLERow
+
+The name is DamageTool.exe's (0x4747D0, a file-local function in its symbol table).
 
 The row starts where the start table says, as an offset into the file;
 the data holds the file from the end of the two tables on. A count byte
@@ -137,7 +146,7 @@ value repeated that many times. A zero byte ends the row.
 */
 // FUNCTION: STBC 0x824590
 // PARKED: register: the loop layout matches (while ( true ) with break); retail makes the stride parameter a register candidate (EBP, loaded on entry) and puts offset in EDI, where this build leaves stride in memory (no candidate in c2trace --regs) and offset in EBP; unsigned offset and function-scope declarations didn't move it
-static void ReadRLERow( unsigned char *dest, int row, int channel, NiSGIHeader *header,
+static void ProcessRLERow( unsigned char *dest, int row, int channel, _SGIHeader *header,
 	unsigned long *starts, NiSGIGetChannel getChannel, unsigned char *&cursor, int stride ) {
 	int offset = starts[header->ysize * channel + row]
 		- ( header->ysize * header->zsize * 2 * sizeof( unsigned int ) + SGI_HEADER_SIZE );
@@ -167,7 +176,7 @@ static void ReadRLERow( unsigned char *dest, int row, int channel, NiSGIHeader *
 
 /*
 ================
-NiReadSGIFile
+NiReadSGI
 
 Reads an SGI image of 1 to 4 channels, verbatim or run-length encoded,
 with 8 or 16 bits a channel (RLE only with 8). Grey images are spread to
@@ -176,13 +185,13 @@ up.
 ================
 */
 // FUNCTION: STBC 0x823F60
-bool NiReadSGIFile( NiFile &file, NiRawImageData *image ) {
+bool NiReadSGI( NiFile &file, NiRawImageData *image ) {
 	unsigned long *starts = NULL;
 	unsigned char *data = NULL;
 	bool result = false;
 	unsigned char *buffer = NULL;
 	int dataSize = 0;
-	NiSGIHeader header;
+	_SGIHeader header;
 	NiSGIReadRow readRow;
 
 	header.magic = GetShort( file );
@@ -231,16 +240,16 @@ bool NiReadSGIFile( NiFile &file, NiRawImageData *image ) {
 		for ( i = 0; i < tableSize; i++ ) {
 			dataSize += GetLong( file );
 		}
-		readRow = ReadRLERow;
+		readRow = ProcessRLERow;
 	} else {
-		readRow = ReadVerbatimRow;
+		readRow = ProcessNormalRow;
 		dataSize = header.xsize * header.ysize * header.zsize * header.bpc;
 	}
 
 	bool alpha = header.zsize > 3 || header.zsize == 2;
-	if ( image->Create( alpha ? NiRawImageData::FORMAT_RGBA : NiRawImageData::FORMAT_RGB, header.xsize, header.ysize ) ) {
+	if ( image->Reset( alpha ? NiRawImageData::FORMAT_RGBA : NiRawImageData::FORMAT_RGB, header.xsize, header.ysize ) ) {
 		int channels = header.zsize < 3 ? 1 : 3;
-		NiSGIGetChannel getChannel = header.bpc == 2 ? GetShortChannel : GetByteChannel;
+		NiSGIGetChannel getChannel = header.bpc == 2 ? GetWordPixel : GetBytePixel;
 		data = new unsigned char[dataSize];
 		if ( data ) {
 			if ( header.bpc == 1 ) {

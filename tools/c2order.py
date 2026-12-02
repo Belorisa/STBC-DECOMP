@@ -233,9 +233,32 @@ def memory_hints(reg, order):
             if pos_r[x] < pos_r[y] and pos_o[x] > pos_o[y]:
                 bx, byy = by[x], by[y]
                 mem = (bx.get("writes") and (byy.get("reads") or byy.get("writes"))) or                       (byy.get("writes") and bx.get("reads"))
-                if mem and not reaches(reg, x, y) and not reaches(reg, y, x):
+                # with the scheduler's lists recorded (c2sched), both must be on them: a variable that isn't
+                # address-taken is dependence-checked like a register and never ordered against memory
+                listed = "memory_ops" not in reg or (x in reg["memory_ops"] and y in reg["memory_ops"])
+                if mem and listed and not reaches(reg, x, y) and not reaches(reg, y, x):
                     out.append((x, y))
     return out
+
+
+def memory_reason(ops_x, ops_y):
+    """What would have to change for two accesses (lists of (read/write, description) from c2sched) to depend."""
+    descs = [d for _, d in ops_x + ops_y]
+    var = [d for d in descs if "(var kind" in d]
+    part = [d for d in descs if "(part " in d]
+    if var and len(var) < len(descs):
+        return ("a variable against an access through a pointer: they depend only when the variable's storage is in "
+                "the pointer class's points-to list, i.e. when the variable is address-taken and the pointer came "
+                "from a call made in the variable's scope (a call reaches every address-taken local whose block "
+                "encloses it, wherever in the block it is declared); a parameter's or this's class reaches no local")
+    if var:
+        return "two variables: they depend only when they share storage and their bytes overlap"
+    if part:
+        return ("accesses through a pointer whose class is refined into parts (the only pointer into its class): parts "
+                "that don't overlap are independent; a second pointer into the class (an inline setter's unsubstituted "
+                "this, `S *p = &member`, another parameter of the type) leaves it unrefined, and every access aliases")
+    return ("two accesses of different alias classes whose points-to bit sets don't intersect: they depend when they "
+            "share a class")
 
 
 def head_loads(reg, moved):
@@ -248,6 +271,32 @@ def head_loads(reg, moved):
         if any(by.get(p, {}).get("real") for p, _ in x.get("preds", [])):
             return False
     return True
+
+
+HOME = re.compile(r"\[(?:temp|param|local|var)#(\d+)\]")
+
+
+def head_load_ids(reg, moved):
+    """For head loads (head_loads true): [(node addr, variable id)] in the order given (retail's), the id read from
+    the load's source operand (`mov esi, [temp#16]`: 16), None where the text names no variable."""
+    by = {x["addr"]: x for x in reg["nodes"]}
+    out = []
+    for a in moved:
+        m = HOME.search(by[a]["text"])
+        out.append((a, int(m.group(1)) if m else None))
+    return out
+
+
+def id_inversions(pairs):
+    """[(i, j)]: positions i < j of (addr, id) pairs whose ids are not ascending, i.e. where an emitter that inserts
+    the loads in ascending id (sub_10724689, sub_1072E603) cannot give the order."""
+    out = []
+    for i in range(len(pairs)):
+        for j in range(i + 1, len(pairs)):
+            a, b = pairs[i][1], pairs[j][1]
+            if a is not None and b is not None and a > b:
+                out.append((i, j))
+    return out
 
 
 def first_miss(probe, order):
@@ -401,18 +450,20 @@ def describe_function(target, listings, verbose=False, out=print):
     order = target_order(reg, moved)
     lines, src = source_lines(target)
 
-    def show(a):
-        x = by[a]
+    def where_of(a):
         i = next((i for i, m in mapping.items() if m == (ri, a)), None)
         ln = line_at(lines, ours[i][0] - addr) if i is not None and lines else None
-        where = (" (line %d: %s)" % (ln, src[ln - 1].strip()[:60])) if ln and ln <= len(src) else ""
-        return "#%d %s%s" % (x["orig"], x["text"][:36], where)
+        return (" (line %d: %s)" % (ln, src[ln - 1].strip()[:60])) if ln and ln <= len(src) else ""
+
+    def show(a):
+        x = by[a]
+        return "#%d %s%s" % (x["orig"], x["text"][:36], where_of(a))
 
     out("  region %d of %s; the nodes retail moves, in our input order:" % (reg["region"], fname))
     for a in sorted(moved, key=lambda a: by[a]["orig"]):
         x = by[a]
-        out("    #%-3d %-40s h %3d%s prio %#x" % (x["orig"], x["text"][:40], x["height"],
-                                                  " read" if x["reads"] else "     ", x["prio"]))
+        out("    #%-3d %-40s h %3d%s prio %#x%s" % (x["orig"], x["text"][:40], x["height"],
+                                                    " read" if x["reads"] else "     ", x["prio"], where_of(a)))
     seq = {(fname_of(reg), reg["region"]): seq_override(reg, order)}
     probe_regions, probe_text, _, _ = trace(addr, seq, unit, fname)
     probe = next((p for p in probe_regions if p["region"] == reg["region"] and p["fn"] == reg["fn"]), None)
@@ -444,18 +495,31 @@ def describe_function(target, listings, verbose=False, out=print):
             out("  the nodes are loads into registers with nothing before them in the region: values the register "
                 "allocator loads at a block's head (a loop's entry, after a call), emitted in its order, not a "
                 "statement's: a register wall (`c2trace --regs`), not a statement order")
+            ids = head_load_ids(reg, moved)
+            inv = id_inversions(ids)
+            out("  the allocator inserts a block's head loads in ascending variable id (sub_10724689 on the edges into "
+                "a block, sub_1072E603 at a loop's entry; docs/c2-backend.md, \"Loads at a block's head\"); retail's "
+                "order reads ids %s" % " ".join("#%s" % (i if i is not None else "?") for _, i in ids))
+            for i, j in inv:
+                out("    retail needs %s's variable first referenced before %s's (ids follow the first reference in "
+                    "the front end's IL: statement order, then evaluation order), or one of them loaded by another "
+                    "emitter (a hoisted loop invariant is inserted before the head loads)"
+                    % (show(ids[i][0]), show(ids[j][0])))
             result["verdict"] = "input-order-head-loads"
+            result["id_inversions"] = len(inv)
         result["ties"] = [(back[a], back[b]) for a, b in ties]
         return result
     i, want, got = miss
     result["verdict"] = "not-input-order"
     hints = memory_hints(reg, order)
+    ops = reg.get("memory_ops", {})
     for x, y in hints:
-        out("  retail keeps %s ahead of %s, which have no dependence in ours: in retail they did. A store and "
-            "any later access (load or store) stay in order unless both are addressed from the same pointer "
-            "variable: in retail one of them went through another pointer (an inline member of an embedded "
-            "object, whose `this` is &member; &member itself; a parameter), or the store was an inline setter's "
-            "(`t->SetNext( 0 )`: a setter's `this` is not substituted, a getter's is), docs/c2-backend.md, \"Scheduling\"" % (show(x), show(y)))
+        out("  retail keeps %s ahead of %s, which have no dependence in ours: in retail they did. The disambiguation "
+            "(sub_10702771, docs/c2-backend.md, \"Memory dependences\") found them independent here:" % (show(x), show(y)))
+        for a in (x, y):
+            for which, desc in ops.get(a, []):
+                out("      #%d %s %s" % (by[a]["orig"], which, desc))
+        out("    %s" % memory_reason(ops.get(x, []), ops.get(y, [])))
     if hints:
         result["memory"] = len(hints)
     pick = probe["picks"][i]

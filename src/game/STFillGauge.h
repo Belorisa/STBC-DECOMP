@@ -40,7 +40,7 @@
 class TGObject;
 
 // GetObjType's value for an STFillGauge.
-#define STFILLGAUGE_TYPE		0x80F0
+#define CT_ST_FILL_GAUGE		0x80F0
 
 // The functions a gauge reads its object through (invented names): the
 // value and its maximum, and whether to draw the fill in the alternate
@@ -73,10 +73,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x005222a0 ?GetObjType@STFillGauge@@UAEHXZ
-	virtual int		GetObjType( void ) { return STFILLGAUGE_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_FILL_GAUGE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x00522310 ?GetClassName@STFillGauge@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STFillGauge"; }
@@ -170,7 +170,7 @@ STFillGauge::IsTypeOf
 */
 // FUNCTION: STBC 0x005222b0
 inline bool STFillGauge::IsTypeOf( int type ) {
-	if ( type == STFILLGAUGE_TYPE ) {
+	if ( type == CT_ST_FILL_GAUGE ) {
 		return true;
 	}
 	return TGPane::IsTypeOf( type );

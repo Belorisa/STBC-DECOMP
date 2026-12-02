@@ -50,6 +50,11 @@ public:
 	// Tells the renderer the texture coordinates changed (the revision bump TGFrame::AddPoly's
 	// retail copy inlines after GetTextureCoords; invented name).
 	void			TexturesChanged( void );
+	// The rectangle's size (invented: nothing names them; UpdateVertices copies the
+	// height through fld/fstp, the second inline level these give, and needs the width
+	// read the same way, as TGUIObject's GetWidth and GetHeight read its bounds).
+	float			GetWidth( void ) { return rect.GetWidth(); }
+	float			GetHeight( void ) { return rect.GetHeight(); }
 	void			UpdateVertices( void );				// invented name; writes the rectangle into the quad's four vertices
 
 	TGRect			rect;					// 0x00 on the screen

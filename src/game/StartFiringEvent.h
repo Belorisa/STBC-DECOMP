@@ -18,7 +18,7 @@
 class ObjectClass;
 
 // GetObjType's value for a StartFiringEvent.
-#define STARTFIRINGEVENT_TYPE	0x8128
+#define CT_START_FIRING_EVENT	0x8128
 
 // 0x3C bytes, allocated from the pools: UtopiaModule's creator 0x43F760
 // (type 0x8128) calls the loader constructor. The vtable 0x88A13C overrides
@@ -35,10 +35,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0043f7d0 ?GetObjType@StartFiringEvent@@UAEHXZ @game/UtopiaModule
-	virtual int		GetObjType( void ) { return STARTFIRINGEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_START_FIRING_EVENT; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x0043f810 ?GetClassName@StartFiringEvent@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "StartFiringEvent"; }
 	// FUNCTION: STBC 0x0043f820 ?GetSwigTypeName@StartFiringEvent@@UAEPADXZ @game/UtopiaModule
@@ -71,7 +71,7 @@ StartFiringEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x0043f7e0 ?IsTypeOf@StartFiringEvent@@UAE_NH@Z @game/UtopiaModule
 inline bool StartFiringEvent::IsTypeOf( int type ) {
-	if ( type == STARTFIRINGEVENT_TYPE ) {
+	if ( type == CT_START_FIRING_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );

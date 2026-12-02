@@ -17,8 +17,8 @@
 #include "NiPlanarCollider.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007a4d10 _$E30
-// FUNCTION: STBC 0x007a4d20 _$E29
+// FUNCTION: STBC 0x007a4d10 _$E37
+// FUNCTION: STBC 0x007a4d20 _$E36
 // FUNCTION: STBC 0x007a4d30 _$E41
 // FUNCTION: STBC 0x007a4d40 _$E40
 // FUNCTION: STBC 0x007a5190 _$E92
@@ -27,12 +27,12 @@
 // FUNCTION: STBC 0x007a51c0 _$E95
 // FUNCTION: STBC 0x007a53c0 _$E100
 // FUNCTION: STBC 0x007a53d0 _$E99
-// FUNCTION: STBC 0x007a5400 _$E217
-// FUNCTION: STBC 0x007a5410 _$E216
-// FUNCTION: STBC 0x007a5620 _$E233
-// FUNCTION: STBC 0x007a5630 _$E232
-// FUNCTION: STBC 0x007a5640 _$E237
-// FUNCTION: STBC 0x007a5650 _$E236
+// FUNCTION: STBC 0x007a5400 _$E115
+// FUNCTION: STBC 0x007a5410 _$E114
+// FUNCTION: STBC 0x007a5620 _$E131
+// FUNCTION: STBC 0x007a5630 _$E130
+// FUNCTION: STBC 0x007a5640 _$E135
+// FUNCTION: STBC 0x007a5650 _$E134
 // FUNCTION: STBC 0x007a57b0 _$E80
 // FUNCTION: STBC 0x007a57c0 _$E79
 // FUNCTION: STBC 0x007a57d0 _$E60
@@ -43,18 +43,18 @@
 // FUNCTION: STBC 0x007a58d0 _$E83
 // FUNCTION: STBC 0x007a5a40 _$E88
 // FUNCTION: STBC 0x007a5a50 _$E87
-// FUNCTION: STBC 0x007a5ad0 _$E221
-// FUNCTION: STBC 0x007a5ae0 _$E220
-// FUNCTION: STBC 0x007a5b70 _$E225
-// FUNCTION: STBC 0x007a5b80 _$E224
-// FUNCTION: STBC 0x007a5c40 _$E241
-// FUNCTION: STBC 0x007a5c50 _$E240
-// FUNCTION: STBC 0x007a5c60 _$E245
-// FUNCTION: STBC 0x007a5c70 _$E244
+// FUNCTION: STBC 0x007a5ad0 _$E119
+// FUNCTION: STBC 0x007a5ae0 _$E118
+// FUNCTION: STBC 0x007a5b70 _$E123
+// FUNCTION: STBC 0x007a5b80 _$E122
+// FUNCTION: STBC 0x007a5c40 _$E139
+// FUNCTION: STBC 0x007a5c50 _$E138
+// FUNCTION: STBC 0x007a5c60 _$E143
+// FUNCTION: STBC 0x007a5c70 _$E142
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007a57f0 _$E268
-// FUNCTION: STBC 0x007a5810 _$E267
+// FUNCTION: STBC 0x007a57f0 _$E166
+// FUNCTION: STBC 0x007a5810 _$E165
 // FUNCTION: STBC 0x007a4c80 _$E17
 // FUNCTION: STBC 0x007a4c90 _$E14
 // FUNCTION: STBC 0x007a4ca0 _$E16
@@ -64,10 +64,10 @@
 // FUNCTION: STBC 0x007a4ce0 _$E22
 // FUNCTION: STBC 0x007a4cf0 _$E21
 
-// FUNCTION: STBC 0x007a1440 _$E259
-// FUNCTION: STBC 0x007a1450 _$E255
-// FUNCTION: STBC 0x007a1470 _$E258
-// FUNCTION: STBC 0x007a1480 _$E256
+// FUNCTION: STBC 0x007a1440 _$E157
+// FUNCTION: STBC 0x007a1450 _$E153
+// FUNCTION: STBC 0x007a1470 _$E156
+// FUNCTION: STBC 0x007a1480 _$E154
 // DATA: STBC 0x9A03E0 ?rtti@NiKeyframeManager@@2VNiRTTI@@B
 const NiRTTI NiKeyframeManager::rtti( "NiKeyframeManager", &NiTimeController::rtti );
 
@@ -78,10 +78,10 @@ static bool saveFileReferences = true;
 
 /*
 ================
-NiKeyframeManager::Register
+NiKeyframeManager::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7A14A0 ?Register@NiKeyframeManager@@SAHXZ
+// FUNCTION: STBC 0x7A14A0 ?RegisterLoader@NiKeyframeManager@@SAHXZ
 NiImplementRegister( NiKeyframeManager )
 
 /*
@@ -96,17 +96,17 @@ NiKeyframeManager::Sequence::Sequence( const char *name_, unsigned int maxSize, 
 	name = new char[strlen( name_ ) + 1];
 	strcpy( name, name_ );
 	filename = 0;
-	unknown08 = 0;
-	unknown0C.SetSize( maxSize );
-	unknown0C.SetGrowBy( growBy );
+	fileNum = 0;
+	objectNames.SetSize( maxSize );
+	objectNames.SetGrowBy( growBy );
 	controllers.SetSize( maxSize );
 	controllers.SetGrowBy( growBy );
 	manager = 0;
 	offset = 0.0f;
 	state = INACTIVE;
-	unknown50 = 0;
+	partnerSequence = 0;
 	textKeys = 0;
-	unknown40 = 0;
+	textKeyReference = 0;
 }
 
 /*
@@ -122,23 +122,23 @@ NiKeyframeManager::Sequence::~Sequence() {
 	delete [] filename;
 	for ( unsigned int i = 0; i < controllers.GetSize(); i++ ) {
 		controllers.RemoveAt( i ) = 0;
-		delete [] unknown0C.RemoveAt( i );
+		delete [] objectNames.RemoveAt( i );
 	}
 }
 
 /*
 ================
-NiKeyframeManager::Sequence::SetFilename
+NiKeyframeManager::Sequence::SetSequenceFileName
 
 Keeps a standardized copy of the path of the file the sequence came from.
 ================
 */
 // FUNCTION: STBC 0x7A1A10
-void NiKeyframeManager::Sequence::SetFilename( const char *filename_ ) {
+void NiKeyframeManager::Sequence::SetSequenceFileName( const char *filename_ ) {
 	delete [] filename;
 	filename = new char[strlen( filename_ ) + 1];
 	strcpy( filename, filename_ );
-	NiFile::StandardizeFilePath( &filename );
+	NiStandardizeFilePath( filename );
 }
 
 /*
@@ -160,9 +160,9 @@ NiKeyframeManager::Sequence *NiKeyframeManager::Sequence::Load( const char *file
 
 	NiSequenceStreamHelper *helper = NiDynamicCast( NiSequenceStreamHelper, stream.GetObjectAt( index ) );
 	Sequence *sequence = new Sequence( name_, 12, 12 );
-	sequence->SetFilename( filename_ );
-	sequence->unknown08 = index;
-	sequence->unknown40 = 0;
+	sequence->SetSequenceFileName( filename_ );
+	sequence->fileNum = index;
+	sequence->textKeyReference = 0;
 
 	NiExtraData *extra = helper->GetExtraData();
 	NiTextKeyExtraData *keys = NiDynamicCast( NiTextKeyExtraData, extra );
@@ -173,7 +173,7 @@ NiKeyframeManager::Sequence *NiKeyframeManager::Sequence::Load( const char *file
 	NiTimeController *controller = helper->GetControllers();
 	while ( extra ) {
 		NiStringExtraData *nodeName = NiDynamicCast( NiStringExtraData, extra );
-		sequence->Unknown7A1EB0( nodeName->GetValue(), NiDynamicCast( NiKeyframeController, controller ) );
+		sequence->AddNameControllerPair( nodeName->GetValue(), NiDynamicCast( NiKeyframeController, controller ) );
 		extra = extra->GetNext();
 		controller = controller->GetNext();
 	}
@@ -192,24 +192,24 @@ of each of its controllers under the same node name.
 NiKeyframeManager::Sequence *NiKeyframeManager::Sequence::Copy( Sequence *source ) {
 	// AnimOnly.exe 0x48DE9E (NiKeyframeManager.cpp): through the accessors
 	Sequence *sequence = new Sequence( source->GetName(), 12, 12 );
-	sequence->SetFilename( source->GetFilename() );
-	sequence->SetUnknown08( source->GetUnknown08() );
+	sequence->SetSequenceFileName( source->GetSequenceFileName() );
+	sequence->SetSequenceFileNum( source->GetSequenceFileNum() );
 	sequence->SetTextKeys( source->GetTextKeys() );
-	sequence->SetUnknown40( source->GetUnknown40() );
+	sequence->SetTextKeyReference( source->GetTextKeyReference() );
 
-	unsigned int count = source->GetNodeCount();
+	unsigned int count = source->GetCount();
 	for ( unsigned int i = 0; i < count; i++ ) {
-		char *nodeName = source->GetNodeName( i );
+		char *nodeName = source->GetObjectName( i );
 		NiKeyframeController *controller = source->GetController( i );
 		NiKeyframeController *clone = (NiKeyframeController *)controller->CreateClone();
-		sequence->Unknown7A1EB0( nodeName, clone );
+		sequence->AddNameControllerPair( nodeName, clone );
 	}
 	return sequence;
 }
 
 /*
 ================
-NiKeyframeManager::Sequence::Unknown7A1DB0
+NiKeyframeManager::Sequence::CombineSequences
 
 A new sequence of that name, added to the first sequence's manager, with
 the first sequence's text keys and offset and a clone of each controller
@@ -217,41 +217,42 @@ of the two sequences, walked in step over the manager's target.
 ================
 */
 // FUNCTION: STBC 0x7A1DB0
-NiKeyframeManager::Sequence *NiKeyframeManager::Sequence::Unknown7A1DB0( Sequence *first, Sequence *second, const char *name_ ) {
+NiKeyframeManager::Sequence *NiKeyframeManager::Sequence::CombineSequences( Sequence *first, Sequence *second, const char *name_ ) {
 	Sequence *sequence = new Sequence( name_, 12, 12 );
 	NiKeyframeManager *owner = first->manager;
+	assert( owner == second->manager );
 	sequence->SetTextKeys( first->textKeys );
 	sequence->offset = first->GetOffset();
 
 	unsigned int firstIndex = 0;
 	unsigned int secondIndex = 0;
 	NiAVObject *target = NiDynamicCast( NiAVObject, owner->GetTarget() );
-	sequence->Unknown7A2690( target, firstIndex, secondIndex, first, second );
-	owner->Unknown7A3390( sequence );
+	sequence->CombineControllers( target, firstIndex, secondIndex, first, second );
+	owner->Add( sequence );
 	return sequence;
 }
 
 /*
 ================
-NiKeyframeManager::Sequence::Unknown7A1EB0
+NiKeyframeManager::Sequence::AddNameControllerPair
 
 Adds a controller to the sequence under a copy of the name of the node it
 controls; returns where it was put.
 ================
 */
 // FUNCTION: STBC 0x7A1EB0
-unsigned int NiKeyframeManager::Sequence::Unknown7A1EB0( const char *nodeName, NiKeyframeController *controller ) {
-	unsigned int index = unknown0C.GetSize();
+unsigned int NiKeyframeManager::Sequence::AddNameControllerPair( const char *nodeName, NiKeyframeController *controller ) {
+	unsigned int index = objectNames.GetSize();
 	char *nameCopy = new char[strlen( nodeName ) + 1];
 	strcpy( nameCopy, nodeName );
-	unknown0C.SetAtGrow( index, nameCopy );
+	objectNames.SetAtGrow( index, nameCopy );
 	controllers.SetAtGrow( index, controller );
 	return index;
 }
 
 /*
 ================
-NiKeyframeManager::Sequence::Unknown7A1FE0
+NiKeyframeManager::Sequence::GetTimeAt
 
 The time from now until the sequence next reaches the text key of that
 name: the first such key after the reference controller's scaled time, or
@@ -260,8 +261,8 @@ the first one of the next pass (a looping controller) or of the way back
 ================
 */
 // FUNCTION: STBC 0x7A1FE0
-float NiKeyframeManager::Sequence::Unknown7A1FE0( const char *name_, float time ) {
-	NiKeyframeController *reference = GetUnknown40Controller();
+float NiKeyframeManager::Sequence::GetTimeAt( const char *name_, float time ) {
+	NiKeyframeController *reference = GetReferenceController();
 	float keyTime = reference->loKeyTime;
 	float scaledTime = reference->ComputeScaledTime( GetOffset() + time );
 	NiTimeController::CycleType cycle = reference->GetCycleType();
@@ -308,56 +309,56 @@ float NiKeyframeManager::Sequence::Unknown7A1FE0( const char *name_, float time 
 
 /*
 ================
-NiKeyframeManager::Sequence::Unknown7A2170
+NiKeyframeManager::Sequence::Activate
 
 Binds the controllers to the manager target's nodes from the first one;
 when a node is missing, lets go of those bound.
 ================
 */
 // FUNCTION: STBC 0x7A2170
-bool NiKeyframeManager::Sequence::Unknown7A2170() {
+bool NiKeyframeManager::Sequence::Activate() {
 	unsigned int uiIndex = 0;
 	NiAVObject *pTarget = NiDynamicCast( NiAVObject, manager->GetTarget() );
 	assert( pTarget );
-	if ( Unknown7A2270( pTarget, uiIndex ) ) {
+	if ( AddControllers( pTarget, uiIndex ) ) {
 		return true;
 	}
 	if ( uiIndex == 0 ) {
 		return false;
 	}
 	uiIndex--;
-	bool bResult = Unknown7A24B0( pTarget, uiIndex );
+	bool bResult = RemoveControllers( pTarget, uiIndex );
 	assert( bResult );
 	return false;
 }
 
 /*
 ================
-NiKeyframeManager::Sequence::Unknown7A21F0
+NiKeyframeManager::Sequence::Deactivate
 
 Lets the controllers go from the last one; when a node is missing, binds
 again those let go.
 ================
 */
 // FUNCTION: STBC 0x7A21F0
-bool NiKeyframeManager::Sequence::Unknown7A21F0() {
-	unsigned int uiIndex = unknown0C.GetSize() - 1;
+bool NiKeyframeManager::Sequence::Deactivate() {
+	unsigned int uiIndex = objectNames.GetSize() - 1;
 	NiAVObject *pTarget = NiDynamicCast( NiAVObject, manager->GetTarget() );
 	assert( pTarget );
-	if ( Unknown7A24B0( pTarget, uiIndex ) ) {
+	if ( RemoveControllers( pTarget, uiIndex ) ) {
 		return true;
 	}
-	if ( uiIndex == unknown0C.GetSize() - 1 ) {
+	if ( uiIndex == objectNames.GetSize() - 1 ) {
 		return false;
 	}
-	bool bResult = Unknown7A2270( pTarget, uiIndex );
+	bool bResult = AddControllers( pTarget, uiIndex );
 	assert( bResult );
 	return false;
 }
 
 /*
 ================
-NiKeyframeManager::Sequence::Unknown7A2270
+NiKeyframeManager::Sequence::AddControllers
 
 The object, then its children in order: a node named for the controller
 at index takes it, stopped, and index moves on; true once every controller
@@ -366,14 +367,14 @@ manager in the target's list.
 ================
 */
 // FUNCTION: STBC 0x7A2270
-bool NiKeyframeManager::Sequence::Unknown7A2270( NiAVObject *object, unsigned int &index ) {
+bool NiKeyframeManager::Sequence::AddControllers( NiAVObject *object, unsigned int &index ) {
 	if ( !object ) {
 		return false;
 	}
 
 	const char *objectName = object->GetName();
 	if ( objectName ) {
-		if ( !strcmp( objectName, unknown0C.GetAt( index ) ) && strlen( objectName ) == strlen( unknown0C.GetAt( index ) ) ) {
+		if ( !strcmp( objectName, objectNames.GetAt( index ) ) && strlen( objectName ) == strlen( objectNames.GetAt( index ) ) ) {
 			NiPointer<NiKeyframeController> controller = controllers.GetAt( index++ );
 			controller->SetTarget( object );
 			controller->Stop();
@@ -385,14 +386,14 @@ bool NiKeyframeManager::Sequence::Unknown7A2270( NiAVObject *object, unsigned in
 			controller = 0;
 		}
 	}
-	if ( index == unknown0C.GetSize() ) {
+	if ( index == objectNames.GetSize() ) {
 		return true;
 	}
 
 	if ( object->IsKindOf( &NiNode::rtti ) ) {
 		NiNode *node = (NiNode *)object;
 		for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
-			if ( Unknown7A2270( node->GetAt( i ), index ) ) {
+			if ( AddControllers( node->GetAt( i ), index ) ) {
 				return true;
 			}
 		}
@@ -402,7 +403,7 @@ bool NiKeyframeManager::Sequence::Unknown7A2270( NiAVObject *object, unsigned in
 
 /*
 ================
-NiKeyframeManager::Sequence::Unknown7A24B0
+NiKeyframeManager::Sequence::RemoveControllers
 
 The children last first, then the object: a node named for the controller
 at index lets it go, and index moves back; true once the first controller
@@ -410,7 +411,7 @@ is let go.
 ================
 */
 // FUNCTION: STBC 0x7A24B0
-bool NiKeyframeManager::Sequence::Unknown7A24B0( NiAVObject *object, unsigned int &index ) {
+bool NiKeyframeManager::Sequence::RemoveControllers( NiAVObject *object, unsigned int &index ) {
 	if ( !object ) {
 		return false;
 	}
@@ -419,7 +420,7 @@ bool NiKeyframeManager::Sequence::Unknown7A24B0( NiAVObject *object, unsigned in
 		NiNode *node = (NiNode *)object;
 		for ( unsigned int i = node->GetArrayCount(); i > 0; ) {
 			i--;
-			if ( Unknown7A24B0( node->GetAt( i ), index ) ) {
+			if ( RemoveControllers( node->GetAt( i ), index ) ) {
 				return true;
 			}
 		}
@@ -427,7 +428,7 @@ bool NiKeyframeManager::Sequence::Unknown7A24B0( NiAVObject *object, unsigned in
 
 	const char *objectName = object->GetName();
 	if ( objectName ) {
-		if ( !strcmp( objectName, unknown0C.GetAt( index ) ) && strlen( objectName ) == strlen( unknown0C.GetAt( index ) ) ) {
+		if ( !strcmp( objectName, objectNames.GetAt( index ) ) && strlen( objectName ) == strlen( objectNames.GetAt( index ) ) ) {
 			NiPointer<NiKeyframeController> controller = controllers.GetAt( index );
 			object->RemoveController( controller );
 			controller->SetTarget( 0 );
@@ -443,7 +444,7 @@ bool NiKeyframeManager::Sequence::Unknown7A24B0( NiAVObject *object, unsigned in
 
 /*
 ================
-NiKeyframeManager::Sequence::Unknown7A2690
+NiKeyframeManager::Sequence::CombineControllers
 
 The object, then its children: a node named for the next controller of
 only one of the two sequences gets a clone of it (one of the second
@@ -452,8 +453,7 @@ sequences are used up.
 ================
 */
 // FUNCTION: STBC 0x7A2690
-// PARKED: inline budget: written as the debug copy, registers now retail's; the first branch's ~NiPointer<NiObjectNET> leaves DecRefCount out of line (share 66, needs 68: retail has 24 more left there, own cost +12, or one fewer site after it)
-bool NiKeyframeManager::Sequence::Unknown7A2690( NiAVObject *object, unsigned int &firstIndex, unsigned int &secondIndex, Sequence *first, Sequence *second ) {
+bool NiKeyframeManager::Sequence::CombineControllers( NiAVObject *object, unsigned int &firstIndex, unsigned int &secondIndex, Sequence *first, Sequence *second ) {
 	// AnimOnly.exe 0x48E935 (NiKeyframeManager.cpp)
 	bool firstMatch = false;
 	bool secondMatch = false;
@@ -461,13 +461,13 @@ bool NiKeyframeManager::Sequence::Unknown7A2690( NiAVObject *object, unsigned in
 	const char *firstName;
 	const char *secondName;
 
-	if ( firstIndex != first->GetNodeCount() ) {
-		firstName = first->GetNodeName( firstIndex );
+	if ( firstIndex != first->GetCount() ) {
+		firstName = first->GetObjectName( firstIndex );
 		firstMatch = !strcmp( object->GetName(), firstName ) && strlen( object->GetName() ) == strlen( firstName );
 		more = true;
 	}
-	if ( secondIndex != second->GetNodeCount() ) {
-		secondName = second->GetNodeName( secondIndex );
+	if ( secondIndex != second->GetCount() ) {
+		secondName = second->GetObjectName( secondIndex );
 		secondMatch = !strcmp( object->GetName(), secondName ) && strlen( object->GetName() ) == strlen( secondName );
 		more = true;
 	}
@@ -475,8 +475,8 @@ bool NiKeyframeManager::Sequence::Unknown7A2690( NiAVObject *object, unsigned in
 	if ( firstMatch && secondMatch ) {
 		assert( false );
 	} else if ( firstMatch ) {
-		if ( firstIndex == GetUnknown40() ) {
-			SetUnknown40( firstIndex + secondIndex );
+		if ( firstIndex == GetTextKeyReference() ) {
+			SetTextKeyReference( firstIndex + secondIndex );
 		}
 		NiKeyframeController *controller = first->GetController( firstIndex++ );
 		NiPointer<NiObjectNET> target = controller->GetTarget();
@@ -484,7 +484,7 @@ bool NiKeyframeManager::Sequence::Unknown7A2690( NiAVObject *object, unsigned in
 		NiKeyframeController *clone = (NiKeyframeController *)controller->CreateClone();
 		controller->SetTarget( target );
 		target = 0;
-		Unknown7A1EB0( firstName, clone );
+		AddNameControllerPair( firstName, clone );
 	} else if ( secondMatch ) {
 		NiKeyframeController *controller = second->GetController( secondIndex++ );
 		NiPointer<NiObjectNET> target = controller->GetTarget();
@@ -493,39 +493,45 @@ bool NiKeyframeManager::Sequence::Unknown7A2690( NiAVObject *object, unsigned in
 		controller->SetTarget( target );
 		target = 0;
 		clone->SetPhase( clone->GetPhase() + second->GetOffset() - first->GetOffset() );
-		Unknown7A1EB0( secondName, clone );
+		AddNameControllerPair( secondName, clone );
 	}
 
 	if ( !more ) {
 		return true;
-	}
-	if ( NiIsKindOf( NiNode, object ) ) {
-		NiNode *node = (NiNode *)object;
-		for ( unsigned int i = 0; i < node->GetChildCount(); i++ ) {
-			NiAVObject *child = node->GetAt( i );
-			if ( Unknown7A2690( child, firstIndex, secondIndex, first, second ) ) {
-				return true;
+	} else {
+		if ( NiIsKindOf( NiNode, object ) ) {
+			NiNode *node = (NiNode *)object;
+			for ( unsigned int i = 0; i < node->GetChildCount(); i++ ) {
+				NiAVObject *child = node->GetAt( i );
+				// MATCH-PENDING: R17, the two elses (this one and the one after `return true` above) have no instruction
+				// of their own at /O2 or /Od (AnimOnly 0x48E935 reads the same without them); their tuples are what
+				// expands the first branch's ~NiPointer<NiObjectNET> DecRefCount inline, as retail does
+				if ( CombineControllers( child, firstIndex, secondIndex, first, second ) ) {
+					return true;
+				} else {
+					continue;
+				}
 			}
 		}
+		return false;
 	}
-	return false;
 }
 
 /*
 ================
-NiKeyframeManager::Sequence::Unknown7A2A80
+NiKeyframeManager::Sequence::PerformAnimation
 
 The ANIMATING step: the sequence at the time plus its offset.
 ================
 */
 // FUNCTION: STBC 0x7A2A80
-void NiKeyframeManager::Sequence::Unknown7A2A80( float time ) {
-	Unknown7A2E30( GetOffset() + time );
+void NiKeyframeManager::Sequence::PerformAnimation( float time ) {
+	UpdateControllers( GetOffset() + time );
 }
 
 /*
 ================
-NiKeyframeManager::Sequence::Unknown7A2AA0
+NiKeyframeManager::Sequence::PerformBlend
 
 The BLENDING step. Before the blend's start only this sequence plays, after
 the destination's start only the destination; in between this sequence is
@@ -534,26 +540,26 @@ blend that has passed.
 ================
 */
 // FUNCTION: STBC 0x7A2AA0
-void NiKeyframeManager::Sequence::Unknown7A2AA0( float time ) {
-	float start = unknown4C;
-	Sequence *destination = unknown50;
-	float end = destination->unknown4C;
+void NiKeyframeManager::Sequence::PerformBlend( float time ) {
+	float start = endPointTime;
+	Sequence *destination = partnerSequence;
+	float end = destination->endPointTime;
 
 	if ( time < start ) {
-		Unknown7A2A80( time );
+		PerformAnimation( time );
 		return;
 	}
 	if ( time > end ) {
-		destination->Unknown7A2A80( time );
+		destination->PerformAnimation( time );
 		return;
 	}
-	Unknown7A2E30( GetOffset() + start );
-	destination->Unknown7A2EC0( destination->GetOffset() + end, ( time - start ) / ( end - start ) );
+	UpdateControllers( GetOffset() + start );
+	destination->BlendControllers( destination->GetOffset() + end, ( time - start ) / ( end - start ) );
 }
 
 /*
 ================
-NiKeyframeManager::Sequence::Unknown7A2B40
+NiKeyframeManager::Sequence::PerformMorph
 
 The MORPHING step. Before the morph's start only this sequence plays, after
 the destination's start only the destination; in between the destination
@@ -562,28 +568,28 @@ destination is weighted in by the fraction of the morph that has passed.
 ================
 */
 // FUNCTION: STBC 0x7A2B40
-void NiKeyframeManager::Sequence::Unknown7A2B40( float time ) {
-	float start = unknown4C;
-	Sequence *destination = unknown50;
-	float end = destination->unknown4C;
+void NiKeyframeManager::Sequence::PerformMorph( float time ) {
+	float start = endPointTime;
+	Sequence *destination = partnerSequence;
+	float end = destination->endPointTime;
 
 	if ( time < start ) {
-		Unknown7A2A80( time );
+		PerformAnimation( time );
 		return;
 	}
 	if ( time > end ) {
-		destination->Unknown7A2A80( time );
+		destination->PerformAnimation( time );
 		return;
 	}
 	float destinationTime = destination->GetOffset() + time;
-	float sourceTime = Unknown7A2BF0( destination, destinationTime );
-	Unknown7A2E30( sourceTime );
-	destination->Unknown7A2EC0( destinationTime, ( time - start ) / ( end - start ) );
+	float sourceTime = FindCorrespondingMorphFrame( destination, destinationTime );
+	UpdateControllers( sourceTime );
+	destination->BlendControllers( destinationTime, ( time - start ) / ( end - start ) );
 }
 
 /*
 ================
-NiKeyframeManager::Sequence::Unknown7A2BF0
+NiKeyframeManager::Sequence::FindCorrespondingMorphFrame
 
 The time of this sequence that matches the destination's time. The
 destination's "morph:" keys around its time give how far it is between two
@@ -594,8 +600,8 @@ morph keys wraps to its first. As the debug copy has it (AnimOnly.exe
 ================
 */
 // FUNCTION: STBC 0x7A2BF0
-float NiKeyframeManager::Sequence::Unknown7A2BF0( Sequence *destination, float time ) {
-	NiKeyframeController *reference = destination->GetUnknown40Controller();
+float NiKeyframeManager::Sequence::FindCorrespondingMorphFrame( Sequence *destination, float time ) {
+	NiKeyframeController *reference = destination->GetReferenceController();
 	float destinationTime = reference->ComputeScaledTime( time );
 
 	NiTextKeyExtraData *textKeyData = destination->GetTextKeys();
@@ -663,20 +669,20 @@ float NiKeyframeManager::Sequence::Unknown7A2BF0( Sequence *destination, float t
 	float afterTime = sourceAfter->GetTime();
 	float beforeTime = sourceBefore->GetTime();
 	if ( beforeTime > afterTime ) {
-		afterTime += GetUnknown40Controller()->GetEndKeyTime() - GetUnknown40Controller()->GetBeginKeyTime();
+		afterTime += GetReferenceController()->GetEndKeyTime() - GetReferenceController()->GetBeginKeyTime();
 	}
 	return ( afterTime - beforeTime ) * fraction + beforeTime;
 }
 
 /*
 ================
-NiKeyframeManager::Sequence::Unknown7A2E30
+NiKeyframeManager::Sequence::UpdateControllers
 
 Runs every controller that has keys once at the time.
 ================
 */
 // FUNCTION: STBC 0x7A2E30
-void NiKeyframeManager::Sequence::Unknown7A2E30( float time ) {
+void NiKeyframeManager::Sequence::UpdateControllers( float time ) {
 	for ( unsigned int i = 0; i < controllers.GetSize(); i++ ) {
 		NiKeyframeController *controller = controllers.GetAt( i );
 		if ( controller->GetData() ) {
@@ -689,7 +695,7 @@ void NiKeyframeManager::Sequence::Unknown7A2E30( float time ) {
 
 /*
 ================
-NiKeyframeManager::Sequence::Unknown7A2EC0
+NiKeyframeManager::Sequence::BlendControllers
 
 Runs every controller that has keys once at the time and weights the
 transform it sets against the one its target had before: the translation
@@ -699,12 +705,12 @@ sets the transform outright.
 ================
 */
 // FUNCTION: STBC 0x7A2EC0
-void NiKeyframeManager::Sequence::Unknown7A2EC0( float time, float weight ) {
+void NiKeyframeManager::Sequence::BlendControllers( float time, float weight ) {
 	float otherWeight = 1.0f - weight;
 	for ( unsigned int i = 0; i < controllers.GetSize(); i++ ) {
 		NiKeyframeController *controller = controllers.GetAt( i );
 		if ( controller->GetData() ) {
-			if ( !unknown50->controllers.GetAt( i )->GetData() ) {
+			if ( !partnerSequence->controllers.GetAt( i )->GetData() ) {
 				controller->Start( -NI_INFINITY );
 				controller->Update( time );
 				controller->Stop();
@@ -781,28 +787,28 @@ NiKeyframeManager::~NiKeyframeManager() {
 
 /*
 ================
-NiKeyframeManager::Unknown7A3360
+NiKeyframeManager::Add
 
 Loads the sequence at index of the file under name and adds it.
 ================
 */
-// FUNCTION: STBC 0x7A3360
-void NiKeyframeManager::Unknown7A3360( const char *file, const char *name, unsigned int index ) {
+// FUNCTION: STBC 0x7A3360 ?Add@NiKeyframeManager@@QAEXPBD0I@Z
+void NiKeyframeManager::Add( const char *file, const char *name, unsigned int index ) {
 	Sequence *sequence = Sequence::Load( file, name, index );
 	if ( sequence ) {
-		Unknown7A3390( sequence );
+		Add( sequence );
 	}
 }
 
 /*
 ================
-NiKeyframeManager::Unknown7A3390
+NiKeyframeManager::Add
 
 Adds the sequence under its name unless another manager already owns it.
 ================
 */
-// FUNCTION: STBC 0x7A3390
-void NiKeyframeManager::Unknown7A3390( Sequence *sequence ) {
+// FUNCTION: STBC 0x7A3390 ?Add@NiKeyframeManager@@QAEXPAVSequence@1@@Z
+void NiKeyframeManager::Add( Sequence *sequence ) {
 	if ( !sequence->manager ) {
 		sequence->manager = this;
 		sequences.SetAt( sequence->name, sequence );
@@ -811,82 +817,82 @@ void NiKeyframeManager::Unknown7A3390( Sequence *sequence ) {
 
 /*
 ================
-NiKeyframeManager::Unknown7A3430
+NiKeyframeManager::Remove
 
 Drops the sequence of that name from the map, without deleting it.
 ================
 */
-// FUNCTION: STBC 0x7A3430
-bool NiKeyframeManager::Unknown7A3430( const char *name ) {
+// FUNCTION: STBC 0x7A3430 ?Remove@NiKeyframeManager@@QAE_NPBD@Z
+bool NiKeyframeManager::Remove( const char *name ) {
 	Sequence *sequence;
 	sequences.GetAt( name, sequence );
-	// BUG: a name not in the map leaves sequence unset; and SetManager only
+	// BUG: a name not in the map leaves sequence unset; and SetOwner only
 	// sets a manager where there is none, so the sequence keeps this one
-	sequence->SetManager( 0 );
+	sequence->SetOwner( 0 );
 	return sequences.RemoveAt( name );
 }
 
 /*
 ================
-NiKeyframeManager::Unknown7A3510
+NiKeyframeManager::Remove
 
 Drops the sequence from the map, without deleting it.
 ================
 */
-// FUNCTION: STBC 0x7A3510
-bool NiKeyframeManager::Unknown7A3510( Sequence *sequence ) {
-	// BUG: SetManager only sets a manager where there is none, so the
+// FUNCTION: STBC 0x7A3510 ?Remove@NiKeyframeManager@@QAE_NPAVSequence@1@@Z
+bool NiKeyframeManager::Remove( Sequence *sequence ) {
+	// BUG: SetOwner only sets a manager where there is none, so the
 	// sequence keeps this one
-	sequence->SetManager( 0 );
+	sequence->SetOwner( 0 );
 	return sequences.RemoveAt( sequence->name );
 }
 
 /*
 ================
-NiKeyframeManager::Unknown7A35C0
+NiKeyframeManager::RemoveAll
 
 Drops every sequence from the map, without deleting them.
 ================
 */
 // FUNCTION: STBC 0x7A35C0
-void NiKeyframeManager::Unknown7A35C0() {
+void NiKeyframeManager::RemoveAll() {
 	NiTMapIterator pos = sequences.GetFirstPos();
 	while ( pos ) {
 		const char *name;
 		Sequence *sequence;
 		sequences.GetNext( pos, name, sequence );
-		// BUG: as in Unknown7A3510, the sequence keeps this manager
-		sequence->SetManager( 0 );
+		// BUG: as in Remove, the sequence keeps this manager
+		sequence->SetOwner( 0 );
 		sequences.RemoveAt( name );
 	}
 }
 
 /*
 ================
-NiKeyframeManager::Unknown7A36E0
+NiKeyframeManager::Activate
 
 Starts the sequence of that name animating.
 ================
 */
-// FUNCTION: STBC 0x7A36E0
-bool NiKeyframeManager::Unknown7A36E0( const char *name ) {
+// FUNCTION: STBC 0x7A36E0 ?Activate@NiKeyframeManager@@QAE_NPBD@Z
+bool NiKeyframeManager::Activate( const char *name ) {
 	Sequence *sequence;
 	if ( !sequences.GetAt( name, sequence ) || !sequence ) {
 		return false;
 	}
-	return Unknown7A3740( sequence );
+	return Activate( sequence );
 }
 
 /*
 ================
-NiKeyframeManager::Unknown7A3740
+NiKeyframeManager::Activate
 
 Binds the sequence's controllers and starts it animating.
 ================
 */
-// FUNCTION: STBC 0x7A3740
-bool NiKeyframeManager::Unknown7A3740( Sequence *sequence ) {
-	if ( sequence->Unknown7A2170() ) {
+// FUNCTION: STBC 0x7A3740 ?Activate@NiKeyframeManager@@QAE_NPAVSequence@1@@Z
+bool NiKeyframeManager::Activate( Sequence *sequence ) {
+	if ( sequence->Activate() ) {
 		sequence->state = Sequence::ANIMATING;
 		return true;
 	}
@@ -895,13 +901,13 @@ bool NiKeyframeManager::Unknown7A3740( Sequence *sequence ) {
 
 /*
 ================
-NiKeyframeManager::Unknown7A3770
+NiKeyframeManager::BlendActivate
 
 Blends from the sequence of the first name to that of the second.
 ================
 */
-// FUNCTION: STBC 0x7A3770
-bool NiKeyframeManager::Unknown7A3770( const char *name, const char *destinationName, const char *textKey, float start, float end ) {
+// FUNCTION: STBC 0x7A3770 ?BlendActivate@NiKeyframeManager@@QAE_NPBD00MM@Z
+bool NiKeyframeManager::BlendActivate( const char *name, const char *destinationName, const char *textKey, float start, float end ) {
 	Sequence *sequence = 0;
 	Sequence *destination = 0;
 	sequences.GetAt( name, sequence );
@@ -909,32 +915,32 @@ bool NiKeyframeManager::Unknown7A3770( const char *name, const char *destination
 	if ( !sequence || !destination ) {
 		return false;
 	}
-	return Unknown7A3830( sequence, destination, textKey, start, end );
+	return BlendActivate( sequence, destination, textKey, start, end );
 }
 
 /*
 ================
-NiKeyframeManager::Unknown7A3830
+NiKeyframeManager::BlendActivate
 
 Starts a blend from the sequence to the destination, both inactive: the
 sequence blends from start, and the destination plays from its text key
 of that name (or its start) once the blend reaches end.
 ================
 */
-// FUNCTION: STBC 0x7A3830
-bool NiKeyframeManager::Unknown7A3830( Sequence *sequence, Sequence *destination, const char *textKey, float start, float end ) {
+// FUNCTION: STBC 0x7A3830 ?BlendActivate@NiKeyframeManager@@QAE_NPAVSequence@1@0PBDMM@Z
+bool NiKeyframeManager::BlendActivate( Sequence *sequence, Sequence *destination, const char *textKey, float start, float end ) {
 	assert( end > start );
 	if ( sequence->GetState() != Sequence::INACTIVE || destination->GetState() != Sequence::INACTIVE ) {
 		NiOutputDebugString( "Attempting to blend a sequence that's already animating\n" );
 		return false;
 	}
-	if ( !destination->Unknown7A2170() || !sequence->Unknown7A2170() ) {
+	if ( !destination->Activate() || !sequence->Activate() ) {
 		NiOutputDebugString( "Cannot activate a blending sequence\n" );
 		return false;
 	}
 
-	sequence->SetPartner( destination );
-	destination->SetPartner( sequence );
+	sequence->SetPartnerSequence( destination );
+	destination->SetPartnerSequence( sequence );
 	float keyTime = 0.0f;
 	if ( textKey ) {
 		NiTextKeyExtraData *extraData = destination->GetTextKeys();
@@ -944,7 +950,7 @@ bool NiKeyframeManager::Unknown7A3830( Sequence *sequence, Sequence *destination
 			for ( unsigned int i = 0; i < numTextKeys; i++ ) {
 				if ( !strcmp( keys[i].GetText(), textKey ) ) {
 					keyTime = keys[i].GetTime();
-					NiKeyframeController *controller = destination->GetUnknown40Controller();
+					NiKeyframeController *controller = destination->GetReferenceController();
 					keyTime -= controller->GetPhase();
 					keyTime /= controller->GetFrequency();
 					break;
@@ -952,9 +958,9 @@ bool NiKeyframeManager::Unknown7A3830( Sequence *sequence, Sequence *destination
 			}
 		}
 	}
-	sequence->SetUnknown4C( start );
+	sequence->SetAnimationEndPoint( start );
 	sequence->SetState( Sequence::BLENDING );
-	destination->SetUnknown4C( end );
+	destination->SetAnimationEndPoint( end );
 	destination->SetOffset( keyTime - end );
 	destination->SetState( Sequence::BLEND_DESTINATION );
 	return true;
@@ -962,52 +968,52 @@ bool NiKeyframeManager::Unknown7A3830( Sequence *sequence, Sequence *destination
 
 /*
 ================
-NiKeyframeManager::Unknown7A3970
+NiKeyframeManager::MorphActivate
 
 Morphs from the sequence of the first name to that of the second.
 ================
 */
-// FUNCTION: STBC 0x7A3970
-bool NiKeyframeManager::Unknown7A3970( const char *name, const char *destinationName, float start, float end ) {
+// FUNCTION: STBC 0x7A3970 ?MorphActivate@NiKeyframeManager@@QAE_NPBD0MM@Z
+bool NiKeyframeManager::MorphActivate( const char *name, const char *destinationName, float start, float end ) {
 	Sequence *sequence = 0;
 	Sequence *destinationSequence = 0;	// (name invented; fits the /Od frame order)
 	sequences.GetAt( name, sequence );
 	sequences.GetAt( destinationName, destinationSequence );
 	if ( sequence && destinationSequence ) {
-		return Unknown7A3A30( sequence, destinationSequence, start, end );
+		return MorphActivate( sequence, destinationSequence, start, end );
 	}
 	return false;
 }
 
 /*
 ================
-NiKeyframeManager::Unknown7A3A30
+NiKeyframeManager::MorphActivate
 
 Starts a morph from the sequence to the destination, both inactive: the
 destination starts at its time matching the sequence's at start.
 ================
 */
-// FUNCTION: STBC 0x7A3A30
-bool NiKeyframeManager::Unknown7A3A30( Sequence *sequence, Sequence *destination, float start, float end ) {
+// FUNCTION: STBC 0x7A3A30 ?MorphActivate@NiKeyframeManager@@QAE_NPAVSequence@1@0MM@Z
+bool NiKeyframeManager::MorphActivate( Sequence *sequence, Sequence *destination, float start, float end ) {
 	assert( end > start );
 	if ( sequence->GetState() != Sequence::INACTIVE || destination->GetState() != Sequence::INACTIVE ) {
 		NiOutputDebugString( "Attempting to morph a sequence that's already animating\n" );
 		return false;
 	}
-	if ( !destination->Unknown7A2170() || !sequence->Unknown7A2170() ) {
+	if ( !destination->Activate() || !sequence->Activate() ) {
 		NiOutputDebugString( "Cannot activate a blending sequence\n" );
 		return false;
 	}
 
-	sequence->SetPartner( destination );
-	destination->SetPartner( sequence );
-	float time = destination->Unknown7A2BF0( sequence, sequence->GetOffset() + start );
-	NiKeyframeController *controller = destination->GetUnknown40Controller();	// (name invented; fits the /Od frame order)
+	sequence->SetPartnerSequence( destination );
+	destination->SetPartnerSequence( sequence );
+	float time = destination->FindCorrespondingMorphFrame( sequence, sequence->GetOffset() + start );
+	NiKeyframeController *controller = destination->GetReferenceController();	// (name invented; fits the /Od frame order)
 	time -= controller->GetPhase();
 	time /= controller->GetFrequency();
-	sequence->SetUnknown4C( start );
+	sequence->SetAnimationEndPoint( start );
 	sequence->SetState( Sequence::MORPHING );
-	destination->SetUnknown4C( end );
+	destination->SetAnimationEndPoint( end );
 	destination->SetOffset( time - start );
 	destination->SetState( Sequence::MORPH_DESTINATION );
 	return true;
@@ -1015,31 +1021,31 @@ bool NiKeyframeManager::Unknown7A3A30( Sequence *sequence, Sequence *destination
 
 /*
 ================
-NiKeyframeManager::Unknown7A3AF0
+NiKeyframeManager::Deactivate
 
 Stops the sequence of that name.
 ================
 */
-// FUNCTION: STBC 0x7A3AF0
-bool NiKeyframeManager::Unknown7A3AF0( const char *name ) {
+// FUNCTION: STBC 0x7A3AF0 ?Deactivate@NiKeyframeManager@@QAE_NPBD@Z
+bool NiKeyframeManager::Deactivate( const char *name ) {
 	Sequence *sequence = 0;
 	sequences.GetAt( name, sequence );
 	if ( sequence ) {
-		return Unknown7A3B50( sequence );
+		return Deactivate( sequence );
 	}
 	return false;
 }
 
 /*
 ================
-NiKeyframeManager::Unknown7A3B50
+NiKeyframeManager::Deactivate
 
 Lets the sequence's controllers go and makes it inactive.
 ================
 */
-// FUNCTION: STBC 0x7A3B50
-bool NiKeyframeManager::Unknown7A3B50( Sequence *sequence ) {
-	if ( sequence->Unknown7A21F0() ) {
+// FUNCTION: STBC 0x7A3B50 ?Deactivate@NiKeyframeManager@@QAE_NPAVSequence@1@@Z
+bool NiKeyframeManager::Deactivate( Sequence *sequence ) {
+	if ( sequence->Deactivate() ) {
 		sequence->SetState( Sequence::INACTIVE );
 		return true;
 	}
@@ -1048,100 +1054,100 @@ bool NiKeyframeManager::Unknown7A3B50( Sequence *sequence ) {
 
 /*
 ================
-NiKeyframeManager::Unknown7A3B80
+NiKeyframeManager::BlendDeactivate
 
 Stops the blend between the sequences of those names.
 ================
 */
-// FUNCTION: STBC 0x7A3B80
-bool NiKeyframeManager::Unknown7A3B80( const char *name, const char *destinationName ) {
+// FUNCTION: STBC 0x7A3B80 ?BlendDeactivate@NiKeyframeManager@@QAE_NPBD0@Z
+bool NiKeyframeManager::BlendDeactivate( const char *name, const char *destinationName ) {
 	Sequence *sequence = 0;
 	Sequence *destinationSequence = 0;	// (name invented; fits the /Od frame order)
 	sequences.GetAt( name, sequence );
 	sequences.GetAt( destinationName, destinationSequence );
 	if ( sequence && destinationSequence ) {
-		return Unknown7A3C30( sequence, destinationSequence );
+		return BlendDeactivate( sequence, destinationSequence );
 	}
 	return false;
 }
 
 /*
 ================
-NiKeyframeManager::Unknown7A3C30
+NiKeyframeManager::BlendDeactivate
 
 Lets both sequences' controllers go, the destination's first, and makes
 both inactive.
 ================
 */
-// FUNCTION: STBC 0x7A3C30
-bool NiKeyframeManager::Unknown7A3C30( Sequence *sequence, Sequence *destination ) {
-	if ( !destination->Unknown7A21F0() || !sequence->Unknown7A21F0() ) {
+// FUNCTION: STBC 0x7A3C30 ?BlendDeactivate@NiKeyframeManager@@QAE_NPAVSequence@1@0@Z
+bool NiKeyframeManager::BlendDeactivate( Sequence *sequence, Sequence *destination ) {
+	if ( !destination->Deactivate() || !sequence->Deactivate() ) {
 		NiOutputDebugString( "Cannot deactivate a blending sequence\n" );
 		return false;
 	}
 	sequence->SetState( Sequence::INACTIVE );
 	destination->SetState( Sequence::INACTIVE );
-	sequence->SetPartner( 0 );
-	destination->SetPartner( 0 );
+	sequence->SetPartnerSequence( 0 );
+	destination->SetPartnerSequence( 0 );
 	return true;
 }
 
 /*
 ================
-NiKeyframeManager::Unknown7A3C80
+NiKeyframeManager::MorphDeactivate
 
 Stops the morph between the sequences of those names.
 ================
 */
-// FUNCTION: STBC 0x7A3C80
-bool NiKeyframeManager::Unknown7A3C80( const char *name, const char *destinationName ) {
+// FUNCTION: STBC 0x7A3C80 ?MorphDeactivate@NiKeyframeManager@@QAE_NPBD0@Z
+bool NiKeyframeManager::MorphDeactivate( const char *name, const char *destinationName ) {
 	Sequence *sequence = 0;
 	Sequence *destinationSequence = 0;	// (name invented; fits the /Od frame order)
 	sequences.GetAt( name, sequence );
 	sequences.GetAt( destinationName, destinationSequence );
 	if ( sequence && destinationSequence ) {
-		return Unknown7A3D30( sequence, destinationSequence );
+		return MorphDeactivate( sequence, destinationSequence );
 	}
 	return false;
 }
 
 /*
 ================
-NiKeyframeManager::Unknown7A3D30
+NiKeyframeManager::MorphDeactivate
 
-As Unknown7A3C30, for a morph.
+As BlendDeactivate, for a morph.
 ================
 */
-// FUNCTION: STBC 0x7A3D30
-bool NiKeyframeManager::Unknown7A3D30( Sequence *sequence, Sequence *destination ) {
-	if ( !destination->Unknown7A21F0() || !sequence->Unknown7A21F0() ) {
+// FUNCTION: STBC 0x7A3D30 ?MorphDeactivate@NiKeyframeManager@@QAE_NPAVSequence@1@0@Z
+bool NiKeyframeManager::MorphDeactivate( Sequence *sequence, Sequence *destination ) {
+	if ( !destination->Deactivate() || !sequence->Deactivate() ) {
 		NiOutputDebugString( "Cannot deactivate a morphing sequence\n" );
 		return false;
 	}
 	sequence->SetState( Sequence::INACTIVE );
 	destination->SetState( Sequence::INACTIVE );
-	sequence->SetPartner( 0 );
-	destination->SetPartner( 0 );
+	sequence->SetPartnerSequence( 0 );
+	destination->SetPartnerSequence( 0 );
 	return true;
 }
 
 /*
 ================
-NiKeyframeManager::Unknown7A3D80
+NiKeyframeManager::DeactivateAll
 
 Stops every sequence; false when any of them could not let its
 controllers go.
 ================
 */
 // FUNCTION: STBC 0x7A3D80
-bool NiKeyframeManager::Unknown7A3D80() {
+bool NiKeyframeManager::DeactivateAll() {
 	bool result = true;
 	const char *name;
 	Sequence *pSequence;	// (name invented; fits the /Od frame order)
 	NiTMapIterator pos = sequences.GetFirstPos();
 	while ( pos ) {
 		sequences.GetNext( pos, name, pSequence );
-		result = pSequence->Unknown7A21F0() & result;
+		result = pSequence->Deactivate() & result;
 		pSequence->SetState( Sequence::INACTIVE );
 	}
 	return result;
@@ -1163,13 +1169,13 @@ void NiKeyframeManager::Update( float time ) {
 		sequences.GetNext( pos, name, pSequence );
 		switch ( pSequence->GetState() ) {
 		case Sequence::ANIMATING:
-			pSequence->Unknown7A2A80( time );
+			pSequence->PerformAnimation( time );
 			break;
 		case Sequence::BLENDING:
-			pSequence->Unknown7A2AA0( time );
+			pSequence->PerformBlend( time );
 			break;
 		case Sequence::MORPHING:
-			pSequence->Unknown7A2B40( time );
+			pSequence->PerformMorph( time );
 			break;
 		}
 	}
@@ -1212,13 +1218,13 @@ void NiKeyframeManager::ProcessClone( NiObject *clone ) {
 
 /*
 ================
-NiKeyframeManager::CreateObject
+NiKeyframeManager::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7A3F80
-void NiKeyframeManager::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiKeyframeManager::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiKeyframeManager *manager = new NiKeyframeManager;
-	stream.SetLoadRecord( new NiKeyframeManagerLoadRecord );
+	stream.SetLoadRecord( new NiKeyframeManager::LinkRecord );
 	manager->LoadBinary( stream );
 	object = manager;
 }
@@ -1237,7 +1243,7 @@ of each controller, all for LinkObject.
 void NiKeyframeManager::LoadBinary( NiStream &stream ) {
 	NiTimeController::LoadBinary( stream );
 
-	NiKeyframeManagerLoadRecord *record = (NiKeyframeManagerLoadRecord *)stream.GetLoadRecord();
+	NiKeyframeManager::LinkRecord *record = (NiKeyframeManager::LinkRecord *)stream.GetLoadRecord();
 	unsigned int sequenceCount;	// (name invented; fits the /Od frame order)
 	NiStreamLoadBinary( stream, sequenceCount );
 	while ( sequenceCount-- ) {
@@ -1250,7 +1256,7 @@ void NiKeyframeManager::LoadBinary( NiStream &stream ) {
 			stream.LoadCString( file );
 			unsigned int index;
 			NiStreamLoadBinary( stream, index );
-			Unknown7A3360( file, name, index );
+			Add( file, name, index );
 			delete [] name;
 			delete [] file;
 		} else {
@@ -1289,27 +1295,32 @@ IDs in sequence order.
 void NiKeyframeManager::LinkObject( NiStream &stream ) {
 	NiTimeController::LinkObject( stream );
 
-	NiKeyframeManagerLoadRecord *record = (NiKeyframeManagerLoadRecord *)stream.GetLoadRecord();
+	NiKeyframeManager::LinkRecord *record = (NiKeyframeManager::LinkRecord *)stream.GetLoadRecord();
 	unsigned int numSequences = record->controllerCounts.GetSize();
 	unsigned int i, controllerIndex;
 	for ( i = 0, controllerIndex = 0; i < numSequences; i++ ) {
 		char *name = record->sequenceNames.GetAt( i );
 		Sequence *sequence = new Sequence( name, 12, 12 );
 		delete [] name;
-		sequence->SetUnknown40( record->sequenceValues.GetAt( i ) );
+		sequence->SetTextKeyReference( record->sequenceValues.GetAt( i ) );
 		NiTextKeyExtraData *textKeysRef = record->textKeyLinkIDs.GetAt( i );
 		NiTextKeyExtraData *textKeys = (NiTextKeyExtraData *)stream.GetObjectFromLinkID( (unsigned int)textKeysRef );
 		sequence->SetTextKeys( textKeys );
 		long numControllers = record->controllerCounts.GetAt( i );
 		while ( numControllers-- ) {
+			// AnimOnly.exe's copy (0x490284) reads GetAt( controllerIndex ) and then
+			// GetAt( controllerIndex++ ); retail scales one index for both reads,
+			// which only this shared k gives (that spelling: 99.2). The debug copy's
+			// two reads are exact only with NiPointer::operator=( T * ) taking the
+			// reference through the member (see NiPointer.h)
 			unsigned int k = controllerIndex++;
 			char *nodeName = record->controllerNames.GetAt( k );
 			NiKeyframeController *controllerID = record->controllerLinkIDs.GetAt( k );
 			NiKeyframeController *controller = (NiKeyframeController *)stream.GetObjectFromLinkID( (unsigned int)controllerID );
-			sequence->Unknown7A1EB0( nodeName, controller );
+			sequence->AddNameControllerPair( nodeName, controller );
 			delete [] nodeName;
 		}
-		Unknown7A3390( sequence );
+		Add( sequence );
 	}
 }
 
@@ -1336,7 +1347,7 @@ bool NiKeyframeManager::RegisterStreamables( NiStream &stream ) {
 			if ( textKeyData ) {
 				textKeyData->RegisterStreamables( stream );
 			}
-			for ( unsigned int i = 0; i < pSequence->GetNodeCount(); i++ ) {
+			for ( unsigned int i = 0; i < pSequence->GetCount(); i++ ) {
 				pSequence->GetController( i )->RegisterStreamables( stream );
 			}
 		}
@@ -1368,19 +1379,19 @@ void NiKeyframeManager::SaveBinary( NiStream &stream ) {
 	while ( pos ) {
 		sequences.GetNext( pos, name, pSequence );
 		stream.SaveCString( name );
-		const char *filename = pSequence->GetFilename();
+		const char *filename = pSequence->GetSequenceFileName();
 		if ( saveFileReferences && filename ) {
 			NiStreamSaveBinary( stream, true );
-			stream.SaveCString( pSequence->GetFilename() );
-			NiStreamSaveBinary( stream, pSequence->GetUnknown08() );
+			stream.SaveCString( pSequence->GetSequenceFileName() );
+			NiStreamSaveBinary( stream, pSequence->GetSequenceFileNum() );
 		} else {
 			NiStreamSaveBinary( stream, false );
-			NiStreamSaveBinary( stream, pSequence->GetUnknown40() );
+			NiStreamSaveBinary( stream, pSequence->GetTextKeyReference() );
 			NiStreamSaveBinary( stream, pSequence->GetTextKeys() );
-			unsigned int numControllers = pSequence->GetNodeCount();
+			unsigned int numControllers = pSequence->GetCount();
 			NiStreamSaveBinary( stream, numControllers );
 			for ( unsigned int i = 0; i < numControllers; i++ ) {
-				stream.SaveCString( pSequence->GetNodeName( i ) );
+				stream.SaveCString( pSequence->GetObjectName( i ) );
 				NiStreamSaveBinary( stream, pSequence->GetController( i ) );
 			}
 		}
@@ -1402,11 +1413,11 @@ bool NiKeyframeManager::IsEqual( NiObject *object ) {
 	}
 
 	NiKeyframeManager *manager = (NiKeyframeManager *)object;
-	if ( GetSequenceCount() != manager->GetSequenceCount() ) {
+	if ( GetQuantity() != manager->GetQuantity() ) {
 		return false;
 	}
 
-	NiTStringMap<Sequence *> *otherSequences = manager->GetSequences();
+	NiTStringMap<Sequence *> *otherSequences = manager->GetMap();
 	NiTMapIterator pos = sequences.GetFirstPos();
 	NiTMapIterator otherPos = otherSequences->GetFirstPos();
 	while ( pos && otherPos ) {
@@ -1419,13 +1430,13 @@ bool NiKeyframeManager::IsEqual( NiObject *object ) {
 		if ( strcmp( name, otherName ) != 0 ) {
 			return false;
 		}
-		const char *filename = sequence->GetFilename();
-		const char *otherFilename = otherSequence->GetFilename();
+		const char *filename = sequence->GetSequenceFileName();
+		const char *otherFilename = otherSequence->GetSequenceFileName();
 		if ( filename && otherFilename ) {
 			if ( strcmp( filename, otherFilename ) != 0 ) {
 				return false;
 			}
-			if ( sequence->GetUnknown08() != otherSequence->GetUnknown08() ) {
+			if ( sequence->GetSequenceFileNum() != otherSequence->GetSequenceFileNum() ) {
 				return false;
 			}
 		} else {
@@ -1437,12 +1448,12 @@ bool NiKeyframeManager::IsEqual( NiObject *object ) {
 			if ( textKeys && !textKeys->IsEqual( otherTextKeys ) ) {
 				return false;
 			}
-			unsigned int numControllers = sequence->GetNodeCount();
-			if ( numControllers != otherSequence->GetNodeCount() ) {
+			unsigned int numControllers = sequence->GetCount();
+			if ( numControllers != otherSequence->GetCount() ) {
 				return false;
 			}
 			for ( unsigned int i = 0; i < numControllers; i++ ) {
-				if ( strcmp( sequence->GetNodeName( i ), otherSequence->GetNodeName( i ) ) != 0 ) {
+				if ( strcmp( sequence->GetObjectName( i ), otherSequence->GetObjectName( i ) ) != 0 ) {
 					return false;
 				}
 				if ( !sequence->GetController( i )->IsEqual( otherSequence->GetController( i ) ) ) {

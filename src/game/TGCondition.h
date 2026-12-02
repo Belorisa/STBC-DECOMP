@@ -30,7 +30,7 @@
 class TGConditionHandler;
 
 // GetObjType's value for a TGCondition.
-#define TGCONDITION_TYPE		0x705
+#define CT_TG_CONDITION		0x705
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class TGCondition : public TGObject {
@@ -41,8 +41,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00442f90 ?FixUpPointers@TGCondition@@UAE_NXZ
 	virtual bool	FixUpPointers( void ) { return true; }
 	// FUNCTION: STBC 0x00442fa0 ?PostFixUp@TGCondition@@UAEXXZ
@@ -88,7 +88,7 @@ Derived classes inline it into their own IsTypeOf (ConditionScript's,
 */
 // FUNCTION: STBC 0x007010a0 @game/TGCondition
 inline bool TGCondition::IsTypeOf( int type ) {
-	if ( type == TGCONDITION_TYPE ) {
+	if ( type == CT_TG_CONDITION ) {
 		return true;
 	}
 	return TGObject::IsTypeOf( type );

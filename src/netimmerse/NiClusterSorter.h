@@ -9,7 +9,7 @@
 	method names are invented.
 
 	Evidence: the vtable at 0x89A764 holds the scalar deleting destructor
-	(0x8225F0), the sort of a list of NiSortedObjects (0x822690), the start
+	(0x8225F0), the sort of a list of NiDrawableItems (0x822690), the start
 	of the walk (0x822830: the walk position at 0x18 set to the count), the
 	next object (0x822840: from the last entry down, NULL at the end) and
 	the release of the entries (0x822860). The constructor (0x822580) keeps
@@ -37,11 +37,11 @@
 
 #include "NiPointer.h"
 #include "NiTList.h"
-#include "NiTopologicalSort.h"
+#include "NiVisibilityMatrix.h"
 #include "NiClusterSortEntry.h"
 
 class NiCamera;
-class NiSortedObject;
+class NiDrawableItem;
 
 // FUNCTION: STBC 0x8225F0 ??_GNiClusterSorter@@UAEPAXI@Z
 class NiClusterSorter {
@@ -49,38 +49,47 @@ public:
 							NiClusterSorter( NiCamera *camera_ );
 	virtual					~NiClusterSorter();
 
-	virtual void			Sort( NiTList<NiSortedObject *> *objects );
+	virtual void			SortNewList( NiTList<NiDrawableItem *> *objects );
 
 	// the sorted objects, last to first
-	virtual void			StartIteration();
-	virtual NiSortedObject *	GetNext();
+	virtual void			BrowseSortedDrawables();
+	virtual NiDrawableItem *	GetNextDrawable();
 
 	// returns the entries to their pool
-	virtual void			RemoveAllEntries();
+	virtual void			FinishedWithList();
 
 	void					SetCamera( NiCamera *camera_ ) { camera = camera_; }
 
 protected:
 	// each cluster sorted by the box minimum on one axis
-	void					SortX();
-	void					SortY();
-	void					SortZ();
+	void					SortClustersX();
+	void					SortClustersY();
+	void					SortClustersZ();
 
 	// each cluster split where the boxes stop overlapping on one axis
-	void					SplitX();
-	void					SplitY();
-	void					SplitZ();
+	void					ClusterX();
+	void					ClusterY();
+	void					ClusterZ();
 
 	// each cluster put in drawing order
-	void					OrderClusters();
+	void					SortClustersTiebreaker();
+
+	// the qsort comparisons of two entries by their box minimum on one axis
+	// (DamageTool.exe's protected static members)
+	static int				XMinCompare( const void *a, const void *b );
+	static int				YMinCompare( const void *a, const void *b );
+	static int				ZMinCompare( const void *a, const void *b );
+	// orders two entries for drawing, for the topological sort
+	static int				Comparator( NiBoxSortableItem *entryA, NiBoxSortableItem *entryB, void *data );
+
 
 	NiPointer<NiCamera>		camera;			// the camera the boxes are taken in
 	int						entryCount;		// entries in use
 	int						entryMax;		// the arrays' size
-	NiBoxSortableItem **	entries;
-	int *					clusterSizes;	// per entry, the entries in the cluster that starts there
+	NiBoxSortableItem **	items;	// AnimOnly.exe 0x45C65D, NiClusterSorter.cpp: m_pItems
+	int *					flags;	// per entry, the entries in the cluster that starts there (AnimOnly.exe 0x45C65D: m_pFlags)
 	int						iterator;		// the walk position, counting down
-	NiTopologicalSort		clusterOrder;	// orders the clusters of more than two entries
+	NiVisibilityMatrix		clusterOrder;	// orders the clusters of more than two entries
 };
 
 #endif /* !__NICLUSTERSORTER_H__ */

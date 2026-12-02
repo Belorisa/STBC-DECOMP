@@ -7,3 +7,6 @@
 {"date": "2026-11-18", "kind": "score", "lane": "yx-on", "commit": "b08d7209ce", "from": 97.1, "to": 100.0, "status": "MATCH"}
 {"date": "2026-11-20", "kind": "try", "lane": "pch-game", "by": "opus", "from": 100.0, "to": 100.0, "how": "game units built without /YX (user's ruling 2026-11-20): exact only with the PCH boundary after its headers; accepted loss, PARKED", "wall": "compiler-state"}
 {"date": "2026-11-20", "kind": "score", "lane": "pch-game", "commit": "bbf1355738", "from": 100.0, "to": 97.1, "status": "DIFF"}
+{"date": "2026-11-23", "kind": "try", "lane": "rewrite-permuter", "by": "opus", "from": 97.1, "to": 97.1, "how": "permute (reader-safe rewrites, depth 3, beam 8, 1 min): 42 variants compiled, no exact; no variant beat the fast path's base 97.6"}
+{"date": "2026-11-23", "kind": "try", "lane": "permute-v2", "by": "opus", "from": 97.1, "to": 97.1, "how": "permute v2: mode site (first divergence other, line 427 (NiAlphaProperty, alpha)); 7 single rewrites, 2 admitted (27 outside the focus, 0 break the function's style over the search); 11 compiled in 7 s (v1: 42); no exact; best 97.6 against the fast path's base 97.6"}
+{"date": "2026-11-25", "kind": "score", "lane": "near-miss-2", "commit": "d3e22b4a8d", "from": 97.1, "to": 100.0, "status": "MATCH"}

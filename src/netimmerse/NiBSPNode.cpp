@@ -8,18 +8,18 @@
 #include "NiBone.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f8b90 _$E30
+// FUNCTION: STBC 0x007f8b90 _$E37
 // FUNCTION: STBC 0x007f8ba0 _$E41
 // FUNCTION: STBC 0x007f8bb0 _$E45
 // FUNCTION: STBC 0x007f8bc0 _$E49
 // FUNCTION: STBC 0x007f8bd0 _$E53
-// FUNCTION: STBC 0x007f8be0 _$E177
-// FUNCTION: STBC 0x007f8bf0 _$E182
-// FUNCTION: STBC 0x007f8c00 _$E186
-// FUNCTION: STBC 0x007f8c50 _$E190
-// FUNCTION: STBC 0x007f8c60 _$E194
-// FUNCTION: STBC 0x007f8c70 _$E119
-// FUNCTION: STBC 0x007f8c80 _$E132
+// FUNCTION: STBC 0x007f8be0 _$E75
+// FUNCTION: STBC 0x007f8bf0 _$E80
+// FUNCTION: STBC 0x007f8c00 _$E84
+// FUNCTION: STBC 0x007f8c50 _$E88
+// FUNCTION: STBC 0x007f8c60 _$E92
+// FUNCTION: STBC 0x007f8c70 _$E99
+// FUNCTION: STBC 0x007f8c80 _$E112
 // FUNCTION: STBC 0x007f8c90 _$E199
 // FUNCTION: STBC 0x007f8ca0 _$E203
 // FUNCTION: STBC 0x007f8cb0 _$E210
@@ -38,10 +38,10 @@ const NiRTTI NiBSPNode::rtti( "NiBSPNode", &NiNode::rtti );
 
 /*
 ================
-NiBSPNode::Register
+NiBSPNode::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7F7D50 ?Register@NiBSPNode@@SAHXZ
+// FUNCTION: STBC 0x7F7D50 ?RegisterLoader@NiBSPNode@@SAHXZ
 NiImplementRegister( NiBSPNode )
 
 /*
@@ -172,15 +172,15 @@ void NiBSPNode::CopyMembers( NiBSPNode *dest ) {
 
 /*
 ================
-NiBSPNode::CreateObject
+NiBSPNode::CreateFromStream
 
 Creates the node and loads it.
 ================
 */
 // FUNCTION: STBC 0x7F8590
-void NiBSPNode::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiBSPNode::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiBSPNode *node = new NiBSPNode;
-	stream.SetLoadRecord( new NiBSPNodeLoadRecord );
+	stream.SetLoadRecord( new NiBSPNode::LinkRecord );
 	node->LoadBinary( stream );
 	object = node;
 }

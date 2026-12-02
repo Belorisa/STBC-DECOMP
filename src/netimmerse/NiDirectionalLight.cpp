@@ -15,18 +15,18 @@
 // FUNCTION: STBC 0x007fa2c0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007fa2f0 _$E34
+// FUNCTION: STBC 0x007fa2f0 _$E41
 // FUNCTION: STBC 0x007fa300 _$E45
 // FUNCTION: STBC 0x007fa310 _$E49
 // FUNCTION: STBC 0x007fa320 _$E53
 // FUNCTION: STBC 0x007fa330 _$E57
-// FUNCTION: STBC 0x007fa340 _$E177
-// FUNCTION: STBC 0x007fa350 _$E182
-// FUNCTION: STBC 0x007fa360 _$E186
-// FUNCTION: STBC 0x007fa3a0 _$E190
-// FUNCTION: STBC 0x007fa3c0 _$E195
-// FUNCTION: STBC 0x007fa3d0 _$E119
-// FUNCTION: STBC 0x007fa3e0 _$E132
+// FUNCTION: STBC 0x007fa340 _$E79
+// FUNCTION: STBC 0x007fa350 _$E84
+// FUNCTION: STBC 0x007fa360 _$E88
+// FUNCTION: STBC 0x007fa3a0 _$E92
+// FUNCTION: STBC 0x007fa3c0 _$E97
+// FUNCTION: STBC 0x007fa3d0 _$E104
+// FUNCTION: STBC 0x007fa3e0 _$E117
 // FUNCTION: STBC 0x007fa3f0 _$E200
 
 // FUNCTION: STBC 0x007f9be0 _$E206
@@ -36,10 +36,10 @@ const NiRTTI NiDirectionalLight::rtti( "NiDirectionalLight", &NiLight::rtti );
 
 /*
 ================
-NiDirectionalLight::Register
+NiDirectionalLight::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7F9C20 ?Register@NiDirectionalLight@@SAHXZ
+// FUNCTION: STBC 0x7F9C20 ?RegisterLoader@NiDirectionalLight@@SAHXZ
 NiImplementRegister( NiDirectionalLight )
 
 /*
@@ -94,7 +94,7 @@ NiObject *NiDirectionalLight::CreateClone() {
 	if ( !extraData || !NiIsExactKindOf( NiCloneExtraData, extraData ) ) {
 		extraData = new NiCloneExtraData( result );
 		assert( extraData );
-		AddExtraData( extraData );
+		PrependExtraData( extraData );
 	}
 	return result;
 }
@@ -112,15 +112,15 @@ void NiDirectionalLight::CopyMembers( NiDirectionalLight *dest ) {
 
 /*
 ================
-NiDirectionalLight::CreateObject
+NiDirectionalLight::CreateFromStream
 
 Creates the light and loads it.
 ================
 */
 // FUNCTION: STBC 0x7F9FB0
-void NiDirectionalLight::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiDirectionalLight::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiDirectionalLight *light = new NiDirectionalLight;
-	stream.SetLoadRecord( new NiDirectionalLightLoadRecord );
+	stream.SetLoadRecord( new NiDirectionalLight::LinkRecord );
 	light->LoadBinary( stream );
 	object = light;
 }

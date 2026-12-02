@@ -26,7 +26,7 @@
 
 #include <string.h>
 
-#include "SortedArray.h"
+#include "TGSortedList.h"
 #include "NiFloatKey.h"
 #include "NiPosKey.h"
 #include "NiRotKey.h"
@@ -47,8 +47,8 @@ public:
 
 	// Reads the animation from the file; 0 when it cannot (name invented).
 	int				Load( char *file );
-	// Takes the animation of the node tree; always 1.
-	int				Unknown6CAAE0( NiNode *node );
+	// Takes the animation of the node tree; always 1 (name invented).
+	int				LoadFromNode( NiNode *node );
 	// Adds a TGNodeAnimation for the object and each object under it that
 	// has keyframe or visibility keys (name invented).
 	void			AddNode( NiAVObject *object );
@@ -65,10 +65,13 @@ public:
 	bool			MovesPelvis( void ) { return movesPelvis; }
 	char *			GetName( void ) { return name; }
 
-	int				Unknown6CB200( TGAnimBlender *blender, bool unknown, float start, float end );
-	int				Unknown6CB450( TGAnimBlender *blender, float start, float duration, bool looping, bool unknownFlag, bool blend, char *nextAnimation );
-	int				Unknown6CBD80( TGAnimBlender *blender );
-	int				Unknown6CC400( TGAnimBlender *blender );
+	// The work of the animation manager's UseAnimation, BlendAnimation,
+	// UseDefault and PositionUsingAnimation, which find the entry and call
+	// these (names invented, after those).
+	int				UseAnimation( TGAnimBlender *blender, bool unknown, float start, float end );
+	int				BlendAnimation( TGAnimBlender *blender, float start, float duration, bool looping, bool unknownFlag, bool blend, char *nextAnimation );
+	int				UseDefault( TGAnimBlender *blender );
+	int				PositionUsingAnimation( TGAnimBlender *blender );
 
 	// The track's frames of one kind, spread evenly over the duration, each
 	// moved from the node's own value toward the keys' (or start's) by an
@@ -82,7 +85,7 @@ public:
 	NiQuaternion	Nearer( const NiQuaternion &p, const NiQuaternion &q );
 
 protected:
-	SortedArray<TGNodeAnimation, const char *>	nodes;	// 0x00 owned, by the node's name (invented name)
+	TGSortedList<TGNodeAnimation, const char *>	nodes;	// 0x00 owned, by the node's name (invented name)
 	char *			name;				// 0x0C owned copy
 	float			length;				// 0x10 seconds
 	bool			special;			// 0x14 SAT_SPECIAL (invented name)

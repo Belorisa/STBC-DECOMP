@@ -45,25 +45,25 @@ void NiTriStripsData::CalculateNormals() {
 			if ( ( j % 2 ) == 0 ) {
 				i0 = base[j - 2];
 				i1 = base[j - 1];
-				i2 = base[j - 0];
+				i2 = base[j - 0];	// LINEAGE: Gamebryo 1.2.2, NiTriStripsData_Win32.cpp: `ui2 = pStripLists[jj - 0];`
 			} else {
 				i0 = base[j - 2];
-				i1 = base[j - 0];
+				i1 = base[j - 0];	// LINEAGE: Gamebryo 1.2.2, NiTriStripsData_Win32.cpp: `ui1 = pStripLists[jj - 0];`
 				i2 = base[j - 1];
 			}
-			side0 = vertices[i1] - vertices[i0];
-			side1 = vertices[i2] - vertices[i1];
+			side0 = vertex[i1] - vertex[i0];
+			side1 = vertex[i2] - vertex[i1];
 			surfaceNormal = side0.Cross( side1 );
 
 			NiPoint3::UnitizeVector( surfaceNormal );
 
-			normals[i0] += surfaceNormal;
-			normals[i1] += surfaceNormal;
-			normals[i2] += surfaceNormal;
+			normal[i0] += surfaceNormal;
+			normal[i1] += surfaceNormal;
+			normal[i2] += surfaceNormal;
 		}
 
 		base += stripLengths[stripIndex];
 	}
 
-	NiPoint3::UnitizeVectors( normals, vertexCount );
+	NiPoint3::UnitizeVectors( normal, vertexCount );
 }

@@ -29,7 +29,7 @@
 #define __TGANIMBLENDER_H__
 
 #include "NiTimeController.h"
-#include "SortedArray.h"
+#include "TGSortedList.h"
 #include "TGAnimNode.h"
 #include "TGAnimTrack.h"
 #include "TGPoolManager.h"
@@ -66,10 +66,12 @@ public:
 	virtual void			SetTarget( NiObjectNET *target_ );
 	virtual bool			TargetIsRequiredType() const;
 
-	// Starts the blender at the game time.
-	virtual void			VirtualSlot20();
-	// NiAVObject's NiRTTI: the type the target must have.
-	virtual const NiRTTI *	VirtualSlot21();
+	// Starts the blender at the game time (name invented, after the lineage's
+	// NiKeyframeManager::Start(), the same slot of a controller).
+	virtual void			Start();
+	// NiAVObject's NiRTTI: the type the target must have (name invented, after
+	// NiKeyframeManager::GetTargetRTTI, Gamebryo 1.1.2, which has this body).
+	virtual const NiRTTI *	GetTargetRTTI();
 
 							TGAnimBlender();
 
@@ -80,7 +82,7 @@ public:
 	void					SetAnimationName( char *name );
 	void					SetBlendTime( float time );
 	float					GetBlendTime( void ) { return blendTime; }
-	float					GetUnknown48( void ) { return unknown48; }
+	float					GetMaxIdleTime( void ) { return maxIdleTime; }	// invented name
 	bool					IsAnimating( void );
 
 	// Have the animation manager play the animation of the name on the
@@ -124,17 +126,17 @@ protected:
 								}
 							}
 
-	SortedArray<TGAnimTrack, const char *>	tracks;	// 0x30 owned, by node name
+	TGSortedList<TGAnimTrack, const char *>	tracks;	// 0x30 owned, by node name
 	NiNode *				rootNode;				// 0x3C the target's root node, when the target is a TGAnimNode
 	float					blendTime;				// 0x40 seconds
 	float					startTime;				// 0x44 the game time playing last changed
-	float					unknown48;				// 0x48 seconds; TGAnimNode removes an idle blender older than this
+	float					maxIdleTime;				// 0x48 seconds; TGAnimNode removes an idle blender older than this (name invented)
 	bool					playing;				// 0x4C
 	char *					animationName;			// 0x50 owned copy; what Start plays
 	// how Start plays the animation: blended in, alongside the others or
 	// not, taking the default; set by TGAnimNode
 	bool					blend;					// 0x54
-	bool					unknown55;				// 0x55 the flag Start passes on
+	bool					looping;				// 0x55 the flag Start passes on: the animation entry's BlendAnimation loops the tracks with it (name invented)
 	bool					exclusive;				// 0x56
 	bool					useDefault;				// 0x57
 	TGAnimCallbackPtr		callback;				// 0x58

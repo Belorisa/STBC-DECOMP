@@ -25,26 +25,26 @@
 #include "NiBezierPatch.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiBezierCylinderLoadRecord
-
-The record CreateObject hands the stream: NiAVObject's link IDs only. The
-class name is invented.
-
-Evidence: CreateObject (0x850A30) allocates 0x28 bytes and stores the vptr
-0x89B070 after the property link ID array at 0x10; its destructor
-(0x850B60) frees the array.
-================
-*/
-// FUNCTION: STBC 0x850B40 ??_GNiBezierCylinderLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x850B60 ??1NiBezierCylinderLoadRecord@@UAE@XZ
-class NiBezierCylinderLoadRecord : public NiAVObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x851190 ??_GNiBezierCylinder@@UAEPAXI@Z
 class NiBezierCylinder : public NiBezierPatch {
 public:
+	/*
+	================
+	NiBezierCylinder::LinkRecord
+
+	The record CreateFromStream hands the stream: NiAVObject's link IDs only. The
+	class name is DamageTool.exe's convention (no build shows this one).
+
+	Evidence: CreateFromStream (0x850A30) allocates 0x28 bytes and stores the vptr
+	0x89B070 after the property link ID array at 0x10; its destructor
+	(0x850B60) frees the array.
+	================
+	*/
+	// FUNCTION: STBC 0x850B40 ??_GLinkRecord@NiBezierCylinder@@UAEPAXI@Z
+	// FUNCTION: STBC 0x850B60 ??1LinkRecord@NiBezierCylinder@@UAE@XZ
+	class LinkRecord : public NiAVObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x851180 ?GetRTTI@NiBezierCylinder@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -61,47 +61,49 @@ public:
 	virtual					~NiBezierCylinder();
 
 	// retessellates at the level, when it differs from the current one and
-	// does not exceed slot 40's; the cylinder has a single tessellator
-	virtual void			VirtualSlot39( unsigned char level_ );
-	// the highest level, which falls as unknown160 grows
-	virtual unsigned char	VirtualSlot40();
-	virtual unsigned int	VirtualSlot41( float, float );
-	virtual void			VirtualSlot43( float, float );
-	virtual void			VirtualSlot44( unsigned char level_ );
-	virtual void			VirtualSlot45( unsigned char level_ );
-	virtual bool			VirtualSlot46( unsigned short, unsigned short, unsigned short, unsigned short );
+	// does not exceed GetMaxLevel's; the cylinder has a single tessellator
+	virtual void			SetLevel( unsigned char level_ );
+	// the highest level, which falls as innerRows grows
+	virtual unsigned char	GetMaxLevel();
+	virtual unsigned int	AddVertex( float, float );
+	virtual void			ComputeWeights( float, float );
+	virtual void			TessellateUniform( unsigned char level_ );
+	virtual void			TessellateAdaptive( unsigned char level_ );
+	virtual bool			ExceedsFlatnessTolerance( unsigned short, unsigned short, unsigned short, unsigned short );
 
-	// TODO identity: 2 ^ slot 40's level + 1, the vertices along the
-	// tessellated curve
-	virtual unsigned short	VirtualSlot47();
-	// TODO identity: unknown160 + 2
-	virtual unsigned short	VirtualSlot48();
-	// TODO identity: refines the strip of the grid from the point first,
-	// recursing while its rows split; slot 45 passes 0, its level, 0 and a
-	// scratch buffer of three words a row
-	virtual void			VirtualSlot49( unsigned char depth, unsigned char level_, unsigned short first, unsigned short *columns );
+	// 2 ^ GetMaxLevel's level + 1, the grid points along the curve (name
+	// invented)
+	virtual unsigned short	GetCurvePointCount();
+	// innerRows + 2, the grid points along the straight edge across the two
+	// curves (name invented)
+	virtual unsigned short	GetEdgePointCount();
+	// refines the strip of the grid from the point first, recursing while
+	// its rows split; TessellateAdaptive passes 0, its level, 0 and a scratch
+	// buffer of three words a row (name invented)
+	virtual void			RefineStrip( unsigned char depth, unsigned char level_, unsigned short first, unsigned short *columns );
 
-							NiBezierCylinder( unsigned short degree_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool unknown08 );
+							NiBezierCylinder( unsigned short degree_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool computeNormals );
 							NiBezierCylinder();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
 protected:
-	// the clone gets unknown160 (see the definition for its quirk)
+	// the clone gets innerRows (see the definition for its quirk)
 	void					CopyMembers( NiBezierCylinder *dest );
 
-	// TODO identity: sets unknown160 when it differs and the current level
-	// allows it (Unknown84D020), then retessellates; nothing in retail calls it
-	void					Unknown84CFB0( unsigned char unknown160_ );
-	// unknown160 (name invented; the debug copy calls it out of line, AnimOnly.exe 0x4F72D0)
-	unsigned char			GetUnknown160() const { return unknown160; }
-	// TODO identity: the largest unknown160 the current level allows, the
-	// inverse of slot 40; nothing in retail calls it
-	unsigned char			Unknown84D020();
+	// sets innerRows when it differs and the current level allows it
+	// (GetMaxInnerRows), then retessellates; nothing in retail calls it
+	// (name invented)
+	void					SetInnerRows( unsigned char innerRows_ );
+	// (name invented; the debug copy calls it out of line, AnimOnly.exe 0x4F72D0)
+	unsigned char			GetInnerRows() const { return innerRows; }
+	// the largest innerRows the current level allows, the inverse of
+	// GetMaxLevel; nothing in retail calls it (name invented)
+	unsigned char			GetMaxInnerRows();
 
 	// the first entries of the power tables (the name is invented)
 	void					AllocatePowers();
@@ -109,12 +111,14 @@ protected:
 	void					ComputeBinomials();
 
 	unsigned short			order;				// degree + 1: the entries of binomials and the power tables (the name is invented)
-	unsigned short			unknown14E;			// degree - 1: the entries of unknown154
+	// the second derivative's ("bend") basis, which the flatness test
+	// weighs (names invented)
+	unsigned short			bendOrder;			// degree - 1: the entries of bendBinomials
 	float *					binomials;			// owned: C( degree, i ) for i = 0..degree (the name is invented)
-	float *					unknown154;			// owned: C( degree - 2, i ) for i = 0..degree - 2 (TODO identity)
-	float *					powers;				// owned: t ^ i, filled by slot 43 (the name is invented)
-	float *					complementPowers;	// owned: ( 1 - t ) ^ i, filled by slot 43 (the name is invented)
-	unsigned char			unknown160;			// streamed; lowers slot 40's level (TODO identity)
+	float *					bendBinomials;		// owned: C( degree - 2, i ) for i = 0..degree - 2
+	float *					powers;				// owned: t ^ i, filled by ComputeWeights (the name is invented)
+	float *					complementPowers;	// owned: ( 1 - t ) ^ i, filled by ComputeWeights (the name is invented)
+	unsigned char			innerRows;			// streamed: the grid rows tessellated between the two curves; lowers GetMaxLevel's level (name invented)
 };
 
 NiRegisterStream( NiBezierCylinder );

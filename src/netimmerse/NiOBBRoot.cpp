@@ -7,17 +7,17 @@
 #include "NiDynamicEffect.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00823950 _$E37
+// FUNCTION: STBC 0x00823950 _$E44
 // FUNCTION: STBC 0x00823960 _$E48
 // FUNCTION: STBC 0x00823970 _$E52
 // FUNCTION: STBC 0x00823980 _$E56
 // FUNCTION: STBC 0x00823990 _$E60
-// FUNCTION: STBC 0x008239a0 _$E177
-// FUNCTION: STBC 0x008239b0 _$E184
-// FUNCTION: STBC 0x008239c0 _$E188
+// FUNCTION: STBC 0x008239a0 _$E75
+// FUNCTION: STBC 0x008239b0 _$E82
+// FUNCTION: STBC 0x008239c0 _$E86
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x008238d0 _$E195
+// FUNCTION: STBC 0x008238d0 _$E93
 // FUNCTION: STBC 0x008238f0 _$E17
 // FUNCTION: STBC 0x00823910 _$E15
 // FUNCTION: STBC 0x00823920 _$E23
@@ -66,14 +66,13 @@ Nothing changes when the transform is the one the root holds.
 */
 // FUNCTION: STBC 0x823760
 void NiOBBRoot::Transform( const NiMatrix3 &rotate_, const NiPoint3 &translate_, float scale_ ) {
-	if ( translate == translate_ && scale == scale_ && rotate == rotate_ ) {
-		return;
+	if ( translate != translate_ || scale != scale_ || rotate != rotate_ ) {
+		rotate = rotate_;
+		translate = translate_;
+		scale = scale_;
+		transformChanged = true;
+		changeStamp++;
 	}
-	rotate = rotate_;
-	translate = translate_;
-	scale = scale_;
-	transformChanged = true;
-	changeStamp++;
 }
 
 /*

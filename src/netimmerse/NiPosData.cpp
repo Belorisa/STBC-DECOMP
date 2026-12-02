@@ -12,8 +12,8 @@
 #include "NiTextKeyExtraData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007a6350 _$E250
-// FUNCTION: STBC 0x007a6370 _$E249
+// FUNCTION: STBC 0x007a6350 _$E148
+// FUNCTION: STBC 0x007a6370 _$E147
 // FUNCTION: STBC 0x007a6380 _$E17
 // FUNCTION: STBC 0x007a6390 _$E14
 // FUNCTION: STBC 0x007a63a0 _$E16
@@ -24,26 +24,26 @@
 // FUNCTION: STBC 0x007a63f0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007a6400 _$E30
-// FUNCTION: STBC 0x007a6410 _$E29
+// FUNCTION: STBC 0x007a6400 _$E37
+// FUNCTION: STBC 0x007a6410 _$E36
 // FUNCTION: STBC 0x007a6420 _$E56
 // FUNCTION: STBC 0x007a6430 _$E55
 // FUNCTION: STBC 0x007a6470 _$E60
 // FUNCTION: STBC 0x007a6480 _$E59
 
-// FUNCTION: STBC 0x007a5c80 _$E243
-// FUNCTION: STBC 0x007a5c90 _$E239
-// FUNCTION: STBC 0x007a5cb0 _$E242
-// FUNCTION: STBC 0x007a5cc0 _$E240
+// FUNCTION: STBC 0x007a5c80 _$E141
+// FUNCTION: STBC 0x007a5c90 _$E137
+// FUNCTION: STBC 0x007a5cb0 _$E140
+// FUNCTION: STBC 0x007a5cc0 _$E138
 // DATA: STBC 0x9A0438 ?rtti@NiPosData@@2VNiRTTI@@B
 const NiRTTI NiPosData::rtti( "NiPosData", &NiObject::rtti );
 
 /*
 ================
-NiPosData::Register
+NiPosData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7A5CE0 ?Register@NiPosData@@SAHXZ
+// FUNCTION: STBC 0x7A5CE0 ?RegisterLoader@NiPosData@@SAHXZ
 NiImplementRegister( NiPosData )
 
 /*
@@ -71,13 +71,13 @@ NiObject *NiPosData::CreateClone() {
 
 /*
 ================
-NiPosData::CreateObject
+NiPosData::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7A5EA0
-void NiPosData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiPosData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiPosData *data = new NiPosData;
-	stream.SetLoadRecord( new NiPosDataLoadRecord );
+	stream.SetLoadRecord( new NiPosData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }

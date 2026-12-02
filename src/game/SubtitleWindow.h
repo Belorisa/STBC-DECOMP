@@ -35,7 +35,7 @@ class TGParagraph;
 class TGString;
 
 // GetObjType's value for a SubtitleWindow (the type its Cast checks).
-#define SUBTITLEWINDOW_TYPE		0x8115
+#define CT_SUBTITLE_WINDOW		0x8115
 
 // The subtitle positions (the SWIG constants SubtitleWindow.SM_*).
 #define SM_BRIDGE				0
@@ -75,8 +75,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );

@@ -27,7 +27,7 @@
 class TGEvent;
 
 // GetObjType's value for a TGTimer.
-#define TGTIMER_TYPE			0x103
+#define CT_TGTIMER			0x103
 
 // A duration that never runs out (-1). A variable, not a constant: its
 // users load it from memory.
@@ -43,8 +43,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -61,12 +61,14 @@ public:
 	float			GetDuration( void ) { return duration; }
 	void			SetDuration( float duration ) { this->duration = duration; }
 	TGEvent *		GetEvent( void ) { return event; }
-	// The next timer in the manager's list (invented name). TGTimerManager::Update
-	// clears it through this setter: retail keeps that store ahead of the
-	// duration's load, which an inline setter's own `this` gives and a direct
-	// store doesn't (docs/c2-backend.md, "Scheduling"); the schedule is the only
-	// evidence.
-	void			SetNext( TGTimer *next_ ) { next = next_; }
+	// The next timer in the manager's list (the setter's name is invented,
+	// after SWON's GetNextTimer). SWON's Placement Tool build has this setter
+	// as a function of its own (Tesla_pt.exe 0xD3E1B0, storing the pointer its
+	// GetNextTimer reads, named by TGTimerQueue.cpp's assert
+	// "pTimer->GetNextTimer() == 0"), and its timer queue clears a timer's
+	// link through it when the timer leaves the queue (0xD3D6C6:
+	// SetNextTimer( 0 )), as TGTimerManager::ProcessTimers does here.
+	void			SetNextTimer( TGTimer *timer ) { nextTimer = timer; }
 	void			SetEvent( TGEvent *event );
 	void			ReleaseEvent( void );						// invented name
 
@@ -74,22 +76,25 @@ public:
 
 	static TGTimer *	GetTGTimerPtr( long id );
 
-	static bool		SaveTimers( TGStream *stream );				// invented name
+	// SWON's name: Tesla_pt.exe 0xD37CBD (TGTimer.cpp) writes a true and the timer for
+	// every registered timer whose event is saved, then a false, reporting
+	// "TGTimer::SerializeCollection: ERROR: pTimer->Serialize returned FALSE.", as this does.
+	static bool		SerializeCollection( TGStream *stream );
 	static bool		LoadTimers( TGStream *stream );				// invented name
 	static void		ReleaseTimerTable( void );					// invented name
 	static void		RemoveAllTimers( void );					// invented name
 	static void		DeleteAllTimers( void );					// invented name
 
 protected:
-	static bool		AddTimer( TGTimer *timer );					// invented name
+	static bool		AddTGTimerPtr( TGTimer *timer );			// SWON's name (Tesla_pt.exe 0xD37A9B: files the timer in the table by ID)
 	static bool		RemoveTimer( TGTimer *timer );				// invented name
 
 	float			nextTime;				// 0x08 when the event is sent next
 	float			delay;					// 0x0C between sends
 	float			duration;				// 0x10 from timerStart; TIMER_FOREVER for no end
 	float			timerStart;				// 0x14
-	TGEvent *		event;					// 0x18 a reference held; an ID between ReadFromStream and PostFixUp
-	TGTimer *		next;					// 0x1C the next timer due in the manager's list; an ID between ReadFromStream and PostFixUp
+	TGEvent *		event;					// 0x18 a reference held; an ID between UnSerialize and PostFixUp
+	TGTimer *		nextTimer;				// 0x1C (SWON's m_pNextTimer: Tesla_pt.exe 0xD374CD, TGTimer.cpp) the next timer due in the manager's list; an ID between UnSerialize and PostFixUp
 
 	friend class TGTimerList;
 	friend class TGTimerManager;

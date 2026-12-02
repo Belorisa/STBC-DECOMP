@@ -10,11 +10,12 @@ source decides and which ones its unit's context decides. Read `README.md` for h
 
 - **A context flip is a pairwise exchange, nothing else:** the same instruction sequence and frame size, with two
   spilled locals' frame slots exchanged and the callee-saved registers that load them exchanged with them, or one load
-  scheduled one instruction away. GraphicsMenu::ChangeDisplayMode (0x554040: slots 0x20/0x40, EBX/EBP),
-  MapWindow::Unknown500F50 (0x500F50: slots 0x18/0x1C, EDI/EBP), MultiplayerWindow::SelectServerHandler (0x506200:
-  slots 0x30/0x34 and 0x40/0x44, EDI/EBP), OptimizedSelectTarget's constructor (0x4888A0: one `mov edx, [esp+0x1C]`
+  scheduled one instruction away. GraphicsMenu::ChangeDisplayMode (0x554040: slots 0x20/0x40, EBX/EBP; exact in
+  main's build, listed declaration-sensitive),
+  MapWindow::CreateStalkLines *(open)* (0x500F50: slots 0x18/0x1C, EDI/EBP), MultiplayerWindow::SelectServerHandler *(open)* (0x506200:
+  slots 0x30/0x34 and 0x40/0x44, EDI/EBP), OptimizedSelectTarget's constructor *(open)* (0x4888A0: one `mov edx, [esp+0x1C]`
   before or after the `add esp, 4` of an operator delete). A diff with other instructions, another frame size or
-  another call set is not this wall, even if part of it is a slot swap: Unknown500F50 also calls the NiPointer
+  another call set is not this wall, even if part of it is a slot swap: CreateStalkLines also calls the NiPointer
   constructor out of line where retail doesn't, and that part is source. `tools/sibling.py flips --all` classes every
   annotated pair; `decomp.flip_kind` reads ours against retail the same way but also masks member displacements.
   {asm: mov edi, dword ptr [esp + 0x18]; mov ebp, dword ptr [esp + 0x1c]}
@@ -45,13 +46,14 @@ source decides and which ones its unit's context decides. Read `README.md` for h
 
 - **Large frame/register walls in that chain are the first context candidates:** when measured, about one open
   register wall in eight read as the same instructions with only frame slots and registers moved, and one in four as
-  one schedule shift. The large ones of the first kind are CharacterClass::ReadFromStream (0x66E220),
+  one schedule shift. The large ones of the first kind were CharacterClass::UnSerialize (0x66E220),
   OptimizedSelectTarget::OptimizedSelectTarget (0x48A340), OptimizedFireScript::OptimizedFireScript (0x481CC0) and
-  NiOBBox::TestIntersection (0x829860); the first three sit in units of the UtopiaApp.h chain and are expected to move
-  as those headers gain retail's declarations, not from edits to their bodies. The reading is not proof: two of the
-  same reading outside the chain matched from their own statements (NiBezierPatch::CreateSets 0x832C30 from its SDK
-  debug copy, lineage.md; NiBezierTriangle3::Unknown83B370). Those three are the NiTListBlock
-  operand-order walls (walls.md) that flip per caller: the same context reading fits them. Smaller walls of the same
+  NiOBBox::TestIntersection (0x829860); the first three sit in units of the UtopiaApp.h chain. The reading is not
+  proof, and it doesn't rule out the body: CharacterClass::UnSerialize matched from its own statements (the member
+  array indexed directly, walls.md's NiTListBlock entry), NiOBBox::TestIntersection from the lineage text (x87.md),
+  and two of the same reading outside the chain likewise (NiBezierPatch::CreateSets 0x832C30 from its SDK debug copy,
+  lineage.md; NiBezierTriangle3::CreateTriangle2). The two constructors are NiTListBlock operand-order walls (walls.md)
+  that flip per caller *(open)*. Smaller walls of the same
   reading, and walls in units outside the chain (under a third of them were inside it, against 45% of all written
   functions), are not predicted by the demo: work them as spellings first.
 
@@ -64,6 +66,6 @@ source decides and which ones its unit's context decides. Read `README.md` for h
   DamageTool's 0x438770, byte-identical to retail's 0x498250). A copy that differs (the damage code's Clip, Build,
   SetUpSceneGraph, ProcessTri's parameter counts) is an older revision: take nothing from it without retail's own
   pushes, `ret N` or loads. Making `this` const or non-const can move a body's registers in this tree even though the
-  original's const-ness is proven: NiTriStrips::GetTriangleIndices (0x80EF80) matches const and loses its match
-  non-const, while DamageTool's byte-identical GetPickInfo is non-const, so its body differs from the original's
+  original's const-ness is proven: NiTriStrips::GetPickInfo (0x80EF80) matches const and loses its match
+  non-const, while DamageTool's byte-identical copy is non-const, so its body differs from the original's
   somewhere. Keep a match over such a change and note it at the declaration.

@@ -29,7 +29,7 @@ class TorpedoAmmoType;
 class TorpedoSystemProperty;
 
 // The type TorpedoSystem::Cast (0x57AFF0) checks.
-#define TORPEDOSYSTEM_TYPE		0x801E
+#define CT_TORPEDO_SYSTEM		0x801E
 
 // The player's torpedo system used a torpedo (the SWIG constant ET_PLAYER_TORPEDO_COUNT_CHANGED).
 #define ET_PLAYER_TORPEDO_COUNT_CHANGED	0x800067
@@ -51,8 +51,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -66,8 +66,8 @@ public:
 
 	// ShipSubsystem
 	virtual void	SetProperty( SubsystemProperty *property_ );
-	virtual void	VirtualSlot26( TGStream *stream );
-	virtual void	VirtualSlot27( TGStream *stream );
+	virtual void	WriteNetState( TGStream *stream );
+	virtual void	ReadNetState( TGStream *stream );
 
 	// WeaponSystem
 	virtual void	SetGroupFireMode( int mode );
@@ -119,7 +119,7 @@ TorpedoSystem::IsTypeOf
 */
 // FUNCTION: STBC 0x0057b0a0
 inline bool TorpedoSystem::IsTypeOf( int type ) {
-	if ( type == TORPEDOSYSTEM_TYPE ) {
+	if ( type == CT_TORPEDO_SYSTEM ) {
 		return true;
 	}
 	return WeaponSystem::IsTypeOf( type );

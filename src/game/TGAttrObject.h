@@ -34,8 +34,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -51,7 +51,7 @@ public:
 	virtual bool	SetAttrInt( AttrType type, int value );
 
 protected:
-	TGAttrTable *	attributes;				// 0x08 NULL until the first SetAttrValue or ReadFromStream
+	TGAttrTable *	attributes;				// 0x08 NULL until the first SetAttrValue or UnSerialize
 };
 
 /*

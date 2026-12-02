@@ -12,7 +12,10 @@
 // FUNCTION: STBC 0x00810dd0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00810de0 _$E30
+// FUNCTION: STBC 0x00810e30 _$E58
+
+// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
+// FUNCTION: STBC 0x00810de0 _$E37
 // FUNCTION: STBC 0x00810df0 _$E41
 // FUNCTION: STBC 0x00810e00 _$E45
 // FUNCTION: STBC 0x00810e10 _$E49
@@ -25,10 +28,10 @@ const NiRTTI NiWireframeProperty::rtti( "NiWireframeProperty", &NiProperty::rtti
 
 /*
 ================
-NiWireframeProperty::Register
+NiWireframeProperty::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x810760 ?Register@NiWireframeProperty@@SAHXZ
+// FUNCTION: STBC 0x810760 ?RegisterLoader@NiWireframeProperty@@SAHXZ
 NiImplementRegister( NiWireframeProperty )
 
 // FUNCTION: STBC 0x008108b0 _$E70
@@ -39,23 +42,23 @@ NiPointer<NiWireframeProperty> NiWireframeProperty::defaultProperty;
 /*
 ===============================================================================
 
-	NiWireframePropertyInit (name invented)
+	_NiWireframePropertyInit (DamageTool.exe's name)
 
 	A file-scope object whose constructor creates the default property and
 	whose destructor releases it.
 
 ===============================================================================
 */
-class NiWireframePropertyInit {
+class _NiWireframePropertyInit {
 public:
-	// FUNCTION: STBC 0x810930 ??0NiWireframePropertyInit@@QAE@XZ
-	NiWireframePropertyInit() { NiWireframeProperty::defaultProperty = new NiWireframeProperty; }
-	~NiWireframePropertyInit() { NiWireframeProperty::defaultProperty = 0; }
+	// FUNCTION: STBC 0x810930 ??0_NiWireframePropertyInit@@QAE@XZ
+	_NiWireframePropertyInit() { NiWireframeProperty::defaultProperty = new NiWireframeProperty; }
+	~_NiWireframePropertyInit() { NiWireframeProperty::defaultProperty = 0; }
 };
 
 // FUNCTION: STBC 0x00810910 _$E75
 // FUNCTION: STBC 0x008109d0 _$E73
-static NiWireframePropertyInit init;
+static _NiWireframePropertyInit init;
 
 /*
 ================
@@ -73,16 +76,29 @@ NiObject *NiWireframeProperty::CreateClone() {
 
 /*
 ================
-NiWireframeProperty::CreateObject
+NiWireframeProperty::CopyMembers
+
+NiWireframeProperty has no members of its own: NiProperty's are copied.
+CreateClone expands it. The name is DamageTool.exe's, as for the other properties' copies.
+================
+*/
+// FUNCTION: STBC 0x810A70
+void NiWireframeProperty::CopyMembers( NiWireframeProperty *dest ) {
+	NiProperty::CopyMembers( dest );
+}
+
+/*
+================
+NiWireframeProperty::CreateFromStream
 
 Creates the property and loads it, with a record for NiObjectNET's link
 IDs.
 ================
 */
 // FUNCTION: STBC 0x810A80
-void NiWireframeProperty::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiWireframeProperty::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiWireframeProperty *wireframe = new NiWireframeProperty;
-	stream.SetLoadRecord( new NiWireframePropertyLoadRecord );
+	stream.SetLoadRecord( new NiWireframeProperty::LinkRecord );
 	wireframe->LoadBinary( stream );
 	object = wireframe;
 }

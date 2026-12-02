@@ -96,7 +96,7 @@ public:
 protected:
 	// 0x00-0x1B are not modelled yet.
 	int				maxBoundKeys;			// 0x00
-	NiTList<int>	unknown04;			// 0x04 the locked keys (BindKey's BIND_LOCK_KEY); two items per block (the constructor 0x559860); its NewItem is NiTList<int>'s (0x486880), shared with TGInputManager::keysDown
+	NiTList<int>	unknown04;			// 0x04 the locked keys (BindKey's BIND_LOCK_KEY); two items per block (the constructor 0x559860); its AllocNode is NiTList<int>'s (0x486880), shared with TGInputManager::keysDown
 	NiTMap<int, NiTList<KeyBind *> *>	keyBinds;	// 0x1C the bindings of each key (invented name)
 
 	// Declared for the SWIG wrappers that call them.

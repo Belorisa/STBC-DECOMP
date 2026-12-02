@@ -46,7 +46,7 @@ class TGMouseEvent;
 class TGParagraph;
 
 // GetObjType's value for a TopWindow.
-#define TOPWINDOW_TYPE			0x810E
+#define CT_TOP_WINDOW			0x810E
 
 // The input events the key bindings send the top window (the App constants).
 #define ET_INPUT_SELF_DESTRUCT					0x8001DD
@@ -84,8 +84,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -169,9 +169,10 @@ protected:
 	bool			keyboardInputAllowed;	// 0x54
 	bool			mouseInputAllowed;		// 0x55
 	int				cutsceneState;			// 0x58 a cutsceneState_t
-	float			unknown5C;				// 0x5C StartCutscene's and EndCutscene's time
-	float			unknown60;				// 0x60 likewise
-	float			unknown64;				// 0x64 StartCutscene's second argument
+	// the letterbox bars' move in and out (names invented)
+	float			letterboxTime;			// 0x5C StartCutscene's and EndCutscene's time
+	float			letterboxTimeLeft;		// 0x60 likewise, counted down each frame
+	float			letterboxHeight;		// 0x64 StartCutscene's second argument
 	TGIcon *		letterboxTop;			// 0x68 deleted with the window when it has no parent (invented name)
 	TGIcon *		letterboxBottom;		// 0x6C likewise (invented name)
 	long			fadeIconID;				// 0x70 the icon of the screen fade (invented name)

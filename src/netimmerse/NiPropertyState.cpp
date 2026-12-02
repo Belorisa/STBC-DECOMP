@@ -11,7 +11,7 @@
 // FUNCTION: STBC 0x00820ad0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00820b00 _$E30
+// FUNCTION: STBC 0x00820b00 _$E37
 // FUNCTION: STBC 0x00820b10 _$E41
 // FUNCTION: STBC 0x00820b20 _$E45
 // FUNCTION: STBC 0x00820b30 _$E49
@@ -60,7 +60,8 @@ Shares the properties of state; the copy starts unreferenced.
 */
 // FUNCTION: STBC 0x8204E0 ??0NiPropertyState@@QAE@ABV0@@Z
 NiPropertyState::NiPropertyState( const NiPropertyState &state ) {
-	for ( int i = 0; i < NiProperty::MAX_TYPES; i++ ) {
+	unsigned int i;
+	for ( i = 0; i < NiProperty::MAX_TYPES; i++ ) {
 		properties[i] = state.properties[i];
 	}
 	refCount = 0;
@@ -113,7 +114,8 @@ Takes the properties of state; the reference count stays.
 */
 // FUNCTION: STBC 0x820930 ??4NiPropertyState@@QAEAAV0@ABV0@@Z
 NiPropertyState &NiPropertyState::operator=( const NiPropertyState &state ) {
-	for ( int i = 0; i < NiProperty::MAX_TYPES; i++ ) {
+	unsigned int i;
+	for ( i = 0; i < NiProperty::MAX_TYPES; i++ ) {
 		properties[i] = state.properties[i];
 	}
 	return *this;
@@ -129,7 +131,8 @@ references.
 */
 // FUNCTION: STBC 0x820980 ?GetProperties@NiPropertyState@@QBEXPAPAVNiProperty@@@Z
 void NiPropertyState::GetProperties( NiProperty **properties_ ) const {
-	for ( int i = 0; i < NiProperty::MAX_TYPES; i++ ) {
+	unsigned int i;
+	for ( i = 0; i < NiProperty::MAX_TYPES; i++ ) {
 		properties_[i] = properties[i];
 	}
 }

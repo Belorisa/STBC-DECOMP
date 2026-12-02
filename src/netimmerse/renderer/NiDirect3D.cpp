@@ -1,0 +1,2372 @@
+// NiDirect3D.cpp -- the Direct3D 7 renderer
+
+#include "NiRTLib.h"
+#include <stdio.h>
+#include <string.h>
+
+#include "NiDirect3D.h"
+#include "NiCamera.h"
+#include "NiColor.h"
+#include "NiDDImage.h"
+#include "NiRawImageData.h"
+#include "NiLight.h"
+#include "NiTrianglesData.h"
+#include "NiTriShapeData.h"
+#include "NiTriStripData.h"
+#include "NiTriStripsData.h"
+#include "NiLinesData.h"
+#include "NiParticlesData.h"
+#include "NiTextureProperty.h"
+#include "NiPropertyState.h"
+#include "NiTextureEffect.h"
+
+// The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
+// FUNCTION: STBC 0x007bfad0 _$E37
+// FUNCTION: STBC 0x007bfae0 _$E65
+// FUNCTION: STBC 0x007bfaf0 _$E69
+// FUNCTION: STBC 0x007bfb00 _$E73
+// FUNCTION: STBC 0x007bfb10 _$E77
+// FUNCTION: STBC 0x007bfb20 _$E99
+// FUNCTION: STBC 0x007bfb30 _$E41
+// FUNCTION: STBC 0x007bfb40 _$E48
+// FUNCTION: STBC 0x007bfb50 _$E61
+// FUNCTION: STBC 0x007bfb60 _$E104
+// FUNCTION: STBC 0x007bfb70 _$E191
+// FUNCTION: STBC 0x007bfb80 _$E216
+// FUNCTION: STBC 0x007bfb90 _$E220
+// FUNCTION: STBC 0x007bfba0 _$E227
+// FUNCTION: STBC 0x007bfbb0 _$E210
+// FUNCTION: STBC 0x007bfbc0 _$E235
+// FUNCTION: STBC 0x007bfbd0 _$E259
+// FUNCTION: STBC 0x007bfbe0 _$E239
+// FUNCTION: STBC 0x007bfbf0 _$E263
+// FUNCTION: STBC 0x007bfc00 _$E164
+// FUNCTION: STBC 0x007bfc10 _$E243
+// FUNCTION: STBC 0x007bfc20 _$E247
+// FUNCTION: STBC 0x007bfc30 _$E251
+// FUNCTION: STBC 0x007bfc40 _$E255
+// FUNCTION: STBC 0x007bfc50 _$E139
+// FUNCTION: STBC 0x007bfc60 _$E174
+// FUNCTION: STBC 0x007bfc70 _$E109
+// FUNCTION: STBC 0x007bfc80 _$E144
+// FUNCTION: STBC 0x007bfc90 _$E149
+// FUNCTION: STBC 0x007bfca0 _$E267
+
+// The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
+// FUNCTION: STBC 0x007c4ca0 _$E280
+// FUNCTION: STBC 0x007bfa70 _$E17
+// FUNCTION: STBC 0x007bfa90 _$E15
+// FUNCTION: STBC 0x007bfaa0 _$E23
+// FUNCTION: STBC 0x007bfac0 _$E21
+
+// FUNCTION: STBC 0x007bfcb0 _$E273
+// FUNCTION: STBC 0x007bfcd0 _$E270
+// DATA: STBC 0x9A1160 ?rtti@NiD3DRender@@2VNiRTTI@@B
+const NiRTTI NiD3DRender::rtti( "NiD3DRender", &NiRender::rtti );
+
+// DATA: STBC 0x9A1740 ?errorString@NiD3DRender@@2PADA
+char NiD3DRender::errorString[256];
+
+/*
+================
+NiD3DRender::RegisterLoader
+
+Nothing calls it: the stream registers no renderer.
+================
+*/
+// FUNCTION: STBC 0x7BFCF0 ?RegisterLoader@NiD3DRender@@SAHXZ
+NiImplementRegister( NiD3DRender )
+
+/*
+================
+NiD3DRender::NiD3DRender
+
+Nothing is created here: the creation functions build the frame buffer, the
+device and the managers.
+================
+*/
+// FUNCTION: STBC 0x7BFE40
+NiD3DRender::NiD3DRender() {
+	frameBuffer = 0;
+	direct3D = 0;
+	device = 0;
+	renderState = 0;
+	texturePipeline = 0;
+	lightManager = 0;
+	textureManager = 0;
+	backgroundColor = 0;
+	clearStencil = 0;
+	flags = 0;
+	nearDistance = 0.1f;
+	depthRange = 100.0f;
+
+	screenPerspective._11 = 2.0f;
+	screenPerspective._21 = 0.0f;
+	screenPerspective._31 = -1.0f;
+	screenPerspective._41 = 0.0f;
+	screenPerspective._12 = 0.0f;
+	screenPerspective._22 = 2.0f;
+	screenPerspective._32 = -1.0f;
+	screenPerspective._42 = 0.0f;
+	screenPerspective._13 = 0.0f;
+	screenPerspective._23 = 0.0f;
+	screenPerspective._33 = 1.0f;
+	screenPerspective._43 = 0.0f;
+	screenPerspective._14 = 0.0f;
+	screenPerspective._24 = 0.0f;
+	screenPerspective._34 = 1.0f;
+	screenPerspective._44 = 0.0f;
+
+	screenOrthographic._11 = 2.0f;
+	screenOrthographic._21 = 0.0f;
+	screenOrthographic._31 = -1.0f;
+	screenOrthographic._41 = 0.0f;
+	screenOrthographic._12 = 0.0f;
+	screenOrthographic._22 = 2.0f;
+	screenOrthographic._32 = -1.0f;
+	screenOrthographic._42 = 0.0f;
+	screenOrthographic._13 = 0.0f;
+	screenOrthographic._23 = 0.0f;
+	screenOrthographic._33 = 1.0f;
+	screenOrthographic._43 = 0.0f;
+	screenOrthographic._14 = 0.0f;
+	screenOrthographic._24 = 0.0f;
+	screenOrthographic._34 = 0.0f;
+	screenOrthographic._44 = 1.0f;
+
+	memset( &identityTransform, 0, sizeof( identityTransform ) );
+	identityTransform._11 = identityTransform._22 = identityTransform._33 = identityTransform._44 = 1.0f;
+
+	cameraRight = NiPoint3::UNIT_X;
+	cameraUp = NiPoint3::UNIT_Y;
+	vertexBufferManager = 0;
+
+	memset( &zBufferFormat16, 0, sizeof( zBufferFormat16 ) );
+	memset( &zBufferFormatDeep, 0, sizeof( zBufferFormatDeep ) );
+	memset( &zBufferFormatStencil, 0, sizeof( zBufferFormatStencil ) );
+	memset( &zBufferFormat, 0, sizeof( zBufferFormat ) );
+
+	memset( &viewport, 0, sizeof( viewport ) );
+	viewport.dwX = 0;
+	viewport.dwY = 0;
+	viewport.dwWidth = 1;
+	viewport.dwHeight = 1;
+	viewport.dvMinZ = 0.0f;
+	viewport.dvMaxZ = 1.0f;
+
+	clipping = true;
+	transformAndLight = false;
+	multipassVertices = false;
+	inScene = false;
+}
+
+/*
+================
+NiD3DRender::GetCompatibleDeviceDesc
+
+Copies the device of the given kind on the application's DirectDraw object
+into device, and checks that it can render in the mode and at the bit depth
+of the front surface. Returns 0 on success, otherwise the reason: 1 the bit
+depth, 5 no fullscreen, 6 no window, 7 and 8 no device of the kind (7 for
+kind 0, 8 for kinds 1 and 2), 9 kind 3, 10 a surface is missing.
+
+Kinds 0 and 1 take the software device, kind 2 the transform and lighting
+device or else the hardware one, kind 3 the transform and lighting device.
+Kind 3 fails with 9 even when it copied the device (an original quirk).
+================
+*/
+// FUNCTION: STBC 0x7C0160
+// PARKED: frame: the debug NetImmerse 3.1's statements (AnimOnly 0x50DB40); same instructions, retail's frame is 0x10 larger (two more 4-byte slots after the device list: framemap)
+int NiD3DRender::GetCompatibleDeviceDesc( IDirectDraw7 *directDraw, int mode, IDirectDrawSurface7 *front, IDirectDrawSurface7 *back,
+								int kind, Ni3DDeviceDesc &device ) {
+	if ( !back || !front ) {
+		return 10;
+	}
+
+	NiTList<Ni3DDeviceDesc *> devices( 2 );
+	DDDeviceObject::CharacterizeDirectDrawObject( directDraw, 0, &devices );
+
+	Ni3DDeviceDesc *rgbDevice = 0;
+	Ni3DDeviceDesc *halDevice = 0;
+	Ni3DDeviceDesc *tnlHalDevice = 0;
+	Ni3DDeviceDesc *tnlOnlyDevice = 0;	// (name invented)
+	NiTListIterator pos = devices.GetHeadPos();
+	while ( pos ) {
+		Ni3DDeviceDesc *candidate = devices.GetNext( pos );
+		if ( candidate->GetDeviceGuid() == &IID_IDirect3DHALDevice ) {
+			halDevice = candidate;
+		} else if ( candidate->GetDeviceGuid() == &IID_IDirect3DTnLHalDevice ) {
+			tnlHalDevice = candidate;
+			tnlOnlyDevice = candidate;
+		} else if ( candidate->GetDeviceGuid() == &IID_IDirect3DRGBDevice ) {
+			rgbDevice = candidate;
+		}
+	}
+
+	int error = 0;
+	switch ( kind ) {
+	case 0:
+		if ( rgbDevice ) {
+			device = *rgbDevice;
+		} else {
+			error = 7;
+		}
+		break;
+	case 1:
+		if ( rgbDevice ) {
+			device = *rgbDevice;
+		} else {
+			error = 8;
+		}
+		break;
+	case 2:
+		if ( tnlHalDevice ) {
+			device = *tnlHalDevice;
+		} else if ( halDevice ) {
+			device = *halDevice;
+		} else {
+			error = 8;
+		}
+		break;
+	case 3:
+		if ( tnlOnlyDevice ) {
+			device = *tnlOnlyDevice;
+		}
+		error = 9;
+		break;
+	}
+
+	while ( devices.GetSize() ) {
+		delete devices.RemoveHead();
+	}
+	if ( error ) {
+		return error;
+	}
+
+	if ( mode == RENDER_FULLSCREEN ) {
+		if ( !device.IsFullscreen() ) {
+			return 5;
+		}
+	} else if ( !device.IsWindowed() ) {
+		return 6;
+	}
+
+	DDSURFACEDESC2 desc;
+	memset( &desc, 0, sizeof( desc ) );
+	desc.dwSize = sizeof( desc );
+	front->GetSurfaceDesc( &desc );
+	unsigned int bitDepth = desc.ddpfPixelFormat.dwRGBBitCount;
+	if ( bitDepth == 16 || ( bitDepth == 32 && ( device.GetFlags() & DEVICE_DESC_RENDERS_32_BIT ) ) ) {
+		return 0;
+	}
+	return 1;
+}
+
+/*
+================
+NiD3DRender::QueryDirect3D
+
+The Direct3D interface of the DirectDraw object.
+================
+*/
+inline bool NiD3DRender::QueryDirect3D( DDDeviceObject *directDraw ) {
+	if ( directDraw->directDraw->QueryInterface( IID_IDirect3D7, (void **)&direct3D ) != DD_OK ) {
+		Error( "Creation failed: Could not query Direct3D from DirectDraw" );
+		return false;
+	}
+	return true;
+}
+
+/*
+================
+NiD3DRender::Create
+
+Fullscreen takes the preferred fullscreen device, a window the preferred
+device on the primary display, and either falls back to software. The
+focus window defaults to the rendering window.
+================
+*/
+// FUNCTION: STBC 0x7C09C0 ?Create@NiD3DRender@@SAPAV1@HIIIPAUHWND__@@0PAVNi3DDeviceDesc@@@Z
+NiD3DRender *NiD3DRender::Create( int mode, unsigned int width, unsigned int height, unsigned int flags,
+									HWND window, HWND focusWindow, Ni3DDeviceDesc *device ) {
+	Message( "(Creation): Attempting to create Direct3D renderer" );
+	NiImage::imageCreator = NiDDImage::CreateDDImage;
+	if ( !focusWindow ) {
+		focusWindow = window;
+	}
+
+	int frameBufferMode = FRAMEBUFFER_WINDOWED;
+	if ( mode == RENDER_FULLSCREEN ) {
+		frameBufferMode = FRAMEBUFFER_FLIPPING;
+		if ( !device ) {
+			device = DDDeviceObject::GetFullscreenDevice();
+		}
+	} else if ( !device ) {
+		device = DDDeviceObject::GetWindowedDevice();
+	}
+	if ( !device ) {
+		device = DDDeviceObject::GetSoftwareDevice();
+	}
+	if ( !device ) {
+		Error( "Creation failed: Could not find any Direct3D-compatible 3D hardware or software" );
+		return 0;
+	}
+
+	NiD3DRender *render = new NiD3DRender;
+	DDDeviceObject *directDraw = DDFramebuffer::InitDevice( frameBufferMode, device );
+	bool success = directDraw && render->QueryDirect3D( directDraw )
+		&& render->CreateDeviceAndBuffers( directDraw, mode, flags, width, height, window, focusWindow, 0, 0 );
+	if ( !success ) {
+		if ( render->direct3D ) {
+			render->direct3D->Release();
+			render->direct3D = 0;
+		}
+		if ( directDraw ) {
+			directDraw->DecRefCount();
+		}
+		delete render;
+		return 0;
+	}
+	directDraw->DecRefCount();
+	Message( "(Creation): Renderer creation successful" );
+	return render;
+}
+
+/*
+================
+NiD3DRender::Create
+
+As Create, on the application's own DirectDraw object, display device and
+front and back surfaces; the window is also the focus window.
+================
+*/
+// FUNCTION: STBC 0x7C0C90 ?Create@NiD3DRender@@SAPAV1@HIPAUHWND__@@PAUIDirectDraw7@@PAUIDirectDrawSurface7@@2PAVNi3DDeviceDesc@@@Z
+NiD3DRender *NiD3DRender::Create( int mode, unsigned int flags, HWND window, IDirectDraw7 *directDraw,
+											  IDirectDrawSurface7 *front, IDirectDrawSurface7 *back,
+											  Ni3DDeviceDesc *device ) {
+	Message( "(Creation): Attempting to create Direct3D renderer from app-supplied buffers" );
+	NiImage::imageCreator = NiDDImage::CreateDDImage;
+	if ( !device || !back || !front ) {
+		return 0;
+	}
+
+	NiD3DRender *render = new NiD3DRender;
+	DDDeviceObject *appDirectDraw = DDFramebuffer::InitDeviceFromDDraw( directDraw, device );
+	bool success = appDirectDraw && render->QueryDirect3D( appDirectDraw )
+		&& render->CreateDeviceAndBuffers( appDirectDraw, mode, flags, 0, 0, window, window, front, back );
+	if ( !success ) {
+		if ( render->direct3D ) {
+			render->direct3D->Release();
+			render->direct3D = 0;
+		}
+		if ( appDirectDraw ) {
+			appDirectDraw->DecRefCount();
+		}
+		delete render;
+		return 0;
+	}
+	appDirectDraw->DecRefCount();
+	Message( "(Creation): Renderer creation successful" );
+	return render;
+}
+
+/*
+================
+NiD3DRender::~NiD3DRender
+
+Destroys the managers, the cached geometry, the device and the frame
+buffers, logging each step.
+================
+*/
+// FUNCTION: STBC 0x7C0EA0
+// FUNCTION: STBC 0x7C0130 ??_GNiD3DRender@@UAEPAXI@Z
+NiD3DRender::~NiD3DRender() {
+	Message( "(Shutdown): Shutting down D3D Renderer" );
+
+	delete lightManager;
+	delete texturePipeline;
+
+	Message( "(Shutdown): Destroying cached geometry data" );
+	NiTMapIterator pos = cachedGeometryData.GetFirstPos();
+	NiD3DRender::VBData *data = 0;
+	while ( pos ) {
+		unsigned int key;
+		cachedGeometryData.GetNext( pos, key, data );
+		if ( data ) {
+			if ( data->vertexBuffer && data->vertexBuffer->Release() ) {
+				Warning( "(Shutdown): Vertex buffer has extra reference" );
+			}
+			delete data;
+		}
+	}
+	cachedGeometryData.RemoveAll();
+	Message( "(Shutdown): Finished destroying cached geometry data" );
+
+	Message( "(Shutdown): Destroying texture manager" );
+	if ( textureManager ) {
+		textureManager->Release();
+	}
+	Message( "(Shutdown): Finished destroying texture manager" );
+
+	if ( renderState ) {
+		renderState->DecRefCount();
+	}
+
+	if ( device ) {
+		Message( "(Shutdown): Releasing D3D device" );
+		device->Release();
+		device = 0;
+		Message( "(Shutdown): Released D3D device" );
+	}
+	if ( direct3D ) {
+		direct3D->Release();
+		direct3D = 0;
+	}
+
+	delete vertexBufferManager;
+	frameBuffer = 0;
+
+	Message( "(Shutdown): Destroying framebuffers" );
+	for ( unsigned int i = 0; i < frameBuffers.GetSize(); i++ ) {
+		if ( frameBuffers.GetAt( i ) ) {
+			frameBuffers.GetAt( i )->DecRefCount();
+			frameBuffers.SetAt( i, 0 );
+		}
+	}
+	Message( "(Shutdown): Finished destroying framebuffers" );
+
+	Message( "(Shutdown): Finished shutting down D3D Renderer" );
+}
+
+/*
+================
+NiD3DRender::GetDirectDraw
+================
+*/
+// FUNCTION: STBC 0x7C1320
+IDirectDraw7 *NiD3DRender::GetDirectDraw() {
+	return frameBuffer->directDraw->directDraw;
+}
+
+/*
+================
+NiD3DRender::BeginPaint
+
+Starts a frame: once the surfaces are usable, resets the per-frame state of
+the managers and begins the scene.
+================
+*/
+// FUNCTION: STBC 0x7C1330
+void NiD3DRender::BeginPaint( NiCamera *camera ) {
+	NiRender::BeginPaint( camera );
+	if ( LostSurfaceRestore() ) {
+		textureManager->NextFrame();
+		lightManager->NextFrame();
+		renderState->NextFrame();
+		texturePipeline->ResetPasses();
+		if ( device->BeginScene() == D3D_OK ) {
+			inScene = true;
+		}
+	}
+}
+
+/*
+================
+NiD3DRender::EndPaint
+
+Ends the scene, and counts the presentation on the back buffer image.
+================
+*/
+// FUNCTION: STBC 0x7C13A0
+void NiD3DRender::EndPaint() {
+	NiRender::EndPaint();
+	if ( inScene ) {
+		if ( device->EndScene() == D3D_OK ) {
+			inScene = false;
+			NiImage *image = frameBuffer->backImage;
+			if ( image ) {
+				image->changeCount++;
+			}
+		}
+	}
+}
+
+/*
+================
+NiD3DRender::SetAntiAliasing
+================
+*/
+// FUNCTION: STBC 0x7C13E0
+void NiD3DRender::SetAntiAliasing( bool enable ) {
+	renderState->SetAntiAlias( enable );
+}
+
+/*
+================
+NiD3DRender::SetWBuffering
+================
+*/
+// FUNCTION: STBC 0x7C1400
+void NiD3DRender::SetWBuffering( bool enable ) {
+	renderState->SetWBuffer( enable );
+}
+
+/*
+================
+NiD3DRender::GetMaxFogValue
+================
+*/
+// FUNCTION: STBC 0x7C1420
+float NiD3DRender::GetMaxFogValue() {
+	return renderState->GetMaxFogValue();
+}
+
+/*
+================
+NiD3DRender::SetMaxFogValue
+
+Sets the render state's value, kept above zero, and its reciprocal less one.
+================
+*/
+// FUNCTION: STBC 0x7C1430
+void NiD3DRender::SetMaxFogValue( float fogValue ) {
+	renderState->SetMaxFogValue( fogValue );
+}
+
+/*
+================
+NiD3DRender::SwapBuffers
+
+Shows the back buffer of the current frame buffer.
+================
+*/
+// FUNCTION: STBC 0x7C1480
+bool NiD3DRender::SwapBuffers() {
+	return frameBuffer->SwapBuffers();
+}
+
+/*
+================
+NiD3DRender::ClearBuffer
+
+Clears the current frame buffer: its back buffer (flag 1), the stencil
+buffer (flag 2, when the z-buffer format has one) and the z-buffer (flag 4),
+inside the rectangle given as fractions of the frame buffer (left, right,
+top, bottom, from the bottom up), or all of it.
+================
+*/
+// FUNCTION: STBC 0x7C1490
+void NiD3DRender::ClearBuffer( const NiRect<float> *rect, unsigned int flags ) {
+	if ( frameBuffer->IsLost() && !LostSurfaceRestore() ) {
+		return;
+	}
+
+	DWORD stencil = ( ( flags & 2 ) && ( this->flags & 0x80 ) ) ? D3DCLEAR_STENCIL : 0;
+	DWORD clearFlags = ( flags & 1 ) | ( ( flags >> 1 ) & 2 ) | stencil;
+
+	D3DRECT clearRect;
+	if ( !rect ) {
+		clearRect.x1 = clearRect.y1 = 0;
+		clearRect.x2 = frameBuffer->width;
+		clearRect.y2 = frameBuffer->height;
+	} else {
+		float width = (float)frameBuffer->width;
+		float height = (float)frameBuffer->height;
+		clearRect.x1 = (LONG)( width * rect->left );
+		clearRect.y1 = (LONG)( ( 1.0f - rect->top ) * height );
+		clearRect.x2 = (LONG)( width * rect->right );
+		clearRect.y2 = (LONG)( ( 1.0f - rect->bottom ) * height );
+	}
+
+	viewport.dwWidth = frameBuffer->width;
+	viewport.dwHeight = frameBuffer->height;
+	device->SetViewport( &viewport );
+	device->Clear( 1, &clearRect, clearFlags, backgroundColor, 1.0f, clearStencil );
+}
+
+/*
+================
+NiD3DRender::SetBackgroundColor
+
+The color the frame buffer is cleared to.
+================
+*/
+// FUNCTION: STBC 0x7C15D0
+bool NiD3DRender::SetBackgroundColor( const NiColor &color ) {
+	backgroundColor = RGB_MAKE( (unsigned char)( color.r * 255.0f ), (unsigned char)( color.g * 255.0f ), (unsigned char)( color.b * 255.0f ) );
+	return true;
+}
+
+/*
+================
+NiD3DRender::SetStencilClear
+
+Sets the value the stencil buffer is cleared to.
+================
+*/
+// FUNCTION: STBC 0x7C1620
+void NiD3DRender::SetStencilClear( unsigned int clear ) {
+	clearStencil = clear;
+}
+
+/*
+================
+NiD3DRender::GetBuffer
+
+The current frame buffer's back (1) or front (2) image; a frame buffer
+without a front image shows its back image.
+================
+*/
+// FUNCTION: STBC 0x7C1630
+NiImage *NiD3DRender::GetBuffer( int which ) {
+	NiImage *image = 0;
+	if ( frameBuffer->GetImage( which, image ) ) {
+		return image;
+	}
+	return 0;
+}
+
+/*
+================
+NiD3DRender::GetBackbufferWidth
+
+The width of the current frame buffer.
+================
+*/
+// FUNCTION: STBC 0x7C1670
+unsigned int NiD3DRender::GetBackbufferWidth() {
+	return frameBuffer->GetWidth();
+}
+
+/*
+================
+NiD3DRender::GetBackbufferHeight
+
+The height of the current frame buffer.
+================
+*/
+// FUNCTION: STBC 0x7C1680
+unsigned int NiD3DRender::GetBackbufferHeight() {
+	return frameBuffer->GetHeight();
+}
+
+/*
+================
+NiD3DRender::GetBackbufferBitsPerPixel
+================
+*/
+// FUNCTION: STBC 0x7C1690
+unsigned int NiD3DRender::GetBackbufferBitsPerPixel() {
+	return frameBuffer->pixelFormat.bitsPerPixel;
+}
+
+/*
+================
+NiD3DRender::PurgeEffect
+
+Drops a light that is being deleted from the light manager; other effects
+need nothing.
+================
+*/
+// FUNCTION: STBC 0x7C16A0
+void NiD3DRender::PurgeEffect( NiDynamicEffect *effect ) {
+	NiLight *light = NiDynamicCast( NiLight, effect );
+	if ( light ) {
+		lightManager->RemoveLight( light );
+	}
+}
+
+/*
+================
+NiD3DRender::SetCameraData
+
+Sets the camera: the view transform from its frame, the projection from
+its frustum and the viewport from the port, a fraction of the frame
+buffer from the bottom up.
+================
+*/
+// FUNCTION: STBC 0x7C16F0
+void NiD3DRender::SetCameraData( const NiPoint3 &location, const NiPoint3 &direction, const NiPoint3 &up,
+								 const NiPoint3 &right, const NiFrustum &frustum, const NiRect<float> &port ) {
+	viewTransform._11 = right.x;
+	viewTransform._12 = up.x;
+	viewTransform._13 = direction.x;
+	viewTransform._21 = right.y;
+	viewTransform._22 = up.y;
+	viewTransform._23 = direction.y;
+	viewTransform._31 = right.z;
+	viewTransform._32 = up.z;
+	viewTransform._33 = direction.z;
+	viewTransform._41 = -location.Dot( right );
+	viewTransform._42 = -location.Dot( up );
+	viewTransform._43 = -location.Dot( direction );
+	viewTransform._14 = viewTransform._24 = viewTransform._34 = 0.0f;
+	viewTransform._44 = 1.0f;
+	device->SetTransform( D3DTRANSFORMSTATE_VIEW, &viewTransform );
+
+	modelRight = cameraRight = right;
+	modelUp = cameraUp = up;
+
+	if ( texturePipeline ) {
+		texturePipeline->UpdateCameraTransforms( direction, up, right, location.x, location.y, location.z );
+	}
+
+	nearDistance = frustum.nearDistance;
+	depthRange = frustum.farDistance - frustum.nearDistance;
+	float width = frustum.right - frustum.left;
+	float centerX = frustum.left + frustum.right;
+	float height = frustum.top - frustum.bottom;
+	float centerY = frustum.bottom + frustum.top;
+	float invDepth = 1.0f / depthRange;
+	projectionTransform._11 = 2.0f / width;
+	projectionTransform._21 = 0.0f;
+	projectionTransform._31 = -( centerX / width );
+	projectionTransform._41 = 0.0f;
+	projectionTransform._12 = 0.0f;
+	projectionTransform._22 = 2.0f / height;
+	projectionTransform._32 = -( centerY / height );
+	projectionTransform._42 = 0.0f;
+	projectionTransform._13 = 0.0f;
+	projectionTransform._23 = 0.0f;
+	projectionTransform._33 = invDepth * frustum.farDistance;
+	projectionTransform._43 = -( invDepth * frustum.nearDistance ) * frustum.farDistance;
+	screenPerspective._33 = projectionTransform._33;
+	screenPerspective._43 = projectionTransform._43;
+	projectionTransform._14 = 0.0f;
+	projectionTransform._24 = 0.0f;
+	projectionTransform._34 = 1.0f;
+	projectionTransform._44 = 0.0f;
+	device->SetTransform( D3DTRANSFORMSTATE_PROJECTION, &projectionTransform );
+
+	DDFramebuffer *buffer = frameBuffer;
+	D3DVIEWPORT7 portViewport;
+	memset( &portViewport, 0, sizeof( portViewport ) );
+	portViewport.dwX = (DWORD)( buffer->width * port.left );
+	portViewport.dwY = (DWORD)( ( 1.0f - port.top ) * buffer->height );
+	portViewport.dwWidth = (DWORD)( ( port.right - port.left ) * buffer->width );
+	portViewport.dwHeight = (DWORD)( ( port.top - port.bottom ) * buffer->height );
+	portViewport.dvMinZ = 0.0f;
+	portViewport.dvMaxZ = 1.0f;
+	device->SetViewport( &portViewport );
+
+	if ( renderState ) {
+		renderState->SetCameraRange( frustum.nearDistance, frustum.farDistance );
+	}
+
+}
+
+/*
+================
+NiD3DRender::UseClipPlanes
+
+Only notes whether there are culling planes; the planes are not used.
+================
+
+*/
+// FUNCTION: STBC 0x7C1A60
+void NiD3DRender::UseClipPlanes( NiPlane **planes, unsigned int count, unsigned int sideCount, unsigned int planeMask ) {
+	clipping = count != 0;
+
+}
+
+/*
+================
+NiD3DRender::SetModelTransform
+
+Sets the world transform of the object drawn next, and the camera's right
+and up vectors in its model space.
+================
+*/
+// FUNCTION: STBC 0x7C1A80
+void NiD3DRender::SetModelTransform( const NiPoint3 &translate, const NiMatrix3 &rotate, float scale ) {
+	D3DMATRIX world;
+	world._11 = rotate.GetEntry( 0, 0 ) * scale;
+	world._12 = rotate.GetEntry( 1, 0 ) * scale;
+	world._13 = rotate.GetEntry( 2, 0 ) * scale;
+	world._21 = rotate.GetEntry( 0, 1 ) * scale;
+	world._22 = rotate.GetEntry( 1, 1 ) * scale;
+	world._23 = rotate.GetEntry( 2, 1 ) * scale;
+	world._31 = rotate.GetEntry( 0, 2 ) * scale;
+	world._32 = rotate.GetEntry( 1, 2 ) * scale;
+	world._33 = rotate.GetEntry( 2, 2 ) * scale;
+	world._41 = translate.x;
+	world._42 = translate.y;
+	world._43 = translate.z;
+	world._14 = world._24 = world._34 = 0.0f;
+	world._44 = 1.0f;
+
+	device->SetTransform( D3DTRANSFORMSTATE_WORLD, &world );
+	renderState->SetModelTransform( scale, rotate, translate );
+
+	modelRight = scale * ( cameraRight * rotate );
+	modelUp = scale * ( cameraUp * rotate );
+}
+
+/*
+================
+NiD3DRender::PushScreenPolyTransform
+
+Inside a scene: restores the saved bound and puts identity view and world
+transforms on the device, with one of the two fixed projections.
+================
+*/
+// FUNCTION: STBC 0x7C1BF0
+void NiD3DRender::PushScreenPolyTransform( bool orthographic ) {
+	if ( inScene ) {
+		NiRender::PushScreenPolyTransform( orthographic );
+		currentBound = screenBound;
+		device->SetTransform( D3DTRANSFORMSTATE_VIEW, &identityTransform );
+		device->SetTransform( D3DTRANSFORMSTATE_WORLD, &identityTransform );
+		if ( orthographic == true ) {
+			device->SetTransform( D3DTRANSFORMSTATE_PROJECTION, &screenOrthographic );
+		} else {
+			device->SetTransform( D3DTRANSFORMSTATE_PROJECTION, &screenPerspective );
+		}
+	}
+}
+
+/*
+================
+NiD3DRender::PopScreenPolyTransform
+
+Puts the camera's view and projection transforms back on the device.
+================
+*/
+// FUNCTION: STBC 0x7C1C70
+void NiD3DRender::PopScreenPolyTransform() {
+	device->SetTransform( D3DTRANSFORMSTATE_VIEW, &viewTransform );
+	device->SetTransform( D3DTRANSFORMSTATE_PROJECTION, &projectionTransform );
+}
+
+/*
+================
+NiD3DRender::RenderShape
+
+Draws an indexed triangle list (NiTriShapeData), with its world bound.
+================
+*/
+// FUNCTION: STBC 0x7C1CA0
+void NiD3DRender::RenderShape( NiTriShapeData *data, const NiBound &bound ) {
+	if ( inScene && data->GetTriList() && data->GetActiveTriangleCount() ) {
+		currentBound = bound;
+		DrawPrimitive( D3DPT_TRIANGLELIST, data->GetActiveVertexCount(), data->GetTriList(),
+			data->GetActiveTriangleCount() * 3, data, 0, 0, 0 );
+	}
+}
+
+/*
+================
+NiD3DRender::RenderTriangles
+
+Draws a triangle list without indices: three vertices per triangle.
+================
+*/
+// FUNCTION: STBC 0x7C1D10
+void NiD3DRender::RenderTriangles( NiTriBasedGeomData *data, const NiBound &bound ) {
+	if ( inScene ) {
+		currentBound = bound;
+		DrawPrimitive( D3DPT_TRIANGLELIST, data->GetActiveTriangleCount() * 3, 0, 0, data, 0, 0, 0 );
+	}
+}
+
+/*
+================
+NiD3DRender::RenderTristrip
+
+Draws one triangle strip without indices.
+================
+*/
+// FUNCTION: STBC 0x7C1D60
+void NiD3DRender::RenderTristrip( NiTriBasedGeomData *data, const NiBound &bound ) {
+	if ( inScene ) {
+		currentBound = bound;
+		DrawPrimitive( D3DPT_TRIANGLESTRIP, data->GetActiveVertexCount(), 0, 0, data, 0, 0, 0 );
+	}
+}
+
+/*
+================
+NiD3DRender::RenderTristrips
+
+Draws the triangle strips of an NiTriStripsData, with its world bound.
+================
+*/
+// FUNCTION: STBC 0x7C1DB0
+void NiD3DRender::RenderTristrips( NiTriStripsData *data, const NiBound &bound ) {
+	if ( inScene && data->GetStripLists() && data->GetStripCount() ) {
+		currentBound = bound;
+		DrawMultiPrimitive( D3DPT_TRIANGLESTRIP, data->GetActiveVertexCount(), data->GetStripCount(),
+			data->GetStripLists(), data->GetStripLengths(), data );
+	}
+}
+
+/*
+================
+NiD3DRender::RenderPoints
+
+Draws the active particles of an NiParticlesData as camera-facing squares:
+each particle's four corners lie its size times the radius along the
+camera's right and up vectors (modelRight and modelUp, in the model
+space) from its vertex, as two triangles each.
+================
+*/
+// FUNCTION: STBC 0x7C1E10
+void NiD3DRender::RenderPoints( NiParticlesData *data, const NiBound &bound ) {
+	if ( !inScene ) {
+		return;
+	}
+	unsigned short particleCount = data->GetActiveParticleCount();
+	if ( !particleCount ) {
+		return;
+	}
+	currentBound = bound;
+
+	unsigned int vertexCount = particleCount * 4;
+	renderState->UpdateRenderState( propertyState );
+	texturePipeline->UpdatePipeline( *propertyState, effectState, data->GetNormals() != 0, 1 );
+	lightManager->SetState( effectState, propertyState->GetTexture()->GetImage() != 0,
+		propertyState->GetTextureMode(), propertyState->GetVertexColor() );
+	texturePipeline->SetupRenderingPass();
+	unsigned short *indices = vertexBufferManager->ResizeTempPointConnectivity( vertexCount );
+
+	float radius = data->GetRadius();
+	NiColorA *colors = data->GetColors();
+	float *sizes = data->GetSizes();
+	NiPoint3 *vertices = data->GetVertices();
+	NiPoint3 *normals = data->GetNormals();
+	// the corner offsets: down and right, down and left
+	NiPoint3 downRight = ( modelUp - modelRight ) * radius;
+	NiPoint3 downLeft = ( modelUp + modelRight ) * radius;
+	unsigned int i;
+
+	if ( normals ) {
+		IDirect3DVertexBuffer7 *vertexBuffer = vertexBufferManager->GetBuffer(
+			D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_DIFFUSE | D3DFVF_TEX1, vertexCount );
+		if ( !vertexBuffer ) {
+			return;
+		}
+		NiD3DParticleNormalVertex *vertex = 0;
+		DWORD size;
+		if ( vertexBuffer->Lock( DDLOCK_WRITEONLY | DDLOCK_DISCARDCONTENTS, (void **)&vertex, &size ) != D3D_OK ) {
+			return;
+		}
+		if ( colors ) {
+			for ( i = 0; i < particleCount; i++ ) {
+				int a = FloatToInt( colors->a * 255.0f );
+				int r = FloatToInt( colors->r * 255.0f );
+				int g = FloatToInt( colors->g * 255.0f );
+				int b = FloatToInt( colors->b * 255.0f );
+				D3DCOLOR color = ( ( ( ( ( a << 8 ) | r ) << 8 ) | g ) << 8 ) | b;
+				NiPoint3 left = *sizes * downLeft;
+				NiPoint3 right = *sizes * downRight;
+				NiPoint3 corner;
+				NiPoint3 normal = *normals;
+
+				corner = *vertices - left;
+				vertex->x = corner.x;
+				vertex->y = corner.y;
+				vertex->z = corner.z;
+				vertex->nx = normal.x;
+				vertex->ny = normal.y;
+				vertex->nz = normal.z;
+				vertex->color = color;
+				vertex->u = 0.0f;
+				vertex->v = 0.0f;
+				vertex++;
+				corner = *vertices - right;
+				vertex->x = corner.x;
+				vertex->y = corner.y;
+				vertex->z = corner.z;
+				vertex->nx = normal.x;
+				vertex->ny = normal.y;
+				vertex->nz = normal.z;
+				vertex->color = color;
+				vertex->u = 1.0f;
+				vertex->v = 0.0f;
+				vertex++;
+				corner = left + *vertices;
+				vertex->x = corner.x;
+				vertex->y = corner.y;
+				vertex->z = corner.z;
+				vertex->nx = normal.x;
+				vertex->ny = normal.y;
+				vertex->nz = normal.z;
+				vertex->color = color;
+				vertex->u = 1.0f;
+				vertex->v = 1.0f;
+				vertex++;
+				corner = right + *vertices;
+				vertex->x = corner.x;
+				vertex->y = corner.y;
+				vertex->z = corner.z;
+				vertex->nx = normal.x;
+				vertex->ny = normal.y;
+				vertex->nz = normal.z;
+				vertex->color = color;
+				vertex->u = 0.0f;
+				vertex->v = 1.0f;
+				vertex++;
+
+				vertices++;
+				colors++;
+				sizes++;
+				normals++;
+			}
+		} else {
+			for ( i = 0; i < particleCount; i++ ) {
+				NiPoint3 left = *sizes * downLeft;
+				NiPoint3 right = *sizes * downRight;
+				NiPoint3 corner;
+				NiPoint3 normal = *normals;
+
+				corner = *vertices - left;
+				vertex->x = corner.x;
+				vertex->y = corner.y;
+				vertex->z = corner.z;
+				vertex->nx = normal.x;
+				vertex->ny = normal.y;
+				vertex->nz = normal.z;
+				vertex->color = 0xFFFFFFFF;
+				vertex->u = 0.0f;
+				vertex->v = 0.0f;
+				vertex++;
+				corner = *vertices - right;
+				vertex->x = corner.x;
+				vertex->y = corner.y;
+				vertex->z = corner.z;
+				vertex->nx = normal.x;
+				vertex->ny = normal.y;
+				vertex->nz = normal.z;
+				vertex->color = 0xFFFFFFFF;
+				vertex->u = 1.0f;
+				vertex->v = 0.0f;
+				vertex++;
+				corner = left + *vertices;
+				vertex->x = corner.x;
+				vertex->y = corner.y;
+				vertex->z = corner.z;
+				vertex->nx = normal.x;
+				vertex->ny = normal.y;
+				vertex->nz = normal.z;
+				vertex->color = 0xFFFFFFFF;
+				vertex->u = 1.0f;
+				vertex->v = 1.0f;
+				vertex++;
+				corner = right + *vertices;
+				vertex->x = corner.x;
+				vertex->y = corner.y;
+				vertex->z = corner.z;
+				vertex->nx = normal.x;
+				vertex->ny = normal.y;
+				vertex->nz = normal.z;
+				vertex->color = 0xFFFFFFFF;
+				vertex->u = 0.0f;
+				vertex->v = 1.0f;
+				vertex++;
+
+				vertices++;
+				sizes++;
+				normals++;
+			}
+		}
+		vertexBuffer->Unlock();
+		device->DrawIndexedPrimitiveVB( D3DPT_TRIANGLELIST, vertexBuffer, 0, vertexCount, indices, particleCount * 6, 0 );
+	} else {
+		IDirect3DVertexBuffer7 *vertexBuffer = vertexBufferManager->GetBuffer(
+			D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1, vertexCount );
+		if ( !vertexBuffer ) {
+			return;
+		}
+		NiD3DParticleVertex *vertex = 0;
+		DWORD size;
+		if ( vertexBuffer->Lock( DDLOCK_WRITEONLY | DDLOCK_DISCARDCONTENTS, (void **)&vertex, &size ) != D3D_OK ) {
+			return;
+		}
+		if ( colors ) {
+			for ( i = 0; i < particleCount; i++ ) {
+				int a = FloatToInt( colors->a * 255.0f );
+				int r = FloatToInt( colors->r * 255.0f );
+				int g = FloatToInt( colors->g * 255.0f );
+				int b = FloatToInt( colors->b * 255.0f );
+				D3DCOLOR color = ( ( ( ( ( a << 8 ) | r ) << 8 ) | g ) << 8 ) | b;
+				NiPoint3 left = *sizes * downLeft;
+				NiPoint3 right = *sizes * downRight;
+				NiPoint3 corner;
+
+				corner = *vertices - left;
+				vertex->x = corner.x;
+				vertex->y = corner.y;
+				vertex->z = corner.z;
+				vertex->color = color;
+				vertex->u = 0.0f;
+				vertex->v = 0.0f;
+				vertex++;
+				corner = *vertices - right;
+				vertex->x = corner.x;
+				vertex->y = corner.y;
+				vertex->z = corner.z;
+				vertex->color = color;
+				vertex->u = 1.0f;
+				vertex->v = 0.0f;
+				vertex++;
+				corner = left + *vertices;
+				vertex->x = corner.x;
+				vertex->y = corner.y;
+				vertex->z = corner.z;
+				vertex->color = color;
+				vertex->u = 1.0f;
+				vertex->v = 1.0f;
+				vertex++;
+				corner = right + *vertices;
+				vertex->x = corner.x;
+				vertex->y = corner.y;
+				vertex->z = corner.z;
+				vertex->color = color;
+				vertex->u = 0.0f;
+				vertex->v = 1.0f;
+				vertex++;
+
+				vertices++;
+				colors++;
+				sizes++;
+			}
+		} else {
+			for ( i = 0; i < particleCount; i++ ) {
+				NiPoint3 left = *sizes * downLeft;
+				NiPoint3 right = *sizes * downRight;
+				NiPoint3 corner;
+
+				corner = *vertices - left;
+				vertex->x = corner.x;
+				vertex->y = corner.y;
+				vertex->z = corner.z;
+				vertex->color = 0xFFFFFFFF;
+				vertex->u = 0.0f;
+				vertex->v = 0.0f;
+				vertex++;
+				corner = *vertices - right;
+				vertex->x = corner.x;
+				vertex->y = corner.y;
+				vertex->z = corner.z;
+				vertex->color = 0xFFFFFFFF;
+				vertex->u = 1.0f;
+				vertex->v = 0.0f;
+				vertex++;
+				corner = left + *vertices;
+				vertex->x = corner.x;
+				vertex->y = corner.y;
+				vertex->z = corner.z;
+				vertex->color = 0xFFFFFFFF;
+				vertex->u = 1.0f;
+				vertex->v = 1.0f;
+				vertex++;
+				corner = right + *vertices;
+				vertex->x = corner.x;
+				vertex->y = corner.y;
+				vertex->z = corner.z;
+				vertex->color = 0xFFFFFFFF;
+				vertex->u = 0.0f;
+				vertex->v = 1.0f;
+				vertex++;
+
+				vertices++;
+				sizes++;
+			}
+		}
+		vertexBuffer->Unlock();
+		device->DrawIndexedPrimitiveVB( D3DPT_TRIANGLELIST, vertexBuffer, 0, vertexCount, indices, particleCount * 6, 0 );
+	}
+}
+
+/*
+================
+NiD3DRender::RenderLines
+
+Draws the lines of an NiLinesData: each flagged vertex is joined to the
+next one, and a flagged last vertex to the first.
+================
+*/
+// FUNCTION: STBC 0x7C28A0
+void NiD3DRender::RenderLines( NiLinesData *data, const NiBound &bound ) {
+	if ( inScene ) {
+		currentBound = bound;
+		unsigned short vertexCount = data->GetVertexCount();
+		bool *flags = data->GetFlags();
+		unsigned short *indices = vertexBufferManager->ResizeTempLineConnectivity( vertexCount * 2 );
+		unsigned short *index = indices;
+		unsigned int indexCount = 0;
+		unsigned int last = vertexCount - 1;
+		for ( unsigned int i = 0; i < last; i++ ) {
+			if ( *flags ) {
+				index[0] = i;
+				index[1] = i + 1;
+				index += 2;
+				indexCount += 2;
+			}
+			flags++;
+		}
+		if ( *flags ) {
+			index[0] = last;
+			index[1] = 0;
+			indexCount += 2;
+		}
+		DrawPrimitive( D3DPT_LINELIST, vertexCount, indices, indexCount, data, 0, 0, 0 );
+	}
+}
+
+/*
+================
+NiD3DRender::RenderScreenPolyAlreadyPushedTransform
+
+Draws a triangle fan from a vertex buffer the vertex buffer manager fills.
+================
+*/
+// FUNCTION: STBC 0x7C2960
+void NiD3DRender::RenderScreenPolyAlreadyPushedTransform( unsigned int vertexCount, NiPoint3 *vertices, NiPoint2 *textures, NiColorA *colors ) {
+	IDirect3DVertexBuffer7 *vertexBuffer = vertexBufferManager->PackScreenPolyVB( vertexCount, vertices, textures, colors, nearDistance, depthRange );
+	if ( vertexBuffer ) {
+		DrawPrimitive( D3DPT_TRIANGLEFAN, vertexCount, 0, 0, 0, vertexBuffer, textures != 0, 0 );
+	}
+}
+
+/*
+================
+NiD3DRender::ValidateRenderState
+================
+*/
+// FUNCTION: STBC 0x7C29C0
+unsigned int NiD3DRender::ValidateRenderState( NiPropertyState *state, NiDynamicEffectState *effects ) {
+	return texturePipeline->ValidateRenderState( *state, effects ) | renderState->ValidateRenderState( state );
+}
+
+/*
+================
+NiD3DRender::ValidateProperties
+================
+*/
+// FUNCTION: STBC 0x7C29F0
+unsigned int NiD3DRender::ValidateProperties( NiPropertyState *state ) {
+	return renderState->ValidateRenderState( state );
+}
+
+/*
+================
+NiD3DRender::PreloadTexture
+
+Hands the image to the texture manager; objects that are not NiDDImages go
+as null.
+================
+*/
+// FUNCTION: STBC 0x7C2A10
+bool NiD3DRender::PreloadTexture( NiObject *object ) {
+	return textureManager->PreloadTexture( NiDynamicCast( NiDDImage, object ) );
+}
+
+/*
+================
+NiD3DRender::PrecacheTexture
+================
+*/
+// FUNCTION: STBC 0x7C2A70
+bool NiD3DRender::PrecacheTexture( NiObject *object, bool forceLoad, bool locked ) {
+	return textureManager->PrecacheTexture( NiDynamicCast( NiDDImage, object ), forceLoad, locked, -1 );
+}
+
+/*
+================
+NiD3DRender::PurgeAllTextures
+================
+*/
+// FUNCTION: STBC 0x7C2AD0
+void NiD3DRender::PurgeAllTextures( bool purgeLocked ) {
+	textureManager->PurgeTextures( 0, purgeLocked, -1 );
+}
+
+/*
+================
+NiD3DRender::PurgeTexture
+================
+*/
+// FUNCTION: STBC 0x7C2AF0
+void NiD3DRender::PurgeTexture( NiImage *image ) {
+	textureManager->PurgeTextures( image, true, -1 );
+}
+
+/*
+================
+NiD3DRender::IsTextureFormatAvailable
+
+True when the device has a pixel format of the texture format
+(AnimOnly.exe 0x5109D4, NiDirect3D.cpp).
+================
+*/
+// FUNCTION: STBC 0x7C2B10
+bool NiD3DRender::IsTextureFormatAvailable( NiImage::texFormat_t format ) {
+	assert( format < NiImage::TEX_DEFAULT );
+	return textureManager->GetTextureFormats()[format] ? true : false;
+}
+
+/*
+================
+NiD3DRender::GetZBufferSurface
+
+The current frame buffer's z-buffer, if there is a frame buffer.
+================
+*/
+// FUNCTION: STBC 0x7C2B30
+IDirectDrawSurface7 *NiD3DRender::GetZBufferSurface() {
+	// AnimOnly.exe 0x510A27 (NiDirect3D.cpp)
+	return frameBuffer ? frameBuffer->GetZBuffer() : 0;
+}
+
+/*
+================
+NiD3DRender::GetD3DDevice
+================
+*/
+// FUNCTION: STBC 0x7C2B40
+IDirect3DDevice7 *NiD3DRender::GetD3DDevice() {
+	return device;
+}
+
+/*
+================
+NiD3DRender::GetTextureFormats
+
+The texture manager's format of each kind. DamageTool.exe declares it
+returning const NiPixelDesc ** while the manager keeps NiDDPixelDesc
+pointers, so the array is handed out through the base type.
+================
+*/
+// FUNCTION: STBC 0x7C2B50
+const NiPixelDesc **NiD3DRender::GetTextureFormats() {
+	return (const NiPixelDesc **)textureManager->GetTextureFormats();
+}
+
+/*
+================
+NiD3DRender::GetFlags
+
+The device capability flags.
+================
+*/
+// FUNCTION: STBC 0x7C2B60
+unsigned int NiD3DRender::GetFlags() {
+	return flags;
+}
+
+/*
+================
+NiD3DRender::ImageBlt
+
+Copies a rectangle of an image (all of it without one) into the current
+frame buffer's back image at (x, y), clipped to the back image, through
+the image's color key when keyed is set.
+================
+*/
+// FUNCTION: STBC 0x7C2B70
+void NiD3DRender::ImageBlt( NiImage *image, const NiRect<unsigned int> *rect, unsigned int x, unsigned int y, bool keyed ) {
+	NiDDImage *ddImage = NiDynamicCast( NiDDImage, image );
+	NiDDBufferImage *backImage = (NiDDBufferImage *)GetBuffer( 1 );
+
+	IDirectDrawSurface7 *sourceSurface;
+	IDirectDrawSurface7 *destSurface;
+	if ( ddImage->GetDDSurface( frameBuffer->GetDirectDraw()->GetDirectDraw(), frameBuffer->GetPixelFormat(), false, sourceSurface ) &&
+		backImage->GetDDSourceSurface( &destSurface ) ) {
+		DDBLTFX fx;
+		memset( &fx, 0, sizeof( fx ) );
+		fx.dwSize = sizeof( fx );
+		fx.ddckSrcColorkey.dwColorSpaceLowValue = fx.ddckSrcColorkey.dwColorSpaceHighValue = 0;
+
+		RECT source;
+		if ( rect ) {
+			source.left = rect->left;
+			source.right = rect->right;
+			source.top = rect->top;
+			source.bottom = rect->bottom;
+			if ( source.left > image->GetWidth() ) {
+				source.left = image->GetWidth();
+			}
+			if ( source.right > image->GetWidth() ) {
+				source.right = image->GetWidth();
+			}
+			if ( source.top > image->GetHeight() ) {
+				source.top = image->GetHeight();
+			}
+			if ( source.bottom > image->GetHeight() ) {
+				source.bottom = image->GetHeight();
+			}
+		} else {
+			source.left = source.top = 0;
+			source.right = image->GetWidth();
+			source.bottom = image->GetHeight();
+		}
+
+		RECT dest;
+		dest.left = x;
+		dest.top = y;
+		dest.right = dest.left + ( source.right - source.left );
+		dest.bottom = dest.top + ( source.bottom - source.top );
+		int over = dest.right - backImage->GetWidth();
+		if ( over > 0 ) {
+			dest.right -= over;
+			source.right -= over;
+		}
+		over = dest.bottom - backImage->GetHeight();
+		if ( over > 0 ) {
+			dest.bottom -= over;
+			source.bottom -= over;
+		}
+
+		if ( keyed ) {
+			destSurface->Blt( &dest, sourceSurface, &source, DDBLT_KEYSRCOVERRIDE | DDBLT_WAIT, &fx );
+		} else {
+			destSurface->Blt( &dest, sourceSurface, &source, DDBLT_WAIT, &fx );
+		}
+	}
+}
+
+/*
+================
+NiD3DRender::GetDriverInfo
+================
+*/
+// FUNCTION: STBC 0x7C2D30
+const char *NiD3DRender::GetDriverInfo() {
+	return frameBuffers.GetAt( 0 )->GetDirectDraw()->GetDisplayDevice()->GetName();
+}
+
+/*
+================
+NiD3DRender::GetTextureMemoryStats
+
+The total and free texture memory of the display device.
+================
+*/
+// FUNCTION: STBC 0x7C2D50
+bool NiD3DRender::GetTextureMemoryStats( unsigned int *total, unsigned int *available ) {
+	return frameBuffers.GetAt( 0 )->directDraw->GetTextureMemory( total, available );
+}
+
+/*
+================
+NiD3DRender::GetTextureStats
+================
+*/
+// FUNCTION: STBC 0x7C2DC0
+bool NiD3DRender::GetTextureStats( unsigned int *loadedTextures, unsigned int *usedTextures, unsigned int *stateChanges, unsigned int *newTextures, unsigned int *evictedTextures ) {
+	return textureManager->GetTextureStats( loadedTextures, usedTextures, newTextures, evictedTextures );
+}
+
+/*
+================
+NiD3DRender::GetTextureManagerStatus
+================
+*/
+// FUNCTION: STBC 0x7C2E00
+unsigned int NiD3DRender::GetTextureManagerStatus() {
+	return textureManager->GetStatus();
+}
+
+/*
+================
+NiD3DRender::SetMipmapSkipLevel
+================
+*/
+// FUNCTION: STBC 0x7C2E10
+bool NiD3DRender::SetMipmapSkipLevel( unsigned int skip ) {
+	textureManager->SetMipmapSkipLevel( skip );
+	return true;
+}
+
+/*
+================
+NiD3DRender::SetMaxTextureSize
+
+Sets both texture manager values that the new value does not exceed the
+limit of.
+================
+*/
+// FUNCTION: STBC 0x7C2E30
+void NiD3DRender::SetMaxTextureSize( unsigned int size ) {
+	// AnimOnly.exe 0x510EC5 (NiDirect3D.cpp; its vtable puts it two slots
+	// earlier)
+	textureManager->SetMaxTextureSize( size );
+}
+
+/*
+================
+NiD3DRender::GetMaxTextureSize
+
+The two texture manager values, or their limits where they are unset.
+================
+*/
+// FUNCTION: STBC 0x7C2E60
+void NiD3DRender::GetMaxTextureSize( unsigned int *width, unsigned int *height ) {
+	D3DTextureManager *manager = textureManager;
+	if ( manager->maxTextureWidth ) {
+		*width = manager->maxTextureWidth;
+	} else {
+		*width = manager->deviceMaxTextureWidth;
+	}
+	if ( manager->maxTextureHeight ) {
+		*height = manager->maxTextureHeight;
+	} else {
+		*height = manager->deviceMaxTextureHeight;
+	}
+}
+
+/*
+================
+NiD3DRender::GetMipmapSkipLevel
+================
+*/
+// FUNCTION: STBC 0x7C2EA0
+unsigned int NiD3DRender::GetMipmapSkipLevel() {
+	// AnimOnly.exe 0x510EF5 (NiDirect3D.cpp; its vtable puts it two slots
+	// earlier)
+	return textureManager->GetMipmapSkipLevel();
+}
+
+/*
+================
+NiD3DRender::PurgeImage
+
+Lets every texture manager drop what it holds for an image.
+================
+*/
+// FUNCTION: STBC 0x7C2EB0
+void NiD3DRender::PurgeImage( NiDDImage *image ) {
+	for ( NiTextureManagerList *node = &D3DTextureManager::managerList; node; node = node->next ) {
+		if ( node->item ) {
+			node->item->PurgeTextures( image, true, -1 );
+		}
+	}
+}
+
+/*
+================
+NiD3DRender::GetCurrentDeviceDesc
+
+The display device the first frame buffer was created on.
+================
+*/
+// FUNCTION: STBC 0x7C2EE0
+Ni3DDeviceDesc *NiD3DRender::GetCurrentDeviceDesc() const {
+	return frameBuffers.GetAt( 0 )->directDraw->displayDevice;
+}
+
+/*
+================
+NiD3DRender::GetDeviceDescriptions
+
+Every display device, enumerated on the first call.
+================
+*/
+// FUNCTION: STBC 0x7C2EF0
+NiTList<Ni3DDeviceDesc *> *NiD3DRender::GetDeviceDescriptions() {
+	return DDDeviceObject::GetDeviceDescriptions();
+}
+
+/*
+================
+NiD3DRender::GetDefaultWindowedDeviceDesc
+
+The device for a window.
+================
+*/
+// FUNCTION: STBC 0x7C2F00
+Ni3DDeviceDesc *NiD3DRender::GetDefaultWindowedDeviceDesc() {
+	return DDDeviceObject::GetWindowedDevice();
+}
+
+/*
+================
+NiD3DRender::GetDefaultFullscreenDeviceDesc
+
+The device for the full screen.
+================
+*/
+// FUNCTION: STBC 0x7C2F20
+Ni3DDeviceDesc *NiD3DRender::GetDefaultFullscreenDeviceDesc() {
+	return DDDeviceObject::GetFullscreenDevice();
+}
+
+/*
+================
+NiD3DRender::GetDefaultSoftwareDeviceDesc
+
+The software device.
+================
+*/
+// FUNCTION: STBC 0x7C2F40
+Ni3DDeviceDesc *NiD3DRender::GetDefaultSoftwareDeviceDesc() {
+	return DDDeviceObject::GetSoftwareDevice();
+}
+
+/*
+================
+NiD3DRender::AddFrameBuffer
+
+Gives a new frame buffer on the DirectDraw object a z-buffer like the main
+one's, then keeps it at
+the first free index past the main frame buffer's. Returns the index, or 0
+when the z-buffer can't be made (the frame buffer is released).
+================
+*/
+inline unsigned int NiD3DRender::AddFrameBuffer( DDFramebuffer *buffer, DDDeviceObject *directDraw ) {
+	if ( frameBuffers.GetAt( 0 )->zBuffer ) {
+		if ( !buffer->CreateZBuffer( directDraw->GetDisplayDevice()->IsHardware(), &zBufferFormat ) ) {
+			buffer->DecRefCount();
+			return 0;
+		}
+	}
+	unsigned int index;
+	for ( index = 1; index < frameBuffers.GetSize(); index++ ) {
+		if ( !frameBuffers.GetAt( index ) ) {
+			break;
+		}
+	}
+	frameBuffers.SetAtGrow( index, buffer );
+	return index;
+}
+
+/*
+================
+NiD3DRender::CreateOffscreenFramebuffer
+
+A frame buffer on an offscreen texture surface of the given size, on the
+main frame buffer's DirectDraw object. Returns its index, 0 on failure.
+================
+*/
+// FUNCTION: STBC 0x7C2F60
+unsigned int NiD3DRender::CreateOffscreenFramebuffer( unsigned int width, unsigned int height ) {
+	DDDeviceObject *directDraw = frameBuffers.GetAt( 0 )->directDraw;
+	DDFramebuffer *buffer = DDFramebuffer::Create( directDraw, FRAMEBUFFER_OFFSCREEN, 0, width, height, 0, 0, device );
+	if ( !buffer ) {
+		return 0;
+	}
+	return AddFrameBuffer( buffer, directDraw );
+}
+
+/*
+================
+NiD3DRender::CreateWindowedFramebuffer
+
+A frame buffer presented into a window, on the main frame buffer's
+DirectDraw object. Returns its index, 0 on failure.
+================
+*/
+// FUNCTION: STBC 0x7C30C0
+unsigned int NiD3DRender::CreateWindowedFramebuffer( HWND window ) {
+	DDDeviceObject *directDraw = frameBuffers.GetAt( 0 )->directDraw;
+	DDFramebuffer *buffer = DDFramebuffer::Create( directDraw, FRAMEBUFFER_WINDOWED, 0, 0, 0, window, 0, 0 );
+	if ( !buffer ) {
+		return 0;
+	}
+	return AddFrameBuffer( buffer, directDraw );
+}
+
+/*
+================
+NiD3DRender::DestroyFramebuffer
+
+Releases an added frame buffer and frees its index; the main frame buffer
+(index 0) stays.
+================
+*/
+// FUNCTION: STBC 0x7C3210
+void NiD3DRender::DestroyFramebuffer( unsigned int index ) {
+	if ( index && index < frameBuffers.GetSize() && frameBuffers.GetAt( index ) ) {
+		frameBuffers.GetAt( index )->DecRefCount();
+		frameBuffers.SetAt( index, 0 );
+	}
+}
+
+/*
+================
+NiD3DRender::SetCurrentFramebuffer
+
+Renders into the frame buffer at the index from now on, with a camera at
+the origin looking down the x axis. False when there is none, or when the
+device can't take its back surface (the current one stays).
+================
+*/
+// FUNCTION: STBC 0x7C3290
+// PARKED: register choice only: retail loads the vtable into eax (the camera arguments into ecx and edx) and the back surface into the buffer's register; calls, stores and branches match
+bool NiD3DRender::SetCurrentFramebuffer( unsigned int index ) {
+	if ( index < frameBuffers.GetSize() ) {
+		DDFramebuffer *buffer = frameBuffers.GetAt( index );
+		if ( buffer ) {
+			DDFramebuffer *previous = frameBuffer;
+			frameBuffer = buffer;
+			if ( buffer->IsLost() ) {
+				LostSurfaceRestore();
+			} else if ( device->SetRenderTarget( buffer->backSurface, 0 ) != D3D_OK ) {
+				frameBuffer = previous;
+				return false;
+			}
+			NiFrustum frustum;
+			frustum.left = frustum.bottom = -1.0f;
+			frustum.right = frustum.top = 1.0f;
+			frustum.nearDistance = 0.1f;
+			frustum.farDistance = 1.0f;
+			NiRect<float> port( 0.0f, 1.0f, 1.0f, 0.0f );
+			SetCameraData( NiPoint3::ZERO, NiPoint3::UNIT_X, NiPoint3::UNIT_Y, NiPoint3::UNIT_Z, frustum, port );
+			return true;
+		}
+	}
+	return false;
+}
+
+/*
+================
+NiD3DRender::UseWorldSpaceSphereMapping
+
+Has the texture pipeline generate reflection coordinates through its
+camera frame (PackWorldSphereEffect) or with the fixed sphere map (PackCameraSphereEffect).
+================
+*/
+// FUNCTION: STBC 0x7C3380
+void NiD3DRender::UseWorldSpaceSphereMapping( bool worldSpace ) {
+	D3DTexturePipeline *pipeline = texturePipeline;
+	pipeline->coordGenFunctions[2] = worldSpace ? &D3DTexturePipeline::PackWorldSphereEffect : &D3DTexturePipeline::PackCameraSphereEffect;
+
+}
+/*
+================
+NiD3DRender::ScreenshotCurrentFramebuffer
+
+A new raw image of the current frame buffer's back surface, in the
+surface's pixel format; NULL when there is no frame buffer or the surface
+can't be read (the image made for it is not freed: an original leak).
+================
+*/
+// FUNCTION: STBC 0x7C33B0
+NiRawImageData *NiD3DRender::ScreenshotCurrentFramebuffer() {
+	if ( frameBuffer ) {
+		NiPointer<NiDDBufferImage> image = frameBuffer->backImage;
+		if ( image ) {
+			NiRawImageData *raw = new NiRawImageData;
+			if ( static_cast<NiDDBufferImage *>( (NiImage *)image )->CopyBufferToRawData( raw ) ) {
+				return raw;
+			}
+			return 0;
+		}
+	}
+	return 0;
+}
+
+/*
+================
+NiD3DRender::CreateDeviceAndBuffers
+
+Creates the frame buffer and the device, checks the device's capabilities
+and creates the managers. With a z-buffer, the device is tried on the
+z-buffer formats in the order the flags prefer until one takes.
+================
+*/
+// FUNCTION: STBC 0x7C3480
+// PARKED: each early return false gets its own xor al,al in retail; this compiler merges them (also in 0x7C09C0 and the frame buffer creation functions); register choices follow (directDraw and the frame buffer take ebx/edi the other way round)
+bool NiD3DRender::CreateDeviceAndBuffers( DDDeviceObject *directDraw, int mode, unsigned int flags, unsigned int width,
+								unsigned int height, HWND window, HWND focusWindow,
+								IDirectDrawSurface7 *front, IDirectDrawSurface7 *back ) {
+	bool multitexture = !( flags & RENDER_NO_MULTITEXTURE );
+	int frameBufferMode = FRAMEBUFFER_WINDOWED;
+	if ( mode == RENDER_FULLSCREEN ) {
+		frameBufferMode = FRAMEBUFFER_FLIPPING;
+	}
+	if ( front || back ) {
+		frameBuffer = DDFramebuffer::Create( directDraw, frameBufferMode, window, front, back );
+	} else {
+		frameBuffer = DDFramebuffer::Create( directDraw, frameBufferMode, flags, width, height, window, focusWindow, 0 );
+	}
+	if ( !frameBuffer ) {
+		return false;
+	}
+
+	bool hardware = directDraw->displayDevice->hardware;
+	frameBuffers.SetAtGrow( 0, frameBuffer );
+
+	const GUID *deviceGuid = directDraw->displayDevice->deviceGuid;
+	GetZBufferFormats( deviceGuid );
+	DDPIXELFORMAT *zBufferFormats[3];
+
+	if ( flags & ( RENDER_Z_BUFFER | RENDER_Z_BUFFER_DEEP ) ) {
+		Message( "(Creation): Attempting to create z-buffer" );
+		if ( flags & RENDER_Z_BUFFER_STENCIL ) {
+			if ( flags & RENDER_Z_BUFFER_DEEP ) {
+				zBufferFormats[0] = &zBufferFormatStencil;
+				zBufferFormats[1] = &zBufferFormatDeep;
+				zBufferFormats[2] = &zBufferFormat16;
+			} else {
+				zBufferFormats[0] = &zBufferFormatStencil;
+				zBufferFormats[1] = &zBufferFormat16;
+				zBufferFormats[2] = &zBufferFormatDeep;
+			}
+		} else {
+			if ( flags & RENDER_Z_BUFFER_DEEP ) {
+				zBufferFormats[0] = &zBufferFormatDeep;
+				zBufferFormats[1] = &zBufferFormatStencil;
+				zBufferFormats[2] = &zBufferFormat16;
+			} else {
+				zBufferFormats[0] = &zBufferFormat16;
+				zBufferFormats[1] = &zBufferFormatDeep;
+				zBufferFormats[2] = &zBufferFormatStencil;
+			}
+		}
+
+		for ( unsigned int i = 0; i < 3; i++ ) {
+			device = 0;
+			if ( frameBuffer->CreateZBuffer( hardware, zBufferFormats[i] ) ) {
+				Message( "(Creation): Attempting to create Direct3D device" );
+				if ( direct3D->CreateDevice( *deviceGuid, frameBuffer->GetBackSurface(), &device ) != D3D_OK ) {
+					Warning( "(Creation): D3D device creation with attached z-buffer failed" );
+					device = 0;
+				}
+			}
+			if ( device ) {
+				if ( frameBuffer->zBuffer ) {
+					Message( "(Creation): Z-buffer creation successful" );
+					DDSURFACEDESC2 desc;
+					memset( &desc, 0, sizeof( desc ) );
+					desc.dwSize = sizeof( desc );
+					frameBuffer->zBuffer->GetSurfaceDesc( &desc );
+					zBufferFormat = desc.ddpfPixelFormat;
+				}
+				break;
+			}
+			Message( "(Creation): Trying different Z-buffer format" );
+			if ( !frameBuffer->ReleaseZBuffer() ) {
+				Warning( "Creation failed: Error detaching ZBuffer surface from backbuffer" );
+				break;
+			}
+		}
+	} else {
+		device = 0;
+		Message( "(Creation): Attempting to create Direct3D device" );
+		if ( direct3D->CreateDevice( *deviceGuid, frameBuffer->GetBackSurface(), &device ) != D3D_OK ) {
+			device = 0;
+		}
+	}
+	if ( !device ) {
+		Error( "Creation failed: Cannot create D3D device" );
+		return false;
+	}
+	Message( "(Creation): Direct3D device creation successful" );
+
+	if ( zBufferFormat.dwFlags && ( zBufferFormat.dwFlags & DDPF_STENCILBUFFER ) ) {
+		this->flags |= RENDER_CAPS_STENCIL;
+		Message( "(Creation): Z-buffer format includes a Stencil buffer" );
+	} else {
+		this->flags &= ~RENDER_CAPS_STENCIL;
+		Message( "(Creation): Z-buffer format does NOT include a Stencil buffer" );
+	}
+
+	D3DDEVICEDESC7 deviceDesc;
+	memset( &deviceDesc, 0, sizeof( deviceDesc ) );
+	device->GetCaps( &deviceDesc );
+	Message( "(Creation): Checking Direct3D device for required capabilities" );
+	if ( !( deviceDesc.dpcTriCaps.dwTextureCaps & D3DPTEXTURECAPS_PERSPECTIVE )
+		|| !( deviceDesc.dpcTriCaps.dwShadeCaps & D3DPSHADECAPS_COLORGOURAUDRGB ) ) {
+		Error( "Creation failed: D3D device cannot support required capabilities" );
+		return false;
+	}
+	Message( "(Creation): Direct3D device has all required capabilities" );
+
+	if ( directDraw->displayDevice->flags & DEVICE_DESC_TRANSFORM_AND_LIGHT ) {
+		transformAndLight = true;
+		vertexBufferManager = new D3DVBManager( direct3D, device, false );
+	} else {
+		transformAndLight = false;
+		vertexBufferManager = new D3DVBManager( direct3D, device, true );
+	}
+	multipassVertices = false;
+	if ( deviceDesc.dpcTriCaps.dwRasterCaps & D3DPRASTERCAPS_WBUFFER ) {
+		this->flags |= 0x200;
+		Message( "(Creation): Direct3D device supports w-buffering" );
+	}
+
+	// the default camera: at the origin, looking down x
+	NiFrustum frustum;
+	frustum.left = frustum.bottom = -1.0f;
+	frustum.right = frustum.top = 1.0f;
+	frustum.nearDistance = 0.1f;
+	frustum.farDistance = 1.0f;
+	SetCameraData( NiPoint3::ZERO, NiPoint3::UNIT_X, NiPoint3::UNIT_Y, NiPoint3::UNIT_Z,
+		frustum, NiRect<float>( 0.0f, 1.0f, 1.0f, 0.0f ) );
+
+	bool trueColor = frameBuffer->directDraw->GetBitDepth() > 16;
+	textureManager = D3DLRUTextureManager::Create( multitexture, trueColor, frameBuffer->directDraw->GetDirectDraw(), device,
+		&deviceDesc, hardware );
+	if ( !textureManager ) {
+		return false;
+	}
+	renderState = D3DRenderState::Create( device, &deviceDesc, hardware, frameBuffer->zBuffer != 0,
+		( this->flags & RENDER_CAPS_STENCIL ) != 0 );
+	if ( !renderState ) {
+		return false;
+	}
+	texturePipeline = D3DTexturePipeline::Create( device, &deviceDesc, renderState, textureManager, hardware );
+	if ( !texturePipeline ) {
+		return false;
+	}
+	if ( multitexture ) {
+		Message( "(Creation): Attempting to initialize multitexturing" );
+		texturePipeline->InitSinglePassMultitexture();
+	}
+
+	lightManager = new D3DLightState( device );
+	this->flags |= 0x04;
+	if ( textureManager->TestFlags( TEXTURE_MANAGER_SQUARE ) ) {
+		Message( "(Creation): D3D device requires square textures" );
+		this->flags |= 0x02;
+	}
+	if ( textureManager->formatAvailable[4] || textureManager->formatAvailable[3] || textureManager->formatAvailable[5] ) {
+		Message( "(Creation): D3D device supports alpha blending" );
+		this->flags |= 0x40;
+	}
+	this->flags |= 0x01;
+	if ( trueColor ) {
+		Message( "(Creation): D3D device is true color (24-32 bits)" );
+		this->flags |= 0x100;
+	}
+	if ( hardware ) {
+		this->flags |= 0x08;
+	}
+	assert( device );
+	return true;
+}
+
+/*
+================
+EnumZBufferCallback
+
+The name is DamageTool.exe's (0x49A390, a file-local function in its symbol table).
+
+Sorts each z-buffer format by its depth bits, less its stencil bits; a
+stencil format wins only with more than one stencil bit. The depth is
+compared against the whole bit depth of the format kept (an original
+quirk).
+================
+*/
+// FUNCTION: STBC 0x7C3DA0
+static HRESULT CALLBACK EnumZBufferCallback( LPDDPIXELFORMAT format, LPVOID context ) {
+	if ( !( format->dwFlags & DDPF_ZBUFFER ) ) {
+		return D3DENUMRET_OK;
+	}
+
+	DDPIXELFORMAT **formats = (DDPIXELFORMAT **)context;
+	bool stencil = ( format->dwFlags & DDPF_STENCILBUFFER ) != 0;
+	DWORD stencilBits = stencil ? format->dwStencilBitDepth : 0;
+	DWORD depthBits = format->dwZBufferBitDepth - stencilBits;
+	if ( depthBits > 16 ) {
+		if ( stencil ) {
+			DDPIXELFORMAT *best = formats[2];
+			if ( best->dwStencilBitDepth <= 1 ) {
+				if ( stencilBits > 1 ) {
+					*best = *format;
+				}
+			} else if ( stencilBits > 1 && depthBits > best->dwZBufferBitDepth ) {
+				*best = *format;
+			}
+		} else if ( depthBits > formats[1]->dwZBufferBitDepth ) {
+			*formats[1] = *format;
+		}
+	} else if ( depthBits > formats[0]->dwZBufferBitDepth ) {
+		*formats[0] = *format;
+	}
+	return D3DENUMRET_OK;
+}
+
+/*
+================
+NiD3DRender::GetZBufferFormats
+
+Keeps the deepest z-buffer format of 16 bits or less, the deepest without
+stencil and the deepest with stencil; a kind the device lacks stays
+zeroed.
+================
+*/
+// FUNCTION: STBC 0x7C3E50
+void NiD3DRender::GetZBufferFormats( const GUID *deviceGuid ) {
+	memset( &zBufferFormat16, 0, sizeof( zBufferFormat16 ) );
+	memset( &zBufferFormatDeep, 0, sizeof( zBufferFormatDeep ) );
+	memset( &zBufferFormatStencil, 0, sizeof( zBufferFormatStencil ) );
+	DDPIXELFORMAT *formats[3];
+	formats[0] = &zBufferFormat16;
+	formats[1] = &zBufferFormatDeep;
+	formats[2] = &zBufferFormatStencil;
+	direct3D->EnumZBufferFormats( *deviceGuid, EnumZBufferCallback, formats );
+}
+
+/*
+================
+NiD3DRender::GetVertexBuffer
+
+The data's cached vertex buffer, refilled when the data's revision
+changed since it was made. Data that never changes gets its buffer
+optimized for the device when asked; a buffer that was optimized is
+remade when it is asked for unoptimized. Shaped as the debug copy
+(AnimOnly.exe 0x5121C6, NiDirect3D.cpp: one return of the buffer local),
+which also stores the revision of a remade buffer that is NULL; retail's
+bytes test the buffer first.
+================
+*/
+// FUNCTION: STBC 0x7C3ED0
+IDirect3DVertexBuffer7 *NiD3DRender::GetVertexBuffer( NiGeometryData *data, bool optimize ) {
+	unsigned int id = data->GetID();
+	NiD3DRender::VBData *entry = 0;
+	IDirect3DVertexBuffer7 *vertexBuffer = 0;
+	if ( cachedGeometryData.GetAt( id, entry ) ) {
+		if ( entry->revision == data->GetRevisionID() ) {
+			if ( !optimize && entry->optimized ) {
+				if ( entry->vertexBuffer ) {
+					entry->vertexBuffer->Release();
+				}
+				entry->vertexBuffer = vertexBufferManager->PackUntransformedVB( data, NULL );
+				entry->optimized = false;
+			}
+			vertexBuffer = entry->vertexBuffer;
+		} else {
+			vertexBuffer = vertexBufferManager->PackUntransformedVB( data, entry->vertexBuffer );
+			if ( entry->vertexBuffer != vertexBuffer ) {
+				if ( entry->vertexBuffer ) {
+					entry->vertexBuffer->Release();
+				}
+				entry->vertexBuffer = vertexBuffer;
+				if ( optimize && data->IsStatic() && vertexBuffer ) {
+					vertexBuffer->Optimize( device, 0 );
+					entry->optimized = true;
+				} else {
+					entry->optimized = false;
+				}
+			}
+			if ( vertexBuffer ) {
+				entry->revision = data->GetRevisionID();
+			}
+		}
+	} else {
+		vertexBuffer = vertexBufferManager->PackUntransformedVB( data, NULL );
+		entry = new NiD3DRender::VBData;
+		entry->vertexBuffer = vertexBuffer;
+		entry->revision = data->GetRevisionID();
+		if ( optimize && data->IsStatic() && vertexBuffer ) {
+			vertexBuffer->Optimize( device, 0 );
+			entry->optimized = true;
+		} else {
+			entry->optimized = false;
+		}
+		cachedGeometryData.SetAt( id, entry );
+	}
+	return vertexBuffer;
+}
+
+/*
+================
+NiD3DRender::DrawPrimitive
+
+Applies the object's properties and lights, then draws, once per pass of
+the texture pipeline.
+================
+*/
+// FUNCTION: STBC 0x7C40D0
+void NiD3DRender::DrawPrimitive( D3DPRIMITIVETYPE type, unsigned int vertexCount, unsigned short *indices,
+								 unsigned int indexCount, NiGeometryData *data, IDirect3DVertexBuffer7 *vertexBuffer,
+								 unsigned int textureSets, NiPoint3 *normals ) {
+	if ( !vertexCount ) {
+		return;
+	}
+	if ( !vertexBuffer ) {
+		textureSets = data->GetTextureSets();
+		normals = data->GetNormals();
+	}
+	if ( textureSets > 8 ) {
+		textureSets = 8;
+	}
+
+	renderState->UpdateRenderState( propertyState );
+	bool passes = texturePipeline->UpdatePipeline( *propertyState, effectState, normals != 0, textureSets );
+	lightManager->SetState( effectState, propertyState->GetTexture()->GetImage() != 0,
+		propertyState->GetTextureMode(), propertyState->GetVertexColor() );
+
+	if ( passes && multipassVertices ) {
+		if ( !vertexBuffer ) {
+			vertexBuffer = GetVertexBuffer( data, false );
+			if ( !vertexBuffer ) {
+				return;
+			}
+		}
+		vertexBuffer = texturePipeline->ProcessMultipassVertices( lightManager->GetLighting(), clipping, vertexCount, textureSets, vertexBuffer );
+		if ( !vertexBuffer ) {
+			return;
+		}
+		bool more = texturePipeline->SetupRenderingPass();
+		for ( ;; ) {
+			if ( indices ) {
+				device->DrawIndexedPrimitiveVB( type, vertexBuffer, 0, vertexCount, indices, indexCount, 0 );
+			} else {
+				device->DrawPrimitiveVB( type, vertexBuffer, 0, vertexCount, 0 );
+			}
+			if ( !more ) {
+				break;
+			}
+			more = texturePipeline->SetupRenderingPass();
+		}
+		texturePipeline->ResetPasses();
+	} else {
+		if ( !vertexBuffer ) {
+			vertexBuffer = GetVertexBuffer( data, true );
+			if ( !vertexBuffer ) {
+				return;
+			}
+		}
+		bool more = texturePipeline->SetupRenderingPass();
+		for ( ;; ) {
+			if ( indices ) {
+				device->DrawIndexedPrimitiveVB( type, vertexBuffer, 0, vertexCount, indices, indexCount, 0 );
+			} else {
+				device->DrawPrimitiveVB( type, vertexBuffer, 0, vertexCount, 0 );
+			}
+			if ( !more ) {
+				break;
+			}
+			more = texturePipeline->SetupRenderingPass();
+		}
+	}
+}
+
+/*
+================
+NiD3DRender::DrawMultiPrimitive
+
+Applies the object's properties and lights, then draws each strip from
+the data's cached vertex buffer, once per pass of the texture pipeline.
+================
+*/
+// FUNCTION: STBC 0x7C42C0
+void NiD3DRender::DrawMultiPrimitive( D3DPRIMITIVETYPE type, unsigned int vertexCount, unsigned short stripCount,
+							  unsigned short *stripLists, unsigned short *stripLengths, NiGeometryData *data ) {
+	unsigned int textureSets = data->GetTextureSets();
+	if ( textureSets > 8 ) {
+		textureSets = 8;
+	}
+	if ( !vertexCount ) {
+		return;
+	}
+
+	renderState->UpdateRenderState( propertyState );
+	bool passes = texturePipeline->UpdatePipeline( *propertyState, effectState, data->GetNormals() != 0, textureSets );
+	lightManager->SetState( effectState, propertyState->GetTexture()->GetImage() != 0,
+		propertyState->GetTextureMode(), propertyState->GetVertexColor() );
+
+	IDirect3DVertexBuffer7 *vertexBuffer = GetVertexBuffer( data, true );
+	if ( !vertexBuffer ) {
+		return;
+	}
+	if ( multipassVertices ) {
+		IDirect3DVertexBuffer7 *passBuffer = texturePipeline->ProcessMultipassVertices( lightManager->GetLighting(), clipping, vertexCount, textureSets, vertexBuffer );
+		if ( !passBuffer ) {
+			return;
+		}
+		bool more = texturePipeline->SetupRenderingPass();
+		for ( ;; ) {
+			unsigned short *indices = stripLists;
+			for ( unsigned int i = 0; i < stripCount; i++ ) {
+				device->DrawIndexedPrimitiveVB( type, passBuffer, 0, vertexCount, indices, stripLengths[i], 0 );
+				indices += stripLengths[i];
+			}
+			if ( !more ) {
+				break;
+			}
+			more = texturePipeline->SetupRenderingPass();
+		}
+		texturePipeline->ResetPasses();
+	} else {
+		bool more = texturePipeline->SetupRenderingPass();
+		for ( ;; ) {
+			unsigned short *indices = stripLists;
+			for ( unsigned int i = 0; i < stripCount; i++ ) {
+				device->DrawIndexedPrimitiveVB( type, vertexBuffer, 0, vertexCount, indices, stripLengths[i], 0 );
+				indices += stripLengths[i];
+			}
+			if ( !more ) {
+				break;
+			}
+			more = texturePipeline->SetupRenderingPass();
+		}
+	}
+}
+
+/*
+================
+NiD3DRender::PurgeGeometryData
+
+Drops the vertex buffer cached for geometry data that is being deleted.
+================
+*/
+// FUNCTION: STBC 0x7C44C0
+void NiD3DRender::PurgeGeometryData( NiGeometryData *data ) {
+	unsigned int id = data->GetID();
+	IDirect3DVertexBuffer7 *vertexBuffer;
+	NiD3DRender::VBData *geometry;
+	if ( cachedGeometryData.GetAt( id, geometry ) ) {
+		if ( geometry->vertexBuffer ) {
+			geometry->vertexBuffer->Release();
+		}
+		delete geometry;
+		cachedGeometryData.RemoveAt( id );
+	}
+}
+
+/*
+================
+NiD3DRender::LostSurfaceRestore
+
+Once the frame buffer's surfaces were lost (Alt-Tab or minimization),
+drops the cached vertex buffers, restores the surfaces and puts the back
+surface back under the device. False while the surfaces cannot be used.
+The back surface is read through the frame buffer's accessor, as the SDK's
+debug NetImmerse 3.1 does (AnimOnly.exe 0x512BE5, NiDirect3D.cpp); BC's
+version also checks SetRenderTarget, which 3.1 doesn't.
+================
+*/
+// FUNCTION: STBC 0x7C45B0
+bool NiD3DRender::LostSurfaceRestore() {
+	if ( frameBuffer->IsLost() ) {
+		NiTMapIterator pos = cachedGeometryData.GetFirstPos();
+		NiD3DRender::VBData *data = 0;
+		while ( pos ) {
+			unsigned int key;
+			cachedGeometryData.GetNext( pos, key, data );
+			if ( data ) {
+				if ( data->vertexBuffer && data->vertexBuffer->Release() ) {
+					Warning( "(Shutdown): Vertex buffer has extra reference" );
+				}
+				delete data;
+			}
+		}
+		cachedGeometryData.RemoveAll();
+
+		if ( frameBuffer->Restore() ) {
+			Message( "(Runtime): Recovered from Alt-Tab or minimization of application" );
+			if ( device->SetRenderTarget( frameBuffer->GetBackSurface(), 0 ) != D3D_OK ) {
+				return false;
+			}
+			textureManager->LostSurfaceRestore();
+		} else {
+			return false;
+		}
+	}
+	return true;
+
+}
+
+/*
+================
+NiD3DRender::CreateFromStream
+
+Creates a renderer and loads it, with a record of its own.
+================
+*/
+// FUNCTION: STBC 0x7C4740
+void NiD3DRender::CreateFromStream( NiStream &stream, NiObject *&object ) {
+	NiD3DRender *render = new NiD3DRender;
+	stream.SetLoadRecord( new NiD3DRender::LinkRecord );
+	render->LoadBinary( stream );
+	object = render;
+}
+
+/*
+================
+NiD3DRender::LoadBinary
+================
+*/
+// FUNCTION: STBC 0x7C4800
+void NiD3DRender::LoadBinary( NiStream &stream ) {
+	NiRender::LoadBinary( stream );
+}
+
+/*
+================
+NiD3DRender::LinkObject
+================
+*/
+// FUNCTION: STBC 0x7C4810
+void NiD3DRender::LinkObject( NiStream &stream ) {
+	NiRender::LinkObject( stream );
+}
+
+/*
+================
+NiD3DRender::RegisterStreamables
+================
+*/
+// FUNCTION: STBC 0x7C4820
+bool NiD3DRender::RegisterStreamables( NiStream &stream ) {
+	return NiRender::RegisterStreamables( stream );
+}
+
+/*
+================
+NiD3DRender::SaveBinary
+================
+*/
+// FUNCTION: STBC 0x7C4830
+void NiD3DRender::SaveBinary( NiStream &stream ) {
+	NiRender::SaveBinary( stream );
+}
+
+/*
+================
+NiD3DRender::IsEqual
+================
+*/
+// FUNCTION: STBC 0x7C4840
+bool NiD3DRender::IsEqual( NiObject *object ) {
+	return NiRender::IsEqual( object );
+}
+
+/*
+================
+NiD3DRender::Message
+================
+*/
+// FUNCTION: STBC 0x7C4850
+void NiD3DRender::Message( const char *text ) {
+	char buffer[256];
+	_snprintf( buffer, sizeof( buffer ) - 2, "NI D3D Renderer: %s\n", text );
+	NiOutputDebugString( buffer );
+}
+
+/*
+================
+NiD3DRender::Warning
+================
+*/
+// FUNCTION: STBC 0x7C4880
+void NiD3DRender::Warning( const char *text ) {
+	char buffer[256];
+	_snprintf( buffer, sizeof( buffer ) - 2, "NI D3D Renderer WARNING: %s\n", text );
+	NiOutputDebugString( buffer );
+}
+
+/*
+================
+NiD3DRender::Error
+
+Logs the error and keeps it as the last error.
+================
+*/
+// FUNCTION: STBC 0x7C48B0
+void NiD3DRender::Error( const char *text ) {
+	char buffer[256];
+	_snprintf( buffer, sizeof( buffer ) - 2, "NI D3D Renderer ERROR: %s\n", text );
+	NiOutputDebugString( buffer );
+	if ( text ) {
+		strncpy( errorString, text, sizeof( errorString ) - 1 );
+	} else {
+		errorString[0] = '\0';
+	}
+}
+

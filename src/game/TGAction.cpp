@@ -41,10 +41,10 @@
 // FUNCTION: STBC 0x006fdbe0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006fdbf0 _$E69
-// FUNCTION: STBC 0x006fdc00 _$E68
-// FUNCTION: STBC 0x006fdc10 _$E225
-// FUNCTION: STBC 0x006fdc20 _$E224
+// FUNCTION: STBC 0x006fdbf0 _$E76
+// FUNCTION: STBC 0x006fdc00 _$E75
+// FUNCTION: STBC 0x006fdc10 _$E127
+// FUNCTION: STBC 0x006fdc20 _$E126
 // FUNCTION: STBC 0x006fdc30 _$E80
 // FUNCTION: STBC 0x006fdc40 _$E79
 // FUNCTION: STBC 0x006fdc50 _$E84
@@ -53,44 +53,44 @@
 // FUNCTION: STBC 0x006fdc80 _$E87
 // FUNCTION: STBC 0x006fdc90 _$E92
 // FUNCTION: STBC 0x006fdca0 _$E91
-// FUNCTION: STBC 0x006fdcb0 _$E212
-// FUNCTION: STBC 0x006fdcc0 _$E211
-// FUNCTION: STBC 0x006fdcd0 _$E154
-// FUNCTION: STBC 0x006fdce0 _$E153
-// FUNCTION: STBC 0x006fdcf0 _$E167
-// FUNCTION: STBC 0x006fdd00 _$E166
-// FUNCTION: STBC 0x006fdd10 _$E217
-// FUNCTION: STBC 0x006fdd20 _$E216
+// FUNCTION: STBC 0x006fdcb0 _$E114
+// FUNCTION: STBC 0x006fdcc0 _$E113
+// FUNCTION: STBC 0x006fdcd0 _$E134
+// FUNCTION: STBC 0x006fdce0 _$E133
+// FUNCTION: STBC 0x006fdcf0 _$E147
+// FUNCTION: STBC 0x006fdd00 _$E146
+// FUNCTION: STBC 0x006fdd10 _$E119
+// FUNCTION: STBC 0x006fdd20 _$E118
 // FUNCTION: STBC 0x006fdd30 _$E230
 // FUNCTION: STBC 0x006fdd40 _$E229
-// FUNCTION: STBC 0x006fdd50 _$E221
-// FUNCTION: STBC 0x006fdd60 _$E220
+// FUNCTION: STBC 0x006fdd50 _$E123
+// FUNCTION: STBC 0x006fdd60 _$E122
 // FUNCTION: STBC 0x006fdd70 _$E234
 // FUNCTION: STBC 0x006fdd80 _$E233
 // FUNCTION: STBC 0x006fdd90 _$E241
 // FUNCTION: STBC 0x006fdda0 _$E240
-// FUNCTION: STBC 0x006fddb0 _$E274
-// FUNCTION: STBC 0x006fddc0 _$E273
-// FUNCTION: STBC 0x006fddd0 _$E278
-// FUNCTION: STBC 0x006fdde0 _$E277
-// FUNCTION: STBC 0x006fddf0 _$E116
-// FUNCTION: STBC 0x006fde00 _$E115
+// FUNCTION: STBC 0x006fddb0 _$E271
+// FUNCTION: STBC 0x006fddc0 _$E270
+// FUNCTION: STBC 0x006fddd0 _$E275
+// FUNCTION: STBC 0x006fdde0 _$E274
+// FUNCTION: STBC 0x006fddf0 _$E152
+// FUNCTION: STBC 0x006fde00 _$E151
 // FUNCTION: STBC 0x006fde10 _$E260
 // FUNCTION: STBC 0x006fde20 _$E259
-// FUNCTION: STBC 0x006fde30 _$E267
-// FUNCTION: STBC 0x006fde40 _$E266
-// FUNCTION: STBC 0x006fde50 _$E290
-// FUNCTION: STBC 0x006fde60 _$E289
+// FUNCTION: STBC 0x006fde30 _$E264
+// FUNCTION: STBC 0x006fde40 _$E263
+// FUNCTION: STBC 0x006fde50 _$E287
+// FUNCTION: STBC 0x006fde60 _$E286
 // FUNCTION: STBC 0x006fde70 _$E294
 // FUNCTION: STBC 0x006fde80 _$E293
 // FUNCTION: STBC 0x006fde90 _$E334
 // FUNCTION: STBC 0x006fdea0 _$E333
 // FUNCTION: STBC 0x006fdeb0 _$E340
 // FUNCTION: STBC 0x006fdec0 _$E339
-// FUNCTION: STBC 0x006fded0 _$E282
-// FUNCTION: STBC 0x006fdee0 _$E281
-// FUNCTION: STBC 0x006fdef0 _$E286
-// FUNCTION: STBC 0x006fdf00 _$E285
+// FUNCTION: STBC 0x006fded0 _$E279
+// FUNCTION: STBC 0x006fdee0 _$E278
+// FUNCTION: STBC 0x006fdef0 _$E283
+// FUNCTION: STBC 0x006fdf00 _$E282
 // FUNCTION: STBC 0x006fdf10 _$E298
 // FUNCTION: STBC 0x006fdf20 _$E297
 // FUNCTION: STBC 0x006fdf30 _$E302
@@ -107,12 +107,12 @@
 // FUNCTION: STBC 0x006fdfe0 _$E321
 // FUNCTION: STBC 0x006fdff0 _$E326
 // FUNCTION: STBC 0x006fe000 _$E325
-// FUNCTION: STBC 0x006fe010 _$E121
-// FUNCTION: STBC 0x006fe020 _$E120
+// FUNCTION: STBC 0x006fe010 _$E157
+// FUNCTION: STBC 0x006fe020 _$E156
 // FUNCTION: STBC 0x006fe030 _$E330
 // FUNCTION: STBC 0x006fe040 _$E329
-// FUNCTION: STBC 0x006fe050 _$E126
-// FUNCTION: STBC 0x006fe060 _$E125
+// FUNCTION: STBC 0x006fe050 _$E162
+// FUNCTION: STBC 0x006fe060 _$E161
 // FUNCTION: STBC 0x006fe070 _$E344
 // FUNCTION: STBC 0x006fe080 _$E343
 // FUNCTION: STBC 0x006fe090 _$E348
@@ -121,42 +121,42 @@
 // FUNCTION: STBC 0x006fe0c0 _$E351
 // FUNCTION: STBC 0x006fe0d0 _$E356
 // FUNCTION: STBC 0x006fe0e0 _$E355
-// FUNCTION: STBC 0x006fe0f0 _$E131
-// FUNCTION: STBC 0x006fe100 _$E130
+// FUNCTION: STBC 0x006fe0f0 _$E167
+// FUNCTION: STBC 0x006fe100 _$E166
 // FUNCTION: STBC 0x006fe110 _$E360
 // FUNCTION: STBC 0x006fe120 _$E359
 // FUNCTION: STBC 0x006fe130 _$E364
 // FUNCTION: STBC 0x006fe140 _$E363
 // FUNCTION: STBC 0x006fe150 _$E368
 // FUNCTION: STBC 0x006fe160 _$E367
-// FUNCTION: STBC 0x006fe170 _$E137
-// FUNCTION: STBC 0x006fe180 _$E136
-// FUNCTION: STBC 0x006fe190 _$E142
-// FUNCTION: STBC 0x006fe1a0 _$E141
-// FUNCTION: STBC 0x006fe1b0 _$E172
-// FUNCTION: STBC 0x006fe1c0 _$E171
+// FUNCTION: STBC 0x006fe170 _$E173
+// FUNCTION: STBC 0x006fe180 _$E172
+// FUNCTION: STBC 0x006fe190 _$E178
+// FUNCTION: STBC 0x006fe1a0 _$E177
+// FUNCTION: STBC 0x006fe1b0 _$E188
+// FUNCTION: STBC 0x006fe1c0 _$E187
 // FUNCTION: STBC 0x006fe1d0 _$E372
 // FUNCTION: STBC 0x006fe1e0 _$E371
-// FUNCTION: STBC 0x006fe1f0 _$E177
-// FUNCTION: STBC 0x006fe200 _$E176
+// FUNCTION: STBC 0x006fe1f0 _$E193
+// FUNCTION: STBC 0x006fe200 _$E192
 // FUNCTION: STBC 0x006fe210 _$E376
 // FUNCTION: STBC 0x006fe220 _$E375
 // FUNCTION: STBC 0x006fe230 _$E380
 // FUNCTION: STBC 0x006fe240 _$E379
-// FUNCTION: STBC 0x006fe250 _$E182
-// FUNCTION: STBC 0x006fe260 _$E181
+// FUNCTION: STBC 0x006fe250 _$E198
+// FUNCTION: STBC 0x006fe260 _$E197
 // FUNCTION: STBC 0x006fe270 _$E384
 // FUNCTION: STBC 0x006fe280 _$E383
-// FUNCTION: STBC 0x006fe290 _$E147
-// FUNCTION: STBC 0x006fe2a0 _$E146
+// FUNCTION: STBC 0x006fe290 _$E183
+// FUNCTION: STBC 0x006fe2a0 _$E182
 // FUNCTION: STBC 0x006fe2b0 _$E388
 // FUNCTION: STBC 0x006fe2c0 _$E387
 // FUNCTION: STBC 0x006fe2d0 _$E392
 // FUNCTION: STBC 0x006fe2e0 _$E391
-// FUNCTION: STBC 0x006fe2f0 _$E187
-// FUNCTION: STBC 0x006fe300 _$E186
-// FUNCTION: STBC 0x006fe310 _$E192
-// FUNCTION: STBC 0x006fe320 _$E191
+// FUNCTION: STBC 0x006fe2f0 _$E203
+// FUNCTION: STBC 0x006fe300 _$E202
+// FUNCTION: STBC 0x006fe310 _$E208
+// FUNCTION: STBC 0x006fe320 _$E207
 // FUNCTION: STBC 0x006fe330 _$E396
 // FUNCTION: STBC 0x006fe340 _$E395
 // FUNCTION: STBC 0x006fe350 _$E400
@@ -173,20 +173,24 @@
 // FUNCTION: STBC 0x006fe400 _$E419
 // FUNCTION: STBC 0x006fe410 _$E424
 // FUNCTION: STBC 0x006fe420 _$E423
-// FUNCTION: STBC 0x006fe430 _$E197
-// FUNCTION: STBC 0x006fe440 _$E196
+// FUNCTION: STBC 0x006fe430 _$E213
+// FUNCTION: STBC 0x006fe440 _$E212
 // FUNCTION: STBC 0x006fe450 _$E428
 // FUNCTION: STBC 0x006fe460 _$E427
-// FUNCTION: STBC 0x006fe470 _$E202
-// FUNCTION: STBC 0x006fe480 _$E201
-// FUNCTION: STBC 0x006fe490 _$E207
-// FUNCTION: STBC 0x006fe4a0 _$E206
+// FUNCTION: STBC 0x006fe470 _$E218
+// FUNCTION: STBC 0x006fe480 _$E217
+// FUNCTION: STBC 0x006fe490 _$E223
+// FUNCTION: STBC 0x006fe4a0 _$E222
 
 // The class handler table's initialiser and exit-time destructor.
 // FUNCTION: STBC 0x006fe4b0 _$E434
 // FUNCTION: STBC 0x006fe4c0 _$E430
 // FUNCTION: STBC 0x006fe4d0 _$E433
 // FUNCTION: STBC 0x006fe4e0 _$E431
+
+// Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
+// FUNCTION: STBC 0x006fe530 _$E439
+// FUNCTION: STBC 0x006fe540 _$E436
 // DATA: STBC 0x0099af78
 TGEventHandlerTable TGActionManager::classHandlers;
 
@@ -197,7 +201,7 @@ TGAction::Cast
 */
 // FUNCTION: STBC 0x006fe500
 TGAction *TGAction::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( TGACTION_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_TG_ACTION ) ) {
 		return (TGAction *)object;
 	}
 	return NULL;
@@ -230,7 +234,7 @@ TGAction::GetObjType
 */
 // FUNCTION: STBC 0x006fe620
 int TGAction::GetObjType( void ) {
-	return TGACTION_TYPE;
+	return CT_TG_ACTION;
 }
 
 /*
@@ -440,12 +444,12 @@ void TGAction::ReleaseCompletedEvents( void ) {
 
 /*
 ================
-TGAction::WriteToStream
+TGAction::Serialize
 ================
 */
 // FUNCTION: STBC 0x006fe9e0
-bool TGAction::WriteToStream( TGStream *stream ) {
-	if ( !TGObject::WriteToStream( stream ) ) {
+bool TGAction::Serialize( TGStream *stream ) {
+	if ( !TGObject::Serialize( stream ) ) {
 		return false;
 	}
 
@@ -462,14 +466,14 @@ bool TGAction::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGAction::ReadFromStream
+TGAction::UnSerialize
 
 The completion events are read as IDs; PostFixUp turns them into
 pointers.
 ================
 */
 // FUNCTION: STBC 0x006fea70
-bool TGAction::ReadFromStream( TGStream *stream ) {
+bool TGAction::UnSerialize( TGStream *stream ) {
 	numCompletedEvents = stream->ReadLong();
 	completedEvents = (TGEvent **)malloc( numCompletedEvents * sizeof( TGEvent * ) );
 	for ( int i = 0; i < numCompletedEvents; i++ ) {
@@ -813,14 +817,14 @@ void TGAction::SetUseRealTime( bool useRealTime ) {
 
 /*
 ================
-TGActionManager::WriteToStream
+TGActionManager::Serialize
 
 Each action is written whole, between two markers.
 ================
 */
 // FUNCTION: STBC 0x006ff470
-bool TGActionManager::WriteToStream( TGStream *stream ) {
-	if ( !TGEventHandlerObject::WriteToStream( stream ) ) {
+bool TGActionManager::Serialize( TGStream *stream ) {
+	if ( !TGEventHandlerObject::Serialize( stream ) ) {
 		return false;
 	}
 
@@ -831,7 +835,7 @@ bool TGActionManager::WriteToStream( TGStream *stream ) {
 		stream->WriteLong( ACTION_STREAM_START );
 		// The class name is fetched and not used.
 		records[i]->action->GetClassName();
-		records[i]->action->WriteToStream( stream );
+		records[i]->action->Serialize( stream );
 		stream->WriteLong( ACTION_STREAM_END );
 	}
 	return true;
@@ -839,14 +843,14 @@ bool TGActionManager::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGActionManager::ReadFromStream
+TGActionManager::UnSerialize
 
 The actions register themselves as they are created.
 ================
 */
 // FUNCTION: STBC 0x006ff4e0
-bool TGActionManager::ReadFromStream( TGStream *stream ) {
-	if ( !TGEventHandlerObject::ReadFromStream( stream ) ) {
+bool TGActionManager::UnSerialize( TGStream *stream ) {
+	if ( !TGEventHandlerObject::UnSerialize( stream ) ) {
 		return false;
 	}
 
@@ -874,7 +878,7 @@ void TGActionManager::RestartLoadedActions( void ) {
 	TGActionRecord **records = actions.GetItems();
 	for ( int i = 0; i < count; i++ ) {
 		float startTime = records[i]->action->GetStartTime();
-		if ( startTime > ACTION_NOT_PLAYING && !records[i]->action->IsTypeOf( TGSOUNDACTION_TYPE ) ) {
+		if ( startTime > ACTION_NOT_PLAYING && !records[i]->action->IsTypeOf( CT_TG_SOUND_ACTION ) ) {
 			records[i]->action->Restart( startTime );
 		}
 	}

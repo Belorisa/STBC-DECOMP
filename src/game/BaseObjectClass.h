@@ -54,7 +54,7 @@ class TGObject;
 #define ET_NAME_CHANGE			0x800109
 
 // GetObjType's value for a BaseObjectClass.
-#define BASEOBJECTCLASS_TYPE	0x8002
+#define CT_BASE_OBJECT	0x8002
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x004309e0 ??_GBaseObjectClass@@UAEPAXI@Z @game/BaseObjectClass
@@ -67,8 +67,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -105,8 +105,8 @@ public:
 	virtual const TGPoint3 &	GetTranslate( void );
 	virtual const TGMatrix3 &	GetRotation( void );
 	virtual const TGMatrix3 &	GetWorldRotation( void );
-	virtual TGPoint3	VirtualSlot41( char *nodeName );	// the translation of a named node of the animation
-	virtual TGMatrix3	VirtualSlot42( char *nodeName );	// the rotation of a named node of the animation
+	virtual TGPoint3	GetNodeTranslate( char *nodeName );	// the translation of a named node of the animation (name invented)
+	virtual TGMatrix3	GetNodeRotation( char *nodeName );	// the rotation of a named node of the animation (name invented)
 	virtual NiPoint3	GetWorldForward( void );			// invented name
 	virtual NiPoint3	GetWorldUp( void );					// invented name
 	virtual NiPoint3	GetWorldRight( void );				// invented name
@@ -142,8 +142,8 @@ public:
 	bool			IsDeleteMe( void ) { return deleteMe; }	// invented name
 	// whether the set's Update has stepped the object this frame
 	// (SetClass 0x40FFB0, 0x413C60; invented names)
-	void			SetUnknown25( bool value ) { unknown25 = value; }
-	bool			GetUnknown25( void ) { return unknown25; }
+	void			SetUpdated( bool value ) { updated = value; }
+	bool			IsUpdated( void ) { return updated; }
 	char *			GetName( void ) { return name; }
 	TGString &		GetDisplayName( void ) { return displayName; }
 	void			SetHidden( bool hidden ) { if ( node != NULL ) { node->SetAppCulled( hidden ); } }
@@ -156,17 +156,17 @@ public:
 	bool			ContainsNode( NiAVObject *target );
 	bool			ContainsNode( NiAVObject *target, NiAVObject *root );
 
-	// The order of the objects of a set's type lists (SortedArray): by ID.
+	// The order of the objects of a set's type lists (TGSortedList): by ID.
 	int				CompareKey( long id_ );								// invented name
 	int				Compare( BaseObjectClass *other ) { return CompareKey( other->GetObjID() ); }	// invented name
 	void			AlignToVectors( const NiPoint3 &forward, const NiPoint3 &up );
 	void			AlignToVectors( const TGPoint3 &forward, const TGPoint3 &up ) { AlignToVectors( (NiPoint3)forward, (NiPoint3)up ); }
 	// The turn that takes the object's own forward and up onto the given ones,
 	// as a quaternion and as a matrix (invented names).
-	NiQuaternion	Unknown431280( const NiPoint3 &forward, const NiPoint3 &up );
-	NiMatrix3		Unknown431220( const NiPoint3 &forward, const NiPoint3 &up );
+	NiQuaternion	GetAlignmentQuaternion( const NiPoint3 &forward, const NiPoint3 &up );
+	NiMatrix3		GetAlignmentMatrix( const NiPoint3 &forward, const NiPoint3 &up );
 	// The same turn as an axis scaled by minus its angle (0x4312D0; unreferenced; invented name).
-	NiPoint3		Unknown4312D0( const NiPoint3 &forward, const NiPoint3 &up );
+	NiPoint3		GetAlignmentRotationVector( const NiPoint3 &forward, const NiPoint3 &up );
 	// Counts the geometry of the object, or of the object's own NetImmerse object, as changed
 	// (invented name).
 	void			MarkGeometryChanged( NiAVObject *object );
@@ -188,8 +188,8 @@ protected:
 	NiPointer<NiAVObject>	niObject;	// 0x1C what the object shows, attached under node
 	SetClass *		containingSet;		// 0x20
 	bool			deleteMe;			// 0x24
-	bool			unknown25;			// 0x25
-	bool			unknown26;			// 0x26 the node's hidden state as loaded, applied by PostFixUp
+	bool			updated;			// 0x25 whether the set's Update has stepped the object this frame (name invented)
+	bool			loadedHidden;		// 0x26 the node's hidden state as loaded, applied by PostFixUp (name invented)
 	char *			name;				// 0x28 owned
 	TGString		displayName;		// 0x2C
 
@@ -203,7 +203,7 @@ BaseObjectClass::IsTypeOf
 */
 // FUNCTION: STBC 0x00430960
 inline bool BaseObjectClass::IsTypeOf( int type ) {
-	if ( type == BASEOBJECTCLASS_TYPE ) {
+	if ( type == CT_BASE_OBJECT ) {
 		return true;
 	}
 	return TGEventHandlerObject::IsTypeOf( type );

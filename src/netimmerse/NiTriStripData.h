@@ -7,7 +7,7 @@
 	active triangles are drawn.
 
 	Evidence: the NiRTTI (0x9A2638, initialised at 0x80CFC0) is named
-	"NiTriStripData" with NiTriBasedGeomData's as its base; CreateObject
+	"NiTriStripData" with NiTriBasedGeomData's as its base; CreateFromStream
 	(0x80D590) allocates 0x3C bytes, runs NiTriBasedGeomData's constructor,
 	stores the vtable 0x89A4C4 (18 slots; the load record's follows) and
 	clears the word at 0x38. Slot 16 (0x80D9D0) clamps its count to the
@@ -27,22 +27,22 @@
 #include "NiStream.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiTriStripDataLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a
-vtable of its own (0x89A50C). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x80D630 ??_GNiTriStripDataLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x80D650 ??1NiTriStripDataLoadRecord@@UAE@XZ
-class NiTriStripDataLoadRecord : public NiObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x0080D940 ??_GNiTriStripData@@UAEPAXI@Z
 class NiTriStripData : public NiTriBasedGeomData {
 public:
+	/*
+	================
+	NiTriStripData::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a
+	vtable of its own (0x89A50C). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x80D630 ??_GLinkRecord@NiTriStripData@@UAEPAXI@Z
+	// FUNCTION: STBC 0x80D650 ??1LinkRecord@NiTriStripData@@UAE@XZ
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x80D930 ?GetRTTI@NiTriStripData@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -72,8 +72,8 @@ public:
 							NiTriStripData();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

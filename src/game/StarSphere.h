@@ -18,7 +18,7 @@ class NiCamera;
 class TGObject;
 
 // GetObjType's value for a StarSphere (the type its Cast checks).
-#define STARSPHERE_TYPE		0x800D
+#define CT_STAR_SPHERE		0x800D
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x0058e4e0 ??_GStarSphere@@UAEPAXI@Z @game/StarSphere
@@ -33,22 +33,22 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
 
 	// Backdrop
-	virtual bool	VirtualSlot67( FILE *file );
+	virtual bool	WriteScriptCreate( FILE *file );
 
 	// BackdropSphere
 	virtual void	SetTextureFileName( char *name );
-	virtual NiPointer<NiAVObject>	VirtualSlot71( void );
+	virtual NiPointer<NiTriShape>	CreateMesh( void );
 
 	// Rescales the sphere's texture coordinates to the camera's field of
 	// view and the screen width, when the scale has moved by more than 2
-	// (0x58EBE0; SetClass::VirtualSlot25 calls it; invented name).
+	// (0x58EBE0; SetClass::Render calls it; invented name).
 	void	UpdateTextureScale( NiCamera *camera );
 
 	static StarSphere *	Create( void );

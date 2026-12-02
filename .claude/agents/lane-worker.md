@@ -17,6 +17,11 @@ short and reported, with what is left listed as open. Read that slot's AGENTS.md
 with the skill the prompt names. If you hit a structural question (class layout, ownership, a shared-header
 change outside your lane, a new identity), stop and report it instead of guessing.
 
+A naming lane (the prompt says so) renames with `python tools/rename.py`, which undoes a rename that changes
+code; marks each behaviour-derived name `(name invented)` at its definition; records an open function whose names
+changed with `python tools/cards.py add <addr> --rename --by <model> --how "<which names>"`; and commits as
+`names: <class>: <what>`. Never `git stash` (the list is shared across worktrees): A/B by edit and revert.
+
 Spend tokens only where they can land a match:
 - Read only what your task needs. AGENTS.md's "Where the rest is" says when to open `docs/toolchain.md` (a unit
   that doesn't compile), `docs/evidence.md` (before naming or claiming an identity) and the generic rules in the
@@ -49,7 +54,7 @@ Spend tokens only where they can land a match:
   - No phase named: at most five attempts, then `PARKED` with a named wall, or revert and list it as open.
 - Before each function, read its card in the packet ("Card"): don't repeat a try that already failed. After each
   function you changed but didn't match, record what you tried, in one line, and commit `cards/` with the work:
-  `python tools/cards.py add <addr> --by sonnet --how "<what changed, what it showed>" [--wall <class>]`
+  `python tools/cards.py add <addr> --by <your model: sonnet or opus> --how "<what changed, what it showed>" [--wall <class>]`
   (after `match`, so the score is current; `--wall` is inline, control-flow, register, referent or structure).
   `merge_lane.py check` stops on a changed open function without an entry.
   A try that changes or A/B's a shared header names the header file and adds `--group hdr-<slug>` on every card it

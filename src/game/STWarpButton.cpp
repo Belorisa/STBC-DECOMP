@@ -35,14 +35,14 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00540340 _$E518
-// FUNCTION: STBC 0x00540360 _$E517
+// FUNCTION: STBC 0x00540340 _$E519
+// FUNCTION: STBC 0x00540360 _$E518
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0053e500 _$E57
-// FUNCTION: STBC 0x0053e510 _$E56
-// FUNCTION: STBC 0x0053e520 _$E61
-// FUNCTION: STBC 0x0053e530 _$E60
+// FUNCTION: STBC 0x0053e500 _$E64
+// FUNCTION: STBC 0x0053e510 _$E63
+// FUNCTION: STBC 0x0053e520 _$E68
+// FUNCTION: STBC 0x0053e530 _$E67
 // FUNCTION: STBC 0x0053e540 _$E72
 // FUNCTION: STBC 0x0053e550 _$E71
 // FUNCTION: STBC 0x0053e5e0 _$E76
@@ -51,14 +51,14 @@
 // FUNCTION: STBC 0x0053ebb0 _$E79
 // FUNCTION: STBC 0x0053eda0 _$E84
 // FUNCTION: STBC 0x0053edb0 _$E83
-// FUNCTION: STBC 0x0053f580 _$E208
-// FUNCTION: STBC 0x0053f590 _$E207
-// FUNCTION: STBC 0x0053fb60 _$E150
-// FUNCTION: STBC 0x0053fb70 _$E149
-// FUNCTION: STBC 0x0053fb80 _$E163
-// FUNCTION: STBC 0x0053fb90 _$E162
-// FUNCTION: STBC 0x0053fba0 _$E213
-// FUNCTION: STBC 0x0053fbb0 _$E212
+// FUNCTION: STBC 0x0053f580 _$E106
+// FUNCTION: STBC 0x0053f590 _$E105
+// FUNCTION: STBC 0x0053fb60 _$E113
+// FUNCTION: STBC 0x0053fb70 _$E112
+// FUNCTION: STBC 0x0053fb80 _$E126
+// FUNCTION: STBC 0x0053fb90 _$E125
+// FUNCTION: STBC 0x0053fba0 _$E131
+// FUNCTION: STBC 0x0053fbb0 _$E130
 // FUNCTION: STBC 0x0053fbc0 _$E218
 // FUNCTION: STBC 0x0053fbd0 _$E217
 // FUNCTION: STBC 0x0053fbe0 _$E222
@@ -71,14 +71,14 @@
 // FUNCTION: STBC 0x0053fc50 _$E353
 // FUNCTION: STBC 0x0053fc60 _$E358
 // FUNCTION: STBC 0x0053fc70 _$E357
-// FUNCTION: STBC 0x0053fc80 _$E108
-// FUNCTION: STBC 0x0053fc90 _$E107
+// FUNCTION: STBC 0x0053fc80 _$E136
+// FUNCTION: STBC 0x0053fc90 _$E135
 // FUNCTION: STBC 0x0053fca0 _$E283
 // FUNCTION: STBC 0x0053fcb0 _$E282
-// FUNCTION: STBC 0x0053fcc0 _$E290
-// FUNCTION: STBC 0x0053fcd0 _$E289
-// FUNCTION: STBC 0x0053fce0 _$E294
-// FUNCTION: STBC 0x0053fcf0 _$E293
+// FUNCTION: STBC 0x0053fcc0 _$E287
+// FUNCTION: STBC 0x0053fcd0 _$E286
+// FUNCTION: STBC 0x0053fce0 _$E291
+// FUNCTION: STBC 0x0053fcf0 _$E290
 // FUNCTION: STBC 0x0053fd00 _$E298
 // FUNCTION: STBC 0x0053fd10 _$E297
 // FUNCTION: STBC 0x0053fd20 _$E302
@@ -105,12 +105,12 @@
 // FUNCTION: STBC 0x0053fe70 _$E393
 // FUNCTION: STBC 0x0053fe80 _$E398
 // FUNCTION: STBC 0x0053fe90 _$E397
-// FUNCTION: STBC 0x0053fea0 _$E113
-// FUNCTION: STBC 0x0053feb0 _$E112
+// FUNCTION: STBC 0x0053fea0 _$E141
+// FUNCTION: STBC 0x0053feb0 _$E140
 // FUNCTION: STBC 0x0053fec0 _$E402
 // FUNCTION: STBC 0x0053fed0 _$E401
-// FUNCTION: STBC 0x0053fee0 _$E118
-// FUNCTION: STBC 0x0053fef0 _$E117
+// FUNCTION: STBC 0x0053fee0 _$E146
+// FUNCTION: STBC 0x0053fef0 _$E145
 // FUNCTION: STBC 0x0053ff00 _$E406
 // FUNCTION: STBC 0x0053ff10 _$E405
 // FUNCTION: STBC 0x0053ff20 _$E410
@@ -119,42 +119,42 @@
 // FUNCTION: STBC 0x0053ff50 _$E413
 // FUNCTION: STBC 0x0053ff60 _$E418
 // FUNCTION: STBC 0x0053ff70 _$E417
-// FUNCTION: STBC 0x0053ff80 _$E127
-// FUNCTION: STBC 0x0053ff90 _$E126
+// FUNCTION: STBC 0x0053ff80 _$E155
+// FUNCTION: STBC 0x0053ff90 _$E154
 // FUNCTION: STBC 0x0053ffa0 _$E422
 // FUNCTION: STBC 0x0053ffb0 _$E421
 // FUNCTION: STBC 0x0053ffc0 _$E426
 // FUNCTION: STBC 0x0053ffd0 _$E425
 // FUNCTION: STBC 0x0053ffe0 _$E430
 // FUNCTION: STBC 0x0053fff0 _$E429
-// FUNCTION: STBC 0x00540000 _$E133
-// FUNCTION: STBC 0x00540010 _$E132
-// FUNCTION: STBC 0x00540020 _$E138
-// FUNCTION: STBC 0x00540030 _$E137
-// FUNCTION: STBC 0x00540040 _$E168
-// FUNCTION: STBC 0x00540050 _$E167
+// FUNCTION: STBC 0x00540000 _$E161
+// FUNCTION: STBC 0x00540010 _$E160
+// FUNCTION: STBC 0x00540020 _$E166
+// FUNCTION: STBC 0x00540030 _$E165
+// FUNCTION: STBC 0x00540040 _$E176
+// FUNCTION: STBC 0x00540050 _$E175
 // FUNCTION: STBC 0x00540060 _$E434
 // FUNCTION: STBC 0x00540070 _$E433
-// FUNCTION: STBC 0x00540080 _$E173
-// FUNCTION: STBC 0x00540090 _$E172
+// FUNCTION: STBC 0x00540080 _$E181
+// FUNCTION: STBC 0x00540090 _$E180
 // FUNCTION: STBC 0x005400a0 _$E438
 // FUNCTION: STBC 0x005400b0 _$E437
 // FUNCTION: STBC 0x005400c0 _$E442
 // FUNCTION: STBC 0x005400d0 _$E441
-// FUNCTION: STBC 0x005400e0 _$E178
-// FUNCTION: STBC 0x005400f0 _$E177
+// FUNCTION: STBC 0x005400e0 _$E186
+// FUNCTION: STBC 0x005400f0 _$E185
 // FUNCTION: STBC 0x00540100 _$E446
 // FUNCTION: STBC 0x00540110 _$E445
-// FUNCTION: STBC 0x00540120 _$E143
-// FUNCTION: STBC 0x00540130 _$E142
+// FUNCTION: STBC 0x00540120 _$E171
+// FUNCTION: STBC 0x00540130 _$E170
 // FUNCTION: STBC 0x00540140 _$E450
 // FUNCTION: STBC 0x00540150 _$E449
 // FUNCTION: STBC 0x00540160 _$E454
 // FUNCTION: STBC 0x00540170 _$E453
-// FUNCTION: STBC 0x00540180 _$E183
-// FUNCTION: STBC 0x00540190 _$E182
-// FUNCTION: STBC 0x005401a0 _$E188
-// FUNCTION: STBC 0x005401b0 _$E187
+// FUNCTION: STBC 0x00540180 _$E191
+// FUNCTION: STBC 0x00540190 _$E190
+// FUNCTION: STBC 0x005401a0 _$E196
+// FUNCTION: STBC 0x005401b0 _$E195
 // FUNCTION: STBC 0x005401c0 _$E458
 // FUNCTION: STBC 0x005401d0 _$E457
 // FUNCTION: STBC 0x005401e0 _$E462
@@ -171,14 +171,14 @@
 // FUNCTION: STBC 0x00540290 _$E481
 // FUNCTION: STBC 0x005402a0 _$E486
 // FUNCTION: STBC 0x005402b0 _$E485
-// FUNCTION: STBC 0x005402c0 _$E193
-// FUNCTION: STBC 0x005402d0 _$E192
+// FUNCTION: STBC 0x005402c0 _$E201
+// FUNCTION: STBC 0x005402d0 _$E200
 // FUNCTION: STBC 0x005402e0 _$E490
 // FUNCTION: STBC 0x005402f0 _$E489
-// FUNCTION: STBC 0x00540300 _$E198
-// FUNCTION: STBC 0x00540310 _$E197
-// FUNCTION: STBC 0x00540320 _$E203
-// FUNCTION: STBC 0x00540330 _$E202
+// FUNCTION: STBC 0x00540300 _$E206
+// FUNCTION: STBC 0x00540310 _$E205
+// FUNCTION: STBC 0x00540320 _$E211
+// FUNCTION: STBC 0x00540330 _$E210
 // FUNCTION: STBC 0x00540370 _$E494
 // FUNCTION: STBC 0x00540380 _$E493
 // FUNCTION: STBC 0x00540390 _$E499
@@ -216,7 +216,7 @@ The object as a warp button; NULL when it is none.
 */
 // FUNCTION: STBC 0x0053e5b0
 STWarpButton *STWarpButton::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( STWARPBUTTON_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_ST_WARP_BUTTON ) ) {
 		return (STWarpButton *)object;
 	}
 	return NULL;
@@ -650,10 +650,10 @@ void STWarpButton::HandleWarpEvent( TGEvent *event ) {
 	Py_DECREF( pySequence );
 	if ( status != -1 ) {
 		ArtificialIntelligence *warpAI = NULL;
-		PyEmbed::Unknown6F98E0( ai, (void **)&warpAI, "ArtificialIntelligence" );
+		PyEmbed::GetTypedObjectPointer( ai, (void **)&warpAI, "ArtificialIntelligence" );
 		Py_DECREF( ai );
 		if ( warpAI != NULL ) {
-			PyObject *pyAI = warpAI->VirtualSlot15();
+			PyObject *pyAI = warpAI->CreatePythonInstance();
 			PyEmbed::CallFunction( "MissionLib", "SetPlayerAI", "", NULL, "sO", "Helm", pyAI );
 			Py_DECREF( pyAI );
 		}
@@ -726,21 +726,21 @@ void STWarpButton::SetPlacementName( char *placementName ) {
 
 /*
 ================
-STWarpButton::WriteToStream
+STWarpButton::Serialize
 
 The objects and the sequences are saved as their IDs.
 ================
 */
 // FUNCTION: STBC 0x0053f750
-bool STWarpButton::WriteToStream( TGStream *stream ) {
-	if ( !STButton::WriteToStream( stream ) ) {
+bool STWarpButton::Serialize( TGStream *stream ) {
+	if ( !STButton::Serialize( stream ) ) {
 		return false;
 	}
-	stream->VirtualSlot11( unknown114 );
-	stream->VirtualSlot11( location );
-	stream->VirtualSlot11( destination );
-	stream->VirtualSlot11( unknown118 );
-	stream->VirtualSlot11( placementName );
+	stream->WriteAllocatedString( unknown114 );
+	stream->WriteAllocatedString( location );
+	stream->WriteAllocatedString( destination );
+	stream->WriteAllocatedString( unknown118 );
+	stream->WriteAllocatedString( placementName );
 	stream->WriteBool( useLargeLoadingScreen );
 	stream->WriteID( destinationButtonID );
 	stream->WriteID( GetSavedID( warpSequence ) );
@@ -757,21 +757,21 @@ bool STWarpButton::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-STWarpButton::ReadFromStream
+STWarpButton::UnSerialize
 
 Keeps the IDs in the pointers until PostFixUp.
 ================
 */
 // FUNCTION: STBC 0x0053f8c0
-bool STWarpButton::ReadFromStream( TGStream *stream ) {
-	if ( !STButton::ReadFromStream( stream ) ) {
+bool STWarpButton::UnSerialize( TGStream *stream ) {
+	if ( !STButton::UnSerialize( stream ) ) {
 		return false;
 	}
-	unknown114 = stream->VirtualSlot10( -1 );
-	location = stream->VirtualSlot10( -1 );
-	destination = stream->VirtualSlot10( -1 );
-	unknown118 = stream->VirtualSlot10( -1 );
-	placementName = stream->VirtualSlot10( -1 );
+	unknown114 = stream->ReadAllocatedString( -1 );
+	location = stream->ReadAllocatedString( -1 );
+	destination = stream->ReadAllocatedString( -1 );
+	unknown118 = stream->ReadAllocatedString( -1 );
+	placementName = stream->ReadAllocatedString( -1 );
 	useLargeLoadingScreen = stream->ReadBool();
 	destinationButtonID = stream->ReadID();
 	warpSequence = (WarpSequence *)stream->ReadID();

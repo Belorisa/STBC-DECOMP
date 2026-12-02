@@ -31,9 +31,9 @@ TGStream::TGStream( void ) {
 	file = NULL;
 	writeMode = 0;
 	exception = new TGStreamException( TGSTREAM_OK );
-	unknown10 = 0.0f;
-	unknown14 = 0.0f;
-	unknown18 = 0.0f;
+	vectorX = 0.0f;
+	vectorY = 0.0f;
+	vectorZ = 0.0f;
 }
 
 /*
@@ -49,13 +49,13 @@ TGStream::~TGStream( void ) {
 
 /*
 ================
-TGStream::VirtualSlot00
+TGStream::Open
 
 Opens fileName with the fopen mode.
 ================
 */
 // FUNCTION: STBC 0x006d2080
-void TGStream::VirtualSlot00( char *fileName, char *mode ) {
+void TGStream::Open( char *fileName, char *mode ) {
 	if ( file != NULL ) {
 		Fail( TGSTREAM_ALREADY_OPEN );
 	}
@@ -223,14 +223,18 @@ void TGStream::WriteCString( char *string ) {
 
 /*
 ================
-TGStream::VirtualSlot10
+TGStream::ReadAllocatedString
 
-Reads a string VirtualSlot11 wrote into a new buffer; NULL for an empty
-string or one longer than a positive maxLength.
+Reads a string WriteAllocatedString wrote into a new buffer; NULL for an empty
+string or one longer than a positive maxLength. The name is SWON's: in its
+Placement Tool build the same slot 10 of TGStream's vtable (Tesla_pt.exe
+0xD269D1, TGStream.cpp; its slot 4 is TGBufferStream::Read, as ours) asserts
+"ReadAllocatedString appears to be reading invalid data" on the length it
+reads first.
 ================
 */
 // FUNCTION: STBC 0x006d2370
-char *TGStream::VirtualSlot10( int maxLength ) {
+char *TGStream::ReadAllocatedString( int maxLength ) {
 	long length = ReadLong();
 	if ( length <= 0 ) {
 		return NULL;
@@ -245,14 +249,14 @@ char *TGStream::VirtualSlot10( int maxLength ) {
 
 /*
 ================
-TGStream::VirtualSlot11
+TGStream::WriteAllocatedString
 
 Writes the length with the terminator, then the characters and the
 terminator; 0 alone for NULL.
 ================
 */
 // FUNCTION: STBC 0x006d23c0
-void TGStream::VirtualSlot11( char *string ) {
+void TGStream::WriteAllocatedString( char *string ) {
 	if ( string == NULL ) {
 		WriteLong( 0 );
 		return;
@@ -523,13 +527,13 @@ void TGStream::WriteID( long id ) {
 
 /*
 ================
-TGStream::VirtualSlot40
+TGStream::CompressVector
 
 Compresses a vector to its direction and its length.
 ================
 */
 // FUNCTION: STBC 0x006d29a0
-void TGStream::VirtualSlot40( float x, float y, float z, char *outX, char *outY, char *outZ, float *outLength ) {
+void TGStream::CompressVector( float x, float y, float z, char *outX, char *outY, char *outZ, float *outLength ) {
 	float length = (float)sqrt( x * x + y * y + z * z );
 	*outLength = length;
 	if ( length > VECTOR_EPSILON ) {
@@ -550,14 +554,14 @@ void TGStream::VirtualSlot40( float x, float y, float z, char *outX, char *outY,
 
 /*
 ================
-TGStream::VirtualSlot44
+TGStream::ExpandVector
 
-Expands a vector of VirtualSlot40.
+Expands a vector of CompressVector.
 ================
 */
 // FUNCTION: STBC 0x006d2a60
 // PARKED: instructions match but for where VC6 schedules the y axis's byte widening; no source form found yet
-void TGStream::VirtualSlot44( float *outX, float *outY, float *outZ, char x, char y, char z, float length ) {
+void TGStream::ExpandVector( float *outX, float *outY, float *outZ, char x, char y, char z, float length ) {
 	*outX = x * ( 1.0f / AXIS_SCALE );
 	*outY = y * ( 1.0f / AXIS_SCALE );
 	*outZ = z * ( 1.0f / AXIS_SCALE );
@@ -568,13 +572,13 @@ void TGStream::VirtualSlot44( float *outX, float *outY, float *outZ, char x, cha
 
 /*
 ================
-TGStream::VirtualSlot41
+TGStream::CompressVectorPackedLength
 
 Compresses a vector to its direction and a 16-bit length.
 ================
 */
 // FUNCTION: STBC 0x006d2ad0
-void TGStream::VirtualSlot41( float x, float y, float z, char *outX, char *outY, char *outZ, unsigned short *outLength ) {
+void TGStream::CompressVectorPackedLength( float x, float y, float z, char *outX, char *outY, char *outZ, unsigned short *outLength ) {
 	float length = (float)sqrt( x * x + y * y + z * z );
 	if ( length > VECTOR_EPSILON ) {
 		float scale = 1.0f / length;
@@ -590,20 +594,20 @@ void TGStream::VirtualSlot41( float x, float y, float z, char *outX, char *outY,
 	*outX = (char)( x * AXIS_SCALE );
 	*outY = (char)( y * AXIS_SCALE );
 	*outZ = (char)( z * AXIS_SCALE );
-	*outLength = Unknown6D3A90( length );
+	*outLength = PackLength( length );
 }
 
 /*
 ================
-TGStream::VirtualSlot45
+TGStream::ExpandVectorPackedLength
 
-Expands a vector of VirtualSlot41.
+Expands a vector of CompressVectorPackedLength.
 ================
 */
 // FUNCTION: STBC 0x006d2ba0
 // PARKED: instructions match but for where VC6 schedules the y axis's byte widening; no source form found yet
-void TGStream::VirtualSlot45( float *outX, float *outY, float *outZ, char x, char y, char z, unsigned short length ) {
-	float scale = Unknown6D3B30( length );
+void TGStream::ExpandVectorPackedLength( float *outX, float *outY, float *outZ, char x, char y, char z, unsigned short length ) {
+	float scale = UnpackLength( length );
 	*outX = x * ( 1.0f / AXIS_SCALE );
 	*outY = y * ( 1.0f / AXIS_SCALE );
 	*outZ = z * ( 1.0f / AXIS_SCALE );
@@ -614,13 +618,13 @@ void TGStream::VirtualSlot45( float *outX, float *outY, float *outZ, char x, cha
 
 /*
 ================
-TGStream::VirtualSlot42
+TGStream::CompressUnitVector
 
 Compresses a unit vector without its length.
 ================
 */
 // FUNCTION: STBC 0x006d2c10
-void TGStream::VirtualSlot42( float x, float y, float z, char *outX, char *outY, char *outZ ) {
+void TGStream::CompressUnitVector( float x, float y, float z, char *outX, char *outY, char *outZ ) {
 	*outX = (char)( x * AXIS_SCALE );
 	*outY = (char)( y * AXIS_SCALE );
 	*outZ = (char)( z * AXIS_SCALE );
@@ -652,29 +656,29 @@ static inline void ExpandDirection( float *outX, float *outY, float *outZ, char 
 
 /*
 ================
-TGStream::VirtualSlot46
+TGStream::ExpandUnitVector
 
-Expands a vector of VirtualSlot42, normalized again.
+Expands a vector of CompressUnitVector, normalized again.
 ================
 */
 // FUNCTION: STBC 0x006d2c60
 // PARKED: instructions match but for where VC6 schedules the y axis's byte widening; no source form found yet
-void TGStream::VirtualSlot46( float *outX, float *outY, float *outZ, char x, char y, char z ) {
+void TGStream::ExpandUnitVector( float *outX, float *outY, float *outZ, char x, char y, char z ) {
 	ExpandDirection( outX, outY, outZ, x, y, z );
 }
 
 /*
 ================
-TGStream::VirtualSlot43
+TGStream::CompressBoundedVector
 
 Compresses a vector to its direction and a byte of its length relative to
 maxLength.
 ================
 */
 // FUNCTION: STBC 0x006d2d10
-void TGStream::VirtualSlot43( float x, float y, float z, char *outX, char *outY, char *outZ, unsigned char *outLength, float maxLength ) {
+void TGStream::CompressBoundedVector( float x, float y, float z, char *outX, char *outY, char *outZ, unsigned char *outLength, float maxLength ) {
 	float length;
-	VirtualSlot40( x, y, z, outX, outY, outZ, &length );
+	CompressVector( x, y, z, outX, outY, outZ, &length );
 	if ( length > maxLength ) {
 		length = maxLength;
 	}
@@ -683,14 +687,14 @@ void TGStream::VirtualSlot43( float x, float y, float z, char *outX, char *outY,
 
 /*
 ================
-TGStream::VirtualSlot47
+TGStream::ExpandBoundedVector
 
-Expands a vector of VirtualSlot43.
+Expands a vector of CompressBoundedVector.
 ================
 */
 // FUNCTION: STBC 0x006d2d70
 // PARKED: instructions match but for where VC6 schedules the y axis's byte widening; no source form found yet
-void TGStream::VirtualSlot47( float *outX, float *outY, float *outZ, char x, char y, char z, unsigned char length, float maxLength ) {
+void TGStream::ExpandBoundedVector( float *outX, float *outY, float *outZ, char x, char y, char z, unsigned char length, float maxLength ) {
 	ExpandDirection( outX, outY, outZ, x, y, z );
 	float scale = length * maxLength * ( 1.0f / LENGTH_SCALE );
 	*outX *= scale;
@@ -700,15 +704,15 @@ void TGStream::VirtualSlot47( float *outX, float *outY, float *outZ, char x, cha
 
 /*
 ================
-TGStream::VirtualSlot34
+TGStream::WriteUnitVector
 
 Writes a unit vector in three bytes.
 ================
 */
 // FUNCTION: STBC 0x006d2e50
-void TGStream::VirtualSlot34( float x, float y, float z ) {
+void TGStream::WriteUnitVector( float x, float y, float z ) {
 	char packedX, packedY, packedZ;
-	VirtualSlot42( x, y, z, &packedX, &packedY, &packedZ );
+	CompressUnitVector( x, y, z, &packedX, &packedY, &packedZ );
 	WriteChar( packedX );
 	WriteChar( packedY );
 	WriteChar( packedZ );
@@ -716,36 +720,36 @@ void TGStream::VirtualSlot34( float x, float y, float z ) {
 
 /*
 ================
-TGStream::VirtualSlot35
+TGStream::ReadUnitVector
 
-Reads a vector of VirtualSlot34.
+Reads a vector of WriteUnitVector.
 ================
 */
 // FUNCTION: STBC 0x006d2eb0
-void TGStream::VirtualSlot35( float *x, float *y, float *z ) {
+void TGStream::ReadUnitVector( float *x, float *y, float *z ) {
 	char packedX = ReadChar();
 	char packedY = ReadChar();
 	char packedZ = ReadChar();
-	VirtualSlot46( x, y, z, packedX, packedY, packedZ );
+	ExpandUnitVector( x, y, z, packedX, packedY, packedZ );
 }
 
 /*
 ================
-TGStream::VirtualSlot36
+TGStream::WriteVector
 
 Writes a vector in three bytes and its length as a float or, with
 packedLength, in 16 bits.
 ================
 */
 // FUNCTION: STBC 0x006d2f10
-void TGStream::VirtualSlot36( float x, float y, float z, bool packedLength ) {
+void TGStream::WriteVector( float x, float y, float z, bool packedLength ) {
 	char packedX, packedY, packedZ;
 	unsigned short shortLength;
 	float length;
 	if ( packedLength ) {
-		VirtualSlot41( x, y, z, &packedX, &packedY, &packedZ, &shortLength );
+		CompressVectorPackedLength( x, y, z, &packedX, &packedY, &packedZ, &shortLength );
 	} else {
-		VirtualSlot40( x, y, z, &packedX, &packedY, &packedZ, &length );
+		CompressVector( x, y, z, &packedX, &packedY, &packedZ, &length );
 	}
 	WriteChar( packedX );
 	WriteChar( packedY );
@@ -759,37 +763,37 @@ void TGStream::VirtualSlot36( float x, float y, float z, bool packedLength ) {
 
 /*
 ================
-TGStream::VirtualSlot37
+TGStream::ReadVector
 
-Reads a vector of VirtualSlot36.
+Reads a vector of WriteVector.
 ================
 */
 // FUNCTION: STBC 0x006d2fd0
-void TGStream::VirtualSlot37( float *x, float *y, float *z, bool packedLength ) {
+void TGStream::ReadVector( float *x, float *y, float *z, bool packedLength ) {
 	char packedX = ReadChar();
 	char packedY = ReadChar();
 	char packedZ = ReadChar();
 	if ( packedLength ) {
 		unsigned short length = ReadShort();
-		VirtualSlot45( x, y, z, packedX, packedY, packedZ, length );
+		ExpandVectorPackedLength( x, y, z, packedX, packedY, packedZ, length );
 	} else {
 		float length = ReadFloat();
-		VirtualSlot44( x, y, z, packedX, packedY, packedZ, length );
+		ExpandVector( x, y, z, packedX, packedY, packedZ, length );
 	}
 }
 
 /*
 ================
-TGStream::VirtualSlot38
+TGStream::WriteBoundedVector
 
 Writes a vector in four bytes, its length relative to maxLength.
 ================
 */
 // FUNCTION: STBC 0x006d3070
-void TGStream::VirtualSlot38( float x, float y, float z, float maxLength ) {
+void TGStream::WriteBoundedVector( float x, float y, float z, float maxLength ) {
 	char packedX, packedY, packedZ;
 	unsigned char packedLength;
-	VirtualSlot43( x, y, z, &packedX, &packedY, &packedZ, &packedLength, maxLength );
+	CompressBoundedVector( x, y, z, &packedX, &packedY, &packedZ, &packedLength, maxLength );
 	WriteChar( packedX );
 	WriteChar( packedY );
 	WriteChar( packedZ );
@@ -798,29 +802,29 @@ void TGStream::VirtualSlot38( float x, float y, float z, float maxLength ) {
 
 /*
 ================
-TGStream::VirtualSlot39
+TGStream::ReadBoundedVector
 
-Reads a vector of VirtualSlot38.
+Reads a vector of WriteBoundedVector.
 ================
 */
 // FUNCTION: STBC 0x006d30e0
-void TGStream::VirtualSlot39( float *x, float *y, float *z, float maxLength ) {
+void TGStream::ReadBoundedVector( float *x, float *y, float *z, float maxLength ) {
 	char packedX = ReadChar();
 	char packedY = ReadChar();
 	char packedZ = ReadChar();
 	unsigned char packedLength = ReadChar();
-	VirtualSlot47( x, y, z, packedX, packedY, packedZ, packedLength, maxLength );
+	ExpandBoundedVector( x, y, z, packedX, packedY, packedZ, packedLength, maxLength );
 }
 
 /*
 ================
-TGStream::VirtualSlot55
+TGStream::SetPos
 
 Moves to offset, fseek style.
 ================
 */
 // FUNCTION: STBC 0x006d3150
-void TGStream::VirtualSlot55( long offset, int origin ) {
+void TGStream::SetPos( long offset, int origin ) {
 	fseek( file, offset, origin );
 	if ( ferror( file ) ) {
 		Fail( TGSTREAM_SEEK_FAILED );
@@ -853,25 +857,25 @@ bool TGStream::Eof( void ) {
 
 /*
 ================
-TGStream::VirtualSlot58
+TGStream::GetErrorCode
 
 The code of the last failure.
 ================
 */
 // FUNCTION: STBC 0x006d31f0
-int TGStream::VirtualSlot58( void ) {
+int TGStream::GetErrorCode( void ) {
 	return exception->code;
 }
 
 /*
 ================
-TGStream::VirtualSlot59
+TGStream::ClearError
 
 Clears the last failure.
 ================
 */
 // FUNCTION: STBC 0x006d3200
-void TGStream::VirtualSlot59( void ) {
+void TGStream::ClearError( void ) {
 	exception->code = TGSTREAM_OK;
 	clearerr( file );
 }

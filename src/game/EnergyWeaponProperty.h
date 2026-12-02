@@ -30,7 +30,7 @@ class TGStream;
 class TGModelProperty;
 
 // The type EnergyWeaponProperty::Cast (0x681150) checks.
-#define ENERGYWEAPONPROPERTY_TYPE		0x8131
+#define CT_ENERGY_WEAPON_PROPERTY		0x8131
 
 // FUNCTION: STBC 0x006813c0 ??_GEnergyWeaponProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -41,10 +41,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00681240 ?GetObjType@EnergyWeaponProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return ENERGYWEAPONPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ENERGY_WEAPON_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00681290 ?GetClassName@EnergyWeaponProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "EnergyWeaponProperty"; }
 	// FUNCTION: STBC 0x006812a0 ?GetSwigTypeName@EnergyWeaponProperty@@UAEPADXZ
@@ -101,7 +101,7 @@ EnergyWeaponProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x00681250
 inline bool EnergyWeaponProperty::IsTypeOf( int type ) {
-	if ( type == ENERGYWEAPONPROPERTY_TYPE ) {
+	if ( type == CT_ENERGY_WEAPON_PROPERTY ) {
 		return true;
 	}
 	return WeaponProperty::IsTypeOf( type );

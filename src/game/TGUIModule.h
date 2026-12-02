@@ -38,11 +38,11 @@ public:
 					TGUIModule( void ) : TGModule( 0x80000000 ) {}
 
 	// TGModule
-	virtual void	VirtualSlot00( void );		// the startup
-	virtual void	VirtualSlot01( void );		// the handlers, once every module has started
-	virtual void	VirtualSlot02( void );
-	virtual void	VirtualSlot04( void );
-	virtual void	VirtualSlot05( void );		// the end
+	virtual void	Initialize( void );		// the startup
+	virtual void	Load( void );		// the handlers, once every module has started
+	virtual void	Update( void );
+	virtual void	Unload( void );
+	virtual void	Terminate( void );		// the end
 
 	// Files the creator of each UI class by its type, and links the class
 	// handler tables.

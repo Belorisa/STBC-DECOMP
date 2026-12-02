@@ -15,14 +15,14 @@
 #include "NiScreenPolygon.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007e0930 _$E237
+// FUNCTION: STBC 0x007e0930 _$E236
 // FUNCTION: STBC 0x007e0880 _$E17
 // FUNCTION: STBC 0x007e08a0 _$E15
 // FUNCTION: STBC 0x007e08b0 _$E23
 // FUNCTION: STBC 0x007e08d0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007e08e0 _$E30
+// FUNCTION: STBC 0x007e08e0 _$E37
 // FUNCTION: STBC 0x007e0920 _$E44
 
 // FUNCTION: STBC 0x007de050 _$E213
@@ -32,10 +32,10 @@ const NiRTTI NiRawImageData::rtti( "NiRawImageData", &NiObject::rtti );
 
 /*
 ================
-NiRawImageData::Register
+NiRawImageData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x7DE090 ?Register@NiRawImageData@@SAHXZ
+// FUNCTION: STBC 0x7DE090 ?RegisterLoader@NiRawImageData@@SAHXZ
 NiImplementRegister( NiRawImageData )
 
 // FUNCTION: STBC 0x007de1e0 _$E219
@@ -81,24 +81,26 @@ NiRawImageData::NiRawImageData( Format format_, unsigned int width_, unsigned in
 	rowStride = 0;
 	palette = 0;
 	data = 0;
-	Create( format_, width_, height_ );
+	Reset( format_, width_, height_ );
 }
 
 /*
 ================
-NiRawImageData::Create
+NiRawImageData::Reset
 
 As the debug copy has it (AnimOnly.exe 0x40AD98, NiRawImageData.cpp): the
 switch on the stored format, the size stored once after it.
+
+Named by DamageTool.exe (0x43E840).
 ================
 */
 // FUNCTION: STBC 0x7DE4A0
-bool NiRawImageData::Create( Format format_, unsigned int width_, unsigned int height_ ) {
+bool NiRawImageData::Reset( Format format_, unsigned int width_, unsigned int height_ ) {
 	if ( width_ == width && height_ == height && format_ == format ) {
 		return true;
 	}
 
-	FreeData();
+	FreeImage();
 	data = 0;
 	delete [] palette;
 	palette = 0;
@@ -115,7 +117,7 @@ bool NiRawImageData::Create( Format format_, unsigned int width_, unsigned int h
 		if ( !palette ) {
 			return false;
 		}
-		AllocateData( width_ * height_ );
+		AllocateImage( width_ * height_ );
 		if ( !data ) {
 			delete [] palette;
 			palette = 0;
@@ -126,7 +128,7 @@ bool NiRawImageData::Create( Format format_, unsigned int width_, unsigned int h
 		break;
 	case FORMAT_RGB:
 		palette = 0;
-		AllocateData( width_ * 3 * height_ );
+		AllocateImage( width_ * 3 * height_ );
 		if ( !data ) {
 			return false;
 		}
@@ -135,7 +137,7 @@ bool NiRawImageData::Create( Format format_, unsigned int width_, unsigned int h
 		break;
 	case FORMAT_RGBA:
 		palette = 0;
-		AllocateData( width_ * 4 * height_ );
+		AllocateImage( width_ * 4 * height_ );
 		if ( !data ) {
 			return false;
 		}
@@ -158,11 +160,13 @@ bool NiRawImageData::Create( Format format_, unsigned int width_, unsigned int h
 
 /*
 ================
-NiRawImageData::Unknown7DE640
+NiRawImageData::Downsize
+
+Named by DamageTool.exe (0x43E9E0).
 ================
 */
 // FUNCTION: STBC 0x7DE640
-bool NiRawImageData::Unknown7DE640( unsigned int width_, unsigned int height_ ) {
+bool NiRawImageData::Downsize( unsigned int width_, unsigned int height_ ) {
 	if ( width * height < width_ * height_ ) {
 		return false;
 	}
@@ -180,7 +184,7 @@ NiRawImageData::~NiRawImageData
 // FUNCTION: STBC 0x7DE680
 NiRawImageData::~NiRawImageData() {
 	delete [] palette;
-	FreeData();
+	FreeImage();
 }
 
 /*
@@ -189,11 +193,11 @@ NiRawImageData::Copy
 ================
 */
 // FUNCTION: STBC 0x7DE6E0
-bool NiRawImageData::Copy( NiRawImageData *source ) {
+bool NiRawImageData::Copy( const NiRawImageData *source ) {
 	if ( !source ) {
 		return false;
 	}
-	if ( !Create( source->format, source->width, source->height ) ) {
+	if ( !Reset( source->format, source->width, source->height ) ) {
 		return false;
 	}
 
@@ -213,7 +217,7 @@ bool NiRawImageData::Copy( NiRawImageData *source ) {
 
 /*
 ================
-NiRawImageData::Unknown7DE760
+NiRawImageData::Resize
 
 Makes this image a copy of the source at a new size: the format and the
 palette are the source's, and each pixel is the source pixel at the same
@@ -221,14 +225,16 @@ fraction of its width and height, chosen without any filtering. False when
 there is no source or the size is empty, or the image cannot be made.
 Statements as the debug copy has them (AnimOnly.exe 0x40B197,
 NiRawImageData.cpp).
+
+Named by DamageTool.exe (0x43EB00).
 ================
 */
 // FUNCTION: STBC 0x7DE760
-bool NiRawImageData::Unknown7DE760( NiRawImageData *source, unsigned int newWidth, unsigned int newHeight ) {
+bool NiRawImageData::Resize( const NiRawImageData *source, unsigned int newWidth, unsigned int newHeight ) {
 	if ( !source || !newWidth || !newHeight ) {
 		return false;
 	}
-	if ( !Create( source->format, newWidth, newHeight ) ) {
+	if ( !Reset( source->format, newWidth, newHeight ) ) {
 		return false;
 	}
 
@@ -290,15 +296,17 @@ bool NiRawImageData::Unknown7DE760( NiRawImageData *source, unsigned int newWidt
 
 /*
 ================
-NiRawImageData::Unknown7DE990
+NiRawImageData::Halve
 
 Fills this image with the source at half its width and height, each
 pixel the mean of a 2x2 block; a palettized source is reduced through its
 palette into an RGB image. False when the formats or sizes do not fit.
+
+Named by DamageTool.exe (0x43ED30).
 ================
 */
 // FUNCTION: STBC 0x7DE990
-bool NiRawImageData::Unknown7DE990( NiRawImageData *source ) {
+bool NiRawImageData::Halve( const NiRawImageData *source ) {
 	unsigned int x;
 	unsigned int y;
 
@@ -356,16 +364,18 @@ bool NiRawImageData::Unknown7DE990( NiRawImageData *source ) {
 
 /*
 ================
-NiRawImageData::Unknown7DECF0
+NiRawImageData::MergeColorAndAlpha
 
 A palettized image gives its palette entries, any other its first three
 bytes of each pixel. The alpha comes from the same place in the second
 image: a palettized one's red, or the first byte of each pixel. As the
 debug copy has it (AnimOnly.exe 0x40B953, NiRawImageData.cpp).
+
+Named by DamageTool.exe (0x43F090).
 ================
 */
 // FUNCTION: STBC 0x7DECF0
-NiRawImageData *NiRawImageData::Unknown7DECF0( NiRawImageData *color, NiRawImageData *alpha ) {
+NiRawImageData *NiRawImageData::MergeColorAndAlpha( const NiRawImageData *color, const NiRawImageData *alpha ) {
 	if ( !color || !alpha || color->GetWidth() != alpha->GetWidth() || color->GetHeight() != alpha->GetHeight() ) {
 		return 0;
 	}
@@ -377,7 +387,7 @@ NiRawImageData *NiRawImageData::Unknown7DECF0( NiRawImageData *color, NiRawImage
 
 	unsigned int width = color->GetWidth();
 	unsigned int height = color->GetHeight();
-	unsigned char *src = color->GetPixels();
+	const unsigned char *src = color->GetPixels();
 	unsigned char *dest = image->GetPixels();
 	unsigned int i;
 	if ( color->GetFormat() == FORMAT_PALETTIZED ) {
@@ -418,11 +428,13 @@ NiRawImageData *NiRawImageData::Unknown7DECF0( NiRawImageData *color, NiRawImage
 
 /*
 ================
-NiRawImageData::Unknown7DEEA0
+NiRawImageData::KidnapDataFrom
+
+Named by DamageTool.exe (0x43F240).
 ================
 */
 // FUNCTION: STBC 0x7DEEA0
-void NiRawImageData::Unknown7DEEA0( NiRawImageData *source ) {
+void NiRawImageData::KidnapDataFrom( NiRawImageData *source ) {
 	format = source->format;
 	width = source->width;
 	height = source->height;
@@ -436,30 +448,36 @@ void NiRawImageData::Unknown7DEEA0( NiRawImageData *source ) {
 
 /*
 ================
-NiRawImageData::Unknown7DEEE0
+NiRawImageData::ConvertToFormattedData
 
 Writes the pixels, converted to a pixel format, into locked surface memory
 of a pitch. A palettized image goes through a table of its 256 entries
-already in the surface's form for sixteen and thirty-two bits; any other
-packs each pixel by the masks, shifts and losses of the format, with a full
-alpha unless the image has one. Twenty-four bit surfaces are RGB or BGR by
-their masks and nothing else; eight bit surfaces take only a palettized
-image. False when the format does not fit; true, writing nothing, for an
-image of an unknown format or a surface of an unknown depth.
+already in the surface's form for sixteen and thirty-two bits, entry 0
+always 0; any other packs each pixel by the masks, shifts and losses of the
+format, with a full alpha unless the image has one. Twenty-four bit
+surfaces are RGB or BGR by their masks and nothing else; eight bit surfaces
+take only a palettized image. False when the format does not fit; true,
+writing nothing, for an image of an unknown format or a surface of an
+unknown depth. The statements are the debug NetImmerse 3.1's (AnimOnly
+0x40BC86): each table in its own case, the row pointer computed from the
+row index, the channels widened to unsigned before the shifts.
+
+Named by DamageTool.exe (0x43F280).
 ================
 */
 // FUNCTION: STBC 0x7DEEE0
-// DRAFT: structure agrees (format switch, bits-per-pixel switches, one 256-entry table for palettized 16 and 32 bit); retail does the 16 bit packing in unsigned short intermediates (movzx di, bl), reads its arguments late, and orders the four channel terms differently; frame 0x430 against our 0x438
-bool NiRawImageData::Unknown7DEEE0( const NiPixelDesc &format_, unsigned int pitch, unsigned char *bits ) {
+bool NiRawImageData::ConvertToFormattedData( const NiPixelDesc &format_, unsigned int pitch, unsigned char *bits ) {
+	unsigned char *src = data;
 	unsigned int x;
 	unsigned int y;
 	unsigned int i;
-	unsigned char *src = data;
-	unsigned char *row = bits;
-	union {
-		unsigned short table16[256];
-		unsigned int table32[256];
-	};
+	unsigned char *pixel;
+	unsigned short *pixel16;
+	unsigned int *pixel32;
+	unsigned char red;
+	unsigned char green;
+	unsigned char blue;
+	unsigned char alpha;
 
 	switch ( format ) {
 	case FORMAT_PALETTIZED:
@@ -469,207 +487,204 @@ bool NiRawImageData::Unknown7DEEE0( const NiPixelDesc &format_, unsigned int pit
 				return false;
 			}
 			for ( y = 0; y < height; y++ ) {
-				memcpy( row, src, width );
-				row += pitch;
+				pixel = bits + pitch * y;
+				memcpy( pixel, src, width );
 				src += width;
 			}
-			return true;
-		case 16:
-			for ( i = 0; i < 256; i++ ) {
-				table16[i] = ( ( ( palette[i].red >> format_.losses[0] ) << format_.shifts[0] ) & format_.masks[0] ) |
-							 ( ( ( palette[i].green >> format_.losses[1] ) << format_.shifts[1] ) & format_.masks[1] ) |
-							 ( ( ( palette[i].blue >> format_.losses[2] ) << format_.shifts[2] ) & format_.masks[2] ) |
-							 ( ( ( 0xFF >> format_.losses[3] ) << format_.shifts[3] ) & format_.masks[3] );
+			break;
+		case 16: {
+			unsigned short table[256];
+			table[0] = 0;
+			for ( i = 1; i < 256; i++ ) {
+				table[i] = ( ( ( (unsigned int)palette[i].red >> format_.losses[0] ) << format_.shifts[0] ) & format_.masks[0] ) |
+						   ( ( ( (unsigned int)palette[i].green >> format_.losses[1] ) << format_.shifts[1] ) & format_.masks[1] ) |
+						   ( ( ( (unsigned int)palette[i].blue >> format_.losses[2] ) << format_.shifts[2] ) & format_.masks[2] ) |
+						   ( ( ( (unsigned int)0xFF >> format_.losses[3] ) << format_.shifts[3] ) & format_.masks[3] );
 			}
 			for ( y = 0; y < height; y++ ) {
-				unsigned short *pixel = (unsigned short *)row;
+				pixel16 = (unsigned short *)( bits + pitch * y );
 				for ( x = 0; x < width; x++ ) {
-					*pixel++ = table16[*src++];
+					*pixel16++ = table[*src++];
 				}
-				row += pitch;
 			}
-			return true;
+			break;
+		}
 		case 24:
 			if ( format_.GetMask( 1 ) != 0xFF00 ) {
 				return false;
 			}
 			if ( format_.GetMask( 0 ) == 0xFF ) {
 				for ( y = 0; y < height; y++ ) {
-					unsigned char *pixel = row;
+					pixel = bits + pitch * y;
 					for ( x = 0; x < width; x++ ) {
-						pixel[0] = palette[*src].red;
-						pixel[1] = palette[*src].green;
-						pixel[2] = palette[*src++].blue;
-						pixel += 3;
+						*pixel++ = palette[*src].red;
+						*pixel++ = palette[*src].green;
+						*pixel++ = palette[*src].blue;
+						src++;
 					}
-					row += pitch;
 				}
-				return true;
-			}
-			if ( format_.GetMask( 0 ) != 0xFF0000 ) {
+			} else if ( format_.GetMask( 0 ) == 0xFF0000 ) {
+				for ( y = 0; y < height; y++ ) {
+					pixel = bits + pitch * y;
+					for ( x = 0; x < width; x++ ) {
+						*pixel++ = palette[*src].blue;
+						*pixel++ = palette[*src].green;
+						*pixel++ = palette[*src].red;
+						src++;
+					}
+				}
+			} else {
 				return false;
 			}
-			for ( y = 0; y < height; y++ ) {
-				unsigned char *pixel = row;
-				for ( x = 0; x < width; x++ ) {
-					pixel[0] = palette[*src].blue;
-					pixel[1] = palette[*src].green;
-					pixel[2] = palette[*src++].red;
-					pixel += 3;
-				}
-				row += pitch;
-			}
-			return true;
-		case 32:
-			for ( i = 0; i < 256; i++ ) {
-				table32[i] = ( ( ( palette[i].blue >> format_.losses[2] ) << format_.shifts[2] ) & format_.masks[2] ) |
-							 ( ( ( palette[i].green >> format_.losses[1] ) << format_.shifts[1] ) & format_.masks[1] ) |
-							 ( ( ( palette[i].red >> format_.losses[0] ) << format_.shifts[0] ) & format_.masks[0] ) |
-							 ( ( ( 0xFF >> format_.losses[3] ) << format_.shifts[3] ) & format_.masks[3] );
+			break;
+		case 32: {
+			unsigned int table[256];
+			table[0] = 0;
+			for ( i = 1; i < 256; i++ ) {
+				table[i] = ( ( ( (unsigned int)palette[i].red >> format_.losses[0] ) << format_.shifts[0] ) & format_.masks[0] ) |
+						   ( ( ( (unsigned int)palette[i].green >> format_.losses[1] ) << format_.shifts[1] ) & format_.masks[1] ) |
+						   ( ( ( (unsigned int)palette[i].blue >> format_.losses[2] ) << format_.shifts[2] ) & format_.masks[2] ) |
+						   ( ( ( (unsigned int)0xFF >> format_.losses[3] ) << format_.shifts[3] ) & format_.masks[3] );
 			}
 			for ( y = 0; y < height; y++ ) {
-				unsigned int *pixel = (unsigned int *)row;
+				pixel32 = (unsigned int *)( bits + pitch * y );
 				for ( x = 0; x < width; x++ ) {
-					*pixel++ = table32[*src++];
+					*pixel32++ = table[*src++];
 				}
-				row += pitch;
 			}
-			return true;
-		default:
-			return true;
+			break;
 		}
+		}
+		break;
 	case FORMAT_RGB:
 		switch ( format_.bitsPerPixel ) {
 		case 8:
 			return false;
 		case 16:
 			for ( y = 0; y < height; y++ ) {
-				unsigned short *pixel = (unsigned short *)row;
+				pixel16 = (unsigned short *)( bits + pitch * y );
 				for ( x = 0; x < width; x++ ) {
-					*pixel++ = ( ( ( src[0] >> format_.losses[0] ) << format_.shifts[0] ) & format_.masks[0] ) |
-							   ( ( ( src[1] >> format_.losses[1] ) << format_.shifts[1] ) & format_.masks[1] ) |
-							   ( ( ( src[2] >> format_.losses[2] ) << format_.shifts[2] ) & format_.masks[2] ) |
-							   ( ( ( 0xFF >> format_.losses[3] ) << format_.shifts[3] ) & format_.masks[3] );
-					src += 3;
+					red = *src++;
+					green = *src++;
+					blue = *src++;
+					*pixel16++ = ( ( ( (unsigned int)red >> format_.losses[0] ) << format_.shifts[0] ) & format_.masks[0] ) |
+							   ( ( ( (unsigned int)green >> format_.losses[1] ) << format_.shifts[1] ) & format_.masks[1] ) |
+							   ( ( ( (unsigned int)blue >> format_.losses[2] ) << format_.shifts[2] ) & format_.masks[2] ) |
+							   ( ( ( (unsigned int)0xFF >> format_.losses[3] ) << format_.shifts[3] ) & format_.masks[3] );
 				}
-				row += pitch;
 			}
-			return true;
+			break;
 		case 24:
 			if ( format_.GetMask( 1 ) != 0xFF00 ) {
 				return false;
 			}
 			if ( format_.GetMask( 0 ) == 0xFF ) {
 				for ( y = 0; y < height; y++ ) {
-					memcpy( row, src, rowStride );
-					row += pitch;
+					pixel = bits + pitch * y;
+					memcpy( pixel, src, rowStride );
 					src += rowStride;
 				}
-				return true;
-			}
-			if ( format_.GetMask( 0 ) != 0xFF0000 ) {
+			} else if ( format_.GetMask( 0 ) == 0xFF0000 ) {
+				for ( y = 0; y < height; y++ ) {
+					pixel = bits + pitch * y;
+					for ( x = 0; x < width; x++ ) {
+						*pixel++ = src[2];
+						*pixel++ = src[1];
+						*pixel++ = src[0];
+						src += 3;
+					}
+				}
+			} else {
 				return false;
 			}
-			for ( y = 0; y < height; y++ ) {
-				unsigned char *pixel = row;
-				for ( x = 0; x < width; x++ ) {
-					pixel[0] = src[2];
-					pixel[1] = src[1];
-					pixel[2] = src[0];
-					pixel += 3;
-					src += 3;
-				}
-				row += pitch;
-			}
-			return true;
+			break;
 		case 32:
 			for ( y = 0; y < height; y++ ) {
-				unsigned int *pixel = (unsigned int *)row;
+				pixel32 = (unsigned int *)( bits + pitch * y );
 				for ( x = 0; x < width; x++ ) {
-					*pixel++ = ( ( ( src[1] >> format_.losses[1] ) << format_.shifts[1] ) & format_.masks[1] ) |
-							   ( ( ( src[2] >> format_.losses[2] ) << format_.shifts[2] ) & format_.masks[2] ) |
-							   ( ( ( src[0] >> format_.losses[0] ) << format_.shifts[0] ) & format_.masks[0] ) |
-							   ( ( ( 0xFF >> format_.losses[3] ) << format_.shifts[3] ) & format_.masks[3] );
-					src += 3;
+					red = *src++;
+					green = *src++;
+					blue = *src++;
+					*pixel32++ = ( ( ( (unsigned int)red >> format_.losses[0] ) << format_.shifts[0] ) & format_.masks[0] ) |
+							   ( ( ( (unsigned int)green >> format_.losses[1] ) << format_.shifts[1] ) & format_.masks[1] ) |
+							   ( ( ( (unsigned int)blue >> format_.losses[2] ) << format_.shifts[2] ) & format_.masks[2] ) |
+							   ( ( ( (unsigned int)0xFF >> format_.losses[3] ) << format_.shifts[3] ) & format_.masks[3] );
 				}
-				row += pitch;
 			}
-			return true;
+			break;
 		}
-		return true;
+		break;
 	case FORMAT_RGBA:
 		switch ( format_.bitsPerPixel ) {
 		case 8:
 			return false;
 		case 16:
 			for ( y = 0; y < height; y++ ) {
-				unsigned short *pixel = (unsigned short *)row;
+				pixel16 = (unsigned short *)( bits + pitch * y );
 				for ( x = 0; x < width; x++ ) {
-					*pixel++ = ( ( ( src[1] >> format_.losses[1] ) << format_.shifts[1] ) & format_.masks[1] ) |
-							   ( ( ( src[3] >> format_.losses[3] ) << format_.shifts[3] ) & format_.masks[3] ) |
-							   ( ( ( src[2] >> format_.losses[2] ) << format_.shifts[2] ) & format_.masks[2] ) |
-							   ( ( ( src[0] >> format_.losses[0] ) << format_.shifts[0] ) & format_.masks[0] );
-					src += 4;
+					red = *src++;
+					green = *src++;
+					blue = *src++;
+					alpha = *src++;
+					*pixel16++ = ( ( ( (unsigned int)red >> format_.losses[0] ) << format_.shifts[0] ) & format_.masks[0] ) |
+							   ( ( ( (unsigned int)green >> format_.losses[1] ) << format_.shifts[1] ) & format_.masks[1] ) |
+							   ( ( ( (unsigned int)blue >> format_.losses[2] ) << format_.shifts[2] ) & format_.masks[2] ) |
+							   ( ( ( (unsigned int)alpha >> format_.losses[3] ) << format_.shifts[3] ) & format_.masks[3] );
 				}
-				row += pitch;
 			}
-			return true;
+			break;
 		case 24:
 			if ( format_.GetMask( 1 ) != 0xFF00 ) {
 				return false;
 			}
 			if ( format_.GetMask( 0 ) == 0xFF ) {
 				for ( y = 0; y < height; y++ ) {
-					unsigned char *pixel = row;
+					pixel = bits + pitch * y;
 					for ( x = 0; x < width; x++ ) {
-						pixel[0] = src[0];
-						pixel[1] = src[1];
-						pixel[2] = src[2];
-						pixel += 3;
+						*pixel++ = *src++;
+						*pixel++ = *src++;
+						*pixel++ = *src++;
+						src++;
+					}
+				}
+			} else if ( format_.GetMask( 0 ) == 0xFF0000 ) {
+				for ( y = 0; y < height; y++ ) {
+					pixel = bits + pitch * y;
+					for ( x = 0; x < width; x++ ) {
+						*pixel++ = src[2];
+						*pixel++ = src[1];
+						*pixel++ = src[0];
 						src += 4;
 					}
-					row += pitch;
 				}
-				return true;
-			}
-			if ( format_.GetMask( 0 ) != 0xFF0000 ) {
+			} else {
 				return false;
 			}
-			for ( y = 0; y < height; y++ ) {
-				unsigned char *pixel = row;
-				for ( x = 0; x < width; x++ ) {
-					pixel[0] = src[2];
-					pixel[1] = src[1];
-					pixel[2] = src[0];
-					pixel += 3;
-					src += 4;
-				}
-				row += pitch;
-			}
-			return true;
+			break;
 		case 32:
 			for ( y = 0; y < height; y++ ) {
-				unsigned int *pixel = (unsigned int *)row;
+				pixel32 = (unsigned int *)( bits + pitch * y );
 				for ( x = 0; x < width; x++ ) {
-					*pixel++ = ( ( ( src[1] >> format_.losses[1] ) << format_.shifts[1] ) & format_.masks[1] ) |
-							   ( ( ( src[3] >> format_.losses[3] ) << format_.shifts[3] ) & format_.masks[3] ) |
-							   ( ( ( src[2] >> format_.losses[2] ) << format_.shifts[2] ) & format_.masks[2] ) |
-							   ( ( ( src[0] >> format_.losses[0] ) << format_.shifts[0] ) & format_.masks[0] );
-					src += 4;
+					red = *src++;
+					green = *src++;
+					blue = *src++;
+					alpha = *src++;
+					*pixel32++ = ( ( ( (unsigned int)red >> format_.losses[0] ) << format_.shifts[0] ) & format_.masks[0] ) |
+							   ( ( ( (unsigned int)green >> format_.losses[1] ) << format_.shifts[1] ) & format_.masks[1] ) |
+							   ( ( ( (unsigned int)blue >> format_.losses[2] ) << format_.shifts[2] ) & format_.masks[2] ) |
+							   ( ( ( (unsigned int)alpha >> format_.losses[3] ) << format_.shifts[3] ) & format_.masks[3] );
 				}
-				row += pitch;
 			}
-			return true;
+			break;
 		}
-		return true;
-		return true;
+		break;
 	}
 	return true;
 }
 
 /*
 ================
-NiRawImageData::Unknown7DF9A0
+NiRawImageData::ConvertFromFormattedData
 
 Takes the pixels of locked surface memory. A palettized surface of eight
 bits keeps its indices; a sixteen or thirty-two bit one is unpacked to RGB
@@ -679,16 +694,18 @@ red comes first, or with red and blue exchanged if blue does. False for
 any other format. Statements as the debug copy has them (AnimOnly.exe
 0x40CB79, NiRawImageData.cpp), which reads the masks through an accessor
 (0x40E550) this tree's NiPixelDesc doesn't declare yet.
+
+Named by DamageTool.exe (0x43FD40).
 ================
 */
 // FUNCTION: STBC 0x7DF9A0
-bool NiRawImageData::Unknown7DF9A0( const NiPixelDesc &format_, unsigned int pitch, unsigned int width_, unsigned int height_, const unsigned char *bits ) {
+bool NiRawImageData::ConvertFromFormattedData( const NiPixelDesc &format_, unsigned int pitch, unsigned int width_, unsigned int height_, const unsigned char *bits ) {
 	switch ( format_.bitsPerPixel ) {
 	case 8: {
 		if ( !format_.palettized ) {
 			return false;
 		}
-		if ( !Create( FORMAT_PALETTIZED, width_, height_ ) ) {
+		if ( !Reset( FORMAT_PALETTIZED, width_, height_ ) ) {
 			return false;
 		}
 		unsigned char *dest = data;
@@ -704,7 +721,7 @@ bool NiRawImageData::Unknown7DF9A0( const NiPixelDesc &format_, unsigned int pit
 			return false;
 		}
 		if ( format_.GetMask( 3 ) ) {
-			if ( !Create( FORMAT_RGBA, width_, height_ ) ) {
+			if ( !Reset( FORMAT_RGBA, width_, height_ ) ) {
 				return false;
 			}
 			unsigned char *dest = data;
@@ -719,7 +736,7 @@ bool NiRawImageData::Unknown7DF9A0( const NiPixelDesc &format_, unsigned int pit
 				}
 			}
 		} else {
-			if ( !Create( FORMAT_RGB, width_, height_ ) ) {
+			if ( !Reset( FORMAT_RGB, width_, height_ ) ) {
 				return false;
 			}
 			unsigned char *dest = data;
@@ -738,7 +755,7 @@ bool NiRawImageData::Unknown7DF9A0( const NiPixelDesc &format_, unsigned int pit
 		if ( format_.palettized || format_.GetMask( 3 ) ) {
 			return false;
 		}
-		if ( !Create( FORMAT_RGB, width_, height_ ) ) {
+		if ( !Reset( FORMAT_RGB, width_, height_ ) ) {
 			return false;
 		}
 		unsigned char *dest = data;
@@ -773,7 +790,7 @@ bool NiRawImageData::Unknown7DF9A0( const NiPixelDesc &format_, unsigned int pit
 			return false;
 		}
 		if ( format_.GetMask( 3 ) ) {
-			if ( !Create( FORMAT_RGBA, width_, height_ ) ) {
+			if ( !Reset( FORMAT_RGBA, width_, height_ ) ) {
 				return false;
 			}
 			unsigned char *dest = data;
@@ -788,7 +805,7 @@ bool NiRawImageData::Unknown7DF9A0( const NiPixelDesc &format_, unsigned int pit
 				}
 			}
 		} else {
-			if ( !Create( FORMAT_RGB, width_, height_ ) ) {
+			if ( !Reset( FORMAT_RGB, width_, height_ ) ) {
 				return false;
 			}
 			unsigned char *dest = data;
@@ -811,26 +828,30 @@ bool NiRawImageData::Unknown7DF9A0( const NiPixelDesc &format_, unsigned int pit
 
 /*
 ================
-NiRawImageData::Unknown7DFE40
+NiRawImageData::ConvertColorkeyToAlpha
 
 An RGBA image of the source's size and colors; a pixel whose red, green
 and blue each lie within their ranges takes keyAlpha, any other alpha.
+Written as the SDK's debug NetImmerse 3.1 compiles it (AnimOnly.exe
+0x40D346, NiRawImageData.cpp): the source's accessors, the format in a
+local, each arm storing and stepping the alpha, the RGBA source's pad
+byte skipped by its own increment.
 ================
 */
 // FUNCTION: STBC 0x7DFE40
-// DRAFT: register choice only: the alpha arguments and the palette index take cl/dl the other way round
-bool NiRawImageData::Unknown7DFE40( NiRawImageData *source, unsigned char redMin, unsigned char redMax,
+bool NiRawImageData::ConvertColorkeyToAlpha( const NiRawImageData *source, unsigned char redMin, unsigned char redMax,
 									unsigned char greenMin, unsigned char greenMax, unsigned char blueMin,
 									unsigned char blueMax, unsigned char keyAlpha, unsigned char alpha ) {
 	if ( !source ) {
 		return false;
 	}
-	if ( !Create( FORMAT_RGBA, source->width, source->height ) ) {
+	if ( !Reset( FORMAT_RGBA, source->GetWidth(), source->GetHeight() ) ) {
 		return false;
 	}
 
 	unsigned int count = width * height;
-	switch ( source->format ) {
+	Format sourceFormat = source->GetFormat();
+	switch ( sourceFormat ) {
 	case FORMAT_PALETTIZED: {
 		const unsigned char *src = source->data;
 		NiPaletteEntry *palette_ = source->palette;
@@ -842,11 +863,10 @@ bool NiRawImageData::Unknown7DFE40( NiRawImageData *source, unsigned char redMin
 			*dst++ = entry->blue;
 			if ( entry->red >= redMin && entry->red <= redMax && entry->green >= greenMin && entry->green <= greenMax
 				 && entry->blue >= blueMin && entry->blue <= blueMax ) {
-				*dst = keyAlpha;
+				*dst++ = keyAlpha;
 			} else {
-				*dst = alpha;
+				*dst++ = alpha;
 			}
-			dst++;
 		}
 		break;
 	}
@@ -861,11 +881,10 @@ bool NiRawImageData::Unknown7DFE40( NiRawImageData *source, unsigned char redMin
 			*dst++ = green;
 			*dst++ = blue;
 			if ( red >= redMin && red <= redMax && green >= greenMin && green <= greenMax && blue >= blueMin && blue <= blueMax ) {
-				*dst = keyAlpha;
+				*dst++ = keyAlpha;
 			} else {
-				*dst = alpha;
+				*dst++ = alpha;
 			}
-			dst++;
 		}
 		break;
 	}
@@ -875,17 +894,16 @@ bool NiRawImageData::Unknown7DFE40( NiRawImageData *source, unsigned char redMin
 		for ( unsigned int i = 0; i < count; i++ ) {
 			unsigned char red = *src++;
 			unsigned char green = *src++;
-			unsigned char blue = *src;
-			src += 2;
+			unsigned char blue = *src++;
+			src++;
 			*dst++ = red;
 			*dst++ = green;
 			*dst++ = blue;
 			if ( red >= redMin && red <= redMax && green >= greenMin && green <= greenMax && blue >= blueMin && blue <= blueMax ) {
-				*dst = keyAlpha;
+				*dst++ = keyAlpha;
 			} else {
-				*dst = alpha;
+				*dst++ = alpha;
 			}
-			dst++;
 		}
 		break;
 	}
@@ -895,7 +913,7 @@ bool NiRawImageData::Unknown7DFE40( NiRawImageData *source, unsigned char redMin
 
 /*
 ================
-NiRawImageData::Unknown7DFFF0
+NiRawImageData::Blt
 
 Copies the part of another image from a column and row on into this
 image's top left corner, clipped to both images, converting the source's
@@ -903,10 +921,12 @@ format to this one's; an RGB or palettized source gets the alpha given
 (0 to 1) when this image is RGBA. False for a missing source, a
 palettized destination or a corner outside the source. No caller in
 retail.
+
+Named by DamageTool.exe (0x440390: its symbol follows ConvertColorkeyToAlpha, as 0x7DFFF0 follows 0x7DFE40 here, with this signature).
 ================
 */
 // FUNCTION: STBC 0x7DFFF0
-bool NiRawImageData::Unknown7DFFF0( NiRawImageData *source, unsigned int x, unsigned int y, float alpha ) {
+bool NiRawImageData::Blt( const NiRawImageData *source, unsigned int x, unsigned int y, float alpha ) {
 	if ( !source || format == FORMAT_PALETTIZED ) {
 		return false;
 	}
@@ -1028,13 +1048,26 @@ NiObject *NiRawImageData::CreateClone() {
 
 /*
 ================
-NiRawImageData::CreateObject
+NiRawImageData::CopyMembers
+
+Copies nothing: an image is shared by its clones. The name is
+DamageTool.exe's (0x4406B0).
+================
+*/
+// FUNCTION: STBC 0x7E0310
+void NiRawImageData::CopyMembers( NiRawImageData *dest ) {
+	NiObject::CopyMembers( dest );
+}
+
+/*
+================
+NiRawImageData::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x7E0320
-void NiRawImageData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiRawImageData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiRawImageData *image = new NiRawImageData;
-	stream.SetLoadRecord( new NiRawImageDataLoadRecord );
+	stream.SetLoadRecord( new NiRawImageData::LinkRecord );
 	image->LoadBinary( stream );
 	object = image;
 }
@@ -1061,7 +1094,7 @@ void NiRawImageData::LoadBinary( NiStream &stream ) {
 	NiStreamLoadBinary( stream, uiWidth );
 	NiStreamLoadBinary( stream, uiHeight );
 	NiStreamLoadBinary( stream, eFormat );
-	if ( !Create( eFormat, uiWidth, uiHeight ) ) {
+	if ( !Reset( eFormat, uiWidth, uiHeight ) ) {
 		return;
 	}
 

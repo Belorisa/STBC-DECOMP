@@ -25,21 +25,21 @@
 #include "NiProperty.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiMaterialPropertyLoadRecord
-
-The record CreateObject hands the stream: NiObjectNET's link IDs under a
-vtable of its own (0x899F30). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x00800b70 ??_GNiMaterialPropertyLoadRecord@@UAEPAXI@Z @netimmerse/NiMaterialProperty
-class NiMaterialPropertyLoadRecord : public NiObjectNETLoadRecord {
-};
-
 // FUNCTION: STBC 0x00801090 ??_GNiMaterialProperty@@UAEPAXI@Z @netimmerse/NiMaterialProperty
 class NiMaterialProperty : public NiProperty {
 public:
+	/*
+	================
+	NiMaterialProperty::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObjectNET's link IDs under a
+	vtable of its own (0x899F30). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x00800b70 ??_GLinkRecord@NiMaterialProperty@@UAEPAXI@Z @netimmerse/NiMaterialProperty
+	class LinkRecord : public NiObjectNET::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x801080 ?GetRTTI@NiMaterialProperty@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -92,8 +92,8 @@ public:
 	static NiPointer<NiMaterialProperty>	GetDefault() { return defaultProperty; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

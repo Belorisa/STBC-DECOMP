@@ -64,18 +64,18 @@ public:
 
 	// The save and load of the entry (invented names): the file, the
 	// texture path, the node name and the users. Only the manager's
-	// WriteToStream and ReadFromStream call them.
-	bool			WriteToStream( TGStream *stream_ );
-	bool			ReadFromStream( TGStream *stream_ );
+	// Serialize and UnSerialize call them.
+	bool			Serialize( TGStream *stream_ );
+	bool			UnSerialize( TGStream *stream_ );
 
 	// The bytes a step of the incremental read reads; 0 lets the stream
 	// choose (invented name; nothing sets it).
 	static unsigned int	loadStepSize;
 
 	// One more user of the model (invented name). Its existence is shown by
-	// the manager's code: retail calls SortedArray::Find out of line in
+	// the manager's code: retail calls TGSortedList::Find out of line in
 	// LoadModelIncremental, which needs one more inline site than the bare
-	// users++ gives, and Unknown6C3440's model load waits for the users store
+	// users++ gives, and FindOrLoadModel's model load waits for the users store
 	// as it does behind an inlined member call.
 	void			AddUser( void ) { users++; }
 

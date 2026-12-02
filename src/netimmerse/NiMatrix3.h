@@ -72,6 +72,7 @@ public:
 	// the eigenvalues and unit eigenvectors of a symmetric matrix
 	// (Gamebryo lineage name)
 	void			EigenSolveSymmetric( float eigenvalue[3], NiPoint3 eigenvector[3] );
+protected:
 	// the two steps of EigenSolveSymmetric on a copy of the matrix: the
 	// Householder reduction to the diagonal and subdiagonal, leaving the
 	// transform in the matrix, then the QL iteration (at most 32 passes per
@@ -80,6 +81,7 @@ public:
 	// lineage names)
 	void			Tridiagonal( float diag[3], float subd[3] );
 	int				QLAlgorithm( float diag[3], float subd[3] );
+public:
 
 	bool			ToEulerAnglesXYZ( float &xAngle, float &yAngle, float &zAngle ) const;
 	bool			ToEulerAnglesXZY( float &xAngle, float &zAngle, float &yAngle ) const;

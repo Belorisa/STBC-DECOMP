@@ -43,7 +43,7 @@ public:
 
 	virtual					~TGFuzzyTriShape();
 
-	virtual void			VirtualSlot35( NiCamera *camera );
+	virtual void			OnPreDisplay( NiCamera *camera );
 
 							TGFuzzyTriShape( NiTriShapeData *data );
 	// NiTriShape's over new data made of the arrays (0x456890; the
@@ -56,8 +56,8 @@ public:
 
 	static const NiRTTI		rtti;
 
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 protected:
 	void					CopyMembers( TGFuzzyTriShape *dest );

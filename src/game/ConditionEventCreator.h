@@ -34,13 +34,13 @@
 class TGStream;
 
 // GetObjType's value for a ConditionEventCreator.
-#define CONDITIONEVENTCREATOR_TYPE	0x8038
+#define CT_CONDITION_EVENT_CREATOR	0x8038
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x004421c0 ??_GConditionEventCreator@@UAEPAXI@Z @game/UtopiaModule
 // The adjustor thunks of the TGConditionHandler base's vtable (0x88B320).
-// FUNCTION: STBC 0x00447430 ?WriteToStream@ConditionEventCreator@@W7AE_NPAVTGStream@@@Z @game/UtopiaModule
-// FUNCTION: STBC 0x00447440 ?ReadFromStream@ConditionEventCreator@@W7AE_NPAVTGStream@@@Z @game/UtopiaModule
+// FUNCTION: STBC 0x00447430 ?Serialize@ConditionEventCreator@@W7AE_NPAVTGStream@@@Z @game/UtopiaModule
+// FUNCTION: STBC 0x00447440 ?UnSerialize@ConditionEventCreator@@W7AE_NPAVTGStream@@@Z @game/UtopiaModule
 // FUNCTION: STBC 0x00447450 ?FixUpPointers@ConditionEventCreator@@W7AE_NXZ @game/UtopiaModule
 // FUNCTION: STBC 0x00447460 ?PostFixUp@ConditionEventCreator@@W7AEXXZ @game/UtopiaModule
 // FUNCTION: STBC 0x00447470 ??_EConditionEventCreator@@W7AEPAXI@Z @game/UtopiaModule
@@ -53,11 +53,11 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00442140 ?GetObjType@ConditionEventCreator@@UAEHXZ @game/UtopiaModule
-	virtual int		GetObjType( void ) { return CONDITIONEVENTCREATOR_TYPE; }
+	virtual int		GetObjType( void ) { return CT_CONDITION_EVENT_CREATOR; }
 	// FUNCTION: STBC 0x00442150 ?IsTypeOf@ConditionEventCreator@@UAE_NH@Z @game/UtopiaModule
-	virtual bool	IsTypeOf( int type ) { if ( type == CONDITIONEVENTCREATOR_TYPE ) { return true; } return TGObject::IsTypeOf( type ); }
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	IsTypeOf( int type ) { if ( type == CT_CONDITION_EVENT_CREATOR ) { return true; } return TGObject::IsTypeOf( type ); }
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x00442170 ?GetClassName@ConditionEventCreator@@UAEPADXZ @game/UtopiaModule

@@ -17,8 +17,8 @@
 // FUNCTION: STBC 0x0079df30 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0079df40 _$E30
-// FUNCTION: STBC 0x0079df50 _$E29
+// FUNCTION: STBC 0x0079df40 _$E37
+// FUNCTION: STBC 0x0079df50 _$E36
 // FUNCTION: STBC 0x0079df60 _$E49
 // FUNCTION: STBC 0x0079df70 _$E48
 // FUNCTION: STBC 0x0079dfb0 _$E53
@@ -33,10 +33,10 @@ const NiRTTI NiColorData::rtti( "NiColorData", &NiObject::rtti );
 
 /*
 ================
-NiColorData::Register
+NiColorData::RegisterLoader
 ================
 */
-// FUNCTION: STBC 0x79D860 ?Register@NiColorData@@SAHXZ
+// FUNCTION: STBC 0x79D860 ?RegisterLoader@NiColorData@@SAHXZ
 NiImplementRegister( NiColorData )
 
 /*
@@ -64,13 +64,13 @@ NiObject *NiColorData::CreateClone() {
 
 /*
 ================
-NiColorData::CreateObject
+NiColorData::CreateFromStream
 ================
 */
 // FUNCTION: STBC 0x79DA20
-void NiColorData::CreateObject( NiStream &stream, NiObject *&object ) {
+void NiColorData::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiColorData *data = new NiColorData;
-	stream.SetLoadRecord( new NiColorDataLoadRecord );
+	stream.SetLoadRecord( new NiColorData::LinkRecord );
 	data->LoadBinary( stream );
 	object = data;
 }

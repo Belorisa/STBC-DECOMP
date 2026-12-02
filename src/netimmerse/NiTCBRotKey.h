@@ -33,7 +33,7 @@ public:
 
 	// fills in the TCBKEY entries of the tables, once; 1 on the first call
 	// (name invented)
-	static int				Register();
+	static int				RegisterLoader();
 
 	// the TCBKEY entries (names invented)
 	static NiRotKey *		Create( NiStream &stream );

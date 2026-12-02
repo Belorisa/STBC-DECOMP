@@ -52,6 +52,8 @@ DRAFT = re.compile(r"^\s*//\s*DRAFT:\s*(.*)$")
 # A function binary-patched in retail: the source is the original, the note says what retail's bytes show instead.
 # Listed apart, counted neither matched nor open, never spliced by the gate (AGENTS.md, Policies).
 PATCHED = re.compile(r"^\s*//\s*PATCHED:\s*(.*)$")
+# under a FUNCTION annotation: the original's own assembly (an __asm block or a naked function), listed apart
+ORIGINAL_ASM = re.compile(r"^\s*//\s*ORIGINAL-ASM\b")
 
 
 def load_json(path):
@@ -79,6 +81,7 @@ class Entry:
         self.lines = lines          # the file's lines, shared by its entries
         self.end = end              # 0-based last line of the definition
         self.parked = parked
+        self.asm = False
         self._text = None
 
     @property
@@ -211,8 +214,9 @@ def scan(unit, path):
 
 _scan_disk = None     # build/scan.pkl: (unit, path) -> (stamp, [entry fields]) from earlier runs
 _scan_dirty = False
+_scan_cache_off = False   # the gate reads every annotation afresh: build/scan.pkl is a file anyone can write
 SCAN_CACHE = BUILD / "scan.pkl"
-ENTRY_FIELDS = ("kind", "addr", "unit", "line", "name", "decorated", "end", "parked", "bind", "draft", "patched")
+ENTRY_FIELDS = ("kind", "addr", "unit", "line", "name", "decorated", "end", "parked", "bind", "draft", "patched", "asm")
 
 
 def scan_version():
@@ -226,6 +230,8 @@ def scan_cached(unit, path, text):
     or checkout can keep both) and this module are unchanged: reading every unit's annotations was a quarter of a
     one-function diff."""
     global _scan_disk, _scan_dirty
+    if _scan_cache_off:
+        return scan_text(unit, path, text)
     if _scan_disk is None:
         _scan_disk = {}
         try:
@@ -244,7 +250,7 @@ def scan_cached(unit, path, text):
         for fields in hit[1]:
             e = Entry(fields[0], fields[1], fields[2], path, fields[3], fields[4], fields[5], lines, fields[6],
                       fields[7])
-            e.bind, e.draft, e.patched = fields[8:11]
+            e.bind, e.draft, e.patched, e.asm = fields[8:12]
             out.append(e)
         return out
     out = scan_text(unit, path, text)
@@ -280,6 +286,7 @@ def scan_text(unit, path, text):
         kind, addr, decorated, bind = m.group(1), int(m.group(3), 16), m.group(4), m.group(5)
         k = i + 1
         parked = draft = patched = None
+        asm = False
         while k < len(lines) and lines[k].strip().startswith("//"):
             pm = PARKED.match(lines[k]) if "PARKED:" in lines[k] else None
             if pm:
@@ -290,6 +297,8 @@ def scan_text(unit, path, text):
             xm = PATCHED.match(lines[k]) if "PATCHED:" in lines[k] else None
             if xm:
                 patched = xm.group(1).strip() or "(no note)"
+            if "ORIGINAL-ASM" in lines[k] and ORIGINAL_ASM.match(lines[k]):
+                asm = True
             k += 1
         if k < len(lines) and not lines[k].strip():
             name, j = None, k   # an annotation must sit directly above its definition
@@ -300,6 +309,7 @@ def scan_text(unit, path, text):
         entries[-1].bind = bind
         entries[-1].draft = draft
         entries[-1].patched = patched
+        entries[-1].asm = asm
     return entries
 
 
@@ -716,6 +726,8 @@ class Resolver:
         self.starts = None           # every annotated or listed address, sorted (next_start)
         self.placed_verified = {}    # (unit, section, name, addend) -> problem of a datum placed by its section
         self.verified = {}           # (unit, section, name, addend, base, depth) -> verify's result, failures included
+        self.verifying = set()       # the referents being verified now (verify's key without its depth)
+        self.assumed = set()         # those of them a referent inside took as equal: a cycle (verify)
         self.copies = {}             # decorated name -> {unit: address}, for a COMDAT annotated at several addresses
         self.copy_choice = {}        # (unit, decorated name) -> the copy an unannotated reference of the unit took
         self.journal = None          # while resolving sites that can't place referents: the placements to undo
@@ -1018,8 +1030,24 @@ class Resolver:
         key = (u.name, sym.section, sym.name, selector, u.bases.get(sym.section), depth)
         if key in self.verified:
             return self.verified[key]
-        problem = self._verify(u, sym, addend, depth)
-        self._put(self.verified, key, problem)
+        # A referent that refers back to one being verified (two static functions calling each other, a node of a
+        # ring of tables) is taken as equal there: the outer verification compares its bytes, and decides.
+        ident = key[:-1]
+        if ident in self.verifying:
+            self.assumed.add(ident)
+            return None
+        outer, self.assumed = self.assumed, set()
+        self.verifying.add(ident)
+        try:
+            problem = self._verify(u, sym, addend, depth)
+        finally:
+            self.verifying.discard(ident)
+            pending = self.assumed - {ident}
+            self.assumed = outer | pending
+        if problem is not None or not pending:
+            # equal only under the assumption that a referent still being verified is: not remembered, since that
+            # one may yet fail
+            self._put(self.verified, key, problem)
         return problem
 
     def _verify(self, u, sym, addend, depth):
@@ -1027,8 +1055,9 @@ class Resolver:
         sec = obj.section(sym.section)
         if sec.is_bss:
             return None
-        if depth > 8:
-            return None
+        if depth > MAX_REFERENT_DEPTH:
+            return "referent %s: its own referents nest deeper than %d levels, not verified" % (
+                sym.name, MAX_REFERENT_DEPTH)
         if sym.name == sec.name:     # section symbol: the addend selects the datum
             start = addend
             end = sec.size
@@ -1043,9 +1072,6 @@ class Resolver:
             return "referent %s: %s" % (sym.name, problems[0])
         retail = self.img.read(base + start, end - start)
         if retail == bytes(data):
-            return None
-        trimmed = bytes(data).rstrip(b"\0")
-        if retail is not None and retail[:len(trimmed)] == trimmed and not any(retail[len(trimmed):len(trimmed) + 1]):
             return None
         return "referent %s at 0x%X differs from retail" % (sym.name, base + start)
 
@@ -1101,6 +1127,7 @@ class Resolver:
 
 
 _MISSING = object()
+MAX_REFERENT_DEPTH = 8   # how deep a referent's own referents are followed (Resolver._verify)
 
 
 def agreeing_sites(code, relocs, start, retail):
@@ -1255,6 +1282,22 @@ def collect_reads(res, objs, cache=True):
     return out
 
 
+def comdat_content(res, uname, section, offset):
+    """The bytes of a COMDAT datum read from unit uname's object, from offset to its section's end, or None when
+    they can't be compared with retail's as they are (no object loaded, a relocated or empty section)."""
+    u = res.units.get(uname)
+    if u is None or u.obj is None:
+        return None
+    try:
+        sec = u.obj.section(section)
+    except Exception:
+        return None
+    if sec.is_code or sec.is_bss or sec.relocs:
+        return None
+    data = bytes(sec.data[offset:])
+    return data or None
+
+
 def decide_copies(res, reads):
     """Fix, from the votes of collect_reads, which retail address each datum read by name has, and which reads are
     wrong. Sets res.canon {COMDAT name: address}, res.misread {COMDAT name: problem text} for a name whose every
@@ -1276,12 +1319,15 @@ def decide_copies(res, reads):
     by_name = {}                           # COMDAT name -> {address: {(unit, function)}}
     local = {}                             # (unit, section, offset) -> {address: {(unit, function)}}
     names = {}                             # (unit, section, offset) -> its symbol name
+    content = {}                           # COMDAT name -> its bytes in a reader's object, or None (not checkable)
     for (uname, faddr), rs in reads.items():
         for name, comdat, section, offset, addr in rs:
             if comdat:
                 if name in named:
                     continue
                 by_name.setdefault(name, {}).setdefault(addr, set()).add((uname, faddr))
+                if name not in content:
+                    content[name] = comdat_content(res, uname, section, offset)
             else:
                 if uname not in res.units:
                     continue
@@ -1301,6 +1347,14 @@ def decide_copies(res, reads):
     for name in sorted(by_name):
         cands = by_name[name]
         free = [it for it in cands.items() if it[0] not in owners]
+        data = content.get(name)
+        if data:
+            # a misaligned site of a DIFF function can vote for an address that doesn't hold the datum at all (code,
+            # another literal): such a vote never names the copy. If no candidate holds it, the votes stand and the
+            # referent check reports the content.
+            holding = [it for it in free if res.img.read(it[0], len(data)) == data]
+            if holding:
+                free = holding
         if not free:
             addr = max(cands.items(), key=rank)[0]
             res.misread[name] = "referent %s: retail reads 0x%X here, which holds %s" % (name, addr, owners[addr])
@@ -1423,6 +1477,32 @@ def declaration_sensitive(path=None):
     return out
 
 
+def declaration_sensitive_states(path=None):
+    """address -> the set of a listed function's known non-matching byte states (`states=<hash>[,<hash>]` on its
+    line of config/declaration_sensitive.txt; byte_state gives the hash). regress accepts a listed function's lost
+    match only in one of them: the ruling is "between its known byte states", and a state nobody has looked at is
+    not known."""
+    path = Path(path) if path else CONFIG / "declaration_sensitive.txt"
+    out = {}
+    if not path.exists():
+        return out
+    for line in path.read_text(encoding="utf-8").splitlines():
+        parts = line.split("#")[0].split()
+        if len(parts) >= 3:
+            states = set()
+            for part in parts[3:]:
+                if part.startswith("states="):
+                    states.update(h for h in part[len("states="):].split(",") if h)
+            out[int(parts[0], 16)] = states
+    return out
+
+
+def byte_state(data):
+    """The name of one byte state of a function: a digest of its compiled bytes as the comparison relocated them
+    (retail's addresses in every resolved field), so it is the same in every checkout that compiles those bytes."""
+    return hashlib.sha1(bytes(data)).hexdigest()[:16]
+
+
 FRAME_BASE = re.compile(r"\[\s*(esp|ebp)\b")
 DISPLACEMENT_AT_END = re.compile(r"\s*[+-]\s*(?:0x[0-9a-f]+|\d+)\s*$")
 
@@ -1461,12 +1541,21 @@ def frame_free(ins):
 
 def flip_kind(ours, retail):
     """"frame/register" when two instruction lists differ only in registers and frame offsets, "schedule" when they
-    hold the same such instructions in another order, else None."""
-    from collections import Counter
+    hold the same such instructions with one run of them moved (one schedule shift: the lists are equal outside a
+    stretch that reads X Y in one and Y X in the other), else None. Any other reordering is not a flip."""
     a, b = frame_free(ours), frame_free(retail)
     if a == b:
         return "frame/register"
-    if Counter(a) == Counter(b):
+    if len(a) != len(b):
+        return None
+    lo = 0
+    while a[lo] == b[lo]:
+        lo += 1
+    hi = len(a)
+    while a[hi - 1] == b[hi - 1]:
+        hi -= 1
+    ma, mb = a[lo:hi], b[lo:hi]
+    if any(ma[k:] + ma[:k] == mb for k in range(1, len(ma))):
         return "schedule"
     return None
 
@@ -1484,6 +1573,8 @@ def compare_function(res, u, e):
     """One result row for an annotated function. A function under a PATCHED note (retail's bytes are a binary patch
     of the original the source reconstructs) gets status PATCHED, its navigation score kept, and is never spliced."""
     row, data = compare_bytes(res, u, e)
+    if getattr(e, "asm", False):
+        row["asm"] = True   # the original's own assembly: compared and spliced, counted apart (summarize)
     patched = getattr(e, "patched", None)
     if patched is None or row["status"] in ("NO-OBJ", "NO-SYMBOL"):
         return row, data
@@ -1537,9 +1628,11 @@ def compare_bytes(res, u, e):
     if problems:
         row["problems"] = sorted(set(problems))
     row["wall"], row["wall_note"] = wall_of(res, e.addr, data, problems, unresolved)
-    if row["wall"] == "register" and e.addr in declaration_sensitive_listed():
-        # what regress may accept for a listed function: only registers and frame slots, or the schedule
-        row["flip"] = flip_kind(*wall_instructions(res, e.addr, data, unresolved))
+    if e.addr in declaration_sensitive_listed():
+        # what regress may accept for a listed function: one of its known byte states (sensitive_flip)
+        row["state"] = byte_state(data)
+        if row["wall"] == "register":
+            row["flip"] = flip_kind(*wall_instructions(res, e.addr, data, unresolved))   # what kind of diff it is
     return row, None
 
 
@@ -1559,7 +1652,10 @@ def pending_problem(p):
 
 
 def verify_data(res, u, e):
-    """An annotated datum must hold retail's bytes at its address (uninitialised data can't be checked)."""
+    """An annotated datum must hold retail's bytes at its address (uninitialised data can't be checked), and every
+    pointer in it must resolve: where a referent's identity isn't recorded, relocate() leaves retail's own value in
+    our bytes so the rest still compares, which makes that pointer equal by construction. A function in that state is
+    REFERENT and not counted; a datum has no such status, so it doesn't hold until the referent is recorded."""
     if u.obj is None:
         return None
     sym = u.symbols.get(e.addr)
@@ -1571,12 +1667,14 @@ def verify_data(res, u, e):
     start, end = u.obj.extent(sym)
     data, problems = res.relocate(u, sec, start, end, e.addr)
     retail = res.img.read(e.addr, len(data))
-    if retail != bytes(data):
-        trimmed = bytes(data).rstrip(b"\0")
-        if retail is None or retail[:len(trimmed)] != trimmed:
-            return "content differs from retail"
+    if retail != bytes(data):   # every byte of the datum: a zero tail of ours is compared like any other byte
+        return "content differs from retail"
     real = [p for p in problems if not pending_problem(p)]
-    return real[0] if real else None
+    if real:
+        return real[0]
+    if problems:
+        return "%d pointer(s) not verified, record the referent: %s" % (len(problems), sorted(set(problems))[0])
+    return None
 
 
 def load_units(objs, all_units):
@@ -1742,9 +1840,12 @@ def run_compare(objs, all_units, only=None, cache=True):
 # ---------------------------------------------------------------------------
 # rule checker hook
 
-def rule_findings(units, rows, cache=True):
+def rule_findings(units, rows, cache=True, objdir=None, res=None):
+    """The rule checker's findings, set on the rows. objdir: where the compared objects are (R13 reads their vtables;
+    build/obj when None); res: the comparison's Resolver, whose placed COMDAT names pair a template's or a
+    multiply-inheriting class's vtable with its line of config/vtables.txt."""
     import rules
-    findings = rules.check_units(units, cache)
+    findings = rules.check_units(units, cache, objdir=objdir, placed=None if res is None else res.canon)
     for row in rows:
         f = findings.get(int(row["addr"], 16))
         if f:
@@ -1753,8 +1854,8 @@ def rule_findings(units, rows, cache=True):
 
 
 # Statuses of config/exceptions.md whose routines have no source to write: counted neither matched nor open.
-# ORIGINAL-ASM: a CRT routine VC6 assembled from its .asm sources (a row with an annotation is C with an inline __asm
-# block, and the report's). IMPORT-THUNK: a 6-byte `jmp [__imp_X]` stub an import library supplies. LIBRARY-DATA: a
+# ORIGINAL-ASM: a CRT routine VC6 assembled from its .asm sources; an annotated function under an `// ORIGINAL-ASM`
+# note (C with an inline __asm block, or naked) is compared and spliced like any other and counted with them. IMPORT-THUNK: a 6-byte `jmp [__imp_X]` stub an import library supplies. LIBRARY-DATA: a
 # library object's data linked into .text (dinput.lib's DIOBJECTDATAFORMAT tables), its bytes the row's "<N> bytes".
 LISTED_APART = ("ORIGINAL-ASM", "IMPORT-THUNK", "LIBRARY-DATA")
 THUNK_BYTES = 6
@@ -1810,8 +1911,14 @@ def summarize(rows, img, ledger=None):
     asm = listed_apart("ORIGINAL-ASM", ledger, annotated)
     thunks = listed_apart("IMPORT-THUNK", ledger, annotated)
     library = listed_apart("LIBRARY-DATA", ledger, annotated)
+    # an annotated ORIGINAL-ASM function is the original's assembly kept in the source: listed apart with the
+    # ledger's routines, counted neither matched nor open, and its bytes are not source bytes
+    asm_rows = [r for r in rows if r.get("asm")]
+    rows = [r for r in rows if not r.get("asm")]
     every_exact = [r for r in rows if r["status"] == "MATCH"]
     src_bytes = sum(r["size"] for r in every_exact)   # bytes count everything built from source, statics included
+    # the headline's bytes: as the headline's count, without what a [match] rule holds back (user's ruling, 2026-11-26)
+    rules_bytes = sum(r["size"] for r in every_exact if not pending(r))
     statics = [r for r in rows if r.get("static")]
     patched = [r for r in rows if r["status"] == "PATCHED"]
     # the counts below are written functions; statics and binary-patched functions apart
@@ -1832,8 +1939,10 @@ def summarize(rows, img, ledger=None):
         "statics_pending": [r["addr"] for r in statics if r["status"] == "MATCH" and pending(r)],
         "patched": len(patched),
         "patched_bytes": sum(r.get("size", 0) for r in patched),
-        "original_asm": len(asm),
-        "original_asm_bytes": sum(size for _, size in asm.values()),
+        "original_asm": len(asm) + len(asm_rows),
+        "original_asm_bytes": sum(size for _, size in asm.values()) + sum(r.get("size", 0) for r in asm_rows),
+        "original_asm_annotated": len(asm_rows),
+        "original_asm_unmatched": [r["addr"] for r in asm_rows if r["status"] != "MATCH"],
         "import_thunks": len(thunks),
         "import_thunk_bytes": sum(size for _, size in thunks.values()),
         "library_data": len(library),
@@ -1846,6 +1955,7 @@ def summarize(rows, img, ledger=None):
         "diff": len([r for r in rows if r["status"] in ("DIFF", "WRONG-REFERENT")]),
         "broken": len([r for r in rows if r["status"] in ("NO-OBJ", "NO-SYMBOL")]),
         "source_bytes": src_bytes,
+        "rules_bytes": rules_bytes,
         "text_bytes": text_bytes,
     }
 
@@ -1866,16 +1976,20 @@ def print_summary(s, prefix=""):
         print("%sbinary-patched in retail (PATCHED, written as the original, counted apart): %d functions, %d bytes"
               % (prefix, s["patched"], s["patched_bytes"]))
     if s.get("original_asm"):
-        print("%sassembled from VC6's .asm sources (ORIGINAL-ASM, counted apart): %d routines, %d bytes"
-              % (prefix, s["original_asm"], s["original_asm_bytes"]))
+        print("%sthe original's assembly: VC6's .asm routines and %d annotated functions with __asm (ORIGINAL-ASM, "
+              "counted apart): %d routines, %d bytes%s"
+              % (prefix, s.get("original_asm_annotated", 0), s["original_asm"], s["original_asm_bytes"],
+                 "; NOT exact: " + ", ".join(s["original_asm_unmatched"]) if s.get("original_asm_unmatched") else ""))
     if s.get("import_thunks"):
         print("%simport thunks (IMPORT-THUNK, from the import libraries, counted apart): %d stubs, %d bytes"
               % (prefix, s["import_thunks"], s["import_thunk_bytes"]))
     if s.get("library_data"):
         print("%slibrary data in .text (LIBRARY-DATA, from the libraries, counted apart): %d blocks, %d bytes"
               % (prefix, s["library_data"], s["library_data_bytes"]))
-    print("%s.text from source: %d of %d bytes (%.3f%%)" % (
-        prefix, s["source_bytes"], s["text_bytes"], 100.0 * s["source_bytes"] / s["text_bytes"]))
+    rules_bytes = s.get("rules_bytes", s["source_bytes"])
+    print("%s.text from source: %d of %d bytes (%.3f%%) under the rules; bytes matched: %d (%.3f%%)" % (
+        prefix, rules_bytes, s["text_bytes"], 100.0 * rules_bytes / s["text_bytes"],
+        s["source_bytes"], 100.0 * s["source_bytes"] / s["text_bytes"]))
 
 
 def print_rows(rows, verbose):
@@ -1914,7 +2028,7 @@ def cmd_build(args):
     broken = compile_report(results)
     objs = {u: o for u, (o, _) in results.items() if o}
     img, uobjs, res, rows, _ = run_compare(objs, all_units)
-    rule_findings(uobjs, rows)
+    rule_findings(uobjs, rows, objdir=objdir, res=res)
     for e in res.errors:
         print("SYMBOL CONFLICT: " + e)
     for e in res.data_errors:
@@ -1925,8 +2039,138 @@ def cmd_build(args):
         print_changes(rows)
     else:
         print_rows(rows, args.verbose)
+    for w in identity_warnings(rows, img):
+        print("IDENTITY WARNING: " + w)
+    for w in claim_warnings(rows):
+        print("CLAIM WARNING: " + w)
+    for w in note_warnings(rows):
+        print("NOTE WARNING: " + w)
     print_summary(s)
     return 1 if broken or res.errors or res.data_errors else 0
+
+
+def claim_alias(name, symbol):
+    """True when a config/symbols.txt name and the annotated symbol at its address are one function under the two
+    names the toolchain gives it: OLDNAMES.LIB's POSIX alias (`_lseek` for the CRT's `__lseek`), or a vector deleting
+    destructor whose weak external falls back on the scalar one (`??_E` resolving to `??_G`)."""
+    return symbol == "_" + name or (name.startswith("??_E") and symbol == "??_G" + name[4:])
+
+
+def claim_warnings(rows):
+    """config/symbols.txt lines an identity claim can't stand on: one with no evidence comment, one whose name an
+    annotation now defines (replace the claim with the annotation), one at an address annotated under another name
+    that isn't a toolchain alias (one address is one name: AGENTS.md). Read-only: no status changes."""
+    path = CONFIG / "symbols.txt"
+    if not path.exists():
+        return []
+    annotated = {}
+    names = set()
+    for r in rows:
+        if r.get("symbol"):
+            names.add(r["symbol"])
+            annotated.setdefault(int(r["addr"], 16), r["symbol"])
+    out = []
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        body, _, comment = line.partition("#")
+        if not body.strip():
+            continue
+        name, addr = body.split()[:2]
+        addr = int(addr, 16)
+        if not comment.strip():
+            out.append("symbols.txt:%d %s 0x%X has no evidence comment" % (n, name, addr))
+        if name in names:
+            out.append("symbols.txt:%d %s is now annotated: replace the claim with the annotation" % (n, name))
+        sym = annotated.get(addr)
+        if sym is not None and sym != name and not claim_alias(name, sym):
+            out.append("symbols.txt:%d %s claims 0x%X, annotated as %s" % (n, name, addr, sym))
+    return out
+
+
+def ledger_rows(text=None):
+    """{address: status} of config/exceptions.md's rows."""
+    if text is None:
+        path = CONFIG / "exceptions.md"
+        text = path.read_text(encoding="utf-8") if path.exists() else ""
+    out = {}
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 5 and re.fullmatch(r"0x[0-9A-Fa-f]+", cells[0]):
+            out.setdefault(int(cells[0], 16), set()).add(cells[-1])
+    return out
+
+
+def note_warnings(rows, ledger=None):
+    """Notes and ledger rows the build contradicts. A `// PARKED:` or `// DRAFT:` note says the function is open: on
+    an exact function it is false text (a note several annotations share, a template's instances, stands while one
+    of them is open; a listed declaration-sensitive function keeps its note across its flips). And the ledger
+    follows the source: a MATCH-PENDING function and an annotated ORIGINAL-ASM function each have their row in
+    config/exceptions.md, and a MATCH-PENDING row names a function that is pending."""
+    out = []
+    listed = declaration_sensitive_listed()
+    open_notes = {r.get(k) for r in rows for k in ("parked", "draft") if r.get(k) and r["status"] != "MATCH"}
+    for r in rows:
+        if r["status"] != "MATCH" or int(r["addr"], 16) in listed:
+            continue
+        for k, tag in (("parked", "PARKED"), ("draft", "DRAFT")):
+            if r.get(k) and r[k] not in open_notes:
+                out.append("%s %s is exact under a // %s: note (%s:%d): remove the note" % (
+                    r["addr"], r["name"], tag, r["unit"], r["line"]))
+    led = ledger_rows(ledger)
+    pending = {int(r["addr"], 16): r for r in rows if r["status"] == "MATCH" and not r.get("asm")
+               and any(x["tier"] == "match" for x in r.get("rules", []))}
+    stubs = {a for a, r in pending.items() if r.get("static")}
+    for a, r in sorted(pending.items()):
+        if "MATCH-PENDING" not in led.get(a, ()) and a not in stubs:
+            out.append("%s %s is MATCH-PENDING without a row in config/exceptions.md" % (r["addr"], r["name"]))
+    by_addr = {int(r["addr"], 16): r for r in rows}
+    for a, statuses in sorted(led.items()):
+        if "MATCH-PENDING" in statuses and a not in pending:
+            r = by_addr.get(a)
+            out.append("config/exceptions.md lists 0x%X as MATCH-PENDING: %s" % (
+                a, "no such annotated function" if r is None else "%s is %s%s" % (
+                    r["name"], r["status"], "" if r["status"] != "MATCH" else " with no [match] finding")))
+    for r in rows:
+        if r.get("asm") and "ORIGINAL-ASM" not in led.get(int(r["addr"], 16), ()):
+            out.append("%s %s is under an // ORIGINAL-ASM note without a row in config/exceptions.md" % (
+                r["addr"], r["name"]))
+    return out
+
+
+def identity_warnings(rows, img):
+    """Warnings, not errors (user's ruling, 2026-11-24): a decorated name annotated at two or more addresses (no
+    COMDAT kept twice is proven: each second copy checked so far was another name), and one retail address that
+    matched code reaches under two or more names (tools/twins.py --aliases). Each is an identity to settle with
+    vtable slots and funclet parents (`tools/twins.py --who ADDR`)."""
+    out = []
+    by_name = {}
+    for r in rows:
+        sym = r.get("symbol")
+        # C++ names only: a C file's `static` functions share names across files (the CRT's _ins, _math_1)
+        if sym and sym.startswith("?") and not r.get("static"):
+            by_name.setdefault(sym, set()).add(int(r["addr"], 16))
+    for sym, addrs in sorted(by_name.items()):
+        if len(addrs) > 1:
+            out.append("%s annotated at %s" % (sym, ", ".join("0x%06X" % a for a in sorted(addrs))))
+    try:
+        import twins
+        claims = {}
+        for line in (CONFIG / "symbols.txt").read_text(encoding="utf-8").splitlines():
+            body = line.split("#")[0].split()
+            if len(body) >= 2:
+                claims.setdefault(int(body[1], 16), set()).add(body[0])
+        weak = [frozenset(v) for v in claims.values() if len(v) > 1]
+
+        def load_obj(unit):
+            p = BUILD / "obj" / (unit + ".obj")
+            return load_coff(p) if p.exists() else None
+
+        lo = img.text[1]
+        for x, names in twins.alias_suspects(twins.matched_targets(rows, load_obj, img.read), weak,
+                                             (lo, lo + img.text[2])):
+            out.append("0x%06X reached under %s" % (x, ", ".join(sorted(names))))
+    except Exception as e:   # a warning pass never fails the build
+        out.append("alias scan skipped: %s" % e)
+    return out
 
 
 def print_changes(rows):
@@ -1982,7 +2226,7 @@ def cmd_match(args):
         elif o.exists():
             objs[u] = o
     img, uobjs, res, rows, _ = run_compare(objs, all_units, only=want)
-    rule_findings({k: v for k, v in uobjs.items() if k in want}, rows)
+    rule_findings({k: v for k, v in uobjs.items() if k in want}, rows, objdir=objdir, res=res)
     for e in res.errors + res.data_errors:
         print("PROBLEM: " + e)
     print_rows(rows, True)
@@ -2186,31 +2430,48 @@ def cmd_regress(args):
     unedited function can lose its match through a header, an include or a referent (AppWrap's `_$E` numbers shift
     with any header it includes). `--accept ADDR` lets the user adjudicate a loss (a wrong claim corrected elsewhere
     that shows an old match was false) or an edited function's score dip (an evidence-backed spelling that scores
-    lower). A function listed in config/declaration_sensitive.txt whose source is unchanged and whose diff is only a
-    kind its line allows is accepted without `--accept`, on a "declaration-sensitive" line (sensitive_flip)."""
+    lower). A function listed in config/declaration_sensitive.txt whose source is unchanged and whose bytes are one
+    of the known states its line records is accepted without `--accept`, on a "declaration-sensitive" line
+    (sensitive_flip); in any other state it is a regression, named as a new state."""
     rep = load_report()
     base_path = CONFIG / "baseline.json"
     base = load_json(base_path) if base_path.exists() else {}
     accepted = {int(a, 16) for a in (getattr(args, "accept", None) or [])}
     listed = declaration_sensitive_listed()
     bad = 0
+    used = set()        # the --accept addresses that accepted something
     for r in rep["functions"]:
         b = base.get(r["addr"])
         if not b:
             continue
         edited = r["src"] != b["src"]
+        if (b["status"] == "MATCH" and r["status"] == "MATCH" and not b.get("pending")
+                and any(x["tier"] == "match" for x in r.get("rules", []))):
+            # not a regression (a reviewer's verdict, or a rule that now sees it), but the headline loses it: named
+            print("pending %-10s %s: counted in the baseline, MATCH-PENDING now%s" % (
+                r["addr"], r["name"], "" if edited else ", source unchanged"))
         if b["status"] == "MATCH" and r["status"] != "MATCH" and sensitive_flip(r, edited, listed):
-            print("declaration-sensitive %s %s lost MATCH (%s %.1f, %s), source unchanged: accepted, listed in "
-                  "config/declaration_sensitive.txt" % (r["addr"], r["name"], r["status"], r["score"], r["flip"]))
+            print("declaration-sensitive %s %s lost MATCH (%s %.1f, %s), source unchanged: accepted, a known byte "
+                  "state (%s) listed in config/declaration_sensitive.txt" % (
+                      r["addr"], r["name"], r["status"], r["score"], r.get("flip") or r.get("wall") or "diff",
+                      r["state"]))
             continue
         if b["status"] == "MATCH" and r["status"] != "MATCH":
             ok = int(r["addr"], 16) in accepted
+            used.add(int(r["addr"], 16))
+            if int(r["addr"], 16) in listed and not edited and r.get("state"):
+                print("new state %s %s: %s is not one of the byte states config/declaration_sensitive.txt records "
+                      "for it (%s); a new state goes to the user, who adds it to the line's states="
+                      % (r["addr"], r["name"], r["state"],
+                         ", ".join(sorted(declaration_sensitive_states().get(int(r["addr"], 16), ()))) or "none"))
             print("%s %-10s %s lost MATCH (%s, %.1f)%s" % ("accepted" if ok else "REGRESSION", r["addr"], r["name"],
                                                          r["status"], r["score"],
                                                          "" if edited else ", source unchanged"))
             bad += not ok
         elif r["score"] < b["score"]:
             ok = int(r["addr"], 16) in accepted
+            if edited:
+                used.add(int(r["addr"], 16))
             label = "dip (unchanged source)" if not edited else "accepted" if ok else "REGRESSION"
             print("%s %-10s %s %.1f -> %.1f" % (label, r["addr"], r["name"], b["score"], r["score"]))
             bad += edited and not ok
@@ -2218,20 +2479,102 @@ def cmd_regress(args):
     lost = [a for a in base if base[a]["status"] == "MATCH" and a not in present]
     for a in lost:
         ok = int(a, 16) in accepted
+        used.add(int(a, 16))
         print("%s %-10s %s: matched in baseline, no longer annotated" % ("accepted" if ok else "REGRESSION", a,
                                                                           base[a]["name"]))
         bad += not ok
+    # An --accept is the user's adjudication of one loss: an address that lost nothing here is a mistyped or stale
+    # one, and would stand in the merge's record as an acceptance that never happened.
+    for a in sorted(accepted - used):
+        print("REGRESSION 0x%-8X --accept names it, but it lost no match and no edited function's score here" % a)
+        bad += 1
     print("regressions: %d" % bad)
     return 1 if bad else 0
 
 
-def sensitive_flip(row, edited, listed):
+def sensitive_flip(row, edited, listed, states=None):
     """True when regress accepts the row's lost match by itself: the function is listed in
-    config/declaration_sensitive.txt, its source is unchanged, walls.py classes its diff as register, and the diff is
-    only a kind its line allows (row["flip"], set by compare_bytes)."""
-    entry = listed.get(int(row["addr"], 16))
-    return (entry is not None and not edited and row.get("status") == "DIFF" and row.get("wall") == "register"
-            and row.get("flip") in entry[1])
+    config/declaration_sensitive.txt, its source is unchanged, and its bytes are one of the known states its line
+    records (row["state"], set by compare_bytes; states: {address: hashes}, the file's when None). The kinds on the
+    line describe the flip; the recorded state is what is accepted."""
+    addr = int(row["addr"], 16)
+    if addr not in listed or edited or row.get("status") != "DIFF" or not row.get("state"):
+        return False
+    known = declaration_sensitive_states() if states is None else states
+    return row["state"] in known.get(addr, ())
+
+
+def cmd_sensitive(args):
+    """The listed declaration-sensitive functions in the last build: status, score, kind of diff and byte state,
+    and whether the state is one the list records."""
+    rep = {int(r["addr"], 16): r for r in load_report()["functions"]}
+    states = declaration_sensitive_states()
+    for addr, (name, kinds) in sorted(declaration_sensitive_listed().items()):
+        r = rep.get(addr)
+        if r is None:
+            print("0x%06X %-40s not in the last build's report" % (addr, name))
+            continue
+        if r["status"] == "MATCH":
+            note = "exact"
+        else:
+            note = "%s (%s)" % (r.get("state"), "known" if r.get("state") in states.get(addr, ()) else
+                                "NOT RECORDED: a lost match in this state is a regression")
+        print("0x%06X %-40s %-5s %5.1f  %-15s %s   recorded: %s" % (
+            addr, name, r["status"], r["score"], r.get("flip") or r.get("wall") or "-", note,
+            ", ".join(sorted(states.get(addr, ()))) or "none"))
+    return 0
+
+
+TOOLCHAIN_FILE = "toolchain.json"   # in config/: the recorded digest of tools/vc6
+
+
+def toolchain_digest(root=None):
+    """(sha1, file count) over every file of the compiler folder tools/vc6: each file's path and content. The folder
+    is not in version control and every slot reaches main's through a junction, so a changed header or compiler DLL
+    shows in no diff; the gate compares this digest with the recorded one (config/toolchain.json)."""
+    root = Path(root) if root else ROOT / "tools" / "vc6"
+    total = hashlib.sha1()
+    count = 0
+    for path in sorted(p for p in root.rglob("*") if p.is_file()):
+        h = hashlib.sha1()
+        with open(path, "rb") as f:
+            for block in iter(lambda: f.read(1 << 20), b""):
+                h.update(block)
+        total.update(path.relative_to(root).as_posix().lower().encode("utf-8") + b"\0" + h.digest())
+        count += 1
+    return total.hexdigest(), count
+
+
+def toolchain_problem(root=None, recorded=None):
+    """None when tools/vc6 is the recorded toolchain, else what to print."""
+    path = CONFIG / TOOLCHAIN_FILE
+    if recorded is None:
+        if not path.exists():
+            return "no recorded toolchain digest (config/%s): record it with `decomp.py toolchain --record`" \
+                   % TOOLCHAIN_FILE
+        recorded = load_json(path)
+    digest, count = toolchain_digest(root)
+    if digest != recorded.get("sha1"):
+        return ("tools/vc6 is not the recorded toolchain: sha1 %s over %d files, config/%s has %s over %s. A header, "
+                "a library or a compiler file changed; restore it, or (the user's decision) record the new one with "
+                "`decomp.py toolchain --record`" % (digest, count, TOOLCHAIN_FILE, recorded.get("sha1"),
+                                                    recorded.get("files")))
+    return None
+
+
+def cmd_toolchain(args):
+    """Print tools/vc6's digest against the recorded one; --record writes config/toolchain.json."""
+    digest, count = toolchain_digest()
+    path = CONFIG / TOOLCHAIN_FILE
+    if args.record:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"sha1": digest, "files": count}, f, indent=2)
+            f.write("\n")
+        print("recorded: sha1 %s over %d files" % (digest, count))
+        return 0
+    problem = toolchain_problem()
+    print(problem or "tools/vc6 is the recorded toolchain: sha1 %s over %d files" % (digest, count))
+    return 1 if problem else 0
 
 
 def git_dirty():
@@ -2244,6 +2587,14 @@ def cmd_gate(args):
     if dirty and not args.allow_dirty:
         print("GATE FAILED: working tree not clean (commit first):")
         print("\n".join(dirty[:20]))
+        return 1
+    global _scan_cache_off
+    _scan_cache_off = True   # the gate trusts no cache
+    _scan_memo.clear()
+    # the compiler, its headers and libraries are what every byte below comes from, and no diff shows them
+    problem = toolchain_problem()
+    if problem:
+        print("GATE FAILED: " + problem)
         return 1
     data = target_image()
     gate_dir = BUILD / "gate"
@@ -2264,6 +2615,18 @@ def cmd_gate(args):
         return 1
     if not matched:
         print("GATE FAILED: nothing matched; refusing an empty work list")
+        return 1
+    # No annotated datum may claim another's bytes (tools/dataextent.py; user's ruling, 2026-11-29): a global that is
+    # really another object's member compares equal here and gets storage of its own in a link.
+    import dataextent
+    dataextent.decomp._scan_cache_off = True   # its own import of this module: the gate trusts no cache there either
+    extent_errors, extent_warnings = dataextent.gate_errors(
+        dataextent.overlaps(dataextent.collect(objdir=gate_dir / "obj", fresh=True)))
+    for line in extent_warnings:
+        print("data extent warning (object extent only): " + line)
+    if extent_errors:
+        print("GATE FAILED: annotated data overlap")
+        print("\n".join(extent_errors))
         return 1
     # Splice every matched function into a copy of the retail image and require the image hash to hold.
     out = bytearray(data)
@@ -2289,7 +2652,7 @@ def cmd_gate(args):
     if len(exact) != len(matched) or sum(r["size"] for r in exact) != spliced:
         print("GATE FAILED: comparator (%d functions) and splice record (%d) disagree" % (len(exact), len(matched)))
         return 1
-    rule_findings(uobjs, rows, cache=False)   # the gate trusts no cache
+    rule_findings(uobjs, rows, cache=False, objdir=gate_dir / "obj", res=res)   # the gate trusts no cache
     s = summarize(rows, img)
     write_report(s, rows)
     print_rows(rows, False)
@@ -2356,6 +2719,9 @@ def main():
     p.add_argument("units", nargs="*")
     p = sub.add_parser("copies", help="data read at more than one retail address: the copy chosen and the readers")
     p.add_argument("--all", action="store_true", help="also data whose misreading functions are all open")
+    sub.add_parser("sensitive", help="the declaration-sensitive functions' byte states in the last build")
+    p = sub.add_parser("toolchain", help="tools/vc6's digest against config/toolchain.json")
+    p.add_argument("--record", action="store_true", help="write the digest (the user's decision; main only)")
     args = ap.parse_args()
     # One command at a time per checkout: build, match, diff, gate and rules write build/obj and read every unit's
     # object there, and a second one started meanwhile reads half-written objects (a PermissionError on a .obj).
@@ -2370,7 +2736,8 @@ def main():
             import rules
             return rules.main(args.units)
         code = {"build": cmd_build, "match": cmd_match, "diff": cmd_diff, "report": cmd_report,
-                "regress": cmd_regress, "gate": cmd_gate, "copies": cmd_copies}[args.cmd](args)
+                "regress": cmd_regress, "gate": cmd_gate, "copies": cmd_copies,
+                "sensitive": cmd_sensitive, "toolchain": cmd_toolchain}[args.cmd](args)
         save_scan_cache()
         return code
 

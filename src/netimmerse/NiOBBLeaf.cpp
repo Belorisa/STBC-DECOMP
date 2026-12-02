@@ -9,19 +9,27 @@
 #include "NiPick.h"
 #include "NiTriBasedGeom.h"
 
+// The <iostream> initialisers (ios_base::Init, _Winit) and the locale-id
+// guard, in the /Ob2 shape: each initialiser merged with its atexit.
+// FUNCTION: STBC 0x00827ed0 _$E17
+// FUNCTION: STBC 0x00827ef0 _$E15
+// FUNCTION: STBC 0x00827f00 _$E23
+// FUNCTION: STBC 0x00827f20 _$E21
+// FUNCTION: STBC 0x00827f30 _$E121
+
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00827f50 _$E29
-// FUNCTION: STBC 0x00827f60 _$E40
-// FUNCTION: STBC 0x00827f70 _$E44
-// FUNCTION: STBC 0x00827f80 _$E48
-// FUNCTION: STBC 0x00827f90 _$E52
-// FUNCTION: STBC 0x00827fa0 _$E176
-// FUNCTION: STBC 0x00827fb0 _$E183
-// FUNCTION: STBC 0x00827fc0 _$E187
-// FUNCTION: STBC 0x00827ff0 _$E195
-// FUNCTION: STBC 0x00828000 _$E202
-// FUNCTION: STBC 0x00828010 _$E206
-// FUNCTION: STBC 0x00828020 _$E210
+// FUNCTION: STBC 0x00827f50 _$E37
+// FUNCTION: STBC 0x00827f60 _$E41
+// FUNCTION: STBC 0x00827f70 _$E45
+// FUNCTION: STBC 0x00827f80 _$E49
+// FUNCTION: STBC 0x00827f90 _$E53
+// FUNCTION: STBC 0x00827fa0 _$E75
+// FUNCTION: STBC 0x00827fb0 _$E82
+// FUNCTION: STBC 0x00827fc0 _$E86
+// FUNCTION: STBC 0x00827ff0 _$E99
+// FUNCTION: STBC 0x00828000 _$E103
+// FUNCTION: STBC 0x00828010 _$E107
+// FUNCTION: STBC 0x00828020 _$E114
 
 /*
 ================
@@ -73,7 +81,8 @@ NiOBBLeaf::NiOBBLeaf( NiOBBRoot *root, const unsigned short *triList, const NiPo
 	NiPoint3 lower( 0.0f, 0.0f, 0.0f );
 	NiPoint3 upper( 0.0f, 0.0f, 0.0f );
 
-	// RULE-EXCEPTION: R35, one-line extent updates as in NiOBBNode::ComputeOBB (line breaks change the codegen)
+	// RULE-EXCEPTION: R35, the extent updates stay without braces, as in NiOBBNode::ComputeOBB: with braces VC6
+	// compiles the constructor differently; line breaks alone change nothing
 	NiPoint3 diff;
 	float x, y, z;
 
@@ -383,7 +392,7 @@ The first contact of the edges of one triangle, moving by the velocity
 relative to the other, with the other triangle.
 ================
 */
-// FUNCTION: STBC 0x827520
+// FUNCTION: STBC 0x827520 ?FindIntersection@NiOBBLeaf@@KAHPBQBVNiPoint3@@0ABV2@MAAMAAV2@@Z
 int NiOBBLeaf::FindIntersection( const NiPoint3 *const *edges, const NiPoint3 *const *triangle,
 								const NiPoint3 &velocity, float deltaTime, float &time, NiPoint3 &point ) {
 	NiPoint3 edge1 = *triangle[1] - *triangle[0];
@@ -398,7 +407,7 @@ int NiOBBLeaf::FindIntersection( const NiPoint3 *const *edges, const NiPoint3 *c
 
 /*
 ================
-NiOBBLeaf::TestTriangles
+NiOBBLeaf::FindIntersection
 
 Whether two leaves' triangles meet while their shapes move over the step:
 each triangle's edges are swept against the other triangle, and the earlier
@@ -406,8 +415,8 @@ contact gives the time and the point, moved with the shape whose triangle
 was hit.
 ================
 */
-// FUNCTION: STBC 0x827650
-int NiOBBLeaf::TestTriangles( NiOBBLeaf *leaf0, NiOBBLeaf *leaf1, float &time, NiPoint3 &point ) {
+// FUNCTION: STBC 0x827650 ?FindIntersection@NiOBBLeaf@@KAHPAV1@0AAMAAVNiPoint3@@@Z
+int NiOBBLeaf::FindIntersection( NiOBBLeaf *leaf0, NiOBBLeaf *leaf1, float &time, NiPoint3 &point ) {
 	NiOBBRoot *root0 = leaf0->box.root;
 	float deltaTime = root0->deltaTime;
 	const NiPoint3 &velocity1 = leaf1->box.root->velocity;
@@ -456,8 +465,8 @@ point and the boxes' normals there go to the collision callback.
 */
 // FUNCTION: STBC 0x827930
 // Gamebryo 1.2.2: NiOBBLeaf::FaceFaceCollision, without the bCollision
-// result and the triangle pointers. Nothing in retail calls it: FindCollisions
-// has the same body written in place
+// result and the triangle pointers. FindCollisions' call is expanded (/Ob2),
+// so nothing in retail calls this copy
 int NiOBBLeaf::FaceFaceCollision( NiOBBLeaf *other, NiAVObject *root0, NiAVObject *root1, NiAVObject *object0,
 								  NiAVObject *object1 ) {
 	NiCollisionIntersect intersect;
@@ -466,10 +475,10 @@ int NiOBBLeaf::FaceFaceCollision( NiOBBLeaf *other, NiAVObject *root0, NiAVObjec
 	intersect.object0 = object0;
 	intersect.object1 = object1;
 
-	int intersects = TestTriangles( this, other, intersect.time, intersect.point );
+	int intersects = FindIntersection( this, other, intersect.time, intersect.point );
 	if ( intersects ) {
-		box.GetNormal( intersect.point, intersect.normal0 );
-		other->box.GetNormal( intersect.point, intersect.normal1 );
+		box.ComputeNormal( intersect.point, intersect.normal0 );
+		other->box.ComputeNormal( intersect.point, intersect.normal1 );
 		return CollisionCallback( intersect );
 	} else {
 		return CONTINUE_COLLISIONS;
@@ -510,8 +519,7 @@ exactly; otherwise the boxes are the contact.
 ================
 */
 // FUNCTION: STBC 0x827A50
-// Gamebryo 1.2.2: NiOBBLeaf::FindCollisions (FaceFaceCollision's body written in place: the
-// unit is /Ob1, and FaceFaceCollision's own copy, 0x827930, has no caller)
+// Gamebryo 1.2.2: NiOBBLeaf::FindCollisions
 int NiOBBLeaf::FindCollisions( NiOBBNode *other, NiAVObject *root0, NiAVObject *root1, NiAVObject *object0,
 							   NiAVObject *object1, int depth, int otherDepth, unsigned int stamp_,
 							   unsigned int otherStamp ) {
@@ -552,20 +560,7 @@ int NiOBBLeaf::FindCollisions( NiOBBNode *other, NiAVObject *root0, NiAVObject *
 	}
 
 	// both past their depth limits: the triangles themselves, as moving
-	NiCollisionIntersect intersect;
-	intersect.root0 = root0;
-	intersect.root1 = root1;
-	intersect.object0 = object0;
-	intersect.object1 = object1;
-
-	int intersects = TestTriangles( this, (NiOBBLeaf *)other, intersect.time, intersect.point );
-	if ( intersects ) {
-		box.GetNormal( intersect.point, intersect.normal0 );
-		other->box.GetNormal( intersect.point, intersect.normal1 );
-		return CollisionCallback( intersect );
-	} else {
-		return CONTINUE_COLLISIONS;
-	}
+	return FaceFaceCollision( (NiOBBLeaf *)other, root0, root1, object0, object1 );
 }
 
 /*

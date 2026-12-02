@@ -48,6 +48,7 @@ bool			NiIsPowerOf2( unsigned int value );
 
 void			NiSrand( unsigned int seed );
 int				NiRand();
+float			NiUnitRandom();
 float			NiSymmetricRandom();
 
 unsigned int	NiFastLog( unsigned int value );
@@ -267,6 +268,19 @@ inline void NiSrand( unsigned int seed ) {
 
 inline int NiRand() {
 	return rand();
+}
+
+/*
+================
+NiUnitRandom
+
+A random number in [0,1]: Gamebryo 1.1.2's NiMath.inl text. AnimOnly.exe
+calls it out of line (0x4A3720: fild, fdiv by RAND_MAX) from the particle
+system's step.
+================
+*/
+inline float NiUnitRandom() {
+	return float( NiRand() ) / float( RAND_MAX );
 }
 
 /*

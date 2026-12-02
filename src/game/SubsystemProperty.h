@@ -30,7 +30,7 @@ class NiAVObject;
 class NiNode;
 
 // The type SubsystemProperty::Cast (0x6923F0) checks.
-#define SUBSYSTEMPROPERTY_TYPE		0x812B
+#define CT_SUBSYSTEM_PROPERTY		0x812B
 
 // FUNCTION: STBC 0x00692650 ??_GSubsystemProperty@@UAEPAXI@Z
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
@@ -41,10 +41,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x006924e0 ?GetObjType@SubsystemProperty@@UAEHXZ
-	virtual int		GetObjType( void ) { return SUBSYSTEMPROPERTY_TYPE; }
+	virtual int		GetObjType( void ) { return CT_SUBSYSTEM_PROPERTY; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00692520 ?GetClassName@SubsystemProperty@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "SubsystemProperty"; }
 	// FUNCTION: STBC 0x00692530 ?GetSwigTypeName@SubsystemProperty@@UAEPADXZ
@@ -55,7 +55,7 @@ public:
 	// TGModelProperty
 	virtual void	WriteScript( TGStream *stream );
 	virtual void	WriteInit( TGStream *stream, char *variableName );
-	virtual void	VirtualSlot15( bool show, ModelPropertyViewer *viewer, NiNode *parent );
+	virtual void	ShowDisplayModel( bool show, ModelPropertyViewer *viewer, NiNode *parent );
 	virtual bool	Copy( TGModelProperty *property );
 
 	static SubsystemProperty *	Cast( TGModelProperty * );
@@ -89,12 +89,12 @@ public:
 	void			SetRadius( float radius_ ) { radius = radius_; }
 
 protected:
-	// Builds the display model's geometry under the root node (unidentified).
-	void			Unknown692B10( NiNode *root );
-	// The display model's geometry for the radius (unidentified).
-	NiAVObject *	Unknown692CC0( float radius );
-	// Resizes the display model's geometry (unidentified).
-	void			Unknown6930B0( float radius );
+	// Builds the display model's geometry under the root node (invented name, as PhaserProperty's).
+	void			UpdateDisplayModel( NiNode *root );
+	// The display model's geometry for the radius (invented name, as PhaserProperty's).
+	NiAVObject *	CreateAxisLines( float radius );
+	// Resizes the display model's geometry (invented name, as PhaserProperty's).
+	void			UpdateAxisLines( float radius );
 
 	NiNode *		debugNode;			// 0x1C built by slot 15; NULL until then (invented name)
 	float			maxCondition;		// 0x20
@@ -115,7 +115,7 @@ SubsystemProperty::IsTypeOf
 */
 // FUNCTION: STBC 0x006924f0
 inline bool SubsystemProperty::IsTypeOf( int type ) {
-	if ( type == SUBSYSTEMPROPERTY_TYPE ) {
+	if ( type == CT_SUBSYSTEM_PROPERTY ) {
 		return true;
 	}
 	return TGModelProperty::IsTypeOf( type );

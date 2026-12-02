@@ -22,22 +22,22 @@
 #include "NiProperty.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiZBufferPropertyLoadRecord
-
-The record CreateObject hands the stream: NiObjectNET's link IDs under a
-vtable of its own (0x89A728). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x00811240 ??_GNiZBufferPropertyLoadRecord@@UAEPAXI@Z @netimmerse/NiZBufferProperty
-class NiZBufferPropertyLoadRecord : public NiObjectNETLoadRecord {
-};
-
 // FUNCTION: STBC 0x416520 ??_GNiZBufferProperty@@UAEPAXI@Z @game/AnimTSParticleController
 // FUNCTION: STBC 0x416540 ??1NiZBufferProperty@@UAE@XZ @game/AnimTSParticleController
 class NiZBufferProperty : public NiProperty {
 public:
+	/*
+	================
+	NiZBufferProperty::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObjectNET's link IDs under a
+	vtable of its own (0x89A728). The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x00811240 ??_GLinkRecord@NiZBufferProperty@@UAEPAXI@Z @netimmerse/NiZBufferProperty
+	class LinkRecord : public NiObjectNET::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x416510 ?GetRTTI@NiZBufferProperty@@UBEPBVNiRTTI@@XZ @game/AnimTSParticleController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -76,8 +76,8 @@ public:
 	static NiPointer<NiZBufferProperty>	GetDefault() { return defaultProperty; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
@@ -85,6 +85,8 @@ public:
 	static NiPointer<NiZBufferProperty>	defaultProperty;	// name invented
 
 protected:
+	void					CopyMembers( NiZBufferProperty *dest );
+
 	// the fields of the flags
 	enum {
 		ZBUFFER_TEST_POS	= 0,

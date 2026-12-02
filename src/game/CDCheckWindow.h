@@ -39,7 +39,7 @@ class TGEvent;
 class TGEventHandlerTable;
 
 // GetObjType's value for a CDCheckWindow (the SWIG constant CT_CD_CHECK_WINDOW).
-#define CDCHECKWINDOW_TYPE		0x8119
+#define CT_CD_CHECK_WINDOW		0x8119
 
 // The window's events (the SWIG constants of the App module).
 #define ET_RETRY_CD				0x800101

@@ -1,1 +1,2 @@
 {"date": "2026-11-16", "kind": "score", "lane": "processor-patched", "commit": "3958838dc7", "from": null, "to": 97.6, "status": "PATCHED"}
+{"date": "2026-11-22", "kind": "try", "lane": "v10-evidence", "by": "opus", "from": 97.6, "to": 97.6, "how": "1.0 CD stbc.exe returns 0x115 for a NULL argument (a code rising with the unit's others, like a source line: 0xD0 < 0x115 < 0x150); the stand-in 1 replaced by 0x115; our compile now equals 1.0's instruction for instruction (retail differs only at the patched 0x460893/0x460898)"}

@@ -29,10 +29,10 @@
 // FUNCTION: STBC 0x006f35c0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006f35d0 _$E66
-// FUNCTION: STBC 0x006f35e0 _$E65
-// FUNCTION: STBC 0x006f35f0 _$E70
-// FUNCTION: STBC 0x006f3600 _$E69
+// FUNCTION: STBC 0x006f35d0 _$E73
+// FUNCTION: STBC 0x006f35e0 _$E72
+// FUNCTION: STBC 0x006f35f0 _$E77
+// FUNCTION: STBC 0x006f3600 _$E76
 // FUNCTION: STBC 0x006f3610 _$E81
 // FUNCTION: STBC 0x006f3620 _$E80
 // FUNCTION: STBC 0x006f3630 _$E85
@@ -41,14 +41,14 @@
 // FUNCTION: STBC 0x006f3660 _$E88
 // FUNCTION: STBC 0x006f3670 _$E93
 // FUNCTION: STBC 0x006f3680 _$E92
-// FUNCTION: STBC 0x006f3690 _$E217
-// FUNCTION: STBC 0x006f36a0 _$E216
-// FUNCTION: STBC 0x006f36b0 _$E159
-// FUNCTION: STBC 0x006f36c0 _$E158
-// FUNCTION: STBC 0x006f36d0 _$E172
-// FUNCTION: STBC 0x006f36e0 _$E171
-// FUNCTION: STBC 0x006f36f0 _$E222
-// FUNCTION: STBC 0x006f3700 _$E221
+// FUNCTION: STBC 0x006f3690 _$E115
+// FUNCTION: STBC 0x006f36a0 _$E114
+// FUNCTION: STBC 0x006f36b0 _$E122
+// FUNCTION: STBC 0x006f36c0 _$E121
+// FUNCTION: STBC 0x006f36d0 _$E135
+// FUNCTION: STBC 0x006f36e0 _$E134
+// FUNCTION: STBC 0x006f36f0 _$E140
+// FUNCTION: STBC 0x006f3700 _$E139
 // FUNCTION: STBC 0x006f3710 _$E227
 // FUNCTION: STBC 0x006f3720 _$E226
 // FUNCTION: STBC 0x006f3730 _$E231
@@ -57,28 +57,28 @@
 // FUNCTION: STBC 0x006f3760 _$E234
 // FUNCTION: STBC 0x006f3770 _$E242
 // FUNCTION: STBC 0x006f3780 _$E241
-// FUNCTION: STBC 0x006f3790 _$E267
-// FUNCTION: STBC 0x006f37a0 _$E266
-// FUNCTION: STBC 0x006f37b0 _$E271
-// FUNCTION: STBC 0x006f37c0 _$E270
-// FUNCTION: STBC 0x006f37d0 _$E117
-// FUNCTION: STBC 0x006f37e0 _$E116
+// FUNCTION: STBC 0x006f3790 _$E264
+// FUNCTION: STBC 0x006f37a0 _$E263
+// FUNCTION: STBC 0x006f37b0 _$E268
+// FUNCTION: STBC 0x006f37c0 _$E267
+// FUNCTION: STBC 0x006f37d0 _$E145
+// FUNCTION: STBC 0x006f37e0 _$E144
 // FUNCTION: STBC 0x006f37f0 _$E253
 // FUNCTION: STBC 0x006f3800 _$E252
-// FUNCTION: STBC 0x006f3810 _$E260
-// FUNCTION: STBC 0x006f3820 _$E259
-// FUNCTION: STBC 0x006f3830 _$E283
-// FUNCTION: STBC 0x006f3840 _$E282
+// FUNCTION: STBC 0x006f3810 _$E257
+// FUNCTION: STBC 0x006f3820 _$E256
+// FUNCTION: STBC 0x006f3830 _$E280
+// FUNCTION: STBC 0x006f3840 _$E279
 // FUNCTION: STBC 0x006f3850 _$E287
 // FUNCTION: STBC 0x006f3860 _$E286
 // FUNCTION: STBC 0x006f3870 _$E327
 // FUNCTION: STBC 0x006f3880 _$E326
 // FUNCTION: STBC 0x006f3890 _$E333
 // FUNCTION: STBC 0x006f38a0 _$E332
-// FUNCTION: STBC 0x006f38b0 _$E275
-// FUNCTION: STBC 0x006f38c0 _$E274
-// FUNCTION: STBC 0x006f38d0 _$E279
-// FUNCTION: STBC 0x006f38e0 _$E278
+// FUNCTION: STBC 0x006f38b0 _$E272
+// FUNCTION: STBC 0x006f38c0 _$E271
+// FUNCTION: STBC 0x006f38d0 _$E276
+// FUNCTION: STBC 0x006f38e0 _$E275
 // FUNCTION: STBC 0x006f38f0 _$E291
 // FUNCTION: STBC 0x006f3900 _$E290
 // FUNCTION: STBC 0x006f3910 _$E295
@@ -95,12 +95,12 @@
 // FUNCTION: STBC 0x006f39c0 _$E314
 // FUNCTION: STBC 0x006f39d0 _$E319
 // FUNCTION: STBC 0x006f39e0 _$E318
-// FUNCTION: STBC 0x006f39f0 _$E122
-// FUNCTION: STBC 0x006f3a00 _$E121
+// FUNCTION: STBC 0x006f39f0 _$E150
+// FUNCTION: STBC 0x006f3a00 _$E149
 // FUNCTION: STBC 0x006f3a10 _$E323
 // FUNCTION: STBC 0x006f3a20 _$E322
-// FUNCTION: STBC 0x006f3a30 _$E127
-// FUNCTION: STBC 0x006f3a40 _$E126
+// FUNCTION: STBC 0x006f3a30 _$E155
+// FUNCTION: STBC 0x006f3a40 _$E154
 // FUNCTION: STBC 0x006f3a50 _$E337
 // FUNCTION: STBC 0x006f3a60 _$E336
 // FUNCTION: STBC 0x006f3a70 _$E341
@@ -109,42 +109,42 @@
 // FUNCTION: STBC 0x006f3aa0 _$E344
 // FUNCTION: STBC 0x006f3ab0 _$E349
 // FUNCTION: STBC 0x006f3ac0 _$E348
-// FUNCTION: STBC 0x006f3ad0 _$E136
-// FUNCTION: STBC 0x006f3ae0 _$E135
+// FUNCTION: STBC 0x006f3ad0 _$E164
+// FUNCTION: STBC 0x006f3ae0 _$E163
 // FUNCTION: STBC 0x006f3af0 _$E353
 // FUNCTION: STBC 0x006f3b00 _$E352
 // FUNCTION: STBC 0x006f3b10 _$E357
 // FUNCTION: STBC 0x006f3b20 _$E356
 // FUNCTION: STBC 0x006f3b30 _$E361
 // FUNCTION: STBC 0x006f3b40 _$E360
-// FUNCTION: STBC 0x006f3b50 _$E142
-// FUNCTION: STBC 0x006f3b60 _$E141
-// FUNCTION: STBC 0x006f3b70 _$E147
-// FUNCTION: STBC 0x006f3b80 _$E146
-// FUNCTION: STBC 0x006f3b90 _$E177
-// FUNCTION: STBC 0x006f3ba0 _$E176
+// FUNCTION: STBC 0x006f3b50 _$E170
+// FUNCTION: STBC 0x006f3b60 _$E169
+// FUNCTION: STBC 0x006f3b70 _$E175
+// FUNCTION: STBC 0x006f3b80 _$E174
+// FUNCTION: STBC 0x006f3b90 _$E185
+// FUNCTION: STBC 0x006f3ba0 _$E184
 // FUNCTION: STBC 0x006f3bb0 _$E365
 // FUNCTION: STBC 0x006f3bc0 _$E364
-// FUNCTION: STBC 0x006f3bd0 _$E182
-// FUNCTION: STBC 0x006f3be0 _$E181
+// FUNCTION: STBC 0x006f3bd0 _$E190
+// FUNCTION: STBC 0x006f3be0 _$E189
 // FUNCTION: STBC 0x006f3bf0 _$E369
 // FUNCTION: STBC 0x006f3c00 _$E368
 // FUNCTION: STBC 0x006f3c10 _$E373
 // FUNCTION: STBC 0x006f3c20 _$E372
-// FUNCTION: STBC 0x006f3c30 _$E187
-// FUNCTION: STBC 0x006f3c40 _$E186
+// FUNCTION: STBC 0x006f3c30 _$E195
+// FUNCTION: STBC 0x006f3c40 _$E194
 // FUNCTION: STBC 0x006f3c50 _$E377
 // FUNCTION: STBC 0x006f3c60 _$E376
-// FUNCTION: STBC 0x006f3c70 _$E152
-// FUNCTION: STBC 0x006f3c80 _$E151
+// FUNCTION: STBC 0x006f3c70 _$E180
+// FUNCTION: STBC 0x006f3c80 _$E179
 // FUNCTION: STBC 0x006f3c90 _$E381
 // FUNCTION: STBC 0x006f3ca0 _$E380
 // FUNCTION: STBC 0x006f3cb0 _$E385
 // FUNCTION: STBC 0x006f3cc0 _$E384
-// FUNCTION: STBC 0x006f3cd0 _$E192
-// FUNCTION: STBC 0x006f3ce0 _$E191
-// FUNCTION: STBC 0x006f3cf0 _$E197
-// FUNCTION: STBC 0x006f3d00 _$E196
+// FUNCTION: STBC 0x006f3cd0 _$E200
+// FUNCTION: STBC 0x006f3ce0 _$E199
+// FUNCTION: STBC 0x006f3cf0 _$E205
+// FUNCTION: STBC 0x006f3d00 _$E204
 // FUNCTION: STBC 0x006f3d10 _$E389
 // FUNCTION: STBC 0x006f3d20 _$E388
 // FUNCTION: STBC 0x006f3d30 _$E393
@@ -161,14 +161,14 @@
 // FUNCTION: STBC 0x006f3de0 _$E412
 // FUNCTION: STBC 0x006f3df0 _$E417
 // FUNCTION: STBC 0x006f3e00 _$E416
-// FUNCTION: STBC 0x006f3e10 _$E202
-// FUNCTION: STBC 0x006f3e20 _$E201
+// FUNCTION: STBC 0x006f3e10 _$E210
+// FUNCTION: STBC 0x006f3e20 _$E209
 // FUNCTION: STBC 0x006f3e30 _$E421
 // FUNCTION: STBC 0x006f3e40 _$E420
-// FUNCTION: STBC 0x006f3e50 _$E207
-// FUNCTION: STBC 0x006f3e60 _$E206
-// FUNCTION: STBC 0x006f3e70 _$E212
-// FUNCTION: STBC 0x006f3e80 _$E211
+// FUNCTION: STBC 0x006f3e50 _$E215
+// FUNCTION: STBC 0x006f3e60 _$E214
+// FUNCTION: STBC 0x006f3e70 _$E220
+// FUNCTION: STBC 0x006f3e80 _$E219
 
 /*
 ================
@@ -191,13 +191,13 @@ TGString::~TGString( void ) {
 
 /*
 ================
-TGString::WriteToStream
+TGString::Serialize
 
 The length, then the characters.
 ================
 */
 // FUNCTION: STBC 0x006f3f30
-bool TGString::WriteToStream( TGStream *stream ) {
+bool TGString::Serialize( TGStream *stream ) {
 	int length = GetLength();
 	stream->WriteInt( length );
 	for ( int i = 0; i < length; i++ ) {
@@ -208,13 +208,13 @@ bool TGString::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-TGString::ReadFromStream
+TGString::UnSerialize
 
-The length, then the characters (what WriteToStream writes).
+The length, then the characters (what Serialize writes).
 ================
 */
 // FUNCTION: STBC 0x006f4000
-bool TGString::ReadFromStream( TGStream *stream ) {
+bool TGString::UnSerialize( TGStream *stream ) {
 	int length = stream->ReadInt();
 	resize( length );
 	for ( int i = 0; i < length; i++ ) {
@@ -258,7 +258,7 @@ int TGString::Find( TGString *string, int start, bool caseSensitive ) {
 			TGString lowerString = *string;
 			lowerString.ToLower();
 			TGString lowerThis( "" );
-			lowerThis.Unknown6F4D90( this );
+			lowerThis.Assign( this );
 			lowerThis.ToLower();
 			const unsigned short *found = wcsstr( lowerThis.c_str() + start, lowerString.c_str() );
 			if ( found != NULL ) {
@@ -333,13 +333,16 @@ void TGString::ToUpper( void ) {
 
 /*
 ================
-TGString::Unknown6F4770
+TGString::DebugPrint
+
 Narrows the string into a buffer it frees again: what used the buffer
-is compiled out of this build.
+is compiled out of this build. The name is SWON's: Tesla_pt.exe 0xD0282E
+(TGString.cpp) narrows the same way, traces the buffer and frees it, and
+reports "TGString::DebugPrint: Error allocating memory, pStr == NULL".
 ================
 */
 // FUNCTION: STBC 0x006f4770
-void TGString::Unknown6F4770( void ) const {
+void TGString::DebugPrint( void ) const {
 	char *narrow = new char[length() + 1];
 	if ( narrow != NULL ) {
 		unsigned int i;
@@ -372,23 +375,23 @@ void TGString::SetString( char *string ) {
 
 /*
 ================
-TGString::Unknown6F4970
+TGString::AppendString
 Appends string.
 ================
 */
 // FUNCTION: STBC 0x006f4970
-void TGString::Unknown6F4970( const TGString *string ) {
+void TGString::AppendString( const TGString *string ) {
 	append( *string );
 }
 
 /*
 ================
-TGString::Unknown6F4A40
+TGString::AppendC
 Appends a C string.
 ================
 */
 // FUNCTION: STBC 0x006f4a40
-void TGString::Unknown6F4A40( char *string ) {
+void TGString::AppendC( char *string ) {
 	TGString wide( "" );
 	wide.AssignC( string );
 	append( wide );
@@ -396,23 +399,23 @@ void TGString::Unknown6F4A40( char *string ) {
 
 /*
 ================
-TGString::Unknown6F4B50
+TGString::AppendW
 Appends a wide string.
 ================
 */
 // FUNCTION: STBC 0x006f4b50
-void TGString::Unknown6F4B50( unsigned short *string ) {
+void TGString::AppendW( unsigned short *string ) {
 	append( string );
 }
 
 /*
 ================
-TGString::Unknown6F4C20
+TGString::GetChar
 The character at index.
 ================
 */
 // FUNCTION: STBC 0x006f4c20
-unsigned short TGString::Unknown6F4C20( int index ) {
+unsigned short TGString::GetChar( int index ) {
 	return ( *this )[index];
 }
 
@@ -434,11 +437,11 @@ void TGString::AssignC( char *string ) {
 
 /*
 ================
-TGString::Unknown6F4CE0
+TGString::AssignW
 ================
 */
 // FUNCTION: STBC 0x006f4ce0
-void TGString::Unknown6F4CE0( unsigned short *string ) {
+void TGString::AssignW( unsigned short *string ) {
 	if ( string != NULL ) {
 		assign( string );
 	}
@@ -446,11 +449,11 @@ void TGString::Unknown6F4CE0( unsigned short *string ) {
 
 /*
 ================
-TGString::Unknown6F4D90
+TGString::Assign
 ================
 */
 // FUNCTION: STBC 0x006f4d90
-void TGString::Unknown6F4D90( TGString *string ) {
+void TGString::Assign( TGString *string ) {
 	if ( string != NULL ) {
 		assign( *string );
 	}
@@ -468,12 +471,12 @@ void TGString::operator=( const TGString &string ) {
 
 /*
 ================
-TGString::Unknown6F5020
+TGString::InsertC
 Inserts a C string at position.
 ================
 */
 // FUNCTION: STBC 0x006f5020
-void TGString::Unknown6F5020( int position, char *string ) {
+void TGString::InsertC( int position, char *string ) {
 	TGString wide( "" );
 	wide.AssignC( string );
 	insert( position, wide );
@@ -481,19 +484,19 @@ void TGString::Unknown6F5020( int position, char *string ) {
 
 /*
 ================
-TGString::Unknown6F5160
+TGString::Insert
 Inserts string at position.
 ================
 */
 // FUNCTION: STBC 0x006f5160
-void TGString::Unknown6F5160( int position, TGString *string ) {
+void TGString::Insert( int position, TGString *string ) {
 	insert( position, *string );
 }
 
 /*
 ================
 TGString::Unknown6F5260
-The same as Unknown6F5160.
+The same as Insert.
 ================
 */
 // FUNCTION: STBC 0x006f5260
@@ -503,58 +506,58 @@ void TGString::Unknown6F5260( int position, TGString *string ) {
 
 /*
 ================
-TGString::Unknown6F5360
+TGString::InsertW
 Inserts a wide string at position.
 ================
 */
 // FUNCTION: STBC 0x006f5360
-void TGString::Unknown6F5360( int position, unsigned short *string ) {
+void TGString::InsertW( int position, unsigned short *string ) {
 	insert( position, string );
 }
 
 /*
 ================
-TGString::Unknown6F54A0
+TGString::InsertCharC
 Inserts a character at position.
 ================
 */
 // FUNCTION: STBC 0x006f54a0
-void TGString::Unknown6F54A0( int position, char c ) {
-	Unknown6F54C0( position, c );
+void TGString::InsertCharC( int position, char c ) {
+	InsertChar( position, c );
 }
 
 /*
 ================
-TGString::Unknown6F54C0
+TGString::InsertChar
 Inserts a wide character at position.
 ================
 */
 // FUNCTION: STBC 0x006f54c0
-void TGString::Unknown6F54C0( int position, unsigned short c ) {
+void TGString::InsertChar( int position, unsigned short c ) {
 	insert( position, 1, c );
 }
 
 /*
 ================
-TGString::Unknown6F55C0
+TGString::Remove
 Removes count characters at position.
 ================
 */
 // FUNCTION: STBC 0x006f55c0
-void TGString::Unknown6F55C0( int position, int count ) {
+void TGString::Remove( int position, int count ) {
 	erase( position, count );
 }
 
 /*
 ================
-TGString::Unknown6F56F0
+TGString::GetCString
 
 The string narrowed to a new C string, which the caller deletes. A character
 that does not fit in a char becomes 1.
 ================
 */
 // FUNCTION: STBC 0x006f56f0
-char *TGString::Unknown6F56F0( void ) const {
+char *TGString::GetCString( void ) const {
 	int length = this->length();
 	char *narrow = new char[length + 1];
 	for ( int i = 0; i < length; i++ ) {
@@ -586,9 +589,9 @@ PyObject *TGString_GetCString( PyObject *self, PyObject *args ) {
 	PyObject *instance = PyTuple_GetItem( args, 0 );
 	if ( instance != NULL ) {
 		TGString *string = NULL;
-		PyEmbed::Unknown6F98E0( instance, (void **)&string, "TGString" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&string, "TGString" );
 		if ( string != NULL ) {
-			char *narrow = string->Unknown6F56F0();
+			char *narrow = string->GetCString();
 			if ( narrow != NULL ) {
 				result = PyString_FromString( narrow );
 			} else {

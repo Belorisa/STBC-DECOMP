@@ -40,8 +40,8 @@ public:
 					TGEventHandlerTable( void );
 					~TGEventHandlerTable( void );
 
-	bool			WriteToStream( TGStream *stream );
-	bool			ReadFromStream( TGStream *stream );
+	bool			Serialize( TGStream *stream );
+	bool			UnSerialize( TGStream *stream );
 
 	bool			AddHandler( int eventType, char *name, bool registered, bool method );	// invented name
 	bool			RemoveHandler( int eventType, char *name );								// invented name

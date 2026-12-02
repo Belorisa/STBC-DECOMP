@@ -19,7 +19,7 @@
 #define __TGANIMATIONMANAGERCLASS_H__
 
 #include "NiTStringMap.h"
-#include "SortedArray.h"
+#include "TGSortedList.h"
 #include "TGAnimationEntry.h"
 
 class NiNode;
@@ -56,11 +56,11 @@ public:
 	int	GetAnimationType( char *name );
 	// The saved game: each animation's name and file, and the animations
 	// loaded again from them (invented names).
-	bool	WriteToStream( TGStream *stream );
-	bool	ReadFromStream( TGStream *stream );
+	bool	Serialize( TGStream *stream );
+	bool	UnSerialize( TGStream *stream );
 
 protected:
-	SortedArray<TGAnimationEntry, char *>	animations;		// 0x00 owned, by name (invented name)
+	TGSortedList<TGAnimationEntry, char *>	animations;		// 0x00 owned, by name (invented name)
 	NiTStringMap<char *>					files;				// 0x0C owned copies of the loaded animations' files, by name (invented name)
 };
 

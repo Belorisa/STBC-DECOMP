@@ -12,7 +12,8 @@
 	".int", ".inta") and opens the other formats through NiFile for the
 	format readers (0x824C70, 0x824710, 0x823F60), each in a unit of its
 	own. NiImage reads the files of its images through it. The names are
-	invented: no strings name these functions.
+	DamageTool.exe's (NiImageFilter::ReadImageFile 0x46ED70, NiReadTGA,
+	NiReadBMP, NiReadSGI); no strings name these functions.
 
 ===============================================================================
 */
@@ -23,13 +24,16 @@
 class NiFile;
 class NiRawImageData;
 
-// reads the named image file into image; false when the file cannot be read
-// or holds no image
-bool						NiReadImageFile( const char *file, NiRawImageData *image );
+class NiImageFilter {
+public:
+	// reads the named image file into image; false when the file cannot be
+	// read or holds no image
+	static bool				ReadImageFile( const char *file, NiRawImageData *image );
+};
 
 // the format readers: read an open file into image; false on failure
 bool						NiReadTGA( NiFile &file, NiRawImageData *image );
-bool						NiReadBMPFile( NiFile &file, NiRawImageData *image );
-bool						NiReadSGIFile( NiFile &file, NiRawImageData *image );
+bool						NiReadBMP( NiFile &file, NiRawImageData *image );
+bool						NiReadSGI( NiFile &file, NiRawImageData *image );
 
 #endif /* !__NIIMAGEFILE_H__ */

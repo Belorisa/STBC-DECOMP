@@ -131,8 +131,8 @@ public:
 	bool	MakeDirectory( char *name );
 
 	// Keeps the window and the renderer and creates the DirectInput object
-	// (placeholder name: the call at 0x716036 is its only caller).
-	void	Unknown71A970( HWND window_, NiRender *renderer_ );
+	// (name invented: TGSystemModule::Initialize, at 0x716036, is its only caller).
+	void	Initialize( HWND window_, NiRender *renderer_ );
 	// Joins the path parts after the first with the separator the path
 	// already uses (a backslash once there is one, else a slash), up to a
 	// NULL part (invented name; nothing in retail calls it).

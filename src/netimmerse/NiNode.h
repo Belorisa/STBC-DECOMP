@@ -31,42 +31,44 @@
 // the out-of-line Remove (0x7E63D0) through its DetachAllEffects
 typedef NiTSimpleList<NiDynamicEffect *>	NiDynamicEffectList;
 
-/*
-================
-NiNodeLoadRecord
-
-The link IDs of the children and of the effects, read by LoadBinary
-(0x7E5630) and resolved by LinkObject (0x7E57D0). The class name is
-invented.
-
-Evidence: the creation functions of NiNode's subclasses (NiBone's 0x7F7990,
-NiBezierMesh's 0x831510) allocate 0x58 bytes and build NiAVObject's record,
-then two arrays at 0x28 (vtable 0x898FE8) and 0x40 (vtable 0x898FF0), each
-with the default sizes; both vtables differ from that of
-NiTArray<unsigned int> (0x88B914).
-================
-*/
-// FUNCTION: STBC 0x7E55D0 ??_GNiNodeLoadRecord@@UAEPAXI@Z @netimmerse/NiNode
-// FUNCTION: STBC 0x7E55F0 ??1NiNodeLoadRecord@@UAE@XZ @netimmerse/NiNode
-class NiNodeLoadRecord : public NiAVObjectLoadRecord {
-public:
-	// TODO identity: the element types; two distinct 4-byte types, taken
-	// here as the pointer types the IDs stand for (the old stream format
-	// saved the objects' addresses as their link IDs)
-	NiTArray<NiAVObject *>	childLinkIDs;
-	NiTArray<NiDynamicEffect *>	effectLinkIDs;
-};
-
 // FUNCTION: STBC 0x007e67d0 ??_GNiNode@@UAEPAXI@Z @netimmerse/NiNode
 class NiNode : public NiAVObject {
 public:
+	/*
+	================
+	NiNode::LinkRecord
+
+	The link IDs of the children and of the effects, read by LoadBinary
+	(0x7E5630) and resolved by LinkObject (0x7E57D0). The class name is
+	DamageTool.exe's.
+
+	Evidence: the creation functions of NiNode's subclasses (NiBone's 0x7F7990,
+	NiBezierMesh's 0x831510) allocate 0x58 bytes and build NiAVObject's record,
+	then two arrays at 0x28 (vtable 0x898FE8) and 0x40 (vtable 0x898FF0), each
+	with the default sizes; both vtables differ from that of
+	NiTArray<unsigned int> (0x88B914).
+	================
+	*/
+	// FUNCTION: STBC 0x7E55D0 ??_GLinkRecord@NiNode@@UAEPAXI@Z @netimmerse/NiNode
+	// FUNCTION: STBC 0x7E55F0 ??1LinkRecord@NiNode@@UAE@XZ @netimmerse/NiNode
+	class LinkRecord : public NiAVObject::LinkRecord {
+	public:
+		// TODO identity: the element types; two distinct 4-byte types, taken
+		// here as the pointer types the IDs stand for (the old stream format
+		// saved the objects' addresses as their link IDs)
+		NiTArray<NiAVObject *>	childLinkIDs;
+		NiTArray<NiDynamicEffect *>	effectLinkIDs;
+	};
+
 	// FUNCTION: STBC 0x4E3640 ?GetRTTI@NiNode@@UBEPBVNiRTTI@@XZ @netimmerse/NiNode
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
 	// cloning
 	virtual NiObject *		CreateClone();
+protected:
 	virtual void			ProcessClone( NiObject *clone );
-	virtual void			VirtualSlot03();
+	virtual void			CleanupClone();
+public:
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -86,22 +88,22 @@ public:
 	virtual void			UpdateWorldNormals();
 	virtual void			DestroyWorldNormals();
 	virtual NiAVObject *	GetObjectByName( const char *name_ );
-	virtual void			VirtualSlot23( int );
-	virtual void			VirtualSlot24();
+	virtual void			CreateOBB( int );
+	virtual void			DestroyOBB();
 	virtual void			UpdateDownwardPass( float time );
-	// FUNCTION: STBC 0x4D5170 ?VirtualSlot26@NiNode@@UAE_NXZ @netimmerse/NiNode
+	// FUNCTION: STBC 0x4D5170 ?IsVisualObject@NiNode@@UAE_NXZ @netimmerse/NiNode
 	// the node's visual flag, read and set through the flag bits as the
 	// debug copies do (AnimOnly.exe 0x420820, 0x420840: the setter is called
 	// out of line by NiNode's constructor, UpdateDownwardPass, UpdateWorldBound
 	// and NiSwitchNode::UpdateModelBound); GetViewerStrings shows the flag as
 	// "m_bVisual", which names the setter (Gamebryo 1.1.2 keeps the reader as
 	// NiAVObject::IsVisualObject)
-	virtual bool			VirtualSlot26() { return GetBit( UNKNOWN_08_POS ); }
+	virtual bool			IsVisualObject() { return GetBit( UNKNOWN_08_POS ); }
 	void					SetVisual( bool visual ) { SetBit( visual, UNKNOWN_08_POS ); }
 	virtual void			UpdatePropertiesDownward( NiPropertyState *parentState );
 	virtual void			UpdateEffectsDownward( NiDynamicEffectState *parentState );
 	virtual void			Display( NiCamera *camera );
-	virtual bool			TestCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
+	virtual bool			TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
 	virtual int				FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
 	virtual bool			FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiPick &pick );
 	virtual void			UpdateWorldBound();
@@ -118,8 +120,8 @@ public:
 							NiNode();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	// the effects that affect this node and its subtree
 	void					AttachEffect( NiDynamicEffect *effect );
@@ -142,8 +144,8 @@ public:
 	void					RemoveAllChildren();
 
 	// whether two trees have the same shape: the same class at each place
-	// and the same child count at each node (name invented; 0x7E3D70)
-	static bool				IsSameShape( NiAVObject *object0, NiAVObject *object1 );
+	// and the same child count at each node (DamageTool.exe's name; 0x7E3D70)
+	static bool				SameTopology( NiAVObject *object0, NiAVObject *object1 );
 	NiAVObject *			GetAt( unsigned int index ) const;
 
 	static const NiRTTI		rtti;
@@ -152,12 +154,14 @@ protected:
 	void					CopyMembers( NiNode *dest );
 
 	// attaches the clones of the effects in list (the original's), last first
-	void					AttachEffectClones( const NiDynamicEffectList *list );
+	void					CopyEffectListClones( const NiDynamicEffectList *list );
 
+public:
 	// parentState with this node's effects added: a new state when there
 	// is no parent state, a copy when copyOnChange is set, else
 	// parentState itself (Gamebryo lineage name)
 	NiPointer<NiDynamicEffectState>	PushLocalEffects( NiDynamicEffectState *parentState, bool copyOnChange );
+protected:
 
 	NiTArray< NiPointer<NiAVObject> >	children;
 	NiDynamicEffectList		effects;

@@ -36,8 +36,8 @@ public:
 
 					WeaponPayload( void );
 
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual			~WeaponPayload( void );
 
 	long			GetID( void ) { return id; }
@@ -62,6 +62,7 @@ WeaponPayload::~WeaponPayload
 ================
 */
 // FUNCTION: STBC 0x005731c0 ??_GWeaponPayload@@UAEPAXI@Z
+// FUNCTION: STBC 0x005731b0 ??1WeaponPayload@@UAE@XZ @game/PhaserBank
 inline WeaponPayload::~WeaponPayload( void ) {
 }
 

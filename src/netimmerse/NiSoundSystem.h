@@ -37,22 +37,22 @@ class NiListener;
 class NiProvider_Info;
 class NiSource;
 
-/*
-================
-NiSoundSystemLoadRecord
-
-The record CreateObject hands the stream: NiObject's, under a vtable of
-its own (0x898058). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x78E720 ??_GNiSoundSystemLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x78E740 ??1NiSoundSystemLoadRecord@@UAE@XZ
-class NiSoundSystemLoadRecord : public NiObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x0078D9C0 ??_GNiSoundSystem@@UAEPAXI@Z
 class NiSoundSystem : public NiObject {
 public:
+	/*
+	================
+	NiSoundSystem::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's, under a vtable of
+	its own (0x898058). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x78E720 ??_GLinkRecord@NiSoundSystem@@UAEPAXI@Z
+	// FUNCTION: STBC 0x78E740 ??1LinkRecord@NiSoundSystem@@UAE@XZ
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x0078F180 ?GetRTTI@NiSoundSystem@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -128,8 +128,8 @@ public:
 	int						GetRoomType( NiProvider_Info *provider );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

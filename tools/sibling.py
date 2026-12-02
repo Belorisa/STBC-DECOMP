@@ -16,6 +16,8 @@
                                                             # retail's and ours' call sets disagree
     python tools/sibling.py syms [ADDR ...] [--all]         # DamageTool's decorated names of retail's functions
                                                             # against ours: name, parameter, const, return type
+    python tools/sibling.py objects [--unit RE] [--min N] [--json F]  # DamageTool's original objects (COFF @comp.id runs)
+                                                            # against our units, `_$E` numbers, file-local statics
 
 The siblings (each only read: never run, never copied into the tree):
     demo        stbcdemo.exe, 2002-02-09, the DEMO branch of the game, same linker: nearly the same source
@@ -26,7 +28,8 @@ The siblings (each only read: never run, never copied into the tree):
     exporter    the SDK's STBCExporter.dlu, 2002-03, a release 3ds Max plugin with NetImmerse 3 (MaxImmerse)
 AnimOnly (a debug build) is tools/sdkdebug.py's. A sibling's path comes from `--path` (one build), else the
 environment variable STBC_<BUILD> (STBC_DEMO, STBC_MPE, STBC_DAMAGETOOL, STBC_EXPORTER), else `"siblings": {build:
-path}` in config/project.json (the demo also `"sibling"`), else the default under C:/Recomp.
+path}` in config/project.json (the demo also `"sibling"`), else the build's key in config/local_paths.json (or
+STBC_PATH_<BUILD>; tools/localpaths.py).
 
 Where two builds made different inlining decisions, the sibling shows a helper's boundary that retail expands (or
 the reverse): evidence for a hand-expanded body or an invented helper, never source. Where retail's and ours' call
@@ -94,18 +97,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import callset  # noqa: E402
 import decomp  # noqa: E402
 import pe  # noqa: E402
+import localpaths  # noqa: E402
 
 RETAIL_CACHE = decomp.BUILD / "sibling-retail.json"
 FORMAT = 3
-DEFAULT_DEMO = "C:/Recomp/bcdemo/stbcdemo.exe"
-SDK = "C:/Recomp/bcsdk-1.1/Tools/"
-# build: (default path, what it is)
+# build: (key of its default path in config/local_paths.json, what it is)
 BUILDS = {
-    "demo": (DEFAULT_DEMO, "stbcdemo.exe, 2002-02-09, the DEMO branch"),
-    "v10": ("C:/Recomp/bc-1.0-cd/Setup/stbc.exe", "stbc.exe 1.0 from the retail CD, 2002-01-29, the CDChecking build"),
-    "mpe": (SDK + "ModelPropertyEditor/ModelPropertyEditor_s.exe", "ModelPropertyEditor_s.exe, 2002-02, TG + NI"),
-    "damagetool": (SDK + "DamageTool/DamageTool.exe", "DamageTool.exe, 2001-04, COFF symbols"),
-    "exporter": (SDK + "STBCExporter.dlu", "STBCExporter.dlu, 2002-03, NetImmerse 3"),
+    "demo": ("demo", "stbcdemo.exe, 2002-02-09, the DEMO branch"),
+    "v10": ("v10", "stbc.exe 1.0 from the retail CD, 2002-01-29, the CDChecking build"),
+    "mpe": ("mpe", "ModelPropertyEditor_s.exe, 2002-02, TG + NI"),
+    "damagetool": ("damagetool", "DamageTool.exe, 2001-04, COFF symbols"),
+    "exporter": ("exporter", "STBCExporter.dlu, 2002-03, NetImmerse 3"),
 }
 FILL = (0x90, 0xCC)
 BRANCH = re.compile(r"^(j\w+|call|loop\w*)$")
@@ -124,7 +126,7 @@ SHAPE_ADDRESS = re.compile(r"0x[0-9a-f]{5,8}")
 
 def build_path(build="demo", arg=None):
     """The sibling's executable: `arg`, else STBC_<BUILD>, else project.json's "siblings" (the demo also
-    "sibling"), else the default."""
+    "sibling"), else config/local_paths.json (tools/localpaths.py)."""
     if arg:
         return Path(arg)
     env = os.environ.get("STBC_" + build.upper())
@@ -133,7 +135,8 @@ def build_path(build="demo", arg=None):
     listed = (decomp.PROJECT.get("siblings") or {}).get(build)
     if not listed and build == "demo":
         listed = decomp.PROJECT.get("sibling")
-    return Path(listed or BUILDS[build][0])
+    key = BUILDS[build][0]
+    return Path(listed or localpaths.require(key, "the %s sibling (%s)" % (build, BUILDS[build][1])))
 
 
 def demo_path(arg=None):
@@ -926,14 +929,10 @@ def coff_symbols(img):
 # class: ours}. Each is a rename the class comments record (docs/evidence.md, "The SDK's /GR tools"); the pairing adds
 # the ones its own pairs vote for (Pairing.class_votes).
 CLASS_RENAMES = {
-    "BinaryVoxel": "NiBinaryVoxelData",               # the voxel data an NiBinaryVoxelExtraData holds
-    "BinaryVoxel::Slice": "VoxelSlice",               # ConvertToPointers/ConvertToOffsets: ToPointers/ToOffsets
-    "BinaryVoxel::Dim3": "VoxelSliceRef",             # paired by bytes (ToPointer, ToOffset)
-    "BinaryVoxel::Inside": "VoxelRow",                # GetVisualRep: VoxelRow::CreateLines (matched in its form)
-    "VertPool": "DamageVertexBlock",                  # its constructor (bool, bool, bool), paired by calls
-    "Damage": "VisibleDamage",                        # news the two polygonizers, as VisibleDamage does
-    "OBBForest": "OBBModel",                          # OBBModel.h: the forest of OBB trees, one per shape
-    "MetaVolumePolygonizer::IndexChunk": "DamageIndexBlock",   # map 0x88's value (DamagePolygonizer.h)
+    "BinaryVoxel": "NiBinaryVoxelData",               # the voxel data an NiBinaryVoxelExtraData holds (retail's NiRTTI)
+    "BinaryVoxel::Slice": "NiBinaryVoxelData::Slice",
+    "BinaryVoxel::Dim3": "NiBinaryVoxelData::Dim3",
+    "BinaryVoxel::Inside": "NiBinaryVoxelData::Inside",
 }
 PLACEHOLDER_MEMBER = re.compile(r"^(?:Unknown[0-9A-F]{6}|VirtualSlot\d+)$")
 SPECIAL_NAMES = {"0": "{ctor}", "1": "{dtor}", "_G": "{scalar deleting}", "_E": "{vector deleting}"}
@@ -1887,14 +1886,147 @@ def report_syms(v, addrs=None, show_all=False, top=200, out=sys.stdout):
     return 0
 
 
+def coff_objects(img):
+    """DamageTool's COFF symbol table grouped by original object: each `@comp.id` record starts one object's static
+    symbols. [{"text": [(address, length)], "E": [_$E names], "static": [(name, address)]}] in table order. An
+    object's `.text` records (storage class 3) are its code sections, one per COMDAT function or one for the
+    object's whole code; `static` are its file-local functions (storage class 3, type 0x20), `E` its `_$E` static
+    initialisers. Addresses are image addresses."""
+    p = struct.unpack_from("<I", img.data, 0x3C)[0]
+    psym, nsym = struct.unpack_from("<II", img.data, p + 12)
+    objs = []
+    if not psym:
+        return objs
+    strtab = psym + 18 * nsym
+    cur = None
+    i = 0
+    while i < nsym:
+        raw, val, sec, typ, sc, naux = struct.unpack_from("<8sIhHBB", img.data, psym + 18 * i)
+        if raw[:4] == b"\0\0\0\0":
+            off = strtab + struct.unpack_from("<I", raw, 4)[0]
+            name = img.data[off:img.data.index(b"\0", off)].decode("latin-1")
+        else:
+            name = raw.rstrip(b"\0").decode("latin-1")
+        if name == "@comp.id":
+            cur = {"text": [], "E": [], "static": []}
+            objs.append(cur)
+        elif cur is not None and sc == 3 and sec > 0:
+            if name == ".text":
+                length = struct.unpack_from("<I", img.data, psym + 18 * (i + 1))[0] if naux else 0
+                cur["text"].append((img.base + val, length))
+            elif name.startswith("_$E"):
+                cur["E"].append(name)
+            elif typ == 0x20:
+                cur["static"].append((name, img.base + val))
+        i += 1 + naux
+    return objs
+
+
+def object_report(v, objs, unit_re=None, min_functions=2):
+    """The `objects` report's data: {"objects": [row], "split_objects": [...], "split_units": [...]}. A row is one
+    object with code: its code sections' retail pairs, the units of ours those functions are annotated in, its `_$E`
+    numbers and its static functions. The sibling's functions are placed in an object by the code section that
+    holds their address."""
+    starts = sorted((a, a + max(n, 1), k) for k, o in enumerate(objs) for a, n in o["text"])
+    keys = [a for a, _, _ in starts]
+
+    def owner(addr):
+        j = bisect.bisect_right(keys, addr) - 1
+        if j >= 0 and addr < starts[j][1]:
+            return starts[j][2]
+        return None
+
+    members = defaultdict(list)
+    for d in sorted(v.data["sibling"]):
+        da = int(d, 16)
+        k = owner(da)
+        if k is not None:
+            members[k].append(da)
+    rows = []
+    for k, o in enumerate(objs):
+        if not o["text"]:
+            continue
+        funcs = members.get(k, [])
+        units = Counter()
+        paired = []
+        for da in funcs:
+            ra = v.inv.get(da)
+            if ra is None:
+                continue
+            unit = v.rows.get(ra, {}).get("unit")
+            paired.append((da, ra, unit))
+            if unit:
+                units[unit] += 1
+        names = sorted({n for da in funcs for n in v.symbols.get(da, []) if not n.startswith("??_7")})
+        statics = []
+        for n, da in o["static"]:
+            ra = v.inv.get(da)
+            row = v.rows.get(ra, {}) if ra is not None else {}
+            statics.append({"name": n, "address": "0x%X" % da, "retail": None if ra is None else "0x%X" % ra,
+                            "unit": row.get("unit"), "ours": row.get("name")})
+        rows.append({"index": k, "sections": len(o["text"]), "functions": len(funcs), "paired": len(paired),
+                     "first": "0x%X" % min(a for a, _ in o["text"]), "units": dict(units.most_common()),
+                     "E": [int(e[3:]) if e[3:].isdigit() else e for e in o["E"]],
+                     "static": statics, "names": names[:6],
+                     "pairs": [["0x%X" % da, "0x%X" % ra, u] for da, ra, u in paired]})
+    if unit_re:
+        rx = re.compile(unit_re)
+        rows = [r for r in rows if any(rx.search(u) for u in r["units"])]
+    # a unit with fewer functions than `min_functions` in an object is usually a folded or inline copy the linker
+    # kept in another object, not a split of the file
+    split_objects = []
+    by_unit = defaultdict(dict)
+    for r in rows:
+        main = {u: n for u, n in r["units"].items() if n >= min_functions}
+        if len(main) > 1:
+            split_objects.append({"index": r["index"], "units": main})
+        for u, n in main.items():
+            by_unit[u][r["index"]] = n
+    split_units = [{"unit": u, "objects": o} for u, o in sorted(by_unit.items()) if len(o) > 1]
+    return {"objects": rows, "split_objects": split_objects, "split_units": split_units}
+
+
+def report_objects(v, path, unit_re=None, json_out=None, top=None, min_functions=2, out=sys.stdout):
+    """DamageTool's original objects against our units (report only; see object_report)."""
+    objs = coff_objects(pe.Image(path.read_bytes()))
+    if not objs:
+        print("%s has no symbol table" % v.build, file=out)
+        return 1
+    rep = object_report(v, objs, unit_re, min_functions)
+    if json_out:
+        Path(json_out).write_text(json.dumps(rep, indent=1), encoding="utf-8")
+    rows = rep["objects"]
+    for r in rows[:top]:
+        print("object %d: %d code sections from %s, %d functions, %d paired to retail" % (
+            r["index"], r["sections"], r["first"], r["functions"], r["paired"]), file=out)
+        print("    units:  %s" % (", ".join("%s (%d)" % kv for kv in r["units"].items()) or "none"), file=out)
+        if r["E"]:
+            print("    _$E:    %s" % ", ".join(str(e) for e in r["E"]), file=out)
+        if r["names"]:
+            print("    names:  %s" % ", ".join(undecorate(n) or n for n in r["names"]), file=out)
+        for s in r["static"]:
+            print("    static: %s  %s%s" % (s["address"], undecorate(s["name"]) or s["name"],
+                  "" if s["retail"] is None else "  -> retail %s %s (%s)" % (s["retail"], s["ours"], s["unit"])),
+                  file=out)
+    print("\nobjects whose functions our tree spreads over several units: %d" % len(rep["split_objects"]), file=out)
+    for r in rep["split_objects"]:
+        print("    object %d: %s" % (r["index"], ", ".join("%s (%d)" % kv for kv in r["units"].items())), file=out)
+    print("units of ours whose functions DamageTool keeps in several objects: %d" % len(rep["split_units"]),
+          file=out)
+    for r in rep["split_units"]:
+        print("    %s: %s" % (r["unit"], ", ".join("object %d (%d)" % kv for kv in sorted(r["objects"].items()))),
+              file=out)
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("cmd", nargs="*", help="nothing (coverage), `fn <addr>`, `callsets`, `new`, `flips`, `open`, "
-                                           "`syms [ADDR ...]`")
+                                           "`syms [ADDR ...]`, `objects`")
     ap.add_argument("--build", default=None, help="the sibling: %s, or all (default: demo; open: all; syms: "
                                                   "damagetool)" % ", ".join(BUILDS))
     ap.add_argument("--path", help="the sibling's executable (one build; default: STBC_<BUILD>, project.json "
-                                   "\"siblings\", the default under C:/Recomp)")
+                                   "\"siblings\", config/local_paths.json)")
     ap.add_argument("--demo", help="the demo executable (same as --build demo --path PATH)")
     ap.add_argument("--open", action="store_true", help="callsets: only open (DIFF and MATCH-PENDING) functions")
     ap.add_argument("--min-score", type=float, default=0.0, help="callsets, open: only functions scoring at least this")
@@ -1904,10 +2036,13 @@ def main(argv=None):
                                                           "retail on")
     ap.add_argument("--all", action="store_true", help="flips: every annotated function; open: every open "
                                                        "function; syms: every annotated function (differences)")
+    ap.add_argument("--min", type=int, default=2, help="objects: a unit needs this many functions in an object to count "
+                                                       "in the split lists (default 2)")
+    ap.add_argument("--json", help="objects: write the report's data to this file")
     ap.add_argument("--refresh", action="store_true", help="ignore the caches")
     args = ap.parse_args(argv)
     cmd = args.cmd[0] if args.cmd else None
-    build = args.build or ("all" if cmd == "open" else "damagetool" if cmd == "syms" else "demo")
+    build = args.build or ("all" if cmd == "open" else "damagetool" if cmd in ("syms", "objects") else "demo")
     path = args.path
     if args.demo:
         build, path = "demo", args.demo
@@ -1943,10 +2078,14 @@ def main(argv=None):
         report_new(v, top)
     elif cmd == "flips" and len(args.cmd) == 1:
         report_flips(v, pe.Image(path.read_bytes()), only_open=not args.all)
+    elif cmd == "objects" and len(args.cmd) == 1:
+        if build != "damagetool":
+            ap.error("objects: --build damagetool (the only build with a symbol table grouped by object)")
+        return report_objects(v, path, args.unit, args.json, args.top, args.min)
     elif cmd == "syms":
         return report_syms(v, args.cmd[1:], args.all, 200 if args.top is None else args.top)
     else:
-        ap.error("subcommands: fn <addr>, callsets, new, flips, open, syms [ADDR ...]")
+        ap.error("subcommands: fn <addr>, callsets, new, flips, open, syms [ADDR ...], objects")
     return 0
 
 

@@ -23,7 +23,7 @@ class SetClass;
 class TGObject;
 
 // GetObjType's value for a SortedRegionMenu (the type its Cast checks).
-#define SORTEDREGIONMENU_TYPE		0x80FC
+#define CT_SORTED_REGION_MENU		0x80FC
 
 // The event that the activation sends to the Helm's menu (invented name; the bridge's Helm character is looked up by name).
 #define ET_SORTED_REGION_ACTIVATED	0x80002F
@@ -43,10 +43,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00516ed0 ?GetObjType@SortedRegionMenu@@UAEHXZ
-	virtual int		GetObjType( void ) { return SORTEDREGIONMENU_TYPE; }
+	virtual int		GetObjType( void ) { return CT_SORTED_REGION_MENU; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00516f60 ?GetClassName@SortedRegionMenu@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "SortedRegionMenu"; }
 	// FUNCTION: STBC 0x00516f70 ?GetSwigTypeName@SortedRegionMenu@@UAEPADXZ
@@ -64,7 +64,7 @@ public:
 	// STMenu
 	virtual void	SendActivationEvent( void );
 	virtual void	Open( bool layout = true );
-	virtual void	VirtualSlot115( void );				// 0x517710: clears the menu's info, then closes the ancestors that are SortedRegionMenus
+	virtual void	CloseParentRegions( void );		// 0x517710: takes the separators out, then closes the ancestors that are SortedRegionMenus (invented name)
 
 	static SortedRegionMenu *	Cast( TGObject * );
 	char *	GetRegionName( void ) { return regionName; }
@@ -85,7 +85,7 @@ public:
 	static void	SetPauseSorting( bool pause ) {}
 	static bool	IsSortingPaused( void ) { return true; }
 	void	SetWarpToHere( void );
-	void	Unknown517A00( void );		// invented name: puts the children in order (see its banner)
+	void	ArrangeChildren( void );		// invented name: puts the children in order (see its banner)
 	void	ClearInfo( void );
 	static void	ClearSetCourseMenu( void );
 	SetClass *	InitializeAllSets( void );
@@ -94,8 +94,8 @@ public:
 protected:
 	void	SetPlayerHandler( TGEvent *event );		// registered under its name (0x517DF0)
 	void	PlayerShipMovedHandler( TGEvent *event );		// registered under its name (0x517DF0)
-	bool	Unknown517E80( char *setName );		// invented name: moves the region that holds the set to the front
-	void	Unknown517C60( void );		// takes the two separator icons out of the menu
+	bool	BringSetToFront( char *setName );		// invented name: moves the region that holds the set to the front
+	void	RemoveSeparators( void );		// invented name: takes the two separator icons out of the menu
 	int		Compare( SortedRegionMenu *other );		// invented name: the order InsertChild keeps
 	// Three owned strings the menu keeps, set to a copy of the string (NULL for none); ClearInfo clears them on each menu
 	// (invented names). The first two then put the menu back in its parent's parent, to be sorted again.
@@ -105,9 +105,10 @@ protected:
 	char *			missionName;				// 0x64 owned
 	char *			placementName;				// 0x68 owned
 	bool			useLargeLoadingScreen;	// 0x6C
-	bool			unknown6D;				// 0x6D cleared by the constructor; not modelled yet
-	TGIcon *		unknown70;				// 0x70 a separator icon, one of the two children ClearSetCourseMenu removes
-	TGIcon *		unknown74;				// 0x74 the other separator icon
+	// (names invented)
+	bool			holdsPlayerSet;			// 0x6D the region holds the player's set (BringSetToFront); sorts first
+	TGIcon *		topSeparator;			// 0x70 the separator after the first child, one of the two children ClearSetCourseMenu removes
+	TGIcon *		missionSeparator;		// 0x74 the separator before the first region without a mission
 
 	// The menu ClearSetCourseMenu empties (identity unproven: it is read only through the members above).
 	static TGEventHandlerTable	classHandlers;	// invented name
@@ -135,7 +136,7 @@ SortedRegionMenu::IsTypeOf
 */
 // FUNCTION: STBC 0x00516ee0 ?IsTypeOf@SortedRegionMenu@@UAE_NH@Z
 inline bool SortedRegionMenu::IsTypeOf( int type ) {
-	if ( type == SORTEDREGIONMENU_TYPE ) {
+	if ( type == CT_SORTED_REGION_MENU ) {
 		return true;
 	}
 	return STCharacterMenu::IsTypeOf( type );

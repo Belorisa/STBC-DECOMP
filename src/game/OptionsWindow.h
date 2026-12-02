@@ -44,7 +44,7 @@ class TGUIObject;
 #define ET_NEW_MULTIPLAYER_GAME		0x8000C6
 
 // GetObjType's value for an OptionsWindow.
-#define OPTIONSWINDOW_TYPE		0x8114
+#define CT_OPTIONS_WINDOW		0x8114
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x0050c7e0 ??_GOptionsWindow@@UAEPAXI@Z
@@ -62,7 +62,7 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0050c730 ?GetObjType@OptionsWindow@@UAEHXZ
-	virtual int		GetObjType( void ) { return OPTIONSWINDOW_TYPE; }
+	virtual int		GetObjType( void ) { return CT_OPTIONS_WINDOW; }
 	virtual bool	IsTypeOf( int type );
 	// FUNCTION: STBC 0x0050c7a0 ?GetClassName@OptionsWindow@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "OptionsWindow"; }
@@ -108,7 +108,7 @@ public:
 protected:
 	// TODO identity: the element type. The array's vtable (0x88EF44) and its SetAt copy (0x50FCA0) are the unit's
 	// own, unlike those of NiTArray<int>, <long>, <unsigned int> and <unsigned long>; the elements are the panes' IDs
-	// (compared with the pane's ID at 0x4), taken here as the pointer type they stand for, as NiNodeLoadRecord's are.
+	// (compared with the pane's ID at 0x4), taken here as the pointer type they stand for, as NiNode::LinkRecord's are.
 	NiTArray<TGUIObject *>	previouslyVisible;	// 0x50 the IDs of the panes to show again (invented name)
 	long			hasFocusObjectID;		// 0x68 SetHasFocusObject's object (invented name)
 };
@@ -120,7 +120,7 @@ OptionsWindow::IsTypeOf
 */
 // FUNCTION: STBC 0x0050c740 @game/TopWindow
 inline bool OptionsWindow::IsTypeOf( int type ) {
-	if ( type == OPTIONSWINDOW_TYPE ) {
+	if ( type == CT_OPTIONS_WINDOW ) {
 		return true;
 	}
 	return MainWindow::IsTypeOf( type );

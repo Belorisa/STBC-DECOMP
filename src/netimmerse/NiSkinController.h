@@ -31,25 +31,25 @@
 
 class NiBone;
 
-/*
-================
-NiSkinControllerLoadRecord
-
-NiTimeController's link IDs and an array of the bones' link IDs, which
-LinkObject frees. The class name is invented; only the derived classes
-create records.
-================
-*/
-class NiSkinControllerLoadRecord : public NiTimeControllerLoadRecord {
-public:
-							NiSkinControllerLoadRecord() { boneLinkIDs = 0; }
-
-	unsigned int *			boneLinkIDs;	// heap array of boneCount link IDs
-};
-
 // FUNCTION: STBC 0x00805970 ??_GNiSkinController@@UAEPAXI@Z
 class NiSkinController : public NiTimeController {
 public:
+	/*
+	================
+	NiSkinController::LinkRecord
+
+	NiTimeController's link IDs and an array of the bones' link IDs, which
+	LinkObject frees. The class name is DamageTool.exe's convention (no build shows this one); only the derived classes
+	create records.
+	================
+	*/
+	class LinkRecord : public NiTimeController::LinkRecord {
+	public:
+								LinkRecord() { boneLinkIDs = 0; }
+
+		unsigned int *			boneLinkIDs;	// heap array of boneCount link IDs
+	};
+
 	/*
 	================
 	NiSkinController::BoneVertex
@@ -73,7 +73,9 @@ public:
 
 	// cloning
 	virtual NiObject *		CreateClone();
+protected:
 	virtual void			ProcessClone( NiObject *clone );
+public:
 
 	// streaming
 	virtual void			LoadBinary( NiStream &stream );
@@ -87,23 +89,25 @@ public:
 	// a bone's target vertex index (AnimOnly.exe 0x44A350; name invented)
 	unsigned short			GetVertexIndex( unsigned int bone, unsigned int vertex ) const { return vertexIndices[bone][vertex]; }
 
-	// TODO identity: moves the vertex arrays to a new vertex numbering
-	// (newIndices maps each old vertex to its new index, negative when
-	// dropped) when the target's vertex count changes; the second argument
-	// is unused
-	virtual void			VirtualSlot20( unsigned short oldVertexCount, unsigned int unknown, unsigned short newVertexCount, const int *newIndices );
+	// moves the vertex arrays to a new vertex numbering (newIndices maps
+	// each old vertex to its new index, negative when dropped) when the
+	// target's vertex count changes; the second argument is unused
+	// (DamageTool.exe 0x45CCC0 names slots 20 to 23; its second parameter
+	// there is an int *)
+	virtual void			Collapse( unsigned short oldVertexCount, unsigned int unknown, unsigned short newVertexCount, const int *newIndices );
 
+protected:
 	// writes the skinned vertices, the weighted sum of each bone's world
-	// transform of its offsets (name invented; defined at 0x8239D0, outside
+	// transform of its offsets (defined at 0x8239D0, outside
 	// this unit)
 	virtual void			Deform( NiPoint3 *vertices );
+public:
 
-	// the target's vertex count (name invented)
-	virtual unsigned short	GetVertexCount() const = 0;
+	// the target's vertex count
+	virtual unsigned short	GetMaxVertexCount() const = 0;
 
 	// a new default object of the derived class, for CreateClone to fill
-	// (name invented)
-	virtual NiSkinController *	CreateNew() = 0;
+	virtual NiSkinController *	AllocateClone() = 0;
 
 							NiSkinController() {
 								bones = 0;
@@ -119,17 +123,19 @@ public:
 	void					SetBones( NiBone **bones_ ) { bones = bones_; }	// AnimOnly.exe 0x44A2A0
 	unsigned int			GetBoneCount() const { return boneCount; }
 
-	// the bound of the bones' vertices, by the bones' transforms (name
-	// invented)
-	void					ComputeWorldBound( NiBound &bound );
+protected:
+	// the bound of the bones' vertices, by the bones' transforms (DamageTool.exe's
+	// name)
+	void					ComputeSkinBound( NiBound &bound );
+public:
 
 	// the first NiSkinController of the target's list (name invented;
 	// nothing calls it)
-	static NiSkinController *	FindController( NiObjectNET *target );
+	static NiSkinController *	GetController( NiObjectNET *target );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

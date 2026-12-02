@@ -3,14 +3,15 @@
 
 	NiD3DTextureManager.h
 
-	The Direct3D texture manager: NiTextureManager on a DirectDraw object
+	The Direct3D texture manager: D3DTextureManager on a DirectDraw object
 	and a device.
 
 	Evidence: NiD3DRender's creation (0x7C3480) gets it from 0x7D4950,
 	which reuses a manager of the same DirectDraw object found in a static
 	map (0x9A1408) or creates one (0x7D5080); the manager is 0xF8 bytes with
-	the vtable 0x898B58. The class name is invented, after the renderer's
-	other helpers.
+	the vtable 0x898B58. The class name is DamageTool.exe's
+	(D3DLRUTextureManager::D3DLRUTextureManager, 0x4AB4D0, and its vtable
+	slots, paired with 0x7D4B90 and retail's slots by their bodies).
 
 ===============================================================================
 */
@@ -18,7 +19,7 @@
 #ifndef __NID3DTEXTUREMANAGER_H__
 #define __NID3DTEXTUREMANAGER_H__
 
-#include "NiTextureManager.h"
+#include "D3DTextureManager.h"
 #include "NiD3D7.h"
 #include "NiTMap.h"
 #include "NiTList.h"
@@ -31,85 +32,91 @@ struct NiD3DTextureFormatSearch {
 	NiDDPixelDesc *	format;			// allocated; the manager keeps it
 };
 
-class NiD3DTextureManager : public NiTextureManager {
+class D3DLRUTextureManager : public D3DTextureManager {
 public:
-	virtual unsigned int	VirtualSlot01( NiImage *image );
-	virtual bool			VirtualSlot02( NiDDImage *image );
-	virtual bool			VirtualSlot03( NiDDImage *image, bool unknown1, bool keep, int table );
-	virtual IDirectDrawSurface7 *	VirtualSlot04( unsigned int format, int stage );
-	virtual bool			VirtualSlot05( NiImage *image, bool kept, int table );
-	virtual bool			VirtualSlot06( int table, NiImage *image, NiPointer<NiImage> &current, IDirectDrawSurface7 *&surface,
+	virtual unsigned int	GetTextureFormat( NiImage *image );
+	virtual bool			PreloadTexture( NiDDImage *image );
+	virtual bool			PrecacheTexture( NiDDImage *image, bool forceLoad, bool locked, int table );
+	virtual IDirectDrawSurface7 *	CreateTestTexture( unsigned int format, int stage );
+	virtual bool			PurgeTextures( NiImage *image, bool purgeLocked, int table );
+	virtual bool			PrepareTextureForRendering( int table, NiImage *image, NiPointer<NiImage> &current, IDirectDrawSurface7 *&surface,
 										  bool &changed, bool &mipmapped );
-	virtual void			VirtualSlot07();
-	virtual					~NiD3DTextureManager();
+	virtual void			LostSurfaceRestore();
+protected:
+	virtual					~D3DLRUTextureManager();
 
 	// the entry of a key in the current table; whether it is older than
-	// the current frame (name invented)
-	bool					Unknown7D5640( unsigned int key, _DPSetupTexture *&entry );
+	// the current frame (DamageTool.exe's name)
+	bool					FindCooptableTextureSurface( unsigned int key, _DPSetupTexture *&entry );
+public:
 	// the hash bucket of a key (name invented; AnimOnly.exe 0x5319C0)
 	unsigned int			GetBucket( unsigned int key ) { return ( key >> 11 ) & 0xFF; }
 
+protected:
 	// the surface of an image in one of the manager's formats, the
 	// description of a texture for it, less the mipmap levels the size
 	// limits skip, and the key of the texture: its format, size, aspect
-	// and mipmapping (name invented)
-	bool					Unknown7D6380( NiDDImage *image, IDirectDrawSurface7 *&surface, DDSURFACEDESC2 &desc, unsigned int &key );
+	// and mipmapping (DamageTool.exe's name)
+	bool					PrepareTextureForLoading( NiDDImage *image, IDirectDrawSurface7 *&surface, DDSURFACEDESC2 &desc, unsigned int &key );
+public:
 	// that key from the size's logarithms, the format and mipmapping (name
 	// invented; AnimOnly.exe 0x531BC0, D3DTextureManager.cpp, whose only
-	// caller is Unknown7D6380)
+	// caller is PrepareTextureForLoading)
 	unsigned int			MakeKey( unsigned int widthLog, unsigned int heightLog, unsigned int formatIndex, bool mipmapped );
+protected:
 	// the key of a texture of the description, sized by its bytes per
-	// pixel where Unknown7D6380 uses the format's bias; nothing in retail
+	// pixel where PrepareTextureForLoading uses the format's bias; nothing in retail
 	// calls it
-	unsigned int			Unknown7D74E0( const DDSURFACEDESC2 &desc );
+	unsigned int			CreateTextureFormatIDFromSurfaceDesc( const DDSURFACEDESC2 &desc );
 
-	// makes or refills the texture of an image from its surface (name
-	// invented)
-	bool					Unknown7D5B30( NiDDImage *image, IDirectDrawSurface7 *surface, DDSURFACEDESC2 &desc, unsigned int key,
+	// makes or refills the texture of an image from its surface (DamageTool.exe's name)
+	bool					GetDestinationTextureSurface( NiDDImage *image, IDirectDrawSurface7 *surface, DDSURFACEDESC2 &desc, unsigned int key,
 										   _DPSetupTexture *&entry );
 
 	// whether an image can be a texture: its surface is made when its
-	// size is not known yet, and both sides are powers of two (name
-	// invented)
-	bool					Unknown7D62A0( NiDDImage *image );
+	// size is not known yet, and both sides are powers of two (DamageTool.exe's name)
+	bool					TextureApply( NiDDImage *image );
+public:
 	// whether a side is a power of two: a member, as AnimOnly.exe 0x531B70
 	// (D3DTextureManager.cpp) calls it (name invented)
 	bool					IsPowerOfTwo( unsigned int value );
 
+protected:
 	// copies a surface into a texture, level by level; cdecl, the device
-	// is not used (name invented)
-	static void				Unknown7D5310( IDirect3DDevice7 *device, IDirectDrawSurface7 *source, IDirectDrawSurface7 *texture );
+	// is not used (DamageTool.exe's name)
+	static void				UploadTexture( IDirect3DDevice7 *device, IDirectDrawSurface7 *source, IDirectDrawSurface7 *texture );
 
 	// makes the texture of an image and its entry in the current table
-	// (name invented)
-	bool					Unknown7D5440( NiDDImage *image, unsigned int key, IDirectDrawSurface7 *surface, DDSURFACEDESC2 &desc,
+	// (DamageTool.exe's name)
+	bool					AllocateNewTextureSurface( NiDDImage *image, unsigned int key, IDirectDrawSurface7 *surface, DDSURFACEDESC2 &desc,
 										   _DPSetupTexture *&entry );
 
 	// gives an image an entry and copies the image into the entry's
-	// texture (name invented)
-	bool					Unknown7D56A0( NiDDImage *image, IDirectDrawSurface7 *surface, _DPSetupTexture *entry );
+	// texture (DamageTool.exe's name)
+	bool					CooptGivenTextureSurface( NiDDImage *image, IDirectDrawSurface7 *surface, _DPSetupTexture *entry );
 
 	// the least recently used entry of the current table in a range of
-	// bucket groups (name invented)
-	_DPSetupTexture *		Unknown7D57F0( int &low, int &high, bool any );
+	// bucket groups (DamageTool.exe's name)
+	_DPSetupTexture *		FindTextureToEvict( int &low, int &high, bool any );
 
 	// frees the least recently used textures until the texture of an
-	// image can be made (name invented)
-	bool					Unknown7D5910( NiDDImage *image, unsigned int key, IDirectDrawSurface7 *surface, DDSURFACEDESC2 &desc,
+	// image can be made (DamageTool.exe's name)
+	bool					ReplaceExistingTextureSurfaces( NiDDImage *image, unsigned int key, IDirectDrawSurface7 *surface, DDSURFACEDESC2 &desc,
 										   _DPSetupTexture *&entry, bool any );
 
-	// fills an entry's texture again from its image (name invented)
-	bool					Unknown7D6800( _DPSetupTexture *entry, NiDDImage *image );
+	// fills an entry's texture again from its image (DamageTool.exe's name)
+	bool					UpdateTexture( _DPSetupTexture *entry, NiDDImage *image );
 
-	// makes the texture of an image (name invented)
-	bool					Unknown7D6550( NiDDImage *image );
+	// makes the texture of an image (DamageTool.exe's name)
+	bool					LoadTexture( NiDDImage *image );
 
-	// returns an entry to the free list (name invented)
-	void					Unknown7D73A0( _DPSetupTexture *entry );
+	// returns an entry to the free list (DamageTool.exe's name)
+	void					TextureFreeTexture( _DPSetupTexture *entry );
 
 	// takes an entry from the free list, allocating a block when it is
-	// empty, for an image in a table (name invented)
-	_DPSetupTexture *		Unknown7D7240( NiDDImage *image, unsigned int key, unsigned int table );
+	// empty, for an image in a table (DamageTool.exe's name)
+	_DPSetupTexture *		TextureAllocTexture( NiDDImage *image, unsigned int key, unsigned int table );
+public:
 
 	// links an entry at the end of its bucket (name invented)
 	void					LinkEntry( _DPSetupTexture *entry );
@@ -118,56 +125,51 @@ public:
 	// used place (name invented)
 	void					MoveEntryToEnd( _DPSetupTexture *entry );
 
-	// unlinks an entry from its table (name invented)
-	void					Unknown7D73D0( _DPSetupTexture *entry );
+protected:
+	// unlinks an entry from its table (DamageTool.exe's name)
+	void					TextureRemoveFromActive( _DPSetupTexture *entry );
 
 	// releases an entry's texture and returns the entry to the free list
-	// (name invented)
-	void					Unknown7D6650( _DPSetupTexture *entry );
+	// (DamageTool.exe's name)
+	void					UnloadTexture( _DPSetupTexture *entry );
 
-							NiD3DTextureManager();
+							D3DLRUTextureManager();
+public:
 
 	// the manager of a DirectDraw object, shared when the renderer asks for
-	// multitexturing (name invented)
-	static NiD3DTextureManager *	Create( bool multitexture, bool trueColor, IDirectDraw7 *directDraw,
+	// multitexturing (DamageTool.exe's name)
+	static D3DLRUTextureManager *	Create( bool multitexture, bool trueColor, IDirectDraw7 *directDraw,
 											IDirect3DDevice7 *device, const D3DDEVICEDESC7 *deviceDesc, bool hardware );
 
+protected:
 	// finds the device's format of each kind, keeping and registering it;
-	// false when the device has none or a query fails (name invented, after
+	// false when the device has none or a query fails (DamageTool.exe's name, after
 	// its error message)
-	bool					QueryTextureFormats( IDirect3DDevice7 *device );
+	bool					TextureFormatInit( IDirect3DDevice7 *device );
+public:
 
 
-	// the EnumTextureFormats callbacks for each kind of format: each stops
-	// at the first format of its kind, giving a copy of it to the
-	// NiD3DTextureFormatSearch (names invented)
-	static HRESULT CALLBACK	EnumTextureFormat555( LPDDPIXELFORMAT pixelFormat, LPVOID context );
-	static HRESULT CALLBACK	EnumTextureFormat565( LPDDPIXELFORMAT pixelFormat, LPVOID context );
-	static HRESULT CALLBACK	EnumTextureFormat888( LPDDPIXELFORMAT pixelFormat, LPVOID context );
-	static HRESULT CALLBACK	EnumTextureFormat1555( LPDDPIXELFORMAT pixelFormat, LPVOID context );
-	static HRESULT CALLBACK	EnumTextureFormat4444( LPDDPIXELFORMAT pixelFormat, LPVOID context );
-	static HRESULT CALLBACK	EnumTextureFormat8888( LPDDPIXELFORMAT pixelFormat, LPVOID context );
-	static HRESULT CALLBACK	EnumTextureFormatPalette8( LPDDPIXELFORMAT pixelFormat, LPVOID context );
-
-	// makes a manager; cdecl (name invented, after its "Attempting to create
+	// makes a manager; cdecl (DamageTool.exe's name, after its "Attempting to create
 	// texture manager" message)
-	static NiD3DTextureManager *	CreateManager( bool multitexture, bool trueColor, IDirectDraw7 *directDraw,
+	static D3DLRUTextureManager *	Create( bool multitexture, bool trueColor, IDirectDraw7 *directDraw,
 												   IDirect3DDevice7 *device, const D3DDEVICEDESC7 *deviceDesc );
 
 	// the managers of each DirectDraw object, by Create's last argument;
-	// NiTextureManager's destructor (0x7D46A0) removes a manager from both
+	// D3DTextureManager's destructor (0x7D46A0) removes a manager from both
 	// (names invented)
-	static NiTMap<IDirectDraw7 *, NiD3DTextureManager *>	hardwareManagers;
-	static NiTMap<IDirectDraw7 *, NiD3DTextureManager *>	softwareManagers;
+	static NiTMap<IDirectDraw7 *, D3DLRUTextureManager *>	hardwareManagers;
+	static NiTMap<IDirectDraw7 *, D3DLRUTextureManager *>	softwareManagers;
 
 	_DPSetupTexture **	tables[2];		// 256 buckets each, by bits 11-18 of the key: the first entry of each
-	_DPSetupTexture *		unknownC0[2];	// the entries flagged 2 (unknown08), outside the buckets
-	_DPSetupTexture **	unknownC8[2];	// the last entry of each bucket of tables
-	unsigned int *			unknownD0[2];	// 16 counters each: the entries of 16 buckets
-	int						unknownD8[2];	// texture bytes of each table (unknown20 of its entries)
-	bool					unknownE0;
-	bool					unknownE1;		// the second table is in use
-	unsigned int			currentTable;	// index of tables, unknownC0-unknownD8 and ids
+	// lockedEntries-noEviction: names invented from their uses; staged is
+	// AnimOnly.exe's (0x530926, D3DTextureManager.cpp: assert( !m_iCurrentStage || m_bStaged ))
+	_DPSetupTexture *		lockedEntries[2];	// the entries flagged TEXT_LOCKED, outside the buckets
+	_DPSetupTexture **	tableTails[2];	// the last entry of each bucket of tables
+	unsigned int *			groupCounts[2];	// 16 counters each: the entries of 16 buckets
+	int						textureBytes[2];	// texture bytes of each table (byteCount of its entries)
+	bool					noEviction;		// set by a PrecacheTexture without forceLoad: no texture is freed to make room
+	bool					staged;		// the second table is in use
+	int						currentStage;	// the texture stage: index of tables, lockedEntries-textureBytes and ids (AnimOnly.exe 0x531D29, D3DTextureManager.cpp: assert( iStage == m_iCurrentStage ))
 	_DPSetupTexture *		freeEntries;
 	NiTList<_DPSetupTexture *> *	entryBlocks;	// the blocks of 0x20 entries
 	unsigned int			ids[2];			// from nextId; an image keeps the id of its entry's table
@@ -177,13 +179,13 @@ public:
 
 /*
 ================
-NiD3DTextureManager::Unknown7D73A0
+D3DLRUTextureManager::TextureFreeTexture
 ================
 */
 // FUNCTION: STBC 0x7D73A0
-inline void NiD3DTextureManager::Unknown7D73A0( _DPSetupTexture *entry ) {
+inline void D3DLRUTextureManager::TextureFreeTexture( _DPSetupTexture *entry ) {
 	if ( entry ) {
-		entry->unknown14 = 0;
+		entry->revisionID = 0;
 		entry->next = freeEntries;
 		entry->prev = NULL;
 		freeEntries = entry;
@@ -193,18 +195,18 @@ inline void NiD3DTextureManager::Unknown7D73A0( _DPSetupTexture *entry ) {
 
 /*
 ================
-NiD3DTextureManager::Unknown7D73D0
+D3DLRUTextureManager::TextureRemoveFromActive
 
 Unlinks an entry from its bucket, or from the list of flagged entries.
 ================
 */
 // FUNCTION: STBC 0x7D73D0
-inline void NiD3DTextureManager::Unknown7D73D0( _DPSetupTexture *entry ) {
+inline void D3DLRUTextureManager::TextureRemoveFromActive( _DPSetupTexture *entry ) {
 	if ( entry ) {
 		unsigned int table = entry->table;
-		if ( entry->unknown08 & 2 ) {
-			if ( entry == unknownC0[table] ) {
-				unknownC0[table] = entry->next;
+		if ( entry->flags & _DPSetupTexture::TEXT_LOCKED ) {
+			if ( entry == lockedEntries[table] ) {
+				lockedEntries[table] = entry->next;
 				if ( entry->next ) {
 					entry->next->prev = NULL;
 				}
@@ -215,15 +217,15 @@ inline void NiD3DTextureManager::Unknown7D73D0( _DPSetupTexture *entry ) {
 				}
 			}
 		} else {
-			unknown8C--;
+			loadedTextures--;
 			unsigned int bucket = ( entry->key >> 11 ) & 0xFF;
-			if ( entry == unknownC8[table][bucket] ) {
+			if ( entry == tableTails[table][bucket] ) {
 				if ( entry == tables[table][bucket] ) {
-					unknownC8[table][bucket] = NULL;
+					tableTails[table][bucket] = NULL;
 					tables[table][bucket] = NULL;
 				} else {
-					unknownC8[table][bucket] = entry->prev;
-					unknownC8[table][bucket]->next = NULL;
+					tableTails[table][bucket] = entry->prev;
+					tableTails[table][bucket]->next = NULL;
 				}
 			} else if ( entry == tables[table][bucket] ) {
 				tables[table][bucket] = entry->next;
@@ -234,67 +236,67 @@ inline void NiD3DTextureManager::Unknown7D73D0( _DPSetupTexture *entry ) {
 				entry->next->prev = entry->prev;
 				entry->prev->next = entry->next;
 			}
-			unknownD0[table][bucket >> 4]--;
+			groupCounts[table][bucket >> 4]--;
 		}
 	}
 }
 
 /*
 ================
-NiD3DTextureManager::Unknown7D6650
+D3DLRUTextureManager::UnloadTexture
 
 Retail keeps an out-of-line copy at 0x7D6650 for the callers that do
 not inline it.
 ================
 */
 // FUNCTION: STBC 0x7D6650
-inline void NiD3DTextureManager::Unknown7D6650( _DPSetupTexture *entry ) {
+inline void D3DLRUTextureManager::UnloadTexture( _DPSetupTexture *entry ) {
 	if ( entry ) {
-		currentTable = entry->table;
-		entry->image->SetEntry( ids[entry->table], NULL );
-		unknownD8[currentTable] -= entry->unknown20;
-		entry->surface->Release();
-		entry->surface = NULL;
-		Unknown7D73D0( entry );
-		Unknown7D73A0( entry );
-		unknown9C++;
+		currentStage = entry->table;
+		entry->image->SetRendererData( ids[entry->table], NULL );
+		textureBytes[currentStage] -= entry->byteCount;
+		entry->destSurf->Release();
+		entry->destSurf = NULL;
+		TextureRemoveFromActive( entry );
+		TextureFreeTexture( entry );
+		evictedTextures++;
 	}
 }
 
 /*
 ================
-NiD3DTextureManager::LinkEntry
+D3DLRUTextureManager::LinkEntry
 
-The counterpart of Unknown7D73D0 for an entry outside the flagged list.
+The counterpart of TextureRemoveFromActive for an entry outside the flagged list.
 ================
 */
-inline void NiD3DTextureManager::LinkEntry( _DPSetupTexture *entry ) {
+inline void D3DLRUTextureManager::LinkEntry( _DPSetupTexture *entry ) {
 	if ( entry ) {
 		unsigned int table = entry->table;
-		unknown8C++;
+		loadedTextures++;
 		unsigned int bucket = ( entry->key >> 11 ) & 0xFF;
 		if ( tables[table][bucket] ) {
 			entry->next = NULL;
-			entry->prev = unknownC8[table][bucket];
-			unknownC8[table][bucket]->next = entry;
-			unknownC8[table][bucket] = entry;
+			entry->prev = tableTails[table][bucket];
+			tableTails[table][bucket]->next = entry;
+			tableTails[table][bucket] = entry;
 		} else {
-			unknownC8[table][bucket] = entry;
+			tableTails[table][bucket] = entry;
 			tables[table][bucket] = entry;
 			entry->prev = NULL;
 			entry->next = NULL;
 		}
-		unknownD0[table][bucket >> 4]++;
+		groupCounts[table][bucket >> 4]++;
 	}
 }
 
 /*
 ================
-NiD3DTextureManager::MoveEntryToEnd
+D3DLRUTextureManager::MoveEntryToEnd
 ================
 */
-inline void NiD3DTextureManager::MoveEntryToEnd( _DPSetupTexture *entry ) {
-	if ( entry && !( entry->unknown08 & 2 ) && entry->next ) {
+inline void D3DLRUTextureManager::MoveEntryToEnd( _DPSetupTexture *entry ) {
+	if ( entry && !( entry->flags & _DPSetupTexture::TEXT_LOCKED ) && entry->next ) {
 		unsigned int table = entry->table;
 		unsigned int bucket = ( entry->key >> 11 ) & 0xFF;
 		if ( entry == tables[table][bucket] ) {
@@ -307,9 +309,9 @@ inline void NiD3DTextureManager::MoveEntryToEnd( _DPSetupTexture *entry ) {
 			entry->prev->next = entry->next;
 		}
 		entry->next = NULL;
-		entry->prev = unknownC8[table][bucket];
-		unknownC8[table][bucket]->next = entry;
-		unknownC8[table][bucket] = entry;
+		entry->prev = tableTails[table][bucket];
+		tableTails[table][bucket]->next = entry;
+		tableTails[table][bucket] = entry;
 	}
 }
 

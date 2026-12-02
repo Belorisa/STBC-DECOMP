@@ -28,7 +28,7 @@ class TGObject;
 class TGStream;
 
 // GetObjType's value for an STTargetMenuSubPane.
-#define STTARGETMENUSUBPANE_TYPE	0x80EB
+#define CT_ST_TARGET_MENU_SUB_PANE	0x80EB
 
 // FUNCTION: STBC 0x00539bc0 ??_GSTTargetMenuSubPane@@UAEPAXI@Z
 class STTargetMenuSubPane : public STSubPane {
@@ -43,10 +43,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x00539b10 ?GetObjType@STTargetMenuSubPane@@UAEHXZ
-	virtual int		GetObjType( void ) { return STTARGETMENUSUBPANE_TYPE; }
+	virtual int		GetObjType( void ) { return CT_ST_TARGET_MENU_SUB_PANE; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x00539b80 ?GetClassName@STTargetMenuSubPane@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "STTargetMenuSubPane"; }
 	// FUNCTION: STBC 0x00539b90 ?GetSwigTypeName@STTargetMenuSubPane@@UAEPADXZ
@@ -77,7 +77,7 @@ STTargetMenuSubPane::IsTypeOf
 */
 // FUNCTION: STBC 0x00539b20 ?IsTypeOf@STTargetMenuSubPane@@UAE_NH@Z
 inline bool STTargetMenuSubPane::IsTypeOf( int type ) {
-	if ( type == STTARGETMENUSUBPANE_TYPE ) {
+	if ( type == CT_ST_TARGET_MENU_SUB_PANE ) {
 		return true;
 	}
 	return STSubPane::IsTypeOf( type );

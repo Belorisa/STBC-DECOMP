@@ -37,11 +37,15 @@
 #include "UtopiaApp.h"
 #include "WeaponSystem.h"
 
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x00573b80 _$E519
+// FUNCTION: STBC 0x00573ba0 _$E518
+
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005709d0 _$E62
-// FUNCTION: STBC 0x005709e0 _$E61
-// FUNCTION: STBC 0x005709f0 _$E281
-// FUNCTION: STBC 0x00570a00 _$E280
+// FUNCTION: STBC 0x005709d0 _$E69
+// FUNCTION: STBC 0x005709e0 _$E68
+// FUNCTION: STBC 0x005709f0 _$E184
+// FUNCTION: STBC 0x00570a00 _$E183
 // FUNCTION: STBC 0x00570a10 _$E73
 // FUNCTION: STBC 0x00570a20 _$E72
 // FUNCTION: STBC 0x00570a30 _$E77
@@ -50,18 +54,18 @@
 // FUNCTION: STBC 0x00570a60 _$E80
 // FUNCTION: STBC 0x00570a70 _$E85
 // FUNCTION: STBC 0x00570a80 _$E84
-// FUNCTION: STBC 0x00570a90 _$E204
-// FUNCTION: STBC 0x00570aa0 _$E203
-// FUNCTION: STBC 0x00570ab0 _$E146
-// FUNCTION: STBC 0x00570ac0 _$E145
-// FUNCTION: STBC 0x00570c10 _$E159
-// FUNCTION: STBC 0x00570c20 _$E158
-// FUNCTION: STBC 0x00570fc0 _$E209
-// FUNCTION: STBC 0x00570fd0 _$E208
+// FUNCTION: STBC 0x00570a90 _$E102
+// FUNCTION: STBC 0x00570aa0 _$E101
+// FUNCTION: STBC 0x00570ab0 _$E191
+// FUNCTION: STBC 0x00570ac0 _$E190
+// FUNCTION: STBC 0x00570c10 _$E204
+// FUNCTION: STBC 0x00570c20 _$E203
+// FUNCTION: STBC 0x00570fc0 _$E107
+// FUNCTION: STBC 0x00570fd0 _$E106
 // FUNCTION: STBC 0x005719e0 _$E286
 // FUNCTION: STBC 0x005719f0 _$E285
-// FUNCTION: STBC 0x00571e40 _$E213
-// FUNCTION: STBC 0x00571e50 _$E212
+// FUNCTION: STBC 0x00571e40 _$E111
+// FUNCTION: STBC 0x00571e50 _$E110
 // FUNCTION: STBC 0x00572420 _$E290
 // FUNCTION: STBC 0x00572430 _$E289
 // FUNCTION: STBC 0x00572930 _$E297
@@ -70,20 +74,20 @@
 // FUNCTION: STBC 0x005731f0 _$E343
 // FUNCTION: STBC 0x005732d0 _$E348
 // FUNCTION: STBC 0x005732e0 _$E347
-// FUNCTION: STBC 0x005733d0 _$E104
-// FUNCTION: STBC 0x005733e0 _$E103
-// FUNCTION: STBC 0x005734c0 _$E221
-// FUNCTION: STBC 0x005734d0 _$E220
-// FUNCTION: STBC 0x005734e0 _$E228
-// FUNCTION: STBC 0x005734f0 _$E227
-// FUNCTION: STBC 0x00573500 _$E232
-// FUNCTION: STBC 0x00573510 _$E231
-// FUNCTION: STBC 0x00573520 _$E236
-// FUNCTION: STBC 0x00573530 _$E235
-// FUNCTION: STBC 0x00573540 _$E240
-// FUNCTION: STBC 0x00573550 _$E239
-// FUNCTION: STBC 0x00573560 _$E246
-// FUNCTION: STBC 0x00573570 _$E245
+// FUNCTION: STBC 0x005733d0 _$E209
+// FUNCTION: STBC 0x005733e0 _$E208
+// FUNCTION: STBC 0x005734c0 _$E124
+// FUNCTION: STBC 0x005734d0 _$E123
+// FUNCTION: STBC 0x005734e0 _$E128
+// FUNCTION: STBC 0x005734f0 _$E127
+// FUNCTION: STBC 0x00573500 _$E132
+// FUNCTION: STBC 0x00573510 _$E131
+// FUNCTION: STBC 0x00573520 _$E139
+// FUNCTION: STBC 0x00573530 _$E138
+// FUNCTION: STBC 0x00573540 _$E143
+// FUNCTION: STBC 0x00573550 _$E142
+// FUNCTION: STBC 0x00573560 _$E149
+// FUNCTION: STBC 0x00573570 _$E148
 // FUNCTION: STBC 0x00573580 _$E352
 // FUNCTION: STBC 0x00573590 _$E351
 // FUNCTION: STBC 0x005735a0 _$E356
@@ -96,20 +100,20 @@
 // FUNCTION: STBC 0x00573610 _$E367
 // FUNCTION: STBC 0x00573620 _$E372
 // FUNCTION: STBC 0x00573630 _$E371
-// FUNCTION: STBC 0x00573640 _$E250
-// FUNCTION: STBC 0x00573650 _$E249
+// FUNCTION: STBC 0x00573640 _$E153
+// FUNCTION: STBC 0x00573650 _$E152
 // FUNCTION: STBC 0x00573660 _$E376
 // FUNCTION: STBC 0x00573670 _$E375
 // FUNCTION: STBC 0x00573680 _$E380
 // FUNCTION: STBC 0x00573690 _$E379
 // FUNCTION: STBC 0x005736a0 _$E384
 // FUNCTION: STBC 0x005736b0 _$E383
-// FUNCTION: STBC 0x005736c0 _$E109
-// FUNCTION: STBC 0x005736d0 _$E108
+// FUNCTION: STBC 0x005736c0 _$E214
+// FUNCTION: STBC 0x005736d0 _$E213
 // FUNCTION: STBC 0x005736e0 _$E388
 // FUNCTION: STBC 0x005736f0 _$E387
-// FUNCTION: STBC 0x00573700 _$E114
-// FUNCTION: STBC 0x00573710 _$E113
+// FUNCTION: STBC 0x00573700 _$E219
+// FUNCTION: STBC 0x00573710 _$E218
 // FUNCTION: STBC 0x00573720 _$E392
 // FUNCTION: STBC 0x00573730 _$E391
 // FUNCTION: STBC 0x00573740 _$E396
@@ -118,42 +122,42 @@
 // FUNCTION: STBC 0x00573770 _$E399
 // FUNCTION: STBC 0x00573780 _$E404
 // FUNCTION: STBC 0x00573790 _$E403
-// FUNCTION: STBC 0x005737a0 _$E123
-// FUNCTION: STBC 0x005737b0 _$E122
+// FUNCTION: STBC 0x005737a0 _$E224
+// FUNCTION: STBC 0x005737b0 _$E223
 // FUNCTION: STBC 0x005737c0 _$E408
 // FUNCTION: STBC 0x005737d0 _$E407
 // FUNCTION: STBC 0x005737e0 _$E412
 // FUNCTION: STBC 0x005737f0 _$E411
 // FUNCTION: STBC 0x00573800 _$E416
 // FUNCTION: STBC 0x00573810 _$E415
-// FUNCTION: STBC 0x00573820 _$E129
-// FUNCTION: STBC 0x00573830 _$E128
-// FUNCTION: STBC 0x00573840 _$E134
-// FUNCTION: STBC 0x00573850 _$E133
-// FUNCTION: STBC 0x00573860 _$E164
-// FUNCTION: STBC 0x00573870 _$E163
+// FUNCTION: STBC 0x00573820 _$E230
+// FUNCTION: STBC 0x00573830 _$E229
+// FUNCTION: STBC 0x00573840 _$E235
+// FUNCTION: STBC 0x00573850 _$E234
+// FUNCTION: STBC 0x00573860 _$E245
+// FUNCTION: STBC 0x00573870 _$E244
 // FUNCTION: STBC 0x00573880 _$E420
 // FUNCTION: STBC 0x00573890 _$E419
-// FUNCTION: STBC 0x005738a0 _$E169
-// FUNCTION: STBC 0x005738b0 _$E168
+// FUNCTION: STBC 0x005738a0 _$E250
+// FUNCTION: STBC 0x005738b0 _$E249
 // FUNCTION: STBC 0x005738c0 _$E424
 // FUNCTION: STBC 0x005738d0 _$E423
 // FUNCTION: STBC 0x005738e0 _$E428
 // FUNCTION: STBC 0x005738f0 _$E427
-// FUNCTION: STBC 0x00573900 _$E174
-// FUNCTION: STBC 0x00573910 _$E173
+// FUNCTION: STBC 0x00573900 _$E255
+// FUNCTION: STBC 0x00573910 _$E254
 // FUNCTION: STBC 0x00573920 _$E432
 // FUNCTION: STBC 0x00573930 _$E431
-// FUNCTION: STBC 0x00573940 _$E139
-// FUNCTION: STBC 0x00573950 _$E138
+// FUNCTION: STBC 0x00573940 _$E240
+// FUNCTION: STBC 0x00573950 _$E239
 // FUNCTION: STBC 0x00573960 _$E436
 // FUNCTION: STBC 0x00573970 _$E435
 // FUNCTION: STBC 0x00573980 _$E440
 // FUNCTION: STBC 0x00573990 _$E439
-// FUNCTION: STBC 0x005739a0 _$E179
-// FUNCTION: STBC 0x005739b0 _$E178
-// FUNCTION: STBC 0x005739c0 _$E184
-// FUNCTION: STBC 0x005739d0 _$E183
+// FUNCTION: STBC 0x005739a0 _$E260
+// FUNCTION: STBC 0x005739b0 _$E259
+// FUNCTION: STBC 0x005739c0 _$E265
+// FUNCTION: STBC 0x005739d0 _$E264
 // FUNCTION: STBC 0x005739e0 _$E444
 // FUNCTION: STBC 0x005739f0 _$E443
 // FUNCTION: STBC 0x00573a00 _$E448
@@ -170,14 +174,14 @@
 // FUNCTION: STBC 0x00573ab0 _$E467
 // FUNCTION: STBC 0x00573ac0 _$E472
 // FUNCTION: STBC 0x00573ad0 _$E471
-// FUNCTION: STBC 0x00573ae0 _$E189
-// FUNCTION: STBC 0x00573af0 _$E188
+// FUNCTION: STBC 0x00573ae0 _$E270
+// FUNCTION: STBC 0x00573af0 _$E269
 // FUNCTION: STBC 0x00573b00 _$E476
 // FUNCTION: STBC 0x00573b10 _$E475
-// FUNCTION: STBC 0x00573b20 _$E194
-// FUNCTION: STBC 0x00573b30 _$E193
-// FUNCTION: STBC 0x00573b40 _$E199
-// FUNCTION: STBC 0x00573b50 _$E198
+// FUNCTION: STBC 0x00573b20 _$E275
+// FUNCTION: STBC 0x00573b30 _$E274
+// FUNCTION: STBC 0x00573b40 _$E280
+// FUNCTION: STBC 0x00573b50 _$E279
 // FUNCTION: STBC 0x00573bb0 _$E480
 // FUNCTION: STBC 0x00573bc0 _$E479
 // FUNCTION: STBC 0x00573bd0 _$E485
@@ -216,7 +220,7 @@ The object as a PhaserBank; NULL when it is none.
 */
 // FUNCTION: STBC 0x00570b20
 PhaserBank *PhaserBank::Cast( TGObject *object ) {
-	if ( object != NULL && object->IsTypeOf( PHASERBANK_TYPE ) ) {
+	if ( object != NULL && object->IsTypeOf( CT_PHASER_BANK ) ) {
 		return (PhaserBank *)object;
 	}
 	return NULL;
@@ -407,7 +411,7 @@ PhaserBank::GetObjType
 */
 // FUNCTION: STBC 0x00570dd0
 int PhaserBank::GetObjType( void ) {
-	return PHASERBANK_TYPE;
+	return CT_PHASER_BANK;
 }
 
 // The handler table's dynamic initialiser and exit-time destructor.
@@ -560,7 +564,8 @@ bool PhaserBank::Fire( float time, bool playSound ) {
 	// all match), not which one. This one follows the codebase's own
 	// '<Type> *system = (<Type> *)parentSubsystem;' idiom
 	// (TractorBeamProjector::UpdateTarget); the demo build's copy is identical
-	// and the sibling weapons' Fire are neutral to it (user's ruling, 2026-11-18).
+	// and the sibling weapons' Fire are neutral to it.
+	// MATCH-PENDING: R17, the named system local: the bytes fix only the function's count of locals, and another file's idiom chose which one; no evidence shows this local (user's ruling, 2026-12-01)
 	WeaponSystem *system = (WeaponSystem *)parentSubsystem;
 	if ( !system->GetTargetPosition( &target, &targetPosition, &targetObject ) ) {
 		StopFiring();
@@ -694,6 +699,7 @@ bool PhaserBank::FindFiringPosition( const NiPoint3 *target, NiPoint3 *position,
 	float otherAngle;
 	// the bank's width angle to the target in its own plane, and the
 	// angle of the far side
+	// MATCH-PENDING: R17, the angle computation in a block of its own: its up, forward and flat give their slots to the planet tests' temporaries, which retail's 0x50 frame needs (0x5C without); no other evidence shows the block
 	{
 		NiPoint3 up = GetOrientationUp();
 		NiPoint3 forward = GetOrientationForward();
@@ -841,7 +847,7 @@ bool PhaserBank::CanFire( void ) {
 		return false;
 	}
 
-	if ( parentSubsystem->GetConditionPercentage() * conditionPercentage < GetDisabledPercentage() ) {
+	if ( GetOverallConditionPercentage() < GetDisabledPercentage() ) {
 		return false;
 	}
 	return true;
@@ -962,12 +968,12 @@ void PhaserBank::ApplyDamage( void ) {
 		DamageableObject *object = DamageableObject::GetObjectByID( NULL, payload.targetID );
 		float damage = CalculateDamage( payload.timeOnTarget, payload.length );
 		NiPoint3 end = payload.start + payload.direction * payload.length;
-		object->VirtualSlot81( &payload.start, &end, &payload.hitPoint, &payload.hitNormal, &damage, &payload, this, parentShip );
+		object->HandleWeaponHit( &payload.start, &end, &payload.hitPoint, &payload.hitNormal, &damage, &payload, this, parentShip );
 		if ( damage > 0.0f ) {
 			end += payload.direction * 10.0f;
-			if ( object->VirtualSlot80( &payload.start, &end, &payload.hitPoint, &payload.hitNormal, true ) ) {
+			if ( object->TestLineHit( &payload.start, &end, &payload.hitPoint, &payload.hitNormal, true ) ) {
 				// BUG: the hit point is passed as the hit normal too
-				object->VirtualSlot81( &payload.start, &end, &payload.hitPoint, &payload.hitPoint, &damage, &payload, this, parentShip );
+				object->HandleWeaponHit( &payload.start, &end, &payload.hitPoint, &payload.hitPoint, &damage, &payload, this, parentShip );
 			}
 		}
 		payload.timeOnTarget = 0.0f;
@@ -1005,11 +1011,11 @@ void PhaserBank::RetargetBeam( float time ) {
 	NiPoint3 nearestNormal;
 	ObjectClass *object;
 	while ( ( object = proximity->GetNextObject( iterator ) ) != NULL ) {
-		if ( object->IsTypeOf( DAMAGEABLEOBJECT_TYPE ) && object != parentShip ) {
+		if ( object->IsTypeOf( CT_DAMAGEABLE_OBJECT ) && object != parentShip ) {
 			DamageableObject *damageable = (DamageableObject *)object;
 			NiPoint3 hitPoint;
 			NiPoint3 hitNormal;
-			if ( damageable->VirtualSlot80( &payload.start, &end, &hitPoint, &hitNormal, false ) ) {
+			if ( damageable->TestLineHit( &payload.start, &end, &hitPoint, &hitNormal, false ) ) {
 				float distance = ( hitPoint - payload.start ).SqrLength();
 				if ( distance < nearest ) {
 					nearestPoint = hitPoint;
@@ -1119,7 +1125,7 @@ the distance it reaches, up by its power level, and by the time.
 ================
 */
 // FUNCTION: STBC 0x00572a50
-// PARKED: x87 operand order: retail loads the bank's own condition percentage before the parent pointer; both operand orders and the accessor spelling load the parent's first
+// PARKED: x87 operand order: retail loads the bank's own condition percentage before the parent pointer; both operand orders and Weapon's GetOverallConditionPercentage load the parent's first
 float PhaserBank::CalculateDamage( float time, float distance ) {
 	float levelFactor;
 	switch ( ( (PhaserSystem *)parentSubsystem )->GetPowerLevel() ) {
@@ -1141,7 +1147,7 @@ float PhaserBank::CalculateDamage( float time, float distance ) {
 	if ( reach > 1.0 ) {
 		reach = 1.0f;
 	}
-	float condition = conditionPercentage * parentSubsystem->GetConditionPercentage();
+	float condition = GetOverallConditionPercentage();
 	return GetMaxDamage() * condition * reach * levelFactor * time;
 }
 
@@ -1251,25 +1257,24 @@ from the subsystem's position.
 ================
 */
 // FUNCTION: STBC 0x00572f00
-// DRAFT: retail keeps TGPoint3 temporaries (EH frame), scales each direction z, y, x and adds the subsystem position through ShipSubsystem::GetPosition out of line; this spelling scales x, y, z with no EH state
+// PARKED: schedule: the last copy into position: retail loads y into eax before storing z, ours after
 void PhaserBank::Unknown572F00( void ) {
 	float middle = ( GetArcWidthAngleMax() - GetArcWidthAngleMin() ) * 0.5f + GetArcWidthAngleMin();
-	NiPoint3 offset = ( GetWidth() * sinf( middle ) ) * GetOrientationRight();
-	offset += ( GetLength() * cosf( middle ) ) * GetOrientationForward();
+	NiPoint3 offset = ( cosf( middle ) * GetLength() ) * GetOrientationForward() + ( sinf( middle ) * GetWidth() ) * GetOrientationRight();
 	position = ShipSubsystem::GetPosition() + offset;
 }
 
 /*
 ================
-PhaserBank::WriteToStream
+PhaserBank::Serialize
 ================
 */
 // FUNCTION: STBC 0x00573040
-bool PhaserBank::WriteToStream( TGStream *stream ) {
-	if ( !EnergyWeapon::WriteToStream( stream ) ) {
+bool PhaserBank::Serialize( TGStream *stream ) {
+	if ( !EnergyWeapon::Serialize( stream ) ) {
 		return false;
 	}
-	if ( !payload.WriteToStream( stream ) ) {
+	if ( !payload.Serialize( stream ) ) {
 		return false;
 	}
 
@@ -1281,15 +1286,15 @@ bool PhaserBank::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-PhaserBank::ReadFromStream
+PhaserBank::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x005730a0
-bool PhaserBank::ReadFromStream( TGStream *stream ) {
-	if ( !EnergyWeapon::ReadFromStream( stream ) ) {
+bool PhaserBank::UnSerialize( TGStream *stream ) {
+	if ( !EnergyWeapon::UnSerialize( stream ) ) {
 		return false;
 	}
-	if ( !payload.ReadFromStream( stream ) ) {
+	if ( !payload.UnSerialize( stream ) ) {
 		return false;
 	}
 
@@ -1332,12 +1337,12 @@ PhaserPayload::~PhaserPayload( void ) {
 
 /*
 ================
-PhaserPayload::WriteToStream
+PhaserPayload::Serialize
 ================
 */
 // FUNCTION: STBC 0x005732f0
-bool PhaserPayload::WriteToStream( TGStream *stream ) {
-	if ( !WeaponPayload::WriteToStream( stream ) ) {
+bool PhaserPayload::Serialize( TGStream *stream ) {
+	if ( !WeaponPayload::Serialize( stream ) ) {
 		return false;
 	}
 
@@ -1362,12 +1367,12 @@ bool PhaserPayload::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-PhaserPayload::ReadFromStream
+PhaserPayload::UnSerialize
 ================
 */
 // FUNCTION: STBC 0x005733f0
-bool PhaserPayload::ReadFromStream( TGStream *stream ) {
-	if ( !WeaponPayload::ReadFromStream( stream ) ) {
+bool PhaserPayload::UnSerialize( TGStream *stream ) {
+	if ( !WeaponPayload::UnSerialize( stream ) ) {
 		return false;
 	}
 

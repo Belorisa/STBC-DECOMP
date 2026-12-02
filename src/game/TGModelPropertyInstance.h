@@ -24,7 +24,7 @@ class TGStream;
 // FUNCTION: STBC 0x006ed400 ??_GTGModelPropertyInstance@@UAEPAXI@Z
 class TGModelPropertyInstance {
 public:
-	// The load's (TGNamedModelPropertyList::ReadFromStream) and the set's
+	// The load's (TGNamedModelPropertyList::UnSerialize) and the set's
 	// (TGModelPropertySet::AddToSet: a copy of the template at the
 	// hardpoint, the name copied).
 					TGModelPropertyInstance( void );
@@ -32,10 +32,10 @@ public:
 	virtual			~TGModelPropertyInstance( void );
 
 	// Slots 1 to 4 of the vtable 0x8961F0. The set's stream functions call them
-	// for each instance (WriteToStream 0x6ED500, ReadFromStream 0x6ED5C0,
+	// for each instance (Serialize 0x6ED500, UnSerialize 0x6ED5C0,
 	// FixUpPointers 0x6ED630, PostFixUp 0x6ED650).
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 

@@ -34,10 +34,10 @@
 // FUNCTION: STBC 0x0048d8f0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0048d900 _$E89
-// FUNCTION: STBC 0x0048d910 _$E88
-// FUNCTION: STBC 0x0048d920 _$E245
-// FUNCTION: STBC 0x0048d930 _$E244
+// FUNCTION: STBC 0x0048d900 _$E96
+// FUNCTION: STBC 0x0048d910 _$E95
+// FUNCTION: STBC 0x0048d920 _$E147
+// FUNCTION: STBC 0x0048d930 _$E146
 // FUNCTION: STBC 0x0048d940 _$E100
 // FUNCTION: STBC 0x0048d950 _$E99
 // FUNCTION: STBC 0x0048d960 _$E104
@@ -46,44 +46,44 @@
 // FUNCTION: STBC 0x0048d990 _$E107
 // FUNCTION: STBC 0x0048d9a0 _$E112
 // FUNCTION: STBC 0x0048d9b0 _$E111
-// FUNCTION: STBC 0x0048d9c0 _$E232
-// FUNCTION: STBC 0x0048d9d0 _$E231
-// FUNCTION: STBC 0x0048d9e0 _$E174
-// FUNCTION: STBC 0x0048d9f0 _$E173
-// FUNCTION: STBC 0x0048da00 _$E187
-// FUNCTION: STBC 0x0048da10 _$E186
-// FUNCTION: STBC 0x0048da20 _$E237
-// FUNCTION: STBC 0x0048da30 _$E236
+// FUNCTION: STBC 0x0048d9c0 _$E134
+// FUNCTION: STBC 0x0048d9d0 _$E133
+// FUNCTION: STBC 0x0048d9e0 _$E154
+// FUNCTION: STBC 0x0048d9f0 _$E153
+// FUNCTION: STBC 0x0048da00 _$E167
+// FUNCTION: STBC 0x0048da10 _$E166
+// FUNCTION: STBC 0x0048da20 _$E139
+// FUNCTION: STBC 0x0048da30 _$E138
 // FUNCTION: STBC 0x0048da40 _$E250
 // FUNCTION: STBC 0x0048da50 _$E249
-// FUNCTION: STBC 0x0048da60 _$E241
-// FUNCTION: STBC 0x0048da70 _$E240
+// FUNCTION: STBC 0x0048da60 _$E143
+// FUNCTION: STBC 0x0048da70 _$E142
 // FUNCTION: STBC 0x0048da80 _$E254
 // FUNCTION: STBC 0x0048da90 _$E253
 // FUNCTION: STBC 0x0048daa0 _$E261
 // FUNCTION: STBC 0x0048dab0 _$E260
-// FUNCTION: STBC 0x0048dac0 _$E294
-// FUNCTION: STBC 0x0048dad0 _$E293
-// FUNCTION: STBC 0x0048dae0 _$E298
-// FUNCTION: STBC 0x0048daf0 _$E297
-// FUNCTION: STBC 0x0048db00 _$E136
-// FUNCTION: STBC 0x0048db10 _$E135
+// FUNCTION: STBC 0x0048dac0 _$E291
+// FUNCTION: STBC 0x0048dad0 _$E290
+// FUNCTION: STBC 0x0048dae0 _$E295
+// FUNCTION: STBC 0x0048daf0 _$E294
+// FUNCTION: STBC 0x0048db00 _$E172
+// FUNCTION: STBC 0x0048db10 _$E171
 // FUNCTION: STBC 0x0048db20 _$E280
 // FUNCTION: STBC 0x0048db30 _$E279
-// FUNCTION: STBC 0x0048db40 _$E287
-// FUNCTION: STBC 0x0048db50 _$E286
-// FUNCTION: STBC 0x0048db60 _$E310
-// FUNCTION: STBC 0x0048db70 _$E309
+// FUNCTION: STBC 0x0048db40 _$E284
+// FUNCTION: STBC 0x0048db50 _$E283
+// FUNCTION: STBC 0x0048db60 _$E307
+// FUNCTION: STBC 0x0048db70 _$E306
 // FUNCTION: STBC 0x0048db80 _$E314
 // FUNCTION: STBC 0x0048db90 _$E313
 // FUNCTION: STBC 0x0048dba0 _$E354
 // FUNCTION: STBC 0x0048dbb0 _$E353
 // FUNCTION: STBC 0x0048dbc0 _$E360
 // FUNCTION: STBC 0x0048dbd0 _$E359
-// FUNCTION: STBC 0x0048dbe0 _$E302
-// FUNCTION: STBC 0x0048dbf0 _$E301
-// FUNCTION: STBC 0x0048dc00 _$E306
-// FUNCTION: STBC 0x0048dc10 _$E305
+// FUNCTION: STBC 0x0048dbe0 _$E299
+// FUNCTION: STBC 0x0048dbf0 _$E298
+// FUNCTION: STBC 0x0048dc00 _$E303
+// FUNCTION: STBC 0x0048dc10 _$E302
 // FUNCTION: STBC 0x0048dc20 _$E318
 // FUNCTION: STBC 0x0048dc30 _$E317
 // FUNCTION: STBC 0x0048dc40 _$E322
@@ -100,12 +100,12 @@
 // FUNCTION: STBC 0x0048dcf0 _$E341
 // FUNCTION: STBC 0x0048dd00 _$E346
 // FUNCTION: STBC 0x0048dd10 _$E345
-// FUNCTION: STBC 0x0048dd20 _$E141
-// FUNCTION: STBC 0x0048dd30 _$E140
+// FUNCTION: STBC 0x0048dd20 _$E177
+// FUNCTION: STBC 0x0048dd30 _$E176
 // FUNCTION: STBC 0x0048dd40 _$E350
 // FUNCTION: STBC 0x0048dd50 _$E349
-// FUNCTION: STBC 0x0048dd60 _$E146
-// FUNCTION: STBC 0x0048dd70 _$E145
+// FUNCTION: STBC 0x0048dd60 _$E182
+// FUNCTION: STBC 0x0048dd70 _$E181
 // FUNCTION: STBC 0x0048dd80 _$E364
 // FUNCTION: STBC 0x0048dd90 _$E363
 // FUNCTION: STBC 0x0048dda0 _$E368
@@ -114,42 +114,42 @@
 // FUNCTION: STBC 0x0048ddd0 _$E371
 // FUNCTION: STBC 0x0048dde0 _$E376
 // FUNCTION: STBC 0x0048ddf0 _$E375
-// FUNCTION: STBC 0x0048de00 _$E151
-// FUNCTION: STBC 0x0048de10 _$E150
+// FUNCTION: STBC 0x0048de00 _$E187
+// FUNCTION: STBC 0x0048de10 _$E186
 // FUNCTION: STBC 0x0048de20 _$E380
 // FUNCTION: STBC 0x0048de30 _$E379
 // FUNCTION: STBC 0x0048de40 _$E384
 // FUNCTION: STBC 0x0048de50 _$E383
 // FUNCTION: STBC 0x0048de60 _$E388
 // FUNCTION: STBC 0x0048de70 _$E387
-// FUNCTION: STBC 0x0048de80 _$E157
-// FUNCTION: STBC 0x0048de90 _$E156
-// FUNCTION: STBC 0x0048dea0 _$E162
-// FUNCTION: STBC 0x0048deb0 _$E161
-// FUNCTION: STBC 0x0048dec0 _$E192
-// FUNCTION: STBC 0x0048ded0 _$E191
+// FUNCTION: STBC 0x0048de80 _$E193
+// FUNCTION: STBC 0x0048de90 _$E192
+// FUNCTION: STBC 0x0048dea0 _$E198
+// FUNCTION: STBC 0x0048deb0 _$E197
+// FUNCTION: STBC 0x0048dec0 _$E208
+// FUNCTION: STBC 0x0048ded0 _$E207
 // FUNCTION: STBC 0x0048dee0 _$E392
 // FUNCTION: STBC 0x0048def0 _$E391
-// FUNCTION: STBC 0x0048df00 _$E197
-// FUNCTION: STBC 0x0048df10 _$E196
+// FUNCTION: STBC 0x0048df00 _$E213
+// FUNCTION: STBC 0x0048df10 _$E212
 // FUNCTION: STBC 0x0048df20 _$E396
 // FUNCTION: STBC 0x0048df30 _$E395
 // FUNCTION: STBC 0x0048df40 _$E400
 // FUNCTION: STBC 0x0048df50 _$E399
-// FUNCTION: STBC 0x0048df60 _$E202
-// FUNCTION: STBC 0x0048df70 _$E201
+// FUNCTION: STBC 0x0048df60 _$E218
+// FUNCTION: STBC 0x0048df70 _$E217
 // FUNCTION: STBC 0x0048df80 _$E404
 // FUNCTION: STBC 0x0048df90 _$E403
-// FUNCTION: STBC 0x0048dfa0 _$E167
-// FUNCTION: STBC 0x0048dfb0 _$E166
+// FUNCTION: STBC 0x0048dfa0 _$E203
+// FUNCTION: STBC 0x0048dfb0 _$E202
 // FUNCTION: STBC 0x0048dfc0 _$E408
 // FUNCTION: STBC 0x0048dfd0 _$E407
 // FUNCTION: STBC 0x0048dfe0 _$E412
 // FUNCTION: STBC 0x0048dff0 _$E411
-// FUNCTION: STBC 0x0048e030 _$E207
-// FUNCTION: STBC 0x0048e040 _$E206
-// FUNCTION: STBC 0x0048e050 _$E212
-// FUNCTION: STBC 0x0048e060 _$E211
+// FUNCTION: STBC 0x0048e030 _$E223
+// FUNCTION: STBC 0x0048e040 _$E222
+// FUNCTION: STBC 0x0048e050 _$E228
+// FUNCTION: STBC 0x0048e060 _$E227
 // FUNCTION: STBC 0x0048e070 _$E416
 // FUNCTION: STBC 0x0048e080 _$E415
 // FUNCTION: STBC 0x0048e090 _$E420
@@ -166,14 +166,14 @@
 // FUNCTION: STBC 0x0048e140 _$E439
 // FUNCTION: STBC 0x0048e150 _$E444
 // FUNCTION: STBC 0x0048e160 _$E443
-// FUNCTION: STBC 0x0048e170 _$E217
-// FUNCTION: STBC 0x0048e180 _$E216
+// FUNCTION: STBC 0x0048e170 _$E233
+// FUNCTION: STBC 0x0048e180 _$E232
 // FUNCTION: STBC 0x0048e190 _$E448
 // FUNCTION: STBC 0x0048e1a0 _$E447
-// FUNCTION: STBC 0x0048e1b0 _$E222
-// FUNCTION: STBC 0x0048e1c0 _$E221
-// FUNCTION: STBC 0x0048e1d0 _$E227
-// FUNCTION: STBC 0x0048e1e0 _$E226
+// FUNCTION: STBC 0x0048e1b0 _$E238
+// FUNCTION: STBC 0x0048e1c0 _$E237
+// FUNCTION: STBC 0x0048e1d0 _$E243
+// FUNCTION: STBC 0x0048e1e0 _$E242
 // FUNCTION: STBC 0x0048e1f0 _$E452
 // FUNCTION: STBC 0x0048e200 _$E451
 // FUNCTION: STBC 0x0048e210 _$E457
@@ -224,12 +224,12 @@ PlainAI::PlainAI( PhysicsObjectClass *object, char *name_ ) : ArtificialIntellig
 
 /*
 ================
-PlainAI::VirtualSlot15
+PlainAI::CreatePythonInstance
 ================
 */
 // FUNCTION: STBC 0x0048cc80
-PyObject *PlainAI::VirtualSlot15( void ) {
-	return PyEmbed::Unknown6F9920( this, "PlainAI" );
+PyObject *PlainAI::CreatePythonInstance( void ) {
+	return PyEmbed::NewShadowInstance( this, "PlainAI" );
 }
 
 /*
@@ -244,11 +244,11 @@ int PlainAI::GetAIType( void ) {
 
 /*
 ================
-PlainAI::VirtualSlot20
+PlainAI::IsAIType
 ================
 */
 // FUNCTION: STBC 0x0048cca0
-bool PlainAI::VirtualSlot20( int type ) {
+bool PlainAI::IsAIType( int type ) {
 	return type == AI_TYPE_PLAIN ? true : false;
 }
 
@@ -287,7 +287,7 @@ void PlainAI::SetScriptModule( char *module ) {
 	}
 
 	PyObject *instance = NULL;
-	PyObject *self = PyEmbed::Unknown6F9920( this, "PlainAI" );
+	PyObject *self = PyEmbed::NewShadowInstance( this, "PlainAI" );
 	int result = PyEmbed::CallFunction( scriptModule, module, "O", &instance, "(O)", self );
 	Py_DECREF( self );
 	if ( result == -1 ) {
@@ -339,7 +339,7 @@ PyObject *PlainAI_SetScriptInstance( PyObject *self, PyObject *args ) {
 	// PyArg_ParseTuple returns 0 on failure, never -1, and the AI is not
 	// checked: a bad call goes on with whatever the arguments held.
 	if ( PyArg_ParseTuple( args, "OO", &instance, &scriptInstance ) != -1 ) {
-		PyEmbed::Unknown6F98E0( instance, (void **)&ai, "PlainAI *" );
+		PyEmbed::GetTypedObjectPointer( instance, (void **)&ai, "PlainAI *" );
 		ai->SetScriptInstance( scriptInstance );
 	}
 	Py_INCREF( Py_None );
@@ -570,7 +570,7 @@ PyObject *PlainAI_GetScriptInstance( PyObject *self, PyObject *args ) {
 	PyObject *instance = NULL;
 	PyArg_ParseTuple( args, "O", &instance );
 	PlainAI *ai = NULL;
-	PyEmbed::Unknown6F98E0( instance, (void **)&ai, "PlainAI *" );
+	PyEmbed::GetTypedObjectPointer( instance, (void **)&ai, "PlainAI *" );
 	if ( ai != NULL && ai->GetScriptInstance() != NULL ) {
 		result = ai->GetScriptInstance();
 	}
@@ -580,12 +580,12 @@ PyObject *PlainAI_GetScriptInstance( PyObject *self, PyObject *args ) {
 
 /*
 ================
-PlainAI::WriteToStream
+PlainAI::Serialize
 ================
 */
 // FUNCTION: STBC 0x0048d650
-bool PlainAI::WriteToStream( TGStream *stream ) {
-	if ( !ArtificialIntelligence::WriteToStream( stream ) ) {
+bool PlainAI::Serialize( TGStream *stream ) {
+	if ( !ArtificialIntelligence::Serialize( stream ) ) {
 		return false;
 	}
 	if ( scriptInstance != NULL ) {
@@ -596,7 +596,7 @@ bool PlainAI::WriteToStream( TGStream *stream ) {
 	} else {
 		stream->WriteBool( false );
 	}
-	stream->VirtualSlot11( scriptModule );
+	stream->WriteAllocatedString( scriptModule );
 	stream->WriteLong( status );
 	stream->WriteBool( hasActivate );
 	stream->WriteBool( hasDeactivate );
@@ -624,7 +624,7 @@ PlainAI::PlainAI( TGStream *stream, bool *ok ) : ArtificialIntelligence( stream,
 				return;
 			}
 		}
-		scriptModule = stream->VirtualSlot10( -1 );
+		scriptModule = stream->ReadAllocatedString( -1 );
 		status = stream->ReadLong();
 		hasActivate = stream->ReadBool();
 		hasDeactivate = stream->ReadBool();

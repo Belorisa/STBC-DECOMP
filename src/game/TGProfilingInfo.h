@@ -27,7 +27,7 @@
 // in, in two lists of 512-item blocks (8 bytes; the name is invented).
 struct TGTimingSamples {
 	NiTList<float> *	times;			// 0x00 owned
-	// The element type is inferred: StopTiming's two NewItem copies (0x719E80
+	// The element type is inferred: StopTiming's two AllocNode copies (0x719E80
 	// for the times, 0x719F40 for the frames) are the unit's own, so neither
 	// is NiTList<long>'s (0x434810) or NiTList<int>'s (0x486880), which units
 	// linked earlier define; SaveRawData prints a frame with %ld.
@@ -50,6 +50,7 @@ public:
 	// stops it when it goes (the SWIG wrappers new_ and delete_TGProfilingInfo
 	// expand both).
 					TGProfilingInfo( char *name ) { timingID = StartTiming( name ); }
+					// FUNCTION: STBC 0x00402700 ??1TGProfilingInfo@@QAE@XZ @game/ChangeRenderedSetAction
 					~TGProfilingInfo( void ) { StopTiming( timingID ); }
 
 	static void	EnableProfiling( void );

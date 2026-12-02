@@ -23,21 +23,21 @@
 #include "NiVisKey.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiVisDataLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a vtable
-of its own (0x89887C). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x007b5e50 ??_GNiVisDataLoadRecord@@UAEPAXI@Z @netimmerse/NiVisData
-class NiVisDataLoadRecord : public NiObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x006cc860 ??_GNiVisData@@UAEPAXI@Z @netimmerse/NiVisController
 class NiVisData : public NiObject {
 public:
+	/*
+	================
+	NiVisData::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a vtable
+	of its own (0x89887C). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x007b5e50 ??_GLinkRecord@NiVisData@@UAEPAXI@Z @netimmerse/NiVisData
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x6CC850 ?GetRTTI@NiVisData@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -66,8 +66,8 @@ public:
 	void					ReplaceAnim( NiVisKey **keys_, unsigned int numKeys_ );
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

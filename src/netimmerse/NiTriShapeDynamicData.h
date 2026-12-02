@@ -12,7 +12,7 @@
 	active count slots 12, 13, 16 and 17 replaced); the constructor
 	(0x80C3E0) builds NiTriShapeData's over the active counts, then keeps
 	the active counts at 0x48 and 0x4A and sets the full vertex and
-	triangle counts; CreateObject allocates 0x4C bytes; the NiRTTI
+	triangle counts; CreateFromStream allocates 0x4C bytes; the NiRTTI
 	(0x9A25C0) is named "NiTriShapeDynamicData" with NiTriShapeData's as
 	its base; the viewer strings name the members ("m_usActiveVertices",
 	"m_usActiveTriangles"). The setters are inline: their copies (0x4FB5B0,
@@ -28,21 +28,24 @@
 #include "NiTriShapeData.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiTriShapeDynamicDataLoadRecord
-
-The record CreateObject hands the stream: NiObject's link ID under a
-vtable of its own. The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x0080C550 ??_GNiTriShapeDynamicDataLoadRecord@@UAEPAXI@Z
-class NiTriShapeDynamicDataLoadRecord : public NiObjectLoadRecord {
-};
-
 // FUNCTION: STBC 0x0080C8F0 ??_GNiTriShapeDynamicData@@UAEPAXI@Z
+// the implicit destructor; retail keeps TriShapeParticlesData's constructor's copy
+// (its unwind and the deleting destructor reach it)
+// FUNCTION: STBC 0x004FB580 ??1NiTriShapeDynamicData@@UAE@XZ @game/TriShapeParticles
 class NiTriShapeDynamicData : public NiTriShapeData {
 public:
+	/*
+	================
+	NiTriShapeDynamicData::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObject's link ID under a
+	vtable of its own. The class name is DamageTool.exe's.
+	================
+	*/
+	// FUNCTION: STBC 0x0080C550 ??_GLinkRecord@NiTriShapeDynamicData@@UAEPAXI@Z
+	class LinkRecord : public NiObject::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x80C8E0 ?GetRTTI@NiTriShapeDynamicData@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -68,8 +71,8 @@ public:
 							NiTriShapeDynamicData();
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 

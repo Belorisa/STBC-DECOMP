@@ -34,7 +34,7 @@ class TGEvent;
 class TGStream;
 
 // GetObjType's value for a MapWindow (the type its Cast checks).
-#define MAPWINDOW_TYPE		0x8116
+#define CT_MAP_MODE_WINDOW		0x8116
 
 // The event of the map's periodic update timer (App's ET_MAP_WINDOW_PERIODIC_UPDATE).
 #define ET_MAP_WINDOW_PERIODIC_UPDATE		0x8000A4
@@ -43,14 +43,14 @@ class TGStream;
 #define ET_NAV_POINT_CHANGED		0x8000C1
 
 // A ship's stalk in the map: the line from the ship's position dropped onto the player's plane up
-// to the ship, with a colour at each end (invented name; Unknown500BA0 builds them, Unknown500F50
+// to the ship, with a colour at each end (invented name; UpdateStalks builds them, CreateStalkLines
 // turns them into line segments).
 struct MapStalk {
 	NiPoint3	base;				// 0x00 the ship's position dropped onto the player's plane
 	NiPoint3	tip;				// 0x0C the ship's position
 	NiColorA	baseColor;			// 0x18
 	NiColorA	tipColor;			// 0x28
-	float		baseWidth;			// 0x38 (the line width factor; not read by Unknown500F50)
+	float		baseWidth;			// 0x38 (the line width factor; not read by CreateStalkLines)
 	float		tipWidth;			// 0x3C
 
 				MapStalk( const NiPoint3 &base_, const NiPoint3 &tip_, const NiColorA &baseColor_, const NiColorA &tipColor_, float baseWidth_, float tipWidth_ )
@@ -77,11 +77,11 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0043eb10 ?GetObjType@MapWindow@@UAEHXZ @game/UtopiaModule
-	virtual int		GetObjType( void ) { return MAPWINDOW_TYPE; }
+	virtual int		GetObjType( void ) { return CT_MAP_MODE_WINDOW; }
 	// FUNCTION: STBC 0x0043eb20 ?IsTypeOf@MapWindow@@UAE_NH@Z @game/UtopiaModule
-	virtual bool	IsTypeOf( int type ) { if ( type == MAPWINDOW_TYPE ) return true; return MainWindow::IsTypeOf( type ); }
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	IsTypeOf( int type ) { if ( type == CT_MAP_MODE_WINDOW ) return true; return MainWindow::IsTypeOf( type ); }
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	// FUNCTION: STBC 0x0043eb80 ?GetClassName@MapWindow@@UAEPADXZ @game/UtopiaModule
 	virtual char *	GetClassName( void ) { return "MapWindow"; }
 	// FUNCTION: STBC 0x0043eb90 ?GetSwigTypeName@MapWindow@@UAEPADXZ @game/UtopiaModule
@@ -106,15 +106,15 @@ public:
 	void	RemovePlayerOrientationGraphics( void );
 	// Builds the player's orientation graphics at 0x58: a node of four meshes, the horizontal and the vertical ring
 	// of the player's sensor range, their tick marks and the disc inside (0x4FF0F0; invented name).
-	void	Unknown4FF0F0( ShipClass *player );
+	void	CreateOrientationRings( ShipClass *player );
 	// Gives the graphic the vertex colour, depth, white texture and texture mode properties of the map's meshes
 	// (0x500990; invented name).
-	void	Unknown500990( NiAVObject *object );
+	void	ApplyMapProperties( NiAVObject *object );
 	// Builds the stalks of the ships the player can target within range and attaches them to the
 	// set's scene (0x500BA0; invented name: the second argument is not read).
-	void	Unknown500BA0( ShipClass *player, ObjectClass *target, int count, ObjectClass **ships );
+	void	UpdateStalks( ShipClass *player, ObjectClass *target, int count, ObjectClass **ships );
 	// Turns the stalks (emptying the list) into one line graphic (0x500F50; invented name).
-	static NiLines *	Unknown500F50( NiTList<MapStalk *> *stalks );
+	static NiLines *	CreateStalkLines( NiTList<MapStalk *> *stalks );
 
 	// Register the handler methods by name, and add the class handlers.
 	static void		RegisterHandlerNames( void );		// invented name
@@ -133,19 +133,22 @@ public:
 	void			AddReticles( void );
 
 	// Shows the "Sensor Interference" pane, laid out (invented name).
-	void			Unknown4FEE00( void );
-	// TODO identity: hides the first child pane while it is shown
-	void			Unknown4FEF30( void );
-	// TODO identity: detaches the graphic at 0x5C from its parent and drops it
-	void			Unknown501380( void );
+	void			ShowSensorInterference( void );
+	// Hides the first child pane, the "Sensor Interference" pane, while it
+	// is shown (name invented)
+	void			HideSensorInterference( void );
+	// Detaches the stalks' line graphic from the scene and drops it (name
+	// invented)
+	void			RemoveStalks( void );
 
 protected:
-	float			unknown50;				// 0x50 the time of the last Update; 0 at first
-	float			unknown54;				// 0x54 time since the first child's icon last turned
-	NiPointer<NiNode>	unknown58;		// 0x58 a player orientation graphic, detached by RemovePlayerOrientationGraphics
-	NiPointer<NiAVObject>	unknown5C;		// 0x5C a graphic Unknown501380 detaches
-	NiPointer<NiAVObject>	unknown60;		// 0x60 a player orientation graphic, detached by RemovePlayerOrientationGraphics
-	long			unknown64;				// 0x64 the periodic update timer's ID
+	// (names invented)
+	float			lastUpdateTime;			// 0x50 the time of the last Update; 0 at first
+	float			interferenceIconTime;	// 0x54 time since the interference pane's icon last turned
+	NiPointer<NiNode>	orientationRings;	// 0x58 the player orientation graphics CreateOrientationRings builds, detached by RemovePlayerOrientationGraphics
+	NiPointer<NiAVObject>	stalkLines;	// 0x5C the stalks' line graphic UpdateStalks attaches and RemoveStalks detaches
+	NiPointer<NiNode>	unknown60;		// 0x60 a player orientation graphic, detached by RemovePlayerOrientationGraphics (a node: the constructor's unwind destroys it as NiPointer<NiNode>)
+	long			periodicUpdateTimerID;	// 0x64 the periodic update timer's ID (name invented)
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 	static const float	TWO_PI;						// 0x88E5E4 (invented name)

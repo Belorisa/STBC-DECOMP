@@ -25,25 +25,25 @@
 #include "NiProperty.h"
 #include "NiStreamMacros.h"
 
-/*
-================
-NiAlphaPropertyLoadRecord
-
-The record CreateObject hands the stream: NiObjectNET's link IDs under a
-vtable of its own (0x899120). The class name is invented.
-
-Evidence: CreateObject (0x7EC3C0) clears the three link IDs before it
-stores the vptr, the order a derived class's inline constructor leaves.
-================
-*/
-// FUNCTION: STBC 0x007ec490 ??_GNiAlphaPropertyLoadRecord@@UAEPAXI@Z @netimmerse/NiAlphaProperty
-class NiAlphaPropertyLoadRecord : public NiObjectNETLoadRecord {
-};
-
 // FUNCTION: STBC 0x40DB70 ??_GNiAlphaProperty@@UAEPAXI@Z @game/AnimTSParticleController
 // FUNCTION: STBC 0x40DB90 ??1NiAlphaProperty@@UAE@XZ @game/AnimTSParticleController
 class NiAlphaProperty : public NiProperty {
 public:
+	/*
+	================
+	NiAlphaProperty::LinkRecord
+
+	The record CreateFromStream hands the stream: NiObjectNET's link IDs under a
+	vtable of its own (0x899120). The class name is DamageTool.exe's.
+
+	Evidence: CreateFromStream (0x7EC3C0) clears the three link IDs before it
+	stores the vptr, the order a derived class's inline constructor leaves.
+	================
+	*/
+	// FUNCTION: STBC 0x007ec490 ??_GLinkRecord@NiAlphaProperty@@UAEPAXI@Z @netimmerse/NiAlphaProperty
+	class LinkRecord : public NiObjectNET::LinkRecord {
+	};
+
 	// FUNCTION: STBC 0x40DB60 ?GetRTTI@NiAlphaProperty@@UBEPBVNiRTTI@@XZ @game/AnimTSParticleController
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }
 
@@ -79,7 +79,7 @@ public:
 	};
 
 	// the alpha test functions (Gamebryo lineage names), in the order of
-	// NiD3DRenderState's table of D3D comparisons
+	// D3DRenderState's table of D3D comparisons
 	enum TestFunction {
 		TEST_ALWAYS,
 		TEST_LESS,
@@ -130,8 +130,8 @@ public:
 	static NiPointer<NiAlphaProperty>	GetDefault() { return defaultProperty; }
 
 	// stream registration
-	static void				CreateObject( NiStream &stream, NiObject *&object );
-	static int				Register();
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
+	static int				RegisterLoader();
 
 	static const NiRTTI		rtti;
 
@@ -141,8 +141,10 @@ public:
 protected:
 	void					CopyMembers( NiAlphaProperty *dest );
 
+public:
 	// "<prefix> = ALPHA_..." in a new string that the caller deletes
 	static char *			GetViewerString( const char *prefix, AlphaFunction mode );
+protected:
 
 	// the fields of the flags
 	enum {

@@ -1182,10 +1182,10 @@ static swig_type_info *swig_types[349];
 // FUNCTION: STBC 0x005bb250 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005bb260 _$E45
-// FUNCTION: STBC 0x005bb270 _$E44
-// FUNCTION: STBC 0x005bb280 _$E272
-// FUNCTION: STBC 0x005bb290 _$E271
+// FUNCTION: STBC 0x005bb260 _$E52
+// FUNCTION: STBC 0x005bb270 _$E51
+// FUNCTION: STBC 0x005bb280 _$E204
+// FUNCTION: STBC 0x005bb290 _$E203
 // FUNCTION: STBC 0x005bb2a0 _$E97
 // FUNCTION: STBC 0x005bb2b0 _$E96
 // FUNCTION: STBC 0x005bb2c0 _$E56
@@ -1194,18 +1194,18 @@ static swig_type_info *swig_types[349];
 // FUNCTION: STBC 0x005bb2f0 _$E100
 // FUNCTION: STBC 0x005bb300 _$E105
 // FUNCTION: STBC 0x005bb310 _$E104
-// FUNCTION: STBC 0x005bb320 _$E218
-// FUNCTION: STBC 0x005bb330 _$E217
-// FUNCTION: STBC 0x005bb340 _$E160
-// FUNCTION: STBC 0x005bb350 _$E159
-// FUNCTION: STBC 0x005bb360 _$E173
-// FUNCTION: STBC 0x005bb370 _$E172
-// FUNCTION: STBC 0x005bb380 _$E242
-// FUNCTION: STBC 0x005bb390 _$E241
+// FUNCTION: STBC 0x005bb320 _$E120
+// FUNCTION: STBC 0x005bb330 _$E119
+// FUNCTION: STBC 0x005bb340 _$E167
+// FUNCTION: STBC 0x005bb350 _$E166
+// FUNCTION: STBC 0x005bb360 _$E180
+// FUNCTION: STBC 0x005bb370 _$E179
+// FUNCTION: STBC 0x005bb380 _$E144
+// FUNCTION: STBC 0x005bb390 _$E143
 // FUNCTION: STBC 0x005bb3a0 _$E277
 // FUNCTION: STBC 0x005bb3b0 _$E276
-// FUNCTION: STBC 0x005bb3c0 _$E246
-// FUNCTION: STBC 0x005bb3d0 _$E245
+// FUNCTION: STBC 0x005bb3c0 _$E148
+// FUNCTION: STBC 0x005bb3d0 _$E147
 // FUNCTION: STBC 0x005bb3e0 _$E281
 // FUNCTION: STBC 0x005bb3f0 _$E280
 // FUNCTION: STBC 0x005bb400 _$E288
@@ -1214,14 +1214,14 @@ static swig_type_info *swig_types[349];
 // FUNCTION: STBC 0x005bb430 _$E712
 // FUNCTION: STBC 0x005bb440 _$E717
 // FUNCTION: STBC 0x005bb450 _$E716
-// FUNCTION: STBC 0x005bb460 _$E122
-// FUNCTION: STBC 0x005bb470 _$E121
+// FUNCTION: STBC 0x005bb460 _$E209
+// FUNCTION: STBC 0x005bb470 _$E208
 // FUNCTION: STBC 0x005bb480 _$E380
 // FUNCTION: STBC 0x005bb490 _$E379
-// FUNCTION: STBC 0x005bb4a0 _$E387
-// FUNCTION: STBC 0x005bb4b0 _$E386
-// FUNCTION: STBC 0x005bb4c0 _$E391
-// FUNCTION: STBC 0x005bb4d0 _$E390
+// FUNCTION: STBC 0x005bb4a0 _$E384
+// FUNCTION: STBC 0x005bb4b0 _$E383
+// FUNCTION: STBC 0x005bb4c0 _$E388
+// FUNCTION: STBC 0x005bb4d0 _$E387
 // FUNCTION: STBC 0x005bb4e0 _$E395
 // FUNCTION: STBC 0x005bb4f0 _$E394
 // FUNCTION: STBC 0x005bb500 _$E399
@@ -1248,12 +1248,12 @@ static swig_type_info *swig_types[349];
 // FUNCTION: STBC 0x005bb650 _$E732
 // FUNCTION: STBC 0x005bb660 _$E737
 // FUNCTION: STBC 0x005bb670 _$E736
-// FUNCTION: STBC 0x005bb680 _$E127
-// FUNCTION: STBC 0x005bb690 _$E126
+// FUNCTION: STBC 0x005bb680 _$E214
+// FUNCTION: STBC 0x005bb690 _$E213
 // FUNCTION: STBC 0x005bb6a0 _$E741
 // FUNCTION: STBC 0x005bb6b0 _$E740
-// FUNCTION: STBC 0x005bb6c0 _$E132
-// FUNCTION: STBC 0x005bb6d0 _$E131
+// FUNCTION: STBC 0x005bb6c0 _$E219
+// FUNCTION: STBC 0x005bb6d0 _$E218
 // FUNCTION: STBC 0x005bb6e0 _$E745
 // FUNCTION: STBC 0x005bb6f0 _$E744
 // FUNCTION: STBC 0x005bb700 _$E749
@@ -1262,42 +1262,42 @@ static swig_type_info *swig_types[349];
 // FUNCTION: STBC 0x005bb730 _$E752
 // FUNCTION: STBC 0x005bb740 _$E757
 // FUNCTION: STBC 0x005bb750 _$E756
-// FUNCTION: STBC 0x005bb760 _$E137
-// FUNCTION: STBC 0x005bb770 _$E136
+// FUNCTION: STBC 0x005bb760 _$E191
+// FUNCTION: STBC 0x005bb770 _$E190
 // FUNCTION: STBC 0x005bb780 _$E571
 // FUNCTION: STBC 0x005bb790 _$E570
 // FUNCTION: STBC 0x005bb7a0 _$E575
 // FUNCTION: STBC 0x005bb7b0 _$E574
 // FUNCTION: STBC 0x005bb7c0 _$E761
 // FUNCTION: STBC 0x005bb7d0 _$E760
-// FUNCTION: STBC 0x005bb7e0 _$E143
-// FUNCTION: STBC 0x005bb7f0 _$E142
-// FUNCTION: STBC 0x005bb800 _$E148
-// FUNCTION: STBC 0x005bb810 _$E147
-// FUNCTION: STBC 0x005bb820 _$E178
-// FUNCTION: STBC 0x005bb830 _$E177
+// FUNCTION: STBC 0x005bb7e0 _$E225
+// FUNCTION: STBC 0x005bb7f0 _$E224
+// FUNCTION: STBC 0x005bb800 _$E230
+// FUNCTION: STBC 0x005bb810 _$E229
+// FUNCTION: STBC 0x005bb820 _$E240
+// FUNCTION: STBC 0x005bb830 _$E239
 // FUNCTION: STBC 0x005bb840 _$E765
 // FUNCTION: STBC 0x005bb850 _$E764
-// FUNCTION: STBC 0x005bb860 _$E183
-// FUNCTION: STBC 0x005bb870 _$E182
+// FUNCTION: STBC 0x005bb860 _$E245
+// FUNCTION: STBC 0x005bb870 _$E244
 // FUNCTION: STBC 0x005bb880 _$E769
 // FUNCTION: STBC 0x005bb890 _$E768
 // FUNCTION: STBC 0x005bb8a0 _$E773
 // FUNCTION: STBC 0x005bb8b0 _$E772
-// FUNCTION: STBC 0x005bb8c0 _$E188
-// FUNCTION: STBC 0x005bb8d0 _$E187
+// FUNCTION: STBC 0x005bb8c0 _$E250
+// FUNCTION: STBC 0x005bb8d0 _$E249
 // FUNCTION: STBC 0x005bb8e0 _$E777
 // FUNCTION: STBC 0x005bb8f0 _$E776
-// FUNCTION: STBC 0x005bb900 _$E153
-// FUNCTION: STBC 0x005bb910 _$E152
+// FUNCTION: STBC 0x005bb900 _$E235
+// FUNCTION: STBC 0x005bb910 _$E234
 // FUNCTION: STBC 0x005bb920 _$E781
 // FUNCTION: STBC 0x005bb930 _$E780
 // FUNCTION: STBC 0x005bb940 _$E785
 // FUNCTION: STBC 0x005bb950 _$E784
-// FUNCTION: STBC 0x005bb960 _$E193
-// FUNCTION: STBC 0x005bb970 _$E192
-// FUNCTION: STBC 0x005bb980 _$E198
-// FUNCTION: STBC 0x005bb990 _$E197
+// FUNCTION: STBC 0x005bb960 _$E255
+// FUNCTION: STBC 0x005bb970 _$E254
+// FUNCTION: STBC 0x005bb980 _$E260
+// FUNCTION: STBC 0x005bb990 _$E259
 // FUNCTION: STBC 0x005bb9a0 _$E789
 // FUNCTION: STBC 0x005bb9b0 _$E788
 // FUNCTION: STBC 0x005bb9c0 _$E793
@@ -1314,14 +1314,14 @@ static swig_type_info *swig_types[349];
 // FUNCTION: STBC 0x005bba70 _$E812
 // FUNCTION: STBC 0x005bba80 _$E817
 // FUNCTION: STBC 0x005bba90 _$E816
-// FUNCTION: STBC 0x005bbaa0 _$E203
-// FUNCTION: STBC 0x005bbab0 _$E202
+// FUNCTION: STBC 0x005bbaa0 _$E265
+// FUNCTION: STBC 0x005bbab0 _$E264
 // FUNCTION: STBC 0x005bbac0 _$E821
 // FUNCTION: STBC 0x005bbad0 _$E820
-// FUNCTION: STBC 0x005bbae0 _$E208
-// FUNCTION: STBC 0x005bbaf0 _$E207
-// FUNCTION: STBC 0x005bbb00 _$E213
-// FUNCTION: STBC 0x005bbb10 _$E212
+// FUNCTION: STBC 0x005bbae0 _$E186
+// FUNCTION: STBC 0x005bbaf0 _$E185
+// FUNCTION: STBC 0x005bbb00 _$E270
+// FUNCTION: STBC 0x005bbb10 _$E269
 // FUNCTION: STBC 0x005bbb20 _$E964
 // FUNCTION: STBC 0x005bbb30 _$E963
 // FUNCTION: STBC 0x005bbb40 _$E969
@@ -1424,6 +1424,10 @@ static swig_type_info *swig_types[349];
 // FUNCTION: STBC 0x005bc150 _$E690
 // FUNCTION: STBC 0x005bc160 _$E695
 // FUNCTION: STBC 0x005bc170 _$E694
+
+// The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
+// FUNCTION: STBC 0x0065f070 _$E999
+// FUNCTION: STBC 0x0065f090 _$E998
 
 // Classes the wrappers name that have no header yet.
 class CollisionEvent;
@@ -4373,6 +4377,21 @@ static PyObject *_wrap_delete_TGString(PyObject *self, PyObject *args) {
 }
 
 
+// FUNCTION: STBC 0x5C1D40
+static PyObject *_wrap_TGString_GetLength(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGString *arg0;
+    PyObject * argo0 = 0;
+    int result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGString_GetLength",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGString,1)) == -1) return NULL;
+    result = (int )arg0->GetLength();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
 // FUNCTION: STBC 0x5C1DA0
 static PyObject *_wrap_TGString_SetString(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -4396,6 +4415,59 @@ static PyObject *_wrap_TGString_SetString(PyObject *self, PyObject *args) {
     arg0->SetString(arg1);
     Py_INCREF(Py_None);
     resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C1E60
+static PyObject *_wrap_TGString_FindC(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGString *arg0;
+    char *arg1;
+    int arg2 = 0;
+    bool arg3 = false;
+    PyObject * argo0 = 0;
+    PyObject * obj1 = 0;
+    int tempbool3 = (int) false;
+    int result;
+    
+    if(!PyArg_ParseTuple(args,"OO|ii:TGString_FindC",&argo0,&obj1,&arg2,&tempbool3)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGString,1)) == -1) return NULL;
+    {
+        if (obj1 == Py_None) {
+            arg1 = NULL;
+        } else if (PyString_Check(obj1)) {
+            arg1 = PyString_AsString(obj1);
+        } else {
+            PyErr_Format(PyExc_TypeError, "Expected None or string, %s found", obj1->ob_type->tp_name);
+            return NULL;
+        }
+    }
+    arg3 = (bool ) tempbool3;
+    result = (int )arg0->FindC(arg1,arg2,arg3);
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C1F40
+static PyObject *_wrap_TGString_Find(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGString *arg0;
+    TGString *arg1;
+    int arg2 = 0;
+    bool arg3 = false;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    int tempbool3 = (int) false;
+    int result;
+    
+    if(!PyArg_ParseTuple(args,"OO|ii:TGString_Find",&argo0,&argo1,&arg2,&tempbool3)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGString,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGString,1)) == -1) return NULL;
+    arg3 = (bool ) tempbool3;
+    result = (int )arg0->Find(arg1,arg2,arg3);
+    resultobj = PyInt_FromLong((long)result);
     return resultobj;
 }
 
@@ -4492,6 +4564,52 @@ static PyObject *_wrap_delete_TGBufferStream(PyObject *self, PyObject *args) {
     delete arg0;
     Py_INCREF(Py_None);
     resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C2370
+static PyObject *_wrap_TGBufferStream_Close(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"O:TGBufferStream_Close",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    arg0->Close();
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C23E0
+static PyObject *_wrap_TGBufferStream_SetWriteMode(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    int arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Oi:TGBufferStream_SetWriteMode",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    arg0->SetWriteMode(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C2460
+static PyObject *_wrap_TGBufferStream_GetWriteMode(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    PyObject * argo0 = 0;
+    int result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGBufferStream_GetWriteMode",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    result = (int )arg0->GetWriteMode();
+    resultobj = PyInt_FromLong((long)result);
     return resultobj;
 }
 
@@ -4701,6 +4819,287 @@ static PyObject *_wrap_TGBufferStream_WriteCWLine(PyObject *self, PyObject *args
 }
 
 
+// FUNCTION: STBC 0x5C2AB0
+static PyObject *_wrap_TGBufferStream_ReadWChar(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    PyObject * argo0 = 0;
+    short result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadWChar",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    result = (short )arg0->ReadWChar();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C2B20
+static PyObject *_wrap_TGBufferStream_WriteWChar(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    unsigned short arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Oh:TGBufferStream_WriteWChar",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    arg0->WriteWChar(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C2BA0
+static PyObject *_wrap_TGBufferStream_ReadChar(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    PyObject * argo0 = 0;
+    char result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadChar",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    result = (char )arg0->ReadChar();
+    resultobj = Py_BuildValue("c",result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C2C10
+static PyObject *_wrap_TGBufferStream_ReadBool(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    PyObject * argo0 = 0;
+    bool result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadBool",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    result = (bool )arg0->ReadBool();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C2C90
+static PyObject *_wrap_TGBufferStream_ReadShort(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    PyObject * argo0 = 0;
+    short result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadShort",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    result = (short )arg0->ReadShort();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C2D00
+static PyObject *_wrap_TGBufferStream_ReadInt(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    PyObject * argo0 = 0;
+    int result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadInt",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    result = (int )arg0->ReadInt();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C2D60
+static PyObject *_wrap_TGBufferStream_ReadLong(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    PyObject * argo0 = 0;
+    long result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadLong",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    result = (long )arg0->ReadLong();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C2DC0
+static PyObject *_wrap_TGBufferStream_ReadFloat(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    PyObject * argo0 = 0;
+    float result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadFloat",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    result = (float )arg0->ReadFloat();
+    resultobj = PyFloat_FromDouble(result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C2E30
+static PyObject *_wrap_TGBufferStream_ReadDouble(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    PyObject * argo0 = 0;
+    double result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadDouble",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    result = (double )arg0->ReadDouble();
+    resultobj = PyFloat_FromDouble(result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C2EB0
+static PyObject *_wrap_TGBufferStream_WriteBool(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    bool arg1;
+    PyObject * argo0 = 0;
+    int tempbool1;
+    
+    if(!PyArg_ParseTuple(args,"Oi:TGBufferStream_WriteBool",&argo0,&tempbool1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    arg1 = (bool ) tempbool1;
+    arg0->WriteBool(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C2F30
+static PyObject *_wrap_TGBufferStream_WriteChar(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    char arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Oc:TGBufferStream_WriteChar",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    arg0->WriteChar(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C2FB0
+static PyObject *_wrap_TGBufferStream_WriteShort(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    short arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Oh:TGBufferStream_WriteShort",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    arg0->WriteShort(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C3030
+static PyObject *_wrap_TGBufferStream_WriteInt(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    int arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Oi:TGBufferStream_WriteInt",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    arg0->WriteInt(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C30B0
+static PyObject *_wrap_TGBufferStream_WriteLong(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    long arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Ol:TGBufferStream_WriteLong",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    arg0->WriteLong(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C3130
+static PyObject *_wrap_TGBufferStream_WriteFloat(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    float arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Of:TGBufferStream_WriteFloat",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    arg0->WriteFloat(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C31B0
+static PyObject *_wrap_TGBufferStream_WriteDouble(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    double arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Od:TGBufferStream_WriteDouble",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    arg0->WriteDouble(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C3230
+static PyObject *_wrap_TGBufferStream_ReadID(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    PyObject * argo0 = 0;
+    long result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadID",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    result = (long )arg0->ReadID();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C32A0
+static PyObject *_wrap_TGBufferStream_WriteID(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    long arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Ol:TGBufferStream_WriteID",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    arg0->WriteID(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
 // FUNCTION: STBC 0x5C3320
 static PyObject *_wrap_TGBufferStream_GetBuffer(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -4718,6 +5117,82 @@ static PyObject *_wrap_TGBufferStream_GetBuffer(PyObject *self, PyObject *args) 
             resultobj = PyString_FromString(result);
         }
     }
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C3390
+static PyObject *_wrap_TGBufferStream_OpenBuffer(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    int arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Oi:TGBufferStream_OpenBuffer",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    arg0->OpenBuffer(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C3410
+static PyObject *_wrap_TGBufferStream_CloseBuffer(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"O:TGBufferStream_CloseBuffer",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    arg0->CloseBuffer();
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C3480
+static PyObject *_wrap_TGBufferStream_GetPos(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    PyObject * argo0 = 0;
+    long result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGBufferStream_GetPos",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    result = (long )arg0->GetPos();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C34F0
+static PyObject *_wrap_TGBufferStream_GetLength(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    PyObject * argo0 = 0;
+    int result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGBufferStream_GetLength",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    result = (int )arg0->GetLength();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5C3560
+static PyObject *_wrap_TGBufferStream_Eof(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGBufferStream *arg0;
+    PyObject * argo0 = 0;
+    bool result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGBufferStream_Eof",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
+    result = (bool )arg0->Eof();
+    resultobj = PyInt_FromLong((long)result);
     return resultobj;
 }
 
@@ -17634,6 +18109,88 @@ static PyObject *_wrap_PyEmbed_SerializeModule(PyObject *self, PyObject *args) {
 }
 
 
+// FUNCTION: STBC 0x5DD2D0
+static PyObject *_wrap_PyEmbed_UnserializeModule(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    char *arg0;
+    TGStream *arg1;
+    PyObject * obj0 = 0;
+    PyObject * argo1 = 0;
+    bool result;
+    
+    if(!PyArg_ParseTuple(args,"OO:PyEmbed_UnserializeModule",&obj0,&argo1)) return NULL;
+    {
+        if (obj0 == Py_None) {
+            arg0 = NULL;
+        } else if (PyString_Check(obj0)) {
+            arg0 = PyString_AsString(obj0);
+        } else {
+            PyErr_Format(PyExc_TypeError, "Expected None or string, %s found", obj0->ob_type->tp_name);
+            return NULL;
+        }
+    }
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGStream,1)) == -1) return NULL;
+    result = (bool )PyEmbed::LoadModuleState(arg0,arg1);
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x5DD390
+static PyObject *_wrap_PyEmbed_StartSave(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGStream *arg0;
+    PyObject * argo0 = 0;
+    bool result;
+    
+    if(!PyArg_ParseTuple(args,"O:PyEmbed_StartSave",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGStream,1)) == -1) return NULL;
+    result = (bool )PyEmbed::StartSave(arg0);
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x5DD410
+static PyObject *_wrap_PyEmbed_FinishSave(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGStream *arg0;
+    PyObject * argo0 = 0;
+    bool result;
+    
+    if(!PyArg_ParseTuple(args,"O:PyEmbed_FinishSave",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGStream,1)) == -1) return NULL;
+    result = (bool )PyEmbed::FinishSave(arg0);
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x5DD490
+static PyObject *_wrap_PyEmbed_StartLoad(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGStream *arg0;
+    PyObject * argo0 = 0;
+    bool result;
+    
+    if(!PyArg_ParseTuple(args,"O:PyEmbed_StartLoad",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGStream,1)) == -1) return NULL;
+    result = (bool )PyEmbed::StartLoad(arg0);
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x5DD510
+static PyObject *_wrap_PyEmbed_FinishLoad(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGStream *arg0;
+    PyObject * argo0 = 0;
+    bool result;
+    
+    if(!PyArg_ParseTuple(args,"O:PyEmbed_FinishLoad",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGStream,1)) == -1) return NULL;
+    result = (bool )PyEmbed::FinishLoad(arg0);
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
 // FUNCTION: STBC 0x5DD590
 static PyObject *_wrap_new_TGModelProperty(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -19500,6 +20057,18 @@ static PyObject *_wrap_delete_TGMessage(PyObject *self, PyObject *args) {
 }
 
 
+// FUNCTION: STBC 0x5E13B0
+static PyObject *_wrap_TGMessage_Create(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *result;
+    
+    if(!PyArg_ParseTuple(args,":TGMessage_Create")) return NULL;
+    result = (TGMessage * )TGMessage::Create();
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGMessage);
+    return resultobj;
+}
+
+
 // FUNCTION: STBC 0x5E1410
 static PyObject *_wrap_TGMessage_Serialize(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -19548,6 +20117,39 @@ static PyObject *_wrap_TGMessage_UnSerialize(PyObject *self, PyObject *args) {
     }
     result = (TGMessage * )TGMessage::UnSerialize(arg0);
     resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGMessage);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E1550
+static PyObject *_wrap_TGMessage_Merge(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    TGMessage *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    bool result;
+    
+    if(!PyArg_ParseTuple(args,"OO:TGMessage_Merge",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (bool )arg0->Merge(arg1);
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E1600
+static PyObject *_wrap_TGMessage_OverrideOldPackets(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    bool result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_OverrideOldPackets",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (bool )arg0->OverrideOldPackets();
+    resultobj = PyInt_FromLong((long)result);
     return resultobj;
 }
 
@@ -19604,6 +20206,21 @@ static PyObject *_wrap_TGMessage_GetData(PyObject *self, PyObject *args) {
 }
 
 
+// FUNCTION: STBC 0x5E1800
+static PyObject *_wrap_TGMessage_GetDataLength(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    int result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_GetDataLength",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (int )arg0->GetDataLength();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
 // FUNCTION: STBC 0x5E1860
 static PyObject *_wrap_TGMessage_SetDataNoCopy(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -19650,6 +20267,195 @@ static PyObject *_wrap_TGMessage_SetDataFromStream(PyObject *self, PyObject *arg
 }
 
 
+// FUNCTION: STBC 0x5E19C0
+static PyObject *_wrap_TGMessage_SetGuaranteed(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    bool arg1;
+    PyObject * argo0 = 0;
+    int tempbool1;
+    
+    if(!PyArg_ParseTuple(args,"Oi:TGMessage_SetGuaranteed",&argo0,&tempbool1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    arg1 = (bool ) tempbool1;
+    arg0->SetGuaranteed(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E1A40
+static PyObject *_wrap_TGMessage_IsGuaranteed(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    bool result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_IsGuaranteed",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (bool )arg0->IsGuaranteed();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E1AC0
+static PyObject *_wrap_TGMessage_SetHighPriority(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    bool arg1;
+    PyObject * argo0 = 0;
+    int tempbool1;
+    
+    if(!PyArg_ParseTuple(args,"Oi:TGMessage_SetHighPriority",&argo0,&tempbool1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    arg1 = (bool ) tempbool1;
+    arg0->SetHighPriority(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E1B40
+static PyObject *_wrap_TGMessage_IsHighPriority(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    bool result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_IsHighPriority",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (bool )arg0->IsHighPriority();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E1BC0
+static PyObject *_wrap_TGMessage_GetFromID(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    int result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_GetFromID",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (int )arg0->GetFromID();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E1C20
+static PyObject *_wrap_TGMessage_GetFromAddress(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    int result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_GetFromAddress",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (int )arg0->GetFromAddress();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E1C80
+static PyObject *_wrap_TGMessage_SetFirstResendTime(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    float arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Of:TGMessage_SetFirstResendTime",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    arg0->SetFirstResendTime(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E1D00
+static PyObject *_wrap_TGMessage_GetFirstResendTime(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    float result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_GetFirstResendTime",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (float )arg0->GetFirstResendTime();
+    resultobj = PyFloat_FromDouble(result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E1D70
+static PyObject *_wrap_TGMessage_SetBackoffType(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    int arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Oi:TGMessage_SetBackoffType",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    arg0->SetBackoffType(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E1DF0
+static PyObject *_wrap_TGMessage_GetBackoffType(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    int result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_GetBackoffType",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (int )arg0->GetBackoffType();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E1E50
+static PyObject *_wrap_TGMessage_SetBackoffFactor(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    float arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Of:TGMessage_SetBackoffFactor",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    arg0->SetBackoffFactor(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E1ED0
+static PyObject *_wrap_TGMessage_GetBackoffFactor(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    float result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_GetBackoffFactor",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (float )arg0->GetBackoffFactor();
+    resultobj = PyFloat_FromDouble(result);
+    return resultobj;
+}
+
+
 // FUNCTION: STBC 0x5E1F40
 static PyObject *_wrap_TGMessage_ReadyToResend(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -19660,6 +20466,115 @@ static PyObject *_wrap_TGMessage_ReadyToResend(PyObject *self, PyObject *args) {
     if(!PyArg_ParseTuple(args,"O:TGMessage_ReadyToResend",&argo0)) return NULL;
     if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
     result = (bool )arg0->ReadyToResend();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E1FC0
+static PyObject *_wrap_TGMessage_GetBufferSpaceRequired(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    int result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_GetBufferSpaceRequired",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (int )arg0->GetBufferSpaceRequired();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2020
+static PyObject *_wrap_TGMessage_SetSequenceNumber(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    unsigned short arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Oh:TGMessage_SetSequenceNumber",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    arg0->SetSequenceNumber(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E20A0
+static PyObject *_wrap_TGMessage_GetSequenceNumber(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    unsigned short result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_GetSequenceNumber",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (unsigned short )arg0->GetSequenceNumber();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2110
+static PyObject *_wrap_TGMessage_SetFromID(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    int arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Oi:TGMessage_SetFromID",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    arg0->SetFromID(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2190
+static PyObject *_wrap_TGMessage_SetFromAddress(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    int arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Oi:TGMessage_SetFromAddress",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    arg0->SetFromAddress(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2210
+static PyObject *_wrap_TGMessage_SetToID(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    int arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Oi:TGMessage_SetToID",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    arg0->SetToID(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2290
+static PyObject *_wrap_TGMessage_GetToID(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    int result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_GetToID",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (int )arg0->GetToID();
     resultobj = PyInt_FromLong((long)result);
     return resultobj;
 }
@@ -19692,6 +20607,257 @@ static PyObject *_wrap_TGMessage_IncrementNumRetries(PyObject *self, PyObject *a
     arg0->IncrementNumRetries();
     Py_INCREF(Py_None);
     resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E23E0
+static PyObject *_wrap_TGMessage_GetNumRetries(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    int result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_GetNumRetries",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (int )arg0->GetNumRetries();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2440
+static PyObject *_wrap_TGMessage_SetBackoffTime(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    float arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Of:TGMessage_SetBackoffTime",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    arg0->SetBackoffTime(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E24C0
+static PyObject *_wrap_TGMessage_GetBackoffTime(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    float result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_GetBackoffTime",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (float )arg0->GetBackoffTime();
+    resultobj = PyFloat_FromDouble(result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2530
+static PyObject *_wrap_TGMessage_SetTimeStamp(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    float arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Of:TGMessage_SetTimeStamp",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    arg0->SetTimeStamp(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E25B0
+static PyObject *_wrap_TGMessage_GetTimeStamp(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    float result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_GetTimeStamp",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (float )arg0->GetTimeStamp();
+    resultobj = PyFloat_FromDouble(result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2620
+static PyObject *_wrap_TGMessage_SetFirstSendTime(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    float arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Of:TGMessage_SetFirstSendTime",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    arg0->SetFirstSendTime(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E26A0
+static PyObject *_wrap_TGMessage_GetFirstSendTime(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    float result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_GetFirstSendTime",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (float )arg0->GetFirstSendTime();
+    resultobj = PyFloat_FromDouble(result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2710
+static PyObject *_wrap_TGMessage_SetMultiPartSequenceNumber(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    unsigned char arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Ob:TGMessage_SetMultiPartSequenceNumber",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    arg0->SetMultiPartSequenceNumber(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2790
+static PyObject *_wrap_TGMessage_GetMultiPartSequenceNumber(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    unsigned char result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_GetMultiPartSequenceNumber",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (unsigned char )arg0->GetMultiPartSequenceNumber();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2810
+static PyObject *_wrap_TGMessage_SetMultiPartCount(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    unsigned char arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Ob:TGMessage_SetMultiPartCount",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    arg0->SetMultiPartCount(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2890
+static PyObject *_wrap_TGMessage_GetMultiPartCount(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    unsigned char result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_GetMultiPartCount",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (unsigned char )arg0->GetMultiPartCount();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2910
+static PyObject *_wrap_TGMessage_SetMultiPart(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    bool arg1;
+    PyObject * argo0 = 0;
+    int tempbool1;
+    
+    if(!PyArg_ParseTuple(args,"Oi:TGMessage_SetMultiPart",&argo0,&tempbool1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    arg1 = (bool ) tempbool1;
+    arg0->SetMultiPart(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2990
+static PyObject *_wrap_TGMessage_IsMultiPart(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    bool result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_IsMultiPart",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (bool )arg0->IsMultiPart();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2A10
+static PyObject *_wrap_TGMessage_SetAggregate(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    bool arg1;
+    PyObject * argo0 = 0;
+    int tempbool1;
+    
+    if(!PyArg_ParseTuple(args,"Oi:TGMessage_SetAggregate",&argo0,&tempbool1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    arg1 = (bool ) tempbool1;
+    arg0->SetAggregate(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2A90
+static PyObject *_wrap_TGMessage_IsAggregate(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    bool result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_IsAggregate",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (bool )arg0->IsAggregate();
+    resultobj = PyInt_FromLong((long)result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5E2B10
+static PyObject *_wrap_TGMessage_Copy(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMessage *arg0;
+    PyObject * argo0 = 0;
+    TGMessage *result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMessage_Copy",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
+    result = (TGMessage * )arg0->Copy();
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGMessage);
     return resultobj;
 }
 
@@ -21747,7 +22913,7 @@ static PyObject *_wrap_TGNetGroup_GetPlayerList(PyObject *self, PyObject *args) 
 
 
 // FUNCTION: STBC 0x5E6B50
-// PARKED: operand order: SortedArray::Get's early return adds one back-end temporary before the address temporary of the inline DeleteAt's count load (#275 -> #276), whose memory-leaf weight then sorts the count after the strength-reduced index in `count - ( index + 1 )`; no Validate, DeleteAt or Get spelling tried renumbers it (cards); the loss is accepted under the SortedArray::Get ruling (2026-11-18)
+// PARKED: operand order: TGSortedList::GetItem's early return adds one back-end temporary before the address temporary of the inline DeleteAt's count load (#275 -> #276), whose memory-leaf weight then sorts the count after the strength-reduced index in `count - ( index + 1 )`; no Validate, DeleteAt or GetItem spelling tried renumbers it (cards); the loss is accepted under the SortedArray::Get ruling (2026-11-18; the template is TGSortedList and the member GetItem since)
 static PyObject *_wrap_TGNetGroup_Validate(PyObject *self, PyObject *args) {
     PyObject *resultobj;
     TGNetGroup *arg0;
@@ -22556,7 +23722,6 @@ static PyObject *_wrap_TGGeomUtils_LineSphereIntersection(PyObject *self, PyObje
 
 
 // FUNCTION: STBC 0x5E8960
-// PARKED: register: calls and frame size agree; the cross's four address temporaries (&from.y, &from.z, &to.y, &to.z) take esi, edi, ebx and ebp in another order and the dot's x term comes first in retail, and retail keeps a point pointer in the args slot where this build keeps arg3: symbol numbering
 static PyObject *_wrap_TGGeomUtils_CalcAngularDifferenceSingle(PyObject *self, PyObject *args) {
     PyObject *resultobj;
     float *arg0;
@@ -24095,6 +25260,144 @@ static PyObject *_wrap_UtopiaApp_SetFrameRate(PyObject *self, PyObject *args) {
 }
 
 
+// FUNCTION: STBC 0x5EB790
+static PyObject *_wrap_new_TGMatrix3(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMatrix3 *result;
+    
+    if(!PyArg_ParseTuple(args,":new_TGMatrix3")) return NULL;
+    result = (TGMatrix3 *)new TGMatrix3();
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGMatrix3);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EB7C0
+static PyObject *_wrap_delete_TGMatrix3(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMatrix3 *arg0;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"O:delete_TGMatrix3",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
+    delete arg0;
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EB830
+static PyObject *_wrap_TGMatrix3_GetRow(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMatrix3 *arg0;
+    int arg1;
+    TGPoint3 *arg2;
+    PyObject * argo0 = 0;
+    PyObject * argo2 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OiO:TGMatrix3_GetRow",&argo0,&arg1,&argo2)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->GetRow(arg1,arg2);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EB8F0
+static PyObject *_wrap_TGMatrix3_SetRow(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMatrix3 *arg0;
+    int arg1;
+    TGPoint3 *arg2;
+    PyObject * argo0 = 0;
+    PyObject * argo2 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OiO:TGMatrix3_SetRow",&argo0,&arg1,&argo2)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->SetRow(arg1,arg2);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EB9B0
+static PyObject *_wrap_TGMatrix3_GetCol(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMatrix3 *arg0;
+    int arg1;
+    TGPoint3 *arg2;
+    PyObject * argo0 = 0;
+    PyObject * argo2 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OiO:TGMatrix3_GetCol",&argo0,&arg1,&argo2)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->GetCol(arg1,arg2);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EBA70
+static PyObject *_wrap_TGMatrix3_SetCol(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMatrix3 *arg0;
+    int arg1;
+    TGPoint3 *arg2;
+    PyObject * argo0 = 0;
+    PyObject * argo2 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OiO:TGMatrix3_SetCol",&argo0,&arg1,&argo2)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->SetCol(arg1,arg2);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EBB30
+static PyObject *_wrap_TGMatrix3_GetEntry(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMatrix3 *arg0;
+    int arg1;
+    int arg2;
+    PyObject * argo0 = 0;
+    float result;
+    
+    if(!PyArg_ParseTuple(args,"Oii:TGMatrix3_GetEntry",&argo0,&arg1,&arg2)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
+    result = (float )arg0->GetEntry(arg1,arg2);
+    resultobj = PyFloat_FromDouble(result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EBBB0
+static PyObject *_wrap_TGMatrix3_SetEntry(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMatrix3 *arg0;
+    int arg1;
+    int arg2;
+    float arg3;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Oiif:TGMatrix3_SetEntry",&argo0,&arg1,&arg2,&arg3)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
+    arg0->SetEntry(arg1,arg2,arg3);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
 // FUNCTION: STBC 0x5EBC40
 static PyObject *_wrap_TGMatrix3_MakeZero(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -24224,6 +25527,36 @@ static PyObject *_wrap_TGMatrix3_Set(PyObject *self, PyObject *args) {
     arg0->Set(arg1);
     Py_INCREF(Py_None);
     resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EC080
+static PyObject *_wrap_TGMatrix3_Inverse(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMatrix3 *arg0;
+    PyObject * argo0 = 0;
+    TGMatrix3 *result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMatrix3_Inverse",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
+    result = new TGMatrix3(arg0->Inverse());
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGMatrix3);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EC110
+static PyObject *_wrap_TGMatrix3_Transpose(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMatrix3 *arg0;
+    PyObject * argo0 = 0;
+    TGMatrix3 *result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGMatrix3_Transpose",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
+    result = new TGMatrix3(arg0->Transpose());
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGMatrix3);
     return resultobj;
 }
 
@@ -24556,6 +25889,42 @@ static PyObject *_wrap_TGMatrix3_Reorthogonalize(PyObject *self, PyObject *args)
 }
 
 
+// FUNCTION: STBC 0x5ECF00
+static PyObject *_wrap_TGMatrix3_TransposeTimes(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMatrix3 *arg0;
+    TGMatrix3 *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    TGMatrix3 *result;
+    
+    if(!PyArg_ParseTuple(args,"OO:TGMatrix3_TransposeTimes",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
+    result = new TGMatrix3(arg0->TransposeTimes(*arg1));
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGMatrix3);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5ECFD0
+static PyObject *_wrap_TGMatrix3_Congruence(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGMatrix3 *arg0;
+    TGMatrix3 *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    TGMatrix3 *result;
+    
+    if(!PyArg_ParseTuple(args,"OO:TGMatrix3_Congruence",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
+    result = new TGMatrix3(arg0->Congruence(*arg1));
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGMatrix3);
+    return resultobj;
+}
+
+
 // FUNCTION: STBC 0x5ED0A0
 static PyObject *_wrap_TGMatrix3_TransformVertices(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -24655,6 +26024,299 @@ static PyObject *_wrap_TGMatrix3_EigenSolveSymmetric(PyObject *self, PyObject *a
 }
 
 
+// FUNCTION: STBC 0x5ED510
+static PyObject *_wrap_new_TGPoint3(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *result;
+    
+    if(!PyArg_ParseTuple(args,":new_TGPoint3")) return NULL;
+    result = (TGPoint3 *)new TGPoint3();
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5ED540
+static PyObject *_wrap_delete_TGPoint3(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *arg0;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"O:delete_TGPoint3",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    delete arg0;
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5ED5B0
+static PyObject *_wrap_TGPoint3_GetRandomUnitVector(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *result;
+    
+    if(!PyArg_ParseTuple(args,":TGPoint3_GetRandomUnitVector")) return NULL;
+    result = new TGPoint3(TGPoint3::GetRandomUnitVector());
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5ED610
+static PyObject *_wrap_TGPoint3_GetModelForward(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *result;
+    
+    if(!PyArg_ParseTuple(args,":TGPoint3_GetModelForward")) return NULL;
+    result = new TGPoint3(TGPoint3::GetModelForward());
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5ED670
+static PyObject *_wrap_TGPoint3_GetModelBackward(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *result;
+    
+    if(!PyArg_ParseTuple(args,":TGPoint3_GetModelBackward")) return NULL;
+    result = new TGPoint3(TGPoint3::GetModelBackward());
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5ED700
+static PyObject *_wrap_TGPoint3_GetModelUp(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *result;
+    
+    if(!PyArg_ParseTuple(args,":TGPoint3_GetModelUp")) return NULL;
+    result = new TGPoint3(TGPoint3::GetModelUp());
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5ED760
+static PyObject *_wrap_TGPoint3_GetModelDown(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *result;
+    
+    if(!PyArg_ParseTuple(args,":TGPoint3_GetModelDown")) return NULL;
+    result = new TGPoint3(TGPoint3::GetModelDown());
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5ED7F0
+static PyObject *_wrap_TGPoint3_GetModelRight(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *result;
+    
+    if(!PyArg_ParseTuple(args,":TGPoint3_GetModelRight")) return NULL;
+    result = new TGPoint3(TGPoint3::GetModelRight());
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5ED850
+static PyObject *_wrap_TGPoint3_GetModelLeft(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *result;
+    
+    if(!PyArg_ParseTuple(args,":TGPoint3_GetModelLeft")) return NULL;
+    result = new TGPoint3(TGPoint3::GetModelLeft());
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5ED8E0
+static PyObject *_wrap_TGPoint3_Cross(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *arg0;
+    TGPoint3 *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    TGPoint3 *result;
+    
+    if(!PyArg_ParseTuple(args,"OO:TGPoint3_Cross",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    result = new TGPoint3(arg0->Cross(*arg1));
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5ED9B0
+static PyObject *_wrap_TGPoint3_UnitCross(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *arg0;
+    TGPoint3 *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    TGPoint3 *result;
+    
+    if(!PyArg_ParseTuple(args,"OO:TGPoint3_UnitCross",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    result = new TGPoint3(arg0->UnitCross(*arg1));
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x5EDA80
+static PyObject *_wrap_TGPoint3_GetX(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *arg0;
+    PyObject * argo0 = 0;
+    float result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGPoint3_GetX",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    result = (float )arg0->GetX();
+    resultobj = PyFloat_FromDouble(result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EDAE0
+static PyObject *_wrap_TGPoint3_GetY(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *arg0;
+    PyObject * argo0 = 0;
+    float result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGPoint3_GetY",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    result = (float )arg0->GetY();
+    resultobj = PyFloat_FromDouble(result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EDB50
+static PyObject *_wrap_TGPoint3_GetZ(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *arg0;
+    PyObject * argo0 = 0;
+    float result;
+    
+    if(!PyArg_ParseTuple(args,"O:TGPoint3_GetZ",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    result = (float )arg0->GetZ();
+    resultobj = PyFloat_FromDouble(result);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EDBC0
+static PyObject *_wrap_TGPoint3_SetX(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *arg0;
+    float arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Of:TGPoint3_SetX",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->SetX(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EDC40
+static PyObject *_wrap_TGPoint3_SetY(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *arg0;
+    float arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Of:TGPoint3_SetY",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->SetY(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EDCC0
+static PyObject *_wrap_TGPoint3_SetZ(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *arg0;
+    float arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Of:TGPoint3_SetZ",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->SetZ(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EDD40
+static PyObject *_wrap_TGPoint3_SetXYZ(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *arg0;
+    float arg1;
+    float arg2;
+    float arg3;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Offf:TGPoint3_SetXYZ",&argo0,&arg1,&arg2,&arg3)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->SetXYZ(arg1,arg2,arg3);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EDDD0
+static PyObject *_wrap_TGPoint3_GetAlignedComponent(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *arg0;
+    TGPoint3 *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    TGPoint3 *result;
+    
+    if(!PyArg_ParseTuple(args,"OO:TGPoint3_GetAlignedComponent",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    result = new TGPoint3(arg0->GetAlignedComponent(*arg1));
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EDEA0
+static PyObject *_wrap_TGPoint3_GetPerpendicularComponent(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *arg0;
+    TGPoint3 *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    TGPoint3 *result;
+    
+    if(!PyArg_ParseTuple(args,"OO:TGPoint3_GetPerpendicularComponent",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    result = new TGPoint3(arg0->GetPerpendicularComponent(*arg1));
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
+    return resultobj;
+}
+
+
 // FUNCTION: STBC 0x5EDF70
 static PyObject *_wrap_TGPoint3_MultMatrix(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -24685,6 +26347,58 @@ static PyObject *_wrap_TGPoint3_MultMatrixLeft(PyObject *self, PyObject *args) {
     if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
     if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
     arg0->MultMatrixLeft(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EE0B0
+static PyObject *_wrap_TGPoint3_Add(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *arg0;
+    TGPoint3 *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OO:TGPoint3_Add",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->Add(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EE160
+static PyObject *_wrap_TGPoint3_Subtract(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *arg0;
+    TGPoint3 *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OO:TGPoint3_Subtract",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->Subtract(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+
+// FUNCTION: STBC 0x5EE210
+static PyObject *_wrap_TGPoint3_Scale(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGPoint3 *arg0;
+    float arg1;
+    PyObject * argo0 = 0;
+    
+    if(!PyArg_ParseTuple(args,"Of:TGPoint3_Scale",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->Scale(arg1);
     Py_INCREF(Py_None);
     resultobj = Py_None;
     return resultobj;
@@ -24961,6 +26675,23 @@ static PyObject *_wrap_TGColorA_SetRGBA(PyObject *self, PyObject *args) {
 }
 
 
+// FUNCTION: STBC 0x5EEC50
+static PyObject *_wrap_TGColorA_Copy(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TGColorA *arg0;
+    NiColorA *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OO:TGColorA_Copy",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGColorA,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
+    arg0->Copy(*arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
 // FUNCTION: STBC 0x5EED30
 static PyObject *_wrap_TGColorA_ScaleRGB(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -24997,555 +26728,6 @@ static PyObject *_wrap_SetClass_GetNull(PyObject *self, PyObject *args) {
     if(!PyArg_ParseTuple(args,":SetClass_GetNull")) return NULL;
     result = (SetClass *)SetClass::GetNull();
     resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_SetClass);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EB790
-static PyObject *_wrap_new_TGMatrix3(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMatrix3 *result;
-    
-    if(!PyArg_ParseTuple(args,":new_TGMatrix3")) return NULL;
-    result = (TGMatrix3 *)new TGMatrix3();
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGMatrix3);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EB7C0
-static PyObject *_wrap_delete_TGMatrix3(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMatrix3 *arg0;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"O:delete_TGMatrix3",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
-    delete arg0;
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EC080
-static PyObject *_wrap_TGMatrix3_Inverse(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMatrix3 *arg0;
-    PyObject * argo0 = 0;
-    TGMatrix3 *result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMatrix3_Inverse",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
-    result = new TGMatrix3(arg0->Inverse());
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGMatrix3);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EC110
-static PyObject *_wrap_TGMatrix3_Transpose(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMatrix3 *arg0;
-    PyObject * argo0 = 0;
-    TGMatrix3 *result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMatrix3_Transpose",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
-    result = new TGMatrix3(arg0->Transpose());
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGMatrix3);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5ECF00
-static PyObject *_wrap_TGMatrix3_TransposeTimes(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMatrix3 *arg0;
-    TGMatrix3 *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    TGMatrix3 *result;
-    
-    if(!PyArg_ParseTuple(args,"OO:TGMatrix3_TransposeTimes",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
-    result = new TGMatrix3(arg0->TransposeTimes(*arg1));
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGMatrix3);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5ECFD0
-static PyObject *_wrap_TGMatrix3_Congruence(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMatrix3 *arg0;
-    TGMatrix3 *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    TGMatrix3 *result;
-    
-    if(!PyArg_ParseTuple(args,"OO:TGMatrix3_Congruence",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
-    result = new TGMatrix3(arg0->Congruence(*arg1));
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGMatrix3);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5ED510
-static PyObject *_wrap_new_TGPoint3(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *result;
-    
-    if(!PyArg_ParseTuple(args,":new_TGPoint3")) return NULL;
-    result = (TGPoint3 *)new TGPoint3();
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5ED540
-static PyObject *_wrap_delete_TGPoint3(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *arg0;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"O:delete_TGPoint3",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    delete arg0;
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5ED5B0
-static PyObject *_wrap_TGPoint3_GetRandomUnitVector(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *result;
-    
-    if(!PyArg_ParseTuple(args,":TGPoint3_GetRandomUnitVector")) return NULL;
-    result = new TGPoint3(TGPoint3::GetRandomUnitVector());
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5ED610
-static PyObject *_wrap_TGPoint3_GetModelForward(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *result;
-    
-    if(!PyArg_ParseTuple(args,":TGPoint3_GetModelForward")) return NULL;
-    result = new TGPoint3(TGPoint3::GetModelForward());
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5ED670
-static PyObject *_wrap_TGPoint3_GetModelBackward(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *result;
-    
-    if(!PyArg_ParseTuple(args,":TGPoint3_GetModelBackward")) return NULL;
-    result = new TGPoint3(TGPoint3::GetModelBackward());
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5ED700
-static PyObject *_wrap_TGPoint3_GetModelUp(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *result;
-    
-    if(!PyArg_ParseTuple(args,":TGPoint3_GetModelUp")) return NULL;
-    result = new TGPoint3(TGPoint3::GetModelUp());
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5ED760
-static PyObject *_wrap_TGPoint3_GetModelDown(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *result;
-    
-    if(!PyArg_ParseTuple(args,":TGPoint3_GetModelDown")) return NULL;
-    result = new TGPoint3(TGPoint3::GetModelDown());
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5ED7F0
-static PyObject *_wrap_TGPoint3_GetModelRight(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *result;
-    
-    if(!PyArg_ParseTuple(args,":TGPoint3_GetModelRight")) return NULL;
-    result = new TGPoint3(TGPoint3::GetModelRight());
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5ED850
-static PyObject *_wrap_TGPoint3_GetModelLeft(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *result;
-    
-    if(!PyArg_ParseTuple(args,":TGPoint3_GetModelLeft")) return NULL;
-    result = new TGPoint3(TGPoint3::GetModelLeft());
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5ED8E0
-static PyObject *_wrap_TGPoint3_Cross(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *arg0;
-    TGPoint3 *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    TGPoint3 *result;
-    
-    if(!PyArg_ParseTuple(args,"OO:TGPoint3_Cross",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    result = new TGPoint3(arg0->Cross(*arg1));
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EDDD0
-static PyObject *_wrap_TGPoint3_GetAlignedComponent(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *arg0;
-    TGPoint3 *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    TGPoint3 *result;
-    
-    if(!PyArg_ParseTuple(args,"OO:TGPoint3_GetAlignedComponent",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    result = new TGPoint3(arg0->GetAlignedComponent(*arg1));
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EDEA0
-static PyObject *_wrap_TGPoint3_GetPerpendicularComponent(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *arg0;
-    TGPoint3 *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    TGPoint3 *result;
-    
-    if(!PyArg_ParseTuple(args,"OO:TGPoint3_GetPerpendicularComponent",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    result = new TGPoint3(arg0->GetPerpendicularComponent(*arg1));
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EB830
-static PyObject *_wrap_TGMatrix3_GetRow(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMatrix3 *arg0;
-    int arg1;
-    TGPoint3 *arg2;
-    PyObject * argo0 = 0;
-    PyObject * argo2 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OiO:TGMatrix3_GetRow",&argo0,&arg1,&argo2)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->GetRow(arg1,arg2);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EB8F0
-static PyObject *_wrap_TGMatrix3_SetRow(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMatrix3 *arg0;
-    int arg1;
-    TGPoint3 *arg2;
-    PyObject * argo0 = 0;
-    PyObject * argo2 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OiO:TGMatrix3_SetRow",&argo0,&arg1,&argo2)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->SetRow(arg1,arg2);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EB9B0
-static PyObject *_wrap_TGMatrix3_GetCol(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMatrix3 *arg0;
-    int arg1;
-    TGPoint3 *arg2;
-    PyObject * argo0 = 0;
-    PyObject * argo2 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OiO:TGMatrix3_GetCol",&argo0,&arg1,&argo2)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->GetCol(arg1,arg2);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EBA70
-static PyObject *_wrap_TGMatrix3_SetCol(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMatrix3 *arg0;
-    int arg1;
-    TGPoint3 *arg2;
-    PyObject * argo0 = 0;
-    PyObject * argo2 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OiO:TGMatrix3_SetCol",&argo0,&arg1,&argo2)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->SetCol(arg1,arg2);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EBB30
-static PyObject *_wrap_TGMatrix3_GetEntry(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMatrix3 *arg0;
-    int arg1;
-    int arg2;
-    PyObject * argo0 = 0;
-    float result;
-    
-    if(!PyArg_ParseTuple(args,"Oii:TGMatrix3_GetEntry",&argo0,&arg1,&arg2)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
-    result = (float )arg0->GetEntry(arg1,arg2);
-    resultobj = PyFloat_FromDouble(result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EBBB0
-static PyObject *_wrap_TGMatrix3_SetEntry(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMatrix3 *arg0;
-    int arg1;
-    int arg2;
-    float arg3;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Oiif:TGMatrix3_SetEntry",&argo0,&arg1,&arg2,&arg3)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMatrix3,1)) == -1) return NULL;
-    arg0->SetEntry(arg1,arg2,arg3);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5ED9B0
-static PyObject *_wrap_TGPoint3_UnitCross(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *arg0;
-    TGPoint3 *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    TGPoint3 *result;
-    
-    if(!PyArg_ParseTuple(args,"OO:TGPoint3_UnitCross",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    result = new TGPoint3(arg0->UnitCross(*arg1));
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x5EDA80
-static PyObject *_wrap_TGPoint3_GetX(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *arg0;
-    PyObject * argo0 = 0;
-    float result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGPoint3_GetX",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    result = (float )arg0->GetX();
-    resultobj = PyFloat_FromDouble(result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EDAE0
-static PyObject *_wrap_TGPoint3_GetY(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *arg0;
-    PyObject * argo0 = 0;
-    float result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGPoint3_GetY",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    result = (float )arg0->GetY();
-    resultobj = PyFloat_FromDouble(result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EDB50
-static PyObject *_wrap_TGPoint3_GetZ(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *arg0;
-    PyObject * argo0 = 0;
-    float result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGPoint3_GetZ",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    result = (float )arg0->GetZ();
-    resultobj = PyFloat_FromDouble(result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EDBC0
-static PyObject *_wrap_TGPoint3_SetX(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *arg0;
-    float arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Of:TGPoint3_SetX",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->SetX(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EDC40
-static PyObject *_wrap_TGPoint3_SetY(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *arg0;
-    float arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Of:TGPoint3_SetY",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->SetY(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EDCC0
-static PyObject *_wrap_TGPoint3_SetZ(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *arg0;
-    float arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Of:TGPoint3_SetZ",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->SetZ(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EDD40
-static PyObject *_wrap_TGPoint3_SetXYZ(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *arg0;
-    float arg1;
-    float arg2;
-    float arg3;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Offf:TGPoint3_SetXYZ",&argo0,&arg1,&arg2,&arg3)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->SetXYZ(arg1,arg2,arg3);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EE0B0
-static PyObject *_wrap_TGPoint3_Add(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *arg0;
-    TGPoint3 *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OO:TGPoint3_Add",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->Add(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EE160
-static PyObject *_wrap_TGPoint3_Subtract(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *arg0;
-    TGPoint3 *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OO:TGPoint3_Subtract",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->Subtract(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5EE210
-static PyObject *_wrap_TGPoint3_Scale(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGPoint3 *arg0;
-    float arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Of:TGPoint3_Scale",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->Scale(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
     return resultobj;
 }
 
@@ -37519,6 +38701,35 @@ static PyObject *_wrap_PreprocessingAI_Cast(PyObject *self, PyObject *args) {
 }
 
 
+// FUNCTION: STBC 0x6051A0
+static PyObject *_wrap_PreprocessingAI_SetPreprocessingMethod(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    PreprocessingAI *arg0;
+    PyObject *arg1;
+    char *arg2;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    PyObject * obj2 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OOO:PreprocessingAI_SetPreprocessingMethod",&argo0,&argo1,&obj2)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_PreprocessingAI,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_PyObject,1)) == -1) return NULL;
+    {
+        if (obj2 == Py_None) {
+            arg2 = NULL;
+        } else if (PyString_Check(obj2)) {
+            arg2 = PyString_AsString(obj2);
+        } else {
+            PyErr_Format(PyExc_TypeError, "Expected None or string, %s found", obj2->ob_type->tp_name);
+            return NULL;
+        }
+    }
+    arg0->SetPreprocessingMethod(arg1,arg2);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
 // FUNCTION: STBC 0x605290
 static PyObject *_wrap_PreprocessingAI_GetPreprocessingInstance(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -40221,6 +41432,38 @@ static PyObject *_wrap_ShipClass_GetSubsystemByProperty(PyObject *self, PyObject
 }
 
 
+// FUNCTION: STBC 0x60A860
+static PyObject *_wrap_ShipClass_StartGetSubsystemMatch(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    ShipClass *arg0;
+    int arg1;
+    PyObject * argo0 = 0;
+    ShipClass::MatchIterator *result;
+    
+    if(!PyArg_ParseTuple(args,"Oi:ShipClass_StartGetSubsystemMatch",&argo0,&arg1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShipClass,1)) == -1) return NULL;
+    result = (ShipClass::MatchIterator * )arg0->StartGetSubsystemMatch(arg1);
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_ShipClass__MatchIterator);
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x60A8E0
+static PyObject *_wrap_ShipClass_GetNextSubsystemMatch(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    ShipClass *arg0;
+    ShipClass::MatchIterator *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    ShipSubsystem *result;
+    
+    if(!PyArg_ParseTuple(args,"OO:ShipClass_GetNextSubsystemMatch",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShipClass,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_ShipClass__MatchIterator,1)) == -1) return NULL;
+    result = (ShipSubsystem * )arg0->GetNextSubsystemMatch(arg1);
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_ShipSubsystem);
+    return resultobj;
+}
+
 // FUNCTION: STBC 0x60A980
 static PyObject *_wrap_ShipClass_EndGetSubsystemMatch(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -40238,6 +41481,25 @@ static PyObject *_wrap_ShipClass_EndGetSubsystemMatch(PyObject *self, PyObject *
     return resultobj;
 }
 
+
+// FUNCTION: STBC 0x60AA20
+static PyObject *_wrap_ShipClass_SetImpulse(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    ShipClass *arg0;
+    float arg1;
+    TGPoint3 *arg2;
+    int arg3;
+    PyObject * argo0 = 0;
+    PyObject * argo2 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OfOi:ShipClass_SetImpulse",&argo0,&arg1,&argo2,&arg3)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShipClass,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->SetImpulse(arg1,*arg2,arg3);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
 
 // FUNCTION: STBC 0x60AAF0
 static PyObject *_wrap_ShipClass_GetImpulse(PyObject *self, PyObject *args) {
@@ -40268,6 +41530,25 @@ static PyObject *_wrap_ShipClass_IsReverse(PyObject *self, PyObject *args) {
     return resultobj;
 }
 
+
+// FUNCTION: STBC 0x60ABE0
+static PyObject *_wrap_ShipClass_SetSpeed(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    ShipClass *arg0;
+    float arg1;
+    TGPoint3 *arg2;
+    int arg3;
+    PyObject * argo0 = 0;
+    PyObject * argo2 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OfOi:ShipClass_SetSpeed",&argo0,&arg1,&argo2,&arg3)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShipClass,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->SetSpeed(arg1,*arg2,arg3);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
 
 // FUNCTION: STBC 0x60ACB0
 static PyObject *_wrap_ShipClass_SetAcceleration(PyObject *self, PyObject *args) {
@@ -40369,6 +41650,71 @@ static PyObject *_wrap_ShipClass_SetTargetAngularVelocityFraction(PyObject *self
     return resultobj;
 }
 
+
+// FUNCTION: STBC 0x60B060
+static PyObject *_wrap_ShipClass_SetTargetAngularVelocityDirect(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    ShipClass *arg0;
+    TGPoint3 *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OO:ShipClass_SetTargetAngularVelocityDirect",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShipClass,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->SetTargetAngularVelocityDirect(*arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x60B120
+static PyObject *_wrap_ShipClass_GetTargetAngularVelocityTG(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    ShipClass *arg0;
+    PyObject * argo0 = 0;
+    TGPoint3 *result;
+    
+    if(!PyArg_ParseTuple(args,"O:ShipClass_GetTargetAngularVelocityTG",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShipClass,1)) == -1) return NULL;
+    result = new TGPoint3(arg0->GetTargetAngularVelocityTG());
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x60B1F0
+static PyObject *_wrap_ShipClass_TurnTowardLocation(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    ShipClass *arg0;
+    TGPoint3 *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    float result;
+    
+    if(!PyArg_ParseTuple(args,"OO:ShipClass_TurnTowardLocation",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShipClass,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    result = (float )arg0->TurnTowardLocation(*arg1);
+    resultobj = PyFloat_FromDouble(result);
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x60B2B0
+static PyObject *_wrap_ShipClass_TurnTowardDirection(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    ShipClass *arg0;
+    TGPoint3 *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    float result;
+    
+    if(!PyArg_ParseTuple(args,"OO:ShipClass_TurnTowardDirection",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShipClass,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    result = (float )arg0->TurnTowardDirection(*arg1);
+    resultobj = PyFloat_FromDouble(result);
+    return resultobj;
+}
 
 // FUNCTION: STBC 0x60B370
 static PyObject *_wrap_ShipClass_TurnTowardOrientation(PyObject *self, PyObject *args) {
@@ -45281,6 +46627,27 @@ static PyObject *_wrap_ProximityManager_SetMultiplayerPlayerCollisionsEnabled(Py
 }
 
 
+// FUNCTION: STBC 0x614AC0
+static PyObject *_wrap_ProximityManager_GetNearObjects(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    ProximityManager *arg0;
+    TGPoint3 *arg1;
+    float arg2;
+    bool arg3 = false;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    int tempbool3 = (int) false;
+    ProximityManager::ObjectIterator *result;
+    
+    if(!PyArg_ParseTuple(args,"OOf|i:ProximityManager_GetNearObjects",&argo0,&argo1,&arg2,&tempbool3)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ProximityManager,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg3 = (bool ) tempbool3;
+    result = (ProximityManager::ObjectIterator * )arg0->GetNearObjects(*arg1,arg2,arg3);
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_ProximityManager__ObjectIterator);
+    return resultobj;
+}
+
 // FUNCTION: STBC 0x614BB0
 static PyObject *_wrap_ProximityManager_GetLineIntersectObjects(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -45305,6 +46672,40 @@ static PyObject *_wrap_ProximityManager_GetLineIntersectObjects(PyObject *self, 
     return resultobj;
 }
 
+
+// FUNCTION: STBC 0x614CF0
+static PyObject *_wrap_ProximityManager_GetNextObject(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    ProximityManager *arg0;
+    ProximityManager::ObjectIterator *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    ObjectClass *result;
+    
+    if(!PyArg_ParseTuple(args,"OO:ProximityManager_GetNextObject",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ProximityManager,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_ProximityManager__ObjectIterator,1)) == -1) return NULL;
+    result = (ObjectClass * )arg0->GetNextObject(arg1);
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_ObjectClass);
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x614D90
+static PyObject *_wrap_ProximityManager_EndObjectIteration(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    ProximityManager *arg0;
+    ProximityManager::ObjectIterator *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OO:ProximityManager_EndObjectIteration",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ProximityManager,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_ProximityManager__ObjectIterator,1)) == -1) return NULL;
+    arg0->EndObjectIteration(arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
 
 // FUNCTION: STBC 0x614E30
 static PyObject *_wrap_ProximityManager_Update(PyObject *self, PyObject *args) {
@@ -45466,6 +46867,25 @@ static PyObject *_wrap_ProximityCheck_AddObjectToCheckListByID(PyObject *self, P
     return resultobj;
 }
 
+
+// FUNCTION: STBC 0x6153C0
+static PyObject *_wrap_ProximityCheck_AddObjectListToCheckList(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    ProximityCheck *arg0;
+    ObjectClass **arg1;
+    int arg2;
+    int arg3;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OOii:ProximityCheck_AddObjectListToCheckList",&argo0,&argo1,&arg2,&arg3)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ProximityCheck,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_p_ObjectClass,1)) == -1) return NULL;
+    arg0->AddObjectListToCheckList(arg1,arg2,arg3);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
 
 // FUNCTION: STBC 0x615480
 static PyObject *_wrap_ProximityCheck_AddObjectTypeToCheckList(PyObject *self, PyObject *args) {
@@ -45801,7 +47221,7 @@ static PyObject *_wrap_ProximityEvent_Serialize(PyObject *self, PyObject *args) 
     if(!PyArg_ParseTuple(args,"OO:ProximityEvent_Serialize",&argo0,&argo1)) return NULL;
     if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ProximityEvent,1)) == -1) return NULL;
     if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGStream,1)) == -1) return NULL;
-    result = (bool )arg0->WriteToStream(arg1);
+    result = (bool )arg0->Serialize(arg1);
     resultobj = PyInt_FromLong((long)result);
     return resultobj;
 }
@@ -45819,7 +47239,7 @@ static PyObject *_wrap_ProximityEvent_UnSerialize(PyObject *self, PyObject *args
     if(!PyArg_ParseTuple(args,"OO:ProximityEvent_UnSerialize",&argo0,&argo1)) return NULL;
     if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ProximityEvent,1)) == -1) return NULL;
     if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGStream,1)) == -1) return NULL;
-    result = (bool )arg0->ReadFromStream(arg1);
+    result = (bool )arg0->UnSerialize(arg1);
     resultobj = PyInt_FromLong((long)result);
     return resultobj;
 }
@@ -63656,6 +65076,46 @@ static PyObject *_wrap_PositionOrientationProperty_Create(PyObject *self, PyObje
 }
 
 
+// FUNCTION: STBC 0x639E90
+static PyObject *_wrap_PositionOrientationProperty_SetOrientation(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    PositionOrientationProperty *arg0;
+    TGPoint3 *arg1;
+    TGPoint3 *arg2;
+    TGPoint3 *arg3;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    PyObject * argo2 = 0;
+    PyObject * argo3 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OOOO:PositionOrientationProperty_SetOrientation",&argo0,&argo1,&argo2,&argo3)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_PositionOrientationProperty,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo3,(void **) &arg3,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->SetOrientation(*arg1,*arg2,*arg3);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x63A0A0
+static PyObject *_wrap_PositionOrientationProperty_SetPosition(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    PositionOrientationProperty *arg0;
+    TGPoint3 *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OO:PositionOrientationProperty_SetPosition",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_PositionOrientationProperty,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->SetPosition(*arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
 // FUNCTION: STBC 0x63A180
 static PyObject *_wrap_PositionOrientationProperty_GetForward(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -65311,6 +66771,74 @@ static PyObject *_wrap_PhaserProperty_SetArcHeightAngles(PyObject *self, PyObjec
 }
 
 
+// FUNCTION: STBC 0x63D560
+static PyObject *_wrap_PhaserProperty_SetOuterShellColor(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    PhaserProperty *arg0;
+    NiColorA *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OO:PhaserProperty_SetOuterShellColor",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_PhaserProperty,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
+    arg0->SetOuterShellColor(*arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x63D650
+static PyObject *_wrap_PhaserProperty_SetInnerShellColor(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    PhaserProperty *arg0;
+    NiColorA *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OO:PhaserProperty_SetInnerShellColor",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_PhaserProperty,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
+    arg0->SetInnerShellColor(*arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x63D740
+static PyObject *_wrap_PhaserProperty_SetOuterCoreColor(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    PhaserProperty *arg0;
+    NiColorA *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OO:PhaserProperty_SetOuterCoreColor",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_PhaserProperty,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
+    arg0->SetOuterCoreColor(*arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x63D830
+static PyObject *_wrap_PhaserProperty_SetInnerCoreColor(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    PhaserProperty *arg0;
+    NiColorA *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OO:PhaserProperty_SetInnerCoreColor",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_PhaserProperty,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
+    arg0->SetInnerCoreColor(*arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
 // FUNCTION: STBC 0x63D920
 static PyObject *_wrap_PhaserProperty_SetNumSides(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -66003,6 +67531,26 @@ static PyObject *_wrap_PulseWeaponProperty_Create(PyObject *self, PyObject *args
 }
 
 
+// FUNCTION: STBC 0x63EEF0
+static PyObject *_wrap_PulseWeaponProperty_SetOrientation(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    PulseWeaponProperty *arg0;
+    TGPoint3 *arg1;
+    TGPoint3 *arg2;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    PyObject * argo2 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OOO:PulseWeaponProperty_SetOrientation",&argo0,&argo1,&argo2)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_PulseWeaponProperty,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->SetOrientation(*arg1,*arg2);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
 // FUNCTION: STBC 0x63F000
 static PyObject *_wrap_PulseWeaponProperty_SetArcWidthAngles(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -66394,6 +67942,40 @@ static PyObject *_wrap_TractorBeamProperty_GetOrientationUp(PyObject *self, PyOb
 }
 
 
+// FUNCTION: STBC 0x63FC90
+static PyObject *_wrap_TractorBeamProperty_GetOrientationRight(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TractorBeamProperty *arg0;
+    PyObject * argo0 = 0;
+    TGPoint3 *result;
+    
+    if(!PyArg_ParseTuple(args,"O:TractorBeamProperty_GetOrientationRight",&argo0)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TractorBeamProperty,1)) == -1) return NULL;
+    result = new TGPoint3(arg0->GetOrientationRight());
+    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x63FD20
+static PyObject *_wrap_TractorBeamProperty_SetOrientation(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TractorBeamProperty *arg0;
+    TGPoint3 *arg1;
+    TGPoint3 *arg2;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    PyObject * argo2 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OOO:TractorBeamProperty_SetOrientation",&argo0,&argo1,&argo2)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TractorBeamProperty,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
+    arg0->SetOrientation(*arg1,*arg2);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
 // FUNCTION: STBC 0x63FE30
 static PyObject *_wrap_TractorBeamProperty_GetArcWidthAngles(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -66771,6 +68353,74 @@ static PyObject *_wrap_TractorBeamProperty_GetTractorBeamWidth(PyObject *self, P
     return resultobj;
 }
 
+
+// FUNCTION: STBC 0x640A60
+static PyObject *_wrap_TractorBeamProperty_SetOuterShellColor(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TractorBeamProperty *arg0;
+    NiColorA *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OO:TractorBeamProperty_SetOuterShellColor",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TractorBeamProperty,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
+    arg0->SetOuterShellColor(*arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x640B50
+static PyObject *_wrap_TractorBeamProperty_SetInnerShellColor(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TractorBeamProperty *arg0;
+    NiColorA *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OO:TractorBeamProperty_SetInnerShellColor",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TractorBeamProperty,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
+    arg0->SetInnerShellColor(*arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x640C40
+static PyObject *_wrap_TractorBeamProperty_SetOuterCoreColor(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TractorBeamProperty *arg0;
+    NiColorA *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OO:TractorBeamProperty_SetOuterCoreColor",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TractorBeamProperty,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
+    arg0->SetOuterCoreColor(*arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
+// FUNCTION: STBC 0x640D30
+static PyObject *_wrap_TractorBeamProperty_SetInnerCoreColor(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    TractorBeamProperty *arg0;
+    NiColorA *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OO:TractorBeamProperty_SetInnerCoreColor",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TractorBeamProperty,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
+    arg0->SetInnerCoreColor(*arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
 
 // FUNCTION: STBC 0x640E20
 static PyObject *_wrap_TractorBeamProperty_SetNumSides(PyObject *self, PyObject *args) {
@@ -67932,6 +69582,23 @@ static PyObject *_wrap_ShieldProperty_GetShieldChargePerSecond(PyObject *self, P
     return resultobj;
 }
 
+
+// FUNCTION: STBC 0x642F70
+static PyObject *_wrap_ShieldProperty_SetShieldGlowColor(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    ShieldProperty *arg0;
+    TGColorA *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OO:ShieldProperty_SetShieldGlowColor",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShieldProperty,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGColorA,1)) == -1) return NULL;
+    arg0->SetShieldGlowColor(*arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
 
 // FUNCTION: STBC 0x643050
 static PyObject *_wrap_ShieldProperty_SetShieldGlowDecay(PyObject *self, PyObject *args) {
@@ -69844,6 +71511,23 @@ static PyObject *_wrap_BlinkingLightProperty_GetTextureName(PyObject *self, PyOb
 }
 
 
+// FUNCTION: STBC 0x6465B0
+static PyObject *_wrap_BlinkingLightProperty_SetColor(PyObject *self, PyObject *args) {
+    PyObject *resultobj;
+    BlinkingLightProperty *arg0;
+    TGColorA *arg1;
+    PyObject * argo0 = 0;
+    PyObject * argo1 = 0;
+    
+    if(!PyArg_ParseTuple(args,"OO:BlinkingLightProperty_SetColor",&argo0,&argo1)) return NULL;
+    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_BlinkingLightProperty,1)) == -1) return NULL;
+    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGColorA,1)) == -1) return NULL;
+    arg0->SetColor(*arg1);
+    Py_INCREF(Py_None);
+    resultobj = Py_None;
+    return resultobj;
+}
+
 // FUNCTION: STBC 0x646690
 static PyObject *_wrap_BlinkingLightProperty_SetRadius(PyObject *self, PyObject *args) {
     PyObject *resultobj;
@@ -70303,1687 +71987,6 @@ static PyObject *_wrap_MultiplayerGame_IsPlayerUsingModem(PyObject *self, PyObje
     return resultobj;
 }
 
-
-// FUNCTION: STBC 0x5E1800
-static PyObject *_wrap_TGMessage_GetDataLength(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    int result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_GetDataLength",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (int )arg0->GetDataLength();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E19C0
-static PyObject *_wrap_TGMessage_SetGuaranteed(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    bool arg1;
-    PyObject * argo0 = 0;
-    int tempbool1;
-    
-    if(!PyArg_ParseTuple(args,"Oi:TGMessage_SetGuaranteed",&argo0,&tempbool1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    arg1 = (bool ) tempbool1;
-    arg0->SetGuaranteed(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E1A40
-static PyObject *_wrap_TGMessage_IsGuaranteed(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    bool result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_IsGuaranteed",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (bool )arg0->IsGuaranteed();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E1AC0
-static PyObject *_wrap_TGMessage_SetHighPriority(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    bool arg1;
-    PyObject * argo0 = 0;
-    int tempbool1;
-    
-    if(!PyArg_ParseTuple(args,"Oi:TGMessage_SetHighPriority",&argo0,&tempbool1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    arg1 = (bool ) tempbool1;
-    arg0->SetHighPriority(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E1B40
-static PyObject *_wrap_TGMessage_IsHighPriority(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    bool result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_IsHighPriority",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (bool )arg0->IsHighPriority();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E1BC0
-static PyObject *_wrap_TGMessage_GetFromID(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    int result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_GetFromID",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (int )arg0->GetFromID();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E1C20
-static PyObject *_wrap_TGMessage_GetFromAddress(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    int result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_GetFromAddress",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (int )arg0->GetFromAddress();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E1C80
-static PyObject *_wrap_TGMessage_SetFirstResendTime(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    float arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Of:TGMessage_SetFirstResendTime",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    arg0->SetFirstResendTime(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E1D00
-static PyObject *_wrap_TGMessage_GetFirstResendTime(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    float result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_GetFirstResendTime",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (float )arg0->GetFirstResendTime();
-    resultobj = PyFloat_FromDouble(result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E1D70
-static PyObject *_wrap_TGMessage_SetBackoffType(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    int arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Oi:TGMessage_SetBackoffType",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    arg0->SetBackoffType(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E1DF0
-static PyObject *_wrap_TGMessage_GetBackoffType(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    int result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_GetBackoffType",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (int )arg0->GetBackoffType();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E1E50
-static PyObject *_wrap_TGMessage_SetBackoffFactor(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    float arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Of:TGMessage_SetBackoffFactor",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    arg0->SetBackoffFactor(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E1ED0
-static PyObject *_wrap_TGMessage_GetBackoffFactor(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    float result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_GetBackoffFactor",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (float )arg0->GetBackoffFactor();
-    resultobj = PyFloat_FromDouble(result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2020
-static PyObject *_wrap_TGMessage_SetSequenceNumber(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    unsigned short arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Oh:TGMessage_SetSequenceNumber",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    arg0->SetSequenceNumber(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E20A0
-static PyObject *_wrap_TGMessage_GetSequenceNumber(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    unsigned short result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_GetSequenceNumber",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (unsigned short )arg0->GetSequenceNumber();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2110
-static PyObject *_wrap_TGMessage_SetFromID(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    int arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Oi:TGMessage_SetFromID",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    arg0->SetFromID(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2190
-static PyObject *_wrap_TGMessage_SetFromAddress(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    int arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Oi:TGMessage_SetFromAddress",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    arg0->SetFromAddress(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2210
-static PyObject *_wrap_TGMessage_SetToID(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    int arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Oi:TGMessage_SetToID",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    arg0->SetToID(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2290
-static PyObject *_wrap_TGMessage_GetToID(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    int result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_GetToID",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (int )arg0->GetToID();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E23E0
-static PyObject *_wrap_TGMessage_GetNumRetries(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    int result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_GetNumRetries",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (int )arg0->GetNumRetries();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2440
-static PyObject *_wrap_TGMessage_SetBackoffTime(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    float arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Of:TGMessage_SetBackoffTime",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    arg0->SetBackoffTime(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E24C0
-static PyObject *_wrap_TGMessage_GetBackoffTime(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    float result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_GetBackoffTime",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (float )arg0->GetBackoffTime();
-    resultobj = PyFloat_FromDouble(result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2530
-static PyObject *_wrap_TGMessage_SetTimeStamp(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    float arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Of:TGMessage_SetTimeStamp",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    arg0->SetTimeStamp(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E25B0
-static PyObject *_wrap_TGMessage_GetTimeStamp(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    float result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_GetTimeStamp",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (float )arg0->GetTimeStamp();
-    resultobj = PyFloat_FromDouble(result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2620
-static PyObject *_wrap_TGMessage_SetFirstSendTime(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    float arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Of:TGMessage_SetFirstSendTime",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    arg0->SetFirstSendTime(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E26A0
-static PyObject *_wrap_TGMessage_GetFirstSendTime(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    float result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_GetFirstSendTime",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (float )arg0->GetFirstSendTime();
-    resultobj = PyFloat_FromDouble(result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2710
-static PyObject *_wrap_TGMessage_SetMultiPartSequenceNumber(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    unsigned char arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Ob:TGMessage_SetMultiPartSequenceNumber",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    arg0->SetMultiPartSequenceNumber(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2790
-static PyObject *_wrap_TGMessage_GetMultiPartSequenceNumber(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    unsigned char result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_GetMultiPartSequenceNumber",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (unsigned char )arg0->GetMultiPartSequenceNumber();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2810
-static PyObject *_wrap_TGMessage_SetMultiPartCount(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    unsigned char arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Ob:TGMessage_SetMultiPartCount",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    arg0->SetMultiPartCount(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2890
-static PyObject *_wrap_TGMessage_GetMultiPartCount(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    unsigned char result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_GetMultiPartCount",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (unsigned char )arg0->GetMultiPartCount();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2910
-static PyObject *_wrap_TGMessage_SetMultiPart(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    bool arg1;
-    PyObject * argo0 = 0;
-    int tempbool1;
-    
-    if(!PyArg_ParseTuple(args,"Oi:TGMessage_SetMultiPart",&argo0,&tempbool1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    arg1 = (bool ) tempbool1;
-    arg0->SetMultiPart(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2990
-static PyObject *_wrap_TGMessage_IsMultiPart(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    bool result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_IsMultiPart",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (bool )arg0->IsMultiPart();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2A10
-static PyObject *_wrap_TGMessage_SetAggregate(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    bool arg1;
-    PyObject * argo0 = 0;
-    int tempbool1;
-    
-    if(!PyArg_ParseTuple(args,"Oi:TGMessage_SetAggregate",&argo0,&tempbool1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    arg1 = (bool ) tempbool1;
-    arg0->SetAggregate(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2A90
-static PyObject *_wrap_TGMessage_IsAggregate(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    bool result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_IsAggregate",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (bool )arg0->IsAggregate();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E1FC0
-static PyObject *_wrap_TGMessage_GetBufferSpaceRequired(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    int result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_GetBufferSpaceRequired",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (int )arg0->GetBufferSpaceRequired();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E13B0
-static PyObject *_wrap_TGMessage_Create(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *result;
-    
-    if(!PyArg_ParseTuple(args,":TGMessage_Create")) return NULL;
-    result = (TGMessage * )TGMessage::Create();
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGMessage);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E1550
-static PyObject *_wrap_TGMessage_Merge(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    TGMessage *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    bool result;
-    
-    if(!PyArg_ParseTuple(args,"OO:TGMessage_Merge",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (bool )arg0->Merge(arg1);
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E1600
-static PyObject *_wrap_TGMessage_OverrideOldPackets(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    bool result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_OverrideOldPackets",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (bool )arg0->OverrideOldPackets();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5E2B10
-static PyObject *_wrap_TGMessage_Copy(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGMessage *arg0;
-    PyObject * argo0 = 0;
-    TGMessage *result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGMessage_Copy",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGMessage,1)) == -1) return NULL;
-    result = (TGMessage * )arg0->Copy();
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGMessage);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C2370
-static PyObject *_wrap_TGBufferStream_Close(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"O:TGBufferStream_Close",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    arg0->Close();
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C23E0
-static PyObject *_wrap_TGBufferStream_SetWriteMode(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    int arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Oi:TGBufferStream_SetWriteMode",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    arg0->SetWriteMode(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C2460
-static PyObject *_wrap_TGBufferStream_GetWriteMode(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    PyObject * argo0 = 0;
-    int result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGBufferStream_GetWriteMode",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    result = (int )arg0->GetWriteMode();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C2AB0
-static PyObject *_wrap_TGBufferStream_ReadWChar(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    PyObject * argo0 = 0;
-    short result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadWChar",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    result = (short )arg0->ReadWChar();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C2B20
-static PyObject *_wrap_TGBufferStream_WriteWChar(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    unsigned short arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Oh:TGBufferStream_WriteWChar",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    arg0->WriteWChar(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C2BA0
-static PyObject *_wrap_TGBufferStream_ReadChar(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    PyObject * argo0 = 0;
-    char result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadChar",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    result = (char )arg0->ReadChar();
-    resultobj = Py_BuildValue("c",result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C2C10
-static PyObject *_wrap_TGBufferStream_ReadBool(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    PyObject * argo0 = 0;
-    bool result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadBool",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    result = (bool )arg0->ReadBool();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C2C90
-static PyObject *_wrap_TGBufferStream_ReadShort(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    PyObject * argo0 = 0;
-    short result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadShort",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    result = (short )arg0->ReadShort();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C2D00
-static PyObject *_wrap_TGBufferStream_ReadInt(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    PyObject * argo0 = 0;
-    int result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadInt",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    result = (int )arg0->ReadInt();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C2D60
-static PyObject *_wrap_TGBufferStream_ReadLong(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    PyObject * argo0 = 0;
-    long result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadLong",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    result = (long )arg0->ReadLong();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C2DC0
-static PyObject *_wrap_TGBufferStream_ReadFloat(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    PyObject * argo0 = 0;
-    float result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadFloat",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    result = (float )arg0->ReadFloat();
-    resultobj = PyFloat_FromDouble(result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C2E30
-static PyObject *_wrap_TGBufferStream_ReadDouble(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    PyObject * argo0 = 0;
-    double result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadDouble",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    result = (double )arg0->ReadDouble();
-    resultobj = PyFloat_FromDouble(result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C2EB0
-static PyObject *_wrap_TGBufferStream_WriteBool(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    bool arg1;
-    PyObject * argo0 = 0;
-    int tempbool1;
-    
-    if(!PyArg_ParseTuple(args,"Oi:TGBufferStream_WriteBool",&argo0,&tempbool1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    arg1 = (bool ) tempbool1;
-    arg0->WriteBool(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C2F30
-static PyObject *_wrap_TGBufferStream_WriteChar(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    char arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Oc:TGBufferStream_WriteChar",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    arg0->WriteChar(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C2FB0
-static PyObject *_wrap_TGBufferStream_WriteShort(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    short arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Oh:TGBufferStream_WriteShort",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    arg0->WriteShort(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C3030
-static PyObject *_wrap_TGBufferStream_WriteInt(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    int arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Oi:TGBufferStream_WriteInt",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    arg0->WriteInt(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C30B0
-static PyObject *_wrap_TGBufferStream_WriteLong(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    long arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Ol:TGBufferStream_WriteLong",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    arg0->WriteLong(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C3130
-static PyObject *_wrap_TGBufferStream_WriteFloat(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    float arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Of:TGBufferStream_WriteFloat",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    arg0->WriteFloat(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C31B0
-static PyObject *_wrap_TGBufferStream_WriteDouble(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    double arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Od:TGBufferStream_WriteDouble",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    arg0->WriteDouble(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C3230
-static PyObject *_wrap_TGBufferStream_ReadID(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    PyObject * argo0 = 0;
-    long result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGBufferStream_ReadID",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    result = (long )arg0->ReadID();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C32A0
-static PyObject *_wrap_TGBufferStream_WriteID(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    long arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Ol:TGBufferStream_WriteID",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    arg0->WriteID(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C3390
-static PyObject *_wrap_TGBufferStream_OpenBuffer(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    int arg1;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"Oi:TGBufferStream_OpenBuffer",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    arg0->OpenBuffer(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C3410
-static PyObject *_wrap_TGBufferStream_CloseBuffer(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    PyObject * argo0 = 0;
-    
-    if(!PyArg_ParseTuple(args,"O:TGBufferStream_CloseBuffer",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    arg0->CloseBuffer();
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C3480
-static PyObject *_wrap_TGBufferStream_GetPos(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    PyObject * argo0 = 0;
-    long result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGBufferStream_GetPos",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    result = (long )arg0->GetPos();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C34F0
-static PyObject *_wrap_TGBufferStream_GetLength(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    PyObject * argo0 = 0;
-    int result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGBufferStream_GetLength",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    result = (int )arg0->GetLength();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C3560
-static PyObject *_wrap_TGBufferStream_Eof(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGBufferStream *arg0;
-    PyObject * argo0 = 0;
-    bool result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGBufferStream_Eof",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGBufferStream,1)) == -1) return NULL;
-    result = (bool )arg0->Eof();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C1D40
-static PyObject *_wrap_TGString_GetLength(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGString *arg0;
-    PyObject * argo0 = 0;
-    int result;
-    
-    if(!PyArg_ParseTuple(args,"O:TGString_GetLength",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGString,1)) == -1) return NULL;
-    result = (int )arg0->GetLength();
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C1E60
-static PyObject *_wrap_TGString_FindC(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGString *arg0;
-    char *arg1;
-    int arg2 = 0;
-    bool arg3 = false;
-    PyObject * argo0 = 0;
-    PyObject * obj1 = 0;
-    int tempbool3 = (int) false;
-    int result;
-    
-    if(!PyArg_ParseTuple(args,"OO|ii:TGString_FindC",&argo0,&obj1,&arg2,&tempbool3)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGString,1)) == -1) return NULL;
-    {
-        if (obj1 == Py_None) {
-            arg1 = NULL;
-        } else if (PyString_Check(obj1)) {
-            arg1 = PyString_AsString(obj1);
-        } else {
-            PyErr_Format(PyExc_TypeError, "Expected None or string, %s found", obj1->ob_type->tp_name);
-            return NULL;
-        }
-    }
-    arg3 = (bool ) tempbool3;
-    result = (int )arg0->FindC(arg1,arg2,arg3);
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x5C1F40
-static PyObject *_wrap_TGString_Find(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGString *arg0;
-    TGString *arg1;
-    int arg2 = 0;
-    bool arg3 = false;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    int tempbool3 = (int) false;
-    int result;
-    
-    if(!PyArg_ParseTuple(args,"OO|ii:TGString_Find",&argo0,&argo1,&arg2,&tempbool3)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGString,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGString,1)) == -1) return NULL;
-    arg3 = (bool ) tempbool3;
-    result = (int )arg0->Find(arg1,arg2,arg3);
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-
-// FUNCTION: STBC 0x6051A0
-static PyObject *_wrap_PreprocessingAI_SetPreprocessingMethod(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    PreprocessingAI *arg0;
-    PyObject *arg1;
-    char *arg2;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    PyObject * obj2 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OOO:PreprocessingAI_SetPreprocessingMethod",&argo0,&argo1,&obj2)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_PreprocessingAI,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_PyObject,1)) == -1) return NULL;
-    {
-        if (obj2 == Py_None) {
-            arg2 = NULL;
-        } else if (PyString_Check(obj2)) {
-            arg2 = PyString_AsString(obj2);
-        } else {
-            PyErr_Format(PyExc_TypeError, "Expected None or string, %s found", obj2->ob_type->tp_name);
-            return NULL;
-        }
-    }
-    arg0->SetPreprocessingMethod(arg1,arg2);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x60A860
-static PyObject *_wrap_ShipClass_StartGetSubsystemMatch(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    ShipClass *arg0;
-    int arg1;
-    PyObject * argo0 = 0;
-    ShipClass::MatchIterator *result;
-    
-    if(!PyArg_ParseTuple(args,"Oi:ShipClass_StartGetSubsystemMatch",&argo0,&arg1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShipClass,1)) == -1) return NULL;
-    result = (ShipClass::MatchIterator * )arg0->StartGetSubsystemMatch(arg1);
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_ShipClass__MatchIterator);
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x60A8E0
-static PyObject *_wrap_ShipClass_GetNextSubsystemMatch(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    ShipClass *arg0;
-    ShipClass::MatchIterator *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    ShipSubsystem *result;
-    
-    if(!PyArg_ParseTuple(args,"OO:ShipClass_GetNextSubsystemMatch",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShipClass,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_ShipClass__MatchIterator,1)) == -1) return NULL;
-    result = (ShipSubsystem * )arg0->GetNextSubsystemMatch(arg1);
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_ShipSubsystem);
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x60AA20
-static PyObject *_wrap_ShipClass_SetImpulse(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    ShipClass *arg0;
-    float arg1;
-    TGPoint3 *arg2;
-    int arg3;
-    PyObject * argo0 = 0;
-    PyObject * argo2 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OfOi:ShipClass_SetImpulse",&argo0,&arg1,&argo2,&arg3)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShipClass,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->SetImpulse(arg1,*arg2,arg3);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x60ABE0
-static PyObject *_wrap_ShipClass_SetSpeed(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    ShipClass *arg0;
-    float arg1;
-    TGPoint3 *arg2;
-    int arg3;
-    PyObject * argo0 = 0;
-    PyObject * argo2 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OfOi:ShipClass_SetSpeed",&argo0,&arg1,&argo2,&arg3)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShipClass,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->SetSpeed(arg1,*arg2,arg3);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x60B060
-static PyObject *_wrap_ShipClass_SetTargetAngularVelocityDirect(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    ShipClass *arg0;
-    TGPoint3 *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OO:ShipClass_SetTargetAngularVelocityDirect",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShipClass,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->SetTargetAngularVelocityDirect(*arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x60B120
-static PyObject *_wrap_ShipClass_GetTargetAngularVelocityTG(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    ShipClass *arg0;
-    PyObject * argo0 = 0;
-    TGPoint3 *result;
-    
-    if(!PyArg_ParseTuple(args,"O:ShipClass_GetTargetAngularVelocityTG",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShipClass,1)) == -1) return NULL;
-    result = new TGPoint3(arg0->GetTargetAngularVelocityTG());
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x60B1F0
-static PyObject *_wrap_ShipClass_TurnTowardLocation(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    ShipClass *arg0;
-    TGPoint3 *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    float result;
-    
-    if(!PyArg_ParseTuple(args,"OO:ShipClass_TurnTowardLocation",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShipClass,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    result = (float )arg0->TurnTowardLocation(*arg1);
-    resultobj = PyFloat_FromDouble(result);
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x60B2B0
-static PyObject *_wrap_ShipClass_TurnTowardDirection(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    ShipClass *arg0;
-    TGPoint3 *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    float result;
-    
-    if(!PyArg_ParseTuple(args,"OO:ShipClass_TurnTowardDirection",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShipClass,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    result = (float )arg0->TurnTowardDirection(*arg1);
-    resultobj = PyFloat_FromDouble(result);
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x614AC0
-static PyObject *_wrap_ProximityManager_GetNearObjects(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    ProximityManager *arg0;
-    TGPoint3 *arg1;
-    float arg2;
-    bool arg3 = false;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    int tempbool3 = (int) false;
-    ProximityManager::ObjectIterator *result;
-    
-    if(!PyArg_ParseTuple(args,"OOf|i:ProximityManager_GetNearObjects",&argo0,&argo1,&arg2,&tempbool3)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ProximityManager,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg3 = (bool ) tempbool3;
-    result = (ProximityManager::ObjectIterator * )arg0->GetNearObjects(*arg1,arg2,arg3);
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_ProximityManager__ObjectIterator);
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x614CF0
-static PyObject *_wrap_ProximityManager_GetNextObject(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    ProximityManager *arg0;
-    ProximityManager::ObjectIterator *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    ObjectClass *result;
-    
-    if(!PyArg_ParseTuple(args,"OO:ProximityManager_GetNextObject",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ProximityManager,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_ProximityManager__ObjectIterator,1)) == -1) return NULL;
-    result = (ObjectClass * )arg0->GetNextObject(arg1);
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_ObjectClass);
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x614D90
-static PyObject *_wrap_ProximityManager_EndObjectIteration(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    ProximityManager *arg0;
-    ProximityManager::ObjectIterator *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OO:ProximityManager_EndObjectIteration",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ProximityManager,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_ProximityManager__ObjectIterator,1)) == -1) return NULL;
-    arg0->EndObjectIteration(arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x6153C0
-static PyObject *_wrap_ProximityCheck_AddObjectListToCheckList(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    ProximityCheck *arg0;
-    ObjectClass **arg1;
-    int arg2;
-    int arg3;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OOii:ProximityCheck_AddObjectListToCheckList",&argo0,&argo1,&arg2,&arg3)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ProximityCheck,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_p_ObjectClass,1)) == -1) return NULL;
-    arg0->AddObjectListToCheckList(arg1,arg2,arg3);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x639E90
-static PyObject *_wrap_PositionOrientationProperty_SetOrientation(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    PositionOrientationProperty *arg0;
-    TGPoint3 *arg1;
-    TGPoint3 *arg2;
-    TGPoint3 *arg3;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    PyObject * argo2 = 0;
-    PyObject * argo3 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OOOO:PositionOrientationProperty_SetOrientation",&argo0,&argo1,&argo2,&argo3)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_PositionOrientationProperty,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo3,(void **) &arg3,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->SetOrientation(*arg1,*arg2,*arg3);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x63A0A0
-static PyObject *_wrap_PositionOrientationProperty_SetPosition(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    PositionOrientationProperty *arg0;
-    TGPoint3 *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OO:PositionOrientationProperty_SetPosition",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_PositionOrientationProperty,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->SetPosition(*arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x63D560
-static PyObject *_wrap_PhaserProperty_SetOuterShellColor(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    PhaserProperty *arg0;
-    NiColorA *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OO:PhaserProperty_SetOuterShellColor",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_PhaserProperty,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
-    arg0->SetOuterShellColor(*arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x63D650
-static PyObject *_wrap_PhaserProperty_SetInnerShellColor(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    PhaserProperty *arg0;
-    NiColorA *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OO:PhaserProperty_SetInnerShellColor",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_PhaserProperty,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
-    arg0->SetInnerShellColor(*arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x63D740
-static PyObject *_wrap_PhaserProperty_SetOuterCoreColor(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    PhaserProperty *arg0;
-    NiColorA *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OO:PhaserProperty_SetOuterCoreColor",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_PhaserProperty,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
-    arg0->SetOuterCoreColor(*arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x63D830
-static PyObject *_wrap_PhaserProperty_SetInnerCoreColor(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    PhaserProperty *arg0;
-    NiColorA *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OO:PhaserProperty_SetInnerCoreColor",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_PhaserProperty,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
-    arg0->SetInnerCoreColor(*arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x63EEF0
-static PyObject *_wrap_PulseWeaponProperty_SetOrientation(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    PulseWeaponProperty *arg0;
-    TGPoint3 *arg1;
-    TGPoint3 *arg2;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    PyObject * argo2 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OOO:PulseWeaponProperty_SetOrientation",&argo0,&argo1,&argo2)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_PulseWeaponProperty,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->SetOrientation(*arg1,*arg2);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x63FC90
-static PyObject *_wrap_TractorBeamProperty_GetOrientationRight(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TractorBeamProperty *arg0;
-    PyObject * argo0 = 0;
-    TGPoint3 *result;
-    
-    if(!PyArg_ParseTuple(args,"O:TractorBeamProperty_GetOrientationRight",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TractorBeamProperty,1)) == -1) return NULL;
-    result = new TGPoint3(arg0->GetOrientationRight());
-    resultobj = SWIG_NewPointerObj((void *) result, SWIGTYPE_p_TGPoint3);
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x63FD20
-static PyObject *_wrap_TractorBeamProperty_SetOrientation(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TractorBeamProperty *arg0;
-    TGPoint3 *arg1;
-    TGPoint3 *arg2;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    PyObject * argo2 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OOO:TractorBeamProperty_SetOrientation",&argo0,&argo1,&argo2)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TractorBeamProperty,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo2,(void **) &arg2,SWIGTYPE_p_TGPoint3,1)) == -1) return NULL;
-    arg0->SetOrientation(*arg1,*arg2);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x640A60
-static PyObject *_wrap_TractorBeamProperty_SetOuterShellColor(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TractorBeamProperty *arg0;
-    NiColorA *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OO:TractorBeamProperty_SetOuterShellColor",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TractorBeamProperty,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
-    arg0->SetOuterShellColor(*arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x640B50
-static PyObject *_wrap_TractorBeamProperty_SetInnerShellColor(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TractorBeamProperty *arg0;
-    NiColorA *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OO:TractorBeamProperty_SetInnerShellColor",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TractorBeamProperty,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
-    arg0->SetInnerShellColor(*arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x640C40
-static PyObject *_wrap_TractorBeamProperty_SetOuterCoreColor(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TractorBeamProperty *arg0;
-    NiColorA *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OO:TractorBeamProperty_SetOuterCoreColor",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TractorBeamProperty,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
-    arg0->SetOuterCoreColor(*arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x640D30
-static PyObject *_wrap_TractorBeamProperty_SetInnerCoreColor(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TractorBeamProperty *arg0;
-    NiColorA *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OO:TractorBeamProperty_SetInnerCoreColor",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TractorBeamProperty,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
-    arg0->SetInnerCoreColor(*arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x642F70
-static PyObject *_wrap_ShieldProperty_SetShieldGlowColor(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    ShieldProperty *arg0;
-    TGColorA *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OO:ShieldProperty_SetShieldGlowColor",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_ShieldProperty,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGColorA,1)) == -1) return NULL;
-    arg0->SetShieldGlowColor(*arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x6465B0
-static PyObject *_wrap_BlinkingLightProperty_SetColor(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    BlinkingLightProperty *arg0;
-    TGColorA *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OO:BlinkingLightProperty_SetColor",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_BlinkingLightProperty,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGColorA,1)) == -1) return NULL;
-    arg0->SetColor(*arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x5DD2D0
-static PyObject *_wrap_PyEmbed_UnserializeModule(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    char *arg0;
-    TGStream *arg1;
-    PyObject * obj0 = 0;
-    PyObject * argo1 = 0;
-    bool result;
-    
-    if(!PyArg_ParseTuple(args,"OO:PyEmbed_UnserializeModule",&obj0,&argo1)) return NULL;
-    {
-        if (obj0 == Py_None) {
-            arg0 = NULL;
-        } else if (PyString_Check(obj0)) {
-            arg0 = PyString_AsString(obj0);
-        } else {
-            PyErr_Format(PyExc_TypeError, "Expected None or string, %s found", obj0->ob_type->tp_name);
-            return NULL;
-        }
-    }
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_TGStream,1)) == -1) return NULL;
-    result = (bool )PyEmbed::LoadModuleState(arg0,arg1);
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x5DD390
-static PyObject *_wrap_PyEmbed_StartSave(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGStream *arg0;
-    PyObject * argo0 = 0;
-    bool result;
-    
-    if(!PyArg_ParseTuple(args,"O:PyEmbed_StartSave",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGStream,1)) == -1) return NULL;
-    result = (bool )PyEmbed::StartSave(arg0);
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x5DD410
-static PyObject *_wrap_PyEmbed_FinishSave(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGStream *arg0;
-    PyObject * argo0 = 0;
-    bool result;
-    
-    if(!PyArg_ParseTuple(args,"O:PyEmbed_FinishSave",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGStream,1)) == -1) return NULL;
-    result = (bool )PyEmbed::FinishSave(arg0);
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x5DD490
-static PyObject *_wrap_PyEmbed_StartLoad(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGStream *arg0;
-    PyObject * argo0 = 0;
-    bool result;
-    
-    if(!PyArg_ParseTuple(args,"O:PyEmbed_StartLoad",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGStream,1)) == -1) return NULL;
-    result = (bool )PyEmbed::StartLoad(arg0);
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x5DD510
-static PyObject *_wrap_PyEmbed_FinishLoad(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGStream *arg0;
-    PyObject * argo0 = 0;
-    bool result;
-    
-    if(!PyArg_ParseTuple(args,"O:PyEmbed_FinishLoad",&argo0)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGStream,1)) == -1) return NULL;
-    result = (bool )PyEmbed::FinishLoad(arg0);
-    resultobj = PyInt_FromLong((long)result);
-    return resultobj;
-}
-
-// FUNCTION: STBC 0x5EEC50
-static PyObject *_wrap_TGColorA_Copy(PyObject *self, PyObject *args) {
-    PyObject *resultobj;
-    TGColorA *arg0;
-    NiColorA *arg1;
-    PyObject * argo0 = 0;
-    PyObject * argo1 = 0;
-    
-    if(!PyArg_ParseTuple(args,"OO:TGColorA_Copy",&argo0,&argo1)) return NULL;
-    if ((SWIG_ConvertPtr(argo0,(void **) &arg0,SWIGTYPE_p_TGColorA,1)) == -1) return NULL;
-    if ((SWIG_ConvertPtr(argo1,(void **) &arg1,SWIGTYPE_p_NiColorA,1)) == -1) return NULL;
-    arg0->Copy(*arg1);
-    Py_INCREF(Py_None);
-    resultobj = Py_None;
-    return resultobj;
-}
 
 /* The native functions written by hand in PyEmbed.cpp. */
 PyObject *_wrap_IsNull(PyObject *self, PyObject *args);
@@ -82676,7 +82679,6 @@ _swigt__p_HWND,
 
 // FUNCTION: STBC 0x0064C570 _$E972
 // FUNCTION: STBC 0x0064C580 _$E971
-// PARKED: byte-exact; the referent check of the static prefix waits for the complete AppMethods table (the unit .data base)
 static swig_const_info swig_const_table[] = {
 { SWIG_PY_INT,     (char *) "UTOPIA_MAJOR_VERSION_NUMBER", (long) 2, 0, 0, 0},
 { SWIG_PY_INT,     (char *) "UTOPIA_MINOR_VERSION_NUMBER", (long) 0, 0, 0, 0},
@@ -84765,7 +84767,6 @@ static PyObject *SWIG_globals;
 extern "C" 
 #endif
 // FUNCTION: STBC 0x0065A250 _initAppc
-// PARKED: bytes exact since the g_kTextureAnimManager wrappers; WRONG-REFERENT in its tables: _AppMethods ("TGLocDBWrapperSerialize"), swig_const_table ("UTOPIA_MAJOR_VERSION_NUMBER") and swig_types_initial ("_p_KeyboardBinding") hold a string retail places elsewhere
 SWIGEXPORT(void) initAppc(void) {
 PyObject *m, *d;
 int i;

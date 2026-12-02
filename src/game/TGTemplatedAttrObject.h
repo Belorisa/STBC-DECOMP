@@ -5,7 +5,7 @@
 
 	An attribute object with a template: an attribute it does not set
 	itself is looked up in the template object. Streams store the template
-	by ID; ReadFromStream keeps the ID in the pointer until the fix-up pass
+	by ID; UnSerialize keeps the ID in the pointer until the fix-up pass
 	turns it back into the object.
 
 	0x10 bytes. Evidence: the constructor (0x6F2590) calls TGAttrObject's
@@ -34,8 +34,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -52,7 +52,7 @@ public:
 	bool			LookupLocalAttrValue( AttrType type, float *value );
 
 protected:
-	TGAttrObject *	templateObject;			// 0x0C the object's ID between ReadFromStream and PostFixUp
+	TGAttrObject *	templateObject;			// 0x0C the object's ID between UnSerialize and PostFixUp
 };
 
 /*

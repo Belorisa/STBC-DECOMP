@@ -49,8 +49,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -62,9 +62,9 @@ public:
 	virtual void	SetPosition( float x, float y, bool layout = true );
 	virtual void	Move( float dx, float dy, bool layout = true );
 	virtual void	Layout( void );
-	virtual void	VirtualSlot60( void );
-	virtual void	VirtualSlot61( NiPoint2 *offset );
-	virtual void	VirtualSlot62( TGRect *clipRect );
+	virtual void	ReleasePolys( void );
+	virtual void	MovePolys( NiPoint2 *offset );
+	virtual void	ClipPolys( TGRect *clipRect );
 
 	static TGIcon *	Create( char *groupName, int iconNum, NiColorA *color = NULL ) { return new TGIcon( groupName, iconNum, color ); }
 	static TGIcon *	Cast( TGObject *object );

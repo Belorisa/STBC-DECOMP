@@ -43,10 +43,10 @@
 // FUNCTION: STBC 0x006b6cb0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006b7750 _$E64
-// FUNCTION: STBC 0x006b7760 _$E63
-// FUNCTION: STBC 0x006b7770 _$E68
-// FUNCTION: STBC 0x006b7780 _$E67
+// FUNCTION: STBC 0x006b7750 _$E71
+// FUNCTION: STBC 0x006b7760 _$E70
+// FUNCTION: STBC 0x006b7770 _$E75
+// FUNCTION: STBC 0x006b7780 _$E74
 // FUNCTION: STBC 0x006b7790 _$E79
 // FUNCTION: STBC 0x006b77a0 _$E78
 // FUNCTION: STBC 0x006b77b0 _$E83
@@ -55,14 +55,14 @@
 // FUNCTION: STBC 0x006b77e0 _$E86
 // FUNCTION: STBC 0x006b77f0 _$E91
 // FUNCTION: STBC 0x006b7800 _$E90
-// FUNCTION: STBC 0x006b7810 _$E215
-// FUNCTION: STBC 0x006b7820 _$E214
-// FUNCTION: STBC 0x006b7830 _$E157
-// FUNCTION: STBC 0x006b7840 _$E156
-// FUNCTION: STBC 0x006b7850 _$E170
-// FUNCTION: STBC 0x006b7860 _$E169
-// FUNCTION: STBC 0x006b7870 _$E220
-// FUNCTION: STBC 0x006b7880 _$E219
+// FUNCTION: STBC 0x006b7810 _$E113
+// FUNCTION: STBC 0x006b7820 _$E112
+// FUNCTION: STBC 0x006b7830 _$E120
+// FUNCTION: STBC 0x006b7840 _$E119
+// FUNCTION: STBC 0x006b7850 _$E133
+// FUNCTION: STBC 0x006b7860 _$E132
+// FUNCTION: STBC 0x006b7870 _$E138
+// FUNCTION: STBC 0x006b7880 _$E137
 // FUNCTION: STBC 0x006b7890 _$E225
 // FUNCTION: STBC 0x006b78a0 _$E224
 // FUNCTION: STBC 0x006b78b0 _$E229
@@ -71,28 +71,28 @@
 // FUNCTION: STBC 0x006b7980 _$E232
 // FUNCTION: STBC 0x006b7990 _$E240
 // FUNCTION: STBC 0x006b79a0 _$E239
-// FUNCTION: STBC 0x006b7a00 _$E265
-// FUNCTION: STBC 0x006b7a10 _$E264
-// FUNCTION: STBC 0x006b7a70 _$E269
-// FUNCTION: STBC 0x006b7a80 _$E268
-// FUNCTION: STBC 0x006b7a90 _$E115
-// FUNCTION: STBC 0x006b7aa0 _$E114
+// FUNCTION: STBC 0x006b7a00 _$E262
+// FUNCTION: STBC 0x006b7a10 _$E261
+// FUNCTION: STBC 0x006b7a70 _$E266
+// FUNCTION: STBC 0x006b7a80 _$E265
+// FUNCTION: STBC 0x006b7a90 _$E143
+// FUNCTION: STBC 0x006b7aa0 _$E142
 // FUNCTION: STBC 0x006b7ab0 _$E251
 // FUNCTION: STBC 0x006b7ac0 _$E250
-// FUNCTION: STBC 0x006b7ad0 _$E258
-// FUNCTION: STBC 0x006b7ae0 _$E257
-// FUNCTION: STBC 0x006b7af0 _$E281
-// FUNCTION: STBC 0x006b7b00 _$E280
+// FUNCTION: STBC 0x006b7ad0 _$E255
+// FUNCTION: STBC 0x006b7ae0 _$E254
+// FUNCTION: STBC 0x006b7af0 _$E278
+// FUNCTION: STBC 0x006b7b00 _$E277
 // FUNCTION: STBC 0x006b7b10 _$E285
 // FUNCTION: STBC 0x006b7b20 _$E284
 // FUNCTION: STBC 0x006b7b30 _$E325
 // FUNCTION: STBC 0x006b7b40 _$E324
 // FUNCTION: STBC 0x006b7b50 _$E331
 // FUNCTION: STBC 0x006b7b60 _$E330
-// FUNCTION: STBC 0x006b7b70 _$E273
-// FUNCTION: STBC 0x006b7b80 _$E272
-// FUNCTION: STBC 0x006b7b90 _$E277
-// FUNCTION: STBC 0x006b7ba0 _$E276
+// FUNCTION: STBC 0x006b7b70 _$E270
+// FUNCTION: STBC 0x006b7b80 _$E269
+// FUNCTION: STBC 0x006b7b90 _$E274
+// FUNCTION: STBC 0x006b7ba0 _$E273
 // FUNCTION: STBC 0x006b7bb0 _$E289
 // FUNCTION: STBC 0x006b7bc0 _$E288
 // FUNCTION: STBC 0x006b7c70 _$E293
@@ -109,12 +109,12 @@
 // FUNCTION: STBC 0x006b7d50 _$E312
 // FUNCTION: STBC 0x006b7d60 _$E317
 // FUNCTION: STBC 0x006b7d70 _$E316
-// FUNCTION: STBC 0x006b7d80 _$E120
-// FUNCTION: STBC 0x006b7d90 _$E119
+// FUNCTION: STBC 0x006b7d80 _$E148
+// FUNCTION: STBC 0x006b7d90 _$E147
 // FUNCTION: STBC 0x006b7da0 _$E321
 // FUNCTION: STBC 0x006b7db0 _$E320
-// FUNCTION: STBC 0x006b7dc0 _$E125
-// FUNCTION: STBC 0x006b7dd0 _$E124
+// FUNCTION: STBC 0x006b7dc0 _$E153
+// FUNCTION: STBC 0x006b7dd0 _$E152
 // FUNCTION: STBC 0x006b7de0 _$E335
 // FUNCTION: STBC 0x006b7df0 _$E334
 // FUNCTION: STBC 0x006b7e00 _$E339
@@ -123,42 +123,42 @@
 // FUNCTION: STBC 0x006b7e30 _$E342
 // FUNCTION: STBC 0x006b7e40 _$E347
 // FUNCTION: STBC 0x006b7e50 _$E346
-// FUNCTION: STBC 0x006b7e60 _$E134
-// FUNCTION: STBC 0x006b7e70 _$E133
+// FUNCTION: STBC 0x006b7e60 _$E162
+// FUNCTION: STBC 0x006b7e70 _$E161
 // FUNCTION: STBC 0x006b7e80 _$E351
 // FUNCTION: STBC 0x006b7e90 _$E350
 // FUNCTION: STBC 0x006b7ea0 _$E355
 // FUNCTION: STBC 0x006b7eb0 _$E354
 // FUNCTION: STBC 0x006b7ec0 _$E359
 // FUNCTION: STBC 0x006b7ed0 _$E358
-// FUNCTION: STBC 0x006b7ee0 _$E140
-// FUNCTION: STBC 0x006b7ef0 _$E139
-// FUNCTION: STBC 0x006b7f00 _$E145
-// FUNCTION: STBC 0x006b7f10 _$E144
-// FUNCTION: STBC 0x006b7f20 _$E175
-// FUNCTION: STBC 0x006b7f30 _$E174
+// FUNCTION: STBC 0x006b7ee0 _$E168
+// FUNCTION: STBC 0x006b7ef0 _$E167
+// FUNCTION: STBC 0x006b7f00 _$E173
+// FUNCTION: STBC 0x006b7f10 _$E172
+// FUNCTION: STBC 0x006b7f20 _$E183
+// FUNCTION: STBC 0x006b7f30 _$E182
 // FUNCTION: STBC 0x006b7f40 _$E363
 // FUNCTION: STBC 0x006b7f50 _$E362
-// FUNCTION: STBC 0x006b7f60 _$E180
-// FUNCTION: STBC 0x006b7f70 _$E179
+// FUNCTION: STBC 0x006b7f60 _$E188
+// FUNCTION: STBC 0x006b7f70 _$E187
 // FUNCTION: STBC 0x006b7f80 _$E367
 // FUNCTION: STBC 0x006b7f90 _$E366
 // FUNCTION: STBC 0x006b7fa0 _$E371
 // FUNCTION: STBC 0x006b7fb0 _$E370
-// FUNCTION: STBC 0x006b7fc0 _$E185
-// FUNCTION: STBC 0x006b7fd0 _$E184
+// FUNCTION: STBC 0x006b7fc0 _$E193
+// FUNCTION: STBC 0x006b7fd0 _$E192
 // FUNCTION: STBC 0x006b7fe0 _$E375
 // FUNCTION: STBC 0x006b7ff0 _$E374
-// FUNCTION: STBC 0x006b8000 _$E150
-// FUNCTION: STBC 0x006b8010 _$E149
+// FUNCTION: STBC 0x006b8000 _$E178
+// FUNCTION: STBC 0x006b8010 _$E177
 // FUNCTION: STBC 0x006b8020 _$E379
 // FUNCTION: STBC 0x006b8030 _$E378
 // FUNCTION: STBC 0x006b8040 _$E383
 // FUNCTION: STBC 0x006b8050 _$E382
-// FUNCTION: STBC 0x006b8060 _$E190
-// FUNCTION: STBC 0x006b8070 _$E189
-// FUNCTION: STBC 0x006b8080 _$E195
-// FUNCTION: STBC 0x006b8090 _$E194
+// FUNCTION: STBC 0x006b8060 _$E198
+// FUNCTION: STBC 0x006b8070 _$E197
+// FUNCTION: STBC 0x006b8080 _$E203
+// FUNCTION: STBC 0x006b8090 _$E202
 // FUNCTION: STBC 0x006b80a0 _$E387
 // FUNCTION: STBC 0x006b80b0 _$E386
 // FUNCTION: STBC 0x006b80c0 _$E391
@@ -175,14 +175,14 @@
 // FUNCTION: STBC 0x006b8170 _$E410
 // FUNCTION: STBC 0x006b8180 _$E415
 // FUNCTION: STBC 0x006b8190 _$E414
-// FUNCTION: STBC 0x006b81a0 _$E200
-// FUNCTION: STBC 0x006b81b0 _$E199
+// FUNCTION: STBC 0x006b81a0 _$E208
+// FUNCTION: STBC 0x006b81b0 _$E207
 // FUNCTION: STBC 0x006b81c0 _$E419
 // FUNCTION: STBC 0x006b81d0 _$E418
-// FUNCTION: STBC 0x006b81e0 _$E205
-// FUNCTION: STBC 0x006b81f0 _$E204
-// FUNCTION: STBC 0x006b8200 _$E210
-// FUNCTION: STBC 0x006b8210 _$E209
+// FUNCTION: STBC 0x006b81e0 _$E213
+// FUNCTION: STBC 0x006b81f0 _$E212
+// FUNCTION: STBC 0x006b8200 _$E218
+// FUNCTION: STBC 0x006b8210 _$E217
 
 // The class handler table's initialiser and exit-time destructor.
 // FUNCTION: STBC 0x006b3890 _$E425
@@ -213,26 +213,26 @@ TGMessageUnSerializer TGNetwork::messageTypes[MESSAGE_TYPE_TABLE_SIZE];
 
 /*
 ================
-TGNetwork::VirtualSlot24
+TGNetwork::OpenConnection
 
 Opens the connection; a network that can't connect does nothing.
 ================
 */
 // FUNCTION: STBC 0x006b39a0
-int TGNetwork::VirtualSlot24( char *address, bool isHost, TGString *password ) {
+int TGNetwork::OpenConnection( char *address, bool isHost, TGString *password ) {
 	bootReason = 0;
 	return TGNETWORK_OKAY;
 }
 
 /*
 ================
-TGNetwork::VirtualSlot25
+TGNetwork::CloseConnection
 
 Drops a connection that is open or being opened.
 ================
 */
 // FUNCTION: STBC 0x006b39b0
-int TGNetwork::VirtualSlot25( void ) {
+int TGNetwork::CloseConnection( void ) {
 	if ( connectStatus == TGNETWORK_CONNECTED || connectStatus == TGNETWORK_CONNECT_IN_PROGRESS ) {
 		connectStatus = TGNETWORK_ERROR_NOT_CONNECTED;
 		return TGNETWORK_OKAY;
@@ -242,31 +242,31 @@ int TGNetwork::VirtualSlot25( void ) {
 
 /*
 ================
-TGNetwork::VirtualSlot27
+TGNetwork::ReceivePacket
 ================
 */
 // FUNCTION: STBC 0x006b39d0
-char *TGNetwork::VirtualSlot27( int *length, int *address ) {
+char *TGNetwork::ReceivePacket( int *length, int *address ) {
 	return NULL;
 }
 
 /*
 ================
-TGNetwork::VirtualSlot28
+TGNetwork::SendPacket
 ================
 */
 // FUNCTION: STBC 0x006b39e0
-bool TGNetwork::VirtualSlot28( int address, char *data, int length ) {
+bool TGNetwork::SendPacket( int address, char *data, int length ) {
 	return true;
 }
 
 /*
 ================
-TGNetwork::VirtualSlot26
+TGNetwork::CanSend
 ================
 */
 // FUNCTION: STBC 0x006b39f0
-bool TGNetwork::VirtualSlot26( int ) {
+bool TGNetwork::CanSend( int ) {
 	return true;
 }
 
@@ -291,17 +291,17 @@ TGNetwork::TGNetwork( void ) {
 	}
 	connectStatus = TGNETWORK_ERROR_NOT_CONNECTED;
 	localID = -1;
-	unknown1C = 0;
+	localAddress = 0;
 	hostID = HOST_PLAYER_ID;
-	unknown24 = 0;
+	hostAddress = 0;
 	isHost = false;
-	unknownA8 = 0x8000;
-	unknown10C = true;
-	unknownB0 = 0;
+	maxQueuedMessages = 0x8000;
+	sendEnabled = true;
+	sendStartIndex = 0;
 	sendTimeout = 360.0f;
 	connectionTimeout = 45.0f;
 	lastHostPingTime = g_kSystemWrapper.GetTimeInSeconds();
-	unknownAC = 0x400;
+	maxPacketSize = 0x400;
 	bootReason = 0;
 	profiling = false;
 	nextPlayerID = FIRST_PLAYER_ID;
@@ -311,8 +311,8 @@ TGNetwork::TGNetwork( void ) {
 	playerIDInUse[HOST_PLAYER_ID] = true;
 	playerIDInUse[0x5C] = true;
 	encryptor = new TGEncrypt;
-	unknown10F = false;
-	unknown10D = false;
+	sendConnectMessage = false;
+	connectionClosed = false;
 }
 
 /*
@@ -358,7 +358,7 @@ int TGNetwork::Connect( char *address, TGString *password ) {
 	} else {
 		isHost = false;
 	}
-	int result = VirtualSlot24( address, isHost, password );
+	int result = OpenConnection( address, isHost, password );
 	if ( result == TGNETWORK_OKAY ) {
 		if ( isHost ) {
 			connectStatus = TGNETWORK_CONNECTED;
@@ -369,9 +369,9 @@ int TGNetwork::Connect( char *address, TGString *password ) {
 			g_kEventManager.AddEvent( event );
 		} else {
 			connectStatus = TGNETWORK_CONNECT_IN_PROGRESS;
-			unknown10F = true;
+			sendConnectMessage = true;
 		}
-		unknown10D = false;
+		connectionClosed = false;
 		if ( password != NULL ) {
 			SetPassword( password );
 		} else {
@@ -409,7 +409,7 @@ int TGNetwork::Disconnect( void ) {
 		message->SetBackoffFactor( 0.5f );
 		char data[5];
 		data[0] = (char)localID;
-		memcpy( &data[1], &unknown1C, sizeof( unknown1C ) );
+		memcpy( &data[1], &localAddress, sizeof( localAddress ) );
 		message->SetData( data, sizeof( data ) );
 		SendTGMessage( hostID, message, 0 );
 
@@ -445,7 +445,7 @@ int TGNetwork::Disconnect( void ) {
 				TGNetPlayer *player = players[i];
 				if ( !player->disconnected ) {
 					TGMessage *pending;
-					for ( pending = player->unknown64.GetFirst(); pending != NULL; pending = player->unknown64.GetNext() ) {
+					for ( pending = player->queuedMessages.GetFirst(); pending != NULL; pending = player->queuedMessages.GetNext() ) {
 						if ( pending->VirtualSlot00() == TGDISCONNECTMESSAGE_TYPE ) {
 							break;
 						}
@@ -453,7 +453,7 @@ int TGNetwork::Disconnect( void ) {
 					if ( pending != NULL ) {
 						break;
 					}
-					for ( pending = player->unknown80.GetFirst(); pending != NULL; pending = player->unknown80.GetNext() ) {
+					for ( pending = player->unacknowledgedMessages.GetFirst(); pending != NULL; pending = player->unacknowledgedMessages.GetNext() ) {
 						if ( pending->VirtualSlot00() == TGDISCONNECTMESSAGE_TYPE ) {
 							break;
 						}
@@ -473,10 +473,10 @@ int TGNetwork::Disconnect( void ) {
 
 	WriteProfile();
 	playerList.DeleteAllPlayers();
-	unknown38.DeleteAll();
-	unknown54.DeleteAll();
-	unknown70.DeleteAll();
-	unknown8C.DeleteAll();
+	receivedMessages.DeleteAll();
+	receivedGuaranteedMessages.DeleteAll();
+	receivedSystemMessages.DeleteAll();
+	receivedGuaranteedSystemMessages.DeleteAll();
 	unknownC4.DeleteAll();
 	groups.DeleteAll();
 
@@ -485,7 +485,7 @@ int TGNetwork::Disconnect( void ) {
 	event->SetDestination( this );
 	event->SetSource( this );
 	g_kEventManager.AddEvent( event );
-	return VirtualSlot25();
+	return CloseConnection();
 }
 
 /*
@@ -509,11 +509,11 @@ void TGNetwork::Update( void ) {
 
 	float now = g_kSystemWrapper.GetTimeInSeconds();
 	if ( connectStatus == TGNETWORK_CONNECT_IN_PROGRESS ) {
-		if ( unknown10F ) {
-			unknown10F = false;
+		if ( sendConnectMessage ) {
+			sendConnectMessage = false;
 			TGConnectMessage *message = new TGConnectMessage;
 			char data[256];
-			memcpy( &data[0], &unknown1C, sizeof( unknown1C ) );
+			memcpy( &data[0], &localAddress, sizeof( localAddress ) );
 			g_kSystemWrapper.SetRandomSeed( g_kSystemWrapper.GetTimeInMilliseconds() + g_kSystemWrapper.GetTimeElapsedInMilliseconds() );
 			int key;
 			do {
@@ -587,8 +587,8 @@ void TGNetwork::Update( void ) {
 			}
 		} while ( i < count );
 	} else {
-		if ( now - lastHostPingTime > connectionTimeout || unknown10D ) {
-			if ( !unknown10D ) {
+		if ( now - lastHostPingTime > connectionTimeout || connectionClosed ) {
+			if ( !connectionClosed ) {
 				SetBootReason( TIMED_OUT );
 			}
 			Disconnect();
@@ -621,13 +621,13 @@ int TGNetwork::CreateLocalPlayer( TGString *name ) {
 		return TGNETWORK_ERROR_NOT_CONNECTED;
 	}
 	if ( playerList.GetPlayerByNetID( localID ) == NULL ) {
-		TGNetPlayer *player = CreatePlayer( localID, unknown1C );
-		player->connectAddress = unknown1C;
+		TGNetPlayer *player = CreatePlayer( localID, localAddress );
+		player->connectAddress = localAddress;
 	}
 	if ( localID != hostID ) {
 		if ( playerList.GetPlayerByNetID( hostID ) == NULL ) {
-			TGNetPlayer *player = CreatePlayer( hostID, unknown24 );
-			player->connectAddress = unknown24;
+			TGNetPlayer *player = CreatePlayer( hostID, hostAddress );
+			player->connectAddress = hostAddress;
 		}
 	}
 	SetName( name );
@@ -644,7 +644,7 @@ int TGNetwork::DeleteLocalPlayer( void ) {
 	if ( connectStatus != TGNETWORK_CONNECTED ) {
 		return TGNETWORK_ERROR_NOT_CONNECTED;
 	}
-	VirtualSlot29( localID );
+	DeletePlayer( localID );
 	return TGNETWORK_OKAY;
 }
 
@@ -669,7 +669,7 @@ int TGNetwork::SetName( TGString *name ) {
 		TGMessage *message = new TGNameChangeMessage;
 		char buffer[256];
 		buffer[0] = localID;
-		*(int *)&buffer[1] = unknown1C;
+		*(int *)&buffer[1] = localAddress;
 		memcpy( &buffer[5], name->c_str(), ( name->length() + 1 ) * sizeof( wchar_t ) );
 		message->SetData( buffer, ( name->length() + 1 ) * sizeof( wchar_t ) + 5 );
 		SendTGMessage( hostID, message, 0 );
@@ -708,7 +708,7 @@ char *TGNetwork::GetCName( void ) {
 	if ( connectStatus == TGNETWORK_CONNECTED ) {
 		TGNetPlayer *player = playerList.GetPlayerByNetID( localID );
 		if ( player != NULL ) {
-			return player->name.Unknown6F56F0();
+			return player->name.GetCString();
 		}
 	}
 	return NULL;
@@ -735,7 +735,7 @@ int TGNetwork::SendTGMessage( int toID, TGMessage *message, int address ) {
 		int result = TGNETWORK_ERROR_INVALID_ADDRESS;
 		if ( player != NULL ) {
 			result = QueueMessage( message, player );
-			player->unknown30 = g_kSystemWrapper.GetTimeInSeconds();
+			player->lastSendTime = g_kSystemWrapper.GetTimeInSeconds();
 		}
 		return result;
 	}
@@ -761,7 +761,7 @@ int TGNetwork::SendTGMessage( int toID, TGMessage *message, int address ) {
 					result = error;
 					break;
 				}
-				player->unknown30 = g_kSystemWrapper.GetTimeInSeconds();
+				player->lastSendTime = g_kSystemWrapper.GetTimeInSeconds();
 			}
 		}
 		if ( !messageSent ) {
@@ -774,14 +774,14 @@ int TGNetwork::SendTGMessage( int toID, TGMessage *message, int address ) {
 	TGNetPlayer *player = playerList.GetPlayerByNetID( toID );
 	if ( player == NULL ) {
 		if ( toID == hostID ) {
-			player = CreatePlayer( toID, unknown24 );
-			player->connectAddress = unknown24;
+			player = CreatePlayer( toID, hostAddress );
+			player->connectAddress = hostAddress;
 		} else {
 			return TGNETWORK_ERROR_INVALID_ADDRESS;
 		}
 	}
 	int result = QueueMessage( message, player );
-	player->unknown30 = g_kSystemWrapper.GetTimeInSeconds();
+	player->lastSendTime = g_kSystemWrapper.GetTimeInSeconds();
 	if ( toID == hostID ) {
 		lastSendToHostTime = g_kSystemWrapper.GetTimeInSeconds();
 	}
@@ -800,7 +800,7 @@ int TGNetwork::SendTGMessageToGroup( char *groupName, TGMessage *message ) {
 	if ( connectStatus != TGNETWORK_CONNECTED && connectStatus != TGNETWORK_CONNECT_IN_PROGRESS ) {
 		return TGNETWORK_ERROR_NOT_CONNECTED;
 	}
-	TGNetGroup *group = groups.Get( groupName );
+	TGNetGroup *group = groups.GetItem( groupName );
 	if ( group != NULL ) {
 		return SendTGMessageToGroup( group, message );
 	}
@@ -843,7 +843,7 @@ int TGNetwork::SendTGMessageToGroup( TGNetGroup *group, TGMessage *message ) {
 					result = error;
 					break;
 				}
-				player->unknown30 = g_kSystemWrapper.GetTimeInSeconds();
+				player->lastSendTime = g_kSystemWrapper.GetTimeInSeconds();
 			} else {
 				members->DeleteAt( i );
 				i--;
@@ -878,19 +878,19 @@ int TGNetwork::QueueMessage( TGMessage *message, TGNetPlayer *player ) {
 	unsigned short sequenceNumber = 0;
 	if ( message->VirtualSlot00() < TGMESSAGE_TYPE ) {
 		if ( message->IsGuaranteed() ) {
-			sequenceNumber = player->unknown26;
+			sequenceNumber = player->nextSystemSequence;
 			sequenceKind = 2;
 		}
 	} else {
 		if ( message->IsGuaranteed() ) {
-			sequenceNumber = player->unknown2A;
+			sequenceNumber = player->nextSequence;
 			sequenceKind = 1;
 		}
 	}
 
 	int count;
-	TGMessage **parts = message->BreakUpMessage( &count, unknownAC - 100 );
-	if ( player->unknown64.GetCount() + count >= unknownA8 ) {
+	TGMessage **parts = message->BreakUpMessage( &count, maxPacketSize - 100 );
+	if ( player->queuedMessages.GetCount() + count >= maxQueuedMessages ) {
 		delete message;
 		return TGNETWORK_ERROR_TOO_MANY_SENDS_PENDING;
 	}
@@ -899,15 +899,15 @@ int TGNetwork::QueueMessage( TGMessage *message, TGNetPlayer *player ) {
 		part->SetToID( player->netID );
 		part->SetSequenceNumber( sequenceNumber );
 		if ( part->IsHighPriority() ) {
-			player->unknown64.AddHead( part );
+			player->queuedMessages.AddHead( part );
 		} else {
-			player->unknown64.AddTail( part );
+			player->queuedMessages.AddTail( part );
 		}
 	}
 	if ( sequenceKind == 1 ) {
-		player->unknown2A++;
+		player->nextSequence++;
 	} else if ( sequenceKind == 2 ) {
-		player->unknown26++;
+		player->nextSystemSequence++;
 	}
 	delete [] parts;
 	return TGNETWORK_OKAY;
@@ -915,14 +915,14 @@ int TGNetwork::QueueMessage( TGMessage *message, TGNetPlayer *player ) {
 
 /*
 ================
-TGNetwork::Unknown6B51E0
+TGNetwork::BroadcastToClients
 
 Sends a copy of the message to every player but the host and the ones
 that have gone; the last error, or 0.
 ================
 */
 // FUNCTION: STBC 0x006b51e0
-int TGNetwork::Unknown6B51E0( TGMessage *message ) {
+int TGNetwork::BroadcastToClients( TGMessage *message ) {
 	if ( connectStatus != TGNETWORK_CONNECTED ) {
 		return TGNETWORK_ERROR_NOT_CONNECTED;
 	}
@@ -934,7 +934,7 @@ int TGNetwork::Unknown6B51E0( TGMessage *message ) {
 		if ( player->netID != hostID && !player->disconnected ) {
 			TGMessage *copy = message->Copy();
 			int error = QueueMessage( copy, player );
-			player->unknown30 = g_kSystemWrapper.GetTimeInSeconds();
+			player->lastSendTime = g_kSystemWrapper.GetTimeInSeconds();
 			if ( error != TGNETWORK_OKAY ) {
 				result = error;
 			}
@@ -982,10 +982,10 @@ TGMessage *TGNetwork::GetNextMessage( bool peek ) {
 
 	TGMessage *result = NULL;
 	while ( true ) {
-		TGMessage *message = unknown38.GetFirst();
+		TGMessage *message = receivedMessages.GetFirst();
 		if ( message != NULL && message->IsHighPriority() ) {
 			if ( !peek ) {
-				unknown38.RemoveAt( 0 );
+				receivedMessages.RemoveAt( 0 );
 			}
 			return message;
 		}
@@ -993,25 +993,25 @@ TGMessage *TGNetwork::GetNextMessage( bool peek ) {
 		int index = 0;
 		TGNetPlayer *player;
 		TGMessage *next = NULL;
-		TGMessage *guaranteed = unknown54.GetFirst();
+		TGMessage *guaranteed = receivedGuaranteedMessages.GetFirst();
 		while ( guaranteed != NULL ) {
 			player = playerList.GetPlayerByNetID( guaranteed->GetFromID() );
 			if ( player == NULL ) {
-				unknown54.DeleteAt( index );
+				receivedGuaranteedMessages.DeleteAt( index );
 				index--;
-			} else if ( player->unknown28 == guaranteed->GetSequenceNumber() ) {
+			} else if ( player->expectedSequence == guaranteed->GetSequenceNumber() ) {
 				if ( !guaranteed->IsMultiPart() ) {
 					next = guaranteed;
 				}
 				break;
 			} else {
-				int age = guaranteed->GetSequenceNumber() - player->unknown28;
+				int age = guaranteed->GetSequenceNumber() - player->expectedSequence;
 				if ( age < 0 && age > -0x4000 ) {
-					unknown54.DeleteAt( index );
+					receivedGuaranteedMessages.DeleteAt( index );
 					index--;
 				}
 			}
-			guaranteed = unknown54.GetNext();
+			guaranteed = receivedGuaranteedMessages.GetNext();
 			index++;
 		}
 
@@ -1019,20 +1019,20 @@ TGMessage *TGNetwork::GetNextMessage( bool peek ) {
 			if ( message != NULL ) {
 				if ( next->GetTimeStamp() < message->GetTimeStamp() ) {
 					result = next;
-					player->unknown28 = next->GetSequenceNumber() + 1;
-					unknown54.RemoveAt( index );
+					player->expectedSequence = next->GetSequenceNumber() + 1;
+					receivedGuaranteedMessages.RemoveAt( index );
 				} else {
 					result = message;
-					unknown38.RemoveAt( 0 );
+					receivedMessages.RemoveAt( 0 );
 				}
 			} else {
 				result = next;
-				player->unknown28 = next->GetSequenceNumber() + 1;
-				unknown54.RemoveAt( index );
+				player->expectedSequence = next->GetSequenceNumber() + 1;
+				receivedGuaranteedMessages.RemoveAt( index );
 			}
 		} else if ( message != NULL ) {
 			result = message;
-			unknown38.RemoveAt( 0 );
+			receivedMessages.RemoveAt( 0 );
 		}
 
 		if ( result == NULL || result->VirtualSlot00() != TGDONOTHINGMESSAGE_TYPE ) {
@@ -1079,24 +1079,24 @@ the players marked disconnected for DISCONNECT_TIMEOUT seconds are let go.
 // FUNCTION: STBC 0x006b55b0
 // PARKED: same calls, branches and inline set; retail gives the spilled this the frame slot below the packet cursor (this build swaps the two) and loads the free space into eax rather than ebp before the profile's header-size call
 void TGNetwork::SendMessages( void ) {
-	if ( !unknown10C ) {
+	if ( !sendEnabled ) {
 		return;
 	}
 
 	TGNetPlayer **players = playerList.GetPlayerList();
 	int count = playerList.GetNumPlayers();
 	int remaining = count;
-	int index = unknownB0 + 1;
+	int index = sendStartIndex + 1;
 	if ( index >= count ) {
 		index = 0;
 	}
-	unknownB0 = index;
+	sendStartIndex = index;
 
-	char *packet = new char[unknownAC];
+	char *packet = new char[maxPacketSize];
 	while ( remaining != 0 ) {
 		TGNetPlayer *player = players[index];
 		int address = player->GetNetAddress();
-		if ( !VirtualSlot26( address ) ) {
+		if ( !CanSend( address ) ) {
 			index++;
 			if ( index >= count ) {
 				index = 0;
@@ -1105,13 +1105,13 @@ void TGNetwork::SendMessages( void ) {
 			continue;
 		}
 
-		if ( player->unknown64.GetCount() > 0 || player->unknown9C.GetCount() > 0 || player->unknown80.GetCount() > 0 ) {
+		if ( player->queuedMessages.GetCount() > 0 || player->queuedAcks.GetCount() > 0 || player->unacknowledgedMessages.GetCount() > 0 ) {
 			int numMessages = 0;
-			int space = unknownAC - 2;
+			int space = maxPacketSize - 2;
 			char *data = packet + 2;
 
-			if ( player->unknown9C.GetCount() > 0 ) {
-				for ( TGMessage *ack = player->unknown9C.GetFirst(); ack != NULL; ack = player->unknown9C.GetNext() ) {
+			if ( player->queuedAcks.GetCount() > 0 ) {
+				for ( TGMessage *ack = player->queuedAcks.GetFirst(); ack != NULL; ack = player->queuedAcks.GetNext() ) {
 					if ( ack->ReadyToResend() && ack->GetNumRetries() < 3 ) {
 						int size = ack->Serialize( data, space );
 						if ( size == 0 ) {
@@ -1129,8 +1129,8 @@ void TGNetwork::SendMessages( void ) {
 				}
 			}
 
-			if ( player->unknown80.GetCount() > 0 && numMessages < 255 ) {
-				for ( TGMessage *message = player->unknown80.GetFirst(); message != NULL; message = player->unknown80.GetNext() ) {
+			if ( player->unacknowledgedMessages.GetCount() > 0 && numMessages < 255 ) {
+				for ( TGMessage *message = player->unacknowledgedMessages.GetFirst(); message != NULL; message = player->unacknowledgedMessages.GetNext() ) {
 					if ( message->ReadyToResend() ) {
 						int size = message->Serialize( data, space );
 						if ( size != 0 ) {
@@ -1143,18 +1143,18 @@ void TGNetwork::SendMessages( void ) {
 						break;
 					}
 					if ( g_kSystemWrapper.GetTimeInSeconds() - message->GetFirstSendTime() > sendTimeout ) {
-						player->unknown80.DeleteAt( player->unknown80.GetCursorIndex() );
+						player->unacknowledgedMessages.DeleteAt( player->unacknowledgedMessages.GetCursorIndex() );
 					}
 				}
 			}
 
-			if ( player->unknown64.GetCount() > 0 && numMessages < 255 ) {
-				TGMessage *message = player->unknown64.GetFirst();
+			if ( player->queuedMessages.GetCount() > 0 && numMessages < 255 ) {
+				TGMessage *message = player->queuedMessages.GetFirst();
 				bool first = true;
 				while ( message != NULL ) {
 					if ( !message->IsAggregate() ) {
 						if ( !first ) {
-							message = player->unknown64.GetNext();
+							message = player->queuedMessages.GetNext();
 							continue;
 						}
 						first = false;
@@ -1164,7 +1164,7 @@ void TGNetwork::SendMessages( void ) {
 						break;
 					}
 					numMessages++;
-					player->unknown64.RemoveAt( player->unknown64.GetCursorIndex() );
+					player->queuedMessages.RemoveAt( player->queuedMessages.GetCursorIndex() );
 					if ( message->IsGuaranteed() ) {
 						float now = g_kSystemWrapper.GetTimeInSeconds();
 						message->SetTimeStamp( now );
@@ -1172,7 +1172,7 @@ void TGNetwork::SendMessages( void ) {
 						message->SetBackoffTime( message->GetFirstResendTime() );
 						message->SetNumRetries( 0 );
 						if ( sendTimeout > 0.0f ) {
-							player->unknown80.AddTail( message );
+							player->unacknowledgedMessages.AddTail( message );
 						} else {
 							delete message;
 						}
@@ -1184,12 +1184,12 @@ void TGNetwork::SendMessages( void ) {
 					if ( numMessages >= 255 ) {
 						break;
 					}
-					message = player->unknown64.GetNext();
+					message = player->queuedMessages.GetNext();
 				}
 			}
 
-			if ( ( numMessages > 0 || player->IsDisconnected() ) && player->unknown9C.GetCount() > 0 ) {
-				for ( TGMessage *ack = player->unknown9C.GetFirst(); ack != NULL; ack = player->unknown9C.GetNext() ) {
+			if ( ( numMessages > 0 || player->IsDisconnected() ) && player->queuedAcks.GetCount() > 0 ) {
+				for ( TGMessage *ack = player->queuedAcks.GetFirst(); ack != NULL; ack = player->queuedAcks.GetNext() ) {
 					if ( ack->ReadyToResend() && ack->GetNumRetries() >= 3 ) {
 						int size = ack->Serialize( data, space );
 						if ( size == 0 ) {
@@ -1199,7 +1199,7 @@ void TGNetwork::SendMessages( void ) {
 						numMessages++;
 						ack->IncrementNumRetries();
 						if ( ack->GetNumRetries() >= 9 ) {
-							player->unknown9C.DeleteAt( player->unknown9C.GetCursorIndex() );
+							player->queuedAcks.DeleteAt( player->queuedAcks.GetCursorIndex() );
 						}
 						data += size;
 						space -= size;
@@ -1214,18 +1214,18 @@ void TGNetwork::SendMessages( void ) {
 				packet[0] = (char)localID;
 				packet[1] = (char)numMessages;
 				if ( profiling && player->GetNetID() != localID ) {
-					int size = unknownAC - space;
+					int size = maxPacketSize - space;
 					player->AddBytesSent( size, GetIPPacketHeaderSize() );
 					TGNetPlayer *localPlayer = playerList.GetPlayerByNetID( localID );
 					if ( localPlayer != NULL ) {
 						localPlayer->AddBytesSent( size, GetIPPacketHeaderSize() );
 					}
 				}
-				VirtualSlot28( address, packet, unknownAC - space );
+				SendPacket( address, packet, maxPacketSize - space );
 			}
 		}
 
-		unknownB0 = index;
+		sendStartIndex = index;
 		index++;
 		if ( index >= count ) {
 			index = 0;
@@ -1243,7 +1243,7 @@ void TGNetwork::SendMessages( void ) {
 		for ( i = 0; i < numPlayers; i++ ) {
 			TGNetPlayer *player = list[i];
 			if ( player->disconnected && now - player->disconnectTime > DISCONNECT_TIMEOUT ) {
-				VirtualSlot29( player->netID );
+				DeletePlayer( player->netID );
 				break;
 			}
 		}
@@ -1268,7 +1268,7 @@ void TGNetwork::ReceiveMessages( void ) {
 		TGNetPlayer *player = NULL;
 		int length;
 		int address;
-		char *data = VirtualSlot27( &length, &address );
+		char *data = ReceivePacket( &length, &address );
 		if ( data == NULL ) {
 			return;
 		}
@@ -1302,7 +1302,7 @@ void TGNetwork::ReceiveMessages( void ) {
 							if ( player->GetConnectUID() != connectUID ) {
 								if ( sameAddress ) {
 									DisconnectPlayer( player->GetNetID() );
-									VirtualSlot29( player->GetNetID() );
+									DeletePlayer( player->GetNetID() );
 								}
 								player = CreatePlayer( -1, address );
 								player->SetConnectAddress( connectAddress );
@@ -1346,7 +1346,7 @@ void TGNetwork::ReceiveMessages( void ) {
 						localPlayer->AddBytesReceived( size, GetIPPacketHeaderSize() );
 					}
 				}
-				player->unknown2C = g_kSystemWrapper.GetTimeInSeconds();
+				player->lastReceiveTime = g_kSystemWrapper.GetTimeInSeconds();
 			}
 
 			if ( message->IsGuaranteed() ) {
@@ -1377,16 +1377,16 @@ void TGNetwork::ProcessMessages( void ) {
 		int index = 0;
 		TGLinkedList<TGMessage> *list;
 		TGNetPlayer *player;
-		TGMessage *message = unknown70.GetFirst();
+		TGMessage *message = receivedSystemMessages.GetFirst();
 		if ( message != NULL ) {
 			if ( message->GetFromID() == -1 ) {
 				player = playerList.GetPlayerFromAddress( message->GetFromAddress() );
 			} else {
 				player = playerList.GetPlayerByNetID( message->GetFromID() );
 			}
-			list = &unknown70;
+			list = &receivedSystemMessages;
 		} else {
-			list = &unknown8C;
+			list = &receivedGuaranteedSystemMessages;
 			message = list->GetFirst();
 			while ( message != NULL ) {
 				if ( message->GetFromID() == -1 ) {
@@ -1395,13 +1395,13 @@ void TGNetwork::ProcessMessages( void ) {
 					player = playerList.GetPlayerByNetID( message->GetFromID() );
 				}
 				if ( player != NULL ) {
-					if ( player->unknown24 == message->GetSequenceNumber() ) {
+					if ( player->expectedSystemSequence == message->GetSequenceNumber() ) {
 						if ( message->IsMultiPart() ) {
 							return;
 						}
 						break;
 					}
-					int age = message->GetSequenceNumber() - player->unknown24;
+					int age = message->GetSequenceNumber() - player->expectedSystemSequence;
 					if ( age < 0 && age > -0x4000 ) {
 						list->DeleteAt( index );
 						index--;
@@ -1419,7 +1419,7 @@ void TGNetwork::ProcessMessages( void ) {
 		}
 
 		if ( message->IsGuaranteed() ) {
-			player->unknown24 = message->GetSequenceNumber() + 1;
+			player->expectedSystemSequence = message->GetSequenceNumber() + 1;
 		}
 		switch ( message->VirtualSlot00() ) {
 			case TGNAMECHANGEMESSAGE_TYPE:
@@ -1459,13 +1459,13 @@ void TGNetwork::QueueAck( TGMessage *message, TGNetPlayer *player ) {
 	int part = message->GetMultiPartSequenceNumber();
 
 	TGAckMessage *ack;
-	if ( player->unknown9C.GetCount() > 0 ) {
-		for ( ack = (TGAckMessage *)player->unknown9C.GetFirst(); ack != NULL; ack = (TGAckMessage *)player->unknown9C.GetNext() ) {
+	if ( player->queuedAcks.GetCount() > 0 ) {
+		for ( ack = (TGAckMessage *)player->queuedAcks.GetFirst(); ack != NULL; ack = (TGAckMessage *)player->queuedAcks.GetNext() ) {
 			if ( ack->GetSequenceNumber() == sequenceNumber && ack->IsSystemMessage() == system && ack->IsMultiPart() == multiPart && ack->GetMultiPartSequenceNumber() == part ) {
 				ack->SetTimeStamp( now );
 				ack->SetFirstSendTime( now );
 				ack->SetNumRetries( 0 );
-				player->unknown30 = g_kSystemWrapper.GetTimeInSeconds();
+				player->lastSendTime = g_kSystemWrapper.GetTimeInSeconds();
 				if ( player->GetNetID() == hostID ) {
 					lastSendToHostTime = g_kSystemWrapper.GetTimeInSeconds();
 				}
@@ -1483,8 +1483,8 @@ void TGNetwork::QueueAck( TGMessage *message, TGNetPlayer *player ) {
 	ack->SetSystemMessage( system );
 	ack->SetMultiPart( multiPart );
 	ack->SetMultiPartSequenceNumber( part );
-	player->unknown9C.AddTail( ack );
-	player->unknown30 = g_kSystemWrapper.GetTimeInSeconds();
+	player->queuedAcks.AddTail( ack );
+	player->lastSendTime = g_kSystemWrapper.GetTimeInSeconds();
 	if ( player->GetNetID() == hostID ) {
 		lastSendToHostTime = g_kSystemWrapper.GetTimeInSeconds();
 	}
@@ -1512,10 +1512,10 @@ void TGNetwork::HandleNameChangeMessage( TGMessage *message, TGNetPlayer *player
 		namedPlayer->SetConnectAddress( address );
 	}
 	TGString name;
-	name.Unknown6F4CE0( (unsigned short *)data );
+	name.AssignW( (unsigned short *)data );
 	namedPlayer->SetName( &name );
 	if ( isHost ) {
-		Unknown6B51E0( message );
+		BroadcastToClients( message );
 	}
 
 	TGPlayerEvent *event = new TGPlayerEvent;
@@ -1537,15 +1537,15 @@ acknowledged one by one.
 */
 // FUNCTION: STBC 0x006b64d0
 void TGNetwork::HandleAckMessage( TGAckMessage *ack, TGNetPlayer *player ) {
-	for ( TGMessage *sent = player->unknown80.GetFirst(); sent != NULL; sent = player->unknown80.GetNext() ) {
+	for ( TGMessage *sent = player->unacknowledgedMessages.GetFirst(); sent != NULL; sent = player->unacknowledgedMessages.GetNext() ) {
 		if ( ack->IsSystemMessage() == ( sent->VirtualSlot00() < TGMESSAGE_TYPE ? true : false ) && sent->GetSequenceNumber() == ack->GetSequenceNumber() ) {
 			if ( sent->IsMultiPart() && ack->IsMultiPart() ) {
 				if ( sent->GetMultiPartSequenceNumber() == ack->GetMultiPartSequenceNumber() ) {
-					player->unknown80.DeleteAt( player->unknown80.GetCursorIndex() );
+					player->unacknowledgedMessages.DeleteAt( player->unacknowledgedMessages.GetCursorIndex() );
 					return;
 				}
 			} else if ( !sent->IsMultiPart() && !ack->IsMultiPart() ) {
-				delete player->unknown80.RemoveAt( player->unknown80.GetCursorIndex() );
+				delete player->unacknowledgedMessages.RemoveAt( player->unacknowledgedMessages.GetCursorIndex() );
 				return;
 			}
 		}
@@ -1571,7 +1571,7 @@ void TGNetwork::HandleConnectMessage( TGMessage *message, TGNetPlayer *player ) 
 		int address = data[0];
 		player->SetConnectUID( data[1] );
 		unsigned short *givenPassword = (unsigned short *)&data[2];
-		if ( VirtualSlot23( address ) == true ) {
+		if ( IsBanned( address ) == true ) {
 			char playerID = player->GetNetID();
 			TGBootPlayerMessage *boot = new TGBootPlayerMessage;
 			boot->SetBootReason( YOU_ARE_BANNED );
@@ -1584,7 +1584,7 @@ void TGNetwork::HandleConnectMessage( TGMessage *message, TGNetPlayer *player ) 
 		if ( password.GetLength() > 0 ) {
 			if ( length > 4 ) {
 				TGString given;
-				given.Unknown6F4CE0( givenPassword );
+				given.AssignW( givenPassword );
 				if ( password.Compare( &given, true ) != 0 ) {
 					accepted = false;
 				}
@@ -1637,7 +1637,7 @@ void TGNetwork::HandleConnectMessage( TGMessage *message, TGNetPlayer *player ) 
 		}
 		connectStatus = TGNETWORK_CONNECTED;
 		localID = *message->GetData( NULL );
-		playerList.ChangePlayerNetID( unknown1C, localID );
+		playerList.ChangePlayerNetID( localAddress, localID );
 		TGEvent *event = new TGEvent;
 		event->SetEventType( ET_NETWORK_CONNECT_EVENT );
 		event->SetDestination( this );
@@ -1658,15 +1658,15 @@ the connection. The host passes the message on to the others.
 void TGNetwork::HandleDisconnectMessage( TGMessage *message, TGNetPlayer *player ) {
 	int playerID = *message->GetData( NULL );
 	if ( playerID == localID ) {
-		unknown10D = true;
+		connectionClosed = true;
 	} else {
 		DisconnectPlayer( playerID );
 	}
 	if ( playerID == hostID ) {
-		unknown10D = true;
+		connectionClosed = true;
 	}
 	if ( isHost ) {
-		Unknown6B51E0( message );
+		BroadcastToClients( message );
 	}
 }
 
@@ -1682,14 +1682,14 @@ the message's reason; another player's boot disconnects that player.
 void TGNetwork::HandleBootPlayerMessage( TGBootPlayerMessage *message, TGNetPlayer *player ) {
 	int playerID = *message->GetData( NULL );
 	if ( playerID == -1 ) {
-		unknown10D = true;
+		connectionClosed = true;
 		bootReason = message->GetBootReason();
 		connectStatus = TGNETWORK_CONNECTED;
 		return;
 	}
 	DisconnectPlayer( playerID );
 	if ( playerID == localID ) {
-		unknown10D = true;
+		connectionClosed = true;
 		bootReason = message->GetBootReason();
 	}
 }
@@ -1706,7 +1706,6 @@ queued.
 ================
 */
 // FUNCTION: STBC 0x006b6ad0
-// PARKED: same calls and branches; retail keeps zero in ebx for every NULL and false test and store (this build tests with test/immediates), and orders the two link stores of InsertAt the other way
 void TGNetwork::QueueReceivedMessage( TGMessage *message, TGNetPlayer *player ) {
 	message->SetTimeStamp( g_kSystemWrapper.GetTimeInSeconds() );
 
@@ -1714,11 +1713,11 @@ void TGNetwork::QueueReceivedMessage( TGMessage *message, TGNetPlayer *player ) 
 	if ( message->IsGuaranteed() ) {
 		int expected;
 		if ( message->VirtualSlot00() < TGMESSAGE_TYPE ) {
-			list = &unknown8C;
-			expected = player->unknown24;
+			list = &receivedGuaranteedSystemMessages;
+			expected = player->expectedSystemSequence;
 		} else {
-			list = &unknown54;
-			expected = player->unknown28;
+			list = &receivedGuaranteedMessages;
+			expected = player->expectedSequence;
 		}
 		int age = message->GetSequenceNumber() - expected;
 		if ( age >= -0x4000 && ( age < 0 || age >= 0x4000 ) ) {
@@ -1729,9 +1728,10 @@ void TGNetwork::QueueReceivedMessage( TGMessage *message, TGNetPlayer *player ) 
 			message = AssembleMultiPart( message );
 		}
 	} else {
-		list = &unknown70;
-		if ( message->VirtualSlot00() >= TGMESSAGE_TYPE ) {
-			list = &unknown38;
+		if ( message->VirtualSlot00() < TGMESSAGE_TYPE ) {
+			list = &receivedSystemMessages;
+		} else {
+			list = &receivedMessages;
 		}
 	}
 
@@ -1746,10 +1746,12 @@ void TGNetwork::QueueReceivedMessage( TGMessage *message, TGNetPlayer *player ) 
 		}
 		if ( index < list->GetCount() ) {
 			list->InsertAt( message, index );
-			return;
+		} else {
+			list->AddTail( message );
 		}
+	} else {
+		list->AddTail( message );
 	}
-	list->AddTail( message );
 }
 
 /*
@@ -1768,9 +1770,9 @@ TGMessage *TGNetwork::AssembleMultiPart( TGMessage *message ) {
 	int size = 0;
 	TGLinkedList<TGMessage> *list;
 	if ( message->VirtualSlot00() < TGMESSAGE_TYPE ) {
-		list = &unknown8C;
+		list = &receivedGuaranteedSystemMessages;
 	} else {
-		list = &unknown54;
+		list = &receivedGuaranteedMessages;
 	}
 
 	TGMessage *parts[256];
@@ -1812,7 +1814,7 @@ TGMessage *TGNetwork::AssembleMultiPart( TGMessage *message ) {
 		if ( queued->IsMultiPart() && queued->GetSequenceNumber() == message->GetSequenceNumber() ) {
 			// BUG: the index is the user queue's walk position, even when
 			// the parts are in the system queue.
-			delete list->RemoveAt( unknown54.GetCursorIndex() );
+			delete list->RemoveAt( receivedGuaranteedMessages.GetCursorIndex() );
 		}
 	}
 	return message;
@@ -1827,11 +1829,11 @@ TGNetwork::RemoveOverriddenMessages
 void TGNetwork::RemoveOverriddenMessages( TGMessage *message ) {
 	TGLinkedList<TGMessage> *list;
 	if ( message->VirtualSlot00() < TGMESSAGE_TYPE ) {
-		list = &unknown8C;
+		list = &receivedGuaranteedSystemMessages;
 	} else if ( message->IsGuaranteed() ) {
-		list = &unknown54;
+		list = &receivedGuaranteedMessages;
 	} else {
-		list = &unknown38;
+		list = &receivedMessages;
 	}
 	for ( TGMessage *queued = list->GetFirst(); queued != NULL; queued = list->GetNext() ) {
 		if ( queued->VirtualSlot00() == message->VirtualSlot00() && message->Merge( queued ) ) {
@@ -1878,7 +1880,7 @@ Adds the group unless one of its name is already there.
 */
 // FUNCTION: STBC 0x006b70d0
 bool TGNetwork::AddGroup( TGNetGroup *group ) {
-	if ( groups.Get( group->GetName() ) != NULL ) {
+	if ( groups.GetItem( group->GetName() ) != NULL ) {
 		return false;
 	}
 	groups.Insert( group );
@@ -2028,13 +2030,13 @@ void TGNetwork::DisconnectPlayer( int playerID ) {
 
 /*
 ================
-TGNetwork::VirtualSlot29
+TGNetwork::DeletePlayer
 
 Frees the player's ID and deletes the player.
 ================
 */
 // FUNCTION: STBC 0x006b7660
-void TGNetwork::VirtualSlot29( int playerID ) {
+void TGNetwork::DeletePlayer( int playerID ) {
 	FreePlayerID( playerID );
 	playerList.DeletePlayer( playerID );
 }

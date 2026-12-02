@@ -14,7 +14,7 @@
 	vtable 0x88A100 overrides TGEvent's type, name, stream and fix-up
 	slots and Copy. The proximity check (0x5A63A0) makes the events with
 	the default constructor (0x5A6430), which clears both pointers; the
-	load's constructor (0x43F510) leaves them to ReadFromStream. The SWIG
+	load's constructor (0x43F510) leaves them to UnSerialize. The SWIG
 	wrappers Set/GetProximityCheck and Set/GetObject write and read 0x28
 	and 0x2C. The stream saves both by ID; FixUpPointers checks that the
 	IDs resolve and PostFixUp turns them back into pointers. Every
@@ -32,7 +32,7 @@
 #include "ProximityCheck.h"
 
 // GetObjType's value for a ProximityEvent.
-#define PROXIMITYEVENT_TYPE		0x8126
+#define CT_PROXIMITY_EVENT		0x8126
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x0043f6f0 ??_GProximityEvent@@UAEPAXI@Z
@@ -47,10 +47,10 @@ public:
 
 	// TGObject
 	// FUNCTION: STBC 0x0043f530 ?GetObjType@ProximityEvent@@UAEHXZ
-	virtual int		GetObjType( void ) { return PROXIMITYEVENT_TYPE; }
+	virtual int		GetObjType( void ) { return CT_PROXIMITY_EVENT; }
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	// FUNCTION: STBC 0x0043f570 ?GetClassName@ProximityEvent@@UAEPADXZ
@@ -69,7 +69,7 @@ public:
 	ObjectClass *	GetObject( void ) { return object; }
 
 protected:
-	ProximityCheck *	proximityCheck;		// 0x28 IDs between ReadFromStream and PostFixUp
+	ProximityCheck *	proximityCheck;		// 0x28 IDs between UnSerialize and PostFixUp
 	ObjectClass *	object;					// 0x2C the object that crossed the trigger
 };
 
@@ -80,7 +80,7 @@ ProximityEvent::IsTypeOf
 */
 // FUNCTION: STBC 0x0043f540 ?IsTypeOf@ProximityEvent@@UAE_NH@Z
 inline bool ProximityEvent::IsTypeOf( int type ) {
-	if ( type == PROXIMITYEVENT_TYPE ) {
+	if ( type == CT_PROXIMITY_EVENT ) {
 		return true;
 	}
 	return TGEvent::IsTypeOf( type );
@@ -102,12 +102,12 @@ inline bool ProximityEvent::Copy( TGEvent *event ) {
 
 /*
 ================
-ProximityEvent::WriteToStream
+ProximityEvent::Serialize
 ================
 */
-// FUNCTION: STBC 0x0043f5c0 ?WriteToStream@ProximityEvent@@UAE_NPAVTGStream@@@Z
-inline bool ProximityEvent::WriteToStream( TGStream *stream ) {
-	if ( !TGEvent::WriteToStream( stream ) ) {
+// FUNCTION: STBC 0x0043f5c0 ?Serialize@ProximityEvent@@UAE_NPAVTGStream@@@Z
+inline bool ProximityEvent::Serialize( TGStream *stream ) {
+	if ( !TGEvent::Serialize( stream ) ) {
 		return false;
 	}
 	stream->WriteID( proximityCheck != NULL ? proximityCheck->GetObjID() : 0 );
@@ -117,12 +117,12 @@ inline bool ProximityEvent::WriteToStream( TGStream *stream ) {
 
 /*
 ================
-ProximityEvent::ReadFromStream
+ProximityEvent::UnSerialize
 ================
 */
-// FUNCTION: STBC 0x0043f620 ?ReadFromStream@ProximityEvent@@UAE_NPAVTGStream@@@Z
-inline bool ProximityEvent::ReadFromStream( TGStream *stream ) {
-	if ( !TGEvent::ReadFromStream( stream ) ) {
+// FUNCTION: STBC 0x0043f620 ?UnSerialize@ProximityEvent@@UAE_NPAVTGStream@@@Z
+inline bool ProximityEvent::UnSerialize( TGStream *stream ) {
+	if ( !TGEvent::UnSerialize( stream ) ) {
 		return false;
 	}
 	proximityCheck = (ProximityCheck *)stream->ReadID();

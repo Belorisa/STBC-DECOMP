@@ -105,6 +105,7 @@ unsigned int NiMemStream::Write( const void *buffer_, unsigned int bytes ) {
 	if ( bytes > unwrittenBytes ) {
 		unsigned int newSize = ( bytes <= unwrittenBytes + allocSize ) ? 2 * allocSize : allocSize + bytes - unwrittenBytes;
 		char *newBuffer = new char[newSize];
+		assert( newBuffer != NULL );
 		memcpy( newBuffer, buffer, write );
 		delete [] buffer;
 		buffer = newBuffer;

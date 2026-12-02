@@ -15,10 +15,10 @@
 
 	Evidence: the constructor (0x47DAB0) and the destructor (0x47DE40)
 	store the vtable 0x88BD04 (ArtificialIntelligence's 21 slots, with
-	the destructor, GetAllAIsInTree, GetFocusAIs, Update, WriteToStream,
-	GetAIType and VirtualSlot20 replaced). GetAIType returns 9; Cast
+	the destructor, GetAllAIsInTree, GetFocusAIs, Update, Serialize,
+	GetAIType and IsAIType replaced). GetAIType returns 9; Cast
 	(0x47DE50), which the state update readers PhysicsObjectClass::
-	VirtualSlot73 and ShipClass::VirtualSlot73 call on the object's AI,
+	ReadUpdateMessage and ShipClass::ReadUpdateMessage call on the object's AI,
 	checks it, and the readers then write the reported state into the
 	members at 0x2C-0x54. The type has no create function filed: nothing
 	refers to Create (0x47E630).
@@ -42,9 +42,9 @@ public:
 	virtual void	GetAllAIsInTree( NiTList<ArtificialIntelligence *> &ais );
 	virtual void	GetFocusAIs( NiTList<ArtificialIntelligence *> &ais );
 	virtual int		Update( double time );
-	virtual bool	WriteToStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
 	virtual int		GetAIType( void );
-	virtual bool	VirtualSlot20( int type );
+	virtual bool	IsAIType( int type );
 
 	// The AI as a NetworkAI; NULL when it is another kind or NULL.
 	static NetworkAI *	Cast( ArtificialIntelligence *ai );

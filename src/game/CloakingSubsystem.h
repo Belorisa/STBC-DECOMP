@@ -13,7 +13,7 @@
 	vtable 0x892C04 (35 slots; 34 is new), clears the members, turns the
 	device off when it is created locally, and sets PoweredSubsystem's 0xA0
 	to 2. GetObjType returns 0x8024, the type Cast checks. The destructor
-	releases the reference at 0xA8, which 0x55E6B0 fills with a new
+	releases the reference at 0xA8, which MakeShipCloakable fills with a new
 	NiAmbientLight (0x148 bytes, constructor 0x7F3FC0). The SWIG wrappers
 	CloakingSubsystem_* read IsCloaked (0xAC) and IsTryingToCloak (0xAD)
 	inline, compare the state at 0xB0 for IsCloaking (1, 2) and
@@ -35,7 +35,7 @@ class TGObject;
 class NiObject;
 
 // GetObjType's value for a CloakingSubsystem.
-#define CLOAKINGSUBSYSTEM_TYPE		0x8024
+#define CT_CLOAKING_SUBSYSTEM		0x8024
 
 // The ship starts or stops trying to cloak (the SWIG constants ET_START_CLOAKING
 // and ET_STOP_CLOAKING).
@@ -62,8 +62,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual char *	GetClassName( void );
 	virtual char *	GetSwigTypeName( void );
 	virtual char *	GetPythonClassName( void );
@@ -74,13 +74,15 @@ public:
 	// ShipSubsystem
 	virtual void	SetParentShip( ShipClass *ship );
 	virtual void	Update( float deltaTime );
-	virtual void	VirtualSlot26( TGStream *stream );
-	virtual void	VirtualSlot27( TGStream *stream );
+	virtual void	WriteNetState( TGStream *stream );
+	virtual void	ReadNetState( TGStream *stream );
 
 	// PoweredSubsystem
 	virtual void	TurnOff( void );
 
-	virtual void	VirtualSlot34( void );
+	// After a load, puts the cloak back as it was (name invented:
+	// ShipClass::Restore calls it).
+	virtual void	RestoreCloakState( void );
 
 	static CloakingSubsystem *	Create( void ) { return new CloakingSubsystem; }
 	static CloakingSubsystem *	Cast( TGObject * );
@@ -95,17 +97,18 @@ public:
 	void	StopCloaking( void );
 	void	InstantCloak( void );
 	void	InstantDecloak( void );
-	bool	Unknown55F110( bool );	// TurnOff calls it with false after StopCloaking
-	void	Unknown55E640( float fraction );		// the fraction of the cloak done; fades the ship and lights it
-	void	Unknown55E6B0( void );					// makes the ship's tree cloakable, with the ambient light for the player's ship
-	void	Unknown55E800( void );					// the undoing of 0x55E6B0
-	void	Unknown55E840( NiObject *object );	// gives every triangle shape of the tree what the fade needs
-	void	Unknown55EE10( float fraction, NiObject *object );	// sets every vertex alpha of the tree for the fade
-	void	Unknown55F5F0( void );					// reapplies the cloak's fade to the ship's tree while a cloak is on or in progress
-	void	Unknown55F660( void );					// the cloak starts: effects and sound
-	void	Unknown55F6D0( void );					// the cloak is complete: the ship is hidden
-	void	Unknown55F770( void );					// the decloak starts: the ship shows again, with a sound
-	void	Unknown55F7F0( void );					// the decloak is complete: the shields come back after their delay
+	// The functions below are named after what they do (names invented).
+	bool	StartTransition( bool cloak );			// starts the cloak or the decloak; TurnOff calls it with false after StopCloaking
+	void	ApplyCloakFraction( float fraction );		// the fraction of the cloak done; fades the ship and lights it
+	void	MakeShipCloakable( void );					// makes the ship's tree cloakable, with the ambient light for the player's ship
+	void	UndoShipCloakable( void );					// the undoing of MakeShipCloakable
+	void	PrepareFade( NiObject *object );	// gives every triangle shape of the tree what the fade needs
+	void	SetFadeAlpha( float fraction, NiObject *object );	// sets every vertex alpha of the tree for the fade
+	void	ReapplyCloak( void );					// reapplies the cloak's fade to the ship's tree while a cloak is on or in progress
+	void	BeginCloak( void );					// the cloak starts: effects and sound
+	void	CompleteCloak( void );					// the cloak is complete: the ship is hidden
+	void	BeginDecloak( void );					// the decloak starts: the ship shows again, with a sound
+	void	CompleteDecloak( void );					// the decloak is complete: the shields come back after their delay
 
 	static float	GetCloakTime( void ) { return cloakTime; }
 	static void		SetCloakTime( float time ) { cloakTime = time; }
@@ -120,12 +123,14 @@ public:
 	void			StopCloakingHandler( TGEvent *event );
 
 protected:
-	NiPointer<NiAmbientLight>	ambientLight;	// 0xA8 created on first use by 0x55E6B0 (invented name)
+	// A light pointer: its destructor (0x55FDB0) is the one the light
+	// manager's and the bridge's alert lights' pointers reach.
+	NiPointer<NiLight>	ambientLight;	// 0xA8 an ambient light, created on first use by MakeShipCloakable (invented name)
 	bool			cloaked;				// 0xAC
 	bool			tryingToCloak;			// 0xAD
 	int				cloakState;				// 0xB0 1 and 2 while cloaking, 4 and 5 while decloaking (invented name)
-	float			unknownB4;				// 0xB4
-	bool			unknownB8;				// 0xB8
+	float			cloakTimeElapsed;		// 0xB4 seconds into the cloak: rises while cloaking, falls while decloaking; over cloakTime, the fraction done (name invented)
+	bool			unknownB8;				// 0xB8 false while the start and stop handlers change the cloak; only saved otherwise
 
 	static float	cloakTime;				// seconds
 	static float	shieldDelay;			// seconds
@@ -139,7 +144,7 @@ CloakingSubsystem::IsTypeOf
 */
 // FUNCTION: STBC 0x0055e360
 inline bool CloakingSubsystem::IsTypeOf( int type ) {
-	if ( type == CLOAKINGSUBSYSTEM_TYPE ) {
+	if ( type == CT_CLOAKING_SUBSYSTEM ) {
 		return true;
 	}
 	return PoweredSubsystem::IsTypeOf( type );

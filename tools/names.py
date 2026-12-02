@@ -18,12 +18,16 @@ Evidence, read mechanically (docs/evidence.md says how far each source is truste
                      reads alertLevel); `weak` when the accessor's name has no evidence of its own;
 - string    direct   a string literal in the function's own body names `<Class>::<Name>`; other literals that read
                      as log or error text are listed as `weak`, without a candidate;
-- lineage   lineage  the Gamebryo 1.1.2 headers (C:/Recomp/gamebryo-1.1.2) declare the same class: the placeholder
+- lineage   lineage  the Gamebryo 1.1.2 headers (config/local_paths.json: gamebryo_sdk, gamebryo_appframeworks)
+                     declare the same class: the placeholder
                      sits between two members or virtuals whose names both declarations share, with as many entries
                      between them on each side, so it takes the Gamebryo entry at its place (`m_kWorldDir` reads as
                      `worldDir`, the project's naming style). Fitted to retail, never taken as is (docs/evidence.md);
-- scripts            corroboration only: how many game scripts (C:/Recomp/Star Trek Bridge Commander/scripts, the
-                     BC SDK 1.1 .py sources) call `.<candidate>(`; a script alone can't say which placeholder it is.
+- scripts            corroboration only: how many game scripts (game_scripts, and bcsdk: the BC SDK 1.1 .py sources)
+                     call `.<candidate>(`; a script alone can't say which placeholder it is.
+
+The external sources' paths come from config/local_paths.json (tools/localpaths.py); one that isn't there is named
+on stderr, once per run, so its missing evidence isn't read as none.
 
 A candidate that the class (or its bases) already declares under that name is reported as a conflict and drops to
 `weak`. Confidence: direct, lineage, weak; `none` when nothing was found.
@@ -40,13 +44,35 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import decomp  # noqa: E402
+import localpaths  # noqa: E402
 
 SRC = decomp.ROOT / "src"
 APPWRAP = SRC / "game" / "AppWrap.cpp"
-SCRIPT_DIRS = [Path("C:/Recomp/Star Trek Bridge Commander/scripts"), Path("C:/Recomp/bcsdk-1.1")]
-BSIM = Path("C:/Recomp/gamebryo-1.1.2/bsim_stbc.tsv")   # retail functions against the 1.1.2 libraries (BSim)
-GAMEBRYO_DIRS = [Path("C:/Recomp/gamebryo-1.1.2/sdk"), Path("C:/Recomp/gamebryo-1.1.2/AppFrameworks")]
+# The external sources (config/local_paths.json): (key, what it is) for the warning when one is missing.
+SCRIPT_SOURCES = [("game_scripts", "the game's scripts"), ("bcsdk", "the BC SDK 1.1")]
+GAMEBRYO_SOURCES = [("gamebryo_sdk", "the Gamebryo 1.1.2 SDK headers"),
+                    ("gamebryo_appframeworks", "the Gamebryo 1.1.2 AppFrameworks headers")]
+BSIM_SOURCE = ("gamebryo_bsim", "the BSim run against the Gamebryo 1.1.2 libraries")
+
+
+def local_path(key):
+    value = localpaths.get(key)
+    return Path(value) if value else Path("<%s: no path set>" % key)
+
+
+SCRIPT_DIRS = [local_path(k) for k, _ in SCRIPT_SOURCES]
+BSIM = local_path(BSIM_SOURCE[0])   # retail functions against the 1.1.2 libraries (BSim)
+GAMEBRYO_DIRS = [local_path(k) for k, _ in GAMEBRYO_SOURCES]
 CACHE = decomp.BUILD / "names.pkl"
+
+
+def warn_missing_sources():
+    """One stderr line per external source that isn't there: its evidence (script counts, lineage, BSim) is absent
+    from the report because the source is, not because there is none."""
+    for (key, what), path in zip(SCRIPT_SOURCES + GAMEBRYO_SOURCES + [BSIM_SOURCE],
+                                 SCRIPT_DIRS + GAMEBRYO_DIRS + [BSIM]):
+        if not path.exists():
+            localpaths.warn_missing(key, what, path)
 
 TOKEN = re.compile(r"\b(?:\w*?(Unknown(?:Class)?[0-9A-F]{6}\w*)|(unknown[0-9A-F]+)\b|(VirtualSlot\d+)\w*)")
 SOURCE_SUFFIXES = (".h", ".hpp", ".inl", ".c", ".cpp")
@@ -347,6 +373,7 @@ def stamp(paths, deep=True):
 def load_index():
     """Everything the report reads, cached in build/names.pkl: the source part by src/'s timestamps, the scripts and
     Gamebryo part by theirs."""
+    warn_missing_sources()
     try:
         with open(CACHE, "rb") as f:
             cache = pickle.load(f)
@@ -606,7 +633,9 @@ def summary(index, ev, listing):
         for key in sorted(src["decls"], key=lambda k: (k[0] or "", k[1])):
             items = ev.get(key, [])
             if best(items) == listing:
-                per[key[0]].append((key[1], [x for x in items if x[0] == listing][0]))
+                # a placeholder with no evidence at all has no item to show
+                found = [x for x in items if x[0] == listing]
+                per[key[0]].append((key[1], found[0] if found else (listing, None, "-", "")))
         for cls in sorted(per, key=lambda c: (-len(per[c]), c or "")):
             print("%s (%d)" % (cls, len(per[cls])))
             for tok, (_, cand, source, text) in per[cls]:

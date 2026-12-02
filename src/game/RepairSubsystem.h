@@ -27,7 +27,7 @@ class ShipSubsystem;
 class TGObject;
 
 // GetObjType's value for a RepairSubsystem.
-#define REPAIRSUBSYSTEM_TYPE		0x8029
+#define CT_REPAIR_SUBSYSTEM		0x8029
 
 // Event types, as the SWIG constants of the App module give them.
 #define ET_REPAIR_COMPLETED				0x800074
@@ -44,8 +44,8 @@ public:
 	// TGObject
 	virtual int		GetObjType( void );
 	virtual bool	IsTypeOf( int type );
-	virtual bool	WriteToStream( TGStream *stream );
-	virtual bool	ReadFromStream( TGStream *stream );
+	virtual bool	Serialize( TGStream *stream );
+	virtual bool	UnSerialize( TGStream *stream );
 	virtual bool	FixUpPointers( void );
 	virtual void	PostFixUp( void );
 	virtual char *	GetClassName( void );
@@ -102,7 +102,7 @@ RepairSubsystem::IsTypeOf
 */
 // FUNCTION: STBC 0x005650f0
 inline bool RepairSubsystem::IsTypeOf( int type ) {
-	if ( type == REPAIRSUBSYSTEM_TYPE ) {
+	if ( type == CT_REPAIR_SUBSYSTEM ) {
 		return true;
 	}
 	return PoweredSubsystem::IsTypeOf( type );

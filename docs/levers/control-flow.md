@@ -10,8 +10,8 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 - **A loop retail leaves unrotated (test at the top, jump back, one call site) is `while ( true ) { if ( !cond )
   break; ... }`;** `for ( ;; )` with the same body doesn't give it (FindIniValue, SetLocalAddress,
   RegisterUnicodeKey, UnloadOtherModules, ModelMerge_Merge's group search). A walk laid out `test; je exit; ... jmp
-  top` is `if ( p ) { while ( true ) { ...; p = p->next; if ( p == NULL ) break; } }` (OBBModel's extra-data walks,
-  BuilderAI::DeleteBlocks's root walk, TractorBeamGlow::VirtualSlot35 and PhaserGlow::VirtualSlot35's pick walks). A
+  top` is `if ( p ) { while ( true ) { ...; p = p->next; if ( p == NULL ) break; } }` (OBBForest's extra-data walks,
+  BuilderAI::DeleteBlocks's root walk, TractorBeamGlow::OnPreDisplay and PhaserGlow::OnPreDisplay's pick walks). A
   fetch loop with a `jmp` into the call is `while ( true ) { x = Get(); if ( x == NULL ) break; ... }`, not
   `while ( ( x = Get() ) != NULL )` (Episode::OnIdle). The reverse: retail's rotated loop (the test at the bottom,
   exits threaded) is `for ( ;; )` where `while ( true )` leaves it at the top (STSubPane::MoveSelection *(open:
@@ -25,19 +25,19 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   also spend the inline budget differently (which NiPointer member destructor stays out of line in ~SetClass). Seen as
   `while ( --count >= 0 )` in Mission::AddPrecreatedShip, and for a memory-resident index after
   `GetClassObjects( set, &count )`. Yet a countdown `dec eax; js; inc eax` is `for ( int i = count - 1; i >= 0; i-- )`
-  (CollisionEvent::ReadFromStream), and stream count loops are `for ( i = stream->ReadInt() - 1; i >= 0; i-- )`
-  (TGMusic::ReadFromStream): try both forms. {asm: dec; js}
+  (CollisionEvent::UnSerialize), and stream count loops are `for ( i = stream->ReadInt() - 1; i >= 0; i-- )`
+  (TGMusic::UnSerialize): try both forms. {asm: dec; js}
 - **Loop shapes.** A retry flag with `break` (AbortAllActions, SkipActionsFor); a loop written
   `do { i++; ... } while ( i < count );` after a `count < 1` return (AllocateSamples). A loop whose `result` test sits
   after the increment is `for ( i = 0; result && i < count; i++ )` (Backdrop::SaveAll). A dead-end search loop jumping
   straight to the epilogue is the body inside the loop with `return;`; `break` plus a bound test adds a `cmp`
   (MultiplayerGame::DeletePlayerHandler *(open)*). A countdown with no entry test is `do { ...; p++; } while ( --count
-  );` over the array base (MetaVolumePool::GetVolumesInBox); the `for` third clause sets the increment order
+  );` over the array base (MetaVolumePool::GetInfluencing); the `for` third clause sets the increment order
   ( `index++, cellX++`). A long `jle` past the whole loop means the loop sits inside the `if` guarding its setup
   ( `if ( count > 0 ) { SetSize( count ); for ... }`); a short jump to the loop test means it follows the `if`
-  (SubtitleWindow::ReadFromStream).
+  (SubtitleWindow::UnSerialize).
 - **A per-cell index (`row * columns + column`) instead of a running counter:** a loop test against 9 around an inner
-  count-3 loop is `row * 3 + column` indexing, not a running `index++` (NiBezierRectangle3::Unknown84ACF0); a
+  count-3 loop is `row * 3 + column` indexing, not a running `index++` (NiBezierRectangle3::CreateRectangle2); a
   vertex index computed per cell gives retail's per-array pointer walks and frame, and a named `sinTheta` then one
   `NiPoint3( ... )` assignment gives a normal's store order (SunEffect::CreateSphere *(open)*).
 - **A search loop whose 100th miss goes straight to the fallback print** (no retest of the counter after the loop)
@@ -52,16 +52,20 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 
 - **An array walk retail strength-reduces (a pointer stepped by the element size, the count run down with `dec;
   jne`) is indexed with an `int`;** an inline accessor taking an `unsigned short` index truncates it (`and eax, 0xffff`)
-  and blocks the reduction, costing a frame slot and a branch (NiBinaryVoxelData::CreateSolidLines: MATCH, `&slice->spans[run]`
-  as its twin NiBinaryVoxelData::CreateSurfaceLines walks *(open)*). {asm: add reg, 0xc; dec; jne}
+  and blocks the reduction, costing a frame slot and a branch (NiBinaryVoxelData::GetInsideVisualRep: MATCH, `&slice->spans[run]`
+  as its twin NiBinaryVoxelData::GetBoundaryVisualRep walks *(open)*). {asm: add reg, 0xc; dec; jne}
 
 - **A search loop with one call at its head and `return true` laid out before `return false`** is `while ( true ) { x =
   Get(); if ( !x ) break; Use( x ); if ( Done() ) return true; } return false;`; `do { } while ( !Done() )` rotates the
-  loop and duplicates an inlined callee's null test, `for ( ;; )` is worse (NiD3DTextureManager::Unknown7D5910).
+  loop and duplicates an inlined callee's null test, `for ( ;; )` is worse (D3DLRUTextureManager::ReplaceExistingTextureSurfaces).
 - **`pre-test jne exit; ...; bottom je top; pop ... ret` is a `while` loop;** a guard `if ( x < y ) return;` then
   `do {} while` gives `jne exit; jmp top` instead (TGPhonemeSequence::Update).
 
 ### Control flow: list and array walks
+
+
+- **A block walk whose test sits at the bottom is a do-while**: `do { ... block = block->next; } while ( block );`
+  where retail enters the body without testing first (MetaVolumePolygonizer::CollectFeatures and ClipToGrid 0x4C2F80, both *(open)*).
 
 - **NiTList walks.** A walk that advances at the bottom is `for ( pos = GetHeadPos(); pos; pos = GetNextPos( pos ) )`;
   a `while` with GetNext advances first (CollisionRecorder::GetPoints). A `while ( pos )` loop that keeps GetNextPos's
@@ -79,11 +83,11 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 - **Removing while walking a list:** with `GetNext`,
   `if ( pos == NULL ) { delete GetTail(); RemoveTail(); } else { delete RemovePos( GetPrevPos( pos ) ); }`
   (WeaponSystem::UpdateTargetList); with positions, `element = Get( pos ); next = GetNextPos( pos ); ... RemovePos(
-  pos ); pos = next;` (VisibleDamagePiece::Unknown4B3D70, FocusManager::AddObjectToTabOrder). Per-element ID-to-pointer fix-up is `list.AddHead( (T
+  pos ); pos = next;` (VisibleDamagePiece::MoveTo, FocusManager::AddObjectToTabOrder). Per-element ID-to-pointer fix-up is `list.AddHead( (T
   *)GetTGObjectPtr( (long)saved ) ); list.Remove( saved );` over a `GetNext` walk (AsteroidField::PostFixUp).
 - **A search with one shared NULL test after it** is `while ( p != NULL && p->key != value ) { p = p->next; }
   if ( p != NULL ) { ... }` (TGEventQueue::ClearSource).
-- **SortedArray:** a search re-reading the element's ID each step is `Find( T *item )`, not a key lookup
+- **TGSortedList:** a search re-reading the element's ID each step is `Find( T *item )`, not a key lookup
   (SetClass::RemoveCameraFromSet, DeleteLightFromSet); a delete or remove by key whose `items` check comes after the
   search, with no index test, is `DeleteAt( Find( key ) )` / `RemoveAt( Find( key ) )`, retail's own bug on a missing
   key (TGPlayerList, TGModelManager::FreeModel).
@@ -100,15 +104,19 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   member's own destructor (EngPowerCtrl).
 - **One `cmp size, i; jbe skip` before NiTArray::GetAt in a child walk** is NiNode::GetAt's own bounds test, with no
   outer `if ( i < GetArrayCount() )`; VC6 threads its NULL result into the `child != NULL` test
-  (SetClass::WriteToStream *(open)*).
+  (SetClass::Serialize *(open)*).
 - **Two AddTail copies around a sorted insert** are a head test (AddTail on an empty list) and a loop that breaks after
   InsertBefore or after an AddTail at the end of the walk; one AddTail at the loop top gives another call set
-  (SetClass::Unknown413CB0's three NewItem sites: call set retail's, frame and registers *(open)*).
+  (SetClass::UpdateEngineSounds' three AllocNode sites: call set retail's, frame and registers *(open)*).
 
 - **Count and items loaded before each loop test** are a count/items local pair fetched before the loop and again at
-  its end, when the unit walks its arrays that way elsewhere (TGMovieAction::PlayFrameActions, after WriteToStream).
+  its end, when the unit walks its arrays that way elsewhere (TGMovieAction::PlayFrameActions, after Serialize).
 
 ### Control flow: branch order and layout
+
+- **The first branch after a test shows the source's `if` order**: the case retail lays out right after the compare
+  (the fall-through) is the one the source tests first (MetaSurfacePolygonizer::ProcessTri *(open)* and
+  ProcessDamageAndHoleTri *(open)* take the below corner first).
 
 - **Layout follows the written order.** Retail laying the positive body out as the fall-through wants
   `if ( x ) { ... } else { ... }` written that way round (NiAnimBlender::GatherKeys); retail laying out the
@@ -161,20 +169,39 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   {asm: sete al; test al, al; jne}
 - **Polygon clipping's "store the corner, then jump back" layout** comes only when the corner-inside case is split on
   the previous corner, with the corner store repeated in both branches; comparing straight in the ifs, not through
-  bool locals, keeps the x87 status word in AH (BinaryVoxelizer::Step *(open)*).
+  bool locals, keeps the x87 status word in AH (BinaryVoxelizer::Build *(open)*).
 - **A control-flow wall can come from the unit, not the spelling:** TGModelPropertySet's loader constructor body
   compiled in AppWrap (0x5DEA10) matches with retail's duplicated epilogue, while the same body in its own unit
   (0x6EB040) does not *(open)*.
+- **In a three-way `< lo` / `> hi` / else choice the arm written second is the jump target:** VC6 merges identical
+  `icon = N; jump` arms only where that polarity lines them up, so retail's fall-through value shows which arm the
+  source wrote first; every side of ReticleWindow::PlaceOnObject tests the far third (`> 0.75`) first. A `<= 0.75`
+  spelling scored higher but merged two blocks retail keeps apart *(open: register)*.
 
 ### Control flow: returns, tails and merged code
 
-- **A switch case that jumps to the default's return block** is `case X: default: return;`; separate returns give
-  separate destructor blocks and change the inline sites (BridgeObjectClass::DoCrewReactions *(open)*).
+- **Two identical call statements ending two branches compile to one block:** VC6 merges the tails, so a fallback
+  retail has once, reached from two tests, is the same call written in both `else` arms, not a flag tested after
+  the `if` (ShipClass::TestLineHit: `result = DamageableObject::TestLineHit( ... )` as the `else` of the
+  intersection test and of the shield percentage test; the flag form gave another block order and inline verdict).
+  Whether two tails merge also follows the registers: both must hold the same values in the same registers, so a
+  gap in branch or return counts can be a register wall in disguise (CharacterClass::ResolveConflict,
+  BridgeObjectClass::CollectTextures, both *(open)*).
+- **A return laid at the function's end, with a local's inline destructor expanded there where the early-return
+  form calls it,** is `if ( !empty ) { ... return x; } return NULL;`, not an early `return NULL`
+  (OptimizedFireScript::ChooseListedSubsystem).
+
+- **A switch case that jumps to the default's return block:** `case X: default: return;` shares the block, but VC6
+  then drops X's test from the `sub`/`dec` chain. Retail testing X explicitly and jumping to the default's code
+  means X had its own body (`case X: return; default: return;`); the separate returns give separate destructor
+  blocks and change the inline sites (BridgeObjectClass::DoCrewReactions *(open)*: with its own case the chain is
+  retail's, and the two returns then don't merge as retail's do).
 - **A list walk where retail reads the item's `next` after the body** is `Get( pos )` with `pos = GetNextPos( pos )`
-  at the loop's end, which also frees GetNext's inline cost (PyEmbed::RunGetStateFunctions, RunSetStateFunctions);
-  where retail keeps GetNext's null test, GetNext stays (OptimizedFireScript::ChooseListedSubsystem *(open)*).
+  at the loop's end, which also frees GetNext's inline cost (PyEmbed::RunGetStateFunctions, RunSetStateFunctions;
+  DamageableObject::ApplyCollision's two walks as `for ( ; pos; pos = GetNextPos( pos ) )`, *(open)* elsewhere);
+  where retail keeps GetNext's null test, GetNext stays (OptimizedFireScript::ChooseListedSubsystem).
 - **A countdown loop with no reload of a bound the stores could alias** read the bound into a local first:
-  `int remaining = solidCount % 32;` (BinaryVoxelizer::SliceData::GetSolidRowOffsets, GetSurfaceRowOffsets).
+  `int remaining = solidCount % 32;` (BinaryVoxelizer::SliceData::CollectInsideEntries, CollectBoundaryEntries).
 - **A search loop with `xor eax,eax` before the loop test and its own NULL return at the exit** is
   `ObjectClass *result = NULL; ... result = object; break; ... return result;` (Editor::FindPrev/NextSelectable).
 - **Early returns versus a single exit:** retail's separate `xor al,al` blocks are early returns; one shared return is
@@ -187,7 +214,7 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   returns duplicate it. `if ( A() && B() ) { ...; return true; } return false;` (TGMusicFadeEvent::Copy);
   `if ( IsTypeOf( ... ) ) { copy; return Base::Copy( ... ); } return false;` (WeaponHitEvent::Copy);
   `if ( test ) { ...; return a || b; } return false;` (OBBNode slots 1 and 2); `if ( lod != NULL ) { ... } return
-  false;` sharing the early-out's `return false` (DamageableObject::Unknown592960); `if ( x != NULL ) { ...; return y;
+  false;` sharing the early-out's `return false` (DamageableObject::RefreshDamageStep); `if ( x != NULL ) { ...; return y;
   } return NULL;` with retail's `je` to the end (BridgeObjectClass::Create); `if ( x != NULL ) { ... } return x;`
   returning NULL through the common epilogue (SetClass::RemoveObjectFromSet); nested `if`s with `return x;` inside and
   one `return NULL;` giving a shared `xor eax, eax` tail, where early returns duplicate the destructor tail
@@ -202,7 +229,7 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   result variable assigned in the success path, declared before the other locals (its zeroing follows the
   declaration order) (OptimizedFireScript_GetWeapons). {asm: xor esi, esi; mov eax, esi}
 - **A NiPointer member tested `== 0` (through `operator==`) gets its own `xor eax,eax` return;** `!raw` reuses the
-  tested register (NiImage::CopyRawImageData).
+  tested register (NiImage::DuplicateRawImageData).
 - **A member pushed from the register it was just tested in** ( `push eax` of `directInput`, where this build pushes
   an immediate 0) is a `return member;` inside the `if` as well as after it (TGSystemWrapperClass::GetDirectInput).
 - **Retail pushing every callee-saved register before a parameter test** (where this build shrink-wraps the pushes
@@ -214,7 +241,7 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 - **A lookup's result split into two fields with an `else` that NULLs them** (`if ( node != NULL ) { a = node->x;
   b = node->y; } else { a = NULL; b = NULL; }`) lets VC6 thread the inlined lookup's NULL returns straight into the
   `else` arm and lay the found path out of line; `= NULL` initialisers followed by `if ( node != NULL )` keep a join and
-  a re-test of the node (TGAnimationEntry::Unknown6CBD80, with SortedArray::Get's early return). Spellings that failed
+  a re-test of the node (TGAnimationEntry::UseDefault, with TGSortedList::GetItem's early return). Spellings that failed
   before a shared inline changed are worth one more trial after it.
 - **A membership test that returns straight to the function's end when found** (`cmp element, object` and the found
   branch jumping to the epilogue) is the walk written out with an early return, `pos = list.GetHeadPos(); while ( pos )
@@ -239,9 +266,9 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
     literal then cross-jump (EngPowerCtrl::CreateBar);
   - failures as explicit `return false;` (an `else { return false; }` for the outer one) with success falling to
     the final `return true;`: the two false returns cross-jump, the success shares the last epilogue
-    (NiD3DRender::Unknown7C45B0).
+    (NiD3DRender::LostSurfaceRestore).
 - **Duplicated tails are written out.** `if ( !x ) A(); else { loop }` followed by one shared call gives retail's
-  prologue pushes and duplicated epilogue (STSubsystemMenu::BuildItems, STStylizedWindow::Scroll). Retail's duplicated
+  prologue pushes and duplicated epilogue (STComponentMenu::BuildItems, STStylizedWindow::Scroll). Retail's duplicated
   epilogue after an `if` is an else branch with its own calls, not an early return. A tail call (CallNextHandler)
   duplicated per branch is duplicated in the source as early returns; VC6 doesn't duplicate it on its own
   (ShieldsDisplay::Update). Retail duplicating a whole else-tail ( `new`, SetDisabled, return per branch) is a return
@@ -253,7 +280,7 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 - **Two calls that retail merges into one call site** (pushes per arm, `jmp` to one call) are two calls in the
   source, one per arm; one call after the if lays the blocks out differently (PhysicsObjectClass::GetPredictedRotation). A
   call written per branch rather than a value selected into a local gives retail's per-branch pushes with one shared
-  tail ( `icon->SetColor( ... )` per branch, WeaponsDisplay::Unknown54BFD0). A
+  tail ( `icon->SetColor( ... )` per branch, WeaponsDisplay::UpdateEnergyWeaponIcons). A
   retail jump into a tail with a `mov ecx, ...` hoisted before the `jcc` is the same: a call written in both branches,
   nested ifs, and VC6 cross-jumps them (STTargetMenu::AddTarget).
 - **A `je` from several tests to one shared failure block** in a Python-facing function is nested `if`/`else` with a
@@ -273,22 +300,22 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   matched (MultiplayerGame::ReceiveSendObjectMessage). {asm: test; je; push ebx}
 - **A switch whose shared tail retail partly repeats** (each case storing its `new` result itself, one copy of the
   tail's first test shared by some cases and another for the case laid last) is the tail written out in each case
-  before its `break`; VC6 cross-jumps the copies into retail's shape (NiBezierMesh::Unknown82E5C0 and 82F2B0).
+  before its `break`; VC6 cross-jumps the copies into retail's shape (NiBezierMesh::AddTriangle and 82F2B0).
 - **A loop's `break` that retail sends straight to the next outer iteration** (no retest of the index after the inner
   search) is a `bool` set before the `break` and tested after the loop with `continue`; `if ( i < count ) continue;`
   retests (ShipClass::InSystemWarp's ignored-type search; the function *(open)*).
 - **`not cl; test cl, 1; je` on a flag bit** is an inline bool returning `( mask & flags ) == 0` tested at the use
   ( `IsFlagClear( INDEPENDENT_ADDRESSING )`); `!( flags & BIT )`, `!Can()` and De Morgan forms in the condition fold
-  to a plain `test; jne` (NiD3DTexturePipeline::Unknown7CD1A0). {asm: not cl; test cl, 1}
+  to a plain `test; jne` (D3DTexturePipeline::AddTexturePairToPipeline). {asm: not cl; test cl, 1}
 
 - **Callee-saved push placement follows the tail's control flow:** an early `return` inside the block that alone uses
   a register makes VC6 save it at entry; the block nested under its guarding test (`if ( block != NULL ) { memcpy }`)
-  gives retail's late save (TGPoolManager::Unknown7179C0).
+  gives retail's late save (TGPoolManager::Realloc).
 
 - **Which copy VC6 keeps when it merges identical tails:** of two copies that both end in an explicit mid-function
   `return`, the earlier becomes a jump into the later; a copy that only falls through to the function's end (an `else`,
-  the last statement) is merged into the one that ends in `return` (OBBModel::AddShapes: the node walk as the `else`
-  instead of `return;`; MetaVolumePolygonizer::Unknown4C2AF0: an early `return true` keeps the shared tail).
+  the last statement) is merged into the one that ends in `return` (OBBForest::AddShapes: the node walk as the `else`
+  instead of `return;`; MetaVolumePolygonizer::IsPointInside: an early `return true` keeps the shared tail).
 - **An `||` failure block moves to the function's end; two separate checks with their own identical failure blocks keep
   it inline after the second test** (MSJExceptionHandler::GenerateExceptionReport).
 - **Statement order inside a case decides tail sharing:** `state = X; flag = -1;` keeps its own tail, `flag = -1;
@@ -296,17 +323,23 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 - **A trailing call whose argument register differs by branch is written once per branch** (`strcat( p, separator )`
   in one arm, `strcat( p, path )` in the other: ImageManagerClass::FindDetailPath *(open)*).
 - **Check a PARKED note against the current diff before working from it:** one described a wall that was gone (the
-  real difference was a NULL test retail never makes: Torpedo::Unknown578800), another hid missing logic
+  real difference was a NULL test retail never makes: Torpedo::AlignDisruptorModel), another hid missing logic
   (NiNode::UpdateWorldBound lacked its `else` branch).
 
 - **An early "no source or target" return that jumps into the final return's out-of-line NiPoint3 copy** is
-  `if ( a && b ) { ... } return x;` with the middle returns kept (ZoomTargetMode::GetIdealPosition *(open: inline)*, as
+  `if ( a && b ) { ... } return x;` with the middle returns kept (ZoomTargetMode::GetIdealPosition, as
   TargetCameraMode's).
-- **Float tail calls (open):** retail does `call; ret` where ours tail-jumps on a float-returning call
-  (TractorBeamSystem::GetNormalPowerWanted, PulseWeapon::GetPowerScaled); a `?:` double conversion doesn't block the jump.
+- **A float call returned through a named local is `call; ret`, `return f();` is a tail `jmp`:** VC6 tail-jumps a
+  float-returning call whose value goes straight to the return, and keeps `call; ret` when the value is first
+  assigned to a local declared in that branch (`float power = PoweredSubsystem::GetNormalPowerWanted(); return
+  power;`, TractorBeamSystem::GetNormalPowerWanted; `float rate = GetNormalDischargeRate();` in
+  PulseWeapon::GetPowerScaled, case 1 only). One local declared before the `if` and assigned in it adds a frame
+  instead; a `?:` double conversion or a `(float)` cast still jumps. The local is MATCH-PENDING (docs/rulings.md,
+  "Invented helpers and invented text": only the call;ret shows it, no fld/fstp copy of its own), so the original
+  spelling is still *(open)*.
 
 - **A guard `if ( p == NULL ) { return x; }` after a statement that uses p** gives retail's callee-saved push at entry,
-  where `if ( p != NULL ) { body }` shrink-wraps it (LightObjectClass::WriteToStream).
+  where `if ( p != NULL ) { body }` shrink-wraps it (LightObjectClass::Serialize).
 - **`a == NULL || !test( a )` with one fallback** is a nested if/else with the fallback call written in both else arms:
   VC6 cross-jumps them and hoists the shared `mov ecx` above both jumps (ShipSubsystem::GetDisplayName).
 
@@ -320,7 +353,10 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 - **An early return inside the body that uses the callee-saved registers moves their pushes to entry,** and a guard
   return before it then cross-jumps into the shared (EH) epilogue: `if ( device == NULL || device->modes == NULL )
   return menu;` instead of nesting the walk (GraphicsMenu::GetResolutionMenu *(open: frame)*). A guard written before
-  the register users alone does not do it (Torpedo::Update's `if ( light == NULL ) { ...; return; }` still pushes late) *(open)*.
+  the register users alone does not do it. Retail's call tail written once after an if/else can be what VC6 copies into
+  the early arm: `if ( lifetime <= 0.0f ) { deleteMe = true; } else { ...; if ( light != NULL ) { ... } }
+  PhysicsObjectClass::Update( time );` gives retail's two Update calls with the pushes at entry, where the guard
+  returns (`{ ...; Update( time ); return; }`) push late (Torpedo::Update).
   The same holds for a guard on a value the body computes into a callee-saved register: `if ( power == NULL ) return
   PS_NORMAL;` where `if ( power != NULL ) { ... }` pushed edi late (OptimizedManagePower::CallPreprocessingMethod), and
   an `if ( !listed ) { ...; return; }` in place of an if/else also gives retail's frame slot order
@@ -338,10 +374,10 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 - **Recursion or a call whose arguments a branch picks, each with its own `return true`,** is written once per arm
   ( `if ( d <= 0.0f ) { if ( Call( start, &x ) ) return true; } else { if ( Call( &x, end ) ) return true; }`): VC6
   cross-jumps the pushes and the return tails as retail does; assigning `start`/`end` first and one call after keeps
-  separate returns (VoxelBSPNode::IsSegmentInside *(open: x87)*).
+  separate returns (NiBinaryVoxelData::VoxelPackedBsp::IsSegmentInside *(open: x87)*).
 - **Switch case order is read from the jump table's targets, not the case values:** WndProc's `>= 0x105` table sends
   SYSKEYUP, SYSCHAR and COMMAND to descending addresses, so the source has COMMAND, SYSCHAR, SYSKEYUP
-  (NiMessageLoop::WndProc *(open)*).
+  (NiEventHandler::WinProc *(open)*).
 - **`x -= y` right after `y = 0.0f` compiles to a store of x to itself** ( `mov eax, [x]; mov [x], eax`): retail's
   self-copy is the original's subtraction after a zeroing, a `// BUG:` (PowerSubsystem::DeductPower).
 
@@ -349,15 +385,15 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   or branch was; check for it before chasing a "constant true flag" (CDCheckWindow::RunCheck, CheckDisc,
   FindDiscWithContents: PATCHED).
 - **A reversed compare** (`jbe`/`jge` where ours has `jae`/`jle`) is the compare written member-first
-  (`searchLower[0] > x`: MetaVolumePolygonizer::UpdateVoxel *(open: x87)*).
+  (`searchLower[0] > x`: MetaVolumePolygonizer::UpdateVoxel).
 - **A head-then-walk search** over a list with an embedded head is `if ( head->x != v ) { for ( ... next ... ) if ( ... )
   return true; return false; } return true;` (ObjectClass::IsLitBy).
 - **A temporary destroyed before the branch** (EH state -1 before `je`) is a temporary inside the condition, not a
-  named local (OptimizedFireScript::IsLineOfFireBlocked, MATCH-PENDING on its `&TGPoint3( point )`).
+  named local (OptimizedFireScript::IsLineOfFireBlocked's `&TGPoint3( point )`: MATCH, the EH state is the evidence).
 
 - **An early return on a NULL NiPointer member** (`if ( lines == NULL ) { return; }` in place of a wrapping `if`) lets VC6
-  skip the smart pointer destructor's own null test at the exit (PhaserProperty::Unknown687350; 686C80 and 687A60,
-  matched with it under /YX, are accepted losses of the no-PCH game build, PARKED).
+  skip the smart pointer destructor's own null test at the exit (PhaserProperty::UpdateArcLines, UpdateAxisLines and
+  UpdateSectionLines; the latter two match with `/YX` on their unit, walls.md).
 - **A delete of a node whose item has a destructor keeps its null test when the branch tested the member, not the
   local:** `if ( next ) { second = next; ...; delete second; }` gives retail's `test ebx, ebx` before the item's
   release; `second = next; if ( second ) { ...; delete second; }` lets VC6 fold it (NiTSimpleList::Remove, 0x498250).
@@ -366,7 +402,7 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   register rotation (PhysicsObjectClass::Update).
 - **One exit, as the twin does:** a branch that sets the result flag and falls to the single `return hit;` fixes a
   register pick an early `return true;` breaks: a known-zero flag register stops doubling as the NULL constant
-  (OBBNode::VirtualSlot03, as VirtualSlot05).
+  (OBBNode::FindSphereIntersections, as FindRoughOBBIntersections).
 
 ### Control flow: conditions, choices and bool results
 
@@ -374,12 +410,12 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   `if ( !x ) A(); else B();`; a single store chosen by a condition is `?:`. A call argument chosen by a test, where
   retail branches to two push sequences sharing one call ( `je; push reg; jmp; push imm; call`), is an if/else with a
   full call in each arm; every `?:` spelling gives `neg/sbb/and` or `mov eax, imm` (TGMovieManager::AddMovie,
-  NetFile::ReceiveChecksumRequest, CharacterClass::VirtualSlot66, WarpSequence's constructor, SetPlacement).
+  NetFile::ReceiveChecksumRequest, CharacterClass::Restore, WarpSequence's constructor, SetPlacement).
   The same holds for a pointer test: `if ( p ) WriteID( p->id ); else WriteID( 0 );` gives two pushes and one call
-  (SubtitleWindow::WriteToStream). A member list chosen by an int flag is `if ( flag == 0 ) a else b`; `?:` and
+  (SubtitleWindow::Serialize). A member list chosen by an int flag is `if ( flag == 0 ) a else b`; `?:` and
   default-then-override differ (TGModelPropertyManager). `if ( i & 1 ) flags[i] = false; else flags[i] = true;` gives
   retail's branchy store; `?:` gives `not; and`. A default then an override, `bool b = true; if ( !cond ) b = false;`,
-  gives `mov [x], 1; jne; mov [x], 0` (WeaponsDisplay::Unknown54C110), as `int state = 1; if ( level == 0 ) { state =
+  gives `mov [x], 1; jne; mov [x], 0` (WeaponsDisplay::UpdateTorpedoTubes), as `int state = 1; if ( level == 0 ) { state =
   0; }` gives `mov 1; test; jne; mov 0` where `level != 0 ? 1 : 0` gives setne, and `char *s = "b"; if ( flag ) s =
   "a";` gives `mov; je; mov` where the ternary gives `jne` (PyEmbed::RunInDebugger). One call setup hoisted above a
   branch with one shared call ( `fsubr; je; fsub [y]`) is `if ( c ) f( a, x ); else f( a, x - y );`; a ternary
@@ -390,18 +426,18 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   `return ( flags & bit ) ? true : false;` gives `test [mem],reg; setne al` where `!= 0` gives `and; neg; sbb; neg`
   (WeaponProperty::IsMemberOfGroup); `a == b ? true : false` gives `cmp; sete al` (TopWindow::IsBridgeVisible);
   `return flag ? false : true;` gives a bare `test; sete al` where `== 0` and `!` add an `xor eax,eax`
-  (SetClass::IsLocationEmptyTG); `return n > count ? false : true;` gives `setle` without the `xor eax, eax` that
+  (SetClass::IsLocationEmpty); `return n > count ? false : true;` gives `setle` without the `xor eax, eax` that
   `return n <= count` emits (TGTimerList::IsValid); `return x == 0 ? true : false;` fixes the tail duplication of a
   bool return (TGConsole::Execute); a flag bit ending in `and al,1` is `( flags >> n ) & 1 ? true : false`, where the
   bare `& 1` gives `and eax,1` (STTiledIcon::IsTileSize). A CRT int result ending `xor ecx,ecx; test; sete cl; mov
   al,cl` is `return result == 0;` (TGSystemWrapperClass::FileSeek); a Win32 BOOL as bool with `neg; sbb; neg` is
   `return Call(...) != 0;` (MakeDirectory); `mov al,1` / fall-through `al` is
   `if ( A || B ) return true; return false;` (PlacementEditorMode::CanSelect). The idiom also holds for calls:
-  `return f() ? true : false;` on a bool callee (VisibleDamage::IsCellFilled), `return Base::F() ? true : false;`
+  `return f() ? true : false;` on a bool callee (Damage::IsCellFilled), `return Base::F() ? true : false;`
   (Mission::FixUpPointers) and `return x->IsTypeOf( T ) ? false : true;` (ZoomTargetMode::IsValid), where `!`,
   `!= 0`, `!!` or `== false` give `neg/sbb`. An unsigned comparison returned as `bool` gives `cmp; setb al` written
-  `if ( a < b ) { return true; } return false;` (NiD3DTexturePipeline::Unknown7CE040) or `return a < b ? true : false;`
-  (the SDK debug copy's form, NiD3DTextureManager::Unknown7D5640), where `return a < b;` gives `sbb eax, eax; neg
+  `if ( a < b ) { return true; } return false;` (D3DTexturePipeline::SetupRenderingPass) or `return a < b ? true : false;`
+  (the SDK debug copy's form, D3DLRUTextureManager::FindCooptableTextureSurface), where `return a < b;` gives `sbb eax, eax; neg
   eax`. {asm: neg; sbb; neg}
 - **`return f() == -1 ? false : true;` gives `cmp eax, -1; setne al` after the EH restore;** `!= -1` sets the result
   through ecx first (CPyDebug_LoadInstance). {asm: cmp eax, -1; setne al}
@@ -423,17 +459,22 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   where `GetSavedObject` gives the other shape (DamageIcon::PostFixUp). A `pos ? pos->field : 0` read that tests then
   loads with no `jmp`/ `xor` is an early-return inline (GetSavedID); `x != NULL ? ... : 0` gives the `jmp`/ `xor`
   form, and `x == NULL ? NULL : ...` the first form again. A NULL-guarded ID written through `GetSavedID( p )` matched
-  where `p ? p->GetObjID() : 0` did not (ShipDisplay::WriteToStream).
+  where `p ? p->GetObjID() : 0` did not (ShipDisplay::Serialize).
 - **`new NiPoint3` then `*p = *q` has no NULL test; `new NiPoint3( *q )` has one** (TestPoint shows both).
+- **A `delete this` (an inline DecRefCount) with no `test reg, reg; je` before the deleting destructor follows a
+  null-tested NiIsKindOf on the same pointer:** 3.1's macro `( object ) ? ( object )->IsKindOf( ... ) : false`
+  tests the pointer inside the block, and VC6 then drops the delete's own null test. The member call
+  `object->IsKindOf( &X::rtti )` leaves the test in (BoneStateController::SetTarget, MATCH). When retail's release
+  lacks the null test, look for the macro on that pointer before the body.
 
 
 ### Control flow: switches
 
 - **A switch over an HRESULT laid out "OK first, error inline" is a saved result:** `if ( r != A && r != B ) { fail }
   if ( r == A ) ... else ...`; VC6 tests switch cases in signed value order whatever the source order
-  (NiD3DFrameBuffer::CreateZBuffer).
+  (DDFramebuffer::CreateZBuffer).
 
-- **Switches.** A `switch` with a separate `default` arm gives retail's jump table (QueryTextureFormats); case bodies
+- **Switches.** A `switch` with a separate `default` arm gives retail's jump table (TextureFormatInit); case bodies
   are laid out in source order, so read the jump table's targets to recover the case order, and a case laid out last
   is last in the source (NetFile::ReceiveMessageHandler). A jump table with entries for values that reach the default
   body means each case had its own arm with an identical body (STSubsystemMenu::ShowUnknownName). A two-case `switch`
@@ -443,3 +484,9 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   `call; return;` per case merges them with the default (SubtitleWindow::SetPositionForMode).
 - **A case merged into the next case's tail is a real fall-through** in the source (STFillGauge::UpdateGauge, a
   labelled `// BUG:`).
+- **A case that sets a flag and then shares `default`'s `return status` falls into `default`, written after the
+  other cases:** `case US_ACTIVE: currentRan = true; // fall through` `default: return status;` keeps retail's one
+  `mov eax, ebx` exit with the flag store just above it, where `case US_ACTIVE: currentRan = true; return status;`
+  folds the known value into `xor eax, eax` on a return of its own (RandomAI::Update, with its pick loop as
+  `while ( true ) { ...; if ( !PickNextAI() ) break; }` under the early none-left return: MATCH). {asm: mov byte
+  ptr; lea ecx; mov eax, ebx}

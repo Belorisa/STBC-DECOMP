@@ -16,7 +16,7 @@
 	and then calls slot 20, which (0x7A8640) jumps to 0x7A8AE0: that
 	function builds the bound at 0x44 from the keys and merges it into the
 	target's. Slot 11 calls slot 20. The vtable ends there: 0x898658 is
-	the load record's (stored by CreateObject, 0x7A8DD0) and 0x89865C
+	the load record's (stored by CreateFromStream, 0x7A8DD0) and 0x89865C
 	another class's (stored by the constructor at 0x7AA0D0).
 
 	Update (0x7A8750) morphs an NiTriBasedGeom's model data or an
@@ -36,31 +36,31 @@
 
 class NiBound;
 
-/*
-================
-NiMorphControllerLoadRecord
-
-The record CreateObject hands the stream: NiTimeController's link IDs, under
-a vtable of its own (0x898658). The class name is invented.
-================
-*/
-// FUNCTION: STBC 0x7A9250 ??_GNiMorphControllerLoadRecord@@UAEPAXI@Z
-// FUNCTION: STBC 0x7A9270 ??1NiMorphControllerLoadRecord@@UAE@XZ
-class NiMorphControllerLoadRecord : public NiTimeControllerLoadRecord {
-public:
-							NiMorphControllerLoadRecord() {}
-};
-
 // FUNCTION: STBC 0x007a9930 ??_GNiMorphController@@UAEPAXI@Z @netimmerse/NiMorphController
 class NiMorphController : public NiTimeController {
 public:
+	/*
+	================
+	NiMorphController::LinkRecord
+
+	The record CreateFromStream hands the stream: NiTimeController's link IDs, under
+	a vtable of its own (0x898658). The class name follows DamageTool.exe's records (no build shows this one).
+	================
+	*/
+	// FUNCTION: STBC 0x7A9250 ??_GLinkRecord@NiMorphController@@UAEPAXI@Z
+	// FUNCTION: STBC 0x7A9270 ??1LinkRecord@NiMorphController@@UAE@XZ
+	class LinkRecord : public NiTimeController::LinkRecord {
+	public:
+								LinkRecord() {}
+	};
+
 	// registers the class's loader once; every unit that includes this
 	// header calls it from a static initializer (0x7A8350)
-	static int				Register();
+	static int				RegisterLoader();
 
 	// the first NiMorphController of the target's list (name invented)
-	static NiMorphController *	FindController( NiObjectNET *target );
-	static void				CreateObject( NiStream &stream, NiObject *&object );
+	static NiMorphController *	GetController( NiObjectNET *target );
+	static void				CreateFromStream( NiStream &stream, NiObject *&object );
 
 	// flags, past NiTimeController's
 	enum {
@@ -84,15 +84,16 @@ public:
 							NiMorphController();
 	virtual					~NiMorphController();
 
-	// FUNCTION: STBC 0x7A8650 ?VirtualSlot11@NiMorphController@@UAEXXZ
-	virtual void			VirtualSlot11() { VirtualSlot20(); }
+	// FUNCTION: STBC 0x7A8650 ?PostLinkObject@NiMorphController@@UAEXXZ
+	virtual void			PostLinkObject() { CalculateMorphBound(); }
 
 	virtual void			Update( float time );
 	virtual void			SetTarget( NiObjectNET *target_ );
 	virtual bool			TargetIsRequiredType() const;
 
-	// FUNCTION: STBC 0x7A8640 ?VirtualSlot20@NiMorphController@@UAEXXZ
-	virtual void			VirtualSlot20() { Unknown7A8AE0(); }
+	// FUNCTION: STBC 0x7A8640 ?CalculateMorphBound@NiMorphController@@UAEXXZ
+	// Gamebryo 1.1.2: NiMorpherController's virtual CalculateMorphBound
+	virtual void			CalculateMorphBound() { ComputeMorphBound(); }
 
 	// takes the keys; with none, the controller has no keys (name invented)
 	void					SetKeys( NiFloatKey **keys_, unsigned int numKeys_, NiFloatKey::KeyType keyType_ );
@@ -114,7 +115,7 @@ public:
 							}
 	NiFloatKey **			GetMorphKeys( unsigned int &numKeys_, NiFloatKey::KeyType &keyType_, unsigned int &numValues ) const {
 								numKeys_ = numKeys;
-								keyType_ = keyType;
+								keyType_ = type;
 								numValues = numTargets;
 								return keys;
 							}
@@ -123,15 +124,17 @@ public:
 
 protected:
 	void					CopyMembers( NiMorphController *dest );
-	void					Unknown7A8AE0();	// TODO identity: builds the bound from the keys
-	void					Unknown7A8880( float time );	// TODO identity: morphs the target's vertices by the weights at time
+	void					ComputeMorphBound();	// builds the bound from the keys (name invented)
+	void					GenMorphInterp( float time );	// Gamebryo 1.1.2: NiMorpherController::GenMorphInterp; morphs the target's vertices by the weights at time
 
 	unsigned int			numTargets;		// vertex sets in targets
 	unsigned int			numVertices;	// vertices in each set
 	unsigned int			numKeys;
-	NiFloatKey::KeyType		keyType;
-	int						unknown40;
-	NiBound *				bound;			// owned: the bound of every morph
+	// type and morphBound: AnimOnly.exe's asserts m_eType (0x4960F9) and
+	// m_pMorphBound (NiMorphController.cpp, lines 517 and 588)
+	NiFloatKey::KeyType		type;
+	int						lastIndex;		// the key pair GenMorphInterp starts from (Gamebryo 1.1.2: NiMorphData's m_uiLastIndex, NiFloatController's m_uiLastIdx)
+	NiBound *				morphBound;		// owned: the bound of every morph
 	NiFloatKey **			keys;			// owned: numKeys keys
 	NiPoint3 **				targets;		// owned: numTargets vertex sets
 	bool					triBasedTarget;	// the target is an NiTriBasedGeom (name invented)
