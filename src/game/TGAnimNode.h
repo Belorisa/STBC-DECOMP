@@ -63,11 +63,12 @@ public:
 	// start time (UseAnimation), or blended in over the blend time,
 	// stopping the other animations (SetExclusiveAnimation, which may
 	// also take the default) or alongside them. The callback gets the ID
-	// when the animation has run out.
-	void	UseAnimation( char *animation, bool unknown, float start, float end, TGAnimCallbackPtr callback, long id );
-	void	SetExclusiveAnimation( char *animation, float time, bool unknown, TGAnimCallbackPtr callback, long id );
-	void	SetNonExclusiveAnimation( char *animation, float time, bool unknown, TGAnimCallbackPtr callback, long id );
-	void	SetExclusiveAnimationUseDefault( char *animation, float time, bool unknown, TGAnimCallbackPtr callback, long id );
+	// when the animation has run out. The flags' names are invented, after
+	// the blender's exclusive and looping they set.
+	void	UseAnimation( char *animation, bool exclusive, float start, float end, TGAnimCallbackPtr callback, long id );
+	void	SetExclusiveAnimation( char *animation, float time, bool looping, TGAnimCallbackPtr callback, long id );
+	void	SetNonExclusiveAnimation( char *animation, float time, bool looping, TGAnimCallbackPtr callback, long id );
+	void	SetExclusiveAnimationUseDefault( char *animation, float time, bool looping, TGAnimCallbackPtr callback, long id );
 
 	void	StopNonExclusiveAnimation( char *animation );
 	void	Stop( void );
@@ -78,10 +79,12 @@ public:
 	void	UseAnimationPosition( char *animation );
 
 	// Gives the node a new vertex colour property and a new material
-	// property (white, with no emittance) in place of its own; retail
-	// 0x6C5520, no source yet. ShipClass::Restore calls it.
-	void	Unknown6C5520( void );
-	void	Unknown6C5680( void );
+	// property (white, with no emittance) in place of its own.
+	// ShipClass::Restore calls it (name invented).
+	void	UseWhiteMaterial( void );
+	// Drops the keyframe controllers' keys of the node and every object
+	// under it; TGModelContainer::ExtractModel calls it (name invented).
+	void	ClearKeyframes( void );
 
 	NiNode *		GetRootNode( void ) { return rootNode; }
 	// The node of the name under this one; NULL when there is none or it is no NiNode.
@@ -107,7 +110,7 @@ protected:
 	// not playing, or the first at all when exclusive (the others are
 	// stopped then); a new one when there is none.
 	TGAnimBlender *	FindBlender( bool exclusive );
-	void	Unknown6C5690( NiAVObject *object );
+	void	ClearKeyframesUnder( NiAVObject *object );	// ClearKeyframes' walk (name invented)
 
 public:
 	NiNode *		rootNode;			// 0xE8 the node whose transform places the animation

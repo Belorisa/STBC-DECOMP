@@ -239,10 +239,13 @@ TGNetPlayer::TGNetPlayer( const TGNetPlayer &player ) {
 /*
 ================
 TGNetPlayer::UpdateProfile
+
+Moves each whole second of the sample counts into the totals: the part of
+the counts that falls before the second's end goes in, the rest stays in
+the sample.
 ================
 */
 // FUNCTION: STBC 0x006c0be0
-// PARKED: x87 schedule; retail computes sampled after loading the first count and keeps it in memory, this build keeps it on the FPU stack
 void TGNetPlayer::UpdateProfile( float time ) {
 	while ( true ) {
 		float elapsed = time - lastSampleTime;
@@ -250,10 +253,14 @@ void TGNetPlayer::UpdateProfile( float time ) {
 			break;
 		}
 		float later = ( elapsed - 1.0f ) / elapsed;
+		// retail loads the received count onto the FPU before it computes
+		// sampled, and multiplies that one copy by both fractions
+		// MATCH-PENDING: R17, the received local only places the count's fild before sampled's computation (x87 input order); no copy of its own in retail
+		float received = sampleBytesReceived;
 		float sampled = 1.0f - later;
 
-		bytesReceived += (int)( sampleBytesReceived * sampled );
-		sampleBytesReceived = (int)( sampleBytesReceived * later );
+		bytesReceived += (int)( received * sampled );
+		sampleBytesReceived = (int)( received * later );
 
 		bytesPerSecondFrom = (int)( sampleBytesReceivedWithHeaders * sampled );
 		bytesReceivedWithHeaders += bytesPerSecondFrom;

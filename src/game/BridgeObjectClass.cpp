@@ -81,106 +81,106 @@
 // FUNCTION: STBC 0x00660700 _$E269
 // FUNCTION: STBC 0x00660710 _$E208
 // FUNCTION: STBC 0x00660720 _$E207
-// FUNCTION: STBC 0x00660730 _$E531
-// FUNCTION: STBC 0x00660740 _$E530
-// FUNCTION: STBC 0x00660750 _$E554
-// FUNCTION: STBC 0x00660760 _$E553
-// FUNCTION: STBC 0x00660770 _$E545
-// FUNCTION: STBC 0x00660780 _$E544
-// FUNCTION: STBC 0x00660790 _$E558
-// FUNCTION: STBC 0x006607a0 _$E557
-// FUNCTION: STBC 0x006607b0 _$E562
-// FUNCTION: STBC 0x006607c0 _$E561
-// FUNCTION: STBC 0x006607d0 _$E623
-// FUNCTION: STBC 0x006607e0 _$E622
-// FUNCTION: STBC 0x006607f0 _$E626
-// FUNCTION: STBC 0x00660800 _$E625
-// FUNCTION: STBC 0x00660810 _$E583
-// FUNCTION: STBC 0x00660820 _$E582
-// FUNCTION: STBC 0x00660830 _$E599
-// FUNCTION: STBC 0x00660840 _$E598
-// FUNCTION: STBC 0x00660850 _$E566
-// FUNCTION: STBC 0x00660860 _$E565
-// FUNCTION: STBC 0x006608f0 _$E606
-// FUNCTION: STBC 0x00660900 _$E605
-// FUNCTION: STBC 0x00660910 _$E609
-// FUNCTION: STBC 0x00660920 _$E608
-// FUNCTION: STBC 0x00660930 _$E645
-// FUNCTION: STBC 0x00660940 _$E644
-// FUNCTION: STBC 0x00660950 _$E569
-// FUNCTION: STBC 0x00660960 _$E568
-// FUNCTION: STBC 0x00660970 _$E572
-// FUNCTION: STBC 0x00660980 _$E571
-// FUNCTION: STBC 0x00660990 _$E575
-// FUNCTION: STBC 0x006609a0 _$E574
+// FUNCTION: STBC 0x00660730 _$E532
+// FUNCTION: STBC 0x00660740 _$E531
+// FUNCTION: STBC 0x00660750 _$E555
+// FUNCTION: STBC 0x00660760 _$E554
+// FUNCTION: STBC 0x00660770 _$E546
+// FUNCTION: STBC 0x00660780 _$E545
+// FUNCTION: STBC 0x00660790 _$E559
+// FUNCTION: STBC 0x006607a0 _$E558
+// FUNCTION: STBC 0x006607b0 _$E563
+// FUNCTION: STBC 0x006607c0 _$E562
+// FUNCTION: STBC 0x006607d0 _$E624
+// FUNCTION: STBC 0x006607e0 _$E623
+// FUNCTION: STBC 0x006607f0 _$E627
+// FUNCTION: STBC 0x00660800 _$E626
+// FUNCTION: STBC 0x00660810 _$E584
+// FUNCTION: STBC 0x00660820 _$E583
+// FUNCTION: STBC 0x00660830 _$E600
+// FUNCTION: STBC 0x00660840 _$E599
+// FUNCTION: STBC 0x00660850 _$E567
+// FUNCTION: STBC 0x00660860 _$E566
+// FUNCTION: STBC 0x006608f0 _$E607
+// FUNCTION: STBC 0x00660900 _$E606
+// FUNCTION: STBC 0x00660910 _$E610
+// FUNCTION: STBC 0x00660920 _$E609
+// FUNCTION: STBC 0x00660930 _$E646
+// FUNCTION: STBC 0x00660940 _$E645
+// FUNCTION: STBC 0x00660950 _$E570
+// FUNCTION: STBC 0x00660960 _$E569
+// FUNCTION: STBC 0x00660970 _$E573
+// FUNCTION: STBC 0x00660980 _$E572
+// FUNCTION: STBC 0x00660990 _$E576
+// FUNCTION: STBC 0x006609a0 _$E575
 // FUNCTION: STBC 0x006609b0 _$E193
 // FUNCTION: STBC 0x006609c0 _$E192
-// FUNCTION: STBC 0x006609d0 _$E579
-// FUNCTION: STBC 0x006609e0 _$E578
-// FUNCTION: STBC 0x006609f0 _$E612
-// FUNCTION: STBC 0x00660a00 _$E611
-// FUNCTION: STBC 0x00660a10 _$E587
-// FUNCTION: STBC 0x00660a20 _$E586
-// FUNCTION: STBC 0x00660a30 _$E591
-// FUNCTION: STBC 0x00660a40 _$E590
+// FUNCTION: STBC 0x006609d0 _$E580
+// FUNCTION: STBC 0x006609e0 _$E579
+// FUNCTION: STBC 0x006609f0 _$E613
+// FUNCTION: STBC 0x00660a00 _$E612
+// FUNCTION: STBC 0x00660a10 _$E588
+// FUNCTION: STBC 0x00660a20 _$E587
+// FUNCTION: STBC 0x00660a30 _$E592
+// FUNCTION: STBC 0x00660a40 _$E591
 // FUNCTION: STBC 0x00660a50 _$E73
 // FUNCTION: STBC 0x00660a60 _$E72
-// FUNCTION: STBC 0x00660a70 _$E595
-// FUNCTION: STBC 0x00660a80 _$E594
+// FUNCTION: STBC 0x00660a70 _$E596
+// FUNCTION: STBC 0x00660a80 _$E595
 // FUNCTION: STBC 0x00660a90 _$E279
 // FUNCTION: STBC 0x00660aa0 _$E278
-// FUNCTION: STBC 0x00660ab0 _$E653
-// FUNCTION: STBC 0x00660ac0 _$E652
-// FUNCTION: STBC 0x00660ad0 _$E678
-// FUNCTION: STBC 0x00660ae0 _$E677
-// FUNCTION: STBC 0x00660af0 _$E666
-// FUNCTION: STBC 0x00660b00 _$E665
-// FUNCTION: STBC 0x00660b10 _$E603
-// FUNCTION: STBC 0x00660b20 _$E602
-// FUNCTION: STBC 0x00660b30 _$E616
-// FUNCTION: STBC 0x00660b40 _$E615
+// FUNCTION: STBC 0x00660ab0 _$E654
+// FUNCTION: STBC 0x00660ac0 _$E653
+// FUNCTION: STBC 0x00660ad0 _$E679
+// FUNCTION: STBC 0x00660ae0 _$E678
+// FUNCTION: STBC 0x00660af0 _$E667
+// FUNCTION: STBC 0x00660b00 _$E666
+// FUNCTION: STBC 0x00660b10 _$E604
+// FUNCTION: STBC 0x00660b20 _$E603
+// FUNCTION: STBC 0x00660b30 _$E617
+// FUNCTION: STBC 0x00660b40 _$E616
 // FUNCTION: STBC 0x00660b50 _$E77
 // FUNCTION: STBC 0x00660b60 _$E76
-// FUNCTION: STBC 0x00660b70 _$E620
-// FUNCTION: STBC 0x00660b80 _$E619
+// FUNCTION: STBC 0x00660b70 _$E621
+// FUNCTION: STBC 0x00660b80 _$E620
 // FUNCTION: STBC 0x00660b90 _$E196
 // FUNCTION: STBC 0x00660ba0 _$E195
 // FUNCTION: STBC 0x00660bb0 _$E81
 // FUNCTION: STBC 0x00660bc0 _$E80
-// FUNCTION: STBC 0x00660bd0 _$E630
-// FUNCTION: STBC 0x00660be0 _$E629
-// FUNCTION: STBC 0x00660bf0 _$E638
-// FUNCTION: STBC 0x00660c00 _$E637
+// FUNCTION: STBC 0x00660bd0 _$E631
+// FUNCTION: STBC 0x00660be0 _$E630
+// FUNCTION: STBC 0x00660bf0 _$E639
+// FUNCTION: STBC 0x00660c00 _$E638
 // FUNCTION: STBC 0x00660c10 _$E85
 // FUNCTION: STBC 0x00660c20 _$E84
-// FUNCTION: STBC 0x00660c30 _$E642
-// FUNCTION: STBC 0x00660c40 _$E641
+// FUNCTION: STBC 0x00660c30 _$E643
+// FUNCTION: STBC 0x00660c40 _$E642
 // FUNCTION: STBC 0x00660c50 _$E89
 // FUNCTION: STBC 0x00660c60 _$E88
-// FUNCTION: STBC 0x00660c70 _$E649
-// FUNCTION: STBC 0x00660c80 _$E648
+// FUNCTION: STBC 0x00660c70 _$E650
+// FUNCTION: STBC 0x00660c80 _$E649
 // FUNCTION: STBC 0x00660c90 _$E104
 // FUNCTION: STBC 0x00660ca0 _$E103
-// FUNCTION: STBC 0x00660cb0 _$E634
-// FUNCTION: STBC 0x00660cc0 _$E633
-// FUNCTION: STBC 0x00660cd0 _$E662
-// FUNCTION: STBC 0x00660ce0 _$E661
-// FUNCTION: STBC 0x00660cf0 _$E658
-// FUNCTION: STBC 0x00660d00 _$E657
-// FUNCTION: STBC 0x00660d10 _$E670
-// FUNCTION: STBC 0x00660d20 _$E669
-// FUNCTION: STBC 0x00660d30 _$E674
-// FUNCTION: STBC 0x00660d40 _$E673
-// FUNCTION: STBC 0x00660d50 _$E681
-// FUNCTION: STBC 0x00660d60 _$E680
-// FUNCTION: STBC 0x00660d70 _$E684
-// FUNCTION: STBC 0x00660d80 _$E683
+// FUNCTION: STBC 0x00660cb0 _$E635
+// FUNCTION: STBC 0x00660cc0 _$E634
+// FUNCTION: STBC 0x00660cd0 _$E663
+// FUNCTION: STBC 0x00660ce0 _$E662
+// FUNCTION: STBC 0x00660cf0 _$E659
+// FUNCTION: STBC 0x00660d00 _$E658
+// FUNCTION: STBC 0x00660d10 _$E671
+// FUNCTION: STBC 0x00660d20 _$E670
+// FUNCTION: STBC 0x00660d30 _$E675
+// FUNCTION: STBC 0x00660d40 _$E674
+// FUNCTION: STBC 0x00660d50 _$E682
+// FUNCTION: STBC 0x00660d60 _$E681
+// FUNCTION: STBC 0x00660d70 _$E685
+// FUNCTION: STBC 0x00660d80 _$E684
 // FUNCTION: STBC 0x00660d90 _$E286
 // FUNCTION: STBC 0x00660da0 _$E285
-// FUNCTION: STBC 0x00660db0 _$E688
-// FUNCTION: STBC 0x00660dc0 _$E687
-// FUNCTION: STBC 0x00660dd0 _$E692
-// FUNCTION: STBC 0x00660de0 _$E691
+// FUNCTION: STBC 0x00660db0 _$E689
+// FUNCTION: STBC 0x00660dc0 _$E688
+// FUNCTION: STBC 0x00660dd0 _$E693
+// FUNCTION: STBC 0x00660de0 _$E692
 // FUNCTION: STBC 0x00660df0 _$E299
 // FUNCTION: STBC 0x00660e00 _$E298
 // FUNCTION: STBC 0x00660e10 _$E109
@@ -193,10 +193,10 @@
 // FUNCTION: STBC 0x00660e80 _$E368
 // FUNCTION: STBC 0x00660e90 _$E376
 // FUNCTION: STBC 0x00660ea0 _$E375
-// FUNCTION: STBC 0x00660eb0 _$E399
-// FUNCTION: STBC 0x00660ec0 _$E398
-// FUNCTION: STBC 0x00660ed0 _$E403
-// FUNCTION: STBC 0x00660ee0 _$E402
+// FUNCTION: STBC 0x00660eb0 _$E400
+// FUNCTION: STBC 0x00660ec0 _$E399
+// FUNCTION: STBC 0x00660ed0 _$E404
+// FUNCTION: STBC 0x00660ee0 _$E403
 // FUNCTION: STBC 0x00660ef0 _$E304
 // FUNCTION: STBC 0x00660f00 _$E303
 // FUNCTION: STBC 0x00660f10 _$E155
@@ -213,113 +213,113 @@
 // FUNCTION: STBC 0x00660fc0 _$E179
 // FUNCTION: STBC 0x00660fd0 _$E266
 // FUNCTION: STBC 0x00660fe0 _$E265
-// FUNCTION: STBC 0x00660ff0 _$E389
-// FUNCTION: STBC 0x00661000 _$E388
-// FUNCTION: STBC 0x00661010 _$E407
-// FUNCTION: STBC 0x00661020 _$E406
-// FUNCTION: STBC 0x006610b0 _$E411
-// FUNCTION: STBC 0x006610c0 _$E410
-// FUNCTION: STBC 0x00661290 _$E415
-// FUNCTION: STBC 0x006612a0 _$E414
-// FUNCTION: STBC 0x006613d0 _$E419
-// FUNCTION: STBC 0x006613e0 _$E418
-// FUNCTION: STBC 0x00661770 _$E423
-// FUNCTION: STBC 0x00661780 _$E422
-// FUNCTION: STBC 0x00661790 _$E427
-// FUNCTION: STBC 0x006617a0 _$E426
-// FUNCTION: STBC 0x006619c0 _$E431
-// FUNCTION: STBC 0x006619d0 _$E430
-// FUNCTION: STBC 0x00662420 _$E435
-// FUNCTION: STBC 0x00662430 _$E434
+// FUNCTION: STBC 0x00660ff0 _$E390
+// FUNCTION: STBC 0x00661000 _$E389
+// FUNCTION: STBC 0x00661010 _$E408
+// FUNCTION: STBC 0x00661020 _$E407
+// FUNCTION: STBC 0x006610b0 _$E412
+// FUNCTION: STBC 0x006610c0 _$E411
+// FUNCTION: STBC 0x00661290 _$E416
+// FUNCTION: STBC 0x006612a0 _$E415
+// FUNCTION: STBC 0x006613d0 _$E420
+// FUNCTION: STBC 0x006613e0 _$E419
+// FUNCTION: STBC 0x00661770 _$E424
+// FUNCTION: STBC 0x00661780 _$E423
+// FUNCTION: STBC 0x00661790 _$E428
+// FUNCTION: STBC 0x006617a0 _$E427
+// FUNCTION: STBC 0x006619c0 _$E432
+// FUNCTION: STBC 0x006619d0 _$E431
+// FUNCTION: STBC 0x00662420 _$E436
+// FUNCTION: STBC 0x00662430 _$E435
 // FUNCTION: STBC 0x00662440 _$E309
 // FUNCTION: STBC 0x00662450 _$E308
-// FUNCTION: STBC 0x00662600 _$E439
-// FUNCTION: STBC 0x00662610 _$E438
+// FUNCTION: STBC 0x00662600 _$E440
+// FUNCTION: STBC 0x00662610 _$E439
 // FUNCTION: STBC 0x00662620 _$E314
 // FUNCTION: STBC 0x00662630 _$E313
-// FUNCTION: STBC 0x006627e0 _$E443
-// FUNCTION: STBC 0x006627f0 _$E442
-// FUNCTION: STBC 0x00662800 _$E447
-// FUNCTION: STBC 0x00662810 _$E446
-// FUNCTION: STBC 0x00662a20 _$E451
-// FUNCTION: STBC 0x00662a30 _$E450
-// FUNCTION: STBC 0x00662c60 _$E455
-// FUNCTION: STBC 0x00662c70 _$E454
+// FUNCTION: STBC 0x006627e0 _$E444
+// FUNCTION: STBC 0x006627f0 _$E443
+// FUNCTION: STBC 0x00662800 _$E448
+// FUNCTION: STBC 0x00662810 _$E447
+// FUNCTION: STBC 0x00662a20 _$E452
+// FUNCTION: STBC 0x00662a30 _$E451
+// FUNCTION: STBC 0x00662c60 _$E456
+// FUNCTION: STBC 0x00662c70 _$E455
 // FUNCTION: STBC 0x006631b0 _$E229
 // FUNCTION: STBC 0x006631c0 _$E228
-// FUNCTION: STBC 0x00663560 _$E459
-// FUNCTION: STBC 0x00663570 _$E458
-// FUNCTION: STBC 0x006635c0 _$E463
-// FUNCTION: STBC 0x006635d0 _$E462
-// FUNCTION: STBC 0x00663770 _$E467
-// FUNCTION: STBC 0x00663780 _$E466
+// FUNCTION: STBC 0x00663560 _$E460
+// FUNCTION: STBC 0x00663570 _$E459
+// FUNCTION: STBC 0x006635c0 _$E464
+// FUNCTION: STBC 0x006635d0 _$E463
+// FUNCTION: STBC 0x00663770 _$E468
+// FUNCTION: STBC 0x00663780 _$E467
 // FUNCTION: STBC 0x00663a20 _$E219
 // FUNCTION: STBC 0x00663a30 _$E218
 // FUNCTION: STBC 0x00663d90 _$E319
 // FUNCTION: STBC 0x00663da0 _$E318
 // FUNCTION: STBC 0x006641a0 _$E329
 // FUNCTION: STBC 0x006641b0 _$E328
-// FUNCTION: STBC 0x00664d10 _$E471
-// FUNCTION: STBC 0x00664d20 _$E470
+// FUNCTION: STBC 0x00664d10 _$E472
+// FUNCTION: STBC 0x00664d20 _$E471
 // FUNCTION: STBC 0x00664d30 _$E334
 // FUNCTION: STBC 0x00664d40 _$E333
-// FUNCTION: STBC 0x00664d50 _$E475
-// FUNCTION: STBC 0x00664d60 _$E474
-// FUNCTION: STBC 0x00664d70 _$E479
-// FUNCTION: STBC 0x00664d80 _$E478
+// FUNCTION: STBC 0x00664d50 _$E476
+// FUNCTION: STBC 0x00664d60 _$E475
+// FUNCTION: STBC 0x00664d70 _$E480
+// FUNCTION: STBC 0x00664d80 _$E479
 // FUNCTION: STBC 0x00664d90 _$E339
 // FUNCTION: STBC 0x00664da0 _$E338
-// FUNCTION: STBC 0x00664db0 _$E483
-// FUNCTION: STBC 0x00664dc0 _$E482
+// FUNCTION: STBC 0x00664db0 _$E484
+// FUNCTION: STBC 0x00664dc0 _$E483
 // FUNCTION: STBC 0x00664dd0 _$E324
 // FUNCTION: STBC 0x00664de0 _$E323
-// FUNCTION: STBC 0x00664df0 _$E487
-// FUNCTION: STBC 0x00664e00 _$E486
-// FUNCTION: STBC 0x00664e10 _$E491
-// FUNCTION: STBC 0x00664e20 _$E490
+// FUNCTION: STBC 0x00664df0 _$E488
+// FUNCTION: STBC 0x00664e00 _$E487
+// FUNCTION: STBC 0x00664e10 _$E492
+// FUNCTION: STBC 0x00664e20 _$E491
 // FUNCTION: STBC 0x00664e30 _$E344
 // FUNCTION: STBC 0x00664e40 _$E343
 // FUNCTION: STBC 0x00664e50 _$E349
 // FUNCTION: STBC 0x00664e60 _$E348
-// FUNCTION: STBC 0x00664e70 _$E495
-// FUNCTION: STBC 0x00664e80 _$E494
-// FUNCTION: STBC 0x00664e90 _$E499
-// FUNCTION: STBC 0x00664ea0 _$E498
-// FUNCTION: STBC 0x00664eb0 _$E503
-// FUNCTION: STBC 0x00664ec0 _$E502
-// FUNCTION: STBC 0x00664ed0 _$E507
-// FUNCTION: STBC 0x00664ee0 _$E506
-// FUNCTION: STBC 0x00664ef0 _$E511
-// FUNCTION: STBC 0x00664f00 _$E510
-// FUNCTION: STBC 0x00664f10 _$E515
-// FUNCTION: STBC 0x00664f20 _$E514
-// FUNCTION: STBC 0x00664f30 _$E519
-// FUNCTION: STBC 0x00664f40 _$E518
-// FUNCTION: STBC 0x00664f50 _$E523
-// FUNCTION: STBC 0x00664f60 _$E522
+// FUNCTION: STBC 0x00664e70 _$E496
+// FUNCTION: STBC 0x00664e80 _$E495
+// FUNCTION: STBC 0x00664e90 _$E500
+// FUNCTION: STBC 0x00664ea0 _$E499
+// FUNCTION: STBC 0x00664eb0 _$E504
+// FUNCTION: STBC 0x00664ec0 _$E503
+// FUNCTION: STBC 0x00664ed0 _$E508
+// FUNCTION: STBC 0x00664ee0 _$E507
+// FUNCTION: STBC 0x00664ef0 _$E512
+// FUNCTION: STBC 0x00664f00 _$E511
+// FUNCTION: STBC 0x00664f10 _$E516
+// FUNCTION: STBC 0x00664f20 _$E515
+// FUNCTION: STBC 0x00664f30 _$E520
+// FUNCTION: STBC 0x00664f40 _$E519
+// FUNCTION: STBC 0x00664f50 _$E524
+// FUNCTION: STBC 0x00664f60 _$E523
 // FUNCTION: STBC 0x00664f70 _$E354
 // FUNCTION: STBC 0x00664f80 _$E353
-// FUNCTION: STBC 0x00664f90 _$E527
-// FUNCTION: STBC 0x00664fa0 _$E526
+// FUNCTION: STBC 0x00664f90 _$E528
+// FUNCTION: STBC 0x00664fa0 _$E527
 // FUNCTION: STBC 0x00664fd0 _$E224
 // FUNCTION: STBC 0x00664fe0 _$E223
 // FUNCTION: STBC 0x00664ff0 _$E359
 // FUNCTION: STBC 0x00665000 _$E358
-// FUNCTION: STBC 0x00665810 _$E696
-// FUNCTION: STBC 0x00665820 _$E695
-// FUNCTION: STBC 0x00665830 _$E701
-// FUNCTION: STBC 0x00665840 _$E700
-// FUNCTION: STBC 0x00665880 _$E705
-// FUNCTION: STBC 0x00665890 _$E704
+// FUNCTION: STBC 0x00665810 _$E697
+// FUNCTION: STBC 0x00665820 _$E696
+// FUNCTION: STBC 0x00665830 _$E702
+// FUNCTION: STBC 0x00665840 _$E701
+// FUNCTION: STBC 0x00665880 _$E706
+// FUNCTION: STBC 0x00665890 _$E705
 
 // The class handler table's construction and its destruction at exit.
-// FUNCTION: STBC 0x00661030 _$E711
-// FUNCTION: STBC 0x00661040 _$E707
-// FUNCTION: STBC 0x00661050 _$E710
+// FUNCTION: STBC 0x00661030 _$E712
+// FUNCTION: STBC 0x00661040 _$E708
+// FUNCTION: STBC 0x00661050 _$E711
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00665ae0 _$E721
-// FUNCTION: STBC 0x00665b00 _$E720
+// FUNCTION: STBC 0x00665ae0 _$E722
+// FUNCTION: STBC 0x00665b00 _$E721
 // DATA: STBC 0x00991928
 TGEventHandlerTable BridgeObjectClass::classHandlers;
 
@@ -647,7 +647,6 @@ BridgeObjectClass::~BridgeObjectClass
 ================
 */
 // FUNCTION: STBC 0x006619e0 ??1BridgeObjectClass@@UAE@XZ
-// PARKED: inline budget: retail's DecRefCount carries its assert (cost 68); this source needs 67 or less, so it differs from the original somewhere (the numbers are on the card)
 BridgeObjectClass::~BridgeObjectClass( void ) {
 	int count = normalTextures.GetSize();
 	int i;
@@ -674,7 +673,7 @@ BridgeObjectClass::~BridgeObjectClass( void ) {
 	}
 	blinkingTextures.RemoveAll();
 
-	delete propertySet;
+	delete GetPropertySet();
 	if ( modelName != NULL ) {
 		g_kModelManager.Unrefer( modelName );
 		delete modelName;
@@ -931,48 +930,50 @@ the file, and the property's map then shows the texture's image.
 ================
 */
 // FUNCTION: STBC 0x00662c80
-// DRAFT: call set as retail (single-statement bodies unbraced); retail calls the string map's hooks virtually in the lookups; the three map branches are otherwise in place
+// DRAFT: inline budget: retail calls the second child GetAt's DecRefCount out of line (c2trace: needs about 65 fewer units left at that site, or 33 less own cost); the zero constant stays in ebp for the map tests
 void BridgeObjectClass::CollectTextures( NiAVObject *object, NiTStringMap<BridgeTexture *> &textures ) {
-	BridgeTexture *texture;
 	NiMultiTextureProperty *property = NiDynamicCast( NiMultiTextureProperty, object->GetProperty( NiMultiTextureProperty::MULTI_TEXTURE ) );
 	if ( property != NULL ) {
 		NiMultiTextureProperty::Map *map = property->GetMap( NiMultiTextureProperty::DARK_INDEX );
 		if ( map != NULL && map->image != NULL && map->image->GetURL() != NULL ) {
+			BridgeTexture *texture;
 			property->SetName( map->image->GetURL() );
 			if ( !textures.GetAt( property->GetName(), texture ) ) {
 				CreateTexture( texture, map->image );
-				if ( texture == NULL )
-					goto children;
-				textures.SetAt( property->GetName(), texture );
+				if ( texture != NULL )
+					textures.SetAt( property->GetName(), texture );
 			}
+			if ( texture != NULL )
+				map->SetImage( texture->image );
 		} else {
 			map = property->GetMap( NiMultiTextureProperty::GLOW_ALPHA_INDEX );
 			if ( map != NULL && map->image != NULL && map->image->GetURL() != NULL ) {
+				BridgeTexture *texture;
 				property->SetName( map->image->GetURL() );
 				if ( !textures.GetAt( property->GetName(), texture ) ) {
 					CreateAlphaTexture( texture, map->image );
-					if ( texture == NULL )
-						goto children;
-					textures.SetAt( property->GetName(), texture );
+					if ( texture != NULL )
+						textures.SetAt( property->GetName(), texture );
 				}
+				if ( texture != NULL )
+					map->SetImage( texture->image );
 			} else {
 				map = property->GetMap( NiMultiTextureProperty::GLOW_INDEX );
-				if ( map == NULL || map->image == NULL || map->image->GetURL() == NULL )
-					goto children;
-				property->SetName( map->image->GetURL() );
-				if ( !textures.GetAt( property->GetName(), texture ) ) {
-					CreateTexture( texture, map->image );
-					if ( texture == NULL )
-						goto children;
-					textures.SetAt( property->GetName(), texture );
+				if ( map != NULL && map->image != NULL && map->image->GetURL() != NULL ) {
+					BridgeTexture *texture;
+					property->SetName( map->image->GetURL() );
+					if ( !textures.GetAt( property->GetName(), texture ) ) {
+						CreateTexture( texture, map->image );
+						if ( texture != NULL )
+							textures.SetAt( property->GetName(), texture );
+					}
+					if ( texture != NULL )
+						map->SetImage( texture->image );
 				}
 			}
 		}
-		if ( texture != NULL )
-			map->SetImage( texture->image );
 	}
 
-children:
 	if ( object != NULL ) {
 		NiNode *parent = NiDynamicCast( NiNode, object );
 		if ( parent != NULL ) {
@@ -1254,19 +1255,18 @@ Each texture's image takes its original pixels' colours through the table.
 ================
 */
 // FUNCTION: STBC 0x00663ba0
-// DRAFT: the rows' start pointers (y times the row stride, as ApplyAlphaTable) give retail's inner loop; left: retail loads width and height before the destination's pixel stride and updates the row pointers in another order (register allocation)
 void BridgeObjectClass::ApplyColorTable( NiTArray<BridgeTexture *> *textures, unsigned char *table ) {
 	for ( unsigned int i = 0; i < textures->GetSize(); i++ ) {
 		BridgeTexture *texture = textures->GetAt( i );
 		NiRawImageData *original = texture->original;
 		NiRawImageData *pixels = texture->image->GetRawImageData();
 		int sourceStride = original->GetPixelStride();
-		int width = pixels->GetWidth();
 		int height = pixels->GetHeight();
+		int width = pixels->GetWidth();
 		int destStride = pixels->GetPixelStride();
 		int sourceRowStride = original->GetRowStride();
-		unsigned char *sourcePixels = original->GetPixels();
 		int destRowStride = pixels->GetRowStride();
+		unsigned char *sourcePixels = original->GetPixels();
 		unsigned char *destPixels = pixels->GetPixels();
 		for ( int y = 0; y < height; y++ ) {
 			// BUG: each row starts at the other image's row stride
@@ -1321,7 +1321,7 @@ BridgeObjectClass::GetHardpointProperty
 ================
 */
 // FUNCTION: STBC 0x00663db0
-// PARKED: register allocation: the result now lives in its frame slot as retail's, but the found path keeps the new value in EDI where retail stores it to the slot, retail holds the NULL in EDI (returned on a NULL list) and pushes EBX late, and retail copies the delete-and-return tail into the loop's exit
+// PARKED: register allocation: retail holds property's NULL in EDI (stored to the slot, returned on a NULL list; here the zero constant spills at -1, retail needs 1 or more) and pushes EBX before the size test, so the walk's first empty TGGetNext joins the shared delete-and-return; here EBX is pushed on the name path only
 TGModelProperty *BridgeObjectClass::GetHardpointProperty( int propertyType, char *name ) {
 	TGModelProperty *property = NULL;
 	TGModelPropertyList *list;
@@ -1330,30 +1330,31 @@ TGModelProperty *BridgeObjectClass::GetHardpointProperty( int propertyType, char
 	} else {
 		list = propertySet->GetPropertiesByType( propertyType );
 	}
-	if ( list == NULL ) {
-		return property;
-	}
-	if ( list->GetSize() > 0 ) {
-		if ( name != NULL ) {
-			list->TGBeginIteration();
-			for ( TGModelPropertyInstance *instance = list->TGGetNext(); instance != NULL; instance = list->TGGetNext() ) {
-				if ( instance->GetProperty() != NULL && instance->GetProperty()->GetName().CompareC( name, true ) == 0 ) {
-					property = instance->GetProperty();
-					delete list;
-					return property;
+	if ( list != NULL ) {
+		if ( list->GetSize() > 0 ) {
+			if ( name != NULL ) {
+				list->TGBeginIteration();
+				for ( TGModelPropertyInstance *instance = list->TGGetNext(); instance != NULL; instance = list->TGGetNext() ) {
+					if ( instance->GetProperty() != NULL && instance->GetProperty()->GetName().CompareC( name, true ) == 0 ) {
+						property = instance->GetProperty();
+						break;
+					}
+				}
+				delete list;
+				return property;
+			} else {
+				int index = g_kSystemWrapper.GetRandomNumber( list->GetSize() );
+				list->TGBeginIteration();
+				property = list->TGGetNext()->GetProperty();
+				while ( index != 0 ) {
+					property = list->TGGetNext()->GetProperty();
+					index--;
 				}
 			}
-		} else {
-			int index = g_kSystemWrapper.GetRandomNumber( list->GetSize() );
-			list->TGBeginIteration();
-			property = list->TGGetNext()->GetProperty();
-			while ( index != 0 ) {
-				property = list->TGGetNext()->GetProperty();
-				index--;
-			}
 		}
+		delete list;
+		return property;
 	}
-	delete list;
 	return property;
 }
 
@@ -1363,7 +1364,6 @@ BridgeObjectClass::CreateEmitterNode
 ================
 */
 // FUNCTION: STBC 0x00663f30
-// PARKED: inline budget: retail calls NiPoint3::operator= (0x414560) out of line for SetTranslate and reuses a getter temporary's slot for the reference axis; this build inlines the copy and allocates a larger frame
 NiNode *BridgeObjectClass::CreateEmitterNode( PositionOrientationProperty *property ) {
 	if ( property == NULL ) {
 		return NULL;
@@ -1372,7 +1372,8 @@ NiNode *BridgeObjectClass::CreateEmitterNode( PositionOrientationProperty *prope
 	NiPoint3 forward = property->GetForward();
 	NiPoint3 right = property->GetRight();
 	NiPoint3 reference = NiPoint3::UNIT_X;
-	NiPoint3 axis = reference.Cross( forward );
+	NiPoint3 axis;
+	axis = reference.Cross( forward );
 	axis.Unitize();
 	if ( axis == NiPoint3::ZERO ) {
 		axis = right;
@@ -1418,7 +1419,7 @@ nothing. A crew member standing plays the standing form of the animation.
 ================
 */
 // FUNCTION: STBC 0x006642b0 ?DoCrewReactions@BridgeObjectClass@@QAEXPAD@Z
-// DRAFT: the smoke emitter has its own case (retail tests 0x8142 and jumps to the default's release-and-return); inline budget: the default's ~NiPointer DecRefCount expands with share 68 where retail calls it, so the two returns don't merge (one more site after it, or 10 fewer units left there); frame slots of the flags, origin and offset differ
+// DRAFT: frame slots: retail squares offset.x from the FPU (fld st(0); fmulp), so x has fewer memory refs and packs after flyRange; the two flags swap slots
 void BridgeObjectClass::DoCrewReactions( char *propertyName ) {
 	char reaction[64];
 	char animation[256];
@@ -1476,11 +1477,11 @@ void BridgeObjectClass::DoCrewReactions( char *propertyName ) {
 			float distance = offset.Length();
 			if ( hitHard && distance < flyRange ) {
 				char *location = character->GetLocation();
-				character->IsStateSet( CharacterClass::CS_STANDING );	// BUG: redundant: the result is never used
+				character->IsStanding();	// BUG: redundant: the result is never used
 				sprintf( animation, "%sFly", location );
 			} else if ( distance < range ) {
 				char *location = character->GetLocation();
-				bool standing = character->IsStateSet( CharacterClass::CS_STANDING ) != 0;
+				bool standing = character->IsStanding() != 0;
 				if ( sideways ) {
 					if ( offset.x > 0.0f )
 						sprintf( animation, "%s%sLeft", location, reaction );

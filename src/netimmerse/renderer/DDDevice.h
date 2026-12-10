@@ -282,9 +282,9 @@ public:
 	// (0x7C7F60, which tests its argument but takes the windowed device
 	// either way), or around a DirectDraw object the application made
 	// (0x7C8360); DamageTool.exe's names
-	static DDDeviceObject *	Create( Ni3DDeviceDesc *device );
+	static DDDeviceObject *	Create( const Ni3DDeviceDesc &device );
 	static DDDeviceObject *	Create( bool unknown );
-	static DDDeviceObject *	Create( IDirectDraw7 *directDraw_, Ni3DDeviceDesc *device );
+	static DDDeviceObject *	Create( IDirectDraw7 *directDraw_, const Ni3DDeviceDesc &device );
 
 	// sets the cooperative level and, fullscreen, the display mode, once
 	// (DamageTool.exe's name)

@@ -69,7 +69,7 @@ NiSource::NiSource() {
 	SetBit( false, STREAMED_POS );
 	type = TYPE_NONE;
 	filename = 0;
-	unknownCC = 0;
+	localName = 0;
 	fileImage = 0;
 	handle = 0;
 	provider = 0;
@@ -90,7 +90,7 @@ NiSource::~NiSource
 NiSource::~NiSource() {
 	ReleaseHandle();
 	delete [] filename;
-	delete [] unknownCC;
+	delete [] localName;
 	NiSoundSystem::GetSoundSystem()->RemoveSource( this );
 }
 
@@ -533,11 +533,11 @@ NiSource::Status NiSource::GetStatus() {
 
 /*
 ================
-NiSource::Unknown78FCC0
+NiSource::SetPlayTime
 ================
 */
-// FUNCTION: STBC 0x78FCC0 ?Unknown78FCC0@NiSource@@QAE_NM@Z
-bool NiSource::Unknown78FCC0( float ) {
+// FUNCTION: STBC 0x78FCC0 ?SetPlayTime@NiSource@@QAE_NM@Z
+bool NiSource::SetPlayTime( float ) {
 	return false;
 }
 

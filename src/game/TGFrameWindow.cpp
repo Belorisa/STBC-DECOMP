@@ -191,7 +191,7 @@ TGFrameWindow::TGFrameWindow( float width, float height, char *frameName, int fi
 		int stretchType, TGPane *subPane ) : TGWindow( width, height, 0.0f, 0.0f, subPane ) {
 	TGRect bounds( 0.0f, 0.0f, width, height );
 	TGFrame *frame = new TGFrame( frameName, firstIconNum, &bounds, frameSize, stretchType );
-	TGPane::InsertChild( 0x7FFFFFFF, frame, 0.0f, 0.0f, true );
+	TGPane::InsertChild( BIGGEST_POSITIVE_INT, frame, 0.0f, 0.0f, true );
 	frame->Layout();
 	TGRect inner = frame->GetInnerRect();
 	TGUIObject *pane = TGPane::GetFirstChild();

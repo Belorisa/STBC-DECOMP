@@ -88,92 +88,92 @@
 // FUNCTION: STBC 0x006cd780 _$E202
 // FUNCTION: STBC 0x006ccff0 _$E99
 // FUNCTION: STBC 0x006cd000 _$E98
-// FUNCTION: STBC 0x006cd090 _$E259
-// FUNCTION: STBC 0x006cd0a0 _$E258
-// FUNCTION: STBC 0x006cd0b0 _$E263
-// FUNCTION: STBC 0x006cd0c0 _$E262
-// FUNCTION: STBC 0x006cd0f0 _$E248
-// FUNCTION: STBC 0x006cd100 _$E247
-// FUNCTION: STBC 0x006cd110 _$E252
-// FUNCTION: STBC 0x006cd120 _$E251
-// FUNCTION: STBC 0x006cd130 _$E275
-// FUNCTION: STBC 0x006cd140 _$E274
-// FUNCTION: STBC 0x006cd150 _$E282
-// FUNCTION: STBC 0x006cd160 _$E281
-// FUNCTION: STBC 0x006cd170 _$E322
-// FUNCTION: STBC 0x006cd180 _$E321
-// FUNCTION: STBC 0x006cd190 _$E328
-// FUNCTION: STBC 0x006cd1a0 _$E327
-// FUNCTION: STBC 0x006cd1b0 _$E267
-// FUNCTION: STBC 0x006cd1c0 _$E266
-// FUNCTION: STBC 0x006cd1d0 _$E271
-// FUNCTION: STBC 0x006cd1e0 _$E270
-// FUNCTION: STBC 0x006cd1f0 _$E286
-// FUNCTION: STBC 0x006cd200 _$E285
-// FUNCTION: STBC 0x006cd210 _$E290
-// FUNCTION: STBC 0x006cd220 _$E289
-// FUNCTION: STBC 0x006cd230 _$E294
-// FUNCTION: STBC 0x006cd240 _$E293
-// FUNCTION: STBC 0x006cd250 _$E298
-// FUNCTION: STBC 0x006cd260 _$E297
-// FUNCTION: STBC 0x006cd270 _$E302
-// FUNCTION: STBC 0x006cd280 _$E301
-// FUNCTION: STBC 0x006cd290 _$E306
-// FUNCTION: STBC 0x006cd2a0 _$E305
-// FUNCTION: STBC 0x006cd2b0 _$E310
-// FUNCTION: STBC 0x006cd2c0 _$E309
-// FUNCTION: STBC 0x006cd2d0 _$E314
-// FUNCTION: STBC 0x006cd2e0 _$E313
-// FUNCTION: STBC 0x006cd310 _$E318
-// FUNCTION: STBC 0x006cd320 _$E317
-// FUNCTION: STBC 0x006cd350 _$E332
-// FUNCTION: STBC 0x006cd360 _$E331
-// FUNCTION: STBC 0x006cd370 _$E336
-// FUNCTION: STBC 0x006cd380 _$E335
-// FUNCTION: STBC 0x006cd390 _$E340
-// FUNCTION: STBC 0x006cd3a0 _$E339
-// FUNCTION: STBC 0x006cd3b0 _$E344
-// FUNCTION: STBC 0x006cd3c0 _$E343
-// FUNCTION: STBC 0x006cd3f0 _$E348
-// FUNCTION: STBC 0x006cd400 _$E347
-// FUNCTION: STBC 0x006cd410 _$E352
-// FUNCTION: STBC 0x006cd420 _$E351
-// FUNCTION: STBC 0x006cd430 _$E356
-// FUNCTION: STBC 0x006cd440 _$E355
-// FUNCTION: STBC 0x006cd4b0 _$E360
-// FUNCTION: STBC 0x006cd4c0 _$E359
-// FUNCTION: STBC 0x006cd4f0 _$E364
-// FUNCTION: STBC 0x006cd500 _$E363
-// FUNCTION: STBC 0x006cd510 _$E368
-// FUNCTION: STBC 0x006cd520 _$E367
-// FUNCTION: STBC 0x006cd550 _$E372
-// FUNCTION: STBC 0x006cd560 _$E371
-// FUNCTION: STBC 0x006cd590 _$E376
-// FUNCTION: STBC 0x006cd5a0 _$E375
-// FUNCTION: STBC 0x006cd5b0 _$E380
-// FUNCTION: STBC 0x006cd5c0 _$E379
-// FUNCTION: STBC 0x006cd610 _$E384
-// FUNCTION: STBC 0x006cd620 _$E383
-// FUNCTION: STBC 0x006cd630 _$E388
-// FUNCTION: STBC 0x006cd640 _$E387
-// FUNCTION: STBC 0x006cd650 _$E392
-// FUNCTION: STBC 0x006cd660 _$E391
-// FUNCTION: STBC 0x006cd670 _$E396
-// FUNCTION: STBC 0x006cd680 _$E395
-// FUNCTION: STBC 0x006cd690 _$E400
-// FUNCTION: STBC 0x006cd6a0 _$E399
-// FUNCTION: STBC 0x006cd6b0 _$E404
-// FUNCTION: STBC 0x006cd6c0 _$E403
-// FUNCTION: STBC 0x006cd6d0 _$E408
-// FUNCTION: STBC 0x006cd6e0 _$E407
-// FUNCTION: STBC 0x006cd6f0 _$E412
-// FUNCTION: STBC 0x006cd700 _$E411
-// FUNCTION: STBC 0x006cd730 _$E416
-// FUNCTION: STBC 0x006cd740 _$E415
+// FUNCTION: STBC 0x006cd090 _$E260
+// FUNCTION: STBC 0x006cd0a0 _$E259
+// FUNCTION: STBC 0x006cd0b0 _$E264
+// FUNCTION: STBC 0x006cd0c0 _$E263
+// FUNCTION: STBC 0x006cd0f0 _$E249
+// FUNCTION: STBC 0x006cd100 _$E248
+// FUNCTION: STBC 0x006cd110 _$E253
+// FUNCTION: STBC 0x006cd120 _$E252
+// FUNCTION: STBC 0x006cd130 _$E276
+// FUNCTION: STBC 0x006cd140 _$E275
+// FUNCTION: STBC 0x006cd150 _$E283
+// FUNCTION: STBC 0x006cd160 _$E282
+// FUNCTION: STBC 0x006cd170 _$E323
+// FUNCTION: STBC 0x006cd180 _$E322
+// FUNCTION: STBC 0x006cd190 _$E329
+// FUNCTION: STBC 0x006cd1a0 _$E328
+// FUNCTION: STBC 0x006cd1b0 _$E268
+// FUNCTION: STBC 0x006cd1c0 _$E267
+// FUNCTION: STBC 0x006cd1d0 _$E272
+// FUNCTION: STBC 0x006cd1e0 _$E271
+// FUNCTION: STBC 0x006cd1f0 _$E287
+// FUNCTION: STBC 0x006cd200 _$E286
+// FUNCTION: STBC 0x006cd210 _$E291
+// FUNCTION: STBC 0x006cd220 _$E290
+// FUNCTION: STBC 0x006cd230 _$E295
+// FUNCTION: STBC 0x006cd240 _$E294
+// FUNCTION: STBC 0x006cd250 _$E299
+// FUNCTION: STBC 0x006cd260 _$E298
+// FUNCTION: STBC 0x006cd270 _$E303
+// FUNCTION: STBC 0x006cd280 _$E302
+// FUNCTION: STBC 0x006cd290 _$E307
+// FUNCTION: STBC 0x006cd2a0 _$E306
+// FUNCTION: STBC 0x006cd2b0 _$E311
+// FUNCTION: STBC 0x006cd2c0 _$E310
+// FUNCTION: STBC 0x006cd2d0 _$E315
+// FUNCTION: STBC 0x006cd2e0 _$E314
+// FUNCTION: STBC 0x006cd310 _$E319
+// FUNCTION: STBC 0x006cd320 _$E318
+// FUNCTION: STBC 0x006cd350 _$E333
+// FUNCTION: STBC 0x006cd360 _$E332
+// FUNCTION: STBC 0x006cd370 _$E337
+// FUNCTION: STBC 0x006cd380 _$E336
+// FUNCTION: STBC 0x006cd390 _$E341
+// FUNCTION: STBC 0x006cd3a0 _$E340
+// FUNCTION: STBC 0x006cd3b0 _$E345
+// FUNCTION: STBC 0x006cd3c0 _$E344
+// FUNCTION: STBC 0x006cd3f0 _$E349
+// FUNCTION: STBC 0x006cd400 _$E348
+// FUNCTION: STBC 0x006cd410 _$E353
+// FUNCTION: STBC 0x006cd420 _$E352
+// FUNCTION: STBC 0x006cd430 _$E357
+// FUNCTION: STBC 0x006cd440 _$E356
+// FUNCTION: STBC 0x006cd4b0 _$E361
+// FUNCTION: STBC 0x006cd4c0 _$E360
+// FUNCTION: STBC 0x006cd4f0 _$E365
+// FUNCTION: STBC 0x006cd500 _$E364
+// FUNCTION: STBC 0x006cd510 _$E369
+// FUNCTION: STBC 0x006cd520 _$E368
+// FUNCTION: STBC 0x006cd550 _$E373
+// FUNCTION: STBC 0x006cd560 _$E372
+// FUNCTION: STBC 0x006cd590 _$E377
+// FUNCTION: STBC 0x006cd5a0 _$E376
+// FUNCTION: STBC 0x006cd5b0 _$E381
+// FUNCTION: STBC 0x006cd5c0 _$E380
+// FUNCTION: STBC 0x006cd610 _$E385
+// FUNCTION: STBC 0x006cd620 _$E384
+// FUNCTION: STBC 0x006cd630 _$E389
+// FUNCTION: STBC 0x006cd640 _$E388
+// FUNCTION: STBC 0x006cd650 _$E393
+// FUNCTION: STBC 0x006cd660 _$E392
+// FUNCTION: STBC 0x006cd670 _$E397
+// FUNCTION: STBC 0x006cd680 _$E396
+// FUNCTION: STBC 0x006cd690 _$E401
+// FUNCTION: STBC 0x006cd6a0 _$E400
+// FUNCTION: STBC 0x006cd6b0 _$E405
+// FUNCTION: STBC 0x006cd6c0 _$E404
+// FUNCTION: STBC 0x006cd6d0 _$E409
+// FUNCTION: STBC 0x006cd6e0 _$E408
+// FUNCTION: STBC 0x006cd6f0 _$E413
+// FUNCTION: STBC 0x006cd700 _$E412
+// FUNCTION: STBC 0x006cd730 _$E417
+// FUNCTION: STBC 0x006cd740 _$E416
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006ce410 _$E424
-// FUNCTION: STBC 0x006ce430 _$E423
+// FUNCTION: STBC 0x006ce410 _$E425
+// FUNCTION: STBC 0x006ce430 _$E424
 
 // NiMouse's buttons, as the message loop numbers them (invented names).
 #define NIMOUSE_BUTTON_LEFT		1
@@ -224,10 +224,10 @@ TGApplication::TGApplication( const char *caption, unsigned int width, unsigned 
 
 	int windowWidth = g_kSystemWrapper.GetIniInt( "UI Preferences", "Window Width", width, iniFileName );
 	int windowHeight = g_kSystemWrapper.GetIniInt( "UI Preferences", "Window Height", height, iniFileName );
-	appWindow->SetWidth( windowWidth );
-	appWindow->SetHeight( windowHeight );
-	appWindow->SetParentWidth( windowWidth );
-	appWindow->SetParentHeight( windowHeight );
+	GetAppWindow()->SetWidth( windowWidth );
+	GetAppWindow()->SetHeight( windowHeight );
+	GetAppWindow()->SetParentWidth( windowWidth );
+	GetAppWindow()->SetParentHeight( windowHeight );
 
 	char rendererName[MAX_PATH];
 	rendererName[0] = '\0';
@@ -292,7 +292,7 @@ vertically (invented name). False in a window.
 */
 // FUNCTION: STBC 0x006cdb50
 bool TGApplication::NonClientToClient( int &x, int &y ) {
-	if ( !fullscreen ) {
+	if ( !GetFullscreen() ) {
 		return false;
 	}
 	x -= GetSystemMetrics( SM_CXSIZEFRAME );
@@ -574,40 +574,45 @@ to the mouse handlers with their modifiers.
 ================
 */
 // FUNCTION: STBC 0x006cdff0
-// DRAFT: register: the non-client cases load wParam into edi (the event register) where ours uses eax, so retail tail-merges the middle press into the button-down call; the wheel keeps wParam in ebx
 bool TGApplication::OnDefault( NiEventRecord *event ) {
 	int x = LOWORD( event->lParam );
 	int y = HIWORD( event->lParam );
 	bool inClient = NonClientToClient( x, y );
+	unsigned int modifiers;
 
 	switch ( event->uiMsg ) {
 		case WM_NCLBUTTONDOWN:
 			if ( !inClient ) {
 				return false;
 			}
-			return OnMousePress( x, y, NIMOUSE_BUTTON_LEFT, event->wParam );
+			modifiers = event->wParam;
+			return OnMousePress( x, y, NIMOUSE_BUTTON_LEFT, modifiers );
 		case WM_NCLBUTTONUP:
 			if ( !inClient ) {
 				return false;
 			}
-			return OnMouseRelease( x, y, NIMOUSE_BUTTON_LEFT, event->wParam );
+			modifiers = event->wParam;
+			return OnMouseRelease( x, y, NIMOUSE_BUTTON_LEFT, modifiers );
 		case WM_NCRBUTTONDOWN:
 			if ( !inClient ) {
 				return false;
 			}
-			return OnMousePress( x, y, NIMOUSE_BUTTON_RIGHT, event->wParam );
+			modifiers = event->wParam;
+			return OnMousePress( x, y, NIMOUSE_BUTTON_RIGHT, modifiers );
 		case WM_NCRBUTTONUP:
 			if ( !inClient ) {
 				return false;
 			}
-			return OnMouseRelease( x, y, NIMOUSE_BUTTON_RIGHT, event->wParam );
+			modifiers = event->wParam;
+			return OnMouseRelease( x, y, NIMOUSE_BUTTON_RIGHT, modifiers );
 		case WM_NCMBUTTONDOWN:
 		// BUG: the middle button's release is passed on as a press.
 		case WM_NCMBUTTONUP:
 			if ( !inClient ) {
 				return false;
 			}
-			return OnMousePress( x, y, NIMOUSE_BUTTON_MIDDLE, event->wParam );
+			modifiers = event->wParam;
+			return OnMousePress( x, y, NIMOUSE_BUTTON_MIDDLE, modifiers );
 		case WM_NCMOUSEMOVE:
 			if ( !inClient ) {
 				return false;
@@ -615,27 +620,27 @@ bool TGApplication::OnDefault( NiEventRecord *event ) {
 			return OnMouseMove( x, y, 0 );
 		case WM_MBUTTONDOWN: {
 			NiMouse *mouse = GetMouse();
-			unsigned int modifiers = mouse->GetModifiers( event->wParam );
+			modifiers = mouse->GetModifiers( event->wParam );
 			NiEventRecord record = *event;
 			modifiers |= GetMouseModifiers( &record ) << 16;
-			mouse->RecordButtonPress( NIMOUSE_BUTTON_MIDDLE );
+			mouse->RecordButtonPress( NiMouse::NIM_MIDDLE );
 			return OnMousePress( x, y, NIMOUSE_BUTTON_MIDDLE, modifiers );
 		}
 		case WM_MOUSEWHEEL: {
 			// BUG: the wheel's delta is the high word of wParam; dividing the
 			// whole word by 0xFFFF is close to the shift but not the same.
 			int delta = (int)event->wParam / WHEEL_DELTA / 0xFFFF;
-			unsigned int modifiers = mouse->GetModifiers( event->wParam );
+			modifiers = GetMouse()->GetModifiers( event->wParam );
 			NiEventRecord record = *event;
 			modifiers |= GetMouseModifiers( &record ) << 16;
 			return OnMouseWheel( delta, modifiers );
 		}
 		case WM_MBUTTONUP: {
 			NiMouse *mouse = GetMouse();
-			unsigned int modifiers = mouse->GetModifiers( event->wParam );
+			modifiers = mouse->GetModifiers( event->wParam );
 			NiEventRecord record = *event;
 			modifiers |= GetMouseModifiers( &record ) << 16;
-			mouse->RecordButtonRelease( NIMOUSE_BUTTON_MIDDLE );
+			mouse->RecordButtonRelease( NiMouse::NIM_MIDDLE );
 			return OnMouseRelease( x, y, NIMOUSE_BUTTON_MIDDLE, modifiers );
 		}
 	}

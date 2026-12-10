@@ -58,7 +58,9 @@ public:
 	virtual void	RemoveFromSet( SetClass *set );
 
 	// LightObjectClass
-	virtual void	VirtualSlot50( void );
+	// Lights the objects of the ID list UnSerialize loaded afresh; SetClass's
+	// load calls it once the objects exist (name invented)
+	virtual void	FixUpIlluminatedObjects( void );
 	virtual void	AddIlluminatedObject( BaseObjectClass *object );
 	virtual void	RemoveIlluminatedObject( BaseObjectClass *object );
 	virtual void	IlluminateEntireSet( void );

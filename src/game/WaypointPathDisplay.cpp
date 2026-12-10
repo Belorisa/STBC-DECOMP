@@ -218,7 +218,7 @@ point but the last is joined to the next.
 ================
 */
 // FUNCTION: STBC 0x0058f890
-// DRAFT: inline budget: retail expands NiColorA's constructor in the colour array's loop (no EH state) and calls NiProperty's constructor (0x40DAD0) for the vertex colour property; this build the reverse
+// DRAFT: inline budget: retail expands NiColorA's constructor in the colour array's loop (share 55, needs 56: one fewer site after the array) and NiProperty's in the z-buffer property's (share 56, needs 61); the curve parameter is a named float (retail stores it to a slot and pushes it from there)
 void WaypointPathDisplay::Build() {
 	if ( lines != NULL ) {
 		parent->DetachChild( lines );
@@ -230,7 +230,8 @@ void WaypointPathDisplay::Build() {
 	bool *connections = new bool[NUM_POINTS];
 	int i;
 	for ( i = 0; i < NUM_POINTS; i++ ) {
-		vertices[i] = curve.Evaluate( i * ( 1.0f / ( NUM_POINTS - 1 ) ) );
+		float t = i * ( 1.0f / ( NUM_POINTS - 1 ) );
+		vertices[i] = curve.Evaluate( t );
 		colors[i] = NiColorA::WHITE;
 		connections[i] = true;
 	}

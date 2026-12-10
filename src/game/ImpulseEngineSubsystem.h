@@ -71,7 +71,7 @@ public:
 	float			GetCurMaxSpeed( void ) { float speed = curMaxSpeed; return speed; }
 	float			GetCurMaxAccel( void ) { return curMaxAccel; }
 	float			GetCurMaxAngularVelocity( void ) { return curMaxAngularVelocity; }
-	float			GetCurMaxAngularAccel( void ) { return curMaxAngularAccel; }
+	float			GetCurMaxAngularAccel( void ) { float accel = curMaxAngularAccel; return accel; }
 	TractorBeamSystem *	GetTractorBeamSystem( void ) { return tractorBeamSystem; }
 	void			SetTractorBeamSystem( TractorBeamSystem *tractorBeamSystem_ ) { tractorBeamSystem = tractorBeamSystem_; }
 

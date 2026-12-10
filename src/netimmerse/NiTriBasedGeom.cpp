@@ -206,7 +206,7 @@ bool NiTriBasedGeom::FindIntersections( const NiPoint3 &origin, const NiPoint3 &
 		return true;
 	}
 
-	if ( pick.GetUnknown12() && GetPropagationMode() == PROPAGATE_USE_OBBS ) {
+	if ( pick.GetUseOBBs() && GetPropagationMode() == PROPAGATE_USE_OBBS ) {
 		CreateOBB( 1 );
 		if ( !obbRoot ) {
 			return false;
@@ -560,8 +560,8 @@ bool NiTriBasedGeom::TestCollision( float deltaTime, NiCollisionRecord &record0,
 				}
 				return otherGeom->TriToBndVolTestIntersect( deltaTime, this );
 			case PROPAGATE_USE_OBBS: {
-				CreateOBB( record0.GetUnknown0C() );
-				otherGeom->CreateOBB( record1.GetUnknown0C() );
+				CreateOBB( record0.GetBinSize() );
+				otherGeom->CreateOBB( record1.GetBinSize() );
 				if ( !obbRoot ) {
 					return false;
 				}
@@ -577,7 +577,7 @@ bool NiTriBasedGeom::TestCollision( float deltaTime, NiCollisionRecord &record0,
 				otherRoot->Transform( otherGeom->worldRotate, otherGeom->worldTranslate, otherGeom->worldScale );
 				UpdateWorldVertices();
 				otherGeom->UpdateWorldVertices();
-				return obbRoot->TestCollision( otherRoot, record0.GetUnknown08(), record1.GetUnknown08() );
+				return obbRoot->TestCollision( otherRoot, record0.GetMaxDepth(), record1.GetMaxDepth() );
 			}
 			}
 			return true;
@@ -716,8 +716,8 @@ int NiTriBasedGeom::FindCollisions( float deltaTime, NiCollisionRecord &record0,
 				}
 				return otherGeom->TriToBndVolFindIntersect( deltaTime, this, true, collision );
 			case PROPAGATE_USE_OBBS: {
-				CreateOBB( record0.GetUnknown0C() );
-				otherGeom->CreateOBB( record1.GetUnknown0C() );
+				CreateOBB( record0.GetBinSize() );
+				otherGeom->CreateOBB( record1.GetBinSize() );
 				if ( !obbRoot ) {
 					return CONTINUE_COLLISIONS;
 				}
@@ -734,8 +734,8 @@ int NiTriBasedGeom::FindCollisions( float deltaTime, NiCollisionRecord &record0,
 				UpdateWorldVertices();
 				otherGeom->UpdateWorldVertices();
 				if ( obbRoot->FindCollisions( otherRoot, record0.GetRoot(), record1.GetRoot(), record0.GetAVObject(),
-											  record1.GetAVObject(), record0.GetUnknown08(),
-											  record1.GetUnknown08() ) == TERMINATE_COLLISIONS ) {
+											  record1.GetAVObject(), record0.GetMaxDepth(),
+											  record1.GetMaxDepth() ) == TERMINATE_COLLISIONS ) {
 					return TERMINATE_COLLISIONS;
 				}
 				break;

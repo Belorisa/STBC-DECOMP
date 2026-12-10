@@ -85,7 +85,7 @@ public:
 	virtual bool	UnSerialize( TGStream *stream ) = 0;
 	virtual bool	FixUpPointers( void ) = 0;				// invented name
 	virtual void	PostFixUp( void ) = 0;					// invented name
-	virtual PyObject *	VirtualSlot08( void );		// a new Python shadow instance of the object
+	virtual PyObject *	GetPythonInstance( void );		// a new Python shadow instance of the object (name invented)
 	virtual char *	GetClassName( void );					// invented name
 	virtual char *	GetSwigTypeName( void );				// invented name
 	virtual char *	GetPythonClassName( void );				// invented name

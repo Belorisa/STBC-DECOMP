@@ -49,8 +49,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00672070 _$E544
-// FUNCTION: STBC 0x00672090 _$E543
+// FUNCTION: STBC 0x00672070 _$E545
+// FUNCTION: STBC 0x00672090 _$E544
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00670fd0 _$E74
@@ -81,122 +81,122 @@
 // FUNCTION: STBC 0x00671940 _$E258
 // FUNCTION: STBC 0x00671950 _$E266
 // FUNCTION: STBC 0x00671960 _$E265
-// FUNCTION: STBC 0x00671970 _$E370
-// FUNCTION: STBC 0x00671980 _$E369
-// FUNCTION: STBC 0x00671990 _$E374
-// FUNCTION: STBC 0x006719a0 _$E373
+// FUNCTION: STBC 0x00671970 _$E371
+// FUNCTION: STBC 0x00671980 _$E370
+// FUNCTION: STBC 0x00671990 _$E375
+// FUNCTION: STBC 0x006719a0 _$E374
 // FUNCTION: STBC 0x006719b0 _$E187
 // FUNCTION: STBC 0x006719c0 _$E186
-// FUNCTION: STBC 0x006719d0 _$E359
-// FUNCTION: STBC 0x006719e0 _$E358
-// FUNCTION: STBC 0x006719f0 _$E363
-// FUNCTION: STBC 0x00671a00 _$E362
-// FUNCTION: STBC 0x00671a10 _$E386
-// FUNCTION: STBC 0x00671a20 _$E385
-// FUNCTION: STBC 0x00671a30 _$E393
-// FUNCTION: STBC 0x00671a40 _$E392
-// FUNCTION: STBC 0x00671a50 _$E433
-// FUNCTION: STBC 0x00671a60 _$E432
-// FUNCTION: STBC 0x00671a70 _$E439
-// FUNCTION: STBC 0x00671a80 _$E438
-// FUNCTION: STBC 0x00671a90 _$E378
-// FUNCTION: STBC 0x00671aa0 _$E377
-// FUNCTION: STBC 0x00671ab0 _$E382
-// FUNCTION: STBC 0x00671ac0 _$E381
-// FUNCTION: STBC 0x00671ad0 _$E397
-// FUNCTION: STBC 0x00671ae0 _$E396
-// FUNCTION: STBC 0x00671af0 _$E401
-// FUNCTION: STBC 0x00671b00 _$E400
-// FUNCTION: STBC 0x00671b10 _$E405
-// FUNCTION: STBC 0x00671b20 _$E404
-// FUNCTION: STBC 0x00671b30 _$E409
-// FUNCTION: STBC 0x00671b40 _$E408
-// FUNCTION: STBC 0x00671b50 _$E413
-// FUNCTION: STBC 0x00671b60 _$E412
-// FUNCTION: STBC 0x00671b70 _$E417
-// FUNCTION: STBC 0x00671b80 _$E416
-// FUNCTION: STBC 0x00671b90 _$E421
-// FUNCTION: STBC 0x00671ba0 _$E420
-// FUNCTION: STBC 0x00671bb0 _$E425
-// FUNCTION: STBC 0x00671bc0 _$E424
+// FUNCTION: STBC 0x006719d0 _$E360
+// FUNCTION: STBC 0x006719e0 _$E359
+// FUNCTION: STBC 0x006719f0 _$E364
+// FUNCTION: STBC 0x00671a00 _$E363
+// FUNCTION: STBC 0x00671a10 _$E387
+// FUNCTION: STBC 0x00671a20 _$E386
+// FUNCTION: STBC 0x00671a30 _$E394
+// FUNCTION: STBC 0x00671a40 _$E393
+// FUNCTION: STBC 0x00671a50 _$E434
+// FUNCTION: STBC 0x00671a60 _$E433
+// FUNCTION: STBC 0x00671a70 _$E440
+// FUNCTION: STBC 0x00671a80 _$E439
+// FUNCTION: STBC 0x00671a90 _$E379
+// FUNCTION: STBC 0x00671aa0 _$E378
+// FUNCTION: STBC 0x00671ab0 _$E383
+// FUNCTION: STBC 0x00671ac0 _$E382
+// FUNCTION: STBC 0x00671ad0 _$E398
+// FUNCTION: STBC 0x00671ae0 _$E397
+// FUNCTION: STBC 0x00671af0 _$E402
+// FUNCTION: STBC 0x00671b00 _$E401
+// FUNCTION: STBC 0x00671b10 _$E406
+// FUNCTION: STBC 0x00671b20 _$E405
+// FUNCTION: STBC 0x00671b30 _$E410
+// FUNCTION: STBC 0x00671b40 _$E409
+// FUNCTION: STBC 0x00671b50 _$E414
+// FUNCTION: STBC 0x00671b60 _$E413
+// FUNCTION: STBC 0x00671b70 _$E418
+// FUNCTION: STBC 0x00671b80 _$E417
+// FUNCTION: STBC 0x00671b90 _$E422
+// FUNCTION: STBC 0x00671ba0 _$E421
+// FUNCTION: STBC 0x00671bb0 _$E426
+// FUNCTION: STBC 0x00671bc0 _$E425
 // FUNCTION: STBC 0x00671bd0 _$E192
 // FUNCTION: STBC 0x00671be0 _$E191
-// FUNCTION: STBC 0x00671bf0 _$E429
-// FUNCTION: STBC 0x00671c00 _$E428
+// FUNCTION: STBC 0x00671bf0 _$E430
+// FUNCTION: STBC 0x00671c00 _$E429
 // FUNCTION: STBC 0x00671c10 _$E197
 // FUNCTION: STBC 0x00671c20 _$E196
-// FUNCTION: STBC 0x00671c30 _$E443
-// FUNCTION: STBC 0x00671c40 _$E442
-// FUNCTION: STBC 0x00671c50 _$E447
-// FUNCTION: STBC 0x00671c60 _$E446
-// FUNCTION: STBC 0x00671c70 _$E451
-// FUNCTION: STBC 0x00671c80 _$E450
-// FUNCTION: STBC 0x00671c90 _$E455
-// FUNCTION: STBC 0x00671ca0 _$E454
+// FUNCTION: STBC 0x00671c30 _$E444
+// FUNCTION: STBC 0x00671c40 _$E443
+// FUNCTION: STBC 0x00671c50 _$E448
+// FUNCTION: STBC 0x00671c60 _$E447
+// FUNCTION: STBC 0x00671c70 _$E452
+// FUNCTION: STBC 0x00671c80 _$E451
+// FUNCTION: STBC 0x00671c90 _$E456
+// FUNCTION: STBC 0x00671ca0 _$E455
 // FUNCTION: STBC 0x00671cb0 _$E142
 // FUNCTION: STBC 0x00671cc0 _$E141
-// FUNCTION: STBC 0x00671cd0 _$E459
-// FUNCTION: STBC 0x00671ce0 _$E458
-// FUNCTION: STBC 0x00671cf0 _$E463
-// FUNCTION: STBC 0x00671d00 _$E462
-// FUNCTION: STBC 0x00671d10 _$E467
-// FUNCTION: STBC 0x00671d20 _$E466
+// FUNCTION: STBC 0x00671cd0 _$E460
+// FUNCTION: STBC 0x00671ce0 _$E459
+// FUNCTION: STBC 0x00671cf0 _$E464
+// FUNCTION: STBC 0x00671d00 _$E463
+// FUNCTION: STBC 0x00671d10 _$E468
+// FUNCTION: STBC 0x00671d20 _$E467
 // FUNCTION: STBC 0x00671d30 _$E203
 // FUNCTION: STBC 0x00671d40 _$E202
 // FUNCTION: STBC 0x00671d50 _$E208
 // FUNCTION: STBC 0x00671d60 _$E207
 // FUNCTION: STBC 0x00671d70 _$E218
 // FUNCTION: STBC 0x00671d80 _$E217
-// FUNCTION: STBC 0x00671d90 _$E471
-// FUNCTION: STBC 0x00671da0 _$E470
+// FUNCTION: STBC 0x00671d90 _$E472
+// FUNCTION: STBC 0x00671da0 _$E471
 // FUNCTION: STBC 0x00671db0 _$E223
 // FUNCTION: STBC 0x00671dc0 _$E222
-// FUNCTION: STBC 0x00671dd0 _$E475
-// FUNCTION: STBC 0x00671de0 _$E474
-// FUNCTION: STBC 0x00671df0 _$E479
-// FUNCTION: STBC 0x00671e00 _$E478
+// FUNCTION: STBC 0x00671dd0 _$E476
+// FUNCTION: STBC 0x00671de0 _$E475
+// FUNCTION: STBC 0x00671df0 _$E480
+// FUNCTION: STBC 0x00671e00 _$E479
 // FUNCTION: STBC 0x00671e10 _$E228
 // FUNCTION: STBC 0x00671e20 _$E227
-// FUNCTION: STBC 0x00671e30 _$E483
-// FUNCTION: STBC 0x00671e40 _$E482
+// FUNCTION: STBC 0x00671e30 _$E484
+// FUNCTION: STBC 0x00671e40 _$E483
 // FUNCTION: STBC 0x00671e50 _$E213
 // FUNCTION: STBC 0x00671e60 _$E212
-// FUNCTION: STBC 0x00671e70 _$E487
-// FUNCTION: STBC 0x00671e80 _$E486
-// FUNCTION: STBC 0x00671e90 _$E491
-// FUNCTION: STBC 0x00671ea0 _$E490
+// FUNCTION: STBC 0x00671e70 _$E488
+// FUNCTION: STBC 0x00671e80 _$E487
+// FUNCTION: STBC 0x00671e90 _$E492
+// FUNCTION: STBC 0x00671ea0 _$E491
 // FUNCTION: STBC 0x00671eb0 _$E233
 // FUNCTION: STBC 0x00671ec0 _$E232
 // FUNCTION: STBC 0x00671ed0 _$E238
 // FUNCTION: STBC 0x00671ee0 _$E237
-// FUNCTION: STBC 0x00671ef0 _$E495
-// FUNCTION: STBC 0x00671f00 _$E494
-// FUNCTION: STBC 0x00671f10 _$E499
-// FUNCTION: STBC 0x00671f20 _$E498
-// FUNCTION: STBC 0x00671f30 _$E503
-// FUNCTION: STBC 0x00671f40 _$E502
-// FUNCTION: STBC 0x00671f50 _$E507
-// FUNCTION: STBC 0x00671f60 _$E506
-// FUNCTION: STBC 0x00671f70 _$E511
-// FUNCTION: STBC 0x00671f80 _$E510
-// FUNCTION: STBC 0x00671f90 _$E515
-// FUNCTION: STBC 0x00671fa0 _$E514
-// FUNCTION: STBC 0x00671fb0 _$E519
-// FUNCTION: STBC 0x00671fc0 _$E518
-// FUNCTION: STBC 0x00671fd0 _$E523
-// FUNCTION: STBC 0x00671fe0 _$E522
+// FUNCTION: STBC 0x00671ef0 _$E496
+// FUNCTION: STBC 0x00671f00 _$E495
+// FUNCTION: STBC 0x00671f10 _$E500
+// FUNCTION: STBC 0x00671f20 _$E499
+// FUNCTION: STBC 0x00671f30 _$E504
+// FUNCTION: STBC 0x00671f40 _$E503
+// FUNCTION: STBC 0x00671f50 _$E508
+// FUNCTION: STBC 0x00671f60 _$E507
+// FUNCTION: STBC 0x00671f70 _$E512
+// FUNCTION: STBC 0x00671f80 _$E511
+// FUNCTION: STBC 0x00671f90 _$E516
+// FUNCTION: STBC 0x00671fa0 _$E515
+// FUNCTION: STBC 0x00671fb0 _$E520
+// FUNCTION: STBC 0x00671fc0 _$E519
+// FUNCTION: STBC 0x00671fd0 _$E524
+// FUNCTION: STBC 0x00671fe0 _$E523
 // FUNCTION: STBC 0x00671ff0 _$E243
 // FUNCTION: STBC 0x00672000 _$E242
-// FUNCTION: STBC 0x00672010 _$E527
-// FUNCTION: STBC 0x00672020 _$E526
+// FUNCTION: STBC 0x00672010 _$E528
+// FUNCTION: STBC 0x00672020 _$E527
 // FUNCTION: STBC 0x00672030 _$E133
 // FUNCTION: STBC 0x00672040 _$E132
 // FUNCTION: STBC 0x00672050 _$E248
 // FUNCTION: STBC 0x00672060 _$E247
-// FUNCTION: STBC 0x006720a0 _$E531
-// FUNCTION: STBC 0x006720b0 _$E530
-// FUNCTION: STBC 0x006720c0 _$E536
-// FUNCTION: STBC 0x006720d0 _$E535
+// FUNCTION: STBC 0x006720a0 _$E532
+// FUNCTION: STBC 0x006720b0 _$E531
+// FUNCTION: STBC 0x006720c0 _$E537
+// FUNCTION: STBC 0x006720d0 _$E536
 // FUNCTION: STBC 0x006720e0 _$E341
 // FUNCTION: STBC 0x006720f0 _$E340
 
@@ -212,10 +212,6 @@
 
 // DATA: STBC 0x00991dec
 bool CharacterAction::skipAllLines;
-
-// The glyph a logged or subtitled line starts with before the speaker's
-// name: a character of the font's private range (invented name).
-#define SPEAKER_SEPARATOR_CHAR	( (short)0xE098 )
 
 // The number of entries of phonemeCodes (invented name).
 #define NUM_PHONEME_CODES		0x95
@@ -340,7 +336,7 @@ the one given, else the character's.
 ================
 */
 // FUNCTION: STBC 0x0066fb90
-CharacterAction::CharacterAction( CharacterClass *character, int type_, char *detail_, char *detail2_, int unknown, TGLocalizationDatabase *database_, int unknown2, int unknown3 ) : TGAction( 0 ) {
+CharacterAction::CharacterAction( CharacterClass *character, int type_, char *detail_, char *to_, int turnBack_, TGLocalizationDatabase *database_, int priority_, int subPriority_ ) : TGAction( 0 ) {
 	characterID = character ? character->GetObjID() : 0;
 	objectName = NULL;
 	setName = NULL;
@@ -351,15 +347,15 @@ CharacterAction::CharacterAction( CharacterClass *character, int type_, char *de
 	} else {
 		detail = NULL;
 	}
-	if ( detail2_ != NULL ) {
-		detail2 = new char[strlen( detail2_ ) + 1];
-		strcpy( detail2, detail2_ );
+	if ( to_ != NULL ) {
+		to = new char[strlen( to_ ) + 1];
+		strcpy( to, to_ );
 	} else {
-		detail2 = NULL;
+		to = NULL;
 	}
-	unknown34 = unknown;
-	priority = unknown2;
-	subPriority = unknown3;
+	turnBack = turnBack_;
+	priority = priority_;
+	subPriority = subPriority_;
 	database = database_;
 	if ( database == NULL && character != NULL ) {
 		database = character->GetDatabase();
@@ -407,8 +403,8 @@ CharacterAction::~CharacterAction( void ) {
 	if ( detail != NULL ) {
 		delete detail;
 	}
-	if ( detail2 != NULL ) {
-		delete detail2;
+	if ( to != NULL ) {
+		delete to;
 	}
 	if ( objectName != NULL ) {
 		delete objectName;
@@ -449,7 +445,7 @@ void CharacterAction::Play( void ) {
 
 	if ( UtopiaApp::GetApp()->IsGamePaused() ) {
 		TGSequenceEvent *event = new TGSequenceEvent;
-		event->SetEventType( ET_PLAY_SEQUENCE_ACTION );
+		event->SetEventType( ET_SEQUENCE_PLAY_ACTION );
 		event->SetDestination( &g_kTGActionManager );
 		event->SetObjPtr( this );
 		event->SetDelay( 0.0f );
@@ -597,22 +593,22 @@ void CharacterAction::Play( void ) {
 					}
 					break;
 				case AT_PLAY_ANIMATION:
-					if ( character->PlayAnimation( detail, unknown34 == 0, event ) ) {
+					if ( character->PlayAnimation( detail, turnBack == 0, event ) ) {
 						return;
 					}
 					break;
 				case AT_PLAY_ANIMATION_FILE:
-					if ( character->PlayAnimationFile( detail, unknown34 == 0, event ) ) {
+					if ( character->PlayAnimationFile( detail, turnBack == 0, event ) ) {
 						return;
 					}
 					break;
 				case AT_SAY_LINE:
-					if ( character->SayLine( database, detail, detail2, unknown34, priority, subPriority, 0, event ) ) {
+					if ( character->SayLine( database, detail, to, turnBack, priority, subPriority, 0, event ) ) {
 						return;
 					}
 					break;
 				case AT_SAY_LINE_AFTER_TURN:
-					if ( character->SayLine( database, detail, detail2, unknown34, priority, subPriority, 1, event ) ) {
+					if ( character->SayLine( database, detail, to, turnBack, priority, subPriority, 1, event ) ) {
 						return;
 					}
 					break;
@@ -641,8 +637,8 @@ void CharacterAction::Play( void ) {
 	TGLocalizationDatabase *names = g_kLocalizationManager.Load( "data/TGL/Names.TGL", true );
 	if ( character != NULL ) {
 		speakerName = names->GetString( character->GetCharacterName() );
-	} else if ( detail2 != NULL ) {
-		speakerName = names->GetString( detail2 );
+	} else if ( to != NULL ) {
+		speakerName = names->GetString( to );
 	}
 	g_kLocalizationManager.Unload( names );
 
@@ -652,12 +648,12 @@ void CharacterAction::Play( void ) {
 											 NULL, "", 0.0f, TGPF_READ_ONLY | TGPF_WORD_WRAP );
 		if ( speakerName != NULL ) {
 			line->SetCursorPosition( 0 );
-			line->InsertChar( SPEAKER_SEPARATOR_CHAR, true );
+			line->InsertChar( WC_CURSOR, true );
 			TGParagraph *speaker = new TGParagraph( speakerName, logWindow->GetMaximumWidth() - 2.0f * SubtitleWindow::GetWidthMinusTextWidth(),
 													NULL, "", 0.0f, TGPF_READ_ONLY | TGPF_WORD_WRAP );
 			speaker->AppendString( ": ", true );
 			speaker->SetColor( &nameColor );
-			line->InsertChild( 0x7FFFFFFF, speaker, 0.0f, 0.0f, false );
+			line->InsertChild( BIGGEST_POSITIVE_INT, speaker, 0.0f, 0.0f, false );
 		}
 		missionLog->AddLineParagraph( line );
 	}
@@ -779,12 +775,12 @@ void CharacterAction::Play( void ) {
 											 NULL, "", 0.0f, TGPF_READ_ONLY | TGPF_WORD_WRAP );
 		if ( speakerName != NULL ) {
 			line->SetCursorPosition( 0 );
-			line->InsertChar( SPEAKER_SEPARATOR_CHAR, true );
+			line->InsertChar( WC_CURSOR, true );
 			TGParagraph *speaker = new TGParagraph( speakerName, width - SubtitleWindow::GetWidthMinusTextWidth(),
 													NULL, "", 0.0f, TGPF_READ_ONLY | TGPF_WORD_WRAP );
 			speaker->AppendString( ": ", true );
 			speaker->SetColor( &nameColor );
-			line->InsertChild( 0x7FFFFFFF, speaker, 0.0f, 0.0f, false );
+			line->InsertChild( BIGGEST_POSITIVE_INT, speaker, 0.0f, 0.0f, false );
 		}
 		subtitle = new SubtitleAction( line, 1.25f );
 	} else {
@@ -977,7 +973,7 @@ bool CharacterAction::Serialize( TGStream *stream ) {
 			strcpy( typeName, "SetStatus" );
 			break;
 	}
-	sprintf( text, "Saving CharacterAction %s on %s ID %d with start time %f\n", typeName, characterName, id, startTime );
+	sprintf( text, "Saving CharacterAction %s on %s ID %d with start time %f\n", typeName, characterName, GetObjID(), startTime );
 	Log( text );
 
 	if ( !TGAction::Serialize( stream ) ) {
@@ -993,8 +989,8 @@ bool CharacterAction::Serialize( TGStream *stream ) {
 		stream->WriteAllocatedString( database->GetName() );
 	}
 	stream->WriteAllocatedString( detail );
-	stream->WriteAllocatedString( detail2 );
-	stream->WriteLong( unknown34 );
+	stream->WriteAllocatedString( to );
+	stream->WriteLong( turnBack );
 	stream->WriteLong( priority );
 	stream->WriteLong( subPriority );
 	stream->WriteAllocatedString( objectName );
@@ -1029,8 +1025,8 @@ bool CharacterAction::UnSerialize( TGStream *stream ) {
 		}
 	}
 	detail = stream->ReadAllocatedString( -1 );
-	detail2 = stream->ReadAllocatedString( -1 );
-	unknown34 = stream->ReadLong();
+	to = stream->ReadAllocatedString( -1 );
+	turnBack = stream->ReadLong();
 	priority = stream->ReadLong();
 	subPriority = stream->ReadLong();
 	objectName = stream->ReadAllocatedString( -1 );
@@ -1136,7 +1132,7 @@ bool CharacterAction::UnSerialize( TGStream *stream ) {
 			strcpy( typeName, "SetStatus" );
 			break;
 	}
-	sprintf( text, "Loaded CharacterAction %s on ID %d with start time %f\n", typeName, id, startTime );
+	sprintf( text, "Loaded CharacterAction %s on ID %d with start time %f\n", typeName, GetObjID(), startTime );
 	Log( text );
 	return true;
 }

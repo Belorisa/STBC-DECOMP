@@ -206,7 +206,7 @@ TGSoundAction::TGSoundAction( char *sound_, int flags_, char *region_, float vol
 		region = new char[strlen( region_ ) + 1];
 		strcpy( region, region_ );
 	}
-	playingID = unknown896A9C;
+	playingID = PSID_INVALID;
 	if ( ( flags_ & TGSAF_ALLOW_SOUND_TO_CONTINUE_PLAYING_WHEN_STOPPED ) && ( flags_ & TGSAF_LOOPING ) ) {
 		flags_ &= ~TGSAF_ALLOW_SOUND_TO_CONTINUE_PLAYING_WHEN_STOPPED;
 	}
@@ -239,9 +239,9 @@ completes the action at once.
 */
 // FUNCTION: STBC 0x00703140
 void TGSoundAction::Play( void ) {
-	if ( playingID != unknown896A9C ) {
+	if ( playingID != PSID_INVALID ) {
 		g_kSoundManager.StopSound( playingID );
-		playingID = unknown896A9C;
+		playingID = PSID_INVALID;
 	}
 
 	TGSound *playing = g_kSoundManager.GetSound( sound );
@@ -291,9 +291,9 @@ know does nothing.
 */
 // FUNCTION: STBC 0x00703270
 void TGSoundAction::Restart( float delay ) {
-	if ( playingID != unknown896A9C ) {
+	if ( playingID != PSID_INVALID ) {
 		g_kSoundManager.StopSound( playingID );
-		playingID = unknown896A9C;
+		playingID = PSID_INVALID;
 	}
 
 	TGSound *playing = g_kSoundManager.GetSound( sound );
@@ -343,13 +343,13 @@ dropped first.
 */
 // FUNCTION: STBC 0x007033b0
 void TGSoundAction::Completed( void ) {
-	if ( playingID != unknown896A9C && !( flags & TGSAF_ALLOW_SOUND_TO_CONTINUE_PLAYING_WHEN_STOPPED ) ) {
+	if ( playingID != PSID_INVALID && !( flags & TGSAF_ALLOW_SOUND_TO_CONTINUE_PLAYING_WHEN_STOPPED ) ) {
 		TGSound *playing = g_kSoundManager.GetPlayingSound( playingID );
 		if ( playing != NULL ) {
 			playing->SetEndEvent( NULL );
 		}
 		g_kSoundManager.StopSound( playingID );
-		playingID = unknown896A9C;
+		playingID = PSID_INVALID;
 	}
 	TGAction::Completed();
 }
@@ -363,7 +363,7 @@ The playing sound's end event goes with the others.
 */
 // FUNCTION: STBC 0x00703400
 void TGSoundAction::ReleaseCompletedEvents( void ) {
-	if ( playingID != unknown896A9C ) {
+	if ( playingID != PSID_INVALID ) {
 		TGSound *playing = g_kSoundManager.GetPlayingSound( playingID );
 		if ( playing != NULL ) {
 			playing->SetEndEvent( NULL );
@@ -382,7 +382,7 @@ Stops the sound; the action does not complete.
 // FUNCTION: STBC 0x00703440
 void TGSoundAction::Skip( void ) {
 	g_kSoundManager.StopSound( playingID );
-	playingID = unknown896A9C;
+	playingID = PSID_INVALID;
 }
 
 /*

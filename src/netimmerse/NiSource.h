@@ -135,11 +135,13 @@ public:
 	void					Rewind();
 	Status					GetStatus();
 
-	// TODO identity: always false (0x78FCC0); TGSound::SetPlayPositionSeconds
-	// passes it a time in seconds
-	bool					Unknown78FCC0( float );
+	// always false: the play position can't be set in seconds;
+	// TGSound::SetPlayPositionSeconds passes it a time in seconds (Gamebryo
+	// 1.1.2: NiAudioSource::SetPlayTime( float fTime ), beside GetPlayTime)
+	bool					SetPlayTime( float );
 
-	// the play position and the length, in seconds; the position in bytes
+	// the play position and the length, in seconds (Gamebryo 1.1.2:
+	// NiAudioSource::GetPlayTime, GetPlayLength); the position in bytes
 	// (names invented)
 	float					GetPlayTime();
 	float					GetPlayLength();
@@ -196,7 +198,7 @@ protected:
 	void					SetBit( bool value, unsigned short pos ) { if ( value ) { flags |= 1 << pos; } else { flags &= ~( 1 << pos ); } }
 
 	char *					filename;		// owned copy of the stream's file name
-	char *					unknownCC;		// freed by the destructor
+	char *					localName;		// freed by the destructor (Gamebryo 1.1.2: NiAudioSource's m_pcLocalName, after m_pcFilename)
 	SourceType				type;
 	int						unknownD4;
 	NiProvider_Info *		provider;		// the provider of a 3D sample

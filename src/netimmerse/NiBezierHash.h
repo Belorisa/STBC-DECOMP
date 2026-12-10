@@ -14,10 +14,10 @@
 	NiSurface\NiBezierHash.inl line 21). That constructor sets the stamp to
 	1, allocates 0x40000 bytes (one 4-byte entry per unsigned short grid
 	index) and zeroes them; retail never builds a hash (see
-	NiBezierHashOwner), so it has no copy. The member functions' names, the
+	NiBezierPatch.h), so it has no copy. The member functions' names, the
 	stamp's and the entry's are invented.
 
-	Evidence: the tessellators reach it through the pointer at 0x9B2F80,
+	Evidence: the tessellators reach it through the static pointer at 0x9B2F80,
 	bump the word at 0x04 (wrapping to 1) and store a value word and the
 	stamp word into 4-byte entries; Get is out of line in the
 	NiBezierTriangle unit (0x838D90) and Set in the NiBezierCylinder unit

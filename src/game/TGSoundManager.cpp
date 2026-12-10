@@ -220,13 +220,16 @@ static bool soundManagerReady;
 /*
 ================
 TGSoundManager::TGSoundManager
+
+Full volumes, the effects and voices on, DEFAULT_MAX_SOUNDS_AT_ONCE
+slots; the sound system starts later, in Startup.
 ================
 */
 // FUNCTION: STBC 0x0070ee80
 TGSoundManager::TGSoundManager( void ) :
 	redistDirectory( NULL ),
 	hWnd( NULL ),
-	unknown1C( false ),
+	started( false ),
 	enabled( false ),
 	providersOpen( false ),
 	masterVolume( 1.0f ),
@@ -238,7 +241,7 @@ TGSoundManager::TGSoundManager( void ) :
 	sfxAdjustment( 1.0f ),
 	sfxAdjustmentMinimum( 0.8f ),
 	maxSoundsAtOnce( 0 ),
-	configMaxSounds( unknown896AA4 ),
+	configMaxSounds( DEFAULT_MAX_SOUNDS_AT_ONCE ),
 	playingSounds( NULL ),
 	slotReserved( NULL ),
 	slotIDBase( 0 ),
@@ -250,7 +253,7 @@ TGSoundManager::TGSoundManager( void ) :
 	reserves( 2 ),
 	stoppedSounds( 2 ) {
 	soundManagerReady = true;
-	SetMaxSoundsAtOnce( unknown896AA4 );
+	SetMaxSoundsAtOnce( DEFAULT_MAX_SOUNDS_AT_ONCE );
 }
 
 /*
@@ -319,7 +322,7 @@ bool TGSoundManager::Startup( void *hWnd_, char *redistDirectory_ ) {
 		result &= OpenProviders();
 	}
 
-	unknown1C = result;
+	started = result;
 	enabled = result;
 	return result;
 }
@@ -438,6 +441,8 @@ bool TGSoundManager::Reload( bool keepSounds ) {
 /*
 ================
 TGSoundManager::Shutdown
+
+Closes the providers and shuts the sound system down, once it runs.
 ================
 */
 // FUNCTION: STBC 0x0070f780
@@ -452,6 +457,8 @@ void TGSoundManager::Shutdown( void ) {
 /*
 ================
 TGSoundManager::RegisterHandlerNames
+
+Files the name of the manager's one handler.
 ================
 */
 // FUNCTION: STBC 0x0070f7a0
@@ -462,6 +469,8 @@ void TGSoundManager::RegisterHandlerNames( void ) {
 /*
 ================
 TGSoundManager::RegisterHandlers
+
+Adds HandleDeleteSoundEvent to the class table for ET_DELETE_SOUND.
 ================
 */
 // FUNCTION: STBC 0x0070f7c0
@@ -491,17 +500,17 @@ void TGSoundManager::Update( bool updateAll ) {
 		if ( sound == NULL ) {
 			continue;
 		}
-		if ( sound->streamed && sound->looping ) {
-			if ( !sound->paused && sound->GetStatus() != 0 ) {
+		if ( sound->IsStreamed() && sound->GetLooping() ) {
+			if ( !sound->IsPaused() && sound->GetStatus() != 0 ) {
 				sound->StartSource( true );
 			}
-		} else if ( !sound->paused && sound->GetStatus() != 0 ) {
+		} else if ( !sound->IsPaused() && sound->GetStatus() != 0 ) {
 			sound->Stop();
 		} else {
 			if ( updateAll ) {
 				sound->Update();
 			}
-			if ( sound->voice ) {
+			if ( sound->IsVoice() ) {
 				voicePlaying = true;
 			}
 		}
@@ -621,6 +630,8 @@ void TGSoundManager::SetSFXVolume( float volume ) {
 /*
 ================
 TGSoundManager::UpdateVolumes
+
+Sets each playing sound's volume again, after a volume setting changed.
 ================
 */
 // FUNCTION: STBC 0x0070faa0
@@ -745,7 +756,7 @@ TGSound *TGSoundManager::GetPlayingSound( char *name ) {
 	if ( enabled ) {
 		for ( int i = 0; i < maxSoundsAtOnce; i++ ) {
 			TGSound *sound = playingSounds[i];
-			if ( sound != NULL && strcmp( sound->name, name ) == 0 ) {
+			if ( sound != NULL && strcmp( sound->GetSoundName(), name ) == 0 ) {
 				return sound;
 			}
 		}
@@ -770,7 +781,7 @@ int TGSoundManager::PlaySound( char *name ) {
 	if ( sound != NULL ) {
 		return sound->Play( true );
 	}
-	return unknown896A9C;
+	return PSID_INVALID;
 }
 
 /*
@@ -787,7 +798,7 @@ bool TGSoundManager::StopSound( char *name ) {
 	}
 	for ( int i = 0; i < maxSoundsAtOnce; i++ ) {
 		TGSound *sound = playingSounds[i];
-		if ( sound != NULL && strcmp( sound->name, name ) == 0 ) {
+		if ( sound != NULL && strcmp( sound->GetSoundName(), name ) == 0 ) {
 			sound->Stop();
 		}
 	}
@@ -797,6 +808,8 @@ bool TGSoundManager::StopSound( char *name ) {
 /*
 ================
 TGSoundManager::StopSound
+
+Stops the sound playing under the ID, if any; always true.
 ================
 */
 // FUNCTION: STBC 0x0070fd80 ?StopSound@TGSoundManager@@QAE_NJ@Z
@@ -813,13 +826,15 @@ bool TGSoundManager::StopSound( long id ) {
 /*
 ================
 TGSoundManager::PauseAllSounds
+
+Pauses the playing effects and voices; interface sounds play on.
 ================
 */
 // FUNCTION: STBC 0x0070fdb0
 void TGSoundManager::PauseAllSounds( void ) {
 	for ( int i = 0; i < maxSoundsAtOnce; i++ ) {
 		TGSound *sound = playingSounds[i];
-		if ( sound != NULL && ( sound->sfx || sound->voice ) ) {
+		if ( sound != NULL && ( sound->IsSFX() || sound->IsVoice() ) ) {
 			sound->Pause();
 		}
 	}
@@ -829,13 +844,15 @@ void TGSoundManager::PauseAllSounds( void ) {
 /*
 ================
 TGSoundManager::UnpauseAllSounds
+
+Resumes the effects and voices PauseAllSounds paused.
 ================
 */
 // FUNCTION: STBC 0x0070fdf0
 void TGSoundManager::UnpauseAllSounds( void ) {
 	for ( int i = 0; i < maxSoundsAtOnce; i++ ) {
 		TGSound *sound = playingSounds[i];
-		if ( sound != NULL && sound->paused && ( sound->sfx || sound->voice ) ) {
+		if ( sound != NULL && sound->IsPaused() && ( sound->IsSFX() || sound->IsVoice() ) ) {
 			sound->Unpause();
 		}
 	}
@@ -861,6 +878,8 @@ void TGSoundManager::SetSFXAdjustmentMinimum( float minimum ) {
 /*
 ================
 TGSoundManager::StopAllSounds
+
+Stops every playing sound; always true.
 ================
 */
 // FUNCTION: STBC 0x0070fe70
@@ -915,7 +934,7 @@ bool TGSoundManager::DeleteSound( char *name ) {
 		while ( pos != NULL ) {
 			NiTListIterator itemPos = pos;
 			TGSound *stopped = stoppedSounds.GetNext( pos );
-			if ( strcmp( stopped->name, name ) == 0 ) {
+			if ( strcmp( stopped->GetSoundName(), name ) == 0 ) {
 				stoppedSounds.RemovePos( itemPos );
 				delete stopped;
 			}
@@ -934,6 +953,8 @@ bool TGSoundManager::DeleteSound( char *name ) {
 /*
 ================
 TGSoundManager::DeleteAllSounds
+
+Stops every sound and deletes every loaded one.
 ================
 */
 // FUNCTION: STBC 0x007100a0
@@ -1212,20 +1233,23 @@ Files the sound under its name.
 */
 // FUNCTION: STBC 0x00710910
 bool TGSoundManager::AddSound( TGSound *sound ) {
-	sounds.SetAt( sound->name, sound );
+	sounds.SetAt( sound->GetSoundName(), sound );
 	return true;
 }
 
 /*
 ================
 TGSoundManager::RemoveSound
+
+Takes the sound out of the name map; the destructor of a sound that is not
+a copy calls it.
 ================
 */
 // FUNCTION: STBC 0x007109b0
 void TGSoundManager::RemoveSound( TGSound *sound ) {
 	TGSound *filed;
-	if ( sounds.GetAt( sound->name, filed ) ) {
-		sounds.RemoveAt( sound->name );
+	if ( sounds.GetAt( sound->GetSoundName(), filed ) ) {
+		sounds.RemoveAt( sound->GetSoundName() );
 	}
 }
 
@@ -1402,7 +1426,7 @@ priority at least the sound's.
 */
 // FUNCTION: STBC 0x00711230
 long TGSoundManager::AllocateSoundID( TGSound *sound ) {
-	long id = unknown896A9C;
+	long id = PSID_INVALID;
 	float lowestPriority = 1.0f;
 	int lowestSlot = -1;
 	int slot = -1;
@@ -1423,7 +1447,7 @@ long TGSoundManager::AllocateSoundID( TGSound *sound ) {
 			free = IsSlotReserved( i );
 			break;
 		}
-		if ( !playing->paused && playing->GetStatus() != 0 ) {
+		if ( !playing->IsPaused() && playing->GetStatus() != 0 ) {
 			slot = i;
 			free = IsSlotReserved( i );
 			if ( !free ) {
@@ -1475,6 +1499,8 @@ void TGSoundManager::SetPlayingSound( TGSound *sound, long id ) {
 /*
 ================
 TGSoundManager::IsSlotReserved
+
+Whether the slot's sample is reserved.
 ================
 */
 // FUNCTION: STBC 0x007113a0
@@ -1499,12 +1525,14 @@ void TGSoundManager::ReleaseSoundID( TGSound *sound ) {
 		stoppedSounds.AddTail( sound );
 	}
 	playingSounds[slot] = NULL;
-	sound->id = unknown896A9C;
+	sound->id = PSID_INVALID;
 }
 
 /*
 ================
 TGSoundManager::HandleDeleteSoundEvent
+
+ET_DELETE_SOUND: deletes the sound the event names.
 ================
 */
 // FUNCTION: STBC 0x00711460
@@ -1518,6 +1546,8 @@ void TGSoundManager::HandleDeleteSoundEvent( TGStringEvent *event ) {
 /*
 ================
 TGSoundManager::DeleteStoppedSounds
+
+Deletes the stopped copies ReleaseSoundID queued.
 ================
 */
 // FUNCTION: STBC 0x007114a0
@@ -1537,10 +1567,10 @@ The slot of the ID; -1 for the invalid ID or when there are no slots.
 */
 // FUNCTION: STBC 0x00711510
 int TGSoundManager::GetSlot( long id ) {
-	if ( id == unknown896A9C || maxSoundsAtOnce == 0 ) {
+	if ( id == PSID_INVALID || maxSoundsAtOnce == 0 ) {
 		return -1;
 	}
-	return ( id - unknown896AA0 ) % maxSoundsAtOnce;
+	return ( id - PSID_BASE_OFFSET ) % maxSoundsAtOnce;
 }
 
 /*
@@ -1552,7 +1582,7 @@ The ID the slot hands out in the current round.
 */
 // FUNCTION: STBC 0x00711540
 long TGSoundManager::GetSlotID( int slot ) {
-	return slotIDBase + unknown896AA0 + slot;
+	return slotIDBase + PSID_BASE_OFFSET + slot;
 }
 
 /*
@@ -1578,28 +1608,28 @@ bool TGSoundManager::Serialize( TGStream *stream ) {
 		}
 
 		char text[256];
-		sprintf( text, "Saving sound %s (filename %s)\n", name, sound->fileName );
+		sprintf( text, "Saving sound %s (filename %s)\n", name, sound->GetFileName() );
 		TGObject::Log( text );
 
 		stream->WriteBool( true );
 		stream->WriteAllocatedString( (char *)name );
-		stream->WriteAllocatedString( sound->fileName );
+		stream->WriteAllocatedString( sound->GetFileName() );
 		long flags = 0;
 		if ( sound->Is3D() ) {
 			flags = 1;
 		}
-		if ( sound->streamed ) {
+		if ( sound->IsStreamed() ) {
 			flags |= 2;
-		} else if ( !sound->loaded ) {
+		} else if ( !sound->IsLoaded() ) {
 			flags |= 4;
 		}
 		stream->WriteLong( flags );
-		stream->WriteAllocatedString( sound->group );
+		stream->WriteAllocatedString( sound->GetGroup() );
 		stream->WritePointer( (long)sound );
-		stream->WriteBool( sound->paused );
-		stream->WriteBool( sound->sfx );
-		stream->WriteBool( sound->voice );
-		stream->WriteBool( sound->interfaceSound );
+		stream->WriteBool( sound->IsPaused() );
+		stream->WriteBool( sound->IsSFX() );
+		stream->WriteBool( sound->IsVoice() );
+		stream->WriteBool( sound->IsInterface() );
 		stream->WriteFloat( sound->priority );
 	}
 	stream->WriteBool( false );
@@ -1622,6 +1652,9 @@ bool TGSoundManager::Serialize( TGStream *stream ) {
 /*
 ================
 TGSoundManager::UnSerialize
+
+Loads the sounds Serialize saved, each with its group, its flags and
+its pointer for the fix-up.
 ================
 */
 // FUNCTION: STBC 0x00711750
@@ -1645,9 +1678,9 @@ bool TGSoundManager::UnSerialize( TGStream *stream ) {
 			TGObject::Log( "Error loading sound during " );
 		}
 		sound->paused = stream->ReadBool();
-		sound->sfx = stream->ReadBool();
-		sound->voice = stream->ReadBool();
-		sound->interfaceSound = stream->ReadBool();
+		sound->SetSFX( stream->ReadBool() );
+		sound->SetVoice( stream->ReadBool() );
+		sound->SetInterface( stream->ReadBool() );
 		sound->priority = stream->ReadFloat();
 
 		char text[256];
@@ -1674,6 +1707,8 @@ bool TGSoundManager::UnSerialize( TGStream *stream ) {
 /*
 ================
 TGSoundManager::FixUpPointers
+
+After a load: false while a playing sound is not ready.
 ================
 */
 // FUNCTION: STBC 0x00711a50
@@ -1689,6 +1724,8 @@ bool TGSoundManager::FixUpPointers( void ) {
 /*
 ================
 TGSoundManager::PostFixUp
+
+After a load: each playing sound fixes up its pointers.
 ================
 */
 // FUNCTION: STBC 0x00711a90
@@ -1725,7 +1762,7 @@ void TGSoundManager::RestorePlayingSounds( void ) {
 			continue;
 		}
 		playingSounds[slot] = sound;
-		if ( !sound->paused ) {
+		if ( !sound->IsPaused() ) {
 			float position = sound->GetPlayPositionSeconds();
 			sound->StartSource( false );
 			sound->SetPlayPositionSeconds( position );
@@ -1749,14 +1786,16 @@ void TGSoundManager::ForgetAll( void ) {
 	slotIDBase = 0;
 }
 
-// The four constants the sound code reads from memory (invented names): the
-// rate at which the effects' factor moves, the ID of no playing sound, the
-// ID of the first slot of the first round and the slots at first.
+// The four constants the sound code reads from memory: the rate at which the
+// effects' factor moves (name invented), the ID of no playing sound, the ID
+// of the first slot of the first round and the slots at first (the last
+// three named by the App module's SWIG constants PSID_INVALID,
+// PSID_BASE_OFFSET and DEFAULT_MAX_SOUNDS_AT_ONCE).
 // DATA: STBC 0x00896a98
 extern const float unknown896A98 = 5.0f;
 // DATA: STBC 0x00896a9c
-extern const int unknown896A9C = 0;
+extern const int PSID_INVALID = 0;
 // DATA: STBC 0x00896aa0
-extern const unsigned long unknown896AA0 = 1;
+extern const unsigned long PSID_BASE_OFFSET = 1;
 // DATA: STBC 0x00896aa4
-extern const int unknown896AA4 = 32;
+extern const int DEFAULT_MAX_SOUNDS_AT_ONCE = 32;

@@ -251,7 +251,7 @@ Forgets the timers without deleting them.
 */
 // FUNCTION: STBC 0x006dc3e0
 void TGTimerManager::ForgetAll( void ) {
-	timers->Unknown6DEFC0();
+	timers->ForgetAll();
 }
 
 /*

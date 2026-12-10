@@ -345,6 +345,113 @@ class RenameCheck(unittest.TestCase):
         self.assertFalse((self.tmp / "build" / "rename.lock").exists())
         self.assertIsNone(rename.failing_unit("summary: 2 units: 2 identical (1.0s)"))
 
+CAPTURE_H = """#ifndef __CAPTURE_H__
+#define __CAPTURE_H__
+
+class Message {
+public:
+	int				VirtualSlot00( void );
+};
+
+class Other {
+public:
+	int				x;
+};
+
+class Flagged {
+public:
+	void			SetNeedUpdate( bool needUpdate ) { unknown10 = needUpdate; }
+	void			Poll( int arg );
+	void			Route( Message *message, bool drop );
+	bool			unknown10;
+	int				unknown04;
+};
+
+template <class T> class Multi {
+public:
+	// FUNCTION: STBC 0x0083a680 ?Unknown83A680@?$Multi@H@@QAEXI@Z
+	void			Unknown83A680( unsigned int count ) {}
+};
+
+#endif
+"""
+
+CAPTURE_CPP = """#include "Capture.h"
+
+Other *message;
+
+void Flagged::Poll( int arg ) {
+	unknown04 = arg;
+}
+
+void Flagged::Route( Message *message, bool drop ) {
+	if ( message->VirtualSlot00() < 3 ) {
+		if ( drop ) {
+			delete message;
+			return;
+		}
+	} else {
+		if ( message->VirtualSlot00() < 3 ) {
+			drop = false;
+		}
+	}
+}
+"""
+
+
+class Captures(Fixture):
+    """A rename that would change what a name reads is refused; a statement keyword is no declaration."""
+
+    def setUp(self):
+        super().setUp()
+        for name, text in (("Capture.h", CAPTURE_H), ("Capture.cpp", CAPTURE_CPP)):
+            with open(self.tmp / "src" / "game" / name, "w", encoding="latin-1", newline="") as f:
+                f.write(text)
+
+    def test_member_named_like_a_parameter_is_refused(self):
+        with self.assertRaises(SystemExit) as e:
+            self.run_rename("Flagged::unknown10", "needUpdate")
+        self.assertIn("captured", str(e.exception))
+        self.assertIn("unknown10 = needUpdate;", self.text("Capture.h"))   # nothing written
+        self.assertTrue(any("a parameter of this function is named needUpdate" in x for x in self.lines))
+
+    def test_member_capture_dry_run_lists_it(self):
+        self.run_rename("Flagged::unknown10", "needUpdate", dry_run=True)
+        self.assertTrue(any("captured" in x for x in self.lines))
+
+    def test_member_capture_forced(self):
+        self.run_rename("Flagged::unknown10", "needUpdate", force=True)
+        self.assertIn("needUpdate = needUpdate;", self.text("Capture.h"))
+
+    def test_member_without_capture(self):
+        self.run_rename("Flagged::unknown10", "dirty")
+        self.assertIn("dirty = needUpdate;", self.text("Capture.h"))
+
+    def test_parameter_named_like_a_member_it_writes_is_refused(self):
+        with self.assertRaises(SystemExit) as e:
+            self.run_rename("Flagged::Poll(arg)", "unknown04")
+        self.assertIn("captured", str(e.exception))
+        self.assertIn("unknown04 = arg;", self.text("Capture.cpp"))
+
+    def test_parameter_without_capture(self):
+        self.run_rename("Flagged::Poll(arg)", "flags")
+        cpp = self.text("Capture.cpp")
+        self.assertIn("void Flagged::Poll( int flags ) {", cpp)
+        self.assertIn("unknown04 = flags;", cpp)
+
+    def test_delete_statement_is_no_declaration(self):
+        self.run_rename("Message::VirtualSlot00", "GetType")
+        cpp = self.text("Capture.cpp")
+        self.assertEqual(cpp.count("message->GetType()"), 2)   # the one after `delete message;` too
+        self.assertNotIn("VirtualSlot00", cpp)
+
+    def test_template_member_annotation(self):
+        self.run_rename("Multi::Unknown83A680", "Reset")
+        h = self.text("Capture.h")
+        self.assertIn("?Reset@?$Multi@H@@QAEXI@Z", h)
+        self.assertIn("Reset( unsigned int count ) {}", h)
+
+
 
 if __name__ == "__main__":
     unittest.main()

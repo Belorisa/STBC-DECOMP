@@ -83,10 +83,10 @@ public:
 	bool	LoadConfigFile( char * );
 	bool	SaveConfigFile( char * );
 
-	// The section of the name; NULL when there is none.
-	TGConfigSection *	Unknown71DB60( char *section );
-	// The section of the name, made when there is none.
-	TGConfigSection *	Unknown71DA20( char *section );
+	// The section of the name; NULL when there is none (name invented).
+	TGConfigSection *	FindSection( char *section );
+	// The section of the name, made when there is none (name invented).
+	TGConfigSection *	FindOrAddSection( char *section );
 
 	// LoadConfigFile's helpers (invented names).
 	char *	CopyTrimmed( char *text );

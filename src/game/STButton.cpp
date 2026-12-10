@@ -362,7 +362,7 @@ STButton::GetUIHeight
 // FUNCTION: STBC 0x00519650
 int STButton::GetUIHeight( void ) {
 	int height = 0;
-	TGPane *pane = parent;
+	TGPane *pane = GetParent();
 	while ( pane != NULL && pane->IsTypeOf( CT_ST_SUB_PANE ) ) {
 		// A sub-pane sits in its menu.
 		pane = pane->GetParent();
@@ -433,7 +433,7 @@ void STButton::Layout( void ) {
 
 	if ( flags & STBF_FILL_PARENT_WIDTH ) {
 		TGPane *parentPane = parent;
-		if ( parentPane != NULL && ( flags & STBF_STRETCH_TEXT ) ) {
+		if ( parentPane != NULL && ( flags & STBSF_WRAP_BUTTON_TEXT ) ) {
 			float wrapWidth = parentPane->GetWidth() - leftEndCap->GetWidth() - marker->GetWidth() - rightEndCap->GetWidth();
 			if ( text->GetWrapWidth() != wrapWidth ) {
 				text->SetWrapWidth( wrapWidth, true );
@@ -448,7 +448,7 @@ void STButton::Layout( void ) {
 			Resize( parentPane->GetWidth(), newHeight, false );
 		}
 	}
-	if ( flags & STBF_SIZE_TO_TEXT ) {
+	if ( flags & STBSF_SIZE_TO_TEXT ) {
 		Resize( GetWidth(), GetHeight(), false );
 	}
 
@@ -493,7 +493,7 @@ void STButton::Resize( float width, float height, bool layout ) {
 	float rightWidth = rightEndCap->GetWidth();
 	float bodyWidth;
 
-	if ( flags & STBF_SIZE_TO_TEXT ) {
+	if ( GetFlags() & STBSF_SIZE_TO_TEXT ) {
 		newHeight = text->GetHeight() + DEFAULT_ST_INDENT_VERT * 2.0f;
 		leftWidth *= newHeight / leftEndCap->GetHeight();
 		rightWidth *= newHeight / rightEndCap->GetHeight();
@@ -501,20 +501,20 @@ void STButton::Resize( float width, float height, bool layout ) {
 		bodyWidth = text->GetWidth() + DEFAULT_ST_INDENT_HORIZ * 2.0f;
 		newWidth = MARKER_INDENT_HORIZ * 2.0f + marker->GetWidth() + bodyWidth + rightWidth + leftWidth;
 	} else {
-		if ( !( flags & STBF_FILL_PARENT_WIDTH ) ) {
+		if ( !( GetFlags() & STBF_FILL_PARENT_WIDTH ) ) {
 			leftWidth *= height / leftEndCap->GetHeight();
 			rightWidth *= height / rightEndCap->GetHeight();
 		}
 		marker->Resize( leftWidth * 0.25f, marker->GetHeight(), false );
 		bodyWidth = width - leftWidth - MARKER_INDENT_HORIZ * 2.0f - marker->GetWidth() - rightWidth;
 	}
-	if ( flags & STBF_FILL_PARENT_WIDTH ) {
+	if ( GetFlags() & STBF_FILL_PARENT_WIDTH ) {
 		newHeight = text->GetHeight() + DEFAULT_ST_INDENT_VERT * 2.0f;
 		leftWidth *= newHeight / leftEndCap->GetHeight();
 		rightWidth *= newHeight / rightEndCap->GetHeight();
 		marker->Resize( leftWidth * 0.25f, marker->GetHeight(), false );
-		if ( parent != NULL ) {
-			newWidth = parent->GetWidth();
+		if ( GetParent() != NULL ) {
+			newWidth = GetParent()->GetWidth();
 			bodyWidth = newWidth - leftWidth - MARKER_INDENT_HORIZ * 2.0f - marker->GetWidth() - rightWidth;
 		}
 	}
@@ -553,7 +553,6 @@ STButton::JustifyText
 ================
 */
 // FUNCTION: STBC 0x00519d00
-// PARKED: schedule residue: two fsubp issue one instruction later than retail's, after the vtable load; operands and calls match
 void STButton::JustifyText( bool layout ) {
 	TGPane *textPane = TGPane::Cast( GetNthChild( STBUTTON_TEXT_PANE ) );
 	if ( textPane == NULL ) {
@@ -563,15 +562,16 @@ void STButton::JustifyText( bool layout ) {
 	if ( text == NULL ) {
 		return;
 	}
+	// MATCH-PENDING: R17, each centring difference has its two halves parenthesised only for the schedule: the float parenthesis tuples let each fsubp issue before the vtable load as retail's (a latency wall, tools/schedwant.py); no evidence shows the parentheses
 	switch ( justification ) {
 		case STBUTTON_LEFT:
-			text->SetPosition( DEFAULT_ST_INDENT_HORIZ, textPane->GetHeight() * 0.5f - text->GetHeight() * 0.5f, false );
+			text->SetPosition( DEFAULT_ST_INDENT_HORIZ, ( textPane->GetHeight() * 0.5f ) - ( text->GetHeight() * 0.5f ), false );
 			break;
 		case STBUTTON_CENTER:
-			text->SetPosition( textPane->GetWidth() * 0.5f - text->GetWidth() * 0.5f, textPane->GetHeight() * 0.5f - text->GetHeight() * 0.5f, false );
+			text->SetPosition( ( textPane->GetWidth() * 0.5f ) - ( text->GetWidth() * 0.5f ), ( textPane->GetHeight() * 0.5f ) - ( text->GetHeight() * 0.5f ), false );
 			break;
 		case STBUTTON_RIGHT:
-			text->SetPosition( textPane->GetWidth() - text->GetWidth() - DEFAULT_ST_INDENT_HORIZ, textPane->GetHeight() * 0.5f - text->GetHeight() * 0.5f, false );
+			text->SetPosition( textPane->GetWidth() - text->GetWidth() - DEFAULT_ST_INDENT_HORIZ, ( textPane->GetHeight() * 0.5f ) - ( text->GetHeight() * 0.5f ), false );
 			break;
 	}
 	if ( layout == true ) {
@@ -788,11 +788,11 @@ void STButton::SetChoosable( bool choosable, bool layout ) {
 	STCheckbox *checkbox = STCheckbox::Cast( GetNthChild( STBUTTON_CHECKBOX ) );
 	TGIcon *leftEndCap = TGIcon::Cast( GetNthChild( STBUTTON_LEFT_END_CAP ) );
 	if ( choosable == true ) {
-		flags |= STBF_CHOOSABLE;
+		flags |= STB_CHOOSABLE;
 		checkbox->SetVisible( false );
 		leftEndCap->SetNotVisible( false );
 	} else {
-		flags &= ~STBF_CHOOSABLE;
+		flags &= ~STB_CHOOSABLE;
 		checkbox->SetNotVisible( false );
 		leftEndCap->SetVisible( false );
 	}
@@ -815,7 +815,7 @@ void STButton::SetChosen( bool chosen, bool layout ) {
 	TGPane *textPane = TGPane::Cast( GetNthChild( STBUTTON_TEXT_PANE ) );
 	STCheckbox *checkbox = STCheckbox::Cast( GetNthChild( STBUTTON_CHECKBOX ) );
 	if ( chosen == true ) {
-		flags |= STBF_CHOSEN;
+		flags |= STB_CHOSEN;
 		checkbox->SetChecked( true );
 		STSubPane *subPane = STSubPane::Cast( GetParent() );
 		if ( subPane != NULL && ( subPane->GetFlags() & STSPF_RADIO_GROUP ) ) {
@@ -831,7 +831,7 @@ void STButton::SetChosen( bool chosen, bool layout ) {
 			}
 		}
 	} else {
-		flags &= ~STBF_CHOSEN;
+		flags &= ~STB_CHOSEN;
 		checkbox->SetChecked( false );
 	}
 	UpdateUIHeightColors();
@@ -915,7 +915,7 @@ void STButton::SendActivationEvent( void ) {
 	TGBoolEvent *event = new TGBoolEvent;
 	event->SetBool( false );
 	event->SetEventType( ET_ST_BUTTON_CLICKED );
-	for ( TGPane *pane = parent; !event->GetBool() && pane != NULL && pane != TopWindow::GetTopWindow(); pane = pane->GetParent() ) {
+	for ( TGPane *pane = GetParent(); !event->GetBool() && pane != NULL && pane != TopWindow::GetTopWindow(); pane = pane->GetParent() ) {
 		event->SetDestination( pane );
 		pane->ProcessEvent( event );
 	}
@@ -932,7 +932,7 @@ The nearest stylized window above the button; NULL when there is none.
 // FUNCTION: STBC 0x0051a5b0
 STStylizedWindow *STButton::GetContainingWindow( void ) {
 	STStylizedWindow *window = NULL;
-	for ( TGPane *pane = parent; pane != NULL && pane != UI_NO_PARENT; pane = pane->GetParent() ) {
+	for ( TGPane *pane = GetParent(); pane != NULL && pane != UI_NO_PARENT; pane = pane->GetParent() ) {
 		window = STStylizedWindow::Cast( pane );
 		if ( window != NULL ) {
 			break;

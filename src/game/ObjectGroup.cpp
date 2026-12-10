@@ -189,18 +189,21 @@
 // FUNCTION: STBC 0x0059e7f0 _$E463
 // FUNCTION: STBC 0x0059e800 _$E462
 
+// The event flags (the App module's SWIG constants ObjectGroup_*, which SWIG
+// places in the class; the AI scripts pass App.ObjectGroup.GROUP_CHANGED and
+// ENTERED_SET to SetEventFlag).
 // The flag that has the group tell its handlers of its objects entering a set.
-#define EVENTFLAG_ENTERED_SET		2
+#define ENTERED_SET		2
 
 // The flag whose handler watches for objects leaving a set.
-#define EVENTFLAG_EXITED_SET		4
+#define EXITED_SET		4
 
 // The flag that has the group tell its handlers of its objects being destroyed.
-#define EVENTFLAG_DESTROYED			8
+#define DESTROYED		8
 
 // The bit of the event flags that has the group tell its handlers about a
 // change of its count.
-#define EVENTFLAG_COUNT_CHANGED		1
+#define GROUP_CHANGED	1
 
 // The handler table's dynamic initialiser and its exit-time destructor.
 // FUNCTION: STBC 0x0059c760 _$E469
@@ -220,7 +223,7 @@ destroyed.
 */
 // FUNCTION: STBC 0x0059c7b0 ??0ObjectGroup@@QAE@XZ
 ObjectGroup::ObjectGroup( void ) {
-	unknown44 = -1;
+	lastChangedUpdate = -1;
 	eventFlags = 0;
 	g_kEventManager.AddBroadcastMethodHandler( ET_ENTERED_SET, this, "ObjectGroup::EnteredSet" );
 	g_kEventManager.AddBroadcastMethodHandler( ET_OBJECT_DESTROYED, this, "ObjectGroup::ObjectDestroyed" );
@@ -250,7 +253,7 @@ leaving a set.
 void ObjectGroup::SetEventFlag( int flag ) {
 	if ( ( eventFlags & flag ) == 0 ) {
 		eventFlags |= flag;
-		if ( flag == EVENTFLAG_EXITED_SET ) {
+		if ( flag == EXITED_SET ) {
 			g_kEventManager.AddBroadcastMethodHandler( ET_EXITED_SET, this, "ObjectGroup::ExitedSet", ANY_TARGET );
 		}
 	}
@@ -265,7 +268,7 @@ ObjectGroup::ClearEventFlag
 void ObjectGroup::ClearEventFlag( int flag ) {
 	if ( eventFlags & flag ) {
 		eventFlags &= ~flag;
-		if ( flag == EVENTFLAG_EXITED_SET ) {
+		if ( flag == EXITED_SET ) {
 			g_kEventManager.RemoveBroadcastHandler( ET_EXITED_SET, this, "ObjectGroup::ExitedSet", ANY_TARGET );
 		}
 	}
@@ -404,7 +407,7 @@ objects.
 PyObject *ObjectGroup::GetActiveObjectTuple( void ) {
 	PyObject *tuple = PyTuple_New( activeObjects.GetSize() );
 	for ( unsigned int i = 0; i < activeObjects.GetSize(); i++ ) {
-		PyTuple_SetItem( tuple, i, activeObjects.GetAt( i )->VirtualSlot08() );
+		PyTuple_SetItem( tuple, i, activeObjects.GetAt( i )->GetPythonInstance() );
 	}
 	return tuple;
 }
@@ -437,7 +440,6 @@ Python objects; an empty tuple for no set.
 ================
 */
 // FUNCTION: STBC 0x0059cee0
-// PARKED: register allocation: retail keeps this in EDI and the set in ESI (reloading it from its slot in the second loop), and the index in ESI there; this build gives this ESI (c2trace --regs: this prio 39 takes esi first)
 PyObject *ObjectGroup::GetActiveObjectTupleInSet( SetClass *set ) {
 	if ( set == NULL ) {
 		return PyTuple_New( 0 );
@@ -453,8 +455,9 @@ PyObject *ObjectGroup::GetActiveObjectTupleInSet( SetClass *set ) {
 	int index = 0;
 	for ( i = 0; i < activeObjects.GetSize(); i++ ) {
 		if ( activeObjects.GetAt( i )->GetContainingSet() == set ) {
-			PyTuple_SetItem( tuple, index, activeObjects.GetAt( i )->VirtualSlot08() );
-			index++;
+			// MATCH-PENDING: R17, the item is held in a named local only for the schedule: it puts the GetPythonInstance call ahead of the index's copy (retail: call; mov ecx, esi; push eax; push ecx; push ebp; inc esi); the file names an item before PyTuple_SetItem elsewhere (ForceToGroup), a habit, not evidence
+			PyObject *item = activeObjects.GetAt( i )->GetPythonInstance();
+			PyTuple_SetItem( tuple, index++, item );
 		}
 	}
 	return tuple;
@@ -563,7 +566,7 @@ void ObjectGroup::EnteredSet( TGEvent *event ) {
 	ObjectClass *object = (ObjectClass *)event->GetDestination();
 	if ( object->GetName() != NULL && IsNameInGroup( object->GetName() ) ) {
 		AddActiveObject( object );
-		if ( eventFlags & EVENTFLAG_ENTERED_SET ) {
+		if ( eventFlags & ENTERED_SET ) {
 			TGObjPtrEvent *notice = new TGObjPtrEvent;
 			notice->SetEventType( ET_OBJECT_GROUP_OBJECT_ENTERED_SET );
 			notice->SetDestination( this );
@@ -615,7 +618,7 @@ void ObjectGroup::ObjectDestroyed( TGEvent *event ) {
 				break;
 			}
 		}
-		if ( eventFlags & EVENTFLAG_DESTROYED ) {
+		if ( eventFlags & DESTROYED ) {
 			TGObjPtrEvent *notice = new TGObjPtrEvent;
 			notice->SetEventType( ET_OBJECT_GROUP_OBJECT_DESTROYED );
 			notice->SetDestination( this );
@@ -657,14 +660,14 @@ once per update of the game.
 */
 // FUNCTION: STBC 0x0059d440
 void ObjectGroup::PostCountChanged( void ) {
-	if ( eventFlags & EVENTFLAG_COUNT_CHANGED ) {
+	if ( eventFlags & GROUP_CHANGED ) {
 		int updateNumber = g_kSystemWrapper.GetUpdateNumber();
-		if ( updateNumber != unknown44 ) {
+		if ( updateNumber != lastChangedUpdate ) {
 			TGEvent *event = new TGEvent;
 			event->SetEventType( ET_OBJECT_GROUP_CHANGED );
 			event->SetDestination( this );
 			g_kEventManager.AddEvent( event );
-			unknown44 = updateNumber;
+			lastChangedUpdate = updateNumber;
 		}
 	}
 }
@@ -685,7 +688,7 @@ void ObjectGroup::AddActiveObject( ObjectClass *object ) {
 		}
 	}
 	activeObjects.Add( object );
-	g_kEventManager.AddBroadcastMethodHandler( ET_DELETE_ME_STAGE_1, this, "ObjectGroup::ObjectDeleted", object );
+	g_kEventManager.AddBroadcastMethodHandler( ET_DELETE_OBJECT_PUBLIC, this, "ObjectGroup::ObjectDeleted", object );
 }
 
 /*
@@ -755,7 +758,7 @@ extern "C" PyObject *_wrap_ObjectGroup_ForceToGroup( PyObject *self, PyObject *a
 
 	PyObject *result = Py_None;
 	if ( group != NULL ) {
-		result = group->VirtualSlot08();
+		result = group->GetPythonInstance();
 		if ( created ) {
 			PyObject_SetAttrString( result, "thisown", PyInt_FromLong( 1 ) );
 		}
@@ -792,7 +795,7 @@ bool ObjectGroup::Serialize( TGStream *stream ) {
 		stream->WriteID( GetSavedID( (TGObject *)activeObjects.GetAt( i ) ) );
 	}
 
-	stream->WriteLong( unknown44 );
+	stream->WriteLong( lastChangedUpdate );
 	stream->WriteChar( eventFlags );
 	return true;
 }
@@ -818,7 +821,7 @@ bool ObjectGroup::UnSerialize( TGStream *stream ) {
 		activeObjects.Add( (ObjectClass *)stream->ReadID() );
 	}
 
-	unknown44 = stream->ReadLong();
+	lastChangedUpdate = stream->ReadLong();
 	eventFlags = stream->ReadChar();
 	return true;
 }

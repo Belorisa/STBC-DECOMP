@@ -230,7 +230,6 @@ A copy plays: the filed sound's settings are given to it.
 ================
 */
 // FUNCTION: STBC 0x0070b0c0 ??0TGSound@@QAE@PAV0@@Z
-// PARKED: register allocation: retail keeps the zero in ebp and the copied fade point in ebx (ours swaps them; ebx carries a 400 penalty in c2trace --regs), and its byte copies go through al
 TGSound::TGSound( TGSound *original ) :
 	source( NULL ),
 	node( NULL ),
@@ -243,11 +242,11 @@ TGSound::TGSound( TGSound *original ) :
 	flags |= original->IsStreamed() ? LS_STREAMED : 0;
 	silenced = original->silenced;
 	unknown51 = original->unknown51;
-	Init( original->fileName, original->name, flags, true );
-	SetGroup( original->group );
-	sfx = original->sfx;
-	voice = original->voice;
-	interfaceSound = original->interfaceSound;
+	Init( original->GetFileName(), original->GetSoundName(), flags, true );
+	SetGroup( original->GetGroup() );
+	SetSFX( original->IsSFX() );
+	SetVoice( original->IsVoice() );
+	SetInterface( original->IsInterface() );
 	if ( original->GetParentNode() != NULL ) {
 		AttachToNode( original->GetParentNode() );
 	}
@@ -262,7 +261,7 @@ TGSound::TGSound( TGSound *original ) :
 		original->GetMinMaxDistance( &minimum, &maximum );
 		SetMinMaxDistance( minimum, maximum );
 	}
-	looping = original->looping;
+	SetLooping( original->GetLooping() );
 	SetVolume( original->GetVolume() );
 	priority = original->priority;
 	SetPitch( original->GetPitch() );
@@ -274,7 +273,7 @@ TGSound::TGSound( TGSound *original ) :
 		fadePoints.AddTail( new TGFadePoint( *fade ) );
 	}
 
-	singleShot = original->IsSingleShot();
+	SetSingleShot( original->IsSingleShot() );
 	NiPoint3 forward, up;
 	original->GetOrientation( &forward, &up );
 	// the address of GetPosition's returned temporary (retail passes the returned pointer on)
@@ -321,7 +320,7 @@ void TGSound::Init( char *fileName_, char *name_, unsigned long flags, bool copy
 	fileName = NULL;
 	name = NULL;
 	file = NULL;
-	id = unknown896A9C;
+	id = PSID_INVALID;
 	endEventID = 0;
 	region = NULL;
 	unknown51 = false;
@@ -353,7 +352,7 @@ TGSound::~TGSound
 */
 // FUNCTION: STBC 0x0070b590 ??1TGSound@@QAE@XZ
 TGSound::~TGSound( void ) {
-	if ( id != unknown896A9C ) {
+	if ( id != PSID_INVALID ) {
 		g_kSoundManager.StopSound( id );
 	}
 	numAllocated--;
@@ -530,9 +529,9 @@ When the copy cannot play, the event is sent at once.
 // FUNCTION: STBC 0x0070ba60 ?PlayAndNotify@TGSound@@QAEHPAVTGEvent@@_N@Z
 // PARKED: retail lays the failure block out before the success block; every spelling tried keeps it last
 int TGSound::PlayAndNotify( TGEvent *event, bool rewind ) {
-	long playingID = unknown896A9C;
+	long playingID = PSID_INVALID;
 	bool playable = CanPlay();
-	if ( playable && ( playingID = g_kSoundManager.AllocateSoundID( this ) ) == unknown896A9C ) {
+	if ( playable && ( playingID = g_kSoundManager.AllocateSoundID( this ) ) == PSID_INVALID ) {
 		playable = false;
 	}
 
@@ -550,13 +549,13 @@ int TGSound::PlayAndNotify( TGEvent *event, bool rewind ) {
 		if ( isCopy ) {
 			delete this;
 		}
-		return unknown896A9C;
+		return PSID_INVALID;
 	} else {
 		copy->SetEndEvent( event );
 		g_kSoundManager.SetPlayingSound( copy, playingID );
 		if ( !copy->StartSource( rewind ) ) {
 			copy->Stop();
-			playingID = unknown896A9C;
+			playingID = PSID_INVALID;
 		}
 		return playingID;
 	}
@@ -959,7 +958,7 @@ Without a source the position is kept for later.
 // FUNCTION: STBC 0x0070c1f0 ?SetPlayPositionSeconds@TGSound@@QAE_NM@Z
 bool TGSound::SetPlayPositionSeconds( float seconds ) {
 	if ( source != NULL ) {
-		return source->Unknown78FCC0( seconds );
+		return source->SetPlayTime( seconds );
 	}
 	hasPlayPosition = true;
 	playPosition = seconds;

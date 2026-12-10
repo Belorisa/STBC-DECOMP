@@ -368,7 +368,7 @@ The player's targeted subsystem, when there is one, is the point aimed at.
 ================
 */
 // FUNCTION: STBC 0x00515310
-// DRAFT: the icon choice is retail's (each side's three-way test, the far third first); left: frame 0x74 against retail's 0x60 (retail shares slots: the world scale in the object argument's, the aspect in the frustum height's), the x87 order of the corner and size sums, and the zoomed size limit, which retail keeps on the FPU so that both too-narrow tests merge into one block
+// DRAFT: the icon choice is retail's (each side's three-way test, the far third first), and so are the camera's right and up vectors copied into locals before they are scaled; left: frame 0x64 against retail's 0x60 (retail keeps cornerX in the object argument's slot as well), the order of x, y and arrowY in the frame, and the size limits, where retail keeps the height in memory and the limit on the FPU
 void ReticleWindow::PlaceOnObject( ObjectClass *object ) {
 	SetVisible();
 	NiCamera *camera = g_kIconManager.GetCamera();
@@ -497,11 +497,12 @@ void ReticleWindow::PlaceOnObject( ObjectClass *object ) {
 		corners[3]->SetVisible();
 	}
 	float radius = object->GetWorldBound().GetRadius();
-	NiPoint3 right = camera->GetWorldRightVector() * radius;
-	NiPoint3 up = camera->GetWorldUpVector() * radius;
-	NiPoint3 corner = location + right + up;
+	NiPoint3 right = camera->GetWorldRightVector();
+	NiPoint3 up = camera->GetWorldUpVector();
+	right *= radius;
+	up *= radius;
 	float cornerX, cornerY;
-	ProjectToViewPort( camera, corner, cornerX, cornerY );
+	ProjectToViewPort( camera, location + right + up, cornerX, cornerY );
 	if ( manager->IsZoomed() ) {
 		cornerX = ( cornerX * frustumWidth - frustumLeft ) / ( port.right - port.left );
 		cornerY = ( cornerY * frustumHeight - frustumBottom ) / ( port.top - port.bottom );
@@ -519,8 +520,8 @@ void ReticleWindow::PlaceOnObject( ObjectClass *object ) {
 
 	// No wider than a quarter of the view, no narrower than four corners.
 	if ( manager->IsZoomed() ) {
-		float limit = frustumWidth / ( port.right - port.left ) * 0.25f;
 		height /= aspect;
+		float limit = frustumWidth / ( port.right - port.left ) * 0.25f;
 		if ( width > limit ) {
 			height = limit / width * height;
 			width = limit;
@@ -538,8 +539,8 @@ void ReticleWindow::PlaceOnObject( ObjectClass *object ) {
 
 	reticleRect.width = width;
 	reticleRect.height = height;
-	float left = x - width * 0.5f;
 	float top = ( 1.0f - y ) - height * 0.5f;
+	float left = x - width * 0.5f;
 	reticleRect.left = left;
 	reticleRect.top = top;
 	corners[0]->SetPosition( left, top );

@@ -66,7 +66,9 @@ public:
 
 							NiEnvMappedTriShape( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, unsigned short triangleCount_, unsigned short *triList_ );
 							NiEnvMappedTriShape( NiEnvMappedTriShapeData *data );
+protected:
 							NiEnvMappedTriShape();
+public:
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );

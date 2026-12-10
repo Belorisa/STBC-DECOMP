@@ -155,8 +155,8 @@ public:
 protected:
 	// The process's callback: refreshes the menu of data (invented name).
 	static void		ProcessCallback( double time, void *data );
-	// Calls UpdateTargets (invented name).
-	void			Unknown538C80( void );
+	// Calls UpdateTargets: the process callback's refresh (name invented).
+	void			Refresh( void );
 	// Adds the targets of the player's set, hides the ones the sensors do
 	// not see and takes down the ones that are gone (invented name).
 	void			UpdateTargets( void );

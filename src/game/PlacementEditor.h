@@ -43,15 +43,15 @@ class TGStringDialog;
 // GetObjType's value for a PlacementEditor.
 #define CT_PLACEMENT_EDITOR	0x80DB
 
-// The menu and configuration events the placement editor handles (the
-// SWIG constants of the App module have no names for them).
-#define ET_PLACEMENT_EDITOR_MENU			0x8000BD	// invented name
-#define ET_PLACEMENT_EDITOR_LIGHT_CONFIG	0x8000BE	// invented name
-#define ET_PLACEMENT_EDITOR_FIELD_CONFIG	0x8000BF	// invented name
-#define ET_PLACEMENT_EDITOR_WAYPOINT_CONFIG	0x8000C2	// invented name
+// The menu and configuration events the placement editor handles (the App
+// module's SWIG constants of these names).
+#define ET_PLACEMENT_MENU			0x8000BD
+#define ET_PLACEMENT_LIGHT_CONFIG	0x8000BE
+#define ET_ASTEROID_FIELD_CONFIG	0x8000BF
+#define ET_WAYPOINT_CONFIG			0x8000C2
 
 // The entries of the placement editor's menu (the values of its
-// ET_PLACEMENT_EDITOR_MENU events; the labels of PlacementEditor::CreateMenu).
+// ET_PLACEMENT_MENU events; the labels of PlacementEditor::CreateMenu).
 enum placementEditorMenu_t {
 	PEM_CHASE_SELECTED,			// "Chase Selected"
 	PEM_CHASE_PREV,				// "Chase Prev (C)"
@@ -84,7 +84,7 @@ enum placementEditorMenu_t {
 };
 
 // The buttons of the light configuration dialog (the values of its
-// ET_PLACEMENT_EDITOR_LIGHT_CONFIG events; invented names): each pair steps
+// ET_PLACEMENT_LIGHT_CONFIG events; invented names): each pair steps
 // a value of the light by 0.1 within 0 to 1.
 enum lightConfigButton_t {
 	LCB_RED_DOWN,
@@ -99,7 +99,7 @@ enum lightConfigButton_t {
 };
 
 // The buttons of the asteroid field configuration dialog (the values of
-// its ET_PLACEMENT_EDITOR_FIELD_CONFIG events; invented names).
+// its ET_ASTEROID_FIELD_CONFIG events; invented names).
 enum fieldConfigButton_t {
 	FCB_APPLY,
 	FCB_DONE

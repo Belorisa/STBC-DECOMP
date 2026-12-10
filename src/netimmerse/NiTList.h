@@ -77,6 +77,10 @@ public:
 	NiTList::Block
 
 	A block of nodes; the nodes are free until AllocNode hands them out.
+	The constructor's statements are the debug copy's (AnimOnly.exe 0x410A10:
+	the next block cleared, the nodes allocated and asserted, each node
+	linked to &nodes[i + 1], the last one's next cleared), so the base/index
+	order its expansions take in some callers is theirs, not this text's.
 	================
 	*/
 	// FUNCTION: STBC 0x417CE0 ??_GBlock@?$NiTList@PAVObjectClass@@@@QAEPAXI@Z @game/SetClass
@@ -84,7 +88,7 @@ public:
 	// FUNCTION: STBC 0x478630 ??_GBlock@?$NiTList@J@@QAEPAXI@Z @game/BuilderAI
 	// FUNCTION: STBC 0x4817F0 ??_GBlock@?$NiTList@PAUAvoidanceCandidate@@@@QAEPAXI@Z @game/OptimizedAvoidObstacles
 	// FUNCTION: STBC 0x47AC80 ??_GBlock@?$NiTList@PAU_object@@@@QAEPAXI@Z @game/ConditionalAI
-	// FUNCTION: STBC 0x4BB9C0 ??_GBlock@?$NiTList@PAVVisibleDamagePiece@@@@QAEPAXI@Z @game/VisibleDamageBuilder
+	// FUNCTION: STBC 0x4BB9C0 ??_GBlock@?$NiTList@PAVTriShapeInfo@@@@QAEPAXI@Z @game/VisibleDamageBuilder
 	// FUNCTION: STBC 0x502250 ??_GBlock@?$NiTList@PAVShipClass@@@@QAEPAXI@Z @game/MapWindow
 	// FUNCTION: STBC 0x665B10 ??_GBlock@?$NiTList@V?$NiPointer@VNiLight@@@@@@QAEPAXI@Z @game/BridgeObjectClass
 	// FUNCTION: STBC 0x55BDC0 ??_GBlock@?$NiTList@PAUBoundKey@@@@QAEPAXI@Z @game/KeyboardBinding
@@ -92,6 +96,7 @@ public:
 	// FUNCTION: STBC 0x486790 ??_GBlock@?$NiTList@PAVWeaponSystem@@@@QAEPAXI@Z @game/OptimizedFireScript
 	// FUNCTION: STBC 0x486D20 ??_GBlock@?$NiTList@PAVShipSubsystem@@@@QAEPAXI@Z @game/OptimizedFireScript
 	// FUNCTION: STBC 0x7311C0 ??_GBlock@?$NiTList@PAVTGUIObject@@@@QAEPAXI@Z @game/TGUIObject
+	// FUNCTION: STBC 0x4C45F0 ??_GBlock@?$NiTList@_J@@QAEPAXI@Z @game/DamagePolygonizer
 	class Block {
 	public:
 		// allocates the nodes and chains them through their next links
@@ -164,7 +169,7 @@ public:
 	// reads the element and the next position under one test and zeroes both
 	// on NULL, element first, even inside a while ( pos ) walk
 	// (FocusManager::Tab 0x44D650, ShipSubsystems' slot 3 0x5B7160,
-	// VisibleDamagePiece 0x4B3D70). T() rather than 0: the list also holds
+	// TriShapeInfo 0x4B3D70). T() rather than 0: the list also holds
 	// structs (TGImageOverlay::Build's runs).
 	T					Get( NiTListIterator pos ) const { return pos ? ( (Node *)pos )->element : T(); }
 	T					GetNext( NiTListIterator &pos ) const;
@@ -257,7 +262,7 @@ NiTList::~NiTList
 // FUNCTION: STBC 0x4C4220 ??1?$NiTList@PAVDamageVoxelGrid@@@@QAE@XZ @game/DamagePolygonizer
 // FUNCTION: STBC 0x4C4190 ??1?$NiTList@UDamageCell@@@@QAE@XZ @game/DamagePolygonizer
 // FUNCTION: STBC 0x4BB000 ??1?$NiTList@PAVMetaVolume@@@@QAE@XZ @game/VisibleDamageBuilder
-// FUNCTION: STBC 0x4BB040 ??1?$NiTList@PAVVisibleDamagePiece@@@@QAE@XZ @game/VisibleDamageBuilder
+// FUNCTION: STBC 0x4BB040 ??1?$NiTList@PAVTriShapeInfo@@@@QAE@XZ @game/VisibleDamageBuilder
 // FUNCTION: STBC 0x4C4300 ??1?$NiTList@PAVClipedPoly@VoxelBsp@@@@QAE@XZ @game/DamagePolygonizer
 // FUNCTION: STBC 0x4C4340 ??1?$NiTList@_J@@QAE@XZ @game/DamagePolygonizer
 // FUNCTION: STBC 0x5B39E0 ??1?$NiTList@PAVTractorBeamProjector@@@@QAE@XZ @game/ShipClass
@@ -372,7 +377,7 @@ list is empty.
 // FUNCTION: STBC 0x6EA670 ?AllocNode@?$NiTList@P6A_NPAVTGModelProperty@@@Z@@IAEXAAPAVNode@1@@Z @game/TGModelPropertyManager
 // FUNCTION: STBC 0x6EA750 ?AllocNode@?$NiTList@PAVTGModelProperty@@@@IAEXAAPAVNode@1@@Z @game/TGModelPropertyManager
 // FUNCTION: STBC 0x4BB410 ?AllocNode@?$NiTList@PAVMetaVolume@@@@IAEXAAPAVNode@1@@Z @game/VisibleDamageBuilder
-// FUNCTION: STBC 0x4BB870 ?AllocNode@?$NiTList@PAVVisibleDamagePiece@@@@IAEXAAPAVNode@1@@Z @game/VisibleDamageBuilder
+// FUNCTION: STBC 0x4BB870 ?AllocNode@?$NiTList@PAVTriShapeInfo@@@@IAEXAAPAVNode@1@@Z @game/VisibleDamageBuilder
 // FUNCTION: STBC 0x417BF0 ?AllocNode@?$NiTList@PAVShipClass@@@@IAEXAAPAVNode@1@@Z @game/SetClass
 // FUNCTION: STBC 0x54CCE0 ?AllocNode@?$NiTList@PAUWeaponChargeChecks@@@@IAEXAAPAVNode@1@@Z @game/WeaponsDisplay
 // FUNCTION: STBC 0x6DFFB0 ?AllocNode@?$NiTList@PAUPyStreamCallback@@@@IAEXAAPAVNode@1@@Z @game/TGPythonInstanceWrapper
@@ -753,7 +758,7 @@ on the head branch but calls FreeNode out of line on the tail and middle
 branches, so the head branch is a separate call site.
 ================
 */
-// FUNCTION: STBC 0x4BB6C0 ?RemovePos@?$NiTList@PAVVisibleDamagePiece@@@@QAEPAVVisibleDamagePiece@@AAPAX@Z @game/VisibleDamageBuilder
+// FUNCTION: STBC 0x4BB6C0 ?RemovePos@?$NiTList@PAVTriShapeInfo@@@@QAEPAVTriShapeInfo@@AAPAX@Z @game/VisibleDamageBuilder
 // FUNCTION: STBC 0x4287C0 ?RemovePos@?$NiTList@PAVCameraLagTracker@@@@QAEPAVCameraLagTracker@@AAPAX@Z @game/CameraMode
 // FUNCTION: STBC 0x7C7770 ?RemovePos@?$NiTList@PAVNiDDImage@@@@QAEPAVNiDDImage@@AAPAX@Z
 // FUNCTION: STBC 0x7E33A0 ?RemovePos@?$NiTList@PAVNiRender@@@@QAEPAVNiRender@@AAPAX@Z @netimmerse/renderer/NiRender

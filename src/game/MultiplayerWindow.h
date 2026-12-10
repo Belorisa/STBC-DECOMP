@@ -138,7 +138,7 @@ public:
 	void		SetHostUsingModem( bool hostUsingModem_ ) { hostUsingModem = hostUsingModem_; }
 
 protected:
-	void			Unknown506D40( TGPane *chat );		// ToggleChatWindow calls it before showing the chat window
+	void			ResetChatWindow( TGPane *chat );		// (name invented) ToggleChatWindow calls it before showing the chat window
 
 	// The handlers, by their registered names.
 	void			StartGameHandler( TGEvent *event );

@@ -49,7 +49,7 @@ public:
 	int		MapChar( int );
 	// Makes group a copy of this font at another size: the icons, textures
 	// and metrics, scaled by size / fontSize (TGFontFamily::GetFontGroup).
-	void	Unknown744430( TGFontGroup *group, float size );
+	void	CopyScaled( TGFontGroup *group, float size );	// the group's copy at another size (name invented)
 
 	char *	GetFontName( void ) { return fontName; }
 	float	GetFontSize( void ) { return fontSize; }

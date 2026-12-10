@@ -9,3 +9,4 @@
 {"date": "2026-11-18", "kind": "try", "lane": "yx-moved", "by": "opus", "from": 99.2, "to": 99.2, "how": "memset( flags + 8, true, 4 ) in place of &flags[8]: no move (same IL); the memset lea stays", "wall": "register"}
 {"date": "2026-12-01", "kind": "rename", "lane": "names-objects", "by": "opus", "from": 99.2, "to": 99.2, "how": "Unknown686F00 -> CreateArcLines"}
 {"date": "2026-12-02", "kind": "rename", "lane": "names-sim", "by": "opus", "from": 99.2, "to": 99.2, "how": "PARKED note's citations: PulseWeaponProperty::Unknown68D040, TractorBeamProperty::Unknown697BC0 -> CreateArcLines"}
+{"date": "2026-12-03", "kind": "score", "lane": "weapon-props", "commit": "dc82482f9e", "from": 99.2, "to": 100.0, "status": "MATCH"}

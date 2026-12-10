@@ -52,11 +52,11 @@ protected:
 												const NiPoint3 &end0, const NiPoint3 &end1, float &time0, NiPoint3 &point0,
 												float &time1, NiPoint3 &point1 );
 	// the first contact of a moving edge with a triangle
-	static int				TestEdgeTri( const NiPoint3 &end0, const NiPoint3 &end1, const NiPoint3 *const *triangle,
+	static int				TestEdgeTri( const NiPoint3 &end0, const NiPoint3 &end1, const NiPoint3 *triangle[3],
 										 const NiPoint3 &normal, float constant, const NiPoint3 &velocity, float deltaTime,
 										 float &time, NiPoint3 &point );
 	// the first contact of one triangle's edges, moving relative to the other triangle, with it
-	static int				FindIntersection( const NiPoint3 *const *edges, const NiPoint3 *const *triangle,
+	static int				FindIntersection( const NiPoint3 *edges[3], const NiPoint3 *triangle[3],
 											  const NiPoint3 &velocity, float deltaTime, float &time, NiPoint3 &point );
 	// whether two leaves' triangles meet while their shapes move over the
 	// step; the first contact's time and point when they do (DamageTool.exe's name)

@@ -100,7 +100,7 @@ than vertexCount vertices; the next call hands out the other one.
 ================
 */
 // FUNCTION: STBC 0x7CB570
-IDirect3DVertexBuffer7 *D3DVBManager::GetBuffer( DWORD fvf, unsigned int vertexCount ) {
+IDirect3DVertexBuffer7 *D3DVBManager::GetBuffer( unsigned int fvf, unsigned int vertexCount ) {
 	D3DVBManager::ManagerItem *entry;
 	if ( entries.GetAt( fvf, entry ) ) {
 		if ( entry->descs[entry->current].dwNumVertices < vertexCount ) {
@@ -142,7 +142,7 @@ coordinates as the polygon has them. As the debug copy has it
 ================
 */
 // FUNCTION: STBC 0x7CB770
-IDirect3DVertexBuffer7 *D3DVBManager::PackScreenPolyVB( unsigned short vertexCount, NiPoint3 *vertices, NiPoint2 *textures, NiColorA *colors, float nearDistance, float depthRange ) {
+IDirect3DVertexBuffer7 *D3DVBManager::PackScreenPolyVB( unsigned short vertexCount, const NiPoint3 *vertices, const NiPoint2 *textures, const NiColorA *colors, float nearDistance, float depthRange ) {
 	DWORD fvf = 0;
 	unsigned int stride = 0;
 	fvf |= D3DFVF_XYZ;

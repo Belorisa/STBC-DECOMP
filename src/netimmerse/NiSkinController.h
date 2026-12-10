@@ -94,7 +94,7 @@ public:
 	// target's vertex count changes; the second argument is unused
 	// (DamageTool.exe 0x45CCC0 names slots 20 to 23; its second parameter
 	// there is an int *)
-	virtual void			Collapse( unsigned short oldVertexCount, unsigned int unknown, unsigned short newVertexCount, const int *newIndices );
+	virtual void			Collapse( unsigned short oldVertexCount, int *unknown, unsigned short newVertexCount, int *newIndices );
 
 protected:
 	// writes the skinned vertices, the weighted sum of each bone's world

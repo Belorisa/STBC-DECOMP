@@ -52,7 +52,7 @@ public:
 								}
 							}
 
-							GlowPass() : unknown14( true ) {}
+							GlowPass() : skipGlow( true ) {}
 
 	static const NiRTTI		rtti;
 
@@ -60,7 +60,7 @@ protected:
 	void					CopyMembers( GlowPass *dest );
 
 public:
-	bool					unknown14;		// 0x14 true: the geometry is left out of the glow
+	bool					skipGlow;		// 0x14 true: the geometry is left out of the glow (GlowAccumulator::RegisterObject; name invented)
 	NiPropertyList			properties;		// 0x18 swapped into the renderer's state while it is drawn
 };
 

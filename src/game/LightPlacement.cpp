@@ -409,8 +409,8 @@ Writes the line of the saved script that creates the placement.
 // FUNCTION: STBC 0x0049a660
 bool LightPlacement::WriteScriptCreate( FILE *file, char *setName ) {
 	fprintf( file, "\t# Light position \"%s\"\n", GetName() );
-	if ( modelName != NULL ) {
-		fprintf( file, "\tkThis = App.LightPlacement_Create(\"%s\", sSetName, \"%s\")\n", GetName(), modelName );
+	if ( GetModelName() != NULL ) {
+		fprintf( file, "\tkThis = App.LightPlacement_Create(\"%s\", sSetName, \"%s\")\n", GetName(), GetModelName() );
 	} else {
 		fprintf( file, "\tkThis = App.LightPlacement_Create(\"%s\", sSetName, None)\n", GetName() );
 	}
@@ -426,7 +426,6 @@ PlacementObject's result is not checked.
 ================
 */
 // FUNCTION: STBC 0x0049a6c0
-// PARKED: x87 order: retail loads the three colour floats and the dimmer before converting any of them for fprintf; this build loads and converts each argument right to left (a copied NiColor local scored lower)
 bool LightPlacement::WriteScriptProperties( FILE *file ) {
 	PlacementObject::WriteScriptProperties( file );
 	LightObjectClass *light = GetLight();
@@ -435,13 +434,13 @@ bool LightPlacement::WriteScriptProperties( FILE *file ) {
 		if ( niLight != NULL ) {
 			float dimmer = niLight->GetDimmer();
 			if ( niLight->IsKindOf( &NiAmbientLight::rtti ) ) {
-				fprintf( file, "\tkThis.ConfigAmbientLight(%f, %f, %f, %f)\n", niLight->GetAmbientColor().r,
-						 niLight->GetAmbientColor().g, niLight->GetAmbientColor().b, dimmer );
+				NiColor color = niLight->GetAmbientColor();
+				fprintf( file, "\tkThis.ConfigAmbientLight(%f, %f, %f, %f)\n", color.r, color.g, color.b, dimmer );
 				return true;
 			}
 			if ( niLight->IsKindOf( &NiDirectionalLight::rtti ) ) {
-				fprintf( file, "\tkThis.ConfigDirectionalLight(%f, %f, %f, %f)\n", niLight->GetDiffuseColor().r,
-						 niLight->GetDiffuseColor().g, niLight->GetDiffuseColor().b, dimmer );
+				NiColor color = niLight->GetDiffuseColor();
+				fprintf( file, "\tkThis.ConfigDirectionalLight(%f, %f, %f, %f)\n", color.r, color.g, color.b, dimmer );
 			}
 		}
 	}

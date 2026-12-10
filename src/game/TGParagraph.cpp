@@ -75,10 +75,10 @@
 // FUNCTION: STBC 0x00731400 _$E225
 // FUNCTION: STBC 0x00731410 _$E233
 // FUNCTION: STBC 0x00731420 _$E232
-// FUNCTION: STBC 0x00731430 _$E319
-// FUNCTION: STBC 0x00731440 _$E318
-// FUNCTION: STBC 0x00731450 _$E323
-// FUNCTION: STBC 0x00731460 _$E322
+// FUNCTION: STBC 0x00731430 _$E320
+// FUNCTION: STBC 0x00731440 _$E319
+// FUNCTION: STBC 0x00731450 _$E324
+// FUNCTION: STBC 0x00731460 _$E323
 // FUNCTION: STBC 0x00731470 _$E136
 // FUNCTION: STBC 0x00731480 _$E135
 // FUNCTION: STBC 0x00731490 _$E246
@@ -93,104 +93,104 @@
 // FUNCTION: STBC 0x00731520 _$E264
 // FUNCTION: STBC 0x00731530 _$E271
 // FUNCTION: STBC 0x00731540 _$E270
-// FUNCTION: STBC 0x00731550 _$E327
-// FUNCTION: STBC 0x00731560 _$E326
-// FUNCTION: STBC 0x00731570 _$E331
-// FUNCTION: STBC 0x00731580 _$E330
-// FUNCTION: STBC 0x00731590 _$E335
-// FUNCTION: STBC 0x007315a0 _$E334
-// FUNCTION: STBC 0x007315b0 _$E339
-// FUNCTION: STBC 0x007315c0 _$E338
-// FUNCTION: STBC 0x007315d0 _$E343
-// FUNCTION: STBC 0x007315e0 _$E342
-// FUNCTION: STBC 0x007315f0 _$E347
-// FUNCTION: STBC 0x00731600 _$E346
-// FUNCTION: STBC 0x00731610 _$E351
-// FUNCTION: STBC 0x00731620 _$E350
-// FUNCTION: STBC 0x00731630 _$E355
-// FUNCTION: STBC 0x00731640 _$E354
-// FUNCTION: STBC 0x00731650 _$E359
-// FUNCTION: STBC 0x00731660 _$E358
-// FUNCTION: STBC 0x00731670 _$E363
-// FUNCTION: STBC 0x00731680 _$E362
+// FUNCTION: STBC 0x00731550 _$E328
+// FUNCTION: STBC 0x00731560 _$E327
+// FUNCTION: STBC 0x00731570 _$E332
+// FUNCTION: STBC 0x00731580 _$E331
+// FUNCTION: STBC 0x00731590 _$E336
+// FUNCTION: STBC 0x007315a0 _$E335
+// FUNCTION: STBC 0x007315b0 _$E340
+// FUNCTION: STBC 0x007315c0 _$E339
+// FUNCTION: STBC 0x007315d0 _$E344
+// FUNCTION: STBC 0x007315e0 _$E343
+// FUNCTION: STBC 0x007315f0 _$E348
+// FUNCTION: STBC 0x00731600 _$E347
+// FUNCTION: STBC 0x00731610 _$E352
+// FUNCTION: STBC 0x00731620 _$E351
+// FUNCTION: STBC 0x00731630 _$E356
+// FUNCTION: STBC 0x00731640 _$E355
+// FUNCTION: STBC 0x00731650 _$E360
+// FUNCTION: STBC 0x00731660 _$E359
+// FUNCTION: STBC 0x00731670 _$E364
+// FUNCTION: STBC 0x00731680 _$E363
 // FUNCTION: STBC 0x00731690 _$E141
 // FUNCTION: STBC 0x007316a0 _$E140
-// FUNCTION: STBC 0x007316b0 _$E367
-// FUNCTION: STBC 0x007316c0 _$E366
+// FUNCTION: STBC 0x007316b0 _$E368
+// FUNCTION: STBC 0x007316c0 _$E367
 // FUNCTION: STBC 0x007316d0 _$E146
 // FUNCTION: STBC 0x007316e0 _$E145
-// FUNCTION: STBC 0x007316f0 _$E371
-// FUNCTION: STBC 0x00731700 _$E370
-// FUNCTION: STBC 0x00731710 _$E375
-// FUNCTION: STBC 0x00731720 _$E374
-// FUNCTION: STBC 0x00731730 _$E379
-// FUNCTION: STBC 0x00731740 _$E378
-// FUNCTION: STBC 0x00731750 _$E383
-// FUNCTION: STBC 0x00731760 _$E382
+// FUNCTION: STBC 0x007316f0 _$E372
+// FUNCTION: STBC 0x00731700 _$E371
+// FUNCTION: STBC 0x00731710 _$E376
+// FUNCTION: STBC 0x00731720 _$E375
+// FUNCTION: STBC 0x00731730 _$E380
+// FUNCTION: STBC 0x00731740 _$E379
+// FUNCTION: STBC 0x00731750 _$E384
+// FUNCTION: STBC 0x00731760 _$E383
 // FUNCTION: STBC 0x00731770 _$E155
 // FUNCTION: STBC 0x00731780 _$E154
-// FUNCTION: STBC 0x00731790 _$E387
-// FUNCTION: STBC 0x007317a0 _$E386
-// FUNCTION: STBC 0x007317b0 _$E391
-// FUNCTION: STBC 0x007317c0 _$E390
-// FUNCTION: STBC 0x007317d0 _$E395
-// FUNCTION: STBC 0x007317e0 _$E394
+// FUNCTION: STBC 0x00731790 _$E388
+// FUNCTION: STBC 0x007317a0 _$E387
+// FUNCTION: STBC 0x007317b0 _$E392
+// FUNCTION: STBC 0x007317c0 _$E391
+// FUNCTION: STBC 0x007317d0 _$E396
+// FUNCTION: STBC 0x007317e0 _$E395
 // FUNCTION: STBC 0x007317f0 _$E161
 // FUNCTION: STBC 0x00731800 _$E160
 // FUNCTION: STBC 0x00731810 _$E166
 // FUNCTION: STBC 0x00731820 _$E165
 // FUNCTION: STBC 0x00731830 _$E176
 // FUNCTION: STBC 0x00731840 _$E175
-// FUNCTION: STBC 0x00731850 _$E399
-// FUNCTION: STBC 0x00731860 _$E398
+// FUNCTION: STBC 0x00731850 _$E400
+// FUNCTION: STBC 0x00731860 _$E399
 // FUNCTION: STBC 0x00731870 _$E181
 // FUNCTION: STBC 0x00731880 _$E180
-// FUNCTION: STBC 0x00731890 _$E403
-// FUNCTION: STBC 0x007318a0 _$E402
-// FUNCTION: STBC 0x007318b0 _$E407
-// FUNCTION: STBC 0x007318c0 _$E406
+// FUNCTION: STBC 0x00731890 _$E404
+// FUNCTION: STBC 0x007318a0 _$E403
+// FUNCTION: STBC 0x007318b0 _$E408
+// FUNCTION: STBC 0x007318c0 _$E407
 // FUNCTION: STBC 0x007318d0 _$E186
 // FUNCTION: STBC 0x007318e0 _$E185
-// FUNCTION: STBC 0x007318f0 _$E411
-// FUNCTION: STBC 0x00731900 _$E410
+// FUNCTION: STBC 0x007318f0 _$E412
+// FUNCTION: STBC 0x00731900 _$E411
 // FUNCTION: STBC 0x00731910 _$E171
 // FUNCTION: STBC 0x00731920 _$E170
-// FUNCTION: STBC 0x00731930 _$E415
-// FUNCTION: STBC 0x00731940 _$E414
-// FUNCTION: STBC 0x00731950 _$E419
-// FUNCTION: STBC 0x00731960 _$E418
+// FUNCTION: STBC 0x00731930 _$E416
+// FUNCTION: STBC 0x00731940 _$E415
+// FUNCTION: STBC 0x00731950 _$E420
+// FUNCTION: STBC 0x00731960 _$E419
 // FUNCTION: STBC 0x00731970 _$E191
 // FUNCTION: STBC 0x00731980 _$E190
 // FUNCTION: STBC 0x00731990 _$E196
 // FUNCTION: STBC 0x007319a0 _$E195
-// FUNCTION: STBC 0x007319b0 _$E423
-// FUNCTION: STBC 0x007319c0 _$E422
-// FUNCTION: STBC 0x007319d0 _$E427
-// FUNCTION: STBC 0x007319e0 _$E426
-// FUNCTION: STBC 0x007319f0 _$E431
-// FUNCTION: STBC 0x00731a00 _$E430
-// FUNCTION: STBC 0x00731a10 _$E435
-// FUNCTION: STBC 0x00731a20 _$E434
-// FUNCTION: STBC 0x00731a30 _$E439
-// FUNCTION: STBC 0x00731a40 _$E438
-// FUNCTION: STBC 0x00731a50 _$E443
-// FUNCTION: STBC 0x00731a60 _$E442
-// FUNCTION: STBC 0x00731a70 _$E447
-// FUNCTION: STBC 0x00731a80 _$E446
-// FUNCTION: STBC 0x00731a90 _$E451
-// FUNCTION: STBC 0x00731aa0 _$E450
+// FUNCTION: STBC 0x007319b0 _$E424
+// FUNCTION: STBC 0x007319c0 _$E423
+// FUNCTION: STBC 0x007319d0 _$E428
+// FUNCTION: STBC 0x007319e0 _$E427
+// FUNCTION: STBC 0x007319f0 _$E432
+// FUNCTION: STBC 0x00731a00 _$E431
+// FUNCTION: STBC 0x00731a10 _$E436
+// FUNCTION: STBC 0x00731a20 _$E435
+// FUNCTION: STBC 0x00731a30 _$E440
+// FUNCTION: STBC 0x00731a40 _$E439
+// FUNCTION: STBC 0x00731a50 _$E444
+// FUNCTION: STBC 0x00731a60 _$E443
+// FUNCTION: STBC 0x00731a70 _$E448
+// FUNCTION: STBC 0x00731a80 _$E447
+// FUNCTION: STBC 0x00731a90 _$E452
+// FUNCTION: STBC 0x00731aa0 _$E451
 // FUNCTION: STBC 0x00731ab0 _$E201
 // FUNCTION: STBC 0x00731ac0 _$E200
-// FUNCTION: STBC 0x00731ad0 _$E455
-// FUNCTION: STBC 0x00731ae0 _$E454
+// FUNCTION: STBC 0x00731ad0 _$E456
+// FUNCTION: STBC 0x00731ae0 _$E455
 // FUNCTION: STBC 0x00731af0 _$E206
 // FUNCTION: STBC 0x00731b00 _$E205
 // FUNCTION: STBC 0x00731b10 _$E211
 // FUNCTION: STBC 0x00731b20 _$E210
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00733e60 _$E470
-// FUNCTION: STBC 0x00733e80 _$E469
+// FUNCTION: STBC 0x00733e60 _$E471
+// FUNCTION: STBC 0x00733e80 _$E470
 
 /*
 ================
@@ -291,8 +291,8 @@ TGParagraph::~TGParagraph( void ) {
 		polys = NULL;
 	}
 	SetFontGroup( NULL, false );
-	if ( g_kRootWindow.GetTrueFocus() == this && parent != NULL ) {
-		parent->RemoveChild( this, true );
+	if ( g_kRootWindow.GetTrueFocus() == this && GetParent() != NULL ) {
+		GetParent()->RemoveChild( this, true );
 	}
 }
 
@@ -465,7 +465,7 @@ the paragraph is shown, the cursor.
 */
 // FUNCTION: STBC 0x007321a0
 void TGParagraph::Layout( void ) {
-	bool recalcBounds = ( flags & TGPF_RECALC_BOUNDS ) != 0;
+	bool recalcBounds = ( GetFlags() & TGPF_RECALC_BOUNDS ) != 0;
 	if ( fontGroup == NULL ) {
 		return;
 	}
@@ -482,7 +482,7 @@ void TGParagraph::Layout( void ) {
 	}
 
 	float spacing = fontGroup->GetScreenVerticalSpacing();
-	TGPane *pane = parent;
+	TGPane *pane = GetParent();
 	if ( pane != NULL && pane->IsTypeOf( TGPARAGRAPH_TYPE ) == true ) {
 		TGFontGroup *parentFontGroup = ( (TGParagraph *)pane )->fontGroup;
 		if ( parentFontGroup != NULL ) {
@@ -516,7 +516,7 @@ stands for in its place.
 */
 // FUNCTION: STBC 0x007322b0
 void TGParagraph::PlaceChars( NiPoint2 *start ) {
-	bool recalcBounds = ( flags & TGPF_RECALC_BOUNDS ) != 0;
+	bool recalcBounds = ( GetFlags() & TGPF_RECALC_BOUNDS ) != 0;
 	if ( !recalcBounds ) {
 		ReleasePolys();
 	}
@@ -539,7 +539,7 @@ void TGParagraph::PlaceChars( NiPoint2 *start ) {
 		}
 		if ( !lineBreak ) {
 			TGUIObject *object;
-			if ( c == CURSOR_ICON && ( object = GetNthChild( child++ ) ) != NULL ) {
+			if ( c == WC_CURSOR && ( object = GetNthChild( child++ ) ) != NULL ) {
 				poly = (TGIconPoly *)child;
 				float top = rect.top;	// (invented)
 				object->SetPosition( rect.left, top, true );
@@ -561,7 +561,7 @@ focus, takes text and the cursor is on; the bounds grow to hold it.
 */
 // FUNCTION: STBC 0x00732420
 void TGParagraph::CreateCursorPoly( void ) {
-	if ( cursorTimer == NULL || parent == NULL || ( flags & TGPF_READ_ONLY ) || !HasTrueFocus() ) {
+	if ( cursorTimer == NULL || GetParent() == NULL || ( GetFlags() & TGPF_READ_ONLY ) || !HasTrueFocus() ) {
 		return;
 	}
 	TGBoolEvent *blink = (TGBoolEvent *)cursorTimer->GetEvent();
@@ -569,8 +569,8 @@ void TGParagraph::CreateCursorPoly( void ) {
 		return;
 	}
 
-	TGRect rect( 0.0f, 0.0f, fontGroup->GetIconScreenWidth( CURSOR_ICON ), fontGroup->GetScreenMaxHeight() );
-	cursorPoly = g_kIconManager.CreateIconPoly( GetBatches(), fontGroup->GetName(), CURSOR_ICON, &rect, &color, 0 );
+	TGRect rect( 0.0f, 0.0f, fontGroup->GetIconScreenWidth( WC_CURSOR ), fontGroup->GetScreenMaxHeight() );
+	cursorPoly = g_kIconManager.CreateIconPoly( GetBatches(), fontGroup->GetName(), WC_CURSOR, &rect, &color, 0 );
 	float right = rect.GetRight();
 	float bottom = rect.GetBottom();
 	if ( right > bounds.width ) {
@@ -590,7 +590,7 @@ and takes text, making it again when it was clipped.
 ================
 */
 // FUNCTION: STBC 0x00732550
-// DRAFT: frame packing: retail shares the argument-copy pointer's slot with position and keeps the difference's temporary above offset; it also copies the poly's left to position and oldRect through the FPU, and zeroes position in a block at the end
+// PARKED: schedule: retail loads the old top and the old rectangle's address before it stores position.x (fld; mov ecx; lea; fst), this build stores it first (the fst's height 17 against the load's 16)
 void TGParagraph::PlaceCursorPoly( void ) {
 	if ( parent == NULL || !HasTrueFocus() || ( flags & TGPF_READ_ONLY ) ) {
 		return;
@@ -604,33 +604,34 @@ void TGParagraph::PlaceCursorPoly( void ) {
 	clipRect += offset;
 
 	int within = GetCursorRect( &cursorRect, &clipRect );
-	if ( within == RECT_OUTSIDE ) {
+	if ( within == NOT_WITHIN_RECT ) {
 		return;
-	}
-	NiPoint2 position;
-	if ( cursorPoly != NULL ) {
-		position.x = cursorPoly->rect.left;
-		position.y = cursorPoly->rect.top;
-		oldRect.Set( position.x, position.y, cursorRect.width, cursorRect.height );
-		if ( clipRect.Unknown739F00( &oldRect ) != RECT_INSIDE ) {
+	} else {
+		NiPoint2 position;
+		if ( cursorPoly != NULL ) {
+			cursorPoly->rect.GetPosition( &position );
+			oldRect.SetPosition( &position );
+			oldRect.SetWidth( cursorRect.width );
+			oldRect.SetHeight( cursorRect.height );
+		} else {
+			position.x = 0.0f;
+			position.y = 0.0f;
+		}
+		if ( cursorPoly == NULL || clipRect.GetContainment( &oldRect ) != COMPLETELY_WITHIN_RECT ) {
 			if ( cursorPoly != NULL ) {
 				cursorPoly->batch->RemoveIconPoly( cursorPoly );
 				cursorPoly = NULL;
 			}
 			CreateCursorPoly();
 		}
-	} else {
-		position.x = 0.0f;
-		position.y = 0.0f;
-		CreateCursorPoly();
-	}
-	if ( cursorPoly != NULL ) {
-		NiPoint2 corner;
-		cursorRect.GetPosition( &corner );
-		position = corner - position;
-		cursorPoly->Move( &position );
-		if ( within == RECT_PARTIAL ) {
-			cursorPoly->SetClipRect( &clipRect );
+		if ( cursorPoly != NULL ) {
+			NiPoint2 corner;
+			cursorRect.GetPosition( &corner );
+			position = corner - position;
+			cursorPoly->Move( &position );
+			if ( within == PARTIALLY_WITHIN_RECT ) {
+				cursorPoly->SetClipRect( &clipRect );
+			}
 		}
 	}
 }
@@ -646,7 +647,7 @@ poly goes when none.
 */
 // FUNCTION: STBC 0x00732710
 int TGParagraph::GetCursorRect( TGRect *cursorRect, TGRect *clipRect ) {
-	cursorRect->width = fontGroup->GetIconScreenWidth( CURSOR_ICON );
+	cursorRect->width = fontGroup->GetIconScreenWidth( WC_CURSOR );
 	cursorRect->height = fontGroup->GetScreenMaxHeight();
 
 	NiPoint2 position;
@@ -672,8 +673,8 @@ int TGParagraph::GetCursorRect( TGRect *cursorRect, TGRect *clipRect ) {
 	NiPoint2 offset;
 	GetScreenOffset( &offset );
 	*cursorRect += offset;
-	int within = clipRect->Unknown739F00( cursorRect );
-	if ( within == RECT_OUTSIDE && cursorPoly != NULL ) {
+	int within = clipRect->GetContainment( cursorRect );
+	if ( within == NOT_WITHIN_RECT && cursorPoly != NULL ) {
 		cursorPoly->batch->RemoveIconPoly( cursorPoly );
 		cursorPoly = NULL;
 	}
@@ -690,19 +691,19 @@ the rectangle is outside it.
 */
 // FUNCTION: STBC 0x007328a0
 TGIconPoly *TGParagraph::CreateCharPoly( unsigned int index, TGRect *rect, TGRect *clipRect ) {
-	int within = clipRect->Unknown739F00( rect );
-	if ( within == RECT_OUTSIDE ) {
+	int within = clipRect->GetContainment( rect );
+	if ( within == NOT_WITHIN_RECT ) {
 		return NULL;
 	}
 	unsigned short icon = fontGroup->MapChar( string.GetChar( index ) );
-	if ( icon == CURSOR_ICON ) {
+	if ( icon == WC_CURSOR ) {
 		icon = 0;
 	}
 	TGIconPoly *poly = g_kIconManager.CreateIconPoly( GetBatches(), fontGroup->GetName(), icon, rect, &color, 0 );
 	if ( poly == NULL ) {
 		return NULL;
 	}
-	if ( within == RECT_PARTIAL ) {
+	if ( within == PARTIALLY_WITHIN_RECT ) {
 		poly->SetClipRect( clipRect );
 	}
 	NiPoint2 offset;
@@ -718,7 +719,7 @@ TGParagraph::PlaceChar
 ================
 */
 // FUNCTION: STBC 0x00732a00
-// DRAFT: retail calls NiPoint2's copy constructor out of line for PixelAlignPoint's result and keeps the aligned point in memory; the screen height load differs as in CreateCharPoly
+// DRAFT: the accessors after PixelAlignPoint give the sites that leave its NiPoint2 copy out of line, as retail; left: the two bounds tests read GetWidth()/GetHeight() into a temporary (fld; fld st(1); fcompp) where retail compares the member (fcom m32), and the members written directly leave too few sites (share 54, needs 44)
 bool TGParagraph::PlaceChar( unsigned int index, NiPoint2 *position, TGRect *rect, float *lineHeight, int child ) {
 	if ( fontGroup == NULL ) {
 		return true;
@@ -728,7 +729,7 @@ bool TGParagraph::PlaceChar( unsigned int index, NiPoint2 *position, TGRect *rec
 	}
 	unsigned short c = string.GetChar( index );
 	TGUIObject *object = NULL;
-	if ( c == CURSOR_ICON ) {
+	if ( c == WC_CURSOR ) {
 		object = GetNthChild( child );
 	}
 	float width;
@@ -753,11 +754,11 @@ bool TGParagraph::PlaceChar( unsigned int index, NiPoint2 *position, TGRect *rec
 	position->y = rect->top;
 	*position = TGUIModule::PixelAlignPoint( *position );
 
-	if ( rect->GetRight() > bounds.width ) {
-		bounds.width = rect->GetRight();
+	if ( rect->GetRight() > GetWidth() ) {
+		bounds.SetWidth( rect->GetRight() );
 	}
-	if ( rect->top + *lineHeight > bounds.height ) {
-		bounds.height = rect->top + *lineHeight;
+	if ( rect->GetTop() + *lineHeight > GetHeight() ) {
+		bounds.SetHeight( rect->GetTop() + *lineHeight );
 	}
 	if ( c == '\r' || c == '\n' ) {
 		return true;
@@ -775,7 +776,7 @@ fit the rest of the line; true when it did.
 */
 // FUNCTION: STBC 0x00732c60
 bool TGParagraph::WrapBeforeWord( unsigned int index, NiPoint2 *position, float *lineHeight, int child ) {
-	if ( flags & TGPF_WORD_WRAP ) {
+	if ( GetFlags() & TGPF_WORD_WRAP ) {
 		WrapWord( index, position, lineHeight, child );
 		if ( iswspace( string.GetChar( index ) ) && IsPastWrapWidth( index, position ) ) {
 			position->x = 0.0f;
@@ -808,7 +809,7 @@ void TGParagraph::WrapWord( unsigned int index, NiPoint2 *position, float *lineH
 			return;
 		}
 		TGUIObject *object = NULL;
-		if ( c == CURSOR_ICON ) {
+		if ( c == WC_CURSOR ) {
 			object = GetNthChild( child++ );
 		}
 		float width;
@@ -860,14 +861,14 @@ space or the character's icon.
 ================
 */
 // FUNCTION: STBC 0x00732ef0
-// DRAFT: retail copies the character into edi whole before masking it (mov edi, eax), a 16-bit mov here
+// PARKED: schedule: in the child branch retail issues two epilogue pops before the height's fstp [edx]; the trace gives that fstp the float-store bonus (prio 0x12000 against the pops' 0x6000/0x4000), retail's needs it under 0x4000
 void TGParagraph::GetCharSize( unsigned int index, NiPoint2 *position, float *width, float *height, TGUIObject *child ) {
 	if ( child != NULL ) {
 		*width = child->GetWidth();
 		*height = child->GetHeight();
 		return;
 	}
-	int c = string.GetChar( index );
+	unsigned short c = string.GetChar( index );
 	unsigned short icon = fontGroup->MapChar( c );
 	switch ( c ) {
 		case '\t': {
@@ -893,10 +894,14 @@ void TGParagraph::GetCharSize( unsigned int index, NiPoint2 *position, float *wi
 			*width = fontGroup->GetIconScreenWidth( icon );
 			break;
 	}
-	if ( c == '\n' || c == '\r' ) {
-		*height = fontGroup->GetScreenMaxHeight();
-	} else {
-		*height = fontGroup->GetIconScreenHeight( icon );
+	switch ( c ) {
+		case '\n':
+		case '\r':
+			*height = fontGroup->GetScreenMaxHeight();
+			break;
+		default:
+			*height = fontGroup->GetIconScreenHeight( icon );
+			break;
 	}
 }
 
@@ -1016,8 +1021,8 @@ void TGParagraph::MouseHandler( TGMouseEvent *event ) {
 	int buttons = event->GetFlags();
 	if ( ( buttons & MEF_BUTTON_LEFT ) && ( buttons & MEF_BUTTON_DOWN ) ) {
 		NiPoint2 point;
-		point.x = event->x;
-		point.y = event->y;
+		point.x = event->position.x;
+		point.y = event->position.y;
 		NiPoint2 offset;
 		GetScreenOffset( &offset );
 		NiPoint2 screenPoint;
@@ -1241,7 +1246,7 @@ void TGParagraph::CursorBlinkHandler( TGEvent *event ) {
 	blink->ToggleBool();
 	TGParagraph *paragraph = Cast( g_kRootWindow.GetTrueFocus() );
 	// The read-only flag tested is this paragraph's, not the focused one's.
-	if ( paragraph != NULL && !( flags & TGPF_READ_ONLY ) ) {
+	if ( paragraph != NULL && !( GetFlags() & TGPF_READ_ONLY ) ) {
 		paragraph->Layout();
 	}
 }
@@ -1315,10 +1320,10 @@ paragraph is not in insert mode, and moves the cursor past it.
 ================
 */
 // FUNCTION: STBC 0x007338e0
-void TGParagraph::InsertChar( short c, bool layout ) {
+void TGParagraph::InsertChar( unsigned short c, bool layout ) {
 	unsigned int oldNumPolys = numPolys;
 	ReleasePolys();
-	if ( !( flags & TGPF_INSERT_MODE ) && cursorPosition < numPolys ) {
+	if ( !( GetFlags() & TGPF_INSERT_MODE ) && cursorPosition < numPolys ) {
 		string.Remove( cursorPosition, 1 );
 		numPolys--;
 	}
@@ -1348,7 +1353,7 @@ void TGParagraph::InsertString( TGString *string, bool layout ) {
 	int length = string->GetLength();
 	unsigned int oldNumPolys = numPolys;
 	ReleasePolys();
-	if ( !( flags & TGPF_INSERT_MODE ) && cursorPosition < numPolys ) {
+	if ( !( GetFlags() & TGPF_INSERT_MODE ) && cursorPosition < numPolys ) {
 		int count = numPolys - cursorPosition;
 		if ( count > length ) {
 			count = length;
@@ -1629,10 +1634,10 @@ TGTimer *TGParagraph::cursorTimer;
 TGIconPoly *TGParagraph::cursorPoly;
 
 // The class handler table's initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00731b30 _$E461
-// FUNCTION: STBC 0x00731b40 _$E457
-// FUNCTION: STBC 0x00731b50 _$E460
-// FUNCTION: STBC 0x00731b60 _$E458
+// FUNCTION: STBC 0x00731b30 _$E462
+// FUNCTION: STBC 0x00731b40 _$E458
+// FUNCTION: STBC 0x00731b50 _$E461
+// FUNCTION: STBC 0x00731b60 _$E459
 // DATA: STBC 0x0099d730
 TGEventHandlerTable TGParagraph::classHandlers;
 

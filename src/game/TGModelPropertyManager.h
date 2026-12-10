@@ -63,7 +63,7 @@ public:
 	bool	RemoveFilter( modelPropertyFilter_t filter );
 	bool	ApplyFilters( TGModelProperty *property );
 	// a new list of the templates the filters take (unreferenced in retail)
-	NiTList<TGModelProperty *> *	Unknown6E9F80( int local );
+	NiTList<TGModelProperty *> *	GetFilteredTemplates( int local );	// name invented
 	void	ClearCurrentFilters( void );
 	bool	RemoveTemplate( int local, TGModelProperty *property, bool deleteIt );
 	TGModelProperty *	FindByNameAndType( char *name, int type, int local );

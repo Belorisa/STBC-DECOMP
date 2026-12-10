@@ -41,11 +41,11 @@ public:
 	// Renders the set, when there is one (0x418510).
 	void	MakeRenderedSet( SetClass *set );
 	// Passes the time to every set's StaggerUpdateTimes (0x418630; the editor's
-	// destructor passes the game time).
-	void	Unknown418630( float time );
+	// destructor passes the game time; name invented).
+	void	StaggerUpdateTimes( float time );
 	// Calls the rendered set's RenderActiveCamera, which renders it through its
-	// active camera, when there is one (0x418660).
-	void	Unknown418660( void );
+	// active camera, when there is one (0x418660; name invented, after it).
+	void	RenderActiveCamera( void );
 	// Updates one set a frame, round robin, skipping the rendered set and
 	// the player's (a single-player game only) (invented name, 0x418530).
 	void	Update( float time );
@@ -67,7 +67,7 @@ public:
 
 	SetClass *		renderedSet;		// 0x04 the set MakeRenderedSet chose (invented name)
 	TGSortedList<SetClass, char *>	sets;	// 0x08 owned, by name (invented name)
-	int				unknown14;			// 0x14
+	int				nextUpdateIndex;			// 0x14 the set Update steps next, round robin (name invented)
 };
 
 extern SetManager	g_kSetManager;

@@ -55,7 +55,7 @@ GlowPass::CopyMembers
 // FUNCTION: STBC 0x004e1970
 void GlowPass::CopyMembers( GlowPass *dest ) {
 	NiExtraData::CopyMembers( dest );
-	dest->unknown14 = unknown14;
+	dest->skipGlow = skipGlow;
 	if ( !properties.IsEmpty() ) {
 		NiPropertyList *node = &properties;
 		do {

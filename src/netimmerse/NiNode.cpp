@@ -648,7 +648,7 @@ otherwise the other object's tree is descended, or the bounds decide.
 bool NiNode::TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
 	assert( record0.GetAVObject() == this );
 	NiAVObject *other = record1.GetAVObject();
-	NiCollisionRecord childRecord( record0.GetRoot(), 0, record0.GetUnknown08(), record0.GetUnknown0C(), 0 );
+	NiCollisionRecord childRecord( record0.GetRoot(), 0, record0.GetMaxDepth(), record0.GetBinSize(), 0 );
 
 	if ( !BoundingVolumeTestIntersect( deltaTime, other ) ) {
 		return false;
@@ -687,7 +687,7 @@ and the collision goes to the roots' callbacks.
 int NiNode::FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
 	assert( record0.GetAVObject() == this );
 	NiAVObject *other = record1.GetAVObject();
-	NiCollisionRecord childRecord( record0.GetRoot(), 0, record0.GetUnknown08(), record0.GetUnknown0C(), 0 );
+	NiCollisionRecord childRecord( record0.GetRoot(), 0, record0.GetMaxDepth(), record0.GetBinSize(), 0 );
 
 	if ( !BoundingVolumeTestIntersect( deltaTime, other ) ) {
 		return CONTINUE_COLLISIONS;

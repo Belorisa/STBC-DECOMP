@@ -306,7 +306,7 @@ it collides with nothing.
 */
 // FUNCTION: STBC 0x00498e20
 GridClass::GridClass( long id ) : ObjectClass( id ) {
-	collisionFlags = ObjectClass::CFB_NO_COLLISIONS;
+	SetCollisionFlags( ObjectClass::CFB_NO_COLLISIONS );
 	lineLength = 1250;
 	step = 5;
 	SetHailable( false );
@@ -396,20 +396,20 @@ A new grid whose step makes its 125 lines span the line length.
 GridClass *GridClass::Create( void ) {
 	GridClass *grid = new GridClass;
 	grid->step = grid->lineLength / 125;
-	grid->Unknown498FD0();
+	grid->CreateLines();
 	return grid;
 }
 
 /*
 ================
-GridClass::Unknown498FD0
+GridClass::CreateLines
 
 Builds the grid's lines: 125 pairs of lines lineLength long, one along X
 and one along Y, step apart, white and untextured, as the object's model.
 ================
 */
 // FUNCTION: STBC 0x00498fd0
-void GridClass::Unknown498FD0( void ) {
+void GridClass::CreateLines( void ) {
 	NiPoint3 *vertices = new NiPoint3[500];
 	NiPoint2 *textures = new NiPoint2[500];
 	NiColorA *colors = new NiColorA[500];
@@ -495,8 +495,8 @@ Follows the containing set's active camera.
 */
 // FUNCTION: STBC 0x00499380
 void GridClass::Update( float time ) {
-	if ( containingSet != NULL ) {
-		CameraObjectClass *camera = containingSet->GetActiveCamera();
+	if ( GetContainingSet() != NULL ) {
+		CameraObjectClass *camera = GetContainingSet()->GetActiveCamera();
 		if ( camera != NULL ) {
 			// UpdatePosition takes a non-const point (its SWIG signature)
 			UpdatePosition( (NiPoint3 *)&camera->GetWorldLocation() );
@@ -524,29 +524,37 @@ it, with a bound of radius 50 around the point.
 ================
 */
 // FUNCTION: STBC 0x00499400
-// DRAFT: calls, loop and stores agree; register and x87 schedule: retail keeps the step and length in EDI and ESI, the vertex count in EBP, subtracts the x remainder with fisub and keeps the start corner on the FPU through the loop
+// DRAFT: x87 and registers: retail keeps the end y and the increment on the FPU through the loop (this build stores both to the frame), the line count in EBP and the lines in a frame slot (this build EBP)
 void GridClass::UpdatePosition( NiPoint3 *position ) {
 	NiLines *lines = GetLines();
 	NiLinesData *data = lines->GetLinesData();
 	int stepSize = step;
-	int length = lineLength;
 	int count = data->GetVertexCount();
 	NiPoint3 *vertices = data->GetVertices();
-	float px = position->x;
+	int length = lineLength;
+	float x = position->x;
+	float y = position->y;
 	float half = length / 2;
-	float startX = px - (int)px % stepSize - half;
-	float startY = position->y - (int)position->y % stepSize - half;
-	float x = startX;
-	float y = startY;
+	x = x - (int)x % stepSize - half;
+	y = y - (int)y % stepSize - half;
+	float startX = x;
+	float startY = y;
 	float endX = startX + length;
-	float endY = startY + length;
 	float increment = stepSize;
+	float endY = startY + length;
 	for ( int i = 0; i < count / 4; i++ ) {
-		vertices[0] = NiPoint3( startX, y, 0.0f );
-		vertices[1] = NiPoint3( endX, y, 0.0f );
-		vertices[2] = NiPoint3( x, startY, 0.0f );
-		vertices[3] = NiPoint3( x, endY, 0.0f );
-		vertices += 4;
+		vertices[i * 4].x = startX;
+		vertices[i * 4].y = y;
+		vertices[i * 4].z = 0.0f;
+		vertices[i * 4 + 1].x = endX;
+		vertices[i * 4 + 1].y = y;
+		vertices[i * 4 + 1].z = 0.0f;
+		vertices[i * 4 + 2].x = x;
+		vertices[i * 4 + 2].y = startY;
+		vertices[i * 4 + 2].z = 0.0f;
+		vertices[i * 4 + 3].x = x;
+		vertices[i * 4 + 3].y = endY;
+		vertices[i * 4 + 3].z = 0.0f;
 		x += increment;
 		y += increment;
 	}
@@ -559,25 +567,29 @@ void GridClass::UpdatePosition( NiPoint3 *position ) {
 
 /*
 ================
-GridClass::Unknown499590
+GridClass::GetPlaneIntersection
 
 TODO identity: where the ray from the origin along the direction meets the
 grid's plane; the rotation's third column is the plane's normal.
 ================
 */
-// FUNCTION: STBC 0x00499590 ?Unknown499590@GridClass@@QAE?AVNiPoint3@@V2@0@Z
-// PARKED: x87 order: retail multiplies the center (held on the FPU) by the normal's components from memory in the plane's dot product, and builds the result's z in a local copied to the return slot
-NiPoint3 GridClass::Unknown499590( NiPoint3 origin, NiPoint3 direction ) {
+// FUNCTION: STBC 0x00499590 ?GetPlaneIntersection@GridClass@@QAE?AVNiPoint3@@V2@0@Z
+// PARKED: x87 order: in the plane's dot product ours keeps the center's x on the FPU (fmul st(2), popped later) where retail multiplies it in place by the normal's x from memory
+NiPoint3 GridClass::GetPlaneIntersection( NiPoint3 origin, NiPoint3 direction ) {
 	NiPoint3 normal( 0.0f, 0.0f, 1.0f );
 	normal = normal * NiMatrix3( GetWorldRotation() );
 	NiPoint3 center = GetWorldLocation();
-	float planeDistance = -( normal * center );
+	float planeDistance = -( center * normal );
 	float denominator = planeDistance + normal * direction;
 	if ( denominator == 0.0f ) {
 		denominator = 1e-06f;
 	}
 	float t = -( normal * origin ) / denominator;
-	return direction * t + origin;
+	NiPoint3 hit;
+	hit.x = direction.x * t + origin.x;
+	hit.y = direction.y * t + origin.y;
+	hit.z = direction.z * t + origin.z;
+	return hit;
 }
 
 /*
@@ -609,6 +621,6 @@ bool GridClass::UnSerialize( TGStream *stream ) {
 	}
 	lineLength = stream->ReadLong();
 	step = stream->ReadLong();
-	Unknown498FD0();
+	CreateLines();
 	return true;
 }

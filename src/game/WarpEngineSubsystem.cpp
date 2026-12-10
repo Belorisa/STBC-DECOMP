@@ -26,8 +26,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0056f7c0 _$E490
-// FUNCTION: STBC 0x0056f7e0 _$E489
+// FUNCTION: STBC 0x0056f7c0 _$E491
+// FUNCTION: STBC 0x0056f7e0 _$E490
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0056ddb0 _$E93
@@ -58,10 +58,10 @@
 // FUNCTION: STBC 0x0056f090 _$E307
 // FUNCTION: STBC 0x0056f0a0 _$E315
 // FUNCTION: STBC 0x0056f0b0 _$E314
-// FUNCTION: STBC 0x0056f0c0 _$E333
-// FUNCTION: STBC 0x0056f0d0 _$E332
-// FUNCTION: STBC 0x0056f0e0 _$E337
-// FUNCTION: STBC 0x0056f0f0 _$E336
+// FUNCTION: STBC 0x0056f0c0 _$E334
+// FUNCTION: STBC 0x0056f0d0 _$E333
+// FUNCTION: STBC 0x0056f0e0 _$E338
+// FUNCTION: STBC 0x0056f0f0 _$E337
 // FUNCTION: STBC 0x0056f100 _$E227
 // FUNCTION: STBC 0x0056f110 _$E226
 // FUNCTION: STBC 0x0056f120 _$E164
@@ -80,102 +80,102 @@
 // FUNCTION: STBC 0x0056f1f0 _$E132
 // FUNCTION: STBC 0x0056f200 _$E137
 // FUNCTION: STBC 0x0056f210 _$E136
-// FUNCTION: STBC 0x0056f220 _$E341
-// FUNCTION: STBC 0x0056f230 _$E340
-// FUNCTION: STBC 0x0056f240 _$E345
-// FUNCTION: STBC 0x0056f250 _$E344
-// FUNCTION: STBC 0x0056f260 _$E349
-// FUNCTION: STBC 0x0056f270 _$E348
-// FUNCTION: STBC 0x0056f280 _$E353
-// FUNCTION: STBC 0x0056f290 _$E352
-// FUNCTION: STBC 0x0056f2a0 _$E357
-// FUNCTION: STBC 0x0056f2b0 _$E356
-// FUNCTION: STBC 0x0056f2c0 _$E361
-// FUNCTION: STBC 0x0056f2d0 _$E360
-// FUNCTION: STBC 0x0056f2e0 _$E365
-// FUNCTION: STBC 0x0056f2f0 _$E364
-// FUNCTION: STBC 0x0056f300 _$E369
-// FUNCTION: STBC 0x0056f310 _$E368
+// FUNCTION: STBC 0x0056f220 _$E342
+// FUNCTION: STBC 0x0056f230 _$E341
+// FUNCTION: STBC 0x0056f240 _$E346
+// FUNCTION: STBC 0x0056f250 _$E345
+// FUNCTION: STBC 0x0056f260 _$E350
+// FUNCTION: STBC 0x0056f270 _$E349
+// FUNCTION: STBC 0x0056f280 _$E354
+// FUNCTION: STBC 0x0056f290 _$E353
+// FUNCTION: STBC 0x0056f2a0 _$E358
+// FUNCTION: STBC 0x0056f2b0 _$E357
+// FUNCTION: STBC 0x0056f2c0 _$E362
+// FUNCTION: STBC 0x0056f2d0 _$E361
+// FUNCTION: STBC 0x0056f2e0 _$E366
+// FUNCTION: STBC 0x0056f2f0 _$E365
+// FUNCTION: STBC 0x0056f300 _$E370
+// FUNCTION: STBC 0x0056f310 _$E369
 // FUNCTION: STBC 0x0056f320 _$E232
 // FUNCTION: STBC 0x0056f330 _$E231
-// FUNCTION: STBC 0x0056f340 _$E373
-// FUNCTION: STBC 0x0056f350 _$E372
+// FUNCTION: STBC 0x0056f340 _$E374
+// FUNCTION: STBC 0x0056f350 _$E373
 // FUNCTION: STBC 0x0056f360 _$E237
 // FUNCTION: STBC 0x0056f370 _$E236
-// FUNCTION: STBC 0x0056f380 _$E377
-// FUNCTION: STBC 0x0056f390 _$E376
-// FUNCTION: STBC 0x0056f3a0 _$E381
-// FUNCTION: STBC 0x0056f3b0 _$E380
-// FUNCTION: STBC 0x0056f3c0 _$E385
-// FUNCTION: STBC 0x0056f3d0 _$E384
-// FUNCTION: STBC 0x0056f3e0 _$E389
-// FUNCTION: STBC 0x0056f3f0 _$E388
+// FUNCTION: STBC 0x0056f380 _$E378
+// FUNCTION: STBC 0x0056f390 _$E377
+// FUNCTION: STBC 0x0056f3a0 _$E382
+// FUNCTION: STBC 0x0056f3b0 _$E381
+// FUNCTION: STBC 0x0056f3c0 _$E386
+// FUNCTION: STBC 0x0056f3d0 _$E385
+// FUNCTION: STBC 0x0056f3e0 _$E390
+// FUNCTION: STBC 0x0056f3f0 _$E389
 // FUNCTION: STBC 0x0056f400 _$E242
 // FUNCTION: STBC 0x0056f410 _$E241
-// FUNCTION: STBC 0x0056f420 _$E393
-// FUNCTION: STBC 0x0056f430 _$E392
-// FUNCTION: STBC 0x0056f440 _$E397
-// FUNCTION: STBC 0x0056f450 _$E396
-// FUNCTION: STBC 0x0056f460 _$E401
-// FUNCTION: STBC 0x0056f470 _$E400
+// FUNCTION: STBC 0x0056f420 _$E394
+// FUNCTION: STBC 0x0056f430 _$E393
+// FUNCTION: STBC 0x0056f440 _$E398
+// FUNCTION: STBC 0x0056f450 _$E397
+// FUNCTION: STBC 0x0056f460 _$E402
+// FUNCTION: STBC 0x0056f470 _$E401
 // FUNCTION: STBC 0x0056f480 _$E248
 // FUNCTION: STBC 0x0056f490 _$E247
 // FUNCTION: STBC 0x0056f4a0 _$E253
 // FUNCTION: STBC 0x0056f4b0 _$E252
 // FUNCTION: STBC 0x0056f4c0 _$E263
 // FUNCTION: STBC 0x0056f4d0 _$E262
-// FUNCTION: STBC 0x0056f4e0 _$E405
-// FUNCTION: STBC 0x0056f4f0 _$E404
+// FUNCTION: STBC 0x0056f4e0 _$E406
+// FUNCTION: STBC 0x0056f4f0 _$E405
 // FUNCTION: STBC 0x0056f500 _$E268
 // FUNCTION: STBC 0x0056f510 _$E267
-// FUNCTION: STBC 0x0056f520 _$E409
-// FUNCTION: STBC 0x0056f530 _$E408
-// FUNCTION: STBC 0x0056f540 _$E413
-// FUNCTION: STBC 0x0056f550 _$E412
+// FUNCTION: STBC 0x0056f520 _$E410
+// FUNCTION: STBC 0x0056f530 _$E409
+// FUNCTION: STBC 0x0056f540 _$E414
+// FUNCTION: STBC 0x0056f550 _$E413
 // FUNCTION: STBC 0x0056f560 _$E273
 // FUNCTION: STBC 0x0056f570 _$E272
-// FUNCTION: STBC 0x0056f580 _$E417
-// FUNCTION: STBC 0x0056f590 _$E416
+// FUNCTION: STBC 0x0056f580 _$E418
+// FUNCTION: STBC 0x0056f590 _$E417
 // FUNCTION: STBC 0x0056f5a0 _$E258
 // FUNCTION: STBC 0x0056f5b0 _$E257
-// FUNCTION: STBC 0x0056f5c0 _$E421
-// FUNCTION: STBC 0x0056f5d0 _$E420
-// FUNCTION: STBC 0x0056f5e0 _$E425
-// FUNCTION: STBC 0x0056f5f0 _$E424
+// FUNCTION: STBC 0x0056f5c0 _$E422
+// FUNCTION: STBC 0x0056f5d0 _$E421
+// FUNCTION: STBC 0x0056f5e0 _$E426
+// FUNCTION: STBC 0x0056f5f0 _$E425
 // FUNCTION: STBC 0x0056f600 _$E278
 // FUNCTION: STBC 0x0056f610 _$E277
 // FUNCTION: STBC 0x0056f620 _$E283
 // FUNCTION: STBC 0x0056f630 _$E282
-// FUNCTION: STBC 0x0056f640 _$E429
-// FUNCTION: STBC 0x0056f650 _$E428
-// FUNCTION: STBC 0x0056f660 _$E433
-// FUNCTION: STBC 0x0056f670 _$E432
-// FUNCTION: STBC 0x0056f680 _$E437
-// FUNCTION: STBC 0x0056f690 _$E436
-// FUNCTION: STBC 0x0056f6a0 _$E441
-// FUNCTION: STBC 0x0056f6b0 _$E440
-// FUNCTION: STBC 0x0056f6c0 _$E445
-// FUNCTION: STBC 0x0056f6d0 _$E444
-// FUNCTION: STBC 0x0056f6e0 _$E449
-// FUNCTION: STBC 0x0056f6f0 _$E448
-// FUNCTION: STBC 0x0056f700 _$E453
-// FUNCTION: STBC 0x0056f710 _$E452
-// FUNCTION: STBC 0x0056f720 _$E457
-// FUNCTION: STBC 0x0056f730 _$E456
+// FUNCTION: STBC 0x0056f640 _$E430
+// FUNCTION: STBC 0x0056f650 _$E429
+// FUNCTION: STBC 0x0056f660 _$E434
+// FUNCTION: STBC 0x0056f670 _$E433
+// FUNCTION: STBC 0x0056f680 _$E438
+// FUNCTION: STBC 0x0056f690 _$E437
+// FUNCTION: STBC 0x0056f6a0 _$E442
+// FUNCTION: STBC 0x0056f6b0 _$E441
+// FUNCTION: STBC 0x0056f6c0 _$E446
+// FUNCTION: STBC 0x0056f6d0 _$E445
+// FUNCTION: STBC 0x0056f6e0 _$E450
+// FUNCTION: STBC 0x0056f6f0 _$E449
+// FUNCTION: STBC 0x0056f700 _$E454
+// FUNCTION: STBC 0x0056f710 _$E453
+// FUNCTION: STBC 0x0056f720 _$E458
+// FUNCTION: STBC 0x0056f730 _$E457
 // FUNCTION: STBC 0x0056f740 _$E288
 // FUNCTION: STBC 0x0056f750 _$E287
-// FUNCTION: STBC 0x0056f760 _$E461
-// FUNCTION: STBC 0x0056f770 _$E460
+// FUNCTION: STBC 0x0056f760 _$E462
+// FUNCTION: STBC 0x0056f770 _$E461
 // FUNCTION: STBC 0x0056f780 _$E293
 // FUNCTION: STBC 0x0056f790 _$E292
 // FUNCTION: STBC 0x0056f7a0 _$E298
 // FUNCTION: STBC 0x0056f7b0 _$E297
-// FUNCTION: STBC 0x0056f7f0 _$E465
-// FUNCTION: STBC 0x0056f800 _$E464
-// FUNCTION: STBC 0x0056f810 _$E470
-// FUNCTION: STBC 0x0056f820 _$E469
-// FUNCTION: STBC 0x0056f830 _$E474
-// FUNCTION: STBC 0x0056f840 _$E473
+// FUNCTION: STBC 0x0056f7f0 _$E466
+// FUNCTION: STBC 0x0056f800 _$E465
+// FUNCTION: STBC 0x0056f810 _$E471
+// FUNCTION: STBC 0x0056f820 _$E470
+// FUNCTION: STBC 0x0056f830 _$E475
+// FUNCTION: STBC 0x0056f840 _$E474
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0056dd30 _$E32
@@ -188,10 +188,10 @@
 // FUNCTION: STBC 0x0056dda0 _$E36
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x0056ddf0 _$E480
-// FUNCTION: STBC 0x0056de00 _$E476
-// FUNCTION: STBC 0x0056de10 _$E479
-// FUNCTION: STBC 0x0056de20 _$E477
+// FUNCTION: STBC 0x0056ddf0 _$E481
+// FUNCTION: STBC 0x0056de00 _$E477
+// FUNCTION: STBC 0x0056de10 _$E480
+// FUNCTION: STBC 0x0056de20 _$E478
 
 // DATA: STBC 0x008e5328
 float WarpEngineSubsystem::warpEffectTime = 2.0f;
@@ -313,49 +313,43 @@ stretch is undone a step per update. Then the children update.
 ================
 */
 // FUNCTION: STBC 0x0056e030
-// DRAFT: frame: retail's frame is 0x18 bytes larger (radius and speed, and its point temporaries, keep separate slots), the ship and the model swap ebx/edi, and the multiplayer Length spills z to the stack where this build keeps it on the FPU; calls and branches agree
 void WarpEngineSubsystem::Update( float deltaTime ) {
 	PoweredSubsystem::Update( deltaTime );
 
 	ShipClass *ship = parentShip;
-	NiAVObject *model = ship->GetNiObject();
+	NiAVObject *model = parentShip->GetNiObject();
+	NiMatrix3 scale;
 	switch ( warpState ) {
 	case WES_WARP_INITIATED:
 		TransitionToState( WES_WARP_BEGINNING );
 		break;
 	case WES_WARP_BEGINNING:
-		if ( stretchSteps < 6 && ship->HasClonedModel() ) {
-			NiMatrix3 stretch;
-			stretch.MakeDiagonal( 1.0f, 1.25f, 1.0f );
-			model->ApplyTransform( stretch, NiPoint3::ZERO, false );
+		if ( stretchSteps < 6 && parentShip->HasClonedModel() ) {
+			scale.MakeDiagonal( 1.0f, 1.25f, 1.0f );
+			model->ApplyTransform( scale, NiPoint3::ZERO, false );
 			float radius = model->GetWorldBound().radius;
 			NiPoint3 offset = ( radius * 0.2f ) * parentShip->GetWorldForward();
 			ship->GetNode()->ApplyTransform( NiMatrix3::IDENTITY, offset, true );
 			ship->MarkGeometryChanged( NULL );
-			model->GetWorldBound().unknown10 = true;
+			model->GetWorldBound().needUpdate = true;
 			stretchSteps++;
 		} else {
 			TransitionToState( WES_WARP_ENDING );
 		}
 		break;
-	case WES_WARP_ENDING: {
-		NiPoint3 velocity = ship->GetWorldForward() * warpSpeed;
-		ship->SetVelocity( &velocity );
+	case WES_WARP_ENDING:
+		ship->SetVelocity( &( ship->GetWorldForward() * warpSpeed ) );
 		break;
-	}
 	case WES_DEWARP_INITIATED:
 		TransitionToState( WES_DEWARP_BEGINNING );
 		break;
 	case WES_DEWARP_BEGINNING:
 		if ( g_kUtopiaModule.IsMultiplayer() ) {
-			NiPoint3 toExit = exitPoint - ship->GetWorldLocation();
-			float speed = toExit.Length() / stateTimeLeft;
-			NiPoint3 velocity = speed * ship->GetWorldForward();
-			ship->SetVelocity( &velocity );
+			float speed = ( exitPoint - ship->GetWorldLocation() ).Length() / stateTimeLeft;
+			ship->SetVelocity( &( speed * ship->GetWorldForward() ) );
 			stateTimeLeft -= deltaTime;
 		} else if ( placement == NULL ) {
-			NiPoint3 velocity = ship->GetWorldForward() * warpSpeed;
-			ship->SetVelocity( &velocity );
+			ship->SetVelocity( &( ship->GetWorldForward() * warpSpeed ) );
 		} else {
 			NiPoint3 offset = placement->GetWorldLocation() - GetWarpExitLocation();
 			float fraction = stateTimeLeft / warpEffectTime;
@@ -370,14 +364,11 @@ void WarpEngineSubsystem::Update( float deltaTime ) {
 		break;
 	case WES_DEWARP_ENDING:
 		if ( g_kUtopiaModule.IsMultiplayer() ) {
-			NiPoint3 toExit = exitPoint - ship->GetWorldLocation();
-			float speed = toExit.Length() / stateTimeLeft;
-			NiPoint3 velocity = speed * ship->GetWorldForward();
-			ship->SetVelocity( &velocity );
+			float speed = ( exitPoint - ship->GetWorldLocation() ).Length() / stateTimeLeft;
+			ship->SetVelocity( &( speed * ship->GetWorldForward() ) );
 			stateTimeLeft -= deltaTime;
 		} else if ( placement == NULL ) {
-			NiPoint3 velocity = ship->GetWorldForward() * warpSpeed;
-			ship->SetVelocity( &velocity );
+			ship->SetVelocity( &( ship->GetWorldForward() * warpSpeed ) );
 		} else {
 			NiPoint3 offset = placement->GetWorldLocation() - GetWarpExitLocation();
 			float fraction = stateTimeLeft / warpEffectTime;
@@ -390,20 +381,19 @@ void WarpEngineSubsystem::Update( float deltaTime ) {
 			stateTimeLeft -= deltaTime;
 		}
 		if ( stretchSteps > 0 && parentShip->HasClonedModel() ) {
-			NiMatrix3 squash;
-			squash.MakeDiagonal( 1.0f, 0.8f, 1.0f );
-			model->ApplyTransform( squash, NiPoint3::ZERO, false );
+			scale.MakeDiagonal( 1.0f, 0.8f, 1.0f );
+			model->ApplyTransform( scale, NiPoint3::ZERO, false );
 			float radius = model->GetWorldBound().radius;
 			NiPoint3 offset = -( radius * 0.2f ) * parentShip->GetWorldForward();
 			ship->GetNode()->ApplyTransform( NiMatrix3::IDENTITY, offset, true );
 			parentShip->MarkGeometryChanged( NULL );
-			model->GetWorldBound().unknown10 = true;
+			model->GetWorldBound().needUpdate = true;
 			stretchSteps--;
 		}
 		break;
 	}
 
-	for ( int i = 0; i < numChildSubsystems; i++ ) {
+	for ( int i = 0; i < GetNumChildSubsystems(); i++ ) {
 		ShipSubsystem *child = GetChildSubsystem( i );
 		if ( child != NULL ) {
 			child->Update( deltaTime );
@@ -423,8 +413,8 @@ void WarpEngineSubsystem::SetAI( ArtificialIntelligence *ai, bool keepOldAI, boo
 		aiID = aiManager.AddAI( ai, true );
 		pendingKeepOldAI = keepOldAI;
 		unknownD1 = unknown2;
-	} else if ( parentShip != NULL ) {
-		parentShip->SetAI( ai, keepOldAI, unknown2 );
+	} else if ( GetParentShip() != NULL ) {
+		GetParentShip()->SetAI( ai, keepOldAI, unknown2 );
 	}
 }
 
@@ -464,11 +454,10 @@ location, its AI back and its own invincibility when the warp is over.
 ================
 */
 // FUNCTION: STBC 0x0056e7d0
-// PARKED: register: retail loads the state argument into ecx after the pushes and the current state into eax; ours swaps them; the body wrapped in a state test (98.2) and the test before the locals (91.5) tried
 void WarpEngineSubsystem::TransitionToState( int state ) {
-	ShipClass *ship = parentShip;
+	ShipClass *ship = GetParentShip();
 	CloakingSubsystem *cloak = ship->GetCloakingSubsystem();
-	if ( state == warpState ) {
+	if ( GetWarpState() == state ) {
 		return;
 	}
 	switch ( state ) {
@@ -484,11 +473,11 @@ void WarpEngineSubsystem::TransitionToState( int state ) {
 			cloak->ReapplyCloak();
 		}
 		ship->MarkGeometryChanged( NULL );
-		ship->GetNiObject()->GetWorldBound().unknown10 = true;
+		ship->GetNiObject()->GetWorldBound().needUpdate = true;
 		ship->GetNiObject()->Update( 0.0f );
 		ship->SetVelocity( &NiPoint3::ZERO );
-		if ( placement != NULL ) {
-			ship->SetTranslate( placement->GetWorldLocation() );
+		if ( GetPlacement() != NULL ) {
+			ship->SetTranslate( GetPlacement()->GetWorldLocation() );
 		}
 		placement = NULL;
 		stateTimeLeft = 0.0f;
@@ -516,7 +505,7 @@ void WarpEngineSubsystem::TransitionToState( int state ) {
 			ship->RemoveClonedModel();
 		}
 		ship->MarkGeometryChanged( NULL );
-		ship->GetNiObject()->GetWorldBound().unknown10 = true;
+		ship->GetNiObject()->GetWorldBound().needUpdate = true;
 		break;
 	case WES_DEWARP_INITIATED:
 		ship->SetTranslate( GetWarpExitLocation() );
@@ -526,7 +515,7 @@ void WarpEngineSubsystem::TransitionToState( int state ) {
 	case WES_DEWARP_BEGINNING:
 		stateTimeLeft = warpEffectTime;
 		ship->AddClonedModel();
-		if ( parentShip->HasClonedModel() ) {
+		if ( GetParentShip()->HasClonedModel() ) {
 			if ( cloak != NULL ) {
 				cloak->ReapplyCloak();
 			}
@@ -535,7 +524,7 @@ void WarpEngineSubsystem::TransitionToState( int state ) {
 			squash.MakeDiagonal( 1.0f, (float)pow( 1.25, stretchSteps ), 1.0f );
 			ship->GetNiObject()->ApplyTransform( squash, NiPoint3::ZERO, false );
 			ship->MarkGeometryChanged( NULL );
-			ship->GetNiObject()->GetWorldBound().unknown10 = true;
+			ship->GetNiObject()->GetWorldBound().needUpdate = true;
 		}
 		break;
 	case WES_DEWARP_ENDING:

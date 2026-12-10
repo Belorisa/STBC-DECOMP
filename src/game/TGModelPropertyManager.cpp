@@ -416,14 +416,14 @@ bool TGModelPropertyManager::ApplyFilters( TGModelProperty *property ) {
 
 /*
 ================
-TGModelPropertyManager::Unknown6E9F80
+TGModelPropertyManager::GetFilteredTemplates
 
 A new list of the local or the global templates every current filter
 takes; the caller owns it. Nothing in retail calls it.
 ================
 */
 // FUNCTION: STBC 0x006e9f80
-NiTList<TGModelProperty *> *TGModelPropertyManager::Unknown6E9F80( int local ) {
+NiTList<TGModelProperty *> *TGModelPropertyManager::GetFilteredTemplates( int local ) {
 	NiTList<TGModelProperty *> *templates;
 	if ( local == 0 ) {
 		templates = &globalTemplates;

@@ -159,7 +159,7 @@ Releases every surface made from the image.
 ================
 */
 // FUNCTION: STBC 0x7C51A0
-bool NiDDImage::ClearImages( void *unknown ) {
+bool NiDDImage::ClearImages( IDirectDraw7 *directDraw ) {
 	while ( surfaces.GetSize() ) {
 		NiDDImageSurface *entry = surfaces.RemoveHead();
 		if ( entry->surf ) {
@@ -349,7 +349,7 @@ copy has them (AnimOnly.exe 0x516532, NiDDImage.cpp).
 ================
 */
 // FUNCTION: STBC 0x7C59E0
-bool NiDDImage::CreateDDFromFormatted( IDirectDraw7 *directDraw, const NiDDPixelDesc *&format, bool unknown3,
+bool NiDDImage::CreateDDFromFormatted( IDirectDraw7 *directDraw, const NiDDPixelDesc *&format, bool unused,
 							   IDirectDrawSurface7 *&surface, const NiDDPixelDesc *single,
 							   const NiDDPixelDesc **formats ) {
 	assert( width && height );
@@ -375,7 +375,7 @@ bool NiDDImage::CreateDDFromFormatted( IDirectDraw7 *directDraw, const NiDDPixel
 		}
 	}
 
-	if ( !format || !CreateDDSurf( directDraw, *format, surface, unknown3 ) ) {
+	if ( !format || !CreateDDSurf( directDraw, *format, surface, unused ) ) {
 		return false;
 	}
 
@@ -542,12 +542,12 @@ gets a palette of the pixels' entries.
 ================
 */
 // FUNCTION: STBC 0x7C5C60
-bool NiDDImage::CreateDDFromSource( IDirectDraw7 *directDraw, const NiDDPixelDesc *&format, bool unknown3,
+bool NiDDImage::CreateDDFromSource( IDirectDraw7 *directDraw, const NiDDPixelDesc *&format, bool unused,
 							   IDirectDrawSurface7 *&surface, const NiDDPixelDesc *single,
 							   const NiDDPixelDesc **formats, bool trueColor ) {
 	NiPointer<NiRawImageData> pixels = raw;
-	if ( url ) {
-		if ( !( pixels = ReadImageFile( url ) ) ) {
+	if ( GetURL() ) {
+		if ( !( pixels = ReadImageFile( GetURL() ) ) ) {
 			lastError = 7;
 			return false;
 		}
@@ -567,7 +567,7 @@ bool NiDDImage::CreateDDFromSource( IDirectDraw7 *directDraw, const NiDDPixelDes
 		assert( !single );
 		format = ChooseFormat( pixelsFormat, TestFlags( 2 ), trueColor, formats, prefTexFormat );
 	}
-	if ( !format || !CreateDDSurf( directDraw, *format, surface, unknown3 ) ) {
+	if ( !format || !CreateDDSurf( directDraw, *format, surface, unused ) ) {
 		return false;
 	}
 
@@ -713,7 +713,7 @@ there is none; false when there is none.
 ================
 */
 // FUNCTION: STBC 0x7C6270 ?GetDDSurface@NiDDImage@@QAE_NPAUIDirectDraw7@@PBVNiDDPixelDesc@@_NAAPAUIDirectDrawSurface7@@@Z
-bool NiDDImage::GetDDSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc *format, bool unknown3,
+bool NiDDImage::GetDDSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc *format, bool unused,
 							   IDirectDrawSurface7 *&surface ) {
 	surface = NULL;
 	if ( !format ) {
@@ -740,7 +740,7 @@ bool NiDDImage::GetDDSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc *for
 	if ( !surface ) {
 		if ( formatted ) {
 			const NiDDPixelDesc *made = NULL;
-			if ( !CreateDDFromFormatted( directDraw, made, unknown3, surface, format, NULL ) ) {
+			if ( !CreateDDFromFormatted( directDraw, made, unused, surface, format, NULL ) ) {
 				return false;
 			}
 		} else {
@@ -749,7 +749,7 @@ bool NiDDImage::GetDDSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc *for
 				return false;
 			}
 			const NiDDPixelDesc *made = NULL;
-			if ( !CreateDDFromSource( directDraw, made, unknown3, surface, format, NULL, false ) ) {
+			if ( !CreateDDFromSource( directDraw, made, unused, surface, format, NULL, false ) ) {
 				return false;
 			}
 		}
@@ -766,7 +766,7 @@ pixel formats that has one, made when there is none, and its format.
 ================
 */
 // FUNCTION: STBC 0x7C6370 ?GetDDSurface@NiDDImage@@QAE_NPAUIDirectDraw7@@PAPBVNiDDPixelDesc@@_N2AAPAUIDirectDrawSurface7@@AAPBV3@@Z
-bool NiDDImage::GetDDSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc **formats, bool trueColor, bool unknown4,
+bool NiDDImage::GetDDSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc **formats, bool trueColor, bool unused,
 							   IDirectDrawSurface7 *&surface, const NiDDPixelDesc *&format ) {
 	surface = NULL;
 	if ( !formats ) {
@@ -799,11 +799,11 @@ bool NiDDImage::GetDDSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc **fo
 
 	if ( !surface ) {
 		if ( formatted ) {
-			if ( !CreateDDFromFormatted( directDraw, format, unknown4, surface, NULL, formats ) ) {
+			if ( !CreateDDFromFormatted( directDraw, format, unused, surface, NULL, formats ) ) {
 				return false;
 			}
 		} else if ( url || raw ) {
-			if ( !CreateDDFromSource( directDraw, format, unknown4, surface, NULL, formats, trueColor ) ) {
+			if ( !CreateDDFromSource( directDraw, format, unused, surface, NULL, formats, trueColor ) ) {
 				return false;
 			}
 		} else {
@@ -1085,8 +1085,8 @@ Releases the surfaces and forgets the buffer.
 ================
 */
 // FUNCTION: STBC 0x7C70F0
-bool NiDDBufferImage::ClearImages( void *unknown ) {
-	if ( !NiDDImage::ClearImages( unknown ) ) {
+bool NiDDBufferImage::ClearImages( IDirectDraw7 *directDraw ) {
+	if ( !NiDDImage::ClearImages( directDraw ) ) {
 		return false;
 	}
 	bufferSurface = 0;

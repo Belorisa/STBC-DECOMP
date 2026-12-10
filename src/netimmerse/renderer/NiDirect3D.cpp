@@ -351,7 +351,7 @@ NiD3DRender *NiD3DRender::Create( int mode, unsigned int flags, HWND window, IDi
 	}
 
 	NiD3DRender *render = new NiD3DRender;
-	DDDeviceObject *appDirectDraw = DDFramebuffer::InitDeviceFromDDraw( directDraw, device );
+	DDDeviceObject *appDirectDraw = DDFramebuffer::InitDeviceFromDDraw( directDraw, *device );
 	bool success = appDirectDraw && render->QueryDirect3D( appDirectDraw )
 		&& render->CreateDeviceAndBuffers( appDirectDraw, mode, flags, 0, 0, window, window, front, back );
 	if ( !success ) {
@@ -541,8 +541,8 @@ Shows the back buffer of the current frame buffer.
 ================
 */
 // FUNCTION: STBC 0x7C1480
-bool NiD3DRender::SwapBuffers() {
-	return frameBuffer->SwapBuffers();
+void NiD3DRender::SwapBuffers() {
+	frameBuffer->SwapBuffers();
 }
 
 /*
@@ -669,10 +669,10 @@ need nothing.
 ================
 */
 // FUNCTION: STBC 0x7C16A0
-void NiD3DRender::PurgeEffect( NiDynamicEffect *effect ) {
+void NiD3DRender::PurgeEffect( const NiDynamicEffect *effect ) {
 	NiLight *light = NiDynamicCast( NiLight, effect );
 	if ( light ) {
-		lightManager->RemoveLight( light );
+		lightManager->RemoveLight( *light );
 	}
 }
 
@@ -862,7 +862,7 @@ Draws a triangle list without indices: three vertices per triangle.
 ================
 */
 // FUNCTION: STBC 0x7C1D10
-void NiD3DRender::RenderTriangles( NiTriBasedGeomData *data, const NiBound &bound ) {
+void NiD3DRender::RenderTriangles( NiTrianglesData *data, const NiBound &bound ) {
 	if ( inScene ) {
 		currentBound = bound;
 		DrawPrimitive( D3DPT_TRIANGLELIST, data->GetActiveTriangleCount() * 3, 0, 0, data, 0, 0, 0 );
@@ -877,7 +877,7 @@ Draws one triangle strip without indices.
 ================
 */
 // FUNCTION: STBC 0x7C1D60
-void NiD3DRender::RenderTristrip( NiTriBasedGeomData *data, const NiBound &bound ) {
+void NiD3DRender::RenderTristrip( NiTriStripData *data, const NiBound &bound ) {
 	if ( inScene ) {
 		currentBound = bound;
 		DrawPrimitive( D3DPT_TRIANGLESTRIP, data->GetActiveVertexCount(), 0, 0, data, 0, 0, 0 );
@@ -1222,7 +1222,7 @@ Draws a triangle fan from a vertex buffer the vertex buffer manager fills.
 ================
 */
 // FUNCTION: STBC 0x7C2960
-void NiD3DRender::RenderScreenPolyAlreadyPushedTransform( unsigned int vertexCount, NiPoint3 *vertices, NiPoint2 *textures, NiColorA *colors ) {
+void NiD3DRender::RenderScreenPolyAlreadyPushedTransform( unsigned int vertexCount, const NiPoint3 *vertices, const NiPoint2 *textures, const NiColorA *colors ) {
 	IDirect3DVertexBuffer7 *vertexBuffer = vertexBufferManager->PackScreenPolyVB( vertexCount, vertices, textures, colors, nearDistance, depthRange );
 	if ( vertexBuffer ) {
 		DrawPrimitive( D3DPT_TRIANGLEFAN, vertexCount, 0, 0, 0, vertexBuffer, textures != 0, 0 );
@@ -1235,8 +1235,8 @@ NiD3DRender::ValidateRenderState
 ================
 */
 // FUNCTION: STBC 0x7C29C0
-unsigned int NiD3DRender::ValidateRenderState( NiPropertyState *state, NiDynamicEffectState *effects ) {
-	return texturePipeline->ValidateRenderState( *state, effects ) | renderState->ValidateRenderState( state );
+unsigned int NiD3DRender::ValidateRenderState( const NiPropertyState &state, const NiDynamicEffectState *effects ) {
+	return texturePipeline->ValidateRenderState( state, effects ) | renderState->ValidateRenderState( state );
 }
 
 /*
@@ -1246,7 +1246,7 @@ NiD3DRender::ValidateProperties
 */
 // FUNCTION: STBC 0x7C29F0
 unsigned int NiD3DRender::ValidateProperties( NiPropertyState *state ) {
-	return renderState->ValidateRenderState( state );
+	return renderState->ValidateRenderState( *state );
 }
 
 /*
@@ -1258,8 +1258,8 @@ as null.
 ================
 */
 // FUNCTION: STBC 0x7C2A10
-bool NiD3DRender::PreloadTexture( NiObject *object ) {
-	return textureManager->PreloadTexture( NiDynamicCast( NiDDImage, object ) );
+bool NiD3DRender::PreloadTexture( NiImage *image ) {
+	return textureManager->PreloadTexture( NiDynamicCast( NiDDImage, image ) );
 }
 
 /*
@@ -1268,8 +1268,8 @@ NiD3DRender::PrecacheTexture
 ================
 */
 // FUNCTION: STBC 0x7C2A70
-bool NiD3DRender::PrecacheTexture( NiObject *object, bool forceLoad, bool locked ) {
-	return textureManager->PrecacheTexture( NiDynamicCast( NiDDImage, object ), forceLoad, locked, -1 );
+bool NiD3DRender::PrecacheTexture( NiImage *image, bool forceLoad, bool locked ) {
+	return textureManager->PrecacheTexture( NiDynamicCast( NiDDImage, image ), forceLoad, locked, -1 );
 }
 
 /*
@@ -1278,8 +1278,8 @@ NiD3DRender::PurgeAllTextures
 ================
 */
 // FUNCTION: STBC 0x7C2AD0
-void NiD3DRender::PurgeAllTextures( bool purgeLocked ) {
-	textureManager->PurgeTextures( 0, purgeLocked, -1 );
+bool NiD3DRender::PurgeAllTextures( bool purgeLocked ) {
+	return textureManager->PurgeTextures( 0, purgeLocked, -1 );
 }
 
 /*
@@ -1288,8 +1288,8 @@ NiD3DRender::PurgeTexture
 ================
 */
 // FUNCTION: STBC 0x7C2AF0
-void NiD3DRender::PurgeTexture( NiImage *image ) {
-	textureManager->PurgeTextures( image, true, -1 );
+bool NiD3DRender::PurgeTexture( NiImage *image ) {
+	return textureManager->PurgeTextures( image, true, -1 );
 }
 
 /*
@@ -1301,7 +1301,7 @@ True when the device has a pixel format of the texture format
 ================
 */
 // FUNCTION: STBC 0x7C2B10
-bool NiD3DRender::IsTextureFormatAvailable( NiImage::texFormat_t format ) {
+bool NiD3DRender::IsTextureFormatAvailable( NiImage::TexFormat format ) {
 	assert( format < NiImage::TEX_DEFAULT );
 	return textureManager->GetTextureFormats()[format] ? true : false;
 }
@@ -1444,8 +1444,8 @@ The total and free texture memory of the display device.
 ================
 */
 // FUNCTION: STBC 0x7C2D50
-bool NiD3DRender::GetTextureMemoryStats( unsigned int *total, unsigned int *available ) {
-	return frameBuffers.GetAt( 0 )->directDraw->GetTextureMemory( total, available );
+bool NiD3DRender::GetTextureMemoryStats( unsigned int &total, unsigned int &available ) {
+	return frameBuffers.GetAt( 0 )->directDraw->GetTextureMemory( &total, &available );
 }
 
 /*
@@ -1454,8 +1454,8 @@ NiD3DRender::GetTextureStats
 ================
 */
 // FUNCTION: STBC 0x7C2DC0
-bool NiD3DRender::GetTextureStats( unsigned int *loadedTextures, unsigned int *usedTextures, unsigned int *stateChanges, unsigned int *newTextures, unsigned int *evictedTextures ) {
-	return textureManager->GetTextureStats( loadedTextures, usedTextures, newTextures, evictedTextures );
+bool NiD3DRender::GetTextureStats( unsigned int &loadedTextures, unsigned int &usedTextures, unsigned int &stateChanges, unsigned int &newTextures, unsigned int &evictedTextures ) {
+	return textureManager->GetTextureStats( &loadedTextures, &usedTextures, &newTextures, &evictedTextures );
 }
 
 /*
@@ -1693,7 +1693,6 @@ device can't take its back surface (the current one stays).
 ================
 */
 // FUNCTION: STBC 0x7C3290
-// PARKED: register choice only: retail loads the vtable into eax (the camera arguments into ecx and edx) and the back surface into the buffer's register; calls, stores and branches match
 bool NiD3DRender::SetCurrentFramebuffer( unsigned int index ) {
 	if ( index < frameBuffers.GetSize() ) {
 		DDFramebuffer *buffer = frameBuffers.GetAt( index );
@@ -1702,7 +1701,7 @@ bool NiD3DRender::SetCurrentFramebuffer( unsigned int index ) {
 			frameBuffer = buffer;
 			if ( buffer->IsLost() ) {
 				LostSurfaceRestore();
-			} else if ( device->SetRenderTarget( buffer->backSurface, 0 ) != D3D_OK ) {
+			} else if ( device->SetRenderTarget( buffer->GetBackSurface(), 0 ) != D3D_OK ) {
 				frameBuffer = previous;
 				return false;
 			}
@@ -1767,7 +1766,6 @@ z-buffer formats in the order the flags prefer until one takes.
 ================
 */
 // FUNCTION: STBC 0x7C3480
-// PARKED: each early return false gets its own xor al,al in retail; this compiler merges them (also in 0x7C09C0 and the frame buffer creation functions); register choices follow (directDraw and the frame buffer take ebx/edi the other way round)
 bool NiD3DRender::CreateDeviceAndBuffers( DDDeviceObject *directDraw, int mode, unsigned int flags, unsigned int width,
 								unsigned int height, HWND window, HWND focusWindow,
 								IDirectDrawSurface7 *front, IDirectDrawSurface7 *back ) {
@@ -1785,157 +1783,168 @@ bool NiD3DRender::CreateDeviceAndBuffers( DDDeviceObject *directDraw, int mode, 
 		return false;
 	}
 
-	bool hardware = directDraw->displayDevice->hardware;
-	frameBuffers.SetAtGrow( 0, frameBuffer );
+	// every later failure leaves the block for the one return false after
+	// it, as the debug copy jumps to its shared failure return (AnimOnly.exe
+	// 0x511517, NiDirect3D.cpp)
+	// The do { } while ( 0 ) is our spelling of that shared exit, not proven
+	// the original's: R17 flags it outside a macro, so the exact function is
+	// MATCH-PENDING. A goto fail gives the same bytes
+	// at the three Create failures but can't reach the last two past their
+	// initialised locals. Kept by the user's decision of 2026-12-06 until a
+	// spelling that passes the rules is found.
+	do {
+		bool hardware = directDraw->GetDisplayDevice()->IsHardware();
+		frameBuffers.SetAtGrow( 0, frameBuffer );
 
-	const GUID *deviceGuid = directDraw->displayDevice->deviceGuid;
-	GetZBufferFormats( deviceGuid );
-	DDPIXELFORMAT *zBufferFormats[3];
+		const GUID *deviceGuid = directDraw->GetDisplayDevice()->GetDeviceGuid();
+		GetZBufferFormats( deviceGuid );
+		DDPIXELFORMAT *zBufferFormats[3];
 
-	if ( flags & ( RENDER_Z_BUFFER | RENDER_Z_BUFFER_DEEP ) ) {
-		Message( "(Creation): Attempting to create z-buffer" );
-		if ( flags & RENDER_Z_BUFFER_STENCIL ) {
-			if ( flags & RENDER_Z_BUFFER_DEEP ) {
-				zBufferFormats[0] = &zBufferFormatStencil;
-				zBufferFormats[1] = &zBufferFormatDeep;
-				zBufferFormats[2] = &zBufferFormat16;
+		if ( flags & ( RENDER_Z_BUFFER | RENDER_Z_BUFFER_DEEP ) ) {
+			Message( "(Creation): Attempting to create z-buffer" );
+			if ( flags & RENDER_Z_BUFFER_STENCIL ) {
+				if ( flags & RENDER_Z_BUFFER_DEEP ) {
+					zBufferFormats[0] = &zBufferFormatStencil;
+					zBufferFormats[1] = &zBufferFormatDeep;
+					zBufferFormats[2] = &zBufferFormat16;
+				} else {
+					zBufferFormats[0] = &zBufferFormatStencil;
+					zBufferFormats[1] = &zBufferFormat16;
+					zBufferFormats[2] = &zBufferFormatDeep;
+				}
 			} else {
-				zBufferFormats[0] = &zBufferFormatStencil;
-				zBufferFormats[1] = &zBufferFormat16;
-				zBufferFormats[2] = &zBufferFormatDeep;
+				if ( flags & RENDER_Z_BUFFER_DEEP ) {
+					zBufferFormats[0] = &zBufferFormatDeep;
+					zBufferFormats[1] = &zBufferFormatStencil;
+					zBufferFormats[2] = &zBufferFormat16;
+				} else {
+					zBufferFormats[0] = &zBufferFormat16;
+					zBufferFormats[1] = &zBufferFormatDeep;
+					zBufferFormats[2] = &zBufferFormatStencil;
+				}
+			}
+
+			for ( unsigned int i = 0; i < 3; i++ ) {
+				device = 0;
+				if ( frameBuffer->CreateZBuffer( hardware, zBufferFormats[i] ) ) {
+					Message( "(Creation): Attempting to create Direct3D device" );
+					if ( direct3D->CreateDevice( *deviceGuid, frameBuffer->GetBackSurface(), &device ) != D3D_OK ) {
+						Warning( "(Creation): D3D device creation with attached z-buffer failed" );
+						device = 0;
+					}
+				}
+				if ( device ) {
+					if ( frameBuffer->GetZBuffer() ) {
+						Message( "(Creation): Z-buffer creation successful" );
+						DDSURFACEDESC2 desc;
+						memset( &desc, 0, sizeof( desc ) );
+						desc.dwSize = sizeof( desc );
+						frameBuffer->GetZBuffer()->GetSurfaceDesc( &desc );
+						zBufferFormat = desc.ddpfPixelFormat;
+					}
+					break;
+				}
+				Message( "(Creation): Trying different Z-buffer format" );
+				if ( !frameBuffer->ReleaseZBuffer() ) {
+					Warning( "Creation failed: Error detaching ZBuffer surface from backbuffer" );
+					break;
+				}
 			}
 		} else {
-			if ( flags & RENDER_Z_BUFFER_DEEP ) {
-				zBufferFormats[0] = &zBufferFormatDeep;
-				zBufferFormats[1] = &zBufferFormatStencil;
-				zBufferFormats[2] = &zBufferFormat16;
-			} else {
-				zBufferFormats[0] = &zBufferFormat16;
-				zBufferFormats[1] = &zBufferFormatDeep;
-				zBufferFormats[2] = &zBufferFormatStencil;
-			}
-		}
-
-		for ( unsigned int i = 0; i < 3; i++ ) {
 			device = 0;
-			if ( frameBuffer->CreateZBuffer( hardware, zBufferFormats[i] ) ) {
-				Message( "(Creation): Attempting to create Direct3D device" );
-				if ( direct3D->CreateDevice( *deviceGuid, frameBuffer->GetBackSurface(), &device ) != D3D_OK ) {
-					Warning( "(Creation): D3D device creation with attached z-buffer failed" );
-					device = 0;
-				}
-			}
-			if ( device ) {
-				if ( frameBuffer->zBuffer ) {
-					Message( "(Creation): Z-buffer creation successful" );
-					DDSURFACEDESC2 desc;
-					memset( &desc, 0, sizeof( desc ) );
-					desc.dwSize = sizeof( desc );
-					frameBuffer->zBuffer->GetSurfaceDesc( &desc );
-					zBufferFormat = desc.ddpfPixelFormat;
-				}
-				break;
-			}
-			Message( "(Creation): Trying different Z-buffer format" );
-			if ( !frameBuffer->ReleaseZBuffer() ) {
-				Warning( "Creation failed: Error detaching ZBuffer surface from backbuffer" );
-				break;
+			Message( "(Creation): Attempting to create Direct3D device" );
+			if ( direct3D->CreateDevice( *deviceGuid, frameBuffer->GetBackSurface(), &device ) != D3D_OK ) {
+				device = 0;
 			}
 		}
-	} else {
-		device = 0;
-		Message( "(Creation): Attempting to create Direct3D device" );
-		if ( direct3D->CreateDevice( *deviceGuid, frameBuffer->GetBackSurface(), &device ) != D3D_OK ) {
-			device = 0;
+		if ( !device ) {
+			Error( "Creation failed: Cannot create D3D device" );
+			break;
 		}
-	}
-	if ( !device ) {
-		Error( "Creation failed: Cannot create D3D device" );
-		return false;
-	}
-	Message( "(Creation): Direct3D device creation successful" );
+		Message( "(Creation): Direct3D device creation successful" );
 
-	if ( zBufferFormat.dwFlags && ( zBufferFormat.dwFlags & DDPF_STENCILBUFFER ) ) {
-		this->flags |= RENDER_CAPS_STENCIL;
-		Message( "(Creation): Z-buffer format includes a Stencil buffer" );
-	} else {
-		this->flags &= ~RENDER_CAPS_STENCIL;
-		Message( "(Creation): Z-buffer format does NOT include a Stencil buffer" );
-	}
+		if ( zBufferFormat.dwFlags && ( zBufferFormat.dwFlags & DDPF_STENCILBUFFER ) ) {
+			this->flags |= RENDER_CAPS_STENCIL;
+			Message( "(Creation): Z-buffer format includes a Stencil buffer" );
+		} else {
+			this->flags &= ~RENDER_CAPS_STENCIL;
+			Message( "(Creation): Z-buffer format does NOT include a Stencil buffer" );
+		}
 
-	D3DDEVICEDESC7 deviceDesc;
-	memset( &deviceDesc, 0, sizeof( deviceDesc ) );
-	device->GetCaps( &deviceDesc );
-	Message( "(Creation): Checking Direct3D device for required capabilities" );
-	if ( !( deviceDesc.dpcTriCaps.dwTextureCaps & D3DPTEXTURECAPS_PERSPECTIVE )
-		|| !( deviceDesc.dpcTriCaps.dwShadeCaps & D3DPSHADECAPS_COLORGOURAUDRGB ) ) {
-		Error( "Creation failed: D3D device cannot support required capabilities" );
-		return false;
-	}
-	Message( "(Creation): Direct3D device has all required capabilities" );
+		D3DDEVICEDESC7 deviceDesc;
+		memset( &deviceDesc, 0, sizeof( deviceDesc ) );
+		device->GetCaps( &deviceDesc );
+		Message( "(Creation): Checking Direct3D device for required capabilities" );
+		if ( !TestRequiredCaps( deviceDesc ) ) {
+			Error( "Creation failed: D3D device cannot support required capabilities" );
+			break;
+		}
+		Message( "(Creation): Direct3D device has all required capabilities" );
 
-	if ( directDraw->displayDevice->flags & DEVICE_DESC_TRANSFORM_AND_LIGHT ) {
-		transformAndLight = true;
-		vertexBufferManager = new D3DVBManager( direct3D, device, false );
-	} else {
-		transformAndLight = false;
-		vertexBufferManager = new D3DVBManager( direct3D, device, true );
-	}
-	multipassVertices = false;
-	if ( deviceDesc.dpcTriCaps.dwRasterCaps & D3DPRASTERCAPS_WBUFFER ) {
-		this->flags |= 0x200;
-		Message( "(Creation): Direct3D device supports w-buffering" );
-	}
+		if ( directDraw->GetDisplayDevice()->GetFlags() & DEVICE_DESC_TRANSFORM_AND_LIGHT ) {
+			transformAndLight = true;
+			vertexBufferManager = new D3DVBManager( direct3D, device, false );
+		} else {
+			transformAndLight = false;
+			vertexBufferManager = new D3DVBManager( direct3D, device, true );
+		}
+		multipassVertices = false;
+		if ( deviceDesc.dpcTriCaps.dwRasterCaps & D3DPRASTERCAPS_WBUFFER ) {
+			this->flags |= 0x200;
+			Message( "(Creation): Direct3D device supports w-buffering" );
+		}
 
-	// the default camera: at the origin, looking down x
-	NiFrustum frustum;
-	frustum.left = frustum.bottom = -1.0f;
-	frustum.right = frustum.top = 1.0f;
-	frustum.nearDistance = 0.1f;
-	frustum.farDistance = 1.0f;
-	SetCameraData( NiPoint3::ZERO, NiPoint3::UNIT_X, NiPoint3::UNIT_Y, NiPoint3::UNIT_Z,
-		frustum, NiRect<float>( 0.0f, 1.0f, 1.0f, 0.0f ) );
+		// the default camera: at the origin, looking down x
+		NiFrustum frustum;
+		frustum.left = frustum.bottom = -1.0f;
+		frustum.right = frustum.top = 1.0f;
+		frustum.nearDistance = 0.1f;
+		frustum.farDistance = 1.0f;
+		SetCameraData( NiPoint3::ZERO, NiPoint3::UNIT_X, NiPoint3::UNIT_Y, NiPoint3::UNIT_Z,
+			frustum, NiRect<float>( 0.0f, 1.0f, 1.0f, 0.0f ) );
 
-	bool trueColor = frameBuffer->directDraw->GetBitDepth() > 16;
-	textureManager = D3DLRUTextureManager::Create( multitexture, trueColor, frameBuffer->directDraw->GetDirectDraw(), device,
-		&deviceDesc, hardware );
-	if ( !textureManager ) {
-		return false;
-	}
-	renderState = D3DRenderState::Create( device, &deviceDesc, hardware, frameBuffer->zBuffer != 0,
-		( this->flags & RENDER_CAPS_STENCIL ) != 0 );
-	if ( !renderState ) {
-		return false;
-	}
-	texturePipeline = D3DTexturePipeline::Create( device, &deviceDesc, renderState, textureManager, hardware );
-	if ( !texturePipeline ) {
-		return false;
-	}
-	if ( multitexture ) {
-		Message( "(Creation): Attempting to initialize multitexturing" );
-		texturePipeline->InitSinglePassMultitexture();
-	}
+		bool trueColor = frameBuffer->GetDirectDraw()->GetBitDepth() > 16;
+		textureManager = D3DLRUTextureManager::Create( multitexture, trueColor, frameBuffer->GetDirectDraw()->GetDirectDraw(), device,
+			deviceDesc, hardware );
+		if ( !textureManager ) {
+			break;
+		}
+		renderState = D3DRenderState::Create( device, deviceDesc, hardware, frameBuffer->GetZBuffer() != 0,
+			( this->flags & RENDER_CAPS_STENCIL ) != 0 );
+		if ( !renderState ) {
+			break;
+		}
+		texturePipeline = D3DTexturePipeline::Create( device, deviceDesc, renderState, textureManager, hardware );
+		if ( !texturePipeline ) {
+			break;
+		}
+		if ( multitexture ) {
+			Message( "(Creation): Attempting to initialize multitexturing" );
+			texturePipeline->InitSinglePassMultitexture();
+		}
 
-	lightManager = new D3DLightState( device );
-	this->flags |= 0x04;
-	if ( textureManager->TestFlags( TEXTURE_MANAGER_SQUARE ) ) {
-		Message( "(Creation): D3D device requires square textures" );
-		this->flags |= 0x02;
-	}
-	if ( textureManager->formatAvailable[4] || textureManager->formatAvailable[3] || textureManager->formatAvailable[5] ) {
-		Message( "(Creation): D3D device supports alpha blending" );
-		this->flags |= 0x40;
-	}
-	this->flags |= 0x01;
-	if ( trueColor ) {
-		Message( "(Creation): D3D device is true color (24-32 bits)" );
-		this->flags |= 0x100;
-	}
-	if ( hardware ) {
-		this->flags |= 0x08;
-	}
-	assert( device );
-	return true;
+		lightManager = new D3DLightState( device );
+		this->flags |= 0x04;
+		if ( textureManager->TestFlags( TEXTURE_MANAGER_SQUARE ) ) {
+			Message( "(Creation): D3D device requires square textures" );
+			this->flags |= 0x02;
+		}
+		if ( textureManager->formatAvailable[4] || textureManager->formatAvailable[3] || textureManager->formatAvailable[5] ) {
+			Message( "(Creation): D3D device supports alpha blending" );
+			this->flags |= 0x40;
+		}
+		this->flags |= 0x01;
+		if ( trueColor ) {
+			Message( "(Creation): D3D device is true color (24-32 bits)" );
+			this->flags |= 0x100;
+		}
+		if ( hardware ) {
+			this->flags |= 0x08;
+		}
+		assert( device );
+		return true;
+	} while ( 0 );
+	return false;
 }
 
 /*
@@ -1998,6 +2007,26 @@ void NiD3DRender::GetZBufferFormats( const GUID *deviceGuid ) {
 	formats[1] = &zBufferFormatDeep;
 	formats[2] = &zBufferFormatStencil;
 	direct3D->EnumZBufferFormats( *deviceGuid, EnumZBufferCallback, formats );
+}
+
+/*
+================
+NiD3DRender::TestRequiredCaps
+
+Whether the device draws perspective-correct textures and Gouraud-shaded
+color: the capabilities CreateDeviceAndBuffers requires. The debug copy
+(AnimOnly.exe 0x51218E) tests them with two early returns.
+================
+*/
+// FUNCTION: STBC 0x7C3EB0
+bool NiD3DRender::TestRequiredCaps( const D3DDEVICEDESC7 &desc ) {
+	if ( !( desc.dpcTriCaps.dwTextureCaps & D3DPTEXTURECAPS_PERSPECTIVE ) ) {
+		return false;
+	}
+	if ( !( desc.dpcTriCaps.dwShadeCaps & D3DPSHADECAPS_COLORGOURAUDRGB ) ) {
+		return false;
+	}
+	return true;
 }
 
 /*
@@ -2073,7 +2102,7 @@ the texture pipeline.
 // FUNCTION: STBC 0x7C40D0
 void NiD3DRender::DrawPrimitive( D3DPRIMITIVETYPE type, unsigned int vertexCount, unsigned short *indices,
 								 unsigned int indexCount, NiGeometryData *data, IDirect3DVertexBuffer7 *vertexBuffer,
-								 unsigned int textureSets, NiPoint3 *normals ) {
+								 unsigned int textureSets, const NiPoint3 *normals ) {
 	if ( !vertexCount ) {
 		return;
 	}
@@ -2146,7 +2175,7 @@ the data's cached vertex buffer, once per pass of the texture pipeline.
 */
 // FUNCTION: STBC 0x7C42C0
 void NiD3DRender::DrawMultiPrimitive( D3DPRIMITIVETYPE type, unsigned int vertexCount, unsigned short stripCount,
-							  unsigned short *stripLists, unsigned short *stripLengths, NiGeometryData *data ) {
+							  const unsigned short *stripLists, const unsigned short *stripLengths, NiGeometryData *data ) {
 	unsigned int textureSets = data->GetTextureSets();
 	if ( textureSets > 8 ) {
 		textureSets = 8;
@@ -2171,9 +2200,9 @@ void NiD3DRender::DrawMultiPrimitive( D3DPRIMITIVETYPE type, unsigned int vertex
 		}
 		bool more = texturePipeline->SetupRenderingPass();
 		for ( ;; ) {
-			unsigned short *indices = stripLists;
+			const unsigned short *indices = stripLists;
 			for ( unsigned int i = 0; i < stripCount; i++ ) {
-				device->DrawIndexedPrimitiveVB( type, passBuffer, 0, vertexCount, indices, stripLengths[i], 0 );
+				device->DrawIndexedPrimitiveVB( type, passBuffer, 0, vertexCount, (unsigned short *)indices, stripLengths[i], 0 );
 				indices += stripLengths[i];
 			}
 			if ( !more ) {
@@ -2185,9 +2214,9 @@ void NiD3DRender::DrawMultiPrimitive( D3DPRIMITIVETYPE type, unsigned int vertex
 	} else {
 		bool more = texturePipeline->SetupRenderingPass();
 		for ( ;; ) {
-			unsigned short *indices = stripLists;
+			const unsigned short *indices = stripLists;
 			for ( unsigned int i = 0; i < stripCount; i++ ) {
-				device->DrawIndexedPrimitiveVB( type, vertexBuffer, 0, vertexCount, indices, stripLengths[i], 0 );
+				device->DrawIndexedPrimitiveVB( type, vertexBuffer, 0, vertexCount, (unsigned short *)indices, stripLengths[i], 0 );
 				indices += stripLengths[i];
 			}
 			if ( !more ) {
@@ -2206,7 +2235,7 @@ Drops the vertex buffer cached for geometry data that is being deleted.
 ================
 */
 // FUNCTION: STBC 0x7C44C0
-void NiD3DRender::PurgeGeometryData( NiGeometryData *data ) {
+void NiD3DRender::PurgeGeometryData( const NiGeometryData *data ) {
 	unsigned int id = data->GetID();
 	IDirect3DVertexBuffer7 *vertexBuffer;
 	NiD3DRender::VBData *geometry;

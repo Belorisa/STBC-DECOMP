@@ -23,7 +23,7 @@ public:
 	// How many points of the ray from start along direction meet the sphere (0 to 2),
 	// the first and second in hit1 and hit2.
 	static int	LineSphereIntersection( const NiPoint3 &start, const NiPoint3 &direction, const NiPoint3 &center, float radius, NiPoint3 *hit1, NiPoint3 *hit2 ) {
-					return Unknown4570D0( start, direction, center, radius, hit1, hit2 );
+					return LineSphereIntersect( start, direction, center, radius, hit1, hit2 );
 				}
 
 	// The angle between two vectors, in angle, and the unit vector perpendicular to both, in axis.

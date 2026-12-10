@@ -8,3 +8,4 @@
 {"date": "2026-11-28", "kind": "try", "lane": "fix/input-globals", "by": "opus", "from": 71.6, "to": 71.6, "how": "source-link fix: the mouse's position and delta are g_kInputManager's cursor (+0x56C) and mouseDelta (+0x574), not separate globals (retail stores the DirectInput devices at [g_kInputManager+0x580]; a link of separate never-set globals snapped the cursor). Same addresses, so the bytes only move with the read's spelling."}
 {"date": "2026-12-01", "kind": "rename", "lane": "names-objects", "by": "opus", "from": 71.6, "to": 71.6, "how": "ObjectClass slot 63 -> PickRay"}
 {"date": "2026-12-02", "kind": "rename", "lane": "names-app-ui", "by": "opus", "from": 71.6, "to": 71.6, "how": "UpdateMousePick (was Unknown509CE0), weaponCanHit/weaponCanFire, targetCursorShown"}
+{"date": "2026-12-04", "kind": "score", "lane": "ui-drafts", "commit": "9b3b161950", "from": 71.6, "to": 100.0, "status": "MATCH"}

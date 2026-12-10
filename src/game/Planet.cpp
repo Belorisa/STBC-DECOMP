@@ -63,6 +63,9 @@ TGEventHandlerTable Planet::classHandlers;
 static const float FULL_DAMAGE_SPEED = 7.5f;
 // DATA: STBC 0x008942b4
 static const float NO_DAMAGE_SPEED = 0.5f;
+// The atmosphere a sun's flares reach without one of its own (invented name).
+// DATA: STBC 0x008942b8
+static const float DEFAULT_ATMOSPHERE_RADIUS = 125.0f;
 
 /*
 ================
@@ -278,21 +281,21 @@ float Planet::GetEnvironmentalDamage( float damage, ObjectClass *object, float *
 
 /*
 ================
-Planet::VirtualSlot67
+Planet::GetEnvironmentalHullDamage
 ================
 */
 // FUNCTION: STBC 0x005a4240
-float Planet::VirtualSlot67( ObjectClass *object, float *depth, NiPoint3 *direction ) {
+float Planet::GetEnvironmentalHullDamage( ObjectClass *object, float *depth, NiPoint3 *direction ) {
 	return GetEnvironmentalDamage( environmentalHullDamage, object, depth, direction );
 }
 
 /*
 ================
-Planet::VirtualSlot68
+Planet::GetEnvironmentalShieldDamage
 ================
 */
 // FUNCTION: STBC 0x005a4260
-float Planet::VirtualSlot68( ObjectClass *object, float *depth, NiPoint3 *direction ) {
+float Planet::GetEnvironmentalShieldDamage( ObjectClass *object, float *depth, NiPoint3 *direction ) {
 	return GetEnvironmentalDamage( environmentalShieldDamage, object, depth, direction );
 }
 
@@ -394,7 +397,7 @@ bool Planet::Serialize( TGStream *stream ) {
 		return false;
 	}
 	char text[256];
-	sprintf( text, "Saving planet %s\n", name );
+	sprintf( text, "Saving planet %s\n", GetName() );
 	Log( text );
 	stream->WriteAllocatedString( modelName );
 	stream->WriteFloat( radius );
@@ -413,7 +416,7 @@ bool Planet::UnSerialize( TGStream *stream ) {
 		return false;
 	}
 	char text[256];
-	sprintf( text, "Loading planet %s\n", name );
+	sprintf( text, "Loading planet %s\n", GetName() );
 	Log( text );
 	modelName = stream->ReadAllocatedString( -1 );
 	radius = stream->ReadFloat();
@@ -610,22 +613,22 @@ Sun::Sun
 ================
 */
 // FUNCTION: STBC 0x005a4680
-Sun::Sun( float radius_, float atmosphereRadius_, float unknown_, char *unknown7C_, char *unknown80_ ) : Planet( radius_, atmosphereRadius_, NULL ), unknown7C( NULL ), unknown80( NULL ) {
-	if ( unknown7C_ != NULL ) {
-		unknown7C = new char[strlen( unknown7C_ ) + 1];
-		strcpy( unknown7C, unknown7C_ );
+Sun::Sun( float radius_, float atmosphereRadius_, float damagePerSecond_, char *baseTexture_, char *flareTexture_ ) : Planet( radius_, atmosphereRadius_, NULL ), baseTexture( NULL ), flareTexture( NULL ) {
+	if ( baseTexture_ != NULL ) {
+		baseTexture = new char[strlen( baseTexture_ ) + 1];
+		strcpy( baseTexture, baseTexture_ );
 		// the second name is kept only with the first
-		if ( unknown80_ != NULL ) {
-			unknown80 = new char[strlen( unknown80_ ) + 1];
-			strcpy( unknown80, unknown80_ );
+		if ( flareTexture_ != NULL ) {
+			flareTexture = new char[strlen( flareTexture_ ) + 1];
+			strcpy( flareTexture, flareTexture_ );
 		}
 	}
-	Unknown5A4780();
+	CreateSunModel();
 }
 
 /*
 ================
-Sun::Unknown5A4780
+Sun::CreateSunModel
 
 Builds the sun's model from its two textures at its radius, the flares
 reaching out to the atmosphere (125 beyond the radius when there is
@@ -634,8 +637,8 @@ none), and makes it the object's.
 */
 // FUNCTION: STBC 0x005a4780
 // DRAFT: x87 order: retail loads radius before the branch and adds 125 or the atmosphere in each arm; this build loads the chosen addend and adds radius after
-void Sun::Unknown5A4780( void ) {
-	SetNiObject( SunEffect::Create( unknown7C, unknown80, radius + ( atmosphereRadius == 0.0f ? 125.0f : atmosphereRadius ), radius ) );
+void Sun::CreateSunModel( void ) {
+	SetNiObject( SunEffect::Create( baseTexture, flareTexture, radius + ( atmosphereRadius == 0.0f ? DEFAULT_ATMOSPHERE_RADIUS : atmosphereRadius ), radius ) );
 }
 
 /*
@@ -648,8 +651,8 @@ bool Sun::Serialize( TGStream *stream ) {
 	if ( !Planet::Serialize( stream ) ) {
 		return false;
 	}
-	stream->WriteAllocatedString( unknown7C );
-	stream->WriteAllocatedString( unknown80 );
+	stream->WriteAllocatedString( baseTexture );
+	stream->WriteAllocatedString( flareTexture );
 	return true;
 }
 
@@ -663,8 +666,8 @@ bool Sun::UnSerialize( TGStream *stream ) {
 	if ( !Planet::UnSerialize( stream ) ) {
 		return false;
 	}
-	unknown7C = stream->ReadAllocatedString( -1 );
-	unknown80 = stream->ReadAllocatedString( -1 );
-	Unknown5A4780();
+	baseTexture = stream->ReadAllocatedString( -1 );
+	flareTexture = stream->ReadAllocatedString( -1 );
+	CreateSunModel();
 	return true;
 }

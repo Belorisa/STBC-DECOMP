@@ -73,8 +73,6 @@ public:
 	static const float		MAX_DISTANCE;
 
 protected:
-	friend class NiOBBLeaf;
-
 	NiOBBRoot *				root;			// the tree's root; NULL until the tree is built
 };
 

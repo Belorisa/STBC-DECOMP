@@ -64,15 +64,15 @@ public:
 
 	// the DirectDraw object for a new frame buffer: on the display device
 	// when there is one, else on the default device (DamageTool.exe's name)
-	static DDDeviceObject *	InitDevice( int unknown, Ni3DDeviceDesc *device );
+	static DDDeviceObject *	InitDevice( int unknown, const Ni3DDeviceDesc *device );
 	// on the application's DirectDraw object
-	static DDDeviceObject *	InitDeviceFromDDraw( IDirectDraw7 *directDraw, Ni3DDeviceDesc *device );
+	static DDDeviceObject *	InitDeviceFromDDraw( IDirectDraw7 *directDraw, const Ni3DDeviceDesc &device );
 
 protected:
 	// a surface's size; false when its description fails (DamageTool.exe's name)
 	static bool				GetSurfaceDims( IDirectDrawSurface7 *surface, unsigned int *width_, unsigned int *height_ );
 	// a surface's description (DamageTool.exe's name)
-	static bool				GetSurfaceDesc( IDirectDrawSurface7 *surface, DDSURFACEDESC2 *desc );
+	static bool				GetSurfaceDesc( IDirectDrawSurface7 *surface, DDSURFACEDESC2 &desc );
 
 
 	// the surfaces and the pixel format of the two creation functions, and
@@ -89,7 +89,7 @@ protected:
 	// device: the renderer's device, when it adds a frame buffer; unused
 	bool					CreateBackBuffer( bool videoMemory, bool texture, IDirect3DDevice7 *device );
 public:
-	bool					CreateZBuffer( bool videoMemory, const DDPIXELFORMAT *format );
+	bool					CreateZBuffer( bool videoMemory, DDPIXELFORMAT *format );
 	// detaches the z-buffer from the back surface and releases it (DamageTool.exe's name)
 	bool					ReleaseZBuffer();
 protected:

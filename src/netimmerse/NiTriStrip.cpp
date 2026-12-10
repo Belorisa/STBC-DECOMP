@@ -74,7 +74,7 @@ NiTriStrip::NiTriStrip( NiTriStripData *data ) : NiTriBasedGeom( data ) {
 NiTriStrip::NiTriStrip
 ================
 */
-// FUNCTION: STBC 0x80DC40 ??0NiTriStrip@@QAE@XZ
+// FUNCTION: STBC 0x80DC40 ??0NiTriStrip@@IAE@XZ
 NiTriStrip::NiTriStrip() {
 }
 

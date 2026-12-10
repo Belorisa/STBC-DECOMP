@@ -299,8 +299,8 @@ void TGButton::UpdateIcon( bool layout ) {
 	}
 
 	int iconNum = firstIconNum + 2;		// disabled
-	if ( flags & TGUIO_ENABLED ) {
-		if ( flags & TGUIO_SELECTED ) {
+	if ( GetFlags() & TGUIO_ENABLED ) {
+		if ( GetFlags() & TGUIO_SELECTED ) {
 			iconNum = firstIconNum;
 		} else {
 			iconNum = firstIconNum + 1;

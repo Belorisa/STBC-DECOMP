@@ -77,11 +77,12 @@ NiTArray::NiTArray
 // FUNCTION: STBC 0x807350 ??0?$NiTArray@H@@QAE@II@Z @netimmerse/NiSpotLight
 // FUNCTION: STBC 0x831ED0 ??0?$NiTArray@PAVNiAVObject@@@@QAE@II@Z @netimmerse/NiBezierMesh
 template <class T> inline NiTArray<T>::NiTArray( unsigned int maxSize_, unsigned int growBy_ ) {
+	// the size is asserted first, as the debug copy does (AnimOnly.exe 0x5143F0)
+	assert( maxSize_ > 0 );
 	maxSize = maxSize_;
 	growBy = growBy_;
 	size = 0;
 	eSize = 0;
-	assert( maxSize_ > 0 );
 	base = new T[maxSize];
 	assert( base );
 }
@@ -119,7 +120,7 @@ NiTArray::~NiTArray
 // FUNCTION: STBC 0x41BA90 ??_G?$NiTArray@PAUAsteroidTileEntry@@@@UAEPAXI@Z @game/AsteroidField
 // FUNCTION: STBC 0x41BAC0 ??_G?$NiTArray@PAUAsteroidTileSlot@@@@UAEPAXI@Z @game/AsteroidField
 // FUNCTION: STBC 0x4B34B0 ??_G?$NiTArray@PAVVertPool@@@@UAEPAXI@Z @game/DamageMesh
-// FUNCTION: STBC 0x4B34E0 ??_G?$NiTArray@PAG@@UAEPAXI@Z @game/DamageMesh
+// FUNCTION: STBC 0x4B34E0 ??_G?$NiTArray@PAVTriPool@@@@UAEPAXI@Z @game/DamageMesh
 // FUNCTION: STBC 0x7EAE50 ??1?$NiTArray@V?$NiPointer@VNiScreenPolygon@@@@@@UAE@XZ
 // FUNCTION: STBC 0x7EAF10 ??1?$NiTArray@PAVNiPlane@@@@UAE@XZ
 // FUNCTION: STBC 0x818D60 ??1?$NiTArray@PAVNiObject@@@@UAE@XZ @netimmerse/NiStream
@@ -192,10 +193,11 @@ NiTArray::SetSize
 
 Reallocates the block for maxSize_ elements; elements past the new end are
 dropped. The new maximum is stored before the old block is saved, the other
-way round from Gamebryo 1.1.2's text: the store and the saved-block copy tie
-in the scheduler, and only this order gives retail's store before the push
-(OTREventHandlerModule::Initialize, TGUIModule::RegisterClasses,
-TGIconGroup::TGIconGroup). Not declared inline: the /Ob1 game units call
+way round from Gamebryo 1.1.2's text: the SDK's debug NetImmerse 3.1 has this
+order (AnimOnly.exe 0x40A250 stores m_uiMaxSize, then copies m_pBase into the
+saved pointer), and it gives retail's store before the push where the two
+tie in the scheduler (OTREventHandlerModule::Initialize,
+TGUIModule::RegisterClasses, TGIconGroup::TGIconGroup). Not declared inline: the /Ob1 game units call
 their instances out of line (NiTArray<AIManagerEntry *>'s at 0x473750),
 while the /Ob2 NetImmerse units still expand it (NiBSPNode::CreateClone,
 0x7F8380).
@@ -203,7 +205,7 @@ while the /Ob2 NetImmerse units still expand it (NiBSPNode::CreateClone,
 */
 // FUNCTION: STBC 0x8034A0 ?SetSize@?$NiTArray@PAVNiImage@@@@QAEXI@Z @netimmerse/NiMultiTextureProperty
 // FUNCTION: STBC 0x4BB9F0 ?SetSize@?$NiTArray@PAVVertPool@@@@QAEXI@Z @game/VisibleDamageBuilder
-// FUNCTION: STBC 0x4BBAE0 ?SetSize@?$NiTArray@PAG@@QAEXI@Z @game/VisibleDamageBuilder
+// FUNCTION: STBC 0x4BBAE0 ?SetSize@?$NiTArray@PAVTriPool@@@@QAEXI@Z @game/VisibleDamageBuilder
 // FUNCTION: STBC 0x41BB70 ?SetSize@?$NiTArray@PAUAsteroidTileEntry@@@@QAEXI@Z @game/AsteroidField
 // FUNCTION: STBC 0x41BC60 ?SetSize@?$NiTArray@PAUAsteroidTileSlot@@@@QAEXI@Z @game/AsteroidField
 // FUNCTION: STBC 0x473750 ?SetSize@?$NiTArray@PAUAIManagerEntry@@@@QAEXI@Z @game/AIManager
@@ -288,7 +290,7 @@ which for a smart pointer element is a compare with a null NiPointer.
 // FUNCTION: STBC 0x46CA00 ?SetAt@?$NiTArray@PAUTriCollection@@@@QAEXIPAUTriCollection@@@Z @game/OBBRoot
 // FUNCTION: STBC 0x7A5A60 ?SetAt@?$NiTArray@PAVNiKeyframeController@@@@QAEXIPAVNiKeyframeController@@@Z @netimmerse/NiKeyframeManager
 // FUNCTION: STBC 0x4BBA70 ?SetAt@?$NiTArray@PAVVertPool@@@@QAEXIPAVVertPool@@@Z @game/VisibleDamageBuilder
-// FUNCTION: STBC 0x4BBB60 ?SetAt@?$NiTArray@PAG@@QAEXIPAG@Z @game/VisibleDamageBuilder
+// FUNCTION: STBC 0x4BBB60 ?SetAt@?$NiTArray@PAVTriPool@@@@QAEXIPAVTriPool@@@Z @game/VisibleDamageBuilder
 // FUNCTION: STBC 0x4B2480 ?SetAt@?$NiTArray@V?$NiPointer@VMetaVolume@@@@@@QAEXIV?$NiPointer@VMetaVolume@@@@@Z @game/MetaVolume
 // FUNCTION: STBC 0x453AE0 ?SetAt@?$NiTArray@PAVMap@NiMultiTextureProperty@@@@QAEXIPAVMap@NiMultiTextureProperty@@@Z @game/ModelHelpers
 // FUNCTION: STBC 0x66F310 ?SetAt@?$NiTArray@PAURandomAnimation@@@@QAEXIPAURandomAnimation@@@Z @game/CharacterClass
@@ -350,7 +352,7 @@ Stores an element, growing the block first when the index is past its end.
 // FUNCTION: STBC 0x4470C0 ?SetAtGrow@?$NiTArray@PAVTGEventHandlerTable@@@@QAEIIPAVTGEventHandlerTable@@@Z @game/UtopiaModule
 // FUNCTION: STBC 0x72D050 ?SetAtGrow@?$NiTArray@V?$NiPointer@VNiTextureProperty@@@@@@QAEIIV?$NiPointer@VNiTextureProperty@@@@@Z @game/TGIconGroup
 // FUNCTION: STBC 0x4C48B0 ?SetAtGrow@?$NiTArray@PAVVertPool@@@@QAEIIPAVVertPool@@@Z @game/DamagePolygonizer
-// FUNCTION: STBC 0x4C49A0 ?SetAtGrow@?$NiTArray@PAG@@QAEIIPAG@Z @game/DamagePolygonizer
+// FUNCTION: STBC 0x4C49A0 ?SetAtGrow@?$NiTArray@PAVTriPool@@@@QAEIIPAVTriPool@@@Z @game/DamagePolygonizer
 template <class T> inline unsigned int NiTArray<T>::SetAtGrow( unsigned int index, T element ) {
 	if ( index >= maxSize ) {
 		SetSize( index + growBy );

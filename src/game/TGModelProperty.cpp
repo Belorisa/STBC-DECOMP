@@ -216,7 +216,7 @@ Releases a shadow instance of the property.
 */
 // FUNCTION: STBC 0x006ec6f0
 TGModelProperty::~TGModelProperty( void ) {
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	if ( self != Py_None ) {
 		Py_DECREF( self );
 	}

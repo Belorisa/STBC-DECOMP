@@ -235,6 +235,8 @@ bool OTREventHandler::UnSerialize( TGStream *stream ) {
 /*
 ================
 OTREventHandler::FixUpPointers
+
+After a load: false while the condition is not loaded yet.
 ================
 */
 // FUNCTION: STBC 0x0048b7c0
@@ -245,6 +247,8 @@ bool OTREventHandler::FixUpPointers( void ) {
 /*
 ================
 OTREventHandler::PostFixUp
+
+After a load: the condition's saved ID becomes the condition.
 ================
 */
 // FUNCTION: STBC 0x0048b7e0
@@ -292,11 +296,11 @@ TGObject *OTREventHandlerModule::CreateOptimizedTorpsReady( long id ) {
 
 /*
 ================
-OptimizedTorpsReady::VirtualSlot08
+OptimizedTorpsReady::GetPythonInstance
 ================
 */
 // FUNCTION: STBC 0x0048bab0
-PyObject *OptimizedTorpsReady::VirtualSlot08( void ) {
+PyObject *OptimizedTorpsReady::GetPythonInstance( void ) {
 	return PyEmbed::NewShadowInstance( this, "TGCondition" );
 }
 
@@ -313,11 +317,13 @@ TGObject *OTREventHandlerModule::CreateOTREventHandler( long id ) {
 /*
 ================
 OTREventHandler::SystemDisabled
+
+The four handlers pass the event on to the condition.
 ================
 */
 // FUNCTION: STBC 0x0048bbd0
 void OTREventHandler::SystemDisabled( TGEvent *event ) {
-	condition->SystemDisabled( event );
+	condition->ShipSystemDisabled( event );
 }
 
 /*
@@ -327,7 +333,7 @@ OTREventHandler::SystemEnabled
 */
 // FUNCTION: STBC 0x0048bbe0
 void OTREventHandler::SystemEnabled( TGEvent *event ) {
-	condition->SystemEnabled( event );
+	condition->ShipSystemEnabled( event );
 }
 
 /*
@@ -353,6 +359,8 @@ void OTREventHandler::TorpFired( TGEvent *event ) {
 /*
 ================
 OTREventHandlerModule::Terminate
+
+Nothing to do at the shutdown.
 ================
 */
 // FUNCTION: STBC 0x0048bc50
@@ -362,17 +370,20 @@ void OTREventHandlerModule::Terminate( void ) {
 /*
 ================
 OptimizedTorpsReady::OptimizedTorpsReady
+
+True while a torpedo tube of the named ship that faces the direction is
+ready; the event handler watches the tubes.
 ================
 */
 // FUNCTION: STBC 0x0048bc90 ??0OptimizedTorpsReady@@QAE@PADABVNiPoint3@@@Z
 OptimizedTorpsReady::OptimizedTorpsReady( char *shipName, const NiPoint3 &direction ) {
 	eventHandler = new OTREventHandler( this );
-	tubeIDs = NULL;
-	numTubes = 0;
+	cachedTubes = NULL;
+	numCachedTubes = 0;
 	ShipClass *ship = ShipClass::GetObject( NULL, shipName );
 	if ( ship != NULL ) {
-		WatchTubes( ship, direction );
-		UpdateStatus();
+		SetupEventHandlers( ship, direction );
+		SetStateFromTorpCount();
 	}
 }
 
@@ -385,7 +396,7 @@ OptimizedTorpsReady::~OptimizedTorpsReady
 // FUNCTION: STBC 0x0048bac0 ??_GOptimizedTorpsReady@@UAEPAXI@Z
 OptimizedTorpsReady::~OptimizedTorpsReady( void ) {
 	delete eventHandler;
-	delete [] tubeIDs;
+	delete [] cachedTubes;
 }
 
 /*
@@ -415,11 +426,15 @@ TGObject *OptimizedTorpsReady::Create( PyObject *args ) {
 
 /*
 ================
-OptimizedTorpsReady::WatchTubes
+OptimizedTorpsReady::SetupEventHandlers
+
+The script's SetupEventHandlers for a ship that exists: the system handlers,
+then the facing tubes' handlers (its AddHandlersToTube), counted and then
+cached (its GetTorpedoTubes, by the tubes' IDs).
 ================
 */
 // FUNCTION: STBC 0x0048bec0
-void OptimizedTorpsReady::WatchTubes( ShipClass *ship, const NiPoint3 &direction ) {
+void OptimizedTorpsReady::SetupEventHandlers( ShipClass *ship, const NiPoint3 &direction ) {
 	TorpedoSystem *torpedoes = ship->GetTorpedoSystem();
 	if ( torpedoes == NULL ) {
 		return;
@@ -427,42 +442,42 @@ void OptimizedTorpsReady::WatchTubes( ShipClass *ship, const NiPoint3 &direction
 	g_kEventManager.AddBroadcastMethodHandler( ET_SUBSYSTEM_DISABLED, eventHandler, "OTREventHandler::SystemDisabled", ship );
 	g_kEventManager.AddBroadcastMethodHandler( ET_SUBSYSTEM_OPERATIONAL, eventHandler, "OTREventHandler::SystemEnabled", ship );
 
-	numTubes = 0;
+	numCachedTubes = 0;
 	int i;
 	for ( i = 0; i < torpedoes->GetNumChildSubsystems(); i++ ) {
 		TorpedoTube *tube = (TorpedoTube *)torpedoes->GetChildSubsystem( i );
 		if ( tube->GetDirection().Dot( direction ) > FACING_COSINE ) {
 			g_kEventManager.AddBroadcastMethodHandler( ET_TORPEDO_RELOAD, eventHandler, "OTREventHandler::TorpReloaded", tube );
 			g_kEventManager.AddBroadcastMethodHandler( ET_TORPEDO_FIRED, eventHandler, "OTREventHandler::TorpFired", tube );
-			numTubes++;
+			numCachedTubes++;
 		}
 	}
-	if ( numTubes == 0 ) {
+	if ( numCachedTubes == 0 ) {
 		return;
 	}
-	tubeIDs = new long[numTubes];
+	cachedTubes = new long[numCachedTubes];
 	int next = 0;
 	for ( i = 0; i < torpedoes->GetNumChildSubsystems(); i++ ) {
 		TorpedoTube *tube = (TorpedoTube *)torpedoes->GetChildSubsystem( i );
 		if ( tube->GetDirection().Dot( direction ) > FACING_COSINE ) {
-			tubeIDs[next++] = tube->GetObjID();
+			cachedTubes[next++] = tube->GetObjID();
 		}
 	}
 }
 
 /*
 ================
-OptimizedTorpsReady::UpdateStatus
+OptimizedTorpsReady::SetStateFromTorpCount
 
 True when a watched tube has a torpedo ready; a disabled torpedo system
-makes it false.
+makes it false (the script's SetStateFromTorpCount).
 ================
 */
 // FUNCTION: STBC 0x0048c050
-void OptimizedTorpsReady::UpdateStatus( void ) {
+void OptimizedTorpsReady::SetStateFromTorpCount( void ) {
 	bool ready = false;
-	for ( int i = 0; i < numTubes; i++ ) {
-		TorpedoTube *tube = (TorpedoTube *)TGObject::GetTGObjectPtr( tubeIDs[i] );
+	for ( int i = 0; i < numCachedTubes; i++ ) {
+		TorpedoTube *tube = (TorpedoTube *)TGObject::GetTGObjectPtr( cachedTubes[i] );
 		if ( tube != NULL ) {
 			if ( tube->GetParentSubsystem()->IsDisabled() ) {
 				break;
@@ -479,6 +494,8 @@ void OptimizedTorpsReady::UpdateStatus( void ) {
 /*
 ================
 OptimizedTorpsReady::Serialize
+
+Saves the event handler and the cached tubes by ID.
 ================
 */
 // FUNCTION: STBC 0x0048c0d0
@@ -487,9 +504,9 @@ bool OptimizedTorpsReady::Serialize( TGStream *stream ) {
 		return false;
 	}
 	eventHandler->Serialize( stream );
-	stream->WriteInt( numTubes );
-	for ( int i = 0; i < numTubes; i++ ) {
-		stream->WriteID( tubeIDs[i] );
+	stream->WriteInt( numCachedTubes );
+	for ( int i = 0; i < numCachedTubes; i++ ) {
+		stream->WriteID( cachedTubes[i] );
 	}
 	return true;
 }
@@ -497,6 +514,8 @@ bool OptimizedTorpsReady::Serialize( TGStream *stream ) {
 /*
 ================
 OptimizedTorpsReady::UnSerialize
+
+Loads what Serialize saved.
 ================
 */
 // FUNCTION: STBC 0x0048c130
@@ -508,51 +527,57 @@ bool OptimizedTorpsReady::UnSerialize( TGStream *stream ) {
 	if ( eventHandler == NULL ) {
 		return false;
 	}
-	numTubes = stream->ReadInt();
-	if ( numTubes < 0 ) {
+	numCachedTubes = stream->ReadInt();
+	if ( numCachedTubes < 0 ) {
 		return false;
 	}
-	tubeIDs = new long[numTubes];
-	for ( int i = 0; i < numTubes; i++ ) {
-		tubeIDs[i] = stream->ReadID();
+	cachedTubes = new long[numCachedTubes];
+	for ( int i = 0; i < numCachedTubes; i++ ) {
+		cachedTubes[i] = stream->ReadID();
 	}
 	return true;
 }
 
 /*
 ================
-OptimizedTorpsReady::SystemDisabled
+OptimizedTorpsReady::ShipSystemDisabled
 
-The torpedo system going down makes the condition false; a tube going
-down calls for a new look.
+The torpedo system going down makes the condition false (the script's
+ShipSystemDisabled and TorpSystemDisabled); a tube going down calls for a new
+look (its TorpTubeDisabled).
 ================
 */
 // FUNCTION: STBC 0x0048c1c0
-void OptimizedTorpsReady::SystemDisabled( TGEvent *event ) {
+void OptimizedTorpsReady::ShipSystemDisabled( TGEvent *event ) {
 	ShipClass *ship = (ShipClass *)event->GetDestination();
 	if ( ship->GetTorpedoSystem() != NULL && ship->GetTorpedoSystem() == event->GetSource() ) {
 		SetStatus( false );
 	} else if ( TorpedoTube::Cast( event->GetSource() ) != NULL ) {
-		UpdateStatus();
+		SetStateFromTorpCount();
 	}
 }
 
 /*
 ================
-OptimizedTorpsReady::SystemEnabled
+OptimizedTorpsReady::ShipSystemEnabled
+
+The torpedo system or a tube coming back calls for a new look (the script's
+ShipSystemEnabled, TorpSystemEnabled and TorpTubeEnabled).
 ================
 */
 // FUNCTION: STBC 0x0048c210
-void OptimizedTorpsReady::SystemEnabled( TGEvent *event ) {
+void OptimizedTorpsReady::ShipSystemEnabled( TGEvent *event ) {
 	TorpedoSystem *torpedoes = ( (ShipClass *)event->GetDestination() )->GetTorpedoSystem();
 	if ( ( torpedoes != NULL && torpedoes == event->GetSource() ) || TorpedoTube::Cast( event->GetSource() ) != NULL ) {
-		UpdateStatus();
+		SetStateFromTorpCount();
 	}
 }
 
 /*
 ================
 OptimizedTorpsReady::TorpReloaded
+
+A tube reloaded: true when it and its system are working.
 ================
 */
 // FUNCTION: STBC 0x0048c250
@@ -566,11 +591,13 @@ void OptimizedTorpsReady::TorpReloaded( TGEvent *event ) {
 /*
 ================
 OptimizedTorpsReady::TorpFired
+
+A tube fired its last ready torpedo: the state is counted again.
 ================
 */
 // FUNCTION: STBC 0x0048c290
 void OptimizedTorpsReady::TorpFired( TGEvent *event ) {
 	if ( ( (TorpedoTube *)event->GetDestination() )->GetNumReady() == 0 ) {
-		UpdateStatus();
+		SetStateFromTorpCount();
 	}
 }

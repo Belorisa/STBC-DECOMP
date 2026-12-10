@@ -56,13 +56,13 @@ public:
 
 	virtual					~NiVertWeightsExtraData();
 
-							NiVertWeightsExtraData( unsigned short vertexCount_, float *weights_ );
+							NiVertWeightsExtraData( unsigned short vertexCount_, const float *weights_ );
 							NiVertWeightsExtraData() { weights = 0; vertexCount = 0; }
 
 	unsigned short			GetVertexCount() const { return vertexCount; }
 	float *					GetWeights() const { return weights; }
 	// copies the weights; no weights or no count clears them
-	void					SetWeights( unsigned short vertexCount_, float *weights_ );
+	void					SetWeights( unsigned short vertexCount_, const float *weights_ );
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );

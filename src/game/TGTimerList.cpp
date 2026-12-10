@@ -204,14 +204,14 @@ that are saved; a timer is saved when its event is.
 // FUNCTION: STBC 0x006dee80
 bool TGTimerList::Serialize( TGStream *stream ) {
 	TGTimer *first = head;
-	while ( first != NULL && first->event->IsNotSaved() ) {
+	while ( first != NULL && first->GetEvent()->IsNotSaved() ) {
 		first = first->nextTimer;
 	}
 	int saved = 0;
 	TGTimer *timer = first;
 	TGTimer *last = first;
 	for ( ; timer != NULL; timer = timer->nextTimer ) {
-		if ( !timer->event->IsNotSaved() ) {
+		if ( !timer->GetEvent()->IsNotSaved() ) {
 			saved++;
 			last = timer;
 		}
@@ -269,13 +269,13 @@ void TGTimerList::PostFixUp( void ) {
 
 /*
 ================
-TGTimerList::Unknown6DEFC0
+TGTimerList::ForgetAll
 
 Forgets the timers without deleting them.
 ================
 */
 // FUNCTION: STBC 0x006defc0
-void TGTimerList::Unknown6DEFC0( void ) {
+void TGTimerList::ForgetAll( void ) {
 	head = NULL;
 	tail = NULL;
 	count = 0;
@@ -314,25 +314,25 @@ bool TGTimerList::AddTimer( TGTimer *timer ) {
 	}
 	if ( current == NULL ) {
 		if ( previous != NULL ) {
-			tail->nextTimer = timer;
+			tail->SetNextTimer( timer );
 			tail = timer;
-			timer->nextTimer = NULL;
+			timer->SetNextTimer( NULL );
 			count++;
 			return true;
 		}
 		head = timer;
 		tail = timer;
-		timer->nextTimer = NULL;
+		timer->SetNextTimer( NULL );
 		count++;
 		return true;
 	}
 	if ( previous != NULL ) {
-		timer->nextTimer = previous->nextTimer;
-		previous->nextTimer = timer;
+		timer->SetNextTimer( previous->nextTimer );
+		previous->SetNextTimer( timer );
 		count++;
 		return true;
 	}
-	timer->nextTimer = head;
+	timer->SetNextTimer( head );
 	head = timer;
 	count++;
 	return true;
@@ -379,18 +379,16 @@ Unlinks the timer of the ID; false when the list has none.
 ================
 */
 // FUNCTION: STBC 0x006df0e0 ?RemoveTimer@TGTimerList@@QAE_NJ@Z
-// PARKED: the walk's last ID test: retail compares the ID in memory, this build loads it first
 bool TGTimerList::RemoveTimer( long id ) {
-	TGTimer *first = head;
-	if ( first != NULL ) {
-		TGTimer *current = first;
+	if ( head != NULL ) {
 		TGTimer *previous = NULL;
+		TGTimer *current = head;
 		while ( current->GetObjID() != id && current->nextTimer != NULL ) {
 			previous = current;
 			current = current->nextTimer;
 		}
 		if ( current->GetObjID() == id ) {
-			if ( first == current ) {
+			if ( head == current ) {
 				head = current->nextTimer;
 			}
 			if ( tail == current ) {

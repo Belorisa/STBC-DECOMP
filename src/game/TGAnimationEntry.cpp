@@ -236,7 +236,7 @@ void TGAnimationEntry::AddNode( NiAVObject *object ) {
 			NiVisKey **keys = new NiVisKey *[numVisKeys];
 			for ( i = 0; i < numVisKeys; i++ ) {
 				keys[i] = new NiVisKey;
-				keys[i]->time = visKeys[i]->time;
+				keys[i]->time = visKeys[i]->GetTime();
 				keys[i]->visible = visKeys[i]->visible;
 			}
 			copy->ReplaceAnim( keys, numVisKeys );
@@ -262,13 +262,13 @@ TGAnimationEntry::UseAnimation
 
 Gives each track of the blender this animation's keys for its node, started
 at start - end, and stops the track in the blender's other animations
-unless unknown is set. A track whose node this animation does not move is
-stopped and cleared when unknown is set. Always 1.
+unless exclusive is set. A track whose node this animation does not move is
+stopped and cleared when exclusive is set. Always 1.
 ================
 */
 // FUNCTION: STBC 0x006cb200 ?UseAnimation@TGAnimationEntry@@QAEHPAVTGAnimBlender@@_NMM@Z
 // PARKED: register allocation: retail keeps the count in a frame slot and the visibility controller in EBX (pushes EBP after the count test); this build keeps the count in EBP
-int TGAnimationEntry::UseAnimation( TGAnimBlender *blender, bool unknown, float start, float end ) {
+int TGAnimationEntry::UseAnimation( TGAnimBlender *blender, bool exclusive, float start, float end ) {
 	int count = blender->GetTrackCount();
 	TGAnimTrack **tracks = blender->GetTracks();
 	for ( int i = 0; i < count; i++ ) {
@@ -303,13 +303,13 @@ int TGAnimationEntry::UseAnimation( TGAnimBlender *blender, bool unknown, float 
 				tracks[i]->time = time;
 				tracks[i]->SetNextAnimation( NULL );
 				tracks[i]->duration = GetLength();
-				if ( !unknown ) {
+				if ( !exclusive ) {
 					blender->StopTrackInOthers( i );
 				}
 				continue;
 			}
 		}
-		if ( unknown ) {
+		if ( exclusive ) {
 			if ( keyframes != NULL ) {
 				keyframes->ClearData();
 			}
@@ -330,17 +330,17 @@ int TGAnimationEntry::UseAnimation( TGAnimBlender *blender, bool unknown, float 
 TGAnimationEntry::BlendAnimation
 
 Blends each track of the blender into this animation over the duration:
-when blend is set, the track's frames move from the node's pose in the
+when useDefault is set, the track's frames move from the node's pose in the
 animation file toward the keys (BlendRotKeys and its siblings), else from
 the node's current pose. A track whose node the animation does not move is
-stopped and cleared when unknownFlag is set. Each track then runs from
-start, looping as asked, and goes on to nextAnimation; unless unknownFlag
+stopped and cleared when exclusive is set. Each track then runs from
+start, looping as asked, and goes on to nextAnimation; unless exclusive
 is set, the blender's other animations stop the track. Always 1.
 ================
 */
 // FUNCTION: STBC 0x006cb450 ?BlendAnimation@TGAnimationEntry@@QAEHPAVTGAnimBlender@@MM_N11PAD@Z
-// DRAFT: inline budget: retail calls the node array's Find (0x6CC730) and the no-keys ClearData's DecRefCount out of line where this build expands them, and keeps the blend branch's scale call apart; the rest follows from there
-int TGAnimationEntry::BlendAnimation( TGAnimBlender *blender, float start, float duration, bool looping, bool unknownFlag, bool blend, char *nextAnimation ) {
+// DRAFT: inline budget: retail calls the no-keys ClearData's DecRefCount out of line where this build expands it; retail keeps this in ebx, duration in esi and zero in ebp, so its two BlendScaleKeys tails differ where ours merge
+int TGAnimationEntry::BlendAnimation( TGAnimBlender *blender, float start, float duration, bool looping, bool exclusive, bool useDefault, char *nextAnimation ) {
 	int count = blender->GetTrackCount();
 	TGAnimTrack **tracks = blender->GetTracks();
 	for ( int i = 0; i < count; i++ ) {
@@ -353,7 +353,7 @@ int TGAnimationEntry::BlendAnimation( TGAnimBlender *blender, float start, float
 			keyframeData = node->keyframeData;
 			visData = node->visData;
 		}
-		if ( node != NULL && ( ( keyframeData != NULL && ( keyframeData->GetNumPosKeys() != 0 || keyframeData->GetNumRotKeys() != 0 || blend ) )
+		if ( node != NULL && ( ( keyframeData != NULL && ( keyframeData->GetNumPosKeys() != 0 || keyframeData->GetNumRotKeys() != 0 || useDefault ) )
 						   || ( visData != NULL && visData->GetNumVisKeys() != 0 ) ) ) {
 			if ( !tracks[i]->IsDone() ) {
 				if ( keyframes != NULL ) {
@@ -376,14 +376,14 @@ int TGAnimationEntry::BlendAnimation( TGAnimBlender *blender, float start, float
 				bool rotBlended;
 				bool posBlended;
 				bool scaleBlended;
-				if ( blend ) {
+				if ( useDefault ) {
 					NiMatrix3 rotate = node->rotate;
 					NiQuaternion rotation;
 					rotation.FromRotation( rotate );
 					rotBlended = BlendRotKeys( tracks[i], rotKeys, numRotKeys, rotKeyType, duration, &rotation );
-					NiPoint3 translate = node->translate;
+					NiPoint3 translate = node->GetTranslate();
 					posBlended = BlendPosKeys( tracks[i], posKeys, numPosKeys, posKeyType, duration, &translate );
-					float scale = node->scale;
+					float scale = node->GetScale();
 					scaleBlended = BlendScaleKeys( tracks[i], scaleKeys, numScaleKeys, scaleKeyType, duration, &scale );
 				} else {
 					rotBlended = BlendRotKeys( tracks[i], rotKeys, numRotKeys, rotKeyType, duration, NULL );
@@ -423,13 +423,13 @@ int TGAnimationEntry::BlendAnimation( TGAnimBlender *blender, float start, float
 			tracks[i]->SetDone( false );
 			tracks[i]->time = start;
 			tracks[i]->SetLooping( looping );
-			tracks[i]->SetUnknownFlag( unknownFlag );
+			tracks[i]->SetUnknownFlag( exclusive );
 			tracks[i]->SetNextAnimation( nextAnimation );
 			tracks[i]->duration = duration;
-			if ( !unknownFlag ) {
+			if ( !exclusive ) {
 				blender->StopTrackInOthers( i );
 			}
-		} else if ( unknownFlag ) {
+		} else if ( exclusive ) {
 			if ( keyframes != NULL ) {
 				keyframes->ClearData();
 				keyframes->Start( -NI_INFINITY );

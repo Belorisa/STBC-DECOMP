@@ -294,8 +294,12 @@ README_ROWS = {
 }
 
 
+STATUS_DOC = "docs/project-status.md"
+
+
 def readme_counts(checkout):
-    """Refresh the README's per-module table and the .text line from build/report.json."""
+    """Refresh the progress numbers from build/report.json: the per-module table, the .text, static-initialiser and
+    open-work lines of docs/project-status.md, and the headline of README.md."""
     report = json.loads((Path(checkout) / "build" / "report.json").read_text())
     ruled, exact = Counter(), Counter()
     for f in report["functions"]:
@@ -307,7 +311,7 @@ def readme_counts(checkout):
             exact[module] += 1
             if not any(r["tier"] == "match" for r in f.get("rules", [])):
                 ruled[module] += 1
-    path = Path(checkout) / "README.md"
+    path = Path(checkout) / STATUS_DOC
     t = path.read_text(encoding="utf-8")
     # the fourth column is derived, never typed: the exact functions a [match] rule still holds back
     for label, m in README_ROWS.items():
@@ -332,6 +336,13 @@ def readme_counts(checkout):
         t = re.sub(r"(`\.text` built from source: [^\n]*\n)", lambda m: m.group(1) + line + "\n", t, count=1)
     t = re.sub(r"Open work: [^\n]*", lambda _: open_work_line(report, checkout), t)
     path.write_text(t, encoding="utf-8", newline="\n")
+    # the README's one plain-language line: the share of .text under the rules, and the function count
+    readme = Path(checkout) / "README.md"
+    r = readme.read_text(encoding="utf-8")
+    headline = "**{:.1f}% of the game's code** ({:,} functions)".format(100 * rules_bytes / s["text_bytes"],
+                                                                     sum(ruled.values()))
+    r = re.sub(r"\*\*[\d.]+% of the game's code\*\* \([\d,]+ functions\)", lambda _: headline, r)
+    readme.write_text(r, encoding="utf-8", newline="\n")
 
 
 def open_work_line(report, checkout=None):
@@ -642,8 +653,8 @@ def merge(slot, message, accept=(), allow_tooling=False):
     say("  cards: %d score entries" % len(moves))
     readme_counts(MAIN)
     # always a commit, with what was listed above in its body: the merge's durable record
-    if not commit(MAIN, message.rstrip() + "\n\n" + body, "config/baseline.json", "README.md", cards.CARDS,
-                  always=True):
+    if not commit(MAIN, message.rstrip() + "\n\n" + body, "config/baseline.json", "README.md", STATUS_DOC,
+                  cards.CARDS, always=True):
         say("  baseline and README counts unchanged: the merge commit holds the record only")
     # what ApplyStbcAll.java reads: types, function names and signatures, globals
     # The type export reads only the headers (about half a minute): skip it when the merge changed none.

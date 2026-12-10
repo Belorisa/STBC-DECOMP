@@ -158,8 +158,8 @@ NiDynamicEffectState::Equal
 False for NULL.
 ================
 */
-// FUNCTION: STBC 0x821150 ?Equal@NiDynamicEffectState@@QBE_NPBV1@@Z
-bool NiDynamicEffectState::Equal( const NiDynamicEffectState *state ) const {
+// FUNCTION: STBC 0x821150 ?Equal@NiDynamicEffectState@@QBEEPBV1@@Z
+NiBool NiDynamicEffectState::Equal( const NiDynamicEffectState *state ) const {
 	if ( !state ) {
 		return false;
 	}

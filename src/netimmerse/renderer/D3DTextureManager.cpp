@@ -351,9 +351,9 @@ Shares the manager of a DirectDraw object, making it on first use, and
 takes a reference to it.
 ================
 */
-// FUNCTION: STBC 0x7D4950 ?Create@D3DLRUTextureManager@@SAPAV1@_N0PAUIDirectDraw7@@PAUIDirect3DDevice7@@PBU_D3DDeviceDesc7@@0@Z
+// FUNCTION: STBC 0x7D4950 ?Create@D3DLRUTextureManager@@SAPAV1@_N0PAUIDirectDraw7@@PAUIDirect3DDevice7@@AAU_D3DDeviceDesc7@@0@Z
 D3DLRUTextureManager *D3DLRUTextureManager::Create( bool multitexture, bool trueColor, IDirectDraw7 *directDraw,
-												  IDirect3DDevice7 *device, const D3DDEVICEDESC7 *deviceDesc, bool hardware ) {
+												  IDirect3DDevice7 *device, D3DDEVICEDESC7 &deviceDesc, bool hardware ) {
 	// LINEAGE: AnimOnly.exe 0x52EC0C (D3DTextureManager.cpp) stores the NULL; release drops it
 	D3DLRUTextureManager *manager = NULL;
 	if ( hardware ) {
@@ -484,9 +484,9 @@ finds its texture formats, and makes the bucket tables, a second set only
 for multitexturing on a device with separate texture memories.
 ================
 */
-// FUNCTION: STBC 0x7D5080 ?Create@D3DLRUTextureManager@@SAPAV1@_N0PAUIDirectDraw7@@PAUIDirect3DDevice7@@PBU_D3DDeviceDesc7@@@Z
+// FUNCTION: STBC 0x7D5080 ?Create@D3DLRUTextureManager@@SAPAV1@_N0PAUIDirectDraw7@@PAUIDirect3DDevice7@@AAU_D3DDeviceDesc7@@@Z
 D3DLRUTextureManager *D3DLRUTextureManager::Create( bool multitexture, bool trueColor, IDirectDraw7 *directDraw,
-														 IDirect3DDevice7 *device, const D3DDEVICEDESC7 *deviceDesc ) {
+														 IDirect3DDevice7 *device, D3DDEVICEDESC7 &deviceDesc ) {
 	NiD3DRender::Message( "(Creation): Attempting to create texture manager" );
 	D3DLRUTextureManager *manager = new D3DLRUTextureManager;
 
@@ -497,14 +497,14 @@ D3DLRUTextureManager *D3DLRUTextureManager::Create( bool multitexture, bool true
 	assert( manager->device );
 	manager->device->AddRef();
 	manager->loadedTextures = 0;
-	manager->maxTextureWidth = manager->deviceMaxTextureWidth = deviceDesc->dwMaxTextureWidth;
-	manager->maxTextureHeight = manager->deviceMaxTextureHeight = deviceDesc->dwMaxTextureHeight;
-	if ( deviceDesc->dwDevCaps & D3DDEVCAPS_TEXTUREVIDEOMEMORY ) {
+	manager->maxTextureWidth = manager->deviceMaxTextureWidth = deviceDesc.dwMaxTextureWidth;
+	manager->maxTextureHeight = manager->deviceMaxTextureHeight = deviceDesc.dwMaxTextureHeight;
+	if ( deviceDesc.dwDevCaps & D3DDEVCAPS_TEXTUREVIDEOMEMORY ) {
 		manager->flags |= TEXTURE_MANAGER_VIDEO_MEMORY;
 	} else {
 		manager->flags &= ~TEXTURE_MANAGER_VIDEO_MEMORY;
 	}
-	if ( deviceDesc->dpcTriCaps.dwTextureCaps & D3DPTEXTURECAPS_SQUAREONLY ) {
+	if ( deviceDesc.dpcTriCaps.dwTextureCaps & D3DPTEXTURECAPS_SQUAREONLY ) {
 		manager->flags |= TEXTURE_MANAGER_SQUARE;
 	} else {
 		manager->flags &= ~TEXTURE_MANAGER_SQUARE;
@@ -531,7 +531,7 @@ D3DLRUTextureManager *D3DLRUTextureManager::Create( bool multitexture, bool true
 	for ( i = 0; i < 16; i++ ) {
 		manager->groupCounts[0][i] = 0;
 	}
-	if ( ( deviceDesc->dwDevCaps & D3DDEVCAPS_SEPARATETEXTUREMEMORIES ) && multitexture ) {
+	if ( ( deviceDesc.dwDevCaps & D3DDEVCAPS_SEPARATETEXTUREMEMORIES ) && multitexture ) {
 		manager->staged = true;
 		manager->tables[1] = new _DPSetupTexture *[256];
 		manager->tableTails[1] = new _DPSetupTexture *[256];
@@ -1411,7 +1411,7 @@ block is never handed out (an original bug, kept).
 ================
 */
 // FUNCTION: STBC 0x7D7240
-D3DTextureManager::_DPSetupTexture *D3DLRUTextureManager::TextureAllocTexture( NiDDImage *image, unsigned int key, unsigned int table ) {
+D3DTextureManager::_DPSetupTexture *D3DLRUTextureManager::TextureAllocTexture( NiDDImage *image, unsigned int key, int table ) {
 	if ( !freeEntries ) {
 		freeEntries = (_DPSetupTexture *)calloc( ENTRY_BLOCK_SIZE, sizeof( _DPSetupTexture ) );
 		if ( !freeEntries ) {
@@ -1450,7 +1450,7 @@ index.
 ================
 */
 // FUNCTION: STBC 0x7D74E0
-unsigned int D3DLRUTextureManager::CreateTextureFormatIDFromSurfaceDesc( const DDSURFACEDESC2 &desc ) {
+unsigned int D3DLRUTextureManager::CreateTextureFormatIDFromSurfaceDesc( DDSURFACEDESC2 &desc ) {
 	unsigned int widthLog = 0;
 	unsigned int heightLog = 0;
 	unsigned int value = desc.dwWidth >> 1;

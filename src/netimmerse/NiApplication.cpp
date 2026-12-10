@@ -198,7 +198,7 @@ Parses a non-empty command line for the option queries.
 ================
 */
 // FUNCTION: STBC 0x7B74D0
-void NiApplication::SetCommandLine( const char *commandLine ) {
+void NiApplication::SetCommandLine( char *commandLine ) {
 	if ( commandLine && strlen( commandLine ) ) {
 		command = new NiCommand( commandLine );
 	}
@@ -273,7 +273,13 @@ is reported in a message box.
 // FUNCTION: STBC 0x7B77B0
 // PARKED: inline budget and tail merge: retail expands all four renderer = 0 releases and shares one tail among them; this build calls NiObject::DecRefCount (0x40CFE0) out of line in the last (the invalid-type branch), so the three before keep a tail each
 bool NiApplication::CreateRenderer() {
-	HWND window = fullscreen ? appWindow->GetWindow() : appWindow->GetRenderWindow();
+	// Gamebryo 1.1.2's NiApplication::CreateRenderer picks the window with an if/else
+	HWND window;
+	if ( fullscreen ) {
+		window = appWindow->GetWindow();
+	} else {
+		window = appWindow->GetRenderWindow();
+	}
 	char errorText[512];
 
 	NiImage::defMipmap = true;

@@ -9,7 +9,7 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 
 - **A loop retail leaves unrotated (test at the top, jump back, one call site) is `while ( true ) { if ( !cond )
   break; ... }`;** `for ( ;; )` with the same body doesn't give it (FindIniValue, SetLocalAddress,
-  RegisterUnicodeKey, UnloadOtherModules, ModelMerge_Merge's group search). A walk laid out `test; je exit; ... jmp
+  RegisterUnicodeKey, UnloadOtherModules, ModelMerge_Merge's group search, FloatRangeWatcher::CheckRanges's downward loop). A walk laid out `test; je exit; ... jmp
   top` is `if ( p ) { while ( true ) { ...; p = p->next; if ( p == NULL ) break; } }` (OBBForest's extra-data walks,
   BuilderAI::DeleteBlocks's root walk, TractorBeamGlow::OnPreDisplay and PhaserGlow::OnPreDisplay's pick walks). A
   fetch loop with a `jmp` into the call is `while ( true ) { x = Get(); if ( x == NULL ) break; ... }`, not
@@ -60,6 +60,13 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   loop and duplicates an inlined callee's null test, `for ( ;; )` is worse (D3DLRUTextureManager::ReplaceExistingTextureSurfaces).
 - **`pre-test jne exit; ...; bottom je top; pop ... ret` is a `while` loop;** a guard `if ( x < y ) return;` then
   `do {} while` gives `jne exit; jmp top` instead (TGPhonemeSequence::Update).
+- **A list walk that reads the next link after the body** is `for ( pos = list.GetHeadPos(); pos != 0; pos =
+  list.GetNextPos( pos ) ) { x = list.Get( pos ); ... }`, not `GetNext( pos )` at the top of a `while`
+  (ProximityAxis::AddExtent).
+- **A retry loop whose back edge jumps to the count test at the top,** instead of a copy of the test at the bottom, is
+  a flag in the condition: `bool found = false; while ( !found && tries < MAX ) { ...; found = Picked() == target; }`.
+  `do {} while`, `for ( ;; )` with a break and `while` with a break all rotate the test to the bottom
+  (DropAndWatchMode::Update *(open)*).
 
 ### Control flow: list and array walks
 
@@ -83,7 +90,7 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 - **Removing while walking a list:** with `GetNext`,
   `if ( pos == NULL ) { delete GetTail(); RemoveTail(); } else { delete RemovePos( GetPrevPos( pos ) ); }`
   (WeaponSystem::UpdateTargetList); with positions, `element = Get( pos ); next = GetNextPos( pos ); ... RemovePos(
-  pos ); pos = next;` (VisibleDamagePiece::MoveTo, FocusManager::AddObjectToTabOrder). Per-element ID-to-pointer fix-up is `list.AddHead( (T
+  pos ); pos = next;` (TriShapeInfo::MoveTo, FocusManager::AddObjectToTabOrder). Per-element ID-to-pointer fix-up is `list.AddHead( (T
   *)GetTGObjectPtr( (long)saved ) ); list.Remove( saved );` over a `GetNext` walk (AsteroidField::PostFixUp).
 - **A search with one shared NULL test after it** is `while ( p != NULL && p->key != value ) { p = p->next; }
   if ( p != NULL ) { ... }` (TGEventQueue::ClearSource).
@@ -94,7 +101,7 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 - **Dead writes into a GetAt out-parameter vanish:** `if ( map.GetAt( key, v ) ) return true;` per map
   (LODModelManager::Contains).
 - **`if ( !GetAt( k, v ) ) { v = new X; SetAt( k, v ); } return v;`** rather than an early return gives retail's
-  register choice (TGConfigMapping::Unknown71DA20); `NiTMap::GetAt` then `SetAt` gives retail's "return if the key
+  register choice (TGConfigMapping::FindOrAddSection); `NiTMap::GetAt` then `SetAt` gives retail's "return if the key
   exists, else make" shape (Backdrop::SetName).
 - **A shared tail store means the original assigned from the register it just wrote:**
   `head = node->next; tail = head;` (TGLinkedList::RemoveAt).
@@ -179,6 +186,25 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   spelling scored higher but merged two blocks retail keeps apart *(open: register)*.
 
 ### Control flow: returns, tails and merged code
+
+- **A failure tail retail cross-jumps to from several sites, with 0 kept in a register from entry, is `delete x;
+  return NULL;` written at each failing site,** not a `goto fail` to one label (GlowRenderer::Create *(open)*).
+- **A condition whose arms retail lays out with one arm jumping forward to the body and the else-store last is a bool
+  set inside nested ifs:** `bool credit = false; if ( a ) { if ( b && c ) credit = true; } else if ( d ) credit =
+  true; if ( credit ) ... else ...` (ShipClass::StartDying); a bool assigned the whole condition, a ternary or `||`
+  keep the other layout.
+- **A NULL arm retail threads straight to a shared create call is `if ( p ) x = ...; else x = 0;` followed by one
+  `if ( p == NULL || test ) { ...; Create(); }`** (TGParagraph::PlaceCursorPoly *(open)*).
+
+- **Two copies of one call in retail's arms can be one statement after the if/else:** VC6 copies a shared tail back
+  into the arms, and one arm then jumps into another's copy. Write the call once after the if/else
+  (TGSequence::Serialize's `WriteFloat( entry.delay )`). The converse, one block in retail written as a call in each
+  arm, is "Two identical call statements ending two branches" below.
+- **An `else` around the second arm of a function that returns in both** places the shared return tail where retail
+  has it (PyEmbed::GetModule: the import arm as the `else` of the reload test; found by `tools/permute.py`).
+- **EH state numbers give the source order of two arms even when the block layout says the other:** each `new` or
+  destructible object takes the next state in source order (TGOverlayController::AttachTargetImage *(open)*: retail's
+  image path is state 1, the file path state 2, so the image path comes first in the source).
 
 - **Two identical call statements ending two branches compile to one block:** VC6 merges the tails, so a fallback
   retail has once, reached from two tests, is the same call written in both `else` arms, not a flag tested after
@@ -403,9 +429,39 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 - **One exit, as the twin does:** a branch that sets the result flag and falls to the single `return hit;` fixes a
   register pick an early `return true;` breaks: a known-zero flag register stops doubling as the NULL constant
   (OBBNode::FindSphereIntersections, as FindRoughOBBIntersections).
+- **An early out that repeats the handler's tail raises the repeated value's register priority,** though the compiler
+  folds the two tails into one: `if ( a == NULL || b == NULL ) { event->GetDestination()->CallNextHandler( event );
+  return; }` before the body, where the event must outrank `this` (SortedRegionMenu::SetPlayerHandler;
+  OptionsWindow::QuitHandler *(open)*). A register gap c2trace reports can be a missing source tail.
+- **A jump straight into a shared tail call, without retesting the pointer the other path tests,** is the call
+  written in each arm: `if ( a && b ) { if ( target ) { ... } else { toggle->SetState( 1, true ); } } else if (
+  toggle != NULL ) { toggle->SetState( 1, true ); }`, not early returns before one guarded call. The register
+  difference such a function shows goes with the control flow (TacWeaponsCtrl::SetTractorBeam).
+- **A false branch that jumps past the increment straight to the loop test** means the counter is incremented inside
+  the `if`: it counts the items accepted, not the items walked, and the frame-slot order follows its reference
+  count (GraphicsMenu::GetResolutionMenu: read before as a frame-slot wall).
+- **Two arms that each push their own argument and then share one call** are two full calls in the source, `else if (
+  offset > 0 ) SetFocus( GetNthChild( offset - 1 ), true ); else SetFocus( GetNthChild( GetNumChildren() + offset ),
+  true );`, which the compiler cross-jumps; one call with a `?:` argument computes the argument first and gets other
+  registers (STSubPane::MoveSelection).
+- **One block reached from two tests, the first falling into it and the second jumping back to it,** is two arms with
+  the same body that the compiler merged, `if ( flags & REPLACE ) { delete old; n--; } else if ( match ) { delete old;
+  n--; } else { AddTail }`, not `if ( a || b )`, which lays the block last (KeyboardBinding::BindKey *(open)*).
+- **A loop exit that looks like "its own exit block" with a duplicated store** is the sibling's shape: the terminator
+  counted and the loop left, `if ( line[i] == terminator ) { i++; break; }`, the one `line[i] = '\0'` after the loop
+  ending the string, not a store and `return` inside the loop (TGBufferStream::ReadCLine, as TGStream::ReadCLine).
+- **A second copy of the destructor path after the main one** is an explicit `return;` at the end of the inner block;
+  an early `if ( x == NONE ) return;` puts that path first instead (TacticalControlWindow::UpdateMousePick).
 
 ### Control flow: conditions, choices and bool results
 
+- **Two bool locals tested exclusively, laid out `test a; je L; test b; je body; jmp skip; L: test b; je skip`,** are
+  `( a && !b ) || ( !a && b )`: `a ? !b : b` materialises a value (`sete`, `and eax, 0xff`, one `test`) and `a != b`
+  compares them (`cmp cl, al`) (DamageVoxelGrid::Difference). {asm: test; je; test; je; jmp}
+- **In a two-child recursion with an early-out, both one-sided cases are written alike:**
+  `if ( child != 0 ) return recursion; return constant;` for the front-only and the back-only case sends the constant
+  to the function's shared final return and jumps to the recursion both share
+  (NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside *(open)*: that block agrees).
 - **`if/else` versus `?:`:** the two tail-merge differently. Retail's shared tail after two calls is
   `if ( !x ) A(); else B();`; a single store chosen by a condition is `?:`. A call argument chosen by a test, where
   retail branches to two push sequences sharing one call ( `je; push reg; jmp; push imm; call`), is an if/else with a
@@ -448,12 +504,12 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   local shifted gives `shr` where the inline `unsigned short` expression gives `sar` (DamageBitArray,
   MetaVolumePolygonizer), and `(unsigned int)member >> 1` gives `shr` where the signed shift gives `sar`
   (BackdropSphere::GetGridSize). `cmp count, 1; jbe` into the call first is `if ( count > 1 ) Call(); else { ... }`, and `jbe`
-  against 0 is `count > 0` (OBBLeaf::VirtualSlot04). {asm: xor; cmp; sbb; neg}
+  against 0 is `count > 0` (OBBLeaf::AddTriangles). {asm: xor; cmp; sbb; neg}
 - **`i % 2 == 0` on a signed index** gives `and 0x80000001 ... dec/or/inc`; `& 1` gives a plain test (both occur).
   {asm: and 0x80000001}
 - **`else if ( level > 1 )` after `if ( level == 1 )` reuses the `cmp 1` flags** (`jle`); `level > 0` adds a test.
 - **A conditional divisor (`fild; jne; fadd 1.0; fdivr [m]`) is `if ( c ) m /= count + 1.0f; else m /= count;`;**
-  `?:` and a divisor local keep `fld; fdiv st(1)` (GetCombinedConditionPercentage). {asm: fild; jne; fadd; fdivr}
+  `?:` and a divisor local keep `fld; fdiv st(1)` (GetCombinedConditionPercentage). {asm: fild; cmp; jne; fadd; fdivr}
 - **Saved-ID lookups.** `id != 0 ? GetTGObjectPtr( id ) : NULL` gives retail's `je null` layout, where GetSavedObject's
   early return gives `jne` (RepairSubsystem::PostFixUp); `p = p ? Get( p ) : NULL` compiles to `xor eax,eax; mov`,
   where `GetSavedObject` gives the other shape (DamageIcon::PostFixUp). A `pos ? pos->field : 0` read that tests then
@@ -470,13 +526,22 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 
 ### Control flow: switches
 
+- **Cases that end in the same call share its tail when they load the same local:** one function-scope local
+  assigned in every case (`modifiers = event->wParam; return OnMousePress( x, y, BUTTON, modifiers );`), not a
+  per-block local or the expression in the argument, makes the argument loads identical, and VC6 merges the case
+  tails. The sign in retail is a case that ends in `push reg; jmp` into another case's argument pushes
+  (TGApplication::OnDefault). {asm: push top; jmp top}
+  The converse: cases that differ only in a constant and share one function-scope local cross-jump one instruction
+  deeper than retail (the value's load included) and pull a case out of line; a local declared in each case's own
+  block (`case X: { float value = ...; ... break; }`) keeps retail's in-line layout (PlacementEditor::HandleLightConfig).
+
 - **A switch over an HRESULT laid out "OK first, error inline" is a saved result:** `if ( r != A && r != B ) { fail }
   if ( r == A ) ... else ...`; VC6 tests switch cases in signed value order whatever the source order
   (DDFramebuffer::CreateZBuffer).
 
 - **Switches.** A `switch` with a separate `default` arm gives retail's jump table (TextureFormatInit); case bodies
   are laid out in source order, so read the jump table's targets to recover the case order, and a case laid out last
-  is last in the source (NetFile::ReceiveMessageHandler). A jump table with entries for values that reach the default
+  is last in the source (NetFile::ReceiveMessageHandler; CharacterAction::Play *(open)*). A jump table with entries for values that reach the default
   body means each case had its own arm with an identical body (STSubsystemMenu::ShowUnknownName). A two-case `switch`
   ( `case '-'`, `case '='`) gives retail's compare chain where if/else-if does not (PlacementEditorMode::KeyTyped). An
   early-return switch tested first against one value is `if ( x != V ) { switch ... }` (TGNetwork::Connect).
@@ -488,5 +553,34 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   other cases:** `case US_ACTIVE: currentRan = true; // fall through` `default: return status;` keeps retail's one
   `mov eax, ebx` exit with the flag store just above it, where `case US_ACTIVE: currentRan = true; return status;`
   folds the known value into `xor eax, eax` on a return of its own (RandomAI::Update, with its pick loop as
-  `while ( true ) { ...; if ( !PickNextAI() ) break; }` under the early none-left return: MATCH). {asm: mov byte
-  ptr; lea ecx; mov eax, ebx}
+  `while ( true ) { ...; if ( !PickNextAI() ) break; }` under the early none-left return: MATCH).
+  {asm: mov byte ptr top, 1; lea ecx; mov; call; mov eax, ebx}
+- **A 64-bit comparison's block layout follows the test's sense, not its truth table.** MetaSurfacePolygonizer's
+  `__int64` EdgeKey written `key0 <= key1`, `key1 < key0`, `key0 < key1` or `key1 > key0` computes the same values
+  with other compare operand orders or block orders; only `if ( key0 > key1 ) return ( key0 << 16 ) | key1; return
+  ( key1 << 16 ) | key0;` gives retail's `cmp; jl; jg; cmp; jbe` with the key0 block first (ProcessDamageTri,
+  ProcessDamageAndHoleTri *(open)*). When a 64-bit compare chain differs only in its order, try all six spellings.
+- **`or reg, K` with a load and a store of the variable is `|=`, not `=`.** A flags variable set in a loop reads
+  `result |= 2` where retail has `mov reg, [slot]; or reg, 2` (MetaSurfacePolygonizer::ProcessTri *(open)*): an
+  assignment there is a wrong statement behind a register verdict. {asm: mov; or 2}
+- **A counter stepped in memory twice per iteration is two `slot++` statements, each at its place.** Retail
+  incrementing `[esp + N]` twice, with the code between using the stepped value, is not `slot + 1` and a later
+  `slot += 2`; and an increment that retail does at the end of the body before the loop's own counter is a statement
+  of the body, not of the for-increment (MetaSurfacePolygonizer::ProcessDamageAndHoleTri, ProcessTri *(open)*).
+- **The arm retail falls through to is the arm written first.** In the damage polygonizer the corrections were
+  `!edges->GetAt( ... )` with the long arm first, `weight > 0` before the else chain, `!IsSet` first, the copy arm
+  under `normals != NULL` (SubdivideTri *(open)*): at a low score, compare each `if`'s fallthrough with ours before
+  anything else.
+- **A remainder in the loop's condition zeroes the counter first.** `for ( i = 0; i < n % 4; i++ )` puts `xor i`
+  ahead of the modulo, as retail has it; a `rest` local computed before the loop does the modulo first
+  (MetaVolumePolygonizer::ClipToGrid, ClipPoints, FloodGroup *(open)*).
+- **`cmp byte ptr [m], 1` is `== true`.** A `bool` tested plainly compiles to a test against zero; retail's compare
+  with 1 is the comparison written out, and it behaves differently for a byte that is neither 0 nor 1
+  (SetClass::Render's `clearBackBuffer == true` *(open)*: found by the behaviour checker, not by the score).
+  The same for a call's result: `HasString( key ) == true` gives `call; cmp al, 1; jne`
+  (TacWeaponsCtrl::CreateTorpedoesPane *(open)*). A scan of every open function finds no other site of either
+  shape that ours lacks. {asm: cmp byte ptr [A], 1} {asm: call; cmp al, 1}
+- **A register retail reuses for a second object is the variable reassigned.** In STSubsystemMenu::
+  TargetButtonClicked retail loads the randomly picked working child into the subsystem's own register and the later
+  calls act on it: `subsystem = working.GetAt( rand() % working.GetSize() );`, not a second local. The card had
+  read it as a register wall.

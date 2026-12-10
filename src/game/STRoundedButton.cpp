@@ -320,7 +320,7 @@ The depth STButton takes its colours by; the rounded button never asks.
 // FUNCTION: STBC 0x0052e250
 int STRoundedButton::GetUIHeight( void ) {
 	int height = 0;
-	TGPane *pane = parent;
+	TGPane *pane = GetParent();
 	while ( pane != NULL && pane->IsTypeOf( CT_ST_SUB_PANE ) ) {
 		pane = pane->GetParent();
 		height++;
@@ -382,7 +382,7 @@ void STRoundedButton::Resize( float width, float height, bool layout ) {
 	Py_DECREF( shadow );
 	Py_DECREF( color );
 
-	InsertChild( 0x7FFFFFFF, pane, 0.0f, 0.0f, false );
+	InsertChild( BIGGEST_POSITIVE_INT, pane, 0.0f, 0.0f, false );
 	TGButtonBase::Resize( width, height, false );
 	CenterText( false );
 	if ( layout ) {
@@ -443,13 +443,13 @@ Colours the button for its state.
 void STRoundedButton::SetColorBasedOnFlags( void ) {
 	NiColorA *color = &normalColor;
 	NiColorA nameColor = textColor;
-	if ( !( flags & TGUIO_ENABLED ) ) {
+	if ( !( GetFlags() & TGUIO_ENABLED ) ) {
 		color = &disabledColor;
 		nameColor = disabledTextColor;
-	} else if ( flags & TGUIO_SELECTED ) {
+	} else if ( GetFlags() & TGUIO_SELECTED ) {
 		color = &selectedColor;
 		nameColor = selectedTextColor;
-	} else if ( flags & TGUIO_HIGHLIGHTED ) {
+	} else if ( GetFlags() & TGUIO_HIGHLIGHTED ) {
 		color = &highlightedColor;
 		nameColor = highlightedTextColor;
 	}
@@ -467,7 +467,7 @@ STRoundedButton::SetSelected
 */
 // FUNCTION: STBC 0x0052e680
 void STRoundedButton::SetSelected( bool layout ) {
-	if ( !( flags & TGUIO_SELECTED ) ) {
+	if ( !( GetFlags() & TGUIO_SELECTED ) ) {
 		TGUIObject::SetSelected( layout );
 		SetColorBasedOnFlags();
 	}
@@ -480,7 +480,7 @@ STRoundedButton::SetNotSelected
 */
 // FUNCTION: STBC 0x0052e6a0
 void STRoundedButton::SetNotSelected( bool layout ) {
-	if ( flags & TGUIO_SELECTED ) {
+	if ( GetFlags() & TGUIO_SELECTED ) {
 		TGUIObject::SetNotSelected( layout );
 		SetColorBasedOnFlags();
 	}
@@ -493,7 +493,7 @@ STRoundedButton::SetHighlighted
 */
 // FUNCTION: STBC 0x0052e6c0
 void STRoundedButton::SetHighlighted( bool layout ) {
-	if ( !( flags & TGUIO_HIGHLIGHTED ) ) {
+	if ( !( GetFlags() & TGUIO_HIGHLIGHTED ) ) {
 		TGUIObject::SetHighlighted( layout );
 		SetColorBasedOnFlags();
 		g_kInterfaceModule.playClickSound = true;
@@ -507,7 +507,7 @@ STRoundedButton::SetNotHighlighted
 */
 // FUNCTION: STBC 0x0052e6f0
 void STRoundedButton::SetNotHighlighted( bool layout ) {
-	if ( flags & TGUIO_HIGHLIGHTED ) {
+	if ( GetFlags() & TGUIO_HIGHLIGHTED ) {
 		TGUIObject::SetNotHighlighted( layout );
 		SetColorBasedOnFlags();
 	}
@@ -520,7 +520,7 @@ STRoundedButton::SetEnabled
 */
 // FUNCTION: STBC 0x0052e710
 void STRoundedButton::SetEnabled( bool layout ) {
-	if ( !( flags & TGUIO_ENABLED ) ) {
+	if ( !( GetFlags() & TGUIO_ENABLED ) ) {
 		TGUIObject::SetEnabled( layout );
 		SetColorBasedOnFlags();
 	}
@@ -533,7 +533,7 @@ STRoundedButton::SetDisabled
 */
 // FUNCTION: STBC 0x0052e730
 void STRoundedButton::SetDisabled( bool layout ) {
-	if ( flags & TGUIO_ENABLED ) {
+	if ( GetFlags() & TGUIO_ENABLED ) {
 		TGButtonBase::SetDisabled( layout );
 		SetColorBasedOnFlags();
 	}
@@ -542,6 +542,9 @@ void STRoundedButton::SetDisabled( bool layout ) {
 /*
 ================
 STRoundedButton::GotTrueFocus
+
+Highlighted while it has the focus; the base's focus without a layout,
+then the button's own.
 ================
 */
 // FUNCTION: STBC 0x0052e750
@@ -556,6 +559,8 @@ void STRoundedButton::GotTrueFocus( bool layout ) {
 /*
 ================
 STRoundedButton::LostTrueFocus
+
+No longer highlighted.
 ================
 */
 // FUNCTION: STBC 0x0052e780
@@ -584,7 +589,7 @@ void STRoundedButton::SendActivationEvent( void ) {
 	TGBoolEvent *event = new TGBoolEvent;
 	event->SetBool( false );
 	event->SetEventType( ET_ST_BUTTON_CLICKED );
-	for ( TGPane *pane = parent; !event->GetBool() && pane != NULL && pane != TopWindow::GetTopWindow(); pane = pane->GetParent() ) {
+	for ( TGPane *pane = GetParent(); !event->GetBool() && pane != NULL && pane != TopWindow::GetTopWindow(); pane = pane->GetParent() ) {
 		event->SetDestination( pane );
 		pane->ProcessEvent( event );
 	}
@@ -594,6 +599,8 @@ void STRoundedButton::SendActivationEvent( void ) {
 /*
 ================
 STRoundedButton::Serialize
+
+Saves the base, then the eight colours, unknownD8 and the rounded side.
 ================
 */
 // FUNCTION: STBC 0x0052e850
@@ -641,6 +648,8 @@ bool STRoundedButton::Serialize( TGStream *stream ) {
 /*
 ================
 STRoundedButton::UnSerialize
+
+Loads what Serialize saved.
 ================
 */
 // FUNCTION: STBC 0x0052ea30

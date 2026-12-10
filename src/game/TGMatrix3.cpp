@@ -901,11 +901,12 @@ TGMatrix3::QLAlgorithm
 
 QL iteration with implicit shifting, from tridiagonal (diag, subDiag) to
 diagonal form, accumulating the rotations into the matrix. False when an
-eigenvalue fails to converge in 32 iterations.
+eigenvalue fails to converge in 32 iterations. The same tqli as
+NiMatrix3::QLAlgorithm (0x8147B0), with its NiSqrt and its
+cs *= ( sn = 1.0f / r ) form.
 ================
 */
 // FUNCTION: STBC 0x0045aaf0
-// PARKED: two FP schedules differ (cs *= sn loads sn instead of using it from memory; the rotation evaluates cs*tmp3 first); operand orders and local splits change nothing
 int TGMatrix3::QLAlgorithm( float *diag, float *subDiag ) {
 	for ( int i0 = 0; i0 < 3; i0++ ) {
 		const int maxIter = 32;
@@ -923,7 +924,7 @@ int TGMatrix3::QLAlgorithm( float *diag, float *subDiag ) {
 			}
 
 			float tmp0 = ( diag[i0 + 1] - diag[i0] ) / ( 2.0f * subDiag[i0] );
-			float tmp1 = sqrtf( tmp0 * tmp0 + 1.0f );
+			float tmp1 = NiSqrt( tmp0 * tmp0 + 1.0f );
 			if ( tmp0 < 0.0f ) {
 				tmp0 = diag[i1] - diag[i0] + subDiag[i0] / ( tmp0 - tmp1 );
 			} else {
@@ -937,16 +938,14 @@ int TGMatrix3::QLAlgorithm( float *diag, float *subDiag ) {
 				float tmp4 = cs * subDiag[i2];
 				if ( NiAbs( tmp3 ) >= NiAbs( tmp0 ) ) {
 					cs = tmp0 / tmp3;
-					tmp1 = sqrtf( cs * cs + 1.0f );
+					tmp1 = NiSqrt( cs * cs + 1.0f );
 					subDiag[i2 + 1] = tmp3 * tmp1;
-					sn = 1.0f / tmp1;
-					cs *= sn;
+					cs *= ( sn = 1.0f / tmp1 );
 				} else {
 					sn = tmp3 / tmp0;
-					tmp1 = sqrtf( sn * sn + 1.0f );
+					tmp1 = NiSqrt( sn * sn + 1.0f );
 					subDiag[i2 + 1] = tmp0 * tmp1;
-					cs = 1.0f / tmp1;
-					sn *= cs;
+					sn *= ( cs = 1.0f / tmp1 );
 				}
 				tmp0 = diag[i2 + 1] - tmp2;
 				tmp1 = ( diag[i2] - tmp0 ) * sn + 2.0f * tmp4 * cs;

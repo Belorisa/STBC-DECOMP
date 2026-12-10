@@ -44,6 +44,10 @@ Also renamed: `X::old` written in comments (X in the family), and the decorated 
 (`?old@X@@...`). String literals never change (they are evidence). Only src/ is written: config/, build/, orig/,
 upstream/ and cards/ never are; mentions in config/ (symbols.txt, vtables.txt, exceptions.md) are printed for the
 worker to settle by hand. The rename is refused when a family class or a base already declares the new name.
+It is refused as well when the new name would be captured: a member renamed to the name of a parameter or local of
+a function that uses it bare (`unknown10 = needUpdate` would become `needUpdate = needUpdate`), or a parameter renamed
+to a name its function already uses bare (a member it writes). The sites are listed; rename the parameter or local
+first (`name_`), or pass --force. The IL check can't be relied on for these: an inline nothing calls has no code.
 Unless --no-check or --dry-run, `c2il changed --rev HEAD` runs afterwards: every unit the edit reaches must read
 `identical`, `same code`, `same object` (its code IL differs, its object doesn't) or `reordered`; a renamed method changes a decorated name, which the build's relocations check. When a
 unit reads `different` or `error` (or the check is interrupted), the units are listed and every file the rename wrote
@@ -534,7 +538,9 @@ class Renamer:
                              % re.escape(name), re.M)
             found = None
             for m in pat.finditer(code, scope[1], pos):
-                found = type_name(m.group(1), m.group(2)) if m.group(1) not in KEYWORDS else None
+                if m.group(1) in KEYWORDS:
+                    continue   # `delete name;`, `return name;`: a statement, not a declaration of the name
+                found = type_name(m.group(1), m.group(2))
             if found:
                 return t.class_of_type(found) or ("?" + found)
         if cls is not None:
@@ -693,14 +699,49 @@ class Renamer:
                 found += 1
                 for m in word.finditer(code, s, e + 1):
                     if not re.search(r"(?:->|\.|::)\s*$", code[max(0, m.start() - 4):m.start()]):
-                        self.edits[path][m.start()] = (len(old), "parameter")
+                        self.edits[path][m.start()] = (len(old), "parameter", old, self.new, (s, e))
         if not found:
             raise SystemExit("no declaration or definition of %s::%s in src/" % (cls, meth))
+
+    def captures(self):
+        """Sites where the new name would be captured, each (path, pos, why). A member renamed to the name of a
+        parameter or local of a function that uses it bare then reads that parameter (`unknown10 = needUpdate`
+        becomes `needUpdate = needUpdate`); a parameter renamed to a name its function already uses bare (a member
+        it writes, a local, a global) takes those uses over. Neither need change the unit's code (an inline nothing
+        calls), so the IL check can't be relied on to see it."""
+        out = []
+        new = re.compile(r"\b%s\b" % re.escape(self.new))
+        for path, edits in self.edits.items():
+            code = self.t.code[path]
+            if self.param_of:
+                ranges = sorted({e[4] for e in edits.values() if len(e) > 4})
+                for s, e in ranges:
+                    for m in new.finditer(code, s, e + 1):
+                        if not re.search(r"(?:->|\.|::)\s*$", code[max(0, m.start() - 4):m.start()]):
+                            out.append((path, m.start(), "%s is already used in this function: the renamed "
+                                        "parameter would take it over" % self.new))
+                            break
+                continue
+            for pos, e in sorted(edits.items()):
+                if e[1] != "class scope":
+                    continue
+                cls, d, lo = self.context(path, pos)
+                scope = enclosing_function(code, pos, max(lo, 0))
+                if scope is None or scope[0] != "body":
+                    continue
+                close = match_paren(code, scope[1])
+                if self.local_decl(code, scope[1], close + 1, self.new, params=True):
+                    out.append((path, pos, "a parameter of this function is named %s: the renamed member would "
+                                "read it instead" % self.new))
+                elif self.local_decl(code, close + 1, pos, self.new):
+                    out.append((path, pos, "a local of this function is named %s: the renamed member would read "
+                                "it instead" % self.new))
+        return out
 
     def comments_and_annotations(self):
         fam = "|".join(sorted(map(re.escape, self.fam), key=len, reverse=True))
         qual = re.compile(r"\b(?:%s)\s*::\s*(%s)\b" % (fam, re.escape(self.old)))
-        deco = re.compile(r"(?<=\?)(%s)(?=@(?:%s)@)" % (re.escape(self.old), fam))
+        deco = re.compile(r"(?<=\?)(%s)(?=@(?:\?\$)?(?:%s)@)" % (re.escape(self.old), fam))
         for path, raw in self.t.raw.items():
             for m in COMMENT_OR_LITERAL.finditer(raw):
                 if m.group(1) is None:
@@ -712,6 +753,20 @@ class Renamer:
                     self.edits[path][q.start(1)] = (len(self.old), "annotation")
 
     # output -----------------------------------------------------------------
+
+    @staticmethod
+    def write(path, text):
+        """Write a source file as it was read (latin-1, its own line ends). Windows refuses the open while another
+        process holds the file (a compile reading it, a scanner): retried for a few seconds before giving up."""
+        for attempt in range(20):
+            try:
+                with open(path, "w", encoding="latin-1", newline="") as f:
+                    f.write(text)
+                return
+            except PermissionError:
+                if attempt == 19:
+                    raise
+                time.sleep(0.25)
 
     def apply(self):
         src = (self.t.root / "src").resolve()
@@ -733,8 +788,7 @@ class Renamer:
         try:
             for path, text in new_texts.items():
                 self.written[path] = self.t.raw[path]
-                with open(path, "w", encoding="latin-1", newline="") as f:
-                    f.write(text)
+                self.write(path, text)
         except BaseException:
             self.restore()   # a write failed: leave no half-renamed tree
             raise
@@ -743,8 +797,7 @@ class Renamer:
         """Write every file apply() changed back to its content before the rename; the paths restored."""
         done = []
         for path, text in getattr(self, "written", {}).items():
-            with open(path, "w", encoding="latin-1", newline="") as f:
-                f.write(text)
+            self.write(path, text)
             done.append(path)
         self.written = {}
         return done
@@ -760,7 +813,8 @@ class Renamer:
     def config_mentions(self):
         out = []
         fam = "|".join(sorted(map(re.escape, self.fam), key=len, reverse=True))
-        pat = re.compile(r"\?%s@(?:%s)@|\b(?:%s)::%s\b" % (re.escape(self.old), fam, fam, re.escape(self.old)))
+        pat = re.compile(r"\?%s@(?:\?\$)?(?:%s)@|\b(?:%s)::%s\b" % (re.escape(self.old), fam, fam,
+                                                                     re.escape(self.old)))
         for name in ("symbols.txt", "vtables.txt", "exceptions.md"):
             p = self.t.root / "config" / name
             if p.is_file():
@@ -886,6 +940,19 @@ def report(r, dry_run, verbose, out, extra=()):
         out("  config mention, update by hand: " + c)
     for line in extra:
         out("  " + line)
+    caught = r.captures() if hasattr(r, "captures") and not isinstance(r, ClassRenamer) else []
+    if caught:
+        out("  captured, the rename would change what these read: %d" % len(caught))
+        for path, pos, why in caught:
+            out("    %s\n      (%s)" % (r.where(path, pos), why))
+        if not getattr(r, "force", False):
+            if dry_run:
+                out("  a writing run is refused (rename the parameter or local first, `name_`; --force to rename "
+                    "anyway)")
+            else:
+                raise SystemExit("refused: %s would be captured at %d site%s (rename the parameter or local "
+                                 "first, `name_`; --force to rename anyway)"
+                                 % (r.new, len(caught), "" if len(caught) == 1 else "s"))
     if not dry_run:
         r.apply()
     return r
@@ -898,6 +965,7 @@ def run(target, new, root, dry_run=False, verbose=False, out=print, force=False)
         raise SystemExit("not an identifier: %r" % new)
     tree = Tree(root)
     r = Renamer(tree, cls, old, new, method)
+    r.force = force
     if method:
         r.fam = {cls}
         r.kind = "parameter of %s::%s" % (cls, method)

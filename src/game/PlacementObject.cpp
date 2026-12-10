@@ -310,7 +310,7 @@ the nodes it holds).
 // FUNCTION: STBC 0x004a1730
 void PlacementObject::Update( float time ) {
 	ObjectClass::Update( time );
-	if ( containingSet == NULL && node != NULL ) {
+	if ( GetContainingSet() == NULL && node != NULL ) {
 		node->Update( time );
 	}
 }
@@ -782,7 +782,7 @@ void PlacementObject::DeleteSetPlacements( SetClass *set ) {
 	PlacementObject **objects = list->GetItems();
 	for ( int i = list->GetCount() - 1; i >= 0; i-- ) {
 		PlacementObject *object = objects[i];
-		if ( object->containingSet != NULL ) {
+		if ( object->GetContainingSet() != NULL ) {
 			list->RemoveAt( i );
 			set->DeleteObjectFromSet( object->GetObjID() );
 		} else {
@@ -982,10 +982,10 @@ void PlacementObject::SetNavPoint( bool isNavPoint_ ) {
 	}
 	isNavPoint = isNavPoint_;
 	if ( isNavPoint_ ) {
-		if ( containingSet == NULL ) {
+		if ( GetContainingSet() == NULL ) {
 			SetClass *set = FindContainingSet();
 			if ( set != NULL ) {
-				set->AddObjectToSet( this, name );
+				set->AddObjectToSet( this, GetName() );
 			}
 			if ( node != NULL ) {
 				node->SetAppCulled( true );
@@ -993,8 +993,8 @@ void PlacementObject::SetNavPoint( bool isNavPoint_ ) {
 		}
 		SetColors( navPointColors );
 	} else {
-		if ( containingSet != NULL && !placementsShown ) {
-			containingSet->RemoveObjectFromSet( GetObjID() );
+		if ( GetContainingSet() != NULL && !placementsShown ) {
+			GetContainingSet()->RemoveObjectFromSet( GetObjID() );
 		}
 		if ( node != NULL ) {
 			node->SetAppCulled( false );

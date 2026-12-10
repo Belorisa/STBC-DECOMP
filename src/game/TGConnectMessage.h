@@ -27,8 +27,8 @@ public:
 					TGConnectMessage( void );
 					TGConnectMessage( const TGConnectMessage &message );
 
-	// FUNCTION: STBC 0x006bf2c0 ?VirtualSlot00@TGConnectMessage@@UAEHXZ @game/TGConnectMessage
-	virtual int		VirtualSlot00( void ) { return TGCONNECTMESSAGE_TYPE; }
+	// FUNCTION: STBC 0x006bf2c0 ?GetType@TGConnectMessage@@UAEHXZ @game/TGConnectMessage
+	virtual int		GetType( void ) { return TGCONNECTMESSAGE_TYPE; }
 	virtual			~TGConnectMessage( void );
 	virtual int		Serialize( char *buffer, int bufferSize );
 	virtual int		GetBufferSpaceRequired( void );

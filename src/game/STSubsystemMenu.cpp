@@ -304,7 +304,7 @@ STSubsystemMenu::STSubsystemMenu( ShipClass *ship, TGEvent *event )
 	delete titleBar;
 
 	SetChosen( false, false );
-	VirtualSlot115();
+	Rebuild();
 
 	g_kEventManager.AddBroadcastMethodHandler( ET_SUBSYSTEM_COMPLETELY_DESTROYED, this, "STSubsystemMenu::HandleSubsystemDestroyed", ship );
 	g_kEventManager.AddBroadcastMethodHandler( ET_SUBSYSTEM_REBUILT, this, "STSubsystemMenu::HandleSubsystemRebuilt", ship );
@@ -392,16 +392,16 @@ void STSubsystemMenu::LostFocus( bool layout ) {
 
 /*
 ================
-STSubsystemMenu::VirtualSlot115
+STSubsystemMenu::Rebuild
 
 Builds a component menu for each subsystem of the ship that can be
 targeted, or has a child that can, and has some condition left (not the
 hull, which the menu itself stands for). The menu opens only when it holds
-one.
+one (name invented, after STTargetMenu_RebuildShipMenu, which calls it).
 ================
 */
 // FUNCTION: STBC 0x00535590
-void STSubsystemMenu::VirtualSlot115( void ) {
+void STSubsystemMenu::Rebuild( void ) {
 	ShipClass *ship = GetShip();
 	if ( ship == NULL ) {
 		return;
@@ -420,11 +420,11 @@ void STSubsystemMenu::VirtualSlot115( void ) {
 			anyAdded = true;
 			STComponentMenu *menu = new STComponentMenu( ship, subsystem, NULL );
 			TGEvent *clicked = new TGEvent;
-			clicked->SetEventType( ET_SUBSYSTEM_BUTTON_CLICKED );
+			clicked->SetEventType( ET_SUBSYSTEM_LIST_CLICKED );
 			clicked->SetSource( menu );
 			clicked->SetDestination( this );
 			menu->SetActivationEvent( clicked );
-			InsertChild( 0x7FFFFFFF, menu, 0.0f, 0.0f, false );
+			InsertChild( BIGGEST_POSITIVE_INT, menu, 0.0f, 0.0f, false );
 			menu->ForceUpdate( false );
 			menu->Close( false );
 		}
@@ -461,7 +461,7 @@ STSubsystemMenu::RegisterHandlers
 */
 // FUNCTION: STBC 0x005357d0
 void STSubsystemMenu::RegisterHandlers( void ) {
-	AddMethodHandlerForClass( &classHandlers, ET_SUBSYSTEM_BUTTON_CLICKED, "STSubsystemMenu::TargetButtonClicked" );
+	AddMethodHandlerForClass( &classHandlers, ET_SUBSYSTEM_LIST_CLICKED, "STSubsystemMenu::TargetButtonClicked" );
 	AddMethodHandlerForClass( &classHandlers, ET_KEYBOARD, "STSubsystemMenu::KeyboardHandler" );
 }
 
@@ -728,12 +728,10 @@ STSubsystemMenu::TargetButtonClicked
 
 Chooses the clicked component menu alone and targets its subsystem. A
 subsystem that cannot be targeted itself has one of its working children
-chosen at random instead; the target stays the parent, which the player
-cannot target, so only the menu shows the choice.
+chosen at random instead, and that child becomes the target.
 ================
 */
 // FUNCTION: STBC 0x00536160
-// PARKED: register allocation: retail keeps the menu in edi and the event, then the subsystem, in esi; this build swaps them (early returns and the if/else form compile the same)
 void STSubsystemMenu::TargetButtonClicked( TGEvent *event ) {
 	GetShip();
 	STComponentMenu *clicked = (STComponentMenu *)event->GetSource();
@@ -769,7 +767,8 @@ void STSubsystemMenu::TargetButtonClicked( TGEvent *event ) {
 				}
 			}
 			if ( working.GetSize() > 0 ) {
-				STComponentMenuItem *item = clicked->FindItem( working.GetAt( rand() % working.GetSize() ) );
+				subsystem = working.GetAt( rand() % working.GetSize() );
+				STComponentMenuItem *item = clicked->FindItem( subsystem );
 				if ( item != NULL ) {
 					clicked->SetFocus( item, false );
 					item->SetChosen( true, false );
@@ -911,7 +910,7 @@ void STComponentMenu::BuildItems( void ) {
 				STComponentMenuItem *item = new STComponentMenuItem( child, NULL );
 				AddChild( item, 0.0f, 0.0f, false );
 				TGEvent *clicked = new TGEvent;
-				clicked->SetEventType( ET_COMPONENT_BUTTON_CLICKED );
+				clicked->SetEventType( ET_COMPONENT_LIST_CLICKED );
 				clicked->SetSource( item );
 				clicked->SetDestination( this );
 				item->SetActivationEvent( clicked );
@@ -939,7 +938,7 @@ STComponentMenu::RegisterHandlers
 */
 // FUNCTION: STBC 0x00536990
 void STComponentMenu::RegisterHandlers( void ) {
-	AddMethodHandlerForClass( &classHandlers, ET_COMPONENT_BUTTON_CLICKED, "STComponentMenu::TargetButtonClicked" );
+	AddMethodHandlerForClass( &classHandlers, ET_COMPONENT_LIST_CLICKED, "STComponentMenu::TargetButtonClicked" );
 	AddMethodHandlerForClass( &classHandlers, ET_KEYBOARD, "STComponentMenu::KeyboardHandler" );
 }
 

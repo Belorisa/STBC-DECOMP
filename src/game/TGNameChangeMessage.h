@@ -29,8 +29,8 @@ public:
 					TGNameChangeMessage( void );
 					TGNameChangeMessage( const TGNameChangeMessage &message );
 
-	// FUNCTION: STBC 0x006bd100 ?VirtualSlot00@TGNameChangeMessage@@UAEHXZ @game/TGNameChangeMessage
-	virtual int		VirtualSlot00( void ) { return TGNAMECHANGEMESSAGE_TYPE; }
+	// FUNCTION: STBC 0x006bd100 ?GetType@TGNameChangeMessage@@UAEHXZ @game/TGNameChangeMessage
+	virtual int		GetType( void ) { return TGNAMECHANGEMESSAGE_TYPE; }
 	virtual			~TGNameChangeMessage( void );
 	virtual int		Serialize( char *buffer, int bufferSize );
 	virtual int		GetBufferSpaceRequired( void );

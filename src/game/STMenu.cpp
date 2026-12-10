@@ -302,13 +302,13 @@ void STMenu::Init( TGString *name, unsigned int menuFlags, TGEvent *event, bool 
 	TGPane *titlePane = new TGPane;
 	TGParagraph *text = new TGParagraph( name, 1.0f, NULL, "", 0.0f, TGPF_READ_ONLY );
 	titlePane->AddChild( text );
-	TGPane::InsertChild( 0x7FFFFFFF, titlePane, 0.0f, 0.0f, false );
-	TGPane::InsertChild( 0x7FFFFFFF, new TGIcon( iconGroupName, STMENU_ICON_TITLE_BAR ), 0.0f, 0.0f, false );
-	TGPane::InsertChild( 0x7FFFFFFF, marker, 0.0f, 0.0f, false );
-	TGPane::InsertChild( 0x7FFFFFFF, openedArrow, 0.0f, 0.0f, false );
-	TGPane::InsertChild( 0x7FFFFFFF, closedArrow, 0.0f, 0.0f, false );
-	TGPane::InsertChild( 0x7FFFFFFF, leftEndCap, 0.0f, 0.0f, false );
-	TGPane::InsertChild( 0x7FFFFFFF, rightEndCap, 0.0f, 0.0f, false );
+	TGPane::InsertChild( BIGGEST_POSITIVE_INT, titlePane, 0.0f, 0.0f, false );
+	TGPane::InsertChild( BIGGEST_POSITIVE_INT, new TGIcon( iconGroupName, STMENU_ICON_TITLE_BAR ), 0.0f, 0.0f, false );
+	TGPane::InsertChild( BIGGEST_POSITIVE_INT, marker, 0.0f, 0.0f, false );
+	TGPane::InsertChild( BIGGEST_POSITIVE_INT, openedArrow, 0.0f, 0.0f, false );
+	TGPane::InsertChild( BIGGEST_POSITIVE_INT, closedArrow, 0.0f, 0.0f, false );
+	TGPane::InsertChild( BIGGEST_POSITIVE_INT, leftEndCap, 0.0f, 0.0f, false );
+	TGPane::InsertChild( BIGGEST_POSITIVE_INT, rightEndCap, 0.0f, 0.0f, false );
 	SetEnabled( false );
 }
 
@@ -358,7 +358,7 @@ The nearest stylized window the menu sits in; NULL when there is none.
 // FUNCTION: STBC 0x00525c00
 STStylizedWindow *STMenu::GetContainingWindow( void ) {
 	STStylizedWindow *window = NULL;
-	for ( TGPane *pane = parent; pane != NULL && pane != UI_NO_PARENT; pane = pane->GetParent() ) {
+	for ( TGPane *pane = GetParent(); pane != NULL && pane != UI_NO_PARENT; pane = pane->GetParent() ) {
 		window = STStylizedWindow::Cast( pane );
 		if ( window != NULL ) {
 			break;
@@ -583,19 +583,21 @@ as the sub pane wants.
 ================
 */
 // FUNCTION: STBC 0x00525fb0
-// PARKED: complete; retail copies the left and top inside each branch and loads the parent before the sub pane size call; the parent local and Set in each branch tried
 TGRect STMenu::GetClientArea( void ) {
 	TGUIObject *titleBar = TGPane::GetNthChild( STMENU_TITLE_BAR );
 	float left = GetItemIndent();
 	TGRect area;
-	float top = titleBar->GetHeight() + DEFAULT_ST_INDENT_VERT;
+	float top = titleBar->GetHeight();
+	top += DEFAULT_ST_INDENT_VERT;
 	TGPane *parentPane = GetParent();
 	NiPoint2 size;
 	GetSubPaneDesiredSize( &size );
 	if ( parentPane != NULL ) {
-		area.Set( left, top, parentPane->GetWidth() - left, size.y );
+		float width = parentPane->GetWidth() - left;
+		area.Set( left, top, width, size.y );
 	} else {
-		area.Set( left, top, GetWidth() - left, size.y );
+		float width = GetWidth() - left;
+		area.Set( left, top, width, size.y );
 	}
 	return area;
 }
@@ -705,7 +707,7 @@ no arrow; the sub pane shows while the menu is open.
 ================
 */
 // FUNCTION: STBC 0x00526480
-// PARKED: complete; residue is FPU scheduling of the title pane and arrow positions (GetRight and GetBottom close the first half)
+// PARKED: complete; the bounds read into named locals load straight from the objects as retail; residue: the title pane and text swap frame slots, the title pane y keeps its loads on the FPU, and retail places the marker's SetNotVisible arm out of line
 void STMenu::PlaceTitleRow( void ) {
 	if ( parent == NULL ) {
 		return;
@@ -724,11 +726,17 @@ void STMenu::PlaceTitleRow( void ) {
 	marker->SetPosition( leftEndCap->GetRight() + MARKER_INDENT_HORIZ, 0.0f, false );
 	titleBar->SetPosition( marker->GetRight() + MARKER_INDENT_HORIZ, 0.0f, false );
 	rightEndCap->SetPosition( titleBar->GetRight(), 0.0f, false );
-	titlePane->SetPosition( titleBar->GetLeft() + DEFAULT_ST_INDENT_HORIZ, ( titleBar->GetHeight() - text->GetHeight() ) * 0.5f + titleBar->GetTop(), false );
+	// STTopLevelMenu::PlaceTitleRow names the title bar's left the same way
+	float left = titleBar->GetLeft();
+	titlePane->SetPosition( left + DEFAULT_ST_INDENT_HORIZ, ( titleBar->GetHeight() - text->GetHeight() ) * 0.5f + titleBar->GetTop(), false );
 	float arrowOffset = GetArrowOffsetX( false );
-	openedArrow->SetPosition( leftEndCap->GetWidth() * arrowOffset + leftEndCap->GetLeft(),
+	float capWidth = leftEndCap->GetWidth();
+	float capLeft = leftEndCap->GetLeft();
+	openedArrow->SetPosition( capWidth * arrowOffset + capLeft,
 			( leftEndCap->GetBottom() + leftEndCap->GetTop() - openedArrow->GetHeight() ) * 0.5f, false );
-	closedArrow->SetPosition( openedArrow->GetLeft(), openedArrow->GetTop(), false );
+	float arrowLeft = openedArrow->GetLeft();
+	float arrowTop = openedArrow->GetTop();
+	closedArrow->SetPosition( arrowLeft, arrowTop, false );
 
 	TGRect clientArea = GetClientArea();
 	// Retail copies the top through fld/fstp into its argument slot and the
@@ -836,7 +844,7 @@ void STMenu::ResizeToContents( bool layout ) {
 	if ( layout != true ) {
 		return;
 	}
-	for ( TGPane *pane = parent; pane != NULL && pane != window; pane = pane->GetParent() ) {
+	for ( TGPane *pane = GetParent(); pane != NULL && pane != window; pane = pane->GetParent() ) {
 		if ( STMenu::Cast( pane ) == NULL && STSubPane::Cast( pane ) == NULL ) {
 			break;
 		}
@@ -851,7 +859,7 @@ void STMenu::ResizeToContents( bool layout ) {
 	}
 	if ( window != NULL ) {
 		if ( GetWidth() != oldWidth || GetHeight() != oldHeight ) {
-			window->Unknown5314F0();
+			window->InvalidateInteriorSize();
 		}
 		window->InteriorChangedSize( false );
 		window->Layout();
@@ -897,7 +905,7 @@ STMenu::GetMenuDepth
 // FUNCTION: STBC 0x00526ad0
 int STMenu::GetMenuDepth( void ) {
 	int depth = 0;
-	TGPane *pane = parent;
+	TGPane *pane = GetParent();
 	while ( pane != NULL && pane != UI_NO_PARENT ) {
 		STMenu *menu = STMenu::Cast( pane );
 		if ( menu != NULL && STTopLevelMenu::Cast( menu ) == NULL ) {
@@ -1026,14 +1034,14 @@ void STMenu::Open( bool layout ) {
 	}
 	STStylizedWindow *window = GetContainingWindow();
 	if ( window != NULL ) {
-		window->Unknown531730( this );
+		window->ScrollToShow( this );
 	}
 	if ( layout == true ) {
 		if ( window != NULL ) {
 			window->InteriorChangedSize( false );
 			window->Layout();
-		} else if ( parent != NULL ) {
-			parent->Layout();
+		} else if ( GetParent() != NULL ) {
+			GetParent()->Layout();
 		} else {
 			Layout();
 		}
@@ -1073,8 +1081,8 @@ void STMenu::Close( bool layout ) {
 		STStylizedWindow *window = GetContainingWindow();
 		if ( window != NULL ) {
 			window->Layout();
-		} else if ( parent != NULL ) {
-			parent->Layout();
+		} else if ( GetParent() != NULL ) {
+			GetParent()->Layout();
 		} else {
 			Layout();
 		}

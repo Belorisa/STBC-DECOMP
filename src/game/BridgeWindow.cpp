@@ -287,7 +287,7 @@ error print runs whether or not a call failed.
 */
 // FUNCTION: STBC 0x004fb870
 void BridgeWindow::Initialize( void ) {
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	// BUG: self is never released when building the menus fails
 	if ( PyEmbed::CallFunction( "Bridge.BridgeMenus", "Initialize", "", NULL, "(O)", self ) != -1 ) {
 		PyEmbed::CallFunction( "BridgeHandlers", "Initialize", "", NULL, "(O)", self );
@@ -342,7 +342,7 @@ void BridgeWindow::GotFocus( bool layout ) {
 		subtitles->SetPositionForMode( SM_BRIDGE, false );
 		SetVisible( layout );
 
-		PyObject *self = VirtualSlot08();
+		PyObject *self = GetPythonInstance();
 		int status = PyEmbed::CallFunction( "BridgeHandlers", "GotFocus", "", NULL, "(Oi)", self, layout );
 		Py_DECREF( self );
 		if ( status == -1 ) {
@@ -362,7 +362,7 @@ Hides the window and tells the scripts.
 void BridgeWindow::LostFocus( bool layout ) {
 	SetNotVisible( false );
 
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	int status = PyEmbed::CallFunction( "BridgeHandlers", "LostFocus", "", NULL, "(Oi)", self, layout );
 	Py_DECREF( self );
 	if ( status == -1 ) {

@@ -372,7 +372,7 @@ it with UpdateAxisLines. The root node goes unused.
 ================
 */
 // FUNCTION: STBC 0x00692b10
-// PARKED: retail copies the radius through the FPU (the open subsystem-group FPU-copy wall)
+// PARKED: retail copies the radius into its two-use local through the FPU; the new-expressions' EH markers cut the forward substitution here, the open multi-use-local-under-EH shape (docs/c2-backend.md, "Under EH")
 void SubsystemProperty::UpdateDisplayModel( NiNode *root ) {
 	float radius = GetRadius();
 	if ( debugNode->GetChildCount() == 0 ) {
@@ -437,7 +437,7 @@ NiAVObject *SubsystemProperty::CreateAxisLines( float radius ) {
 	NiLines *lines = new NiLines( 12, vertices, colors, NULL, flags );
 	NiBound &bound = lines->GetLinesData()->GetBound();
 	bound.radius = 2.0f;
-	bound.unknown10 = true;
+	bound.needUpdate = true;
 	return lines;
 }
 
@@ -467,7 +467,7 @@ void SubsystemProperty::UpdateAxisLines( float radius ) {
 	vertices[11] = position - NiPoint3::UNIT_X * radius;
 	NiBound &bound = lines->GetLinesData()->GetBound();
 	bound.radius = radius;
-	bound.unknown10 = true;
+	bound.needUpdate = true;
 	lines->GetLinesData()->IncRevisionID();
 }
 

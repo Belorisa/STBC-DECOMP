@@ -119,10 +119,10 @@ public:
 	// NiRender overrides
 	virtual const char *	GetDriverInfo();
 	virtual unsigned int	GetFlags();
-	virtual bool			IsTextureFormatAvailable( NiImage::texFormat_t format );
-	virtual unsigned int	ValidateRenderState( NiPropertyState *state, NiDynamicEffectState *effects );
+	virtual bool			IsTextureFormatAvailable( NiImage::TexFormat format );
+	virtual unsigned int	ValidateRenderState( const NiPropertyState &state, const NiDynamicEffectState *effects );
 	virtual unsigned int	ValidateProperties( NiPropertyState *state );
-	virtual bool			SwapBuffers();
+	virtual void			SwapBuffers();
 	virtual void			ClearBuffer( const NiRect<float> *rect, unsigned int flags );
 	virtual unsigned int	GetBackbufferWidth();
 	virtual unsigned int	GetBackbufferHeight();
@@ -133,11 +133,11 @@ public:
 	virtual void			SetStencilClear( unsigned int clear );
 	virtual float			GetMaxFogValue();
 	virtual void			SetMaxFogValue( float fogValue );
-	virtual bool			PrecacheTexture( NiObject *object, bool forceLoad, bool locked );
-	virtual void			PurgeAllTextures( bool purgeLocked );
-	virtual void			PurgeTexture( NiImage *image );
-	virtual bool			GetTextureMemoryStats( unsigned int *total, unsigned int *available );
-	virtual bool			GetTextureStats( unsigned int *loadedTextures, unsigned int *usedTextures, unsigned int *stateChanges, unsigned int *newTextures, unsigned int *evictedTextures );
+	virtual bool			PrecacheTexture( NiImage *image, bool forceLoad, bool locked );
+	virtual bool			PurgeAllTextures( bool purgeLocked );
+	virtual bool			PurgeTexture( NiImage *image );
+	virtual bool			GetTextureMemoryStats( unsigned int &total, unsigned int &available );
+	virtual bool			GetTextureStats( unsigned int &loadedTextures, unsigned int &usedTextures, unsigned int &stateChanges, unsigned int &newTextures, unsigned int &evictedTextures );
 	virtual unsigned int	GetTextureManagerStatus();
 	virtual bool			SetMipmapSkipLevel( unsigned int skip );
 	virtual unsigned int	GetMipmapSkipLevel();
@@ -145,7 +145,7 @@ public:
 	virtual void			GetMaxTextureSize( unsigned int *width, unsigned int *height );
 	virtual void			BeginPaint( NiCamera *camera );
 	virtual void			EndPaint();
-	virtual void			PurgeEffect( NiDynamicEffect *effect );
+	virtual void			PurgeEffect( const NiDynamicEffect *effect );
 	virtual void			SetCameraData( const NiPoint3 &location, const NiPoint3 &direction, const NiPoint3 &up,
 										   const NiPoint3 &right, const NiFrustum &frustum, const NiRect<float> &port );
 	virtual void			SetModelTransform( const NiPoint3 &translate, const NiMatrix3 &rotate, float scale );
@@ -154,16 +154,16 @@ public:
 	virtual void			PopScreenPolyTransform();
 	virtual void			RenderShape( NiTriShapeData *data, const NiBound &bound );
 
-	virtual void			RenderTriangles( NiTriBasedGeomData *data, const NiBound &bound );
-	virtual void			RenderTristrip( NiTriBasedGeomData *data, const NiBound &bound );
+	virtual void			RenderTriangles( NiTrianglesData *data, const NiBound &bound );
+	virtual void			RenderTristrip( NiTriStripData *data, const NiBound &bound );
 
 	virtual void			RenderTristrips( NiTriStripsData *data, const NiBound &bound );
 	virtual void			RenderPoints( NiParticlesData *data, const NiBound &bound );
 	virtual void			RenderLines( NiLinesData *data, const NiBound &bound );
-	virtual void			RenderScreenPolyAlreadyPushedTransform( unsigned int vertexCount, NiPoint3 *vertices, NiPoint2 *textures, NiColorA *colors );
+	virtual void			RenderScreenPolyAlreadyPushedTransform( unsigned int vertexCount, const NiPoint3 *vertices, const NiPoint2 *textures, const NiColorA *colors );
 	virtual void			UseClipPlanes( NiPlane **planes, unsigned int count, unsigned int sideCount, unsigned int planeMask );
-	virtual bool			PreloadTexture( NiObject *object );
-	virtual void			PurgeGeometryData( NiGeometryData *data );
+	virtual bool			PreloadTexture( NiImage *image );
+	virtual void			PurgeGeometryData( const NiGeometryData *data );
 
 							NiD3DRender();
 
@@ -197,6 +197,10 @@ protected:
 	bool					CreateDeviceAndBuffers( DDDeviceObject *directDraw, int mode, unsigned int flags, unsigned int width,
 										unsigned int height, HWND window, HWND focusWindow,
 										IDirectDrawSurface7 *front, IDirectDrawSurface7 *back );
+	// whether the device has the capabilities the renderer needs:
+	// perspective-correct textures and Gouraud shading (DamageTool.exe's
+	// name)
+	bool					TestRequiredCaps( const D3DDEVICEDESC7 &desc );
 public:
 
 	IDirect3DDevice7 *		GetD3DDevice();
@@ -211,11 +215,11 @@ protected:
 	// texture pipeline needs (DamageTool.exe's name)
 	void					DrawPrimitive( D3DPRIMITIVETYPE type, unsigned int vertexCount, unsigned short *indices,
 										   unsigned int indexCount, NiGeometryData *data, IDirect3DVertexBuffer7 *vertexBuffer,
-										   unsigned int textureSets, NiPoint3 *normals );
+										   unsigned int textureSets, const NiPoint3 *normals );
 	// draws the strips one after another from the data's cached vertex
 	// buffer, in as many passes as the texture pipeline needs (DamageTool.exe's name)
 	void					DrawMultiPrimitive( D3DPRIMITIVETYPE type, unsigned int vertexCount, unsigned short stripCount,
-										unsigned short *stripLists, unsigned short *stripLengths, NiGeometryData *data );
+										const unsigned short *stripLists, const unsigned short *stripLengths, NiGeometryData *data );
 public:
 
 	// more frame buffers, by index: the main one is 0; 0 also reports a

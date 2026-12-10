@@ -214,7 +214,7 @@ AnimatedTriShapeParticles::SetActiveParticleCount
 void AnimatedTriShapeParticles::SetActiveParticleCount( unsigned short count ) {
 	GetDynamicData()->SetActiveTriangleCount( count * 2 );
 	GetDynamicData()->SetActiveVertexCount( count * 4 );
-	modelData->GetBound().unknown10 = true;
+	modelData->GetBound().needUpdate = true;
 }
 
 /*
@@ -244,9 +244,9 @@ void AnimatedTriShapeParticles::UpdateQuads( NiCamera *camera ) {
 	unsigned short count = GetActiveParticleCount();
 	NiPoint3 *vertices = data->GetVertices();
 	NiColorA *colors = data->GetColors();
-	NiPoint3 up = camera->GetWorldUpVector() * worldRotate;
-	NiPoint3 right = camera->GetWorldRightVector() * worldRotate;
-	NiPoint3 direction = camera->GetWorldDirection() * worldRotate;
+	NiPoint3 up = camera->GetWorldUpVector() * GetWorldRotate();
+	NiPoint3 right = camera->GetWorldRightVector() * GetWorldRotate();
+	NiPoint3 direction = camera->GetWorldDirection() * GetWorldRotate();
 	unsigned short i;
 	unsigned short vertex;
 	if ( colors && particleColors ) {
@@ -338,7 +338,7 @@ AnimatedTriShapeParticles::UpdateWorldBound
 // FUNCTION: STBC 0x004da0e0
 void AnimatedTriShapeParticles::UpdateWorldBound() {
 	NiBound &modelBound = modelData->GetBound();
-	if ( modelBound.unknown10 ) {
+	if ( modelBound.needUpdate ) {
 		modelBound.ComputeFromData( GetActiveParticleCount(), GetPositions() );
 	}
 	worldBound.Update( modelBound, worldRotate, worldTranslate, worldScale );

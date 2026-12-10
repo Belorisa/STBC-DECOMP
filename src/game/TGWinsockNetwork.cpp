@@ -203,9 +203,9 @@ int TGWinsockNetwork::OpenConnection( char *address, bool isHost, TGString *pass
 	}
 	localAddress = resolvedAddress.sin_addr.s_addr;
 	OpenSocket( portNumber );
-	if ( this->isHost ) {
+	if ( IsHost() ) {
 		hostAddress = localAddress;
-		localID = hostID;
+		localID = GetHostID();
 		return TGNETWORK_OKAY;
 	}
 	if ( !SetLocalAddress( address ) ) {
@@ -352,8 +352,8 @@ bool TGWinsockNetwork::SendPacket( int address, char *data, int length ) {
 		return true;
 	}
 
-	if ( encryptor != NULL ) {
-		encryptor->Encrypt( data + 1, length - 1 );
+	if ( GetEncryptor() != NULL ) {
+		GetEncryptor()->Encrypt( data + 1, length - 1 );
 	}
 	sockaddr_in to;
 	to.sin_family = AF_INET;
@@ -450,7 +450,7 @@ TGWinsockNetwork::OpenSocket
 bool TGWinsockNetwork::OpenSocket( int port ) {
 	SOCKET handle = ::socket( AF_INET, SOCK_DGRAM, IPPROTO_UDP );
 	socket.handle = handle;
-	if ( handle != INVALID_SOCKET && isHost ) {
+	if ( handle != INVALID_SOCKET && IsHost() ) {
 		sockaddr_in local;
 		local.sin_family = AF_INET;
 		local.sin_addr.s_addr = htonl( INADDR_ANY );

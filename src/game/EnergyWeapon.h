@@ -88,8 +88,11 @@ public:
 
 protected:
 	float			chargeLevel;			// 0xA0
-	int				unknownA4;				// 0xA4 unknown896A9C at first
-	int				unknownA8;				// 0xA8 unknown896A9C at first
+	// The playing IDs of the firing sounds, which stopping stops (names
+	// invented): PhaserBank's fire start and fire loop sounds, the tractor
+	// beam's one fire sound in the first; PSID_INVALID at first and when none.
+	int				fireSoundID;			// 0xA4
+	int				fireLoopSoundID;		// 0xA8
 	int				powerSetting;			// 0xAC 1 at first
 	FloatRangeWatcher	chargeWatcher;		// 0xB0 watches chargePercentage
 	float			chargePercentage;		// 0xBC chargeLevel over the max charge, the charge watcher's variable (invented name)

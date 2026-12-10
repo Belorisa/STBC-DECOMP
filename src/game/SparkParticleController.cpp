@@ -178,7 +178,7 @@ void SparkParticleController::UpdateParticle( int index, float time, float delta
 		direction.Unitize();
 		vertices[index * 2 + 1] = positions[index] - direction * tailLength;
 		tails->GetLinesData()->IncRevisionID();
-		tails->GetLinesData()->GetBound().unknown10 = true;
+		tails->GetLinesData()->GetBound().needUpdate = true;
 	}
 }
 
@@ -203,7 +203,7 @@ void SparkParticleController::RemoveParticle( int index ) {
 		tailColors[( numActive - 1 ) * 2].a = 0.0f;
 		tailColors[( numActive - 1 ) * 2 + 1].a = 0.0f;
 		tails->GetLinesData()->IncRevisionID();
-		tails->GetLinesData()->GetBound().unknown10 = true;
+		tails->GetLinesData()->GetBound().needUpdate = true;
 	}
 	PointParticleController::RemoveParticle( index );
 }

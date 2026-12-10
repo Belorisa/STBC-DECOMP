@@ -56,10 +56,10 @@
 // FUNCTION: STBC 0x005a9b10 _$E298
 // FUNCTION: STBC 0x005a9b20 _$E306
 // FUNCTION: STBC 0x005a9b30 _$E305
-// FUNCTION: STBC 0x005a9bb0 _$E325
-// FUNCTION: STBC 0x005a9bc0 _$E324
-// FUNCTION: STBC 0x005a9bd0 _$E329
-// FUNCTION: STBC 0x005a9be0 _$E328
+// FUNCTION: STBC 0x005a9bb0 _$E326
+// FUNCTION: STBC 0x005a9bc0 _$E325
+// FUNCTION: STBC 0x005a9bd0 _$E330
+// FUNCTION: STBC 0x005a9be0 _$E329
 // FUNCTION: STBC 0x005a9bf0 _$E218
 // FUNCTION: STBC 0x005a9c00 _$E217
 // FUNCTION: STBC 0x005a9c10 _$E145
@@ -74,106 +74,106 @@
 // FUNCTION: STBC 0x005a9cf0 _$E163
 // FUNCTION: STBC 0x005a9d30 _$E170
 // FUNCTION: STBC 0x005a9d40 _$E169
-// FUNCTION: STBC 0x005a9d50 _$E333
-// FUNCTION: STBC 0x005a9d60 _$E332
-// FUNCTION: STBC 0x005a9d70 _$E337
-// FUNCTION: STBC 0x005a9d80 _$E336
-// FUNCTION: STBC 0x005a9d90 _$E341
-// FUNCTION: STBC 0x005a9da0 _$E340
-// FUNCTION: STBC 0x005a9db0 _$E345
-// FUNCTION: STBC 0x005a9dc0 _$E344
-// FUNCTION: STBC 0x005a9dd0 _$E349
-// FUNCTION: STBC 0x005a9de0 _$E348
-// FUNCTION: STBC 0x005a9df0 _$E353
-// FUNCTION: STBC 0x005a9e00 _$E352
-// FUNCTION: STBC 0x005a9e10 _$E357
-// FUNCTION: STBC 0x005a9e20 _$E356
-// FUNCTION: STBC 0x005a9e30 _$E361
-// FUNCTION: STBC 0x005a9e40 _$E360
-// FUNCTION: STBC 0x005a9eb0 _$E365
-// FUNCTION: STBC 0x005a9ec0 _$E364
-// FUNCTION: STBC 0x005a9ed0 _$E369
-// FUNCTION: STBC 0x005a9ee0 _$E368
+// FUNCTION: STBC 0x005a9d50 _$E334
+// FUNCTION: STBC 0x005a9d60 _$E333
+// FUNCTION: STBC 0x005a9d70 _$E338
+// FUNCTION: STBC 0x005a9d80 _$E337
+// FUNCTION: STBC 0x005a9d90 _$E342
+// FUNCTION: STBC 0x005a9da0 _$E341
+// FUNCTION: STBC 0x005a9db0 _$E346
+// FUNCTION: STBC 0x005a9dc0 _$E345
+// FUNCTION: STBC 0x005a9dd0 _$E350
+// FUNCTION: STBC 0x005a9de0 _$E349
+// FUNCTION: STBC 0x005a9df0 _$E354
+// FUNCTION: STBC 0x005a9e00 _$E353
+// FUNCTION: STBC 0x005a9e10 _$E358
+// FUNCTION: STBC 0x005a9e20 _$E357
+// FUNCTION: STBC 0x005a9e30 _$E362
+// FUNCTION: STBC 0x005a9e40 _$E361
+// FUNCTION: STBC 0x005a9eb0 _$E366
+// FUNCTION: STBC 0x005a9ec0 _$E365
+// FUNCTION: STBC 0x005a9ed0 _$E370
+// FUNCTION: STBC 0x005a9ee0 _$E369
 // FUNCTION: STBC 0x005a9ef0 _$E223
 // FUNCTION: STBC 0x005a9f00 _$E222
-// FUNCTION: STBC 0x005a9f10 _$E373
-// FUNCTION: STBC 0x005a9f20 _$E372
+// FUNCTION: STBC 0x005a9f10 _$E374
+// FUNCTION: STBC 0x005a9f20 _$E373
 // FUNCTION: STBC 0x005a9f30 _$E228
 // FUNCTION: STBC 0x005a9f40 _$E227
-// FUNCTION: STBC 0x005a9f50 _$E377
-// FUNCTION: STBC 0x005a9f60 _$E376
-// FUNCTION: STBC 0x005a9f70 _$E381
-// FUNCTION: STBC 0x005a9f80 _$E380
-// FUNCTION: STBC 0x005a9f90 _$E385
-// FUNCTION: STBC 0x005a9fa0 _$E384
-// FUNCTION: STBC 0x005a9fb0 _$E389
-// FUNCTION: STBC 0x005a9fc0 _$E388
+// FUNCTION: STBC 0x005a9f50 _$E378
+// FUNCTION: STBC 0x005a9f60 _$E377
+// FUNCTION: STBC 0x005a9f70 _$E382
+// FUNCTION: STBC 0x005a9f80 _$E381
+// FUNCTION: STBC 0x005a9f90 _$E386
+// FUNCTION: STBC 0x005a9fa0 _$E385
+// FUNCTION: STBC 0x005a9fb0 _$E390
+// FUNCTION: STBC 0x005a9fc0 _$E389
 // FUNCTION: STBC 0x005a9fd0 _$E233
 // FUNCTION: STBC 0x005a9fe0 _$E232
-// FUNCTION: STBC 0x005a9ff0 _$E393
-// FUNCTION: STBC 0x005aa000 _$E392
-// FUNCTION: STBC 0x005aa010 _$E397
-// FUNCTION: STBC 0x005aa020 _$E396
-// FUNCTION: STBC 0x005aa030 _$E401
-// FUNCTION: STBC 0x005aa040 _$E400
+// FUNCTION: STBC 0x005a9ff0 _$E394
+// FUNCTION: STBC 0x005aa000 _$E393
+// FUNCTION: STBC 0x005aa010 _$E398
+// FUNCTION: STBC 0x005aa020 _$E397
+// FUNCTION: STBC 0x005aa030 _$E402
+// FUNCTION: STBC 0x005aa040 _$E401
 // FUNCTION: STBC 0x005aa050 _$E239
 // FUNCTION: STBC 0x005aa060 _$E238
 // FUNCTION: STBC 0x005aa070 _$E244
 // FUNCTION: STBC 0x005aa080 _$E243
 // FUNCTION: STBC 0x005aa090 _$E254
 // FUNCTION: STBC 0x005aa0a0 _$E253
-// FUNCTION: STBC 0x005aa0b0 _$E405
-// FUNCTION: STBC 0x005aa0c0 _$E404
+// FUNCTION: STBC 0x005aa0b0 _$E406
+// FUNCTION: STBC 0x005aa0c0 _$E405
 // FUNCTION: STBC 0x005aa0d0 _$E259
 // FUNCTION: STBC 0x005aa0e0 _$E258
-// FUNCTION: STBC 0x005aa0f0 _$E409
-// FUNCTION: STBC 0x005aa100 _$E408
-// FUNCTION: STBC 0x005aa110 _$E413
-// FUNCTION: STBC 0x005aa120 _$E412
+// FUNCTION: STBC 0x005aa0f0 _$E410
+// FUNCTION: STBC 0x005aa100 _$E409
+// FUNCTION: STBC 0x005aa110 _$E414
+// FUNCTION: STBC 0x005aa120 _$E413
 // FUNCTION: STBC 0x005aa130 _$E264
 // FUNCTION: STBC 0x005aa140 _$E263
-// FUNCTION: STBC 0x005aa150 _$E417
-// FUNCTION: STBC 0x005aa160 _$E416
+// FUNCTION: STBC 0x005aa150 _$E418
+// FUNCTION: STBC 0x005aa160 _$E417
 // FUNCTION: STBC 0x005aa170 _$E249
 // FUNCTION: STBC 0x005aa180 _$E248
-// FUNCTION: STBC 0x005aa190 _$E421
-// FUNCTION: STBC 0x005aa1a0 _$E420
-// FUNCTION: STBC 0x005aa1b0 _$E425
-// FUNCTION: STBC 0x005aa1c0 _$E424
+// FUNCTION: STBC 0x005aa190 _$E422
+// FUNCTION: STBC 0x005aa1a0 _$E421
+// FUNCTION: STBC 0x005aa1b0 _$E426
+// FUNCTION: STBC 0x005aa1c0 _$E425
 // FUNCTION: STBC 0x005aa1d0 _$E269
 // FUNCTION: STBC 0x005aa1e0 _$E268
 // FUNCTION: STBC 0x005aa1f0 _$E274
 // FUNCTION: STBC 0x005aa200 _$E273
-// FUNCTION: STBC 0x005aa210 _$E429
-// FUNCTION: STBC 0x005aa220 _$E428
-// FUNCTION: STBC 0x005aa230 _$E433
-// FUNCTION: STBC 0x005aa240 _$E432
-// FUNCTION: STBC 0x005aa250 _$E437
-// FUNCTION: STBC 0x005aa260 _$E436
-// FUNCTION: STBC 0x005aa270 _$E441
-// FUNCTION: STBC 0x005aa280 _$E440
-// FUNCTION: STBC 0x005aa290 _$E445
-// FUNCTION: STBC 0x005aa2a0 _$E444
-// FUNCTION: STBC 0x005aa2f0 _$E449
-// FUNCTION: STBC 0x005aa300 _$E448
-// FUNCTION: STBC 0x005aa310 _$E453
-// FUNCTION: STBC 0x005aa320 _$E452
-// FUNCTION: STBC 0x005aa330 _$E457
-// FUNCTION: STBC 0x005aa340 _$E456
+// FUNCTION: STBC 0x005aa210 _$E430
+// FUNCTION: STBC 0x005aa220 _$E429
+// FUNCTION: STBC 0x005aa230 _$E434
+// FUNCTION: STBC 0x005aa240 _$E433
+// FUNCTION: STBC 0x005aa250 _$E438
+// FUNCTION: STBC 0x005aa260 _$E437
+// FUNCTION: STBC 0x005aa270 _$E442
+// FUNCTION: STBC 0x005aa280 _$E441
+// FUNCTION: STBC 0x005aa290 _$E446
+// FUNCTION: STBC 0x005aa2a0 _$E445
+// FUNCTION: STBC 0x005aa2f0 _$E450
+// FUNCTION: STBC 0x005aa300 _$E449
+// FUNCTION: STBC 0x005aa310 _$E454
+// FUNCTION: STBC 0x005aa320 _$E453
+// FUNCTION: STBC 0x005aa330 _$E458
+// FUNCTION: STBC 0x005aa340 _$E457
 // FUNCTION: STBC 0x005aa350 _$E279
 // FUNCTION: STBC 0x005aa360 _$E278
-// FUNCTION: STBC 0x005aa370 _$E461
-// FUNCTION: STBC 0x005aa380 _$E460
+// FUNCTION: STBC 0x005aa370 _$E462
+// FUNCTION: STBC 0x005aa380 _$E461
 // FUNCTION: STBC 0x005aa390 _$E284
 // FUNCTION: STBC 0x005aa3a0 _$E283
 // FUNCTION: STBC 0x005aa3b0 _$E289
 // FUNCTION: STBC 0x005aa3c0 _$E288
-// FUNCTION: STBC 0x005aa500 _$E465
-// FUNCTION: STBC 0x005aa510 _$E464
-// FUNCTION: STBC 0x005aa520 _$E470
-// FUNCTION: STBC 0x005aa530 _$E469
-// FUNCTION: STBC 0x005aa540 _$E474
-// FUNCTION: STBC 0x005aa550 _$E473
+// FUNCTION: STBC 0x005aa500 _$E466
+// FUNCTION: STBC 0x005aa510 _$E465
+// FUNCTION: STBC 0x005aa520 _$E471
+// FUNCTION: STBC 0x005aa530 _$E470
+// FUNCTION: STBC 0x005aa540 _$E475
+// FUNCTION: STBC 0x005aa550 _$E474
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x005a7300 _$E32
@@ -199,8 +199,8 @@
 // FUNCTION: STBC 0x005aa3f0 ?_Construct@std@@YAXPAPAVObjectClass@@ABQAV2@@Z
 
 // A static of an included header: its initialiser with a guard byte, and the exit-time registration.
-// FUNCTION: STBC 0x005aa4d0 _$E487
-// FUNCTION: STBC 0x005aa4f0 _$E486
+// FUNCTION: STBC 0x005aa4d0 _$E488
+// FUNCTION: STBC 0x005aa4f0 _$E487
 
 // DATA: STBC 0x008e5f58
 bool ProximityManager::playerCollisionsEnabled = true;
@@ -310,7 +310,7 @@ void ProximityManager::AddObject( ObjectClass *object ) {
 			endpoints[1].value = maximum[i];
 			endpoints[1].isMin = false;
 			endpoints[1].entry = index;
-			axes[i].Unknown5A8CC0( endpoints[0], endpoints[1], &pairCounts, &table, &touching );
+			axes[i].AddExtent( endpoints[0], endpoints[1], &pairCounts, &table, &touching );
 		}
 		if ( object->IsTypeOf( CT_PROXIMITY_CHECK ) ) {
 			( (ProximityCheck *)object )->SetManager( this );
@@ -611,11 +611,11 @@ Moves every object's endpoints, sorts the axes, and lets the pairs that touch co
 ================
 */
 // FUNCTION: STBC 0x005a83a0
-// DRAFT: retail keeps the index in ebp and the byte offset in ebx, ours the reverse (70.4)
 void ProximityManager::Update( void ) {
 	for ( int i = 0; i < table.numEntries; i++ ) {
-		ObjectClass *object = table.GetObject( i );
-		if ( object != NULL ) {
+		ProximityEntry *entry = &table.entries[i];
+		if ( entry->object != NULL ) {
+			ObjectClass *object = entry->object;
 			if ( object->IsTypeOf( CT_PROXIMITY_CHECK ) && object->GetContainingSet() == NULL ) {
 				object->UpdateNodeOnly();
 			}
@@ -656,7 +656,7 @@ Moves the object's endpoints on each axis to where its extents now are.
 ================
 */
 // FUNCTION: STBC 0x005a8470
-// DRAFT: esi and edi swap roles: retail keeps this in esi and the entry pointer in edi (88.5)
+// PARKED: register: retail keeps this in esi and the entry pointer in edi; c2trace --regs: this (prio 42) and entry (prio 42) tie, and the endpoint cursor (prio 70) takes esi, so this goes to edi; retail needs this's last use (the axes base) before the cursor's definition
 void ProximityManager::UpdateEntryBounds( int index ) {
 	NiPoint3 minimum, maximum;
 	ProximityEntry *entry = &table.entries[index];
@@ -678,7 +678,7 @@ goes on the list of touching pairs, and comes off it when the overlap ends.
 ================
 */
 // FUNCTION: STBC 0x005a8500
-// DRAFT: inline budget: retail calls list::erase out of line (0x5A9CA0) inside remove; c2trace --whatif: three more free sites after remove flip exactly that
+// DRAFT: inline budget: retail calls list::erase out of line (0x5A9CA0) inside remove; c2trace: own cost 582 (budget 1164) leaves erase 172 of 126; retail needs own cost <= 500 and one more site after remove
 void ProximityManager::SortAxis( int axisIndex ) {
 	ProximityAxis &axis = axes[axisIndex];
 	int i = 0;
@@ -690,19 +690,19 @@ void ProximityManager::SortAxis( int axisIndex ) {
 			if ( axis.endpoints[i].value > axis.endpoints[i + 1].value ) {
 				axis.Swap( i, i + 1, &table );
 				swapped = true;
-				ProximityEndpoint &lower = axis.endpoints[i];
-				ProximityEndpoint &upper = axis.endpoints[i + 1];
-				if ( upper.isMin ) {
-					if ( !lower.isMin && lower.entry != upper.entry && pairCounts.Decrement( lower.entry, upper.entry ) == 2 ) {
-						ObjectClass *a = table.entries[lower.entry].object;
-						ObjectClass *b = table.entries[upper.entry].object;
+				if ( axis.endpoints[i + 1].isMin ) {
+					if ( !axis.endpoints[i].isMin && axis.endpoints[i].entry != axis.endpoints[i + 1].entry
+						&& pairCounts.Decrement( axis.endpoints[i].entry, axis.endpoints[i + 1].entry ) == 2 ) {
+						ObjectClass *a = table.GetObject( axis.endpoints[i].entry );
+						ObjectClass *b = table.GetObject( axis.endpoints[i + 1].entry );
 						if ( ObjectsInteract( a, b ) ) {
 							touching.remove( ProximityPair( a, b ) );
 						}
 					}
-				} else if ( lower.isMin && lower.entry != upper.entry && pairCounts.Increment( lower.entry, upper.entry ) == 3 ) {
-					ObjectClass *a = table.entries[lower.entry].object;
-					ObjectClass *b = table.entries[upper.entry].object;
+				} else if ( axis.endpoints[i].isMin && axis.endpoints[i].entry != axis.endpoints[i + 1].entry
+					&& pairCounts.Increment( axis.endpoints[i].entry, axis.endpoints[i + 1].entry ) == 3 ) {
+					ObjectClass *a = table.GetObject( axis.endpoints[i].entry );
+					ObjectClass *b = table.GetObject( axis.endpoints[i + 1].entry );
 					if ( ObjectsInteract( a, b ) ) {
 						touching.push_front( ProximityPair( a, b ) );
 					}
@@ -882,7 +882,7 @@ void ProximityManager::CollideDamageables( DamageableObject *a, DamageableObject
 
 /*
 ================
-ProximityAxis::Unknown5A8CC0
+ProximityAxis::AddExtent
 
 Puts an object's two endpoints in their places on the axis. The objects
 whose extents are open at the lower endpoint, and those whose lower
@@ -892,8 +892,7 @@ can collide goes on the touching list.
 ================
 */
 // FUNCTION: STBC 0x005a8cc0
-// DRAFT: inline budget: retail calls NiTList<int>'s AllocNode (0x486880) out of line (GetNext, 0x55B7C0, is, with the single-statement bodies unbraced), and the first push_back's _Buynode (0x5A9D00) and _Construct (0x5AA3D0); this build expands them. RemovePos (0x5AA410) is out of line through NiTList::Remove, as in retail. The searches, the open list and the two counting loops agree
-void ProximityAxis::Unknown5A8CC0( const ProximityEndpoint &lower, const ProximityEndpoint &upper, ProximityPairCounts *counts, ProximityObjectTable *table, std::list<ProximityPair> *touching ) {
+void ProximityAxis::AddExtent( const ProximityEndpoint &lower, const ProximityEndpoint &upper, ProximityPairCounts *counts, ProximityObjectTable *table, std::list<ProximityPair> *touching ) {
 	if ( numEndpoints + 2 > capacity )
 		Reserve( capacity + 0x40 );
 
@@ -941,12 +940,11 @@ void ProximityAxis::Unknown5A8CC0( const ProximityEndpoint &lower, const Proximi
 	}
 
 	int entry = lower.entry;
-	NiTListIterator pos = open.GetHeadPos();
-	while ( pos != 0 ) {
-		int other = open.GetNext( pos );
+	for ( NiTListIterator pos = open.GetHeadPos(); pos != 0; pos = open.GetNextPos( pos ) ) {
+		int other = open.Get( pos );
 		if ( counts->Increment( other, entry ) == 3 ) {
-			ObjectClass *a = table->entries[entry].object;
-			ObjectClass *b = table->entries[other].object;
+			ObjectClass *a = table->GetObject( entry );
+			ObjectClass *b = table->GetObject( other );
 			if ( ProximityManager::ObjectsInteract( a, b ) )
 				touching->push_front( ProximityPair( a, b ) );
 		}
@@ -958,8 +956,8 @@ void ProximityAxis::Unknown5A8CC0( const ProximityEndpoint &lower, const Proximi
 			if ( endpoints[i].isMin ) {
 				int other = endpoints[i].entry;
 				if ( counts->Increment( entry, other ) == 3 ) {
-					ObjectClass *a = table->entries[entry].object;
-					ObjectClass *b = table->entries[other].object;
+					ObjectClass *a = table->GetObject( entry );
+					ObjectClass *b = table->GetObject( other );
 					if ( ProximityManager::ObjectsInteract( a, b ) )
 						touching->push_front( ProximityPair( a, b ) );
 				}
@@ -1320,7 +1318,7 @@ void ProximityManager::SetMultiplayerPlayerCollisionsEnabled( bool enabled ) {
 
 		TGBufferStream stream;
 		char buffer[4];
-		stream.VirtualSlot60( buffer, sizeof( buffer ) );
+		stream.AttachBuffer( buffer, sizeof( buffer ) );
 		stream.WriteChar( COLLISION_ENABLED_MESSAGE );
 		stream.WriteBool( enabled );
 		message->SetData( buffer, stream.GetPos() );
@@ -1368,14 +1366,14 @@ void ProximityPairCounts::GetPair( int index, int *a, int *b ) {
 
 /*
 ================
-ProximityManager::VirtualSlot00
+ProximityManager::Serialize
 
 Writes the proximity checks that are in no set to the stream, between two
 markers; false when one fails.
 ================
 */
 // FUNCTION: STBC 0x005a9a20
-bool ProximityManager::VirtualSlot00( TGStream *stream ) {
+bool ProximityManager::Serialize( TGStream *stream ) {
 	for ( int i = 0; i < table.numEntries; i++ ) {
 		ProximityEntry entry = table.entries[i];
 		ObjectClass *object = entry.object;

@@ -490,7 +490,7 @@ The first lines of the sphere's script: its name and its creation.
 */
 // FUNCTION: STBC 0x0058d7d0
 bool BackdropSphere::WriteScriptCreate( FILE *file ) {
-	fprintf( file, "\t# Backdrop Sphere \"%s\"\n", name );
+	fprintf( file, "\t# Backdrop Sphere \"%s\"\n", GetName() );
 	fprintf( file, "\tkThis = App.BackdropSphere_Create()\n" );
 	return true;
 }
@@ -537,10 +537,10 @@ The lines that put the sphere in the set, rebuild it and close its script.
 // FUNCTION: STBC 0x0058d950
 bool BackdropSphere::WriteScriptEnd( FILE *file ) {
 	fprintf( file, "\tkThis.Rebuild()\n" );
-	fprintf( file, "\tpSet.AddBackdropToSet(kThis,\"%s\")\n", name );
+	fprintf( file, "\tpSet.AddBackdropToSet(kThis,\"%s\")\n", GetName() );
 	fprintf( file, "\tkThis.Update(0)\n" );
 	fprintf( file, "\tkThis = None\n" );
-	fprintf( file, "\t# End Backdrop Sphere \"%s\"\n\n", name );
+	fprintf( file, "\t# End Backdrop Sphere \"%s\"\n\n", GetName() );
 	return true;
 }
 

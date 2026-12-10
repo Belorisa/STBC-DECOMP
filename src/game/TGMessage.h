@@ -25,11 +25,12 @@
 
 class TGBufferStream;
 
-// How the resend delay grows with each retry; the names are invented.
+// How the resend delay grows with each retry (the App module's SWIG
+// constants TGMessage_TGMESSAGE_*_BACKOFF, which SWIG places in the class).
 enum tgBackoffType_t {
-	BACKOFF_CONSTANT	= 0,	// the factor, once the first resend has passed
-	BACKOFF_LINEAR		= 1,	// grows by the factor, back to it past MAX_BACKOFF_TIME
-	BACKOFF_EXPONENTIAL	= 2		// doubles, starting from the factor
+	TGMESSAGE_SAME_BACKOFF		= 0,	// the factor, once the first resend has passed
+	TGMESSAGE_LINEAR_BACKOFF	= 1,	// grows by the factor, back to it past MAX_BACKOFF_TIME
+	TGMESSAGE_DOUBLE_BACKOFF	= 2		// doubles, starting from the factor
 };
 
 // Where a linear backoff starts over.
@@ -55,7 +56,7 @@ public:
 					TGMessage( void );
 					TGMessage( const TGMessage &message );
 
-	virtual int		VirtualSlot00( void );
+	virtual int		GetType( void );			// the type byte Serialize writes first (name invented)
 	virtual			~TGMessage( void );
 	virtual int		Serialize( char *buffer, int bufferSize );
 	virtual bool	Merge( TGMessage *message );
@@ -141,13 +142,13 @@ protected:
 
 /*
 ================
-TGMessage::VirtualSlot00
+TGMessage::GetType
 
 The message's type byte.
 ================
 */
 // FUNCTION: STBC 0x006b9430
-inline int TGMessage::VirtualSlot00( void ) {
+inline int TGMessage::GetType( void ) {
 	return TGMESSAGE_TYPE;
 }
 

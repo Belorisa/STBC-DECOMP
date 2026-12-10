@@ -43,29 +43,32 @@ class NiTriShapeData;
 ================
 NiBezierHashOwner
 
-Holds the one NiBezierHash the tessellators share and frees it at exit.
-The class name is invented.
+Frees the one NiBezierHash the tessellators share, at exit. The class
+name is invented.
 
 Evidence: the static initialiser (0x8324B0) zeroes the pointer at
-0x9B2F80 and registers a destructor (0x8324D0) that deletes the cache
-through it. Nothing in retail stores a hash into it (the SDK's debug
-build, AnimOnly.exe, has the static object's constructor at 0x4D49C0
-store a new NiBezierHash into a pointer of its own). The owner is a
-global, not a static member of NiBezierPatch: that destructor has no
-destroy-once guard, which VC6 gives the exit destructors of static data
-members (the NiRTTI objects' at 0x832340).
+0x9B2F80 and registers a destructor (0x8324D0) that deletes the hash
+through it; neither reads the owner object. The pointer is a static of
+its own, not the owner's member (user's ruling, 2026-12-06): in the SDK's
+debug build (AnimOnly.exe) the owner's constructor (0x4D49C0) stores
+`new NiBezierHash` to the absolute 0x6FAC48, the owner object (0x6FAC3C)
+is empty, and the destructor (0x4D4AD0) and every Get caller read the
+pointer at 0x6FAC48. Retail's constructor stores 0 instead, and nothing
+in retail stores a hash into the pointer. No retail instruction reads the
+owner object, so its address is not known. The owner is a global, not a
+static member of NiBezierPatch: that destructor has no destroy-once
+guard, which VC6 gives the exit destructors of static data members (the
+NiRTTI objects' at 0x832340).
 ================
 */
+// the grid-point vertex cache the tessellators share (name invented)
+extern NiBezierHash *		vertexCache;
+
 class NiBezierHashOwner {
 public:
-							NiBezierHashOwner() { cache = 0; }
-							~NiBezierHashOwner() { delete cache; }
-
-	NiBezierHash *			cache;
+							NiBezierHashOwner() { vertexCache = 0; }
+							~NiBezierHashOwner() { delete vertexCache; }
 };
-
-// the grid-point vertex cache the tessellators share (name invented)
-extern NiBezierHashOwner	vertexCache;
 
 // FUNCTION: STBC 0x8326A0 ??_GNiBezierPatch@@UAEPAXI@Z
 class NiBezierPatch : public NiAVObject {
@@ -163,7 +166,7 @@ public:
 	void					SetTextureSets( unsigned short textureSets_ ) {
 								textureSets = textureSets_;
 								if ( textureCoordinates ) {
-									textureCoordinates->Unknown83A680( textureSets_ );
+									textureCoordinates->Reset( textureSets_ );
 								}
 							}
 	// sets the ADAPTIVE flag and retessellates when it changes (name invented)

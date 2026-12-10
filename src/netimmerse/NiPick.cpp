@@ -39,7 +39,7 @@ NiPick::NiPick() {
 	coordinateType = WORLD_COORDINATES;
 	frontOnly = true;
 	observeAppCullFlag = false;
-	unknown12 = false;
+	useOBBs = false;
 	root = 0;
 	returnTexture = false;
 	returnNormal = false;

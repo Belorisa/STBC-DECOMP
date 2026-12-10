@@ -56,7 +56,7 @@ NiDynamicEffect::NiDynamicEffect() {
 	on = true;
 	index = nextIndex;
 	nextIndex++;
-	unknownD0 = 0;
+	pushCount = 0;
 	revision = 1;
 }
 
@@ -137,7 +137,7 @@ The clone gets its own index and affects no nodes.
 // FUNCTION: STBC 0x7E24D0
 void NiDynamicEffect::CopyMembers( NiDynamicEffect *dest ) {
 	NiAVObject::CopyMembers( dest );
-	dest->unknownD0 = unknownD0;
+	dest->pushCount = pushCount;
 	dest->revision = revision;
 }
 

@@ -48,8 +48,8 @@ public:
 	virtual bool	IsTypeOf( int type );
 	virtual bool	Serialize( TGStream *stream );
 	// The wrapped instance, with a new reference.
-	// FUNCTION: STBC 0x006d4ad0 ?VirtualSlot08@TGPythonInstanceWrapper@@UAEPAU_object@@XZ @game/TGPythonInstanceWrapper
-	virtual PyObject *	VirtualSlot08( void ) { Py_INCREF( instance ); return instance; }
+	// FUNCTION: STBC 0x006d4ad0 ?GetPythonInstance@TGPythonInstanceWrapper@@UAEPAU_object@@XZ @game/TGPythonInstanceWrapper
+	virtual PyObject *	GetPythonInstance( void ) { Py_INCREF( instance ); return instance; }
 	// FUNCTION: STBC 0x006d4a90 ?GetClassName@TGPythonInstanceWrapper@@UAEPADXZ @game/TGPythonInstanceWrapper
 	virtual char *	GetClassName( void ) { return "TGPythonInstanceWrapper"; }
 	// FUNCTION: STBC 0x006d4aa0 ?GetSwigTypeName@TGPythonInstanceWrapper@@UAEPADXZ @game/TGPythonInstanceWrapper

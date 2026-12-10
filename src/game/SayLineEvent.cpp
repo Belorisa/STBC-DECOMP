@@ -274,6 +274,8 @@ SayLineEvent::~SayLineEvent( void ) {
 /*
 ================
 SayLineEvent::Copy
+
+Copies the line and the flag at 0x2C from the other event.
 ================
 */
 // FUNCTION: STBC 0x00675670

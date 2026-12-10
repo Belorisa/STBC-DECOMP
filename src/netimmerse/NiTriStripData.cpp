@@ -68,7 +68,6 @@ surfaceNormal (name invented; fits the /Od frame order).
 ================
 */
 // FUNCTION: STBC 0x80D1B0 ?CalculateNormals@NiTriStripData@@UAEXXZ
-// PARKED: x87 code selection at the first inline UnitizeVector: x * length with length in st(0) after the join (0.0f or 1.0f / length) loads x and multiplies st(1) here, retail duplicates length and multiplies by [x]; the out-of-line copy (0x80D870) matches and the census of byte-neutral spellings before the site (cards) never moves it
 void NiTriStripData::CalculateNormals() {
 	CreateNormals( true );
 

@@ -35,7 +35,9 @@ public:
 	virtual					~WarpTrail();
 
 	// Updates the trail's subtree and its parents' bounds: NiAVObject's
-	// Update, made virtual here (slot 44; the name is a placeholder).
+	// Update, made virtual here (slot 44; the name is a placeholder). Not
+	// a base's virtual: NiBillboardNode's and NiNode's vtables end at slot
+	// 43, as ViewScreenNode's own slot 44 shows too.
 	virtual void			VirtualSlot44( float time );
 };
 

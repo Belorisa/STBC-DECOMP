@@ -87,7 +87,7 @@
 // FUNCTION: STBC 0x007be260 _$E185
 
 // DATA: STBC 0x9A0F08
-unsigned int *NiKeyboard::keyMap;
+NiKeyboard::KeyCode *NiKeyboard::virtualKeyTable;
 
 /*
 ================
@@ -106,109 +106,109 @@ NiKeyboard::NiKeyboard() {
 	GetKeyboardState( keyState );
 	capsLock = keyState[VK_CAPITAL] != 0;
 
-	if ( !keyMap ) {
-		keyMap = new unsigned int[256];
-		memset( keyMap, 0, 256 * sizeof( unsigned int ) );
-		keyMap[VK_BACK] = 8;
-		keyMap[VK_TAB] = 9;
-		keyMap[VK_RETURN] = 13;
-		keyMap[VK_SHIFT] = 16;
-		keyMap[VK_CONTROL] = 17;
-		keyMap[VK_MENU] = 18;
-		keyMap[VK_PAUSE] = 19;
-		keyMap[VK_CAPITAL] = 20;
-		keyMap[VK_ESCAPE] = 10;
-		keyMap[VK_SPACE] = 32;
-		keyMap[VK_PRIOR] = 33;
-		keyMap[VK_NEXT] = 34;
-		keyMap[VK_END] = 35;
-		keyMap[VK_HOME] = 36;
-		keyMap[VK_LEFT] = 37;
-		keyMap[VK_UP] = 38;
-		keyMap[VK_RIGHT] = 39;
-		keyMap[VK_DOWN] = 40;
-		keyMap[VK_SNAPSHOT] = 44;
-		keyMap[VK_INSERT] = 45;
-		keyMap[VK_DELETE] = 46;
-		keyMap['0'] = 48;
-		keyMap['1'] = 49;
-		keyMap['2'] = 50;
-		keyMap['3'] = 51;
-		keyMap['4'] = 52;
-		keyMap['5'] = 53;
-		keyMap['6'] = 54;
-		keyMap['7'] = 55;
-		keyMap['8'] = 56;
-		keyMap['9'] = 57;
-		keyMap['A'] = 65;
-		keyMap['B'] = 66;
-		keyMap['C'] = 67;
-		keyMap['D'] = 68;
-		keyMap['E'] = 69;
-		keyMap['F'] = 70;
-		keyMap['G'] = 71;
-		keyMap['H'] = 72;
-		keyMap['I'] = 73;
-		keyMap['J'] = 74;
-		keyMap['K'] = 75;
-		keyMap['L'] = 76;
-		keyMap['M'] = 77;
-		keyMap['N'] = 78;
-		keyMap['O'] = 79;
-		keyMap['P'] = 80;
-		keyMap['Q'] = 81;
-		keyMap['R'] = 82;
-		keyMap['S'] = 83;
-		keyMap['T'] = 84;
-		keyMap['U'] = 85;
-		keyMap['V'] = 86;
-		keyMap['W'] = 87;
-		keyMap['X'] = 88;
-		keyMap['Y'] = 89;
-		keyMap['Z'] = 90;
-		keyMap[VK_LWIN] = 91;
-		keyMap[VK_RWIN] = 92;
-		keyMap[VK_APPS] = 93;
-		keyMap[VK_NUMPAD0] = 96;
-		keyMap[VK_NUMPAD1] = 97;
-		keyMap[VK_NUMPAD2] = 98;
-		keyMap[VK_NUMPAD3] = 99;
-		keyMap[VK_NUMPAD4] = 100;
-		keyMap[VK_NUMPAD5] = 101;
-		keyMap[VK_NUMPAD6] = 102;
-		keyMap[VK_NUMPAD7] = 103;
-		keyMap[VK_NUMPAD8] = 104;
-		keyMap[VK_NUMPAD9] = 105;
-		keyMap[VK_MULTIPLY] = 106;
-		keyMap[VK_ADD] = 107;
-		keyMap[VK_SUBTRACT] = 109;
-		keyMap[VK_DECIMAL] = 110;
-		keyMap[VK_DIVIDE] = 111;
-		keyMap[VK_F1] = 112;
-		keyMap[VK_F2] = 113;
-		keyMap[VK_F3] = 114;
-		keyMap[VK_F4] = 115;
-		keyMap[VK_F5] = 116;
-		keyMap[VK_F6] = 117;
-		keyMap[VK_F7] = 118;
-		keyMap[VK_F8] = 119;
-		keyMap[VK_F9] = 120;
-		keyMap[VK_F10] = 121;
-		keyMap[VK_F11] = 122;
-		keyMap[VK_F12] = 123;
-		keyMap[VK_NUMLOCK] = 95;
-		keyMap[VK_SCROLL] = 124;
-		keyMap[0xBA /* ';' */] = 21;
-		keyMap[0xBB /* '=' */] = 22;
-		keyMap[0xBC /* ',' */] = 23;
-		keyMap[0xBD /* '-' */] = 24;
-		keyMap[0xBE /* '.' */] = 25;
-		keyMap[0xBF /* '/' */] = 26;
-		keyMap[0xC0 /* '`' */] = 27;
-		keyMap[0xDB /* '[' */] = 28;
-		keyMap[0xDC /* '\' */] = 29;
-		keyMap[0xDD /* ']' */] = 30;
-		keyMap[0xDE /* "'" */] = 31;
+	if ( !virtualKeyTable ) {
+		virtualKeyTable = new KeyCode[256];
+		memset( virtualKeyTable, 0, 256 * sizeof( KeyCode ) );
+		virtualKeyTable[VK_BACK] = KEY_BACK;
+		virtualKeyTable[VK_TAB] = KEY_TAB;
+		virtualKeyTable[VK_RETURN] = KEY_RETURN;
+		virtualKeyTable[VK_SHIFT] = KEY_SHIFT;
+		virtualKeyTable[VK_CONTROL] = KEY_CONTROL;
+		virtualKeyTable[VK_MENU] = KEY_MENU;
+		virtualKeyTable[VK_PAUSE] = KEY_PAUSE;
+		virtualKeyTable[VK_CAPITAL] = KEY_CAPITAL;
+		virtualKeyTable[VK_ESCAPE] = KEY_ESCAPE;
+		virtualKeyTable[VK_SPACE] = KEY_SPACE;
+		virtualKeyTable[VK_PRIOR] = KEY_PRIOR;
+		virtualKeyTable[VK_NEXT] = KEY_NEXT;
+		virtualKeyTable[VK_END] = KEY_END;
+		virtualKeyTable[VK_HOME] = KEY_HOME;
+		virtualKeyTable[VK_LEFT] = KEY_LEFT;
+		virtualKeyTable[VK_UP] = KEY_UP;
+		virtualKeyTable[VK_RIGHT] = KEY_RIGHT;
+		virtualKeyTable[VK_DOWN] = KEY_DOWN;
+		virtualKeyTable[VK_SNAPSHOT] = KEY_SNAPSHOT;
+		virtualKeyTable[VK_INSERT] = KEY_INSERT;
+		virtualKeyTable[VK_DELETE] = KEY_DELETE;
+		virtualKeyTable['0'] = KEY_0;
+		virtualKeyTable['1'] = KEY_1;
+		virtualKeyTable['2'] = KEY_2;
+		virtualKeyTable['3'] = KEY_3;
+		virtualKeyTable['4'] = KEY_4;
+		virtualKeyTable['5'] = KEY_5;
+		virtualKeyTable['6'] = KEY_6;
+		virtualKeyTable['7'] = KEY_7;
+		virtualKeyTable['8'] = KEY_8;
+		virtualKeyTable['9'] = KEY_9;
+		virtualKeyTable['A'] = KEY_A;
+		virtualKeyTable['B'] = KEY_B;
+		virtualKeyTable['C'] = KEY_C;
+		virtualKeyTable['D'] = KEY_D;
+		virtualKeyTable['E'] = KEY_E;
+		virtualKeyTable['F'] = KEY_F;
+		virtualKeyTable['G'] = KEY_G;
+		virtualKeyTable['H'] = KEY_H;
+		virtualKeyTable['I'] = KEY_I;
+		virtualKeyTable['J'] = KEY_J;
+		virtualKeyTable['K'] = KEY_K;
+		virtualKeyTable['L'] = KEY_L;
+		virtualKeyTable['M'] = KEY_M;
+		virtualKeyTable['N'] = KEY_N;
+		virtualKeyTable['O'] = KEY_O;
+		virtualKeyTable['P'] = KEY_P;
+		virtualKeyTable['Q'] = KEY_Q;
+		virtualKeyTable['R'] = KEY_R;
+		virtualKeyTable['S'] = KEY_S;
+		virtualKeyTable['T'] = KEY_T;
+		virtualKeyTable['U'] = KEY_U;
+		virtualKeyTable['V'] = KEY_V;
+		virtualKeyTable['W'] = KEY_W;
+		virtualKeyTable['X'] = KEY_X;
+		virtualKeyTable['Y'] = KEY_Y;
+		virtualKeyTable['Z'] = KEY_Z;
+		virtualKeyTable[VK_LWIN] = KEY_LWIN;
+		virtualKeyTable[VK_RWIN] = KEY_RWIN;
+		virtualKeyTable[VK_APPS] = KEY_APPS;
+		virtualKeyTable[VK_NUMPAD0] = KEY_NUMPAD0;
+		virtualKeyTable[VK_NUMPAD1] = KEY_NUMPAD1;
+		virtualKeyTable[VK_NUMPAD2] = KEY_NUMPAD2;
+		virtualKeyTable[VK_NUMPAD3] = KEY_NUMPAD3;
+		virtualKeyTable[VK_NUMPAD4] = KEY_NUMPAD4;
+		virtualKeyTable[VK_NUMPAD5] = KEY_NUMPAD5;
+		virtualKeyTable[VK_NUMPAD6] = KEY_NUMPAD6;
+		virtualKeyTable[VK_NUMPAD7] = KEY_NUMPAD7;
+		virtualKeyTable[VK_NUMPAD8] = KEY_NUMPAD8;
+		virtualKeyTable[VK_NUMPAD9] = KEY_NUMPAD9;
+		virtualKeyTable[VK_MULTIPLY] = KEY_MULTIPLY;
+		virtualKeyTable[VK_ADD] = KEY_ADD;
+		virtualKeyTable[VK_SUBTRACT] = KEY_SUBTRACT;
+		virtualKeyTable[VK_DECIMAL] = KEY_DECIMAL;
+		virtualKeyTable[VK_DIVIDE] = KEY_DIVIDE;
+		virtualKeyTable[VK_F1] = KEY_F1;
+		virtualKeyTable[VK_F2] = KEY_F2;
+		virtualKeyTable[VK_F3] = KEY_F3;
+		virtualKeyTable[VK_F4] = KEY_F4;
+		virtualKeyTable[VK_F5] = KEY_F5;
+		virtualKeyTable[VK_F6] = KEY_F6;
+		virtualKeyTable[VK_F7] = KEY_F7;
+		virtualKeyTable[VK_F8] = KEY_F8;
+		virtualKeyTable[VK_F9] = KEY_F9;
+		virtualKeyTable[VK_F10] = KEY_F10;
+		virtualKeyTable[VK_F11] = KEY_F11;
+		virtualKeyTable[VK_F12] = KEY_F12;
+		virtualKeyTable[VK_NUMLOCK] = KEY_NUMLOCK;
+		virtualKeyTable[VK_SCROLL] = KEY_SCROLL;
+		virtualKeyTable[0xBA /* ';' */] = KEY_SEMICOLON;
+		virtualKeyTable[0xBB /* '=' */] = KEY_EQUALS;
+		virtualKeyTable[0xBC /* ',' */] = KEY_COMMA;
+		virtualKeyTable[0xBD /* '-' */] = KEY_MINUS;
+		virtualKeyTable[0xBE /* '.' */] = KEY_PERIOD;
+		virtualKeyTable[0xBF /* '/' */] = KEY_SLASH;
+		virtualKeyTable[0xC0 /* '`' */] = KEY_GRAVE;
+		virtualKeyTable[0xDB /* '[' */] = KEY_LBRACKET;
+		virtualKeyTable[0xDC /* '\' */] = KEY_BACKSLASH;
+		virtualKeyTable[0xDD /* ']' */] = KEY_RBRACKET;
+		virtualKeyTable[0xDE /* "'" */] = KEY_APOSTROPHE;
 	}
 }
 
@@ -221,8 +221,8 @@ Bug: the key table all keyboards share is freed and left dangling.
 */
 // FUNCTION: STBC 0x7BDC70
 NiKeyboard::~NiKeyboard() {
-	if ( keyMap ) {
-		delete [] keyMap;
+	if ( virtualKeyTable ) {
+		delete [] virtualKeyTable;
 	}
 }
 
@@ -232,8 +232,8 @@ NiKeyboard::NiTranslateKeyCode
 ================
 */
 // FUNCTION: STBC 0x7BDC90
-unsigned int NiKeyboard::NiTranslateKeyCode( unsigned int virtualKey ) {
-	return keyMap[virtualKey & 0xFF];
+NiKeyboard::KeyCode NiKeyboard::NiTranslateKeyCode( unsigned char virtualKey ) {
+	return virtualKeyTable[virtualKey];
 }
 
 /*
@@ -242,8 +242,8 @@ NiKeyboard::GetModifiers
 ================
 */
 // FUNCTION: STBC 0x7BDCB0
-unsigned int NiKeyboard::GetModifiers( unsigned int unused ) {
-	unsigned int modifiers = 0;
+long NiKeyboard::GetModifiers( long unused ) {
+	long modifiers = 0;
 	if ( keysDown[VK_CONTROL >> 3] & ( 1 << ( VK_CONTROL & 7 ) ) ) {
 		modifiers = 1;
 	}
@@ -270,12 +270,12 @@ Caps lock counts as down while it is toggled on. Key 0 is never down.
 ================
 */
 // FUNCTION: STBC 0x7BDCF0
-bool NiKeyboard::KeyIsDown( int key ) {
+bool NiKeyboard::KeyIsDown( KeyCode key ) {
 	if ( key ) {
 		if ( ( keysDown[key >> 3] >> ( key & 7 ) ) & 1 ) {
 			return true;
 		}
-		if ( key == VK_CAPITAL ) {
+		if ( key == KEY_CAPITAL ) {
 			return capsLock;
 		}
 	}
@@ -288,7 +288,7 @@ NiKeyboard::RecordKeyPress
 ================
 */
 // FUNCTION: STBC 0x7BDD30
-void NiKeyboard::RecordKeyPress( int key ) {
+void NiKeyboard::RecordKeyPress( KeyCode key ) {
 	keysDown[key >> 3] |= 1 << ( key & 7 );
 }
 
@@ -298,9 +298,9 @@ NiKeyboard::RecordKeyRelease
 ================
 */
 // FUNCTION: STBC 0x7BDD50
-void NiKeyboard::RecordKeyRelease( int key ) {
+void NiKeyboard::RecordKeyRelease( KeyCode key ) {
 	keysDown[key >> 3] &= ~( 1 << ( key & 7 ) );
-	if ( key == VK_CAPITAL ) {
+	if ( key == KEY_CAPITAL ) {
 		capsLock = !capsLock;
 	}
 }

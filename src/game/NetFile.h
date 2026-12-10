@@ -50,15 +50,16 @@ class TGStream;
 #define ET_SYSTEM_CHECKSUM_COMPLETE		0x8000E8
 #define ET_CANCEL_CONNECT				0x8000EB
 
-// The first byte of the script check's messages (invented names; the
-// values are ReceiveMessageHandler's cases and the senders' first bytes).
-#define NETFILE_CHECKSUM_REQUEST_MESSAGE	0x20	// the host asks for a directory's checksums
-#define NETFILE_CHECKSUM_MESSAGE			0x21	// a player's checksums
-#define NETFILE_SYSTEM_CHECKSUM_FAIL_MESSAGE	0x22	// the player can't play: a system file differs
-#define NETFILE_VERSION_DIFFERENT_MESSAGE	0x23	// the player can't play: another version
-#define NETFILE_FILE_MESSAGE				0x25	// a file's name and contents
-#define NETFILE_FILE_RECEIVED_MESSAGE		0x27	// the player asks for the next file
-#define NETFILE_FILES_DONE_MESSAGE			0x28	// no files are left to send
+// The first byte of the script check's messages (the App module's SWIG
+// constants, which number them on from the game's messages; the values are
+// ReceiveMessageHandler's cases and the senders' first bytes).
+#define DO_CHECKSUM_MESSAGE			0x20	// the host asks for a directory's checksums
+#define CHECKSUM_MESSAGE			0x21	// a player's checksums
+#define SYSTEM_CHECKSUM_FAILED		0x22	// the player can't play: a system file differs
+#define VERSION_DIFFERENT			0x23	// the player can't play: another version
+#define FILE_MESSAGE				0x25	// a file's name and contents
+#define FILE_RECEIVED_ACK_MESSAGE	0x27	// the player asks for the next file
+#define SEND_FILE_COMPLETED_MESSAGE	0x28	// no files are left to send
 
 // The boot reason the network takes when the script check fails (invented
 // name; TGNetwork's bootReason_t stops at 5).
@@ -219,7 +220,7 @@ protected:
 	// Deletes the player's message list, if there is one (invented name).
 	void			DeleteMessageList( int playerID );
 
-	bool			unknown14;			// 0x14
+	bool			receiveFileWarned;	// 0x14 the "Receive File Warning" dialog was shown for this check; a checksum request clears it (name invented)
 	bool			unknown15;			// 0x15
 	NiTMap<int, TGMessage *>	sentMessages;		// 0x18 by player: the copy of the last message sent it (owned)
 	NiTMap<int, NiTList<TGMessage *> *>	messageLists;	// 0x28 by player (owned lists of owned messages)

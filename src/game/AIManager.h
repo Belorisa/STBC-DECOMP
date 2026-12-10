@@ -42,8 +42,8 @@ struct AIManagerEntry {
 	ArtificialIntelligence *	ai;		// 0x00
 	bool			building;			// 0x04 true until the AI is done building (invented name)
 	bool			unknown05;			// 0x05 AddAI's bool
-	bool			unknown06;			// 0x06 set while the AI waits its turn in a frame
-	float			unknown08;			// 0x08 -1 at first
+	bool			updatedThisRound;			// 0x06 updated in this round of turns: Update gives the others theirs first (name invented)
+	float			lastUpdateTime;			// 0x08 the game time UpdateAI last gave the entry; -1 at first (name invented)
 };
 
 // invented name
@@ -58,7 +58,9 @@ public:
 	// is building, until the frame time passes time; acts on the update
 	// status (invented name).
 	static void		UpdateAI( double time, AIManagerEntry *entry );
-	int				Unknown472660( void );
+	// Updates the AIs of type 9, which get a turn every frame; returns how
+	// many (name invented).
+	int				UpdateEveryFrameAIs( void );
 
 	// Files the AI and returns its ID.
 	long			AddAI( ArtificialIntelligence *ai, bool unknown );
@@ -89,7 +91,7 @@ protected:
 	NiTArray<AIManagerEntry *>	entries;	// 0x00
 	ArtificialIntelligence *	updatingAI;	// 0x18 the AI being updated (invented name)
 	bool			deleteUpdatingAI;		// 0x1C RemoveAI deferred deleting it (invented name)
-	float			unknown20;				// 0x20 a frame time
+	float			lastUpdateTime;				// 0x20 the system time of the last Update (name invented)
 };
 
 extern AIManager	aiManager;		// invented name
@@ -103,7 +105,7 @@ inline AIManagerEntry::AIManagerEntry( ArtificialIntelligence *ai_, bool unknown
 	ai = ai_;
 	building = true;
 	unknown05 = unknown05_;
-	unknown08 = -1.0f;
+	lastUpdateTime = -1.0f;
 }
 
 #endif /* !__AIMANAGER_H__ */

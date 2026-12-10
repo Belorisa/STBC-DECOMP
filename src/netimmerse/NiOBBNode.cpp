@@ -98,7 +98,7 @@ a leaf.
 */
 // FUNCTION: STBC 0x8282F0
 void NiOBBNode::CreateRecursive( NiOBBRoot *root, const unsigned short *triList, const NiPoint3 *vertices,
-					   const NiPoint3 *worldVertices, const float *areas, const NiPoint3 *centroids, int i0, int i1,
+					   const NiPoint3 *worldVertices, float *areas, NiPoint3 *centroids, int i0, int i1,
 					   int *indices, int *scratch, int binSize ) {
 	ComputeOBB( root, triList, vertices, areas, centroids, i0, i1, indices );
 
@@ -133,8 +133,8 @@ NiOBBNode::ComputeOBB
 */
 // FUNCTION: STBC 0x828500
 // Gamebryo 1.2.2: NiOBBNode::ComputeOBB
-void NiOBBNode::ComputeOBB( NiOBBRoot *root, const unsigned short *triList, const NiPoint3 *vertices, const float *areas,
-						const NiPoint3 *centroids, int i0, int i1, const int *indices ) {
+void NiOBBNode::ComputeOBB( NiOBBRoot *root, const unsigned short *triList, const NiPoint3 *vertices, float *areas,
+						NiPoint3 *centroids, int i0, int i1, int *indices ) {
 	NiPoint3 &center = box.center;
 	NiPoint3 *axis = box.axis;
 	float *extent = box.extent;
@@ -203,8 +203,8 @@ The covariance of each triangle is taken over its vertices and centroid.
 */
 // FUNCTION: STBC 0x828A40
 // Gamebryo 1.2.2: NiOBBNode::ComputeCovarianceAndMean
-NiMatrix3 NiOBBNode::ComputeCovarianceAndMean( const unsigned short *triList, const NiPoint3 *vertices, const float *areas,
-										const NiPoint3 *centroids, int i0, int i1, const int *indices ) {
+NiMatrix3 NiOBBNode::ComputeCovarianceAndMean( const unsigned short *triList, const NiPoint3 *vertices, float *areas,
+										NiPoint3 *centroids, int i0, int i1, int *indices ) {
 	NiPoint3 sum( 0.0f, 0.0f, 0.0f );
 	float totalArea = 0.0f;
 	float sumProducts[6] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };	// xx, xy, xz, yy, yz, zz
@@ -257,7 +257,7 @@ range falls in. The name is Gamebryo 1.1.2's (NiOBBNode.h).
 */
 // FUNCTION: STBC 0x828D90
 // Gamebryo 1.2.2: NiOBBNode::DivideTriangles
-void NiOBBNode::DivideTriangles( const NiPoint3 *centroids, int i0, int i1, const int *indices, int &j0, int &j1, int *scratch ) {
+void NiOBBNode::DivideTriangles( NiPoint3 *centroids, int i0, int i1, int *indices, int &j0, int &j1, int *scratch ) {
 	int i;
 	int middle = ( i0 + i1 ) / 2;
 

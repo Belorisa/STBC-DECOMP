@@ -11,5 +11,7 @@
   "gamebryo_sdk": "C:/Recomp/gamebryo-1.1.2/sdk",
   "gamebryo_appframeworks": "C:/Recomp/gamebryo-1.1.2/AppFrameworks",
   "gamebryo_bsim": "C:/Recomp/gamebryo-1.1.2/bsim_stbc.tsv",
-  "swon_funcs": "C:/Recomp/swon-full/tesla_pt_funcs.tsv"
+  "swon_funcs": "C:/Recomp/swon-full/tesla_pt_funcs.tsv",
+  "daoc": "C:/Recomp/dark age/extracted/game.dll",
+  "tms": "C:/Recomp/Tenis/extracted/tms.exe"
 }

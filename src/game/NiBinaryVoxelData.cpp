@@ -359,7 +359,7 @@ side as one or two triangles.
 ================
 */
 // FUNCTION: STBC 0x004a6090
-// DRAFT: inline budget: retail expands the first crossing's direction constructor (ours' share 46, needs 47) and the third edge's first back copy (ours has 16 left there, needs 57); retail's back == 0 return jumps to the final return true; onPlane's product temporaries sit in other frame slots
+// PARKED: inline budget: retail expands the third edge's first crossing's copy of point0 into frontPoints (c2trace [69/80]: 13 left, operator= costs 57; whatif own cost +22..+24 tuples flips it alone); the crossings' quotients are ClipNeg's two statements (retail's fchs before fdivp)
 bool NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside( VoxelPackedBsp *nodes, NiPlane *planes, const NiPoint3 *point0, const NiPoint3 *point1, const NiPoint3 *point2 ) {
 	NiPlane &splitter = planes[plane];
 	float distance0 = splitter.Distance( *point0 );
@@ -367,16 +367,16 @@ bool NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside( VoxelPackedBsp *nodes,
 	float distance2 = splitter.Distance( *point2 );
 	// BUG: the two tests for a triangle on one side leave out the third corner
 	if ( distance0 >= -EPSILON && distance1 >= -EPSILON ) {
-		if ( front == 0 ) {
-			return false;
+		if ( front != 0 ) {
+			return nodes[front].IsTriangleInside( nodes, planes, point0, point1, point2 );
 		}
-		return nodes[front].IsTriangleInside( nodes, planes, point0, point1, point2 );
+		return false;
 	}
 	if ( distance0 <= EPSILON && distance1 <= EPSILON ) {
-		if ( back == 0 ) {
-			return true;
+		if ( back != 0 ) {
+			return nodes[back].IsTriangleInside( nodes, planes, point0, point1, point2 );
 		}
-		return nodes[back].IsTriangleInside( nodes, planes, point0, point1, point2 );
+		return true;
 	}
 	// BUG: redundant: the test above has returned for these distances
 	if ( back == 0 && distance0 <= EPSILON && distance1 <= EPSILON ) {
@@ -396,19 +396,20 @@ bool NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside( VoxelPackedBsp *nodes,
 	// the edge from point0 to point1
 	if ( isOnPlane0 || isOnPlane1 ) {
 		if ( isOnPlane0 && isOnPlane1 ) {
-			frontPoints[frontCount++] = *point1;
 			backPoints[backCount++] = *point1;
-		} else if ( ( isOnPlane0 ? distance1 : distance0 ) > 0.0f ) {
 			frontPoints[frontCount++] = *point1;
+		} else if ( ( isOnPlane0 ? distance1 : distance0 ) <= 0.0f ) {
+			backPoints[backCount++] = *point1;
 		} else {
-			backPoints[backCount++] = *point1;
+			frontPoints[frontCount++] = *point1;
 		}
 	} else if ( distance1 >= 0.0f ) {
 		if ( distance0 >= 0.0f ) {
 			frontPoints[frontCount++] = *point1;
 		} else {
 			NiPoint3 direction = *point1 - *point0;
-			float t = ( *point0 - onPlane ).Dot( normal ) / -direction.Dot( normal );
+			float t = ( *point0 - onPlane ).Dot( normal );
+			t = t / ( 0.0f - normal.Dot( direction ) );
 			NiPoint3 crossing = direction * t + *point0;
 			frontPoints[frontCount++] = crossing;
 			frontPoints[frontCount++] = *point1;
@@ -416,7 +417,8 @@ bool NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside( VoxelPackedBsp *nodes,
 		}
 	} else if ( distance0 >= 0.0f ) {
 		NiPoint3 direction = *point1 - *point0;
-		float t = ( *point0 - onPlane ).Dot( normal ) / -direction.Dot( normal );
+		float t = ( *point0 - onPlane ).Dot( normal );
+		t = t / ( 0.0f - normal.Dot( direction ) );
 		NiPoint3 crossing = direction * t + *point0;
 		frontPoints[frontCount++] = crossing;
 		backPoints[backCount++] = crossing;
@@ -428,19 +430,20 @@ bool NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside( VoxelPackedBsp *nodes,
 	// the edge from point1 to point2
 	if ( isOnPlane1 || isOnPlane2 ) {
 		if ( isOnPlane1 && isOnPlane2 ) {
-			frontPoints[frontCount++] = *point2;
 			backPoints[backCount++] = *point2;
-		} else if ( ( isOnPlane1 ? distance2 : distance1 ) > 0.0f ) {
 			frontPoints[frontCount++] = *point2;
+		} else if ( ( isOnPlane1 ? distance2 : distance1 ) <= 0.0f ) {
+			backPoints[backCount++] = *point2;
 		} else {
-			backPoints[backCount++] = *point2;
+			frontPoints[frontCount++] = *point2;
 		}
 	} else if ( distance2 >= 0.0f ) {
 		if ( distance1 >= 0.0f ) {
 			frontPoints[frontCount++] = *point2;
 		} else {
 			NiPoint3 direction = *point2 - *point1;
-			float t = ( *point1 - onPlane ).Dot( normal ) / -direction.Dot( normal );
+			float t = ( *point1 - onPlane ).Dot( normal );
+			t = t / ( 0.0f - normal.Dot( direction ) );
 			NiPoint3 crossing = direction * t + *point1;
 			frontPoints[frontCount++] = crossing;
 			frontPoints[frontCount++] = *point2;
@@ -448,7 +451,8 @@ bool NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside( VoxelPackedBsp *nodes,
 		}
 	} else if ( distance1 >= 0.0f ) {
 		NiPoint3 direction = *point2 - *point1;
-		float t = ( *point1 - onPlane ).Dot( normal ) / -direction.Dot( normal );
+		float t = ( *point1 - onPlane ).Dot( normal );
+		t = t / ( 0.0f - normal.Dot( direction ) );
 		NiPoint3 crossing = direction * t + *point1;
 		frontPoints[frontCount++] = crossing;
 		backPoints[backCount++] = crossing;
@@ -460,19 +464,20 @@ bool NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside( VoxelPackedBsp *nodes,
 	// the edge from point2 to point0
 	if ( isOnPlane2 || isOnPlane0 ) {
 		if ( isOnPlane2 && isOnPlane0 ) {
-			frontPoints[frontCount++] = *point0;
 			backPoints[backCount++] = *point0;
-		} else if ( ( isOnPlane2 ? distance0 : distance2 ) > 0.0f ) {
 			frontPoints[frontCount++] = *point0;
+		} else if ( ( isOnPlane2 ? distance0 : distance2 ) <= 0.0f ) {
+			backPoints[backCount++] = *point0;
 		} else {
-			backPoints[backCount++] = *point0;
+			frontPoints[frontCount++] = *point0;
 		}
 	} else if ( distance0 >= 0.0f ) {
 		if ( distance2 >= 0.0f ) {
 			frontPoints[frontCount++] = *point0;
 		} else {
 			NiPoint3 direction = *point0 - *point2;
-			float t = ( *point2 - onPlane ).Dot( normal ) / -direction.Dot( normal );
+			float t = ( *point2 - onPlane ).Dot( normal );
+			t = t / ( 0.0f - normal.Dot( direction ) );
 			NiPoint3 crossing = direction * t + *point2;
 			frontPoints[frontCount++] = crossing;
 			frontPoints[frontCount++] = *point0;
@@ -481,7 +486,8 @@ bool NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside( VoxelPackedBsp *nodes,
 	} else if ( distance2 >= 0.0f ) {
 		// retail's out-of-line calls here take the normal as Dot's object and the scale first
 		NiPoint3 direction = *point0 - *point2;
-		float t = normal.Dot( *point2 - onPlane ) / -normal.Dot( direction );
+		float t = normal.Dot( *point2 - onPlane );
+		t = t / ( 0.0f - normal.Dot( direction ) );
 		NiPoint3 crossing = *point2 + t * direction;
 		frontPoints[frontCount++] = crossing;
 		backPoints[backCount++] = crossing;
@@ -518,7 +524,6 @@ the points where the edges cross it.
 ================
 */
 // FUNCTION: STBC 0x004a6d50
-// DRAFT: calls and branches as retail; left is the crossing numerator: retail keeps a dead copy of its x term on the FPU (fld st(0) ... fstp st(0)) and sums the dots in another order (operand hash)
 void NiBinaryVoxelData::VoxelPackedBsp::ClipNeg( VoxelPackedBsp *nodes, NiPlane *planes, VoxelBsp::ClipedPoly *polygon, VoxelBsp::ClipedPoly **back ) {
 	NiPlane &splitter = planes[plane];
 	*back = NULL;
@@ -542,7 +547,8 @@ void NiBinaryVoxelData::VoxelPackedBsp::ClipNeg( VoxelPackedBsp *nodes, NiPlane 
 		} else if ( distance >= 0.0f ) {
 			if ( lastDistance < 0.0f ) {
 				NiPoint3 direction = vertex - last;
-				float t = ( last - onPlane ).Dot( splitter.GetNormal() ) / ( 0.0f - direction.Dot( splitter.GetNormal() ) );
+				float t = ( last - onPlane ).Dot( splitter.GetNormal() );
+				t = t / ( 0.0f - direction.Dot( splitter.GetNormal() ) );
 				NiPoint3 crossing = direction * t + last;
 				if ( *back == NULL ) {
 					*back = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
@@ -551,7 +557,8 @@ void NiBinaryVoxelData::VoxelPackedBsp::ClipNeg( VoxelPackedBsp *nodes, NiPlane 
 			}
 		} else if ( lastDistance >= 0.0f ) {
 			NiPoint3 direction = vertex - last;
-			float t = ( last - onPlane ).Dot( splitter.GetNormal() ) / ( 0.0f - direction.Dot( splitter.GetNormal() ) );
+			float t = ( last - onPlane ).Dot( splitter.GetNormal() );
+			t = t / ( 0.0f - direction.Dot( splitter.GetNormal() ) );
 			NiPoint3 crossing = direction * t + last;
 			if ( *back == NULL ) {
 				*back = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
@@ -622,7 +629,8 @@ void NiBinaryVoxelData::VoxelPackedBsp::ClipPosNeg( VoxelPackedBsp *nodes, NiPla
 				( *front )->vertices[( *front )->count++] = vertex;
 			} else {
 				NiPoint3 direction = vertex - last;
-				float t = ( last - onPlane ).Dot( splitter.GetNormal() ) / ( 0.0f - direction.Dot( splitter.GetNormal() ) );
+				float t = ( last - onPlane ).Dot( splitter.GetNormal() );
+				t = t / ( 0.0f - direction.Dot( splitter.GetNormal() ) );
 				NiPoint3 crossing = direction * t + last;
 				if ( *front == NULL ) {
 					*front = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
@@ -636,7 +644,8 @@ void NiBinaryVoxelData::VoxelPackedBsp::ClipPosNeg( VoxelPackedBsp *nodes, NiPla
 			}
 		} else if ( lastDistance >= 0.0f ) {
 			NiPoint3 direction = vertex - last;
-			float t = ( last - onPlane ).Dot( splitter.GetNormal() ) / ( 0.0f - direction.Dot( splitter.GetNormal() ) );
+			float t = ( last - onPlane ).Dot( splitter.GetNormal() );
+			t = t / ( 0.0f - direction.Dot( splitter.GetNormal() ) );
 			NiPoint3 crossing = direction * t + last;
 			if ( *front == NULL ) {
 				*front = new VoxelBsp::ClipedPoly( polygon->capacity + 1 );
@@ -835,7 +844,7 @@ that give edges to a cell with nothing in it. The name is invented.
 ================
 */
 // FUNCTION: STBC 0x004a7bd0
-// DRAFT: frame slots: the same frame size and the same slot groups, but retail puts tree's slot (refs 9 in our packer) before the group of the first pass's temporaries (refs 41), and swaps y, cell and index; in the second pass the bit clears diverge from the third on
+// PARKED: operand sort in the second pass's bit clears: where an argument is x + 1, y + 1 or z + 1, retail multiplies with the argument's term first ((z - 1) before (sizeY - 1)); here the argument is a temporary of smaller size (s3 against s4), so the sort puts sizeY first and the registers swap
 void NiBinaryVoxelData::BuildBits() {
 	int bitBytes = GetCellCount() / 8 + 1;
 	cellBits = new unsigned char[bitBytes];
@@ -857,12 +866,12 @@ void NiBinaryVoxelData::BuildBits() {
 	unsigned short x;
 	unsigned short y;
 	unsigned short z;
-	const VoxelPackedBsp *cell;
 	for ( z = 1; z < sizeZ; z++ ) {
 		for ( y = 1; y < sizeY; y++ ) {
 			for ( x = 1; x < sizeX; x++ ) {
-				unsigned char mask = 1 << ( index & 7 );
+				const VoxelPackedBsp *cell;
 				unsigned int byte = index >> 3;
+				unsigned char mask = 1 << ( index & 7 );
 				if ( VoxelIsInside( x, y, z ) ) {
 					cellBits[byte] |= mask;
 					edgeBits[0][byte] |= mask;
@@ -930,6 +939,7 @@ void NiBinaryVoxelData::BuildBits() {
 		for ( y = 0; y < sizeY; y++ ) {
 			for ( x = 0; x < sizeX; x++ ) {
 				unsigned int edges = GetSurfaceCrossings( x, y, z );
+				const VoxelPackedBsp *cell;
 				if ( edges != 0 ) {
 					if ( !VoxelIsInside( x, y, z ) && !VoxelIsBoundary( x, y, z, cell ) ) {
 						if ( edges & 0x1 ) {
@@ -1202,7 +1212,7 @@ void NiBinaryVoxelData::ConvertToOffsets() {
 		sliceRefs[i].ConvertToOffsets( slice );
 	}
 	do {
-		slice = slice->ConvertToOffsets( rows, surfaceRows, nodes );
+		slice = slice->ConvertToOffsets( (Inside *)rows, (Boundary *)surfaceRows, nodes );
 	} while ( (char *)slice < rows );
 }
 
@@ -1219,7 +1229,7 @@ void NiBinaryVoxelData::ConvertToPointers() {
 		sliceRefs[i].ConvertToPointers( slice );
 	}
 	do {
-		slice = slice->ConvertToPointers( rows, surfaceRows, nodes );
+		slice = slice->ConvertToPointers( (Inside *)rows, (Boundary *)surfaceRows, nodes );
 	} while ( (char *)slice < rows );
 }
 
@@ -1296,7 +1306,7 @@ centre towards each neighbour whose bit GetSurfaceCrossings sets.
 ================
 */
 // FUNCTION: STBC 0x004a9a40
-// DRAFT: inline set: retail expands NiPoint3's constructor and operator+ for more of the 26 directions than this build (42 calls against 36) and calls NiColor's constructor, SetEmittance and NiVertexColorProperty's constructor out of line
+// PARKED: inline budget: retail's set needs own cost about 3130-3138 (this source 3120): op+ of the 0x1000000 direction inlined with its result's constructor out of line, the last direction's constructor out of line; then the frame packs as retail's
 NiNode *NiBinaryVoxelData::CreateEdgeLines() {
 	NiNode *node = new NiNode;
 	float reach = cellSize * 0.4f;
@@ -1319,159 +1329,211 @@ NiNode *NiBinaryVoxelData::CreateEdgeLines() {
 				int vertex = 0;
 				if ( edges & 0x1 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( -reach, -reach, -reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x2 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( 0.0f, -reach, -reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x4 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( reach, -reach, -reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x8 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( -reach, 0.0f, -reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x10 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( 0.0f, 0.0f, -reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x20 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( reach, 0.0f, -reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x40 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( -reach, reach, -reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x80 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( 0.0f, reach, -reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x100 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( reach, reach, -reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x200 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( -reach, -reach, 0.0f );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x400 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( 0.0f, -reach, 0.0f );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x800 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( reach, -reach, 0.0f );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x1000 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( -reach, 0.0f, 0.0f );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x2000 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( reach, 0.0f, 0.0f );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x4000 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( -reach, reach, 0.0f );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x8000 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( 0.0f, reach, 0.0f );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x10000 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( reach, reach, 0.0f );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x20000 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( -reach, -reach, reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x40000 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( 0.0f, -reach, reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x80000 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( reach, -reach, reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x100000 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( -reach, 0.0f, reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x200000 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( 0.0f, 0.0f, reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x400000 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( reach, 0.0f, reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x800000 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( -reach, reach, reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x1000000 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( 0.0f, reach, reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				if ( edges & 0x2000000 ) {
 					vertices[vertex] = centre;
-					flags[vertex++] = true;
+					flags[vertex] = true;
+					vertex++;
 					vertices[vertex] = centre + NiPoint3( reach, reach, reach );
-					flags[vertex++] = false;
+					flags[vertex] = false;
+					vertex++;
 				}
 				node->AttachChild( new NiLines( count * 2, vertices, NULL, NULL, flags ), false );
 			}
@@ -1505,11 +1567,11 @@ NiAVObject *NiBinaryVoxelData::GetInsideVisualRep() const {
 			unsigned short runs = slice->GetSolidCount();
 			for ( int run = 0; run < runs; run++ ) {
 				Slice::Range *span = &spans[run];
-				Inside **rows = sliceRefs[z].slice->GetRows();
+				Slice::InsideEntry *rows = sliceRefs[z].slice->GetRows();
 				for ( unsigned short y = span->start; y < span->end; y++ ) {
 					float size = cellSize;
 					NiPoint3 origin = boundMin + NiPoint3( 0.0f, y * cellSize, z * size );
-					node->AttachChild( rows[y - span->start + span->firstRow]->GetVisualRep( origin, size ), false );
+					node->AttachChild( rows[y - span->start + span->firstRow].row->GetVisualRep( origin, size ), false );
 					solidRowLines++;
 				}
 			}
@@ -1541,11 +1603,11 @@ NiAVObject *NiBinaryVoxelData::GetBoundaryVisualRep() const {
 			const Slice::Range *spans = slice->GetSurfaceSpans();
 			for ( int run = 0; run < runs; run++ ) {
 				const Slice::Range *span = &spans[run];
-				Boundary **rows = sliceRefs[z].slice->GetSurfaceRows();
+				Slice::BoundaryEntry *rows = sliceRefs[z].slice->GetSurfaceRows();
 				for ( unsigned short y = span->start; y < span->end; y++ ) {
 					float size = cellSize;
 					NiPoint3 origin = boundMin + NiPoint3( 0.0f, y * cellSize, z * size );
-					node->AttachChild( rows[span->firstRow - span->start + y]->GetVisualRep( origin, size ), false );
+					node->AttachChild( rows[span->firstRow - span->start + y].row->GetVisualRep( origin, size ), false );
 					surfaceRowLines++;
 				}
 			}
@@ -1747,7 +1809,7 @@ NiBinaryVoxelData::Boundary::ConvertToPointers
 ================
 */
 // FUNCTION: STBC 0x004ab190
-void NiBinaryVoxelData::Boundary::ConvertToPointers( VoxelPackedBsp *nodes ) {
+void NiBinaryVoxelData::Boundary::ConvertToPointers( const VoxelPackedBsp *nodes ) {
 	for ( int i = 0; i < count; i++ ) {
 		spans[i].cells = nodes + (int)spans[i].cells;
 	}
@@ -1759,9 +1821,9 @@ NiBinaryVoxelData::Boundary::ConvertToOffsets
 ================
 */
 // FUNCTION: STBC 0x004ab1c0
-void NiBinaryVoxelData::Boundary::ConvertToOffsets( VoxelPackedBsp *nodes ) {
+void NiBinaryVoxelData::Boundary::ConvertToOffsets( const VoxelPackedBsp *nodes ) {
 	for ( int i = 0; i < count; i++ ) {
-		spans[i].cells = (VoxelPackedBsp *)( spans[i].cells - nodes );
+		spans[i].cells = (const VoxelPackedBsp *)( spans[i].cells - nodes );
 	}
 }
 
@@ -1874,7 +1936,7 @@ bool NiBinaryVoxelData::Slice::IsInside( unsigned short x, unsigned short y, uns
 		unsigned short first = span->start;
 		if ( y >= first ) {
 			if ( y < span->end ) {
-				return GetRows()[solidSpans[middle].firstRow - first + y]->IsInside( x, start, end );
+				return GetRows()[solidSpans[middle].firstRow - first + y].row->IsInside( x, start, end );
 			}
 			low = middle + 1;
 		} else {
@@ -1900,7 +1962,7 @@ bool NiBinaryVoxelData::Slice::IsInside( unsigned short x, unsigned short y ) co
 		unsigned short first = span->start;
 		if ( y >= first ) {
 			if ( y < span->end ) {
-				return GetRows()[solidSpans[middle].firstRow - first + y]->IsInside( x );
+				return GetRows()[solidSpans[middle].firstRow - first + y].row->IsInside( x );
 			}
 			low = middle + 1;
 		} else {
@@ -1913,10 +1975,12 @@ bool NiBinaryVoxelData::Slice::IsInside( unsigned short x, unsigned short y ) co
 /*
 ================
 NiBinaryVoxelData::Slice::IsBoundary
+
+The entry is held by reference: retail computes the address of the row's
+entry before pushing the arguments and reads the row after them.
 ================
 */
 // FUNCTION: STBC 0x004ab910 ?IsBoundary@Slice@NiBinaryVoxelData@@QBE_NGGAAG0AAPBUVoxelPackedBsp@2@@Z
-// PARKED: register allocation: solidCount (priority 105) and first (106) swap esi and edi against retail; the row pointer's address is taken before the pushes as retail
 bool NiBinaryVoxelData::Slice::IsBoundary( unsigned short x, unsigned short y, unsigned short &start, unsigned short &end, const VoxelPackedBsp *&cell ) const {
 	int high = GetSurfaceCount() - 1;
 	const Slice::Range *surfaceSpans = GetSurfaceSpans();
@@ -1927,8 +1991,9 @@ bool NiBinaryVoxelData::Slice::IsBoundary( unsigned short x, unsigned short y, u
 		unsigned short first = span->start;
 		if ( y >= first ) {
 			if ( y < span->end ) {
-				Boundary *const &row = GetSurfaceRows()[surfaceSpans[middle].firstRow - first + y];
-				return row->IsInside( x, start, end, cell );
+				// MATCH-PENDING: R17, the row's entry is held in a reference (`const BoundaryEntry &entry`, DamageTool.exe's entry type; the plain GetSurfaceRows()[...].row-> form gives 57.5, a pointer to the entry is identical) and GetRowCount / GetNumBoundaryEntries hold the runs' base in a local `runs`; DamageTool's out-of-line GetNumBoundaryEntries shows the last run's index cut to an unsigned short and the base as values of their own, not the base's form (as the earlier invented GetEndRow( runs, index ) helper, byte-identical): the reference and the base's spelling rest on the bytes alone
+				const BoundaryEntry &entry = GetSurfaceRows()[surfaceSpans[middle].firstRow - first + y];
+				return entry.row->IsInside( x, start, end, cell );
 			}
 			low = middle + 1;
 		} else {
@@ -1941,10 +2006,12 @@ bool NiBinaryVoxelData::Slice::IsBoundary( unsigned short x, unsigned short y, u
 /*
 ================
 NiBinaryVoxelData::Slice::IsBoundary
+
+The entry is held by reference: retail computes the address of the row's
+entry before pushing the arguments and reads the row after them.
 ================
 */
 // FUNCTION: STBC 0x004aba20 ?IsBoundary@Slice@NiBinaryVoxelData@@QBE_NGGAAPBUVoxelPackedBsp@2@@Z
-// PARKED: register allocation as GetSurfaceSpan: solidCount and first swap esi and edi against retail
 bool NiBinaryVoxelData::Slice::IsBoundary( unsigned short x, unsigned short y, const VoxelPackedBsp *&cell ) const {
 	int high = GetSurfaceCount() - 1;
 	const Slice::Range *surfaceSpans = GetSurfaceSpans();
@@ -1955,8 +2022,9 @@ bool NiBinaryVoxelData::Slice::IsBoundary( unsigned short x, unsigned short y, c
 		unsigned short first = span->start;
 		if ( y >= first ) {
 			if ( y < span->end ) {
-				Boundary *const &row = GetSurfaceRows()[surfaceSpans[middle].firstRow - first + y];
-				return row->IsInside( x, cell );
+				// MATCH-PENDING: R17, the row's entry is held in a reference (`const BoundaryEntry &entry`, DamageTool.exe's entry type; the plain GetSurfaceRows()[...].row-> form gives 57.5, a pointer to the entry is identical) and GetRowCount / GetNumBoundaryEntries hold the runs' base in a local `runs`; DamageTool's out-of-line GetNumBoundaryEntries shows the last run's index cut to an unsigned short and the base as values of their own, not the base's form (as the earlier invented GetEndRow( runs, index ) helper, byte-identical): the reference and the base's spelling rest on the bytes alone
+				const BoundaryEntry &entry = GetSurfaceRows()[surfaceSpans[middle].firstRow - first + y];
+				return entry.row->IsInside( x, cell );
 			}
 			low = middle + 1;
 		} else {
@@ -1972,20 +2040,20 @@ NiBinaryVoxelData::Slice::ConvertToPointers
 ================
 */
 // FUNCTION: STBC 0x004abb20
-// PARKED: retail's GetNumBoundaryEntries keeps &spans[solidCount] as its own base ([base + index*12]), this build folds solidCount + index; the first loop's registers swap (solid count ecx in retail)
-NiBinaryVoxelData::Slice *NiBinaryVoxelData::Slice::ConvertToPointers( char *rows, char *surfaceRows, VoxelPackedBsp *nodes ) {
-	Inside **solid = GetRows();
+// PARKED: operand order: the return's GetRows() sums the two run counts into the surface count's register in retail (add ebx, edx), into the solid count's here; the return's spelling doesn't move it (a commutative sort by symbol numbers)
+NiBinaryVoxelData::Slice *NiBinaryVoxelData::Slice::ConvertToPointers( Inside *rows, Boundary *surfaceRows, VoxelPackedBsp *nodes ) {
+	InsideEntry *solid = GetRows();
 	unsigned short count = GetRowCount();
 	for ( int i = 0; i < count; i++ ) {
-		solid[i] = (Inside *)( rows + (int)solid[i] );
+		solid[i].row = (Inside *)( (char *)rows + solid[i].offset );
 	}
-	Boundary **surface = GetSurfaceRows();
+	BoundaryEntry *surface = GetSurfaceRows();
 	count = GetNumBoundaryEntries();
 	for ( i = 0; i < count; i++ ) {
-		surface[i] = (Boundary *)( surfaceRows + (int)surface[i] );
-		surface[i]->ConvertToPointers( nodes );
+		surface[i].row = (Boundary *)( (char *)surfaceRows + surface[i].offset );
+		surface[i].row->ConvertToPointers( nodes );
 	}
-	return (Slice *)( GetSurfaceRows() + GetNumBoundaryEntries() );
+	return (Slice *)( GetRows() + GetRowCount() + GetNumBoundaryEntries() );
 }
 
 /*
@@ -1994,20 +2062,20 @@ NiBinaryVoxelData::Slice::ConvertToOffsets
 ================
 */
 // FUNCTION: STBC 0x004abcb0
-// PARKED: as ToPointers: GetNumBoundaryEntries folds solidCount + index where retail keeps the surface runs' base apart
-NiBinaryVoxelData::Slice *NiBinaryVoxelData::Slice::ConvertToOffsets( char *rows, char *surfaceRows, VoxelPackedBsp *nodes ) {
-	Inside **solid = GetRows();
+// PARKED: operand order, as ToPointers: the return's solid + surface count sum lands in the surface count's register in retail
+NiBinaryVoxelData::Slice *NiBinaryVoxelData::Slice::ConvertToOffsets( Inside *rows, Boundary *surfaceRows, VoxelPackedBsp *nodes ) {
+	InsideEntry *solid = GetRows();
 	unsigned short count = GetRowCount();
 	for ( int i = 0; i < count; i++ ) {
-		solid[i] = (Inside *)( (char *)solid[i] - rows );
+		solid[i].offset = (char *)solid[i].row - (char *)rows;
 	}
-	Boundary **surface = GetSurfaceRows();
+	BoundaryEntry *surface = GetSurfaceRows();
 	count = GetNumBoundaryEntries();
 	for ( i = 0; i < count; i++ ) {
-		surface[i]->ConvertToOffsets( nodes );
-		surface[i] = (Boundary *)( (char *)surface[i] - surfaceRows );
+		surface[i].row->ConvertToOffsets( nodes );
+		surface[i].offset = (char *)surface[i].row - (char *)surfaceRows;
 	}
-	return (Slice *)( GetSurfaceRows() + GetNumBoundaryEntries() );
+	return (Slice *)( GetRows() + GetRowCount() + GetNumBoundaryEntries() );
 }
 
 /*

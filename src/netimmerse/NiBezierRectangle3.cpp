@@ -75,7 +75,8 @@ that curve.
 ================
 */
 // FUNCTION: STBC 0x849550 ?ExceedsFlatnessTolerance@NiBezierRectangle3@@UAE_NGGGG@Z
-// DRAFT: inline budget: the /Od body equals AnimOnly 0x4EFAF1 but for frame slots; retail expands two more operator* and two more operator+ and calls four more NiPoint3 constructors out of line
+// The statements are the debug copy's (AnimOnly.exe 0x4EFAF1): its weights sit in
+// four ascending slots per branch, an array as NiBezierTriangle2's weight[6].
 bool NiBezierRectangle3::ExceedsFlatnessTolerance( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1 ) {
 	NiPoint3 points[4];
 	unsigned short start;
@@ -87,20 +88,21 @@ bool NiBezierRectangle3::ExceedsFlatnessTolerance( unsigned short u0, unsigned s
 		float t = v0 * GRID_STEP;
 		float s = 1.0f - t;
 		float st = t * s;
-		float weight0 = s * s * s;
-		float weight1 = 3.0f * st * s;
-		float weight2 = 3.0f * t * st;
-		float weight3 = t * t * t;
+		float weight[4];	// the curve's blending weights
+		weight[0] = s * s * s;
+		weight[1] = 3.0f * st * s;
+		weight[2] = 3.0f * t * st;
+		weight[3] = t * t * t;
 		if ( ctrlIndex ) {
-			points[0] = weight0 * ctrlPoint[ctrlIndex[0]] + weight1 * ctrlPoint[ctrlIndex[4]] + weight2 * ctrlPoint[ctrlIndex[8]] + weight3 * ctrlPoint[ctrlIndex[12]];
-			points[1] = weight0 * ctrlPoint[ctrlIndex[1]] + weight1 * ctrlPoint[ctrlIndex[5]] + weight2 * ctrlPoint[ctrlIndex[9]] + weight3 * ctrlPoint[ctrlIndex[13]];
-			points[2] = weight0 * ctrlPoint[ctrlIndex[2]] + weight1 * ctrlPoint[ctrlIndex[6]] + weight2 * ctrlPoint[ctrlIndex[10]] + weight3 * ctrlPoint[ctrlIndex[14]];
-			points[3] = weight0 * ctrlPoint[ctrlIndex[3]] + weight1 * ctrlPoint[ctrlIndex[7]] + weight2 * ctrlPoint[ctrlIndex[11]] + weight3 * ctrlPoint[ctrlIndex[15]];
+			points[0] = weight[0] * ctrlPoint[ctrlIndex[0]] + weight[1] * ctrlPoint[ctrlIndex[4]] + weight[2] * ctrlPoint[ctrlIndex[8]] + weight[3] * ctrlPoint[ctrlIndex[12]];
+			points[1] = weight[0] * ctrlPoint[ctrlIndex[1]] + weight[1] * ctrlPoint[ctrlIndex[5]] + weight[2] * ctrlPoint[ctrlIndex[9]] + weight[3] * ctrlPoint[ctrlIndex[13]];
+			points[2] = weight[0] * ctrlPoint[ctrlIndex[2]] + weight[1] * ctrlPoint[ctrlIndex[6]] + weight[2] * ctrlPoint[ctrlIndex[10]] + weight[3] * ctrlPoint[ctrlIndex[14]];
+			points[3] = weight[0] * ctrlPoint[ctrlIndex[3]] + weight[1] * ctrlPoint[ctrlIndex[7]] + weight[2] * ctrlPoint[ctrlIndex[11]] + weight[3] * ctrlPoint[ctrlIndex[15]];
 		} else {
-			points[0] = weight0 * ctrlPoint[0] + weight1 * ctrlPoint[4] + weight2 * ctrlPoint[8] + weight3 * ctrlPoint[12];
-			points[1] = weight0 * ctrlPoint[1] + weight1 * ctrlPoint[5] + weight2 * ctrlPoint[9] + weight3 * ctrlPoint[13];
-			points[2] = weight0 * ctrlPoint[2] + weight1 * ctrlPoint[6] + weight2 * ctrlPoint[10] + weight3 * ctrlPoint[14];
-			points[3] = weight0 * ctrlPoint[3] + weight1 * ctrlPoint[7] + weight2 * ctrlPoint[11] + weight3 * ctrlPoint[15];
+			points[0] = weight[0] * ctrlPoint[0] + weight[1] * ctrlPoint[4] + weight[2] * ctrlPoint[8] + weight[3] * ctrlPoint[12];
+			points[1] = weight[0] * ctrlPoint[1] + weight[1] * ctrlPoint[5] + weight[2] * ctrlPoint[9] + weight[3] * ctrlPoint[13];
+			points[2] = weight[0] * ctrlPoint[2] + weight[1] * ctrlPoint[6] + weight[2] * ctrlPoint[10] + weight[3] * ctrlPoint[14];
+			points[3] = weight[0] * ctrlPoint[3] + weight[1] * ctrlPoint[7] + weight[2] * ctrlPoint[11] + weight[3] * ctrlPoint[15];
 		}
 	} else {
 		// along a column: the curve in v at u
@@ -109,20 +111,21 @@ bool NiBezierRectangle3::ExceedsFlatnessTolerance( unsigned short u0, unsigned s
 		float t = u0 * GRID_STEP;
 		float s = 1.0f - t;
 		float st = t * s;
-		float weight0 = s * s * s;
-		float weight1 = 3.0f * st * s;
-		float weight2 = 3.0f * t * st;
-		float weight3 = t * t * t;
+		float weight[4];	// the curve's blending weights
+		weight[0] = s * s * s;
+		weight[1] = 3.0f * st * s;
+		weight[2] = 3.0f * t * st;
+		weight[3] = t * t * t;
 		if ( ctrlIndex ) {
-			points[0] = weight0 * ctrlPoint[ctrlIndex[0]] + weight1 * ctrlPoint[ctrlIndex[1]] + weight2 * ctrlPoint[ctrlIndex[2]] + weight3 * ctrlPoint[ctrlIndex[3]];
-			points[1] = weight0 * ctrlPoint[ctrlIndex[4]] + weight1 * ctrlPoint[ctrlIndex[5]] + weight2 * ctrlPoint[ctrlIndex[6]] + weight3 * ctrlPoint[ctrlIndex[7]];
-			points[2] = weight0 * ctrlPoint[ctrlIndex[8]] + weight1 * ctrlPoint[ctrlIndex[9]] + weight2 * ctrlPoint[ctrlIndex[10]] + weight3 * ctrlPoint[ctrlIndex[11]];
-			points[3] = weight0 * ctrlPoint[ctrlIndex[12]] + weight1 * ctrlPoint[ctrlIndex[13]] + weight2 * ctrlPoint[ctrlIndex[14]] + weight3 * ctrlPoint[ctrlIndex[15]];
+			points[0] = weight[0] * ctrlPoint[ctrlIndex[0]] + weight[1] * ctrlPoint[ctrlIndex[1]] + weight[2] * ctrlPoint[ctrlIndex[2]] + weight[3] * ctrlPoint[ctrlIndex[3]];
+			points[1] = weight[0] * ctrlPoint[ctrlIndex[4]] + weight[1] * ctrlPoint[ctrlIndex[5]] + weight[2] * ctrlPoint[ctrlIndex[6]] + weight[3] * ctrlPoint[ctrlIndex[7]];
+			points[2] = weight[0] * ctrlPoint[ctrlIndex[8]] + weight[1] * ctrlPoint[ctrlIndex[9]] + weight[2] * ctrlPoint[ctrlIndex[10]] + weight[3] * ctrlPoint[ctrlIndex[11]];
+			points[3] = weight[0] * ctrlPoint[ctrlIndex[12]] + weight[1] * ctrlPoint[ctrlIndex[13]] + weight[2] * ctrlPoint[ctrlIndex[14]] + weight[3] * ctrlPoint[ctrlIndex[15]];
 		} else {
-			points[0] = weight0 * ctrlPoint[0] + weight1 * ctrlPoint[1] + weight2 * ctrlPoint[2] + weight3 * ctrlPoint[3];
-			points[1] = weight0 * ctrlPoint[4] + weight1 * ctrlPoint[5] + weight2 * ctrlPoint[6] + weight3 * ctrlPoint[7];
-			points[2] = weight0 * ctrlPoint[8] + weight1 * ctrlPoint[9] + weight2 * ctrlPoint[10] + weight3 * ctrlPoint[11];
-			points[3] = weight0 * ctrlPoint[12] + weight1 * ctrlPoint[13] + weight2 * ctrlPoint[14] + weight3 * ctrlPoint[15];
+			points[0] = weight[0] * ctrlPoint[0] + weight[1] * ctrlPoint[1] + weight[2] * ctrlPoint[2] + weight[3] * ctrlPoint[3];
+			points[1] = weight[0] * ctrlPoint[4] + weight[1] * ctrlPoint[5] + weight[2] * ctrlPoint[6] + weight[3] * ctrlPoint[7];
+			points[2] = weight[0] * ctrlPoint[8] + weight[1] * ctrlPoint[9] + weight[2] * ctrlPoint[10] + weight[3] * ctrlPoint[11];
+			points[3] = weight[0] * ctrlPoint[12] + weight[1] * ctrlPoint[13] + weight[2] * ctrlPoint[14] + weight[3] * ctrlPoint[15];
 		}
 	}
 
@@ -135,9 +138,8 @@ bool NiBezierRectangle3::ExceedsFlatnessTolerance( unsigned short u0, unsigned s
 	float bendLength = bend.x * bend.x + bend.y * bend.y + bend.z * bend.z;
 	if ( bendLength * step * step > chordLength * flatnessTolerance ) {
 		return true;
-	} else {
-		return false;
 	}
+	return false;
 }
 
 /*

@@ -93,9 +93,11 @@ public:
 
 	// The object's node as the view screen node it is (invented name).
 	ViewScreenNode *	GetViewScreenNode( void );
-	// Whether the screen shows the camera (BridgeSet::RenderActiveCamera renders
-	// the set in the view screen's camera mode then; the body is open).
-	bool	Unknown678A80( CameraObjectClass *camera );
+	// Renders what the remote camera sees into the screen's rect of the
+	// camera's view, with the reticles; false without a screen camera
+	// (BridgeSet::RenderActiveCamera calls it in the view screen's camera
+	// mode; name invented).
+	bool	RenderScreen( CameraObjectClass *camera );
 	// A camera that sees what the remote camera sees, drawing with the
 	// camera's renderer into the screen's rect of its view; NULL while the
 	// screen is off or out of view (invented name).

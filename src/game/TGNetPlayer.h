@@ -49,15 +49,17 @@ public:
 	// The player's averages, for the network's profile file (invented name).
 	void	WriteProfile( FILE *file );
 
-	// Count a packet in the open profile sample, with and without the
-	// transport's header (invented names).
-	void	AddBytesReceived( int bytes, int headerSize ) {
+	// Count a packet in the open profile sample, without and with the
+	// transport's header (invented names). The callers add the header size
+	// themselves: TGNetwork::SendMessages and ReceiveMessages compute that sum
+	// before either counter is updated.
+	void	AddBytesReceived( int bytes, int bytesWithHeaders ) {
 				sampleBytesReceived += bytes;
-				sampleBytesReceivedWithHeaders += bytes + headerSize;
+				sampleBytesReceivedWithHeaders += bytesWithHeaders;
 			}
-	void	AddBytesSent( int bytes, int headerSize ) {
+	void	AddBytesSent( int bytes, int bytesWithHeaders ) {
 				sampleBytesSent += bytes;
-				sampleBytesSentWithHeaders += bytes + headerSize;
+				sampleBytesSentWithHeaders += bytesWithHeaders;
 			}
 
 	float	GetLastReceiveTime( void ) { return lastReceiveTime; }	// invented name

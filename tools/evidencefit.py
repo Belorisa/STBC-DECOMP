@@ -48,6 +48,12 @@ THE CANDIDATES, each tagged by the kind of evidence that it existed:
     lineage      the Gamebryo 1.1.2 headers declare the method in the class (`inline` when the header has its body),
                  or AnimOnly holds its /Od copy (od.json)
     damagetool   DamageTool.exe's COFF symbols name Class::Method
+    dtstatic     a file-local `static` function of the DamageTool object (COFF @comp.id run, tools/sibling.py
+                 objects) that holds this function's DamageTool pair, else the one holding most of its class's
+                 functions; `no retail address` flags a static paired to nothing in retail: expanded at every use
+                 there (a helper ours may be missing), or the pairing missed it. A static inlined at every use in
+                 DamageTool too left no symbol, so an object without statics proves nothing. Needs the DamageTool
+                 executable (tools/sibling.py's path); without it the block says so.
     swig         a SWIG wrapper `Class_Method` exists (src/game/AppWrap.cpp); `scripts N`: N script files call it
   A pool candidate needs at least one of these; one our headers define and nothing else shows is not listed.
   `absent` marks a method the evidence names that no class of ours declares: a helper to add, not just to call.
@@ -78,6 +84,7 @@ retail image and AnimOnly.exe (call graphs only).
 """
 
 import argparse
+import bisect
 import glob
 import json
 import pickle
@@ -102,7 +109,7 @@ NOISE = re.compile(r"^(?:_\w+|\?.*|operator (?:new|delete)(?:\[\])?|w?mem\w+|str
 MACROS = {"NiIsKindOf", "NiIsExactKindOf", "NiDynamicCast", "NiSmartPointerCast", "TRUE", "FALSE"}
 SITES_PER_CANDIDATE = 3   # a `sites +N` need one candidate can plausibly meet (one site per use)
 STRENGTH = {"retail-call": 6, "nocall": 6, "animonly": 6, "sibling": 5, "similar": 3,
-            "copy": 4, "tree": 3, "lineage": 3, "damagetool": 3, "swig": 2, "scripts": 1}
+            "copy": 4, "tree": 3, "lineage": 3, "damagetool": 3, "dtstatic": 3, "swig": 2, "scripts": 1}
 FIT_ORDER = {"yes": 0, "unchecked": 1, "no": 2}
 
 
@@ -245,6 +252,8 @@ class World:
         tick("names")
         self.load_siblings()
         tick("siblings")
+        self.load_dt_statics()
+        tick("dtstatics")
         self.load_animonly()
         tick("animonly")
         self.load_nocall()
@@ -352,6 +361,68 @@ class World:
                 c, m = split_name(pretty_of(n))
                 if c:
                     self.dt_names.add((base_class(c), method_key(m)))
+
+    def load_dt_statics(self):
+        """DamageTool's objects (tools/sibling.py coff_objects) with their static functions and the classes of their
+        code: self.dt_objects = [{"index", "static": [(name, dt addr)], "classes": Counter, "units": Counter}], or
+        None with self.dt_note saying why (no executable, no symbol table)."""
+        self.dt_objects, self.dt_note, self.dt_owner = None, None, None
+        try:
+            import sibling
+            path = sibling.build_path("damagetool")
+            img = sibling.pe.Image(Path(path).read_bytes())
+        except (SystemExit, Exception) as e:
+            self.dt_note = "DamageTool statics unavailable: %s" % (str(e).strip().splitlines() or ["no executable"])[0]
+            return
+        objs = sibling.coff_objects(img)
+        if not objs:
+            self.dt_note = "DamageTool statics unavailable: %s has no COFF symbol table" % path
+            return
+        symbols = sibling.coff_symbols(img)
+        spans = sorted((a, a + max(n, 1), k) for k, o in enumerate(objs) for a, n in o["text"])
+        keys = [a for a, _, _ in spans]
+
+        def owner(addr):
+            j = bisect.bisect_right(keys, addr) - 1
+            return spans[j][2] if j >= 0 and addr < spans[j][1] else None
+
+        self.dt_owner = owner
+        inv = self.inverse.get("damagetool", {})
+        self.dt_objects = []
+        for k, o in enumerate(objs):
+            self.dt_objects.append({"index": k, "static": o["static"], "classes": Counter(), "units": Counter()})
+        for a, names in symbols.items():
+            k = owner(a)
+            if k is None:
+                continue
+            ra = inv.get("0x%X" % a)
+            row = self.rows.get(int(ra, 16)) if ra else None
+            if row and row.get("unit"):
+                self.dt_objects[k]["units"][row["unit"]] += 1
+            for n in names:
+                if n.startswith("??_7"):
+                    continue
+                c, _ = split_name(pretty_of(n))
+                if c:
+                    self.dt_objects[k]["classes"][class_key(c)] += 1
+
+    def dt_objects_of(self, addr, cls):
+        """(objects, how): the DamageTool object holding this function's DamageTool pair, else the objects holding
+        the most functions of its class."""
+        if self.dt_objects is None:
+            return [], self.dt_note
+        pair = self.sib.get("damagetool", {}).get("pairs", {}).get("0x%X" % addr)
+        if pair:
+            k = self.dt_owner(int(pair[0], 16))
+            if k is not None:
+                return [self.dt_objects[k]], "holds its DamageTool pair %s" % pair[0]
+        if not cls:
+            return [], "no DamageTool pair, no class"
+        best = max((o["classes"].get(cls, 0) for o in self.dt_objects), default=0)
+        if not best:
+            return [], "no DamageTool object holds a %s function" % cls
+        return [o for o in self.dt_objects if o["classes"].get(cls, 0) == best], \
+            "holds %d %s function%s" % (best, cls, "s" * (best > 1))
 
     def load_animonly(self):
         self.od_found = {}
@@ -910,6 +981,38 @@ def pool_candidates(w, addr, row, ours, classes):
     return list(out.values())
 
 
+def dt_static_candidates(w, addr, row, ours, cls):
+    """The static functions of DamageTool's object for this function (World.dt_objects_of), and a one-line note of
+    which object that is."""
+    objs, how = w.dt_objects_of(addr, cls)
+    if not objs:
+        return [], how
+    out, notes = [], []
+    inv = w.inverse.get("damagetool", {})
+    for o in objs:
+        units = ", ".join("%s (%d)" % kv for kv in o["units"].most_common(3)) or "no paired unit"
+        notes.append("object %d (%s): %d static%s" % (o["index"], units, len(o["static"]),
+                                                     "" if len(o["static"]) == 1 else "s"))
+        for raw, da in o["static"]:
+            name = pretty_of(raw) or raw
+            ra = inv.get("0x%X" % da)
+            if ra and int(ra, 16) == addr:
+                continue   # the function itself
+            cd = Cand(name, "pool", raw)
+            mk = method_key(split_name(name)[1])
+            cd.ours_calls = mk in ours
+            if ra:
+                ours_name, _ = w.name_at(int(ra, 16))
+                cd.add("dtstatic", "static in DamageTool object %d at 0x%X, retail %s%s" % (
+                    o["index"], da, ra, " (%s)" % ours_name if ours_name else ""))
+            else:
+                cd.absent = not cd.ours_calls
+                cd.add("dtstatic", "static in DamageTool object %d at 0x%X, no retail address: expanded at every "
+                                   "use in retail, or unpaired" % (o["index"], da))
+            out.append(cd)
+    return out, "%s (the object that %s)" % ("; ".join(notes), how)
+
+
 def add_name_evidence(w, cd, cls, mk):
     if (cls, mk) in w.dt_names:
         cd.add("damagetool", "DamageTool.exe names %s::%s" % (cls, mk))
@@ -1041,8 +1144,11 @@ def analyse(w, addr, commit=None, limit=8):
     pool = []
     if quantified or pending(row) or commit:
         pool = pool_candidates(w, addr, row, ours, classes)
+    statics, dt_note = dt_static_candidates(w, addr, row, ours, cls)
     seen = {c.name for c in direct}
     cands = direct + [c for c in pool if c.name not in seen]
+    seen = {c.name for c in cands}
+    cands += [c for c in statics if c.name not in seen]
     for c in cands:
         fit(c, needs)
         c.own_class = base_class(split_name(c.name)[0]) in own
@@ -1064,7 +1170,7 @@ def analyse(w, addr, commit=None, limit=8):
         verdict = "none"
     return {"addr": "0x%X" % addr, "name": row["name"], "unit": row.get("unit"), "score": score, "wall": wall,
             "status": "MATCH-PENDING" if pending(row) else row["status"], "classes": classes,
-            "needs": [n.as_dict() for n in needs], "verdict": verdict, "count": len(cands),
+            "needs": [n.as_dict() for n in needs], "verdict": verdict, "count": len(cands), "dtstatic": dt_note,
             "candidates": [c.as_dict() for c in cands[:limit]],
             "all": [c.as_dict() for c in cands] if commit else [],
             "refuted": sum(1 for c in cands if c.fit == "no")}
@@ -1086,6 +1192,8 @@ def print_block(r, out=sys.stdout):
         return
     print("%s  %s  %s  %s  [%s]" % (r["addr"], r["name"], r["score"], r["wall"], r["verdict"]), file=out)
     print("  need: %s" % need_line(r), file=out)
+    if r.get("dtstatic"):
+        print("  damagetool: %s" % r["dtstatic"], file=out)
     if not r["candidates"]:
         print("  no evidenced candidate", file=out)
     for c in r["candidates"]:

@@ -233,12 +233,14 @@ file names ("FILE1" to "FILE5").
 void TGLocalizationDatabase::WriteSample( char *fileName ) {
 	FILE *file = fopen( fileName, "wb" );
 
-	int version = 0x1701;
-	fwrite( &version, 4, 1, file );
-	int unknown1 = 1;
-	fwrite( &unknown1, 4, 1, file );
-	int unknown2 = 0;
-	fwrite( &unknown2, 4, 1, file );
+	// The header's names are the TGL exporter's (tgl.dot, TGLBuilder.OutputPackage:
+	// MAGIC_NUMBER, MAJOR_VER_NUM, MINOR_VER_NUM).
+	int magic = 0x1701;
+	fwrite( &magic, 4, 1, file );
+	int majorVersion = 1;
+	fwrite( &majorVersion, 4, 1, file );
+	int minorVersion = 0;
+	fwrite( &minorVersion, 4, 1, file );
 	int count = 5;
 	fwrite( &count, 4, 1, file );
 
@@ -349,7 +351,7 @@ free.
 */
 // FUNCTION: STBC 0x006d1980
 bool TGLocalizationDatabase::ReadBlocks( FILE *file, char *fileName, int **table, char **keys, unsigned short **texts ) {
-	entries = new TGLocalizedString[entryCount];
+	entries = new TGLString[entryCount];
 	*table = new int[entryCount * 3];
 	if ( fread( *table, 12, entryCount, file ) != (unsigned int)entryCount ) {
 		// BUG: the failure is not returned: the reads go on with the file closed and the blocks freed
@@ -417,28 +419,28 @@ place. Fails on two keys of one hash.
 ================
 */
 // FUNCTION: STBC 0x006d1c20
-// DRAFT: register: retail keeps table in ebx and the entry offset in edi (ours swaps them) and advances table after the body, where ours folds the step into the first load
+// DRAFT: the row pointer's first step: retail adds it in the loop's preheader after the entry-count guard, ours before the guard
 bool TGLocalizationDatabase::BuildEntries( FILE *file, char *fileName, int *table, char *keys, unsigned short *texts ) {
-	entries[0].keyHash = TGHashString( keys + table[0] );
-	entries[0].text.AssignW( texts + table[1] );
-	entries[0].fileName = fileNameBlock + table[2];
-	for ( unsigned int i = 1; i < (unsigned int)entryCount; i++ ) {
-		table += 3;
-		unsigned int lastHash = entries[i - 1].keyHash;
-		if ( (unsigned int)TGHashString( keys + table[0] ) > lastHash ) {
-			entries[i].keyHash = TGHashString( keys + table[0] );
-			entries[i].text.AssignW( texts + table[1] );
-			entries[i].fileName = fileNameBlock + table[2];
+	entries[0].stringHash = TGHashString( keys + table[0] );
+	entries[0].stringData.AssignW( texts + table[1] );
+	entries[0].mediaFileName = fileNameBlock + table[2];
+	int *row = table + 3;
+	for ( unsigned int i = 1; i < (unsigned int)entryCount; i++, row += 3 ) {
+		unsigned int lastHash = entries[i - 1].stringHash;
+		if ( (unsigned int)TGHashString( keys + row[0] ) > lastHash ) {
+			entries[i].stringHash = TGHashString( keys + row[0] );
+			entries[i].stringData.AssignW( texts + row[1] );
+			entries[i].mediaFileName = fileNameBlock + row[2];
 		} else {
-			unsigned int index = FindInsertIndex( TGHashString( keys + table[0] ), i );
-			unsigned int foundHash = entries[index].keyHash;
-			if ( (unsigned int)TGHashString( keys + table[0] ) == foundHash ) {
+			unsigned int index = FindInsertIndex( TGHashString( keys + row[0] ), i );
+			unsigned int foundHash = entries[index].stringHash;
+			if ( (unsigned int)TGHashString( keys + row[0] ) == foundHash ) {
 				return false;
 			}
-			memmove( &entries[index + 1], &entries[index], ( i - index ) * sizeof( TGLocalizedString ) );
-			entries[index].keyHash = TGHashString( keys + table[0] );
-			entries[index].text.AssignW( texts + table[1] );
-			entries[index].fileName = fileNameBlock + table[2];
+			memmove( &entries[index + 1], &entries[index], ( i - index ) * sizeof( TGLString ) );
+			entries[index].stringHash = TGHashString( keys + row[0] );
+			entries[index].stringData.AssignW( texts + row[1] );
+			entries[index].mediaFileName = fileNameBlock + row[2];
 		}
 	}
 	return true;
@@ -458,7 +460,7 @@ unsigned int TGLocalizationDatabase::FindInsertIndex( unsigned int keyHash, unsi
 	unsigned int high = count - 1;
 	do {
 		unsigned int middle = ( high + low ) >> 1;
-		if ( keyHash > entries[middle].keyHash ) {
+		if ( keyHash > entries[middle].stringHash ) {
 			low = middle;
 		} else {
 			high = middle;
@@ -483,7 +485,7 @@ TGString *TGLocalizationDatabase::GetString( char *key ) {
 	if ( index == -1 ) {
 		return &missingString;
 	}
-	return &entries[index].text;
+	return &entries[index].stringData;
 }
 
 /*
@@ -509,7 +511,7 @@ char *TGLocalizationDatabase::GetFilename( char *key ) {
 	if ( index == -1 ) {
 		return NULL;
 	}
-	return entries[index].fileName;
+	return entries[index].mediaFileName;
 }
 
 /*
@@ -526,7 +528,7 @@ int TGLocalizationDatabase::FindString( char *key ) {
 	unsigned int high = entryCount - 1;
 	while ( high >= low && high != (unsigned int)-1 ) {
 		unsigned int middle = ( high + low ) >> 1;
-		unsigned int entryHash = entries[middle].keyHash;
+		unsigned int entryHash = entries[middle].stringHash;
 		if ( hash == entryHash ) {
 			return middle;
 		}

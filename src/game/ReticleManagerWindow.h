@@ -90,7 +90,9 @@ public:
 	// Deletes every reticle but the player's (invented name).
 	void			RemoveAllReticles( void );
 
-	// TODO identity: Unknown5152A0, VirtualSlot84 and Unknown515F70 on each reticle
+	// Calls ReticleWindow::Unknown5152A0 on each reticle; the constructor calls
+	// it. Both are placeholders: the reticle's function is empty in this
+	// release, so nothing shows what it was for (TODO identity).
 	void			Unknown513F30( void );
 	// ReticleWindow::RecalcTextBounds and FitArrowPane on each reticle (names
 	// invented, after the reticle's)

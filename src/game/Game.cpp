@@ -61,14 +61,14 @@
 #include "NiBinaryVoxelExtraData.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00407df0 _$E582
-// FUNCTION: STBC 0x00407e10 _$E581
+// FUNCTION: STBC 0x00407df0 _$E583
+// FUNCTION: STBC 0x00407e10 _$E582
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00405820 _$E562
-// FUNCTION: STBC 0x00405830 _$E561
-// FUNCTION: STBC 0x00405840 _$E566
-// FUNCTION: STBC 0x00405850 _$E565
+// FUNCTION: STBC 0x00405820 _$E563
+// FUNCTION: STBC 0x00405830 _$E562
+// FUNCTION: STBC 0x00405840 _$E567
+// FUNCTION: STBC 0x00405850 _$E566
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x004058e0 _$E69
@@ -99,10 +99,10 @@
 // FUNCTION: STBC 0x00405a70 _$E233
 // FUNCTION: STBC 0x00406020 _$E241
 // FUNCTION: STBC 0x00406030 _$E240
-// FUNCTION: STBC 0x00406600 _$E413
-// FUNCTION: STBC 0x00406610 _$E412
-// FUNCTION: STBC 0x004066b0 _$E417
-// FUNCTION: STBC 0x004066c0 _$E416
+// FUNCTION: STBC 0x00406600 _$E414
+// FUNCTION: STBC 0x00406610 _$E413
+// FUNCTION: STBC 0x004066b0 _$E418
+// FUNCTION: STBC 0x004066c0 _$E417
 // FUNCTION: STBC 0x00406750 _$E148
 // FUNCTION: STBC 0x00406760 _$E147
 // FUNCTION: STBC 0x00406c70 _$E295
@@ -117,122 +117,122 @@
 // FUNCTION: STBC 0x00407640 _$E313
 // FUNCTION: STBC 0x00407650 _$E320
 // FUNCTION: STBC 0x00407660 _$E319
-// FUNCTION: STBC 0x00407670 _$E421
-// FUNCTION: STBC 0x00407680 _$E420
-// FUNCTION: STBC 0x00407690 _$E425
-// FUNCTION: STBC 0x004076a0 _$E424
-// FUNCTION: STBC 0x004076b0 _$E429
-// FUNCTION: STBC 0x004076c0 _$E428
-// FUNCTION: STBC 0x004076d0 _$E433
-// FUNCTION: STBC 0x004076e0 _$E432
-// FUNCTION: STBC 0x004076f0 _$E437
-// FUNCTION: STBC 0x00407700 _$E436
-// FUNCTION: STBC 0x00407710 _$E441
-// FUNCTION: STBC 0x00407720 _$E440
-// FUNCTION: STBC 0x00407730 _$E445
-// FUNCTION: STBC 0x00407740 _$E444
-// FUNCTION: STBC 0x00407750 _$E449
-// FUNCTION: STBC 0x00407760 _$E448
-// FUNCTION: STBC 0x00407770 _$E453
-// FUNCTION: STBC 0x00407780 _$E452
-// FUNCTION: STBC 0x00407790 _$E457
-// FUNCTION: STBC 0x004077a0 _$E456
+// FUNCTION: STBC 0x00407670 _$E422
+// FUNCTION: STBC 0x00407680 _$E421
+// FUNCTION: STBC 0x00407690 _$E426
+// FUNCTION: STBC 0x004076a0 _$E425
+// FUNCTION: STBC 0x004076b0 _$E430
+// FUNCTION: STBC 0x004076c0 _$E429
+// FUNCTION: STBC 0x004076d0 _$E434
+// FUNCTION: STBC 0x004076e0 _$E433
+// FUNCTION: STBC 0x004076f0 _$E438
+// FUNCTION: STBC 0x00407700 _$E437
+// FUNCTION: STBC 0x00407710 _$E442
+// FUNCTION: STBC 0x00407720 _$E441
+// FUNCTION: STBC 0x00407730 _$E446
+// FUNCTION: STBC 0x00407740 _$E445
+// FUNCTION: STBC 0x00407750 _$E450
+// FUNCTION: STBC 0x00407760 _$E449
+// FUNCTION: STBC 0x00407770 _$E454
+// FUNCTION: STBC 0x00407780 _$E453
+// FUNCTION: STBC 0x00407790 _$E458
+// FUNCTION: STBC 0x004077a0 _$E457
 // FUNCTION: STBC 0x004077b0 _$E153
 // FUNCTION: STBC 0x004077c0 _$E152
-// FUNCTION: STBC 0x004077d0 _$E461
-// FUNCTION: STBC 0x004077e0 _$E460
+// FUNCTION: STBC 0x004077d0 _$E462
+// FUNCTION: STBC 0x004077e0 _$E461
 // FUNCTION: STBC 0x004077f0 _$E158
 // FUNCTION: STBC 0x00407800 _$E157
-// FUNCTION: STBC 0x00407810 _$E465
-// FUNCTION: STBC 0x00407820 _$E464
-// FUNCTION: STBC 0x00407830 _$E469
-// FUNCTION: STBC 0x00407840 _$E468
-// FUNCTION: STBC 0x00407850 _$E473
-// FUNCTION: STBC 0x00407860 _$E472
-// FUNCTION: STBC 0x00407870 _$E477
-// FUNCTION: STBC 0x00407880 _$E476
+// FUNCTION: STBC 0x00407810 _$E466
+// FUNCTION: STBC 0x00407820 _$E465
+// FUNCTION: STBC 0x00407830 _$E470
+// FUNCTION: STBC 0x00407840 _$E469
+// FUNCTION: STBC 0x00407850 _$E474
+// FUNCTION: STBC 0x00407860 _$E473
+// FUNCTION: STBC 0x00407870 _$E478
+// FUNCTION: STBC 0x00407880 _$E477
 // FUNCTION: STBC 0x00407890 _$E167
 // FUNCTION: STBC 0x004078a0 _$E166
-// FUNCTION: STBC 0x004078b0 _$E481
-// FUNCTION: STBC 0x004078c0 _$E480
-// FUNCTION: STBC 0x004078d0 _$E485
-// FUNCTION: STBC 0x004078e0 _$E484
-// FUNCTION: STBC 0x004078f0 _$E489
-// FUNCTION: STBC 0x00407900 _$E488
+// FUNCTION: STBC 0x004078b0 _$E482
+// FUNCTION: STBC 0x004078c0 _$E481
+// FUNCTION: STBC 0x004078d0 _$E486
+// FUNCTION: STBC 0x004078e0 _$E485
+// FUNCTION: STBC 0x004078f0 _$E490
+// FUNCTION: STBC 0x00407900 _$E489
 // FUNCTION: STBC 0x00407910 _$E173
 // FUNCTION: STBC 0x00407920 _$E172
 // FUNCTION: STBC 0x00407930 _$E178
 // FUNCTION: STBC 0x00407940 _$E177
 // FUNCTION: STBC 0x00407950 _$E188
 // FUNCTION: STBC 0x00407960 _$E187
-// FUNCTION: STBC 0x00407970 _$E493
-// FUNCTION: STBC 0x00407980 _$E492
+// FUNCTION: STBC 0x00407970 _$E494
+// FUNCTION: STBC 0x00407980 _$E493
 // FUNCTION: STBC 0x00407990 _$E193
 // FUNCTION: STBC 0x004079a0 _$E192
-// FUNCTION: STBC 0x004079b0 _$E497
-// FUNCTION: STBC 0x004079c0 _$E496
-// FUNCTION: STBC 0x004079d0 _$E501
-// FUNCTION: STBC 0x004079e0 _$E500
+// FUNCTION: STBC 0x004079b0 _$E498
+// FUNCTION: STBC 0x004079c0 _$E497
+// FUNCTION: STBC 0x004079d0 _$E502
+// FUNCTION: STBC 0x004079e0 _$E501
 // FUNCTION: STBC 0x004079f0 _$E198
 // FUNCTION: STBC 0x00407a00 _$E197
-// FUNCTION: STBC 0x00407a10 _$E505
-// FUNCTION: STBC 0x00407a20 _$E504
+// FUNCTION: STBC 0x00407a10 _$E506
+// FUNCTION: STBC 0x00407a20 _$E505
 // FUNCTION: STBC 0x00407a30 _$E183
 // FUNCTION: STBC 0x00407a40 _$E182
-// FUNCTION: STBC 0x00407a50 _$E509
-// FUNCTION: STBC 0x00407a60 _$E508
-// FUNCTION: STBC 0x00407a70 _$E513
-// FUNCTION: STBC 0x00407a80 _$E512
+// FUNCTION: STBC 0x00407a50 _$E510
+// FUNCTION: STBC 0x00407a60 _$E509
+// FUNCTION: STBC 0x00407a70 _$E514
+// FUNCTION: STBC 0x00407a80 _$E513
 // FUNCTION: STBC 0x00407a90 _$E203
 // FUNCTION: STBC 0x00407aa0 _$E202
 // FUNCTION: STBC 0x00407ab0 _$E208
 // FUNCTION: STBC 0x00407ac0 _$E207
-// FUNCTION: STBC 0x00407ad0 _$E517
-// FUNCTION: STBC 0x00407ae0 _$E516
-// FUNCTION: STBC 0x00407af0 _$E521
-// FUNCTION: STBC 0x00407b00 _$E520
-// FUNCTION: STBC 0x00407b10 _$E525
-// FUNCTION: STBC 0x00407b20 _$E524
-// FUNCTION: STBC 0x00407b30 _$E529
-// FUNCTION: STBC 0x00407b40 _$E528
-// FUNCTION: STBC 0x00407b50 _$E533
-// FUNCTION: STBC 0x00407b60 _$E532
-// FUNCTION: STBC 0x00407b70 _$E537
-// FUNCTION: STBC 0x00407b80 _$E536
-// FUNCTION: STBC 0x00407b90 _$E541
-// FUNCTION: STBC 0x00407ba0 _$E540
-// FUNCTION: STBC 0x00407bb0 _$E545
-// FUNCTION: STBC 0x00407bc0 _$E544
+// FUNCTION: STBC 0x00407ad0 _$E518
+// FUNCTION: STBC 0x00407ae0 _$E517
+// FUNCTION: STBC 0x00407af0 _$E522
+// FUNCTION: STBC 0x00407b00 _$E521
+// FUNCTION: STBC 0x00407b10 _$E526
+// FUNCTION: STBC 0x00407b20 _$E525
+// FUNCTION: STBC 0x00407b30 _$E530
+// FUNCTION: STBC 0x00407b40 _$E529
+// FUNCTION: STBC 0x00407b50 _$E534
+// FUNCTION: STBC 0x00407b60 _$E533
+// FUNCTION: STBC 0x00407b70 _$E538
+// FUNCTION: STBC 0x00407b80 _$E537
+// FUNCTION: STBC 0x00407b90 _$E542
+// FUNCTION: STBC 0x00407ba0 _$E541
+// FUNCTION: STBC 0x00407bb0 _$E546
+// FUNCTION: STBC 0x00407bc0 _$E545
 // FUNCTION: STBC 0x00407bd0 _$E213
 // FUNCTION: STBC 0x00407be0 _$E212
-// FUNCTION: STBC 0x00407bf0 _$E549
-// FUNCTION: STBC 0x00407c00 _$E548
+// FUNCTION: STBC 0x00407bf0 _$E550
+// FUNCTION: STBC 0x00407c00 _$E549
 // FUNCTION: STBC 0x00407c10 _$E218
 // FUNCTION: STBC 0x00407c20 _$E217
 // FUNCTION: STBC 0x00407c30 _$E223
 // FUNCTION: STBC 0x00407c40 _$E222
-// FUNCTION: STBC 0x00407e20 _$E553
-// FUNCTION: STBC 0x00407e30 _$E552
-// FUNCTION: STBC 0x00407e40 _$E558
-// FUNCTION: STBC 0x00407e50 _$E557
+// FUNCTION: STBC 0x00407e20 _$E554
+// FUNCTION: STBC 0x00407e30 _$E553
+// FUNCTION: STBC 0x00407e40 _$E559
+// FUNCTION: STBC 0x00407e50 _$E558
 // FUNCTION: STBC 0x00407e60 _$E376
 // FUNCTION: STBC 0x00407e70 _$E375
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00405860 _$E397
-// FUNCTION: STBC 0x00405870 _$E394
-// FUNCTION: STBC 0x00405880 _$E396
-// FUNCTION: STBC 0x00405890 _$E395
-// FUNCTION: STBC 0x004058a0 _$E403
-// FUNCTION: STBC 0x004058b0 _$E400
-// FUNCTION: STBC 0x004058c0 _$E402
-// FUNCTION: STBC 0x004058d0 _$E401
+// FUNCTION: STBC 0x00405860 _$E398
+// FUNCTION: STBC 0x00405870 _$E395
+// FUNCTION: STBC 0x00405880 _$E397
+// FUNCTION: STBC 0x00405890 _$E396
+// FUNCTION: STBC 0x004058a0 _$E404
+// FUNCTION: STBC 0x004058b0 _$E401
+// FUNCTION: STBC 0x004058c0 _$E403
+// FUNCTION: STBC 0x004058d0 _$E402
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00405a80 _$E572
-// FUNCTION: STBC 0x00405a90 _$E568
-// FUNCTION: STBC 0x00405aa0 _$E571
-// FUNCTION: STBC 0x00405ab0 _$E569
+// FUNCTION: STBC 0x00405a80 _$E573
+// FUNCTION: STBC 0x00405a90 _$E569
+// FUNCTION: STBC 0x00405aa0 _$E572
+// FUNCTION: STBC 0x00405ab0 _$E570
 // DATA: STBC 0x0097e150
 TGEventHandlerTable Game::classHandlers;
 
@@ -254,6 +254,9 @@ float Game::defaultDifficultyMultipliers[6] = { 1.25f, 1.25f, 1.0f, 1.0f, 0.75f,
 /*
 ================
 Game::Init
+
+Clears the record, the player and the pending events; both constructors
+start here.
 ================
 */
 // FUNCTION: STBC 0x00405ad0
@@ -834,6 +837,8 @@ void Game::SetDefaultDifficultyMultipliers( float easyOffensive, float easyDefen
 /*
 ================
 Game::ResetDifficultyMultipliers
+
+Puts the default multipliers back.
 ================
 */
 // FUNCTION: STBC 0x004068a0
@@ -958,6 +963,9 @@ CameraObjectClass *Game::GetPlayerCamera( void ) {
 /*
 ================
 Game::RegisterHandlerNames
+
+Files the names of the game's handlers, and the episodes' and the
+missions'.
 ================
 */
 // FUNCTION: STBC 0x00406a30
@@ -973,6 +981,9 @@ void Game::RegisterHandlerNames( void ) {
 /*
 ================
 Game::RegisterHandlers
+
+Adds the game's handlers to its class table by event type, and the
+episodes' and the missions'.
 ================
 */
 // FUNCTION: STBC 0x00406a90
@@ -996,7 +1007,7 @@ group holds its name alone.
 // FUNCTION: STBC 0x00406ae0
 void Game::HandleSetPlayer( TGEvent *event ) {
 	if ( player != NULL ) {
-		g_kEventManager.RemoveBroadcastHandler( ET_DELETE_ME_STAGE_1, this, "Game::DestroyedPlayer", player );
+		g_kEventManager.RemoveBroadcastHandler( ET_DELETE_OBJECT_PUBLIC, this, "Game::DestroyedPlayer", player );
 		player = NULL;
 	}
 	while ( playerGroup->GetNumNames() != 0 ) {
@@ -1007,18 +1018,18 @@ void Game::HandleSetPlayer( TGEvent *event ) {
 	if ( ship == NULL ) {
 		return;
 	}
-	g_kEventManager.AddBroadcastMethodHandler( ET_DELETE_ME_STAGE_1, this, "Game::DestroyedPlayer", ship );
+	g_kEventManager.AddBroadcastMethodHandler( ET_DELETE_OBJECT_PUBLIC, this, "Game::DestroyedPlayer", ship );
 	SetUIShipID();
 
 	SetClass *bridge = g_kSetManager.GetSet( "bridge" );
 	if ( bridge != NULL ) {
-		PyObject *bridgeObject = bridge->VirtualSlot08();
-		PyObject *shipObject = ship->VirtualSlot08();
+		PyObject *bridgeObject = bridge->GetPythonInstance();
+		PyObject *shipObject = ship->GetPythonInstance();
 		PyEmbed::CallFunction( "LoadBridge", "ConfigureForShip", NULL, NULL, "(OO)", bridgeObject, shipObject );
 		Py_DECREF( bridgeObject );
 		Py_DECREF( shipObject );
 	}
-	PyObject *shipObject = ship->VirtualSlot08();
+	PyObject *shipObject = ship->GetPythonInstance();
 	PyEmbed::CallFunction( "Bridge.EngineerMenuHandlers", "ConfigureForShip", NULL, NULL, "(O)", shipObject );
 	Py_DECREF( shipObject );
 	playerGroup->AddName( player->GetName() );
@@ -1027,6 +1038,8 @@ void Game::HandleSetPlayer( TGEvent *event ) {
 /*
 ================
 Game::DestroyedPlayer
+
+The player's ship is gone: the game forgets it.
 ================
 */
 // FUNCTION: STBC 0x00406c90
@@ -1037,6 +1050,9 @@ void Game::DestroyedPlayer( TGEvent *event ) {
 /*
 ================
 Game::LoadEpisodeHandler
+
+ET_LOAD_EPISODE: loads the episode the event names, without a done
+event; the name is a heap copy.
 ================
 */
 // FUNCTION: STBC 0x00406ca0
@@ -1064,6 +1080,8 @@ int Game::GetNextEventType( void ) {
 /*
 ================
 Game::LoadSoundInGroup
+
+A new sound of the file, filed in the group.
 ================
 */
 // FUNCTION: STBC 0x00406cf0
@@ -1175,6 +1193,9 @@ bool Game::UnSerialize( TGStream *stream ) {
 /*
 ================
 Game::FixUpPointers
+
+After a load: false while the player, its group or a pending event is
+not loaded yet.
 ================
 */
 // FUNCTION: STBC 0x00407070
@@ -1200,6 +1221,8 @@ bool Game::FixUpPointers( void ) {
 /*
 ================
 Game::PostFixUp
+
+After a load: the saved IDs become the loaded objects and events.
 ================
 */
 // FUNCTION: STBC 0x004070f0

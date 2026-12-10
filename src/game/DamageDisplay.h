@@ -72,9 +72,9 @@ public:
 	void	HandleDamageDisplayRefresh( TGEvent *event );
 
 protected:
-	void	Unknown5414B0( void );		// UpdateForNewShip calls it before RemoveEvents (removes the icons, then rebuilds them)
+	void	RebuildIcons( void );		// (name invented) UpdateForNewShip calls it before RemoveEvents (removes the icons, then rebuilds them)
 	void	AddSubsystemIcons( ShipSubsystem *subsystem );	// invented name: an icon for the subsystem, then one for each of its children
-	void	Unknown5410B0( void );		// UpdateForNewShip calls it last (listens to the ship's subsystem events)
+	void	AddEvents( void );		// (name invented: RemoveEvents' counterpart; HandleSubsystemEvents is the handler it registers) UpdateForNewShip calls it last (listens to the ship's subsystem events)
 
 	NiTList<DamageIcon *>	damageIcons;	// 0x4C the icons UpdateForNewShip removes (invented name; the element type is unproven)
 	static TGEventHandlerTable	classHandlers;	// invented name

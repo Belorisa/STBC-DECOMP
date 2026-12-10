@@ -397,11 +397,11 @@ void EmitterController::AllocateParticles() {
 	float rate = 1.0f / ( emitFrequency - emitFrequencyVariance * 0.5f );
 	int oldCount = numParticles;
 	emitTimer = 0.0f;
-	if ( lifeTime < maxLife ) {
-		lifeTime = maxLife;
+	if ( GetEffectLifeTime() < maxLife ) {
+		SetEffectLifeTime(maxLife);
 	}
 	numParticles = (int)( rate * maxLife ) + 1;
-	numToEmit = (int)( ( lifeTime - maxLife ) * rate ) + 1;
+	numToEmit = (int)( ( GetEffectLifeTime() - maxLife ) * rate ) + 1;
 	if ( numParticles > numToEmit ) {
 		numParticles = numToEmit;
 	}
@@ -572,7 +572,7 @@ into the target's model space, where the particles live.
 ================
 */
 // FUNCTION: STBC 0x004cc640
-// PARKED: register allocation: retail reloads the emit object from the member at each use and saves EBX only around the velocity block; this build keeps it in EBX throughout (accessor reads and a split expression tried)
+// PARKED: frame: instructions match; retail's frame is 12 bytes smaller, the scaled position sharing a slot with the later temporaries (a bare block around the two statements gives 99.1, only the frame shows it)
 void EmitterController::UpdateEmitPosition() {
 	NiAVObject *targetObject = (NiAVObject *)target;
 	if ( !targetObject ) {
@@ -581,7 +581,8 @@ void EmitterController::UpdateEmitPosition() {
 	if ( emitFrom ) {
 		modelEmitDirection = emitFrom->GetWorldRotate() * emitDirection;
 		float scale = emitFrom->GetWorldScale();
-		modelEmitPosition = scale * ( emitFrom->GetWorldRotate() * emitPosition ) + emitFrom->GetWorldTranslate();
+		NiPoint3 position = scale * ( emitFrom->GetWorldRotate() * emitPosition );
+		modelEmitPosition = position + emitFrom->GetWorldTranslate();
 		if ( GetBit( INHERITS_VELOCITY_POS ) ) {
 			inheritedVelocity = emitFrom->GetWorldVelocity();
 			inheritedVelocity = ( inheritedVelocity * targetObject->GetWorldRotate() ) / targetObject->GetWorldScale();

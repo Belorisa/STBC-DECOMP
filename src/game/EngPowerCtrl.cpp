@@ -51,8 +51,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0054f7e0 _$E513
-// FUNCTION: STBC 0x0054f800 _$E512
+// FUNCTION: STBC 0x0054f7e0 _$E514
+// FUNCTION: STBC 0x0054f800 _$E513
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0054ceb0 _$E40
@@ -83,10 +83,10 @@
 // FUNCTION: STBC 0x0054ed00 _$E201
 // FUNCTION: STBC 0x0054ed10 _$E209
 // FUNCTION: STBC 0x0054ed20 _$E208
-// FUNCTION: STBC 0x0054ed30 _$E348
-// FUNCTION: STBC 0x0054ed40 _$E347
-// FUNCTION: STBC 0x0054ed50 _$E352
-// FUNCTION: STBC 0x0054ed60 _$E351
+// FUNCTION: STBC 0x0054ed30 _$E349
+// FUNCTION: STBC 0x0054ed40 _$E348
+// FUNCTION: STBC 0x0054ed50 _$E353
+// FUNCTION: STBC 0x0054ed60 _$E352
 // FUNCTION: STBC 0x0054ed70 _$E112
 // FUNCTION: STBC 0x0054ed80 _$E111
 // FUNCTION: STBC 0x0054ed90 _$E260
@@ -101,106 +101,106 @@
 // FUNCTION: STBC 0x0054ee20 _$E278
 // FUNCTION: STBC 0x0054ee30 _$E285
 // FUNCTION: STBC 0x0054ee40 _$E284
-// FUNCTION: STBC 0x0054ee50 _$E356
-// FUNCTION: STBC 0x0054ee60 _$E355
-// FUNCTION: STBC 0x0054ee70 _$E360
-// FUNCTION: STBC 0x0054ee80 _$E359
-// FUNCTION: STBC 0x0054ee90 _$E364
-// FUNCTION: STBC 0x0054eea0 _$E363
-// FUNCTION: STBC 0x0054eeb0 _$E368
-// FUNCTION: STBC 0x0054eec0 _$E367
-// FUNCTION: STBC 0x0054eed0 _$E372
-// FUNCTION: STBC 0x0054eee0 _$E371
-// FUNCTION: STBC 0x0054eef0 _$E376
-// FUNCTION: STBC 0x0054ef00 _$E375
-// FUNCTION: STBC 0x0054ef10 _$E380
-// FUNCTION: STBC 0x0054ef20 _$E379
-// FUNCTION: STBC 0x0054ef30 _$E384
-// FUNCTION: STBC 0x0054ef40 _$E383
-// FUNCTION: STBC 0x0054ef50 _$E388
-// FUNCTION: STBC 0x0054ef60 _$E387
-// FUNCTION: STBC 0x0054ef70 _$E392
-// FUNCTION: STBC 0x0054ef80 _$E391
+// FUNCTION: STBC 0x0054ee50 _$E357
+// FUNCTION: STBC 0x0054ee60 _$E356
+// FUNCTION: STBC 0x0054ee70 _$E361
+// FUNCTION: STBC 0x0054ee80 _$E360
+// FUNCTION: STBC 0x0054ee90 _$E365
+// FUNCTION: STBC 0x0054eea0 _$E364
+// FUNCTION: STBC 0x0054eeb0 _$E369
+// FUNCTION: STBC 0x0054eec0 _$E368
+// FUNCTION: STBC 0x0054eed0 _$E373
+// FUNCTION: STBC 0x0054eee0 _$E372
+// FUNCTION: STBC 0x0054eef0 _$E377
+// FUNCTION: STBC 0x0054ef00 _$E376
+// FUNCTION: STBC 0x0054ef10 _$E381
+// FUNCTION: STBC 0x0054ef20 _$E380
+// FUNCTION: STBC 0x0054ef30 _$E385
+// FUNCTION: STBC 0x0054ef40 _$E384
+// FUNCTION: STBC 0x0054ef50 _$E389
+// FUNCTION: STBC 0x0054ef60 _$E388
+// FUNCTION: STBC 0x0054ef70 _$E393
+// FUNCTION: STBC 0x0054ef80 _$E392
 // FUNCTION: STBC 0x0054ef90 _$E117
 // FUNCTION: STBC 0x0054efa0 _$E116
-// FUNCTION: STBC 0x0054efb0 _$E396
-// FUNCTION: STBC 0x0054efc0 _$E395
+// FUNCTION: STBC 0x0054efb0 _$E397
+// FUNCTION: STBC 0x0054efc0 _$E396
 // FUNCTION: STBC 0x0054efd0 _$E122
 // FUNCTION: STBC 0x0054efe0 _$E121
-// FUNCTION: STBC 0x0054eff0 _$E400
-// FUNCTION: STBC 0x0054f000 _$E399
-// FUNCTION: STBC 0x0054f010 _$E404
-// FUNCTION: STBC 0x0054f020 _$E403
-// FUNCTION: STBC 0x0054f030 _$E408
-// FUNCTION: STBC 0x0054f040 _$E407
-// FUNCTION: STBC 0x0054f050 _$E412
-// FUNCTION: STBC 0x0054f060 _$E411
+// FUNCTION: STBC 0x0054eff0 _$E401
+// FUNCTION: STBC 0x0054f000 _$E400
+// FUNCTION: STBC 0x0054f010 _$E405
+// FUNCTION: STBC 0x0054f020 _$E404
+// FUNCTION: STBC 0x0054f030 _$E409
+// FUNCTION: STBC 0x0054f040 _$E408
+// FUNCTION: STBC 0x0054f050 _$E413
+// FUNCTION: STBC 0x0054f060 _$E412
 // FUNCTION: STBC 0x0054f070 _$E131
 // FUNCTION: STBC 0x0054f080 _$E130
-// FUNCTION: STBC 0x0054f090 _$E416
-// FUNCTION: STBC 0x0054f0a0 _$E415
-// FUNCTION: STBC 0x0054f0b0 _$E420
-// FUNCTION: STBC 0x0054f0c0 _$E419
-// FUNCTION: STBC 0x0054f0d0 _$E424
-// FUNCTION: STBC 0x0054f0e0 _$E423
+// FUNCTION: STBC 0x0054f090 _$E417
+// FUNCTION: STBC 0x0054f0a0 _$E416
+// FUNCTION: STBC 0x0054f0b0 _$E421
+// FUNCTION: STBC 0x0054f0c0 _$E420
+// FUNCTION: STBC 0x0054f0d0 _$E425
+// FUNCTION: STBC 0x0054f0e0 _$E424
 // FUNCTION: STBC 0x0054f0f0 _$E137
 // FUNCTION: STBC 0x0054f100 _$E136
 // FUNCTION: STBC 0x0054f110 _$E142
 // FUNCTION: STBC 0x0054f120 _$E141
 // FUNCTION: STBC 0x0054f130 _$E152
 // FUNCTION: STBC 0x0054f140 _$E151
-// FUNCTION: STBC 0x0054f150 _$E428
-// FUNCTION: STBC 0x0054f160 _$E427
+// FUNCTION: STBC 0x0054f150 _$E429
+// FUNCTION: STBC 0x0054f160 _$E428
 // FUNCTION: STBC 0x0054f170 _$E157
 // FUNCTION: STBC 0x0054f180 _$E156
-// FUNCTION: STBC 0x0054f190 _$E432
-// FUNCTION: STBC 0x0054f1a0 _$E431
-// FUNCTION: STBC 0x0054f1b0 _$E436
-// FUNCTION: STBC 0x0054f1c0 _$E435
+// FUNCTION: STBC 0x0054f190 _$E433
+// FUNCTION: STBC 0x0054f1a0 _$E432
+// FUNCTION: STBC 0x0054f1b0 _$E437
+// FUNCTION: STBC 0x0054f1c0 _$E436
 // FUNCTION: STBC 0x0054f1d0 _$E162
 // FUNCTION: STBC 0x0054f1e0 _$E161
-// FUNCTION: STBC 0x0054f1f0 _$E440
-// FUNCTION: STBC 0x0054f200 _$E439
+// FUNCTION: STBC 0x0054f1f0 _$E441
+// FUNCTION: STBC 0x0054f200 _$E440
 // FUNCTION: STBC 0x0054f210 _$E147
 // FUNCTION: STBC 0x0054f220 _$E146
-// FUNCTION: STBC 0x0054f230 _$E444
-// FUNCTION: STBC 0x0054f240 _$E443
-// FUNCTION: STBC 0x0054f250 _$E448
-// FUNCTION: STBC 0x0054f260 _$E447
+// FUNCTION: STBC 0x0054f230 _$E445
+// FUNCTION: STBC 0x0054f240 _$E444
+// FUNCTION: STBC 0x0054f250 _$E449
+// FUNCTION: STBC 0x0054f260 _$E448
 // FUNCTION: STBC 0x0054f270 _$E167
 // FUNCTION: STBC 0x0054f280 _$E166
 // FUNCTION: STBC 0x0054f290 _$E172
 // FUNCTION: STBC 0x0054f2a0 _$E171
-// FUNCTION: STBC 0x0054f2b0 _$E452
-// FUNCTION: STBC 0x0054f2c0 _$E451
-// FUNCTION: STBC 0x0054f2d0 _$E456
-// FUNCTION: STBC 0x0054f2e0 _$E455
-// FUNCTION: STBC 0x0054f2f0 _$E460
-// FUNCTION: STBC 0x0054f300 _$E459
-// FUNCTION: STBC 0x0054f310 _$E464
-// FUNCTION: STBC 0x0054f320 _$E463
-// FUNCTION: STBC 0x0054f330 _$E468
-// FUNCTION: STBC 0x0054f340 _$E467
-// FUNCTION: STBC 0x0054f350 _$E472
-// FUNCTION: STBC 0x0054f360 _$E471
-// FUNCTION: STBC 0x0054f370 _$E476
-// FUNCTION: STBC 0x0054f380 _$E475
-// FUNCTION: STBC 0x0054f390 _$E480
-// FUNCTION: STBC 0x0054f3a0 _$E479
+// FUNCTION: STBC 0x0054f2b0 _$E453
+// FUNCTION: STBC 0x0054f2c0 _$E452
+// FUNCTION: STBC 0x0054f2d0 _$E457
+// FUNCTION: STBC 0x0054f2e0 _$E456
+// FUNCTION: STBC 0x0054f2f0 _$E461
+// FUNCTION: STBC 0x0054f300 _$E460
+// FUNCTION: STBC 0x0054f310 _$E465
+// FUNCTION: STBC 0x0054f320 _$E464
+// FUNCTION: STBC 0x0054f330 _$E469
+// FUNCTION: STBC 0x0054f340 _$E468
+// FUNCTION: STBC 0x0054f350 _$E473
+// FUNCTION: STBC 0x0054f360 _$E472
+// FUNCTION: STBC 0x0054f370 _$E477
+// FUNCTION: STBC 0x0054f380 _$E476
+// FUNCTION: STBC 0x0054f390 _$E481
+// FUNCTION: STBC 0x0054f3a0 _$E480
 // FUNCTION: STBC 0x0054f3b0 _$E177
 // FUNCTION: STBC 0x0054f3c0 _$E176
-// FUNCTION: STBC 0x0054f4d0 _$E484
-// FUNCTION: STBC 0x0054f4e0 _$E483
+// FUNCTION: STBC 0x0054f4d0 _$E485
+// FUNCTION: STBC 0x0054f4e0 _$E484
 // FUNCTION: STBC 0x0054f5c0 _$E182
 // FUNCTION: STBC 0x0054f5d0 _$E181
 // FUNCTION: STBC 0x0054f640 _$E187
 // FUNCTION: STBC 0x0054f650 _$E186
-// FUNCTION: STBC 0x0054f810 _$E488
-// FUNCTION: STBC 0x0054f820 _$E487
-// FUNCTION: STBC 0x0054f830 _$E493
-// FUNCTION: STBC 0x0054f840 _$E492
-// FUNCTION: STBC 0x0054f850 _$E497
-// FUNCTION: STBC 0x0054f860 _$E496
+// FUNCTION: STBC 0x0054f810 _$E489
+// FUNCTION: STBC 0x0054f820 _$E488
+// FUNCTION: STBC 0x0054f830 _$E494
+// FUNCTION: STBC 0x0054f840 _$E493
+// FUNCTION: STBC 0x0054f850 _$E498
+// FUNCTION: STBC 0x0054f860 _$E497
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0054ce30 _$E300
@@ -213,10 +213,10 @@
 // FUNCTION: STBC 0x0054cea0 _$E304
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x0054cf90 _$E503
-// FUNCTION: STBC 0x0054cfa0 _$E499
-// FUNCTION: STBC 0x0054cfb0 _$E502
-// FUNCTION: STBC 0x0054cfc0 _$E500
+// FUNCTION: STBC 0x0054cf90 _$E504
+// FUNCTION: STBC 0x0054cfa0 _$E500
+// FUNCTION: STBC 0x0054cfb0 _$E503
+// FUNCTION: STBC 0x0054cfc0 _$E501
 
 // The delay of the control's first refresh (invented name).
 // DATA: STBC 0x008e44fc
@@ -252,13 +252,13 @@ EngPowerCtrl::EngPowerCtrl( float width ) : TGPane( width, 0.0f ) {
 	g_kEventManager.AddBroadcastMethodHandler( ET_SET_PLAYER, this, "EngPowerCtrl::HandleSetPlayer" );
 	ShipClass *player = Game::GetCurrentPlayer();
 	if ( player != NULL ) {
-		Unknown54D410( player );
+		RebuildBars( player );
 	}
 
 	TGEvent *event = new TGEvent;
 	event->SetSource( this );
 	event->SetDestination( this );
-	event->SetEventType( ET_ENG_POWER_REFRESH );
+	event->SetEventType( ET_POWER_CONTROL_REFRESH_TIMER );
 	TGTimer *timer = new TGTimer;
 	timer->SetTimerStart( g_kUtopiaModule.GetGameTime() + REFRESH_DELAY );
 	timer->SetEvent( event );
@@ -306,31 +306,31 @@ HandleSetPlayer is added for each instance, not to the class's table.
 // FUNCTION: STBC 0x0054d3b0
 void EngPowerCtrl::RegisterHandlers( void ) {
 	AddMethodHandlerForClass( &classHandlers, ET_SUBSYSTEM_POWER_CHANGED, "EngPowerCtrl::HandlePowerChange" );
-	AddMethodHandlerForClass( &classHandlers, ET_ENG_POWER_REFRESH, "EngPowerCtrl::HandlePeriodicRefresh" );
+	AddMethodHandlerForClass( &classHandlers, ET_POWER_CONTROL_REFRESH_TIMER, "EngPowerCtrl::HandlePeriodicRefresh" );
 	AddMethodHandlerForClass( &classHandlers, ET_KEYBOARD, "EngPowerCtrl::HandleKeyboard" );
 	AddMethodHandlerForClass( &classHandlers, ET_INPUT_SELECT_OPTION, "EngPowerCtrl::HandleSelectOption" );
 }
 
 /*
 ================
-EngPowerCtrl::Unknown54D410
+EngPowerCtrl::RebuildBars
 
 Rebuilds the bars for the ship: one for the weapons (the phasers, else
 the torpedoes, else the pulse weapons), one for the engines (impulse,
 else warp), the sensors and the shields, each in its colour, stacked
 top to bottom; then twelve tick marks across the bars at every tenth of
-the power scale, every fifth one twice as wide.
+the power scale, every fifth one twice as wide (name invented).
 ================
 */
-// FUNCTION: STBC 0x0054d410 ?Unknown54D410@EngPowerCtrl@@IAEXPAVShipClass@@@Z
-// PARKED: x87 order in the tick loop: retail computes the tick's top before the percentage call and keeps it in a frame slot, where this build snapshots firstRow's top and height and computes it after the call (frame 8 bytes larger)
-void EngPowerCtrl::Unknown54D410( ShipClass *ship ) {
+// FUNCTION: STBC 0x0054d410 ?RebuildBars@EngPowerCtrl@@IAEXPAVShipClass@@@Z
+// PARKED: 99.1, complete; retail loads firstRow's top before its height in the tick's top (GetBottom loads the height first, and the one-level sums defer the top past the call)
+void EngPowerCtrl::RebuildBars( ShipClass *ship ) {
 	KillChildren();
 	barSubsystemIDs.RemoveAll();
 
-	TGPane *row = NULL;
-	TGPane *firstRow = NULL;
 	float height = 0.0f;
+	TGPane *firstRow = NULL;
+	TGPane *row = NULL;
 	PhaserSystem *phasers = ship->GetPhaserSystem();
 	TorpedoSystem *torpedoes = ship->GetTorpedoSystem();
 	PulseWeaponSystem *pulseWeapons = ship->GetPulseWeaponSystem();
@@ -412,7 +412,7 @@ void EngPowerCtrl::Unknown54D410( ShipClass *ship ) {
 			tick->Resize( mode->GetPixelWidth(), tickHeight, false );
 		}
 		float tickWidth = tick->GetWidth();
-		float top = firstRow->GetTop() + firstRow->GetHeight() - firstRow->GetHeight() * 0.5f;
+		float top = firstRow->GetBottom() - firstRow->GetHeight() * 0.5f;
 		float x = bar->GetPositionFromAbsolutePercentage( i * TICK_STEP ) + barOffset.x - tickWidth * 0.5f;
 		AddChild( tick, x, top, false );
 	}
@@ -522,7 +522,7 @@ The new player ship gets a bar for each of its powered subsystems.
 void EngPowerCtrl::HandleSetPlayer( TGEvent *event ) {
 	ShipClass *ship = ShipClass::Cast( ( (TGObjPtrEvent *)event )->GetObjPtr() );
 	if ( ship != NULL ) {
-		Unknown54D410( ship );
+		RebuildBars( ship );
 	}
 }
 
@@ -613,7 +613,7 @@ void EngPowerCtrl::HandlePeriodicRefresh( TGEvent *event ) {
 	TGEvent *refresh = new TGEvent;
 	refresh->SetSource( this );
 	refresh->SetDestination( this );
-	refresh->SetEventType( ET_ENG_POWER_REFRESH );
+	refresh->SetEventType( ET_POWER_CONTROL_REFRESH_TIMER );
 	TGTimer *timer = new TGTimer;
 	timer->SetTimerStart( g_kUtopiaModule.GetGameTime() + REFRESH_DELAY );
 	timer->SetEvent( refresh );
@@ -667,7 +667,7 @@ take the focus; past either end the parent moves its focus back instead.
 // FUNCTION: STBC 0x0054e330
 void EngPowerCtrl::MoveSelection( bool previous ) {
 	TGUIObject *focus = GetFocus();
-	TGPane *container = parent;
+	TGPane *container = GetParent();
 	if ( previous == true ) {
 		TGUIObject *child;
 		for ( child = GetPrevChild( focus ); child != NULL; child = GetPrevChild( child ) ) {

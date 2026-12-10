@@ -106,11 +106,11 @@ Runs the application until WM_QUIT; the exit code is the message's wParam.
 */
 // FUNCTION: STBC 0x7BA5A0
 long NiEventHandler::MainLoop() {
-	int exitCode;
+	long exitCode;
 	bool running;
 
 	do {
-		running = NiApplication::application->Process( exitCode );
+		running = NiApplication::application->Process( &exitCode );
 	} while ( running );
 	return exitCode;
 }
@@ -124,7 +124,7 @@ Destroys the main window, which ends the loop.
 */
 // FUNCTION: STBC 0x7BA5C0
 void NiEventHandler::QuitApplication() {
-	PostMessage( NiApplication::application->GetAppWindow()->GetWindow(), WM_DESTROY, 0, 0 );
+	PostMessage( NiApplication::application->GetWindowReference(), WM_DESTROY, 0, 0 );
 }
 
 /*
@@ -147,7 +147,7 @@ LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wPar
 
 	switch ( message ) {
 		case WM_CREATE:
-			return app->OnWindowCreate( lParam ) ? 0 : -1;
+			return app->OnWindowCreate( (LPCREATESTRUCT)lParam ) ? 0 : -1;
 
 		case WM_DESTROY:
 			app->OnWindowDestroy( 0, false );
@@ -178,7 +178,9 @@ LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wPar
 		}
 
 		case WM_ERASEBKGND:
-			if ( app->OnWindowErase( window ) ) {
+			// BUG: the window goes in as the device context (Gamebryo 1.1.2's
+			// WinProc has the same HDC( hWnd ))
+			if ( app->OnWindowErase( (HDC)window ) ) {
 				return 0;
 			}
 			break;
@@ -189,7 +191,7 @@ LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wPar
 			if ( iscntrl( wParam & 0xFF ) ) {
 				key = (char)keyboard->NiTranslateKeyCode( wParam );
 			}
-			unsigned int modifiers = keyboard->GetModifiers( lParam );
+			long modifiers = keyboard->GetModifiers( lParam );
 			NiEventRecord event;
 			event.hWnd = window;
 			event.uiMsg = message;
@@ -204,14 +206,14 @@ LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wPar
 
 		case WM_KEYDOWN: {
 			NiKeyboard *keyboard = app->GetKeyboard();
-			unsigned int modifiers = keyboard->GetModifiers( lParam );
+			long modifiers = keyboard->GetModifiers( lParam );
 			NiEventRecord event;
 			event.hWnd = window;
 			event.uiMsg = message;
 			event.wParam = wParam;
 			event.lParam = lParam;
 			modifiers |= app->GetKeyboardModifiers( &event ) << 16;
-			unsigned int key = keyboard->NiTranslateKeyCode( wParam );
+			NiKeyboard::KeyCode key = keyboard->NiTranslateKeyCode( wParam );
 			keyboard->RecordKeyPress( key );
 			if ( app->OnKeyPress( key, modifiers ) ) {
 				return 0;
@@ -221,14 +223,14 @@ LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wPar
 
 		case WM_KEYUP: {
 			NiKeyboard *keyboard = app->GetKeyboard();
-			unsigned int modifiers = keyboard->GetModifiers( lParam );
+			long modifiers = keyboard->GetModifiers( lParam );
 			NiEventRecord event;
 			event.hWnd = window;
 			event.uiMsg = message;
 			event.wParam = wParam;
 			event.lParam = lParam;
 			modifiers |= app->GetKeyboardModifiers( &event ) << 16;
-			unsigned int key = keyboard->NiTranslateKeyCode( wParam );
+			NiKeyboard::KeyCode key = keyboard->NiTranslateKeyCode( wParam );
 			keyboard->RecordKeyRelease( key );
 			if ( app->OnKeyRelease( key, modifiers ) ) {
 				return 0;
@@ -238,15 +240,15 @@ LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wPar
 
 		case WM_SYSKEYDOWN: {
 			NiKeyboard *keyboard = app->GetKeyboard();
-			unsigned int modifiers = keyboard->GetModifiers( lParam );
+			long modifiers = keyboard->GetModifiers( lParam );
 			NiEventRecord event;
 			event.hWnd = window;
 			event.uiMsg = WM_SYSKEYDOWN;
 			event.wParam = wParam;
 			event.lParam = lParam;
 			modifiers |= app->GetKeyboardModifiers( &event ) << 16;
-			unsigned int key = keyboard->NiTranslateKeyCode( wParam );
-			if ( !keyboard->KeyIsDown( VK_MENU ) ) {
+			NiKeyboard::KeyCode key = keyboard->NiTranslateKeyCode( wParam );
+			if ( !keyboard->KeyIsDown( NiKeyboard::KEY_MENU ) ) {
 				keyboard->RecordKeyPress( key );
 			}
 			if ( app->OnSystemKeyPress( key, modifiers ) ) {
@@ -256,7 +258,7 @@ LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wPar
 		}
 
 		case WM_COMMAND:
-			if ( app->OnCommand( HIWORD( wParam ), LOWORD( wParam ), lParam ) ) {
+			if ( app->OnCommand( HIWORD( wParam ), LOWORD( wParam ), (HWND)lParam ) ) {
 				return 0;
 			}
 			break;
@@ -267,7 +269,7 @@ LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wPar
 			if ( iscntrl( wParam & 0xFF ) ) {
 				key = (char)keyboard->NiTranslateKeyCode( wParam );
 			}
-			unsigned int modifiers = keyboard->GetModifiers( lParam );
+			long modifiers = keyboard->GetModifiers( lParam );
 			NiEventRecord event;
 			event.hWnd = window;
 			event.uiMsg = message;
@@ -282,14 +284,14 @@ LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wPar
 
 		case WM_SYSKEYUP: {
 			NiKeyboard *keyboard = app->GetKeyboard();
-			unsigned int modifiers = keyboard->GetModifiers( lParam );
+			long modifiers = keyboard->GetModifiers( lParam );
 			NiEventRecord event;
 			event.hWnd = window;
 			event.uiMsg = message;
 			event.wParam = wParam;
 			event.lParam = lParam;
 			modifiers |= app->GetKeyboardModifiers( &event ) << 16;
-			unsigned int key = keyboard->NiTranslateKeyCode( wParam );
+			NiKeyboard::KeyCode key = keyboard->NiTranslateKeyCode( wParam );
 			keyboard->RecordKeyRelease( key );
 			if ( app->OnSystemKeyRelease( key, modifiers ) ) {
 				return 0;
@@ -298,7 +300,7 @@ LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wPar
 		}
 
 		case WM_MOUSEMOVE: {
-			unsigned int modifiers = app->GetMouse()->GetModifiers( wParam );
+			long modifiers = app->GetMouse()->GetModifiers( wParam );
 			NiEventRecord event;
 			event.hWnd = window;
 			event.uiMsg = message;
@@ -313,15 +315,15 @@ LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wPar
 
 		case WM_LBUTTONDOWN: {
 			NiMouse *mouse = app->GetMouse();
-			unsigned int modifiers = mouse->GetModifiers( wParam );
+			long modifiers = mouse->GetModifiers( wParam );
 			NiEventRecord event;
 			event.hWnd = window;
 			event.uiMsg = WM_LBUTTONDOWN;
 			event.wParam = wParam;
 			event.lParam = lParam;
 			modifiers |= app->GetMouseModifiers( &event ) << 16;
-			mouse->RecordButtonPress( 1 );
-			if ( app->OnMousePress( LOWORD( lParam ), HIWORD( lParam ), 1, modifiers ) ) {
+			mouse->RecordButtonPress( NiMouse::NIM_LEFT );
+			if ( app->OnMousePress( LOWORD( lParam ), HIWORD( lParam ), NiMouse::NIM_LEFT, modifiers ) ) {
 				return 0;
 			}
 			break;
@@ -329,15 +331,15 @@ LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wPar
 
 		case WM_LBUTTONUP: {
 			NiMouse *mouse = app->GetMouse();
-			unsigned int modifiers = mouse->GetModifiers( wParam );
+			long modifiers = mouse->GetModifiers( wParam );
 			NiEventRecord event;
 			event.hWnd = window;
 			event.uiMsg = WM_LBUTTONUP;
 			event.wParam = wParam;
 			event.lParam = lParam;
 			modifiers |= app->GetMouseModifiers( &event ) << 16;
-			mouse->RecordButtonRelease( 1 );
-			if ( app->OnMouseRelease( LOWORD( lParam ), HIWORD( lParam ), 1, modifiers ) ) {
+			mouse->RecordButtonRelease( NiMouse::NIM_LEFT );
+			if ( app->OnMouseRelease( LOWORD( lParam ), HIWORD( lParam ), NiMouse::NIM_LEFT, modifiers ) ) {
 				return 0;
 			}
 			break;
@@ -345,15 +347,15 @@ LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wPar
 
 		case WM_RBUTTONDOWN: {
 			NiMouse *mouse = app->GetMouse();
-			unsigned int modifiers = mouse->GetModifiers( wParam );
+			long modifiers = mouse->GetModifiers( wParam );
 			NiEventRecord event;
 			event.hWnd = window;
 			event.uiMsg = WM_RBUTTONDOWN;
 			event.wParam = wParam;
 			event.lParam = lParam;
 			modifiers |= app->GetMouseModifiers( &event ) << 16;
-			mouse->RecordButtonPress( 3 );
-			if ( app->OnMousePress( LOWORD( lParam ), HIWORD( lParam ), 3, modifiers ) ) {
+			mouse->RecordButtonPress( NiMouse::NIM_RIGHT );
+			if ( app->OnMousePress( LOWORD( lParam ), HIWORD( lParam ), NiMouse::NIM_RIGHT, modifiers ) ) {
 				return 0;
 			}
 			break;
@@ -361,15 +363,15 @@ LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wPar
 
 		case WM_RBUTTONUP: {
 			NiMouse *mouse = app->GetMouse();
-			unsigned int modifiers = mouse->GetModifiers( wParam );
+			long modifiers = mouse->GetModifiers( wParam );
 			NiEventRecord event;
 			event.hWnd = window;
 			event.uiMsg = WM_RBUTTONUP;
 			event.wParam = wParam;
 			event.lParam = lParam;
 			modifiers |= app->GetMouseModifiers( &event ) << 16;
-			mouse->RecordButtonRelease( 3 );
-			if ( app->OnMouseRelease( LOWORD( lParam ), HIWORD( lParam ), 3, modifiers ) ) {
+			mouse->RecordButtonRelease( NiMouse::NIM_RIGHT );
+			if ( app->OnMouseRelease( LOWORD( lParam ), HIWORD( lParam ), NiMouse::NIM_RIGHT, modifiers ) ) {
 				return 0;
 			}
 			break;

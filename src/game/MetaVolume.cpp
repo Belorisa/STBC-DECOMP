@@ -268,7 +268,7 @@ invented, from what it sums).
 ================
 */
 // FUNCTION: STBC 0x004bc7c0
-// DRAFT: x87 order: retail squares the offset's x, z, then y from its stack copy and scales y and x off the stack; this build keeps z on the stack top
+// PARKED: x87 operand order: retail squares the offset's x, z, then y from its stack copy and scales y and x off the stack; this build keeps z on the stack top (c2trace --operands: x*x weighs h1 against h2 for y*y and z*z, a symbol-key order)
 float MetaVolume::GetSampleAndNormalAtPoint( const NiPoint3 *point, NiTArray< NiPointer<MetaVolume> > *volumes, NiPoint3 *direction ) {
 	float total = 0.0f;
 	NiPointer<MetaVolume> *volume = volumes->GetBase();

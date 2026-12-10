@@ -46,14 +46,14 @@
 #include "NiBinaryVoxelExtraData.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00409c40 _$E537
-// FUNCTION: STBC 0x00409c60 _$E536
+// FUNCTION: STBC 0x00409c40 _$E538
+// FUNCTION: STBC 0x00409c60 _$E537
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00407e80 _$E517
-// FUNCTION: STBC 0x00407e90 _$E516
-// FUNCTION: STBC 0x00407ea0 _$E521
-// FUNCTION: STBC 0x00407eb0 _$E520
+// FUNCTION: STBC 0x00407e80 _$E518
+// FUNCTION: STBC 0x00407e90 _$E517
+// FUNCTION: STBC 0x00407ea0 _$E522
+// FUNCTION: STBC 0x00407eb0 _$E521
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00407f40 _$E71
@@ -84,10 +84,10 @@
 // FUNCTION: STBC 0x004094d0 _$E286
 // FUNCTION: STBC 0x004094e0 _$E294
 // FUNCTION: STBC 0x004094f0 _$E293
-// FUNCTION: STBC 0x00409500 _$E364
-// FUNCTION: STBC 0x00409510 _$E363
-// FUNCTION: STBC 0x00409520 _$E368
-// FUNCTION: STBC 0x00409530 _$E367
+// FUNCTION: STBC 0x00409500 _$E365
+// FUNCTION: STBC 0x00409510 _$E364
+// FUNCTION: STBC 0x00409520 _$E369
+// FUNCTION: STBC 0x00409530 _$E368
 // FUNCTION: STBC 0x00409540 _$E216
 // FUNCTION: STBC 0x00409550 _$E215
 // FUNCTION: STBC 0x00409560 _$E135
@@ -102,122 +102,122 @@
 // FUNCTION: STBC 0x004095f0 _$E153
 // FUNCTION: STBC 0x00409600 _$E160
 // FUNCTION: STBC 0x00409610 _$E159
-// FUNCTION: STBC 0x00409620 _$E372
-// FUNCTION: STBC 0x00409630 _$E371
-// FUNCTION: STBC 0x00409640 _$E376
-// FUNCTION: STBC 0x00409650 _$E375
-// FUNCTION: STBC 0x00409660 _$E380
-// FUNCTION: STBC 0x00409670 _$E379
-// FUNCTION: STBC 0x00409680 _$E384
-// FUNCTION: STBC 0x00409690 _$E383
-// FUNCTION: STBC 0x004096a0 _$E388
-// FUNCTION: STBC 0x004096b0 _$E387
-// FUNCTION: STBC 0x004096c0 _$E392
-// FUNCTION: STBC 0x004096d0 _$E391
-// FUNCTION: STBC 0x004096e0 _$E396
-// FUNCTION: STBC 0x004096f0 _$E395
-// FUNCTION: STBC 0x00409700 _$E400
-// FUNCTION: STBC 0x00409710 _$E399
-// FUNCTION: STBC 0x00409720 _$E404
-// FUNCTION: STBC 0x00409730 _$E403
-// FUNCTION: STBC 0x00409740 _$E408
-// FUNCTION: STBC 0x00409750 _$E407
+// FUNCTION: STBC 0x00409620 _$E373
+// FUNCTION: STBC 0x00409630 _$E372
+// FUNCTION: STBC 0x00409640 _$E377
+// FUNCTION: STBC 0x00409650 _$E376
+// FUNCTION: STBC 0x00409660 _$E381
+// FUNCTION: STBC 0x00409670 _$E380
+// FUNCTION: STBC 0x00409680 _$E385
+// FUNCTION: STBC 0x00409690 _$E384
+// FUNCTION: STBC 0x004096a0 _$E389
+// FUNCTION: STBC 0x004096b0 _$E388
+// FUNCTION: STBC 0x004096c0 _$E393
+// FUNCTION: STBC 0x004096d0 _$E392
+// FUNCTION: STBC 0x004096e0 _$E397
+// FUNCTION: STBC 0x004096f0 _$E396
+// FUNCTION: STBC 0x00409700 _$E401
+// FUNCTION: STBC 0x00409710 _$E400
+// FUNCTION: STBC 0x00409720 _$E405
+// FUNCTION: STBC 0x00409730 _$E404
+// FUNCTION: STBC 0x00409740 _$E409
+// FUNCTION: STBC 0x00409750 _$E408
 // FUNCTION: STBC 0x00409760 _$E221
 // FUNCTION: STBC 0x00409770 _$E220
-// FUNCTION: STBC 0x00409780 _$E412
-// FUNCTION: STBC 0x00409790 _$E411
+// FUNCTION: STBC 0x00409780 _$E413
+// FUNCTION: STBC 0x00409790 _$E412
 // FUNCTION: STBC 0x004097a0 _$E226
 // FUNCTION: STBC 0x004097b0 _$E225
-// FUNCTION: STBC 0x004097c0 _$E416
-// FUNCTION: STBC 0x004097d0 _$E415
-// FUNCTION: STBC 0x004097e0 _$E420
-// FUNCTION: STBC 0x004097f0 _$E419
-// FUNCTION: STBC 0x00409800 _$E424
-// FUNCTION: STBC 0x00409810 _$E423
-// FUNCTION: STBC 0x00409820 _$E428
-// FUNCTION: STBC 0x00409830 _$E427
+// FUNCTION: STBC 0x004097c0 _$E417
+// FUNCTION: STBC 0x004097d0 _$E416
+// FUNCTION: STBC 0x004097e0 _$E421
+// FUNCTION: STBC 0x004097f0 _$E420
+// FUNCTION: STBC 0x00409800 _$E425
+// FUNCTION: STBC 0x00409810 _$E424
+// FUNCTION: STBC 0x00409820 _$E429
+// FUNCTION: STBC 0x00409830 _$E428
 // FUNCTION: STBC 0x00409840 _$E181
 // FUNCTION: STBC 0x00409850 _$E180
-// FUNCTION: STBC 0x00409860 _$E432
-// FUNCTION: STBC 0x00409870 _$E431
-// FUNCTION: STBC 0x00409880 _$E436
-// FUNCTION: STBC 0x00409890 _$E435
-// FUNCTION: STBC 0x004098a0 _$E440
-// FUNCTION: STBC 0x004098b0 _$E439
+// FUNCTION: STBC 0x00409860 _$E433
+// FUNCTION: STBC 0x00409870 _$E432
+// FUNCTION: STBC 0x00409880 _$E437
+// FUNCTION: STBC 0x00409890 _$E436
+// FUNCTION: STBC 0x004098a0 _$E441
+// FUNCTION: STBC 0x004098b0 _$E440
 // FUNCTION: STBC 0x004098c0 _$E232
 // FUNCTION: STBC 0x004098d0 _$E231
 // FUNCTION: STBC 0x004098e0 _$E237
 // FUNCTION: STBC 0x004098f0 _$E236
 // FUNCTION: STBC 0x00409900 _$E247
 // FUNCTION: STBC 0x00409910 _$E246
-// FUNCTION: STBC 0x00409920 _$E444
-// FUNCTION: STBC 0x00409930 _$E443
+// FUNCTION: STBC 0x00409920 _$E445
+// FUNCTION: STBC 0x00409930 _$E444
 // FUNCTION: STBC 0x00409940 _$E252
 // FUNCTION: STBC 0x00409950 _$E251
-// FUNCTION: STBC 0x00409960 _$E448
-// FUNCTION: STBC 0x00409970 _$E447
-// FUNCTION: STBC 0x00409980 _$E452
-// FUNCTION: STBC 0x00409990 _$E451
+// FUNCTION: STBC 0x00409960 _$E449
+// FUNCTION: STBC 0x00409970 _$E448
+// FUNCTION: STBC 0x00409980 _$E453
+// FUNCTION: STBC 0x00409990 _$E452
 // FUNCTION: STBC 0x004099a0 _$E257
 // FUNCTION: STBC 0x004099b0 _$E256
-// FUNCTION: STBC 0x004099c0 _$E456
-// FUNCTION: STBC 0x004099d0 _$E455
+// FUNCTION: STBC 0x004099c0 _$E457
+// FUNCTION: STBC 0x004099d0 _$E456
 // FUNCTION: STBC 0x004099e0 _$E242
 // FUNCTION: STBC 0x004099f0 _$E241
-// FUNCTION: STBC 0x00409a00 _$E460
-// FUNCTION: STBC 0x00409a10 _$E459
-// FUNCTION: STBC 0x00409a20 _$E464
-// FUNCTION: STBC 0x00409a30 _$E463
+// FUNCTION: STBC 0x00409a00 _$E461
+// FUNCTION: STBC 0x00409a10 _$E460
+// FUNCTION: STBC 0x00409a20 _$E465
+// FUNCTION: STBC 0x00409a30 _$E464
 // FUNCTION: STBC 0x00409a40 _$E262
 // FUNCTION: STBC 0x00409a50 _$E261
 // FUNCTION: STBC 0x00409a60 _$E267
 // FUNCTION: STBC 0x00409a70 _$E266
-// FUNCTION: STBC 0x00409a80 _$E468
-// FUNCTION: STBC 0x00409a90 _$E467
-// FUNCTION: STBC 0x00409aa0 _$E472
-// FUNCTION: STBC 0x00409ab0 _$E471
-// FUNCTION: STBC 0x00409ac0 _$E476
-// FUNCTION: STBC 0x00409ad0 _$E475
-// FUNCTION: STBC 0x00409ae0 _$E480
-// FUNCTION: STBC 0x00409af0 _$E479
-// FUNCTION: STBC 0x00409b00 _$E484
-// FUNCTION: STBC 0x00409b10 _$E483
-// FUNCTION: STBC 0x00409b20 _$E488
-// FUNCTION: STBC 0x00409b30 _$E487
-// FUNCTION: STBC 0x00409b40 _$E492
-// FUNCTION: STBC 0x00409b50 _$E491
-// FUNCTION: STBC 0x00409b60 _$E496
-// FUNCTION: STBC 0x00409b70 _$E495
+// FUNCTION: STBC 0x00409a80 _$E469
+// FUNCTION: STBC 0x00409a90 _$E468
+// FUNCTION: STBC 0x00409aa0 _$E473
+// FUNCTION: STBC 0x00409ab0 _$E472
+// FUNCTION: STBC 0x00409ac0 _$E477
+// FUNCTION: STBC 0x00409ad0 _$E476
+// FUNCTION: STBC 0x00409ae0 _$E481
+// FUNCTION: STBC 0x00409af0 _$E480
+// FUNCTION: STBC 0x00409b00 _$E485
+// FUNCTION: STBC 0x00409b10 _$E484
+// FUNCTION: STBC 0x00409b20 _$E489
+// FUNCTION: STBC 0x00409b30 _$E488
+// FUNCTION: STBC 0x00409b40 _$E493
+// FUNCTION: STBC 0x00409b50 _$E492
+// FUNCTION: STBC 0x00409b60 _$E497
+// FUNCTION: STBC 0x00409b70 _$E496
 // FUNCTION: STBC 0x00409b80 _$E272
 // FUNCTION: STBC 0x00409b90 _$E271
-// FUNCTION: STBC 0x00409ba0 _$E500
-// FUNCTION: STBC 0x00409bb0 _$E499
+// FUNCTION: STBC 0x00409ba0 _$E501
+// FUNCTION: STBC 0x00409bb0 _$E500
 // FUNCTION: STBC 0x00409bc0 _$E176
 // FUNCTION: STBC 0x00409bd0 _$E175
 // FUNCTION: STBC 0x00409c20 _$E277
 // FUNCTION: STBC 0x00409c30 _$E276
-// FUNCTION: STBC 0x00409c70 _$E504
-// FUNCTION: STBC 0x00409c80 _$E503
-// FUNCTION: STBC 0x00409c90 _$E509
-// FUNCTION: STBC 0x00409ca0 _$E508
-// FUNCTION: STBC 0x00409cb0 _$E513
-// FUNCTION: STBC 0x00409cc0 _$E512
+// FUNCTION: STBC 0x00409c70 _$E505
+// FUNCTION: STBC 0x00409c80 _$E504
+// FUNCTION: STBC 0x00409c90 _$E510
+// FUNCTION: STBC 0x00409ca0 _$E509
+// FUNCTION: STBC 0x00409cb0 _$E514
+// FUNCTION: STBC 0x00409cc0 _$E513
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00407ec0 _$E348
-// FUNCTION: STBC 0x00407ed0 _$E345
-// FUNCTION: STBC 0x00407ee0 _$E347
-// FUNCTION: STBC 0x00407ef0 _$E346
-// FUNCTION: STBC 0x00407f00 _$E354
-// FUNCTION: STBC 0x00407f10 _$E351
-// FUNCTION: STBC 0x00407f20 _$E353
-// FUNCTION: STBC 0x00407f30 _$E352
+// FUNCTION: STBC 0x00407ec0 _$E349
+// FUNCTION: STBC 0x00407ed0 _$E346
+// FUNCTION: STBC 0x00407ee0 _$E348
+// FUNCTION: STBC 0x00407ef0 _$E347
+// FUNCTION: STBC 0x00407f00 _$E355
+// FUNCTION: STBC 0x00407f10 _$E352
+// FUNCTION: STBC 0x00407f20 _$E354
+// FUNCTION: STBC 0x00407f30 _$E353
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00408020 _$E527
-// FUNCTION: STBC 0x00408030 _$E523
-// FUNCTION: STBC 0x00408040 _$E526
-// FUNCTION: STBC 0x00408050 _$E524
+// FUNCTION: STBC 0x00408020 _$E528
+// FUNCTION: STBC 0x00408030 _$E524
+// FUNCTION: STBC 0x00408040 _$E527
+// FUNCTION: STBC 0x00408050 _$E525
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 
@@ -232,15 +232,15 @@ The groups are Python instances the mission owns.
 ================
 */
 // FUNCTION: STBC 0x00408070
-Mission::Mission( char *script ) : ScriptObject( script, 0x80C001 ), precreatedShips( 2 ) {
-	friendlyGroup = ( new ObjectGroup )->VirtualSlot08();
+Mission::Mission( char *script ) : ScriptObject( script, ET_FIRST_MISSION_SCRIPT_EVENT ), precreatedShips( 2 ) {
+	friendlyGroup = ( new ObjectGroup )->GetPythonInstance();
 	PyObject_SetAttrString( friendlyGroup, "thisown", PyInt_FromLong( 1 ) );
-	enemyGroup = ( new ObjectGroup )->VirtualSlot08();
+	enemyGroup = ( new ObjectGroup )->GetPythonInstance();
 	PyObject_SetAttrString( enemyGroup, "thisown", PyInt_FromLong( 1 ) );
-	neutralGroup = ( new ObjectGroup )->VirtualSlot08();
+	neutralGroup = ( new ObjectGroup )->GetPythonInstance();
 	// BUG: marks the enemy group a second time, not the neutral group
 	PyObject_SetAttrString( enemyGroup, "thisown", PyInt_FromLong( 1 ) );
-	tractorGroup = ( new ObjectGroup )->VirtualSlot08();
+	tractorGroup = ( new ObjectGroup )->GetPythonInstance();
 	PyObject_SetAttrString( tractorGroup, "thisown", PyInt_FromLong( 1 ) );
 	ReticleManagerWindow::GetReticleManagerWindow()->UpdateVisibility();
 }
@@ -376,6 +376,8 @@ ShipClass *Mission::GetPrecreatedShip( char *name ) {
 /*
 ================
 Mission::RegisterHandlerNames
+
+Files the names of the mission's four handlers.
 ================
 */
 // FUNCTION: STBC 0x00408720
@@ -442,7 +444,7 @@ void Mission::Initialize( TGEvent *event ) {
 	ShipClass *player = Game::GetCurrentPlayer();
 	g_kMovieManager.PlayForcedMovieFrame();
 	if ( player != NULL && !g_kUtopiaModule.IsMultiplayer() ) {
-		PyObject *ship = player->VirtualSlot08();
+		PyObject *ship = player->GetPythonInstance();
 		PyObject *hardpointFileName = Py_BuildValue( "s", Game::GetPlayerHardpointFileName() );
 		// BUG: the format asks for a C string, but the Python string object is passed
 		PyEmbed::CallFunction( "loadspacehelper", "AdjustShipForDifficulty", NULL, NULL, "Os", ship, hardpointFileName );
@@ -647,6 +649,9 @@ bool Mission::Serialize( TGStream *stream ) {
 /*
 ================
 Mission::UnSerialize
+
+Loads the mission's Python groups (friendly, enemy, neutral and tractor)
+and the precreated ships, as Serialize saved them.
 ================
 */
 // FUNCTION: STBC 0x00408e40
@@ -700,6 +705,8 @@ bool Mission::UnSerialize( TGStream *stream ) {
 /*
 ================
 Mission::FixUpPointers
+
+After a load: the script object's fix-up.
 ================
 */
 // FUNCTION: STBC 0x00409060
@@ -742,7 +749,7 @@ void Mission::AddPlayerSetHandlers( void ) {
 Mission::PlayerEnteredSet
 
 The sound region named like the set the event's destination entered is filtered
-to 2 while the set being drawn is the bridge and to 0 otherwise.
+with FT_MUFFLE while the set being drawn is the bridge and FT_NONE otherwise.
 ================
 */
 // FUNCTION: STBC 0x004090d0
@@ -754,9 +761,9 @@ void Mission::PlayerEnteredSet( TGEvent *event ) {
 		if ( region != NULL ) {
 			SetClass *rendered = g_kSetManager.GetRenderedSet();
 			if ( rendered != NULL && strcmp( rendered->GetName(), "bridge" ) == 0 ) {
-				region->SetFilter( 2 );
+				region->SetFilter( FT_MUFFLE );
 			} else {
-				region->SetFilter( 0 );
+				region->SetFilter( FT_NONE );
 			}
 		}
 	}
@@ -767,7 +774,7 @@ void Mission::PlayerEnteredSet( TGEvent *event ) {
 ================
 Mission::PlayerExitedSet
 
-The sound region of the set named by the event is filtered to 1 unless it
+The sound region of the set named by the event is muted (FT_MUTE) unless it
 is the set being drawn.
 ================
 */
@@ -778,7 +785,7 @@ void Mission::PlayerExitedSet( TGEvent *event ) {
 	if ( rendered == NULL || strcmp( rendered->GetName(), setName ) != 0 ) {
 		TGSoundRegion *region = TGSoundRegion::GetRegion( setName );
 		if ( region != NULL ) {
-			region->SetFilter( 1 );
+			region->SetFilter( FT_MUTE );
 		}
 	}
 	delete [] setName;
@@ -863,14 +870,14 @@ void Mission::WatchPlayerDie( void ) {
 ================
 Mission::FilterBridgeSounds
 
-Filters the bridge's sound region (invented name).
+Mutes the bridge's sound region (FT_MUTE; invented name).
 ================
 */
 // FUNCTION: STBC 0x00409320
 void Mission::FilterBridgeSounds( void ) {
 	TGSoundRegion *region = TGSoundRegion::GetRegion( "bridge" );
 	if ( region != NULL ) {
-		region->SetFilter( 1 );
+		region->SetFilter( FT_MUTE );
 	}
 }
 

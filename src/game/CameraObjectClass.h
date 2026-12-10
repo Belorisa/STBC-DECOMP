@@ -201,7 +201,7 @@ public:
 	NiPoint3		lookAtUp;			// 0xD4
 	bool			lookingAt;			// 0xE0
 	bool			active;				// 0xE1 the set's active camera (invented name)
-	int				unknownE4;			// 0xE4 5 at first
+	int				renderMode;			// 0xE4 5 at first; BridgeSet::RenderActiveCamera sets 4 while the view screen shows the camera (name invented)
 	NiCamera *		camera;				// 0xE8 the NetImmerse camera (invented name)
 	CameraMode *	currentMode;		// 0xEC the mode the camera is in; NULL for none (invented name)
 	long			lastModeID;			// 0xF0 the ID of the mode the camera last left (invented name)

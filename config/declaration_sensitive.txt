@@ -9,9 +9,12 @@
 #   frame/register   the same instructions in the same order; only registers and stack-frame offsets differ
 #   schedule         the same instructions in another order
 # One function per line: address, name, kinds (comma-separated), states=.
-0x554040 GraphicsMenu::ChangeDisplayMode frame/register
+0x554040 GraphicsMenu::ChangeDisplayMode frame/register states=c82d991f59c38e79
 0x59D5B0 _wrap_ObjectGroup_ForceToGroup frame/register
-0x585F40 WeaponSystem_GetTargetList frame/register,schedule
+0x585F40 WeaponSystem_GetTargetList frame/register,schedule states=349fe68e0d3e5c53
+# OptimizedSelectTarget's constructor: exact at 1-4 extra declarations before it (ctxscan), 99.7 with NiApplication's
+# GetWindowReference and GetRenderWindowReference from Gamebryo 1.1.2 (user's ruling, 2026-12-06)
+0x4888A0 OptimizedSelectTarget::OptimizedSelectTarget frame/register states=6bf6cdb9dc295d1d
 # NiMultiTextureProperty::CreateClone: two known byte states, MATCH and 99.4 (the count and clone reloads after the
 # inlined SetAt in the other order), flipping with NiTimeController.h's GetStartTime (user's ruling, 2026-11-18)
 0x8022A0 NiMultiTextureProperty::CreateClone schedule states=38eaecf3ca7b8dc6

@@ -380,7 +380,7 @@ Tessellates at the loaded level unless the patch owns ctrlIndex.
 void NiBezierTriangle3::LoadBinary( NiStream &stream ) {
 	NiBezierTriangle::LoadBinary( stream );
 
-	if ( !ctrlIndex ) {
+	if ( !GetCtrlIndex() ) {
 		Tessellate( level );
 	}
 }

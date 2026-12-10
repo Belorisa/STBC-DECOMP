@@ -438,7 +438,7 @@ The first lines of the star sphere's script: its name and its creation.
 */
 // FUNCTION: STBC 0x0058ed00
 bool StarSphere::WriteScriptCreate( FILE *file ) {
-	fprintf( file, "\t# Star Sphere \"%s\"\n", name );
+	fprintf( file, "\t# Star Sphere \"%s\"\n", GetName() );
 	fprintf( file, "\tkThis = App.StarSphere_Create()\n" );
 	return true;
 }

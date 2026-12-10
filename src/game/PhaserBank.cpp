@@ -38,8 +38,8 @@
 #include "WeaponSystem.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00573b80 _$E519
-// FUNCTION: STBC 0x00573ba0 _$E518
+// FUNCTION: STBC 0x00573b80 _$E520
+// FUNCTION: STBC 0x00573ba0 _$E519
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x005709d0 _$E69
@@ -70,10 +70,10 @@
 // FUNCTION: STBC 0x00572430 _$E289
 // FUNCTION: STBC 0x00572930 _$E297
 // FUNCTION: STBC 0x00572940 _$E296
-// FUNCTION: STBC 0x005731e0 _$E344
-// FUNCTION: STBC 0x005731f0 _$E343
-// FUNCTION: STBC 0x005732d0 _$E348
-// FUNCTION: STBC 0x005732e0 _$E347
+// FUNCTION: STBC 0x005731e0 _$E345
+// FUNCTION: STBC 0x005731f0 _$E344
+// FUNCTION: STBC 0x005732d0 _$E349
+// FUNCTION: STBC 0x005732e0 _$E348
 // FUNCTION: STBC 0x005733d0 _$E209
 // FUNCTION: STBC 0x005733e0 _$E208
 // FUNCTION: STBC 0x005734c0 _$E124
@@ -88,116 +88,116 @@
 // FUNCTION: STBC 0x00573550 _$E142
 // FUNCTION: STBC 0x00573560 _$E149
 // FUNCTION: STBC 0x00573570 _$E148
-// FUNCTION: STBC 0x00573580 _$E352
-// FUNCTION: STBC 0x00573590 _$E351
-// FUNCTION: STBC 0x005735a0 _$E356
-// FUNCTION: STBC 0x005735b0 _$E355
-// FUNCTION: STBC 0x005735c0 _$E360
-// FUNCTION: STBC 0x005735d0 _$E359
-// FUNCTION: STBC 0x005735e0 _$E364
-// FUNCTION: STBC 0x005735f0 _$E363
-// FUNCTION: STBC 0x00573600 _$E368
-// FUNCTION: STBC 0x00573610 _$E367
-// FUNCTION: STBC 0x00573620 _$E372
-// FUNCTION: STBC 0x00573630 _$E371
+// FUNCTION: STBC 0x00573580 _$E353
+// FUNCTION: STBC 0x00573590 _$E352
+// FUNCTION: STBC 0x005735a0 _$E357
+// FUNCTION: STBC 0x005735b0 _$E356
+// FUNCTION: STBC 0x005735c0 _$E361
+// FUNCTION: STBC 0x005735d0 _$E360
+// FUNCTION: STBC 0x005735e0 _$E365
+// FUNCTION: STBC 0x005735f0 _$E364
+// FUNCTION: STBC 0x00573600 _$E369
+// FUNCTION: STBC 0x00573610 _$E368
+// FUNCTION: STBC 0x00573620 _$E373
+// FUNCTION: STBC 0x00573630 _$E372
 // FUNCTION: STBC 0x00573640 _$E153
 // FUNCTION: STBC 0x00573650 _$E152
-// FUNCTION: STBC 0x00573660 _$E376
-// FUNCTION: STBC 0x00573670 _$E375
-// FUNCTION: STBC 0x00573680 _$E380
-// FUNCTION: STBC 0x00573690 _$E379
-// FUNCTION: STBC 0x005736a0 _$E384
-// FUNCTION: STBC 0x005736b0 _$E383
+// FUNCTION: STBC 0x00573660 _$E377
+// FUNCTION: STBC 0x00573670 _$E376
+// FUNCTION: STBC 0x00573680 _$E381
+// FUNCTION: STBC 0x00573690 _$E380
+// FUNCTION: STBC 0x005736a0 _$E385
+// FUNCTION: STBC 0x005736b0 _$E384
 // FUNCTION: STBC 0x005736c0 _$E214
 // FUNCTION: STBC 0x005736d0 _$E213
-// FUNCTION: STBC 0x005736e0 _$E388
-// FUNCTION: STBC 0x005736f0 _$E387
+// FUNCTION: STBC 0x005736e0 _$E389
+// FUNCTION: STBC 0x005736f0 _$E388
 // FUNCTION: STBC 0x00573700 _$E219
 // FUNCTION: STBC 0x00573710 _$E218
-// FUNCTION: STBC 0x00573720 _$E392
-// FUNCTION: STBC 0x00573730 _$E391
-// FUNCTION: STBC 0x00573740 _$E396
-// FUNCTION: STBC 0x00573750 _$E395
-// FUNCTION: STBC 0x00573760 _$E400
-// FUNCTION: STBC 0x00573770 _$E399
-// FUNCTION: STBC 0x00573780 _$E404
-// FUNCTION: STBC 0x00573790 _$E403
+// FUNCTION: STBC 0x00573720 _$E393
+// FUNCTION: STBC 0x00573730 _$E392
+// FUNCTION: STBC 0x00573740 _$E397
+// FUNCTION: STBC 0x00573750 _$E396
+// FUNCTION: STBC 0x00573760 _$E401
+// FUNCTION: STBC 0x00573770 _$E400
+// FUNCTION: STBC 0x00573780 _$E405
+// FUNCTION: STBC 0x00573790 _$E404
 // FUNCTION: STBC 0x005737a0 _$E224
 // FUNCTION: STBC 0x005737b0 _$E223
-// FUNCTION: STBC 0x005737c0 _$E408
-// FUNCTION: STBC 0x005737d0 _$E407
-// FUNCTION: STBC 0x005737e0 _$E412
-// FUNCTION: STBC 0x005737f0 _$E411
-// FUNCTION: STBC 0x00573800 _$E416
-// FUNCTION: STBC 0x00573810 _$E415
+// FUNCTION: STBC 0x005737c0 _$E409
+// FUNCTION: STBC 0x005737d0 _$E408
+// FUNCTION: STBC 0x005737e0 _$E413
+// FUNCTION: STBC 0x005737f0 _$E412
+// FUNCTION: STBC 0x00573800 _$E417
+// FUNCTION: STBC 0x00573810 _$E416
 // FUNCTION: STBC 0x00573820 _$E230
 // FUNCTION: STBC 0x00573830 _$E229
 // FUNCTION: STBC 0x00573840 _$E235
 // FUNCTION: STBC 0x00573850 _$E234
 // FUNCTION: STBC 0x00573860 _$E245
 // FUNCTION: STBC 0x00573870 _$E244
-// FUNCTION: STBC 0x00573880 _$E420
-// FUNCTION: STBC 0x00573890 _$E419
+// FUNCTION: STBC 0x00573880 _$E421
+// FUNCTION: STBC 0x00573890 _$E420
 // FUNCTION: STBC 0x005738a0 _$E250
 // FUNCTION: STBC 0x005738b0 _$E249
-// FUNCTION: STBC 0x005738c0 _$E424
-// FUNCTION: STBC 0x005738d0 _$E423
-// FUNCTION: STBC 0x005738e0 _$E428
-// FUNCTION: STBC 0x005738f0 _$E427
+// FUNCTION: STBC 0x005738c0 _$E425
+// FUNCTION: STBC 0x005738d0 _$E424
+// FUNCTION: STBC 0x005738e0 _$E429
+// FUNCTION: STBC 0x005738f0 _$E428
 // FUNCTION: STBC 0x00573900 _$E255
 // FUNCTION: STBC 0x00573910 _$E254
-// FUNCTION: STBC 0x00573920 _$E432
-// FUNCTION: STBC 0x00573930 _$E431
+// FUNCTION: STBC 0x00573920 _$E433
+// FUNCTION: STBC 0x00573930 _$E432
 // FUNCTION: STBC 0x00573940 _$E240
 // FUNCTION: STBC 0x00573950 _$E239
-// FUNCTION: STBC 0x00573960 _$E436
-// FUNCTION: STBC 0x00573970 _$E435
-// FUNCTION: STBC 0x00573980 _$E440
-// FUNCTION: STBC 0x00573990 _$E439
+// FUNCTION: STBC 0x00573960 _$E437
+// FUNCTION: STBC 0x00573970 _$E436
+// FUNCTION: STBC 0x00573980 _$E441
+// FUNCTION: STBC 0x00573990 _$E440
 // FUNCTION: STBC 0x005739a0 _$E260
 // FUNCTION: STBC 0x005739b0 _$E259
 // FUNCTION: STBC 0x005739c0 _$E265
 // FUNCTION: STBC 0x005739d0 _$E264
-// FUNCTION: STBC 0x005739e0 _$E444
-// FUNCTION: STBC 0x005739f0 _$E443
-// FUNCTION: STBC 0x00573a00 _$E448
-// FUNCTION: STBC 0x00573a10 _$E447
-// FUNCTION: STBC 0x00573a20 _$E452
-// FUNCTION: STBC 0x00573a30 _$E451
-// FUNCTION: STBC 0x00573a40 _$E456
-// FUNCTION: STBC 0x00573a50 _$E455
-// FUNCTION: STBC 0x00573a60 _$E460
-// FUNCTION: STBC 0x00573a70 _$E459
-// FUNCTION: STBC 0x00573a80 _$E464
-// FUNCTION: STBC 0x00573a90 _$E463
-// FUNCTION: STBC 0x00573aa0 _$E468
-// FUNCTION: STBC 0x00573ab0 _$E467
-// FUNCTION: STBC 0x00573ac0 _$E472
-// FUNCTION: STBC 0x00573ad0 _$E471
+// FUNCTION: STBC 0x005739e0 _$E445
+// FUNCTION: STBC 0x005739f0 _$E444
+// FUNCTION: STBC 0x00573a00 _$E449
+// FUNCTION: STBC 0x00573a10 _$E448
+// FUNCTION: STBC 0x00573a20 _$E453
+// FUNCTION: STBC 0x00573a30 _$E452
+// FUNCTION: STBC 0x00573a40 _$E457
+// FUNCTION: STBC 0x00573a50 _$E456
+// FUNCTION: STBC 0x00573a60 _$E461
+// FUNCTION: STBC 0x00573a70 _$E460
+// FUNCTION: STBC 0x00573a80 _$E465
+// FUNCTION: STBC 0x00573a90 _$E464
+// FUNCTION: STBC 0x00573aa0 _$E469
+// FUNCTION: STBC 0x00573ab0 _$E468
+// FUNCTION: STBC 0x00573ac0 _$E473
+// FUNCTION: STBC 0x00573ad0 _$E472
 // FUNCTION: STBC 0x00573ae0 _$E270
 // FUNCTION: STBC 0x00573af0 _$E269
-// FUNCTION: STBC 0x00573b00 _$E476
-// FUNCTION: STBC 0x00573b10 _$E475
+// FUNCTION: STBC 0x00573b00 _$E477
+// FUNCTION: STBC 0x00573b10 _$E476
 // FUNCTION: STBC 0x00573b20 _$E275
 // FUNCTION: STBC 0x00573b30 _$E274
 // FUNCTION: STBC 0x00573b40 _$E280
 // FUNCTION: STBC 0x00573b50 _$E279
-// FUNCTION: STBC 0x00573bb0 _$E480
-// FUNCTION: STBC 0x00573bc0 _$E479
-// FUNCTION: STBC 0x00573bd0 _$E485
-// FUNCTION: STBC 0x00573be0 _$E484
-// FUNCTION: STBC 0x00573bf0 _$E489
-// FUNCTION: STBC 0x00573c00 _$E488
+// FUNCTION: STBC 0x00573bb0 _$E481
+// FUNCTION: STBC 0x00573bc0 _$E480
+// FUNCTION: STBC 0x00573bd0 _$E486
+// FUNCTION: STBC 0x00573be0 _$E485
+// FUNCTION: STBC 0x00573bf0 _$E490
+// FUNCTION: STBC 0x00573c00 _$E489
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00570950 _$E328
-// FUNCTION: STBC 0x00570960 _$E325
-// FUNCTION: STBC 0x00570970 _$E327
-// FUNCTION: STBC 0x00570980 _$E326
-// FUNCTION: STBC 0x00570990 _$E334
-// FUNCTION: STBC 0x005709a0 _$E331
-// FUNCTION: STBC 0x005709b0 _$E333
-// FUNCTION: STBC 0x005709c0 _$E332
+// FUNCTION: STBC 0x00570950 _$E329
+// FUNCTION: STBC 0x00570960 _$E326
+// FUNCTION: STBC 0x00570970 _$E328
+// FUNCTION: STBC 0x00570980 _$E327
+// FUNCTION: STBC 0x00570990 _$E335
+// FUNCTION: STBC 0x005709a0 _$E332
+// FUNCTION: STBC 0x005709b0 _$E334
+// FUNCTION: STBC 0x005709c0 _$E333
 
 // DATA: STBC 0x008e53dc
 float PhaserBank::maxPhaserRange = 700.0f;
@@ -272,13 +272,13 @@ TGPoint3 PhaserBank::GetOrientationRight( void ) {
 
 /*
 ================
-PhaserBank::Unknown570C30
+PhaserBank::GetOrientation
 
 Copies the forward and up directions out. Nothing calls it.
 ================
 */
 // FUNCTION: STBC 0x00570c30
-void PhaserBank::Unknown570C30( NiPoint3 *forward, NiPoint3 *up ) {
+void PhaserBank::GetOrientation( NiPoint3 *forward, NiPoint3 *up ) {
 	*forward = GetOrientationForward();
 	*up = GetOrientationUp();
 }
@@ -415,10 +415,10 @@ int PhaserBank::GetObjType( void ) {
 }
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00570ad0 _$E509
-// FUNCTION: STBC 0x00570ae0 _$E505
-// FUNCTION: STBC 0x00570af0 _$E508
-// FUNCTION: STBC 0x00570b00 _$E506
+// FUNCTION: STBC 0x00570ad0 _$E510
+// FUNCTION: STBC 0x00570ae0 _$E506
+// FUNCTION: STBC 0x00570af0 _$E509
+// FUNCTION: STBC 0x00570b00 _$E507
 // DATA: STBC 0x0098c728
 TGEventHandlerTable PhaserBank::classHandlers;
 
@@ -555,7 +555,7 @@ bool PhaserBank::Fire( float time, bool playSound ) {
 		return false;
 	}
 
-	ShipClass *ship = parentSubsystem->GetParentShip();
+	ShipClass *ship = GetParentSubsystem()->GetParentShip();
 	ObjectClass *targetObject = NULL;
 	NiPoint3 targetPosition;
 	// The named system is the likeliest spelling, not a certain one. The bytes
@@ -566,7 +566,7 @@ bool PhaserBank::Fire( float time, bool playSound ) {
 	// (TractorBeamProjector::UpdateTarget); the demo build's copy is identical
 	// and the sibling weapons' Fire are neutral to it.
 	// MATCH-PENDING: R17, the named system local: the bytes fix only the function's count of locals, and another file's idiom chose which one; no evidence shows this local (user's ruling, 2026-12-01)
-	WeaponSystem *system = (WeaponSystem *)parentSubsystem;
+	WeaponSystem *system = (WeaponSystem *)GetParentSubsystem();
 	if ( !system->GetTargetPosition( &target, &targetPosition, &targetObject ) ) {
 		StopFiring();
 		return false;
@@ -581,7 +581,7 @@ bool PhaserBank::Fire( float time, bool playSound ) {
 	NiPoint3 position;
 	float widthAngle;
 	if ( FindFiringPosition( &localTarget, &position, &widthAngle ) ) {
-		ShipClass *owner = parentShip;
+		ShipClass *owner = GetParentShip();
 		NiPoint3 start = owner->GetWorldRotation() * position + owner->GetWorldLocation();
 		UpdateBeam( &start, &targetPosition, time, playSound, widthAngle );
 	} else {
@@ -601,8 +601,8 @@ still hit takes the last damage and hears that the beam left it.
 */
 // FUNCTION: STBC 0x00571200
 void PhaserBank::StopFiring( void ) {
-	if ( firing ) {
-		firing = false;
+	if ( IsFiring() ) {
+		SetFiring(false);
 		NiNode *parent = payload.graphic->GetParent();
 		if ( parent != NULL ) {
 			parent->DetachChild( payload.graphic );
@@ -615,24 +615,24 @@ void PhaserBank::StopFiring( void ) {
 		}
 		payload.state = 0;
 
-		if ( unknownA4 != unknown896A9C ) {
-			g_kSoundManager.StopSound( unknownA4 );
-			unknownA4 = unknown896A9C;
+		if ( fireSoundID != PSID_INVALID ) {
+			g_kSoundManager.StopSound( fireSoundID );
+			fireSoundID = PSID_INVALID;
 		}
-		if ( unknownA8 != unknown896A9C ) {
-			g_kSoundManager.StopSound( unknownA8 );
-			unknownA8 = unknown896A9C;
+		if ( fireLoopSoundID != PSID_INVALID ) {
+			g_kSoundManager.StopSound( fireLoopSoundID );
+			fireLoopSoundID = PSID_INVALID;
 		}
 
 		TGObjPtrEvent *event = new TGObjPtrEvent;
 		event->SetEventType( ET_PHASER_STOPPED_FIRING );
 		event->SetSource( this );
-		event->SetDestination( parentShip );
+		event->SetDestination( GetParentShip() );
 		event->SetObjPtr( GetTGObjectPtr( GetTargetID() ) );
 		g_kEventManager.AddEvent( event );
 
 		if ( payload.targetID != 0 ) {
-			DamageableObject *hit = DamageableObject::GetObjectByID( parentShip->GetContainingSet(), payload.targetID );
+			DamageableObject *hit = DamageableObject::GetObjectByID( GetParentShip()->GetContainingSet(), payload.targetID );
 			if ( hit != NULL ) {
 				ApplyDamage();
 				hit->RemoveLight( payload.graphic->GetEndLight() );
@@ -675,7 +675,7 @@ Whether the bank can fire at the world point.
 */
 // FUNCTION: STBC 0x00571410
 bool PhaserBank::CanHit( TGPoint3 *point ) {
-	NiNode *node = parentShip->GetNode();
+	NiNode *node = GetParentShip()->GetNode();
 	NiPoint3 localPoint = ( ( *point - node->GetWorldTranslate() ) * node->GetWorldRotate() ) * ( 1.0f / node->GetWorldScale() );
 	NiPoint3 position;
 	float widthAngle;
@@ -730,7 +730,7 @@ bool PhaserBank::FindFiringPosition( const NiPoint3 *target, NiPoint3 *position,
 						NiBound &bound = planets[i]->GetWorldBound();
 						NiPoint3 hit1;
 						NiPoint3 hit2;
-						if ( Unknown4570D0( start, end - start, bound.GetCenter(), bound.GetRadius(), &hit1, &hit2 ) > 0 ) {
+						if ( LineSphereIntersect( start, end - start, bound.GetCenter(), bound.GetRadius(), &hit1, &hit2 ) > 0 ) {
 							return false;
 						}
 					}
@@ -753,7 +753,7 @@ bool PhaserBank::FindFiringPosition( const NiPoint3 *target, NiPoint3 *position,
 						NiBound &bound = planets[i]->GetWorldBound();
 						NiPoint3 hit1;
 						NiPoint3 hit2;
-						if ( Unknown4570D0( start, end - start, bound.GetCenter(), bound.GetRadius(), &hit1, &hit2 ) > 0 ) {
+						if ( LineSphereIntersect( start, end - start, bound.GetCenter(), bound.GetRadius(), &hit1, &hit2 ) > 0 ) {
 							return false;
 						}
 					}
@@ -777,7 +777,7 @@ The ship's power output has to cover what the bank discharges.
 bool PhaserBank::CanReach( const NiPoint3 *from, const NiPoint3 *to ) {
 	NiPoint3 offset;
 	offset = *from - *to;
-	if ( !firing ) {
+	if ( !IsFiring() ) {
 		if ( offset.SqrLength() > maxPhaserRange * maxPhaserRange ) {
 			return false;
 		}
@@ -835,11 +835,11 @@ disabled.
 */
 // FUNCTION: STBC 0x00571e60
 bool PhaserBank::CanFire( void ) {
-	if ( parentShip != NULL && parentShip->IsCloaked() == true ) {
+	if ( GetParentShip() != NULL && GetParentShip()->IsCloaked() == true ) {
 		return false;
 	}
 
-	if ( firing ) {
+	if ( IsFiring() ) {
 		if ( chargeLevel <= 0.0f ) {
 			return false;
 		}
@@ -882,17 +882,17 @@ growing until it is shown whole, then holding on what it hits.
 */
 // FUNCTION: STBC 0x00571f40
 void PhaserBank::UpdateBeam( const NiPoint3 *start, const NiPoint3 *target, float time, bool playSound, float widthAngle ) {
-	if ( !firing ) {
+	if ( !IsFiring() ) {
 		CreateBeam( start, target, time, widthAngle );
 		if ( playSound ) {
-			ShipClass *ship = parentShip;
+			ShipClass *ship = GetParentShip();
 			SetClass *set = ship->GetContainingSet();
 			if ( set != NULL ) {
 				TGSound *startSound = g_kSoundManager.GetSound( GetFireStartSound() );
 				TGSound *loopSound = g_kSoundManager.GetSound( GetFireLoopSound() );
 				if ( startSound != NULL && loopSound != NULL ) {
-					startSound->AttachToNode( parentShip->GetNode() );
-					loopSound->AttachToNode( parentShip->GetNode() );
+					startSound->AttachToNode( GetParentShip()->GetNode() );
+					loopSound->AttachToNode( GetParentShip()->GetNode() );
 					loopSound->SetLooping( true );
 					TGSoundRegion *region = TGSoundRegion::GetRegion( set->GetName() );
 					if ( region != NULL ) {
@@ -905,8 +905,8 @@ void PhaserBank::UpdateBeam( const NiPoint3 *start, const NiPoint3 *target, floa
 					}
 					startSound->SetPriority( priority - START_SOUND_PRIORITY_DROP );
 					loopSound->SetPriority( priority );
-					unknownA4 = startSound->Play( true );
-					unknownA8 = loopSound->Play( true );
+					fireSoundID = startSound->Play( true );
+					fireLoopSoundID = loopSound->Play( true );
 				}
 			}
 		}
@@ -914,13 +914,13 @@ void PhaserBank::UpdateBeam( const NiPoint3 *start, const NiPoint3 *target, floa
 		TGObjPtrEvent *started = new TGObjPtrEvent;
 		started->SetEventType( ET_PHASER_STARTED_FIRING );
 		started->SetSource( this );
-		started->SetDestination( parentShip );
+		started->SetDestination( GetParentShip() );
 		started->SetObjPtr( GetTGObjectPtr( GetTargetID() ) );
 		g_kEventManager.AddEvent( started );
 
 		TGObjPtrEvent *fired = new TGObjPtrEvent;
 		fired->SetSource( this );
-		fired->SetDestination( parentShip );
+		fired->SetDestination( GetParentShip() );
 		fired->SetEventType( ET_WEAPON_FIRED );
 		fired->SetObjPtr( GetTGObjectPtr( GetTargetID() ) );
 		g_kEventManager.AddEvent( fired );
@@ -930,11 +930,11 @@ void PhaserBank::UpdateBeam( const NiPoint3 *start, const NiPoint3 *target, floa
 
 	switch ( payload.state ) {
 	case 1:
-		if ( payload.graphic->Unknown4E7200( UtopiaApp::GetApp()->GetGameTime(), widthAngle ) ) {
+		if ( payload.graphic->UpdateChargeUp( UtopiaApp::GetApp()->GetGameTime(), widthAngle ) ) {
 			payload.graphic->RemoveLights();
 			payload.graphic->Start( UtopiaApp::GetApp()->GetGameTime(), BEAM_GROW_TIME );
 			payload.state = 2;
-			parentShip->GetContainingSet()->GetEffectRoot()->AttachChild( payload.graphic, true );
+			GetParentShip()->GetContainingSet()->GetEffectRoot()->AttachChild( payload.graphic, true );
 			payload.graphic->Update( payload.start, payload.direction, payload.length, UtopiaApp::GetApp()->GetGameTime() );
 		}
 		break;
@@ -968,12 +968,12 @@ void PhaserBank::ApplyDamage( void ) {
 		DamageableObject *object = DamageableObject::GetObjectByID( NULL, payload.targetID );
 		float damage = CalculateDamage( payload.timeOnTarget, payload.length );
 		NiPoint3 end = payload.start + payload.direction * payload.length;
-		object->HandleWeaponHit( &payload.start, &end, &payload.hitPoint, &payload.hitNormal, &damage, &payload, this, parentShip );
+		object->HandleWeaponHit( &payload.start, &end, &payload.hitPoint, &payload.hitNormal, &damage, &payload, this, GetParentShip() );
 		if ( damage > 0.0f ) {
 			end += payload.direction * 10.0f;
 			if ( object->TestLineHit( &payload.start, &end, &payload.hitPoint, &payload.hitNormal, true ) ) {
 				// BUG: the hit point is passed as the hit normal too
-				object->HandleWeaponHit( &payload.start, &end, &payload.hitPoint, &payload.hitPoint, &damage, &payload, this, parentShip );
+				object->HandleWeaponHit( &payload.start, &end, &payload.hitPoint, &payload.hitPoint, &damage, &payload, this, GetParentShip() );
 			}
 		}
 		payload.timeOnTarget = 0.0f;
@@ -994,10 +994,10 @@ damageInterval the damage is applied.
 */
 // FUNCTION: STBC 0x00572440
 void PhaserBank::RetargetBeam( float time ) {
-	if ( parentShip == NULL ) {
+	if ( GetParentShip() == NULL ) {
 		return;
 	}
-	SetClass *set = parentShip->GetContainingSet();
+	SetClass *set = GetParentShip()->GetContainingSet();
 	if ( set == NULL ) {
 		return;
 	}
@@ -1011,7 +1011,7 @@ void PhaserBank::RetargetBeam( float time ) {
 	NiPoint3 nearestNormal;
 	ObjectClass *object;
 	while ( ( object = proximity->GetNextObject( iterator ) ) != NULL ) {
-		if ( object->IsTypeOf( CT_DAMAGEABLE_OBJECT ) && object != parentShip ) {
+		if ( object->IsTypeOf( CT_DAMAGEABLE_OBJECT ) && object != GetParentShip() ) {
 			DamageableObject *damageable = (DamageableObject *)object;
 			NiPoint3 hitPoint;
 			NiPoint3 hitNormal;
@@ -1087,17 +1087,17 @@ charge-up; the beam starts with no length and no target.
 */
 // FUNCTION: STBC 0x00572800
 void PhaserBank::CreateBeam( const NiPoint3 *start, const NiPoint3 *target, float time, float ) {
-	ShipClass *ship = parentShip;
+	ShipClass *ship = GetParentShip();
 	if ( payload.graphic == NULL ) {
 		payload.graphic = new PhaserGraphic( GetProperty(), ship );
 	}
 	ship->GetNode()->AttachChild( payload.graphic, true );
 	payload.graphic->UpdateProperties();
-	payload.graphic->Unknown4E6E90( UtopiaApp::GetApp()->GetGameTime(), BEAM_CHARGE_TIME );
+	payload.graphic->StartChargeUp( UtopiaApp::GetApp()->GetGameTime(), BEAM_CHARGE_TIME );
 	payload.state = 1;
 	payload.length = 0.0f;
 	payload.targetID = 0;
-	firing = true;
+	SetFiring(true);
 	AimBeam( start, target, time );
 }
 
@@ -1161,7 +1161,7 @@ discharges slowly, normal power and above at the full rate.
 */
 // FUNCTION: STBC 0x00572b00
 float PhaserBank::GetDischargeFactor( void ) {
-	switch ( ( (PhaserSystem *)parentSubsystem )->GetPowerLevel() ) {
+	switch ( ( (PhaserSystem *)GetParentSubsystem() )->GetPowerLevel() ) {
 	case 0:
 		return DISCHARGE_FACTOR_LEVEL0;
 	case 1:
@@ -1182,7 +1182,7 @@ its disabled condition.
 */
 // FUNCTION: STBC 0x00572b30
 void PhaserBank::Update( float deltaTime ) {
-	PoweredSubsystem *system = (PoweredSubsystem *)parentSubsystem;
+	PoweredSubsystem *system = (PoweredSubsystem *)GetParentSubsystem();
 	float condition = system->GetConditionPercentage();
 	if ( condition > system->GetDisabledPercentage() ) {
 		UpdateCharge( deltaTime, system->GetNormalPowerPercentage() );
@@ -1203,16 +1203,16 @@ the host corrects it.
 void PhaserBank::UpdateCharge( float deltaTime, float powerPercentage ) {
 	bool isLocal = true;
 	if ( g_kUtopiaModule.IsMultiplayer() ) {
-		isLocal = Game::GetCurrentGame()->GetPlayer() == parentShip;
+		isLocal = Game::GetCurrentGame()->GetPlayer() == GetParentShip();
 	}
 
-	if ( firing == true && ( payload.state == 3 || payload.state == 2 ) ) {
+	if ( IsFiring() == true && ( payload.state == 3 || payload.state == 2 ) ) {
 		chargeLevel = chargeLevel - GetDischargeFactor() * deltaTime;
 		if ( chargeLevel <= 0.0f ) {
 			chargeLevel = 0.0f;
 			StopFiring();
 		}
-	} else if ( !firing ) {
+	} else if ( !IsFiring() ) {
 		float condition = GetConditionPercentage();
 		float recharge = GetRechargeRate() * condition * deltaTime * powerPercentage;
 		if ( !isLocal ) {
@@ -1249,7 +1249,7 @@ TGPoint3 PhaserBank::CalculateRoughDirection( void ) {
 
 /*
 ================
-PhaserBank::Unknown572F00
+PhaserBank::CenterOnArc
 
 Moves the bank to the middle of its arc: forward by the cosine of the middle
 angle times the length, and to the right by its sine times the width,
@@ -1258,7 +1258,7 @@ from the subsystem's position.
 */
 // FUNCTION: STBC 0x00572f00
 // PARKED: schedule: the last copy into position: retail loads y into eax before storing z, ours after
-void PhaserBank::Unknown572F00( void ) {
+void PhaserBank::CenterOnArc( void ) {
 	float middle = ( GetArcWidthAngleMax() - GetArcWidthAngleMin() ) * 0.5f + GetArcWidthAngleMin();
 	NiPoint3 offset = ( cosf( middle ) * GetLength() ) * GetOrientationForward() + ( sinf( middle ) * GetWidth() ) * GetOrientationRight();
 	position = ShipSubsystem::GetPosition() + offset;

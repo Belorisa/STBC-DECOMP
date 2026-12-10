@@ -30,12 +30,12 @@ class NiRender;
 // FUNCTION: STBC 0x0044e310 ??1ImageManagerClass@@QAE@XZ @game/ImageManagerClass
 class ImageManagerClass {
 public:
-	// The image details (SetImageDetail's switch takes 0 to 2; the names
-	// are invented).
+	// The image details (SetImageDetail's switch takes 0 to 2; the App
+	// module's SWIG constants ImageManagerClass_*_IMAGE_DETAIL).
 	enum {
-		LOW_DETAIL,
-		MEDIUM_DETAIL,
-		HIGH_DETAIL
+		LOW_IMAGE_DETAIL,
+		MED_IMAGE_DETAIL,
+		HIGH_IMAGE_DETAIL
 	};
 
 	ImageManagerClass( void );
@@ -56,16 +56,17 @@ public:
 	// Releases the images nothing but the manager holds; nothing in retail
 	// calls it (0x44EA30; invented name).
 	void	PurgeUnusedImages( void );
-	// Keeps the value at 0x0C and hands it to the renderer's slot 34, marking
-	// every image for the renderer again; nothing in retail calls it (0x44E840; TODO identity).
-	void	Unknown44E840( unsigned int value );
+	// Keeps the level and hands it to the renderer's SetMipmapSkipLevel,
+	// marking every image for the renderer again; nothing in retail calls it
+	// (0x44E840; name invented, after the renderer's).
+	void	SetMipmapSkipLevel( unsigned int level );
 	NiTextureModeProperty::FilterMode	GetTextureFilterMode( void ) { return textureFilterMode; }
 	int	GetDefaultTextureFilterQuality( void ) { return textureFilterQuality; }
 
 	NiRender *	renderer;		// 0x00 (identity unproven: SetMaxImageSize calls its virtual slot 36)
 	int		imageDetail;		// 0x04 a *_DETAIL value
 	int		maxImageSize;		// 0x08 0 for no limit (invented name)
-	int		unknown0C;			// 0x0C
+	int		mipmapSkipLevel;	// 0x0C (name invented, after SetMipmapSkipLevel)
 	int		textureFilterQuality;	// 0x10 0 to 2, SetDefaultTextureFilterQuality's argument
 	NiTextureModeProperty::FilterMode	textureFilterMode;	// 0x14 the filter of that quality (invented name)
 	NiTStringMap<NiPointer<NiImage> >	images;	// 0x18 the images loaded, by file name (invented name): GetImage (0x44E610) looks the file up here; the destructor (0x44E310) stores the map's vtables 0x88B6A0 and 0x88B68C

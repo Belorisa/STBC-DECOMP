@@ -112,7 +112,7 @@ public:
 	void	ApplyMapProperties( NiAVObject *object );
 	// Builds the stalks of the ships the player can target within range and attaches them to the
 	// set's scene (0x500BA0; invented name: the second argument is not read).
-	void	UpdateStalks( ShipClass *player, ObjectClass *target, int count, ObjectClass **ships );
+	void	UpdateStalks( ObjectClass *player, ObjectClass *target, int count, ObjectClass **ships );
 	// Turns the stalks (emptying the list) into one line graphic (0x500F50; invented name).
 	static NiLines *	CreateStalkLines( NiTList<MapStalk *> *stalks );
 

@@ -31,31 +31,33 @@
 
 /*
 ================
-Unknown4570D0
+LineSphereIntersect
 
 Where the segment from start to start + direction meets the sphere: the
 quadratic in the segment's parameter, whose roots in [0, 1] are the
-meeting points, the nearer first.
+meeting points, the nearer first. The name is invented, after
+TGGeomUtils::LineSphereIntersection, which calls it.
 ================
 */
 // FUNCTION: STBC 0x004570d0
-// DRAFT: x87: retail spills b*b and 4ac to the dead argument slots and loads the centre vector into the FPU for its square, where this build keeps them on the stack; its out-of-line NiPoint3::operator= in the second two-hit case is expanded here
-int Unknown4570D0( const NiPoint3 &start, const NiPoint3 &direction, const NiPoint3 &center, float radius, NiPoint3 *hit1, NiPoint3 *hit2 ) {
+int LineSphereIntersect( const NiPoint3 &start, const NiPoint3 &direction, const NiPoint3 &center, float radius, NiPoint3 *hit1, NiPoint3 *hit2 ) {
 	float a = direction * direction;
 	if ( a == 0.0f ) {
 		return 0;
 	}
 	NiPoint3 toCenter = center - start;
-	float b = ( toCenter * -direction ) * -2.0f;
+	float b = ( -direction * toCenter ) * -2.0f;
 	float bSquared = b * b;
-	float fourAC = ( toCenter * toCenter - radius * radius ) * a * -4.0f;
+	float c = toCenter.SqrLength() - radius * radius;
+	float fourAC = c * a * -4.0f;
 	if ( -fourAC > bSquared ) {
 		return 0;
 	}
 
+	float twoA = 2.0f * a;
 	float root = (float)sqrt( bSquared + fourAC );
-	float t1 = ( root + b ) / ( 2.0f * a );
-	float t2 = ( b - root ) / ( 2.0f * a );
+	float t1 = ( root + b ) / twoA;
+	float t2 = ( b - root ) / twoA;
 	if ( t1 <= 1.0f && t1 >= 0.0f ) {
 		if ( t1 > t2 ) {
 			if ( t2 >= 0.0f ) {

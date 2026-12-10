@@ -43,6 +43,9 @@ public:
 	// (0x748480: the shape, an alpha, a z-buffer and a material property, and
 	// a texturing property's clamp for a non-zero mode; invented name).
 					TGUIBatch( NiTextureProperty *texture_, int clamp );
+	// The next batch of the object's list (invented: only TGUIObject::RenderBatches's
+	// inline budget shows it).
+	TGUIBatch *		GetNext( void ) { return next; }
 	TGUIBatch *		next;					// 0x00
 	NiPointer<NiTextureProperty>	texture;		// 0x04 the texture the quads draw from (invented name); released by the destructor
 	NiPointer<NiTriShape>	shape;					// 0x08 holds the quads' vertices and texture coordinates (invented name); released by the destructor

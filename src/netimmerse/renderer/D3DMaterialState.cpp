@@ -27,32 +27,32 @@ Every color takes the property's alpha.
 ================
 */
 // FUNCTION: STBC 0x7D7D40
-bool D3DMaterialState::MaterialObj::Update( NiMaterialProperty *property ) {
-	if ( revision != property->GetRevisionID() ) {
-		revision = property->GetRevisionID();
+bool D3DMaterialState::MaterialObj::Update( const NiMaterialProperty &property ) {
+	if ( revision != property.GetRevisionID() ) {
+		revision = property.GetRevisionID();
 
-		float alpha = property->GetAlpha();
-		const NiColor &emissive = property->GetEmittance();
+		float alpha = property.GetAlpha();
+		const NiColor &emissive = property.GetEmittance();
 		material.dcvEmissive.r = emissive.r;
 		material.dcvEmissive.g = emissive.g;
 		material.dcvEmissive.b = emissive.b;
 		material.dcvEmissive.a = alpha;
-		const NiColor &ambient = property->GetAmbientColor();
+		const NiColor &ambient = property.GetAmbientColor();
 		material.dcvAmbient.r = ambient.r;
 		material.dcvAmbient.g = ambient.g;
 		material.dcvAmbient.b = ambient.b;
 		material.dcvAmbient.a = alpha;
-		const NiColor &diffuse = property->GetDiffuseColor();
+		const NiColor &diffuse = property.GetDiffuseColor();
 		material.dcvDiffuse.r = diffuse.r;
 		material.dcvDiffuse.g = diffuse.g;
 		material.dcvDiffuse.b = diffuse.b;
 		material.dcvDiffuse.a = alpha;
-		const NiColor &specular = property->GetSpecularColor();
+		const NiColor &specular = property.GetSpecularColor();
 		material.dcvSpecular.r = specular.r;
 		material.dcvSpecular.g = specular.g;
 		material.dcvSpecular.b = specular.b;
 		material.dcvSpecular.a = alpha;
-		material.dvPower = property->GetShineness();
+		material.dvPower = property.GetShineness();
 		return true;
 	}
 	return false;
@@ -68,7 +68,7 @@ Starts with the default material property's entry current.
 // FUNCTION: STBC 0x7D7DC0
 D3DMaterialState::D3DMaterialState() {
 	current = 0;
-	SetCurrentMaterial( NiMaterialProperty::GetDefault() );
+	SetCurrentMaterial( *NiMaterialProperty::GetDefault() );
 	changed = true;
 }
 
@@ -99,11 +99,11 @@ Finds or makes the property's entry, by its key, and brings it up to date.
 ================
 */
 // FUNCTION: STBC 0x7D8130
-void D3DMaterialState::SetCurrentMaterial( NiMaterialProperty *property ) {
+void D3DMaterialState::SetCurrentMaterial( const NiMaterialProperty &property ) {
 	D3DMaterialState::MaterialObj *entry;
-	if ( !entries.GetAt( property->GetKey(), entry ) ) {
+	if ( !entries.GetAt( property.GetKey(), entry ) ) {
 		entry = new D3DMaterialState::MaterialObj( property );
-		entries.SetAt( property->GetKey(), entry );
+		entries.SetAt( property.GetKey(), entry );
 	}
 	if ( entry->Update( property ) ) {
 		changed = true;

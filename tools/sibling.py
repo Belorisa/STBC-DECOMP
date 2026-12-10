@@ -26,6 +26,12 @@ The siblings (each only read: never run, never copied into the tree):
     damagetool  the SDK's DamageTool.exe, 2001-04, release, with a COFF symbol table: the damage/OBB/voxel code
                 and NetImmerse, named (its linker folded identical bodies, so one address can carry several names)
     exporter    the SDK's STBCExporter.dlu, 2002-03, a release 3ds Max plugin with NetImmerse 3 (MaxImmerse)
+    daoc        Dark Age of Camelot's game.dll from the launch CD (2001-09-05, linker 6.0), a release build of
+                another game with NetImmerse 3.1 linked in (NiMain, NiSystem, NiAnimation, NiCollision, NiDirect3D,
+                NiClod, NiPortal, NiSurface); no symbols, no RTTI for the engine: only the engine code pairs
+    tms         Tennis Masters Series' game program from its disc (2001-10-04, linker 6.0), another release build with
+                NetImmerse 3.1 linked in (NiMain, NiSystem, NiAnimation, NiCollision, NiDirect3D, NiSurface); it has
+                base relocations and inline SEH prologues like retail's (not `_EH_prolog`); no engine symbols
 AnimOnly (a debug build) is tools/sdkdebug.py's. A sibling's path comes from `--path` (one build), else the
 environment variable STBC_<BUILD> (STBC_DEMO, STBC_MPE, STBC_DAMAGETOOL, STBC_EXPORTER), else `"siblings": {build:
 path}` in config/project.json (the demo also `"sibling"`), else the build's key in config/local_paths.json (or
@@ -108,6 +114,8 @@ BUILDS = {
     "mpe": ("mpe", "ModelPropertyEditor_s.exe, 2002-02, TG + NI"),
     "damagetool": ("damagetool", "DamageTool.exe, 2001-04, COFF symbols"),
     "exporter": ("exporter", "STBCExporter.dlu, 2002-03, NetImmerse 3"),
+    "daoc": ("daoc", "Dark Age of Camelot game.dll, 2001-09-05 (launch CD), VC6, NetImmerse 3.1"),
+    "tms": ("tms", "Tennis Masters Series game program, 2001-10-04, VC6, NetImmerse 3.1, with base relocations"),
 }
 FILL = (0x90, 0xCC)
 BRANCH = re.compile(r"^(j\w+|call|loop\w*)$")

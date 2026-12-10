@@ -48,6 +48,13 @@ public:
 	// Replaces the name with a copy of name_ (NULL leaves none).
 	void			SetName( const char *name_ );
 
+	// The node's translation and scale, through a copy (invented; names
+	// invented): BlendAnimation's blend branch copies both through the FPU
+	// (fld/fstp) and keeps a second NiPoint3 in its frame, a value that
+	// comes through a named local one level down.
+	NiPoint3		GetTranslate( void ) { NiPoint3 copy = translate; return copy; }
+	float			GetScale( void ) { float copy = scale; return copy; }
+
 	char *			name;					// 0x00 owned copy of the node's name
 	NiPointer<NiKeyframeData>	keyframeData;	// 0x04 copies of the node's keys
 	NiPointer<NiVisData>		visData;		// 0x08 copies of the node's visibility keys

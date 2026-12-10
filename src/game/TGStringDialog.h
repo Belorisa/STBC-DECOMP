@@ -46,7 +46,7 @@ public:
 					TGStringDialog( long id = 0 ) : TGDialogWindow( id ) {}
 					TGStringDialog( float width, float height, char *message, char *frameName, float frameSize,
 						char *buttonFrameName, float buttonFrameSize, char *label, char *string,
-						TGEventHandlerObject *destination, TGEventHandlerObject *stringDestination );
+						TGEventHandlerObject *destination, TGEventHandlerObject *stringDestination_ );
 	virtual			~TGStringDialog( void );
 
 	// TGObject
@@ -100,7 +100,7 @@ public:
 
 protected:
 	TGParagraph *	paragraph;				// 0x60 holds the string (invented name)
-	TGEventHandlerObject *	unknown64;		// 0x64 the dialog itself when none is given; an ID between UnSerialize and PostFixUp
+	TGEventHandlerObject *	stringDestination;		// 0x64 the reply's source and destination: the dialog itself when none is given; an ID between UnSerialize and PostFixUp (name invented, after the constructor's parameter)
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };

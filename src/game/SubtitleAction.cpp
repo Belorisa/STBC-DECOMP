@@ -237,7 +237,7 @@ void SubtitleAction::Play( void ) {
 		lineID = window->AddLine( &text );
 	}
 	if ( duration > 0.0f ) {
-		duration = durationScale * duration;
+		SetDuration( durationScale * duration );
 		TGTimedAction::Play();
 	}
 }

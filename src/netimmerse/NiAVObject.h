@@ -121,8 +121,9 @@ public:
 	// FUNCTION: STBC 0x434290 ?DestroyWorldNormals@NiAVObject@@UAEXXZ
 	virtual void			DestroyWorldNormals() {}
 	virtual void			SetAppCulled( bool appCulled );
+	// through GetBit, as its debug copy is (AnimOnly.exe 0x4174D0: GetBit( 0 ))
 	// FUNCTION: STBC 0x004341a0 ?GetAppCulled@NiAVObject@@UBE_NXZ @game/TGAnimNode
-	virtual bool			GetAppCulled() const { return flags & APP_CULLED_MASK; }
+	virtual bool			GetAppCulled() const { return GetBit( APP_CULLED_POS ); }
 	virtual NiAVObject *	GetObjectByName( const char *name_ );
 	// the oriented-bounding-box tree of the geometry below, and its release;
 	// IsVisualObject is false for an object that draws nothing (cameras,
@@ -220,7 +221,7 @@ public:
 	NiPointer<NiProperty>	RemoveProperty( int type );
 
 	// collision propagation, packed in the flags
-	enum PropagationMode {
+	enum PropagateMode {
 		PROPAGATE_NONE,
 		PROPAGATE_USE_TRIANGLES,
 		PROPAGATE_USE_OBBS
@@ -229,13 +230,14 @@ public:
 	// flags
 	enum {
 		APP_CULLED_MASK		= 0x0001,
+		APP_CULLED_POS		= 0,
 		PROPAGATE_MASK		= 0x0006,
 		PROPAGATE_POS		= 1,
 		UNKNOWN_08_MASK		= 0x0008,	// set by NiNode's constructor; NiNode's slot 26 reports it
 		UNKNOWN_08_POS		= 3
 	};
 
-	void					SetPropagationMode( PropagationMode mode );
+	void					SetPropagationMode( PropagateMode mode );
 
 	// sets the field of width mask (unshifted) at pos in the flags (Gamebryo
 	// lineage: NiDeclareFlags)
@@ -245,7 +247,7 @@ public:
 	// 0x417470, 0x4174F0)
 	void					SetBit( bool value, unsigned short pos ) { if ( value ) { flags |= 1 << pos; } else { flags &= ~( 1 << pos ); } }
 	bool					GetBit( unsigned short pos ) const { return ( flags >> pos ) & 1; }
-	PropagationMode			GetPropagationMode() const { return (PropagationMode)( ( flags & PROPAGATE_MASK ) >> PROPAGATE_POS ); }
+	PropagateMode			GetPropagationMode() const { return (PropagateMode)( ( flags & PROPAGATE_MASK ) >> PROPAGATE_POS ); }
 
 	// alternate bounding volumes (Gamebryo lineage: the model and world ABVs)
 	void					SetModelSpaceBoundingVolume( NiBoundingVolume *volume );
@@ -282,7 +284,7 @@ protected:
 	void					CloneProperties( NiAVObject *dest, NiPropertyList *list );
 
 public:
-	static char *			GetViewerString( const char *prefix, PropagationMode mode );
+	static char *			GetViewerString( const char *prefix, PropagateMode mode );
 protected:
 
 	unsigned short			flags;			// the flags above
@@ -461,16 +463,13 @@ inline NiPropertyList &NiAVObject::GetPropertyList() {
 ================
 NiAVObject::SetAppCulled
 
-The inline setter the linker took from a game unit (0x434180).
+The inline setter the linker took from a game unit (0x434180). Through
+SetBit, as its debug copy is (AnimOnly.exe 0x417450: SetBit( appCulled, 0 )).
 ================
 */
 // FUNCTION: STBC 0x00434180 ?SetAppCulled@NiAVObject@@UAEX_N@Z @game/TGAnimNode
 inline void NiAVObject::SetAppCulled( bool appCulled ) {
-	if ( appCulled ) {
-		flags |= APP_CULLED_MASK;
-	} else {
-		flags &= ~APP_CULLED_MASK;
-	}
+	SetBit( appCulled, APP_CULLED_POS );
 }
 
 /*
@@ -478,7 +477,7 @@ inline void NiAVObject::SetAppCulled( bool appCulled ) {
 NiAVObject::SetPropagationMode
 ================
 */
-inline void NiAVObject::SetPropagationMode( PropagationMode mode ) {
+inline void NiAVObject::SetPropagationMode( PropagateMode mode ) {
 	flags = ( flags & ~PROPAGATE_MASK ) | ( mode << PROPAGATE_POS );
 }
 

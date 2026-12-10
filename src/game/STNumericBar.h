@@ -42,8 +42,8 @@ class TGObject;
 // GetObjType's value for an STNumericBar.
 #define CT_ST_NUMERIC_BAR				0x80F1
 
-// The event the arrow buttons send (invented name; the SWIG constant is not known).
-#define ET_ST_NUMERIC_BAR_ARROW			0x80008F
+// The event the arrow buttons send (the App module's SWIG constant).
+#define ET_POWER_CONTROL_ARROW			0x80008F
 
 // The children, in the order the bar adds them (invented names).
 #define STNUMERICBAR_LABEL				0		// the TGParagraph left of the bar (invented name)

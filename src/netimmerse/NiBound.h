@@ -47,10 +47,10 @@ public:
 	void			SetCenter( float x, float y, float z ) { center = NiPoint3( x, y, z ); }
 	void			SetRadius( float radius_ ) { radius = radius_; }
 	// AnimOnly.exe's assert names it (NiBezierPatch.cpp, 0x4D2D9D)
-	bool			GetNeedUpdate() const { return unknown10; }
+	bool			GetNeedUpdate() const { return needUpdate; }
 	// its setter (name invented; AnimOnly.exe 0x4A3780)
-	void			SetNeedUpdate( bool needUpdate ) { unknown10 = needUpdate; }
-	void			SetCenterAndRadius( const NiPoint3 &center_, float radius_ ) { center = center_; radius = radius_; unknown10 = false; }
+	void			SetNeedUpdate( bool needUpdate_ ) { needUpdate = needUpdate_; }
+	void			SetCenterAndRadius( const NiPoint3 &center_, float radius_ ) { center = center_; radius = radius_; needUpdate = false; }
 
 	// the bound carried by a scale, a rotation and a translation
 	void			Update( const NiBound &bound, const NiMatrix3 &rotate, const NiPoint3 &translate, float scale );
@@ -64,7 +64,7 @@ public:
 	void			Merge( const NiBound *bound );
 
 	// the side of a plane the sphere lies on (Gamebryo lineage name)
-	NiPlane::Side	WhichSide( const NiPlane &plane ) const;
+	int				WhichSide( const NiPlane &plane ) const;	// a NiPlane::Side
 
 	// the collision tests between two moving spheres: whether they meet
 	// within deltaTime, and where and when they first do (Gamebryo lineage
@@ -82,7 +82,7 @@ public:
 
 	NiPoint3		center;		// the center
 	float			radius;		// the radius
-	bool			unknown10;		// set by the constructor, cleared once computed
+	bool			needUpdate;		// set by the constructor, cleared once computed (named after GetNeedUpdate, AnimOnly.exe 0x4D2D9D)
 
 private:
 	// the slack of the containment comparisons (Gamebryo 1.1.2: ms_fFuzzFactor, ms_fTolerance)

@@ -396,7 +396,6 @@ error.
 ================
 */
 // FUNCTION: STBC 0x006f7d90
-// PARKED: logic and calls match; retail lays the shared "return result" tail out after the __main__ branch, this source after the reload branch (one or two result variables give the same layout)
 PyObject *PyEmbed::GetModule( char *name, bool reload ) {
 	PyEmbedLock lock;
 	name = GetModuleName( name );
@@ -425,19 +424,19 @@ PyObject *PyEmbed::GetModule( char *name, bool reload ) {
 			return NULL;
 		}
 		return result;
-	}
-
-	module = PyImport_ImportModule( name );
-	if ( module != NULL ) {
-		if ( strcmp( name, "App" ) == 0 ) {
-			InstallPendingClassMethods();
+	} else {
+		module = PyImport_ImportModule( name );
+		if ( module != NULL ) {
+			if ( strcmp( name, "App" ) == 0 ) {
+				InstallPendingClassMethods();
+			}
+			Py_DECREF( module );
 		}
-		Py_DECREF( module );
+		if ( CheckError() == true ) {
+			return NULL;
+		}
+		return module;
 	}
-	if ( CheckError() == true ) {
-		return NULL;
-	}
-	return module;
 }
 
 /*
@@ -633,9 +632,9 @@ int PyEmbed::RunConsole( char *name ) {
 	if ( name != NULL ) {
 		printf( "[%s <ctrl-d exits>]\n", name );
 	}
-	Py_Unknown74BBF0( 1 );
+	Py_AdjustSecureLevel( 1 );
 	int result = PyRun_InteractiveLoop( stdin, "<stdin>" );
-	Py_Unknown74BBF0( 0 );
+	Py_AdjustSecureLevel( 0 );
 	return result;
 }
 

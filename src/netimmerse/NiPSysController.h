@@ -178,16 +178,16 @@ public:
 	void					SetSpeedRandom( float value ) { speedRandom = value; }
 	float					GetLifeSpan() const { return lifeSpan; }
 	void					SetLifeSpan( float value ) { lifeSpan = value; }
-	float					GetUnknown50() const { return unknown50; }
-	void					SetUnknown50( float value ) { unknown50 = value; }
+	float					GetLifeSpanVar() const { return lifeSpanVar; }
+	void					SetLifeSpanVar( float value ) { lifeSpanVar = value; }
 	float					GetBirthRate() const { return birthRate; }
 	void					SetBirthRate( float value ) { birthRate = value; }
 	float					GetEmitterHeight() const { return emitterHeight; }
 	void					SetEmitterHeight( float value ) { emitterHeight = value; }
 	float					GetEmitterWidth() const { return emitterWidth; }
 	void					SetEmitterWidth( float value ) { emitterWidth = value; }
-	float					GetUnknown4C() const { return unknown4C; }
-	void					SetUnknown4C( float value ) { unknown4C = value; }
+	float					GetEmitterDepth() const { return emitterDepth; }
+	void					SetEmitterDepth( float value ) { emitterDepth = value; }
 	float					GetNormalJitter() const { return normalJitter; }
 	void					SetNormalJitter( float value ) { normalJitter = value; }
 	float					GetDirDeclinationVar() const { return dirDeclinationVar; }
@@ -294,8 +294,13 @@ protected:
 	float					birthRate;			// 1 after construction
 	float					emitterWidth;		// 1 after construction
 	float					emitterHeight;		// 1 after construction
-	float					unknown4C;
-	float					unknown50;
+	// emitterDepth and lifeSpanVar: names from the lineage's stream order
+	// (Gamebryo 1.1.2 m_fEmitterDepth after m_fEmitterHeight, m_fLifeSpanVar
+	// after m_fLifeSpan; nif.xml: NiParticleSystemController.Emitter
+	// Dimensions, Lifetime Variation); BC's code only streams, copies and
+	// compares them
+	float					emitterDepth;
+	float					lifeSpanVar;
 	int						unknown54;
 	int						unknown58;
 	unsigned int			numParticleObjects;

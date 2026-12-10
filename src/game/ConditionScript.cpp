@@ -337,7 +337,7 @@ extern "C" PyObject *_wrap_ConditionScript_Create( PyObject *self, PyObject *arg
 	if ( create != NULL ) {
 		TGObject *condition = create( args );
 		if ( condition != NULL ) {
-			return condition->VirtualSlot08();
+			return condition->GetPythonInstance();
 		}
 	}
 

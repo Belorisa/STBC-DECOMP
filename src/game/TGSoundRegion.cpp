@@ -72,7 +72,7 @@ The load constructor: UnSerialize fills the members.
 */
 // FUNCTION: STBC 0x0070dd20 ??0TGSoundRegion@@QAE@J@Z
 TGSoundRegion::TGSoundRegion( long id ) : TGObject( id ), sounds( 2 ) {
-	filter = SOUND_FILTER_NONE;
+	filter = FT_NONE;
 	name = NULL;
 }
 
@@ -93,7 +93,7 @@ TGSoundRegion::TGSoundRegion( char *name_ ) :
 		delete old;
 	}
 
-	filter = SOUND_FILTER_NONE;
+	filter = FT_NONE;
 	name = new char[strlen( name_ ) + 1];
 	strcpy( name, name_ );
 	regions.SetAt( name_, this );
@@ -112,7 +112,7 @@ TGSoundRegion::~TGSoundRegion( void ) {
 	while ( sounds.GetSize() != 0 ) {
 		RemoveSound( sounds.GetHead() );
 	}
-	SetFilter( SOUND_FILTER_NONE );
+	SetFilter( FT_NONE );
 
 	regions.RemoveAt( name );
 	delete name;
@@ -228,6 +228,9 @@ void TGSoundRegion::SetTransform( const NiPoint3 &position_, const NiPoint3 &for
 /*
 ================
 TGSoundRegion::Serialize
+
+Saves the pointer for the fix-up, the name, the filter and the region's
+place and orientation.
 ================
 */
 // FUNCTION: STBC 0x0070e380
@@ -287,6 +290,8 @@ bool TGSoundRegion::UnSerialize( TGStream *stream ) {
 /*
 ================
 TGSoundRegion::FixUpPointers
+
+A region holds no pointers to fix up.
 ================
 */
 // FUNCTION: STBC 0x0070e5c0
@@ -306,6 +311,8 @@ void TGSoundRegion::PostFixUp( void ) {
 /*
 ================
 TGSoundRegion::SaveRegions
+
+Saves every region, each behind a true; a false ends the list.
 ================
 */
 // FUNCTION: STBC 0x0070e5e0
@@ -333,6 +340,8 @@ bool TGSoundRegion::SaveRegions( TGStream *stream ) {
 /*
 ================
 TGSoundRegion::LoadRegions
+
+Loads the regions SaveRegions saved.
 ================
 */
 // FUNCTION: STBC 0x0070e6d0
@@ -371,12 +380,12 @@ False for a filter the region does not know.
 // FUNCTION: STBC 0x0070e790
 bool TGSoundRegion::ApplyFilter( TGSound *sound ) {
 	switch ( filter ) {
-		case SOUND_FILTER_NONE:
+		case FT_NONE:
 			return true;
-		case SOUND_FILTER_SILENCE:
+		case FT_MUTE:
 			sound->SetSilenced( true );
 			return true;
-		case SOUND_FILTER_2:
+		case FT_MUFFLE:
 			return true;
 	}
 	return false;
@@ -385,12 +394,14 @@ bool TGSoundRegion::ApplyFilter( TGSound *sound ) {
 /*
 ================
 TGSoundRegion::RemoveFilter
+
+Undoes the region's filter on the sound leaving it.
 ================
 */
 // FUNCTION: STBC 0x0070e7c0
 void TGSoundRegion::RemoveFilter( TGSound *sound ) {
 	switch ( filter ) {
-		case SOUND_FILTER_SILENCE:
+		case FT_MUTE:
 			sound->SetSilenced( false );
 			break;
 	}

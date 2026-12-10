@@ -118,6 +118,11 @@ describes.
 - **Header copies bound to a unit (`@unit`) are weak evidence of where its code is:** `.bss` data outranks them
   across blocks (Game's TGObjPtrEvent copies at 0x403290, TGSortedList at 0x44B980 pulled runs into the wrong unit).
 
+- **An unreferenced vector constructor iterator (`??_H`) shows an array the optimiser removed.** An array of a class
+  with an empty inline constructor and no destructor (`NiPoint3 points[4]`) is constructed by nothing at /O2, but the
+  object still defines `??_H@YGXPAXIHP6EX0@Z@Z` with no caller. Retail's copy at 0x401DC0, in ChangeRenderedSetAction's
+  run, says that unit had such an array (a local or a `new[]`); ours has none, and no header among those tried emits it.
+
 ### Static initialisers and unit layout: unit boundaries
 
 - **A unit's code is contiguous:** its functions, the COMDATs of the classes it constructs (UtopiaModule's object

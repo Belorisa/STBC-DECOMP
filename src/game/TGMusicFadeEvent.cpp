@@ -48,7 +48,7 @@ bool TGMusicFadeEvent::Copy( TGEvent *event ) {
 		fromVolume = other->fromVolume;
 		toVolume = other->toVolume;
 		fadeTime = other->fadeTime;
-		unknown38 = other->unknown38;
+		startPosition = other->startPosition;
 		looping = other->looping;
 		return true;
 	}
@@ -69,7 +69,7 @@ bool TGMusicFadeEvent::Serialize( TGStream *stream ) {
 	stream->WriteFloat( fromVolume );
 	stream->WriteFloat( toVolume );
 	stream->WriteFloat( fadeTime );
-	stream->WriteFloat( unknown38 );
+	stream->WriteFloat( startPosition );
 	stream->WriteBool( looping );
 	return true;
 }
@@ -88,7 +88,7 @@ bool TGMusicFadeEvent::UnSerialize( TGStream *stream ) {
 	fromVolume = stream->ReadFloat();
 	toVolume = stream->ReadFloat();
 	fadeTime = stream->ReadFloat();
-	unknown38 = stream->ReadFloat();
+	startPosition = stream->ReadFloat();
 	looping = stream->ReadBool();
 	return true;
 }

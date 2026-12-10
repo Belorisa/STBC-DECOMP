@@ -28,11 +28,17 @@ how entries are written.
   in 1.2.2 (PEdgeQFaceIntersect, PFaceQEdgeIntersect).
 - **A frame copy of a member passed to a `const &` setter** is `SetX( GetX() )` through a by-value lineage getter
   (NiParticleSystemController::CopyMembers with GetInitialNormal).
+- **Copy the lineage's statement split literally, declarations included:** a variable declared at its block's top
+  and then assigned, divided and rooted in separate statements (`x = a - b; x /= n; x = sqrt( x );`) schedules
+  differently from the same arithmetic as one initialised expression (`double x = sqrt( ( a - b ) / n );` or
+  `double x = a - b;` followed by the rest): NiFrameRate::GetStats takes retail's store-first order only in
+  1.2.2's form, without the single-use locals that had imitated it. Didn't help in: game code without lineage
+  (STMenu::GetDesiredSize, ImpulseEngineSubsystem::GetMaxAccel, CreateBoxShape, TacticalControlWindow::Update).
 - **Restore header and `.INL` bodies from the lineage literally:** a header inline that differs from its lineage body
   moves every caller's inline budget, so check the SDK's `.INL` files before calling a wall "budget". The 1.1.2 `.INL`
   headers are as useful as the 1.2.2 `.cpp`: closer to 2002 for templates and accessors. UnitizeVector's explicit
-  `x*x + y*y + z*z` instead of SqrLength() closed NiTriShapeData's CalculateNormals (NiTriStripData::CalculateNormals
-  *(open: x87)*); restoring `SetAnimType`'s `SetActive( type == APP_TIME )` (NITIMECONTROLLER.INL) and dropping the callers'
+  `x*x + y*y + z*z` instead of SqrLength() closed NiTriShapeData's CalculateNormals, and its locals in the lineage's declaration order
+  NiTriStripData::CalculateNormals; restoring `SetAnimType`'s `SetActive( type == APP_TIME )` (NITIMECONTROLLER.INL) and dropping the callers'
   explicit calls closed ViewScreenNode::SetStaticTextureIconGroup and TGAnimBlender::AddNode; NiPlane::WhichSide from
   NIPLANE.INL (int, explicit components, else-if), NiMatrix3's column constructor through SetCol, and
   `GetCenter()`/`GetRadius()` in NiBound's code. A fewer-site spelling isn't always closer: NiTArray::Add taking
@@ -45,7 +51,7 @@ how entries are written.
 - **Setters that add a lineage level.** NiLight-family setters call `IncRevisionID()` (NILIGHT.INL, NIPOINTLIGHT.INL,
   NISPOTLIGHT.INL), not `revision++`; the extra inline level moves callers' budgets (PhaserGraphic::Start moved
   toward retail with it). NiMaterialProperty's setters call `SetChanged( true )` (NIMATERIALPROPERTY.INL; the user's ruling takes the
-  lineage over the declaration-sensitive match it flipped): it matched TGAnimNode::Unknown6C5520 and
+  lineage over the declaration-sensitive match it flipped): it matched TGAnimNode::UseWhiteMaterial and
   MetaVolumePolygonizer::SetUpSceneGraph (MATCH-PENDING on its invented SetDebugNode) and moved
   CharacterClass::ReplaceBodyProperties *(open)* toward retail (SetBit out of line); Editor::HighlightNode, which it lost,
   matched again from its own NiPointer tests. Didn't help in: WarpTrail::WarpTrail (IncRevisionID;
@@ -126,6 +132,17 @@ how entries are written.
   an inline level, so it also moves the caller's budget: the float-parameter copy in retail's code is the evidence,
   not the score.
 
+- **The stock 3.1 engine in another game dates a difference** (`sibling.py --build tms`, Tennis Masters Series,
+  built like retail; `--build daoc`, Camelot, other flags; `docs/evidence.md`). Where tms's copy differs from
+  retail's at one statement, Totally Games changed that statement: NiParticleSystemController::UpdateParticles
+  *(open)* scales its three spread components speed first where stock multiplies the velocity first;
+  NiObject::DecRefCount keeps a copy of the count (it returns it) where stock's is `dec; mov; jne`, which is what
+  NiRender::NiRender *(open)* shows; D3DLRUTextureManager has one more 4-byte member from 0xA0 on
+  (FindTextureToEvict *(open)*); retail calls NiPoint3's constructor and `operator=` out of line where stock expands
+  them (NiTriStripData::CalculateNormals, NiSphericalCollider::Apply, both ExceedsFlatnessTolerance *(open)*). Where
+  tms and retail agree against ours (a two-register address order, a loop's shape), the statements are confirmed
+  and the wall is the compile context. A function identical in tms is the stock compile and gives no second view.
+
 ## Compilers
 
 - **SP5** builds everything except: the C and C++ runtimes (RTM, `"compiler": "rtm"`), and the four sound units
@@ -185,6 +202,15 @@ how entries are written.
   matched function's debug spelling. Likewise a lineage inline added to a shared header for one call
   (NiAVObject::DetachAllProperties, AnimOnly 0x417890) can flip a declaration-count function elsewhere
   (AILogScope::Report, 0x474FD0).
+- **Header inlines have debug copies too: check the ones `od` doesn't find.** /Od emits every inline out of line, so a
+  header helper whose COMDAT copy in `build/sdkdebug/od/` has no byte-identical body in AnimOnly (`od.json`'s `found`)
+  either differs in statements, carries an assert ours leaves out, or reads a member at another offset; rank it with
+  `search` and read the best copy beside ours (callers through the incremental-link thunks: the copy's neighbours are
+  the header's other inlines). It gave NiAVObject::Get/SetAppCulled through GetBit/SetBit (AnimOnly 0x4174D0,
+  0x417450), NiTArray's constructor asserting first (0x5143F0), NiTMap::RemoveAt's separate walk local (0x491B40) and
+  NiTSimpleList::IsInList/Remove's loop-condition walks (0x418700, 0x418830). All were byte-neutral in release: a
+  helper's /Od statements are evidence for its text, not a lever on its callers' scores. Didn't help in:
+  NiTSimpleList::AddHead (the debug shape loses the NiPointer copy 0x416DE0, a dip).
 - **Slot differences alone don't reach /O2.** When our /Od slots map one to one onto the copy's (same census), only
   local names and declaration order differ, and the release build sees neither (D3DLightState::LightObj::Update, now MATCH on
   other levers); for the names the /Od order narrows, class-model.md, "Under `/Od` a local's frame slot order".

@@ -38,7 +38,7 @@ public:
 	// FUNCTION: STBC 0x00637350 ?Create@UITreeDialog@@SAPAV1@PAD0PAVTGUIObject@@@Z @game/AppWrap
 	static UITreeDialog *	Create( char *module, char *function, TGUIObject *owner = NULL ) {
 		return new UITreeDialog( NiApplication::GetInstanceReference(),
-			NiApplication::application->GetAppWindow()->GetWindow(), module, function, owner );
+			NiApplication::application->GetWindowReference(), module, function, owner );
 	}
 
 	// Runs the dialog until it is closed, then destroys it (the SWIG

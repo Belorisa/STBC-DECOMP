@@ -77,7 +77,7 @@ public:
 
 	virtual void	InsertChild( int index, TGUIObject *child, float x = 0.0f, float y = 0.0f, bool layout = true );
 	// Appends a child, drawn last (TGPane_AddChild).
-	void			AddChild( TGUIObject *child, float x = 0.0f, float y = 0.0f, bool layout = true ) { InsertChild( 0x7FFFFFFF, child, x, y, layout ); }
+	void			AddChild( TGUIObject *child, float x = 0.0f, float y = 0.0f, bool layout = true ) { InsertChild( BIGGEST_POSITIVE_INT, child, x, y, layout ); }
 	// Inserts a child in front of the others, drawn first (TGPane_PrependChild).
 	// FUNCTION: STBC 0x513C80 ?PrependChild@TGPane@@QAEXPAVTGUIObject@@MM_N@Z @game/PlayerReticleWindow
 	void			PrependChild( TGUIObject *child, float x = 0.0f, float y = 0.0f, bool layout = true ) { InsertChild( 0, child, x, y, layout ); }

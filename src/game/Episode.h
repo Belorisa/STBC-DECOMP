@@ -37,6 +37,7 @@ class TGStream;
 #define ET_LOAD_MISSION				0x80000D	// the episode loads a mission
 #define ET_REPORT_GOAL_INFO			0x800100	// the goal report the episode answers
 #define ET_MISSION_START			0x800015	// a loaded mission starts
+#define ET_FIRST_EPISODE_SCRIPT_EVENT	0x808001	// the first type the episode hands its script
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x004041a0 ??_GEpisode@@UAEPAXI@Z

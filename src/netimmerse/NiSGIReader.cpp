@@ -260,10 +260,11 @@ bool NiReadSGI( NiFile &file, NiRawImageData *image ) {
 					*sample++ = GetShort( file );
 				}
 			}
+			// AnimOnly.exe 0x4648D0 reads the image through its accessors, the
+			// buffer kept between the two
+			unsigned int stride = image->GetRowStride();
 			buffer = data;
-
-			unsigned int stride = image->rowStride;
-			unsigned char *pixels = image->data;
+			unsigned char *pixels = image->GetPixels();
 			int pixelSize = alpha ? 4 : 3;
 			int channel, row;
 			for ( channel = 0; channel < 3; channel++ ) {

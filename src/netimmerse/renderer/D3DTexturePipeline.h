@@ -145,11 +145,11 @@ public:
 	};
 
 	// "(Creation): Attempting to create texture pipeline manager" (DamageTool.exe's name)
-	static D3DTexturePipeline *	Create( IDirect3DDevice7 *device, const D3DDEVICEDESC7 *deviceDesc,
+	static D3DTexturePipeline *	Create( IDirect3DDevice7 *device, const D3DDEVICEDESC7 &deviceDesc,
 											D3DRenderState *renderState, D3DTextureManager *textureManager, bool hardware );
 
 protected:
-							D3DTexturePipeline( IDirect3DDevice7 *device_, const D3DDEVICEDESC7 *deviceDesc_,
+							D3DTexturePipeline( IDirect3DDevice7 *device_, const D3DDEVICEDESC7 &deviceDesc_,
 												  D3DRenderState *renderState_, D3DTextureManager *textureManager_ );
 public:
 							~D3DTexturePipeline();
@@ -157,8 +157,8 @@ public:
 	// sets the stages up for an object's properties and effects and returns
 	// the flags of what they ask for that the device can't give
 	unsigned int			ValidateRenderState( const NiPropertyState &state, const NiDynamicEffectState *effects );
-	void					ClearProjectedTextures();
 protected:
+	void					ClearProjectedTextures();
 	// the default states of the first three stages, kept and set on the
 	// device (DamageTool.exe's name)
 	void					InitPipeline();
@@ -181,8 +181,8 @@ protected:
 	void					ReadFilterCapsDX6();
 
 	// a stage's addressing for a NetImmerse clamp mode (DamageTool.exe's name)
-	void					SetClamping( unsigned int clampMode, TextureSettings *stage );
-	void					SetFiltering( unsigned int filterMode, TextureSettings *stage );	// DamageTool.exe's name
+	void					SetClamping( NiTextureModeProperty::ClampMode clampMode, TextureSettings *stage );
+	void					SetFiltering( NiTextureModeProperty::FilterMode filterMode, TextureSettings *stage );	// DamageTool.exe's name
 	// set a device stage's addressing and filtering from a pass stage
 	// (pipelineStages); DamageTool.exe's names
 	void					ApplyClamping( unsigned int stage, unsigned int index );
@@ -202,16 +202,16 @@ protected:
 	// whether a texture effect still needs stages: on, with an image, and
 	// not yet set up in pipelineStages; sets the flags of what the effect asks
 	// for that the passes can't give (DamageTool.exe's names)
-	bool					IsDynamicMapDropped( NiTextureEffect *effect, bool &clipperDropped, bool &projected );
+	bool					IsDynamicMapDropped( const NiTextureEffect *effect, bool &clipperDropped, bool &projected );
 	// sets a stage up for a texture effect's image and coordinates; false
 	// when the effect stages are full, the effect is off or the texture
 	// manager can't take its image
-	bool					PushProjectedTexture( NiTextureEffect *effect, TextureSettings *stage );
+	bool					PushProjectedTexture( const NiTextureEffect *effect, TextureSettings *stage );
 	// the next clipping plane stage of lightClippers and of shadowClippers: a
 	// texture effect's clipping plane in camera space, the second one
 	// facing the other way
-	bool					PushLightClipper( NiTextureEffect *effect );
-	bool					PushShadowClipper( NiTextureEffect *effect );
+	bool					PushLightClipper( const NiTextureEffect *effect );
+	bool					PushShadowClipper( const NiTextureEffect *effect );
 	// sets the effect stages up for an effect state's projected lights and
 	// shadows, environment map and fog map, unless they are already set up
 	// for it
@@ -245,7 +245,7 @@ protected:
 public:
 
 	// "(Creation): Attempting to initialize multitexturing" precedes it
-	void					InitSinglePassMultitexture();
+	bool					InitSinglePassMultitexture();
 
 	// set up a stage's texture coordinates (the third argument is the stage)
 	typedef void			( D3DTexturePipeline::*StageFunction )( const NiMatrix3 &rotate, const NiPoint3 &translate, TextureSettings *stage );

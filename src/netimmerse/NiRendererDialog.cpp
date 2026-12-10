@@ -149,25 +149,13 @@ void NiD3DSelect::UpdateResolution( HWND dialog ) {
 
 /*
 ================
-ReadWindowedSelection
-================
-*/
-void ReadWindowedSelection( HWND dialog ) {
-	int index = SendDlgItemMessage( dialog, IDC_WINDOWED, CB_GETCURSEL, 0, 0 );
-	if ( index >= 0 ) {
-		fullscreenSelected = SendDlgItemMessage( dialog, IDC_WINDOWED, CB_GETITEMDATA, index, 0 ) != 0;
-	}
-}
-
-/*
-================
 NiD3DSelect::Callback
 
 The dialog procedure. A double click on a device accepts the dialog.
 ================
 */
 // FUNCTION: STBC 0x7B9B20
-// PARKED: register/store forwarding: in the windowed-combo case retail keeps the new fullscreen flag in CL and compares it with the old one; this build compares against memory
+// PARKED: branch threading: in the windowed-combo case retail keeps the flag in CL across the selection's if and compares at the join (jl to the cmp); this build threads the comparison into the if's body (cmp bl, al before the store) and compares memory on the other path
 BOOL CALLBACK NiD3DSelect::Callback( HWND dialog, UINT message, WPARAM wParam, LPARAM lParam ) {
 	switch ( message ) {
 		case WM_INITDIALOG: {
@@ -212,8 +200,14 @@ BOOL CALLBACK NiD3DSelect::Callback( HWND dialog, UINT message, WPARAM wParam, L
 					return TRUE;
 
 				case IDC_WINDOWED: {
+					// Gamebryo 1.1.2's NiDX8Select::Callback reads the selection
+					// first and the old mode after it, as retail loads the flag
+					// after the CB_GETCURSEL call
+					int index = SendDlgItemMessage( dialog, IDC_WINDOWED, CB_GETCURSEL, 0, 0 );
 					bool wasFullscreen = fullscreenSelected;
-					ReadWindowedSelection( dialog );
+					if ( index >= 0 ) {
+						fullscreenSelected = SendDlgItemMessage( dialog, IDC_WINDOWED, CB_GETITEMDATA, index, 0 ) ? true : false;
+					}
 					if ( wasFullscreen != fullscreenSelected ) {
 						EnumerateDrivers( dialog );
 						EnumerateResolutions( dialog );
@@ -252,7 +246,7 @@ Appends a visible child control to a dialog template, DWORD aligned.
 ================
 */
 // FUNCTION: STBC 0x7B9E30
-void NiD3DSelect::AddDialogControl( WORD **out, DWORD style, short x, short y, short cx, short cy, WORD id,
+void NiD3DSelect::AddDialogControl( WORD **out, unsigned int style, short x, short y, short cx, short cy, WORD id,
 							  const char *className, const char *title ) {
 	DLGITEMTEMPLATE *item = (DLGITEMTEMPLATE *)( ( (ULONG)*out + 3 ) & ~3 );
 	item->style = style | WS_CHILD | WS_VISIBLE;

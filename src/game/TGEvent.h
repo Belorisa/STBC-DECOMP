@@ -41,8 +41,8 @@ class TGHandler;
 #define EVENT_LOGGED			0x0001
 #define EVENT_PRIVATE			0x0002
 #define EVENT_NOT_SAVED			0x0004
-// TGBoolEvent's value.
-#define EVENT_BOOL_VALUE		0x0100
+// TGBoolEvent's value (the App module's SWIG constant).
+#define TGBE_BOOL_VAL			0x0100
 
 // Buckets in the table of events by object.
 #define OBJECT_EVENT_TABLE_SIZE	251
@@ -103,7 +103,7 @@ public:
 	void			IncRefCount( void ) { refCount++; }
 	void			DecRefCount( void );
 	// The link of the event manager's queue (invented name).
-	void			SetUnknown24( TGEvent *event ) { unknown24 = event; }
+	void			SetNextEvent( TGEvent *event ) { nextEvent = event; }	// invented name
 
 	static TGEvent *	CreateFromNetStream( TGStream *stream );	// invented name
 	static TGEvent *	GetTGEventPtr( long id );					// invented name
@@ -142,7 +142,7 @@ protected:
 	__int16			refCount;				// 0x1A
 	TGEventHandlerTable *	currentTable;	// 0x1C while handled: the table of currentHandler; invented name
 	TGHandler *		currentHandler;			// 0x20 while handled: the handler running; invented name
-	TGEvent *		unknown24;				// 0x24 an ID between UnSerialize and PostFixUp; the next event while it waits in the event manager's queue
+	TGEvent *		nextEvent;				// 0x24 an ID between UnSerialize and PostFixUp; the next event while it waits in the event manager's queue (name invented)
 
 	// Every live event, by ID.
 	static NiTMap<long, TGEvent *> *	eventTable;

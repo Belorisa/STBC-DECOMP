@@ -246,7 +246,7 @@ void STMenu::Activate( void ) {
 	}
 	bool hadFocus = HasFocus();
 	parentPane->SetFocus( this, true );
-	if ( ( flags & STMF_TWO_CLICKS ) && hadFocus != true && !IsClickedOnce() && !IsOpened() ) {
+	if ( ( GetFlags() & STMF_TWO_CLICKS ) && hadFocus != true && !IsClickedOnce() && !IsOpened() ) {
 		SetClickedOnce();
 		return;
 	}
@@ -271,7 +271,7 @@ the title row activates it.
 ================
 */
 // FUNCTION: STBC 0x00527570
-// PARKED: complete; retail tests the button bits with byte tests and loads the end cap corner through the FPU; frame layout differs by 8 bytes
+// PARKED: x87 order: the title row's top is loaded after the right end cap's edges in retail, before them in ours, and point += position loads position.x first in ours (fld point.x; fadd position.x in retail)
 void STMenu::MouseHandler( TGMouseEvent *event ) {
 	if ( !IsCompletelyVisible() || !( flags & TGUIO_ENABLED ) ) {
 		if ( g_kRootWindow.GetMouseGrabOwner() == this ) {
@@ -287,8 +287,7 @@ void STMenu::MouseHandler( TGMouseEvent *event ) {
 		g_kRootWindow.SetMouseObject( this );
 		TGPane *subPane = GetSubPane();
 		NiPoint2 point;
-		point.x = event->GetX();
-		point.y = event->GetY();
+		event->GetPosition( &point );
 		NiPoint2 position;
 		subPane->GetPosition( &position );
 		point -= position;
@@ -306,7 +305,9 @@ void STMenu::MouseHandler( TGMouseEvent *event ) {
 				TGUIObject *rightEndCap = TGPane::GetNthChild( STMENU_RIGHT_END_CAP );
 				// The title row, from the left end cap's corner; the right
 				// end cap's right and bottom edges are passed as the size.
-				TGRect titleRow( leftEndCap->GetLeft(), leftEndCap->GetTop(), rightEndCap->GetRight(), rightEndCap->GetBottom() );
+				float left = leftEndCap->GetLeft();
+				float top = leftEndCap->GetTop();
+				TGRect titleRow( left, top, rightEndCap->GetRight(), rightEndCap->GetBottom() );
 				if ( titleRow.IsWithin( point.x, point.y ) ) {
 					Activate();
 				}
@@ -333,7 +334,7 @@ left to the sub pane.
 void STMenu::KeyboardHandler( TGKeyboardEvent *event ) {
 	unsigned short unicode = event->GetUnicode();
 	int keyState = event->GetKeyState();
-	if ( unicode == '\r' && !IsOpened() && ( flags & TGUIO_ENABLED ) ) {
+	if ( unicode == '\r' && !IsOpened() && ( GetFlags() & TGUIO_ENABLED ) ) {
 		if ( keyState == KS_KEYDOWN ) {
 			SetSelected( true );
 		} else if ( keyState == KS_KEYUP ) {
@@ -341,10 +342,10 @@ void STMenu::KeyboardHandler( TGKeyboardEvent *event ) {
 			Activate();
 		}
 		event->SetHandled();
-	} else if ( ( flags & TGUIO_ENABLED ) && g_kKeyboardBinding.LaunchEvent( event->GetUnicode(), keyState, this ) ) {
+	} else if ( ( GetFlags() & TGUIO_ENABLED ) && g_kKeyboardBinding.LaunchEvent( event->GetUnicode(), keyState, this ) ) {
 		event->SetHandled();
 	}
-	if ( IsOpened() && ( flags & TGUIO_ENABLED ) && !event->EventHandled() ) {
+	if ( IsOpened() && ( GetFlags() & TGUIO_ENABLED ) && !event->EventHandled() ) {
 		event->SetDestination( GetSubPane() );
 		GetSubPane()->ProcessEvent( event );
 	}

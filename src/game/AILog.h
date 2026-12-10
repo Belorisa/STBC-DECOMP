@@ -72,7 +72,7 @@ public:
 
 	// Closes the open log and opens the named file; NULL closes it only.
 	// false when no log is open after.
-	static bool	Open( char *fileName, bool unknown );
+	static bool	Open( char *fileName, bool keepTimings_ );
 
 	static bool	IsOpen( void ) { return file != NULL; }
 

@@ -196,6 +196,8 @@ void TGNetworkModule::Initialize( void ) {
 /*
 ================
 TGNetworkModule::Load
+
+At each game load: the network's handlers.
 ================
 */
 // FUNCTION: STBC 0x006b25b0
@@ -219,6 +221,8 @@ void TGNetworkModule::Unload( void ) {
 /*
 ================
 TGNetworkModule::Terminate
+
+Nothing to do at the shutdown.
 ================
 */
 // FUNCTION: STBC 0x006b2610
@@ -263,6 +267,8 @@ void TGNetworkModule::RegisterClasses( void ) {
 /*
 ================
 TGNetworkModule::RegisterHandlerNames
+
+Files the names of the network's handlers.
 ================
 */
 // FUNCTION: STBC 0x006b2930
@@ -273,6 +279,8 @@ void TGNetworkModule::RegisterHandlerNames( void ) {
 /*
 ================
 TGNetworkModule::RegisterHandlers
+
+Adds the network's handlers to its class table.
 ================
 */
 // FUNCTION: STBC 0x006b2940

@@ -94,19 +94,19 @@ Sixteen buttons, none down, and two centred sticks.
 NiGamePad::NiGamePad() {
 	numButtons = 16;
 	numSticks = 2;
-	buttons = new UnknownClass7BECF0 *[numButtons];
+	buttons = new PadButton *[numButtons];
 	sticks = new PadAnalog *[numSticks];
 
 	unsigned int i;
 	for ( i = 0; i < numButtons; i++ ) {
-		buttons[i] = new UnknownClass7BECF0( 1 << i );
+		buttons[i] = new PadButton( 1 << i );
 	}
 	for ( i = 0; i < numSticks; i++ ) {
 		sticks[i] = new PadAnalog;
 	}
 	unknown08 = 0;
 	unknown04 = 0;
-	unknown00 = 0.0f;
+	lastProcessTime = 0.0f;
 }
 
 /*
@@ -169,16 +169,16 @@ unsigned int NiGamePad::NiTranslateButtonCode( unsigned int ) {
 ================
 NiGamePad::GrabPadAnalog
 
-The stick at index, NULL outside the first four.
+The stick's axes, NULL outside the first four.
 ================
 */
 // FUNCTION: STBC 0x7BEE40
-NiGamePad::PadAnalog *NiGamePad::GrabPadAnalog( int index ) {
-	PadAnalog *stick = 0;
-	if ( index > -1 && index < 4 ) {
-		stick = sticks[index];
+NiGamePad::PadAnalog *NiGamePad::GrabPadAnalog( AnalogStick stick ) {
+	PadAnalog *analog = 0;
+	if ( stick > -1 && stick < 4 ) {
+		analog = sticks[stick];
 	}
-	return stick;
+	return analog;
 }
 
 /*
@@ -195,21 +195,21 @@ long NiGamePad::GetModifiers( long ) {
 ================
 NiGamePad::SetButtonPressType
 
-Sets the first word of the button at index and returns its old value; 0
+Sets the first word of the button and returns its old value; 0
 for an index outside the sixteen buttons.
 ================
 */
-// FUNCTION: STBC 0x7BEE70 ?SetButtonPressType@NiGamePad@@QAEHHH@Z
-int NiGamePad::SetButtonPressType( int index, int value ) {
+// FUNCTION: STBC 0x7BEE70 ?SetButtonPressType@NiGamePad@@QAE?AW4PressType@1@W4Button@1@W421@@Z
+NiGamePad::PressType NiGamePad::SetButtonPressType( Button button, PressType pressType ) {
 	int old = 0;
-	if ( index >= 0 && index <= 15 ) {
-		UnknownClass7BECF0 *button = buttons[index];
-		if ( button ) {
-			old = button->unknown00;
-			button->unknown00 = value;
+	if ( button >= 0 && button <= 15 ) {
+		PadButton *padButton = buttons[button];
+		if ( padButton ) {
+			old = padButton->pressType;
+			padButton->pressType = pressType;
 		}
 	}
-	return old;
+	return (PressType)old;
 }
 
 /*
@@ -219,13 +219,13 @@ NiGamePad::SetButtonPressType
 Sets the first word of count buttons from first.
 ================
 */
-// FUNCTION: STBC 0x7BEEA0 ?SetButtonPressType@NiGamePad@@QAEXHHI@Z
-void NiGamePad::SetButtonPressType( int value, int first, unsigned int count ) {
+// FUNCTION: STBC 0x7BEEA0 ?SetButtonPressType@NiGamePad@@QAEXW4PressType@1@W4Button@1@I@Z
+void NiGamePad::SetButtonPressType( PressType pressType, Button first, unsigned int count ) {
 	for ( int i = first; i < first + count; i++ ) {
 		if ( i >= 0 && i <= 15 ) {
-			UnknownClass7BECF0 *button = buttons[i];
+			PadButton *button = buttons[i];
 			if ( button ) {
-				button->unknown00 = value;
+				button->pressType = pressType;
 			}
 		}
 	}
@@ -235,20 +235,20 @@ void NiGamePad::SetButtonPressType( int value, int first, unsigned int count ) {
 ================
 NiGamePad::ButtonIsDown
 
-Whether the button at index is down; with a non-zero mask, a button
+Whether the button is down; with a non-zero mask, a button
 outside the mask reads as up.
 ================
 */
 // FUNCTION: STBC 0x7BEEE0
-bool NiGamePad::ButtonIsDown( int index, long *mask ) {
+bool NiGamePad::ButtonIsDown( Button button, long *mask ) {
 	bool down = false;
-	if ( index >= 0 && index <= 15 ) {
-		UnknownClass7BECF0 *button = buttons[index];
-		if ( button ) {
-			if ( mask && *mask && !( button->unknown0C & *mask ) ) {
+	if ( button >= 0 && button <= 15 ) {
+		PadButton *padButton = buttons[button];
+		if ( padButton ) {
+			if ( mask && *mask && !( padButton->modifiers & *mask ) ) {
 				return false;
 			}
-			down = button->down;
+			down = padButton->down;
 		}
 	}
 	return down;
@@ -260,7 +260,7 @@ NiGamePad::RecordButtonPress
 ================
 */
 // FUNCTION: STBC 0x7BEF20
-void NiGamePad::RecordButtonPress( int ) {
+void NiGamePad::RecordButtonPress( Button ) {
 }
 
 /*
@@ -269,7 +269,7 @@ NiGamePad::RecordButtonRelease
 ================
 */
 // FUNCTION: STBC 0x7BEF30
-void NiGamePad::RecordButtonRelease( int ) {
+void NiGamePad::RecordButtonRelease( Button ) {
 }
 
 /*
@@ -279,7 +279,7 @@ NiGamePad::Process
 */
 // FUNCTION: STBC 0x7BEF40
 void NiGamePad::Process( float time ) {
-	unknown00 = time;
+	lastProcessTime = time;
 }
 
 /*
@@ -298,6 +298,6 @@ NiGamePad::PollAnalogStick
 ================
 */
 // FUNCTION: STBC 0x7BEF60
-bool NiGamePad::PollAnalogStick( int, unsigned char &, unsigned char & ) {
+bool NiGamePad::PollAnalogStick( AnalogStick, unsigned char &, unsigned char & ) {
 	return false;
 }

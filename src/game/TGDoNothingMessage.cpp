@@ -210,7 +210,7 @@ int TGDoNothingMessage::Serialize( char *buffer, int bufferSize ) {
 		return 0;
 	}
 
-	*buffer = VirtualSlot00();
+	*buffer = GetType();
 	return sizeof( char );
 }
 

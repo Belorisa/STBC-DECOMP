@@ -183,7 +183,7 @@ NiLODNode::OnPostDisplay
 */
 // FUNCTION: STBC 0x7FF8B0
 void NiLODNode::OnPostDisplay( NiCamera *camera ) {
-	if ( children.GetSize() > 0 && index >= 0 ) {
+	if ( children.GetSize() > 0 && GetIndex() >= 0 ) {
 		NiSwitchNode::OnPostDisplay( camera );
 	}
 }
@@ -199,7 +199,7 @@ a range.
 // FUNCTION: STBC 0x7FF8E0
 bool NiLODNode::TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
 	assert( record0.GetAVObject() == this );
-	NiCollisionRecord childRecord( record0.GetRoot(), 0, record0.GetUnknown08(), record0.GetUnknown0C(), 0 );	// (name invented; fits the /Od frame order)
+	NiCollisionRecord childRecord( record0.GetRoot(), 0, record0.GetMaxDepth(), record0.GetBinSize(), 0 );	// (name invented; fits the /Od frame order)
 	NiAVObject *child;
 	if ( GetUpdateOnlyActive() ) {
 		if ( index != -1 ) {
@@ -235,7 +235,7 @@ As TestCollision, stopping at a result of 1.
 // FUNCTION: STBC 0x7FF9B0
 int NiLODNode::FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 ) {
 	assert( record0.GetAVObject() == this );
-	NiCollisionRecord childRecord( record0.GetRoot(), 0, record0.GetUnknown08(), record0.GetUnknown0C(), 0 );	// (name invented; fits the /Od frame order)
+	NiCollisionRecord childRecord( record0.GetRoot(), 0, record0.GetMaxDepth(), record0.GetBinSize(), 0 );	// (name invented; fits the /Od frame order)
 	NiAVObject *child;
 	if ( GetUpdateOnlyActive() ) {
 		if ( index != -1 ) {

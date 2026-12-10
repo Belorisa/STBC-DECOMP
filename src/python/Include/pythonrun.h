@@ -73,12 +73,12 @@ DL_IMPORT(void) Py_Exit Py_PROTO((int));
 
 DL_IMPORT(int) Py_FdIsInteractive Py_PROTO((FILE *, char *));
 
-/* TG: added in pythonrun.c; names unknown.  The first counts nested
-   entries into Python code (nonzero to enter, zero to leave), the
-   second is nonzero while that count is positive (builtin open()
-   then refuses file IO). */
-DL_IMPORT(void) Py_Unknown74BBF0 Py_PROTO((int));
-DL_IMPORT(int) Py_Unknown74BC10 Py_PROTO((void));
+/* TG: added in pythonrun.c (names invented: not in Python 1.5.2, and
+   nothing names them).  The first raises securelevel on entering
+   Python code (nonzero) and lowers it on leaving (zero); the second is
+   nonzero while it is positive (builtin open() then refuses file IO). */
+DL_IMPORT(void) Py_AdjustSecureLevel Py_PROTO((int));
+DL_IMPORT(int) Py_IsSecure Py_PROTO((void));
 
 /* In getpath.c */
 DL_IMPORT(char *) Py_GetProgramFullPath Py_PROTO((void));

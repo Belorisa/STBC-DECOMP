@@ -188,8 +188,8 @@ Copies the event's state, and the position.
 bool TGMouseEvent::Copy( TGEvent *event ) {
 	if ( TGEvent::Copy( event ) == true ) {
 		TGMouseEvent *other = (TGMouseEvent *)event;
-		x = other->x;
-		y = other->y;
+		position.x = other->position.x;
+		position.y = other->position.y;
 	}
 	return true;
 }
@@ -206,7 +206,7 @@ the bottom of the screen); nothing when the point maps outside the view.
 bool TGMouseEvent::GetPickRay( NiPoint3 *origin, NiPoint3 *direction, NiCamera *camera ) {
 	float viewX;
 	float viewY;
-	if ( !camera->MapBufferPointToViewPoint( x, 1.0f - y, viewX, viewY ) ) {
+	if ( !camera->MapBufferPointToViewPoint( position.x, 1.0f - position.y, viewX, viewY ) ) {
 		return false;
 	}
 	return camera->ViewPointToRay( viewX, viewY, *origin, *direction );
@@ -222,8 +222,8 @@ bool TGMouseEvent::Serialize( TGStream *stream ) {
 	if ( !TGEvent::Serialize( stream ) ) {
 		return false;
 	}
-	stream->WriteFloat( x );
-	stream->WriteFloat( y );
+	stream->WriteFloat( position.x );
+	stream->WriteFloat( position.y );
 	return true;
 }
 
@@ -237,8 +237,8 @@ bool TGMouseEvent::UnSerialize( TGStream *stream ) {
 	if ( !TGEvent::UnSerialize( stream ) ) {
 		return false;
 	}
-	x = stream->ReadFloat();
-	y = stream->ReadFloat();
+	position.x = stream->ReadFloat();
+	position.y = stream->ReadFloat();
 	return true;
 }
 

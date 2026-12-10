@@ -272,7 +272,7 @@ AILog::Open
 ================
 */
 // FUNCTION: STBC 0x004747e0 ?Open@AILog@@SA_NPAD_N@Z
-bool AILog::Open( char *fileName, bool unknown ) {
+bool AILog::Open( char *fileName, bool keepTimings_ ) {
 	if ( file != NULL ) {
 		NiTMapIterator pos = rootsByText.GetFirstPos();
 		while ( pos != NULL ) {
@@ -297,7 +297,7 @@ bool AILog::Open( char *fileName, bool unknown ) {
 		PyErr_Clear();
 		reportToPython = module != NULL;
 	}
-	keepTimings = unknown;
+	keepTimings = keepTimings_;
 	return file != NULL;
 }
 

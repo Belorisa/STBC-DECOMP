@@ -356,7 +356,7 @@ TGEvent::TGEvent( long id ) : TGObject( id ) {
 	refCount = 0;
 	currentTable = NULL;
 	currentHandler = NULL;
-	unknown24 = NULL;
+	nextEvent = NULL;
 
 	if ( eventTable == NULL ) {
 		eventTable = new NiTMap<long, TGEvent *>;
@@ -427,7 +427,7 @@ TGEvent::~TGEvent( void ) {
 	timestamp = -1.0f;
 	flags = 0;
 	refCount = 0;
-	unknown24 = NULL;
+	nextEvent = NULL;
 }
 
 /*
@@ -512,10 +512,10 @@ bool TGEvent::Serialize( TGStream *stream ) {
 	stream->WriteShort( flags );
 	stream->WriteShort( refCount );
 
-	if ( unknown24 != NULL && GetTGEventPtr( unknown24->GetObjID() ) == unknown24 ) {
-		TGEvent *event = unknown24;
+	if ( nextEvent != NULL && GetTGEventPtr( nextEvent->GetObjID() ) == nextEvent ) {
+		TGEvent *event = nextEvent;
 		while ( event != NULL && event->IsNotSaved() ) {
-			event = event->unknown24;
+			event = event->nextEvent;
 		}
 		stream->WriteID( event != NULL ? event->GetObjID() : 0 );
 	} else {
@@ -539,7 +539,7 @@ bool TGEvent::UnSerialize( TGStream *stream ) {
 	timestamp = stream->ReadFloat();
 	flags = stream->ReadShort();
 	refCount = stream->ReadShort();
-	unknown24 = (TGEvent *)stream->ReadID();
+	nextEvent = (TGEvent *)stream->ReadID();
 	return true;
 }
 
@@ -559,7 +559,7 @@ bool TGEvent::FixUpPointers( void ) {
 	if ( destination != INVALID_DESTINATION && destination != NULL && GetTGObjectPtr( (long)destination ) == NULL ) {
 		destination = INVALID_DESTINATION;
 	}
-	if ( unknown24 != NULL && GetTGEventPtr( (long)unknown24 ) == NULL ) {
+	if ( nextEvent != NULL && GetTGEventPtr( (long)nextEvent ) == NULL ) {
 		return false;
 	}
 	return true;
@@ -578,7 +578,7 @@ void TGEvent::PostFixUp( void ) {
 	if ( destination != INVALID_DESTINATION ) {
 		destination = (TGEventHandlerObject *)GetSavedObject( (long)destination );
 	}
-	unknown24 = GetSavedEvent( (long)unknown24 );
+	nextEvent = GetSavedEvent( (long)nextEvent );
 
 	if ( source != NULL && source != destination ) {
 		AddObjectReference( source, this );
@@ -752,7 +752,7 @@ TGEvent::AddTGEventPtr
 */
 // FUNCTION: STBC 0x006d63f0
 bool TGEvent::AddTGEventPtr( TGEvent *event ) {
-	eventTable->SetAt( event->id, event );
+	eventTable->SetAt( event->GetObjID(), event );
 	return true;
 }
 
@@ -766,7 +766,7 @@ False when the event was not registered. Once shutdown has begun
 */
 // FUNCTION: STBC 0x006d6480
 bool TGEvent::RemoveEvent( TGEvent *event ) {
-	bool removed = eventTable->RemoveAt( event->id );
+	bool removed = eventTable->RemoveAt( event->GetObjID() );
 	if ( !keepEventTable && eventTable != NULL && eventTable->GetCount() == 0 ) {
 		delete eventTable;
 		eventTable = NULL;

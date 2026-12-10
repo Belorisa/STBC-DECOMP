@@ -171,7 +171,6 @@ around (invented name; retail has no caller).
 ================
 */
 // FUNCTION: STBC 0x004c5700
-// PARKED: register/frame: the test is retail's a ? !b : b layout; retail keeps inThis in a byte slot and inOther in AL (ours slots inOther), shares fromX's slot with another value (frame 0x40 against 0x44) and keeps this in EBP with a stack copy; register picks differ throughout
 DamageVoxelGrid *DamageVoxelGrid::Difference( DamageVoxelGrid *other ) {
 	DamageVoxelGrid *result = NULL;
 	if ( other->lower[0] < upper[0] && other->lower[1] < upper[1] && other->lower[2] < upper[2]
@@ -187,7 +186,7 @@ DamageVoxelGrid *DamageVoxelGrid::Difference( DamageVoxelGrid *other ) {
 				for ( unsigned short x = fromX; x < toX; x++ ) {
 					bool inThis = IsSet( x, y, z );
 					bool inOther = other->IsSet( x, y, z );
-					if ( inThis ? !inOther : inOther ) {
+					if ( ( inThis && !inOther ) || ( !inThis && inOther ) ) {
 						if ( result == NULL ) {
 							unsigned short cell[3];
 							unsigned short cellUpper[3];
@@ -280,14 +279,14 @@ A vertex's flag joins it to the next one (invented name).
 ================
 */
 // FUNCTION: STBC 0x004c5d00
-// PARKED: schedule and temporaries: the cell body's first region sits at the 81-tuple cap and retail's cut falls one tuple elsewhere (the fifth connect store before its inc); the cell test's [ebx+esi] base/index and the vertex array size's scratch register (ecx, retail eax) are temporary numbering
+// PARKED: schedule: the cell body's first region sits at the 81-tuple cap and retail's cut falls one tuple elsewhere (the fifth connect store before its inc); parentheses, statement order, offset locals and the cellCenter spellings tried
 NiAVObject *DamageVoxelGrid::CreateLines( const NiColor *color ) {
 	unsigned int setCells = 0;
 	unsigned short x, y, z;
 	for ( z = 0; z < size[2]; z++ ) {
 		for ( y = 0; y < size[1]; y++ ) {
 			for ( x = 0; x < size[0]; x++ ) {
-				if ( cells.IsSet( GetIndex( x, y, z ) ) ) {
+				if ( IsSet( x, y, z ) ) {
 					setCells++;
 				}
 			}
@@ -295,9 +294,8 @@ NiAVObject *DamageVoxelGrid::CreateLines( const NiColor *color ) {
 	}
 
 	// six vertices per cell, sixteen for the box
-	unsigned int vertexCount = setCells * 6 + 16;
-	NiPoint3 *vertices = new NiPoint3[vertexCount];
-	bool *connect = new bool[vertexCount];
+	NiPoint3 *vertices = new NiPoint3[setCells * 6 + 16];
+	bool *connect = new bool[setCells * 6 + 16];
 	unsigned int n = 0;
 
 	for ( z = 0; z < size[2]; z++ ) {

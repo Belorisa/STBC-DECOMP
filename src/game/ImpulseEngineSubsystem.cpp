@@ -304,7 +304,7 @@ void ImpulseEngineSubsystem::Update( float deltaTime ) {
 	curMaxAngularVelocity = GetPowerPercentage() * GetMaxAngularVelocity();
 	curMaxAngularAccel = GetPowerPercentage() * GetMaxAngularAccel();
 
-	int numChildren = numChildSubsystems;
+	int numChildren = GetNumChildSubsystems();
 	for ( int i = 0; i < numChildren; i++ ) {
 		ShipSubsystem *child = GetChildSubsystem( i );
 		if ( child != NULL ) {

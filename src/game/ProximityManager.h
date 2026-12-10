@@ -172,10 +172,11 @@ public:
 	void				RemoveAt( int index );		// invented name
 	void				Swap( int a, int b, ProximityObjectTable *table );
 	void				UpdateEntry( int index, ProximityObjectTable *table );
-	// TODO identity: 0x5A8CC0 puts an object's two endpoints in order on the axis (binary
-	// searches), and, for each object the extent now overlaps on this axis, bumps the pair's
-	// count and adds the pair to the touching list when all three axes overlap (invented name).
-	void				Unknown5A8CC0( const ProximityEndpoint &lower, const ProximityEndpoint &upper, ProximityPairCounts *counts, ProximityObjectTable *table, std::list<ProximityPair> *touching );
+	// 0x5A8CC0 puts an object's two endpoints in order on the axis (binary searches), and,
+	// for each object the extent now overlaps on this axis, bumps the pair's count and adds
+	// the pair to the touching list when all three axes overlap (name invented; AddObject
+	// calls it per axis).
+	void				AddExtent( const ProximityEndpoint &lower, const ProximityEndpoint &upper, ProximityPairCounts *counts, ProximityObjectTable *table, std::list<ProximityPair> *touching );
 
 	ProximityEndpoint &	operator[]( int index );
 
@@ -187,7 +188,7 @@ public:
 };
 
 class ProximityManager {
-	// ProximityAxis::Unknown5A8CC0 (0x5A8CC0) calls ObjectsInteract.
+	// ProximityAxis::AddExtent (0x5A8CC0) calls ObjectsInteract.
 	friend class ProximityAxis;
 public:
 					ProximityManager( void );
@@ -195,8 +196,9 @@ public:
 
 	// Writes the objects of the array at 0x50 that are ProximityChecks and
 	// have nothing at 0x20 to the stream, between two markers; false when
-	// one fails.
-	virtual bool	VirtualSlot00( TGStream *stream );
+	// one fails. (name invented: SetClass::Serialize calls it; the
+	// vtable's only slot)
+	virtual bool	Serialize( TGStream *stream );
 
 	// The objects a query found, walked with GetNextObject and freed with
 	// EndObjectIteration (SWIG's _p_ProximityManager__ObjectIterator).

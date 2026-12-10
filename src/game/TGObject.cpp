@@ -595,10 +595,10 @@ Moves the next free ID just past the highest ID in use.
 ================
 */
 // FUNCTION: STBC 0x006f1440
-// PARKED: same calls and control flow; retail keeps nextID in EAX across the walk (stored from it, reloaded only after the rehash path), this build reloads it at every compare; reordering and an int nextID change nothing
+// PARKED: same calls, control flow and statement order; retail keeps nextID in EAX across the walk (stored from it, reloaded only after the rehash path), this build leaves it in memory and reloads it at every compare
 void TGObject::ResetNextID( void ) {
-	NiTMapIterator pos = objectTable->GetFirstPos();
 	nextID = 1;
+	NiTMapIterator pos = objectTable->GetFirstPos();
 	while ( pos ) {
 		long key;
 		TGObject *object;
@@ -684,14 +684,14 @@ void TGObject::GetSwigPointer( char *buffer ) {
 
 /*
 ================
-TGObject::VirtualSlot08
+TGObject::GetPythonInstance
 
 A new instance of the object's Python shadow class (GetPythonClassName in
 App) wrapping its SWIG pointer string; None when App has no such class.
 ================
 */
 // FUNCTION: STBC 0x006f15c0
-PyObject *TGObject::VirtualSlot08( void ) {
+PyObject *TGObject::GetPythonInstance( void ) {
 	char pointer[128];
 	GetSwigPointer( pointer );
 	PyObject *args = Py_BuildValue( "(s)", pointer );

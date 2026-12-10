@@ -16,8 +16,10 @@
 	NiAVObject::IsEqual (0x7DD7B0) compares the volumes with slot 9; the
 	base SaveBinary (0x822140) writes the type that slot 3 returns. No
 	derived shape is linked into stbc.exe: nothing fills the loader table
-	(0x9A2CE4), so no vtable of the class survives and the slots past 9 are
-	unknown.
+	(0x9A2CE4), so no vtable of the class survives. AnimOnly.exe's debug
+	build keeps the base vtable (0x6AFFFC: ten slots, 5 to 9 _purecall) and
+	the derived shapes' after it, which give slots 4, 7 and 8 (their names and
+	signatures, with the Gamebryo 1.1.2 text).
 
 ===============================================================================
 */
@@ -38,15 +40,22 @@ public:
 	virtual void				SaveBinary( NiStream &stream );
 	virtual						~NiBoundingVolume() {}
 	virtual int					GetType() const = 0;
-	virtual void				VirtualSlot04() = 0;
+	// Gamebryo 1.1.2: NiBoundingVolume::WhichObjectIntersect; AnimOnly.exe's
+	// base vtable (0x6AFFFC) has a body returning 0 in this slot
+	virtual unsigned int		WhichObjectIntersect() const = 0;
 	// the world volume: the model volume carried by a rotation, a
 	// translation and a scale (Gamebryo lineage name; NiAVObject's
 	// collision tests, 0x7DCDB0 and 0x7DCF00, call it on worldABV)
 	virtual void				UpdateWorldData( const NiBoundingVolume &modelABV, const NiMatrix3 &rotate,
 									const NiPoint3 &translate, float scale ) = 0;
 	virtual NiBoundingVolume *	Create() const = 0;		// a new volume of the same type
-	virtual void				VirtualSlot07() = 0;
-	virtual void				VirtualSlot08() = 0;
+	// Gamebryo 1.1.2's Copy( const NiBoundingVolume & ) and operator==
+	// (its Clone is not in this version): in AnimOnly.exe's NiUnionBV vtable
+	// slot 7 (0x4C2630) copies a volume of the same type, creating each part
+	// with slot 6 and copying it with slot 7, and slot 8 (0x4C26F9) compares
+	// the parts, which slot 9 negates
+	virtual void				Copy( const NiBoundingVolume &volume ) = 0;
+	virtual bool				operator==( const NiBoundingVolume &volume ) const = 0;
 	virtual bool				operator!=( const NiBoundingVolume &volume ) const = 0;
 
 	// the shape types, the indices of the loader table

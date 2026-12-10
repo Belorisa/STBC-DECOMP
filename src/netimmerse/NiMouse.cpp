@@ -105,16 +105,16 @@ NiMouse::GetModifiers
 ================
 */
 // FUNCTION: STBC 0x7BCF60
-unsigned int NiMouse::GetModifiers( unsigned int keyState ) {
+long NiMouse::GetModifiers( unsigned int keyState ) {
 	NiKeyboard *keyboard = NiApplication::application->GetKeyboard();
-	unsigned int modifiers = 0;
+	long modifiers = 0;
 	if ( keyState & MK_CONTROL ) {
 		modifiers = 1;
 	}
-	if ( keyboard->KeyIsDown( VK_MENU ) ) {
+	if ( keyboard->KeyIsDown( NiKeyboard::KEY_MENU ) ) {
 		modifiers |= 2;
 	}
-	if ( keyboard->KeyIsDown( VK_LWIN ) || keyboard->KeyIsDown( VK_RWIN ) ) {
+	if ( keyboard->KeyIsDown( NiKeyboard::KEY_LWIN ) || keyboard->KeyIsDown( NiKeyboard::KEY_RWIN ) ) {
 		modifiers |= 4;
 	}
 	if ( keyState & MK_SHIFT ) {
@@ -138,7 +138,7 @@ NiMouse::ButtonIsDown
 ================
 */
 // FUNCTION: STBC 0x7BCFD0
-bool NiMouse::ButtonIsDown( int button ) {
+bool NiMouse::ButtonIsDown( Button button ) {
 	if ( !button ) {
 		return false;
 	}
@@ -154,8 +154,8 @@ is taken in client coordinates but the rectangle stays in screen
 coordinates (a quirk of the original).
 ================
 */
-// FUNCTION: STBC 0x7BCFF0 ?GetMouseLocation@NiMouse@@QAEXAAM0PAUHWND__@@@Z
-void NiMouse::GetMouseLocation( float &x, float &y, HWND window ) {
+// FUNCTION: STBC 0x7BCFF0 ?GetMouseLocation@NiMouse@@QAEXPAM0PAUHWND__@@@Z
+void NiMouse::GetMouseLocation( float *x, float *y, HWND window ) {
 	POINT point;
 	GetCursorPos( &point );
 	RECT rect;
@@ -163,8 +163,8 @@ void NiMouse::GetMouseLocation( float &x, float &y, HWND window ) {
 	if ( !NiApplication::application->GetFullscreen() ) {
 		ScreenToClient( window, &point );
 	}
-	x = (float)( point.x - rect.left ) / ( rect.right - rect.left );
-	y = 1.0f - (float)( point.y - rect.top ) / ( rect.bottom - rect.top );
+	*x = (float)( point.x - rect.left ) / ( rect.right - rect.left );
+	*y = 1.0f - (float)( point.y - rect.top ) / ( rect.bottom - rect.top );
 }
 
 /*
@@ -172,15 +172,15 @@ void NiMouse::GetMouseLocation( float &x, float &y, HWND window ) {
 NiMouse::GetMouseLocation
 ================
 */
-// FUNCTION: STBC 0x7BD090 ?GetMouseLocation@NiMouse@@QAEXAAH0PAUHWND__@@@Z
-void NiMouse::GetMouseLocation( int &x, int &y, HWND window ) {
+// FUNCTION: STBC 0x7BD090 ?GetMouseLocation@NiMouse@@QAEXPAH0PAUHWND__@@@Z
+void NiMouse::GetMouseLocation( int *x, int *y, HWND window ) {
 	POINT point;
 	GetCursorPos( &point );
 	if ( !NiApplication::application->GetFullscreen() ) {
 		ScreenToClient( window, &point );
 	}
-	x = point.x;
-	y = point.y;
+	*x = point.x;
+	*y = point.y;
 }
 
 /*
@@ -189,7 +189,7 @@ NiMouse::RecordButtonPress
 ================
 */
 // FUNCTION: STBC 0x7BD0F0
-void NiMouse::RecordButtonPress( int button ) {
+void NiMouse::RecordButtonPress( Button button ) {
 	buttonsDown[button - 1] = true;
 }
 
@@ -199,6 +199,6 @@ NiMouse::RecordButtonRelease
 ================
 */
 // FUNCTION: STBC 0x7BD100
-void NiMouse::RecordButtonRelease( int button ) {
+void NiMouse::RecordButtonRelease( Button button ) {
 	buttonsDown[button - 1] = false;
 }

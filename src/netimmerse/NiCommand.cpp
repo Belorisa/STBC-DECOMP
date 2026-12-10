@@ -52,8 +52,8 @@ Bug: an empty command line leaves the copy and the match flags unset,
 and the destructor frees them.
 ================
 */
-// FUNCTION: STBC 0x7B8E00 ??0NiCommand@@QAE@PBD@Z
-NiCommand::NiCommand( const char *commandLine_ ) {
+// FUNCTION: STBC 0x7B8E00 ??0NiCommand@@QAE@PAD@Z
+NiCommand::NiCommand( char *commandLine_ ) {
 	// the arguments, newest first, before they are counted
 	class Argument {
 	public:
@@ -218,8 +218,8 @@ NiCommand &NiCommand::Sup( double value ) {
 NiCommand::Boolean
 ================
 */
-// FUNCTION: STBC 0x7B9090 ?Boolean@NiCommand@@QAEHPBD@Z
-int NiCommand::Boolean( const char *option ) {
+// FUNCTION: STBC 0x7B9090 ?Boolean@NiCommand@@QAEHPAD@Z
+int NiCommand::Boolean( char *option ) {
 	if ( !this ) {
 		return 0;
 	}
@@ -245,8 +245,8 @@ NiCommand::Boolean
 As above, and value tells whether the option was given.
 ================
 */
-// FUNCTION: STBC 0x7B9150 ?Boolean@NiCommand@@QAEHPBDAA_N@Z
-int NiCommand::Boolean( const char *option, bool &value ) {
+// FUNCTION: STBC 0x7B9150 ?Boolean@NiCommand@@QAEHPADAA_N@Z
+int NiCommand::Boolean( char *option, bool &value ) {
 	if ( !this ) {
 		return 0;
 	}
@@ -276,7 +276,7 @@ query; a numeric query clears the range.
 ================
 */
 // FUNCTION: STBC 0x7B9220
-int NiCommand::Integer( const char *option, int &value ) {
+int NiCommand::Integer( char *option, int &value ) {
 	if ( !this ) {
 		return 0;
 	}
@@ -318,7 +318,7 @@ NiCommand::Float
 ================
 */
 // FUNCTION: STBC 0x7B9390
-int NiCommand::Float( const char *option, float &value ) {
+int NiCommand::Float( char *option, float &value ) {
 	if ( !this ) {
 		return 0;
 	}
@@ -360,7 +360,7 @@ NiCommand::Double
 ================
 */
 // FUNCTION: STBC 0x7B9500
-int NiCommand::Double( const char *option, double &value ) {
+int NiCommand::Double( char *option, double &value ) {
 	if ( !this ) {
 		return 0;
 	}
@@ -405,7 +405,7 @@ enough.
 ================
 */
 // FUNCTION: STBC 0x7B9670
-int NiCommand::String( const char *option, char *value ) {
+int NiCommand::String( char *option, char *value ) {
 	if ( !this ) {
 		return 0;
 	}

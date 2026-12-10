@@ -38,13 +38,15 @@ RLEData
 
 One run of an overlay's pixels: where the run starts in the face image
 and in the overlay's packed pixels, and how many pixels it covers, all in
-pixels. Six bytes (the overlay's run array is 6 bytes per run). The
+pixels. Six bytes. The
 struct's name is DamageTool.exe's (NiTList<struct RLEData>, in the
 controller's object there); the member names are invented. It has an
 empty constructor: the item block of its list (0x458710, and DamageTool's
 copy 0x41FEC0) is NULL-tested after the new, as no list of pointers is
-(0x7C9530 and DamageTool's 0x49FEE0), so Build allocates its run array as
-raw bytes (retail's new there is untested).
+(0x7C9530 and DamageTool's 0x49FEE0). The overlay keeps its runs apart from
+these, as three shorts each in an array of shorts: Build stores them one
+index step at a time (re-reading the array and stepping its offset by 2),
+and allocates it with an untested new of shorts.
 ================
 */
 struct RLEData {
@@ -81,7 +83,7 @@ public:
 protected:
 	unsigned int			pixelStride;	// 0x08 bytes per pixel
 	unsigned int			runCount;		// 0x0C
-	RLEData *			runs;			// 0x10 heap block of runCount runs
+	unsigned short *		runs;			// 0x10 heap block of runCount runs, three shorts each
 	unsigned char *			pixels;			// 0x14 heap block of the runs' pixels
 };
 

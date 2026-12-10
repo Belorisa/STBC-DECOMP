@@ -28,8 +28,8 @@ public:
 					TGAckMessage( void );
 					TGAckMessage( const TGAckMessage &message );
 
-	// FUNCTION: STBC 0x006bdc20 ?VirtualSlot00@TGAckMessage@@UAEHXZ @game/TGAckMessage
-	virtual int		VirtualSlot00( void ) { return TGACKMESSAGE_TYPE; }
+	// FUNCTION: STBC 0x006bdc20 ?GetType@TGAckMessage@@UAEHXZ @game/TGAckMessage
+	virtual int		GetType( void ) { return TGACKMESSAGE_TYPE; }
 	virtual			~TGAckMessage( void );
 	virtual int		Serialize( char *buffer, int bufferSize );
 	virtual int		GetBufferSpaceRequired( void );

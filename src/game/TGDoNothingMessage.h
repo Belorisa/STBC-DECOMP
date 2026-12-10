@@ -28,8 +28,8 @@ public:
 					TGDoNothingMessage( void );
 					TGDoNothingMessage( const TGDoNothingMessage &message );
 
-	// FUNCTION: STBC 0x006be710 ?VirtualSlot00@TGDoNothingMessage@@UAEHXZ @game/TGDoNothingMessage
-	virtual int		VirtualSlot00( void ) { return TGDONOTHINGMESSAGE_TYPE; }
+	// FUNCTION: STBC 0x006be710 ?GetType@TGDoNothingMessage@@UAEHXZ @game/TGDoNothingMessage
+	virtual int		GetType( void ) { return TGDONOTHINGMESSAGE_TYPE; }
 	virtual			~TGDoNothingMessage( void );
 	virtual int		Serialize( char *buffer, int bufferSize );
 	virtual int		GetBufferSpaceRequired( void );

@@ -88,7 +88,7 @@ protected:
 
 	float			startTime;				// 0x68 the game time at construction (invented name)
 	float			endTime;				// 0x6C startTime plus the time (invented name)
-	float			unknown70;				// 0x70 the radius times the constant at 0x88BD58
+	float			flashSize;				// 0x70 the radius times the constant at 0x88BD58: the quad's height, twice its width (name invented)
 
 	static int		flashCount;				// the next flash's name number (invented name)
 };

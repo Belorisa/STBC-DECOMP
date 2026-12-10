@@ -135,7 +135,7 @@ protected:
 	void			DeletePeriods( void );
 
 	char *			musicName;					// 0x14 owned copy: the piece playing
-	long			soundID;					// 0x18 its sound's playing ID; unknown896A9C when none
+	long			soundID;					// 0x18 its sound's playing ID; PSID_INVALID when none
 	float			volume;						// 0x1C 1 at first
 	float			lastUpdateTime;				// 0x20 the game time of the last Update (invented name)
 	bool			enabled;					// 0x24 true at first; PlayFanfare plays nothing without it

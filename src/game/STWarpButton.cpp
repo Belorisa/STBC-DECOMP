@@ -236,9 +236,9 @@ STWarpButton::STWarpButton( char *name ) : STButton( name, NULL, STBF_FILL_PAREN
 	warpSequence = NULL;
 	destination = NULL;
 	location = NULL;
-	unknown114 = NULL;
+	destinationMission = NULL;
 	placementName = NULL;
-	unknown118 = NULL;
+	destinationEpisode = NULL;
 	beforeWarpSequence = NULL;
 	beforeDuringWarpSequence = NULL;
 	duringWarpSequence = NULL;
@@ -251,7 +251,7 @@ STWarpButton::STWarpButton( char *name ) : STButton( name, NULL, STBF_FILL_PAREN
 	TGEvent *event = new TGEvent;
 	event->SetSource( this );
 	event->SetDestination( this );
-	event->SetEventType( ET_ST_WARP_BUTTON );
+	event->SetEventType( ET_WARP_BUTTON_PRESSED );
 	SetActivationEvent( event );
 }
 
@@ -267,9 +267,9 @@ STWarpButton::STWarpButton( TGString *name ) : STButton( name, NULL, STBF_FILL_P
 	warpSequence = NULL;
 	destination = NULL;
 	location = NULL;
-	unknown114 = NULL;
+	destinationMission = NULL;
 	placementName = NULL;
-	unknown118 = NULL;
+	destinationEpisode = NULL;
 	beforeWarpSequence = NULL;
 	beforeDuringWarpSequence = NULL;
 	duringWarpSequence = NULL;
@@ -282,7 +282,7 @@ STWarpButton::STWarpButton( TGString *name ) : STButton( name, NULL, STBF_FILL_P
 	TGEvent *event = new TGEvent;
 	event->SetSource( this );
 	event->SetDestination( this );
-	event->SetEventType( ET_ST_WARP_BUTTON );
+	event->SetEventType( ET_WARP_BUTTON_PRESSED );
 	SetActivationEvent( event );
 }
 
@@ -301,14 +301,14 @@ STWarpButton::~STWarpButton( void ) {
 	if ( destination != NULL ) {
 		delete destination;
 	}
-	if ( unknown114 != NULL ) {
-		delete unknown114;
+	if ( destinationMission != NULL ) {
+		delete destinationMission;
 	}
 	if ( placementName != NULL ) {
 		delete placementName;
 	}
-	if ( unknown118 != NULL ) {
-		delete unknown118;
+	if ( destinationEpisode != NULL ) {
+		delete destinationEpisode;
 	}
 }
 
@@ -322,7 +322,7 @@ place it is at, and only while its action is gone. The caller
 ================
 */
 // FUNCTION: STBC 0x0053e990
-void STWarpButton::SetDestination( char *newDestination, char *name, char *placement, char *otherName, long id ) {
+void STWarpButton::SetDestination( char *newDestination, char *mission, char *placement, char *episode, long id ) {
 	if ( destination != NULL ) {
 		delete destination;
 	}
@@ -337,21 +337,21 @@ void STWarpButton::SetDestination( char *newDestination, char *name, char *place
 	} else {
 		destination = NULL;
 	}
-	if ( unknown114 != NULL ) {
-		delete unknown114;
+	if ( destinationMission != NULL ) {
+		delete destinationMission;
 	}
-	unknown114 = NULL;
-	if ( name != NULL ) {
-		unknown114 = new char[strlen( name ) + 1];
-		strcpy( unknown114, name );
+	destinationMission = NULL;
+	if ( mission != NULL ) {
+		destinationMission = new char[strlen( mission ) + 1];
+		strcpy( destinationMission, mission );
 	}
-	if ( unknown118 != NULL ) {
-		delete unknown118;
+	if ( destinationEpisode != NULL ) {
+		delete destinationEpisode;
 	}
-	unknown118 = NULL;
-	if ( otherName != NULL ) {
-		unknown118 = new char[strlen( otherName ) + 1];
-		strcpy( unknown118, otherName );
+	destinationEpisode = NULL;
+	if ( episode != NULL ) {
+		destinationEpisode = new char[strlen( episode ) + 1];
+		strcpy( destinationEpisode, episode );
 	}
 	SetPlacementName( placement );
 	if ( courseMenu != NULL && destination != NULL ) {
@@ -416,14 +416,14 @@ void STWarpButton::ClearBDASequences( void ) {
 
 /*
 ================
-STWarpButton::Unknown53ECB0
+STWarpButton::InitWithName
 
 Nothing calls it: builds the button's pieces for the name, as wide as the
-parent.
+parent (name invented).
 ================
 */
 // FUNCTION: STBC 0x0053ecb0
-void STWarpButton::Unknown53ECB0( TGString *name ) {
+void STWarpButton::InitWithName( TGString *name ) {
 	STButton::Init( name, NULL, STBF_FILL_PARENT_WIDTH, 0.0f, 0.0f, NULL, STMENU_ICON_TITLE_BAR );
 }
 
@@ -467,6 +467,9 @@ SetClass *STWarpButton::InitializeSetModule( char *moduleName ) {
 /*
 ================
 STWarpButton::AddActionBeforeWarp
+
+The five Add functions queue the action, after the delay, on one of
+the warp's five sequences, making the sequence with its first action.
 ================
 */
 // FUNCTION: STBC 0x0053edc0
@@ -532,6 +535,8 @@ void STWarpButton::AddActionAfterWarp( TGAction *action, float delay ) {
 /*
 ================
 STWarpButton::RegisterHandlerNames
+
+Files the names of the button's two handlers.
 ================
 */
 // FUNCTION: STBC 0x0053efa0
@@ -543,12 +548,15 @@ void STWarpButton::RegisterHandlerNames( void ) {
 /*
 ================
 STWarpButton::RegisterHandlers
+
+Adds the handlers to the class table: ET_EXITED_WARP and the button's
+own ET_WARP_BUTTON_PRESSED.
 ================
 */
 // FUNCTION: STBC 0x0053efd0
 void STWarpButton::RegisterHandlers( void ) {
 	AddMethodHandlerForClass( &classHandlers, ET_EXITED_WARP, "STWarpButton::ExitedWarpHandler" );
-	AddMethodHandlerForClass( &classHandlers, ET_ST_WARP_BUTTON, "STWarpButton::HandleWarpEvent" );
+	AddMethodHandlerForClass( &classHandlers, ET_WARP_BUTTON_PRESSED, "STWarpButton::HandleWarpEvent" );
 }
 
 /*
@@ -581,30 +589,30 @@ void STWarpButton::HandleWarpEvent( TGEvent *event ) {
 	}
 	warpSequence = new WarpSequence( player, destination, warpTime, placementName );
 	warpSequence->SetEventDestination( this );
-	if ( unknown118 != NULL ) {
+	if ( destinationEpisode != NULL ) {
 		if ( useLargeLoadingScreen == true ) {
 			AddActionDuringWarp( new TGScriptAction( "MissionLib", "ShowLargeLoadingScreen" ), 0.0f );
 		}
 		Episode *episode = Game::GetCurrentGame()->GetCurrentEpisode();
-		if ( episode != NULL && strcmp( episode->GetScript(), unknown118 ) != 0 ) {
+		if ( episode != NULL && strcmp( episode->GetScript(), destinationEpisode ) != 0 ) {
 			AddActionDuringWarp( new TGScriptAction( "MissionLib", "ShowLoadingText" ), 0.0f );
 		}
-		AddActionDuringWarp( new LoadEpisodeAction( unknown118 ), 0.1f );
-		warpSequence->SetDestinationEpisode( unknown118 );
+		AddActionDuringWarp( new LoadEpisodeAction( destinationEpisode ), 0.1f );
+		warpSequence->SetDestinationEpisode( destinationEpisode );
 		if ( useLargeLoadingScreen == true ) {
 			AddActionDuringWarp( new TGScriptAction( "MissionLib", "HideLargeLoadingScreen" ), 0.0f );
 		}
 	} else {
 		Mission *mission = Game::GetCurrentGame()->GetCurrentEpisode()->GetCurrentMission();
-		if ( unknown114 != NULL ) {
+		if ( destinationMission != NULL ) {
 			if ( useLargeLoadingScreen == true ) {
 				AddActionDuringWarp( new TGScriptAction( "MissionLib", "ShowLargeLoadingScreen" ), 0.0f );
 			}
-			if ( mission != NULL && strcmp( mission->GetScript(), unknown114 ) != 0 ) {
+			if ( mission != NULL && strcmp( mission->GetScript(), destinationMission ) != 0 ) {
 				AddActionDuringWarp( new TGScriptAction( "MissionLib", "ShowLoadingText" ), 0.0f );
 			}
-			AddActionDuringWarp( new LoadMissionAction( unknown114 ), 0.1f );
-			warpSequence->SetDestinationMission( unknown114 );
+			AddActionDuringWarp( new LoadMissionAction( destinationMission ), 0.1f );
+			warpSequence->SetDestinationMission( destinationMission );
 			if ( useLargeLoadingScreen == true ) {
 				AddActionDuringWarp( new TGScriptAction( "MissionLib", "HideLargeLoadingScreen" ), 0.0f );
 			}
@@ -643,8 +651,8 @@ void STWarpButton::HandleWarpEvent( TGEvent *event ) {
 	afterWarpSequence = NULL;
 
 	PyObject *ai = NULL;
-	PyObject *pyPlayer = player->VirtualSlot08();
-	PyObject *pySequence = warpSequence->VirtualSlot08();
+	PyObject *pyPlayer = player->GetPythonInstance();
+	PyObject *pySequence = warpSequence->GetPythonInstance();
 	int status = PyEmbed::CallFunction( "AI.Player.PlayerWarp", "CreateAI", "O", &ai, "(OO)", pyPlayer, pySequence );
 	Py_DECREF( pyPlayer );
 	Py_DECREF( pySequence );
@@ -694,15 +702,15 @@ void STWarpButton::ExitedWarpHandler( TGEvent *event ) {
 		}
 		if ( destination != NULL ) {
 			SetEnabled( true );
-		} else if ( unknown114 != NULL ) {
-			delete unknown114;
+		} else if ( destinationMission != NULL ) {
+			delete destinationMission;
 		}
-		if ( unknown118 != NULL ) {
-			delete unknown118;
-			unknown118 = NULL;
+		if ( destinationEpisode != NULL ) {
+			delete destinationEpisode;
+			destinationEpisode = NULL;
 		}
-		// BUG: with a destination left, unknown114 is forgotten here without having been freed.
-		unknown114 = NULL;
+		// BUG: with a destination left, destinationMission is forgotten here without having been freed.
+		destinationMission = NULL;
 		warpSequence = NULL;
 	}
 }
@@ -736,10 +744,10 @@ bool STWarpButton::Serialize( TGStream *stream ) {
 	if ( !STButton::Serialize( stream ) ) {
 		return false;
 	}
-	stream->WriteAllocatedString( unknown114 );
+	stream->WriteAllocatedString( destinationMission );
 	stream->WriteAllocatedString( location );
 	stream->WriteAllocatedString( destination );
-	stream->WriteAllocatedString( unknown118 );
+	stream->WriteAllocatedString( destinationEpisode );
 	stream->WriteAllocatedString( placementName );
 	stream->WriteBool( useLargeLoadingScreen );
 	stream->WriteID( destinationButtonID );
@@ -767,10 +775,10 @@ bool STWarpButton::UnSerialize( TGStream *stream ) {
 	if ( !STButton::UnSerialize( stream ) ) {
 		return false;
 	}
-	unknown114 = stream->ReadAllocatedString( -1 );
+	destinationMission = stream->ReadAllocatedString( -1 );
 	location = stream->ReadAllocatedString( -1 );
 	destination = stream->ReadAllocatedString( -1 );
-	unknown118 = stream->ReadAllocatedString( -1 );
+	destinationEpisode = stream->ReadAllocatedString( -1 );
 	placementName = stream->ReadAllocatedString( -1 );
 	useLargeLoadingScreen = stream->ReadBool();
 	destinationButtonID = stream->ReadID();

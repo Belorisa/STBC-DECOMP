@@ -216,7 +216,7 @@ A radar window of the given size; the scripts build the scope in it.
 // FUNCTION: STBC 0x00542310 ??0RadarDisplay@@QAE@MM@Z
 RadarDisplay::RadarDisplay( float width, float height ) : STStylizedWindow( "StylizedWindow", "Radar", NULL, 0.0f, 0.0f, NULL, false, 0.0f, 0.0f, &g_kInterfaceBorderColor ) {
 	Resize( width, height, false );
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	PyEmbed::CallFunction( "Tactical.Interface.RadarDisplay", "Create", NULL, NULL, "(O)", self );
 	Py_DECREF( self );
 }
@@ -250,7 +250,7 @@ Has the scripts redo the display's sizes.
 */
 // FUNCTION: STBC 0x00542520
 void RadarDisplay::ResizeUI( void ) {
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	PyEmbed::CallFunction( "Tactical.Interface.RadarDisplay", "ResizeUI", NULL, NULL, "(O)", self );
 	Py_DECREF( self );
 }
@@ -264,7 +264,7 @@ Has the scripts redo the display's layout.
 */
 // FUNCTION: STBC 0x00542560
 void RadarDisplay::RepositionUI( void ) {
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	PyEmbed::CallFunction( "Tactical.Interface.RadarDisplay", "RepositionUI", NULL, NULL, "(O)", self );
 	Py_DECREF( self );
 }
@@ -302,7 +302,7 @@ RadarDisplay::SetHighlighted
 */
 // FUNCTION: STBC 0x00542600
 void RadarDisplay::SetHighlighted( bool layout ) {
-	if ( !( flags & TGUIO_HIGHLIGHTED ) ) {
+	if ( !( GetFlags() & TGUIO_HIGHLIGHTED ) ) {
 		STStylizedWindow::SetHighlighted( layout );
 		SetColorBasedOnFlags();
 		g_kInterfaceModule.playClickSound = true;
@@ -316,7 +316,7 @@ RadarDisplay::SetNotHighlighted
 */
 // FUNCTION: STBC 0x00542630
 void RadarDisplay::SetNotHighlighted( bool layout ) {
-	if ( flags & TGUIO_HIGHLIGHTED ) {
+	if ( GetFlags() & TGUIO_HIGHLIGHTED ) {
 		STStylizedWindow::SetNotHighlighted( layout );
 		SetColorBasedOnFlags();
 	}

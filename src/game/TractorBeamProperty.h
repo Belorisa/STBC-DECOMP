@@ -61,6 +61,10 @@ public:
 	// Sets the forward and up axes; right is their cross product.
 	void			SetOrientation( const NiPoint3 &forward, const NiPoint3 &up );
 	void			SetOrientation( const TGPoint3 &forward, const TGPoint3 &up ) { SetOrientation( (NiPoint3)forward, (NiPoint3)up ); }
+	// Copies the forward and up axes out (invented: no SWIG name or out-of-line copy; the two-output
+	// GetOrientation of TractorBeamProjector 0x57EB60 and TGSound 0x70BE80 is the idiom). Copy's two axis
+	// copies are NiPoint3::operator= calls one inline level down in retail.
+	void			GetOrientation( NiPoint3 &forward, NiPoint3 &up ) { forward = orientationForward; up = orientationUp; }
 	void			SetArcWidthAngles( float min, float max ) { arcWidthAngleMin = min; arcWidthAngleMax = max; }
 	void			SetArcHeightAngles( float min, float max ) { arcHeightAngleMin = min; arcHeightAngleMax = max; }
 	void			GetArcWidthAngles( float *min, float *max ) { *min = arcWidthAngleMin; *max = arcWidthAngleMax; }

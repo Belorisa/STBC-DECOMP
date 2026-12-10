@@ -47,6 +47,11 @@ public:
 	virtual void	AttachChild( NiAVObject *child, bool firstAvail );
 
 	// Flickers the static's alpha while it is on, then updates the node.
+	// TODO identity: the name is unknown. WarpTrail adds a slot 44 of the
+	// same shape, but it is not one virtual of a common base: retail's NiNode
+	// (0x898F2C) and NiBillboardNode (0x88CD48) vtables, and those of eight
+	// other NiNode subclasses (TGAnimNode, LensFlareNode, PhaserGlow, ...),
+	// end at slot 43, so each class declares its own.
 	virtual void	VirtualSlot44( float time );
 
 	void			SetIsOn( bool on );
@@ -56,7 +61,9 @@ public:
 	void			SetStaticVariation( float low, float high );
 	void			SetOffTexture( char *name );
 	void			SetStaticTextureIconGroup( char *name );
-	void			Unknown676E50( void );
+	// The facing and world box of the screen's first triangle shape
+	// (AttachChild calls it; name invented).
+	void			MeasureScreen( void );
 	// Whether the screen is in the camera's view: its bound is not behind a culling plane (invented name).
 	bool			IsInView( CameraObjectClass *camera );
 	// The screen's rect in the view camera's port; false when it is wholly outside (invented name).
@@ -66,10 +73,10 @@ public:
 	// How far the screen's rect ran past the left, right, top and bottom
 	// edges of the view port, and the rect (invented name).
 	void			GetScreenRect( float &left, float &right, float &top, float &bottom, NiRect<float> &rect ) {
-						left = unknown11C[0];
-						right = unknown11C[1];
-						top = unknown11C[2];
-						bottom = unknown11C[3];
+						left = clipExtents[0];
+						right = clipExtents[1];
+						top = clipExtents[2];
+						bottom = clipExtents[3];
 						rect = port;
 					}
 	// The view port position of a world point, unclipped (invented name).
@@ -87,8 +94,8 @@ protected:
 	NiPoint3		screenHalfExtent;		// 0x110 half the box's size (invented name)
 	// How far the screen's rect ran past the left, right, top and bottom of
 	// the view [0-3], and its full width and height [4-5], in view port units
-	// (FindScreenPort).
-	float			unknown11C[6];			// 0x11C
+	// (FindScreenPort; name invented).
+	float			clipExtents[6];			// 0x11C
 	NiRect<float>	port;					// 0x134 the screen's rect in the view port, clipped to it; zero at first
 	bool			isOn;					// 0x144
 	bool			staticIsOn;				// 0x145

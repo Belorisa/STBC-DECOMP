@@ -15,14 +15,14 @@
 #include <iostream>
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x0072b1e0 _$E420
-// FUNCTION: STBC 0x0072b1f0 _$E417
-// FUNCTION: STBC 0x0072b200 _$E419
-// FUNCTION: STBC 0x0072b210 _$E418
-// FUNCTION: STBC 0x0072b220 _$E426
-// FUNCTION: STBC 0x0072b230 _$E423
-// FUNCTION: STBC 0x0072b240 _$E425
-// FUNCTION: STBC 0x0072b250 _$E424
+// FUNCTION: STBC 0x0072b1e0 _$E421
+// FUNCTION: STBC 0x0072b1f0 _$E418
+// FUNCTION: STBC 0x0072b200 _$E420
+// FUNCTION: STBC 0x0072b210 _$E419
+// FUNCTION: STBC 0x0072b220 _$E427
+// FUNCTION: STBC 0x0072b230 _$E424
+// FUNCTION: STBC 0x0072b240 _$E426
+// FUNCTION: STBC 0x0072b250 _$E425
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0072b260 _$E28
@@ -687,5 +687,5 @@ int TGIconGroup::GetNext( void ) {
 }
 
 // The standard library's locale facet id (<iostream>): a test-and-set initialiser and its exit-time destructor.
-// FUNCTION: STBC 0x0072d1c0 _$E436
-// FUNCTION: STBC 0x0072d1e0 _$E435
+// FUNCTION: STBC 0x0072d1c0 _$E437
+// FUNCTION: STBC 0x0072d1e0 _$E436

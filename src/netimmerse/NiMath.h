@@ -69,16 +69,15 @@ inline float NiAbs( float value ) {
 NiASin
 
 asin clamped to its domain: the ends answer plus or minus a half turn.
-Gamebryo 1.1.2's NiMath.inl text.
+Gamebryo 1.1.2's NiMath.inl text, the inner if and else unbraced as there.
 ================
 */
 inline float NiASin( float value ) {
 	if ( -1.0f < value ) {
-		if ( value < 1.0f ) {
+		if ( value < 1.0f )
 			return float( asin( value ) );
-		} else {
+		else
 			return NI_HALF_PI;
-		}
 	} else {
 		return -NI_HALF_PI;
 	}
@@ -89,23 +88,24 @@ inline float NiASin( float value ) {
 NiACos
 
 acos clamped to its domain: past the ends it answers zero or a half turn.
-Gamebryo 1.1.2's NiMath.inl text has an else on both tests; here the
-inner one only. The else is an inline-budget cost: with none,
-NiQuaternion::Squad (0x815E60) expands its outer Slerp's operator+ where
-retail calls it; with both, PlaceByDirectionMode::Update (0x427BD0) calls
-its eased movement's operator* where retail expands it.
+Gamebryo 1.1.2's NiMath.inl text literally: the inner if and else
+unbraced, the outer else braced. The shape is an inline-budget cost: with
+no else, NiQuaternion::Squad (0x815E60) expands its outer Slerp's
+operator+ where retail calls it; with both elses and the inner pair
+braced, PlaceByDirectionMode::Update (0x427BD0) calls its eased movement's
+operator* where retail expands it; the lineage's own braces keep both.
 ================
 */
 // FUNCTION: STBC 0x00428120 ?NiACos@@YAMM@Z @game/CameraMode
 inline float NiACos( float value ) {
 	if ( -1.0f < value ) {
-		if ( value < 1.0f ) {
+		if ( value < 1.0f )
 			return float( acos( value ) );
-		} else {
+		else
 			return 0.0f;
-		}
+	} else {
+		return NI_PI;
 	}
-	return NI_PI;
 }
 
 /*
@@ -248,12 +248,13 @@ inline int NiMax( int a, int b ) {
 /*
 ================
 NiIsPowerOf2
+
+Gamebryo 1.1.2's NiMath.inl text, the early return unbraced as there.
 ================
 */
 inline bool NiIsPowerOf2( unsigned int value ) {
-	if ( !value ) {
+	if ( !value )
 		return false;
-	}
 	return ( value & ( value - 1 ) ) == 0;
 }
 

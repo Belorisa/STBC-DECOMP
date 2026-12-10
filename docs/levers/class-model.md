@@ -9,8 +9,8 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
 
 - **A `new T[n]` tested for NULL (`p ? p : 0`, no constructor call left) means T or its element type has an empty
   inline constructor;** the same template over pointers has no test. NiTListBlock<RLEData> (0x458710, as DamageTool's
-  copy) needs `RLEData() {}`; Build's untested allocation of the same type is then raw bytes, else its vector
-  constructor site takes the inline share AllocNode needs (TGImageOverlay::Build *(open: registers)*).
+  copy) needs `RLEData() {}`; an untested allocation beside it is then not of that type: TGImageOverlay::Build's run array
+  is `new unsigned short[runCount * 3]`, with no vector constructor site to take the inline share AllocNode needs.
   *Evidence required:* the test in retail (or a sibling build) and its absence for another argument of the template.
 - **A COMDAT name has one address: a second annotated copy with the same bytes is another name** (an override with
   the base's body, a copy constructor next to `operator=`, another template argument). TGBufferedFileStream's
@@ -63,10 +63,13 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   `mov [esi+0xD8], al`) means the member is a `bool` (SetClass::GetDotProductToVector). Bit fields set through SetField
   take the field's width unshifted where direct reads use shifted masks: NiTimeController's out-of-line SetField
   copies; NiFogProperty's fog function, whose constructor sets the depth first (SetClass's copy).
-- **Aggregates.** A `mov word; mov byte` zero pair is a 3-byte memset of an array or struct member (TGInputManager's
-  mouse buttons); a count reloaded after an indexed store into a static array means the array and count are one
-  aggregate (TGGamepad's joystick list). A dword store of 0x01010101 into a bool array is `memset( &flags[8], true, 4
-  )`; separate stores stay four byte stores (TractorBeamProperty::CreateArcLines *(open)*). {asm: mov word; mov byte}
+- **Aggregates.** A `mov word; mov byte` zero pair off the base register is a 3-element constant loop the unroller
+  merges, `for ( button = 0; button < 3; button++ ) mouseButtonsDown[button] = false;`, not a memset, which goes
+  through a `lea`'d pointer (TGInputManager::Initialize's mouse buttons); a count reloaded after an indexed store into a static array means the array and count are one
+  aggregate (TGGamepad's joystick list). A dword store of 0x01010101 into a bool array at a folded address
+  (`mov dword ptr [edi + 8], 0x1010101`) is a constant loop, `for ( i = 8; i < 12; i++ ) flags[i] = true;`, which the
+  unroller merges into one store; an inline memset takes the address into a register first (`lea edx, [edi + 8]`)
+  and four statements stay four byte stores (the three weapon properties' CreateArcLines). {asm: mov word; mov byte}
 - **A vtable pointer followed by a double pads the first member to 8:** retail's members at 0x08 and 0x10 with nothing
   stored at 0x04 mean no member there (TimeSliceProcess's `double delay`).
 - **A key type's RegisterLoader filling table index 6** means the tables have 7 entries; check the table size before
@@ -102,6 +105,28 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
 - **One field read through a cached base and the others at `this+offset` is two field setters, not one struct
   setter:** TorpedoTube::Fire sets the torpedo's target with `SetTarget( target.targetID ); SetTargetOffset(
   target.offset );` (both in the SWIG wrappers), not a `SetTarget( const WeaponSystemTarget & )` overload.
+- **A NetImmerse function that reads members directly: look in the lineage `.inl` for an accessor first.**
+  NiAppWindow::CreateMainWindow closed when `GetWindowStyle()` and `GetWindowCaption()` (Gamebryo 1.1.2,
+  NiAppWindow.inl, with the lineage's const-ness) replaced the member reads at AdjustWindowRect and both
+  CreateWindowEx calls; the residue had read as schedule and registers.
+- **A copy constructor that copies byte flags all through `al`** copies them through the class's own setter and
+  getter pairs, `SetSFX( original->IsSFX() ); SetLooping( original->GetLooping() );`; the setters are also the inline
+  sites after the list insertion that keep a nested constructor out of line (TGSound::TGSound, both constructors).
+- **A parameter typed too loosely can hide an accessor at its callers:** GraphicsModeInfo::SetDevice only copies the
+  name, so it takes `const char *`; its callers can then pass `Ni3DDeviceDesc::GetName()` (the debug build's accessor)
+  instead of reading the member, and that accessor's inline site is the budget that leaves RemoveHead out of line as
+  retail has it (GraphicsMenu::DeviceChangeHandler).
+- **A constructor that copies two floats from a `const NiPoint2 &` as one block is one NiPoint2 member assigned
+  whole,** not two float members (TGMouseEvent's constructor, 0x5C9A00: `position = position_;`). The members' other
+  readers compile the same either way, so only the copy decides it.
+- **Stores into a member array that re-read the member and step a 2-byte index between fields** are stores into an
+  array of shorts, `runs[index++] = run.destStart;` three times, not a struct copy into an array of records: the
+  member is `unsigned short *` though the list it is filled from holds the record type (TGImageOverlay::Build; a
+  reader that advances one base by 6 compiles the same under both types and doesn't decide it).
+- **A C++ class named Optimized* may be a port of a shipped script:** OptimizedAvoidObstacles follows the SDK's
+  `AI/Preprocessors.py` (`docs/evidence.md`), with the script's locals, its quadratic and its root choice
+  (OptimizedAvoidObstacles::WillCollide; OptimizedAvoidObstacles::CalculateDirectionAppeal *(open)*: an `appeal` local per term added to the rating in
+  each branch, as the script, keeps the arms' `* weight` tails apart).
 
 ### The class model: vtables and slots
 
@@ -142,6 +167,11 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
 
 ### The class model: constructors and destructors
 
+- **A parameter retail loads into a second register ahead of the body's stores is a member in the initialiser
+  list:** `: parentWindow( parentWindow_ ), instance( instance_ )` schedules those stores apart from the body's
+  assignments (UITreeDialog::UITreeDialog). Put only the members retail loads early in the list: every member there
+  scored lower.
+
 - **Init list or body: the vptr store tells.** Members set in the mem-initialiser list are stored before the vptr,
   body assignments after it (EffectController, EffectAction, BridgeEffectAction, KeyArray; NiPoint2 members in the
   Editor constructor; `OBBNode() : left( NULL ), right( NULL )`; Backdrop's `modelName( NULL )`; a derived member's
@@ -168,7 +198,7 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   called from `??_G` (EffectControllerData); a destructor of only `mov [ecx], vtbl; ret` that unwinding calls is a
   derived class's implicit destructor storing the base vtable (CollisionTest 0x893F10, DamageCollisionTest 0x594530).
   EH states in a destructor count the members that have destructors (TorpedoTubeProperty's two TGPoint3), though VC6
-  elides the stores between reverse-order member frees (VisibleDamagePiece's six bit arrays). A `delete` with no NULL
+  elides the stores between reverse-order member frees (TriShapeInfo's six bit arrays). A `delete` with no NULL
   test means the class declares no destructor; one with a user-declared empty destructor gets the test (NiPosKey,
   NiFloatKey in TGAnimTrack's destructor).
 - **`delete` on an incomplete type** emits `operator delete` instead of the virtual deleting destructor
@@ -304,3 +334,19 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
 - **Under `/Od`, `*( p + 1 )` and `p[1]` are different code**: in a product `m[1] * *( p + 1 )` the dereference
   form loads `p` and pushes the coordinate before loading `m`, the subscript loads both pointers first
   (NiProcessorSpecificCode's TransformPointsBasic and TransformVectorsBasic, Gamebryo 1.1.2's text).
+- **An EH state stored on the other side of a call is a temporary made in another place.** Retail storing state 0
+  for a TGPoint3 temporary BEFORE the GetWorldLocation call, where ours stored it after, was the conversion written
+  explicitly: `ship->GetWorldRotation() * GetDamagePoint()` (the implicit conversion through
+  `TGMatrix3::operator*( const TGPoint3 & )`) places it as retail does, where `TGPoint3( GetDamagePoint() )` does
+  not (TorpedoTube::CreateTorpedo, CreateNetTorpedo, PulseWeapon::CreatePulse, CreateNetPulse *(open)*). The state
+  numbers and their stores record which destructible objects exist, in what order and scope: compare them
+  (`tools/ehcompare.py --addr`, `behave.py`'s per-call EH states) before reading such a function as a register wall.
+- **A difference in the NUMBER of unwind states is usually an inline boundary, not a source object.** The nine
+  open functions whose state count differs from retail's (`tools/ehcompare.py`) each traced to a constructor or
+  helper one side expands and the other calls (NiProperty's base states, NiZBufferProperty's constructor, an
+  AddPoint's `new`), or to the unit's build mode (the AtmosphereShockWave, AtmosphereStreaks and MotionBlurPass
+  constructors *(open)*). What does show a source object is the state TREE: a state stored as a dword with parent
+  -1 between two calls that each take `&TGPoint3` means two temporaries, each of its own call
+  (`tube->SetDirection( &TGPoint3( direction ) )`), where two named locals in one scope nest the second state
+  under the first (ShipClass::SetupProperty *(open)*). `ehcompare --addr` misreads retail's funclet targets once the
+  funclets shift: read the ordered calls and state stores from `decomp.py diff` instead.

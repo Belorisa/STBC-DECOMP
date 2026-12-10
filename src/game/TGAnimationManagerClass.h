@@ -44,8 +44,8 @@ public:
 	int	LoadAnimation( char *, char * );
 	int	MapDefaultAnimation( NiNode *, char * );
 	void	FreeAnimation( char * );
-	int	UseAnimation( TGAnimBlender *blender, char *name, bool unknown, float start, float end );
-	int	BlendAnimation( TGAnimBlender *blender, float unknown, float unknown2, bool flag, bool flag2, bool flag3, char *name );
+	int	UseAnimation( TGAnimBlender *blender, char *name, bool exclusive, float start, float end );
+	int	BlendAnimation( TGAnimBlender *blender, float start, float duration, bool looping, bool exclusive, bool useDefault, char *name );
 	int	UseDefault( TGAnimBlender *blender, char *name );
 	float	GetAnimationLength( char *name );
 	bool	IsLoaded( char *name );

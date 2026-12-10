@@ -158,7 +158,7 @@ arguments; retail's takes the planes as a seventh (ret 0x1C).
 ================
 */
 // FUNCTION: STBC 0x004ac920
-// PARKED: control flow: the call set is retail's (the single-statement bodies unbraced: own cost -12 leaves the first crossing's NiPoint3 constructor out of line); the corner in front is tested first as retail's branch sense shows (jne on distance < 0); left the crossing's x87 product order and which single copies join the shared tail
+// PARKED: x87 operand order: the crossings' dot products sum their terms z, y, x where retail sums y, x and z (keeping z's copy on the FPU), and the both-back and crossing back copies are inline here where retail calls NiPoint3::operator=; the quotient is the two statements of NiBinaryVoxelData::VoxelPackedBsp::ClipNeg (retail's fchs before fdivp)
 void BinaryVoxelizer::VoxelBspNode::Clip( NiPoint3 *corners, unsigned short count, NiPoint3 *front, unsigned short &frontCount,
 							  NiPoint3 *back, unsigned short &backCount, NiPlane *planes ) {
 	frontCount = 0;
@@ -170,15 +170,17 @@ void BinaryVoxelizer::VoxelBspNode::Clip( NiPoint3 *corners, unsigned short coun
 	for ( unsigned short i = 0; i < count; i++ ) {
 		float distance = splitter.Distance( corners[i] );
 		float previousDistance = splitter.Distance( corners[previous] );
+		NiPoint3 &last = corners[previous];
 		bool on = (float)fabs( distance ) < SPLIT_EPSILON;
 		bool previousOn = (float)fabs( previousDistance ) < SPLIT_EPSILON;
 		if ( !on && !previousOn ) {
 			if ( distance >= 0.0f ) {
 				if ( previousDistance < 0.0f ) {
 					// the edge crosses from the back to the front
-					NiPoint3 direction = corners[i] - corners[previous];
-					float t = splitter.GetNormal().Dot( corners[previous] - origin ) / -splitter.GetNormal().Dot( direction );
-					NiPoint3 crossing = direction * t + corners[previous];
+					NiPoint3 direction = corners[i] - last;
+					float t = splitter.GetNormal().Dot( last - origin );
+					t = t / ( 0.0f - splitter.GetNormal().Dot( direction ) );
+					NiPoint3 crossing = direction * t + last;
 					front[frontCount++] = crossing;
 					front[frontCount++] = corners[i];
 					back[backCount++] = crossing;
@@ -188,9 +190,10 @@ void BinaryVoxelizer::VoxelBspNode::Clip( NiPoint3 *corners, unsigned short coun
 				back[backCount++] = corners[i];
 			else {
 				// the edge crosses from the front to the back
-				NiPoint3 direction = corners[i] - corners[previous];
-				float t = splitter.GetNormal().Dot( corners[previous] - origin ) / -splitter.GetNormal().Dot( direction );
-				NiPoint3 crossing = direction * t + corners[previous];
+				NiPoint3 direction = corners[i] - last;
+				float t = splitter.GetNormal().Dot( last - origin );
+				t = t / ( 0.0f - splitter.GetNormal().Dot( direction ) );
+				NiPoint3 crossing = direction * t + last;
 				front[frontCount++] = crossing;
 				back[backCount++] = crossing;
 				back[backCount++] = corners[i];
@@ -229,7 +232,7 @@ BinaryVoxelizer::VoxelBspNode::PackNodes
 ================
 */
 // FUNCTION: STBC 0x004acd70
-void BinaryVoxelizer::VoxelBspNode::PackNodes( NiBinaryVoxelData::VoxelPackedBsp *nodes, int &next, NiPlane *planes_ ) {
+void BinaryVoxelizer::VoxelBspNode::PackNodes( NiBinaryVoxelData::VoxelPackedBsp *nodes, unsigned int &next, NiPlane *planes_ ) {
 	if ( front != NULL ) {
 		front->PackNodes( nodes, next, planes_ );
 		front->PackSelf( &nodes[next], planes_ );
@@ -309,12 +312,12 @@ both sides is split where it crosses, and each half is tried on its side.
 ================
 */
 // FUNCTION: STBC 0x004acf00
-// DRAFT: control flow and calls from the asm; retail keeps 10 recursive calls (ours merges two pairs of tail calls), reuses the start and end argument slots for the distances, and builds the second crossing through NiPoint3's out-of-line constructor (0x414540)
+// PARKED: inline: the one-child crossing's three NiPoint3 constructors (end - start, start - origin, + start) are out of line in retail and inline here (their shares 66 to 135 against the 47 they need); with them inline the crossing's two calls share one call site, where retail reloads back and planes in each arm
 bool BinaryVoxelizer::VoxelBspNode::IsSegmentInside( const NiPoint3 &start, const NiPoint3 &end, NiPlane *planes ) {
 	bool inside = false;
 	NiPlane &splitter = planes[plane];
-	float startDistance = splitter.GetNormal().Dot( start ) - splitter.GetConstant();
-	float endDistance = splitter.GetNormal().Dot( end ) - splitter.GetConstant();
+	float startDistance = splitter.Distance( start );
+	float endDistance = splitter.Distance( end );
 	if ( back != NULL && front != NULL ) {
 		if ( startDistance >= 0.0f && endDistance >= 0.0f ) {
 			inside = front->IsSegmentInside( start, end, planes );
@@ -326,17 +329,18 @@ bool BinaryVoxelizer::VoxelBspNode::IsSegmentInside( const NiPoint3 &start, cons
 			if ( !inside && ( startDistance <= 0.0f ) != ( endDistance <= 0.0f ) ) {
 				NiPoint3 origin = splitter.GetConstant() * splitter.GetNormal();
 				NiPoint3 direction = end - start;
-				float t = splitter.GetNormal().Dot( start - origin ) / -splitter.GetNormal().Dot( direction );
+				float t = splitter.GetNormal().Dot( start - origin );
+				t = t / ( 0.0f - splitter.GetNormal().Dot( direction ) );
 				NiPoint3 crossing = direction * t + start;
-				if ( startDistance < 0.0f ) {
-					inside = front->IsSegmentInside( end, crossing, planes );
-					if ( !inside ) {
-						inside = back->IsSegmentInside( crossing, start, planes );
-					}
-				} else {
+				if ( startDistance >= 0.0f ) {
 					inside = front->IsSegmentInside( start, crossing, planes );
 					if ( !inside ) {
 						inside = back->IsSegmentInside( crossing, end, planes );
+					}
+				} else {
+					inside = front->IsSegmentInside( end, crossing, planes );
+					if ( !inside ) {
+						inside = back->IsSegmentInside( crossing, start, planes );
 					}
 				}
 			}
@@ -355,7 +359,8 @@ bool BinaryVoxelizer::VoxelBspNode::IsSegmentInside( const NiPoint3 &start, cons
 		} else {
 			NiPoint3 origin = splitter.GetConstant() * splitter.GetNormal();
 			NiPoint3 direction = end - start;
-			float t = splitter.GetNormal().Dot( start - origin ) / -splitter.GetNormal().Dot( direction );
+			float t = splitter.GetNormal().Dot( start - origin );
+			t = t / ( 0.0f - splitter.GetNormal().Dot( direction ) );
 			NiPoint3 crossing = direction * t + start;
 			if ( startDistance <= 0.0f ) {
 				inside = back->IsSegmentInside( start, crossing, planes );
@@ -491,8 +496,8 @@ BinaryVoxelizer::InsideData::Collect
 */
 // FUNCTION: STBC 0x004ad550
 // DamageTool.exe 0x406ED0 (InsideData::Collect)
-void BinaryVoxelizer::InsideData::Collect( char *block, int &offset_ ) {
-	NiBinaryVoxelData::Inside *row = (NiBinaryVoxelData::Inside *)( block + offset_ );
+void BinaryVoxelizer::InsideData::Collect( void *block, unsigned int &offset_ ) {
+	NiBinaryVoxelData::Inside *row = (NiBinaryVoxelData::Inside *)( (char *)block + offset_ );
 	InsideData::InsideChunk *chunk = head;
 	int n = 0;
 	int i;
@@ -524,7 +529,7 @@ BinaryVoxelizer::BoundaryData::GetBspSize
 ================
 */
 // FUNCTION: STBC 0x004ad630
-int BinaryVoxelizer::BoundaryData::GetBspSize() {
+unsigned int BinaryVoxelizer::BoundaryData::GetBspSize() const {
 	VoxelizerCellBlock *block = cellHead;
 	int size = 0;
 	int blocks = count / 8;
@@ -565,15 +570,15 @@ BinaryVoxelizer::BoundaryData::CollectBsps
 ================
 */
 // FUNCTION: STBC 0x004ad760
-void BinaryVoxelizer::BoundaryData::CollectBsps( NiBinaryVoxelData::VoxelPackedBsp *nodes, int &next, NiPlane *planes_ ) {
+void BinaryVoxelizer::BoundaryData::CollectBsps( NiBinaryVoxelData::VoxelPackedBsp *nodes, unsigned int &next, NiPlane *planes_ ) {
 	VoxelizerCellBlock *block = cellHead;
 	int blocks = count / 8;
 	int i;
 	int j;
 	for ( i = 0; i < blocks; i++ ) {
 		for ( j = 0; j < 8; j++ ) {
-			int first = next;
-			int nextChild = next + block->lists[j]->count;
+			unsigned int first = next;
+			unsigned int nextChild = next + block->lists[j]->count;
 			// the count is not used
 			block->lists[j]->CountNodes();
 			block->lists[j]->Collect( nodes, first, nextChild, planes_ );
@@ -583,8 +588,8 @@ void BinaryVoxelizer::BoundaryData::CollectBsps( NiBinaryVoxelData::VoxelPackedB
 	}
 	int rest = count % 8;
 	for ( j = 0; j < rest; j++ ) {
-		int first = next;
-		int nextChild = next + block->lists[j]->count;
+		unsigned int first = next;
+		unsigned int nextChild = next + block->lists[j]->count;
 		block->lists[j]->CountNodes();
 		block->lists[j]->Collect( nodes, first, nextChild, planes_ );
 		next = nextChild;
@@ -598,9 +603,9 @@ BinaryVoxelizer::BoundaryData::Collect
 */
 // FUNCTION: STBC 0x004ad850
 // DamageTool.exe 0x4075F0 (BoundaryData::Collect)
-void BinaryVoxelizer::BoundaryData::Collect( char *block, int &offset_ ) {
+void BinaryVoxelizer::BoundaryData::Collect( void *block, unsigned int &offset_ ) {
 	VoxelizerCellBlock *cellBlock = cellHead;
-	NiBinaryVoxelData::Boundary *row = (NiBinaryVoxelData::Boundary *)( block + offset_ );
+	NiBinaryVoxelData::Boundary *row = (NiBinaryVoxelData::Boundary *)( (char *)block + offset_ );
 	InsideData::InsideChunk *chunk = head;
 	int n = 0;
 	int i;
@@ -610,7 +615,7 @@ void BinaryVoxelizer::BoundaryData::Collect( char *block, int &offset_ ) {
 		for ( j = 0; j < 8; j++ ) {
 			row->spans[n].start = chunk->values[j * 2];
 			row->spans[n].end = chunk->values[j * 2 + 1];
-			row->spans[n].cells = (NiBinaryVoxelData::VoxelPackedBsp *)cellBlock->lists[j]->offset;
+			row->spans[n].cells = (const NiBinaryVoxelData::VoxelPackedBsp *)cellBlock->lists[j]->offset;
 			n++;
 		}
 		cellBlock = cellBlock->next;
@@ -620,7 +625,7 @@ void BinaryVoxelizer::BoundaryData::Collect( char *block, int &offset_ ) {
 	for ( j = 0; j < rest; j++ ) {
 		row->spans[n].start = chunk->values[j * 2];
 		row->spans[n].end = chunk->values[j * 2 + 1];
-		row->spans[n].cells = (NiBinaryVoxelData::VoxelPackedBsp *)cellBlock->lists[j]->offset;
+		row->spans[n].cells = (const NiBinaryVoxelData::VoxelPackedBsp *)cellBlock->lists[j]->offset;
 		n++;
 	}
 	row->count = count;
@@ -687,7 +692,7 @@ BinaryVoxelizer::BoundaryBspsData::CountNodes
 ================
 */
 // FUNCTION: STBC 0x004adac0
-int BinaryVoxelizer::BoundaryBspsData::CountNodes() {
+int BinaryVoxelizer::BoundaryBspsData::CountNodes() const {
 	BoundaryBspsData::BspChunk *block = head;
 	int nodes = 0;
 	int blocks = count / 8;
@@ -712,7 +717,7 @@ BinaryVoxelizer::BoundaryBspsData::Collect
 ================
 */
 // FUNCTION: STBC 0x004adb40
-void BinaryVoxelizer::BoundaryBspsData::Collect( NiBinaryVoxelData::VoxelPackedBsp *nodes, int &next, int &nextChild, NiPlane *planes_ ) {
+void BinaryVoxelizer::BoundaryBspsData::Collect( NiBinaryVoxelData::VoxelPackedBsp *nodes, unsigned int &next, unsigned int &nextChild, NiPlane *planes_ ) {
 	offset = next;
 	BoundaryBspsData::BspChunk *block = head;
 	int blocks = count / 8;
@@ -868,7 +873,7 @@ BinaryVoxelizer::SliceData::CollectInsideEntries
 ================
 */
 // FUNCTION: STBC 0x004adec0
-int BinaryVoxelizer::SliceData::CollectInsideEntries( int *offsets ) const {
+int BinaryVoxelizer::SliceData::CollectInsideEntries( NiBinaryVoxelData::Slice::InsideEntry *entries ) const {
 	const SliceData::SliceChunk *block = solidHead;
 	int count = 0;
 	int blocks = solidCount / 32;
@@ -876,13 +881,13 @@ int BinaryVoxelizer::SliceData::CollectInsideEntries( int *offsets ) const {
 	int j;
 	for ( i = 0; i < blocks; i++ ) {
 		for ( j = 0; j < 32; j++ ) {
-			offsets[count++] = block->rows[j]->offset;
+			entries[count++].offset = block->rows[j]->offset;
 		}
 		block = block->next;
 	}
 	int remaining = solidCount % 32;
 	for ( j = 0; j < remaining; j++ ) {
-		offsets[count++] = block->rows[j]->offset;
+		entries[count++].offset = block->rows[j]->offset;
 	}
 	return count;
 }
@@ -893,7 +898,7 @@ BinaryVoxelizer::SliceData::CollectBoundaryEntries
 ================
 */
 // FUNCTION: STBC 0x004adf60
-int BinaryVoxelizer::SliceData::CollectBoundaryEntries( int *offsets ) const {
+int BinaryVoxelizer::SliceData::CollectBoundaryEntries( NiBinaryVoxelData::Slice::BoundaryEntry *entries ) const {
 	const SliceData::SliceChunk *block = surfaceHead;
 	int count = 0;
 	int blocks = surfaceCount / 32;
@@ -901,13 +906,13 @@ int BinaryVoxelizer::SliceData::CollectBoundaryEntries( int *offsets ) const {
 	int j;
 	for ( i = 0; i < blocks; i++ ) {
 		for ( j = 0; j < 32; j++ ) {
-			offsets[count++] = block->rows[j]->offset;
+			entries[count++].offset = block->rows[j]->offset;
 		}
 		block = block->next;
 	}
 	int remaining = surfaceCount % 32;
 	for ( j = 0; j < remaining; j++ ) {
-		offsets[count++] = block->rows[j]->offset;
+		entries[count++].offset = block->rows[j]->offset;
 	}
 	return count;
 }
@@ -967,17 +972,16 @@ BinaryVoxelizer::SliceData::CollectInsideSliceRanges
 ================
 */
 // FUNCTION: STBC 0x004ae0c0
-// PARKED: register allocation: retail keeps the row count in a frame slot and the ys cursor in ebp; c2trace --regs: row (prio 185) and run (182) outrank the cursor (156), retail needs the cursor above row
 int BinaryVoxelizer::SliceData::CollectInsideSliceRanges( NiBinaryVoxelData::Slice::Range *runs ) const {
 	if ( solidCount < 1 ) {
 		return 0;
 	}
 
 	const SliceData::SliceChunk *block = solidHead;
-	int start = block->ys[0];
-	int row = 0;
 	int run = 0;
-	int last = start - 1;
+	int row = 0;
+	int last = block->ys[0] - 1;
+	int start = block->ys[0];
 	int blocks = solidCount / 32;
 	int i;
 	int j;
@@ -1022,17 +1026,16 @@ BinaryVoxelizer::SliceData::CollectBoundarySliceRanges
 ================
 */
 // FUNCTION: STBC 0x004ae220
-// PARKED: register allocation: retail keeps the row count in a frame slot and the ys cursor in ebp; c2trace --regs: row (prio 185) and run (182) outrank the cursor (156), retail needs the cursor above row
 int BinaryVoxelizer::SliceData::CollectBoundarySliceRanges( NiBinaryVoxelData::Slice::Range *runs ) const {
 	if ( surfaceCount < 1 ) {
 		return 0;
 	}
 
 	const SliceData::SliceChunk *block = surfaceHead;
-	int start = block->ys[0];
-	int row = 0;
 	int run = 0;
-	int last = start - 1;
+	int row = 0;
+	int last = block->ys[0] - 1;
+	int start = block->ys[0];
 	int blocks = surfaceCount / 32;
 	int i;
 	int j;
@@ -1077,20 +1080,20 @@ BinaryVoxelizer::SliceData::CollectBsps
 ================
 */
 // FUNCTION: STBC 0x004ae380
-void BinaryVoxelizer::SliceData::CollectBsps( NiBinaryVoxelData::VoxelPackedBsp *nodes, int &next, NiPlane *planes_ ) {
+void BinaryVoxelizer::SliceData::CollectBsps( void *nodes, unsigned int &next, NiPlane *planes_ ) const {
 	SliceData::SliceChunk *block = surfaceHead;
 	int blocks = surfaceCount / 32;
 	int i;
 	int j;
 	for ( i = 0; i < blocks; i++ ) {
 		for ( j = 0; j < 32; j++ ) {
-			static_cast<BoundaryData *>( block->rows[j] )->CollectBsps( nodes, next, planes_ );
+			static_cast<BoundaryData *>( block->rows[j] )->CollectBsps( (NiBinaryVoxelData::VoxelPackedBsp *)nodes, next, planes_ );
 		}
 		block = block->next;
 	}
 	int rest = surfaceCount % 32;
 	for ( j = 0; j < rest; j++ ) {
-		static_cast<BoundaryData *>( block->rows[j] )->CollectBsps( nodes, next, planes_ );
+		static_cast<BoundaryData *>( block->rows[j] )->CollectBsps( (NiBinaryVoxelData::VoxelPackedBsp *)nodes, next, planes_ );
 	}
 }
 
@@ -1198,11 +1201,12 @@ Two counts, the runs, then a row pointer per row.
 ================
 */
 // FUNCTION: STBC 0x004ae660
-// PARKED: register allocation: which register holds the run sum (operand orders and run locals tried)
 unsigned int BinaryVoxelizer::SliceData::GetSize() const {
-	int solidRuns = CountInsideSliceRanges();
-	int surfaceRuns = CountBoundarySliceRanges();
-	return ( surfaceRuns + solidRuns ) * sizeof( NiBinaryVoxelData::Slice::Range ) + ( surfaceCount + solidCount ) * sizeof( NiBinaryVoxelData::Inside * ) + sizeof( int );
+	// MATCH-PENDING: R17, exact only with CountBoundarySliceRanges declared before CountInsideSliceRanges in Voxelizer.h:
+	// the two same-shaped calls are ordered by their symbol numbers, so retail (inside count called first) had them in
+	// that order; only this function shows it, and retail defines the two the other way round (0x4AE0A0 inside,
+	// 0x4AE0B0 boundary), so the header order is open (user's ruling, 2026-12-07)
+	return ( CountInsideSliceRanges() + CountBoundarySliceRanges() ) * sizeof( NiBinaryVoxelData::Slice::Range ) + ( surfaceCount + solidCount ) * sizeof( NiBinaryVoxelData::Inside * ) + sizeof( int );
 }
 
 /*
@@ -1211,7 +1215,7 @@ BinaryVoxelizer::SliceData::CollectInsides
 ================
 */
 // FUNCTION: STBC 0x004ae690
-void BinaryVoxelizer::SliceData::CollectInsides( char *block, int &offset_ ) {
+void BinaryVoxelizer::SliceData::CollectInsides( void *block, unsigned int &offset_ ) const {
 	SliceData::SliceChunk *rowBlock = solidHead;
 	int blocks = solidCount / 32;
 	int i;
@@ -1238,7 +1242,7 @@ BinaryVoxelizer::SliceData::CollectBoundaries
 ================
 */
 // FUNCTION: STBC 0x004ae730
-void BinaryVoxelizer::SliceData::CollectBoundaries( char *block, int &offset_ ) {
+void BinaryVoxelizer::SliceData::CollectBoundaries( void *block, unsigned int &offset_ ) const {
 	SliceData::SliceChunk *rowBlock = surfaceHead;
 	int blocks = surfaceCount / 32;
 	int i;
@@ -1267,13 +1271,13 @@ The runs are written over the slice's spans.
 ================
 */
 // FUNCTION: STBC 0x004ae7d0
-// PARKED: retail keeps &slice->spans in ebx across the calls and reads GetRowCount's run through it ([ebx + i*12 + 8]); this build folds the base into slice + 4 (a spans local tried); body complete
+// PARKED: register allocation: &slice->spans is kept across the calls as retail, but in ebp (retail ebx, with ebp pushed only around the first GetRowCount's run); the surface count di in retail, bx here, and the return's count sum lands in the surface count's register in retail
 unsigned int BinaryVoxelizer::SliceData::Convert( NiBinaryVoxelData::Slice *slice ) const {
 	slice->solidCount = CollectInsideSliceRanges( slice->spans );
 	slice->surfaceCount = CollectBoundarySliceRanges( slice->GetSurfaceSpans() );
-	CollectInsideEntries( reinterpret_cast<int *>( slice->GetRows() ) );
-	CollectBoundaryEntries( reinterpret_cast<int *>( slice->GetSurfaceRows() ) );
-	return (char *)( slice->GetSurfaceRows() + slice->GetNumBoundaryEntries() ) - (char *)slice;
+	CollectInsideEntries( slice->GetRows() );
+	CollectBoundaryEntries( slice->GetSurfaceRows() );
+	return (char *)( slice->GetRows() + slice->GetRowCount() + slice->GetNumBoundaryEntries() ) - (char *)slice;
 }
 
 /*
@@ -1609,7 +1613,7 @@ bool BinaryVoxelizer::Build( float &progress ) {
 	box.extent[2] = half;
 
 	NiTArray<TriCollection *> lists;
-	if ( obbModel->FindBoxIntersections( box, &lists, 64000 ) ) {
+	if ( obbModel->FindBoxIntersections( box, lists, 64000 ) ) {
 		int listCount = lists.GetSize();
 		int triangleCount = 0;
 		int l;
@@ -1679,12 +1683,12 @@ bool BinaryVoxelizer::Build( float &progress ) {
 							if ( corners[prev].y >= low ) {
 								clipped[clippedCount++] = corners[i];
 							} else {
-								t = -( corners[prev].y - low ) / ( corners[i].y - corners[prev].y );
+								t = ( 0.0f - ( corners[prev].y - low ) ) / ( corners[i].y - corners[prev].y );
 								clipped[clippedCount++] = ( corners[i] - corners[prev] ) * t + corners[prev];
 								clipped[clippedCount++] = corners[i];
 							}
 						} else if ( corners[prev].y >= low ) {
-							t = -( corners[prev].y - low ) / ( corners[i].y - corners[prev].y );
+							t = ( 0.0f - ( corners[prev].y - low ) ) / ( corners[i].y - corners[prev].y );
 							clipped[clippedCount++] = ( corners[i] - corners[prev] ) * t + corners[prev];
 						}
 					}
@@ -1694,12 +1698,12 @@ bool BinaryVoxelizer::Build( float &progress ) {
 							if ( clipped[prev].y <= half ) {
 								corners[cornerCount++] = clipped[i];
 							} else {
-								t = ( clipped[prev].y - half ) / -( clipped[i].y - clipped[prev].y );
+								t = ( clipped[prev].y - half ) / ( 0.0f - ( clipped[i].y - clipped[prev].y ) );
 								corners[cornerCount++] = ( clipped[i] - clipped[prev] ) * t + clipped[prev];
 								corners[cornerCount++] = clipped[i];
 							}
 						} else if ( clipped[prev].y <= half ) {
-							t = ( clipped[prev].y - half ) / -( clipped[i].y - clipped[prev].y );
+							t = ( clipped[prev].y - half ) / ( 0.0f - ( clipped[i].y - clipped[prev].y ) );
 							corners[cornerCount++] = ( clipped[i] - clipped[prev] ) * t + clipped[prev];
 						}
 					}
@@ -1709,12 +1713,12 @@ bool BinaryVoxelizer::Build( float &progress ) {
 							if ( corners[prev].z >= low ) {
 								clipped[clippedCount++] = corners[i];
 							} else {
-								t = -( corners[prev].z - low ) / ( corners[i].z - corners[prev].z );
+								t = ( 0.0f - ( corners[prev].z - low ) ) / ( corners[i].z - corners[prev].z );
 								clipped[clippedCount++] = ( corners[i] - corners[prev] ) * t + corners[prev];
 								clipped[clippedCount++] = corners[i];
 							}
 						} else if ( corners[prev].z >= low ) {
-							t = -( corners[prev].z - low ) / ( corners[i].z - corners[prev].z );
+							t = ( 0.0f - ( corners[prev].z - low ) ) / ( corners[i].z - corners[prev].z );
 							clipped[clippedCount++] = ( corners[i] - corners[prev] ) * t + corners[prev];
 						}
 					}
@@ -1724,12 +1728,12 @@ bool BinaryVoxelizer::Build( float &progress ) {
 							if ( clipped[prev].z <= half ) {
 								corners[cornerCount++] = clipped[i];
 							} else {
-								t = ( clipped[prev].z - half ) / -( clipped[i].z - clipped[prev].z );
+								t = ( clipped[prev].z - half ) / ( 0.0f - ( clipped[i].z - clipped[prev].z ) );
 								corners[cornerCount++] = ( clipped[i] - clipped[prev] ) * t + clipped[prev];
 								corners[cornerCount++] = clipped[i];
 							}
 						} else if ( clipped[prev].z <= half ) {
-							t = ( clipped[prev].z - half ) / -( clipped[i].z - clipped[prev].z );
+							t = ( clipped[prev].z - half ) / ( 0.0f - ( clipped[i].z - clipped[prev].z ) );
 							corners[cornerCount++] = ( clipped[i] - clipped[prev] ) * t + clipped[prev];
 						}
 					}
@@ -1802,12 +1806,12 @@ bool BinaryVoxelizer::Build( float &progress ) {
 								if ( polygons[k].corners[prev].x >= cellMin ) {
 									clipped[clippedCount++] = polygons[k].corners[i];
 								} else {
-									t = -( polygons[k].corners[prev].x - cellMin ) / ( polygons[k].corners[i].x - polygons[k].corners[prev].x );
+									t = ( 0.0f - ( polygons[k].corners[prev].x - cellMin ) ) / ( polygons[k].corners[i].x - polygons[k].corners[prev].x );
 									clipped[clippedCount++] = ( polygons[k].corners[i] - polygons[k].corners[prev] ) * t + polygons[k].corners[prev];
 									clipped[clippedCount++] = polygons[k].corners[i];
 								}
 							} else if ( polygons[k].corners[prev].x >= cellMin ) {
-								t = -( polygons[k].corners[prev].x - cellMin ) / ( polygons[k].corners[i].x - polygons[k].corners[prev].x );
+								t = ( 0.0f - ( polygons[k].corners[prev].x - cellMin ) ) / ( polygons[k].corners[i].x - polygons[k].corners[prev].x );
 								clipped[clippedCount++] = ( polygons[k].corners[i] - polygons[k].corners[prev] ) * t + polygons[k].corners[prev];
 							}
 						}
@@ -1817,12 +1821,12 @@ bool BinaryVoxelizer::Build( float &progress ) {
 								if ( clipped[prev].x <= cellMax ) {
 									corners[cornerCount++] = clipped[i];
 								} else {
-									t = ( clipped[prev].x - cellMax ) / -( clipped[i].x - clipped[prev].x );
+									t = ( clipped[prev].x - cellMax ) / ( 0.0f - ( clipped[i].x - clipped[prev].x ) );
 									corners[cornerCount++] = ( clipped[i] - clipped[prev] ) * t + clipped[prev];
 									corners[cornerCount++] = clipped[i];
 								}
 							} else if ( clipped[prev].x <= cellMax ) {
-								t = ( clipped[prev].x - cellMax ) / -( clipped[i].x - clipped[prev].x );
+								t = ( clipped[prev].x - cellMax ) / ( 0.0f - ( clipped[i].x - clipped[prev].x ) );
 								corners[cornerCount++] = ( clipped[i] - clipped[prev] ) * t + clipped[prev];
 							}
 						}
@@ -1897,7 +1901,7 @@ written once.
 ================
 */
 // FUNCTION: STBC 0x004b0940
-// DRAFT: retail keeps the counter in EBX and spills the reference pointer (ours: the counter stays in memory, spill cost 0 in c2trace --regs); the slice block's start is shl/add, not lea
+// PARKED: register: retail keeps the counter in EBX and spills the reference pointer (c2trace --regs: refs#1 45 takes EBX, i#4 40 stays in memory); the slice block's start is shl/add, not lea, from the same choice
 void BinaryVoxelizer::Finalize() {
 	voxelData = new NiBinaryVoxelData;
 	voxelData->boundMin = boundMin;
@@ -1927,9 +1931,9 @@ void BinaryVoxelizer::Finalize() {
 	voxelData->nodes = (NiBinaryVoxelData::VoxelPackedBsp *)( block + sliceSize + solidRowSize + surfaceRowSize );
 
 	int offset = 0;
-	int solidOffset = 0;
-	int surfaceOffset = 0;
-	int nextNode = 0;
+	unsigned int solidOffset = 0;
+	unsigned int surfaceOffset = 0;
+	unsigned int nextNode = 0;
 	NiBinaryVoxelData::Dim3 *refs = voxelData->sliceRefs;
 	char *sliceBlock = (char *)voxelData->slices;
 	char *rows = voxelData->rows;

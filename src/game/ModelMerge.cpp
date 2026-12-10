@@ -179,7 +179,7 @@ NiAVObject *ModelMerge_Merge( NiAVObject *root ) {
 		unsigned short count = shape->GetVertexCount();
 		memcpy( shape->GetVertices(), shape->GetWorldVertices(), count * sizeof( NiPoint3 ) );
 		memcpy( shape->GetNormals(), shape->GetWorldNormals(), count * sizeof( NiPoint3 ) );
-		shape->GetShapeData()->GetBound().unknown10 = true;
+		shape->GetShapeData()->GetBound().SetNeedUpdate( true );
 		shape->DestroyWorldVertices();
 		shape->DestroyWorldNormals();
 		shape->SetTranslate( NiPoint3::ZERO );
@@ -234,7 +234,7 @@ NiAVObject *ModelMerge_Merge( NiAVObject *root ) {
 				shape->AttachProperty( textureMode );
 				shape->AttachProperty( material );
 				shape->AttachProperty( vertexColor );
-				shape->GetShapeData()->GetBound().unknown10 = true;
+				shape->GetShapeData()->GetBound().SetNeedUpdate( true );
 				shape->GetShapeData()->SetRevisionID( 0 );
 				merged->AttachChild( shape, false );
 			} else {

@@ -27,7 +27,7 @@
   },
   {
    "path": "src/game",
-   "auto_pch_units": ["game/DamagePolygonizer", "game/Nebula", "game/PhaserGraphic", "game/PhaserProperty", "game/PositionOrientationProperty", "game/TractorBeamGraphic", "game/ViewScreenNode"],
+   "auto_pch_units": ["game/DamagePolygonizer", "game/Nebula", "game/PhaserGraphic", "game/PhaserProperty", "game/PositionOrientationProperty", "game/ShieldPatchParticles", "game/TractorBeamGraphic", "game/ViewScreenNode"],
    "flags": ["/O2", "/W3", "/GX", "/MT", "/FITGMemory.h"],
    "include": ["src/game", "src/netimmerse", "src/python/Include", "src/python/PC", "src/gamespy", "src/gamespy/goaceng", "src/gamespy/qr"],
    "defines": ["NDEBUG", "WIN32", "_WINDOWS", "MS_NO_COREDLL"],

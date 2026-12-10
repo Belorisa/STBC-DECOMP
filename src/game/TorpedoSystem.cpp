@@ -26,8 +26,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0057c140 _$E500
-// FUNCTION: STBC 0x0057c160 _$E499
+// FUNCTION: STBC 0x0057c140 _$E501
+// FUNCTION: STBC 0x0057c160 _$E500
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0057aec0 _$E86
@@ -58,10 +58,10 @@
 // FUNCTION: STBC 0x0057ba10 _$E286
 // FUNCTION: STBC 0x0057ba20 _$E294
 // FUNCTION: STBC 0x0057ba30 _$E293
-// FUNCTION: STBC 0x0057ba40 _$E335
-// FUNCTION: STBC 0x0057ba50 _$E334
-// FUNCTION: STBC 0x0057ba60 _$E339
-// FUNCTION: STBC 0x0057ba70 _$E338
+// FUNCTION: STBC 0x0057ba40 _$E336
+// FUNCTION: STBC 0x0057ba50 _$E335
+// FUNCTION: STBC 0x0057ba60 _$E340
+// FUNCTION: STBC 0x0057ba70 _$E339
 // FUNCTION: STBC 0x0057ba80 _$E206
 // FUNCTION: STBC 0x0057ba90 _$E205
 // FUNCTION: STBC 0x0057baa0 _$E147
@@ -76,106 +76,106 @@
 // FUNCTION: STBC 0x0057bb30 _$E165
 // FUNCTION: STBC 0x0057bb40 _$E172
 // FUNCTION: STBC 0x0057bb50 _$E171
-// FUNCTION: STBC 0x0057bb60 _$E343
-// FUNCTION: STBC 0x0057bb70 _$E342
-// FUNCTION: STBC 0x0057bb80 _$E347
-// FUNCTION: STBC 0x0057bb90 _$E346
-// FUNCTION: STBC 0x0057bba0 _$E351
-// FUNCTION: STBC 0x0057bbb0 _$E350
-// FUNCTION: STBC 0x0057bbc0 _$E355
-// FUNCTION: STBC 0x0057bbd0 _$E354
-// FUNCTION: STBC 0x0057bbe0 _$E359
-// FUNCTION: STBC 0x0057bbf0 _$E358
-// FUNCTION: STBC 0x0057bc00 _$E363
-// FUNCTION: STBC 0x0057bc10 _$E362
-// FUNCTION: STBC 0x0057bc20 _$E367
-// FUNCTION: STBC 0x0057bc30 _$E366
-// FUNCTION: STBC 0x0057bc40 _$E371
-// FUNCTION: STBC 0x0057bc50 _$E370
-// FUNCTION: STBC 0x0057bc60 _$E375
-// FUNCTION: STBC 0x0057bc70 _$E374
-// FUNCTION: STBC 0x0057bc80 _$E379
-// FUNCTION: STBC 0x0057bc90 _$E378
+// FUNCTION: STBC 0x0057bb60 _$E344
+// FUNCTION: STBC 0x0057bb70 _$E343
+// FUNCTION: STBC 0x0057bb80 _$E348
+// FUNCTION: STBC 0x0057bb90 _$E347
+// FUNCTION: STBC 0x0057bba0 _$E352
+// FUNCTION: STBC 0x0057bbb0 _$E351
+// FUNCTION: STBC 0x0057bbc0 _$E356
+// FUNCTION: STBC 0x0057bbd0 _$E355
+// FUNCTION: STBC 0x0057bbe0 _$E360
+// FUNCTION: STBC 0x0057bbf0 _$E359
+// FUNCTION: STBC 0x0057bc00 _$E364
+// FUNCTION: STBC 0x0057bc10 _$E363
+// FUNCTION: STBC 0x0057bc20 _$E368
+// FUNCTION: STBC 0x0057bc30 _$E367
+// FUNCTION: STBC 0x0057bc40 _$E372
+// FUNCTION: STBC 0x0057bc50 _$E371
+// FUNCTION: STBC 0x0057bc60 _$E376
+// FUNCTION: STBC 0x0057bc70 _$E375
+// FUNCTION: STBC 0x0057bc80 _$E380
+// FUNCTION: STBC 0x0057bc90 _$E379
 // FUNCTION: STBC 0x0057bca0 _$E211
 // FUNCTION: STBC 0x0057bcb0 _$E210
-// FUNCTION: STBC 0x0057bcc0 _$E383
-// FUNCTION: STBC 0x0057bcd0 _$E382
+// FUNCTION: STBC 0x0057bcc0 _$E384
+// FUNCTION: STBC 0x0057bcd0 _$E383
 // FUNCTION: STBC 0x0057bce0 _$E216
 // FUNCTION: STBC 0x0057bcf0 _$E215
-// FUNCTION: STBC 0x0057bd00 _$E387
-// FUNCTION: STBC 0x0057bd10 _$E386
-// FUNCTION: STBC 0x0057bd20 _$E391
-// FUNCTION: STBC 0x0057bd30 _$E390
-// FUNCTION: STBC 0x0057bd40 _$E395
-// FUNCTION: STBC 0x0057bd50 _$E394
-// FUNCTION: STBC 0x0057bd60 _$E399
-// FUNCTION: STBC 0x0057bd70 _$E398
+// FUNCTION: STBC 0x0057bd00 _$E388
+// FUNCTION: STBC 0x0057bd10 _$E387
+// FUNCTION: STBC 0x0057bd20 _$E392
+// FUNCTION: STBC 0x0057bd30 _$E391
+// FUNCTION: STBC 0x0057bd40 _$E396
+// FUNCTION: STBC 0x0057bd50 _$E395
+// FUNCTION: STBC 0x0057bd60 _$E400
+// FUNCTION: STBC 0x0057bd70 _$E399
 // FUNCTION: STBC 0x0057bd80 _$E221
 // FUNCTION: STBC 0x0057bd90 _$E220
-// FUNCTION: STBC 0x0057bda0 _$E403
-// FUNCTION: STBC 0x0057bdb0 _$E402
-// FUNCTION: STBC 0x0057bdc0 _$E407
-// FUNCTION: STBC 0x0057bdd0 _$E406
-// FUNCTION: STBC 0x0057bde0 _$E411
-// FUNCTION: STBC 0x0057bdf0 _$E410
+// FUNCTION: STBC 0x0057bda0 _$E404
+// FUNCTION: STBC 0x0057bdb0 _$E403
+// FUNCTION: STBC 0x0057bdc0 _$E408
+// FUNCTION: STBC 0x0057bdd0 _$E407
+// FUNCTION: STBC 0x0057bde0 _$E412
+// FUNCTION: STBC 0x0057bdf0 _$E411
 // FUNCTION: STBC 0x0057be00 _$E227
 // FUNCTION: STBC 0x0057be10 _$E226
 // FUNCTION: STBC 0x0057be20 _$E232
 // FUNCTION: STBC 0x0057be30 _$E231
 // FUNCTION: STBC 0x0057be40 _$E242
 // FUNCTION: STBC 0x0057be50 _$E241
-// FUNCTION: STBC 0x0057be60 _$E415
-// FUNCTION: STBC 0x0057be70 _$E414
+// FUNCTION: STBC 0x0057be60 _$E416
+// FUNCTION: STBC 0x0057be70 _$E415
 // FUNCTION: STBC 0x0057be80 _$E247
 // FUNCTION: STBC 0x0057be90 _$E246
-// FUNCTION: STBC 0x0057bea0 _$E419
-// FUNCTION: STBC 0x0057beb0 _$E418
-// FUNCTION: STBC 0x0057bec0 _$E423
-// FUNCTION: STBC 0x0057bed0 _$E422
+// FUNCTION: STBC 0x0057bea0 _$E420
+// FUNCTION: STBC 0x0057beb0 _$E419
+// FUNCTION: STBC 0x0057bec0 _$E424
+// FUNCTION: STBC 0x0057bed0 _$E423
 // FUNCTION: STBC 0x0057bee0 _$E252
 // FUNCTION: STBC 0x0057bef0 _$E251
-// FUNCTION: STBC 0x0057bf00 _$E427
-// FUNCTION: STBC 0x0057bf10 _$E426
+// FUNCTION: STBC 0x0057bf00 _$E428
+// FUNCTION: STBC 0x0057bf10 _$E427
 // FUNCTION: STBC 0x0057bf20 _$E237
 // FUNCTION: STBC 0x0057bf30 _$E236
-// FUNCTION: STBC 0x0057bf40 _$E431
-// FUNCTION: STBC 0x0057bf50 _$E430
-// FUNCTION: STBC 0x0057bf60 _$E435
-// FUNCTION: STBC 0x0057bf70 _$E434
+// FUNCTION: STBC 0x0057bf40 _$E432
+// FUNCTION: STBC 0x0057bf50 _$E431
+// FUNCTION: STBC 0x0057bf60 _$E436
+// FUNCTION: STBC 0x0057bf70 _$E435
 // FUNCTION: STBC 0x0057bf80 _$E257
 // FUNCTION: STBC 0x0057bf90 _$E256
 // FUNCTION: STBC 0x0057bfa0 _$E262
 // FUNCTION: STBC 0x0057bfb0 _$E261
-// FUNCTION: STBC 0x0057bfc0 _$E439
-// FUNCTION: STBC 0x0057bfd0 _$E438
-// FUNCTION: STBC 0x0057bfe0 _$E443
-// FUNCTION: STBC 0x0057bff0 _$E442
-// FUNCTION: STBC 0x0057c000 _$E447
-// FUNCTION: STBC 0x0057c010 _$E446
-// FUNCTION: STBC 0x0057c020 _$E451
-// FUNCTION: STBC 0x0057c030 _$E450
-// FUNCTION: STBC 0x0057c040 _$E455
-// FUNCTION: STBC 0x0057c050 _$E454
-// FUNCTION: STBC 0x0057c060 _$E459
-// FUNCTION: STBC 0x0057c070 _$E458
-// FUNCTION: STBC 0x0057c080 _$E463
-// FUNCTION: STBC 0x0057c090 _$E462
-// FUNCTION: STBC 0x0057c0a0 _$E467
-// FUNCTION: STBC 0x0057c0b0 _$E466
+// FUNCTION: STBC 0x0057bfc0 _$E440
+// FUNCTION: STBC 0x0057bfd0 _$E439
+// FUNCTION: STBC 0x0057bfe0 _$E444
+// FUNCTION: STBC 0x0057bff0 _$E443
+// FUNCTION: STBC 0x0057c000 _$E448
+// FUNCTION: STBC 0x0057c010 _$E447
+// FUNCTION: STBC 0x0057c020 _$E452
+// FUNCTION: STBC 0x0057c030 _$E451
+// FUNCTION: STBC 0x0057c040 _$E456
+// FUNCTION: STBC 0x0057c050 _$E455
+// FUNCTION: STBC 0x0057c060 _$E460
+// FUNCTION: STBC 0x0057c070 _$E459
+// FUNCTION: STBC 0x0057c080 _$E464
+// FUNCTION: STBC 0x0057c090 _$E463
+// FUNCTION: STBC 0x0057c0a0 _$E468
+// FUNCTION: STBC 0x0057c0b0 _$E467
 // FUNCTION: STBC 0x0057c0c0 _$E267
 // FUNCTION: STBC 0x0057c0d0 _$E266
-// FUNCTION: STBC 0x0057c0e0 _$E471
-// FUNCTION: STBC 0x0057c0f0 _$E470
+// FUNCTION: STBC 0x0057c0e0 _$E472
+// FUNCTION: STBC 0x0057c0f0 _$E471
 // FUNCTION: STBC 0x0057c100 _$E272
 // FUNCTION: STBC 0x0057c110 _$E271
 // FUNCTION: STBC 0x0057c120 _$E277
 // FUNCTION: STBC 0x0057c130 _$E276
-// FUNCTION: STBC 0x0057c170 _$E475
-// FUNCTION: STBC 0x0057c180 _$E474
-// FUNCTION: STBC 0x0057c190 _$E480
-// FUNCTION: STBC 0x0057c1a0 _$E479
-// FUNCTION: STBC 0x0057c1b0 _$E484
-// FUNCTION: STBC 0x0057c1c0 _$E483
+// FUNCTION: STBC 0x0057c170 _$E476
+// FUNCTION: STBC 0x0057c180 _$E475
+// FUNCTION: STBC 0x0057c190 _$E481
+// FUNCTION: STBC 0x0057c1a0 _$E480
+// FUNCTION: STBC 0x0057c1b0 _$E485
+// FUNCTION: STBC 0x0057c1c0 _$E484
 
 // Standard streams, handler tables and other file-scope statics.
 // FUNCTION: STBC 0x0057ae40 _$E309
@@ -186,10 +186,10 @@
 // FUNCTION: STBC 0x0057ae90 _$E312
 // FUNCTION: STBC 0x0057aea0 _$E314
 // FUNCTION: STBC 0x0057aeb0 _$E313
-// FUNCTION: STBC 0x0057afa0 _$E490
-// FUNCTION: STBC 0x0057afb0 _$E486
-// FUNCTION: STBC 0x0057afc0 _$E489
-// FUNCTION: STBC 0x0057afd0 _$E487
+// FUNCTION: STBC 0x0057afa0 _$E491
+// FUNCTION: STBC 0x0057afb0 _$E487
+// FUNCTION: STBC 0x0057afc0 _$E490
+// FUNCTION: STBC 0x0057afd0 _$E488
 
 /*
 ================
@@ -322,7 +322,7 @@ Every tube fires skewed, or none.
 */
 // FUNCTION: STBC 0x0057b1c0
 void TorpedoSystem::SetSkewFire( bool skewFire ) {
-	for ( int i = 0; i < numChildSubsystems; i++ ) {
+	for ( int i = 0; i < GetNumChildSubsystems(); i++ ) {
 		( (TorpedoTube *)GetChildSubsystem( i ) )->SetSkewFire( skewFire );
 	}
 }
@@ -356,7 +356,7 @@ players.
 */
 // FUNCTION: STBC 0x0057b230
 void TorpedoSystem::SetAmmoType( int type, bool flag ) {
-	for ( int i = 0; i < numChildSubsystems; i++ ) {
+	for ( int i = 0; i < GetNumChildSubsystems(); i++ ) {
 		TorpedoTube *tube = (TorpedoTube *)GetChildSubsystem( i );
 		while ( tube->GetNumReady() > 0 ) {
 			tube->UnloadTorpedo();
@@ -370,7 +370,7 @@ void TorpedoSystem::SetAmmoType( int type, bool flag ) {
 	}
 
 	ShipClass *player = Game::GetCurrentPlayer();
-	if ( player == parentShip ) {
+	if ( player == GetParentShip() ) {
 		TGEvent *event = new TGEvent;
 		event->SetSource( this );
 		event->SetDestination( this );
@@ -389,8 +389,8 @@ void TorpedoSystem::SetAmmoType( int type, bool flag ) {
 		}
 	}
 
-	if ( currentAmmoType != type && g_kUtopiaModule.IsMultiplayer() && parentShip != NULL && player != NULL ) {
-		if ( g_kUtopiaModule.IsHost() ? ( player == parentShip || !parentShip->IsPlayerShip() ) : player == parentShip ) {
+	if ( currentAmmoType != type && g_kUtopiaModule.IsMultiplayer() && GetParentShip() != NULL && player != NULL ) {
+		if ( g_kUtopiaModule.IsHost() ? ( player == GetParentShip() || !GetParentShip()->IsPlayerShip() ) : player == GetParentShip() ) {
 			TGCharEvent *event = new TGCharEvent;
 			event->SetChar( type );
 			event->SetSource( this );
@@ -509,7 +509,7 @@ its handlers that the count changed.
 // FUNCTION: STBC 0x0057b5e0
 void TorpedoSystem::FillAmmoType( int type ) {
 	numAvailableTorps[type] = ammoTypes[type]->GetMaxTorpedoes();
-	if ( Game::GetCurrentGame() != NULL && Game::GetCurrentGame()->GetPlayer() == parentShip ) {
+	if ( Game::GetCurrentGame() != NULL && Game::GetCurrentGame()->GetPlayer() == GetParentShip() ) {
 		TGEvent *event = new TGEvent;
 		event->SetSource( this );
 		event->SetDestination( this );
@@ -537,7 +537,7 @@ int TorpedoSystem::LoadAmmoType( int type, int count ) {
 		count = -loaded;
 	}
 	numAvailableTorps[type] = loaded + count;
-	if ( Game::GetCurrentGame() != NULL && Game::GetCurrentGame()->GetPlayer() == parentShip ) {
+	if ( Game::GetCurrentGame() != NULL && Game::GetCurrentGame()->GetPlayer() == GetParentShip() ) {
 		TGEvent *event = new TGEvent;
 		event->SetSource( this );
 		event->SetDestination( this );
@@ -640,7 +640,7 @@ bool TorpedoSystem::Serialize( TGStream *stream ) {
 	}
 
 	stream->WriteFloat( lastFireTime );
-	stream->WriteID( GetSavedID( parentSubsystem ) );
+	stream->WriteID( GetSavedID( GetParentSubsystem() ) );
 	for ( int i = 0; i < MAX_AMMO_TYPES; i++ ) {
 		stream->WriteInt( numAvailableTorps[i] );
 	}
@@ -684,7 +684,7 @@ bool TorpedoSystem::FixUpPointers( void ) {
 	if ( !WeaponSystem::FixUpPointers() ) {
 		return false;
 	}
-	if ( parentSubsystem != NULL && GetTGObjectPtr( (long)parentSubsystem ) == NULL ) {
+	if ( GetParentSubsystem() != NULL && GetTGObjectPtr( (long)GetParentSubsystem() ) == NULL ) {
 		return false;
 	}
 	return true;

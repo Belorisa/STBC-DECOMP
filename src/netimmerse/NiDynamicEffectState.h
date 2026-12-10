@@ -26,6 +26,7 @@
 #ifndef __NIDYNAMICEFFECTSTATE_H__
 #define __NIDYNAMICEFFECTSTATE_H__
 
+#include "NiBool.h"
 #include "NiPointer.h"
 
 class NiDynamicEffect;
@@ -34,8 +35,9 @@ class NiTextureEffect;
 // FUNCTION: STBC 0x007E67A0 ??_GNiDynamicEffectState@@UAEPAXI@Z @netimmerse/NiNode
 class NiDynamicEffectState {
 public:
-	// an item of an effect list
-	struct ListItem {
+	// an item of an effect list (a class in DamageTool.exe's symbols)
+	class ListItem {
+	public:
 		ListItem *			next;
 		NiDynamicEffect *	effect;
 	};
@@ -54,7 +56,7 @@ public:
 	NiDynamicEffectState *	Copy() const;
 
 	// the same effects in the same order
-	bool					Equal( const NiDynamicEffectState *state ) const;
+	NiBool					Equal( const NiDynamicEffectState *state ) const;
 
 	// walking the lights in index order (Gamebryo lineage names):
 	// GetNextLight returns NULL at the end

@@ -37,10 +37,11 @@ class TGSound;
 // GetObjType's value for a TGSoundRegion.
 #define CT_SOUND_REGION		0x303
 
-// The filters a region applies to its sounds (invented names).
-#define SOUND_FILTER_NONE		0
-#define SOUND_FILTER_SILENCE	1		// the sounds are silenced while in the region
-#define SOUND_FILTER_2			2		// accepted; does nothing to the sounds
+// The filters a region applies to its sounds (the App module's SWIG
+// constants TGSoundRegion_FT_*, which SWIG places in the class).
+#define FT_NONE			0
+#define FT_MUTE			1		// the sounds are silenced while in the region
+#define FT_MUFFLE		2		// accepted; does nothing to the sounds
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x0070dd60 ??_GTGSoundRegion@@UAEPAXI@Z

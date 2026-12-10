@@ -205,7 +205,7 @@ public:
 	bool	CreatePointLight( float x, float y, float z, float red, float green, float blue, float dimmer, float linearAttenuation,
 							  char *name_ );
 	bool	CreateSpotLight( float x, float y, float z, float red, float green, float blue, float dimmer, float directionX,
-							 float directionY, float directionZ, float angle, float unknown12, char *name_ );
+							 float directionY, float directionZ, float angle, float exponent, char *name_ );
 	// Names the light and adds it to the set (0x413030; invented name).
 	bool	AddLightToSet( LightObjectClass *light, char *name_ );
 	LightObjectClass *	GetLight( char *name_ );

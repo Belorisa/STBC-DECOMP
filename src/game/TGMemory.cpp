@@ -42,91 +42,92 @@ void operator delete( void *block ) {
 	The C allocation entry points: the Python units (and other C code built
 	with the game's prelude) reach the pool manager through these, each
 	passing its own file name for the TGMEMORY_DEBUG reports. Their names
-	have no evidence; they have C linkage because C units call them.
+	are invented (TGMalloc ... TGFree, the Debug forms taking the file and
+	line; names invented); they have C linkage because C units call them.
 
 ===============================================================================
 */
 
 /*
 ================
-Unknown718D00
+TGMallocDebug
 
 The C malloc of the pool manager, with the caller's file and line.
 ================
 */
 // FUNCTION: STBC 0x00718d00
-void *Unknown718D00( size_t size, const char *file, int line ) {
+void *TGMallocDebug( size_t size, const char *file, int line ) {
 	return g_kPoolManager.Malloc( size, file, line );
 }
 
 /*
 ================
-Unknown718D20
+TGCallocDebug
 
 The C calloc of the pool manager, with the caller's file and line.
 ================
 */
 // FUNCTION: STBC 0x00718d20
-void *Unknown718D20( size_t count, size_t size, const char *file, int line ) {
+void *TGCallocDebug( size_t count, size_t size, const char *file, int line ) {
 	return g_kPoolManager.Calloc( count, size, file, line );
 }
 
 /*
 ================
-Unknown718D40
+TGReallocDebug
 
 The C realloc of the pool manager, with the caller's file and line.
 ================
 */
 // FUNCTION: STBC 0x00718d40
-void *Unknown718D40( void *block, size_t size, const char *file, int line ) {
+void *TGReallocDebug( void *block, size_t size, const char *file, int line ) {
 	return g_kPoolManager.Realloc( block, size, file, line );
 }
 
 /*
 ================
-Unknown718D60
+TGMalloc
 
 The C malloc of the pool manager.
 ================
 */
 // FUNCTION: STBC 0x00718d60
-void *Unknown718D60( size_t size ) {
+void *TGMalloc( size_t size ) {
 	return g_kPoolManager.Malloc( size, "UNKNOWN C malloc()", 0 );
 }
 
 /*
 ================
-Unknown718D80
+TGCalloc
 
 The C calloc of the pool manager.
 ================
 */
 // FUNCTION: STBC 0x00718d80
-void *Unknown718D80( size_t count, size_t size ) {
+void *TGCalloc( size_t count, size_t size ) {
 	return g_kPoolManager.Calloc( count, size, "UNKNOWN C calloc()", 0 );
 }
 
 /*
 ================
-Unknown718DA0
+TGRealloc
 
 The C realloc of the pool manager.
 ================
 */
 // FUNCTION: STBC 0x00718da0
-void *Unknown718DA0( void *block, size_t size ) {
+void *TGRealloc( void *block, size_t size ) {
 	return g_kPoolManager.Realloc( block, size, "UNKNOWN C realloc()", 0 );
 }
 
 /*
 ================
-Unknown718DC0
+TGFree
 
 The C free of the pool manager.
 ================
 */
 // FUNCTION: STBC 0x00718dc0
-void Unknown718DC0( void *block ) {
+void TGFree( void *block ) {
 	g_kPoolManager.Free( block );
 }

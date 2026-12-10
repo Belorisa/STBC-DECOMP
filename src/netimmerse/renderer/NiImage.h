@@ -76,8 +76,8 @@ public:
 	virtual bool			ReloadFromSource() { return false; }
 
 	// the preferred texture formats; the viewer strings (0x7E1D10) give
-	// the names by value (type name invented)
-	enum texFormat_t {
+	// the names by value (DamageTool.exe's type name)
+	enum TexFormat {
 		TEX_RGB555,
 		TEX_RGB565,
 		TEX_RGB888,
@@ -194,7 +194,7 @@ public:
 	bool					ConvertSourceToNIF();
 
 	// the viewer string of a texture format: the prefix and the format's name
-	static char *			GetViewerString( const char *prefix, texFormat_t format );
+	static char *			GetViewerString( const char *prefix, TexFormat format );
 
 protected:
 	// empty: images are not cloned (DamageTool.exe's name; 0x7E1620)
@@ -212,7 +212,7 @@ public:
 
 protected:
 	unsigned int			flags;
-	texFormat_t				prefTexFormat;	// TEX_DEFAULT, TEX_PAL8, TEX_RGBA8888, ...
+	TexFormat				prefTexFormat;	// TEX_DEFAULT, TEX_PAL8, TEX_RGBA8888, ...
 	float					imageScale;		// 128.5 at construction
 };
 

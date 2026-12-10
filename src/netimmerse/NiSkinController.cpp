@@ -255,7 +255,7 @@ each bone keeps uninitialised weights and offsets for them.
 ================
 */
 // FUNCTION: STBC 0x8050D0
-void NiSkinController::Collapse( unsigned short oldVertexCount, unsigned int unknown, unsigned short newVertexCount, const int *newIndices ) {
+void NiSkinController::Collapse( unsigned short oldVertexCount, int *unknown, unsigned short newVertexCount, int *newIndices ) {
 	if ( !target ) {
 		return;
 	}

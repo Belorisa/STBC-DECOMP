@@ -225,10 +225,10 @@ void NiBezierTriangle::TessellateAdaptive( unsigned char level_ ) {
 		AddVertex( u, v );
 	}
 
-	vertexCache.cache->NextStamp();
-	vertexCache.cache->Set( 0, 0 );
-	vertexCache.cache->Set( GRID_SEGMENTS, 1 );
-	vertexCache.cache->Set( GRID_LAST_ROW, 2 );
+	vertexCache->NextStamp();
+	vertexCache->Set( 0, 0 );
+	vertexCache->Set( GRID_SEGMENTS, 1 );
+	vertexCache->Set( GRID_LAST_ROW, 2 );
 	current = this;
 
 	NiPoint3 corner0 = positions->GetAt( 0 );
@@ -258,13 +258,13 @@ void NiBezierTriangle::TessellateAdaptive( unsigned char level_ ) {
 		for ( j = 0; j < 8; j++ ) {
 			unsigned short point = i * 8 + j;
 			if ( point < GRID_ROW ) {
-				if ( vertexCache.cache->IsSet( point ) ) {
+				if ( vertexCache->IsSet( point ) ) {
 					firstRow |= 1 << j;
 				}
-				if ( vertexCache.cache->IsSet( rowStart ) ) {
+				if ( vertexCache->IsSet( rowStart ) ) {
 					firstColumn |= 1 << j;
 				}
-				if ( vertexCache.cache->IsSet( rowEnd ) ) {
+				if ( vertexCache->IsSet( rowEnd ) ) {
 					diagonal |= 1 << j;
 				}
 				rowStart = rowEnd + 1;
@@ -355,7 +355,7 @@ void NiBezierTriangle::Refine( unsigned char depth, unsigned char level_, unsign
 			if ( depth < level_ ) {
 				split[k] = 1;
 			} else if ( corners[k] ) {
-				bool cached = vertexCache.cache->Get( index[mid], vertex );	// (name invented)
+				bool cached = vertexCache->Get( index[mid], vertex );	// (name invented)
 				if ( !cached ) {
 					split[k] = ExceedsScreenTolerance( us[k], vs[k], us[k + 2], vs[k + 2] )
 						&& ExceedsFlatnessTolerance( us[k], vs[k], us[k + 2], vs[k + 2] )
@@ -366,13 +366,13 @@ void NiBezierTriangle::Refine( unsigned char depth, unsigned char level_, unsign
 			}
 
 			if ( split[k] ) {
-				if ( !vertexCache.cache->Get( index[mid], vertex ) ) {
+				if ( !vertexCache->Get( index[mid], vertex ) ) {
 					float s = ( ( us[k] + us[k + 2] ) >> 1 ) * GRID_STEP;
 					float t = ( ( vs[k] + vs[k + 2] ) >> 1 ) * GRID_STEP;
-					vertexCache.cache->Set( index[mid], AddVertex( s, t ) );
+					vertexCache->Set( index[mid], AddVertex( s, t ) );
 				}
 			} else {
-				vertexCache.cache->Set( index[mid], 0xFFFF );
+				vertexCache->Set( index[mid], 0xFFFF );
 			}
 		}
 	}
@@ -387,95 +387,95 @@ void NiBezierTriangle::Refine( unsigned char depth, unsigned char level_, unsign
 				Refine( depth + 1, level_, u + halfStep, v + halfStep, !inverted, split );
 			} else {
 				Refine( depth + 1, level_, u, v, inverted, split );
-				vertexCache.cache->Get( index[1], vertex );
+				vertexCache->Get( index[1], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( index[2], vertex );
+				vertexCache->Get( index[2], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( index[3], vertex );
+				vertexCache->Get( index[3], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( index[2], vertex );
+				vertexCache->Get( index[2], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( index[4], vertex );
+				vertexCache->Get( index[4], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( index[3], vertex );
+				vertexCache->Get( index[3], vertex );
 				triangles->Add( vertex );
 			}
 		} else if ( split[2] ) {
 			Refine( depth + 1, level_, u + halfStep, v, inverted, split );
-			vertexCache.cache->Get( index[0], vertex );
+			vertexCache->Get( index[0], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[1], vertex );
+			vertexCache->Get( index[1], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[4], vertex );
+			vertexCache->Get( index[4], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[5], vertex );
+			vertexCache->Get( index[5], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[4], vertex );
+			vertexCache->Get( index[4], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[1], vertex );
+			vertexCache->Get( index[1], vertex );
 			triangles->Add( vertex );
 		} else {
-			vertexCache.cache->Get( index[0], vertex );
+			vertexCache->Get( index[0], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[1], vertex );
+			vertexCache->Get( index[1], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[4], vertex );
+			vertexCache->Get( index[4], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[1], vertex );
+			vertexCache->Get( index[1], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[2], vertex );
+			vertexCache->Get( index[2], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[4], vertex );
+			vertexCache->Get( index[4], vertex );
 			triangles->Add( vertex );
 		}
 	} else if ( split[1] ) {
 		if ( split[2] ) {
 			Refine( depth + 1, level_, u, v + halfStep, inverted, split );
-			vertexCache.cache->Get( index[0], vertex );
+			vertexCache->Get( index[0], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[2], vertex );
+			vertexCache->Get( index[2], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[5], vertex );
+			vertexCache->Get( index[5], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[0], vertex );
+			vertexCache->Get( index[0], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[5], vertex );
+			vertexCache->Get( index[5], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[3], vertex );
+			vertexCache->Get( index[3], vertex );
 			triangles->Add( vertex );
 		} else {
-			vertexCache.cache->Get( index[0], vertex );
+			vertexCache->Get( index[0], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[2], vertex );
+			vertexCache->Get( index[2], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[3], vertex );
+			vertexCache->Get( index[3], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[2], vertex );
+			vertexCache->Get( index[2], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[4], vertex );
+			vertexCache->Get( index[4], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( index[3], vertex );
+			vertexCache->Get( index[3], vertex );
 			triangles->Add( vertex );
 		}
 	} else if ( split[2] ) {
-		vertexCache.cache->Get( index[0], vertex );
+		vertexCache->Get( index[0], vertex );
 		triangles->Add( vertex );
-		vertexCache.cache->Get( index[2], vertex );
+		vertexCache->Get( index[2], vertex );
 		triangles->Add( vertex );
-		vertexCache.cache->Get( index[5], vertex );
+		vertexCache->Get( index[5], vertex );
 		triangles->Add( vertex );
-		vertexCache.cache->Get( index[0], vertex );
+		vertexCache->Get( index[0], vertex );
 		triangles->Add( vertex );
-		vertexCache.cache->Get( index[5], vertex );
+		vertexCache->Get( index[5], vertex );
 		triangles->Add( vertex );
-		vertexCache.cache->Get( index[4], vertex );
+		vertexCache->Get( index[4], vertex );
 		triangles->Add( vertex );
 	} else {
-		vertexCache.cache->Get( index[0], vertex );
+		vertexCache->Get( index[0], vertex );
 		triangles->Add( vertex );
-		vertexCache.cache->Get( index[2], vertex );
+		vertexCache->Get( index[2], vertex );
 		triangles->Add( vertex );
-		vertexCache.cache->Get( index[4], vertex );
+		vertexCache->Get( index[4], vertex );
 		triangles->Add( vertex );
 	}
 }
@@ -693,7 +693,7 @@ bool NiBezierTriangle::IsSideSegmentSplit( unsigned short u0, unsigned short v0,
 	bool tessellating = current == this;
 	unsigned short value;
 	if ( tessellating ) {
-		bool cached = vertexCache.cache->Get( index, value );	// (name invented)
+		bool cached = vertexCache->Get( index, value );	// (name invented)
 		if ( !cached ) {
 			return true;
 		}
@@ -713,13 +713,13 @@ bool NiBezierTriangle::IsSideSegmentSplit( unsigned short u0, unsigned short v0,
 		}
 	}
 
-	if ( tessellating && !vertexCache.cache->Get( index, value ) ) {
+	if ( tessellating && !vertexCache->Get( index, value ) ) {
 		if ( split ) {
 			float s = u * GRID_STEP;
 			float t = v * GRID_STEP;
-			vertexCache.cache->Set( index, AddVertex( s, t ) );
+			vertexCache->Set( index, AddVertex( s, t ) );
 		} else {
-			vertexCache.cache->Set( index, 0xFFFF );
+			vertexCache->Set( index, 0xFFFF );
 		}
 	}
 	return split;
@@ -843,7 +843,7 @@ bool NiBezierTriangle::IsEdgeSplit( unsigned short start, unsigned short end, un
 	bool tessellating = current == this;
 	unsigned short value;
 	if ( tessellating ) {
-		bool cached = vertexCache.cache->Get( index, value );	// (name invented)
+		bool cached = vertexCache->Get( index, value );	// (name invented)
 		if ( !cached ) {
 			return true;
 		}
@@ -861,13 +861,13 @@ bool NiBezierTriangle::IsEdgeSplit( unsigned short start, unsigned short end, un
 		}
 	}
 
-	if ( tessellating && !vertexCache.cache->Get( index, value ) ) {
+	if ( tessellating && !vertexCache->Get( index, value ) ) {
 		if ( split ) {
 			float s = u * GRID_STEP;
 			float t = v * GRID_STEP;
-			vertexCache.cache->Set( index, AddVertex( s, t ) );
+			vertexCache->Set( index, AddVertex( s, t ) );
 		} else {
-			vertexCache.cache->Set( index, 0xFFFF );
+			vertexCache->Set( index, 0xFFFF );
 		}
 	}
 	return split;
@@ -980,7 +980,7 @@ bool NiBezierTriangle::IsInnerSegmentSplit( unsigned short u0, unsigned short v0
 	bool tessellating = current == this;
 	unsigned short value;
 	if ( tessellating ) {
-		bool cached = vertexCache.cache->Get( index, value );	// (name invented)
+		bool cached = vertexCache->Get( index, value );	// (name invented)
 		if ( !cached ) {
 			return true;
 		}
@@ -998,13 +998,13 @@ bool NiBezierTriangle::IsInnerSegmentSplit( unsigned short u0, unsigned short v0
 		}
 	}
 
-	if ( tessellating && !vertexCache.cache->Get( index, value ) ) {
+	if ( tessellating && !vertexCache->Get( index, value ) ) {
 		if ( split ) {
 			float s = u * GRID_STEP;
 			float t = v * GRID_STEP;
-			vertexCache.cache->Set( index, AddVertex( s, t ) );
+			vertexCache->Set( index, AddVertex( s, t ) );
 		} else {
-			vertexCache.cache->Set( index, 0xFFFF );
+			vertexCache->Set( index, 0xFFFF );
 		}
 	}
 	return split;
@@ -1030,8 +1030,8 @@ bool NiBezierTriangle::ExceedsScreenTolerance( unsigned short u0, unsigned short
 	unsigned short index0 = 0;
 	unsigned short index1 = 0;
 	if ( current == this ) {
-		vertexCache.cache->Get( ( ( 2 * GRID_ROW + 1 - v0 ) * v0 >> 1 ) + u0, index0 );
-		vertexCache.cache->Get( ( ( 2 * GRID_ROW + 1 - v1 ) * v1 >> 1 ) + u1, index1 );
+		vertexCache->Get( ( ( 2 * GRID_ROW + 1 - v0 ) * v0 >> 1 ) + u0, index0 );
+		vertexCache->Get( ( ( 2 * GRID_ROW + 1 - v1 ) * v1 >> 1 ) + u1, index1 );
 	}
 
 	NiPoint3 point0;

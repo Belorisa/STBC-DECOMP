@@ -38,8 +38,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x005550f0 _$E523
-// FUNCTION: STBC 0x00555110 _$E522
+// FUNCTION: STBC 0x005550f0 _$E524
+// FUNCTION: STBC 0x00555110 _$E523
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x005549f0 _$E40
@@ -70,140 +70,140 @@
 // FUNCTION: STBC 0x00554b80 _$E201
 // FUNCTION: STBC 0x00554b90 _$E209
 // FUNCTION: STBC 0x00554ba0 _$E208
-// FUNCTION: STBC 0x00554bb0 _$E340
-// FUNCTION: STBC 0x00554bc0 _$E339
-// FUNCTION: STBC 0x00554bd0 _$E344
-// FUNCTION: STBC 0x00554be0 _$E343
+// FUNCTION: STBC 0x00554bb0 _$E341
+// FUNCTION: STBC 0x00554bc0 _$E340
+// FUNCTION: STBC 0x00554bd0 _$E345
+// FUNCTION: STBC 0x00554be0 _$E344
 // FUNCTION: STBC 0x00554bf0 _$E112
 // FUNCTION: STBC 0x00554c00 _$E111
-// FUNCTION: STBC 0x00554c10 _$E329
-// FUNCTION: STBC 0x00554c20 _$E328
-// FUNCTION: STBC 0x00554c30 _$E333
-// FUNCTION: STBC 0x00554c40 _$E332
-// FUNCTION: STBC 0x00554c50 _$E352
-// FUNCTION: STBC 0x00554c60 _$E351
-// FUNCTION: STBC 0x00554c70 _$E359
-// FUNCTION: STBC 0x00554c80 _$E358
-// FUNCTION: STBC 0x00554c90 _$E399
-// FUNCTION: STBC 0x00554ca0 _$E398
-// FUNCTION: STBC 0x00554cb0 _$E405
-// FUNCTION: STBC 0x00554cc0 _$E404
-// FUNCTION: STBC 0x00554cd0 _$E319
-// FUNCTION: STBC 0x00554ce0 _$E318
-// FUNCTION: STBC 0x00554cf0 _$E348
-// FUNCTION: STBC 0x00554d00 _$E347
-// FUNCTION: STBC 0x00554d10 _$E363
-// FUNCTION: STBC 0x00554d20 _$E362
-// FUNCTION: STBC 0x00554d30 _$E367
-// FUNCTION: STBC 0x00554d40 _$E366
-// FUNCTION: STBC 0x00554d50 _$E371
-// FUNCTION: STBC 0x00554d60 _$E370
-// FUNCTION: STBC 0x00554d70 _$E375
-// FUNCTION: STBC 0x00554d80 _$E374
-// FUNCTION: STBC 0x00554d90 _$E379
-// FUNCTION: STBC 0x00554da0 _$E378
-// FUNCTION: STBC 0x00554db0 _$E383
-// FUNCTION: STBC 0x00554dc0 _$E382
-// FUNCTION: STBC 0x00554dd0 _$E387
-// FUNCTION: STBC 0x00554de0 _$E386
-// FUNCTION: STBC 0x00554df0 _$E391
-// FUNCTION: STBC 0x00554e00 _$E390
+// FUNCTION: STBC 0x00554c10 _$E330
+// FUNCTION: STBC 0x00554c20 _$E329
+// FUNCTION: STBC 0x00554c30 _$E334
+// FUNCTION: STBC 0x00554c40 _$E333
+// FUNCTION: STBC 0x00554c50 _$E353
+// FUNCTION: STBC 0x00554c60 _$E352
+// FUNCTION: STBC 0x00554c70 _$E360
+// FUNCTION: STBC 0x00554c80 _$E359
+// FUNCTION: STBC 0x00554c90 _$E400
+// FUNCTION: STBC 0x00554ca0 _$E399
+// FUNCTION: STBC 0x00554cb0 _$E406
+// FUNCTION: STBC 0x00554cc0 _$E405
+// FUNCTION: STBC 0x00554cd0 _$E320
+// FUNCTION: STBC 0x00554ce0 _$E319
+// FUNCTION: STBC 0x00554cf0 _$E349
+// FUNCTION: STBC 0x00554d00 _$E348
+// FUNCTION: STBC 0x00554d10 _$E364
+// FUNCTION: STBC 0x00554d20 _$E363
+// FUNCTION: STBC 0x00554d30 _$E368
+// FUNCTION: STBC 0x00554d40 _$E367
+// FUNCTION: STBC 0x00554d50 _$E372
+// FUNCTION: STBC 0x00554d60 _$E371
+// FUNCTION: STBC 0x00554d70 _$E376
+// FUNCTION: STBC 0x00554d80 _$E375
+// FUNCTION: STBC 0x00554d90 _$E380
+// FUNCTION: STBC 0x00554da0 _$E379
+// FUNCTION: STBC 0x00554db0 _$E384
+// FUNCTION: STBC 0x00554dc0 _$E383
+// FUNCTION: STBC 0x00554dd0 _$E388
+// FUNCTION: STBC 0x00554de0 _$E387
+// FUNCTION: STBC 0x00554df0 _$E392
+// FUNCTION: STBC 0x00554e00 _$E391
 // FUNCTION: STBC 0x00554e10 _$E117
 // FUNCTION: STBC 0x00554e20 _$E116
-// FUNCTION: STBC 0x00554e30 _$E395
-// FUNCTION: STBC 0x00554e40 _$E394
+// FUNCTION: STBC 0x00554e30 _$E396
+// FUNCTION: STBC 0x00554e40 _$E395
 // FUNCTION: STBC 0x00554e50 _$E122
 // FUNCTION: STBC 0x00554e60 _$E121
-// FUNCTION: STBC 0x00554e70 _$E409
-// FUNCTION: STBC 0x00554e80 _$E408
-// FUNCTION: STBC 0x00554e90 _$E413
-// FUNCTION: STBC 0x00554ea0 _$E412
-// FUNCTION: STBC 0x00554eb0 _$E417
-// FUNCTION: STBC 0x00554ec0 _$E416
-// FUNCTION: STBC 0x00554ed0 _$E421
-// FUNCTION: STBC 0x00554ee0 _$E420
+// FUNCTION: STBC 0x00554e70 _$E410
+// FUNCTION: STBC 0x00554e80 _$E409
+// FUNCTION: STBC 0x00554e90 _$E414
+// FUNCTION: STBC 0x00554ea0 _$E413
+// FUNCTION: STBC 0x00554eb0 _$E418
+// FUNCTION: STBC 0x00554ec0 _$E417
+// FUNCTION: STBC 0x00554ed0 _$E422
+// FUNCTION: STBC 0x00554ee0 _$E421
 // FUNCTION: STBC 0x00554ef0 _$E131
 // FUNCTION: STBC 0x00554f00 _$E130
-// FUNCTION: STBC 0x00554f10 _$E425
-// FUNCTION: STBC 0x00554f20 _$E424
-// FUNCTION: STBC 0x00554f30 _$E429
-// FUNCTION: STBC 0x00554f40 _$E428
-// FUNCTION: STBC 0x00554f50 _$E433
-// FUNCTION: STBC 0x00554f60 _$E432
+// FUNCTION: STBC 0x00554f10 _$E426
+// FUNCTION: STBC 0x00554f20 _$E425
+// FUNCTION: STBC 0x00554f30 _$E430
+// FUNCTION: STBC 0x00554f40 _$E429
+// FUNCTION: STBC 0x00554f50 _$E434
+// FUNCTION: STBC 0x00554f60 _$E433
 // FUNCTION: STBC 0x00554f70 _$E137
 // FUNCTION: STBC 0x00554f80 _$E136
 // FUNCTION: STBC 0x00554f90 _$E142
 // FUNCTION: STBC 0x00554fa0 _$E141
 // FUNCTION: STBC 0x00554fb0 _$E152
 // FUNCTION: STBC 0x00554fc0 _$E151
-// FUNCTION: STBC 0x00555010 _$E437
-// FUNCTION: STBC 0x00555020 _$E436
+// FUNCTION: STBC 0x00555010 _$E438
+// FUNCTION: STBC 0x00555020 _$E437
 // FUNCTION: STBC 0x00555030 _$E157
 // FUNCTION: STBC 0x00555040 _$E156
-// FUNCTION: STBC 0x00555050 _$E441
-// FUNCTION: STBC 0x00555060 _$E440
-// FUNCTION: STBC 0x00555070 _$E445
-// FUNCTION: STBC 0x00555080 _$E444
+// FUNCTION: STBC 0x00555050 _$E442
+// FUNCTION: STBC 0x00555060 _$E441
+// FUNCTION: STBC 0x00555070 _$E446
+// FUNCTION: STBC 0x00555080 _$E445
 // FUNCTION: STBC 0x00555090 _$E162
 // FUNCTION: STBC 0x005550a0 _$E161
-// FUNCTION: STBC 0x005550b0 _$E449
-// FUNCTION: STBC 0x005550c0 _$E448
+// FUNCTION: STBC 0x005550b0 _$E450
+// FUNCTION: STBC 0x005550c0 _$E449
 // FUNCTION: STBC 0x005550d0 _$E147
 // FUNCTION: STBC 0x005550e0 _$E146
-// FUNCTION: STBC 0x00555120 _$E453
-// FUNCTION: STBC 0x00555130 _$E452
-// FUNCTION: STBC 0x00555140 _$E457
-// FUNCTION: STBC 0x00555150 _$E456
+// FUNCTION: STBC 0x00555120 _$E454
+// FUNCTION: STBC 0x00555130 _$E453
+// FUNCTION: STBC 0x00555140 _$E458
+// FUNCTION: STBC 0x00555150 _$E457
 // FUNCTION: STBC 0x00555160 _$E167
 // FUNCTION: STBC 0x00555170 _$E166
 // FUNCTION: STBC 0x00555180 _$E172
 // FUNCTION: STBC 0x00555190 _$E171
-// FUNCTION: STBC 0x005551a0 _$E461
-// FUNCTION: STBC 0x005551b0 _$E460
-// FUNCTION: STBC 0x005551c0 _$E465
-// FUNCTION: STBC 0x005551d0 _$E464
-// FUNCTION: STBC 0x005551e0 _$E469
-// FUNCTION: STBC 0x005551f0 _$E468
-// FUNCTION: STBC 0x00555200 _$E473
-// FUNCTION: STBC 0x00555210 _$E472
-// FUNCTION: STBC 0x00555220 _$E477
-// FUNCTION: STBC 0x00555230 _$E476
-// FUNCTION: STBC 0x00555240 _$E481
-// FUNCTION: STBC 0x00555250 _$E480
-// FUNCTION: STBC 0x00555260 _$E485
-// FUNCTION: STBC 0x00555270 _$E484
-// FUNCTION: STBC 0x00555280 _$E489
-// FUNCTION: STBC 0x00555290 _$E488
+// FUNCTION: STBC 0x005551a0 _$E462
+// FUNCTION: STBC 0x005551b0 _$E461
+// FUNCTION: STBC 0x005551c0 _$E466
+// FUNCTION: STBC 0x005551d0 _$E465
+// FUNCTION: STBC 0x005551e0 _$E470
+// FUNCTION: STBC 0x005551f0 _$E469
+// FUNCTION: STBC 0x00555200 _$E474
+// FUNCTION: STBC 0x00555210 _$E473
+// FUNCTION: STBC 0x00555220 _$E478
+// FUNCTION: STBC 0x00555230 _$E477
+// FUNCTION: STBC 0x00555240 _$E482
+// FUNCTION: STBC 0x00555250 _$E481
+// FUNCTION: STBC 0x00555260 _$E486
+// FUNCTION: STBC 0x00555270 _$E485
+// FUNCTION: STBC 0x00555280 _$E490
+// FUNCTION: STBC 0x00555290 _$E489
 // FUNCTION: STBC 0x005552a0 _$E177
 // FUNCTION: STBC 0x005552b0 _$E176
-// FUNCTION: STBC 0x005552c0 _$E493
-// FUNCTION: STBC 0x005552d0 _$E492
+// FUNCTION: STBC 0x005552c0 _$E494
+// FUNCTION: STBC 0x005552d0 _$E493
 // FUNCTION: STBC 0x005552e0 _$E182
 // FUNCTION: STBC 0x005552f0 _$E181
 // FUNCTION: STBC 0x00555300 _$E187
 // FUNCTION: STBC 0x00555310 _$E186
-// FUNCTION: STBC 0x00555320 _$E497
-// FUNCTION: STBC 0x00555330 _$E496
-// FUNCTION: STBC 0x00555340 _$E502
-// FUNCTION: STBC 0x00555350 _$E501
-// FUNCTION: STBC 0x00555360 _$E506
-// FUNCTION: STBC 0x00555370 _$E505
+// FUNCTION: STBC 0x00555320 _$E498
+// FUNCTION: STBC 0x00555330 _$E497
+// FUNCTION: STBC 0x00555340 _$E503
+// FUNCTION: STBC 0x00555350 _$E502
+// FUNCTION: STBC 0x00555360 _$E507
+// FUNCTION: STBC 0x00555370 _$E506
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00553bf0 _$E294
-// FUNCTION: STBC 0x00553c00 _$E291
-// FUNCTION: STBC 0x00553c10 _$E293
-// FUNCTION: STBC 0x00553c20 _$E292
-// FUNCTION: STBC 0x00553c30 _$E300
-// FUNCTION: STBC 0x00553c40 _$E297
-// FUNCTION: STBC 0x00553c50 _$E299
-// FUNCTION: STBC 0x00553c60 _$E298
+// FUNCTION: STBC 0x00553bf0 _$E295
+// FUNCTION: STBC 0x00553c00 _$E292
+// FUNCTION: STBC 0x00553c10 _$E294
+// FUNCTION: STBC 0x00553c20 _$E293
+// FUNCTION: STBC 0x00553c30 _$E301
+// FUNCTION: STBC 0x00553c40 _$E298
+// FUNCTION: STBC 0x00553c50 _$E300
+// FUNCTION: STBC 0x00553c60 _$E299
 
 // The handler table, its dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00552940 _$E512
-// FUNCTION: STBC 0x00552950 _$E508
-// FUNCTION: STBC 0x00552960 _$E511
-// FUNCTION: STBC 0x00552970 _$E509
+// FUNCTION: STBC 0x00552940 _$E513
+// FUNCTION: STBC 0x00552950 _$E509
+// FUNCTION: STBC 0x00552960 _$E512
+// FUNCTION: STBC 0x00552970 _$E510
 // DATA: STBC 0x0098b228
 TGEventHandlerTable GraphicsMenu::classHandlers;
 
@@ -223,8 +223,8 @@ GraphicsMenu *GraphicsMenu::Cast( TGObject *object ) {
 }
 
 // The graphics options' state and its dynamic initialiser.
-// FUNCTION: STBC 0x005529c0 _$E515
-// FUNCTION: STBC 0x005529d0 _$E514
+// FUNCTION: STBC 0x005529c0 _$E516
+// FUNCTION: STBC 0x005529d0 _$E515
 // DATA: STBC 0x0098b220
 GraphicsMenuInfo *graphicsMenuInfo = new GraphicsMenuInfo;
 
@@ -280,7 +280,7 @@ detection on, it is the current mode's device and its button is disabled.
 ================
 */
 // FUNCTION: STBC 0x00552c90 ?GetDevicesMenu@GraphicsMenu@@QAEPAVSTMenu@@XZ
-// PARKED: 89.1, complete; same calls, branches and frame, register allocation only: retail reuses the mode register for its device name and keeps the list position in eax where this build uses ecx and edx
+// PARKED: 97.9, complete; scratch registers only, after the AddChild: retail loads the vtable into eax and the detect flag through ecx/al where this build uses edx and eax/cl
 STMenu *GraphicsMenu::GetDevicesMenu( void ) {
 	NiD3DRender *renderer = (NiD3DRender *)(NiRender *)UtopiaApp::GetRenderer();
 	if ( renderer == NULL ) {
@@ -290,7 +290,7 @@ STMenu *GraphicsMenu::GetDevicesMenu( void ) {
 	GraphicsModeInfo *mode = GraphicsModeInfo::GetCurrentMode();
 	Ni3DDeviceDesc *current = renderer->GetCurrentDeviceDesc();
 	if ( graphicsMenuInfo->detect ) {
-		mode->SetDevice( current->name );
+		mode->SetDevice( current->GetName() );
 	}
 
 	char buffer[256];
@@ -370,7 +370,6 @@ current mode takes the size.
 ================
 */
 // FUNCTION: STBC 0x005530e0 ?GetResolutionMenu@GraphicsMenu@@QAEPAVSTMenu@@XZ
-// PARKED: frame and registers: retail's slots run index, maxWidth, renderer, pos (pos sharing a slot with a renderer value) where this build sorts pos before maxWidth; control flow and saves agree
 STMenu *GraphicsMenu::GetResolutionMenu( void ) {
 	NiD3DRender *renderer = (NiD3DRender *)(NiRender *)UtopiaApp::GetRenderer();
 	if ( renderer == NULL ) {
@@ -391,7 +390,7 @@ STMenu *GraphicsMenu::GetResolutionMenu( void ) {
 	if ( graphicsMenuInfo->detect ) {
 		sprintf( buffer, " [%u x %u]", renderer->GetBackbufferWidth(), renderer->GetBackbufferHeight() );
 	} else {
-		sprintf( buffer, " [%u x %u]", mode->width, mode->GetHeight() );
+		sprintf( buffer, " [%u x %u]", mode->GetWidth(), mode->GetHeight() );
 	}
 	TGString size( buffer );
 	STMenu *menu = new STMenu( &( *graphicsMenuInfo->database->GetString( "Resolution" ) + size ), STMF_DEFAULTS, NULL, NULL );
@@ -426,14 +425,14 @@ STMenu *GraphicsMenu::GetResolutionMenu( void ) {
 				if ( renderer->GetBackbufferWidth() == displayMode->width && renderer->GetBackbufferHeight() == displayMode->height ) {
 					button->SetDisabled();
 					menu->SetFocus( button, true );
-					mode->width = renderer->GetBackbufferWidth();
-					mode->height = renderer->GetBackbufferHeight();
+					mode->SetWidth( renderer->GetBackbufferWidth() );
+					mode->SetHeight( renderer->GetBackbufferHeight() );
 				}
-			} else if ( mode->width == displayMode->width && (unsigned int)mode->GetHeight() == displayMode->height ) {
+			} else if ( mode->GetWidth() == displayMode->width && (unsigned int)mode->GetHeight() == displayMode->height ) {
 				menu->SetFocus( button, true );
 			}
+			index++;
 		}
-		index++;
 	}
 	if ( index < 1 ) {
 		menu->SetDisabled();
@@ -617,7 +616,6 @@ bits, only devices that render 32 bits.
 ================
 */
 // FUNCTION: STBC 0x00553c70
-// PARKED: complete; inline budget: retail calls operator='s RemoveHead out of line, which needs operator='s share below 100 (ours 187): 88 to 137 more units spent before it; no evidence-backed site of that cost found
 void GraphicsMenu::DeviceChangeHandler( TGEvent *event ) {
 	NiD3DRender *renderer = (NiD3DRender *)(NiRender *)UtopiaApp::GetRenderer();
 	if ( renderer == NULL ) {
@@ -640,7 +638,7 @@ void GraphicsMenu::DeviceChangeHandler( TGEvent *event ) {
 				Ni3DDeviceDesc *desc = new Ni3DDeviceDesc;
 				*desc = *device;
 				mode->SetDesc( desc );
-				mode->SetDevice( device->name );
+				mode->SetDevice( device->GetName() );
 				graphicsMenuInfo->detect = false;
 				ChangeDisplayMode();
 				return;
@@ -660,12 +658,12 @@ to the top window.
 ================
 */
 // FUNCTION: STBC 0x00553f60
-// PARKED: 68.7, complete; register allocation: retail keeps this in ebp and the event in ebx and spills the top window to the frame, this build keeps the top window in ebx and spills this
 void GraphicsMenu::ResolutionChangePreHandler( TGEvent *event ) {
 	TGLocalizationDatabase *database = g_kLocalizationManager.Load( "data/TGL/Options.TGL", true );
 	TGString *message = database->GetString( "Change Res Help" );
 	TopWindow *topWindow = TopWindow::GetTopWindow();
-	ModalDialogWindow *dialog = (ModalDialogWindow *)topWindow->FindMainWindow( MWT_MODAL_DIALOG );
+	// MATCH-PENDING: R17, the dialog is looked up through TopWindow::GetTopWindow() again although topWindow, declared on the line above, holds it: the spelling takes one reference from the local so that it goes to a frame slot, with this in ebp and the event in ebx as in retail; the unit's other dialog lookup is spelled this way, but nothing here beyond the registers shows it (user's ruling, 2026-12-05)
+	ModalDialogWindow *dialog = (ModalDialogWindow *)TopWindow::GetTopWindow()->FindMainWindow( MWT_MODAL_DIALOG );
 
 	TGIntEvent *okEvent = new TGIntEvent;
 	okEvent->SetEventType( ET_GRAPHICS_RESOLUTION_CHANGE_STAGE2 );
@@ -718,8 +716,8 @@ bool GraphicsMenu::ChangeDisplayMode( void ) {
 			rect.top = 0;
 			rect.right = width;
 			rect.bottom = height;
-			DWORD style = GetWindowLongA( NiApplication::application->GetAppWindow()->GetWindow(), GWL_STYLE );
-			AdjustWindowRectEx( &rect, style, FALSE, GetWindowLongA( NiApplication::application->GetAppWindow()->GetWindow(), GWL_EXSTYLE ) );
+			DWORD style = GetWindowLongA( NiApplication::application->GetWindowReference(), GWL_STYLE );
+			AdjustWindowRectEx( &rect, style, FALSE, GetWindowLongA( NiApplication::application->GetWindowReference(), GWL_EXSTYLE ) );
 			if ( ( rect.right <= screenWidth && rect.bottom <= screenHeight ) || width == 640 ) {
 				break;
 			}
@@ -737,14 +735,14 @@ bool GraphicsMenu::ChangeDisplayMode( void ) {
 				height = 1024;
 			}
 		}
-		MoveWindow( NiApplication::application->GetAppWindow()->GetWindow(), 0, 0, rect.right - rect.left, rect.bottom - rect.top, TRUE );
+		MoveWindow( NiApplication::application->GetWindowReference(), 0, 0, rect.right - rect.left, rect.bottom - rect.top, TRUE );
 		mode->width = width;
 		mode->height = height;
 	}
 
 	g_kUtopiaModule.ReleaseRenderer();
 	NiD3DRender *renderer = NiD3DRender::Create( fullScreen, width, height, flags, window,
-		NiApplication::application->GetAppWindow()->GetWindow(), desc );
+		NiApplication::application->GetWindowReference(), desc );
 	graphicsMenuInfo->modeWasChanged = true;
 	graphicsMenuInfo->detect = true;
 	if ( renderer == NULL ) {
@@ -758,9 +756,9 @@ bool GraphicsMenu::ChangeDisplayMode( void ) {
 			g_kEventManager.AddEvent( quitEvent );
 			return false;
 		}
-		renderer = NiD3DRender::Create( 1, width, height, flags, window, NiApplication::application->GetAppWindow()->GetWindow(), desc );
+		renderer = NiD3DRender::Create( 1, width, height, flags, window, NiApplication::application->GetWindowReference(), desc );
 		if ( renderer == NULL ) {
-			renderer = NiD3DRender::Create( 1, width, height, 8, window, NiApplication::application->GetAppWindow()->GetWindow(), desc );
+			renderer = NiD3DRender::Create( 1, width, height, 8, window, NiApplication::application->GetWindowReference(), desc );
 			if ( renderer == NULL ) {
 				graphicsMenuInfo->weAreUndoing = true;
 				ChangeDisplayMode();
@@ -887,27 +885,24 @@ anything else 16 | 2 (the flags' names are unknown).
 ================
 */
 // FUNCTION: STBC 0x005546f0
-// PARKED: each mode written out as GetChosenModeWindow's arms; retail loads the current mode before the first test (into the register the undo and cancel arms then reuse for their depth), this build reads it in the last arm
 int GraphicsMenu::GetChosenModeFlags( void ) {
+	GraphicsModeInfo *currentMode = GraphicsModeInfo::GetCurrentMode();
 	if ( graphicsMenuInfo->weAreUndoing ) {
-		int colorDepth = graphicsMenuInfo->undoMode.GetColorDepth();
-		int flags = ( colorDepth == 16 ) ? 8 : 16;
-		if ( colorDepth == 16 ) {
+		int flags = ( graphicsMenuInfo->undoMode.GetColorDepth() == 16 ) ? 8 : 16;
+		if ( graphicsMenuInfo->undoMode.GetColorDepth() == 16 ) {
 			return flags | 1;
 		}
 		return flags | 2;
 	}
 	if ( graphicsMenuInfo->weAreCanceling ) {
-		int colorDepth = graphicsMenuInfo->oldMode.GetColorDepth();
-		int flags = ( colorDepth == 16 ) ? 8 : 16;
-		if ( colorDepth == 16 ) {
+		int flags = ( graphicsMenuInfo->oldMode.GetColorDepth() == 16 ) ? 8 : 16;
+		if ( graphicsMenuInfo->oldMode.GetColorDepth() == 16 ) {
 			return flags | 1;
 		}
 		return flags | 2;
 	}
-	int colorDepth = GraphicsModeInfo::GetCurrentMode()->GetColorDepth();
-	int flags = ( colorDepth == 16 ) ? 8 : 16;
-	if ( colorDepth == 16 ) {
+	int flags = ( currentMode->GetColorDepth() == 16 ) ? 8 : 16;
+	if ( currentMode->GetColorDepth() == 16 ) {
 		return flags | 1;
 	}
 	return flags | 2;
@@ -925,20 +920,20 @@ window full screen.
 HWND GraphicsMenu::GetChosenModeWindow( void ) {
 	if ( graphicsMenuInfo->weAreUndoing ) {
 		if ( graphicsMenuInfo->undoMode.IsWindowed() ) {
-			return NiApplication::application->GetAppWindow()->GetRenderWindow();
+			return NiApplication::application->GetRenderWindowReference();
 		}
-		return NiApplication::application->GetAppWindow()->GetWindow();
+		return NiApplication::application->GetWindowReference();
 	}
 	if ( graphicsMenuInfo->weAreCanceling ) {
 		if ( graphicsMenuInfo->oldMode.IsWindowed() ) {
-			return NiApplication::application->GetAppWindow()->GetRenderWindow();
+			return NiApplication::application->GetRenderWindowReference();
 		}
-		return NiApplication::application->GetAppWindow()->GetWindow();
+		return NiApplication::application->GetWindowReference();
 	}
 	if ( GraphicsModeInfo::GetCurrentMode()->IsWindowed() ) {
-		return NiApplication::application->GetAppWindow()->GetRenderWindow();
+		return NiApplication::application->GetRenderWindowReference();
 	}
-	return NiApplication::application->GetAppWindow()->GetWindow();
+	return NiApplication::application->GetWindowReference();
 }
 
 /*
@@ -973,7 +968,7 @@ void GraphicsMenu::Unknown5547F0( void ) {
 	float height = GetHeight();
 	STSubPane *subPane = new STSubPane( DEFAULT_ST_INDENT_VERT, true );
 	subPane->Resize( width, height, false );
-	TGPane::InsertChild( 0x7FFFFFFF, subPane, 0.0f, 0.0f, false );
+	TGPane::InsertChild( BIGGEST_POSITIVE_INT, subPane, 0.0f, 0.0f, false );
 }
 
 /*

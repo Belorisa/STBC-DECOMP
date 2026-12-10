@@ -53,6 +53,9 @@ struct PrecreatedShip {
 // GetObjType's value for a Mission.
 #define CT_MISSION			0x80D0
 
+// The first event type the mission hands its script (the SWIG constant).
+#define ET_FIRST_MISSION_SCRIPT_EVENT	0x80C001
+
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x004082d0 ??_GMission@@UAEPAXI@Z
 // FUNCTION: STBC 0x00408300 ??1Mission@@UAE@XZ

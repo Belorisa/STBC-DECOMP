@@ -87,9 +87,9 @@ int Py_FrozenFlag; /* Needed by getpath.c */
 // DATA: STBC 0x0099ee34
 static int initialized = 0;
 
-/* TG: retail .bss holds a zero-initialised int at 0x99EE38, between
-   initialized (0x99EE34) and default_home (0x99EE3C).  Py_Unknown74BBF0
-   counts it up and down and Py_Unknown74BC10 tests it.  Named from the
+/* TG: a zero-initialised int at 0x99EE38, between initialized
+   (0x99EE34) and default_home (0x99EE3C).  Py_AdjustSecureLevel
+   counts it up and down and Py_IsSecure tests it.  Named from the
    errors builtin open() raises while it is positive ("Securelevel
    prevents file IO.", "Securelevel prevents file writing."). */
 // DATA: STBC 0x0099ee38
@@ -615,24 +615,24 @@ PyRun_SimpleString(command)
 	char *command;
 {
 	PyObject *m, *d, *v;
-	/* TG: retail brackets the body with Py_Unknown74BBF0(1) / (0) */
-	Py_Unknown74BBF0(1);
+	/* TG: the body runs at a raised securelevel */
+	Py_AdjustSecureLevel(1);
 	m = PyImport_AddModule("__main__");
 	if (m == NULL) {
-		Py_Unknown74BBF0(0);
+		Py_AdjustSecureLevel(0);
 		return -1;
 	}
 	d = PyModule_GetDict(m);
 	v = PyRun_String(command, Py_file_input, d, d);
 	if (v == NULL) {
 		PyErr_Print();
-		Py_Unknown74BBF0(0);
+		Py_AdjustSecureLevel(0);
 		return -1;
 	}
 	Py_DECREF(v);
 	if (Py_FlushLine())
 		PyErr_Clear();
-	Py_Unknown74BBF0(0);
+	Py_AdjustSecureLevel(0);
 	return 0;
 }
 
@@ -1223,13 +1223,14 @@ Py_FdIsInteractive(fp, filename)
 	       (strcmp(filename, "???") == 0);
 }
 
-/* TG: added after Py_FdIsInteractive (retail 0x74BBF0).  It counts nested
-   entries: called with nonzero before running Python code and with zero
-   afterwards.  Name unknown. */
+/* TG: added after Py_FdIsInteractive (retail 0x74BBF0).  Raises
+   securelevel by one before Python code runs (enter nonzero) and lowers it
+   afterwards (zero), so the denial of file IO nests (PyRun_SimpleString,
+   PyEmbedLock).  (name invented) */
 
 // FUNCTION: STBC 0x0074bbf0
 void
-Py_Unknown74BBF0(enter)
+Py_AdjustSecureLevel(enter)
 	int enter;
 {
 	if (enter)
@@ -1238,14 +1239,14 @@ Py_Unknown74BBF0(enter)
 		securelevel--;
 }
 
-/* TG: added after Py_Unknown74BBF0 (retail 0x74BC10).  Nonzero while the
-   counter is positive; builtin_open then refuses with "Securelevel
-   prevents file IO.", so the counter acts as a security level.  Name
-   unknown. */
+/* TG: added after Py_AdjustSecureLevel (retail 0x74BC10).  Nonzero while
+   securelevel is positive; builtin_open then refuses with "Securelevel
+   prevents file IO.".  (name invented: neither function is in Python
+   1.5.2, and nothing names them.) */
 
 // FUNCTION: STBC 0x0074bc10
 int
-Py_Unknown74BC10()
+Py_IsSecure()
 {
 	return securelevel > 0;
 }

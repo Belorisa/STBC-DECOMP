@@ -284,7 +284,7 @@ again when the effect state or the vertex color lighting changed.
 ================
 */
 // FUNCTION: STBC 0x7D1950
-void D3DLightState::SetState( NiDynamicEffectState *effects, bool textured, NiTextureModeProperty *textureMode, NiVertexColorProperty *vertexColor ) {
+void D3DLightState::SetState( NiDynamicEffectState *effects, bool textured, const NiTextureModeProperty *textureMode, const NiVertexColorProperty *vertexColor ) {
 	applyMode = textureMode->GetApplyMode();
 	if ( textured && applyMode == NiTextureModeProperty::APPLY_REPLACE ) {
 		if ( lighting ) {
@@ -368,12 +368,12 @@ its place in the enabled list.
 ================
 */
 // FUNCTION: STBC 0x7D1B00
-void D3DLightState::RemoveLight( NiLight *light ) {
+void D3DLightState::RemoveLight( const NiLight &light ) {
 	D3DLightState::LightObj *entry = 0;
-	entries.GetAt( light->GetIndex(), entry );
-	entries.RemoveAt( light->GetIndex() );
+	entries.GetAt( light.GetIndex(), entry );
+	entries.RemoveAt( light.GetIndex() );
 	delete entry;
 
-	device->LightEnable( light->GetIndex(), FALSE );
-	lights.Remove( light );
+	device->LightEnable( light.GetIndex(), FALSE );
+	lights.Remove( (NiLight *)&light );
 }

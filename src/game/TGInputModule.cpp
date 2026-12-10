@@ -197,6 +197,9 @@ void TGInputModule::Initialize( void ) {
 /*
 ================
 TGInputModule::Load
+
+At each game load: the input handlers (none) and Unknown6E3E30, which is
+empty.
 ================
 */
 // FUNCTION: STBC 0x006e39b0
@@ -208,6 +211,8 @@ void TGInputModule::Load( void ) {
 /*
 ================
 TGInputModule::Update
+
+Each frame: the mouse cursor follows the mouse.
 ================
 */
 // FUNCTION: STBC 0x006e39d0
@@ -218,6 +223,8 @@ void TGInputModule::Update( void ) {
 /*
 ================
 TGInputModule::Unload
+
+Nothing to do at the unload.
 ================
 */
 // FUNCTION: STBC 0x006e39e0
@@ -227,6 +234,8 @@ void TGInputModule::Unload( void ) {
 /*
 ================
 TGInputModule::Terminate
+
+At the shutdown: the input manager lets the devices go.
 ================
 */
 // FUNCTION: STBC 0x006e39f0
@@ -237,6 +246,8 @@ void TGInputModule::Terminate( void ) {
 /*
 ================
 TGInputModule::RegisterClasses
+
+Files the creators of the input event classes by their class types.
 ================
 */
 // FUNCTION: STBC 0x006e3a00
@@ -290,6 +301,8 @@ TGObject *TGInputModule::CreateTGGamepadEvent( long id ) {
 /*
 ================
 TGInputModule::RegisterHandlerNames
+
+The input module has no handlers of its own.
 ================
 */
 // FUNCTION: STBC 0x006e3e10
@@ -308,6 +321,8 @@ void TGInputModule::RegisterHandlers( void ) {
 /*
 ================
 TGInputModule::Unknown6E3E30
+
+Empty in this release; Load calls it.
 ================
 */
 // FUNCTION: STBC 0x006e3e30

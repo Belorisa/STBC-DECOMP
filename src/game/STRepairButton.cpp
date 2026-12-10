@@ -354,7 +354,7 @@ void STRepairButton::Layout( void ) {
 	if ( ( flags & STBF_FILL_PARENT_WIDTH ) && parent != NULL ) {
 		Resize( parent->GetWidth() - indent - icon->GetWidth(), text->GetHeight() + DEFAULT_ST_INDENT_VERT * 4.0f, false );
 	}
-	if ( flags & STBF_SIZE_TO_TEXT ) {
+	if ( flags & STBSF_SIZE_TO_TEXT ) {
 		Resize( GetWidth(), GetHeight(), false );
 	}
 
@@ -399,7 +399,7 @@ void STRepairButton::Resize( float width, float height, bool layout ) {
 	float rightWidth = rightEndCap->GetWidth();
 	float bodyWidth;
 
-	if ( flags & STBF_SIZE_TO_TEXT ) {
+	if ( GetFlags() & STBSF_SIZE_TO_TEXT ) {
 		newHeight = text->GetHeight() + DEFAULT_ST_INDENT_VERT * 2.0f;
 		leftWidth *= newHeight / leftEndCap->GetHeight();
 		rightWidth *= newHeight / rightEndCap->GetHeight();
@@ -408,12 +408,12 @@ void STRepairButton::Resize( float width, float height, bool layout ) {
 	} else {
 		bodyWidth = width - leftWidth - DEFAULT_ST_INDENT_HORIZ * 2.0f - marker->GetWidth() - rightWidth;
 	}
-	if ( flags & STBF_FILL_PARENT_WIDTH ) {
+	if ( GetFlags() & STBF_FILL_PARENT_WIDTH ) {
 		newHeight = text->GetHeight() + DEFAULT_ST_INDENT_VERT * 2.0f;
 		leftWidth = newHeight / leftEndCap->GetHeight() * leftEndCap->GetWidth();
 		rightWidth = newHeight / rightEndCap->GetHeight() * rightEndCap->GetWidth();
-		if ( parent != NULL ) {
-			float available = parent->GetWidth() - DEFAULT_ST_INDENT_HORIZ - icon->GetWidth();
+		if ( GetParent() != NULL ) {
+			float available = GetParent()->GetWidth() - DEFAULT_ST_INDENT_HORIZ - icon->GetWidth();
 			bodyWidth = available - leftWidth - DEFAULT_ST_INDENT_HORIZ * 2.0f - marker->GetWidth() - rightWidth;
 			newWidth = icon->GetWidth() + DEFAULT_ST_INDENT_HORIZ + available;
 		}

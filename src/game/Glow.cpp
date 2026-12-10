@@ -126,19 +126,27 @@ its flag set is skipped.
 ================
 */
 // FUNCTION: STBC 0x004df290
-// DRAFT: inline budget: retail expands IsEmpty but calls its NiPointer( 0 ) and the loop's NiPointer copy, assignment and destructor out of line; the extra data search keeps NiIsExactKindOf's NULL test apart (as OBBForest::AddShapes)
 bool GlowAccumulator::RegisterObject( NiAVObject *geometry ) {
 	NiRender *renderer = camera->GetRenderer();
 
+	GlowPass *pass = NULL;
 	NiExtraData *extra = geometry->GetExtraData();
-	while ( extra != NULL && !NiIsExactKindOf( GlowPass, extra ) ) {
-		extra = extra->GetNext();
+	if ( extra != NULL ) {
+		while ( true ) {
+			if ( NiIsExactKindOf( GlowPass, extra ) ) {
+				pass = (GlowPass *)extra;
+				break;
+			}
+			extra = extra->GetNext();
+			if ( extra == NULL ) {
+				break;
+			}
+		}
 	}
-	GlowPass *pass = (GlowPass *)extra;
 
 	NiPropertyList *list;
 	if ( pass != NULL ) {
-		if ( pass->unknown14 ) {
+		if ( pass->skipGlow ) {
 			return true;
 		}
 		list = &pass->properties;
@@ -156,7 +164,7 @@ bool GlowAccumulator::RegisterObject( NiAVObject *geometry ) {
 	geometry->Display( camera );
 
 	renderer->SetEffectState( effects );
-	renderer->SetSorter( sorter );
+	renderer->SetSorter( this );
 
 	renderer->GetPropertyState()->SwapProperties( *list );
 	return true;
@@ -191,12 +199,13 @@ can't be made or drawn into.
 ================
 */
 // FUNCTION: STBC 0x004df510
-// DRAFT: inline budget, then registers: retail expands one more NiColor constructor (in the fog constructor at site 114, share 46 against 47) and one more DecRefCount (site 185, share 63 against 66); c2trace --whatif flips exactly those two with own cost +89 to about +180 tuples (ours 4763): retail's body is that much costlier, or has fewer inline sites after them; retail also keeps 0 in edi from the start
+// PARKED: inline budget: retail expands the shrink loop's texture DecRefCount (site 185, share 66 against 68: >= 91 more budget left there, about +46 own cost, or two fewer sites after it); the source walkers' set-up is scheduled after the loop's own induction set-up in retail, and the blur alpha's flags take eax (or al) in retail, edx in ours
 GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 	GlowRenderer *glow = new GlowRenderer;
 	glow->renderer = NiDynamicCast( NiD3DRender, renderer_ );
 	if ( glow->renderer == NULL ) {
-		goto fail;
+		delete glow;
+		return NULL;
 	}
 
 	{
@@ -222,21 +231,24 @@ GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 	}
 	glow->frameBuffers[0] = glow->renderer->CreateOffscreenFramebuffer( 256, 256 );
 	if ( glow->frameBuffers[0] == 0 ) {
-		goto fail;
+		delete glow;
+		return NULL;
 	}
 	glow->frameBuffers[1] = glow->renderer->CreateOffscreenFramebuffer( 128, 128 );
 	glow->frameBuffers[2] = glow->renderer->CreateOffscreenFramebuffer( 64, 64 );
 	glow->frameBuffers[3] = glow->renderer->CreateOffscreenFramebuffer( 32, 32 );
 	glow->frameBuffers[4] = glow->renderer->CreateOffscreenFramebuffer( 256, 256 );
 	if ( glow->frameBuffers[1] == 0 || glow->frameBuffers[2] == 0 || glow->frameBuffers[3] == 0 || glow->frameBuffers[4] == 0 ) {
-		goto fail;
+		delete glow;
+		return NULL;
 	}
 
 	bool is16Bit;
 	for ( i = 0; i < 5; i++ ) {
 		if ( !glow->renderer->SetCurrentFramebuffer( glow->frameBuffers[i] ) ) {
 			glow->renderer->SetCurrentFramebuffer( 0 );
-			goto fail;
+			delete glow;
+			return NULL;
 		}
 		is16Bit = glow->renderer->GetBackbufferBitsPerPixel() == 16;
 		glow->images[i] = (NiImage *)glow->renderer->GetBuffer( 2 );
@@ -342,6 +354,8 @@ GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 		material->SetEmittance( NiColor( 1.0f, 1.0f, 1.0f ) );
 		material->SetAlpha( 1.0f / samples * gain );
 		float size = 128.0f;
+		// each pass draws from the image of the frame buffer before it
+		NiPointer<NiImage> *shrinkSource = glow->images;
 		for ( pass = 0; pass < 3; pass++ ) {
 			vertices = new NiPoint3[samples * 4];
 			textures = new NiPoint2[samples * 4];
@@ -359,12 +373,14 @@ GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 				textures[vertex + 1] = NiPoint2( u + 1.0f, v + 1.0f );
 				textures[vertex + 2] = NiPoint2( u + 1.0f, v );
 				textures[vertex + 3] = NiPoint2( u, v );
-				*triangle++ = vertex;
-				*triangle++ = vertex + 1;
-				*triangle++ = vertex + 2;
-				*triangle++ = vertex + 2;
-				*triangle++ = vertex + 3;
-				*triangle++ = vertex;
+				triangle[0] = vertex;
+				triangle[1] = vertex + 1;
+				triangle[2] = vertex + 2;
+				triangle += 3;
+				triangle[0] = vertex + 2;
+				triangle[1] = vertex + 3;
+				triangle[2] = vertex;
+				triangle += 3;
 				vertex += 4;
 			}
 			glow->shapes[pass] = new NiTriShape( samples * 4, vertices, NULL, NULL, textures, samples * 2, triangles );
@@ -373,7 +389,7 @@ GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 			glow->shapes[pass]->AttachProperty( material );
 			glow->shapes[pass]->AttachProperty( alpha );
 			NiPointer<NiTextureProperty> texture = new NiTextureProperty;
-			texture->SetImage( glow->images[pass] );
+			texture->SetImage( *shrinkSource++ );
 			glow->shapes[pass]->AttachProperty( texture );
 			glow->shapes[pass]->Update( 0.0f );
 			glow->shapes[pass]->UpdateProperties();
@@ -387,6 +403,8 @@ GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 			alpha->SetSrcBlendMode( NiAlphaProperty::ALPHA_SRCALPHA );
 			alpha->SetDestBlendMode( NiAlphaProperty::ALPHA_ONE );
 			int samples = 5;
+			// from the smallest image back up to the 128-pixel one
+			NiPointer<NiImage> *blurSource = &glow->images[3];
 			if ( is16Bit ) {
 				samples = 1;
 			}
@@ -407,12 +425,14 @@ GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 					textures[vertex + 1] = NiPoint2( u + 1.0f, v + 1.0f );
 					textures[vertex + 2] = NiPoint2( u + 1.0f, v );
 					textures[vertex + 3] = NiPoint2( u, v );
-					*triangle++ = vertex;
-					*triangle++ = vertex + 1;
-					*triangle++ = vertex + 2;
-					*triangle++ = vertex + 2;
-					*triangle++ = vertex + 3;
-					*triangle++ = vertex;
+					triangle[0] = vertex;
+					triangle[1] = vertex + 1;
+					triangle[2] = vertex + 2;
+					triangle += 3;
+					triangle[0] = vertex + 2;
+					triangle[1] = vertex + 3;
+					triangle[2] = vertex;
+					triangle += 3;
 					vertex += 4;
 				}
 				glow->shapes[pass + 3] = new NiTriShape( samples * 4, vertices, NULL, NULL, textures, samples * 2, triangles );
@@ -429,7 +449,8 @@ GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 				glow->shapes[pass + 3]->AttachProperty( textureMode );
 				glow->shapes[pass + 3]->AttachProperty( vertexColor );
 				NiPointer<NiTextureProperty> texture = new NiTextureProperty;
-				texture->SetImage( glow->images[3 - pass] );
+				texture->SetImage( *blurSource );
+				blurSource--;
 				glow->shapes[pass + 3]->AttachProperty( texture );
 				glow->shapes[pass + 3]->Update( 0.0f );
 				glow->shapes[pass + 3]->UpdateProperties();
@@ -437,10 +458,6 @@ GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 		}
 		return glow;
 	}
-
-fail:
-	delete glow;
-	return NULL;
 }
 
 /*

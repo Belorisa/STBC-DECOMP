@@ -242,7 +242,7 @@ none did. The click counts as handled.
 // FUNCTION: STBC 0x0051b630
 void STCharacterMenu::ButtonClickedHandler( TGBoolEvent *event ) {
 	SetNotSelected( false );
-	for ( TGPane *pane = parent; pane != NULL && pane != TopWindow::GetTopWindow(); pane = pane->GetParent() ) {
+	for ( TGPane *pane = GetParent(); pane != NULL && pane != TopWindow::GetTopWindow(); pane = pane->GetParent() ) {
 		event->SetDestination( pane );
 		pane->ProcessEvent( event );
 		if ( event->GetBool() ) {

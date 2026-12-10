@@ -131,7 +131,7 @@ public:
 protected:
 	NiTArray<char *>	names;			// 0x14 the names given (element type inferred from AddName)
 	NiTArray<ObjectClass *>	activeObjects;	// 0x2C the objects present (GetNumActiveObjects; AddActiveObject; name invented)
-	long			unknown44;			// 0x44 -1 after construction
+	long			lastChangedUpdate;			// 0x44 the update PostCountChanged last posted on; -1 after construction (name invented)
 	unsigned char	eventFlags;			// 0x48 SetEventFlag's bits
 
 	static TGEventHandlerTable	classHandlers;		// invented name

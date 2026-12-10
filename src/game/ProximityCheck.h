@@ -32,6 +32,13 @@ class ProximityManager;
 // getters that return "ProximityCheck").
 #define CT_PROXIMITY_CHECK		0x8125
 
+// When an object on the check list triggers the check: inside its sphere or
+// outside it; an object not on the list has the invalid type (the App
+// module's SWIG constants ProximityCheck_TT_*).
+#define TT_INSIDE				0
+#define TT_OUTSIDE				1
+#define TT_INVALID				2
+
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class TGEvent;
 class TGEventHandlerObject;

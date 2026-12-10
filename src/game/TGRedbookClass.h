@@ -24,7 +24,9 @@
 #ifndef __TGREDBOOKCLASS_H__
 #define __TGREDBOOKCLASS_H__
 
-#define TGREDBOOK_MAX_TRACKS	30
+// The tracks the class keeps the lengths of (the App module's SWIG
+// constant TGRedbookClass_MAX_CD_TRACKS).
+#define MAX_CD_TRACKS			30
 
 class TGRedbookClass {
 public:
@@ -45,7 +47,7 @@ protected:
 	unsigned long	endTime;							// 0x00 game time at which the track ends (invented name)
 	unsigned long	savedVolume;						// 0x04 the CD output's volume when opened; -1 when it has none (invented name)
 	unsigned int	device;								// 0x08 the MCI device; 0 when closed (invented name)
-	unsigned long	trackLengths[TGREDBOOK_MAX_TRACKS];	// 0x0C the length of track n at [n - 1], as minutes, seconds and frames (invented name)
+	unsigned long	trackLengths[MAX_CD_TRACKS];	// 0x0C the length of track n at [n - 1], as minutes, seconds and frames (invented name)
 	int				currentTrack;						// 0x84 the track playing; 0 when none (invented name)
 	int				numTracks;							// 0x88 (invented name)
 	bool			finished;							// 0x8C the track ended and does not loop (invented name)

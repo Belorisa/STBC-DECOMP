@@ -60,12 +60,13 @@ public:
 		GET_FLOAT_EVENT
 	};
 
-	// BindKey's flags (the bits it tests; the names are invented, and the
-	// wrappers' default of 1 sets a bit BindKey doesn't read).
+	// BindKey's flags (the bits it tests: the App module's SWIG constants
+	// KeyboardBinding_KBT_*; the wrappers' default of 1, KBT_MANY_TO_MANY,
+	// sets a bit BindKey doesn't read).
 	enum bindFlags_t {
-		BIND_REPLACE			= 0x02,		// the key's other bindings go
-		BIND_UNBIND_OTHER_KEYS	= 0x04,		// the binding goes from every other key
-		BIND_LOCK_KEY			= 0x08		// the key joins the locked keys, which BindKey won't rebind
+		KBT_SINGLE_EVENT_TO_KEY	= 0x02,		// the key's other bindings go
+		KBT_SINGLE_KEY_TO_EVENT	= 0x04,		// the binding goes from every other key
+		KBT_LOCKOUT_CHANGE		= 0x08		// the key joins the locked keys, which BindKey won't rebind
 	};
 
 					KeyboardBinding( void );
@@ -84,7 +85,8 @@ public:
 	void	FindKeyString( TGString *, int, int, float, char open, char separator, char close );
 	void	ClearBinding( int, int, float );
 	void	GenerateMappingFile( void );
-	void	Unknown55AF50( void );
+	// Deletes every binding and forgets the locked keys (name invented).
+	void	ClearAllBindings( void );
 	void	RebuildMappingFromFile( char * );
 
 	// Sends the events bound to the key in the key state, then those of the
@@ -96,7 +98,7 @@ public:
 protected:
 	// 0x00-0x1B are not modelled yet.
 	int				maxBoundKeys;			// 0x00
-	NiTList<int>	unknown04;			// 0x04 the locked keys (BindKey's BIND_LOCK_KEY); two items per block (the constructor 0x559860); its AllocNode is NiTList<int>'s (0x486880), shared with TGInputManager::keysDown
+	NiTList<int>	lockedKeys;			// 0x04 (name invented) the locked keys (BindKey's BIND_LOCK_KEY); two items per block (the constructor 0x559860); its AllocNode is NiTList<int>'s (0x486880), shared with TGInputManager::keysDown
 	NiTMap<int, NiTList<KeyBind *> *>	keyBinds;	// 0x1C the bindings of each key (invented name)
 
 	// Declared for the SWIG wrappers that call them.

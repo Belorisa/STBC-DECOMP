@@ -254,8 +254,8 @@ void SequenceAI::AddAI( ArtificialIntelligence *ai ) {
 	memcpy( newAIs, ais, count * sizeof( ArtificialIntelligence * ) );
 	delete [] ais;
 	ais = newAIs;
-	ais[count] = ai->VirtualSlot13();
-	ais[count]->SetParentID( id );
+	ais[count] = ai->GetOptimizedVersion();
+	ais[count]->SetParentID( GetID() );
 	count++;
 }
 
@@ -323,7 +323,7 @@ SequenceAI::GetFocusAIs
 */
 // FUNCTION: STBC 0x00492a90
 void SequenceAI::GetFocusAIs( NiTList<ArtificialIntelligence *> &ais_ ) {
-	if ( focus ) {
+	if ( HasFocus() ) {
 		ais_.AddTail( this );
 		for ( int i = 0; i < count; i++ ) {
 			if ( ais[i]->HasFocus() ) {
@@ -371,7 +371,7 @@ SequenceAI::GotFocus
 */
 // FUNCTION: STBC 0x00492c20
 void SequenceAI::GotFocus( void ) {
-	AILog log( "SequenceAI(%s)::GotFocus", name );
+	AILog log( "SequenceAI(%s)::GotFocus", GetName() );
 	focus = true;
 }
 
@@ -398,7 +398,7 @@ SequenceAI::IsInterruptable
 bool SequenceAI::IsInterruptable( void ) {
 	bool result = true;
 	result &= interruptable;
-	if ( result && active && current >= 0 && current < count ) {
+	if ( result && IsActive() && current >= 0 && current < count ) {
 		result &= ais[current]->IsInterruptable();
 	}
 	return result;

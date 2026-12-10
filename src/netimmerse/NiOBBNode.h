@@ -62,6 +62,7 @@ public:
 
 	// Gamebryo 1.2.2's accessors (NiOBBNode.inl)
 	bool					HasChildren() const { return left || right; }
+	const NiOBBox &			GetBox() const { return box; }
 	NiOBBNode *				GetLeft() { return left; }
 	NiOBBNode *				GetRight() { return right; }
 	void					TransformBox( const NiMatrix3 &rotate, const NiPoint3 &translate, float scale ) { box.Transform( rotate, translate, scale ); }
@@ -77,25 +78,25 @@ protected:
 	// the subtrees; the halves are partitioned into scratch, which the
 	// subtrees use as their index array
 	void					CreateRecursive( NiOBBRoot *root, const unsigned short *triList, const NiPoint3 *vertices,
-								   const NiPoint3 *worldVertices, const float *areas, const NiPoint3 *centroids, int i0,
+								   const NiPoint3 *worldVertices, float *areas, NiPoint3 *centroids, int i0,
 								   int i1, int *indices, int *scratch, int binSize );
 
 	// fits the box to the triangles: the axes are the eigenvectors of their
 	// covariance, the extents span their vertices
 	void					ComputeOBB( NiOBBRoot *root, const unsigned short *triList, const NiPoint3 *vertices,
-									const float *areas, const NiPoint3 *centroids, int i0, int i1, const int *indices );
+									float *areas, NiPoint3 *centroids, int i0, int i1, int *indices );
 
 	// the area-weighted covariance of the triangles; their mean becomes the
 	// box's center
 	NiMatrix3				ComputeCovarianceAndMean( const unsigned short *triList, const NiPoint3 *vertices,
-											   const float *areas, const NiPoint3 *centroids, int i0, int i1,
-											   const int *indices );
+											   float *areas, NiPoint3 *centroids, int i0, int i1,
+											   int *indices );
 
 	// partitions the triangles by the side of the box's center their
 	// centroids lie on along the first axis that separates them, into
 	// scratch[i0] to scratch[j0] and scratch[j1] to scratch[i1]; halves at
 	// the middle when no axis does
-	void					DivideTriangles( const NiPoint3 *centroids, int i0, int i1, const int *indices, int &j0, int &j1,
+	void					DivideTriangles( NiPoint3 *centroids, int i0, int i1, int *indices, int &j0, int &j1,
 								   int *scratch );
 
 	// reports a collision to both objects' callbacks; nonzero when either

@@ -402,6 +402,22 @@ LightObjectClass *LightObjectClass::Create( NiLight *light ) {
 
 /*
 ================
+GetUnitTurnBetween
+
+The angle, and the unit axis, of the turn that takes from onto to; a zero
+axis when they are parallel (invented: GetTurnBetween's shape, with
+UnitCross). The spot and directional lights' calls of UnitCross, Dot,
+NiACos and the axis copy go out of line only one inline level down, inside
+the share this call gets.
+================
+*/
+inline void GetUnitTurnBetween( float &angle, NiPoint3 &axis, const NiPoint3 &from, const NiPoint3 &to ) {
+	axis = to.UnitCross( from );
+	angle = NiACos( from.Dot( to ) );
+}
+
+/*
+================
 LightObjectClass::CreateNiPointLight
 
 A point light of the colour, named, with a quarter of it for ambient and
@@ -410,7 +426,6 @@ white specular; a non-negative attenuation sets the linear attenuation to
 ================
 */
 // FUNCTION: STBC 0x00432dc0 ?CreateNiPointLight@LightObjectClass@@SAPAVNiLight@@MMMMMPAD@Z
-// DRAFT: retail copies the colour through an out-of-line NiColor copy (0x4342A0) twice for the quarter-colour ambient; ours expands it
 NiLight *LightObjectClass::CreateNiPointLight( float red, float green, float blue, float dimmer, float linearAttenuation,
 											   char *name ) {
 	if ( !g_kLODModelManager.AreGlowMapsEnabled() ) {
@@ -420,8 +435,7 @@ NiLight *LightObjectClass::CreateNiPointLight( float red, float green, float blu
 		}
 	}
 	NiPointLight *light = new NiPointLight;
-	NiColor color( red, green, blue );
-	light->SetAmbientColor( color * 0.25f );
+	light->SetAmbientColor( 0.25f * NiColor( red, green, blue ) );
 	light->SetDiffuseColor( NiColor( red, green, blue ) );
 	light->SetSpecularColor( NiColor( 1.0f, 1.0f, 1.0f ) );
 	light->SetDimmer( dimmer );
@@ -442,7 +456,6 @@ angle. Without glow maps the dimmer is doubled, up to 1.
 ================
 */
 // FUNCTION: STBC 0x00432f90 ?CreateNiSpotLight@LightObjectClass@@SAPAVNiLight@@MMMMMMMMPAD@Z
-// DRAFT: retail calls UnitCross, NiMatrix3::operator= and the NiColor copy (0x4342A0) out of line; ours expands them
 NiLight *LightObjectClass::CreateNiSpotLight( float red, float green, float blue, float dimmer, float directionX, float directionY,
 											  float directionZ, float angle, char *name ) {
 	if ( !g_kLODModelManager.AreGlowMapsEnabled() ) {
@@ -452,18 +465,20 @@ NiLight *LightObjectClass::CreateNiSpotLight( float red, float green, float blue
 		}
 	}
 	NiSpotLight *light = new NiSpotLight;
-	NiPoint3 direction( directionX, directionY, directionZ );
-	NiPoint3 axis = direction.UnitCross( NiPoint3( 1.0f, 0.0f, 0.0f ) );
-	float turn = NiACos( NiPoint3( 1.0f, 0.0f, 0.0f ).Dot( direction ) );
-	if ( axis == NiPoint3::ZERO ) {
-		axis = NiPoint3( 0.0f, 1.0f, 0.0f );
+	// MATCH-PENDING: R17, exact only through the invented GetUnitTurnBetween (retail's out-of-line UnitCross and axis copy beside an expanded Dot need it one inline level down) and a bare block whose only evidence is the frame: retail's ambient colour temporaries reuse the axis and direction slots
+	{
+		NiPoint3 axis;
+		float turn;
+		GetUnitTurnBetween( turn, axis, NiPoint3( 1.0f, 0.0f, 0.0f ), NiPoint3( directionX, directionY, directionZ ) );
+		if ( axis == NiPoint3::ZERO ) {
+			axis = NiPoint3( 0.0f, 1.0f, 0.0f );
+		}
+		NiMatrix3 rotation;
+		rotation.MakeRotation( turn, axis );
+		light->SetRotate( rotation );
 	}
-	NiMatrix3 rotation;
-	rotation.MakeRotation( turn, axis );
-	light->SetRotate( rotation );
 	light->SetSpotAngle( angle * 0.5f );
-	NiColor color( red, green, blue );
-	light->SetAmbientColor( color * 0.25f );
+	light->SetAmbientColor( 0.25f * NiColor( red, green, blue ) );
 	light->SetDiffuseColor( NiColor( red, green, blue ) );
 	light->SetSpecularColor( NiColor( 1.0f, 1.0f, 1.0f ) );
 	light->SetDimmer( dimmer );
@@ -504,7 +519,6 @@ is doubled, up to 1.
 ================
 */
 // FUNCTION: STBC 0x004332f0 ?CreateNiDirectionalLight@LightObjectClass@@SAPAVNiLight@@MMMMMMMPAD@Z
-// DRAFT: retail calls UnitCross, Dot and NiACos out of line (inline budget); ours expands them and folds the x axis
 NiLight *LightObjectClass::CreateNiDirectionalLight( float red, float green, float blue, float dimmer, float directionX,
 													 float directionY, float directionZ, char *name ) {
 	if ( !g_kLODModelManager.AreGlowMapsEnabled() ) {
@@ -514,10 +528,10 @@ NiLight *LightObjectClass::CreateNiDirectionalLight( float red, float green, flo
 		}
 	}
 	NiDirectionalLight *light = new NiDirectionalLight;
-	NiPoint3 direction( directionX, directionY, directionZ );
-	NiPoint3 xAxis( 1.0f, 0.0f, 0.0f );
-	NiPoint3 axis = direction.UnitCross( xAxis );
-	float turn = NiACos( xAxis.Dot( direction ) );
+	// MATCH-PENDING: R17, exact only through the invented GetUnitTurnBetween: retail's out-of-line UnitCross, Dot and NiACos beside an expanded axis copy need them one inline level down; no evidence names the helper
+	NiPoint3 axis;
+	float turn;
+	GetUnitTurnBetween( turn, axis, NiPoint3( 1.0f, 0.0f, 0.0f ), NiPoint3( directionX, directionY, directionZ ) );
 	if ( axis == NiPoint3::ZERO ) {
 		axis = NiPoint3( 0.0f, 1.0f, 0.0f );
 	}
@@ -595,9 +609,9 @@ the set's whole scene.
 void LightObjectClass::AddIlluminatedObject( BaseObjectClass *object ) {
 	NiLight *light = GetNiLight();
 	if ( light != NULL && object != NULL ) {
-		if ( containingSet != NULL ) {
-			light->DetachAffectedNode( containingSet->sceneRoot );
-			containingSet->sceneChanged = true;
+		if ( GetContainingSet() != NULL ) {
+			light->DetachAffectedNode( GetContainingSet()->sceneRoot );
+			GetContainingSet()->sceneChanged = true;
 			light->AttachAffectedNode( object->GetNode() );
 		} else {
 			light->AttachAffectedNode( object->GetNode() );
@@ -617,8 +631,8 @@ void LightObjectClass::RemoveIlluminatedObject( BaseObjectClass *object ) {
 	NiLight *light = GetNiLight();
 	if ( light != NULL && object != NULL ) {
 		light->DetachAffectedNode( object->GetNode() );
-		if ( containingSet != NULL ) {
-			containingSet->sceneChanged = true;
+		if ( GetContainingSet() != NULL ) {
+			GetContainingSet()->sceneChanged = true;
 		} else {
 			object->GetNode()->UpdateEffects();
 		}
@@ -635,13 +649,13 @@ Lets the light shine on the whole scene and the backdrops of the set.
 */
 // FUNCTION: STBC 0x004337c0
 void LightObjectClass::IlluminateEntireSet( void ) {
-	if ( containingSet != NULL ) {
+	if ( GetContainingSet() != NULL ) {
 		NiLight *light = GetNiLight();
 		if ( light != NULL ) {
 			light->DetachAllAffectedNodes();
-			light->AttachAffectedNode( containingSet->sceneRoot );
-			light->AttachAffectedNode( containingSet->backdropRoot );
-			containingSet->sceneChanged = true;
+			light->AttachAffectedNode( GetContainingSet()->sceneRoot );
+			light->AttachAffectedNode( GetContainingSet()->backdropRoot );
+			GetContainingSet()->sceneChanged = true;
 		}
 	}
 }
@@ -658,8 +672,8 @@ void LightObjectClass::UnilluminateEntireSet( void ) {
 	NiLight *light = GetNiLight();
 	if ( light != NULL ) {
 		light->DetachAllAffectedNodes();
-		if ( containingSet != NULL ) {
-			containingSet->sceneChanged = true;
+		if ( GetContainingSet() != NULL ) {
+			GetContainingSet()->sceneChanged = true;
 		}
 	}
 }
@@ -766,7 +780,6 @@ the factories derive them again.
 ================
 */
 // FUNCTION: STBC 0x00433b40
-// DRAFT: frame now retail's; left: argument push order and loads in the spot and point cases (the creation calls' operands read in another order), and the count loop's layout
 bool LightObjectClass::UnSerialize( TGStream *stream ) {
 	if ( !BaseObjectClass::UnSerialize( stream ) ) {
 		return false;
@@ -801,7 +814,7 @@ bool LightObjectClass::UnSerialize( TGStream *stream ) {
 		float linearAttenuation = stream->ReadFloat();
 		stream->ReadFloat();
 		if ( kind == 0 ) {
-			light = CreateNiPointLight( ambient.r, ambient.g, ambient.b, dimmer, linearAttenuation, name );
+			light = CreateNiPointLight( ambient.r, ambient.g, ambient.b, dimmer, linearAttenuation, GetName() );
 		} else {
 			NiPoint3 spotDirection;
 			spotDirection.x = stream->ReadFloat();
@@ -809,16 +822,16 @@ bool LightObjectClass::UnSerialize( TGStream *stream ) {
 			spotDirection.z = stream->ReadFloat();
 			float angle = stream->ReadFloat();
 			stream->ReadFloat();
-			light = CreateNiSpotLight( ambient.r, ambient.g, ambient.b, dimmer, spotDirection.x, spotDirection.y, spotDirection.z, angle, name );
+			light = CreateNiSpotLight( ambient.r, ambient.g, ambient.b, dimmer, spotDirection.x, spotDirection.y, spotDirection.z, angle, GetName() );
 		}
 		break;
 	}
 	case 3:
-		light = CreateNiAmbientLight( ambient.r, ambient.g, ambient.b, dimmer, name );
+		light = CreateNiAmbientLight( ambient.r, ambient.g, ambient.b, dimmer, GetName() );
 		break;
 	case 2: {
 		NiPoint3 direction = TGPoint3::GetModelForward();
-		light = CreateNiDirectionalLight( diffuse.r, diffuse.g, diffuse.b, dimmer, direction.x, direction.y, direction.z, name );
+		light = CreateNiDirectionalLight( diffuse.r, diffuse.g, diffuse.b, dimmer, direction.x, direction.y, direction.z, GetName() );
 		break;
 	}
 	}
@@ -832,14 +845,14 @@ bool LightObjectClass::UnSerialize( TGStream *stream ) {
 
 /*
 ================
-LightObjectClass::VirtualSlot50
+LightObjectClass::FixUpIlluminatedObjects
 
 Lights the objects of the list afresh, now that they may exist: the list
 holds the IDs UnSerialize loaded.
 ================
 */
 // FUNCTION: STBC 0x00433e90
-void LightObjectClass::VirtualSlot50( void ) {
+void LightObjectClass::FixUpIlluminatedObjects( void ) {
 	if ( illuminatedObjects.GetSize() > 0 ) {
 		UnilluminateEntireSet();
 		NiTListIterator pos = illuminatedObjects.GetHeadPos();

@@ -190,14 +190,14 @@ bool TGModelContainer::Load( char *file_, char *texturePath_ ) {
 
 /*
 ================
-TGModelContainer::Unknown6C9300
+TGModelContainer::DoIncrementalLoad
 
 The first call opens the stream; each later one reads a step, and the
 last makes the model.
 ================
 */
-// FUNCTION: STBC 0x006c9300 ?Unknown6C9300@TGModelContainer@@QAE_NXZ
-bool TGModelContainer::Unknown6C9300( void ) {
+// FUNCTION: STBC 0x006c9300 ?DoIncrementalLoad@TGModelContainer@@QAE_NXZ
+bool TGModelContainer::DoIncrementalLoad( void ) {
 	if ( file != NULL ) {
 		if ( stream == NULL ) {
 			stream = new NiStream;
@@ -258,7 +258,7 @@ bool TGModelContainer::ExtractModel( NiStream *stream_ ) {
 
 	model = new TGAnimNode;
 	model->AttachChild( object, false );
-	model->Unknown6C5680();
+	model->ClearKeyframes();
 	NiObject::SetCopyType( NiObject::COPY_EXACT );
 	model->Update( 0.0f );
 	model->UpdateProperties();

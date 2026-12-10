@@ -378,7 +378,6 @@ name alone sits above the reticle. The frame covers the name.
 ================
 */
 // FUNCTION: STBC 0x005103f0
-// PARKED: the hull's condition is copied through fld/fstp as retail's (GetConditionPercentage's copy level), but the hull pointer and the rectangle loads take other registers (edx/eax swapped); in the unarrowed branch the empty bar's x adds a bar x kept in the name height's slot (-0xC) where ours keeps it in -0x8; the reticle rectangle is read through its fields, as retail's evaluation order needs
 void NamedReticleWindow::LayOutName( ObjectClass *object ) {
 	TGParagraph *name = (TGParagraph *)namePane->GetNthChild( 0 );
 	TGIcon *fullBar = (TGIcon *)namePane->GetNthChild( 1 );
@@ -392,7 +391,9 @@ void NamedReticleWindow::LayOutName( ObjectClass *object ) {
 	float condition;
 	if ( object->IsTypeOf( CT_SHIP ) ) {
 		isShip = true;
-		condition = ShipClass::Cast( object )->GetHull()->GetConditionPercentage();
+		// MATCH-PENDING: R17, the cast is held in the named local ship only for the registers: the chained Cast( object )->GetHull() takes the hull into eax where retail takes it into edx (and swaps edx/eax at the rectangle loads below); no copy or store of its own shows the local in retail
+		ShipClass *ship = ShipClass::Cast( object );
+		condition = ship->GetHull()->GetConditionPercentage();
 	} else {
 		isShip = false;
 		condition = 0.0f;
@@ -460,9 +461,9 @@ void NamedReticleWindow::LayOutName( ObjectClass *object ) {
 		emptyBar->SetVisible();
 		emptyBar->Resize( barWidth - fullWidth, barHeight );
 		emptyBar->SetPosition( fullWidth + barX + reticleRect.left, reticleRect.top - barGap );
-		name->SetPosition( ( reticleRect.width - nameWidth ) * 0.5f + reticleRect.left, reticleRect.top - nameHeight - pixelHeight * RETICLE_NAME_RAISE );
+		name->SetPosition( ( reticleRect.GetWidth() - nameWidth ) * 0.5f + reticleRect.GetLeft(), reticleRect.GetTop() - nameHeight - pixelHeight * RETICLE_NAME_RAISE );
 	} else {
-		name->SetPosition( ( reticleRect.width - nameWidth ) * 0.5f + reticleRect.left, reticleRect.top - nameHeight );
+		name->SetPosition( ( reticleRect.GetWidth() - nameWidth ) * 0.5f + reticleRect.GetLeft(), reticleRect.GetTop() - nameHeight );
 		name->RecalcBounds();
 		fullBar->SetNotVisible();
 		emptyBar->SetNotVisible();

@@ -100,10 +100,10 @@
 // FUNCTION: STBC 0x006689f0 _$E342
 // FUNCTION: STBC 0x00668ed0 _$E350
 // FUNCTION: STBC 0x00668ee0 _$E349
-// FUNCTION: STBC 0x00669460 _$E444
-// FUNCTION: STBC 0x00669470 _$E443
-// FUNCTION: STBC 0x00669630 _$E448
-// FUNCTION: STBC 0x00669640 _$E447
+// FUNCTION: STBC 0x00669460 _$E445
+// FUNCTION: STBC 0x00669470 _$E444
+// FUNCTION: STBC 0x00669630 _$E449
+// FUNCTION: STBC 0x00669640 _$E448
 // FUNCTION: STBC 0x00669650 _$E272
 // FUNCTION: STBC 0x00669660 _$E271
 // FUNCTION: STBC 0x00669ca0 _$E154
@@ -118,106 +118,106 @@
 // FUNCTION: STBC 0x0066aaa0 _$E172
 // FUNCTION: STBC 0x0066aae0 _$E179
 // FUNCTION: STBC 0x0066aaf0 _$E178
-// FUNCTION: STBC 0x0066b170 _$E430
-// FUNCTION: STBC 0x0066b180 _$E429
-// FUNCTION: STBC 0x0066b390 _$E452
-// FUNCTION: STBC 0x0066b3a0 _$E451
-// FUNCTION: STBC 0x0066b3b0 _$E456
-// FUNCTION: STBC 0x0066b3c0 _$E455
-// FUNCTION: STBC 0x0066b5f0 _$E460
-// FUNCTION: STBC 0x0066b600 _$E459
-// FUNCTION: STBC 0x0066b740 _$E464
-// FUNCTION: STBC 0x0066b750 _$E463
-// FUNCTION: STBC 0x0066b820 _$E468
-// FUNCTION: STBC 0x0066b830 _$E467
-// FUNCTION: STBC 0x0066b970 _$E472
-// FUNCTION: STBC 0x0066b980 _$E471
+// FUNCTION: STBC 0x0066b170 _$E431
+// FUNCTION: STBC 0x0066b180 _$E430
+// FUNCTION: STBC 0x0066b390 _$E453
+// FUNCTION: STBC 0x0066b3a0 _$E452
+// FUNCTION: STBC 0x0066b3b0 _$E457
+// FUNCTION: STBC 0x0066b3c0 _$E456
+// FUNCTION: STBC 0x0066b5f0 _$E461
+// FUNCTION: STBC 0x0066b600 _$E460
+// FUNCTION: STBC 0x0066b740 _$E465
+// FUNCTION: STBC 0x0066b750 _$E464
+// FUNCTION: STBC 0x0066b820 _$E469
+// FUNCTION: STBC 0x0066b830 _$E468
+// FUNCTION: STBC 0x0066b970 _$E473
+// FUNCTION: STBC 0x0066b980 _$E472
 // FUNCTION: STBC 0x0066bb80 _$E188
 // FUNCTION: STBC 0x0066bb90 _$E187
-// FUNCTION: STBC 0x0066bcf0 _$E476
-// FUNCTION: STBC 0x0066bd00 _$E475
-// FUNCTION: STBC 0x0066c0a0 _$E480
-// FUNCTION: STBC 0x0066c0b0 _$E479
+// FUNCTION: STBC 0x0066bcf0 _$E477
+// FUNCTION: STBC 0x0066bd00 _$E476
+// FUNCTION: STBC 0x0066c0a0 _$E481
+// FUNCTION: STBC 0x0066c0b0 _$E480
 // FUNCTION: STBC 0x0066c1c0 _$E277
 // FUNCTION: STBC 0x0066c1d0 _$E276
-// FUNCTION: STBC 0x0066c4f0 _$E484
-// FUNCTION: STBC 0x0066c500 _$E483
+// FUNCTION: STBC 0x0066c4f0 _$E485
+// FUNCTION: STBC 0x0066c500 _$E484
 // FUNCTION: STBC 0x0066c510 _$E282
 // FUNCTION: STBC 0x0066c520 _$E281
-// FUNCTION: STBC 0x0066c7a0 _$E488
-// FUNCTION: STBC 0x0066c7b0 _$E487
-// FUNCTION: STBC 0x0066c9a0 _$E492
-// FUNCTION: STBC 0x0066c9b0 _$E491
-// FUNCTION: STBC 0x0066c9c0 _$E496
-// FUNCTION: STBC 0x0066c9d0 _$E495
-// FUNCTION: STBC 0x0066cb70 _$E500
-// FUNCTION: STBC 0x0066cb80 _$E499
+// FUNCTION: STBC 0x0066c7a0 _$E489
+// FUNCTION: STBC 0x0066c7b0 _$E488
+// FUNCTION: STBC 0x0066c9a0 _$E493
+// FUNCTION: STBC 0x0066c9b0 _$E492
+// FUNCTION: STBC 0x0066c9c0 _$E497
+// FUNCTION: STBC 0x0066c9d0 _$E496
+// FUNCTION: STBC 0x0066cb70 _$E501
+// FUNCTION: STBC 0x0066cb80 _$E500
 // FUNCTION: STBC 0x0066cdd0 _$E218
 // FUNCTION: STBC 0x0066cde0 _$E217
-// FUNCTION: STBC 0x0066d170 _$E504
-// FUNCTION: STBC 0x0066d180 _$E503
-// FUNCTION: STBC 0x0066d1c0 _$E508
-// FUNCTION: STBC 0x0066d1d0 _$E507
-// FUNCTION: STBC 0x0066d330 _$E512
-// FUNCTION: STBC 0x0066d340 _$E511
+// FUNCTION: STBC 0x0066d170 _$E505
+// FUNCTION: STBC 0x0066d180 _$E504
+// FUNCTION: STBC 0x0066d1c0 _$E509
+// FUNCTION: STBC 0x0066d1d0 _$E508
+// FUNCTION: STBC 0x0066d330 _$E513
+// FUNCTION: STBC 0x0066d340 _$E512
 // FUNCTION: STBC 0x0066d430 _$E288
 // FUNCTION: STBC 0x0066d440 _$E287
 // FUNCTION: STBC 0x0066daa0 _$E293
 // FUNCTION: STBC 0x0066dab0 _$E292
 // FUNCTION: STBC 0x0066e200 _$E303
 // FUNCTION: STBC 0x0066e210 _$E302
-// FUNCTION: STBC 0x0066eed0 _$E516
-// FUNCTION: STBC 0x0066eee0 _$E515
+// FUNCTION: STBC 0x0066eed0 _$E517
+// FUNCTION: STBC 0x0066eee0 _$E516
 // FUNCTION: STBC 0x0066eef0 _$E308
 // FUNCTION: STBC 0x0066ef00 _$E307
-// FUNCTION: STBC 0x0066ef10 _$E434
-// FUNCTION: STBC 0x0066ef20 _$E433
-// FUNCTION: STBC 0x0066ef30 _$E520
-// FUNCTION: STBC 0x0066ef40 _$E519
+// FUNCTION: STBC 0x0066ef10 _$E435
+// FUNCTION: STBC 0x0066ef20 _$E434
+// FUNCTION: STBC 0x0066ef30 _$E521
+// FUNCTION: STBC 0x0066ef40 _$E520
 // FUNCTION: STBC 0x0066ef90 _$E313
 // FUNCTION: STBC 0x0066efa0 _$E312
-// FUNCTION: STBC 0x0066efc0 _$E524
-// FUNCTION: STBC 0x0066efd0 _$E523
+// FUNCTION: STBC 0x0066efc0 _$E525
+// FUNCTION: STBC 0x0066efd0 _$E524
 // FUNCTION: STBC 0x0066efe0 _$E298
 // FUNCTION: STBC 0x0066eff0 _$E297
-// FUNCTION: STBC 0x0066f000 _$E528
-// FUNCTION: STBC 0x0066f010 _$E527
-// FUNCTION: STBC 0x0066f020 _$E532
-// FUNCTION: STBC 0x0066f030 _$E531
+// FUNCTION: STBC 0x0066f000 _$E529
+// FUNCTION: STBC 0x0066f010 _$E528
+// FUNCTION: STBC 0x0066f020 _$E533
+// FUNCTION: STBC 0x0066f030 _$E532
 // FUNCTION: STBC 0x0066f040 _$E318
 // FUNCTION: STBC 0x0066f050 _$E317
 // FUNCTION: STBC 0x0066f060 _$E323
 // FUNCTION: STBC 0x0066f070 _$E322
-// FUNCTION: STBC 0x0066f080 _$E536
-// FUNCTION: STBC 0x0066f090 _$E535
-// FUNCTION: STBC 0x0066f0a0 _$E540
-// FUNCTION: STBC 0x0066f0b0 _$E539
-// FUNCTION: STBC 0x0066f0c0 _$E544
-// FUNCTION: STBC 0x0066f0d0 _$E543
-// FUNCTION: STBC 0x0066f0e0 _$E548
-// FUNCTION: STBC 0x0066f0f0 _$E547
-// FUNCTION: STBC 0x0066f100 _$E552
-// FUNCTION: STBC 0x0066f110 _$E551
-// FUNCTION: STBC 0x0066f120 _$E556
-// FUNCTION: STBC 0x0066f130 _$E555
-// FUNCTION: STBC 0x0066f140 _$E560
-// FUNCTION: STBC 0x0066f150 _$E559
-// FUNCTION: STBC 0x0066f160 _$E564
-// FUNCTION: STBC 0x0066f170 _$E563
+// FUNCTION: STBC 0x0066f080 _$E537
+// FUNCTION: STBC 0x0066f090 _$E536
+// FUNCTION: STBC 0x0066f0a0 _$E541
+// FUNCTION: STBC 0x0066f0b0 _$E540
+// FUNCTION: STBC 0x0066f0c0 _$E545
+// FUNCTION: STBC 0x0066f0d0 _$E544
+// FUNCTION: STBC 0x0066f0e0 _$E549
+// FUNCTION: STBC 0x0066f0f0 _$E548
+// FUNCTION: STBC 0x0066f100 _$E553
+// FUNCTION: STBC 0x0066f110 _$E552
+// FUNCTION: STBC 0x0066f120 _$E557
+// FUNCTION: STBC 0x0066f130 _$E556
+// FUNCTION: STBC 0x0066f140 _$E561
+// FUNCTION: STBC 0x0066f150 _$E560
+// FUNCTION: STBC 0x0066f160 _$E565
+// FUNCTION: STBC 0x0066f170 _$E564
 // FUNCTION: STBC 0x0066f180 _$E328
 // FUNCTION: STBC 0x0066f190 _$E327
-// FUNCTION: STBC 0x0066f1a0 _$E568
-// FUNCTION: STBC 0x0066f1b0 _$E567
+// FUNCTION: STBC 0x0066f1a0 _$E569
+// FUNCTION: STBC 0x0066f1b0 _$E568
 // FUNCTION: STBC 0x0066f1c0 _$E213
 // FUNCTION: STBC 0x0066f1d0 _$E212
 // FUNCTION: STBC 0x0066f1e0 _$E333
 // FUNCTION: STBC 0x0066f1f0 _$E332
-// FUNCTION: STBC 0x0066f4e0 _$E572
-// FUNCTION: STBC 0x0066f4f0 _$E571
-// FUNCTION: STBC 0x0066f500 _$E577
-// FUNCTION: STBC 0x0066f510 _$E576
-// FUNCTION: STBC 0x0066f520 _$E581
-// FUNCTION: STBC 0x0066f530 _$E580
+// FUNCTION: STBC 0x0066f4e0 _$E573
+// FUNCTION: STBC 0x0066f4f0 _$E572
+// FUNCTION: STBC 0x0066f500 _$E578
+// FUNCTION: STBC 0x0066f510 _$E577
+// FUNCTION: STBC 0x0066f520 _$E582
+// FUNCTION: STBC 0x0066f530 _$E581
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00666a80 _$E32
@@ -228,13 +228,13 @@
 // FUNCTION: STBC 0x00666ad0 _$E35
 // FUNCTION: STBC 0x00666ae0 _$E37
 // FUNCTION: STBC 0x00666af0 _$E36
-// FUNCTION: STBC 0x0066f790 _$E597
-// FUNCTION: STBC 0x0066f7b0 _$E596
+// FUNCTION: STBC 0x0066f790 _$E598
+// FUNCTION: STBC 0x0066f7b0 _$E597
 
 // The class handler table's construction and its destruction at exit.
-// FUNCTION: STBC 0x00666ce0 _$E587
-// FUNCTION: STBC 0x00666cf0 _$E583
-// FUNCTION: STBC 0x00666d00 _$E586
+// FUNCTION: STBC 0x00666ce0 _$E588
+// FUNCTION: STBC 0x00666cf0 _$E584
+// FUNCTION: STBC 0x00666d00 _$E587
 // DATA: STBC 0x00991ba0
 TGEventHandlerTable CharacterClass::classHandlers;
 
@@ -442,7 +442,7 @@ CharacterClass::CharacterClass( long id ) : ObjectClass( id ), queuedAnimations(
 	// unsigned); the shared declaration says int.
 	extraWalkTimer = -(float)(unsigned int)g_kSystemWrapper.GetRandomNumber( 30 );
 	active = false;
-	unknownD0 = -1.0f;
+	lookAtMeTimer = -1.0f;
 	statusBox = NULL;
 	standingRandomWeight = 0;
 	sittingRandomWeight = 0;
@@ -738,7 +738,7 @@ void CharacterClass::SetupModel( TGAnimNode *body, TGAnimNode *head ) {
 	}
 	rotateBonesController = new RotateBonesController;
 	rotateBonesController->SetTarget( body );
-	rotateBonesController->VirtualSlot20();
+	rotateBonesController->StartNow();
 	ReplaceBodyProperties( body, head );
 	AddLighting( body );
 }
@@ -1282,7 +1282,7 @@ wait is over, and lets an extra walk on or off the bridge.
 ================
 */
 // FUNCTION: STBC 0x00669680
-// DRAFT: the tool tip's Python call and None reference count differ in order; the not-facing block is laid inside the head cast's IsKindOf blocks in retail (after the walk's back jump), after the facing block here
+// DRAFT: the not-facing block is laid inside the head cast's IsKindOf blocks in retail (after the walk's back jump), after the facing block here; retail keeps axis.z on the FPU through the dot product (fmul st(2), fstp st(0) after the test)
 void CharacterClass::Update( float time ) {
 	float elapsed;
 	if ( lastUpdateTime < 0.0f ) {
@@ -1302,13 +1302,13 @@ void CharacterClass::Update( float time ) {
 		return;
 	}
 
-	unknownD0 -= elapsed;
+	lookAtMeTimer -= elapsed;
 	if ( speakingQueue->IsReadyToSpeak() ) {
 		speakingQueue->SpeakNextLine();
 		lastTalkTime = g_kUtopiaModule.GetGameTime();
 	}
 	if ( IsSpeaking() ) {
-		overlayManager->Unknown707240( true );
+		overlayManager->SetOverlaysEnabled( true );
 	}
 	PlayNextAnimation();
 	bool animating = IsAnimating();
@@ -1324,12 +1324,16 @@ void CharacterClass::Update( float time ) {
 	TopWindow *topWindow;
 	topWindow = TopWindow::GetTopWindow();
 	if ( currentToolTipOwner == this && topWindow != NULL && topWindow->IsBridgeVisible() ) {
-		PyObject *self = VirtualSlot08();
+		PyObject *self = GetPythonInstance();
 		char function[256];
 		sprintf( function, "%sUpdateToolTip", name );
 		Py_INCREF( Py_None );
+		int noneRefCount = Py_None->ob_refcnt;
 		int result = PyEmbed::CallFunction( "BridgeHandlers", function, NULL, NULL, "(O)", self );
-		Py_DECREF( Py_None );
+		// the script may have released the reference already
+		if ( Py_None->ob_refcnt >= noneRefCount ) {
+			Py_DECREF( Py_None );
+		}
 		Py_DECREF( self );
 		if ( result == -1 ) {
 			PyErr_Print();
@@ -1340,40 +1344,42 @@ void CharacterClass::Update( float time ) {
 		facing = true;
 		TGAnimNode *animNode = GetAnimNode();
 		NiNode *head = NiDynamicCast( NiNode, animNode->GetObjectByName( "Bip01 Head" ) );
-		bool seen = false;
+		// true when the head's forward axis points along the line from the camera to the head: the face is turned away from the camera (name invented)
+		bool turnedAway = false;
 		if ( head != NULL ) {
 			CameraObjectClass *camera = containingSet->GetActiveCamera();
 			NiPoint3 direction = camera->GetWorldLocation();
 			direction = head->GetWorldTranslate() - direction;
 			direction.Unitize();
-			NiPoint3 axis = head->GetWorldRotate() * NiPoint3( 0.0f, 1.0f, 0.0f );
-			seen = direction.Dot( axis ) > 0.0f;
+			NiPoint3 axis( 0.0f, 1.0f, 0.0f );
+			axis = head->GetWorldRotate() * axis;
+			turnedAway = axis.Dot( direction ) > 0.0f;
 		}
-		if ( seen ) {
-			if ( IsSpeaking() ) {
-				overlayManager->Unknown707240( true );
-			} else {
-				overlayManager->Unknown707240( false );
-			}
-		} else {
-			overlayManager->Unknown707240( true );
+		if ( !turnedAway ) {
+			overlayManager->SetOverlaysEnabled( true );
 			blinkDelay -= elapsed;
 			if ( blinkDelay <= 0.0f ) {
 				Blink();
+			}
+		} else {
+			if ( IsSpeaking() ) {
+				overlayManager->SetOverlaysEnabled( true );
+			} else {
+				overlayManager->SetOverlaysEnabled( false );
 			}
 		}
 	} else {
 		facing = false;
 		if ( !wasActive && !animating ) {
 			if ( IsSpeaking() ) {
-				overlayManager->Unknown707240( true );
+				overlayManager->SetOverlaysEnabled( true );
 			}
 			goto walkExtra;
 		}
 		if ( IsSpeaking() ) {
-			overlayManager->Unknown707240( true );
+			overlayManager->SetOverlaysEnabled( true );
 		} else {
-			overlayManager->Unknown707240( false );
+			overlayManager->SetOverlaysEnabled( false );
 		}
 	}
 	if ( !animating && !hasQueued && !IsStateSet( CS_TURNED ) && !IsStateSet( CS_GLANCING ) && ( facing || wasActive ) ) {
@@ -1443,7 +1449,7 @@ void CharacterClass::SetStatus( TGString status, int index ) {
 		return;
 	}
 	if ( statusBox == NULL ) {
-		PyObject *self = VirtualSlot08();
+		PyObject *self = GetPythonInstance();
 		PyObject *box = NULL;
 		int result = PyEmbed::CallFunction( "Bridge.BridgeMenus", "CreateCharacterTooltipBox", "O", &box, "(O)", self );
 		Py_DECREF( self );
@@ -1458,7 +1464,7 @@ void CharacterClass::SetStatus( TGString status, int index ) {
 	TGParagraph *line;
 	if ( !statuses.GetAt( index, line ) ) {
 		line = new TGParagraph( "", statusBox->GetWidth() - 0.05f, NULL, NULL, 0.0f, TGPF_READ_ONLY | TGPF_WORD_WRAP );
-		( (TGPane *)statusBox->GetFirstChild() )->InsertChild( 0x7FFFFFFF, line );
+		( (TGPane *)statusBox->GetFirstChild() )->InsertChild( BIGGEST_POSITIVE_INT, line );
 		statuses.SetAt( index, line );
 	}
 	line->SetString( &status );
@@ -1515,7 +1521,7 @@ void CharacterClass::ToolTip( void ) {
 
 	MainWindow *bridgeWindow = TopWindow::GetTopWindow()->FindMainWindow( 0 );	// MWT_BRIDGE
 	if ( statusBox->GetParent() == NULL ) {
-		bridgeWindow->InsertChild( 0x7FFFFFFF, statusBox, ( bridgeWindow->GetWidth() - statusBox->GetWidth() ) * 0.5f, 0.0f );
+		bridgeWindow->InsertChild( BIGGEST_POSITIVE_INT, statusBox, ( bridgeWindow->GetWidth() - statusBox->GetWidth() ) * 0.5f, 0.0f );
 	}
 	bridgeWindow->MoveToFront( statusBox, false );
 	statusBox->SetVisible();
@@ -1532,20 +1538,20 @@ it for every character).
 ================
 */
 // FUNCTION: STBC 0x0066a200
-// PARKED: register allocation: retail keeps the EH state's -1 in EBP across the loop (`or ebp, -1` before it); this build stores the constant each time; the statements, calls and strings match (an early return made no difference)
 void CharacterClass::RefreshStatusBox( void ) {
 	if ( statusBox != NULL ) {
-		PyObject *box = statusBox->VirtualSlot08();
+		PyObject *box = statusBox->GetPythonInstance();
 		PyEmbed::CallFunction( "Bridge.BridgeMenus", "UIFixTooltipBox", NULL, NULL, "(O)", box );
 		Py_DECREF( box );
 		// only the first four of the status lines (0 to MAX_STATUS_INDEX)
 		for ( int i = 0; i < 4; i++ ) {
 			TGParagraph *line = GetStatus( i );
 			TGString status;
-			if ( line != NULL ) {
-				line->GetString( &status );
-				SetStatus( status, i );
+			if ( line == NULL ) {
+				continue;
 			}
+			line->GetString( &status );
+			SetStatus( status, i );
 		}
 	}
 }
@@ -1561,7 +1567,7 @@ falls by half the frame time each frame, to 0.15 at least.
 */
 // FUNCTION: STBC 0x0066a2e0
 void CharacterClass::UpdateWatching( float time ) {
-	CameraObjectClass *camera = containingSet->GetActiveCamera();
+	CameraObjectClass *camera = GetContainingSet()->GetActiveCamera();
 	TGAnimNode *animNode = GetAnimNode();
 	NiNode *head = NiDynamicCast( NiNode, animNode->GetObjectByName( "Bip01 Head" ) );
 	NiPoint3 target = head->GetWorldTranslate();
@@ -2061,7 +2067,7 @@ TGAction *CharacterClass::CreateScriptAction( char *function ) {
 	if ( *dot == '.' ) {
 		*dot = '\0';
 	}
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	PyObject *result;
 	int status = PyEmbed::CallFunction( module, dot + 1, "O", &result, "(O)", self );
 	Py_DECREF( self );
@@ -2086,7 +2092,7 @@ turn and the glance, and plays the scripts' positioning action.
 // FUNCTION: STBC 0x0066b3d0
 bool CharacterClass::SetLocation( char *location_ ) {
 	SetLocationName( location_ );
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	PyObject *result;
 	int status = PyEmbed::CallFunction( "Bridge.Characters.CommonAnimations", "SetPosition", "O", &result, "(O)", self );
 	Py_DECREF( self );
@@ -2467,8 +2473,8 @@ Speaks the line of the database at once, without turning.
 ================
 */
 // FUNCTION: STBC 0x0066bfa0
-bool CharacterClass::SpeakLine( TGLocalizationDatabase *database_, char *line, int unknown, int unknown2, TGEvent *event ) {
-	TGSequence *sequence = CreateLineSequence( database_, line, NULL, 0, unknown, unknown2, 0 );
+bool CharacterClass::SpeakLine( TGLocalizationDatabase *database_, char *line, int priority, int subPriority, TGEvent *event ) {
+	TGSequence *sequence = CreateLineSequence( database_, line, NULL, 0, priority, subPriority, 0 );
 	if ( sequence == NULL ) {
 		return false;
 	}
@@ -2492,9 +2498,9 @@ is given.
 ================
 */
 // FUNCTION: STBC 0x0066c020
-bool CharacterClass::SayLine( TGLocalizationDatabase *database_, char *line, char *target, int turnBack, int unknown, int unknown2,
+bool CharacterClass::SayLine( TGLocalizationDatabase *database_, char *line, char *target, int turnBack, int priority, int subPriority,
 							  int turnFirst, TGEvent *event ) {
-	TGSequence *sequence = CreateLineSequence( database_, line, target, turnBack, unknown, unknown2, turnFirst );
+	TGSequence *sequence = CreateLineSequence( database_, line, target, turnBack, priority, subPriority, turnFirst );
 	if ( sequence == NULL ) {
 		return false;
 	}
@@ -2752,7 +2758,6 @@ current one plays on.
 ================
 */
 // FUNCTION: STBC 0x0066c860
-// PARKED: register allocation: retail reads the added type once, before the first branch (it faults on a bad added pointer whatever the existing type), as the local does; retail keeps it in EAX, existing in EDX and the flag in BL, where this build gives the local ECX
 CharacterClass::animationConflict_t CharacterClass::ResolveConflict( CharacterAnimation *existing, CharacterAnimation *added ) {
 	if ( existing == NULL ) {
 		return AC_QUEUE;
@@ -2761,17 +2766,18 @@ CharacterClass::animationConflict_t CharacterClass::ResolveConflict( CharacterAn
 	if ( existing == currentAnimation ) {
 		isCurrent = true;
 	}
+	int existingType = existing->type;
 	int addedType = added->type;
-	if ( existing->type == CAT_BREATHE ) {
+	if ( existingType == CAT_BREATHE ) {
 		return addedType != CAT_BREATHE ? AC_REPLACE : AC_DROP;
 	}
-	if ( existing->type == CAT_INTERRUPTABLE ) {
+	if ( existingType == CAT_INTERRUPTABLE ) {
 		if ( addedType == CAT_TURN || addedType == CAT_NON_INTERRUPTABLE ) {
 			return AC_REPLACE;
 		}
 		return addedType != CAT_INTERRUPTABLE ? AC_QUEUE : AC_DROP;
 	}
-	if ( existing->type == CAT_GLANCE ) {
+	if ( existingType == CAT_GLANCE ) {
 		if ( addedType == CAT_GLANCE ) {
 			return AC_QUEUE;
 		}
@@ -2786,14 +2792,14 @@ CharacterClass::animationConflict_t CharacterClass::ResolveConflict( CharacterAn
 		}
 		return AC_QUEUE;
 	}
-	if ( existing->type == CAT_GLANCE_BACK ) {
+	if ( existingType == CAT_GLANCE_BACK ) {
 		if ( addedType == CAT_TURN || addedType == CAT_TURN_BACK || addedType == CAT_NON_INTERRUPTABLE ) {
 			return AC_REPLACE;
 		}
 		return AC_QUEUE;
 	}
-	if ( existing->type == CAT_TURN && addedType == CAT_TURN_BACK && existing->name != NULL && added->name != NULL && strcmp( existing->name, added->name ) == 0 ) {
-		return isCurrent ? AC_QUEUE : AC_CANCEL;
+	if ( existingType == CAT_TURN && addedType == CAT_TURN_BACK && existing->name != NULL && added->name != NULL && strcmp( existing->name, added->name ) == 0 && !isCurrent ) {
+		return AC_CANCEL;
 	}
 	return AC_QUEUE;
 }
@@ -2819,10 +2825,10 @@ made.
 ================
 */
 // FUNCTION: STBC 0x0066ca00
-TGSequence *CharacterClass::CreateLineSequence( TGLocalizationDatabase *database_, char *line, char *target, int turnBack, int unknown,
-												 int unknown2, int turnFirst ) {
+TGSequence *CharacterClass::CreateLineSequence( TGLocalizationDatabase *database_, char *line, char *target, int turnBack, int priority,
+												 int subPriority, int turnFirst ) {
 	TGSequence *sequence = new TGSequence;
-	CharacterAction *speak = new CharacterAction( this, CharacterAction::AT_SPEAK_LINE, line, NULL, 0, database_, unknown, unknown2 );
+	CharacterAction *speak = new CharacterAction( this, CharacterAction::AT_SPEAK_LINE, line, NULL, 0, database_, priority, subPriority );
 	if ( speak == NULL ) {
 		return NULL;
 	}
@@ -2982,7 +2988,7 @@ active camera to the character's head, upright.
 ================
 */
 // FUNCTION: STBC 0x0066cf20
-// PARKED: frame: the call set agrees (right assigned from UnitCross: its operator= site leaves the second UnitCross 163 < 166); retail keeps target and right in one frame slot (0x40 against 0x4C) and orders the slots target, forward, position
+// PARKED: frame: the call set agrees (forward and right assigned, not copy-initialised); retail keeps target and right in one frame slot (0x40 against 0x4C) and Unitize keeps forward's x and z on the FPU
 void CharacterClass::LookAtMe( void ) {
 	if ( !IsMenuUp() ) {
 		PyEmbed::CallFunction( "BridgeHandlers", "DropMenusTurnBack", NULL, NULL, NULL, NULL );
@@ -2996,14 +3002,15 @@ void CharacterClass::LookAtMe( void ) {
 	if ( mode != NULL ) {
 		position = mode->GetLookAtPosition( target );
 	}
-	NiPoint3 forward = target - position;
+	NiPoint3 forward;
+	forward = target - position;
 	forward.Unitize();
 	NiPoint3 up( 0.0f, 0.0f, 1.0f );
 	NiPoint3 right;
 	right = forward.UnitCross( up );
 	NiPoint3 newUp = right.UnitCross( forward );
 	camera->LookToward( &forward, &newUp, 1.0f );
-	unknownD0 = 1.0f;
+	lookAtMeTimer = 1.0f;
 }
 
 /*
@@ -3227,15 +3234,15 @@ void CharacterClass::MenuEventHandler( TGEvent *event ) {
 
 /*
 ================
-Unknown66D830
+VisitTextureProperties
 
 Walks the tree looking at each object's texture properties; nothing calls
-it, and it does nothing with what it finds.
+it, and it does nothing with what it finds (name invented).
 ================
 */
 // FUNCTION: STBC 0x0066d830
 // DRAFT: retail calls NiObject::IsKindOf (0x450530) out of line in the unused cast where this build expands it, with a frame 4 bytes smaller; the texture test's conditional form (flagged temporaries) is from the bytes, its original spelling (a macro?) unknown
-void Unknown66D830( NiObject *object ) {
+void VisitTextureProperties( NiObject *object ) {
 	if ( object == NULL ) {
 		return;
 	}
@@ -3255,7 +3262,7 @@ void Unknown66D830( NiObject *object ) {
 		for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
 			NiAVObject *child = node->GetAt( i );
 			if ( child != NULL && child->IsKindOf( &NiAVObject::rtti ) ) {
-				Unknown66D830( child );
+				VisitTextureProperties( child );
 			}
 		}
 	}
@@ -3286,21 +3293,20 @@ depth first; NULL without one.
 ================
 */
 // FUNCTION: STBC 0x0066db10
-// PARKED: register allocation: retail keeps the node in EDI and the index in EBX and tests the node again after the cast's `and`; this build swaps the two and branches on the `and`'s flags (early returns, an explicit NULL return and a function-scope index changed nothing)
 NiBone *CharacterClass::FindBone( NiAVObject *object ) {
-	if ( object != NULL ) {
-		if ( object->IsKindOf( &NiBone::rtti ) ) {
-			return (NiBone *)object;
-		}
-		NiNode *node = NiDynamicCast( NiNode, object );
-		if ( node != NULL ) {
-			for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
-				NiAVObject *child = node->GetAt( i );
-				if ( child != NULL && child->IsKindOf( &NiAVObject::rtti ) ) {
-					NiBone *bone = FindBone( child );
-					if ( bone != NULL ) {
-						return bone;
-					}
+	if ( NiIsKindOf( NiBone, object ) ) {
+		return (NiBone *)object;
+	}
+	// The cast's own null test of the object is the one retail keeps: the
+	// node is tested again after the cast (no enclosing NULL test).
+	NiNode *node = NiDynamicCast( NiNode, object );
+	if ( node != NULL ) {
+		for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
+			NiAVObject *child = node->GetAt( i );
+			if ( child != NULL && child->IsKindOf( &NiAVObject::rtti ) ) {
+				NiBone *bone = FindBone( child );
+				if ( bone != NULL ) {
+					return bone;
 				}
 			}
 		}
@@ -3579,7 +3585,7 @@ bool CharacterClass::UnSerialize( TGStream *stream ) {
 	if ( walkingExtra == NULL ) {
 		if ( walkingExtraID == 0 ) {
 			walkingExtra = NULL;
-		} else if ( walkingExtraID == id ) {
+		} else if ( walkingExtraID == GetObjID() ) {
 			walkingExtra = this;
 		}
 	}

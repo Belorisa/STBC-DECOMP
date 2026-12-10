@@ -140,7 +140,7 @@ DDDeviceObject *DDDeviceObject::Create( bool unknown ) {
 	} else {
 		device = defWindowedDev;
 	}
-	return Create( device );
+	return Create( *device );
 }
 
 /*
@@ -153,8 +153,8 @@ accessor, the object cleared after each delete (a store the release build
 drops), and the software caps copied with memcpy.
 ================
 */
-// FUNCTION: STBC 0x7C7F80 ?Create@DDDeviceObject@@SAPAV1@PAVNi3DDeviceDesc@@@Z
-DDDeviceObject *DDDeviceObject::Create( Ni3DDeviceDesc *device ) {
+// FUNCTION: STBC 0x7C7F80 ?Create@DDDeviceObject@@SAPAV1@ABVNi3DDeviceDesc@@@Z
+DDDeviceObject *DDDeviceObject::Create( const Ni3DDeviceDesc &device ) {
 	NiD3DRender::Message( "(Creation): Attempting to initialize DirectDraw device" );
 
 	DDDeviceObject *object = new DDDeviceObject;
@@ -162,7 +162,7 @@ DDDeviceObject *DDDeviceObject::Create( Ni3DDeviceDesc *device ) {
 	object->directDraw = 0;
 	object->primarySurface = 0;
 	object->primaryImage = 0;
-	object->displayDevice = new Ni3DDeviceDesc( *device );
+	object->displayDevice = new Ni3DDeviceDesc( device );
 
 	HRESULT result;
 	if ( !IsDirectDrawCreateEx()
@@ -217,8 +217,8 @@ each delete (a store the release build drops), AddRef through the member,
 and the software caps copied with memcpy.
 ================
 */
-// FUNCTION: STBC 0x7C8360 ?Create@DDDeviceObject@@SAPAV1@PAUIDirectDraw7@@PAVNi3DDeviceDesc@@@Z
-DDDeviceObject *DDDeviceObject::Create( IDirectDraw7 *directDraw_, Ni3DDeviceDesc *device ) {
+// FUNCTION: STBC 0x7C8360 ?Create@DDDeviceObject@@SAPAV1@PAUIDirectDraw7@@ABVNi3DDeviceDesc@@@Z
+DDDeviceObject *DDDeviceObject::Create( IDirectDraw7 *directDraw_, const Ni3DDeviceDesc &device ) {
 	NiD3DRender::Message( "(Creation): Attempting to initialize DirectDraw device from app-supplied DirectDraw object" );
 
 	DDDeviceObject *object = new DDDeviceObject;
@@ -227,7 +227,7 @@ DDDeviceObject *DDDeviceObject::Create( IDirectDraw7 *directDraw_, Ni3DDeviceDes
 	object->window = 0;
 	object->primarySurface = 0;
 	object->primaryImage = 0;
-	object->displayDevice = new Ni3DDeviceDesc( *device );
+	object->displayDevice = new Ni3DDeviceDesc( device );
 
 	object->directDraw = directDraw_;
 	object->directDraw->AddRef();

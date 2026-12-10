@@ -294,7 +294,7 @@ Lets the scripts set up the tactical interface.
 */
 // FUNCTION: STBC 0x0050b3a0
 void TacticalWindow::Initialize( void ) {
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	int status = PyEmbed::CallFunction( "TacticalInterfaceHandlers", "Initialize", "", NULL, "(O)", self );
 	Py_DECREF( self );
 	if ( status == -1 ) {
@@ -356,7 +356,7 @@ void TacticalWindow::GotFocus( bool layout ) {
 	subtitles->SetPositionForMode( SM_TACTICAL, false );
 	SetVisible( layout );
 
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	int status = PyEmbed::CallFunction( "TacticalInterfaceHandlers", "GotFocus", "", NULL, "(Oi)", self, layout );
 	Py_DECREF( self );
 	if ( status == -1 ) {
@@ -404,7 +404,7 @@ void TacticalWindow::LostFocus( bool layout ) {
 	TGUIObject::LostFocus( layout );
 	SetNotVisible( layout );
 
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	int status = PyEmbed::CallFunction( "TacticalInterfaceHandlers", "LostFocus", "", NULL, "(Oi)", self, layout );
 	Py_DECREF( self );
 	if ( status == -1 ) {

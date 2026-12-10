@@ -128,13 +128,13 @@ public:
 	virtual void			OnPreDisplay( NiCamera *camera );
 
 	void					SetSet( SetClass *set_ ) { set = set_; }
-	void					SetUnknown12C( float value ) { unknown12C = value; }
+	void					SetOcclusion( float value ) { occlusion = value; }
 
 protected:
 	SetClass *				set;				// 0xEC the set picked against
 	ShipClass *				ship;				// 0xF0
 	NiPick					pick;				// 0xF4
-	float					unknown12C;			// 0x12C 1.0 when the beam starts
+	float					occlusion;			// 0x12C 1.0 when the beam starts; 1 hidden, 0 shown, as LensFlare's (name invented)
 	NiColorA *				colors;				// 0x130 the quad's eight corner colours (the shape's)
 	NiTriShape *			shape;				// 0x134 the quad, the only child
 };

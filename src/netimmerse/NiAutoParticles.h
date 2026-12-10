@@ -65,7 +65,9 @@ public:
 
 							NiAutoNormalParticles( unsigned short vertexCount_, NiPoint3 *vertices_, NiColorA *colors_ );
 							NiAutoNormalParticles( NiAutoNormalParticlesData *data );
+protected:
 							NiAutoNormalParticles();
+public:
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );

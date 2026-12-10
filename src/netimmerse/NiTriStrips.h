@@ -74,7 +74,9 @@ public:
 
 							NiTriStrips( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_, unsigned short triangleCount_, unsigned short stripCount_, unsigned short *stripLengths_, unsigned short *stripLists_ );
 							NiTriStrips( NiTriStripsData *data );
+protected:
 							NiTriStrips();
+public:
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );

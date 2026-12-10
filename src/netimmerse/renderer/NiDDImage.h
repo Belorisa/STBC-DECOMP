@@ -70,7 +70,7 @@ public:
 
 	virtual bool			ReloadFromSource();
 protected:
-	virtual bool			ClearImages( void *unknown );	// releases the surfaces
+	virtual bool			ClearImages( IDirectDraw7 *directDraw );	// releases the surfaces
 
 							NiDDImage();
 public:
@@ -87,7 +87,8 @@ public:
 
 protected:
 	// a system-memory texture surface of the image's size in a format,
-	// with the image's mipmaps when it wants them (DamageTool.exe's name)
+	// with the image's mipmaps when it wants them (DamageTool.exe's name);
+	// the bool is not read (its name and the callers' unused, below: name invented)
 	bool					CreateDDSurf( IDirectDraw7 *directDraw, const NiDDPixelDesc &format,
 										   IDirectDrawSurface7 *&surface, bool unused );
 public:
@@ -100,22 +101,23 @@ public:
 
 	// the surface of the image for a DirectDraw object in one of the
 	// manager's pixel formats, made when there is none, and its format;
-	// false when there is none (DamageTool.exe's name)
-	bool					GetDDSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc **formats, bool trueColor, bool unknown4,
+	// false when there is none (DamageTool.exe's name). unused, here and
+	// below, only goes down to CreateDDSurf, which ignores it (name invented)
+	bool					GetDDSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc **formats, bool trueColor, bool unused,
 										   IDirectDrawSurface7 *&surface, const NiDDPixelDesc *&format );
 
 	// the surface of the image for a DirectDraw object in a pixel format,
 	// made when there is none (DamageTool.exe's name)
-	bool					GetDDSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc *format, bool unknown3,
+	bool					GetDDSurface( IDirectDraw7 *directDraw, const NiDDPixelDesc *format, bool unused,
 										   IDirectDrawSurface7 *&surface );
 
 protected:
 	// makes the image's surface from its buffer (formatted) or from its
 	// pixels; with no single format, in the first of the formats that works
-	bool					CreateDDFromFormatted( IDirectDraw7 *directDraw, const NiDDPixelDesc *&format, bool unknown3,
+	bool					CreateDDFromFormatted( IDirectDraw7 *directDraw, const NiDDPixelDesc *&format, bool unused,
 										   IDirectDrawSurface7 *&surface, const NiDDPixelDesc *single,
 										   const NiDDPixelDesc **formats );
-	bool					CreateDDFromSource( IDirectDraw7 *directDraw, const NiDDPixelDesc *&format, bool unknown3,
+	bool					CreateDDFromSource( IDirectDraw7 *directDraw, const NiDDPixelDesc *&format, bool unused,
 										   IDirectDrawSurface7 *&surface, const NiDDPixelDesc *single,
 										   const NiDDPixelDesc **formats, bool trueColor );
 
@@ -155,7 +157,7 @@ public:
 protected:
 	virtual					~NiDDBufferImage();
 
-	virtual bool			ClearImages( void *unknown );
+	virtual bool			ClearImages( IDirectDraw7 *directDraw );
 public:
 
 							NiDDBufferImage() { bufferSurface = NULL; }

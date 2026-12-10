@@ -65,8 +65,9 @@ class TGObject;
 // takes (invented name).
 #define ET_CURSOR_BLINK			0x10001
 
-// The font groups' icon for the cursor (invented name).
-#define CURSOR_ICON				0xE098
+// The font groups' icon for the cursor, a character of the private use area
+// (the SWIG constant WC_CURSOR; the scripts append it to texts as a marker).
+#define WC_CURSOR				0xE098
 
 // The Python method TGParagraph.GetCString, which the UI module adds to the
 // shadow class: the paragraph's string as a Python string.
@@ -111,7 +112,7 @@ public:
 	virtual void	GetString( TGString *string );
 	virtual float	GetWrapWidth( void );
 	virtual void	SetWrapWidth( float width, bool layout = true );
-	virtual void	InsertChar( short c, bool layout = true );
+	virtual void	InsertChar( unsigned short c, bool layout = true );
 	virtual void	RecalcBounds( bool layout = true );
 	virtual void	InsertString( TGString *string, bool layout = true );
 	virtual void	SetString( TGString *string, bool layout = true );		// TGParagraph_SetStringW
@@ -124,7 +125,7 @@ public:
 	// Places character index at *position in rect, wrapping to the next line
 	// (the tallest character of the line so far in *lineHeight); true when the
 	// line breaks after it. child is the number of the embedded child a
-	// CURSOR_ICON character stands for (name invented).
+	// WC_CURSOR character stands for (name invented).
 	virtual bool	PlaceChar( unsigned int index, NiPoint2 *position, TGRect *rect, float *lineHeight, int child );
 
 	static TGParagraph *	Cast( TGObject *object );
@@ -155,7 +156,7 @@ public:
 	void	InsertString( char *string, bool layout = true );
 	void	SetIgnoreString( char *string );
 	int	IsReadOnly( void ) { return flags & TGPF_READ_ONLY; }
-	void	AppendChar( short c, bool layout = true ) { cursorPosition = numPolys; InsertChar( c, layout ); }
+	void	AppendChar( unsigned short c, bool layout = true ) { cursorPosition = numPolys; InsertChar( c, layout ); }
 	void	AppendString( TGString *string, bool layout = true ) { cursorPosition = numPolys; InsertString( string, layout ); }
 	void	MoveCursorToStart( void ) { SetCursorPosition( 0 ); }
 

@@ -204,7 +204,7 @@
 
 /*
 ================
-Unknown4DABA0
+CreateLightSprite
 
 A billboard facing the camera rigidly, holding a unit quad at position
 scaled by radius. The quad is textured with textureName, blended additively
@@ -215,7 +215,7 @@ looping at frequency.
 */
 // FUNCTION: STBC 0x004daba0
 // PARKED: inline budget: retail calls the alpha and material properties' NiPointer constructor (0x42FD00) and the z-buffer's second SetBit out of line (site 35's share 56 must fall under 53, site 38's 58 under 58): the function's own cost must be 48..71 tuples lower with the same sites, and no statement of identical bytes is worth that; the quad and EH state's EBP/EDI swap follows
-NiNode *Unknown4DABA0( const NiPoint3 &position, const NiColor &color, float radius, float frequency, unsigned int numKeys, float *times, float *values, char *textureName ) {
+NiNode *CreateLightSprite( const NiPoint3 &position, const NiColor &color, float radius, float frequency, unsigned int numKeys, float *times, float *values, char *textureName ) {
 	NiBillboardNode *node = new NiBillboardNode;
 	node->SetMode( NiBillboardNode::RIGID_FACE_CAMERA );
 
@@ -297,14 +297,14 @@ NiNode *Unknown4DABA0( const NiPoint3 &position, const NiColor &color, float rad
 
 /*
 ================
-Unknown4DB1D0
+CreateBlinkingLight
 
 Four alpha keys over one cycle, in cycles: dark at 0, lit from a tenth of
 the lit time until a tenth before its end, dark again at its end.
 ================
 */
 // FUNCTION: STBC 0x004db1d0
-NiNode *Unknown4DB1D0( const NiPoint3 &position, const NiColor &color, float radius, float period, float duration, char *textureName ) {
+NiNode *CreateBlinkingLight( const NiPoint3 &position, const NiColor &color, float radius, float period, float duration, char *textureName ) {
 	float *times = new float[4];
 	float *values = new float[4];
 	float litTime = duration / period;
@@ -317,7 +317,7 @@ NiNode *Unknown4DB1D0( const NiPoint3 &position, const NiColor &color, float rad
 	values[2] = 1.0f;
 	times[3] = litTime;
 	values[3] = 0.0f;
-	NiNode *node = Unknown4DABA0( position, color, radius, period, 4, times, values, textureName );
+	NiNode *node = CreateLightSprite( position, color, radius, period, 4, times, values, textureName );
 	delete[] times;
 	delete[] values;
 	return node;

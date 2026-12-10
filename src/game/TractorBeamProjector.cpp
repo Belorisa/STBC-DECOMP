@@ -39,8 +39,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00581dd0 _$E503
-// FUNCTION: STBC 0x00581df0 _$E502
+// FUNCTION: STBC 0x00581dd0 _$E504
+// FUNCTION: STBC 0x00581df0 _$E503
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0057e930 _$E69
@@ -71,10 +71,10 @@
 // FUNCTION: STBC 0x00581540 _$E305
 // FUNCTION: STBC 0x00581690 _$E313
 // FUNCTION: STBC 0x005816a0 _$E312
-// FUNCTION: STBC 0x005816b0 _$E354
-// FUNCTION: STBC 0x005816c0 _$E353
-// FUNCTION: STBC 0x005816d0 _$E358
-// FUNCTION: STBC 0x005816e0 _$E357
+// FUNCTION: STBC 0x005816b0 _$E355
+// FUNCTION: STBC 0x005816c0 _$E354
+// FUNCTION: STBC 0x005816d0 _$E359
+// FUNCTION: STBC 0x005816e0 _$E358
 // FUNCTION: STBC 0x005816f0 _$E235
 // FUNCTION: STBC 0x00581700 _$E234
 // FUNCTION: STBC 0x00581710 _$E124
@@ -89,106 +89,106 @@
 // FUNCTION: STBC 0x005817a0 _$E142
 // FUNCTION: STBC 0x005817b0 _$E149
 // FUNCTION: STBC 0x005817c0 _$E148
-// FUNCTION: STBC 0x005817d0 _$E340
-// FUNCTION: STBC 0x005817e0 _$E339
-// FUNCTION: STBC 0x005817f0 _$E362
-// FUNCTION: STBC 0x00581800 _$E361
-// FUNCTION: STBC 0x00581810 _$E366
-// FUNCTION: STBC 0x00581820 _$E365
-// FUNCTION: STBC 0x00581830 _$E370
-// FUNCTION: STBC 0x00581840 _$E369
-// FUNCTION: STBC 0x00581850 _$E374
-// FUNCTION: STBC 0x00581860 _$E373
-// FUNCTION: STBC 0x00581870 _$E378
-// FUNCTION: STBC 0x00581880 _$E377
+// FUNCTION: STBC 0x005817d0 _$E341
+// FUNCTION: STBC 0x005817e0 _$E340
+// FUNCTION: STBC 0x005817f0 _$E363
+// FUNCTION: STBC 0x00581800 _$E362
+// FUNCTION: STBC 0x00581810 _$E367
+// FUNCTION: STBC 0x00581820 _$E366
+// FUNCTION: STBC 0x00581830 _$E371
+// FUNCTION: STBC 0x00581840 _$E370
+// FUNCTION: STBC 0x00581850 _$E375
+// FUNCTION: STBC 0x00581860 _$E374
+// FUNCTION: STBC 0x00581870 _$E379
+// FUNCTION: STBC 0x00581880 _$E378
 // FUNCTION: STBC 0x00581890 _$E153
 // FUNCTION: STBC 0x005818a0 _$E152
-// FUNCTION: STBC 0x005818b0 _$E382
-// FUNCTION: STBC 0x005818c0 _$E381
-// FUNCTION: STBC 0x005818d0 _$E386
-// FUNCTION: STBC 0x005818e0 _$E385
-// FUNCTION: STBC 0x005818f0 _$E390
-// FUNCTION: STBC 0x00581900 _$E389
+// FUNCTION: STBC 0x005818b0 _$E383
+// FUNCTION: STBC 0x005818c0 _$E382
+// FUNCTION: STBC 0x005818d0 _$E387
+// FUNCTION: STBC 0x005818e0 _$E386
+// FUNCTION: STBC 0x005818f0 _$E391
+// FUNCTION: STBC 0x00581900 _$E390
 // FUNCTION: STBC 0x00581910 _$E240
 // FUNCTION: STBC 0x00581920 _$E239
-// FUNCTION: STBC 0x00581930 _$E394
-// FUNCTION: STBC 0x00581940 _$E393
+// FUNCTION: STBC 0x00581930 _$E395
+// FUNCTION: STBC 0x00581940 _$E394
 // FUNCTION: STBC 0x00581950 _$E245
 // FUNCTION: STBC 0x00581960 _$E244
-// FUNCTION: STBC 0x00581970 _$E398
-// FUNCTION: STBC 0x00581980 _$E397
-// FUNCTION: STBC 0x00581990 _$E402
-// FUNCTION: STBC 0x005819a0 _$E401
-// FUNCTION: STBC 0x005819b0 _$E406
-// FUNCTION: STBC 0x005819c0 _$E405
-// FUNCTION: STBC 0x005819d0 _$E410
-// FUNCTION: STBC 0x005819e0 _$E409
+// FUNCTION: STBC 0x00581970 _$E399
+// FUNCTION: STBC 0x00581980 _$E398
+// FUNCTION: STBC 0x00581990 _$E403
+// FUNCTION: STBC 0x005819a0 _$E402
+// FUNCTION: STBC 0x005819b0 _$E407
+// FUNCTION: STBC 0x005819c0 _$E406
+// FUNCTION: STBC 0x005819d0 _$E411
+// FUNCTION: STBC 0x005819e0 _$E410
 // FUNCTION: STBC 0x005819f0 _$E201
 // FUNCTION: STBC 0x00581a00 _$E200
-// FUNCTION: STBC 0x00581a10 _$E414
-// FUNCTION: STBC 0x00581a20 _$E413
-// FUNCTION: STBC 0x00581a30 _$E418
-// FUNCTION: STBC 0x00581a40 _$E417
-// FUNCTION: STBC 0x00581a50 _$E422
-// FUNCTION: STBC 0x00581a60 _$E421
+// FUNCTION: STBC 0x00581a10 _$E415
+// FUNCTION: STBC 0x00581a20 _$E414
+// FUNCTION: STBC 0x00581a30 _$E419
+// FUNCTION: STBC 0x00581a40 _$E418
+// FUNCTION: STBC 0x00581a50 _$E423
+// FUNCTION: STBC 0x00581a60 _$E422
 // FUNCTION: STBC 0x00581a70 _$E251
 // FUNCTION: STBC 0x00581a80 _$E250
 // FUNCTION: STBC 0x00581a90 _$E256
 // FUNCTION: STBC 0x00581aa0 _$E255
 // FUNCTION: STBC 0x00581ab0 _$E266
 // FUNCTION: STBC 0x00581ac0 _$E265
-// FUNCTION: STBC 0x00581ad0 _$E344
-// FUNCTION: STBC 0x00581ae0 _$E343
+// FUNCTION: STBC 0x00581ad0 _$E345
+// FUNCTION: STBC 0x00581ae0 _$E344
 // FUNCTION: STBC 0x00581af0 _$E271
 // FUNCTION: STBC 0x00581b00 _$E270
-// FUNCTION: STBC 0x00581b10 _$E426
-// FUNCTION: STBC 0x00581b20 _$E425
-// FUNCTION: STBC 0x00581b30 _$E430
-// FUNCTION: STBC 0x00581b40 _$E429
+// FUNCTION: STBC 0x00581b10 _$E427
+// FUNCTION: STBC 0x00581b20 _$E426
+// FUNCTION: STBC 0x00581b30 _$E431
+// FUNCTION: STBC 0x00581b40 _$E430
 // FUNCTION: STBC 0x00581b50 _$E276
 // FUNCTION: STBC 0x00581b60 _$E275
-// FUNCTION: STBC 0x00581b70 _$E434
-// FUNCTION: STBC 0x00581b80 _$E433
+// FUNCTION: STBC 0x00581b70 _$E435
+// FUNCTION: STBC 0x00581b80 _$E434
 // FUNCTION: STBC 0x00581b90 _$E261
 // FUNCTION: STBC 0x00581ba0 _$E260
-// FUNCTION: STBC 0x00581bb0 _$E438
-// FUNCTION: STBC 0x00581bc0 _$E437
-// FUNCTION: STBC 0x00581bd0 _$E442
-// FUNCTION: STBC 0x00581be0 _$E441
+// FUNCTION: STBC 0x00581bb0 _$E439
+// FUNCTION: STBC 0x00581bc0 _$E438
+// FUNCTION: STBC 0x00581bd0 _$E443
+// FUNCTION: STBC 0x00581be0 _$E442
 // FUNCTION: STBC 0x00581bf0 _$E281
 // FUNCTION: STBC 0x00581c00 _$E280
 // FUNCTION: STBC 0x00581c10 _$E286
 // FUNCTION: STBC 0x00581c20 _$E285
-// FUNCTION: STBC 0x00581c30 _$E446
-// FUNCTION: STBC 0x00581c40 _$E445
-// FUNCTION: STBC 0x00581c50 _$E450
-// FUNCTION: STBC 0x00581c60 _$E449
-// FUNCTION: STBC 0x00581c70 _$E454
-// FUNCTION: STBC 0x00581c80 _$E453
-// FUNCTION: STBC 0x00581c90 _$E458
-// FUNCTION: STBC 0x00581ca0 _$E457
-// FUNCTION: STBC 0x00581cb0 _$E462
-// FUNCTION: STBC 0x00581cc0 _$E461
-// FUNCTION: STBC 0x00581cd0 _$E466
-// FUNCTION: STBC 0x00581ce0 _$E465
-// FUNCTION: STBC 0x00581cf0 _$E470
-// FUNCTION: STBC 0x00581d00 _$E469
-// FUNCTION: STBC 0x00581d10 _$E474
-// FUNCTION: STBC 0x00581d20 _$E473
+// FUNCTION: STBC 0x00581c30 _$E447
+// FUNCTION: STBC 0x00581c40 _$E446
+// FUNCTION: STBC 0x00581c50 _$E451
+// FUNCTION: STBC 0x00581c60 _$E450
+// FUNCTION: STBC 0x00581c70 _$E455
+// FUNCTION: STBC 0x00581c80 _$E454
+// FUNCTION: STBC 0x00581c90 _$E459
+// FUNCTION: STBC 0x00581ca0 _$E458
+// FUNCTION: STBC 0x00581cb0 _$E463
+// FUNCTION: STBC 0x00581cc0 _$E462
+// FUNCTION: STBC 0x00581cd0 _$E467
+// FUNCTION: STBC 0x00581ce0 _$E466
+// FUNCTION: STBC 0x00581cf0 _$E471
+// FUNCTION: STBC 0x00581d00 _$E470
+// FUNCTION: STBC 0x00581d10 _$E475
+// FUNCTION: STBC 0x00581d20 _$E474
 // FUNCTION: STBC 0x00581d30 _$E291
 // FUNCTION: STBC 0x00581d40 _$E290
-// FUNCTION: STBC 0x00581d50 _$E478
-// FUNCTION: STBC 0x00581d60 _$E477
+// FUNCTION: STBC 0x00581d50 _$E479
+// FUNCTION: STBC 0x00581d60 _$E478
 // FUNCTION: STBC 0x00581d70 _$E196
 // FUNCTION: STBC 0x00581d80 _$E195
 // FUNCTION: STBC 0x00581d90 _$E296
 // FUNCTION: STBC 0x00581da0 _$E295
-// FUNCTION: STBC 0x00581e00 _$E482
-// FUNCTION: STBC 0x00581e10 _$E481
-// FUNCTION: STBC 0x00581e20 _$E487
-// FUNCTION: STBC 0x00581e30 _$E486
-// FUNCTION: STBC 0x00581e40 _$E329
-// FUNCTION: STBC 0x00581e50 _$E328
+// FUNCTION: STBC 0x00581e00 _$E483
+// FUNCTION: STBC 0x00581e10 _$E482
+// FUNCTION: STBC 0x00581e20 _$E488
+// FUNCTION: STBC 0x00581e30 _$E487
+// FUNCTION: STBC 0x00581e40 _$E330
+// FUNCTION: STBC 0x00581e50 _$E329
 
 // Standard streams, handler tables and other file-scope statics.
 // FUNCTION: STBC 0x0057e8b0 _$E179
@@ -199,10 +199,10 @@
 // FUNCTION: STBC 0x0057e900 _$E182
 // FUNCTION: STBC 0x0057e910 _$E184
 // FUNCTION: STBC 0x0057e920 _$E183
-// FUNCTION: STBC 0x0057ea10 _$E493
-// FUNCTION: STBC 0x0057ea20 _$E489
-// FUNCTION: STBC 0x0057ea30 _$E492
-// FUNCTION: STBC 0x0057ea40 _$E490
+// FUNCTION: STBC 0x0057ea10 _$E494
+// FUNCTION: STBC 0x0057ea20 _$E490
+// FUNCTION: STBC 0x0057ea30 _$E493
+// FUNCTION: STBC 0x0057ea40 _$E491
 
 /*
 ================
@@ -471,10 +471,10 @@ told.
 */
 // FUNCTION: STBC 0x0057f080 ?StopFiring@TractorBeamProjector@@UAEXXZ
 void TractorBeamProjector::StopFiring( void ) {
-	if ( firing ) {
-		ShipClass *ship = parentShip;
-		int mode = TractorBeamSystem::Cast( parentSubsystem )->GetMode();
-		firing = false;
+	if ( IsFiring() ) {
+		ShipClass *ship = GetParentShip();
+		int mode = TractorBeamSystem::Cast( GetParentSubsystem() )->GetMode();
+		SetFiring(false);
 
 		DamageableObject *targetObject = DamageableObject::Cast( GetTGObjectPtr( GetTargetID() ) );
 		if ( targetObject != NULL && ship != NULL && couldCollide && ( mode == 4 || mode == 5 ) ) {
@@ -489,9 +489,9 @@ void TractorBeamProjector::StopFiring( void ) {
 			}
 		}
 
-		if ( unknownA4 != unknown896A9C ) {
-			g_kSoundManager.StopSound( unknownA4 );
-			unknownA4 = unknown896A9C;
+		if ( fireSoundID != PSID_INVALID ) {
+			g_kSoundManager.StopSound( fireSoundID );
+			fireSoundID = PSID_INVALID;
 		}
 
 		TGObjPtrEvent *event = new TGObjPtrEvent;
@@ -636,17 +636,16 @@ graphic follows the beam.
 ================
 */
 // FUNCTION: STBC 0x0057f580
-// DRAFT: register allocation only: after the docking test retail loads the time into eax and the game time's application into ecx (ours ecx and edx); calls, branches and constants match
 void TractorBeamProjector::UpdateBeam( const NiPoint3 &start, const NiPoint3 &target, float time, bool playSound ) {
-	ShipClass *ship = parentShip;
-	if ( !firing ) {
+	ShipClass *ship = GetParentShip();
+	if ( !IsFiring() ) {
 		CreateBeam( start, target );
 		if ( playSound ) {
 			SetClass *set = ship->GetContainingSet();
 			if ( set != NULL ) {
 				TGSound *sound = g_kSoundManager.GetSound( GetFireSound() );
 				if ( sound != NULL ) {
-					sound->AttachToNode( parentShip->GetNode() );
+					sound->AttachToNode( GetParentShip()->GetNode() );
 					sound->SetLooping( true );
 					TGSoundRegion *region = TGSoundRegion::GetRegion( set->GetName() );
 					if ( region != NULL ) {
@@ -656,7 +655,7 @@ void TractorBeamProjector::UpdateBeam( const NiPoint3 &start, const NiPoint3 &ta
 							priority = PLAYER_FIRE_SOUND_PRIORITY;
 						}
 						sound->SetPriority( priority );
-						unknownA4 = sound->Play( true );
+						fireSoundID = sound->Play( true );
 					}
 				}
 			}
@@ -680,14 +679,14 @@ void TractorBeamProjector::UpdateBeam( const NiPoint3 &start, const NiPoint3 &ta
 	}
 
 	DamageableObject *targetObject = DamageableObject::Cast( GetTGObjectPtr( GetTargetID() ) );
-	int mode = TractorBeamSystem::Cast( parentSubsystem )->GetMode();
+	int mode = TractorBeamSystem::Cast( GetParentSubsystem() )->GetMode();
 	if ( ( mode == TractorBeamSystem::TBS_DOCK_STAGE_1 || mode == TractorBeamSystem::TBS_DOCK_STAGE_2 ) && targetObject != NULL && ship != NULL ) {
 		couldCollide = ship->CanCollide( targetObject );
 		ship->EnableCollisionsWith( targetObject, false );
 	}
 
 	UpdateTarget( time );
-	if ( firing == true ) {
+	if ( IsFiring() == true ) {
 		payload.graphic->Update( payload.start, payload.direction, payload.length, UtopiaApp::GetApp()->GetGameTime() );
 	}
 }
@@ -722,8 +721,8 @@ lets go of its target.
 */
 // FUNCTION: STBC 0x0057f8c0
 void TractorBeamProjector::UpdateTarget( float time ) {
-	TractorBeamSystem *system = (TractorBeamSystem *)parentSubsystem;
-	if ( parentShip->GetContainingSet() == NULL ) {
+	TractorBeamSystem *system = (TractorBeamSystem *)GetParentSubsystem();
+	if ( GetParentShip()->GetContainingSet() == NULL ) {
 		return;
 	}
 
@@ -802,7 +801,7 @@ segment hits.
 */
 // FUNCTION: STBC 0x0057fbb0
 DamageableObject *TractorBeamProjector::FindHitObject( const NiPoint3 *start, const NiPoint3 *end, float *distance ) {
-	SetClass *set = parentShip->GetContainingSet();
+	SetClass *set = GetParentShip()->GetContainingSet();
 	if ( set == NULL ) {
 		return NULL;
 	}
@@ -815,7 +814,7 @@ DamageableObject *TractorBeamProjector::FindHitObject( const NiPoint3 *start, co
 	DamageableObject *nearest = NULL;
 	float nearestSquared = NI_INFINITY;
 	for ( ObjectClass *object = proximity->GetNextObject( iterator ); object != NULL; object = proximity->GetNextObject( iterator ) ) {
-		if ( object != parentShip && object->IsTypeOf( CT_DAMAGEABLE_OBJECT ) ) {
+		if ( object != GetParentShip() && object->IsTypeOf( CT_DAMAGEABLE_OBJECT ) ) {
 			NiPoint3 hitPoint;
 			NiPoint3 hitNormal;
 			DamageableObject *damageable = (DamageableObject *)object;
@@ -851,7 +850,7 @@ float TractorBeamProjector::HoldTarget( PhysicsObjectClass *target, float damage
 	if ( target->IsStatic() == true ) {
 		return 0.0f;
 	}
-	NiPoint3 relative = target->GetVelocity() - parentShip->GetVelocity();
+	NiPoint3 relative = target->GetVelocity() - GetParentShip()->GetVelocity();
 	float length = relative.Length();
 	float leftover = 0.0f;
 	float strength = target->GetMass() * length;
@@ -892,20 +891,18 @@ instead. Returns the damage left over.
 ================
 */
 // FUNCTION: STBC 0x0057ff60
-// DRAFT: inline budget: retail calls operator*( float ) and operator= out of line for the untouched step, which ours expands; retail keeps the slowing factor on the FPU; frame slots differ
+// DRAFT: inline budget: retail calls operator*( float ) and operator= out of line for the untouched step, which ours expands (budget 152 there, retail's under 57: 96 more units spent before it, or an own cost 48 lower); retail branches on the cost before the shared offset * distance, and its frame slots differ
 float TractorBeamProjector::TowTarget( PhysicsObjectClass *target, float damage, float time ) {
 	if ( target->IsStatic() == true ) {
 		return 0.0f;
 	}
 	NiPoint3 velocity = target->GetVelocity();
 	float momentum = velocity.Length() * target->GetMass();
-	TractorBeamSystem *system = TractorBeamSystem::Cast( parentSubsystem );
+	TractorBeamSystem *system = TractorBeamSystem::Cast( GetParentSubsystem() );
 	if ( momentum > damage ) {
-		float factor = 1.0f - damage / momentum;
-		NiPoint3 slower = velocity * factor;
-		target->SetVelocity( &slower );
+		target->SetVelocity( &( velocity * ( 1.0f - damage / momentum ) ) );
 		int directionType = target->GetAngularDirectionType();
-		NiPoint3 angular = target->GetAngularVelocity() * factor;
+		NiPoint3 angular = target->GetAngularVelocity() * ( 1.0f - damage / momentum );
 		target->SetAngularVelocity( &angular, directionType );
 		return 0.0f;
 	}
@@ -1046,7 +1043,7 @@ float TractorBeamProjector::DockTarget( PhysicsObjectClass *target, float damage
 		return 0.0f;
 	}
 
-	TractorBeamSystem *system = TractorBeamSystem::Cast( parentSubsystem );
+	TractorBeamSystem *system = TractorBeamSystem::Cast( GetParentSubsystem() );
 	NiPoint3 dockingPoint = system->GetDockingPoint();
 	NiPoint3 position = target->GetWorldLocation();
 	NiPoint3 offset = position - dockingPoint;
@@ -1098,14 +1095,14 @@ takes a time in proportion to the beam's length to reach out.
 */
 // FUNCTION: STBC 0x00580d70
 void TractorBeamProjector::CreateBeam( const NiPoint3 &start, const NiPoint3 &end ) {
-	ShipClass *ship = parentShip;
+	ShipClass *ship = GetParentShip();
 	if ( payload.graphic == NULL ) {
 		payload.graphic = new TractorBeamGraphic( GetProperty(), ship );
 	}
 	ship->GetContainingSet()->GetEffectRoot()->AttachChild( payload.graphic, true );
 	payload.graphic->UpdateProperties();
 	payload.targetID = 0;
-	firing = true;
+	SetFiring(true);
 	SetBeamEnds( start, end );
 	payload.graphic->Start( UtopiaApp::GetApp()->GetGameTime(), payload.length / FULL_CHARGE_RANGE );
 }
@@ -1138,7 +1135,7 @@ float TractorBeamProjector::CalculateDamage( float time, float distance ) {
 	if ( reach > 1.0 ) {
 		reach = 1.0f;
 	}
-	ImpulseEngineSubsystem *engines = ( (TractorBeamSystem *)parentSubsystem )->GetImpulseEngineSubsystem();
+	ImpulseEngineSubsystem *engines = ( (TractorBeamSystem *)GetParentSubsystem() )->GetImpulseEngineSubsystem();
 	float condition = GetOverallConditionPercentage();
 	float damage = GetMaxDamage() * condition * reach;
 	if ( engines != NULL ) {
@@ -1150,7 +1147,7 @@ float TractorBeamProjector::CalculateDamage( float time, float distance ) {
 
 /*
 ================
-TractorBeamProjector::Unknown580FC0
+TractorBeamProjector::CalculateMaxDamage
 
 The damage per unit of time and of the projector's and its system's
 conditions, over the beam's reach when the beam is longer than its
@@ -1159,7 +1156,7 @@ the maximum damage).
 ================
 */
 // FUNCTION: STBC 0x00580fc0
-float TractorBeamProjector::Unknown580FC0( float damage, float time ) {
+float TractorBeamProjector::CalculateMaxDamage( float damage, float time ) {
 	damage = damage / time / GetOverallConditionPercentage();
 	float reach = EnergyWeapon::GetMaxDamageDistance() / payload.length;
 	if ( reach < 1.0 ) {
@@ -1186,7 +1183,7 @@ A tractor beam projector is always fully charged.
 */
 // FUNCTION: STBC 0x00581020
 void TractorBeamProjector::Update( float deltaTime ) {
-	chargeLevel = GetMaxCharge();
+	SetChargeLevel(GetMaxCharge());
 	EnergyWeapon::Update( deltaTime );
 }
 

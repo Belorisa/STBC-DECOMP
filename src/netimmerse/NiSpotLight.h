@@ -61,8 +61,8 @@ protected:
 	virtual void			UpdateWorldData();
 public:
 
-	// FUNCTION: STBC 0x008074E0 ?GetEffectType@NiSpotLight@@UBEHXZ
-	virtual int				GetEffectType() const { return SPOT_LIGHT; }
+	// FUNCTION: STBC 0x008074E0 ?GetEffectType@NiSpotLight@@UBE?AW4EffectType@NiDynamicEffect@@XZ
+	virtual EffectType		GetEffectType() const { return SPOT_LIGHT; }
 
 							NiSpotLight();
 

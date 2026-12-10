@@ -554,7 +554,7 @@ void STFillGauge::UpdateGauge( void ) {
 		if ( pythonModule != NULL && pythonValueFunction != NULL ) {
 			PyObject *pyObject = Py_None;
 			if ( object != NULL ) {
-				pyObject = object->VirtualSlot08();
+				pyObject = object->GetPythonInstance();
 			} else {
 				Py_INCREF( Py_None );
 			}

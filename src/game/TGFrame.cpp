@@ -382,7 +382,7 @@ rectangle. The middle's rectangle after tiling is kept in innerRect.
 ================
 */
 // FUNCTION: STBC 0x00741e10
-// DRAFT: same corner-rectangle schedule difference as WrapFrame; the tiling loops and clips follow retail's decompilation (first branch polarity differs; 51.1)
+// DRAFT: the left, right and centre loops test the bottom rect's top against the edge's (bottomLeft.top > leftEdge.top: retail's sense, a NaN top leaves the loop); retail loads the edge's top first and compares in registers (fld; fld; fcompp), this build loads the bottom's and compares memory. The centre clip test is the same register form in retail (the sum, then bottom.top, fcompp: a NaN enters the clip), memory here (a NaN skips it): the spelling of these compares is still open. The corner rects pass bounds.top through fld/fstp and copy bounds.left into a temp slot in retail; here the accessor and member reads are the other way round at topLeft
 void TGFrame::TileFrame( void ) {
 	TGIconGroup *iconGroup = g_kIconManager.GetIconGroup( iconGroupName );
 	NiPoint2 offset;
@@ -390,12 +390,12 @@ void TGFrame::TileFrame( void ) {
 
 	float width = iconGroup->GetIconScreenWidth( firstIconNum ) * scale;
 	float height = iconGroup->GetIconScreenHeight( firstIconNum ) * scale;
-	TGRect topLeft( bounds.GetLeft(), bounds.top, width, height );
+	TGRect topLeft( bounds.left, bounds.GetTop(), width, height );
 	AddPoly( FRAME_ICON_TOP_LEFT, &topLeft, true );
 
 	width = iconGroup->GetIconScreenWidth( firstIconNum + FRAME_ICON_TOP_RIGHT ) * scale;
 	height = iconGroup->GetIconScreenHeight( firstIconNum + FRAME_ICON_TOP_RIGHT ) * scale;
-	TGRect topRight( bounds.GetRight() - width, bounds.top, width, height );
+	TGRect topRight( bounds.GetRight() - width, bounds.GetTop(), width, height );
 	AddPoly( FRAME_ICON_TOP_RIGHT, &topRight, true );
 
 	width = iconGroup->GetIconScreenWidth( firstIconNum + FRAME_ICON_BOTTOM_RIGHT ) * scale;
@@ -405,7 +405,7 @@ void TGFrame::TileFrame( void ) {
 
 	width = iconGroup->GetIconScreenWidth( firstIconNum + FRAME_ICON_BOTTOM_LEFT ) * scale;
 	height = iconGroup->GetIconScreenHeight( firstIconNum + FRAME_ICON_BOTTOM_LEFT ) * scale;
-	TGRect bottomLeft( bounds.GetLeft(), bounds.GetBottom() - height, width, height );
+	TGRect bottomLeft( bounds.left, bounds.GetBottom() - height, width, height );
 	AddPoly( FRAME_ICON_BOTTOM_LEFT, &bottomLeft, true );
 
 	// BUG: poly is not set when an edge has no room for a whole icon, and the
@@ -414,7 +414,7 @@ void TGFrame::TileFrame( void ) {
 
 	float tileWidth = iconGroup->GetIconScreenWidth( firstIconNum + FRAME_ICON_TOP ) * scale;
 	float edgeHeight = ( edgeStretch != 1 ) ? topLeft.GetHeight() : iconGroup->GetIconScreenHeight( firstIconNum + FRAME_ICON_TOP ) * scale;
-	TGRect top( topLeft.GetRight(), bounds.top, tileWidth, edgeHeight );
+	TGRect top( topLeft.GetRight(), bounds.GetTop(), tileWidth, edgeHeight );
 	while ( top.left < topRight.left ) {
 		poly = AddPoly( FRAME_ICON_TOP, &top, true );
 		top.left += tileWidth;
@@ -441,9 +441,12 @@ void TGFrame::TileFrame( void ) {
 	}
 
 	float tileHeight = iconGroup->GetIconScreenHeight( firstIconNum + FRAME_ICON_LEFT ) * scale;
-	float edgeWidth = ( edgeStretch & 2 ) ? iconGroup->GetIconScreenWidth( firstIconNum + FRAME_ICON_LEFT ) * scale : topLeft.width;
-	TGRect leftEdge( bounds.left, topLeft.GetBottom(), edgeWidth, tileHeight );
-	while ( leftEdge.top < bottomLeft.top ) {
+	float edgeWidth = ( edgeStretch & 2 ) ? iconGroup->GetIconScreenWidth( firstIconNum + FRAME_ICON_LEFT ) * scale : topLeft.GetWidth();
+	TGRect leftEdge( bounds.GetLeft(), topLeft.GetBottom(), edgeWidth, tileHeight );
+	// this loop and the two below test the bottom rect's top against the
+	// tile's, as retail does: a NaN top leaves the loop (the other way round,
+	// it would tile on)
+	while ( bottomLeft.top > leftEdge.top ) {
 		poly = AddPoly( FRAME_ICON_LEFT, &leftEdge, true );
 		leftEdge.top += tileHeight;
 	}
@@ -455,9 +458,9 @@ void TGFrame::TileFrame( void ) {
 	}
 
 	tileHeight = iconGroup->GetIconScreenHeight( firstIconNum + FRAME_ICON_RIGHT ) * scale;
-	edgeWidth = ( edgeStretch & 2 ) ? iconGroup->GetIconScreenWidth( firstIconNum + FRAME_ICON_RIGHT ) * scale : topRight.width;
+	edgeWidth = ( edgeStretch & 2 ) ? iconGroup->GetIconScreenWidth( firstIconNum + FRAME_ICON_RIGHT ) * scale : topRight.GetWidth();
 	TGRect rightEdge( bounds.GetRight() - edgeWidth, topRight.GetBottom(), edgeWidth, tileHeight );
-	while ( rightEdge.top < bottomRight.top ) {
+	while ( bottomRight.top > rightEdge.top ) {
 		poly = AddPoly( FRAME_ICON_RIGHT, &rightEdge, true );
 		rightEdge.top += tileHeight;
 	}
@@ -471,7 +474,7 @@ void TGFrame::TileFrame( void ) {
 	tileWidth = iconGroup->GetIconScreenWidth( firstIconNum + FRAME_ICON_CENTER ) * scale;
 	tileHeight = iconGroup->GetIconScreenHeight( firstIconNum + FRAME_ICON_CENTER ) * scale;
 	TGRect center( leftEdge.GetRight(), top.GetBottom(), tileWidth, tileHeight );
-	while ( center.top < bottom.top ) {
+	while ( bottom.top > center.top ) {
 		while ( center.left < rightEdge.left ) {
 			poly = AddPoly( FRAME_ICON_CENTER, &center, true );
 			if ( bottom.top < center.height + center.top ) {
@@ -507,7 +510,7 @@ stretching their icons' textures over their rectangles.
 ================
 */
 // FUNCTION: STBC 0x00742600
-// DRAFT: as WrapFrame: retail passes bounds.top through the FPU and joins the edge ternaries on the FPU before storing them
+// DRAFT: as WrapFrame: retail passes bounds.top through the FPU (fld/fstp into the argument) in the top corners' rectangles
 void TGFrame::StretchFrame( void ) {
 	TGIconGroup *iconGroup = g_kIconManager.GetIconGroup( iconGroupName );
 
@@ -531,19 +534,19 @@ void TGFrame::StretchFrame( void ) {
 	TGRect bottomLeft( bounds.GetLeft(), bounds.GetBottom() - height, width, height );
 	AddPoly( FRAME_ICON_BOTTOM_LEFT, &bottomLeft, true );
 
-	height = ( edgeStretch & 1 ) ? iconGroup->GetIconScreenHeight( firstIconNum + FRAME_ICON_TOP ) * scale : topLeft.height;
+	height = ( edgeStretch & 1 ) ? iconGroup->GetIconScreenHeight( firstIconNum + FRAME_ICON_TOP ) * scale : topLeft.GetHeight();
 	TGRect top( topLeft.GetRight(), bounds.top, topRight.left - topLeft.GetRight(), height );
 	AddPoly( FRAME_ICON_TOP, &top, true );
 
-	height = ( edgeStretch & 1 ) ? iconGroup->GetIconScreenHeight( firstIconNum + FRAME_ICON_BOTTOM ) * scale : bottomLeft.height;
+	height = ( edgeStretch & 1 ) ? iconGroup->GetIconScreenHeight( firstIconNum + FRAME_ICON_BOTTOM ) * scale : bottomLeft.GetHeight();
 	TGRect bottom( bottomLeft.GetRight(), bounds.GetBottom() - height, bottomRight.left - bottomLeft.GetRight(), height );
 	AddPoly( FRAME_ICON_BOTTOM, &bottom, true );
 
-	width = ( edgeStretch & 2 ) ? iconGroup->GetIconScreenWidth( firstIconNum + FRAME_ICON_LEFT ) * scale : topLeft.width;
+	width = ( edgeStretch & 2 ) ? iconGroup->GetIconScreenWidth( firstIconNum + FRAME_ICON_LEFT ) * scale : topLeft.GetWidth();
 	TGRect leftEdge( bounds.left, topLeft.GetBottom(), width, bottomLeft.top - topLeft.GetBottom() );
 	AddPoly( FRAME_ICON_LEFT, &leftEdge, true );
 
-	width = ( edgeStretch & 2 ) ? iconGroup->GetIconScreenWidth( firstIconNum + FRAME_ICON_RIGHT ) * scale : topRight.width;
+	width = ( edgeStretch & 2 ) ? iconGroup->GetIconScreenWidth( firstIconNum + FRAME_ICON_RIGHT ) * scale : topRight.GetWidth();
 	TGRect right( bounds.GetRight() - width, topRight.GetBottom(), width, bottomRight.top - topRight.GetBottom() );
 	AddPoly( FRAME_ICON_RIGHT, &right, true );
 
@@ -568,8 +571,8 @@ rectangle is outside the clip rectangle (the name is invented).
 TGIconPoly *TGFrame::AddPoly( int iconOffset, TGRect *rect, bool noWrap ) {
 	TGRect clipRect;
 	GetClipRect( &clipRect );
-	int within = clipRect.Unknown739F00( rect );
-	if ( within != RECT_OUTSIDE ) {
+	int within = clipRect.GetContainment( rect );
+	if ( within != NOT_WITHIN_RECT ) {
 		TGIconPoly *poly = g_kIconManager.CreateIconPoly( GetBatches(), iconGroupName, firstIconNum + iconOffset, rect, &color, 0 );
 		if ( poly != NULL ) {
 			polys.Add( poly );
@@ -595,7 +598,7 @@ TGIconPoly *TGFrame::AddPoly( int iconOffset, TGRect *rect, bool noWrap ) {
 				}
 				poly->TexturesChanged();
 			}
-			if ( within == RECT_PARTIAL ) {
+			if ( within == PARTIALLY_WITHIN_RECT ) {
 				poly->SetClipRect( &clipRect );
 			}
 			if ( parent != NULL ) {

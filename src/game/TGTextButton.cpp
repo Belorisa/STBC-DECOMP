@@ -792,12 +792,12 @@ to keep the icon's scale.
 ================
 */
 // FUNCTION: STBC 0x0073c4d0
-// PARKED: complete; retail reloads the rectangle's left and top for each subtraction where ours keeps them on the FPU stack, and the repeat and size locals take swapped slots (nested TGRect accessors tried)
+// PARKED: complete; register and slot residue: the frame icon sum's registers (eax/ecx swapped), the sum stored in the rect argument's slot in retail, and the repeat and size locals in swapped slots
 TGIconPoly *TGTextButton::AddFramePoly( int iconNum, TGRect *rect, bool stretch ) {
 	TGRect clipRect;
 	GetClipRect( &clipRect );
-	int within = clipRect.Unknown739F00( rect );
-	if ( within == RECT_OUTSIDE ) {
+	int within = clipRect.GetContainment( rect );
+	if ( within == NOT_WITHIN_RECT ) {
 		return NULL;
 	}
 
@@ -813,8 +813,8 @@ TGIconPoly *TGTextButton::AddFramePoly( int iconNum, TGRect *rect, bool stretch 
 		TGIconGroup *iconGroup = g_kIconManager.GetIconGroup( iconGroupName );
 		float iconWidth = iconGroup->GetIconScreenWidth( iconNum ) * iconScale;
 		float iconHeight = iconGroup->GetIconScreenHeight( iconNum ) * iconScale;
-		float repeatU = ( rect->GetRight() - rect->GetLeft() ) / iconWidth;
-		float repeatV = ( rect->GetBottom() - rect->GetTop() ) / iconHeight;
+		float repeatU = ( rect->GetRight() - rect->left ) / iconWidth;
+		float repeatV = ( rect->GetBottom() - rect->top ) / iconHeight;
 
 		NiPoint2 *coords = poly->GetTextureCoords();
 		float sizeU = coords[2].x - coords[0].x;
@@ -824,7 +824,7 @@ TGIconPoly *TGTextButton::AddFramePoly( int iconNum, TGRect *rect, bool stretch 
 		poly->batch->shape->GetShapeData()->IncRevisionID();
 	}
 
-	if ( within == RECT_PARTIAL ) {
+	if ( within == PARTIALLY_WITHIN_RECT ) {
 		poly->SetClipRect( &clipRect );
 	}
 	if ( parent != NULL ) {

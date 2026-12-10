@@ -188,9 +188,9 @@ TGAckMessage::TGAckMessage
 */
 // FUNCTION: STBC 0x006bd120 ??0TGAckMessage@@QAE@XZ
 TGAckMessage::TGAckMessage( void ) {
-	firstResendTime = 0.0f;
-	backoffType = BACKOFF_CONSTANT;
-	backoffFactor = 0.6666f;
+	SetFirstResendTime(0.0f);
+	SetBackoffType(TGMESSAGE_SAME_BACKOFF);
+	SetBackoffFactor(0.6666f);
 	systemMessage = true;
 }
 
@@ -218,11 +218,11 @@ int TGAckMessage::Serialize( char *buffer, int bufferSize ) {
 		return 0;
 	}
 
-	*buffer++ = VirtualSlot00();
-	*(unsigned short *)buffer = sequenceNumber;
+	*buffer++ = GetType();
+	*(unsigned short *)buffer = GetSequenceNumber();
 	buffer += sizeof( unsigned short );
 	unsigned char flags = 0;
-	if ( multiPart ) {
+	if ( IsMultiPart() ) {
 		flags = 1;
 	}
 	if ( systemMessage ) {
@@ -231,8 +231,8 @@ int TGAckMessage::Serialize( char *buffer, int bufferSize ) {
 	*buffer = flags;
 
 	int size = ACK_SIZE;
-	if ( multiPart ) {
-		buffer[1] = multiPartSequenceNumber;
+	if ( IsMultiPart() ) {
+		buffer[1] = GetMultiPartSequenceNumber();
 		size = ACK_SIZE + 1;
 	}
 	return size;
@@ -251,13 +251,13 @@ TGMessage *TGAckMessage::UnSerialize( char *buffer ) {
 	TGAckMessage *message = new TGAckMessage;
 
 	buffer++;
-	message->sequenceNumber = *(unsigned short *)buffer;
+	message->SetSequenceNumber(*(unsigned short *)buffer);
 	buffer += sizeof( unsigned short );
 	unsigned char flags = *buffer;
-	message->multiPart = flags & 1;
+	message->SetMultiPart(flags & 1);
 	message->systemMessage = ( flags >> 1 ) & 1;
-	if ( message->multiPart ) {
-		message->multiPartSequenceNumber = buffer[1];
+	if ( message->IsMultiPart() ) {
+		message->SetMultiPartSequenceNumber(buffer[1]);
 	}
 	return message;
 }
@@ -291,5 +291,5 @@ The size Serialize writes.
 */
 // FUNCTION: STBC 0x006bd2a0
 int TGAckMessage::GetBufferSpaceRequired( void ) {
-	return multiPart ? ACK_SIZE + 1 : ACK_SIZE;
+	return IsMultiPart() ? ACK_SIZE + 1 : ACK_SIZE;
 }

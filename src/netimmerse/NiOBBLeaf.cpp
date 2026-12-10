@@ -299,7 +299,7 @@ time and moves point when the contact is earlier.
 ================
 */
 // FUNCTION: STBC 0x8270E0
-int NiOBBLeaf::TestEdgeTri( const NiPoint3 &end0, const NiPoint3 &end1, const NiPoint3 *const *triangle,
+int NiOBBLeaf::TestEdgeTri( const NiPoint3 &end0, const NiPoint3 &end1, const NiPoint3 *triangle[3],
 							const NiPoint3 &normal, float constant, const NiPoint3 &velocity, float deltaTime,
 							float &time, NiPoint3 &point ) {
 	float time0, time1;
@@ -392,8 +392,8 @@ The first contact of the edges of one triangle, moving by the velocity
 relative to the other, with the other triangle.
 ================
 */
-// FUNCTION: STBC 0x827520 ?FindIntersection@NiOBBLeaf@@KAHPBQBVNiPoint3@@0ABV2@MAAMAAV2@@Z
-int NiOBBLeaf::FindIntersection( const NiPoint3 *const *edges, const NiPoint3 *const *triangle,
+// FUNCTION: STBC 0x827520 ?FindIntersection@NiOBBLeaf@@KAHQAPBVNiPoint3@@0ABV2@MAAMAAV2@@Z
+int NiOBBLeaf::FindIntersection( const NiPoint3 *edges[3], const NiPoint3 *triangle[3],
 								const NiPoint3 &velocity, float deltaTime, float &time, NiPoint3 &point ) {
 	NiPoint3 edge1 = *triangle[1] - *triangle[0];
 	NiPoint3 edge2 = *triangle[2] - *triangle[0];
@@ -416,20 +416,22 @@ was hit.
 ================
 */
 // FUNCTION: STBC 0x827650 ?FindIntersection@NiOBBLeaf@@KAHPAV1@0AAMAAVNiPoint3@@@Z
+// Gamebryo 1.2.2: NiOBBLeaf::FindIntersection; AnimOnly.exe 0x4687A7 (NiOBBLeaf.cpp) has the same
+// statements (our /Od copy equals it): each root read through GetRoot, both velocities by reference
 int NiOBBLeaf::FindIntersection( NiOBBLeaf *leaf0, NiOBBLeaf *leaf1, float &time, NiPoint3 &point ) {
-	NiOBBRoot *root0 = leaf0->box.root;
-	float deltaTime = root0->deltaTime;
-	const NiPoint3 &velocity1 = leaf1->box.root->velocity;
-
+	float deltaTime = leaf0->box.GetRoot()->GetDeltaTime();
+	const NiPoint3 &velocity0 = leaf0->box.GetRoot()->GetVelocity();
+	const NiPoint3 &velocity1 = leaf1->box.GetRoot()->GetVelocity();
 	NiPoint3 velocity;
+
 	float time0 = FLT_MAX;
-	velocity = root0->velocity - velocity1;
 	NiPoint3 point0;
+	velocity = velocity0 - velocity1;
 	int found0 = FindIntersection( leaf0->vertex, leaf1->vertex, velocity, deltaTime, time0, point0 );
 
 	float time1 = FLT_MAX;
-	velocity = velocity1 - root0->velocity;
 	NiPoint3 point1;
+	velocity = velocity1 - velocity0;
 	int found1 = FindIntersection( leaf1->vertex, leaf0->vertex, velocity, deltaTime, time1, point1 );
 
 	if ( found0 ) {
@@ -437,22 +439,22 @@ int NiOBBLeaf::FindIntersection( NiOBBLeaf *leaf0, NiOBBLeaf *leaf1, float &time
 			if ( time0 <= time1 ) {
 				time = time0;
 				point = point0 + time0 * velocity1;
-				return 1;
+			} else {
+				time = time1;
+				point = point1 + time1 * velocity0;
 			}
-			time = time1;
-			point = point1 + time1 * root0->velocity;
-			return 1;
+		} else {
+			time = time0;
+			point = point0 + time0 * velocity1;
 		}
-		time = time0;
-		point = point0 + time0 * velocity1;
-		return 1;
+	} else {
+		if ( found1 ) {
+			time = time1;
+			point = point1 + time1 * velocity0;
+		}
 	}
-	if ( found1 ) {
-		time = time1;
-		point = point1 + time1 * root0->velocity;
-		return 1;
-	}
-	return 0;
+
+	return found0 || found1;
 }
 
 /*
@@ -495,7 +497,7 @@ A leaf descends only the other tree.
 // FUNCTION: STBC 0x8279C0
 // Gamebryo 1.2.2: NiOBBLeaf::TestCollision
 bool NiOBBLeaf::TestCollision( NiOBBNode *other, int depth, int otherDepth ) {
-	if ( !box.TestIntersection( other->box ) ) {
+	if ( !box.TestIntersection( other->GetBox() ) ) {
 		return false;
 	}
 	if ( !other->IsLeaf() ) {
@@ -523,6 +525,9 @@ exactly; otherwise the boxes are the contact.
 int NiOBBLeaf::FindCollisions( NiOBBNode *other, NiAVObject *root0, NiAVObject *root1, NiAVObject *object0,
 							   NiAVObject *object1, int depth, int otherDepth, unsigned int stamp_,
 							   unsigned int otherStamp ) {
+	// LINEAGE: AnimOnly.exe 0x468B20 (NiOBBLeaf.cpp) starts with this call and discards its result
+	root0->GetWorldTranslate();
+
 	if ( stamp_ != stamp ) {
 		box.Transform( object0->GetWorldRotate(), object0->GetWorldTranslate(), object0->GetWorldScale() );
 		stamp = stamp_;
@@ -533,7 +538,7 @@ int NiOBBLeaf::FindCollisions( NiOBBNode *other, NiAVObject *root0, NiAVObject *
 		other->SetChangeStamp( otherStamp );
 	}
 
-	if ( !box.TestIntersection( other->box ) ) {
+	if ( !box.TestIntersection( other->GetBox() ) ) {
 		return CONTINUE_COLLISIONS;
 	}
 
@@ -541,13 +546,12 @@ int NiOBBLeaf::FindCollisions( NiOBBNode *other, NiAVObject *root0, NiAVObject *
 		if ( otherDepth == 0 || !other->HasChildren() ) {
 			return BoxBoxCollision( other, root0, root1, object0, object1 );
 		} else {
-			int otherDepthLess = otherDepth - 1;
-			int result = FindCollisions( other->GetLeft(), root0, root1, object0, object1, depth, otherDepthLess, stamp_, otherStamp );
+			int result = FindCollisions( other->GetLeft(), root0, root1, object0, object1, depth, otherDepth - 1, stamp_, otherStamp );
 			if ( result == TERMINATE_COLLISIONS ) {
 				return result;
 			}
 
-			result = FindCollisions( other->GetRight(), root0, root1, object0, object1, depth, otherDepthLess, stamp_, otherStamp );
+			result = FindCollisions( other->GetRight(), root0, root1, object0, object1, depth, otherDepth - 1, stamp_, otherStamp );
 			if ( result == TERMINATE_COLLISIONS ) {
 				return result;
 			}

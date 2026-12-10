@@ -39,13 +39,13 @@ extern "C" {
 #endif
 // The same with the caller's file name and line number; nothing in retail
 // calls them (presumably the TGMEMORY_DEBUG build's).
-void *	Unknown718D00( size_t size, const char *file, int line );
-void *	Unknown718D20( size_t count, size_t size, const char *file, int line );
-void *	Unknown718D40( void *block, size_t size, const char *file, int line );
-void *	Unknown718D60( size_t size );
-void *	Unknown718D80( size_t count, size_t size );
-void *	Unknown718DA0( void *block, size_t size );
-void	Unknown718DC0( void *block );
+void *	TGMallocDebug( size_t size, const char *file, int line );
+void *	TGCallocDebug( size_t count, size_t size, const char *file, int line );
+void *	TGReallocDebug( void *block, size_t size, const char *file, int line );
+void *	TGMalloc( size_t size );
+void *	TGCalloc( size_t count, size_t size );
+void *	TGRealloc( void *block, size_t size );
+void	TGFree( void *block );
 #ifdef __cplusplus
 }
 #endif

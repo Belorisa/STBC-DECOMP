@@ -79,7 +79,7 @@ public:
 
 protected:
 	TGNetwork *		network;				// 0x14 the connection the chat goes over (invented name)
-	bool			unknown18;				// 0x18 set by DisconnectHandler; ConnectHandler makes the local player only while it is set (invented name)
+	bool			awaitingConnect;				// 0x18 set by DisconnectHandler; ConnectHandler makes the local player only while it is set, and clears it (name invented)
 
 	// Declared for the SWIG wrappers that call them.
 public:

@@ -37,8 +37,8 @@
 #include <iostream>
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00679b20 _$E525
-// FUNCTION: STBC 0x00679b40 _$E524
+// FUNCTION: STBC 0x00679b20 _$E526
+// FUNCTION: STBC 0x00679b40 _$E525
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00678250 _$E28
@@ -189,20 +189,20 @@
 // FUNCTION: STBC 0x00679ba0 _$E456
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x006781d0 _$E505
-// FUNCTION: STBC 0x006781e0 _$E502
-// FUNCTION: STBC 0x006781f0 _$E504
-// FUNCTION: STBC 0x00678200 _$E503
-// FUNCTION: STBC 0x00678210 _$E511
-// FUNCTION: STBC 0x00678220 _$E508
-// FUNCTION: STBC 0x00678230 _$E510
-// FUNCTION: STBC 0x00678240 _$E509
+// FUNCTION: STBC 0x006781d0 _$E506
+// FUNCTION: STBC 0x006781e0 _$E503
+// FUNCTION: STBC 0x006781f0 _$E505
+// FUNCTION: STBC 0x00678200 _$E504
+// FUNCTION: STBC 0x00678210 _$E512
+// FUNCTION: STBC 0x00678220 _$E509
+// FUNCTION: STBC 0x00678230 _$E511
+// FUNCTION: STBC 0x00678240 _$E510
 
 // The handler table's dynamic initialiser and its exit-time destructor.
-// FUNCTION: STBC 0x006782f0 _$E517
-// FUNCTION: STBC 0x00678300 _$E513
-// FUNCTION: STBC 0x00678310 _$E516
-// FUNCTION: STBC 0x00678320 _$E514
+// FUNCTION: STBC 0x006782f0 _$E518
+// FUNCTION: STBC 0x00678300 _$E514
+// FUNCTION: STBC 0x00678310 _$E517
+// FUNCTION: STBC 0x00678320 _$E515
 // DATA: STBC 0x009922e0
 TGEventHandlerTable ViewScreenObject::classHandlers;
 
@@ -519,7 +519,7 @@ camera the screen goes off.
 // FUNCTION: STBC 0x00678910
 void ViewScreenObject::SetRemoteCam( CameraObjectClass *camera ) {
 	if ( remoteCam != NULL ) {
-		g_kEventManager.RemoveBroadcastHandler( ET_DELETE_ME_STAGE_1, this, "ViewScreenObject::CameraDeletedHandler", remoteCam );
+		g_kEventManager.RemoveBroadcastHandler( ET_DELETE_OBJECT_PUBLIC, this, "ViewScreenObject::CameraDeletedHandler", remoteCam );
 	}
 	remoteCam = camera;
 	if ( camera == NULL ) {
@@ -527,7 +527,7 @@ void ViewScreenObject::SetRemoteCam( CameraObjectClass *camera ) {
 		return;
 	}
 	useRemoteCam = true;
-	g_kEventManager.AddBroadcastMethodHandler( ET_DELETE_ME_STAGE_1, this, "ViewScreenObject::CameraDeletedHandler", camera );
+	g_kEventManager.AddBroadcastMethodHandler( ET_DELETE_OBJECT_PUBLIC, this, "ViewScreenObject::CameraDeletedHandler", camera );
 }
 
 /*
@@ -630,7 +630,7 @@ void ViewScreenObject::SetStaticTextureIconGroup( char *name ) {
 
 /*
 ================
-ViewScreenObject::Unknown678A80
+ViewScreenObject::RenderScreen
 
 Draws what the remote camera sees into the screen's rect of the camera's
 view, the reticles laid out for it, and returns true; false while the
@@ -638,7 +638,7 @@ screen is off or out of view.
 ================
 */
 // FUNCTION: STBC 0x00678a80
-bool ViewScreenObject::Unknown678A80( CameraObjectClass *camera ) {
+bool ViewScreenObject::RenderScreen( CameraObjectClass *camera ) {
 	NiPointer<NiCamera> screenCamera = CreateScreenCamera( camera );
 	if ( screenCamera == NULL ) {
 		return false;
@@ -753,7 +753,6 @@ sound, shows space again and lets go of the menu.
 ================
 */
 // FUNCTION: STBC 0x00678ee0
-// PARKED: schedule: SetOwner's inlined owner store lands two instructions later in retail (after LookToward's second push and `mov ecx, edi`); SetOwner after the NiPoint3s, the menu re-read and a camera local all move it further
 void ViewScreenObject::MenuEventHandler( TGEvent *event ) {
 	if ( menu == NULL ) {
 		return;
@@ -769,9 +768,12 @@ void ViewScreenObject::MenuEventHandler( TGEvent *event ) {
 		STTopLevelMenu *characterMenu = (STTopLevelMenu *)menu;
 		characterMenu->SetVisible( true );
 		characterMenu->SetOwner( this );
-		NiPoint3 up( 0.0f, 0.0f, 1.0f );
-		NiPoint3 forward( 0.0f, -1.0f, 0.0f );
-		bridge->GetActiveCamera()->LookToward( &forward, &up, 1.0f );
+		// MATCH-PENDING: R17, the bare block has no evidence but the schedule: outside it the two address-taken points enclose SetVisible's call, SetOwner's store gets write-after-write edges to their six stores, and it lands two instructions late
+		{
+			NiPoint3 up( 0.0f, 0.0f, 1.0f );
+			NiPoint3 forward( 0.0f, -1.0f, 0.0f );
+			bridge->GetActiveCamera()->LookToward( &forward, &up, 1.0f );
+		}
 		ZoomCameraObjectClass *camera = ZoomCameraObjectClass::GetObject( bridge, "maincamera" );
 		if ( camera == NULL ) {
 			return;

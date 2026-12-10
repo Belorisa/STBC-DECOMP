@@ -55,7 +55,9 @@ here; the order to check things in is [triage.md](triage.md). Read `README.md` f
   (retail's `xor ax,ax / mov al,cl`); reading an `unsigned short` and swapping does not match (NiReadSGI).
   {asm: xor ax, ax; mov al}
 - **A small constant `for` loop is unrolled by VC6:** four NULL stores into a member array are
-  `for ( i = 0; i < 4; i++ ) a[i] = NULL;`; `memset` and four statements both differ (STToggle constructors).
+  `for ( i = 0; i < 4; i++ ) a[i] = NULL;`; `memset` and four statements both differ (STToggle constructors). Byte stores
+  of one constant are merged into dwords: `memset` is the wrong reading of such a store (docs/levers/class-model.md,
+  "Aggregates").
 - **`BITMAPFILEHEADER h = { 0 };` gives retail's dword zero stores before the field stores** (SaveBMPFile).
 - **A member read `[height*4 + i]`** of a 1-D array is a 2-D array `[height][i]` (g_kSTButtonColors). A DATA
   annotation inside another global's extent is a row of that global: the four TacToggle colours were
@@ -76,7 +78,8 @@ here; the order to check things in is [triage.md](triage.md). Read `README.md` f
 - **`""` pushed as 0x97DC28** is the shared empty string literal, not a global ( `TGString()` and
   `TGParagraph::SetString( "", ... )`).
 - **A counter read by one function only** is a function-local static (PyEmbed::SaveModuleState's `objectNumber`,
-  0x99AE04; the function itself is *(open)*, a declaration count listed in `config/declaration_sensitive.txt`). A
+  0x99AE04; the function itself is exact only at some declaration counts and is listed in
+  `config/declaration_sensitive.txt`). A
   function-local `static` table carries its compiled name, with VC6's leading underscore (
   `_?roots@?1??PathLength@NiPathController@@IBEMIIM@Z@4PAMA`).
 - **A table declared longer than retail's spacing is a wrong size, not an alias:** an annotated datum whose type runs
@@ -94,7 +97,7 @@ here; the order to check things in is [triage.md](triage.md). Read `README.md` f
   `<Class>::Unknown<ADDR>` (GraphicsMenu, PhaserBank, PowerSubsystem, RepairSubsystem) until evidence or a naming
   lane's behaviour-derived name, marked `(name invented)`, replaces it (docs/rulings.md, "Names").
 - **A Ghidra gap that starts with an EH prologue right after a draft's end** means the draft is shorter than the
-  retail function: its score is partly a missing tail (NiBezierRectangle3::ExceedsFlatnessTolerance *(open)*).
+  retail function: its score is partly a missing tail (NiBezierRectangle3::ExceedsFlatnessTolerance).
 
 ### Constants, data and referents: COMDAT copies and claims
 

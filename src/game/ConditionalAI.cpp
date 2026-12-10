@@ -392,8 +392,8 @@ ConditionalAI::SetContainedAI
 // FUNCTION: STBC 0x004791e0
 void ConditionalAI::SetContainedAI( ArtificialIntelligence *ai ) {
 	delete containedAI;
-	containedAI = ai->VirtualSlot13();
-	containedAI->SetParentID( id );
+	containedAI = ai->GetOptimizedVersion();
+	containedAI->SetParentID( GetID() );
 }
 
 /*
@@ -416,7 +416,7 @@ ConditionalAI::GetFocusAIs
 */
 // FUNCTION: STBC 0x00479280
 void ConditionalAI::GetFocusAIs( NiTList<ArtificialIntelligence *> &ais ) {
-	if ( focus ) {
+	if ( HasFocus() ) {
 		ais.AddTail( this );
 		if ( containedAI != NULL && containedAI->HasFocus() ) {
 			containedAI->GetFocusAIs( ais );
@@ -544,17 +544,21 @@ void ConditionalAI::SetInactive( void ) {
 /*
 ================
 ConditionalAI::GotFocus
+
+Takes the focus; the contained AI takes its own when Update runs it.
 ================
 */
 // FUNCTION: STBC 0x004797a0
 void ConditionalAI::GotFocus( void ) {
-	AILog log( "ConditionalAI(%s)::GotFocus", name );
+	AILog log( "ConditionalAI(%s)::GotFocus", GetName() );
 	focus = true;
 }
 
 /*
 ================
 ConditionalAI::LostFocus
+
+Gives up the focus, and the contained AI's with it.
 ================
 */
 // FUNCTION: STBC 0x004797d0
@@ -569,13 +573,16 @@ void ConditionalAI::LostFocus( void ) {
 /*
 ================
 ConditionalAI::IsInterruptable
+
+Interruptable when this AI is and, while it is active, so is the
+contained one.
 ================
 */
 // FUNCTION: STBC 0x00479840
 bool ConditionalAI::IsInterruptable( void ) {
 	bool result = true;
 	result &= interruptable;
-	if ( result && active && containedAI != NULL ) {
+	if ( result && IsActive() && containedAI != NULL ) {
 		result &= containedAI->IsInterruptable();
 	}
 	return result;
@@ -643,6 +650,8 @@ int ConditionalAI::Update( double time ) {
 /*
 ================
 ConditionalAI::Reset
+
+Resets the contained AI.
 ================
 */
 // FUNCTION: STBC 0x00479a50
@@ -666,7 +675,7 @@ bool ConditionalAI::IsDormant( void ) {
 	char text[128];
 	sprintf( text, "ConditionalAI(%s)::IsDormant, (%s)", name, status == US_DORMANT ? "true" : "false" );
 	AILog log( text );
-	if ( active && containedAI != NULL && containedAI->IsActive() && !containedAI->IsInterruptable() ) {
+	if ( IsActive() && containedAI != NULL && containedAI->IsActive() && !containedAI->IsInterruptable() ) {
 		return false;
 	}
 	if ( status == US_DORMANT ) {
@@ -681,6 +690,8 @@ bool ConditionalAI::IsDormant( void ) {
 /*
 ================
 ConditionalAI::ConditionChanged
+
+A condition changed: the status is evaluated again.
 ================
 */
 // FUNCTION: STBC 0x00479b90
@@ -691,6 +702,10 @@ void ConditionalAI::ConditionChanged( TGCondition *condition ) {
 /*
 ================
 ConditionalAI::EvaluateConditions
+
+The status the table gives for the conditions' combined states, one
+bit per condition; US_INVALID while the conditions and the table
+disagree in number.
 ================
 */
 // FUNCTION: STBC 0x00479bb0
@@ -728,6 +743,9 @@ PyObject *ConditionalAI_SetEvaluationFunction( PyObject *self, PyObject *args ) 
 /*
 ================
 ConditionalAI::Serialize
+
+Saves the conditions, the status, the contained AI, the table and the
+Python function lists.
 ================
 */
 // FUNCTION: STBC 0x00479c70 ?Serialize@ConditionalAI@@UAE_NPAVTGStream@@@Z
@@ -842,6 +860,8 @@ ArtificialIntelligence *ConditionalAI::Create( TGStream *stream ) {
 /*
 ================
 ConditionalAI::FixUpPointers
+
+After a load: false while a condition or the contained AI is not ready.
 ================
 */
 // FUNCTION: STBC 0x0047a1b0 ?FixUpPointers@ConditionalAI@@UAE_NXZ
@@ -858,6 +878,8 @@ bool ConditionalAI::FixUpPointers( void ) {
 /*
 ================
 ConditionalAI::PostFixUp
+
+After a load: the conditions and the contained AI fix up their pointers.
 ================
 */
 // FUNCTION: STBC 0x0047a1e0 ?PostFixUp@ConditionalAI@@UAEXXZ

@@ -441,14 +441,14 @@ void TGUIObject::Move( float dx, float dy, bool layout ) {
 	}
 
 	parentPane->GetClipRect( &parentClip );
-	int before = parentClip.Unknown739F00( &bounds );
+	int before = parentClip.GetContainment( &bounds );
 	bounds.left += alignedDx;
 	bounds.top += alignedDy;
-	if ( before == RECT_INSIDE ) {
-		int after = parentClip.Unknown739F00( &bounds );
+	if ( before == COMPLETELY_WITHIN_RECT ) {
+		int after = parentClip.GetContainment( &bounds );
 		NiPoint2 offset( alignedDx, alignedDy );
 		MovePolys( &offset );
-		if ( after != RECT_INSIDE ) {
+		if ( after != COMPLETELY_WITHIN_RECT ) {
 			TGRect clipRect;
 			GetClipRect( &clipRect );
 			parent->GetPosition( &offset );
@@ -484,16 +484,16 @@ void TGUIObject::SetPosition( float x, float y, bool layout ) {
 	}
 
 	parentPane->GetClipRect( &parentClip );
-	int before = parentClip.Unknown739F00( &bounds );
+	int before = parentClip.GetContainment( &bounds );
 	float dx = alignedX - bounds.left;
 	float dy = alignedY - bounds.top;
 	bounds.left = alignedX;
 	bounds.top = alignedY;
-	if ( before == RECT_INSIDE ) {
-		int after = parentClip.Unknown739F00( &bounds );
+	if ( before == COMPLETELY_WITHIN_RECT ) {
+		int after = parentClip.GetContainment( &bounds );
 		NiPoint2 offset( dx, dy );
 		MovePolys( &offset );
-		if ( after != RECT_INSIDE ) {
+		if ( after != COMPLETELY_WITHIN_RECT ) {
 			TGRect clipRect;
 			GetClipRect( &clipRect );
 			parent->GetPosition( &offset );
@@ -534,24 +534,24 @@ corner `from` is used and `to` is ignored.
 ================
 */
 // FUNCTION: STBC 0x007305d0
-// DRAFT: calls, rects and the two corner switches agree; the move is a point of its own (retail keeps dx and dy in two adjacent slots of their own); left: retail keeps 1 in EBX (EH state and the ALIGN_UR test), gives y a slot of its own (ours: the object argument's), keeps targetY in the dead temporary's slot and lays the `to` switch's cases in source order
 void TGUIObject::AlignTo( TGUIObject *object, alignment_t from, alignment_t to, bool layout ) {
 	TGRect objectRect;
 	TGRect target;
 	TGRect rect;
 
 	if ( object == NULL ) {
-		if ( parent != NULL ) {
-			float x = 0.0f;
-			float y = 0.0f;
-			if ( from == ALIGN_UR || from == ALIGN_BR ) {
-				x = parent->bounds.width - bounds.width;
-			}
-			if ( from == ALIGN_BL || from == ALIGN_BR ) {
-				y = parent->bounds.height - bounds.height;
-			}
-			SetPosition( x, y, layout );
+		if ( parent == NULL ) {
+			return;
 		}
+		float x = 0.0f;
+		float y = 0.0f;
+		if ( from == ALIGN_UR || from == ALIGN_BR ) {
+			x = parent->bounds.width - bounds.width;
+		}
+		if ( from == ALIGN_BL || from == ALIGN_BR ) {
+			y = parent->bounds.height - bounds.height;
+		}
+		SetPosition( x, y, layout );
 		return;
 	}
 
@@ -563,38 +563,36 @@ void TGUIObject::AlignTo( TGUIObject *object, alignment_t from, alignment_t to, 
 	rect.left = offset.x;
 	rect.top = offset.y;
 	rect = TGUIModule::PixelAlignRect( rect );
-	float x = rect.left;
-	float y = rect.top;
+	NiPoint2 position;
+	rect.GetPosition( &position );
 	objectRect.Set( objectOffset.x, objectOffset.y, object->bounds.width, object->bounds.height );
 	target = TGUIModule::PixelAlignRect( objectRect );
 
-	float targetX = target.left;
-	float targetY = target.top;
+	NiPoint2 targetPosition;
+	target.GetPosition( &targetPosition );
 	switch ( from ) {
 		case ALIGN_UR:
-			targetX += target.width;
-			break;
-		case ALIGN_BL:
-			targetY += target.height;
+			targetPosition.x += target.GetWidth();
 			break;
 		case ALIGN_BR:
-			targetX += target.width;
-			targetY += target.height;
+			targetPosition.x += target.GetWidth();
+			// fall through
+		case ALIGN_BL:
+			targetPosition.y += target.GetHeight();
 			break;
 	}
 	switch ( to ) {
 		case ALIGN_UR:
-			x += rect.width;
-			break;
-		case ALIGN_BL:
-			y += rect.height;
+			position.x += rect.GetWidth();
 			break;
 		case ALIGN_BR:
-			x += rect.width;
-			y += rect.height;
+			position.x += rect.GetWidth();
+			// fall through
+		case ALIGN_BL:
+			position.y += rect.GetHeight();
 			break;
 	}
-	NiPoint2 delta( targetX - x, targetY - y );
+	NiPoint2 delta = targetPosition - position;
 	Move( delta.x, delta.y, layout );
 }
 
@@ -858,8 +856,8 @@ Draws the object's batches that hold any polygons with the renderer.
 ================
 */
 // FUNCTION: STBC 0x00730a90
-// PARKED: register wall: retail keeps the batch in ebx, the shape in esi and the renderer in ebp, and takes the dead argument slot for GetPropertyState's return; this build keeps the batch in ebp, reads the renderer from the argument slot at each use and gives the return its own slot
 void TGUIObject::RenderBatches( void *argument ) {
+	// MATCH-PENDING: R17, exact only through the invented TGUIBatch::GetNext (TGUIBatch.h): one more inline site after SetPropertyState leaves NiPointer<NiPropertyState>::operator='s nested scalar deleting destructor out of line (budget 98 / 2 = 49 < 50), as retail calls it (0x4E15D0); no evidence shows the accessor
 	NiRender *renderer = (NiRender *)argument;
 	TGUIBatch *batch = batches;
 	while ( batch != NULL ) {
@@ -868,7 +866,7 @@ void TGUIObject::RenderBatches( void *argument ) {
 			renderer->SetPropertyState( shape->GetPropertyState() );
 			renderer->RenderShape( shape->GetShapeData(), shape->GetWorldBound() );
 		}
-		batch = batch->next;
+		batch = batch->GetNext();
 	}
 }
 
@@ -1067,8 +1065,8 @@ focus on a button press.
 // FUNCTION: STBC 0x00730ed0
 void TGUIObject::MouseHandler( TGMouseEvent *event ) {
 	NiPoint2 point;
-	point.x = event->x;
-	point.y = event->y;
+	point.x = event->position.x;
+	point.y = event->position.y;
 
 	if ( point.x >= 0.0f && point.x <= GetWidth() && point.y >= 0.0f && point.y <= GetHeight() ) {
 		g_kRootWindow.SetMouseObject( this );

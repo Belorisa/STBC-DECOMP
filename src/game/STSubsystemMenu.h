@@ -39,9 +39,9 @@ class TGUIObject;
 // GetObjType's value for an STSubsystemMenu.
 #define CT_ST_SUBSYSTEM_MENU	0x80F3
 
-// The events the items send when clicked (invented names).
-#define ET_SUBSYSTEM_BUTTON_CLICKED	0x8000A5
-#define ET_COMPONENT_BUTTON_CLICKED	0x8000A6
+// The events the items send when clicked (the App module's SWIG constants).
+#define ET_SUBSYSTEM_LIST_CLICKED	0x8000A5
+#define ET_COMPONENT_LIST_CLICKED	0x8000A6
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x005353f0 ??_GSTSubsystemMenu@@UAEPAXI@Z
@@ -80,8 +80,9 @@ public:
 	virtual void	Close( bool layout = true );
 	virtual void	SetStateColors( int state );
 
-	// Adds an item for each subsystem of the ship that can be targeted.
-	virtual void	VirtualSlot115( void );
+	// Adds an item for each subsystem of the ship that can be targeted
+	// (name invented, after STTargetMenu_RebuildShipMenu, which calls it).
+	virtual void	Rebuild( void );
 	virtual void	TargetButtonClicked( TGEvent *event );
 
 	static STSubsystemMenu *	Cast( TGObject * );

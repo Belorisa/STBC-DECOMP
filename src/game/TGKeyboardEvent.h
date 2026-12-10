@@ -38,6 +38,8 @@
 #define WC_BACKSPACE			0x0008
 #define WC_PRIVATE_USE_START	0xE000
 #define WC_ESCAPE				0xE001
+#define WC_SHIFT				0xE002
+#define WC_ALTGR				0xE006
 #define WC_LEFT					0xE007
 #define WC_UP					0xE008
 #define WC_RIGHT				0xE009

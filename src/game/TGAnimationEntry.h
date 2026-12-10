@@ -68,8 +68,8 @@ public:
 	// The work of the animation manager's UseAnimation, BlendAnimation,
 	// UseDefault and PositionUsingAnimation, which find the entry and call
 	// these (names invented, after those).
-	int				UseAnimation( TGAnimBlender *blender, bool unknown, float start, float end );
-	int				BlendAnimation( TGAnimBlender *blender, float start, float duration, bool looping, bool unknownFlag, bool blend, char *nextAnimation );
+	int				UseAnimation( TGAnimBlender *blender, bool exclusive, float start, float end );
+	int				BlendAnimation( TGAnimBlender *blender, float start, float duration, bool looping, bool exclusive, bool useDefault, char *nextAnimation );
 	int				UseDefault( TGAnimBlender *blender );
 	int				PositionUsingAnimation( TGAnimBlender *blender );
 
@@ -90,7 +90,6 @@ protected:
 	float			length;				// 0x10 seconds
 	bool			special;			// 0x14 SAT_SPECIAL (invented name)
 	bool			movesPelvis;		// 0x15 SAT_MOVES_PELVIS (invented name)
-	unsigned char	unknown16[2];		// 0x16
 };
 
 #endif /* !__TGANIMATIONENTRY_H__ */

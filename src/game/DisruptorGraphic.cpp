@@ -205,7 +205,7 @@ DisruptorGraphic::DisruptorGraphic( TGColorA *shellColor, TGColorA *coreColor, i
 	}
 
 	data->CalculateNormals();
-	data->bound.unknown10 = true;
+	data->bound.needUpdate = true;
 
 	NiVertexColorProperty *vertexColor = new NiVertexColorProperty;
 	vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_EMISSIVE );

@@ -32,8 +32,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00532b60 _$E487
-// FUNCTION: STBC 0x00532b80 _$E486
+// FUNCTION: STBC 0x00532b60 _$E488
+// FUNCTION: STBC 0x00532b80 _$E487
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00532500 _$E32
@@ -74,130 +74,130 @@
 // FUNCTION: STBC 0x00532710 _$E225
 // FUNCTION: STBC 0x00532720 _$E233
 // FUNCTION: STBC 0x00532730 _$E232
-// FUNCTION: STBC 0x00532740 _$E307
-// FUNCTION: STBC 0x00532750 _$E306
-// FUNCTION: STBC 0x00532760 _$E311
-// FUNCTION: STBC 0x00532770 _$E310
+// FUNCTION: STBC 0x00532740 _$E308
+// FUNCTION: STBC 0x00532750 _$E307
+// FUNCTION: STBC 0x00532760 _$E312
+// FUNCTION: STBC 0x00532770 _$E311
 // FUNCTION: STBC 0x00532780 _$E136
 // FUNCTION: STBC 0x00532790 _$E135
-// FUNCTION: STBC 0x005327a0 _$E296
-// FUNCTION: STBC 0x005327b0 _$E295
-// FUNCTION: STBC 0x005327c0 _$E300
-// FUNCTION: STBC 0x005327d0 _$E299
-// FUNCTION: STBC 0x005327e0 _$E323
-// FUNCTION: STBC 0x005327f0 _$E322
-// FUNCTION: STBC 0x00532800 _$E330
-// FUNCTION: STBC 0x00532810 _$E329
-// FUNCTION: STBC 0x00532820 _$E370
-// FUNCTION: STBC 0x00532830 _$E369
-// FUNCTION: STBC 0x00532840 _$E376
-// FUNCTION: STBC 0x00532850 _$E375
-// FUNCTION: STBC 0x00532860 _$E315
-// FUNCTION: STBC 0x00532870 _$E314
-// FUNCTION: STBC 0x00532880 _$E319
-// FUNCTION: STBC 0x00532890 _$E318
-// FUNCTION: STBC 0x005328a0 _$E334
-// FUNCTION: STBC 0x005328b0 _$E333
-// FUNCTION: STBC 0x005328c0 _$E338
-// FUNCTION: STBC 0x005328d0 _$E337
-// FUNCTION: STBC 0x005328e0 _$E342
-// FUNCTION: STBC 0x005328f0 _$E341
-// FUNCTION: STBC 0x00532900 _$E346
-// FUNCTION: STBC 0x00532910 _$E345
-// FUNCTION: STBC 0x00532920 _$E350
-// FUNCTION: STBC 0x00532930 _$E349
-// FUNCTION: STBC 0x00532940 _$E354
-// FUNCTION: STBC 0x00532950 _$E353
-// FUNCTION: STBC 0x00532960 _$E358
-// FUNCTION: STBC 0x00532970 _$E357
-// FUNCTION: STBC 0x00532980 _$E362
-// FUNCTION: STBC 0x00532990 _$E361
+// FUNCTION: STBC 0x005327a0 _$E297
+// FUNCTION: STBC 0x005327b0 _$E296
+// FUNCTION: STBC 0x005327c0 _$E301
+// FUNCTION: STBC 0x005327d0 _$E300
+// FUNCTION: STBC 0x005327e0 _$E324
+// FUNCTION: STBC 0x005327f0 _$E323
+// FUNCTION: STBC 0x00532800 _$E331
+// FUNCTION: STBC 0x00532810 _$E330
+// FUNCTION: STBC 0x00532820 _$E371
+// FUNCTION: STBC 0x00532830 _$E370
+// FUNCTION: STBC 0x00532840 _$E377
+// FUNCTION: STBC 0x00532850 _$E376
+// FUNCTION: STBC 0x00532860 _$E316
+// FUNCTION: STBC 0x00532870 _$E315
+// FUNCTION: STBC 0x00532880 _$E320
+// FUNCTION: STBC 0x00532890 _$E319
+// FUNCTION: STBC 0x005328a0 _$E335
+// FUNCTION: STBC 0x005328b0 _$E334
+// FUNCTION: STBC 0x005328c0 _$E339
+// FUNCTION: STBC 0x005328d0 _$E338
+// FUNCTION: STBC 0x005328e0 _$E343
+// FUNCTION: STBC 0x005328f0 _$E342
+// FUNCTION: STBC 0x00532900 _$E347
+// FUNCTION: STBC 0x00532910 _$E346
+// FUNCTION: STBC 0x00532920 _$E351
+// FUNCTION: STBC 0x00532930 _$E350
+// FUNCTION: STBC 0x00532940 _$E355
+// FUNCTION: STBC 0x00532950 _$E354
+// FUNCTION: STBC 0x00532960 _$E359
+// FUNCTION: STBC 0x00532970 _$E358
+// FUNCTION: STBC 0x00532980 _$E363
+// FUNCTION: STBC 0x00532990 _$E362
 // FUNCTION: STBC 0x005329a0 _$E141
 // FUNCTION: STBC 0x005329b0 _$E140
-// FUNCTION: STBC 0x005329c0 _$E366
-// FUNCTION: STBC 0x005329d0 _$E365
+// FUNCTION: STBC 0x005329c0 _$E367
+// FUNCTION: STBC 0x005329d0 _$E366
 // FUNCTION: STBC 0x005329e0 _$E146
 // FUNCTION: STBC 0x005329f0 _$E145
-// FUNCTION: STBC 0x00532a00 _$E380
-// FUNCTION: STBC 0x00532a10 _$E379
-// FUNCTION: STBC 0x00532a20 _$E384
-// FUNCTION: STBC 0x00532a30 _$E383
-// FUNCTION: STBC 0x00532a40 _$E388
-// FUNCTION: STBC 0x00532a50 _$E387
-// FUNCTION: STBC 0x00532a60 _$E392
-// FUNCTION: STBC 0x00532a70 _$E391
+// FUNCTION: STBC 0x00532a00 _$E381
+// FUNCTION: STBC 0x00532a10 _$E380
+// FUNCTION: STBC 0x00532a20 _$E385
+// FUNCTION: STBC 0x00532a30 _$E384
+// FUNCTION: STBC 0x00532a40 _$E389
+// FUNCTION: STBC 0x00532a50 _$E388
+// FUNCTION: STBC 0x00532a60 _$E393
+// FUNCTION: STBC 0x00532a70 _$E392
 // FUNCTION: STBC 0x00532a80 _$E155
 // FUNCTION: STBC 0x00532a90 _$E154
-// FUNCTION: STBC 0x00532aa0 _$E396
-// FUNCTION: STBC 0x00532ab0 _$E395
-// FUNCTION: STBC 0x00532ac0 _$E400
-// FUNCTION: STBC 0x00532ad0 _$E399
-// FUNCTION: STBC 0x00532ae0 _$E404
-// FUNCTION: STBC 0x00532af0 _$E403
+// FUNCTION: STBC 0x00532aa0 _$E397
+// FUNCTION: STBC 0x00532ab0 _$E396
+// FUNCTION: STBC 0x00532ac0 _$E401
+// FUNCTION: STBC 0x00532ad0 _$E400
+// FUNCTION: STBC 0x00532ae0 _$E405
+// FUNCTION: STBC 0x00532af0 _$E404
 // FUNCTION: STBC 0x00532b00 _$E161
 // FUNCTION: STBC 0x00532b10 _$E160
 // FUNCTION: STBC 0x00532b20 _$E166
 // FUNCTION: STBC 0x00532b30 _$E165
 // FUNCTION: STBC 0x00532b40 _$E176
 // FUNCTION: STBC 0x00532b50 _$E175
-// FUNCTION: STBC 0x00532b90 _$E408
-// FUNCTION: STBC 0x00532ba0 _$E407
+// FUNCTION: STBC 0x00532b90 _$E409
+// FUNCTION: STBC 0x00532ba0 _$E408
 // FUNCTION: STBC 0x00532bb0 _$E181
 // FUNCTION: STBC 0x00532bc0 _$E180
-// FUNCTION: STBC 0x00532bd0 _$E412
-// FUNCTION: STBC 0x00532be0 _$E411
-// FUNCTION: STBC 0x00532bf0 _$E416
-// FUNCTION: STBC 0x00532c00 _$E415
+// FUNCTION: STBC 0x00532bd0 _$E413
+// FUNCTION: STBC 0x00532be0 _$E412
+// FUNCTION: STBC 0x00532bf0 _$E417
+// FUNCTION: STBC 0x00532c00 _$E416
 // FUNCTION: STBC 0x00532c10 _$E186
 // FUNCTION: STBC 0x00532c20 _$E185
-// FUNCTION: STBC 0x00532c30 _$E420
-// FUNCTION: STBC 0x00532c40 _$E419
+// FUNCTION: STBC 0x00532c30 _$E421
+// FUNCTION: STBC 0x00532c40 _$E420
 // FUNCTION: STBC 0x00532c50 _$E171
 // FUNCTION: STBC 0x00532c60 _$E170
-// FUNCTION: STBC 0x00532c70 _$E424
-// FUNCTION: STBC 0x00532c80 _$E423
-// FUNCTION: STBC 0x00532c90 _$E428
-// FUNCTION: STBC 0x00532ca0 _$E427
+// FUNCTION: STBC 0x00532c70 _$E425
+// FUNCTION: STBC 0x00532c80 _$E424
+// FUNCTION: STBC 0x00532c90 _$E429
+// FUNCTION: STBC 0x00532ca0 _$E428
 // FUNCTION: STBC 0x00532cb0 _$E191
 // FUNCTION: STBC 0x00532cc0 _$E190
 // FUNCTION: STBC 0x00532cd0 _$E196
 // FUNCTION: STBC 0x00532ce0 _$E195
-// FUNCTION: STBC 0x00532cf0 _$E432
-// FUNCTION: STBC 0x00532d00 _$E431
-// FUNCTION: STBC 0x00532d10 _$E436
-// FUNCTION: STBC 0x00532d20 _$E435
-// FUNCTION: STBC 0x00532d30 _$E440
-// FUNCTION: STBC 0x00532d40 _$E439
-// FUNCTION: STBC 0x00532d50 _$E444
-// FUNCTION: STBC 0x00532d60 _$E443
-// FUNCTION: STBC 0x00532d70 _$E448
-// FUNCTION: STBC 0x00532d80 _$E447
-// FUNCTION: STBC 0x00532d90 _$E452
-// FUNCTION: STBC 0x00532da0 _$E451
-// FUNCTION: STBC 0x00532db0 _$E456
-// FUNCTION: STBC 0x00532dc0 _$E455
-// FUNCTION: STBC 0x00532dd0 _$E460
-// FUNCTION: STBC 0x00532de0 _$E459
+// FUNCTION: STBC 0x00532cf0 _$E433
+// FUNCTION: STBC 0x00532d00 _$E432
+// FUNCTION: STBC 0x00532d10 _$E437
+// FUNCTION: STBC 0x00532d20 _$E436
+// FUNCTION: STBC 0x00532d30 _$E441
+// FUNCTION: STBC 0x00532d40 _$E440
+// FUNCTION: STBC 0x00532d50 _$E445
+// FUNCTION: STBC 0x00532d60 _$E444
+// FUNCTION: STBC 0x00532d70 _$E449
+// FUNCTION: STBC 0x00532d80 _$E448
+// FUNCTION: STBC 0x00532d90 _$E453
+// FUNCTION: STBC 0x00532da0 _$E452
+// FUNCTION: STBC 0x00532db0 _$E457
+// FUNCTION: STBC 0x00532dc0 _$E456
+// FUNCTION: STBC 0x00532dd0 _$E461
+// FUNCTION: STBC 0x00532de0 _$E460
 // FUNCTION: STBC 0x00532df0 _$E201
 // FUNCTION: STBC 0x00532e00 _$E200
-// FUNCTION: STBC 0x00532e10 _$E464
-// FUNCTION: STBC 0x00532e20 _$E463
+// FUNCTION: STBC 0x00532e10 _$E465
+// FUNCTION: STBC 0x00532e20 _$E464
 // FUNCTION: STBC 0x00532e30 _$E206
 // FUNCTION: STBC 0x00532e40 _$E205
 // FUNCTION: STBC 0x00532e50 _$E211
 // FUNCTION: STBC 0x00532e60 _$E210
-// FUNCTION: STBC 0x00532e70 _$E468
-// FUNCTION: STBC 0x00532e80 _$E467
-// FUNCTION: STBC 0x00532e90 _$E473
-// FUNCTION: STBC 0x00532ea0 _$E472
+// FUNCTION: STBC 0x00532e70 _$E469
+// FUNCTION: STBC 0x00532e80 _$E468
+// FUNCTION: STBC 0x00532e90 _$E474
+// FUNCTION: STBC 0x00532ea0 _$E473
 // FUNCTION: STBC 0x00532eb0 _$E259
 // FUNCTION: STBC 0x00532ec0 _$E258
 
 // Further static initialisers of the unit.
-// FUNCTION: STBC 0x00530d00 _$E479
-// FUNCTION: STBC 0x00530d10 _$E475
-// FUNCTION: STBC 0x00530d20 _$E478
-// FUNCTION: STBC 0x00530d30 _$E476
+// FUNCTION: STBC 0x00530d00 _$E480
+// FUNCTION: STBC 0x00530d10 _$E476
+// FUNCTION: STBC 0x00530d20 _$E479
+// FUNCTION: STBC 0x00530d30 _$E477
 
 // DATA: STBC 0x00989a30
 TGEventHandlerTable STStylizedWindow::classHandlers;
@@ -262,7 +262,7 @@ STStylizedWindow::STStylizedWindow( char *module, char *function, TGString *name
 
 	TGPane *exterior = new TGPane;
 	exterior->SetBatchChildPolys( false );
-	TGPane::InsertChild( 0x7FFFFFFF, exterior, 0.0f, 0.0f, false );
+	TGPane::InsertChild( BIGGEST_POSITIVE_INT, exterior, 0.0f, 0.0f, false );
 	CallPythonMethod( methodNames[STSW_METHOD_SETUP] );
 
 	fixedSize = fixedSize_;
@@ -420,11 +420,14 @@ void STStylizedWindow::InteriorChangedSize( bool force ) {
 
 /*
 ================
-STStylizedWindow::Unknown5314F0
+STStylizedWindow::InvalidateInteriorSize
+
+Forgets the interior size, so that InteriorChangedSize resizes again (name
+invented).
 ================
 */
 // FUNCTION: STBC 0x005314f0
-void STStylizedWindow::Unknown5314F0( void ) {
+void STStylizedWindow::InvalidateInteriorSize( void ) {
 	lastInteriorWidth = -1.0f;
 	lastInteriorHeight = -1.0f;
 }
@@ -438,7 +441,7 @@ view is scrolled back by one screen of the sub pane.
 ================
 */
 // FUNCTION: STBC 0x00531510 ?EnsureFocusIsVisible@STStylizedWindow@@QAEXXZ
-// DRAFT: x87 in the no-focus branch: retail loads scrollViewHeight onto the FPU for the compare (fcompp) and again between the maximum and border heights
+// PARKED: x87: the shrink loads scrollViewHeight onto the FPU between the maximum and border heights (fld; fld; fsubr st(2); ...; fstp st(1)), the shape a double-typed subtraction gives, yet its 0.5 is a float constant; a double 0.5 gives 99.5 with a qword constant
 void STStylizedWindow::EnsureFocusIsVisible( void ) {
 	if ( scrollViewHeight < 0.0f || scrolling != 0 ) {
 		return;
@@ -448,7 +451,7 @@ void STStylizedWindow::EnsureFocusIsVisible( void ) {
 	TGUIObject *focus = interior->GetFocus();
 	TGPane *last = NULL;
 	if ( focus == NULL ) {
-		if ( scrollViewHeight >= GetInteriorPane()->GetHeight() - GraphicsModeInfo::GetCurrentMode()->GetPixelHeight() * 2.0f ) {
+		if ( scrollViewHeight >= GetInteriorPane()->GetHeight() - GraphicsModeInfo::GetCurrentMode()->GetPixelHeight() * 2.0 ) {
 			scrollViewHeight -= GetMaximumInteriorHeight() * 0.5f;
 			if ( scrollViewHeight < 0.0f ) {
 				scrollViewHeight = 0.0f;
@@ -479,9 +482,9 @@ void STStylizedWindow::EnsureFocusIsVisible( void ) {
 	float top = focusOffset.y - interiorOffset.y;
 	float scrolled = (float)fabs( interior->GetTop() );
 	float visibleBottom = subPane->GetHeight() + scrolled;
-	float bottom = focus->GetHeight() + top;
 	STMenu *focusMenu = STMenu::Cast( focus );
-	if ( visibleBottom < bottom && ( focusMenu == NULL || !focusMenu->IsOpened() ) ) {
+	float bottom = focus->GetHeight() + top;
+	if ( bottom > visibleBottom && ( focusMenu == NULL || !focusMenu->IsOpened() ) ) {
 		Scroll( -( bottom - visibleBottom ) );
 		return;
 	}
@@ -492,14 +495,14 @@ void STStylizedWindow::EnsureFocusIsVisible( void ) {
 
 /*
 ================
-STStylizedWindow::Unknown531730
+STStylizedWindow::ScrollToShow
 
 Scrolls down, when the object reaches below the visible part, so that it
-starts a third of the way down.
+starts a third of the way down (name invented).
 ================
 */
 // FUNCTION: STBC 0x00531730
-void STStylizedWindow::Unknown531730( TGUIObject *object ) {
+void STStylizedWindow::ScrollToShow( TGUIObject *object ) {
 	if ( useScrolling ) {
 		TGPane *subPane = GetSubPane();
 		TGPane *interior = GetInteriorPane();
@@ -621,7 +624,7 @@ STStylizedWindow::SetUseScrolling
 // FUNCTION: STBC 0x005319c0
 void STStylizedWindow::SetUseScrolling( bool useScrolling ) {
 	this->useScrolling = useScrolling;
-	Unknown5314F0();
+	InvalidateInteriorSize();
 	InteriorChangedSize( false );
 }
 
@@ -758,9 +761,9 @@ bool STStylizedWindow::CallPythonMethod( char *method, char *resultFormat, void 
 	}
 	TGPane *exterior = GetExteriorPane();
 	TGPane *subPane = GetSubPane();
-	PyObject *pyWindow = VirtualSlot08();
-	PyObject *pyExterior = exterior->VirtualSlot08();
-	PyObject *pySubPane = subPane->VirtualSlot08();
+	PyObject *pyWindow = GetPythonInstance();
+	PyObject *pyExterior = exterior->GetPythonInstance();
+	PyObject *pySubPane = subPane->GetPythonInstance();
 	int status = PyEmbed::CallMethod( pythonObject, method, resultFormat, result, "(OOO)", pyWindow, pyExterior, pySubPane );
 	Py_DECREF( pyWindow );
 	Py_DECREF( pyExterior );

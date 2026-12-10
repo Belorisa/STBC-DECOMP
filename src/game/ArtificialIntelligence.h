@@ -100,7 +100,7 @@ public:
 	virtual void	GotFocus( void );			// sets the flag at 0x21
 	virtual void	LostFocus( void );			// clears the flag at 0x21
 	virtual int		Update( double time );		// an updateStatus_t; the time is passed on to the script (invented name)
-	virtual ArtificialIntelligence *	VirtualSlot13( void );	// the AI the manager files (this one, here)
+	virtual ArtificialIntelligence *	GetOptimizedVersion( void );	// the AI the manager files (this one, here; PreprocessingAI's optimized version; name invented)
 	virtual bool	IsDormant( void );
 	virtual PyObject *	CreatePythonInstance( void );	// a new Python shadow instance of the AI (invented name)
 	// Writes the AI's state; the type comes first (GetAIType).

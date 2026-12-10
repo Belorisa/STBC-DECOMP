@@ -75,7 +75,7 @@ NiParticles::NiParticles( NiParticlesData *data ) : NiTriBasedGeom( data ) {
 NiParticles::NiParticles
 ================
 */
-// FUNCTION: STBC 0x7F4FF0 ??0NiParticles@@QAE@XZ
+// FUNCTION: STBC 0x7F4FF0 ??0NiParticles@@IAE@XZ
 NiParticles::NiParticles() {
 }
 

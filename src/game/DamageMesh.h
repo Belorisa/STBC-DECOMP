@@ -18,10 +18,11 @@
 	Reset, SetBaseTriBuffer, PushTri and PackTris against the methods here.
 	There the vertex blocks are ??0VertPool(bool, bool, bool) (0x40C300, the
 	instructions of 0x4B2750) held in an NiTArray<VertPool *>, and the
-	triangle blocks are TriPool * in an NiTArray<TriPool *>. The vertex
-	blocks take the name VertPool (a class there); retail allocates the
-	triangle blocks as plain unsigned short arrays (new [] of 96), so they
-	have no class here. The method names are DamageTool.exe's too (Purge,
+	triangle blocks are TriPool * in an NiTArray<TriPool *> (its SetSize
+	0x412BC0, SetAt 0x412C40 and SetAtGrow 0x416E70, retail's 0x4BBAE0,
+	0x4BBB60 and 0x4C49A0). TriPool has no constructor there and is
+	allocated as 0xC0 bytes, as in retail: 32 triangles of three unsigned
+	short corners, a plain block. The method names are DamageTool.exe's too (Purge,
 	SetBaseVertBuffer, SetBaseTriBuffer, SetVert, PushVert, PushTri,
 	CollectVerts and CollectTris, PackVerts and PackTris, paired by
 	sibling.py).
@@ -60,6 +61,26 @@ public:
 
 						VertPool( bool hasTextures, bool hasNormals, bool hasColors );
 						~VertPool() { delete [] vertices; delete [] textures; delete [] normals; delete [] colors; }
+};
+
+// the triangles of a mesh past its first array, 32 to a block, three
+// corner indices each; DamageTool.exe names the class (NiTArray<TriPool *>)
+// and shows no member of it
+class TriPool {
+public:
+	enum {
+		SIZE				= 32
+	};
+
+	// the corners as an array (invented): both PushTri copies need three
+	// inline sites after the block array's Add to keep its SetSize and SetAt
+	// out of line as retail and DamageTool.exe call them (c2trace: Add's
+	// share must fall under 240 from 500), and the stores' order puts the
+	// index's increment outside the call, so a conversion rather than an
+	// operator[] (which stores after the increment); only the budget shows it
+	operator unsigned short *() { return corners; }
+
+	unsigned short		corners[SIZE * 3];	// 0x00 (name invented)
 };
 
 /*
@@ -112,7 +133,7 @@ public:
 	unsigned short		triangleCapacity;	// 0x1C the first array's triangles
 	unsigned short *	triangles;			// 0x20 three indices each
 	NiTArray<VertPool *>	vertexBlocks;	// 0x24 owned
-	NiTArray<unsigned short *>	triangleBlocks;		// 0x3C owned, 32 triangles each
+	NiTArray<TriPool *>	triangleBlocks;			// 0x3C owned, 32 triangles each
 };
 
 /*
@@ -149,10 +170,10 @@ public:
 	// frees the blocks and empties their arrays
 	void				Purge();
 	// copies each vertex out to the slot remap gives it, skipping 0xFFFF
-	void				PackVerts( const unsigned short *remap, NiPoint3 *vertices_, NiPoint2 *textures_, NiPoint3 *normals_,
+	void				PackVerts( unsigned short *remap, NiPoint3 *vertices_, NiPoint2 *textures_, NiPoint3 *normals_,
 									 NiColorA *colors_ );
 	// copies each triangle out to the slot remap gives it, skipping 0xFFFF
-	void				PackTris( unsigned short *triangles_, const unsigned short *remap );
+	void				PackTris( unsigned short *triangles_, unsigned short *remap );
 
 	bool				hasNormals;			// 0x04
 	bool				hasColors;			// 0x05
@@ -167,7 +188,7 @@ public:
 	unsigned short		triangleCapacity;	// 0x20
 	unsigned short *	triangles;			// 0x24
 	NiTArray<VertPool *>	vertexBlocks;	// 0x28 owned
-	NiTArray<unsigned short *>	triangleBlocks;		// 0x40 owned, 32 triangles each
+	NiTArray<TriPool *>	triangleBlocks;			// 0x40 owned, 32 triangles each
 };
 
 /*
@@ -227,7 +248,6 @@ FeatureCollector::PushTri
 ================
 */
 // FUNCTION: STBC 0x004c5000 ?PushTri@FeatureCollector@@QAEGGGG@Z @game/DamagePolygonizer
-// DRAFT: inline budget: retail calls NiTArray<unsigned short *>::SetSize and SetAt out of line (0x4BBAE0, 0x4BBB60), this build expands SetSize; the in-capacity branch agrees
 inline unsigned short FeatureCollector::PushTri( unsigned short corner0, unsigned short corner1, unsigned short corner2 ) {
 	if ( triangleCount < triangleCapacity ) {
 		int index = triangleCount * 3;
@@ -236,19 +256,20 @@ inline unsigned short FeatureCollector::PushTri( unsigned short corner0, unsigne
 		triangles[index] = corner2;
 	} else {
 		unsigned int extra = triangleCount - triangleCapacity;
-		unsigned int blockIndex = extra / VertPool::SIZE;
-		unsigned int slot = extra % VertPool::SIZE;
-		unsigned short *block;
+		unsigned int blockIndex = extra / TriPool::SIZE;
+		unsigned int slot = extra % TriPool::SIZE;
+		TriPool *block;
 		if ( blockIndex + 1 > triangleBlocks.GetSize() ) {
-			block = new unsigned short[VertPool::SIZE * 3];
+			block = new TriPool;
 			triangleBlocks.Add( block );
 		} else {
 			block = triangleBlocks.GetAt( blockIndex );
 		}
 		int index = slot * 3;
-		block[index++] = corner0;
-		block[index++] = corner1;
-		block[index] = corner2;
+		// MATCH-PENDING: R17, the block's stores go through TriPool's invented conversion, shown only by the inline budget
+		(*block)[index++] = corner0;
+		(*block)[index++] = corner1;
+		(*block)[index] = corner2;
 	}
 	triangleCount++;
 	return triangleCount - 1;

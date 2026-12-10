@@ -29,8 +29,8 @@ public:
 					TGBootPlayerMessage( void );
 					TGBootPlayerMessage( const TGBootPlayerMessage &message );
 
-	// FUNCTION: STBC 0x006bb830 ?VirtualSlot00@TGBootPlayerMessage@@UAEHXZ @game/TGBootPlayerMessage
-	virtual int		VirtualSlot00( void ) { return TGBOOTPLAYERMESSAGE_TYPE; }
+	// FUNCTION: STBC 0x006bb830 ?GetType@TGBootPlayerMessage@@UAEHXZ @game/TGBootPlayerMessage
+	virtual int		GetType( void ) { return TGBOOTPLAYERMESSAGE_TYPE; }
 	virtual			~TGBootPlayerMessage( void );
 	virtual int		Serialize( char *buffer, int bufferSize );
 	virtual int		GetBufferSpaceRequired( void );

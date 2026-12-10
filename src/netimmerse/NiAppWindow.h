@@ -38,7 +38,7 @@ public:
 	// down again (Gamebryo lineage names)
 	void					StatusWindowCreate();
 	void					StatusWindowDestroy();
-	void					WriteToStatusWindow( unsigned int pane, const char *text );
+	void					WriteToStatusWindow( unsigned int pane, char *text ) const;
 	// copies the caption into the title bar (Gamebryo lineage name)
 	void					SetWindowCaption( char *caption_ );
 
@@ -52,6 +52,9 @@ public:
 	void					SetParentHeight( unsigned int height_ ) { parentHeight = height_; }
 	// the window style the main window is created with (Gamebryo lineage name)
 	void					SetWindowStyle( unsigned long style_ ) { style = style_; }
+	unsigned long			GetWindowStyle() { return style; }
+	// the title bar's text (Gamebryo lineage name)
+	const char *			GetWindowCaption() const { return caption; }
 	// the status bar's window; the panes all live in it
 	HWND					GetStatusWindow() const { return numStatusPanes > 0 && statusWindows ? statusWindows[0] : 0; }
 	unsigned int			GetNumStatusPanes() const { return numStatusPanes; }
@@ -79,5 +82,17 @@ protected:
 	bool					statusBarCreated;		// 0x28
 	unsigned long			style;					// 0x2C
 };
+
+// NiApplication's window accessors, defined where the app window is complete
+// (Gamebryo lineage: NiApplication.inl)
+#include "NiApplication.h"
+
+inline HWND NiApplication::GetWindowReference() const {
+	return appWindow->GetWindow();
+}
+
+inline HWND NiApplication::GetRenderWindowReference() const {
+	return appWindow->GetRenderWindow();
+}
 
 #endif /* !__NIAPPWINDOW_H__ */

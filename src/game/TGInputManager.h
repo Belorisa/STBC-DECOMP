@@ -57,6 +57,11 @@ public:
 };
 
 
+// The dead keys the manager keeps, and the characters each combines with
+// (the App module's SWIG constants).
+#define MAX_DEAD_KEYS				8
+#define MAX_DEAD_KEY_MAPPINGS		32
+
 // What a dead key (an accent) makes of the key typed after it: the base
 // character and the character it becomes (invented names).
 struct TGDeadKeyCombination {
@@ -68,13 +73,13 @@ struct TGDeadKeyCombination {
 // RegisterDeadKey is called (invented name). 0x82 bytes.
 struct TGDeadKey {
 	short					deadKey;			// 0 while the entry is unused
-	TGDeadKeyCombination	combinations[32];
+	TGDeadKeyCombination	combinations[MAX_DEAD_KEY_MAPPINGS];
 };
 
-#define TGINPUT_MAX_DEAD_KEYS		8
-
-// The gamepads the startup opens.
-#define TGINPUT_MAX_GAMEPADS		4
+// The gamepads the startup opens, and the buttons the manager keeps a value
+// of for each (the App module's SWIG constants).
+#define TGINPUT_GAMEPADS			4
+#define TGINPUT_BUTTONS				32
 
 // The mouse buttons, in DirectInput's order (invented names).
 #define MOUSE_BUTTON_LEFT			0
@@ -166,22 +171,22 @@ public:
 	static void	SetGamepadButtonFlag( int gamepad, int button, bool flag );
 
 	// The startup (Initialize) fills 0x04 to 0xC7: the argument, then
-	// for each of the TGINPUT_MAX_GAMEPADS gamepads a set of values kept in
+	// for each of the TGINPUT_GAMEPADS gamepads a set of values kept in
 	// parallel arrays, and the gamepad (built from the application and the
 	// gamepad's index).
-	int				unknown04;				// 0x004 the startup's argument (7 from the input module)
-	unsigned int	lastButtons[TGINPUT_MAX_GAMEPADS];	// 0x008 the buttons held at the last poll (invented names, to 0x0A8)
-	float			lastX[TGINPUT_MAX_GAMEPADS];		// 0x018 each axis at the last poll, scaled to its maximum
-	float			lastY[TGINPUT_MAX_GAMEPADS];		// 0x028
-	float			lastZ[TGINPUT_MAX_GAMEPADS];		// 0x038
-	float			lastRz[TGINPUT_MAX_GAMEPADS];		// 0x048
-	float			lastRx[TGINPUT_MAX_GAMEPADS];		// 0x058
-	float			lastRy[TGINPUT_MAX_GAMEPADS];		// 0x068
-	float			lastSlider0[TGINPUT_MAX_GAMEPADS];	// 0x078
-	float			lastSlider1[TGINPUT_MAX_GAMEPADS];	// 0x088
-	float			lastPov[TGINPUT_MAX_GAMEPADS];	// 0x098 -1 from the startup
-	int				lastPovDirections[TGINPUT_MAX_GAMEPADS];	// 0x0A8 a bit per hat direction held: up, right, down, left
-	TGGamepad *		gamepads[TGINPUT_MAX_GAMEPADS];		// 0x0B8 owned (invented name)
+	int				inputFlags;				// 0x004 the startup's argument (7 from the input module); 4 polls the gamepads (name invented)
+	unsigned int	lastButtons[TGINPUT_GAMEPADS];	// 0x008 the buttons held at the last poll (invented names, to 0x0A8)
+	float			lastX[TGINPUT_GAMEPADS];		// 0x018 each axis at the last poll, scaled to its maximum
+	float			lastY[TGINPUT_GAMEPADS];		// 0x028
+	float			lastZ[TGINPUT_GAMEPADS];		// 0x038
+	float			lastRz[TGINPUT_GAMEPADS];		// 0x048
+	float			lastRx[TGINPUT_GAMEPADS];		// 0x058
+	float			lastRy[TGINPUT_GAMEPADS];		// 0x068
+	float			lastSlider0[TGINPUT_GAMEPADS];	// 0x078
+	float			lastSlider1[TGINPUT_GAMEPADS];	// 0x088
+	float			lastPov[TGINPUT_GAMEPADS];	// 0x098 -1 from the startup
+	int				lastPovDirections[TGINPUT_GAMEPADS];	// 0x0A8 a bit per hat direction held: up, right, down, left
+	TGGamepad *		gamepads[TGINPUT_GAMEPADS];		// 0x0B8 owned (invented name)
 	short			repeatCharacter;		// 0x0C8 the character of the last key pressed, repeated while it is held (name invented)
 	float			repeatStartTime;		// 0x0CC the application's clock when it went down (name invented)
 	float			lastRepeatTime;			// 0x0D0 the clock at the key's last repeat (invented name)
@@ -191,7 +196,7 @@ public:
 	TGUnicodeKeyList *	currentKeyList;		// 0x100 the list GetUnicodeKey reads by default
 	NiTList<int>	keysDown;				// 0x104 the keys held (invented name); its AllocNode is NiTList<int>'s (0x486880), shared with the torpedo-type list of 0x483E50 and KeyboardBinding::BindKey
 	NiTMap<int, TGString>	displayStrings;		// 0x11C the string shown for a character (Set/GetDisplayStringFromUnicode; invented name)
-	TGDeadKey		deadKeys[TGINPUT_MAX_DEAD_KEYS];	// 0x12C
+	TGDeadKey		deadKeys[MAX_DEAD_KEYS];	// 0x12C
 	TGDeadKey *		pendingDeadKey;			// 0x53C the dead key typed, waiting for the next key (invented names)
 	long			pendingKeyData;			// 0x540 its key data
 	bool			deadKeyHeld;			// 0x544 the dead key is still down

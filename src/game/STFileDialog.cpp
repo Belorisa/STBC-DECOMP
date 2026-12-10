@@ -403,7 +403,7 @@ between the two curves of each edge fills it up.
 ================
 */
 // FUNCTION: STBC 0x0051fe50 ?CreateScreenshotArea@STFileDialog@@IAEPAVTGPane@@PAD@Z
-// DRAFT: the frame agrees; the bars' x (right + 2 * indent) is summed indent first where retail adds the right edge first, and the bar width's operands load in another order
+// PARKED: schedule: the operands and their order are retail's; the bar width's area->GetWidth() load needs 2 more height (c2order: prio 0xd8000 against 0xdc000) and the indent doubling and the pushes interleave in another order
 TGPane *STFileDialog::CreateScreenshotArea( char *lcars ) {
 	float width = 0.0f;
 	float height = 0.0f;
@@ -455,8 +455,8 @@ TGPane *STFileDialog::CreateScreenshotArea( char *lcars ) {
 	TGIcon *upperBar = new TGIcon( lcars, 200, &barColor );
 	upperBar->Resize( area->GetWidth() - ( upperLeftCurve->GetWidth() + upperRightCurve->GetWidth() + DEFAULT_ST_INDENT_HORIZ * 4.0f ), blockHeight, false );
 	area->AddChild( upperLeftCurve, 0.0f, 0.0f, false );
-	area->AddChild( upperBar, upperLeftCurve->GetRight() + DEFAULT_ST_INDENT_HORIZ * 2.0f, 0.0f, false );
-	area->AddChild( upperRightCurve, upperBar->GetRight() + DEFAULT_ST_INDENT_HORIZ * 2.0f, 0.0f, false );
+	area->AddChild( upperBar, upperLeftCurve->GetRight() + DEFAULT_ST_INDENT_HORIZ * 2.0, 0.0f, false );
+	area->AddChild( upperRightCurve, upperBar->GetRight() + DEFAULT_ST_INDENT_HORIZ * 2.0, 0.0f, false );
 
 	PyEmbed::CallFunction( "UIHelpers", "CreateCurve", "O", &curve, "iffffOf", lowerLeft, innerWidth, smallWidth, innerHeight, smallHeight, curveColor, outerIconWidth );
 	TGPane *lowerLeftCurve = (TGPane *)PyEmbed::GetObjectPointer( curve );
@@ -468,8 +468,8 @@ TGPane *STFileDialog::CreateScreenshotArea( char *lcars ) {
 	TGIcon *lowerBar = new TGIcon( lcars, 200, &barColor );
 	lowerBar->Resize( area->GetWidth() - ( lowerLeftCurve->GetWidth() + lowerRightCurve->GetWidth() + DEFAULT_ST_INDENT_HORIZ * 4.0f ), blockHeight, false );
 	area->AddChild( lowerLeftCurve, 0.0f, area->GetHeight() - lowerLeftCurve->GetHeight(), false );
-	area->AddChild( lowerBar, lowerLeftCurve->GetRight() + DEFAULT_ST_INDENT_HORIZ * 2.0f, area->GetHeight() - lowerBar->GetHeight(), false );
-	area->AddChild( lowerRightCurve, lowerBar->GetRight() + DEFAULT_ST_INDENT_HORIZ * 2.0f, area->GetHeight() - lowerRightCurve->GetHeight(), false );
+	area->AddChild( lowerBar, lowerLeftCurve->GetRight() + DEFAULT_ST_INDENT_HORIZ * 2.0, area->GetHeight() - lowerBar->GetHeight(), false );
+	area->AddChild( lowerRightCurve, lowerBar->GetRight() + DEFAULT_ST_INDENT_HORIZ * 2.0, area->GetHeight() - lowerRightCurve->GetHeight(), false );
 	return area;
 }
 

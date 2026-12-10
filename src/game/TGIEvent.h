@@ -23,8 +23,9 @@
 
 #include "TGEvent.h"
 
-// An input event a handler has used: the bit TGBoolEvent keeps its value in.
-#define EVENT_HANDLED			0x0100
+// An input event a handler has used (the App module's SWIG constant): the
+// bit TGBoolEvent keeps its value in.
+#define TGIE_HANDLED			0x0100
 // The flag bits of input events: the handled bit and the subclasses' own
 // (the mouse buttons, MEF_*).
 #define INPUT_EVENT_FLAGS		0xFF00
@@ -59,7 +60,7 @@ public:
 	virtual char *	GetPythonClassName( void ) { return "TGIEventPtr"; }
 
 	bool			EventHandled( void ) { return ( flags >> 8 ) & 1; }
-	void			SetHandled( void ) { flags |= EVENT_HANDLED; }
+	void			SetHandled( void ) { flags |= TGIE_HANDLED; }
 };
 
 /*

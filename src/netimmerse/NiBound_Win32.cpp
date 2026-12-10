@@ -44,7 +44,7 @@ and 45 to 48 call it.
 NiBound &NiBound::operator=( const NiBound &bound ) {
 	center = bound.center;
 	radius = bound.radius;
-	unknown10 = false;
+	needUpdate = false;
 	return *this;
 }
 
@@ -139,5 +139,5 @@ world bound of a model bound.
 void NiBound::Update( const NiBound &bound, const NiMatrix3 &rotate, const NiPoint3 &translate, float scale ) {
 	center = scale * ( rotate * bound.center ) + translate;
 	radius = scale * bound.radius;
-	unknown10 = false;
+	needUpdate = false;
 }

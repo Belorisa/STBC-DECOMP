@@ -85,7 +85,7 @@ SimpleFeatureCollector::~SimpleFeatureCollector() {
 		delete vertexBlocks.GetAt( i );
 	}
 	for ( i = 0; i < triangleBlocks.GetSize(); i++ ) {
-		delete [] triangleBlocks.GetAt( i );
+		delete triangleBlocks.GetAt( i );
 	}
 }
 
@@ -119,7 +119,7 @@ void SimpleFeatureCollector::Purge() {
 		delete vertexBlocks.GetAt( i );
 	}
 	for ( i = 0; i < triangleBlocks.GetSize(); i++ ) {
-		delete [] triangleBlocks.GetAt( i );
+		delete triangleBlocks.GetAt( i );
 	}
 }
 
@@ -235,8 +235,8 @@ void SimpleFeatureCollector::CollectTris( unsigned short *triangles_ ) {
 		if ( block >= triangleBlocks.GetSize() ) {
 			return;
 		}
-		triangle = triangleBlocks.GetAt( block );
-		for ( unsigned int j = 0; i < triangleCount && j < VertPool::SIZE; i++, j++ ) {
+		triangle = *triangleBlocks.GetAt( block );
+		for ( unsigned int j = 0; i < triangleCount && j < TriPool::SIZE; i++, j++ ) {
 			*triangles_++ = *triangle++;
 			*triangles_++ = *triangle++;
 			*triangles_++ = *triangle++;
@@ -278,7 +278,7 @@ FeatureCollector::~FeatureCollector() {
 	}
 	vertexBlocks.RemoveAll();
 	for ( i = 0; i < triangleBlocks.GetSize(); i++ ) {
-		delete [] triangleBlocks.GetAt( i );
+		delete triangleBlocks.GetAt( i );
 	}
 	triangleBlocks.RemoveAll();
 }
@@ -318,7 +318,7 @@ FeatureCollector::SetVert
 ================
 */
 // FUNCTION: STBC 0x004b2f50
-// PARKED: register allocation: retail keeps the index in EAX and the capacity and block slot in EDX, this build the reverse; same instructions otherwise
+// PARKED: register allocation in the pool arm: retail keeps the slot in EAX (shifted in place to the block number) and its remainder in EDX, the block in EAX after GetAt; this build keeps the block in EDI and the remainder in EAX
 void FeatureCollector::SetVert( unsigned short index, const NiPoint3 *vertex, const NiPoint2 *texture, const NiPoint3 *normal,
 									   const NiColorA *color ) {
 	if ( index < vertexCapacity ) {
@@ -334,17 +334,17 @@ void FeatureCollector::SetVert( unsigned short index, const NiPoint3 *vertex, co
 		}
 	} else {
 		unsigned int slot = index - vertexCapacity;
-		unsigned int j = slot & ( VertPool::SIZE - 1 );
-		VertPool *block = vertexBlocks.GetAt( slot >> 5 );
-		block->vertices[j] = *vertex;
+		VertPool *block = vertexBlocks.GetAt( slot / VertPool::SIZE );
+		slot %= VertPool::SIZE;
+		block->vertices[slot] = *vertex;
 		if ( normal != NULL ) {
-			block->normals[j] = *normal;
+			block->normals[slot] = *normal;
 		}
 		if ( texture != NULL ) {
-			block->textures[j] = *texture;
+			block->textures[slot] = *texture;
 		}
 		if ( color != NULL ) {
-			block->colors[j] = *color;
+			block->colors[slot] = *color;
 		}
 	}
 }
@@ -362,7 +362,7 @@ void FeatureCollector::Purge() {
 	}
 	vertexBlocks.RemoveAll();
 	for ( i = 0; i < triangleBlocks.GetSize(); i++ ) {
-		delete [] triangleBlocks.GetAt( i );
+		delete triangleBlocks.GetAt( i );
 	}
 	triangleBlocks.RemoveAll();
 }
@@ -373,7 +373,7 @@ FeatureCollector::PackVerts
 ================
 */
 // FUNCTION: STBC 0x004b3140
-void FeatureCollector::PackVerts( const unsigned short *remap, NiPoint3 *vertices_, NiPoint2 *textures_, NiPoint3 *normals_,
+void FeatureCollector::PackVerts( unsigned short *remap, NiPoint3 *vertices_, NiPoint2 *textures_, NiPoint3 *normals_,
 										 NiColorA *colors_ ) {
 	unsigned short i;
 	for ( i = 0; i < vertexCapacity; i++ ) {
@@ -421,7 +421,7 @@ FeatureCollector::PackTris
 ================
 */
 // FUNCTION: STBC 0x004b3390
-void FeatureCollector::PackTris( unsigned short *triangles_, const unsigned short *remap ) {
+void FeatureCollector::PackTris( unsigned short *triangles_, unsigned short *remap ) {
 	unsigned short first = triangleCapacity < triangleCount ? triangleCapacity : triangleCount;
 	unsigned short t;
 	for ( t = 0; t < first; t++ ) {
@@ -435,8 +435,8 @@ void FeatureCollector::PackTris( unsigned short *triangles_, const unsigned shor
 		}
 	}
 	for ( unsigned short b = 0; b < triangleBlocks.GetSize(); b++ ) {
-		unsigned short *triangle = triangleBlocks.GetAt( b );
-		for ( unsigned short k = 0; k < VertPool::SIZE; t++, k++ ) {
+		unsigned short *triangle = *triangleBlocks.GetAt( b );
+		for ( unsigned short k = 0; k < TriPool::SIZE; t++, k++ ) {
 			if ( t >= triangleCount ) {
 				break;
 			}

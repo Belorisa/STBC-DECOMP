@@ -7,3 +7,4 @@ __pycache__/
 *.rep/
 tools/vc6/
 ref/
+.clangd

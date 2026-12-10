@@ -79,6 +79,22 @@ class Changes(unittest.TestCase):
         self.assertNotIn(3, h.nodes)
         self.assertIn(3, g.nodes)                # the copy is independent
 
+    def test_memory_lifts_takes_parallel_edges_together(self):
+        # a store with two memory edges to later stores, each alone not lowering its height: only the pair does
+        nodes = [W._node(1, 0, "(e)", 0, 3, real=False),
+                 W._node(2, 1, "mov [p], esi", 0, 0, [(1, 0, 0, 0)]),
+                 W._node(3, 2, "mov [a], 0", 0, 0, [(2, 0, 0x80, 0)]),
+                 W._node(4, 3, "mov [b], 0", 0, 0, [(2, 0, 0x80, 0)]),
+                 W._node(5, 4, "(e)", 0, 0, [(2, 0, 0x80000, 0), (3, 1, 0x80000, 0), (4, 1, 0x80000, 0)],
+                         real=False)]
+        g = W.Graph(nodes, 1, 5)
+        lifts = W.memory_lifts(g, 2)
+        self.assertEqual(len(lifts), 1)
+        grp, change, lower = lifts[0]
+        self.assertEqual(sorted(k[1] for k in grp), [3, 4])
+        self.assertEqual((g.heights()[2], lower), (3, 1))
+        self.assertEqual(change(g.copy()).heights()[2], 1)
+
     def test_seq_for_keeps_the_other_nodes_in_place(self):
         nodes = [W._node(a, a - 1, "n%d" % a, 0, 0) for a in range(1, 6)]
         g = W.Graph(nodes, 1, 5)

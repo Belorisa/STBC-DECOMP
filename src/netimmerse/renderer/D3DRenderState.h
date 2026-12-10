@@ -51,13 +51,13 @@ class NiZBufferProperty;
 // FUNCTION: STBC 0x7C1300 ??_GD3DRenderState@@IAEPAXI@Z
 class D3DRenderState {
 protected:
-							D3DRenderState( IDirect3DDevice7 *device_, const D3DDEVICEDESC7 *deviceDesc_ );
+							D3DRenderState( IDirect3DDevice7 *device_, const D3DDEVICEDESC7 &deviceDesc_ );
 							~D3DRenderState();
 public:
 
 	// creates the manager for a device; the flags enable optional features
 	// (DamageTool.exe's names)
-	static D3DRenderState *	Create( IDirect3DDevice7 *device, const D3DDEVICEDESC7 *deviceDesc, bool hardware, bool zBuffer, bool stencil );
+	static D3DRenderState *	Create( IDirect3DDevice7 *device, const D3DDEVICEDESC7 &deviceDesc, bool hardware, bool zBuffer, bool stencil );
 
 	void					IncRefCount() { refCount++; }
 
@@ -93,12 +93,12 @@ public:
 	// the features of a property state the device can't render: 2 for an
 	// alpha blend it can't do, 4 for a texture apply mode, 0x200000 for
 	// stencilling (the bits as NiD3DRender's slots 15 and 16 return them)
-	unsigned int			ValidateRenderState( NiPropertyState *state );
+	unsigned int			ValidateRenderState( const NiPropertyState &state );
 protected:
 	void					InitRenderModes();
 public:
 	// sets the device's render states for a property state (DamageTool.exe's name)
-	void					UpdateRenderState( NiPropertyState *state );
+	void					UpdateRenderState( const NiPropertyState *state );
 	// the camera's near and far distances (name invented)
 	void					SetCameraRange( float nearDistance_, float farDistance_ ) {
 								nearDistance = nearDistance_;
@@ -110,18 +110,18 @@ public:
 protected:
 	void					ApplyFogColor( const NiColor &color );	// DamageTool.exe's name
 public:
-	void					ApplyAlpha( NiAlphaProperty *property );		// DamageTool.exe's name
+	void					ApplyAlpha( const NiAlphaProperty *property );		// DamageTool.exe's name
 protected:
-	void					ApplyStencil( NiStencilProperty *property );	// DamageTool.exe's name
-	void					ApplyFog( NiFogProperty *property );			// DamageTool.exe's name
-	void					ApplyMaterial( NiMaterialProperty *property );	// DamageTool.exe's name
-	void					ApplyPerspectiveCorrect( NiCorrectionProperty *property );	// DamageTool.exe's name
-	void					ApplyDitherMode( NiDitherProperty *property );		// DamageTool.exe's name
-	void					ApplyShading( NiShadeProperty *property );		// DamageTool.exe's name
-	void					ApplySpecular( NiSpecularProperty *property );	// DamageTool.exe's name
-	void					ApplyTransparency( NiTransparentProperty *property );	// DamageTool.exe's name
-	void					ApplyWireframe( NiWireframeProperty *property );	// DamageTool.exe's name
-	void					ApplyZBuffer( NiZBufferProperty *property );	// DamageTool.exe's name
+	void					ApplyStencil( const NiStencilProperty *property );	// DamageTool.exe's name
+	void					ApplyFog( const NiFogProperty *property );			// DamageTool.exe's name
+	void					ApplyMaterial( const NiMaterialProperty *property );	// DamageTool.exe's name
+	void					ApplyPerspectiveCorrect( const NiCorrectionProperty *property );	// DamageTool.exe's name
+	void					ApplyDitherMode( const NiDitherProperty *property );		// DamageTool.exe's name
+	void					ApplyShading( const NiShadeProperty *property );		// DamageTool.exe's name
+	void					ApplySpecular( const NiSpecularProperty *property );	// DamageTool.exe's name
+	void					ApplyTransparency( const NiTransparentProperty *property );	// DamageTool.exe's name
+	void					ApplyWireframe( const NiWireframeProperty *property );	// DamageTool.exe's name
+	void					ApplyZBuffer( const NiZBufferProperty *property );	// DamageTool.exe's name
 public:
 	void					NextFrame();						// forgets the properties applied, at the start of each frame
 	void					SetAntiAlias( bool enable );		// toggles D3DRENDERSTATE_ANTIALIAS
@@ -149,7 +149,7 @@ public:
 	D3DBLEND				destBlend;				// D3DRENDERSTATE_DESTBLEND as set on the device
 	D3DCMPFUNC				alphaTestFunction;		// D3DRENDERSTATE_ALPHAFUNC as set on the device
 	DWORD					alphaTestReference;		// D3DRENDERSTATE_ALPHAREF as set on the device
-	NiAlphaProperty *		alphaProperty;	// the alpha property last applied (0x7D29C0)
+	const NiAlphaProperty *	alphaProperty;	// the alpha property last applied (0x7D29C0)
 	D3DCOLOR				fogColor;		// D3DRENDERSTATE_FOGCOLOR as set on the device
 	float					fogStart;		// D3DRENDERSTATE_FOGTABLESTART as set on the device; -1 at construction
 	float					fogEnd;			// D3DRENDERSTATE_FOGTABLEEND as set on the device; -1 at construction
@@ -161,7 +161,7 @@ public:
 	float					maxFogValue;	// NiRender::SetMaxFogValue's, kept above zero
 	bool					fog;			// D3DRENDERSTATE_FOGENABLE as set on the device
 	bool					rangeFog;		// D3DRENDERSTATE_RANGEFOGENABLE as set on the device
-	NiFogProperty *			fogProperty;	// the fog property last applied (0x7D2B50)
+	const NiFogProperty *	fogProperty;	// the fog property last applied (0x7D2B50)
 	bool					perspectiveCorrection;	// D3DRENDERSTATE_TEXTUREPERSPECTIVE
 	bool					dither;					// D3DRENDERSTATE_DITHERENABLE
 	bool					gouraudShading;			// D3DRENDERSTATE_SHADEMODE

@@ -200,11 +200,13 @@ AICreateFunction *ArtificialIntelligence::createFunctions;
 /*
 ================
 ArtificialIntelligence::LogAITree
+
+Opens the AI log on the file (AILog::Open).
 ================
 */
 // FUNCTION: STBC 0x00470410
-bool ArtificialIntelligence::LogAITree( char *fileName, bool unknown ) {
-	return AILog::Open( fileName, unknown );
+bool ArtificialIntelligence::LogAITree( char *fileName, bool keepTimings ) {
+	return AILog::Open( fileName, keepTimings );
 }
 
 /*
@@ -240,6 +242,8 @@ bool ArtificialIntelligence::IsInterruptable( void ) {
 /*
 ================
 ArtificialIntelligence::Reset
+
+The defaults of the virtuals a derived AI overrides.
 ================
 */
 // FUNCTION: STBC 0x004706d0
@@ -316,11 +320,11 @@ int ArtificialIntelligence::Update( double time ) {
 
 /*
 ================
-ArtificialIntelligence::VirtualSlot13
+ArtificialIntelligence::GetOptimizedVersion
 ================
 */
 // FUNCTION: STBC 0x00470750
-ArtificialIntelligence *ArtificialIntelligence::VirtualSlot13( void ) {
+ArtificialIntelligence *ArtificialIntelligence::GetOptimizedVersion( void ) {
 	return this;
 }
 
@@ -433,6 +437,8 @@ ArtificialIntelligence *ArtificialIntelligence::GetAIByID( long id ) {
 /*
 ================
 ArtificialIntelligence::RegisterExternalFunction
+
+Files the Python function under the name, holding a reference.
 ================
 */
 // FUNCTION: STBC 0x00470aa0
@@ -486,6 +492,8 @@ void ArtificialIntelligence::UnregisterExternalFunction( char *functionName, PyO
 /*
 ================
 ArtificialIntelligence_UnregisterExternalFunction
+
+The Python method: (instance, name, function).
 ================
 */
 // FUNCTION: STBC 0x00470ca0
@@ -711,6 +719,9 @@ ArtificialIntelligence *ArtificialIntelligence::CreateFromStream( TGStream *stre
 /*
 ================
 ArtificialIntelligence_SaveInstance
+
+Pickling a Python AI instance saves the AI's ID in its dictionary as
+_AIID_.
 ================
 */
 // FUNCTION: STBC 0x004714b0
@@ -733,6 +744,9 @@ bool ArtificialIntelligence_SaveInstance( PyObject *instance, PyObject **state )
 /*
 ================
 ArtificialIntelligence_LoadInstance
+
+Unpickling finds the AI by the saved _AIID_ and points the instance's
+this at it.
 ================
 */
 // FUNCTION: STBC 0x00471540

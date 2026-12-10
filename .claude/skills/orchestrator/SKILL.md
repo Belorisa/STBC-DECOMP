@@ -245,7 +245,7 @@ In the lane's slot:
      with a claim one side removed staying removed; two pure additions at one place) and stops on anything else.
    - A conflict it stops on is resolved per hunk, by reading both sides. Never take a whole file from either side:
      that drops a match or revives stale text.
-   - The score baseline and the README's numbers don't conflict: a lane never changes them, the merge writes them
+   - The score baseline and the progress numbers (`docs/project-status.md`, the README's headline) don't conflict: a lane never changes them, the merge writes them
      on main.
    - After rebasing, confirm that the lane's reported scores are still there.
    - If another merge already landed the same fix, drop the duplicate commit, or cherry-pick only the lane's

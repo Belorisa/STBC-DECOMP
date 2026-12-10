@@ -205,8 +205,8 @@ NiStencilProperty::GetViewerString
 The block is left unwritten for a function out of range.
 ================
 */
-// FUNCTION: STBC 0x807BA0 ?GetViewerString@NiStencilProperty@@KAPADPBDW4TestFunction@1@@Z
-char *NiStencilProperty::GetViewerString( const char *prefix, TestFunction function ) {
+// FUNCTION: STBC 0x807BA0 ?GetViewerString@NiStencilProperty@@SAPADPBDW4TestFunc@1@@Z
+char *NiStencilProperty::GetViewerString( const char *prefix, TestFunc function ) {
 	char *string = new char[strlen( prefix ) + 22];
 	switch ( function ) {
 	case TEST_NEVER:
@@ -244,7 +244,7 @@ NiStencilProperty::GetViewerString
 The block is left unwritten for an action out of range.
 ================
 */
-// FUNCTION: STBC 0x807CA0 ?GetViewerString@NiStencilProperty@@KAPADPBDW4Action@1@@Z
+// FUNCTION: STBC 0x807CA0 ?GetViewerString@NiStencilProperty@@SAPADPBDW4Action@1@@Z
 char *NiStencilProperty::GetViewerString( const char *prefix, Action action ) {
 	char *string = new char[strlen( prefix ) + 22];
 	switch ( action ) {

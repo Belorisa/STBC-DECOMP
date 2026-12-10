@@ -24,7 +24,7 @@ class NiPick;
 class NiPlane;
 class Damage;
 class CollisionRecorder;
-class VisibleDamagePiece;
+class TriShapeInfo;
 
 // The triangles of one shape that a sphere test touched (DamageTool.exe's
 // TriCollection: NiTArray<TriCollection *>, 0x41ED80 and 0x41EE00).
@@ -33,7 +33,10 @@ class VisibleDamagePiece;
 // makes one with room for every triangle of the shape; its slot 4
 // (0x469F80) appends its own triangles and adds to the count.
 // MetaSurfacePolygonizer::AddVolume (0x4B4B40) reads the lists and deletes
-// them: the triangles, then the smart pointer, then the block.
+// them: the triangles, then the smart pointer, then the block. Each caller
+// searches the array for the shape's list in its own loop: no helper does it
+// (OBBLeaf::FindBoxIntersections gets retail's inline decisions only with the
+// two searches in its own cost).
 struct TriCollection {
 						TriCollection( NiTriShape *shape_ ) {
 							shape = shape_;
@@ -41,17 +44,6 @@ struct TriCollection {
 							count = 0;
 						}
 						~TriCollection() { delete [] triangles; }
-
-	// the shape's list in lists, or NULL (invented name)
-	static TriCollection *	Find( NiTArray<TriCollection *> *lists, NiTriShape *shape ) {
-							for ( unsigned int i = 0; i < lists->GetSize(); i++ ) {
-								TriCollection *list = lists->GetAt( i );
-								if ( list->shape == shape ) {
-									return list;
-								}
-							}
-							return NULL;
-						}
 
 	NiPointer<NiTriShape>	shape;		// 0x00
 	unsigned short		count;			// 0x04
@@ -71,8 +63,11 @@ struct TriCollection {
 // is given; 3 tests a sphere, gathering the triangles it touches; 5 tests
 // another tree.
 class OBBNode {
-public:
+protected:
+						// the subnodes CreateRecursive adds (protected, as DamageTool.exe's
+						// symbol has it)
 						OBBNode();
+public:
 						OBBNode( NiTriShape *shape, int leafSize, unsigned short *indices, NiPlane *planes );
 	virtual				~OBBNode();
 	// The slots' names are DamageTool.exe's: there OBBNode's vtable holds
@@ -84,22 +79,22 @@ public:
 	// slots' ret show (OBBLeaf's 0x20, 0x20, 0x14, 0x18 and 0x18 for the
 	// ray, segment, sphere, pair and box tests: 8, 8, 5, 6 and 6 arguments
 	// against DamageTool's 5, 5, 4, 4 and 3), so they stay fitted to
-	// retail; DamageTool's references to the lists become retail's
-	// pointers, which give the same code.
+	// retail; the triangle lists are passed by reference, as there.
 	virtual bool		FindRayIntersections( NiTriShape *shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection,
-								const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, VisibleDamagePiece *&piece );
+								const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, TriShapeInfo *&piece );
 	virtual bool		FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection,
-								const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, VisibleDamagePiece *&piece );
-	virtual bool		FindSphereIntersections( NiTriShape *shape, const NiPoint3 &localCenter, float radius, float radiusSquared, NiTArray<TriCollection *> *lists );
-	// adds the triangles under the node to the list (each subnode's slot 4)
-	virtual void		VirtualSlot04( TriCollection *list );
+								const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, TriShapeInfo *&piece );
+	virtual bool		FindSphereIntersections( NiTriShape *shape, const NiPoint3 &localCenter, float radius, float radiusSquared, NiTArray<TriCollection *> &lists );
+	// adds the triangles under the node to the list (each subnode's slot 4;
+	// name invented: no counterpart in DamageTool.exe)
+	virtual void		AddTriangles( TriCollection *list );
 	virtual bool		FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBNode *other, CollisionRecorder *recorder, Damage *damage, Damage *otherDamage );
 	// Gathers the triangles that meet box into the shape's list, through
 	// the callback when one is given. With depth above 0 the node's box is
 	// tested first (0x466850) and the walk stops when it fails; the
 	// subnodes get depth - 1; at depth 0 every triangle below is taken.
-	virtual bool		FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> *lists, int depth,
-								Damage *callback, VisibleDamagePiece *&piece );
+	virtual bool		FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> &lists, int depth,
+								Damage *callback, TriShapeInfo *&piece );
 
 	// the subnodes, NULL in a leaf (invented names)
 	OBBNode *			GetLeft( void ) const { return left; }
@@ -148,9 +143,11 @@ protected:
 	// summed axis by axis), and whether the box lies inside the sphere,
 	// which always answers false. SphereIntersectsBox is named from
 	// DamageTool.exe's symbols (the BC SDK's damage tool) (0x41A460, 0x4666F0's
-	// instructions); the second name is a placeholder.
+	// instructions); the second has no counterpart there (name invented,
+	// from FindSphereIntersections, which takes every triangle under a node
+	// it answers true for).
 	bool				SphereIntersectsBox( const NiPoint3 &localCenter, float radiusSquared );
-	bool				Unknown4666E0( const NiPoint3 &localCenter, float radiusSquared );
+	bool				BoxInsideSphere( const NiPoint3 &localCenter, float radiusSquared );
 
 	// Separating axis tests of the node's box against a box in the same
 	// model space (slot 6) and against another node's box, carried from

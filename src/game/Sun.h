@@ -32,16 +32,19 @@ class TGObject;
 // FUNCTION: STBC 0x00440bd0 ??_GSun@@UAEPAXI@Z @game/UtopiaModule
 class Sun : public Planet {
 public:
-	// unknown_ is not used.
-					Sun( float radius_, float atmosphereRadius_, float unknown_, char *unknown7C_, char *unknown80_ );
+	// damagePerSecond_ is not used. The parameters' names are the SDK scripts'
+	// (the comment above each sun of Systems/*/*_S.py, e.g. Albirea1_S.py:
+	// "App.Sun_Create(fRadius, fAtmosphereThickness, fDamagePerSec, fBaseTexture,
+	// fFlareTexture)").
+					Sun( float radius_, float atmosphereRadius_, float damagePerSecond_, char *baseTexture_, char *flareTexture_ );
 	// The script-side constructor (the SWIG wrapper Sun_Create expands it).
-	static Sun *	Create( float radius, float atmosphereRadius, float unknown, char *baseTexture, char *flareTexture ) { return new Sun( radius, atmosphereRadius, unknown, baseTexture, flareTexture ); }
+	static Sun *	Create( float radius, float atmosphereRadius, float damagePerSecond, char *baseTexture, char *flareTexture ) { return new Sun( radius, atmosphereRadius, damagePerSecond, baseTexture, flareTexture ); }
 	// FUNCTION: STBC 0x00440b00 ??0Sun@@QAE@J@Z @game/UtopiaModule
 					Sun( long id ) : Planet( id ) {}	// the loader's: the stream sets the rest
 	// FUNCTION: STBC 0x00440c00 ??1Sun@@UAE@XZ @game/UtopiaModule
 	virtual			~Sun( void ) {
-		delete [] unknown7C;
-		delete [] unknown80;
+		delete [] baseTexture;
+		delete [] flareTexture;
 	}
 
 	// TGObject
@@ -74,11 +77,11 @@ public:
 protected:
 	// Builds the sun's model from the two textures, at the radius and the
 	// atmosphere (125 when it is 0), and makes it the object's (SunEffect::Create
-	// builds it).
-	void			Unknown5A4780( void );
+	// builds it; name invented, after Planet::CreateModel).
+	void			CreateSunModel( void );
 
-	char *			unknown7C;			// 0x7C owned: a texture name (the base texture SunEffect::Create takes)
-	char *			unknown80;			// 0x80 owned: a texture name
+	char *			baseTexture;			// 0x7C owned: the base texture's name (Sun_Create's fBaseTexture)
+	char *			flareTexture;			// 0x80 owned: the flare texture's name (Sun_Create's fFlareTexture)
 	static TGEventHandlerTable	classHandlers;		// invented name
 };
 

@@ -55,8 +55,8 @@ public:
 
 	virtual					~NiAmbientLight();
 
-	// FUNCTION: STBC 0x007F4510 ?GetEffectType@NiAmbientLight@@UBEHXZ
-	virtual int				GetEffectType() const { return AMBIENT_LIGHT; }
+	// FUNCTION: STBC 0x007F4510 ?GetEffectType@NiAmbientLight@@UBE?AW4EffectType@NiDynamicEffect@@XZ
+	virtual EffectType		GetEffectType() const { return AMBIENT_LIGHT; }
 
 							NiAmbientLight();
 

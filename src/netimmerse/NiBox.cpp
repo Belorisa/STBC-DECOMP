@@ -71,20 +71,23 @@ adds a degenerate-case check.
 ================
 */
 // FUNCTION: STBC 0x7BF5C0
-// PARKED: operand sort: center += points[i] weighs the element's z (temp #28 address, hash 0x3B8) over center.z (this, 0x58) as it does y (0x3B0 over 0x50); retail sorts center.z first for z only, which no renumbering of one temporary gives (it would flip y with it); the first bound dot's y/z terms are the same kind of sort
 void NiBox::CreateFromData( unsigned short count, const NiPoint3 *points ) {
 	center = points[0];
 	unsigned short i;
 	for ( i = 1; i < count; i++ ) {
 		center += points[i];
 	}
-	center /= (float)count;
+	float invCount = 1.0f / count;
+	center *= invCount;
 
 	// BUG: the covariance adds the center's products, not the points' differences from it, so
-	// every point contributes the same term (Gamebryo 1.2.2 computes the difference and drops it)
+	// every point contributes the same term; the difference is computed and never read
+	// LINEAGE: the SDK's debug NetImmerse 3.1 (AnimOnly.exe 0x4C5BBD, NiBox.cpp) computes diff
+	// in this loop, and the bounds below as diff.Dot( axis[k] ); retail drops the dead store
 	NiMatrix3 covariance = NiMatrix3::ZERO;
 	NiPoint3 diff;
 	for ( i = 0; i < count; i++ ) {
+		diff = points[i] - center;
 		covariance.SetEntry( 0, 0, covariance.GetEntry( 0, 0 ) + center.x * center.x );
 		covariance.SetEntry( 0, 1, covariance.GetEntry( 0, 1 ) + center.x * center.y );
 		covariance.SetEntry( 0, 2, covariance.GetEntry( 0, 2 ) + center.x * center.z );
@@ -105,21 +108,21 @@ void NiBox::CreateFromData( unsigned short count, const NiPoint3 *points ) {
 	for ( i = 1; i < count; i++ ) {
 		diff = points[i] - center;
 
-		float dot = axis[0].Dot( diff );
+		float dot = diff.Dot( axis[0] );
 		if ( dot < min.x ) {
 			min.x = dot;
 		} else if ( dot > max.x ) {
 			max.x = dot;
 		}
 
-		dot = axis[1].Dot( diff );
+		dot = diff.Dot( axis[1] );
 		if ( dot < min.y ) {
 			min.y = dot;
 		} else if ( dot > max.y ) {
 			max.y = dot;
 		}
 
-		dot = axis[2].Dot( diff );
+		dot = diff.Dot( axis[2] );
 		if ( dot < min.z ) {
 			min.z = dot;
 		} else if ( dot > max.z ) {

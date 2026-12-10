@@ -246,7 +246,7 @@ Not firing and without a target.
 // FUNCTION: STBC 0x00583280
 Weapon::Weapon( long id ) : ShipSubsystem( id ) {
 	firing = false;
-	unknown9C = fmod( rand() * ( 1.0f / RAND_MAX ), FIRING_INTERVAL );
+	timeSinceFiringCheck = fmod( rand() * ( 1.0f / RAND_MAX ), FIRING_INTERVAL );
 }
 
 // The handler table's dynamic initialiser and exit-time destructor.
@@ -362,7 +362,7 @@ bool Weapon::Serialize( TGStream *stream ) {
 		return false;
 	}
 
-	stream->WriteFloat( unknown9C );
+	stream->WriteFloat( timeSinceFiringCheck );
 	target.Serialize( stream );
 	return true;
 }
@@ -381,7 +381,7 @@ bool Weapon::UnSerialize( TGStream *stream ) {
 	}
 
 	firing = false;
-	unknown9C = stream->ReadFloat();
+	timeSinceFiringCheck = stream->ReadFloat();
 	target.UnSerialize( stream );
 	return true;
 }

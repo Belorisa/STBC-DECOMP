@@ -198,7 +198,7 @@ TGCreditAction::TGCreditAction( TGString *string, TGPane *pane, float left_, flo
 	}
 	left = left_;
 	top = top_;
-	duration = duration_;
+	SetDuration( duration_ );
 	fontSize = fontSize_;
 	fadeIn = fadeIn_;
 	fadeOut = fadeOut_;
@@ -348,10 +348,10 @@ void TGCreditAction::Play( void ) {
 
 	TGPane *pane = (TGPane *)TGObject::GetTGObjectPtr( paneID );
 	if ( pane != NULL ) {
-		pane->InsertChild( 0x7FFFFFFF, paragraph, x, y );
+		pane->InsertChild( BIGGEST_POSITIVE_INT, paragraph, x, y );
 	}
 
-	duration = duration + ( fadeIn + fadeOut );
+	SetDuration( duration + ( fadeIn + fadeOut ) );
 	TGTimedAction::Play();
 	duration -= fadeIn + fadeOut;
 }

@@ -28,7 +28,7 @@
 class NiCommand {
 public:
 							NiCommand( int quantity, char **arguments );
-							NiCommand( const char *commandLine );
+							NiCommand( char *commandLine );
 							~NiCommand();
 
 	// the index of the first argument no query matched; 0 when there is none
@@ -43,13 +43,13 @@ public:
 
 	// the index of the unmatched argument "-option", which is then marked
 	// matched; 0 when there is none
-	int						Boolean( const char *option );
-	int						Boolean( const char *option, bool &value );
+	int						Boolean( char *option );
+	int						Boolean( char *option, bool &value );
 	// the value after "-option"; 0 when it is missing or out of range
-	int						Integer( const char *option, int &value );
-	int						Float( const char *option, float &value );
-	int						Double( const char *option, double &value );
-	int						String( const char *option, char *value );
+	int						Integer( char *option, int &value );
+	int						Float( char *option, float &value );
+	int						Double( char *option, double &value );
+	int						String( char *option, char *value );
 	// the first unmatched argument that is not an option
 	int						Filename( char *name );
 

@@ -40,6 +40,13 @@ public:
 										 const unsigned short *lower_, const unsigned short *upper_, const NiPoint3 &origin_,
 										 float cellSize_, NiNode *debugNode_ );
 
+	// the cell size and the grid's corner (invented: names and helpers; no
+	// string or sibling build shows them. MetaSurfacePolygonizer's
+	// IsTriangleOutsideGrid and IsTrianglePartlyOutsideGrid get retail's
+	// inline decisions only with these five call sites: the edges'
+	// NiPoint3 constructors out of line, the start's expanded)
+	float				GetCellSize() const { return cellSize; }
+	const NiPoint3 &	GetOrigin() const { return origin; }
 	unsigned int		GetCellCount() const { return size[0] * size[1] * size[2]; }
 	unsigned int		GetIndex( unsigned short x, unsigned short y, unsigned short z ) const { return ( size[1] * z + y ) * size[0] + x; }
 	// FUNCTION: STBC 0x004c4c10 ?IsSet@DamageVoxelGrid@@QBE_NGGG@Z @game/DamagePolygonizer

@@ -259,7 +259,7 @@ bool NiSwitchNode::TestCollision( float deltaTime, NiCollisionRecord &record0, N
 		if ( index >= 0 ) {
 			NiAVObject *child = GetAt( index );
 			if ( child ) {
-				NiCollisionRecord record( record0.GetRoot(), child, record0.GetUnknown08(), record0.GetUnknown0C(), -1 );
+				NiCollisionRecord record( record0.GetRoot(), child, record0.GetMaxDepth(), record0.GetBinSize(), -1 );
 				if ( record1.GetAVObject()->TestCollision( deltaTime, record1, record ) ) {
 					return true;
 				}
@@ -285,7 +285,7 @@ int NiSwitchNode::FindCollisions( float deltaTime, NiCollisionRecord &record0, N
 		if ( index >= 0 ) {
 			NiAVObject *child = GetAt( index );
 			if ( child ) {
-				NiCollisionRecord record( record0.GetRoot(), child, record0.GetUnknown08(), record0.GetUnknown0C(), -1 );
+				NiCollisionRecord record( record0.GetRoot(), child, record0.GetMaxDepth(), record0.GetBinSize(), -1 );
 				return record1.GetAVObject()->FindCollisions( deltaTime, record1, record );
 			}
 		}

@@ -202,3 +202,4 @@ HullClass 0x00892c98 30   # vptr stored by the constructor 0x560470 and the dest
 PoweredSubsystem 0x00892d98 34   # vptr stored by the constructor 0x562240 and the destructor 0x562380; GetObjType returns 0x801C (POWEREDSUBSYSTEM_TYPE); the compiled vtable of game/PoweredSubsystem has 34 slots
 ShipSubsystem 0x00892fc4 30   # vptr stored by the constructor 0x56B970 and the destructor 0x56BB90; GetObjType returns 0x801B (SHIPSUBSYSTEM_TYPE); the compiled vtable of game/ShipSubsystem has 30 slots
 Torpedo 0x00893458 80   # vptr stored by the constructor 0x5783D0 and the destructor 0x578660; GetObjType returns 0x8009 (TORPEDO_TYPE); PhysicsObjectClass's 80 slots, the next vptr-stored address ends it
+LensFlareController 0x0088d3c0 20   # stored by LensFlare::Build's inlined constructor (0x4E339A) after NiTimeController's; slot 14 LensFlareController::Update (0x4E1D30), slot 19 TargetIsRequiredType (0x4E3410); slot 20 (0x4E7D10) starts the next vtable

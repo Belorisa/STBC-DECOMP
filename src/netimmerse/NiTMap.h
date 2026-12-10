@@ -569,7 +569,10 @@ template <class TKEY, class TVAL> inline void NiTMap<TKEY, TVAL>::SetAt( TKEY ke
 ================
 NiTMap::RemoveAt
 
-False when the key is not in the map.
+False when the key is not in the map. The rest of the chain is walked with
+its own locals (prev, curr) in an else, as Gamebryo 1.1.2's NiTMapBase.inl
+writes it; the debug copy's frame has the separate walk local (AnimOnly.exe
+0x491B40).
 ================
 */
 // FUNCTION: STBC 0x55B9E0 ?RemoveAt@?$NiTMap@HPAV?$NiTList@PAUKeyBind@@@@@@QAE_NH@Z @game/KeyboardBinding
@@ -584,20 +587,20 @@ template <class TKEY, class TVAL> inline bool NiTMap<TKEY, TVAL>::RemoveAt( TKEY
 			delete item;
 			count--;
 			return true;
-		}
-
-		NiTMapItem<TKEY, TVAL> *prev = item;
-		item = prev->next;
-		while ( item && !IsKeysEqual( key, item->key ) ) {
-			prev = item;
-			item = item->next;
-		}
-		if ( item ) {
-			prev->next = item->next;
-			ClearValue( item );
-			delete item;
-			count--;
-			return true;
+		} else {
+			NiTMapItem<TKEY, TVAL> *prev = item;
+			NiTMapItem<TKEY, TVAL> *curr = prev->next;
+			while ( curr && !IsKeysEqual( key, curr->key ) ) {
+				prev = curr;
+				curr = curr->next;
+			}
+			if ( curr ) {
+				prev->next = curr->next;
+				ClearValue( curr );
+				delete curr;
+				count--;
+				return true;
+			}
 		}
 	}
 	return false;

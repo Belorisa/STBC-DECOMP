@@ -1,3 +1,5 @@
 {"date": "2026-11-01", "kind": "score", "lane": "game-ui-16", "commit": "7723165aba", "from": null, "to": 87.5, "status": "DIFF"}
 {"date": "2026-11-16", "kind": "group", "lane": "levers-rework", "by": "opus", "group": "unused-frame-bytes", "how": "framemap: one side reserves frame bytes no instruction touches: a local declared and never used"}
 {"date": "2026-11-18", "kind": "try", "lane": "rulings", "by": "opus", "from": 87.5, "to": 87.5, "how": "rulings lane: identity-TODO comment at the find data (0x280 bytes on the frame, no WIN32_FIND_DATA variant fits; user's ruling 2026-11-18, no type change); comment only", "wall": "structure"}
+{"date": "2026-12-04", "kind": "try", "lane": "stale-game", "by": "opus", "from": 87.5, "to": 87.5, "how": "diff unchanged: only the frame (0x280 against 0x140), the find data's type held by the user's ruling of 2026-11-18; no try", "wall": "structure"}
+{"date": "2026-12-07", "kind": "try", "lane": "blind-8595-f", "by": "opus", "from": 87.5, "to": 87.5, "how": "blind fresh look: read only: frame 0x280 against 0x140 (exactly a second WIN32_FIND_DATAA), the type held by the 2026-11-18 ruling; no try", "wall": "structure"}

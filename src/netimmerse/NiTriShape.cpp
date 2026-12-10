@@ -82,7 +82,7 @@ NiTriShape::NiTriShape( NiTriShapeData *data ) : NiTriBasedGeom( data ) {
 NiTriShape::NiTriShape
 ================
 */
-// FUNCTION: STBC 0x7F20F0 ??0NiTriShape@@QAE@XZ
+// FUNCTION: STBC 0x7F20F0 ??0NiTriShape@@IAE@XZ
 NiTriShape::NiTriShape() {
 }
 

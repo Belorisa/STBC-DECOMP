@@ -17,7 +17,7 @@
 	node. GetObjType returns 0x709. The load's constructor (0x6FD300) and
 	the creator (0x6FD2D0) are the actions module's. The SWIG wrappers name
 	Create, Play, Restart, Completed and Skip. The flag at 0x36 is passed on
-	to the blender's unknown55, whose meaning is not known yet.
+	to the blender's looping (0x55).
 
 ===============================================================================
 */
@@ -36,7 +36,7 @@
 // FUNCTION: STBC 0x006fd3a0 ??_GTGAnimAction@@UAEPAXI@Z @game/TGActionModule
 class TGAnimAction : public TGTimedAction {
 public:
-					TGAnimAction( TGAnimNode *node_, char *animation_, int exclusive_, int unknown36_, int useDefault_, int blend_ );
+					TGAnimAction( TGAnimNode *node_, char *animation_, int exclusive_, int looping_, int useDefault_, int blend_ );
 	// The load's: the members are read after.
 	// FUNCTION: STBC 0x006fd300 ??0TGAnimAction@@QAE@J@Z @game/TGActionModule
 					TGAnimAction( long id ) : TGTimedAction( id ) {}
@@ -80,12 +80,12 @@ protected:
 	// blend time, over UseAnimation, which clears the blender's blend.
 	bool			exclusive;				// 0x34 (name invented)
 	bool			useDefault;				// 0x35 (name invented)
-	bool			unknown36;				// 0x36 the action also completes after its length
+	bool			looping;				// 0x36 TGAnimNode passes it on as the blender's looping; a looping action completes after its length (name invented)
 	bool			blend;					// 0x37 the animation is blended in (name invented)
 
 	// Declared for the SWIG wrappers that call them.
 public:
-	static TGAnimAction *	Create( TGAnimNode *node, char *animation, int exclusive, int unknown36, int useDefault, int blend ) { return new TGAnimAction( node, animation, exclusive, unknown36, useDefault, blend ); }	// the SWIG wrapper TGAnimAction_Create expands it
+	static TGAnimAction *	Create( TGAnimNode *node, char *animation, int exclusive, int looping, int useDefault, int blend ) { return new TGAnimAction( node, animation, exclusive, looping, useDefault, blend ); }	// the SWIG wrapper TGAnimAction_Create expands it
 };
 
 /*

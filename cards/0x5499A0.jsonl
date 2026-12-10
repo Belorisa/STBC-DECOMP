@@ -4,3 +4,4 @@
 {"date": "2026-11-23", "kind": "try", "lane": "c2-regforce", "by": "opus", "from": 78.1, "to": 78.1, "how": "c2trace --force-retail: better, 76.3 -> 99.9 (masked) with this#1=edi player#1=esi tractors#1=ebx; residue after forcing none", "wall": "register"}
 {"date": "2026-11-23", "kind": "try", "lane": "global-alloc", "by": "opus", "from": 78.1, "to": 78.1, "how": "c2trace --why-retail: this#1 must pop before tractors#1: gap 16; shifted this#1+16: unforced 76.3, shifted 99.9; another wall remains: register (calls and branches agree; 1 instructions only in ours, 1 only in retail (59 and ", "wall": "register", "group": "global-alloc"}
 {"date": "2026-12-02", "kind": "rename", "lane": "names-sim", "by": "opus", "from": 78.1, "to": 78.1, "how": "callee WeaponSystem::VirtualSlot34 -> StartFiringAtTarget"}
+{"date": "2026-12-04", "kind": "score", "lane": "ui-leftovers", "commit": "25a3ae60c2", "from": 78.1, "to": 100.0, "status": "MATCH"}

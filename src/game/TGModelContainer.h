@@ -56,7 +56,7 @@ public:
 	// entry's when given); false when it can't be read (invented name).
 	bool			Load( char *file_, char *texturePath_ );
 	// Reads the file a step further; false once it is done.
-	bool			Unknown6C9300( void );
+	bool			DoIncrementalLoad( void );	// a step of the load; true while there is more (name invented, after TGModelManager's)
 	// Wraps the stream's first object in a new model and takes its
 	// second as the camera; false without objects. Named by its trace
 	// message (TGModelContainer::ExtractModel).

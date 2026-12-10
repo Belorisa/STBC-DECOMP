@@ -366,9 +366,9 @@ void TGIcon::Layout( void ) {
 			return;
 		}
 
-		int iconInClip = clipRect.Unknown739F00( &bounds );
-		int clipInIcon = bounds.Unknown739F00( &clipRect );
-		if ( iconInClip == RECT_OUTSIDE && clipInIcon == RECT_OUTSIDE ) {
+		int iconInClip = clipRect.GetContainment( &bounds );
+		int clipInIcon = bounds.GetContainment( &clipRect );
+		if ( iconInClip == NOT_WITHIN_RECT && clipInIcon == NOT_WITHIN_RECT ) {
 			return;
 		}
 
@@ -376,12 +376,12 @@ void TGIcon::Layout( void ) {
 		if ( iconPoly == NULL ) {
 			return;
 		}
-		if ( iconInClip == RECT_PARTIAL || clipInIcon != RECT_OUTSIDE ) {
+		if ( iconInClip == PARTIALLY_WITHIN_RECT || clipInIcon != NOT_WITHIN_RECT ) {
 			iconPoly->SetClipRect( &clipRect );
 		}
-		if ( parent != NULL ) {
+		if ( GetParent() != NULL ) {
 			NiPoint2 offset;
-			parent->GetScreenOffset( &offset );
+			GetParent()->GetScreenOffset( &offset );
 			iconPoly->Move( &offset );
 		}
 	}
@@ -407,25 +407,25 @@ void TGIcon::Move( float dx, float dy, bool layout ) {
 		bounds.top += alignedDy;
 		return;
 	}
-	if ( parent == NULL ) {
+	if ( GetParent() == NULL ) {
 		bounds.left += alignedDx;
 		bounds.top += alignedDy;
 		return;
 	}
 
-	parent->GetClipRect( &parentClip );
-	int before = parentClip.Unknown739F00( &bounds );
+	GetParent()->GetClipRect( &parentClip );
+	int before = parentClip.GetContainment( &bounds );
 	bounds.left += alignedDx;
 	bounds.top += alignedDy;
-	if ( before == RECT_INSIDE ) {
+	if ( before == COMPLETELY_WITHIN_RECT ) {
 		if ( iconPoly != NULL ) {
-			int after = parentClip.Unknown739F00( &bounds );
+			int after = parentClip.GetContainment( &bounds );
 			NiPoint2 offset( alignedDx, alignedDy );
 			MovePolys( &offset );
-			if ( after != RECT_INSIDE ) {
+			if ( after != COMPLETELY_WITHIN_RECT ) {
 				TGRect clipRect;
 				GetClipRect( &clipRect );
-				parent->GetScreenOffset( &offset );
+				GetParent()->GetScreenOffset( &offset );
 				clipRect -= offset;
 				clipRect.ClipTo( &parentClip );
 				ClipPolys( &clipRect );
@@ -453,7 +453,7 @@ void TGIcon::SetPosition( float x, float y, bool layout ) {
 	float alignedY = TGUIModule::PixelAlignValue( y, false );
 
 	// the parent is read before the visibility test: retail loads it ahead of the flags test's branch (mov al / mov ecx / test al), and VC6's scheduler never moves a load above a branch (docs/c2-backend.md), so the original read it here (user's ruling, 2026-11-24)
-	TGPane *parentPane = parent;
+	TGPane *parentPane = GetParent();
 	if ( !IsVisible() || parentPane == NULL ) {
 		bounds.left = alignedX;
 		bounds.top = alignedY;
@@ -461,19 +461,19 @@ void TGIcon::SetPosition( float x, float y, bool layout ) {
 	}
 
 	parentPane->GetClipRect( &parentClip );
-	int before = parentClip.Unknown739F00( &bounds );
+	int before = parentClip.GetContainment( &bounds );
 	float dx = alignedX - bounds.left;
 	float dy = alignedY - bounds.top;
 	bounds.left = alignedX;
 	bounds.top = alignedY;
-	if ( before == RECT_INSIDE && iconPoly != NULL ) {
-		int after = parentClip.Unknown739F00( &bounds );
+	if ( before == COMPLETELY_WITHIN_RECT && iconPoly != NULL ) {
+		int after = parentClip.GetContainment( &bounds );
 		NiPoint2 offset( dx, dy );
 		MovePolys( &offset );
-		if ( after != RECT_INSIDE ) {
+		if ( after != COMPLETELY_WITHIN_RECT ) {
 			TGRect clipRect;
 			GetClipRect( &clipRect );
-			parent->GetPosition( &offset );
+			GetParent()->GetPosition( &offset );
 			clipRect -= offset;
 			clipRect.ClipTo( &parentClip );
 			ClipPolys( &clipRect );

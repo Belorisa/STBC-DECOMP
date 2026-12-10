@@ -66,7 +66,7 @@ public:
 	virtual bool	Eof( void );
 
 	// new slots
-	virtual void	VirtualSlot60( char *data, int size );
+	virtual void	AttachBuffer( char *data, int size );	// reads data, which the caller keeps (name invented)
 	virtual char *	GetBuffer( void );
 	virtual void	OpenBuffer( int size );
 	virtual void	CloseBuffer( void );

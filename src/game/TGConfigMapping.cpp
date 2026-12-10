@@ -122,7 +122,7 @@ type.
 */
 // FUNCTION: STBC 0x0071cae0 ?GetFloatValue@TGConfigMapping@@QAEMPAD0@Z
 float TGConfigMapping::GetFloatValue( char *section, char *name ) {
-	TGConfigSection *found = Unknown71DB60( section );
+	TGConfigSection *found = FindSection( section );
 	if ( found == NULL ) {
 		return 0.0f;
 	}
@@ -146,7 +146,7 @@ another type.
 */
 // FUNCTION: STBC 0x0071cb60 ?GetIntValue@TGConfigMapping@@QAEHPAD0@Z
 int TGConfigMapping::GetIntValue( char *section, char *name ) {
-	TGConfigSection *found = Unknown71DB60( section );
+	TGConfigSection *found = FindSection( section );
 	if ( found == NULL ) {
 		return 0;
 	}
@@ -170,7 +170,7 @@ another type.
 */
 // FUNCTION: STBC 0x0071cbd0 ?GetStringValue@TGConfigMapping@@QAEPADPAD0@Z
 char *TGConfigMapping::GetStringValue( char *section, char *name ) {
-	TGConfigSection *found = Unknown71DB60( section );
+	TGConfigSection *found = FindSection( section );
 	if ( found == NULL ) {
 		return NULL;
 	}
@@ -194,7 +194,7 @@ another type.
 */
 // FUNCTION: STBC 0x0071cc40 ?GetTGStringValue@TGConfigMapping@@QAEPAVTGString@@PAD0@Z
 TGString *TGConfigMapping::GetTGStringValue( char *section, char *name ) {
-	TGConfigSection *found = Unknown71DB60( section );
+	TGConfigSection *found = FindSection( section );
 	if ( found == NULL ) {
 		return NULL;
 	}
@@ -218,7 +218,7 @@ when there are none.
 */
 // FUNCTION: STBC 0x0071ccb0 ?SetFloatValue@TGConfigMapping@@QAEXPAD0M@Z
 void TGConfigMapping::SetFloatValue( char *section, char *name, float floatValue ) {
-	TGConfigSection *found = Unknown71DA20( section );
+	TGConfigSection *found = FindOrAddSection( section );
 	TGConfigValue *value;
 	if ( !found->values.GetAt( name, value ) ) {
 		value = new TGConfigValue;
@@ -235,7 +235,7 @@ TGConfigMapping::SetIntValue
 */
 // FUNCTION: STBC 0x0071cdd0 ?SetIntValue@TGConfigMapping@@QAEXPAD0H@Z
 void TGConfigMapping::SetIntValue( char *section, char *name, int intValue ) {
-	TGConfigSection *found = Unknown71DA20( section );
+	TGConfigSection *found = FindOrAddSection( section );
 	TGConfigValue *value;
 	if ( !found->values.GetAt( name, value ) ) {
 		value = new TGConfigValue;
@@ -254,7 +254,7 @@ Keeps a copy of the string.
 */
 // FUNCTION: STBC 0x0071cef0 ?SetStringValue@TGConfigMapping@@QAEXPAD00@Z
 void TGConfigMapping::SetStringValue( char *section, char *name, char *stringValue ) {
-	TGConfigSection *found = Unknown71DA20( section );
+	TGConfigSection *found = FindOrAddSection( section );
 	TGConfigValue *value;
 	if ( !found->values.GetAt( name, value ) ) {
 		value = new TGConfigValue;
@@ -273,7 +273,7 @@ TGConfigMapping::SetTGStringValue
 */
 // FUNCTION: STBC 0x0071d050 ?SetTGStringValue@TGConfigMapping@@QAEXPAD0PAVTGString@@@Z
 void TGConfigMapping::SetTGStringValue( char *section, char *name, TGString *tgStringValue ) {
-	TGConfigSection *found = Unknown71DA20( section );
+	TGConfigSection *found = FindOrAddSection( section );
 	TGConfigValue *value;
 	if ( !found->values.GetAt( name, value ) ) {
 		value = new TGConfigValue;
@@ -290,7 +290,7 @@ TGConfigMapping::HasValue
 */
 // FUNCTION: STBC 0x0071d180 ?HasValue@TGConfigMapping@@QAE_NPAD0@Z
 bool TGConfigMapping::HasValue( char *section, char *name ) {
-	TGConfigSection *found = Unknown71DB60( section );
+	TGConfigSection *found = FindSection( section );
 	if ( found == NULL ) {
 		return false;
 	}
@@ -329,7 +329,7 @@ bool TGConfigMapping::LoadConfigFile( char *fileName ) {
 			mark = strchr( line, ']' );
 			if ( mark != NULL ) {
 				*mark = '\0';
-				TGConfigSection *section = Unknown71DA20( line + 1 );
+				TGConfigSection *section = FindOrAddSection( line + 1 );
 				*mark = ']';
 				long start = stream.GetPos();
 				stream.ReadCLine( line, 255, '\n' );
@@ -505,11 +505,11 @@ bool TGConfigMapping::SaveConfigFile( char *fileName ) {
 
 /*
 ================
-TGConfigMapping::Unknown71DA20
+TGConfigMapping::FindOrAddSection
 ================
 */
-// FUNCTION: STBC 0x0071da20 ?Unknown71DA20@TGConfigMapping@@QAEPAVTGConfigSection@@PAD@Z
-TGConfigSection *TGConfigMapping::Unknown71DA20( char *section ) {
+// FUNCTION: STBC 0x0071da20 ?FindOrAddSection@TGConfigMapping@@QAEPAVTGConfigSection@@PAD@Z
+TGConfigSection *TGConfigMapping::FindOrAddSection( char *section ) {
 	TGConfigSection *found;
 	if ( !sections.GetAt( section, found ) ) {
 		found = new TGConfigSection;
@@ -520,11 +520,11 @@ TGConfigSection *TGConfigMapping::Unknown71DA20( char *section ) {
 
 /*
 ================
-TGConfigMapping::Unknown71DB60
+TGConfigMapping::FindSection
 ================
 */
-// FUNCTION: STBC 0x0071db60 ?Unknown71DB60@TGConfigMapping@@QAEPAVTGConfigSection@@PAD@Z
-TGConfigSection *TGConfigMapping::Unknown71DB60( char *section ) {
+// FUNCTION: STBC 0x0071db60 ?FindSection@TGConfigMapping@@QAEPAVTGConfigSection@@PAD@Z
+TGConfigSection *TGConfigMapping::FindSection( char *section ) {
 	TGConfigSection *found;
 	if ( sections.GetAt( section, found ) ) {
 		return found;

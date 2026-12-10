@@ -25,8 +25,8 @@ class TGObject;
 // GetObjType's value for a SortedRegionMenu (the type its Cast checks).
 #define CT_SORTED_REGION_MENU		0x80FC
 
-// The event that the activation sends to the Helm's menu (invented name; the bridge's Helm character is looked up by name).
-#define ET_SORTED_REGION_ACTIVATED	0x80002F
+// The event that the activation sends to the Helm's menu (the App module's SWIG constant; the bridge's Helm character is looked up by name).
+#define ET_SET_COURSE	0x80002F
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 class TGString;

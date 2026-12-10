@@ -128,7 +128,9 @@ public:
 
 							NiTriShape( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_, unsigned short triangleCount_, unsigned short *triList_ );
 							NiTriShape( NiTriShapeData *data );
+protected:
 							NiTriShape();
+public:
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );

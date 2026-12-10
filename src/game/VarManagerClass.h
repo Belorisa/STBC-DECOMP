@@ -45,7 +45,13 @@ public:
 	// FUNCTION: STBC 0x43D790 ?GetObjType@VarManagerClass@@UAEHXZ
 	virtual int		GetObjType( void ) { return CT_VAR_MANAGER; }
 	virtual bool	IsTypeOf( int type );
-	// The event type of the nth episode event: 0x80C001 and on (invented name).
+	// The nth script event type, for a script that numbers its own events (the SWIG
+	// method VarManagerClass_MakeEpisodeEventType; the multiplayer mission menus call
+	// it with fixed numbers). Despite its name the base is the App constant
+	// ET_FIRST_MISSION_SCRIPT_EVENT (0x80C001), not ET_FIRST_EPISODE_SCRIPT_EVENT
+	// (0x808001): the numbers it hands out lie in the block a mission's own script
+	// draws from. The wrapper at 0x5F9EB0 holds the value. Mission.h, which names
+	// the constant, is not included here.
 	int				MakeEpisodeEventType( int n ) { return n + 0x80C001; }
 	// FUNCTION: STBC 0x43D7E0 ?GetClassName@VarManagerClass@@UAEPADXZ
 	virtual char *	GetClassName( void ) { return "VarManagerClass"; }

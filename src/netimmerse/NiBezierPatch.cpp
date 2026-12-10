@@ -82,8 +82,11 @@ NiBezierPatch::RegisterLoader
 // FUNCTION: STBC 0x832360 ?RegisterLoader@NiBezierPatch@@SAHXZ
 NiImplementRegister( NiBezierPatch )
 
-// DATA: STBC 0x9B2F80 ?vertexCache@@3VNiBezierHashOwner@@A
-NiBezierHashOwner vertexCache;
+// DATA: STBC 0x9B2F80 ?vertexCache@@3PAVNiBezierHash@@A
+NiBezierHash *vertexCache;
+
+// frees vertexCache at exit (name invented)
+NiBezierHashOwner vertexCacheOwner;
 
 /*
 ================

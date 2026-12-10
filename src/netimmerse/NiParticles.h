@@ -78,7 +78,9 @@ public:
 
 							NiParticles( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_ );
 							NiParticles( NiParticlesData *data );
+protected:
 							NiParticles();
+public:
 
 	// the model data as what it is (name invented)
 	NiParticlesData *		GetParticlesData() const { return (NiParticlesData *)(NiGeometryData *)modelData; }

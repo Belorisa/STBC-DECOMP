@@ -84,15 +84,15 @@ public:
 	static STMissionLog *	GetMissionLog( void ) { return missionLog; }
 	// Adds a ready paragraph as a line (invented name; CharacterAction::Play
 	// logs a spoken line with it).
-	void			AddLineParagraph( TGParagraph *paragraph ) { Unknown528CB0( paragraph ); }
+	void			AddLineParagraph( TGParagraph *paragraph ) { AddParagraph( paragraph ); }
 
 protected:
 	STSubPane *		GetLinesPane( void );							// invented name
-	void			Unknown528CB0( TGParagraph *paragraph );		// AddLine's second half (adds the paragraph, drops the oldest lines)
+	void			AddParagraph( TGParagraph *paragraph );		// (name invented) AddLine's second half (adds the paragraph, drops the oldest lines)
 
 	int				numStoredLines;			// 0x4C 100 unless configured
 	int				numLines;				// 0x50 the lines the log holds now (invented name)
-	bool			unknown54;				// 0x54 (invented name) set means the game was paused for the log: the destructor resumes it
+	bool			pausedGame;				// 0x54 (invented name) set means the game was paused for the log: the destructor resumes it
 
 	static TGEventHandlerTable	classHandlers;	// 0x989338; invented name
 

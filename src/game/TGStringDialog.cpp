@@ -195,11 +195,11 @@ which has the focus.
 // FUNCTION: STBC 0x00737c20 ??0TGStringDialog@@QAE@MMPAD0M0M00PAVTGEventHandlerObject@@1@Z
 TGStringDialog::TGStringDialog( float width, float height, char *message, char *frameName, float frameSize,
 		char *buttonFrameName, float buttonFrameSize, char *label, char *string,
-		TGEventHandlerObject *destination, TGEventHandlerObject *stringDestination )
+		TGEventHandlerObject *destination, TGEventHandlerObject *stringDestination_ )
 	: TGDialogWindow( width, height, message, frameName, frameSize, buttonFrameName, buttonFrameSize, TGSTRINGDIALOG_DIALOG_FLAGS, destination ),
-	paragraph( NULL ), unknown64( stringDestination ) {
-	if ( stringDestination == NULL ) {
-		unknown64 = this;
+	paragraph( NULL ), stringDestination( stringDestination_ ) {
+	if ( stringDestination_ == NULL ) {
+		stringDestination = this;
 	}
 	// The label's and the string's TGStrings are never deleted.
 	TGString *labelString = new TGString( label );
@@ -270,14 +270,14 @@ is 1 or 2; a copy of any other value is never freed.
 void TGStringDialog::DialogEventHandler( TGEvent *event ) {
 	int value = ( (TGIntEvent *)event )->GetInt();
 	TGEvent *reply = event->Duplicate();
-	if ( eventType == ET_DIALOG_RESULT ) {
+	if ( GetEventType() == ET_DIALOG_RESULT ) {
 		reply->SetDestination( destination );
-		reply->SetSource( unknown64 );
+		reply->SetSource( stringDestination );
 	} else {
-		reply->SetDestination( unknown64 );
+		reply->SetDestination( stringDestination );
 		reply->SetSource( this );
 	}
-	reply->SetEventType( eventType );
+	reply->SetEventType( GetEventType() );
 	if ( value > 0 && value <= 2 ) {
 		g_kEventManager.AddEvent( reply );
 	}
@@ -348,8 +348,8 @@ bool TGStringDialog::Serialize( TGStream *stream ) {
 		return false;
 	}
 	stream->WriteID( paragraph->GetObjID() );
-	if ( unknown64 != NULL ) {
-		stream->WriteID( unknown64->GetObjID() );
+	if ( stringDestination != NULL ) {
+		stream->WriteID( stringDestination->GetObjID() );
 	} else {
 		stream->WriteID( 0 );
 	}
@@ -367,7 +367,7 @@ bool TGStringDialog::UnSerialize( TGStream *stream ) {
 		return false;
 	}
 	paragraph = (TGParagraph *)stream->ReadID();
-	unknown64 = (TGEventHandlerObject *)stream->ReadID();
+	stringDestination = (TGEventHandlerObject *)stream->ReadID();
 	return true;
 }
 
@@ -384,7 +384,7 @@ bool TGStringDialog::FixUpPointers( void ) {
 	if ( TGObject::GetTGObjectPtr( (long)paragraph ) == NULL ) {
 		return false;
 	}
-	if ( unknown64 != NULL && TGObject::GetTGObjectPtr( (long)unknown64 ) == NULL ) {
+	if ( stringDestination != NULL && TGObject::GetTGObjectPtr( (long)stringDestination ) == NULL ) {
 		return false;
 	}
 	return true;
@@ -399,7 +399,7 @@ TGStringDialog::PostFixUp
 void TGStringDialog::PostFixUp( void ) {
 	TGDialogWindow::PostFixUp();
 	paragraph = (TGParagraph *)TGObject::GetTGObjectPtr( (long)paragraph );
-	if ( unknown64 != NULL ) {
-		unknown64 = (TGEventHandlerObject *)TGObject::GetTGObjectPtr( (long)unknown64 );
+	if ( stringDestination != NULL ) {
+		stringDestination = (TGEventHandlerObject *)TGObject::GetTGObjectPtr( (long)stringDestination );
 	}
 }

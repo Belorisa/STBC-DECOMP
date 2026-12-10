@@ -386,8 +386,8 @@ Writes the line of the saved script that creates the waypoint.
 // FUNCTION: STBC 0x004a4610
 bool Waypoint::WriteScriptCreate( FILE *file, char *setName ) {
 	fprintf( file, "\t# Position \"%s\"\n", GetName() );
-	if ( modelName != NULL ) {
-		fprintf( file, "\tkThis = App.Waypoint_Create(\"%s\", sSetName, \"%s\")\n", GetName(), modelName );
+	if ( GetModelName() != NULL ) {
+		fprintf( file, "\tkThis = App.Waypoint_Create(\"%s\", sSetName, \"%s\")\n", GetName(), GetModelName() );
 	} else {
 		fprintf( file, "\tkThis = App.Waypoint_Create(\"%s\", sSetName, None)\n", GetName() );
 	}

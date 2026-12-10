@@ -102,7 +102,7 @@ bool TGModelManager::FindOrLoadModel( char *file, char *name, TGAnimNode **model
 		TGModelContainer *queued = queue.Get( pos );
 		if ( strcmp( queued->GetFile(), file ) == 0 ) {
 			queue.RemovePos( pos );
-			while ( queued->Unknown6C9300() == true ) {
+			while ( queued->DoIncrementalLoad() == true ) {
 			}
 			if ( queued->model != NULL ) {
 				queued->AddUser();
@@ -406,7 +406,7 @@ bool TGModelManager::DoIncrementalLoad( void ) {
 		return false;
 	}
 	TGModelContainer *entry = queue.GetHead();
-	if ( !entry->Unknown6C9300() ) {
+	if ( !entry->DoIncrementalLoad() ) {
 		queue.RemoveHead();
 		entries.Insert( entry );
 	}

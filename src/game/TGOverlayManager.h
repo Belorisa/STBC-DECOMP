@@ -122,9 +122,10 @@ public:
 	// Shows what the controllers have been given since (invented name).
 	void			ApplyOverlays( void );
 
-	// Sets unknown2C; the overlays are shown anew when it comes on (placeholder name:
-	// CharacterClass::Update turns it on while the character speaks).
-	void			Unknown707240( bool value );
+	// Turns the overlays on or off; they are shown anew when they come on
+	// (name invented: CharacterClass::Update turns them on while the
+	// character's face is toward the camera or it speaks).
+	void			SetOverlaysEnabled( bool value );
 
 protected:
 	// The overlay name of the controller's families that the overlay
@@ -136,7 +137,7 @@ protected:
 	NiTStringMap<TGOverlayEntry *>	controllers;	// 0x08 by controller name (vtable 0x896888; invented name)
 	NiTMap<long, TGPhoneme *>	phonemes;		// 0x18 by ID (vtable 0x896874; invented name)
 	long			nextPhonemeID;				// 0x28 the ID AddPhoneme gives next (invented name)
-	bool			unknown2C;					// 0x2C set by the constructor
+	bool			overlaysEnabled;			// 0x2C ApplyOverlays does nothing without it; set by the constructor (name invented)
 };
 
 #endif /* !__TGOVERLAYMANAGER_H__ */

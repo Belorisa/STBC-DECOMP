@@ -598,7 +598,7 @@ model shape's own vertex colours. Nothing is drawn without such a light.
 ================
 */
 // FUNCTION: STBC 0x004edde0
-// PARKED: three residues in a body that otherwise matches: retail branches on the flags of the light cast (this build tests the pointer again), copies the diffuse colour member by member (this build through its address), and loads z*nz first in the first highlight loop (this build x*nx; the second loop agrees)
+// PARKED: three residues in a body that otherwise matches: retail branches on the flags of the light cast (this build tests the pointer again), reads 8/255 from another copy (0x88DA24), and keeps the halfway's z and y on the FPU for its length (this build reloads them)
 void SpecularPass::Display( NiCamera *camera ) {
 	if ( !LODModelManager::specularMapsEnabled ) {
 		return;
@@ -628,7 +628,7 @@ void SpecularPass::Display( NiCamera *camera ) {
 
 		NiPoint3 view = -camera->GetWorldDirection();
 		NiPoint3 halfway = -( light->GetWorldRotate() * NiPoint3::UNIT_X ) + view;
-		float length = sqrtf( halfway.SqrLength() );
+		float length = sqrt( halfway.SqrLength() );
 		if ( length <= 0.0001f ) {
 			continue;
 		}

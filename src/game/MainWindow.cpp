@@ -83,7 +83,7 @@ shown and brought to the front.
 */
 // FUNCTION: STBC 0x0050ea30
 void MainWindow::ToggleVisibility( void ) {
-	TGPane *top = parent;
+	TGPane *top = GetParent();
 	MainWindow *focus = (MainWindow *)top->GetFocus();
 	if ( IsVisible() ) {
 		if ( focus != NULL && focus->windowType == windowType ) {

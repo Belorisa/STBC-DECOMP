@@ -163,7 +163,7 @@ public:
 	void					AddSetTargetTree( ArtificialIntelligence *ai );
 
 	// The event handler's calls (the script's method names).
-	void					ForceTargetUpdate( void ) { forceUpdate = true; }		// invented name
+	void					ForceTargetUpdate( void ) { forceUpdate = true; }		// name invented: the script's handlers call pCodeAI.ForceUpdate here
 	void					ObjectDecloaked( TGEvent *event );
 	void					DamageEvent( WeaponHitEvent *event );
 
@@ -175,7 +175,10 @@ public:
 
 protected:
 	// The script's methods of the same names.
-	void					AddEventHandlers( void );		// invented name
+	// The handlers the script's __init__ and CodeAISet add (both commented
+	// out there as work for this optimized version), and its
+	// bUpdateInfoOnCodeAISet update; the constructor calls it.
+	void					CodeAISet( void );
 	void					UpdateTargetInfo( double endTime );
 	void					RemoveOldTargetHandlers( void );
 	void					CallSetTargetFunctions( double endTime );
@@ -190,7 +193,7 @@ protected:
 	char *					currentTarget;				// 0x54 a new[] copy (sCurrentTarget)
 	long					currentTargetID;			// 0x58 the target the handlers watch
 	NiTArray<long *>		setTargetTrees;				// 0x5C the IDs of the added AI trees, owned (lAdditionalSetTargetAITrees)
-	NiTList<long *>			pendingSetTargetAIs;		// 0x74 the IDs of the AIs whose SetTarget is still to be called, owned (invented name)
+	NiTList<long *>			aiUpdateIDs;				// 0x74 the script's lAIUpdateIDs: the IDs of the AIs whose SetTarget is still to be called, owned
 	float					updateTime;					// 0x8C fUpdateTime
 	bool					setShipTarget;				// 0x90 bSetShipTarget
 	bool					callSetTargetFuncsWithNoTarget;	// 0x91
@@ -211,7 +214,7 @@ protected:
 	float					popularityFactor;			// 0xC0
 	char *					replacementSetTargetModule;		// 0xC4 a new[] copy, or NULL
 	char *					replacementSetTargetFunction;	// 0xC8 a new[] copy, or NULL
-	NiTMap<long, float>		damageTaken;				// 0xCC by attacker ID, the hull fraction it took (invented name)
+	NiTMap<long, float>		damageReceived;				// 0xCC the script's dDamageReceived: by attacker ID, the hull fraction it took
 	OSTEventHandler *		eventHandler;				// 0xDC owned
 };
 

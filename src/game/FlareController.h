@@ -80,8 +80,9 @@ public:
 	virtual void			AddColorKey( float time, float r, float g, float b );
 	virtual void			AddAlphaKey( float time, float alpha );
 
-	// sizes the particle arrays for the most flares alive at once
-	virtual void			VirtualSlot34();
+	// sizes the particle arrays for the most flares alive at once (name
+	// invented)
+	virtual void			AllocateParticles();
 
 							FlareController( float flareLife_, float emitFrequency_, float radius_, NiAVObject *emitFrom_ );
 

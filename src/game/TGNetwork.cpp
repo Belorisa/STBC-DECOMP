@@ -405,7 +405,7 @@ int TGNetwork::Disconnect( void ) {
 
 	if ( connectStatus == TGNETWORK_CONNECTED ) {
 		TGDisconnectMessage *message = new TGDisconnectMessage;
-		message->SetBackoffType( BACKOFF_CONSTANT );
+		message->SetBackoffType( TGMESSAGE_SAME_BACKOFF );
 		message->SetBackoffFactor( 0.5f );
 		char data[5];
 		data[0] = (char)localID;
@@ -446,7 +446,7 @@ int TGNetwork::Disconnect( void ) {
 				if ( !player->disconnected ) {
 					TGMessage *pending;
 					for ( pending = player->queuedMessages.GetFirst(); pending != NULL; pending = player->queuedMessages.GetNext() ) {
-						if ( pending->VirtualSlot00() == TGDISCONNECTMESSAGE_TYPE ) {
+						if ( pending->GetType() == TGDISCONNECTMESSAGE_TYPE ) {
 							break;
 						}
 					}
@@ -454,7 +454,7 @@ int TGNetwork::Disconnect( void ) {
 						break;
 					}
 					for ( pending = player->unacknowledgedMessages.GetFirst(); pending != NULL; pending = player->unacknowledgedMessages.GetNext() ) {
-						if ( pending->VirtualSlot00() == TGDISCONNECTMESSAGE_TYPE ) {
+						if ( pending->GetType() == TGDISCONNECTMESSAGE_TYPE ) {
 							break;
 						}
 					}
@@ -523,7 +523,7 @@ void TGNetwork::Update( void ) {
 			int length = password.length();
 			memcpy( &data[8], password.c_str(), ( length + 1 ) * sizeof( unsigned short ) );
 			message->SetData( data, 8 + ( length + 1 ) * sizeof( unsigned short ) );
-			message->SetBackoffType( BACKOFF_CONSTANT );
+			message->SetBackoffType( TGMESSAGE_SAME_BACKOFF );
 			message->SetBackoffFactor( 1.0f );
 			message->SetBackoffTime( 1.0f );
 			message->SetFirstResendTime( 1.0f );
@@ -876,7 +876,7 @@ TGMESSAGE_TYPE, count apart).
 int TGNetwork::QueueMessage( TGMessage *message, TGNetPlayer *player ) {
 	int sequenceKind = 0;
 	unsigned short sequenceNumber = 0;
-	if ( message->VirtualSlot00() < TGMESSAGE_TYPE ) {
+	if ( message->GetType() < TGMESSAGE_TYPE ) {
 		if ( message->IsGuaranteed() ) {
 			sequenceNumber = player->nextSystemSequence;
 			sequenceKind = 2;
@@ -1035,7 +1035,7 @@ TGMessage *TGNetwork::GetNextMessage( bool peek ) {
 			receivedMessages.RemoveAt( 0 );
 		}
 
-		if ( result == NULL || result->VirtualSlot00() != TGDONOTHINGMESSAGE_TYPE ) {
+		if ( result == NULL || result->GetType() != TGDONOTHINGMESSAGE_TYPE ) {
 			return result;
 		}
 		delete result;
@@ -1077,7 +1077,6 @@ the players marked disconnected for DISCONNECT_TIMEOUT seconds are let go.
 ================
 */
 // FUNCTION: STBC 0x006b55b0
-// PARKED: same calls, branches and inline set; retail gives the spilled this the frame slot below the packet cursor (this build swaps the two) and loads the free space into eax rather than ebp before the profile's header-size call
 void TGNetwork::SendMessages( void ) {
 	if ( !sendEnabled ) {
 		return;
@@ -1215,10 +1214,10 @@ void TGNetwork::SendMessages( void ) {
 				packet[1] = (char)numMessages;
 				if ( profiling && player->GetNetID() != localID ) {
 					int size = maxPacketSize - space;
-					player->AddBytesSent( size, GetIPPacketHeaderSize() );
+					player->AddBytesSent( size, size + GetIPPacketHeaderSize() );
 					TGNetPlayer *localPlayer = playerList.GetPlayerByNetID( localID );
 					if ( localPlayer != NULL ) {
-						localPlayer->AddBytesSent( size, GetIPPacketHeaderSize() );
+						localPlayer->AddBytesSent( size, size + GetIPPacketHeaderSize() );
 					}
 				}
 				SendPacket( address, packet, maxPacketSize - space );
@@ -1262,7 +1261,7 @@ guaranteed and filed in its queue.
 ================
 */
 // FUNCTION: STBC 0x006b5c90
-// PARKED: same calls and branches; retail materialises the same-address test with sete before the UID test (this build sinks it into the branch), keeps the sender ID in ebp and lays out the locals in another order
+// PARKED: only the connect arm differs: retail materialises the same-address test with sete before the UID test and branches on the bool (this build branches on the compare and gives the delete path its own CreatePlayer push)
 void TGNetwork::ReceiveMessages( void ) {
 	while ( true ) {
 		TGNetPlayer *player = NULL;
@@ -1289,7 +1288,7 @@ void TGNetwork::ReceiveMessages( void ) {
 
 			if ( player == NULL ) {
 				if ( fromID == -1 ) {
-					if ( message->VirtualSlot00() == TGCONNECTMESSAGE_TYPE ) {
+					if ( message->GetType() == TGCONNECTMESSAGE_TYPE ) {
 						int *connectData = (int *)message->GetData( NULL );
 						int connectAddress = connectData[0];
 						int connectUID = connectData[1];
@@ -1312,7 +1311,7 @@ void TGNetwork::ReceiveMessages( void ) {
 							player->SetConnectAddress( connectAddress );
 						}
 						player->SetConnectUID( connectUID );
-					} else if ( message->VirtualSlot00() == TGDISCONNECTMESSAGE_TYPE ) {
+					} else if ( message->GetType() == TGDISCONNECTMESSAGE_TYPE ) {
 						char *disconnectData = message->GetData( NULL );
 						disconnectData++;
 						int connectAddress = *(int *)disconnectData;
@@ -1340,10 +1339,10 @@ void TGNetwork::ReceiveMessages( void ) {
 
 				if ( profiling && player->GetNetID() != localID ) {
 					int size = length;
-					player->AddBytesReceived( size, GetIPPacketHeaderSize() );
+					player->AddBytesReceived( size, size + GetIPPacketHeaderSize() );
 					TGNetPlayer *localPlayer = playerList.GetPlayerByNetID( localID );
 					if ( localPlayer != NULL ) {
-						localPlayer->AddBytesReceived( size, GetIPPacketHeaderSize() );
+						localPlayer->AddBytesReceived( size, size + GetIPPacketHeaderSize() );
 					}
 				}
 				player->lastReceiveTime = g_kSystemWrapper.GetTimeInSeconds();
@@ -1421,7 +1420,7 @@ void TGNetwork::ProcessMessages( void ) {
 		if ( message->IsGuaranteed() ) {
 			player->expectedSystemSequence = message->GetSequenceNumber() + 1;
 		}
-		switch ( message->VirtualSlot00() ) {
+		switch ( message->GetType() ) {
 			case TGNAMECHANGEMESSAGE_TYPE:
 				HandleNameChangeMessage( message, player );
 				break;
@@ -1453,7 +1452,7 @@ from it; one already waiting for the same message is sent again instead.
 // FUNCTION: STBC 0x006b61e0
 void TGNetwork::QueueAck( TGMessage *message, TGNetPlayer *player ) {
 	int sequenceNumber = message->GetSequenceNumber();
-	bool system = message->VirtualSlot00() < TGMESSAGE_TYPE;
+	bool system = message->GetType() < TGMESSAGE_TYPE;
 	bool multiPart = message->IsMultiPart();
 	float now = g_kSystemWrapper.GetTimeInSeconds();
 	int part = message->GetMultiPartSequenceNumber();
@@ -1538,7 +1537,7 @@ acknowledged one by one.
 // FUNCTION: STBC 0x006b64d0
 void TGNetwork::HandleAckMessage( TGAckMessage *ack, TGNetPlayer *player ) {
 	for ( TGMessage *sent = player->unacknowledgedMessages.GetFirst(); sent != NULL; sent = player->unacknowledgedMessages.GetNext() ) {
-		if ( ack->IsSystemMessage() == ( sent->VirtualSlot00() < TGMESSAGE_TYPE ? true : false ) && sent->GetSequenceNumber() == ack->GetSequenceNumber() ) {
+		if ( ack->IsSystemMessage() == ( sent->GetType() < TGMESSAGE_TYPE ? true : false ) && sent->GetSequenceNumber() == ack->GetSequenceNumber() ) {
 			if ( sent->IsMultiPart() && ack->IsMultiPart() ) {
 				if ( sent->GetMultiPartSequenceNumber() == ack->GetMultiPartSequenceNumber() ) {
 					player->unacknowledgedMessages.DeleteAt( player->unacknowledgedMessages.GetCursorIndex() );
@@ -1563,7 +1562,7 @@ answer: the local player's ID, and ET_NETWORK_CONNECT_EVENT.
 ================
 */
 // FUNCTION: STBC 0x006b6640
-// PARKED: same calls and branches; register allocation differs: retail keeps the new player ID in ebx (spilled across the name loop), the other player in ebx and the name message on the stack, and holds the accepted flag in bl
+// PARKED: same calls and branches; register allocation differs: retail keeps the address in a frame slot (ours ebx), so ebx holds &password, the accepted flag (bl), the new player ID (spilled across the name loop) and the other player, with the name message on the stack
 void TGNetwork::HandleConnectMessage( TGMessage *message, TGNetPlayer *player ) {
 	if ( isHost ) {
 		int length;
@@ -1581,11 +1580,15 @@ void TGNetwork::HandleConnectMessage( TGMessage *message, TGNetPlayer *player ) 
 		}
 
 		bool accepted = true;
-		if ( password.GetLength() > 0 ) {
+		// retail computes &password once and holds it in ebx across AssignW
+		// for the Compare: the password is read through a pointer local, the
+		// form GameSpy.cpp's networkPassword = network->GetPassword() has
+		TGString *networkPassword = GetPassword();
+		if ( networkPassword->GetLength() > 0 ) {
 			if ( length > 4 ) {
 				TGString given;
 				given.AssignW( givenPassword );
-				if ( password.Compare( &given, true ) != 0 ) {
+				if ( networkPassword->Compare( &given, true ) != 0 ) {
 					accepted = false;
 				}
 			} else {
@@ -1712,7 +1715,7 @@ void TGNetwork::QueueReceivedMessage( TGMessage *message, TGNetPlayer *player ) 
 	TGLinkedList<TGMessage> *list;
 	if ( message->IsGuaranteed() ) {
 		int expected;
-		if ( message->VirtualSlot00() < TGMESSAGE_TYPE ) {
+		if ( message->GetType() < TGMESSAGE_TYPE ) {
 			list = &receivedGuaranteedSystemMessages;
 			expected = player->expectedSystemSequence;
 		} else {
@@ -1728,7 +1731,7 @@ void TGNetwork::QueueReceivedMessage( TGMessage *message, TGNetPlayer *player ) 
 			message = AssembleMultiPart( message );
 		}
 	} else {
-		if ( message->VirtualSlot00() < TGMESSAGE_TYPE ) {
+		if ( message->GetType() < TGMESSAGE_TYPE ) {
 			list = &receivedSystemMessages;
 		} else {
 			list = &receivedMessages;
@@ -1769,7 +1772,7 @@ TGMessage *TGNetwork::AssembleMultiPart( TGMessage *message ) {
 	int count = 0;
 	int size = 0;
 	TGLinkedList<TGMessage> *list;
-	if ( message->VirtualSlot00() < TGMESSAGE_TYPE ) {
+	if ( message->GetType() < TGMESSAGE_TYPE ) {
 		list = &receivedGuaranteedSystemMessages;
 	} else {
 		list = &receivedGuaranteedMessages;
@@ -1828,7 +1831,7 @@ TGNetwork::RemoveOverriddenMessages
 // FUNCTION: STBC 0x006b6f30
 void TGNetwork::RemoveOverriddenMessages( TGMessage *message ) {
 	TGLinkedList<TGMessage> *list;
-	if ( message->VirtualSlot00() < TGMESSAGE_TYPE ) {
+	if ( message->GetType() < TGMESSAGE_TYPE ) {
 		list = &receivedGuaranteedSystemMessages;
 	} else if ( message->IsGuaranteed() ) {
 		list = &receivedGuaranteedMessages;
@@ -1836,7 +1839,7 @@ void TGNetwork::RemoveOverriddenMessages( TGMessage *message ) {
 		list = &receivedMessages;
 	}
 	for ( TGMessage *queued = list->GetFirst(); queued != NULL; queued = list->GetNext() ) {
-		if ( queued->VirtualSlot00() == message->VirtualSlot00() && message->Merge( queued ) ) {
+		if ( queued->GetType() == message->GetType() && message->Merge( queued ) ) {
 			delete list->RemoveAt( list->GetCursorIndex() );
 		}
 	}

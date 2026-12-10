@@ -197,7 +197,7 @@ TGWindow::TGWindow( float width, float height, float indentX, float indentY, TGP
 		subPane = new TGPane( width, height );
 	}
 	subPane->SetSkipParent();
-	TGPane::InsertChild( 0x7FFFFFFF, subPane, 0.0f, 0.0f, true );
+	TGPane::InsertChild( BIGGEST_POSITIVE_INT, subPane, 0.0f, 0.0f, true );
 	SetIndent( indentX, indentY );
 }
 

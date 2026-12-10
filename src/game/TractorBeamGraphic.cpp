@@ -287,15 +287,18 @@ TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &colo
 		}
 	}
 	if ( numSides_ % 2 != 0 ) {
+		// BUG: one side past the middle one, which the loop above has
+		// already coloured: the middle side keeps no colour. Retail computes
+		// the index before scaling it (an inc of halfSides, the colours
+		// addressed from .b), as PhaserBeam's twin does (name invented)
+		int middleSide = halfSides + 1;
 		for ( ring = 0; ring < TRACTOR_BEAM_RINGS; ring++ ) {
-			// BUG: one side past the middle one, which the loop above has
-			// already coloured: the middle side keeps no colour (as PhaserBeam)
-			colors[ring * numSides_ + halfSides + 1].r = color1.r;
-			colors[ring * numSides_ + halfSides + 1].g = color1.g;
-			colors[ring * numSides_ + halfSides + 1].b = color1.b;
-			colors[shellVertices + ring * numSides_ + halfSides + 1].r = color3.r;
-			colors[shellVertices + ring * numSides_ + halfSides + 1].g = color3.g;
-			colors[shellVertices + ring * numSides_ + halfSides + 1].b = color3.b;
+			colors[ring * numSides_ + middleSide].r = color1.r;
+			colors[ring * numSides_ + middleSide].g = color1.g;
+			colors[ring * numSides_ + middleSide].b = color1.b;
+			colors[shellVertices + ring * numSides_ + middleSide].r = color3.r;
+			colors[shellVertices + ring * numSides_ + middleSide].g = color3.g;
+			colors[shellVertices + ring * numSides_ + middleSide].b = color3.b;
 		}
 	}
 
@@ -337,7 +340,7 @@ TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &colo
 		}
 	}
 
-	GetShapeData()->GetBound().unknown10 = true;
+	GetShapeData()->GetBound().needUpdate = true;
 
 	NiTextureProperty *texture = new NiTextureProperty;
 	texture->SetImage( g_kImageManager.GetImage( textureName, true, true ) );
@@ -370,7 +373,7 @@ TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &colo
 	AttachProperty( fog );
 
 	GlowPass *glowPass = new GlowPass;
-	glowPass->unknown14 = false;
+	glowPass->skipGlow = false;
 	PrependExtraData( glowPass );
 	UpdateProperties();
 }
@@ -437,7 +440,7 @@ void TractorBeamShape::SetDirection( const NiPoint3 &direction_, float length_ )
 			vertices[shellVertices + index].y = rings[ring];
 		}
 	}
-	GetShapeData()->GetBound().unknown10 = true;
+	GetShapeData()->GetBound().needUpdate = true;
 }
 
 /*
@@ -453,7 +456,7 @@ vertex) is seen end on.
 ================
 */
 // FUNCTION: STBC 0x004f6ea0
-// DRAFT: calls and branches as retail's; the frame is 8 bytes larger (retail shares toEye's y with the direction's z and lays nearPlane apart), so the slots differ throughout, and the near plane's dot product runs in another x87 order
+// DRAFT: calls and branches as retail's; the frame is 0xC larger (retail packs viewAlpha, toEye's y and nearPlane differently), so the slots differ throughout; in the fade loop retail keeps toEye's x and z on the FPU and spills y, ours spills x and y
 void TractorBeamShape::OnPreDisplay( NiCamera *camera ) {
 	// cut the beam at the plane just past the eye
 	NiPlane nearPlane;
@@ -486,8 +489,7 @@ void TractorBeamShape::OnPreDisplay( NiCamera *camera ) {
 			float edge = side * frustum.nearDistance;
 			NiPoint3 outward = cut - ( camera->GetWorldLocation() + frustum.nearDistance * camera->GetWorldDirection() );
 			outward.Unitize();
-			NiPoint3 newStart = outward * ( edge + cutRadius );
-			newStart += cut;
+			NiPoint3 newStart = outward * ( edge + cutRadius ) + cut;
 			NiPoint3 beamDirection;
 			if ( startSide < 0.0f ) {
 				// the start is behind the eye: it moves out past the cut
@@ -515,7 +517,7 @@ void TractorBeamShape::OnPreDisplay( NiCamera *camera ) {
 	float scale = localScale;
 	NiMatrix3 faceRotate = NiMatrix3::IDENTITY;
 	NiPoint3 toCamera = ( 1.0f / scale ) * ( ( camera->GetWorldLocation() - localTranslate ) * localRotate );
-	float toCameraLength = sqrtf( toCamera.x * toCamera.x + toCamera.z * toCamera.z );
+	float toCameraLength = sqrt( toCamera.x * toCamera.x + toCamera.z * toCamera.z );
 	if ( toCameraLength >= 1e-12f ) {
 		float invLength = 1.0f / toCameraLength;
 		toCamera.x *= invLength;
@@ -559,9 +561,11 @@ void TractorBeamShape::OnPreDisplay( NiCamera *camera ) {
 			textures[i].y = roll + sideTextureT[i];
 		}
 	} else {
+		// one fade for every side, from the view
+		float viewAlpha = ( endOnAlpha - sideOnAlpha ) * (float)fabs( view.y ) + sideOnAlpha;
 		int vertexCount = modelData->GetVertexCount();
 		for ( int i = 0; i < vertexCount; i++ ) {
-			float alpha = ( ( endOnAlpha - sideOnAlpha ) * (float)fabs( view.y ) + sideOnAlpha ) * sideAlphas[i];
+			float alpha = viewAlpha * sideAlphas[i];
 			colors[i].a = alpha * alpha;
 			textures[i].x = vertices[i].y * lengthTextureTilePerUnit + textureOffset;
 			textures[i].y = roll + sideTextureT[i];
@@ -596,7 +600,7 @@ TractorBeamGlow::TractorBeamGlow( SetClass *set_, ShipClass *ship_, const NiColo
 	SetMode( RIGID_FACE_CAMERA );
 	set = set_;
 	ship = ship_;
-	unknown12C = 1.0f;
+	occlusion = 1.0f;
 
 	NiPoint3 *vertices = new NiPoint3[8];
 	// the outer square is the unit square scaled down (retail calls the
@@ -688,7 +692,7 @@ TractorBeamGlow::TractorBeamGlow( SetClass *set_, ShipClass *ship_, const NiColo
 	pick.SetPickType( NiPick::FIND_FIRST );
 
 	GlowPass *glowPass = new GlowPass;
-	glowPass->unknown14 = false;
+	glowPass->skipGlow = false;
 	glowShape->PrependExtraData( glowPass );
 	AttachChild( glowShape, false );
 }
@@ -735,15 +739,15 @@ void TractorBeamGlow::OnPreDisplay( NiCamera *camera ) {
 			}
 		}
 
-		unknown12C += step;
-		if ( unknown12C > 1.0f ) {
-			unknown12C = 1.0f;
-		} else if ( unknown12C < 0.0f ) {
-			unknown12C = 0.0f;
+		occlusion += step;
+		if ( occlusion > 1.0f ) {
+			occlusion = 1.0f;
+		} else if ( occlusion < 0.0f ) {
+			occlusion = 0.0f;
 		}
 
 		for ( int i = 0; i < 8; i++ ) {
-			colors[i].a = 1.0f - unknown12C;
+			colors[i].a = 1.0f - occlusion;
 		}
 		shape->GetShapeData()->IncRevisionID();
 	}
@@ -844,7 +848,7 @@ void TractorBeamGraphic::Start( float time, float duration_ ) {
 	SetAppCulled( false );
 	GetStartLight()->SetTranslate( NiPoint3::ZERO );
 	GetGlow()->SetTranslate( NiPoint3::ZERO );
-	GetGlow()->SetUnknown12C( 1.0f );
+	GetGlow()->SetOcclusion( 1.0f );
 	GetGlow()->SetSet( ship->GetContainingSet() );
 	ship->AddLight( GetStartLight() );
 	startTime = time;

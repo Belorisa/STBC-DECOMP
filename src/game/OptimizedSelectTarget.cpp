@@ -35,8 +35,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0048b3f0 _$E530
-// FUNCTION: STBC 0x0048b410 _$E529
+// FUNCTION: STBC 0x0048b3f0 _$E531
+// FUNCTION: STBC 0x0048b410 _$E530
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004881f0 _$E32
@@ -77,10 +77,10 @@
 // FUNCTION: STBC 0x0048a9e0 _$E336
 // FUNCTION: STBC 0x0048a9f0 _$E344
 // FUNCTION: STBC 0x0048aa00 _$E343
-// FUNCTION: STBC 0x0048aa10 _$E362
-// FUNCTION: STBC 0x0048aa20 _$E361
-// FUNCTION: STBC 0x0048aa30 _$E366
-// FUNCTION: STBC 0x0048aa40 _$E365
+// FUNCTION: STBC 0x0048aa10 _$E363
+// FUNCTION: STBC 0x0048aa20 _$E362
+// FUNCTION: STBC 0x0048aa30 _$E367
+// FUNCTION: STBC 0x0048aa40 _$E366
 // FUNCTION: STBC 0x0048aa50 _$E266
 // FUNCTION: STBC 0x0048aa60 _$E265
 // FUNCTION: STBC 0x0048aa70 _$E182
@@ -99,135 +99,137 @@
 // FUNCTION: STBC 0x0048ab40 _$E153
 // FUNCTION: STBC 0x0048ab50 _$E158
 // FUNCTION: STBC 0x0048ab60 _$E157
-// FUNCTION: STBC 0x0048ab70 _$E370
-// FUNCTION: STBC 0x0048ab80 _$E369
-// FUNCTION: STBC 0x0048ab90 _$E374
-// FUNCTION: STBC 0x0048aba0 _$E373
-// FUNCTION: STBC 0x0048abb0 _$E378
-// FUNCTION: STBC 0x0048abc0 _$E377
-// FUNCTION: STBC 0x0048abd0 _$E382
-// FUNCTION: STBC 0x0048abe0 _$E381
-// FUNCTION: STBC 0x0048abf0 _$E386
-// FUNCTION: STBC 0x0048ac00 _$E385
-// FUNCTION: STBC 0x0048ac10 _$E390
-// FUNCTION: STBC 0x0048ac20 _$E389
-// FUNCTION: STBC 0x0048ac30 _$E394
-// FUNCTION: STBC 0x0048ac40 _$E393
-// FUNCTION: STBC 0x0048ac50 _$E398
-// FUNCTION: STBC 0x0048ac60 _$E397
+// FUNCTION: STBC 0x0048ab70 _$E371
+// FUNCTION: STBC 0x0048ab80 _$E370
+// FUNCTION: STBC 0x0048ab90 _$E375
+// FUNCTION: STBC 0x0048aba0 _$E374
+// FUNCTION: STBC 0x0048abb0 _$E379
+// FUNCTION: STBC 0x0048abc0 _$E378
+// FUNCTION: STBC 0x0048abd0 _$E383
+// FUNCTION: STBC 0x0048abe0 _$E382
+// FUNCTION: STBC 0x0048abf0 _$E387
+// FUNCTION: STBC 0x0048ac00 _$E386
+// FUNCTION: STBC 0x0048ac10 _$E391
+// FUNCTION: STBC 0x0048ac20 _$E390
+// FUNCTION: STBC 0x0048ac30 _$E395
+// FUNCTION: STBC 0x0048ac40 _$E394
+// FUNCTION: STBC 0x0048ac50 _$E399
+// FUNCTION: STBC 0x0048ac60 _$E398
 // FUNCTION: STBC 0x0048ac70 _$E271
 // FUNCTION: STBC 0x0048ac80 _$E270
-// FUNCTION: STBC 0x0048ac90 _$E402
-// FUNCTION: STBC 0x0048aca0 _$E401
+// FUNCTION: STBC 0x0048ac90 _$E403
+// FUNCTION: STBC 0x0048aca0 _$E402
 // FUNCTION: STBC 0x0048acb0 _$E276
 // FUNCTION: STBC 0x0048acc0 _$E275
-// FUNCTION: STBC 0x0048acd0 _$E406
-// FUNCTION: STBC 0x0048ace0 _$E405
-// FUNCTION: STBC 0x0048acf0 _$E410
-// FUNCTION: STBC 0x0048ad00 _$E409
-// FUNCTION: STBC 0x0048ad10 _$E414
-// FUNCTION: STBC 0x0048ad20 _$E413
-// FUNCTION: STBC 0x0048ad30 _$E418
-// FUNCTION: STBC 0x0048ad40 _$E417
+// FUNCTION: STBC 0x0048acd0 _$E407
+// FUNCTION: STBC 0x0048ace0 _$E406
+// FUNCTION: STBC 0x0048acf0 _$E411
+// FUNCTION: STBC 0x0048ad00 _$E410
+// FUNCTION: STBC 0x0048ad10 _$E415
+// FUNCTION: STBC 0x0048ad20 _$E414
+// FUNCTION: STBC 0x0048ad30 _$E419
+// FUNCTION: STBC 0x0048ad40 _$E418
 // FUNCTION: STBC 0x0048ad50 _$E229
 // FUNCTION: STBC 0x0048ad60 _$E228
-// FUNCTION: STBC 0x0048ad70 _$E422
-// FUNCTION: STBC 0x0048ad80 _$E421
-// FUNCTION: STBC 0x0048ad90 _$E426
-// FUNCTION: STBC 0x0048ada0 _$E425
-// FUNCTION: STBC 0x0048adb0 _$E430
-// FUNCTION: STBC 0x0048adc0 _$E429
+// FUNCTION: STBC 0x0048ad70 _$E423
+// FUNCTION: STBC 0x0048ad80 _$E422
+// FUNCTION: STBC 0x0048ad90 _$E427
+// FUNCTION: STBC 0x0048ada0 _$E426
+// FUNCTION: STBC 0x0048adb0 _$E431
+// FUNCTION: STBC 0x0048adc0 _$E430
 // FUNCTION: STBC 0x0048add0 _$E282
 // FUNCTION: STBC 0x0048ade0 _$E281
 // FUNCTION: STBC 0x0048adf0 _$E287
 // FUNCTION: STBC 0x0048ae00 _$E286
 // FUNCTION: STBC 0x0048ae10 _$E297
 // FUNCTION: STBC 0x0048ae20 _$E296
-// FUNCTION: STBC 0x0048ae30 _$E434
-// FUNCTION: STBC 0x0048ae40 _$E433
+// FUNCTION: STBC 0x0048ae30 _$E435
+// FUNCTION: STBC 0x0048ae40 _$E434
 // FUNCTION: STBC 0x0048ae50 _$E302
 // FUNCTION: STBC 0x0048ae60 _$E301
-// FUNCTION: STBC 0x0048ae70 _$E438
-// FUNCTION: STBC 0x0048ae80 _$E437
-// FUNCTION: STBC 0x0048ae90 _$E442
-// FUNCTION: STBC 0x0048aea0 _$E441
+// FUNCTION: STBC 0x0048ae70 _$E439
+// FUNCTION: STBC 0x0048ae80 _$E438
+// FUNCTION: STBC 0x0048ae90 _$E443
+// FUNCTION: STBC 0x0048aea0 _$E442
 // FUNCTION: STBC 0x0048aeb0 _$E307
 // FUNCTION: STBC 0x0048aec0 _$E306
-// FUNCTION: STBC 0x0048aed0 _$E446
-// FUNCTION: STBC 0x0048aee0 _$E445
+// FUNCTION: STBC 0x0048aed0 _$E447
+// FUNCTION: STBC 0x0048aee0 _$E446
 // FUNCTION: STBC 0x0048aef0 _$E292
 // FUNCTION: STBC 0x0048af00 _$E291
-// FUNCTION: STBC 0x0048af70 _$E450
-// FUNCTION: STBC 0x0048af80 _$E449
-// FUNCTION: STBC 0x0048b000 _$E454
-// FUNCTION: STBC 0x0048b010 _$E453
+// FUNCTION: STBC 0x0048af70 _$E451
+// FUNCTION: STBC 0x0048af80 _$E450
+// FUNCTION: STBC 0x0048b000 _$E455
+// FUNCTION: STBC 0x0048b010 _$E454
 // FUNCTION: STBC 0x0048b080 _$E312
 // FUNCTION: STBC 0x0048b090 _$E311
 // FUNCTION: STBC 0x0048b0a0 _$E317
 // FUNCTION: STBC 0x0048b0b0 _$E316
-// FUNCTION: STBC 0x0048b0c0 _$E458
-// FUNCTION: STBC 0x0048b0d0 _$E457
-// FUNCTION: STBC 0x0048b0e0 _$E462
-// FUNCTION: STBC 0x0048b0f0 _$E461
-// FUNCTION: STBC 0x0048b100 _$E466
-// FUNCTION: STBC 0x0048b110 _$E465
-// FUNCTION: STBC 0x0048b120 _$E470
-// FUNCTION: STBC 0x0048b130 _$E469
-// FUNCTION: STBC 0x0048b140 _$E474
-// FUNCTION: STBC 0x0048b150 _$E473
-// FUNCTION: STBC 0x0048b160 _$E478
-// FUNCTION: STBC 0x0048b170 _$E477
-// FUNCTION: STBC 0x0048b180 _$E482
-// FUNCTION: STBC 0x0048b190 _$E481
-// FUNCTION: STBC 0x0048b1a0 _$E486
-// FUNCTION: STBC 0x0048b1b0 _$E485
+// FUNCTION: STBC 0x0048b0c0 _$E459
+// FUNCTION: STBC 0x0048b0d0 _$E458
+// FUNCTION: STBC 0x0048b0e0 _$E463
+// FUNCTION: STBC 0x0048b0f0 _$E462
+// FUNCTION: STBC 0x0048b100 _$E467
+// FUNCTION: STBC 0x0048b110 _$E466
+// FUNCTION: STBC 0x0048b120 _$E471
+// FUNCTION: STBC 0x0048b130 _$E470
+// FUNCTION: STBC 0x0048b140 _$E475
+// FUNCTION: STBC 0x0048b150 _$E474
+// FUNCTION: STBC 0x0048b160 _$E479
+// FUNCTION: STBC 0x0048b170 _$E478
+// FUNCTION: STBC 0x0048b180 _$E483
+// FUNCTION: STBC 0x0048b190 _$E482
+// FUNCTION: STBC 0x0048b1a0 _$E487
+// FUNCTION: STBC 0x0048b1b0 _$E486
 // FUNCTION: STBC 0x0048b1c0 _$E322
 // FUNCTION: STBC 0x0048b1d0 _$E321
-// FUNCTION: STBC 0x0048b1e0 _$E490
-// FUNCTION: STBC 0x0048b1f0 _$E489
+// FUNCTION: STBC 0x0048b1e0 _$E491
+// FUNCTION: STBC 0x0048b1f0 _$E490
 // FUNCTION: STBC 0x0048b200 _$E224
 // FUNCTION: STBC 0x0048b210 _$E223
 // FUNCTION: STBC 0x0048b220 _$E327
 // FUNCTION: STBC 0x0048b230 _$E326
-// FUNCTION: STBC 0x0048b490 _$E494
-// FUNCTION: STBC 0x0048b4a0 _$E493
-// FUNCTION: STBC 0x0048b4b0 _$E499
-// FUNCTION: STBC 0x0048b4c0 _$E498
-// FUNCTION: STBC 0x0048b4d0 _$E503
-// FUNCTION: STBC 0x0048b4e0 _$E502
+// FUNCTION: STBC 0x0048b490 _$E495
+// FUNCTION: STBC 0x0048b4a0 _$E494
+// FUNCTION: STBC 0x0048b4b0 _$E500
+// FUNCTION: STBC 0x0048b4c0 _$E499
+// FUNCTION: STBC 0x0048b4d0 _$E504
+// FUNCTION: STBC 0x0048b4e0 _$E503
 
-// FUNCTION: STBC 0x004882b0 _$E506
-// FUNCTION: STBC 0x004882c0 _$E505
+// FUNCTION: STBC 0x004882b0 _$E507
+// FUNCTION: STBC 0x004882c0 _$E506
 static AICreateFunctionRegistration selectTargetRegistration( AI_TYPE_OPTIMIZED_SELECT_TARGET, OptimizedSelectTarget::Create );
 
-// FUNCTION: STBC 0x00488310 _$E509
-// FUNCTION: STBC 0x00488320 _$E508
+// FUNCTION: STBC 0x00488310 _$E510
+// FUNCTION: STBC 0x00488320 _$E509
 static OptimizedVersionRegistration selectTargetVersion( "SelectTarget", OptimizedSelectTarget::CreateFromScript );
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x004883e0 _$E515
-// FUNCTION: STBC 0x004883f0 _$E511
-// FUNCTION: STBC 0x00488400 _$E514
-// FUNCTION: STBC 0x00488410 _$E512
+// FUNCTION: STBC 0x004883e0 _$E516
+// FUNCTION: STBC 0x004883f0 _$E512
+// FUNCTION: STBC 0x00488400 _$E515
+// FUNCTION: STBC 0x00488410 _$E513
 // DATA: STBC 0x00982668
 TGEventHandlerTable OSTEventHandler::classHandlers;
 
 // The module's construction and exit-time destruction.
-// FUNCTION: STBC 0x00488430 _$E520
-// FUNCTION: STBC 0x00488440 _$E517
-// FUNCTION: STBC 0x004887b0 _$E519
-// FUNCTION: STBC 0x004887c0 _$E518
+// FUNCTION: STBC 0x00488430 _$E521
+// FUNCTION: STBC 0x00488440 _$E518
+// FUNCTION: STBC 0x004887b0 _$E520
+// FUNCTION: STBC 0x004887c0 _$E519
 // DATA: STBC 0x009825f8
 OSTEventHandlerModule ostEventHandlerModule;		// invented name
 
-// The distance at which a target's nearness rating reaches 1 (invented name).
-static const float RATING_DISTANCE = 30.0f;
+// The distance at which a target's nearness rating reaches 1 (the script's
+// fMinimumFullGoodDistance).
+static const float MINIMUM_FULL_GOOD_DISTANCE = 30.0f;
 
 // The seconds between two choices of target (the script's
-// fNormalUpdateTime), while the target info is being updated, and
-// while there is no target.
+// fNormalUpdateTime), while the target info is being updated (its
+// fUpdatingTargetInfoUpdateTime), and while there is no target (name
+// invented).
 static const float NORMAL_UPDATE_TIME = 5.0f;
-static const float UPDATING_TARGET_INFO_TIME = 0.0f;
+static const float UPDATING_TARGET_INFO_UPDATE_TIME = 0.0f;
 static const float NO_TARGET_UPDATE_TIME = 45.0f;
 
 
@@ -389,13 +391,12 @@ OptimizedSelectTarget::OptimizedSelectTarget
 ================
 */
 // FUNCTION: STBC 0x004888a0 ??0OptimizedSelectTarget@@QAE@PAVPreprocessingAI@@@Z
-// PARKED: register allocation: retail keeps the script instance in EBX over the spent scripted AI and the list in EDI; this build swaps them (instance local, top-declared locals and member reads tried); the demo's copy of this code (stbcdemo 0x488740, same 1157 bytes) differs from retail only in where one load is scheduled, so retail's allocation here flips between builds
-OptimizedSelectTarget::OptimizedSelectTarget( PreprocessingAI *ai ) : PreprocessingAI( ai->GetObject(), ai->name ), pendingSetTargetAIs( 2 ), damageTaken( 37 ) {
+OptimizedSelectTarget::OptimizedSelectTarget( PreprocessingAI *ai ) : PreprocessingAI( ai->GetObject(), ai->GetName() ), aiUpdateIDs( 2 ), damageReceived( 37 ) {
 	eventHandler = new OSTEventHandler( this );
 	containedAI = ai->containedAI;
 	ai->containedAI = NULL;
 	containedAI->SetParentID( GetID() );
-	interruptable = ai->interruptable;
+	SetInterruptable( ai->interruptable );
 
 	PyObject *instance = ai->preprocessingInstance;
 	targetGroupInstance = PyObject_GetAttrString( instance, "pTargetGroup" );
@@ -433,7 +434,8 @@ OptimizedSelectTarget::OptimizedSelectTarget( PreprocessingAI *ai ) : Preprocess
 	PyEmbed::GetFloatAttribute( instance, "fPriorityFactor", &priorityFactor );
 	PyEmbed::GetFloatAttribute( instance, "fPopularityFactor", &popularityFactor );
 
-	replacementSetTargetModule = replacementSetTargetFunction = NULL;
+	replacementSetTargetModule = NULL;
+	replacementSetTargetFunction = NULL;
 	if ( !PyEmbed::GetStringAttribute( instance, "sReplacementSetTargetModule", &replacementSetTargetModule )
 		|| !PyEmbed::GetStringAttribute( instance, "sReplacementSetTargetFunction", &replacementSetTargetFunction ) ) {
 		delete [] replacementSetTargetModule;
@@ -442,7 +444,7 @@ OptimizedSelectTarget::OptimizedSelectTarget( PreprocessingAI *ai ) : Preprocess
 		replacementSetTargetFunction = NULL;
 	}
 	PyErr_Print();
-	AddEventHandlers();
+	CodeAISet();
 }
 
 /*
@@ -541,15 +543,16 @@ void OptimizedSelectTarget::AddSetTargetTree( ArtificialIntelligence *ai ) {
 
 /*
 ================
-OptimizedSelectTarget::AddEventHandlers
+OptimizedSelectTarget::CodeAISet
 
 The group's changes, the decloaks, the ship's set changes and the hits on
 the ship; then the target's handlers, without calling the SetTarget
-functions.
+functions. The script's CodeAISet with the handlers of its __init__, both
+left there as comments for this optimized version to do.
 ================
 */
 // FUNCTION: STBC 0x004890e0
-void OptimizedSelectTarget::AddEventHandlers( void ) {
+void OptimizedSelectTarget::CodeAISet( void ) {
 	targetGroup->SetEventFlag( 1 );
 	g_kEventManager.AddBroadcastMethodHandler( ET_OBJECT_GROUP_CHANGED, eventHandler, "OSTEventHandler::TargetListChanged", targetGroup );
 	targetGroup->SetEventFlag( 2 );
@@ -580,11 +583,11 @@ int OptimizedSelectTarget::CallPreprocessingMethod( double time ) {
 		return preprocessStatus;
 	}
 	forceUpdate = false;
-	preprocessStatus = PS_NORMAL;
+	ForceStatusChange( PS_NORMAL );
 	if ( updatingTargetInfo ) {
 		UpdateTargetInfo( time );
-		nextUpdateTime = g_kUtopiaModule.GetGameTime() + UPDATING_TARGET_INFO_TIME;
-		preprocessStatus = PS_SKIP_ACTIVE;
+		nextUpdateTime = g_kUtopiaModule.GetGameTime() + UPDATING_TARGET_INFO_UPDATE_TIME;
+		ForceStatusChange( PS_SKIP_ACTIVE );
 		return PS_SKIP_ACTIVE;
 	}
 
@@ -613,7 +616,7 @@ int OptimizedSelectTarget::CallPreprocessingMethod( double time ) {
 		}
 		UpdateTargetInfo( time );
 		if ( updatingTargetInfo ) {
-			preprocessStatus = PS_SKIP_ACTIVE;
+			ForceStatusChange( PS_SKIP_ACTIVE );
 			nextUpdateTime = g_kUtopiaModule.GetGameTime() + updateTime;
 			return PS_SKIP_ACTIVE;
 		}
@@ -623,9 +626,9 @@ int OptimizedSelectTarget::CallPreprocessingMethod( double time ) {
 	if ( currentTarget == NULL ) {
 		ShipClass *ship = GetShip();
 		if ( ship != NULL && ship->GetTarget() != NULL ) {
-			preprocessStatus = noTargetPreprocessStatus;
+			ForceStatusChange( noTargetPreprocessStatus );
 		} else {
-			preprocessStatus = noTargetNoShipTargetPreprocessStatus;
+			ForceStatusChange( noTargetNoShipTargetPreprocessStatus );
 		}
 		nextUpdateTime = g_kUtopiaModule.GetGameTime() + NO_TARGET_UPDATE_TIME;
 	}
@@ -716,31 +719,31 @@ void OptimizedSelectTarget::CallSetTargetFunctions( double endTime ) {
 			}
 		}
 		updatingTargetInfo = true;
-		forcedDormantStatus = FDS_FALSE;
-		updateTime = UPDATING_TARGET_INFO_TIME;
-		pendingSetTargetAIs.RemoveAll();
+		ForceDormantStatus( FDS_FALSE );
+		updateTime = UPDATING_TARGET_INFO_UPDATE_TIME;
+		aiUpdateIDs.RemoveAll();
 		while ( ais.GetSize() != 0 ) {
-			pendingSetTargetAIs.AddTail( new long( ais.RemoveHead()->GetID() ) );
+			aiUpdateIDs.AddTail( new long( ais.RemoveHead()->GetID() ) );
 		}
 	}
 
 	int called = 0;
 	PyObject *target = PyString_FromString( currentTarget );
-	if ( pendingSetTargetAIs.GetSize() != 0 ) {
+	if ( aiUpdateIDs.GetSize() != 0 ) {
 		do {
 			called++;
-			long *id = pendingSetTargetAIs.RemoveHead();
+			long *id = aiUpdateIDs.RemoveHead();
 			ArtificialIntelligence *ai = GetAIByID( *id );
 			delete id;
 			if ( ai != NULL ) {
 				ai->CallExternalFunction( "SetTarget", target );
 			}
-		} while ( ( g_kSystemWrapper.GetTimeSinceFrameStart() <= endTime || called < 10 ) && pendingSetTargetAIs.GetSize() != 0 );
+		} while ( ( g_kSystemWrapper.GetTimeSinceFrameStart() <= endTime || called < 10 ) && aiUpdateIDs.GetSize() != 0 );
 	}
 	Py_DECREF( target );
-	if ( pendingSetTargetAIs.GetSize() == 0 ) {
+	if ( aiUpdateIDs.GetSize() == 0 ) {
 		updatingTargetInfo = false;
-		forcedDormantStatus = FDS_NORMAL;
+		ForceDormantStatus( FDS_NORMAL );
 	}
 }
 
@@ -807,7 +810,7 @@ char *OptimizedSelectTarget::FindGoodTarget( void ) {
 OptimizedSelectTarget::GetTargetRating
 
 The script's rating of a target, a weighted sum of: nearness
-(RATING_DISTANCE over the distance, at most 1), how far in front of the ship it is,
+(MINIMUM_FULL_GOOD_DISTANCE over the distance, at most 1), how far in front of the ship it is,
 whether it is the ship's target, its shields', weapons' and hull's
 condition, the damage it has done the ship, its priority in the group and
 how many other ships target it.
@@ -820,7 +823,7 @@ float OptimizedSelectTarget::GetTargetRating( ShipClass *ship, ObjectClass *targ
 	float inFrontRating = 0.0f;
 	float distance = NiPoint3::VectorLength( offset );
 	if ( distance > 0.0f ) {
-		distanceRating = RATING_DISTANCE / distance;
+		distanceRating = MINIMUM_FULL_GOOD_DISTANCE / distance;
 		if ( distanceRating > 1.0f ) {
 			distanceRating = 1.0f;
 		}
@@ -861,7 +864,7 @@ float OptimizedSelectTarget::GetTargetRating( ShipClass *ship, ObjectClass *targ
 	}
 
 	float damageRating = 0.0f;
-	damageTaken.GetAt( target->GetObjID(), damageRating );
+	damageReceived.GetAt( target->GetObjID(), damageRating );
 
 	float priorityRating = 0.0f;
 	ObjectGroupWithInfo *group = ObjectGroupWithInfo::Cast( targetGroup );
@@ -924,10 +927,10 @@ void OptimizedSelectTarget::DamageEvent( WeaponHitEvent *event ) {
 	long attackerID = attacker->GetObjID();
 	ShipClass *ship = (ShipClass *)event->GetDestination();
 	float damage = 0.0f;
-	damageTaken.GetAt( attackerID, damage );
+	damageReceived.GetAt( attackerID, damage );
 	HullClass *hull = ship->GetHull();
 	float total = event->GetDamage() / hull->GetMaxCondition() + damage;
-	damageTaken.SetAt( attacker->GetObjID(), total );
+	damageReceived.SetAt( attacker->GetObjID(), total );
 }
 
 /*
@@ -955,10 +958,10 @@ bool OptimizedSelectTarget::Serialize( TGStream *stream ) {
 			stream->WriteLong( *id );
 		}
 	}
-	stream->WriteInt( pendingSetTargetAIs.GetSize() );
-	NiTListIterator pos = pendingSetTargetAIs.GetHeadPos();
+	stream->WriteInt( aiUpdateIDs.GetSize() );
+	NiTListIterator pos = aiUpdateIDs.GetHeadPos();
 	while ( pos != NULL ) {
-		stream->WriteLong( *pendingSetTargetAIs.GetNext( pos ) );
+		stream->WriteLong( *aiUpdateIDs.GetNext( pos ) );
 	}
 
 	stream->WriteFloat( updateTime );
@@ -982,12 +985,12 @@ bool OptimizedSelectTarget::Serialize( TGStream *stream ) {
 	stream->WriteAllocatedString( replacementSetTargetModule );
 	stream->WriteAllocatedString( replacementSetTargetFunction );
 
-	stream->WriteInt( damageTaken.GetCount() );
-	NiTMapIterator damagePos = damageTaken.GetFirstPos();
+	stream->WriteInt( damageReceived.GetCount() );
+	NiTMapIterator damagePos = damageReceived.GetFirstPos();
 	while ( damagePos != NULL ) {
 		long attackerID;
 		float damage;
-		damageTaken.GetNext( damagePos, attackerID, damage );
+		damageReceived.GetNext( damagePos, attackerID, damage );
 		stream->WriteID( attackerID );
 		stream->WriteFloat( damage );
 	}
@@ -1003,7 +1006,7 @@ The group and the event handler are fixed up after the load.
 */
 // FUNCTION: STBC 0x0048a340 ??0OptimizedSelectTarget@@QAE@PAVTGStream@@PA_N@Z
 // PARKED: addressing: in the inlined NiTList::Block constructor of the second loop retail writes [ecx+eax+4], this build [eax+ecx+4]
-OptimizedSelectTarget::OptimizedSelectTarget( TGStream *stream, bool *ok ) : PreprocessingAI( stream, ok ), pendingSetTargetAIs( 2 ), damageTaken( 37 ) {
+OptimizedSelectTarget::OptimizedSelectTarget( TGStream *stream, bool *ok ) : PreprocessingAI( stream, ok ), aiUpdateIDs( 2 ), damageReceived( 37 ) {
 	if ( !*ok ) {
 		return;
 	}
@@ -1028,7 +1031,7 @@ OptimizedSelectTarget::OptimizedSelectTarget( TGStream *stream, bool *ok ) : Pre
 	}
 	for ( i = stream->ReadInt() - 1; i >= 0; i-- ) {
 		long id = stream->ReadLong();
-		pendingSetTargetAIs.AddTail( new long( id ) );
+		aiUpdateIDs.AddTail( new long( id ) );
 	}
 
 	updateTime = stream->ReadFloat();
@@ -1055,7 +1058,7 @@ OptimizedSelectTarget::OptimizedSelectTarget( TGStream *stream, bool *ok ) : Pre
 	for ( i = stream->ReadInt() - 1; i >= 0; i-- ) {
 		long attackerID = stream->ReadID();
 		float damage = stream->ReadFloat();
-		damageTaken.SetAt( attackerID, damage );
+		damageReceived.SetAt( attackerID, damage );
 	}
 }
 

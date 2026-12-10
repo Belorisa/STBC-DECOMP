@@ -363,11 +363,11 @@ a broadcast handler added where the dialog is made.
 */
 // FUNCTION: STBC 0x0049b810
 void PlacementEditor::RegisterHandlers( void ) {
-	AddMethodHandlerForClass( &classHandlers, ET_PLACEMENT_EDITOR_MENU, "PlacementEditor::MenuHandler" );
+	AddMethodHandlerForClass( &classHandlers, ET_PLACEMENT_MENU, "PlacementEditor::MenuHandler" );
 	AddMethodHandlerForClass( &classHandlers, ET_DIALOG_RESULT, "PlacementEditor::SaveDialogHandler" );
-	AddMethodHandlerForClass( &classHandlers, ET_PLACEMENT_EDITOR_LIGHT_CONFIG, "PlacementEditor::HandleLightConfig" );
-	AddMethodHandlerForClass( &classHandlers, ET_PLACEMENT_EDITOR_FIELD_CONFIG, "PlacementEditor::HandleAsteroidFieldConfig" );
-	AddMethodHandlerForClass( &classHandlers, ET_PLACEMENT_EDITOR_WAYPOINT_CONFIG, "PlacementEditor::HandleWaypointConfig" );
+	AddMethodHandlerForClass( &classHandlers, ET_PLACEMENT_LIGHT_CONFIG, "PlacementEditor::HandleLightConfig" );
+	AddMethodHandlerForClass( &classHandlers, ET_ASTEROID_FIELD_CONFIG, "PlacementEditor::HandleAsteroidFieldConfig" );
+	AddMethodHandlerForClass( &classHandlers, ET_WAYPOINT_CONFIG, "PlacementEditor::HandleWaypointConfig" );
 }
 
 /*
@@ -893,7 +893,7 @@ void PlacementEditor::EditWaypointSpeed( void ) {
 		TGIntEvent *done = new TGIntEvent;
 		done->SetSource( dialog );
 		done->SetDestination( this );
-		done->SetEventType( ET_PLACEMENT_EDITOR_WAYPOINT_CONFIG );
+		done->SetEventType( ET_WAYPOINT_CONFIG );
 		done->SetInt( PEM_EDIT_SPEED );
 		button->SetActivationEvent( done );
 
@@ -1203,7 +1203,7 @@ void PlacementEditor::CreateLightTypeDialog( void ) {
 	float x = button->GetWidth();
 	TGIntEvent *event = new TGIntEvent;
 	event->SetDestination( this );
-	event->SetEventType( ET_PLACEMENT_EDITOR_MENU );
+	event->SetEventType( ET_PLACEMENT_MENU );
 	event->SetInt( PEM_CREATE_AMBIENT_LIGHT );
 	button->SetActivationEvent( event );
 
@@ -1211,7 +1211,7 @@ void PlacementEditor::CreateLightTypeDialog( void ) {
 	lightTypeDialog->AddChild( button, x, 0.01f );
 	event = new TGIntEvent;
 	event->SetDestination( this );
-	event->SetEventType( ET_PLACEMENT_EDITOR_MENU );
+	event->SetEventType( ET_PLACEMENT_MENU );
 	event->SetInt( PEM_CREATE_DIRECTIONAL_LIGHT );
 	button->SetActivationEvent( event );
 }
@@ -1230,7 +1230,7 @@ right edge.
 ================
 */
 // FUNCTION: STBC 0x0049d390
-// DRAFT: float copies (as ConfigureAsteroidField): retail copies each row's GetTop and the up button's x through a float slot (fld/fstp, then mov) where this build moves them as integers, which costs it an extra frame slot (0xCC against 0xC4)
+// DRAFT: float copies (as ConfigureAsteroidField): retail copies each row's GetTop and the up button's x through a float slot (fld/fstp, then mov, the GetTops in y's slot) where this build moves them as integers, which costs it an extra frame slot (0xCC against 0xC4); y or a named top reassigned per row give fstp [esp]
 void PlacementEditor::ConfigureLight( char *title, LightPlacement *light ) {
 	TGDialogWindow *dialog = TGDialogWindow::CreateFromTheme( 0.25f, 0.15f, title, TGDialogWindow::DFT_DRAGGABLE, NULL );
 
@@ -1296,7 +1296,7 @@ void PlacementEditor::ConfigureLight( char *title, LightPlacement *light ) {
 		TGIntEvent *event = new TGIntEvent;
 		event->SetSource( dialog );
 		event->SetDestination( this );
-		event->SetEventType( ET_PLACEMENT_EDITOR_LIGHT_CONFIG );
+		event->SetEventType( ET_PLACEMENT_LIGHT_CONFIG );
 		event->SetInt( row->down );
 		down->SetActivationEvent( event );
 
@@ -1305,7 +1305,7 @@ void PlacementEditor::ConfigureLight( char *title, LightPlacement *light ) {
 		event = new TGIntEvent;
 		event->SetSource( dialog );
 		event->SetDestination( this );
-		event->SetEventType( ET_PLACEMENT_EDITOR_LIGHT_CONFIG );
+		event->SetEventType( ET_PLACEMENT_LIGHT_CONFIG );
 		event->SetInt( row->up );
 		up->SetActivationEvent( event );
 
@@ -1317,7 +1317,7 @@ void PlacementEditor::ConfigureLight( char *title, LightPlacement *light ) {
 	TGIntEvent *event = new TGIntEvent;
 	event->SetSource( dialog );
 	event->SetDestination( this );
-	event->SetEventType( ET_PLACEMENT_EDITOR_LIGHT_CONFIG );
+	event->SetEventType( ET_PLACEMENT_LIGHT_CONFIG );
 	event->SetInt( LCB_DONE );
 	done->SetActivationEvent( event );
 
@@ -1327,7 +1327,8 @@ void PlacementEditor::ConfigureLight( char *title, LightPlacement *light ) {
 	if ( overflow > 0.0f ) {
 		dialog->Resize( dialog->GetWidth(), dialog->GetHeight() + overflow, false );
 	}
-	AddChild( dialog, 1.0f - dialog->GetWidth(), 0.0f, false );
+	float x = 1.0f - dialog->GetWidth();
+	AddChild( dialog, x, 0.0f, false );
 	SetFocus( dialog, false );
 	dialog->SetVisible( false );
 	dialog->Layout();
@@ -1345,7 +1346,7 @@ and sits at the editor's right edge.
 ================
 */
 // FUNCTION: STBC 0x0049da50
-// PARKED: float copies: retail copies the Apply button's x and the dialog's x through a float slot of their own (fld/fstp, then mov) and the width for Resize through the FPU, this build with integer moves; named float locals drop the slot instead
+// PARKED: float copies: retail copies the Apply button's x (done's width) through a float slot of its own (fld/fstp, then mov) and the width for Resize through the FPU, this build with integer moves; a named local there gives fstp [esp] (Apply) or loads the width ahead of the height (Resize)
 void PlacementEditor::ConfigureAsteroidField( AsteroidFieldPlacement *field ) {
 	TGDialogWindow *dialog = TGDialogWindow::CreateFromTheme( 0.4f, 0.33f, "Edit Asteroid Field", TGDialogWindow::DFT_DRAGGABLE, NULL );
 	TGParagraph *value = new TGParagraph( field->GetName(), 1.0f, NULL, "", 0.0f, 0x80000000 );
@@ -1386,7 +1387,7 @@ void PlacementEditor::ConfigureAsteroidField( AsteroidFieldPlacement *field ) {
 	TGIntEvent *event = new TGIntEvent;
 	event->SetSource( dialog );
 	event->SetDestination( this );
-	event->SetEventType( ET_PLACEMENT_EDITOR_FIELD_CONFIG );
+	event->SetEventType( ET_ASTEROID_FIELD_CONFIG );
 	event->SetInt( FCB_DONE );
 	done->SetActivationEvent( event );
 
@@ -1395,7 +1396,7 @@ void PlacementEditor::ConfigureAsteroidField( AsteroidFieldPlacement *field ) {
 	event = new TGIntEvent;
 	event->SetSource( dialog );
 	event->SetDestination( this );
-	event->SetEventType( ET_PLACEMENT_EDITOR_FIELD_CONFIG );
+	event->SetEventType( ET_ASTEROID_FIELD_CONFIG );
 	event->SetInt( FCB_APPLY );
 	apply->SetActivationEvent( event );
 
@@ -1405,7 +1406,8 @@ void PlacementEditor::ConfigureAsteroidField( AsteroidFieldPlacement *field ) {
 	if ( overflow > 0.0f ) {
 		dialog->Resize( dialog->GetWidth(), dialog->GetHeight() + overflow );
 	}
-	AddChild( dialog, 1.0f - dialog->GetWidth(), 0.0f, false );
+	float x = 1.0f - dialog->GetWidth();
+	AddChild( dialog, x, 0.0f, false );
 	SetFocus( dialog, false );
 	dialog->SetVisible();
 }
@@ -1420,32 +1422,32 @@ The editor's own entries after every editor's.
 // FUNCTION: STBC 0x0049e120
 void PlacementEditor::CreateMenu( char *title ) {
 	Editor::CreateMenu( title );
-	AddMenuButton( "Chase Selected", ET_PLACEMENT_EDITOR_MENU, PEM_CHASE_SELECTED, 1.0f );
-	AddMenuButton( "Chase Prev (C)", ET_PLACEMENT_EDITOR_MENU, PEM_CHASE_PREV, 0.5f );
-	AddMenuButton( "Chase Next (c)", ET_PLACEMENT_EDITOR_MENU, PEM_CHASE_NEXT, 0.5f );
-	AddMenuButton( "Target Prev (T)", ET_PLACEMENT_EDITOR_MENU, PEM_TARGET_PREV, 0.5f );
-	AddMenuButton( "Target Next (t)", ET_PLACEMENT_EDITOR_MENU, PEM_TARGET_NEXT, 0.5f );
-	AddMenuButton( "Toggle Grid (g)", ET_PLACEMENT_EDITOR_MENU, PEM_TOGGLE_GRID, 0.5f );
-	AddMenuButton( "Togl Plcmnts (p)", ET_PLACEMENT_EDITOR_MENU, PEM_TOGGLE_PLACEMENTS, 0.5f );
-	AddMenuButton( "Obj To Cam (q)", ET_PLACEMENT_EDITOR_MENU, PEM_OBJECT_TO_CAMERA, 0.5f );
-	AddMenuButton( "Cam To Obj (Q)", ET_PLACEMENT_EDITOR_MENU, PEM_CAMERA_TO_OBJECT, 0.5f );
-	AddMenuButton( "Edit Name", ET_PLACEMENT_EDITOR_MENU, PEM_EDIT_NAME, 1.0f );
-	AddMenuButton( "Edit Speed", ET_PLACEMENT_EDITOR_MENU, PEM_EDIT_SPEED, 1.0f );
-	AddMenuButton( "Toggle Static (d)", ET_PLACEMENT_EDITOR_MENU, PEM_TOGGLE_STATIC, 1.0f );
-	AddMenuButton( "Toggle NavPoint", ET_PLACEMENT_EDITOR_MENU, PEM_TOGGLE_NAVPOINT, 1.0f );
-	AddMenuButton( "Save", ET_PLACEMENT_EDITOR_MENU, PEM_SAVE, 1.0f );
-	AddMenuButton( "Switch Sets", ET_PLACEMENT_EDITOR_MENU, PEM_SWITCH_SETS, 1.0f );
-	AddMenuButton( "Insert Object", ET_PLACEMENT_EDITOR_MENU, PEM_INSERT_OBJECT, 1.0f );
-	AddMenuButton( "Create Light", ET_PLACEMENT_EDITOR_MENU, PEM_CREATE_LIGHT, 1.0f );
-	AddMenuButton( "Edit Light", ET_PLACEMENT_EDITOR_MENU, PEM_EDIT_LIGHT, 1.0f );
-	AddMenuButton( "Create Asteroid Field", ET_PLACEMENT_EDITOR_MENU, PEM_CREATE_ASTEROID_FIELD, 1.0f );
-	AddMenuButton( "Edit Asteroid Field", ET_PLACEMENT_EDITOR_MENU, PEM_EDIT_ASTEROID_FIELD, 1.0f );
-	AddMenuButton( "Overhead View (o)", ET_PLACEMENT_EDITOR_MENU, PEM_OVERHEAD_VIEW, 1.0f );
-	AddMenuButton( "Attach Waypoint", ET_PLACEMENT_EDITOR_MENU, PEM_ATTACH_WAYPOINT, 1.0f );
-	AddMenuButton( "Path Mode", ET_PLACEMENT_EDITOR_MENU, PEM_PATH_MODE, 1.0f );
-	AddMenuButton( "Move Object", ET_PLACEMENT_EDITOR_MENU, PEM_MOVE_OBJECT, 1.0f );
-	AddMenuButton( "Delete Object", ET_PLACEMENT_EDITOR_MENU, PEM_DELETE_OBJECT, 1.0f );
-	AddMenuButton( "Delete Placements", ET_PLACEMENT_EDITOR_MENU, PEM_DELETE_PLACEMENTS, 1.0f );
+	AddMenuButton( "Chase Selected", ET_PLACEMENT_MENU, PEM_CHASE_SELECTED, 1.0f );
+	AddMenuButton( "Chase Prev (C)", ET_PLACEMENT_MENU, PEM_CHASE_PREV, 0.5f );
+	AddMenuButton( "Chase Next (c)", ET_PLACEMENT_MENU, PEM_CHASE_NEXT, 0.5f );
+	AddMenuButton( "Target Prev (T)", ET_PLACEMENT_MENU, PEM_TARGET_PREV, 0.5f );
+	AddMenuButton( "Target Next (t)", ET_PLACEMENT_MENU, PEM_TARGET_NEXT, 0.5f );
+	AddMenuButton( "Toggle Grid (g)", ET_PLACEMENT_MENU, PEM_TOGGLE_GRID, 0.5f );
+	AddMenuButton( "Togl Plcmnts (p)", ET_PLACEMENT_MENU, PEM_TOGGLE_PLACEMENTS, 0.5f );
+	AddMenuButton( "Obj To Cam (q)", ET_PLACEMENT_MENU, PEM_OBJECT_TO_CAMERA, 0.5f );
+	AddMenuButton( "Cam To Obj (Q)", ET_PLACEMENT_MENU, PEM_CAMERA_TO_OBJECT, 0.5f );
+	AddMenuButton( "Edit Name", ET_PLACEMENT_MENU, PEM_EDIT_NAME, 1.0f );
+	AddMenuButton( "Edit Speed", ET_PLACEMENT_MENU, PEM_EDIT_SPEED, 1.0f );
+	AddMenuButton( "Toggle Static (d)", ET_PLACEMENT_MENU, PEM_TOGGLE_STATIC, 1.0f );
+	AddMenuButton( "Toggle NavPoint", ET_PLACEMENT_MENU, PEM_TOGGLE_NAVPOINT, 1.0f );
+	AddMenuButton( "Save", ET_PLACEMENT_MENU, PEM_SAVE, 1.0f );
+	AddMenuButton( "Switch Sets", ET_PLACEMENT_MENU, PEM_SWITCH_SETS, 1.0f );
+	AddMenuButton( "Insert Object", ET_PLACEMENT_MENU, PEM_INSERT_OBJECT, 1.0f );
+	AddMenuButton( "Create Light", ET_PLACEMENT_MENU, PEM_CREATE_LIGHT, 1.0f );
+	AddMenuButton( "Edit Light", ET_PLACEMENT_MENU, PEM_EDIT_LIGHT, 1.0f );
+	AddMenuButton( "Create Asteroid Field", ET_PLACEMENT_MENU, PEM_CREATE_ASTEROID_FIELD, 1.0f );
+	AddMenuButton( "Edit Asteroid Field", ET_PLACEMENT_MENU, PEM_EDIT_ASTEROID_FIELD, 1.0f );
+	AddMenuButton( "Overhead View (o)", ET_PLACEMENT_MENU, PEM_OVERHEAD_VIEW, 1.0f );
+	AddMenuButton( "Attach Waypoint", ET_PLACEMENT_MENU, PEM_ATTACH_WAYPOINT, 1.0f );
+	AddMenuButton( "Path Mode", ET_PLACEMENT_MENU, PEM_PATH_MODE, 1.0f );
+	AddMenuButton( "Move Object", ET_PLACEMENT_MENU, PEM_MOVE_OBJECT, 1.0f );
+	AddMenuButton( "Delete Object", ET_PLACEMENT_MENU, PEM_DELETE_OBJECT, 1.0f );
+	AddMenuButton( "Delete Placements", ET_PLACEMENT_MENU, PEM_DELETE_PLACEMENTS, 1.0f );
 }
 
 /*
@@ -1476,68 +1478,82 @@ green, blue and dimmer; "Done" takes the dialog down instead.
 ================
 */
 // FUNCTION: STBC 0x0049e4b0
-// PARKED: x87: in the step-up cases retail adds 0.1 with fld/fadd st(1), stores and reloads the sum where this build uses fadd/fst; x + 0.1f, 0.1f + x, += and a reversed compare tried
 void PlacementEditor::HandleLightConfig( TGEvent *event ) {
 	TGDialogWindow *dialog = (TGDialogWindow *)event->GetSource();
 	TGPane *pane = dialog->GetSubPane();
-	float value;
 	switch ( ( (TGIntEvent *)event )->GetInt() ) {
-	case LCB_RED_DOWN:
-		value = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_RED ) ) - LIGHT_CONFIG_STEP;
+	case LCB_RED_DOWN: {
+		float value = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_RED ) );
+		value -= LIGHT_CONFIG_STEP;
 		if ( value < 0.0f ) {
 			value = 0.0f;
 		}
 		SetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_RED ), value );
 		break;
-	case LCB_RED_UP:
-		value = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_RED ) ) + LIGHT_CONFIG_STEP;
+	}
+	case LCB_RED_UP: {
+		float value = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_RED ) );
+		value += LIGHT_CONFIG_STEP;
 		if ( value > 1.0f ) {
 			value = 1.0f;
 		}
 		SetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_RED ), value );
 		break;
-	case LCB_GREEN_DOWN:
-		value = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_GREEN ) ) - LIGHT_CONFIG_STEP;
+	}
+	case LCB_GREEN_DOWN: {
+		float value = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_GREEN ) );
+		value -= LIGHT_CONFIG_STEP;
 		if ( value < 0.0f ) {
 			value = 0.0f;
 		}
 		SetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_GREEN ), value );
 		break;
-	case LCB_GREEN_UP:
-		value = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_GREEN ) ) + LIGHT_CONFIG_STEP;
+	}
+	case LCB_GREEN_UP: {
+		float value = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_GREEN ) );
+		value += LIGHT_CONFIG_STEP;
 		if ( value > 1.0f ) {
 			value = 1.0f;
 		}
 		SetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_GREEN ), value );
 		break;
-	case LCB_BLUE_DOWN:
-		value = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_BLUE ) ) - LIGHT_CONFIG_STEP;
+	}
+	case LCB_BLUE_DOWN: {
+		float value = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_BLUE ) );
+		value -= LIGHT_CONFIG_STEP;
 		if ( value < 0.0f ) {
 			value = 0.0f;
 		}
 		SetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_BLUE ), value );
 		break;
-	case LCB_BLUE_UP:
-		value = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_BLUE ) ) + LIGHT_CONFIG_STEP;
+	}
+	case LCB_BLUE_UP: {
+		float value = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_BLUE ) );
+		value += LIGHT_CONFIG_STEP;
 		if ( value > 1.0f ) {
 			value = 1.0f;
 		}
 		SetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_BLUE ), value );
 		break;
-	case LCB_DIMMER_DOWN:
-		value = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_DIMMER ) ) - LIGHT_CONFIG_STEP;
+	}
+	case LCB_DIMMER_DOWN: {
+		float value = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_DIMMER ) );
+		value -= LIGHT_CONFIG_STEP;
 		if ( value < 0.0f ) {
 			value = 0.0f;
 		}
 		SetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_DIMMER ), value );
 		break;
-	case LCB_DIMMER_UP:
-		value = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_DIMMER ) ) + LIGHT_CONFIG_STEP;
+	}
+	case LCB_DIMMER_UP: {
+		float value = GetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_DIMMER ) );
+		value += LIGHT_CONFIG_STEP;
 		if ( value > 1.0f ) {
 			value = 1.0f;
 		}
 		SetParagraphValue( (TGParagraph *)pane->GetNthChild( LIGHT_CONFIG_DIMMER ), value );
 		break;
+	}
 	case LCB_DONE:
 		RemoveChild( dialog, true );
 		delete dialog;
@@ -1866,7 +1882,7 @@ void PlacementEditorMode::RightClick( TGMouseEvent *event ) {
 			NiPoint3 origin;
 			NiPoint3 direction;
 			event->GetPickRay( &origin, &direction, niCamera );
-			NiPoint3 point = grid->Unknown499590( origin, direction );
+			NiPoint3 point = grid->GetPlaneIntersection( origin, direction );
 			NiPoint3 offset = point - camera->GetWorldLocation();
 			if ( offset.Dot( camera->GetWorldForward() ) > 0.0f ) {
 				ObjectClass *waypoint = CreateWaypoint();
@@ -1973,7 +1989,7 @@ void PlacementEditorMode::KeyTyped( TGKeyboardEvent *event ) {
 			if ( menuKeys[i].key == event->GetUnicode() ) {
 				TGIntEvent *menuEvent = new TGIntEvent;
 				menuEvent->SetDestination( editor );
-				menuEvent->SetEventType( ET_PLACEMENT_EDITOR_MENU );
+				menuEvent->SetEventType( ET_PLACEMENT_MENU );
 				menuEvent->SetInt( menuKeys[i].entry );
 				g_kEventManager.AddEvent( menuEvent );
 				event->SetHandled();
@@ -2165,11 +2181,11 @@ either way.
 ================
 */
 // FUNCTION: STBC 0x0049fd30
-// PARKED: schedule, as EditorMode::LeftClick: retail forms the direction's address before pushing the camera
 void AttachWaypointMode::LeftClick( TGMouseEvent *event ) {
 	NiPoint3 origin;
 	NiPoint3 direction;
-	event->GetPickRay( &origin, &direction, g_kSetManager.GetRenderedSet()->GetActiveCamera()->GetNiCamera() );
+	CameraObjectClass *camera = g_kSetManager.GetRenderedSet()->GetActiveCamera();
+	event->GetPickRay( &origin, &direction, camera->GetNiCamera() );
 	ObjectClass *object = editor->PickObject( &origin, &direction );
 	if ( object != NULL ) {
 		ObjectClass *selected = editor->GetSelectedObject();
@@ -2313,7 +2329,6 @@ where the drag started; with nothing selected, turns the camera.
 ================
 */
 // FUNCTION: STBC 0x004a0170
-// PARKED: schedule: retail stores the drag position's y to a float slot and copies it to the event as an integer move; an NiPoint2 local, SetMousePosition( *lastPosition ) and the float locals tried
 void MoveMode::LeftDrag( NiPoint2 *lastPosition, TGMouseEvent *event ) {
 	ObjectClass *object = editor->GetSelectedObject();
 	if ( object == NULL ) {
@@ -2336,11 +2351,9 @@ void MoveMode::LeftDrag( NiPoint2 *lastPosition, TGMouseEvent *event ) {
 		rotation.MakeRotation( dy * 2.0f, axis );
 		object->Rotate( rotation );
 	}
-	float x = lastPosition->x;
-	float y = lastPosition->y;
-	g_kInputManager.SetMousePosition( NiPoint2( x, y ) );
-	event->x = x;
-	event->y = y;
+	NiPoint2 position = *lastPosition;
+	g_kInputManager.SetMousePosition( position );
+	event->position = position;
 }
 
 /*

@@ -384,7 +384,7 @@ OBBForest::FindSphereIntersections
 ================
 */
 // FUNCTION: STBC 0x00464770
-bool OBBForest::FindSphereIntersections( const NiPoint3 &center, float radius, NiTArray<TriCollection *> *lists ) {
+bool OBBForest::FindSphereIntersections( const NiPoint3 &center, float radius, NiTArray<TriCollection *> &lists ) {
 	bool hit = false;
 	for ( unsigned int i = 0; i < shapes.GetSize(); i++ ) {
 		NiTriShape *shape = shapes.GetAt( i );
@@ -392,7 +392,7 @@ bool OBBForest::FindSphereIntersections( const NiPoint3 &center, float radius, N
 		if ( extra != NULL ) {
 			while ( true ) {
 				if ( extra->GetRTTI() == &OBBRoot::rtti ) {
-					hit |= static_cast<OBBRoot *>( extra )->Unknown465150( shape, center, radius, lists );
+					hit |= static_cast<OBBRoot *>( extra )->FindSphereIntersections( shape, center, radius, lists );
 					break;
 				}
 				extra = extra->GetNext();
@@ -461,7 +461,7 @@ Gathers the triangles of each shape that meet the world box into the lists
 ================
 */
 // FUNCTION: STBC 0x004648e0
-bool OBBForest::FindBoxIntersections( const NiBox &box, NiTArray<TriCollection *> *lists, int depth ) {
+bool OBBForest::FindBoxIntersections( const NiBox &box, NiTArray<TriCollection *> &lists, int depth ) {
 	if ( depth <= 0 ) {
 		return false;
 	}
@@ -472,7 +472,7 @@ bool OBBForest::FindBoxIntersections( const NiBox &box, NiTArray<TriCollection *
 		if ( extra != NULL ) {
 			while ( true ) {
 				if ( extra->GetRTTI() == &OBBRoot::rtti ) {
-					hit |= static_cast<OBBRoot *>( extra )->Unknown465250( shape, box, lists, depth - 1, callback );
+					hit |= static_cast<OBBRoot *>( extra )->FindBoxIntersections( shape, box, lists, depth - 1, callback );
 					break;
 				}
 				extra = extra->GetNext();
@@ -617,7 +617,7 @@ the world ray is passed on for the hits' records.
 bool OBBRoot::FindRayIntersections( NiTriShape *shape, const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback ) {
 	NiPoint3 localOrigin = ( origin - shape->GetWorldTranslate() ) * shape->GetWorldRotate() / shape->GetWorldScale();
 	NiPoint3 localDirection = direction * shape->GetWorldRotate() / shape->GetWorldScale();
-	VisibleDamagePiece *piece = NULL;
+	TriShapeInfo *piece = NULL;
 	return tree->GetRoot()->FindRayIntersections( shape, localOrigin, localDirection, origin, direction, pick, callback, piece );
 }
 
@@ -630,17 +630,17 @@ OBBRoot::FindSegmentIntersections
 bool OBBRoot::FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback ) {
 	NiPoint3 localOrigin = ( origin - shape->GetWorldTranslate() ) * shape->GetWorldRotate() / shape->GetWorldScale();
 	NiPoint3 localDirection = direction * shape->GetWorldRotate() / shape->GetWorldScale();
-	VisibleDamagePiece *piece = NULL;
+	TriShapeInfo *piece = NULL;
 	return tree->GetRoot()->FindSegmentIntersections( shape, localOrigin, localDirection, origin, direction, pick, callback, piece );
 }
 
 /*
 ================
-OBBRoot::Unknown465150
+OBBRoot::FindSphereIntersections
 ================
 */
 // FUNCTION: STBC 0x00465150
-bool OBBRoot::Unknown465150( NiTriShape *shape, const NiPoint3 &center, float radius, NiTArray<TriCollection *> *lists ) {
+bool OBBRoot::FindSphereIntersections( NiTriShape *shape, const NiPoint3 &center, float radius, NiTArray<TriCollection *> &lists ) {
 	NiPoint3 offset = center - shape->GetWorldTranslate();
 	float invScale = 1.0f / shape->GetWorldScale();
 	NiPoint3 localCenter = offset * shape->GetWorldRotate() * invScale;
@@ -660,11 +660,11 @@ bool OBBRoot::FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherSha
 
 /*
 ================
-OBBRoot::Unknown465250
+OBBRoot::FindBoxIntersections
 ================
 */
 // FUNCTION: STBC 0x00465250
-bool OBBRoot::Unknown465250( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> *lists, int depth,
+bool OBBRoot::FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> &lists, int depth,
 							 Damage *callback ) {
 	if ( depth <= 0 ) {
 		if ( shape->GetShapeData()->GetTriangleCount() != 0 ) {
@@ -672,7 +672,7 @@ bool OBBRoot::Unknown465250( NiTriShape *shape, const NiBox &box, NiTArray<TriCo
 			list->shape = shape;	// BUG: redundant: the constructor stored the shape
 			memcpy( list->triangles, tree->GetIndices(), shape->GetShapeData()->GetTriangleCount() * sizeof( unsigned short ) );
 			list->count = shape->GetShapeData()->GetTriangleCount();
-			lists->Add( list );
+			lists.Add( list );
 			return true;
 		}
 		return false;
@@ -686,7 +686,7 @@ bool OBBRoot::Unknown465250( NiTriShape *shape, const NiBox &box, NiTArray<TriCo
 	localBox.axis[0] = box.axis[0] * shape->GetWorldRotate();
 	localBox.axis[1] = box.axis[1] * shape->GetWorldRotate();
 	localBox.axis[2] = box.axis[2] * shape->GetWorldRotate();
-	VisibleDamagePiece *piece = NULL;
+	TriShapeInfo *piece = NULL;
 	return tree->GetRoot()->FindBoxIntersections( shape, localBox, lists, depth - 1, callback, piece );
 }
 
@@ -750,7 +750,7 @@ OBBNode::OBBNode( NiTriShape *shape, int leafSize, unsigned short *indices, NiPl
 OBBNode::OBBNode
 ================
 */
-// FUNCTION: STBC 0x004657d0 ??0OBBNode@@QAE@XZ
+// FUNCTION: STBC 0x004657d0 ??0OBBNode@@IAE@XZ
 OBBNode::OBBNode() : left( NULL ), right( NULL ) {
 }
 
@@ -1046,11 +1046,11 @@ bool OBBNode::SegmentIntersectsBox( const NiPoint3 &localOrigin, const NiPoint3 
 
 /*
 ================
-OBBNode::Unknown4666E0
+OBBNode::BoxInsideSphere
 ================
 */
 // FUNCTION: STBC 0x004666e0
-bool OBBNode::Unknown4666E0( const NiPoint3 &localCenter, float radiusSquared ) {
+bool OBBNode::BoxInsideSphere( const NiPoint3 &localCenter, float radiusSquared ) {
 	return false;
 }
 
@@ -1118,87 +1118,116 @@ The fifteen separating axes of two boxes: the three axes of each and the
 nine cross products of an axis of one with an axis of the other: Eberly's
 box-box test (Magic Software), its arrays kept: c the cosines between the
 axes, absC their absolute values, ad the offset of the box's center along
-the node's axes (retail's 0x60 frame is these three arrays and diff).
+the node's axes (retail's 0x60 frame is these three arrays and diff). As
+in Eberly's text, the boxes' axes and extents are read through
+convenience pointers, each axis's distance and radius are computed before
+the test (radius as the sum of the two boxes' radii on a cross axis), and
+the separation is compared with the radius, so the radii's sum stays on
+the FPU and ad is the memory operand, as retail has them.
 ================
 */
 // FUNCTION: STBC 0x00466850 ?BoxIntersectsBox@OBBNode@@IAE_NABVNiBox@@@Z
-// DRAFT: complete; x87 operand order: the dot products load their operands in mixed orders (the commutative sort's symbol numbers); the frame is retail's
+// DRAFT: complete; x87 operand order left at six sites (the commutative sort's symbol numbers: c[1][0]'s product needs axisB's key below this's temporary, ad[0] and four cross distances); the frame is retail's
 bool OBBNode::BoxIntersectsBox( const NiBox &box ) {
 	NiPoint3 diff = box.center - center;
+	const NiPoint3 *axisA = axis;
+	const NiPoint3 *axisB = box.axis;
+	const float *extentB = box.extent;
+	const float *extentA = extent;
 	float c[3][3];
 	float absC[3][3];
 	float ad[3];
+	float separation;
+	float radius;
 
-	c[0][0] = axis[0].Dot( box.axis[0] );
-	c[0][1] = axis[0].Dot( box.axis[1] );
-	c[0][2] = axis[0].Dot( box.axis[2] );
-	ad[0] = diff.Dot( axis[0] );
+	c[0][0] = axisA[0].Dot( axisB[0] );
+	c[0][1] = axisA[0].Dot( axisB[1] );
+	c[0][2] = axisA[0].Dot( axisB[2] );
+	ad[0] = diff.Dot( axisA[0] );
 	absC[0][0] = NiAbs( c[0][0] );
 	absC[0][1] = NiAbs( c[0][1] );
 	absC[0][2] = NiAbs( c[0][2] );
-	if ( NiAbs( box.extent[0] * absC[0][0] + box.extent[1] * absC[0][1] + box.extent[2] * absC[0][2] + extent[0] ) < ad[0] ) {
+	radius = NiAbs( extentB[0] * absC[0][0] + extentB[1] * absC[0][1] + extentB[2] * absC[0][2] + extentA[0] );
+	if ( ad[0] > radius ) {
 		return false;
 	}
 
-	c[1][0] = axis[1].Dot( box.axis[0] );
-	c[1][1] = axis[1].Dot( box.axis[1] );
-	c[1][2] = axis[1].Dot( box.axis[2] );
-	ad[1] = diff.Dot( axis[1] );
+	c[1][0] = axisA[1].Dot( axisB[0] );
+	c[1][1] = axisA[1].Dot( axisB[1] );
+	c[1][2] = axisA[1].Dot( axisB[2] );
+	ad[1] = diff.Dot( axisA[1] );
 	absC[1][0] = NiAbs( c[1][0] );
 	absC[1][1] = NiAbs( c[1][1] );
 	absC[1][2] = NiAbs( c[1][2] );
-	if ( NiAbs( box.extent[0] * absC[1][0] + box.extent[1] * absC[1][1] + box.extent[2] * absC[1][2] + extent[1] ) < ad[1] ) {
+	radius = NiAbs( extentB[0] * absC[1][0] + extentB[1] * absC[1][1] + extentB[2] * absC[1][2] + extentA[1] );
+	if ( ad[1] > radius ) {
 		return false;
 	}
 
-	c[2][0] = axis[2].Dot( box.axis[0] );
-	c[2][1] = axis[2].Dot( box.axis[1] );
-	c[2][2] = axis[2].Dot( box.axis[2] );
-	ad[2] = diff.Dot( axis[2] );
+	c[2][0] = axisA[2].Dot( axisB[0] );
+	c[2][1] = axisA[2].Dot( axisB[1] );
+	c[2][2] = axisA[2].Dot( axisB[2] );
+	ad[2] = diff.Dot( axisA[2] );
 	absC[2][0] = NiAbs( c[2][0] );
 	absC[2][1] = NiAbs( c[2][1] );
 	absC[2][2] = NiAbs( c[2][2] );
-	if ( NiAbs( box.extent[0] * absC[2][0] + box.extent[1] * absC[2][1] + box.extent[2] * absC[2][2] + extent[2] ) < ad[2] ) {
+	radius = NiAbs( extentB[0] * absC[2][0] + extentB[1] * absC[2][1] + extentB[2] * absC[2][2] + extentA[2] );
+	if ( ad[2] > radius ) {
 		return false;
 	}
 
-	if ( NiAbs( extent[0] * absC[0][0] + extent[1] * absC[1][0] + extent[2] * absC[2][0] + box.extent[0] ) < diff.Dot( box.axis[0] ) ) {
+	separation = diff.Dot( axisB[0] );
+	radius = NiAbs( extentA[0] * absC[0][0] + extentA[1] * absC[1][0] + extentA[2] * absC[2][0] + extentB[0] );
+	if ( separation > radius ) {
 		return false;
 	}
-	if ( NiAbs( extent[0] * absC[0][1] + extent[1] * absC[1][1] + extent[2] * absC[2][1] + box.extent[1] ) < diff.Dot( box.axis[1] ) ) {
+	separation = diff.Dot( axisB[1] );
+	radius = NiAbs( extentA[0] * absC[0][1] + extentA[1] * absC[1][1] + extentA[2] * absC[2][1] + extentB[1] );
+	if ( separation > radius ) {
 		return false;
 	}
-	if ( NiAbs( extent[0] * absC[0][2] + extent[1] * absC[1][2] + extent[2] * absC[2][2] + box.extent[2] ) < diff.Dot( box.axis[2] ) ) {
-		return false;
-	}
-
-	if ( NiAbs( extent[1] * absC[2][0] + extent[2] * absC[1][0] + box.extent[1] * absC[0][2] + box.extent[2] * absC[0][1] ) < ad[2] * c[1][0] - ad[1] * c[2][0] ) {
-		return false;
-	}
-	if ( NiAbs( extent[1] * absC[2][1] + extent[2] * absC[1][1] + box.extent[0] * absC[0][2] + box.extent[2] * absC[0][0] ) < ad[2] * c[1][1] - ad[1] * c[2][1] ) {
-		return false;
-	}
-	if ( NiAbs( extent[1] * absC[2][2] + extent[2] * absC[1][2] + box.extent[0] * absC[0][1] + box.extent[1] * absC[0][0] ) < ad[2] * c[1][2] - ad[1] * c[2][2] ) {
+	separation = diff.Dot( axisB[2] );
+	radius = NiAbs( extentA[0] * absC[0][2] + extentA[1] * absC[1][2] + extentA[2] * absC[2][2] + extentB[2] );
+	if ( separation > radius ) {
 		return false;
 	}
 
-	if ( NiAbs( extent[0] * absC[2][0] + extent[2] * absC[0][0] + box.extent[1] * absC[1][2] + box.extent[2] * absC[1][1] ) < ad[0] * c[2][0] - ad[2] * c[0][0] ) {
+	radius = NiAbs( ( extentA[1] * absC[2][0] + extentA[2] * absC[1][0] ) + ( extentB[1] * absC[0][2] + extentB[2] * absC[0][1] ) );
+	if ( ad[2] * c[1][0] - ad[1] * c[2][0] > radius ) {
 		return false;
 	}
-	if ( NiAbs( extent[0] * absC[2][1] + extent[2] * absC[0][1] + box.extent[0] * absC[1][2] + box.extent[2] * absC[1][0] ) < ad[0] * c[2][1] - ad[2] * c[0][1] ) {
+	radius = NiAbs( ( extentA[1] * absC[2][1] + extentA[2] * absC[1][1] ) + ( extentB[0] * absC[0][2] + extentB[2] * absC[0][0] ) );
+	if ( ad[2] * c[1][1] - ad[1] * c[2][1] > radius ) {
 		return false;
 	}
-	if ( NiAbs( extent[0] * absC[2][2] + extent[2] * absC[0][2] + box.extent[0] * absC[1][1] + box.extent[1] * absC[1][0] ) < ad[0] * c[2][2] - ad[2] * c[0][2] ) {
+	radius = NiAbs( ( extentA[1] * absC[2][2] + extentA[2] * absC[1][2] ) + ( extentB[0] * absC[0][1] + extentB[1] * absC[0][0] ) );
+	if ( ad[2] * c[1][2] - ad[1] * c[2][2] > radius ) {
 		return false;
 	}
 
-	if ( NiAbs( extent[0] * absC[1][0] + extent[1] * absC[0][0] + box.extent[1] * absC[2][2] + box.extent[2] * absC[2][1] ) < ad[1] * c[0][0] - ad[0] * c[1][0] ) {
+	radius = NiAbs( ( extentA[0] * absC[2][0] + extentA[2] * absC[0][0] ) + ( extentB[1] * absC[1][2] + extentB[2] * absC[1][1] ) );
+	if ( ad[0] * c[2][0] - ad[2] * c[0][0] > radius ) {
 		return false;
 	}
-	if ( NiAbs( extent[0] * absC[1][1] + extent[1] * absC[0][1] + box.extent[0] * absC[2][2] + box.extent[2] * absC[2][0] ) < ad[1] * c[0][1] - ad[0] * c[1][1] ) {
+	radius = NiAbs( ( extentA[0] * absC[2][1] + extentA[2] * absC[0][1] ) + ( extentB[0] * absC[1][2] + extentB[2] * absC[1][0] ) );
+	if ( ad[0] * c[2][1] - ad[2] * c[0][1] > radius ) {
 		return false;
 	}
-	if ( NiAbs( extent[0] * absC[1][2] + extent[1] * absC[0][2] + box.extent[0] * absC[2][1] + box.extent[1] * absC[2][0] ) < ad[1] * c[0][2] - ad[0] * c[1][2] ) {
+	radius = NiAbs( ( extentA[0] * absC[2][2] + extentA[2] * absC[0][2] ) + ( extentB[0] * absC[1][1] + extentB[1] * absC[1][0] ) );
+	if ( ad[0] * c[2][2] - ad[2] * c[0][2] > radius ) {
+		return false;
+	}
+
+	radius = NiAbs( ( extentA[0] * absC[1][0] + extentA[1] * absC[0][0] ) + ( extentB[1] * absC[2][2] + extentB[2] * absC[2][1] ) );
+	if ( ad[1] * c[0][0] - ad[0] * c[1][0] > radius ) {
+		return false;
+	}
+	radius = NiAbs( ( extentA[0] * absC[1][1] + extentA[1] * absC[0][1] ) + ( extentB[0] * absC[2][2] + extentB[2] * absC[2][0] ) );
+	if ( ad[1] * c[0][1] - ad[0] * c[1][1] > radius ) {
+		return false;
+	}
+	radius = NiAbs( ( extentA[0] * absC[1][2] + extentA[1] * absC[0][2] ) + ( extentB[0] * absC[2][1] + extentB[1] * absC[2][0] ) );
+	if ( ad[1] * c[0][2] - ad[0] * c[1][2] > radius ) {
 		return false;
 	}
 	return true;
@@ -1210,11 +1239,12 @@ OBBNode::BoxIntersectsBox
 
 The test of BoxIntersectsBox against another node's box: its axes and
 center are carried from otherShape's model space through the world into
-shape's, and its extents scaled by the ratio of the shapes' scales.
+shape's, and its extents scaled by the ratio of the shapes' scales. The
+tests are written as in BoxIntersectsBox( const NiBox & ).
 ================
 */
 // FUNCTION: STBC 0x00466e40 ?BoxIntersectsBox@OBBNode@@IAE_NPAVNiAVObject@@0PAV1@@Z
-// DRAFT: x87 order of the dot products as in BoxIntersectsBox; the call set is retail's (the other box's centre through TGModelUtils::LocalToLocalPoint, whose WorldToLocalPoint is the out-of-line 0x435960)
+// DRAFT: frame: retail packs otherAxis0..2 in the other order (otherAxis2 lowest) and the products' x87 order follows the slots; the call set is retail's (the other box's centre through TGModelUtils::LocalToLocalPoint, whose WorldToLocalPoint is the out-of-line 0x435960)
 bool OBBNode::BoxIntersectsBox( NiAVObject *shape, NiAVObject *otherShape, OBBNode *other ) {
 	const NiMatrix3 &rotate = shape->GetWorldRotate();
 	const NiMatrix3 &otherRotate = otherShape->GetWorldRotate();
@@ -1227,80 +1257,102 @@ bool OBBNode::BoxIntersectsBox( NiAVObject *shape, NiAVObject *otherShape, OBBNo
 	float otherExtent2 = scale * other->extent[2];
 	NiPoint3 diff = TGModelUtils::LocalToLocalPoint( otherShape, shape, other->center );
 	diff -= center;
+	const NiPoint3 *axisA = axis;
+	const float *extentA = extent;
 	float c[3][3];
 	float absC[3][3];
 	float ad[3];
+	float separation;
+	float radius;
 
-	c[0][0] = axis[0].Dot( otherAxis0 );
-	c[0][1] = axis[0].Dot( otherAxis1 );
-	c[0][2] = axis[0].Dot( otherAxis2 );
-	ad[0] = diff.Dot( axis[0] );
+	c[0][0] = axisA[0].Dot( otherAxis0 );
+	c[0][1] = axisA[0].Dot( otherAxis1 );
+	c[0][2] = axisA[0].Dot( otherAxis2 );
+	ad[0] = diff.Dot( axisA[0] );
 	absC[0][0] = NiAbs( c[0][0] );
 	absC[0][1] = NiAbs( c[0][1] );
 	absC[0][2] = NiAbs( c[0][2] );
-	if ( NiAbs( otherExtent0 * absC[0][0] + otherExtent1 * absC[0][1] + otherExtent2 * absC[0][2] + extent[0] ) < ad[0] ) {
+	radius = NiAbs( otherExtent0 * absC[0][0] + otherExtent1 * absC[0][1] + otherExtent2 * absC[0][2] + extentA[0] );
+	if ( ad[0] > radius ) {
 		return false;
 	}
 
-	c[1][0] = axis[1].Dot( otherAxis0 );
-	c[1][1] = axis[1].Dot( otherAxis1 );
-	c[1][2] = axis[1].Dot( otherAxis2 );
-	ad[1] = diff.Dot( axis[1] );
+	c[1][0] = axisA[1].Dot( otherAxis0 );
+	c[1][1] = axisA[1].Dot( otherAxis1 );
+	c[1][2] = axisA[1].Dot( otherAxis2 );
+	ad[1] = diff.Dot( axisA[1] );
 	absC[1][0] = NiAbs( c[1][0] );
 	absC[1][1] = NiAbs( c[1][1] );
 	absC[1][2] = NiAbs( c[1][2] );
-	if ( NiAbs( otherExtent0 * absC[1][0] + otherExtent1 * absC[1][1] + otherExtent2 * absC[1][2] + extent[1] ) < ad[1] ) {
+	radius = NiAbs( otherExtent0 * absC[1][0] + otherExtent1 * absC[1][1] + otherExtent2 * absC[1][2] + extentA[1] );
+	if ( ad[1] > radius ) {
 		return false;
 	}
 
-	c[2][0] = axis[2].Dot( otherAxis0 );
-	c[2][1] = axis[2].Dot( otherAxis1 );
-	c[2][2] = axis[2].Dot( otherAxis2 );
-	ad[2] = diff.Dot( axis[2] );
+	c[2][0] = axisA[2].Dot( otherAxis0 );
+	c[2][1] = axisA[2].Dot( otherAxis1 );
+	c[2][2] = axisA[2].Dot( otherAxis2 );
+	ad[2] = diff.Dot( axisA[2] );
 	absC[2][0] = NiAbs( c[2][0] );
 	absC[2][1] = NiAbs( c[2][1] );
 	absC[2][2] = NiAbs( c[2][2] );
-	if ( NiAbs( otherExtent0 * absC[2][0] + otherExtent1 * absC[2][1] + otherExtent2 * absC[2][2] + extent[2] ) < ad[2] ) {
+	radius = NiAbs( otherExtent0 * absC[2][0] + otherExtent1 * absC[2][1] + otherExtent2 * absC[2][2] + extentA[2] );
+	if ( ad[2] > radius ) {
 		return false;
 	}
 
-	if ( NiAbs( extent[0] * absC[0][0] + extent[1] * absC[1][0] + extent[2] * absC[2][0] + otherExtent0 ) < diff.Dot( otherAxis0 ) ) {
+	separation = diff.Dot( otherAxis0 );
+	radius = NiAbs( extentA[0] * absC[0][0] + extentA[1] * absC[1][0] + extentA[2] * absC[2][0] + otherExtent0 );
+	if ( separation > radius ) {
 		return false;
 	}
-	if ( NiAbs( extent[0] * absC[0][1] + extent[1] * absC[1][1] + extent[2] * absC[2][1] + otherExtent1 ) < diff.Dot( otherAxis1 ) ) {
+	separation = diff.Dot( otherAxis1 );
+	radius = NiAbs( extentA[0] * absC[0][1] + extentA[1] * absC[1][1] + extentA[2] * absC[2][1] + otherExtent1 );
+	if ( separation > radius ) {
 		return false;
 	}
-	if ( NiAbs( extent[0] * absC[0][2] + extent[1] * absC[1][2] + extent[2] * absC[2][2] + otherExtent2 ) < diff.Dot( otherAxis2 ) ) {
-		return false;
-	}
-
-	if ( NiAbs( extent[1] * absC[2][0] + extent[2] * absC[1][0] + otherExtent1 * absC[0][2] + otherExtent2 * absC[0][1] ) < ad[2] * c[1][0] - ad[1] * c[2][0] ) {
-		return false;
-	}
-	if ( NiAbs( extent[1] * absC[2][1] + extent[2] * absC[1][1] + otherExtent0 * absC[0][2] + otherExtent2 * absC[0][0] ) < ad[2] * c[1][1] - ad[1] * c[2][1] ) {
-		return false;
-	}
-	if ( NiAbs( extent[1] * absC[2][2] + extent[2] * absC[1][2] + otherExtent0 * absC[0][1] + otherExtent1 * absC[0][0] ) < ad[2] * c[1][2] - ad[1] * c[2][2] ) {
+	separation = diff.Dot( otherAxis2 );
+	radius = NiAbs( extentA[0] * absC[0][2] + extentA[1] * absC[1][2] + extentA[2] * absC[2][2] + otherExtent2 );
+	if ( separation > radius ) {
 		return false;
 	}
 
-	if ( NiAbs( extent[0] * absC[2][0] + extent[2] * absC[0][0] + otherExtent1 * absC[1][2] + otherExtent2 * absC[1][1] ) < ad[0] * c[2][0] - ad[2] * c[0][0] ) {
+	radius = NiAbs( ( extentA[1] * absC[2][0] + extentA[2] * absC[1][0] ) + ( otherExtent1 * absC[0][2] + otherExtent2 * absC[0][1] ) );
+	if ( ad[2] * c[1][0] - ad[1] * c[2][0] > radius ) {
 		return false;
 	}
-	if ( NiAbs( extent[0] * absC[2][1] + extent[2] * absC[0][1] + otherExtent0 * absC[1][2] + otherExtent2 * absC[1][0] ) < ad[0] * c[2][1] - ad[2] * c[0][1] ) {
+	radius = NiAbs( ( extentA[1] * absC[2][1] + extentA[2] * absC[1][1] ) + ( otherExtent0 * absC[0][2] + otherExtent2 * absC[0][0] ) );
+	if ( ad[2] * c[1][1] - ad[1] * c[2][1] > radius ) {
 		return false;
 	}
-	if ( NiAbs( extent[0] * absC[2][2] + extent[2] * absC[0][2] + otherExtent0 * absC[1][1] + otherExtent1 * absC[1][0] ) < ad[0] * c[2][2] - ad[2] * c[0][2] ) {
+	radius = NiAbs( ( extentA[1] * absC[2][2] + extentA[2] * absC[1][2] ) + ( otherExtent0 * absC[0][1] + otherExtent1 * absC[0][0] ) );
+	if ( ad[2] * c[1][2] - ad[1] * c[2][2] > radius ) {
 		return false;
 	}
 
-	if ( NiAbs( extent[0] * absC[1][0] + extent[1] * absC[0][0] + otherExtent1 * absC[2][2] + otherExtent2 * absC[2][1] ) < ad[1] * c[0][0] - ad[0] * c[1][0] ) {
+	radius = NiAbs( ( extentA[0] * absC[2][0] + extentA[2] * absC[0][0] ) + ( otherExtent1 * absC[1][2] + otherExtent2 * absC[1][1] ) );
+	if ( ad[0] * c[2][0] - ad[2] * c[0][0] > radius ) {
 		return false;
 	}
-	if ( NiAbs( extent[0] * absC[1][1] + extent[1] * absC[0][1] + otherExtent0 * absC[2][2] + otherExtent2 * absC[2][0] ) < ad[1] * c[0][1] - ad[0] * c[1][1] ) {
+	radius = NiAbs( ( extentA[0] * absC[2][1] + extentA[2] * absC[0][1] ) + ( otherExtent0 * absC[1][2] + otherExtent2 * absC[1][0] ) );
+	if ( ad[0] * c[2][1] - ad[2] * c[0][1] > radius ) {
 		return false;
 	}
-	if ( NiAbs( extent[0] * absC[1][2] + extent[1] * absC[0][2] + otherExtent0 * absC[2][1] + otherExtent1 * absC[2][0] ) < ad[1] * c[0][2] - ad[0] * c[1][2] ) {
+	radius = NiAbs( ( extentA[0] * absC[2][2] + extentA[2] * absC[0][2] ) + ( otherExtent0 * absC[1][1] + otherExtent1 * absC[1][0] ) );
+	if ( ad[0] * c[2][2] - ad[2] * c[0][2] > radius ) {
+		return false;
+	}
+
+	radius = NiAbs( ( extentA[0] * absC[1][0] + extentA[1] * absC[0][0] ) + ( otherExtent1 * absC[2][2] + otherExtent2 * absC[2][1] ) );
+	if ( ad[1] * c[0][0] - ad[0] * c[1][0] > radius ) {
+		return false;
+	}
+	radius = NiAbs( ( extentA[0] * absC[1][1] + extentA[1] * absC[0][1] ) + ( otherExtent0 * absC[2][2] + otherExtent2 * absC[2][0] ) );
+	if ( ad[1] * c[0][1] - ad[0] * c[1][1] > radius ) {
+		return false;
+	}
+	radius = NiAbs( ( extentA[0] * absC[1][2] + extentA[1] * absC[0][2] ) + ( otherExtent0 * absC[2][1] + otherExtent1 * absC[2][0] ) );
+	if ( ad[1] * c[0][2] - ad[0] * c[1][2] > radius ) {
 		return false;
 	}
 	return true;
@@ -1326,7 +1378,7 @@ Descends into both subnodes when the ray passes the box.
 */
 // FUNCTION: STBC 0x00467670
 bool OBBNode::FindRayIntersections( NiTriShape *shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection,
-							 const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, VisibleDamagePiece *&piece ) {
+							 const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, TriShapeInfo *&piece ) {
 	if ( RayIntersectsBox( localOrigin, localDirection ) ) {
 		bool hitLeft = false;
 		if ( left != NULL ) {
@@ -1348,7 +1400,7 @@ OBBNode::FindSegmentIntersections
 */
 // FUNCTION: STBC 0x00467730
 bool OBBNode::FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection,
-							 const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, VisibleDamagePiece *&piece ) {
+							 const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, TriShapeInfo *&piece ) {
 	if ( SegmentIntersectsBox( localOrigin, localDirection ) ) {
 		bool hitLeft = false;
 		if ( left != NULL ) {
@@ -1365,16 +1417,16 @@ bool OBBNode::FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &local
 
 /*
 ================
-OBBNode::VirtualSlot04
+OBBNode::AddTriangles
 ================
 */
 // FUNCTION: STBC 0x004677f0
-void OBBNode::VirtualSlot04( TriCollection *list ) {
+void OBBNode::AddTriangles( TriCollection *list ) {
 	if ( left != NULL ) {
-		left->VirtualSlot04( list );
+		left->AddTriangles( list );
 	}
 	if ( right != NULL ) {
-		right->VirtualSlot04( list );
+		right->AddTriangles( list );
 	}
 }
 
@@ -1388,21 +1440,28 @@ shape's list; otherwise the test descends into both subnodes.
 */
 // FUNCTION: STBC 0x00467820
 bool OBBNode::FindSphereIntersections( NiTriShape *shape, const NiPoint3 &localCenter, float radius, float radiusSquared,
-							 NiTArray<TriCollection *> *lists ) {
+							 NiTArray<TriCollection *> &lists ) {
 	bool hit = false;
 	if ( SphereIntersectsBox( localCenter, radiusSquared ) ) {
-		if ( Unknown4666E0( localCenter, radiusSquared ) ) {
-			TriCollection *list = TriCollection::Find( lists, shape );
+		if ( BoxInsideSphere( localCenter, radiusSquared ) ) {
+			TriCollection *list = NULL;
+			for ( unsigned int i = 0; i < lists.GetSize(); i++ ) {
+				TriCollection *candidate = lists.GetAt( i );
+				if ( candidate->shape == shape ) {
+					list = candidate;
+					break;
+				}
+			}
 			if ( list == NULL ) {
 				list = new TriCollection( shape );
-				lists->Add( list );
+				lists.Add( list );
 			}
 			if ( left != NULL ) {
-				left->VirtualSlot04( list );
+				left->AddTriangles( list );
 			}
 			if ( right != NULL ) {
 				// BUG: the left subnode's triangles are added a second time and the right's never
-				left->VirtualSlot04( list );
+				left->AddTriangles( list );
 			}
 			hit = true;
 		} else {
@@ -1466,8 +1525,8 @@ OBBNode::FindBoxIntersections
 ================
 */
 // FUNCTION: STBC 0x00467c90
-bool OBBNode::FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> *lists, int depth,
-							 Damage *callback, VisibleDamagePiece *&piece ) {
+bool OBBNode::FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> &lists, int depth,
+							 Damage *callback, TriShapeInfo *&piece ) {
 	if ( depth > 0 && !BoxIntersectsBox( box ) ) {
 		return false;
 	}
@@ -1560,10 +1619,14 @@ run and fits the box: a lone triangle's box has its first axis along the
 first edge, the second in the triangle's plane and the third along its
 normal; more triangles go through ComputeOBB. Then each triangle's plane
 is stored.
+
+The lone triangle's box is NiOBBLeaf::NiOBBLeaf's text (0x825D60, matched):
+its vertex fetch through one index local and its last line, which still
+adds to center (the member boxCenter refers to); the plane loop names its
+triangle as NiOBBNode's loops do (int triangle = indices[i]).
 ================
 */
 // FUNCTION: STBC 0x00467ee0
-// PARKED: inline budget: retail also expands the first Unitize's Length; c2trace wants about 30 more tuples of own cost (Length 57 at a share of 55, the final += at exactly 54 left), not a site change
 OBBLeaf::OBBLeaf( const unsigned short *triList, const NiPoint3 *vertices, const float *areas,
 				  const NiPoint3 *centroids, int i0, int i1, const unsigned short *order,
 				  unsigned short *indices_, NiPlane *planes_ ) : indices( indices_ ), planes( planes_ ) {
@@ -1577,9 +1640,17 @@ OBBLeaf::OBBLeaf( const unsigned short *triList, const NiPoint3 *vertices, const
 		ComputeOBB( triList, vertices, areas, centroids, i0, i1, order );
 	} else {
 		unsigned short start = 3 * indices[0];
-		const NiPoint3 &v0 = vertices[triList[start++]];
-		const NiPoint3 &v1 = vertices[triList[start++]];
-		const NiPoint3 &v2 = vertices[triList[start]];
+
+		unsigned short index = triList[start];
+		const NiPoint3 &v0 = vertices[index];
+		start++;
+
+		index = triList[start];
+		const NiPoint3 &v1 = vertices[index];
+		start++;
+
+		index = triList[start];
+		const NiPoint3 &v2 = vertices[index];
 
 		NiPoint3 &boxCenter = center;
 		NiPoint3 *boxAxis = axis;
@@ -1634,11 +1705,12 @@ OBBLeaf::OBBLeaf( const unsigned short *triList, const NiPoint3 *vertices, const
 		boxExtent[2] = halfExtent.z;
 
 		NiPoint3 middle = 0.5f * ( upper + lower );
-		boxCenter += boxAxis[0] * middle.x + boxAxis[1] * middle.y + boxAxis[2] * middle.z;
+		center += boxAxis[0] * middle.x + boxAxis[1] * middle.y + boxAxis[2] * middle.z;
 	}
 
 	for ( k = 0; k < (int)count; k++ ) {
-		const unsigned short *corner = &triList[3 * indices[k]];
+		int triangle = indices[k];
+		const unsigned short *corner = &triList[3 * triangle];
 		planes[k] = NiPlane( vertices[corner[0]], vertices[corner[1]], vertices[corner[2]] );
 	}
 }
@@ -1745,9 +1817,8 @@ keeps the first hit stops at it.
 ================
 */
 // FUNCTION: STBC 0x00468cb0
-// DRAFT: calls and branches agree; registers: retail keeps this in ESI and the pick in EBP, and loads the callback's vtable and piece before its pushes
 bool OBBLeaf::FindRayIntersections( NiTriShape *shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection,
-							 const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, VisibleDamagePiece *&piece ) {
+							 const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, TriShapeInfo *&piece ) {
 	if ( !RayIntersectsBox( localOrigin, localDirection ) ) {
 		return false;
 	}
@@ -1770,12 +1841,13 @@ bool OBBLeaf::FindRayIntersections( NiTriShape *shape, const NiPoint3 &localOrig
 		float distance;
 		float s;
 		float t;
-		if ( !RayIntersectsTriangle( localOrigin, localDirection, planes[i], vertices[corner0], vertices[corner1], vertices[corner2],
-							 pick.GetFrontOnly(), point, distance, s, t ) ) {
+		bool intersects = RayIntersectsTriangle( localOrigin, localDirection, planes[i], vertices[corner0], vertices[corner1],
+												 vertices[corner2], pick.GetFrontOnly(), point, distance, s, t );
+		NiPick::Record *record = NULL;
+		if ( !intersects ) {
 			continue;
 		}
 
-		NiPick::Record *record = NULL;
 		if ( taken ) {
 			// identity-TODO: VisibleDamage.h declares slot 1's shape, origin,
 			// normal and triangle parameters as int (slot2's header): they
@@ -1860,9 +1932,8 @@ through its slot 2.
 ================
 */
 // FUNCTION: STBC 0x00469640
-// DRAFT: calls and branches agree; registers: retail keeps this in ESI and the pick in EBP, and loads the callback's vtable and piece before its pushes
 bool OBBLeaf::FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection,
-							 const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, VisibleDamagePiece *&piece ) {
+							 const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick, Damage *callback, TriShapeInfo *&piece ) {
 	if ( !SegmentIntersectsBox( localOrigin, localDirection ) ) {
 		return false;
 	}
@@ -1885,12 +1956,13 @@ bool OBBLeaf::FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &local
 		float distance;
 		float s;
 		float t;
-		if ( !SegmentIntersectsTriangle( localOrigin, localDirection, planes[i], vertices[corner0], vertices[corner1], vertices[corner2],
-							 pick.GetFrontOnly(), point, distance, s, t ) ) {
+		bool intersects = SegmentIntersectsTriangle( localOrigin, localDirection, planes[i], vertices[corner0], vertices[corner1],
+													 vertices[corner2], pick.GetFrontOnly(), point, distance, s, t );
+		NiPick::Record *record = NULL;
+		if ( !intersects ) {
 			continue;
 		}
 
-		NiPick::Record *record = NULL;
 		if ( taken ) {
 			// identity-TODO: as slot 1's call
 			NiTriShape *hitShape = shape;
@@ -1964,11 +2036,11 @@ bool OBBLeaf::FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &local
 
 /*
 ================
-OBBLeaf::VirtualSlot04
+OBBLeaf::AddTriangles
 ================
 */
 // FUNCTION: STBC 0x00469f80
-void OBBLeaf::VirtualSlot04( TriCollection *list ) {
+void OBBLeaf::AddTriangles( TriCollection *list ) {
 	if ( count > 0 ) {
 		memcpy( &list->triangles[list->count], indices, count * sizeof( unsigned short ) );
 		list->count += count;
@@ -1985,41 +2057,55 @@ inside the sphere.
 ================
 */
 // FUNCTION: STBC 0x00469fc0
-// DRAFT: inline budget: this build runs out before the loop's list (NiPointer's constructor, SetAtGrow and DecRefCount out of line), where retail expands everything but the first site's SetSize and SetAt
+// PARKED: inline budget: the call set is retail's but for the first site's NiPointer::operator=, whose DecRefCount (cost 68) gets share 66 and stays out of line; c2trace --whatif: own cost +25 tuples, or one fewer site after it (that one costs the second site's SetSize)
 bool OBBLeaf::FindSphereIntersections( NiTriShape *shape, const NiPoint3 &localCenter, float radius, float radiusSquared,
-							 NiTArray<TriCollection *> *lists ) {
+							 NiTArray<TriCollection *> &lists ) {
 	bool hit = false;
 	if ( SphereIntersectsBox( localCenter, radiusSquared ) ) {
-		if ( Unknown4666E0( localCenter, radiusSquared ) ) {
-			TriCollection *list = TriCollection::Find( lists, shape );
+		if ( BoxInsideSphere( localCenter, radiusSquared ) ) {
+			TriCollection *list = NULL;
+			for ( unsigned int i = 0; i < lists.GetSize(); i++ ) {
+				TriCollection *candidate = lists.GetAt( i );
+				if ( candidate->shape == shape ) {
+					list = candidate;
+					break;
+				}
+			}
 			if ( list == NULL ) {
 				list = new TriCollection( shape );
 				list->shape = shape;	// BUG: redundant: the constructor stored the shape
-				lists->Add( list );
+				lists.Add( list );
 			}
-			OBBLeaf::VirtualSlot04( list );
+			OBBLeaf::AddTriangles( list );
 		} else {
 			NiTriShapeData *data = shape->GetShapeData();
 			const NiPoint3 *vertices = data->GetVertices();
 			const unsigned short *triList = data->GetTriList();
 			TriCollection *list = NULL;
 			for ( unsigned int i = 0; i < count; i++ ) {
-				if ( (float)fabs( planes[i].Distance( localCenter ) ) <= radius ) {
+				if ( NiAbs( planes[i].Distance( localCenter ) ) <= radius ) {
 					unsigned int first = 3 * indices[i];
-					const NiPoint3 &v0 = vertices[triList[first]];
-					const NiPoint3 &v1 = vertices[triList[first + 1]];
-					const NiPoint3 &v2 = vertices[triList[first + 2]];
+					unsigned short corner0 = triList[first++];
+					unsigned short corner1 = triList[first++];
+					unsigned short corner2 = triList[first];
 					float s;
 					float t;
-					if ( ( v0 - localCenter ).SqrLength() <= radiusSquared || ( v1 - localCenter ).SqrLength() <= radiusSquared
-						 || ( v2 - localCenter ).SqrLength() <= radiusSquared
-						 || SquaredDistanceToTri( localCenter, v0, v1, v2, s, t ) <= radiusSquared ) {
+					if ( ( vertices[corner0] - localCenter ).SqrLength() <= radiusSquared
+						 || ( vertices[corner1] - localCenter ).SqrLength() <= radiusSquared
+						 || ( vertices[corner2] - localCenter ).SqrLength() <= radiusSquared
+						 || SquaredDistanceToTri( localCenter, vertices[corner0], vertices[corner1], vertices[corner2], s, t ) <= radiusSquared ) {
 						hit = true;
 						if ( list == NULL ) {
-							list = TriCollection::Find( lists, shape );
+							for ( unsigned int j = 0; j < lists.GetSize(); j++ ) {
+								TriCollection *candidate = lists.GetAt( j );
+								if ( candidate->shape == shape ) {
+									list = candidate;
+									break;
+								}
+							}
 							if ( list == NULL ) {
 								list = new TriCollection( shape );
-								lists->Add( list );
+								lists.Add( list );
 							}
 						}
 						list->triangles[list->count++] = indices[i];
@@ -2043,7 +2129,7 @@ centre of the six corners, in world space, to the recorder.
 ================
 */
 // FUNCTION: STBC 0x0046a420
-// DRAFT: inline budget: the call set is retail's but for one NiPoint3 constructor (0x414540): the hit point's LocalToWorldPoint expands its operator*'s constructor with a share of 50 where retail's is under 47 (about 19 fewer units left before that site); frame 0xC0 against 0x124
+// PARKED: register and schedule: the right subtree's GetRight() result is loaded into esi (other's register, dead after) where retail loads it into ecx at the push, and the three triangle pointers are stored in another order (triangle[1] first); calls, branches and frame are retail's
 bool OBBLeaf::FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBNode *other, CollisionRecorder *recorder, Damage *damage, Damage *otherDamage ) {
 	bool hit = false;
 	if ( other->GetLeft() == NULL && other->GetRight() != NULL ) {
@@ -2098,14 +2184,14 @@ bool OBBLeaf::FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherSha
 				if ( otherRemovedTriangles != NULL && otherRemovedTriangles->IsSet( otherLeaf->indices[i] ) ) {
 					continue;
 				}
-				const unsigned short *otherCorner = &otherTriList[3 * otherLeaf->indices[i]];
-				if ( otherRemovedVertices != NULL && ( otherRemovedVertices->IsSet( otherCorner[0] ) || otherRemovedVertices->IsSet( otherCorner[1] )
-													   || otherRemovedVertices->IsSet( otherCorner[2] ) ) ) {
+				unsigned int otherCorner = 3 * otherLeaf->indices[i];
+				if ( otherRemovedVertices != NULL && ( otherRemovedVertices->IsSet( otherTriList[otherCorner] ) || otherRemovedVertices->IsSet( otherTriList[otherCorner + 1] )
+													   || otherRemovedVertices->IsSet( otherTriList[otherCorner + 2] ) ) ) {
 					continue;
 				}
-				otherCorners[0] = otherVertices[otherCorner[0]];
-				otherCorners[1] = otherVertices[otherCorner[1]];
-				otherCorners[2] = otherVertices[otherCorner[2]];
+				otherCorners[0] = otherVertices[otherTriList[otherCorner]];
+				otherCorners[1] = otherVertices[otherTriList[otherCorner + 1]];
+				otherCorners[2] = otherVertices[otherTriList[otherCorner + 2]];
 				otherCorners[0] = TGModelUtils::LocalToLocalPoint( otherShape, shape, otherCorners[0] );
 				otherCorners[1] = TGModelUtils::LocalToLocalPoint( otherShape, shape, otherCorners[1] );
 				otherCorners[2] = TGModelUtils::LocalToLocalPoint( otherShape, shape, otherCorners[2] );
@@ -2114,17 +2200,18 @@ bool OBBLeaf::FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherSha
 					if ( removedTriangles != NULL && removedTriangles->IsSet( indices[j] ) ) {
 						continue;
 					}
-					const unsigned short *corner = &triList[3 * indices[j]];
-					if ( removedVertices != NULL && ( removedVertices->IsSet( corner[0] ) || removedVertices->IsSet( corner[1] )
-													  || removedVertices->IsSet( corner[2] ) ) ) {
+					unsigned int corner = 3 * indices[j];
+					if ( removedVertices != NULL && ( removedVertices->IsSet( triList[corner] ) || removedVertices->IsSet( triList[corner + 1] )
+													  || removedVertices->IsSet( triList[corner + 2] ) ) ) {
 						continue;
 					}
-					corners[0] = vertices[corner[0]];
-					corners[1] = vertices[corner[1]];
-					corners[2] = vertices[corner[2]];
+					corners[0] = vertices[triList[corner]];
+					corners[1] = vertices[triList[corner + 1]];
+					corners[2] = vertices[triList[corner + 2]];
 					if ( TriIntersectsTri( triangle, otherTriangle ) ) {
-						NiPoint3 center = ( otherCorners[0] + otherCorners[1] + otherCorners[2] + corners[0] + corners[1] + corners[2] ) * ( 1.0f / 6.0f );
-						NiPoint3 point = TGModelUtils::LocalToWorldPoint( shape, center );
+						NiPoint3 center = ( otherCorners[0] + otherCorners[1] + otherCorners[2] + corners[0] + corners[1] + corners[2] ) / 6.0f;
+						NiPoint3 point;
+						point = TGModelUtils::LocalToWorldPoint( shape, center );
 						recorder->AddPoint( new NiPoint3( point ) );
 						return true;
 					}
@@ -2145,17 +2232,23 @@ renumber, against the box.
 ================
 */
 // FUNCTION: STBC 0x0046ac60
-// DRAFT: inline budget: retail expands the second site's SetAt inline (the first calls SetSize and SetAt out of line, as here); the corner reads and the callback's argument pushes are scheduled differently
-bool OBBLeaf::FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> *lists, int depth,
-							 Damage *callback, VisibleDamagePiece *&piece ) {
+bool OBBLeaf::FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> &lists, int depth,
+							 Damage *callback, TriShapeInfo *&piece ) {
 	bool hit = false;
 	if ( depth <= 0 ) {
-		TriCollection *list = TriCollection::Find( lists, shape );
+		TriCollection *list = NULL;
+		for ( unsigned int i = 0; i < lists.GetSize(); i++ ) {
+			TriCollection *candidate = lists.GetAt( i );
+			if ( candidate->shape == shape ) {
+				list = candidate;
+				break;
+			}
+		}
 		if ( list == NULL ) {
 			list = new TriCollection( shape );
-			lists->Add( list );
+			lists.Add( list );
 		}
-		OBBLeaf::VirtualSlot04( list );
+		OBBLeaf::AddTriangles( list );
 		return count != 0;
 	}
 	if ( BoxIntersectsBox( box ) ) {
@@ -2165,19 +2258,25 @@ bool OBBLeaf::FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArra
 		TriCollection *list = NULL;
 		for ( unsigned int i = 0; i < count; i++ ) {
 			unsigned int first = 3 * indices[i];
-			unsigned short corner0 = triList[first];
-			unsigned short corner1 = triList[first + 1];
-			unsigned short corner2 = triList[first + 2];
+			unsigned short corner0 = triList[first++];
+			unsigned short corner1 = triList[first++];
+			unsigned short corner2 = triList[first];
 			if ( callback != NULL ) {
 				callback->Preprocess( shape, indices[i], &corner0, &corner1, &corner2, &piece );
 			}
 			if ( BoxIntersectsTri( box, vertices[corner0], vertices[corner1], vertices[corner2] ) ) {
 				if ( list == NULL ) {
 					hit = true;
-					list = TriCollection::Find( lists, shape );
+					for ( unsigned int j = 0; j < lists.GetSize(); j++ ) {
+						TriCollection *candidate = lists.GetAt( j );
+						if ( candidate->shape == shape ) {
+							list = candidate;
+							break;
+						}
+					}
 					if ( list == NULL ) {
 						list = new TriCollection( shape );
-						lists->Add( list );
+						lists.Add( list );
 					}
 				}
 				list->triangles[list->count++] = indices[i];
@@ -2364,7 +2463,7 @@ with an edge.
 ================
 */
 // FUNCTION: STBC 0x0046b5a0
-// DRAFT: branches and returns close (retail shares three of the return-false exits); x87: retail keeps the normal's third projection on the FPU and sums the radius from it, and projects diff on the normal z first
+// DRAFT: the face tests' blocks and shared return-false exits are retail's on the first axis; the second and third axes' first test is written extent < diff as retail compares it (fld extent; fcomp diff); left: their inner positive-side tests load the extent onto the FPU (fld extent; fcompp), so retail's negative arm jumps into that tail, which the operand keys decide, not the text; one slot for the three diffs; the normal's third projection kept on the FPU; diff projected on the normal z first
 bool OBBLeaf::BoxIntersectsTri( const NiBox &box, const NiPoint3 &v0, const NiPoint3 &v1, const NiPoint3 &v2 ) {
 	NiPoint3 edge0 = v1 - v0;
 	NiPoint3 edge1 = v2 - v0;
@@ -2391,84 +2490,114 @@ bool OBBLeaf::BoxIntersectsTri( const NiBox &box, const NiPoint3 &v0, const NiPo
 	float edge00 = edge0.Dot( box.axis[0] );
 	float edge10 = edge1.Dot( box.axis[0] );
 	if ( diff0 > box.extent[0] ) {
-		float least;
-		if ( edge00 < 0.0f ) {
-			least = ( edge10 <= edge00 ) ? edge10 : edge00;
-		} else if ( edge10 < 0.0f ) {
-			least = edge10;
+		if ( edge00 >= 0.0f ) {
+			if ( edge10 >= 0.0f ) {
+				return false;
+			}
+			if ( diff0 + edge10 > box.extent[0] ) {
+				return false;
+			}
+		} else if ( edge10 > edge00 ) {
+			if ( diff0 + edge00 > box.extent[0] ) {
+				return false;
+			}
 		} else {
-			return false;
-		}
-		if ( diff0 + least > box.extent[0] ) {
-			return false;
+			if ( diff0 + edge10 > box.extent[0] ) {
+				return false;
+			}
 		}
 	} else if ( diff0 < -box.extent[0] ) {
-		float most;
-		if ( edge00 > 0.0f ) {
-			most = ( edge10 < edge00 ) ? edge00 : edge10;
-		} else if ( edge10 > 0.0f ) {
-			most = edge10;
+		if ( edge00 <= 0.0f ) {
+			if ( edge10 <= 0.0f ) {
+				return false;
+			}
+			if ( diff0 + edge10 < -box.extent[0] ) {
+				return false;
+			}
+		} else if ( edge10 < edge00 ) {
+			if ( diff0 + edge00 < -box.extent[0] ) {
+				return false;
+			}
 		} else {
-			return false;
-		}
-		if ( diff0 + most < -box.extent[0] ) {
-			return false;
+			if ( diff0 + edge10 < -box.extent[0] ) {
+				return false;
+			}
 		}
 	}
 	float diff1 = diff.Dot( box.axis[1] );
 	float edge01 = edge0.Dot( box.axis[1] );
 	float edge11 = edge1.Dot( box.axis[1] );
-	if ( diff1 > box.extent[1] ) {
-		float least;
-		if ( edge01 < 0.0f ) {
-			least = ( edge11 <= edge01 ) ? edge11 : edge01;
-		} else if ( edge11 < 0.0f ) {
-			least = edge11;
+	if ( box.extent[1] < diff1 ) {
+		if ( edge01 >= 0.0f ) {
+			if ( edge11 >= 0.0f ) {
+				return false;
+			}
+			if ( diff1 + edge11 > box.extent[1] ) {
+				return false;
+			}
+		} else if ( edge11 > edge01 ) {
+			if ( diff1 + edge01 > box.extent[1] ) {
+				return false;
+			}
 		} else {
-			return false;
-		}
-		if ( diff1 + least > box.extent[1] ) {
-			return false;
+			if ( diff1 + edge11 > box.extent[1] ) {
+				return false;
+			}
 		}
 	} else if ( diff1 < -box.extent[1] ) {
-		float most;
-		if ( edge01 > 0.0f ) {
-			most = ( edge11 < edge01 ) ? edge01 : edge11;
-		} else if ( edge11 > 0.0f ) {
-			most = edge11;
+		if ( edge01 <= 0.0f ) {
+			if ( edge11 <= 0.0f ) {
+				return false;
+			}
+			if ( diff1 + edge11 < -box.extent[1] ) {
+				return false;
+			}
+		} else if ( edge11 < edge01 ) {
+			if ( diff1 + edge01 < -box.extent[1] ) {
+				return false;
+			}
 		} else {
-			return false;
-		}
-		if ( diff1 + most < -box.extent[1] ) {
-			return false;
+			if ( diff1 + edge11 < -box.extent[1] ) {
+				return false;
+			}
 		}
 	}
 	float diff2 = diff.Dot( box.axis[2] );
 	float edge02 = edge0.Dot( box.axis[2] );
 	float edge12 = edge1.Dot( box.axis[2] );
-	if ( diff2 > box.extent[2] ) {
-		float least;
-		if ( edge02 < 0.0f ) {
-			least = ( edge12 <= edge02 ) ? edge12 : edge02;
-		} else if ( edge12 < 0.0f ) {
-			least = edge12;
+	if ( box.extent[2] < diff2 ) {
+		if ( edge02 >= 0.0f ) {
+			if ( edge12 >= 0.0f ) {
+				return false;
+			}
+			if ( diff2 + edge12 > box.extent[2] ) {
+				return false;
+			}
+		} else if ( edge12 > edge02 ) {
+			if ( diff2 + edge02 > box.extent[2] ) {
+				return false;
+			}
 		} else {
-			return false;
-		}
-		if ( diff2 + least > box.extent[2] ) {
-			return false;
+			if ( diff2 + edge12 > box.extent[2] ) {
+				return false;
+			}
 		}
 	} else if ( diff2 < -box.extent[2] ) {
-		float most;
-		if ( edge02 > 0.0f ) {
-			most = ( edge12 < edge02 ) ? edge02 : edge12;
-		} else if ( edge12 > 0.0f ) {
-			most = edge12;
+		if ( edge02 <= 0.0f ) {
+			if ( edge12 <= 0.0f ) {
+				return false;
+			}
+			if ( diff2 + edge12 < -box.extent[2] ) {
+				return false;
+			}
+		} else if ( edge12 < edge02 ) {
+			if ( diff2 + edge02 < -box.extent[2] ) {
+				return false;
+			}
 		} else {
-			return false;
-		}
-		if ( diff2 + most < -box.extent[2] ) {
-			return false;
+			if ( diff2 + edge12 < -box.extent[2] ) {
+				return false;
+			}
 		}
 	}
 

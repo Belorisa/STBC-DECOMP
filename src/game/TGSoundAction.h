@@ -83,7 +83,7 @@ protected:
 	float			volume;					// 0x30
 	NiPointer<NiNode>	node;				// 0x34 the node the sound is attached to, or NULL
 	long			savedNode;				// 0x38 the node's address when saved, until PostFixUp (invented name)
-	long			playingID;				// 0x3C the sound playing, or the invalid ID (unknown896A9C)
+	long			playingID;				// 0x3C the sound playing, or the invalid ID (PSID_INVALID)
 	bool			usePriority;			// 0x40 set by SetPriority
 
 	// Declared for the SWIG wrappers that call them.

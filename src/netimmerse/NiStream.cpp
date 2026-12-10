@@ -108,7 +108,7 @@ static char lastClassName[256];
 NiStream::NiStream
 
 An empty stream: no streams attached, an empty link ID map, and its own
-map at unknown70. Clears the last load error.
+map imagePalette. Clears the last load error.
 ================
 */
 // FUNCTION: STBC 0x816C60
@@ -127,10 +127,10 @@ NiStream::NiStream() : linkIDs( 1024, 1024 ) {
 	assert( hash );
 	memset( hash, 0, linkIDHashSize * sizeof( NiLinkIDItem * ) );
 	linkIDCount = 0;
-	unknown3C = false;
+	debugLoad = false;
 	fileName = 0;
-	unknown6C = true;
-	unknown70 = new NiTStringMap<NiPointer<NiImage> >;
+	ownsImagePalette = true;
+	imagePalette = new NiTStringMap<NiPointer<NiImage> >;
 	loadRecord = 0;
 	errorCode = 0;
 	errorMessage[0] = 0;
@@ -153,8 +153,8 @@ NiStream::~NiStream() {
 	delete [] hash;
 	delete [] buffer;
 	delete [] fileName;
-	if ( unknown6C ) {
-		delete unknown70;
+	if ( ownsImagePalette ) {
+		delete imagePalette;
 	}
 }
 
@@ -490,7 +490,7 @@ bool NiStream::LoadStream() {
 		object = GetLinkObject( i );
 		object->PostLinkObject();
 	}
-	if ( unknown3C ) {
+	if ( debugLoad ) {
 		bool successful = DebugLoadSuccessful();
 		assert( successful );
 	}
@@ -786,7 +786,7 @@ Reading the file ends by putting the memory copy behind the input stream.
 ================
 */
 // FUNCTION: STBC 0x818560
-NiStream::LoadState NiStream::LoadChunk( unsigned int bytes ) {
+unsigned int NiStream::LoadChunk( unsigned int bytes ) {
 	if ( loadBufferLeft > 0 ) {
 		if ( !bytes ) {
 			bytes = defaultChunkSize;
@@ -994,20 +994,20 @@ its map), or with NULL goes back to a map of its own, created anew.
 */
 // FUNCTION: STBC 0x818B00
 void NiStream::SetImagePalette( NiTStringMap<NiPointer<NiImage> > *map ) {
-	if ( unknown70 != map ) {
+	if ( imagePalette != map ) {
 		if ( map != NULL ) {
-			if ( unknown6C ) {
-				delete unknown70;
+			if ( ownsImagePalette ) {
+				delete imagePalette;
 			}
-			unknown6C = false;
+			ownsImagePalette = false;
 		} else {
-			if ( unknown6C ) {
+			if ( ownsImagePalette ) {
 				return;
 			}
-			unknown6C = true;
+			ownsImagePalette = true;
 			map = new NiTStringMap<NiPointer<NiImage> >;
 		}
-		unknown70 = map;
+		imagePalette = map;
 	}
 }
 
@@ -1019,8 +1019,8 @@ The map keeps a reference to the image.
 ================
 */
 // FUNCTION: STBC 0x818BE0
-void NiStream::SetImage( const char *name, NiImage *image ) {
-	unknown70->SetAt( name, image );
+void NiStream::SetImage( char *name, NiImage *image ) {
+	imagePalette->SetAt( name, image );
 }
 
 /*
@@ -1031,9 +1031,9 @@ NULL when no image is kept under the name.
 ================
 */
 // FUNCTION: STBC 0x818C10
-NiImage *NiStream::GetImage( const char *name ) {
+NiImage *NiStream::GetImage( char *name ) {
 	NiPointer<NiImage> image;
-	if ( unknown70->GetAt( name, image ) ) {
+	if ( imagePalette->GetAt( name, image ) ) {
 		return image;
 	}
 	return 0;

@@ -273,7 +273,7 @@ The dialog handlers are broadcast handlers added with the dialogs.
 */
 // FUNCTION: STBC 0x004956f0
 void BackgroundEditor::RegisterHandlers( void ) {
-	AddMethodHandlerForClass( &classHandlers, ET_BACKGROUND_EDITOR_MENU, "BackgroundEditor::MenuHandler" );
+	AddMethodHandlerForClass( &classHandlers, ET_BACKGROUND_MENU, "BackgroundEditor::MenuHandler" );
 }
 
 /*
@@ -560,18 +560,18 @@ The editor's own entries after every editor's.
 // FUNCTION: STBC 0x00495c40
 void BackgroundEditor::CreateMenu( char *title ) {
 	Editor::CreateMenu( title );
-	AddMenuButton( "Create Backdrop", ET_BACKGROUND_EDITOR_MENU, BEM_CREATE_BACKDROP, 1.0f );
-	AddMenuButton( "Set Orientation", ET_BACKGROUND_EDITOR_MENU, BEM_SET_ORIENTATION, 1.0f );
-	AddMenuButton( "+ Polys", ET_BACKGROUND_EDITOR_MENU, BEM_MORE_POLYS, 0.5f );
-	AddMenuButton( "- Polys", ET_BACKGROUND_EDITOR_MENU, BEM_FEWER_POLYS, 0.5f );
-	AddMenuButton( "+ Horiz Span", ET_BACKGROUND_EDITOR_MENU, BEM_WIDER_HORIZONTAL_SPAN, 0.5f );
-	AddMenuButton( "- Horiz Span", ET_BACKGROUND_EDITOR_MENU, BEM_NARROWER_HORIZONTAL_SPAN, 0.5f );
-	AddMenuButton( "+ Vert Span", ET_BACKGROUND_EDITOR_MENU, BEM_WIDER_VERTICAL_SPAN, 0.5f );
-	AddMenuButton( "- Vert Span", ET_BACKGROUND_EDITOR_MENU, BEM_NARROWER_VERTICAL_SPAN, 0.5f );
-	AddMenuButton( "+ Tiling", ET_BACKGROUND_EDITOR_MENU, BEM_MORE_TILING, 0.5f );
-	AddMenuButton( "- Tiling", ET_BACKGROUND_EDITOR_MENU, BEM_LESS_TILING, 0.5f );
-	AddMenuButton( "Move Back", ET_BACKGROUND_EDITOR_MENU, BEM_MOVE_BACK, 0.5f );
-	AddMenuButton( "Move Frwd", ET_BACKGROUND_EDITOR_MENU, BEM_MOVE_FORWARD, 0.5f );
+	AddMenuButton( "Create Backdrop", ET_BACKGROUND_MENU, BEM_CREATE_BACKDROP, 1.0f );
+	AddMenuButton( "Set Orientation", ET_BACKGROUND_MENU, BEM_SET_ORIENTATION, 1.0f );
+	AddMenuButton( "+ Polys", ET_BACKGROUND_MENU, BEM_MORE_POLYS, 0.5f );
+	AddMenuButton( "- Polys", ET_BACKGROUND_MENU, BEM_FEWER_POLYS, 0.5f );
+	AddMenuButton( "+ Horiz Span", ET_BACKGROUND_MENU, BEM_WIDER_HORIZONTAL_SPAN, 0.5f );
+	AddMenuButton( "- Horiz Span", ET_BACKGROUND_MENU, BEM_NARROWER_HORIZONTAL_SPAN, 0.5f );
+	AddMenuButton( "+ Vert Span", ET_BACKGROUND_MENU, BEM_WIDER_VERTICAL_SPAN, 0.5f );
+	AddMenuButton( "- Vert Span", ET_BACKGROUND_MENU, BEM_NARROWER_VERTICAL_SPAN, 0.5f );
+	AddMenuButton( "+ Tiling", ET_BACKGROUND_MENU, BEM_MORE_TILING, 0.5f );
+	AddMenuButton( "- Tiling", ET_BACKGROUND_MENU, BEM_LESS_TILING, 0.5f );
+	AddMenuButton( "Move Back", ET_BACKGROUND_MENU, BEM_MOVE_BACK, 0.5f );
+	AddMenuButton( "Move Frwd", ET_BACKGROUND_MENU, BEM_MOVE_FORWARD, 0.5f );
 }
 
 /*

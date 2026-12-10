@@ -145,10 +145,14 @@ TorpedoGraphic::TorpedoGraphic( char *coreTexture, TGColorA *coreColor, float co
 	vertices[3] = NiPoint3( -0.5f, 0.5f, 0.0f );
 
 	NiPoint2 *textures = new NiPoint2[4];
-	textures[0] = NiPoint2( 0.0f, 0.0f );
-	textures[1] = NiPoint2( 0.0f, 1.0f );
-	textures[2] = NiPoint2( 1.0f, 1.0f );
-	textures[3] = NiPoint2( 1.0f, 0.0f );
+	textures[0].x = 0.0f;
+	textures[0].y = 0.0f;
+	textures[1].x = 0.0f;
+	textures[1].y = 1.0f;
+	textures[2].x = 1.0f;
+	textures[2].y = 1.0f;
+	textures[3].x = 1.0f;
+	textures[3].y = 0.0f;
 
 	unsigned short *triangles = new unsigned short[6];
 	triangles[0] = 0;
@@ -160,7 +164,7 @@ TorpedoGraphic::TorpedoGraphic( char *coreTexture, TGColorA *coreColor, float co
 
 	NiTriShape *glow = new NiTriShape( 4, vertices, NULL, NULL, textures, 2, triangles );
 	GlowPass *glowPass = new GlowPass;
-	glowPass->unknown14 = false;
+	glowPass->skipGlow = false;
 	glow->PrependExtraData( glowPass );
 	NiTriShape *core = (NiTriShape *)glow->Clone();
 
@@ -191,7 +195,7 @@ TorpedoGraphic::TorpedoGraphic( char *coreTexture, TGColorA *coreColor, float co
 	core->AttachProperty( vertexColor );
 
 	glowPass = new GlowPass;
-	glowPass->unknown14 = true;
+	glowPass->skipGlow = true;
 	core->PrependExtraData( glowPass );
 
 	NiAlphaProperty *alpha = new NiAlphaProperty;
@@ -302,7 +306,7 @@ TorpedoGraphic::TorpedoGraphic( char *coreTexture, TGColorA *coreColor, float co
 	AttachChild( flares, false );
 
 	glowPass = new GlowPass;
-	glowPass->unknown14 = false;
+	glowPass->skipGlow = false;
 	flares->PrependExtraData( glowPass );
 
 	TorpedoController *controller = new TorpedoController( coreRotationSpeed, this, glowMinScale, glowMaxScale, glowPulseRate,

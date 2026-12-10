@@ -24,8 +24,9 @@ class TGMatrix3;
 
 // Where the ray from start along direction meets the sphere: the number of
 // meeting points (0 to 2), written to hit1 and hit2. Called by the ship,
-// torpedo and AI code; no string names it.
-int		Unknown4570D0( const NiPoint3 &start, const NiPoint3 &direction, const NiPoint3 &center, float radius, NiPoint3 *hit1, NiPoint3 *hit2 );
+// torpedo and AI code. The name is invented, after the SWIG wrapper
+// TGGeomUtils_LineSphereIntersection, whose inline calls it.
+int		LineSphereIntersect( const NiPoint3 &start, const NiPoint3 &direction, const NiPoint3 &center, float radius, NiPoint3 *hit1, NiPoint3 *hit2 );
 
 class TGPoint3 : public NiPoint3 {
 public:

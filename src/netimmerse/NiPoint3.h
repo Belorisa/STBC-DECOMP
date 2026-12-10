@@ -276,20 +276,28 @@ NiPoint3::UnitizeVector
 
 Scales the vector to unit length with the table's square root (see
 UnitizeVectors); a zero vector stays zero. Gamebryo 1.2.2: NiPoint3::UnitizeVector.
+The locals are declared first, in the lineage's order (fLeng, pUIRep,
+sExp), and the squared length assigned after: the order numbers them, which
+decides the x87 operand order at the first scaling where it is expanded
+(NiTriStripData::CalculateNormals). The two ifs are unbraced as the
+lineage writes them (byte-neutral today; a brace pair is two units of
+inline cost).
 ================
 */
 // FUNCTION: STBC 0x80D870 ?UnitizeVector@NiPoint3@@SAXAAV1@@Z @netimmerse/NiTriStripData
 inline void NiPoint3::UnitizeVector( NiPoint3 &vector ) {
-	float length = vector.x * vector.x + vector.y * vector.y + vector.z * vector.z;
+	float length;
 	unsigned int *rep = (unsigned int *)&length;
-	if ( !( *rep ) ) {
+	short exponent;
+
+	length = vector.x * vector.x + vector.y * vector.y + vector.z * vector.z;
+	if ( !( *rep ) )
 		length = 0.0f;
-	} else {
-		short exponent = ( *rep >> 23 ) - 127;
+	else {
+		exponent = ( *rep >> 23 ) - 127;
 		*rep &= 0x7FFFFF;
-		if ( exponent & 1 ) {
+		if ( exponent & 1 )
 			*rep |= 0x800000;
-		}
 		exponent >>= 1;
 		*rep = sqrtTable[*rep >> 16] | ( ( exponent + 127 ) << 23 );
 		length = 1.0f / length;
@@ -304,20 +312,23 @@ inline void NiPoint3::UnitizeVector( NiPoint3 &vector ) {
 NiPoint3::VectorLength
 
 The vector's length by the table's square root (see UnitizeVectors); 0
-for a zero vector. Gamebryo 1.2.2: NiPoint3::VectorLength.
+for a zero vector. Gamebryo 1.2.2: NiPoint3::VectorLength, its ifs
+unbraced as UnitizeVector's.
 ================
 */
 inline float NiPoint3::VectorLength( NiPoint3 &vector ) {
-	float length = vector.x * vector.x + vector.y * vector.y + vector.z * vector.z;
+	float length;
 	unsigned int *rep = (unsigned int *)&length;
-	if ( !( *rep ) ) {
+	short exponent;
+
+	length = vector.x * vector.x + vector.y * vector.y + vector.z * vector.z;
+	if ( !( *rep ) )
 		return 0.0f;
-	} else {
-		short exponent = ( *rep >> 23 ) - 127;
+	else {
+		exponent = ( *rep >> 23 ) - 127;
 		*rep &= 0x7FFFFF;
-		if ( exponent & 1 ) {
+		if ( exponent & 1 )
 			*rep |= 0x800000;
-		}
 		exponent >>= 1;
 		*rep = sqrtTable[*rep >> 16] | ( ( exponent + 127 ) << 23 );
 		return length;

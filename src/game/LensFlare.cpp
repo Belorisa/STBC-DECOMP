@@ -289,17 +289,17 @@ radius the wave gives that angle at the time.
 ================
 */
 // FUNCTION: STBC 0x004e1d30
-// DRAFT: register allocation: retail copies the rate and amplitude to the frame and walks the vertices in ECX without saving EDI; the arithmetic and loop match
 void LensFlareController::Update( float time ) {
 	if ( lastUpdate != time ) {
 		lastUpdate = time;
+		float waveRate = rate;
+		float waveAmplitude = amplitude;
 		NiTriShape *shape = (NiTriShape *)target;
-		NiPoint3 *vertices = shape->GetShapeData()->GetVertices();
 		int sides = ( shape->GetShapeData()->GetVertexCount() - 1 ) / 2;
+		NiPoint3 *vertices = shape->GetShapeData()->GetVertices();
 		float step = NI_TWO_PI / sides;
 		float angle = 0.0f;
-		float phase = rate * time;
-		float scale = (float)sin( phase + angle ) * amplitude + 1.0f;
+		float scale = (float)sin( waveRate * time + angle ) * waveAmplitude + 1.0f;
 		float s = (float)sin( angle );
 		float c = (float)cos( angle );
 		for ( int i = 0; i < sides; i++ ) {
@@ -308,7 +308,7 @@ void LensFlareController::Update( float time ) {
 			angle += step;
 			s = (float)sin( angle );
 			c = (float)cos( angle );
-			scale = (float)sin( phase + angle ) * amplitude + 1.0f;
+			scale = (float)sin( waveRate * time + angle ) * waveAmplitude + 1.0f;
 			vertices[i * 2 + 2].x = c * scale;
 			vertices[i * 2 + 2].y = s * scale;
 		}
@@ -421,7 +421,7 @@ screen with the angle.
 ================
 */
 // FUNCTION: STBC 0x004e22f0
-// DRAFT: the pick loops' layout is retail's; left: retail's switch tail merge keeps the first positive and negative axis case's copy (ours the last), case 6's NiPoint3 temporary is a call in retail (its share at operator- is 47, retail needs 46 or less) and the temporaries sit 4 bytes apart
+// DRAFT: the pick loops' layout and case 6's out-of-line NiPoint3 temporary are retail's; left: retail's switch tail merge keeps the first positive and negative axis case's copy (ours the last), and operator+'s nested ctor at position inlines (share 47, retail needs 46 or less: one more site after it)
 void LensFlareNode::OnPreDisplay( NiCamera *camera ) {
 	ObjectClass *source = set->GetObjectByID( sourceID );
 	if ( source != NULL ) {
@@ -483,7 +483,7 @@ void LensFlareNode::OnPreDisplay( NiCamera *camera ) {
 						while ( true ) {
 							if ( !object->IsTypeOf( CT_BACKDROP ) && object != source
 								&& object->PickRay( &camera->GetWorldLocation(), toSource, &pick )
-								&& pick.GetRecord( 0 )->GetDistance() <= 1.0f ) {
+								&& pick.GetResults().GetAt( 0 )->GetDistance() <= 1.0f ) {
 								step = 0.15f;
 								break;
 							}
@@ -740,17 +740,17 @@ draws.
 ================
 */
 // FUNCTION: STBC 0x004e31b0
-// DRAFT: inline budget: retail releases the old node through DecRefCount out of line; the per-image loop walks the two value arrays with one pointer difference
 void LensFlare::Build( void ) {
 	LensFlareNode *flareNode = new LensFlareNode( set );
 	node = flareNode;
+	NiTListIterator pos = images.GetHeadPos();
 	flareNode->SetSource( sourceID, sourceAxis );
 
-	NiTListIterator pos = images.GetHeadPos();
 	float *imagePositions = new float[images.GetSize()];
 	float *imageSizes = new float[images.GetSize()];
-	flareNode->positions = imagePositions;
-	flareNode->sizes = imageSizes;
+	// MATCH-PENDING: R17, exact only through the invented LensFlareNode::SetPositions and SetSizes (LensFlare.h): the two more inline sites after the node assignment drop NiPointer's share for the old node's DecRefCount to 64, under its cost of 68 (retail calls it out of line, 0x40CFE0); no evidence shows them
+	flareNode->SetPositions( imagePositions );
+	flareNode->SetSizes( imageSizes );
 	int i = 0;
 	while ( pos ) {
 		LensFlareImage *flare = images.GetNext( pos );

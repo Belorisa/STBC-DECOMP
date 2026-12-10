@@ -398,7 +398,7 @@ center. A null target only sets the flag that the weapons are to fire.
 */
 // FUNCTION: STBC 0x00584390
 void WeaponSystem::StartFiringAtTarget( ObjectClass *target, NiPoint3 *offset ) {
-	if ( IsDisabled() || !on ) {
+	if ( IsDisabled() || !IsOn() ) {
 		return;
 	}
 	if ( target == NULL ) {
@@ -437,7 +437,7 @@ Forgets the targets and stops every weapon.
 void WeaponSystem::StopFiring( void ) {
 	tryingToFire = false;
 	ClearTargetList();
-	for ( int i = 0; i < numChildSubsystems; i++ ) {
+	for ( int i = 0; i < GetNumChildSubsystems(); i++ ) {
 		GetWeapon( i )->StopFiring();
 	}
 }
@@ -453,7 +453,7 @@ with no target left the system stops trying to fire.
 // FUNCTION: STBC 0x005845a0
 void WeaponSystem::StopFiringAtTarget( ObjectClass *target ) {
 	if ( target != NULL ) {
-		for ( int i = 0; i < numChildSubsystems; i++ ) {
+		for ( int i = 0; i < GetNumChildSubsystems(); i++ ) {
 			Weapon *weapon = GetWeapon( i );
 			if ( weapon->GetTargetID() == target->GetObjID() ) {
 				weapon->StopFiring();
@@ -482,9 +482,9 @@ void WeaponSystem::Fire( void ) {
 	}
 	UpdateTargetList();
 	int i;
-	int end = lastWeaponFired + numChildSubsystems + 1;
+	int end = lastWeaponFired + GetNumChildSubsystems() + 1;
 	for ( i = lastWeaponFired + 1; i < end; i++ ) {
-		int index = i % numChildSubsystems;
+		int index = i % GetNumChildSubsystems();
 		Weapon *weapon = GetWeapon( index );
 		if ( groupFireMode == 0 || weapon->IsMemberOfGroup( groupFireMode ) ) {
 			if ( !weapon->CanFire() ) {
@@ -551,7 +551,7 @@ void WeaponSystem::Update( float deltaTime ) {
 				firedWeapon = UpdateWeapons( deltaTime, &didFire );
 			} else {
 				if ( firing == true ) {
-					for ( int i = 0; i < numChildSubsystems; i++ ) {
+					for ( int i = 0; i < GetNumChildSubsystems(); i++ ) {
 						Weapon *weapon = GetWeapon( i );
 						if ( weapon->IsFiring() == true ) {
 							weapon->StopFiring();
@@ -568,7 +568,7 @@ void WeaponSystem::Update( float deltaTime ) {
 	}
 
 	canFire = false;
-	for ( int i = 0; i < numChildSubsystems; i++ ) {
+	for ( int i = 0; i < GetNumChildSubsystems(); i++ ) {
 		Weapon *weapon = GetWeapon( i );
 		if ( IsSingleFire() == true && weapon != firedWeapon ) {
 			weapon->StopFiring();
@@ -593,7 +593,6 @@ fired says whether one fired.
 ================
 */
 // FUNCTION: STBC 0x00584930
-// DRAFT: register/schedule: end of the first loop is loaded before lastWeaponFired in retail (edx/ecx swaps after the target list update), a few spills ordered differently
 Weapon *WeaponSystem::UpdateWeapons( float deltaTime, bool *fired ) {
 	*fired = false;
 	Weapon *weapon = NULL;
@@ -601,7 +600,7 @@ Weapon *WeaponSystem::UpdateWeapons( float deltaTime, bool *fired ) {
 		return NULL;
 	}
 	UpdateTargetList();
-	FiringChain *chain = GetFiringChain( firingChainMode );
+	FiringChain *chain = GetFiringChain( GetFiringChainMode() );
 	int group = lastGroupFired;
 	if ( group == -1 || chain == NULL || !chain->HasGroup( group ) ) {
 		if ( chain != NULL ) {
@@ -611,7 +610,7 @@ Weapon *WeaponSystem::UpdateWeapons( float deltaTime, bool *fired ) {
 		}
 	}
 	int startGroup = group;
-	int end = lastWeaponFired + numChildSubsystems + 1;
+	int end = lastWeaponFired + GetNumChildSubsystems() + 1;
 	int first = lastWeaponFired + 1;
 	if ( IsSingleFire() == true ) {
 		first = ( lastWeaponFired != -1 ) ? lastWeaponFired : 0;
@@ -619,7 +618,7 @@ Weapon *WeaponSystem::UpdateWeapons( float deltaTime, bool *fired ) {
 	for ( ; ; ) {
 		NiTList<Weapon *> candidates( 2 );
 		for ( int i = first; i < end; i++ ) {
-			weapon = (Weapon *)GetChildSubsystem( i % numChildSubsystems );
+			weapon = (Weapon *)GetChildSubsystem( i % GetNumChildSubsystems() );
 			if ( group == 0 || weapon->IsMemberOfGroup( group ) == true ) {
 				candidates.AddTail( weapon );
 			}
@@ -651,10 +650,9 @@ Weapon *WeaponSystem::UpdateWeapons( float deltaTime, bool *fired ) {
 		if ( chain == NULL || *fired == true ) {
 			break;
 		}
-		group = chain->GetNextGroup( group );
-		if ( group == 0 ) {
-			group = chain->GetFirstGroup();
-		}
+		// the next group, wrapping round to the first after the last
+		int nextGroup = chain->GetNextGroup( group );
+		group = ( nextGroup != 0 ) ? nextGroup : chain->GetFirstGroup();
 		if ( group == startGroup ) {
 			if ( !*fired ) {
 				lastGroupFired = -1;
@@ -677,7 +675,7 @@ void WeaponSystem::UpdateTargetList( void ) {
 	NiTListIterator pos = targets.GetHeadPos();
 	while ( pos != NULL ) {
 		WeaponSystemTarget *target = targets.GetNext( pos );
-		ObjectClass *object = ObjectClass::GetObjectByID( parentShip->GetContainingSet(), target->targetID );
+		ObjectClass *object = ObjectClass::GetObjectByID( GetParentShip()->GetContainingSet(), target->targetID );
 		ShipClass *ship = ShipClass::Cast( object );
 		bool cloaked = false;
 		if ( ship != NULL ) {
@@ -707,21 +705,21 @@ name).
 ================
 */
 // FUNCTION: STBC 0x00584e40
-// DRAFT: x87: retail computes the time on the FPU in both arms (fld member; fadd dt, or fld FIRING_INTERVAL) joined to one fstp into the member, later reads reloading it; here the interval is copied by integer moves per branch, a ?: goes through a temporary, and the scratch registers rotate from there
+// PARKED: x87 operand order: the sum is fld deltaTime; fadd member where retail loads the member first (c2keys S27: the member's address temp #196 needs +1..+3 hash temporaries between #192 and #196, which also flips S29, the interval compare); the rest matches
 bool WeaponSystem::UpdateWeapon( Weapon *weapon, float deltaTime ) {
-	if ( forceUpdate ) {
-		weapon->unknown9C = Weapon::FIRING_INTERVAL;
+	if ( !forceUpdate ) {
+		weapon->timeSinceFiringCheck += deltaTime;
 	} else {
-		weapon->unknown9C += deltaTime;
+		weapon->timeSinceFiringCheck = Weapon::GetFiringInterval();
 	}
-	if ( !weapon->firing && weapon->unknown9C < Weapon::FIRING_INTERVAL ) {
+	if ( !weapon->firing && weapon->timeSinceFiringCheck < Weapon::FIRING_INTERVAL ) {
 		return false;
 	}
-	float remainder = fmod( weapon->unknown9C, Weapon::FIRING_INTERVAL );
-	if ( weapon->unknown9C < Weapon::FIRING_INTERVAL ) {
+	float remainder = fmod( weapon->timeSinceFiringCheck, Weapon::FIRING_INTERVAL );
+	if ( weapon->timeSinceFiringCheck < Weapon::FIRING_INTERVAL ) {
 		remainder = 0.0f;
 	}
-	weapon->unknown9C = remainder;
+	weapon->timeSinceFiringCheck = remainder;
 	if ( !weapon->CanFire() ) {
 		weapon->StopFiring();
 		return false;
@@ -936,7 +934,7 @@ void WeaponSystem::SetTargetOffset( ObjectClass *target, const NiPoint3 &offset 
 	if ( entry != NULL ) {
 		entry->offset = offset;
 	}
-	for ( int i = 0; i < numChildSubsystems; i++ ) {
+	for ( int i = 0; i < GetNumChildSubsystems(); i++ ) {
 		Weapon *weapon = GetWeapon( i );
 		if ( weapon != NULL && weapon->GetTargetID() == targetID ) {
 			weapon->SetTarget( 0, NiPoint3::ZERO );
@@ -999,7 +997,7 @@ A system turned off forgets its targets.
 */
 // FUNCTION: STBC 0x005856b0
 void WeaponSystem::TurnOff( void ) {
-	if ( on ) {
+	if ( IsOn() ) {
 		PoweredSubsystem::TurnOff();
 		ClearTargetList();
 	}
@@ -1256,7 +1254,7 @@ PyObject *WeaponSystem_GetTargetList( PyObject *self, PyObject *args ) {
 	PyObject *tuple = PyTuple_New( objects.GetSize() );
 	int index = 0;
 	while ( objects.GetSize() != 0 ) {
-		PyTuple_SetItem( tuple, index++, objects.RemoveHead()->VirtualSlot08() );
+		PyTuple_SetItem( tuple, index++, objects.RemoveHead()->GetPythonInstance() );
 	}
 	return tuple;
 }

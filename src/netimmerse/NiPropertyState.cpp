@@ -129,8 +129,8 @@ Copies the properties into an array of MAX_TYPES pointers, without
 references.
 ================
 */
-// FUNCTION: STBC 0x820980 ?GetProperties@NiPropertyState@@QBEXPAPAVNiProperty@@@Z
-void NiPropertyState::GetProperties( NiProperty **properties_ ) const {
+// FUNCTION: STBC 0x820980 ?GetProperties@NiPropertyState@@QAEXQAPAVNiProperty@@@Z
+void NiPropertyState::GetProperties( NiProperty ** const properties_ ) {
 	unsigned int i;
 	for ( i = 0; i < NiProperty::MAX_TYPES; i++ ) {
 		properties_[i] = properties[i];
@@ -139,15 +139,15 @@ void NiPropertyState::GetProperties( NiProperty **properties_ ) const {
 
 /*
 ================
-NiPropertyState::GetMaterialAndRevise
+NiPropertyState::GetMaterial
 
 Returns the material, first giving it a new revision if it changed since
 the last call, so the renderer refreshes its cached copy.
 ================
 */
-// FUNCTION: STBC 0x8209A0 ?GetMaterialAndRevise@NiPropertyState@@QBEPAVNiMaterialProperty@@XZ
-NiMaterialProperty *NiPropertyState::GetMaterialAndRevise() const {
-	NiMaterialProperty *material = GetMaterial();
+// FUNCTION: STBC 0x8209A0 ?GetMaterial@NiPropertyState@@QBEPAVNiMaterialProperty@@XZ
+NiMaterialProperty *NiPropertyState::GetMaterial() const {
+	NiMaterialProperty *material = (NiMaterialProperty *)(NiProperty *)properties[NiMaterialProperty::MATERIAL];
 	if ( material->GetChanged() ) {
 		material->SetChanged( false );
 		material->IncRevisionID();

@@ -48,7 +48,7 @@ class MetaSurfacePolygonizer;
 class DamageVoxelGrid;
 struct DamageBitArray;
 class NiBinaryVoxelExtraData;
-class VisibleDamagePiece;
+class TriShapeInfo;
 class MetaVolumePool;
 
 class Damage {
@@ -63,14 +63,14 @@ public:
 	// SegmentIntersectsTriangle (0x40BDE0-0x40BE30), there with 5 arguments
 	// each; retail's lists are longer (ret 0x18 and 0x28).
 	virtual bool	Preprocess( NiTriShape *shape, int triangle, const unsigned short *corner, unsigned short *corner1,
-								   unsigned short *corner2, VisibleDamagePiece **piece );
+								   unsigned short *corner2, TriShapeInfo **piece );
 	// Slots 1 and 2: 1 when the piece's volumes are too weak at point,
 	// else 2 when the polygonizer's march from origin + t * direction meets
 	// a set cell, else 0. The int parameters' types are unproven.
 	virtual int		RayIntersectsTriangle( int, int, int, const NiPoint3 *origin, const NiPoint3 *direction, const NiPoint3 *point,
-								   const float *t, int, int, VisibleDamagePiece *piece );
+								   const float *t, int, int, TriShapeInfo *piece );
 	virtual int		SegmentIntersectsTriangle( int, int, int, const NiPoint3 *origin, const NiPoint3 *direction, const NiPoint3 *point,
-								   const float *t, int, int, VisibleDamagePiece *piece );
+								   const float *t, int, int, TriShapeInfo *piece );
 	// Slots 3-5, which the OBB pair tests (OBBLeaf::FindRoughOBBIntersections)
 	// read in place of the shape's own: the shape's piece's removed
 	// triangles and removed vertices, which they skip, and the triangles

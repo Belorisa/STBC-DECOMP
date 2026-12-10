@@ -279,8 +279,10 @@ public:
 
 	// where the surface crosses the edge between two of a cell's corners:
 	// the corner it passes through, or the point between them where the
-	// weights reach isoLevel (invented name)
-	NiPoint3			GetEdgePoint( const Voxel &cube, int from, int to ) const;
+	// weights reach iso (invented name); retail evaluates iso, weightB,
+	// weightA, b and a in that order, and keeps iso on the FPU: by-value
+	// parameters, the threshold last
+	static NiPoint3		GetEdgePoint( const NiPoint3 &a, const NiPoint3 &b, float weightA, float weightB, float iso );
 
 protected:
 	// Up to six vertex indices of a damage key, 0xFFFF past the last, the
@@ -316,6 +318,16 @@ protected:
 	// when it renumbers it.
 	class VertexInfo {
 	public:
+		// (invented) a constructor that sets nothing. DamageTool declares the
+		// type a class (the TriIndex and IndexChunk values are structs), and
+		// retail's Polygonize( Voxel & ) calls this map's SetAt out of line at
+		// both sites while it expands the later SetAt of voxelTris, of the
+		// same cost: no budget gives that, but a value with a constructor
+		// does (the map's new item is then constructed, and the expansion is
+		// no candidate in a function without EH states, as PushVert with its
+		// new VertPool is none there). The SetAt copy (0x4C3E10) stores
+		// nothing before SetValue, so the constructor initialises nothing
+						VertexInfo() {}
 		unsigned short	index;				// 0x00 the vertex in the mesh
 		unsigned short	placed;				// 0x02 1 once placed in this Refresh (name invented)
 	};

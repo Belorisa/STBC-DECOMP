@@ -327,7 +327,7 @@ void EffectAction::Play( void ) {
 		target = controller->target;
 	}
 	if ( duration <= 0.0f ) {
-		duration = controller->GetEffectLifeTime();
+		SetDuration( controller->GetEffectLifeTime() );
 	}
 	if ( duration <= 0.0f ) {
 		controller->DetachEffect();

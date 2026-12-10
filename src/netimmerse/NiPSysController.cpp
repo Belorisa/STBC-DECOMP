@@ -147,9 +147,9 @@ NiParticleSystemController::NiParticleSystemController( NiColorData *colorData_ 
 	speedRandom = 0.0f;
 	emitterHeight = 1.0f;
 	emitterWidth = 1.0f;
-	unknown4C = 0.0f;
+	emitterDepth = 0.0f;
 	lifeSpan = 0.0f;
-	unknown50 = 0.0f;
+	lifeSpanVar = 0.0f;
 	normalJitter = 0.0f;
 	unknown54 = 0;
 	birthRate = 1.0f;
@@ -501,7 +501,7 @@ void NiParticleSystemController::AddParticle( const Particle &particle ) {
 		}
 	}
 	if ( particles ) {
-		particles->modelData->bound.unknown10 = true;
+		particles->modelData->bound.needUpdate = true;
 	}
 }
 
@@ -567,11 +567,12 @@ void NiParticleSystemController::SpawnParticle( const Particle &parent ) {
 	NiPoint3 *vertices;
 	NiColorA *colors;
 	float *sizes;
+	// AnimOnly.exe 0x49F0BC (NiPSysController.cpp) reads the arrays through the
+	// particles' accessors
 	if ( particles ) {
-		NiParticlesData *data = (NiParticlesData *)(NiGeometryData *)particles->modelData;
-		colors = data->color;
-		sizes = data->sizes;
-		vertices = data->vertex;
+		vertices = particles->GetVertices();
+		colors = particles->GetColors();
+		sizes = particles->GetSizes();
 	} else {
 		vertices = positions;
 		colors = 0;
@@ -709,7 +710,7 @@ emitted, each one aged by the part of the step it has lived.
 ================
 */
 // FUNCTION: STBC 0x7B0330
-// PARKED: x87 operand order: the spread-3 speed scaling multiplies x and z by the velocity before the speed (retail: speed first, as y); the flattened product sorts [velocity, random term, speed] for all three, and grouping parentheses that fix x and z move z's address schedule instead; the body follows AnimOnly's debug copy 0x49F6FF statement for statement (/Od 98.0% masked: the rest is retail's explicit SetScale sign branch, which AnimOnly's SetScale carries itself)
+// PARKED: schedule: the spread-3 speed scaling of x and z is grouped ( random term * speed ) before the velocity, retail's order (stock 3.1, tms, multiplies the velocity first: Totally Games regrouped it); y in the stock text already sorts speed first here; the x statement's two op162 tuples put the 81-tuple region cut after z's lea ecx (retail's cut is one tuple later: mov edx, [esi+0xbc] joins z's fild), so z's address loads come after NiSymmetricRandom's subtraction; no spelling keeps x's order with one tuple fewer; the body follows AnimOnly's debug copy 0x49F6FF statement for statement
 void NiParticleSystemController::UpdateParticles( float time ) {
 	float scale;
 	NiPoint3 translate;
@@ -913,9 +914,9 @@ void NiParticleSystemController::UpdateParticles( float time ) {
 					velocities[numParticles + i].y *= ( NiUnitRandom() * speedDelta + 1.0f ) * speed;
 					velocities[numParticles + i].z *= ( NiUnitRandom() * speedDelta + 1.0f ) * speed;
 				} else {
-					velocities[numParticles + i].x *= ( NiSymmetricRandom() * speedDelta + 1.0f ) * speed;
+					velocities[numParticles + i].x *= ( ( NiSymmetricRandom() * speedDelta + 1.0f ) * speed );
 					velocities[numParticles + i].y *= ( NiSymmetricRandom() * speedDelta + 1.0f ) * speed;
-					velocities[numParticles + i].z *= ( NiSymmetricRandom() * speedDelta + 1.0f ) * speed;
+					velocities[numParticles + i].z *= ( ( NiSymmetricRandom() * speedDelta + 1.0f ) * speed );
 				}
 			} else {
 				float u, v;
@@ -1217,11 +1218,11 @@ void NiParticleSystemController::CopyMembers( NiParticleSystemController *dest )
 	dest->SetSpeed( GetSpeed() );
 	dest->SetSpeedRandom( GetSpeedRandom() );
 	dest->SetLifeSpan( GetLifeSpan() );
-	dest->SetUnknown50( GetUnknown50() );
+	dest->SetLifeSpanVar( GetLifeSpanVar() );
 	dest->SetBirthRate( GetBirthRate() );
 	dest->SetEmitterHeight( GetEmitterHeight() );
 	dest->SetEmitterWidth( GetEmitterWidth() );
-	dest->SetUnknown4C( GetUnknown4C() );
+	dest->SetEmitterDepth( GetEmitterDepth() );
 	dest->SetNormalJitter( GetNormalJitter() );
 	dest->SetDirDeclinationVar( GetDirDeclinationVar() );
 	dest->SetDirDeclination( GetDirDeclination() );
@@ -1315,11 +1316,11 @@ void NiParticleSystemController::LoadBinary( NiStream &stream ) {
 	NiStreamLoadBinary( stream, speed );
 	NiStreamLoadBinary( stream, speedRandom );
 	NiStreamLoadBinary( stream, lifeSpan );
-	NiStreamLoadBinary( stream, unknown50 );
+	NiStreamLoadBinary( stream, lifeSpanVar );
 	NiStreamLoadBinary( stream, birthRate );
 	NiStreamLoadBinary( stream, emitterWidth );
 	NiStreamLoadBinary( stream, emitterHeight );
-	NiStreamLoadBinary( stream, unknown4C );
+	NiStreamLoadBinary( stream, emitterDepth );
 	NiStreamLoadBinary( stream, unknown54 );
 	NiStreamLoadBinary( stream, unknown58 );
 	NiStreamLoadBinary( stream, normalJitter );
@@ -1488,11 +1489,11 @@ void NiParticleSystemController::SaveBinary( NiStream &stream ) {
 	NiStreamSaveBinary( stream, speed );
 	NiStreamSaveBinary( stream, speedRandom );
 	NiStreamSaveBinary( stream, lifeSpan );
-	NiStreamSaveBinary( stream, unknown50 );
+	NiStreamSaveBinary( stream, lifeSpanVar );
 	NiStreamSaveBinary( stream, birthRate );
 	NiStreamSaveBinary( stream, emitterWidth );
 	NiStreamSaveBinary( stream, emitterHeight );
-	NiStreamSaveBinary( stream, unknown4C );
+	NiStreamSaveBinary( stream, emitterDepth );
 	NiStreamSaveBinary( stream, unknown54 );
 	NiStreamSaveBinary( stream, unknown58 );
 	NiStreamSaveBinary( stream, normalJitter );
@@ -1574,11 +1575,11 @@ bool NiParticleSystemController::IsEqual( NiObject *object ) {
 		|| speed != controller->speed
 		|| speedRandom != controller->speedRandom
 		|| lifeSpan != controller->lifeSpan
-		|| unknown50 != controller->unknown50
+		|| lifeSpanVar != controller->lifeSpanVar
 		|| birthRate != controller->birthRate
 		|| emitterWidth != controller->emitterWidth
 		|| emitterHeight != controller->emitterHeight
-		|| unknown4C != controller->unknown4C
+		|| emitterDepth != controller->emitterDepth
 		|| unknown54 != controller->unknown54
 		|| unknown58 != controller->unknown58
 		|| GetUnknownC0() != controller->GetUnknownC0()

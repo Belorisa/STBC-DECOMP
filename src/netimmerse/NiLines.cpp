@@ -72,7 +72,7 @@ NiLines::NiLines( NiLinesData *data ) : NiGeometry( data ) {
 NiLines::NiLines
 ================
 */
-// FUNCTION: STBC 0x7FEB90 ??0NiLines@@QAE@XZ
+// FUNCTION: STBC 0x7FEB90 ??0NiLines@@IAE@XZ
 NiLines::NiLines() {
 }
 

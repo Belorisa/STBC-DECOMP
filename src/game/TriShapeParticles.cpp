@@ -202,7 +202,7 @@ TriShapeParticles::SetActiveParticleCount
 void TriShapeParticles::SetActiveParticleCount( unsigned short count ) {
 	GetParticleData()->SetActiveTriangleCount( count * 2 );
 	GetParticleData()->SetActiveVertexCount( count * 4 );
-	modelData->GetBound().unknown10 = true;
+	modelData->GetBound().needUpdate = true;
 }
 
 /*
@@ -265,7 +265,6 @@ along the camera's up and right axes.
 ================
 */
 // FUNCTION: STBC 0x004f9c80
-// PARKED: inline budget: retail expands one more NiPoint3 constructor (c2trace [8.1], direction * worldRotate: needs 1 fewer inline site from there on); spellings with one GetColors/GetNormals site lose the arrays' load order
 void TriShapeParticles::UpdateQuads( NiCamera *camera ) {
 	unsigned short count = GetActiveParticleCount();
 	if ( count == 0 ) {
@@ -275,9 +274,9 @@ void TriShapeParticles::UpdateQuads( NiCamera *camera ) {
 	NiPoint3 *positions = data->positions;
 	float *sizes = data->sizes;
 	NiPoint3 *vertices = data->GetVertices();
-	NiPoint3 up = camera->GetWorldUpVector() * worldRotate;
-	NiPoint3 right = camera->GetWorldRightVector() * worldRotate;
-	NiPoint3 direction = camera->GetWorldDirection() * worldRotate;
+	NiPoint3 up = camera->GetWorldUpVector() * GetWorldRotate();
+	NiPoint3 right = camera->GetWorldRightVector() * GetWorldRotate();
+	NiPoint3 direction = camera->GetWorldDirection() * GetWorldRotate();
 	unsigned short i;
 	unsigned short vertex;
 	if ( sizes ) {
@@ -330,7 +329,7 @@ void TriShapeParticles::UpdateQuads( NiCamera *camera ) {
 			vertex++;
 		}
 	}
-	if ( data->particleColors && data->GetColors() ) {
+	if ( data->particleColors != NULL && data->GetColors() != NULL ) {
 		NiColorA *particleColors = data->particleColors;
 		NiColorA *colors = data->GetColors();
 		vertex = 0;
@@ -341,7 +340,7 @@ void TriShapeParticles::UpdateQuads( NiCamera *camera ) {
 			colors[vertex++] = particleColors[i];
 		}
 	}
-	if ( data->particleNormals && data->GetNormals() ) {
+	if ( data->particleNormals != NULL && data->GetNormals() != NULL ) {
 		NiPoint3 *particleNormals = data->particleNormals;
 		NiPoint3 *normals = data->GetNormals();
 		vertex = 0;
@@ -362,7 +361,7 @@ TriShapeParticles::InvalidateBound
 */
 // FUNCTION: STBC 0x004fa320
 void TriShapeParticles::InvalidateBound() {
-	modelData->GetBound().unknown10 = true;
+	modelData->GetBound().needUpdate = true;
 }
 
 /*
@@ -384,7 +383,7 @@ TriShapeParticles::UpdateWorldBound
 // FUNCTION: STBC 0x004fa350
 void TriShapeParticles::UpdateWorldBound() {
 	NiBound &modelBound = modelData->GetBound();
-	if ( modelBound.unknown10 ) {
+	if ( modelBound.needUpdate ) {
 		modelBound.ComputeFromData( GetActiveParticleCount(), GetPositions() );
 	}
 	worldBound.Update( modelBound, worldRotate, worldTranslate, worldScale );
@@ -582,7 +581,7 @@ camera leaves the quad collapsed on its particle.
 ================
 */
 // FUNCTION: STBC 0x004fa960
-// PARKED: inline budget: retail inlines IncRevisionID (needs 22 more units at [69]); retail copies the direction column through integer registers in both loops (SetCol( 0, directions[i] )), but the second loop keeps the component form, which holds the colour loop's budget near retail's [317,333) (the vector form in both: 83.1); the side's x87 products are scheduled elsewhere
+// PARKED: x87 order: the call set is retail's (the world rotation read through GetWorldRotate(), as Nebula and TGFuzzyTriShape do, gives the 15 own tuples IncRevisionID needed); left: the side's cross and length products and the dimension products load and pop their x87 operands in another order (fld st(0)/fmul st(1) against fld st(1)/fmul st(2)), and the data pointer's load is scheduled one place earlier
 void TriShapeOrientedParticles::UpdateQuads( NiCamera *camera ) {
 	unsigned short count = GetActiveParticleCount();
 	if ( count == 0 ) {
@@ -593,10 +592,10 @@ void TriShapeOrientedParticles::UpdateQuads( NiCamera *camera ) {
 	NiPoint2 *dimensions = data->dimensions;
 	NiPoint3 *positions = data->positions;
 	NiPoint3 *vertices = data->GetVertices();
-	NiPoint3 direction = camera->GetWorldDirection() * worldRotate;
+	NiPoint3 direction = camera->GetWorldDirection() * GetWorldRotate();
 	// BUG: redundant: the camera's up and right axes are computed as in TriShapeParticles::UpdateQuads and never used
-	NiPoint3 up = camera->GetWorldUpVector() * worldRotate;
-	NiPoint3 right = camera->GetWorldRightVector() * worldRotate;
+	NiPoint3 up = camera->GetWorldUpVector() * GetWorldRotate();
+	NiPoint3 right = camera->GetWorldRightVector() * GetWorldRotate();
 	unsigned short i;
 	unsigned short vertex;
 	if ( dimensions ) {

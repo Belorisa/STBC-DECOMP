@@ -48,7 +48,7 @@ public:
 	// The links agree with the count (invented name).
 	bool		IsValid( void );
 	// Forgets the timers without deleting them (invented name).
-	void		Unknown6DEFC0( void );
+	void		ForgetAll( void );	// invented name, after TGTimerManager::ForgetAll
 
 protected:
 	TGTimer *	head;			// 0x00 the timer due first

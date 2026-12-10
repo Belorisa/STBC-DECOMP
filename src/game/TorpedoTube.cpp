@@ -39,8 +39,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0057e820 _$E508
-// FUNCTION: STBC 0x0057e840 _$E507
+// FUNCTION: STBC 0x0057e820 _$E509
+// FUNCTION: STBC 0x0057e840 _$E508
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0057c250 _$E79
@@ -71,10 +71,10 @@
 // FUNCTION: STBC 0x0057e0f0 _$E321
 // FUNCTION: STBC 0x0057e100 _$E329
 // FUNCTION: STBC 0x0057e110 _$E328
-// FUNCTION: STBC 0x0057e120 _$E347
-// FUNCTION: STBC 0x0057e130 _$E346
-// FUNCTION: STBC 0x0057e140 _$E351
-// FUNCTION: STBC 0x0057e150 _$E350
+// FUNCTION: STBC 0x0057e120 _$E348
+// FUNCTION: STBC 0x0057e130 _$E347
+// FUNCTION: STBC 0x0057e140 _$E352
+// FUNCTION: STBC 0x0057e150 _$E351
 // FUNCTION: STBC 0x0057e160 _$E251
 // FUNCTION: STBC 0x0057e170 _$E250
 // FUNCTION: STBC 0x0057e180 _$E182
@@ -89,104 +89,104 @@
 // FUNCTION: STBC 0x0057e210 _$E200
 // FUNCTION: STBC 0x0057e220 _$E207
 // FUNCTION: STBC 0x0057e230 _$E206
-// FUNCTION: STBC 0x0057e240 _$E355
-// FUNCTION: STBC 0x0057e250 _$E354
-// FUNCTION: STBC 0x0057e260 _$E359
-// FUNCTION: STBC 0x0057e270 _$E358
-// FUNCTION: STBC 0x0057e280 _$E363
-// FUNCTION: STBC 0x0057e290 _$E362
-// FUNCTION: STBC 0x0057e2a0 _$E367
-// FUNCTION: STBC 0x0057e2b0 _$E366
-// FUNCTION: STBC 0x0057e2c0 _$E371
-// FUNCTION: STBC 0x0057e2d0 _$E370
-// FUNCTION: STBC 0x0057e2e0 _$E375
-// FUNCTION: STBC 0x0057e2f0 _$E374
-// FUNCTION: STBC 0x0057e300 _$E379
-// FUNCTION: STBC 0x0057e310 _$E378
-// FUNCTION: STBC 0x0057e320 _$E383
-// FUNCTION: STBC 0x0057e330 _$E382
-// FUNCTION: STBC 0x0057e340 _$E387
-// FUNCTION: STBC 0x0057e350 _$E386
-// FUNCTION: STBC 0x0057e360 _$E391
-// FUNCTION: STBC 0x0057e370 _$E390
+// FUNCTION: STBC 0x0057e240 _$E356
+// FUNCTION: STBC 0x0057e250 _$E355
+// FUNCTION: STBC 0x0057e260 _$E360
+// FUNCTION: STBC 0x0057e270 _$E359
+// FUNCTION: STBC 0x0057e280 _$E364
+// FUNCTION: STBC 0x0057e290 _$E363
+// FUNCTION: STBC 0x0057e2a0 _$E368
+// FUNCTION: STBC 0x0057e2b0 _$E367
+// FUNCTION: STBC 0x0057e2c0 _$E372
+// FUNCTION: STBC 0x0057e2d0 _$E371
+// FUNCTION: STBC 0x0057e2e0 _$E376
+// FUNCTION: STBC 0x0057e2f0 _$E375
+// FUNCTION: STBC 0x0057e300 _$E380
+// FUNCTION: STBC 0x0057e310 _$E379
+// FUNCTION: STBC 0x0057e320 _$E384
+// FUNCTION: STBC 0x0057e330 _$E383
+// FUNCTION: STBC 0x0057e340 _$E388
+// FUNCTION: STBC 0x0057e350 _$E387
+// FUNCTION: STBC 0x0057e360 _$E392
+// FUNCTION: STBC 0x0057e370 _$E391
 // FUNCTION: STBC 0x0057e380 _$E256
 // FUNCTION: STBC 0x0057e390 _$E255
-// FUNCTION: STBC 0x0057e3a0 _$E395
-// FUNCTION: STBC 0x0057e3b0 _$E394
+// FUNCTION: STBC 0x0057e3a0 _$E396
+// FUNCTION: STBC 0x0057e3b0 _$E395
 // FUNCTION: STBC 0x0057e3c0 _$E261
 // FUNCTION: STBC 0x0057e3d0 _$E260
-// FUNCTION: STBC 0x0057e3e0 _$E399
-// FUNCTION: STBC 0x0057e3f0 _$E398
-// FUNCTION: STBC 0x0057e400 _$E403
-// FUNCTION: STBC 0x0057e410 _$E402
-// FUNCTION: STBC 0x0057e420 _$E407
-// FUNCTION: STBC 0x0057e430 _$E406
-// FUNCTION: STBC 0x0057e440 _$E411
-// FUNCTION: STBC 0x0057e450 _$E410
+// FUNCTION: STBC 0x0057e3e0 _$E400
+// FUNCTION: STBC 0x0057e3f0 _$E399
+// FUNCTION: STBC 0x0057e400 _$E404
+// FUNCTION: STBC 0x0057e410 _$E403
+// FUNCTION: STBC 0x0057e420 _$E408
+// FUNCTION: STBC 0x0057e430 _$E407
+// FUNCTION: STBC 0x0057e440 _$E412
+// FUNCTION: STBC 0x0057e450 _$E411
 // FUNCTION: STBC 0x0057e460 _$E135
 // FUNCTION: STBC 0x0057e470 _$E134
-// FUNCTION: STBC 0x0057e480 _$E415
-// FUNCTION: STBC 0x0057e490 _$E414
-// FUNCTION: STBC 0x0057e4a0 _$E419
-// FUNCTION: STBC 0x0057e4b0 _$E418
-// FUNCTION: STBC 0x0057e4c0 _$E423
-// FUNCTION: STBC 0x0057e4d0 _$E422
+// FUNCTION: STBC 0x0057e480 _$E416
+// FUNCTION: STBC 0x0057e490 _$E415
+// FUNCTION: STBC 0x0057e4a0 _$E420
+// FUNCTION: STBC 0x0057e4b0 _$E419
+// FUNCTION: STBC 0x0057e4c0 _$E424
+// FUNCTION: STBC 0x0057e4d0 _$E423
 // FUNCTION: STBC 0x0057e4e0 _$E267
 // FUNCTION: STBC 0x0057e4f0 _$E266
 // FUNCTION: STBC 0x0057e500 _$E272
 // FUNCTION: STBC 0x0057e510 _$E271
 // FUNCTION: STBC 0x0057e520 _$E282
 // FUNCTION: STBC 0x0057e530 _$E281
-// FUNCTION: STBC 0x0057e540 _$E427
-// FUNCTION: STBC 0x0057e550 _$E426
+// FUNCTION: STBC 0x0057e540 _$E428
+// FUNCTION: STBC 0x0057e550 _$E427
 // FUNCTION: STBC 0x0057e560 _$E287
 // FUNCTION: STBC 0x0057e570 _$E286
-// FUNCTION: STBC 0x0057e580 _$E431
-// FUNCTION: STBC 0x0057e590 _$E430
-// FUNCTION: STBC 0x0057e5a0 _$E435
-// FUNCTION: STBC 0x0057e5b0 _$E434
+// FUNCTION: STBC 0x0057e580 _$E432
+// FUNCTION: STBC 0x0057e590 _$E431
+// FUNCTION: STBC 0x0057e5a0 _$E436
+// FUNCTION: STBC 0x0057e5b0 _$E435
 // FUNCTION: STBC 0x0057e5c0 _$E292
 // FUNCTION: STBC 0x0057e5d0 _$E291
-// FUNCTION: STBC 0x0057e5e0 _$E439
-// FUNCTION: STBC 0x0057e5f0 _$E438
+// FUNCTION: STBC 0x0057e5e0 _$E440
+// FUNCTION: STBC 0x0057e5f0 _$E439
 // FUNCTION: STBC 0x0057e600 _$E277
 // FUNCTION: STBC 0x0057e610 _$E276
-// FUNCTION: STBC 0x0057e620 _$E443
-// FUNCTION: STBC 0x0057e630 _$E442
-// FUNCTION: STBC 0x0057e640 _$E447
-// FUNCTION: STBC 0x0057e650 _$E446
+// FUNCTION: STBC 0x0057e620 _$E444
+// FUNCTION: STBC 0x0057e630 _$E443
+// FUNCTION: STBC 0x0057e640 _$E448
+// FUNCTION: STBC 0x0057e650 _$E447
 // FUNCTION: STBC 0x0057e660 _$E297
 // FUNCTION: STBC 0x0057e670 _$E296
 // FUNCTION: STBC 0x0057e680 _$E302
 // FUNCTION: STBC 0x0057e690 _$E301
-// FUNCTION: STBC 0x0057e6a0 _$E451
-// FUNCTION: STBC 0x0057e6b0 _$E450
-// FUNCTION: STBC 0x0057e6c0 _$E455
-// FUNCTION: STBC 0x0057e6d0 _$E454
-// FUNCTION: STBC 0x0057e6e0 _$E459
-// FUNCTION: STBC 0x0057e6f0 _$E458
-// FUNCTION: STBC 0x0057e700 _$E463
-// FUNCTION: STBC 0x0057e710 _$E462
-// FUNCTION: STBC 0x0057e720 _$E467
-// FUNCTION: STBC 0x0057e730 _$E466
-// FUNCTION: STBC 0x0057e740 _$E471
-// FUNCTION: STBC 0x0057e750 _$E470
-// FUNCTION: STBC 0x0057e760 _$E475
-// FUNCTION: STBC 0x0057e770 _$E474
-// FUNCTION: STBC 0x0057e780 _$E479
-// FUNCTION: STBC 0x0057e790 _$E478
+// FUNCTION: STBC 0x0057e6a0 _$E452
+// FUNCTION: STBC 0x0057e6b0 _$E451
+// FUNCTION: STBC 0x0057e6c0 _$E456
+// FUNCTION: STBC 0x0057e6d0 _$E455
+// FUNCTION: STBC 0x0057e6e0 _$E460
+// FUNCTION: STBC 0x0057e6f0 _$E459
+// FUNCTION: STBC 0x0057e700 _$E464
+// FUNCTION: STBC 0x0057e710 _$E463
+// FUNCTION: STBC 0x0057e720 _$E468
+// FUNCTION: STBC 0x0057e730 _$E467
+// FUNCTION: STBC 0x0057e740 _$E472
+// FUNCTION: STBC 0x0057e750 _$E471
+// FUNCTION: STBC 0x0057e760 _$E476
+// FUNCTION: STBC 0x0057e770 _$E475
+// FUNCTION: STBC 0x0057e780 _$E480
+// FUNCTION: STBC 0x0057e790 _$E479
 // FUNCTION: STBC 0x0057e7a0 _$E307
 // FUNCTION: STBC 0x0057e7b0 _$E306
-// FUNCTION: STBC 0x0057e7c0 _$E483
-// FUNCTION: STBC 0x0057e7d0 _$E482
+// FUNCTION: STBC 0x0057e7c0 _$E484
+// FUNCTION: STBC 0x0057e7d0 _$E483
 // FUNCTION: STBC 0x0057e7e0 _$E126
 // FUNCTION: STBC 0x0057e7f0 _$E125
 // FUNCTION: STBC 0x0057e800 _$E312
 // FUNCTION: STBC 0x0057e810 _$E311
-// FUNCTION: STBC 0x0057e850 _$E487
-// FUNCTION: STBC 0x0057e860 _$E486
-// FUNCTION: STBC 0x0057e870 _$E492
-// FUNCTION: STBC 0x0057e880 _$E491
+// FUNCTION: STBC 0x0057e850 _$E488
+// FUNCTION: STBC 0x0057e860 _$E487
+// FUNCTION: STBC 0x0057e870 _$E493
+// FUNCTION: STBC 0x0057e880 _$E492
 // FUNCTION: STBC 0x0057e890 _$E147
 // FUNCTION: STBC 0x0057e8a0 _$E146
 
@@ -199,10 +199,10 @@
 // FUNCTION: STBC 0x0057c220 _$E164
 // FUNCTION: STBC 0x0057c230 _$E166
 // FUNCTION: STBC 0x0057c240 _$E165
-// FUNCTION: STBC 0x0057c430 _$E498
-// FUNCTION: STBC 0x0057c440 _$E494
-// FUNCTION: STBC 0x0057c450 _$E497
-// FUNCTION: STBC 0x0057c460 _$E495
+// FUNCTION: STBC 0x0057c430 _$E499
+// FUNCTION: STBC 0x0057c440 _$E495
+// FUNCTION: STBC 0x0057c450 _$E498
+// FUNCTION: STBC 0x0057c460 _$E496
 
 /*
 ================
@@ -460,8 +460,8 @@ bool TorpedoTube::Fire( float, bool playSound ) {
 		if ( target.targetID != 0 ) {
 			TGEvent *event = new TGEvent;
 			event->SetEventType( ET_CANT_FIRE );
-			event->SetSource( parentSubsystem );
-			event->SetDestination( parentShip );
+			event->SetSource( GetParentSubsystem() );
+			event->SetDestination( GetParentShip() );
 			g_kEventManager.AddEvent( event );
 		}
 		return false;
@@ -469,8 +469,8 @@ bool TorpedoTube::Fire( float, bool playSound ) {
 	if ( !CanHit( targetPosition ) ) {
 		TGEvent *event = new TGEvent;
 		event->SetEventType( ET_CANT_FIRE );
-		event->SetSource( parentSubsystem );
-		event->SetDestination( parentShip );
+		event->SetSource( GetParentSubsystem() );
+		event->SetDestination( GetParentShip() );
 		g_kEventManager.AddEvent( event );
 		return false;
 	}
@@ -481,7 +481,7 @@ bool TorpedoTube::Fire( float, bool playSound ) {
 	lastFireTime = g_kUtopiaModule.GetGameTime();
 	numReady--;
 
-	TorpedoSystem *system = (TorpedoSystem *)parentSubsystem;
+	TorpedoSystem *system = (TorpedoSystem *)GetParentSubsystem();
 	system->UseTorpedo();
 	system->DecNumReady();
 
@@ -496,7 +496,7 @@ bool TorpedoTube::Fire( float, bool playSound ) {
 
 	TGObjPtrEvent *event = new TGObjPtrEvent;
 	event->SetSource( this );
-	event->SetDestination( parentShip );
+	event->SetDestination( GetParentShip() );
 	event->SetEventType( ET_WEAPON_FIRED );
 	event->SetObjPtr( targetObject );
 	g_kEventManager.AddEvent( event );
@@ -529,7 +529,7 @@ bool TorpedoTube::FireDumb( float, bool playSound ) {
 	lastFireTime = g_kUtopiaModule.GetGameTime();
 	numReady--;
 
-	TorpedoSystem *system = (TorpedoSystem *)parentSubsystem;
+	TorpedoSystem *system = (TorpedoSystem *)GetParentSubsystem();
 	system->UseTorpedo();
 	system->DecNumReady();
 
@@ -544,7 +544,7 @@ bool TorpedoTube::FireDumb( float, bool playSound ) {
 
 	TGObjPtrEvent *event = new TGObjPtrEvent;
 	event->SetSource( this );
-	event->SetDestination( parentShip );
+	event->SetDestination( GetParentShip() );
 	event->SetEventType( ET_WEAPON_FIRED );
 	event->SetObjPtr( NULL );
 	g_kEventManager.AddEvent( event );
@@ -575,7 +575,7 @@ void TorpedoTube::SendCreateTorpMessage( Torpedo *torpedo, bool playSound, bool 
 
 	TGBufferStream stream;
 	char buffer[1024];
-	stream.VirtualSlot60( buffer, sizeof( buffer ) );
+	stream.AttachBuffer( buffer, sizeof( buffer ) );
 	stream.WriteChar( CREATE_TORP_MESSAGE );
 	stream.WriteID( GetObjID() );
 	stream.WriteChar( torpedo->GetPlayerID() );
@@ -626,13 +626,13 @@ outside multiplayer. The launch sound plays from the ship when asked.
 ================
 */
 // FUNCTION: STBC 0x0057cd90
-// PARKED: operand sort of the launch position's y and z fadds: retail loads the location first, which needs its result temp (#31, hash 03E0) to outweigh the product's (#287, 23E0), i.e. numbered above it; the location as the left operand flips all three components and calls it after the rotation (84.3)
+// PARKED: operand sort of the launch position's three fadds: retail loads the location first in x, y and z, ours the product; it needs the location's result temp numbered above the product's (docs/levers/x87.md, mod 8); the location as the left operand moves the GetWorldLocation call after the rotation (85.5)
 Torpedo *TorpedoTube::CreateTorpedo( bool playSound ) {
 	TorpedoSystem *system = (TorpedoSystem *)parentSubsystem;
 	ShipClass *ship = system->GetParentShip();
 	SetClass *set = ship->GetContainingSet();
 
-	NiPoint3 position = ship->GetWorldRotation() * TGPoint3( GetDamagePoint() ) + ship->GetWorldLocation();
+	NiPoint3 position = ship->GetWorldRotation() * GetDamagePoint() + ship->GetWorldLocation();
 	unsigned char homingDelay = 0;
 	if ( skewFire == true ) {
 		homingDelay = SKEW_HOMING_DELAY;
@@ -698,7 +698,7 @@ that cannot steer is pointed at where its target will be.
 ================
 */
 // FUNCTION: STBC 0x0057d110
-// DRAFT: structure and call order follow retail, the guidance tail is exact; the frame's slot assignment differs (retail keeps fewer NiPoint3 temporaries around the launch position and the aim, and copies the target's acceleration twice), which moves every displacement
+// PARKED: operand sort of the launch position's x fadd: retail loads the location first, ours the product (y and z agree); the x87 temp numbering CreateTorpedo's note describes
 Torpedo *TorpedoTube::CreateNetTorpedo( bool skewFire_, bool playSound, bool noTarget, int playerID, long targetID, const NiPoint3 &offset, const NiPoint3 &direction ) {
 	TorpedoSystem *system = (TorpedoSystem *)parentSubsystem;
 	if ( system == NULL ) {
@@ -710,7 +710,7 @@ Torpedo *TorpedoTube::CreateNetTorpedo( bool skewFire_, bool playSound, bool noT
 		return NULL;
 	}
 
-	NiPoint3 position = ship->GetWorldRotation() * TGPoint3( GetDamagePoint() ) + ship->GetWorldLocation();
+	NiPoint3 position = ship->GetWorldRotation() * GetDamagePoint() + ship->GetWorldLocation();
 	unsigned char homingDelay = 0;
 	if ( skewFire == true ) {
 		homingDelay = SKEW_HOMING_DELAY;
@@ -725,7 +725,9 @@ Torpedo *TorpedoTube::CreateNetTorpedo( bool skewFire_, bool playSound, bool noT
 		launchDirection = ship->GetWorldRotation() * GetDirection();
 	}
 	velocity += launchDirection * torpedo->GetLaunchSpeed();
-	velocity = direction * velocity.Length();
+	float launchSpeed = velocity.Length();
+	velocity = direction;
+	velocity *= launchSpeed;
 	torpedo->SetVelocity( &velocity );
 
 	torpedo->SetParent( ship );
@@ -770,7 +772,8 @@ Torpedo *TorpedoTube::CreateNetTorpedo( bool skewFire_, bool playSound, bool noT
 				NiPoint3 offset = targetPosition - torpedoPosition;
 				float time = offset.Length() / speed;
 				if ( time > 0.0f ) {
-					NiPoint3 predicted = target->PredictPosition( targetPosition, targetVelocity, targetAcceleration, time );
+					NiPoint3 predicted;
+					predicted = target->PredictPosition( targetPosition, targetVelocity, targetAcceleration, time );
 					torpedoVelocity = predicted - torpedoPosition;
 					torpedoVelocity.Unitize();
 					torpedoVelocity = torpedoVelocity * speed;
@@ -861,7 +864,7 @@ longest stops reloading, and the tube's handlers hear of it.
 */
 // FUNCTION: STBC 0x0057d8a0
 void TorpedoTube::ReloadTorpedo( void ) {
-	TorpedoSystem *system = (TorpedoSystem *)parentSubsystem;
+	TorpedoSystem *system = (TorpedoSystem *)GetParentSubsystem();
 	if ( numReady >= GetProperty()->GetMaxReady() ) {
 		return;
 	}
@@ -950,16 +953,17 @@ positive, and the point has to lie in the tube's firing arc.
 ================
 */
 // FUNCTION: STBC 0x0057da90 ?CanHit@TorpedoTube@@QAE_NVNiPoint3@@@Z
-// PARKED: x87 order and temporaries: retail writes the velocity difference straight into its local (ours through a temporary copied after the call), stores the launch speed through the FPU and keeps only the z of the distance in memory
 bool TorpedoTube::CanHit( NiPoint3 position ) {
 	ShipSubsystem *system = parentSubsystem;
 	ShipClass *ship = system->GetParentShip();
 	PhysicsObjectClass *targetObject = PhysicsObjectClass::GetObjectByID( ship->GetContainingSet(), GetTargetID() );
 
 	NiPoint3 targetVelocity = targetObject != NULL ? targetObject->GetVelocity() : NiPoint3::ZERO;
-	NiPoint3 relativeVelocity = ship->GetVelocity() - targetVelocity;
+	NiPoint3 relativeVelocity;
+	relativeVelocity = ship->GetVelocity() - targetVelocity;
 	float launchSpeed = ( (TorpedoSystem *)system )->GetCurrentAmmoType()->GetLaunchSpeed();
-	float distance = ( position - ship->GetWorldLocation() ).Length();
+	NiPoint3 offset = position - ship->GetWorldLocation();
+	float distance = offset.Length();
 	float time = distance / ( relativeVelocity.Length() + launchSpeed );
 	if ( time < 0.0f ) {
 		return false;
@@ -970,7 +974,10 @@ bool TorpedoTube::CanHit( NiPoint3 position ) {
 		// BUG: the predicted position is thrown away, so the arc is tested against the point as given.
 		targetObject->PredictPosition( targetPosition, targetObject->GetVelocity(), targetObject->GetAcceleration(), time );
 	}
-	return IsInArc( position ) == true;
+	if ( IsInArc( position ) == true ) {
+		return true;
+	}
+	return false;
 }
 
 // The half-angle of a tube's firing arc, 30 degrees (invented name).
@@ -986,7 +993,7 @@ either side of its direction, horizontally and vertically.
 */
 // FUNCTION: STBC 0x0057dc10 ?IsInArc@TorpedoTube@@QAE_NVNiPoint3@@@Z
 bool TorpedoTube::IsInArc( NiPoint3 position ) {
-	ShipClass *ship = parentShip;
+	ShipClass *ship = GetParentShip();
 	NiMatrix3 rotation( ship->GetWorldRotation() );
 
 	NiPoint3 origin = ship->GetWorldLocation() + rotation * GetDamagePoint();
@@ -1022,7 +1029,7 @@ The launch direction in the world.
 */
 // FUNCTION: STBC 0x0057de90
 TGPoint3 TorpedoTube::CalculateRoughDirection( void ) {
-	return parentShip->GetWorldRotation() * GetDirection();
+	return GetParentShip()->GetWorldRotation() * GetDirection();
 }
 
 /*

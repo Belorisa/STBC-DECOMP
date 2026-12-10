@@ -542,8 +542,8 @@ TGEventHandlerObject::RegisterHandlers
 */
 // FUNCTION: STBC 0x006d9510
 void TGEventHandlerObject::RegisterHandlers( void ) {
-	AddMethodHandlerForClass( &classHandlers, ET_DELETE_ME_STAGE_1, "TGEventHandlerObject::DeleteMeStage1" );
-	AddMethodHandlerForClass( &classHandlers, ET_DELETE_ME_STAGE_2, "TGEventHandlerObject::DeleteMeStage2" );
+	AddMethodHandlerForClass( &classHandlers, ET_DELETE_OBJECT_PUBLIC, "TGEventHandlerObject::DeleteMeStage1" );
+	AddMethodHandlerForClass( &classHandlers, ET_DELETE_OBJECT_PRIVATE, "TGEventHandlerObject::DeleteMeStage2" );
 }
 
 /*
@@ -557,7 +557,7 @@ Posts the second stage to the object as a private event.
 void TGEventHandlerObject::DeleteMeStage1( TGEvent *event ) {
 	TGEvent *stage2 = new TGEvent;
 	stage2->SetDestination( this );
-	stage2->SetEventType( ET_DELETE_ME_STAGE_2 );
+	stage2->SetEventType( ET_DELETE_OBJECT_PRIVATE );
 	stage2->SetPrivate( true );
 	g_kEventManager.AddEvent( stage2 );
 

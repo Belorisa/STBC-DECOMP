@@ -62,7 +62,7 @@ struct FireTargetSubsystem {
 // How a subsystem of the target was rated, and at which round: a value of the
 // script's dTargetSubsystemRating (invented name).
 struct FireSubsystemRating {
-	int					updateNum;	// the round of ratings it is from
+	int					seqNum;		// the script's iSeqNum: the round of ratings it is from
 	float				rating;
 };
 
@@ -165,9 +165,11 @@ protected:
 	bool					IsLineOfFireBlocked( ShipClass *ship, const NiPoint3 &point, ObjectGroup *group, ObjectClass *target );
 	// Whether the phasers are worth firing at this distance and shield.
 	bool					ShouldFirePhasers( WeaponSystem *system, ObjectClass *target, ShipSubsystem *subsystem );
-	// ChooseTargetSubsystem by the kinds of targetSubsystems.
+	// The script's ChooseTargetSubsystem by the kinds of targetSubsystems (its
+	// lTargetSubsystems branch).
 	ShipSubsystem *			ChooseListedSubsystem( ShipClass *ship, ShipClass *targetShip );
-	// ChooseTargetSubsystem by the ratings.
+	// The script's ChooseTargetSubsystem by the ratings (its
+	// bChooseSubsystemTargets branch).
 	ShipSubsystem *			ChooseRatedSubsystem( ShipClass *ship, ShipClass *targetShip );
 
 	char *					target;						// 0x4C a new[] copy (sTarget)
@@ -195,7 +197,7 @@ protected:
 	long					targetedSubsystemID;		// 0xA8 idTargetedSubsystem; 0 for none
 	int						lastUpdate;					// 0xAC iLastUpdate: -2 checks the target, -1 chooses the subsystem, others fire
 	NiTMap<long, FireSubsystemRating *>	targetSubsystemRating;	// 0xB0 by subsystem ID, owned (dTargetSubsystemRating)
-	int						targetSubsystemUpdateNum;	// 0xC0
+	int						targetSubsystemUpdateNum;	// 0xC0 iTargetSubsystemUpdateNum: the round of ratings
 	bool					targetVisible;				// 0xC4
 };
 

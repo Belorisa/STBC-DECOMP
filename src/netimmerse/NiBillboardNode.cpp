@@ -188,7 +188,7 @@ void NiBillboardNode::UpdateWorldBound() {
 		float radius = offset.Length() + worldBound.radius;
 		worldBound.center = worldTranslate;
 		worldBound.radius = radius;
-		worldBound.unknown10 = false;
+		worldBound.needUpdate = false;
 	}
 }
 

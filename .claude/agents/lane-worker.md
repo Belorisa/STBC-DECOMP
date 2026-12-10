@@ -39,6 +39,14 @@ Spend tokens only where they can land a match:
   costs in IL tuples). `docs/c2-backend.md` has the rules. Write what retail needed at the deciding site ("a share
   under 66: 3 fewer units, or one more site after it") on the card, then look for the evidence-backed spelling worth
   that much. A statement added only to move the numbers is fake code.
+- **Stop rule for a register-only residue** (user's ruling, 2026-12-05). When the body is complete (same calls,
+  same branches, same constants and stores as retail) and the only difference left is which register or frame slot
+  holds a value, or the order of independent instructions: run one trace (`c2trace.py <address> --regs`, or
+  `--frame` / `--sched` for that kind), write what retail needed on the card, and make at most two trials that the
+  trace's numbers point to. Short of exact after those two, record the card entry (`--wall register`, with the
+  trace's numbers), keep the `PARKED` note current and move on, in phase 3 too. The rule doesn't apply while a
+  statement may still be wrong: a missing or extra instruction, a different callee, operand or constant is a
+  statement question, not a register one, and is worked under the phase's budget.
 - Before starting a class, run `python tools/openwork.py ready <Class>`. Write only the functions it marks
   `ready`. A `BLOCKED` function calls code that has no identity yet: skip it, and list it in your report with the
   unidentified addresses the tool printed. Don't try to identify those callees yourself unless your lane prompt

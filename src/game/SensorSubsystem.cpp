@@ -37,8 +37,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00569e70 _$E506
-// FUNCTION: STBC 0x00569e90 _$E505
+// FUNCTION: STBC 0x00569e70 _$E507
+// FUNCTION: STBC 0x00569e90 _$E506
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00566c00 _$E87
@@ -69,10 +69,10 @@
 // FUNCTION: STBC 0x005695a0 _$E315
 // FUNCTION: STBC 0x005695b0 _$E323
 // FUNCTION: STBC 0x005695c0 _$E322
-// FUNCTION: STBC 0x005695d0 _$E343
-// FUNCTION: STBC 0x005695e0 _$E342
-// FUNCTION: STBC 0x005695f0 _$E347
-// FUNCTION: STBC 0x00569600 _$E346
+// FUNCTION: STBC 0x005695d0 _$E344
+// FUNCTION: STBC 0x005695e0 _$E343
+// FUNCTION: STBC 0x005695f0 _$E348
+// FUNCTION: STBC 0x00569600 _$E347
 // FUNCTION: STBC 0x00569610 _$E245
 // FUNCTION: STBC 0x00569620 _$E244
 // FUNCTION: STBC 0x00569630 _$E157
@@ -91,102 +91,102 @@
 // FUNCTION: STBC 0x00569700 _$E128
 // FUNCTION: STBC 0x00569710 _$E133
 // FUNCTION: STBC 0x00569720 _$E132
-// FUNCTION: STBC 0x00569730 _$E351
-// FUNCTION: STBC 0x00569740 _$E350
-// FUNCTION: STBC 0x00569750 _$E355
-// FUNCTION: STBC 0x00569760 _$E354
-// FUNCTION: STBC 0x00569770 _$E359
-// FUNCTION: STBC 0x00569780 _$E358
-// FUNCTION: STBC 0x00569790 _$E363
-// FUNCTION: STBC 0x005697a0 _$E362
-// FUNCTION: STBC 0x005697b0 _$E367
-// FUNCTION: STBC 0x005697c0 _$E366
-// FUNCTION: STBC 0x005697d0 _$E371
-// FUNCTION: STBC 0x005697e0 _$E370
-// FUNCTION: STBC 0x005697f0 _$E375
-// FUNCTION: STBC 0x00569800 _$E374
-// FUNCTION: STBC 0x00569810 _$E379
-// FUNCTION: STBC 0x00569820 _$E378
+// FUNCTION: STBC 0x00569730 _$E352
+// FUNCTION: STBC 0x00569740 _$E351
+// FUNCTION: STBC 0x00569750 _$E356
+// FUNCTION: STBC 0x00569760 _$E355
+// FUNCTION: STBC 0x00569770 _$E360
+// FUNCTION: STBC 0x00569780 _$E359
+// FUNCTION: STBC 0x00569790 _$E364
+// FUNCTION: STBC 0x005697a0 _$E363
+// FUNCTION: STBC 0x005697b0 _$E368
+// FUNCTION: STBC 0x005697c0 _$E367
+// FUNCTION: STBC 0x005697d0 _$E372
+// FUNCTION: STBC 0x005697e0 _$E371
+// FUNCTION: STBC 0x005697f0 _$E376
+// FUNCTION: STBC 0x00569800 _$E375
+// FUNCTION: STBC 0x00569810 _$E380
+// FUNCTION: STBC 0x00569820 _$E379
 // FUNCTION: STBC 0x00569830 _$E250
 // FUNCTION: STBC 0x00569840 _$E249
-// FUNCTION: STBC 0x00569850 _$E383
-// FUNCTION: STBC 0x00569860 _$E382
+// FUNCTION: STBC 0x00569850 _$E384
+// FUNCTION: STBC 0x00569860 _$E383
 // FUNCTION: STBC 0x00569870 _$E255
 // FUNCTION: STBC 0x00569880 _$E254
-// FUNCTION: STBC 0x00569890 _$E387
-// FUNCTION: STBC 0x005698a0 _$E386
-// FUNCTION: STBC 0x005698b0 _$E391
-// FUNCTION: STBC 0x005698c0 _$E390
-// FUNCTION: STBC 0x005698d0 _$E395
-// FUNCTION: STBC 0x005698e0 _$E394
-// FUNCTION: STBC 0x005698f0 _$E399
-// FUNCTION: STBC 0x00569900 _$E398
+// FUNCTION: STBC 0x00569890 _$E388
+// FUNCTION: STBC 0x005698a0 _$E387
+// FUNCTION: STBC 0x005698b0 _$E392
+// FUNCTION: STBC 0x005698c0 _$E391
+// FUNCTION: STBC 0x005698d0 _$E396
+// FUNCTION: STBC 0x005698e0 _$E395
+// FUNCTION: STBC 0x005698f0 _$E400
+// FUNCTION: STBC 0x00569900 _$E399
 // FUNCTION: STBC 0x00569910 _$E206
 // FUNCTION: STBC 0x00569920 _$E205
-// FUNCTION: STBC 0x00569930 _$E403
-// FUNCTION: STBC 0x00569940 _$E402
-// FUNCTION: STBC 0x00569950 _$E407
-// FUNCTION: STBC 0x00569960 _$E406
-// FUNCTION: STBC 0x00569970 _$E411
-// FUNCTION: STBC 0x00569980 _$E410
+// FUNCTION: STBC 0x00569930 _$E404
+// FUNCTION: STBC 0x00569940 _$E403
+// FUNCTION: STBC 0x00569950 _$E408
+// FUNCTION: STBC 0x00569960 _$E407
+// FUNCTION: STBC 0x00569970 _$E412
+// FUNCTION: STBC 0x00569980 _$E411
 // FUNCTION: STBC 0x00569990 _$E261
 // FUNCTION: STBC 0x005699a0 _$E260
 // FUNCTION: STBC 0x005699b0 _$E266
 // FUNCTION: STBC 0x005699c0 _$E265
 // FUNCTION: STBC 0x005699d0 _$E276
 // FUNCTION: STBC 0x005699e0 _$E275
-// FUNCTION: STBC 0x00569a50 _$E415
-// FUNCTION: STBC 0x00569a60 _$E414
+// FUNCTION: STBC 0x00569a50 _$E416
+// FUNCTION: STBC 0x00569a60 _$E415
 // FUNCTION: STBC 0x00569a70 _$E281
 // FUNCTION: STBC 0x00569a80 _$E280
-// FUNCTION: STBC 0x00569a90 _$E419
-// FUNCTION: STBC 0x00569aa0 _$E418
-// FUNCTION: STBC 0x00569ab0 _$E423
-// FUNCTION: STBC 0x00569ac0 _$E422
+// FUNCTION: STBC 0x00569a90 _$E420
+// FUNCTION: STBC 0x00569aa0 _$E419
+// FUNCTION: STBC 0x00569ab0 _$E424
+// FUNCTION: STBC 0x00569ac0 _$E423
 // FUNCTION: STBC 0x00569ad0 _$E286
 // FUNCTION: STBC 0x00569ae0 _$E285
-// FUNCTION: STBC 0x00569af0 _$E427
-// FUNCTION: STBC 0x00569b00 _$E426
+// FUNCTION: STBC 0x00569af0 _$E428
+// FUNCTION: STBC 0x00569b00 _$E427
 // FUNCTION: STBC 0x00569b10 _$E271
 // FUNCTION: STBC 0x00569b20 _$E270
-// FUNCTION: STBC 0x00569b70 _$E431
-// FUNCTION: STBC 0x00569b80 _$E430
-// FUNCTION: STBC 0x00569b90 _$E435
-// FUNCTION: STBC 0x00569ba0 _$E434
+// FUNCTION: STBC 0x00569b70 _$E432
+// FUNCTION: STBC 0x00569b80 _$E431
+// FUNCTION: STBC 0x00569b90 _$E436
+// FUNCTION: STBC 0x00569ba0 _$E435
 // FUNCTION: STBC 0x00569bb0 _$E291
 // FUNCTION: STBC 0x00569bc0 _$E290
 // FUNCTION: STBC 0x00569bd0 _$E296
 // FUNCTION: STBC 0x00569be0 _$E295
-// FUNCTION: STBC 0x00569bf0 _$E439
-// FUNCTION: STBC 0x00569c00 _$E438
-// FUNCTION: STBC 0x00569c10 _$E443
-// FUNCTION: STBC 0x00569c20 _$E442
-// FUNCTION: STBC 0x00569c30 _$E447
-// FUNCTION: STBC 0x00569c40 _$E446
-// FUNCTION: STBC 0x00569c50 _$E451
-// FUNCTION: STBC 0x00569c60 _$E450
-// FUNCTION: STBC 0x00569c70 _$E455
-// FUNCTION: STBC 0x00569c80 _$E454
-// FUNCTION: STBC 0x00569c90 _$E459
-// FUNCTION: STBC 0x00569ca0 _$E458
-// FUNCTION: STBC 0x00569cb0 _$E463
-// FUNCTION: STBC 0x00569cc0 _$E462
-// FUNCTION: STBC 0x00569cd0 _$E467
-// FUNCTION: STBC 0x00569ce0 _$E466
+// FUNCTION: STBC 0x00569bf0 _$E440
+// FUNCTION: STBC 0x00569c00 _$E439
+// FUNCTION: STBC 0x00569c10 _$E444
+// FUNCTION: STBC 0x00569c20 _$E443
+// FUNCTION: STBC 0x00569c30 _$E448
+// FUNCTION: STBC 0x00569c40 _$E447
+// FUNCTION: STBC 0x00569c50 _$E452
+// FUNCTION: STBC 0x00569c60 _$E451
+// FUNCTION: STBC 0x00569c70 _$E456
+// FUNCTION: STBC 0x00569c80 _$E455
+// FUNCTION: STBC 0x00569c90 _$E460
+// FUNCTION: STBC 0x00569ca0 _$E459
+// FUNCTION: STBC 0x00569cb0 _$E464
+// FUNCTION: STBC 0x00569cc0 _$E463
+// FUNCTION: STBC 0x00569cd0 _$E468
+// FUNCTION: STBC 0x00569ce0 _$E467
 // FUNCTION: STBC 0x00569cf0 _$E301
 // FUNCTION: STBC 0x00569d00 _$E300
-// FUNCTION: STBC 0x00569d10 _$E471
-// FUNCTION: STBC 0x00569d20 _$E470
+// FUNCTION: STBC 0x00569d10 _$E472
+// FUNCTION: STBC 0x00569d20 _$E471
 // FUNCTION: STBC 0x00569d30 _$E201
 // FUNCTION: STBC 0x00569d40 _$E200
 // FUNCTION: STBC 0x00569d50 _$E306
 // FUNCTION: STBC 0x00569d60 _$E305
-// FUNCTION: STBC 0x00569ea0 _$E475
-// FUNCTION: STBC 0x00569eb0 _$E474
-// FUNCTION: STBC 0x00569ec0 _$E480
-// FUNCTION: STBC 0x00569ed0 _$E479
-// FUNCTION: STBC 0x00569ee0 _$E484
-// FUNCTION: STBC 0x00569ef0 _$E483
+// FUNCTION: STBC 0x00569ea0 _$E476
+// FUNCTION: STBC 0x00569eb0 _$E475
+// FUNCTION: STBC 0x00569ec0 _$E481
+// FUNCTION: STBC 0x00569ed0 _$E480
+// FUNCTION: STBC 0x00569ee0 _$E485
+// FUNCTION: STBC 0x00569ef0 _$E484
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00566b80 _$E32
@@ -199,16 +199,16 @@
 // FUNCTION: STBC 0x00566bf0 _$E36
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00566c40 _$E490
-// FUNCTION: STBC 0x00566c50 _$E486
-// FUNCTION: STBC 0x00566c60 _$E489
-// FUNCTION: STBC 0x00566c70 _$E487
+// FUNCTION: STBC 0x00566c40 _$E491
+// FUNCTION: STBC 0x00566c50 _$E487
+// FUNCTION: STBC 0x00566c60 _$E490
+// FUNCTION: STBC 0x00566c70 _$E488
 
 // The global object's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00566cc0 _$E496
-// FUNCTION: STBC 0x00566cd0 _$E492
-// FUNCTION: STBC 0x00566ce0 _$E495
-// FUNCTION: STBC 0x00566cf0 _$E493
+// FUNCTION: STBC 0x00566cc0 _$E497
+// FUNCTION: STBC 0x00566cd0 _$E493
+// FUNCTION: STBC 0x00566ce0 _$E496
+// FUNCTION: STBC 0x00566cf0 _$E494
 
 // DATA: STBC 0x0098c0b0
 TGEventHandlerTable SensorSubsystem::classHandlers;
@@ -309,6 +309,8 @@ SensorSubsystem::~SensorSubsystem( void ) {
 /*
 ================
 SensorSubsystem::RegisterHandlerNames
+
+Files the names of the sensors' handlers.
 ================
 */
 // FUNCTION: STBC 0x00566f50
@@ -380,19 +382,19 @@ void SensorSubsystem::Update( float deltaTime ) {
 
 	float range = GetSensorRange();
 	ShipClass *player = Game::GetCurrentPlayer();
-	if ( player == parentShip ) {
+	if ( player == GetParentShip() ) {
 		if ( range != lastSensorRange ) {
 			TGFloatEvent *event = new TGFloatEvent;
 			event->SetSource( this );
-			event->SetDestination( parentShip );
+			event->SetDestination( GetParentShip() );
 			event->SetEventType( ET_SENSORS_RANGE_CHANGED );
 			event->SetFloat( range );
 			g_kEventManager.AddEvent( event );
 		}
 
-		ObjectClass *target = parentShip->GetTarget();
+		ObjectClass *target = GetParentShip()->GetTarget();
 		if ( target != NULL && !target->IsTypeOf( CT_PLACEMENT ) && !IsObjectVisible( target ) ) {
-			parentShip->SetTargetByID( 0 );
+			GetParentShip()->SetTargetByID( 0 );
 		}
 	}
 	lastSensorRange = range;
@@ -438,7 +440,7 @@ sees, and, outside nebulae, what they know.
 */
 // FUNCTION: STBC 0x005671d0
 bool SensorSubsystem::IsObjectVisible( BaseObjectClass *object ) {
-	if ( IsDisabled() || !on ) {
+	if ( IsDisabled() || !IsOn() ) {
 		return false;
 	}
 
@@ -447,7 +449,7 @@ bool SensorSubsystem::IsObjectVisible( BaseObjectClass *object ) {
 		return false;
 	}
 
-	ShipClass *parent = parentShip;
+	ShipClass *parent = GetParentShip();
 	SetClass *set = parent->GetContainingSet();
 	if ( set != object->GetContainingSet() ) {
 		return false;
@@ -504,7 +506,7 @@ unless forced to measure.
 */
 // FUNCTION: STBC 0x00567440
 bool SensorSubsystem::IsObjectNear( BaseObjectClass *object, bool measure ) {
-	ShipClass *ship = parentShip;
+	ShipClass *ship = GetParentShip();
 	if ( !measure && ship == Game::GetCurrentPlayer() ) {
 		return sensorData.IsNear( object );
 	}
@@ -547,7 +549,7 @@ forced to measure.
 */
 // FUNCTION: STBC 0x00567640
 bool SensorSubsystem::IsObjectFar( BaseObjectClass *object, bool measure ) {
-	ShipClass *ship = parentShip;
+	ShipClass *ship = GetParentShip();
 	if ( !measure && ship == Game::GetCurrentPlayer() ) {
 		return sensorData.IsInRange( object );
 	}
@@ -589,7 +591,7 @@ Only the player's sensors know objects: the ones identified.
 // FUNCTION: STBC 0x00567830
 bool SensorSubsystem::IsObjectKnown( BaseObjectClass *object ) {
 	ShipClass *player = Game::GetCurrentPlayer();
-	if ( player != NULL && parentShip == player ) {
+	if ( player != NULL && GetParentShip() == player ) {
 		return sensorData.IsIdentified( object );
 	}
 	return false;
@@ -605,7 +607,7 @@ The player's sensors start identifying the object.
 // FUNCTION: STBC 0x00567880
 void SensorSubsystem::IdentifyObject( BaseObjectClass *object ) {
 	ShipClass *player = Game::GetCurrentPlayer();
-	if ( player != NULL && player == parentShip ) {
+	if ( player != NULL && player == GetParentShip() ) {
 		sensorData.StartIdentification( object );
 	}
 }
@@ -622,7 +624,7 @@ damageable object without a model yet.
 // FUNCTION: STBC 0x005678b0
 void SensorSubsystem::ForceObjectIdentified( BaseObjectClass *object ) {
 	ShipClass *player = Game::GetCurrentPlayer();
-	if ( player != NULL && player == parentShip ) {
+	if ( player != NULL && player == GetParentShip() ) {
 		TGObjPtrEvent *event = new TGObjPtrEvent;
 		event->SetSource( object );
 		event->SetDestination( object );
@@ -649,7 +651,7 @@ are left out, unless they are ships. NULL when the ship is in no set.
 */
 // FUNCTION: STBC 0x00567960
 TGSequence *SensorSubsystem::ScanAllObjects( void ) {
-	ShipClass *ship = parentShip;
+	ShipClass *ship = GetParentShip();
 	if ( ship == NULL ) {
 		return NULL;
 	}
@@ -740,11 +742,11 @@ Switched off, the sensors want no power.
 // FUNCTION: STBC 0x00567cd0
 void SensorSubsystem::TurnOff( void ) {
 	PoweredSubsystem::TurnOff();
-	powerWanted = 0.0f;
+	SetPowerWanted( 0.0f );
 }
 
-// The seconds between periodic scans. A variable, not a constant: retail reads it from
-// the unit's .data, beside its strings (invented name).
+// The seconds between periodic scans (invented name): a variable in the
+// unit's .data, beside its strings, that sets each scan timer.
 // DATA: STBC 0x008e50f4
 static float periodicScanInterval = 1.0f;
 
@@ -898,6 +900,9 @@ void SensorSubsystem::HandlePeriodicScanEvent( TGEvent *event ) {
 /*
 ================
 SensorSubsystem::Serialize
+
+Saves the last range, the probes by ID, the scan timer and the probe
+count.
 ================
 */
 // FUNCTION: STBC 0x00568190
@@ -920,6 +925,8 @@ bool SensorSubsystem::Serialize( TGStream *stream ) {
 /*
 ================
 SensorSubsystem::UnSerialize
+
+Loads what Serialize saved.
 ================
 */
 // FUNCTION: STBC 0x00568210
@@ -942,6 +949,9 @@ bool SensorSubsystem::UnSerialize( TGStream *stream ) {
 /*
 ================
 SensorSubsystem::WriteStatics
+
+The save code's hooks for the shared sensorData: write, read, and the
+fix-up after a load.
 ================
 */
 // FUNCTION: STBC 0x00568320
@@ -1123,6 +1133,8 @@ void SensorData::UpdateObject( BaseObjectClass *object ) {
 /*
 ================
 SensorData::ClearProximity
+
+Forgets the near and far objects.
 ================
 */
 // FUNCTION: STBC 0x005689d0
@@ -1134,6 +1146,8 @@ void SensorData::ClearProximity( void ) {
 /*
 ================
 SensorData::IsNear
+
+Whether the object is among the near ones.
 ================
 */
 // FUNCTION: STBC 0x00568a50
@@ -1207,6 +1221,8 @@ void SensorData::EndIdentification( TGObject *object ) {
 /*
 ================
 SensorData::ClearIdentified
+
+Forgets the identified objects.
 ================
 */
 // FUNCTION: STBC 0x00568d00
@@ -1258,6 +1274,8 @@ void SensorData::ClearIdentifications( void ) {
 /*
 ================
 SensorData::AddIdentified
+
+Adds the object's ID to the identified ones, once.
 ================
 */
 // FUNCTION: STBC 0x00568eb0
@@ -1271,6 +1289,8 @@ void SensorData::AddIdentified( TGObject *object ) {
 /*
 ================
 SensorData::IsIdentified
+
+Whether the object has been identified.
 ================
 */
 // FUNCTION: STBC 0x00568f40
@@ -1281,6 +1301,8 @@ bool SensorData::IsIdentified( BaseObjectClass *object ) {
 /*
 ================
 SensorData::IsIdentifying
+
+Whether an identification of the object is under way.
 ================
 */
 // FUNCTION: STBC 0x00568f80
@@ -1354,6 +1376,9 @@ bool SensorData::Write( TGStream *stream ) {
 /*
 ================
 SensorData::Read
+
+Loads what Write saved: the player's sensors and the objects as IDs,
+for the fix-up.
 ================
 */
 // FUNCTION: STBC 0x00569140

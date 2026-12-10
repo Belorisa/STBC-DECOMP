@@ -78,7 +78,7 @@ NiEnvMappedTriShape::NiEnvMappedTriShape( NiEnvMappedTriShapeData *data ) : NiTr
 NiEnvMappedTriShape::NiEnvMappedTriShape
 ================
 */
-// FUNCTION: STBC 0x7FB310 ??0NiEnvMappedTriShape@@QAE@XZ
+// FUNCTION: STBC 0x7FB310 ??0NiEnvMappedTriShape@@IAE@XZ
 NiEnvMappedTriShape::NiEnvMappedTriShape() {
 }
 
@@ -121,9 +121,10 @@ void NiEnvMappedTriShape::UpdateReflection( const NiPoint3 &cameraLocation ) {
 
 	UpdateWorldNormals();
 
-	unsigned short vertexCount = modelData->GetVertexCount();
-	NiPoint2 *textures = modelData->GetTextures();
-	NiPoint3 *normal = worldNormals;
+	// AnimOnly.exe 0x43E263 (NiEnvMappedTriShape.cpp) reads these through NiGeometry's accessors
+	unsigned short vertexCount = GetVertexCount();
+	NiPoint2 *textures = GetTextures();
+	NiPoint3 *normal = GetWorldNormals();
 	if ( !normal ) {
 		return;
 	}

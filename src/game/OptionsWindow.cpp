@@ -118,7 +118,7 @@ once the queued ones have run.
 ================
 */
 // FUNCTION: STBC 0x0050ef90
-// DRAFT: complete; register allocation: retail keeps the top window in ebx, this in edi and the dialog in esi (then the event), this build rotates them
+// DRAFT: complete; register allocation: the top window is in retail's ebx; retail keeps this in edi and the dialog and the event in esi, this build swaps them (c2trace --why-retail: the event must outrank this by 13)
 void OptionsWindow::QuitHandler( TGIntEvent *event ) {
 	TopWindow *topWindow = TopWindow::GetTopWindow();
 	MainWindow *dialog = topWindow->FindMainWindow( MWT_MODAL_DIALOG );
@@ -135,9 +135,10 @@ void OptionsWindow::QuitHandler( TGIntEvent *event ) {
 	}
 	if ( g_kEventManager.GetNumQueuedEvents() == 0 ) {
 		NiApplication::application->QuitApplication();
-	} else {
-		g_kEventManager.AddEvent( event );
+		CallNextHandler( event );
+		return;
 	}
+	g_kEventManager.AddEvent( event );
 	CallNextHandler( event );
 }
 
@@ -150,7 +151,7 @@ OptionsWindow::GotFocus
 void OptionsWindow::GotFocus( bool layout ) {
 	TGUIObject::GotFocus( false );
 
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	int status = PyEmbed::CallFunction( "MainMenu.mainmenu", "GotFocus", "", NULL, "(Oi)", self, layout );
 	Py_DECREF( self );
 	if ( status == -1 ) {
@@ -167,7 +168,7 @@ OptionsWindow::LostFocus
 void OptionsWindow::LostFocus( bool layout ) {
 	TGUIObject::LostFocus( false );
 
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	int status = PyEmbed::CallFunction( "MainMenu.mainmenu", "LostFocus", "", NULL, "(Oi)", self, layout );
 	Py_DECREF( self );
 	if ( status == -1 ) {
@@ -188,7 +189,7 @@ the window and brings it to the front.
 void OptionsWindow::SetVisible( bool layout ) {
 	g_kEventManager.ProcessEvents();
 
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	int status = PyEmbed::CallFunction( "MainMenu.mainmenu", "SetVisible", "", NULL, "(Oi)", self, layout );
 	Py_DECREF( self );
 	if ( status == -1 ) {
@@ -227,7 +228,7 @@ gives the focus back, then hides the window.
 */
 // FUNCTION: STBC 0x0050F350
 void OptionsWindow::SetNotVisible( bool layout ) {
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	int status = PyEmbed::CallFunction( "MainMenu.mainmenu", "SetNotVisible", "", NULL, "(Oi)", self, layout );
 	Py_DECREF( self );
 	if ( status == -1 ) {

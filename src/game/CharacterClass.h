@@ -300,10 +300,12 @@ public:
 	// The priority's sign picks how the animation plays (see the definitions).
 	bool			PlayAnimation( char *name_, int priority = 0, TGEvent *event = NULL );
 	bool			PlayAnimationFile( char *file, int priority = 0, TGEvent *event = NULL );
-	// The meanings of the two int parameters the speaking action gets are open.
-	bool			SpeakLine( TGLocalizationDatabase *database_, char *line, int unknown = 0, int unknown2 = 0, TGEvent *event = NULL );
-	bool			SayLine( TGLocalizationDatabase *database_, char *line, char *target = NULL, int turnBack = 0, int unknown = 0,
-							 int unknown2 = 0, int turnFirst = 0, TGEvent *event = NULL );
+	// priority and subPriority go to the speaking action: the scripts pass an
+	// App.CSP_* priority first (pEngineer.SpeakLine(pDatabase, "ge119",
+	// App.CSP_SPONTANEOUS)).
+	bool			SpeakLine( TGLocalizationDatabase *database_, char *line, int priority = 0, int subPriority = 0, TGEvent *event = NULL );
+	bool			SayLine( TGLocalizationDatabase *database_, char *line, char *target = NULL, int turnBack = 0, int priority = 0,
+							 int subPriority = 0, int turnFirst = 0, TGEvent *event = NULL );
 	void			Blink( void );
 	// Not BaseObjectClass's virtual SetName: the wrapper calls it directly
 	// (0x66C7C0), and it calls BaseObjectClass::SetName itself, so its
@@ -419,8 +421,8 @@ protected:
 	// The action a "module.function" script name makes (invented name).
 	TGAction *		CreateScriptAction( char *function );
 	// The sequence that speaks a line, with the turns around it (invented name).
-	TGSequence *	CreateLineSequence( TGLocalizationDatabase *database_, char *line, char *target, int turnBack, int unknown,
-										int unknown2, int turnFirst );
+	TGSequence *	CreateLineSequence( TGLocalizationDatabase *database_, char *line, char *target, int turnBack, int priority,
+										int subPriority, int turnFirst );
 	// Whether the current animation carries one of the flags (invented name).
 	bool			IsCurrentAnimationFlagSet( int flags_ );
 	// A sequence playing one of the random animations, by weight (invented name).
@@ -460,7 +462,7 @@ protected:
 	bool			extra;				// 0xC4
 	float			extraWalkTimer;		// 0xC8 counts up while an extra stands; past 30 it may walk on or off, and starts again from minus a random wait (name invented)
 	bool			active;				// 0xCC
-	float			unknownD0;			// 0xD0 -1 at first
+	float			lookAtMeTimer;		// 0xD0 -1 at first; LookAtMe sets 1 and each update counts it down; nothing reads it (name invented)
 	TGPane *		statusBox;			// 0xD4
 	NiTMap<int, TGParagraph *>	statuses;	// 0xD8 by index (invented name)
 	// The random animations by where they may play, with the total of their

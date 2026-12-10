@@ -148,7 +148,7 @@ char *						NiGetViewerString( const char *prefix, long value );
 char *						NiGetViewerString( const char *prefix, unsigned long value );
 char *						NiGetViewerString( const char *prefix, float value );
 char *						NiGetViewerString( const char *prefix, double value );
-char *						NiGetViewerString( const char *prefix, const void *value );
+char *						NiGetViewerString( const char *prefix, void *value );
 char *						NiGetViewerString( const char *prefix, const char *value );	// "%s = NULL" for NULL
 
 /*

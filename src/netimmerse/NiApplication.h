@@ -45,6 +45,8 @@
 #include "NiNode.h"
 #include "NiCamera.h"
 #include "renderer/NiRender.h"
+#include "NiKeyboard.h"
+#include "NiGamePad.h"
 
 // winbase.h's GetCurrentTime() macro (GetTickCount) would rename the
 // accessor below
@@ -53,9 +55,7 @@
 class NiAppWindow;
 class NiCommand;
 class NiEventHandler;
-class NiKeyboard;
 class NiMouse;
-class NiGamePad;
 class NiFrameRate;
 
 // a window message as the window procedure hands it to the application
@@ -84,38 +84,43 @@ public:
 	virtual bool			Initialize();
 	virtual void			Terminate();
 	virtual void			CreateMenuBar();
-	// the handlers' parameters: Gamebryo 1.1.2's names (NiApplication.h) for the
-	// events, commands and window messages; the keyboard, mouse and pad
-	// handlers' are named from what the window procedure passes them (names
-	// invented)
-	virtual bool			OnHighLevelEvent( unsigned int event );
-	virtual bool			OnOSEvent( unsigned int event );
-	virtual bool			OnDiskEvent( unsigned int message );
-	virtual bool			OnCommand( unsigned int param1, unsigned int param2, unsigned int control );	// WM_COMMAND
+	// the handlers' parameter types are DamageTool.exe's symbols' (Gamebryo
+	// 1.1.2's NiApplication.h agrees); the parameters' names are Gamebryo
+	// 1.1.2's for the events, commands and window messages, and named from
+	// what the window procedure passes them for the keyboard, mouse and pad
+	// handlers (names invented)
+	// TODO DamageTool: OnKeyPress and OnKeyRelease take ( NiKeyboard::KeyCode,
+	// long ), OnMousePress and OnMouseRelease ( int, int, NiMouse::Button,
+	// long ), OnMouseMove ( int, int, long ); TGApplication overrides them
+	// with the types below, so they change with its header
+	virtual bool			OnHighLevelEvent( NiEventRecord *event );
+	virtual bool			OnOSEvent( NiEventRecord *event );
+	virtual bool			OnDiskEvent( int message );
+	virtual bool			OnCommand( int param1, int param2, HWND control );	// WM_COMMAND
 	virtual bool			OnWindowDraw( HDC dc );						// WM_PAINT, the BeginPaint context
-	virtual bool			OnWindowErase( HWND window );					// WM_ERASEBKGND
-	virtual bool			OnWindowActivate( unsigned int drawContext, unsigned int activate );
-	virtual bool			OnWindowCreate( unsigned int createStruct );			// WM_CREATE: false fails the creation
+	virtual bool			OnWindowErase( HDC dc );					// WM_ERASEBKGND
+	virtual bool			OnWindowActivate( HDC drawContext, bool activate );
+	virtual bool			OnWindowCreate( LPCREATESTRUCT createStruct );			// WM_CREATE: false fails the creation
 	virtual bool			OnWindowResize( int width, int height, unsigned int sizeType, HWND window );
-	virtual bool			OnWindowZoom( unsigned int window, unsigned int zoomDir );
+	virtual bool			OnWindowZoom( HWND window, short zoomDir );
 	virtual bool			OnWindowDestroy( HWND window, bool option );
-	virtual bool			OnWindowMove( unsigned int xPos, unsigned int yPos, unsigned int window );	// WM_MOVE
+	virtual bool			OnWindowMove( int xPos, int yPos, HWND window );	// WM_MOVE
 	virtual short			GetKeyboardModifiers( NiEventRecord *event );					// keyboard messages: the modifiers' high word
-	virtual bool			OnSystemCharPress( char key, unsigned int modifiers );	// WM_SYSCHAR
-	virtual bool			OnSystemKeyPress( unsigned int key, unsigned int modifiers );	// WM_SYSKEYDOWN
-	virtual bool			OnSystemKeyRelease( unsigned int key, unsigned int modifiers );	// WM_SYSKEYUP
-	virtual bool			OnCharPress( char key, unsigned int modifiers );	// WM_CHAR
+	virtual bool			OnSystemCharPress( char key, long modifiers );	// WM_SYSCHAR
+	virtual bool			OnSystemKeyPress( NiKeyboard::KeyCode key, long modifiers );	// WM_SYSKEYDOWN
+	virtual bool			OnSystemKeyRelease( NiKeyboard::KeyCode key, long modifiers );	// WM_SYSKEYUP
+	virtual bool			OnCharPress( char key, long modifiers );	// WM_CHAR
 	virtual bool			OnKeyPress( unsigned int key, unsigned int modifiers );
 	virtual bool			OnKeyRelease( unsigned int key, unsigned int modifiers );
 	virtual short			GetMouseModifiers( NiEventRecord *event );					// mouse messages: the modifiers' high word
 	virtual bool			OnMousePress( unsigned int x, unsigned int y, unsigned int button, unsigned int modifiers );
 	virtual bool			OnMouseRelease( unsigned int x, unsigned int y, unsigned int button, unsigned int modifiers );
 	virtual bool			OnMouseMove( unsigned int x, unsigned int y, unsigned int modifiers );
-	virtual unsigned short	GetGamePadModifiers( unsigned int unknown );
-	virtual bool			OnPadButtonPress( unsigned int button, unsigned int modifiers );
-	virtual bool			OnPadButtonRelease( unsigned int button, unsigned int modifiers );
+	virtual short			GetGamePadModifiers( NiEventRecord *event );
+	virtual bool			OnPadButtonPress( NiGamePad::Button button, long modifiers );
+	virtual bool			OnPadButtonRelease( NiGamePad::Button button, long modifiers );
 	// one turn of the message loop: false on WM_QUIT
-	virtual bool			Process( int &exitCode );
+	virtual bool			Process( long *exitCode );
 	// a window message the window procedure doesn't handle; true when it
 	// is handled (Gamebryo 1.1.2: NiApplication::OnDefault)
 	virtual bool			OnDefault( NiEventRecord *event );
@@ -152,11 +157,16 @@ public:
 	float					GetFrameTime() const { return frameTime; }
 	float					GetAccumTime() const { return accumTime; }
 
+	// the main window's and the render window's handles (Gamebryo lineage:
+	// NiApplication.inl's GetWindowReference and GetRenderWindowReference,
+	// the app window's own accessors wrapped; defined in NiAppWindow.h)
+	inline HWND				GetWindowReference() const;
+	inline HWND				GetRenderWindowReference() const;
 	// the module handle the windows are created with (Gamebryo lineage name)
 	static HINSTANCE		GetInstanceReference() { return instance; }
 	static void				SetInstanceReference( HINSTANCE instance_ ) { instance = instance_; }
 
-	static void				SetCommandLine( const char *commandLine );
+	static void				SetCommandLine( char *commandLine );
 	// creates the application: the program defines it (Gamebryo lineage
 	// name; the game's is in UtopiaApp's unit)
 	static NiApplication *	Create();

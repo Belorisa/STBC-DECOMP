@@ -219,6 +219,9 @@ void Backdrop::AddToSet( SetClass *set ) {
 /*
 ================
 Backdrop::RemoveFromSet
+
+Takes the backdrop out of the set's table of backdrops, then out of the
+set.
 ================
 */
 // FUNCTION: STBC 0x0058b0f0
@@ -343,7 +346,7 @@ Joins the array of every backdrop, at the end: the drawing order.
 */
 // FUNCTION: STBC 0x0058b380
 Backdrop::Backdrop( long id ) : ObjectClass( id ), modelName( NULL ) {
-	collisionFlags = ObjectClass::CFB_NO_COLLISIONS;
+	SetCollisionFlags( ObjectClass::CFB_NO_COLLISIONS );
 	backdrops.Add( this );
 	SetHailable( false );
 	SetScannable( false );
@@ -485,12 +488,14 @@ void Backdrop::SetNoSorterOnTree( NiAVObject *object ) {
 /*
 ================
 Backdrop::RemoveFromLists
+
+Takes the backdrop out of the name map and the list of backdrops.
 ================
 */
 // FUNCTION: STBC 0x0058b990
 void Backdrop::RemoveFromLists( void ) {
-	if ( name != NULL ) {
-		backdropsByName.RemoveAt( name );
+	if ( GetName() != NULL ) {
+		backdropsByName.RemoveAt( GetName() );
 	}
 	for ( unsigned int i = 0; i < backdrops.GetSize(); i++ ) {
 		if ( backdrops.GetAt( i ) == this ) {
@@ -510,8 +515,8 @@ Renames the backdrop's entry of the by-name map.
 */
 // FUNCTION: STBC 0x0058bb40
 void Backdrop::SetName( char *name_ ) {
-	if ( name != NULL ) {
-		backdropsByName.RemoveAt( name );
+	if ( GetName() != NULL ) {
+		backdropsByName.RemoveAt( GetName() );
 	}
 	ObjectClass::SetName( name_ );
 	if ( name_ != NULL ) {
@@ -606,7 +611,7 @@ The first lines of the backdrop's script: its name and its creation.
 */
 // FUNCTION: STBC 0x0058bf50
 bool Backdrop::WriteScriptCreate( FILE *file ) {
-	fprintf( file, "\t# Backdrop \"%s\"\n", name );
+	fprintf( file, "\t# Backdrop \"%s\"\n", GetName() );
 	fprintf( file, "\tkThis = App.Backdrop_Create()\n" );
 	return true;
 }
@@ -620,7 +625,7 @@ The lines that give the backdrop its name, model and placement.
 */
 // FUNCTION: STBC 0x0058bf80
 bool Backdrop::WriteScriptProperties( FILE *file ) {
-	fprintf( file, "\tkThis.SetName(\"%s\")\n", name );
+	fprintf( file, "\tkThis.SetName(\"%s\")\n", GetName() );
 	if ( modelName != NULL ) {
 		fprintf( file, "\tkThis.SetModelName(\"%s\")\n", modelName );
 	}
@@ -647,10 +652,10 @@ The lines that put the backdrop in the set and close its script.
 */
 // FUNCTION: STBC 0x0058c0b0
 bool Backdrop::WriteScriptEnd( FILE *file ) {
-	fprintf( file, "\tpSet.AddBackdropToSet(kThis,\"%s\")\n", name );
+	fprintf( file, "\tpSet.AddBackdropToSet(kThis,\"%s\")\n", GetName() );
 	fprintf( file, "\tkThis.Update(0)\n" );
 	fprintf( file, "\tkThis = None\n" );
-	fprintf( file, "\t# End Backdrop \"%s\"\n\n", name );
+	fprintf( file, "\t# End Backdrop \"%s\"\n\n", GetName() );
 	return true;
 }
 
@@ -781,6 +786,8 @@ Backdrop *Backdrop::GetByName( char *name ) {
 /*
 ================
 Backdrop::Serialize
+
+Saves the model's name.
 ================
 */
 // FUNCTION: STBC 0x0058c330
@@ -795,6 +802,9 @@ bool Backdrop::Serialize( TGStream *stream ) {
 /*
 ================
 Backdrop::UnSerialize
+
+Loads the model by its saved name, and files the backdrop under its name
+again.
 ================
 */
 // FUNCTION: STBC 0x0058c360
@@ -808,6 +818,6 @@ bool Backdrop::UnSerialize( TGStream *stream ) {
 		SetModelName( model );
 		delete [] model;
 	}
-	SetName( name );
+	SetName( GetName() );
 	return true;
 }

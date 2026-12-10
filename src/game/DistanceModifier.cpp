@@ -210,7 +210,7 @@ float SphereDistanceModifier::ModifyDistance( float distance, NiPoint3 *from, Ni
 		DistanceSphere *sphere = spheres.GetNext( pos );
 		NiPoint3 hit1;
 		NiPoint3 hit2;
-		int hits = Unknown4570D0( *from, *to - *from, sphere->center, sphere->radius, &hit1, &hit2 );
+		int hits = LineSphereIntersect( *from, *to - *from, sphere->center, sphere->radius, &hit1, &hit2 );
 		if ( hits != 0 ) {
 			DistanceRange *range = new DistanceRange;
 			if ( hits == 2 ) {

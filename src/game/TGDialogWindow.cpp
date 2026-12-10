@@ -297,8 +297,8 @@ void TGDialogWindow::MouseHandler( TGMouseEvent *event ) {
 
 	bool inside;
 	NiPoint2 point;
-	point.x = event->x;
-	point.y = event->y;
+	point.x = event->position.x;
+	point.y = event->position.y;
 	if ( point.x < 0.0f || GetWidth() < point.x || point.y < 0.0f || GetHeight() < point.y ) {
 		inside = false;
 		if ( !dragging ) {
@@ -466,7 +466,7 @@ The window comes to the front of its parent.
 */
 // FUNCTION: STBC 0x00739260
 void TGDialogWindow::GotFocus( bool layout ) {
-	parent->MoveToFront( this, layout );
+	GetParent()->MoveToFront( this, layout );
 }
 
 /*

@@ -141,13 +141,13 @@ ShieldPatchParticles::ShieldPatchParticles( const NiColorA &color_, const NiPoin
 
 /*
 ================
-ShieldPatchParticles::Unknown4E9FB0
+ShieldPatchParticles::AddPatch
 
 Lights the patch that faces the direction, or a new one.
 ================
 */
 // FUNCTION: STBC 0x004e9fb0
-void ShieldPatchParticles::Unknown4E9FB0( float time, NiPoint3 direction, int size, float scale ) {
+void ShieldPatchParticles::AddPatch( float time, NiPoint3 direction, int size, float scale ) {
 	direction.Unitize();
 
 	PatchInstance *patch = NULL;
@@ -178,13 +178,13 @@ void ShieldPatchParticles::AttachChild( NiAVObject *child, bool firstAvail ) {
 
 /*
 ================
-ShieldPatchParticles::Unknown4EA170
+ShieldPatchParticles::ClearPatches
 
 Hides the patches that face the direction.
 ================
 */
 // FUNCTION: STBC 0x004ea170
-void ShieldPatchParticles::Unknown4EA170( const NiPoint3 &direction ) {
+void ShieldPatchParticles::ClearPatches( const NiPoint3 &direction ) {
 	for ( unsigned int i = 0; i < GetArrayCount(); i++ ) {
 		if ( ( (PatchInstance *)GetAt( i ) )->direction.Dot( direction ) > 0.9f ) {
 			( (PatchInstance *)GetAt( i ) )->Hide();
@@ -202,7 +202,7 @@ The patch glows: its GlowPass draws it into the glow half transparent.
 // FUNCTION: STBC 0x004ea1e0
 ShieldPatchParticles::PatchInstance::PatchInstance( const NiPoint3 &extent_, const NiColorA &color_ ) : extent( extent_ ), color( color_ ), size( 0 ), scale( 0.0f ), baseVertices( NULL ) {
 	GlowPass *glowPass = new GlowPass;
-	glowPass->unknown14 = false;
+	glowPass->skipGlow = false;
 	PrependExtraData( glowPass );
 
 	NiMaterialProperty *material = new NiMaterialProperty;
@@ -327,7 +327,6 @@ holds the back faces.
 ================
 */
 // FUNCTION: STBC 0x004ea690
-// PARKED: register: frame, calls and branches agree; retail keeps vertexCount in EBX, triangleCount in ESI and vertices in EDI, ours rotates the three (ESI, EDI, EBX)
 void ShieldPatchParticles::PatchInstance::BuildGeometry() {
 	int columns;
 	int rows;
@@ -339,13 +338,13 @@ void ShieldPatchParticles::PatchInstance::BuildGeometry() {
 	NiPoint2 *textures = new NiPoint2[vertexCount];
 	NiColorA *colors = new NiColorA[vertexCount];
 	unsigned short *triList = new unsigned short[triangleCount * 6];
+	int index = 0;
 	int backFaces = triangleCount * 3;
 
 	float arc = NI_PI * scale;
 	float pitch = NI_HALF_PI - arc * 0.5f;
 	float yawStep = NI_TWO_PI * ( scale * 0.5f ) / ( columns - 1 );
 	float pitchStep = arc / ( rows - 1 );
-	int index = 0;
 	for ( int row = 0; row < rows; row++ ) {
 		float yaw = -( NI_TWO_PI * ( scale * 0.5f ) * 0.5f );
 		float v = (float)row / ( rows - 1 );
@@ -353,32 +352,26 @@ void ShieldPatchParticles::PatchInstance::BuildGeometry() {
 		float sinPitch = sin( pitch );
 		for ( int column = 0; column < columns; column++ ) {
 			float sinYaw = sin( yaw );
-			float cosYaw = cos( yaw );
 			int vertex = row * columns + column;
-			vertices[vertex].x = sinYaw * sinPitch;
-			vertices[vertex].y = cosYaw * sinPitch;
-			vertices[vertex].z = cosPitch;
+			vertices[vertex] = NiPoint3( sinYaw * sinPitch, cos( yaw ) * sinPitch, cosPitch );
 			textures[vertex].x = (float)column / ( columns - 1 );
 			textures[vertex].y = v;
 			colors[vertex] = color;
 			if ( row > 0 && column > 0 ) {
-				// the quad's other corners: the row before, the column before, and both
 				int above = vertex - columns;
-				int before = vertex - 1;
-				int aboveBefore = above - 1;
 				triList[index] = vertex;
 				triList[index + 1] = above;
-				triList[index + 2] = before;
+				triList[index + 2] = vertex - 1;
 				triList[index + 3] = above;
-				triList[index + 4] = aboveBefore;
-				triList[index + 5] = before;
+				triList[index + 4] = above - 1;
+				triList[index + 5] = vertex - 1;
 
 				triList[backFaces + index] = vertex;
-				triList[backFaces + index + 1] = before;
+				triList[backFaces + index + 1] = vertex - 1;
 				triList[backFaces + index + 2] = above;
 				triList[backFaces + index + 3] = above;
-				triList[backFaces + index + 4] = before;
-				triList[backFaces + index + 5] = aboveBefore;
+				triList[backFaces + index + 4] = vertex - 1;
+				triList[backFaces + index + 5] = above - 1;
 				index += 6;
 			}
 			yaw += yawStep;
@@ -558,7 +551,6 @@ writes.
 ================
 */
 // FUNCTION: STBC 0x004eaff0
-// PARKED: EH states (structure, set by the build): without /YX this unit treats SetBit/SetField as non-throwing, so the inline NiAlphaProperty, NiTextureModeProperty and NiZBufferProperty constructors lose retail's states 3, 7 and 9 (99.2 under /YX, 96.1 now); left besides: the spill homes of this and triangleCount swapped
 AtmosphereShockWave::AtmosphereShockWave( float time_, float intensity_, const NiPoint3 &extent_, NiImage *image, unsigned int textureTurns_, unsigned int count ) {
 	time = time_;
 	intensity = intensity_;
@@ -754,7 +746,7 @@ triangle from both sides. The texture wraps around the rings.
 ================
 */
 // FUNCTION: STBC 0x004eb9b0
-// DRAFT: retail swaps the two dead parameter homes it reuses for the strip pointers and the random number (frame), and keeps three more EH states in the inline property constructors
+// DRAFT: retail schedules the triangle count's terms in another order (numTailRows and 2c - 2 first) and swaps the two dead parameter homes it reuses for the strip pointers and the random number (frame), and keeps three more EH states in the inline property constructors
 AtmosphereStreaks::AtmosphereStreaks( float time_, float intensity_, const NiPoint3 &extent_, NiImage *image, unsigned int textureTurns_, int tailRows_, unsigned int count ) {
 	time = time_;
 	intensity = intensity_;
@@ -769,7 +761,7 @@ AtmosphereStreaks::AtmosphereStreaks( float time_, float intensity_, const NiPoi
 	int numTailRows = tailRows_ + 1;
 	rows = numRows;
 
-	int triangleCount = ( numRows + numTailRows - 2 ) * ( numColumns - 1 ) * 2 + numColumns - 1;
+	int triangleCount = ( numColumns * 2 - 2 ) * ( numRows + numTailRows - 2 ) + numColumns - 1;
 	unsigned short *triList = new unsigned short[triangleCount * 6];
 	int index = 0;
 	int backFaces = triangleCount * 3;

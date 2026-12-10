@@ -6,8 +6,8 @@
 	One side of a collision test: the root of the tree being tested and the
 	object of that tree the test has reached. The scene-graph objects pass
 	a record per side down their children. The class name is invented
-	after the Gamebryo lineage's NiCollisionGroup::Record; the member names
-	are open.
+	after the Gamebryo lineage's NiCollisionGroup::Record, as are the
+	member names but unknown10's.
 
 	Evidence: NiNode's slot 32 (0x7E4B00) and slot 33 (0x7E4BD0) build a
 	0x14-byte record for their children from the first record's words at 0,
@@ -35,11 +35,11 @@ enum {
 
 class NiCollisionRecord {
 public:
-							NiCollisionRecord( NiAVObject *root_, NiAVObject *object_, int unknown08_, int unknown0C_, int unknown10_ ) {
+							NiCollisionRecord( NiAVObject *root_, NiAVObject *object_, int maxDepth_, int binSize_, int unknown10_ ) {
 								root = root_;
 								object = object_;
-								unknown08 = unknown08_;
-								unknown0C = unknown0C_;
+								maxDepth = maxDepth_;
+								binSize = binSize_;
 								unknown10 = unknown10_;
 							}
 
@@ -48,15 +48,20 @@ public:
 	NiAVObject *			GetRoot() const { return root; }
 	NiAVObject *			GetAVObject() const { return object; }
 	void					SetObject( NiAVObject *object_ ) { object = object_; }
-	// TODO identity: the getters of the two fields the children's records
-	// take over (AnimOnly.exe 0x41FD70, 0x41FD90)
-	int						GetUnknown08() const { return unknown08; }
-	int						GetUnknown0C() const { return unknown0C; }
+	// the getters of the two fields the children's records take over
+	// (AnimOnly.exe 0x41FD70, 0x41FD90); Gamebryo 1.1.2:
+	// NiCollisionGroup::Record::GetMaxDepth, GetBinSize
+	int						GetMaxDepth() const { return maxDepth; }
+	int						GetBinSize() const { return binSize; }
 
 	NiAVObject *			root;
 	NiAVObject *			object;
-	int						unknown08;		// TODO identity: passed on to the children's records
-	int						unknown0C;		// TODO identity: passed on to the children's records
+	// Gamebryo 1.1.2: NiCollisionGroup::Record's m_iMaxDepth and m_iBinSize,
+	// its third and fourth words as here; the OBB tree's test takes the two
+	// sides' maxDepth (NiOBBRoot::TestCollision's iMaxDepth, iTestMaxDepth)
+	// and CreateOBB the binSize (NiOBBRoot's iBinSize)
+	int						maxDepth;		// passed on to the children's records
+	int						binSize;		// passed on to the children's records
 	int						unknown10;		// TODO identity: 0 for a node's children, -1 for a switch's active child
 };
 

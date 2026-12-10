@@ -37,8 +37,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006a7650 _$E484
-// FUNCTION: STBC 0x006a7670 _$E483
+// FUNCTION: STBC 0x006a7650 _$E485
+// FUNCTION: STBC 0x006a7670 _$E484
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x006a5210 _$E32
@@ -79,133 +79,133 @@
 // FUNCTION: STBC 0x006a69b0 _$E246
 // FUNCTION: STBC 0x006a69c0 _$E254
 // FUNCTION: STBC 0x006a69d0 _$E253
-// FUNCTION: STBC 0x006a69e0 _$E300
-// FUNCTION: STBC 0x006a69f0 _$E299
-// FUNCTION: STBC 0x006a6a00 _$E304
-// FUNCTION: STBC 0x006a6a10 _$E303
+// FUNCTION: STBC 0x006a69e0 _$E301
+// FUNCTION: STBC 0x006a69f0 _$E300
+// FUNCTION: STBC 0x006a6a00 _$E305
+// FUNCTION: STBC 0x006a6a10 _$E304
 // FUNCTION: STBC 0x006a6a20 _$E157
 // FUNCTION: STBC 0x006a6a30 _$E156
-// FUNCTION: STBC 0x006a6a40 _$E289
-// FUNCTION: STBC 0x006a6a50 _$E288
-// FUNCTION: STBC 0x006a6a60 _$E293
-// FUNCTION: STBC 0x006a6a70 _$E292
-// FUNCTION: STBC 0x006a6a80 _$E316
-// FUNCTION: STBC 0x006a6a90 _$E315
-// FUNCTION: STBC 0x006a6aa0 _$E323
-// FUNCTION: STBC 0x006a6ab0 _$E322
-// FUNCTION: STBC 0x006a6ac0 _$E363
-// FUNCTION: STBC 0x006a6ad0 _$E362
-// FUNCTION: STBC 0x006a6ae0 _$E369
-// FUNCTION: STBC 0x006a6af0 _$E368
-// FUNCTION: STBC 0x006a6b00 _$E308
-// FUNCTION: STBC 0x006a6b10 _$E307
-// FUNCTION: STBC 0x006a6b20 _$E312
-// FUNCTION: STBC 0x006a6b30 _$E311
-// FUNCTION: STBC 0x006a6b60 _$E327
-// FUNCTION: STBC 0x006a6b70 _$E326
-// FUNCTION: STBC 0x006a6b80 _$E331
-// FUNCTION: STBC 0x006a6b90 _$E330
-// FUNCTION: STBC 0x006a6ba0 _$E335
-// FUNCTION: STBC 0x006a6bb0 _$E334
-// FUNCTION: STBC 0x006a6bc0 _$E339
-// FUNCTION: STBC 0x006a6bd0 _$E338
-// FUNCTION: STBC 0x006a6be0 _$E343
-// FUNCTION: STBC 0x006a6bf0 _$E342
-// FUNCTION: STBC 0x006a6c00 _$E347
-// FUNCTION: STBC 0x006a6c10 _$E346
-// FUNCTION: STBC 0x006a6c20 _$E351
-// FUNCTION: STBC 0x006a6c30 _$E350
-// FUNCTION: STBC 0x006a6c40 _$E355
-// FUNCTION: STBC 0x006a6c50 _$E354
+// FUNCTION: STBC 0x006a6a40 _$E290
+// FUNCTION: STBC 0x006a6a50 _$E289
+// FUNCTION: STBC 0x006a6a60 _$E294
+// FUNCTION: STBC 0x006a6a70 _$E293
+// FUNCTION: STBC 0x006a6a80 _$E317
+// FUNCTION: STBC 0x006a6a90 _$E316
+// FUNCTION: STBC 0x006a6aa0 _$E324
+// FUNCTION: STBC 0x006a6ab0 _$E323
+// FUNCTION: STBC 0x006a6ac0 _$E364
+// FUNCTION: STBC 0x006a6ad0 _$E363
+// FUNCTION: STBC 0x006a6ae0 _$E370
+// FUNCTION: STBC 0x006a6af0 _$E369
+// FUNCTION: STBC 0x006a6b00 _$E309
+// FUNCTION: STBC 0x006a6b10 _$E308
+// FUNCTION: STBC 0x006a6b20 _$E313
+// FUNCTION: STBC 0x006a6b30 _$E312
+// FUNCTION: STBC 0x006a6b60 _$E328
+// FUNCTION: STBC 0x006a6b70 _$E327
+// FUNCTION: STBC 0x006a6b80 _$E332
+// FUNCTION: STBC 0x006a6b90 _$E331
+// FUNCTION: STBC 0x006a6ba0 _$E336
+// FUNCTION: STBC 0x006a6bb0 _$E335
+// FUNCTION: STBC 0x006a6bc0 _$E340
+// FUNCTION: STBC 0x006a6bd0 _$E339
+// FUNCTION: STBC 0x006a6be0 _$E344
+// FUNCTION: STBC 0x006a6bf0 _$E343
+// FUNCTION: STBC 0x006a6c00 _$E348
+// FUNCTION: STBC 0x006a6c10 _$E347
+// FUNCTION: STBC 0x006a6c20 _$E352
+// FUNCTION: STBC 0x006a6c30 _$E351
+// FUNCTION: STBC 0x006a6c40 _$E356
+// FUNCTION: STBC 0x006a6c50 _$E355
 // FUNCTION: STBC 0x006a6c60 _$E162
 // FUNCTION: STBC 0x006a6c70 _$E161
-// FUNCTION: STBC 0x006a6c80 _$E359
-// FUNCTION: STBC 0x006a6c90 _$E358
+// FUNCTION: STBC 0x006a6c80 _$E360
+// FUNCTION: STBC 0x006a6c90 _$E359
 // FUNCTION: STBC 0x006a6ca0 _$E167
 // FUNCTION: STBC 0x006a6cb0 _$E166
-// FUNCTION: STBC 0x006a6cc0 _$E373
-// FUNCTION: STBC 0x006a6cd0 _$E372
-// FUNCTION: STBC 0x006a6ce0 _$E377
-// FUNCTION: STBC 0x006a6cf0 _$E376
-// FUNCTION: STBC 0x006a6d00 _$E381
-// FUNCTION: STBC 0x006a6d10 _$E380
-// FUNCTION: STBC 0x006a6d20 _$E385
-// FUNCTION: STBC 0x006a6d30 _$E384
+// FUNCTION: STBC 0x006a6cc0 _$E374
+// FUNCTION: STBC 0x006a6cd0 _$E373
+// FUNCTION: STBC 0x006a6ce0 _$E378
+// FUNCTION: STBC 0x006a6cf0 _$E377
+// FUNCTION: STBC 0x006a6d00 _$E382
+// FUNCTION: STBC 0x006a6d10 _$E381
+// FUNCTION: STBC 0x006a6d20 _$E386
+// FUNCTION: STBC 0x006a6d30 _$E385
 // FUNCTION: STBC 0x006a6d40 _$E176
 // FUNCTION: STBC 0x006a6d50 _$E175
-// FUNCTION: STBC 0x006a6d60 _$E389
-// FUNCTION: STBC 0x006a6d70 _$E388
-// FUNCTION: STBC 0x006a6d80 _$E393
-// FUNCTION: STBC 0x006a6d90 _$E392
-// FUNCTION: STBC 0x006a6da0 _$E397
-// FUNCTION: STBC 0x006a6db0 _$E396
+// FUNCTION: STBC 0x006a6d60 _$E390
+// FUNCTION: STBC 0x006a6d70 _$E389
+// FUNCTION: STBC 0x006a6d80 _$E394
+// FUNCTION: STBC 0x006a6d90 _$E393
+// FUNCTION: STBC 0x006a6da0 _$E398
+// FUNCTION: STBC 0x006a6db0 _$E397
 // FUNCTION: STBC 0x006a6dc0 _$E182
 // FUNCTION: STBC 0x006a6dd0 _$E181
 // FUNCTION: STBC 0x006a6eb0 _$E187
 // FUNCTION: STBC 0x006a6ec0 _$E186
 // FUNCTION: STBC 0x006a6fa0 _$E197
 // FUNCTION: STBC 0x006a6fb0 _$E196
-// FUNCTION: STBC 0x006a71f0 _$E401
-// FUNCTION: STBC 0x006a7200 _$E400
+// FUNCTION: STBC 0x006a71f0 _$E402
+// FUNCTION: STBC 0x006a7200 _$E401
 // FUNCTION: STBC 0x006a7210 _$E202
 // FUNCTION: STBC 0x006a7220 _$E201
-// FUNCTION: STBC 0x006a7230 _$E405
-// FUNCTION: STBC 0x006a7240 _$E404
-// FUNCTION: STBC 0x006a73d0 _$E409
-// FUNCTION: STBC 0x006a73e0 _$E408
+// FUNCTION: STBC 0x006a7230 _$E406
+// FUNCTION: STBC 0x006a7240 _$E405
+// FUNCTION: STBC 0x006a73d0 _$E410
+// FUNCTION: STBC 0x006a73e0 _$E409
 // FUNCTION: STBC 0x006a73f0 _$E207
 // FUNCTION: STBC 0x006a7400 _$E206
-// FUNCTION: STBC 0x006a7410 _$E413
-// FUNCTION: STBC 0x006a7420 _$E412
+// FUNCTION: STBC 0x006a7410 _$E414
+// FUNCTION: STBC 0x006a7420 _$E413
 // FUNCTION: STBC 0x006a7430 _$E192
 // FUNCTION: STBC 0x006a7440 _$E191
-// FUNCTION: STBC 0x006a7450 _$E417
-// FUNCTION: STBC 0x006a7460 _$E416
-// FUNCTION: STBC 0x006a7470 _$E421
-// FUNCTION: STBC 0x006a7480 _$E420
+// FUNCTION: STBC 0x006a7450 _$E418
+// FUNCTION: STBC 0x006a7460 _$E417
+// FUNCTION: STBC 0x006a7470 _$E422
+// FUNCTION: STBC 0x006a7480 _$E421
 // FUNCTION: STBC 0x006a7490 _$E212
 // FUNCTION: STBC 0x006a74a0 _$E211
 // FUNCTION: STBC 0x006a74b0 _$E217
 // FUNCTION: STBC 0x006a74c0 _$E216
-// FUNCTION: STBC 0x006a74d0 _$E425
-// FUNCTION: STBC 0x006a74e0 _$E424
-// FUNCTION: STBC 0x006a74f0 _$E429
-// FUNCTION: STBC 0x006a7500 _$E428
-// FUNCTION: STBC 0x006a7510 _$E433
-// FUNCTION: STBC 0x006a7520 _$E432
-// FUNCTION: STBC 0x006a7530 _$E437
-// FUNCTION: STBC 0x006a7540 _$E436
-// FUNCTION: STBC 0x006a7550 _$E441
-// FUNCTION: STBC 0x006a7560 _$E440
-// FUNCTION: STBC 0x006a7570 _$E445
-// FUNCTION: STBC 0x006a7580 _$E444
-// FUNCTION: STBC 0x006a7590 _$E449
-// FUNCTION: STBC 0x006a75a0 _$E448
-// FUNCTION: STBC 0x006a75b0 _$E453
-// FUNCTION: STBC 0x006a75c0 _$E452
+// FUNCTION: STBC 0x006a74d0 _$E426
+// FUNCTION: STBC 0x006a74e0 _$E425
+// FUNCTION: STBC 0x006a74f0 _$E430
+// FUNCTION: STBC 0x006a7500 _$E429
+// FUNCTION: STBC 0x006a7510 _$E434
+// FUNCTION: STBC 0x006a7520 _$E433
+// FUNCTION: STBC 0x006a7530 _$E438
+// FUNCTION: STBC 0x006a7540 _$E437
+// FUNCTION: STBC 0x006a7550 _$E442
+// FUNCTION: STBC 0x006a7560 _$E441
+// FUNCTION: STBC 0x006a7570 _$E446
+// FUNCTION: STBC 0x006a7580 _$E445
+// FUNCTION: STBC 0x006a7590 _$E450
+// FUNCTION: STBC 0x006a75a0 _$E449
+// FUNCTION: STBC 0x006a75b0 _$E454
+// FUNCTION: STBC 0x006a75c0 _$E453
 // FUNCTION: STBC 0x006a75d0 _$E222
 // FUNCTION: STBC 0x006a75e0 _$E221
-// FUNCTION: STBC 0x006a7630 _$E457
-// FUNCTION: STBC 0x006a7640 _$E456
+// FUNCTION: STBC 0x006a7630 _$E458
+// FUNCTION: STBC 0x006a7640 _$E457
 // FUNCTION: STBC 0x006a7680 _$E227
 // FUNCTION: STBC 0x006a7690 _$E226
 // FUNCTION: STBC 0x006a76a0 _$E232
 // FUNCTION: STBC 0x006a76b0 _$E231
-// FUNCTION: STBC 0x006a76c0 _$E461
-// FUNCTION: STBC 0x006a76d0 _$E460
-// FUNCTION: STBC 0x006a76e0 _$E466
-// FUNCTION: STBC 0x006a76f0 _$E465
-// FUNCTION: STBC 0x006a7700 _$E470
-// FUNCTION: STBC 0x006a7710 _$E469
+// FUNCTION: STBC 0x006a76c0 _$E462
+// FUNCTION: STBC 0x006a76d0 _$E461
+// FUNCTION: STBC 0x006a76e0 _$E467
+// FUNCTION: STBC 0x006a76f0 _$E466
+// FUNCTION: STBC 0x006a7700 _$E471
+// FUNCTION: STBC 0x006a7710 _$E470
 
 // winuser.h, through the includes above, renames GetMessage.
 #undef GetMessage
 
 // The class handler table's initialiser and exit-time destructor.
-// FUNCTION: STBC 0x006a3070 _$E476
-// FUNCTION: STBC 0x006a3080 _$E472
-// FUNCTION: STBC 0x006a3090 _$E475
-// FUNCTION: STBC 0x006a30a0 _$E473
+// FUNCTION: STBC 0x006a3070 _$E477
+// FUNCTION: STBC 0x006a3080 _$E473
+// FUNCTION: STBC 0x006a3090 _$E476
+// FUNCTION: STBC 0x006a30a0 _$E474
 // DATA: STBC 0x009948f0
 TGEventHandlerTable NetFile::classHandlers;
 
@@ -219,7 +219,7 @@ Listens for every network message.
 // FUNCTION: STBC 0x006a30c0
 NetFile::NetFile( long id ) : TGEventHandlerObject( id ) {
 	unknown15 = false;
-	unknown14 = false;
+	receiveFileWarned = false;
 	g_kEventManager.AddBroadcastMethodHandler( ET_NETWORK_MESSAGE_EVENT, this, "NetFile :: ReceiveMessageHandler" );
 }
 
@@ -303,8 +303,8 @@ bool NetFile::RequestSystemChecksum( int playerID, char *directory, char *filter
 
 	TGBufferStream stream;
 	char buffer[0x400];
-	stream.VirtualSlot60( buffer, sizeof( buffer ) );
-	stream.WriteChar( NETFILE_CHECKSUM_REQUEST_MESSAGE );
+	stream.AttachBuffer( buffer, sizeof( buffer ) );
+	stream.WriteChar( DO_CHECKSUM_MESSAGE );
 	stream.WriteChar( -1 );
 	stream.WriteShort( strlen( directory ) );
 	stream.Write( directory, strlen( directory ) );
@@ -380,8 +380,8 @@ void NetFile::SendChecksumRequest( int index, int playerID, char *directory, cha
 
 	TGBufferStream stream;
 	char buffer[0x400];
-	stream.VirtualSlot60( buffer, sizeof( buffer ) );
-	stream.WriteChar( NETFILE_CHECKSUM_REQUEST_MESSAGE );
+	stream.AttachBuffer( buffer, sizeof( buffer ) );
+	stream.WriteChar( DO_CHECKSUM_MESSAGE );
 	stream.WriteChar( index );
 	stream.WriteShort( strlen( directory ) );
 	stream.Write( directory, strlen( directory ) );
@@ -422,18 +422,18 @@ void NetFile::ReceiveMessageHandler( TGMessageEvent *event ) {
 	g_kUtopiaModule.SetProcessingPackets( true );
 
 	TGMessage *message = event->GetMessage();
-	if ( message->VirtualSlot00() == TGMESSAGE_TYPE ) {
+	if ( message->GetType() == TGMESSAGE_TYPE ) {
 		switch ( *message->GetData( NULL ) ) {
-		case NETFILE_CHECKSUM_REQUEST_MESSAGE:
+		case DO_CHECKSUM_MESSAGE:
 			ReceiveChecksumRequest( message );
-			unknown14 = false;
+			receiveFileWarned = false;
 			break;
-		case NETFILE_CHECKSUM_MESSAGE:
+		case CHECKSUM_MESSAGE:
 			ReceiveChecksums( message );
 			break;
-		case NETFILE_FILE_MESSAGE:
-			if ( !unknown14 ) {
-				unknown14 = true;
+		case FILE_MESSAGE:
+			if ( !receiveFileWarned ) {
+				receiveFileWarned = true;
 
 				TGMessageEvent *okEvent = new TGMessageEvent;
 				okEvent->Copy( event );
@@ -453,11 +453,11 @@ void NetFile::ReceiveMessageHandler( TGMessageEvent *event ) {
 				ReceiveFile( message );
 			}
 			break;
-		case NETFILE_FILE_RECEIVED_MESSAGE:
+		case FILE_RECEIVED_ACK_MESSAGE:
 			ReceiveFileReceived( message );
 			break;
-		case NETFILE_SYSTEM_CHECKSUM_FAIL_MESSAGE:
-		case NETFILE_VERSION_DIFFERENT_MESSAGE:
+		case SYSTEM_CHECKSUM_FAILED:
+		case VERSION_DIFFERENT:
 			ReceiveChecksumFailure( message );
 			break;
 		}
@@ -479,7 +479,7 @@ void NetFile::ReceiveFile( TGMessage *message ) {
 	TGBufferStream stream;
 	int length;
 	char *data = message->GetData( &length );
-	stream.VirtualSlot60( data, length );
+	stream.AttachBuffer( data, length );
 
 	stream.ReadChar();
 	int nameLength = stream.ReadShort();
@@ -506,7 +506,7 @@ void NetFile::ReceiveFile( TGMessage *message ) {
 	if ( network != NULL ) {
 		TGMessage *reply = new TGMessage;
 		reply->SetGuaranteed( true );
-		char type = NETFILE_FILE_RECEIVED_MESSAGE;
+		char type = FILE_RECEIVED_ACK_MESSAGE;
 		reply->SetData( &type, sizeof( type ) );
 		network->SendTGMessage( network->GetHostID(), reply, 0 );
 	}
@@ -610,7 +610,7 @@ void NetFile::ReceiveChecksums( TGMessage *message ) {
 	if ( sentMessages.GetAt( message->GetFromID(), request ) ) {
 		int length;
 		char *data = request->GetData( &length );
-		stream.VirtualSlot60( data, length );
+		stream.AttachBuffer( data, length );
 		stream.ReadChar();
 		stream.ReadChar();
 
@@ -638,7 +638,7 @@ void NetFile::ReceiveChecksums( TGMessage *message ) {
 		}
 
 		data = message->GetData( &length );
-		stream.VirtualSlot60( data, length );
+		stream.AttachBuffer( data, length );
 		stream.ReadChar();
 		stream.ReadChar();
 		long nameHash = stream.ReadLong();
@@ -705,7 +705,7 @@ void NetFile::ReceiveScriptChecksums( TGMessage *message ) {
 	int length;
 	char *data = message->GetData( &length );
 	TGBufferStream stream;
-	stream.VirtualSlot60( data, length );
+	stream.AttachBuffer( data, length );
 	stream.ReadChar();
 	stream.ReadChar();
 	if ( index == 0 ) {
@@ -774,14 +774,14 @@ void NetFile::RejectPlayer( int playerID, char *fileName, bool versionDifferent 
 
 	TGBufferStream stream;
 	char buffer[0x400];
-	stream.VirtualSlot60( buffer, sizeof( buffer ) );
+	stream.AttachBuffer( buffer, sizeof( buffer ) );
 	if ( versionDifferent ) {
-		stream.WriteChar( NETFILE_VERSION_DIFFERENT_MESSAGE );
+		stream.WriteChar( VERSION_DIFFERENT );
 		stream.WriteShort( strlen( UtopiaModule::GetGameVersion() ) );
 		// BUG: the length is the version's, but the bytes written are the file name's.
 		stream.Write( fileName, strlen( UtopiaModule::GetGameVersion() ) );
 	} else {
-		stream.WriteChar( NETFILE_SYSTEM_CHECKSUM_FAIL_MESSAGE );
+		stream.WriteChar( SYSTEM_CHECKSUM_FAILED );
 		stream.WriteShort( strlen( fileName ) );
 		stream.Write( fileName, strlen( fileName ) );
 	}
@@ -817,13 +817,13 @@ void NetFile::ReceiveChecksumFailure( TGMessage *message ) {
 		TGBufferStream stream;
 		int length;
 		char *data = message->GetData( &length );
-		stream.VirtualSlot60( data, length );
+		stream.AttachBuffer( data, length );
 
 		int type = stream.ReadChar();
 		TGLocalizationDatabase *database = g_kLocalizationManager.Load( "data/TGL/Multiplayer.tgl", true );
 		char *fileName;
 		TGString *reason;
-		if ( type == NETFILE_SYSTEM_CHECKSUM_FAIL_MESSAGE ) {
+		if ( type == SYSTEM_CHECKSUM_FAILED ) {
 			// BUG: the name is never freed.
 			short nameLength = stream.ReadShort();
 			fileName = new char[nameLength + 1];
@@ -861,7 +861,7 @@ bool NetFile::ReadChecksumRequest( TGMessage *message, char *directory, char *fi
 	TGBufferStream stream;
 	int length;
 	char *data = message->GetData( &length );
-	stream.VirtualSlot60( data, length );
+	stream.AttachBuffer( data, length );
 
 	stream.ReadChar();
 	stream.ReadChar();
@@ -985,7 +985,6 @@ are compared: a file or subdirectory the player lacks is not listed.
 ================
 */
 // FUNCTION: STBC 0x006a5290
-// PARKED: frame slot wall, the same as CompareDirectoryChecksums': retail gives the file count, the name hashes and the copy-loop counter other stack slots
 void NetFile::CompareScriptChecksums( TGStream *stream, TGDirectory *directory, int playerID, bool skip ) {
 	int i;
 	int numFiles = stream->ReadShort();
@@ -1004,17 +1003,17 @@ void NetFile::CompareScriptChecksums( TGStream *stream, TGDirectory *directory, 
 		return;
 	}
 
-	int *nameHashes = new int[numFiles];
+	int *hashes = new int[numFiles];
 	int *checksums = new int[numFiles];
 	for ( i = 0; i < numFiles; i++ ) {
-		nameHashes[i] = stream->ReadLong();
+		hashes[i] = stream->ReadLong();
 		checksums[i] = stream->ReadLong();
 	}
 
 	for ( TGDirectoryFile *file = directory->GetFiles(); file != NULL; file = file->next ) {
 		int nameHash = TGHashString( file->name );
 		for ( int j = 0; j < numFiles; j++ ) {
-			if ( nameHashes[j] == nameHash ) {
+			if ( hashes[j] == nameHash ) {
 				char path[0x400];
 				strcpy( path, directory->GetPath() );
 				strcat( path, "/" );
@@ -1026,19 +1025,19 @@ void NetFile::CompareScriptChecksums( TGStream *stream, TGDirectory *directory, 
 			}
 		}
 	}
-	delete nameHashes;
+	delete hashes;
 	delete checksums;
 
 	int numSubdirectories = stream->ReadChar();
-	int *subdirectoryHashes = new int[numSubdirectories];
+	hashes = new int[numSubdirectories];
 	for ( i = 0; i < numSubdirectories; i++ ) {
-		subdirectoryHashes[i] = stream->ReadLong();
+		hashes[i] = stream->ReadLong();
 	}
 
 	for ( i = 0; i < numSubdirectories; i++ ) {
 		TGDirectory *subdirectory;
 		for ( subdirectory = directory->GetSubdirectories(); subdirectory != NULL; subdirectory = subdirectory->GetNext() ) {
-			if ( TGHashString( subdirectory->GetName() ) == subdirectoryHashes[i] ) {
+			if ( TGHashString( subdirectory->GetName() ) == hashes[i] ) {
 				CompareScriptChecksums( stream, subdirectory, playerID, false );
 				break;
 			}
@@ -1047,7 +1046,7 @@ void NetFile::CompareScriptChecksums( TGStream *stream, TGDirectory *directory, 
 			CompareScriptChecksums( stream, NULL, playerID, true );
 		}
 	}
-	delete subdirectoryHashes;
+	delete hashes;
 }
 
 /*
@@ -1126,8 +1125,8 @@ void NetFile::SendNextFile( int playerID ) {
 
 			TGBufferStream stream;
 			char buffer[8];
-			stream.VirtualSlot60( buffer, sizeof( buffer ) );
-			stream.WriteChar( NETFILE_FILES_DONE_MESSAGE );
+			stream.AttachBuffer( buffer, sizeof( buffer ) );
+			stream.WriteChar( SEND_FILE_COMPLETED_MESSAGE );
 			message->SetData( buffer, stream.GetPos() );
 			network->SendTGMessage( playerID, message, 0 );
 			stream.Close();
@@ -1174,8 +1173,8 @@ void NetFile::SendNextFile( int playerID ) {
 			}
 
 			TGBufferStream stream;
-			stream.VirtualSlot60( buffer, size );
-			stream.WriteChar( NETFILE_FILE_MESSAGE );
+			stream.AttachBuffer( buffer, size );
+			stream.WriteChar( FILE_MESSAGE );
 			stream.WriteShort( strlen( name ) );
 			stream.Write( name, strlen( name ) );
 			char *contents = buffer + stream.GetPos();
@@ -1225,7 +1224,7 @@ void NetFile::ReceiveChecksumRequest( TGMessage *message ) {
 	TGBufferStream stream;
 	int length;
 	char *data = message->GetData( &length );
-	stream.VirtualSlot60( data, length );
+	stream.AttachBuffer( data, length );
 
 	stream.ReadChar();
 	char index = stream.ReadChar();
@@ -1263,8 +1262,8 @@ void NetFile::ReceiveChecksumRequest( TGMessage *message ) {
 		reply->SetGuaranteed( true );
 
 		char *buffer = new char[6];
-		stream.VirtualSlot60( buffer, 6 );
-		stream.WriteChar( NETFILE_CHECKSUM_MESSAGE );
+		stream.AttachBuffer( buffer, 6 );
+		stream.WriteChar( CHECKSUM_MESSAGE );
 		stream.WriteChar( index );
 		if ( index == 0 ) {
 			stream.WriteLong( g_kSystemWrapper.GetRandomNumber( 0xFFFF ) );
@@ -1279,8 +1278,8 @@ void NetFile::ReceiveChecksumRequest( TGMessage *message ) {
 	reply->SetGuaranteed( true );
 
 	char *buffer = new char[0x20000];
-	stream.VirtualSlot60( buffer, 0x20000 );
-	stream.WriteChar( NETFILE_CHECKSUM_MESSAGE );
+	stream.AttachBuffer( buffer, 0x20000 );
+	stream.WriteChar( CHECKSUM_MESSAGE );
 	stream.WriteChar( index );
 	if ( index == 0 ) {
 		stream.WriteLong( TGHashString( UtopiaModule::GetGameVersion() ) );

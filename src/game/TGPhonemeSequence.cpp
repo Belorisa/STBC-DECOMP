@@ -483,7 +483,7 @@ TGOverlayAction::TGOverlayAction( TGOverlayManager *manager_, char *controller_,
 	strcpy( overlay, overlay_ );
 	controller = new char[strlen( controller_ ) + 1];
 	strcpy( controller, controller_ );
-	duration = duration_;
+	SetDuration(duration_);
 }
 
 /*

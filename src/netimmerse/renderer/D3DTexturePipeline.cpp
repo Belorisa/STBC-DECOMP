@@ -51,7 +51,7 @@ description.
 ================
 */
 // FUNCTION: STBC 0x7CBE60
-D3DTexturePipeline::D3DTexturePipeline( IDirect3DDevice7 *device_, const D3DDEVICEDESC7 *deviceDesc_,
+D3DTexturePipeline::D3DTexturePipeline( IDirect3DDevice7 *device_, const D3DDEVICEDESC7 &deviceDesc_,
 											D3DRenderState *renderState_, D3DTextureManager *textureManager_ ) {
 	int i;
 
@@ -163,7 +163,7 @@ D3DTexturePipeline::D3DTexturePipeline( IDirect3DDevice7 *device_, const D3DDEVI
 	clippedShadowCount = 0;
 
 	textureTransformFlags = D3DTTFF_COUNT2;
-	deviceDesc = *deviceDesc_;
+	deviceDesc = deviceDesc_;
 	flags = 0;
 	stageLimit = 8;
 	memset( texturesPerPass, 0, sizeof( texturesPerPass ) );
@@ -239,7 +239,7 @@ checks the device's multitexturing; null when the check fails.
 ================
 */
 // FUNCTION: STBC 0x7CCD10
-D3DTexturePipeline *D3DTexturePipeline::Create( IDirect3DDevice7 *device, const D3DDEVICEDESC7 *deviceDesc,
+D3DTexturePipeline *D3DTexturePipeline::Create( IDirect3DDevice7 *device, const D3DDEVICEDESC7 &deviceDesc,
 													D3DRenderState *renderState, D3DTextureManager *textureManager, bool hardware ) {
 	NiD3DRender::Message( "(Creation): Attempting to create texture pipeline manager" );
 
@@ -271,8 +271,8 @@ D3DTexturePipeline::InitSinglePassMultitexture
 ================
 */
 // FUNCTION: STBC 0x7CCE50
-void D3DTexturePipeline::InitSinglePassMultitexture() {
-	ValidateMultitexturing( true );
+bool D3DTexturePipeline::InitSinglePassMultitexture() {
+	return ValidateMultitexturing( true );
 }
 
 /*
@@ -1486,7 +1486,7 @@ D3DTexturePipeline::SetClamping
 ================
 */
 // FUNCTION: STBC 0x7CF6E0
-void D3DTexturePipeline::SetClamping( unsigned int clampMode, D3DTexturePipeline::TextureSettings *stage ) {
+void D3DTexturePipeline::SetClamping( NiTextureModeProperty::ClampMode clampMode, D3DTexturePipeline::TextureSettings *stage ) {
 	stage->addressU = addressModes[clampMode][0];
 	stage->addressV = addressModes[clampMode][1];
 }
@@ -1525,7 +1525,7 @@ D3DTexturePipeline::SetFiltering
 ================
 */
 // FUNCTION: STBC 0x7CF7C0
-void D3DTexturePipeline::SetFiltering( unsigned int filterMode, D3DTexturePipeline::TextureSettings *stage ) {
+void D3DTexturePipeline::SetFiltering( NiTextureModeProperty::FilterMode filterMode, D3DTexturePipeline::TextureSettings *stage ) {
 	stage->filterMode = filterMode;
 }
 
@@ -1572,7 +1572,7 @@ and its coordinates through the setup of the effect's coordinate mode.
 ================
 */
 // FUNCTION: STBC 0x7CF8A0
-bool D3DTexturePipeline::PushProjectedTexture( NiTextureEffect *effect, D3DTexturePipeline::TextureSettings *stage ) {
+bool D3DTexturePipeline::PushProjectedTexture( const NiTextureEffect *effect, D3DTexturePipeline::TextureSettings *stage ) {
 	if ( effectStageCount >= 8 ) {
 		return false;
 	}
@@ -1610,7 +1610,7 @@ half texel row in front of it.
 ================
 */
 // FUNCTION: STBC 0x7CF9A0
-bool D3DTexturePipeline::PushLightClipper( NiTextureEffect *effect ) {
+bool D3DTexturePipeline::PushLightClipper( const NiTextureEffect *effect ) {
 	D3DTexturePipeline::TextureSettings *stage = &lightClippers[clippedLightCount];
 	const NiPlane &plane = effect->GetWorldClippingPlane();
 	NiPoint3 normal = plane.GetNormal();
@@ -1634,7 +1634,7 @@ the other way.
 ================
 */
 // FUNCTION: STBC 0x7CFA70
-bool D3DTexturePipeline::PushShadowClipper( NiTextureEffect *effect ) {
+bool D3DTexturePipeline::PushShadowClipper( const NiTextureEffect *effect ) {
 	D3DTexturePipeline::TextureSettings *stage = &shadowClippers[clippedShadowCount];
 	const NiPlane &plane = effect->GetWorldClippingPlane();
 	NiPoint3 normal = -plane.GetNormal();
@@ -2034,7 +2034,7 @@ its kind.
 ================
 */
 // FUNCTION: STBC 0x7D0920
-bool D3DTexturePipeline::IsDynamicMapDropped( NiTextureEffect *effect, bool &clipperDropped, bool &projected ) {
+bool D3DTexturePipeline::IsDynamicMapDropped( const NiTextureEffect *effect, bool &clipperDropped, bool &projected ) {
 	if ( !effect || !effect->GetSwitch() || !effect->GetEffectTexture() ) {
 		return false;
 	}

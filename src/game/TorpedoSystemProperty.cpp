@@ -214,7 +214,7 @@ TorpedoSystemProperty::TorpedoSystemProperty
 */
 // FUNCTION: STBC 0x00693f60
 TorpedoSystemProperty::TorpedoSystemProperty( long id ) : WeaponSystemProperty( id ) {
-	weaponSystemType = WST_TORPEDO;
+	SetWeaponSystemType(WST_TORPEDO);
 	numAmmoTypes = 1;
 }
 
@@ -383,10 +383,10 @@ bool TorpedoSystemProperty::Serialize( TGStream *stream ) {
 	}
 	stream->WriteLong( numAmmoTypes );
 	for ( int i = 0; i < MAX_AMMO_TYPES; i++ ) {
-		stream->WriteInt( ammoTypes[i].maxTorpedoes );
-		stream->WriteAllocatedString( ammoTypes[i].torpedoScript );
+		stream->WriteInt( ammoTypes[i].GetMaxTorpedoes() );
+		stream->WriteAllocatedString( ammoTypes[i].GetTorpedoScript() );
 		stream->WriteFloat( ammoTypes[i].launchSpeed );
-		stream->WriteAllocatedString( ammoTypes[i].launchSound );
+		stream->WriteAllocatedString( ammoTypes[i].GetLaunchSound() );
 	}
 	return true;
 }
@@ -403,10 +403,10 @@ bool TorpedoSystemProperty::UnSerialize( TGStream *stream ) {
 	}
 	numAmmoTypes = stream->ReadLong();
 	for ( int i = 0; i < MAX_AMMO_TYPES; i++ ) {
-		ammoTypes[i].maxTorpedoes = stream->ReadInt();
-		ammoTypes[i].torpedoScript = stream->ReadAllocatedString( -1 );
-		ammoTypes[i].launchSpeed = stream->ReadFloat();
-		ammoTypes[i].launchSound = stream->ReadAllocatedString( -1 );
+		ammoTypes[i].SetMaxTorpedoes(stream->ReadInt());
+		ammoTypes[i].SetModuleName(stream->ReadAllocatedString( -1 ));
+		ammoTypes[i].SetLaunchSpeed(stream->ReadFloat());
+		ammoTypes[i].SetLaunchSound(stream->ReadAllocatedString( -1 ));
 	}
 	return true;
 }

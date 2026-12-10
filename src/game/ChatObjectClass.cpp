@@ -222,7 +222,7 @@ ChatObjectClass::ChatObjectClass( char *address ) : TGEventHandlerObject( 0 ) {
 	g_kEventManager.AddBroadcastMethodHandler( ET_NETWORK_MESSAGE_EVENT, this, "ChatObjectClass :: ReceiveMessageHandler", network );
 	g_kEventManager.AddBroadcastMethodHandler( ET_NETWORK_CONNECT_EVENT, this, "ChatObjectClass :: ConnectHandler", network );
 	g_kEventManager.AddBroadcastMethodHandler( ET_NETWORK_DISCONNECT_EVENT, this, "ChatObjectClass :: DisconnectHandler", network );
-	unknown18 = true;
+	awaitingConnect = true;
 }
 
 /*
@@ -244,7 +244,7 @@ ChatObjectClass::~ChatObjectClass( void ) {
 			}
 		}
 		TGEvent *deleteEvent = new TGEvent;
-		deleteEvent->SetEventType( ET_DELETE_ME_STAGE_1 );
+		deleteEvent->SetEventType( ET_DELETE_OBJECT_PUBLIC );
 		deleteEvent->SetDestination( network );
 		g_kEventManager.AddEvent( deleteEvent );
 		network = NULL;
@@ -363,7 +363,7 @@ A chat message came for this chat's network: the console window shows it as
 void ChatObjectClass::ReceiveMessageHandler( TGMessageEvent *event ) {
 	if ( event->GetDestination() == network && IsChatObjectReady() ) {
 		TGMessage *message = event->GetMessage();
-		if ( message->VirtualSlot00() == TGMESSAGE_TYPE ) {
+		if ( message->GetType() == TGMESSAGE_TYPE ) {
 			int length;
 			char *data = message->GetData( &length );
 			// BUG: no NULL test: a message from an unknown player reads the name of a NULL player
@@ -406,7 +406,7 @@ the closing connection is still set, and once per connection.
 */
 // FUNCTION: STBC 0x004616f0
 void ChatObjectClass::ConnectHandler( TGEvent *event ) {
-	if ( event->GetDestination() == network && unknown18 ) {
+	if ( event->GetDestination() == network && awaitingConnect ) {
 		TGString name;
 		if ( network->IsHost() ) {
 			name.AssignC( "host" );
@@ -414,7 +414,7 @@ void ChatObjectClass::ConnectHandler( TGEvent *event ) {
 			name.AssignC( "client" );
 		}
 		network->CreateLocalPlayer( &name );
-		unknown18 = false;
+		awaitingConnect = false;
 		ConsoleWindow *consoleWindow = (ConsoleWindow *)TopWindow::GetTopWindow()->FindMainWindow( MWT_CONSOLE );
 		if ( consoleWindow != NULL ) {
 			TGConsole *console = consoleWindow->GetConsole();
@@ -435,7 +435,7 @@ goes over is dropped.
 */
 // FUNCTION: STBC 0x004617c0
 void ChatObjectClass::DisconnectHandler( TGEvent *event ) {
-	unknown18 = true;
+	awaitingConnect = true;
 	ConsoleWindow *consoleWindow = (ConsoleWindow *)TopWindow::GetTopWindow()->FindMainWindow( MWT_CONSOLE );
 	if ( consoleWindow != NULL ) {
 		TGConsole *console = consoleWindow->GetConsole();

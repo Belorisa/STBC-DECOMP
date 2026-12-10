@@ -37,9 +37,9 @@ class TGStream;
 // GetObjType's value for an STWarpButton.
 #define CT_ST_WARP_BUTTON			0x80FD
 
-// The event the button sends itself (invented name; the SWIG constant is not
-// known). It also listens for ET_EXITED_WARP (ShipClass.h).
-#define ET_ST_WARP_BUTTON			0x8000C7
+// The event the button sends itself (the App module's SWIG constant). It
+// also listens for ET_EXITED_WARP (ShipClass.h).
+#define ET_WARP_BUTTON_PRESSED			0x8000C7
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x0053e7d0 ??_GSTWarpButton@@UAEPAXI@Z
@@ -85,9 +85,8 @@ public:
 	void			ClearBDASequences( void );
 	void			SetLocation( char *location );
 	void			SetPlacementName( char *placementName );
-	// Sets where the button warps to (invented name).
-	// The SWIG wrapper STWarpButton_SetDestination calls it.
-	void			SetDestination( char *newDestination, char *name, char *placement, char *otherName, long id );
+	// Sets where the button warps to (the SWIG wrapper STWarpButton_SetDestination).
+	void			SetDestination( char *newDestination, char *mission, char *placement, char *episode, long id );
 
 	static void		RegisterHandlerNames( void );		// invented name
 	static void		RegisterHandlers( void );			// invented name
@@ -101,17 +100,20 @@ public:
 	float	GetWarpTime( void ) { return warpTime; }
 	void	SetWarpTime( float warpTime_ ) { warpTime = warpTime_; }
 
+	// Nothing calls it: STButton::Init for the name, as wide as the parent,
+	// with the title bar's body icon (name invented).
+	void			InitWithName( TGString *name );
+
 	// Python helpers of the handlers (invented names; they use no member).
 	SetClass *		GetSetFromModule( char *moduleName );
 	SetClass *		InitializeSetModule( char *moduleName );
-	void			Unknown53ECB0( TGString *name );
 
 	void			ExitedWarpHandler( TGEvent *event );	// registered under "STWarpButton::ExitedWarpHandler"
 	void			HandleWarpEvent( TGEvent *event );		// registered under "STWarpButton::HandleWarpEvent"
 
 protected:
-	char *			unknown114;				// 0x114 a copy, or NULL
-	char *			unknown118;				// 0x118 a copy, or NULL
+	char *			destinationMission;		// 0x114 a copy, or NULL: the mission script to load (SetDestination's second argument: E6M5's "Maelstrom.Episode7.E7M1.E7M1"; WarpSequence::SetDestinationMission)
+	char *			destinationEpisode;		// 0x118 a copy, or NULL: the episode script to load (SetDestination's fourth argument: E6M5's "Maelstrom.Episode7.Episode7"; WarpSequence::SetDestinationEpisode)
 	char *			location;				// 0x11C a copy, or NULL
 	char *			destination;				// 0x120 a copy, or NULL
 	char *			placementName;			// 0x124 a copy, or NULL

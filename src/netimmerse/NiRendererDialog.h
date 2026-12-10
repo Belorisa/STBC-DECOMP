@@ -74,7 +74,7 @@ protected:
 
 	// the pieces of the dialog template
 	static void					CopyToWideChar( WCHAR **out, const char *string );
-	static void					AddDialogControl( WORD **out, DWORD style, short x, short y, short cx, short cy, WORD id,
+	static void					AddDialogControl( WORD **out, unsigned int style, short x, short y, short cx, short cy, WORD id,
 												  const char *className, const char *text );
 
 	// the dialog template, in a heap block the caller deletes

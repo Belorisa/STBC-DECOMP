@@ -52,8 +52,7 @@ public:
 	// FUNCTION: STBC 0x005c97c0 ??0TGMouseEvent@@QAE@XZ @game/AppWrap
 					TGMouseEvent( void ) { SetEventType( ET_MOUSE ); }
 	// FUNCTION: STBC 0x005c9a00 ??0TGMouseEvent@@QAE@ABVNiPoint2@@H@Z @game/AppWrap
-	// DRAFT: schedule: retail ors the input flags into the flags word in memory after the position stores; this build reloads the word right after the base constructor's mask
-					TGMouseEvent( const NiPoint2 &position, int inputFlags ) { SetEventType( ET_MOUSE ); x = position.x; y = position.y; AddInputFlags( inputFlags ); }
+					TGMouseEvent( const NiPoint2 &position_, int inputFlags ) { SetEventType( ET_MOUSE ); position = position_; AddInputFlags( inputFlags ); }
 	// The script-side constructor (the SWIG wrapper TGMouseEvent_Create expands it).
 	static TGMouseEvent *	Create( float x, float y, int inputFlags ) { return new TGMouseEvent( NiPoint2( x, y ), inputFlags ); }
 
@@ -81,13 +80,14 @@ public:
 	// The ray through the event's position from the camera (0x6E8660;
 	// invented name): the pick ray the editors select with.
 	bool			GetPickRay( NiPoint3 *origin, NiPoint3 *direction, NiCamera *camera );	// false when the point maps outside the view
-	float			GetX( void ) { return x; }
-	float			GetY( void ) { return y; }
+	float			GetX( void ) { return position.x; }
+	float			GetY( void ) { return position.y; }
 	// The position (invented name).
-	void			GetPosition( NiPoint2 *position ) { position->x = x; position->y = y; }
+	void			GetPosition( NiPoint2 *point ) { point->x = position.x; point->y = position.y; }
 
-	float			x;						// 0x28 in screen fractions
-	float			y;						// 0x2C
+	// 0x28 in screen fractions (name invented): one NiPoint2, which the
+	// constructor from a point assigns whole (retail's struct copy there).
+	NiPoint2		position;
 };
 
 /*

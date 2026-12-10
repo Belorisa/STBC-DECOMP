@@ -86,10 +86,7 @@ True when the list holds item_.
 // FUNCTION: STBC 0x7E6340 ?IsInList@?$NiTSimpleList@PAVNiDynamicEffect@@@@QBE_NPAVNiDynamicEffect@@@Z @netimmerse/NiNode
 template <class T> inline bool NiTSimpleList<T>::IsInList( T item_ ) const {
 	const NiTSimpleList *list = this;
-	while ( list ) {
-		if ( list->item == item_ ) {
-			break;
-		}
+	while ( list && list->item != item_ ) {
 		list = list->next;
 	}
 	return list != 0;
@@ -125,7 +122,9 @@ template <class T> inline void NiTSimpleList<T>::AddHead( T item_ ) {
 NiTSimpleList::Remove
 
 Unlinks the item; when it is in the embedded node, the second node moves
-into it.
+into it. Written as the debug copy's statements (AnimOnly.exe 0x418830): the
+test in the walk's condition, and prev reused for the second node (its /Od
+frame has no other local for it).
 ================
 */
 // FUNCTION: STBC 0x498250 ?Remove@?$NiTSimpleList@V?$NiPointer@VNiProperty@@@@@@QAEXV?$NiPointer@VNiProperty@@@@@Z @game/Editor
@@ -137,20 +136,17 @@ template <class T> inline void NiTSimpleList<T>::Remove( T item_ ) {
 
 	NiTSimpleList *list = this;
 	NiTSimpleList *prev = this;
-	while ( list ) {
-		if ( list->item == item_ ) {
-			break;
-		}
+	while ( list && list->item != item_ ) {
 		prev = list;
 		list = list->next;
 	}
 	if ( list ) {
 		if ( list == this ) {
 			if ( next ) {
-				NiTSimpleList *second = next;
-				next = second->next;
-				item = second->item;
-				delete second;
+				prev = next;
+				next = prev->next;
+				item = prev->item;
+				delete prev;
 			} else {
 				item = 0;
 			}

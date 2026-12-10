@@ -66,9 +66,6 @@ public:
 	unsigned int			GetChangeStamp() const { return changeStamp; }
 
 protected:
-	// the leaves read the step and the velocity when they sweep their triangles
-	friend class NiOBBLeaf;
-
 	// moves the tree's boxes into world space if the transform changed
 	// since they were last moved
 	void					UpdateTree();

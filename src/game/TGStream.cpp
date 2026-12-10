@@ -560,11 +560,14 @@ Expands a vector of CompressVector.
 ================
 */
 // FUNCTION: STBC 0x006d2a60
-// PARKED: instructions match but for where VC6 schedules the y axis's byte widening; no source form found yet
 void TGStream::ExpandVector( float *outX, float *outY, float *outZ, char x, char y, char z, float length ) {
-	*outX = x * ( 1.0f / AXIS_SCALE );
-	*outY = y * ( 1.0f / AXIS_SCALE );
-	*outZ = z * ( 1.0f / AXIS_SCALE );
+	// MATCH-PENDING: R17, the axes are converted into float locals before the scale only for the schedule: retail widens the y axis after the x store's pointer load; `(float)` casts, `* ( 1.0f / AXIS_SCALE )` and int locals give ours; no fld/fstp copy shows the locals
+	float fx = x;
+	float fy = y;
+	float fz = z;
+	*outX = fx / AXIS_SCALE;
+	*outY = fy / AXIS_SCALE;
+	*outZ = fz / AXIS_SCALE;
 	*outX *= length;
 	*outY *= length;
 	*outZ *= length;
@@ -605,12 +608,15 @@ Expands a vector of CompressVectorPackedLength.
 ================
 */
 // FUNCTION: STBC 0x006d2ba0
-// PARKED: instructions match but for where VC6 schedules the y axis's byte widening; no source form found yet
 void TGStream::ExpandVectorPackedLength( float *outX, float *outY, float *outZ, char x, char y, char z, unsigned short length ) {
+	// MATCH-PENDING: R17, the axes are converted into float locals before the scale only for the schedule: retail widens the y axis after the x store's pointer load; `(float)` casts, `* ( 1.0f / AXIS_SCALE )` and int locals give ours; no fld/fstp copy shows the locals
 	float scale = UnpackLength( length );
-	*outX = x * ( 1.0f / AXIS_SCALE );
-	*outY = y * ( 1.0f / AXIS_SCALE );
-	*outZ = z * ( 1.0f / AXIS_SCALE );
+	float fx = x;
+	float fy = y;
+	float fz = z;
+	*outX = fx / AXIS_SCALE;
+	*outY = fy / AXIS_SCALE;
+	*outZ = fz / AXIS_SCALE;
 	*outX *= scale;
 	*outY *= scale;
 	*outZ *= scale;
@@ -638,9 +644,12 @@ The direction of a compressed vector: its axes, normalized again.
 ================
 */
 static inline void ExpandDirection( float *outX, float *outY, float *outZ, char x, char y, char z ) {
-	*outX = x * ( 1.0f / AXIS_SCALE );
-	*outY = y * ( 1.0f / AXIS_SCALE );
-	*outZ = z * ( 1.0f / AXIS_SCALE );
+	float fx = x;
+	float fy = y;
+	float fz = z;
+	*outX = fx / AXIS_SCALE;
+	*outY = fy / AXIS_SCALE;
+	*outZ = fz / AXIS_SCALE;
 	float length = (float)sqrt( *outX * *outX + *outY * *outY + *outZ * *outZ );
 	if ( length > VECTOR_EPSILON ) {
 		float scale = 1.0f / length;
@@ -662,8 +671,8 @@ Expands a vector of CompressUnitVector, normalized again.
 ================
 */
 // FUNCTION: STBC 0x006d2c60
-// PARKED: instructions match but for where VC6 schedules the y axis's byte widening; no source form found yet
 void TGStream::ExpandUnitVector( float *outX, float *outY, float *outZ, char x, char y, char z ) {
+	// MATCH-PENDING: R17, the axes are converted into float locals before the scale only for the schedule: retail widens the y axis after the x store's pointer load; `(float)` casts, `* ( 1.0f / AXIS_SCALE )` and int locals give ours; no fld/fstp copy shows the locals
 	ExpandDirection( outX, outY, outZ, x, y, z );
 }
 
@@ -693,8 +702,8 @@ Expands a vector of CompressBoundedVector.
 ================
 */
 // FUNCTION: STBC 0x006d2d70
-// PARKED: instructions match but for where VC6 schedules the y axis's byte widening; no source form found yet
 void TGStream::ExpandBoundedVector( float *outX, float *outY, float *outZ, char x, char y, char z, unsigned char length, float maxLength ) {
+	// MATCH-PENDING: R17, the axes are converted into float locals before the scale only for the schedule: retail widens the y axis after the x store's pointer load; `(float)` casts, `* ( 1.0f / AXIS_SCALE )` and int locals give ours; no fld/fstp copy shows the locals
 	ExpandDirection( outX, outY, outZ, x, y, z );
 	float scale = length * maxLength * ( 1.0f / LENGTH_SCALE );
 	*outX *= scale;

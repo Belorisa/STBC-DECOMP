@@ -49,12 +49,14 @@ public:
 	virtual void			SetTarget( NiObjectNET *target_ );
 	virtual bool			TargetIsRequiredType() const;
 
+	// (the three slots' names invented, the same in RotateBonesController
+	// and BoneStateController, which both add them to NiTimeController's 20)
 	// Starts the controller at the clock's current time.
-	virtual void			VirtualSlot20();
+	virtual void			StartNow();
 	// Clears the started flag (the constructor calls it).
-	virtual void			VirtualSlot21();
+	virtual void			ClearStarted();
 	// NiAVObject's NiRTTI: the type the target must have.
-	virtual const NiRTTI *	VirtualSlot22();
+	virtual const NiRTTI *	GetTargetType();
 
 							RotateBonesController();
 

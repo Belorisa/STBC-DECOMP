@@ -29,7 +29,7 @@ void						NiStandardizeFilePath( char *&path );
 unsigned int				NiGetFileSize( const char *name );
 
 // writes a string to the debugger
-void						NiOutputDebugString( const char *text );
+void						NiOutputDebugString( char *text );
 
 // case-insensitive string comparisons, as _stricmp and _strnicmp
 int							NiStricmp( const char *s1, const char *s2 );

@@ -62,7 +62,7 @@ bool DDFramebuffer::CreateOnscreenFlippingBuffers( bool tripleBuffer ) {
 	frontSurface = surface;
 	directDraw->SetPrimarySurface( surface, 0 );
 
-	GetSurfaceDesc( frontSurface, &desc );
+	GetSurfaceDesc( frontSurface, desc );
 	if ( desc.dwBackBufferCount > 1 ) {
 		NiD3DRender::Message( "(Creation): Using Triple Buffering" );
 	}
@@ -157,7 +157,7 @@ in the given format and attaches it.
 ================
 */
 // FUNCTION: STBC 0x7C99E0
-bool DDFramebuffer::CreateZBuffer( bool videoMemory, const DDPIXELFORMAT *format ) {
+bool DDFramebuffer::CreateZBuffer( bool videoMemory, DDPIXELFORMAT *format ) {
 	HRESULT result;
 	IDirectDrawSurface7 *surface = 0;
 	if ( !format->dwSize ) {
@@ -256,7 +256,7 @@ DDFramebuffer::GetSurfaceDims
 // FUNCTION: STBC 0x7C9C50
 bool DDFramebuffer::GetSurfaceDims( IDirectDrawSurface7 *surface, unsigned int *width_, unsigned int *height_ ) {
 	DDSURFACEDESC2 desc;
-	if ( !GetSurfaceDesc( surface, &desc ) ) {
+	if ( !GetSurfaceDesc( surface, desc ) ) {
 		return false;
 	}
 	*width_ = desc.dwWidth;
@@ -270,10 +270,10 @@ DDFramebuffer::GetSurfaceDesc
 ================
 */
 // FUNCTION: STBC 0x7C9CB0
-bool DDFramebuffer::GetSurfaceDesc( IDirectDrawSurface7 *surface, DDSURFACEDESC2 *desc ) {
-	memset( desc, 0, sizeof( *desc ) );
-	desc->dwSize = sizeof( *desc );
-	if ( surface->GetSurfaceDesc( desc ) != DD_OK ) {
+bool DDFramebuffer::GetSurfaceDesc( IDirectDrawSurface7 *surface, DDSURFACEDESC2 &desc ) {
+	memset( &desc, 0, sizeof( desc ) );
+	desc.dwSize = sizeof( desc );
+	if ( surface->GetSurfaceDesc( &desc ) != DD_OK ) {
 		return false;
 	}
 	return true;
@@ -311,15 +311,15 @@ DDFramebuffer::DDFramebuffer() {
 DDFramebuffer::InitDevice
 ================
 */
-// FUNCTION: STBC 0x7C9DF0 ?InitDevice@DDFramebuffer@@SAPAVDDDeviceObject@@HPAVNi3DDeviceDesc@@@Z
-DDDeviceObject *DDFramebuffer::InitDevice( int unknown, Ni3DDeviceDesc *device ) {
+// FUNCTION: STBC 0x7C9DF0 ?InitDevice@DDFramebuffer@@SAPAVDDDeviceObject@@HPBVNi3DDeviceDesc@@@Z
+DDDeviceObject *DDFramebuffer::InitDevice( int unknown, const Ni3DDeviceDesc *device ) {
 	// the default device's flag: cleared for mode 1
 	bool defaultFlag = true;
 	if ( unknown == 1 ) {
 		defaultFlag = false;
 	}
 	if ( device ) {
-		return DDDeviceObject::Create( device );
+		return DDDeviceObject::Create( *device );
 	}
 	return DDDeviceObject::Create( defaultFlag );
 }
@@ -329,8 +329,8 @@ DDDeviceObject *DDFramebuffer::InitDevice( int unknown, Ni3DDeviceDesc *device )
 DDFramebuffer::InitDeviceFromDDraw
 ================
 */
-// FUNCTION: STBC 0x7C9E30 ?InitDeviceFromDDraw@DDFramebuffer@@SAPAVDDDeviceObject@@PAUIDirectDraw7@@PAVNi3DDeviceDesc@@@Z
-DDDeviceObject *DDFramebuffer::InitDeviceFromDDraw( IDirectDraw7 *directDraw, Ni3DDeviceDesc *device ) {
+// FUNCTION: STBC 0x7C9E30 ?InitDeviceFromDDraw@DDFramebuffer@@SAPAVDDDeviceObject@@PAUIDirectDraw7@@ABVNi3DDeviceDesc@@@Z
+DDDeviceObject *DDFramebuffer::InitDeviceFromDDraw( IDirectDraw7 *directDraw, const Ni3DDeviceDesc &device ) {
 	return DDDeviceObject::Create( directDraw, device );
 }
 
@@ -547,7 +547,7 @@ bool DDFramebuffer::UseAppBuffers( int mode_, HWND window_, IDirectDrawSurface7 
 		}
 		frontSurface->AddRef();
 		DDSURFACEDESC2 frontDesc;
-		GetSurfaceDesc( frontSurface, &frontDesc );
+		GetSurfaceDesc( frontSurface, frontDesc );
 		frontImage = NiDDBufferImage::Create( front, ddraw );
 		if ( frontDesc.ddsCaps.dwCaps & DDSCAPS_PRIMARYSURFACE ) {
 			directDraw->SetPrimarySurface( frontSurface, frontImage );

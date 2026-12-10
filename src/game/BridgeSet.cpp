@@ -349,13 +349,13 @@ while the view screen shows that camera.
 void BridgeSet::RenderActiveCamera( void ) {
 	CameraObjectClass *camera = GetActiveCamera();
 	if ( camera != NULL ) {
-		bool onViewScreen = viewScreen != NULL && viewScreen->Unknown678A80( camera );
-		int mode = camera->unknownE4;
+		bool onViewScreen = viewScreen != NULL && viewScreen->RenderScreen( camera );
+		int mode = camera->renderMode;
 		if ( onViewScreen ) {
-			camera->unknownE4 = VIEWSCREEN_CAMERA_MODE;
+			camera->renderMode = VIEWSCREEN_CAMERA_MODE;
 		}
 		SetClass::Render( camera->GetNiCamera(), false, true, true );
-		camera->unknownE4 = mode;
+		camera->renderMode = mode;
 	}
 }
 

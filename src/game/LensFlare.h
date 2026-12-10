@@ -84,11 +84,7 @@ public:
 	// FUNCTION: STBC 0x004e3410 ?TargetIsRequiredType@LensFlareController@@UBE_NXZ @game/LensFlare
 	virtual bool	TargetIsRequiredType() const { return true; }
 
-					LensFlareController( float rate_, float amplitude_ ) {
-						lastUpdate = -NI_INFINITY;
-						rate = rate_;
-						amplitude = amplitude_;
-					}
+					LensFlareController( float rate_, float amplitude_ ) : lastUpdate( -NI_INFINITY ), rate( rate_ ), amplitude( amplitude_ ) {}
 
 protected:
 	float			lastUpdate;		// 0x30 the time of the last update
@@ -123,6 +119,10 @@ public:
 
 	// LensFlare::SetSource passes its source on (invented name).
 	void			SetSource( long sourceID_, int sourceAxis_ ) { sourceID = sourceID_; sourceAxis = sourceAxis_; }
+	// LensFlare::Build hands over the per-image arrays (invented: only the
+	// inline budget of Build shows two sites here, see its MATCH-PENDING note)
+	void			SetPositions( float *positions_ ) { positions = positions_; }
+	void			SetSizes( float *sizes_ ) { sizes = sizes_; }
 
 protected:
 	// LensFlare::Build fills the per-flare values

@@ -91,10 +91,10 @@
 // FUNCTION: STBC 0x00481a90 _$E370
 // FUNCTION: STBC 0x00481aa0 _$E378
 // FUNCTION: STBC 0x00481ab0 _$E377
-// FUNCTION: STBC 0x00482260 _$E396
-// FUNCTION: STBC 0x00482270 _$E395
-// FUNCTION: STBC 0x00482280 _$E400
-// FUNCTION: STBC 0x00482290 _$E399
+// FUNCTION: STBC 0x00482260 _$E397
+// FUNCTION: STBC 0x00482270 _$E396
+// FUNCTION: STBC 0x00482280 _$E401
+// FUNCTION: STBC 0x00482290 _$E400
 // FUNCTION: STBC 0x004822a0 _$E300
 // FUNCTION: STBC 0x004822b0 _$E299
 // FUNCTION: STBC 0x00482760 _$E181
@@ -113,106 +113,106 @@
 // FUNCTION: STBC 0x00483e20 _$E152
 // FUNCTION: STBC 0x00483e30 _$E157
 // FUNCTION: STBC 0x00483e40 _$E156
-// FUNCTION: STBC 0x004844f0 _$E404
-// FUNCTION: STBC 0x00484500 _$E403
-// FUNCTION: STBC 0x00484510 _$E408
-// FUNCTION: STBC 0x00484520 _$E407
-// FUNCTION: STBC 0x00484530 _$E412
-// FUNCTION: STBC 0x00484540 _$E411
-// FUNCTION: STBC 0x00484550 _$E416
-// FUNCTION: STBC 0x00484560 _$E415
+// FUNCTION: STBC 0x004844f0 _$E405
+// FUNCTION: STBC 0x00484500 _$E404
+// FUNCTION: STBC 0x00484510 _$E409
+// FUNCTION: STBC 0x00484520 _$E408
+// FUNCTION: STBC 0x00484530 _$E413
+// FUNCTION: STBC 0x00484540 _$E412
+// FUNCTION: STBC 0x00484550 _$E417
+// FUNCTION: STBC 0x00484560 _$E416
 // FUNCTION: STBC 0x00484a50 _$E229
 // FUNCTION: STBC 0x00484a60 _$E228
-// FUNCTION: STBC 0x00484a70 _$E420
-// FUNCTION: STBC 0x00484a80 _$E419
-// FUNCTION: STBC 0x00484d20 _$E424
-// FUNCTION: STBC 0x00484d30 _$E423
-// FUNCTION: STBC 0x00485210 _$E428
-// FUNCTION: STBC 0x00485220 _$E427
+// FUNCTION: STBC 0x00484a70 _$E421
+// FUNCTION: STBC 0x00484a80 _$E420
+// FUNCTION: STBC 0x00484d20 _$E425
+// FUNCTION: STBC 0x00484d30 _$E424
+// FUNCTION: STBC 0x00485210 _$E429
+// FUNCTION: STBC 0x00485220 _$E428
 // FUNCTION: STBC 0x00485340 _$E305
 // FUNCTION: STBC 0x00485350 _$E304
-// FUNCTION: STBC 0x004856c0 _$E432
-// FUNCTION: STBC 0x004856d0 _$E431
+// FUNCTION: STBC 0x004856c0 _$E433
+// FUNCTION: STBC 0x004856d0 _$E432
 // FUNCTION: STBC 0x00485c00 _$E310
 // FUNCTION: STBC 0x00485c10 _$E309
-// FUNCTION: STBC 0x00485c20 _$E436
-// FUNCTION: STBC 0x00485c30 _$E435
-// FUNCTION: STBC 0x00485c40 _$E440
-// FUNCTION: STBC 0x00485c50 _$E439
-// FUNCTION: STBC 0x00485e20 _$E444
-// FUNCTION: STBC 0x00485e30 _$E443
-// FUNCTION: STBC 0x00485fc0 _$E448
-// FUNCTION: STBC 0x00485fd0 _$E447
+// FUNCTION: STBC 0x00485c20 _$E437
+// FUNCTION: STBC 0x00485c30 _$E436
+// FUNCTION: STBC 0x00485c40 _$E441
+// FUNCTION: STBC 0x00485c50 _$E440
+// FUNCTION: STBC 0x00485e20 _$E445
+// FUNCTION: STBC 0x00485e30 _$E444
+// FUNCTION: STBC 0x00485fc0 _$E449
+// FUNCTION: STBC 0x00485fd0 _$E448
 // FUNCTION: STBC 0x00485fe0 _$E259
 // FUNCTION: STBC 0x00485ff0 _$E258
-// FUNCTION: STBC 0x00486000 _$E452
-// FUNCTION: STBC 0x00486010 _$E451
-// FUNCTION: STBC 0x00486020 _$E456
-// FUNCTION: STBC 0x00486030 _$E455
-// FUNCTION: STBC 0x00486040 _$E460
-// FUNCTION: STBC 0x00486050 _$E459
+// FUNCTION: STBC 0x00486000 _$E453
+// FUNCTION: STBC 0x00486010 _$E452
+// FUNCTION: STBC 0x00486020 _$E457
+// FUNCTION: STBC 0x00486030 _$E456
+// FUNCTION: STBC 0x00486040 _$E461
+// FUNCTION: STBC 0x00486050 _$E460
 // FUNCTION: STBC 0x00486060 _$E316
 // FUNCTION: STBC 0x00486070 _$E315
 // FUNCTION: STBC 0x00486080 _$E321
 // FUNCTION: STBC 0x00486090 _$E320
 // FUNCTION: STBC 0x004860a0 _$E331
 // FUNCTION: STBC 0x004860b0 _$E330
-// FUNCTION: STBC 0x004860c0 _$E464
-// FUNCTION: STBC 0x004860d0 _$E463
+// FUNCTION: STBC 0x004860c0 _$E465
+// FUNCTION: STBC 0x004860d0 _$E464
 // FUNCTION: STBC 0x004860e0 _$E336
 // FUNCTION: STBC 0x004860f0 _$E335
-// FUNCTION: STBC 0x00486100 _$E468
-// FUNCTION: STBC 0x00486110 _$E467
-// FUNCTION: STBC 0x00486120 _$E472
-// FUNCTION: STBC 0x00486130 _$E471
+// FUNCTION: STBC 0x00486100 _$E469
+// FUNCTION: STBC 0x00486110 _$E468
+// FUNCTION: STBC 0x00486120 _$E473
+// FUNCTION: STBC 0x00486130 _$E472
 // FUNCTION: STBC 0x00486140 _$E341
 // FUNCTION: STBC 0x00486150 _$E340
-// FUNCTION: STBC 0x00486160 _$E476
-// FUNCTION: STBC 0x00486170 _$E475
+// FUNCTION: STBC 0x00486160 _$E477
+// FUNCTION: STBC 0x00486170 _$E476
 // FUNCTION: STBC 0x00486180 _$E326
 // FUNCTION: STBC 0x00486190 _$E325
-// FUNCTION: STBC 0x004861a0 _$E480
-// FUNCTION: STBC 0x004861b0 _$E479
-// FUNCTION: STBC 0x004861c0 _$E484
-// FUNCTION: STBC 0x004861d0 _$E483
+// FUNCTION: STBC 0x004861a0 _$E481
+// FUNCTION: STBC 0x004861b0 _$E480
+// FUNCTION: STBC 0x004861c0 _$E485
+// FUNCTION: STBC 0x004861d0 _$E484
 // FUNCTION: STBC 0x004861e0 _$E346
 // FUNCTION: STBC 0x004861f0 _$E345
 // FUNCTION: STBC 0x00486200 _$E351
 // FUNCTION: STBC 0x00486210 _$E350
-// FUNCTION: STBC 0x00486220 _$E488
-// FUNCTION: STBC 0x00486230 _$E487
-// FUNCTION: STBC 0x00486240 _$E492
-// FUNCTION: STBC 0x00486250 _$E491
-// FUNCTION: STBC 0x00486260 _$E496
-// FUNCTION: STBC 0x00486270 _$E495
-// FUNCTION: STBC 0x00486280 _$E500
-// FUNCTION: STBC 0x00486290 _$E499
-// FUNCTION: STBC 0x004862a0 _$E504
-// FUNCTION: STBC 0x004862b0 _$E503
-// FUNCTION: STBC 0x004862c0 _$E508
-// FUNCTION: STBC 0x004862d0 _$E507
-// FUNCTION: STBC 0x004862e0 _$E512
-// FUNCTION: STBC 0x004862f0 _$E511
-// FUNCTION: STBC 0x00486300 _$E516
-// FUNCTION: STBC 0x00486310 _$E515
+// FUNCTION: STBC 0x00486220 _$E489
+// FUNCTION: STBC 0x00486230 _$E488
+// FUNCTION: STBC 0x00486240 _$E493
+// FUNCTION: STBC 0x00486250 _$E492
+// FUNCTION: STBC 0x00486260 _$E497
+// FUNCTION: STBC 0x00486270 _$E496
+// FUNCTION: STBC 0x00486280 _$E501
+// FUNCTION: STBC 0x00486290 _$E500
+// FUNCTION: STBC 0x004862a0 _$E505
+// FUNCTION: STBC 0x004862b0 _$E504
+// FUNCTION: STBC 0x004862c0 _$E509
+// FUNCTION: STBC 0x004862d0 _$E508
+// FUNCTION: STBC 0x004862e0 _$E513
+// FUNCTION: STBC 0x004862f0 _$E512
+// FUNCTION: STBC 0x00486300 _$E517
+// FUNCTION: STBC 0x00486310 _$E516
 // FUNCTION: STBC 0x00486320 _$E356
 // FUNCTION: STBC 0x00486330 _$E355
-// FUNCTION: STBC 0x00486340 _$E520
-// FUNCTION: STBC 0x00486350 _$E519
+// FUNCTION: STBC 0x00486340 _$E521
+// FUNCTION: STBC 0x00486350 _$E520
 // FUNCTION: STBC 0x00486360 _$E254
 // FUNCTION: STBC 0x00486370 _$E253
 // FUNCTION: STBC 0x00486380 _$E361
 // FUNCTION: STBC 0x00486390 _$E360
-// FUNCTION: STBC 0x00486940 _$E524
-// FUNCTION: STBC 0x00486950 _$E523
-// FUNCTION: STBC 0x00486960 _$E529
-// FUNCTION: STBC 0x00486970 _$E528
-// FUNCTION: STBC 0x00486980 _$E533
-// FUNCTION: STBC 0x00486990 _$E532
+// FUNCTION: STBC 0x00486940 _$E525
+// FUNCTION: STBC 0x00486950 _$E524
+// FUNCTION: STBC 0x00486960 _$E530
+// FUNCTION: STBC 0x00486970 _$E529
+// FUNCTION: STBC 0x00486980 _$E534
+// FUNCTION: STBC 0x00486990 _$E533
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00486cc0 _$E557
-// FUNCTION: STBC 0x00486ce0 _$E556
+// FUNCTION: STBC 0x00486cc0 _$E558
+// FUNCTION: STBC 0x00486ce0 _$E557
 
 // A quarter turn, in radians.
 static const float HALF_PI = 1.5707964f;
@@ -223,8 +223,8 @@ static const float UPDATE_INTERVAL = 0.1f;
 // How fast phaserUse rises while the phasers fire, per second, and how fast
 // it falls while they rest.
 static const float PHASER_USE_RISE = 0.05f;
-// FUNCTION: STBC 0x00481ac0 _$E536
-// FUNCTION: STBC 0x00481ad0 _$E535
+// FUNCTION: STBC 0x00481ac0 _$E537
+// FUNCTION: STBC 0x00481ad0 _$E536
 static const float PHASER_USE_FALL = PHASER_USE_RISE * 0.5f;
 
 // What the shield, phaser use and distance factors must pass together for the
@@ -232,8 +232,8 @@ static const float PHASER_USE_FALL = PHASER_USE_RISE * 0.5f;
 static const float PHASER_FIRE_THRESHOLD = 1.75f;
 
 // How many subsystems ChooseRatedSubsystem rates in a call (the script's
-// iNumTargetSubsystemsToUpdate is 4).
-#define NUM_SUBSYSTEMS_TO_UPDATE	2
+// iNumTargetSubsystemsToUpdate, 4 there).
+#define NUM_TARGET_SUBSYSTEMS_TO_UPDATE	2
 
 // The phaser power settings and tractor beam modes used here (the SWIG
 // constants PhaserSystem.PP_* and TractorBeamSystem.TBS_*).
@@ -242,19 +242,19 @@ static const float PHASER_FIRE_THRESHOLD = 1.75f;
 #define TBS_DOCK_STAGE_1	4
 #define TBS_DOCK_STAGE_2	5
 
-// FUNCTION: STBC 0x00481af0 _$E539
-// FUNCTION: STBC 0x00481b00 _$E538
+// FUNCTION: STBC 0x00481af0 _$E540
+// FUNCTION: STBC 0x00481b00 _$E539
 static AICreateFunctionRegistration fireScriptRegistration( AI_TYPE_FIRE_SCRIPT, OptimizedFireScript::Create );
 
-// FUNCTION: STBC 0x00481b50 _$E542
-// FUNCTION: STBC 0x00481b60 _$E541
+// FUNCTION: STBC 0x00481b50 _$E543
+// FUNCTION: STBC 0x00481b60 _$E542
 static OptimizedVersionRegistration fireScriptVersion( "FireScript", OptimizedFireScript::CreateFromScript );
 
 // The module's construction and exit-time destruction.
-// FUNCTION: STBC 0x00481c20 _$E547
-// FUNCTION: STBC 0x00481c30 _$E544
-// FUNCTION: STBC 0x00481c90 _$E546
-// FUNCTION: STBC 0x00481ca0 _$E545
+// FUNCTION: STBC 0x00481c20 _$E548
+// FUNCTION: STBC 0x00481c30 _$E545
+// FUNCTION: STBC 0x00481c90 _$E547
+// FUNCTION: STBC 0x00481ca0 _$E546
 OptimizedFireScriptModule optimizedFireScriptModule;		// invented name
 
 /*
@@ -593,7 +593,7 @@ PyObject *OptimizedFireScript_GetWeapons( PyObject *self, PyObject *args ) {
 			NiTListIterator pos = ai->GetWeapons().GetHeadPos();
 			while ( pos != NULL ) {
 				WeaponSystem *system = ai->GetWeapons().GetNext( pos );
-				PyTuple_SetItem( result, index++, system->VirtualSlot08() );
+				PyTuple_SetItem( result, index++, system->GetPythonInstance() );
 			}
 		}
 	}
@@ -657,7 +657,7 @@ bool OptimizedFireScript::Serialize( TGStream *stream ) {
 		FireSubsystemRating *rating;
 		targetSubsystemRating.GetNext( ratingPos, id, rating );
 		stream->WriteID( id );
-		stream->WriteInt( rating->updateNum );
+		stream->WriteInt( rating->seqNum );
 		stream->WriteFloat( rating->rating );
 	}
 
@@ -717,7 +717,7 @@ OptimizedFireScript::OptimizedFireScript( TGStream *stream, bool *ok ) : Preproc
 		for ( i = stream->ReadInt() - 1; i >= 0; i-- ) {
 			FireSubsystemRating *rating = new FireSubsystemRating;
 			long id = stream->ReadID();
-			rating->updateNum = stream->ReadInt();
+			rating->seqNum = stream->ReadInt();
 			rating->rating = stream->ReadFloat();
 			targetSubsystemRating.SetAt( id, rating );
 		}
@@ -1379,7 +1379,7 @@ void OptimizedFireScript::CallUsingWeaponTypeFunc( void ) {
 		while ( pos != NULL ) {
 			WeaponSystem *system = weapons.GetNext( pos );
 			if ( !torpsTooDangerous || !system->IsTypeOf( CT_TORPEDO_SYSTEM ) ) {
-				PyList_SetItem( list, index++, system->VirtualSlot08() );
+				PyList_SetItem( list, index++, system->GetPythonInstance() );
 			}
 		}
 		while ( ais.GetSize() != 0 ) {
@@ -1528,7 +1528,8 @@ void OptimizedFireScript::ChooseTargetSubsystem( ShipClass *ship, ObjectClass *t
 OptimizedFireScript::ChooseListedSubsystem
 
 The target's subsystems of the listed kinds, one priority at a time until
-there are candidates. The match iterators are not freed.
+there are candidates: the lTargetSubsystems branch of the script's
+ChooseTargetSubsystem. The match iterators are not freed.
 ================
 */
 // FUNCTION: STBC 0x00485360
@@ -1587,19 +1588,20 @@ ShipSubsystem *OptimizedFireScript::ChooseListedSubsystem( ShipClass *ship, Ship
 OptimizedFireScript::ChooseRatedSubsystem
 
 Rates a few of the target's targetable subsystems each call, round after
-round, and returns the best rated one.
+round, and returns the best rated one: the bChooseSubsystemTargets branch of
+the script's ChooseTargetSubsystem.
 ================
 */
 // FUNCTION: STBC 0x004856e0
-// DRAFT: the forget loop agrees; retail keeps the rounds loop unrotated, merges the two AddTail tails and calls the last loop's GetAt out of line (budget 132 at [32], needs 81..103)
+// DRAFT: calls, loops and frame as retail's; left: this in ebx (retail esi) with 0 in ebp through the rounds loop, and the two AddTail tails scheduled apart
 ShipSubsystem *OptimizedFireScript::ChooseRatedSubsystem( ShipClass *ship, ShipClass *targetShip ) {
 	NiTList<ShipSubsystem *> targetable( 2 );
-	NiTListIterator pos = targetShip->GetSubsystemList().GetHeadPos();
-	while ( pos != NULL ) {
-		GetTargetableSubsystems( targetShip->GetSubsystemList().GetNext( pos ), &targetable );
+	NiTListIterator subsystemPos = targetShip->GetSubsystemList().GetHeadPos();
+	while ( subsystemPos != NULL ) {
+		GetTargetableSubsystems( targetShip->GetSubsystemList().GetNext( subsystemPos ), &targetable );
 	}
 	if ( !attackDisabledSubsystems ) {
-		pos = targetable.GetHeadPos();
+		NiTListIterator pos = targetable.GetHeadPos();
 		while ( pos != NULL ) {
 			NiTListIterator current = pos;
 			if ( targetable.GetNext( pos )->IsDisabled() ) {
@@ -1615,7 +1617,7 @@ ShipSubsystem *OptimizedFireScript::ChooseRatedSubsystem( ShipClass *ship, ShipC
 		FireSubsystemRating *rating;
 		targetSubsystemRating.GetNext( ratingPos, id, rating );
 		bool exists = false;
-		pos = targetable.GetHeadPos();
+		NiTListIterator pos = targetable.GetHeadPos();
 		while ( pos != NULL ) {
 			if ( targetable.GetNext( pos )->GetObjID() == id ) {
 				exists = true;
@@ -1628,52 +1630,52 @@ ShipSubsystem *OptimizedFireScript::ChooseRatedSubsystem( ShipClass *ship, ShipC
 	}
 
 	// the subsystems not rated in this round; the next round when all are
-	FireSubsystemRating *rating;
 	NiTList<ShipSubsystem *> needUpdates( 2 );
-	while ( targetable.GetSize() != 0 ) {
-		pos = targetable.GetHeadPos();
+	while ( needUpdates.GetSize() == 0 && targetable.GetSize() != 0 ) {
+		NiTListIterator pos = targetable.GetHeadPos();
 		while ( pos != NULL ) {
 			ShipSubsystem *subsystem = targetable.GetNext( pos );
+			FireSubsystemRating *rating;
 			if ( !targetSubsystemRating.GetAt( subsystem->GetObjID(), rating ) ) {
 				needUpdates.AddTail( subsystem );
-			} else if ( rating->updateNum != targetSubsystemUpdateNum ) {
+			} else if ( rating->seqNum != targetSubsystemUpdateNum ) {
 				needUpdates.AddTail( subsystem );
 			}
 		}
-		if ( needUpdates.GetSize() != 0 ) {
-			break;
+		if ( needUpdates.GetSize() == 0 ) {
+			targetSubsystemUpdateNum++;
 		}
-		targetSubsystemUpdateNum++;
 	}
-	while ( needUpdates.GetSize() > NUM_SUBSYSTEMS_TO_UPDATE ) {
+	// Too many: random ones are dropped until few enough are left (the script
+	// copies random ones out instead; retail's loop removes them).
+	while ( needUpdates.GetSize() > NUM_TARGET_SUBSYSTEMS_TO_UPDATE ) {
 		int index = g_kSystemWrapper.GetRandomNumber( needUpdates.GetSize() );
-		pos = needUpdates.GetHeadPos();
-		while ( pos != NULL ) {
-			if ( index-- == 0 ) {
-				needUpdates.RemovePos( pos );
-				break;
-			}
-			pos = needUpdates.GetNextPos( pos );
+		NiTListIterator pos = needUpdates.GetHeadPos();
+		while ( pos != NULL && index-- != 0 ) {
+			needUpdates.GetNext( pos );	// walks to lNeedUpdates[iIndex]
+		}
+		if ( pos != NULL ) {
+			needUpdates.RemovePos( pos );
 		}
 	}
-	pos = needUpdates.GetHeadPos();
+	NiTListIterator pos = needUpdates.GetHeadPos();
 	while ( pos != NULL ) {
 		ShipSubsystem *subsystem = needUpdates.GetNext( pos );
-		rating = NULL;
+		FireSubsystemRating *rating = NULL;
 		if ( !targetSubsystemRating.GetAt( subsystem->GetObjID(), rating ) ) {
 			rating = new FireSubsystemRating;
 		}
-		rating->updateNum = targetSubsystemUpdateNum;
+		rating->seqNum = targetSubsystemUpdateNum;
 		rating->rating = RateSubsystemForTargeting( ship, targetShip, subsystem );
 		targetSubsystemRating.SetAt( subsystem->GetObjID(), rating );
 	}
 
 	float highestRating = -NI_INFINITY;
 	long bestID = 0;
-	long id;
 	ratingPos = targetSubsystemRating.GetFirstPos();
 	while ( ratingPos != NULL ) {
-		rating = NULL;
+		long id;
+		FireSubsystemRating *rating = NULL;
 		targetSubsystemRating.GetNext( ratingPos, id, rating );
 		if ( rating->rating > highestRating ) {
 			highestRating = rating->rating;

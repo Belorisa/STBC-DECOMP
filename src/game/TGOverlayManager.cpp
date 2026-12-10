@@ -189,7 +189,7 @@ TGOverlayManager::TGOverlayManager
 // FUNCTION: STBC 0x007058f0
 TGOverlayManager::TGOverlayManager( void ) {
 	nextPhonemeID = 1;
-	unknown2C = true;
+	overlaysEnabled = true;
 }
 
 /*
@@ -615,9 +615,8 @@ start of the record that opened it.
 ================
 */
 // FUNCTION: STBC 0x00706c60
-// DRAFT: structure and calls match; the compiler makes a second counter for the count + 1 prints and lays the merge block out after the flush block, retail the reverse
 TGSequence *TGOverlayManager::BuildSequenceFromStream( TGStream *stream, PhonemeCode *codes, int unused, int endPos ) {
-	char text[260];
+	char text[256];
 	TGSequence *sequence = new TGSequence;
 	TGPhonemeSequence *phonemes = new TGPhonemeSequence( this );
 	if ( endPos <= 0 ) {
@@ -634,30 +633,30 @@ TGSequence *TGOverlayManager::BuildSequenceFromStream( TGStream *stream, Phoneme
 		long id = stream->ReadID();
 		float start = stream->ReadFloat();
 		float duration = stream->ReadFloat();
-		int phonemeID = id;
+		int phonemeID;
 		if ( codes != NULL ) {
 			phonemeID = codes[id].phoneme;
+		} else {
+			phonemeID = id;
 		}
 		if ( showPhonemeDebugging ) {
 			sprintf( text, "%d -> %d, %f for %f\n", id, phonemeID, start, duration );
 			OutputDebugString( text );
 		}
-		if ( pendingID != -1 && phonemeID != pendingID ) {
+		if ( pendingID == -1 ) {
+			pendingID = phonemeID;
+		}
+		if ( phonemeID != pendingID ) {
 			phonemes->AddEntry( pendingID, pendingStart, pendingDuration );
 			if ( showPhonemeDebugging ) {
 				sprintf( text, "Adding %d, %f for %f\n", pendingID, pendingStart, pendingDuration );
 				OutputDebugString( text );
-				if ( showPhonemeDebugging ) {
-					sprintf( text, "%d phonemes generated to sequence\n", count + 1 );
-					OutputDebugString( text );
-				}
 			}
 			pendingID = phonemeID;
 			pendingDuration = duration;
 			pendingStart = start;
 			count++;
 		} else {
-			pendingID = phonemeID;
 			pendingDuration += duration;
 		}
 	}
@@ -739,12 +738,12 @@ TGOverlayManager::ApplyOverlays
 
 Restores every named controller's face image and shows the overlay names it
 has kept since, then tells the image its pixels changed; only while
-unknown2C is on (CharacterClass::Update sets it while the character speaks).
+overlaysEnabled is on (CharacterClass::Update sets it while the character speaks).
 ================
 */
 // FUNCTION: STBC 0x00707120
 void TGOverlayManager::ApplyOverlays( void ) {
-	if ( !unknown2C ) {
+	if ( !overlaysEnabled ) {
 		return;
 	}
 	NiTMapIterator pos = controllers.GetFirstPos();
@@ -766,13 +765,13 @@ void TGOverlayManager::ApplyOverlays( void ) {
 
 /*
 ================
-TGOverlayManager::Unknown707240
+TGOverlayManager::SetOverlaysEnabled
 ================
 */
 // FUNCTION: STBC 0x00707240
-void TGOverlayManager::Unknown707240( bool value ) {
-	bool previous = unknown2C;
-	unknown2C = value;
+void TGOverlayManager::SetOverlaysEnabled( bool value ) {
+	bool previous = overlaysEnabled;
+	overlaysEnabled = value;
 	if ( value && !previous ) {
 		ApplyOverlays();
 	}

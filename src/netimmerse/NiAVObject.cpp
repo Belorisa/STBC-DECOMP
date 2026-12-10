@@ -313,7 +313,7 @@ bool NiAVObject::CullAgainstPlanes( NiCamera *camera, NiBitVector &disabled ) {
 	NiBitVector &disabledPlanes = camera->GetDisabledPlanes();
 	for ( int i = count - 1; i >= 0; i-- ) {
 		if ( !disabledPlanes.IsSet( i ) ) {
-			NiPlane::Side side = worldBound.WhichSide( *planes.GetAt( i ) );
+			int side = worldBound.WhichSide( *planes.GetAt( i ) );
 			// RULE-EXCEPTION: R35, the unbraced return keeps the function under /Ob2's
 			// 175-tuple automatic inline limit (175 braced), as CullShow's expansion needs
 			if ( side == NiPlane::NEGATIVE_SIDE )
@@ -405,7 +405,7 @@ unsigned int NiAVObject::ValidateRenderState( NiRender *renderer ) {
 	if ( !renderer ) {
 		return 0x800000;
 	}
-	return renderer->ValidateRenderState( GetPropertyState(), GetEffectState() );
+	return renderer->ValidateRenderState( *GetPropertyState(), GetEffectState() );
 }
 
 /*
@@ -886,7 +886,7 @@ The propagation mode by name.
 ================
 */
 // FUNCTION: STBC 0x7DDCC0
-char *NiAVObject::GetViewerString( const char *prefix, PropagationMode mode ) {
+char *NiAVObject::GetViewerString( const char *prefix, PropagateMode mode ) {
 	char *string = new char[strlen( prefix ) + 17];
 	switch ( mode ) {
 	case PROPAGATE_NONE:

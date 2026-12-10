@@ -36,6 +36,7 @@ public:
 	bool			operator==( const NiColor &c ) const;
 	bool			operator!=( const NiColor &c ) const { return !( *this == c ); }
 	NiColor			operator*( float scalar ) const;
+	friend NiColor	operator*( float scalar, const NiColor &c );
 	NiColor &		operator*=( float scalar );
 
 	void			Clamp();
@@ -114,6 +115,12 @@ inline NiColor NiColor::operator*( float scalar ) const {
 	result.g *= scalar;
 	result.b *= scalar;
 	return result;
+}
+
+// Gamebryo 1.1.2's NiColor.inl; LightObjectClass's point and spot lights scale
+// their ambient colour with it (the member operator* one inline level down)
+inline NiColor operator*( float scalar, const NiColor &c ) {
+	return c * scalar;
 }
 
 inline NiColor &NiColor::operator*=( float scalar ) {

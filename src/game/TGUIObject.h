@@ -57,6 +57,10 @@ class TGUIBatch;
 #define TGUIO_BATCH_CHILD_POLYS	0x0200
 #define TGUIO_COMPLETELY_VISIBLE	0x0400	// visible, and so is every parent
 
+// The index past every child: InsertChild appends (the App module's SWIG
+// constant).
+#define BIGGEST_POSITIVE_INT	0x7FFFFFFF
+
 // The corner AlignTo lines up (the SWIG constants TGUIObject_ALIGN_*).
 enum alignment_t {						// invented name
 	ALIGN_UL,

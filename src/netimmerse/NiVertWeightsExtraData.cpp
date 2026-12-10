@@ -37,8 +37,8 @@ NiImplementRegister( NiVertWeightsExtraData )
 NiVertWeightsExtraData::NiVertWeightsExtraData
 ================
 */
-// FUNCTION: STBC 0x8100F0 ??0NiVertWeightsExtraData@@QAE@GPAM@Z
-NiVertWeightsExtraData::NiVertWeightsExtraData( unsigned short vertexCount_, float *weights_ ) {
+// FUNCTION: STBC 0x8100F0 ??0NiVertWeightsExtraData@@QAE@GPBM@Z
+NiVertWeightsExtraData::NiVertWeightsExtraData( unsigned short vertexCount_, const float *weights_ ) {
 	weights = 0;
 	vertexCount = 0;
 	SetWeights( vertexCount_, weights_ );
@@ -52,7 +52,7 @@ The size is the weights' size in a file: the count, then the weights.
 ================
 */
 // FUNCTION: STBC 0x8101A0
-void NiVertWeightsExtraData::SetWeights( unsigned short vertexCount_, float *weights_ ) {
+void NiVertWeightsExtraData::SetWeights( unsigned short vertexCount_, const float *weights_ ) {
 	delete [] weights;
 	weights = 0;
 	vertexCount = 0;

@@ -195,13 +195,17 @@ TGRect::TGRect( const TGRect &rect ) {
 
 /*
 ================
-TGRect::Unknown739DE0
+TGRect::Copy
 
-The copy constructor's body as a member function. Nothing calls it.
+The copy constructor's body as a member function. Nothing calls it. It
+is not the class's operator=: declared so (out of line here), the TGRect
+assignments of TGUIObject::GetClipRect, TGWindow::Resize, SetIndent,
+TGUIBatch::AddIconPoly and the TGTextButton frames call it, where retail
+copies the four members inline.
 ================
 */
 // FUNCTION: STBC 0x00739de0
-TGRect &TGRect::Unknown739DE0( const TGRect &rect ) {
+TGRect &TGRect::Copy( const TGRect &rect ) {
 	left = rect.left;
 	top = rect.top;
 	width = rect.width;
@@ -276,19 +280,19 @@ bool TGRect::IsWithin( float x, float y ) {
 
 /*
 ================
-TGRect::Unknown739F00
+TGRect::GetContainment
 
-Counts the corners of the rectangle that are within this one: RECT_INSIDE
-when all four are, RECT_PARTIAL for some, RECT_OUTSIDE for none or when
+Counts the corners of the rectangle that are within this one: COMPLETELY_WITHIN_RECT
+when all four are, PARTIALLY_WITHIN_RECT for some, NOT_WITHIN_RECT for none or when
 this rectangle is empty.
 ================
 */
 // FUNCTION: STBC 0x00739f00
-int TGRect::Unknown739F00( TGRect *rect ) {
+int TGRect::GetContainment( TGRect *rect ) {
 	int corners = 0;
 
 	if ( IsEmpty() ) {
-		return RECT_OUTSIDE;
+		return NOT_WITHIN_RECT;
 	}
 
 	if ( IsWithin( rect->left, rect->top ) ) {
@@ -305,12 +309,12 @@ int TGRect::Unknown739F00( TGRect *rect ) {
 	}
 
 	if ( corners == 0 ) {
-		return RECT_OUTSIDE;
+		return NOT_WITHIN_RECT;
 	}
 	if ( corners < 4 ) {
-		return RECT_PARTIAL;
+		return PARTIALLY_WITHIN_RECT;
 	}
-	return RECT_INSIDE;
+	return COMPLETELY_WITHIN_RECT;
 }
 
 /*

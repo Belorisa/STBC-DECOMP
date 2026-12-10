@@ -189,8 +189,8 @@ TGNameChangeMessage::TGNameChangeMessage
 */
 // FUNCTION: STBC 0x006bc5b0 ??0TGNameChangeMessage@@QAE@XZ
 TGNameChangeMessage::TGNameChangeMessage( void ) {
-	guaranteed = true;
-	highPriority = true;
+	SetGuaranteed( true );
+	SetHighPriority( true );
 }
 
 /*
@@ -216,23 +216,23 @@ int TGNameChangeMessage::Serialize( char *buffer, int bufferSize ) {
 		return 0;
 	}
 
-	*buffer++ = VirtualSlot00();
+	*buffer++ = GetType();
 	unsigned short *header = (unsigned short *)buffer;
 	buffer += sizeof( unsigned short );
 	int size = MESSAGE_HEADER_SIZE;
-	if ( guaranteed ) {
-		*(unsigned short *)buffer = sequenceNumber;
+	if ( IsGuaranteed() ) {
+		*(unsigned short *)buffer = GetSequenceNumber();
 		buffer += sizeof( unsigned short );
 		size = MESSAGE_HEADER_SIZE + sizeof( unsigned short );
 	}
-	memcpy( buffer, data, dataLength );
-	size += dataLength;
+	memcpy( buffer, data, GetDataLength() );
+	size += GetDataLength();
 
 	unsigned short flags = size & NAMECHANGE_SIZE_MASK;
-	if ( guaranteed ) {
+	if ( IsGuaranteed() ) {
 		flags |= MESSAGE_GUARANTEED;
 	}
-	if ( highPriority ) {
+	if ( IsHighPriority() ) {
 		flags |= MESSAGE_HIGH_PRIORITY;
 	}
 	*header = flags;
@@ -263,9 +263,9 @@ TGMessage *TGNameChangeMessage::UnSerialize( char *buffer ) {
 		length -= sizeof( unsigned short );
 	}
 
-	message->guaranteed = guaranteed;
-	message->highPriority = highPriority;
-	message->sequenceNumber = sequenceNumber;
+	message->SetGuaranteed(guaranteed);
+	message->SetHighPriority(highPriority);
+	message->SetSequenceNumber(sequenceNumber);
 	message->SetData( buffer, length );
 	return message;
 }
@@ -298,8 +298,8 @@ The size Serialize writes.
 */
 // FUNCTION: STBC 0x006bc770
 int TGNameChangeMessage::GetBufferSpaceRequired( void ) {
-	int size = dataLength + MESSAGE_HEADER_SIZE;
-	if ( guaranteed ) {
+	int size = GetDataLength() + MESSAGE_HEADER_SIZE;
+	if ( IsGuaranteed() ) {
 		size += sizeof( unsigned short );
 	}
 	return size;

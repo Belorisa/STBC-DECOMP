@@ -155,14 +155,19 @@ def annotated_packet(addr, row, rows, claims, names, img, args):
     out = ["# 0x%X %s" % (addr, row["name"]),
            "%s:%d, unit %s; %s %.1f" % (rel, ann + 1, unit, row["status"], row["score"]),
            "compiler: %s" % F.compiler_description(unit, path)]
-    h = history(addr)
-    if h:
-        out.append(h)
-    if note:
-        out.append("PARKED: %s" % note)
-    if row.get("draft"):
-        out.append("DRAFT: %s" % row["draft"])
-    out += card_part(addr)
+    if args.card:
+        h = history(addr)
+        if h:
+            out.append(h)
+        if note:
+            out.append("PARKED: %s" % note)
+        if row.get("draft"):
+            out.append("DRAFT: %s" % row["draft"])
+        out += card_part(addr)
+    else:
+        # a fresh look: no earlier verdict (card, score history, PARKED or DRAFT note) to anchor the reader
+        source = "".join(l for l in source.splitlines(keepends=True)
+                         if not l.lstrip().startswith(("// PARKED:", "// DRAFT:")))
     out += ["", "## Source", "```cpp", source.rstrip(), "```", ""]
     if diagnosis:
         out += ["## What the diff shows", diagnosis, ""]
@@ -518,6 +523,8 @@ def main():
     ap.add_argument("--lever-chars", type=int, default=1800)
     ap.add_argument("--no-framemap", dest="framemap", action="store_false",
                     help="leave out a register wall's frame map")
+    ap.add_argument("--no-card", dest="card", action="store_false",
+                    help="a fresh look: leave out the card, the score history and the PARKED/DRAFT note")
     args = ap.parse_args()
     try:
         sys.stdout.reconfigure(encoding="utf-8")

@@ -397,9 +397,9 @@ void SortedRegionMenu::InsertChild( int index, TGUIObject *child, float x, float
 ================
 SortedRegionMenu::Compare
 
-Two regions with the same name are the same; a menu flagged at 0x6D goes
-first; the regions without a mission go after the ones with a mission; all
-the rest stays as the names compare.
+Two regions with the same name are the same; the menu of the player's set
+(holdsPlayerSet) goes first; the regions without a mission go after the
+ones with a mission; all the rest stays as the names compare.
 ================
 */
 // FUNCTION: STBC 0x005173d0
@@ -464,7 +464,7 @@ void SortedRegionMenu::SendActivationEvent( void ) {
 			if ( helm != NULL && helm->GetMenu() != NULL ) {
 				TGIntEvent *event = new TGIntEvent;
 				event->SetDestination( helm->GetMenu() );
-				event->SetEventType( ET_SORTED_REGION_ACTIVATED );
+				event->SetEventType( ET_SET_COURSE );
 				event->SetInt( 0 );
 				event->SetSource( this );
 				g_kEventManager.AddEvent( event );
@@ -486,7 +486,7 @@ arranged around it.
 */
 // FUNCTION: STBC 0x005176a0
 void SortedRegionMenu::SetWarpToHere( void ) {
-	warpButton->SetDestination( regionName, missionName, placementName, episodeName, id );
+	warpButton->SetDestination( regionName, missionName, placementName, episodeName, GetObjID() );
 	warpButton->SetUseLargeLoadingScreen( useLargeLoadingScreen );
 	if ( setCourseMenu != NULL ) {
 		setCourseMenu->ArrangeChildren();
@@ -496,6 +496,8 @@ void SortedRegionMenu::SetWarpToHere( void ) {
 /*
 ================
 SortedRegionMenu::Open
+
+Puts the children in order before the menu opens.
 ================
 */
 // FUNCTION: STBC 0x005176f0 ?Open@SortedRegionMenu@@UAEX_N@Z
@@ -514,7 +516,7 @@ Clears the menu's info and closes the ancestors that are region menus.
 // FUNCTION: STBC 0x00517710 ?CloseParentRegions@SortedRegionMenu@@UAEXXZ
 void SortedRegionMenu::CloseParentRegions( void ) {
 	RemoveSeparators();
-	TGPane *pane = parent;
+	TGPane *pane = GetParent();
 	if ( pane != NULL ) {
 		pane->SetNotExclusive( false );
 		TGPane *grandparent = pane->GetParent();
@@ -560,8 +562,8 @@ void SortedRegionMenu::SetEpisodeName( char *string ) {
 		episodeName = new char[strlen( string ) + 1];
 		strcpy( episodeName, string );
 	}
-	if ( parent != NULL ) {
-		TGPane *grandparent = parent->GetParent();
+	if ( GetParent() != NULL ) {
+		TGPane *grandparent = GetParent()->GetParent();
 		grandparent->RemoveChild( this, false );
 		grandparent->AddChild( this, 0.0f, 0.0f, true );
 		grandparent->Layout();
@@ -586,8 +588,8 @@ void SortedRegionMenu::SetMissionName( char *string ) {
 		missionName = new char[strlen( string ) + 1];
 		strcpy( missionName, string );
 	}
-	if ( parent != NULL ) {
-		TGPane *grandparent = parent->GetParent();
+	if ( GetParent() != NULL ) {
+		TGPane *grandparent = GetParent()->GetParent();
 		grandparent->RemoveChild( this, false );
 		grandparent->AddChild( this, 0.0f, 0.0f, true );
 		grandparent->Layout();
@@ -743,6 +745,8 @@ SetClass *SortedRegionMenu::InitializeAllSets( void ) {
 /*
 ================
 SortedRegionMenu::RegisterHandlerNames
+
+Files the names of the menu's two handlers.
 ================
 */
 // FUNCTION: STBC 0x00517df0
@@ -760,13 +764,14 @@ region of that set.
 ================
 */
 // FUNCTION: STBC 0x00517e20
-// DRAFT: register allocation: retail keeps the event in esi and this in edi, ours swaps them (83.7)
 void SortedRegionMenu::SetPlayerHandler( TGEvent *event ) {
 	TGEventHandlerObject *player = (TGEventHandlerObject *)( (TGObjPtrEvent *)event )->GetObjPtr();
-	if ( player != NULL && setCourseMenu != NULL ) {
-		g_kEventManager.AddBroadcastMethodHandler( ET_ENTERED_SET, this, "SortedRegionMenu::PlayerShipMovedHandler", player );
-		PlayerShipMovedHandler( NULL );
+	if ( player == NULL || setCourseMenu == NULL ) {
+		event->GetDestination()->CallNextHandler( event );
+		return;
 	}
+	g_kEventManager.AddBroadcastMethodHandler( ET_ENTERED_SET, this, "SortedRegionMenu::PlayerShipMovedHandler", player );
+	PlayerShipMovedHandler( NULL );
 	event->GetDestination()->CallNextHandler( event );
 }
 
@@ -801,7 +806,7 @@ bool SortedRegionMenu::BringSetToFront( char *setName ) {
 				}
 				if ( i == 0 && ( region->IsOpenable() || !region->IsEnabled() ) ) {
 					RemoveChild( child, false );
-					InsertChild( 0x7FFFFFFF, child, 0.0f, 0.0f, false );
+					InsertChild( BIGGEST_POSITIVE_INT, child, 0.0f, 0.0f, false );
 				}
 			}
 		}
@@ -919,6 +924,9 @@ bool SortedRegionMenu::FixUpMenus( void ) {
 /*
 ================
 SortedRegionMenu::PostFixUpMenus
+
+After a load: the saved IDs of the warp button and the set-course menu
+become the loaded objects.
 ================
 */
 // FUNCTION: STBC 0x00518150

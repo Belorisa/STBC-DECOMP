@@ -334,6 +334,8 @@ void TGRootPane::Shutdown( void ) {
 /*
 ================
 TGRootPane::DeleteCursor
+
+Deletes the mouse cursor's object.
 ================
 */
 // FUNCTION: STBC 0x00727920
@@ -367,6 +369,8 @@ void TGRootPane::ShowFPS( void ) {
 /*
 ================
 TGRootPane::HideFPS
+
+Stops showing the frame rate and deletes its text.
 ================
 */
 // FUNCTION: STBC 0x00727a10
@@ -543,6 +547,8 @@ void TGRootPane::PopCursor( void ) {
 /*
 ================
 TGRootPane::Layout
+
+Lays out the children, then the frame-rate text and the cursor.
 ================
 */
 // FUNCTION: STBC 0x00727ea0
@@ -594,6 +600,8 @@ void TGRootPane::SetMouseObject( TGUIObject *object ) {
 /*
 ================
 TGRootPane::RemoveMouseObject
+
+Clears the object from the chain of objects under the mouse.
 ================
 */
 // FUNCTION: STBC 0x00727fa0
@@ -612,6 +620,8 @@ void TGRootPane::RemoveMouseObject( TGUIObject *object ) {
 /*
 ================
 TGRootPane::RegisterHandlerNames
+
+Files the names of the root's three input handlers.
 ================
 */
 // FUNCTION: STBC 0x00727fe0
@@ -624,6 +634,9 @@ void TGRootPane::RegisterHandlerNames( void ) {
 /*
 ================
 TGRootPane::RegisterHandlers
+
+Adds the input handlers to the class table: the mouse, the keyboard
+and the gamepad.
 ================
 */
 // FUNCTION: STBC 0x00728020
@@ -650,8 +663,8 @@ void TGRootPane::MouseHandler( TGMouseEvent *event ) {
 	}
 
 	NiPoint2 position;
-	position.x = event->x;
-	position.y = event->y;
+	position.x = event->position.x;
+	position.y = event->position.y;
 	if ( cursor != NULL ) {
 		cursor->SetPosition( position.x - hotSpotX, position.y - hotSpotY, true );
 	}
@@ -663,16 +676,16 @@ void TGRootPane::MouseHandler( TGMouseEvent *event ) {
 		NiPoint2 offset;
 		mouseGrabOwner->GetScreenOffset( &offset );
 		position -= offset;
-		event->x = position.x;
-		event->y = position.y;
+		event->position.x = position.x;
+		event->position.y = position.y;
 		event->SetDestination( mouseGrabOwner );
 		mouseDepth = grabDepth;
 		if ( position.x < 0.0f || bounds.width < position.x || position.y < 0.0f || bounds.height < position.y ) {
 			SetMouseObject( NULL );
 		}
 		mouseGrabOwner->ProcessEvent( event );
-		event->x = screenPosition.x;
-		event->y = screenPosition.y;
+		event->position.x = screenPosition.x;
+		event->position.y = screenPosition.y;
 	} else {
 		PassMouseEvent( event );
 	}
@@ -886,6 +899,8 @@ bool TGRootPane::GrabMouse( TGUIObject *object ) {
 /*
 ================
 TGRootPane::ReleaseMouse
+
+Releases the mouse grab when the object holds it; false otherwise.
 ================
 */
 // FUNCTION: STBC 0x00728720

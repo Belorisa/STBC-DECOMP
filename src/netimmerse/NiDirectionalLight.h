@@ -61,8 +61,8 @@ protected:
 	virtual void			UpdateWorldData();
 public:
 
-	// FUNCTION: STBC 0x007FA3B0 ?GetEffectType@NiDirectionalLight@@UBEHXZ
-	virtual int				GetEffectType() const { return DIR_LIGHT; }
+	// FUNCTION: STBC 0x007FA3B0 ?GetEffectType@NiDirectionalLight@@UBE?AW4EffectType@NiDynamicEffect@@XZ
+	virtual EffectType		GetEffectType() const { return DIR_LIGHT; }
 
 							NiDirectionalLight();
 

@@ -185,6 +185,8 @@ TGPane *TGPane::Cast( TGObject *object ) {
 /*
 ================
 TGPane::TGPane
+
+An empty pane of the size, at the origin.
 ================
 */
 // FUNCTION: STBC 0x0072dcc0 ??0TGPane@@QAE@MM@Z
@@ -237,6 +239,8 @@ char *TGPane::GetPythonClassName( void ) {
 /*
 ================
 TGPane::TGPane
+
+The loader's: the stream fills the members.
 ================
 */
 // FUNCTION: STBC 0x0072de00 ??0TGPane@@QAE@J@Z
@@ -365,7 +369,7 @@ void TGPane::Layout( void ) {
 	NiTListIterator pos = children.GetTailPos();
 	while ( pos ) {
 		TGUIObject *child = children.GetPrev( pos );
-		if ( child->flags & TGUIO_VISIBLE ) {
+		if ( child->GetFlags() & TGUIO_VISIBLE ) {
 			child->Layout();
 		}
 	}
@@ -381,7 +385,7 @@ then of its visible children that have theirs, back to front.
 */
 // FUNCTION: STBC 0x0072e0a0
 void TGPane::RenderBatches( void *argument ) {
-	if ( !IsCompletelyVisible() || ( flags & TGUIO_USE_PARENT_BATCH ) ) {
+	if ( !IsCompletelyVisible() || ( GetFlags() & TGUIO_USE_PARENT_BATCH ) ) {
 		return;
 	}
 
@@ -389,7 +393,7 @@ void TGPane::RenderBatches( void *argument ) {
 	NiTListIterator pos = children.GetTailPos();
 	while ( pos ) {
 		TGUIObject *child = children.GetPrev( pos );
-		if ( ( child->flags & TGUIO_VISIBLE ) && !( child->flags & TGUIO_USE_PARENT_BATCH ) ) {
+		if ( ( child->GetFlags() & TGUIO_VISIBLE ) && !( child->GetFlags() & TGUIO_USE_PARENT_BATCH ) ) {
 			child->RenderBatches( argument );
 		}
 	}
@@ -414,6 +418,8 @@ int TGPane::FocusHeight( void ) {
 /*
 ================
 TGPane::RegisterHandlerNames
+
+Files the names of the pane's four input handlers.
 ================
 */
 // FUNCTION: STBC 0x0072e120
@@ -427,6 +433,9 @@ void TGPane::RegisterHandlerNames( void ) {
 /*
 ================
 TGPane::RegisterHandlers
+
+Adds the input handlers to the class table: the mouse, the keyboard, the
+gamepad and the control module's events.
 ================
 */
 // FUNCTION: STBC 0x0072e180
@@ -448,13 +457,13 @@ the root pane counts the depth of the pane tree as it goes.
 */
 // FUNCTION: STBC 0x0072e1e0
 void TGPane::MouseHandler( TGMouseEvent *event ) {
-	if ( !( flags & TGUIO_VISIBLE ) ) {
+	if ( !( GetFlags() & TGUIO_VISIBLE ) ) {
 		return;
 	}
 
 	NiPoint2 point;
-	point.x = event->x;
-	point.y = event->y;
+	point.x = event->position.x;
+	point.y = event->position.y;
 	if ( point.x < 0.0f || bounds.width < point.x || point.y < 0.0f || bounds.height < point.y ) {
 		return;
 	}
@@ -470,18 +479,18 @@ void TGPane::MouseHandler( TGMouseEvent *event ) {
 		child->GetPosition( &childPosition );
 		point.x = panePoint.x - childPosition.x;
 		point.y = panePoint.y - childPosition.y;
-		if ( ( child->flags & TGUIO_VISIBLE ) && point.x >= 0.0f && child->bounds.width >= point.x
+		if ( ( child->GetFlags() & TGUIO_VISIBLE ) && point.x >= 0.0f && child->bounds.width >= point.x
 			&& point.y >= 0.0f && child->bounds.height >= point.y ) {
-			event->x = point.x;
-			event->y = point.y;
+			event->position.x = point.x;
+			event->position.y = point.y;
 			event->SetDestination( child );
 			child->ProcessEvent( event );
 		}
 	}
 
 	g_kRootWindow.mouseDepth--;
-	event->x = panePoint.x;
-	event->y = panePoint.y;
+	event->position.x = panePoint.x;
+	event->position.y = panePoint.y;
 	CallNextHandler( event );
 }
 
@@ -496,11 +505,11 @@ goes on to the pane's next handler.
 // FUNCTION: STBC 0x0072e350
 void TGPane::KeyboardHandler( TGKeyboardEvent *event ) {
 	TGUIObject *child = TGPane::GetFocus();
-	if ( child != NULL && ( child->flags & TGUIO_VISIBLE ) ) {
+	if ( child != NULL && ( child->GetFlags() & TGUIO_VISIBLE ) ) {
 		event->SetDestination( child );
 		child->ProcessEvent( event );
 	}
-	if ( flags & TGUIO_ALWAYS_HANDLE_EVENTS ) {
+	if ( GetFlags() & TGUIO_ALWAYS_HANDLE_EVENTS ) {
 		event->SetHandled();
 	}
 	if ( !event->EventHandled() ) {
@@ -518,7 +527,7 @@ Passes the event to the visible child with the focus.
 // FUNCTION: STBC 0x0072e3a0
 void TGPane::GamepadHandler( TGEvent *event ) {
 	TGUIObject *child = GetFocus();
-	if ( child != NULL && ( child->flags & TGUIO_VISIBLE ) ) {
+	if ( child != NULL && ( child->GetFlags() & TGUIO_VISIBLE ) ) {
 		event->SetDestination( child );
 		child->ProcessEvent( event );
 	}
@@ -534,7 +543,7 @@ Passes the event to the visible child with the focus.
 // FUNCTION: STBC 0x0072e3d0
 void TGPane::ControlHandler( TGEvent *event ) {
 	TGUIObject *child = GetFocus();
-	if ( child != NULL && ( child->flags & TGUIO_VISIBLE ) ) {
+	if ( child != NULL && ( child->GetFlags() & TGUIO_VISIBLE ) ) {
 		event->SetDestination( child );
 		child->ProcessEvent( event );
 	}
@@ -581,7 +590,7 @@ void TGPane::InsertChild( int index, TGUIObject *child, float x, float y, bool l
 	}
 	child->SetPosition( x, y, false );
 	child->UpdateCompletelyVisible();
-	if ( ( flags & TGUIO_BATCH_CHILD_POLYS ) || ( flags & TGUIO_USE_PARENT_BATCH ) ) {
+	if ( ( GetFlags() & TGUIO_BATCH_CHILD_POLYS ) || ( GetFlags() & TGUIO_USE_PARENT_BATCH ) ) {
 		child->SetUseParentBatch( false );
 	}
 	if ( layout ) {
@@ -626,7 +635,7 @@ RemoveChild, then destroys the child.
 */
 // FUNCTION: STBC 0x0072e6c0
 void TGPane::DeleteChild( TGUIObject *child, bool layout ) {
-	if ( child == NULL || children.GetSize() == 0 || child->parent != this ) {
+	if ( child == NULL || children.GetSize() == 0 || child->GetParent() != this ) {
 		return;
 	}
 
@@ -655,7 +664,7 @@ the focus.
 */
 // FUNCTION: STBC 0x0072e7e0
 void TGPane::MoveToFront( TGUIObject *child, bool layout ) {
-	if ( child == NULL || child->parent != this || children.GetSize() == 0 ) {
+	if ( child == NULL || child->GetParent() != this || children.GetSize() == 0 ) {
 		return;
 	}
 
@@ -694,7 +703,7 @@ child that takes it.
 */
 // FUNCTION: STBC 0x0072e970
 void TGPane::MoveToBack( TGUIObject *child, bool layout ) {
-	if ( child == NULL || child->parent != this || children.GetSize() == 0 ) {
+	if ( child == NULL || child->GetParent() != this || children.GetSize() == 0 ) {
 		return;
 	}
 
@@ -726,6 +735,8 @@ void TGPane::MoveTowardsBack( TGUIObject *child, bool layout ) {
 /*
 ================
 TGPane::UpdateCompletelyVisible
+
+The pane's own flag, then each child's.
 ================
 */
 // FUNCTION: STBC 0x0072eb20
@@ -747,7 +758,7 @@ true focus. A child that already has the focus or refuses it
 // FUNCTION: STBC 0x0072eb40
 void TGPane::SetFocus( TGUIObject *child, bool layout ) {
 	if ( child != NULL ) {
-		if ( child->parent != this || GetFocus() == child || ( child->flags & TGUIO_NO_FOCUS ) ) {
+		if ( child->GetParent() != this || GetFocus() == child || ( child->GetFlags() & TGUIO_NO_FOCUS ) ) {
 			return;
 		}
 	}
@@ -839,6 +850,8 @@ TGUIObject *TGPane::GetFocusLeaf( void ) {
 /*
 ================
 TGPane::ReleasePolys
+
+Each child releases its polygons.
 ================
 */
 // FUNCTION: STBC 0x0072ec80
@@ -852,6 +865,8 @@ void TGPane::ReleasePolys( void ) {
 /*
 ================
 TGPane::MovePolys
+
+Each child moves its polygons by the offset.
 ================
 */
 // FUNCTION: STBC 0x0072ecb0
@@ -956,7 +971,7 @@ TGUIObject *TGPane::GetFirstFocusableChild( void ) {
 	NiTListIterator pos = children.GetHeadPos();
 	while ( pos ) {
 		TGUIObject *child = children.GetNext( pos );
-		if ( !( child->flags & TGUIO_NO_FOCUS ) ) {
+		if ( !( child->GetFlags() & TGUIO_NO_FOCUS ) ) {
 			return child;
 		}
 	}

@@ -24,8 +24,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004736a0 _$E502
-// FUNCTION: STBC 0x004736c0 _$E501
+// FUNCTION: STBC 0x004736a0 _$E503
+// FUNCTION: STBC 0x004736c0 _$E502
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004727d0 _$E32
@@ -66,10 +66,10 @@
 // FUNCTION: STBC 0x00472f60 _$E312
 // FUNCTION: STBC 0x00472f70 _$E320
 // FUNCTION: STBC 0x00472f80 _$E319
-// FUNCTION: STBC 0x00472f90 _$E338
-// FUNCTION: STBC 0x00472fa0 _$E337
-// FUNCTION: STBC 0x00472fb0 _$E342
-// FUNCTION: STBC 0x00472fc0 _$E341
+// FUNCTION: STBC 0x00472f90 _$E339
+// FUNCTION: STBC 0x00472fa0 _$E338
+// FUNCTION: STBC 0x00472fb0 _$E343
+// FUNCTION: STBC 0x00472fc0 _$E342
 // FUNCTION: STBC 0x00472fd0 _$E232
 // FUNCTION: STBC 0x00472fe0 _$E231
 // FUNCTION: STBC 0x00472ff0 _$E166
@@ -84,112 +84,112 @@
 // FUNCTION: STBC 0x00473080 _$E184
 // FUNCTION: STBC 0x00473090 _$E191
 // FUNCTION: STBC 0x004730a0 _$E190
-// FUNCTION: STBC 0x004730b0 _$E346
-// FUNCTION: STBC 0x004730c0 _$E345
-// FUNCTION: STBC 0x004730d0 _$E350
-// FUNCTION: STBC 0x004730e0 _$E349
-// FUNCTION: STBC 0x004730f0 _$E354
-// FUNCTION: STBC 0x00473100 _$E353
-// FUNCTION: STBC 0x00473110 _$E358
-// FUNCTION: STBC 0x00473120 _$E357
-// FUNCTION: STBC 0x00473130 _$E362
-// FUNCTION: STBC 0x00473140 _$E361
-// FUNCTION: STBC 0x00473150 _$E366
-// FUNCTION: STBC 0x00473160 _$E365
-// FUNCTION: STBC 0x00473170 _$E370
-// FUNCTION: STBC 0x00473180 _$E369
-// FUNCTION: STBC 0x00473190 _$E374
-// FUNCTION: STBC 0x004731a0 _$E373
-// FUNCTION: STBC 0x004731b0 _$E378
-// FUNCTION: STBC 0x004731c0 _$E377
-// FUNCTION: STBC 0x004731d0 _$E382
-// FUNCTION: STBC 0x004731e0 _$E381
+// FUNCTION: STBC 0x004730b0 _$E347
+// FUNCTION: STBC 0x004730c0 _$E346
+// FUNCTION: STBC 0x004730d0 _$E351
+// FUNCTION: STBC 0x004730e0 _$E350
+// FUNCTION: STBC 0x004730f0 _$E355
+// FUNCTION: STBC 0x00473100 _$E354
+// FUNCTION: STBC 0x00473110 _$E359
+// FUNCTION: STBC 0x00473120 _$E358
+// FUNCTION: STBC 0x00473130 _$E363
+// FUNCTION: STBC 0x00473140 _$E362
+// FUNCTION: STBC 0x00473150 _$E367
+// FUNCTION: STBC 0x00473160 _$E366
+// FUNCTION: STBC 0x00473170 _$E371
+// FUNCTION: STBC 0x00473180 _$E370
+// FUNCTION: STBC 0x00473190 _$E375
+// FUNCTION: STBC 0x004731a0 _$E374
+// FUNCTION: STBC 0x004731b0 _$E379
+// FUNCTION: STBC 0x004731c0 _$E378
+// FUNCTION: STBC 0x004731d0 _$E383
+// FUNCTION: STBC 0x004731e0 _$E382
 // FUNCTION: STBC 0x004731f0 _$E237
 // FUNCTION: STBC 0x00473200 _$E236
-// FUNCTION: STBC 0x00473210 _$E386
-// FUNCTION: STBC 0x00473220 _$E385
+// FUNCTION: STBC 0x00473210 _$E387
+// FUNCTION: STBC 0x00473220 _$E386
 // FUNCTION: STBC 0x00473230 _$E242
 // FUNCTION: STBC 0x00473240 _$E241
-// FUNCTION: STBC 0x00473250 _$E390
-// FUNCTION: STBC 0x00473260 _$E389
-// FUNCTION: STBC 0x00473270 _$E394
-// FUNCTION: STBC 0x00473280 _$E393
-// FUNCTION: STBC 0x00473290 _$E398
-// FUNCTION: STBC 0x004732a0 _$E397
-// FUNCTION: STBC 0x004732d0 _$E402
-// FUNCTION: STBC 0x004732e0 _$E401
+// FUNCTION: STBC 0x00473250 _$E391
+// FUNCTION: STBC 0x00473260 _$E390
+// FUNCTION: STBC 0x00473270 _$E395
+// FUNCTION: STBC 0x00473280 _$E394
+// FUNCTION: STBC 0x00473290 _$E399
+// FUNCTION: STBC 0x004732a0 _$E398
+// FUNCTION: STBC 0x004732d0 _$E403
+// FUNCTION: STBC 0x004732e0 _$E402
 // FUNCTION: STBC 0x004732f0 _$E247
 // FUNCTION: STBC 0x00473300 _$E246
-// FUNCTION: STBC 0x00473310 _$E406
-// FUNCTION: STBC 0x00473320 _$E405
-// FUNCTION: STBC 0x00473330 _$E410
-// FUNCTION: STBC 0x00473340 _$E409
-// FUNCTION: STBC 0x00473350 _$E414
-// FUNCTION: STBC 0x00473360 _$E413
+// FUNCTION: STBC 0x00473310 _$E407
+// FUNCTION: STBC 0x00473320 _$E406
+// FUNCTION: STBC 0x00473330 _$E411
+// FUNCTION: STBC 0x00473340 _$E410
+// FUNCTION: STBC 0x00473350 _$E415
+// FUNCTION: STBC 0x00473360 _$E414
 // FUNCTION: STBC 0x00473370 _$E253
 // FUNCTION: STBC 0x00473380 _$E252
 // FUNCTION: STBC 0x00473390 _$E258
 // FUNCTION: STBC 0x004733a0 _$E257
 // FUNCTION: STBC 0x004733b0 _$E268
 // FUNCTION: STBC 0x004733c0 _$E267
-// FUNCTION: STBC 0x00473400 _$E418
-// FUNCTION: STBC 0x00473410 _$E417
+// FUNCTION: STBC 0x00473400 _$E419
+// FUNCTION: STBC 0x00473410 _$E418
 // FUNCTION: STBC 0x00473420 _$E273
 // FUNCTION: STBC 0x00473430 _$E272
-// FUNCTION: STBC 0x00473440 _$E422
-// FUNCTION: STBC 0x00473450 _$E421
-// FUNCTION: STBC 0x00473460 _$E426
-// FUNCTION: STBC 0x00473470 _$E425
+// FUNCTION: STBC 0x00473440 _$E423
+// FUNCTION: STBC 0x00473450 _$E422
+// FUNCTION: STBC 0x00473460 _$E427
+// FUNCTION: STBC 0x00473470 _$E426
 // FUNCTION: STBC 0x00473480 _$E278
 // FUNCTION: STBC 0x00473490 _$E277
-// FUNCTION: STBC 0x004734a0 _$E430
-// FUNCTION: STBC 0x004734b0 _$E429
+// FUNCTION: STBC 0x004734a0 _$E431
+// FUNCTION: STBC 0x004734b0 _$E430
 // FUNCTION: STBC 0x004734c0 _$E263
 // FUNCTION: STBC 0x004734d0 _$E262
-// FUNCTION: STBC 0x004734e0 _$E434
-// FUNCTION: STBC 0x004734f0 _$E433
-// FUNCTION: STBC 0x00473500 _$E438
-// FUNCTION: STBC 0x00473510 _$E437
+// FUNCTION: STBC 0x004734e0 _$E435
+// FUNCTION: STBC 0x004734f0 _$E434
+// FUNCTION: STBC 0x00473500 _$E439
+// FUNCTION: STBC 0x00473510 _$E438
 // FUNCTION: STBC 0x00473520 _$E283
 // FUNCTION: STBC 0x00473530 _$E282
 // FUNCTION: STBC 0x00473540 _$E288
 // FUNCTION: STBC 0x00473550 _$E287
-// FUNCTION: STBC 0x00473560 _$E442
-// FUNCTION: STBC 0x00473570 _$E441
-// FUNCTION: STBC 0x00473580 _$E446
-// FUNCTION: STBC 0x00473590 _$E445
-// FUNCTION: STBC 0x004735a0 _$E450
-// FUNCTION: STBC 0x004735b0 _$E449
-// FUNCTION: STBC 0x004735c0 _$E454
-// FUNCTION: STBC 0x004735d0 _$E453
-// FUNCTION: STBC 0x004735e0 _$E458
-// FUNCTION: STBC 0x004735f0 _$E457
-// FUNCTION: STBC 0x00473640 _$E462
-// FUNCTION: STBC 0x00473650 _$E461
-// FUNCTION: STBC 0x00473660 _$E466
-// FUNCTION: STBC 0x00473670 _$E465
-// FUNCTION: STBC 0x00473680 _$E470
-// FUNCTION: STBC 0x00473690 _$E469
+// FUNCTION: STBC 0x00473560 _$E443
+// FUNCTION: STBC 0x00473570 _$E442
+// FUNCTION: STBC 0x00473580 _$E447
+// FUNCTION: STBC 0x00473590 _$E446
+// FUNCTION: STBC 0x004735a0 _$E451
+// FUNCTION: STBC 0x004735b0 _$E450
+// FUNCTION: STBC 0x004735c0 _$E455
+// FUNCTION: STBC 0x004735d0 _$E454
+// FUNCTION: STBC 0x004735e0 _$E459
+// FUNCTION: STBC 0x004735f0 _$E458
+// FUNCTION: STBC 0x00473640 _$E463
+// FUNCTION: STBC 0x00473650 _$E462
+// FUNCTION: STBC 0x00473660 _$E467
+// FUNCTION: STBC 0x00473670 _$E466
+// FUNCTION: STBC 0x00473680 _$E471
+// FUNCTION: STBC 0x00473690 _$E470
 // FUNCTION: STBC 0x004736d0 _$E293
 // FUNCTION: STBC 0x004736e0 _$E292
-// FUNCTION: STBC 0x004736f0 _$E474
-// FUNCTION: STBC 0x00473700 _$E473
+// FUNCTION: STBC 0x004736f0 _$E475
+// FUNCTION: STBC 0x00473700 _$E474
 // FUNCTION: STBC 0x00473710 _$E298
 // FUNCTION: STBC 0x00473720 _$E297
 // FUNCTION: STBC 0x00473730 _$E303
 // FUNCTION: STBC 0x00473740 _$E302
-// FUNCTION: STBC 0x004737d0 _$E478
-// FUNCTION: STBC 0x004737e0 _$E477
-// FUNCTION: STBC 0x004737f0 _$E483
-// FUNCTION: STBC 0x00473800 _$E482
-// FUNCTION: STBC 0x00473810 _$E487
-// FUNCTION: STBC 0x00473820 _$E486
+// FUNCTION: STBC 0x004737d0 _$E479
+// FUNCTION: STBC 0x004737e0 _$E478
+// FUNCTION: STBC 0x004737f0 _$E484
+// FUNCTION: STBC 0x00473800 _$E483
+// FUNCTION: STBC 0x00473810 _$E488
+// FUNCTION: STBC 0x00473820 _$E487
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x004720a0 _$E492
-// FUNCTION: STBC 0x004720b0 _$E489
-// FUNCTION: STBC 0x004720c0 _$E491
-// FUNCTION: STBC 0x004720d0 _$E490
+// FUNCTION: STBC 0x004720a0 _$E493
+// FUNCTION: STBC 0x004720b0 _$E490
+// FUNCTION: STBC 0x004720c0 _$E492
+// FUNCTION: STBC 0x004720d0 _$E491
 // DATA: STBC 0x009817a8
 AIManager aiManager;
 
@@ -206,7 +206,7 @@ AIManager::AIManager
 AIManager::AIManager( void ) {
 	updatingAI = NULL;
 	deleteUpdatingAI = false;
-	unknown20 = g_kSystemWrapper.GetTimeInSeconds();
+	lastUpdateTime = g_kSystemWrapper.GetTimeInSeconds();
 }
 
 /*
@@ -241,9 +241,9 @@ first (Unknown472660).
 // FUNCTION: STBC 0x004721b0
 void AIManager::Update( void ) {
 	float now = g_kSystemWrapper.GetTimeInSeconds();
-	float frameTime = now - unknown20;
-	unknown20 = now;
-	int numUpdated = Unknown472660();
+	float frameTime = now - lastUpdateTime;
+	lastUpdateTime = now;
+	int numUpdated = UpdateEveryFrameAIs();
 	int numEntries = entries.GetEffectiveSize();
 	if ( numEntries == 0 ) {
 		return;
@@ -270,8 +270,8 @@ void AIManager::Update( void ) {
 		int i;
 		for ( i = 0; i < (int)entries.GetSize(); i++ ) {
 			AIManagerEntry *entry = entries.GetAt( i );
-			if ( entry != NULL && !entry->unknown06 ) {
-				entry->unknown06 = true;
+			if ( entry != NULL && !entry->updatedThisRound ) {
+				entry->updatedThisRound = true;
 				UpdateAI( g_kSystemWrapper.GetTimeSinceFrameStart() + AI_UPDATE_TIME, entry );
 				found = true;
 				break;
@@ -283,7 +283,7 @@ void AIManager::Update( void ) {
 			for ( i = 0; i < (int)entries.GetSize(); i++ ) {
 				AIManagerEntry *entry = entries.GetAt( i );
 				if ( entry != NULL && !entry->ai->IsAIType( 9 ) ) {
-					entry->unknown06 = false;
+					entry->updatedThisRound = false;
 				}
 			}
 			n--;
@@ -300,11 +300,11 @@ AIManager::UpdateAI
 // PARKED: complete; retail allocates the first TGIntEvent through the out-of-line pool allocation 0x40F030 (30 callers, not modelled in TGPoolManager.h) and the second inline; registers follow
 void AIManager::UpdateAI( double time, AIManagerEntry *entry ) {
 	if ( entry->ai->GetObject() == NULL ) {
-		entry->unknown08 = g_kUtopiaModule.GetGameTime();
+		entry->lastUpdateTime = g_kUtopiaModule.GetGameTime();
 		return;
 	}
 	if ( entry->unknown05 && !entry->building ) {
-		entry->unknown08 = g_kUtopiaModule.GetGameTime();
+		entry->lastUpdateTime = g_kUtopiaModule.GetGameTime();
 		return;
 	}
 
@@ -377,20 +377,20 @@ void AIManager::UpdateAI( double time, AIManagerEntry *entry ) {
 			event->SetInt( ai->GetID() );
 			g_kEventManager.AddEvent( event );
 		}
-		entry->unknown08 = g_kUtopiaModule.GetGameTime();
+		entry->lastUpdateTime = g_kUtopiaModule.GetGameTime();
 	}
 }
 
 /*
 ================
-AIManager::Unknown472660
+AIManager::UpdateEveryFrameAIs
 
 Updates every AI of type 9 (a type without a SWIG constant): those have a
 turn every frame. Returns how many were updated.
 ================
 */
 // FUNCTION: STBC 0x00472660
-int AIManager::Unknown472660( void ) {
+int AIManager::UpdateEveryFrameAIs( void ) {
 	int numUpdated = 0;
 	for ( int i = 0; i < (int)entries.GetSize(); i++ ) {
 		AIManagerEntry *entry = entries.GetAt( i );
@@ -399,7 +399,7 @@ int AIManager::Unknown472660( void ) {
 			if ( ai->IsAIType( 9 ) ) {
 				ai->Update( g_kSystemWrapper.GetTimeSinceFrameStart() + AI_UPDATE_TIME );
 				numUpdated++;
-				entry->unknown06 = true;
+				entry->updatedThisRound = true;
 			}
 		}
 	}
@@ -413,7 +413,7 @@ AIManager::AddAI
 */
 // FUNCTION: STBC 0x004726e0
 long AIManager::AddAI( ArtificialIntelligence *ai, bool unknown ) {
-	AIManagerEntry *entry = new AIManagerEntry( ai->VirtualSlot13(), unknown );
+	AIManagerEntry *entry = new AIManagerEntry( ai->GetOptimizedVersion(), unknown );
 	entries.AddFirstEmpty( entry );
 	// MATCH-PENDING: R17, exact only through the invented AIManagerEntry::GetAI (AIManager.h), the one more inline site after AddFirstEmpty that drops SetAtGrow's share below SetSize's 225 (retail calls SetSize, 0x473750, out of line); no evidence shows it (user's ruling, 2026-11-18)
 	return entry->GetAI()->GetID();
@@ -567,11 +567,11 @@ bool AIManager::Serialize( TGStream *stream ) {
 			}
 			stream->WriteBool( entry->building );
 			stream->WriteBool( entry->unknown05 );
-			stream->WriteBool( entry->unknown06 );
-			stream->WriteFloat( entry->unknown08 );
+			stream->WriteBool( entry->updatedThisRound );
+			stream->WriteFloat( entry->lastUpdateTime );
 		}
 	}
-	stream->WriteFloat( unknown20 );
+	stream->WriteFloat( lastUpdateTime );
 	return true;
 }
 
@@ -590,14 +590,14 @@ bool AIManager::UnSerialize( TGStream *stream ) {
 		if ( ai == NULL ) {
 			return false;
 		}
-		AIManagerEntry *entry = new AIManagerEntry( ai->VirtualSlot13(), false );
+		AIManagerEntry *entry = new AIManagerEntry( ai->GetOptimizedVersion(), false );
 		entry->building = stream->ReadBool();
 		entry->unknown05 = stream->ReadBool();
-		entry->unknown06 = stream->ReadBool();
-		entry->unknown08 = stream->ReadFloat();
+		entry->updatedThisRound = stream->ReadBool();
+		entry->lastUpdateTime = stream->ReadFloat();
 		entries.AddFirstEmpty( entry );
 	}
-	unknown20 = stream->ReadFloat();
+	lastUpdateTime = stream->ReadFloat();
 	updatingAI = NULL;
 	deleteUpdatingAI = false;
 	return true;

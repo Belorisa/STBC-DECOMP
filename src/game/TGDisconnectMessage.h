@@ -28,8 +28,8 @@ public:
 					TGDisconnectMessage( void );
 					TGDisconnectMessage( const TGDisconnectMessage &message );
 
-	// FUNCTION: STBC 0x006bfe70 ?VirtualSlot00@TGDisconnectMessage@@UAEHXZ @game/TGDisconnectMessage
-	virtual int		VirtualSlot00( void ) { return TGDISCONNECTMESSAGE_TYPE; }
+	// FUNCTION: STBC 0x006bfe70 ?GetType@TGDisconnectMessage@@UAEHXZ @game/TGDisconnectMessage
+	virtual int		GetType( void ) { return TGDISCONNECTMESSAGE_TYPE; }
 	virtual			~TGDisconnectMessage( void );
 	virtual int		Serialize( char *buffer, int bufferSize );
 	virtual int		GetBufferSpaceRequired( void );

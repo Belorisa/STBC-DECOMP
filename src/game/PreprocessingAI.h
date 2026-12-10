@@ -9,7 +9,7 @@
 	Deactivate, GetNextUpdateTime, Reset, GotFocus, LostFocus and
 	GetStatusInfo, which are called when present. Some preprocessing
 	classes have optimized C++ versions: the AI manager files the version
-	VirtualSlot13 makes instead of the scripted one.
+	GetOptimizedVersion makes instead of the scripted one.
 
 	0x4C bytes: the create function (0x48F1D0) allocates that much.
 
@@ -88,7 +88,7 @@ public:
 	virtual void	LostFocus( void );
 	virtual int		Update( double time );
 	// The optimized version of the script's class, if one is filed.
-	virtual ArtificialIntelligence *	VirtualSlot13( void );
+	virtual ArtificialIntelligence *	GetOptimizedVersion( void );
 	virtual bool	IsDormant( void );
 	virtual PyObject *	CreatePythonInstance( void );
 	virtual bool	Serialize( TGStream *stream );

@@ -396,7 +396,7 @@ void ExplodeParticleController::Update( float time ) {
 		 && GetField( STATE_MASK, STATE_POS ) != STATE_STOPPED ) {
 		PointParticleController::Update( time );
 		if ( light ) {
-			GetIntensity( ( time - startTime ) / lifeTime, time );
+			GetIntensity( ( time - startTime ) / GetEffectLifeTime(), time );
 			light->SetDimmer( time );
 		}
 	}

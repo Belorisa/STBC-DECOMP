@@ -31,6 +31,20 @@ class Signatures(unittest.TestCase):
         self.assertIsNone(behave.param_bytes(["int", "..."]))
         self.assertEqual(behave.param_bytes(["void"]), 0)
 
+    def test_constructor_and_return_star_this_answer_this(self):
+        for name in ("??0TGString@@QAE@PBD@Z", "??4TGString@@QAEAAV0@ABV0@@Z",
+                     "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z"):
+            self.assertTrue(behave.returns_this(name, behave.signature_of(name)), name)
+        for name in ("?Length@NiPoint3@@QBEMXZ", "??1TGString@@QAE@XZ", None):
+            self.assertFalse(behave.returns_this(name, behave.signature_of(name)), name)
+
+    def test_float_copied_through_integer_moves(self):
+        self.assertTrue(behave.copied_float_close("C42D2296", "C42D2297"))
+        self.assertFalse(behave.copied_float_close("C42D2296", "C42D2396"))    # 256 ULPs
+        self.assertFalse(behave.copied_float_close("10082490", "10082491"))    # a pointer
+        self.assertFalse(behave.copied_float_close("00000007", "00000008"))    # a counter
+        self.assertFalse(behave.copied_float_close("C42D22??", "C42D2297"))
+
     def test_c_stdcall_decoration(self):
         s = behave.signature_of("_GetTickCount@0")
         self.assertEqual((s.conv, s.argbytes), ("__stdcall", 0))
@@ -69,6 +83,50 @@ class Estimate(unittest.TestCase):
         self.assertFalse(lst.float_after(0x1002))
 
 
+class FollowUps(unittest.TestCase):
+    def listing(self, hexcode, base=0x1000):
+        code = bytes.fromhex(hexcode)
+        seen = {i.address: i for i in behave.cs().disasm(code, base)}
+        return behave.Listing(seen)
+
+    def test_switch_chain_offsets(self):
+        # sub eax, 0x812E; je +0; sub eax, 0x17; jne +0: the second compare's input is eax + 0x812E
+        lst = self.listing("2d2e810000" "7400" "83e817" "7500")
+        sites = behave.compare_sites(lst)
+        self.assertEqual(sorted(s.offset for s in sites.values()), [0, 0x812E])
+
+    def test_call_ends_a_chain(self):
+        # sub eax, 5; je +0; call 0x2000; cmp eax, 3; jne +0: the call's result is not the chain's
+        call = "e8" + struct.pack("<i", 0x2000 - 0x100D).hex()
+        lst = self.listing("83e805" "7400" + call + "83f803" "7500")
+        self.assertEqual([s.offset for _, s in sorted(behave.compare_sites(lst).items())], [0, 0])
+
+    def test_fp_compare_needs_its_status_read(self):
+        # fcomp dword ptr [esi]; fnstsw ax; test ah, 0x41; jne +0
+        lst = self.listing("d81e" "dfe0" "f6c441" "7500")
+        self.assertEqual([s.kind for s in behave.compare_sites(lst).values()], ["fp"])
+
+    def test_flip_values(self):
+        origin = ("mem", 0x10000000, 4)
+        self.assertEqual(behave.flip_values(("int", 3, origin, 7, None, 4), 1, 0, 0),
+                         [(origin, 7), (origin, 8), (origin, 6)])
+        self.assertEqual(behave.flip_values(("zero", 5, origin, 5, origin, 4), 1, 0, 0), [(origin, 0)])
+        self.assertEqual(behave.flip_values(("test", 0x10, origin, 0x10, None, 4), 1, 0, 0), [(origin, 0)])
+        got = behave.flip_values(("fp", 0.25, ("mem", 0x10000000, 4), 1.0, 4), 1, 0, 0)
+        self.assertEqual(got[0][1], 1.0)
+        self.assertTrue(got[1][1] > 1.0 > got[2][1])
+
+    def test_loop_bound_takes_the_unchanging_input(self):
+        count = ("mem", 0x10000010, 4)
+        obs = [("int", i, None, 1000, count, 4) for i in range(4)]
+        self.assertEqual(behave.loop_bound(obs), (count, [2, 1]))
+
+    def test_weak_is_printed_and_counted_apart(self):
+        r = {"addr": "0x1000", "verdict": "equivalent", "weak": True, "reach": 0.14, "tally": {"same": 3}}
+        self.assertIn("equivalent (weak, 14%)", behave.describe(r, {}))
+        self.assertIn("weak", behave.summarize([r], {}).splitlines()[0])
+
+
 class Tolerance(unittest.TestCase):
     def test_close(self):
         self.assertTrue(behave.close(1.0, 1.0 + 1e-6, 4))
@@ -103,6 +161,23 @@ class Tree(unittest.TestCase):
             if r["verdict"] == "differs":
                 bad.append((hex(a), r["first"]["detail"]))
         self.assertEqual(bad, [])
+
+    def test_misaligned_referents_have_retail_addresses(self):
+        # SetClass::Render reads its function-local static and its guard at sites misaligned against retail's: the
+        # DATA annotation and the guard's instruction shape place them, no poison address is left
+        a = 0x4107D0
+        if self.prog.rows.get(a, {}).get("status") == "MATCH":
+            self.skipTest("0x%X is exact: every site agrees" % a)
+        (scratch, at_addr, poison), _ = self.prog.ours(a)
+        self.assertFalse([n for n in poison.values() if "wholeScreen" in n or "$S" in n], poison)
+
+    def test_self_call_through_memory_is_one_callee(self):
+        # TGActionManager::RestartLoadedActions calls itself through a pointer it stored: retail's address on one
+        # side, the scratch copy on the other, the same callee
+        a = 0x6FF540
+        if self.prog.rows.get(a, {}).get("status") != "MATCH":
+            self.skipTest("0x%X is no longer exact" % a)
+        self.assertNotEqual(behave.Checker(self.prog, trials=24).check(a)["verdict"], "differs")
 
     def test_mutants_differ(self):
         # BridgeWindow::Cast and _get_lc_lconv: every branch flip and constant change is observable

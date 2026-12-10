@@ -84,6 +84,9 @@ public:
 								Record( NiAVObject *object_ ) { object = object_; proxyParent = 0; }
 
 		void					SetIntersection( const NiPoint3 &intersect ) { intersection = intersect; }
+		// Gamebryo 1.1.2 (NIPICK.H, NIPICK.INL) and 1.2.2 (NiPick.h/.inl):
+		// const NiPoint3 &GetIntersection() const
+		const NiPoint3 &		GetIntersection() const { return intersection; }
 		void					SetDistance( float distance_ ) { distance = distance_; }
 		float					GetDistance() const { return distance; }
 		void					SetNormal( const NiPoint3 &normal_ ) { normal = normal_; }
@@ -134,9 +137,9 @@ public:
 	bool					GetReturnTexture() const { return returnTexture; }
 	bool					GetReturnSmoothNormal() const { return returnSmoothNormal; }
 	bool					GetReturnColor() const { return returnColor; }
-	// TODO identity: NiTriBasedGeom's slot 34 picks through the bounding box
-	// tree when this is set
-	bool					GetUnknown12() const { return unknown12; }
+	// NiTriBasedGeom's slot 34 picks through the bounding box tree when this
+	// is set (names invented)
+	bool					GetUseOBBs() const { return useOBBs; }
 	// the hits (Gamebryo 1.1.2: NiPick::GetResults)
 	Results &				GetResults() { return results; }
 	// the hit at the index, nearest first when the pick sorts (Gamebryo lineage name)
@@ -173,7 +176,7 @@ protected:
 	CoordinateType			coordinateType;		// 0x0C
 	bool					frontOnly;			// 0x10
 	bool					observeAppCullFlag;	// 0x11 culled objects are not picked
-	bool					unknown12;			// 0x12 selects NiTriBasedGeom's collision data test
+	bool					useOBBs;			// 0x12 selects NiTriBasedGeom's OBB tree test (name invented)
 	NiPointer<NiAVObject>	root;				// 0x14 the picked subtree (Gamebryo's m_spRoot)
 	NiTArray<Record *>		results;			// 0x18
 	Record *				lastAdded;			// 0x30

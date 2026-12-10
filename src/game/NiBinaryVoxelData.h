@@ -111,11 +111,18 @@ public:
 	// each axis
 	int						GetCellCount() const { return ( sizeZ - 1 ) * ( sizeX - 1 ) * ( sizeY - 1 ); }
 
+protected:
 	// The block's pointers as offsets from the start of their parts, for
 	// saving, and back (DamageTool.exe's ConvertToOffsets and
-	// ConvertToPointers, 0x404840 and 0x404890).
+	// ConvertToPointers, 0x404840 and 0x404890, protected there; its
+	// BinaryVoxelizer::Finalize calls ConvertToPointers too, 0x40B388, as
+	// retail's does, so the voxelizer is a friend).
 	void					ConvertToOffsets();
 	void					ConvertToPointers();
+
+	friend class BinaryVoxelizer;
+
+public:
 
 	// the tree of a surface cell; the same static object every call
 	// (DamageTool.exe's Unpack, 0x4051C0, which also takes the cell's corner
@@ -255,7 +262,7 @@ struct NiBinaryVoxelData::Inside {
 struct VoxelSurfaceSpan {
 	unsigned short		start;
 	unsigned short		end;
-	NiBinaryVoxelData::VoxelPackedBsp *	cells;	// the root of each cell's tree, end - start of them; in the file an index into the nodes
+	const NiBinaryVoxelData::VoxelPackedBsp *	cells;	// the root of each cell's tree, end - start of them; in the file an index into the nodes
 };
 
 // the runs of cells of one row that are on the model's surface
@@ -270,8 +277,8 @@ struct NiBinaryVoxelData::Boundary {
 
 	// DamageTool.exe's Boundary::ConvertToPointers and ConvertToOffsets
 	// (0x405570, 0x4055A0)
-	void				ConvertToPointers( VoxelPackedBsp *nodes );
-	void				ConvertToOffsets( VoxelPackedBsp *nodes );
+	void				ConvertToPointers( const VoxelPackedBsp *nodes );
+	void				ConvertToOffsets( const VoxelPackedBsp *nodes );
 
 	// DamageTool.exe's Boundary::GetVisualRep (0x405A80)
 	NiAVObject *		GetVisualRep( const NiPoint3 &origin, float size ) const;
@@ -285,9 +292,24 @@ struct NiBinaryVoxelData::Slice {
 		unsigned int		start;
 		unsigned int		end;
 		unsigned int		firstRow;
+	};
 
-		// one past the last of the run's rows in the slice's list
-		unsigned short		GetEndRow( void ) const { return firstRow + end - start; }
+	// An entry of the slice's row lists: the row, in the file its offset
+	// from the start of its part of the block (DamageTool.exe's
+	// Slice::InsideEntry and Slice::BoundaryEntry, the structs its
+	// SliceData::CollectInsideEntries and CollectBoundaryEntries fill; the
+	// member names are invented).
+	struct InsideEntry {
+		union {
+			Inside *		row;
+			int				offset;
+		};
+	};
+	struct BoundaryEntry {
+		union {
+			Boundary *		row;
+			int				offset;
+		};
 	};
 
 	unsigned short		solidCount;		// runs of rows of inside cells
@@ -302,20 +324,33 @@ struct NiBinaryVoxelData::Slice {
 
 	Range *				GetSurfaceSpans( void ) { return &spans[GetSolidCount()]; }
 	const Range *		GetSurfaceSpans( void ) const { return &spans[GetSolidCount()]; }
-	const Range *		GetSolidRun( unsigned short index ) const { return &spans[index]; }
-	const Range *		GetSurfaceRun( unsigned short index ) const { return &GetSurfaceSpans()[index]; }
-	// the number of row pointers the runs use
+	// The number of row entries the runs use: one past the last run's last
+	// row. The index of the last run and the runs' base are values of their
+	// own, as DamageTool.exe's out-of-line GetNumBoundaryEntries below has
+	// them (0x40B8E0: the index cut to an unsigned short, and edx, 0xffff;
+	// lea base; [base + index*12 + 4]; lea run, [base + index*12]); retail
+	// cuts the index the same way where it expands them (0x4AB98D). A Range
+	// reference to the run folds base and index into one term instead.
 	unsigned short		GetRowCount( void ) const {
 		if ( GetSolidCount() > 0 ) {
-			return GetSolidRun( GetSolidCount() - 1 )->GetEndRow();
+			unsigned short last = GetSolidCount() - 1;
+			const Range *runs = spans;
+			return runs[last].firstRow + runs[last].end - runs[last].start;
 		}
 		return 0;
 	}
 	// DamageTool.exe's ?GetNumBoundaryEntries@Slice@BinaryVoxel@@QBEGXZ (0x40B8E0):
 	// the surface runs' row count, the same body
-	unsigned short		GetNumBoundaryEntries( void ) const { return GetSurfaceCount() > 0 ? GetSurfaceRun( GetSurfaceCount() - 1 )->GetEndRow() : 0; }
-	Inside **			GetRows( void ) const { return (Inside **)&GetSurfaceSpans()[GetSurfaceCount()]; }
-	Boundary **			GetSurfaceRows( void ) const { return (Boundary **)( GetRows() + GetRowCount() ); }
+	unsigned short		GetNumBoundaryEntries( void ) const {
+		if ( GetSurfaceCount() > 0 ) {
+			unsigned short last = GetSurfaceCount() - 1;
+			const Range *runs = GetSurfaceSpans();
+			return runs[last].firstRow + runs[last].end - runs[last].start;
+		}
+		return 0;
+	}
+	InsideEntry *		GetRows( void ) const { return (InsideEntry *)&GetSurfaceSpans()[GetSurfaceCount()]; }
+	BoundaryEntry *		GetSurfaceRows( void ) const { return (BoundaryEntry *)( GetRows() + GetRowCount() ); }
 
 	// DamageTool.exe's Slice::IsInside and IsBoundary (0x405BB0, 0x405C90,
 	// 0x405D50, 0x405E60)
@@ -326,10 +361,10 @@ struct NiBinaryVoxelData::Slice {
 
 	// each returns the slice that follows this one in the block
 	// (DamageTool.exe's ConvertToPointers and ConvertToOffsets, 0x405FB0 and
-	// 0x406160, there with Inside *, Boundary * and VoxelPackedBsp *
-	// arguments; this build passes the data's char * members as they are)
-	Slice *				ConvertToPointers( char *rows, char *surfaceRows, VoxelPackedBsp *nodes );
-	Slice *				ConvertToOffsets( char *rows, char *surfaceRows, VoxelPackedBsp *nodes );
+	// 0x406160, with its symbols' Inside *, Boundary * and VoxelPackedBsp *
+	// arguments)
+	Slice *				ConvertToPointers( Inside *rows, Boundary *surfaceRows, VoxelPackedBsp *nodes );
+	Slice *				ConvertToOffsets( Inside *rows, Boundary *surfaceRows, VoxelPackedBsp *nodes );
 };
 
 // the slice of one plane along z; NULL (-1 in the file) when it is empty

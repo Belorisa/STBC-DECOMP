@@ -59,21 +59,21 @@ public:
 
 	// Replaces the piece's name with a copy (invented name).
 	void			SetMusicName( char *name ) { delete musicName; musicName = new char[strlen( name ) + 1]; strcpy( musicName, name ); }
-	void			SetStartPosition( float position ) { unknown38 = position; }	// invented name
+	void			SetStartPosition( float position ) { startPosition = position; }	// invented name
 	void			SetFadeTime( float time ) { fadeTime = time; }	// invented name
 	// The fade's volumes and length (invented names: TGMusic::HandleFadeEvent
 	// copies them through the FPU, as VC6 does an inline's float result).
 	float			GetFromVolume( void ) { return fromVolume; }
 	float			GetToVolume( void ) { return toVolume; }
 	float			GetFadeTime( void ) { return fadeTime; }
-	float			GetStartPosition( void ) { return unknown38; }
+	float			GetStartPosition( void ) { return startPosition; }
 
 protected:
 	char *			musicName;				// 0x28 owned copy: the piece to fade
 	float			fromVolume;				// 0x2C
 	float			toVolume;				// 0x30
 	float			fadeTime;				// 0x34 the fade's length in seconds (invented name)
-	float			unknown38;				// 0x38
+	float			startPosition;				// 0x38 (name invented, after the accessors)
 	bool			looping;				// 0x3C
 };
 

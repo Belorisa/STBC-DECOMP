@@ -173,8 +173,8 @@ char *NiGetViewerString( const char *prefix, double value ) {
 NiGetViewerString
 ================
 */
-// FUNCTION: STBC 0x821C80 ?NiGetViewerString@@YAPADPBDPBX@Z
-char *NiGetViewerString( const char *prefix, const void *value ) {
+// FUNCTION: STBC 0x821C80 ?NiGetViewerString@@YAPADPBDPAX@Z
+char *NiGetViewerString( const char *prefix, void *value ) {
 	char *string = new char[strlen( prefix ) + 16];
 	sprintf( string, "%s = %p", prefix, value );
 	return string;

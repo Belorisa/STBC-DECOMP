@@ -352,9 +352,9 @@ void CharacterSpeakingQueue::AddSoundToQueue( TGAction *action, int type, int su
 		}
 	}
 
-	if ( type == 0 ) {
+	if ( type == CSP_MISSION_CRITICAL ) {
 		missionCriticalLines.AddTail( sound );
-	} else if ( type == 1 ) {
+	} else if ( type == CSP_NORMAL ) {
 		normalLines.AddTail( sound );
 	} else {
 		spontaneousLines.AddTail( sound );

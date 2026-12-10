@@ -86,10 +86,10 @@ High detail and trilinear filtering, no renderer and no size limit.
 ImageManagerClass::ImageManagerClass( void ) {
 	textureFilterQuality = 2;
 	textureFilterMode = NiTextureModeProperty::FILTER_TRILERP;
-	imageDetail = HIGH_DETAIL;
+	imageDetail = HIGH_IMAGE_DETAIL;
 	renderer = NULL;
 	maxImageSize = 0;
-	unknown0C = 0;
+	mipmapSkipLevel = 0;
 }
 
 /*
@@ -116,13 +116,13 @@ doesn't limit them.
 // FUNCTION: STBC 0x0044e470
 void ImageManagerClass::SetImageDetail( int detail ) {
 	switch ( detail ) {
-	case LOW_DETAIL:
+	case LOW_IMAGE_DETAIL:
 		SetMaxImageSize( 128 );
 		break;
-	case MEDIUM_DETAIL:
+	case MED_IMAGE_DETAIL:
 		SetMaxImageSize( 256 );
 		break;
-	case HIGH_DETAIL:
+	case HIGH_IMAGE_DETAIL:
 		SetMaxImageSize( 0 );
 		break;
 	}
@@ -144,13 +144,13 @@ char *ImageManagerClass::FindDetailPath( char *path ) {
 	strcpy( imagePath, path );
 	char *detailDirectory = path;		// BUG: an unknown detail uses the path itself
 	switch ( imageDetail ) {
-	case LOW_DETAIL:
+	case LOW_IMAGE_DETAIL:
 		detailDirectory = "/Low";
 		break;
-	case MEDIUM_DETAIL:
+	case MED_IMAGE_DETAIL:
 		detailDirectory = "/Medium";
 		break;
-	case HIGH_DETAIL:
+	case HIGH_IMAGE_DETAIL:
 		detailDirectory = "/High";
 		break;
 	}
@@ -221,18 +221,18 @@ NiImage *ImageManagerClass::GetImage( char *file, bool load, bool mipMap ) {
 
 /*
 ================
-ImageManagerClass::Unknown44E840
+ImageManagerClass::SetMipmapSkipLevel
 
-Keeps the value and hands it to the renderer (its slot 34), then bumps
-every loaded image's changeCount so the renderer takes it up again. Nothing
-in retail calls it (TODO identity).
+Keeps the value and hands it to the renderer's SetMipmapSkipLevel, then
+bumps every loaded image's changeCount so the renderer takes it up again.
+Nothing in retail calls it (name invented, after the renderer's).
 ================
 */
 // FUNCTION: STBC 0x0044e840
-void ImageManagerClass::Unknown44E840( unsigned int value ) {
-	unknown0C = value;
+void ImageManagerClass::SetMipmapSkipLevel( unsigned int level ) {
+	mipmapSkipLevel = level;
 	if ( renderer != NULL ) {
-		renderer->SetMipmapSkipLevel( value );
+		renderer->SetMipmapSkipLevel( level );
 		NiTMapIterator pos = images.GetFirstPos();
 		while ( pos != NULL ) {
 			const char *name;

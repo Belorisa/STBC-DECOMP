@@ -261,8 +261,8 @@ void TGButtonBase::MouseHandler( TGMouseEvent *event ) {
 	}
 
 	NiPoint2 point;
-	point.x = event->x;
-	point.y = event->y;
+	point.x = event->position.x;
+	point.y = event->position.y;
 	bool inside = IsWithin( &point );
 	if ( inside ) {
 		g_kRootWindow.SetMouseObject( this );
@@ -287,8 +287,8 @@ void TGButtonBase::MouseHandler( TGMouseEvent *event ) {
 	if ( buttons & MEF_BUTTON_DOWN ) {
 		g_kRootWindow.GrabMouse( this );
 		SetSelected( true );
-		if ( parent != NULL && parent != UI_NO_PARENT ) {
-			parent->SetFocus( this, true );
+		if ( GetParent() != NULL && GetParent() != UI_NO_PARENT ) {
+			GetParent()->SetFocus( this, true );
 		}
 		SendMouseDownEvent();
 	}

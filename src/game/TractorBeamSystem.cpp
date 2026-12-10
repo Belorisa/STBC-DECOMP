@@ -28,8 +28,8 @@
 #include "TGModelUtils.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00583100 _$E488
-// FUNCTION: STBC 0x00583120 _$E487
+// FUNCTION: STBC 0x00583100 _$E489
+// FUNCTION: STBC 0x00583120 _$E488
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00581f40 _$E32
@@ -70,10 +70,10 @@
 // FUNCTION: STBC 0x005829f0 _$E301
 // FUNCTION: STBC 0x00582a00 _$E309
 // FUNCTION: STBC 0x00582a10 _$E308
-// FUNCTION: STBC 0x00582a20 _$E327
-// FUNCTION: STBC 0x00582a30 _$E326
-// FUNCTION: STBC 0x00582a40 _$E331
-// FUNCTION: STBC 0x00582a50 _$E330
+// FUNCTION: STBC 0x00582a20 _$E328
+// FUNCTION: STBC 0x00582a30 _$E327
+// FUNCTION: STBC 0x00582a40 _$E332
+// FUNCTION: STBC 0x00582a50 _$E331
 // FUNCTION: STBC 0x00582a60 _$E221
 // FUNCTION: STBC 0x00582a70 _$E220
 // FUNCTION: STBC 0x00582a80 _$E141
@@ -88,106 +88,106 @@
 // FUNCTION: STBC 0x00582b10 _$E159
 // FUNCTION: STBC 0x00582b20 _$E166
 // FUNCTION: STBC 0x00582b30 _$E165
-// FUNCTION: STBC 0x00582b40 _$E335
-// FUNCTION: STBC 0x00582b50 _$E334
-// FUNCTION: STBC 0x00582b60 _$E339
-// FUNCTION: STBC 0x00582b70 _$E338
-// FUNCTION: STBC 0x00582b80 _$E343
-// FUNCTION: STBC 0x00582b90 _$E342
-// FUNCTION: STBC 0x00582ba0 _$E347
-// FUNCTION: STBC 0x00582bb0 _$E346
-// FUNCTION: STBC 0x00582bc0 _$E351
-// FUNCTION: STBC 0x00582bd0 _$E350
-// FUNCTION: STBC 0x00582be0 _$E355
-// FUNCTION: STBC 0x00582bf0 _$E354
+// FUNCTION: STBC 0x00582b40 _$E336
+// FUNCTION: STBC 0x00582b50 _$E335
+// FUNCTION: STBC 0x00582b60 _$E340
+// FUNCTION: STBC 0x00582b70 _$E339
+// FUNCTION: STBC 0x00582b80 _$E344
+// FUNCTION: STBC 0x00582b90 _$E343
+// FUNCTION: STBC 0x00582ba0 _$E348
+// FUNCTION: STBC 0x00582bb0 _$E347
+// FUNCTION: STBC 0x00582bc0 _$E352
+// FUNCTION: STBC 0x00582bd0 _$E351
+// FUNCTION: STBC 0x00582be0 _$E356
+// FUNCTION: STBC 0x00582bf0 _$E355
 // FUNCTION: STBC 0x00582c00 _$E170
 // FUNCTION: STBC 0x00582c10 _$E169
-// FUNCTION: STBC 0x00582c20 _$E359
-// FUNCTION: STBC 0x00582c30 _$E358
-// FUNCTION: STBC 0x00582c40 _$E363
-// FUNCTION: STBC 0x00582c50 _$E362
-// FUNCTION: STBC 0x00582c60 _$E367
-// FUNCTION: STBC 0x00582c70 _$E366
+// FUNCTION: STBC 0x00582c20 _$E360
+// FUNCTION: STBC 0x00582c30 _$E359
+// FUNCTION: STBC 0x00582c40 _$E364
+// FUNCTION: STBC 0x00582c50 _$E363
+// FUNCTION: STBC 0x00582c60 _$E368
+// FUNCTION: STBC 0x00582c70 _$E367
 // FUNCTION: STBC 0x00582c80 _$E226
 // FUNCTION: STBC 0x00582c90 _$E225
-// FUNCTION: STBC 0x00582ca0 _$E371
-// FUNCTION: STBC 0x00582cb0 _$E370
+// FUNCTION: STBC 0x00582ca0 _$E372
+// FUNCTION: STBC 0x00582cb0 _$E371
 // FUNCTION: STBC 0x00582cc0 _$E231
 // FUNCTION: STBC 0x00582cd0 _$E230
-// FUNCTION: STBC 0x00582ce0 _$E375
-// FUNCTION: STBC 0x00582cf0 _$E374
-// FUNCTION: STBC 0x00582d00 _$E379
-// FUNCTION: STBC 0x00582d10 _$E378
-// FUNCTION: STBC 0x00582d20 _$E383
-// FUNCTION: STBC 0x00582d30 _$E382
-// FUNCTION: STBC 0x00582d40 _$E387
-// FUNCTION: STBC 0x00582d50 _$E386
+// FUNCTION: STBC 0x00582ce0 _$E376
+// FUNCTION: STBC 0x00582cf0 _$E375
+// FUNCTION: STBC 0x00582d00 _$E380
+// FUNCTION: STBC 0x00582d10 _$E379
+// FUNCTION: STBC 0x00582d20 _$E384
+// FUNCTION: STBC 0x00582d30 _$E383
+// FUNCTION: STBC 0x00582d40 _$E388
+// FUNCTION: STBC 0x00582d50 _$E387
 // FUNCTION: STBC 0x00582d60 _$E236
 // FUNCTION: STBC 0x00582d70 _$E235
-// FUNCTION: STBC 0x00582d80 _$E391
-// FUNCTION: STBC 0x00582d90 _$E390
-// FUNCTION: STBC 0x00582da0 _$E395
-// FUNCTION: STBC 0x00582db0 _$E394
-// FUNCTION: STBC 0x00582dc0 _$E399
-// FUNCTION: STBC 0x00582dd0 _$E398
+// FUNCTION: STBC 0x00582d80 _$E392
+// FUNCTION: STBC 0x00582d90 _$E391
+// FUNCTION: STBC 0x00582da0 _$E396
+// FUNCTION: STBC 0x00582db0 _$E395
+// FUNCTION: STBC 0x00582dc0 _$E400
+// FUNCTION: STBC 0x00582dd0 _$E399
 // FUNCTION: STBC 0x00582de0 _$E242
 // FUNCTION: STBC 0x00582df0 _$E241
 // FUNCTION: STBC 0x00582e00 _$E247
 // FUNCTION: STBC 0x00582e10 _$E246
 // FUNCTION: STBC 0x00582e20 _$E257
 // FUNCTION: STBC 0x00582e30 _$E256
-// FUNCTION: STBC 0x00582e40 _$E403
-// FUNCTION: STBC 0x00582e50 _$E402
+// FUNCTION: STBC 0x00582e40 _$E404
+// FUNCTION: STBC 0x00582e50 _$E403
 // FUNCTION: STBC 0x00582e60 _$E262
 // FUNCTION: STBC 0x00582e70 _$E261
-// FUNCTION: STBC 0x00582e80 _$E407
-// FUNCTION: STBC 0x00582e90 _$E406
-// FUNCTION: STBC 0x00582ea0 _$E411
-// FUNCTION: STBC 0x00582eb0 _$E410
+// FUNCTION: STBC 0x00582e80 _$E408
+// FUNCTION: STBC 0x00582e90 _$E407
+// FUNCTION: STBC 0x00582ea0 _$E412
+// FUNCTION: STBC 0x00582eb0 _$E411
 // FUNCTION: STBC 0x00582ec0 _$E267
 // FUNCTION: STBC 0x00582ed0 _$E266
-// FUNCTION: STBC 0x00582ee0 _$E415
-// FUNCTION: STBC 0x00582ef0 _$E414
+// FUNCTION: STBC 0x00582ee0 _$E416
+// FUNCTION: STBC 0x00582ef0 _$E415
 // FUNCTION: STBC 0x00582f00 _$E252
 // FUNCTION: STBC 0x00582f10 _$E251
-// FUNCTION: STBC 0x00582f20 _$E419
-// FUNCTION: STBC 0x00582f30 _$E418
-// FUNCTION: STBC 0x00582f40 _$E423
-// FUNCTION: STBC 0x00582f50 _$E422
+// FUNCTION: STBC 0x00582f20 _$E420
+// FUNCTION: STBC 0x00582f30 _$E419
+// FUNCTION: STBC 0x00582f40 _$E424
+// FUNCTION: STBC 0x00582f50 _$E423
 // FUNCTION: STBC 0x00582f60 _$E272
 // FUNCTION: STBC 0x00582f70 _$E271
 // FUNCTION: STBC 0x00582f80 _$E277
 // FUNCTION: STBC 0x00582f90 _$E276
-// FUNCTION: STBC 0x00582fa0 _$E427
-// FUNCTION: STBC 0x00582fb0 _$E426
-// FUNCTION: STBC 0x00582fc0 _$E431
-// FUNCTION: STBC 0x00582fd0 _$E430
-// FUNCTION: STBC 0x00582fe0 _$E435
-// FUNCTION: STBC 0x00582ff0 _$E434
-// FUNCTION: STBC 0x00583000 _$E439
-// FUNCTION: STBC 0x00583010 _$E438
-// FUNCTION: STBC 0x00583020 _$E443
-// FUNCTION: STBC 0x00583030 _$E442
-// FUNCTION: STBC 0x00583040 _$E447
-// FUNCTION: STBC 0x00583050 _$E446
-// FUNCTION: STBC 0x00583060 _$E451
-// FUNCTION: STBC 0x00583070 _$E450
-// FUNCTION: STBC 0x00583080 _$E455
-// FUNCTION: STBC 0x00583090 _$E454
+// FUNCTION: STBC 0x00582fa0 _$E428
+// FUNCTION: STBC 0x00582fb0 _$E427
+// FUNCTION: STBC 0x00582fc0 _$E432
+// FUNCTION: STBC 0x00582fd0 _$E431
+// FUNCTION: STBC 0x00582fe0 _$E436
+// FUNCTION: STBC 0x00582ff0 _$E435
+// FUNCTION: STBC 0x00583000 _$E440
+// FUNCTION: STBC 0x00583010 _$E439
+// FUNCTION: STBC 0x00583020 _$E444
+// FUNCTION: STBC 0x00583030 _$E443
+// FUNCTION: STBC 0x00583040 _$E448
+// FUNCTION: STBC 0x00583050 _$E447
+// FUNCTION: STBC 0x00583060 _$E452
+// FUNCTION: STBC 0x00583070 _$E451
+// FUNCTION: STBC 0x00583080 _$E456
+// FUNCTION: STBC 0x00583090 _$E455
 // FUNCTION: STBC 0x005830a0 _$E282
 // FUNCTION: STBC 0x005830b0 _$E281
-// FUNCTION: STBC 0x005830c0 _$E459
-// FUNCTION: STBC 0x005830d0 _$E458
+// FUNCTION: STBC 0x005830c0 _$E460
+// FUNCTION: STBC 0x005830d0 _$E459
 // FUNCTION: STBC 0x005830e0 _$E287
 // FUNCTION: STBC 0x005830f0 _$E286
 // FUNCTION: STBC 0x00583130 _$E292
 // FUNCTION: STBC 0x00583140 _$E291
-// FUNCTION: STBC 0x00583150 _$E463
-// FUNCTION: STBC 0x00583160 _$E462
-// FUNCTION: STBC 0x00583170 _$E468
-// FUNCTION: STBC 0x00583180 _$E467
-// FUNCTION: STBC 0x00583190 _$E472
-// FUNCTION: STBC 0x005831a0 _$E471
+// FUNCTION: STBC 0x00583150 _$E464
+// FUNCTION: STBC 0x00583160 _$E463
+// FUNCTION: STBC 0x00583170 _$E469
+// FUNCTION: STBC 0x00583180 _$E468
+// FUNCTION: STBC 0x00583190 _$E473
+// FUNCTION: STBC 0x005831a0 _$E472
 
 /*
 ================
@@ -219,10 +219,10 @@ TractorBeamSystem::TractorBeamSystem( long id ) : WeaponSystem( id ) {
 }
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00582000 _$E478
-// FUNCTION: STBC 0x00582010 _$E474
-// FUNCTION: STBC 0x00582020 _$E477
-// FUNCTION: STBC 0x00582030 _$E475
+// FUNCTION: STBC 0x00582000 _$E479
+// FUNCTION: STBC 0x00582010 _$E475
+// FUNCTION: STBC 0x00582020 _$E478
+// FUNCTION: STBC 0x00582030 _$E476
 // DATA: STBC 0x0098d098
 TGEventHandlerTable TractorBeamSystem::classHandlers;
 
@@ -338,7 +338,7 @@ The beam draws power only while it fires.
 // FUNCTION: STBC 0x00582260
 float TractorBeamSystem::GetNormalPowerWanted( void ) {
 	// MATCH-PENDING: R17, named local only to stop VC6's tail jmp (retail call; ret); no fld/fstp copy shows it; the original spelling is open
-	if ( firing == true ) {
+	if ( IsFiring() == true ) {
 		float power = PoweredSubsystem::GetNormalPowerWanted();
 		return power;
 	}
@@ -355,7 +355,7 @@ The sum of the maximum damage of the system's projectors (invented name).
 // FUNCTION: STBC 0x00582280
 float TractorBeamSystem::GetProjectorsMaxDamage( void ) {
 	float total = 0.0f;
-	for ( int i = 0; i < numChildSubsystems; i++ ) {
+	for ( int i = 0; i < GetNumChildSubsystems(); i++ ) {
 		TractorBeamProjector *projector = TractorBeamProjector::Cast( GetChildSubsystem( i ) );
 		if ( projector != NULL ) {
 			total += projector->GetMaxDamage();
@@ -392,7 +392,7 @@ none (invented name; DockTarget pulls the target there).
 */
 // FUNCTION: STBC 0x00582300
 NiPoint3 TractorBeamSystem::GetDockingPoint( void ) {
-	ShipClass *ship = parentShip;
+	ShipClass *ship = GetParentShip();
 	TGModelPropertyList *list = ship->GetPropertySet()->GetPropertiesByType( CT_OBJECT_EMITTER_PROPERTY );
 	NiPoint3 point = NiPoint3::ZERO;
 	NiTListIterator pos = list->GetHeadPos();
@@ -433,7 +433,7 @@ trying to fire tells the others with a StartFiringEvent (ET_START_FIRING_NOTIFY)
 // FUNCTION: STBC 0x00582490
 void TractorBeamSystem::StartFiringAtTarget( ObjectClass *target, NiPoint3 *offset ) {
 	WeaponSystem::StartFiringAtTarget( target, offset );
-	if ( g_kUtopiaModule.IsMultiplayer() && tryingToFire == true && unknownA4 ) {
+	if ( g_kUtopiaModule.IsMultiplayer() && IsTryingToFire() == true && notifyChanges ) {
 		StartFiringEvent *event = new StartFiringEvent;
 		event->SetEventType( ET_START_FIRING_NOTIFY );
 		event->SetDestination( this );
@@ -454,7 +454,7 @@ goes back to its first mode.
 */
 // FUNCTION: STBC 0x00582520
 void TractorBeamSystem::StopFiring( void ) {
-	if ( g_kUtopiaModule.IsMultiplayer() && unknownA4 && tryingToFire ) {
+	if ( g_kUtopiaModule.IsMultiplayer() && notifyChanges && IsTryingToFire() ) {
 		TGEvent *event = new TGEvent;
 		event->SetEventType( ET_STOP_FIRING_NOTIFY );
 		event->SetDestination( this );
@@ -477,7 +477,7 @@ at it.
 // FUNCTION: STBC 0x005825a0
 void TractorBeamSystem::StopFiringAtTargetNotify( ObjectClass *target ) {
 	WeaponSystem::StopFiringAtTarget( target );
-	if ( g_kUtopiaModule.IsMultiplayer() && unknownA4 && tryingToFire ) {
+	if ( g_kUtopiaModule.IsMultiplayer() && notifyChanges && IsTryingToFire() ) {
 		TGObjPtrEvent *event = new TGObjPtrEvent;
 		event->SetEventType( ET_STOP_FIRING_AT_TARGET_NOTIFY );
 		event->SetDestination( this );
@@ -497,10 +497,10 @@ while the event is handled.
 // FUNCTION: STBC 0x00582640
 void TractorBeamSystem::StartFiringHandler( TGEvent *event ) {
 	StartFiringEvent *startEvent = (StartFiringEvent *)event;
-	unknownA4 = false;
+	notifyChanges = false;
 	NiPoint3 offset = *startEvent->GetOffset();
 	StartFiringAtTarget( startEvent->GetTarget(), &offset );
-	unknownA4 = true;
+	notifyChanges = true;
 	CallNextHandler( event );
 }
 
@@ -513,9 +513,9 @@ Stops firing; the change is not sent on while the event is handled.
 */
 // FUNCTION: STBC 0x005826a0
 void TractorBeamSystem::StopFiringHandler( TGEvent *event ) {
-	unknownA4 = false;
+	notifyChanges = false;
 	StopFiring();
-	unknownA4 = true;
+	notifyChanges = true;
 	CallNextHandler( event );
 }
 
@@ -529,9 +529,9 @@ event is handled.
 */
 // FUNCTION: STBC 0x005826d0
 void TractorBeamSystem::StopFiringAtTargetHandler( TGEvent *event ) {
-	unknownA4 = false;
+	notifyChanges = false;
 	StopFiringAtTargetNotify( (ObjectClass *)( (TGObjPtrEvent *)event )->GetObjPtr() );
-	unknownA4 = true;
+	notifyChanges = true;
 	CallNextHandler( event );
 }
 

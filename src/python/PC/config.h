@@ -524,17 +524,18 @@ typedef int pid_t;
    and 0x718DC0 (free), which pass "UNKNOWN C malloc()" and so on to the game
    allocator, while the statically linked LIBCMT calls its own malloc, realloc
    and free (0x85B028, 0x85B536, 0x85ADC4). The overrides' real names are
-   unknown. Game units see TGMemory.h first, which routes the same calls to
+   unknown; TGMalloc, TGRealloc and TGFree are invented (names invented).
+   Game units see TGMemory.h first, which routes the same calls to
    g_kPoolManager instead. The prototypes name no parameters: named ones
    change VC6's register choice in PyString_Format. */
 #ifndef __TGMEMORY_H__
 #include <stdlib.h>
-void *Unknown718D60(size_t);
-void *Unknown718DA0(void *, size_t);
-void Unknown718DC0(void *);
-#define malloc Unknown718D60
-#define realloc Unknown718DA0
-#define free Unknown718DC0
+void *TGMalloc(size_t);
+void *TGRealloc(void *, size_t);
+void TGFree(void *);
+#define malloc TGMalloc
+#define realloc TGRealloc
+#define free TGFree
 #endif /* !__TGMEMORY_H__ */
 
 #endif /* !Py_CONFIG_H */

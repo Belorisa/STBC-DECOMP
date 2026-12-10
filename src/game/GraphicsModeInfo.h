@@ -25,7 +25,7 @@ public:
 	// deletes it (invented name, after GetDesc).
 	void			SetDesc( Ni3DDeviceDesc *newDesc );
 	// A copy of the device's name (invented name, after GetDevice).
-	void			SetDevice( char *newDevice );
+	void			SetDevice( const char *newDevice );
 
 	GraphicsModeInfo &	operator=( const GraphicsModeInfo &mode );
 

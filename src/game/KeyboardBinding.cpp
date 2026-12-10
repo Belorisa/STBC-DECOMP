@@ -60,14 +60,14 @@
 // FUNCTION: STBC 0x0055b630 _$E36
 
 // The guard of std::ctype<unsigned short>::id and its exit-time thunk (<iostream>).
-// FUNCTION: STBC 0x0055c2d0 _$E471
-// FUNCTION: STBC 0x0055c2f0 _$E470
+// FUNCTION: STBC 0x0055c2d0 _$E472
+// FUNCTION: STBC 0x0055c2f0 _$E471
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00559820 _$E463
-// FUNCTION: STBC 0x00559830 _$E460
-// FUNCTION: STBC 0x00559840 _$E462
-// FUNCTION: STBC 0x00559850 _$E461
+// FUNCTION: STBC 0x00559820 _$E464
+// FUNCTION: STBC 0x00559830 _$E461
+// FUNCTION: STBC 0x00559840 _$E463
+// FUNCTION: STBC 0x00559850 _$E462
 // FUNCTION: STBC 0x0055b640 _$E96
 // FUNCTION: STBC 0x0055b650 _$E95
 // FUNCTION: STBC 0x0055b660 _$E147
@@ -96,124 +96,124 @@
 // FUNCTION: STBC 0x0055b850 _$E253
 // FUNCTION: STBC 0x0055b860 _$E261
 // FUNCTION: STBC 0x0055b870 _$E260
-// FUNCTION: STBC 0x0055b880 _$E288
-// FUNCTION: STBC 0x0055b890 _$E287
-// FUNCTION: STBC 0x0055b8a0 _$E292
-// FUNCTION: STBC 0x0055b8b0 _$E291
+// FUNCTION: STBC 0x0055b880 _$E289
+// FUNCTION: STBC 0x0055b890 _$E288
+// FUNCTION: STBC 0x0055b8a0 _$E293
+// FUNCTION: STBC 0x0055b8b0 _$E292
 // FUNCTION: STBC 0x0055b8c0 _$E172
 // FUNCTION: STBC 0x0055b8d0 _$E171
-// FUNCTION: STBC 0x0055ba80 _$E277
-// FUNCTION: STBC 0x0055ba90 _$E276
-// FUNCTION: STBC 0x0055bb80 _$E281
-// FUNCTION: STBC 0x0055bb90 _$E280
-// FUNCTION: STBC 0x0055bc20 _$E304
-// FUNCTION: STBC 0x0055bc30 _$E303
-// FUNCTION: STBC 0x0055bc40 _$E311
-// FUNCTION: STBC 0x0055bc50 _$E310
-// FUNCTION: STBC 0x0055bc60 _$E351
-// FUNCTION: STBC 0x0055bc70 _$E350
-// FUNCTION: STBC 0x0055bc80 _$E357
-// FUNCTION: STBC 0x0055bc90 _$E356
-// FUNCTION: STBC 0x0055bca0 _$E296
-// FUNCTION: STBC 0x0055bcb0 _$E295
-// FUNCTION: STBC 0x0055bcc0 _$E300
-// FUNCTION: STBC 0x0055bcd0 _$E299
-// FUNCTION: STBC 0x0055bce0 _$E315
-// FUNCTION: STBC 0x0055bcf0 _$E314
-// FUNCTION: STBC 0x0055bd00 _$E319
-// FUNCTION: STBC 0x0055bd10 _$E318
-// FUNCTION: STBC 0x0055bd20 _$E323
-// FUNCTION: STBC 0x0055bd30 _$E322
-// FUNCTION: STBC 0x0055bdf0 _$E327
-// FUNCTION: STBC 0x0055be00 _$E326
-// FUNCTION: STBC 0x0055be10 _$E331
-// FUNCTION: STBC 0x0055be20 _$E330
-// FUNCTION: STBC 0x0055be30 _$E335
-// FUNCTION: STBC 0x0055be40 _$E334
-// FUNCTION: STBC 0x0055be50 _$E339
-// FUNCTION: STBC 0x0055be60 _$E338
-// FUNCTION: STBC 0x0055be70 _$E343
-// FUNCTION: STBC 0x0055be80 _$E342
+// FUNCTION: STBC 0x0055ba80 _$E278
+// FUNCTION: STBC 0x0055ba90 _$E277
+// FUNCTION: STBC 0x0055bb80 _$E282
+// FUNCTION: STBC 0x0055bb90 _$E281
+// FUNCTION: STBC 0x0055bc20 _$E305
+// FUNCTION: STBC 0x0055bc30 _$E304
+// FUNCTION: STBC 0x0055bc40 _$E312
+// FUNCTION: STBC 0x0055bc50 _$E311
+// FUNCTION: STBC 0x0055bc60 _$E352
+// FUNCTION: STBC 0x0055bc70 _$E351
+// FUNCTION: STBC 0x0055bc80 _$E358
+// FUNCTION: STBC 0x0055bc90 _$E357
+// FUNCTION: STBC 0x0055bca0 _$E297
+// FUNCTION: STBC 0x0055bcb0 _$E296
+// FUNCTION: STBC 0x0055bcc0 _$E301
+// FUNCTION: STBC 0x0055bcd0 _$E300
+// FUNCTION: STBC 0x0055bce0 _$E316
+// FUNCTION: STBC 0x0055bcf0 _$E315
+// FUNCTION: STBC 0x0055bd00 _$E320
+// FUNCTION: STBC 0x0055bd10 _$E319
+// FUNCTION: STBC 0x0055bd20 _$E324
+// FUNCTION: STBC 0x0055bd30 _$E323
+// FUNCTION: STBC 0x0055bdf0 _$E328
+// FUNCTION: STBC 0x0055be00 _$E327
+// FUNCTION: STBC 0x0055be10 _$E332
+// FUNCTION: STBC 0x0055be20 _$E331
+// FUNCTION: STBC 0x0055be30 _$E336
+// FUNCTION: STBC 0x0055be40 _$E335
+// FUNCTION: STBC 0x0055be50 _$E340
+// FUNCTION: STBC 0x0055be60 _$E339
+// FUNCTION: STBC 0x0055be70 _$E344
+// FUNCTION: STBC 0x0055be80 _$E343
 // FUNCTION: STBC 0x0055be90 _$E177
 // FUNCTION: STBC 0x0055bea0 _$E176
-// FUNCTION: STBC 0x0055beb0 _$E347
-// FUNCTION: STBC 0x0055bec0 _$E346
+// FUNCTION: STBC 0x0055beb0 _$E348
+// FUNCTION: STBC 0x0055bec0 _$E347
 // FUNCTION: STBC 0x0055bed0 _$E182
 // FUNCTION: STBC 0x0055bee0 _$E181
-// FUNCTION: STBC 0x0055bef0 _$E361
-// FUNCTION: STBC 0x0055bf00 _$E360
-// FUNCTION: STBC 0x0055bf10 _$E365
-// FUNCTION: STBC 0x0055bf20 _$E364
-// FUNCTION: STBC 0x0055bf30 _$E369
-// FUNCTION: STBC 0x0055bf40 _$E368
-// FUNCTION: STBC 0x0055bf50 _$E373
-// FUNCTION: STBC 0x0055bf60 _$E372
+// FUNCTION: STBC 0x0055bef0 _$E362
+// FUNCTION: STBC 0x0055bf00 _$E361
+// FUNCTION: STBC 0x0055bf10 _$E366
+// FUNCTION: STBC 0x0055bf20 _$E365
+// FUNCTION: STBC 0x0055bf30 _$E370
+// FUNCTION: STBC 0x0055bf40 _$E369
+// FUNCTION: STBC 0x0055bf50 _$E374
+// FUNCTION: STBC 0x0055bf60 _$E373
 // FUNCTION: STBC 0x0055bf70 _$E187
 // FUNCTION: STBC 0x0055bf80 _$E186
-// FUNCTION: STBC 0x0055bf90 _$E377
-// FUNCTION: STBC 0x0055bfa0 _$E376
-// FUNCTION: STBC 0x0055bfb0 _$E381
-// FUNCTION: STBC 0x0055bfc0 _$E380
-// FUNCTION: STBC 0x0055bfd0 _$E385
-// FUNCTION: STBC 0x0055bfe0 _$E384
+// FUNCTION: STBC 0x0055bf90 _$E378
+// FUNCTION: STBC 0x0055bfa0 _$E377
+// FUNCTION: STBC 0x0055bfb0 _$E382
+// FUNCTION: STBC 0x0055bfc0 _$E381
+// FUNCTION: STBC 0x0055bfd0 _$E386
+// FUNCTION: STBC 0x0055bfe0 _$E385
 // FUNCTION: STBC 0x0055bff0 _$E193
 // FUNCTION: STBC 0x0055c000 _$E192
 // FUNCTION: STBC 0x0055c010 _$E198
 // FUNCTION: STBC 0x0055c020 _$E197
 // FUNCTION: STBC 0x0055c1b0 _$E208
 // FUNCTION: STBC 0x0055c1c0 _$E207
-// FUNCTION: STBC 0x0055c350 _$E389
-// FUNCTION: STBC 0x0055c360 _$E388
+// FUNCTION: STBC 0x0055c350 _$E390
+// FUNCTION: STBC 0x0055c360 _$E389
 // FUNCTION: STBC 0x0055c370 _$E213
 // FUNCTION: STBC 0x0055c380 _$E212
-// FUNCTION: STBC 0x0055c390 _$E393
-// FUNCTION: STBC 0x0055c3a0 _$E392
-// FUNCTION: STBC 0x0055c3b0 _$E397
-// FUNCTION: STBC 0x0055c3c0 _$E396
+// FUNCTION: STBC 0x0055c390 _$E394
+// FUNCTION: STBC 0x0055c3a0 _$E393
+// FUNCTION: STBC 0x0055c3b0 _$E398
+// FUNCTION: STBC 0x0055c3c0 _$E397
 // FUNCTION: STBC 0x0055c3d0 _$E218
 // FUNCTION: STBC 0x0055c3e0 _$E217
-// FUNCTION: STBC 0x0055c3f0 _$E401
-// FUNCTION: STBC 0x0055c400 _$E400
+// FUNCTION: STBC 0x0055c3f0 _$E402
+// FUNCTION: STBC 0x0055c400 _$E401
 // FUNCTION: STBC 0x0055c410 _$E203
 // FUNCTION: STBC 0x0055c420 _$E202
-// FUNCTION: STBC 0x0055c430 _$E405
-// FUNCTION: STBC 0x0055c440 _$E404
-// FUNCTION: STBC 0x0055c450 _$E409
-// FUNCTION: STBC 0x0055c460 _$E408
+// FUNCTION: STBC 0x0055c430 _$E406
+// FUNCTION: STBC 0x0055c440 _$E405
+// FUNCTION: STBC 0x0055c450 _$E410
+// FUNCTION: STBC 0x0055c460 _$E409
 // FUNCTION: STBC 0x0055c470 _$E223
 // FUNCTION: STBC 0x0055c480 _$E222
 // FUNCTION: STBC 0x0055c490 _$E228
 // FUNCTION: STBC 0x0055c4a0 _$E227
-// FUNCTION: STBC 0x0055c4b0 _$E413
-// FUNCTION: STBC 0x0055c4c0 _$E412
-// FUNCTION: STBC 0x0055c4d0 _$E417
-// FUNCTION: STBC 0x0055c4e0 _$E416
-// FUNCTION: STBC 0x0055c4f0 _$E421
-// FUNCTION: STBC 0x0055c500 _$E420
-// FUNCTION: STBC 0x0055c510 _$E425
-// FUNCTION: STBC 0x0055c520 _$E424
-// FUNCTION: STBC 0x0055c530 _$E429
-// FUNCTION: STBC 0x0055c540 _$E428
-// FUNCTION: STBC 0x0055c550 _$E433
-// FUNCTION: STBC 0x0055c560 _$E432
-// FUNCTION: STBC 0x0055c570 _$E437
-// FUNCTION: STBC 0x0055c580 _$E436
-// FUNCTION: STBC 0x0055c590 _$E441
-// FUNCTION: STBC 0x0055c5a0 _$E440
+// FUNCTION: STBC 0x0055c4b0 _$E414
+// FUNCTION: STBC 0x0055c4c0 _$E413
+// FUNCTION: STBC 0x0055c4d0 _$E418
+// FUNCTION: STBC 0x0055c4e0 _$E417
+// FUNCTION: STBC 0x0055c4f0 _$E422
+// FUNCTION: STBC 0x0055c500 _$E421
+// FUNCTION: STBC 0x0055c510 _$E426
+// FUNCTION: STBC 0x0055c520 _$E425
+// FUNCTION: STBC 0x0055c530 _$E430
+// FUNCTION: STBC 0x0055c540 _$E429
+// FUNCTION: STBC 0x0055c550 _$E434
+// FUNCTION: STBC 0x0055c560 _$E433
+// FUNCTION: STBC 0x0055c570 _$E438
+// FUNCTION: STBC 0x0055c580 _$E437
+// FUNCTION: STBC 0x0055c590 _$E442
+// FUNCTION: STBC 0x0055c5a0 _$E441
 // FUNCTION: STBC 0x0055c5b0 _$E233
 // FUNCTION: STBC 0x0055c5c0 _$E232
-// FUNCTION: STBC 0x0055c5d0 _$E445
-// FUNCTION: STBC 0x0055c5e0 _$E444
+// FUNCTION: STBC 0x0055c5d0 _$E446
+// FUNCTION: STBC 0x0055c5e0 _$E445
 // FUNCTION: STBC 0x0055c5f0 _$E238
 // FUNCTION: STBC 0x0055c600 _$E237
 // FUNCTION: STBC 0x0055c610 _$E243
 // FUNCTION: STBC 0x0055c620 _$E242
-// FUNCTION: STBC 0x0055c630 _$E449
-// FUNCTION: STBC 0x0055c640 _$E448
-// FUNCTION: STBC 0x0055c650 _$E454
-// FUNCTION: STBC 0x0055c660 _$E453
-// FUNCTION: STBC 0x0055c670 _$E458
-// FUNCTION: STBC 0x0055c680 _$E457
+// FUNCTION: STBC 0x0055c630 _$E450
+// FUNCTION: STBC 0x0055c640 _$E449
+// FUNCTION: STBC 0x0055c650 _$E455
+// FUNCTION: STBC 0x0055c660 _$E454
+// FUNCTION: STBC 0x0055c670 _$E459
+// FUNCTION: STBC 0x0055c680 _$E458
 
 // DATA: STBC 0x0098b538
 KeyboardBinding g_kKeyboardBinding;
@@ -224,7 +224,7 @@ KeyboardBinding::KeyboardBinding
 No bindings; at most two keys bound to each event at first.
 */
 // FUNCTION: STBC 0x00559860 ??0KeyboardBinding@@QAE@XZ
-KeyboardBinding::KeyboardBinding( void ) : unknown04( 2 ) {
+KeyboardBinding::KeyboardBinding( void ) : lockedKeys( 2 ) {
 	maxBoundKeys = 2;
 }
 
@@ -235,7 +235,7 @@ Deletes every binding before the containers go.
 */
 // FUNCTION: STBC 0x005598f0 ??1KeyboardBinding@@QAE@XZ
 KeyboardBinding::~KeyboardBinding( void ) {
-	Unknown55AF50();
+	ClearAllBindings();
 }
 
 /*
@@ -251,13 +251,13 @@ locked key is not rebound.
 ================
 */
 // FUNCTION: STBC 0x005599d0
-// DRAFT: inline budget: the body agrees with retail up to the end, where retail still expands NiTMap::GetAt and the ~NiTList of `delete oldBinds` that this build calls out of line (the extra GetAt out-parameter slot shifts the frame by 4); and the BIND_REPLACE branch lays out its delete after the AddTail where retail puts it first
+// DRAFT: inline budget: the body agrees with retail up to the end, where retail still expands NiTMap::GetAt and the ~NiTList of `delete oldBinds` that this build calls out of line (the extra GetAt out-parameter slot shifts the frame by 4): at that GetAt retail has 154-160 units left, ours 74
 bool KeyboardBinding::BindKey( int key, int keyState, int eventType, int eventKind, float value, long flags,
 							   bool writeMappingFile ) {
 	if ( eventKind == GET_BOOL_EVENT ) {
 		key = g_kInputManager.GetUnicodeKey( g_kInputManager.GetScanCode( key ), false );
 	}
-	if ( unknown04.FindPos( key ) ) {
+	if ( lockedKeys.FindPos( key ) ) {
 		return false;
 	}
 
@@ -284,7 +284,7 @@ bool KeyboardBinding::BindKey( int key, int keyState, int eventType, int eventKi
 		while ( bindPos ) {
 			KeyBind *other = binds->GetNext( bindPos );
 			if ( other->eventKind == eventKind && other->eventType == eventType && other->value == value && other->keyState == keyState ) {
-				if ( flags & BIND_UNBIND_OTHER_KEYS ) {
+				if ( flags & KBT_SINGLE_KEY_TO_EVENT ) {
 					binds->Remove( other );
 					delete other;
 				} else if ( boundKey != key ) {
@@ -307,7 +307,10 @@ bool KeyboardBinding::BindKey( int key, int keyState, int eventType, int eventKi
 		if ( boundKey == key ) {
 			while ( binds->GetSize() > 0 ) {
 				KeyBind *old = binds->RemoveHead();
-				if ( ( flags & BIND_REPLACE ) || ( old->eventKind == eventKind && old->eventType == eventType && old->value == value && old->keyState == keyState ) ) {
+				if ( flags & KBT_SINGLE_EVENT_TO_KEY ) {
+					delete old;
+					numKeys--;
+				} else if ( old->eventKind == eventKind && old->eventType == eventType && old->value == value && old->keyState == keyState ) {
 					delete old;
 					numKeys--;
 				} else {
@@ -364,8 +367,8 @@ bool KeyboardBinding::BindKey( int key, int keyState, int eventType, int eventKi
 	}
 	keyBinds.SetAt( key, newBinds );
 
-	if ( flags & BIND_LOCK_KEY ) {
-		unknown04.AddTail( key );
+	if ( flags & KBT_LOCKOUT_CHANGE ) {
+		lockedKeys.AddTail( key );
 	}
 	if ( writeMappingFile ) {
 		GenerateMappingFile();
@@ -605,15 +608,15 @@ bool KeyboardBinding::LaunchEvent( int key, int keyState, TGEventHandlerObject *
 
 /*
 ================
-KeyboardBinding::Unknown55AF50
+KeyboardBinding::ClearAllBindings
 
-Deletes every binding and its list, and empties both containers (identity
-open: RebuildMappingFromFile calls it before it runs the script that binds
-the keys again, so it clears the bindings).
+Deletes every binding and its list, and empties both containers:
+RebuildMappingFromFile calls it before it runs the script that binds the
+keys again (name invented).
 ================
 */
 // FUNCTION: STBC 0x0055af50
-void KeyboardBinding::Unknown55AF50( void ) {
+void KeyboardBinding::ClearAllBindings( void ) {
 	NiTMapIterator pos = keyBinds.GetFirstPos();
 	while ( pos ) {
 		int key;
@@ -624,7 +627,7 @@ void KeyboardBinding::Unknown55AF50( void ) {
 		}
 		delete binds;
 	}
-	unknown04.RemoveAll();
+	lockedKeys.RemoveAll();
 	keyBinds.RemoveAll();
 }
 
@@ -652,7 +655,7 @@ void KeyboardBinding::RebuildMappingFromFile( char *fileName ) {
 		return;
 	}
 
-	Unknown55AF50();
+	ClearAllBindings();
 	int result;
 	if ( fileName == NULL ) {
 		result = PyEmbed::CallFunction( "KeyboardBinding", "Initialize", NULL, NULL, NULL, NULL );

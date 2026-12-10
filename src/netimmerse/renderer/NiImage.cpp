@@ -114,7 +114,7 @@ NiImage *NiImage::Create( const char *file, int mipmap, int format, int compress
 	if ( compression == 1 || ( compression == 2 && defCompression ) ) {
 		image->AddFlags( 4 );
 	}
-	image->prefTexFormat = (texFormat_t)format;
+	image->prefTexFormat = (TexFormat)format;
 	if ( !image->PreloadImage() ) {
 		delete image;
 		return 0;
@@ -153,7 +153,7 @@ NiImage *NiImage::Create( NiPointer<NiRawImageData> raw, int mipmap, int format,
 	if ( compression == 1 || ( compression == 2 && defCompression ) ) {
 		image->AddFlags( 4 );
 	}
-	image->prefTexFormat = (texFormat_t)format;
+	image->prefTexFormat = (TexFormat)format;
 	if ( !image->PreloadImage() ) {
 		delete image;
 		return 0;
@@ -647,7 +647,7 @@ The texture format by name.
 ================
 */
 // FUNCTION: STBC 0x7E1D10
-char *NiImage::GetViewerString( const char *prefix, texFormat_t format ) {
+char *NiImage::GetViewerString( const char *prefix, TexFormat format ) {
 	char *string = new char[strlen( prefix ) + 16];
 	switch ( format ) {
 	case TEX_RGB555:

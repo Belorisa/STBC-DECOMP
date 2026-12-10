@@ -4,14 +4,16 @@
     python tools/behave.py --all                     # every open (DIFF) function in build/report.json
     python tools/behave.py --all --wall register     # the open functions of one wall class
     python tools/behave.py --matched 300             # the tool's own check: a sample of exact functions
-    options: --trials N (default 24), --seed S, --json FILE, --budget N (instructions per run), --verbose
+    options: --trials N (default 24), --follow F (boundary-directed follow-up trials, default 16), --min-reach R
+             (default 0.5), --seed S, --json FILE, --budget N (basic blocks per run), --verbose
 
 For each function the verdict is one of
 
     equivalent     every trial agreed: the memory writes outside the stack, the call sequence (targets, `this`,
                    stack arguments, the memory state at each call), the return value and the preserved registers.
                    "equivalent~" when some float differed within the tolerance below (exact and tolerant counts
-                   are reported apart)
+                   are reported apart). "equivalent (weak, N%)" when the trials reached under --min-reach of
+                   either side's instruction bytes (counted apart: the summary's `weak` column, "weak" in the JSON)
     differs        some trial disagreed; the smallest such trial (fewest retail blocks) is shown with what differs
     inconclusive   no trial ran clean on both sides: both faulted, both ran out of budget, an unsupported
                    instruction, a referent of ours with no address that the run reached, or a call whose
@@ -20,7 +22,9 @@ For each function the verdict is one of
 How a trial runs. Retail's image (orig/stbc.exe) is mapped at its base with its initial .text/.rdata/.data; ours is
 the function's bytes from its object, relocated exactly as `decomp.py` relocates them for the compare (every
 relocation target is retail's address) and placed in a scratch region (relative calls and the function's own jump
-tables rebased). Both runs start from the same registers, `this` (ecx), 16 stack argument dwords and memory: every
+tables rebased). A referent read at a site misaligned against retail's takes the address the tree knows for it
+(Program.placed, by_shape, own_constant); one with none is a poison address, and a run that reaches it is
+inconclusive. Both runs start from the same registers, `this` (ecx), 16 stack argument dwords and memory: every
 page outside the image is mapped on first touch with content drawn from the trial's seed, so pointer chasing
 reads the same bytes in both runs. Retail's .bss is zero in even trials and seeded in odd ones (singletons and
 lists present), and the values come in a structured mix: 0, 1, -1, small integers, powers of two, heap pointers
@@ -43,9 +47,17 @@ Float tolerance. Two compilations of the same source may keep an intermediate in
 spill it to a 32-bit slot on the other, which rounds; retail's own order may differ in the same way. A value
 written by an x87 store (fst/fstp), passed as such an argument, or returned in st0 is therefore also compared with a
 tolerance: relative 1e-4 for a float, 1e-9 for a double (absolute 1e-6 and 1e-12 near zero), and an infinity
-or NaN on one side, or both beyond 1e15, counts as an overflow the other precision didn't reach. Integer stores and
-everything else compare exactly. The FPU runs with control word 0x027F (53-bit, all exceptions masked) unless
+or NaN on one side, or both beyond 1e15, counts as an overflow the other precision didn't reach. A float a real
+callee copied with integer moves (no x87 store marks it) is still one at most 16 ULPs apart, of the same sign and
+exponent, between 2^-24 and 2^24 (copied_float_close). Integer stores and everything else compare exactly. The FPU runs with control word 0x027F (53-bit, all exceptions masked) unless
 --fpcw says otherwise.
+
+Follow-ups. After the seeded trials come up to --follow boundary-directed ones (input-to-state, by value
+matching): retail's runs record each compare a conditional jump reads, its operands and where the varying one came
+from (a memory operand the run didn't write, the last read of the value, a stub's answer, an argument); a compare
+whose jump went one way only is retried with that input set to the other operand (and its neighbours), a jump
+table's unreached cases are tried, a NULL pointer met early gets a heap pointer, and a loop's bound is clamped
+(Checker.follow_ups). They are counted apart ("follow-ups N (...)", "follow" in the JSON).
 
 What it does not see: a callee's own behaviour (stubs), reads (only writes, calls and returns are compared), the
 order of stores between two calls, and paths the seeded inputs don't reach. "equivalent" means no trial found a
@@ -137,7 +149,13 @@ MAX_TRIES = 32                  # reruns of one side of one trial while the stac
 MAX_POP = 256                   # the most a stub pops (AddLOD takes 17 arguments)
 MAX_PAGES = 2048                # pages one run may touch outside the image (a `rep stos` of a seeded count)
 MAX_WRITES = 1 << 18            # bytes one run may write outside the stack
+MIN_REACH = 0.5                 # an equivalence whose reach on either side is under this is weak (--min-reach)
+FOLLOW = 16             # follow-up trials per function by default (--follow)
+NULL_BLOCKS = 64        # a NULL member a run stops on within this many blocks gets a pointer in a follow-up
+LOOP_COUNT = 32         # a compare that ran more often than this in one run is a loop's: its bound is clamped
+SITE_TRIES = 6          # follow-ups per one-way compare site and round
 
+REG_IDS = {}                    # register name -> unicorn's id (Emu._reg)
 CALLEE_SAVED = (X.UC_X86_REG_EBX, X.UC_X86_REG_ESI, X.UC_X86_REG_EDI, X.UC_X86_REG_EBP)
 SAVED_NAMES = ("ebx", "esi", "edi", "ebp")
 
@@ -437,6 +455,26 @@ def signature_of(decorated, source_text=None, name=None):
     return Signature()
 
 
+def returns_this(decorated, sig):
+    """Whether a stubbed member answers its own `this` in eax: a constructor, or a member returning a reference to
+    its own class (operator=, basic_string::assign). Its callers may use eax as the object (`push eax` where the
+    other build re-takes the address), so a random answer there is a difference the stub made, not the code."""
+    if not decorated:
+        return False
+    if decorated.startswith("??0"):
+        return True
+    ret_text = (sig.ret_text or "").strip()
+    und = undecorate(decorated)
+    if not und or not ret_text.endswith("&") or " __thiscall " not in und:
+        return False
+    cls = ret_text[:-1].strip()
+    for word in ("class ", "struct ", "union "):
+        if cls.startswith(word):
+            cls = cls[len(word):]
+    func = und.split(" __thiscall ", 1)[1].split("(", 1)[0]
+    return func.startswith(cls + "::")
+
+
 def c_params(text, name):
     """The parameter types of an ANSI C definition (`int f(PyObject *obj, void **ptr)`), names dropped; None for
     a K&R definition or one that can't be read."""
@@ -629,6 +667,7 @@ class Listing:
 
     def __init__(self, seen):
         self.ins = [seen[a] for a in sorted(seen)]
+        self.seen = seen
         self.index = {i.address + i.size: k for k, i in enumerate(self.ins)}   # by return address
         self.frame = set()
         self.alloc_pushes = set()
@@ -644,6 +683,9 @@ class Listing:
             written |= regs_written(i)
             if i.mnemonic == "mov" and i.op_str == "ebp, esp":
                 written.add("ebp")
+
+    def at(self, address):
+        return self.seen.get(address)
 
     def estimate(self, retaddr):
         """The argument bytes of the call that returns to retaddr, read from the pushes before it, or None."""
@@ -893,6 +935,15 @@ class Program:
         self.inlines[addr] = out
         return out
 
+    def is_start(self, addr):
+        """Whether addr is an annotated or listed start (a function's entry by the tree's record)."""
+        if addr in self.entries:
+            return True
+        self.res.next_start(addr)          # builds res.starts
+        if not hasattr(self, "_starts"):
+            self._starts = set(self.res.starts)
+        return addr in self._starts
+
     def header_defined(self, addr):
         """Whether the annotated function at addr is defined in a header (an inline or template member)."""
         hit = self.entries.get(addr)
@@ -953,6 +1004,243 @@ class Program:
             want = want[:want.index(b"\0") + 1]
         return want
 
+    def placed(self, u, sym, addend, addr):
+        """Retail's address of a referent of ours that a misaligned site (an instruction of ours not at retail's
+        offset) couldn't place: a DATA annotation or a placement the unit's agreeing sites made (a .bss datum, a
+        function-local static, a section whose base is known), a vtable of config/vtables.txt, or, for read-only
+        data (a `static const float`, a vtable), the place retail's .rdata holds the same bytes (its pointers
+        resolved). None when none is known: the referent stays a poison address. addr is the function being
+        relocated: the unit's other functions are relocated once first, so their agreeing sites place what they
+        reference."""
+        for attempt in (0, 1):
+            got = self._placed(u, sym, addend)
+            if got is not None or attempt:
+                return got
+            self.warm(u, addr)
+        return None
+
+    def _placed(self, u, sym, addend):
+        if not sym.defined:
+            return self.vtable_listed(sym.name)
+        sec = u.obj.section(sym.section)
+        if sec.is_code:
+            return self.res.known(u, sym)
+        if sec.is_bss:
+            section_symbol = sym.name == sec.name
+            shift = addend if section_symbol else 0
+            hit = u.bss.get((sym.section, sym.value + shift))
+            if hit is not None:
+                return hit - shift
+            return self.res.known(u, sym)
+        got = self.res.known(u, sym)
+        if got is not None and self.holds_datum(u, sym, got):
+            return got
+        got = self.vtable_listed(sym.name)
+        if got is not None:
+            return got
+        if sec.flags & 0x80000000:
+            return None      # writable initialised data: no stand-in (another datum's copy would be written)
+        return self.readonly_copy(u, sym)
+
+    def holds_datum(self, u, sym, addr):
+        """Whether retail's bytes at addr are the datum's own (its relocation fields aside): a section base a
+        placement gave can still be wrong for a datum whose content differs (our value isn't retail's)."""
+        sec = u.obj.section(sym.section)
+        start, end = u.obj.extent(sym)
+        if end <= start:
+            return True
+        theirs = self.img.read(addr, end - start)
+        if theirs is None:
+            return False
+        fields = set()
+        for off, _, _ in sec.relocs:
+            if start <= off < end:
+                fields.update(range(off - start, off - start + 4))
+        mine = sec.data[start:end]
+        return all(mine[k] == theirs[k] for k in range(end - start) if k not in fields)
+
+    def vtable_listed(self, name):
+        """A vtable's address from config/vtables.txt (`??_7Class@@6B@`), or None."""
+        if not (name.startswith("??_7") and name.endswith("@@6B@")):
+            return None
+        if not hasattr(self, "_vtables"):
+            self._vtables = {}
+            path = decomp.CONFIG / "vtables.txt"
+            if path.exists():
+                for line in path.read_text(encoding="utf-8").splitlines():
+                    parts = line.split("#")[0].split()
+                    if len(parts) >= 2:
+                        try:
+                            self._vtables[parts[0]] = int(parts[1], 16)
+                        except ValueError:
+                            pass
+        cls = name[4:-5]
+        if "@" in cls:
+            return None      # a nested or template class: its listed name isn't the decorated one
+        return self._vtables.get(cls)
+
+    def readonly_copy(self, u, sym):
+        """The first 4-aligned place in retail's .rdata (then .data) whose bytes are a read-only datum's own, its
+        relocation fields matched against their resolved targets where those resolve and skipped where they
+        don't. Any copy reads the same."""
+        key = ("ro", u.name, sym.name)
+        if key in self.by_content:
+            return self.by_content[key]
+        import re
+        sec = u.obj.section(sym.section)
+        start, end = u.obj.extent(sym)
+        found = None
+        if end - start >= 4:
+            unres = {}
+            data, _ = self.res.relocate(u, sec, start, end, 0, unresolved=unres, trusted=lambda off: False)
+            fields = set()
+            for off, symidx, typ in sec.relocs:
+                if start <= off < end and (typ != coff.IMAGE_REL_I386_DIR32 or (off - start) in unres):
+                    fields.update(range(off - start, off - start + 4))
+            pattern = b"".join(b"." if k in fields else re.escape(bytes([data[k]])) for k in range(len(data)))
+            if len(fields) < len(data):
+                rx = re.compile(pattern, re.DOTALL)
+                for name, va, vsize, rawptr, rawsize in self.img.sections:
+                    if name not in (".rdata", ".data"):
+                        continue
+                    pos = rawptr
+                    while True:
+                        m = rx.search(self.img.data, pos, rawptr + rawsize)
+                        if m is None:
+                            break
+                        if (m.start() - rawptr) % 4 == 0:
+                            found = va + m.start() - rawptr
+                            break
+                        pos = m.start() + 1
+                    if found is not None:
+                        break
+        self.by_content[key] = found
+        return found
+
+    def by_shape(self, u, sec, relocs, start, data, addr, name):
+        """Retail's address of a data referent read at misaligned sites only, from the instructions' shape: each
+        instruction of ours that names it (its bytes, the address field aside) is looked for in retail's function,
+        and the addresses retail's instructions of that shape hold are intersected over every such site. One
+        address left, in retail's data sections and not one another referent of ours already has: that one
+        (a static-initialisation guard `or byte ptr [g], 1` / `test byte ptr [g], 1`)."""
+        own = [(off - start, symidx) for off, symidx, typ in relocs
+               if typ == coff.IMAGE_REL_I386_DIR32 and u.obj.symbols[symidx].name == name]
+        if not own:
+            return None
+        cap = self.extent(addr, max(0x400, 4 * len(data)))
+        retail = self.img.read(addr, cap - addr) or b""
+        mine = [(i.address, i.size) for i in cs().disasm(bytes(data), 0)]
+        theirs = [(i.address, i.size) for i in cs().disasm(retail, 0)]
+        candidates = None
+        for field, symidx in own:
+            head = next(((a, n) for a, n in mine if a <= field < a + n), None)
+            if head is None or field + 4 > head[0] + head[1]:
+                return None
+            a, n = head
+            rel = field - a
+            addend = struct.unpack_from("<i", sec.data, start + field)[0]
+            pat = bytes(data[a:a + rel]), bytes(data[a + rel + 4:a + n])
+            found = set()
+            for ra, rn in theirs:
+                if rn == n and retail[ra:ra + rel] == pat[0] and retail[ra + rel + 4:ra + n] == pat[1]:
+                    found.add((struct.unpack_from("<I", retail, ra + rel)[0] - addend) & 0xFFFFFFFF)
+            candidates = found if candidates is None else candidates & found
+            if not candidates:
+                return None
+        if candidates is None or len(candidates) != 1:
+            return None
+        value = next(iter(candidates))
+        sec_of = self.img.section_of(value)
+        if sec_of is None or sec_of[0] not in (".data", ".rdata", ".bss"):
+            return None
+        return value
+
+    def own_constant(self, u, sym):
+        """A compiler constant of ours (a string literal, a float) that retail holds nowhere: its bytes, placed in
+        a region of the tool's own beside our function, so a read of it reads its value (an address of it passed
+        or stored still compares as itself)."""
+        want = self.constant_bytes(u, sym)
+        if want is None:
+            return None
+        if not hasattr(self, "owndata"):
+            self.owndata, self._own_next = {}, 0
+        key = (u.name, sym.name)
+        hit = self.owndata.get(key)
+        if hit is None:
+            at = SCRATCH + SCRATCH_SIZE // 2 + self._own_next
+            if self._own_next + len(want) > SCRATCH_SIZE // 2:
+                return None
+            self._own_next += (len(want) + 15) & ~15
+            hit = self.owndata[key] = (at, want)
+        return hit[0]
+
+    def own_leaf(self, u, sym):
+        """A function of ours that retail has no copy of (a COMDAT inline retail expands everywhere: NiColorKey's
+        operator=) and that is a leaf: no relocation, no call. Its compiled bytes are placed beside our function
+        (own_constant's region) and run for real on our side, where retail runs the same statements inline; a
+        stub there would leave its object unwritten. Returns the address, else None."""
+        if not sym.defined or u.obj is None:
+            return None
+        sec = u.obj.section(sym.section)
+        if not sec.is_code:
+            return None
+        start, end = u.obj.function_extent(sym)
+        if end - start > LEAF_MAX or any(start <= r[0] < end for r in sec.relocs):
+            return None
+        body = bytes(sec.data[start:end])
+        if any(i.mnemonic == "call" or (i.mnemonic == "jmp" and i.operands and
+                                        i.operands[0].type != capstone.x86.X86_OP_IMM)
+               for i in cs().disasm(body, 0)):
+            return None
+        if not hasattr(self, "owndata"):
+            self.owndata, self._own_next = {}, 0
+        if not hasattr(self, "owncode"):
+            self.owncode = {}
+        key = (u.name, sym.name)
+        hit = self.owndata.get(key)
+        if hit is None:
+            at = SCRATCH + SCRATCH_SIZE // 2 + self._own_next
+            if self._own_next + len(body) > SCRATCH_SIZE // 2:
+                return None
+            self._own_next += (len(body) + 15) & ~15
+            hit = self.owndata[key] = (at, body)
+            self.owncode[at] = (at + len(body), sym.name)
+        return hit[0]
+
+    def owndata_bytes(self, at, a, n):
+        """n bytes at a inside the own-region block placed at at, or None."""
+        for start, raw in self.owndata.values():
+            if start == at and start <= a < start + len(raw):
+                return raw[a - start:a - start + n]
+        return None
+
+    def warm(self, u, addr):
+        """Relocate the unit's other functions once, each with its agreeing sites trusted, so the placements those
+        sites make (a section's base, a .bss datum) are known to this function's misaligned ones."""
+        done = getattr(self, "_warm", None)
+        if done is None:
+            done = self._warm = set()
+        if u.name in done:
+            return
+        done.add(u.name)
+        for e in u.entries:
+            if e.kind != "FUNCTION" or e.addr == addr:
+                continue
+            s = u.symbols.get(e.addr)
+            if s is None or u.obj is None:
+                continue
+            try:
+                sec = u.obj.section(s.section)
+                start, end = u.obj.function_extent(s)
+                relocs = [r for r in sec.relocs if start <= r[0] < end]
+                agree = self.res.agree.get((u.name, e.addr))
+                if agree is None:
+                    agree = decomp.agreeing_sites(sec.data[start:end], relocs, start,
+                                                  self.img.read(e.addr, end - start))
+                self.res.relocate(u, sec, start, end, e.addr, trusted=agree.__contains__)
+            except Exception:
+                continue
+
     def holds_constant(self, u, sym, addr):
         """Whether retail holds the constant's bytes at addr (always true for a datum that isn't one)."""
         want = self.constant_bytes(u, sym)
@@ -992,6 +1280,22 @@ class Program:
                 # the tree's vote came from sites that don't align with retail's (one function, misplaced by
                 # block layout): the constant goes where retail holds its bytes
                 canon = self.copy_by_content(u, u.obj.symbols[symidx])
+            symb = u.obj.symbols[symidx]
+            if site not in unresolved and symb.defined and not self.res.named(u, symb) and \
+                    self.constant_bytes(u, symb) is None and not u.obj.section(symb.section).is_code:
+                # a datum of the unit's own placed here by retail's dword at ours' offset (the first misaligned
+                # site places it; relocate undoes that placement when it returns, but the bytes keep it): only a
+                # placement that still stands (a DATA annotation, an agreeing site's) is the datum's address
+                addend = struct.unpack_from("<i", sec.data, off)[0]
+                known = self._placed(u, symb, addend)
+                if known is None:
+                    unresolved[site] = name
+                else:
+                    value = (known + addend) & 0xFFFFFFFF
+                    if typ == coff.IMAGE_REL_I386_REL32:
+                        value = (value - (site + 4)) & 0xFFFFFFFF
+                    struct.pack_into("<I", data, i, value)
+                    continue
             if site not in unresolved:
                 # resolved; but a compiler constant's address read at a site that isn't retail's own can be
                 # retail's dword at ours' offset: the tree's one address for the name (decide_copies) is the datum
@@ -1007,6 +1311,15 @@ class Program:
             where = sorted(self.addresses.get(name, ()))
             target = where[0] if where else canon if canon is not None else \
                 self.copy_by_content(u, u.obj.symbols[symidx])
+            if target is None:
+                addend = struct.unpack_from("<i", sec.data, off)[0]
+                target = self.placed(u, u.obj.symbols[symidx], addend, e.addr)
+            if target is None and typ == coff.IMAGE_REL_I386_DIR32:
+                target = self.by_shape(u, sec, relocs, start, data, addr, name)
+            if target is None:
+                target = self.own_constant(u, u.obj.symbols[symidx])
+            if target is None and typ == coff.IMAGE_REL_I386_REL32:
+                target = self.own_leaf(u, u.obj.symbols[symidx])
             if target is None:
                 k = poison.setdefault(name, len(poison))
                 target = POISON + 0x1000 * k
@@ -1056,7 +1369,17 @@ class Run:
         self.unknown_sites = []  # return addresses of the calls whose pop was a guess, in order
         self.occurrence = Counter()  # call key -> calls of it so far (the stub answers' key)
         self.weak = None         # the first call passed a stack pointer to something the stub can't fill
+        self.eh_names = {}       # EH state -> its number by first appearance (Emu._eh_state)
         self.valid = True
+        self.fault_at = None     # the address of a fault below NULL_LIMIT, and the blocks run before it
+        self.fault_blocks = 0
+        self.fault_origin = None # where the NULL (or small) pointer of that fault came from (Emu._fault_origin)
+        # boundary-directed inputs (Checker.follow_ups), recorded on retail's side only
+        self.answers = []        # [(seq, key, nth, eax, st0)] what the stubs answered, in order
+        self.loads = None        # {size: {value: (address, seq)}} the last place each value was read from
+        self.cmps = None         # {site: [observation]} the compares of the function's own code (Emu._on_cmp)
+        self.cmp_count = Counter()
+        self.seq = 0
 
 
 class Emu:
@@ -1158,6 +1481,9 @@ class Emu:
             return False
         if addr < NULL_LIMIT and not self.ctx.nullmap:
             run.outcome = "fault"
+            run.fault_at, run.fault_blocks = addr, run.blocks
+            if run.loads is not None:
+                run.fault_origin = self._fault_origin(uc)
             run.detail = "%s at 0x%X" % ({U.UC_MEM_READ_UNMAPPED: "read", U.UC_MEM_WRITE_UNMAPPED: "write",
                                            U.UC_MEM_FETCH_UNMAPPED: "fetch"}.get(access, "access"), addr)
             return False
@@ -1184,12 +1510,26 @@ class Emu:
         except U.UcError:
             return False
         self.lazy.add(p)
-        uc.mem_write(p, got if got is not None else page_content(self.ctx.seed, p, self.ctx.profile))
+        if got is None:
+            got = page_content(self.ctx.seed, p, self.ctx.profile)
+            if self.ctx.sentinel16:
+                # one halfword in eight is the terminator (Checker.setup's sentinel16), at the same places on both
+                # sides: a seeded index list ends within a few entries, as the game's data always does
+                g = np.random.default_rng(mix(self.ctx.seed, p, 0x5E) & 0xFFFFFFFFFFFFFFFF)
+                halves = np.frombuffer(got, dtype="<u2").copy()
+                halves[g.random(len(halves)) < 0.125] = 0xFFFF
+                got = halves.tobytes()
+        uc.mem_write(p, got)
+        for a, raw in self.ctx.mem_over:
+            if p <= a < p + PAGE:     # a follow-up trial's input in a page mapped on first touch
+                uc.mem_write(a, raw[:p + PAGE - a])
         return True
 
     def _write(self, uc, access, addr, size, value, _):
         if STACK_LO <= addr < STACK_HI:
             ctx = self.ctx
+            if ctx.eh_slot is None and size == 4 and uc.reg_read(X.UC_X86_REG_EIP) == ctx.eh_push:
+                ctx.eh_slot = addr        # the frame setup's `push -1`: the EH state's slot
             if uc.reg_read(X.UC_X86_REG_EIP) not in ctx.alloc_pushes:
                 ctx.stack_def.update(range(addr, addr + size))
             if ctx.fp_store():
@@ -1267,6 +1607,7 @@ class Emu:
         ctx = self.ctx
         run = self.run
         run.blocks += 1
+        ctx.arrived.add(addr)
         if run.blocks > self.block_budget and run.outcome == "ok":
             run.outcome = "budget"
             run.detail = "%d blocks" % self.block_budget
@@ -1319,8 +1660,14 @@ class Emu:
             return
         for lo, hi in ctx.real_ranges:
             if lo <= addr < hi and (addr not in ctx.boundary or addr in ctx.real_entries):
+                if addr in ctx.real_entries and addr not in ctx.setup_real and addr == lo:
+                    self._note_real(uc, addr)
                 return
         body = self.prog.inline_body(addr) if self.text_lo <= addr < self.text_hi else None
+        if body is not None and not self._known_entry(uc, addr):
+            # a pointer the trial seeded (a vtable slot) that lands inside retail's .text: mid-function bytes, not a
+            # callee; stubbed like any unknown call
+            body = None
         if body is not None and self._return_address_ok(uc):
             # an inline the source defines in a header (one side may expand it): its body runs for real on both
             # sides, wherever it is called from, so an inline boundary is not a behaviour difference
@@ -1328,10 +1675,240 @@ class Emu:
             ctx.real_ranges.append((lo, hi))
             ctx.real_entries.add(addr)
             ctx.listings.append((lo, hi, lst))
+            self._note_real(uc, addr)
             return
         self._call(uc, addr)
 
     # --- a call ----------------------------------------------------------------
+
+    # --- boundary-directed inputs: what the compares saw (retail's side) -----------------------------------------
+
+    def _on_read(self, uc, access, addr, size, value, _):
+        """A read outside the stack and the code: the last address each value came from (value matching)."""
+        if STACK_LO <= addr < STACK_HI or self.text_lo <= addr < self.text_hi or STUBS <= addr < STUBS + STUBS_SIZE \
+                or size not in (1, 2, 4, 8):
+            return
+        run = self.run
+        per = run.loads[size]
+        if len(per) > 1 << 16:
+            return
+        try:
+            raw = bytes(uc.mem_read(addr, size))
+        except U.UcError:
+            return
+        run.seq += 1
+        per[int.from_bytes(raw, "little")] = (addr, run.seq)
+
+    def _reg(self, uc, name):
+        r = REG_IDS.get(name)
+        if r is None:
+            r = REG_IDS[name] = getattr(X, "UC_X86_REG_" + name.upper(), None)
+        return uc.reg_read(r) if r is not None else None
+
+    def _st(self, uc, i):
+        """st(i) as a Python float."""
+        top = (uc.reg_read(X.UC_X86_REG_FPSW) >> 11) & 7
+        mant, exp = uc.reg_read(getattr(X, "UC_X86_REG_FP%d" % ((top + i) & 7)))
+        sign, e = exp >> 15, exp & 0x7FFF
+        if e == 0x7FFF:
+            v = float("nan") if mant & ((1 << 63) - 1) else float("inf")
+        elif mant == 0:
+            v = 0.0
+        else:
+            try:
+                v = math.ldexp(mant, e - 16383 - 63)
+            except OverflowError:
+                v = float("inf")
+        return -v if sign else v
+
+    def _operand(self, uc, ins, op):
+        """(value, size, origin or None) of an integer operand before the instruction runs."""
+        if op.type == capstone.x86.X86_OP_IMM:
+            return op.imm & ((1 << (8 * op.size)) - 1) if op.size else op.imm & 0xFFFFFFFF, op.size or 4, None
+        if op.type == capstone.x86.X86_OP_REG:
+            v = self._reg(uc, ins.reg_name(op.reg))
+            if v is None:
+                return None, op.size, None
+            return v, op.size, self._origin(v, op.size)
+        if op.type == capstone.x86.X86_OP_MEM:
+            a = self._address(uc, ins, op)
+            if a is None:
+                return None, op.size, None
+            try:
+                v = int.from_bytes(bytes(uc.mem_read(a, op.size)), "little")
+            except U.UcError:
+                return None, op.size, None
+            return v, op.size, self._mem_origin(a, op.size, v)
+        return None, op.size, None
+
+    def _address(self, uc, ins, op):
+        m = op.mem
+        if m.segment != 0:
+            return None
+        a = m.disp
+        if m.base:
+            a += self._reg(uc, ins.reg_name(m.base)) or 0
+        if m.index:
+            a += (self._reg(uc, ins.reg_name(m.index)) or 0) * m.scale
+        return a & 0xFFFFFFFF
+
+    def _mem_origin(self, a, size, v):
+        """A memory operand is its own input when the run hasn't written it and it isn't the stack or the code."""
+        run = self.run
+        if STACK_LO <= a < STACK_HI or self.text_lo <= a < self.text_hi or (a < NULL_LIMIT and not self.ctx.nullmap):
+            return self._origin(v, size)
+        if any(a + k in run.writes for k in range(size)):
+            return self._origin(v, size)
+        return ("mem", a, size)
+
+    def _origin(self, v, size):
+        """Where a value the code compares came from, by value matching: the most recent read of it outside the
+        stack, else the most recent stub answer, else a stack argument or `this`. None when it is nowhere."""
+        run, ctx = self.run, self.ctx
+        best = None
+        mask = (1 << (8 * size)) - 1 if size < 8 else (1 << 64) - 1
+        for s in (size, 4, 2, 1) if size <= 4 else (size,):
+            if s < size:
+                continue
+            hit = run.loads.get(s, {}).get(v)
+            if hit is not None and (best is None or hit[1] > best[0]):
+                best = (hit[1], ("mem", hit[0], s))
+        if size <= 4:
+            for s in (1, 2):
+                if s > size and v <= (1 << (8 * s)) - 1:
+                    hit = run.loads.get(s, {}).get(v)       # movzx: a narrower read widened
+                    if hit is not None and (best is None or hit[1] > best[0]):
+                        best = (hit[1], ("mem", hit[0], s))
+        for seq, key, nth, eax, _ in reversed(run.answers):
+            if (eax & mask) == v:
+                if best is None or seq > best[0]:
+                    best = (seq, ("ret", key, nth))
+                break
+        if best is not None:
+            return best[1]
+        if size <= 4:
+            for k, a in enumerate(ctx.args):
+                if (a & mask) == v:
+                    return ("arg", k)
+            if (ctx.regs[2] & mask) == v:
+                return ("reg", 2)
+        return None
+
+    def _fp_origin(self, x):
+        """Where an x87 value came from: a float or double read, an argument's bits, a stub's st0 answer."""
+        run, ctx = self.run, self.ctx
+        best = None
+        cands = []
+        try:
+            b32 = struct.unpack("<I", struct.pack("<f", x))[0]
+            if struct.unpack("<f", struct.pack("<I", b32))[0] == x:
+                cands.append((b32, 4))
+        except (OverflowError, struct.error):
+            pass
+        cands.append((struct.unpack("<Q", struct.pack("<d", x))[0], 8))
+        for bits, s in cands:
+            hit = run.loads.get(s, {}).get(bits)
+            if hit is not None and (best is None or hit[1] > best[0]):
+                best = (hit[1], ("mem", hit[0], s))
+        for seq, key, nth, _, st0 in reversed(run.answers):
+            if st0 is not None and st0 == x:
+                if best is None or seq > best[0]:
+                    best = (seq, ("ret0", key, nth))
+                break
+        if best is not None:
+            return best[1]
+        if cands[0][1] == 4:
+            for k, a in enumerate(ctx.args):
+                if a == cands[0][0]:
+                    return ("arg", k)
+        return None
+
+    def _fault_origin(self, uc):
+        """Where the pointer of a faulting access below NULL_LIMIT came from: the base register of the faulting
+        instruction's memory operand, by value matching (an argument, a field read, a stub's answer)."""
+        try:
+            pc = uc.reg_read(X.UC_X86_REG_EIP)
+            ins = next(cs().disasm(bytes(uc.mem_read(pc, 16)), pc, 1), None)
+        except U.UcError:
+            return None
+        if ins is None:
+            return None
+        for op in ins.operands:
+            if op.type == capstone.x86.X86_OP_MEM and op.mem.base and op.mem.segment == 0:
+                v = self._reg(uc, ins.reg_name(op.mem.base))
+                if v is not None and v < NULL_LIMIT:
+                    return self._origin(v, 4)
+        return None
+
+    def _on_cmp(self, uc, address, size, _):
+        """A compare of the function's own code (CmpSite): its operands' values and, by value matching, where the
+        varying one came from; kept per site (the first few per run) with how often the site ran."""
+        run = self.run
+        if run is None or run.cmps is None:
+            return
+        site = self.ctx.sites.get(address)
+        if site is None:
+            return
+        run.cmp_count[address] += 1
+        obs = run.cmps.setdefault(address, [])
+        n = run.cmp_count[address]
+        if len(obs) >= 4 and n not in (16, 64, 256):
+            return
+        ins = site.ins
+        try:
+            if site.kind == "fp":
+                a = self._st(uc, 0)
+                m = ins.mnemonic
+                if m == "ftst":
+                    b, bsize = 0.0, 8
+                elif ins.operands and ins.operands[-1].type == capstone.x86.X86_OP_MEM:
+                    op = ins.operands[-1]
+                    addr = self._address(uc, ins, op)
+                    raw = bytes(uc.mem_read(addr, op.size))
+                    if m.startswith("fi"):
+                        b = float(int.from_bytes(raw, "little", signed=True))
+                    else:
+                        b = as_float(raw)
+                    bsize = op.size
+                elif ins.operands and ins.operands[-1].type == capstone.x86.X86_OP_REG and \
+                        ins.reg_name(ins.operands[-1].reg) not in ("st(0)",):
+                    b, bsize = self._st(uc, int(ins.reg_name(ins.operands[-1].reg)[3:-1])), 8
+                else:
+                    b, bsize = self._st(uc, 1), 8
+                if b is None or math.isnan(a) or math.isnan(b):
+                    return
+                obs.append(("fp", a, self._fp_origin(a), b, bsize))
+            else:
+                ops = ins.operands
+                if len(ops) != 2:
+                    return
+                va, sa, oa = self._operand(uc, ins, ops[0])
+                vb, sb, ob = self._operand(uc, ins, ops[1])
+                if va is None or vb is None:
+                    return
+                if site.offset and oa is None:
+                    # a switch lowered to `sub eax, A; je; sub eax, B; jne`: the register holds the input less the
+                    # earlier subtractions
+                    mask = (1 << (8 * sa)) - 1
+                    va, vb = (va + site.offset) & mask, (vb + site.offset) & mask
+                    oa = self._origin(va, sa)
+                same = ops[0].type == capstone.x86.X86_OP_REG and ops[1].type == capstone.x86.X86_OP_REG and \
+                    ops[0].reg == ops[1].reg
+                obs.append((site.kind if not same else "zero", va, oa, vb, ob, sa))
+        except (U.UcError, ValueError, TypeError, struct.error):
+            return
+
+    def _known_entry(self, uc, addr):
+        """Whether addr is a function's entry: an annotated or listed start, or the target of the direct call
+        (`call rel32`) that came here. An address reached through a pointer read from seeded memory is neither."""
+        if self.prog.is_start(addr):
+            return True
+        try:
+            ret = struct.unpack("<I", uc.mem_read(uc.reg_read(X.UC_X86_REG_ESP), 4))[0]
+            raw = bytes(uc.mem_read(ret - 5, 5))
+        except U.UcError:
+            return False
+        return raw[0] == 0xE8 and (ret + struct.unpack_from("<i", raw, 1)[0]) & 0xFFFFFFFF == addr
 
     def _return_address_ok(self, uc):
         """Whether [esp] is a return into code a call could have come from: the function, a real callee or the
@@ -1356,6 +1933,10 @@ class Emu:
             run.detail = "control left through a return to 0x%X (a callee's pop was wrong)" % target
             uc.emu_stop()
             return
+        if ctx.side == "ours" and ctx.lo <= target < ctx.hi:
+            # a call to our own code (recursion through a pointer the function stored: its own address, rebased
+            # into the scratch region): the same callee as retail's call to the function's retail address
+            target = ctx.home + (target - ctx.lo)
         slot = prog.stub_slot.get(target)
         if slot is None and prog.img.text[1] <= target < self.text_hi:
             slot = prog.import_thunk(target)
@@ -1365,7 +1946,7 @@ class Emu:
             pop = sig.argbytes if sig.conv == "__stdcall" else (0 if sig.conv == "__cdecl" else None)
             fl, thiscall, name = False, False, prog.names.get(slot)
             argbytes = sig.argbytes
-        elif self.text_lo <= target < self.text_hi:
+        elif self.text_lo <= target < self.text_hi and self._known_entry(uc, target):
             name = prog.names.get(target)
             key = "0x%X" % target
             sig = prog.signature(target)
@@ -1377,7 +1958,8 @@ class Emu:
             argbytes = sig.argbytes if sig.argbytes is not None else (pop if pop else None)
         else:
             name = None
-            key = "ind:0x%X" % target      # a virtual call through memory the trial seeded
+            key = "ind:0x%X" % target      # a virtual call through memory the trial seeded (also one that lands
+            # inside retail's .text at no known entry: what its bytes there pop says nothing)
             pop = None
             fl = None
             thiscall = None                # decided from the call site below
@@ -1420,20 +2002,9 @@ class Emu:
             fpw = ctx.stack_fp.get(a)
             args.append(self.canon(v, fpw[1] if fpw else None))
         ecx = self.canon(uc.reg_read(X.UC_X86_REG_ECX)) if thiscall else None
-        # what memory changed since the previous call (the state at each call agrees in two runs exactly when
-        # every such change does)
-        delta = []
-        for a in run.dirty:
-            if a < NULL_LIMIT:
-                continue      # the low 64 KB (net_changes)
-            old, new = run.writes[a]
-            if new != run.at_call.get(a, old):
-                delta.append((a, new))
-                run.at_call[a] = new
-        run.dirty = set()
-        snap = tuple(sorted(delta))
+        snap = self._snapshot()
         k = len(run.calls)
-        run.calls.append((key, ecx, tuple(args), snap, name))
+        run.calls.append((key, ecx, tuple(args), snap, name, self._eh_state(retaddr)))
         # the answer depends on the callee and how many times it was called before, not on the global order:
         # a call one side makes and the other doesn't shifts no later answer
         nth = run.occurrence[key]
@@ -1460,15 +2031,97 @@ class Emu:
         else:
             eax = rng.choice(ctx.consts) if ctx.consts and rng.random() < 0.2 else structured(rng)
             edx = structured(rng)
+        if ctx.rtti and not model and (key.startswith("ind:") or (name and "GetRTTI" in name)) and \
+                rng.random() < 0.4:
+            # a virtual GetRTTI (slot 0 of NiObject): an RTTI the code tests for. Decided by the call's key and
+            # occurrence only, never by what one side's call site looks like (an inline NiIsKindOf loop on one
+            # side, a NiObject::IsKindOf call that runs for real on the other)
+            eax = rng.choice(ctx.rtti)
         if hidden is not None:
             eax = hidden      # a class returned by value: the callee returns its buffer
+        elif thiscall and slot is None and name and returns_this(name, sig):
+            eax = uc.reg_read(X.UC_X86_REG_ECX)   # a constructor or `return *this`: the object itself
+        over = ctx.ret_over.get((key, nth))
+        if over is not None:
+            eax = over                     # a follow-up trial's answer (Checker.follow_ups)
         uc.mem_write(RET_EAX, struct.pack("<II", eax, edx))
+        val = None
         if fl:
             r = rng.random()
             val = rng.choice([0.0, 1.0, -1.0, 0.5, 2.0, 10.0]) if r < 0.4 else rng.uniform(-100.0, 100.0)
+            val = ctx.ret0_over.get((key, nth), val)
             uc.mem_write(RET_ST0, struct.pack("<d", val))
+        if run.loads is not None:
+            run.seq += 1
+            run.answers.append((run.seq, key, nth, eax, val))
         pop = pop if 0 <= pop <= MAX_POP and pop % 4 == 0 else 0
         uc.reg_write(X.UC_X86_REG_EIP, self.stub_at[(pop, bool(fl))])
+
+    def _snapshot(self):
+        """What memory changed since the previous call (the state at each call agrees in two runs exactly when
+        every such change does)."""
+        run = self.run
+        delta = []
+        for a in run.dirty:
+            if a < NULL_LIMIT:
+                continue      # the low 64 KB (net_changes)
+            old, new = run.writes[a]
+            if new != run.at_call.get(a, old):
+                delta.append((a, new))
+                run.at_call[a] = new
+        run.dirty = set()
+        return tuple(sorted(delta))
+
+    def _eh_state(self, retaddr=None):
+        """The function's EH state (the trylevel its frame setup's `push -1` put on the stack) at a call, renumbered
+        by first appearance in the run (-1 stays -1): two compilations may number the same states differently, but
+        a call made in another state, or before the state its object needs, is a difference. None without EH, and
+        for a call made from a real callee's body (retaddr outside the function): the other side may have expanded
+        that callee, and its calls then run in the function's own states (an inline AllocNode's new, a ??_G's
+        deletes), which says nothing about the function's objects."""
+        ctx, run = self.ctx, self.run
+        if ctx.eh_slot is None:
+            return None
+        if retaddr is not None and not ctx.lo <= retaddr < ctx.hi:
+            return None
+        v = struct.unpack("<I", self.uc.mem_read(ctx.eh_slot, 4))[0]
+        if v == 0xFFFFFFFF:
+            return -1
+        return run.eh_names.setdefault(v, len(run.eh_names))
+
+    def _note_real(self, uc, target):
+        """A direct call from the function itself into a callee that runs for real (a leaf, a header inline both
+        sides call): recorded like a stubbed call (the size a scalar deleting destructor passes its pool's
+        allocator, the arguments of a setter), then run."""
+        ctx, run, prog = self.ctx, self.run, self.prog
+        esp = uc.reg_read(X.UC_X86_REG_ESP)
+        try:
+            retaddr = struct.unpack("<I", uc.mem_read(esp, 4))[0]
+        except U.UcError:
+            return
+        if not ctx.lo <= retaddr < ctx.hi:
+            return          # called from a real callee's body, which the other side may have expanded
+        if prog.header_defined(target):
+            return          # an inline one side may expand at some of its sites and call at others
+        name = prog.names.get(target)
+        sig = prog.signature(target)
+        argbytes = sig.argbytes if sig.argbytes is not None else prog.pop_of(target)
+        if argbytes is None:
+            lst = ctx.listing_for(retaddr)
+            argbytes = (lst.estimate(retaddr) if lst else 0) or 0
+        n = min(argbytes, MAX_POP) // 4
+        raw = bytes(uc.mem_read(esp + 4, 4 * n)) if n else b""
+        masks = arg_masks(sig) if name else []
+        args = []
+        for k in range(n):
+            v = struct.unpack_from("<I", raw, 4 * k)[0]
+            if k < len(masks):
+                v &= masks[k]
+            fpw = ctx.stack_fp.get(esp + 4 + 4 * k)
+            args.append(self.canon(v, fpw[1] if fpw else None))
+        thiscall = sig.conv == "__thiscall" if sig.conv else thiscall_like(prog.code, target)
+        ecx = self.canon(uc.reg_read(X.UC_X86_REG_ECX)) if thiscall else None
+        run.calls.append(("real:0x%X" % target, ecx, tuple(args), self._snapshot(), name, self._eh_state()))
 
     def _fill_outputs(self, uc, k, esp, raw, sig):
         """A stub's writes through the stack pointers it is passed: a known pointee gets values drawn from
@@ -1538,6 +2191,7 @@ class Emu:
         self.ctx = ctx
         run = self.run = Run()
         ctx.entered = False
+        ctx.eh_slot = None
         ctx.stack_fp = {}
         ctx.crt_stack = []
         ctx.stack_def = set(range(ESP0, ESP0 + 4 + 4 * len(ctx.args)))
@@ -1579,6 +2233,25 @@ class Emu:
             uc.reg_write(r, v)
         uc.reg_write(X.UC_X86_REG_ESP, ESP0)
         uc.reg_write(X.UC_X86_REG_EFLAGS, 0x202)
+        # a follow-up trial's inputs in memory that is already mapped (the heap, the allocator's blocks, .data
+        # and .bss); a page mapped on first touch takes its own in _map_lazy
+        saved_over = []
+        for a, raw in ctx.mem_over:
+            try:
+                saved_over.append((a, bytes(uc.mem_read(a, len(raw)))))
+                uc.mem_write(a, raw)
+            except U.UcError:
+                pass
+        hooks = []
+        if ctx.record:
+            run.loads, run.cmps = {1: {}, 2: {}, 4: {}, 8: {}}, {}
+            # reads outside the stack and the image's code only (a callback per local's read costs most)
+            cuts = sorted([(STACK_LO, STACK_HI), (self.text_lo, self.text_hi)])
+            lo = 0
+            for a, b in cuts + [(1 << 32, 1 << 32)]:
+                if a > lo:
+                    hooks.append(uc.hook_add(U.UC_HOOK_MEM_READ, self._on_read, begin=lo, end=a - 1))
+                lo = max(lo, b)
         self.block_budget = budget
         self.resume_pc = None
         pc = INIT
@@ -1630,6 +2303,8 @@ class Emu:
             run.saved = tuple(uc.reg_read(r) for r in CALLEE_SAVED)
             run.esp = uc.reg_read(X.UC_X86_REG_ESP) - ESP0
             run.valid = run.saved == tuple(regs[k] for k in (1, 4, 5, 6)) and run.esp == ctx.expect_esp
+        for h in hooks:
+            uc.hook_del(h)
         # restore memory
         for a, (old, _) in run.writes.items():
             if (a & ~(PAGE - 1)) not in self.lazy:
@@ -1637,6 +2312,8 @@ class Emu:
                     uc.mem_write(a, bytes([old]))
                 except U.UcError:
                     pass
+        for a, raw in saved_over:
+            uc.mem_write(a, raw)
         for p in self.lazy:
             uc.mem_unmap(p, PAGE)
         self.lazy = set()
@@ -1649,6 +2326,7 @@ class Context:
     def __init__(self, side, entry, lo, hi, listings, boundary, real_ranges, real_entries, poison, expect_esp):
         self.side = side
         self.entry = entry
+        self.home = entry                 # the function's retail address (ours: set by Checker.setup)
         self.lo, self.hi = lo, hi
         self.listings = listings          # [(lo, hi, Listing)]
         self.boundary = boundary
@@ -1661,6 +2339,26 @@ class Context:
         self.emu = None
         self.cover = set()                # (block address, size) of the function's own blocks executed
         self.consts = []                  # the immediates the two codes compare against (Checker.setup)
+        self.sentinel16 = False           # the code walks to a 0xFFFF halfword (Checker.setup, Emu._map_lazy)
+        self.rtti = []                    # the RTTI objects the codes name (Checker.setup)
+        self.record = False               # record the compares and reads (retail's side, for the follow-ups)
+        self.arrived = set()              # every block start any run of this side reached (follow_ups)
+        self.eh_push = None               # the frame setup's `push -1` (Checker.setup) and the slot it wrote
+        self.eh_slot = None
+        head = listings[0][2].ins[:6] if listings else []
+        if any(i.mnemonic == "mov" and "fs:" in i.op_str for i in head):
+            # the frame setup's `push -1` itself, the trylevel: VC6 emits both `push -1; push handler; mov eax,
+            # fs:[0]` and `mov eax, fs:[0]; push -1; push handler`, so the push is found by its value, not its place
+            for k in range(len(head) - 1):
+                op = head[k].operands[0] if head[k].mnemonic == "push" and head[k].operands else None
+                if op is not None and op.type == capstone.x86.X86_OP_IMM and \
+                        (op.imm & 0xFFFFFFFF) == 0xFFFFFFFF and head[k + 1].mnemonic == "push":
+                    self.eh_push = head[k].address
+                    break
+        self.sites = {}                   # {address: CmpSite} the compares recorded (Checker.setup)
+        self.mem_over = []                # a follow-up trial's inputs: [(address, bytes)] in memory,
+        self.ret_over = {}                # {(call key, occurrence): eax} stub answers,
+        self.ret0_over = {}               # {(call key, occurrence): float} st0 answers
         self.crt_entries = set()          # the real callees that are CRT helpers (their callees run for real)
         self.stack_def = set()            # the stack bytes written this run (_read_stack)
         self.alloc_pushes = set()         # `push ecx` and the like that only allocate a frame slot
@@ -1669,11 +2367,17 @@ class Context:
         self.crt_stack = []
 
     def coverage(self):
-        """The fraction of the function's bytes the trials executed."""
+        """The fraction of the function's instruction bytes (what recursive descent finds from its entry: not the
+        fill after it, not a jump table) the trials executed."""
+        code = set()
+        for i in self.listings[0][2].ins:
+            code.update(range(i.address, i.address + i.size))
+        if not code:
+            code = set(range(self.lo, self.hi))
         covered = set()
         for a, n in self.cover:
             covered.update(range(a, min(a + n, self.hi)))
-        return len(covered) / max(1, self.hi - self.lo)
+        return len(covered & code) / max(1, len(code))
 
     def listing_for(self, retaddr):
         for lo, hi, lst in self.listings:
@@ -1802,6 +2506,26 @@ def net_changes(run):
 
 
 def compare_runs(r, o, kind):
+    """(verdict, detail): verdict "same", "same~", "differs", or "eh" when the runs agree but some call was made
+    in another EH state (only an exception thrown there would behave differently: reported as differs?)."""
+    verdict, detail = compare_behaviour(r, o, kind)
+    if verdict.startswith("same"):
+        at = compare_runs.at
+        # the states are paired, not compared by number: a state one side reaches only around a callee it expands
+        # (an inline constructor's partial-construction state) shifts the other's numbering by first appearance, so
+        # a difference is a state paired with two different states of the other side (-1 only with -1)
+        r2o, o2r = {}, {}
+        for k, (cr, co) in enumerate(zip(r.calls, o.calls)):
+            a, b = cr[5], co[5]
+            if a is None or b is None:
+                continue
+            if (a == -1) != (b == -1) or r2o.setdefault(a, b) != b or o2r.setdefault(b, a) != a:
+                compare_runs.at = at
+                return "eh", "call %d to %s: EH state retail %s, ours %s" % (k, label(cr), a, b)
+    return verdict, detail
+
+
+def compare_behaviour(r, o, kind):
     """(verdict, detail): verdict "same", "same~" or "differs". compare_runs.at is left at the index of the call
     the difference shows at (the number of calls when it shows after the last)."""
     tol = False
@@ -1879,6 +2603,21 @@ def compare_runs(r, o, kind):
     return ("same~" if tol else "same"), ""
 
 
+def copied_float_close(hr, ho):
+    """Whether two dwords (hex text, "??" for an unknown byte) are one float a few ULPs apart, though no x87 store
+    wrote them here: a callee that runs for real (SetVelocity) copies a float with integer moves, which drops the
+    x87 store's mark, and a 1-ULP rounding difference one side's 80-bit register kept then arrives as an integer
+    store. Only a float of moderate magnitude (2^-24 to 2^24), the same sign and exponent, and at most 16 ULPs: a
+    counter or a pointer is no such float (an integer that size reads as one only above 0x33800000)."""
+    if "?" in hr or "?" in ho:
+        return False
+    x, y = int(hr, 16), int(ho, 16)
+    if x >> 23 != y >> 23:
+        return False
+    exponent = (x >> 23) & 0xFF
+    return 0x67 <= exponent <= 0x97 and abs(x - y) <= 16
+
+
 def mem_detail(a, nr, no, r, o, where):
     """The difference at byte a, or "~" when the x87 stores there agree within tolerance."""
     fr, fo = r.fp.get(a), o.fp.get(a)
@@ -1901,6 +2640,8 @@ def mem_detail(a, nr, no, r, o, where):
             vals.append("??" if b is None else "%02X" % b)
         return "".join(reversed(vals))
     wr, wo = a in r.writes, a in o.writes
+    if wr and wo and copied_float_close(show(nr, r), show(no, o)):
+        return "~"
     what = "written by both" if wr and wo else ("written only by retail" if wr else "written only by ours")
     return "%s at 0x%X (%s): retail %s, ours %s" % (where, a, what, show(nr, r), show(no, o))
 
@@ -1918,9 +2659,13 @@ def label(c):
 # one function
 
 class Checker:
-    def __init__(self, prog, trials=24, seed=1, budget=10000, fpcw=0x027F):
+    def __init__(self, prog, trials=24, seed=1, budget=10000, fpcw=0x027F, follow=FOLLOW, min_reach=MIN_REACH):
         self.prog = prog
         self.trials = trials
+        self.follow = follow      # follow-up trials per function (boundary-directed inputs; 0: none)
+        self.min_reach = min_reach  # an equivalence whose reach on a side is below it is weak
+        if type(self).inputs is not Checker.inputs:
+            self.follow = 0       # a subclass with inputs of its own (tools/replay.py's captured calls) runs them as is
         self.seed = seed
         self.budget = budget
         self.emu = Emu(prog, fpcw)
@@ -1974,11 +2719,25 @@ class Checker:
         ctx_r = Context("retail", addr, addr, max(r_hi, addr + 1), [(addr, r_hi, rlist)] + listings_extra,
                         boundary - {addr} | ({addr} if addr in cr else set()), real_ranges, real, {}, expect)
         ctx_r.boundary = (boundary - {addr}) | {addr}
+        # our leaves retail has no copy of (Program.own_leaf) run for real on our side; retail runs them inline,
+        # so they are in setup_real and no call to them is recorded
+        o_ranges, o_real, o_listings = list(real_ranges), set(real), list(listings_extra)
+        for at, (hi, _) in getattr(prog, "owncode", {}).items():
+            leaf = Code(lambda a, n, at=at: prog.owndata_bytes(at, a, n))
+            seen, _, _, _ = explore(leaf, at, hi, 200)
+            o_ranges.append((at, hi))
+            o_real.add(at)
+            o_listings.append((at, hi, Listing(seen)))
         ctx_o = Context("ours", SCRATCH, SCRATCH, SCRATCH + len(scratch),
-                        [(SCRATCH, SCRATCH + len(scratch), olist)] + listings_extra,
-                        set(boundary) | {addr, SCRATCH}, real_ranges, real, {k & ~0xFFF: v for k, v in poison.items()},
-                        expect)
+                        [(SCRATCH, SCRATCH + len(scratch), olist)] + o_listings,
+                        set(boundary) | {addr, SCRATCH}, o_ranges, o_real,
+                        {k & ~0xFFF: v for k, v in poison.items()}, expect)
         crt = {t for t in real if prog.names.get(t) in REAL_NAMES}
+        ctx_o.home = addr
+        ctx_r.sites = compare_sites(rlist, prog.img.read)
+        for _, _, lst in listings_extra:
+            # a real callee's compares (an out-of-line IsKindOf's loop)
+            ctx_r.sites.update(compare_sites(lst, prog.img.read))
         for c in (ctx_r, ctx_o):
             c.emu = self.emu
             c.crt_entries = crt
@@ -1992,10 +2751,43 @@ class Checker:
                     v = i.operands[1].imm & 0xFFFFFFFF
                     if v not in (0, 1, 0xFFFFFFFF):
                         consts.add(v)
+        # a switch lowered to subtractions (`sub eax, 0x812E; je ...; sub eax, 0x17`) or to a bounded jump table
+        # (`add eax, -0x812F; cmp eax, 0x10; ja default; jmp [eax*4 + table]`): the input values that select
+        # its cases, not the constants as written
+        for site in compare_sites(rlist).values():
+            if site.offset and len(site.ins.operands) == 2 and site.ins.operands[1].type == capstone.x86.X86_OP_IMM:
+                imm = site.ins.operands[1].imm & 0xFFFFFFFF
+                cases = range(min(imm, 63) + 1) if site.ins.mnemonic == "cmp" else (imm,)
+                for k in cases:
+                    consts.add((site.offset + k) & 0xFFFFFFFF)
         exact = sorted(consts)[:128]       # each constant three times, its neighbours once
         consts = exact * 3 + sorted({(v + d) & 0xFFFFFFFF for v in exact for d in (1, -1)})
+        # the RTTI objects the codes name (an inline NiIsKindOf loop's `cmp eax, offset X::rtti`, the argument of a
+        # NiDynamicCast call): a stubbed GetRTTI answers one of them often enough that a cast succeeds
+        rtti = set()
+        for lst in [rlist, olist] + [x[2] for x in listings_extra]:
+            for i in lst.ins:
+                for op in i.operands:
+                    if op.type == capstone.x86.X86_OP_IMM:
+                        v = op.imm & 0xFFFFFFFF
+                    elif op.type == capstone.x86.X86_OP_MEM and op.mem.base == 0 and op.mem.index == 0:
+                        v = op.mem.disp & 0xFFFFFFFF
+                    else:
+                        continue
+                    n = prog.names.get(v)
+                    if n and "@@2VNiRTTI@@" in n:     # a class's static NiRTTI, not a function taking one
+                        rtti.add(v)
+        # a 16-bit terminator the code walks to (`cmp cx, 0xffff`: an index list ended by 0xFFFF): the seeded pages
+        # get such halfwords, the same on both sides, or a walk over seeded items runs past its copy into frame
+        # slots the two builds lay out differently (MetaVolumePolygonizer::CollectFeatures, ClipToGrid)
+        sentinel16 = any(i.mnemonic == "cmp" and len(i.operands) == 2 and
+                         i.operands[0].type == capstone.x86.X86_OP_REG and i.operands[0].size == 2 and
+                         i.operands[1].type == capstone.x86.X86_OP_IMM and (i.operands[1].imm & 0xFFFF) == 0xFFFF
+                         for lst in [rlist, olist] for i in lst.ins)
         for c in (ctx_r, ctx_o):
             c.consts = consts
+            c.rtti = sorted(rtti)
+            c.sentinel16 = sentinel16
         info = {"real": sorted("0x%X" % t for t in real), "retail_size": r_hi - addr, "ours_size": len(scratch),
                 "pops": sorted(rpop)}
         return (ctx_r, ctx_o, scratch, info), None
@@ -2063,6 +2855,28 @@ class Checker:
         first.detail = "the stack didn't balance at %d guessed call site(s)" % len(first.unknown_sites)
         return first
 
+    def pair(self, ctx_r, ctx_o, t, args, regs, seed, bss):
+        """Both sides of one trial: (retail run, our run)."""
+        r = self.run_side(ctx_r, t, args, regs, seed, bss)
+        o = self.run_side(ctx_o, t, args, regs, seed, bss)
+        if {r.outcome, o.outcome} == {"budget", "ok"}:
+            # the budget counts blocks, and an inline body one side expands costs blocks the other side's
+            # stub doesn't: the side that ran out runs again with four times the budget
+            budget = self.budget
+            self.budget = budget * 4
+            try:
+                if r.outcome == "budget":
+                    r = self.run_side(ctx_r, t, args, regs, seed, bss)
+                else:
+                    o = self.run_side(ctx_o, t, args, regs, seed, bss)
+            finally:
+                self.budget = budget
+            if {r.outcome, o.outcome} == {"budget", "ok"}:
+                # still one-sided: the expanded side's loop costs that much more; compared as both out of
+                # budget (the calls up to where the shorter run stopped)
+                (o if r.outcome == "budget" else r).outcome = "budget"
+        return r, o
+
     def check(self, addr, ours_code=None, kind=None):
         prog = self.prog
         got, err = self.setup(addr, ours_code)
@@ -2070,56 +2884,64 @@ class Checker:
             return {"addr": "0x%X" % addr, "verdict": "inconclusive", "reason": err, "trials": 0}
         ctx_r, ctx_o, scratch, info = got
         self.emu.install(scratch)
+        for at, raw in getattr(prog, "owndata", {}).values():
+            self.emu.uc.mem_write(at, raw)      # our constants retail holds nowhere (Program.own_constant)
         if kind is None:
             sig = prog.signature(addr)
             kind = sig.ret
-        tally = Counter()
-        first_diff = first_weak = None
+        ctx_r.record = self.follow > 0
+        uc = self.emu.uc
+        # the compare sites' hooks stay for the whole function (a code hook is compiled into the translated
+        # blocks: deleting one under a cached block crashes the emulator, so the cache is flushed after)
+        cmp_hooks = [uc.hook_add(U.UC_HOOK_CODE, self.emu._on_cmp, begin=a, end=a)
+                     for a in ctx_r.sites] if ctx_r.record else []
+        try:
+            return self._check(addr, ctx_r, ctx_o, info, kind, records=[])
+        finally:
+            for h in cmp_hooks:
+                uc.hook_del(h)
+            if cmp_hooks:
+                uc.ctl_flush_tb()
+            ctx_r.record = False
+
+    def _check(self, addr, ctx_r, ctx_o, info, kind, records):
+        tally, ftally = Counter(), Counter()
+        state = {"first_diff": None, "first_weak": None}
         reasons = Counter()
-        for t in range(self.trials):
-            args, regs, seed, bss = self.inputs(addr, t, ctx_r.consts)
-            r = self.run_side(ctx_r, t, args, regs, seed, bss)
-            o = self.run_side(ctx_o, t, args, regs, seed, bss)
-            if {r.outcome, o.outcome} == {"budget", "ok"}:
-                # the budget counts blocks, and an inline body one side expands costs blocks the other side's
-                # stub doesn't: the side that ran out runs again with four times the budget
-                budget = self.budget
-                self.budget = budget * 4
-                try:
-                    if r.outcome == "budget":
-                        r = self.run_side(ctx_r, t, args, regs, seed, bss)
-                    else:
-                        o = self.run_side(ctx_o, t, args, regs, seed, bss)
-                finally:
-                    self.budget = budget
-                if {r.outcome, o.outcome} == {"budget", "ok"}:
-                    # still one-sided: the expanded side's loop costs that much more; compared as both out of
-                    # budget (the calls up to where the shorter run stopped)
-                    (o if r.outcome == "budget" else r).outcome = "budget"
+        # records: [(trial, overrides, retail run)] the runs follow-ups are derived from
+
+        def account(t, args, regs, bss, r, o, tally, over):
+            where = {"trial": t, "this": "0x%X" % regs[2], "args": ["0x%X" % v for v in args[:6]],
+                     "bss": "seeded" if bss else "zero"}
+            if over:
+                where["follow"] = describe_overrides(over)
             if r.outcome in ("unsupported", "unresolved", "stack") or o.outcome in ("unsupported", "unresolved",
                                                                                      "stack"):
                 why = r if r.outcome in ("unsupported", "unresolved", "stack") else o
                 tally["inconclusive"] += 1
                 reasons["%s: %s" % (why.outcome, why.detail)] += 1
-                continue
+                return
             verdict, detail = compare_runs(r, o, kind)
+            if verdict == "eh":
+                # behaves the same unless an exception is thrown at that call
+                tally["differs?"] += 1
+                if state["first_weak"] is None:
+                    state["first_weak"] = dict(where, detail=detail)
+                return
             if verdict == "differs":
                 weak = [w for w in (r.weak, o.weak) if w is not None and w < compare_runs.at]
                 if weak:
                     # after a call that was passed a stack pointer the stub couldn't fill: the two frames may hold
                     # different stale bytes there, so this difference may be the tool's
                     tally["differs?"] += 1
-                    if first_weak is None:
-                        first_weak = {"trial": t, "detail": detail, "this": "0x%X" % regs[2],
-                                      "args": ["0x%X" % v for v in args[:6]], "bss": "seeded" if bss else "zero",
-                                      "weak_call": min(weak)}
-                    continue
+                    if state["first_weak"] is None:
+                        state["first_weak"] = dict(where, detail=detail, weak_call=min(weak))
+                    return
                 tally["differs"] += 1
-                if first_diff is None or r.blocks < first_diff["blocks"]:
-                    first_diff = {"trial": t, "detail": detail, "blocks": r.blocks,
-                                  "this": "0x%X" % regs[2], "args": ["0x%X" % v for v in args[:6]],
-                                  "bss": "seeded" if bss else "zero"}
-                continue
+                fd = state["first_diff"]
+                if fd is None or r.blocks < fd["blocks"]:
+                    state["first_diff"] = dict(where, detail=detail, blocks=r.blocks)
+                return
             if r.outcome == "fault":
                 tally["both-fault"] += 1
                 reasons["both fault: retail %s, ours %s" % (r.detail, o.detail)] += 1
@@ -2128,25 +2950,340 @@ class Checker:
                 reasons["both run out of budget"] += 1
             else:
                 tally[verdict] += 1
-        clean = tally["same"] + tally["same~"]
-        if tally["differs"]:
+
+        for t in range(self.trials):
+            args, regs, seed, bss = self.inputs(addr, t, ctx_r.consts)
+            r, o = self.pair(ctx_r, ctx_o, t, args, regs, seed, bss)
+            if ctx_r.record:
+                records.append((t, (), r))
+            account(t, args, regs, bss, r, o, tally, ())
+        # boundary-directed follow-ups: inputs changed where a compare's operand came from (input-to-state)
+        tried = set()
+        rounds = 0
+        while ctx_r.record and sum(ftally.values()) < self.follow and rounds < 6:
+            rounds += 1
+            left = self.follow - sum(ftally.values())
+            # half of what is left per round (at least 4), so a later round builds on what an earlier one reached
+            plan = self.follow_ups(addr, ctx_r, records, tried, left if left <= 4 else max(4, left // 2))
+            if not plan:
+                break
+            records = []
+            for t, over in plan:
+                args, regs, seed, bss = self.inputs(addr, t, ctx_r.consts)
+                args, regs = list(args), list(regs)
+                apply_overrides(over, args, regs, ctx_r, ctx_o)
+                try:
+                    r, o = self.pair(ctx_r, ctx_o, t, args, regs, seed, bss)
+                finally:
+                    for c in (ctx_r, ctx_o):
+                        c.mem_over, c.ret_over, c.ret0_over = [], {}, {}
+                records.append((t, over, r))
+                account(t, args, regs, bss, r, o, ftally, over)
+        both = tally + ftally
+        clean = both["same"] + both["same~"]
+        if both["differs"]:
             verdict = "differs"
-        elif tally["differs?"]:
+        elif both["differs?"]:
             verdict = "differs?"
         elif clean:
-            verdict = "equivalent~" if tally["same~"] else "equivalent"
+            verdict = "equivalent~" if both["same~"] else "equivalent"
         else:
             verdict = "inconclusive"
         info["coverage"] = {"retail": round(ctx_r.coverage(), 3), "ours": round(ctx_o.coverage(), 3)}
         out = {"addr": "0x%X" % addr, "verdict": verdict, "trials": self.trials, "tally": dict(tally),
                "info": info}
-        if first_diff:
-            out["first"] = first_diff
-        elif first_weak:
-            out["first"] = first_weak
+        reach = min(info["coverage"].values())
+        if verdict.startswith("equivalent") and reach < self.min_reach:
+            # the trials that agreed exercised too little of a body to read as a pass
+            out["weak"] = True
+            out["reach"] = reach
+        if ftally:
+            out["follow"] = {"trials": sum(ftally.values()), "tally": dict(ftally)}
+        if state["first_diff"]:
+            out["first"] = state["first_diff"]
+        elif state["first_weak"]:
+            out["first"] = state["first_weak"]
         if reasons:
             out["reasons"] = dict(reasons.most_common(3))
         return out
+
+    def follow_ups(self, addr, ctx, records, tried, budget):
+        """The next follow-up trials, [(base trial, overrides)], at most budget, from the recorded retail runs: a
+        NULL member a run stopped on in its first blocks gets a heap pointer; a compare whose branch has gone one
+        way only gets the input its varying operand came from set to the other operand (and one above and below,
+        or the neighbouring floats); a loop's compare that ran many times against an input gets that input
+        clamped to a small count. Deterministic for a seed; each (trial, overrides) is tried once."""
+        starts = ctx.arrived
+        oneway = {a for a, site in ctx.sites.items() if (site.taken in starts) != (site.fall in starts)}
+        nulls, loops, per_site = [], [], defaultdict(list)
+        for t, base, run in records:
+            if run.loads is None:
+                continue
+            if run.fault_at is not None and run.fault_blocks <= NULL_BLOCKS:
+                origin = run.fault_origin
+                if origin is None and run.fault_at < 0x1000:
+                    hit = run.loads[4].get(0)
+                    origin = ("mem", hit[0], 4) if hit is not None else None
+                if origin is not None and not any(o == origin for o, _ in base):
+                    ptr = HEAP_LO + (mix(self.seed, addr, t, zlib.crc32(repr(origin).encode())) %
+                                     (HEAP_SIZE // 16)) * 16
+                    nulls.append((t, base + ((origin, ptr),)))
+            for a in sorted(run.cmps):
+                obs = run.cmps[a]
+                if run.cmp_count[a] > LOOP_COUNT:
+                    clamp = loop_bound(obs)
+                    if clamp is not None:
+                        origin, values = clamp
+                        for v in values:
+                            loops.append((t, base + ((origin, v),)))
+                site = ctx.sites[a]
+                if site.cases:
+                    # a jump table: each case whose target no run reached, through the bound's input
+                    for ob in obs[:1]:
+                        if ob[0] != "int" or ob[2] is None:
+                            continue
+                        done = set()
+                        for k, target in enumerate(site.cases):
+                            if target in starts or target in done:
+                                continue
+                            done.add(target)
+                            per_site[a].append((t, base + ((ob[2], fit(ob[3] - site.ins.operands[1].imm + k,
+                                                                        ob[5])),)))
+                if a not in oneway:
+                    continue
+                for ob in obs[:2]:
+                    for origin, v in flip_values(ob, self.seed, addr, t):
+                        per_site[a].append((t, base + ((origin, v),)))
+        plan = []
+
+        def take(item):
+            t, over = item
+            # a later override of the same input replaces an earlier one
+            merged = {}
+            for o, v in over:
+                merged[o] = v
+            over = tuple(sorted(merged.items(), key=lambda kv: repr(kv[0])))
+            key = (t, over)
+            if key in tried or len(plan) >= budget:
+                return False
+            tried.add(key)
+            plan.append((t, over))
+            return True
+        for item in nulls[:max(2, budget // 4)]:
+            take(item)
+        for item in loops[:max(2, budget // 4)]:
+            take(item)
+        queues = [per_site[a][:SITE_TRIES if not ctx.sites[a].cases else 64] for a in sorted(per_site)]
+        k = 0
+        while len(plan) < budget and any(k < len(q) for q in queues):
+            for q in queues:
+                if k < len(q):
+                    take(q[k])
+            k += 1
+        return plan
+
+
+
+
+def fit(v, size):
+    return v & ((1 << (8 * size)) - 1)
+
+
+def flip_values(ob, seed, addr, t):
+    """[(origin, value)] that would take a compare's branch the other way: ob is an observation of Emu._on_cmp."""
+    out = []
+    if ob[0] == "fp":
+        _, a, oa, b, _ = ob
+        if oa is None:
+            return out
+        size = oa[2] if oa[0] == "mem" else (4 if oa[0] == "arg" else 8)
+        for x in neighbours(b, size):
+            out.append((oa, x))
+        return out
+    kind, va, oa, vb, ob_, size = ob
+    if kind == "zero":
+        if oa is not None:
+            out += [(oa, 0)] if va else [(oa, 1), (oa, HEAP_LO + (mix(seed, addr, t, 0x5EED) % (HEAP_SIZE // 16)) * 16)]
+        return out
+    if kind == "test":
+        if oa is not None:
+            out.append((oa, va & ~vb if va & vb else va | vb))
+        return out
+    if oa is not None:
+        out += [(oa, fit(vb + d, size)) for d in (0, 1, -1)]
+    elif ob_ is not None:
+        out += [(ob_, fit(va + d, size)) for d in (0, 1, -1)]
+    return out
+
+
+def neighbours(x, size):
+    """x and the next representable values above and below it, as a float (size 4) or a double."""
+    if size == 4:
+        try:
+            f = np.float32(x)
+        except OverflowError:
+            return [x]
+        return [float(f), float(np.nextafter(f, np.float32(np.inf))), float(np.nextafter(f, np.float32(-np.inf)))]
+    return [x, float(np.nextafter(x, np.inf)), float(np.nextafter(x, -np.inf))]
+
+
+def loop_bound(obs):
+    """(origin, [small values]) for a loop's compare: the operand that stayed the same over the run's
+    observations and came from an input (a count) gets 2 and 1; a pointer walk (`test eax, eax`) gets 0."""
+    if not obs:
+        return None
+    if obs[0][0] == "zero":
+        o = obs[0][2]
+        return (o, [0]) if o is not None else None
+    if obs[0][0] != "int" or len(obs) < 2:
+        return None
+    for j in (1, 3):
+        vals = {ob[j] for ob in obs}
+        origins = {ob[j + 1] for ob in obs}
+        if len(vals) == 1 and len(origins) == 1 and None not in origins:
+            return next(iter(origins)), [2, 1]
+    return None
+
+
+def encode(origin, value):
+    """The bytes (memory, a 4-byte argument) or the value an override puts at an origin."""
+    if isinstance(value, float):
+        size = origin[2] if origin[0] == "mem" else 4
+        try:
+            return struct.pack("<f", value) if size == 4 else struct.pack("<d", value)
+        except (OverflowError, struct.error):
+            return None
+    size = origin[2] if origin[0] == "mem" else 4
+    return fit(value, size).to_bytes(size, "little")
+
+
+def apply_overrides(over, args, regs, ctx_r, ctx_o):
+    """Put a follow-up trial's overrides in its inputs: the arguments and `this` (lists, changed in place), and on
+    both contexts the memory, stub answers and st0 answers (cleared after the trial)."""
+    mem, ret, ret0 = [], {}, {}
+    for origin, value in over:
+        kind = origin[0]
+        if kind == "ret0":
+            ret0[(origin[1], origin[2])] = float(value)
+            continue
+        raw = encode(origin, value)
+        if raw is None:
+            continue
+        if kind == "mem":
+            mem.append((origin[1], raw))
+        elif kind == "arg" and origin[1] < len(args):
+            args[origin[1]] = int.from_bytes(raw[:4], "little")
+        elif kind == "reg":
+            regs[origin[1]] = int.from_bytes(raw[:4], "little")
+        elif kind == "ret":
+            ret[(origin[1], origin[2])] = int.from_bytes(raw[:4], "little")
+    for c in (ctx_r, ctx_o):
+        c.mem_over, c.ret_over, c.ret0_over = mem, ret, ret0
+
+
+def describe_overrides(over):
+    out = []
+    for origin, value in over:
+        v = ("%g" % value) if isinstance(value, float) else "0x%X" % value
+        if origin[0] == "mem":
+            out.append("[0x%X]=%s" % (origin[1], v))
+        elif origin[0] == "arg":
+            out.append("arg%d=%s" % (origin[1], v))
+        elif origin[0] == "reg":
+            out.append("this=%s" % v)
+        else:
+            out.append("%s#%d%s=%s" % (origin[1], origin[2], "" if origin[0] == "ret" else ".st0", v))
+    return " ".join(out)
+
+
+class CmpSite:
+    """A compare of the function's own code that a conditional jump reads: the jump's two successors."""
+    __slots__ = ("ins", "kind", "taken", "fall", "offset", "cases")
+
+    def __init__(self, ins, kind, taken, fall, offset=0):
+        self.ins, self.kind, self.taken, self.fall = ins, kind, taken, fall
+        self.offset = offset      # a `sub` in a switch's chain: what the earlier ones subtracted
+        self.cases = []           # a jump table's bound check: the table's targets, by case
+
+
+FP_COMPARES = {"fcom", "fcomp", "fcompp", "fucom", "fucomp", "fucompp", "ficom", "ficomp", "ftst"}
+NO_FLAGS = {"mov", "movzx", "movsx", "lea", "push", "pop", "nop", "fld", "fst", "fstp", "fild", "fxch", "fldz",
+            "fld1", "wait", "fwait"}
+
+
+def compare_sites(listing, read=None):
+    """{address: CmpSite} of a listing: a cmp, test or sub (flags), or an x87 compare whose status word a jump
+    reads (fnstsw, then test/and/cmp of ah or sahf), followed by its conditional jump."""
+    out = {}
+    ins = listing.ins
+    chain = {}       # register -> what the subtractions of a switch's chain took from it so far
+    for k, i in enumerate(ins):
+        m = i.mnemonic
+        offset = 0
+        if m in ("sub", "dec", "add") and i.operands and i.operands[0].type == capstone.x86.X86_OP_REG:
+            reg = i.reg_name(i.operands[0].reg)
+            offset = chain.get(reg, 0)
+            if m == "dec":
+                chain[reg] = offset + 1
+            elif len(i.operands) == 2 and i.operands[1].type == capstone.x86.X86_OP_IMM:
+                imm = ((i.operands[1].imm & 0xFFFFFFFF) ^ 0x80000000) - 0x80000000     # signed
+                chain[reg] = (offset + (imm if m == "sub" else -imm)) & 0xFFFFFFFF
+            else:
+                chain.pop(reg, None)
+        elif m == "cmp" and i.operands and i.operands[0].type == capstone.x86.X86_OP_REG:
+            offset = chain.get(i.reg_name(i.operands[0].reg), 0)
+        elif m == "call":
+            chain.clear()           # eax, ecx and edx are the callee's
+        elif not (m.startswith("j") or m in ("cmp", "test")):
+            for reg in list(chain):
+                if reg in regs_written(i):
+                    chain.pop(reg, None)
+        if m in ("cmp", "test") and len(i.operands) == 2:
+            if i.op_str.startswith("ah,"):
+                continue            # the x87 status word's test: the fcom before it is the site
+            kind = "test" if m == "test" else "int"
+        elif m == "sub" and len(i.operands) == 2 and i.operands[0].type == capstone.x86.X86_OP_REG and \
+                "esp" not in i.op_str:
+            kind = "int"
+        elif m in FP_COMPARES:
+            kind = "fp"
+        else:
+            continue
+        status = False
+        for j in ins[k + 1:k + 8]:
+            mj = j.mnemonic
+            if mj.startswith("j") and mj not in ("jmp", "jecxz") and j.operands and \
+                    j.operands[0].type == capstone.x86.X86_OP_IMM:
+                if kind != "fp" or status:
+                    site = out[i.address] = CmpSite(i, kind, j.operands[0].imm & 0xFFFFFFFF, j.address + j.size,
+                                                    offset if m in ("sub", "cmp") else 0)
+                    nxt = listing.at(j.address + j.size)
+                    if read and m == "cmp" and mj in ("ja", "jae") and nxt is not None and nxt.mnemonic == "jmp" \
+                            and nxt.operands and nxt.operands[0].type == capstone.x86.X86_OP_MEM and \
+                            nxt.operands[0].mem.scale == 4 and nxt.operands[0].mem.base == 0 and \
+                            i.operands[1].type == capstone.x86.X86_OP_IMM and i.operands[1].imm < 256:
+                        # `cmp eax, N; ja default; jmp [eax*4 + table]`: case k goes to the table's k-th target
+                        table = nxt.operands[0].mem.disp & 0xFFFFFFFF
+                        for c in range(i.operands[1].imm + (1 if mj == "ja" else 0)):
+                            raw = read(table + 4 * c, 4)
+                            if not raw:
+                                break
+                            site.cases.append(struct.unpack("<I", raw)[0])
+                break
+            if mj in ("call", "ret", "retn", "jmp"):
+                break
+            if kind == "fp":
+                if mj in ("fnstsw", "fstsw"):
+                    continue
+                if mj == "sahf" or (mj in ("test", "and", "cmp", "xor") and i is not j and "ah" in j.op_str):
+                    status = True
+                    continue
+                if mj in NO_FLAGS:
+                    continue
+                break
+            if mj not in NO_FLAGS:
+                break
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -2227,11 +3364,12 @@ def summarize(results, rows):
     by_band = defaultdict(Counter)
     for r in results:
         row = rows.get(int(r["addr"], 16), {})
-        v = r["verdict"].rstrip("~")
+        v = "weak" if r.get("weak") else r["verdict"].rstrip("~")
         by_wall[row.get("wall", row.get("status", "?"))][v] += 1
         by_band[score_band(row.get("score"))][v] += 1
-    cols = ("equivalent", "differs", "differs?", "inconclusive")
-    fmt = "%-14s %11s %8s %9s %13s"
+    # an equivalence that reached too little of a body (weak) is counted apart, in the last column
+    cols = ("equivalent", "differs", "differs?", "inconclusive", "weak")
+    fmt = "%-14s %11s %8s %9s %13s %5s"
     lines = [fmt % (("wall",) + cols)]
     for w in sorted(by_wall):
         lines.append(fmt % ((w,) + tuple(by_wall[w][c] for c in cols)))
@@ -2244,11 +3382,17 @@ def summarize(results, rows):
 
 
 def describe(r, row):
+    verdict = r["verdict"]
+    if r.get("weak"):
+        verdict += " (weak, %d%%)" % (100 * r["reach"])
     head = "%s  %-40s %5s  %-12s %s" % (r["addr"], (row.get("name") or "?")[:40], "%.1f" % row.get("score", 0),
-                                       row.get("wall", row.get("status", "")), r["verdict"])
+                                       row.get("wall", row.get("status", "")), verdict)
     t = r.get("tally", {})
     if t:
         head += "  (%s)" % ", ".join("%s %d" % kv for kv in sorted(t.items()))
+    fu = r.get("follow")
+    if fu:
+        head += "  follow-ups %d (%s)" % (fu["trials"], ", ".join("%s %d" % kv for kv in sorted(fu["tally"].items())))
     cov = r.get("info", {}).get("coverage")
     if cov:
         head += "  reached %d%%/%d%%" % (100 * cov["retail"], 100 * cov["ours"])
@@ -2256,8 +3400,9 @@ def describe(r, row):
         head += "  %.1fs" % r["seconds"]
     if r.get("first"):
         f = r["first"]
-        head += "\n      trial %d (this %s, args %s, bss %s): %s" % (f["trial"], f["this"], " ".join(f["args"]),
-                                                                    f["bss"], f["detail"])
+        head += "\n      trial %d (this %s, args %s, bss %s%s): %s" % (
+            f["trial"], f["this"], " ".join(f["args"]), f["bss"],
+            "; follow-up %s" % f["follow"] if f.get("follow") else "", f["detail"])
     elif r["verdict"] == "inconclusive":
         why = r.get("reason") or "; ".join("%s x%d" % kv for kv in r.get("reasons", {}).items())
         head += "\n      " + why
@@ -2272,6 +3417,10 @@ def main(argv=None):
     ap.add_argument("--matched", type=int, metavar="N", help="a sample of N exact functions (the tool's check)")
     ap.add_argument("--mutate", type=int, metavar="N", help="mutate N exact functions; each mutant should differ")
     ap.add_argument("--trials", type=int, default=24)
+    ap.add_argument("--follow", type=int, default=FOLLOW, metavar="F",
+                    help="boundary-directed follow-up trials per function (0: none)")
+    ap.add_argument("--min-reach", type=float, default=MIN_REACH, metavar="R",
+                    help="an equivalence whose reach on either side is under R (a fraction) is weak")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--budget", type=int, default=10000, help="basic blocks per run")
     ap.add_argument("--fpcw", type=lambda s: int(s, 0), default=0x027F)
@@ -2289,7 +3438,8 @@ def main(argv=None):
         rng = random.Random(args.seed)
         targets += sorted(rng.sample(pool, min(args.matched, len(pool))))
     if args.mutate:
-        checker = Checker(prog, args.trials, args.seed, args.budget, args.fpcw)
+        checker = Checker(prog, args.trials, args.seed, args.budget, args.fpcw, args.follow,
+                          args.min_reach)
         tally, lines = mutation_test(prog, checker, args.mutate, args.seed)
         for ln in lines:
             print(ln)
@@ -2298,7 +3448,8 @@ def main(argv=None):
         return 0
     if not targets:
         ap.error("name functions, or give --all or --matched N")
-    checker = Checker(prog, args.trials, args.seed, args.budget, args.fpcw)
+    checker = Checker(prog, args.trials, args.seed, args.budget, args.fpcw, args.follow,
+                      args.min_reach)
     results = []
     t0 = time.time()
     for a in targets:
@@ -2317,12 +3468,13 @@ def main(argv=None):
     elapsed = time.time() - t0
     print()
     print(summarize(results, rows))
-    v = Counter(r["verdict"] for r in results)
+    v = Counter(r["verdict"] + (" (weak)" if r.get("weak") else "") for r in results)
     print("\n%d functions in %.0f s (load %.0f s): %s" % (len(results), elapsed, prog.load_time,
                                                          ", ".join("%s %d" % kv for kv in sorted(v.items()))))
     if args.json:
-        Path(args.json).write_text(json.dumps({"seed": args.seed, "trials": args.trials, "results": results},
-                                              indent=1), encoding="utf-8")
+        Path(args.json).write_text(json.dumps({"seed": args.seed, "trials": args.trials, "follow": args.follow,
+                                               "min_reach": args.min_reach, "summary": dict(v),
+                                               "results": results}, indent=1), encoding="utf-8")
     return 0
 
 

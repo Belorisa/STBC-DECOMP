@@ -31,23 +31,23 @@
 #include <iostream>
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00677e60 _$E455
-// FUNCTION: STBC 0x00677e80 _$E454
+// FUNCTION: STBC 0x00677e60 _$E456
+// FUNCTION: STBC 0x00677e80 _$E455
 
 // The standard streams' initialisers and exit-time destructors (<iostream>):
 // they and the run below come after the unit's functions, as SayLineEvent's do.
-// FUNCTION: STBC 0x006777b0 _$E440
-// FUNCTION: STBC 0x006777c0 _$E437
-// FUNCTION: STBC 0x006777d0 _$E439
-// FUNCTION: STBC 0x006777e0 _$E438
-// FUNCTION: STBC 0x006777f0 _$E446
-// FUNCTION: STBC 0x00677800 _$E443
-// FUNCTION: STBC 0x00677810 _$E445
-// FUNCTION: STBC 0x00677820 _$E444
+// FUNCTION: STBC 0x006777b0 _$E441
+// FUNCTION: STBC 0x006777c0 _$E438
+// FUNCTION: STBC 0x006777d0 _$E440
+// FUNCTION: STBC 0x006777e0 _$E439
+// FUNCTION: STBC 0x006777f0 _$E447
+// FUNCTION: STBC 0x00677800 _$E444
+// FUNCTION: STBC 0x00677810 _$E446
+// FUNCTION: STBC 0x00677820 _$E445
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006761c0 _$E405
-// FUNCTION: STBC 0x006761d0 _$E404
+// FUNCTION: STBC 0x006761c0 _$E406
+// FUNCTION: STBC 0x006761d0 _$E405
 // FUNCTION: STBC 0x00677830 _$E28
 // FUNCTION: STBC 0x00677840 _$E27
 // FUNCTION: STBC 0x00677850 _$E32
@@ -188,12 +188,12 @@
 // FUNCTION: STBC 0x00678140 _$E169
 // FUNCTION: STBC 0x00678150 _$E175
 // FUNCTION: STBC 0x00678160 _$E174
-// FUNCTION: STBC 0x00678170 _$E409
-// FUNCTION: STBC 0x00678180 _$E408
-// FUNCTION: STBC 0x00678190 _$E414
-// FUNCTION: STBC 0x006781a0 _$E413
-// FUNCTION: STBC 0x006781b0 _$E418
-// FUNCTION: STBC 0x006781c0 _$E417
+// FUNCTION: STBC 0x00678170 _$E410
+// FUNCTION: STBC 0x00678180 _$E409
+// FUNCTION: STBC 0x00678190 _$E415
+// FUNCTION: STBC 0x006781a0 _$E414
+// FUNCTION: STBC 0x006781b0 _$E419
+// FUNCTION: STBC 0x006781c0 _$E418
 
 /*
 ================
@@ -207,7 +207,7 @@ void ViewScreenNode::AttachChild( NiAVObject *child, bool firstAvail ) {
 	NiNode::AttachChild( child, firstAvail );
 	staticAlphaMin = 1.0f;
 	staticAlphaRange = 0.0f;
-	Unknown676E50();
+	MeasureScreen();
 }
 
 /*
@@ -295,6 +295,8 @@ void ViewScreenNode::SetStaticVariation( float low, float high ) {
 /*
 ================
 ViewScreenNode::VirtualSlot44
+
+Flickers the static's alpha while it is on, then updates the node.
 ================
 */
 // FUNCTION: STBC 0x00676570
@@ -452,7 +454,7 @@ void ViewScreenNode::SetOffTexture( char *name ) {
 
 /*
 ================
-ViewScreenNode::Unknown676E50
+ViewScreenNode::MeasureScreen
 
 Measures the screen's first triangle shape: the facing of its first triangle,
 reversed, and the world-space bounding box of all its vertices (kept as the
@@ -461,7 +463,7 @@ box's middle and half its size).
 */
 // FUNCTION: STBC 0x00676e50
 // PARKED: zero-extension: retail reads triList[0] with mov ax; and eax, 0xffff where this build pre-zeroes eax (xor; mov ax); the rest agrees
-void ViewScreenNode::Unknown676E50( void ) {
+void ViewScreenNode::MeasureScreen( void ) {
 	NiTriShape *shape = FindTriShape( GetAt( 0 ) );
 	if ( shape == NULL ) {
 		return;
@@ -516,7 +518,7 @@ the port; the port is then the camera's own. The screen camera is not used.
 ================
 */
 // FUNCTION: STBC 0x006771a0
-// DRAFT: corner build: retail copies the box corners through NiPoint3 temporaries (fst/mov chains, frame 0x8c), this build stores them straight; loop and clipping tail match up to slots and store order
+// DRAFT: corners exact; the port/size stores are scheduled differently: retail stores port.left after the width and the height before the bottom and the zeros
 bool ViewScreenNode::FindScreenPort( NiCamera *viewCamera, NiCamera *screenCamera ) {
 	port = viewCamera->GetViewPort();
 
@@ -525,18 +527,31 @@ bool ViewScreenNode::FindScreenPort( NiCamera *viewCamera, NiCamera *screenCamer
 	float minX = NI_INFINITY;
 	float minY = NI_INFINITY;
 
-	NiPoint3 upper = screenCenter + screenHalfExtent;
-	NiPoint3 lower = screenCenter - screenHalfExtent;
-	NiPoint3 corners[8] = {
-		NiPoint3( upper.x, upper.y, upper.z ),
-		NiPoint3( lower.x, upper.y, upper.z ),
-		NiPoint3( lower.x, lower.y, upper.z ),
-		NiPoint3( lower.x, lower.y, lower.z ),
-		NiPoint3( lower.x, upper.y, lower.z ),
-		NiPoint3( upper.x, upper.y, lower.z ),
-		NiPoint3( upper.x, lower.y, lower.z ),
-		NiPoint3( upper.x, lower.y, upper.z )
-	};
+	NiPoint3 corners[8];
+	corners[0] = NiPoint3( screenCenter.x + screenHalfExtent.x,
+						   screenCenter.y + screenHalfExtent.y,
+						   screenCenter.z + screenHalfExtent.z );
+	corners[1] = NiPoint3( screenCenter.x - screenHalfExtent.x,
+						   screenCenter.y + screenHalfExtent.y,
+						   screenCenter.z + screenHalfExtent.z );
+	corners[2] = NiPoint3( screenCenter.x - screenHalfExtent.x,
+						   screenCenter.y - screenHalfExtent.y,
+						   screenCenter.z + screenHalfExtent.z );
+	corners[3] = NiPoint3( screenCenter.x - screenHalfExtent.x,
+						   screenCenter.y - screenHalfExtent.y,
+						   screenCenter.z - screenHalfExtent.z );
+	corners[4] = NiPoint3( screenCenter.x - screenHalfExtent.x,
+						   screenCenter.y + screenHalfExtent.y,
+						   screenCenter.z - screenHalfExtent.z );
+	corners[5] = NiPoint3( screenCenter.x + screenHalfExtent.x,
+						   screenCenter.y + screenHalfExtent.y,
+						   screenCenter.z - screenHalfExtent.z );
+	corners[6] = NiPoint3( screenCenter.x + screenHalfExtent.x,
+						   screenCenter.y - screenHalfExtent.y,
+						   screenCenter.z - screenHalfExtent.z );
+	corners[7] = NiPoint3( screenCenter.x + screenHalfExtent.x,
+						   screenCenter.y - screenHalfExtent.y,
+						   screenCenter.z + screenHalfExtent.z );
 	for ( int i = 0; i < 8; i++ ) {
 		float x, y;
 		ProjectPoint( viewCamera, corners[i], x, y );
@@ -557,30 +572,30 @@ bool ViewScreenNode::FindScreenPort( NiCamera *viewCamera, NiCamera *screenCamer
 		return false;
 	}
 
-	port.right = maxX;
-	unknown11C[4] = maxX - minX;
 	port.left = minX;
+	port.right = maxX;
 	port.top = maxY;
-	unknown11C[5] = maxY - minY;
 	port.bottom = minY;
-	unknown11C[0] = 0.0f;
-	unknown11C[1] = 0.0f;
-	unknown11C[2] = 0.0f;
-	unknown11C[3] = 0.0f;
+	clipExtents[4] = maxX - minX;
+	clipExtents[5] = maxY - minY;
+	clipExtents[0] = 0.0f;
+	clipExtents[1] = 0.0f;
+	clipExtents[2] = 0.0f;
+	clipExtents[3] = 0.0f;
 	if ( minX < 0.0f ) {
-		unknown11C[0] = -minX;
+		clipExtents[0] = -minX;
 		port.left = 0.0f;
 	}
 	if ( maxX > 1.0f ) {
-		unknown11C[1] = maxX - 1.0f;
+		clipExtents[1] = maxX - 1.0f;
 		port.right = 1.0f;
 	}
 	if ( maxY > 1.0f ) {
-		unknown11C[2] = maxY - 1.0f;
+		clipExtents[2] = maxY - 1.0f;
 		port.top = 1.0f;
 	}
 	if ( minY < 0.0f ) {
-		unknown11C[3] = -minY;
+		clipExtents[3] = -minY;
 		port.bottom = 0.0f;
 	}
 	return true;
@@ -604,10 +619,10 @@ bool ViewScreenNode::FitScreenCamera( NiCamera *viewCamera, NiCamera *screenCame
 	width += extra;
 	frustum.left -= extra * 0.5f;
 	frustum.right += extra * 0.5f;
-	frustum.left += unknown11C[0] / unknown11C[4] * width;
-	frustum.right -= unknown11C[1] / unknown11C[4] * width;
-	frustum.top -= unknown11C[2] / unknown11C[5] * height;
-	frustum.bottom += unknown11C[3] / unknown11C[5] * height;
+	frustum.left += clipExtents[0] / clipExtents[4] * width;
+	frustum.right -= clipExtents[1] / clipExtents[4] * width;
+	frustum.top -= clipExtents[2] / clipExtents[5] * height;
+	frustum.bottom += clipExtents[3] / clipExtents[5] * height;
 	screenCamera->SetViewPort( port );
 	screenCamera->SetViewFrustum( frustum );
 	return true;

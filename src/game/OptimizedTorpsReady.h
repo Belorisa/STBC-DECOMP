@@ -138,7 +138,7 @@ public:
 	virtual bool	IsTypeOf( int type );
 	virtual bool	Serialize( TGStream *stream );
 	virtual bool	UnSerialize( TGStream *stream );
-	virtual PyObject *	VirtualSlot08( void );
+	virtual PyObject *	GetPythonInstance( void );
 	// FUNCTION: STBC 0x0048ba80 ?GetClassName@OptimizedTorpsReady@@UAEPADXZ @game/OptimizedTorpsReady
 	virtual char *	GetClassName( void ) { return "OptimizedTorpsReady"; }
 	// FUNCTION: STBC 0x0048ba90 ?GetSwigTypeName@OptimizedTorpsReady@@UAEPADXZ @game/OptimizedTorpsReady
@@ -146,9 +146,11 @@ public:
 	// FUNCTION: STBC 0x0048baa0 ?GetPythonClassName@OptimizedTorpsReady@@UAEPADXZ @game/OptimizedTorpsReady
 	virtual char *	GetPythonClassName( void ) { return "OptimizedTorpsReadyPtr"; }
 
-	// The event handler's calls (invented names).
-	void			SystemDisabled( TGEvent *event );
-	void			SystemEnabled( TGEvent *event );
+	// The event handler's calls: the script's handler methods of the same
+	// names. The C++ handles a tube's disabling and enabling here too (the
+	// script's TorpTubeDisabled and TorpTubeEnabled).
+	void			ShipSystemDisabled( TGEvent *event );
+	void			ShipSystemEnabled( TGEvent *event );
 	void			TorpReloaded( TGEvent *event );
 	void			TorpFired( TGEvent *event );
 
@@ -159,14 +161,16 @@ public:
 
 protected:
 	// Listens to the torpedo system and to the facing tubes, and keeps the
-	// tubes' IDs (invented name).
-	void			WatchTubes( ShipClass *ship, const NiPoint3 &direction );
-	// Sets the status from the watched tubes (invented name).
-	void			UpdateStatus( void );
+	// tubes' IDs: the script's SetupEventHandlers, with its GetTorpedoTubes
+	// and AddHandlersToTube written in.
+	void			SetupEventHandlers( ShipClass *ship, const NiPoint3 &direction );
+	// Sets the status from the watched tubes (the script's
+	// SetStateFromTorpCount, which takes the ship).
+	void			SetStateFromTorpCount( void );
 
 	OTREventHandler *	eventHandler;		// 0x18 owned
-	long *			tubeIDs;				// 0x1C new[], numTubes of them (invented name)
-	int				numTubes;				// 0x20 (invented name)
+	long *			cachedTubes;		// 0x1C the script's lpCachedTubes, as IDs: new[], numCachedTubes of them
+	int				numCachedTubes;		// 0x20 (name invented)
 };
 
 /*

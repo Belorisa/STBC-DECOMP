@@ -33,6 +33,12 @@ class TGEvent;
 // GetObjType's value for a CharacterSpeakingQueue.
 #define CT_CHARACTER_SPEAKING_QUEUE		0x8017
 
+// A line's priority: the list it waits in (the App module's SWIG constants;
+// any other value queues as CSP_SPONTANEOUS).
+#define CSP_MISSION_CRITICAL			0
+#define CSP_NORMAL						1
+#define CSP_SPONTANEOUS					2
+
 /*
 ================
 QueuedSound

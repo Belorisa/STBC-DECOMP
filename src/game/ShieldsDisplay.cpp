@@ -225,7 +225,7 @@ ShieldsDisplay::ShieldsDisplay( float width, float height ) : TGPane( 0 ) {
 			shieldChecks[shield][check] = FloatRangeWatcher::RID_INVALID;
 		}
 	}
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	PyEmbed::CallFunction( "Tactical.Interface.ShieldsDisplay", "Create", NULL, NULL, "(O)", self );
 	Py_DECREF( self );
 }
@@ -344,7 +344,7 @@ Has the scripts redo the display's sizes.
 */
 // FUNCTION: STBC 0x00545C20
 void ShieldsDisplay::ResizeUI( void ) {
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	PyEmbed::CallFunction( "Tactical.Interface.ShieldsDisplay", "ResizeUI", NULL, NULL, "(O)", self );
 	Py_DECREF( self );
 }
@@ -358,7 +358,7 @@ Has the scripts redo the display's layout.
 */
 // FUNCTION: STBC 0x00545C60
 void ShieldsDisplay::RepositionUI( void ) {
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	PyEmbed::CallFunction( "Tactical.Interface.ShieldsDisplay", "RepositionUI", NULL, NULL, "(O)", self );
 	Py_DECREF( self );
 }
@@ -391,7 +391,7 @@ Has the scripts show the ship's icon.
 */
 // FUNCTION: STBC 0x00545cf0
 void ShieldsDisplay::SetShipIcon( void ) {
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	PyEmbed::CallFunction( "Tactical.Interface.ShieldsDisplay", "SetShipIcon", NULL, NULL, "(O)", self );
 	Py_DECREF( self );
 }
@@ -425,7 +425,7 @@ void ShieldsDisplay::Update( TGEvent *event ) {
 	TGUIObject *pane = GetNthChild( 0 );
 	ShipDisplay *shipDisplay = (ShipDisplay *)GetConceptualParent();
 	if ( shipDisplay->GetShipID() == 0 ) {
-		PyObject *self = VirtualSlot08();
+		PyObject *self = GetPythonInstance();
 		PyEmbed::CallFunction( "Tactical.Interface.ShieldsDisplay", "RepositionUI", NULL, NULL, "(O)", self );
 		Py_DECREF( self );
 		if ( event != NULL ) {

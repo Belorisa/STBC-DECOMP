@@ -287,7 +287,6 @@ shows the current state again afterwards.
 ================
 */
 // FUNCTION: STBC 0x0053bba0
-// PARKED: x87 residue in the size: retail adds the marker's width from memory and copies its height through fld/fstp, where this build keeps the width on the FPU stack and moves the height as an integer
 void STToggle::GetDesiredSize( NiPoint2 *size ) {
 	TGPane *textPane = TGPane::Cast( GetNthChild( STBUTTON_TEXT_PANE ) );
 	TGParagraph *text = TGParagraph::Cast( textPane->GetNthChild( 0 ) );
@@ -305,8 +304,11 @@ void STToggle::GetDesiredSize( NiPoint2 *size ) {
 	name = primaryCaption;
 	name.Insert( name.GetLength(), &stateValues[currentState] );
 	SetName( &name, false );
-	size->x = leftEndCap->GetWidth() * 2.0f + marker->GetWidth() + DEFAULT_ST_INDENT_HORIZ * 5.0f + maxWidth;
-	size->y = marker->GetHeight();
+	// the end cap's doubling is a double product, as in STMenu::GetDesiredSize
+	size->x = ( leftEndCap->GetWidth() * 2.0 + marker->GetWidth() ) + DEFAULT_ST_INDENT_HORIZ * 5.0f + maxWidth;
+	// the height goes through a local: retail copies it with fld/fstp
+	float height = marker->GetHeight();
+	size->y = height;
 }
 
 /*

@@ -47,7 +47,7 @@ NiOutputDebugString
 ================
 */
 // FUNCTION: STBC 0x86E3F0
-void NiOutputDebugString( const char *text ) {
+void NiOutputDebugString( char *text ) {
 	OutputDebugStringA( text );
 }
 

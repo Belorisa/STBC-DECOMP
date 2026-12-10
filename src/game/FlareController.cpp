@@ -304,7 +304,7 @@ vertex colours as emissive; otherwise a lit white NiTriShape.
 ================
 */
 // FUNCTION: STBC 0x004f06d0
-// DRAFT: inline budget: retail calls the image NiPointer assignment (0x45D9A0) out of line, which needs own cost 24..50 tuples lower (c2trace whatif; -8..-22 also expands the texture property's release); the sphere loop's registers and slots differ
+// DRAFT: inline budget: with the texture mode's three setters (retail's low byte 0xD2) the image NiPointer assignment goes out of line as in retail; the texture property's final release still expands its DecRefCount (0x40CFE0 in retail), which needs own cost 14 or more tuples lower (c2trace whatif own=-14 flips only it); the sphere loop's registers and slots differ
 NiAVObject *SunEffect::CreateSphere( int rings, char *texture, bool fuzzy, float uTile, float vTile ) {
 	int numRows = rings * 8;
 	int numColumns = rings * 16;
@@ -399,7 +399,11 @@ NiAVObject *SunEffect::CreateSphere( int rings, char *texture, bool fuzzy, float
 	sphere->AttachProperty( textureProperty );
 
 	NiTextureModeProperty *textureMode = new NiTextureModeProperty;
+	// BUG: redundant: the apply and clamp modes repeat the constructor's
+	// defaults (retail's one field write sets all three: low byte 0xD2)
+	textureMode->SetApplyMode( NiTextureModeProperty::APPLY_MODULATE );
 	textureMode->SetFilterMode( NiTextureModeProperty::FILTER_TRILERP );
+	textureMode->SetClampMode( NiTextureModeProperty::WRAP_S_WRAP_T );
 	sphere->AttachProperty( textureMode );
 
 	NiMaterialProperty *material = new NiMaterialProperty;
@@ -493,7 +497,7 @@ behind them.
 // PARKED: inline budget: with the particle-count test unbraced the last AttachProperty is expanded and the z-buffer SetBit called as retail; retail also calls NiPointer's constructor (0x42FD00) out of line at the first of the last three properties (c2trace [11.1]), which needs one more free site after the last AttachProperty
 void FlareController::CreateTarget( char *textureAnimName ) {
 	if ( numParticles <= 0 ) {
-		VirtualSlot34();
+		AllocateParticles();
 		if ( numParticles <= 0 )
 			return;
 	}
@@ -613,21 +617,21 @@ void FlareController::ProcessClone( NiObject *clone ) {
 
 /*
 ================
-FlareController::VirtualSlot34
+FlareController::AllocateParticles
 
 The most flares alive at once is the highest emit rate times the longest
 life; the effect lasts at least that long.
 ================
 */
 // FUNCTION: STBC 0x004f20e0
-void FlareController::VirtualSlot34() {
+void FlareController::AllocateParticles() {
 	RemoveAllFlares();
 	int oldCount = numParticles;
 	float maxLife = flareLife + flareLifeVariance * 0.5f;
 	emitTimer = 0.0f;
 	float maxRate = 1.0f / ( emitFrequency - emitFrequencyVariance * 0.5f );
-	if ( lifeTime < maxLife ) {
-		lifeTime = maxLife;
+	if ( GetEffectLifeTime() < maxLife ) {
+		SetEffectLifeTime(maxLife);
 	}
 	numParticles = (int)( maxRate * maxLife ) + 1;
 	// BUG: tests the tracks and sizes the wrong way round, so the arrays are

@@ -62,8 +62,8 @@ NiTextureEffect::NiTextureEffect()
 	planeEnabled = false;
 	l = 0;
 	k = -75;
-	unknown1BC = false;
-	unknown1BD = false;
+	manual[0] = false;
+	manual[1] = false;
 }
 
 /*
@@ -171,8 +171,8 @@ void NiTextureEffect::CopyMembers( NiTextureEffect *dest ) {
 	dest->worldPlane = worldPlane;
 	dest->l = l;
 	dest->k = k;
-	dest->unknown1BC = unknown1BC;
-	dest->unknown1BD = unknown1BD;
+	dest->manual[0] = manual[0];
+	dest->manual[1] = manual[1];
 }
 
 /*
@@ -218,8 +218,8 @@ void NiTextureEffect::LoadBinary( NiStream &stream ) {
 		if ( strcmp( stream.GetFileVersion(), "3.04" ) >= 0 ) {
 			NiStreamLoadBinary( stream, l );
 			NiStreamLoadBinary( stream, k );
-			NiStreamLoadBinary( stream, unknown1BC );
-			NiStreamLoadBinary( stream, unknown1BD );
+			NiStreamLoadBinary( stream, manual[0] );
+			NiStreamLoadBinary( stream, manual[1] );
 		}
 	} else {
 		record->imageLinkID = 0;
@@ -280,8 +280,8 @@ void NiTextureEffect::SaveBinary( NiStream &stream ) {
 	modelPlane.SaveBinary( stream );
 	NiStreamSaveBinary( stream, l );
 	NiStreamSaveBinary( stream, k );
-	NiStreamSaveBinary( stream, unknown1BC );
-	NiStreamSaveBinary( stream, unknown1BD );
+	NiStreamSaveBinary( stream, manual[0] );
+	NiStreamSaveBinary( stream, manual[1] );
 }
 
 /*
@@ -306,8 +306,8 @@ bool NiTextureEffect::IsEqual( NiObject *object ) {
 		effect->coordMode != coordMode ||
 		effect->planeEnabled != planeEnabled ||
 		effect->modelPlane != modelPlane ||
-		effect->unknown1BC != unknown1BC ||
-		effect->unknown1BD != unknown1BD ||
+		effect->manual[0] != manual[0] ||
+		effect->manual[1] != manual[1] ||
 		effect->l != l ||
 		effect->k != k ) {
 		return false;

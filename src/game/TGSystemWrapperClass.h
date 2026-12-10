@@ -164,7 +164,7 @@ protected:
 	int		unknown30;					// 0x30
 	bool	firstUpdate;				// 0x34 set until the first UpdateTime starts the clock (invented name)
 	int		updateNumber;				// 0x38 frames so far
-	int		unknown3C;					// 0x3C
+	int		profileID;					// 0x3C PFID_INVALID from the constructor, read nowhere (name invented)
 	char *	defaultScreenShotPath;		// 0x40 owned copy, or NULL (invented name)
 	IDirectInput7A *	directInput;	// 0x44 counted reference: GetDirectInput creates it (invented name)
 	unsigned int	numJoysticks;		// 0x48 joyGetNumDevs, read on the first poll; -1 before (invented name)

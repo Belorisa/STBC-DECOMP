@@ -223,8 +223,8 @@ TorpedoTubeProperty::TorpedoTubeProperty( long id ) : WeaponProperty( id ) {
 	reloadDelay = 5.0f;
 	maxReady = 3;
 	debugNode = NULL;
-	damageRadiusFactor = 0.6f;
-	dumbfire = true;
+	SetDamageRadiusFactor( 0.6f );
+	SetDumbfire( true );
 }
 
 /*
@@ -375,7 +375,7 @@ void TorpedoTubeProperty::UpdateDisplayModel( NiNode *root ) {
 		vertices[3] = right * radius + origin;
 		NiBound &bound = lines->GetLinesData()->GetBound();
 		bound.radius = length;
-		bound.unknown10 = true;
+		bound.needUpdate = true;
 		lines->GetLinesData()->IncRevisionID();
 		debugNode->Update( 0.0f );
 	}

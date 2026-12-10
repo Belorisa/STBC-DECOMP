@@ -90,7 +90,7 @@ public:
 		TEXTURE_EFFECT
 	};
 
-	virtual int				GetEffectType() const = 0;
+	virtual EffectType		GetEffectType() const = 0;
 
 							NiDynamicEffect();
 
@@ -120,11 +120,13 @@ protected:
 
 	bool					on;				// set by the constructor
 	int						index;			// unique, from nextIndex
-	int						unknownD0;
+	int						pushCount;		// 0 after construction (Gamebryo 1.1.2: NiDynamicEffect's m_uiPushCount, between m_iIndex and m_uiRevID)
 	unsigned int			revision;		// 1 after construction; the lights bump it when they move (name invented)
 	NiNodeList				affectedNodes;
-	// TODO identity: nothing in the class's own functions touches 0xE0-0x11F
-	int						unknownE0[16];
+	// nothing in the class's own functions touches 0xE0-0x11F; Gamebryo
+	// 1.1.2 ends the class with u_long128 m_aulRenderData[4], the same 64
+	// bytes after the affected nodes (its PS2 renderer's per-effect data)
+	int						renderData[16];
 
 	static int				nextIndex;
 };

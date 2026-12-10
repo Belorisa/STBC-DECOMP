@@ -151,7 +151,7 @@ polygonizer.
 ================
 */
 // FUNCTION: STBC 0x004b1550
-// DRAFT: call set as retail's (the voxel data pointer's constructor 0x4B21B0 and GetBox's NiPoint3 constructor out of line); register picks around the builder's grid store and the SetDamageGeometryEnabled argument, and the box loads' schedule differ
+// DRAFT: the volumes held by reference across the loop as retail's (ebx = &volumeList->objects), but that is one inline site fewer after GetBox, so GetBox's second NiPoint3 constructor now inlines where retail calls 0x414540 (retail needs 1 more site after it, or 52 more units spent before it); register picks around the builder's grid store and the SetDamageGeometryEnabled argument differ
 Damage *Damage::CloneGrid( DamageVoxelGrid *grid, MetaVolumePool *list ) {
 	Damage *clone = new Damage;
 	if ( insideTexture != NULL ) {
@@ -188,8 +188,9 @@ Damage *Damage::CloneGrid( DamageVoxelGrid *grid, MetaVolumePool *list ) {
 	NiPoint3 boxMax;
 	grid->GetBox( boxMin, boxMax );
 
-	for ( unsigned int i = 0; i < volumeList->objects.GetSize(); i++ ) {
-		MetaVolume *volume = volumeList->objects.GetAt( i );
+	NiTArray< NiPointer<MetaVolume> > &volumes = volumeList->objects;
+	for ( unsigned int i = 0; i < volumes.GetSize(); i++ ) {
+		MetaVolume *volume = volumes.GetAt( i );
 		if ( volume->GetBoxMax().x > boxMin.x && volume->GetBoxMax().y > boxMin.y && volume->GetBoxMax().z > boxMin.z
 		  && volume->GetBoxMin().x < boxMax.x && volume->GetBoxMin().y < boxMax.y && volume->GetBoxMin().z < boxMax.z ) {
 			list->AddVolume( volume );
@@ -298,7 +299,7 @@ Damage::Preprocess
 */
 // FUNCTION: STBC 0x004b1bc0
 bool Damage::Preprocess( NiTriShape *shape, int triangle, const unsigned short *corner, unsigned short *corner1,
-								   unsigned short *corner2, VisibleDamagePiece **piece ) {
+								   unsigned short *corner2, TriShapeInfo **piece ) {
 	return builder->Preprocess( shape, triangle, corner, corner1, corner2, piece );
 }
 
@@ -345,7 +346,7 @@ Damage::RayIntersectsTriangle
 */
 // FUNCTION: STBC 0x004b1c20
 int Damage::RayIntersectsTriangle( int unknown1, int, int, const NiPoint3 *origin, const NiPoint3 *direction, const NiPoint3 *point,
-								 const float *t, int unknown8, int unknown9, VisibleDamagePiece *piece ) {
+								 const float *t, int unknown8, int unknown9, TriShapeInfo *piece ) {
 	if ( !builder->PointInHole( piece, point ) ) {
 		return 1;
 	}
@@ -359,7 +360,7 @@ Damage::SegmentIntersectsTriangle
 */
 // FUNCTION: STBC 0x004b1c80
 int Damage::SegmentIntersectsTriangle( int unknown1, int, int, const NiPoint3 *origin, const NiPoint3 *direction, const NiPoint3 *point,
-								 const float *t, int unknown8, int unknown9, VisibleDamagePiece *piece ) {
+								 const float *t, int unknown8, int unknown9, TriShapeInfo *piece ) {
 	if ( !builder->PointInHole( piece, point ) ) {
 		return 1;
 	}
@@ -541,7 +542,7 @@ Damage::AddVolume
 */
 // FUNCTION: STBC 0x004b1ff0
 void Damage::AddVolume( MetaVolume *volume ) {
-	if ( builder->damageGeometryEnabled ) {
+	if ( builder->IsDamageGeometryEnabled() ) {
 		builder->AddVolume( volume );
 	}
 	if ( polygonizer->volumeDamageGeometryEnabled || polygonizer->breakableComponentsEnabled ) {
@@ -570,7 +571,7 @@ Damage::RefreshSurface
 */
 // FUNCTION: STBC 0x004b2050
 void Damage::RefreshSurface( void ) {
-	if ( builder->damageGeometryEnabled ) {
+	if ( builder->IsDamageGeometryEnabled() ) {
 		builder->Refresh( false );
 	}
 }

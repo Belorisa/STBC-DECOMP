@@ -72,7 +72,9 @@ public:
 
 							NiTriangles( NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_, unsigned short triangleCount_ );
 							NiTriangles( NiTrianglesData *data );
+protected:
 							NiTriangles();
+public:
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );

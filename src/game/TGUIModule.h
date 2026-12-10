@@ -74,10 +74,13 @@ public:
 	// The pixel count goes through a float before the divide: retail loads it
 	// with fild and divides with fdivrp (TGUIObject::Resize, 0x730510; the
 	// wrapper, 0x5CB980), where dividing the int directly gives fidivr.
+	// One pixel count serves both arms: the wrapper's horizontal arm jumps
+	// into the vertical arm's divide tail (fild; fdivrp), one frame slot.
 	static float	PixelAlignValue( float value, bool horizontal = true ) {
+						int pixels;
 						if ( horizontal ) {
 							float width = g_kIconManager.GetScreenWidth();
-							int pixels = (int)( width * value + ( value < 0.0f ? -0.5f : 0.5f ) );
+							pixels = (int)( width * value + ( value < 0.0f ? -0.5f : 0.5f ) );
 							if ( pixels == 0 ) {
 								return 0.0f;
 							}
@@ -85,7 +88,7 @@ public:
 							return rounded / width;
 						}
 						float height = g_kIconManager.GetScreenHeight();
-						int pixels = (int)( height * value + ( value < 0.0f ? -0.5f : 0.5f ) );
+						pixels = (int)( height * value + ( value < 0.0f ? -0.5f : 0.5f ) );
 						if ( pixels == 0 ) {
 							return 0.0f;
 						}
@@ -142,28 +145,28 @@ inline TGRect TGUIModule::PixelAlignRect( const TGRect &rect ) {
 	TGRect aligned;
 	float width = g_kIconManager.GetScreenWidth();
 	float height = g_kIconManager.GetScreenHeight();
-	int pixels = (int)( rect.left * width + ( rect.left < 0.0f ? -0.5f : 0.5f ) );
+	int pixels = (int)( rect.GetLeft() * width + ( rect.GetLeft() < 0.0f ? -0.5f : 0.5f ) );
 	if ( pixels != 0 ) {
 		float rounded = (float)pixels;
 		aligned.left = rounded / width;
 	} else {
 		aligned.left = 0.0f;
 	}
-	pixels = (int)( rect.top * height + ( rect.top < 0.0f ? -0.5f : 0.5f ) );
+	pixels = (int)( rect.GetTop() * height + ( rect.GetTop() < 0.0f ? -0.5f : 0.5f ) );
 	if ( pixels != 0 ) {
 		float rounded = (float)pixels;
 		aligned.top = rounded / height;
 	} else {
 		aligned.top = 0.0f;
 	}
-	pixels = (int)( rect.width * width + ( rect.width < 0.0f ? -0.5f : 0.5f ) );
+	pixels = (int)( rect.GetWidth() * width + ( rect.GetWidth() < 0.0f ? -0.5f : 0.5f ) );
 	if ( pixels != 0 ) {
 		float rounded = (float)pixels;
 		aligned.width = rounded / width;
 	} else {
 		aligned.width = 0.0f;
 	}
-	pixels = (int)( rect.height * height + ( rect.height < 0.0f ? -0.5f : 0.5f ) );
+	pixels = (int)( rect.GetHeight() * height + ( rect.GetHeight() < 0.0f ? -0.5f : 0.5f ) );
 	if ( pixels != 0 ) {
 		float rounded = (float)pixels;
 		aligned.height = rounded / height;

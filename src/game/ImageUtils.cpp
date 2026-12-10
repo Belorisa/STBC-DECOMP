@@ -72,7 +72,7 @@ written pixel by pixel when the buffers can't be had.
 ================
 */
 // FUNCTION: STBC 0x004588a0
-// DRAFT: structure and calls follow retail; retail's frame is 0x2C bytes larger (more locals than the header, the format and the three channel arrays), so every slot is offset, and the conversion branch's stores are scheduled differently
+// DRAFT: the format is assigned from a temporary built by NiPixelDesc's field constructor (retail's 0x24-byte temporary, copied bits, shifts, losses as operator= does); left: retail's frame is 4 bytes larger (bottom and y in two slots) and it keeps the default constructor's zeroing stores of masks[1..2] and bits
 bool SaveTGAFile( const char *fileName, NiRawImageData *image ) {
 	if ( fileName == NULL || image == NULL ) {
 		return false;
@@ -118,51 +118,12 @@ bool SaveTGAFile( const char *fileName, NiRawImageData *image ) {
 	unsigned char *row = new unsigned char[rowStride];
 	if ( pixels != NULL && row != NULL ) {
 		NiPixelDesc format;
-		unsigned char bits[4];
-		unsigned char losses[4];
-		unsigned char shifts[4];
 		if ( image->GetFormat() == NiRawImageData::FORMAT_RGB || image->GetFormat() == NiRawImageData::FORMAT_PALETTIZED ) {
-			bits[0] = 8;
-			bits[1] = 8;
-			bits[2] = 8;
-			bits[3] = 0;
-			losses[0] = 0;
-			losses[1] = 0;
-			losses[2] = 0;
-			losses[3] = 8;
-			shifts[0] = 16;
-			shifts[1] = 8;
-			shifts[2] = 0;
-			shifts[3] = 0;
-			format.palettized = false;
-			format.bitsPerPixel = 24;
-			format.masks[0] = 0xFF0000;
-			format.masks[1] = 0xFF00;
-			format.masks[2] = 0xFF;
-			format.masks[3] = 0;
+			format = NiPixelDesc( 24, false, 0xFF0000, 0xFF00, 0xFF, 0, 8, 8, 8, 0, 16, 8, 0, 0 );
 		} else {
-			bits[0] = 8;
-			bits[1] = 8;
-			bits[2] = 8;
-			bits[3] = 8;
-			losses[0] = 0;
-			losses[1] = 0;
-			losses[2] = 0;
-			losses[3] = 0;
-			shifts[0] = 24;
-			shifts[1] = 12;	// BUG: the green channel sits at bit 16, not 12
-			shifts[2] = 8;
-			shifts[3] = 0;
-			format.palettized = false;
-			format.bitsPerPixel = 32;
-			format.masks[0] = 0xFF000000;
-			format.masks[1] = 0xFF0000;
-			format.masks[2] = 0xFF00;
-			format.masks[3] = 0xFF;
+			// BUG: the green channel sits at bit 16, not 12
+			format = NiPixelDesc( 32, false, 0xFF000000, 0xFF0000, 0xFF00, 0xFF, 8, 8, 8, 8, 24, 12, 8, 0 );
 		}
-		memcpy( format.bits, bits, sizeof( bits ) );
-		memcpy( format.losses, losses, sizeof( losses ) );
-		memcpy( format.shifts, shifts, sizeof( shifts ) );
 		if ( !image->ConvertToFormattedData( format, rowStride, pixels ) ) {
 			delete pixels;
 			delete row;
@@ -227,7 +188,7 @@ image's pixel format conversion.
 ================
 */
 // FUNCTION: STBC 0x00458e40
-// DRAFT: retail keeps the file pointer in the name parameter's slot and drops the format constructor's zeroing stores (every field is set after it); this build keeps both
+// DRAFT: register: the row swap loop reloads row into EBX at the loop's top (entered by a jump past it) where retail reloads it at the end of the body
 bool SaveBMPFile( const char *fileName, NiRawImageData *image ) {
 	if ( fileName != NULL && image != NULL ) {
 		FILE *file = fopen( fileName, "w+b" );
@@ -239,7 +200,8 @@ bool SaveBMPFile( const char *fileName, NiRawImageData *image ) {
 			}
 			unsigned int rowSize = width * 3 + padding;
 
-			BITMAPFILEHEADER fileHeader = { 0 };
+			BITMAPFILEHEADER fileHeader;
+			memset( &fileHeader, 0, sizeof( fileHeader ) );
 			fileHeader.bfType = 0x4D42;	// "BM"
 			fileHeader.bfSize = image->GetHeight() * rowSize + sizeof( BITMAPFILEHEADER ) + sizeof( BITMAPINFOHEADER );
 			fileHeader.bfOffBits = sizeof( BITMAPFILEHEADER ) + sizeof( BITMAPINFOHEADER );
@@ -261,26 +223,7 @@ bool SaveBMPFile( const char *fileName, NiRawImageData *image ) {
 			unsigned char *pixels = new unsigned char[image->GetHeight() * rowSize];
 			unsigned char *row = new unsigned char[rowSize];
 			if ( pixels != NULL && row != NULL ) {
-				NiPixelDesc format;
-				format.palettized = false;
-				format.bitsPerPixel = 24;
-				format.masks[0] = 0xFF0000;
-				format.masks[1] = 0xFF00;
-				format.masks[2] = 0xFF;
-				format.masks[3] = 0;
-				format.bits[0] = 8;
-				format.bits[1] = 8;
-				format.bits[2] = 8;
-				format.bits[3] = 0;
-				format.losses[0] = 0;
-				format.losses[1] = 0;
-				format.losses[2] = 0;
-				format.losses[3] = 8;
-				format.shifts[0] = 16;
-				format.shifts[1] = 8;
-				format.shifts[2] = 0;
-				format.shifts[3] = 0;
-				format.textureFormat = 0;
+				NiPixelDesc format( 24, false, 0xFF0000, 0xFF00, 0xFF, 0, 8, 8, 8, 0, 16, 8, 0, 0 );
 				if ( !image->ConvertToFormattedData( format, rowSize, pixels ) ) {
 					delete pixels;
 					delete row;

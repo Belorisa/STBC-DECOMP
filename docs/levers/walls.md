@@ -116,11 +116,21 @@ entries are written.
   **memory**: retail kept a store and an access in order that ours calls independent: the access through a second
   pointer into the object (an embedded member's own inline accessor or setter, `&member`, another parameter) or the
   store an inline setter's; the reverse for an order retail drops. Only the class's real helpers count; a pointer
-  local made only to unrefine the class is a carrier. **height**: compare the two longest paths schedwant prints:
+  local made only to unrefine the class is a carrier. A **tie** can be a memory edge in disguise: read the tied
+  node's successors in `build/schedwant/<addr>.json`. In ViewScreenObject::MenuEventHandler an inline setter's store
+  through a pointer (`characterMenu->SetOwner( this )`, the pointer an earlier call got as `this`) WAW-aliases the
+  stores of two NiPoint3 locals passed by address later in the same block, which lifts it one height level into a
+  tie retail doesn't have; with the locals and their call in a block that doesn't enclose the earlier call (a bare
+  inner block, or the rest of the branch braced) the edges go and the function is exact. The block is the lever;
+  braces with no evidence (no EH state, no sibling) are MATCH-PENDING, so the card records it *(open)*. **height**: compare the two longest paths schedwant prints:
   where they join and which edge the rival's path has more says what retail's graph lacked (a value used again
   later, a chain through a store). **latency** with an op 0x162 node on the chain: drop it first (the member read
   directly instead of through an accessor, no single-use float local); when `drop` isn't in the found list (as in
-  every x87 case of the open set), no accessor spelling closes it: park on the edge it names. Neither a
+  every x87 case of the open set), no accessor spelling closes it: park on the edge it names. The edge is the
+  store's own: every edge into an `fstp` carries one cycle more than into an x87 operation (scratch probe with the
+  traced graph: fld -> fstp 2, fmul/fadd -> fstp 4, push or `add esp` -> `fstp [esp]` 2, against fld -> fmul 1,
+  fsub -> fsub 3), and the open latency cases (ShouldFirePhasers, TractorBeamShape::SetDirection,
+  GetRelativePositionInfo, TGTextButton::TileFrame's two edges) all need exactly that cycle gone. Neither a
   processor-model flag nor another build of the compiler gives that edge retail's latency: on the nine units of
   the open x87 cases, `/GB` and `/G4` change no byte, `/G6` and the Processor Pack back end lose a third to two
   thirds of each unit's matches, SP4 changes nothing and RTM only loses, and none makes its function exact.
@@ -167,8 +177,8 @@ entries are written.
   literal is numbered at its first use in the unit, so a function defined out of order moves the numbers of every
   string first used after it. PyEmbed::SaveModuleState matched once 0x6FA2F0-0x6FAFB0 were in address order
   (SerializePython to LoadModuleState had been defined after SaveModules and the unsaved-module helpers; the four
-  NiClusterSorter static members DamageTool proves, reached through NiMain.h, have since moved its count out of the
-  window again, and it is listed in `config/declaration_sensitive.txt` *(open)*), and
+  NiClusterSorter static members DamageTool proves, reached through NiMain.h, move its count in and out of the
+  window, and it is listed in `config/declaration_sensitive.txt`), and
   `_wrap_ObjectGroup_ForceToGroup` once ObjectGroup.cpp was; units still have definitions out of order
   (annotated `FUNCTION` lines, `_$E` aside, not ascending). The original headers were far larger than ours:
   DamageTool.exe keeps `$T` names that the front end numbers from the same counter, `$T55543` in its
@@ -250,6 +260,14 @@ entries are written.
   each is the function's numbering. NiBezierTriangle/NiBezierRectangle::TessellateAdaptive, which needed one descriptor
   less and one more respectively before their store loops, closed once the NetImmerse headers took the SDK debug
   copy's text: a NetImmerse function's numbering moves with proven header text, never with probes.
+- **A member array's loaded pointer is a late temporary, so it sorts before an inline's named index:** in an inline
+  bit or element test through a member (`piece->removedTriangles.IsSet( i )`), the load of the block pointer gets a
+  temporary numbered after every inline local (ClipToGrid: #891 against IsSet's `byteIndex` #769), and the sort puts
+  it first (`[eax + esi]`). Reaching the member through a pointer or reference local of the caller (`DamageBitArray
+  *removedTriangles = &piece->removedTriangles`), a symbol numbered before the inline, flips it to retail's
+  `[esi + eax]` without touching the shared inline (MetaSurfacePolygonizer::ClipToGrid 0x4BA250, exact). Nothing but
+  the bytes shows such a local, so the function is MATCH-PENDING R17 unless the function's own file holds the object
+  that way elsewhere.
 - **An inlined NiTMap::GetAt on a static table pointer** loads the table into a scratch register and then copies it
   when the static is itself a register candidate (several reads in the caller: TGEvent's `objectEventTable`), and
   straight into the saved register when it is not (TGObject::GetTGObjectPtr). Not a header lever: TGEvent's
@@ -261,6 +279,28 @@ entries are written.
   before the `new` is one more candidate live in that block (+2). SetFloatVarEvent::SetName and
   ExplodeParticleController::SetSceneRoot are exact that way, MATCH-PENDING R17 in config/exceptions.md (nothing but
   the priorities shows the local); the twin EnergyWeaponProperty::SetFireSound matches without it.
+
+- **What the open "register" walls are, measured.** Two censuses over every open function carded or read as a
+  register wall. `c2trace --why-retail` (card group `why-retail-census`) finds a pop-order constraint in 29 of 306:
+  a shifted compile is exact for 8 and better for 16, each gap on its card. Its note `no candidate X holds <reg> in
+  the unforced run` on the others says only that X sits in another register in ours, not that the value is missing.
+  `tools/missingvalue.py --census` answers that question from the two disassemblies: in about three quarters
+  (230 of 298) every value a callee-saved register holds on one side pairs with one on the other (the same values,
+  assigned or ordered differently: the stop rule's residue once no pop-order constraint follows); in the rest retail
+  holds a value ours has no saved-register value for, or only ours holds an extra one. Those are candidates for a
+  source question, and the first lane over them showed which kind pays: a value TAKEN BEFORE A CALL OR A BRANCH (an
+  address, a call's result, a member float) was a named local or a statement in another place (TGTraceStream::
+  SetOutputs exact; DamageableObject::BreakOffPiece, TGNetwork::HandleConnectMessage and RadarScope::Update *(open)*
+  raised), while a constant held in a register and a member ours reads again were the compiler's pick each time (the
+  same number of uses on both sides). The tool prints each value's lifetime, the form it has in ours and our lines,
+  and `build/missingvalue/census.txt` groups them by signature. Run `missingvalue.py <addr>` before any priority
+  work on a register wall, and check its pairing against retail's disassembly: it reads registers, not meaning.
+
+- **A small priority gap between `this` and a local can come from the block graph, not from a reference.** An early
+  `return member;` at the end of one arm, against an `if` / `else if` that falls through to one shared return, changes
+  the blocks the allocator sums. OptimizedAvoidObstacles::CallPreprocessingMethod (gap 1 by `--why-retail`) is exact
+  with the single exit its script has (`Update` returns `eRet` once). Check the script, the lineage or a sibling for
+  the exits before looking for a reference to add.
 
 ### Walls that are bounded: x87
 
@@ -297,9 +337,10 @@ entries are written.
 ### Walls that are bounded: control flow
 
 - **Loop rotation** (retail tests at the top where this build tests at the bottom) and **tail merge** of shared return
-  blocks: try `while ( true )` against `for ( ;; )`, `if/else`, a flag, a `goto`-free early return; then park. Also
-  parked: an early `return NULL` joining a shared epilogue with every register saved up front
-  (GraphicsMenu::GetResolutionMenu *(open)*). Not a wall: a value computed before a NULL test that ours sinks below
+  blocks: try `while ( true )` against `for ( ;; )`, `if/else`, a flag, a `goto`-free early return; then park. An early
+  `return NULL` joining a shared epilogue with every register saved up front is not a reason to park:
+  GraphicsMenu::GetResolutionMenu, once parked on it, closed when its counter was incremented inside the `if`
+  (control-flow.md, "A false branch that jumps past the increment"). Not a wall either: a value computed before a NULL test that ours sinks below
   it is a statement placed by the region rule (an if/else assignment where ours had `state = depth != 16`;
   GraphicsMenu::UpdateToggles; docs/rulings.md, "a proven compiler rule").
 - **A branch target that flips with the checkout path or a header name, not with the source** (DisableGlossMaps,
@@ -314,7 +355,7 @@ entries are written.
   (six on the current tree: the `Enable*`/`Disable*` tree walks of ModelHelpers and LODModel). No source spelling
   holds it: retail's state is the retarget done, which the original build got without anything to reproduce. Park
   it with the note, never with a dummy declaration or a path. DisableGlossMaps is exact or 99.9 by the checkout's
-  path (*(open)* in main's build), and is listed in `config/declaration_sensitive.txt` for that.
+  path and the tree's header names, and is listed in `config/declaration_sensitive.txt` for that.
 - **NiTArray RemoveAt's out-of-line copy** keeps `setne; test` where this build folds it into the branch
   (NiKeyframeManager::Sequence destructor) *(open)*. {asm: setne; test}
 
@@ -324,3 +365,8 @@ entries are written.
   MATCH-PENDING, never counted. The real fix is the macro or local the original had (SetClass::PostFixUp and
   DumpCollisions closed with a release-empty trace macro). Values the original built and never used (a TGString
   local, a discarded GetCurrentResolution) are real code: keep them with `// BUG:`.
+- **A comparison of a value with itself folds, and takes its load with it.** VC6 at /O2 folds `p->x - p->x`
+  (one pointer on both sides, for instance `items[middle]->Compare( items[middle] )`) to 0 and removes the dead
+  load, so a binary search over it compiles to "the first probe hits" (`dec; js; sar`) with neither the key nor the
+  element read. Retail's unreferenced TGSortedList<TGNetPlayer,int> overloads at 0x401880-0x401D50 have that shape:
+  a body that reads none of its arguments needn't compare against a constant.

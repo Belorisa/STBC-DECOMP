@@ -293,8 +293,8 @@ percentage.
 */
 // FUNCTION: STBC 0x0056f950
 EnergyWeapon::EnergyWeapon( long id ) : Weapon( id ) {
-	unknownA4 = unknown896A9C;
-	unknownA8 = unknown896A9C;
+	fireSoundID = PSID_INVALID;
+	fireLoopSoundID = PSID_INVALID;
 	chargePercentage = 0.0f;
 	chargeWatcher.SetVariable( &chargePercentage );
 	powerSetting = 1;
@@ -499,7 +499,7 @@ None while the weapon system is off or disabled.
 */
 // FUNCTION: STBC 0x0056fdf0
 float EnergyWeapon::GetChargePercentage( void ) {
-	PoweredSubsystem *system = PoweredSubsystem::Cast( parentSubsystem );
+	PoweredSubsystem *system = PoweredSubsystem::Cast( GetParentSubsystem() );
 	if ( system->IsOn() && system->IsDisabled() != true ) {
 		return chargePercentage;
 	}
@@ -518,8 +518,8 @@ bool EnergyWeapon::Serialize( TGStream *stream ) {
 	}
 
 	stream->WriteFloat( chargeLevel );
-	stream->WriteID( unknownA4 );
-	stream->WriteID( unknownA8 );
+	stream->WriteID( fireSoundID );
+	stream->WriteID( fireLoopSoundID );
 	stream->WriteLong( powerSetting );
 	if ( !chargeWatcher.Serialize( stream ) ) {
 		return false;
@@ -540,8 +540,8 @@ bool EnergyWeapon::UnSerialize( TGStream *stream ) {
 	}
 
 	chargeLevel = stream->ReadFloat();
-	unknownA4 = stream->ReadID();
-	unknownA8 = stream->ReadID();
+	fireSoundID = stream->ReadID();
+	fireLoopSoundID = stream->ReadID();
 	powerSetting = stream->ReadLong();
 	if ( !chargeWatcher.UnSerialize( stream ) ) {
 		return false;

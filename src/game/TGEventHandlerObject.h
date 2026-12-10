@@ -39,9 +39,10 @@ class TGEventHandlerTable;
 #define CT_TGEVENTHANDLEROBJECT	0x102
 
 // The event types of the two stages of deleting an event handler: the
-// first posts the second, whose handler deletes the object.
-#define ET_DELETE_ME_STAGE_1		1		// invented name
-#define ET_DELETE_ME_STAGE_2		2		// invented name
+// first posts the second, whose handler deletes the object (the App
+// module's SWIG constants of these names).
+#define ET_DELETE_OBJECT_PUBLIC		1
+#define ET_DELETE_OBJECT_PRIVATE	2
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x006d9030 ??_GTGEventHandlerObject@@UAEPAXI@Z

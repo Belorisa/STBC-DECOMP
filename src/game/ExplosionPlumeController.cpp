@@ -379,7 +379,7 @@ the target's model space as EmitterController::UpdateEmitPosition does.
 ================
 */
 // FUNCTION: STBC 0x004cf610
-// DRAFT: structure follows retail's operations in order; retail expands the reflection's subtraction and calls NiPoint3's constructor in the * 0.6f (ours the reverse), keeps the address of modelEmitPosition in EBX and has a frame 0x18 smaller
+// DRAFT: statements as EmitterController::UpdateEmitPosition; left: retail reuses the loaded elapsed in the reflection (fmul st(1); fsubr st(1)), loads damping before elapsed, fills the kick y, x, z, and places the kick and reflection temporaries in other slots
 void ExplosionPlumeController::UpdateEmitPosition() {
 	if ( elapsed <= 0.0f ) {
 		return;
@@ -394,13 +394,13 @@ void ExplosionPlumeController::UpdateEmitPosition() {
 
 	if ( pick && pick->PickObjects( worldPosition, worldMove, false ) ) {
 		NiPick::Record *record = pick->GetRecord( 0 );
-		if ( record->distance <= 2.0f ) {
+		if ( record->GetDistance() <= 2.0f ) {
 			NiPoint3 normal = record->normal * targetObject->GetWorldRotate();
 			NiPoint3 incoming = -emitterVelocity;
 			float along = incoming * normal;
 			emitterVelocity = ( normal * ( along + along ) - incoming ) * 0.6f;
-			elapsed = elapsed - record->distance * elapsed;
-			emitPosition = ( ( record->intersection - targetObject->GetWorldTranslate() ) * targetObject->GetWorldRotate() ) / targetObject->GetWorldScale() - modelEmitPosition;
+			elapsed = elapsed - record->GetDistance() * elapsed;
+			emitPosition = ( ( record->GetIntersection() - targetObject->GetWorldTranslate() ) * targetObject->GetWorldRotate() ) / targetObject->GetWorldScale() - modelEmitPosition;
 		}
 	} else if ( rand() % 200 <= 1 ) {
 		NiPoint3 kick( rand() * ( 2.0f / RAND_MAX ) - 1.0f, rand() * ( 2.0f / RAND_MAX ) - 1.0f, rand() * ( 2.0f / RAND_MAX ) - 1.0f );
@@ -415,7 +415,7 @@ void ExplosionPlumeController::UpdateEmitPosition() {
 		emitPosition += elapsed * emitterVelocity;
 		emitterVelocity += elapsed * gravity;
 		if ( damping > 0.0f ) {
-			emitterVelocity -= ( damping * elapsed ) * emitterVelocity;
+			emitterVelocity -= ( elapsed * damping ) * emitterVelocity;
 		}
 	}
 
@@ -423,7 +423,8 @@ void ExplosionPlumeController::UpdateEmitPosition() {
 	if ( emitFrom ) {
 		modelEmitDirection = emitFrom->GetWorldRotate() * emitDirection;
 		float scale = emitFrom->GetWorldScale();
-		modelEmitPosition = scale * ( emitFrom->GetWorldRotate() * emitPosition ) + emitFrom->GetWorldTranslate();
+		NiPoint3 position = scale * ( emitFrom->GetWorldRotate() * emitPosition );
+		modelEmitPosition = position + emitFrom->GetWorldTranslate();
 		if ( GetBit( INHERITS_VELOCITY_POS ) ) {
 			inheritedVelocity = emitFrom->GetWorldVelocity();
 			inheritedVelocity = ( inheritedVelocity * targetObject->GetWorldRotate() ) / targetObject->GetWorldScale();

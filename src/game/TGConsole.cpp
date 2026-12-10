@@ -204,6 +204,8 @@ void TGConsole::RedirectOutput( void ) {
 /*
 ================
 TGConsole::Unknown736660
+
+Empty in this release; the UI module's Unload calls it first.
 ================
 */
 // FUNCTION: STBC 0x00736660
@@ -228,13 +230,14 @@ TGConsole *TGConsole::Cast( TGObject *object ) {
 /*
 ================
 TGConsole::TGConsole
+
+An empty console with no history and no font.
 ================
 */
 // FUNCTION: STBC 0x007366a0
 TGConsole::TGConsole( void ) : TGPane( 0 ), lines( 2 ) {
 	lines.RemoveAll();
-	// The emptied list's head: no command shown (retail copies the cleared
-	// head's zero into it).
+	// The emptied list's head, which is NULL: no command shown.
 	historyPos = lines.GetHeadPos();
 	fontName = NULL;
 	fontSize = 0.0f;
@@ -307,6 +310,8 @@ void TGConsole::SetConsoleFont( char *name, float size ) {
 /*
 ================
 TGConsole::RegisterHandlerNames
+
+Files the names of the console's and the prompt's keyboard handlers.
 ================
 */
 // FUNCTION: STBC 0x00736900
@@ -318,6 +323,9 @@ void TGConsole::RegisterHandlerNames( void ) {
 /*
 ================
 TGConsole::RegisterHandlers
+
+Adds the keyboard handlers to the console's and the prompt's class
+tables.
 ================
 */
 // FUNCTION: STBC 0x00736930
@@ -419,8 +427,8 @@ void TGConsole::KeepInView( void ) {
 		float width = GetWidth();
 		Resize( width, bottom, false );
 	}
-	if ( parent != NULL ) {
-		float parentHeight = parent->GetHeight();
+	if ( GetParent() != NULL ) {
+		float parentHeight = GetParent()->GetHeight();
 		if ( GetBottom() != parentHeight ) {
 			height = GetHeight();
 			SetPosition( 0.0f, parentHeight - height, false );
@@ -500,13 +508,16 @@ void TGConsole::Layout( void ) {
 /*
 ================
 TGConsole::UpdateCompletelyVisible
+
+The pane's flags, then the parent always handles events, so the
+console's keys reach it.
 ================
 */
 // FUNCTION: STBC 0x00736f10
 void TGConsole::UpdateCompletelyVisible( void ) {
 	TGPane::UpdateCompletelyVisible();
-	if ( parent != NULL ) {
-		parent->SetAlwaysHandleEvents();
+	if ( GetParent() != NULL ) {
+		GetParent()->SetAlwaysHandleEvents();
 	}
 }
 
@@ -625,6 +636,8 @@ void TGPrompt::KeyboardHandler( TGKeyboardEvent *event ) {
 /*
 ================
 TGConsole::Serialize
+
+Saves the lines, the font name and the font size.
 ================
 */
 // FUNCTION: STBC 0x00737140
@@ -645,6 +658,8 @@ bool TGConsole::Serialize( TGStream *stream ) {
 /*
 ================
 TGConsole::UnSerialize
+
+Loads what Serialize saved; no history line is shown.
 ================
 */
 // FUNCTION: STBC 0x007371a0

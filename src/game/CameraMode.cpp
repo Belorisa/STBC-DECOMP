@@ -49,55 +49,55 @@
 // FUNCTION: STBC 0x0041d7c0 _$E36
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00429610 _$E591
-// FUNCTION: STBC 0x00429630 _$E590
+// FUNCTION: STBC 0x00429610 _$E592
+// FUNCTION: STBC 0x00429630 _$E591
 
 // The dynamic initialisers of the handler tables and their exit-time
 // destructors, in the tables' order.
-// FUNCTION: STBC 0x0041dc10 _$E497
-// FUNCTION: STBC 0x0041dc20 _$E493
-// FUNCTION: STBC 0x0041dc30 _$E496
-// FUNCTION: STBC 0x0041dc40 _$E494
-// FUNCTION: STBC 0x0041dc60 _$E502
-// FUNCTION: STBC 0x0041dc70 _$E499
-// FUNCTION: STBC 0x0041dc80 _$E501
-// FUNCTION: STBC 0x0041dc90 _$E500
-// FUNCTION: STBC 0x0041dcb0 _$E507
-// FUNCTION: STBC 0x0041dcc0 _$E504
-// FUNCTION: STBC 0x0041dcd0 _$E506
-// FUNCTION: STBC 0x0041dce0 _$E505
-// FUNCTION: STBC 0x0041dd00 _$E512
-// FUNCTION: STBC 0x0041dd10 _$E509
-// FUNCTION: STBC 0x0041dd20 _$E511
-// FUNCTION: STBC 0x0041dd30 _$E510
-// FUNCTION: STBC 0x0041dd50 _$E517
-// FUNCTION: STBC 0x0041dd60 _$E514
-// FUNCTION: STBC 0x0041dd70 _$E516
-// FUNCTION: STBC 0x0041dd80 _$E515
-// FUNCTION: STBC 0x0041dda0 _$E522
-// FUNCTION: STBC 0x0041ddb0 _$E519
-// FUNCTION: STBC 0x0041ddc0 _$E521
-// FUNCTION: STBC 0x0041ddd0 _$E520
-// FUNCTION: STBC 0x0041ddf0 _$E527
-// FUNCTION: STBC 0x0041de00 _$E524
-// FUNCTION: STBC 0x0041de10 _$E526
-// FUNCTION: STBC 0x0041de20 _$E525
-// FUNCTION: STBC 0x0041de40 _$E532
-// FUNCTION: STBC 0x0041de50 _$E529
-// FUNCTION: STBC 0x0041de60 _$E531
-// FUNCTION: STBC 0x0041de70 _$E530
-// FUNCTION: STBC 0x0041de90 _$E538
-// FUNCTION: STBC 0x0041dea0 _$E534
-// FUNCTION: STBC 0x0041deb0 _$E537
-// FUNCTION: STBC 0x0041dec0 _$E535
-// FUNCTION: STBC 0x0041dee0 _$E543
-// FUNCTION: STBC 0x0041def0 _$E540
-// FUNCTION: STBC 0x0041df00 _$E542
-// FUNCTION: STBC 0x0041df10 _$E541
-// FUNCTION: STBC 0x0041df30 _$E548
-// FUNCTION: STBC 0x0041df40 _$E545
-// FUNCTION: STBC 0x0041df50 _$E547
-// FUNCTION: STBC 0x0041df60 _$E546
+// FUNCTION: STBC 0x0041dc10 _$E498
+// FUNCTION: STBC 0x0041dc20 _$E494
+// FUNCTION: STBC 0x0041dc30 _$E497
+// FUNCTION: STBC 0x0041dc40 _$E495
+// FUNCTION: STBC 0x0041dc60 _$E503
+// FUNCTION: STBC 0x0041dc70 _$E500
+// FUNCTION: STBC 0x0041dc80 _$E502
+// FUNCTION: STBC 0x0041dc90 _$E501
+// FUNCTION: STBC 0x0041dcb0 _$E508
+// FUNCTION: STBC 0x0041dcc0 _$E505
+// FUNCTION: STBC 0x0041dcd0 _$E507
+// FUNCTION: STBC 0x0041dce0 _$E506
+// FUNCTION: STBC 0x0041dd00 _$E513
+// FUNCTION: STBC 0x0041dd10 _$E510
+// FUNCTION: STBC 0x0041dd20 _$E512
+// FUNCTION: STBC 0x0041dd30 _$E511
+// FUNCTION: STBC 0x0041dd50 _$E518
+// FUNCTION: STBC 0x0041dd60 _$E515
+// FUNCTION: STBC 0x0041dd70 _$E517
+// FUNCTION: STBC 0x0041dd80 _$E516
+// FUNCTION: STBC 0x0041dda0 _$E523
+// FUNCTION: STBC 0x0041ddb0 _$E520
+// FUNCTION: STBC 0x0041ddc0 _$E522
+// FUNCTION: STBC 0x0041ddd0 _$E521
+// FUNCTION: STBC 0x0041ddf0 _$E528
+// FUNCTION: STBC 0x0041de00 _$E525
+// FUNCTION: STBC 0x0041de10 _$E527
+// FUNCTION: STBC 0x0041de20 _$E526
+// FUNCTION: STBC 0x0041de40 _$E533
+// FUNCTION: STBC 0x0041de50 _$E530
+// FUNCTION: STBC 0x0041de60 _$E532
+// FUNCTION: STBC 0x0041de70 _$E531
+// FUNCTION: STBC 0x0041de90 _$E539
+// FUNCTION: STBC 0x0041dea0 _$E535
+// FUNCTION: STBC 0x0041deb0 _$E538
+// FUNCTION: STBC 0x0041dec0 _$E536
+// FUNCTION: STBC 0x0041dee0 _$E544
+// FUNCTION: STBC 0x0041def0 _$E541
+// FUNCTION: STBC 0x0041df00 _$E543
+// FUNCTION: STBC 0x0041df10 _$E542
+// FUNCTION: STBC 0x0041df30 _$E549
+// FUNCTION: STBC 0x0041df40 _$E546
+// FUNCTION: STBC 0x0041df50 _$E548
+// FUNCTION: STBC 0x0041df60 _$E547
 // DATA: STBC 0x0097ef40
 TGEventHandlerTable CameraMode::classHandlers;
 
@@ -143,39 +143,39 @@ struct CameraModeRegistration {
 
 // The registry's dynamic initialiser, the registration of its destructor
 // and the destructor.
-// FUNCTION: STBC 0x0041df80 _$E554
-// FUNCTION: STBC 0x0041df90 _$E550
-// FUNCTION: STBC 0x0041dfa0 _$E553
-// FUNCTION: STBC 0x0041dfb0 _$E551
+// FUNCTION: STBC 0x0041df80 _$E555
+// FUNCTION: STBC 0x0041df90 _$E551
+// FUNCTION: STBC 0x0041dfa0 _$E554
+// FUNCTION: STBC 0x0041dfb0 _$E552
 // DATA: STBC 0x0097ed78
 NiTStringMap<CameraMode::CreateFunction> CameraMode::creators;
 
-// FUNCTION: STBC 0x0041dfd0 _$E557
-// FUNCTION: STBC 0x0041dfe0 _$E556
+// FUNCTION: STBC 0x0041dfd0 _$E558
+// FUNCTION: STBC 0x0041dfe0 _$E557
 static CameraModeRegistration chaseRegistration( "Chase", ChaseCameraMode::Create );
-// FUNCTION: STBC 0x0041e0a0 _$E560
-// FUNCTION: STBC 0x0041e0b0 _$E559
+// FUNCTION: STBC 0x0041e0a0 _$E561
+// FUNCTION: STBC 0x0041e0b0 _$E560
 static CameraModeRegistration targetRegistration( "Target", TargetCameraMode::Create );
-// FUNCTION: STBC 0x0041e170 _$E563
-// FUNCTION: STBC 0x0041e180 _$E562
+// FUNCTION: STBC 0x0041e170 _$E564
+// FUNCTION: STBC 0x0041e180 _$E563
 static CameraModeRegistration zoomTargetRegistration( "ZoomTarget", ZoomTargetMode::Create );
-// FUNCTION: STBC 0x0041e240 _$E566
-// FUNCTION: STBC 0x0041e250 _$E565
+// FUNCTION: STBC 0x0041e240 _$E567
+// FUNCTION: STBC 0x0041e250 _$E566
 static CameraModeRegistration mapRegistration( "Map", MapCameraMode::Create );
-// FUNCTION: STBC 0x0041e310 _$E569
-// FUNCTION: STBC 0x0041e320 _$E568
+// FUNCTION: STBC 0x0041e310 _$E570
+// FUNCTION: STBC 0x0041e320 _$E569
 static CameraModeRegistration dropAndWatchRegistration( "DropAndWatch", DropAndWatchMode::Create );
-// FUNCTION: STBC 0x0041e3e0 _$E572
-// FUNCTION: STBC 0x0041e3f0 _$E571
+// FUNCTION: STBC 0x0041e3e0 _$E573
+// FUNCTION: STBC 0x0041e3f0 _$E572
 static CameraModeRegistration placementWatchRegistration( "PlacementWatch", PlacementWatchMode::Create );
-// FUNCTION: STBC 0x0041e4b0 _$E575
-// FUNCTION: STBC 0x0041e4c0 _$E574
+// FUNCTION: STBC 0x0041e4b0 _$E576
+// FUNCTION: STBC 0x0041e4c0 _$E575
 static CameraModeRegistration lockedRegistration( "Locked", LockedPositionMode::Create );
-// FUNCTION: STBC 0x0041e580 _$E578
-// FUNCTION: STBC 0x0041e590 _$E577
+// FUNCTION: STBC 0x0041e580 _$E579
+// FUNCTION: STBC 0x0041e590 _$E578
 static CameraModeRegistration torpCamRegistration( "TorpCam", TorpCameraMode::Create );
-// FUNCTION: STBC 0x0041e650 _$E581
-// FUNCTION: STBC 0x0041e660 _$E580
+// FUNCTION: STBC 0x0041e650 _$E582
+// FUNCTION: STBC 0x0041e660 _$E581
 static CameraModeRegistration placeByDirectionRegistration( "PlaceByDirection", PlaceByDirectionMode::Create );
 
 // DropAndWatchMode::Update's angles read these from memory; PI * 0.5f * 3.0f
@@ -217,10 +217,10 @@ static const float HALF_PI = 1.57079633f;
 // FUNCTION: STBC 0x00422be0 _$E253
 // FUNCTION: STBC 0x004235c0 _$E261
 // FUNCTION: STBC 0x004235d0 _$E260
-// FUNCTION: STBC 0x004243f0 _$E346
-// FUNCTION: STBC 0x00424400 _$E345
-// FUNCTION: STBC 0x00424860 _$E350
-// FUNCTION: STBC 0x00424870 _$E349
+// FUNCTION: STBC 0x004243f0 _$E347
+// FUNCTION: STBC 0x00424400 _$E346
+// FUNCTION: STBC 0x00424860 _$E351
+// FUNCTION: STBC 0x00424870 _$E350
 // FUNCTION: STBC 0x004249c0 _$E168
 // FUNCTION: STBC 0x004249d0 _$E167
 // FUNCTION: STBC 0x00425f50 _$E276
@@ -235,106 +235,106 @@ static const float HALF_PI = 1.57079633f;
 // FUNCTION: STBC 0x00426c70 _$E294
 // FUNCTION: STBC 0x00427040 _$E301
 // FUNCTION: STBC 0x00427050 _$E300
-// FUNCTION: STBC 0x00427880 _$E336
-// FUNCTION: STBC 0x00427890 _$E335
-// FUNCTION: STBC 0x00427bb0 _$E354
-// FUNCTION: STBC 0x00427bc0 _$E353
-// FUNCTION: STBC 0x00427e30 _$E358
-// FUNCTION: STBC 0x00427e40 _$E357
-// FUNCTION: STBC 0x00428180 _$E362
-// FUNCTION: STBC 0x00428190 _$E361
-// FUNCTION: STBC 0x004281a0 _$E366
-// FUNCTION: STBC 0x004281b0 _$E365
-// FUNCTION: STBC 0x004281c0 _$E370
-// FUNCTION: STBC 0x004281d0 _$E369
-// FUNCTION: STBC 0x004281e0 _$E374
-// FUNCTION: STBC 0x004281f0 _$E373
-// FUNCTION: STBC 0x00428200 _$E378
-// FUNCTION: STBC 0x00428210 _$E377
-// FUNCTION: STBC 0x00428220 _$E382
-// FUNCTION: STBC 0x00428230 _$E381
-// FUNCTION: STBC 0x00428240 _$E386
-// FUNCTION: STBC 0x00428250 _$E385
+// FUNCTION: STBC 0x00427880 _$E337
+// FUNCTION: STBC 0x00427890 _$E336
+// FUNCTION: STBC 0x00427bb0 _$E355
+// FUNCTION: STBC 0x00427bc0 _$E354
+// FUNCTION: STBC 0x00427e30 _$E359
+// FUNCTION: STBC 0x00427e40 _$E358
+// FUNCTION: STBC 0x00428180 _$E363
+// FUNCTION: STBC 0x00428190 _$E362
+// FUNCTION: STBC 0x004281a0 _$E367
+// FUNCTION: STBC 0x004281b0 _$E366
+// FUNCTION: STBC 0x004281c0 _$E371
+// FUNCTION: STBC 0x004281d0 _$E370
+// FUNCTION: STBC 0x004281e0 _$E375
+// FUNCTION: STBC 0x004281f0 _$E374
+// FUNCTION: STBC 0x00428200 _$E379
+// FUNCTION: STBC 0x00428210 _$E378
+// FUNCTION: STBC 0x00428220 _$E383
+// FUNCTION: STBC 0x00428230 _$E382
+// FUNCTION: STBC 0x00428240 _$E387
+// FUNCTION: STBC 0x00428250 _$E386
 // FUNCTION: STBC 0x00428260 _$E173
 // FUNCTION: STBC 0x00428270 _$E172
-// FUNCTION: STBC 0x00428280 _$E390
-// FUNCTION: STBC 0x00428290 _$E389
+// FUNCTION: STBC 0x00428280 _$E391
+// FUNCTION: STBC 0x00428290 _$E390
 // FUNCTION: STBC 0x004282a0 _$E178
 // FUNCTION: STBC 0x004282b0 _$E177
-// FUNCTION: STBC 0x004282c0 _$E394
-// FUNCTION: STBC 0x004282d0 _$E393
-// FUNCTION: STBC 0x004282e0 _$E398
-// FUNCTION: STBC 0x004282f0 _$E397
-// FUNCTION: STBC 0x00428300 _$E402
-// FUNCTION: STBC 0x00428310 _$E401
-// FUNCTION: STBC 0x00428320 _$E406
-// FUNCTION: STBC 0x00428330 _$E405
+// FUNCTION: STBC 0x004282c0 _$E395
+// FUNCTION: STBC 0x004282d0 _$E394
+// FUNCTION: STBC 0x004282e0 _$E399
+// FUNCTION: STBC 0x004282f0 _$E398
+// FUNCTION: STBC 0x00428300 _$E403
+// FUNCTION: STBC 0x00428310 _$E402
+// FUNCTION: STBC 0x00428320 _$E407
+// FUNCTION: STBC 0x00428330 _$E406
 // FUNCTION: STBC 0x00428340 _$E187
 // FUNCTION: STBC 0x00428350 _$E186
-// FUNCTION: STBC 0x00428360 _$E410
-// FUNCTION: STBC 0x00428370 _$E409
-// FUNCTION: STBC 0x00428380 _$E414
-// FUNCTION: STBC 0x00428390 _$E413
-// FUNCTION: STBC 0x004283a0 _$E418
-// FUNCTION: STBC 0x004283b0 _$E417
+// FUNCTION: STBC 0x00428360 _$E411
+// FUNCTION: STBC 0x00428370 _$E410
+// FUNCTION: STBC 0x00428380 _$E415
+// FUNCTION: STBC 0x00428390 _$E414
+// FUNCTION: STBC 0x004283a0 _$E419
+// FUNCTION: STBC 0x004283b0 _$E418
 // FUNCTION: STBC 0x004283c0 _$E193
 // FUNCTION: STBC 0x004283d0 _$E192
 // FUNCTION: STBC 0x004283e0 _$E198
 // FUNCTION: STBC 0x004283f0 _$E197
 // FUNCTION: STBC 0x00428400 _$E208
 // FUNCTION: STBC 0x00428410 _$E207
-// FUNCTION: STBC 0x00428420 _$E422
-// FUNCTION: STBC 0x00428430 _$E421
+// FUNCTION: STBC 0x00428420 _$E423
+// FUNCTION: STBC 0x00428430 _$E422
 // FUNCTION: STBC 0x00428440 _$E213
 // FUNCTION: STBC 0x00428450 _$E212
-// FUNCTION: STBC 0x00428460 _$E426
-// FUNCTION: STBC 0x00428470 _$E425
-// FUNCTION: STBC 0x00428480 _$E430
-// FUNCTION: STBC 0x00428490 _$E429
+// FUNCTION: STBC 0x00428460 _$E427
+// FUNCTION: STBC 0x00428470 _$E426
+// FUNCTION: STBC 0x00428480 _$E431
+// FUNCTION: STBC 0x00428490 _$E430
 // FUNCTION: STBC 0x004284a0 _$E218
 // FUNCTION: STBC 0x004284b0 _$E217
-// FUNCTION: STBC 0x004284c0 _$E434
-// FUNCTION: STBC 0x004284d0 _$E433
+// FUNCTION: STBC 0x004284c0 _$E435
+// FUNCTION: STBC 0x004284d0 _$E434
 // FUNCTION: STBC 0x004284e0 _$E203
 // FUNCTION: STBC 0x004284f0 _$E202
-// FUNCTION: STBC 0x00428500 _$E438
-// FUNCTION: STBC 0x00428510 _$E437
-// FUNCTION: STBC 0x00428520 _$E442
-// FUNCTION: STBC 0x00428530 _$E441
+// FUNCTION: STBC 0x00428500 _$E439
+// FUNCTION: STBC 0x00428510 _$E438
+// FUNCTION: STBC 0x00428520 _$E443
+// FUNCTION: STBC 0x00428530 _$E442
 // FUNCTION: STBC 0x00428540 _$E223
 // FUNCTION: STBC 0x00428550 _$E222
 // FUNCTION: STBC 0x00428560 _$E228
 // FUNCTION: STBC 0x00428570 _$E227
-// FUNCTION: STBC 0x00428580 _$E446
-// FUNCTION: STBC 0x00428590 _$E445
-// FUNCTION: STBC 0x004285a0 _$E450
-// FUNCTION: STBC 0x004285b0 _$E449
-// FUNCTION: STBC 0x004285c0 _$E454
-// FUNCTION: STBC 0x004285d0 _$E453
-// FUNCTION: STBC 0x004285e0 _$E458
-// FUNCTION: STBC 0x004285f0 _$E457
-// FUNCTION: STBC 0x00428600 _$E462
-// FUNCTION: STBC 0x00428610 _$E461
-// FUNCTION: STBC 0x00428620 _$E466
-// FUNCTION: STBC 0x00428630 _$E465
-// FUNCTION: STBC 0x00428680 _$E470
-// FUNCTION: STBC 0x00428690 _$E469
-// FUNCTION: STBC 0x004286a0 _$E474
-// FUNCTION: STBC 0x004286b0 _$E473
+// FUNCTION: STBC 0x00428580 _$E447
+// FUNCTION: STBC 0x00428590 _$E446
+// FUNCTION: STBC 0x004285a0 _$E451
+// FUNCTION: STBC 0x004285b0 _$E450
+// FUNCTION: STBC 0x004285c0 _$E455
+// FUNCTION: STBC 0x004285d0 _$E454
+// FUNCTION: STBC 0x004285e0 _$E459
+// FUNCTION: STBC 0x004285f0 _$E458
+// FUNCTION: STBC 0x00428600 _$E463
+// FUNCTION: STBC 0x00428610 _$E462
+// FUNCTION: STBC 0x00428620 _$E467
+// FUNCTION: STBC 0x00428630 _$E466
+// FUNCTION: STBC 0x00428680 _$E471
+// FUNCTION: STBC 0x00428690 _$E470
+// FUNCTION: STBC 0x004286a0 _$E475
+// FUNCTION: STBC 0x004286b0 _$E474
 // FUNCTION: STBC 0x004286c0 _$E233
 // FUNCTION: STBC 0x004286d0 _$E232
-// FUNCTION: STBC 0x004286e0 _$E478
-// FUNCTION: STBC 0x004286f0 _$E477
+// FUNCTION: STBC 0x004286e0 _$E479
+// FUNCTION: STBC 0x004286f0 _$E478
 // FUNCTION: STBC 0x00428700 _$E238
 // FUNCTION: STBC 0x00428710 _$E237
 // FUNCTION: STBC 0x00428720 _$E243
 // FUNCTION: STBC 0x00428730 _$E242
-// FUNCTION: STBC 0x004295b0 _$E482
-// FUNCTION: STBC 0x004295c0 _$E481
-// FUNCTION: STBC 0x004295d0 _$E487
-// FUNCTION: STBC 0x004295e0 _$E486
-// FUNCTION: STBC 0x004295f0 _$E491
-// FUNCTION: STBC 0x00429600 _$E490
+// FUNCTION: STBC 0x004295b0 _$E483
+// FUNCTION: STBC 0x004295c0 _$E482
+// FUNCTION: STBC 0x004295d0 _$E488
+// FUNCTION: STBC 0x004295e0 _$E487
+// FUNCTION: STBC 0x004295f0 _$E492
+// FUNCTION: STBC 0x00429600 _$E491
 
 // DATA: STBC 0x00888dcc
 const float CameraLagTracker::MAX_REDUNDANT_INTERVAL = 0.25f;
@@ -1366,7 +1366,7 @@ do the samples the ones around them already give.
 ================
 */
 // FUNCTION: STBC 0x004201f0
-// PARKED: complete body; retail's removal loops fetch the dropped sample through a NULL-checked getter and delete it in each RemovePos branch, with RemoveHead/RemoveTail/FreeNode out of line: the list-call spelling is not found yet
+// PARKED: complete body and call set; each removal fetches the dropped sample with Get's polarity (zero on the taken branch) where ours uses GetNext's, but Get is free and leaves 57 units that expand RemoveTail in the second RemovePos (RemoveTail needs >= 36 fewer left)
 void CameraLagTracker::AddSample( void ) {
 	ObjectClass *object = ObjectClass::GetObjectByID( NULL, objectID );
 	if ( object == NULL ) {
@@ -1381,15 +1381,15 @@ void CameraLagTracker::AddSample( void ) {
 
 	float expireTime = sample->time - lagTime;
 	NiTListIterator pos = samples.GetHeadPos();
-	while ( pos != NULL && samples.Get( pos )->time < expireTime ) {
-		NiTListIterator nextPos = samples.GetNextPos( pos );
-		if ( nextPos == NULL || !( samples.Get( nextPos )->time < expireTime ) ) {
+	while ( pos != NULL ) {
+		NiTListIterator currentPos = pos;
+		if ( !( samples.GetNext( pos )->time < expireTime ) || pos == NULL || !( samples.Get( pos )->time < expireTime ) ) {
 			break;
 		}
-		NiTListIterator oldPos = pos;
-		CameraLagSample *old = samples.GetNext( pos );
-		samples.RemovePos( oldPos );
-		delete old;
+		NiTListIterator removePos = currentPos;
+		CameraLagSample *removed = samples.GetNext( currentPos );
+		samples.RemovePos( removePos );
+		delete removed;
 	}
 
 	CameraLagSample *previous = NULL;
@@ -1417,7 +1417,7 @@ time, else extrapolated back from the first two.
 ================
 */
 // FUNCTION: STBC 0x004204a0
-// PARKED: register: retail's return-first arms (no second sample, the second no later) are one block; ours copy the first position's z through edx in one and ecx in the other, so they stay two, and the zero return's y and z registers are swapped
+// PARKED: register: ecx and edx trade places in the scratch copies (the second sample's position, the first position's z in the shared return, the zero return's y and z); the global allocator's list (c2trace --regs) doesn't carry them
 NiPoint3 CameraLagTracker::GetLaggedPosition( float lag ) {
 	float time = UtopiaApp::GetApp()->GetGameTime() - lag;
 	CameraLagSample *previous = NULL;
@@ -1436,16 +1436,16 @@ NiPoint3 CameraLagTracker::GetLaggedPosition( float lag ) {
 		NiPoint3 firstPosition = first->position;
 		float firstTime = first->time;
 		CameraLagSample *second = samples.GetNext( pos );
-		if ( second != NULL ) {
-			NiPoint3 secondPosition = second->position;
-			float secondTime = second->time;
-			if ( secondTime <= firstTime ) {
-				return firstPosition;
-			}
-			float t = firstTime - time;
-			return ( firstPosition - secondPosition ) * t / ( secondTime - firstTime ) + firstPosition;
+		if ( second == NULL ) {
+			return firstPosition;
 		}
-		return firstPosition;
+		NiPoint3 secondPosition = second->position;
+		float secondTime = second->time;
+		if ( secondTime <= firstTime ) {
+			return firstPosition;
+		}
+		float t = firstTime - time;
+		return ( firstPosition - secondPosition ) * t / ( secondTime - firstTime ) + firstPosition;
 	}
 	return NiPoint3::ZERO;
 }
@@ -1609,10 +1609,11 @@ A watched object became a hulk: the attributes that named it name the hulk.
 ================
 */
 // FUNCTION: STBC 0x00420c00
-// PARKED: register: retail stores oldID before loading idAttrs' hash size (eax) and counts the bucket index in ecx; ours loads the size into ecx first; NiTMap.h's GetFirstPos is shared
 void CameraMode::ObjectChangedToHulk( TGEvent *event ) {
 	ObjectClass *hulk = ObjectClass::Cast( event->GetSource() );
-	long oldID = ObjectClass::Cast( event->GetDestination() )->GetObjID();
+	// MATCH-PENDING: R17, the destination's cast is held in the named local oldObject only for the schedule: it puts oldID's store ahead of the load of idAttrs' hash size, where the chained ->GetObjID() loads the size first; that the line above holds the source's cast in hulk the same way is its only support, and no copy of its own shows it in retail
+	ObjectClass *oldObject = ObjectClass::Cast( event->GetDestination() );
+	long oldID = oldObject->GetObjID();
 
 	NiTMapIterator pos = idAttrs.GetFirstPos();
 	while ( pos != NULL ) {
@@ -1897,7 +1898,7 @@ answers true; false when the camera can face the ideal direction.
 ================
 */
 // FUNCTION: STBC 0x00421910
-// DRAFT: call set, budget and frame size as retail's; retail's position slot sorts before difference (refs 3: the early GetWorldUp temporary joins it) and two cross products have their x87 operands swapped
+// PARKED: frame exact (position lives in the limited-turn block, so the early GetWorldUp temporary shares its slot); two cross products' x87 operands are swapped (forward sorts lighter than up/right: symbol-number order, c2trace --operands)
 bool IdealControlledCameraMode::PlaceWithLimitedUpTurn( void ) {
 	NiPoint3 forward = camera->GetWorldForward();
 	NiPoint3 up = camera->GetWorldUp();
@@ -1916,34 +1917,33 @@ bool IdealControlledCameraMode::PlaceWithLimitedUpTurn( void ) {
 		frameStep = 0.001f;
 	}
 	float upAngleChange = upAngle / frameStep;
-	if ( upAngleChange <= maxUpAngleChange ) {
-		return false;
+	if ( upAngleChange > maxUpAngleChange ) {
+		NiCamera *niCamera = camera->GetNiCamera();
+		NiQuaternion from;
+		NiPoint3 right = forward.UnitCross( camera->GetWorldUp() );
+		NiPoint3 keptUp = right.UnitCross( forward );
+		from.FromRotation( NiMatrix3( forward, keptUp, right ) );
+		NiQuaternion to;
+		NiPoint3 side = forward.Cross( up );
+		NiMatrix3 rotation( forward, up, side );
+		to.FromRotation( rotation );
+		float t = maxUpAngleChange / upAngleChange;
+
+		NiQuaternion difference = from - to;
+		NiQuaternion sum = from + to;
+		if ( NiQuaternion::Dot( difference, difference ) < NiQuaternion::Dot( sum, sum ) ) {
+			NiQuaternion::Slerp( t, from, to ).ToRotation( rotation );
+		} else {
+			NiQuaternion::Slerp( t, from, -to ).ToRotation( rotation );
+		}
+		niCamera->SetRotate( rotation );
+
+		NiPoint3 position = GetIdealPosition();
+		camera->SetTranslate( &position );
+		camera->UpdateNodeOnly();
+		return true;
 	}
-
-	NiCamera *niCamera = camera->GetNiCamera();
-	NiQuaternion from;
-	NiPoint3 right = forward.UnitCross( camera->GetWorldUp() );
-	NiPoint3 keptUp = right.UnitCross( forward );
-	from.FromRotation( NiMatrix3( forward, keptUp, right ) );
-	NiQuaternion to;
-	NiPoint3 side = forward.Cross( up );
-	NiMatrix3 rotation( forward, up, side );
-	to.FromRotation( rotation );
-	float t = maxUpAngleChange / upAngleChange;
-
-	NiQuaternion difference = from - to;
-	NiQuaternion sum = from + to;
-	if ( NiQuaternion::Dot( difference, difference ) < NiQuaternion::Dot( sum, sum ) ) {
-		NiQuaternion::Slerp( t, from, to ).ToRotation( rotation );
-	} else {
-		NiQuaternion::Slerp( t, from, -to ).ToRotation( rotation );
-	}
-	niCamera->SetRotate( rotation );
-
-	NiPoint3 position = GetIdealPosition();
-	camera->SetTranslate( &position );
-	camera->UpdateNodeOnly();
-	return true;
+	return false;
 }
 
 /*
@@ -2423,7 +2423,7 @@ either object is missing.
 ================
 */
 // FUNCTION: STBC 0x00422e20
-// DRAFT: inline budget: this build calls GetAttrFloat out of line once where retail expands it (42 calls each side)
+// PARKED: inline budget: this build calls GetAttrFloat( "RightPush" ) out of line where retail expands it (c2trace [24/37]: 13 left, cost 43: own cost +15 tuples with the same code; with that budget the function is exact)
 NiPoint3 TargetCameraMode::GetIdealPosition( void ) {
 	NiPoint3 position = camera->GetWorldLocation();
 	ObjectClass *source = GetAttrIDObject( "Source" );
@@ -2449,15 +2449,15 @@ NiPoint3 TargetCameraMode::GetIdealPosition( void ) {
 			float upAngle = NiACos( upDot );
 			float maxUpAngle = NiACos( maxUpDot );
 			float push = 0.5f - (float)cos( ( maxUpAngle - upAngle ) / maxUpAngle * PI ) * 0.5f;
-			float rightPush = GetAttrFloat( "RightPush" );
-			position += source->GetWorldRight() * rightPush * push;
-			position -= GetAttrFloat( "UpWatchPos" ) * up * push;
+			// the attribute goes to operator* as an unnamed temporary: retail pushes it with integer moves
+			position += source->GetWorldRight() * GetAttrFloat( "RightPush" ) * push;
+			position -= push * up * GetAttrFloat( "UpWatchPos" );
 		}
 		position.Unitize();
 		float radius = source->GetWorldBound().GetRadius();
 		position *= GetAttrFloat( "Distance" ) * radius;
 		position += GetLaggedPosition( source, -1.0f );
-		KeepClearOfObjects( &position, &lookAt, source, NULL );
+		KeepClearOfObjects( &position, &sourcePosition, source, NULL );
 	}
 	return position;
 }
@@ -2472,7 +2472,6 @@ kept square to that.
 ================
 */
 // FUNCTION: STBC 0x004235e0
-// DRAFT: inline budget: Unitize's Length gets a share of 57 (cost 57) and is expanded where retail calls it (needs 4 more units spent before Unitize or one more site after it); x87 operand order of the target point's x and of the cross product
 void TargetCameraMode::GetIdealDirection( NiPoint3 *forward, NiPoint3 *up ) {
 	ObjectClass *source = GetAttrIDObject( "Source" );
 	ObjectClass *target = GetAttrIDObject( "Target" );
@@ -2481,8 +2480,7 @@ void TargetCameraMode::GetIdealDirection( NiPoint3 *forward, NiPoint3 *up ) {
 		NiPoint3 offset = GetTargetOffset();
 		float lookBetween = GetAttrFloat( "LookBetween" );
 		NiPoint3 targetPoint = target->GetWorldLocation() + target->GetWorldRotation() * TGPoint3( offset );
-		targetPoint *= lookBetween;
-		NiPoint3 lookAt = source->GetWorldLocation() * ( 1.0f - lookBetween ) + targetPoint;
+		NiPoint3 lookAt = source->GetWorldLocation() * ( 1.0f - lookBetween ) + targetPoint * lookBetween;
 		*forward = lookAt - position;
 		forward->Unitize();
 		NiPoint3 right = forward->Cross( source->GetWorldUp() );
@@ -3096,7 +3094,7 @@ the drop's distance. The camera then looks at the target.
 ================
 */
 // FUNCTION: STBC 0x004251c0
-// DRAFT: inline budget: retail calls NiPoint3's constructor for the first and last target offsets and UnitCross at the end out of line, and expands the rotation offset this build calls (inlinewant: own cost 1..18 tuples fewer)
+// DRAFT: inline budget: retail calls NiPoint3's constructor in the first and last target offsets and UnitCross at the end out of line, and expands it in the stay branch's UnitCross and rotated position (c2trace: [1.1] needs share <= 46, ours 48, while [18.1], [24.1] and [25.1] need >= 47, ours 46)
 void DropAndWatchMode::Update( void ) {
 	ObjectClass *target = GetAttrIDObject( "Target" );
 	if ( target == NULL ) {
@@ -3140,7 +3138,7 @@ void DropAndWatchMode::Update( void ) {
 			}
 			NiMatrix3 rotation;
 			rotation.MakeRotation( rotateSpeed * frameStep, axis );
-			NiPoint3 position = rotation * ( camera->GetWorldLocation() - target->GetWorldLocation() ) + target->GetWorldLocation();
+			NiPoint3 position = target->GetWorldLocation() + rotation * ( camera->GetWorldLocation() - target->GetWorldLocation() );
 			camera->SetTranslate( &position );
 		}
 	} else {
@@ -3168,11 +3166,8 @@ void DropAndWatchMode::Update( void ) {
 
 		int tries = 0;
 		NiPoint3 cameraPosition = NiPoint3::ZERO;
-		SetClass *set;
-		do {
-			if ( tries >= DROP_AND_WATCH_MAX_TRIES ) {
-				break;
-			}
+		bool found = false;
+		while ( !found && tries < DROP_AND_WATCH_MAX_TRIES ) {
 			float rightAngle = NiSymmetricRandom() * TWO_PI;
 			float upAngle = NiSymmetricRandom() * TWO_PI;
 			// BUG: read as degrees, but the constructor stores it in radians (PI * 0.25f)
@@ -3215,13 +3210,14 @@ void DropAndWatchMode::Update( void ) {
 			cameraPosition = position + ( forward * GetAttrFloat( "ForwardOffset" ) + side ) * radius;
 			tries++;
 
-			set = target->GetContainingSet();
+			SetClass *set = target->GetContainingSet();
 			if ( set == NULL ) {
 				break;
 			}
 			NiPoint3 toTargetFromCamera = target->GetWorldLocation() - cameraPosition;
 			set->StartPick( &cameraPosition, &toTargetFromCamera, false );
-		} while ( set->GetPickedObject() != target );
+			found = set->GetPickedObject() == target;
+		}
 		camera->SetTranslate( &cameraPosition );
 		SetAttrFloat( "AwayDistance", GetAttrFloat( "AwayDistanceFactor" ) * ( target->GetWorldLocation() - cameraPosition ).Length() );
 		SetAttrFloat( "RotateSpeed", 0.0f );
@@ -3233,7 +3229,8 @@ void DropAndWatchMode::Update( void ) {
 	direction.Unitize();
 	NiPoint3 right = direction.UnitCross( target->GetWorldUp() );
 	NiPoint3 up = right.Cross( direction );
-	camera->GetNiCamera()->SetRotate( NiMatrix3( direction, up, right ) );
+	NiMatrix3 rotation( direction, up, right );
+	camera->GetNiCamera()->SetRotate( rotation );
 }
 
 /*

@@ -162,6 +162,7 @@ class Stub(E.World):
         self.debug_raw, self.debug_paired, self.debug_alike = {}, set(), defaultdict(list)
         self.nocall = defaultdict(list)
         self.similar = None
+        self.dt_objects, self.dt_note, self.dt_owner = None, "no DamageTool in the stub", None
         self.timing = {}
 
 
@@ -243,6 +244,49 @@ class Candidates(unittest.TestCase):
         self.assertEqual(r["candidates"][0]["name"], "Pool::Allocate")
         self.assertEqual(r["candidates"][1]["name"], "Ship::GetSpeed")
         self.assertEqual(r["candidates"][1]["fit"], "yes")
+
+
+class DamageToolStatics(unittest.TestCase):
+    def world(self):
+        w = world()
+        # object 0 holds Ship::Update's DamageTool pair (0x41000) and two statics: one paired to retail's
+        # Ship::Render, one paired to nothing (expanded at every retail use)
+        w.dt_objects = [
+            {"index": 0, "static": [("?Clamp@@YAMM@Z", 0x41100), ("?Render@Ship@@QAEXXZ", 0x41200)],
+             "classes": Counter({"Ship": 3}), "units": Counter({"game/Ship": 3})},
+            {"index": 1, "static": [("?Other@@YAXXZ", 0x51000)], "classes": Counter({"Pool": 1}),
+             "units": Counter({"game/Pool": 1})},
+        ]
+        w.dt_owner = lambda a: 0 if 0x41000 <= a < 0x42000 else 1 if 0x51000 <= a < 0x52000 else None
+        w.sib = {"damagetool": {"pairs": {"0x500000": ["0x41000", "symbol"]}}}
+        w.inverse = {"damagetool": {"0x41200": "0x400300"}}
+        return w
+
+    def test_pair_object(self):
+        w = self.world()
+        got, note = E.dt_static_candidates(w, 0x500000, w.rows[0x500000], set(), "Ship")
+        self.assertIn("object 0", note)
+        self.assertIn("holds its DamageTool pair 0x41000", note)
+        by = {c.raw: c for c in got}
+        self.assertEqual(set(by), {"?Clamp@@YAMM@Z", "?Render@Ship@@QAEXXZ"})
+        self.assertTrue(by["?Clamp@@YAMM@Z"].absent)
+        self.assertIn("no retail address", by["?Clamp@@YAMM@Z"].evidence[0][1])
+        self.assertFalse(by["?Render@Ship@@QAEXXZ"].absent)
+        self.assertIn("retail 0x400300", by["?Render@Ship@@QAEXXZ"].evidence[0][1])
+
+    def test_class_object_and_self(self):
+        w = self.world()
+        w.sib = {}
+        # no pair: the object holding most of the class's functions; the function itself is never its own candidate
+        got, note = E.dt_static_candidates(w, 0x400300, w.rows[0x400300], set(), "Ship")
+        self.assertIn("holds 3 Ship functions", note)
+        self.assertEqual([c.raw for c in got], ["?Clamp@@YAMM@Z"])
+
+    def test_absent_executable(self):
+        w = world()
+        got, note = E.dt_static_candidates(w, 0x500000, w.rows[0x500000], set(), "Ship")
+        self.assertEqual(got, [])
+        self.assertEqual(note, "no DamageTool in the stub")
 
 
 if __name__ == "__main__":

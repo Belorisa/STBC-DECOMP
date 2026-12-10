@@ -535,7 +535,7 @@ void SpaceCamera::UpdateSpaceDust( float time ) {
 			PlaceDustParticle( i );
 		}
 	}
-	dust->GetParticlesData()->GetBound().unknown10 = true;
+	dust->GetParticlesData()->GetBound().needUpdate = true;
 	dust->GetParticlesData()->IncRevisionID();
 }
 
@@ -548,7 +548,6 @@ DUST_MIN_DISTANCE and DUST_MAX_DISTANCE away and inside its view.
 ================
 */
 // FUNCTION: STBC 0x0042f0c0
-// DRAFT: instructions identical; only the frame slots of the offsets and the three points differ (retail puts the up offset at 0x20, this build at 0x14)
 void SpaceCamera::PlaceDustParticle( int index ) {
 	NiPoint3 *positions = dust->GetParticlesData()->GetVertices();
 	float distance = rand() * ( DUST_MAX_DISTANCE - DUST_MIN_DISTANCE ) * ( 1.0f / RAND_MAX ) + DUST_MIN_DISTANCE;
@@ -556,9 +555,9 @@ void SpaceCamera::PlaceDustParticle( int index ) {
 	float up = NiSymmetricRandom();
 	NiCamera *niCamera = camera;
 	const NiFrustum &frustum = niCamera->GetViewFrustum();
-	NiPoint3 upOffset = niCamera->GetWorldUpVector() * distance * up * frustum.top;
-	NiPoint3 rightOffset = niCamera->GetWorldRightVector() * distance * across * frustum.right;
-	positions[index] = niCamera->GetWorldLocation() + niCamera->GetWorldDirection() * distance + upOffset + rightOffset;
+	positions[index] = niCamera->GetWorldLocation() + niCamera->GetWorldDirection() * distance
+		+ niCamera->GetWorldRightVector() * distance * across * frustum.right
+		+ niCamera->GetWorldUpVector() * distance * up * frustum.top;
 }
 
 /*
@@ -645,7 +644,7 @@ void SpaceCamera::CreateSpaceDust( int count ) {
 	for ( int i = 0; i < count; i++ ) {
 		PlaceDustParticle( i );
 	}
-	dust->GetParticlesData()->GetBound().unknown10 = true;
+	dust->GetParticlesData()->GetBound().needUpdate = true;
 }
 
 /*
@@ -781,7 +780,7 @@ SpaceCamera::PostFixUp
 void SpaceCamera::PostFixUp( void ) {
 	CameraObjectClass::PostFixUp();
 	DeleteSpaceDust();
-	if ( spaceDustForCamera && spaceDustInGame && containingSet != NULL ) {
+	if ( spaceDustForCamera && spaceDustInGame && GetContainingSet() != NULL ) {
 		StartSpaceDust();
 	}
 }

@@ -273,8 +273,8 @@ void PriorityListAI::AddAI( ArtificialIntelligence *ai, int priority ) {
 	}
 
 	memmove( &entries[index + 1], &entries[index], ( count - index ) * sizeof( PriorityListEntry ) );
-	entries[index].ai = ai->VirtualSlot13();
-	entries[index].ai->SetParentID( id );
+	entries[index].ai = ai->GetOptimizedVersion();
+	entries[index].ai->SetParentID( GetID() );
 	entries[index].priority = priority;
 	count++;
 }
@@ -356,7 +356,7 @@ PriorityListAI::GetFocusAIs
 */
 // FUNCTION: STBC 0x004900b0
 void PriorityListAI::GetFocusAIs( NiTList<ArtificialIntelligence *> &ais ) {
-	if ( focus ) {
+	if ( HasFocus() ) {
 		ais.AddTail( this );
 		for ( int i = 0; i < count; i++ ) {
 			if ( entries[i].ai->HasFocus() ) {
@@ -415,7 +415,7 @@ The focus goes to the current AI only when it updates.
 */
 // FUNCTION: STBC 0x00490270
 void PriorityListAI::GotFocus( void ) {
-	AILog log( "PriorityListAI(%s)::GotFocus", name );
+	AILog log( "PriorityListAI(%s)::GotFocus", GetName() );
 	focus = true;
 }
 
@@ -444,7 +444,7 @@ Interruptable only when the current AI is too, while the list is active.
 bool PriorityListAI::IsInterruptable( void ) {
 	bool result = true;
 	result &= interruptable;
-	if ( result && active && currentAI != NULL ) {
+	if ( result && IsActive() && currentAI != NULL ) {
 		result &= currentAI->IsInterruptable();
 	}
 	return result;
@@ -537,7 +537,7 @@ void PriorityListAI::Reset( void ) {
 		ArtificialIntelligence *ai = entries[i].ai;
 		ai->Reset();
 		entries[i].done = false;
-		if ( active && beforeCurrent && !ai->IsActive() ) {
+		if ( IsActive() && beforeCurrent && !ai->IsActive() ) {
 			ai->SetActive();
 		}
 		if ( currentAI == ai ) {
@@ -557,7 +557,7 @@ be interrupted; an empty list is not.
 // FUNCTION: STBC 0x00490560
 bool PriorityListAI::IsDormant( void ) {
 	AILog log( "PriorityListAI(%s)::IsDormant (no easy check)", name );
-	if ( !active || currentAI == NULL || currentAI->IsInterruptable() ) {
+	if ( !IsActive() || currentAI == NULL || currentAI->IsInterruptable() ) {
 		int dormantCount = 0;
 		for ( int i = 0; i < count; i++ ) {
 			PriorityListEntry *entry = &entries[i];

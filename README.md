@@ -1,94 +1,61 @@
-# Star Trek: Bridge Commander — matching decompilation
+# Star Trek: Bridge Commander — rebuilding the game's source code
 
-Goal: readable C/C++ source of the retail `stbc.exe` and a working game built from it. The measure is the byte
-gate: built with the original compiler and flags, each function reproduces retail's bytes; on top of it, the
-source is checked for behaviour against retail and linked into a runnable game. Method: the skills in `.claude/skills/` (from
-https://github.com/lemiur/Game-Decompilation-Skill-For-Claude). Start a session here and run `/orchestrator`.
+*Star Trek: Bridge Commander* (Totally Games, 2002) shipped as a compiled program, `stbc.exe`. Its source code was
+never released. This project writes that source code again, in C and C++, by studying the compiled program, with
+the aim of a readable code base and a working game built from it.
 
-## Game files
+## Where it stands
 
-- Installed game (GOG release): `C:\Recomp\Star Trek Bridge Commander`
-- Target binary: `orig/stbc.exe` (copied from the install; not committed)
-  - SHA-1 `f3f9932a5b0f9de353ba9a87e430818a4f61e59d`, 6,164,543 bytes
-  - PE timestamp 2002-04-09 (patched 1.1 build; see `readme_patch.txt` in the install)
-- Game logic is mostly Python 1.5.2 bytecode in the install's `scripts/` (`*.pyc`). That is not part of
-  this decompilation; it only serves as evidence (it calls the engine through the `App` module).
+**87.5% of the game's code** (22,458 functions) is rebuilt from source and compiles to exactly the original bytes.
 
-## What the binary tells us
+That covers the game itself, the 3D engine it runs on (NetImmerse 3.1), the Python interpreter that runs its mission
+scripts, the bindings between the two, and the GameSpy networking code. The rest is still being worked on; the
+per-module counts are in [docs/project-status.md](docs/project-status.md).
 
-- **PE32 x86**, image base `0x400000`, `.text` about 4.7 MB. Linker 6.0. PDB name `stbc.pdb` (not shipped).
-- **Compiler (Rich header):** most C/C++ objects come from MSVC 6.0 `cl` **12.00.8966** (446 C++ and 80 C
-  objects). That build is normally VC6 SP5 with the Processor Pack; this still has to be confirmed. Other
-  objects come from builds 8799, 8047 and 8447, probably prebuilt third-party and CRT libraries.
-- **Statically linked libraries** (these are separate modules for the project plan):
-  - **NetImmerse 3.1** (NDL), the 3D engine (`NetImmerse Version 3.1`)
-  - **Python 1.5.2**, embedded interpreter. Its public source is a strong reference.
-  - SWIG-generated `App` wrapper layer (bindings between the scripts and the engine)
-  - Miles Sound System (`Mss32.dll`) and Bink (`binkw32.dll`), both imported DLLs, not linked in
-  - MSVC6 CRT and Dinkumware STL (`std::basic_*` RTTI)
-- **RTTI:** only the std/CRT classes have it, so the game itself was built without `/GR`. Class identity has
-  to come from vtables, constructors and strings.
+The rebuilt code already links into a playable `stbc.exe`. An independent test harness, 152 scenarios of combat,
+movement, repair, cameras and warp, runs the original game and the rebuilt one side by side and compares what it
+measures. 143 scenarios agree within the variation the original itself shows from run to run. The other 9, mostly AI
+fights that vary a lot on both sides, are being rechecked with more runs.
 
-## Approximate module map
+## How "exactly the original bytes" works
 
-Based on which code refers to each module's identifying strings. The boundaries are rough, to 64 KB at best,
-and still need to be confirmed at the function level.
+The original developers used Microsoft Visual C++ 6.0. This project uses the same compiler with the same settings.
+Each rebuilt function is compiled and compared with the corresponding function in the shipped game, instruction by
+instruction. A function counts only when the two are identical. This is called a *matching decompilation*: it proves
+the rewritten source is faithful, down to the order of operations and the way data is laid out, rather than merely
+doing something similar.
 
-| range (VA) | module | evidence |
-|---|---|---|
-| `0x401000`–`~0x73xxxx` | game + Totally Games `TG*` framework, SWIG `App` wrappers in roughly `0x55xxxx`–`0x6Exxxx` | `TG*` strings, `App.` strings, multiplayer `banlist`/`masterserver` near `0x6Axxxx`–`0x6Bxxxx` |
-| `~0x740000`–`~0x786000` | Python 1.5.2 | `Py_Initialize` at `0x74A6xx`, list/tuple/string objects at `0x748`–`0x751xxx`, ceval/import/marshal at `0x758`–`0x777xxx` |
-| `0x78CB70`–`~0x855760`, plus `0x86E3F0`–`0x86F720` after the CRT | NetImmerse 3.1 | its own RTTI registration (153 classes); application framework (command line, display-device dialog) at `0x7B6300`–`0x7BFCB0`; DirectX 7 renderer (`NiD3DRender`) at `0x7BFCB0`–`~0x7D84C0`; `NiObject` from `0x7D84C0`, `NiNode` at `0x7E3xxx`, `NiTriShape` at `0x7F1`–`0x80Cxxx` |
-| `~0x850000`–`0x887FFF` | MSVC6 CRT + Dinkumware STL | entry point `0x85AC73`, STL exception strings at `0x857`–`0x858xxx` |
+Matching bytes are not the whole goal. The code also has to read like code a person wrote: real names, real types,
+the original classes, no tricks that only exist to fool the compiler. A function that matches through such tricks is
+held back until it is written properly.
 
-Ghidra (auto-analysis and the project's analysis passes): 28,255 functions, 331 imports. The count includes
-thunks and fragments, so it overstates what the compiler emitted; bytes are the firmer measure.
+The original game's own bugs are kept as they are and labelled in the code, so this version behaves like the one
+players know. Fixes will live in a separate version later; the bugs found so far are listed in
+[docs/original-bugs.md](docs/original-bugs.md).
 
-## Progress
+## How the work is done
 
-Counted by `python tools/decomp.py gate` (see `AGENTS.md`).
+Most of the reconstruction is done by AI agents (Claude), following a written method: the skills in
+`.claude/skills/`, from [Game-Decompilation-Skill-For-Claude](https://github.com/lemiur/Game-Decompilation-Skill-For-Claude).
+Every result goes through the same automatic checks before it is accepted, whoever wrote it.
 
-| module | matched under the rules | bytes matched | MATCH-PENDING |
-|---|---|---|---|
-| Python 1.5.2 | 1490 | 1490 | 0 |
-| SWIG `App` wrappers (`game/AppWrap`) | 5576 | 5576 | 0 |
-| Totally Games framework (`src/game`, other units) | 10824 | 10862 | 38 |
-| MSVC6 C runtime (LIBCMT and LIBCPMT C members, `src/crt`) | 492 | 492 | 0 |
-| MSVC6 C++ runtime (LIBCPMT and LIBCMT C++ members, `src/cpprt`) | 214 | 214 | 0 |
-| NetImmerse 3.1 | 3625 | 3627 | 2 |
-| GameSpy SDK (`src/gamespy`) | 134 | 134 | 0 |
-| **total** | **22355** | **22395** | **40** |
+If you want to take part or run the tools, start with [AGENTS.md](AGENTS.md): it holds the commands, the rules a
+function must pass and where everything else is documented.
 
-`.text` built from source: 4,078,498 of 4,745,714 bytes (85.941%) under the rules; bytes matched: 4,100,557 (86.405%).
-Compiler-generated static initialisers (`_$E`), counted apart: 60,251 of 60,255 matched, 4 MATCH-PENDING.
-Open work: 503 functions not yet exact, 40 MATCH-PENDING, 13 that don't compile or resolve.
-MATCH-PENDING functions (exact bytes, held back by a [match] rule) are listed in `config/exceptions.md`; what is
-open, by class and wall, is `python tools/openwork.py phases` and `triage`, the placeholder names still to give
-`python tools/names.py --summary`, and the playtest sightings `docs/issues/README.md`.
-ORIGINAL-ASM (listed apart, not counted): the 53 MASM objects of the CRT, and the annotated functions written with
-inline `__asm` or as naked functions (compared and spliced by the gate, not counted).
+## What you need
 
-## Toolchain status
+- **Your own copy of the game.** No game files are included here. The project targets the patched 1.1 release
+  (the GOG version is the same program).
+- **Microsoft Visual C++ 6.0 with Service Pack 5**, to build anything. It is not included either.
+  [docs/toolchain.md](docs/toolchain.md) explains the setup.
+- Python 3 for the tools, and optionally Ghidra for studying the program.
 
-- [x] MSVC 6.0 SP5, portable install in `tools/vc6/` (not committed). Run `call tools\vc6env.bat` to set it up.
-      - Base: Visual C++ 6.0 Enterprise disc 1 (X04-68511, image MD5 `711f996dc7ebc83455e997048a8c71e3`).
-        Only `VC98\` and the `COMMON\MSDEV98\BIN` DLLs were extracted; the setup program was never run.
-      - SP5: `vs6sp5.exe` (MD5 `971e5b1791ee90e6f397ec7fae520ba9`, valid Microsoft signature). Its
-        `vc98\bin` was copied over the base, plus `msvcep.dll` installed as `C2.DLL` (12.00.8966, the Enterprise
-        optimizer, as `sp598ent.inf` installs it). The RTM binaries are kept in `tools/vc6/_rtm_backup/`.
-      - The C++ standard headers that the disc stores under 8.3 names were also copied to their real names in
-        `VC98\INCLUDE`, as Setup would have done: `STREAMBF`→`streambuf`, `ALGRITHM`→`algorithm`, `FCTIONAL`→
-        `functional`, `STDXCEPT`→`stdexcept`, `STRSTREM`→`strstream`, `XCEPTION`→`exception`.
-      - Verified: `cl` 12.00.8804. Objects are stamped `@comp.id` prod 10 (C) and prod 11 (C++), build 8966,
-        the same as the game's Rich header.
-      - Not covered yet: 4 objects in the Rich header are prod 49, build 9044. `sp598ent.inf` lists a `vcpp.dll`
-        13.0.9044 build of `c2.dll`, which is likely the Processor Pack. Only needed if those 4 units are targeted.
-- [x] MSVC 6.0 SP4 compiler in `tools/vc6/_sp4/BIN` (not committed), for the Rich header's build-8799 objects.
-      - Source: Internet Archive item `X05-86594`, `2000-08_X05-86594_X05-86829_vs6sp4.7z` (MD5
-        `aa8654befa6a002947fc180b1bbaf59f`), a raw CD image (`vs6sp4.mdf`, 2448-byte sectors) converted to ISO.
-      - From its `enu` tree, as `sp498ent.inf` installs them: `vc98\bin\cl.exe` (12.00.8804), `c1.dll` and
-        `c1xx.dll` (12.0.8867), and `os\system\msvcep.dll` as `C2.DLL` (12.0.8799, the Enterprise optimizer).
-        Verified: C++ objects are stamped `@comp.id` prod 11, build 8799.
-- [x] Ghidra with the GhidraMCP plugin. The loaded program is the install's `stbc.exe`, which is identical to
-      `orig/stbc.exe` (SHA-256 `f2e2a7da…3a383fbc`).
-- [x] Compare, byte gate and rule checker: `tools/decomp.py` (see `AGENTS.md`)
+## Status in detail
+
+- [docs/project-status.md](docs/project-status.md): what the program is made of, the module map, the counts per
+  module and the toolchain.
+- [docs/bugs-found.md](docs/bugs-found.md): every bug found so far, ours and the original game's, in plain language.
+- [docs/original-bugs.md](docs/original-bugs.md): bugs of the original game, kept here, for the fixes version.
+- [docs/issues/README.md](docs/issues/README.md): problems seen in the rebuilt game that the original doesn't have.
+
+This project is not affiliated with or endorsed by the rights holders of *Star Trek: Bridge Commander*.

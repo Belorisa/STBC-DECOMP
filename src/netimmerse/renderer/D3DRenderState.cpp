@@ -62,7 +62,7 @@ tables translate the alpha property's modes into Direct3D's.
 ================
 */
 // FUNCTION: STBC 0x7D1FF0
-D3DRenderState::D3DRenderState( IDirect3DDevice7 *device_, const D3DDEVICEDESC7 *deviceDesc_ ) {
+D3DRenderState::D3DRenderState( IDirect3DDevice7 *device_, const D3DDEVICEDESC7 &deviceDesc_ ) {
 	refCount = 1;
 	device = device_;
 	device->AddRef();
@@ -121,7 +121,7 @@ D3DRenderState::D3DRenderState( IDirect3DDevice7 *device_, const D3DDEVICEDESC7 
 	maxFogValue = 1.0f;
 	fogProperty = 0;
 
-	deviceDesc = *deviceDesc_;
+	deviceDesc = deviceDesc_;
 	flags = 0;
 	normalizeNormals = false;
 }
@@ -145,7 +145,7 @@ D3DRenderState::Create
 ================
 */
 // FUNCTION: STBC 0x7D2230
-D3DRenderState *D3DRenderState::Create( IDirect3DDevice7 *device, const D3DDEVICEDESC7 *deviceDesc, bool hardware, bool zBuffer, bool stencil ) {
+D3DRenderState *D3DRenderState::Create( IDirect3DDevice7 *device, const D3DDEVICEDESC7 &deviceDesc, bool hardware, bool zBuffer, bool stencil ) {
 	NiD3DRender::Message( "(Creation): Attempting to create render state manager" );
 
 	D3DRenderState *renderState = new D3DRenderState( device, deviceDesc );
@@ -213,17 +213,17 @@ Collects the features of a property state the device can't render.
 ================
 */
 // FUNCTION: STBC 0x7D23C0
-unsigned int D3DRenderState::ValidateRenderState( NiPropertyState *state ) {
+unsigned int D3DRenderState::ValidateRenderState( const NiPropertyState &state ) {
 	unsigned int unsupported = 0;
 
-	NiAlphaProperty *alpha = state->GetAlpha();
+	NiAlphaProperty *alpha = state.GetAlpha();
 	if ( alpha->GetAlphaBlending() ) {
 		if ( !( sourceBlendModes & ( 1 << alpha->GetSrcBlendMode() ) ) || !( destBlendModes & ( 1 << alpha->GetDestBlendMode() ) ) ) {
 			unsupported = 2;
 		}
 	}
 
-	NiTextureModeProperty *textureMode = state->GetTextureMode();
+	NiTextureModeProperty *textureMode = state.GetTextureMode();
 	if ( textureMode->GetApplyMode() == NiTextureModeProperty::APPLY_MODULATE && !( deviceDesc.dpcTriCaps.dwTextureBlendCaps & D3DPTBLENDCAPS_MODULATEALPHA ) ) {
 		unsupported |= 4;
 	}
@@ -231,7 +231,7 @@ unsigned int D3DRenderState::ValidateRenderState( NiPropertyState *state ) {
 		unsupported |= 4;
 	}
 
-	if ( state->GetStencil()->GetStencilOn() && !IsFlagSet( STENCIL ) ) {
+	if ( state.GetStencil()->GetStencilOn() && !IsFlagSet( STENCIL ) ) {
 		unsupported |= 0x200000;
 	}
 	return unsupported;
@@ -316,7 +316,7 @@ each applier sets only the states that change.
 ================
 */
 // FUNCTION: STBC 0x7D26F0
-void D3DRenderState::UpdateRenderState( NiPropertyState *state ) {
+void D3DRenderState::UpdateRenderState( const NiPropertyState *state ) {
 	ApplyWireframe( state->GetWireframe() );
 	ApplyPerspectiveCorrect( state->GetCorrection() );
 	ApplyShading( state->GetShade() );
@@ -328,7 +328,7 @@ void D3DRenderState::UpdateRenderState( NiPropertyState *state ) {
 	ApplyDitherMode( state->GetDither() );
 	ApplySpecular( state->GetSpecular() );
 	ApplyStencil( state->GetStencil() );
-	ApplyMaterial( state->GetMaterialAndRevise() );
+	ApplyMaterial( state->GetMaterial() );
 }
 
 /*
@@ -375,7 +375,7 @@ it changes; the same property twice in a row is skipped.
 ================
 */
 // FUNCTION: STBC 0x7D29C0
-void D3DRenderState::ApplyAlpha( NiAlphaProperty *property ) {
+void D3DRenderState::ApplyAlpha( const NiAlphaProperty *property ) {
 	if ( property == alphaProperty ) {
 		return;
 	}
@@ -428,7 +428,7 @@ D3DRenderState::ApplyDitherMode
 ================
 */
 // FUNCTION: STBC 0x7D2B10
-void D3DRenderState::ApplyDitherMode( NiDitherProperty *property ) {
+void D3DRenderState::ApplyDitherMode( const NiDitherProperty *property ) {
 	bool on = property->GetDithering();
 	if ( dither != on ) {
 		device->SetRenderState( D3DRENDERSTATE_DITHERENABLE, on );
@@ -446,7 +446,7 @@ turns fog off. The same property twice in a row is skipped.
 ================
 */
 // FUNCTION: STBC 0x7D2B50
-void D3DRenderState::ApplyFog( NiFogProperty *property ) {
+void D3DRenderState::ApplyFog( const NiFogProperty *property ) {
 	if ( property == fogProperty ) {
 		return;
 	}
@@ -522,8 +522,8 @@ D3DRenderState::ApplyMaterial
 ================
 */
 // FUNCTION: STBC 0x7D2D80
-void D3DRenderState::ApplyMaterial( NiMaterialProperty *property ) {
-	materials.SetCurrentMaterial( property );
+void D3DRenderState::ApplyMaterial( const NiMaterialProperty *property ) {
+	materials.SetCurrentMaterial( *property );
 	materials.UpdateToDevice( device );
 }
 
@@ -535,7 +535,7 @@ Perspective correction follows the correction property.
 ================
 */
 // FUNCTION: STBC 0x7D2DB0
-void D3DRenderState::ApplyPerspectiveCorrect( NiCorrectionProperty *property ) {
+void D3DRenderState::ApplyPerspectiveCorrect( const NiCorrectionProperty *property ) {
 	bool on = property->GetCorrect();
 	if ( perspectiveCorrection != on ) {
 		device->SetRenderState( D3DRENDERSTATE_TEXTUREPERSPECTIVE, on );
@@ -549,7 +549,7 @@ D3DRenderState::ApplyShading
 ================
 */
 // FUNCTION: STBC 0x7D2DF0
-void D3DRenderState::ApplyShading( NiShadeProperty *property ) {
+void D3DRenderState::ApplyShading( const NiShadeProperty *property ) {
 	bool smooth = property->GetSmooth();
 	if ( gouraudShading != smooth ) {
 		device->SetRenderState( D3DRENDERSTATE_SHADEMODE, smooth ? D3DSHADE_GOURAUD : D3DSHADE_FLAT );
@@ -563,7 +563,7 @@ D3DRenderState::ApplySpecular
 ================
 */
 // FUNCTION: STBC 0x7D2E30
-void D3DRenderState::ApplySpecular( NiSpecularProperty *property ) {
+void D3DRenderState::ApplySpecular( const NiSpecularProperty *property ) {
 	bool on = property->GetSpecular();
 	if ( specular != on ) {
 		device->SetRenderState( D3DRENDERSTATE_SPECULARENABLE, on );
@@ -580,7 +580,7 @@ skipped when it is already off.
 ================
 */
 // FUNCTION: STBC 0x7D2E70
-void D3DRenderState::ApplyStencil( NiStencilProperty *property ) {
+void D3DRenderState::ApplyStencil( const NiStencilProperty *property ) {
 	if ( property->GetStencilOn() ) {
 		stencil = true;
 		device->SetRenderState( D3DRENDERSTATE_STENCILENABLE, TRUE );
@@ -604,7 +604,7 @@ Color keying follows the transparent property.
 ================
 */
 // FUNCTION: STBC 0x7D2F40
-void D3DRenderState::ApplyTransparency( NiTransparentProperty *property ) {
+void D3DRenderState::ApplyTransparency( const NiTransparentProperty *property ) {
 	bool on = property->GetTransparent();
 	if ( colorKey != on ) {
 		device->SetRenderState( D3DRENDERSTATE_COLORKEYENABLE, on );
@@ -618,7 +618,7 @@ D3DRenderState::ApplyWireframe
 ================
 */
 // FUNCTION: STBC 0x7D2F80
-void D3DRenderState::ApplyWireframe( NiWireframeProperty *property ) {
+void D3DRenderState::ApplyWireframe( const NiWireframeProperty *property ) {
 	bool on = property->GetWireframe();
 	if ( on != wireframe ) {
 		device->SetRenderState( D3DRENDERSTATE_FILLMODE, on ? D3DFILL_WIREFRAME : D3DFILL_SOLID );
@@ -634,7 +634,7 @@ The test compares less-or-equal when on, and always passes when off.
 ================
 */
 // FUNCTION: STBC 0x7D2FC0
-void D3DRenderState::ApplyZBuffer( NiZBufferProperty *property ) {
+void D3DRenderState::ApplyZBuffer( const NiZBufferProperty *property ) {
 	bool test = property->GetZBufferTest();
 	bool write = property->GetZBufferWrite();
 	if ( zTest != test ) {

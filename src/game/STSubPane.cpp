@@ -414,7 +414,7 @@ rectangle, back to front; the others leave their batches.
 ================
 */
 // FUNCTION: STBC 0x005334d0
-// PARKED: complete; retail subtracts the position as fld member, fsubr clip and loads each child edge afresh per test, where every spelling tried keeps the child's edges on the FPU stack
+// PARKED: complete; the clip offset is exact. Retail loads the clip top as a value for the first test (fld; fcompp) where this build compares against memory, and pops the child's top and left with fcompp where this build has fcomp st(1); fstp st(0)
 void STSubPane::Layout( void ) {
 	if ( GetNumChildren() == 0 || !IsCompletelyVisible() ) {
 		return;
@@ -422,18 +422,18 @@ void STSubPane::Layout( void ) {
 
 	TGRect clipRect;
 	GetClipRect( &clipRect );
-	clipRect.top -= bounds.top;
-	clipRect.left -= bounds.left;
+	clipRect.SetTop( clipRect.top - GetTop() );
+	clipRect.SetLeft( clipRect.left - GetLeft() );
 	StackChildren();
 
 	NiTListIterator pos = children.GetTailPos();
 	while ( pos ) {
 		TGUIObject *child = children.GetPrev( pos );
 		if ( child->IsVisible() ) {
-			if ( clipRect.top > child->GetHeight() + child->GetTop()
-				|| clipRect.height + clipRect.top < child->GetTop()
-				|| clipRect.width + clipRect.left < child->GetLeft()
-				|| child->GetWidth() + child->GetLeft() < clipRect.left ) {
+			if ( clipRect.top > child->GetBottom()
+				|| clipRect.GetBottom() < child->GetTop()
+				|| clipRect.GetRight() < child->GetLeft()
+				|| child->GetRight() < clipRect.left ) {
 				child->ReleasePolys();
 			} else {
 				child->Layout();
@@ -620,7 +620,7 @@ The nearest stylized window the pane sits in; NULL when there is none.
 // FUNCTION: STBC 0x00533c40
 STStylizedWindow *STSubPane::GetContainingWindow( void ) {
 	STStylizedWindow *window = NULL;
-	for ( TGPane *pane = parent; pane != NULL && pane != UI_NO_PARENT; pane = pane->GetParent() ) {
+	for ( TGPane *pane = GetParent(); pane != NULL && pane != UI_NO_PARENT; pane = pane->GetParent() ) {
 		window = STStylizedWindow::Cast( pane );
 		if ( window != NULL ) {
 			break;
@@ -637,7 +637,7 @@ STSubPane::GetMenuDepth
 // FUNCTION: STBC 0x00533c70
 int STSubPane::GetMenuDepth( void ) {
 	int depth = 0;
-	TGPane *pane = parent;
+	TGPane *pane = GetParent();
 	while ( pane != NULL && pane != UI_NO_PARENT ) {
 		STMenu *menu = STMenu::Cast( pane );
 		STTopLevelMenu *topLevelMenu = STTopLevelMenu::Cast( menu );
@@ -656,7 +656,7 @@ STSubPane::GetMenuIndent
 */
 // FUNCTION: STBC 0x00533cb0
 float STSubPane::GetMenuIndent( void ) {
-	TGPane *pane = parent;
+	TGPane *pane = GetParent();
 	while ( pane != NULL && pane != UI_NO_PARENT ) {
 		STMenu *menu = STMenu::Cast( pane );
 		STTopLevelMenu *topLevelMenu = STTopLevelMenu::Cast( menu );
@@ -682,7 +682,7 @@ resize to their contents and the window follows a change of size.
 // FUNCTION: STBC 0x00533d00
 void STSubPane::ResizeToContents( bool layout ) {
 	float oldWidth = GetWidth();
-	TGPane *parentPane = parent;
+	TGPane *parentPane = GetParent();
 	float oldHeight = GetHeight();
 	STStylizedWindow *window = GetContainingWindow();
 	float width = GetWidth();
@@ -708,7 +708,7 @@ void STSubPane::ResizeToContents( bool layout ) {
 		return;
 	}
 
-	TGPane *pane = parent;
+	TGPane *pane = GetParent();
 	while ( pane != NULL && pane != window ) {
 		if ( STMenu::Cast( pane ) == NULL && STSubPane::Cast( pane ) == NULL ) {
 			break;
@@ -725,7 +725,7 @@ void STSubPane::ResizeToContents( bool layout ) {
 	}
 	if ( window != NULL ) {
 		if ( bounds.width != oldWidth || bounds.height != oldHeight ) {
-			window->Unknown5314F0();
+			window->InvalidateInteriorSize();
 		}
 		window->InteriorChangedSize( false );
 		window->Layout();
@@ -830,7 +830,6 @@ STSubPane::MoveSelection
 ================
 */
 // FUNCTION: STBC 0x00534080
-// PARKED: register allocation: control flow matches; retail loads offset into EBX before the pos != -1 test and keeps focus, then the child, in EBP (this build: focus in EBX, offset reloaded per branch)
 bool STSubPane::MoveSelection( int offset ) {
 	TGUIObject *focus = GetFocus();
 	int moved = 0;
@@ -857,8 +856,10 @@ bool STSubPane::MoveSelection( int offset ) {
 			return false;
 		}
 		MoveFocus( moved, false, true );
+	} else if ( offset > 0 ) {
+		SetFocus( GetNthChild( offset - 1 ), true );
 	} else {
-		SetFocus( GetNthChild( offset > 0 ? offset - 1 : GetNumChildren() + offset ), true );
+		SetFocus( GetNthChild( GetNumChildren() + offset ), true );
 	}
 
 	if ( focus != NULL ) {

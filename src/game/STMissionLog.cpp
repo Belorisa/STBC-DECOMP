@@ -35,8 +35,8 @@
 #include "NiSource.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00529b10 _$E470
-// FUNCTION: STBC 0x00529b30 _$E469
+// FUNCTION: STBC 0x00529b10 _$E471
+// FUNCTION: STBC 0x00529b30 _$E470
 // FUNCTION: STBC 0x00529530 _$E40
 // FUNCTION: STBC 0x00529540 _$E39
 // FUNCTION: STBC 0x00529550 _$E44
@@ -65,124 +65,124 @@
 // FUNCTION: STBC 0x005296c0 _$E201
 // FUNCTION: STBC 0x005296d0 _$E209
 // FUNCTION: STBC 0x005296e0 _$E208
-// FUNCTION: STBC 0x005296f0 _$E286
-// FUNCTION: STBC 0x00529700 _$E285
-// FUNCTION: STBC 0x00529710 _$E290
-// FUNCTION: STBC 0x00529720 _$E289
+// FUNCTION: STBC 0x005296f0 _$E287
+// FUNCTION: STBC 0x00529700 _$E286
+// FUNCTION: STBC 0x00529710 _$E291
+// FUNCTION: STBC 0x00529720 _$E290
 // FUNCTION: STBC 0x00529730 _$E112
 // FUNCTION: STBC 0x00529740 _$E111
-// FUNCTION: STBC 0x00529750 _$E275
-// FUNCTION: STBC 0x00529760 _$E274
-// FUNCTION: STBC 0x00529770 _$E279
-// FUNCTION: STBC 0x00529780 _$E278
-// FUNCTION: STBC 0x00529790 _$E302
-// FUNCTION: STBC 0x005297a0 _$E301
-// FUNCTION: STBC 0x005297b0 _$E309
-// FUNCTION: STBC 0x005297c0 _$E308
-// FUNCTION: STBC 0x005297d0 _$E349
-// FUNCTION: STBC 0x005297e0 _$E348
-// FUNCTION: STBC 0x005297f0 _$E355
-// FUNCTION: STBC 0x00529800 _$E354
-// FUNCTION: STBC 0x00529810 _$E294
-// FUNCTION: STBC 0x00529820 _$E293
-// FUNCTION: STBC 0x00529830 _$E298
-// FUNCTION: STBC 0x00529840 _$E297
-// FUNCTION: STBC 0x00529850 _$E313
-// FUNCTION: STBC 0x00529860 _$E312
-// FUNCTION: STBC 0x00529870 _$E317
-// FUNCTION: STBC 0x00529880 _$E316
-// FUNCTION: STBC 0x00529890 _$E321
-// FUNCTION: STBC 0x005298a0 _$E320
-// FUNCTION: STBC 0x005298b0 _$E325
-// FUNCTION: STBC 0x005298c0 _$E324
-// FUNCTION: STBC 0x005298d0 _$E329
-// FUNCTION: STBC 0x005298e0 _$E328
-// FUNCTION: STBC 0x005298f0 _$E333
-// FUNCTION: STBC 0x00529900 _$E332
-// FUNCTION: STBC 0x00529910 _$E337
-// FUNCTION: STBC 0x00529920 _$E336
-// FUNCTION: STBC 0x00529930 _$E341
-// FUNCTION: STBC 0x00529940 _$E340
+// FUNCTION: STBC 0x00529750 _$E276
+// FUNCTION: STBC 0x00529760 _$E275
+// FUNCTION: STBC 0x00529770 _$E280
+// FUNCTION: STBC 0x00529780 _$E279
+// FUNCTION: STBC 0x00529790 _$E303
+// FUNCTION: STBC 0x005297a0 _$E302
+// FUNCTION: STBC 0x005297b0 _$E310
+// FUNCTION: STBC 0x005297c0 _$E309
+// FUNCTION: STBC 0x005297d0 _$E350
+// FUNCTION: STBC 0x005297e0 _$E349
+// FUNCTION: STBC 0x005297f0 _$E356
+// FUNCTION: STBC 0x00529800 _$E355
+// FUNCTION: STBC 0x00529810 _$E295
+// FUNCTION: STBC 0x00529820 _$E294
+// FUNCTION: STBC 0x00529830 _$E299
+// FUNCTION: STBC 0x00529840 _$E298
+// FUNCTION: STBC 0x00529850 _$E314
+// FUNCTION: STBC 0x00529860 _$E313
+// FUNCTION: STBC 0x00529870 _$E318
+// FUNCTION: STBC 0x00529880 _$E317
+// FUNCTION: STBC 0x00529890 _$E322
+// FUNCTION: STBC 0x005298a0 _$E321
+// FUNCTION: STBC 0x005298b0 _$E326
+// FUNCTION: STBC 0x005298c0 _$E325
+// FUNCTION: STBC 0x005298d0 _$E330
+// FUNCTION: STBC 0x005298e0 _$E329
+// FUNCTION: STBC 0x005298f0 _$E334
+// FUNCTION: STBC 0x00529900 _$E333
+// FUNCTION: STBC 0x00529910 _$E338
+// FUNCTION: STBC 0x00529920 _$E337
+// FUNCTION: STBC 0x00529930 _$E342
+// FUNCTION: STBC 0x00529940 _$E341
 // FUNCTION: STBC 0x00529950 _$E117
 // FUNCTION: STBC 0x00529960 _$E116
-// FUNCTION: STBC 0x00529970 _$E345
-// FUNCTION: STBC 0x00529980 _$E344
+// FUNCTION: STBC 0x00529970 _$E346
+// FUNCTION: STBC 0x00529980 _$E345
 // FUNCTION: STBC 0x00529990 _$E122
 // FUNCTION: STBC 0x005299a0 _$E121
-// FUNCTION: STBC 0x005299b0 _$E359
-// FUNCTION: STBC 0x005299c0 _$E358
-// FUNCTION: STBC 0x005299d0 _$E363
-// FUNCTION: STBC 0x005299e0 _$E362
-// FUNCTION: STBC 0x005299f0 _$E367
-// FUNCTION: STBC 0x00529a00 _$E366
-// FUNCTION: STBC 0x00529a10 _$E371
-// FUNCTION: STBC 0x00529a20 _$E370
+// FUNCTION: STBC 0x005299b0 _$E360
+// FUNCTION: STBC 0x005299c0 _$E359
+// FUNCTION: STBC 0x005299d0 _$E364
+// FUNCTION: STBC 0x005299e0 _$E363
+// FUNCTION: STBC 0x005299f0 _$E368
+// FUNCTION: STBC 0x00529a00 _$E367
+// FUNCTION: STBC 0x00529a10 _$E372
+// FUNCTION: STBC 0x00529a20 _$E371
 // FUNCTION: STBC 0x00529a30 _$E131
 // FUNCTION: STBC 0x00529a40 _$E130
-// FUNCTION: STBC 0x00529a50 _$E375
-// FUNCTION: STBC 0x00529a60 _$E374
-// FUNCTION: STBC 0x00529a70 _$E379
-// FUNCTION: STBC 0x00529a80 _$E378
-// FUNCTION: STBC 0x00529a90 _$E383
-// FUNCTION: STBC 0x00529aa0 _$E382
+// FUNCTION: STBC 0x00529a50 _$E376
+// FUNCTION: STBC 0x00529a60 _$E375
+// FUNCTION: STBC 0x00529a70 _$E380
+// FUNCTION: STBC 0x00529a80 _$E379
+// FUNCTION: STBC 0x00529a90 _$E384
+// FUNCTION: STBC 0x00529aa0 _$E383
 // FUNCTION: STBC 0x00529ab0 _$E137
 // FUNCTION: STBC 0x00529ac0 _$E136
 // FUNCTION: STBC 0x00529ad0 _$E142
 // FUNCTION: STBC 0x00529ae0 _$E141
 // FUNCTION: STBC 0x00529af0 _$E152
 // FUNCTION: STBC 0x00529b00 _$E151
-// FUNCTION: STBC 0x00529b40 _$E387
-// FUNCTION: STBC 0x00529b50 _$E386
+// FUNCTION: STBC 0x00529b40 _$E388
+// FUNCTION: STBC 0x00529b50 _$E387
 // FUNCTION: STBC 0x00529b60 _$E157
 // FUNCTION: STBC 0x00529b70 _$E156
-// FUNCTION: STBC 0x00529b80 _$E391
-// FUNCTION: STBC 0x00529b90 _$E390
-// FUNCTION: STBC 0x00529ba0 _$E395
-// FUNCTION: STBC 0x00529bb0 _$E394
+// FUNCTION: STBC 0x00529b80 _$E392
+// FUNCTION: STBC 0x00529b90 _$E391
+// FUNCTION: STBC 0x00529ba0 _$E396
+// FUNCTION: STBC 0x00529bb0 _$E395
 // FUNCTION: STBC 0x00529bc0 _$E162
 // FUNCTION: STBC 0x00529bd0 _$E161
-// FUNCTION: STBC 0x00529be0 _$E399
-// FUNCTION: STBC 0x00529bf0 _$E398
+// FUNCTION: STBC 0x00529be0 _$E400
+// FUNCTION: STBC 0x00529bf0 _$E399
 // FUNCTION: STBC 0x00529c00 _$E147
 // FUNCTION: STBC 0x00529c10 _$E146
-// FUNCTION: STBC 0x00529c20 _$E403
-// FUNCTION: STBC 0x00529c30 _$E402
-// FUNCTION: STBC 0x00529c40 _$E407
-// FUNCTION: STBC 0x00529c50 _$E406
+// FUNCTION: STBC 0x00529c20 _$E404
+// FUNCTION: STBC 0x00529c30 _$E403
+// FUNCTION: STBC 0x00529c40 _$E408
+// FUNCTION: STBC 0x00529c50 _$E407
 // FUNCTION: STBC 0x00529c60 _$E167
 // FUNCTION: STBC 0x00529c70 _$E166
 // FUNCTION: STBC 0x00529c80 _$E172
 // FUNCTION: STBC 0x00529c90 _$E171
-// FUNCTION: STBC 0x00529ca0 _$E411
-// FUNCTION: STBC 0x00529cb0 _$E410
-// FUNCTION: STBC 0x00529cc0 _$E415
-// FUNCTION: STBC 0x00529cd0 _$E414
-// FUNCTION: STBC 0x00529ce0 _$E419
-// FUNCTION: STBC 0x00529cf0 _$E418
-// FUNCTION: STBC 0x00529d00 _$E423
-// FUNCTION: STBC 0x00529d10 _$E422
-// FUNCTION: STBC 0x00529d20 _$E427
-// FUNCTION: STBC 0x00529d30 _$E426
-// FUNCTION: STBC 0x00529d40 _$E431
-// FUNCTION: STBC 0x00529d50 _$E430
-// FUNCTION: STBC 0x00529d60 _$E435
-// FUNCTION: STBC 0x00529d70 _$E434
-// FUNCTION: STBC 0x00529d80 _$E439
-// FUNCTION: STBC 0x00529d90 _$E438
+// FUNCTION: STBC 0x00529ca0 _$E412
+// FUNCTION: STBC 0x00529cb0 _$E411
+// FUNCTION: STBC 0x00529cc0 _$E416
+// FUNCTION: STBC 0x00529cd0 _$E415
+// FUNCTION: STBC 0x00529ce0 _$E420
+// FUNCTION: STBC 0x00529cf0 _$E419
+// FUNCTION: STBC 0x00529d00 _$E424
+// FUNCTION: STBC 0x00529d10 _$E423
+// FUNCTION: STBC 0x00529d20 _$E428
+// FUNCTION: STBC 0x00529d30 _$E427
+// FUNCTION: STBC 0x00529d40 _$E432
+// FUNCTION: STBC 0x00529d50 _$E431
+// FUNCTION: STBC 0x00529d60 _$E436
+// FUNCTION: STBC 0x00529d70 _$E435
+// FUNCTION: STBC 0x00529d80 _$E440
+// FUNCTION: STBC 0x00529d90 _$E439
 // FUNCTION: STBC 0x00529da0 _$E177
 // FUNCTION: STBC 0x00529db0 _$E176
-// FUNCTION: STBC 0x00529dc0 _$E443
-// FUNCTION: STBC 0x00529dd0 _$E442
+// FUNCTION: STBC 0x00529dc0 _$E444
+// FUNCTION: STBC 0x00529dd0 _$E443
 // FUNCTION: STBC 0x00529de0 _$E182
 // FUNCTION: STBC 0x00529df0 _$E181
 // FUNCTION: STBC 0x00529e00 _$E187
 // FUNCTION: STBC 0x00529e10 _$E186
-// FUNCTION: STBC 0x00529e20 _$E447
-// FUNCTION: STBC 0x00529e30 _$E446
-// FUNCTION: STBC 0x00529e40 _$E452
-// FUNCTION: STBC 0x00529e50 _$E451
-// FUNCTION: STBC 0x00529e60 _$E456
-// FUNCTION: STBC 0x00529e70 _$E455
+// FUNCTION: STBC 0x00529e20 _$E448
+// FUNCTION: STBC 0x00529e30 _$E447
+// FUNCTION: STBC 0x00529e40 _$E453
+// FUNCTION: STBC 0x00529e50 _$E452
+// FUNCTION: STBC 0x00529e60 _$E457
+// FUNCTION: STBC 0x00529e70 _$E456
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x005294b0 _$E251
@@ -202,10 +202,10 @@
 STMissionLog *STMissionLog::missionLog;
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00528680 _$E462
-// FUNCTION: STBC 0x00528690 _$E458
-// FUNCTION: STBC 0x005286a0 _$E461
-// FUNCTION: STBC 0x005286b0 _$E459
+// FUNCTION: STBC 0x00528680 _$E463
+// FUNCTION: STBC 0x00528690 _$E459
+// FUNCTION: STBC 0x005286a0 _$E462
+// FUNCTION: STBC 0x005286b0 _$E460
 // DATA: STBC 0x00989338
 TGEventHandlerTable STMissionLog::classHandlers;
 
@@ -244,7 +244,7 @@ STMissionLog::STMissionLog( long id ) : TGPane( id ) {
 		TGEvent *event = new TGEvent;
 		event->SetDestination( this );
 		event->SetEventType( ET_OKAY );
-		STButton *closeButton = new STButton( database->GetString( "Close" ), event, STBF_SIZE_TO_TEXT, 0.0f, 0.0f, NULL, 200 );
+		STButton *closeButton = new STButton( database->GetString( "Close" ), event, STBSF_SIZE_TO_TEXT, 0.0f, 0.0f, NULL, 200 );
 		AddChild( closeButton, 0.0f, 0.0f, false );
 		closeButton->SetPosition( 0.5f - closeButton->GetWidth() * 0.5f, ( window->GetHeight() + window->GetTop() ) + closeButton->GetHeight() * 0.25f, false );
 		g_kLocalizationManager.Unload( database );
@@ -252,7 +252,7 @@ STMissionLog::STMissionLog( long id ) : TGPane( id ) {
 	}
 	TGPane::SetNotVisible( false );
 	flags |= TGUIO_ALWAYS_HANDLE_EVENTS;
-	unknown54 = false;
+	pausedGame = false;
 	missionLog = this;
 }
 
@@ -265,7 +265,7 @@ The game was paused to show the log: it resumes.
 */
 // FUNCTION: STBC 0x00528b00 ??1STMissionLog@@UAE@XZ
 STMissionLog::~STMissionLog( void ) {
-	if ( unknown54 ) {
+	if ( pausedGame ) {
 		g_kUtopiaModule.Pause( false );
 	}
 	missionLog = NULL;
@@ -319,16 +319,19 @@ Adds the line as a paragraph as wide as the window's interior.
 // FUNCTION: STBC 0x00528C20
 void STMissionLog::AddLine( TGString *line ) {
 	STStylizedWindow *window = (STStylizedWindow *)GetNthChild( 0 );
-	Unknown528CB0( new TGParagraph( line, window->GetMaximumInteriorWidth() * 0.9f, NULL, "", 0.0f, TGPF_WORD_WRAP | TGPF_READ_ONLY ) );
+	AddParagraph( new TGParagraph( line, window->GetMaximumInteriorWidth() * 0.9f, NULL, "", 0.0f, TGPF_WORD_WRAP | TGPF_READ_ONLY ) );
 }
 
 /*
 ================
-STMissionLog::Unknown528CB0
+STMissionLog::AddParagraph
+
+Adds the paragraph as the newest line and drops the oldest past the
+stored count (name invented).
 ================
 */
 // FUNCTION: STBC 0x00528CB0
-void STMissionLog::Unknown528CB0( TGParagraph *paragraph ) {
+void STMissionLog::AddParagraph( TGParagraph *paragraph ) {
 	STSubPane *subPane = GetLinesPane();
 
 	subPane->AddChild( paragraph, 0.0f, 0.0f, false );
@@ -338,7 +341,7 @@ void STMissionLog::Unknown528CB0( TGParagraph *paragraph ) {
 		subPane->DeleteChild( oldest, false );
 		numLines--;
 	}
-	if ( flags & TGUIO_VISIBLE ) {
+	if ( GetFlags() & TGUIO_VISIBLE ) {
 		subPane->ResizeToContents( true );
 		Layout();
 	}
@@ -358,7 +361,7 @@ void STMissionLog::ClearLines( void ) {
 		subPane->DeleteChild( oldest, false );
 	}
 	numLines = 0;
-	if ( flags & TGUIO_VISIBLE ) {
+	if ( GetFlags() & TGUIO_VISIBLE ) {
 		subPane->ResizeToContents( true );
 		Layout();
 	}
@@ -411,7 +414,7 @@ void STMissionLog::MouseHandler( TGMouseEvent *event ) {
 		point -= windowPosition;
 		if ( ( event->GetFlags() & MEF_BUTTON_RIGHT ) || ( ( event->GetFlags() & MEF_BUTTON_LEFT ) && !window->IsWithin( &point ) ) ) {
 			SetNotVisible( false );
-			TGPane *pane = parent;
+			TGPane *pane = GetParent();
 			pane->SetFocus( pane->GetNextChild( this ), false );
 			pane->MoveToBack( this, true );
 			g_kUtopiaModule.Pause( false );
@@ -456,7 +459,7 @@ void STMissionLog::KeyboardHandler( TGKeyboardEvent *event ) {
 	} else if ( state == KS_KEYUP ) {
 		if ( key == WC_LEFT || key == ' ' || key == WC_BACKSPACE ) {
 			SetNotVisible( false );
-			TGPane *pane = parent;
+			TGPane *pane = GetParent();
 			pane->SetFocus( pane->GetNextChild( this ), false );
 			pane->MoveToBack( this, true );
 			g_kUtopiaModule.Pause( false );
@@ -486,10 +489,10 @@ The close button: the log hides, the focus goes back and the game resumes.
 // FUNCTION: STBC 0x00529170
 void STMissionLog::Close( TGEvent *event ) {
 	SetNotVisible( false );
-	TGPane *pane = parent;
+	TGPane *pane = GetParent();
 	pane->SetFocus( pane->GetNextChild( this ), false );
 	pane->MoveToBack( this, true );
-	unknown54 = false;
+	pausedGame = false;
 	g_kUtopiaModule.Pause( false );
 }
 
@@ -530,7 +533,7 @@ lines to the end.
 // FUNCTION: STBC 0x00529280
 void STMissionLog::SetVisible( bool layout ) {
 	TGPane::GotFocus( true );
-	unknown54 = true;
+	pausedGame = true;
 	MainWindow *subtitles = TopWindow::GetTopWindow()->FindMainWindow( MWT_SUBTITLE );
 	if ( subtitles != NULL ) {
 		subtitles->SetNotVisible( true );

@@ -22,15 +22,19 @@
 #include "TGString.h"
 
 // A string of the database with the name it is found by and the file it
-// came from (invented name). Its implicit constructor and destructor are the
-// ones the loader's array new hands the CRT.
-// FUNCTION: STBC 0x006d1b90 ??0TGLocalizedString@@QAE@XZ
-// FUNCTION: STBC 0x006d13b0 ??1TGLocalizedString@@QAE@XZ
-// FUNCTION: STBC 0x006d1350 ??_ETGLocalizedString@@QAEPAXI@Z
-struct TGLocalizedString {
-	unsigned int	keyHash;		// 0x00 TGHashString of the name; the entries are sorted by it
-	TGString	text;			// 0x04
-	char *		fileName;		// 0x14 what GetFilename returns
+// came from. The name is the TGL exporter's for the same record (tgl.dot's
+// class module TGLString); no string of the game names the struct. Its
+// implicit constructor and destructor are the ones the loader's array new
+// hands the CRT. The field names are the TGL
+// exporter's (tgl.dot, TGLString's StringHash, StringData and MediaFileName;
+// the third block of the file is its "media file name block").
+// FUNCTION: STBC 0x006d1b90 ??0TGLString@@QAE@XZ
+// FUNCTION: STBC 0x006d13b0 ??1TGLString@@QAE@XZ
+// FUNCTION: STBC 0x006d1350 ??_ETGLString@@QAEPAXI@Z
+struct TGLString {
+	unsigned int	stringHash;		// 0x00 TGHashString of the name; the entries are sorted by it
+	TGString	stringData;		// 0x04
+	char *		mediaFileName;	// 0x14 what GetFilename returns
 };
 
 class TGLocalizationDatabase {
@@ -72,7 +76,7 @@ protected:
 	int					majorVersion;		// 0x08 the file's second header word, 1 (ReadHeader rejects others)
 	int					minorVersion;		// 0x0C the file's third header word, 0 (ReadHeader rejects others)
 	int					entryCount;		// 0x10
-	TGLocalizedString *	entries;		// 0x14
+	TGLString *			entries;		// 0x14
 	char *				fileNameBlock;		// 0x18 the block of file names the entries point into; freed by the destructor (name invented)
 	TGString			missingString;	// 0x1C what GetString returns for an unknown key
 };

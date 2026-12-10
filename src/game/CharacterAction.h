@@ -78,9 +78,11 @@ public:
 	// the loader's: the stream sets the rest (UtopiaModule::CreateCharacterAction)
 	// FUNCTION: STBC 0x00441d20 ??0CharacterAction@@QAE@J@Z @game/UtopiaModule
 					CharacterAction( long id ) : TGAction( id ) {}
-	// The meanings of the last two parameters are open.
-					CharacterAction( CharacterClass *character, int type, char *detail, char *detail2, int unknown,
-									 TGLocalizationDatabase *database, int unknown2, int unknown3 );
+	// priority_ is a speaking priority, App's CSP_* (the scripts pass
+	// App.CSP_SPONTANEOUS there, e.g. Bridge/XOCharacterHandlers.py); the
+	// two become the action's priority and subPriority.
+					CharacterAction( CharacterClass *character, int type, char *detail, char *to, int turnBack,
+									 TGLocalizationDatabase *database, int priority_, int subPriority_ );
 	virtual			~CharacterAction( void );
 
 	// TGObject
@@ -105,15 +107,15 @@ public:
 	static void	ConvertFolderLWVs( char * );
 	static void	SetSkipAllLines( bool skip ) { skipAllLines = skip; }
 	// The SWIG wrapper CharacterAction_Create expands it.
-	static CharacterAction *	Create( CharacterClass *character, int type, char *detail = NULL, char *detail2 = NULL, int unknown = 0,
-										TGLocalizationDatabase *database = NULL, int unknown2 = 0, int unknown3 = 0 ) {
-									return new CharacterAction( character, type, detail, detail2, unknown, database, unknown2, unknown3 );
+	static CharacterAction *	Create( CharacterClass *character, int type, char *detail = NULL, char *to = NULL, int turnBack = 0,
+										TGLocalizationDatabase *database = NULL, int priority = 0, int subPriority = 0 ) {
+									return new CharacterAction( character, type, detail, to, turnBack, database, priority, subPriority );
 								}
 	// The same for the character of the name in the named set, found when
 	// the action runs (the SWIG wrapper CharacterAction_CreateByName expands it).
-	static CharacterAction *	CreateByName( char *name, char *set, int type, char *detail = NULL, char *detail2 = NULL, int unknown = 0,
-											  TGLocalizationDatabase *database = NULL, int unknown2 = 0, int unknown3 = 0 ) {
-									CharacterAction *action = new CharacterAction( NULL, type, detail, detail2, unknown, database, unknown2, unknown3 );
+	static CharacterAction *	CreateByName( char *name, char *set, int type, char *detail = NULL, char *to = NULL, int turnBack = 0,
+											  TGLocalizationDatabase *database = NULL, int priority = 0, int subPriority = 0 ) {
+									CharacterAction *action = new CharacterAction( NULL, type, detail, to, turnBack, database, priority, subPriority );
 									action->UseNameAndSetInsteadOfObject( name, set );
 									return action;
 								}
@@ -127,8 +129,8 @@ protected:
 	int				type;				// 0x24 AT_* (invented name)
 	TGLocalizationDatabase *	database;	// 0x28 the given one, else the character's (invented name)
 	char *			detail;				// 0x2C owned copy; NULL without one (invented name)
-	char *			detail2;			// 0x30 owned copy; NULL without one (invented name)
-	int				unknown34;			// 0x34
+	char *			to;					// 0x30 owned copy; NULL without one: who a SAY_LINE turns to (CharacterAction_Create's "To" in the SDK's Working with Characters.htm)
+	int				turnBack;			// 0x34 1 to turn back after the line (the same page's bTurnBack)
 	int				priority;			// 0x38
 	int				subPriority;			// 0x3C
 	char *			objectName;			// 0x40 owned copy; NULL at first (invented name, from UseNameAndSetInsteadOfObject)

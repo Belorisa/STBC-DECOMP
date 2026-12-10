@@ -293,7 +293,7 @@ STNumericBar::STNumericBar( float width, float height ) : TGPane( width, height 
 	firstEvent->SetSource( this );
 	firstEvent->SetDestination( this );
 	firstEvent->SetBool( false );
-	firstEvent->SetEventType( ET_ST_NUMERIC_BAR_ARROW );
+	firstEvent->SetEventType( ET_POWER_CONTROL_ARROW );
 	STRoundedButton *firstArrow = new STRoundedButton( "<", firstEvent, 0.0f, 0.0f, false );
 	firstArrow->normalColor = g_kSTButtonColors[1][0];
 	firstArrow->highlightedColor = g_kSTButtonColors[1][2];
@@ -305,7 +305,7 @@ STNumericBar::STNumericBar( float width, float height ) : TGPane( width, height 
 	secondEvent->SetSource( this );
 	secondEvent->SetDestination( this );
 	secondEvent->SetBool( true );
-	secondEvent->SetEventType( ET_ST_NUMERIC_BAR_ARROW );
+	secondEvent->SetEventType( ET_POWER_CONTROL_ARROW );
 	STRoundedButton *secondArrow = new STRoundedButton( ">", secondEvent, 0.0f, 0.0f, false );
 	secondArrow->normalColor = g_kSTButtonColors[1][0];
 	secondArrow->highlightedColor = g_kSTButtonColors[1][2];
@@ -372,7 +372,7 @@ void STNumericBar::RegisterHandlers( void ) {
 	AddMethodHandlerForClass( &classHandlers, ET_INPUT_SELECT_OPTION, "STNumericBar::HandleSelectOption" );
 	AddMethodHandlerForClass( &classHandlers, ET_INPUT_CLOSE_MENU, "STNumericBar::HandleSelectOption" );
 	AddMethodHandlerForClass( &classHandlers, ET_MOUSE, "STNumericBar::HandleMouse" );
-	AddMethodHandlerForClass( &classHandlers, ET_ST_NUMERIC_BAR_ARROW, "STNumericBar::HandleArrow" );
+	AddMethodHandlerForClass( &classHandlers, ET_POWER_CONTROL_ARROW, "STNumericBar::HandleArrow" );
 }
 
 /*
@@ -483,7 +483,7 @@ true focus path draws its colours brightened.
 ================
 */
 // FUNCTION: STBC 0x0052a9b0
-// PARKED: frame and schedule residue: retail's frame is 4 bytes larger (its scratch triple sits in a 16-byte home, as if an NiColorA), its sums load width before left and the second arrow before the first whatever the source order, and the screen height conversion is scheduled after the useButtons load
+// PARKED: schedule residue: the span sum loads the second arrow's width first (operand sort by symbol number: the textual order never moves it), and the screen height's high dword and the useButtons load are scheduled later than retail's
 void STNumericBar::UpdateGauge( bool layout ) {
 	GraphicsModeInfo *mode = GraphicsModeInfo::GetCurrentMode();
 	TGPane *barPane = TGPane::Cast( GetNthChild( STNUMERICBAR_BAR_PANE ) );
@@ -507,7 +507,7 @@ void STNumericBar::UpdateGauge( bool layout ) {
 	float fillEnd = fraction * span;
 
 	if ( useButtons == true ) {
-		barPane->SetPosition( firstArrow->GetWidth() + firstArrow->GetLeft(), ( height - barHeight ) * 0.5f, false );
+		barPane->SetPosition( firstArrow->GetRight(), ( height - barHeight ) * 0.5f, false );
 	} else {
 		barPane->SetPosition( 0.0f, ( height - barHeight ) * 0.5f, false );
 	}
@@ -520,23 +520,19 @@ void STNumericBar::UpdateGauge( bool layout ) {
 		background->SetPosition( backgroundLeft, 0.0f, false );
 		filled->Resize( fillEnd - background->GetWidth(), barPane->GetHeight(), false );
 		filled->SetPosition( 0.0f, 0.0f, false );
-		fillEdge = background->GetWidth() + background->GetLeft();
+		fillEdge = background->GetRight();
 	} else {
 		background->SetNotVisible( false );
 		filled->Resize( fillEnd, barPane->GetHeight(), false );
 		filled->SetPosition( 0.0f, 0.0f, false );
-		fillEdge = filled->GetWidth() + filled->GetLeft();
+		fillEdge = filled->GetRight();
 	}
 	barEnd->SetPosition( barPane->GetLeft() + fillEdge, 0.0f, false );
 	marker->SetPosition( ( markerValue - minValue ) / range * span + barPane->GetLeft() - marker->GetWidth() * 0.5f, barPane->GetTop(), false );
 
 	if ( IsInTrueFocusPath() == true ) {
 		NiColorA bright;
-		NiColor rgb;
-		rgb.r = normalColor.r;
-		rgb.g = normalColor.g;
-		rgb.b = normalColor.b;
-		rgb *= 1.2f;
+		NiColorA rgb = normalColor * 1.2f;
 		bright.r = rgb.r;
 		bright.g = rgb.g;
 		bright.b = rgb.b;
@@ -551,10 +547,7 @@ void STNumericBar::UpdateGauge( bool layout ) {
 		}
 		bright.a = normalColor.a;
 		filled->SetColor( &bright );
-		rgb.r = emptyColor.r;
-		rgb.g = emptyColor.g;
-		rgb.b = emptyColor.b;
-		rgb *= 1.2f;
+		rgb = emptyColor * 1.2f;
 		bright.r = rgb.r;
 		bright.g = rgb.g;
 		bright.b = rgb.b;
@@ -795,11 +788,11 @@ it and down when the menu closes.
 void STNumericBar::HandleSelectOption( TGIntEvent *event ) {
 	if ( event->GetEventType() == ET_INPUT_SELECT_OPTION ) {
 		int offset = event->GetInt();
-		if ( flags & TGUIO_ENABLED ) {
+		if ( GetFlags() & TGUIO_ENABLED ) {
 			if ( offset == 0 ) {
 				Step( true );
 			} else {
-				TGPane *pane = parent;
+				TGPane *pane = GetParent();
 				if ( pane != NULL && ( pane->IsTypeOf( CT_ST_SUB_PANE ) || pane->IsTypeOf( CT_ENG_POWER_CTRL ) ) ) {
 					STSubPane *subPane = STSubPane::Cast( pane );
 					if ( subPane != NULL ) {
@@ -958,8 +951,8 @@ event with it.
 // FUNCTION: STBC 0x0052b9c0
 // PARKED: x87: the value and the step are float locals (retail loads both before the branch); the down arm is fxch; fsub st(1) here, fsubr st(1) in retail (the result goes to the step's slot)
 void STNumericBar::Step( bool up ) {
-	float current = value;
 	float interval = keyInterval;
+	float current = value;
 	float next;
 	if ( !up ) {
 		next = current - interval;

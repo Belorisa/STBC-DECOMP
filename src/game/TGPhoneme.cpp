@@ -100,7 +100,7 @@ TGPhoneme::AddEntry
 ================
 */
 // FUNCTION: STBC 0x007079b0
-void TGPhoneme::AddEntry( char *controller, char *overlay, float time, float unknown ) {
+void TGPhoneme::AddEntry( char *controller, char *overlay, float time, float duration_ ) {
 	if ( controller == NULL || overlay == NULL ) {
 		return;
 	}
@@ -110,7 +110,7 @@ void TGPhoneme::AddEntry( char *controller, char *overlay, float time, float unk
 	entry->overlay = new char[strlen( overlay ) + 1];
 	strcpy( entry->overlay, overlay );
 	entry->time = time;
-	entry->unknown0C = unknown;
+	entry->duration = duration_;
 	entries.AddTail( entry );
 	if ( time > duration ) {
 		duration = time;
@@ -134,8 +134,8 @@ void TGPhoneme::AddPhonemes( TGPhoneme *group ) {
 		TGPhoneme *phoneme = group->GetEntryPhoneme( i );
 		if ( phoneme != NULL ) {
 			if ( phoneme->entries.GetSize() == 1 ) {
-				float unknown = phoneme->duration;
-				AddEntry( phoneme->GetController(), phoneme->GetOverlay(), phoneme->GetTime(), unknown );
+				float duration = phoneme->duration;
+				AddEntry( phoneme->GetController(), phoneme->GetOverlay(), phoneme->GetTime(), duration );
 			} else {
 				AddPhonemes( phoneme );
 			}
@@ -154,7 +154,7 @@ TGPhoneme *TGPhoneme::Clone( void ) {
 	NiTListIterator pos = entries.GetHeadPos();
 	while ( pos != NULL ) {
 		TGPhonemeEntry *entry = entries.GetNext( pos );
-		phoneme->AddEntry( entry->controller, entry->overlay, entry->time, entry->unknown0C );
+		phoneme->AddEntry( entry->controller, entry->overlay, entry->time, entry->duration );
 	}
 	return phoneme;
 }
@@ -180,7 +180,7 @@ bool TGPhoneme::Serialize( TGStream *stream ) {
 			stream->WriteAllocatedString( entry->controller );
 			stream->WriteAllocatedString( entry->overlay );
 			stream->WriteFloat( entry->time );
-			stream->WriteFloat( entry->unknown0C );
+			stream->WriteFloat( entry->duration );
 		}
 	}
 	stream->WriteBool( false );
@@ -202,10 +202,10 @@ bool TGPhoneme::UnSerialize( TGStream *stream ) {
 		char *controller = stream->ReadAllocatedString( -1 );
 		char *overlay = stream->ReadAllocatedString( -1 );
 		float time = stream->ReadFloat();
-		float unknown = stream->ReadFloat();
+		float duration = stream->ReadFloat();
 		sprintf( buffer, "Loading Phoneme %s on %s\n", controller, overlay );
 		TGObject::Log( buffer );
-		AddEntry( controller, overlay, time, unknown );
+		AddEntry( controller, overlay, time, duration );
 	}
 	return true;
 }
@@ -272,7 +272,7 @@ TGPhoneme *TGPhoneme::GetEntryPhoneme( int index ) {
 	}
 	TGPhoneme *phoneme = new TGPhoneme;
 	phoneme->AddEntry( entry->controller, entry->overlay, entry->time, -1.0f );
-	phoneme->SetDuration( entry->unknown0C );
+	phoneme->SetDuration( entry->duration );
 	return phoneme;
 }
 
@@ -299,7 +299,7 @@ TGPhoneme *TGPhoneme::RemoveEntryPhoneme( int index ) {
 	}
 	TGPhoneme *phoneme = new TGPhoneme;
 	phoneme->AddEntry( entry->controller, entry->overlay, entry->time, -1.0f );
-	phoneme->SetDuration( entry->unknown0C );
+	phoneme->SetDuration( entry->duration );
 	entries.Remove( entry );
 	return phoneme;
 }

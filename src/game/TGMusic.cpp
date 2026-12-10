@@ -63,142 +63,142 @@
 // FUNCTION: STBC 0x007154a0 _$E238
 // FUNCTION: STBC 0x00715590 _$E246
 // FUNCTION: STBC 0x007155a0 _$E245
-// FUNCTION: STBC 0x007155e0 _$E273
-// FUNCTION: STBC 0x007155f0 _$E272
-// FUNCTION: STBC 0x00715600 _$E277
-// FUNCTION: STBC 0x00715610 _$E276
+// FUNCTION: STBC 0x007155e0 _$E274
+// FUNCTION: STBC 0x007155f0 _$E273
+// FUNCTION: STBC 0x00715600 _$E278
+// FUNCTION: STBC 0x00715610 _$E277
 // FUNCTION: STBC 0x00715620 _$E157
 // FUNCTION: STBC 0x00715630 _$E156
-// FUNCTION: STBC 0x00715640 _$E262
-// FUNCTION: STBC 0x00715650 _$E261
-// FUNCTION: STBC 0x00715660 _$E266
-// FUNCTION: STBC 0x00715670 _$E265
-// FUNCTION: STBC 0x00715680 _$E289
-// FUNCTION: STBC 0x00715690 _$E288
-// FUNCTION: STBC 0x007156a0 _$E296
-// FUNCTION: STBC 0x007156b0 _$E295
-// FUNCTION: STBC 0x007156c0 _$E336
-// FUNCTION: STBC 0x007156d0 _$E335
-// FUNCTION: STBC 0x007156e0 _$E342
-// FUNCTION: STBC 0x007156f0 _$E341
-// FUNCTION: STBC 0x00715700 _$E281
-// FUNCTION: STBC 0x00715710 _$E280
-// FUNCTION: STBC 0x00715720 _$E285
-// FUNCTION: STBC 0x00715730 _$E284
-// FUNCTION: STBC 0x00715740 _$E300
-// FUNCTION: STBC 0x00715750 _$E299
-// FUNCTION: STBC 0x00715760 _$E304
-// FUNCTION: STBC 0x00715770 _$E303
-// FUNCTION: STBC 0x00715780 _$E308
-// FUNCTION: STBC 0x00715790 _$E307
-// FUNCTION: STBC 0x007157a0 _$E312
-// FUNCTION: STBC 0x007157b0 _$E311
-// FUNCTION: STBC 0x007157c0 _$E316
-// FUNCTION: STBC 0x007157d0 _$E315
-// FUNCTION: STBC 0x007157e0 _$E320
-// FUNCTION: STBC 0x007157f0 _$E319
-// FUNCTION: STBC 0x00715800 _$E324
-// FUNCTION: STBC 0x00715810 _$E323
-// FUNCTION: STBC 0x00715820 _$E328
-// FUNCTION: STBC 0x00715830 _$E327
+// FUNCTION: STBC 0x00715640 _$E263
+// FUNCTION: STBC 0x00715650 _$E262
+// FUNCTION: STBC 0x00715660 _$E267
+// FUNCTION: STBC 0x00715670 _$E266
+// FUNCTION: STBC 0x00715680 _$E290
+// FUNCTION: STBC 0x00715690 _$E289
+// FUNCTION: STBC 0x007156a0 _$E297
+// FUNCTION: STBC 0x007156b0 _$E296
+// FUNCTION: STBC 0x007156c0 _$E337
+// FUNCTION: STBC 0x007156d0 _$E336
+// FUNCTION: STBC 0x007156e0 _$E343
+// FUNCTION: STBC 0x007156f0 _$E342
+// FUNCTION: STBC 0x00715700 _$E282
+// FUNCTION: STBC 0x00715710 _$E281
+// FUNCTION: STBC 0x00715720 _$E286
+// FUNCTION: STBC 0x00715730 _$E285
+// FUNCTION: STBC 0x00715740 _$E301
+// FUNCTION: STBC 0x00715750 _$E300
+// FUNCTION: STBC 0x00715760 _$E305
+// FUNCTION: STBC 0x00715770 _$E304
+// FUNCTION: STBC 0x00715780 _$E309
+// FUNCTION: STBC 0x00715790 _$E308
+// FUNCTION: STBC 0x007157a0 _$E313
+// FUNCTION: STBC 0x007157b0 _$E312
+// FUNCTION: STBC 0x007157c0 _$E317
+// FUNCTION: STBC 0x007157d0 _$E316
+// FUNCTION: STBC 0x007157e0 _$E321
+// FUNCTION: STBC 0x007157f0 _$E320
+// FUNCTION: STBC 0x00715800 _$E325
+// FUNCTION: STBC 0x00715810 _$E324
+// FUNCTION: STBC 0x00715820 _$E329
+// FUNCTION: STBC 0x00715830 _$E328
 // FUNCTION: STBC 0x00715840 _$E162
 // FUNCTION: STBC 0x00715850 _$E161
-// FUNCTION: STBC 0x00715860 _$E332
-// FUNCTION: STBC 0x00715870 _$E331
+// FUNCTION: STBC 0x00715860 _$E333
+// FUNCTION: STBC 0x00715870 _$E332
 // FUNCTION: STBC 0x00715880 _$E167
 // FUNCTION: STBC 0x00715890 _$E166
-// FUNCTION: STBC 0x007158a0 _$E346
-// FUNCTION: STBC 0x007158b0 _$E345
-// FUNCTION: STBC 0x007158c0 _$E350
-// FUNCTION: STBC 0x007158d0 _$E349
-// FUNCTION: STBC 0x007158e0 _$E354
-// FUNCTION: STBC 0x007158f0 _$E353
-// FUNCTION: STBC 0x00715900 _$E358
-// FUNCTION: STBC 0x00715910 _$E357
+// FUNCTION: STBC 0x007158a0 _$E347
+// FUNCTION: STBC 0x007158b0 _$E346
+// FUNCTION: STBC 0x007158c0 _$E351
+// FUNCTION: STBC 0x007158d0 _$E350
+// FUNCTION: STBC 0x007158e0 _$E355
+// FUNCTION: STBC 0x007158f0 _$E354
+// FUNCTION: STBC 0x00715900 _$E359
+// FUNCTION: STBC 0x00715910 _$E358
 // FUNCTION: STBC 0x00715920 _$E172
 // FUNCTION: STBC 0x00715930 _$E171
-// FUNCTION: STBC 0x00715940 _$E362
-// FUNCTION: STBC 0x00715950 _$E361
-// FUNCTION: STBC 0x00715960 _$E366
-// FUNCTION: STBC 0x00715970 _$E365
-// FUNCTION: STBC 0x00715980 _$E370
-// FUNCTION: STBC 0x00715990 _$E369
+// FUNCTION: STBC 0x00715940 _$E363
+// FUNCTION: STBC 0x00715950 _$E362
+// FUNCTION: STBC 0x00715960 _$E367
+// FUNCTION: STBC 0x00715970 _$E366
+// FUNCTION: STBC 0x00715980 _$E371
+// FUNCTION: STBC 0x00715990 _$E370
 // FUNCTION: STBC 0x007159a0 _$E178
 // FUNCTION: STBC 0x007159b0 _$E177
 // FUNCTION: STBC 0x007159c0 _$E183
 // FUNCTION: STBC 0x007159d0 _$E182
 // FUNCTION: STBC 0x007159e0 _$E193
 // FUNCTION: STBC 0x007159f0 _$E192
-// FUNCTION: STBC 0x00715a00 _$E374
-// FUNCTION: STBC 0x00715a10 _$E373
+// FUNCTION: STBC 0x00715a00 _$E375
+// FUNCTION: STBC 0x00715a10 _$E374
 // FUNCTION: STBC 0x00715a20 _$E198
 // FUNCTION: STBC 0x00715a30 _$E197
-// FUNCTION: STBC 0x00715a40 _$E378
-// FUNCTION: STBC 0x00715a50 _$E377
-// FUNCTION: STBC 0x00715a60 _$E382
-// FUNCTION: STBC 0x00715a70 _$E381
+// FUNCTION: STBC 0x00715a40 _$E379
+// FUNCTION: STBC 0x00715a50 _$E378
+// FUNCTION: STBC 0x00715a60 _$E383
+// FUNCTION: STBC 0x00715a70 _$E382
 // FUNCTION: STBC 0x00715a80 _$E203
 // FUNCTION: STBC 0x00715a90 _$E202
-// FUNCTION: STBC 0x00715aa0 _$E386
-// FUNCTION: STBC 0x00715ab0 _$E385
+// FUNCTION: STBC 0x00715aa0 _$E387
+// FUNCTION: STBC 0x00715ab0 _$E386
 // FUNCTION: STBC 0x00715ac0 _$E188
 // FUNCTION: STBC 0x00715ad0 _$E187
-// FUNCTION: STBC 0x00715ae0 _$E390
-// FUNCTION: STBC 0x00715af0 _$E389
-// FUNCTION: STBC 0x00715b00 _$E394
-// FUNCTION: STBC 0x00715b10 _$E393
+// FUNCTION: STBC 0x00715ae0 _$E391
+// FUNCTION: STBC 0x00715af0 _$E390
+// FUNCTION: STBC 0x00715b00 _$E395
+// FUNCTION: STBC 0x00715b10 _$E394
 // FUNCTION: STBC 0x00715b20 _$E208
 // FUNCTION: STBC 0x00715b30 _$E207
 // FUNCTION: STBC 0x00715b40 _$E213
 // FUNCTION: STBC 0x00715b50 _$E212
-// FUNCTION: STBC 0x00715b60 _$E398
-// FUNCTION: STBC 0x00715b70 _$E397
-// FUNCTION: STBC 0x00715b80 _$E402
-// FUNCTION: STBC 0x00715b90 _$E401
-// FUNCTION: STBC 0x00715ba0 _$E406
-// FUNCTION: STBC 0x00715bb0 _$E405
-// FUNCTION: STBC 0x00715bc0 _$E410
-// FUNCTION: STBC 0x00715bd0 _$E409
-// FUNCTION: STBC 0x00715be0 _$E414
-// FUNCTION: STBC 0x00715bf0 _$E413
-// FUNCTION: STBC 0x00715c00 _$E418
-// FUNCTION: STBC 0x00715c10 _$E417
-// FUNCTION: STBC 0x00715c20 _$E422
-// FUNCTION: STBC 0x00715c30 _$E421
-// FUNCTION: STBC 0x00715c40 _$E426
-// FUNCTION: STBC 0x00715c50 _$E425
+// FUNCTION: STBC 0x00715b60 _$E399
+// FUNCTION: STBC 0x00715b70 _$E398
+// FUNCTION: STBC 0x00715b80 _$E403
+// FUNCTION: STBC 0x00715b90 _$E402
+// FUNCTION: STBC 0x00715ba0 _$E407
+// FUNCTION: STBC 0x00715bb0 _$E406
+// FUNCTION: STBC 0x00715bc0 _$E411
+// FUNCTION: STBC 0x00715bd0 _$E410
+// FUNCTION: STBC 0x00715be0 _$E415
+// FUNCTION: STBC 0x00715bf0 _$E414
+// FUNCTION: STBC 0x00715c00 _$E419
+// FUNCTION: STBC 0x00715c10 _$E418
+// FUNCTION: STBC 0x00715c20 _$E423
+// FUNCTION: STBC 0x00715c30 _$E422
+// FUNCTION: STBC 0x00715c40 _$E427
+// FUNCTION: STBC 0x00715c50 _$E426
 // FUNCTION: STBC 0x00715c60 _$E218
 // FUNCTION: STBC 0x00715c70 _$E217
-// FUNCTION: STBC 0x00715c80 _$E430
-// FUNCTION: STBC 0x00715c90 _$E429
+// FUNCTION: STBC 0x00715c80 _$E431
+// FUNCTION: STBC 0x00715c90 _$E430
 // FUNCTION: STBC 0x00715ca0 _$E223
 // FUNCTION: STBC 0x00715cb0 _$E222
 // FUNCTION: STBC 0x00715cc0 _$E228
 // FUNCTION: STBC 0x00715cd0 _$E227
-// FUNCTION: STBC 0x00715ce0 _$E434
-// FUNCTION: STBC 0x00715cf0 _$E433
-// FUNCTION: STBC 0x00715d00 _$E439
-// FUNCTION: STBC 0x00715d10 _$E438
+// FUNCTION: STBC 0x00715ce0 _$E435
+// FUNCTION: STBC 0x00715cf0 _$E434
+// FUNCTION: STBC 0x00715d00 _$E440
+// FUNCTION: STBC 0x00715d10 _$E439
 // FUNCTION: STBC 0x00715d20 _$E119
 // FUNCTION: STBC 0x00715d30 _$E118
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x007155b0 _$E458
-// FUNCTION: STBC 0x007155d0 _$E457
+// FUNCTION: STBC 0x007155b0 _$E459
+// FUNCTION: STBC 0x007155d0 _$E458
 
 // The music player's construction and exit-time destruction.
-// FUNCTION: STBC 0x007136d0 _$E444
-// FUNCTION: STBC 0x007136e0 _$E441
-// FUNCTION: STBC 0x007136f0 _$E443
-// FUNCTION: STBC 0x00713700 _$E442
+// FUNCTION: STBC 0x007136d0 _$E445
+// FUNCTION: STBC 0x007136e0 _$E442
+// FUNCTION: STBC 0x007136f0 _$E444
+// FUNCTION: STBC 0x00713700 _$E443
 // DATA: STBC 0x0099bda0
 TGMusic g_kMusicManager;
 
 // The class handler table's initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00713710 _$E450
-// FUNCTION: STBC 0x00713720 _$E446
-// FUNCTION: STBC 0x00713730 _$E449
-// FUNCTION: STBC 0x00713740 _$E447
+// FUNCTION: STBC 0x00713710 _$E451
+// FUNCTION: STBC 0x00713720 _$E447
+// FUNCTION: STBC 0x00713730 _$E450
+// FUNCTION: STBC 0x00713740 _$E448
 // DATA: STBC 0x0099be88
 TGEventHandlerTable TGMusic::classHandlers;
 
@@ -210,7 +210,7 @@ TGMusic::TGMusic
 // FUNCTION: STBC 0x00713760 ??0TGMusic@@QAE@XZ
 TGMusic::TGMusic( void ) : fades( 2 ), fadeEvents( 2 ) {
 	musicName = NULL;
-	soundID = unknown896A9C;
+	soundID = PSID_INVALID;
 	volume = 1.0f;
 	lastUpdateTime = 0.0f;
 	enabled = true;
@@ -266,12 +266,12 @@ bool TGMusic::LoadMusic( char *fileName, char *name, float period ) {
 		flags = LS_STREAMED;
 	}
 	TGSound *sound = new TGSound( fileName, name, flags );
-	if ( !sound->loaded ) {
+	if ( !sound->IsLoaded() ) {
 		delete sound;
 		return false;
 	}
 	sound->SetGroup( "Music" );
-	sound->sfx = false;
+	sound->SetSFX( false );
 	sound->SetPriority( 1.0f );
 	TGMusicPeriod *fanfarePeriod = new TGMusicPeriod;
 	fanfarePeriod->period = period;
@@ -364,7 +364,7 @@ bool TGMusic::StartMusic( char *name, bool looping ) {
 		fadeIn->SetFadeTime( fadeTime );
 		fadeIn->fromVolume = fromVolume;
 		fadeIn->toVolume = 1.0f;
-		fadeIn->unknown38 = 0.0f;
+		fadeIn->SetStartPosition( 0.0f );
 		fadeIn->looping = looping;
 		fadeEvents.AddTail( fadeIn->GetObjID() );
 		timer->SetEvent( fadeIn );
@@ -395,7 +395,7 @@ void TGMusic::FadeOutMusic( float *time, float *fadeTime ) {
 	float position = playing->GetPlayPositionSeconds();
 	*fadeTime = 2.0f;
 	TGMusicPeriod *period;
-	if ( periods.GetAt( playing->name, period ) && period->period >= 0.0f ) {
+	if ( periods.GetAt( playing->GetSoundName(), period ) && period->period >= 0.0f ) {
 		*time += (float)( (int)( position / period->period ) + 1 ) * period->period - position;
 		*fadeTime = period->period;
 	}
@@ -405,11 +405,11 @@ void TGMusic::FadeOutMusic( float *time, float *fadeTime ) {
 	TGMusicFadeEvent *fadeOut = new TGMusicFadeEvent;
 	fadeOut->SetEventType( ET_MUSIC_FADE );
 	fadeOut->SetDestination( this );
-	fadeOut->SetMusicName( playing->name );
+	fadeOut->SetMusicName( playing->GetSoundName() );
 	fadeOut->SetFadeTime( *fadeTime );
 	fadeOut->fromVolume = -1.0f;
 	fadeOut->toVolume = 0.0f;
-	fadeOut->unknown38 = 0.0f;
+	fadeOut->SetStartPosition( 0.0f );
 	fadeOut->looping = playing->GetLooping();
 	timer->SetEvent( fadeOut );
 	g_kTimerManager.AddTimer( timer );
@@ -419,7 +419,7 @@ void TGMusic::FadeOutMusic( float *time, float *fadeTime ) {
 		musicName = NULL;
 	}
 	musicName = NULL;	// BUG: redundant: the test above already cleared it
-	soundID = unknown896A9C;
+	soundID = PSID_INVALID;
 }
 
 /*
@@ -436,7 +436,7 @@ void TGMusic::StopMusic( void ) {
 	}
 	if ( musicName != NULL ) {
 		g_kSoundManager.StopSound( soundID );
-		soundID = unknown896A9C;
+		soundID = PSID_INVALID;
 	}
 }
 
@@ -465,7 +465,7 @@ void TGMusic::PlayFanfare( char *name ) {
 	TGSound *playing = g_kSoundManager.GetPlayingSound( soundID );
 	if ( playing != NULL && musicName != NULL ) {
 		TGMusicPeriod *period;
-		if ( periods.GetAt( playing->name, period ) && period->period >= 0.0f ) {
+		if ( periods.GetAt( playing->GetSoundName(), period ) && period->period >= 0.0f ) {
 			float position = playing->GetPlayPositionSeconds();
 			time += (float)( (int)( position / period->period ) + 1 ) * period->period - position;
 			fadeTime = period->period;
@@ -476,11 +476,11 @@ void TGMusic::PlayFanfare( char *name ) {
 		TGMusicFadeEvent *fadeOut = new TGMusicFadeEvent;
 		fadeOut->SetEventType( ET_MUSIC_FADE );
 		fadeOut->SetDestination( this );
-		fadeOut->SetMusicName( playing->name );
-		fadeOut->fadeTime = fadeTime;
+		fadeOut->SetMusicName( playing->GetSoundName() );
+		fadeOut->SetFadeTime( fadeTime );
 		fadeOut->fromVolume = -1.0f;
 		fadeOut->toVolume = 0.0f;
-		fadeOut->unknown38 = 0.0f;
+		fadeOut->SetStartPosition( 0.0f );
 		fadeOut->looping = playing->GetLooping();
 		timer->SetEvent( fadeOut );
 		g_kTimerManager.AddTimer( timer );
@@ -492,10 +492,10 @@ void TGMusic::PlayFanfare( char *name ) {
 	fadeIn->SetEventType( ET_MUSIC_FADE );
 	fadeIn->SetDestination( this );
 	fadeIn->SetMusicName( name );
-	fadeIn->fadeTime = fadeTime;
+	fadeIn->SetFadeTime( fadeTime );
 	fadeIn->fromVolume = 0.0f;
 	fadeIn->toVolume = 1.0f;
-	fadeIn->unknown38 = 0.0f;
+	fadeIn->SetStartPosition( 0.0f );
 	fadeIn->looping = false;
 	fadeEvents.AddTail( fadeIn->GetObjID() );
 	timer->SetEvent( fadeIn );
@@ -643,7 +643,7 @@ from -1 starts from the volume the piece has.
 // PARKED: register: the call set, branches and frame agree; retail stores playingID before pushing esi and picks other scratch registers for the musicName, RemovePos and looping copies
 void TGMusic::HandleFadeEvent( TGEvent *event ) {
 	TGMusicFadeEvent *fadeEvent = (TGMusicFadeEvent *)event;
-	long playingID = unknown896A9C;
+	long playingID = PSID_INVALID;
 	float currentVolume = 0.0f;
 
 	TGSound *sound = g_kSoundManager.GetPlayingSound( fadeEvent->musicName );
@@ -672,7 +672,7 @@ void TGMusic::HandleFadeEvent( TGEvent *event ) {
 		sound->SetLooping( fadeEvent->looping );
 	}
 
-	if ( playingID != unknown896A9C ) {
+	if ( playingID != PSID_INVALID ) {
 		TGMusicFade *fade = new TGMusicFade;
 		fade->soundID = playingID;
 		fade->timeLeft = fade->duration = fadeEvent->GetFadeTime();
@@ -856,7 +856,7 @@ void TGMusic::MusicDone( TGEvent *event ) {
 				fade->SetEventType( ET_MUSIC_FADE );
 				fade->SetDestination( this );
 				fade->SetMusicName( resumeName );
-				fade->fadeTime = 0.0f;
+				fade->SetFadeTime( 0.0f );
 				fade->fromVolume = 1.0f;
 				fade->toVolume = 1.0f;
 				fade->SetStartPosition( resumePosition );

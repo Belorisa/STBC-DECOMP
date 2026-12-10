@@ -289,8 +289,8 @@ The event's destination when it is an object; the object hit.
 */
 // FUNCTION: STBC 0x005b88b0
 ObjectClass *WeaponHitEvent::GetTargetObject( void ) {
-	if ( destination != NULL && destination->IsTypeOf( CT_OBJECT ) ) {
-		return (ObjectClass *)destination;
+	if ( GetDestination() != NULL && GetDestination()->IsTypeOf( CT_OBJECT ) ) {
+		return (ObjectClass *)GetDestination();
 	}
 	return NULL;
 }
@@ -301,10 +301,11 @@ WeaponHitEvent::GetWorldHitPoint
 ================
 */
 // FUNCTION: STBC 0x005b88e0
-// PARKED: x87 operand order: retail adds the translate y and z first and x second (t.z + r.z, t.y + r.y, r.x + t.x); `R * p + t` gives all three as retail but x, `t + R * p` all but y and z; a named result copies
 NiPoint3 WeaponHitEvent::GetWorldHitPoint( void ) {
-	if ( destination != NULL && destination->IsTypeOf( CT_OBJECT ) ) {
-		return TGModelUtils::LocalToWorldPoint( ( (ObjectClass *)destination )->GetNode(), objectHitPoint );
+	if ( GetDestination() != NULL && GetDestination()->IsTypeOf( CT_OBJECT ) ) {
+		// MATCH-PENDING: R17, the node local is shown only by the x87 operand keys (one more frame symbol before GetNode's conversion gives retail's r.x + t.x, c2keys --flip S21); GetWorldHitNormal, the sibling, chains the call without one
+		NiNode *node = ( (ObjectClass *)GetDestination() )->GetNode();
+		return TGModelUtils::LocalToWorldPoint( node, objectHitPoint );
 	}
 	return objectHitPoint;
 }
@@ -316,8 +317,8 @@ WeaponHitEvent::GetWorldHitNormal
 */
 // FUNCTION: STBC 0x005b8980
 NiPoint3 WeaponHitEvent::GetWorldHitNormal( void ) {
-	if ( destination != NULL && destination->IsTypeOf( CT_OBJECT ) ) {
-		return ( (ObjectClass *)destination )->GetNode()->GetWorldRotate() * objectHitNormal;
+	if ( GetDestination() != NULL && GetDestination()->IsTypeOf( CT_OBJECT ) ) {
+		return ( (ObjectClass *)GetDestination() )->GetNode()->GetWorldRotate() * objectHitNormal;
 	}
 	return objectHitNormal;
 }

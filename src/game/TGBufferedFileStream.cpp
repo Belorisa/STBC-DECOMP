@@ -28,6 +28,8 @@
 /*
 ================
 TGBufferedFileStream::TGBufferedFileStream
+
+A closed stream with the buffer size; SetBufferSize makes the buffer.
 ================
 */
 // FUNCTION: STBC 0x006d32d0
@@ -60,6 +62,8 @@ void TGBufferedFileStream::Open( char *fileName, char *mode ) {
 /*
 ================
 TGBufferedFileStream::Close
+
+Writes out what is pending, frees the buffer and closes the file.
 ================
 */
 // FUNCTION: STBC 0x006d33c0
@@ -184,6 +188,9 @@ void TGBufferedFileStream::Write( void *data, int size ) {
 /*
 ================
 TGBufferedFileStream::ReadCLine
+
+The string functions go through the file: the buffer is written out
+first, or filled again after.
 ================
 */
 // FUNCTION: STBC 0x006d3600
@@ -253,6 +260,9 @@ void TGBufferedFileStream::WriteCWLine( unsigned short *string ) {
 /*
 ================
 TGBufferedFileStream::ReadChar
+
+The value functions read from the buffer, filling it again when the
+value may not fit.
 ================
 */
 // FUNCTION: STBC 0x006d3710
@@ -357,6 +367,9 @@ double TGBufferedFileStream::ReadDouble( void ) {
 /*
 ================
 TGBufferedFileStream::WriteChar
+
+The value functions write to the buffer, writing it out first when the
+value may not fit.
 ================
 */
 // FUNCTION: STBC 0x006d3850
@@ -484,6 +497,8 @@ void TGBufferedFileStream::SetPos( long offset, int origin ) {
 /*
 ================
 TGBufferedFileStream::Eof
+
+Whether the read position is at the file's end.
 ================
 */
 // FUNCTION: STBC 0x006d3a40

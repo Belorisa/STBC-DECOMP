@@ -49,7 +49,7 @@ NiBound::NiBound
 */
 // FUNCTION: STBC 0x8122C0
 NiBound::NiBound() {
-	unknown10 = true;
+	needUpdate = true;
 	center = NiPoint3::ZERO;
 	radius = 0.0f;
 }
@@ -116,7 +116,7 @@ void NiBound::ComputeFromData( int count, const NiPoint3 *points ) {
 	}
 
 	radius = (float)sqrt( maxRadiusSqr );
-	unknown10 = false;
+	needUpdate = false;
 }
 
 /*
@@ -137,7 +137,7 @@ void NiBound::ComputeMinimalBound( NiTArray<const NiBound *> &bounds ) {
 	for ( unsigned int i = 1; i < bounds.GetSize(); i++ ) {
 		Merge( bounds.GetAt( i ) );
 	}
-	unknown10 = false;
+	needUpdate = false;
 }
 
 /*
@@ -149,7 +149,7 @@ cuts it.
 ================
 */
 // FUNCTION: STBC 0x8124F0
-NiPlane::Side NiBound::WhichSide( const NiPlane &plane ) const {
+int NiBound::WhichSide( const NiPlane &plane ) const {
 	float distance = plane.GetNormal().Dot( center ) - plane.GetConstant();
 	if ( distance <= -radius ) {
 		return NiPlane::NEGATIVE_SIDE;

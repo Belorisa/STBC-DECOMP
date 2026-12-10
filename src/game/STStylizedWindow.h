@@ -160,10 +160,12 @@ public:
 	float			GetMaximumInteriorHeight( void ) { return GetMaximumHeight() - GetBorderHeight(); }
 	bool			IsFixedSize( void ) { return fixedSize; }
 
-	// Forgets the interior size, so that InteriorChangedSize resizes again.
-	void			Unknown5314F0( void );
-	// Scrolls the interior so that the object, below the top, shows.
-	void			Unknown531730( TGUIObject *object );
+	// Forgets the interior size, so that InteriorChangedSize resizes again
+	// (name invented).
+	void			InvalidateInteriorSize( void );
+	// Scrolls the interior so that the object, below the top, shows (name
+	// invented; STMenu's open calls it on itself).
+	void			ScrollToShow( TGUIObject *object );
 	// Has the script object show the scroll arrows that apply.
 	void			UpdateScrollArrows( void );
 

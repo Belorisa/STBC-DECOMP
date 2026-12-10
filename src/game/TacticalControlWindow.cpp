@@ -414,7 +414,7 @@ Lets the scripts set up the tactical control interface.
 */
 // FUNCTION: STBC 0x00509B80
 void TacticalControlWindow::Initialize( void ) {
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	int status = PyEmbed::CallFunction( "TacticalControlHandlers", "Initialize", "", NULL, "(O)", self );
 	Py_DECREF( self );
 	if ( status == -1 ) {
@@ -488,13 +488,12 @@ space.
 ================
 */
 // FUNCTION: STBC 0x00509ce0
-// DRAFT: calls and control flow from the asm; retail releases the old camera with DecRefCount inlined where this build calls 0x40CFE0, and lays out the frame differently (viewX/viewY, origin, direction, the pick)
 void TacticalControlWindow::UpdateMousePick( ShipClass *player, ObjectClass *target ) {
 	if ( !GetMousePickFire() ) {
 		targetCursorShown = false;
 		return;
 	}
-	if ( flags & TGUIO_VISIBLE ) {
+	if ( GetFlags() & TGUIO_VISIBLE ) {
 		bool targetCursor = false;
 		if ( target != NULL ) {
 			for ( int row = 0; row < 8 && !targetCursor; row++ ) {
@@ -543,11 +542,10 @@ void TacticalControlWindow::UpdateMousePick( ShipClass *player, ObjectClass *tar
 	if ( viewScreen != NULL ) {
 		CameraObjectClass *activeCamera = set->GetActiveCamera();
 		niCamera = viewScreen->CreateScreenCamera( activeCamera );
-		if ( niCamera == NULL ) {
-			return;
+		if ( niCamera != NULL ) {
+			ViewScreenNode *screenNode = viewScreen->GetViewScreenNode();
+			screenNode->FitScreenCamera( activeCamera->GetNiCamera(), niCamera );
 		}
-		ViewScreenNode *screenNode = viewScreen->GetViewScreenNode();
-		screenNode->FitScreenCamera( activeCamera->GetNiCamera(), niCamera );
 	}
 	float viewX, viewY;
 	NiPoint3 origin, direction;
@@ -560,14 +558,14 @@ void TacticalControlWindow::UpdateMousePick( ShipClass *player, ObjectClass *tar
 		for ( unsigned int i = 0; i < pick.GetResults().GetSize(); i++ ) {
 			NiPick::Record *record = pick.GetRecord( i );
 			if ( record != NULL && record->GetDistance() < nearest ) {
-				point = record->intersection;
 				nearest = record->GetDistance();
+				point = record->GetIntersection();
 			}
 		}
 		if ( nearest != NI_INFINITY ) {
-			TGPoint3 offset;
-			offset = TGModelUtils::WorldToLocalPoint( target->GetNode(), point );
-			player->UseTargetOffsetTG( true, &offset );
+			point = TGModelUtils::WorldToLocalPoint( target->GetNode(), point );
+			player->UseTargetOffsetTG( true, (TGPoint3 *)&point );
+			return;
 		}
 	}
 }

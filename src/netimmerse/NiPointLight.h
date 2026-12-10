@@ -62,8 +62,8 @@ protected:
 	virtual void			UpdateWorldData();
 public:
 
-	// FUNCTION: STBC 0x00434920 ?GetEffectType@NiPointLight@@UBEHXZ @game/LightObjectClass
-	virtual int				GetEffectType() const { return POINT_LIGHT; }
+	// FUNCTION: STBC 0x00434920 ?GetEffectType@NiPointLight@@UBE?AW4EffectType@NiDynamicEffect@@XZ @game/LightObjectClass
+	virtual EffectType		GetEffectType() const { return POINT_LIGHT; }
 
 							NiPointLight() { constantAttenuation = 0.0f; linearAttenuation = 1.0f; quadraticAttenuation = 0.0f; }
 

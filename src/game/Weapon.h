@@ -88,13 +88,16 @@ public:
 protected:
 	bool			firing;					// 0x88
 	WeaponSystemTarget	target;				// 0x8C the target and the point aimed at (invented name)
-	float			unknown9C;				// 0x9C time since the last firing check, random in [0, FIRING_INTERVAL) at first
+	float			timeSinceFiringCheck;	// 0x9C time since the last firing check, random in [0, FIRING_INTERVAL) at first (name invented)
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 
 public:
 	// A weapon's firing is checked once this much time has accumulated (invented name).
 	static const float	FIRING_INTERVAL;
+	// Retail copies the interval through fld/fstp (UpdateWeapon), so the read has a copy level of its own;
+	// the getter and its local are invented.
+	static float	GetFiringInterval( void ) { float interval = FIRING_INTERVAL; return interval; }
 };
 
 /*

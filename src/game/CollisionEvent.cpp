@@ -337,7 +337,7 @@ bool CollisionEvent::WriteToNetStream( TGStream *stream ) {
 		if ( point != NULL ) {
 			NiPoint3 position = *point;
 			float radius;
-			ObjectClass *object = (ObjectClass *)destination;
+			ObjectClass *object = (ObjectClass *)GetDestination();
 			if ( object != NULL ) {
 				NiNode *node = object->GetNode();
 				position = TGModelUtils::WorldToLocalPoint( node, position );
@@ -364,7 +364,7 @@ moves them into world space once the destination is known.
 bool CollisionEvent::ReadFromNetStream( TGStream *stream ) {
 	TGEvent::ReadFromNetStream( stream );
 	float radius;
-	ObjectClass *object = ObjectClass::Cast( TGObject::GetTGObjectPtr( (long)destination ) );
+	ObjectClass *object = ObjectClass::Cast( TGObject::GetTGObjectPtr( (long)GetDestination() ) );
 	if ( object != NULL ) {
 		radius = object->GetRadius();
 		if ( radius <= 0.0f ) {
@@ -390,8 +390,8 @@ CollisionEvent::PointsToWorldSpace
 */
 // FUNCTION: STBC 0x005874a0
 bool CollisionEvent::PointsToWorldSpace( void ) {
-	if ( destination != INVALID_DESTINATION ) {
-		ObjectClass *object = ObjectClass::Cast( destination );
+	if ( GetDestination() != INVALID_DESTINATION ) {
+		ObjectClass *object = ObjectClass::Cast( GetDestination() );
 		if ( object != NULL ) {
 			for ( unsigned int i = 0; i < points.GetSize(); i++ ) {
 				NiPoint3 *point = points.GetAt( i );

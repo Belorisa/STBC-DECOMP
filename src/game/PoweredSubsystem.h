@@ -64,7 +64,9 @@ public:
 	virtual float	GetNormalPowerWanted( void );
 	virtual void	TurnOn( void );
 	virtual void	TurnOff( void );
-	virtual bool	VirtualSlot33( float percentage, float time );
+	// ShipClass::ReadUpdateMessage's power setting, taken when newer than the
+	// last state (name invented)
+	virtual bool	UpdatePowerPercentageWanted( float percentage, float time );
 
 	// Where Update draws the power from (invented names): the PowerSubsystem's
 	// DeductPower, StealPower or StealPowerFromReserve.
@@ -108,7 +110,7 @@ protected:
 	float			normalPowerPercentage;	// 0x98
 	bool			on;						// 0x9C
 	int				powerMode;				// 0xA0 a powerMode_t: where Update draws its power from (invented name)
-	bool			unknownA4;				// 0xA4 in multiplayer, TurnOn and TurnOff also send ET_SUBSYSTEM_STATE_CHANGED_NOTIFY when set
+	bool			notifyChanges;			// 0xA4 in multiplayer, TurnOn and TurnOff also send ET_SUBSYSTEM_STATE_CHANGED_NOTIFY when set; cleared while a handler applies a change (name invented)
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };

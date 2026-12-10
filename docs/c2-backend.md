@@ -24,8 +24,8 @@ below says "VC5 agrees", its findings hold for VC6 unchanged.
 `sub_10757FC2` (main.c) compiles the unit's functions one at a time, in the order the front end hands them over
 (the `.sy`/`.ex` IL files). For each function: inline expansion (`sub_107180FD`), then with global optimisation
 (`/Og`, part of `/O2`; flag `0x107AC058`) the global optimiser, then the global register allocator
-(`sub_1072FB58`, color.c), then code generation with the temporary allocator (`sub_107336F4`, regasg.c), then the
-frame layout (`sub_10733B7B` -> `sub_10733BF8` -> `sub_1074B617`, stack.c), then the instruction scheduler
+(`sub_1072FB58`, color.c), then code generation with the temporary allocator (`sub_107336F4`, regasg.c) and
+the split pass (`sub_107337EC`), then the frame layout (`sub_10733B7B` -> `sub_10733BF8` -> `sub_1074B617`, stack.c), then the instruction scheduler
 (`sub_107374AA`, schedmd.c), then emission.
 
 The two passes share nothing but the IL files of one temporary prefix (`-il <TMP>NNNN`: `ex` the code tuples,
@@ -460,17 +460,152 @@ back end 13.00.9044 (NoahBPeterson/c2scope, MIT: `docs/c2/symkeys.md` 11.5, "The
   ours being 32), so the original unit numbered that string 32 to 44 later, mod 64, than ours does. No single
   declaration is implied, and dummy declarations that land the window are a fakematch.
 
-### Temporaries (regasg.c, `sub_1073C97C`, `sub_10767FA8` / `sub_10768205`)
+### Temporaries (regasg.c `sub_107336F4`, and the split pass `sub_107337EC`)
 
-Expression temporaries are given registers one at a time by `sub_1073C97C` (c2scope's `RegAssign`, `regalloc.md`
-6.3; read on 8966's code, not traced): first the temporary's preference (+0x2C, derived from a defining copy or a
-`lea` with a base register only), which doesn't move the cursor; then, under `/O2` (`0x107AC0B4`), a rotation over
-the writable copy of the order table at `0x107ADFF4` from the cursor `0x1079D710` (set to the table's start in
-`sub_107336F4`), eax, ecx and edx only (it wraps at an entry 0 or above 3): the first register free and not in the
-temporary's conflicts, the cursor then set to the entry after the one taken; then first fit over the whole table;
-then `sub_10767FA8` and `sub_10768205`, then a spill. So one rotation pick more or fewer earlier in the function
-moves the scratch registers of the picks after it, up to a pick with a single choice (c2scope's 6.4, not measured
-here).
+Two pickers give registers to the values the global allocator left without one. Both are traced by `c2trace --temps`
+(`tools/c2temps.py`), which prints every pick with the state it saw and checks it against the rules below.
+
+**regasg (`sub_107336F4`, after the global allocator).** One forward walk over the function's instruction tuples:
+- At the start: the register map (`0x1079D6EC`, one occupant per register 1-8) is emptied, eight empty conflict sets
+  are made (`0x1079D6CC..`, one per register: the temporaries that may not take it), they are filled
+  (`sub_10738C8A` under the global optimiser, else `sub_10751166`), and the cursor (`0x1079D710`) is set to the start of
+  the order table (`0x107ADFF4`: eax ecx edx esi edi ebx ebp). Nothing resets the map or the cursor during the walk:
+  not a block start, not a call.
+- Per tuple, sources first (`sub_107384C2`): a temporary's operand becomes the register holding it, and the register
+  is freed unless the same tuple writes the temporary again (`sub_107235BA`). A temporary lives from its definition
+  to its one use. Then destinations (`sub_1073855D`): a temporary not yet in the map gets a register from
+  `sub_1073C97C`.
+- **The conflicts** (`sub_10738C8A`) walk each block backwards from its live-out registers (block +0x28). A temporary
+  is live from its use back to its definition. Every live temporary joins a register's set at a global candidate's
+  definition in that register, at a use of one that wasn't live yet, at a hard register written (the return value,
+  `cdq`'s edx) and at a call's clobber set (a destination of kind 10: eax ecx edx). So a temporary live across a call
+  can't take eax, ecx or edx, and one live across a global variable's range can't take that variable's register. A
+  one-byte temporary joins the sets of esi, edi and ebp.
+- **The preference** (+0x2C of the temporary's record, the operand's +0x18): set by `sub_10738C8A` to the register a
+  `mov reg, t` copies it into, then to the source register of a `mov t, reg` that defines it (met last on the
+  backward walk, so it wins); `sub_1073C97C` itself sets it, when still empty, from a `mov t, reg` or from a
+  `lea t, [reg]` / `[reg+disp]` (no index, no symbol). Any register but esp can be preferred.
+- **The pick** (`sub_1073C97C`, ecx the operand, edx the tuple), in order: the preference if that register is free
+  and the temporary isn't in its set (the cursor doesn't move); under `/O2` (`0x107AC0B4`) the rotation: from the
+  cursor over eax, ecx, edx (wrapping at the first entry that is 0 or above 3), the first register free and not in
+  conflict, and the cursor goes to the entry after it; first fit over the whole table (the cursor doesn't move);
+  `sub_10767FA8` (a free register the temporary conflicts with is given to an occupant that doesn't conflict with it,
+  whose earlier operands are rewritten back to its definition, and the temporary takes the occupant's register);
+  under the global optimiser with one destination, `sub_10768205` (moves an occupant's definition and restarts the
+  tuple); then an eviction (`sub_1076860C`, `sub_1076839F`, `sub_1076925B`) or a spill (`sub_1078BA26`).
+- **What reaches esi, edi, ebx and ebp here**: the preference, or first fit when eax, ecx and edx are all busy or in
+  conflict (a temporary live across a call, or across the ranges of global candidates in all three). The rotation
+  never gives them.
+
+**The split pass (`sub_107337EC`, after regasg, under the global optimiser and `/O2`).** For the Pentium, a
+read-modify instruction with a memory operand is cut into a load into a free register, the operation on the
+register, and a store back (`add [m], r` -> `mov x, [m]; add x, r; mov [m], x`; `sub r, [m]` -> `mov x, [m]; sub r, x`):
+- It walks each block **backwards**, keeping the registers live at each instruction (from the block's live-out set).
+  At each block the cursor (`0x107AC2DC`, an index into the same order table; `0x107AC2E0` the table's length, 8) is
+  set to the last index, so the block's first pick starts at eax.
+- Every instruction whose opcode has bit 0x400 in `0x107A0494` takes a pick from `sub_1073A0FD`, **whether or not it
+  has an operand to split**: `push`, `inc`, `dec`, `neg`, `not`, the shifts and rotates, `adc`, `add`, `and`, `cmp`,
+  `or`, `sbb`, `sub`, `test`, `xor`, `xchg`. A `cmp edi, ebp` or a `push eax` moves the cursor like a split does.
+  The instruction's destination memory operand is split first, else a source one (`sub_1073C419`); not one of two
+  bytes; a one-byte operand needs eax-ebx, else a second pick asks for one.
+- `sub_1073A0FD` (ecx the live set, edx 1 for a byte register): round 0 from the entry after the cursor, round the
+  table back to it (the cursor's own entry is not examined), the first register not live that the function already
+  uses (register record +5 bit 0x10); round 1 from the table's start to the cursor, any register not live; round 2
+  first fit. The cursor goes to the register taken. So this picker gives esi, edi, ebx and ebp as readily as eax:
+  after `ecx` and `edx` it reaches `esi` next.
+- After the schedule, `sub_1073E113` undoes a split whose pieces the scheduler left together: the code then keeps
+  the memory operand (`cmp [esi+8], 0`), but the pick had moved the cursor.
+- The driver's order (read at `0x1073374F`..`0x1073378A`): `sub_10738C8A` (conflicts and preferences), then
+  `sub_107392C7`, then the cursor is set and the walk runs; `sub_1073932C` and `sub_107395E3` run after the walk, so
+  neither can move the cursor or a rotation pick (they can only rename a register afterwards). `sub_107392C7` acts
+  only under `/O2` with function flag 8 (fn +0x34), per block through `sub_107638E0`, and changes tuples only when that
+  returns non-negative (the path at `0x10777BE7`); probed on PulseWeapon::CanFire and TorpedoTube::CanFire: the flag
+  is set, the path is never taken. Not read further: what `sub_107392C7`'s path does, `sub_1073932C` (a
+  loop-invariant address into a register free in the whole loop, first fit over the table), `sub_107395E3` (a
+  callee-saved register referenced fewer than 3 times, `sub_1073FEFE`; the likely renaming behind the three
+  contradicted split loads of NiAnimBlender::SaveBinary) and `sub_10751166` (the conflicts without the global
+  optimiser).
+
+**Validation.** `python tools/c2temps.py validate <addr>...` compiles the units under the tracer and checks every
+pick of each function against the rules above (the register and the cursor after), then lines the picks up with the
+compiled function: a temporary's defining `mov`/`lea`/`movzx` and a split's load must be in the code with that
+register (matched by mnemonic, register and the memory operand's base and displacement, or a frame slot), or have
+been removed or rewritten by a later pass (the tuple unlinked through `sub_1070211E`, or changed by the rejoin
+`sub_1073E113`, or the split undone, the code keeping the memory operand). On 34 matched functions (17 game, 17
+NetImmerse, 64 to 2080 bytes): the rules reproduce all 634 regasg picks (register and cursor) and all 1680 split picks; of the 741 instructions the picks should leave, 725 are in the code with the traced register, 86 more were removed or undone by a later pass (a split rejoined, a copy rewritten, a tuple unlinked), 10 are not found but the same load is in the code used by another pick or the register is written by a copy (a load forwarded by a later pass: not followed by the line-up), and 3 contradict the trace: three split loads of NiAnimBlender::SaveBinary (`cmp eax, [ebx]` split into ecx; the code has `mov eax, [ebx]; ...; cmp ebp, eax`), whose registers a pass after the split renamed (not traced; `sub_107395E3` is the candidate).
+
+**The census** (`python tools/c2temps.py census <addr>... [--json F]`; `diverge <addr>` for one function) compiles
+each function traced and lines its code up with retail's (relocations masked, registers masked for the alignment, a
+branch's target compared through the line-up). It prints first the **earliest difference of any kind**, then the first
+instruction whose registers differ, marked when it comes after the earliest one. Each traced pick is lined up with
+the instruction it left by position (a longest common subsequence over the picks in tuple order and the code, the
+split picks after the regasg ones), and a frame slot is told apart by its offset from the entry esp (the stack depth
+taken out: pushes, `sub/add esp`, the arguments a callee pops), so two loads of one `[esp + X]` at different depths are
+different slots. Over the 105 register walls at 95% or more (`openwork walls register 95`, 2026-12-03 tree):
+
+  | earliest difference | functions |
+  |---|---|
+  | order: the same instructions in another order, or one moved a few places (the scheduler: `schedwant`) | 37 |
+  | an instruction more or fewer (a statement, a copy, a spill or reload; a move further than 8 places lands here too) | 23 |
+  | a register (the pick or the global candidate behind it: below) | 19 |
+  | a frame slot at another offset (`--frame`, `framemap`) | 5 |
+  | operand order: x87 (st(i) against a memory operand, `c2float`, `--operands`) or a commutative operation's | 6 |
+  | operands swapped with the same registers (`--operands`, `--addr`) | 4 |
+  | other operands or other instructions | 6 |
+  | a branch reaching another instruction (control flow) | 3 |
+  | a float copy (x87 on one side, integer moves on the other: `c2float`) | 2 |
+
+  Of the 19 whose earliest difference is a register, 10 are a regasg rotation pick, 3 a split pick and 6 no
+  temporary pick (global allocation, an edge reload, a pop). In 21 more a register differs later, after a structure
+  difference, and is then usually its consequence (the earlier census named the pick in 9 of those). 61 functions
+  have no register difference in the lined-up code at all: their wall is the order, the frame or the operands.
+- **The lag check.** For a rotation pick that differs, `diverge` tests what retail's register fits: the register the
+  pick gives without rotating (first fit with the cursor left in place: a preference, or a value that is not a
+  temporary in retail), one cursor step back (one rotation pick fewer before it) or on (one more); and for every later
+  rotation pick lined up, whether retail's register is ours, one step back (lag) or one step on (lead). A value that
+  took its register without moving the cursor leaves every later pick lagging by one. Nine walls show it (0x49C9D0,
+  0x519F30, 0x575180, 0x57D780, 0x57F580, 0x584930, 0x592680, 0x7172A0, 0x742AD0): retail's value has eax in all nine;
+  in 0x519F30, 0x57F580 and 0x742AD0 every later pick lags, in 0x7172A0 and 0x592680 the lag holds over part of the
+  rest, and the two CanFire functions have no later pick.
+- **Why a value takes eax without rotating** (read in `sub_1073C97C` and `sub_10738C8A`, and measured): a temporary
+  takes a register without moving the cursor only through its preference, and the preference comes only from a `mov
+  t, reg` that defines it or a `mov reg, t` that uses it (`sub_10738C8A` sets it at a `mov` into a register, and
+  resets it to 0 at `0x1073904E` at any other use, walking backwards). A value loaded from memory and used as an
+  address base has neither, so in retail it was **not a regasg temporary but a global candidate**: a variable or a
+  value-numbered common subexpression, which the global allocator gives the first free register of its table (eax
+  when nothing interferes) and which never touches the rotation cursor. Measured on the CanFire pair (PulseWeapon
+  0x575180 needs one rotation pick more, TorpedoTube 0x57D780 one fewer, on the same inline's parent load): a second
+  read of the same member in the same stretch (`parentSubsystem != NULL && ...`) makes the load one common
+  subexpression used twice, and it takes eax in both functions, the rest of the code unchanged but for the test the
+  second read adds. A named local used once does not do it (it is propagated into its use and the load is a temporary
+  again), and neither does any spelling of the inline (an accessor, a parent local, a float local, the operands
+  swapped). The source retail needs is therefore the value used twice in one available range (no call or store
+  between) with the second use leaving no instruction of its own; no such construct with evidence is known yet.
+- **A key sort as one shared wall.** SetClass::Update 0x40FFB0 and `_wrap_TGNetGroup_Validate` 0x5E6B50 share the
+  operand sort of `count - (index + 1)` in the inline DeleteAt: the count's memory leaf `[temp]` weighs
+  `7 + ((key mod 4) << 14)` and sorts before the index temporary (`(key << 6) & 0xFFFF`), where retail has the index
+  first in 0x40FFB0 and the count first in 0x5E6B50. The count's address temporary is a value-numbering (hash)
+  temporary, so `c2keys --flip` gives each need as more hash temporaries before it: distinct expressions in the
+  optimiser's value-numbering walk, not frame or plain temporaries. 0x40FFB0 needs one more (mod 4) between hash
+  temporaries #525 and #642 (after the elapsed-time computation, before the cameras loop's count; it also flips that
+  loop's `i < count` compare), 0x5E6B50 two or three more between #224 and #276 (it also flips S78 and S85). One wall
+  in kind, two needs in amount: a change inside the shared inline adds the same number to both and cannot give 1 in
+  one and 2 or 3 in the other, so each function's need lies in its own statements before the inline (a distinct
+  expression the original computed there: an accessor whose address expression differs from a direct member read, a
+  value not folded with an equal one).
+
+**Using it on a wall.** Read the earliest difference first: when a structure difference (an instruction more or fewer,
+an order, a float copy, a branch target) comes before the first register difference, work on it first, since the
+register difference is then usually its consequence. For a rotation pick, read the lag check before trying spellings
+that change the number of picks: when retail's register is what the pick gives without rotating and the later picks
+lag by one, retail's value was a global candidate (above), and no spelling that adds or removes a rotation pick
+elsewhere is the answer. A split pick is decided by the number of flagged instructions after it in its block (the
+cursor counts them from eax) and by the registers live there; a regasg rotation pick by the number of rotation picks
+before it in the whole function (the cursor runs over the function, not the block). The need is written as a cursor
+position ("the pick needs the cursor at ebp: one more flagged instruction after it in the block that takes ebp, or a
+block boundary between"), and a spelling is worth it only when the original plausibly had that instruction or that
+boundary. A key-sorted operand order shared by several functions (the DeleteAt sort) is read once with `c2keys
+--flip` per function: the kind of the need is shared, its amount is each function's own.
 
 ## Frame layout (stack.c, `sub_1074B617`)
 

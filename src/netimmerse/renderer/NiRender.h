@@ -45,6 +45,8 @@ class NiDynamicEffect;
 class NiAVObject;
 class NiGeometryData;
 class NiTriBasedGeomData;
+class NiTrianglesData;
+class NiTriStripData;
 class NiTriShapeData;
 class NiTriStripsData;
 class NiParticlesData;
@@ -84,14 +86,14 @@ public:
 
 	virtual const char *	GetDriverInfo() = 0;	// the display device's name
 	virtual unsigned int	GetFlags() = 0;
-	virtual bool			IsTextureFormatAvailable( NiImage::texFormat_t format ) = 0;
-	// FUNCTION: STBC 0x7E35E0 ?ValidateRenderState@NiRender@@UAEIPAVNiPropertyState@@PAVNiDynamicEffectState@@@Z
-	virtual unsigned int	ValidateRenderState( NiPropertyState *state, NiDynamicEffectState *effects ) { return 0x800000; }
+	virtual bool			IsTextureFormatAvailable( NiImage::TexFormat format ) = 0;
+	// FUNCTION: STBC 0x7E35E0 ?ValidateRenderState@NiRender@@UAEIABVNiPropertyState@@PBVNiDynamicEffectState@@@Z
+	virtual unsigned int	ValidateRenderState( const NiPropertyState &state, const NiDynamicEffectState *effects ) { return 0x800000; }
 	// the render state's half of ValidateRenderState: what the properties ask
 	// for that the device can't give (name invented; NiD3DRender's override)
 	// FUNCTION: STBC 0x7E3530 ?ValidateProperties@NiRender@@UAEIPAVNiPropertyState@@@Z
 	virtual unsigned int	ValidateProperties( NiPropertyState *state ) { return 0x800000; }
-	virtual bool			SwapBuffers() = 0;
+	virtual void			SwapBuffers() = 0;
 	virtual void			ClearBuffer( const NiRect<float> *rect, unsigned int flags ) = 0;
 	virtual unsigned int	GetBackbufferWidth() = 0;
 	virtual unsigned int	GetBackbufferHeight() = 0;
@@ -108,16 +110,16 @@ public:
 	virtual float			GetMaxFogValue() { return 1.0f; }
 	// FUNCTION: STBC 0x7E3570 ?SetMaxFogValue@NiRender@@UAEXM@Z
 	virtual void			SetMaxFogValue( float fogValue ) {}
-	virtual bool			PrecacheTexture( NiObject *object, bool forceLoad, bool locked ) = 0;
-	virtual void			PurgeAllTextures( bool purgeLocked ) = 0;
-	virtual void			PurgeTexture( NiImage *image ) = 0;	// purges an image from the texture manager
+	virtual bool			PrecacheTexture( NiImage *image, bool forceLoad, bool locked ) = 0;
+	virtual bool			PurgeAllTextures( bool purgeLocked ) = 0;
+	virtual bool			PurgeTexture( NiImage *image ) = 0;	// purges an image from the texture manager
 	// the argument names of the texture slots are the lineage's (Gamebryo
 	// 1.2.2: NiRenderer::PrecacheTexture, PurgeAllTextures, GetTextureMemoryStats,
 	// GetTextureStats, SetMipmapSkipLevel, SetStencilClear, SetMaxFogValue)
-	// FUNCTION: STBC 0x7E35F0 ?GetTextureMemoryStats@NiRender@@UAE_NPAI0@Z
-	virtual bool			GetTextureMemoryStats( unsigned int *total, unsigned int *available ) { return false; }
-	// FUNCTION: STBC 0x7E3600 ?GetTextureStats@NiRender@@UAE_NPAI0000@Z
-	virtual bool			GetTextureStats( unsigned int *loadedTextures, unsigned int *usedTextures, unsigned int *stateChanges, unsigned int *newTextures, unsigned int *evictedTextures ) { return false; }
+	// FUNCTION: STBC 0x7E35F0 ?GetTextureMemoryStats@NiRender@@UAE_NAAI0@Z
+	virtual bool			GetTextureMemoryStats( unsigned int &total, unsigned int &available ) { return false; }
+	// FUNCTION: STBC 0x7E3600 ?GetTextureStats@NiRender@@UAE_NAAI0000@Z
+	virtual bool			GetTextureStats( unsigned int &loadedTextures, unsigned int &usedTextures, unsigned int &stateChanges, unsigned int &newTextures, unsigned int &evictedTextures ) { return false; }
 	// FUNCTION: STBC 0x7E3610 ?GetTextureManagerStatus@NiRender@@UAEIXZ
 	virtual unsigned int	GetTextureManagerStatus() { return 0; }
 	virtual bool			SetMipmapSkipLevel( unsigned int skip ) = 0;
@@ -131,8 +133,8 @@ public:
 	virtual void			BeginPaint( NiCamera *camera );
 	virtual void			EndPaint();
 	// the effect is being deleted
-	// FUNCTION: STBC 0x7E35A0 ?PurgeEffect@NiRender@@UAEXPAVNiDynamicEffect@@@Z
-	virtual void			PurgeEffect( NiDynamicEffect *effect ) {}
+	// FUNCTION: STBC 0x7E35A0 ?PurgeEffect@NiRender@@UAEXPBVNiDynamicEffect@@@Z
+	virtual void			PurgeEffect( const NiDynamicEffect *effect ) {}
 	// the camera: location, direction, up and right vectors, frustum and
 	// view port
 	virtual void			SetCameraData( const NiPoint3 &location, const NiPoint3 &direction, const NiPoint3 &up,
@@ -143,21 +145,19 @@ public:
 	virtual void			PopScreenPolyTransform() = 0;
 	// the draw functions take the geometry data and its world bound
 	virtual void			RenderShape( NiTriShapeData *data, const NiBound &bound ) = 0;
-	// TODO identity: the data of slots 46 and 47 are by their use the
-	// NiTrianglesData and NiTriStripData the image names, not yet declared
-	virtual void			RenderTriangles( NiTriBasedGeomData *data, const NiBound &bound ) = 0;
-	virtual void			RenderTristrip( NiTriBasedGeomData *data, const NiBound &bound ) = 0;
+	virtual void			RenderTriangles( NiTrianglesData *data, const NiBound &bound ) = 0;
+	virtual void			RenderTristrip( NiTriStripData *data, const NiBound &bound ) = 0;
 	virtual void			RenderTristrips( NiTriStripsData *data, const NiBound &bound ) = 0;
 	virtual void			RenderPoints( NiParticlesData *data, const NiBound &bound ) = 0;	// draws particles
 	virtual void			RenderLines( NiLinesData *data, const NiBound &bound ) = 0;
-	virtual void			RenderScreenPolyAlreadyPushedTransform( unsigned int vertexCount, NiPoint3 *vertices, NiPoint2 *textures, NiColorA *colors ) = 0;
+	virtual void			RenderScreenPolyAlreadyPushedTransform( unsigned int vertexCount, const NiPoint3 *vertices, const NiPoint2 *textures, const NiColorA *colors ) = 0;
 	// the camera's active culling planes (NiCamera's call)
 	virtual void			UseClipPlanes( NiPlane **planes, unsigned int count, unsigned int sideCount, unsigned int planeMask ) = 0;
-	// FUNCTION: STBC 0x7E35B0 ?PreloadTexture@NiRender@@UAE_NPAVNiObject@@@Z
-	virtual bool			PreloadTexture( NiObject *object ) { return true; }
+	// FUNCTION: STBC 0x7E35B0 ?PreloadTexture@NiRender@@UAE_NPAVNiImage@@@Z
+	virtual bool			PreloadTexture( NiImage *image ) { return true; }
 	// the data is being deleted
-	// FUNCTION: STBC 0x7E35C0 ?PurgeGeometryData@NiRender@@UAEXPAVNiGeometryData@@@Z
-	virtual void			PurgeGeometryData( NiGeometryData *data ) {}
+	// FUNCTION: STBC 0x7E35C0 ?PurgeGeometryData@NiRender@@UAEXPBVNiGeometryData@@@Z
+	virtual void			PurgeGeometryData( const NiGeometryData *data ) {}
 
 							NiRender();
 

@@ -88,9 +88,9 @@ public:
 	// the atmosphere it is, and that depth's factor in depth (0 outside the
 	// atmosphere and below a speed of 0.5). direction is the way the
 	// atmosphere pushes against it (ShipClass::EnvironmentDamageHandler hands
-	// it to the atmosphere effect).
-	virtual float	VirtualSlot67( ObjectClass *object, float *depth, NiPoint3 *direction );	// with environmentalHullDamage
-	virtual float	VirtualSlot68( ObjectClass *object, float *depth, NiPoint3 *direction );	// with environmentalShieldDamage
+	// it to the atmosphere effect). Names invented, after the members.
+	virtual float	GetEnvironmentalHullDamage( ObjectClass *object, float *depth, NiPoint3 *direction );	// with environmentalHullDamage
+	virtual float	GetEnvironmentalShieldDamage( ObjectClass *object, float *depth, NiPoint3 *direction );	// with environmentalShieldDamage
 
 	// ET_PROXIMITY_PLANET: an object that comes inside the planet's atmosphere.
 	void			AtmosphereProximityHandler( ProximityEvent *event );

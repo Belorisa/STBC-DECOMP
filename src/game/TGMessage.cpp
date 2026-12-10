@@ -216,7 +216,7 @@ TGMessage::TGMessage( void ) {
 	multiPart = false;
 	multiPartCount = 0;
 	multiPartSequenceNumber = 0;
-	backoffType = BACKOFF_LINEAR;
+	backoffType = TGMESSAGE_LINEAR_BACKOFF;
 	backoffFactor = 1.0f;
 	firstResendTime = 1.0f;
 }
@@ -246,7 +246,7 @@ int TGMessage::Serialize( char *buffer, int bufferSize ) {
 		return 0;
 	}
 
-	*buffer++ = VirtualSlot00();
+	*buffer++ = GetType();
 	unsigned short *header = (unsigned short *)buffer;
 	buffer += sizeof( unsigned short );
 	int size = MESSAGE_HEADER_SIZE;
@@ -296,8 +296,8 @@ TGMessage *TGMessage::UnSerialize( char *buffer ) {
 	buffer++;
 	unsigned short flags = *(unsigned short *)buffer;
 	buffer += sizeof( unsigned short );
-	bool guaranteed = ( flags >> 15 ) & 1;
 	bool highPriority = ( flags >> 14 ) & 1;
+	bool guaranteed = ( flags >> 15 ) & 1;
 	bool multiPart = ( flags >> 13 ) & 1;
 	int length = ( flags & MESSAGE_SIZE_MASK ) - MESSAGE_HEADER_SIZE;
 	if ( guaranteed ) {
@@ -442,18 +442,18 @@ void TGMessage::SetNumRetries( int retries ) {
 		return;
 	}
 	switch ( backoffType ) {
-	case BACKOFF_CONSTANT:
+	case TGMESSAGE_SAME_BACKOFF:
 		if ( backoffTime == 0.0f ) {
 			backoffTime = backoffFactor;
 		}
 		break;
-	case BACKOFF_LINEAR:
+	case TGMESSAGE_LINEAR_BACKOFF:
 		backoffTime += backoffFactor;
 		if ( backoffTime > MAX_BACKOFF_TIME ) {
 			backoffTime = backoffFactor;
 		}
 		break;
-	case BACKOFF_EXPONENTIAL: {
+	case TGMESSAGE_DOUBLE_BACKOFF: {
 		float delay = backoffTime - firstResendTime;
 		if ( delay == 0.0f ) {
 			backoffTime = backoffFactor + firstResendTime;
@@ -579,7 +579,7 @@ A stream over the message's data, shared by all messages.
 */
 // FUNCTION: STBC 0x006b89e0
 TGBufferStream *TGMessage::GetBufferStream( void ) {
-	messageStream.VirtualSlot60( data, dataLength );
+	messageStream.AttachBuffer( data, dataLength );
 	return &messageStream;
 }
 

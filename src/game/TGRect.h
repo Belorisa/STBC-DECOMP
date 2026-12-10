@@ -12,7 +12,7 @@
 	finds nothing within an empty rectangle. The SWIG wrappers TGRect_*
 	name the accessors (GetLeft, GetTop, GetWidth, GetHeight, GetRight,
 	GetBottom) and IsEmpty, whose wrapper (0x5CC320) inlines the width or
-	height test that IsWithin and Unknown739F00 begin with. The functions
+	height test that IsWithin and GetContainment begin with. The functions
 	that move a rectangle by an NiPoint2 take the point by value and have
 	the bodies of +, +=, - and -=; nothing names them.
 
@@ -26,10 +26,11 @@
 
 class TGStream;
 
-// What Unknown739F00 finds of a rectangle within this one.
-#define RECT_OUTSIDE			0		// no corner within
-#define RECT_INSIDE				1		// every corner within
-#define RECT_PARTIAL			2		// some corners within
+// What GetContainment finds of a rectangle within this one (the App
+// module's SWIG constants TGRect_*, which SWIG places in the class).
+#define NOT_WITHIN_RECT			0		// no corner within
+#define COMPLETELY_WITHIN_RECT	1		// every corner within
+#define PARTIALLY_WITHIN_RECT	2		// some corners within
 
 class TGRect {
 public:
@@ -38,7 +39,7 @@ public:
 					TGRect( float left, float top, float width, float height );
 					~TGRect( void );
 
-	TGRect &		Unknown739DE0( const TGRect &rect );	// a copy; nothing calls it
+	TGRect &		Copy( const TGRect &rect );	// a copy; nothing calls it (name invented)
 
 	void			Set( float left, float top, float width, float height ) { this->left = left; this->top = top; this->width = width; this->height = height; }
 	float			GetLeft( void ) const { return left; }
@@ -60,7 +61,7 @@ public:
 
 	bool			DoesIntersect( TGRect *rect );
 	bool			IsWithin( float x, float y );
-	int				Unknown739F00( TGRect *rect );			// RECT_*: how much of rect is within this one
+	int				GetContainment( TGRect *rect );			// RECT_*: how much of rect is within this one (name invented)
 	void			ClipTo( TGRect *rect );
 	void			Clear( void );
 

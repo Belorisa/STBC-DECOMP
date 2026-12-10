@@ -43,7 +43,7 @@ Starts a stream over a new buffer of size bytes.
 */
 // FUNCTION: STBC 0x006cf0d0
 void TGBufferStream::OpenBuffer( int size ) {
-	VirtualSlot60( new char[size], size );
+	AttachBuffer( new char[size], size );
 }
 
 /*
@@ -84,13 +84,13 @@ void TGBufferStream::Open( char *fileName, char *mode ) {
 
 /*
 ================
-TGBufferStream::VirtualSlot60
+TGBufferStream::AttachBuffer
 
 Starts a stream over size bytes of data, which the caller keeps.
 ================
 */
 // FUNCTION: STBC 0x006cf180
-void TGBufferStream::VirtualSlot60( char *data, int size ) {
+void TGBufferStream::AttachBuffer( char *data, int size ) {
 	if ( buffer != NULL ) {
 		exception->code = TGSTREAM_ALREADY_OPEN;
 		return;
@@ -202,18 +202,20 @@ void TGBufferStream::Write( void *data, int count ) {
 /*
 ================
 TGBufferStream::ReadCLine
+
+Reads up to the terminator, which is kept, or until the line or the buffer
+is full, as TGStream::ReadCLine does from a file.
 ================
 */
 // FUNCTION: STBC 0x006cf330
-// PARKED: retail gives the empty-line case its own exit block; loop shapes tried all merge it
 void TGBufferStream::ReadCLine( char *line, int lineSize, char terminator ) {
 	int i;
 	for ( i = 0; i < lineSize - 1 && position < size; i++ ) {
 		line[i] = buffer[position];
 		position++;
 		if ( line[i] == terminator ) {
-			line[i + 1] = '\0';
-			return;
+			i++;
+			break;
 		}
 	}
 	line[i] = '\0';

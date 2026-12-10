@@ -69,6 +69,8 @@ TGModule *TGModule::last;
 /*
 ================
 TGModule::TGModule
+
+Links the new module in by its priority.
 ================
 */
 // FUNCTION: STBC 0x0071e2b0
@@ -92,6 +94,9 @@ TGModule::~TGModule( void ) {
 /*
 ================
 TGModule::AddModule
+
+Links the module in before the first one of a lower priority; a module
+already linked is left alone.
 ================
 */
 // FUNCTION: STBC 0x0071e2f0
@@ -126,6 +131,8 @@ void TGModule::AddModule( TGModule *module ) {
 /*
 ================
 TGModule::RemoveModule
+
+Unlinks the module, if it is in the list.
 ================
 */
 // FUNCTION: STBC 0x0071e360
@@ -157,6 +164,8 @@ void TGModule::RemoveModule( TGModule *module ) {
 /*
 ================
 TGModule::ForEach
+
+Calls the slot on every module, from the highest priority down.
 ================
 */
 // FUNCTION: STBC 0x0071e3b0
@@ -169,6 +178,8 @@ void TGModule::ForEach( moduleFunction_t function ) {
 /*
 ================
 TGModule::ForEachReverse
+
+Calls the slot on every module, from the lowest priority up.
 ================
 */
 // FUNCTION: STBC 0x0071e3d0
@@ -181,6 +192,8 @@ void TGModule::ForEachReverse( moduleFunction_t function ) {
 /*
 ================
 TGModule::CallInitialize
+
+At startup, highest priority first.
 ================
 */
 // FUNCTION: STBC 0x0071e3f0
@@ -191,6 +204,8 @@ void TGModule::CallInitialize( void ) {
 /*
 ================
 TGModule::CallTerminate
+
+At the shutdown, lowest priority first.
 ================
 */
 // FUNCTION: STBC 0x0071e400
@@ -201,6 +216,8 @@ void TGModule::CallTerminate( void ) {
 /*
 ================
 TGModule::CallLoad
+
+At each game load, highest priority first.
 ================
 */
 // FUNCTION: STBC 0x0071e410
@@ -211,6 +228,8 @@ void TGModule::CallLoad( void ) {
 /*
 ================
 TGModule::CallUpdate
+
+Each frame, highest priority first.
 ================
 */
 // FUNCTION: STBC 0x0071e420
@@ -221,6 +240,9 @@ void TGModule::CallUpdate( void ) {
 /*
 ================
 TGModule::CallPreUnloadAndUnload
+
+At each game unload: every module's PreUnload, then every Unload,
+lowest priority first.
 ================
 */
 // FUNCTION: STBC 0x0071e430
@@ -232,6 +254,8 @@ void TGModule::CallPreUnloadAndUnload( void ) {
 /*
 ================
 TGModule::ForEachWithArgument
+
+ForEach for the slots that take an argument.
 ================
 */
 // FUNCTION: STBC 0x0071e450
@@ -244,6 +268,8 @@ void TGModule::ForEachWithArgument( moduleFunctionWithArgument_t function, int a
 /*
 ================
 TGModule::ForEachReverseWithArgument
+
+ForEachReverse for the slots that take an argument.
 ================
 */
 // FUNCTION: STBC 0x0071e480
@@ -256,6 +282,8 @@ void TGModule::ForEachReverseWithArgument( moduleFunctionWithArgument_t function
 /*
 ================
 TGModule::CallReleaseRenderer
+
+Before the display mode changes, lowest priority first.
 ================
 */
 // FUNCTION: STBC 0x0071e4b0
@@ -266,6 +294,9 @@ void TGModule::CallReleaseRenderer( void ) {
 /*
 ================
 TGModule::CallAttachRenderer
+
+After the display mode changed, with the new renderer, lowest priority
+first.
 ================
 */
 // FUNCTION: STBC 0x0071e4c0

@@ -4,7 +4,7 @@
 	TGBoolEvent.h
 
 	An event carrying a truth value, kept in a bit of TGEvent's flags
-	(EVENT_BOOL_VALUE): the class adds no member.
+	(TGBE_BOOL_VAL): the class adds no member.
 
 	0x28 bytes. Evidence: the inline constructor (0x4371B0) calls TGEvent's,
 	clears bit 8 of the flags and stores the vtable 0x889A5C; GetObjType
@@ -54,7 +54,7 @@ public:
 
 	bool			GetBool( void ) { return ( flags >> 8 ) & 1; }
 	void			SetBool( bool value );
-	void			ToggleBool( void ) { flags ^= EVENT_BOOL_VALUE; }
+	void			ToggleBool( void ) { flags ^= TGBE_BOOL_VAL; }
 };
 
 /*
@@ -64,9 +64,9 @@ TGBoolEvent::SetBool
 */
 inline void TGBoolEvent::SetBool( bool value ) {
 	if ( value ) {
-		flags |= EVENT_BOOL_VALUE;
+		flags |= TGBE_BOOL_VAL;
 	} else {
-		flags &= ~EVENT_BOOL_VALUE;
+		flags &= ~TGBE_BOOL_VAL;
 	}
 }
 

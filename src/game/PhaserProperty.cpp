@@ -241,7 +241,7 @@ PhaserProperty::PhaserProperty( long id ) : EnergyWeaponProperty( id ) {
 	orientationRight = NiPoint3::UNIT_X;
 	orientationUp = NiPoint3::UNIT_Z;
 	debugNode = NULL;
-	damageRadiusFactor = 0.25f;
+	SetDamageRadiusFactor( 0.25f );
 	outerShellColor = NiColorA( 1.0f, 44.0f / 255.0f, 2.0f / 255.0f, 1.0f );
 	innerShellColor = NiColorA( 1.0f, 44.0f / 255.0f, 2.0f / 255.0f, 1.0f );
 	outerCoreColor = NiColorA( 253.0f / 255.0f, 213.0f / 255.0f, 163.0f / 255.0f, 1.0f );
@@ -437,7 +437,6 @@ PhaserProperty::Copy
 ================
 */
 // FUNCTION: STBC 0x00686500
-// PARKED: inline budget: retail calls NiPoint3::operator= (0x414560) out of line for the axis copies into the locals, which this build expands, and keeps this in ESI
 bool PhaserProperty::Copy( TGModelProperty *property ) {
 	PhaserProperty *phaser = Cast( property );
 	bool copied = EnergyWeaponProperty::Copy( property );
@@ -446,11 +445,16 @@ bool PhaserProperty::Copy( TGModelProperty *property ) {
 		SetWidth( phaser->GetWidth() );
 		NiPoint3 forward;
 		NiPoint3 up;
-		forward = phaser->orientationForward;
-		up = phaser->orientationUp;
+		// MATCH-PENDING: R17, GetOrientation is an invented helper (an idiom of other classes, user's ruling
+		// 2026-12-03); with it and the SWIG pair accessors the call set and schedule are retail's
+		phaser->GetOrientation( forward, up );
 		SetOrientation( forward, up );
-		SetArcHeightAngles( phaser->GetArcHeightAngleMin(), phaser->GetArcHeightAngleMax() );
-		SetArcWidthAngles( phaser->GetArcWidthAngleMin(), phaser->GetArcWidthAngleMax() );
+		float min;
+		float max;
+		phaser->GetArcHeightAngles( &min, &max );
+		SetArcHeightAngles( min, max );
+		phaser->GetArcWidthAngles( &min, &max );
+		SetArcWidthAngles( min, max );
 		SetPhaserTextureStart( phaser->GetPhaserTextureStart() );
 		SetPhaserTextureEnd( phaser->GetPhaserTextureEnd() );
 		SetPhaserWidth( phaser->GetPhaserWidth() );
@@ -484,7 +488,7 @@ them. Recomputes the right axis first.
 ================
 */
 // FUNCTION: STBC 0x006866f0
-// PARKED: retail passes the radius to the piece builders through the FPU, this build with integer moves (the open subsystem-group FPU-copy wall)
+// PARKED: retail passes the radius to CreateAxisLines through the FPU, this build with integer moves: the new-expressions' EH markers cut the forward substitution (without them the fld/fstp returns); no spelling that survives EH found (docs/c2-backend.md, "Under EH")
 void PhaserProperty::UpdateDisplayModel( NiNode *root ) {
 	float size = root->GetWorldBound().GetRadius() * 0.33f;
 	orientationRight = orientationForward.Cross( orientationUp );
@@ -557,7 +561,7 @@ NiAVObject *PhaserProperty::CreateAxisLines( float radius ) {
 	if ( radius > extent )
 		extent = radius;
 	bound.radius = extent;
-	bound.unknown10 = true;
+	bound.needUpdate = true;
 	return lines;
 }
 
@@ -590,7 +594,7 @@ void PhaserProperty::UpdateAxisLines( float radius ) {
 		extent = radius;
 	}
 	bound.radius = extent;
-	bound.unknown10 = true;
+	bound.needUpdate = true;
 	lines->GetLinesData()->IncRevisionID();
 }
 
@@ -603,7 +607,11 @@ corners of the arc, a size away along the forward axis, and the corners joined.
 ================
 */
 // FUNCTION: STBC 0x00686f00
-// PARKED: register: the inlined memset of flags 8-11 takes its address into edx (lea) before the dword store where retail stores through [edi+8] (same wall as PulseWeaponProperty::CreateArcLines, TractorBeamProperty::CreateArcLines)
+// RULE-EXCEPTION: R35, the parity loop is braceless, as in PhaserProperty::CreateAxisLines: braced, its three
+// bodies add tuples of inline cost, and the budget (2 * own cost) then expands NiColorA's constructor in the
+// vector new, which retail calls (0x46C280) in Pulse and Tractor; c2trace: share 56 inlines, 55 keeps it out.
+// Flags 8-11 are a constant loop the compiler folds into one dword store of 0x01010101 at [flags + 8]; an
+// inline memset takes the address into a register first.
 NiAVObject *PhaserProperty::CreateArcLines( float size ) {
 	NiPoint3 origin = position;
 	NiMatrix3 widthMin;
@@ -637,14 +645,14 @@ NiAVObject *PhaserProperty::CreateArcLines( float size ) {
 
 	bool *flags = new bool[13];
 	int i;
-	for ( i = 0; i < 8; i++ ) {
-		if ( i % 2 == 0 ) {
+	for ( i = 0; i < 8; i++ )
+		if ( i % 2 == 0 )
 			flags[i] = true;
-		} else {
+		else
 			flags[i] = false;
-		}
+	for ( i = 8; i < 12; i++ ) {
+		flags[i] = true;
 	}
-	memset( &flags[8], true, 4 );
 	flags[12] = false;
 
 	NiColorA *colors = new NiColorA[13];
@@ -655,7 +663,7 @@ NiAVObject *PhaserProperty::CreateArcLines( float size ) {
 	NiLines *lines = new NiLines( 13, vertices, colors, NULL, flags );
 	NiBound &bound = lines->GetLinesData()->GetBound();
 	bound.radius = size;
-	bound.unknown10 = true;
+	bound.needUpdate = true;
 	return lines;
 }
 
@@ -704,7 +712,7 @@ void PhaserProperty::UpdateArcLines( float size ) {
 	vertices[12] = minMin;
 	NiBound &bound = lines->GetModelBound();
 	bound.radius = size;
-	bound.unknown10 = true;
+	bound.needUpdate = true;
 	lines->GetLinesData()->IncRevisionID();
 }
 
@@ -752,7 +760,7 @@ NiAVObject *PhaserProperty::CreateSectionLines( float size ) {
 		extent = size;
 	}
 	bound.radius = extent;
-	bound.unknown10 = true;
+	bound.needUpdate = true;
 	return lines;
 }
 
@@ -789,7 +797,7 @@ void PhaserProperty::UpdateSectionLines( float size ) {
 		extent = size;
 	}
 	bound.radius = extent;
-	bound.unknown10 = true;
+	bound.needUpdate = true;
 	lines->GetLinesData()->IncRevisionID();
 }
 

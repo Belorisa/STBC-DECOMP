@@ -166,8 +166,8 @@
 // FUNCTION: STBC 0x00675520 _$E198
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00675530 _$E433
-// FUNCTION: STBC 0x00675540 _$E432
+// FUNCTION: STBC 0x00675530 _$E434
+// FUNCTION: STBC 0x00675540 _$E433
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00674a50 _$E32
@@ -178,15 +178,15 @@
 // FUNCTION: STBC 0x00674aa0 _$E35
 // FUNCTION: STBC 0x00674ab0 _$E37
 // FUNCTION: STBC 0x00674ac0 _$E36
-// FUNCTION: STBC 0x00674c30 _$E447
-// FUNCTION: STBC 0x00674c50 _$E446
+// FUNCTION: STBC 0x00674c30 _$E448
+// FUNCTION: STBC 0x00674c50 _$E447
 
 // The NiRTTI's static initialiser, its exit-time thunk, the exit-time
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x00673530 _$E439
-// FUNCTION: STBC 0x00673540 _$E435
-// FUNCTION: STBC 0x00673560 _$E438
-// FUNCTION: STBC 0x00673570 _$E436
+// FUNCTION: STBC 0x00673530 _$E440
+// FUNCTION: STBC 0x00673540 _$E436
+// FUNCTION: STBC 0x00673560 _$E439
+// FUNCTION: STBC 0x00673570 _$E437
 // DATA: STBC 0x992040 ?rtti@RotateBonesController@@2VNiRTTI@@B
 const NiRTTI RotateBonesController::rtti( "RotateBonesController", &NiTimeController::rtti );
 
@@ -205,11 +205,11 @@ bool RotateBonesController::TargetIsRequiredType() const {
 
 /*
 ================
-RotateBonesController::VirtualSlot22
+RotateBonesController::GetTargetType
 ================
 */
 // FUNCTION: STBC 0x6735C0
-const NiRTTI *RotateBonesController::VirtualSlot22() {
+const NiRTTI *RotateBonesController::GetTargetType() {
 	return &NiAVObject::rtti;
 }
 
@@ -220,7 +220,7 @@ RotateBonesController::RotateBonesController
 */
 // FUNCTION: STBC 0x6735D0
 RotateBonesController::RotateBonesController() {
-	VirtualSlot21();
+	ClearStarted();
 }
 
 /*
@@ -502,7 +502,7 @@ void RotateBonesController::Start( float time ) {
 	for ( int i = 0; i < count; i++ ) {
 		BoneStateController *controller = boneControllers.GetAt( i );
 		if ( controller != NULL ) {
-			controller->VirtualSlot20();
+			controller->StartNow();
 		}
 	}
 	started = true;
@@ -510,11 +510,11 @@ void RotateBonesController::Start( float time ) {
 
 /*
 ================
-RotateBonesController::VirtualSlot20
+RotateBonesController::StartNow
 ================
 */
 // FUNCTION: STBC 0x6749D0
-void RotateBonesController::VirtualSlot20() {
+void RotateBonesController::StartNow() {
 	Start( UtopiaApp::GetApp()->GetGameTime() );
 }
 
@@ -538,10 +538,10 @@ void RotateBonesController::Stop() {
 
 /*
 ================
-RotateBonesController::VirtualSlot21
+RotateBonesController::ClearStarted
 ================
 */
 // FUNCTION: STBC 0x674A20
-void RotateBonesController::VirtualSlot21() {
+void RotateBonesController::ClearStarted() {
 	started = false;
 }

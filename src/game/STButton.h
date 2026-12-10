@@ -52,14 +52,15 @@ class TGString;
 #define STBUTTON_CENTER				1
 #define STBUTTON_RIGHT				2
 
-// The button's own state flags, above the TGUIO_* flags (invented names;
-// the SWIG accessors name the states they test).
-#define STBF_STRETCH_TEXT			0x02000000	// wrap the name to the parent's width
-#define STBF_NO_END_CAP_SPACE		0x04000000	// IsUseEndCapSpace is false
-#define STBF_CHOOSABLE				0x08000000	// IsChoosable
-#define STBF_AUTO_CHOOSE			0x10000000	// IsAutoChoose: activation toggles the chosen state
-#define STBF_CHOSEN					0x20000000	// IsChosen
-#define STBF_SIZE_TO_TEXT			0x40000000	// the button is as big as its name
+// The button's own state flags, above the TGUIO_* flags (the App module's
+// SWIG constants STB_* and STBSF_*, but the top bit's: STBSF_SIZE_TO_PARENT
+// and STB_DEFAULTS share its value, so its name stays invented).
+#define STBSF_WRAP_BUTTON_TEXT		0x02000000	// wrap the name to the parent's width
+#define STB_DONT_USE_END_CAP_SPACE	0x04000000	// IsUseEndCapSpace is false
+#define STB_CHOOSABLE				0x08000000	// IsChoosable
+#define STB_AUTO_CHOOSE				0x10000000	// IsAutoChoose: activation toggles the chosen state
+#define STB_CHOSEN					0x20000000	// IsChosen
+#define STBSF_SIZE_TO_TEXT			0x40000000	// the button is as big as its name
 #define STBF_FILL_PARENT_WIDTH		0x80000000	// the button is as wide as its parent
 
 // The four button colours of each depth in g_kSTButtonColors.
@@ -163,16 +164,16 @@ public:
 
 	void			SetAutoChoose( bool autoChoose ) {
 		if ( autoChoose ) {
-			flags |= STBF_AUTO_CHOOSE;
+			flags |= STB_AUTO_CHOOSE;
 		} else {
-			flags &= ~STBF_AUTO_CHOOSE;
+			flags &= ~STB_AUTO_CHOOSE;
 		}
 	}
-	bool			IsAutoChoose( void ) { return ( flags & STBF_AUTO_CHOOSE ) != 0; }
+	bool			IsAutoChoose( void ) { return ( flags & STB_AUTO_CHOOSE ) != 0; }
 	void			SetChoosable( bool choosable, bool layout = true );
-	bool			IsChoosable( void ) { return ( flags & STBF_CHOOSABLE ) != 0; }
+	bool			IsChoosable( void ) { return ( flags & STB_CHOOSABLE ) != 0; }
 	void			SetChosen( bool chosen, bool layout = true );
-	bool			IsChosen( void ) { return ( flags & STBF_CHOSEN ) != 0; }
+	bool			IsChosen( void ) { return ( flags & STB_CHOSEN ) != 0; }
 
 	void			SetColorBasedOnFlags( void );
 	void			SetColor( NiColorA *color );
@@ -186,15 +187,15 @@ public:
 	}
 	void			SetUseEndCapSpace( bool use, bool layout = true ) {
 		if ( !use ) {
-			flags |= STBF_NO_END_CAP_SPACE;
+			flags |= STB_DONT_USE_END_CAP_SPACE;
 		} else {
-			flags &= ~STBF_NO_END_CAP_SPACE;
+			flags &= ~STB_DONT_USE_END_CAP_SPACE;
 		}
 		if ( layout ) {
 			Layout();
 		}
 	}
-	bool			IsUseEndCapSpace( void ) { return ( flags & STBF_NO_END_CAP_SPACE ) == 0; }
+	bool			IsUseEndCapSpace( void ) { return ( flags & STB_DONT_USE_END_CAP_SPACE ) == 0; }
 	void			SetUseUIHeight( bool use ) {
 		useUIHeight = use;
 		Layout();

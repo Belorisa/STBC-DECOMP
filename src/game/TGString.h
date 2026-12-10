@@ -58,7 +58,7 @@ public:
 	void			operator=( const TGString &string );
 	void			InsertC( int position, char *string );
 	void			Insert( int position, TGString *string );
-	void			Unknown6F5260( int position, TGString *string );	// the same as Insert; nothing calls it
+	void			InsertString( int position, TGString *string );	// the same as Insert; nothing calls it (name invented, after AppendString)
 	void			InsertW( int position, unsigned short *string );
 	void			InsertCharC( int position, char c );
 	void			InsertChar( int position, unsigned short c );

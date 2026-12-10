@@ -423,7 +423,7 @@ TGTimer::AddTGTimerPtr
 */
 // FUNCTION: STBC 0x006dd3d0
 bool TGTimer::AddTGTimerPtr( TGTimer *timer ) {
-	timerTable->SetAt( timer->id, timer );
+	timerTable->SetAt( timer->GetObjID(), timer );
 	return true;
 }
 
@@ -439,7 +439,7 @@ The table pointer is not cleared after the delete.
 */
 // FUNCTION: STBC 0x006dd460
 bool TGTimer::RemoveTimer( TGTimer *timer ) {
-	bool removed = timerTable->RemoveAt( timer->id );
+	bool removed = timerTable->RemoveAt( timer->GetObjID() );
 	if ( !keepTimerTable && timerTable != NULL && timerTable->GetCount() == 0 ) {
 		delete timerTable;
 	}

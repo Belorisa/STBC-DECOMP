@@ -27,8 +27,8 @@
 #include "NiMain.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006ff630 _$E447
-// FUNCTION: STBC 0x006ff650 _$E446
+// FUNCTION: STBC 0x006ff630 _$E448
+// FUNCTION: STBC 0x006ff650 _$E447
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x006fdb70 _$E32
@@ -69,134 +69,136 @@
 // FUNCTION: STBC 0x006fdd80 _$E233
 // FUNCTION: STBC 0x006fdd90 _$E241
 // FUNCTION: STBC 0x006fdda0 _$E240
-// FUNCTION: STBC 0x006fddb0 _$E271
-// FUNCTION: STBC 0x006fddc0 _$E270
-// FUNCTION: STBC 0x006fddd0 _$E275
-// FUNCTION: STBC 0x006fdde0 _$E274
+// FUNCTION: STBC 0x006fddb0 _$E272
+// FUNCTION: STBC 0x006fddc0 _$E271
+// FUNCTION: STBC 0x006fddd0 _$E276
+// FUNCTION: STBC 0x006fdde0 _$E275
 // FUNCTION: STBC 0x006fddf0 _$E152
 // FUNCTION: STBC 0x006fde00 _$E151
-// FUNCTION: STBC 0x006fde10 _$E260
-// FUNCTION: STBC 0x006fde20 _$E259
-// FUNCTION: STBC 0x006fde30 _$E264
-// FUNCTION: STBC 0x006fde40 _$E263
-// FUNCTION: STBC 0x006fde50 _$E287
-// FUNCTION: STBC 0x006fde60 _$E286
-// FUNCTION: STBC 0x006fde70 _$E294
-// FUNCTION: STBC 0x006fde80 _$E293
-// FUNCTION: STBC 0x006fde90 _$E334
-// FUNCTION: STBC 0x006fdea0 _$E333
-// FUNCTION: STBC 0x006fdeb0 _$E340
-// FUNCTION: STBC 0x006fdec0 _$E339
-// FUNCTION: STBC 0x006fded0 _$E279
-// FUNCTION: STBC 0x006fdee0 _$E278
-// FUNCTION: STBC 0x006fdef0 _$E283
-// FUNCTION: STBC 0x006fdf00 _$E282
-// FUNCTION: STBC 0x006fdf10 _$E298
-// FUNCTION: STBC 0x006fdf20 _$E297
-// FUNCTION: STBC 0x006fdf30 _$E302
-// FUNCTION: STBC 0x006fdf40 _$E301
-// FUNCTION: STBC 0x006fdf50 _$E306
-// FUNCTION: STBC 0x006fdf60 _$E305
-// FUNCTION: STBC 0x006fdf70 _$E310
-// FUNCTION: STBC 0x006fdf80 _$E309
-// FUNCTION: STBC 0x006fdf90 _$E314
-// FUNCTION: STBC 0x006fdfa0 _$E313
-// FUNCTION: STBC 0x006fdfb0 _$E318
-// FUNCTION: STBC 0x006fdfc0 _$E317
-// FUNCTION: STBC 0x006fdfd0 _$E322
-// FUNCTION: STBC 0x006fdfe0 _$E321
-// FUNCTION: STBC 0x006fdff0 _$E326
-// FUNCTION: STBC 0x006fe000 _$E325
+// FUNCTION: STBC 0x006fde10 _$E261
+// FUNCTION: STBC 0x006fde20 _$E260
+// FUNCTION: STBC 0x006fde30 _$E265
+// FUNCTION: STBC 0x006fde40 _$E264
+// FUNCTION: STBC 0x006fde50 _$E288
+// FUNCTION: STBC 0x006fde60 _$E287
+// FUNCTION: STBC 0x006fde70 _$E295
+// FUNCTION: STBC 0x006fde80 _$E294
+// FUNCTION: STBC 0x006fde90 _$E335
+// FUNCTION: STBC 0x006fdea0 _$E334
+// FUNCTION: STBC 0x006fdeb0 _$E341
+// FUNCTION: STBC 0x006fdec0 _$E340
+// FUNCTION: STBC 0x006fded0 _$E280
+// FUNCTION: STBC 0x006fdee0 _$E279
+// FUNCTION: STBC 0x006fdef0 _$E284
+// FUNCTION: STBC 0x006fdf00 _$E283
+// FUNCTION: STBC 0x006fdf10 _$E299
+// FUNCTION: STBC 0x006fdf20 _$E298
+// FUNCTION: STBC 0x006fdf30 _$E303
+// FUNCTION: STBC 0x006fdf40 _$E302
+// FUNCTION: STBC 0x006fdf50 _$E307
+// FUNCTION: STBC 0x006fdf60 _$E306
+// FUNCTION: STBC 0x006fdf70 _$E311
+// FUNCTION: STBC 0x006fdf80 _$E310
+// FUNCTION: STBC 0x006fdf90 _$E315
+// FUNCTION: STBC 0x006fdfa0 _$E314
+// FUNCTION: STBC 0x006fdfb0 _$E319
+// FUNCTION: STBC 0x006fdfc0 _$E318
+// FUNCTION: STBC 0x006fdfd0 _$E323
+// FUNCTION: STBC 0x006fdfe0 _$E322
+// FUNCTION: STBC 0x006fdff0 _$E327
+// FUNCTION: STBC 0x006fe000 _$E326
 // FUNCTION: STBC 0x006fe010 _$E157
 // FUNCTION: STBC 0x006fe020 _$E156
-// FUNCTION: STBC 0x006fe030 _$E330
-// FUNCTION: STBC 0x006fe040 _$E329
+// FUNCTION: STBC 0x006fe030 _$E331
+// FUNCTION: STBC 0x006fe040 _$E330
 // FUNCTION: STBC 0x006fe050 _$E162
 // FUNCTION: STBC 0x006fe060 _$E161
-// FUNCTION: STBC 0x006fe070 _$E344
-// FUNCTION: STBC 0x006fe080 _$E343
-// FUNCTION: STBC 0x006fe090 _$E348
-// FUNCTION: STBC 0x006fe0a0 _$E347
-// FUNCTION: STBC 0x006fe0b0 _$E352
-// FUNCTION: STBC 0x006fe0c0 _$E351
-// FUNCTION: STBC 0x006fe0d0 _$E356
-// FUNCTION: STBC 0x006fe0e0 _$E355
+// FUNCTION: STBC 0x006fe070 _$E345
+// FUNCTION: STBC 0x006fe080 _$E344
+// FUNCTION: STBC 0x006fe090 _$E349
+// FUNCTION: STBC 0x006fe0a0 _$E348
+// FUNCTION: STBC 0x006fe0b0 _$E353
+// FUNCTION: STBC 0x006fe0c0 _$E352
+// FUNCTION: STBC 0x006fe0d0 _$E357
+// FUNCTION: STBC 0x006fe0e0 _$E356
 // FUNCTION: STBC 0x006fe0f0 _$E167
 // FUNCTION: STBC 0x006fe100 _$E166
-// FUNCTION: STBC 0x006fe110 _$E360
-// FUNCTION: STBC 0x006fe120 _$E359
-// FUNCTION: STBC 0x006fe130 _$E364
-// FUNCTION: STBC 0x006fe140 _$E363
-// FUNCTION: STBC 0x006fe150 _$E368
-// FUNCTION: STBC 0x006fe160 _$E367
+// FUNCTION: STBC 0x006fe110 _$E361
+// FUNCTION: STBC 0x006fe120 _$E360
+// FUNCTION: STBC 0x006fe130 _$E365
+// FUNCTION: STBC 0x006fe140 _$E364
+// FUNCTION: STBC 0x006fe150 _$E369
+// FUNCTION: STBC 0x006fe160 _$E368
 // FUNCTION: STBC 0x006fe170 _$E173
 // FUNCTION: STBC 0x006fe180 _$E172
 // FUNCTION: STBC 0x006fe190 _$E178
 // FUNCTION: STBC 0x006fe1a0 _$E177
 // FUNCTION: STBC 0x006fe1b0 _$E188
 // FUNCTION: STBC 0x006fe1c0 _$E187
-// FUNCTION: STBC 0x006fe1d0 _$E372
-// FUNCTION: STBC 0x006fe1e0 _$E371
+// FUNCTION: STBC 0x006fe1d0 _$E373
+// FUNCTION: STBC 0x006fe1e0 _$E372
 // FUNCTION: STBC 0x006fe1f0 _$E193
 // FUNCTION: STBC 0x006fe200 _$E192
-// FUNCTION: STBC 0x006fe210 _$E376
-// FUNCTION: STBC 0x006fe220 _$E375
-// FUNCTION: STBC 0x006fe230 _$E380
-// FUNCTION: STBC 0x006fe240 _$E379
+// FUNCTION: STBC 0x006fe210 _$E377
+// FUNCTION: STBC 0x006fe220 _$E376
+// FUNCTION: STBC 0x006fe230 _$E381
+// FUNCTION: STBC 0x006fe240 _$E380
 // FUNCTION: STBC 0x006fe250 _$E198
 // FUNCTION: STBC 0x006fe260 _$E197
-// FUNCTION: STBC 0x006fe270 _$E384
-// FUNCTION: STBC 0x006fe280 _$E383
+// FUNCTION: STBC 0x006fe270 _$E385
+// FUNCTION: STBC 0x006fe280 _$E384
 // FUNCTION: STBC 0x006fe290 _$E183
 // FUNCTION: STBC 0x006fe2a0 _$E182
-// FUNCTION: STBC 0x006fe2b0 _$E388
-// FUNCTION: STBC 0x006fe2c0 _$E387
-// FUNCTION: STBC 0x006fe2d0 _$E392
-// FUNCTION: STBC 0x006fe2e0 _$E391
+// FUNCTION: STBC 0x006fe2b0 _$E389
+// FUNCTION: STBC 0x006fe2c0 _$E388
+// FUNCTION: STBC 0x006fe2d0 _$E393
+// FUNCTION: STBC 0x006fe2e0 _$E392
 // FUNCTION: STBC 0x006fe2f0 _$E203
 // FUNCTION: STBC 0x006fe300 _$E202
 // FUNCTION: STBC 0x006fe310 _$E208
 // FUNCTION: STBC 0x006fe320 _$E207
-// FUNCTION: STBC 0x006fe330 _$E396
-// FUNCTION: STBC 0x006fe340 _$E395
-// FUNCTION: STBC 0x006fe350 _$E400
-// FUNCTION: STBC 0x006fe360 _$E399
-// FUNCTION: STBC 0x006fe370 _$E404
-// FUNCTION: STBC 0x006fe380 _$E403
-// FUNCTION: STBC 0x006fe390 _$E408
-// FUNCTION: STBC 0x006fe3a0 _$E407
-// FUNCTION: STBC 0x006fe3b0 _$E412
-// FUNCTION: STBC 0x006fe3c0 _$E411
-// FUNCTION: STBC 0x006fe3d0 _$E416
-// FUNCTION: STBC 0x006fe3e0 _$E415
-// FUNCTION: STBC 0x006fe3f0 _$E420
-// FUNCTION: STBC 0x006fe400 _$E419
-// FUNCTION: STBC 0x006fe410 _$E424
-// FUNCTION: STBC 0x006fe420 _$E423
+// FUNCTION: STBC 0x006fe330 _$E397
+// FUNCTION: STBC 0x006fe340 _$E396
+// FUNCTION: STBC 0x006fe350 _$E401
+// FUNCTION: STBC 0x006fe360 _$E400
+// FUNCTION: STBC 0x006fe370 _$E405
+// FUNCTION: STBC 0x006fe380 _$E404
+// FUNCTION: STBC 0x006fe390 _$E409
+// FUNCTION: STBC 0x006fe3a0 _$E408
+// FUNCTION: STBC 0x006fe3b0 _$E413
+// FUNCTION: STBC 0x006fe3c0 _$E412
+// FUNCTION: STBC 0x006fe3d0 _$E417
+// FUNCTION: STBC 0x006fe3e0 _$E416
+// FUNCTION: STBC 0x006fe3f0 _$E421
+// FUNCTION: STBC 0x006fe400 _$E420
+// FUNCTION: STBC 0x006fe410 _$E425
+// FUNCTION: STBC 0x006fe420 _$E424
 // FUNCTION: STBC 0x006fe430 _$E213
 // FUNCTION: STBC 0x006fe440 _$E212
-// FUNCTION: STBC 0x006fe450 _$E428
-// FUNCTION: STBC 0x006fe460 _$E427
+// FUNCTION: STBC 0x006fe450 _$E429
+// FUNCTION: STBC 0x006fe460 _$E428
 // FUNCTION: STBC 0x006fe470 _$E218
 // FUNCTION: STBC 0x006fe480 _$E217
 // FUNCTION: STBC 0x006fe490 _$E223
 // FUNCTION: STBC 0x006fe4a0 _$E222
 
 // The class handler table's initialiser and exit-time destructor.
-// FUNCTION: STBC 0x006fe4b0 _$E434
-// FUNCTION: STBC 0x006fe4c0 _$E430
-// FUNCTION: STBC 0x006fe4d0 _$E433
-// FUNCTION: STBC 0x006fe4e0 _$E431
+// FUNCTION: STBC 0x006fe4b0 _$E435
+// FUNCTION: STBC 0x006fe4c0 _$E431
+// FUNCTION: STBC 0x006fe4d0 _$E434
+// FUNCTION: STBC 0x006fe4e0 _$E432
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x006fe530 _$E439
-// FUNCTION: STBC 0x006fe540 _$E436
+// FUNCTION: STBC 0x006fe530 _$E440
+// FUNCTION: STBC 0x006fe540 _$E437
 // DATA: STBC 0x0099af78
 TGEventHandlerTable TGActionManager::classHandlers;
 
 /*
 ================
 TGAction::Cast
+
+The object as an action; NULL when it is none.
 ================
 */
 // FUNCTION: STBC 0x006fe500
@@ -319,6 +321,8 @@ void TGAction::Completed( void ) {
 /*
 ================
 TGAction::Play
+
+Starts the action's clock: the real or the game time.
 ================
 */
 // FUNCTION: STBC 0x006fe800
@@ -333,6 +337,8 @@ void TGAction::Play( void ) {
 /*
 ================
 TGAction::Restart
+
+Restarts the clock as if the action had started the delay ago.
 ================
 */
 // FUNCTION: STBC 0x006fe830
@@ -366,6 +372,9 @@ void TGAction::Abort( void ) {
 /*
 ================
 TGAction::Skip
+
+Ends the action at once: its completion events go, its sequence is told,
+and the action is deleted.
 ================
 */
 // FUNCTION: STBC 0x006fe8a0
@@ -380,6 +389,8 @@ void TGAction::Skip( void ) {
 /*
 ================
 TGAction::SendCompletedEvents
+
+Posts the completion events and lets go of them.
 ================
 */
 // FUNCTION: STBC 0x006fe8e0
@@ -428,6 +439,8 @@ bool TGAction::IsPartOfSequence( TGSequence *sequence ) {
 /*
 ================
 TGAction::ReleaseCompletedEvents
+
+Lets go of the completion events without posting them.
 ================
 */
 // FUNCTION: STBC 0x006fe980
@@ -445,6 +458,8 @@ void TGAction::ReleaseCompletedEvents( void ) {
 /*
 ================
 TGAction::Serialize
+
+Saves the completion events by ID, the flags and the start time.
 ================
 */
 // FUNCTION: STBC 0x006fe9e0
@@ -506,6 +521,8 @@ bool TGAction::FixUpPointers( void ) {
 /*
 ================
 TGAction::PostFixUp
+
+After a load: the saved IDs of the completion events become the events.
 ================
 */
 // FUNCTION: STBC 0x006feb60
@@ -577,6 +594,8 @@ void TGActionManager::SkipPlayingActions( void ) {
 /*
 ================
 TGActionManager::SkipEvents
+
+The scripts' entry points act on the one manager.
 ================
 */
 // FUNCTION: STBC 0x006fed50
@@ -676,6 +695,8 @@ void TGActionManager::KillActions( char *name ) {
 /*
 ================
 TGActionManager::FindAction
+
+The index of the action's record; -1 when the action is not alive.
 ================
 */
 // FUNCTION: STBC 0x006ff040
@@ -689,6 +710,9 @@ int TGActionManager::FindAction( TGAction *action ) {
 /*
 ================
 TGActionManager::AddAction
+
+Every action registers in its constructor and unregisters in its
+destructor.
 ================
 */
 // FUNCTION: STBC 0x006ff090
@@ -709,6 +733,8 @@ void TGActionManager::RemoveAction( TGAction *action ) {
 /*
 ================
 TGActionManager::RegisterHandlerNames
+
+Files the names of the manager's four handlers.
 ================
 */
 // FUNCTION: STBC 0x006ff210
@@ -722,19 +748,23 @@ void TGActionManager::RegisterHandlerNames( void ) {
 /*
 ================
 TGActionManager::RegisterHandlers
+
+Adds the four handlers to the class table by event type.
 ================
 */
 // FUNCTION: STBC 0x006ff270
 void TGActionManager::RegisterHandlers( void ) {
 	AddMethodHandlerForClass( &classHandlers, ET_ACTION_COMPLETED, "TGActionManager::ActionCompletedHandler" );
 	AddMethodHandlerForClass( &classHandlers, ET_ACTION_SKIP, "TGActionManager::ActionSkipHandler" );
-	AddMethodHandlerForClass( &classHandlers, ET_PLAY_SEQUENCE_ACTION, "TGActionManager::PlaySequenceActionHandler" );
-	AddMethodHandlerForClass( &classHandlers, ET_PLAY_SEQUENCE_ACTION_DELAYED, "TGActionManager::PlaySequenceActionDelayedHandler" );
+	AddMethodHandlerForClass( &classHandlers, ET_SEQUENCE_PLAY_ACTION, "TGActionManager::PlaySequenceActionHandler" );
+	AddMethodHandlerForClass( &classHandlers, ET_SEQUENCE_PLAY_ACTION_DELAYED, "TGActionManager::PlaySequenceActionDelayedHandler" );
 }
 
 /*
 ================
 TGActionManager::ActionCompletedHandler
+
+ET_ACTION_COMPLETED: the event's action has completed.
 ================
 */
 // FUNCTION: STBC 0x006ff2d0
@@ -748,6 +778,8 @@ void TGActionManager::ActionCompletedHandler( TGEvent *event ) {
 /*
 ================
 TGActionManager::ActionSkipHandler
+
+ET_ACTION_SKIP: the event's action is skipped.
 ================
 */
 // FUNCTION: STBC 0x006ff2f0
@@ -761,6 +793,8 @@ void TGActionManager::ActionSkipHandler( TGEvent *event ) {
 /*
 ================
 TGActionManager::PlaySequenceActionHandler
+
+A sequence starts its action now.
 ================
 */
 // FUNCTION: STBC 0x006ff310
@@ -776,7 +810,7 @@ void TGActionManager::PlaySequenceActionHandler( TGEvent *event ) {
 TGActionManager::PlaySequenceActionDelayedHandler
 
 Starts the action after the event's delay: a timer sends the manager an
-ET_PLAY_SEQUENCE_ACTION for it then. The action's sequence keeps the
+ET_SEQUENCE_PLAY_ACTION for it then. The action's sequence keeps the
 timer's ID, to kill it with the sequence.
 ================
 */
@@ -790,7 +824,7 @@ void TGActionManager::PlaySequenceActionDelayedHandler( TGEvent *event ) {
 
 	TGTimer *timer = new TGTimer;
 	TGSequenceEvent *playEvent = new TGSequenceEvent;
-	playEvent->SetEventType( ET_PLAY_SEQUENCE_ACTION );
+	playEvent->SetEventType( ET_SEQUENCE_PLAY_ACTION );
 	playEvent->SetDestination( this );
 	playEvent->SetObjPtr( action );
 	if ( action->IsUseRealTime() ) {
@@ -870,6 +904,9 @@ bool TGActionManager::UnSerialize( TGStream *stream ) {
 /*
 ================
 TGActionManager::RestartLoadedActions
+
+After a load: restarts the playing actions, sounds excepted, from the
+times they were saved with.
 ================
 */
 // FUNCTION: STBC 0x006ff540
@@ -911,6 +948,9 @@ void TGActionManager::AbortAllActions( void ) {
 /*
 ================
 TGActionManager::SkipActionsFor
+
+Skips every action that plays on the node; skipping one changes the
+records, so the scan starts again after each.
 ================
 */
 // FUNCTION: STBC 0x006ff5d0
@@ -933,6 +973,8 @@ void TGActionManager::SkipActionsFor( TGAnimNode *node ) {
 /*
 ================
 TGActionManager::ForgetAllActions
+
+Before a load: forgets the records without deleting them.
 ================
 */
 // FUNCTION: STBC 0x006ff620

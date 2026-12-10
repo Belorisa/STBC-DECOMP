@@ -327,18 +327,18 @@ tile size, to the tile number without.
 ================
 */
 // FUNCTION: STBC 0x0053a930
-// PARKED: register residue: ESI and EDI swapped (this and the texture coordinates), and the bounds copy alternates its registers the other way; calls, CFG and operands match (GetBounds and a direct copy tried)
+// PARKED: register: the final TexturesChanged reloads the poly's batch into ecx, retail eax (one temp of the inline IncRevisionID chain; c2trace --regs gives the rest retail's registers)
 void STTiledIcon::Layout( void ) {
 	TGIcon::Layout();
-	TGIconPoly *poly = iconPoly;
+	TGIconPoly *poly = GetIconPoly();
 	if ( poly != NULL ) {
 		NiPoint2 *coords = poly->GetTextureCoords();
 		TGRect rect;
-		TGIconGroup *iconGroup = g_kIconManager.GetIconGroup( iconGroupName );
+		TGIconGroup *iconGroup = g_kIconManager.GetIconGroup( GetIconGroupName() );
 		GetBounds( &rect );
 		if ( IsTiling( DIRECTION_X ) == true ) {
 			if ( IsTileSize( DIRECTION_X ) == true ) {
-				float iconWidth = iconGroup->GetIconScreenWidth( iconNum );
+				float iconWidth = iconGroup->GetIconScreenWidth( GetIconNum() );
 				float repeatU = ( rect.GetRight() - rect.GetLeft() ) / iconWidth;
 				float sizeU = coords[2].x - coords[0].x;
 				// The repeat less the span, times the span: what the right edge moves by.
@@ -352,7 +352,7 @@ void STTiledIcon::Layout( void ) {
 		}
 		if ( IsTiling( DIRECTION_Y ) == true ) {
 			if ( IsTileSize( DIRECTION_Y ) == true ) {
-				float iconHeight = iconGroup->GetIconScreenHeight( iconNum );
+				float iconHeight = iconGroup->GetIconScreenHeight( GetIconNum() );
 				float repeatV = ( rect.GetBottom() - rect.GetTop() ) / iconHeight;
 				float sizeV = coords[2].y - coords[0].y;
 				float extraV = ( repeatV - sizeV ) * sizeV;
@@ -363,7 +363,7 @@ void STTiledIcon::Layout( void ) {
 				coords[2].y = tileNumY;
 			}
 		}
-		poly->batch->shape->GetShapeData()->IncRevisionID();
+		poly->TexturesChanged();
 	}
 }
 

@@ -67,7 +67,7 @@ protected:
 	// the key of a texture of the description, sized by its bytes per
 	// pixel where PrepareTextureForLoading uses the format's bias; nothing in retail
 	// calls it
-	unsigned int			CreateTextureFormatIDFromSurfaceDesc( const DDSURFACEDESC2 &desc );
+	unsigned int			CreateTextureFormatIDFromSurfaceDesc( DDSURFACEDESC2 &desc );
 
 	// makes or refills the texture of an image from its surface (DamageTool.exe's name)
 	bool					GetDestinationTextureSurface( NiDDImage *image, IDirectDrawSurface7 *surface, DDSURFACEDESC2 &desc, unsigned int key,
@@ -115,7 +115,7 @@ protected:
 
 	// takes an entry from the free list, allocating a block when it is
 	// empty, for an image in a table (DamageTool.exe's name)
-	_DPSetupTexture *		TextureAllocTexture( NiDDImage *image, unsigned int key, unsigned int table );
+	_DPSetupTexture *		TextureAllocTexture( NiDDImage *image, unsigned int key, int table );
 public:
 
 	// links an entry at the end of its bucket (name invented)
@@ -139,7 +139,7 @@ public:
 	// the manager of a DirectDraw object, shared when the renderer asks for
 	// multitexturing (DamageTool.exe's name)
 	static D3DLRUTextureManager *	Create( bool multitexture, bool trueColor, IDirectDraw7 *directDraw,
-											IDirect3DDevice7 *device, const D3DDEVICEDESC7 *deviceDesc, bool hardware );
+											IDirect3DDevice7 *device, D3DDEVICEDESC7 &deviceDesc, bool hardware );
 
 protected:
 	// finds the device's format of each kind, keeping and registering it;
@@ -152,7 +152,7 @@ public:
 	// makes a manager; cdecl (DamageTool.exe's name, after its "Attempting to create
 	// texture manager" message)
 	static D3DLRUTextureManager *	Create( bool multitexture, bool trueColor, IDirectDraw7 *directDraw,
-												   IDirect3DDevice7 *device, const D3DDEVICEDESC7 *deviceDesc );
+												   IDirect3DDevice7 *device, D3DDEVICEDESC7 &deviceDesc );
 
 	// the managers of each DirectDraw object, by Create's last argument;
 	// D3DTextureManager's destructor (0x7D46A0) removes a manager from both

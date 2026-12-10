@@ -168,7 +168,7 @@ public:
 	float	GetSFXVolume( void ) { return sfxVolume; }
 	float	GetMasterVolume( void ) { return masterVolume; }
 	void	SetEnabled( bool enabled_ ) { enabled = enabled_; }
-	bool	IsEnabled( void ) { return unknown1C && enabled; }
+	bool	IsEnabled( void ) { return started && enabled; }
 
 	// Forgets the sound slots without deleting them, before a saved game is
 	// loaded (invented name, after TGEventManager::ForgetAll).
@@ -203,7 +203,7 @@ protected:
 
 	char *			redistDirectory;			// 0x14 owned copy
 	void *			hWnd;						// 0x18
-	bool			unknown1C;					// 0x1C Startup's result
+	bool			started;					// 0x1C Startup's result (name invented)
 	bool			enabled;					// 0x1D Startup's result; nothing plays until it is set
 	bool			providersOpen;				// 0x1E
 	float			masterVolume;				// 0x20 0 to 1
@@ -250,14 +250,16 @@ extern TGSoundManager	g_kSoundManager;
 
 // A .data int, 0 at first, that the sound code (TGSound::PlayAndNotify
 // 0x70BA60, 0x711230) reads; ShipClass::InitObject copies it. The ID of
-// no playing sound: TGSound's constructor sets it, and the slot of it is
-// none. Its owner is open.
-extern const int	unknown896A9C;
+// no playing sound (the App module's SWIG constant PSID_INVALID, whose
+// table entry reads this global): TGSound's constructor sets it, and the
+// slot of it is none. Its owner is open.
+extern const int	PSID_INVALID;
 // The ID of the first slot of the first round (1), the slots at first (32)
-// and the rate at which the effects' factor moves (5 per second); read
-// from memory as unknown896A9C is.
-extern const unsigned long	unknown896AA0;
-extern const int		unknown896AA4;
+// (both names are the App module's SWIG constants) and the rate at which
+// the effects' factor moves (5 per second); read from memory as
+// PSID_INVALID is.
+extern const unsigned long	PSID_BASE_OFFSET;
+extern const int		DEFAULT_MAX_SOUNDS_AT_ONCE;
 extern const float	unknown896A98;
 
 #endif /* !__TGSOUNDMANAGER_H__ */

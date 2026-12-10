@@ -143,7 +143,7 @@
 // FUNCTION: STBC 0x004107b0 _$E172
 // FUNCTION: STBC 0x004107c0 _$E171
 // FUNCTION: STBC 0x004126a0 _$E324
-// FUNCTION: STBC 0x004128a0 _$E561
+// FUNCTION: STBC 0x004128a0 _$E562
 // FUNCTION: STBC 0x004126b0 _$E323
 // FUNCTION: STBC 0x00412700 _$E177
 // FUNCTION: STBC 0x00412710 _$E176
@@ -223,14 +223,14 @@
 // FUNCTION: STBC 0x00417520 _$E434
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x0040cc30 _$E550
-// FUNCTION: STBC 0x0040cc40 _$E546
-// FUNCTION: STBC 0x0040cc50 _$E549
-// FUNCTION: STBC 0x0040cc60 _$E547
+// FUNCTION: STBC 0x0040cc30 _$E551
+// FUNCTION: STBC 0x0040cc40 _$E547
+// FUNCTION: STBC 0x0040cc50 _$E550
+// FUNCTION: STBC 0x0040cc60 _$E548
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00417cb0 _$E570
-// FUNCTION: STBC 0x00417cd0 _$E569
+// FUNCTION: STBC 0x00417cb0 _$E571
+// FUNCTION: STBC 0x00417cd0 _$E570
 // DATA: STBC 0x0097e7c0
 TGEventHandlerTable SetClass::classHandlers;
 
@@ -255,10 +255,10 @@ SetClass *SetClass::Cast( TGObject *object ) {
 	return NULL;
 }
 
-// FUNCTION: STBC 0x0040ccb0 _$E555
-// FUNCTION: STBC 0x0040ccc0 _$E552
-// FUNCTION: STBC 0x0040ccd0 _$E554
-// FUNCTION: STBC 0x0040cce0 _$E553
+// FUNCTION: STBC 0x0040ccb0 _$E556
+// FUNCTION: STBC 0x0040ccc0 _$E553
+// FUNCTION: STBC 0x0040ccd0 _$E555
+// FUNCTION: STBC 0x0040cce0 _$E554
 // DATA: STBC 0x0097e91c
 // The glow while it is enabled and the card can draw it. A file-scope static:
 // its exit destructor (0x40CCE0) has no guard, which a class static's has.
@@ -277,8 +277,8 @@ bool SetClass::glowEnabled;
 bool SetClass::splitLargeZRenders = true;
 
 // The nearest an engine sound is at full volume: an eighth of its range (invented name).
-// FUNCTION: STBC 0x0040cd10 _$E557
-// FUNCTION: STBC 0x0040cd00 _$E558
+// FUNCTION: STBC 0x0040cd10 _$E558
+// FUNCTION: STBC 0x0040cd00 _$E559
 // DATA: STBC 0x0097e780
 static float engineSoundMinDistance = ENGINE_SOUND_RANGE * 0.125f;
 
@@ -1100,7 +1100,7 @@ through the event queue.
 void SetClass::DeleteObjectFromSet( long id ) {
 	ObjectClass *object = RemoveObjectFromSet( id );
 	TGEvent *event = new TGEvent;
-	event->SetEventType( ET_DELETE_ME_STAGE_1 );
+	event->SetEventType( ET_DELETE_OBJECT_PUBLIC );
 	event->SetDestination( object );
 	g_kEventManager.AddEvent( event );
 }
@@ -1201,7 +1201,7 @@ PyObject *SetClass_GetTargetableObjects( PyObject *self, PyObject *args ) {
 		}
 		PyObject *tuple = PyTuple_New( count );
 		while ( --count >= 0 ) {
-			PyTuple_SetItem( tuple, count, objects[count]->VirtualSlot08() );
+			PyTuple_SetItem( tuple, count, objects[count]->GetPythonInstance() );
 		}
 		delete [] objects;
 		return tuple;
@@ -1622,7 +1622,7 @@ Asks the renderer for its counts of the frame drawn, and drops them
 */
 static inline void ReadRenderStats( void ) {
 	unsigned int unused1, unused2, unused3, unused4, unused5;
-	UtopiaApp::GetRenderer()->GetTextureStats( &unused1, &unused2, &unused3, &unused4, &unused5 );
+	UtopiaApp::GetRenderer()->GetTextureStats( unused1, unused2, unused3, unused4, unused5 );
 }
 
 /*
@@ -1909,7 +1909,7 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 	}
 
 	// wait until the back buffer is free
-	if ( clearBackBuffer && camera->GetRenderer() != NULL ) {
+	if ( clearBackBuffer == true && camera->GetRenderer() != NULL ) {
 		NiPointer<NiImage> image = (NiImage *)camera->GetRenderer()->GetBuffer( 1 );
 		NiPointer<NiDDBufferImage> bufferImage = NiDynamicCast( NiDDBufferImage, image );
 		IDirectDrawSurface7 *surface;
@@ -2174,7 +2174,7 @@ void SetClass::DeleteCameraFromSet( char *name_ ) {
 	if ( camera != NULL ) {
 		RemoveCameraFromSet( name_ );
 		TGEvent *event = new TGEvent;
-		event->SetEventType( ET_DELETE_ME_STAGE_1 );
+		event->SetEventType( ET_DELETE_OBJECT_PUBLIC );
 		event->SetDestination( camera );
 		g_kEventManager.AddEvent( event );
 	}
@@ -2310,12 +2310,13 @@ bool SetClass::CreatePointLight( float x, float y, float z, float red, float gre
 SetClass::CreateSpotLight
 
 Creates a spot light at the location under the name and adds it to the
-set; false when the name is taken. The twelfth argument is not used.
+set; false when the name is taken. The exponent is not used (its name
+invented, after NiSpotLight's spot exponent, which follows the angle).
 ================
 */
 // FUNCTION: STBC 0x004132a0
 bool SetClass::CreateSpotLight( float x, float y, float z, float red, float green, float blue, float dimmer, float directionX,
-								float directionY, float directionZ, float angle, float unknown12, char *name_ ) {
+								float directionY, float directionZ, float angle, float exponent, char *name_ ) {
 	if ( name_ != NULL ) {
 		long id;
 		if ( objectIDs.GetAt( name_, id ) ) {
@@ -2741,7 +2742,7 @@ or, in a place-by-direction mode, from where the mode puts it.
 ================
 */
 // FUNCTION: STBC 0x00414270
-// PARKED: inline budget: retail expands the first UnitCross's cross product and Length inline and calls its operator/ and zero constructor out of line, and the second UnitCross's constructor, Length, operator/ and the assignment all out of line (a frame 12 bytes larger); this build spends the budget differently
+// PARKED: inline budget: retail expands the first UnitCross's cross product and Length (here Length gets a share of 82, needs 104) and calls its operator/ and zero constructor; the second UnitCross and up's assignment are out of line (here operator= keeps 59 units, needs under 57); right still gets its quotient in place, as retail
 void SetClass::LookAtObject( ObjectClass *object ) {
 	NiBound bound;
 	CameraObjectClass *camera = GetActiveCamera();
@@ -2753,11 +2754,12 @@ void SetClass::LookAtObject( ObjectClass *object ) {
 	if ( mode != NULL ) {
 		position = mode->GetLookAtPosition( target );
 	}
-	NiPoint3 forward = target - position;
+	NiPoint3 forward;
+	forward = target - position;
 	forward.Unitize();
 	NiPoint3 right;
-	right = forward.UnitCross( NiPoint3::UNIT_Z );
 	NiPoint3 up;
+	right = forward.UnitCross( NiPoint3::UNIT_Z );
 	up = right.UnitCross( forward );
 	camera->LookToward( &forward, &up, 1.0f );
 }
@@ -2848,8 +2850,8 @@ bool SetClass::Serialize( TGStream *stream ) {
 	TGObject::Log( text );
 	for ( i = backdropRoot->GetChildCount() - 1; i >= 0; i-- ) {
 		NiAVObject *child = backdropRoot->GetAt( i );
-		NiTListIterator pos = backdrops.GetHeadPos();
 		if ( child != NULL ) {
+			NiTListIterator pos = backdrops.GetHeadPos();
 			while ( pos != NULL ) {
 				Backdrop *backdrop = (Backdrop *)backdrops.GetNext( pos );
 				if ( backdrop->GetNode() == child ) {
@@ -2919,7 +2921,7 @@ bool SetClass::Serialize( TGStream *stream ) {
 	stream->WriteBool( updateEnabled == true );
 	if ( proximityManager != NULL ) {
 		stream->WriteBool( true );
-		proximityManager->VirtualSlot00( stream );
+		proximityManager->Serialize( stream );
 	} else {
 		stream->WriteBool( false );
 	}
@@ -3224,7 +3226,7 @@ void SetClass::Restore( void ) {
 	for ( i = 0; i < count; i++ ) {
 		if ( lightItems[i] != NULL ) {
 			lightItems[i]->SetContainingSet( this );
-			lightItems[i]->VirtualSlot50();
+			lightItems[i]->FixUpIlluminatedObjects();
 		}
 	}
 
@@ -3274,7 +3276,7 @@ PyObject *SetClass_GetClassObjectList( PyObject *self, PyObject *args ) {
 			BaseObjectClass **objects = set->objectTable.GetObjects( type, &count );
 			NiTList<PyObject *> instances( 2 );
 			for ( int i = 0; i < count; i++ ) {
-				PyObject *object = objects[i]->VirtualSlot08();
+				PyObject *object = objects[i]->GetPythonInstance();
 				if ( object != NULL ) {
 					if ( object != Py_None ) {
 						instances.AddTail( object );
@@ -3322,7 +3324,7 @@ PyObject *SetClass_GetNavPoints( PyObject *self, PyObject *args ) {
 			int index = 0;
 			for ( i = 0; i < count; i++ ) {
 				if ( placements[i]->IsNavPoint() ) {
-					PyTuple_SetItem( tuple, index++, placements[i]->VirtualSlot08() );
+					PyTuple_SetItem( tuple, index++, placements[i]->GetPythonInstance() );
 				}
 			}
 			return tuple;

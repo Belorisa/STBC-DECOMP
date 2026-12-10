@@ -150,9 +150,10 @@ public:
 	// after PhaserBank's).
 	float			CalculateDamage( float time, float distance );
 	// Nothing in retail calls it: close to CalculateDamage run backwards, the
-	// damage per unit of time and condition at full reach (placeholder name;
-	// the parameters' names are guesses).
-	float			Unknown580FC0( float damage, float time );
+	// damage per unit of time and condition at full reach, which is the maximum
+	// damage CalculateDamage starts from (name invented; the parameters' names
+	// are guesses).
+	float			CalculateMaxDamage( float damage, float time );
 	// Finds what the beam hits along its length, moves the hit lights and
 	// events to it, and works the system's mode on it (invented name).
 	void			UpdateTarget( float time );

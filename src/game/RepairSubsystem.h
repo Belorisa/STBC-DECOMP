@@ -67,12 +67,13 @@ public:
 	bool	AddSubsystem( ShipSubsystem * );
 	void	AddToRepairList( ShipSubsystem *, bool );
 	bool	IsBeingRepaired( ShipSubsystem * );
-	// Updates the repair pane's areas, when there is a pane (invented name).
-	void	Unknown565D30( void );
+	// Updates the repair pane's areas, when there is a pane (name invented).
+	void	UpdateRepairPane( void );
 	// Move the subsystem one place towards the front, or the end, of the
-	// repair list; unreferenced (invented names).
-	void	Unknown565600( ShipSubsystem *subsystem );
-	void	Unknown565750( ShipSubsystem *subsystem );
+	// repair list; unreferenced (names invented, after
+	// HandleIncreasePriorityEvent, which moves one to the front).
+	void	IncreasePriority( ShipSubsystem *subsystem );
+	void	DecreasePriority( ShipSubsystem *subsystem );
 	// The subsystems being repaired, first to last; EngRepairPane lists
 	// them (invented name).
 	NiTList<ShipSubsystem *> *	GetRepairList( void ) { return &repairList; }

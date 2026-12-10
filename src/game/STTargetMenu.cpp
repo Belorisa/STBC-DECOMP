@@ -267,7 +267,7 @@ STTargetMenu::ProcessCallback
 */
 // FUNCTION: STBC 0x00537f40
 void STTargetMenu::ProcessCallback( double time, void *data ) {
-	( (STTargetMenu *)data )->Unknown538C80();
+	( (STTargetMenu *)data )->Refresh();
 }
 
 /*
@@ -791,7 +791,7 @@ Rebuilds the items of the object's menu.
 void STTargetMenu::RebuildShipMenu( ObjectClass *object ) {
 	STSubsystemMenu *menu = STSubsystemMenu::Cast( GetObjectEntry( object ) );
 	if ( menu ) {
-		menu->VirtualSlot115();
+		menu->Rebuild();
 	}
 }
 
@@ -805,7 +805,7 @@ void STTargetMenu::RebuildShipMenus( void ) {
 	for ( int i = 0; i < numTargets; i++ ) {
 		STSubsystemMenu *menu = STSubsystemMenu::Cast( GetNthChild( i ) );
 		if ( menu ) {
-			menu->VirtualSlot115();
+			menu->Rebuild();
 		}
 	}
 }
@@ -829,11 +829,13 @@ int STTargetMenu::FindTarget( ObjectClass *object ) {
 
 /*
 ================
-STTargetMenu::Unknown538C80
+STTargetMenu::Refresh
+
+The process callback's refresh (name invented).
 ================
 */
 // FUNCTION: STBC 0x00538c80
-void STTargetMenu::Unknown538C80( void ) {
+void STTargetMenu::Refresh( void ) {
 	UpdateTargets();
 }
 

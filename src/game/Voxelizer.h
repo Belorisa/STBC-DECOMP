@@ -27,8 +27,10 @@
 	Flush, Finalize and GetDataSizes have no pair and take the DamageTool
 	name of the same role at the same place in its object. ClipPoly,
 	VoxelBspNode, VoxelBspRoot and BoundaryBspsData are classes there.
-	Where the parameter lists differ (the planes passed down, int offsets
-	for DamageTool's void * and unsigned int), they stay fitted to retail.
+	The parameter and return types and the const members are its symbols'
+	(void * blocks, unsigned int offsets and node indices); where the
+	parameter lists differ (the planes passed down), they stay fitted to
+	retail.
 	VoxelizerCellBlock is invented.
 
 	A BinaryVoxelizer is 0x5C bytes, built by 0x4AE900 and destroyed by
@@ -99,7 +101,7 @@ public:
 		// the bytes a NiBinaryVoxelData::Inside of count runs takes
 		unsigned int		GetSize( int spanCount ) const;
 		// writes the row as a NiBinaryVoxelData::Inside at offset in the block, and moves offset past it
-		void				Collect( char *block, int &offset );
+		void				Collect( void *block, unsigned int &offset );
 
 		int					count;			// 0x04 runs
 		InsideChunk *		head;			// 0x08 owned
@@ -152,7 +154,7 @@ public:
 		void				PackSelf( NiBinaryVoxelData::VoxelPackedBsp *node, NiPlane *planes_ );
 		// numbers the subtrees from next on, children before their parents,
 		// and writes them into nodes
-		void				PackNodes( NiBinaryVoxelData::VoxelPackedBsp *nodes, int &next, NiPlane *planes_ );
+		void				PackNodes( NiBinaryVoxelData::VoxelPackedBsp *nodes, unsigned int &next, NiPlane *planes_ );
 		// the nodes of the subtree, this one included
 		int					CountNodes();
 		// whether the point is behind the planes down to an empty side
@@ -195,11 +197,11 @@ public:
 
 		void				AddBsp( VoxelBspRoot *tree );
 		// the nodes below the roots
-		int					CountNodes();
+		int					CountNodes() const;
 		// the bytes the trees take in the data's nodes
 		int					GetNodeSize() { int nodes = count; nodes += CountNodes(); return nodes * sizeof( NiBinaryVoxelData::VoxelPackedBsp ); }
 		// writes the roots from next on and their subtrees from nextChild on
-		void				Collect( NiBinaryVoxelData::VoxelPackedBsp *nodes, int &next, int &nextChild, NiPlane *planes_ );
+		void				Collect( NiBinaryVoxelData::VoxelPackedBsp *nodes, unsigned int &next, unsigned int &nextChild, NiPlane *planes_ );
 	};
 
 	// One row's runs of surface cells, with the trees of each run's cells.
@@ -216,12 +218,12 @@ public:
 		// appends the run from start up to end with the trees of its cells
 		void				AddBoundaryRange( unsigned short start, unsigned short end, BoundaryBspsData *cells );
 		// the bytes the trees of all runs take in the data's nodes
-		int					GetBspSize();
+		unsigned int		GetBspSize() const;
 		// writes the trees of all runs, the roots of each run from next on
-		void				CollectBsps( NiBinaryVoxelData::VoxelPackedBsp *nodes, int &next, NiPlane *planes_ );
+		void				CollectBsps( NiBinaryVoxelData::VoxelPackedBsp *nodes, unsigned int &next, NiPlane *planes_ );
 		// writes the row as a NiBinaryVoxelData::Boundary at offset in the block, and
 		// moves offset past it
-		void				Collect( char *block, int &offset );
+		void				Collect( void *block, unsigned int &offset );
 
 		VoxelizerCellBlock *	cellHead;	// 0x1C owned
 		VoxelizerCellBlock *	cellTail;	// 0x20 the block being filled
@@ -254,19 +256,22 @@ public:
 protected:
 		// the written rows' offsets in the data's block, in order; returns
 		// their count
-		int					CollectInsideEntries( int *offsets ) const;
-		int					CollectBoundaryEntries( int *offsets ) const;
+		int					CollectInsideEntries( NiBinaryVoxelData::Slice::InsideEntry *entries ) const;
+		int					CollectBoundaryEntries( NiBinaryVoxelData::Slice::BoundaryEntry *entries ) const;
 		// the runs of consecutive y among count rows from block on
 		int					CountSliceRanges( const SliceChunk *block, int count ) const;
-		int					CountInsideSliceRanges() const;
+		// declared surface first: GetSize sums the two calls and calls the
+		// inside count first, the order C2's operand sort gives two
+		// same-shaped calls by their front-end symbol numbers
 		int					CountBoundarySliceRanges() const;
+		int					CountInsideSliceRanges() const;
 		// fills runs with the runs of consecutive y; returns their count
 		int					CollectInsideSliceRanges( NiBinaryVoxelData::Slice::Range *runs ) const;
 		int					CollectBoundarySliceRanges( NiBinaryVoxelData::Slice::Range *runs ) const;
 public:
 
 		// writes the trees of every surface row
-		void				CollectBsps( NiBinaryVoxelData::VoxelPackedBsp *nodes, int &next, NiPlane *planes_ );
+		void				CollectBsps( void *nodes, unsigned int &next, NiPlane *planes_ ) const;
 		// the bytes of the solid rows not counted yet, which are then marked
 		unsigned int		GetInsideSize() const;
 		// the same for the surface rows, with the bytes of their trees
@@ -279,8 +284,8 @@ public:
 		// the bytes the slice takes in the data's block
 		unsigned int		GetSize() const;
 		// writes the rows not written yet at offset in the block
-		void				CollectInsides( char *block, int &offset_ );
-		void				CollectBoundaries( char *block, int &offset_ );
+		void				CollectInsides( void *block, unsigned int &offset_ ) const;
+		void				CollectBoundaries( void *block, unsigned int &offset_ ) const;
 		// writes the slice's runs and row offsets; returns the bytes written
 		unsigned int		Convert( NiBinaryVoxelData::Slice *slice ) const;
 

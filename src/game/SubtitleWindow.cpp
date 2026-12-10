@@ -544,7 +544,7 @@ long SubtitleWindow::AddParagraph( TGParagraph *paragraph ) {
 	if ( lines.GetSize() == 0 ) {
 		linePane->Resize( width, 0.0f );
 	}
-	linePane->InsertChild( 0x7FFFFFFF, paragraph, widthMinusTextWidth * 0.5f, linePane->GetHeight(), false );
+	linePane->InsertChild( BIGGEST_POSITIVE_INT, paragraph, widthMinusTextWidth * 0.5f, linePane->GetHeight(), false );
 	lines.Add( paragraph );
 	if ( on ) {
 		OptionsWindow *options = (OptionsWindow *)TopWindow::topWindow->FindMainWindow( MWT_OPTIONS );

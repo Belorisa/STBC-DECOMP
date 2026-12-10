@@ -37,11 +37,11 @@ class Backdrop;
 class BackdropSphere;
 class TGStringDialog;
 
-// The background editor's menu event (no SWIG constant names it).
-#define ET_BACKGROUND_EDITOR_MENU	0x8000C0	// invented name
+// The background editor's menu event (the App module's SWIG constant).
+#define ET_BACKGROUND_MENU	0x8000C0
 
 // The entries of the background editor's menu (the values of its
-// ET_BACKGROUND_EDITOR_MENU events; the labels of CreateMenu).
+// ET_BACKGROUND_MENU events; the labels of CreateMenu).
 enum backgroundEditorMenu_t {
 	BEM_CREATE_BACKDROP,		// "Create Backdrop"
 	BEM_SAVE,					// no menu entry sends it

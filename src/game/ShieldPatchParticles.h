@@ -104,10 +104,10 @@ public:
 
 	// Lights a patch facing the direction at the time, of the size (the
 	// effect level's texels) and scale; a free patch is reused, else a
-	// new one is attached (invented name).
-	void			Unknown4E9FB0( float time, NiPoint3 direction, int size, float scale );
-	// Clears the patches that face the direction (invented name).
-	void			Unknown4EA170( const NiPoint3 &direction );
+	// new one is attached (name invented).
+	void			AddPatch( float time, NiPoint3 direction, int size, float scale );
+	// Clears the patches that face the direction (name invented).
+	void			ClearPatches( const NiPoint3 &direction );
 
 	// Nothing calls the two (invented names).
 	bool			Save( TGStream *stream );

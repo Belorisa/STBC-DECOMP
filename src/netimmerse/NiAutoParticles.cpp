@@ -76,7 +76,7 @@ NiAutoNormalParticles::NiAutoNormalParticles( NiAutoNormalParticlesData *data ) 
 NiAutoNormalParticles::NiAutoNormalParticles
 ================
 */
-// FUNCTION: STBC 0x7F5F40 ??0NiAutoNormalParticles@@QAE@XZ
+// FUNCTION: STBC 0x7F5F40 ??0NiAutoNormalParticles@@IAE@XZ
 NiAutoNormalParticles::NiAutoNormalParticles() {
 }
 

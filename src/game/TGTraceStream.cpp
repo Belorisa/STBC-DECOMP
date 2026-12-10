@@ -277,7 +277,6 @@ cut in place while it is read and put back after.
 ================
 */
 // FUNCTION: STBC 0x00722f10
-// DRAFT: register allocation: retail keeps count in the list parameter's slot and comma in ebx; the DebugWindow and Console news share one tail
 void TGTraceStream::SetOutputs( char *list ) {
 	int count = 0;
 	numOutputs = 0;
@@ -311,8 +310,9 @@ void TGTraceStream::SetOutputs( char *list ) {
 			char *open = strchr( name, '(' );
 			char *close = strchr( name, ')' );
 			if ( open && close ) {
+				char *fileName = open + 1;
 				*close = '\0';
-				outputs[count++] = new TGLogFileOutput( open + 1 );
+				outputs[count++] = new TGLogFileOutput( fileName );
 				*close = ')';
 			}
 		} else if ( strncmp( name, "Console", strlen( "Console" ) ) == 0 ) {
@@ -322,9 +322,11 @@ void TGTraceStream::SetOutputs( char *list ) {
 			char *colon = strchr( name, ':' );
 			char *close = strchr( name, ')' );
 			if ( open && colon && close ) {
+				char *module = open + 1;
+				char *function = colon + 1;
 				*colon = '\0';
 				*close = '\0';
-				outputs[count++] = new TGPythonFuncOutput( open + 1, colon + 1 );
+				outputs[count++] = new TGPythonFuncOutput( module, function );
 				*colon = ':';
 				*close = ')';
 			}

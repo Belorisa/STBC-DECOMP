@@ -63,7 +63,9 @@ public:
 
 							NiLines( unsigned short vertexCount_, NiPoint3 *vertices_, NiColorA *colors_, NiPoint2 *textures_, bool *flags_ );
 							NiLines( NiLinesData *data );
+protected:
 							NiLines();
+public:
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );

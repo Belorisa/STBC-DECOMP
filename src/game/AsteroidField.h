@@ -31,14 +31,14 @@ struct AsteroidTileSlot;
 struct AsteroidTileEntry {
 	AsteroidTile *		tile;		// 0x00 the pooled tile object (0x84 bytes, CreateTile's)
 	AsteroidTileSlot *	slot;		// 0x04 the slot it is placed in, or NULL
-	bool				unknown08;	// 0x08
+	bool				kept;	// 0x08 a slot that loses its ships only hides the tile (UpdateSlot), and FindUnplacedTile skips it; nothing in retail sets it (name invented)
 };
 
 // A place around the field's centre that a tile can occupy (invented name);
 // the field's slot list at 0x90 owns them.
 struct AsteroidTileSlot {
 	AsteroidTileEntry *	entry;		// 0x00 the tile placed here, or NULL
-	bool				unknown04;	// 0x04
+	bool				shipNear;	// 0x04 a ship of the field was near the slot at its last update (UpdateSlot; name invented)
 	NiPoint3			offset;		// 0x08 from the field's centre
 };
 
@@ -111,13 +111,13 @@ public:
 	float			GetAsteroidSizeFactor( void ) { return asteroidSizeFactor; }
 
 protected:
-	float			unknown68;				// 0x68 added to the outer radius for the proximity check
+	float			nearMargin;				// 0x68 added to the outer radius for the proximity check, and in IsShipNearSlot's reach (name invented)
 	float			outerFieldRadius;		// 0x6C
 	float			innerFieldRadius;		// 0x70
 	ProximityCheck *	proximityCheck;		// 0x74 its radius follows the outer radius; built by the event handler 0x419F00 (invented name)
 	NiTArray<AsteroidTileEntry *>	tiles;	// 0x78 every tile made, placed or not (invented name)
 	NiTArray<AsteroidTileSlot *>	slots;	// 0x90 (invented name)
-	NiTList<ShipClass *>	unknownA8;		// 0xA8 the ships inside the proximity check (HandleProximityEvent); each is tested against the slots (IsShipNearSlot). Its AddTail/AddHead call AllocNode 0x417BF0, SetClass::UpdateEngineSounds's NiTList<ShipClass *> copy
+	NiTList<ShipClass *>	shipsInRange;		// 0xA8 the ships inside the proximity check (HandleProximityEvent) (name invented); each is tested against the slots (IsShipNearSlot). Its AddTail/AddHead call AllocNode 0x417BF0, SetClass::UpdateEngineSounds's NiTList<ShipClass *> copy
 	int				unknownC0;				// 0xC0
 	int				tilesAcross;			// 0xC4 tiles across the inner field: GetTileSize divides its width by it (invented name)
 	int				numAsteroidsPerTile;	// 0xC8

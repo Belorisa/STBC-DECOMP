@@ -125,8 +125,8 @@ public:
 	TGPoint3	GetOrientationForward( void );
 	TGPoint3	GetOrientationUp( void );
 	TGPoint3	GetOrientationRight( void );
-	// Copies the forward and up directions out; unreferenced (invented name).
-	void		Unknown570C30( NiPoint3 *forward, NiPoint3 *up );
+	// Copies the forward and up directions out; unreferenced (name invented).
+	void		GetOrientation( NiPoint3 *forward, NiPoint3 *up );
 	float	GetWidth( void );
 	float	GetLength( void );
 	int	GetPhaserTextureStart( void );
@@ -162,8 +162,8 @@ public:
 	// How much of the full rate a firing bank discharges at, by its system's power level (invented name).
 	float	GetDischargeFactor( void );
 
-	// Puts the bank in the middle of its arc (invented name; ShipClass::SetupProperty calls it).
-	void	Unknown572F00( void );
+	// Puts the bank in the middle of its arc (name invented; ShipClass::SetupProperty calls it).
+	void	CenterOnArc( void );
 
 	// Whether a point is in reach: within the maximum phaser range unless the
 	// bank is already firing, and the ship's power output covers the discharge (invented name).

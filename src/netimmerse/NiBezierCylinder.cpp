@@ -400,11 +400,11 @@ void NiBezierCylinder::TessellateAdaptive( unsigned char level_ ) {
 	unsigned short edgeCount = GetEdgePointCount();	// (name invented; fits the /Od frame order)
 	CreateSets();
 
-	vertexCache.cache->NextStamp();
+	vertexCache->NextStamp();
 	for ( int i = 0; i < 2 * edgeCount; i++ ) {
 		float u = ( i % 2 ) ? 1.0f : 0.0f;
 		float v = i / 2 * rowStep;
-		vertexCache.cache->Set( curvePoints * ( i / 2 ) + ( curvePoints - 1 ) * ( i % 2 ), AddVertex( u, v ) );
+		vertexCache->Set( curvePoints * ( i / 2 ) + ( curvePoints - 1 ) * ( i % 2 ), AddVertex( u, v ) );
 	}
 
 	unsigned short *scratch = new unsigned short[3 * edgeCount];	// (name invented; fits the /Od frame order)
@@ -463,10 +463,10 @@ void NiBezierCylinder::RefineStrip( unsigned char depth, unsigned char level_, u
 		split = true;
 		for ( unsigned int row = 0; row < edgePoints; row++ ) {
 			unsigned short middle = row + 2 * edgePoints;
-			if ( !vertexCache.cache->Get( columns[middle], vertex ) ) {
+			if ( !vertexCache->Get( columns[middle], vertex ) ) {
 				float s = columns[middle] % curvePoints * uStep;
 				float t = row * vStep;
-				vertexCache.cache->Set( columns[middle], AddVertex( s, t ) );
+				vertexCache->Set( columns[middle], AddVertex( s, t ) );
 			}
 		}
 	} else if ( depth >= GetMaxLevel() ) {
@@ -476,10 +476,10 @@ void NiBezierCylinder::RefineStrip( unsigned char depth, unsigned char level_, u
 		for ( row = 0; row < edgePoints; row++ ) {
 			if ( ExceedsFlatnessTolerance( columns[row] % curvePoints, columns[row] / curvePoints, columns[row + edgePoints] % curvePoints, columns[row + edgePoints] / curvePoints ) ) {
 				unsigned short middle = row + 2 * edgePoints;
-				if ( !vertexCache.cache->Get( columns[middle], vertex ) ) {
+				if ( !vertexCache->Get( columns[middle], vertex ) ) {
 					float s = columns[middle] % curvePoints * uStep;
 					float t = row * vStep;
-					vertexCache.cache->Set( columns[middle], AddVertex( s, t ) );
+					vertexCache->Set( columns[middle], AddVertex( s, t ) );
 				}
 			} else {
 				split = false;
@@ -493,10 +493,10 @@ void NiBezierCylinder::RefineStrip( unsigned char depth, unsigned char level_, u
 			for ( back = rows; back > lower; back-- ) {
 				if ( ExceedsFlatnessTolerance( columns[back] % curvePoints, columns[back] / curvePoints, columns[back + edgePoints] % curvePoints, columns[back + edgePoints] / curvePoints ) ) {
 					unsigned short middle = back + 2 * edgePoints;
-					if ( !vertexCache.cache->Get( columns[middle], vertex ) ) {
+					if ( !vertexCache->Get( columns[middle], vertex ) ) {
 						float s = columns[middle] % curvePoints * uStep;
 						float t = back * vStep;
-						vertexCache.cache->Set( columns[middle], AddVertex( s, t ) );
+						vertexCache->Set( columns[middle], AddVertex( s, t ) );
 					}
 				} else {
 					break;
@@ -524,54 +524,54 @@ void NiBezierCylinder::RefineStrip( unsigned char depth, unsigned char level_, u
 		index[4] = i + 2 * edgePoints + 1;
 		index[5] = edgePoints + i + 1;
 		if ( i % 2 ) {
-			vertexCache.cache->Get( columns[index[0]], vertex );
+			vertexCache->Get( columns[index[0]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[1]], vertex );
+			vertexCache->Get( columns[index[1]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[3]], vertex );
+			vertexCache->Get( columns[index[3]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[4]], vertex );
+			vertexCache->Get( columns[index[4]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[3]], vertex );
+			vertexCache->Get( columns[index[3]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[1]], vertex );
+			vertexCache->Get( columns[index[1]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[4]], vertex );
+			vertexCache->Get( columns[index[4]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[1]], vertex );
+			vertexCache->Get( columns[index[1]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[5]], vertex );
+			vertexCache->Get( columns[index[5]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[2]], vertex );
+			vertexCache->Get( columns[index[2]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[5]], vertex );
+			vertexCache->Get( columns[index[5]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[1]], vertex );
+			vertexCache->Get( columns[index[1]], vertex );
 			triangles->Add( vertex );
 		} else {
-			vertexCache.cache->Get( columns[index[3]], vertex );
+			vertexCache->Get( columns[index[3]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[0]], vertex );
+			vertexCache->Get( columns[index[0]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[4]], vertex );
+			vertexCache->Get( columns[index[4]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[1]], vertex );
+			vertexCache->Get( columns[index[1]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[4]], vertex );
+			vertexCache->Get( columns[index[4]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[0]], vertex );
+			vertexCache->Get( columns[index[0]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[1]], vertex );
+			vertexCache->Get( columns[index[1]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[2]], vertex );
+			vertexCache->Get( columns[index[2]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[4]], vertex );
+			vertexCache->Get( columns[index[4]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[5]], vertex );
+			vertexCache->Get( columns[index[5]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[4]], vertex );
+			vertexCache->Get( columns[index[4]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[index[2]], vertex );
+			vertexCache->Get( columns[index[2]], vertex );
 			triangles->Add( vertex );
 		}
 	}
@@ -587,23 +587,23 @@ void NiBezierCylinder::RefineStrip( unsigned char depth, unsigned char level_, u
 			seam[3] = i + 1;
 			seam[4] = i + 2 * edgePoints + 1;
 			seam[5] = edgePoints + i + 1;
-			vertexCache.cache->Get( columns[seam[0]], vertex );
+			vertexCache->Get( columns[seam[0]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[seam[1]], vertex );
+			vertexCache->Get( columns[seam[1]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[seam[3]], vertex );
+			vertexCache->Get( columns[seam[3]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[seam[5]], vertex );
+			vertexCache->Get( columns[seam[5]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[seam[3]], vertex );
+			vertexCache->Get( columns[seam[3]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[seam[1]], vertex );
+			vertexCache->Get( columns[seam[1]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[seam[2]], vertex );
+			vertexCache->Get( columns[seam[2]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[seam[5]], vertex );
+			vertexCache->Get( columns[seam[5]], vertex );
 			triangles->Add( vertex );
-			vertexCache.cache->Get( columns[seam[1]], vertex );
+			vertexCache->Get( columns[seam[1]], vertex );
 			triangles->Add( vertex );
 			i++;
 		}
@@ -616,30 +616,30 @@ void NiBezierCylinder::RefineStrip( unsigned char depth, unsigned char level_, u
 			index[4] = i + 2 * edgePoints + 1;
 			index[5] = edgePoints + i + 1;
 			if ( i % 2 ) {
-				vertexCache.cache->Get( columns[index[0]], vertex );
+				vertexCache->Get( columns[index[0]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[2]], vertex );
+				vertexCache->Get( columns[index[2]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[3]], vertex );
+				vertexCache->Get( columns[index[3]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[5]], vertex );
+				vertexCache->Get( columns[index[5]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[3]], vertex );
+				vertexCache->Get( columns[index[3]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[2]], vertex );
+				vertexCache->Get( columns[index[2]], vertex );
 				triangles->Add( vertex );
 			} else {
-				vertexCache.cache->Get( columns[index[3]], vertex );
+				vertexCache->Get( columns[index[3]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[0]], vertex );
+				vertexCache->Get( columns[index[0]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[5]], vertex );
+				vertexCache->Get( columns[index[5]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[2]], vertex );
+				vertexCache->Get( columns[index[2]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[5]], vertex );
+				vertexCache->Get( columns[index[5]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[0]], vertex );
+				vertexCache->Get( columns[index[0]], vertex );
 				triangles->Add( vertex );
 			}
 		}
@@ -655,23 +655,23 @@ void NiBezierCylinder::RefineStrip( unsigned char depth, unsigned char level_, u
 		seam[3] = i + 1;
 		seam[4] = i + 2 * edgePoints + 1;
 		seam[5] = edgePoints + i + 1;
-		vertexCache.cache->Get( columns[seam[3]], vertex );
+		vertexCache->Get( columns[seam[3]], vertex );
 		triangles->Add( vertex );
-		vertexCache.cache->Get( columns[seam[0]], vertex );
+		vertexCache->Get( columns[seam[0]], vertex );
 		triangles->Add( vertex );
-		vertexCache.cache->Get( columns[seam[4]], vertex );
+		vertexCache->Get( columns[seam[4]], vertex );
 		triangles->Add( vertex );
-		vertexCache.cache->Get( columns[seam[2]], vertex );
+		vertexCache->Get( columns[seam[2]], vertex );
 		triangles->Add( vertex );
-		vertexCache.cache->Get( columns[seam[4]], vertex );
+		vertexCache->Get( columns[seam[4]], vertex );
 		triangles->Add( vertex );
-		vertexCache.cache->Get( columns[seam[0]], vertex );
+		vertexCache->Get( columns[seam[0]], vertex );
 		triangles->Add( vertex );
-		vertexCache.cache->Get( columns[seam[5]], vertex );
+		vertexCache->Get( columns[seam[5]], vertex );
 		triangles->Add( vertex );
-		vertexCache.cache->Get( columns[seam[4]], vertex );
+		vertexCache->Get( columns[seam[4]], vertex );
 		triangles->Add( vertex );
-		vertexCache.cache->Get( columns[seam[2]], vertex );
+		vertexCache->Get( columns[seam[2]], vertex );
 		triangles->Add( vertex );
 		i++;
 		for ( ; i < rows; i++ ) {
@@ -683,54 +683,54 @@ void NiBezierCylinder::RefineStrip( unsigned char depth, unsigned char level_, u
 			index[4] = i + 2 * edgePoints + 1;
 			index[5] = edgePoints + i + 1;
 			if ( i % 2 ) {
-				vertexCache.cache->Get( columns[index[0]], vertex );
+				vertexCache->Get( columns[index[0]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[1]], vertex );
+				vertexCache->Get( columns[index[1]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[3]], vertex );
+				vertexCache->Get( columns[index[3]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[4]], vertex );
+				vertexCache->Get( columns[index[4]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[3]], vertex );
+				vertexCache->Get( columns[index[3]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[1]], vertex );
+				vertexCache->Get( columns[index[1]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[4]], vertex );
+				vertexCache->Get( columns[index[4]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[1]], vertex );
+				vertexCache->Get( columns[index[1]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[5]], vertex );
+				vertexCache->Get( columns[index[5]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[2]], vertex );
+				vertexCache->Get( columns[index[2]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[5]], vertex );
+				vertexCache->Get( columns[index[5]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[1]], vertex );
+				vertexCache->Get( columns[index[1]], vertex );
 				triangles->Add( vertex );
 			} else {
-				vertexCache.cache->Get( columns[index[3]], vertex );
+				vertexCache->Get( columns[index[3]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[0]], vertex );
+				vertexCache->Get( columns[index[0]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[4]], vertex );
+				vertexCache->Get( columns[index[4]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[1]], vertex );
+				vertexCache->Get( columns[index[1]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[4]], vertex );
+				vertexCache->Get( columns[index[4]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[0]], vertex );
+				vertexCache->Get( columns[index[0]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[1]], vertex );
+				vertexCache->Get( columns[index[1]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[2]], vertex );
+				vertexCache->Get( columns[index[2]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[4]], vertex );
+				vertexCache->Get( columns[index[4]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[5]], vertex );
+				vertexCache->Get( columns[index[5]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[4]], vertex );
+				vertexCache->Get( columns[index[4]], vertex );
 				triangles->Add( vertex );
-				vertexCache.cache->Get( columns[index[2]], vertex );
+				vertexCache->Get( columns[index[2]], vertex );
 				triangles->Add( vertex );
 			}
 		}
@@ -759,7 +759,7 @@ bool NiBezierCylinder::ExceedsFlatnessTolerance( unsigned short u0, unsigned sho
 	unsigned short index = v0 * curvePoints + u;
 	bool split = true;
 	unsigned short vertex;
-	if ( !vertexCache.cache->Get( index, vertex ) ) {
+	if ( !vertexCache->Get( index, vertex ) ) {
 		unsigned short length = u1 - u0;
 		float step = 1.0f / ( curvePoints - 1 );
 		float rowStep = 1.0f / ( GetInnerRows() + 1 );
@@ -795,9 +795,9 @@ bool NiBezierCylinder::ExceedsFlatnessTolerance( unsigned short u0, unsigned sho
 		NiPoint3 end;
 		unsigned short first = v0 * curvePoints + u0;	// (name invented)
 		unsigned short last = v1 * curvePoints + u1;	// (name invented)
-		vertexCache.cache->Get( first, vertex );
+		vertexCache->Get( first, vertex );
 		start = positions->GetAt( vertex );
-		vertexCache.cache->Get( last, vertex );
+		vertexCache->Get( last, vertex );
 		end = positions->GetAt( vertex );
 		NiPoint3 chord = end - start;
 		float chordLength = chord.x * chord.x + chord.y * chord.y + chord.z * chord.z;	// squared
@@ -808,7 +808,7 @@ bool NiBezierCylinder::ExceedsFlatnessTolerance( unsigned short u0, unsigned sho
 			split = false;
 		}
 		if ( split ) {
-			vertexCache.cache->Set( index, AddVertex( t, row ) );
+			vertexCache->Set( index, AddVertex( t, row ) );
 		}
 	}
 	return split;

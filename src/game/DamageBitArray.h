@@ -5,7 +5,7 @@
 
 	A counted block of bits, a bit per cell or triangle, used by the damage
 	geometry: the polygonizer's members at 0xA4 and 0xC8, the cells of a
-	DamageVoxelGrid and the six arrays of a VisibleDamagePiece (0x48-0x70).
+	DamageVoxelGrid and the six arrays of a TriShapeInfo (0x48-0x70).
 	The name is invented.
 
 	Evidence: each is built with both words cleared and destroyed by

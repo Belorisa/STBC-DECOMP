@@ -267,7 +267,7 @@ Has the "Bridge.PowerDisplay" script build the display's gauges.
 */
 // FUNCTION: STBC 0x0054fb30
 void EngPowerDisplay::CallInitScript( void ) {
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	PyEmbed::CallFunction( "Bridge.PowerDisplay", "Init", NULL, NULL, "(O)", self );
 	Py_DECREF( self );
 }

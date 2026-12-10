@@ -50,7 +50,7 @@ public:
 		STENCIL				= 14
 	};
 
-	enum TestFunction {
+	enum TestFunc {
 		TEST_NEVER,
 		TEST_LESS,
 		TEST_EQUAL,
@@ -89,7 +89,7 @@ public:
 
 	// accessors (Gamebryo lineage names)
 	NiBool					GetStencilOn() const { return enable; }
-	TestFunction			GetStencilFunction() const { return function; }
+	TestFunc				GetStencilFunction() const { return function; }
 	unsigned int			GetStencilReference() const { return reference; }
 	unsigned int			GetStencilMask() const { return mask; }
 	Action					GetStencilFailAction() const { return failAction; }
@@ -109,15 +109,15 @@ public:
 	// the default property, which the file-scope init object creates
 	static NiPointer<NiStencilProperty>	defaultProperty;	// name invented
 
+	// "prefix = TEST_..." and "prefix = ACTION_..." in a new block
+	static char *			GetViewerString( const char *prefix, TestFunc function );
+	static char *			GetViewerString( const char *prefix, Action action );
+
 protected:
 	void					CopyMembers( NiStencilProperty *dest );
 
-	// "prefix = TEST_..." and "prefix = ACTION_..." in a new block
-	static char *			GetViewerString( const char *prefix, TestFunction function );
-	static char *			GetViewerString( const char *prefix, Action action );
-
 	NiBool					enable;
-	TestFunction			function;
+	TestFunc				function;
 	unsigned int			reference;
 	unsigned int			mask;
 	Action					failAction;		// the stencil test fails

@@ -84,18 +84,27 @@ public:
 	float					GetBlendTime( void ) { return blendTime; }
 	float					GetMaxIdleTime( void ) { return maxIdleTime; }	// invented name
 	bool					IsAnimating( void );
+	// How Start plays the animation (invented, names after the members):
+	// TGAnimNode's Set*Animation spend an inline site on each flag they set,
+	// which the inline budget shows and nothing else (MATCH-PENDING).
+	void					SetLooping( bool looping_ ) { looping = looping_; }
+	void					SetExclusive( bool exclusive_ ) { exclusive = exclusive_; }
 
 	// Have the animation manager play the animation of the name on the
 	// tracks: from the start time to the end time, or blended in over the
-	// blend time.
-	void					UseAnimation( char *animation, bool flag, float start, float end );
-	void					SetExclusiveAnimation( char *animation, float time, bool flag );
-	void					SetNonExclusiveAnimation( char *animation, float time, bool flag );
-	void					SetExclusiveAnimationUseDefault( char *animation, float time, bool flag );
-	int						BlendAnimation( char *animation, float time, float blendTime_, bool flag, bool flag2, bool flag3 );
+	// blend time. The flags' names are invented, after the members Start
+	// passes (exclusive, looping, useDefault).
+	void					UseAnimation( char *animation, bool exclusive, float start, float end );
+	void					SetExclusiveAnimation( char *animation, float time, bool looping );
+	void					SetNonExclusiveAnimation( char *animation, float time, bool looping );
+	void					SetExclusiveAnimationUseDefault( char *animation, float time, bool looping );
+	int						BlendAnimation( char *animation, float time, float blendTime_, bool looping, bool exclusive, bool useDefault );
 	int						PositionUsingAnimation( char *animation );
-	void					Unknown6C70C0( char *animation );
-	void					Unknown6C7110( char *animation );
+	// Every track put at the start of the animation and marked done; the
+	// second also stops playing. Nothing in retail calls either (names
+	// invented).
+	void					PoseAtAnimationStart( char *animation );
+	void					PoseAtAnimationStartAndStop( char *animation );
 	int						UseDefault( char *animation );
 
 	void					StopTrack( int index );

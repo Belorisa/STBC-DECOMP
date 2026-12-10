@@ -38,7 +38,7 @@ void swig_main( void );
 
 	PyEmbedLock
 
-	Raises Python's securelevel (Py_Unknown74BBF0 in pythonrun.c) while it
+	Raises Python's securelevel (Py_AdjustSecureLevel, pythonrun.c) while it
 	lives: script code run from the game is denied file access. Empty; the
 	constructor and the destructor are inlined, and the out-of-line
 	destructor (0x6F7C50) is called only by the unwind funclets of the
@@ -49,7 +49,7 @@ void swig_main( void );
 
 class PyEmbedLock {		// invented name
 public:
-					PyEmbedLock( void ) { Py_Unknown74BBF0( 1 ); }
+					PyEmbedLock( void ) { Py_AdjustSecureLevel( 1 ); }
 					~PyEmbedLock( void );
 };
 
@@ -60,7 +60,7 @@ PyEmbedLock::~PyEmbedLock
 */
 // FUNCTION: STBC 0x006f7c50
 inline PyEmbedLock::~PyEmbedLock( void ) {
-	Py_Unknown74BBF0( 0 );
+	Py_AdjustSecureLevel( 0 );
 }
 
 // A Python state function of the shadow instances of a class: called

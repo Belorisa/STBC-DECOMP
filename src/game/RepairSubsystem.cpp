@@ -34,14 +34,14 @@
 // FUNCTION: STBC 0x00564fb0 _$E36
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00565010 _$E480
-// FUNCTION: STBC 0x00565020 _$E476
-// FUNCTION: STBC 0x00565030 _$E479
-// FUNCTION: STBC 0x00565040 _$E477
+// FUNCTION: STBC 0x00565010 _$E481
+// FUNCTION: STBC 0x00565020 _$E477
+// FUNCTION: STBC 0x00565030 _$E480
+// FUNCTION: STBC 0x00565040 _$E478
 
 // The guard of std::ctype<unsigned short>::id and its exit-time thunk (<iostream>).
-// FUNCTION: STBC 0x00566aa0 _$E490
-// FUNCTION: STBC 0x00566ac0 _$E489
+// FUNCTION: STBC 0x00566aa0 _$E491
+// FUNCTION: STBC 0x00566ac0 _$E490
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00564fc0 _$E82
@@ -72,10 +72,10 @@
 // FUNCTION: STBC 0x00566290 _$E238
 // FUNCTION: STBC 0x005662a0 _$E246
 // FUNCTION: STBC 0x005662b0 _$E245
-// FUNCTION: STBC 0x005662c0 _$E325
-// FUNCTION: STBC 0x005662d0 _$E324
-// FUNCTION: STBC 0x005662e0 _$E329
-// FUNCTION: STBC 0x005662f0 _$E328
+// FUNCTION: STBC 0x005662c0 _$E326
+// FUNCTION: STBC 0x005662d0 _$E325
+// FUNCTION: STBC 0x005662e0 _$E330
+// FUNCTION: STBC 0x005662f0 _$E329
 // FUNCTION: STBC 0x00566300 _$E149
 // FUNCTION: STBC 0x00566310 _$E148
 // FUNCTION: STBC 0x00566320 _$E273
@@ -90,106 +90,106 @@
 // FUNCTION: STBC 0x005663b0 _$E291
 // FUNCTION: STBC 0x005663c0 _$E298
 // FUNCTION: STBC 0x005663d0 _$E297
-// FUNCTION: STBC 0x005663e0 _$E333
-// FUNCTION: STBC 0x005663f0 _$E332
-// FUNCTION: STBC 0x00566400 _$E337
-// FUNCTION: STBC 0x00566410 _$E336
-// FUNCTION: STBC 0x00566420 _$E341
-// FUNCTION: STBC 0x00566430 _$E340
-// FUNCTION: STBC 0x00566440 _$E345
-// FUNCTION: STBC 0x00566450 _$E344
-// FUNCTION: STBC 0x00566460 _$E349
-// FUNCTION: STBC 0x00566470 _$E348
-// FUNCTION: STBC 0x00566480 _$E353
-// FUNCTION: STBC 0x00566490 _$E352
-// FUNCTION: STBC 0x005664a0 _$E357
-// FUNCTION: STBC 0x005664b0 _$E356
-// FUNCTION: STBC 0x005664c0 _$E361
-// FUNCTION: STBC 0x005664d0 _$E360
-// FUNCTION: STBC 0x005664e0 _$E365
-// FUNCTION: STBC 0x005664f0 _$E364
-// FUNCTION: STBC 0x00566500 _$E369
-// FUNCTION: STBC 0x00566510 _$E368
+// FUNCTION: STBC 0x005663e0 _$E334
+// FUNCTION: STBC 0x005663f0 _$E333
+// FUNCTION: STBC 0x00566400 _$E338
+// FUNCTION: STBC 0x00566410 _$E337
+// FUNCTION: STBC 0x00566420 _$E342
+// FUNCTION: STBC 0x00566430 _$E341
+// FUNCTION: STBC 0x00566440 _$E346
+// FUNCTION: STBC 0x00566450 _$E345
+// FUNCTION: STBC 0x00566460 _$E350
+// FUNCTION: STBC 0x00566470 _$E349
+// FUNCTION: STBC 0x00566480 _$E354
+// FUNCTION: STBC 0x00566490 _$E353
+// FUNCTION: STBC 0x005664a0 _$E358
+// FUNCTION: STBC 0x005664b0 _$E357
+// FUNCTION: STBC 0x005664c0 _$E362
+// FUNCTION: STBC 0x005664d0 _$E361
+// FUNCTION: STBC 0x005664e0 _$E366
+// FUNCTION: STBC 0x005664f0 _$E365
+// FUNCTION: STBC 0x00566500 _$E370
+// FUNCTION: STBC 0x00566510 _$E369
 // FUNCTION: STBC 0x00566520 _$E154
 // FUNCTION: STBC 0x00566530 _$E153
-// FUNCTION: STBC 0x00566540 _$E373
-// FUNCTION: STBC 0x00566550 _$E372
+// FUNCTION: STBC 0x00566540 _$E374
+// FUNCTION: STBC 0x00566550 _$E373
 // FUNCTION: STBC 0x00566560 _$E159
 // FUNCTION: STBC 0x00566570 _$E158
-// FUNCTION: STBC 0x00566580 _$E377
-// FUNCTION: STBC 0x00566590 _$E376
-// FUNCTION: STBC 0x005665a0 _$E381
-// FUNCTION: STBC 0x005665b0 _$E380
-// FUNCTION: STBC 0x005665c0 _$E385
-// FUNCTION: STBC 0x005665d0 _$E384
-// FUNCTION: STBC 0x005665e0 _$E389
-// FUNCTION: STBC 0x005665f0 _$E388
+// FUNCTION: STBC 0x00566580 _$E378
+// FUNCTION: STBC 0x00566590 _$E377
+// FUNCTION: STBC 0x005665a0 _$E382
+// FUNCTION: STBC 0x005665b0 _$E381
+// FUNCTION: STBC 0x005665c0 _$E386
+// FUNCTION: STBC 0x005665d0 _$E385
+// FUNCTION: STBC 0x005665e0 _$E390
+// FUNCTION: STBC 0x005665f0 _$E389
 // FUNCTION: STBC 0x00566600 _$E168
 // FUNCTION: STBC 0x00566610 _$E167
-// FUNCTION: STBC 0x00566620 _$E393
-// FUNCTION: STBC 0x00566630 _$E392
-// FUNCTION: STBC 0x00566640 _$E397
-// FUNCTION: STBC 0x00566650 _$E396
-// FUNCTION: STBC 0x00566660 _$E401
-// FUNCTION: STBC 0x00566670 _$E400
+// FUNCTION: STBC 0x00566620 _$E394
+// FUNCTION: STBC 0x00566630 _$E393
+// FUNCTION: STBC 0x00566640 _$E398
+// FUNCTION: STBC 0x00566650 _$E397
+// FUNCTION: STBC 0x00566660 _$E402
+// FUNCTION: STBC 0x00566670 _$E401
 // FUNCTION: STBC 0x00566680 _$E174
 // FUNCTION: STBC 0x00566690 _$E173
 // FUNCTION: STBC 0x005666a0 _$E179
 // FUNCTION: STBC 0x005666b0 _$E178
 // FUNCTION: STBC 0x005666c0 _$E189
 // FUNCTION: STBC 0x005666d0 _$E188
-// FUNCTION: STBC 0x005667c0 _$E405
-// FUNCTION: STBC 0x005667d0 _$E404
+// FUNCTION: STBC 0x005667c0 _$E406
+// FUNCTION: STBC 0x005667d0 _$E405
 // FUNCTION: STBC 0x005667e0 _$E194
 // FUNCTION: STBC 0x005667f0 _$E193
-// FUNCTION: STBC 0x00566800 _$E409
-// FUNCTION: STBC 0x00566810 _$E408
-// FUNCTION: STBC 0x00566820 _$E413
-// FUNCTION: STBC 0x00566830 _$E412
+// FUNCTION: STBC 0x00566800 _$E410
+// FUNCTION: STBC 0x00566810 _$E409
+// FUNCTION: STBC 0x00566820 _$E414
+// FUNCTION: STBC 0x00566830 _$E413
 // FUNCTION: STBC 0x00566840 _$E199
 // FUNCTION: STBC 0x00566850 _$E198
-// FUNCTION: STBC 0x00566860 _$E417
-// FUNCTION: STBC 0x00566870 _$E416
+// FUNCTION: STBC 0x00566860 _$E418
+// FUNCTION: STBC 0x00566870 _$E417
 // FUNCTION: STBC 0x00566880 _$E184
 // FUNCTION: STBC 0x00566890 _$E183
-// FUNCTION: STBC 0x005668a0 _$E421
-// FUNCTION: STBC 0x005668b0 _$E420
-// FUNCTION: STBC 0x005668c0 _$E425
-// FUNCTION: STBC 0x005668d0 _$E424
+// FUNCTION: STBC 0x005668a0 _$E422
+// FUNCTION: STBC 0x005668b0 _$E421
+// FUNCTION: STBC 0x005668c0 _$E426
+// FUNCTION: STBC 0x005668d0 _$E425
 // FUNCTION: STBC 0x005668e0 _$E204
 // FUNCTION: STBC 0x005668f0 _$E203
 // FUNCTION: STBC 0x00566900 _$E209
 // FUNCTION: STBC 0x00566910 _$E208
-// FUNCTION: STBC 0x00566920 _$E429
-// FUNCTION: STBC 0x00566930 _$E428
-// FUNCTION: STBC 0x00566940 _$E433
-// FUNCTION: STBC 0x00566950 _$E432
-// FUNCTION: STBC 0x00566960 _$E437
-// FUNCTION: STBC 0x00566970 _$E436
-// FUNCTION: STBC 0x00566980 _$E441
-// FUNCTION: STBC 0x00566990 _$E440
-// FUNCTION: STBC 0x005669a0 _$E445
-// FUNCTION: STBC 0x005669b0 _$E444
-// FUNCTION: STBC 0x005669c0 _$E449
-// FUNCTION: STBC 0x005669d0 _$E448
-// FUNCTION: STBC 0x005669e0 _$E453
-// FUNCTION: STBC 0x005669f0 _$E452
-// FUNCTION: STBC 0x00566a00 _$E457
-// FUNCTION: STBC 0x00566a10 _$E456
+// FUNCTION: STBC 0x00566920 _$E430
+// FUNCTION: STBC 0x00566930 _$E429
+// FUNCTION: STBC 0x00566940 _$E434
+// FUNCTION: STBC 0x00566950 _$E433
+// FUNCTION: STBC 0x00566960 _$E438
+// FUNCTION: STBC 0x00566970 _$E437
+// FUNCTION: STBC 0x00566980 _$E442
+// FUNCTION: STBC 0x00566990 _$E441
+// FUNCTION: STBC 0x005669a0 _$E446
+// FUNCTION: STBC 0x005669b0 _$E445
+// FUNCTION: STBC 0x005669c0 _$E450
+// FUNCTION: STBC 0x005669d0 _$E449
+// FUNCTION: STBC 0x005669e0 _$E454
+// FUNCTION: STBC 0x005669f0 _$E453
+// FUNCTION: STBC 0x00566a00 _$E458
+// FUNCTION: STBC 0x00566a10 _$E457
 // FUNCTION: STBC 0x00566a20 _$E214
 // FUNCTION: STBC 0x00566a30 _$E213
-// FUNCTION: STBC 0x00566a40 _$E461
-// FUNCTION: STBC 0x00566a50 _$E460
+// FUNCTION: STBC 0x00566a40 _$E462
+// FUNCTION: STBC 0x00566a50 _$E461
 // FUNCTION: STBC 0x00566a60 _$E219
 // FUNCTION: STBC 0x00566a70 _$E218
 // FUNCTION: STBC 0x00566a80 _$E224
 // FUNCTION: STBC 0x00566a90 _$E223
-// FUNCTION: STBC 0x00566b20 _$E465
-// FUNCTION: STBC 0x00566b30 _$E464
-// FUNCTION: STBC 0x00566b40 _$E470
-// FUNCTION: STBC 0x00566b50 _$E469
-// FUNCTION: STBC 0x00566b60 _$E474
-// FUNCTION: STBC 0x00566b70 _$E473
+// FUNCTION: STBC 0x00566b20 _$E466
+// FUNCTION: STBC 0x00566b30 _$E465
+// FUNCTION: STBC 0x00566b40 _$E471
+// FUNCTION: STBC 0x00566b50 _$E470
+// FUNCTION: STBC 0x00566b60 _$E475
+// FUNCTION: STBC 0x00566b70 _$E474
 
 /*
 ================
@@ -332,7 +332,7 @@ void RepairSubsystem::Update( float deltaTime ) {
 			if ( subsystem->GetCondition() <= 0.0f ) {
 				TGObjPtrEvent *event = new TGObjPtrEvent;
 				event->SetSource( this );
-				event->SetDestination( parentShip );
+				event->SetDestination( GetParentShip() );
 				event->SetObjPtr( subsystem );
 				event->SetEventType( ET_REPAIR_CANNOT_BE_COMPLETED );
 				g_kEventManager.AddEvent( event );
@@ -342,7 +342,7 @@ void RepairSubsystem::Update( float deltaTime ) {
 				if ( condition / subsystem->GetMaxCondition() >= 1.0f ) {
 					TGObjPtrEvent *event = new TGObjPtrEvent;
 					event->SetSource( this );
-					event->SetDestination( parentShip );
+					event->SetDestination( GetParentShip() );
 					event->SetObjPtr( subsystem );
 					event->SetEventType( ET_REPAIR_COMPLETED );
 					g_kEventManager.AddEvent( event );
@@ -355,7 +355,7 @@ void RepairSubsystem::Update( float deltaTime ) {
 			if ( subsystem->GetCondition() <= 0.0f ) {
 				TGObjPtrEvent *event = new TGObjPtrEvent;
 				event->SetSource( this );
-				event->SetDestination( parentShip );
+				event->SetDestination( GetParentShip() );
 				event->SetObjPtr( subsystem );
 				event->SetEventType( ET_REPAIR_CANNOT_BE_COMPLETED );
 				g_kEventManager.AddEvent( event );
@@ -363,7 +363,7 @@ void RepairSubsystem::Update( float deltaTime ) {
 		}
 	}
 	ShipClass *player = Game::GetCurrentPlayer();
-	if ( player != NULL && player == parentShip && EngRepairPane::GetRepairPane() != NULL ) {
+	if ( player != NULL && player == GetParentShip() && EngRepairPane::GetRepairPane() != NULL ) {
 		EngRepairPane::GetRepairPane()->UpdateAreas();
 	}
 }
@@ -396,14 +396,14 @@ bool RepairSubsystem::AddSubsystem( ShipSubsystem *subsystem ) {
 
 /*
 ================
-RepairSubsystem::Unknown565600
+RepairSubsystem::IncreasePriority
 
 Moves the subsystem one place towards the front of the repair list and
 updates the repair pane; nothing when it is already first. Nothing calls it.
 ================
 */
 // FUNCTION: STBC 0x00565600
-void RepairSubsystem::Unknown565600( ShipSubsystem *subsystem ) {
+void RepairSubsystem::IncreasePriority( ShipSubsystem *subsystem ) {
 	NiTListIterator pos = repairList.FindPos( subsystem );
 	if ( pos != NULL ) {
 		if ( pos == repairList.GetHeadPos() ) {
@@ -413,19 +413,19 @@ void RepairSubsystem::Unknown565600( ShipSubsystem *subsystem ) {
 		repairList.RemovePos( pos );
 		repairList.InsertBefore( prev, subsystem );
 	}
-	Unknown565D30();
+	UpdateRepairPane();
 }
 
 /*
 ================
-RepairSubsystem::Unknown565750
+RepairSubsystem::DecreasePriority
 
 Moves the subsystem one place towards the end of the repair list and
 updates the repair pane; nothing when it is already last. Nothing calls it.
 ================
 */
 // FUNCTION: STBC 0x00565750
-void RepairSubsystem::Unknown565750( ShipSubsystem *subsystem ) {
+void RepairSubsystem::DecreasePriority( ShipSubsystem *subsystem ) {
 	NiTListIterator pos = repairList.FindPos( subsystem );
 	if ( pos != NULL ) {
 		if ( pos == repairList.GetTailPos() ) {
@@ -435,7 +435,7 @@ void RepairSubsystem::Unknown565750( ShipSubsystem *subsystem ) {
 		repairList.RemovePos( pos );
 		repairList.InsertAfter( next, subsystem );
 	}
-	Unknown565D30();
+	UpdateRepairPane();
 }
 
 /*
@@ -596,7 +596,7 @@ void RepairSubsystem::HandleIncreasePriorityEvent( TGEvent *event ) {
 				repairList.AddHead( subsystem );
 			}
 		}
-		Unknown565D30();
+		UpdateRepairPane();
 	}
 	CallNextHandler( event );
 }
@@ -625,13 +625,13 @@ void RepairSubsystem::HandleSetPlayer( TGEventHandlerObject *object, TGEvent *ev
 
 /*
 ================
-RepairSubsystem::Unknown565D30
+RepairSubsystem::UpdateRepairPane
 
 Updates the repair pane's areas, when there is a pane.
 ================
 */
 // FUNCTION: STBC 0x00565d30
-void RepairSubsystem::Unknown565D30( void ) {
+void RepairSubsystem::UpdateRepairPane( void ) {
 	if ( EngRepairPane::GetRepairPane() != NULL ) {
 		EngRepairPane::GetRepairPane()->UpdateAreas();
 	}

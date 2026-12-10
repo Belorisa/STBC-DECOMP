@@ -68,13 +68,13 @@ public:
 							~D3DLightState();
 
 	void					NextFrame();				// at the start of each frame (DamageTool.exe's name)
-	void					RemoveLight( NiLight *light );	// the light is being deleted (name invented)
+	void					RemoveLight( const NiLight &light );	// the light is being deleted (DamageTool.exe's name)
 protected:
 	void					UpdateLights( NiDynamicEffectState *effects );	// sets the device's lights and ambient color
 public:
 	// sets the lighting render states for an object's properties, and its
 	// lights when they or the material sources changed
-	void					SetState( NiDynamicEffectState *effects, bool textured, NiTextureModeProperty *textureMode, NiVertexColorProperty *vertexColor );
+	void					SetState( NiDynamicEffectState *effects, bool textured, const NiTextureModeProperty *textureMode, const NiVertexColorProperty *vertexColor );
 
 	NiTMap<int, LightObj *>	entries;	// by light index
 	NiTList<NiLight *>		lights;			// the lights enabled on the device

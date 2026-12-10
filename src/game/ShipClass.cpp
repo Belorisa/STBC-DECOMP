@@ -158,218 +158,218 @@
 // FUNCTION: STBC 0x005aa770 _$E387
 // FUNCTION: STBC 0x005aa780 _$E395
 // FUNCTION: STBC 0x005aa790 _$E394
-// FUNCTION: STBC 0x005aa7a0 _$E455
-// FUNCTION: STBC 0x005aa7b0 _$E454
-// FUNCTION: STBC 0x005aa7c0 _$E459
-// FUNCTION: STBC 0x005aa7d0 _$E458
+// FUNCTION: STBC 0x005aa7a0 _$E456
+// FUNCTION: STBC 0x005aa7b0 _$E455
+// FUNCTION: STBC 0x005aa7c0 _$E460
+// FUNCTION: STBC 0x005aa7d0 _$E459
 // FUNCTION: STBC 0x005aa7e0 _$E317
 // FUNCTION: STBC 0x005aa7f0 _$E316
-// FUNCTION: STBC 0x005aa800 _$E430
-// FUNCTION: STBC 0x005aa810 _$E429
+// FUNCTION: STBC 0x005aa800 _$E431
+// FUNCTION: STBC 0x005aa810 _$E430
 // FUNCTION: STBC 0x005aa820 _$E137
 // FUNCTION: STBC 0x005aa830 _$E136
-// FUNCTION: STBC 0x005aa840 _$E583
-// FUNCTION: STBC 0x005aa850 _$E582
-// FUNCTION: STBC 0x005aa860 _$E587
-// FUNCTION: STBC 0x005aa870 _$E586
+// FUNCTION: STBC 0x005aa840 _$E584
+// FUNCTION: STBC 0x005aa850 _$E583
+// FUNCTION: STBC 0x005aa860 _$E588
+// FUNCTION: STBC 0x005aa870 _$E587
 // FUNCTION: STBC 0x005aa880 _$E141
 // FUNCTION: STBC 0x005aa890 _$E140
-// FUNCTION: STBC 0x005aa8a0 _$E591
-// FUNCTION: STBC 0x005aa8b0 _$E590
-// FUNCTION: STBC 0x005aa8c0 _$E614
-// FUNCTION: STBC 0x005aa8d0 _$E613
-// FUNCTION: STBC 0x005aa8e0 _$E605
-// FUNCTION: STBC 0x005aa8f0 _$E604
+// FUNCTION: STBC 0x005aa8a0 _$E592
+// FUNCTION: STBC 0x005aa8b0 _$E591
+// FUNCTION: STBC 0x005aa8c0 _$E615
+// FUNCTION: STBC 0x005aa8d0 _$E614
+// FUNCTION: STBC 0x005aa8e0 _$E606
+// FUNCTION: STBC 0x005aa8f0 _$E605
 // FUNCTION: STBC 0x005aa900 _$E145
 // FUNCTION: STBC 0x005aa910 _$E144
 // FUNCTION: STBC 0x005aa920 _$E152
 // FUNCTION: STBC 0x005aa930 _$E151
-// FUNCTION: STBC 0x005aa940 _$E618
-// FUNCTION: STBC 0x005aa950 _$E617
+// FUNCTION: STBC 0x005aa940 _$E619
+// FUNCTION: STBC 0x005aa950 _$E618
 // FUNCTION: STBC 0x005aa960 _$E156
 // FUNCTION: STBC 0x005aa970 _$E155
 // FUNCTION: STBC 0x005aa980 _$E162
 // FUNCTION: STBC 0x005aa990 _$E161
-// FUNCTION: STBC 0x005aa9a0 _$E622
-// FUNCTION: STBC 0x005aa9b0 _$E621
-// FUNCTION: STBC 0x005aa9c0 _$E691
-// FUNCTION: STBC 0x005aa9d0 _$E690
-// FUNCTION: STBC 0x005aa9e0 _$E694
-// FUNCTION: STBC 0x005aa9f0 _$E693
+// FUNCTION: STBC 0x005aa9a0 _$E623
+// FUNCTION: STBC 0x005aa9b0 _$E622
+// FUNCTION: STBC 0x005aa9c0 _$E692
+// FUNCTION: STBC 0x005aa9d0 _$E691
+// FUNCTION: STBC 0x005aa9e0 _$E695
+// FUNCTION: STBC 0x005aa9f0 _$E694
 // FUNCTION: STBC 0x005aaa00 _$E178
 // FUNCTION: STBC 0x005aaa10 _$E177
-// FUNCTION: STBC 0x005aaa20 _$E651
-// FUNCTION: STBC 0x005aaa30 _$E650
+// FUNCTION: STBC 0x005aaa20 _$E652
+// FUNCTION: STBC 0x005aaa30 _$E651
 // FUNCTION: STBC 0x005aaa40 _$E182
 // FUNCTION: STBC 0x005aaa50 _$E181
-// FUNCTION: STBC 0x005aaa60 _$E463
-// FUNCTION: STBC 0x005aaa70 _$E462
-// FUNCTION: STBC 0x005aaa80 _$E667
-// FUNCTION: STBC 0x005aaa90 _$E666
-// FUNCTION: STBC 0x005aaaa0 _$E467
-// FUNCTION: STBC 0x005aaab0 _$E466
-// FUNCTION: STBC 0x005aaac0 _$E471
-// FUNCTION: STBC 0x005aaad0 _$E470
-// FUNCTION: STBC 0x005aaae0 _$E626
-// FUNCTION: STBC 0x005aaaf0 _$E625
-// FUNCTION: STBC 0x005aab00 _$E475
-// FUNCTION: STBC 0x005aab10 _$E474
-// FUNCTION: STBC 0x005aab20 _$E674
-// FUNCTION: STBC 0x005aab30 _$E673
+// FUNCTION: STBC 0x005aaa60 _$E464
+// FUNCTION: STBC 0x005aaa70 _$E463
+// FUNCTION: STBC 0x005aaa80 _$E668
+// FUNCTION: STBC 0x005aaa90 _$E667
+// FUNCTION: STBC 0x005aaaa0 _$E468
+// FUNCTION: STBC 0x005aaab0 _$E467
+// FUNCTION: STBC 0x005aaac0 _$E472
+// FUNCTION: STBC 0x005aaad0 _$E471
+// FUNCTION: STBC 0x005aaae0 _$E627
+// FUNCTION: STBC 0x005aaaf0 _$E626
+// FUNCTION: STBC 0x005aab00 _$E476
+// FUNCTION: STBC 0x005aab10 _$E475
+// FUNCTION: STBC 0x005aab20 _$E675
+// FUNCTION: STBC 0x005aab30 _$E674
 // FUNCTION: STBC 0x005aab40 _$E210
 // FUNCTION: STBC 0x005aab50 _$E209
-// FUNCTION: STBC 0x005aab60 _$E677
-// FUNCTION: STBC 0x005aab70 _$E676
-// FUNCTION: STBC 0x005aab80 _$E479
-// FUNCTION: STBC 0x005aab90 _$E478
-// FUNCTION: STBC 0x005aaba0 _$E717
-// FUNCTION: STBC 0x005aabb0 _$E716
-// FUNCTION: STBC 0x005aabc0 _$E629
-// FUNCTION: STBC 0x005aabd0 _$E628
-// FUNCTION: STBC 0x005aabe0 _$E483
-// FUNCTION: STBC 0x005aabf0 _$E482
-// FUNCTION: STBC 0x005aac00 _$E632
-// FUNCTION: STBC 0x005aac10 _$E631
-// FUNCTION: STBC 0x005aac20 _$E635
-// FUNCTION: STBC 0x005aac30 _$E634
-// FUNCTION: STBC 0x005aac40 _$E418
-// FUNCTION: STBC 0x005aac50 _$E417
-// FUNCTION: STBC 0x005aac60 _$E487
-// FUNCTION: STBC 0x005aac70 _$E486
+// FUNCTION: STBC 0x005aab60 _$E678
+// FUNCTION: STBC 0x005aab70 _$E677
+// FUNCTION: STBC 0x005aab80 _$E480
+// FUNCTION: STBC 0x005aab90 _$E479
+// FUNCTION: STBC 0x005aaba0 _$E718
+// FUNCTION: STBC 0x005aabb0 _$E717
+// FUNCTION: STBC 0x005aabc0 _$E630
+// FUNCTION: STBC 0x005aabd0 _$E629
+// FUNCTION: STBC 0x005aabe0 _$E484
+// FUNCTION: STBC 0x005aabf0 _$E483
+// FUNCTION: STBC 0x005aac00 _$E633
+// FUNCTION: STBC 0x005aac10 _$E632
+// FUNCTION: STBC 0x005aac20 _$E636
+// FUNCTION: STBC 0x005aac30 _$E635
+// FUNCTION: STBC 0x005aac40 _$E419
+// FUNCTION: STBC 0x005aac50 _$E418
+// FUNCTION: STBC 0x005aac60 _$E488
+// FUNCTION: STBC 0x005aac70 _$E487
 // FUNCTION: STBC 0x005aac80 _$E322
 // FUNCTION: STBC 0x005aac90 _$E321
-// FUNCTION: STBC 0x005aaca0 _$E647
-// FUNCTION: STBC 0x005aacb0 _$E646
-// FUNCTION: STBC 0x005aacc0 _$E680
-// FUNCTION: STBC 0x005aacd0 _$E679
-// FUNCTION: STBC 0x005aace0 _$E491
-// FUNCTION: STBC 0x005aacf0 _$E490
-// FUNCTION: STBC 0x005aad00 _$E655
-// FUNCTION: STBC 0x005aad10 _$E654
+// FUNCTION: STBC 0x005aaca0 _$E648
+// FUNCTION: STBC 0x005aacb0 _$E647
+// FUNCTION: STBC 0x005aacc0 _$E681
+// FUNCTION: STBC 0x005aacd0 _$E680
+// FUNCTION: STBC 0x005aace0 _$E492
+// FUNCTION: STBC 0x005aacf0 _$E491
+// FUNCTION: STBC 0x005aad00 _$E656
+// FUNCTION: STBC 0x005aad10 _$E655
 // FUNCTION: STBC 0x005aad20 _$E327
 // FUNCTION: STBC 0x005aad30 _$E326
-// FUNCTION: STBC 0x005aad40 _$E659
-// FUNCTION: STBC 0x005aad50 _$E658
-// FUNCTION: STBC 0x005aad60 _$E495
-// FUNCTION: STBC 0x005aad70 _$E494
-// FUNCTION: STBC 0x005aad80 _$E499
-// FUNCTION: STBC 0x005aad90 _$E498
-// FUNCTION: STBC 0x005aada0 _$E663
-// FUNCTION: STBC 0x005aadb0 _$E662
-// FUNCTION: STBC 0x005aadc0 _$E503
-// FUNCTION: STBC 0x005aadd0 _$E502
-// FUNCTION: STBC 0x005aade0 _$E721
-// FUNCTION: STBC 0x005aadf0 _$E720
-// FUNCTION: STBC 0x005aae00 _$E507
-// FUNCTION: STBC 0x005aae10 _$E506
+// FUNCTION: STBC 0x005aad40 _$E660
+// FUNCTION: STBC 0x005aad50 _$E659
+// FUNCTION: STBC 0x005aad60 _$E496
+// FUNCTION: STBC 0x005aad70 _$E495
+// FUNCTION: STBC 0x005aad80 _$E500
+// FUNCTION: STBC 0x005aad90 _$E499
+// FUNCTION: STBC 0x005aada0 _$E664
+// FUNCTION: STBC 0x005aadb0 _$E663
+// FUNCTION: STBC 0x005aadc0 _$E504
+// FUNCTION: STBC 0x005aadd0 _$E503
+// FUNCTION: STBC 0x005aade0 _$E722
+// FUNCTION: STBC 0x005aadf0 _$E721
+// FUNCTION: STBC 0x005aae00 _$E508
+// FUNCTION: STBC 0x005aae10 _$E507
 // FUNCTION: STBC 0x005aae20 _$E264
 // FUNCTION: STBC 0x005aae30 _$E263
-// FUNCTION: STBC 0x005aae40 _$E746
-// FUNCTION: STBC 0x005aae50 _$E745
-// FUNCTION: STBC 0x005aae60 _$E734
-// FUNCTION: STBC 0x005aae70 _$E733
-// FUNCTION: STBC 0x005aae80 _$E511
-// FUNCTION: STBC 0x005aae90 _$E510
-// FUNCTION: STBC 0x005aaea0 _$E515
-// FUNCTION: STBC 0x005aaeb0 _$E514
-// FUNCTION: STBC 0x005aaec0 _$E519
-// FUNCTION: STBC 0x005aaed0 _$E518
-// FUNCTION: STBC 0x005aaee0 _$E671
-// FUNCTION: STBC 0x005aaef0 _$E670
+// FUNCTION: STBC 0x005aae40 _$E747
+// FUNCTION: STBC 0x005aae50 _$E746
+// FUNCTION: STBC 0x005aae60 _$E735
+// FUNCTION: STBC 0x005aae70 _$E734
+// FUNCTION: STBC 0x005aae80 _$E512
+// FUNCTION: STBC 0x005aae90 _$E511
+// FUNCTION: STBC 0x005aaea0 _$E516
+// FUNCTION: STBC 0x005aaeb0 _$E515
+// FUNCTION: STBC 0x005aaec0 _$E520
+// FUNCTION: STBC 0x005aaed0 _$E519
+// FUNCTION: STBC 0x005aaee0 _$E672
+// FUNCTION: STBC 0x005aaef0 _$E671
 // FUNCTION: STBC 0x005aaf00 _$E333
 // FUNCTION: STBC 0x005aaf10 _$E332
 // FUNCTION: STBC 0x005aaf20 _$E338
 // FUNCTION: STBC 0x005aaf30 _$E337
-// FUNCTION: STBC 0x005aaf40 _$E684
-// FUNCTION: STBC 0x005aaf50 _$E683
-// FUNCTION: STBC 0x005aaf60 _$E688
-// FUNCTION: STBC 0x005aaf70 _$E687
+// FUNCTION: STBC 0x005aaf40 _$E685
+// FUNCTION: STBC 0x005aaf50 _$E684
+// FUNCTION: STBC 0x005aaf60 _$E689
+// FUNCTION: STBC 0x005aaf70 _$E688
 // FUNCTION: STBC 0x005aaf80 _$E348
 // FUNCTION: STBC 0x005aaf90 _$E347
-// FUNCTION: STBC 0x005aafa0 _$E421
-// FUNCTION: STBC 0x005aafb0 _$E420
-// FUNCTION: STBC 0x005aafc0 _$E433
-// FUNCTION: STBC 0x005aafd0 _$E432
-// FUNCTION: STBC 0x005aafe0 _$E698
-// FUNCTION: STBC 0x005aaff0 _$E697
-// FUNCTION: STBC 0x005ab000 _$E706
-// FUNCTION: STBC 0x005ab010 _$E705
-// FUNCTION: STBC 0x005ab020 _$E710
-// FUNCTION: STBC 0x005ab030 _$E709
-// FUNCTION: STBC 0x005ab040 _$E714
-// FUNCTION: STBC 0x005ab050 _$E713
-// FUNCTION: STBC 0x005ab060 _$E702
-// FUNCTION: STBC 0x005ab070 _$E701
-// FUNCTION: STBC 0x005ab080 _$E730
-// FUNCTION: STBC 0x005ab090 _$E729
-// FUNCTION: STBC 0x005ab0a0 _$E523
-// FUNCTION: STBC 0x005ab0b0 _$E522
+// FUNCTION: STBC 0x005aafa0 _$E422
+// FUNCTION: STBC 0x005aafb0 _$E421
+// FUNCTION: STBC 0x005aafc0 _$E434
+// FUNCTION: STBC 0x005aafd0 _$E433
+// FUNCTION: STBC 0x005aafe0 _$E699
+// FUNCTION: STBC 0x005aaff0 _$E698
+// FUNCTION: STBC 0x005ab000 _$E707
+// FUNCTION: STBC 0x005ab010 _$E706
+// FUNCTION: STBC 0x005ab020 _$E711
+// FUNCTION: STBC 0x005ab030 _$E710
+// FUNCTION: STBC 0x005ab040 _$E715
+// FUNCTION: STBC 0x005ab050 _$E714
+// FUNCTION: STBC 0x005ab060 _$E703
+// FUNCTION: STBC 0x005ab070 _$E702
+// FUNCTION: STBC 0x005ab080 _$E731
+// FUNCTION: STBC 0x005ab090 _$E730
+// FUNCTION: STBC 0x005ab0a0 _$E524
+// FUNCTION: STBC 0x005ab0b0 _$E523
 // FUNCTION: STBC 0x005ab0c0 _$E353
 // FUNCTION: STBC 0x005ab0d0 _$E352
-// FUNCTION: STBC 0x005ab0e0 _$E726
-// FUNCTION: STBC 0x005ab0f0 _$E725
-// FUNCTION: STBC 0x005ab100 _$E527
-// FUNCTION: STBC 0x005ab110 _$E526
-// FUNCTION: STBC 0x005ab120 _$E531
-// FUNCTION: STBC 0x005ab130 _$E530
+// FUNCTION: STBC 0x005ab0e0 _$E727
+// FUNCTION: STBC 0x005ab0f0 _$E726
+// FUNCTION: STBC 0x005ab100 _$E528
+// FUNCTION: STBC 0x005ab110 _$E527
+// FUNCTION: STBC 0x005ab120 _$E532
+// FUNCTION: STBC 0x005ab130 _$E531
 // FUNCTION: STBC 0x005ab140 _$E358
 // FUNCTION: STBC 0x005ab150 _$E357
-// FUNCTION: STBC 0x005ab160 _$E535
-// FUNCTION: STBC 0x005ab170 _$E534
-// FUNCTION: STBC 0x005ab180 _$E738
-// FUNCTION: STBC 0x005ab190 _$E737
+// FUNCTION: STBC 0x005ab160 _$E536
+// FUNCTION: STBC 0x005ab170 _$E535
+// FUNCTION: STBC 0x005ab180 _$E739
+// FUNCTION: STBC 0x005ab190 _$E738
 // FUNCTION: STBC 0x005ab1a0 _$E343
 // FUNCTION: STBC 0x005ab1b0 _$E342
-// FUNCTION: STBC 0x005ab1c0 _$E742
-// FUNCTION: STBC 0x005ab1d0 _$E741
-// FUNCTION: STBC 0x005ab1e0 _$E749
-// FUNCTION: STBC 0x005ab1f0 _$E748
-// FUNCTION: STBC 0x005ab200 _$E752
-// FUNCTION: STBC 0x005ab210 _$E751
-// FUNCTION: STBC 0x005ab220 _$E539
-// FUNCTION: STBC 0x005ab230 _$E538
-// FUNCTION: STBC 0x005ab240 _$E543
-// FUNCTION: STBC 0x005ab250 _$E542
-// FUNCTION: STBC 0x005ab260 _$E756
-// FUNCTION: STBC 0x005ab270 _$E755
-// FUNCTION: STBC 0x005ab280 _$E760
-// FUNCTION: STBC 0x005ab290 _$E759
+// FUNCTION: STBC 0x005ab1c0 _$E743
+// FUNCTION: STBC 0x005ab1d0 _$E742
+// FUNCTION: STBC 0x005ab1e0 _$E750
+// FUNCTION: STBC 0x005ab1f0 _$E749
+// FUNCTION: STBC 0x005ab200 _$E753
+// FUNCTION: STBC 0x005ab210 _$E752
+// FUNCTION: STBC 0x005ab220 _$E540
+// FUNCTION: STBC 0x005ab230 _$E539
+// FUNCTION: STBC 0x005ab240 _$E544
+// FUNCTION: STBC 0x005ab250 _$E543
+// FUNCTION: STBC 0x005ab260 _$E757
+// FUNCTION: STBC 0x005ab270 _$E756
+// FUNCTION: STBC 0x005ab280 _$E761
+// FUNCTION: STBC 0x005ab290 _$E760
 // FUNCTION: STBC 0x005ab2a0 _$E363
 // FUNCTION: STBC 0x005ab2b0 _$E362
 // FUNCTION: STBC 0x005ab2c0 _$E368
 // FUNCTION: STBC 0x005ab2d0 _$E367
-// FUNCTION: STBC 0x005ab2e0 _$E547
-// FUNCTION: STBC 0x005ab2f0 _$E546
-// FUNCTION: STBC 0x005ab300 _$E551
-// FUNCTION: STBC 0x005ab310 _$E550
-// FUNCTION: STBC 0x005ab320 _$E555
-// FUNCTION: STBC 0x005ab330 _$E554
-// FUNCTION: STBC 0x005ab340 _$E559
-// FUNCTION: STBC 0x005ab350 _$E558
-// FUNCTION: STBC 0x005ab360 _$E563
-// FUNCTION: STBC 0x005ab370 _$E562
-// FUNCTION: STBC 0x005ab380 _$E567
-// FUNCTION: STBC 0x005ab390 _$E566
-// FUNCTION: STBC 0x005ab3a0 _$E571
-// FUNCTION: STBC 0x005ab3b0 _$E570
-// FUNCTION: STBC 0x005ab3c0 _$E575
-// FUNCTION: STBC 0x005ab3d0 _$E574
+// FUNCTION: STBC 0x005ab2e0 _$E548
+// FUNCTION: STBC 0x005ab2f0 _$E547
+// FUNCTION: STBC 0x005ab300 _$E552
+// FUNCTION: STBC 0x005ab310 _$E551
+// FUNCTION: STBC 0x005ab320 _$E556
+// FUNCTION: STBC 0x005ab330 _$E555
+// FUNCTION: STBC 0x005ab340 _$E560
+// FUNCTION: STBC 0x005ab350 _$E559
+// FUNCTION: STBC 0x005ab360 _$E564
+// FUNCTION: STBC 0x005ab370 _$E563
+// FUNCTION: STBC 0x005ab380 _$E568
+// FUNCTION: STBC 0x005ab390 _$E567
+// FUNCTION: STBC 0x005ab3a0 _$E572
+// FUNCTION: STBC 0x005ab3b0 _$E571
+// FUNCTION: STBC 0x005ab3c0 _$E576
+// FUNCTION: STBC 0x005ab3d0 _$E575
 // FUNCTION: STBC 0x005ab3e0 _$E373
 // FUNCTION: STBC 0x005ab3f0 _$E372
-// FUNCTION: STBC 0x005ab400 _$E579
-// FUNCTION: STBC 0x005ab410 _$E578
+// FUNCTION: STBC 0x005ab400 _$E580
+// FUNCTION: STBC 0x005ab410 _$E579
 // FUNCTION: STBC 0x005ab420 _$E259
 // FUNCTION: STBC 0x005ab430 _$E258
 // FUNCTION: STBC 0x005ab440 _$E378
 // FUNCTION: STBC 0x005ab450 _$E377
-// FUNCTION: STBC 0x005ab460 _$E639
-// FUNCTION: STBC 0x005ab470 _$E638
-// FUNCTION: STBC 0x005ab480 _$E643
-// FUNCTION: STBC 0x005ab490 _$E642
-// FUNCTION: STBC 0x005b21a0 _$E764
-// FUNCTION: STBC 0x005b21b0 _$E763
-// FUNCTION: STBC 0x005b27d0 _$E769
-// FUNCTION: STBC 0x005b27e0 _$E768
+// FUNCTION: STBC 0x005ab460 _$E640
+// FUNCTION: STBC 0x005ab470 _$E639
+// FUNCTION: STBC 0x005ab480 _$E644
+// FUNCTION: STBC 0x005ab490 _$E643
+// FUNCTION: STBC 0x005b21a0 _$E765
+// FUNCTION: STBC 0x005b21b0 _$E764
+// FUNCTION: STBC 0x005b27d0 _$E770
+// FUNCTION: STBC 0x005b27e0 _$E769
 // FUNCTION: STBC 0x005b27f0 _$E277
 // FUNCTION: STBC 0x005b2800 _$E276
 
@@ -384,14 +384,14 @@
 // FUNCTION: STBC 0x005aa5d0 _$E36
 
 // A static of an included header: its initialiser with a guard byte, and the exit-time registration.
-// FUNCTION: STBC 0x005b3ba0 _$E785
-// FUNCTION: STBC 0x005b3bc0 _$E784
+// FUNCTION: STBC 0x005b3ba0 _$E786
+// FUNCTION: STBC 0x005b3bc0 _$E785
 
 // The class's handler table: its constructor, exit-time destructor and their guard.
-// FUNCTION: STBC 0x005ab4a0 _$E775
-// FUNCTION: STBC 0x005ab4b0 _$E771
-// FUNCTION: STBC 0x005ab4c0 _$E774
-// FUNCTION: STBC 0x005ab4d0 _$E772
+// FUNCTION: STBC 0x005ab4a0 _$E776
+// FUNCTION: STBC 0x005ab4b0 _$E772
+// FUNCTION: STBC 0x005ab4c0 _$E775
+// FUNCTION: STBC 0x005ab4d0 _$E773
 
 // DATA: STBC 0x0098e7a8
 TGEventHandlerTable ShipClass::classHandlers;
@@ -691,7 +691,7 @@ void ShipClass::InitObject( void ) {
 	hitShield = -1;
 	affiliation = 0;
 	alertLevel = 2;
-	rumbleSoundID = unknown896A9C;
+	rumbleSoundID = PSID_INVALID;
 	shipProperty = NULL;
 	targetable = true;
 	hurtable = true;
@@ -702,8 +702,8 @@ void ShipClass::InitObject( void ) {
 	script = NULL;
 	deathScript = NULL;
 	aiDoneIgnore = 0;
-	mass = 100.0f;
-	rotationalInertia = 100.0f;
+	SetMass( 100.0f );
+	SetRotationalInertia( 100.0f );
 	collisionStateRecorded = false;
 }
 
@@ -970,7 +970,7 @@ void ShipClass::RunDeathScript( void ) {
 		}
 	}
 
-	PyObject *pyShip = VirtualSlot08();
+	PyObject *pyShip = GetPythonInstance();
 	int result = PyEmbed::CallFunction( module, function, NULL, NULL, "(O)", pyShip );
 	Py_DECREF( pyShip );
 	if ( result == -1 ) {
@@ -1212,7 +1212,7 @@ bool ShipClass::InSystemWarp( ObjectClass *destination, float distance ) {
 					NiPoint3 path = target - GetWorldLocation();
 					NiPoint3 hit1;
 					NiPoint3 hit2;
-					if ( Unknown4570D0( GetWorldLocation(), path, object->GetWorldLocation(), radius, &hit1, &hit2 ) >= 1
+					if ( LineSphereIntersect( GetWorldLocation(), path, object->GetWorldLocation(), radius, &hit1, &hit2 ) >= 1
 							&& ( hit1 - target ).SqrLength() > 1.0f ) {
 						NiPoint3 toHit = hit1 - GetWorldLocation();
 						if ( toHit.SqrLength() < ( target - GetWorldLocation() ).SqrLength() ) {
@@ -1322,8 +1322,8 @@ velocity. Without impulse engines nothing changes.
 ================
 */
 // FUNCTION: STBC 0x005acfa0
-// PARKED: x87 operand order in the inlined operator*=: retail multiplies the x component as scale * x (fld st(0); fmul x), as SetLimitedAcceleration does for y
 void ShipClass::SetLimitedAngularAcceleration( NiPoint3 acceleration_, int directionType ) {
+	// MATCH-PENDING: R17, exact only with ImpulseEngineSubsystem::GetCurMaxAngularAccel reading its member through a named local (the form GetCurMaxSpeed has), which no evidence beyond the bytes shows (user's ruling, 2026-12-08)
 	ImpulseEngineSubsystem *engines = GetImpulseEngineSubsystem();
 	if ( engines == NULL ) {
 		return;
@@ -1385,7 +1385,7 @@ type's frame.
 void ShipClass::SetTargetAngularVelocityDirect( const NiPoint3 &velocity ) {
 	targetAngularVelocity = velocity;
 	usingTargetAngularVelocity = true;
-	targetAngularDirectionType = angularDirectionType;
+	targetAngularDirectionType = GetAngularDirectionType();
 }
 
 /*
@@ -1568,14 +1568,14 @@ void ShipClass::Update( float time ) {
 
 /*
 ================
-ShipClass::Unknown5ADB80
+ShipClass::GetTractorBeamLoad
 
 The tractor beam systems of the projectors that hold the ship, their
 total loads added up. Nothing calls it.
 ================
 */
 // FUNCTION: STBC 0x005adb80
-float ShipClass::Unknown5ADB80( void ) {
+float ShipClass::GetTractorBeamLoad( void ) {
 	float total = 0.0f;
 	NiTListIterator pos = tractorBeams.GetHeadPos();
 	while ( pos != NULL ) {
@@ -1600,14 +1600,14 @@ hides it; retail copies the point out of line inside that inline.
 ================
 */
 // FUNCTION: STBC 0x005adbd0
-// PARKED: inline budget: retail calls the NiPoint3 constructor out of line for the impulse product in both velocity branches (7 sites against our 6) and angularAxis * angularSpeed's operator* out of line; inlinewant finds no single cost or site count that gives both
+// PARKED: register residue in the temporaries (GetCurMaxAngularAccel's named local, taken by the 2026-12-08 ruling, gives retail's fld/fstp copy into maxAccel); the max speed is the left operand (retail reads it after the product), and NiSqrt's site puts the angular difference's NiPoint3 constructor out of line, as retail calls it
 void ShipClass::UpdateAcceleration( void ) {
 	ImpulseEngineSubsystem *engines = GetImpulseEngineSubsystem();
 	if ( engines == NULL || IsDead() ) {
 		return;
 	}
 
-	if ( lifeTime < INFINITE_LIFE ) {
+	if ( GetLifeTime() < INFINITE_LIFE ) {
 		PhysicsObjectClass::SetAcceleration( NiPoint3::ZERO );
 		SetAngularAcceleration( &NiPoint3::ZERO );
 		return;
@@ -1626,12 +1626,13 @@ void ShipClass::UpdateAcceleration( void ) {
 		if ( usingImpulse ) {
 			NiPoint3 velocity;
 			if ( impulseDirectionType == 0 ) {
-				velocity = TGModelUtils::LocalToWorldVector( GetNode(), impulseDirection ) * impulse * engines->GetCurMaxSpeed();
+				velocity = engines->GetCurMaxSpeed() * ( TGModelUtils::LocalToWorldVector( GetNode(), impulseDirection ) * impulse );
 			} else {
-				velocity = impulse * impulseDirection * engines->GetCurMaxSpeed();
+				velocity = engines->GetCurMaxSpeed() * ( impulse * impulseDirection );
 			}
-			NiPoint3 accel = velocity - GetVelocity();
-			float length = sqrt( accel.SqrLength() );
+			NiPoint3 accel;
+			accel = velocity - GetVelocity();
+			float length = NiSqrt( accel.SqrLength() );
 			float maxAccel = engines->GetCurMaxAccel();
 			if ( length > maxAccel ) {
 				accel *= maxAccel / length;
@@ -1641,8 +1642,9 @@ void ShipClass::UpdateAcceleration( void ) {
 
 		if ( usingTargetAngularVelocity ) {
 			SetAngularDirectionType( targetAngularDirectionType );
-			NiPoint3 accel = targetAngularVelocity - angularAxis * angularSpeed;
-			float length = sqrt( accel.SqrLength() );
+			NiPoint3 accel;
+			accel = targetAngularVelocity - GetAngularVelocity();
+			float length = NiSqrt( accel.SqrLength() );
 			float maxAccel = engines->GetCurMaxAngularAccel();
 			if ( length > maxAccel ) {
 				if ( length > 0.0f ) {
@@ -1771,8 +1773,8 @@ ShipClass::SetTargetByID
 */
 // FUNCTION: STBC 0x005ae1b0
 void ShipClass::SetTargetByID( long id ) {
-	if ( containingSet != NULL ) {
-		ObjectClass *target = ObjectClass::GetObjectByID( containingSet, id );
+	if ( GetContainingSet() != NULL ) {
+		ObjectClass *target = ObjectClass::GetObjectByID( GetContainingSet(), id );
 		SetTarget( target, NULL );
 	}
 }
@@ -1786,8 +1788,8 @@ Targets the object of the ship's set with the given name.
 */
 // FUNCTION: STBC 0x005ae1e0 ?SetTarget@ShipClass@@QAEXPAD@Z
 void ShipClass::SetTarget( char *name ) {
-	if ( containingSet != NULL ) {
-		ObjectClass *target = ObjectClass::GetObject( containingSet, name );
+	if ( GetContainingSet() != NULL ) {
+		ObjectClass *target = ObjectClass::GetObject( GetContainingSet(), name );
 		SetTarget( target, NULL );
 	}
 }
@@ -1935,7 +1937,7 @@ While the ship warps, the warp engines keep the AI to set afterwards.
 int ShipClass::SetAI( ArtificialIntelligence *ai, bool keepOldAI, bool unknown2 ) {
 	WarpEngineSubsystem *warpEngines = subsystems.warpEngineSubsystem;
 	if ( warpEngines != NULL && warpEngines->GetWarpState() != 0 ) {
-		ArtificialIntelligence *engineAI = ai->VirtualSlot13();
+		ArtificialIntelligence *engineAI = ai->GetOptimizedVersion();
 		warpEngines->SetAI( engineAI, keepOldAI, unknown2 );
 		return engineAI->GetID();
 	}
@@ -1999,7 +2001,7 @@ that the ship can target.
 */
 // FUNCTION: STBC 0x005ae6d0
 void ShipClass::GetNextTarget( void ) {
-	SetClass *set = containingSet;
+	SetClass *set = GetContainingSet();
 	if ( set == NULL ) {
 		return;
 	}
@@ -2061,7 +2063,7 @@ bool ShipClass::TestLineHit( const NiPoint3 *start, const NiPoint3 *end, NiPoint
 		NiPoint3 exitPoint;
 		if ( modelStart.SqrLength() > 1.0f ) {
 			// outside the bubble: the shields first
-			if ( Unknown4570D0( modelStart, modelEnd - modelStart, NiPoint3::ZERO, 1.0f, hitPoint, &exitPoint ) ) {
+			if ( LineSphereIntersect( modelStart, modelEnd - modelStart, NiPoint3::ZERO, 1.0f, hitPoint, &exitPoint ) ) {
 				ShieldClass *shields = GetShields();
 				int shield = shields->GetShieldForDirection( hitPoint );
 				if ( shields->GetSingleShieldPercentage( shield ) < 0.1f ) {
@@ -2082,7 +2084,7 @@ bool ShipClass::TestLineHit( const NiPoint3 *start, const NiPoint3 *end, NiPoint
 			}
 		} else {
 			result = DamageableObject::TestLineHit( start, end, hitPoint, hitNormal, false );
-			if ( !result && Unknown4570D0( modelStart, modelEnd - modelStart, NiPoint3::ZERO, 1.0f, hitPoint, &exitPoint ) ) {
+			if ( !result && LineSphereIntersect( modelStart, modelEnd - modelStart, NiPoint3::ZERO, 1.0f, hitPoint, &exitPoint ) ) {
 				ShieldClass *shields = GetShields();
 				int shield = shields->GetShieldForDirection( hitPoint );
 				if ( shields->GetSingleShieldPercentage( shield ) > 0.1f ) {
@@ -2246,8 +2248,8 @@ void ShipClass::WeaponHitHandler( TGEvent *event ) {
 		if ( weaponType == WeaponHitEvent::TORPEDO ) {
 			Torpedo *torpedo = Torpedo::Cast( hit->GetSource() );
 			if ( torpedo != NULL && torpedo->GetDamage() == hit->GetDamage() ) {
-				PyObject *pyShip = VirtualSlot08();
-				PyObject *pyEvent = hit->VirtualSlot08();
+				PyObject *pyShip = GetPythonInstance();
+				PyObject *pyEvent = hit->GetPythonInstance();
 				PyEmbed::CallFunction( "Effects", "TorpedoShieldHit", NULL, NULL, "OO", pyShip, pyEvent );
 				Py_DECREF( pyShip );
 				Py_DECREF( pyEvent );
@@ -2261,8 +2263,8 @@ void ShipClass::WeaponHitHandler( TGEvent *event ) {
 			function = "TorpedoHullHit";
 		}
 		if ( function != NULL ) {
-			PyObject *pyShip = VirtualSlot08();
-			PyObject *pyEvent = hit->VirtualSlot08();
+			PyObject *pyShip = GetPythonInstance();
+			PyObject *pyEvent = hit->GetPythonInstance();
 			PyEmbed::CallFunction( "Effects", function, NULL, NULL, "OO", pyShip, pyEvent );
 			Py_DECREF( pyShip );
 			Py_DECREF( pyEvent );
@@ -2286,7 +2288,7 @@ ShipClass::ShowShieldHit
 void ShipClass::ShowShieldHit( WeaponHitEvent *event ) {
 	if ( event->GetCondition() <= 0.0f ) {
 		if ( shieldPatches != NULL ) {
-			shieldPatches->Unknown4EA170( event->GetObjectHitNormal() );
+			shieldPatches->ClearPatches( event->GetObjectHitNormal() );
 		}
 		return;
 	}
@@ -2322,7 +2324,7 @@ void ShipClass::ShowShieldHit( WeaponHitEvent *event ) {
 			size = 512;
 			break;
 	}
-	shieldPatches->Unknown4E9FB0( UtopiaApp::GetApp()->GetGameTime(), event->GetObjectHitNormal(), size, SHIELD_HIT_SCALE );
+	shieldPatches->AddPatch( UtopiaApp::GetApp()->GetGameTime(), event->GetObjectHitNormal(), size, SHIELD_HIT_SCALE );
 }
 
 /*
@@ -2673,10 +2675,12 @@ void ShipClass::DamageSubsystemsNear( const NiPoint3 &position, float *strength,
 /*
 ================
 ShipClass::StartDying
+
+Sends the ship's exploding event, crediting the player whose weapon or ship
+killed it: in multiplayer only the host credits a kill.
 ================
 */
 // FUNCTION: STBC 0x005afea0
-// PARKED: block layout: retail lays the firing-player body after both arms of the multiplayer test (the multiplayer arm jumps to it) and the no-killer store last; this build puts the store after the multiplayer arm. Calls, tests and stores match (if/else, ||, ternary and negated forms tried)
 void ShipClass::StartDying( TGObject *source ) {
 	if ( lifeTime < INFINITE_LIFE || dead ) {
 		return;
@@ -2693,8 +2697,15 @@ void ShipClass::StartDying( TGObject *source ) {
 	event->SetDestination( this );
 	event->SetLifetime( lifeTime );
 	event->SetEventType( ET_OBJECT_EXPLODING );
-	if ( g_kUtopiaModule.IsMultiplayer() ? g_kUtopiaModule.IsHost() && source != NULL
-		: Game::GetCurrentGame() != NULL && Game::GetCurrentPlayer() != NULL && source != NULL ) {
+	bool creditSource = false;
+	if ( g_kUtopiaModule.IsMultiplayer() ) {
+		if ( g_kUtopiaModule.IsHost() && source != NULL ) {
+			creditSource = true;
+		}
+	} else if ( Game::GetCurrentGame() != NULL && Game::GetCurrentPlayer() != NULL && source != NULL ) {
+		creditSource = true;
+	}
+	if ( creditSource ) {
 		if ( source->IsTypeOf( CT_TORPEDO ) ) {
 			event->SetFiringPlayerID( Torpedo::Cast( source )->GetPlayerID() );
 		} else if ( source->IsTypeOf( CT_WEAPON ) || source->IsTypeOf( CT_SHIP ) ) {
@@ -3144,7 +3155,7 @@ script fails.
 // FUNCTION: STBC 0x005b0e80
 int ShipClass::ReadNetHeader( TGStream *stream ) {
 	PhysicsObjectClass::ReadNetHeader( stream );
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	int result;
 	int status = PyEmbed::CallFunction( "Multiplayer.SpeciesToShip", "InitObject", "i", &result, "(Oi)", self, netType );
 	Py_DECREF( self );
@@ -3169,7 +3180,7 @@ there is one), the flags and the scripts.
 bool ShipClass::Serialize( TGStream *stream ) {
 	char text[256];
 	char *className = GetClassName();
-	sprintf( text, "Saving %s %s\n", className, name );
+	sprintf( text, "Saving %s %s\n", className, GetName() );
 	Log( text );
 
 	if ( !DamageableObject::Serialize( stream ) ) {
@@ -3223,7 +3234,7 @@ bool ShipClass::Serialize( TGStream *stream ) {
 		shipProperty->Serialize( stream );
 	} else {
 		char message[256];
-		sprintf( message, "Ship %s had no ship property\n", name );
+		sprintf( message, "Ship %s had no ship property\n", GetName() );
 		Log( message );
 		stream->WriteBool( false );
 	}
@@ -3384,7 +3395,7 @@ void ShipClass::Restore( void ) {
 			if ( child != NULL ) {
 				TGAnimNode *animNode = NiDynamicCast( TGAnimNode, child->GetAt( 0 ) );
 				if ( animNode != NULL ) {
-					animNode->Unknown6C5520();
+					animNode->UseWhiteMaterial();
 				}
 			}
 		}
@@ -3439,7 +3450,7 @@ TGMessage *ShipClass::CreateUpdateMessage( MultiplayerPlayer *player ) {
 	if ( !g_kUtopiaModule.IsHost() ) {
 		notHost = true;
 	}
-	if ( id == player->shipID && g_kUtopiaModule.IsHost() ) {
+	if ( GetObjID() == player->shipID && g_kUtopiaModule.IsHost() ) {
 		playersShip = true;
 	}
 
@@ -3464,9 +3475,9 @@ TGMessage *ShipClass::CreateUpdateMessage( MultiplayerPlayer *player ) {
 	}
 
 	// the position last sent whole
+	float lastZ = record->sentPositionZ;
 	float lastX = record->sentPositionX;
 	float lastY = record->sentPositionY;
-	float lastZ = record->sentPositionZ;
 	NiPoint3 offset( position.x - lastX, position.y - lastY, position.z - lastZ );
 	if ( !playersShip && doNetUpdate ) {
 		char offsetX, offsetY, offsetZ;
@@ -3538,9 +3549,9 @@ TGMessage *ShipClass::CreateUpdateMessage( MultiplayerPlayer *player ) {
 	}
 
 	char buffer[1024];
-	stream.VirtualSlot60( buffer, sizeof( buffer ) );
+	stream.AttachBuffer( buffer, sizeof( buffer ) );
 	stream.WriteChar( SHIP_UPDATE_MESSAGE );
-	stream.WriteLong( id );
+	stream.WriteLong( GetObjID() );
 	stream.WriteFloat( now );
 	stream.WriteChar( flags );
 	if ( flags & 1 ) {
@@ -3651,7 +3662,7 @@ void ShipClass::ReadUpdateMessage( TGMessage *message ) {
 	int length;
 	char *data = message->GetData( &length );
 	TGBufferStream stream;
-	stream.VirtualSlot60( data, length );
+	stream.AttachBuffer( data, length );
 	stream.ReadChar();
 	stream.ReadLong();
 	float time = stream.ReadFloat();
@@ -3785,7 +3796,7 @@ void ShipClass::ReadUpdateMessage( TGMessage *message ) {
 			}
 			if ( subsystem->IsTypeOf( CT_POWERED_SUBSYSTEM ) ) {
 				float power = percentage * POWER_PERCENTAGE_UNSCALE;
-				( (PoweredSubsystem *)subsystem )->VirtualSlot33( power, time );
+				( (PoweredSubsystem *)subsystem )->UpdatePowerPercentageWanted( power, time );
 			}
 		}
 	}
@@ -3841,8 +3852,8 @@ void ShipClass::EnvironmentDamageHandler( TGEvent *event ) {
 		} else {
 			Planet *planet = Planet::Cast( event->GetSource() );
 			if ( planet != NULL ) {
-				shieldDamage = planet->VirtualSlot68( this, &depth, &direction ) * UtopiaApp::GetApp()->GetGameFrameStep();
-				hullDamage = planet->VirtualSlot67( this, &depth, &direction ) * UtopiaApp::GetApp()->GetGameFrameStep();
+				shieldDamage = planet->GetEnvironmentalShieldDamage( this, &depth, &direction ) * UtopiaApp::GetApp()->GetGameFrameStep();
+				hullDamage = planet->GetEnvironmentalHullDamage( this, &depth, &direction ) * UtopiaApp::GetApp()->GetGameFrameStep();
 				if ( g_kUtopiaModule.IsClient() || !g_kUtopiaModule.IsMultiplayer() ) {
 					UpdateAtmosphereEffect( depth, &direction );
 				}
@@ -3886,7 +3897,7 @@ depth both go.
 ================
 */
 // FUNCTION: STBC 0x005b2bf0
-// DRAFT: register residue only: the set's name in ECX (retail EAX) before GetRegion, and node's world rotation loaded before the negated direction (retail after)
+// PARKED: schedule: node's world rotation address is formed before the negated direction (retail after it, in eax: its argument evaluated last); a named inward point 86.5, parenthesised flat
 void ShipClass::UpdateAtmosphereEffect( float depth, NiPoint3 *direction ) {
 	TGSound *sound = g_kSoundManager.GetPlayingSound( rumbleSoundID );
 	float volume = depth * 2.0f;
@@ -3895,16 +3906,19 @@ void ShipClass::UpdateAtmosphereEffect( float depth, NiPoint3 *direction ) {
 	}
 	if ( sound != NULL ) {
 		sound->SetVolume( volume );
-	} else if ( GetContainingSet() != NULL && GetContainingSet()->GetName() != NULL ) {
-		TGSoundRegion *region = TGSoundRegion::GetRegion( GetContainingSet()->GetName() );
-		if ( region != NULL ) {
-			sound = g_kSoundManager.GetSound( "AtmosphereRumble" );
-			if ( sound != NULL ) {
-				region->AddSound( sound );
-				sound->AttachToNode( node );
-				sound->SetLooping( true );
-				sound->SetVolume( volume );
-				rumbleSoundID = sound->Play( true );
+	} else if ( GetContainingSet() != NULL ) {
+		char *setName = GetContainingSet()->GetName();
+		if ( setName != NULL ) {
+			TGSoundRegion *region = TGSoundRegion::GetRegion( setName );
+			if ( region != NULL ) {
+				sound = g_kSoundManager.GetSound( "AtmosphereRumble" );
+				if ( sound != NULL ) {
+					region->AddSound( sound );
+					sound->AttachToNode( node );
+					sound->SetLooping( true );
+					sound->SetVolume( volume );
+					rumbleSoundID = sound->Play( true );
+				}
 			}
 		}
 	}
@@ -3988,7 +4002,7 @@ void ShipClass::UpdateAtmosphereEffect( float depth, NiPoint3 *direction ) {
 		}
 		atmosphereEffect = NULL;
 		g_kSoundManager.StopSound( rumbleSoundID );
-		rumbleSoundID = unknown896A9C;
+		rumbleSoundID = PSID_INVALID;
 	}
 }
 
@@ -4050,7 +4064,7 @@ void ShipClass::SetContainingSet( SetClass *set ) {
 	}
 	shieldPatches = NULL;
 	g_kSoundManager.StopSound( rumbleSoundID );
-	rumbleSoundID = unknown896A9C;
+	rumbleSoundID = PSID_INVALID;
 	PhysicsObjectClass::SetContainingSet( set );
 }
 
@@ -4135,7 +4149,7 @@ PyObject *ShipClass_GetSubsystems( PyObject *self, PyObject *args ) {
 				int index = 0;
 				NiTListIterator pos = list->GetHeadPos();
 				while ( pos != NULL ) {
-					PyTuple_SetItem( tuple, index++, list->GetNext( pos )->VirtualSlot08() );
+					PyTuple_SetItem( tuple, index++, list->GetNext( pos )->GetPythonInstance() );
 				}
 			}
 		}

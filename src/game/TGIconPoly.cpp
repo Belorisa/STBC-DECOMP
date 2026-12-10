@@ -185,31 +185,32 @@ extent. Then the rectangle itself is clipped and the vertices rewritten.
 ================
 */
 // FUNCTION: STBC 0x00740690
-// PARKED: call set and code order match; the frame keeps size above vertical where retail has it below (framemap: slots swapped), and declaring size elsewhere or as two floats moves code or copies the size with integer moves
+// PARKED: inline budget: the top and the left/right blocks match; retail inlines the result copy in the top block's second product, both copies in the bottom block's first and one in its second (c2trace: about 60-70 more budget units at those sites, or another site count)
 void TGIconPoly::SetClipRect( TGRect *clipRect ) {
-	NiPoint2 size( rect.GetWidth(), rect.GetHeight() );
+	float width = GetWidth();
+	float height = GetHeight();
 	unsigned short vertex = index << 2;
 	NiPoint2 *textures = batch->shape->modelData->GetTextures();
 	NiPoint2 horizontal = textures[vertex + 2] - textures[vertex + 1];
 	NiPoint2 vertical = textures[vertex + 1] - textures[vertex];
 
 	if ( rect.GetLeft() < clipRect->GetLeft() - 0.00001f ) {
-		float cut = ( clipRect->GetLeft() - rect.GetLeft() ) / size.x;
+		float cut = ( clipRect->GetLeft() - rect.GetLeft() ) / width;
 		textures[vertex] += horizontal * cut;
 		textures[vertex + 1] += horizontal * cut;
 	}
 	if ( rect.GetRight() > clipRect->GetRight() + 0.00001f ) {
-		float cut = ( rect.GetRight() - clipRect->GetRight() ) / size.x;
+		float cut = ( rect.GetRight() - clipRect->GetRight() ) / width;
 		textures[vertex + 2] -= horizontal * cut;
 		textures[vertex + 3] -= horizontal * cut;
 	}
 	if ( rect.GetTop() < clipRect->GetTop() - 0.00001f ) {
-		float cut = ( clipRect->GetTop() - rect.GetTop() ) / size.y;
+		float cut = ( clipRect->GetTop() - rect.GetTop() ) / height;
 		textures[vertex] += vertical * cut;
 		textures[vertex + 3] += vertical * cut;
 	}
 	if ( rect.GetBottom() > clipRect->GetBottom() + 0.00001f ) {
-		float cut = ( rect.GetBottom() - clipRect->GetBottom() ) / size.y;
+		float cut = ( rect.GetBottom() - clipRect->GetBottom() ) / height;
 		textures[vertex + 1] -= vertical * cut;
 		textures[vertex + 2] -= vertical * cut;
 	}
@@ -293,17 +294,12 @@ Copies the four texture coordinates into the quad's.
 ================
 */
 // FUNCTION: STBC 0x00740BB0
-// DRAFT: the copy loop is retail's; retail reads the index before the batch and keeps the batch's data in edx with the counter in esi (ours: esi and edx)
 void TGIconPoly::SetTextureCoords( NiPoint2 *coords ) {
-	unsigned short vertex = index;
-	vertex <<= 2;
+	unsigned short vertex = index << 2;
 	NiGeometryData *data = batch->shape->modelData;
-	NiPoint2 *textures = data->GetTextures() + vertex;
+	NiPoint2 *textures = data->GetTextures();
 	for ( int i = 0; i < 4; i++ ) {
-		textures->x = coords->x;
-		textures->y = coords->y;
-		textures++;
-		coords++;
+		textures[vertex + i] = coords[i];
 	}
 	data->IncRevisionID();
 }

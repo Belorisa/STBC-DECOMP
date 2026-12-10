@@ -170,14 +170,14 @@ _object *TGFontGroup::GetPyWrapper( void ) {
 
 /*
 ================
-TGFontGroup::Unknown744430
+TGFontGroup::CopyScaled
 
 Gives group this group's icons and textures, its font name and the given
 size, with the metrics and every icon's pixel size scaled to that size.
 ================
 */
 // FUNCTION: STBC 0x00744430
-void TGFontGroup::Unknown744430( TGFontGroup *group, float size ) {
+void TGFontGroup::CopyScaled( TGFontGroup *group, float size ) {
 	CopyTo( group );
 	float scale = size / fontSize;
 	group->fontName = new char[strlen( fontName ) + 1];

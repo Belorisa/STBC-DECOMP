@@ -354,7 +354,7 @@ Lets the scripts set up the cinematic interface.
 */
 // FUNCTION: STBC 0x004fd9c0
 void CinematicWindow::Initialize( void ) {
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	PyEmbed::CallFunction( "CinematicInterfaceHandlers", "Initialize", "", NULL, "(O)", self );
 	Py_DECREF( self );
 }

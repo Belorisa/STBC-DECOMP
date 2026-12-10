@@ -306,17 +306,17 @@ inline const NiPoint3 &NiCamera::GetWorldRightVector() const {
 /*
 ================
 NiCamera::SetViewFrustum
+
+Gamebryo 1.1.2's NiCamera.inl text: the far limit divided in the test and
+again in the store, the ifs unbraced (byte-neutral against a named local).
 ================
 */
 inline void NiCamera::SetViewFrustum( const NiFrustum &frustum_ ) {
 	float nearDistance = frustum_.nearDistance;
-	float minNear = frustum_.farDistance / maxFarNearRatio;
-	if ( nearDistance < minNear ) {
-		nearDistance = minNear;
-	}
-	if ( nearDistance < minNearPlaneDist ) {
+	if ( nearDistance < ( frustum_.farDistance / maxFarNearRatio ) )
+		nearDistance = frustum_.farDistance / maxFarNearRatio;
+	if ( nearDistance < minNearPlaneDist )
 		nearDistance = minNearPlaneDist;
-	}
 	frustum.left = frustum_.left;
 	frustum.right = frustum_.right;
 	frustum.top = frustum_.top;

@@ -74,7 +74,7 @@ NiTriangles::NiTriangles( NiTrianglesData *data ) : NiTriBasedGeom( data ) {
 NiTriangles::NiTriangles
 ================
 */
-// FUNCTION: STBC 0x80BAC0 ??0NiTriangles@@QAE@XZ
+// FUNCTION: STBC 0x80BAC0 ??0NiTriangles@@IAE@XZ
 NiTriangles::NiTriangles() {
 }
 
@@ -102,11 +102,11 @@ NULL vertices when there is no world copy.
 // FUNCTION: STBC 0x80BB10
 void NiTriangles::GetWorldTriangle( unsigned short index, NiPoint3 *&vertex0, NiPoint3 *&vertex1, NiPoint3 *&vertex2 ) {
 	assert( index < GetTriangleCount() );
-	if ( worldVertices ) {
+	if ( GetWorldVertices() ) {
 		unsigned short i = 3 * index;
-		vertex0 = &worldVertices[i++];
-		vertex1 = &worldVertices[i++];
-		vertex2 = &worldVertices[i];
+		vertex0 = &GetWorldVertices()[i++];
+		vertex1 = &GetWorldVertices()[i++];
+		vertex2 = &GetWorldVertices()[i];
 	} else {
 		vertex0 = 0;
 		vertex1 = 0;

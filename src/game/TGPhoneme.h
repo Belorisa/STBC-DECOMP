@@ -34,7 +34,7 @@ struct TGPhonemeEntry {
 	char *			controller;		// 0x00 owned copy: the overlay controller's name
 	char *			overlay;		// 0x04 owned copy: the overlay's name
 	float			time;			// 0x08 seconds into the phoneme
-	float			unknown0C;		// 0x0C
+	float			duration;		// 0x0C the duration of the phoneme made from the entry alone (SetDuration; name invented)
 };
 
 class TGPhoneme {
@@ -43,7 +43,7 @@ public:
 					~TGPhoneme( void );
 
 	// Adds a copy of the overlay; the phoneme lasts at least until its time.
-	void			AddEntry( char *controller, char *overlay, float time, float unknown );
+	void			AddEntry( char *controller, char *overlay, float time, float duration_ );
 	// Adds the entries of each phoneme of the group.
 	void			AddPhonemes( TGPhoneme *group );
 	// A new phoneme with copies of the entries.

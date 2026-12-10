@@ -47,13 +47,13 @@ class TGStream;
 // GetObjType's value for a TGActionManager.
 #define CT_TG_ACTION_MANAGER			0x702
 
-// The events the manager handles: an action's end and skip (the App
-// constants of those names), and a sequence's start of an action, now or
-// after a delay (TGSequence; invented names).
+// The events the manager handles: an action's end and skip, and a
+// sequence's start of an action, now or after a delay (TGSequence); all
+// four are the App module's SWIG constants of these names.
 #define ET_ACTION_COMPLETED				0x50001
 #define ET_ACTION_SKIP					0x50002
-#define ET_PLAY_SEQUENCE_ACTION			0x50003
-#define ET_PLAY_SEQUENCE_ACTION_DELAYED	0x50005
+#define ET_SEQUENCE_PLAY_ACTION			0x50003
+#define ET_SEQUENCE_PLAY_ACTION_DELAYED	0x50005
 
 // The name a registered action gets when the script gives none; killing
 // it kills every registered action.

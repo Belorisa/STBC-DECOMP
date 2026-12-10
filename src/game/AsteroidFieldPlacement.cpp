@@ -326,7 +326,7 @@ NiLines *AsteroidFieldPlacement::CreateCircle( float radius ) {
 	NiLines *circle = new NiLines( 40, vertices, colors, NULL, flags );
 	NiBound &bound = circle->modelData->GetBound();
 	bound.SetRadius( radius );
-	bound.unknown10 = true;
+	bound.needUpdate = true;
 	return circle;
 }
 
@@ -350,12 +350,12 @@ that creates it, with the model name when it has one.
 */
 // FUNCTION: STBC 0x00494340
 bool AsteroidFieldPlacement::WriteScriptCreate( FILE *file, char *setName ) {
-	fprintf( file, "\t# Asteroid Field Position \"%s\"\n", name );
-	if ( modelName != NULL ) {
-		fprintf( file, "\tkThis = App.AsteroidFieldPlacement_Create(\"%s\", sSetName, \"%s\")\n", name, modelName );
+	fprintf( file, "\t# Asteroid Field Position \"%s\"\n", GetName() );
+	if ( GetModelName() != NULL ) {
+		fprintf( file, "\tkThis = App.AsteroidFieldPlacement_Create(\"%s\", sSetName, \"%s\")\n", GetName(), GetModelName() );
 		return true;
 	}
-	fprintf( file, "\tkThis = App.AsteroidFieldPlacement_Create(\"%s\", sSetName, None)\n", name );
+	fprintf( file, "\tkThis = App.AsteroidFieldPlacement_Create(\"%s\", sSetName, None)\n", GetName() );
 	return true;
 }
 

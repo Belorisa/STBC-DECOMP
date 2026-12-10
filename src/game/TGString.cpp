@@ -495,12 +495,12 @@ void TGString::Insert( int position, TGString *string ) {
 
 /*
 ================
-TGString::Unknown6F5260
+TGString::InsertString
 The same as Insert.
 ================
 */
 // FUNCTION: STBC 0x006f5260
-void TGString::Unknown6F5260( int position, TGString *string ) {
+void TGString::InsertString( int position, TGString *string ) {
 	insert( position, *string );
 }
 

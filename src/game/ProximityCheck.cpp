@@ -540,12 +540,12 @@ bool ProximityCheck::FindTriggerType( ObjectClass *object, int *triggerType ) {
 ================
 ProximityCheck::GetTriggerType
 
-The trigger type the object is on the list with; 2 when it is not.
+The trigger type the object is on the list with; TT_INVALID when it is not.
 ================
 */
 // FUNCTION: STBC 0x005a5e90
 int ProximityCheck::GetTriggerType( ObjectClass *object ) {
-	int triggerType = 2;
+	int triggerType = TT_INVALID;
 	FindTriggerType( object, &triggerType );
 	return triggerType;
 }
@@ -616,7 +616,7 @@ ProximityCheck::CheckProximity
 
 For an object on the check list: notes it as flagged and, by its trigger
 type, sends the trigger events when the gap between the two spheres is
-negative (type 0) or positive (type 1). The object's own radius counts unless
+negative (TT_INSIDE) or positive (TT_OUTSIDE). The object's own radius counts unless
 the check ignores object sizes.
 ================
 */
@@ -631,7 +631,7 @@ void ProximityCheck::CheckProximity( ObjectClass *object ) {
 		if ( !ignoreObjectSize ) {
 			gap -= object->GetRadius();
 		}
-		if ( ( gap < 0.0f && triggerType == 0 ) || ( gap > 0.0f && triggerType == 1 ) ) {
+		if ( ( gap < 0.0f && triggerType == TT_INSIDE ) || ( gap > 0.0f && triggerType == TT_OUTSIDE ) ) {
 			SendTriggerEvents( object );
 		}
 	}
@@ -650,7 +650,7 @@ void ProximityCheck::RemoveAndDelete( void ) {
 		manager->RemoveObject( this );
 	}
 	TGEvent *event = new TGEvent;
-	event->SetEventType( ET_DELETE_ME_STAGE_1 );
+	event->SetEventType( ET_DELETE_OBJECT_PUBLIC );
 	event->SetDestination( this );
 	g_kEventManager.AddEvent( event );
 }

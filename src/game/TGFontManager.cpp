@@ -418,7 +418,7 @@ TGFontGroup *TGFontFamily::GetFontGroup( float size ) {
 	}
 	if ( group->GetFontSize() != size ) {
 		TGFontGroup *scaled = new TGFontGroup( NULL, 0.0f );
-		group->Unknown744430( scaled, size );
+		group->CopyScaled( scaled, size );
 		g_kFontManager.AddFontGroup( scaled );
 		group = scaled;
 	}

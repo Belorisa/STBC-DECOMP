@@ -6,6 +6,7 @@ and their levers: docs/levers/walls.md, "A schedule-only function: schedwant's c
     python tools/schedwant.py 0x4E75B0 --region 3     # one region, with the replay's picks
     python tools/schedwant.py 0x4E75B0 --trial a.cpp  # also trace a variant of the definition (tools/trial.py's
                                                       # input) and say whether it gives retail's order there
+    python tools/schedwant.py 0x4E75B0 --edges --region 3  # the region's nodes, edges and latencies, the picks
     python tools/schedwant.py --selftest
 
 It is a report: it never edits src/. For one function it
@@ -425,6 +426,32 @@ def edits(g, ours_order, want_order, moved, max_height=48):
     return out
 
 
+def memory_lifts(g, a, hs=None):
+    """The memory edges out of node a that its height comes through: [(edge keys, height without them, change)].
+    An edge is a memory one when its kind has only the memory bits (MEM_KINDS). Several edges often lift a node
+    together (a store aliasing six stores of the locals passed later), so the edges are tried in groups: each
+    edge alone, the edges of one kind together, and every memory edge of the node; a group is kept when removing it
+    lowers a's height."""
+    hs = hs or g.heights()
+    mem = [k for k, (lat, kind, soft) in g.edges.items()
+           if k[0] == a and kind & MEM_KINDS and not kind & ~MEM_KINDS and k[1] in g.node]
+    groups = [[k] for k in mem]
+    kinds = sorted({g.edges[k][1] for k in mem})
+    groups += [[k for k in mem if g.edges[k][1] == kd] for kd in kinds if sum(g.edges[k][1] == kd for k in mem) > 1]
+    if len(mem) > 1 and len(kinds) > 1:
+        groups.append(list(mem))
+    out = []
+    for grp in groups:
+        def drop_edges(h, grp=tuple(grp)):
+            for k in grp:
+                del h.edges[k]
+            return h
+        lower = drop_edges(g.copy()).heights()[a]
+        if lower < hs[a]:
+            out.append((tuple(grp), drop_edges, lower))
+    return out
+
+
 def drop_node(h, a):
     preds = [(p, v[0]) for (p, s, _), v in h.edges.items() if s == a]
     succs = [(s, v[0]) for (p, s, _), v in h.edges.items() if p == a]
@@ -496,6 +523,19 @@ def analyse_region(g, traced, text_of, retail_texts, want_nodes, max_pairs=400):
     if ok(run_with(g, base_prio, base_h, order=retail_seq)):
         found.append(("seq", "tie"))
         res["class"] = "tie"
+        # a tie can be a memory edge in disguise: a tied node lifted into the tie by a memory edge on its longest
+        # path (a store that WAW/RAW-aliases a later one). Removing such an edge without the input order changed
+        # gives retail's order: the disambiguation, not the order, is the input that differs.
+        if "first" in res:
+            _, a, w = res["first"]
+            for x in (a, w):
+                for grp, fn, lower in memory_lifts(g, x, base_h):
+                    if ok(run_with(g, base_prio, base_h, fn)):
+                        found.append(("unalias:%s/%s" % (tag(g, x), ",".join(tag(g, k[1]) for k in grp)), "memory"))
+                        res.setdefault("memory_edges", []).append((x, grp, lower))
+                        break
+            if res.get("memory_edges"):
+                res["class"] = "tie-memory"
         res["found"] = found
         return res
     cands = edits(g, ours_order, want_nodes, moved)
@@ -593,6 +633,14 @@ LEVERS = {
              "each variable's first reference in the IL (docs/c2-backend.md, \"Loads at a block's head\")",
              "a value named in a local before the statement (a carrier, MATCH-PENDING, unless the original's text "
              "shows the local)"]),
+    "tie-memory": ("A tie that a memory edge makes: one of the tied nodes is lifted into the tie by a memory edge "
+                   "on its longest path (a store aliasing a later store or load), and without that edge the replay "
+                   "gives retail's order with our input order. The disambiguation differs, not the statement order.",
+                   ["class memory's levers: the store's pointer (a refined class against an unrefined one), an "
+                    "address-taken local whose block encloses a call that reaches it (docs/levers/walls.md, "
+                    "ViewScreenObject::MenuEventHandler)",
+                    "a block that ends a local's scope before the aliasing access: MATCH only with evidence for the "
+                    "braces (an EH state, a sibling), else MATCH-PENDING"]),
     "memory": ("A memory dependence differs: retail's disambiguation kept a pair in order that ours calls "
                "independent, or the reverse.",
                ["an access through the same pointer instead of a second pointer to the object (refined class), or "
@@ -766,6 +814,12 @@ def describe(target, listings, region=None, verbose=False, out=print, fresh=Fals
             row["probe"] = probe_tie(addr, unit, fname, reg, g, want, text_of, rt)
             out("    the real scheduler with that input order: %s" % ("retail's order" if row["probe"] else
                                                                      "NOT retail's order (the model is wrong here)"))
+        for x, grp, lower in res.get("memory_edges", []):
+            out("    the tie is a memory edge: %s's height %d comes through its memory edge%s to %s (kind %s); "
+                "without %s %d, and the replay gives retail's order with the input order unchanged" % (
+                    g.label(x), g.heights()[x], "s" if len(grp) > 1 else "", ", ".join(tag(g, k[1]) for k in grp),
+                    "/".join(sorted({"%#x" % g.edges[k][1] for k in grp})), "them" if len(grp) > 1 else "it",
+                    lower))
         if "deciding" in res:
             out("    the change first moves " + res["deciding"])
         for name, cls in res.get("found", [])[:8]:
@@ -969,6 +1023,30 @@ def _selftest():
     return True
 
 
+def dump_edges(regions, region=None, out=print):
+    """Each region's nodes in input order with their incoming edges: `#pred:latency/kind` (kind hex: 1 a register
+    true dependence, 0x20/0x40/0x80 the memory kinds, 0x80000 an edge to the exit; `s` after the kind marks a soft
+    edge), and each node's opcode, latency, issue cost, height and priority; then the real scheduler's picks as
+    `#node@cycle`. The entry and exit nodes and edges from the entry are left out."""
+    for reg in regions:
+        if region is not None and reg["region"] != region:
+            continue
+        g = Graph.from_log(reg)
+        hs = g.heights()
+        out("region %d (%d nodes%s)" % (reg["region"], len(g.nodes) - 2, ", x87" if reg.get("fp") else ""))
+        for a in sorted(g.nodes, key=lambda x: g.seq[x]):
+            n = g.node[a]
+            if a in (g.entry, g.exit):
+                continue
+            ed = ["%s:%d/%x%s" % (tag(g, p), v[0], v[1], "s" if v[2] else "") for p, v in g.preds(a)
+                  if p in g.node and p != g.entry]
+            out("  %-4s op%-4x lat%d cost%d h%-3d prio %#-8x %s%-36s %s" % (
+                tag(g, a), n.get("op", 0), n.get("lat", 0), n.get("cost", 0), hs[a], n.get("prio", 0),
+                "" if n.get("real") else "(no code) ", n["text"][:36], " ".join(ed)))
+        out("  picks: " + " ".join("%s@%d" % (tag(g, int(p["addr"])), p.get("cycle", -1)) for p in reg["picks"]
+                                   if int(p["addr"]) in g.node))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("targets", nargs="*", help="function addresses (or names)")
@@ -979,6 +1057,8 @@ def main(argv=None):
                                     "whether each first diverging pair now goes in retail's order")
     ap.add_argument("--probe", action="store_true", help="check a tie with the real scheduler (one compile more)")
     ap.add_argument("--json", help="write the results to this file")
+    ap.add_argument("--edges", action="store_true", help="dump each region's nodes and incoming edges (latency, "
+                                                         "kind) and the traced picks, instead of the analysis")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
@@ -986,6 +1066,13 @@ def main(argv=None):
         return 0
     if not a.targets:
         ap.error("name a function")
+    if a.edges:
+        for t in a.targets:
+            addr = int(t, 16)
+            regions, _, fname = load_trace(addr, a.fresh)
+            print("%s 0x%X" % (fname, addr))
+            dump_edges(regions, a.region)
+        return 0
     import c2order
     listings = c2order.Listings(a.targets)
     results = []

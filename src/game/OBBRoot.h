@@ -75,19 +75,21 @@ public:
 	// something was hit. The ray, segment and pair tests are named from
 	// DamageTool.exe's OBBRoot (FindRayIntersections and
 	// FindSegmentIntersections with an IntersectionModifier * callback,
+	// FindSphereIntersections, FindBoxIntersections and
 	// FindRoughOBBIntersections; 0x418DA0-0x419140), which forward to the
-	// node slots of the same names as these do; the sphere and box tests
-	// have no counterpart there.
+	// node slots of the same names as these do. DamageTool's sphere and box
+	// tests (0x418F40, 0x418FE0) take the point or box into the shape's
+	// model space as these do, without the shape argument.
 	bool					FindRayIntersections( NiTriShape *shape, const NiPoint3 &origin, const NiPoint3 &direction,
 										NiPick &pick, Damage *callback );
 	bool					FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &origin, const NiPoint3 &direction,
 										NiPick &pick, Damage *callback );
-	bool					Unknown465150( NiTriShape *shape, const NiPoint3 &center, float radius, NiTArray<TriCollection *> *lists );
+	bool					FindSphereIntersections( NiTriShape *shape, const NiPoint3 &center, float radius, NiTArray<TriCollection *> &lists );
 	bool					FindRoughOBBIntersections( NiTriShape *shape, NiTriShape *otherShape, OBBRoot *other, CollisionRecorder *recorder, Damage *damage, Damage *otherDamage );
 	// Gathers the triangles that meet a world box into the shape's list
 	// (the tree's slot 6, with the box taken into the shape's model space);
 	// with depth below 1, every triangle of the shape.
-	bool					Unknown465250( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> *lists, int depth,
+	bool					FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> &lists, int depth,
 										Damage *callback );
 
 

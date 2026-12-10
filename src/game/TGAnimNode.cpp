@@ -24,8 +24,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006c59d0 _$E488
-// FUNCTION: STBC 0x006c59f0 _$E487
+// FUNCTION: STBC 0x006c59d0 _$E489
+// FUNCTION: STBC 0x006c59f0 _$E488
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x006c5890 _$E32
@@ -74,130 +74,130 @@
 // FUNCTION: STBC 0x006c5b90 _$E254
 // FUNCTION: STBC 0x006c5ba0 _$E262
 // FUNCTION: STBC 0x006c5bb0 _$E261
-// FUNCTION: STBC 0x006c5bc0 _$E304
-// FUNCTION: STBC 0x006c5bd0 _$E303
-// FUNCTION: STBC 0x006c5be0 _$E308
-// FUNCTION: STBC 0x006c5bf0 _$E307
+// FUNCTION: STBC 0x006c5bc0 _$E305
+// FUNCTION: STBC 0x006c5bd0 _$E304
+// FUNCTION: STBC 0x006c5be0 _$E309
+// FUNCTION: STBC 0x006c5bf0 _$E308
 // FUNCTION: STBC 0x006c5c00 _$E173
 // FUNCTION: STBC 0x006c5c10 _$E172
-// FUNCTION: STBC 0x006c5c20 _$E293
-// FUNCTION: STBC 0x006c5c30 _$E292
-// FUNCTION: STBC 0x006c5c40 _$E297
-// FUNCTION: STBC 0x006c5c50 _$E296
-// FUNCTION: STBC 0x006c5c60 _$E320
-// FUNCTION: STBC 0x006c5c70 _$E319
-// FUNCTION: STBC 0x006c5c80 _$E327
-// FUNCTION: STBC 0x006c5c90 _$E326
-// FUNCTION: STBC 0x006c5ca0 _$E367
-// FUNCTION: STBC 0x006c5cb0 _$E366
-// FUNCTION: STBC 0x006c5cc0 _$E373
-// FUNCTION: STBC 0x006c5cd0 _$E372
-// FUNCTION: STBC 0x006c5ce0 _$E312
-// FUNCTION: STBC 0x006c5cf0 _$E311
-// FUNCTION: STBC 0x006c5d00 _$E316
-// FUNCTION: STBC 0x006c5d10 _$E315
-// FUNCTION: STBC 0x006c5d20 _$E331
-// FUNCTION: STBC 0x006c5d30 _$E330
-// FUNCTION: STBC 0x006c5d40 _$E335
-// FUNCTION: STBC 0x006c5d50 _$E334
-// FUNCTION: STBC 0x006c5d60 _$E339
-// FUNCTION: STBC 0x006c5d70 _$E338
-// FUNCTION: STBC 0x006c5d80 _$E343
-// FUNCTION: STBC 0x006c5d90 _$E342
-// FUNCTION: STBC 0x006c5da0 _$E347
-// FUNCTION: STBC 0x006c5db0 _$E346
-// FUNCTION: STBC 0x006c5dc0 _$E351
-// FUNCTION: STBC 0x006c5dd0 _$E350
-// FUNCTION: STBC 0x006c5de0 _$E355
-// FUNCTION: STBC 0x006c5df0 _$E354
-// FUNCTION: STBC 0x006c5e00 _$E359
-// FUNCTION: STBC 0x006c5e10 _$E358
+// FUNCTION: STBC 0x006c5c20 _$E294
+// FUNCTION: STBC 0x006c5c30 _$E293
+// FUNCTION: STBC 0x006c5c40 _$E298
+// FUNCTION: STBC 0x006c5c50 _$E297
+// FUNCTION: STBC 0x006c5c60 _$E321
+// FUNCTION: STBC 0x006c5c70 _$E320
+// FUNCTION: STBC 0x006c5c80 _$E328
+// FUNCTION: STBC 0x006c5c90 _$E327
+// FUNCTION: STBC 0x006c5ca0 _$E368
+// FUNCTION: STBC 0x006c5cb0 _$E367
+// FUNCTION: STBC 0x006c5cc0 _$E374
+// FUNCTION: STBC 0x006c5cd0 _$E373
+// FUNCTION: STBC 0x006c5ce0 _$E313
+// FUNCTION: STBC 0x006c5cf0 _$E312
+// FUNCTION: STBC 0x006c5d00 _$E317
+// FUNCTION: STBC 0x006c5d10 _$E316
+// FUNCTION: STBC 0x006c5d20 _$E332
+// FUNCTION: STBC 0x006c5d30 _$E331
+// FUNCTION: STBC 0x006c5d40 _$E336
+// FUNCTION: STBC 0x006c5d50 _$E335
+// FUNCTION: STBC 0x006c5d60 _$E340
+// FUNCTION: STBC 0x006c5d70 _$E339
+// FUNCTION: STBC 0x006c5d80 _$E344
+// FUNCTION: STBC 0x006c5d90 _$E343
+// FUNCTION: STBC 0x006c5da0 _$E348
+// FUNCTION: STBC 0x006c5db0 _$E347
+// FUNCTION: STBC 0x006c5dc0 _$E352
+// FUNCTION: STBC 0x006c5dd0 _$E351
+// FUNCTION: STBC 0x006c5de0 _$E356
+// FUNCTION: STBC 0x006c5df0 _$E355
+// FUNCTION: STBC 0x006c5e00 _$E360
+// FUNCTION: STBC 0x006c5e10 _$E359
 // FUNCTION: STBC 0x006c5e20 _$E178
 // FUNCTION: STBC 0x006c5e30 _$E177
-// FUNCTION: STBC 0x006c5e40 _$E363
-// FUNCTION: STBC 0x006c5e50 _$E362
+// FUNCTION: STBC 0x006c5e40 _$E364
+// FUNCTION: STBC 0x006c5e50 _$E363
 // FUNCTION: STBC 0x006c5e60 _$E183
 // FUNCTION: STBC 0x006c5e70 _$E182
-// FUNCTION: STBC 0x006c5e80 _$E377
-// FUNCTION: STBC 0x006c5e90 _$E376
-// FUNCTION: STBC 0x006c5ea0 _$E381
-// FUNCTION: STBC 0x006c5eb0 _$E380
-// FUNCTION: STBC 0x006c5ec0 _$E385
-// FUNCTION: STBC 0x006c5ed0 _$E384
-// FUNCTION: STBC 0x006c5ee0 _$E389
-// FUNCTION: STBC 0x006c5ef0 _$E388
+// FUNCTION: STBC 0x006c5e80 _$E378
+// FUNCTION: STBC 0x006c5e90 _$E377
+// FUNCTION: STBC 0x006c5ea0 _$E382
+// FUNCTION: STBC 0x006c5eb0 _$E381
+// FUNCTION: STBC 0x006c5ec0 _$E386
+// FUNCTION: STBC 0x006c5ed0 _$E385
+// FUNCTION: STBC 0x006c5ee0 _$E390
+// FUNCTION: STBC 0x006c5ef0 _$E389
 // FUNCTION: STBC 0x006c5f00 _$E188
 // FUNCTION: STBC 0x006c5f10 _$E187
-// FUNCTION: STBC 0x006c5f20 _$E393
-// FUNCTION: STBC 0x006c5f30 _$E392
-// FUNCTION: STBC 0x006c5f40 _$E397
-// FUNCTION: STBC 0x006c5f50 _$E396
-// FUNCTION: STBC 0x006c5f60 _$E401
-// FUNCTION: STBC 0x006c5f70 _$E400
+// FUNCTION: STBC 0x006c5f20 _$E394
+// FUNCTION: STBC 0x006c5f30 _$E393
+// FUNCTION: STBC 0x006c5f40 _$E398
+// FUNCTION: STBC 0x006c5f50 _$E397
+// FUNCTION: STBC 0x006c5f60 _$E402
+// FUNCTION: STBC 0x006c5f70 _$E401
 // FUNCTION: STBC 0x006c5f80 _$E194
 // FUNCTION: STBC 0x006c5f90 _$E193
 // FUNCTION: STBC 0x006c5fa0 _$E199
 // FUNCTION: STBC 0x006c5fb0 _$E198
 // FUNCTION: STBC 0x006c5fc0 _$E209
 // FUNCTION: STBC 0x006c5fd0 _$E208
-// FUNCTION: STBC 0x006c5fe0 _$E405
-// FUNCTION: STBC 0x006c5ff0 _$E404
+// FUNCTION: STBC 0x006c5fe0 _$E406
+// FUNCTION: STBC 0x006c5ff0 _$E405
 // FUNCTION: STBC 0x006c6000 _$E214
 // FUNCTION: STBC 0x006c6010 _$E213
-// FUNCTION: STBC 0x006c6020 _$E409
-// FUNCTION: STBC 0x006c6030 _$E408
-// FUNCTION: STBC 0x006c6040 _$E413
-// FUNCTION: STBC 0x006c6050 _$E412
+// FUNCTION: STBC 0x006c6020 _$E410
+// FUNCTION: STBC 0x006c6030 _$E409
+// FUNCTION: STBC 0x006c6040 _$E414
+// FUNCTION: STBC 0x006c6050 _$E413
 // FUNCTION: STBC 0x006c6060 _$E219
 // FUNCTION: STBC 0x006c6070 _$E218
-// FUNCTION: STBC 0x006c6080 _$E417
-// FUNCTION: STBC 0x006c6090 _$E416
+// FUNCTION: STBC 0x006c6080 _$E418
+// FUNCTION: STBC 0x006c6090 _$E417
 // FUNCTION: STBC 0x006c60a0 _$E204
 // FUNCTION: STBC 0x006c60b0 _$E203
-// FUNCTION: STBC 0x006c60c0 _$E421
-// FUNCTION: STBC 0x006c60d0 _$E420
-// FUNCTION: STBC 0x006c60e0 _$E425
-// FUNCTION: STBC 0x006c60f0 _$E424
+// FUNCTION: STBC 0x006c60c0 _$E422
+// FUNCTION: STBC 0x006c60d0 _$E421
+// FUNCTION: STBC 0x006c60e0 _$E426
+// FUNCTION: STBC 0x006c60f0 _$E425
 // FUNCTION: STBC 0x006c6100 _$E224
 // FUNCTION: STBC 0x006c6110 _$E223
 // FUNCTION: STBC 0x006c6120 _$E229
 // FUNCTION: STBC 0x006c6130 _$E228
-// FUNCTION: STBC 0x006c6140 _$E429
-// FUNCTION: STBC 0x006c6150 _$E428
-// FUNCTION: STBC 0x006c6160 _$E433
-// FUNCTION: STBC 0x006c6170 _$E432
-// FUNCTION: STBC 0x006c6180 _$E437
-// FUNCTION: STBC 0x006c6190 _$E436
-// FUNCTION: STBC 0x006c61a0 _$E441
-// FUNCTION: STBC 0x006c61b0 _$E440
-// FUNCTION: STBC 0x006c61c0 _$E445
-// FUNCTION: STBC 0x006c61d0 _$E444
-// FUNCTION: STBC 0x006c61e0 _$E449
-// FUNCTION: STBC 0x006c61f0 _$E448
-// FUNCTION: STBC 0x006c6200 _$E453
-// FUNCTION: STBC 0x006c6210 _$E452
-// FUNCTION: STBC 0x006c6220 _$E457
-// FUNCTION: STBC 0x006c6230 _$E456
+// FUNCTION: STBC 0x006c6140 _$E430
+// FUNCTION: STBC 0x006c6150 _$E429
+// FUNCTION: STBC 0x006c6160 _$E434
+// FUNCTION: STBC 0x006c6170 _$E433
+// FUNCTION: STBC 0x006c6180 _$E438
+// FUNCTION: STBC 0x006c6190 _$E437
+// FUNCTION: STBC 0x006c61a0 _$E442
+// FUNCTION: STBC 0x006c61b0 _$E441
+// FUNCTION: STBC 0x006c61c0 _$E446
+// FUNCTION: STBC 0x006c61d0 _$E445
+// FUNCTION: STBC 0x006c61e0 _$E450
+// FUNCTION: STBC 0x006c61f0 _$E449
+// FUNCTION: STBC 0x006c6200 _$E454
+// FUNCTION: STBC 0x006c6210 _$E453
+// FUNCTION: STBC 0x006c6220 _$E458
+// FUNCTION: STBC 0x006c6230 _$E457
 // FUNCTION: STBC 0x006c6240 _$E234
 // FUNCTION: STBC 0x006c6250 _$E233
-// FUNCTION: STBC 0x006c6260 _$E461
-// FUNCTION: STBC 0x006c6270 _$E460
+// FUNCTION: STBC 0x006c6260 _$E462
+// FUNCTION: STBC 0x006c6270 _$E461
 // FUNCTION: STBC 0x006c6280 _$E239
 // FUNCTION: STBC 0x006c6290 _$E238
 // FUNCTION: STBC 0x006c62a0 _$E244
 // FUNCTION: STBC 0x006c62b0 _$E243
-// FUNCTION: STBC 0x006c62c0 _$E274
-// FUNCTION: STBC 0x006c62d0 _$E273
-// FUNCTION: STBC 0x006c62e0 _$E278
-// FUNCTION: STBC 0x006c62f0 _$E277
-// FUNCTION: STBC 0x006c6300 _$E282
-// FUNCTION: STBC 0x006c6310 _$E281
+// FUNCTION: STBC 0x006c62c0 _$E275
+// FUNCTION: STBC 0x006c62d0 _$E274
+// FUNCTION: STBC 0x006c62e0 _$E279
+// FUNCTION: STBC 0x006c62f0 _$E278
+// FUNCTION: STBC 0x006c6300 _$E283
+// FUNCTION: STBC 0x006c6310 _$E282
 
 // The object's initialiser and exit-time destructor.
-// FUNCTION: STBC 0x006c48f0 _$E480
-// FUNCTION: STBC 0x006c4900 _$E476
-// FUNCTION: STBC 0x006c4920 _$E479
-// FUNCTION: STBC 0x006c4930 _$E477
+// FUNCTION: STBC 0x006c48f0 _$E481
+// FUNCTION: STBC 0x006c4900 _$E477
+// FUNCTION: STBC 0x006c4920 _$E480
+// FUNCTION: STBC 0x006c4930 _$E478
 // DATA: STBC 0x9977B8 ?rtti@TGAnimNode@@2VNiRTTI@@B
 const NiRTTI TGAnimNode::rtti( "TGAnimNode", &NiNode::rtti );
 
@@ -319,15 +319,15 @@ TGAnimNode::UseAnimation
 ================
 */
 // FUNCTION: STBC 0x006c4d20 ?UseAnimation@TGAnimNode@@QAEXPAD_NMMP6AXJ@ZJ@Z
-void TGAnimNode::UseAnimation( char *animation, bool unknown, float start, float end, TGAnimCallbackPtr callback, long id ) {
-	TGAnimBlender *blender = FindBlender( unknown );
+void TGAnimNode::UseAnimation( char *animation, bool exclusive, float start, float end, TGAnimCallbackPtr callback, long id ) {
+	TGAnimBlender *blender = FindBlender( exclusive );
 	if ( blender ) {
 		blender->Init();
 		blender->SetBlendTime( blendTime );
 		blender->SetAnimationName( animation );
 		// BUG: the end time is not kept; the blender's Start plays to the end
 		blender->blend = false;
-		blender->exclusive = unknown;
+		blender->SetExclusive( exclusive );
 		blender->rootNode = rootNode;
 		blender->SetCallback( callback, id );
 		blender->Start( start );
@@ -345,8 +345,8 @@ reset.
 ================
 */
 // FUNCTION: STBC 0x006c4d90 ?SetExclusiveAnimation@TGAnimNode@@QAEXPADM_NP6AXJ@ZJ@Z
-// PARKED: inline budget: with the blender's root node through GetRootNode() the sum's constructor goes out of line as retail; root->SetTranslate( NiPoint3::ZERO )'s operator= needs one more inline site after it (share 57 against cost 57), which retail calls out of line
-void TGAnimNode::SetExclusiveAnimation( char *animation, float time, bool unknown, TGAnimCallbackPtr callback, long id ) {
+void TGAnimNode::SetExclusiveAnimation( char *animation, float time, bool looping, TGAnimCallbackPtr callback, long id ) {
+	// MATCH-PENDING: R17, exact only through the invented TGAnimBlender::SetLooping (TGAnimBlender.h): one more inline site after root->SetTranslate( NiPoint3::ZERO ), which keeps its operator= (0x414560) out of line as retail calls it; only the inline budget shows it
 	NiNode *root = rootNode;
 	if ( root ) {
 		if ( g_kAnimationManager.GetAnimationType( animation ) ) {
@@ -382,7 +382,7 @@ void TGAnimNode::SetExclusiveAnimation( char *animation, float time, bool unknow
 		blender->Init();
 		blender->SetBlendTime( blendTime );
 		blender->SetAnimationName( animation );
-		blender->looping = unknown;
+		blender->SetLooping( looping );
 		blender->rootNode = GetRootNode();
 		blender->SetCallback( callback, id );
 		blender->Start( time );
@@ -395,8 +395,8 @@ TGAnimNode::SetNonExclusiveAnimation
 ================
 */
 // FUNCTION: STBC 0x006c5070 ?SetNonExclusiveAnimation@TGAnimNode@@QAEXPADM_NP6AXJ@ZJ@Z
-// PARKED: inline budget: retail calls NiPoint3's constructor (0x414540) and operator= (0x414560) out of line in the root-moving branch; this build expands both by a margin of 1 and 0 units: one more inline site after root->SetTranslate( NiPoint3::ZERO ) flips both
-void TGAnimNode::SetNonExclusiveAnimation( char *animation, float time, bool unknown, TGAnimCallbackPtr callback, long id ) {
+void TGAnimNode::SetNonExclusiveAnimation( char *animation, float time, bool looping, TGAnimCallbackPtr callback, long id ) {
+	// MATCH-PENDING: R17, exact only through the invented TGAnimBlender::SetLooping/SetExclusive (TGAnimBlender.h): two more inline sites after root->SetTranslate( NiPoint3::ZERO ), which keep NiPoint3's constructor (0x414540) and operator= (0x414560) out of line as retail calls them; only the inline budget shows them
 	NiNode *root = rootNode;
 	if ( root ) {
 		int type = g_kAnimationManager.GetAnimationType( animation );
@@ -433,8 +433,8 @@ void TGAnimNode::SetNonExclusiveAnimation( char *animation, float time, bool unk
 		blender->Init();
 		blender->SetBlendTime( blendTime );
 		blender->SetAnimationName( animation );
-		blender->looping = unknown;
-		blender->exclusive = false;
+		blender->SetLooping( looping );
+		blender->SetExclusive( false );
 		blender->rootNode = GetRootNode();
 		blender->SetCallback( callback, id );
 		blender->Start( time );
@@ -465,13 +465,13 @@ TGAnimNode::SetExclusiveAnimationUseDefault
 ================
 */
 // FUNCTION: STBC 0x006c53f0 ?SetExclusiveAnimationUseDefault@TGAnimNode@@QAEXPADM_NP6AXJ@ZJ@Z
-void TGAnimNode::SetExclusiveAnimationUseDefault( char *animation, float time, bool unknown, TGAnimCallbackPtr callback, long id ) {
+void TGAnimNode::SetExclusiveAnimationUseDefault( char *animation, float time, bool looping, TGAnimCallbackPtr callback, long id ) {
 	TGAnimBlender *blender = FindBlender( true );
 	if ( blender ) {
 		blender->Init();
 		blender->SetBlendTime( blendTime );
 		blender->SetAnimationName( animation );
-		blender->looping = unknown;
+		blender->SetLooping( looping );
 		blender->useDefault = true;
 		blender->rootNode = rootNode;
 		blender->SetCallback( callback, id );
@@ -511,7 +511,7 @@ void TGAnimNode::UseAnimationPosition( char *animation ) {
 
 /*
 ================
-TGAnimNode::Unknown6C5520
+TGAnimNode::UseWhiteMaterial
 
 Gives the node its own vertex colour property (no vertex colours, lit
 emissive-ambient-diffuse) and a white material in place of the ones its
@@ -520,7 +520,7 @@ under each child of the ship's node.
 ================
 */
 // FUNCTION: STBC 0x006c5520
-void TGAnimNode::Unknown6C5520( void ) {
+void TGAnimNode::UseWhiteMaterial( void ) {
 	RemovePropertyFromTree( this, NiVertexColorProperty::VERTEX_COLOR );
 	NiVertexColorProperty *vertexColor = new NiVertexColorProperty;
 	vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_IGNORE );
@@ -538,24 +538,24 @@ void TGAnimNode::Unknown6C5520( void ) {
 
 /*
 ================
-TGAnimNode::Unknown6C5680
+TGAnimNode::ClearKeyframes
 ================
 */
 // FUNCTION: STBC 0x006c5680
-void TGAnimNode::Unknown6C5680( void ) {
-	Unknown6C5690( this );
+void TGAnimNode::ClearKeyframes( void ) {
+	ClearKeyframesUnder( this );
 }
 
 /*
 ================
-TGAnimNode::Unknown6C5690
+TGAnimNode::ClearKeyframesUnder
 
 Drops the keys of the keyframe controllers of the object and of the
 objects under it.
 ================
 */
 // FUNCTION: STBC 0x006c5690
-void TGAnimNode::Unknown6C5690( NiAVObject *object ) {
+void TGAnimNode::ClearKeyframesUnder( NiAVObject *object ) {
 	NiKeyframeController *keyframeController = FindKeyframeController( object );
 	if ( keyframeController ) {
 		keyframeController->ClearData();
@@ -568,7 +568,7 @@ void TGAnimNode::Unknown6C5690( NiAVObject *object ) {
 		for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
 			NiAVObject *child = node->GetAt( i );
 			if ( child && child->IsKindOf( &NiAVObject::rtti ) ) {
-				Unknown6C5690( child );
+				ClearKeyframesUnder( child );
 			}
 		}
 	}

@@ -35,13 +35,12 @@ struct TGTimingSamples {
 };
 
 // A timing that has started: the frame, the counter at the start and the
-// samples of its name (0x18 bytes; the name is invented).
+// samples of its name (0x18 bytes, the start's 8-byte alignment padding
+// 0x04 and 0x14; the name is invented).
 struct TGTiming {
 	int					frame;			// 0x00 the frame the timing started in
-	int					unknown04;		// 0x04
 	__int64				start;			// 0x08 QueryPerformanceCounter at the start (a LARGE_INTEGER; the header keeps windows.h out)
 	TGTimingSamples *	samples;		// 0x10
-	int					unknown14;		// 0x14
 };
 
 class TGProfilingInfo {

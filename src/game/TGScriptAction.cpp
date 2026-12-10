@@ -82,7 +82,7 @@ void TGScriptAction::Play( void ) {
 
 	// The shadow stays at the front of the list: an action played twice
 	// passes itself twice.
-	PyObject *shadow = VirtualSlot08();
+	PyObject *shadow = GetPythonInstance();
 	PyList_Insert( arguments, 0, shadow );
 	Py_DECREF( shadow );
 

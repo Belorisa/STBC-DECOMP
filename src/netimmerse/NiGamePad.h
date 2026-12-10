@@ -20,37 +20,46 @@
 
 class NiGamePad {
 public:
+	// DamageTool.exe's symbols name these types; no build names their
+	// values: Button is a button's index (0 to 15), AnalogStick a stick's
+	// (0 to 3), PressType what SetButtonPressType stores
+	enum Button {
+	};
+	enum PressType {
+	};
+	enum AnalogStick {
+	};
+
 							NiGamePad();
 							~NiGamePad();
 
 	// nothing in the game calls these; the names, and the order the class
-	// defines them in, are DamageTool.exe's (0x421D90 to 0x421EE0), whose
-	// Button, PressType and AnalogStick enums the parameters stay int for
+	// defines them in, are DamageTool.exe's (0x421D90 to 0x421EE0)
 	bool					Open();
 	bool					Close();
 	long					GetModifiers( long );
-	int						SetButtonPressType( int index, int value );
-	void					SetButtonPressType( int value, int first, unsigned int count );
-	bool					ButtonIsDown( int index, long *mask );
-	void					RecordButtonPress( int );
-	void					RecordButtonRelease( int );
+	PressType				SetButtonPressType( Button button, PressType pressType );
+	void					SetButtonPressType( PressType pressType, Button first, unsigned int count );
+	bool					ButtonIsDown( Button button, long *mask );
+	void					RecordButtonPress( Button );
+	void					RecordButtonRelease( Button );
 	void					Process( float time );
 	bool					IsAnalog();
-	bool					PollAnalogStick( int, unsigned char &, unsigned char & );
+	bool					PollAnalogStick( AnalogStick, unsigned char &, unsigned char & );
 
 protected:
 	// a button: its mask among the buttons and whether it is down. No build
 	// names the record (DamageTool.exe's symbols give the name Button to an
-	// enum, W4Button@NiGamePad); the placeholder is the address of
-	// NiGamePad's constructor (0x7BECF0), which creates them
-	class UnknownClass7BECF0 {
+	// enum, W4Button@NiGamePad). PadButton is invented after DamageTool's
+	// PadAnalog beside it (name invented)
+	class PadButton {
 	public:
-						UnknownClass7BECF0( unsigned int mask_ ) { unknown00 = 0; down = false; unknown0C = 0; mask = mask_; }
+						PadButton( unsigned int mask_ ) { pressType = 0; down = false; modifiers = 0; mask = mask_; }
 
-		int				unknown00;		// 0x00
+		int				pressType;		// 0x00 the PressType SetButtonPressType sets and returns (DamageTool.exe 0x421DF0)
 		unsigned int	mask;			// 0x04 1 << index
 		bool			down;			// 0x08
-		int				unknown0C;		// 0x0C
+		int				modifiers;		// 0x0C the modifier bits ButtonIsDown tests against its mask (name invented)
 	};
 
 	// a stick: its two axes, 0x7F at rest (DamageTool.exe's name)
@@ -63,13 +72,13 @@ protected:
 	};
 
 	unsigned int			NiTranslateButtonCode( unsigned int );
-	PadAnalog *				GrabPadAnalog( int index );
+	PadAnalog *				GrabPadAnalog( AnalogStick stick );
 
-	float					unknown00;				// 0x00 set by Process
+	float					lastProcessTime;		// 0x00 the time Process was last given (name invented)
 	int						unknown04;				// 0x04
 	int						unknown08;				// 0x08
 	unsigned int			numButtons;				// 0x0C
-	UnknownClass7BECF0 **	buttons;				// 0x10
+	PadButton **			buttons;				// 0x10
 	unsigned int			numSticks;				// 0x14
 	PadAnalog **			sticks;					// 0x18
 };

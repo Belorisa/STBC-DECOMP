@@ -74,7 +74,7 @@ public:
 	float					GetAlpha() const { return alpha; }
 	unsigned int			GetRevisionID() const { return revision; }
 	void					IncRevisionID() { revision++; }
-	// set by every setter; NiPropertyState::GetMaterialAndRevise turns it into a new revision
+	// set by every setter; NiPropertyState::GetMaterial turns it into a new revision
 	bool					GetChanged() const { return GetBit( UNKNOWN_FLAG_POS ); }
 	void					SetChanged( bool changed ) { SetBit( changed, UNKNOWN_FLAG_POS ); }
 	void					SetAlpha( float alpha_ ) { alpha = alpha_; SetChanged( true ); }	// NiAlphaController::Update (0x7959D0)

@@ -72,136 +72,136 @@
 // FUNCTION: STBC 0x004391c0 _$E189
 // FUNCTION: STBC 0x004391d0 _$E197
 // FUNCTION: STBC 0x004391e0 _$E196
-// FUNCTION: STBC 0x004391f0 _$E256
-// FUNCTION: STBC 0x00439200 _$E255
-// FUNCTION: STBC 0x00439250 _$E260
-// FUNCTION: STBC 0x00439260 _$E259
+// FUNCTION: STBC 0x004391f0 _$E257
+// FUNCTION: STBC 0x00439200 _$E256
+// FUNCTION: STBC 0x00439250 _$E261
+// FUNCTION: STBC 0x00439260 _$E260
 // FUNCTION: STBC 0x00439270 _$E108
 // FUNCTION: STBC 0x00439280 _$E107
-// FUNCTION: STBC 0x00439340 _$E245
-// FUNCTION: STBC 0x00439350 _$E244
-// FUNCTION: STBC 0x00439360 _$E249
-// FUNCTION: STBC 0x00439370 _$E248
-// FUNCTION: STBC 0x00439380 _$E339
-// FUNCTION: STBC 0x00439390 _$E338
-// FUNCTION: STBC 0x004393a0 _$E346
-// FUNCTION: STBC 0x004393b0 _$E345
-// FUNCTION: STBC 0x004393c0 _$E386
-// FUNCTION: STBC 0x004393d0 _$E385
-// FUNCTION: STBC 0x004393e0 _$E392
-// FUNCTION: STBC 0x004393f0 _$E391
-// FUNCTION: STBC 0x00439400 _$E329
-// FUNCTION: STBC 0x00439410 _$E328
-// FUNCTION: STBC 0x00439420 _$E335
-// FUNCTION: STBC 0x00439430 _$E334
-// FUNCTION: STBC 0x00439440 _$E350
-// FUNCTION: STBC 0x00439450 _$E349
-// FUNCTION: STBC 0x00439460 _$E354
-// FUNCTION: STBC 0x00439470 _$E353
-// FUNCTION: STBC 0x00439480 _$E358
-// FUNCTION: STBC 0x00439490 _$E357
-// FUNCTION: STBC 0x004394a0 _$E362
-// FUNCTION: STBC 0x004394b0 _$E361
-// FUNCTION: STBC 0x004394c0 _$E366
-// FUNCTION: STBC 0x004394d0 _$E365
-// FUNCTION: STBC 0x004394e0 _$E370
-// FUNCTION: STBC 0x004394f0 _$E369
-// FUNCTION: STBC 0x00439500 _$E374
-// FUNCTION: STBC 0x00439510 _$E373
-// FUNCTION: STBC 0x00439520 _$E378
-// FUNCTION: STBC 0x00439530 _$E377
+// FUNCTION: STBC 0x00439340 _$E246
+// FUNCTION: STBC 0x00439350 _$E245
+// FUNCTION: STBC 0x00439360 _$E250
+// FUNCTION: STBC 0x00439370 _$E249
+// FUNCTION: STBC 0x00439380 _$E340
+// FUNCTION: STBC 0x00439390 _$E339
+// FUNCTION: STBC 0x004393a0 _$E347
+// FUNCTION: STBC 0x004393b0 _$E346
+// FUNCTION: STBC 0x004393c0 _$E387
+// FUNCTION: STBC 0x004393d0 _$E386
+// FUNCTION: STBC 0x004393e0 _$E393
+// FUNCTION: STBC 0x004393f0 _$E392
+// FUNCTION: STBC 0x00439400 _$E330
+// FUNCTION: STBC 0x00439410 _$E329
+// FUNCTION: STBC 0x00439420 _$E336
+// FUNCTION: STBC 0x00439430 _$E335
+// FUNCTION: STBC 0x00439440 _$E351
+// FUNCTION: STBC 0x00439450 _$E350
+// FUNCTION: STBC 0x00439460 _$E355
+// FUNCTION: STBC 0x00439470 _$E354
+// FUNCTION: STBC 0x00439480 _$E359
+// FUNCTION: STBC 0x00439490 _$E358
+// FUNCTION: STBC 0x004394a0 _$E363
+// FUNCTION: STBC 0x004394b0 _$E362
+// FUNCTION: STBC 0x004394c0 _$E367
+// FUNCTION: STBC 0x004394d0 _$E366
+// FUNCTION: STBC 0x004394e0 _$E371
+// FUNCTION: STBC 0x004394f0 _$E370
+// FUNCTION: STBC 0x00439500 _$E375
+// FUNCTION: STBC 0x00439510 _$E374
+// FUNCTION: STBC 0x00439520 _$E379
+// FUNCTION: STBC 0x00439530 _$E378
 // FUNCTION: STBC 0x00439540 _$E113
 // FUNCTION: STBC 0x00439550 _$E112
-// FUNCTION: STBC 0x00439560 _$E382
-// FUNCTION: STBC 0x00439570 _$E381
+// FUNCTION: STBC 0x00439560 _$E383
+// FUNCTION: STBC 0x00439570 _$E382
 // FUNCTION: STBC 0x00439580 _$E118
 // FUNCTION: STBC 0x00439590 _$E117
-// FUNCTION: STBC 0x004395a0 _$E396
-// FUNCTION: STBC 0x004395b0 _$E395
-// FUNCTION: STBC 0x004395c0 _$E400
-// FUNCTION: STBC 0x004395d0 _$E399
-// FUNCTION: STBC 0x004395e0 _$E404
-// FUNCTION: STBC 0x004395f0 _$E403
-// FUNCTION: STBC 0x00439600 _$E408
-// FUNCTION: STBC 0x00439610 _$E407
+// FUNCTION: STBC 0x004395a0 _$E397
+// FUNCTION: STBC 0x004395b0 _$E396
+// FUNCTION: STBC 0x004395c0 _$E401
+// FUNCTION: STBC 0x004395d0 _$E400
+// FUNCTION: STBC 0x004395e0 _$E405
+// FUNCTION: STBC 0x004395f0 _$E404
+// FUNCTION: STBC 0x00439600 _$E409
+// FUNCTION: STBC 0x00439610 _$E408
 // FUNCTION: STBC 0x00439620 _$E123
 // FUNCTION: STBC 0x00439630 _$E122
-// FUNCTION: STBC 0x00439640 _$E412
-// FUNCTION: STBC 0x00439650 _$E411
-// FUNCTION: STBC 0x00439660 _$E416
-// FUNCTION: STBC 0x00439670 _$E415
-// FUNCTION: STBC 0x00439680 _$E420
-// FUNCTION: STBC 0x00439690 _$E419
+// FUNCTION: STBC 0x00439640 _$E413
+// FUNCTION: STBC 0x00439650 _$E412
+// FUNCTION: STBC 0x00439660 _$E417
+// FUNCTION: STBC 0x00439670 _$E416
+// FUNCTION: STBC 0x00439680 _$E421
+// FUNCTION: STBC 0x00439690 _$E420
 // FUNCTION: STBC 0x004396a0 _$E129
 // FUNCTION: STBC 0x004396b0 _$E128
 // FUNCTION: STBC 0x004396e0 _$E134
 // FUNCTION: STBC 0x004396f0 _$E133
 // FUNCTION: STBC 0x00439700 _$E144
 // FUNCTION: STBC 0x00439710 _$E143
-// FUNCTION: STBC 0x004397e0 _$E424
-// FUNCTION: STBC 0x004397f0 _$E423
+// FUNCTION: STBC 0x004397e0 _$E425
+// FUNCTION: STBC 0x004397f0 _$E424
 // FUNCTION: STBC 0x00439800 _$E149
 // FUNCTION: STBC 0x00439810 _$E148
-// FUNCTION: STBC 0x00439820 _$E428
-// FUNCTION: STBC 0x00439830 _$E427
-// FUNCTION: STBC 0x00439840 _$E432
-// FUNCTION: STBC 0x00439850 _$E431
+// FUNCTION: STBC 0x00439820 _$E429
+// FUNCTION: STBC 0x00439830 _$E428
+// FUNCTION: STBC 0x00439840 _$E433
+// FUNCTION: STBC 0x00439850 _$E432
 // FUNCTION: STBC 0x00439860 _$E154
 // FUNCTION: STBC 0x00439870 _$E153
-// FUNCTION: STBC 0x00439880 _$E436
-// FUNCTION: STBC 0x00439890 _$E435
+// FUNCTION: STBC 0x00439880 _$E437
+// FUNCTION: STBC 0x00439890 _$E436
 // FUNCTION: STBC 0x004398a0 _$E139
 // FUNCTION: STBC 0x004398b0 _$E138
-// FUNCTION: STBC 0x004398c0 _$E440
-// FUNCTION: STBC 0x004398d0 _$E439
-// FUNCTION: STBC 0x004398e0 _$E444
-// FUNCTION: STBC 0x004398f0 _$E443
+// FUNCTION: STBC 0x004398c0 _$E441
+// FUNCTION: STBC 0x004398d0 _$E440
+// FUNCTION: STBC 0x004398e0 _$E445
+// FUNCTION: STBC 0x004398f0 _$E444
 // FUNCTION: STBC 0x00439900 _$E159
 // FUNCTION: STBC 0x00439910 _$E158
 // FUNCTION: STBC 0x00439920 _$E164
 // FUNCTION: STBC 0x00439930 _$E163
-// FUNCTION: STBC 0x00439970 _$E448
-// FUNCTION: STBC 0x00439980 _$E447
-// FUNCTION: STBC 0x00439990 _$E452
-// FUNCTION: STBC 0x004399a0 _$E451
-// FUNCTION: STBC 0x004399b0 _$E456
-// FUNCTION: STBC 0x004399c0 _$E455
-// FUNCTION: STBC 0x004399d0 _$E460
-// FUNCTION: STBC 0x004399e0 _$E459
-// FUNCTION: STBC 0x004399f0 _$E464
-// FUNCTION: STBC 0x00439a00 _$E463
-// FUNCTION: STBC 0x00439a10 _$E468
-// FUNCTION: STBC 0x00439a20 _$E467
-// FUNCTION: STBC 0x00439a30 _$E472
-// FUNCTION: STBC 0x00439a40 _$E471
-// FUNCTION: STBC 0x00439a50 _$E476
-// FUNCTION: STBC 0x00439a60 _$E475
+// FUNCTION: STBC 0x00439970 _$E449
+// FUNCTION: STBC 0x00439980 _$E448
+// FUNCTION: STBC 0x00439990 _$E453
+// FUNCTION: STBC 0x004399a0 _$E452
+// FUNCTION: STBC 0x004399b0 _$E457
+// FUNCTION: STBC 0x004399c0 _$E456
+// FUNCTION: STBC 0x004399d0 _$E461
+// FUNCTION: STBC 0x004399e0 _$E460
+// FUNCTION: STBC 0x004399f0 _$E465
+// FUNCTION: STBC 0x00439a00 _$E464
+// FUNCTION: STBC 0x00439a10 _$E469
+// FUNCTION: STBC 0x00439a20 _$E468
+// FUNCTION: STBC 0x00439a30 _$E473
+// FUNCTION: STBC 0x00439a40 _$E472
+// FUNCTION: STBC 0x00439a50 _$E477
+// FUNCTION: STBC 0x00439a60 _$E476
 // FUNCTION: STBC 0x00439a70 _$E169
 // FUNCTION: STBC 0x00439a80 _$E168
-// FUNCTION: STBC 0x00439a90 _$E480
-// FUNCTION: STBC 0x00439aa0 _$E479
+// FUNCTION: STBC 0x00439a90 _$E481
+// FUNCTION: STBC 0x00439aa0 _$E480
 // FUNCTION: STBC 0x00439ab0 _$E174
 // FUNCTION: STBC 0x00439ac0 _$E173
 // FUNCTION: STBC 0x00439ad0 _$E179
 // FUNCTION: STBC 0x00439ae0 _$E178
-// FUNCTION: STBC 0x00439b00 _$E484
-// FUNCTION: STBC 0x00439b10 _$E483
-// FUNCTION: STBC 0x00439b20 _$E489
-// FUNCTION: STBC 0x00439b30 _$E488
-// FUNCTION: STBC 0x00439b40 _$E493
-// FUNCTION: STBC 0x00439b50 _$E492
+// FUNCTION: STBC 0x00439b00 _$E485
+// FUNCTION: STBC 0x00439b10 _$E484
+// FUNCTION: STBC 0x00439b20 _$E490
+// FUNCTION: STBC 0x00439b30 _$E489
+// FUNCTION: STBC 0x00439b40 _$E494
+// FUNCTION: STBC 0x00439b50 _$E493
 
 // <iostream>'s statics: the ios_base::Init and _Winit quads and the locale id pair.
-// FUNCTION: STBC 0x00438820 _$E315
-// FUNCTION: STBC 0x00438830 _$E312
-// FUNCTION: STBC 0x00438840 _$E314
-// FUNCTION: STBC 0x00438850 _$E313
-// FUNCTION: STBC 0x00438860 _$E321
-// FUNCTION: STBC 0x00438870 _$E318
-// FUNCTION: STBC 0x00438880 _$E320
-// FUNCTION: STBC 0x00438890 _$E319
-// FUNCTION: STBC 0x00439940 _$E511
-// FUNCTION: STBC 0x00439960 _$E510
+// FUNCTION: STBC 0x00438820 _$E316
+// FUNCTION: STBC 0x00438830 _$E313
+// FUNCTION: STBC 0x00438840 _$E315
+// FUNCTION: STBC 0x00438850 _$E314
+// FUNCTION: STBC 0x00438860 _$E322
+// FUNCTION: STBC 0x00438870 _$E319
+// FUNCTION: STBC 0x00438880 _$E321
+// FUNCTION: STBC 0x00438890 _$E320
+// FUNCTION: STBC 0x00439940 _$E512
+// FUNCTION: STBC 0x00439960 _$E511
 
 
 // The shortest time between two idle turns while GameSpy runs: other
@@ -218,13 +218,13 @@ enum hostMode_t {
 // TODO identity: a static setter of the unit after TGDirectory's (it stores
 // the flag at 0x99C8B9, which nothing reads by address); Initialize hands it
 // the fullscreen flag.
-void Unknown71E790( bool fullscreen );
+void SetAssertFullscreen( bool fullscreen );
 
 // The framework's event manager (the SWIG variable g_kEventManager).
-// FUNCTION: STBC 0x00437eb0 _$E498
-// FUNCTION: STBC 0x00437ec0 _$E495
-// FUNCTION: STBC 0x00437ed0 _$E497
-// FUNCTION: STBC 0x00437ee0 _$E496
+// FUNCTION: STBC 0x00437eb0 _$E499
+// FUNCTION: STBC 0x00437ec0 _$E496
+// FUNCTION: STBC 0x00437ed0 _$E498
+// FUNCTION: STBC 0x00437ee0 _$E497
 // DATA: STBC 0x0097f838
 TGEventManager	g_kEventManager;
 
@@ -232,10 +232,10 @@ TGEventManager	g_kEventManager;
 // g_kTimerManager and g_kRealtimeTimerManager), constructed after the event
 // manager their timers' events go to. Declared together: one initialiser
 // constructs both (0x437F00) and one exit-time function destroys both.
-// FUNCTION: STBC 0x00437ef0 _$E503
-// FUNCTION: STBC 0x00437f00 _$E500
-// FUNCTION: STBC 0x00437f20 _$E502
-// FUNCTION: STBC 0x00437f30 _$E501
+// FUNCTION: STBC 0x00437ef0 _$E504
+// FUNCTION: STBC 0x00437f00 _$E501
+// FUNCTION: STBC 0x00437f20 _$E503
+// FUNCTION: STBC 0x00437f30 _$E502
 // DATA: STBC 0x0097f898 ?g_kTimerManager@@3VTGTimerManager@@A
 // DATA: STBC 0x0097f810 ?g_kRealtimeTimerManager@@3VTGTimerManager@@A
 TGTimerManager	g_kTimerManager, g_kRealtimeTimerManager;
@@ -277,7 +277,7 @@ UtopiaApp::UtopiaApp( void ) : TGApplication( "Bridge Commander", 800, 600, 0, 0
 	multitexture = true;
 	backgroundColor = NiColor::BLACK;
 	minFramePeriod = 1.0f / 60.0f;
-	timeRate = 0.25f;
+	SetTimeRate( 0.25f );
 	fullscreen = true;
 	hardware = true;
 	width = 800;
@@ -410,9 +410,9 @@ bool UtopiaApp::CreateRenderer() {
 				rect.top = 0;
 				rect.right = width;
 				rect.bottom = height;
-				DWORD style = GetWindowLong( application->GetAppWindow()->GetWindow(), GWL_STYLE );
-				AdjustWindowRectEx( &rect, style, FALSE, GetWindowLong( application->GetAppWindow()->GetWindow(), GWL_EXSTYLE ) );
-				MoveWindow( application->GetAppWindow()->GetWindow(), 0, 0, rect.right - rect.left, rect.bottom - rect.top, TRUE );
+				DWORD style = GetWindowLong( application->GetWindowReference(), GWL_STYLE );
+				AdjustWindowRectEx( &rect, style, FALSE, GetWindowLong( application->GetWindowReference(), GWL_EXSTYLE ) );
+				MoveWindow( application->GetWindowReference(), 0, 0, rect.right - rect.left, rect.bottom - rect.top, TRUE );
 				renderer = NiD3DRender::Create( 0, width, height, flags, window, 0, device );
 			}
 		} else {
@@ -461,7 +461,7 @@ multiplayer options and opens the multiplayer pane.
 ================
 */
 // FUNCTION: STBC 0x004388a0
-// DRAFT: left: the direct start's dedicated-server arm, which retail lays out after the client arm of the multiplayer flags (listener's tail kept), and the TGString and temporaries' frame slots
+// PARKED: block layout: retail places the direct start's dedicated-server config arm (Internet Client 0, Host 1, then a jump into the listener's merged Dedicated Server call) after the client arm of the multiplayer flags; ours places it right after the listener arm (tried: arms swapped, a middle-merged form, an else-if chain with the mission script in each arm, a switch, the enum type)
 bool UtopiaApp::Initialize() {
 	char password[256];
 	char mission[256];
@@ -509,9 +509,10 @@ bool UtopiaApp::Initialize() {
 	while ( ShowCursor( FALSE ) >= 0 ) {
 	}
 
-	Unknown71E790( GetFullscreen() );
+	SetAssertFullscreen( GetFullscreen() );
 
-	GetRenderer()->SetSorter( new NiAlphaAccumulator );
+	NiAlphaAccumulator *sorter = new NiAlphaAccumulator;
+	GetRenderer()->SetSorter( sorter );
 
 	TGModule::CallInitialize();
 	TGModule::CallLoad();
@@ -564,12 +565,13 @@ bool UtopiaApp::Initialize() {
 			g_kUtopiaModule.SetMultiplayer( true );
 			g_kUtopiaModule.SetIsClient( true );
 			g_kUtopiaModule.SetIsHost( false );
-		} else {
+		} else if ( hostMode == HOST_MODE_LISTENER ) {
 			g_kUtopiaModule.SetMultiplayer( true );
 			g_kUtopiaModule.SetIsClient( true );
-			if ( hostMode != HOST_MODE_LISTENER ) {
-				g_kUtopiaModule.SetIsClient( false );
-			}
+			g_kUtopiaModule.SetIsHost( true );
+		} else {
+			g_kUtopiaModule.SetMultiplayer( true );
+			g_kUtopiaModule.SetIsClient( false );
 			g_kUtopiaModule.SetIsHost( true );
 		}
 
@@ -644,7 +646,7 @@ The first frame after the pause advances no game time.
 */
 // FUNCTION: STBC 0x00438e90
 void UtopiaApp::OnUnpause() {
-	gameFrameTime = 0.0f;
+	SetGameFrameTime( 0.0f );
 }
 
 /*

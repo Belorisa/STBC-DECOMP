@@ -415,24 +415,37 @@ of the frame time either side of the average frame time.
 // FUNCTION: STBC 0x7BC4C0
 void NiFrameRate::GetStats( double &averageRate, double &rateDeviation, double &minRate, double &maxRate,
 							int *histogram_ ) {
-	rateDeviation = 0.0;
-	averageRate = 0.0;
+	double average;
+	double deviation;
 
-	int count = samples;
-	if ( count == 0 ) {
+	averageRate = rateDeviation = 0.0;
+
+	if ( samples == 0 ) {
 		return;
 	}
 
-	double average = count / ( lastTime - startTime );
-	double deviation = 0.0;
-	if ( count > 1 ) {
-		double averageTime = 1.0 / average;
-		// MATCH-PENDING: R17, the two products are named in single-use locals only because their no-code float holds delay the subtraction a cycle each, which lets the divisor's store go first as in retail (c2trace --sched); Gamebryo 1.2.2 writes the difference in one expression and no copy of the locals shows in retail
-		double squares = count * sumTimeSquared;
-		double sums = sumTime * sumTime;
-		double timeDeviation = sqrt( ( squares - sums ) / ( count * ( count - 1 ) ) );
-		deviation = ( timeDeviation + timeDeviation ) / ( ( averageTime - timeDeviation ) * ( averageTime + timeDeviation ) );
+	average = samples / ( lastTime - startTime );
+	deviation = 0.0;
+
+	// the standard deviation, statement for statement as Gamebryo 1.2.2's
+	// NiFrameRate::GetStats (NiFrameRate.cpp) computes it: the time deviation
+	// declared first and then assigned, subtracted, divided and rooted in
+	// three statements. Its initialised form (double timeDeviation = ...)
+	// schedules the divisor's store after the subtraction, where retail
+	// stores it first.
+	if ( samples > 1 ) {
+		double averageTime;
+		double timeDeviation;
+
+		averageTime = 1.0 / average;
+
+		timeDeviation = ( samples * sumTimeSquared ) - ( sumTime * sumTime );
+		timeDeviation /= samples * ( samples - 1 );
+		timeDeviation = sqrt( timeDeviation );
+
+		deviation = ( 2.0 * timeDeviation ) / ( ( averageTime - timeDeviation ) * ( averageTime + timeDeviation ) );
 	}
+
 	averageRate = average;
 	rateDeviation = deviation;
 	minRate = 1.0 / maxTime;

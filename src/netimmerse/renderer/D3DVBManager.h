@@ -69,7 +69,7 @@ public:
 
 	// a vertex buffer of the format for at least vertexCount vertices, one
 	// of two kept per format and used in turn; NULL when it can't create one
-	IDirect3DVertexBuffer7 *	GetBuffer( DWORD fvf, unsigned int vertexCount );
+	IDirect3DVertexBuffer7 *	GetBuffer( unsigned int fvf, unsigned int vertexCount );
 	// an index block of at least count indices (contents left to the caller)
 	unsigned short *		ResizeTempLineConnectivity( unsigned int count );
 	// indices for quadCount quads as two triangles each: 0 1 2, 0 2 3
@@ -86,7 +86,7 @@ public:
 	// depth set from the z of each (near plus z times range), then the
 	// colors packed to 32 bits and the texture coordinates when given; NULL
 	// when it can't be created or locked
-	IDirect3DVertexBuffer7 *	PackScreenPolyVB( unsigned short vertexCount, NiPoint3 *vertices, NiPoint2 *textures, NiColorA *colors, float nearDistance, float depthRange );
+	IDirect3DVertexBuffer7 *	PackScreenPolyVB( unsigned short vertexCount, const NiPoint3 *vertices, const NiPoint2 *textures, const NiColorA *colors, float nearDistance, float depthRange );
 
 	IDirect3D7 *			direct3D;		// referenced at construction
 	IDirect3DDevice7 *		device;			// referenced at construction

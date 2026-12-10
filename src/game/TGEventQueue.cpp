@@ -204,7 +204,7 @@ bool TGEventQueue::Serialize( TGStream *stream ) {
 	}
 	TGEvent *last = first;
 	TGEvent *event;
-	for ( event = first; event != NULL; event = event->unknown24 ) {
+	for ( event = first; event != NULL; event = event->nextEvent ) {
 		if ( !event->IsNotSaved() ) {
 			last = event;
 			saved++;
@@ -300,15 +300,15 @@ Appends the event; the queue holds a reference to it.
 bool TGEventQueue::AddEvent( TGEvent *event ) {
 	event->IncRefCount();
 	if ( tail != NULL ) {
-		tail->unknown24 = event;
+		tail->SetNextEvent(event);
 		tail = event;
-		event->unknown24 = NULL;
+		event->SetNextEvent(NULL);
 		count++;
 		return true;
 	}
 	tail = event;
 	head = event;
-	event->unknown24 = NULL;
+	event->SetNextEvent(NULL);
 	count++;
 	return true;
 }
@@ -324,7 +324,7 @@ Drops the first event and the queue's reference to it.
 void TGEventQueue::RemoveHead( void ) {
 	if ( head != NULL ) {
 		TGEvent *event = head;
-		head = event->unknown24;
+		head = event->nextEvent;
 		count--;
 		event->DecRefCount();
 		if ( count == 0 ) {
@@ -347,19 +347,19 @@ bool TGEventQueue::RemoveEventByID( long eventID ) {
 	if ( head != NULL ) {
 		TGEvent *previous = NULL;
 		TGEvent *current = head;
-		while ( current->GetObjID() != eventID && current->unknown24 != NULL ) {
+		while ( current->GetObjID() != eventID && current->nextEvent != NULL ) {
 			previous = current;
-			current = current->unknown24;
+			current = current->nextEvent;
 		}
 		if ( current->GetObjID() == eventID ) {
 			if ( head == current ) {
-				head = current->unknown24;
+				head = current->nextEvent;
 			}
 			if ( tail == current ) {
 				tail = previous;
 			}
 			if ( previous != NULL ) {
-				previous->unknown24 = current->unknown24;
+				previous->SetNextEvent(current->nextEvent);
 			}
 			current->DecRefCount();
 			count--;
@@ -396,23 +396,23 @@ bool TGEventQueue::RemoveEvents( TGEventHandlerObject *destination, int eventTyp
 	TGEvent *previous = NULL;
 	TGEvent *current = head;
 	while ( current != NULL ) {
-		while ( current != NULL && current->destination != destination ) {
+		while ( current != NULL && current->GetDestination() != destination ) {
 			previous = current;
-			current = current->unknown24;
+			current = current->nextEvent;
 		}
 		if ( current != NULL ) {
-			if ( eventType != 0 && current->eventType != eventType ) {
+			if ( eventType != 0 && current->GetEventType() != eventType ) {
 				// BUG: previous is not moved on, so a later removal unlinks from the wrong event
-				current = current->unknown24;
+				current = current->nextEvent;
 			} else {
 				if ( head == current ) {
-					head = current->unknown24;
+					head = current->nextEvent;
 				}
 				if ( tail == current ) {
 					tail = previous;
 				}
 				if ( previous != NULL ) {
-					previous->unknown24 = current->unknown24;
+					previous->SetNextEvent(current->nextEvent);
 				}
 				current->DecRefCount();
 				count--;
@@ -440,8 +440,8 @@ bool TGEventQueue::ClearSource( TGObject *source ) {
 	bool found = false;
 	TGEvent *event = head;
 	while ( event != NULL ) {
-		while ( event != NULL && event->source != source ) {
-			event = event->unknown24;
+		while ( event != NULL && event->GetSource() != source ) {
+			event = event->nextEvent;
 		}
 		if ( event != NULL ) {
 			event->SetSource( NULL );

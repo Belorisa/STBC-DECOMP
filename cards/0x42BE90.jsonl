@@ -6,3 +6,4 @@
 {"date": "2026-11-22", "kind": "try", "lane": "sub80-c3", "by": "sonnet", "from": 59.1, "to": 74.1, "how": "scaled up and right as named locals, axis = up + right: 59.1 -> 74.1 (retail computes the up term first, ours did the right term first in the one-expression sum); friend operator* spellings and a - form flat or worse (59.1/52.4); axis = up then axis = up + right 58.4; axis += 57.1. Left: retail stores the up product into the axis slots first (dead copy) and the Length operand schedule", "wall": "register"}
 {"date": "2026-11-22", "kind": "score", "lane": "sub80-c3", "commit": "65a523c492", "from": 59.1, "to": 74.1, "status": "DIFF"}
 {"date": "2026-12-01", "kind": "rename", "lane": "names-camera-ui", "by": "opus", "from": 74.1, "to": 74.1, "how": "CameraObjectClass::Unknown42BE90 -> Turn"}
+{"date": "2026-12-04", "kind": "score", "lane": "camera-drafts", "commit": "a2a968bb49", "from": 74.1, "to": 100.0, "status": "MATCH"}

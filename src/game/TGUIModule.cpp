@@ -211,6 +211,8 @@ void TGUIModule::Initialize( void ) {
 /*
 ================
 TGUIModule::Load
+
+At each game load: the UI handlers and the text cursor's blink timer.
 ================
 */
 // FUNCTION: STBC 0x00725670
@@ -222,6 +224,8 @@ void TGUIModule::Load( void ) {
 /*
 ================
 TGUIModule::Update
+
+Nothing each frame.
 ================
 */
 // FUNCTION: STBC 0x00725680
@@ -245,6 +249,8 @@ void TGUIModule::Unload( void ) {
 /*
 ================
 TGUIModule::Terminate
+
+At the shutdown: the root window and the icon manager shut down.
 ================
 */
 // FUNCTION: STBC 0x007256b0
@@ -484,6 +490,8 @@ TGObject *TGUIModule::CreateTGTextButton( long id ) {
 /*
 ================
 TGUIModule::RegisterHandlerNames
+
+Files the names of the UI classes' handlers.
 ================
 */
 // FUNCTION: STBC 0x00726b70
@@ -501,6 +509,8 @@ void TGUIModule::RegisterHandlerNames( void ) {
 /*
 ================
 TGUIModule::RegisterHandlers
+
+Adds the UI classes' handlers to their class tables.
 ================
 */
 // FUNCTION: STBC 0x00726ba0

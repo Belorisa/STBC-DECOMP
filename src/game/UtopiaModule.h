@@ -333,8 +333,8 @@ private:
 	char *			gameName;			// 0x14 a heap copy
 	char *			gamePath;			// 0x18 a heap copy
 	char *			dataPath;			// 0x1C a heap copy
-	char *			unknown20;			// 0x20 a heap block, freed by PreUnload
-	char *			unknown24;			// 0x24 a heap block, freed by PreUnload
+	char *			soundsEpisode;		// 0x20 a heap copy, freed by PreUnload: the episode whose sounds LoadEpisodeSounds copied (name invented)
+	char *			soundsMission;		// 0x24 a heap copy, freed by PreUnload: the mission LoadEpisodeSounds was given with it (name invented)
 	NiPointer<NiCamera>	camera;			// 0x28 the camera RenderDefaultCamera draws through
 	char *			saveToFileName;		// 0x2C a heap copy: the file SaveToFile names (invented name)
 	char *			loadFromFileName;	// 0x30 a heap copy (invented name)

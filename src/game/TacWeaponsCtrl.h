@@ -29,13 +29,14 @@ class TGUIObject;
 // GetObjType's value for a TacWeaponsCtrl (the type its Cast checks).
 #define CT_TAC_WEAPONS_CTRL		0x8106
 
-// The event type the toggles of the control send (invented name).
-#define ET_TAC_TRACTOR_BEAM_STATE	0x8000AF
-#define ET_TAC_CLOAK_STATE			0x8000B0		// invented name
-#define ET_TAC_TORPEDO_SPREAD_STATE	0x8000AE		// invented name
-#define ET_TAC_PHASER_INTENSITY		0x8000AC		// invented name
-#define ET_TAC_TORPEDO_TYPE_STATE	0x8000AD		// invented name
-#define ET_TAC_WEAPONS_REFRESH		0x8000B1		// invented name: the control's timer sends it
+// The event types the toggles of the control send, and the one its timer
+// sends (the App module's SWIG constants of these names).
+#define ET_OTHER_BEAM_TOGGLE_CLICKED		0x8000AF
+#define ET_OTHER_CLOAK_TOGGLE_CLICKED		0x8000B0
+#define ET_TORP_SPREAD_TOGGLE_CLICKED		0x8000AE
+#define ET_PHASER_INTENSITY_TOGGLE_CLICKED	0x8000AC
+#define ET_TORP_TYPE_TOGGLE_CLICKED			0x8000AD
+#define ET_TIMER_CLOAK_TOGGLE_REFRESH		0x8000B1
 
 // The bases are the ones the SWIG interface declares (the shadow classes in App.pyc).
 // FUNCTION: STBC 0x00547db0 ??_GTacWeaponsCtrl@@UAEPAXI@Z
@@ -114,9 +115,9 @@ protected:
 	void	SetCloak( void );
 
 	void	SetColorBasedOnFlags( void );				// empty (invented name)
-	TGUIObject *	Unknown548120( char *lcars );		// Init builds the first pane with it (invented name)
-	TGUIObject *	Unknown548A00( char *lcars );		// Init builds the second pane with it (invented name)
-	TGUIObject *	Unknown548E60( char *lcars );		// Init builds the third pane with it (invented name)
+	TGUIObject *	CreateTorpedoesPane( char *lcars );	// Init builds the first pane with it (name invented, after its Bridge Menus.tgl key "Torpedoes")
+	TGUIObject *	CreatePhasersPane( char *lcars );		// Init builds the second pane with it (name invented, after its key "Phasers")
+	TGUIObject *	CreateTractorPane( char *lcars );		// Init builds the third pane with it (name invented, after its first key "Tractor"; "Cloak" follows)
 
 	static TacWeaponsCtrl *	instance;				// 0x98AC54 the one control (invented name)
 	static TGEventHandlerTable	classHandlers;		// invented name

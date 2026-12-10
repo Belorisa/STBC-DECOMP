@@ -147,12 +147,12 @@ TGAnimationManagerClass::UseAnimation
 ================
 */
 // FUNCTION: STBC 0x006c8730 ?UseAnimation@TGAnimationManagerClass@@QAEHPAVTGAnimBlender@@PAD_NMM@Z
-int TGAnimationManagerClass::UseAnimation( TGAnimBlender *blender, char *name, bool unknown, float start, float end ) {
+int TGAnimationManagerClass::UseAnimation( TGAnimBlender *blender, char *name, bool exclusive, float start, float end ) {
 	TGAnimationEntry *entry = animations.GetItem( name );
 	if ( entry == NULL ) {
 		return 0;
 	}
-	return entry->UseAnimation( blender, unknown, start, end );
+	return entry->UseAnimation( blender, exclusive, start, end );
 }
 
 /*
@@ -161,12 +161,12 @@ TGAnimationManagerClass::BlendAnimation
 ================
 */
 // FUNCTION: STBC 0x006c87e0 ?BlendAnimation@TGAnimationManagerClass@@QAEHPAVTGAnimBlender@@MM_N11PAD@Z
-int TGAnimationManagerClass::BlendAnimation( TGAnimBlender *blender, float unknown, float unknown2, bool flag, bool flag2, bool flag3, char *name ) {
+int TGAnimationManagerClass::BlendAnimation( TGAnimBlender *blender, float start, float duration, bool looping, bool exclusive, bool useDefault, char *name ) {
 	TGAnimationEntry *entry = animations.GetItem( name );
 	if ( entry == NULL ) {
 		return 0;
 	}
-	return entry->BlendAnimation( blender, unknown, unknown2, flag, flag2, flag3, name );
+	return entry->BlendAnimation( blender, start, duration, looping, exclusive, useDefault, name );
 }
 
 /*

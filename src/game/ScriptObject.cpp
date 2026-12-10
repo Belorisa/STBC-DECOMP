@@ -385,7 +385,7 @@ void ScriptObject::Terminate( TGEvent *event ) {
 	CallScriptFunction( "Terminate" );
 	g_kSoundManager.DeleteAllSoundsInGroup( script );
 	TGEvent *deleteEvent = new TGEvent;
-	deleteEvent->SetEventType( ET_DELETE_ME_STAGE_1 );
+	deleteEvent->SetEventType( ET_DELETE_OBJECT_PUBLIC );
 	deleteEvent->SetDestination( this );
 	g_kEventManager.AddEvent( deleteEvent );
 }
@@ -397,7 +397,7 @@ ScriptObject::CallScriptFunction
 */
 // FUNCTION: STBC 0x0040a110
 void ScriptObject::CallScriptFunction( char *function ) {
-	PyObject *shadow = VirtualSlot08();
+	PyObject *shadow = GetPythonInstance();
 	int result = PyEmbed::CallFunction( script, function, NULL, NULL, "(O)", shadow );
 	Py_DECREF( shadow );
 	if ( result == -1 ) {

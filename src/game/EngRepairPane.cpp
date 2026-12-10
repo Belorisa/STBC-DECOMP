@@ -461,8 +461,8 @@ Takes the parent's width first.
 */
 // FUNCTION: STBC 0x005512a0
 void EngRepairPane::Layout( void ) {
-	if ( parent != NULL && parent->GetWidth() != GetWidth() ) {
-		Resize( parent->GetWidth(), GetHeight(), false );
+	if ( GetParent() != NULL && GetParent()->GetWidth() != GetWidth() ) {
+		Resize( GetParent()->GetWidth(), GetHeight(), false );
 	}
 	TGPane::Layout();
 }
@@ -674,7 +674,7 @@ void EngRepairPane::AddDestroyedSubsystem( ShipSubsystem *subsystem ) {
 	button->SetDisabled( false );
 	button->SetUseUIHeight( false );
 	button->SetDisabledColor( &g_kSTMenu2Selected );
-	destroyedMenu->InsertChild( 0x7FFFFFFF, button, 0.0f, 0.0f, true );
+	destroyedMenu->InsertChild( BIGGEST_POSITIVE_INT, button, 0.0f, 0.0f, true );
 	ResizeToContents();
 }
 
@@ -795,7 +795,7 @@ void EngRepairPane::ResizeToContents( void ) {
 
 	STStylizedWindow *window = NULL;
 	TGPane *pane;
-	for ( pane = parent; pane != NULL && pane != UI_NO_PARENT; pane = pane->GetParent() ) {
+	for ( pane = GetParent(); pane != NULL && pane != UI_NO_PARENT; pane = pane->GetParent() ) {
 		window = STStylizedWindow::Cast( pane );
 		if ( window != NULL ) {
 			width = window->GetMaximumWidth();
@@ -804,7 +804,7 @@ void EngRepairPane::ResizeToContents( void ) {
 	}
 	Resize( width, height, false );
 
-	pane = parent;
+	pane = GetParent();
 	while ( pane != NULL && pane != window ) {
 		if ( STMenu::Cast( pane ) == NULL && STSubPane::Cast( pane ) == NULL ) {
 			break;

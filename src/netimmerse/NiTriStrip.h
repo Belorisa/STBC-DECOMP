@@ -73,7 +73,9 @@ public:
 	// the strip's vertices: two more than its triangles
 							NiTriStrip( NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_, NiPoint2 *textures_, unsigned short triangleCount_ );
 							NiTriStrip( NiTriStripData *data );
+protected:
 							NiTriStrip();
+public:
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );

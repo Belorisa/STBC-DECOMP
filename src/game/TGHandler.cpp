@@ -336,8 +336,8 @@ void TGHandler::Call( TGEvent *event, TGEventHandlerObject *object ) {
 	}
 
 	if ( IsPython() ) {
-		PyObject *pyEvent = event->VirtualSlot08();
-		PyObject *pyObject = object->VirtualSlot08();
+		PyObject *pyEvent = event->GetPythonInstance();
+		PyObject *pyObject = object->GetPythonInstance();
 		if ( IsMethod() && object != NULL ) {
 			PyEmbed::CallMethod( pyObject, pythonName, NULL, NULL, "(O)", pyEvent );
 			if ( PyErr_Occurred() ) {

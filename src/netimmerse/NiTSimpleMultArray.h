@@ -12,8 +12,8 @@
 	debug build's (AnimOnly.exe asserts uiMaxSize > 0, m_auiSize and m_pBase
 	at NiSurface\NiTSimpleMultArray.inl lines 21, 27 and 31 in the NiPoint2
 	instance's constructor, 0x4D4D80, and m_pBase and m_auiSize at lines 114
-	and 117 in 0x4DA1D0, retail's Unknown83A680). The other member names
-	follow NiTSimpleArray's; Unknown83A680's is open.
+	and 117 in 0x4DA1D0, retail's Reset). The other member names
+	follow NiTSimpleArray's; Reset's is invented.
 
 	Evidence: NiBezierPatch's buffer allocation (0x832C30) builds the
 	NiPoint2 instance (0x18 bytes, vtable 0x89A958) when the patch has
@@ -57,11 +57,11 @@ public:
 	unsigned int			Add( unsigned int set, T item );
 	// moves the arrays into blocks of newMaxSize (Gamebryo lineage name)
 	void					Realloc( unsigned int newMaxSize );
-	// TODO identity: takes setCount_ arrays (keeping the count when it is 0)
-	// and allocates every array anew, empty
+	// takes setCount_ arrays (keeping the count when it is 0) and allocates
+	// every array anew, empty (name invented)
 	// (out of line at 0x83A680, the NiBezierTriangle2 unit's copy)
-	// FUNCTION: STBC 0x83A680 ?Unknown83A680@?$NiTSimpleMultArray@VNiPoint2@@@@QAEXI@Z @netimmerse/NiBezierTriangle2
-	void					Unknown83A680( unsigned int setCount_ ) {
+	// FUNCTION: STBC 0x83A680 ?Reset@?$NiTSimpleMultArray@VNiPoint2@@@@QAEXI@Z @netimmerse/NiBezierTriangle2
+	void					Reset( unsigned int setCount_ ) {
 								if ( setCount_ ) {
 									setCount = setCount_;
 								}

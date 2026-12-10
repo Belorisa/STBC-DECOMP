@@ -475,6 +475,9 @@ def main(argv=None):
     ap.add_argument("--sched", action="store_true",
                     help="trace the instruction scheduler: per region the input order, each pick with its priority "
                          "and the ready list, and what decided it (tools/c2sched.py)")
+    ap.add_argument("--temps", action="store_true",
+                    help="trace the expression temporaries' registers (regasg.c): each pick with its preference, "
+                         "the rotation cursor, the conflicts and the path taken (tools/c2temps.py)")
     ap.add_argument("--operands", action="store_true",
                     help="trace the commutative operand sort: each comparison's operands, weights and winner "
                          "(tools/c2operands.py)")
@@ -532,6 +535,8 @@ def main(argv=None):
         want.add("cost")
     if a.sched:
         want.add("sched")
+    if a.temps:
+        want.add("temps")
     if a.operands:
         want.add("operands")
     if a.addr:
@@ -566,6 +571,10 @@ def main(argv=None):
     if "sched" in want:
         import c2sched
         tracer = c2sched.extend(tracer, want)
+    if "temps" in want:
+        import c2temps
+        tracer = c2temps.extend(tracer, want)
+        tracer.temps_dump = bool(os.environ.get("C2TEMPS_DUMP"))
     if "operands" in want:
         import c2operands
         tracer = c2operands.extend(tracer, want)

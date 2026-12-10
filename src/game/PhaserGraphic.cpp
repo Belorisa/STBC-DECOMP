@@ -59,10 +59,10 @@
 // FUNCTION: STBC 0x004e7be0 _$E281
 // FUNCTION: STBC 0x004e7bf0 _$E289
 // FUNCTION: STBC 0x004e7c00 _$E288
-// FUNCTION: STBC 0x004e7c10 _$E312
-// FUNCTION: STBC 0x004e7c20 _$E311
-// FUNCTION: STBC 0x004e7c30 _$E316
-// FUNCTION: STBC 0x004e7c40 _$E315
+// FUNCTION: STBC 0x004e7c10 _$E313
+// FUNCTION: STBC 0x004e7c20 _$E312
+// FUNCTION: STBC 0x004e7c30 _$E317
+// FUNCTION: STBC 0x004e7c40 _$E316
 // FUNCTION: STBC 0x004e7c50 _$E201
 // FUNCTION: STBC 0x004e7c60 _$E200
 // FUNCTION: STBC 0x004e7c70 _$E112
@@ -77,106 +77,106 @@
 // FUNCTION: STBC 0x004e7d00 _$E130
 // FUNCTION: STBC 0x004e7d30 _$E137
 // FUNCTION: STBC 0x004e7d40 _$E136
-// FUNCTION: STBC 0x004e7d50 _$E298
-// FUNCTION: STBC 0x004e7d60 _$E297
-// FUNCTION: STBC 0x004e7d70 _$E320
-// FUNCTION: STBC 0x004e7d80 _$E319
-// FUNCTION: STBC 0x004e7d90 _$E324
-// FUNCTION: STBC 0x004e7da0 _$E323
-// FUNCTION: STBC 0x004e7db0 _$E328
-// FUNCTION: STBC 0x004e7dc0 _$E327
-// FUNCTION: STBC 0x004e7dd0 _$E332
-// FUNCTION: STBC 0x004e7de0 _$E331
-// FUNCTION: STBC 0x004e7df0 _$E336
-// FUNCTION: STBC 0x004e7e00 _$E335
+// FUNCTION: STBC 0x004e7d50 _$E299
+// FUNCTION: STBC 0x004e7d60 _$E298
+// FUNCTION: STBC 0x004e7d70 _$E321
+// FUNCTION: STBC 0x004e7d80 _$E320
+// FUNCTION: STBC 0x004e7d90 _$E325
+// FUNCTION: STBC 0x004e7da0 _$E324
+// FUNCTION: STBC 0x004e7db0 _$E329
+// FUNCTION: STBC 0x004e7dc0 _$E328
+// FUNCTION: STBC 0x004e7dd0 _$E333
+// FUNCTION: STBC 0x004e7de0 _$E332
+// FUNCTION: STBC 0x004e7df0 _$E337
+// FUNCTION: STBC 0x004e7e00 _$E336
 // FUNCTION: STBC 0x004e7e10 _$E141
 // FUNCTION: STBC 0x004e7e20 _$E140
-// FUNCTION: STBC 0x004e7e30 _$E340
-// FUNCTION: STBC 0x004e7e40 _$E339
-// FUNCTION: STBC 0x004e7e50 _$E344
-// FUNCTION: STBC 0x004e7e60 _$E343
-// FUNCTION: STBC 0x004e7e70 _$E348
-// FUNCTION: STBC 0x004e7e80 _$E347
+// FUNCTION: STBC 0x004e7e30 _$E341
+// FUNCTION: STBC 0x004e7e40 _$E340
+// FUNCTION: STBC 0x004e7e50 _$E345
+// FUNCTION: STBC 0x004e7e60 _$E344
+// FUNCTION: STBC 0x004e7e70 _$E349
+// FUNCTION: STBC 0x004e7e80 _$E348
 // FUNCTION: STBC 0x004e7e90 _$E206
 // FUNCTION: STBC 0x004e7ea0 _$E205
-// FUNCTION: STBC 0x004e7eb0 _$E352
-// FUNCTION: STBC 0x004e7ec0 _$E351
+// FUNCTION: STBC 0x004e7eb0 _$E353
+// FUNCTION: STBC 0x004e7ec0 _$E352
 // FUNCTION: STBC 0x004e7ed0 _$E211
 // FUNCTION: STBC 0x004e7ee0 _$E210
-// FUNCTION: STBC 0x004e7ef0 _$E356
-// FUNCTION: STBC 0x004e7f00 _$E355
-// FUNCTION: STBC 0x004e7f10 _$E360
-// FUNCTION: STBC 0x004e7f20 _$E359
-// FUNCTION: STBC 0x004e7f30 _$E364
-// FUNCTION: STBC 0x004e7f40 _$E363
-// FUNCTION: STBC 0x004e7f50 _$E368
-// FUNCTION: STBC 0x004e7f60 _$E367
+// FUNCTION: STBC 0x004e7ef0 _$E357
+// FUNCTION: STBC 0x004e7f00 _$E356
+// FUNCTION: STBC 0x004e7f10 _$E361
+// FUNCTION: STBC 0x004e7f20 _$E360
+// FUNCTION: STBC 0x004e7f30 _$E365
+// FUNCTION: STBC 0x004e7f40 _$E364
+// FUNCTION: STBC 0x004e7f50 _$E369
+// FUNCTION: STBC 0x004e7f60 _$E368
 // FUNCTION: STBC 0x004e7f70 _$E216
 // FUNCTION: STBC 0x004e7f80 _$E215
-// FUNCTION: STBC 0x004e7f90 _$E372
-// FUNCTION: STBC 0x004e7fa0 _$E371
-// FUNCTION: STBC 0x004e7fb0 _$E376
-// FUNCTION: STBC 0x004e7fc0 _$E375
-// FUNCTION: STBC 0x004e7fd0 _$E380
-// FUNCTION: STBC 0x004e7fe0 _$E379
+// FUNCTION: STBC 0x004e7f90 _$E373
+// FUNCTION: STBC 0x004e7fa0 _$E372
+// FUNCTION: STBC 0x004e7fb0 _$E377
+// FUNCTION: STBC 0x004e7fc0 _$E376
+// FUNCTION: STBC 0x004e7fd0 _$E381
+// FUNCTION: STBC 0x004e7fe0 _$E380
 // FUNCTION: STBC 0x004e7ff0 _$E222
 // FUNCTION: STBC 0x004e8000 _$E221
 // FUNCTION: STBC 0x004e8010 _$E227
 // FUNCTION: STBC 0x004e8020 _$E226
 // FUNCTION: STBC 0x004e8030 _$E237
 // FUNCTION: STBC 0x004e8040 _$E236
-// FUNCTION: STBC 0x004e8050 _$E302
-// FUNCTION: STBC 0x004e8060 _$E301
+// FUNCTION: STBC 0x004e8050 _$E303
+// FUNCTION: STBC 0x004e8060 _$E302
 // FUNCTION: STBC 0x004e8070 _$E242
 // FUNCTION: STBC 0x004e8080 _$E241
-// FUNCTION: STBC 0x004e8090 _$E384
-// FUNCTION: STBC 0x004e80a0 _$E383
-// FUNCTION: STBC 0x004e80b0 _$E388
-// FUNCTION: STBC 0x004e80c0 _$E387
+// FUNCTION: STBC 0x004e8090 _$E385
+// FUNCTION: STBC 0x004e80a0 _$E384
+// FUNCTION: STBC 0x004e80b0 _$E389
+// FUNCTION: STBC 0x004e80c0 _$E388
 // FUNCTION: STBC 0x004e80d0 _$E247
 // FUNCTION: STBC 0x004e80e0 _$E246
-// FUNCTION: STBC 0x004e80f0 _$E392
-// FUNCTION: STBC 0x004e8100 _$E391
+// FUNCTION: STBC 0x004e80f0 _$E393
+// FUNCTION: STBC 0x004e8100 _$E392
 // FUNCTION: STBC 0x004e8110 _$E232
 // FUNCTION: STBC 0x004e8120 _$E231
-// FUNCTION: STBC 0x004e8130 _$E396
-// FUNCTION: STBC 0x004e8140 _$E395
-// FUNCTION: STBC 0x004e8150 _$E400
-// FUNCTION: STBC 0x004e8160 _$E399
+// FUNCTION: STBC 0x004e8130 _$E397
+// FUNCTION: STBC 0x004e8140 _$E396
+// FUNCTION: STBC 0x004e8150 _$E401
+// FUNCTION: STBC 0x004e8160 _$E400
 // FUNCTION: STBC 0x004e8170 _$E252
 // FUNCTION: STBC 0x004e8180 _$E251
 // FUNCTION: STBC 0x004e8190 _$E257
 // FUNCTION: STBC 0x004e81a0 _$E256
-// FUNCTION: STBC 0x004e81b0 _$E404
-// FUNCTION: STBC 0x004e81c0 _$E403
-// FUNCTION: STBC 0x004e81d0 _$E408
-// FUNCTION: STBC 0x004e81e0 _$E407
-// FUNCTION: STBC 0x004e81f0 _$E412
-// FUNCTION: STBC 0x004e8200 _$E411
-// FUNCTION: STBC 0x004e8210 _$E416
-// FUNCTION: STBC 0x004e8220 _$E415
-// FUNCTION: STBC 0x004e8230 _$E420
-// FUNCTION: STBC 0x004e8240 _$E419
-// FUNCTION: STBC 0x004e8250 _$E424
-// FUNCTION: STBC 0x004e8260 _$E423
-// FUNCTION: STBC 0x004e8270 _$E428
-// FUNCTION: STBC 0x004e8280 _$E427
-// FUNCTION: STBC 0x004e8290 _$E432
-// FUNCTION: STBC 0x004e82a0 _$E431
+// FUNCTION: STBC 0x004e81b0 _$E405
+// FUNCTION: STBC 0x004e81c0 _$E404
+// FUNCTION: STBC 0x004e81d0 _$E409
+// FUNCTION: STBC 0x004e81e0 _$E408
+// FUNCTION: STBC 0x004e81f0 _$E413
+// FUNCTION: STBC 0x004e8200 _$E412
+// FUNCTION: STBC 0x004e8210 _$E417
+// FUNCTION: STBC 0x004e8220 _$E416
+// FUNCTION: STBC 0x004e8230 _$E421
+// FUNCTION: STBC 0x004e8240 _$E420
+// FUNCTION: STBC 0x004e8250 _$E425
+// FUNCTION: STBC 0x004e8260 _$E424
+// FUNCTION: STBC 0x004e8270 _$E429
+// FUNCTION: STBC 0x004e8280 _$E428
+// FUNCTION: STBC 0x004e8290 _$E433
+// FUNCTION: STBC 0x004e82a0 _$E432
 // FUNCTION: STBC 0x004e82b0 _$E262
 // FUNCTION: STBC 0x004e82c0 _$E261
-// FUNCTION: STBC 0x004e82d0 _$E436
-// FUNCTION: STBC 0x004e82e0 _$E435
+// FUNCTION: STBC 0x004e82d0 _$E437
+// FUNCTION: STBC 0x004e82e0 _$E436
 // FUNCTION: STBC 0x004e82f0 _$E267
 // FUNCTION: STBC 0x004e8300 _$E266
 // FUNCTION: STBC 0x004e8310 _$E272
 // FUNCTION: STBC 0x004e8320 _$E271
-// FUNCTION: STBC 0x004e8360 _$E440
-// FUNCTION: STBC 0x004e8370 _$E439
-// FUNCTION: STBC 0x004e8380 _$E445
-// FUNCTION: STBC 0x004e8390 _$E444
-// FUNCTION: STBC 0x004e83a0 _$E449
-// FUNCTION: STBC 0x004e83b0 _$E448
+// FUNCTION: STBC 0x004e8360 _$E441
+// FUNCTION: STBC 0x004e8370 _$E440
+// FUNCTION: STBC 0x004e8380 _$E446
+// FUNCTION: STBC 0x004e8390 _$E445
+// FUNCTION: STBC 0x004e83a0 _$E450
+// FUNCTION: STBC 0x004e83b0 _$E449
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004e3f80 _$E32
@@ -189,15 +189,15 @@
 // FUNCTION: STBC 0x004e3ff0 _$E36
 
 // The guard of std::ctype<unsigned short>::id and its exit-time thunk (<iostream>).
-// FUNCTION: STBC 0x004e8330 _$E478
-// FUNCTION: STBC 0x004e8350 _$E477
+// FUNCTION: STBC 0x004e8330 _$E479
+// FUNCTION: STBC 0x004e8350 _$E478
 
 // The NiRTTI's static initialiser, its exit-time thunk, the exit-time
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x004e4040 _$E464
-// FUNCTION: STBC 0x004e4050 _$E460
-// FUNCTION: STBC 0x004e4070 _$E463
-// FUNCTION: STBC 0x004e4080 _$E461
+// FUNCTION: STBC 0x004e4040 _$E465
+// FUNCTION: STBC 0x004e4050 _$E461
+// FUNCTION: STBC 0x004e4070 _$E464
+// FUNCTION: STBC 0x004e4080 _$E462
 // DATA: STBC 0x986368 ?rtti@PhaserGraphic@@2VNiRTTI@@B
 const NiRTTI PhaserGraphic::rtti( "PhaserGraphic", &NiNode::rtti );
 
@@ -213,7 +213,7 @@ the sides, perimeterTile times.
 ================
 */
 // FUNCTION: STBC 0x004e40a0
-// DRAFT: register picks (this in edi, retail ebx; numSides_ in ebp, retail edi) and frame slots differ from the start (retail's frame 4 bytes larger); calls and statement order agree
+// PARKED: register allocation (this in ebp, retail ebx; colors in esi, retail ebp; outerShellColor kept in ebx, retail reloads it; retail's frame 4 bytes larger) and the colour products' x87 operand order, which symbol keys decide (c2keys S162; NiColor.h is the lineage text); calls, statements and stores agree with retail
 PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerShellColor, const NiColorA &outerCoreColor, const NiColorA &innerCoreColor,
 						int numSides_, float mainRadius_, float taperRadius_, float coreScale_, float taperRatio_,
 						float taperMinLength_, float taperMaxLength_, float lengthTextureTilePerUnit_, float perimeterTile_,
@@ -221,7 +221,7 @@ PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerSh
 	: NiTriShape( numSides_ * PHASER_BEAM_RINGS * 2, new NiPoint3[numSides_ * PHASER_BEAM_RINGS * 2], NULL, new NiColorA[numSides_ * PHASER_BEAM_RINGS * 2],
 				  new NiPoint2[numSides_ * PHASER_BEAM_RINGS * 2], ( numSides_ - 1 ) * ( PHASER_BEAM_RINGS - 1 ) * 4,
 				  new unsigned short[( numSides_ - 1 ) * ( PHASER_BEAM_RINGS - 1 ) * 12] ),
-	  unknownE4( 0.7f ), unknownE8( 1.0f ), mainRadius( mainRadius_ ), taperRadius( taperRadius_ ), coreScale( coreScale_ ),
+	  sideOnAlpha( 0.7f ), endOnAlpha( 1.0f ), mainRadius( mainRadius_ ), taperRadius( taperRadius_ ), coreScale( coreScale_ ),
 	  taperMinLength( taperMinLength_ ), taperRatio( taperRatio_ ), taperMaxLength( taperMaxLength_ ),
 	  lengthTextureTilePerUnit( lengthTextureTilePerUnit_ ), perimeterTile( perimeterTile_ ), textureSpeed( textureSpeed_ ),
 	  numSides( numSides_ ), sideAlphas( NULL ), sideTextureT( NULL ), sideDirections( new NiPoint3[numSides_] ), textureOffset( 0.0f ) {
@@ -265,15 +265,18 @@ PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerSh
 		}
 	}
 	if ( numSides_ % 2 != 0 ) {
+		// BUG: one side past the middle one, which the loop above has
+		// already coloured: the middle side keeps no colour. Retail computes
+		// the index before scaling it (an inc of halfSides, the colours
+		// addressed from .b), as TractorBeamShape's twin does (name invented)
+		int middleSide = halfSides + 1;
 		for ( ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
-			// BUG: one side past the middle one, which the loop above has
-			// already coloured: the middle side keeps no colour
-			colors[ring * numSides_ + halfSides + 1].r = innerShellColor.r;
-			colors[ring * numSides_ + halfSides + 1].g = innerShellColor.g;
-			colors[ring * numSides_ + halfSides + 1].b = innerShellColor.b;
-			colors[shellVertices + ring * numSides_ + halfSides + 1].r = innerCoreColor.r;
-			colors[shellVertices + ring * numSides_ + halfSides + 1].g = innerCoreColor.g;
-			colors[shellVertices + ring * numSides_ + halfSides + 1].b = innerCoreColor.b;
+			colors[ring * numSides_ + middleSide].r = innerShellColor.r;
+			colors[ring * numSides_ + middleSide].g = innerShellColor.g;
+			colors[ring * numSides_ + middleSide].b = innerShellColor.b;
+			colors[shellVertices + ring * numSides_ + middleSide].r = innerCoreColor.r;
+			colors[shellVertices + ring * numSides_ + middleSide].g = innerCoreColor.g;
+			colors[shellVertices + ring * numSides_ + middleSide].b = innerCoreColor.b;
 		}
 	}
 
@@ -352,7 +355,7 @@ PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerSh
 	AttachProperty( fog );
 
 	GlowPass *glowPass = new GlowPass;
-	glowPass->unknown14 = false;
+	glowPass->skipGlow = false;
 	PrependExtraData( glowPass );
 	UpdateProperties();
 }
@@ -378,10 +381,10 @@ model bound for length.
 ================
 */
 // FUNCTION: STBC 0x004e4eb0
-void PhaserBeam::SetDirection( const NiPoint3 &direction_, float length_, bool unknown ) {
+void PhaserBeam::SetDirection( const NiPoint3 &direction_, float length_, bool fullLength_ ) {
 	direction = direction_;
 	length = length_;
-	unknown110 = unknown;
+	fullLength = fullLength_;
 
 	NiPoint3 axis = direction_.Cross( NiPoint3::UNIT_Y );
 	axis.Unitize();
@@ -393,33 +396,8 @@ void PhaserBeam::SetDirection( const NiPoint3 &direction_, float length_, bool u
 	NiBound &bound = GetShapeData()->GetBound();
 	bound.center = NiPoint3( 0.0f, length * 0.5f, 0.0f );
 	bound.radius = length * ( 1.0f / 2.05f );
-	bound.unknown10 = false;
+	bound.needUpdate = false;
 	UpdateWorldBound();
-}
-
-/*
-================
-GetDistanceScale
-
-How much wider a beam end is drawn for its distance from the eye: half
-width up close, growing a tenth per unit to full width at 10 units, then
-a hundredth per unit past 100, at most four times (invented name).
-================
-*/
-static inline float GetDistanceScale( float distance ) {
-	float scale = 1.0f;
-	if ( distance < 10.0f ) {
-		scale = distance / 10.0f;
-		if ( scale < 0.5f ) {
-			scale = 0.5f;
-		}
-	} else if ( distance > 100.0f ) {
-		scale = distance / 100.0f;
-		if ( scale > 4.0f ) {
-			scale = 4.0f;
-		}
-	}
-	return scale;
 }
 
 /*
@@ -436,7 +414,7 @@ eye, and its texture rolls with the view across it.
 ================
 */
 // FUNCTION: STBC 0x004e5040
-// DRAFT: inline budget: the eye is TGModelUtils::WorldToLocalPoint (retail's out-of-line 0x4695F0/0x41CBD0 pair); retail expands the end distances and the cut's vectors with no constructor calls, and dots planes 4 and 5 inline; this build does the reverse (6 extra NiPoint3 constructor calls); the end distances' temporary is unproven
+// DRAFT: inline budget: ours calls the NiPoint3 constructor out of line at three nested sites retail expands (the start-behind translate's difference, the eye's difference and the view's negation: c2trace [59.1], [79.1], [87.1], shares 45-46 against 47), retail's frame 0xC larger
 void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 	// the rings along the beam
 	float taper = ( length * 0.5f ) * taperRatio;
@@ -446,7 +424,7 @@ void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 		taper = taperMaxLength;
 	}
 	float rings[6];
-	if ( unknown110 ) {
+	if ( fullLength ) {
 		if ( taper > length ) {
 			taper = length * 0.8f;
 		}
@@ -473,10 +451,37 @@ void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 	float startRadius = mainRadius;
 	float endRadius = mainRadius;
 	NiPoint3 eye = TGModelUtils::WorldToLocalPoint( this, camera->GetWorldLocation() );
-	float startDistance = NiPoint3( eye.x, eye.y - rings[2], eye.z ).Length();
-	float endDistance = NiPoint3( eye.x, eye.y - rings[3], eye.z ).Length();
-	startRadius *= GetDistanceScale( startDistance );
-	endRadius *= GetDistanceScale( endDistance );
+	float startDistance = ( eye - NiPoint3( 0.0f, rings[2], 0.0f ) ).Length();
+	float endDistance = ( eye - NiPoint3( 0.0f, rings[3], 0.0f ) ).Length();
+	// half width up close, growing a tenth per unit to full width at 10
+	// units, then a hundredth per unit past 100, at most four times
+	float widthScale = 1.0f;
+	if ( startDistance < 10.0f ) {
+		widthScale = startDistance / 10.0f;
+		if ( widthScale < 0.5f ) {
+			widthScale = 0.5f;
+		}
+	} else if ( startDistance > 100.0f ) {
+		widthScale = startDistance / 100.0f;
+		if ( widthScale > 4.0f ) {
+			widthScale = 4.0f;
+		}
+	}
+	startRadius *= widthScale;
+	// BUG: widthScale is not reset for the end: an end between 10 and 100 units
+	// from the eye keeps the start's widthScale
+	if ( endDistance < 10.0f ) {
+		widthScale = endDistance / 10.0f;
+		if ( widthScale < 0.5f ) {
+			widthScale = 0.5f;
+		}
+	} else if ( endDistance > 100.0f ) {
+		widthScale = endDistance / 100.0f;
+		if ( widthScale > 4.0f ) {
+			widthScale = 4.0f;
+		}
+	}
+	endRadius *= widthScale;
 
 	// cut the beam at the plane just past the eye
 	NiNode *parentNode = GetParent();
@@ -548,7 +553,7 @@ void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 	float scale = parentScale * localScale;
 	NiMatrix3 faceRotate = NiMatrix3::IDENTITY;
 	NiPoint3 toCamera = ( 1.0f / scale ) * ( ( camera->GetWorldLocation() - translate ) * rotate );
-	float toCameraLength = sqrtf( toCamera.x * toCamera.x + toCamera.z * toCamera.z );
+	float toCameraLength = sqrt( toCamera.x * toCamera.x + toCamera.z * toCamera.z );
 	if ( toCameraLength >= 1e-12f ) {
 		float invLength = 1.0f / toCameraLength;
 		toCamera.x *= invLength;
@@ -599,7 +604,7 @@ void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 
 	// the edges fade as the beam is seen end on
 	int vertexCount = modelData->GetVertexCount();
-	float alpha = ( unknownE8 - unknownE4 ) * NiAbs( view.y ) + unknownE4;
+	float alpha = ( endOnAlpha - sideOnAlpha ) * NiAbs( view.y ) + sideOnAlpha;
 	for ( int j = 0; j < vertexCount; j++ ) {
 		float sideAlpha = alpha * sideAlphas[j];
 		colors[j].a = sideAlpha * sideAlpha;
@@ -668,7 +673,7 @@ PhaserGlow::PhaserGlow( SetClass *set_, ShipClass *ship_, float scale, const NiC
 	SetMode( RIGID_FACE_CAMERA );
 	set = set_;
 	ship = ship_;
-	unknown130 = 1.0f;
+	occlusion = 1.0f;
 
 	NiPoint3 *vertices = new NiPoint3[8];
 	// the outer square is the unit square scaled down (retail calls the
@@ -758,7 +763,7 @@ PhaserGlow::PhaserGlow( SetClass *set_, ShipClass *ship_, float scale, const NiC
 	pick.SetPickType( NiPick::FIND_FIRST );
 
 	GlowPass *glowPass = new GlowPass;
-	glowPass->unknown14 = false;
+	glowPass->skipGlow = false;
 	glowShape->PrependExtraData( glowPass );
 	AttachChild( glowShape, false );
 }
@@ -814,22 +819,22 @@ void PhaserGlow::OnPreDisplay( NiCamera *camera ) {
 
 			if ( reset ) {
 				if ( visibility > 0.0f ) {
-					unknown130 = 1.0f;
+					occlusion = 1.0f;
 				} else {
-					unknown130 = 0.0f;
+					occlusion = 0.0f;
 				}
 				reset = false;
 			} else {
-				unknown130 += ( visibility * GLOW_FADE_RATE ) * elapsedTime;
-				if ( unknown130 > 1.0f ) {
-					unknown130 = 1.0f;
-				} else if ( unknown130 < 0.0f ) {
-					unknown130 = 0.0f;
+				occlusion += ( visibility * GLOW_FADE_RATE ) * elapsedTime;
+				if ( occlusion > 1.0f ) {
+					occlusion = 1.0f;
+				} else if ( occlusion < 0.0f ) {
+					occlusion = 0.0f;
 				}
 			}
 
 			for ( int i = 0; i < 8; i++ ) {
-				colors[i].a = 1.0f - unknown130;
+				colors[i].a = 1.0f - occlusion;
 			}
 			shape->GetShapeData()->IncRevisionID();
 			elapsedTime = 0.0f;
@@ -863,7 +868,7 @@ PhaserGraphic::PhaserGraphic( PhaserProperty *property_, ShipClass *ship_ ) : pr
 
 /*
 ================
-PhaserGraphic::Unknown4E6E90
+PhaserGraphic::StartChargeUp
 
 Starts the charge-up at time for duration seconds: the graphic moves to
 the bank's position, both lights are lit in the inner shell colour and
@@ -873,7 +878,7 @@ the ship's set at the beam's radius.
 */
 // FUNCTION: STBC 0x004e6e90
 // PARKED: schedule and temporaries: the first inner shell colour copy's lea of its temporary comes before the push in retail, after it here; the first scale test's fcomp before mov ecx, eax in retail; [edx+ecx-4] in the first Reset loop is temporary numbering
-void PhaserGraphic::Unknown4E6E90( float time, float duration_ ) {
+void PhaserGraphic::StartChargeUp( float time, float duration_ ) {
 	SetTranslate( property->GetPosition() );
 
 	NiPointLight *light = GetStartLightNode();
@@ -924,7 +929,7 @@ void PhaserGraphic::Unknown4E6E90( float time, float duration_ ) {
 
 /*
 ================
-PhaserGraphic::Unknown4E7200
+PhaserGraphic::UpdateChargeUp
 
 Moves the two lights and glows of a charging beam along the arc, from
 either side of the width angle towards it as time passes; true once the
@@ -932,8 +937,8 @@ charge-up is over and they meet.
 ================
 */
 // FUNCTION: STBC 0x004e7200
-// DRAFT: retail registers no EH state for the forward temporaries of the two sums, expands the end point's scaled right vector and copies inline; the start half and the clamp match
-bool PhaserGraphic::Unknown4E7200( float time, float widthAngle ) {
+// DRAFT: retail's EH table has two states (the Cross temporaries only): no state and no ~TGPoint3 site for the forward temporaries of the two sums, which costs the end half's scaled right vector its inline constructor (one site fewer would do); retail also keeps the second angle in widthAngle's slot
+bool PhaserGraphic::UpdateChargeUp( float time, float widthAngle ) {
 	float fraction = ( time - startTime ) / duration;
 	if ( fraction < 0.0f ) {
 		fraction = 0.0f;
@@ -945,12 +950,12 @@ bool PhaserGraphic::Unknown4E7200( float time, float widthAngle ) {
 	float angle = halfArc + widthAngle;
 	NiPoint3 right = property->GetOrientationForward().Cross( property->GetOrientationUp() );
 
-	NiPoint3 position = property->GetOrientationForward() * ( cos( angle ) * property->GetLength() ) + right * ( sin( angle ) * property->GetWidth() );
+	NiPoint3 position = ( cos( angle ) * property->GetLength() ) * property->GetOrientationForward() + ( sin( angle ) * property->GetWidth() ) * right;
 	GetStartLightNode()->SetTranslate( position );
 	GetStartGlow()->SetTranslate( position );
 
 	angle = widthAngle - halfArc;
-	position = property->GetOrientationForward() * ( cos( angle ) * property->GetLength() ) + right * ( sin( angle ) * property->GetWidth() );
+	position = ( cos( angle ) * property->GetLength() ) * property->GetOrientationForward() + ( sin( angle ) * property->GetWidth() ) * right;
 	GetEndLightNode()->SetTranslate( position );
 	GetEndGlow()->SetTranslate( position );
 

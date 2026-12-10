@@ -54,3 +54,4 @@
 {"date": "2026-11-15", "kind": "try", "lane": "effects-voxel", "by": "opus", "from": 99.9, "to": 99.9, "how": "renumbered only (_$E682 to _$E683, statics.py renumber after this lane's header additions); WRONG-REFERENT 99.9 unchanged from the baseline (swig_const_table's UTOPIA_MAJOR_VERSION_NUMBER string)", "wall": "referent"}
 {"date": "2026-11-15", "kind": "try", "lane": "appwrap-mid", "by": "opus", "from": 99.9, "to": 99.9, "how": "renumbered only (_E683 -> _E963: AppWrap now includes <iostream> and the NetImmerse umbrella headers); the wrong referent is unchanged"}
 {"date": "2026-11-15", "kind": "score", "lane": "leads-mixed", "commit": "ef61bc27fe", "from": 99.9, "to": 100.0, "status": "MATCH"}
+{"date": "2026-12-06", "kind": "try", "lane": "sigs-engine", "by": "merge_lane", "from": null, "to": null, "how": "game/AppWrap 0x64C580: _$E971 -> _$E972"}

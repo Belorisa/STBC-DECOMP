@@ -396,10 +396,10 @@ bool DamageCollisionTest::TestTriangles( DamageableObject *modelObject, OBBFores
 
 	// only the array is freed: the lists it holds are never deleted
 	NiTArray<TriCollection *> lists;
-	model->FindBoxIntersections( box, &lists, modelSide->boxTestDepth );
+	model->FindBoxIntersections( box, lists, modelSide->boxTestDepth );
 
 	Damage *callback = model->callback;
-	VisibleDamagePiece *piece = NULL;
+	TriShapeInfo *piece = NULL;
 	if ( testDisplayRoot != NULL ) {
 		testDisplayRoot->RemoveAllChildren();
 		testDisplayRoot->AttachChild( CreateBoxShape( box ), false );

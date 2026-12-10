@@ -407,9 +407,11 @@ NiAVObject *PositionOrientationProperty::CreateAxisLines( float size ) {
 	colors[5] = colors[4];
 
 	bool *flags = new bool[6];
-	for ( int i = 0; i < 6; i++ )
-		// MATCH-PENDING: R17, the parity is written !( i % 2 ) only for the inline budget (own cost 565); the family writes i % 2 == 0 (567), so the original's other 2 tuples are still unknown
-		if ( !( i % 2 ) )
+	// MATCH-PENDING: R17, the counter is declared before the loop (as the weapon properties' CreateArcLines do) only
+	// for the inline budget (own cost 565 or 566); PhaserProperty::CreateAxisLines declares it in the for (567 here)
+	int i;
+	for ( i = 0; i < 6; i++ )
+		if ( i % 2 == 0 )
 			flags[i] = true;
 		else
 			flags[i] = false;
@@ -417,7 +419,7 @@ NiAVObject *PositionOrientationProperty::CreateAxisLines( float size ) {
 	NiLines *lines = new NiLines( 6, vertices, colors, NULL, flags );
 	NiBound &bound = lines->GetLinesData()->GetBound();
 	bound.radius = size;
-	bound.unknown10 = true;
+	bound.needUpdate = true;
 	return lines;
 }
 
@@ -443,7 +445,7 @@ void PositionOrientationProperty::UpdateAxisLines( float size ) {
 
 	NiBound &bound = lines->GetLinesData()->GetBound();
 	bound.radius = size;
-	bound.unknown10 = true;
+	bound.needUpdate = true;
 	lines->GetLinesData()->IncRevisionID();
 }
 

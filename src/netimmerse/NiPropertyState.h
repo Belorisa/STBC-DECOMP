@@ -68,14 +68,13 @@ public:
 
 		properties[property->Type()] = property;
 	}
-	void					GetProperties( NiProperty **properties_ ) const;
+	void					GetProperties( NiProperty ** const properties_ );
 
 	// the property of each type (Gamebryo lineage names)
 	NiAlphaProperty *	GetAlpha() const { return (NiAlphaProperty *)(NiProperty *)properties[NiAlphaProperty::ALPHA]; }
 	NiCorrectionProperty *	GetCorrection() const { return (NiCorrectionProperty *)(NiProperty *)properties[NiCorrectionProperty::CORRECTION]; }
 	NiDitherProperty *	GetDither() const { return (NiDitherProperty *)(NiProperty *)properties[NiDitherProperty::DITHER]; }
 	NiFogProperty *	GetFog() const { return (NiFogProperty *)(NiProperty *)properties[NiFogProperty::FOG]; }
-	NiMaterialProperty *	GetMaterial() const { return (NiMaterialProperty *)(NiProperty *)properties[NiMaterialProperty::MATERIAL]; }
 	NiMultiTextureProperty *	GetMultiTexture() const { return (NiMultiTextureProperty *)(NiProperty *)properties[NiMultiTextureProperty::MULTI_TEXTURE]; }
 	NiShadeProperty *	GetShade() const { return (NiShadeProperty *)(NiProperty *)properties[NiShadeProperty::SHADE]; }
 	NiSpecularProperty *	GetSpecular() const { return (NiSpecularProperty *)(NiProperty *)properties[NiSpecularProperty::SPECULAR]; }
@@ -88,8 +87,8 @@ public:
 	NiZBufferProperty *	GetZBuffer() const { return (NiZBufferProperty *)(NiProperty *)properties[NiZBufferProperty::ZBUFFER]; }
 
 	// the material; a change to it since the last call (flag bit 0) is
-	// consumed and counted in its revision (name invented)
-	NiMaterialProperty *	GetMaterialAndRevise() const;
+	// consumed and counted in its revision (DamageTool.exe's name)
+	NiMaterialProperty *	GetMaterial() const;
 
 	// exchanges each property of the list with the slot of its type
 	// (Gamebryo lineage: NIPROPERTYSTATE.INL)
@@ -134,13 +133,16 @@ inline void NiPropertyState::SwapProperties( NiPropertyList &list ) {
 		return;
 	}
 
-	for ( NiPropertyList *node = &list; node != NULL; node = node->next ) {
+	// a while over the position, as the lineage's loop over kPos
+	NiPropertyList *node = &list;
+	while ( node ) {
 		NiPointer<NiProperty> property = node->GetItem();
 		int type = property->Type();
 
 		// swap in the new property and keep the old one
 		node->SetItem( properties[type] );
 		properties[type] = property;
+		node = node->next;
 	}
 }
 

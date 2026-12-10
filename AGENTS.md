@@ -25,7 +25,8 @@ the rules that always apply. Read the rest when the task needs it:
 | `docs/c2-backend.md` | an inline, register or frame wall: the rules VC6's back end follows (inline cost and budget, register priorities, frame packing), read from `C2.DLL` and `C1XX.DLL`, and how to read `tools/c2trace.py`'s output |
 | `docs/rulings.md` | relying on a policy below: accepting a lost match or a dip, an invented helper or name, a flag or precompiled-header question, a declaration-sensitive function, what is listed apart, a NetImmerse name or statement: the user's rulings in force and the cases they decided, by topic |
 | `docs/evidence.md` | naming a class, member or function, claiming an identity, adopting code from Python, the CRT, GameSpy, Gamebryo or nif.xml |
-| the `orchestrator` skill | launching, reviewing or merging lanes, the baseline and the README numbers |
+| the `orchestrator` skill | launching, reviewing or merging lanes, the baseline and the progress numbers |
+| `docs/project-status.md` | the target binary, its modules and the per-module counts, the toolchain's provenance (the README is the overview for human readers) |
 
 ## Project adapter
 
@@ -44,6 +45,7 @@ the rules that always apply. Read the rest when the task needs it:
 | `c2trace <function>` | the real back end's decisions for one function: an inline, register or frame wall becomes arithmetic (inline sites with cost, budget and verdict; `--regs`, `--frame`, `--cost`, `--whatif`, `--retail`) | `python tools/c2trace.py 0x59A2C0 [--regs] [--frame] [--cost]` (options: `docs/toolchain.md`; rules: `docs/c2-backend.md`) |
 | `framemap <function>` | a frame or register wall: retail's frame slots and callee-saved registers beside ours, ours named, with a one-line reading | `python tools/framemap.py 0x712A60` (`--rev <rev>`, `--source <file>`) |
 | `similar <function>` | matched functions whose retail code looks alike: worked examples | `python tools/similar.py 0x5AD450` |
+| `asmfind <pattern>` | where retail's matched code has an instruction shape (a lever key, with masks), and the source line of ours that produces it there | `python tools/asmfind.py "{asm: fld1; fpatan}" [--all\|--ours]` |
 | `trial` | fast variant compiles of one function from a preprocessed unit: any number of variants, hand-written or generated (user's ruling, 2026-11-23); an exact one is applied to `src/` and still answers to the code rules | `python tools/trial.py 0x59D5B0 a.cpp [b.cpp ...] [--show]` |
 | `openwork` / `triage` / `phases` | what is open, and who takes it | `python tools/openwork.py class ShipClass`, `triage [Class]`, `phases`, `groups [ID]` (shared walls), `headers [NAME]` (header leads across the cards: changed or only pointed at), `untried [LO HI] [MIN]` |
 | `rules [<unit>]` | the rule checker: [match] and advisory findings | `python tools/decomp.py rules [<unit>]` |
@@ -151,12 +153,13 @@ section before relying on one (a merge acceptance, an invented helper, a flag, a
 - Running the game is allowed for behaviour questions.
 - Commit messages: `match: <what>`, `names: <what>` (a naming lane's commit: names only, bytes unchanged),
   `cards: <what>` (a commit that only adds card entries), `tools: <what>`, `rules: <what>`, `docs: <what>`,
-  `baseline: <what>` (only `config/baseline.json` and the README counts), `merge: <lane>`. A subject is one line; a
+  `baseline: <what>` (only `config/baseline.json` and the progress numbers), `merge: <lane>`. A subject is one line; a
   merge's list of matches and raised scores goes in the body, above the record `merge_lane.py` appends (what it
   listed for review). Every merge has its `merge:` commit, an empty one when the baseline didn't move.
 - A change to `src/` on main goes through a slot and the merge, or, for a few lines applying a ruling, is committed
   on main with `gate` and `regress` run on the committed tree and their closing lines quoted in the commit body.
-- Only the orchestrator updates `config/baseline.json` and the README numbers, at merge. A lane can't change the
+- Only the orchestrator updates `config/baseline.json` and the progress numbers (`docs/project-status.md` and the
+  README's headline), at merge. A lane can't change the
   verifier: a hook (`tools/hooks/protect_verifier.py`) refuses, inside a slot worktree, writes to the baseline,
   `config/declaration_sensitive.txt`, `config/toolchain.json`, `tools/decomp.py` and what it imports (`coff.py`,
   `pe.py`, `walls.py`, `vc6.py`, `dataextent.py`, `funcsource.py`, `twins.py`), `tools/rules.py`,

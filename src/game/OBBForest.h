@@ -18,10 +18,10 @@
 	DamageTool.exe's, where the constructor (0x417DA0), the deleting
 	destructor (0x417E30), the tests (0x4185C0 to 0x418830) and the
 	helpers pair with these by order and role: OBBForest, CreateRecursive,
-	BuildBox and SortPick (sibling.py). Where DamageTool passes the
-	triangle lists by reference and the pair test an NiPick, retail's
-	signatures stay fitted (the lists' pointer, the recorder, the box
-	test's depth).
+	BuildBox and SortPick (sibling.py). The triangle lists are passed by
+	reference, as there; where DamageTool's pair test takes an NiPick and
+	its box test no depth, retail's signatures stay fitted (the recorder,
+	the box test's depth).
 
 ===============================================================================
 */
@@ -65,13 +65,13 @@ public:
 	// OBB node slot of that name.
 	bool				FindRayIntersections( const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick );
 	bool				FindSegmentIntersections( const NiPoint3 &origin, const NiPoint3 &direction, NiPick &pick );
-	bool				FindSphereIntersections( const NiPoint3 &center, float radius, NiTArray<TriCollection *> *lists );
+	bool				FindSphereIntersections( const NiPoint3 &center, float radius, NiTArray<TriCollection *> &lists );
 	// the shape pairs of this model and other: OBBRoot's pair test for each
 	// pair of shapes that have one, with both models' callback objects
 	bool				FindRoughOBBIntersections( OBBForest *other, CollisionRecorder *recorder );
 	// the box test: the triangles that meet the world box, gathered with
 	// depth - 1 (the damage's segment tests call it)
-	bool				FindBoxIntersections( const NiBox &box, NiTArray<TriCollection *> *lists, int depth );
+	bool				FindBoxIntersections( const NiBox &box, NiTArray<TriCollection *> &lists, int depth );
 
 	// true when every triangle shape under object has an OBBRoot
 	static bool			HasOBBRoots( NiAVObject *object );

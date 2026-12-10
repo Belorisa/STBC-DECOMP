@@ -81,6 +81,10 @@ public:
 
 	AsteroidField *	GetField( void ) { return field; }		// invented name
 	void			SetField( AsteroidField *field_ ) { field = field_; }		// invented name
+	// The tile's width (invented, name after AsteroidField::GetTileSize): CreateAsteroid's
+	// width is copied through the FPU (fld; fst; fmul for the half width), a copy level of
+	// its own that only a second level here gives (docs/rulings.md, 2026-12-06).
+	float			GetTileSize( void ) { float size = tileSize; return size; }
 	void			SetTileSize( float size ) { tileSize = size; }		// invented name
 	void			SetRandomSeed( int seed ) { randomSeed = seed; }	// invented name
 

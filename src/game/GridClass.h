@@ -65,19 +65,20 @@ public:
 	// the set's grids and their number (invented name, as
 	// Backdrop::GetClassObjects)
 	static GridClass **	GetClassObjects( SetClass *set, int *count );
-	// TODO identity: where the ray from the origin along the direction meets
-	// the grid's plane (its rotation's third column is the normal); the
-	// placement editor drops waypoints there (0x499590)
-	NiPoint3	Unknown499590( NiPoint3 origin, NiPoint3 direction );
+	// Where the ray from the origin along the direction meets the grid's plane
+	// (its rotation's third column is the normal); the placement editor drops
+	// waypoints there (0x499590; name invented: the scripts' overload below
+	// takes TGPoint3s, so this one can't share its name without a cast there)
+	NiPoint3	GetPlaneIntersection( NiPoint3 origin, NiPoint3 direction );
 	// The same for the scripts (the SWIG wrapper GridClass_GetIntersectionPoint).
 	// FUNCTION: STBC 0x006390a0 ?GetIntersectionPoint@GridClass@@QAE?AVTGPoint3@@V2@0@Z @game/AppWrap
-	TGPoint3	GetIntersectionPoint( TGPoint3 origin, TGPoint3 direction ) { return Unknown499590( origin, direction ); }
+	TGPoint3	GetIntersectionPoint( TGPoint3 origin, TGPoint3 direction ) { return GetPlaneIntersection( origin, direction ); }
 protected:
 	// Builds the grid's lines: 125 pairs of lines lineLength long, step
 	// apart along both axes, white and untextured, as the object's model
-	// (Create and UnSerialize call it; 0x498FD0). The name is a
-	// placeholder.
-	void			Unknown498FD0( void );
+	// (Create and UnSerialize call it; 0x498FD0; name invented, after
+	// GetLines).
+	void			CreateLines( void );
 	// the object's model as NiLines, or NULL (0x4993C0; invented name)
 	NiLines *		GetLines( void );
 

@@ -86,8 +86,8 @@ Copies each run's packed pixels to its place in the image.
 // FUNCTION: STBC 0x00457610
 void TGImageOverlay::Apply( NiRawImageData *dest ) {
 	for ( unsigned int i = 0; i < runCount; i++ ) {
-		memcpy( dest->GetPixels() + runs[i].destStart * pixelStride, pixels + runs[i].sourceStart * pixelStride,
-			runs[i].length * pixelStride );
+		memcpy( dest->GetPixels() + runs[i * 3] * pixelStride, pixels + runs[i * 3 + 1] * pixelStride,
+			runs[i * 3 + 2] * pixelStride );
 	}
 }
 
@@ -101,15 +101,16 @@ one run after another.
 ================
 */
 // FUNCTION: STBC 0x00457680
-// DRAFT: the call set agrees (AllocNode expanded, NiTList::Block's constructor out of line); the first loop's run stores, the GetNext walk's register picks and the list's destructor tail differ
 void TGImageOverlay::Build( NiRawImageData *base, NiRawImageData *overlay ) {
 	unsigned int stride = base->GetPixelStride();
+	unsigned int width = base->GetWidth();
+	unsigned int height = base->GetHeight();
 	pixelStride = stride;
 	NiTList<RLEData> runList( 2 );
-	unsigned int pixelCount = base->GetWidth() * base->GetHeight();
 	unsigned char *basePixel = base->GetPixels();
 	unsigned char *overlayPixel = overlay->GetPixels();
 	unsigned int packedCount = 0;
+	unsigned int pixelCount = width * height;
 
 	unsigned int i = 0;
 	do {
@@ -125,7 +126,7 @@ void TGImageOverlay::Build( NiRawImageData *base, NiRawImageData *overlay ) {
 			} while ( i < pixelCount && length < 0xFFFF && memcmp( basePixel, overlayPixel, stride ) != 0 );
 			run.sourceStart = (unsigned short)packedCount;
 			run.length = (unsigned short)length;
-			packedCount += length;
+			packedCount += run.length;
 			runList.AddTail( run );
 		} else {
 			i++;
@@ -134,18 +135,19 @@ void TGImageOverlay::Build( NiRawImageData *base, NiRawImageData *overlay ) {
 		}
 	} while ( i < pixelCount );
 
-	unsigned char *overlayPixels = overlay->GetPixels();
+	overlayPixel = overlay->GetPixels();
 	if ( packedCount > 0 ) {
 		pixels = new unsigned char[packedCount * stride];
 		runCount = runList.GetSize();
-		runs = (RLEData *)new unsigned char[runCount * sizeof( RLEData )];
+		runs = new unsigned short[runCount * 3];
 		NiTListIterator pos = runList.GetHeadPos();
 		unsigned int index = 0;
 		while ( pos != NULL ) {
 			RLEData run = runList.GetNext( pos );
-			runs[index] = run;
-			index++;
-			memcpy( pixels + run.sourceStart * stride, overlayPixels + run.destStart * stride, run.length * stride );
+			runs[index++] = run.destStart;
+			runs[index++] = run.sourceStart;
+			runs[index++] = run.length;
+			memcpy( pixels + run.sourceStart * stride, overlayPixel + run.destStart * stride, run.length * stride );
 		}
 	}
 }
@@ -186,14 +188,21 @@ image.
 ================
 */
 // FUNCTION: STBC 0x00457b90
-// DRAFT: same blocks; retail lays the Create call and the image assignment out after the image path and jumps back from the file path, and releases raw out of line on the image path's read failure only
+// DRAFT: same blocks and inline sites; retail places the image path's head (GetRawImageData, the URL test) right after the entry test, this build after the file path
 NiImage *TGOverlayController::AttachTargetImage( NiImage *newImage, char *file ) {
 	if ( newImage == NULL && file == NULL ) {
 		return NULL;
 	}
 
 	NiPointer<NiRawImageData> raw;
-	if ( newImage != NULL ) {
+	if ( newImage == NULL ) {
+		raw = new NiRawImageData;
+		if ( NiImageFilter::ReadImageFile( file, raw ) ) {
+			newImage = NiImage::Create( raw, 0, NiImage::TEX_DEFAULT, 2 );
+		} else {
+			return NULL;
+		}
+	} else {
 		raw = newImage->GetRawImageData();
 		if ( raw == NULL ) {
 			if ( newImage->GetURL() == NULL ) {
@@ -206,12 +215,6 @@ NiImage *TGOverlayController::AttachTargetImage( NiImage *newImage, char *file )
 				return NULL;
 			}
 		}
-	} else {
-		raw = new NiRawImageData;
-		if ( !NiImageFilter::ReadImageFile( file, raw ) ) {
-			return NULL;
-		}
-		newImage = NiImage::Create( raw, 0, NiImage::TEX_DEFAULT, 2 );
 	}
 
 	image = newImage;

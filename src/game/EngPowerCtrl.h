@@ -30,8 +30,8 @@ class TGKeyboardEvent;
 // The event type of a subsystem's wanted power changing (the SWIG constant).
 #define ET_SUBSYSTEM_POWER_CHANGED	0x80008C
 
-// The event the control's timer sends it (invented name).
-#define ET_ENG_POWER_REFRESH		0x80008D
+// The event the control's timer sends it (the App module's SWIG constant).
+#define ET_POWER_CONTROL_REFRESH_TIMER	0x80008D
 
 // GetObjType's value for an EngPowerCtrl (its GetObjType 0x54D140; class
 // strings "EngPowerCtrl", "_p_EngPowerCtrl", "EngPowerCtrlPtr").
@@ -88,8 +88,8 @@ public:
 	void	HandleSelectOption( TGEvent *event );		// handler "EngPowerCtrl::HandleSelectOption"
 
 protected:
-	// Fills the control with a bar for each powered subsystem of the ship (invented name).
-	void	Unknown54D410( ShipClass *ship );
+	// Fills the control with a bar for each powered subsystem of the ship (name invented).
+	void	RebuildBars( ShipClass *ship );
 	// A row with a power bar for the subsystem in the colour (invented name).
 	TGPane *	CreateBar( PoweredSubsystem *subsystem, NiColorA color );
 	// Focuses the nearest focusable bar before (previous) or after the

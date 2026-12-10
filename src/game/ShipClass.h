@@ -362,8 +362,8 @@ protected:
 	void			RecordDamageCells( Damage *damage, ShipSubsystem *subsystem );
 	void			UpdateSubsystems( float elapsed );	// Update passes the time since the last update (name invented)
 	// The tractor beam systems of the projectors on tractorBeams, their
-	// unknownFC added up (invented reading; nothing calls it).
-	float			Unknown5ADB80( void );
+	// total loads added up (name invented; nothing calls it).
+	float			GetTractorBeamLoad( void );
 	// Sets the accelerations the impulse engines give the ship this update
 	// (Update; name invented).
 	void			UpdateAcceleration( void );

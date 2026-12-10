@@ -255,8 +255,8 @@ void RandomAI::AddAI( ArtificialIntelligence *ai ) {
 	memcpy( newAIs, ais, count * sizeof( ArtificialIntelligence * ) );
 	delete [] ais;
 	ais = newAIs;
-	ais[count] = ai->VirtualSlot13();
-	ais[count]->SetParentID( id );
+	ais[count] = ai->GetOptimizedVersion();
+	ais[count]->SetParentID( GetID() );
 	count++;
 
 	delete [] available;
@@ -284,7 +284,7 @@ RandomAI::GetFocusAIs
 */
 // FUNCTION: STBC 0x004915a0
 void RandomAI::GetFocusAIs( NiTList<ArtificialIntelligence *> &ais_ ) {
-	if ( focus ) {
+	if ( HasFocus() ) {
 		ais_.AddTail( this );
 		// The AIs with the focus add their whole trees, not their focus
 		// AIs.
@@ -332,7 +332,7 @@ RandomAI::GotFocus
 */
 // FUNCTION: STBC 0x00491710
 void RandomAI::GotFocus( void ) {
-	AILog log( "RandomAI(%s)::GotFocus", name );
+	AILog log( "RandomAI(%s)::GotFocus", GetName() );
 	focus = true;
 }
 
@@ -359,7 +359,7 @@ RandomAI::IsInterruptable
 bool RandomAI::IsInterruptable( void ) {
 	bool result = true;
 	result &= interruptable;
-	if ( result && active && current >= 0 && current < count ) {
+	if ( result && IsActive() && current >= 0 && current < count ) {
 		result &= ais[current]->IsInterruptable();
 	}
 	return result;
@@ -509,7 +509,7 @@ void RandomAI::SetCurrentAI( int index ) {
 		ais[current]->SetInactive();
 	}
 	current = index;
-	if ( active && index >= 0 && index < count ) {
+	if ( IsActive() && index >= 0 && index < count ) {
 		ais[current]->SetActive();
 		ais[current]->Reset();
 	}

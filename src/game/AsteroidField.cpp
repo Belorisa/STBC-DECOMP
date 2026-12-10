@@ -299,7 +299,7 @@ loaded) also follows ships into and out of sets.
 ================
 */
 // FUNCTION: STBC 0x004196d0
-AsteroidField::AsteroidField( long id, int tilesAcross_ ) : ObjectClass( id ), unknown68( 400.0f ), unknownA8( 2 ) {
+AsteroidField::AsteroidField( long id, int tilesAcross_ ) : ObjectClass( id ), nearMargin( 400.0f ), shipsInRange( 2 ) {
 	SetNiObject( new NiNode );
 	proximityCheck = NULL;
 	tileCount = 0;
@@ -451,16 +451,16 @@ only hides it when the tile is kept).
 */
 // FUNCTION: STBC 0x00419c30
 void AsteroidField::UpdateSlot( AsteroidTileSlot *slot, unsigned int index ) {
-	NiTListIterator pos = unknownA8.GetHeadPos();
+	NiTListIterator pos = shipsInRange.GetHeadPos();
 	if ( slot->entry == NULL ) {
 		while ( pos != NULL ) {
-			if ( IsShipNearSlot( slot, unknownA8.GetNext( pos ) ) == true ) {
+			if ( IsShipNearSlot( slot, shipsInRange.GetNext( pos ) ) == true ) {
 				slot->entry = FindUnplacedTile();
 				if ( slot->entry == NULL ) {
 					slot->entry = CreateTile();
-					slot->entry->unknown08 = false;
+					slot->entry->kept = false;
 				}
-				slot->unknown04 = true;
+				slot->shipNear = true;
 				NiPoint3 position = GetWorldLocation() + slot->offset;
 				slot->entry->tile->SetTranslate( &position );
 				slot->entry->slot = slot;
@@ -475,27 +475,27 @@ void AsteroidField::UpdateSlot( AsteroidTileSlot *slot, unsigned int index ) {
 
 	bool shipNear = false;
 	while ( pos != NULL && !shipNear ) {
-		if ( IsShipNearSlot( slot, unknownA8.GetNext( pos ) ) == true ) {
+		if ( IsShipNearSlot( slot, shipsInRange.GetNext( pos ) ) == true ) {
 			shipNear = true;
 		}
 	}
 	if ( !shipNear ) {
-		if ( !slot->entry->unknown08 ) {
+		if ( !slot->entry->kept ) {
 			GetContainingSet()->RemoveObjectFromSet( slot->entry->tile->GetObjID() );
 			slot->entry->slot = NULL;
 			slot->entry = NULL;
-			slot->unknown04 = false;
+			slot->shipNear = false;
 		} else {
 			if ( !slot->entry->tile->IsHidden() ) {
 				slot->entry->tile->SetHidden( true );
 			}
-			slot->unknown04 = false;
+			slot->shipNear = false;
 		}
 	} else {
 		if ( slot->entry->tile->IsHidden() ) {
 			slot->entry->tile->SetHidden( false );
 		}
-		slot->unknown04 = true;
+		slot->shipNear = true;
 	}
 }
 
@@ -517,7 +517,7 @@ bool AsteroidField::IsShipNearSlot( AsteroidTileSlot *slot, ShipClass *ship ) {
 			NiPoint3 shipPosition = ship->GetWorldLocation();
 			NiPoint3 offset = shipPosition - slotPosition;
 			float tileSize = GetTileSize();
-			if ( offset * offset <= tileSize * tileSize + unknown68 * unknown68 * 2.0f ) {
+			if ( offset * offset <= tileSize * tileSize + nearMargin * nearMargin * 2.0f ) {
 				return true;
 			}
 		}
@@ -548,11 +548,11 @@ void AsteroidField::HandleEnterSet( TGEvent *event ) {
 		return;
 	}
 	proximityCheck = new ProximityCheck( ET_PROXIMITY_ASTEROID_FIELD, this );
-	proximityCheck->SetRadius( ( outerFieldRadius + unknown68 ) * 1.42f );
+	proximityCheck->SetRadius( ( outerFieldRadius + nearMargin ) * 1.42f );
 	int count = 0;
 	ObjectClass **ships = (ObjectClass **)set->objectTable.GetObjects( CT_SHIP, &count );
 	if ( count != 0 ) {
-		proximityCheck->AddObjectListToCheckList( ships, count, 0 );
+		proximityCheck->AddObjectListToCheckList( ships, count, TT_INSIDE );
 	}
 	AttachObject( proximityCheck );
 	manager->AddObject( proximityCheck );
@@ -576,7 +576,7 @@ void AsteroidField::HandleExitSet( TGEvent *event ) {
 	}
 	DeleteSlots();
 	DeleteTiles();
-	unknownA8.RemoveAll();
+	shipsInRange.RemoveAll();
 	CallNextHandler( event );
 }
 
@@ -591,7 +591,7 @@ A ship entered a set: when it is the field's own set, put the ship into the prox
 void AsteroidField::HandleShipEnterSet( TGEvent *event ) {
 	ShipClass *ship = ShipClass::Cast( event->GetDestination() );
 	if ( ship != NULL && ship->GetContainingSet() == GetContainingSet() && proximityCheck != NULL ) {
-		proximityCheck->AddObjectToCheckList( ship, 0 );
+		proximityCheck->AddObjectToCheckList( ship, TT_INSIDE );
 	}
 	CallNextHandler( event );
 }
@@ -625,7 +625,7 @@ void AsteroidField::HandleShipExitSet( TGStringEvent *event ) {
 	if ( proximityCheck != NULL ) {
 		proximityCheck->RemoveObjectFromCheckList( ship );
 	}
-	unknownA8.Remove( ship );
+	shipsInRange.Remove( ship );
 	CallNextHandler( event );
 }
 
@@ -655,12 +655,12 @@ void AsteroidField::HandleProximityEvent( ProximityEvent *event ) {
 		return;
 	}
 
-	if ( proximityCheck->GetTriggerType( ship ) == 0 ) {
-		proximityCheck->SetTriggerType( ship, 1 );
-		unknownA8.AddTail( ship );
-	} else if ( proximityCheck->GetTriggerType( ship ) == 1 ) {
-		proximityCheck->SetTriggerType( ship, 0 );
-		unknownA8.Remove( ship );
+	if ( proximityCheck->GetTriggerType( ship ) == TT_INSIDE ) {
+		proximityCheck->SetTriggerType( ship, TT_OUTSIDE );
+		shipsInRange.AddTail( ship );
+	} else if ( proximityCheck->GetTriggerType( ship ) == TT_OUTSIDE ) {
+		proximityCheck->SetTriggerType( ship, TT_INSIDE );
+		shipsInRange.Remove( ship );
 	}
 	CallNextHandler( event );
 }
@@ -702,7 +702,7 @@ void AsteroidField::CreateSlots( void ) {
 			for ( int k = 0; k < tilesAcross; k++ ) {
 				position.z = ( k - tilesAcross * 0.5f ) * tileSize + halfTile;
 				AsteroidTileSlot *slot = new AsteroidTileSlot;
-				slot->unknown04 = false;
+				slot->shipNear = false;
 				slot->offset = position;
 				slot->entry = NULL;
 				slots.Add( slot );
@@ -736,16 +736,16 @@ in a new entry in the tile list.
 ================
 */
 // FUNCTION: STBC 0x0041a760
-// PARKED: float copy: retail passes the size factor through the FPU (fld/fstp) where this build pushes it with mov; both accessors 92.5, the float accessor alone 89.9 (spilled before the new), a (float) cast no change
+// PARKED: float copy: retail passes the size factor through the FPU (fld/fstp) where this build pushes it with mov; with GetNumAsteroidsPerTile 97.0, adding the float accessor 92.5, a (float) cast no change
 AsteroidTileEntry *AsteroidField::CreateTile( void ) {
 	AsteroidTileEntry *entry = new AsteroidTileEntry;
-	AsteroidTile *tile = new AsteroidTile( numAsteroidsPerTile, asteroidSizeFactor, 0 );
+	AsteroidTile *tile = new AsteroidTile( GetNumAsteroidsPerTile(), asteroidSizeFactor, 0 );
 	tile->SetField( this );
 	tile->SetTileSize( GetTileSize() );
 	char name[100];
 	sprintf( name, "%s Tile %d", GetName(), tileCount++ );
 	tile->SetName( name );
-	entry->unknown08 = false;
+	entry->kept = false;
 	entry->slot = NULL;
 	entry->tile = tile;
 	tiles.Add( entry );
@@ -761,7 +761,7 @@ AsteroidField::FindUnplacedTile
 AsteroidTileEntry *AsteroidField::FindUnplacedTile( void ) {
 	for ( unsigned int i = 0; i < tiles.GetSize(); i++ ) {
 		AsteroidTileEntry *entry = tiles.GetAt( i );
-		if ( entry != NULL && !entry->unknown08 && entry->slot == NULL ) {
+		if ( entry != NULL && !entry->kept && entry->slot == NULL ) {
 			return entry;
 		}
 	}
@@ -800,7 +800,7 @@ The proximity check's radius follows, padded by the margin at 0x68.
 void AsteroidField::SetOuterFieldRadius( float radius ) {
 	outerFieldRadius = radius;
 	if ( proximityCheck != NULL ) {
-		proximityCheck->SetRadius( ( radius + unknown68 ) * 1.42f );
+		proximityCheck->SetRadius( ( radius + nearMargin ) * 1.42f );
 	}
 }
 
@@ -866,7 +866,7 @@ bool AsteroidField::Serialize( TGStream *stream ) {
 			} else {
 				stream->WriteBool( false );
 			}
-			stream->WriteBool( entry->unknown08 );
+			stream->WriteBool( entry->kept );
 		}
 	}
 	stream->WriteBool( false );
@@ -877,20 +877,20 @@ bool AsteroidField::Serialize( TGStream *stream ) {
 			if ( slot->entry != NULL ) {
 				stream->WriteBool( true );
 				stream->WriteID( TGObject::GetSavedID( slot->entry->tile ) );
-				stream->WriteBool( slot->entry->unknown08 );
+				stream->WriteBool( slot->entry->kept );
 			} else {
 				stream->WriteBool( false );
 			}
-			stream->WriteBool( slot->unknown04 );
+			stream->WriteBool( slot->shipNear );
 			stream->WriteFloat( slot->offset.x );
 			stream->WriteFloat( slot->offset.y );
 			stream->WriteFloat( slot->offset.z );
 		}
 	}
-	stream->WriteInt( unknownA8.GetSize() );
-	NiTListIterator pos = unknownA8.GetHeadPos();
+	stream->WriteInt( shipsInRange.GetSize() );
+	NiTListIterator pos = shipsInRange.GetHeadPos();
 	while ( pos != NULL ) {
-		ShipClass *ship = unknownA8.GetNext( pos );
+		ShipClass *ship = shipsInRange.GetNext( pos );
 		stream->WriteID( ship->GetObjID() );
 	}
 	stream->WriteInt( unknownC0 );
@@ -924,7 +924,7 @@ bool AsteroidField::UnSerialize( TGStream *stream ) {
 			entry->tile = (AsteroidTile *)TGObject::LoadObject( stream, 0 );
 			entry->tile = (AsteroidTile *)entry->tile->GetObjID();
 		}
-		entry->unknown08 = stream->ReadBool();
+		entry->kept = stream->ReadBool();
 		entry->slot = NULL;
 		tiles.AddFirstEmpty( entry );
 	}
@@ -933,14 +933,14 @@ bool AsteroidField::UnSerialize( TGStream *stream ) {
 		if ( stream->ReadBool() == true ) {
 			AsteroidTileEntry *entry = new AsteroidTileEntry;
 			entry->tile = (AsteroidTile *)stream->ReadID();
-			entry->unknown08 = stream->ReadBool();
+			entry->kept = stream->ReadBool();
 			entry->slot = slot;
 			slot->entry = entry;
 			tiles.AddFirstEmpty( entry );
 		} else {
 			slot->entry = NULL;
 		}
-		slot->unknown04 = stream->ReadBool();
+		slot->shipNear = stream->ReadBool();
 		slot->offset.x = stream->ReadFloat();
 		slot->offset.y = stream->ReadFloat();
 		slot->offset.z = stream->ReadFloat();
@@ -948,7 +948,7 @@ bool AsteroidField::UnSerialize( TGStream *stream ) {
 	}
 	for ( unsigned int numObjects = stream->ReadInt(); numObjects > 0; numObjects-- ) {
 		ShipClass *ship = (ShipClass *)stream->ReadID();
-		unknownA8.AddTail( ship );
+		shipsInRange.AddTail( ship );
 	}
 	unknownC0 = stream->ReadInt();
 	tilesAcross = stream->ReadInt();
@@ -981,9 +981,9 @@ bool AsteroidField::FixUpPointers( void ) {
 			}
 		}
 	}
-	NiTListIterator pos = unknownA8.GetHeadPos();
+	NiTListIterator pos = shipsInRange.GetHeadPos();
 	while ( pos != NULL ) {
-		ShipClass *saved = unknownA8.GetNext( pos );
+		ShipClass *saved = shipsInRange.GetNext( pos );
 		if ( saved != NULL && TGObject::GetTGObjectPtr( (long)saved ) == NULL ) {
 			return false;
 		}
@@ -1009,11 +1009,11 @@ void AsteroidField::PostFixUp( void ) {
 			entry->tile = (AsteroidTile *)TGObject::GetTGObjectPtr( (long)entry->tile );
 		}
 	}
-	NiTListIterator pos = unknownA8.GetHeadPos();
+	NiTListIterator pos = shipsInRange.GetHeadPos();
 	while ( pos != NULL ) {
-		ShipClass *saved = unknownA8.GetNext( pos );
-		unknownA8.AddHead( (ShipClass *)TGObject::GetTGObjectPtr( (long)saved ) );
-		unknownA8.Remove( saved );
+		ShipClass *saved = shipsInRange.GetNext( pos );
+		shipsInRange.AddHead( (ShipClass *)TGObject::GetTGObjectPtr( (long)saved ) );
+		shipsInRange.Remove( saved );
 	}
 }
 

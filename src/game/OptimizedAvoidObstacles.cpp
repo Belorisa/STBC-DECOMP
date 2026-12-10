@@ -32,8 +32,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004817c0 _$E515
-// FUNCTION: STBC 0x004817e0 _$E514
+// FUNCTION: STBC 0x004817c0 _$E516
+// FUNCTION: STBC 0x004817e0 _$E515
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0047f080 _$E32
@@ -74,10 +74,10 @@
 // FUNCTION: STBC 0x00480e90 _$E324
 // FUNCTION: STBC 0x00480ea0 _$E332
 // FUNCTION: STBC 0x00480eb0 _$E331
-// FUNCTION: STBC 0x00480ec0 _$E350
-// FUNCTION: STBC 0x00480ed0 _$E349
-// FUNCTION: STBC 0x00480ee0 _$E354
-// FUNCTION: STBC 0x00480ef0 _$E353
+// FUNCTION: STBC 0x00480ec0 _$E351
+// FUNCTION: STBC 0x00480ed0 _$E350
+// FUNCTION: STBC 0x00480ee0 _$E355
+// FUNCTION: STBC 0x00480ef0 _$E354
 // FUNCTION: STBC 0x00480f00 _$E254
 // FUNCTION: STBC 0x00480f10 _$E253
 // FUNCTION: STBC 0x00480f20 _$E191
@@ -92,130 +92,134 @@
 // FUNCTION: STBC 0x00480fb0 _$E209
 // FUNCTION: STBC 0x00480fc0 _$E216
 // FUNCTION: STBC 0x00480fd0 _$E215
-// FUNCTION: STBC 0x00480fe0 _$E358
-// FUNCTION: STBC 0x00480ff0 _$E357
-// FUNCTION: STBC 0x00481000 _$E362
-// FUNCTION: STBC 0x00481010 _$E361
-// FUNCTION: STBC 0x00481020 _$E366
-// FUNCTION: STBC 0x00481030 _$E365
-// FUNCTION: STBC 0x00481040 _$E370
-// FUNCTION: STBC 0x00481050 _$E369
-// FUNCTION: STBC 0x00481060 _$E374
-// FUNCTION: STBC 0x00481070 _$E373
-// FUNCTION: STBC 0x00481080 _$E378
-// FUNCTION: STBC 0x00481090 _$E377
-// FUNCTION: STBC 0x004810a0 _$E382
-// FUNCTION: STBC 0x004810b0 _$E381
-// FUNCTION: STBC 0x004810c0 _$E386
-// FUNCTION: STBC 0x004810d0 _$E385
-// FUNCTION: STBC 0x004810e0 _$E390
-// FUNCTION: STBC 0x004810f0 _$E389
-// FUNCTION: STBC 0x00481100 _$E394
-// FUNCTION: STBC 0x00481110 _$E393
+// FUNCTION: STBC 0x00480fe0 _$E359
+// FUNCTION: STBC 0x00480ff0 _$E358
+// FUNCTION: STBC 0x00481000 _$E363
+// FUNCTION: STBC 0x00481010 _$E362
+// FUNCTION: STBC 0x00481020 _$E367
+// FUNCTION: STBC 0x00481030 _$E366
+// FUNCTION: STBC 0x00481040 _$E371
+// FUNCTION: STBC 0x00481050 _$E370
+// FUNCTION: STBC 0x00481060 _$E375
+// FUNCTION: STBC 0x00481070 _$E374
+// FUNCTION: STBC 0x00481080 _$E379
+// FUNCTION: STBC 0x00481090 _$E378
+// FUNCTION: STBC 0x004810a0 _$E383
+// FUNCTION: STBC 0x004810b0 _$E382
+// FUNCTION: STBC 0x004810c0 _$E387
+// FUNCTION: STBC 0x004810d0 _$E386
+// FUNCTION: STBC 0x004810e0 _$E391
+// FUNCTION: STBC 0x004810f0 _$E390
+// FUNCTION: STBC 0x00481100 _$E395
+// FUNCTION: STBC 0x00481110 _$E394
 // FUNCTION: STBC 0x00481120 _$E259
 // FUNCTION: STBC 0x00481130 _$E258
-// FUNCTION: STBC 0x00481140 _$E398
-// FUNCTION: STBC 0x00481150 _$E397
+// FUNCTION: STBC 0x00481140 _$E399
+// FUNCTION: STBC 0x00481150 _$E398
 // FUNCTION: STBC 0x00481160 _$E264
 // FUNCTION: STBC 0x00481170 _$E263
-// FUNCTION: STBC 0x00481180 _$E402
-// FUNCTION: STBC 0x00481190 _$E401
-// FUNCTION: STBC 0x004811a0 _$E406
-// FUNCTION: STBC 0x004811b0 _$E405
-// FUNCTION: STBC 0x004811c0 _$E410
-// FUNCTION: STBC 0x004811d0 _$E409
-// FUNCTION: STBC 0x004811e0 _$E414
-// FUNCTION: STBC 0x004811f0 _$E413
+// FUNCTION: STBC 0x00481180 _$E403
+// FUNCTION: STBC 0x00481190 _$E402
+// FUNCTION: STBC 0x004811a0 _$E407
+// FUNCTION: STBC 0x004811b0 _$E406
+// FUNCTION: STBC 0x004811c0 _$E411
+// FUNCTION: STBC 0x004811d0 _$E410
+// FUNCTION: STBC 0x004811e0 _$E415
+// FUNCTION: STBC 0x004811f0 _$E414
 // FUNCTION: STBC 0x00481200 _$E171
 // FUNCTION: STBC 0x00481210 _$E170
-// FUNCTION: STBC 0x00481220 _$E418
-// FUNCTION: STBC 0x00481230 _$E417
-// FUNCTION: STBC 0x00481240 _$E422
-// FUNCTION: STBC 0x00481250 _$E421
-// FUNCTION: STBC 0x00481260 _$E426
-// FUNCTION: STBC 0x00481270 _$E425
+// FUNCTION: STBC 0x00481220 _$E419
+// FUNCTION: STBC 0x00481230 _$E418
+// FUNCTION: STBC 0x00481240 _$E423
+// FUNCTION: STBC 0x00481250 _$E422
+// FUNCTION: STBC 0x00481260 _$E427
+// FUNCTION: STBC 0x00481270 _$E426
 // FUNCTION: STBC 0x00481280 _$E270
 // FUNCTION: STBC 0x00481290 _$E269
 // FUNCTION: STBC 0x004812a0 _$E275
 // FUNCTION: STBC 0x004812b0 _$E274
 // FUNCTION: STBC 0x004812c0 _$E285
 // FUNCTION: STBC 0x004812d0 _$E284
-// FUNCTION: STBC 0x004812e0 _$E430
-// FUNCTION: STBC 0x004812f0 _$E429
+// FUNCTION: STBC 0x004812e0 _$E431
+// FUNCTION: STBC 0x004812f0 _$E430
 // FUNCTION: STBC 0x00481300 _$E290
 // FUNCTION: STBC 0x00481310 _$E289
-// FUNCTION: STBC 0x00481320 _$E434
-// FUNCTION: STBC 0x00481330 _$E433
-// FUNCTION: STBC 0x00481340 _$E438
-// FUNCTION: STBC 0x00481350 _$E437
+// FUNCTION: STBC 0x00481320 _$E435
+// FUNCTION: STBC 0x00481330 _$E434
+// FUNCTION: STBC 0x00481340 _$E439
+// FUNCTION: STBC 0x00481350 _$E438
 // FUNCTION: STBC 0x00481360 _$E295
 // FUNCTION: STBC 0x00481370 _$E294
-// FUNCTION: STBC 0x00481380 _$E442
-// FUNCTION: STBC 0x00481390 _$E441
+// FUNCTION: STBC 0x00481380 _$E443
+// FUNCTION: STBC 0x00481390 _$E442
 // FUNCTION: STBC 0x004813a0 _$E280
 // FUNCTION: STBC 0x004813b0 _$E279
-// FUNCTION: STBC 0x00481400 _$E446
-// FUNCTION: STBC 0x00481410 _$E445
-// FUNCTION: STBC 0x00481420 _$E450
-// FUNCTION: STBC 0x00481430 _$E449
+// FUNCTION: STBC 0x00481400 _$E447
+// FUNCTION: STBC 0x00481410 _$E446
+// FUNCTION: STBC 0x00481420 _$E451
+// FUNCTION: STBC 0x00481430 _$E450
 // FUNCTION: STBC 0x00481440 _$E300
 // FUNCTION: STBC 0x00481450 _$E299
 // FUNCTION: STBC 0x00481460 _$E305
 // FUNCTION: STBC 0x00481470 _$E304
-// FUNCTION: STBC 0x004814c0 _$E454
-// FUNCTION: STBC 0x004814d0 _$E453
-// FUNCTION: STBC 0x004814e0 _$E458
-// FUNCTION: STBC 0x004814f0 _$E457
-// FUNCTION: STBC 0x00481500 _$E462
-// FUNCTION: STBC 0x00481510 _$E461
-// FUNCTION: STBC 0x00481520 _$E466
-// FUNCTION: STBC 0x00481530 _$E465
-// FUNCTION: STBC 0x00481540 _$E470
-// FUNCTION: STBC 0x00481550 _$E469
-// FUNCTION: STBC 0x00481560 _$E474
-// FUNCTION: STBC 0x00481570 _$E473
-// FUNCTION: STBC 0x00481580 _$E478
-// FUNCTION: STBC 0x00481590 _$E477
-// FUNCTION: STBC 0x004815a0 _$E482
-// FUNCTION: STBC 0x004815b0 _$E481
+// FUNCTION: STBC 0x004814c0 _$E455
+// FUNCTION: STBC 0x004814d0 _$E454
+// FUNCTION: STBC 0x004814e0 _$E459
+// FUNCTION: STBC 0x004814f0 _$E458
+// FUNCTION: STBC 0x00481500 _$E463
+// FUNCTION: STBC 0x00481510 _$E462
+// FUNCTION: STBC 0x00481520 _$E467
+// FUNCTION: STBC 0x00481530 _$E466
+// FUNCTION: STBC 0x00481540 _$E471
+// FUNCTION: STBC 0x00481550 _$E470
+// FUNCTION: STBC 0x00481560 _$E475
+// FUNCTION: STBC 0x00481570 _$E474
+// FUNCTION: STBC 0x00481580 _$E479
+// FUNCTION: STBC 0x00481590 _$E478
+// FUNCTION: STBC 0x004815a0 _$E483
+// FUNCTION: STBC 0x004815b0 _$E482
 // FUNCTION: STBC 0x004815c0 _$E310
 // FUNCTION: STBC 0x004815d0 _$E309
-// FUNCTION: STBC 0x004815e0 _$E486
-// FUNCTION: STBC 0x004815f0 _$E485
+// FUNCTION: STBC 0x004815e0 _$E487
+// FUNCTION: STBC 0x004815f0 _$E486
 // FUNCTION: STBC 0x00481600 _$E166
 // FUNCTION: STBC 0x00481610 _$E165
 // FUNCTION: STBC 0x00481620 _$E315
 // FUNCTION: STBC 0x00481630 _$E314
-// FUNCTION: STBC 0x00481820 _$E490
-// FUNCTION: STBC 0x00481830 _$E489
-// FUNCTION: STBC 0x00481840 _$E495
-// FUNCTION: STBC 0x00481850 _$E494
-// FUNCTION: STBC 0x00481860 _$E499
-// FUNCTION: STBC 0x00481870 _$E498
+// FUNCTION: STBC 0x00481820 _$E491
+// FUNCTION: STBC 0x00481830 _$E490
+// FUNCTION: STBC 0x00481840 _$E496
+// FUNCTION: STBC 0x00481850 _$E495
+// FUNCTION: STBC 0x00481860 _$E500
+// FUNCTION: STBC 0x00481870 _$E499
 
 // The seconds between two looks while the ship steers around an object,
-// and while the way is clear (the names are invented).
-static const float AVOIDING_UPDATE_INTERVAL = 0.0f;
-static const float UPDATE_INTERVAL = 0.0f;
+// and while the way is clear: the script's fMinimumUpdateDelay and
+// fMaximumUpdateDelay (0.0 and 0.25 there).
+static const float MINIMUM_UPDATE_DELAY = 0.0f;
+static const float MAXIMUM_UPDATE_DELAY = 0.0f;
 
-// How far ahead the ship's motion is predicted, in seconds, and the step the
-// object tests advance by (invented names).
-static const float LOOK_AHEAD_TIME = 10.0f;
+// How far ahead the ship's motion is predicted, in seconds (the script's
+// fPredictionTime, 15.0 there), and the step the object tests advance by
+// (name invented).
+static const float PREDICTION_TIME = 10.0f;
 static const float LOOK_AHEAD_STEP = 0.5f;
 
-// The look-ahead radius, in ship radii: for a ship slower than the first
+// The personal space radius, in ship radii: for a ship slower than the first
 // speed, and for one faster than the second, with the blend between them
-// (invented names).
+// (invented names; the script's fPersonalSpace is the slow value alone).
 static const float SLOW_RADIUS_SCALE = 2.5f;
 static const float FAST_RADIUS_SCALE = 4.0f;
 static const float SLOW_SPEED = 0.1f;
 static const float FAST_SPEED = 2.0f;
 
-// The look-ahead radius is never smaller than this (invented name).
-static const float MIN_LOOK_AHEAD_RADIUS = 225.0f;
+// The radius around the predicted position searched for objects is never
+// smaller than this (the script's fMinimumRadius).
+static const float MINIMUM_RADIUS = 225.0f;
 
-// The weight a candidate gets over its distance (invented name).
-static const float CANDIDATE_WEIGHT = 50.0f;
+// What a candidate's favorability is minus over its distance (name invented;
+// the script divides fMinimumRadius here).
+static const float FAVORABILITY_SCALE = 50.0f;
 
 // Objects larger than the first radius are taken for the smaller of
 // the scale of it and the radius plus the extra (invented names).
@@ -234,12 +238,12 @@ static const float AVOIDING_POWER_PERCENTAGE = 1.25f;
 // savedPowerPercentage when no setting is saved (invented name).
 #define NO_POWER_PERCENTAGE		-1.0f
 
-// FUNCTION: STBC 0x0047f140 _$E502
-// FUNCTION: STBC 0x0047f150 _$E501
+// FUNCTION: STBC 0x0047f140 _$E503
+// FUNCTION: STBC 0x0047f150 _$E502
 static AICreateFunctionRegistration avoidObstaclesRegistration( AI_TYPE_AVOID_OBSTACLES, OptimizedAvoidObstacles::Create );
 
-// FUNCTION: STBC 0x0047f1a0 _$E505
-// FUNCTION: STBC 0x0047f1b0 _$E504
+// FUNCTION: STBC 0x0047f1a0 _$E506
+// FUNCTION: STBC 0x0047f1b0 _$E505
 static OptimizedVersionRegistration avoidObstaclesVersion( "AvoidObstacles", OptimizedAvoidObstacles::CreateFromScript );
 
 /*
@@ -253,7 +257,7 @@ OptimizedAvoidObstacles::OptimizedAvoidObstacles( PreprocessingAI *ai ) : Prepro
 	containedAI = ai->containedAI;
 	ai->containedAI = NULL;
 	containedAI->SetParentID( GetID() );
-	interruptable = ai->interruptable;
+	SetInterruptable(ai->interruptable);
 	savedPowerPercentage = NO_POWER_PERCENTAGE;
 }
 
@@ -312,14 +316,13 @@ keeps its power setting.
 ================
 */
 // FUNCTION: STBC 0x0047f3f0
-// PARKED: register allocation: retail keeps this in EDI and the ship in ESI (swapped here) and pops EDI after the final interval store; the SetImpulse call shape matches
 int OptimizedAvoidObstacles::CallPreprocessingMethod( double time ) {
 	if ( !forceUpdate && g_kUtopiaModule.GetGameTime() < nextUpdateTime ) {
 		return preprocessStatus;
 	}
-	preprocessStatus = PS_NORMAL;
+	ForceStatusChange(PS_NORMAL);
 	float now = g_kUtopiaModule.GetGameTime();
-	nextUpdateTime = now + UPDATE_INTERVAL;
+	nextUpdateTime = now + MAXIMUM_UPDATE_DELAY;
 
 	ShipClass *ship = GetShip();
 	if ( ship == NULL ) {
@@ -335,8 +338,8 @@ int OptimizedAvoidObstacles::CallPreprocessingMethod( double time ) {
 
 	NiPoint3 direction;
 	float impulse;
-	if ( FindAvoidanceDirection( ship, &direction, &impulse ) ) {
-		preprocessStatus = PS_SKIP_ACTIVE;
+	if ( TestCourseOverride( ship, &direction, &impulse ) ) {
+		ForceStatusChange(PS_SKIP_ACTIVE);
 		ship->TurnTowardDirection( direction );
 		ship->SetImpulse( impulse, TGPoint3::GetModelForward(), 0 );
 		if ( !ship->IsPlayerShip() ) {
@@ -345,11 +348,8 @@ int OptimizedAvoidObstacles::CallPreprocessingMethod( double time ) {
 			}
 			impulseEngines->SetPowerPercentageWanted( AVOIDING_POWER_PERCENTAGE );
 		}
-		nextUpdateTime = g_kUtopiaModule.GetGameTime() + AVOIDING_UPDATE_INTERVAL;
-		return preprocessStatus;
-	}
-
-	if ( savedPowerPercentage != NO_POWER_PERCENTAGE ) {
+		nextUpdateTime = g_kUtopiaModule.GetGameTime() + MINIMUM_UPDATE_DELAY;
+	} else if ( savedPowerPercentage != NO_POWER_PERCENTAGE ) {
 		impulseEngines->SetPowerPercentageWanted( savedPowerPercentage );
 		savedPowerPercentage = NO_POWER_PERCENTAGE;
 	}
@@ -358,37 +358,39 @@ int OptimizedAvoidObstacles::CallPreprocessingMethod( double time ) {
 
 /*
 ================
-OptimizedAvoidObstacles::FindAvoidanceDirection
+OptimizedAvoidObstacles::TestCourseOverride
 
 Looks along the ship's predicted motion for objects in the way; true when
-there is one, with the direction to steer and the impulse to use.
+there is one, with the direction to steer and the impulse to use. The port of
+the script's TestCourseOverride, with the personal space blended by speed and
+the obstacles kept for a while (NoteObstacle, KeepNotedObstacles).
 ================
 */
 // FUNCTION: STBC 0x0047f5f0
-// DRAFT: retail keeps NiTList<ObjectClass *>::AllocNode out of line inside AddTail (SetClass's copy, 0x417B30) where this build expands it (c2trace: share 141 must fall under 129: own cost 30 lower or one more inline site after AddTail), and keeps ship in ESI, the proximity manager in EBX and the iterator in EBP with no zero held in a register; the float temporaries sit in the dead ship argument slot
-bool OptimizedAvoidObstacles::FindAvoidanceDirection( ShipClass *ship, NiPoint3 *direction, float *impulse ) {
+// DRAFT: the found list is made after the first GetNextObject, as retail constructs it (its stores and EH state 0 follow the call at 0x47F81C; the proximity test's return destroys nothing); retail calls AddTail's AllocNode (0x417B30) out of line, which this build expands: share 142 against cost 131, one more inline site after AddTail or 48 units more spent before it (c2trace), not found
+bool OptimizedAvoidObstacles::TestCourseOverride( ShipClass *ship, NiPoint3 *direction, float *impulse ) {
 	SetClass *set = ship->GetContainingSet();
 	if ( set == NULL ) {
 		return false;
 	}
 
 	const NiPoint3 &velocity = ship->GetVelocity();
-	NiPoint3 predicted = ship->GetPredictedPosition( &ship->GetWorldLocation(), &velocity, &ship->GetAcceleration(), LOOK_AHEAD_TIME );
+	NiPoint3 predicted = ship->GetPredictedPosition( &ship->GetWorldLocation(), &velocity, &ship->GetAcceleration(), PREDICTION_TIME );
 	float distance = NiPoint3::VectorLength( predicted - ship->GetWorldLocation() );
 
-	float radius = ship->GetRadius() * SLOW_RADIUS_SCALE;
+	float personalSpaceRadius = ship->GetRadius() * SLOW_RADIUS_SCALE;
 	float speed = ship->GetVelocity().Length();
 	if ( speed >= SLOW_SPEED ) {
 		if ( speed > FAST_SPEED ) {
-			radius = ship->GetRadius() * FAST_RADIUS_SCALE;
+			personalSpaceRadius = ship->GetRadius() * FAST_RADIUS_SCALE;
 		} else {
 			float t = ( speed - SLOW_SPEED ) / ( FAST_SPEED - SLOW_SPEED );
-			radius = ( ( 1.0f - t ) * SLOW_RADIUS_SCALE + FAST_RADIUS_SCALE * t ) * ship->GetRadius();
+			personalSpaceRadius = ( ( 1.0f - t ) * SLOW_RADIUS_SCALE + FAST_RADIUS_SCALE * t ) * ship->GetRadius();
 		}
 	}
-	float lookAhead = radius + distance;
-	if ( lookAhead < MIN_LOOK_AHEAD_RADIUS ) {
-		lookAhead = MIN_LOOK_AHEAD_RADIUS;
+	float checkRadius = personalSpaceRadius + distance;
+	if ( checkRadius < MINIMUM_RADIUS ) {
+		checkRadius = MINIMUM_RADIUS;
 	}
 
 	ProximityManager *proximity = set->GetProximityManager();
@@ -396,11 +398,14 @@ bool OptimizedAvoidObstacles::FindAvoidanceDirection( ShipClass *ship, NiPoint3 
 		return false;
 	}
 
-	ProximityManager::ObjectIterator *iterator = proximity->GetNearObjects( predicted, lookAhead, false );
+	ProximityManager::ObjectIterator *iterator = proximity->GetNearObjects( predicted, checkRadius, false );
 	ObjectClass *object = proximity->GetNextObject( iterator );
+	// the list is made here, after the first GetNextObject: retail constructs
+	// it after that call (its exception state 0 starts at 0x47F81C), and the
+	// returns above destroy nothing
 	NiTList<ObjectClass *> found( 2 );
 	while ( object != NULL ) {
-		if ( object != ship && IsOnCollisionCourse( ship, radius, object ) ) {
+		if ( object != ship && NeedToAvoid( ship, personalSpaceRadius, object ) ) {
 			found.AddTail( object );
 			NoteObstacle( object );
 		}
@@ -412,7 +417,7 @@ bool OptimizedAvoidObstacles::FindAvoidanceDirection( ShipClass *ship, NiPoint3 
 	if ( found.GetSize() == 0 ) {
 		return false;
 	}
-	ChooseAvoidanceDirection( ship, &found, direction, impulse );
+	AvoidObjects( ship, &found, direction, impulse );
 	return true;
 }
 
@@ -476,11 +481,15 @@ void OptimizedAvoidObstacles::KeepNotedObstacles( NiTList<ObjectClass *> *found 
 
 /*
 ================
-OptimizedAvoidObstacles::IsOnCollisionCourse
+OptimizedAvoidObstacles::NeedToAvoid
+
+The port of the script's NeedToAvoid: the types not avoided, then an object
+already within the personal space, then a collision within the prediction
+time, stepped here and solved by WillCollide.
 ================
 */
 // FUNCTION: STBC 0x0047fca0
-bool OptimizedAvoidObstacles::IsOnCollisionCourse( ShipClass *ship, float radius, ObjectClass *object ) {
+bool OptimizedAvoidObstacles::NeedToAvoid( ShipClass *ship, float personalSpaceRadius, ObjectClass *object ) {
 	ShipClass *otherShip = ShipClass::Cast( object );
 	if ( otherShip != NULL && otherShip->IsCloaked() ) {
 		return false;
@@ -502,7 +511,7 @@ bool OptimizedAvoidObstacles::IsOnCollisionCourse( ShipClass *ship, float radius
 	}
 
 	float distance = NiPoint3::VectorLength( ship->GetWorldLocation() - object->GetWorldLocation() );
-	if ( distance < margin + radius ) {
+	if ( distance < margin + personalSpaceRadius ) {
 		return true;
 	}
 
@@ -523,7 +532,7 @@ bool OptimizedAvoidObstacles::IsOnCollisionCourse( ShipClass *ship, float radius
 	}
 
 	bool collides = false;
-	for ( float elapsed = 0.0f; elapsed < LOOK_AHEAD_TIME; elapsed += LOOK_AHEAD_STEP ) {
+	for ( float elapsed = 0.0f; elapsed < PREDICTION_TIME; elapsed += LOOK_AHEAD_STEP ) {
 		NiPoint3 shipBefore = shipPosition;
 		NiPoint3 objectBefore = objectPosition;
 		ship->AdvanceMotionState( LOOK_AHEAD_STEP, &shipPosition, &shipVelocity, &shipAcceleration, &shipAngularAxis, &shipAngularSpeed, &shipAngularAcceleration, &shipUnknownC0, &shipUnknownE4, &shipRotation );
@@ -533,7 +542,7 @@ bool OptimizedAvoidObstacles::IsOnCollisionCourse( ShipClass *ship, float radius
 		object->IsTypeOf( CT_PLANET );	// BUG: redundant: the result is unused
 		NiPoint3 objectStep = objectPosition - objectBefore;
 		NiPoint3 shipStep = shipPosition - shipBefore;
-		if ( WillCollide( &shipBefore, &shipStep, &objectBefore, &objectStep, radius, 1.0f ) ) {
+		if ( WillCollide( &shipBefore, &shipStep, &objectBefore, &objectStep, personalSpaceRadius, 1.0f ) ) {
 			collides = true;
 			break;
 		}
@@ -546,37 +555,42 @@ bool OptimizedAvoidObstacles::IsOnCollisionCourse( ShipClass *ship, float radius
 OptimizedAvoidObstacles::WillCollide
 
 Solves |( position - otherPosition ) + t * ( step - otherStep )| = radius for
-the first t at or after 0 and tests it against maxTime.
+the first t at or after 0 and tests it against maxTime. The quadratic of the
+AvoidObstacles preprocessor's NeedToAvoid (scripts/AI/Preprocessors.py): the
+same a, b and c, the same root choice and the same -1 for no hit.
 ================
 */
 // FUNCTION: STBC 0x004800f0
-// DRAFT: the quadratic, its root choice and the one false exit follow the disassembly; retail keeps the velocity and the offset's y in a 0x18 frame (a and the doubled dot product over argument slots), this build keeps the velocity in x87 registers with no frame (both as NiPoint3 locals: frame 0xC, 43.3)
 bool OptimizedAvoidObstacles::WillCollide( NiPoint3 *position, NiPoint3 *step, NiPoint3 *otherPosition, NiPoint3 *otherStep, float radius, float maxTime ) {
 	NiPoint3 velocity = *step - *otherStep;
-	float rx = position->x - otherPosition->x;
-	float ry = position->y - otherPosition->y;
-	float rz = position->z - otherPosition->z;
+	NiPoint3 offset = *position - *otherPosition;
 
-	float a = velocity.x * velocity.x + velocity.z * velocity.z + velocity.y * velocity.y;
+	float a = velocity.SqrLength();
 	if ( a > 0.0f ) {
-		float b = rz * velocity.z + ry * velocity.y + rx * velocity.x;
-		b = b + b;
-		float discriminant = b * b - ( rx * rx + ( ( rz * rz + ry * ry ) - radius * radius ) ) * a * 4.0f;
-		if ( discriminant >= 0.0f ) {
-			float root = (float)sqrt( discriminant );
-			float t1 = ( root - b ) / ( a + a );
-			float t2 = ( -b - root ) / ( a + a );
-			float t = t2;
-			if ( t2 <= t1 ) {
-				if ( t2 < 0.0f ) {
-					t = t1;
+		float b = 2.0f * offset.Dot( velocity );
+		float c = -( radius * radius ) + offset.SqrLength();
+		float hitTime = -1.0f;
+		float sqrtPart = b * b - 4.0f * a * c;
+		if ( sqrtPart >= 0.0f ) {
+			float root = (float)sqrt( sqrtPart );
+			float t1 = ( -b + root ) / ( 2.0f * a );
+			float t2 = ( -b - root ) / ( 2.0f * a );
+			if ( t1 < t2 ) {
+				if ( t1 >= 0.0f ) {
+					hitTime = t1;
+				} else {
+					hitTime = t2;
 				}
-			} else if ( t1 >= 0.0f ) {
-				t = t1;
+			} else {
+				if ( t2 >= 0.0f ) {
+					hitTime = t2;
+				} else {
+					hitTime = t1;
+				}
 			}
-			if ( t >= 0.0f && t < maxTime ) {
-				return true;
-			}
+		}
+		if ( hitTime >= 0.0f && hitTime < maxTime ) {
+			return true;
 		}
 	}
 	return false;
@@ -584,12 +598,17 @@ bool OptimizedAvoidObstacles::WillCollide( NiPoint3 *position, NiPoint3 *step, N
 
 /*
 ================
-OptimizedAvoidObstacles::ChooseAvoidanceDirection
+OptimizedAvoidObstacles::AvoidObjects
+
+The port of the script's AvoidObjects: the direction info of each object,
+then the best of the directions away from them and of the cube's 26
+(the script tries 8 random ones), and full impulse if the ship faces a safe
+direction.
 ================
 */
 // FUNCTION: STBC 0x00480250
 // DRAFT: frame as retail's (the forward vector a temporary); left: retail keeps the iterator in ebx and the distance in ebp (ours the reverse), the zero in edi, and calls NiTList::Block's scalar deleting destructor (0x4817F0) at the end where this build expands it (share 61 against 50)
-void OptimizedAvoidObstacles::ChooseAvoidanceDirection( ShipClass *ship, NiTList<ObjectClass *> *objects, NiPoint3 *direction, float *impulse ) {
+void OptimizedAvoidObstacles::AvoidObjects( ShipClass *ship, NiTList<ObjectClass *> *objects, NiPoint3 *direction, float *impulse ) {
 	NiTList<AvoidanceCandidate *> candidates( 2 );
 
 	NiTListIterator pos = objects->GetHeadPos();
@@ -601,9 +620,9 @@ void OptimizedAvoidObstacles::ChooseAvoidanceDirection( ShipClass *ship, NiTList
 
 		PhysicsObjectClass *physical = PhysicsObjectClass::Cast( object );
 		if ( physical != NULL ) {
-			candidate->velocity = physical->GetVelocity();
+			candidate->obstacleVelocity = physical->GetVelocity();
 		} else {
-			candidate->velocity = NiPoint3::ZERO;
+			candidate->obstacleVelocity = NiPoint3::ZERO;
 		}
 
 		if ( distance <= 0.0f ) {
@@ -611,11 +630,11 @@ void OptimizedAvoidObstacles::ChooseAvoidanceDirection( ShipClass *ship, NiTList
 		} else {
 			float reach = object->GetRadius() + ship->GetRadius();
 			if ( distance <= reach ) {
-				candidate->cosine = 0.0f;
+				candidate->blockedDot = 0.0f;
 			} else {
-				candidate->cosine = NiSqrt( distance * distance - reach * reach ) / distance;
+				candidate->blockedDot = NiSqrt( distance * distance - reach * reach ) / distance;
 			}
-			candidate->weight = -( CANDIDATE_WEIGHT / distance );
+			candidate->favorability = -( FAVORABILITY_SCALE / distance );
 			candidates.AddTail( candidate );
 		}
 	}
@@ -625,7 +644,7 @@ void OptimizedAvoidObstacles::ChooseAvoidanceDirection( ShipClass *ship, NiTList
 	while ( pos != NULL ) {
 		AvoidanceCandidate *candidate = candidates.GetNext( pos );
 		NiPoint3 away = -candidate->direction;
-		float rating = RateDirection( ship, &away, &candidates );
+		float rating = CalculateDirectionAppeal( ship, &away, &candidates );
 		if ( rating > best ) {
 			best = rating;
 			*direction = away;
@@ -640,7 +659,7 @@ void OptimizedAvoidObstacles::ChooseAvoidanceDirection( ShipClass *ship, NiTList
 				}
 				NiPoint3 cell( (float)x, (float)y, (float)z );
 				cell.Unitize();
-				float rating = RateDirection( ship, &cell, &candidates );
+				float rating = CalculateDirectionAppeal( ship, &cell, &candidates );
 				if ( rating > best ) {
 					best = rating;
 					*direction = cell;
@@ -649,7 +668,7 @@ void OptimizedAvoidObstacles::ChooseAvoidanceDirection( ShipClass *ship, NiTList
 		}
 	}
 
-	if ( IsDirectionClear( ship->GetWorldForwardTG(), &candidates ) ) {
+	if ( IsDirectionSafe( ship->GetWorldForwardTG(), &candidates ) ) {
 		*impulse = 1.0f;
 	} else {
 		*impulse = 0.0f;
@@ -662,68 +681,79 @@ void OptimizedAvoidObstacles::ChooseAvoidanceDirection( ShipClass *ship, NiTList
 
 /*
 ================
-OptimizedAvoidObstacles::RateDirection
+OptimizedAvoidObstacles::CalculateDirectionAppeal
+
+The C++ port of the AvoidObstacles preprocessor's CalculateDirectionAppeal
+(scripts/AI/Preprocessors.py): each term an appeal added to the overall appeal.
 ================
 */
 // FUNCTION: STBC 0x004806f0
-// DRAFT: inline budget: retail expands objectTurn's Unitize (site 22, 29 units short here: own cost +15 tuples or 29 fewer spent before it) and so calls turn.Dot out of line
-float OptimizedAvoidObstacles::RateDirection( ShipClass *ship, NiPoint3 *direction, NiTList<AvoidanceCandidate *> *candidates ) {
-	float rating = 0.0f;
+// DRAFT: calls, branches and frame as retail's; left: the operand order of three sums (the cone dot x, y, z where VC6's sort puts the plain-dereference x term last; the heading dot z, x, y; the cross's z * pt.x)
+float OptimizedAvoidObstacles::CalculateDirectionAppeal( ShipClass *ship, NiPoint3 *direction, NiTList<AvoidanceCandidate *> *candidates ) {
+	float overallAppeal = 0.0f;
 	NiTListIterator pos = candidates->GetHeadPos();
 	while ( pos != NULL ) {
 		AvoidanceCandidate *candidate = candidates->GetNext( pos );
+		float appeal;
 
 		// a direction into the object's cone is penalised by its weight
-		if ( candidate->direction.Dot( *direction ) >= candidate->cosine ) {
-			rating += candidate->weight * 3.25f;
+		float dot = candidate->direction.Dot( *direction );
+		if ( dot >= candidate->blockedDot ) {
+			appeal = candidate->favorability * 3.25f;
+			overallAppeal += appeal;
 			continue;
 		}
 
-		NiPoint3 heading = candidate->velocity;
-		float speed = heading.Unitize();
-		if ( speed > 0.0625f ) {
+		NiPoint3 heading = candidate->obstacleVelocity;
+		if ( heading.Unitize() > 0.0625f ) {
 			// a moving object: the direction's alignment with its heading, and how
 			// the turn about the heading compares with the object's own
 			float side = heading.Dot( *direction );
 			if ( side < 0.0f ) {
 				side = -side;
 			}
-			rating += ( side - 0.5f ) * candidate->weight * 2.0f;
+			appeal = ( side - 0.5f ) * candidate->favorability * 2.0f;
+			overallAppeal += appeal;
 
-			NiPoint3 axis = candidate->direction.Cross( candidate->velocity );
+			NiPoint3 axis = candidate->direction.Cross( candidate->obstacleVelocity );
 			axis.Unitize();
-			NiPoint3 turn = TGPoint3( *direction ).GetPerpendicularComponent( TGPoint3( candidate->velocity ) );
-			NiPoint3 objectTurn = TGPoint3( candidate->direction ).GetPerpendicularComponent( TGPoint3( candidate->velocity ) );
+			NiPoint3 turn = TGPoint3( *direction ).GetPerpendicularComponent( TGPoint3( candidate->obstacleVelocity ) );
+			NiPoint3 objectTurn = TGPoint3( candidate->direction ).GetPerpendicularComponent( TGPoint3( candidate->obstacleVelocity ) );
 			turn.Unitize();
 			objectTurn.Unitize();
 			float turnAlignment = turn.Dot( objectTurn );
 			if ( turnAlignment >= 0.0f ) {
-				rating += ( turnAlignment - 0.5f ) * candidate->weight * 2.0f;
+				appeal = ( turnAlignment - 0.5f ) * candidate->favorability * 2.0f;
 			} else {
-				rating += ( -1.0f - turnAlignment ) * candidate->weight;
+				appeal = ( -1.0f - turnAlignment ) * candidate->favorability;
 			}
+			overallAppeal += appeal;
 		} else {
 			float alignment = direction->Dot( candidate->direction );
-			rating += ( ( alignment + 1.0f ) / ( candidate->cosine + 1.0f ) - 0.5f ) * 2.0f * candidate->weight;
+			appeal = ( ( ( alignment + 1.0f ) / ( candidate->blockedDot + 1.0f ) - 0.5f ) * 2.0f ) * candidate->favorability;
+			overallAppeal += appeal;
 		}
 
 		// the ship's own heading is preferred
-		rating += candidate->weight * -0.25f * ship->GetWorldForward().Dot( *direction );
+		appeal = ship->GetWorldForward().Dot( *direction ) * ( candidate->favorability * -0.25f );
+		overallAppeal += appeal;
 	}
-	return rating;
+	return overallAppeal;
 }
 
 /*
 ================
-OptimizedAvoidObstacles::IsDirectionClear
+OptimizedAvoidObstacles::IsDirectionSafe
+
+The script's IsDirectionSafe.
 ================
 */
 // FUNCTION: STBC 0x00480b20
-bool OptimizedAvoidObstacles::IsDirectionClear( const NiPoint3 &direction, NiTList<AvoidanceCandidate *> *candidates ) {
+bool OptimizedAvoidObstacles::IsDirectionSafe( const NiPoint3 &direction, NiTList<AvoidanceCandidate *> *candidates ) {
 	NiTListIterator pos = candidates->GetHeadPos();
 	while ( pos != NULL ) {
 		AvoidanceCandidate *candidate = candidates->GetNext( pos );
-		if ( candidate->direction.Dot( direction ) >= candidate->cosine ) {
+		if ( candidate->direction.Dot( direction ) >= candidate->blockedDot ) {
 			return false;
 		}
 	}

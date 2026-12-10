@@ -86,15 +86,17 @@ public:
 	virtual void			OnPreDisplay( NiCamera *camera );
 
 	// points the beam along direction, length long
-	void					SetDirection( const NiPoint3 &direction_, float length_, bool unknown );
+	void					SetDirection( const NiPoint3 &direction_, float length_, bool fullLength_ );
 	// the texture starts unscrolled
 	void					ResetTextureOffset();
 	// scrolls the texture for deltaTime
 	void					ScrollTexture( float deltaTime );
 
 protected:
-	float					unknownE4;					// 0xE4 0.7 at first
-	float					unknownE8;					// 0xE8 1.0 at first
+	// the alpha factor seen side on and seen end on, as TractorBeamShape's
+	// (names invented)
+	float					sideOnAlpha;				// 0xE4 0.7 at first
+	float					endOnAlpha;					// 0xE8 1.0 at first
 	float					mainRadius;					// 0xEC
 	float					taperRadius;				// 0xF0
 	float					coreScale;					// 0xF4
@@ -104,7 +106,7 @@ protected:
 	float					lengthTextureTilePerUnit;	// 0x104
 	float					perimeterTile;				// 0x108
 	float					textureSpeed;				// 0x10C texture lengths a second
-	bool					unknown110;					// 0x110
+	bool					fullLength;					// 0x110 the beam has grown to its full length: its far end is not tapered (name invented)
 	int						numSides;					// 0x114
 	float *					sideAlphas;					// 0x118 owned: each vertex's alpha, the sine of its side's angle
 	float *					sideTextureT;				// 0x11C owned: each vertex's texture t coordinate
@@ -143,7 +145,7 @@ protected:
 	ShipClass *				ship;				// 0xF0
 	NiPick					pick;				// 0xF4
 	bool					reset;				// 0x12C the next update restarts the clock
-	float					unknown130;			// 0x130 1.0 at first
+	float					occlusion;			// 0x130 1 hidden, 0 shown, as LensFlare's; 1.0 at first (name invented)
 	float					lastTime;			// 0x134 the time of the last update
 	float					elapsedTime;		// 0x138 since the reset
 	NiColorA *				colors;				// 0x13C the quad's eight corner colours (the shape's)
@@ -180,16 +182,16 @@ public:
 
 	NiPointLight *			GetEndLight();
 
-	// TODO identity: starts the charge-up at time for duration seconds: both
+	// Starts the charge-up at time for duration seconds: both
 	// lights are lit in the inner shell colour and put on the ship, the beam
 	// is hidden and the glows are reset onto the ship's set (0x4E6E90;
-	// PhaserBank's beam creation calls it with 0.35 seconds).
-	void					Unknown4E6E90( float time, float duration_ );
-	// TODO identity: moves the two lights and glows of a charging beam
+	// PhaserBank's beam creation calls it with 0.35 seconds; name invented).
+	void					StartChargeUp( float time, float duration_ );
+	// Moves the two lights and glows of a charging beam
 	// together along the arc, from either side of the width angle, as time
 	// passes; true once they meet (0x4E7200; PhaserBank's beam update then
-	// starts the beam).
-	bool					Unknown4E7200( float time, float widthAngle );
+	// starts the beam; name invented).
+	bool					UpdateChargeUp( float time, float widthAngle );
 
 	static const NiRTTI		rtti;
 

@@ -54,8 +54,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00454c60 _$E512
-// FUNCTION: STBC 0x00454c80 _$E511
+// FUNCTION: STBC 0x00454c60 _$E513
+// FUNCTION: STBC 0x00454c80 _$E512
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0044f380 _$E32
@@ -68,12 +68,12 @@
 // FUNCTION: STBC 0x0044f3f0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0044f340 _$E327
-// FUNCTION: STBC 0x0044f350 _$E326
-// FUNCTION: STBC 0x0044f360 _$E333
-// FUNCTION: STBC 0x0044f370 _$E332
-// FUNCTION: STBC 0x0044f400 _$E340
-// FUNCTION: STBC 0x0044f410 _$E339
+// FUNCTION: STBC 0x0044f340 _$E328
+// FUNCTION: STBC 0x0044f350 _$E327
+// FUNCTION: STBC 0x0044f360 _$E334
+// FUNCTION: STBC 0x0044f370 _$E333
+// FUNCTION: STBC 0x0044f400 _$E341
+// FUNCTION: STBC 0x0044f410 _$E340
 // FUNCTION: STBC 0x0044f420 _$E54
 // FUNCTION: STBC 0x0044f430 _$E53
 // FUNCTION: STBC 0x0044f440 _$E58
@@ -102,10 +102,10 @@
 // FUNCTION: STBC 0x004537a0 _$E299
 // FUNCTION: STBC 0x004537b0 _$E307
 // FUNCTION: STBC 0x004537c0 _$E306
-// FUNCTION: STBC 0x004537d0 _$E358
-// FUNCTION: STBC 0x004537e0 _$E357
-// FUNCTION: STBC 0x004537f0 _$E362
-// FUNCTION: STBC 0x00453800 _$E361
+// FUNCTION: STBC 0x004537d0 _$E359
+// FUNCTION: STBC 0x004537e0 _$E358
+// FUNCTION: STBC 0x004537f0 _$E363
+// FUNCTION: STBC 0x00453800 _$E362
 // FUNCTION: STBC 0x00453810 _$E165
 // FUNCTION: STBC 0x00453820 _$E164
 // FUNCTION: STBC 0x00453830 _$E110
@@ -122,110 +122,110 @@
 // FUNCTION: STBC 0x00453920 _$E134
 // FUNCTION: STBC 0x00453930 _$E261
 // FUNCTION: STBC 0x00453940 _$E260
-// FUNCTION: STBC 0x00453950 _$E366
-// FUNCTION: STBC 0x00453960 _$E365
-// FUNCTION: STBC 0x00453970 _$E370
-// FUNCTION: STBC 0x00453980 _$E369
-// FUNCTION: STBC 0x00453990 _$E374
-// FUNCTION: STBC 0x004539a0 _$E373
-// FUNCTION: STBC 0x004539b0 _$E378
-// FUNCTION: STBC 0x004539c0 _$E377
-// FUNCTION: STBC 0x004539d0 _$E382
-// FUNCTION: STBC 0x004539e0 _$E381
-// FUNCTION: STBC 0x004539f0 _$E386
-// FUNCTION: STBC 0x00453a00 _$E385
-// FUNCTION: STBC 0x00453a10 _$E390
-// FUNCTION: STBC 0x00453a20 _$E389
-// FUNCTION: STBC 0x00453a30 _$E394
-// FUNCTION: STBC 0x00453a40 _$E393
-// FUNCTION: STBC 0x00453ac0 _$E398
-// FUNCTION: STBC 0x00453ad0 _$E397
+// FUNCTION: STBC 0x00453950 _$E367
+// FUNCTION: STBC 0x00453960 _$E366
+// FUNCTION: STBC 0x00453970 _$E371
+// FUNCTION: STBC 0x00453980 _$E370
+// FUNCTION: STBC 0x00453990 _$E375
+// FUNCTION: STBC 0x004539a0 _$E374
+// FUNCTION: STBC 0x004539b0 _$E379
+// FUNCTION: STBC 0x004539c0 _$E378
+// FUNCTION: STBC 0x004539d0 _$E383
+// FUNCTION: STBC 0x004539e0 _$E382
+// FUNCTION: STBC 0x004539f0 _$E387
+// FUNCTION: STBC 0x00453a00 _$E386
+// FUNCTION: STBC 0x00453a10 _$E391
+// FUNCTION: STBC 0x00453a20 _$E390
+// FUNCTION: STBC 0x00453a30 _$E395
+// FUNCTION: STBC 0x00453a40 _$E394
+// FUNCTION: STBC 0x00453ac0 _$E399
+// FUNCTION: STBC 0x00453ad0 _$E398
 // FUNCTION: STBC 0x00453b50 _$E170
 // FUNCTION: STBC 0x00453b60 _$E169
-// FUNCTION: STBC 0x00453ba0 _$E402
-// FUNCTION: STBC 0x00453bb0 _$E401
+// FUNCTION: STBC 0x00453ba0 _$E403
+// FUNCTION: STBC 0x00453bb0 _$E402
 // FUNCTION: STBC 0x00453bc0 _$E175
 // FUNCTION: STBC 0x00453bd0 _$E174
-// FUNCTION: STBC 0x00453bf0 _$E406
-// FUNCTION: STBC 0x00453c00 _$E405
-// FUNCTION: STBC 0x00453c40 _$E410
-// FUNCTION: STBC 0x00453c50 _$E409
-// FUNCTION: STBC 0x00453c60 _$E344
-// FUNCTION: STBC 0x00453c70 _$E343
-// FUNCTION: STBC 0x00453c80 _$E414
-// FUNCTION: STBC 0x00453c90 _$E413
+// FUNCTION: STBC 0x00453bf0 _$E407
+// FUNCTION: STBC 0x00453c00 _$E406
+// FUNCTION: STBC 0x00453c40 _$E411
+// FUNCTION: STBC 0x00453c50 _$E410
+// FUNCTION: STBC 0x00453c60 _$E345
+// FUNCTION: STBC 0x00453c70 _$E344
+// FUNCTION: STBC 0x00453c80 _$E415
+// FUNCTION: STBC 0x00453c90 _$E414
 // FUNCTION: STBC 0x00453ca0 _$E180
 // FUNCTION: STBC 0x00453cb0 _$E179
-// FUNCTION: STBC 0x00453cc0 _$E418
-// FUNCTION: STBC 0x00453cd0 _$E417
-// FUNCTION: STBC 0x00453ce0 _$E422
-// FUNCTION: STBC 0x00453cf0 _$E421
-// FUNCTION: STBC 0x00453d00 _$E348
-// FUNCTION: STBC 0x00453d10 _$E347
+// FUNCTION: STBC 0x00453cc0 _$E419
+// FUNCTION: STBC 0x00453cd0 _$E418
+// FUNCTION: STBC 0x00453ce0 _$E423
+// FUNCTION: STBC 0x00453cf0 _$E422
+// FUNCTION: STBC 0x00453d00 _$E349
+// FUNCTION: STBC 0x00453d10 _$E348
 // FUNCTION: STBC 0x00453d20 _$E186
 // FUNCTION: STBC 0x00453d30 _$E185
 // FUNCTION: STBC 0x00453d40 _$E191
 // FUNCTION: STBC 0x00453d50 _$E190
 // FUNCTION: STBC 0x00453d60 _$E201
 // FUNCTION: STBC 0x00453d70 _$E200
-// FUNCTION: STBC 0x00453e10 _$E426
-// FUNCTION: STBC 0x00453e20 _$E425
+// FUNCTION: STBC 0x00453e10 _$E427
+// FUNCTION: STBC 0x00453e20 _$E426
 // FUNCTION: STBC 0x00453e30 _$E206
 // FUNCTION: STBC 0x00453e40 _$E205
-// FUNCTION: STBC 0x00453e50 _$E430
-// FUNCTION: STBC 0x00453e60 _$E429
-// FUNCTION: STBC 0x00453e70 _$E434
-// FUNCTION: STBC 0x00453e80 _$E433
+// FUNCTION: STBC 0x00453e50 _$E431
+// FUNCTION: STBC 0x00453e60 _$E430
+// FUNCTION: STBC 0x00453e70 _$E435
+// FUNCTION: STBC 0x00453e80 _$E434
 // FUNCTION: STBC 0x00453e90 _$E211
 // FUNCTION: STBC 0x00453ea0 _$E210
-// FUNCTION: STBC 0x00453eb0 _$E438
-// FUNCTION: STBC 0x00453ec0 _$E437
+// FUNCTION: STBC 0x00453eb0 _$E439
+// FUNCTION: STBC 0x00453ec0 _$E438
 // FUNCTION: STBC 0x00453ed0 _$E196
 // FUNCTION: STBC 0x00453ee0 _$E195
-// FUNCTION: STBC 0x00453ef0 _$E442
-// FUNCTION: STBC 0x00453f00 _$E441
-// FUNCTION: STBC 0x00453f10 _$E446
-// FUNCTION: STBC 0x00453f20 _$E445
+// FUNCTION: STBC 0x00453ef0 _$E443
+// FUNCTION: STBC 0x00453f00 _$E442
+// FUNCTION: STBC 0x00453f10 _$E447
+// FUNCTION: STBC 0x00453f20 _$E446
 // FUNCTION: STBC 0x00453f30 _$E216
 // FUNCTION: STBC 0x00453f40 _$E215
 // FUNCTION: STBC 0x00454060 _$E221
 // FUNCTION: STBC 0x00454070 _$E220
-// FUNCTION: STBC 0x004541b0 _$E450
-// FUNCTION: STBC 0x004541c0 _$E449
-// FUNCTION: STBC 0x004541d0 _$E454
-// FUNCTION: STBC 0x004541e0 _$E453
-// FUNCTION: STBC 0x00454280 _$E458
-// FUNCTION: STBC 0x00454290 _$E457
-// FUNCTION: STBC 0x004542a0 _$E462
-// FUNCTION: STBC 0x004542b0 _$E461
-// FUNCTION: STBC 0x004542c0 _$E466
-// FUNCTION: STBC 0x004542d0 _$E465
-// FUNCTION: STBC 0x00454470 _$E470
-// FUNCTION: STBC 0x00454480 _$E469
-// FUNCTION: STBC 0x00454550 _$E474
-// FUNCTION: STBC 0x00454560 _$E473
-// FUNCTION: STBC 0x00454570 _$E478
-// FUNCTION: STBC 0x00454580 _$E477
+// FUNCTION: STBC 0x004541b0 _$E451
+// FUNCTION: STBC 0x004541c0 _$E450
+// FUNCTION: STBC 0x004541d0 _$E455
+// FUNCTION: STBC 0x004541e0 _$E454
+// FUNCTION: STBC 0x00454280 _$E459
+// FUNCTION: STBC 0x00454290 _$E458
+// FUNCTION: STBC 0x004542a0 _$E463
+// FUNCTION: STBC 0x004542b0 _$E462
+// FUNCTION: STBC 0x004542c0 _$E467
+// FUNCTION: STBC 0x004542d0 _$E466
+// FUNCTION: STBC 0x00454470 _$E471
+// FUNCTION: STBC 0x00454480 _$E470
+// FUNCTION: STBC 0x00454550 _$E475
+// FUNCTION: STBC 0x00454560 _$E474
+// FUNCTION: STBC 0x00454570 _$E479
+// FUNCTION: STBC 0x00454580 _$E478
 // FUNCTION: STBC 0x00454590 _$E226
 // FUNCTION: STBC 0x004545a0 _$E225
-// FUNCTION: STBC 0x004545b0 _$E482
-// FUNCTION: STBC 0x004545c0 _$E481
+// FUNCTION: STBC 0x004545b0 _$E483
+// FUNCTION: STBC 0x004545c0 _$E482
 // FUNCTION: STBC 0x004545d0 _$E231
 // FUNCTION: STBC 0x004545e0 _$E230
 // FUNCTION: STBC 0x004545f0 _$E236
 // FUNCTION: STBC 0x00454600 _$E235
-// FUNCTION: STBC 0x00454fa0 _$E486
-// FUNCTION: STBC 0x00454fb0 _$E485
-// FUNCTION: STBC 0x00454fc0 _$E491
-// FUNCTION: STBC 0x00454fd0 _$E490
-// FUNCTION: STBC 0x00454fe0 _$E495
-// FUNCTION: STBC 0x00454ff0 _$E494
+// FUNCTION: STBC 0x00454fa0 _$E487
+// FUNCTION: STBC 0x00454fb0 _$E486
+// FUNCTION: STBC 0x00454fc0 _$E492
+// FUNCTION: STBC 0x00454fd0 _$E491
+// FUNCTION: STBC 0x00454fe0 _$E496
+// FUNCTION: STBC 0x00454ff0 _$E495
 
 // The one model manager.
-// FUNCTION: STBC 0x0044f460 _$E500
-// FUNCTION: STBC 0x0044f470 _$E497
-// FUNCTION: STBC 0x0044f480 _$E499
-// FUNCTION: STBC 0x0044f490 _$E498
+// FUNCTION: STBC 0x0044f460 _$E501
+// FUNCTION: STBC 0x0044f470 _$E498
+// FUNCTION: STBC 0x0044f480 _$E500
+// FUNCTION: STBC 0x0044f490 _$E499
 // DATA: STBC 0x00980798
 LODModelManager g_kLODModelManager;
 
@@ -257,13 +257,13 @@ semicolon. A new heap string. The name is invented.
 char *BuildTexturePath( char *file, char *sharePath ) {
 	const char *detail;	// BUG: left unset for an image detail past HIGH_DETAIL
 	switch ( g_kImageManager.GetImageDetail() ) {
-		case ImageManagerClass::LOW_DETAIL:
+		case ImageManagerClass::LOW_IMAGE_DETAIL:
 			detail = LOW_DETAIL_DIRECTORY;
 			break;
-		case ImageManagerClass::MEDIUM_DETAIL:
+		case ImageManagerClass::MED_IMAGE_DETAIL:
 			detail = MEDIUM_DETAIL_DIRECTORY;
 			break;
-		case ImageManagerClass::HIGH_DETAIL:
+		case ImageManagerClass::HIGH_IMAGE_DETAIL:
 			detail = HIGH_DETAIL_DIRECTORY;
 			break;
 	}
@@ -303,13 +303,13 @@ string. Nothing in the game calls it. The name is invented.
 char *BuildDetailFilePath( char *directory, char *name, bool modelDirectory ) {
 	const char *detail;	// BUG: left unset for an image detail past HIGH_DETAIL
 	switch ( g_kImageManager.GetImageDetail() ) {
-		case ImageManagerClass::LOW_DETAIL:
+		case ImageManagerClass::LOW_IMAGE_DETAIL:
 			detail = LOW_DETAIL_DIRECTORY;
 			break;
-		case ImageManagerClass::MEDIUM_DETAIL:
+		case ImageManagerClass::MED_IMAGE_DETAIL:
 			detail = MEDIUM_DETAIL_DIRECTORY;
 			break;
-		case ImageManagerClass::HIGH_DETAIL:
+		case ImageManagerClass::HIGH_IMAGE_DETAIL:
 			detail = HIGH_DETAIL_DIRECTORY;
 			break;
 	}
@@ -571,7 +571,7 @@ void AddGlowPasses( NiAVObject *object, const char *suffix, NiImage *image ) {
 		if ( texture && texture->GetImage() && texture->GetImage()->GetURL()
 			 && strstr( texture->GetImage()->GetURL(), suffix ) ) {
 			GlowPass *pass = new GlowPass;
-			pass->unknown14 = false;
+			pass->skipGlow = false;
 
 			NiPointer<NiVertexColorProperty> vertexColor = new NiVertexColorProperty;
 			vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_IGNORE );
@@ -991,7 +991,7 @@ last level, testDepth boxTestDepth.
 ================
 */
 // FUNCTION: STBC 0x00451ac0
-// DRAFT: inline budget: the level model's release in the level loop expands DecRefCount (share 71) where retail calls it (needs under 68); retail's NiPointer<OBBForest> destructor call goes to 0x436D40 (an identity-TODO copy); the loader 0x450580 is a claim
+// DRAFT: inline budget: the level model's release in the level loop expands DecRefCount (share 71) where retail calls it (needs under 68); retail also keeps parts.GetSize() in a local from the level loop on (its bound, the range loop's count, the last range's level), which this source doesn't yet: written so, both releases and SetSize's nested sites move (own cost falls 7); retail's NiPointer<OBBForest> destructor call goes to 0x436D40 (an identity-TODO copy); the loader 0x450580 is a claim
 void LODModel::BuildModel( NiPointer<NiLODNode> &model, NiTArray< NiPointer<OBBForest> > &collisionModels,
 							  NiTArray<Damage *> &damages, int &refreshLevel, int &testDepth, float unknown ) {
 	Refer();
@@ -1038,7 +1038,11 @@ void LODModel::BuildModel( NiPointer<NiLODNode> &model, NiTArray< NiPointer<OBBF
 	float scale = 1.0f / modelScale;
 	lod->SetRange( scale * nearDistance, GetLevel( GetNumLevels() - 1 )->distance * scale, level );
 
-	lod->SetScale( modelScale > 0.0f ? modelScale : -modelScale );
+	float nodeScale = modelScale;
+	if ( nodeScale <= 0.0f ) {
+		nodeScale = -nodeScale;
+	}
+	lod->SetScale( nodeScale );
 	lod->Update( 0.0f );
 	lod->UpdateProperties();
 	lod->UpdateEffects();

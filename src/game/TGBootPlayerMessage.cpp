@@ -188,8 +188,8 @@ TGBootPlayerMessage::TGBootPlayerMessage
 TGBootPlayerMessage::TGBootPlayerMessage( void ) {
 	// BUG: redundant: builds and destroys a second TGMessage that is never used (the base constructor already ran)
 	TGMessage();
-	guaranteed = true;
-	highPriority = true;
+	SetGuaranteed( true );
+	SetHighPriority( true );
 	bootReason = 0;
 }
 
@@ -216,24 +216,24 @@ int TGBootPlayerMessage::Serialize( char *buffer, int bufferSize ) {
 		return 0;
 	}
 
-	*buffer++ = VirtualSlot00();
+	*buffer++ = GetType();
 	unsigned short *header = (unsigned short *)buffer;
 	buffer += sizeof( unsigned short );
 	int size = MESSAGE_HEADER_SIZE;
-	if ( guaranteed ) {
-		*(unsigned short *)buffer = sequenceNumber;
+	if ( IsGuaranteed() ) {
+		*(unsigned short *)buffer = GetSequenceNumber();
 		buffer += sizeof( unsigned short );
 		size = MESSAGE_HEADER_SIZE + sizeof( unsigned short );
 	}
 	*buffer++ = bootReason;
-	memcpy( buffer, data, dataLength );
-	size += dataLength + 1;
+	memcpy( buffer, data, GetDataLength() );
+	size += GetDataLength() + 1;
 
 	unsigned short flags = size & 0x3FFF;
-	if ( guaranteed ) {
+	if ( IsGuaranteed() ) {
 		flags |= MESSAGE_GUARANTEED;
 	}
-	if ( highPriority ) {
+	if ( IsHighPriority() ) {
 		flags |= MESSAGE_HIGH_PRIORITY;
 	}
 	*header = flags;
@@ -256,8 +256,8 @@ TGMessage *TGBootPlayerMessage::UnSerialize( char *buffer ) {
 	buffer++;
 	unsigned short flags = *(unsigned short *)buffer;
 	buffer += sizeof( unsigned short );
-	bool guaranteed = ( flags >> 15 ) & 1;
 	bool highPriority = ( flags >> 14 ) & 1;
+	bool guaranteed = ( flags >> 15 ) & 1;
 	int length = ( flags & 0x3FFF ) - MESSAGE_HEADER_SIZE;
 	if ( guaranteed ) {
 		sequenceNumber = *(unsigned short *)buffer;
@@ -305,8 +305,8 @@ The size Serialize writes.
 */
 // FUNCTION: STBC 0x006baea0
 int TGBootPlayerMessage::GetBufferSpaceRequired( void ) {
-	int size = dataLength + MESSAGE_HEADER_SIZE;
-	if ( guaranteed ) {
+	int size = GetDataLength() + MESSAGE_HEADER_SIZE;
+	if ( IsGuaranteed() ) {
 		size += sizeof( unsigned short );
 	}
 	return size + 1;

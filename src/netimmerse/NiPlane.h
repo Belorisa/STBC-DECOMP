@@ -63,17 +63,18 @@ protected:
 /*
 ================
 NiPlane::WhichSide
+
+Gamebryo 1.1.2's NiPlane.inl text, its if/else chain unbraced as there.
 ================
 */
 inline int NiPlane::WhichSide( const NiPoint3 &point ) const {
 	float distance = normal.x * point.x + normal.y * point.y + normal.z * point.z - constant;
-	if ( distance < 0.0f ) {
+	if ( distance < 0.0f )
 		return NEGATIVE_SIDE;
-	} else if ( distance > 0.0f ) {
+	else if ( distance > 0.0f )
 		return POSITIVE_SIDE;
-	} else {
+	else
 		return NO_SIDE;
-	}
 }
 
 inline void NiPlane::SetNormal( const NiPoint3 &normal_ ) {

@@ -76,8 +76,8 @@ protected:
 	virtual void			UpdateWorldData();
 public:
 
-	// FUNCTION: STBC 0x809CD0 ?GetEffectType@NiTextureEffect@@UBEHXZ
-	virtual int				GetEffectType() const { return TEXTURE_EFFECT; }
+	// FUNCTION: STBC 0x809CD0 ?GetEffectType@NiTextureEffect@@UBE?AW4EffectType@NiDynamicEffect@@XZ
+	virtual EffectType		GetEffectType() const { return TEXTURE_EFFECT; }
 
 							NiTextureEffect();
 
@@ -139,8 +139,10 @@ protected:
 	NiPlane					worldPlane;
 	short					l;			// as NiTextureModeProperty's
 	short					k;			// -75 after construction
-	bool					unknown1BC;
-	bool					unknown1BD;
+	// two flags streamed after l and k from "3.04" on; nothing else reads
+	// them (Gamebryo 1.2.2: NiTextureEffect::LoadBinary reads them from older
+	// files into a discarded NiBool abManual[2])
+	bool					manual[2];
 };
 
 NiRegisterStream( NiTextureEffect );

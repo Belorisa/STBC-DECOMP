@@ -30,9 +30,8 @@ typedef bool ( *assertHandler_t )( const char *expression, const char *message, 
 void	SetAssertHandler( assertHandler_t handler );
 
 // The game runs fullscreen: the dialog minimises the active window while it
-// is up (identity-TODO: invented placeholder name kept from UtopiaApp's
-// declaration).
-void	Unknown71E790( bool fullscreen );
+// is up (name invented, after the assertFullscreen it sets).
+void	SetAssertFullscreen( bool fullscreen );
 
 // Hands the assert to the handler (invented name).
 bool	TGAssert( const char *expression, const char *message, const char *file, int line, bool *ignoreAlways );

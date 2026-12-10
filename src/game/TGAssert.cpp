@@ -61,11 +61,13 @@ void SetAssertHandler( assertHandler_t handler ) {
 
 /*
 ================
-Unknown71E790
+SetAssertFullscreen
+
+Sets assertFullscreen (name invented).
 ================
 */
 // FUNCTION: STBC 0x0071e790
-void Unknown71E790( bool fullscreen ) {
+void SetAssertFullscreen( bool fullscreen ) {
 	assertFullscreen = fullscreen;
 }
 

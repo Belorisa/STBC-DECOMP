@@ -92,7 +92,7 @@ public:
 	};
 
 	bool				IncrementalLoad( const char *file );
-	LoadState			LoadChunk( unsigned int bytes );
+	unsigned int		LoadChunk( unsigned int bytes );	// a LoadState
 protected:
 	// one object of the memory copy; false once the end marker is read
 	bool				IncrementalLoadObject();
@@ -156,11 +156,11 @@ public:
 	static char *		searchPath;
 	static void			SetEnvFilePath( const char *searchPath_ );
 
-	// the external images kept by file name in the map at unknown70, so that
+	// the external images kept by file name in the map imagePalette, so that
 	// NiImage::LoadBinary shares one image per file (DamageTool.exe's name)
 	void				SetImagePalette( NiTStringMap<NiPointer<NiImage> > *map );
-	void				SetImage( const char *name, NiImage *image );
-	NiImage *			GetImage( const char *name );
+	void				SetImage( char *name, NiImage *image );
+	NiImage *			GetImage( char *name );
 
 protected:
 	// The link ID map hashes by multiplication (Knuth): the fraction of
@@ -175,7 +175,7 @@ public:
 protected:
 	// TODO identity: compares each loaded object with the object at its link
 	// ID, the address it was saved from (NiObject::IsEqual); LoadStream calls
-	// it when unknown3C is set
+	// it when debugLoad is set
 	bool				DebugLoadSuccessful();
 public:
 
@@ -215,15 +215,18 @@ protected:
 	// the same instantiation as topObjects: the constructor keeps the one
 	// vtable address in a register for both arrays
 	NiTArray<NiObject *>	linkIDs;
-	bool				unknown3C;
+	bool				debugLoad;		// LoadStream checks the load with DebugLoadSuccessful (name invented)
 	NiBinaryStream *	istr;			// input stream while loading
 	NiBinaryStream *	ostr;			// output stream while saving
 	NiTArray<NiObject *>	topObjects;	// the top-level objects (referenced; Gamebryo lineage name)
 	LinkRecord *		loadRecord;	// the record of the object being loaded
 	unsigned int		linkIDCount;	// items in the link ID map
 	NiLinkIDItem **		hash;			// heap block of linkIDHashSize chain heads (AnimOnly.exe 0x4196CC, NiStream.cpp: m_hash)
-	bool				unknown6C;
-	NiTStringMap<NiPointer<NiImage> > *	unknown70;	// deleted by the destructor when unknown6C is set
+	bool				ownsImagePalette;	// the stream made imagePalette and deletes it (name invented)
+	// the external images by file name (DamageTool.exe's SetImagePalette and
+	// GetImagePalette, 0x435FF0 and 0x4360C0, set and return it); deleted by
+	// the destructor when ownsImagePalette is set
+	NiTStringMap<NiPointer<NiImage> > *	imagePalette;
 };
 
 /*

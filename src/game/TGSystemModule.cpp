@@ -166,8 +166,8 @@
 // FUNCTION: STBC 0x00716a00 _$E198
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x007161a0 _$E430
-// FUNCTION: STBC 0x007161c0 _$E429
+// FUNCTION: STBC 0x007161a0 _$E431
+// FUNCTION: STBC 0x007161c0 _$E430
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x007160a0 _$E32
@@ -180,10 +180,10 @@
 // FUNCTION: STBC 0x00716110 _$E36
 
 // Its construction and exit-time destruction.
-// FUNCTION: STBC 0x00715f80 _$E422
-// FUNCTION: STBC 0x00715f90 _$E419
-// FUNCTION: STBC 0x00715fa0 _$E421
-// FUNCTION: STBC 0x00715fb0 _$E420
+// FUNCTION: STBC 0x00715f80 _$E423
+// FUNCTION: STBC 0x00715f90 _$E420
+// FUNCTION: STBC 0x00715fa0 _$E422
+// FUNCTION: STBC 0x00715fb0 _$E421
 // DATA: STBC 0x0099bfc8
 TGSystemModule systemModule;		// invented name
 
@@ -196,11 +196,10 @@ and the renderer, and seeds the random numbers with the time.
 ================
 */
 // FUNCTION: STBC 0x715FF0
-// DRAFT: schedule: retail sets the renderer temporary's EH state right after pushing it and loads the app window into ECX; this build loads it into ESI before the state store
 void TGSystemModule::Initialize( void ) {
 	TGTraceStream::LoadConfiguration();
 	UtopiaApp *app = UtopiaApp::GetApp();
-	g_kSystemWrapper.Initialize( app->GetAppWindow()->GetRenderWindow(), app->GetRenderer() );
+	g_kSystemWrapper.Initialize( app->GetRenderWindowReference(), app->GetRenderer() );
 	g_kSystemWrapper.SetRandomSeed( timeGetTime() );
 }
 

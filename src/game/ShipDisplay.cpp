@@ -226,7 +226,7 @@ ShipDisplay::ShipDisplay( void ) : STStylizedWindow( "StylizedWindow", "NormalSt
 	damageDisplay = NULL;
 	healthGauge = NULL;
 	TGPane::GetFirstChild()->SetNotBatchChildPolys( true );
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	PyEmbed::CallFunction( "Tactical.Interface.ShipDisplay", "Create", NULL, NULL, "(O)", self );
 	Py_DECREF( self );
 	STFillGauge *gauge = healthGauge;
@@ -244,7 +244,7 @@ Has the scripts redo the display's sizes.
 */
 // FUNCTION: STBC 0x00546C50
 void ShipDisplay::ResizeUI( void ) {
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	PyEmbed::CallFunction( "Tactical.Interface.ShipDisplay", "ResizeUI", NULL, NULL, "(O)", self );
 	Py_DECREF( self );
 }
@@ -258,7 +258,7 @@ Has the scripts redo the display's layout.
 */
 // FUNCTION: STBC 0x00546C90
 void ShipDisplay::RepositionUI( void ) {
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	PyEmbed::CallFunction( "Tactical.Interface.ShipDisplay", "RepositionUI", NULL, NULL, "(O)", self );
 	Py_DECREF( self );
 }
@@ -279,7 +279,7 @@ void ShipDisplay::SetShipID( long id ) {
 		g_kEventManager.RemoveBroadcastHandler( ET_EXITED_SET, this, "ShipDisplay::HandleShipExitedSet" );
 	}
 
-	PyObject *self = VirtualSlot08();
+	PyObject *self = GetPythonInstance();
 	PyEmbed::CallFunction( "Tactical.Interface.ShipDisplay", "SetShipID", NULL, NULL, "Oi", self, id );
 	Py_DECREF( self );
 

@@ -93,8 +93,9 @@ public:
 	virtual TGEventHandlerTable *	GetClassHandlers( void ) { return &classHandlers; }
 
 	// UtopiaModule's frame passes the real time (0x69C440 ends ret 4): a
-	// host answers the queries, a client lets the server list work.
-	virtual void	VirtualSlot21( float time );
+	// host answers the queries, a client lets the server list work (name
+	// invented; the class's own slot 21).
+	virtual void	Update( float time );
 
 	// Starts answering the master server's and the players' queries for the
 	// hosted game: qr_init_socket with the game's name and key on the

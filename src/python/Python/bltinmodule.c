@@ -1546,7 +1546,7 @@ builtin_open(self, args)
 
 	/* TG: retail (0x7551F3) refuses before parsing the arguments, so mode
 	   is still "r" here and the message is always the file IO one. */
-	if (Py_Unknown74BC10()) {
+	if (Py_IsSecure()) {
 		if (strchr(mode, '+') || strchr(mode, 'w') || strchr(mode, 'a')) {
 			PyErr_SetString(PyExc_IOError,
 					"Securelevel prevents file writing.");

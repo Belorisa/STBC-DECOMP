@@ -329,7 +329,7 @@ Then the facings' percentages and their watchers are updated.
 // PARKED: register residue: retail swaps the power subsystem and watcher registers in the switched-off loop and addresses the facing maxima from the property base; calls and branches match
 void ShieldClass::Update( float deltaTime ) {
 	chargeTime += deltaTime;
-	chargePower += powerReceived;
+	chargePower += GetPowerReceived();
 	if ( chargeTime < shieldChargeInterval ) {
 		PoweredSubsystem::Update( deltaTime );
 		return;
@@ -503,7 +503,7 @@ normal on the box's ellipsoid; -1 when the segment misses.
 */
 // FUNCTION: STBC 0x0056a690
 int ShieldClass::GetShieldHitByLine( const NiPoint3 *start, const NiPoint3 *end ) {
-	ShipClass *ship = parentShip;
+	ShipClass *ship = GetParentShip();
 	NiPoint3 offset = ship->GetWorldLocation() - ship->boxCenter;
 	NiPoint3 localStart = ( *start - offset ) * ship->GetNode()->GetWorldRotate();
 	localStart.x /= ship->boxExtent.x;
@@ -515,7 +515,7 @@ int ShieldClass::GetShieldHitByLine( const NiPoint3 *start, const NiPoint3 *end 
 	localEnd.z /= ship->boxExtent.z;
 	NiPoint3 hit;
 	NiPoint3 exit;
-	if ( Unknown4570D0( localStart, localEnd - localStart, NiPoint3::ZERO, 1.0f, &hit, &exit ) != 0 ) {
+	if ( LineSphereIntersect( localStart, localEnd - localStart, NiPoint3::ZERO, 1.0f, &hit, &exit ) != 0 ) {
 		NiPoint3 normal;
 		normal.x = hit.x * ship->boxExtent.x;
 		normal.y = hit.y * ship->boxExtent.y;
@@ -672,7 +672,7 @@ The shields stay down while the ship cloaks, is cloaked or decloaks.
 */
 // FUNCTION: STBC 0x0056ab10
 void ShieldClass::TurnOn( void ) {
-	ShipClass *ship = parentShip;
+	ShipClass *ship = GetParentShip();
 	bool cloaked = false;
 	CloakingSubsystem *cloak = ship->GetCloakingSubsystem();
 	if ( cloak != NULL ) {

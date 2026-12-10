@@ -272,7 +272,7 @@ model's up or right), and their arcs ordered.
 ================
 */
 // FUNCTION: STBC 0x005b3fb0
-// DRAFT: inline budget: retail calls TGPoolManager::AllocateObject (0x40F030) out of line for every new but the tube's and the projector's, Length (0x4145B0) out of line in the phaser and pulse cases and TGPoint3's operator= (0x5B5B40) in the tube case; this build expands them all and calls NiPoint3::operator= instead (frame 0xCC against 0xD8)
+// PARKED: inline budget: the body and frame are retail's; retail calls TGPoolManager::AllocateObject (0x40F030) out of line for every Create but the tube's and the projector's and Length out of line in the pulse case, where this build expands the five weapon-system allocations ([18]-[30], shares 42-45) and the pulse case's (52) and Lengths (70, 67): an own cost about 350 lower moves the tube's and the pulse's allocations together, so retail also spent more between them (c2trace --whatif)
 void ShipClass::SetupProperty( TGModelProperty *property ) {
 	switch ( property->GetObjType() ) {
 	case CT_SHIP_PROPERTY:
@@ -291,67 +291,67 @@ void ShipClass::SetupProperty( TGModelProperty *property ) {
 	ShipSubsystem *subsystem = NULL;
 	switch ( property->GetObjType() ) {
 	case CT_POWER_PROPERTY:
-		subsystem = new PowerSubsystem;
+		subsystem = PowerSubsystem::Create();
 		subsystem->SetProperty( subsystemProperty );
 		if ( subsystemProperty->IsPrimary() == true ) {
 			subsystems.powerSubsystem = PowerSubsystem::Cast( subsystem );
 		}
 		break;
 	case CT_REPAIR_SUBSYSTEM_PROPERTY:
-		subsystem = new RepairSubsystem;
+		subsystem = RepairSubsystem::Create();
 		subsystem->SetProperty( subsystemProperty );
 		if ( subsystemProperty->IsPrimary() == true ) {
 			subsystems.repairSubsystem = RepairSubsystem::Cast( subsystem );
 		}
 		break;
 	case CT_CLOAKING_SUBSYSTEM_PROPERTY:
-		subsystem = new CloakingSubsystem;
+		subsystem = CloakingSubsystem::Create();
 		subsystem->SetProperty( subsystemProperty );
 		if ( subsystemProperty->IsPrimary() == true ) {
 			subsystems.cloakingSubsystem = CloakingSubsystem::Cast( subsystem );
 		}
 		break;
 	case CT_SHIELD_PROPERTY:
-		subsystem = new ShieldClass;
+		subsystem = ShieldClass::Create();
 		subsystem->SetProperty( subsystemProperty );
 		if ( subsystemProperty->IsPrimary() == true ) {
 			subsystems.shields = ShieldClass::Cast( subsystem );
 		}
 		break;
 	case CT_ENGINE_PROPERTY:
-		subsystem = new ShipSubsystem;
+		subsystem = ShipSubsystem::Create();
 		subsystem->SetProperty( subsystemProperty );
 		break;
 	case CT_IMPULSE_ENGINE_PROPERTY:
-		subsystem = new ImpulseEngineSubsystem;
+		subsystem = ImpulseEngineSubsystem::Create();
 		subsystem->SetProperty( subsystemProperty );
 		if ( subsystemProperty->IsPrimary() == true ) {
 			subsystems.impulseEngineSubsystem = ImpulseEngineSubsystem::Cast( subsystem );
 		}
 		break;
 	case CT_WARP_ENGINE_PROPERTY:
-		subsystem = new WarpEngineSubsystem;
+		subsystem = WarpEngineSubsystem::Create();
 		subsystem->SetProperty( subsystemProperty );
 		if ( subsystemProperty->IsPrimary() == true ) {
 			subsystems.warpEngineSubsystem = WarpEngineSubsystem::Cast( subsystem );
 		}
 		break;
 	case CT_HULL_PROPERTY:
-		subsystem = new HullClass;
+		subsystem = HullClass::Create();
 		subsystem->SetProperty( subsystemProperty );
 		if ( subsystemProperty->IsPrimary() == true ) {
 			subsystems.hull = HullClass::Cast( subsystem );
 		}
 		break;
 	case CT_SENSOR_PROPERTY:
-		subsystem = new SensorSubsystem;
+		subsystem = SensorSubsystem::Create();
 		subsystem->SetProperty( subsystemProperty );
 		if ( subsystemProperty->IsPrimary() == true ) {
 			subsystems.sensorSubsystem = SensorSubsystem::Cast( subsystem );
 		}
 		break;
 	case CT_TORPEDO_SYSTEM_PROPERTY:
-		subsystem = new TorpedoSystem;
+		subsystem = TorpedoSystem::Create();
 		subsystem->SetProperty( subsystemProperty );
 		if ( subsystemProperty->IsPrimary() == true ) {
 			subsystems.torpedoSystem = TorpedoSystem::Cast( subsystem );
@@ -362,19 +362,19 @@ void ShipClass::SetupProperty( TGModelProperty *property ) {
 	case CT_WEAPON_SYSTEM_PROPERTY:
 		switch ( WeaponSystemProperty::Cast( subsystemProperty )->GetWeaponSystemType() ) {
 		case WeaponSystemProperty::WST_PHASER:
-			subsystem = new PhaserSystem;
+			subsystem = PhaserSystem::Create();
 			if ( subsystemProperty->IsPrimary() == true ) {
 				subsystems.phaserSystem = PhaserSystem::Cast( subsystem );
 			}
 			break;
 		case WeaponSystemProperty::WST_PULSE:
-			subsystem = new PulseWeaponSystem;
+			subsystem = PulseWeaponSystem::Create();
 			if ( subsystemProperty->IsPrimary() == true ) {
 				subsystems.pulseWeaponSystem = PulseWeaponSystem::Cast( subsystem );
 			}
 			break;
 		case WeaponSystemProperty::WST_TRACTOR:
-			subsystem = new TractorBeamSystem;
+			subsystem = TractorBeamSystem::Create();
 			if ( subsystemProperty->IsPrimary() == true ) {
 				subsystems.tractorBeamSystem = TractorBeamSystem::Cast( subsystem );
 			}
@@ -384,13 +384,13 @@ void ShipClass::SetupProperty( TGModelProperty *property ) {
 		subsystem->SetProperty( subsystemProperty );
 		break;
 	case CT_PHASER_PROPERTY: {
-		subsystem = new PhaserBank;
+		subsystem = PhaserBank::Create();
 		subsystem->SetProperty( subsystemProperty );
 		PhaserProperty *phaser = PhaserProperty::Cast( subsystemProperty );
-		if ( phaser->GetArcWidthAngleMax() < phaser->GetArcWidthAngleMin() ) {
+		if ( phaser->GetArcWidthAngleMin() > phaser->GetArcWidthAngleMax() ) {
 			phaser->SetArcWidthAngles( phaser->GetArcWidthAngleMax(), phaser->GetArcWidthAngleMin() );
 		}
-		if ( phaser->GetArcHeightAngleMax() < phaser->GetArcHeightAngleMin() ) {
+		if ( phaser->GetArcHeightAngleMin() > phaser->GetArcHeightAngleMax() ) {
 			phaser->SetArcHeightAngles( phaser->GetArcHeightAngleMax(), phaser->GetArcHeightAngleMin() );
 		}
 		NiPoint3 forward = phaser->GetOrientationForward();
@@ -404,11 +404,11 @@ void ShipClass::SetupProperty( TGModelProperty *property ) {
 			up = NiPoint3::UNIT_Z;
 		}
 		phaser->SetOrientation( forward, up );
-		PhaserBank::Cast( subsystem )->Unknown572F00();
+		PhaserBank::Cast( subsystem )->CenterOnArc();
 		break;
 	}
 	case CT_TORPEDO_TUBE_PROPERTY: {
-		subsystem = new TorpedoTube;
+		subsystem = TorpedoTube::Create();
 		subsystem->SetProperty( subsystemProperty );
 		TorpedoTubeProperty *tube = TorpedoTubeProperty::Cast( subsystemProperty );
 		NiPoint3 direction = tube->GetDirection();
@@ -421,20 +421,18 @@ void ShipClass::SetupProperty( TGModelProperty *property ) {
 		if ( right == NiPoint3::ZERO ) {
 			right = NiPoint3::UNIT_X;
 		}
-		TGPoint3 tubeDirection = direction;
-		tube->SetDirection( &tubeDirection );
-		TGPoint3 tubeRight = right;
-		tube->SetRight( &tubeRight );
+		tube->SetDirection( &TGPoint3( direction ) );
+		tube->SetRight( &TGPoint3( right ) );
 		break;
 	}
 	case CT_PULSE_WEAPON_PROPERTY: {
-		subsystem = new PulseWeapon;
+		subsystem = PulseWeapon::Create();
 		subsystem->SetProperty( subsystemProperty );
 		PulseWeaponProperty *pulse = PulseWeaponProperty::Cast( subsystemProperty );
-		if ( pulse->GetArcWidthAngleMax() < pulse->GetArcWidthAngleMin() ) {
+		if ( pulse->GetArcWidthAngleMin() > pulse->GetArcWidthAngleMax() ) {
 			pulse->SetArcWidthAngles( pulse->GetArcWidthAngleMax(), pulse->GetArcWidthAngleMin() );
 		}
-		if ( pulse->GetArcHeightAngleMax() < pulse->GetArcHeightAngleMin() ) {
+		if ( pulse->GetArcHeightAngleMin() > pulse->GetArcHeightAngleMax() ) {
 			pulse->SetArcHeightAngles( pulse->GetArcHeightAngleMax(), pulse->GetArcHeightAngleMin() );
 		}
 		NiPoint3 forward = pulse->GetOrientationForward();
@@ -451,13 +449,13 @@ void ShipClass::SetupProperty( TGModelProperty *property ) {
 		break;
 	}
 	case CT_TRACTOR_BEAM_PROPERTY: {
-		subsystem = new TractorBeamProjector;
+		subsystem = TractorBeamProjector::Create();
 		subsystem->SetProperty( subsystemProperty );
 		TractorBeamProperty *tractor = TractorBeamProperty::Cast( subsystemProperty );
-		if ( tractor->GetArcWidthAngleMax() < tractor->GetArcWidthAngleMin() ) {
+		if ( tractor->GetArcWidthAngleMin() > tractor->GetArcWidthAngleMax() ) {
 			tractor->SetArcWidthAngles( tractor->GetArcWidthAngleMax(), tractor->GetArcWidthAngleMin() );
 		}
-		if ( tractor->GetArcHeightAngleMax() < tractor->GetArcHeightAngleMin() ) {
+		if ( tractor->GetArcHeightAngleMin() > tractor->GetArcHeightAngleMax() ) {
 			tractor->SetArcHeightAngles( tractor->GetArcHeightAngleMax(), tractor->GetArcHeightAngleMin() );
 		}
 		NiPoint3 forward = tractor->GetOrientationForward();
@@ -575,7 +573,7 @@ void ShipClass::AddBlinkingLight( TGModelProperty *property ) {
 	if ( light != NULL ) {
 		NiColor color( light->GetColor().r, light->GetColor().g, light->GetColor().b );
 		if ( node != NULL ) {
-			node->AttachChild( Unknown4DB1D0( light->GetPosition(), color, light->GetRadius(), light->GetPeriod(), light->GetDuration(), light->GetTextureName() ), false );
+			node->AttachChild( CreateBlinkingLight( light->GetPosition(), color, light->GetRadius(), light->GetPeriod(), light->GetDuration(), light->GetTextureName() ), false );
 		}
 	}
 }
