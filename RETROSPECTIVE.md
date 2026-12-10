@@ -26,6 +26,8 @@ A few words used below:
 
 ## The numbers over time
 
+98% of the game's functions are rebuilt exactly (87.5% of the code by volume). The rest is written and compiles: those functions are on average 86% identical to the original, instruction for instruction, and most of them already behave exactly like it.
+
 | date | functions matched | share of the code rebuilt | what drove it |
 |---|---|---|---|
 | 26 Oct | 2,875 | 10% | the compiler set up, the gate, the Python interpreter and the script bindings |
