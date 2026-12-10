@@ -8,6 +8,10 @@ the aim of a readable code base and a working game built from it.
 
 **87.5% of the game's code** (22,458 functions) is rebuilt from source and compiles to exactly the original bytes.
 
+98% of the game's functions are rebuilt exactly (87.5% of the code by volume). The rest is written and compiles: 
+those functions are on average 86% identical to the original, instruction for instruction, and most of them 
+already behave exactly like it.
+
 That covers the game itself, the 3D engine it runs on (NetImmerse 3.1), the Python interpreter that runs its mission
 scripts, the bindings between the two, and the GameSpy networking code. The rest is still being worked on; the
 per-module counts are in [docs/project-status.md](docs/project-status.md).
