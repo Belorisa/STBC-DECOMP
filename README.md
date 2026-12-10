@@ -17,6 +17,8 @@ movement, repair, cameras and warp, runs the original game and the rebuilt one s
 measures. 143 scenarios agree within the variation the original itself shows from run to run. The other 9, mostly AI
 fights that vary a lot on both sides, are being rechecked with more runs.
 
+for a more detailed reading you can look up the [RETROSPECTIVE.md](RETROSPECTIVE.md)
+
 ## How "exactly the original bytes" works
 
 The original developers used Microsoft Visual C++ 6.0. This project uses the same compiler with the same settings.
