@@ -9,3 +9,4 @@
 {"date": "2026-12-06", "kind": "try", "lane": "accessors-b", "by": "opus", "from": 90.6, "to": 90.6, "how": "accessorscan: ship = GetParentShip(): 90.6, no change; kept direct"}
 {"date": "2026-12-06", "kind": "try", "lane": "declare-assign", "by": "opus", "from": 90.6, "to": 90.6, "how": "declare-assign: read only: retail shows no copy of a call's result into the local's own slot (scan of the diff for dword/fld-fstp copies between frame slots and after the calls); not tried"}
 {"date": "2026-12-07", "kind": "try", "lane": "blind-8595-a", "by": "opus", "from": 90.6, "to": 90.6, "how": "blind lane: --frame: temp #10 (the rotation product, refs 1) gets a slot of its own where retail packs it with velocity; position passed straight to Create 81.1, TGPoint3 position 78.1; source unchanged", "wall": "register"}
+{"date": "2026-12-22", "kind": "score", "lane": "temporaries", "commit": "87f247a932", "from": 90.6, "to": 100.0, "status": "MATCH"}

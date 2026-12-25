@@ -214,7 +214,6 @@ looping at frequency.
 ================
 */
 // FUNCTION: STBC 0x004daba0
-// PARKED: inline budget: retail calls the alpha and material properties' NiPointer constructor (0x42FD00) and the z-buffer's second SetBit out of line (site 35's share 56 must fall under 53, site 38's 58 under 58): the function's own cost must be 48..71 tuples lower with the same sites, and no statement of identical bytes is worth that; the quad and EH state's EBP/EDI swap follows
 NiNode *CreateLightSprite( const NiPoint3 &position, const NiColor &color, float radius, float frequency, unsigned int numKeys, float *times, float *values, char *textureName ) {
 	NiBillboardNode *node = new NiBillboardNode;
 	node->SetMode( NiBillboardNode::RIGID_FACE_CAMERA );
@@ -241,11 +240,7 @@ NiNode *CreateLightSprite( const NiPoint3 &position, const NiColor &color, float
 
 	NiTriShape *quad = new NiTriShape( 4, vertices, NULL, NULL, textures, 2, triangles );
 	quad->SetTranslate( position );
-	if ( radius > 0.0f ) {
-		quad->SetScale( radius );
-	} else {
-		quad->SetScale( -radius );
-	}
+	quad->SetScale( radius );
 
 	NiTextureProperty *texture = new NiTextureProperty;
 	texture->SetImage( g_kImageManager.GetImage( textureName, true, true ) );

@@ -9,3 +9,4 @@
 {"date": "2026-12-05", "kind": "score", "lane": "held-corrections", "commit": "f82a4e7763", "from": 44.0, "to": 41.1, "status": "DIFF"}
 {"date": "2026-12-06", "kind": "try", "lane": "accessors-open-rest", "by": "opus", "from": 41.1, "to": 41.1, "how": "accessorscan (own): both sites: no effect"}
 {"date": "2026-12-06", "kind": "try", "lane": "fresh-look-17", "by": "opus", "from": 41.1, "to": 41.1, "how": "fresh look 17 (no card): trials: while ( pos != NULL ), key/object declared outside the loop, nested ifs, GetObjID(), a named id local: 41.1; nextID <= object->id 39.7; nextID = 1 after GetFirstPos 44.0 (the old order); retail enregisters nextID in eax (reloaded only after the rehash call)", "wall": "register"}
+{"date": "2026-12-23", "kind": "score", "lane": "small-48", "commit": "b9e695d601", "from": 41.1, "to": 100.0, "status": "MATCH"}

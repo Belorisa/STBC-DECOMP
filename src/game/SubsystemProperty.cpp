@@ -372,7 +372,6 @@ it with UpdateAxisLines. The root node goes unused.
 ================
 */
 // FUNCTION: STBC 0x00692b10
-// PARKED: retail copies the radius into its two-use local through the FPU; the new-expressions' EH markers cut the forward substitution here, the open multi-use-local-under-EH shape (docs/c2-backend.md, "Under EH")
 void SubsystemProperty::UpdateDisplayModel( NiNode *root ) {
 	float radius = GetRadius();
 	if ( debugNode->GetChildCount() == 0 ) {

@@ -146,9 +146,6 @@ protected:
 
 	// Every live event, by ID.
 	static NiTMap<long, TGEvent *> *	eventTable;
-	// For each object named as a source or destination, the events naming it
-	// (SWON's s_pObjectEventMap: Tesla_pt.exe 0xD309C1's assert, TGEvent.cpp).
-	static NiTMap<TGObject *, NiTList<TGEvent *> *> *	objectEventMap;
 	static bool		keepEventTable;			// cleared at shutdown: the table is deleted once empty
 };
 

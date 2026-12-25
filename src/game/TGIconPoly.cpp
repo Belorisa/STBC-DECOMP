@@ -185,32 +185,40 @@ extent. Then the rectangle itself is clipped and the vertices rewritten.
 ================
 */
 // FUNCTION: STBC 0x00740690
-// PARKED: inline budget: the top and the left/right blocks match; retail inlines the result copy in the top block's second product, both copies in the bottom block's first and one in its second (c2trace: about 60-70 more budget units at those sites, or another site count)
 void TGIconPoly::SetClipRect( TGRect *clipRect ) {
+	// MATCH-PENDING: R17, the locals shape, data and overlap are shown only by the inline budget: with all three the
+	// bottom edge's products expand as retail's (0x740994), 90.4 without any one of them
+	const float epsilon = 1e-05f;
 	float width = GetWidth();
 	float height = GetHeight();
 	unsigned short vertex = index << 2;
-	NiPoint2 *textures = batch->shape->modelData->GetTextures();
+	NiTriShape *shape = batch->shape;
+	NiGeometryData *data = shape->modelData;
+	NiPoint2 *textures = data->GetTextures();
 	NiPoint2 horizontal = textures[vertex + 2] - textures[vertex + 1];
 	NiPoint2 vertical = textures[vertex + 1] - textures[vertex];
 
-	if ( rect.GetLeft() < clipRect->GetLeft() - 0.00001f ) {
-		float cut = ( clipRect->GetLeft() - rect.GetLeft() ) / width;
+	if ( rect.GetLeft() < clipRect->GetLeft() - epsilon ) {
+		float overlap = clipRect->GetLeft() - rect.GetLeft();
+		float cut = overlap / width;
 		textures[vertex] += horizontal * cut;
 		textures[vertex + 1] += horizontal * cut;
 	}
-	if ( rect.GetRight() > clipRect->GetRight() + 0.00001f ) {
-		float cut = ( rect.GetRight() - clipRect->GetRight() ) / width;
+	if ( rect.GetRight() > clipRect->GetRight() + epsilon ) {
+		float overlap = rect.GetRight() - clipRect->GetRight();
+		float cut = overlap / width;
 		textures[vertex + 2] -= horizontal * cut;
 		textures[vertex + 3] -= horizontal * cut;
 	}
-	if ( rect.GetTop() < clipRect->GetTop() - 0.00001f ) {
-		float cut = ( clipRect->GetTop() - rect.GetTop() ) / height;
+	if ( rect.GetTop() < clipRect->GetTop() - epsilon ) {
+		float overlap = clipRect->GetTop() - rect.GetTop();
+		float cut = overlap / height;
 		textures[vertex] += vertical * cut;
 		textures[vertex + 3] += vertical * cut;
 	}
-	if ( rect.GetBottom() > clipRect->GetBottom() + 0.00001f ) {
-		float cut = ( rect.GetBottom() - clipRect->GetBottom() ) / height;
+	if ( rect.GetBottom() > clipRect->GetBottom() + epsilon ) {
+		float overlap = rect.GetBottom() - clipRect->GetBottom();
+		float cut = overlap / height;
 		textures[vertex + 1] -= vertical * cut;
 		textures[vertex + 2] -= vertical * cut;
 	}

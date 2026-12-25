@@ -191,14 +191,7 @@ The cross product scaled to unit length, or zero when it is shorter than
 */
 // FUNCTION: STBC 0x00581e60 ?UnitCross@TGPoint3@@QBE?AV1@ABV1@@Z @game/TractorBeamProjector
 inline TGPoint3 TGPoint3::UnitCross( const TGPoint3 &pt ) const {
-	TGPoint3 cross( y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x );
-	float length = cross.Length();
-	if ( length > 1e-06f ) {
-		cross /= length;
-	} else {
-		cross = TGPoint3( 0.0f, 0.0f, 0.0f );
-	}
-	return cross;
+	return NiPoint3::UnitCross( pt );
 }
 
 #endif /* !__TGPOINT3_H__ */

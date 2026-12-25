@@ -223,7 +223,7 @@ protected:
 	// the morph
 	int						morphDestination;
 	int						morphSource;
-	float					unknown88;
+	float					unknown88;			// NI_INFINITY at construction; never read, here or in AnimOnly.exe's debug copy
 	float					morphPhase;			// the destination's start time
 	float					morphStartTime;
 	float					morphDuration;

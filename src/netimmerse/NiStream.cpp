@@ -168,19 +168,17 @@ skipped.
 */
 // FUNCTION: STBC 0x816F10 ?InsertObject@NiStream@@QAEXPAVNiObject@@@Z
 void NiStream::InsertObject( NiObject *object ) {
-	if ( !object ) {
-		return;
-	}
-
-	unsigned int i;
-	for ( i = 0; i < topObjects.GetSize(); i++ ) {
-		if ( object == topObjects.GetAt( i ) ) {
-			break;
+	if ( object ) {
+		unsigned int i;
+		for ( i = 0; i < topObjects.GetSize(); i++ ) {
+			if ( object == topObjects.GetAt( i ) ) {
+				break;
+			}
 		}
-	}
-	if ( i == topObjects.GetSize() ) {
-		object->IncRefCount();
-		topObjects.Add( object );
+		if ( i == topObjects.GetSize() ) {
+			object->IncRefCount();
+			topObjects.Add( object );
+		}
 	}
 }
 
@@ -246,7 +244,7 @@ NiStream::HashFunction
 // FUNCTION: STBC 0x817120
 unsigned int NiStream::HashFunction( unsigned int linkID ) {
 	double fraction = fmod( linkID * linkIDHashMultiplier, 1.0 );
-	return (unsigned int)floor( fraction * linkIDHashScale );
+	return (unsigned int)floor( linkIDHashScale * fraction );
 }
 
 /*

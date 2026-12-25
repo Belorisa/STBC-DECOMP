@@ -291,7 +291,7 @@ split, with two triangles.
 ================
 */
 // FUNCTION: STBC 0x842D50 ?Refine@NiBezierRectangle@@UAEXEEGPAE@Z
-// PARKED: inline budget: /Od identical to the debug copy (AnimOnly.exe 0x4E922E) but for frame slots; retail calls Get and Add out of line from site 196 on (2 Gets, 3 Adds earlier than this build), an own cost 191-227 tuples lower
+// PARKED: register: the call set is retail's and /Od is identical to the debug copy (AnimOnly.exe 0x4E922E) but for frame slots; left are the base and index of the first Set's stores, the grow product's register in two Adds, and the tail of the second, which retail keeps in place where this build jumps to a shared one (all symbol numbering)
 void NiBezierRectangle::Refine( unsigned char depth, unsigned char level_, unsigned short first, unsigned char *corners ) {
 	unsigned short size = 1 << ( GetMaxLevel() - depth );
 	unsigned short half = size >> 1;
@@ -849,7 +849,6 @@ edge); one with no neighbour splits.
 ================
 */
 // FUNCTION: STBC 0x846420 ?IsSideSegmentSplit@NiBezierRectangle@@UAE_NGGGGEG@Z
-// PARKED: two-register addresses: the vertex cache stores at the end take [esi+edx] in retail, [edx+esi] here (c2trace --addr: 3 or 4 symbols more or fewer numbered before both); the call set is retail's with the single-statement if and for bodies unbraced (own cost 10 to 26 lower puts ~NiPointer<NiAVObject> [20.4] out of line)
 // The statements are the debug copy's (AnimOnly.exe 0x4EBA5E).
 bool NiBezierRectangle::IsSideSegmentSplit( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned char level_, unsigned short side ) {
 	bool odd;

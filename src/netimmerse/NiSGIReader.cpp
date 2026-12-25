@@ -145,9 +145,11 @@ value repeated that many times. A zero byte ends the row.
 ================
 */
 // FUNCTION: STBC 0x824590
-// PARKED: register: the loop layout matches (while ( true ) with break); retail makes the stride parameter a register candidate (EBP, loaded on entry) and puts offset in EDI, where this build leaves stride in memory (no candidate in c2trace --regs) and offset in EBP; unsigned offset and function-scope declarations didn't move it
 static void ProcessRLERow( unsigned char *dest, int row, int channel, _SGIHeader *header,
 	unsigned long *starts, NiSGIGetChannel getChannel, unsigned char *&cursor, int stride ) {
+	// MATCH-PENDING: R17, dest's copy: retail keeps count in dest's own parameter slot (0x8245EC), so the pointer that
+	// moves is another variable, but only the frame and the registers show it
+	unsigned char *out = dest;
 	int offset = starts[header->ysize * channel + row]
 		- ( header->ysize * header->zsize * 2 * sizeof( unsigned int ) + SGI_HEADER_SIZE );
 	while ( true ) {
@@ -160,15 +162,15 @@ static void ProcessRLERow( unsigned char *dest, int row, int channel, _SGIHeader
 		if ( pixel & 0x80 ) {
 			offset += count + 1;
 			while ( count-- ) {
-				*dest = getChannel( run );
-				dest += stride;
+				*out = getChannel( run );
+				out += stride;
 			}
 		} else {
 			offset += 2;
 			unsigned char value = getChannel( run );
 			while ( count-- ) {
-				*dest = value;
-				dest += stride;
+				*out = value;
+				out += stride;
 			}
 		}
 	}

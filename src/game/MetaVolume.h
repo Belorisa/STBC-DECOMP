@@ -74,12 +74,26 @@ public:
 								return 0.0f;
 							}
 
+	// GetSampleAt that also adds the offset to the point, scaled by the strength
+	// there, to direction (invented helper and name, for GetSampleAndNormalAtPoint)
+	float					GetSampleAndNormalAt( const NiPoint3 &point, NiPoint3 &direction ) const {
+								NiPoint3 offset = point - center;
+								float distance = offset.SqrLength();
+								if ( distance < radiusSquared ) {
+									float falloff = 1.0f - distance / radiusSquared;
+									float sample = falloff * strength * falloff;
+									direction += offset * sample;
+									return sample;
+								}
+								return 0.0f;
+							}
+
 	// the strengths of count volumes at a point, added up; there is at least
 	// one (invented helper and name: the polygonizer's sums enter their loop
 	// without a count test and copy the array and the count into locals of
 	// their own, as an inline's parameters, and SubdivideTri calls
 	// GetSampleAt out of line from inside it, on the share a nested level gets)
-	static float			SumStrengths( const NiPoint3 &point, MetaVolume **volumes, int count ) {
+	static float			SumStrengths( const NiPoint3 &point, int count, MetaVolume **volumes ) {
 								float total = 0.0f;
 								do {
 									total += ( *volumes )->GetSampleAt( point );
@@ -161,6 +175,8 @@ public:
 	// takes a reference to the volume (invented name)
 	// FUNCTION: STBC 0x00593ee0 ?AddVolume@MetaVolumePool@@QAEXPAVMetaVolume@@@Z @game/DamageableObject
 	void			AddVolume( MetaVolume *volume ) { objects.Add( volume ); }
+	// (invented): only the inline budget of Damage::CloneGrid shows it
+	NiTArray< NiPointer<MetaVolume> > &	GetVolumes( void ) { return objects; }
 
 
 	// DamageableObject's Serialize (0x595650) writes the elements as

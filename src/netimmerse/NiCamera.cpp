@@ -102,7 +102,6 @@ NiCamera::~NiCamera
 ================
 */
 // FUNCTION: STBC 0x7E7DB0
-// PARKED: inline budget: retail inlines the smart pointer assignment in RemoveAll and calls the temporary's destructor; this build does the reverse
 // FUNCTION: STBC 0x7EB200 ??_GNiCamera@@UAEPAXI@Z
 NiCamera::~NiCamera() {
 	planes.RemoveAll();

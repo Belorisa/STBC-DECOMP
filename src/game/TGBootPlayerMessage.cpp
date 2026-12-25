@@ -248,30 +248,30 @@ Reads a message Serialize wrote: the boot reason is the first data byte.
 ================
 */
 // FUNCTION: STBC 0x006badb0
-// PARKED: message and buffer pointers get swapped registers (esi/edi); rest identical
 TGMessage *TGBootPlayerMessage::UnSerialize( char *buffer ) {
+	// MATCH-PENDING: R17, the part after the flags is read through a second pointer, `cursor`, as TGMessage::UnSerialize reads it: only the registers show it here (retail keeps the message in esi and the pointer in edi, 0x6BADD9; one pointer 74.2)
 	TGBootPlayerMessage *message = new TGBootPlayerMessage;
 	unsigned short sequenceNumber = 0;
 
 	buffer++;
 	unsigned short flags = *(unsigned short *)buffer;
 	buffer += sizeof( unsigned short );
-	bool highPriority = ( flags >> 14 ) & 1;
 	bool guaranteed = ( flags >> 15 ) & 1;
+	bool highPriority = ( flags >> 14 ) & 1;
 	int length = ( flags & 0x3FFF ) - MESSAGE_HEADER_SIZE;
+	char *cursor = buffer;
 	if ( guaranteed ) {
-		sequenceNumber = *(unsigned short *)buffer;
-		buffer += sizeof( unsigned short );
+		sequenceNumber = *(unsigned short *)cursor;
+		cursor += sizeof( unsigned short );
 		length -= sizeof( unsigned short );
 	}
 
-	int reason = *buffer++;
+	message->SetBootReason( *cursor++ );
 	length--;
-	message->guaranteed = guaranteed;
-	message->bootReason = reason;
-	message->highPriority = highPriority;
-	message->sequenceNumber = sequenceNumber;
-	message->SetData( buffer, length );
+	message->SetGuaranteed( guaranteed );
+	message->SetHighPriority( highPriority );
+	message->SetSequenceNumber( sequenceNumber );
+	message->SetData( cursor, length );
 	return message;
 }
 

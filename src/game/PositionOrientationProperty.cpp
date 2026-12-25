@@ -388,7 +388,7 @@ the forward, up and right axes, in red, green and blue.
 ================
 */
 // FUNCTION: STBC 0x00689530
-// RULE-EXCEPTION: R35, the flag loop is braceless: retail's NiColorA call set needs own cost 565 or 566 (braced 573)
+// RULE-EXCEPTION: R35, the flag loop is braceless: braced, the inline cost passes the one retail's NiColorA call set needs
 NiAVObject *PositionOrientationProperty::CreateAxisLines( float size ) {
 	NiPoint3 *vertices = new NiPoint3[6];
 	vertices[0] = position;
@@ -407,17 +407,14 @@ NiAVObject *PositionOrientationProperty::CreateAxisLines( float size ) {
 	colors[5] = colors[4];
 
 	bool *flags = new bool[6];
-	// MATCH-PENDING: R17, the counter is declared before the loop (as the weapon properties' CreateArcLines do) only
-	// for the inline budget (own cost 565 or 566); PhaserProperty::CreateAxisLines declares it in the for (567 here)
-	int i;
-	for ( i = 0; i < 6; i++ )
+	for ( int i = 0; i < 6; i++ )
 		if ( i % 2 == 0 )
 			flags[i] = true;
 		else
 			flags[i] = false;
 
 	NiLines *lines = new NiLines( 6, vertices, colors, NULL, flags );
-	NiBound &bound = lines->GetLinesData()->GetBound();
+	NiBound &bound = lines->GetModelBound();
 	bound.radius = size;
 	bound.needUpdate = true;
 	return lines;

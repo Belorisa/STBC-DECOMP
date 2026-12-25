@@ -288,7 +288,7 @@ Reads a message Serialize wrote.
 ================
 */
 // FUNCTION: STBC 0x006b83f0
-// PARKED: body and control flow match; VC6 allocates the parsed fields to other registers and spills, no source form found yet
+// PARKED: register: calls, branches, registers and stores agree; retail copies the sequence pointer from edi where this build reloads it from its slot (0x6B845F), and the two part bytes' slots are swapped
 TGMessage *TGMessage::UnSerialize( char *buffer ) {
 	TGMessage *message = new TGMessage;
 	unsigned short sequenceNumber = 0;
@@ -299,20 +299,22 @@ TGMessage *TGMessage::UnSerialize( char *buffer ) {
 	bool highPriority = ( flags >> 14 ) & 1;
 	bool guaranteed = ( flags >> 15 ) & 1;
 	bool multiPart = ( flags >> 13 ) & 1;
+	char *cursor = buffer;
+	unsigned short *sequence = (unsigned short *)cursor;
 	int length = ( flags & MESSAGE_SIZE_MASK ) - MESSAGE_HEADER_SIZE;
 	if ( guaranteed ) {
-		sequenceNumber = *(unsigned short *)buffer;
-		buffer += sizeof( unsigned short );
+		cursor += sizeof( unsigned short );
+		sequenceNumber = *sequence;
 		length -= sizeof( unsigned short );
 	}
 
-	unsigned char multiPartSequenceNumber = 0;
 	unsigned char multiPartCount = 0;
+	unsigned char multiPartSequenceNumber = 0;
 	if ( multiPart ) {
-		multiPartSequenceNumber = *buffer++;
+		multiPartSequenceNumber = *cursor++;
 		length--;
 		if ( multiPartSequenceNumber == 0 ) {
-			multiPartCount = *buffer++;
+			multiPartCount = *cursor++;
 			length--;
 		}
 	}
@@ -320,7 +322,7 @@ TGMessage *TGMessage::UnSerialize( char *buffer ) {
 	message->guaranteed = guaranteed;
 	message->sequenceNumber = sequenceNumber;
 	message->highPriority = highPriority;
-	message->SetData( buffer, length );
+	message->SetData( cursor, length );
 	message->multiPartCount = multiPartCount;
 	message->multiPart = multiPart;
 	message->multiPartSequenceNumber = multiPartSequenceNumber;
@@ -491,7 +493,7 @@ message that fits is returned alone.
 ================
 */
 // FUNCTION: STBC 0x006b8720
-// PARKED: same calls and control flow; retail swaps esi/edi for count and maxSize and copies the part count through al before storing it (register residue)
+// PARKED: same calls and control flow; retail places the message before the part size (esi, edi; 5 more priority gives it) and copies the part count through al before storing it
 TGMessage **TGMessage::BreakUpMessage( int *count, int maxSize ) {
 	NiTList<TGMessage *> parts( MESSAGE_PARTS_BLOCK );
 	TGMessage **messages;

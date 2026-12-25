@@ -69,9 +69,9 @@ public:
 	// retail's callers copy the speed through fld/fstp, which needs a second
 	// copy level here; its original spelling is unknown.
 	float			GetCurMaxSpeed( void ) { float speed = curMaxSpeed; return speed; }
-	float			GetCurMaxAccel( void ) { return curMaxAccel; }
+	float			GetCurMaxAccel( void ) { return ( curMaxAccel ); }	// parentheses (invented)
 	float			GetCurMaxAngularVelocity( void ) { return curMaxAngularVelocity; }
-	float			GetCurMaxAngularAccel( void ) { float accel = curMaxAngularAccel; return accel; }
+	float			GetCurMaxAngularAccel( void ) { float accel = curMaxAngularAccel; return accel; }	// named local (invented): retail copies the value through fld/fstp (0x5ADECE)
 	TractorBeamSystem *	GetTractorBeamSystem( void ) { return tractorBeamSystem; }
 	void			SetTractorBeamSystem( TractorBeamSystem *tractorBeamSystem_ ) { tractorBeamSystem = tractorBeamSystem_; }
 

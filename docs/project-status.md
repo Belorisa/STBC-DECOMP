@@ -57,17 +57,17 @@ Counted by `python tools/decomp.py gate` (see `AGENTS.md`).
 | module | matched under the rules | bytes matched | MATCH-PENDING |
 |---|---|---|---|
 | Python 1.5.2 | 1490 | 1490 | 0 |
-| SWIG `App` wrappers (`game/AppWrap`) | 5578 | 5578 | 0 |
-| Totally Games framework (`src/game`, other units) | 10917 | 10984 | 67 |
+| SWIG `App` wrappers (`game/AppWrap`) | 5579 | 5579 | 0 |
+| Totally Games framework (`src/game`, other units) | 11081 | 11277 | 196 |
 | MSVC6 C runtime (LIBCMT and LIBCPMT C members, `src/crt`) | 492 | 492 | 0 |
 | MSVC6 C++ runtime (LIBCPMT and LIBCMT C++ members, `src/cpprt`) | 214 | 214 | 0 |
-| NetImmerse 3.1 | 3633 | 3635 | 2 |
+| NetImmerse 3.1 | 3652 | 3656 | 4 |
 | GameSpy SDK (`src/gamespy`) | 134 | 134 | 0 |
-| **total** | **22458** | **22527** | **69** |
+| **total** | **22642** | **22842** | **200** |
 
-`.text` built from source: 4,151,170 of 4,745,714 bytes (87.472%) under the rules; bytes matched: 4,191,229 (88.316%).
+`.text` built from source: 4,294,866 of 4,745,714 bytes (90.500%) under the rules; bytes matched: 4,470,333 (94.197%).
 Compiler-generated static initialisers (`_$E`), counted apart: 60,251 of 60,255 matched, 4 MATCH-PENDING.
-Open work: 378 functions not yet exact, 69 MATCH-PENDING, 8 that don't compile or resolve.
+Open work: 68 functions not yet exact, 200 MATCH-PENDING, 3 that don't compile or resolve.
 Behaves as retail (not byte-exact, never counted as matched): 383 of the 447 functions open at the run of 2026-12-06
 pass `tools/behave.py` with at least half of their code exercised; 45 more pass with less, 11 differ or probably differ,
 8 are inconclusive. Refreshed on request (`python tools/behave.py --all`), not at every merge.

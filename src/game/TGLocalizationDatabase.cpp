@@ -301,7 +301,7 @@ bool TGLocalizationDatabase::Load( char *fileName ) {
 	if ( !ReadHeader( file, fileName ) ) {
 		return false;
 	}
-	int *table = NULL;
+	TGLStringOffsets *table = NULL;
 	char *keys = NULL;
 	unsigned short *texts = NULL;
 	if ( !ReadBlocks( file, fileName, &table, &keys, &texts ) ) {
@@ -350,10 +350,10 @@ free.
 ================
 */
 // FUNCTION: STBC 0x006d1980
-bool TGLocalizationDatabase::ReadBlocks( FILE *file, char *fileName, int **table, char **keys, unsigned short **texts ) {
+bool TGLocalizationDatabase::ReadBlocks( FILE *file, char *fileName, TGLStringOffsets **table, char **keys, unsigned short **texts ) {
 	entries = new TGLString[entryCount];
-	*table = new int[entryCount * 3];
-	if ( fread( *table, 12, entryCount, file ) != (unsigned int)entryCount ) {
+	*table = new TGLStringOffsets[entryCount];
+	if ( fread( *table, sizeof( TGLStringOffsets ), entryCount, file ) != (unsigned int)entryCount ) {
 		// BUG: the failure is not returned: the reads go on with the file closed and the blocks freed
 		FailLoad( file, fileName, table, keys, texts );
 	}
@@ -392,7 +392,7 @@ Frees the caller's blocks, clears its pointers and closes the file.
 ================
 */
 // FUNCTION: STBC 0x006d1bb0
-bool TGLocalizationDatabase::FailLoad( FILE *file, char *fileName, int **table, char **keys, unsigned short **texts ) {
+bool TGLocalizationDatabase::FailLoad( FILE *file, char *fileName, TGLStringOffsets **table, char **keys, unsigned short **texts ) {
 	if ( *table != NULL ) {
 		delete[] *table;
 	}
@@ -416,31 +416,33 @@ TGLocalizationDatabase::BuildEntries
 Fills the entries from the table, kept sorted by key hash: an entry whose
 hash is above the last one's is appended, any other is inserted at its
 place. Fails on two keys of one hash.
+
+The later TG build's loader (Tesla_pt.exe 0xD18057) indexes the table by record
+and fills each entry through three setters in this order, as retail does at
+0x6D1C36-0x6D1C64, 0x6D1CAC-0x6D1CDC and 0x6D1D53-0x6D1D87.
 ================
 */
 // FUNCTION: STBC 0x006d1c20
-// DRAFT: the row pointer's first step: retail adds it in the loop's preheader after the entry-count guard, ours before the guard
-bool TGLocalizationDatabase::BuildEntries( FILE *file, char *fileName, int *table, char *keys, unsigned short *texts ) {
-	entries[0].stringHash = TGHashString( keys + table[0] );
-	entries[0].stringData.AssignW( texts + table[1] );
-	entries[0].mediaFileName = fileNameBlock + table[2];
-	int *row = table + 3;
-	for ( unsigned int i = 1; i < (unsigned int)entryCount; i++, row += 3 ) {
+bool TGLocalizationDatabase::BuildEntries( FILE *file, char *fileName, TGLStringOffsets *table, char *keys, unsigned short *texts ) {
+	entries[0].SetStringHash( TGHashString( keys + table[0].key ) );
+	entries[0].SetStringData( texts + table[0].text );
+	entries[0].SetMediaFileName( fileNameBlock + table[0].fileName );
+	for ( unsigned int i = 1; i < (unsigned int)entryCount; i++ ) {
 		unsigned int lastHash = entries[i - 1].stringHash;
-		if ( (unsigned int)TGHashString( keys + row[0] ) > lastHash ) {
-			entries[i].stringHash = TGHashString( keys + row[0] );
-			entries[i].stringData.AssignW( texts + row[1] );
-			entries[i].mediaFileName = fileNameBlock + row[2];
+		if ( (unsigned int)TGHashString( keys + table[i].key ) > lastHash ) {
+			entries[i].SetStringHash( TGHashString( keys + table[i].key ) );
+			entries[i].SetStringData( texts + table[i].text );
+			entries[i].SetMediaFileName( fileNameBlock + table[i].fileName );
 		} else {
-			unsigned int index = FindInsertIndex( TGHashString( keys + row[0] ), i );
+			unsigned int index = FindInsertIndex( TGHashString( keys + table[i].key ), i );
 			unsigned int foundHash = entries[index].stringHash;
-			if ( (unsigned int)TGHashString( keys + row[0] ) == foundHash ) {
+			if ( (unsigned int)TGHashString( keys + table[i].key ) == foundHash ) {
 				return false;
 			}
 			memmove( &entries[index + 1], &entries[index], ( i - index ) * sizeof( TGLString ) );
-			entries[index].stringHash = TGHashString( keys + row[0] );
-			entries[index].stringData.AssignW( texts + row[1] );
-			entries[index].mediaFileName = fileNameBlock + row[2];
+			entries[index].SetStringHash( TGHashString( keys + table[i].key ) );
+			entries[index].SetStringData( texts + table[i].text );
+			entries[index].SetMediaFileName( fileNameBlock + table[i].fileName );
 		}
 	}
 	return true;

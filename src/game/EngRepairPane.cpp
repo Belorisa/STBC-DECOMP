@@ -40,8 +40,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x005528b0 _$E504
-// FUNCTION: STBC 0x005528d0 _$E503
+// FUNCTION: STBC 0x005528b0 _$E503
+// FUNCTION: STBC 0x005528d0 _$E502
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00550610 _$E32
@@ -82,130 +82,130 @@
 // FUNCTION: STBC 0x00552180 _$E225
 // FUNCTION: STBC 0x00552190 _$E233
 // FUNCTION: STBC 0x005521a0 _$E232
-// FUNCTION: STBC 0x005521b0 _$E339
-// FUNCTION: STBC 0x005521c0 _$E338
-// FUNCTION: STBC 0x005521d0 _$E343
-// FUNCTION: STBC 0x005521e0 _$E342
+// FUNCTION: STBC 0x005521b0 _$E338
+// FUNCTION: STBC 0x005521c0 _$E337
+// FUNCTION: STBC 0x005521d0 _$E342
+// FUNCTION: STBC 0x005521e0 _$E341
 // FUNCTION: STBC 0x005521f0 _$E136
 // FUNCTION: STBC 0x00552200 _$E135
-// FUNCTION: STBC 0x00552210 _$E281
-// FUNCTION: STBC 0x00552220 _$E280
-// FUNCTION: STBC 0x00552230 _$E285
-// FUNCTION: STBC 0x00552240 _$E284
-// FUNCTION: STBC 0x00552250 _$E289
-// FUNCTION: STBC 0x00552260 _$E288
-// FUNCTION: STBC 0x00552270 _$E296
-// FUNCTION: STBC 0x00552280 _$E295
-// FUNCTION: STBC 0x00552290 _$E300
-// FUNCTION: STBC 0x005522a0 _$E299
-// FUNCTION: STBC 0x005522b0 _$E306
-// FUNCTION: STBC 0x005522c0 _$E305
-// FUNCTION: STBC 0x005522d0 _$E347
-// FUNCTION: STBC 0x005522e0 _$E346
-// FUNCTION: STBC 0x005522f0 _$E351
-// FUNCTION: STBC 0x00552300 _$E350
-// FUNCTION: STBC 0x00552310 _$E355
-// FUNCTION: STBC 0x00552320 _$E354
-// FUNCTION: STBC 0x00552330 _$E359
-// FUNCTION: STBC 0x00552340 _$E358
-// FUNCTION: STBC 0x00552350 _$E363
-// FUNCTION: STBC 0x00552360 _$E362
-// FUNCTION: STBC 0x00552370 _$E367
-// FUNCTION: STBC 0x00552380 _$E366
-// FUNCTION: STBC 0x00552390 _$E371
-// FUNCTION: STBC 0x005523a0 _$E370
-// FUNCTION: STBC 0x005523b0 _$E375
-// FUNCTION: STBC 0x005523c0 _$E374
-// FUNCTION: STBC 0x005523d0 _$E379
-// FUNCTION: STBC 0x005523e0 _$E378
-// FUNCTION: STBC 0x005523f0 _$E383
-// FUNCTION: STBC 0x00552400 _$E382
+// FUNCTION: STBC 0x00552210 _$E280
+// FUNCTION: STBC 0x00552220 _$E279
+// FUNCTION: STBC 0x00552230 _$E284
+// FUNCTION: STBC 0x00552240 _$E283
+// FUNCTION: STBC 0x00552250 _$E288
+// FUNCTION: STBC 0x00552260 _$E287
+// FUNCTION: STBC 0x00552270 _$E295
+// FUNCTION: STBC 0x00552280 _$E294
+// FUNCTION: STBC 0x00552290 _$E299
+// FUNCTION: STBC 0x005522a0 _$E298
+// FUNCTION: STBC 0x005522b0 _$E305
+// FUNCTION: STBC 0x005522c0 _$E304
+// FUNCTION: STBC 0x005522d0 _$E346
+// FUNCTION: STBC 0x005522e0 _$E345
+// FUNCTION: STBC 0x005522f0 _$E350
+// FUNCTION: STBC 0x00552300 _$E349
+// FUNCTION: STBC 0x00552310 _$E354
+// FUNCTION: STBC 0x00552320 _$E353
+// FUNCTION: STBC 0x00552330 _$E358
+// FUNCTION: STBC 0x00552340 _$E357
+// FUNCTION: STBC 0x00552350 _$E362
+// FUNCTION: STBC 0x00552360 _$E361
+// FUNCTION: STBC 0x00552370 _$E366
+// FUNCTION: STBC 0x00552380 _$E365
+// FUNCTION: STBC 0x00552390 _$E370
+// FUNCTION: STBC 0x005523a0 _$E369
+// FUNCTION: STBC 0x005523b0 _$E374
+// FUNCTION: STBC 0x005523c0 _$E373
+// FUNCTION: STBC 0x005523d0 _$E378
+// FUNCTION: STBC 0x005523e0 _$E377
+// FUNCTION: STBC 0x005523f0 _$E382
+// FUNCTION: STBC 0x00552400 _$E381
 // FUNCTION: STBC 0x00552410 _$E141
 // FUNCTION: STBC 0x00552420 _$E140
-// FUNCTION: STBC 0x00552430 _$E387
-// FUNCTION: STBC 0x00552440 _$E386
+// FUNCTION: STBC 0x00552430 _$E386
+// FUNCTION: STBC 0x00552440 _$E385
 // FUNCTION: STBC 0x00552450 _$E146
 // FUNCTION: STBC 0x00552460 _$E145
-// FUNCTION: STBC 0x00552470 _$E391
-// FUNCTION: STBC 0x00552480 _$E390
-// FUNCTION: STBC 0x00552490 _$E395
-// FUNCTION: STBC 0x005524a0 _$E394
-// FUNCTION: STBC 0x005524b0 _$E399
-// FUNCTION: STBC 0x005524c0 _$E398
-// FUNCTION: STBC 0x005524d0 _$E403
-// FUNCTION: STBC 0x005524e0 _$E402
+// FUNCTION: STBC 0x00552470 _$E390
+// FUNCTION: STBC 0x00552480 _$E389
+// FUNCTION: STBC 0x00552490 _$E394
+// FUNCTION: STBC 0x005524a0 _$E393
+// FUNCTION: STBC 0x005524b0 _$E398
+// FUNCTION: STBC 0x005524c0 _$E397
+// FUNCTION: STBC 0x005524d0 _$E402
+// FUNCTION: STBC 0x005524e0 _$E401
 // FUNCTION: STBC 0x005524f0 _$E155
 // FUNCTION: STBC 0x00552500 _$E154
-// FUNCTION: STBC 0x00552510 _$E407
-// FUNCTION: STBC 0x00552520 _$E406
-// FUNCTION: STBC 0x00552530 _$E411
-// FUNCTION: STBC 0x00552540 _$E410
-// FUNCTION: STBC 0x00552550 _$E415
-// FUNCTION: STBC 0x00552560 _$E414
+// FUNCTION: STBC 0x00552510 _$E406
+// FUNCTION: STBC 0x00552520 _$E405
+// FUNCTION: STBC 0x00552530 _$E410
+// FUNCTION: STBC 0x00552540 _$E409
+// FUNCTION: STBC 0x00552550 _$E414
+// FUNCTION: STBC 0x00552560 _$E413
 // FUNCTION: STBC 0x00552570 _$E161
 // FUNCTION: STBC 0x00552580 _$E160
 // FUNCTION: STBC 0x00552590 _$E166
 // FUNCTION: STBC 0x005525a0 _$E165
 // FUNCTION: STBC 0x005525b0 _$E176
 // FUNCTION: STBC 0x005525c0 _$E175
-// FUNCTION: STBC 0x005525d0 _$E419
-// FUNCTION: STBC 0x005525e0 _$E418
+// FUNCTION: STBC 0x005525d0 _$E418
+// FUNCTION: STBC 0x005525e0 _$E417
 // FUNCTION: STBC 0x005525f0 _$E181
 // FUNCTION: STBC 0x00552600 _$E180
-// FUNCTION: STBC 0x00552610 _$E423
-// FUNCTION: STBC 0x00552620 _$E422
-// FUNCTION: STBC 0x00552630 _$E427
-// FUNCTION: STBC 0x00552640 _$E426
+// FUNCTION: STBC 0x00552610 _$E422
+// FUNCTION: STBC 0x00552620 _$E421
+// FUNCTION: STBC 0x00552630 _$E426
+// FUNCTION: STBC 0x00552640 _$E425
 // FUNCTION: STBC 0x00552650 _$E186
 // FUNCTION: STBC 0x00552660 _$E185
-// FUNCTION: STBC 0x00552670 _$E431
-// FUNCTION: STBC 0x00552680 _$E430
+// FUNCTION: STBC 0x00552670 _$E430
+// FUNCTION: STBC 0x00552680 _$E429
 // FUNCTION: STBC 0x00552690 _$E171
 // FUNCTION: STBC 0x005526a0 _$E170
-// FUNCTION: STBC 0x005526b0 _$E435
-// FUNCTION: STBC 0x005526c0 _$E434
-// FUNCTION: STBC 0x005526d0 _$E439
-// FUNCTION: STBC 0x005526e0 _$E438
+// FUNCTION: STBC 0x005526b0 _$E434
+// FUNCTION: STBC 0x005526c0 _$E433
+// FUNCTION: STBC 0x005526d0 _$E438
+// FUNCTION: STBC 0x005526e0 _$E437
 // FUNCTION: STBC 0x005526f0 _$E191
 // FUNCTION: STBC 0x00552700 _$E190
 // FUNCTION: STBC 0x00552710 _$E196
 // FUNCTION: STBC 0x00552720 _$E195
-// FUNCTION: STBC 0x00552730 _$E443
-// FUNCTION: STBC 0x00552740 _$E442
-// FUNCTION: STBC 0x00552750 _$E447
-// FUNCTION: STBC 0x00552760 _$E446
-// FUNCTION: STBC 0x00552770 _$E451
-// FUNCTION: STBC 0x00552780 _$E450
-// FUNCTION: STBC 0x00552790 _$E455
-// FUNCTION: STBC 0x005527a0 _$E454
-// FUNCTION: STBC 0x005527b0 _$E459
-// FUNCTION: STBC 0x005527c0 _$E458
-// FUNCTION: STBC 0x005527d0 _$E463
-// FUNCTION: STBC 0x005527e0 _$E462
-// FUNCTION: STBC 0x005527f0 _$E467
-// FUNCTION: STBC 0x00552800 _$E466
-// FUNCTION: STBC 0x00552810 _$E471
-// FUNCTION: STBC 0x00552820 _$E470
+// FUNCTION: STBC 0x00552730 _$E442
+// FUNCTION: STBC 0x00552740 _$E441
+// FUNCTION: STBC 0x00552750 _$E446
+// FUNCTION: STBC 0x00552760 _$E445
+// FUNCTION: STBC 0x00552770 _$E450
+// FUNCTION: STBC 0x00552780 _$E449
+// FUNCTION: STBC 0x00552790 _$E454
+// FUNCTION: STBC 0x005527a0 _$E453
+// FUNCTION: STBC 0x005527b0 _$E458
+// FUNCTION: STBC 0x005527c0 _$E457
+// FUNCTION: STBC 0x005527d0 _$E462
+// FUNCTION: STBC 0x005527e0 _$E461
+// FUNCTION: STBC 0x005527f0 _$E466
+// FUNCTION: STBC 0x00552800 _$E465
+// FUNCTION: STBC 0x00552810 _$E470
+// FUNCTION: STBC 0x00552820 _$E469
 // FUNCTION: STBC 0x00552830 _$E201
 // FUNCTION: STBC 0x00552840 _$E200
-// FUNCTION: STBC 0x00552850 _$E475
-// FUNCTION: STBC 0x00552860 _$E474
+// FUNCTION: STBC 0x00552850 _$E474
+// FUNCTION: STBC 0x00552860 _$E473
 // FUNCTION: STBC 0x00552870 _$E206
 // FUNCTION: STBC 0x00552880 _$E205
 // FUNCTION: STBC 0x00552890 _$E211
 // FUNCTION: STBC 0x005528a0 _$E210
-// FUNCTION: STBC 0x005528e0 _$E479
-// FUNCTION: STBC 0x005528f0 _$E478
-// FUNCTION: STBC 0x00552900 _$E484
-// FUNCTION: STBC 0x00552910 _$E483
-// FUNCTION: STBC 0x00552920 _$E488
-// FUNCTION: STBC 0x00552930 _$E487
+// FUNCTION: STBC 0x005528e0 _$E478
+// FUNCTION: STBC 0x005528f0 _$E477
+// FUNCTION: STBC 0x00552900 _$E483
+// FUNCTION: STBC 0x00552910 _$E482
+// FUNCTION: STBC 0x00552920 _$E487
+// FUNCTION: STBC 0x00552930 _$E486
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x005506f0 _$E494
-// FUNCTION: STBC 0x00550700 _$E490
-// FUNCTION: STBC 0x00550710 _$E493
-// FUNCTION: STBC 0x00550720 _$E491
+// FUNCTION: STBC 0x005506f0 _$E493
+// FUNCTION: STBC 0x00550700 _$E489
+// FUNCTION: STBC 0x00550710 _$E492
+// FUNCTION: STBC 0x00550720 _$E490
 
 // DATA: STBC 0x0098b0d8
 TGEventHandlerTable EngRepairPane::classHandlers;
@@ -238,7 +238,6 @@ assignments are tall enough for numRepairTeams buttons and one more.
 ================
 */
 // FUNCTION: STBC 0x00550770 ??0EngRepairPane@@QAE@MMH@Z
-// PARKED: x87 schedule: x87 instructions keep input order, and retail issues each AddChild's call setup (vtable load, pushes, this) before the indent's fld where ours hoists the fld; only extra copy levels in GetBottom (no fld/fstp evidence) delay it (98.2), the constant's and the sum's spellings give identical code
 EngRepairPane::EngRepairPane( float width, float height, int numRepairTeams ) : TGPane( width, height ) {
 	repairPane = this;
 	this->numRepairTeams = numRepairTeams;
@@ -268,23 +267,26 @@ EngRepairPane::EngRepairPane( float width, float height, int numRepairTeams ) : 
 	waitingLabel->Layout();
 	destroyedLabel->Layout();
 
-	repairArea->Resize( width, ( DEFAULT_ST_INDENT_VERT * 2.0f + repairLabel->GetHeight() ) * ( numRepairTeams + 1 ), false );
+	// MATCH-PENDING: R17, the parentheses around the doubled indents, the doubled pixel heights and the AddChild sums: only the schedule shows them.
+	// They are heavy, and we are not sure they are the original's writing: a macro for "below this item plus an indent"
+	// would leave the same code, but nothing in retail names one. Read them as a stand-in, not as the file's style.
+	repairArea->Resize( width, ( ( DEFAULT_ST_INDENT_VERT * 2.0f ) + repairLabel->GetHeight() ) * ( numRepairTeams + 1 ), false );
 
 	TGIcon *divider = new TGIcon( GraphicsModeInfo::GetCurrentMode()->GetLcarsString(), 200, (NiColorA *)&NiColorA::WHITE );
 	TGIcon *divider2 = new TGIcon( GraphicsModeInfo::GetCurrentMode()->GetLcarsString(), 200, (NiColorA *)&NiColorA::WHITE );
-	divider->Resize( width, GraphicsModeInfo::GetCurrentMode()->GetPixelHeight() * 2.0f, false );
-	divider2->Resize( width, GraphicsModeInfo::GetCurrentMode()->GetPixelHeight() * 2.0f, false );
+	divider->Resize( width, ( GraphicsModeInfo::GetCurrentMode()->GetPixelHeight() * 2.0f ), false );
+	divider2->Resize( width, ( GraphicsModeInfo::GetCurrentMode()->GetPixelHeight() * 2.0f ), false );
 
 	waitingArea->Resize( width, height - repairArea->GetHeight() - repairLabel->GetHeight() - divider->GetHeight() - waitingLabel->GetHeight() - DEFAULT_ST_INDENT_VERT * 8.0f, false );
 
 	AddChild( repairLabel, 0.0f, 0.0f, false );
-	AddChild( repairArea, 0.0f, repairLabel->GetBottom() + DEFAULT_ST_INDENT_VERT * 2.0f, false );
-	AddChild( waitingLabel, 0.0f, repairArea->GetBottom() + DEFAULT_ST_INDENT_VERT * 4.0f, false );
-	AddChild( waitingArea, 0.0f, waitingLabel->GetBottom() + DEFAULT_ST_INDENT_VERT * 2.0f, false );
+	AddChild( repairArea, 0.0f, ( repairLabel->GetBottom() + ( DEFAULT_ST_INDENT_VERT * 2.0f ) ), false );
+	AddChild( waitingLabel, 0.0f, ( repairArea->GetBottom() + ( DEFAULT_ST_INDENT_VERT * 4.0f ) ), false );
+	AddChild( waitingArea, 0.0f, ( waitingLabel->GetBottom() + ( DEFAULT_ST_INDENT_VERT * 2.0f ) ), false );
 	AddChild( destroyedLabel, 0.0f, 0.0f, false );
 	AddChild( destroyedArea, 0.0f, 0.0f, false );
-	AddChild( divider, 0.0f, repairArea->GetBottom() + DEFAULT_ST_INDENT_VERT * 2.0f, false );
-	AddChild( divider2, 0.0f, waitingArea->GetBottom() + DEFAULT_ST_INDENT_VERT * 2.0f, false );
+	AddChild( divider, 0.0f, ( repairArea->GetBottom() + ( DEFAULT_ST_INDENT_VERT * 2.0f ) ), false );
+	AddChild( divider2, 0.0f, ( waitingArea->GetBottom() + ( DEFAULT_ST_INDENT_VERT * 2.0f ) ), false );
 	TGPane::SetFocus( repairArea, false );
 
 	g_kEventManager.AddBroadcastMethodHandler( ET_SET_PLAYER, this, "EngRepairPane::HandleSetPlayer", ANY_TARGET );
@@ -384,7 +386,6 @@ The lists and dividers take the pane's width.
 ================
 */
 // FUNCTION: STBC 0x00550f10
-// PARKED: schedule: the last divider's Resize pushes its slot before loading the vtable in retail; the call order and the four earlier Resizes are retail's, nothing left to spell differently
 void EngRepairPane::Resize( float width, float height, bool layout ) {
 	TGPane::Resize( width, height, false );
 	TGUIObject *repairArea = GetNthChild( REPAIR_AREA );
@@ -408,7 +409,6 @@ EngRepairPane::ArrangeChildren
 ================
 */
 // FUNCTION: STBC 0x00551000
-// PARKED: schedule: for the children reloaded from the frame retail loads the vtable before the fadd of the spacing, this build after; the ones kept in registers agree
 void EngRepairPane::ArrangeChildren( void ) {
 	TGUIObject *repairArea = GetNthChild( REPAIR_AREA );
 	TGParagraph *repairLabel = TGParagraph::Cast( GetNthChild( REPAIR_AREA_LABEL ) );
@@ -419,7 +419,8 @@ void EngRepairPane::ArrangeChildren( void ) {
 	TGIcon *divider = TGIcon::Cast( GetNthChild( DIVIDER ) );
 	TGIcon *divider2 = TGIcon::Cast( GetNthChild( DIVIDER_2 ) );
 
-	repairArea->Resize( repairArea->GetWidth(), ( repairLabel->GetHeight() + DEFAULT_ST_INDENT_VERT * 2.0f ) * ( numRepairTeams + 1 ), false );
+	// MATCH-PENDING: R17, the parentheses around the doubled indent, which only the schedule shows (as in the constructor)
+	repairArea->Resize( repairArea->GetWidth(), ( repairLabel->GetHeight() + ( DEFAULT_ST_INDENT_VERT * 2.0f ) ) * ( numRepairTeams + 1 ), false );
 	NiPoint2 size;
 	waitingArea->GetDesiredSize( &size );
 	waitingArea->Resize( waitingArea->GetWidth(), size.y, false );

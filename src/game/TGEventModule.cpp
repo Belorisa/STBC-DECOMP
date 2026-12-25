@@ -26,8 +26,8 @@
 #include "TGVoidPtrEvent.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x006d4d60 _$E453
-// FUNCTION: STBC 0x006d4d80 _$E452
+// FUNCTION: STBC 0x006d4d60 _$E452
+// FUNCTION: STBC 0x006d4d80 _$E451
 // FUNCTION: STBC 0x006d3bb0 _$E32
 // FUNCTION: STBC 0x006d3bc0 _$E29
 // FUNCTION: STBC 0x006d3bd0 _$E31
@@ -180,8 +180,8 @@
 // FUNCTION: STBC 0x006d44e0 _$E200
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x006d44f0 _$E445
-// FUNCTION: STBC 0x006d4500 _$E442
+// FUNCTION: STBC 0x006d44f0 _$E444
+// FUNCTION: STBC 0x006d4500 _$E441
 
 // DATA: STBC 0x00998260
 TGEventModule eventModule;		// invented name

@@ -79,6 +79,18 @@ public:
 	// (docs/c2-backend.md, "Scheduling": memory dependences); shown by the
 	// schedule alone, so it stays MATCH-PENDING (docs/rulings.md).
 	WarpEngineSubsystem *	GetWarpEngineSubsystem( void ) { return warpEngineSubsystem; }
+	// The getters below are (invented) on this class, under ShipClass's SWIG names: GetChecksum's registers fit them.
+	PowerSubsystem *	GetPowerSubsystem( void ) { return powerSubsystem; }
+	TorpedoSystem *	GetTorpedoSystem( void ) { return torpedoSystem; }
+	PhaserSystem *	GetPhaserSystem( void ) { return phaserSystem; }
+	PulseWeaponSystem *	GetPulseWeaponSystem( void ) { return pulseWeaponSystem; }
+	ShieldClass *	GetShields( void ) { return shields; }
+	HullClass *	GetHull( void ) { return hull; }
+	SensorSubsystem *	GetSensorSubsystem( void ) { return sensorSubsystem; }
+	ImpulseEngineSubsystem *	GetImpulseEngineSubsystem( void ) { return impulseEngineSubsystem; }
+	TractorBeamSystem *	GetTractorBeamSystem( void ) { return tractorBeamSystem; }
+	RepairSubsystem *	GetRepairSubsystem( void ) { return repairSubsystem; }
+	CloakingSubsystem *	GetCloakingSubsystem( void ) { return cloakingSubsystem; }
 
 	NiTList<ShipSubsystem *>	list;		// 0x04 every subsystem (invented name)
 	NiTList<ShipSubsystem *>	updateList;	// 0x1C (name invented) the subsystems ShipClass::UpdateSubsystems steps on the update interval: those that are no weapon system, weapon, warp engines or cloak (ShipClass::AddSubsystem 0x5B3E50)

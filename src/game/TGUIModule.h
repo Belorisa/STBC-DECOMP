@@ -79,7 +79,9 @@ public:
 	static float	PixelAlignValue( float value, bool horizontal = true ) {
 						int pixels;
 						if ( horizontal ) {
-							float width = g_kIconManager.GetScreenWidth();
+							// The parentheses are (invented): retail copies the width through
+							// fld/fstp (RadarScope::Update, 0x5442C6).
+							float width = ( g_kIconManager.GetScreenWidth() );
 							pixels = (int)( width * value + ( value < 0.0f ? -0.5f : 0.5f ) );
 							if ( pixels == 0 ) {
 								return 0.0f;
@@ -140,7 +142,6 @@ height across its height.
 ================
 */
 // FUNCTION: STBC 0x005cb6a0 ?PixelAlignRect@TGUIModule@@SA?AVTGRect@@ABV2@@Z @game/AppWrap
-// DRAFT: x87 schedule: retail loads both screen sizes onto the x87 stack first and stores the height from there; this build copies the height through eax and multiplies with the value on top
 inline TGRect TGUIModule::PixelAlignRect( const TGRect &rect ) {
 	TGRect aligned;
 	float width = g_kIconManager.GetScreenWidth();

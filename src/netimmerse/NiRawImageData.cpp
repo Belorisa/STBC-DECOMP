@@ -1175,7 +1175,6 @@ NiRawImageData::GetViewerStrings
 ================
 */
 // FUNCTION: STBC 0x7E0590
-// PARKED: inline budget: retail expands NiTArray::SetAt for the last two Adds and calls SetSize out of line; this build calls SetAt for the palette string
 void NiRawImageData::GetViewerStrings( NiTArray<char *> *strings ) {
 	NiObject::GetViewerStrings( strings );
 	strings->Add( NiGetViewerString( rtti.GetName() ) );

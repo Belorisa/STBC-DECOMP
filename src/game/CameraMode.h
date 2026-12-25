@@ -255,6 +255,9 @@ public:
 	NiPoint3		GetLaggedPosition( float lag );
 	NiMatrix3		GetLaggedRotation( float lag );
 
+	// (invented)
+	long			GetObjectID( void ) { return objectID; }
+
 	static bool		IsRedundant( CameraLagSample *previous, CameraLagSample *sample, CameraLagSample *next );
 	static NiPoint3	InterpolatePosition( CameraLagSample *from, CameraLagSample *to, float time );
 	static NiQuaternion	InterpolateRotation( CameraLagSample *from, CameraLagSample *to, float time );

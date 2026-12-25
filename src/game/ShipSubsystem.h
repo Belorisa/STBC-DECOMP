@@ -99,10 +99,15 @@ public:
 
 	// Adds the time and, once UPDATE_INTERVAL has accumulated, updates the
 	// subsystem for the whole intervals in it (invented name). The time is a
-	// double: both inlined sites (WeaponSystem::Update, ShipClass::UpdateSubsystems)
-	// add a converted addend, loading the member before it (fld member; fadd
-	// time), where a float addend is loaded first.
+	// double: WeaponSystem::Update, where it is inlined, adds a converted
+	// addend, loading the member before it (fld member; fadd time), where a
+	// float addend is loaded first.
 	void			TimeSlicedUpdate( double deltaTime );
+
+	// ShipClass::UpdateSubsystems adds the time through these: retail loads the
+	// member before the parameter there, where a direct += loads the parameter first.
+	float			GetTimeSinceUpdate( void ) const { return timeSinceUpdate; }	// (invented)
+	void			SetTimeSinceUpdate( float time ) { timeSinceUpdate = time; }	// (invented)
 
 	SubsystemProperty *	GetProperty( void ) { return property; }
 	ShipClass *		GetParentShip( void ) { return parentShip; }
@@ -114,15 +119,18 @@ public:
 	// local or a value wrapper give the same code, so its spelling is unknown.
 	// FUNCTION: STBC 0x00521fe0 ?GetCondition@ShipSubsystem@@QAEMXZ @game/STFillGauge
 	float			GetCondition( void ) { float value = condition; return value; }
-	// The named local is (invented), as GetCondition's: retail's callers
-	// (ShipSubsystem::IsDisabled, PhaserBank::Update) copy it through fld/fstp.
+	// The parentheses are (invented): retail's callers (ShipSubsystem::IsDisabled,
+	// PhaserBank::Update) copy the value through fld/fstp, and PhaserBank::CalculateDamage
+	// (0x572ACB) loads a weapon's own percentage before its parent's; the registers of
+	// the weapons' CanFire functions (0x575205, 0x57D853, 0x57F2B2) need them too.
 	// FUNCTION: STBC 0x00521ff0 ?GetConditionPercentage@ShipSubsystem@@QAEMXZ @game/STFillGauge
-	float			GetConditionPercentage( void ) { float value = conditionPercentage; return value; }
+	float			GetConditionPercentage( void ) { return ( conditionPercentage ); }
 	// The named local is (invented), as GetCondition's: PoweredSubsystem::Update
 	// copies the length through fld/fstp.
 	float			GetLastUpdateLength( void ) { float length = lastUpdateLength; return length; }
 	bool			IsInvincible( void ) { return invincible; }
 	NiPoint3		GetDamagePoint( void ) { return damagePoint; }
+	unsigned short *	GetDamageCell( void ) { return damageCell; }	// (invented)
 	FloatRangeWatcher *	GetConditionWatcher( void ) { return &conditionWatcher; }
 	FloatRangeWatcher *	GetCombinedPercentageWatcher( void ) { return &combinedPercentageWatcher; }
 
@@ -170,9 +178,7 @@ protected:
 	// The cell of the ship's damage volume the damage point lies in, 0xFFFF
 	// at first (ShipClass::RecordDamageCells sets it, FindBrokenSubsystems
 	// tests it; names invented).
-	unsigned short	damageCellX;			// 0x28
-	unsigned short	damageCellY;			// 0x2A
-	unsigned short	damageCellZ;			// 0x2C
+	unsigned short	damageCell[3];			// 0x28
 	float			condition;				// 0x30
 	float			conditionPercentage;	// 0x34 condition / max condition
 	float			combinedConditionPercentage;	// 0x38 with the children's

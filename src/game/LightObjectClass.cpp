@@ -528,7 +528,8 @@ NiLight *LightObjectClass::CreateNiDirectionalLight( float red, float green, flo
 		}
 	}
 	NiDirectionalLight *light = new NiDirectionalLight;
-	// MATCH-PENDING: R17, exact only through the invented GetUnitTurnBetween: retail's out-of-line UnitCross, Dot and NiACos beside an expanded axis copy need them one inline level down; no evidence names the helper
+	// An inline level is proven here: retail calls Dot (cost 54, 0x4333C8) and then expands
+	// operator== (60, 0x4333E1); the top-level budget never rises (GetUnitTurnBetween, name and extent invented).
 	NiPoint3 axis;
 	float turn;
 	GetUnitTurnBetween( turn, axis, NiPoint3( 1.0f, 0.0f, 0.0f ), NiPoint3( directionX, directionY, directionZ ) );

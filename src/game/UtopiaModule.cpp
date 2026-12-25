@@ -241,134 +241,134 @@
 // FUNCTION: STBC 0x00439d70 _$E216
 // FUNCTION: STBC 0x00439d80 _$E224
 // FUNCTION: STBC 0x00439d90 _$E223
-// FUNCTION: STBC 0x00439da0 _$E592
-// FUNCTION: STBC 0x00439db0 _$E591
-// FUNCTION: STBC 0x00439dc0 _$E596
-// FUNCTION: STBC 0x00439dd0 _$E595
+// FUNCTION: STBC 0x00439da0 _$E590
+// FUNCTION: STBC 0x00439db0 _$E589
+// FUNCTION: STBC 0x00439dc0 _$E594
+// FUNCTION: STBC 0x00439dd0 _$E593
 // FUNCTION: STBC 0x00439de0 _$E135
 // FUNCTION: STBC 0x00439df0 _$E134
-// FUNCTION: STBC 0x00439e00 _$E319
-// FUNCTION: STBC 0x00439e10 _$E318
-// FUNCTION: STBC 0x00439e20 _$E323
-// FUNCTION: STBC 0x00439e30 _$E322
-// FUNCTION: STBC 0x00439e40 _$E327
-// FUNCTION: STBC 0x00439e50 _$E326
-// FUNCTION: STBC 0x00439e60 _$E334
-// FUNCTION: STBC 0x00439e70 _$E333
-// FUNCTION: STBC 0x00439e80 _$E371
-// FUNCTION: STBC 0x00439e90 _$E370
-// FUNCTION: STBC 0x00439ea0 _$E377
-// FUNCTION: STBC 0x00439eb0 _$E376
-// FUNCTION: STBC 0x00439ec0 _$E408
-// FUNCTION: STBC 0x00439ed0 _$E407
-// FUNCTION: STBC 0x00439ee0 _$E412
-// FUNCTION: STBC 0x00439ef0 _$E411
-// FUNCTION: STBC 0x00439f00 _$E338
-// FUNCTION: STBC 0x00439f10 _$E337
-// FUNCTION: STBC 0x00439f20 _$E342
-// FUNCTION: STBC 0x00439f30 _$E341
-// FUNCTION: STBC 0x00439f40 _$E600
-// FUNCTION: STBC 0x00439f50 _$E599
-// FUNCTION: STBC 0x00439f60 _$E604
-// FUNCTION: STBC 0x00439f70 _$E603
-// FUNCTION: STBC 0x00439f80 _$E422
-// FUNCTION: STBC 0x00439f90 _$E421
-// FUNCTION: STBC 0x00439fa0 _$E608
-// FUNCTION: STBC 0x00439fb0 _$E607
-// FUNCTION: STBC 0x00439fc0 _$E612
-// FUNCTION: STBC 0x00439fd0 _$E611
-// FUNCTION: STBC 0x00439fe0 _$E616
-// FUNCTION: STBC 0x00439ff0 _$E615
+// FUNCTION: STBC 0x00439e00 _$E318
+// FUNCTION: STBC 0x00439e10 _$E317
+// FUNCTION: STBC 0x00439e20 _$E322
+// FUNCTION: STBC 0x00439e30 _$E321
+// FUNCTION: STBC 0x00439e40 _$E326
+// FUNCTION: STBC 0x00439e50 _$E325
+// FUNCTION: STBC 0x00439e60 _$E333
+// FUNCTION: STBC 0x00439e70 _$E332
+// FUNCTION: STBC 0x00439e80 _$E369
+// FUNCTION: STBC 0x00439e90 _$E368
+// FUNCTION: STBC 0x00439ea0 _$E375
+// FUNCTION: STBC 0x00439eb0 _$E374
+// FUNCTION: STBC 0x00439ec0 _$E406
+// FUNCTION: STBC 0x00439ed0 _$E405
+// FUNCTION: STBC 0x00439ee0 _$E410
+// FUNCTION: STBC 0x00439ef0 _$E409
+// FUNCTION: STBC 0x00439f00 _$E337
+// FUNCTION: STBC 0x00439f10 _$E336
+// FUNCTION: STBC 0x00439f20 _$E341
+// FUNCTION: STBC 0x00439f30 _$E340
+// FUNCTION: STBC 0x00439f40 _$E598
+// FUNCTION: STBC 0x00439f50 _$E597
+// FUNCTION: STBC 0x00439f60 _$E602
+// FUNCTION: STBC 0x00439f70 _$E601
+// FUNCTION: STBC 0x00439f80 _$E420
+// FUNCTION: STBC 0x00439f90 _$E419
+// FUNCTION: STBC 0x00439fa0 _$E606
+// FUNCTION: STBC 0x00439fb0 _$E605
+// FUNCTION: STBC 0x00439fc0 _$E610
+// FUNCTION: STBC 0x00439fd0 _$E609
+// FUNCTION: STBC 0x00439fe0 _$E614
+// FUNCTION: STBC 0x00439ff0 _$E613
 // FUNCTION: STBC 0x0043a000 _$E140
 // FUNCTION: STBC 0x0043a010 _$E139
-// FUNCTION: STBC 0x0043a020 _$E620
-// FUNCTION: STBC 0x0043a030 _$E619
+// FUNCTION: STBC 0x0043a020 _$E618
+// FUNCTION: STBC 0x0043a030 _$E617
 // FUNCTION: STBC 0x0043a040 _$E145
 // FUNCTION: STBC 0x0043a050 _$E144
-// FUNCTION: STBC 0x0043a060 _$E624
-// FUNCTION: STBC 0x0043a070 _$E623
-// FUNCTION: STBC 0x0043a080 _$E628
-// FUNCTION: STBC 0x0043a090 _$E627
-// FUNCTION: STBC 0x0043a0a0 _$E632
-// FUNCTION: STBC 0x0043a0b0 _$E631
-// FUNCTION: STBC 0x0043a0c0 _$E636
-// FUNCTION: STBC 0x0043a0d0 _$E635
+// FUNCTION: STBC 0x0043a060 _$E622
+// FUNCTION: STBC 0x0043a070 _$E621
+// FUNCTION: STBC 0x0043a080 _$E626
+// FUNCTION: STBC 0x0043a090 _$E625
+// FUNCTION: STBC 0x0043a0a0 _$E630
+// FUNCTION: STBC 0x0043a0b0 _$E629
+// FUNCTION: STBC 0x0043a0c0 _$E634
+// FUNCTION: STBC 0x0043a0d0 _$E633
 // FUNCTION: STBC 0x0043a0e0 _$E150
 // FUNCTION: STBC 0x0043a0f0 _$E149
-// FUNCTION: STBC 0x0043a100 _$E640
-// FUNCTION: STBC 0x0043a110 _$E639
-// FUNCTION: STBC 0x0043a120 _$E644
-// FUNCTION: STBC 0x0043a130 _$E643
-// FUNCTION: STBC 0x0043a140 _$E648
-// FUNCTION: STBC 0x0043a150 _$E647
+// FUNCTION: STBC 0x0043a100 _$E638
+// FUNCTION: STBC 0x0043a110 _$E637
+// FUNCTION: STBC 0x0043a120 _$E642
+// FUNCTION: STBC 0x0043a130 _$E641
+// FUNCTION: STBC 0x0043a140 _$E646
+// FUNCTION: STBC 0x0043a150 _$E645
 // FUNCTION: STBC 0x0043a160 _$E156
 // FUNCTION: STBC 0x0043a170 _$E155
 // FUNCTION: STBC 0x0043a180 _$E161
 // FUNCTION: STBC 0x0043a190 _$E160
 // FUNCTION: STBC 0x0043a1a0 _$E171
 // FUNCTION: STBC 0x0043a1b0 _$E170
-// FUNCTION: STBC 0x0043a1c0 _$E652
-// FUNCTION: STBC 0x0043a1d0 _$E651
+// FUNCTION: STBC 0x0043a1c0 _$E650
+// FUNCTION: STBC 0x0043a1d0 _$E649
 // FUNCTION: STBC 0x0043a1e0 _$E176
 // FUNCTION: STBC 0x0043a1f0 _$E175
-// FUNCTION: STBC 0x0043a200 _$E656
-// FUNCTION: STBC 0x0043a210 _$E655
-// FUNCTION: STBC 0x0043a220 _$E660
-// FUNCTION: STBC 0x0043a230 _$E659
+// FUNCTION: STBC 0x0043a200 _$E654
+// FUNCTION: STBC 0x0043a210 _$E653
+// FUNCTION: STBC 0x0043a220 _$E658
+// FUNCTION: STBC 0x0043a230 _$E657
 // FUNCTION: STBC 0x0043a240 _$E181
 // FUNCTION: STBC 0x0043a250 _$E180
-// FUNCTION: STBC 0x0043a260 _$E664
-// FUNCTION: STBC 0x0043a270 _$E663
+// FUNCTION: STBC 0x0043a260 _$E662
+// FUNCTION: STBC 0x0043a270 _$E661
 // FUNCTION: STBC 0x0043a280 _$E166
 // FUNCTION: STBC 0x0043a290 _$E165
-// FUNCTION: STBC 0x0043a2a0 _$E668
-// FUNCTION: STBC 0x0043a2b0 _$E667
-// FUNCTION: STBC 0x0043a2c0 _$E672
-// FUNCTION: STBC 0x0043a2d0 _$E671
+// FUNCTION: STBC 0x0043a2a0 _$E666
+// FUNCTION: STBC 0x0043a2b0 _$E665
+// FUNCTION: STBC 0x0043a2c0 _$E670
+// FUNCTION: STBC 0x0043a2d0 _$E669
 // FUNCTION: STBC 0x0043a2e0 _$E186
 // FUNCTION: STBC 0x0043a2f0 _$E185
 // FUNCTION: STBC 0x0043a300 _$E191
 // FUNCTION: STBC 0x0043a310 _$E190
-// FUNCTION: STBC 0x0043a320 _$E676
-// FUNCTION: STBC 0x0043a330 _$E675
-// FUNCTION: STBC 0x0043a340 _$E680
-// FUNCTION: STBC 0x0043a350 _$E679
-// FUNCTION: STBC 0x0043a360 _$E684
-// FUNCTION: STBC 0x0043a370 _$E683
-// FUNCTION: STBC 0x0043a380 _$E688
-// FUNCTION: STBC 0x0043a390 _$E687
-// FUNCTION: STBC 0x0043a3a0 _$E692
-// FUNCTION: STBC 0x0043a3b0 _$E691
-// FUNCTION: STBC 0x0043a3c0 _$E696
-// FUNCTION: STBC 0x0043a3d0 _$E695
-// FUNCTION: STBC 0x0043a3e0 _$E700
-// FUNCTION: STBC 0x0043a3f0 _$E699
-// FUNCTION: STBC 0x0043a400 _$E704
-// FUNCTION: STBC 0x0043a410 _$E703
+// FUNCTION: STBC 0x0043a320 _$E674
+// FUNCTION: STBC 0x0043a330 _$E673
+// FUNCTION: STBC 0x0043a340 _$E678
+// FUNCTION: STBC 0x0043a350 _$E677
+// FUNCTION: STBC 0x0043a360 _$E682
+// FUNCTION: STBC 0x0043a370 _$E681
+// FUNCTION: STBC 0x0043a380 _$E686
+// FUNCTION: STBC 0x0043a390 _$E685
+// FUNCTION: STBC 0x0043a3a0 _$E690
+// FUNCTION: STBC 0x0043a3b0 _$E689
+// FUNCTION: STBC 0x0043a3c0 _$E694
+// FUNCTION: STBC 0x0043a3d0 _$E693
+// FUNCTION: STBC 0x0043a3e0 _$E698
+// FUNCTION: STBC 0x0043a3f0 _$E697
+// FUNCTION: STBC 0x0043a400 _$E702
+// FUNCTION: STBC 0x0043a410 _$E701
 // FUNCTION: STBC 0x0043a420 _$E196
 // FUNCTION: STBC 0x0043a430 _$E195
-// FUNCTION: STBC 0x0043a440 _$E708
-// FUNCTION: STBC 0x0043a450 _$E707
+// FUNCTION: STBC 0x0043a440 _$E706
+// FUNCTION: STBC 0x0043a450 _$E705
 // FUNCTION: STBC 0x0043a460 _$E201
 // FUNCTION: STBC 0x0043a470 _$E200
 // FUNCTION: STBC 0x0043a480 _$E206
 // FUNCTION: STBC 0x0043a490 _$E205
-// FUNCTION: STBC 0x0043a9d0 _$E712
-// FUNCTION: STBC 0x0043a9e0 _$E711
-// FUNCTION: STBC 0x0043a9f0 _$E717
-// FUNCTION: STBC 0x0043aa00 _$E716
-// FUNCTION: STBC 0x0043aa10 _$E721
-// FUNCTION: STBC 0x0043aa20 _$E720
-// FUNCTION: STBC 0x0043aa30 _$E725
-// FUNCTION: STBC 0x0043aa40 _$E724
-// FUNCTION: STBC 0x0043aa50 _$E729
-// FUNCTION: STBC 0x0043aa60 _$E728
+// FUNCTION: STBC 0x0043a9d0 _$E710
+// FUNCTION: STBC 0x0043a9e0 _$E709
+// FUNCTION: STBC 0x0043a9f0 _$E715
+// FUNCTION: STBC 0x0043aa00 _$E714
+// FUNCTION: STBC 0x0043aa10 _$E719
+// FUNCTION: STBC 0x0043aa20 _$E718
+// FUNCTION: STBC 0x0043aa30 _$E723
+// FUNCTION: STBC 0x0043aa40 _$E722
+// FUNCTION: STBC 0x0043aa50 _$E727
+// FUNCTION: STBC 0x0043aa60 _$E726
 
 // The first event type GetNextEventType hands out, and the number of
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00447310 _$E744
-// FUNCTION: STBC 0x00447330 _$E743
+// FUNCTION: STBC 0x00447310 _$E742
+// FUNCTION: STBC 0x00447330 _$E741
 // types it cycles through.
 #define FIRST_MODULE_EVENT_TYPE		0x80110D	// invented name
 #define NUM_MODULE_EVENT_TYPES		0x4000		// invented name
@@ -543,10 +543,10 @@ float UtopiaModule::gameUnitConversionFactor = 0.175f;
 char *UtopiaModule::gameVersion = "60";
 
 // g_kUtopiaModule's construction and its destruction at exit.
-// FUNCTION: STBC 0x0043aa70 _$E734
-// FUNCTION: STBC 0x0043aa80 _$E731
-// FUNCTION: STBC 0x0043aa90 _$E733
-// FUNCTION: STBC 0x0043aaa0 _$E732
+// FUNCTION: STBC 0x0043aa70 _$E732
+// FUNCTION: STBC 0x0043aa80 _$E729
+// FUNCTION: STBC 0x0043aa90 _$E731
+// FUNCTION: STBC 0x0043aaa0 _$E730
 // DATA: STBC 0x0097fa00
 UtopiaModule g_kUtopiaModule;
 
@@ -820,10 +820,10 @@ the reticles and the game.
 ================
 */
 // FUNCTION: STBC 0x0043b790
-// DRAFT: retail copies the game time into its local through fld/fstp before the frame-step compare; this source copies it with integer moves after it, and the register choices that follow differ
 void UtopiaModule::UpdateWindows( void ) {
+	// The parentheses are (invented): retail copies the time through fld/fstp (0x43B7B2).
+	float gameTime = ( GetGameTime() );
 	float frameStep = UtopiaApp::GetApp()->GetGameFrameStep();
-	float gameTime = GetGameTime();
 	TopWindow *top = TopWindow::GetTopWindow();
 	MainWindow *bridge = top->FindMainWindow( MWT_BRIDGE );
 	MainWindow *tactical = top->FindMainWindow( MWT_TACTICAL );
@@ -2615,7 +2615,6 @@ UtopiaModule::AddStateFunctions
 ================
 */
 // FUNCTION: STBC 0x00443080
-// DRAFT: inline budget: retail calls AddTail out of line for both TGPoint3 entries; this source still expands the get-state one
 void UtopiaModule::AddStateFunctions( void ) {
 	PyEmbed::AddGetStateFunction( ArtificialIntelligence_SaveInstance, "ArtificialIntelligence" );
 	PyEmbed::AddSetStateFunction( ArtificialIntelligence_LoadInstance, "ArtificialIntelligence" );
@@ -2837,7 +2836,7 @@ ET_GAME_SAVED either way.
 ================
 */
 // FUNCTION: STBC 0x00443ac0
-// DRAFT: same calls; retail keeps this in a frame slot (ours in a register, 4 bytes less frame)
+// PARKED: register: statements, calls and branches agree; retail cuts this into pieces (ebp for the writes, edi from 0x444257, a load per block of the clean-up) and keeps its frame slot, here it stays in ebp to the end, which costs a reload with its jmp before file.Close() and shares the slot
 void UtopiaModule::ProcessSave( void ) {
 	if ( saveToFileName == NULL ) {
 		return;
@@ -2872,7 +2871,8 @@ void UtopiaModule::ProcessSave( void ) {
 			}
 		}
 
-		sprintf( text, "Object in map: ID %d Type %d Name %s\n", object->GetObjID(), object->GetObjType(), object->GetClassName() );
+		char *className = object->GetClassName();
+		sprintf( text, "Object in map: ID %d Type %d Name %s\n", object->GetObjID(), object->GetObjType(), className );
 		TGObject::Log( text );
 		object->GetClassName();	// BUG: redundant: the class name is fetched again and not used
 
@@ -3129,7 +3129,7 @@ what was read and offers to exit.
 ================
 */
 // FUNCTION: STBC 0x00444840
-// PARKED: register allocation: same calls, flow and frame size; retail keeps this in ebp and 0 in ebx (c2trace --regs: `this` pops with only ebx left, ebp taken by the binary search's `low` and `dialog`), so its byte tests keep 8 in bl, and its slots for the IDs, the resolution and the volume come in another order
+// PARKED: register, one frame slot: every instruction is retail's; the smart pointer GetRenderer returns has a slot of its own in retail (-0x210) and shares one here with the real time and the volume, which moves the file by 4 bytes
 void UtopiaModule::ProcessInternalLoad( void ) {
 	if ( internalLoadFileName == NULL ) {
 		return;
@@ -3138,10 +3138,11 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 	loading = true;
 	TGBufferedFileStream file( 0x100000 );
 	bool succeeded = false;
-	int resolution = 0;
 	long renderedSetID = 0;
 	long cameraID = 0;
+	int resolution = 0;
 	bool viewscreenOn = false;
+	float frameTime;
 	file.Open( internalLoadFileName, "rb" );
 	if ( file.GetErrorCode() == 0 ) {
 		// BUG: redundant: the log file's name is built, and never used
@@ -3164,11 +3165,19 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 			TGLocalizationDatabase *database = g_kLocalizationManager.Load( "data/TGL/Options.TGL", true );
 			dialog->Run( NULL, database->GetString( "Invalid Save File" ), database->GetString( "OK" ), NULL, NULL, NULL );
 			g_kLocalizationManager.Unload( database );
+			loading = false;
+			delete internalLoadFileName;
+			internalLoadFileName = NULL;
+			return;
 		} else if ( file.ReadFloat() != SAVE_VERSION ) {
 			ModalDialogWindow *dialog = (ModalDialogWindow *)TopWindow::GetTopWindow()->FindMainWindow( MWT_MODAL_DIALOG );
 			TGLocalizationDatabase *database = g_kLocalizationManager.Load( "data/TGL/Options.TGL", true );
 			dialog->Run( NULL, database->GetString( "Invalid Save Version" ), database->GetString( "OK" ), NULL, NULL, NULL );
 			g_kLocalizationManager.Unload( database );
+			loading = false;
+			delete internalLoadFileName;
+			internalLoadFileName = NULL;
+			return;
 		} else {
 			// The loading movie plays while the game is torn down.
 			g_kRootWindow.GetMouseCursor()->SetNotVisible( true );
@@ -3368,7 +3377,8 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
 			SetGameTime( file.ReadFloat() );
-			UtopiaApp::GetApp()->SetGameFrameTime( file.ReadFloat() );
+			frameTime = file.ReadFloat();
+			UtopiaApp::GetApp()->SetGameFrameTime( frameTime );
 			pauseCount = file.ReadLong();
 			resolution = file.ReadLong();
 			renderedSetID = file.ReadID();
@@ -3521,7 +3531,8 @@ fixedUpDone:
 			g_kRootWindow.Layout();
 			TopWindow *topWindow = TopWindow::GetTopWindow();
 			MainWindow *options = topWindow->FindMainWindow( MWT_OPTIONS );
-			if ( topWindow->FindMainWindow( MWT_CONSOLE )->IsVisible() ) {
+			MainWindow *console = topWindow->FindMainWindow( MWT_CONSOLE );
+			if ( console->IsVisible() ) {
 				topWindow->ToggleConsole();
 			}
 

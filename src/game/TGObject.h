@@ -112,7 +112,7 @@ public:
 	static void		ReleaseObjectTable( void );				// invented name
 	static void		RemoveAllObjects( void );				// invented name
 	static int		GetNumObjects( void );					// invented name
-	static void		ResetNextID( void );					// invented name
+	static long		ResetNextID( void );					// invented name
 	static void		OpenLogFile( const char *fileName );	// invented name
 	static void		CloseLogFile( void );					// invented name
 	static void		Log( const char *text );				// invented name

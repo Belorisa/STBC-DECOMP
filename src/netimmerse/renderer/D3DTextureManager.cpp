@@ -758,7 +758,6 @@ frame qualifies as the first candidate.
 ================
 */
 // FUNCTION: STBC 0x7D57F0
-// PARKED: loop optimisation: the debug NetImmerse 3.1's statements (AnimOnly 0x52FCA9); retail keeps the group live (its bucket base shifted per group, the group's count read through a pointer stepped down) where this build derives a trip count
 D3DTextureManager::_DPSetupTexture *D3DLRUTextureManager::FindTextureToEvict( int &low, int &high, bool any ) {
 	_DPSetupTexture *oldest = NULL;
 	while ( !groupCounts[currentStage][high] && high > low ) {
@@ -768,7 +767,7 @@ D3DTextureManager::_DPSetupTexture *D3DLRUTextureManager::FindTextureToEvict( in
 	while ( 1 ) {
 		for ( int group = high; group >= low; group-- ) {
 			if ( groupCounts[currentStage][group] ) {
-				int first = group * 16;
+				int first = group << 4;
 				int end = first + 16;
 				for ( int bucket = first; bucket < end; bucket++ ) {
 					_DPSetupTexture *entry = tables[currentStage][bucket];

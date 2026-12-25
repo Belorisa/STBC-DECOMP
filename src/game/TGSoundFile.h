@@ -36,6 +36,12 @@ public:
 	// A user lets go of the file of the name; the last one frees it.
 	static void		Release( char *fileName, TGSoundFile *file );
 
+	// The three getters are invented: TGSound::Load, the only reader outside
+	// the class, takes the values into registers before it pushes them.
+	unsigned int	GetSize( void ) { return size; }
+	void *			GetImage( void ) { return image; }
+	char *			GetFileName( void ) { return fileName; }
+
 	int				users;				// 0x00
 	unsigned int	size;				// 0x04 of the image
 	void *			image;				// 0x08 as AIL_file_read gives it

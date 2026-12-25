@@ -55,14 +55,14 @@
 // FUNCTION: STBC 0x006c4510 _$E36
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006c4760 _$E235
-// FUNCTION: STBC 0x006c4780 _$E234
+// FUNCTION: STBC 0x006c4760 _$E247
+// FUNCTION: STBC 0x006c4780 _$E246
 
 // Its construction and exit-time destruction.
-// FUNCTION: STBC 0x006c3200 _$E228
-// FUNCTION: STBC 0x006c3210 _$E225
-// FUNCTION: STBC 0x006c3220 _$E227
-// FUNCTION: STBC 0x006c3230 _$E226
+// FUNCTION: STBC 0x006c3200 _$E240
+// FUNCTION: STBC 0x006c3210 _$E237
+// FUNCTION: STBC 0x006c3220 _$E239
+// FUNCTION: STBC 0x006c3230 _$E238
 // DATA: STBC 0x009976b0
 TGModelManager g_kModelManager;
 

@@ -36,9 +36,15 @@ public:
 
 	// the vertex cached for the grid point, when it was set under the
 	// current stamp
+	// index is const: converting the caller's grid point to it is the one step
+	// that costs the callers' inline budgets a unit a call and leaves no
+	// instruction, which NiBezierTriangle::Refine, NiBezierRectangle::Refine
+	// and NiBezierCylinder::RefineStrip show; the points and the parameter are
+	// unsigned short in the debug copies (AnimOnly.exe 0x4E92DD, 0x4F4301,
+	// 0x4DFD51)
 	// (out of line at 0x838D90, the NiBezierTriangle unit's copy)
 	// FUNCTION: STBC 0x838D90 ?Get@NiBezierHash@@QAE_NGAAG@Z @netimmerse/NiBezierTriangle
-	bool					Get( unsigned short index, unsigned short &value ) {
+	bool					Get( const unsigned short index, unsigned short &value ) {
 								if ( hashTable[index].stamp != stamp ) {
 									return false;
 								}

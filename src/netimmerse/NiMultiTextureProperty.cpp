@@ -73,7 +73,6 @@ first decal maps.
 ================
 */
 // FUNCTION: STBC 0x802080
-// DRAFT: inline budget: retail calls SetSize out of line at all six sites and expands SetAt only for the glow and glow alpha slots; this build expands SetAt at the glow slot and SetSize at the decal slot
 NiMultiTextureProperty::NiMultiTextureProperty() : maps( 1, 1 ) {
 	maps.SetAtGrow( DARK_INDEX, NULL );
 	maps.SetAtGrow( DETAIL_INDEX, NULL );

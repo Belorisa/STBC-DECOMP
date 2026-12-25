@@ -63,6 +63,11 @@ public:
 							NiBinaryVoxelExtraData() {}
 
 	NiBinaryVoxelData *		GetVoxelData() const { return voxelData; }
+	// the voxel data's corners (name and both levels invented, from
+	// MetaVolumePolygonizer::SetVoxelData: the block is read once for the two
+	// corners, 0x4BF495, and only a copy two levels down leaves both corners'
+	// operator= out of line)
+	void					GetBounds( NiPoint3 &min, NiPoint3 &max ) const { voxelData->GetBounds( min, max ); }
 	void					SetVoxelData( NiBinaryVoxelData *voxelData_ ) { voxelData = voxelData_; }
 
 	// stream registration

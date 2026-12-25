@@ -292,6 +292,14 @@
 // DATA: STBC 0x9867A8 ?rtti@FlareController@@2VNiRTTI@@B
 const NiRTTI FlareController::rtti( "FlareController", &EffectController::rtti );
 
+// The textures of a sun and its flares when none are given (retail keeps
+// them in .rdata ahead of the unit's vtables, so they are constants; names
+// invented).
+// DATA: STBC 0x0088dae8
+static const char DEFAULT_SUN_TEXTURE[] = "data/Textures/SunBase.tga";
+// DATA: STBC 0x0088db04
+static const char DEFAULT_FLARE_TEXTURE[] = "data/Textures/Effects/SunFlaresOrange.tga";
+
 /*
 ================
 SunEffect::CreateSphere
@@ -304,10 +312,10 @@ vertex colours as emissive; otherwise a lit white NiTriShape.
 ================
 */
 // FUNCTION: STBC 0x004f06d0
-// DRAFT: inline budget: with the texture mode's three setters (retail's low byte 0xD2) the image NiPointer assignment goes out of line as in retail; the texture property's final release still expands its DecRefCount (0x40CFE0 in retail), which needs own cost 14 or more tuples lower (c2trace whatif own=-14 flips only it); the sphere loop's registers and slots differ
+// PARKED: control-flow: the fuzzy arm's assignment of sphere is written once per outcome of the new (0x4F0A8C and 0x4F0AA0), ours joins the two; and one address in the vertex copy has its registers swapped (0x4F0912)
 NiAVObject *SunEffect::CreateSphere( int rings, char *texture, bool fuzzy, float uTile, float vTile ) {
-	int numRows = rings * 8;
 	int numColumns = rings * 16;
+	int numRows = rings * 8;
 	int numVertices = numRows * numColumns;
 	int numTriangles = ( numColumns * 2 - 2 ) * ( numRows - 1 );
 
@@ -336,15 +344,15 @@ NiAVObject *SunEffect::CreateSphere( int rings, char *texture, bool fuzzy, float
 			float sinTheta = (float)sin( theta );
 			normals[vertex] = NiPoint3( sinTheta * sinPhi, (float)cos( theta ) * sinPhi, cosPhi );
 			vertices[vertex] = normals[vertex];
-			textures[vertex].y = v;
-			textures[vertex].x = column / (float)( numColumns - 1 ) * uTile;
+			textures[vertex] = NiPoint2( column / (float)( numColumns - 1 ) * uTile, v );
 			if ( row > 0 && column > 0 ) {
+				int above = vertex - numColumns;
 				triangles[index++] = vertex;
 				triangles[index++] = vertex - 1;
-				triangles[index++] = vertex - numColumns;
-				triangles[index++] = vertex - numColumns;
+				triangles[index++] = above;
+				triangles[index++] = above;
 				triangles[index++] = vertex - 1;
-				triangles[index++] = vertex - numColumns - 1;
+				triangles[index++] = above - 1;
 			}
 			theta += thetaStep;
 		}
@@ -369,13 +377,13 @@ NiAVObject *SunEffect::CreateSphere( int rings, char *texture, bool fuzzy, float
 
 	if ( fuzzy ) {
 		NiVertexColorProperty *vertexColor = new NiVertexColorProperty;
-		vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_EMISSIVE );
 		vertexColor->SetLightingMode( NiVertexColorProperty::LIGHTING_E );
+		vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_EMISSIVE );
 		sphere->AttachProperty( vertexColor );
 	} else {
 		NiVertexColorProperty *vertexColor = new NiVertexColorProperty;
-		vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_IGNORE );
 		vertexColor->SetLightingMode( NiVertexColorProperty::LIGHTING_E );
+		vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_IGNORE );
 		sphere->AttachProperty( vertexColor );
 		NiMaterialProperty *material = new NiMaterialProperty;
 		material->SetEmittance( NiColor::WHITE );
@@ -494,17 +502,15 @@ behind them.
 ================
 */
 // FUNCTION: STBC 0x004f1b70
-// PARKED: inline budget: with the particle-count test unbraced the last AttachProperty is expanded and the z-buffer SetBit called as retail; retail also calls NiPointer's constructor (0x42FD00) out of line at the first of the last three properties (c2trace [11.1]), which needs one more free site after the last AttachProperty
 void FlareController::CreateTarget( char *textureAnimName ) {
+	// MATCH-PENDING: R17, the animation comes from the invented TextureAnimManager::GetContainer( name ) that returns it: only the inline budget shows it
 	if ( numParticles <= 0 ) {
 		AllocateParticles();
 		if ( numParticles <= 0 )
 			return;
 	}
 
-	TextureAnimContainer *container = NULL;
-	g_kTextureAnimManager.GetContainer( textureAnimName, container );
-	textureAnim = container;
+	textureAnim = g_kTextureAnimManager.GetContainer( textureAnimName );
 
 	TriShapeOrientedParticles *particles = new TriShapeOrientedParticles( numParticles, false, true, GetFlareData()->dimensionKeys.GetCount() > 1, true );
 
@@ -711,7 +717,7 @@ void FlareController::UpdateFlare( int index, float time, float deltaTime, float
 	tracks[index]->GetFrameCorners( frame, &textures[index * 4] );
 	if ( dimensions ) {
 		int count = GetFlareData()->dimensionKeys.GetCount();
-		NiLinPosKey *key = GetFlareData()->dimensionKeys.keys;
+		NiLinPosKey *key = GetFlareData()->dimensionKeys.GetKeys();
 		int i;
 		for ( i = 0; i < count; i++ ) {
 			if ( key[i].GetTime() > lifeFraction ) {
@@ -998,10 +1004,9 @@ FlareController sends the flares out from the sphere.
 ================
 */
 // FUNCTION: STBC 0x004f2ec0
-// DRAFT: inline budget: retail calls IsKindOf and the two ~NiPointer DecRefCounts out of line for the alpha cast; c2trace --whatif: 5 or 6 more top-level inline sites after the casts flip exactly those three
 NiAVObject *SunEffect::Create( char *baseTexture, char *flareTexture, float outerRadius, float radius ) {
-	char *texture = "data/Textures/SunBase.tga";
-	if ( baseTexture != NULL ) {
+	char *texture = (char *)DEFAULT_SUN_TEXTURE;
+	if ( baseTexture ) {
 		texture = baseTexture;
 	}
 
@@ -1012,16 +1017,12 @@ NiAVObject *SunEffect::Create( char *baseTexture, char *flareTexture, float oute
 
 	float scale = radius / outerRadius;
 	sphere = CreateSphere( 2, texture, false, 8.0f, 4.0f );
-	if ( scale > 0.0f ) {
-		sphere->SetScale( scale );
-	} else {
-		sphere->SetScale( -scale );
-	}
+	sphere->SetScale( scale );
 	flareNode->AttachChild( sphere, false );
 
-	NiAlphaProperty *alpha = NiDynamicCast( NiAlphaProperty, sphere->GetProperty( NiAlphaProperty::ALPHA ) );
+	NiAlphaProperty *alpha = NiDynamicCast( NiAlphaProperty, sphere->GetProperty( NiAlphaProperty::GetType() ) );
 	alpha->SetAlphaBlending( false );
-	NiZBufferProperty *zBuffer = NiDynamicCast( NiZBufferProperty, sphere->GetProperty( NiZBufferProperty::ZBUFFER ) );
+	NiZBufferProperty *zBuffer = NiDynamicCast( NiZBufferProperty, sphere->GetProperty( NiZBufferProperty::GetType() ) );
 	zBuffer->SetZBufferWrite( true );
 
 	SpinController *spin = new SpinController;
@@ -1047,33 +1048,24 @@ NiAVObject *SunEffect::Create( char *baseTexture, char *flareTexture, float oute
 	flares->AddAlphaKey( 0.4f, 1.0f );
 	flares->AddAlphaKey( 1.0f, 0.0f );
 	flares->SetRadius( scale * 0.95f );
-	if ( flareTexture == NULL ) {
-		flareTexture = "data/Textures/Effects/SunFlaresOrange.tga";
+	if ( !flareTexture ) {
+		flareTexture = (char *)DEFAULT_FLARE_TEXTURE;
 	}
 	flares->CreateTarget( flareTexture );
 	flares->AttachEffect( flareNode );
 	flares->Start( -NI_INFINITY );
 
 	float step = ( 1.0f - scale ) * 0.5f;
-	for ( int i = 0; i < 2; ) {
+	for ( int i = 0; i < 2; i++ ) {
 		sphere = CreateSphere( 1, texture, true, 8.0f, 4.0f );
 		root->AttachChild( sphere, false );
-		i++;
-		float shellScale = i * step + scale;
-		if ( shellScale <= 0.0f ) {
-			shellScale = -shellScale;
-		}
-		sphere->SetScale( shellScale );
+		sphere->SetScale( ( i + 1 ) * step + scale );
 		spin = new SpinController;
 		spin->SetTarget( sphere );
 		// BUG: redundant: attaches the shell to the root a second time
 		root->AttachChild( sphere, false );
 	}
 
-	if ( outerRadius > 0.0f ) {
-		root->SetScale( outerRadius );
-	} else {
-		root->SetScale( -outerRadius );
-	}
+	root->SetScale( outerRadius );
 	return root;
 }

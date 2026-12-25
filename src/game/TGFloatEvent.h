@@ -51,7 +51,7 @@ public:
 	static TGFloatEvent *	Create( void ) { return new TGFloatEvent; }
 	static TGFloatEvent *	Cast( TGObject *object );
 
-	float		GetFloat( void ) { return value; }
+	float		GetFloat( void ) { return ( value ); }	// parentheses (invented)
 	void			SetFloat( float value ) { this->value = value; }
 
 protected:

@@ -102,7 +102,7 @@ colours unlit and blended additively, without writing depth or fog.
 ================
 */
 // FUNCTION: STBC 0x004dd250
-// DRAFT: call set agrees (the tip and tail vertices as NiPoint3 temporaries put NiAlphaProperty's SetField and SetBit out of line as retail); the ring loop's registers and frame slots differ (frame 0x5C against 0x64)
+// PARKED: complete; left: one one-instruction schedule shift (an 81-tuple region cut: retail has one more tuple without code before the tip vertex; parentheses around the half length give it) and the operand order of ring * segments in the shell loop (the ring temporary needs a hash number about 22 higher)
 DisruptorGraphic::DisruptorGraphic( TGColorA *shellColor, TGColorA *coreColor, int segments, float length, float radius,
 									float coreRadiusScale, float coreLengthScale ) :
 	TGFuzzyTriShape( segments * 8 + 4, new NiPoint3[segments * 8 + 4], NULL, new NiColorA[segments * 8 + 4], NULL, segments * 16,
@@ -132,49 +132,43 @@ DisruptorGraphic::DisruptorGraphic( TGColorA *shellColor, TGColorA *coreColor, i
 	profileRadius[5] = 0.0f;
 	float coreOffset = ( 1.0f - coreLengthScale ) * halfLength;
 
-	int shellTail = segments * 4 + 1;
+	int k = 0;
 	int coreTip = segments * 4 + 2;
-	int coreTail = segments * 8 + 3;
 
 	vertices[0] = NiPoint3( 0.0f, profileY[0], 0.0f );
 	colors[0] = *shellColor;
 	vertices[coreTip] = NiPoint3( 0.0f, profileY[0] * coreLengthScale + coreOffset, 0.0f );
 	colors[coreTip] = *coreColor;
+	int shellTail = segments * 4 + 1;
 	vertices[shellTail] = NiPoint3( 0.0f, profileY[PROFILE_COUNT - 1], 0.0f );
 	colors[shellTail] = *shellColor;
-	vertices[coreTail] = NiPoint3( 0.0f, profileY[PROFILE_COUNT - 1] * coreLengthScale + coreOffset, 0.0f );
-	colors[coreTail] = *coreColor;
+	vertices[coreTip + shellTail] = NiPoint3( 0.0f, profileY[PROFILE_COUNT - 1] * coreLengthScale + coreOffset, 0.0f );
+	colors[coreTip + shellTail] = *coreColor;
 
 	int i;
-	int ring;
+	int next;
 	float step = NI_TWO_PI / segments;
 	for ( i = 0; i < segments; i++ ) {
 		float angle = i * step;
 		float c = cos( angle );
 		float s = sin( angle );
-		for ( ring = 0; ring < RING_COUNT; ring++ ) {
+		for ( int ring = 0; ring < RING_COUNT; ring++ ) {
 			int shellIndex = 1 + ring * segments + i;
 			int coreIndex = coreTip + 1 + ring * segments + i;
-			float x = c * profileRadius[ring + 1];
-			float z = s * profileRadius[ring + 1];
-			vertices[shellIndex].x = x;
-			vertices[shellIndex].y = profileY[ring + 1];
-			vertices[shellIndex].z = z;
+			vertices[shellIndex] = NiPoint3( c * profileRadius[ring + 1], profileY[ring + 1], s * profileRadius[ring + 1] );
 			colors[shellIndex] = *shellColor;
-			vertices[coreIndex].x = x * coreRadiusScale;
-			vertices[coreIndex].y = coreLengthScale * profileY[ring + 1] + coreOffset;
-			vertices[coreIndex].z = z * coreRadiusScale;
+			vertices[coreIndex] = NiPoint3( c * profileRadius[ring + 1] * coreRadiusScale, coreLengthScale * profileY[ring + 1] + coreOffset,
+										   s * profileRadius[ring + 1] * coreRadiusScale );
 			colors[coreIndex] = *coreColor;
 		}
 	}
 
-	int k = 0;
 	for ( i = 0; i < segments; i++ ) {
-		int next = ( i + 1 ) % segments;
 		triangles[k++] = 0;
+		next = ( i + 1 ) % segments;
 		triangles[k++] = next + 1;
 		triangles[k++] = i + 1;
-		for ( ring = 1; ring < RING_COUNT; ring++ ) {
+		for ( int ring = 1; ring < RING_COUNT; ring++ ) {
 			triangles[k++] = i + 1 + ( ring - 1 ) * segments;
 			triangles[k++] = next + 1 + ( ring - 1 ) * segments;
 			triangles[k++] = next + 1 + ring * segments;
@@ -187,25 +181,25 @@ DisruptorGraphic::DisruptorGraphic( TGColorA *shellColor, TGColorA *coreColor, i
 		triangles[k++] = shellTail - i - 1;
 	}
 	for ( i = 0; i < segments; i++ ) {
-		int next = ( i + 1 ) % segments;
 		triangles[k++] = coreTip;
+		next = ( i + 1 ) % segments;
 		triangles[k++] = next + 1 + coreTip;
 		triangles[k++] = i + 1 + coreTip;
-		for ( ring = 1; ring < RING_COUNT; ring++ ) {
-			triangles[k++] = i + ( ring - 1 ) * segments + 1 + coreTip;
-			triangles[k++] = segments * 4 + 3 + ( ring - 1 ) * segments + next;
-			triangles[k++] = next + ring * segments + 1 + coreTip;
-			triangles[k++] = segments * 4 + 3 + ring * segments + i;
-			triangles[k++] = i + ( ring - 1 ) * segments + 1 + coreTip;
-			triangles[k++] = next + ring * segments + 1 + coreTip;
+		for ( int ring = 1; ring < RING_COUNT; ring++ ) {
+			triangles[k++] = i + 1 + ( ring - 1 ) * segments + coreTip;
+			triangles[k++] = next + 1 + ( ring - 1 ) * segments + coreTip;
+			triangles[k++] = next + 1 + ring * segments + coreTip;
+			triangles[k++] = i + 1 + ring * segments + coreTip;
+			triangles[k++] = i + 1 + ( ring - 1 ) * segments + coreTip;
+			triangles[k++] = next + 1 + ring * segments + coreTip;
 		}
-		triangles[k++] = coreTail;
-		triangles[k++] = coreTip - next + segments * 4;
-		triangles[k++] = coreTip - i + segments * 4;
+		triangles[k++] = coreTip + shellTail;
+		triangles[k++] = coreTip + shellTail - next - 1;
+		triangles[k++] = coreTip + shellTail - i - 1;
 	}
 
-	data->CalculateNormals();
-	data->bound.needUpdate = true;
+	GetShapeData()->CalculateNormals();
+	GetShapeData()->bound.needUpdate = true;
 
 	NiVertexColorProperty *vertexColor = new NiVertexColorProperty;
 	vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_EMISSIVE );

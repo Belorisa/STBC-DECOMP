@@ -32,9 +32,25 @@
 // FUNCTION: STBC 0x006d13b0 ??1TGLString@@QAE@XZ
 // FUNCTION: STBC 0x006d1350 ??_ETGLString@@QAEPAXI@Z
 struct TGLString {
+	// The loader's setters: the later TG build (SWON's Tesla_pt.exe) has the
+	// three out of line, 0xD19F50, 0xD19FA0 and 0xD1A050, called by its loader
+	// 0xD18057. Names after the fields (invented).
+	void		SetStringHash( unsigned int stringHash_ ) { stringHash = stringHash_; }
+	void		SetStringData( unsigned short *text ) { stringData.AssignW( text ); }
+	void		SetMediaFileName( char *fileName ) { mediaFileName = fileName; }
+
 	unsigned int	stringHash;		// 0x00 TGHashString of the name; the entries are sorted by it
 	TGString	stringData;		// 0x04
 	char *		mediaFileName;	// 0x14 what GetFilename returns
+};
+
+// A record of the file's entry table: where the string's key, text and file
+// name start in their blocks. The later TG build indexes the table by record
+// (Tesla_pt.exe, 0xD18057, with a fourth word); the names are invented.
+struct TGLStringOffsets {
+	int		key;		// 0x00 in characters
+	int		text;		// 0x04 in wide characters
+	int		fileName;	// 0x08 in characters
 };
 
 class TGLocalizationDatabase {
@@ -64,9 +80,9 @@ protected:
 	// FindInsertIndex; FailLoad frees the blocks and closes the file.
 	bool	Load( char *fileName );
 	bool	ReadHeader( FILE *file, char *fileName );
-	bool	ReadBlocks( FILE *file, char *fileName, int **table, char **keys, unsigned short **texts );
-	bool	FailLoad( FILE *file, char *fileName, int **table, char **keys, unsigned short **texts );
-	bool	BuildEntries( FILE *file, char *fileName, int *table, char *keys, unsigned short *texts );
+	bool	ReadBlocks( FILE *file, char *fileName, TGLStringOffsets **table, char **keys, unsigned short **texts );
+	bool	FailLoad( FILE *file, char *fileName, TGLStringOffsets **table, char **keys, unsigned short **texts );
+	bool	BuildEntries( FILE *file, char *fileName, TGLStringOffsets *table, char *keys, unsigned short *texts );
 	unsigned int	FindInsertIndex( unsigned int keyHash, unsigned int count );
 
 	bool				registered;		// 0x00 set by the manager's RegisterDatabase (invented name)

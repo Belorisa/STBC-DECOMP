@@ -138,7 +138,6 @@ from slots 16 and 23. Messages without a case go to slot 31 whole.
 ================
 */
 // FUNCTION: STBC 0x7BA5E0
-// PARKED: tail merge: retail keeps WM_MOUSEMOVE's handled-return (test al; je; return 0) apart, this build cross-jumps it into WM_RBUTTONUP's shared copy like the other cases
 LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wParam, LPARAM lParam ) {
 	NiApplication *app = NiApplication::application;
 	if ( !app ) {
@@ -299,20 +298,6 @@ LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wPar
 			break;
 		}
 
-		case WM_MOUSEMOVE: {
-			long modifiers = app->GetMouse()->GetModifiers( wParam );
-			NiEventRecord event;
-			event.hWnd = window;
-			event.uiMsg = message;
-			event.wParam = wParam;
-			event.lParam = lParam;
-			modifiers |= app->GetMouseModifiers( &event ) << 16;
-			if ( app->OnMouseMove( LOWORD( lParam ), HIWORD( lParam ), modifiers ) ) {
-				return 0;
-			}
-			break;
-		}
-
 		case WM_LBUTTONDOWN: {
 			NiMouse *mouse = app->GetMouse();
 			long modifiers = mouse->GetModifiers( wParam );
@@ -372,6 +357,20 @@ LRESULT CALLBACK NiEventHandler::WinProc( HWND window, UINT message, WPARAM wPar
 			modifiers |= app->GetMouseModifiers( &event ) << 16;
 			mouse->RecordButtonRelease( NiMouse::NIM_RIGHT );
 			if ( app->OnMouseRelease( LOWORD( lParam ), HIWORD( lParam ), NiMouse::NIM_RIGHT, modifiers ) ) {
+				return 0;
+			}
+			break;
+		}
+
+		case WM_MOUSEMOVE: {
+			long modifiers = app->GetMouse()->GetModifiers( wParam );
+			NiEventRecord event;
+			event.hWnd = window;
+			event.uiMsg = message;
+			event.wParam = wParam;
+			event.lParam = lParam;
+			modifiers |= app->GetMouseModifiers( &event ) << 16;
+			if ( app->OnMouseMove( LOWORD( lParam ), HIWORD( lParam ), modifiers ) ) {
 				return 0;
 			}
 			break;

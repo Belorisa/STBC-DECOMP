@@ -606,8 +606,7 @@ AtmosphereShockWave::AtmosphereShockWave( float time_, float intensity_, const N
 	NiPoint3 *vertices = new NiPoint3[vertexCount];
 	NiPoint2 *textures = new NiPoint2[vertexCount];
 	NiColorA *colors = new NiColorA[vertexCount];
-	float random = rand() * ( 1.0f / RAND_MAX );
-	Fill( GetScale(), random * NI_TWO_PI, GetColor(), vertices, colors, textures );
+	Fill( GetScale(), NiUnitRandom() * NI_TWO_PI, GetColor(), vertices, colors, textures );
 
 	shape = new NiTriShape( vertexCount, vertices, NULL, colors, textures, triangleCount * 2, triList );
 
@@ -746,22 +745,22 @@ triangle from both sides. The texture wraps around the rings.
 ================
 */
 // FUNCTION: STBC 0x004eb9b0
-// DRAFT: retail schedules the triangle count's terms in another order (numTailRows and 2c - 2 first) and swaps the two dead parameter homes it reuses for the strip pointers and the random number (frame), and keeps three more EH states in the inline property constructors
 AtmosphereStreaks::AtmosphereStreaks( float time_, float intensity_, const NiPoint3 &extent_, NiImage *image, unsigned int textureTurns_, int tailRows_, unsigned int count ) {
+	// MATCH-PENDING: R17, rowTriangles is named and numRows is taken from the member after numTailRows: only the registers and the operand order of the row sum show them
 	time = time_;
 	intensity = intensity_;
-	textureTurns = textureTurns_;
 	tailRows = tailRows_;
+	textureTurns = textureTurns_;
 	extent = extent_;
 
 	float cells = (float)( count / 3 );
-	int numColumns = (int)NiSqrt( cells * 1.5f );
-	columns = numColumns;
-	int numRows = (int)NiSqrt( cells * ( 2.0f / 3.0f ) );
+	columns = (int)NiSqrt( cells * 1.5f );
+	int numColumns = columns;
+	rows = (int)NiSqrt( cells * ( 2.0f / 3.0f ) );
 	int numTailRows = tailRows_ + 1;
-	rows = numRows;
-
-	int triangleCount = ( numColumns * 2 - 2 ) * ( numRows + numTailRows - 2 ) + numColumns - 1;
+	int numRows = rows;
+	int rowTriangles = numColumns * 2 - 2;
+	int triangleCount = rowTriangles * ( numRows + numTailRows - 2 ) + numColumns - 1;
 	unsigned short *triList = new unsigned short[triangleCount * 6];
 	int index = 0;
 	int backFaces = triangleCount * 3;

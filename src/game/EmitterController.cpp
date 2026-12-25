@@ -572,7 +572,6 @@ into the target's model space, where the particles live.
 ================
 */
 // FUNCTION: STBC 0x004cc640
-// PARKED: frame: instructions match; retail's frame is 12 bytes smaller, the scaled position sharing a slot with the later temporaries (a bare block around the two statements gives 99.1, only the frame shows it)
 void EmitterController::UpdateEmitPosition() {
 	NiAVObject *targetObject = (NiAVObject *)target;
 	if ( !targetObject ) {
@@ -580,9 +579,7 @@ void EmitterController::UpdateEmitPosition() {
 	}
 	if ( emitFrom ) {
 		modelEmitDirection = emitFrom->GetWorldRotate() * emitDirection;
-		float scale = emitFrom->GetWorldScale();
-		NiPoint3 position = scale * ( emitFrom->GetWorldRotate() * emitPosition );
-		modelEmitPosition = position + emitFrom->GetWorldTranslate();
+		modelEmitPosition = emitFrom->GetWorldTranslate() + emitFrom->GetWorldScale() * ( emitFrom->GetWorldRotate() * emitPosition );
 		if ( GetBit( INHERITS_VELOCITY_POS ) ) {
 			inheritedVelocity = emitFrom->GetWorldVelocity();
 			inheritedVelocity = ( inheritedVelocity * targetObject->GetWorldRotate() ) / targetObject->GetWorldScale();

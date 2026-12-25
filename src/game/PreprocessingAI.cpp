@@ -555,13 +555,13 @@ PreprocessingAI::IsDormant
 ================
 */
 // FUNCTION: STBC 0x0048ec20
-// PARKED: logic, calls and blocks match; retail loads the contained AI into ecx where this source reuses esi (this) for it
 bool PreprocessingAI::IsDormant( void ) {
 	bool dormant = ( preprocessStatus == PS_SKIP_DORMANT ) & !forceUpdate;
 	AILog log( "PreprocessingAI(%s)::IsDormant (%s)", name, dormant ? "true" : "maybe" );
 	if ( forcedDormantStatus != FDS_NORMAL ) {
-		dormant = forcedDormantStatus == FDS_TRUE;
-	} else if ( dormant ) {
+		return forcedDormantStatus == FDS_TRUE;
+	}
+	if ( dormant ) {
 		if ( active && containedAI != NULL && !containedAI->IsInterruptable() ) {
 			dormant = false;
 		}

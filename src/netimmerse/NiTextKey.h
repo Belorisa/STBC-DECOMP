@@ -53,7 +53,4 @@ public:
 	char *				text;		// heap copy, owned
 };
 
-// the prefix of the text keys a morph may leave or join a sequence at
-extern const char MORPH_PREFIX[];
-
 #endif /* !__NITEXTKEY_H__ */

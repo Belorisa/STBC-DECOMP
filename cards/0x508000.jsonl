@@ -10,3 +10,4 @@
 {"date": "2026-12-05", "kind": "rename", "lane": "names-swig-constants", "by": "opus", "from": 63.5, "to": 63.5, "how": "InsertChild's 0x7FFFFFFF index -> BIGGEST_POSITIVE_INT (App SWIG constant, TGUIObject.h)"}
 {"date": "2026-12-06", "kind": "try", "lane": "accessors-open-rest", "by": "opus", "from": 63.5, "to": 63.5, "how": "accessorscan (own): IsOn()-style getter at both reads 40.0, the first alone 63.5; reverted"}
 {"date": "2026-12-06", "kind": "try", "lane": "fresh-look-13", "by": "opus", "from": 63.5, "to": 63.5, "how": "fresh look 13 (no card): why-retail as carded (size index +10 over this in block 4); trials: positive if ( on ) nesting 64.4, if/else SetVisible with one Layout 39.5-43.4, GetWidthMinusTextWidth() 63.5, SetAtGrow( GetSize() ) 45.9, a count local 45.4, height local 63.5", "wall": "register"}
+{"date": "2026-12-23", "kind": "score", "lane": "small-44", "commit": "3990166ebc", "from": 63.5, "to": 100.0, "status": "MATCH"}

@@ -23,8 +23,8 @@
 // FUNCTION: STBC 0x00715f40 _$E36
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00715f50 _$E55
-// FUNCTION: STBC 0x00715f70 _$E54
+// FUNCTION: STBC 0x00715f50 _$E54
+// FUNCTION: STBC 0x00715f70 _$E53
 
 /*
 ================

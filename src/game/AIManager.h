@@ -34,14 +34,14 @@ class TGStream;
 
 // invented name
 struct AIManagerEntry {
-					AIManagerEntry( ArtificialIntelligence *ai_, bool unknown05_ );
+					AIManagerEntry( ArtificialIntelligence *ai_, bool buildOnly_ );
 
 	// (invented) AddAI's call to it is the inline site retail's budget needs
 	ArtificialIntelligence *	GetAI( void ) const { return ai; }
 
 	ArtificialIntelligence *	ai;		// 0x00
 	bool			building;			// 0x04 true until the AI is done building (invented name)
-	bool			unknown05;			// 0x05 AddAI's bool
+	bool			buildOnly;			// 0x05 AddAI's bool: once built, UpdateAI no longer runs the AI (the warp engines hold an AI so until the warp ends; name invented)
 	bool			updatedThisRound;			// 0x06 updated in this round of turns: Update gives the others theirs first (name invented)
 	float			lastUpdateTime;			// 0x08 the game time UpdateAI last gave the entry; -1 at first (name invented)
 };
@@ -63,7 +63,7 @@ public:
 	int				UpdateEveryFrameAIs( void );
 
 	// Files the AI and returns its ID.
-	long			AddAI( ArtificialIntelligence *ai, bool unknown );
+	long			AddAI( ArtificialIntelligence *ai, bool buildOnly );
 	// Drops the AI's entry, tells the object's handlers, and deletes the AI
 	// when deleteAI is set; false when the AI has no entry.
 	bool			RemoveAI( ArtificialIntelligence *ai, bool deleteAI );
@@ -101,10 +101,10 @@ extern AIManager	aiManager;		// invented name
 AIManagerEntry::AIManagerEntry
 ================
 */
-inline AIManagerEntry::AIManagerEntry( ArtificialIntelligence *ai_, bool unknown05_ ) {
+inline AIManagerEntry::AIManagerEntry( ArtificialIntelligence *ai_, bool buildOnly_ ) {
 	ai = ai_;
 	building = true;
-	unknown05 = unknown05_;
+	buildOnly = buildOnly_;
 	lastUpdateTime = -1.0f;
 }
 

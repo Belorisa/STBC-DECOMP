@@ -146,8 +146,10 @@ Hidden back-end options (table at 0x107A35C8, passed by `cl /d2<option>`): `-vol
   (32 before 24, as its GetPixel24): reorder until retail's pattern is monotone, then fit the budget.
 - **A non-inline member is never a site, even under `/Ob2`** (scratch, `/O2 /Ob2 /GX`): defined in the unit before
   or after its caller it is called out of line, while the same body declared `inline` is expanded wherever it is
-  defined. A retail call to a COMDAT copy with ample budget left is therefore a late rejection, not a definition
-  order (NiFrameRate::SetupProperties' NiRawImageData::operator(), which NiReadTGA expands).
+  defined. A retail call to a COMDAT copy with ample budget left is therefore a late rejection or a site one inline
+  level down, not a definition order. NiFrameRate::SetupProperties' NiRawImageData::operator() (cost 47, called at
+  0x7BBDA6) is the second: ours expands it at the top level, and retail expands costlier inlines after it (93 at
+  0x7BBE70, 138 at 0x7BBEC5), which a top-level budget that never rises rules out for a top-level site.
 
 ### `#pragma inline_depth` belongs to the function that holds the site
 
@@ -872,9 +874,24 @@ tuples. `tools/c2float.py <unit|file.cpp> <function> [--il]` prints the statemen
   (`float t = o->Get2(); m.F( t );`, `m.H( o->Get1() )` with `H( float t ) { float u = t; F( u ); }`) gives
   `fld; fstp [esp]`. Retail's `fld; fstp [slot]` followed by an integer reload and push (Editor::~Editor,
   UtopiaModule::UpdateWindows) and its `fld; fstp [slot]` of a multi-use local (EngPowerCtrl::HandlePowerChange,
-  STFileMenu::Refresh) were not reproduced: every scratch spelling tried (one, two and three levels, a named local,
-  a local copied into another, an inline parameter, before or after the destructor object) gives integer moves or
-  `fstp [esp]` *(open)*.
+  STFileMenu::Refresh) come from an accessor that returns `( x )`: the parenthesis tuple isn't a substitution, so the
+  cut doesn't touch it. HandlePowerChange is exact with it and has integer moves with a named local in the accessor.
+  Parentheses at the call do the same for a plain accessor: `float t = ( Get() );` gives `fld; fstp slot; mov; push`
+  under EH (Editor::~Editor, UtopiaModule::UpdateWindows; `F( ( Get() ) )` stores straight into the argument).
+- **Accessor spellings.** 34 spellings of one float accessor fall into five groups (scratch compiles, `/O2 /GX`; the
+  value kept in a local that is used three times):
+
+  | spelling | no destructor object | with one |
+  |---|---|---|
+  | plain: `return w;`, `this->w`, `(float)w`, `*&w`, a `const` method, a nested struct's member, an inner accessor returning `float &` | integer | integer |
+  | one step: a named local, an inner accessor returning `float`, a wrapper's `operator float`, an out-parameter | fld/fstp | integer |
+  | parentheses: `return ( w );`, a macro's `return (w);`, `(float)( w )`, an inner accessor returning `( w )`, two locals in a row | fld/fstp | fld/fstp |
+  | arithmetic or reference: `w + 0.0f`, `w * 1.0f`, `(double)w`, a `const float &` result | integer | integer |
+  | a condition: `n ? w : v` | integer | integer |
+
+  Within a group the scratch callers gave identical code. On real functions the second and third groups can also differ
+  without a destructor object, in the copy or only in the schedule (14 matched functions, among them
+  STMenu::GetActualHeight), so test an accessor on its real callers.
 
 ## Float constants the back end folds
 

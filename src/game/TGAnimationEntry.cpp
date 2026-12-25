@@ -156,32 +156,32 @@ copied and that is named "Bip01" makes the animation move the pelvis.
 ================
 */
 // FUNCTION: STBC 0x006cab00 ?AddNode@TGAnimationEntry@@QAEXPAVNiAVObject@@@Z
-// PARKED: inline budget: retail calls NiPointer<NiKeyframeData>::operator= (0x6CC6A0) and the visibility path's DecRefCount out of line, which this build expands; frame slots follow
+// PARKED: schedule tie only: after SetAppCulled's call retail reloads numVisKeys before object (0x6CB06B), this build object first
 void TGAnimationEntry::AddNode( NiAVObject *object ) {
 	TGNodeAnimation *node = NULL;
 	unsigned int i;
 
 	NiKeyframeController *keyframes = FindKeyframeController( object );
 	if ( keyframes != NULL ) {
-		unsigned int numRotKeys;
+		unsigned int numKeys;
 		NiRotKey::KeyType rotKeyType;
-		NiRotKey **rotKeys = keyframes->GetRotAnim( numRotKeys, rotKeyType );
-		unsigned int numPosKeys;
+		NiRotKey **rotKeys = keyframes->GetRotAnim( numKeys, rotKeyType );
+		unsigned int numRotKeys = numKeys;
 		NiPosKey::KeyType posKeyType;
-		NiPosKey **posKeys = keyframes->GetPosAnim( numPosKeys, posKeyType );
-		unsigned int numScaleKeys;
+		NiPosKey **posKeys = keyframes->GetPosAnim( numKeys, posKeyType );
+		unsigned int numPosKeys = numKeys;
 		NiFloatKey::KeyType scaleKeyType;
-		NiFloatKey **scaleKeys = keyframes->GetScaleAnim( numScaleKeys, scaleKeyType );
+		NiFloatKey **scaleKeys = keyframes->GetScaleAnim( numKeys, scaleKeyType );
 
 		const char *name = object->GetName();
 		NiKeyframeData *copy = new NiKeyframeData;
 		node = new TGNodeAnimation;
-		node->keyframeData = copy;
+		node->SetKeyframeData( copy );
 		node->SetName( name );
 		nodes.Insert( node );
-		node->rotate = object->GetRotate();
-		node->translate = object->GetTranslate();
-		node->scale = object->GetScale();
+		node->SetRotate( object->GetRotate() );
+		node->SetTranslate( object->GetTranslate() );
+		node->SetScale( object->GetScale() );
 
 		if ( rotKeys != NULL ) {
 			NiRotKey::CopyFunction copyKey = NiRotKey::copyFunctions[rotKeyType];
@@ -208,11 +208,11 @@ void TGAnimationEntry::AddNode( NiAVObject *object ) {
 		}
 		if ( scaleKeys != NULL ) {
 			NiFloatKey::CopyFunction copyKey = NiFloatKey::copyFunctions[scaleKeyType];
-			NiFloatKey **keys = new NiFloatKey *[numScaleKeys];
-			for ( i = 0; i < numScaleKeys; i++ ) {
+			NiFloatKey **keys = new NiFloatKey *[numKeys];
+			for ( i = 0; i < numKeys; i++ ) {
 				keys[i] = copyKey( scaleKeys[i], 0 );
 			}
-			copy->ReplaceScaleAnim( keys, numScaleKeys, scaleKeyType );
+			copy->ReplaceScaleAnim( keys, numKeys, scaleKeyType );
 		} else {
 			copy->ReplaceScaleAnim( NULL, 0, NiFloatKey::NOINTERP );
 		}
@@ -225,13 +225,13 @@ void TGAnimationEntry::AddNode( NiAVObject *object ) {
 		if ( node == NULL ) {
 			const char *name = object->GetName();
 			node = new TGNodeAnimation;
-			node->keyframeData = NULL;	// BUG: redundant: the constructor cleared it
+			node->SetKeyframeData( NULL );	// BUG: redundant: the constructor cleared it
 			node->SetName( name );
 			nodes.Insert( node );
-			node->appCulled = object->GetAppCulled();
+			node->SetAppCulled( object->GetAppCulled() );
 		}
 		NiVisData *copy = new NiVisData;
-		node->visData = copy;
+		node->SetVisData( copy );
 		if ( visKeys != NULL ) {
 			NiVisKey **keys = new NiVisKey *[numVisKeys];
 			for ( i = 0; i < numVisKeys; i++ ) {
@@ -245,11 +245,11 @@ void TGAnimationEntry::AddNode( NiAVObject *object ) {
 		}
 	}
 
-	NiNode *parent = NiDynamicCast( NiNode, object );
-	if ( parent != NULL ) {
+	if ( object != NULL && object->IsKindOf( &NiNode::rtti ) ) {
+		NiNode *parent = (NiNode *)object;
 		for ( i = 0; i < parent->GetArrayCount(); i++ ) {
 			NiAVObject *child = parent->GetAt( i );
-			if ( NiDynamicCast( NiAVObject, child ) != NULL ) {
+			if ( child != NULL && child->IsKindOf( &NiAVObject::rtti ) ) {
 				AddNode( child );
 			}
 		}
@@ -267,8 +267,8 @@ stopped and cleared when exclusive is set. Always 1.
 ================
 */
 // FUNCTION: STBC 0x006cb200 ?UseAnimation@TGAnimationEntry@@QAEHPAVTGAnimBlender@@_NMM@Z
-// PARKED: register allocation: retail keeps the count in a frame slot and the visibility controller in EBX (pushes EBP after the count test); this build keeps the count in EBP
 int TGAnimationEntry::UseAnimation( TGAnimBlender *blender, bool exclusive, float start, float end ) {
+	// MATCH-PENDING: R17, exact only with the track's time and duration set through the invented TGAnimTrack::SetTime and SetDuration, and the length read as a member in the first branch and through GetLength() in the second: that count of inline sites expands SetData's assignment in the first branch and calls DecRefCount (0x40CFE0) in the second, as retail; only the inline budget shows it
 	int count = blender->GetTrackCount();
 	TGAnimTrack **tracks = blender->GetTracks();
 	for ( int i = 0; i < count; i++ ) {
@@ -300,9 +300,9 @@ int TGAnimationEntry::UseAnimation( TGAnimBlender *blender, bool exclusive, floa
 					visibility->SetPhase( -time );
 				}
 				tracks[i]->SetDone( false );
-				tracks[i]->time = time;
+				tracks[i]->SetTime( time );
 				tracks[i]->SetNextAnimation( NULL );
-				tracks[i]->duration = GetLength();
+				tracks[i]->SetDuration( length );
 				if ( !exclusive ) {
 					blender->StopTrackInOthers( i );
 				}
@@ -311,15 +311,15 @@ int TGAnimationEntry::UseAnimation( TGAnimBlender *blender, bool exclusive, floa
 		}
 		if ( exclusive ) {
 			if ( keyframes != NULL ) {
-				keyframes->ClearData();
+				keyframes->SetData( NULL );
 			}
 			if ( visibility != NULL ) {
 				visibility->SetEndKeyTime( 0.0f );
 			}
-			tracks[i]->time = start - end;
+			tracks[i]->SetTime( start - end );
 			tracks[i]->SetDone( true );
 			tracks[i]->SetNextAnimation( NULL );
-			tracks[i]->duration = GetLength();
+			tracks[i]->SetDuration( GetLength() );
 		}
 	}
 	return 1;
@@ -339,7 +339,7 @@ is set, the blender's other animations stop the track. Always 1.
 ================
 */
 // FUNCTION: STBC 0x006cb450 ?BlendAnimation@TGAnimationEntry@@QAEHPAVTGAnimBlender@@MM_N11PAD@Z
-// DRAFT: inline budget: retail calls the no-keys ClearData's DecRefCount out of line where this build expands it; retail keeps this in ebx, duration in esi and zero in ebp, so its two BlendScaleKeys tails differ where ours merge
+// DRAFT: the calls and branches are retail's; registers: retail gives the keyframe data esi and the track pointer edi, and in the blend branches keeps this in ebx and the duration in esi, with the scale result in bl; this build gives ebx to the rotation result and edi to the scale keys
 int TGAnimationEntry::BlendAnimation( TGAnimBlender *blender, float start, float duration, bool looping, bool exclusive, bool useDefault, char *nextAnimation ) {
 	int count = blender->GetTrackCount();
 	TGAnimTrack **tracks = blender->GetTracks();
@@ -391,7 +391,7 @@ int TGAnimationEntry::BlendAnimation( TGAnimBlender *blender, float start, float
 					scaleBlended = BlendScaleKeys( tracks[i], scaleKeys, numScaleKeys, scaleKeyType, duration, NULL );
 				}
 				if ( !rotBlended && !posBlended && !scaleBlended ) {
-					keyframes->ClearData();
+					keyframes->SetData( NULL );
 				} else {
 					NiKeyframeData *data = tracks[i]->data;
 					data->ReplaceRotAnim( NULL, 0, NiRotKey::NOINTERP );
@@ -421,17 +421,17 @@ int TGAnimationEntry::BlendAnimation( TGAnimBlender *blender, float start, float
 				visibility->SetPhase( -start );
 			}
 			tracks[i]->SetDone( false );
-			tracks[i]->time = start;
+			tracks[i]->SetTime( start );
 			tracks[i]->SetLooping( looping );
 			tracks[i]->SetUnknownFlag( exclusive );
 			tracks[i]->SetNextAnimation( nextAnimation );
-			tracks[i]->duration = duration;
+			tracks[i]->SetDuration( duration );
 			if ( !exclusive ) {
 				blender->StopTrackInOthers( i );
 			}
 		} else if ( exclusive ) {
 			if ( keyframes != NULL ) {
-				keyframes->ClearData();
+				keyframes->SetData( NULL );
 				keyframes->Start( -NI_INFINITY );
 				keyframes->SetPhase( -start );
 			}
@@ -440,11 +440,11 @@ int TGAnimationEntry::BlendAnimation( TGAnimBlender *blender, float start, float
 				visibility->Start( -NI_INFINITY );
 				visibility->SetPhase( -start );
 			}
-			tracks[i]->time = start;
+			tracks[i]->SetTime( start );
 			tracks[i]->SetLooping( false );
 			tracks[i]->SetDone( true );
 			tracks[i]->SetNextAnimation( nextAnimation );
-			tracks[i]->duration = duration;
+			tracks[i]->SetDuration( duration );
 		}
 	}
 	return 1;
@@ -797,7 +797,7 @@ int TGAnimationEntry::PositionUsingAnimation( TGAnimBlender *blender ) {
 	TGAnimTrack **tracks = blender->GetTracks();
 	for ( int i = 0; i < count; i++ ) {
 		NiKeyframeController *keyframes = tracks[i]->keyframeController;
-		keyframes->ClearData();
+		keyframes->SetData( NULL );
 		TGNodeAnimation *node = nodes.GetItem( tracks[i]->name );
 		if ( node != NULL ) {
 			NiKeyframeData *data = node->keyframeData;

@@ -26,8 +26,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0070d550 _$E447
-// FUNCTION: STBC 0x0070d570 _$E446
+// FUNCTION: STBC 0x0070d550 _$E446
+// FUNCTION: STBC 0x0070d570 _$E445
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0070cf50 _$E28
@@ -42,12 +42,12 @@
 // FUNCTION: STBC 0x0070d260 _$E47
 // FUNCTION: STBC 0x0070d270 _$E70
 // FUNCTION: STBC 0x0070d280 _$E69
-// FUNCTION: STBC 0x0070d290 _$E433
-// FUNCTION: STBC 0x0070d2a0 _$E432
+// FUNCTION: STBC 0x0070d290 _$E432
+// FUNCTION: STBC 0x0070d2a0 _$E431
 // FUNCTION: STBC 0x0070d2b0 _$E381
 // FUNCTION: STBC 0x0070d2c0 _$E380
-// FUNCTION: STBC 0x0070d2d0 _$E413
-// FUNCTION: STBC 0x0070d2e0 _$E412
+// FUNCTION: STBC 0x0070d2d0 _$E412
+// FUNCTION: STBC 0x0070d2e0 _$E411
 // FUNCTION: STBC 0x0070d2f0 _$E95
 // FUNCTION: STBC 0x0070d300 _$E94
 // FUNCTION: STBC 0x0070d310 _$E186
@@ -178,20 +178,20 @@
 // FUNCTION: STBC 0x0070dcc0 _$E174
 
 // The unit's static initialisers and exit-time registrations (<iostream> and header statics).
-// FUNCTION: STBC 0x0070ceb0 _$E423
-// FUNCTION: STBC 0x0070cec0 _$E420
-// FUNCTION: STBC 0x0070ced0 _$E422
-// FUNCTION: STBC 0x0070cee0 _$E421
-// FUNCTION: STBC 0x0070cef0 _$E429
-// FUNCTION: STBC 0x0070cf00 _$E426
-// FUNCTION: STBC 0x0070cf10 _$E428
-// FUNCTION: STBC 0x0070cf20 _$E427
+// FUNCTION: STBC 0x0070ceb0 _$E422
+// FUNCTION: STBC 0x0070cec0 _$E419
+// FUNCTION: STBC 0x0070ced0 _$E421
+// FUNCTION: STBC 0x0070cee0 _$E420
+// FUNCTION: STBC 0x0070cef0 _$E428
+// FUNCTION: STBC 0x0070cf00 _$E425
+// FUNCTION: STBC 0x0070cf10 _$E427
+// FUNCTION: STBC 0x0070cf20 _$E426
 
 // The file cache's dynamic initialiser and exit-time destructor (a class static: guarded).
-// FUNCTION: STBC 0x0070afe0 _$E439
-// FUNCTION: STBC 0x0070aff0 _$E435
-// FUNCTION: STBC 0x0070b000 _$E438
-// FUNCTION: STBC 0x0070b010 _$E436
+// FUNCTION: STBC 0x0070afe0 _$E438
+// FUNCTION: STBC 0x0070aff0 _$E434
+// FUNCTION: STBC 0x0070b000 _$E437
+// FUNCTION: STBC 0x0070b010 _$E435
 
 // The memory a built sound adds to the rough memory usage.
 #define ROUGH_MEMORY_PER_SOUND	0x198
@@ -393,7 +393,6 @@ not tried again.
 ================
 */
 // FUNCTION: STBC 0x0070b730 ?Load@TGSound@@QAE_NXZ
-// PARKED: register picks only: retail loads the three file arguments of LoadSample/Load3DSample into registers (the image in edi) before pushing them, and the source for RemoveSource into eax
 bool TGSound::Load( void ) {
 	if ( !g_kSoundManager.IsEnabled() ) {
 		return false;
@@ -421,12 +420,13 @@ bool TGSound::Load( void ) {
 			NiProvider_Info *provider = NULL;
 			g_kSoundManager.GetSample( &sample, &provider );
 			if ( sample != NULL ) {
-				loaded = source->Load3DSample( file->size, file->image, provider, sample );
+				loaded = source->Load3DSample( file->GetSize(), file->GetImage(), provider, sample );
 			} else {
 				loaded = false;
 			}
 		} else {
-			loaded = source->LoadSample( file->size, file->image, file->fileName );
+			// MATCH-PENDING: R17, TGSoundFile's three getters are invented: only the registers show them (0x70B8AD: the size, the image and the name are loaded before the first is pushed)
+			loaded = source->LoadSample( file->GetSize(), file->GetImage(), file->GetFileName() );
 		}
 		if ( !loaded ) {
 			NiSoundSystem::GetSoundSystem()->RemoveSource( source );
@@ -527,7 +527,6 @@ When the copy cannot play, the event is sent at once.
 ================
 */
 // FUNCTION: STBC 0x0070ba60 ?PlayAndNotify@TGSound@@QAEHPAVTGEvent@@_N@Z
-// PARKED: retail lays the failure block out before the success block; every spelling tried keeps it last
 int TGSound::PlayAndNotify( TGEvent *event, bool rewind ) {
 	long playingID = PSID_INVALID;
 	bool playable = CanPlay();
@@ -538,8 +537,11 @@ int TGSound::PlayAndNotify( TGEvent *event, bool rewind ) {
 	TGSound *copy = NULL;
 	if ( playable ) {
 		copy = new TGSound( this );
+		if ( copy == NULL || !copy->loaded ) {
+			playable = false;
+		}
 	}
-	if ( copy == NULL || !copy->loaded ) {
+	if ( !playable ) {
 		if ( event != NULL ) {
 			g_kEventManager.AddEvent( event );
 		}
@@ -1219,22 +1221,19 @@ adds a user.
 ================
 */
 // FUNCTION: STBC 0x0070c7a0 ?Get@TGSoundFile@@SAPAV1@PAD_N@Z
-// PARKED: retail keeps a zero in ebx across the whole function; the source reading that gives it is not found
 TGSoundFile *TGSoundFile::Get( char *fileName, bool create ) {
 	TGSoundFile *file = NULL;
 	if ( files.GetAt( fileName, file ) ) {
 		file->users++;
-		return file;
-	}
-	if ( create ) {
+	} else if ( create ) {
 		file = new TGSoundFile( fileName );
 		if ( file->image == NULL ) {
 			delete file;
-			return NULL;
+			file = NULL;
+		} else {
+			files.SetAt( fileName, file );
+			file->users++;
 		}
-		files.SetAt( fileName, file );
-		file->users++;
-		return file;
 	}
 	return file;
 }

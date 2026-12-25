@@ -567,8 +567,8 @@ dimensions of their own the quads take the first dimension key's size.
 ================
 */
 // FUNCTION: STBC 0x004d3020
-// PARKED: inline budget and EH states, as FlareController::CreateTarget: retail calls NiPointer's constructor (0x42FD00) out of line for the last three properties, opens no unwind state for the property bases and keeps this in EBX; calls and control flow match
 void TexturedSparksController::CreateTarget( char *textureName ) {
+	// MATCH-PENDING: R17, exact only with KeyArray's invented GetKeys (one more inline site): only the inline budget shows it
 	if ( numParticles <= 0 ) {
 		AllocateParticles();
 		if ( numParticles <= 0 ) {
@@ -613,7 +613,8 @@ void TexturedSparksController::CreateTarget( char *textureName ) {
 	colors = particles->GetParticleColors();
 	directions = particles->GetDirections();
 	if ( dimensions == NULL && dimensionKeys.GetCount() != 0 ) {
-		particles->SetDefaultDimensions( dimensionKeys.keys[0].GetPos().x, dimensionKeys.keys[0].GetPos().y );
+		NiLinPosKey *keys = dimensionKeys.GetKeys();
+		particles->SetDefaultDimensions( NiPoint2( keys[0].GetPos().x, keys[0].GetPos().y ) );
 	}
 	SetTarget( particles );
 }
@@ -642,7 +643,7 @@ void TexturedSparksController::UpdateParticle( int index, float time, float delt
 	EmitterController::UpdateParticle( index, time, deltaTime, lifeFraction );
 	if ( dimensions ) {
 		int count = dimensionKeys.GetCount();
-		NiLinPosKey *keys = dimensionKeys.keys;
+		NiLinPosKey *keys = dimensionKeys.GetKeys();
 		for ( int i = 0; i < count; i++ ) {
 			if ( keys[i].GetTime() > lifeFraction ) {
 				if ( i == 0 ) {

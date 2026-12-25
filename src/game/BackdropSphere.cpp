@@ -576,7 +576,6 @@ coordinates scaled by the detail tiling.
 ================
 */
 // FUNCTION: STBC 0x0058db00
-// PARKED: three residues left: the normals' stores are [index + normals] against retail's [normals + index] (the global optimiser's base/index rewrite, C2 0x1071F93A; StarSphere's identical loop keeps [index + normals]); the detail loop's tile * x loads the coordinate first (operand sort by symbol number); and phiStep's fidiv is scheduled after down - 1's lea (the fmul's 3-cycle latency leaves the lea alone at c16, retail needs the lea ready no earlier than c18)
 NiPointer<NiTriShape> BackdropSphere::CreateMesh( void ) {
 	int across;
 	int down;
@@ -589,14 +588,16 @@ NiPointer<NiTriShape> BackdropSphere::CreateMesh( void ) {
 	NiPoint3 *normals = new NiPoint3[vertexCount];
 	unsigned short *triList = new unsigned short[triangleCount * 3];
 
+	// MATCH-PENDING: R17, the parentheses around the step's angle and around the two quotients, and the detail map as a
+	// local: only the schedule (retail's fidiv at 0x58DC06) and the operand order of the detail products (0x58E133) show them
 	float verticalAngle = NI_PI * verticalSpan;
 	float theta = NI_HALF_PI - verticalAngle * 0.5f;
-	float phiStep = NI_TWO_PI * horizontalSpan / ( across - 1 );
+	float phiStep = ( NI_TWO_PI * horizontalSpan ) / ( across - 1 );
 	float thetaStep = verticalAngle / ( down - 1 );
 	int triangle = 0;
 	for ( int row = 0; row < down; row++ ) {
 		float phi = -( NI_TWO_PI * horizontalSpan * 0.5f );
-		float v = (float)row / ( down - 1 ) * textureVTile;
+		float v = ( (float)row / ( down - 1 ) ) * textureVTile;
 		float cosTheta = (float)cos( theta );
 		float sinTheta = (float)sin( theta );
 		for ( int column = 0; column < across; column++ ) {
@@ -604,8 +605,7 @@ NiPointer<NiTriShape> BackdropSphere::CreateMesh( void ) {
 			int index = row * across + column;
 			normals[index] = NiPoint3( sinPhi * sinTheta, (float)cos( phi ) * sinTheta, cosTheta );
 			vertices[index] = sphereRadius * normals[index];
-			textures[index].x = (float)column / ( across - 1 ) * textureHTile;
-			textures[index].y = v;
+			textures[index] = NiPoint2( ( (float)column / ( across - 1 ) ) * textureHTile, v );
 			if ( row > 0 && column > 0 ) {
 				int above = index - across;
 				triList[triangle++] = index;
@@ -653,7 +653,8 @@ NiPointer<NiTriShape> BackdropSphere::CreateMesh( void ) {
 		NiMultiTextureProperty *multiTexture = new NiMultiTextureProperty;
 		NiPointer<NiImage> detailImage = g_kImageManager.GetImage( detailTextureFileName, true, false );
 		if ( detailImage != NULL ) {
-			multiTexture->SetMap( NiMultiTextureProperty::DETAIL_INDEX, new NiMultiTextureProperty::Map( detailImage, 0, NiTextureModeProperty::WRAP_S_WRAP_T, NiTextureModeProperty::FILTER_BILERP ) );
+			NiMultiTextureProperty::Map *map = new NiMultiTextureProperty::Map( detailImage, 0, NiTextureModeProperty::WRAP_S_WRAP_T, NiTextureModeProperty::FILTER_BILERP );
+			multiTexture->SetMap( NiMultiTextureProperty::DETAIL_INDEX, map );
 			for ( int i = 0; i < vertexCount; i++ ) {
 				textures[i].x *= detailTextureHTile;
 				textures[i].y *= detailTextureVTile;

@@ -50,6 +50,9 @@ public:
 	// Tells the renderer the texture coordinates changed (the revision bump TGFrame::AddPoly's
 	// retail copy inlines after GetTextureCoords; invented name).
 	void			TexturesChanged( void );
+	// (invented): TexturesChanged reads the batch through it, which gives retail's registers in
+	// TGTextButton::AddFramePoly, STTiledIcon::Layout and TGFrame::AddPoly alike.
+	TGUIBatch *		GetBatch( void ) { return batch; }
 	// The rectangle's size (invented: nothing names them; UpdateVertices copies the
 	// height through fld/fstp, the second inline level these give, and needs the width
 	// read the same way, as TGUIObject's GetWidth and GetHeight read its bounds).
@@ -69,7 +72,7 @@ public:
 #include "TGUIBatch.h"
 
 inline void TGIconPoly::TexturesChanged( void ) {
-	batch->shape->modelData->IncRevisionID();
+	GetBatch()->shape->GetShapeData()->IncRevisionID();
 }
 
 #endif /* !__TGICONPOLY_H__ */

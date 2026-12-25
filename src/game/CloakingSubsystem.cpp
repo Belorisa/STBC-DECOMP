@@ -34,8 +34,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00560370 _$E502
-// FUNCTION: STBC 0x00560390 _$E501
+// FUNCTION: STBC 0x00560370 _$E501
+// FUNCTION: STBC 0x00560390 _$E500
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0055e160 _$E32
@@ -48,160 +48,160 @@
 // FUNCTION: STBC 0x0055e1d0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0055e1e0 _$E85
-// FUNCTION: STBC 0x0055e1f0 _$E84
-// FUNCTION: STBC 0x0055e200 _$E200
-// FUNCTION: STBC 0x0055e210 _$E199
-// FUNCTION: STBC 0x0055e7e0 _$E89
-// FUNCTION: STBC 0x0055e7f0 _$E88
-// FUNCTION: STBC 0x0055edf0 _$E93
-// FUNCTION: STBC 0x0055ee00 _$E92
-// FUNCTION: STBC 0x0055f0f0 _$E97
-// FUNCTION: STBC 0x0055f100 _$E96
-// FUNCTION: STBC 0x0055f3c0 _$E101
-// FUNCTION: STBC 0x0055f3d0 _$E100
-// FUNCTION: STBC 0x0055f750 _$E118
-// FUNCTION: STBC 0x0055f760 _$E117
-// FUNCTION: STBC 0x0055fb70 _$E207
-// FUNCTION: STBC 0x0055fb80 _$E206
-// FUNCTION: STBC 0x0055fb90 _$E220
-// FUNCTION: STBC 0x0055fba0 _$E219
-// FUNCTION: STBC 0x0055fbb0 _$E123
-// FUNCTION: STBC 0x0055fbc0 _$E122
-// FUNCTION: STBC 0x0055fbd0 _$E302
-// FUNCTION: STBC 0x0055fbe0 _$E301
-// FUNCTION: STBC 0x0055fbf0 _$E145
-// FUNCTION: STBC 0x0055fc00 _$E144
-// FUNCTION: STBC 0x0055fc10 _$E306
-// FUNCTION: STBC 0x0055fc20 _$E305
-// FUNCTION: STBC 0x0055fc30 _$E313
-// FUNCTION: STBC 0x0055fc40 _$E312
-// FUNCTION: STBC 0x0055fc50 _$E348
-// FUNCTION: STBC 0x0055fc60 _$E347
-// FUNCTION: STBC 0x0055fc70 _$E352
-// FUNCTION: STBC 0x0055fc80 _$E351
-// FUNCTION: STBC 0x0055fc90 _$E225
-// FUNCTION: STBC 0x0055fca0 _$E224
-// FUNCTION: STBC 0x0055fcb0 _$E162
-// FUNCTION: STBC 0x0055fcc0 _$E161
-// FUNCTION: STBC 0x0055fcd0 _$E166
-// FUNCTION: STBC 0x0055fce0 _$E165
-// FUNCTION: STBC 0x0055fcf0 _$E170
-// FUNCTION: STBC 0x0055fd00 _$E169
-// FUNCTION: STBC 0x0055fd10 _$E177
-// FUNCTION: STBC 0x0055fd20 _$E176
-// FUNCTION: STBC 0x0055fd30 _$E181
-// FUNCTION: STBC 0x0055fd40 _$E180
-// FUNCTION: STBC 0x0055fd50 _$E187
-// FUNCTION: STBC 0x0055fd60 _$E186
-// FUNCTION: STBC 0x0055fd70 _$E127
-// FUNCTION: STBC 0x0055fd80 _$E126
-// FUNCTION: STBC 0x0055fd90 _$E131
-// FUNCTION: STBC 0x0055fda0 _$E130
-// FUNCTION: STBC 0x0055fdd0 _$E356
-// FUNCTION: STBC 0x0055fde0 _$E355
-// FUNCTION: STBC 0x0055fdf0 _$E360
-// FUNCTION: STBC 0x0055fe00 _$E359
-// FUNCTION: STBC 0x0055fe10 _$E364
-// FUNCTION: STBC 0x0055fe20 _$E363
-// FUNCTION: STBC 0x0055fe30 _$E368
-// FUNCTION: STBC 0x0055fe40 _$E367
-// FUNCTION: STBC 0x0055fe50 _$E372
-// FUNCTION: STBC 0x0055fe60 _$E371
-// FUNCTION: STBC 0x0055fe70 _$E376
-// FUNCTION: STBC 0x0055fe80 _$E375
-// FUNCTION: STBC 0x0055fe90 _$E380
-// FUNCTION: STBC 0x0055fea0 _$E379
-// FUNCTION: STBC 0x0055feb0 _$E384
-// FUNCTION: STBC 0x0055fec0 _$E383
-// FUNCTION: STBC 0x0055fed0 _$E230
-// FUNCTION: STBC 0x0055fee0 _$E229
-// FUNCTION: STBC 0x0055fef0 _$E388
-// FUNCTION: STBC 0x0055ff00 _$E387
-// FUNCTION: STBC 0x0055ff10 _$E235
-// FUNCTION: STBC 0x0055ff20 _$E234
-// FUNCTION: STBC 0x0055ff30 _$E392
-// FUNCTION: STBC 0x0055ff40 _$E391
-// FUNCTION: STBC 0x0055ff50 _$E396
-// FUNCTION: STBC 0x0055ff60 _$E395
-// FUNCTION: STBC 0x0055ff70 _$E400
-// FUNCTION: STBC 0x0055ff80 _$E399
-// FUNCTION: STBC 0x0055ff90 _$E404
-// FUNCTION: STBC 0x0055ffa0 _$E403
-// FUNCTION: STBC 0x0055ffb0 _$E240
-// FUNCTION: STBC 0x0055ffc0 _$E239
-// FUNCTION: STBC 0x0055ffd0 _$E408
-// FUNCTION: STBC 0x0055ffe0 _$E407
-// FUNCTION: STBC 0x0055fff0 _$E412
-// FUNCTION: STBC 0x00560000 _$E411
-// FUNCTION: STBC 0x00560010 _$E416
-// FUNCTION: STBC 0x00560020 _$E415
-// FUNCTION: STBC 0x00560030 _$E246
-// FUNCTION: STBC 0x00560040 _$E245
-// FUNCTION: STBC 0x00560050 _$E251
-// FUNCTION: STBC 0x00560060 _$E250
-// FUNCTION: STBC 0x00560070 _$E261
-// FUNCTION: STBC 0x00560080 _$E260
-// FUNCTION: STBC 0x00560090 _$E420
-// FUNCTION: STBC 0x005600a0 _$E419
-// FUNCTION: STBC 0x005600b0 _$E266
-// FUNCTION: STBC 0x005600c0 _$E265
-// FUNCTION: STBC 0x005600d0 _$E424
-// FUNCTION: STBC 0x005600e0 _$E423
-// FUNCTION: STBC 0x005600f0 _$E428
-// FUNCTION: STBC 0x00560100 _$E427
-// FUNCTION: STBC 0x00560110 _$E271
-// FUNCTION: STBC 0x00560120 _$E270
-// FUNCTION: STBC 0x00560130 _$E432
-// FUNCTION: STBC 0x00560140 _$E431
-// FUNCTION: STBC 0x00560150 _$E256
-// FUNCTION: STBC 0x00560160 _$E255
-// FUNCTION: STBC 0x00560170 _$E436
-// FUNCTION: STBC 0x00560180 _$E435
-// FUNCTION: STBC 0x00560190 _$E440
-// FUNCTION: STBC 0x005601a0 _$E439
-// FUNCTION: STBC 0x005601b0 _$E276
-// FUNCTION: STBC 0x005601c0 _$E275
-// FUNCTION: STBC 0x005601d0 _$E281
-// FUNCTION: STBC 0x005601e0 _$E280
-// FUNCTION: STBC 0x005601f0 _$E444
-// FUNCTION: STBC 0x00560200 _$E443
-// FUNCTION: STBC 0x00560210 _$E448
-// FUNCTION: STBC 0x00560220 _$E447
-// FUNCTION: STBC 0x00560230 _$E452
-// FUNCTION: STBC 0x00560240 _$E451
-// FUNCTION: STBC 0x00560250 _$E456
-// FUNCTION: STBC 0x00560260 _$E455
-// FUNCTION: STBC 0x00560270 _$E460
-// FUNCTION: STBC 0x00560280 _$E459
-// FUNCTION: STBC 0x00560290 _$E464
-// FUNCTION: STBC 0x005602a0 _$E463
-// FUNCTION: STBC 0x005602b0 _$E468
-// FUNCTION: STBC 0x005602c0 _$E467
-// FUNCTION: STBC 0x005602d0 _$E472
-// FUNCTION: STBC 0x005602e0 _$E471
-// FUNCTION: STBC 0x005602f0 _$E286
-// FUNCTION: STBC 0x00560300 _$E285
-// FUNCTION: STBC 0x00560310 _$E476
-// FUNCTION: STBC 0x00560320 _$E475
-// FUNCTION: STBC 0x00560330 _$E291
-// FUNCTION: STBC 0x00560340 _$E290
-// FUNCTION: STBC 0x00560350 _$E296
-// FUNCTION: STBC 0x00560360 _$E295
-// FUNCTION: STBC 0x005603a0 _$E480
-// FUNCTION: STBC 0x005603b0 _$E479
-// FUNCTION: STBC 0x005603c0 _$E485
-// FUNCTION: STBC 0x005603d0 _$E484
-// FUNCTION: STBC 0x005603e0 _$E328
-// FUNCTION: STBC 0x005603f0 _$E327
+// FUNCTION: STBC 0x0055e1e0 _$E84
+// FUNCTION: STBC 0x0055e1f0 _$E83
+// FUNCTION: STBC 0x0055e200 _$E199
+// FUNCTION: STBC 0x0055e210 _$E198
+// FUNCTION: STBC 0x0055e7e0 _$E88
+// FUNCTION: STBC 0x0055e7f0 _$E87
+// FUNCTION: STBC 0x0055edf0 _$E92
+// FUNCTION: STBC 0x0055ee00 _$E91
+// FUNCTION: STBC 0x0055f0f0 _$E96
+// FUNCTION: STBC 0x0055f100 _$E95
+// FUNCTION: STBC 0x0055f3c0 _$E100
+// FUNCTION: STBC 0x0055f3d0 _$E99
+// FUNCTION: STBC 0x0055f750 _$E117
+// FUNCTION: STBC 0x0055f760 _$E116
+// FUNCTION: STBC 0x0055fb70 _$E206
+// FUNCTION: STBC 0x0055fb80 _$E205
+// FUNCTION: STBC 0x0055fb90 _$E219
+// FUNCTION: STBC 0x0055fba0 _$E218
+// FUNCTION: STBC 0x0055fbb0 _$E122
+// FUNCTION: STBC 0x0055fbc0 _$E121
+// FUNCTION: STBC 0x0055fbd0 _$E301
+// FUNCTION: STBC 0x0055fbe0 _$E300
+// FUNCTION: STBC 0x0055fbf0 _$E144
+// FUNCTION: STBC 0x0055fc00 _$E143
+// FUNCTION: STBC 0x0055fc10 _$E305
+// FUNCTION: STBC 0x0055fc20 _$E304
+// FUNCTION: STBC 0x0055fc30 _$E312
+// FUNCTION: STBC 0x0055fc40 _$E311
+// FUNCTION: STBC 0x0055fc50 _$E347
+// FUNCTION: STBC 0x0055fc60 _$E346
+// FUNCTION: STBC 0x0055fc70 _$E351
+// FUNCTION: STBC 0x0055fc80 _$E350
+// FUNCTION: STBC 0x0055fc90 _$E224
+// FUNCTION: STBC 0x0055fca0 _$E223
+// FUNCTION: STBC 0x0055fcb0 _$E161
+// FUNCTION: STBC 0x0055fcc0 _$E160
+// FUNCTION: STBC 0x0055fcd0 _$E165
+// FUNCTION: STBC 0x0055fce0 _$E164
+// FUNCTION: STBC 0x0055fcf0 _$E169
+// FUNCTION: STBC 0x0055fd00 _$E168
+// FUNCTION: STBC 0x0055fd10 _$E176
+// FUNCTION: STBC 0x0055fd20 _$E175
+// FUNCTION: STBC 0x0055fd30 _$E180
+// FUNCTION: STBC 0x0055fd40 _$E179
+// FUNCTION: STBC 0x0055fd50 _$E186
+// FUNCTION: STBC 0x0055fd60 _$E185
+// FUNCTION: STBC 0x0055fd70 _$E126
+// FUNCTION: STBC 0x0055fd80 _$E125
+// FUNCTION: STBC 0x0055fd90 _$E130
+// FUNCTION: STBC 0x0055fda0 _$E129
+// FUNCTION: STBC 0x0055fdd0 _$E355
+// FUNCTION: STBC 0x0055fde0 _$E354
+// FUNCTION: STBC 0x0055fdf0 _$E359
+// FUNCTION: STBC 0x0055fe00 _$E358
+// FUNCTION: STBC 0x0055fe10 _$E363
+// FUNCTION: STBC 0x0055fe20 _$E362
+// FUNCTION: STBC 0x0055fe30 _$E367
+// FUNCTION: STBC 0x0055fe40 _$E366
+// FUNCTION: STBC 0x0055fe50 _$E371
+// FUNCTION: STBC 0x0055fe60 _$E370
+// FUNCTION: STBC 0x0055fe70 _$E375
+// FUNCTION: STBC 0x0055fe80 _$E374
+// FUNCTION: STBC 0x0055fe90 _$E379
+// FUNCTION: STBC 0x0055fea0 _$E378
+// FUNCTION: STBC 0x0055feb0 _$E383
+// FUNCTION: STBC 0x0055fec0 _$E382
+// FUNCTION: STBC 0x0055fed0 _$E229
+// FUNCTION: STBC 0x0055fee0 _$E228
+// FUNCTION: STBC 0x0055fef0 _$E387
+// FUNCTION: STBC 0x0055ff00 _$E386
+// FUNCTION: STBC 0x0055ff10 _$E234
+// FUNCTION: STBC 0x0055ff20 _$E233
+// FUNCTION: STBC 0x0055ff30 _$E391
+// FUNCTION: STBC 0x0055ff40 _$E390
+// FUNCTION: STBC 0x0055ff50 _$E395
+// FUNCTION: STBC 0x0055ff60 _$E394
+// FUNCTION: STBC 0x0055ff70 _$E399
+// FUNCTION: STBC 0x0055ff80 _$E398
+// FUNCTION: STBC 0x0055ff90 _$E403
+// FUNCTION: STBC 0x0055ffa0 _$E402
+// FUNCTION: STBC 0x0055ffb0 _$E239
+// FUNCTION: STBC 0x0055ffc0 _$E238
+// FUNCTION: STBC 0x0055ffd0 _$E407
+// FUNCTION: STBC 0x0055ffe0 _$E406
+// FUNCTION: STBC 0x0055fff0 _$E411
+// FUNCTION: STBC 0x00560000 _$E410
+// FUNCTION: STBC 0x00560010 _$E415
+// FUNCTION: STBC 0x00560020 _$E414
+// FUNCTION: STBC 0x00560030 _$E245
+// FUNCTION: STBC 0x00560040 _$E244
+// FUNCTION: STBC 0x00560050 _$E250
+// FUNCTION: STBC 0x00560060 _$E249
+// FUNCTION: STBC 0x00560070 _$E260
+// FUNCTION: STBC 0x00560080 _$E259
+// FUNCTION: STBC 0x00560090 _$E419
+// FUNCTION: STBC 0x005600a0 _$E418
+// FUNCTION: STBC 0x005600b0 _$E265
+// FUNCTION: STBC 0x005600c0 _$E264
+// FUNCTION: STBC 0x005600d0 _$E423
+// FUNCTION: STBC 0x005600e0 _$E422
+// FUNCTION: STBC 0x005600f0 _$E427
+// FUNCTION: STBC 0x00560100 _$E426
+// FUNCTION: STBC 0x00560110 _$E270
+// FUNCTION: STBC 0x00560120 _$E269
+// FUNCTION: STBC 0x00560130 _$E431
+// FUNCTION: STBC 0x00560140 _$E430
+// FUNCTION: STBC 0x00560150 _$E255
+// FUNCTION: STBC 0x00560160 _$E254
+// FUNCTION: STBC 0x00560170 _$E435
+// FUNCTION: STBC 0x00560180 _$E434
+// FUNCTION: STBC 0x00560190 _$E439
+// FUNCTION: STBC 0x005601a0 _$E438
+// FUNCTION: STBC 0x005601b0 _$E275
+// FUNCTION: STBC 0x005601c0 _$E274
+// FUNCTION: STBC 0x005601d0 _$E280
+// FUNCTION: STBC 0x005601e0 _$E279
+// FUNCTION: STBC 0x005601f0 _$E443
+// FUNCTION: STBC 0x00560200 _$E442
+// FUNCTION: STBC 0x00560210 _$E447
+// FUNCTION: STBC 0x00560220 _$E446
+// FUNCTION: STBC 0x00560230 _$E451
+// FUNCTION: STBC 0x00560240 _$E450
+// FUNCTION: STBC 0x00560250 _$E455
+// FUNCTION: STBC 0x00560260 _$E454
+// FUNCTION: STBC 0x00560270 _$E459
+// FUNCTION: STBC 0x00560280 _$E458
+// FUNCTION: STBC 0x00560290 _$E463
+// FUNCTION: STBC 0x005602a0 _$E462
+// FUNCTION: STBC 0x005602b0 _$E467
+// FUNCTION: STBC 0x005602c0 _$E466
+// FUNCTION: STBC 0x005602d0 _$E471
+// FUNCTION: STBC 0x005602e0 _$E470
+// FUNCTION: STBC 0x005602f0 _$E285
+// FUNCTION: STBC 0x00560300 _$E284
+// FUNCTION: STBC 0x00560310 _$E475
+// FUNCTION: STBC 0x00560320 _$E474
+// FUNCTION: STBC 0x00560330 _$E290
+// FUNCTION: STBC 0x00560340 _$E289
+// FUNCTION: STBC 0x00560350 _$E295
+// FUNCTION: STBC 0x00560360 _$E294
+// FUNCTION: STBC 0x005603a0 _$E479
+// FUNCTION: STBC 0x005603b0 _$E478
+// FUNCTION: STBC 0x005603c0 _$E484
+// FUNCTION: STBC 0x005603d0 _$E483
+// FUNCTION: STBC 0x005603e0 _$E327
+// FUNCTION: STBC 0x005603f0 _$E326
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x0055e230 _$E491
-// FUNCTION: STBC 0x0055e240 _$E487
-// FUNCTION: STBC 0x0055e250 _$E490
-// FUNCTION: STBC 0x0055e260 _$E488
+// FUNCTION: STBC 0x0055e230 _$E490
+// FUNCTION: STBC 0x0055e240 _$E486
+// FUNCTION: STBC 0x0055e250 _$E489
+// FUNCTION: STBC 0x0055e260 _$E487
 
 // DATA: STBC 0x008e4e1c
 float CloakingSubsystem::cloakTime = 5.0f;
@@ -472,13 +472,12 @@ property that takes the colours into the lighting.
 ================
 */
 // FUNCTION: STBC 0x0055e840
-// DRAFT: inline budget: retail expands one more IsKindOf (33.1) and SetField and calls one more NiProperty constructor and NiPointer copy (0x42FD00) out of line; no single own-cost or site edit gives that set
 void CloakingSubsystem::PrepareFade( NiObject *object ) {
 	NiTriShape *shape = NiDynamicCast( NiTriShape, object );
-	if ( shape != NULL ) {
+	if ( shape ) {
 		NiGeometryData *data = shape->GetShapeData();
 		unsigned short count = data->GetVertexCount();
-		if ( data->GetColors() == NULL ) {
+		if ( !data->GetColors() ) {
 			NiColorA *colors = new NiColorA[count];
 			unsigned int textureSets = data->GetTextureSets();
 			data->SetData( count, data->GetVertices(), data->GetNormals(), colors, data->GetTextures() );
@@ -490,22 +489,22 @@ void CloakingSubsystem::PrepareFade( NiObject *object ) {
 			newAlpha->SetAlphaBlending( true );
 			shape->AttachProperty( newAlpha );
 		}
-		NiAlphaProperty *alpha = NiDynamicCast( NiAlphaProperty, shape->GetProperty( NiAlphaProperty::ALPHA ) );
-		if ( alpha == NULL ) {
+		NiAlphaProperty *alpha = NiDynamicCast( NiAlphaProperty, shape->GetProperty( NiAlphaProperty::GetType() ) );
+		if ( !alpha ) {
 			alpha = new NiAlphaProperty;
 			shape->AttachProperty( alpha );
 		}
 		alpha->SetAlphaBlending( true );
 
-		NiTextureModeProperty *textureMode = NiDynamicCast( NiTextureModeProperty, shape->GetProperty( NiTextureModeProperty::TEXTURE_MODE ) );
-		if ( textureMode == NULL ) {
+		NiTextureModeProperty *textureMode = NiDynamicCast( NiTextureModeProperty, shape->GetProperty( NiTextureModeProperty::GetType() ) );
+		if ( !textureMode ) {
 			textureMode = new NiTextureModeProperty;
 			shape->AttachProperty( textureMode );
 		}
 		textureMode->SetApplyMode( NiTextureModeProperty::APPLY_MODULATE_VERTEX );
 
-		NiVertexColorProperty *vertexColor = NiDynamicCast( NiVertexColorProperty, shape->GetProperty( NiVertexColorProperty::VERTEX_COLOR ) );
-		if ( vertexColor == NULL ) {
+		NiVertexColorProperty *vertexColor = NiDynamicCast( NiVertexColorProperty, shape->GetProperty( NiVertexColorProperty::GetType() ) );
+		if ( !vertexColor ) {
 			vertexColor = new NiVertexColorProperty;
 			shape->AttachProperty( vertexColor );
 		}
@@ -513,7 +512,7 @@ void CloakingSubsystem::PrepareFade( NiObject *object ) {
 		vertexColor->SetLightingMode( NiVertexColorProperty::LIGHTING_E_A_D );
 	}
 	NiNode *node = NiDynamicCast( NiNode, object );
-	if ( node != NULL ) {
+	if ( node ) {
 		for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
 			PrepareFade( node->GetAt( i ) );
 		}
@@ -530,11 +529,7 @@ floor.
 ================
 */
 // FUNCTION: STBC 0x0055ee10
-// DRAFT: inline budget: retail calls NiObject::IsKindOf (0x450530) out of line for the shape test (its nested budget must be under 67: about 20 top-level sites, this build has 15); retail also loads alpha's fraction in each branch after the count test, not once above the player test
 void CloakingSubsystem::SetFadeAlpha( float fraction, NiObject *object ) {
-	if ( object == NULL ) {
-		return;
-	}
 	NiTriShape *shape = NiDynamicCast( NiTriShape, object );
 	if ( shape != NULL ) {
 		NiGeometryData *data = shape->GetShapeData();
@@ -542,49 +537,53 @@ void CloakingSubsystem::SetFadeAlpha( float fraction, NiObject *object ) {
 		NiColorA *colors = data->GetColors();
 		if ( colors != NULL ) {
 			if ( GetParentShip() == Game::GetCurrentPlayer() ) {
-				float alpha = fraction;
-				for ( unsigned short i = 0; i < count; i++ ) {
-					if ( IsCloaking() || IsCloaked() == true ) {
-						if ( fraction > 0.4f ) {
-							alpha = ( fraction - 0.4f ) + rand() * ( 0.4f / RAND_MAX );
-						} else {
-							alpha = rand() * ( 0.4f / RAND_MAX );
+				if ( count > 0 ) {
+					float alpha = fraction;
+					for ( unsigned short i = 0; i < count; i++ ) {
+						if ( IsCloaking() || IsCloaked() == true ) {
+							if ( fraction > 0.4f ) {
+								alpha = ( fraction - 0.4f ) + NiUnitRandom() * 0.4f;
+							} else {
+								alpha = NiUnitRandom() * 0.4f;
+							}
+							alpha = alpha * fraction;
 						}
-						alpha = alpha * fraction;
-					}
-					if ( IsDecloaking() ) {
-						alpha = ( ( fraction * 1.4f - 0.4f ) + rand() * ( 0.4f / RAND_MAX ) ) * fraction;
-					}
-					// BUG: the floor is added to alpha itself: outside the cloak's states
-					// it builds up from vertex to vertex
-					alpha = alpha + 0.3f;
-					if ( alpha > 1.0f ) {
-						alpha = 1.0f;
-					} else if ( alpha < 0.0f ) {
-						alpha = 0.0f;
-					}
-					colors[i].a = alpha;
-				}
-			} else {
-				float alpha = fraction;
-				for ( unsigned short i = 0; i < count; i++ ) {
-					if ( IsCloaking() || IsCloaked() == true ) {
-						if ( fraction > 0.4f ) {
-							alpha = ( fraction - 0.4f ) + rand() * ( 0.4f / RAND_MAX );
-						} else {
-							alpha = rand() * ( 0.4f / RAND_MAX );
+						if ( IsDecloaking() ) {
+							alpha = ( ( fraction * 1.4f - 0.4f ) + NiUnitRandom() * 0.4f ) * fraction;
 						}
-						alpha = alpha * fraction;
-					}
-					if ( IsDecloaking() ) {
-						alpha = ( ( fraction * 1.4f - 0.4f ) + rand() * ( 0.4f / RAND_MAX ) ) * fraction;
+						// BUG: the floor is added to alpha itself: outside the cloak's states
+						// it builds up from vertex to vertex
+						alpha = alpha + 0.3f;
 						if ( alpha > 1.0f ) {
 							alpha = 1.0f;
 						} else if ( alpha < 0.0f ) {
 							alpha = 0.0f;
 						}
+						colors[i].a = alpha;
 					}
-					colors[i].a = alpha;
+				}
+			} else {
+				if ( count > 0 ) {
+					float alpha = fraction;
+					for ( unsigned short i = 0; i < count; i++ ) {
+						if ( IsCloaking() || IsCloaked() == true ) {
+							if ( fraction > 0.4f ) {
+								alpha = ( fraction - 0.4f ) + NiUnitRandom() * 0.4f;
+							} else {
+								alpha = NiUnitRandom() * 0.4f;
+							}
+							alpha = alpha * fraction;
+						}
+						if ( IsDecloaking() ) {
+							alpha = ( ( fraction * 1.4f - 0.4f ) + NiUnitRandom() * 0.4f ) * fraction;
+							if ( alpha > 1.0f ) {
+								alpha = 1.0f;
+							} else if ( alpha < 0.0f ) {
+								alpha = 0.0f;
+							}
+						}
+						colors[i].a = alpha;
+					}
 				}
 			}
 			shape->GetShapeData()->IncRevisionID();
@@ -620,7 +619,6 @@ the ship at once.
 ================
 */
 // FUNCTION: STBC 0x0055f110
-// DRAFT: register allocation: retail keeps the ship in ebx, this in ebp and shieldsOff in edi (c2trace: shieldsOff needs 3 more priority than this, begin 5)
 bool CloakingSubsystem::StartTransition( bool cloak ) {
 	ShipClass *ship = parentShip;
 	if ( cloak == true ) {
@@ -656,18 +654,18 @@ bool CloakingSubsystem::StartTransition( bool cloak ) {
 		}
 		cloakState = 2;
 		BeginCloak();
-		return true;
+	} else {
+		TGEvent *event = new TGEvent;
+		event->SetSource( this );
+		event->SetDestination( ship );
+		event->SetEventType( ET_DECLOAK_BEGINNING );
+		g_kEventManager.AddEvent( event );
+		if ( cloakState != 2 ) {
+			cloakTimeElapsed = cloakTime;
+		}
+		cloakState = 5;
+		BeginDecloak();
 	}
-	TGEvent *event = new TGEvent;
-	event->SetSource( this );
-	event->SetDestination( ship );
-	event->SetEventType( ET_DECLOAK_BEGINNING );
-	g_kEventManager.AddEvent( event );
-	if ( cloakState != 2 ) {
-		cloakTimeElapsed = cloakTime;
-	}
-	cloakState = 5;
-	BeginDecloak();
 	return true;
 }
 

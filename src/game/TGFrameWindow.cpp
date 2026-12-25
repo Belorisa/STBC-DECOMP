@@ -269,12 +269,10 @@ result is unused; a returned call copies it with integer moves.
 ================
 */
 // FUNCTION: STBC 0x007452d0
-// PARKED: register: retail loads subPane into edx and the frame name into ecx before the Create call; ours picks the other scratch registers and reloads once
 TGFrameWindow *TGFrameWindow::CreateFromTheme( float width, float height, TGPane *subPane ) {
 	TGUITheme *theme = g_kUIThemeManager.GetCurrentTheme();
 	if ( theme == NULL ) {
 		return NULL;
 	}
-	// BUG: the result is not returned; Create's value is left in EAX
-	Create( width, height, theme->GetWindowFrameName(), 0, theme->GetWindowFrameScale(), 0, subPane );
+	return Create( width, height, theme->GetWindowFrameName(), 0, theme->GetWindowFrameScale(), 0, subPane );
 }

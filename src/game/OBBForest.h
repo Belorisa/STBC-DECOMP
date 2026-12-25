@@ -76,19 +76,15 @@ public:
 	// true when every triangle shape under object has an OBBRoot
 	static bool			HasOBBRoots( NiAVObject *object );
 
-	// the axis-aligned box around the shapes (invented names)
-	const NiPoint3 &	GetCenter() const { return center; }
-	const NiPoint3 &	GetHalfExtent() const { return halfExtent; }
+	// (invented): only the registers of LODModelPart::BuildModel show the setter
+	void				SetCallback( Damage *callback_ ) { callback = callback_; }
+	// the axis-aligned box around the shapes (invented): one getter for both,
+	// shown only by the inline budget of ShipClass::UpdateBox
+	void				GetBox( NiPoint3 *center_, NiPoint3 *halfExtent_ ) const { *center_ = center; *halfExtent_ = halfExtent; }
 
 protected:
-	// Damage sets and clears the callback directly (0x4B1F20,
-	// 0x4B13A0)
-	friend class Damage;
-	// and the damage collision test walks the shapes' vertices (0x588280)
+	// the damage collision test walks the shapes' vertices (0x588280)
 	friend class DamageCollisionTest;
-	// the LOD loader hands the level's visible damage to its collision
-	// model (0x451119)
-	friend class LODModelPart;
 
 	// adds the triangle shapes under object, giving those without an
 	// OBBRoot one when leafSize is not 0

@@ -598,7 +598,7 @@ model shape's own vertex colours. Nothing is drawn without such a light.
 ================
 */
 // FUNCTION: STBC 0x004edde0
-// PARKED: three residues in a body that otherwise matches: retail branches on the flags of the light cast (this build tests the pointer again), reads 8/255 from another copy (0x88DA24), and keeps the halfway's z and y on the FPU for its length (this build reloads them)
+// PARKED: complete; one operand order: the first colour loop's Dot adds z before x in retail (as its second loop does), here x before z (symbol keys, c2keys S254). The named toLight is shown only by the length's operand order
 void SpecularPass::Display( NiCamera *camera ) {
 	if ( !LODModelManager::specularMapsEnabled ) {
 		return;
@@ -615,6 +615,9 @@ void SpecularPass::Display( NiCamera *camera ) {
 	NiDynamicEffectState::ListItem *lightPos = effectState->GetLightHeadPos();
 	while ( lightPos ) {
 		NiDynamicEffect *effect = effectState->GetNextLight( lightPos );
+		if ( effect == NULL ) {
+			continue;
+		}
 		NiDirectionalLight *light = NiDynamicCast( NiDirectionalLight, effect );
 		if ( light == NULL ) {
 			continue;
@@ -627,8 +630,9 @@ void SpecularPass::Display( NiCamera *camera ) {
 		lightCount++;
 
 		NiPoint3 view = -camera->GetWorldDirection();
-		NiPoint3 halfway = -( light->GetWorldRotate() * NiPoint3::UNIT_X ) + view;
-		float length = sqrt( halfway.SqrLength() );
+		NiPoint3 toLight = -( light->GetWorldRotate() * NiPoint3::UNIT_X );
+		NiPoint3 halfway = toLight + view;
+		float length = halfway.Length();
 		if ( length <= 0.0001f ) {
 			continue;
 		}
@@ -803,6 +807,19 @@ void MotionBlurPass::UpdateDownwardPass( float time_ ) {
 
 /*
 ================
+IsVertexPulled
+
+Tells whether the smear pulls the vertex back. (invented): the three calls
+of DamageBitArray::IsSet at 0x4EED79 stay out of line in retail, which this
+level between them and MotionBlurPass::Display gives; nothing names it.
+================
+*/
+static inline bool IsVertexPulled( const DamageBitArray &pulled, int vertex ) {
+	return pulled.IsSet( vertex );
+}
+
+/*
+================
 MotionBlurPass::Display
 
 While the model moves faster than 12 units, draws a translucent copy of
@@ -813,7 +830,7 @@ pulled back are drawn; those vertices are fully transparent, the others
 ================
 */
 // FUNCTION: STBC 0x004ee640
-// PARKED: inline budget: retail calls DamageBitArray::IsSet (0x4BB2F0) three times in the triangle loop; this build expands them, and the register allocation follows from there (the statements and their order agree)
+// PARKED: two residues in the smear: the load of the drawn shape's data one instruction late, and the operand order of one normal's address ([ebx + eax]) in the coloured loop
 void MotionBlurPass::Display( NiCamera *camera ) {
 	if ( !LODModelManager::motionBlurEnabled ) {
 		return;
@@ -829,7 +846,7 @@ void MotionBlurPass::Display( NiCamera *camera ) {
 		return;
 	}
 	model->GetWorldBound();	// BUG: redundant: the bound is not used
-	float pulse = sinf( time * 5.0f ) * 0.1f;
+	float pulse = (float)sin( time * 5.0f ) * 0.1f;
 
 	NiTMapIterator pos = shapes.GetFirstPos();
 	while ( pos ) {
@@ -891,16 +908,17 @@ void MotionBlurPass::Display( NiCamera *camera ) {
 		unsigned short *triList = shape->GetShapeData()->GetTriList();
 		unsigned short *drawnTriList = drawn->GetShapeData()->GetTriList();
 		unsigned short drawnIndices = 0;
+		unsigned short index = 0;
 		for ( i = 0; i < triangleCount; i++ ) {
-			unsigned short index = i * 3;
 			if ( triList[index] != triList[index + 1] ) {
-				if ( pulled.IsSet( triList[index] ) || pulled.IsSet( triList[index + 1] ) || pulled.IsSet( triList[index + 2] ) ) {
+				if ( IsVertexPulled( pulled, triList[index] ) || IsVertexPulled( pulled, triList[index + 1] ) || IsVertexPulled( pulled, triList[index + 2] ) ) {
 					drawnTriList[drawnIndices] = triList[index];
 					drawnTriList[drawnIndices + 1] = triList[index + 1];
 					drawnTriList[drawnIndices + 2] = triList[index + 2];
 					drawnIndices += 3;
 				}
 			}
+			index += 3;
 		}
 		drawn->GetShapeData()->SetTriangleCount( drawnIndices / 3 );
 		drawn->UpdateEffects();

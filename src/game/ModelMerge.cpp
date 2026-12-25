@@ -137,7 +137,7 @@ colour, material and texture mode properties.
 ================
 */
 // FUNCTION: STBC 0x0046dcd0
-// DRAFT: call set and statements are retail's; retail's frame is 4 bytes smaller (the new nodes' constructor results land in merged's own slot, ours copies them) and the slots and the shape-group loop's registers differ
+// PARKED: frame slots: every instruction is retail's but the homes of three locals of the welding arm: retail has triangleCount at [esp+54h], vertexCount at [esp+58h] and textures at [esp+34h], this build textures, triangleCount and vertexCount
 NiAVObject *ModelMerge_Merge( NiAVObject *root ) {
 	NiTList<NiTriShape *> shapes( 2 );
 	ModelMerge_FindShapes( root, &shapes );
@@ -170,7 +170,7 @@ NiAVObject *ModelMerge_Merge( NiAVObject *root ) {
 	NiNode *merged;
 	if ( shapes.GetSize() == 1 ) {
 		NiTriShape *shape = shapes.GetHead();
-		merged = new NiNode;
+		NiNode *node = new NiNode;
 
 		shape->CreateWorldNormals();
 		shape->UpdateWorldNormals();
@@ -185,13 +185,14 @@ NiAVObject *ModelMerge_Merge( NiAVObject *root ) {
 		shape->SetTranslate( NiPoint3::ZERO );
 		shape->SetScale( 1.0f );
 		shape->SetRotate( NiMatrix3::IDENTITY );
-		shape->AttachProperty( textureMode );
-		shape->AttachProperty( material );
 		shape->AttachProperty( vertexColor );
-		merged->AttachChild( shape, false );
+		shape->AttachProperty( material );
+		shape->AttachProperty( textureMode );
+		node->AttachChild( shape, false );
 		shape->GetShapeData()->SetRevisionID( 0 );
+		merged = node;
 	} else {
-		merged = new NiNode;
+		NiNode *node = new NiNode;
 
 		// the shapes by texture
 		NiTList<NiTList<NiTriShape *> *> groups( 2 );
@@ -201,13 +202,15 @@ NiAVObject *ModelMerge_Merge( NiAVObject *root ) {
 			NiTList<NiTriShape *> *group;
 			NiTListIterator groupPos = groups.GetHeadPos();
 			while ( true ) {
-				if ( !groupPos ) {
+				if ( groupPos ) {
+					NiTList<NiTriShape *> *other = groups.GetNext( groupPos );
+					if ( ModelMerge_HaveSameTexture( shape, other->GetHead() ) ) {
+						group = other;
+						break;
+					}
+				} else {
 					group = new NiTList<NiTriShape *>( 2 );
 					groups.AddTail( group );
-					break;
-				}
-				group = groups.GetNext( groupPos );
-				if ( ModelMerge_HaveSameTexture( shape, group->GetHead() ) ) {
 					break;
 				}
 			}
@@ -231,12 +234,12 @@ NiAVObject *ModelMerge_Merge( NiAVObject *root ) {
 				shape->SetTranslate( NiPoint3::ZERO );
 				shape->SetScale( 1.0f );
 				shape->SetRotate( NiMatrix3::IDENTITY );
-				shape->AttachProperty( textureMode );
-				shape->AttachProperty( material );
 				shape->AttachProperty( vertexColor );
+				shape->AttachProperty( material );
+				shape->AttachProperty( textureMode );
 				shape->GetShapeData()->GetBound().SetNeedUpdate( true );
 				shape->GetShapeData()->SetRevisionID( 0 );
-				merged->AttachChild( shape, false );
+				node->AttachChild( shape, false );
 			} else {
 				int vertexCount = 0;
 				int triangleCount = 0;
@@ -288,14 +291,15 @@ NiAVObject *ModelMerge_Merge( NiAVObject *root ) {
 
 				NiTriShape *shape = new NiTriShape( vertexCount, vertices, normals, NULL, textures, triangleCount, triList );
 				shape->AttachProperty( group->GetHead()->GetProperty( NiTextureProperty::TEXTURE ) );
-				shape->AttachProperty( textureMode );
-				shape->AttachProperty( material );
 				shape->AttachProperty( vertexColor );
+				shape->AttachProperty( material );
+				shape->AttachProperty( textureMode );
 				shape->GetShapeData()->SetRevisionID( 0 );
-				merged->AttachChild( shape, false );
+				node->AttachChild( shape, false );
 			}
 			delete group;
 		}
+		merged = node;
 	}
 
 	// the original model goes back under its parent; the merged copy is
@@ -315,7 +319,6 @@ ModelMerge_HaveSameTexture
 ================
 */
 // FUNCTION: STBC 0x0046e7f0
-// PARKED: registers: retail tests both URLs through edx and reloads the first for strcmp (the second kept, moved to esi), and builds the image compare's bool in dl; this build keeps both URLs in registers from their tests; the image locals compared at the end inline retail's two out-of-line DecRefCount calls (77.9), nested URL tests, URL locals, !strcmp and an if/return true flat or worse
 bool ModelMerge_HaveSameTexture( NiAVObject *object1, NiAVObject *object2 ) {
 	NiTextureProperty *texture1 = NiDynamicCast( NiTextureProperty, object1->GetProperty( NiTextureProperty::TEXTURE ) );
 	NiTextureProperty *texture2 = NiDynamicCast( NiTextureProperty, object2->GetProperty( NiTextureProperty::TEXTURE ) );
@@ -323,9 +326,9 @@ bool ModelMerge_HaveSameTexture( NiAVObject *object1, NiAVObject *object2 ) {
 		NiImage *image1 = texture1->GetImage();
 		NiImage *image2 = texture2->GetImage();
 		if ( image1 != NULL && image2 != NULL && image1->GetURL() != NULL && image2->GetURL() != NULL ) {
-			return strcmp( image1->GetURL(), image2->GetURL() ) == 0;
+			return strcmp( texture1->GetImage()->GetURL(), texture2->GetImage()->GetURL() ) == 0;
 		}
-		return texture1->GetImage() == texture2->GetImage();
+		return image1 == image2;
 	}
 	return false;
 }

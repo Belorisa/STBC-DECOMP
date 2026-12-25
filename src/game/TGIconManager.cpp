@@ -341,7 +341,6 @@ dropped its batches; false when there is no such group.
 ================
 */
 // FUNCTION: STBC 0x0072a210
-// PARKED: inline budget: NiTArray::Compact's debug-proven text (AnimOnly.exe 0x4D9B50) costs 279, leaving NiTList::RemovePos's RemoveTail a share of 94 against its cost 100 (6 units short; retail expands it). Accepted loss, user's ruling 2026-11-20
 bool TGIconManager::DeleteIconGroup( char *name ) {
 	TGIconGroup *iconGroup = GetIconGroup( name );
 	if ( iconGroup == NULL ) {

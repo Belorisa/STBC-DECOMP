@@ -421,10 +421,10 @@ screen with the angle.
 ================
 */
 // FUNCTION: STBC 0x004e22f0
-// DRAFT: the pick loops' layout and case 6's out-of-line NiPoint3 temporary are retail's; left: retail's switch tail merge keeps the first positive and negative axis case's copy (ours the last), and operator+'s nested ctor at position inlines (share 47, retail needs 46 or less: one more site after it)
 void LensFlareNode::OnPreDisplay( NiCamera *camera ) {
+	// MATCH-PENDING: R17, the empty default of the axis switch is shown only by which copy of the merged cases retail keeps
 	ObjectClass *source = set->GetObjectByID( sourceID );
-	if ( source != NULL ) {
+	if ( source ) {
 		NiPoint3 direction;
 		switch ( sourceAxis ) {
 			case 0:
@@ -449,6 +449,8 @@ void LensFlareNode::OnPreDisplay( NiCamera *camera ) {
 				direction = source->GetNode()->GetWorldTranslate() - camera->GetWorldTranslate();
 				direction.Unitize();
 				break;
+			default:
+				break;
 		}
 
 		float facing = camera->GetWorldDirection() * direction;
@@ -465,21 +467,21 @@ void LensFlareNode::OnPreDisplay( NiCamera *camera ) {
 				set->StartPick( (NiPoint3 *)&camera->GetWorldLocation(), &direction, true );
 				ObjectClass *object = set->GetPickedObject();
 				if ( sourceAxis != 6 ) {
-					if ( object != NULL ) {
+					if ( object ) {
 						while ( true ) {
 							if ( !object->IsTypeOf( CT_BACKDROP ) && object->PickRay( &camera->GetWorldLocation(), direction, &pick ) ) {
 								step = 0.15f;
 								break;
 							}
 							object = set->GetPickedObject();
-							if ( object == NULL ) {
+							if ( !object ) {
 								break;
 							}
 						}
 					}
 				} else {
 					NiPoint3 toSource = source->GetNode()->GetWorldTranslate() - camera->GetWorldTranslate();
-					if ( object != NULL ) {
+					if ( object ) {
 						while ( true ) {
 							if ( !object->IsTypeOf( CT_BACKDROP ) && object != source
 								&& object->PickRay( &camera->GetWorldLocation(), toSource, &pick )
@@ -488,7 +490,7 @@ void LensFlareNode::OnPreDisplay( NiCamera *camera ) {
 								break;
 							}
 							object = set->GetPickedObject();
-							if ( object == NULL ) {
+							if ( !object ) {
 								break;
 							}
 						}
@@ -516,12 +518,8 @@ void LensFlareNode::OnPreDisplay( NiCamera *camera ) {
 				rotation.SetCol( 2, view.x, view.y, view.z );
 				for ( unsigned int i = 0; i < GetArrayCount(); i++ ) {
 					NiAVObject *child = children.GetAt( i );
-					if ( child != NULL ) {
-						float scale = facing * sizes[i] * 5.0f;
-						if ( scale <= 0.0f ) {
-							scale = -scale;
-						}
-						child->SetScale( scale );
+					if ( child ) {
+						child->SetScale( facing * sizes[i] * 5.0f );
 						if ( positions[i] != 0.0f ) {
 							child->SetTranslate( NiPoint3( 0.0f, camera->GetWorldRightVector() * direction * positions[i] * 5.0f,
 								camera->GetWorldUpVector() * direction * positions[i] * -5.0f ) );
@@ -546,7 +544,6 @@ at ( 1, 0 ) and ( 0, 0 ). The name is invented.
 ================
 */
 // FUNCTION: STBC 0x004e2970
-// PARKED: schedule tie in the loop: the strength-reduced steps (vertices #23, textures #24, triangles #25, all 0x8000) go in their input order, so the textures step fills c1 V; retail's picks need the triangles step first and vertices before textures in the input (the order the loop optimiser created the induction pointers), which no store order of the body gives
 NiTriShape *CreateFan( int sides ) {
 	float step = NI_TWO_PI / sides;
 	int vertexCount = sides * 2 + 1;
@@ -561,6 +558,9 @@ NiTriShape *CreateFan( int sides ) {
 	float angle = 0.0f;
 	float s = 0.0f;
 	float c = 1.0f;
+	// MATCH-PENDING: R17, the triangles' own running index is shown only by the schedule: retail steps the
+	// triangles' pointer first (0x4E2A4B), then the vertices' and the textures'
+	int k = 0;
 	for ( int i = 0; i < sides; i++ ) {
 		vertices[i * 2 + 1].x = c;
 		vertices[i * 2 + 1].y = s;
@@ -575,9 +575,10 @@ NiTriShape *CreateFan( int sides ) {
 		vertices[i * 2 + 2].z = 0.0f;
 		textures[i * 2 + 2].x = 0.0f;
 		textures[i * 2 + 2].y = 0.0f;
-		triangles[i * 3] = 0;
-		triangles[i * 3 + 1] = i * 2 + 1;
-		triangles[i * 3 + 2] = i * 2 + 2;
+		triangles[k] = 0;
+		triangles[k + 1] = i * 2 + 1;
+		triangles[k + 2] = i * 2 + 2;
+		k += 3;
 	}
 	return new NiTriShape( vertexCount, vertices, NULL, NULL, textures, sides, triangles );
 }
@@ -671,7 +672,6 @@ Reads what Serialize wrote; the set stays an ID until FixUp.
 ================
 */
 // FUNCTION: STBC 0x004e2e30 ?UnSerialize@LensFlare@@QAE_NPAVTGStream@@@Z
-// PARKED: register: the inlined list block constructor (shared NiTList.h) addresses the last item as [eax+ecx-8] where retail has [ecx+eax-8]; CameraMode::UnSerialize has the same wall the other way round
 bool LensFlare::UnSerialize( TGStream *stream ) {
 	set = (SetClass *)stream->ReadID();
 	sourceID = stream->ReadID();

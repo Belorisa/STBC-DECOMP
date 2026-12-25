@@ -70,13 +70,10 @@ class WeaponSystem;
 // false when it stops.
 #define ET_IN_SYSTEM_WARP					0x8000EF
 
-// In-system warp: the speed, the clearance kept from other objects' bounds
-// (and the least distance worth warping), and the cosine of the largest
-// angle off the ship's heading it warps at without turning first (15
-// degrees). Invented names.
+// In-system warp: the speed, and the clearance kept from other objects'
+// bounds (and the least distance worth warping). Invented names.
 #define IN_SYSTEM_WARP_SPEED			75.0f
 #define IN_SYSTEM_WARP_CLEARANCE		50.0f
-#define IN_SYSTEM_WARP_FACING			0.96592583f
 
 // The least time Update moves the ship over, in seconds (invented name).
 #define MIN_UPDATE_INTERVAL		0.001f

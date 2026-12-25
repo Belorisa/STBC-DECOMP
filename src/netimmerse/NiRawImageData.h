@@ -147,7 +147,6 @@ public:
 	// (the const overload as Gamebryo's NiPixelData::operator() has it)
 	const unsigned char *	operator()( unsigned int x, unsigned int y ) const { return data + x * pixelStride + y * rowStride; }
 	// FUNCTION: STBC 0x7BC990 ??RNiRawImageData@@QAEPAEII@Z @netimmerse/NiFrameRate
-	// PARKED: no out-of-line copy until NiFrameRate::SetupProperties stops inlining it (inline budget wall there)
 	unsigned char *			operator()( unsigned int x, unsigned int y ) { return data + x * pixelStride + y * rowStride; }
 	Format					GetFormat() const { return format; }
 	unsigned int			GetWidth() const { return width; }

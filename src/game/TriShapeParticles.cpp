@@ -18,6 +18,7 @@
 #include <string.h>
 #include "TriShapeParticles.h"
 #include "TriShapeOrientedParticles.h"
+#include "ModelHelpers.h"
 #include "NiCamera.h"
 #include "NiListener.h"
 #include "NiSoundSystem.h"
@@ -474,15 +475,14 @@ flags ask for.
 ================
 */
 // FUNCTION: STBC 0x004fa460 ??0TriShapeOrientedParticles@@QAE@G_N000@Z
-// PARKED: schedule: retail stores the vptr before the two size stores, this build after them (body, init list, setter and order tried)
 TriShapeOrientedParticles::TriShapeOrientedParticles( unsigned short particleCount, bool hasNormals, bool hasColors, bool hasDimensions, bool hasTextures )
 	: TriShapeParticles( new TriShapeOrientedParticlesData( particleCount,
 		hasNormals ? new NiPoint3[particleCount] : NULL,
 		hasColors ? new NiColorA[particleCount] : NULL,
 		hasTextures ? new NiPoint2[particleCount * 4] : NULL,
 		hasDimensions ? new NiPoint2[particleCount] : NULL ) ) {
-	width = 1.0f;
-	length = 1.0f;
+	// MATCH-PENDING: R17, the default size is one NiPoint2 member (invented): only the order of the stores shows it (the vptr at 0x4FA5C4 before both floats)
+	defaultDimensions = NiPoint2( 1.0f, 1.0f );
 }
 
 /*
@@ -506,8 +506,7 @@ TriShapeOrientedParticles::TriShapeOrientedParticles
 */
 // FUNCTION: STBC 0x004fa710 ??0TriShapeOrientedParticles@@QAE@PAVTriShapeOrientedParticlesData@@@Z
 TriShapeOrientedParticles::TriShapeOrientedParticles( TriShapeOrientedParticlesData *data ) : TriShapeParticles( data ) {
-	width = 1.0f;
-	length = 1.0f;
+	defaultDimensions = NiPoint2( 1.0f, 1.0f );
 }
 
 /*
@@ -530,8 +529,7 @@ TriShapeOrientedParticles::CopyMembers
 // FUNCTION: STBC 0x004fa7b0
 void TriShapeOrientedParticles::CopyMembers( TriShapeOrientedParticles *dest ) {
 	TriShapeParticles::CopyMembers( dest );
-	dest->width = width;
-	dest->length = length;
+	dest->defaultDimensions = defaultDimensions;
 }
 
 /*
@@ -581,7 +579,7 @@ camera leaves the quad collapsed on its particle.
 ================
 */
 // FUNCTION: STBC 0x004fa960
-// PARKED: x87 order: the call set is retail's (the world rotation read through GetWorldRotate(), as Nebula and TGFuzzyTriShape do, gives the 15 own tuples IncRevisionID needed); left: the side's cross and length products and the dimension products load and pop their x87 operands in another order (fld st(0)/fmul st(1) against fld st(1)/fmul st(2)), and the data pointer's load is scheduled one place earlier
+// PARKED: register: in the first loop side.x is loaded and multiplied by the length's reciprocal, retail loads the reciprocal first (0x4FAAD6)
 void TriShapeOrientedParticles::UpdateQuads( NiCamera *camera ) {
 	unsigned short count = GetActiveParticleCount();
 	if ( count == 0 ) {
@@ -590,22 +588,22 @@ void TriShapeOrientedParticles::UpdateQuads( NiCamera *camera ) {
 	TriShapeOrientedParticlesData *data = GetOrientedData();
 	NiPoint3 *directions = data->directions;
 	NiPoint2 *dimensions = data->dimensions;
-	NiPoint3 *positions = data->positions;
 	NiPoint3 *vertices = data->GetVertices();
+	NiPoint3 *positions = data->positions;
 	NiPoint3 direction = camera->GetWorldDirection() * GetWorldRotate();
 	// BUG: redundant: the camera's up and right axes are computed as in TriShapeParticles::UpdateQuads and never used
 	NiPoint3 up = camera->GetWorldUpVector() * GetWorldRotate();
 	NiPoint3 right = camera->GetWorldRightVector() * GetWorldRotate();
 	unsigned short i;
 	unsigned short vertex;
-	if ( dimensions ) {
+	if ( dimensions != NULL ) {
 		vertex = 0;
 		for ( i = 0; i < count; i++ ) {
 			NiPoint3 side = directions[i].Cross( -direction );
 			float sideLength = side.Length();
 			if ( sideLength > 1e-06f ) {
 				side *= 1.0f / sideLength;
-				NiPoint3 normal = side.Cross( directions[i] );
+				NiPoint3 normal = directions[i].Cross( side );
 				NiMatrix3 rotation;
 				rotation.SetCol( 0, directions[i] );
 				rotation.SetCol( 1, side );
@@ -627,15 +625,19 @@ void TriShapeOrientedParticles::UpdateQuads( NiCamera *camera ) {
 				vertices[vertex] -= widthOffset;
 				vertex++;
 			} else {
-				vertices[vertex++] = positions[i];
-				vertices[vertex++] = positions[i];
-				vertices[vertex++] = positions[i];
-				vertices[vertex++] = positions[i];
+				vertices[vertex] = positions[i];
+				vertex++;
+				vertices[vertex] = positions[i];
+				vertex++;
+				vertices[vertex] = positions[i];
+				vertex++;
+				vertices[vertex] = positions[i];
+				vertex++;
 			}
 		}
 	} else {
-		NiPoint3 lengthAxis( length, 0.0f, 0.0f );
-		NiPoint3 widthAxis( 0.0f, width * 0.5f, 0.0f );
+		NiPoint3 lengthAxis( defaultDimensions.y, 0.0f, 0.0f );
+		NiPoint3 widthAxis( 0.0f, defaultDimensions.x * 0.5f, 0.0f );
 		vertex = 0;
 		for ( i = 0; i < count; i++ ) {
 			NiPoint3 side = directions[i].Cross( -direction );
@@ -644,7 +646,7 @@ void TriShapeOrientedParticles::UpdateQuads( NiCamera *camera ) {
 				side *= 1.0f / sideLength;
 				NiPoint3 normal = side.Cross( directions[i] );
 				NiMatrix3 rotation;
-				rotation.SetCol( 0, directions[i].x, directions[i].y, directions[i].z );
+				rotation.SetCol( 0, directions[i] );
 				rotation.SetCol( 1, side );
 				rotation.SetCol( 2, normal );
 				NiPoint3 lengthOffset = rotation * lengthAxis;
@@ -662,16 +664,19 @@ void TriShapeOrientedParticles::UpdateQuads( NiCamera *camera ) {
 				vertices[vertex] = positions[i];
 				vertices[vertex] += lengthOffset;
 				vertices[vertex] -= widthOffset;
-				vertex++;
 			} else {
-				vertices[vertex++] = positions[i];
-				vertices[vertex++] = positions[i];
-				vertices[vertex++] = positions[i];
-				vertices[vertex++] = positions[i];
+				vertices[vertex] = positions[i];
+				vertex++;
+				vertices[vertex] = positions[i];
+				vertex++;
+				vertices[vertex] = positions[i];
+				vertex++;
+				vertices[vertex] = positions[i];
 			}
+			vertex++;
 		}
 	}
-	if ( data->particleColors && data->GetColors() ) {
+	if ( data->particleColors != NULL && data->GetColors() != NULL ) {
 		NiColorA *particleColors = data->particleColors;
 		NiColorA *colors = data->GetColors();
 		vertex = 0;
@@ -682,7 +687,7 @@ void TriShapeOrientedParticles::UpdateQuads( NiCamera *camera ) {
 			colors[vertex++] = particleColors[i];
 		}
 	}
-	if ( data->particleNormals && data->GetNormals() ) {
+	if ( data->particleNormals != NULL && data->GetNormals() != NULL ) {
 		NiPoint3 *particleNormals = data->particleNormals;
 		NiPoint3 *normals = data->GetNormals();
 		vertex = 0;

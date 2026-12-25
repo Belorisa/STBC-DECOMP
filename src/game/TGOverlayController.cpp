@@ -188,28 +188,31 @@ image.
 ================
 */
 // FUNCTION: STBC 0x00457b90
-// DRAFT: same blocks and inline sites; retail places the image path's head (GetRawImageData, the URL test) right after the entry test, this build after the file path
 NiImage *TGOverlayController::AttachTargetImage( NiImage *newImage, char *file ) {
-	if ( newImage == NULL && file == NULL ) {
+	if ( !newImage && !file ) {
 		return NULL;
 	}
 
 	NiPointer<NiRawImageData> raw;
-	if ( newImage == NULL ) {
-		raw = new NiRawImageData;
-		if ( NiImageFilter::ReadImageFile( file, raw ) ) {
-			newImage = NiImage::Create( raw, 0, NiImage::TEX_DEFAULT, 2 );
-		} else {
-			return NULL;
-		}
-	} else {
+	if ( newImage ) {
 		raw = newImage->GetRawImageData();
-		if ( raw == NULL ) {
-			if ( newImage->GetURL() == NULL ) {
+	}
+
+	if ( raw == NULL ) {
+		if ( newImage ) {
+			if ( newImage->GetURL() ) {
+				raw = new NiRawImageData;
+				if ( NiImageFilter::ReadImageFile( newImage->GetURL(), raw ) ) {
+					newImage = NiImage::Create( raw, 0, NiImage::TEX_DEFAULT, 2 );
+				} else {
+					return NULL;
+				}
+			} else {
 				return NULL;
 			}
+		} else {
 			raw = new NiRawImageData;
-			if ( NiImageFilter::ReadImageFile( newImage->GetURL(), raw ) ) {
+			if ( NiImageFilter::ReadImageFile( file, raw ) ) {
 				newImage = NiImage::Create( raw, 0, NiImage::TEX_DEFAULT, 2 );
 			} else {
 				return NULL;

@@ -63,156 +63,156 @@
 // FUNCTION: STBC 0x004818f0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00481900 _$E111
-// FUNCTION: STBC 0x00481910 _$E110
-// FUNCTION: STBC 0x00481920 _$E275
-// FUNCTION: STBC 0x00481930 _$E274
-// FUNCTION: STBC 0x00481940 _$E115
-// FUNCTION: STBC 0x00481950 _$E114
-// FUNCTION: STBC 0x00481960 _$E119
-// FUNCTION: STBC 0x00481970 _$E118
-// FUNCTION: STBC 0x00481980 _$E123
-// FUNCTION: STBC 0x00481990 _$E122
-// FUNCTION: STBC 0x004819a0 _$E127
-// FUNCTION: STBC 0x004819b0 _$E126
-// FUNCTION: STBC 0x004819c0 _$E144
-// FUNCTION: STBC 0x004819d0 _$E143
-// FUNCTION: STBC 0x004819e0 _$E282
-// FUNCTION: STBC 0x004819f0 _$E281
-// FUNCTION: STBC 0x00481a00 _$E295
-// FUNCTION: STBC 0x00481a10 _$E294
-// FUNCTION: STBC 0x00481a20 _$E149
-// FUNCTION: STBC 0x00481a30 _$E148
-// FUNCTION: STBC 0x00481a40 _$E367
-// FUNCTION: STBC 0x00481a50 _$E366
-// FUNCTION: STBC 0x00481a60 _$E164
-// FUNCTION: STBC 0x00481a70 _$E163
-// FUNCTION: STBC 0x00481a80 _$E371
-// FUNCTION: STBC 0x00481a90 _$E370
-// FUNCTION: STBC 0x00481aa0 _$E378
-// FUNCTION: STBC 0x00481ab0 _$E377
-// FUNCTION: STBC 0x00482260 _$E397
-// FUNCTION: STBC 0x00482270 _$E396
-// FUNCTION: STBC 0x00482280 _$E401
-// FUNCTION: STBC 0x00482290 _$E400
-// FUNCTION: STBC 0x004822a0 _$E300
-// FUNCTION: STBC 0x004822b0 _$E299
-// FUNCTION: STBC 0x00482760 _$E181
-// FUNCTION: STBC 0x00482770 _$E180
-// FUNCTION: STBC 0x00483070 _$E185
-// FUNCTION: STBC 0x00483080 _$E184
-// FUNCTION: STBC 0x004834c0 _$E189
-// FUNCTION: STBC 0x004834d0 _$E188
-// FUNCTION: STBC 0x004834e0 _$E196
-// FUNCTION: STBC 0x004834f0 _$E195
-// FUNCTION: STBC 0x004836b0 _$E200
-// FUNCTION: STBC 0x004836c0 _$E199
-// FUNCTION: STBC 0x00483920 _$E206
-// FUNCTION: STBC 0x00483930 _$E205
-// FUNCTION: STBC 0x00483e10 _$E153
-// FUNCTION: STBC 0x00483e20 _$E152
-// FUNCTION: STBC 0x00483e30 _$E157
-// FUNCTION: STBC 0x00483e40 _$E156
-// FUNCTION: STBC 0x004844f0 _$E405
-// FUNCTION: STBC 0x00484500 _$E404
-// FUNCTION: STBC 0x00484510 _$E409
-// FUNCTION: STBC 0x00484520 _$E408
-// FUNCTION: STBC 0x00484530 _$E413
-// FUNCTION: STBC 0x00484540 _$E412
-// FUNCTION: STBC 0x00484550 _$E417
-// FUNCTION: STBC 0x00484560 _$E416
-// FUNCTION: STBC 0x00484a50 _$E229
-// FUNCTION: STBC 0x00484a60 _$E228
-// FUNCTION: STBC 0x00484a70 _$E421
-// FUNCTION: STBC 0x00484a80 _$E420
-// FUNCTION: STBC 0x00484d20 _$E425
-// FUNCTION: STBC 0x00484d30 _$E424
-// FUNCTION: STBC 0x00485210 _$E429
-// FUNCTION: STBC 0x00485220 _$E428
-// FUNCTION: STBC 0x00485340 _$E305
-// FUNCTION: STBC 0x00485350 _$E304
-// FUNCTION: STBC 0x004856c0 _$E433
-// FUNCTION: STBC 0x004856d0 _$E432
-// FUNCTION: STBC 0x00485c00 _$E310
-// FUNCTION: STBC 0x00485c10 _$E309
-// FUNCTION: STBC 0x00485c20 _$E437
-// FUNCTION: STBC 0x00485c30 _$E436
-// FUNCTION: STBC 0x00485c40 _$E441
-// FUNCTION: STBC 0x00485c50 _$E440
-// FUNCTION: STBC 0x00485e20 _$E445
-// FUNCTION: STBC 0x00485e30 _$E444
-// FUNCTION: STBC 0x00485fc0 _$E449
-// FUNCTION: STBC 0x00485fd0 _$E448
-// FUNCTION: STBC 0x00485fe0 _$E259
-// FUNCTION: STBC 0x00485ff0 _$E258
-// FUNCTION: STBC 0x00486000 _$E453
-// FUNCTION: STBC 0x00486010 _$E452
-// FUNCTION: STBC 0x00486020 _$E457
-// FUNCTION: STBC 0x00486030 _$E456
-// FUNCTION: STBC 0x00486040 _$E461
-// FUNCTION: STBC 0x00486050 _$E460
-// FUNCTION: STBC 0x00486060 _$E316
-// FUNCTION: STBC 0x00486070 _$E315
-// FUNCTION: STBC 0x00486080 _$E321
-// FUNCTION: STBC 0x00486090 _$E320
-// FUNCTION: STBC 0x004860a0 _$E331
-// FUNCTION: STBC 0x004860b0 _$E330
-// FUNCTION: STBC 0x004860c0 _$E465
-// FUNCTION: STBC 0x004860d0 _$E464
-// FUNCTION: STBC 0x004860e0 _$E336
-// FUNCTION: STBC 0x004860f0 _$E335
-// FUNCTION: STBC 0x00486100 _$E469
-// FUNCTION: STBC 0x00486110 _$E468
-// FUNCTION: STBC 0x00486120 _$E473
-// FUNCTION: STBC 0x00486130 _$E472
-// FUNCTION: STBC 0x00486140 _$E341
-// FUNCTION: STBC 0x00486150 _$E340
-// FUNCTION: STBC 0x00486160 _$E477
-// FUNCTION: STBC 0x00486170 _$E476
-// FUNCTION: STBC 0x00486180 _$E326
-// FUNCTION: STBC 0x00486190 _$E325
-// FUNCTION: STBC 0x004861a0 _$E481
-// FUNCTION: STBC 0x004861b0 _$E480
-// FUNCTION: STBC 0x004861c0 _$E485
-// FUNCTION: STBC 0x004861d0 _$E484
-// FUNCTION: STBC 0x004861e0 _$E346
-// FUNCTION: STBC 0x004861f0 _$E345
-// FUNCTION: STBC 0x00486200 _$E351
-// FUNCTION: STBC 0x00486210 _$E350
-// FUNCTION: STBC 0x00486220 _$E489
-// FUNCTION: STBC 0x00486230 _$E488
-// FUNCTION: STBC 0x00486240 _$E493
-// FUNCTION: STBC 0x00486250 _$E492
-// FUNCTION: STBC 0x00486260 _$E497
-// FUNCTION: STBC 0x00486270 _$E496
-// FUNCTION: STBC 0x00486280 _$E501
-// FUNCTION: STBC 0x00486290 _$E500
-// FUNCTION: STBC 0x004862a0 _$E505
-// FUNCTION: STBC 0x004862b0 _$E504
-// FUNCTION: STBC 0x004862c0 _$E509
-// FUNCTION: STBC 0x004862d0 _$E508
-// FUNCTION: STBC 0x004862e0 _$E513
-// FUNCTION: STBC 0x004862f0 _$E512
-// FUNCTION: STBC 0x00486300 _$E517
-// FUNCTION: STBC 0x00486310 _$E516
-// FUNCTION: STBC 0x00486320 _$E356
-// FUNCTION: STBC 0x00486330 _$E355
-// FUNCTION: STBC 0x00486340 _$E521
-// FUNCTION: STBC 0x00486350 _$E520
-// FUNCTION: STBC 0x00486360 _$E254
-// FUNCTION: STBC 0x00486370 _$E253
-// FUNCTION: STBC 0x00486380 _$E361
-// FUNCTION: STBC 0x00486390 _$E360
-// FUNCTION: STBC 0x00486940 _$E525
-// FUNCTION: STBC 0x00486950 _$E524
-// FUNCTION: STBC 0x00486960 _$E530
-// FUNCTION: STBC 0x00486970 _$E529
-// FUNCTION: STBC 0x00486980 _$E534
-// FUNCTION: STBC 0x00486990 _$E533
+// FUNCTION: STBC 0x00481900 _$E110
+// FUNCTION: STBC 0x00481910 _$E109
+// FUNCTION: STBC 0x00481920 _$E274
+// FUNCTION: STBC 0x00481930 _$E273
+// FUNCTION: STBC 0x00481940 _$E114
+// FUNCTION: STBC 0x00481950 _$E113
+// FUNCTION: STBC 0x00481960 _$E118
+// FUNCTION: STBC 0x00481970 _$E117
+// FUNCTION: STBC 0x00481980 _$E122
+// FUNCTION: STBC 0x00481990 _$E121
+// FUNCTION: STBC 0x004819a0 _$E126
+// FUNCTION: STBC 0x004819b0 _$E125
+// FUNCTION: STBC 0x004819c0 _$E143
+// FUNCTION: STBC 0x004819d0 _$E142
+// FUNCTION: STBC 0x004819e0 _$E281
+// FUNCTION: STBC 0x004819f0 _$E280
+// FUNCTION: STBC 0x00481a00 _$E294
+// FUNCTION: STBC 0x00481a10 _$E293
+// FUNCTION: STBC 0x00481a20 _$E148
+// FUNCTION: STBC 0x00481a30 _$E147
+// FUNCTION: STBC 0x00481a40 _$E366
+// FUNCTION: STBC 0x00481a50 _$E365
+// FUNCTION: STBC 0x00481a60 _$E163
+// FUNCTION: STBC 0x00481a70 _$E162
+// FUNCTION: STBC 0x00481a80 _$E370
+// FUNCTION: STBC 0x00481a90 _$E369
+// FUNCTION: STBC 0x00481aa0 _$E377
+// FUNCTION: STBC 0x00481ab0 _$E376
+// FUNCTION: STBC 0x00482260 _$E396
+// FUNCTION: STBC 0x00482270 _$E395
+// FUNCTION: STBC 0x00482280 _$E400
+// FUNCTION: STBC 0x00482290 _$E399
+// FUNCTION: STBC 0x004822a0 _$E299
+// FUNCTION: STBC 0x004822b0 _$E298
+// FUNCTION: STBC 0x00482760 _$E180
+// FUNCTION: STBC 0x00482770 _$E179
+// FUNCTION: STBC 0x00483070 _$E184
+// FUNCTION: STBC 0x00483080 _$E183
+// FUNCTION: STBC 0x004834c0 _$E188
+// FUNCTION: STBC 0x004834d0 _$E187
+// FUNCTION: STBC 0x004834e0 _$E195
+// FUNCTION: STBC 0x004834f0 _$E194
+// FUNCTION: STBC 0x004836b0 _$E199
+// FUNCTION: STBC 0x004836c0 _$E198
+// FUNCTION: STBC 0x00483920 _$E205
+// FUNCTION: STBC 0x00483930 _$E204
+// FUNCTION: STBC 0x00483e10 _$E152
+// FUNCTION: STBC 0x00483e20 _$E151
+// FUNCTION: STBC 0x00483e30 _$E156
+// FUNCTION: STBC 0x00483e40 _$E155
+// FUNCTION: STBC 0x004844f0 _$E404
+// FUNCTION: STBC 0x00484500 _$E403
+// FUNCTION: STBC 0x00484510 _$E408
+// FUNCTION: STBC 0x00484520 _$E407
+// FUNCTION: STBC 0x00484530 _$E412
+// FUNCTION: STBC 0x00484540 _$E411
+// FUNCTION: STBC 0x00484550 _$E416
+// FUNCTION: STBC 0x00484560 _$E415
+// FUNCTION: STBC 0x00484a50 _$E228
+// FUNCTION: STBC 0x00484a60 _$E227
+// FUNCTION: STBC 0x00484a70 _$E420
+// FUNCTION: STBC 0x00484a80 _$E419
+// FUNCTION: STBC 0x00484d20 _$E424
+// FUNCTION: STBC 0x00484d30 _$E423
+// FUNCTION: STBC 0x00485210 _$E428
+// FUNCTION: STBC 0x00485220 _$E427
+// FUNCTION: STBC 0x00485340 _$E304
+// FUNCTION: STBC 0x00485350 _$E303
+// FUNCTION: STBC 0x004856c0 _$E432
+// FUNCTION: STBC 0x004856d0 _$E431
+// FUNCTION: STBC 0x00485c00 _$E309
+// FUNCTION: STBC 0x00485c10 _$E308
+// FUNCTION: STBC 0x00485c20 _$E436
+// FUNCTION: STBC 0x00485c30 _$E435
+// FUNCTION: STBC 0x00485c40 _$E440
+// FUNCTION: STBC 0x00485c50 _$E439
+// FUNCTION: STBC 0x00485e20 _$E444
+// FUNCTION: STBC 0x00485e30 _$E443
+// FUNCTION: STBC 0x00485fc0 _$E448
+// FUNCTION: STBC 0x00485fd0 _$E447
+// FUNCTION: STBC 0x00485fe0 _$E258
+// FUNCTION: STBC 0x00485ff0 _$E257
+// FUNCTION: STBC 0x00486000 _$E452
+// FUNCTION: STBC 0x00486010 _$E451
+// FUNCTION: STBC 0x00486020 _$E456
+// FUNCTION: STBC 0x00486030 _$E455
+// FUNCTION: STBC 0x00486040 _$E460
+// FUNCTION: STBC 0x00486050 _$E459
+// FUNCTION: STBC 0x00486060 _$E315
+// FUNCTION: STBC 0x00486070 _$E314
+// FUNCTION: STBC 0x00486080 _$E320
+// FUNCTION: STBC 0x00486090 _$E319
+// FUNCTION: STBC 0x004860a0 _$E330
+// FUNCTION: STBC 0x004860b0 _$E329
+// FUNCTION: STBC 0x004860c0 _$E464
+// FUNCTION: STBC 0x004860d0 _$E463
+// FUNCTION: STBC 0x004860e0 _$E335
+// FUNCTION: STBC 0x004860f0 _$E334
+// FUNCTION: STBC 0x00486100 _$E468
+// FUNCTION: STBC 0x00486110 _$E467
+// FUNCTION: STBC 0x00486120 _$E472
+// FUNCTION: STBC 0x00486130 _$E471
+// FUNCTION: STBC 0x00486140 _$E340
+// FUNCTION: STBC 0x00486150 _$E339
+// FUNCTION: STBC 0x00486160 _$E476
+// FUNCTION: STBC 0x00486170 _$E475
+// FUNCTION: STBC 0x00486180 _$E325
+// FUNCTION: STBC 0x00486190 _$E324
+// FUNCTION: STBC 0x004861a0 _$E480
+// FUNCTION: STBC 0x004861b0 _$E479
+// FUNCTION: STBC 0x004861c0 _$E484
+// FUNCTION: STBC 0x004861d0 _$E483
+// FUNCTION: STBC 0x004861e0 _$E345
+// FUNCTION: STBC 0x004861f0 _$E344
+// FUNCTION: STBC 0x00486200 _$E350
+// FUNCTION: STBC 0x00486210 _$E349
+// FUNCTION: STBC 0x00486220 _$E488
+// FUNCTION: STBC 0x00486230 _$E487
+// FUNCTION: STBC 0x00486240 _$E492
+// FUNCTION: STBC 0x00486250 _$E491
+// FUNCTION: STBC 0x00486260 _$E496
+// FUNCTION: STBC 0x00486270 _$E495
+// FUNCTION: STBC 0x00486280 _$E500
+// FUNCTION: STBC 0x00486290 _$E499
+// FUNCTION: STBC 0x004862a0 _$E504
+// FUNCTION: STBC 0x004862b0 _$E503
+// FUNCTION: STBC 0x004862c0 _$E508
+// FUNCTION: STBC 0x004862d0 _$E507
+// FUNCTION: STBC 0x004862e0 _$E512
+// FUNCTION: STBC 0x004862f0 _$E511
+// FUNCTION: STBC 0x00486300 _$E516
+// FUNCTION: STBC 0x00486310 _$E515
+// FUNCTION: STBC 0x00486320 _$E355
+// FUNCTION: STBC 0x00486330 _$E354
+// FUNCTION: STBC 0x00486340 _$E520
+// FUNCTION: STBC 0x00486350 _$E519
+// FUNCTION: STBC 0x00486360 _$E253
+// FUNCTION: STBC 0x00486370 _$E252
+// FUNCTION: STBC 0x00486380 _$E360
+// FUNCTION: STBC 0x00486390 _$E359
+// FUNCTION: STBC 0x00486940 _$E524
+// FUNCTION: STBC 0x00486950 _$E523
+// FUNCTION: STBC 0x00486960 _$E529
+// FUNCTION: STBC 0x00486970 _$E528
+// FUNCTION: STBC 0x00486980 _$E533
+// FUNCTION: STBC 0x00486990 _$E532
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00486cc0 _$E558
-// FUNCTION: STBC 0x00486ce0 _$E557
+// FUNCTION: STBC 0x00486cc0 _$E557
+// FUNCTION: STBC 0x00486ce0 _$E556
 
 // A quarter turn, in radians.
 static const float HALF_PI = 1.5707964f;
@@ -223,8 +223,8 @@ static const float UPDATE_INTERVAL = 0.1f;
 // How fast phaserUse rises while the phasers fire, per second, and how fast
 // it falls while they rest.
 static const float PHASER_USE_RISE = 0.05f;
-// FUNCTION: STBC 0x00481ac0 _$E537
-// FUNCTION: STBC 0x00481ad0 _$E536
+// FUNCTION: STBC 0x00481ac0 _$E536
+// FUNCTION: STBC 0x00481ad0 _$E535
 static const float PHASER_USE_FALL = PHASER_USE_RISE * 0.5f;
 
 // What the shield, phaser use and distance factors must pass together for the
@@ -242,19 +242,19 @@ static const float PHASER_FIRE_THRESHOLD = 1.75f;
 #define TBS_DOCK_STAGE_1	4
 #define TBS_DOCK_STAGE_2	5
 
-// FUNCTION: STBC 0x00481af0 _$E540
-// FUNCTION: STBC 0x00481b00 _$E539
+// FUNCTION: STBC 0x00481af0 _$E539
+// FUNCTION: STBC 0x00481b00 _$E538
 static AICreateFunctionRegistration fireScriptRegistration( AI_TYPE_FIRE_SCRIPT, OptimizedFireScript::Create );
 
-// FUNCTION: STBC 0x00481b50 _$E543
-// FUNCTION: STBC 0x00481b60 _$E542
+// FUNCTION: STBC 0x00481b50 _$E542
+// FUNCTION: STBC 0x00481b60 _$E541
 static OptimizedVersionRegistration fireScriptVersion( "FireScript", OptimizedFireScript::CreateFromScript );
 
 // The module's construction and exit-time destruction.
-// FUNCTION: STBC 0x00481c20 _$E548
-// FUNCTION: STBC 0x00481c30 _$E545
-// FUNCTION: STBC 0x00481c90 _$E547
-// FUNCTION: STBC 0x00481ca0 _$E546
+// FUNCTION: STBC 0x00481c20 _$E547
+// FUNCTION: STBC 0x00481c30 _$E544
+// FUNCTION: STBC 0x00481c90 _$E546
+// FUNCTION: STBC 0x00481ca0 _$E545
 OptimizedFireScriptModule optimizedFireScriptModule;		// invented name
 
 /*
@@ -402,11 +402,10 @@ OptimizedFireScript::~OptimizedFireScript
 ================
 */
 // FUNCTION: STBC 0x004822e0
-// DRAFT: register allocation in the inlined map and list clean-up: retail tests against a fresh edi where this build keeps a zero register
 // FUNCTION: STBC 0x004822c0 ??_GOptimizedFireScript@@UAEPAXI@Z
 OptimizedFireScript::~OptimizedFireScript( void ) {
 	delete [] target;
-	while ( targetSubsystems.GetSize() != 0 ) {
+	while ( !targetSubsystems.IsEmpty() ) {
 		delete targetSubsystems.RemoveHead();
 	}
 	NiTMapIterator pos = targetSubsystemRating.GetFirstPos();
@@ -982,7 +981,6 @@ a weak facing shield and rested phasers make it worth firing.
 ================
 */
 // FUNCTION: STBC 0x00483940
-// PARKED: register/schedule: the store of the facing shield's strength (fstp) is scheduled after the loop set-up where retail stores it at once; the rest agrees
 bool OptimizedFireScript::ShouldFirePhasers( WeaponSystem *system, ObjectClass *target, ShipSubsystem *subsystem ) {
 	NiPoint3 targetLocation;
 	if ( subsystem != NULL ) {
@@ -1017,6 +1015,7 @@ bool OptimizedFireScript::ShouldFirePhasers( WeaponSystem *system, ObjectClass *
 			int facing = shields->GetShieldHitByLine( &system->GetWorldLocation(), &targetLocation );
 			if ( facing != -1 ) {
 				float others = 0.0f;
+				// MATCH-PENDING: R17, exact only with the invented parentheses in ShieldClass::GetCurShields's return: retail shows them by the schedule or the registers alone
 				float shield = shields->GetCurShields( facing );
 				for ( int i = 0; i < ShieldClass::NUM_SHIELDS; i++ ) {
 					if ( i != facing ) {
@@ -1124,7 +1123,6 @@ damage.
 ================
 */
 // FUNCTION: STBC 0x00483e50
-// PARKED: register/inline: the ammo's launch speed is copied with integer moves where retail uses fld/fstp, and the ratings list's item handling allocates registers differently; calls and branches agree
 void OptimizedFireScript::ChooseTorpType( TorpedoSystem *torpSystem, NiPoint3 *targetLocation, float targetSpeed ) {
 	NiTList<int> torpTypes( 2 );
 	for ( int type = 0; type < torpSystem->GetProperty()->GetNumAmmoTypes(); type++ ) {
@@ -1188,8 +1186,8 @@ void OptimizedFireScript::ChooseTorpType( TorpedoSystem *torpSystem, NiPoint3 *t
 			PyTuple_SetItem( boundaries, 2, PyFloat_FromDouble( rating->idealDistMax ) );
 			PyTuple_SetItem( boundaries, 3, PyFloat_FromDouble( ( rating->idealDistMax - rating->idealDistMin ) * 1.5f ) );
 			PyObject *sets = FuzzyLogic::BreakIntoSets( distance, boundaries );
-			double highIdeal = PyFloat_AsDouble( PyTuple_GetItem( sets, 2 ) );
-			float distScore = ( PyFloat_AsDouble( PyTuple_GetItem( sets, 1 ) ) + highIdeal ) * rating->rating;
+			// the script: fDistScore = fRating * (fLowIdeal + fHighIdeal)
+			float distScore = (float)( rating->rating * ( PyFloat_AsDouble( PyTuple_GetItem( sets, 1 ) ) + PyFloat_AsDouble( PyTuple_GetItem( sets, 2 ) ) ) );
 			Py_DECREF( boundaries );
 			Py_DECREF( sets );
 
@@ -1199,8 +1197,7 @@ void OptimizedFireScript::ChooseTorpType( TorpedoSystem *torpSystem, NiPoint3 *t
 			PyTuple_SetItem( boundaries, 2, PyFloat_FromDouble( rating->idealTargetSpeedMax ) );
 			PyTuple_SetItem( boundaries, 3, PyFloat_FromDouble( ( rating->idealTargetSpeedMax - rating->idealTargetSpeedMin ) * 1.5f ) );
 			sets = FuzzyLogic::BreakIntoSets( targetSpeed, boundaries );
-			highIdeal = PyFloat_AsDouble( PyTuple_GetItem( sets, 2 ) );
-			float speedScore = ( PyFloat_AsDouble( PyTuple_GetItem( sets, 1 ) ) + highIdeal ) * rating->rating;
+			float speedScore = (float)( rating->rating * ( PyFloat_AsDouble( PyTuple_GetItem( sets, 1 ) ) + PyFloat_AsDouble( PyTuple_GetItem( sets, 2 ) ) ) );
 			Py_DECREF( boundaries );
 			Py_DECREF( sets );
 
@@ -1593,7 +1590,6 @@ the script's ChooseTargetSubsystem.
 ================
 */
 // FUNCTION: STBC 0x004856e0
-// DRAFT: calls, loops and frame as retail's; left: this in ebx (retail esi) with 0 in ebp through the rounds loop, and the two AddTail tails scheduled apart
 ShipSubsystem *OptimizedFireScript::ChooseRatedSubsystem( ShipClass *ship, ShipClass *targetShip ) {
 	NiTList<ShipSubsystem *> targetable( 2 );
 	NiTListIterator subsystemPos = targetShip->GetSubsystemList().GetHeadPos();
@@ -1631,18 +1627,20 @@ ShipSubsystem *OptimizedFireScript::ChooseRatedSubsystem( ShipClass *ship, ShipC
 
 	// the subsystems not rated in this round; the next round when all are
 	NiTList<ShipSubsystem *> needUpdates( 2 );
-	while ( needUpdates.GetSize() == 0 && targetable.GetSize() != 0 ) {
+	while ( needUpdates.IsEmpty() && !targetable.IsEmpty() ) {
 		NiTListIterator pos = targetable.GetHeadPos();
 		while ( pos != NULL ) {
 			ShipSubsystem *subsystem = targetable.GetNext( pos );
 			FireSubsystemRating *rating;
-			if ( !targetSubsystemRating.GetAt( subsystem->GetObjID(), rating ) ) {
-				needUpdates.AddTail( subsystem );
-			} else if ( rating->seqNum != targetSubsystemUpdateNum ) {
+			if ( targetSubsystemRating.GetAt( subsystem->GetObjID(), rating ) ) {
+				if ( rating->seqNum != targetSubsystemUpdateNum ) {
+					needUpdates.AddTail( subsystem );
+				}
+			} else {
 				needUpdates.AddTail( subsystem );
 			}
 		}
-		if ( needUpdates.GetSize() == 0 ) {
+		if ( needUpdates.IsEmpty() ) {
 			targetSubsystemUpdateNum++;
 		}
 	}

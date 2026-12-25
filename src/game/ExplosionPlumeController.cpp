@@ -379,7 +379,6 @@ the target's model space as EmitterController::UpdateEmitPosition does.
 ================
 */
 // FUNCTION: STBC 0x004cf610
-// DRAFT: statements as EmitterController::UpdateEmitPosition; left: retail reuses the loaded elapsed in the reflection (fmul st(1); fsubr st(1)), loads damping before elapsed, fills the kick y, x, z, and places the kick and reflection temporaries in other slots
 void ExplosionPlumeController::UpdateEmitPosition() {
 	if ( elapsed <= 0.0f ) {
 		return;
@@ -397,18 +396,21 @@ void ExplosionPlumeController::UpdateEmitPosition() {
 		if ( record->GetDistance() <= 2.0f ) {
 			NiPoint3 normal = record->normal * targetObject->GetWorldRotate();
 			NiPoint3 incoming = -emitterVelocity;
-			float along = incoming * normal;
-			emitterVelocity = ( normal * ( along + along ) - incoming ) * 0.6f;
+			emitterVelocity = ( 2.0f * ( incoming * normal ) * normal - incoming ) * 0.6f;
 			elapsed = elapsed - record->GetDistance() * elapsed;
 			emitPosition = ( ( record->GetIntersection() - targetObject->GetWorldTranslate() ) * targetObject->GetWorldRotate() ) / targetObject->GetWorldScale() - modelEmitPosition;
 		}
 	} else if ( rand() % 200 <= 1 ) {
-		NiPoint3 kick( rand() * ( 2.0f / RAND_MAX ) - 1.0f, rand() * ( 2.0f / RAND_MAX ) - 1.0f, rand() * ( 2.0f / RAND_MAX ) - 1.0f );
+		// retail draws y first, then x, then z (the stores at 0x4CF966, 0x4CF983 and 0x4CF9B4)
+		float y = NiSymmetricRandom();
+		float x = NiSymmetricRandom();
+		float z = NiSymmetricRandom();
+		NiPoint3 kick( x, y, z );
 		kick.Unitize();
 		float speed = emitterVelocity.Length();
 		NiPoint3 keep = emitterVelocity * 0.7f;
 		NiPoint3 add = kick * 0.3f;
-		emitterVelocity = keep + add * speed;
+		emitterVelocity = add * speed + keep;
 	}
 
 	if ( elapsed > 0.0f ) {
@@ -422,9 +424,7 @@ void ExplosionPlumeController::UpdateEmitPosition() {
 	// the same transform as EmitterController::UpdateEmitPosition
 	if ( emitFrom ) {
 		modelEmitDirection = emitFrom->GetWorldRotate() * emitDirection;
-		float scale = emitFrom->GetWorldScale();
-		NiPoint3 position = scale * ( emitFrom->GetWorldRotate() * emitPosition );
-		modelEmitPosition = position + emitFrom->GetWorldTranslate();
+		modelEmitPosition = emitFrom->GetWorldTranslate() + emitFrom->GetWorldScale() * ( emitFrom->GetWorldRotate() * emitPosition );
 		if ( GetBit( INHERITS_VELOCITY_POS ) ) {
 			inheritedVelocity = emitFrom->GetWorldVelocity();
 			inheritedVelocity = ( inheritedVelocity * targetObject->GetWorldRotate() ) / targetObject->GetWorldScale();

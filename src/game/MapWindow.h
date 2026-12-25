@@ -155,7 +155,6 @@ protected:
 	static const float	STALK_RANGE;				// 250.0: the rings' radius too (invented name)
 	static const float	STALK_WIDTH;				// 1.25: the rings' thickness too (invented name)
 	static const float	PERIODIC_UPDATE_INTERVAL;	// seconds between the map's periodic updates (invented name)
-	static const float	RING_STEP;					// 0x88E5F8: one segment of a ring, as a fraction of the turn (invented name)
 };
 
 #endif /* !__MAPWINDOW_H__ */

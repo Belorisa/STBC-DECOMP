@@ -75,6 +75,8 @@ public:
 	bool					UnSerialize( TGStream *stream );
 	bool					Serialize( TGStream *stream );
 
+	float					GetDistance( void ) { return distance; }	// (invented)
+
 	char *					file;				// 0x00 the model file
 	char *					voxelFile;			// 0x04
 	char *					glowSuffix;			// 0x08 "_glow" in the scripts

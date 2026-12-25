@@ -7,6 +7,19 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 
 ### Control flow: loops
 
+- **Nested ifs around a long chain can be early returns,** each case with its own call and `return`; the shared tails are
+  the compiler's (InterfaceModule::DoTheRightThing).
+- **An arm that calls the shared tail and returns can be a flag falling to one test at the end:** retail's second call is
+  the compiler's copy of the tail (DamageableObject::DamageRefresh; CloakingSubsystem::StartTransition's one if/else with a
+  single `return true`).
+- **`if ( count > 0 )` around a `for` that tests it again** shows as a load made after the first test and dropped only on
+  the entered path (CloakingSubsystem::SetFadeAlpha).
+- **One pointer reused for two objects:** retail zeroes the result's register before a block and again after it, which is
+  `ai = NULL; if ( ... ) { ai = old; ...; ai = NULL; } ... ai = new;` with one local (SequenceAI::SetCurrentAI).
+- **A swapped register pair around a call through a stored pointer** can be the call made through the member just stored
+  (`event->currentHandler->Call( ... )`), not through a local (TGBroadcastHandlerList::CallHandlers).
+- **A call repeated before an early `return` can be the compiler's copy of the tail:** write the plain if/else with one
+  call after it first (ShipClass::UpdateAcceleration).
 - **A loop retail leaves unrotated (test at the top, jump back, one call site) is `while ( true ) { if ( !cond )
   break; ... }`;** `for ( ;; )` with the same body doesn't give it (FindIniValue, SetLocalAddress,
   RegisterUnicodeKey, UnloadOtherModules, ModelMerge_Merge's group search, FloatRangeWatcher::CheckRanges's downward loop). A walk laid out `test; je exit; ... jmp
@@ -14,8 +27,7 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   BuilderAI::DeleteBlocks's root walk, TractorBeamGlow::OnPreDisplay and PhaserGlow::OnPreDisplay's pick walks). A
   fetch loop with a `jmp` into the call is `while ( true ) { x = Get(); if ( x == NULL ) break; ... }`, not
   `while ( ( x = Get() ) != NULL )` (Episode::OnIdle). The reverse: retail's rotated loop (the test at the bottom,
-  exits threaded) is `for ( ;; )` where `while ( true )` leaves it at the top (STSubPane::MoveSelection *(open:
-  registers)*). Flip the two first when a loop's layout differs, but expect little: the flip alone rarely closes a
+  exits threaded) is `for ( ;; )` where `while ( true )` leaves it at the top (STSubPane::MoveSelection). Flip the two first when a loop's layout differs, but expect little: the flip alone rarely closes a
   loop. Didn't help in: TGBroadcastHandlerList::FindFirst (VC6 rotates `while`, `while ( true )` and `for ( ;; )` alike
   there), TGMovieAction::PlayFrameActions (its wall was the count/items locals, below). {asm: test; je; jmp top}
 - **An empty-bodied `while` that retail tests at the bottom** is `do { end--; } while ( text[end] == ' ' );`
@@ -31,7 +43,7 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   `do { i++; ... } while ( i < count );` after a `count < 1` return (AllocateSamples). A loop whose `result` test sits
   after the increment is `for ( i = 0; result && i < count; i++ )` (Backdrop::SaveAll). A dead-end search loop jumping
   straight to the epilogue is the body inside the loop with `return;`; `break` plus a bound test adds a `cmp`
-  (MultiplayerGame::DeletePlayerHandler *(open)*). A countdown with no entry test is `do { ...; p++; } while ( --count
+  (MultiplayerGame::DeletePlayerHandler). A countdown with no entry test is `do { ...; p++; } while ( --count
   );` over the array base (MetaVolumePool::GetInfluencing); the `for` third clause sets the increment order
   ( `index++, cellX++`). A long `jle` past the whole loop means the loop sits inside the `if` guarding its setup
   ( `if ( count > 0 ) { SetSize( count ); for ... }`); a short jump to the loop test means it follows the `if`
@@ -41,7 +53,8 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   vertex index computed per cell gives retail's per-array pointer walks and frame, and a named `sinTheta` then one
   `NiPoint3( ... )` assignment gives a normal's store order (SunEffect::CreateSphere *(open)*).
 - **A search loop whose 100th miss goes straight to the fallback print** (no retest of the counter after the loop)
-  leaves with `goto noLine;`, both prints written out (MSJExceptionHandler::ImagehlpStackWalk *(open: registers)*).
+  is a `do { if ( found ) { print; goto nextFrame; } back++; } while ( back != 100 );` with the fallback print after it
+  (MSJExceptionHandler::ImagehlpStackWalk; `goto noLine;` out of a `while` left three registers rotated).
 - **A `bool` flag that skips the fallback after a `break`** jump-threads to retail's direct jump, where a `goto`
   scores lower (KeyboardBinding::BindKey *(open)*).
 - **An early-exit search loop with one epilogue** is `bool hit = false; ... hit = Test(); if ( hit ) return hit; ...
@@ -53,7 +66,7 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 - **An array walk retail strength-reduces (a pointer stepped by the element size, the count run down with `dec;
   jne`) is indexed with an `int`;** an inline accessor taking an `unsigned short` index truncates it (`and eax, 0xffff`)
   and blocks the reduction, costing a frame slot and a branch (NiBinaryVoxelData::GetInsideVisualRep: MATCH, `&slice->spans[run]`
-  as its twin NiBinaryVoxelData::GetBoundaryVisualRep walks *(open)*). {asm: add reg, 0xc; dec; jne}
+  as its twin NiBinaryVoxelData::GetBoundaryVisualRep walks). {asm: add reg, 0xc; dec; jne}
 
 - **A search loop with one call at its head and `return true` laid out before `return false`** is `while ( true ) { x =
   Get(); if ( !x ) break; Use( x ); if ( Done() ) return true; } return false;`; `do { } while ( !Done() )` rotates the
@@ -70,9 +83,11 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 
 ### Control flow: list and array walks
 
+- **A list walk written `while` with `list = list->GetNext();` at the body's end** puts that free site after the body's; a `for` puts it
+  before them, and `->next` is no site (VisitTextureProperties, 75.6 to exact).
 
 - **A block walk whose test sits at the bottom is a do-while**: `do { ... block = block->next; } while ( block );`
-  where retail enters the body without testing first (MetaVolumePolygonizer::CollectFeatures and ClipToGrid 0x4C2F80, both *(open)*).
+  where retail enters the body without testing first (MetaVolumePolygonizer::CollectFeatures; ClipToGrid 0x4C2F80 *(open)*).
 
 - **NiTList walks.** A walk that advances at the bottom is `for ( pos = GetHeadPos(); pos; pos = GetNextPos( pos ) )`;
   a `while` with GetNext advances first (CollisionRecorder::GetPoints). A `while ( pos )` loop that keeps GetNextPos's
@@ -179,7 +194,7 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   bool locals, keeps the x87 status word in AH (BinaryVoxelizer::Build *(open)*).
 - **A control-flow wall can come from the unit, not the spelling:** TGModelPropertySet's loader constructor body
   compiled in AppWrap (0x5DEA10) matches with retail's duplicated epilogue, while the same body in its own unit
-  (0x6EB040) does not *(open)*.
+  (0x6EB040) needed the unit's /YX and to be its first function compiled: VC6 duplicates the epilogue only there.
 - **In a three-way `< lo` / `> hi` / else choice the arm written second is the jump target:** VC6 merges identical
   `icon = N; jump` arms only where that polarity lines them up, so retail's fall-through value shows which arm the
   source wrote first; every side of ReticleWindow::PlaceOnObject tests the far third (`> 0.75`) first. A `<= 0.75`
@@ -187,14 +202,18 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 
 ### Control flow: returns, tails and merged code
 
+- **An inner block's own `CallNextHandler( event ); return;` moves a register's push to entry,** and VC6 still keeps one copy of the
+  tail (MapWindow::GroupChangeHandler). Where only the registers differ it is rarely the answer: it did nothing for
+  ShipClass::CollisionEffectHandler *(open)*, AIManager::UpdateAI *(open)* and TimeSliceProcess::UpdatePriority *(open)*.
+
 - **A failure tail retail cross-jumps to from several sites, with 0 kept in a register from entry, is `delete x;
-  return NULL;` written at each failing site,** not a `goto fail` to one label (GlowRenderer::Create *(open)*).
+  return NULL;` written at each failing site,** not a `goto fail` to one label (GlowRenderer::Create).
 - **A condition whose arms retail lays out with one arm jumping forward to the body and the else-store last is a bool
   set inside nested ifs:** `bool credit = false; if ( a ) { if ( b && c ) credit = true; } else if ( d ) credit =
   true; if ( credit ) ... else ...` (ShipClass::StartDying); a bool assigned the whole condition, a ternary or `||`
   keep the other layout.
 - **A NULL arm retail threads straight to a shared create call is `if ( p ) x = ...; else x = 0;` followed by one
-  `if ( p == NULL || test ) { ...; Create(); }`** (TGParagraph::PlaceCursorPoly *(open)*).
+  `if ( p == NULL || test ) { ...; Create(); }`** (TGParagraph::PlaceCursorPoly).
 
 - **Two copies of one call in retail's arms can be one statement after the if/else:** VC6 copies a shared tail back
   into the arms, and one arm then jumps into another's copy. Write the call once after the if/else
@@ -203,16 +222,27 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 - **An `else` around the second arm of a function that returns in both** places the shared return tail where retail
   has it (PyEmbed::GetModule: the import arm as the `else` of the reload test; found by `tools/permute.py`).
 - **EH state numbers give the source order of two arms even when the block layout says the other:** each `new` or
-  destructible object takes the next state in source order (TGOverlayController::AttachTargetImage *(open)*: retail's
-  image path is state 1, the file path state 2, so the image path comes first in the source).
+  destructible object takes the next state in source order (TGOverlayController::AttachTargetImage: retail's
+  image path is state 1, the file path state 2, so the image path comes first in the source: the image's pixels are
+  taken first, then one `if ( raw == NULL )` holds both reads).
+- **An arm that ends in `return;` instead of an `else` around the rest** puts a register's push at the function's
+  entry, where retail shares one epilogue (MultiplayerGame::NewPlayerHandler, whose player ID local keeps it
+  MATCH-PENDING).
+- **One call in retail reached from two tests, with the array element reloaded at each use,** is one `if` with an
+  `||` that reads `ships[i]` throughout, not a named element and a call per arm (MapWindow::PeriodicUpdateHandler).
+- **A search loop can walk the result variable itself,** `family = GetNext( pos ); if ( match ) break; family =
+  NULL;`, where a separate `candidate` keeps the result in a register retail doesn't use
+  (TGFontManager::RegisterFont).
+- **Blocks laid out as if a flag separated them, with no instruction for the flag,** come out exact with a `bool`
+  local that VC6 threads away (BackgroundEditor::MenuHandler, CameraLagTracker::AddSample). Only the block order
+  shows it, so it is MATCH-PENDING: try plain conditions first.
 
 - **Two identical call statements ending two branches compile to one block:** VC6 merges the tails, so a fallback
   retail has once, reached from two tests, is the same call written in both `else` arms, not a flag tested after
   the `if` (ShipClass::TestLineHit: `result = DamageableObject::TestLineHit( ... )` as the `else` of the
   intersection test and of the shield percentage test; the flag form gave another block order and inline verdict).
   Whether two tails merge also follows the registers: both must hold the same values in the same registers, so a
-  gap in branch or return counts can be a register wall in disguise (CharacterClass::ResolveConflict,
-  BridgeObjectClass::CollectTextures, both *(open)*).
+  gap in branch or return counts can be a register wall in disguise (CharacterClass::ResolveConflict).
 - **A return laid at the function's end, with a local's inline destructor expanded there where the early-return
   form calls it,** is `if ( !empty ) { ... return x; } return NULL;`, not an early `return NULL`
   (OptimizedFireScript::ChooseListedSubsystem).
@@ -220,8 +250,7 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 - **A switch case that jumps to the default's return block:** `case X: default: return;` shares the block, but VC6
   then drops X's test from the `sub`/`dec` chain. Retail testing X explicitly and jumping to the default's code
   means X had its own body (`case X: return; default: return;`); the separate returns give separate destructor
-  blocks and change the inline sites (BridgeObjectClass::DoCrewReactions *(open)*: with its own case the chain is
-  retail's, and the two returns then don't merge as retail's do).
+  blocks and change the inline sites (BridgeObjectClass::DoCrewReactions).
 - **A list walk where retail reads the item's `next` after the body** is `Get( pos )` with `pos = GetNextPos( pos )`
   at the loop's end, which also frees GetNext's inline cost (PyEmbed::RunGetStateFunctions, RunSetStateFunctions;
   DamageableObject::ApplyCollision's two walks as `for ( ; pos; pos = GetNextPos( pos ) )`, *(open)* elsewhere);
@@ -246,9 +275,6 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   one `return NULL;` giving a shared `xor eax, eax` tail, where early returns duplicate the destructor tail
   (TGFrame::AddPoly *(open: registers)*); `if ( file ) { ...; } return true;`, the second success path falling through to the shared
   return (TGModelManager's incremental load step).
-- **One shared `delete; return NULL` at the end is a `goto fail`, with the success part in a block;** section locals
-  left unbraced live to the end, and retail's end-of-function NiPointer releases and frame size show which sections
-  had no block (GlowRenderer::Create *(open)*).
 - **A cleared pointer returned through a register** (`xor esi, esi; mov eax, esi`) is if/else arms (success /
   `delete p; p = NULL;`) joining one `return p;`; returning in each arm folds it to `xor eax, eax`
   (TGLocalizationDatabase::Create). Likewise a NULL result kept live in a register at the failure exit is one
@@ -347,7 +373,7 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 - **Statement order inside a case decides tail sharing:** `state = X; flag = -1;` keeps its own tail, `flag = -1;
   state = X;` or a fall-through into `state = X` merges with the plain case (`__strgtold12`).
 - **A trailing call whose argument register differs by branch is written once per branch** (`strcat( p, separator )`
-  in one arm, `strcat( p, path )` in the other: ImageManagerClass::FindDetailPath *(open)*).
+  in one arm, `strcat( p, path )` in the other: ImageManagerClass::FindDetailPath).
 - **Check a PARKED note against the current diff before working from it:** one described a wall that was gone (the
   real difference was a NULL test retail never makes: Torpedo::AlignDisruptorModel), another hid missing logic
   (NiNode::UpdateWorldBound lacked its `else` branch).
@@ -378,7 +404,7 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   ChooseTargetSubsystem, with the ID as `subsystem != NULL ? subsystem->GetObjID() : 0`).
 - **An early return inside the body that uses the callee-saved registers moves their pushes to entry,** and a guard
   return before it then cross-jumps into the shared (EH) epilogue: `if ( device == NULL || device->modes == NULL )
-  return menu;` instead of nesting the walk (GraphicsMenu::GetResolutionMenu *(open: frame)*). A guard written before
+  return menu;` instead of nesting the walk (GraphicsMenu::GetResolutionMenu). A guard written before
   the register users alone does not do it. Retail's call tail written once after an if/else can be what VC6 copies into
   the early arm: `if ( lifetime <= 0.0f ) { deleteMe = true; } else { ...; if ( light != NULL ) { ... } }
   PhysicsObjectClass::Update( time );` gives retail's two Update calls with the pushes at entry, where the guard
@@ -400,10 +426,11 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 - **Recursion or a call whose arguments a branch picks, each with its own `return true`,** is written once per arm
   ( `if ( d <= 0.0f ) { if ( Call( start, &x ) ) return true; } else { if ( Call( &x, end ) ) return true; }`): VC6
   cross-jumps the pushes and the return tails as retail does; assigning `start`/`end` first and one call after keeps
-  separate returns (NiBinaryVoxelData::VoxelPackedBsp::IsSegmentInside *(open: x87)*).
+  separate returns (NiBinaryVoxelData::VoxelPackedBsp::IsSegmentInside).
 - **Switch case order is read from the jump table's targets, not the case values:** WndProc's `>= 0x105` table sends
   SYSKEYUP, SYSCHAR and COMMAND to descending addresses, so the source has COMMAND, SYSCHAR, SYSKEYUP
-  (NiEventHandler::WinProc *(open)*).
+  (NiEventHandler::WinProc). When the table doesn't settle a case, a tail retail keeps apart can: a handled-return of
+  its own at 0x7BAAB4, where the other mouse cases share one, puts WM_MOUSEMOVE last before `default`.
 - **`x -= y` right after `y = 0.0f` compiles to a store of x to itself** ( `mov eax, [x]; mov [x], eax`): retail's
   self-copy is the original's subtraction after a zeroing, a `// BUG:` (PowerSubsystem::DeductPower).
 
@@ -541,7 +568,7 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
 
 - **Switches.** A `switch` with a separate `default` arm gives retail's jump table (TextureFormatInit); case bodies
   are laid out in source order, so read the jump table's targets to recover the case order, and a case laid out last
-  is last in the source (NetFile::ReceiveMessageHandler; CharacterAction::Play *(open)*). A jump table with entries for values that reach the default
+  is last in the source (NetFile::ReceiveMessageHandler; CharacterAction::Play). A jump table with entries for values that reach the default
   body means each case had its own arm with an identical body (STSubsystemMenu::ShowUnknownName). A two-case `switch`
   ( `case '-'`, `case '='`) gives retail's compare chain where if/else-if does not (PlacementEditorMode::KeyTyped). An
   early-return switch tested first against one value is `if ( x != V ) { switch ... }` (TGNetwork::Connect).
@@ -584,3 +611,30 @@ order to check things in is [triage.md](triage.md). Read `README.md` for how ent
   TargetButtonClicked retail loads the randomly picked working child into the subsystem's own register and the later
   calls act on it: `subsystem = working.GetAt( rand() % working.GetSize() );`, not a second local. The card had
   read it as a register wall.
+
+- **A store after an if/else that moves a register push to the entry can be one store per branch**
+  (PlayerReticleWindow::PlaceOnTarget *(open: two x87 operand pairs)*, `lastBlinkTime = time;` in both arms).
+- **Work inside one `if ( p != NULL )`, not behind an early return:** retail's single `je` to the end shows it
+  (DamageableObject::AddClonedModel, 0x593403).
+- **An early `return` per arm adds one reference to every local with a destructor:** a frame that wants such a local
+  packed earlier (more references) can mean each arm ends in its own `Completed(); return;` instead of an else-if chain
+  (CharacterAction::Play's TGStream: 35 references against the 43 retail needs).
+- **A walk laid out `test; je end; jmp top` can be a do-while under an if:** `if ( p != NULL ) { do { ... } while ( ( p =
+  p->GetNext() ) != NULL ); }` (LODModelPart::BuildModel's extra-data walks).
+- **Only a multiplication becomes an induction variable:** where retail recomputes a shift inside a loop, write `group << 4`,
+  not `group * 16` (D3DLRUTextureManager::FindTextureToEvict, `shl` at 0x7D5863).
+- **An uninitialised, address-taken local in a parameter's home slot sits in an inner block,** so our early `return` before
+  it is the original's `else` (ReticleWindow::PlaceOnObject, 72.3 to 97.4 by that alone; `lea eax, [esp+74h]` at 0x515907).
+  An else-if arm whose twin adds the same thing can be nested the other way: `if ( Find() ) { if ( stale ) Add(); } else
+  Add();` swaps the frame slots of the two inlined calls (OptimizedFireScript::ChooseRatedSubsystem).
+- **Arms that end in the same statements can have them written in each arm:** VC6 merges the tails, and the copies raise that
+  object's register priority (MultiplayerGame::ReceiveCreateObjectMessage's `SetAI( ... ); SetUsePhysics( false );`, 71.0 to
+  88.2 by that alone). The reverse for a very short tail: one `event->SetHandled();` at the end with every other case
+  returning early, which VC6 copies into the arms (TGDialogWindow::MouseHandler, 84.5 to exact). Both MATCH-PENDING.
+- **An else arm laid out of line can mean its exit is threaded past a later test** that the then arm still falls into
+  (STMenu::PlaceTitleRow, a `visible` flag set in the arms, MATCH-PENDING). It explained neither TGInputManager::Poll *(open)*
+  nor SetClass::Serialize *(open)*: look for the later test in retail first. The same condition tested twice in a row is not
+  an ordinary form.
+- **`while ( true )` with `break` and `continue` keeps one call site where a do-while duplicates the call** (SetClass::Render's
+  Lock loop *(open: 99.6)*), and one assignment under `if ( a || b )` is what a single copy in retail says where our two arms
+  had one each (0x4117F9).

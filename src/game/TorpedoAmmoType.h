@@ -33,9 +33,9 @@ public:
 	int				GetMaxTorpedoes( void ) { return maxTorpedoes; }
 	char *			GetTorpedoScript( void ) { return torpedoScript; }
 	void			SetMaxTorpedoes( int maxTorpedoes_ ) { maxTorpedoes = maxTorpedoes_; }
-	// A second copy level (invented spelling): TorpedoTube::CanHit and
+	// The parentheses are (invented): TorpedoTube::CanHit and
 	// OptimizedFireScript::ChooseTorpType copy the result through fld/fstp.
-	float			GetLaunchSpeed( void ) { float speed = launchSpeed; return speed; }
+	float			GetLaunchSpeed( void ) { return ( launchSpeed ); }
 	char *	GetLaunchSound( void ) { return launchSound; }
 	// The SWIG members m_pcModule, m_fLaunchSpeed and m_pcLaunchSound store through these, taking the pointer as it is.
 	void			SetModuleName( char *module ) { torpedoScript = module; }

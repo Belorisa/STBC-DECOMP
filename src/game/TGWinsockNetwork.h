@@ -84,13 +84,10 @@ protected:
 	// non-blocking. False on failure, and always for a client (invented
 	// name).
 	bool			OpenSocket( int port );
-	// Takes the oldest packet sent to the local address off the queue; NULL
-	// when there is none (invented name).
+	// Takes the oldest packet sent to the local address off the queue, which
+	// must hold one (invented name).
 	char *			PopLocalPacket( void ) {
 						Packet *packet = packetHead;
-						if ( packet == NULL ) {
-							return NULL;
-						}
 						if ( packet == packetTail ) {
 							packetTail = NULL;
 							packetHead = NULL;

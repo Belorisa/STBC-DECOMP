@@ -567,35 +567,51 @@ invented.
 ================
 */
 // FUNCTION: STBC 0x0045d340
-// DRAFT: register picks: retail keeps each image's file name in eax for strstr where this build loads it into ecx and copies it, and parks the later maps' argument-copy pointer in the image parameter's slot
 void ReplaceTextureImages( NiAVObject *object, NiImage *image, const char *name ) {
 	NiPointer<NiTextureProperty> texture = NiDynamicCast( NiTextureProperty, object->GetProperty( NiTextureProperty::TEXTURE ) );
-	if ( texture != NULL && texture->GetImage() != NULL && texture->GetImage()->GetURL() != NULL
-		 && strstr( texture->GetImage()->GetURL(), name ) != NULL ) {
-		texture->SetImage( image );
+	if ( texture != NULL && texture->GetImage() != NULL ) {
+		const char *url = texture->GetImage()->GetURL();
+		if ( url != NULL && strstr( url, name ) != NULL ) {
+			texture->SetImage( image );
+		}
 	}
 
 	NiMultiTextureProperty *property = NiDynamicCast( NiMultiTextureProperty, object->GetProperty( NiMultiTextureProperty::MULTI_TEXTURE ) );
 	if ( property != NULL ) {
 		NiMultiTextureProperty::Map *map = property->GetMap( NiMultiTextureProperty::DARK_INDEX );
-		if ( map != NULL && map->image != NULL && map->image->GetURL() != NULL && strstr( map->image->GetURL(), name ) != NULL ) {
-			map->SetImage( image );
+		if ( map != NULL && map->image != NULL ) {
+			const char *url = map->image->GetURL();
+			if ( url != NULL && strstr( url, name ) != NULL ) {
+				map->SetImage( image );
+			}
 		}
 		map = property->GetMap( NiMultiTextureProperty::DETAIL_INDEX );
-		if ( map != NULL && map->image != NULL && map->image->GetURL() != NULL && strstr( map->image->GetURL(), name ) != NULL ) {
-			map->SetImage( image );
+		if ( map != NULL && map->image != NULL ) {
+			const char *url = map->image->GetURL();
+			if ( url != NULL && strstr( url, name ) != NULL ) {
+				map->SetImage( image );
+			}
 		}
 		map = property->GetMap( NiMultiTextureProperty::GLOSS_INDEX );
-		if ( map != NULL && map->image != NULL && map->image->GetURL() != NULL && strstr( map->image->GetURL(), name ) != NULL ) {
-			map->SetImage( image );
+		if ( map != NULL && map->image != NULL ) {
+			const char *url = map->image->GetURL();
+			if ( url != NULL && strstr( url, name ) != NULL ) {
+				map->SetImage( image );
+			}
 		}
 		map = property->GetMap( NiMultiTextureProperty::GLOW_INDEX );
-		if ( map != NULL && map->image != NULL && map->image->GetURL() != NULL && strstr( map->image->GetURL(), name ) != NULL ) {
-			map->SetImage( image );
+		if ( map != NULL && map->image != NULL ) {
+			const char *url = map->image->GetURL();
+			if ( url != NULL && strstr( url, name ) != NULL ) {
+				map->SetImage( image );
+			}
 		}
 		map = property->GetMap( NiMultiTextureProperty::GLOW_ALPHA_INDEX );
-		if ( map != NULL && map->image != NULL && map->image->GetURL() != NULL && strstr( map->image->GetURL(), name ) != NULL ) {
-			map->SetImage( image );
+		if ( map != NULL && map->image != NULL ) {
+			const char *url = map->image->GetURL();
+			if ( url != NULL && strstr( url, name ) != NULL ) {
+				map->SetImage( image );
+			}
 		}
 	}
 

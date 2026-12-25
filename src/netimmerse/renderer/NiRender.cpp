@@ -56,7 +56,6 @@ Adds the renderer to the list of live ones.
 ================
 */
 // FUNCTION: STBC 0x7E2C40
-// PARKED: instructions match but for the operand order of the address that clears the last list item's next link in the inlined NiTList::Block constructor ([ebx+ecx-8] in retail, [ecx+ebx-8] here); no spelling of the store changed it
 NiRender::NiRender() {
 	sorter = NULL;
 	allRenderers.AddTail( this );

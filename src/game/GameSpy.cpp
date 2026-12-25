@@ -196,8 +196,8 @@
 // FUNCTION: STBC 0x0069bf40 _$E428
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0069ba00 _$E492
-// FUNCTION: STBC 0x0069ba20 _$E491
+// FUNCTION: STBC 0x0069ba00 _$E491
+// FUNCTION: STBC 0x0069ba20 _$E490
 
 /*
 ================
@@ -223,10 +223,10 @@ GameSpy::GameSpy( long id ) : TGEventHandlerObject( id ) {
 
 // The handler table's dynamic initialiser, the registration of its exit-time
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x0069bf50 _$E484
-// FUNCTION: STBC 0x0069bf60 _$E480
-// FUNCTION: STBC 0x0069bf70 _$E483
-// FUNCTION: STBC 0x0069bf80 _$E481
+// FUNCTION: STBC 0x0069bf50 _$E483
+// FUNCTION: STBC 0x0069bf60 _$E479
+// FUNCTION: STBC 0x0069bf70 _$E482
+// FUNCTION: STBC 0x0069bf80 _$E480
 // DATA: STBC 0x00994688
 TGEventHandlerTable GameSpy::classHandlers;
 

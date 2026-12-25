@@ -10,3 +10,4 @@
 {"date": "2026-12-04", "kind": "score", "lane": "stale-ui", "commit": "222390ba99", "from": 91.5, "to": 97.9, "status": "DIFF"}
 {"date": "2026-12-06", "kind": "try", "lane": "accessors-open-rest", "by": "opus", "from": 97.9, "to": 97.9, "how": "accessorscan (public, outside): device->GetName() returns const char *, which TGString's char * constructor refuses: not tried"}
 {"date": "2026-12-06", "kind": "try", "lane": "fresh-look-17", "by": "opus", "from": 97.9, "to": 97.9, "how": "fresh look 17 (no card): c2trace --regs read; trials: menu->InsertChild( BIGGEST_POSITIVE_INT, button, 0, 0, true ) for AddChild, the detect else-if as a nested if, device->name/current->name in strcmp (94.9): no move; the residue is the scratch registers after InsertChild (vtable eax, graphicsMenuInfo ecx, detect al)", "wall": "register"}
+{"date": "2026-12-23", "kind": "score", "lane": "medium-32", "commit": "977e064b3f", "from": 97.9, "to": 100.0, "status": "MATCH"}

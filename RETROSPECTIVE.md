@@ -26,7 +26,9 @@ A few words used below:
 
 ## The numbers over time
 
-98% of the game's functions are rebuilt exactly (87.5% of the code by volume). The rest is written and compiles: those functions are on average 86% identical to the original, instruction for instruction, and most of them already behave exactly like it.
+98.8% of the game's functions are rebuilt exactly (90.5% of the code by volume). The rest is written and compiles: 200
+functions already give the original bytes but are held back until their source is proven or reads properly, and the last
+68 are on average 93% identical to the original, instruction for instruction.
 
 | date | functions matched | share of the code rebuilt | what drove it |
 |---|---|---|---|
@@ -37,8 +39,9 @@ A few words used below:
 | 22 Nov | 22,239 | 84% | drafts finished; debug builds of the engine found |
 | 6 Dec | 22,414 | 87.0% | the hardest leftovers, one at a time |
 | 10 Dec | 22,458 | 87.5% | behaviour fixes; the rebuilt game tested against the original |
+| 25 Dec | 22,642 | 90.5% | a newer worker model, one compiler mechanism at a time; the engine's published text; a later game's tool build |
 
-The repository has about 9,500 commits and 850 merged lanes. The curve has three phases:
+The repository has about 10,300 commits and 960 merged lanes. The curve has three phases:
 
 - **The first week:** 1,000 to 4,500 functions a day, whole modules at a time, wherever an existing source or a code
   generator could produce them.
@@ -285,8 +288,8 @@ new pattern gets things moving again.
 
 ## Where it stands
 
-On 10 December: 22,458 functions matched (87.5% of the program's code rebuilt from source), 69 more with the right
-bytes but held back for readability, and 378 still unfinished. The rebuilt source links into a game that plays, agrees
+On 25 December: 22,642 functions matched (90.5% of the program's code rebuilt from source), 200 more with the right
+bytes but held back until their source is proven or reads properly, and 68 still unfinished. The rebuilt source links into a game that plays, agrees
 with the original on 143 of 152 measured scenarios, and has its first list of the original game's own bugs. Next: the
 rechecks of the remaining 9 scenarios, and a pass that records which unfinished functions those scenarios exercise.
 

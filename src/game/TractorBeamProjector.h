@@ -136,7 +136,7 @@ public:
 	float			GetFullCharge( void );
 	// The nearest damageable object, other than the ship, the segment from
 	// start to end hits, and its distance; NULL when none (invented name).
-	DamageableObject *	FindHitObject( const NiPoint3 *start, const NiPoint3 *end, float *distance );
+	DamageableObject *	FindHitObject( const NiPoint3 &start, const NiPoint3 &end, float *distance );
 	// Starts or moves the beam from start to the target point, holds the
 	// target and plays the beam (invented name, after PhaserBank's).
 	void			UpdateBeam( const NiPoint3 &start, const NiPoint3 &target, float time, bool playSound );

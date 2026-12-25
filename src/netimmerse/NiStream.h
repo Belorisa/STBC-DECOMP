@@ -17,6 +17,7 @@
 #ifndef __NISTREAM_H__
 #define __NISTREAM_H__
 
+#include <assert.h>
 #include "NiBinaryStream.h"
 #include "NiTArray.h"
 #include "NiTStringMap.h"
@@ -293,10 +294,12 @@ NiBinaryStreamLoad
 
 Reads count values of plain data from a binary stream (Gamebryo 1.1.2 and
 1.2.2: NiBinaryLoadSave.h, NiBinaryStreamLoad). The empty test of the count
-is the lineage header's own (it stood beside an assert); it compiles to
+is the lineage header's own (it stands above the assert); it compiles to
 nothing, but it makes VC6 form the value's address before it loads the
 input stream, as every single-value LoadBinary read in retail does
 (NiFloatController::LoadBinary, NiVisController::LoadBinary).
+The assert, and NiBinaryStreamSave's, are the SDK's debug NetImmerse 3.1's
+(AnimOnly.exe 0x40A190 and 0x40A1D0, NiBinaryLoadSave.h lines 31 and 51).
 ================
 */
 // FUNCTION: STBC 0x803610 ?NiBinaryStreamLoad@@YAXAAVNiBinaryStream@@PAPAVNiImage@@I@Z @netimmerse/NiMultiTextureProperty
@@ -309,6 +312,7 @@ template <class T> inline void NiBinaryStreamLoad( NiBinaryStream &binstream, T 
 	// LINEAGE: Gamebryo 1.1.2, NiBinaryLoadSave.h, NiBinaryStreamLoad: `if (uiNumEls == 0) { }` above its assert
 	if ( count == 0 ) {
 	}
+	assert( count > 0 );
 	binstream.Read( values, sizeof( T ) * count );
 }
 
@@ -366,6 +370,7 @@ NiStreamSaveBinary).
 ================
 */
 template <class T> inline void NiBinaryStreamSave( NiBinaryStream &binstream, const T *values, unsigned int count ) {
+	assert( count != 0 );
 	binstream.Write( values, sizeof( T ) * count );
 }
 

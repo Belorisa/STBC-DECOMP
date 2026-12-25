@@ -92,124 +92,124 @@
 // FUNCTION: STBC 0x00505470 _$E201
 // FUNCTION: STBC 0x00505750 _$E209
 // FUNCTION: STBC 0x00505760 _$E208
-// FUNCTION: STBC 0x00505de0 _$E332
-// FUNCTION: STBC 0x00505df0 _$E331
-// FUNCTION: STBC 0x00506130 _$E336
-// FUNCTION: STBC 0x00506140 _$E335
+// FUNCTION: STBC 0x00505de0 _$E331
+// FUNCTION: STBC 0x00505df0 _$E330
+// FUNCTION: STBC 0x00506130 _$E335
+// FUNCTION: STBC 0x00506140 _$E334
 // FUNCTION: STBC 0x00506150 _$E112
 // FUNCTION: STBC 0x00506160 _$E111
-// FUNCTION: STBC 0x005068f0 _$E314
-// FUNCTION: STBC 0x00506900 _$E313
-// FUNCTION: STBC 0x00506bb0 _$E318
-// FUNCTION: STBC 0x00506bc0 _$E317
-// FUNCTION: STBC 0x00506ef0 _$E322
-// FUNCTION: STBC 0x00506f00 _$E321
-// FUNCTION: STBC 0x00506f50 _$E351
-// FUNCTION: STBC 0x00506f60 _$E350
-// FUNCTION: STBC 0x00506f70 _$E391
-// FUNCTION: STBC 0x00506f80 _$E390
-// FUNCTION: STBC 0x00506f90 _$E397
-// FUNCTION: STBC 0x00506fa0 _$E396
-// FUNCTION: STBC 0x00506fb0 _$E340
-// FUNCTION: STBC 0x00506fc0 _$E339
-// FUNCTION: STBC 0x00506fd0 _$E344
-// FUNCTION: STBC 0x00506fe0 _$E343
-// FUNCTION: STBC 0x00506ff0 _$E355
-// FUNCTION: STBC 0x00507000 _$E354
-// FUNCTION: STBC 0x00507010 _$E359
-// FUNCTION: STBC 0x00507020 _$E358
-// FUNCTION: STBC 0x00507030 _$E363
-// FUNCTION: STBC 0x00507040 _$E362
-// FUNCTION: STBC 0x00507050 _$E367
-// FUNCTION: STBC 0x00507060 _$E366
-// FUNCTION: STBC 0x00507070 _$E371
-// FUNCTION: STBC 0x00507080 _$E370
-// FUNCTION: STBC 0x00507090 _$E375
-// FUNCTION: STBC 0x005070a0 _$E374
-// FUNCTION: STBC 0x005070b0 _$E379
-// FUNCTION: STBC 0x005070c0 _$E378
-// FUNCTION: STBC 0x005070d0 _$E383
-// FUNCTION: STBC 0x005070e0 _$E382
+// FUNCTION: STBC 0x005068f0 _$E313
+// FUNCTION: STBC 0x00506900 _$E312
+// FUNCTION: STBC 0x00506bb0 _$E317
+// FUNCTION: STBC 0x00506bc0 _$E316
+// FUNCTION: STBC 0x00506ef0 _$E321
+// FUNCTION: STBC 0x00506f00 _$E320
+// FUNCTION: STBC 0x00506f50 _$E350
+// FUNCTION: STBC 0x00506f60 _$E349
+// FUNCTION: STBC 0x00506f70 _$E390
+// FUNCTION: STBC 0x00506f80 _$E389
+// FUNCTION: STBC 0x00506f90 _$E396
+// FUNCTION: STBC 0x00506fa0 _$E395
+// FUNCTION: STBC 0x00506fb0 _$E339
+// FUNCTION: STBC 0x00506fc0 _$E338
+// FUNCTION: STBC 0x00506fd0 _$E343
+// FUNCTION: STBC 0x00506fe0 _$E342
+// FUNCTION: STBC 0x00506ff0 _$E354
+// FUNCTION: STBC 0x00507000 _$E353
+// FUNCTION: STBC 0x00507010 _$E358
+// FUNCTION: STBC 0x00507020 _$E357
+// FUNCTION: STBC 0x00507030 _$E362
+// FUNCTION: STBC 0x00507040 _$E361
+// FUNCTION: STBC 0x00507050 _$E366
+// FUNCTION: STBC 0x00507060 _$E365
+// FUNCTION: STBC 0x00507070 _$E370
+// FUNCTION: STBC 0x00507080 _$E369
+// FUNCTION: STBC 0x00507090 _$E374
+// FUNCTION: STBC 0x005070a0 _$E373
+// FUNCTION: STBC 0x005070b0 _$E378
+// FUNCTION: STBC 0x005070c0 _$E377
+// FUNCTION: STBC 0x005070d0 _$E382
+// FUNCTION: STBC 0x005070e0 _$E381
 // FUNCTION: STBC 0x005070f0 _$E117
 // FUNCTION: STBC 0x00507100 _$E116
-// FUNCTION: STBC 0x00507110 _$E387
-// FUNCTION: STBC 0x00507120 _$E386
+// FUNCTION: STBC 0x00507110 _$E386
+// FUNCTION: STBC 0x00507120 _$E385
 // FUNCTION: STBC 0x00507130 _$E122
 // FUNCTION: STBC 0x00507140 _$E121
-// FUNCTION: STBC 0x00507150 _$E401
-// FUNCTION: STBC 0x00507160 _$E400
-// FUNCTION: STBC 0x00507170 _$E405
-// FUNCTION: STBC 0x00507180 _$E404
-// FUNCTION: STBC 0x00507190 _$E409
-// FUNCTION: STBC 0x005071a0 _$E408
-// FUNCTION: STBC 0x005071b0 _$E413
-// FUNCTION: STBC 0x005071c0 _$E412
+// FUNCTION: STBC 0x00507150 _$E400
+// FUNCTION: STBC 0x00507160 _$E399
+// FUNCTION: STBC 0x00507170 _$E404
+// FUNCTION: STBC 0x00507180 _$E403
+// FUNCTION: STBC 0x00507190 _$E408
+// FUNCTION: STBC 0x005071a0 _$E407
+// FUNCTION: STBC 0x005071b0 _$E412
+// FUNCTION: STBC 0x005071c0 _$E411
 // FUNCTION: STBC 0x005071d0 _$E131
 // FUNCTION: STBC 0x005071e0 _$E130
-// FUNCTION: STBC 0x005071f0 _$E417
-// FUNCTION: STBC 0x00507200 _$E416
-// FUNCTION: STBC 0x00507210 _$E421
-// FUNCTION: STBC 0x00507220 _$E420
-// FUNCTION: STBC 0x00507230 _$E425
-// FUNCTION: STBC 0x00507240 _$E424
+// FUNCTION: STBC 0x005071f0 _$E416
+// FUNCTION: STBC 0x00507200 _$E415
+// FUNCTION: STBC 0x00507210 _$E420
+// FUNCTION: STBC 0x00507220 _$E419
+// FUNCTION: STBC 0x00507230 _$E424
+// FUNCTION: STBC 0x00507240 _$E423
 // FUNCTION: STBC 0x00507250 _$E137
 // FUNCTION: STBC 0x00507260 _$E136
 // FUNCTION: STBC 0x00507270 _$E142
 // FUNCTION: STBC 0x00507280 _$E141
 // FUNCTION: STBC 0x00507290 _$E152
 // FUNCTION: STBC 0x005072a0 _$E151
-// FUNCTION: STBC 0x005072b0 _$E429
-// FUNCTION: STBC 0x005072c0 _$E428
+// FUNCTION: STBC 0x005072b0 _$E428
+// FUNCTION: STBC 0x005072c0 _$E427
 // FUNCTION: STBC 0x005072d0 _$E157
 // FUNCTION: STBC 0x005072e0 _$E156
-// FUNCTION: STBC 0x005072f0 _$E433
-// FUNCTION: STBC 0x00507300 _$E432
-// FUNCTION: STBC 0x00507310 _$E437
-// FUNCTION: STBC 0x00507320 _$E436
+// FUNCTION: STBC 0x005072f0 _$E432
+// FUNCTION: STBC 0x00507300 _$E431
+// FUNCTION: STBC 0x00507310 _$E436
+// FUNCTION: STBC 0x00507320 _$E435
 // FUNCTION: STBC 0x00507330 _$E162
 // FUNCTION: STBC 0x00507340 _$E161
-// FUNCTION: STBC 0x00507350 _$E441
-// FUNCTION: STBC 0x00507360 _$E440
+// FUNCTION: STBC 0x00507350 _$E440
+// FUNCTION: STBC 0x00507360 _$E439
 // FUNCTION: STBC 0x00507370 _$E147
 // FUNCTION: STBC 0x00507380 _$E146
-// FUNCTION: STBC 0x00507390 _$E445
-// FUNCTION: STBC 0x005073a0 _$E444
-// FUNCTION: STBC 0x005073b0 _$E449
-// FUNCTION: STBC 0x005073c0 _$E448
+// FUNCTION: STBC 0x00507390 _$E444
+// FUNCTION: STBC 0x005073a0 _$E443
+// FUNCTION: STBC 0x005073b0 _$E448
+// FUNCTION: STBC 0x005073c0 _$E447
 // FUNCTION: STBC 0x005073d0 _$E167
 // FUNCTION: STBC 0x005073e0 _$E166
 // FUNCTION: STBC 0x005073f0 _$E172
 // FUNCTION: STBC 0x00507400 _$E171
-// FUNCTION: STBC 0x00507410 _$E453
-// FUNCTION: STBC 0x00507420 _$E452
-// FUNCTION: STBC 0x00507430 _$E457
-// FUNCTION: STBC 0x00507440 _$E456
-// FUNCTION: STBC 0x00507450 _$E461
-// FUNCTION: STBC 0x00507460 _$E460
-// FUNCTION: STBC 0x00507470 _$E465
-// FUNCTION: STBC 0x00507480 _$E464
-// FUNCTION: STBC 0x00507490 _$E469
-// FUNCTION: STBC 0x005074a0 _$E468
-// FUNCTION: STBC 0x005074b0 _$E473
-// FUNCTION: STBC 0x005074c0 _$E472
-// FUNCTION: STBC 0x005074d0 _$E477
-// FUNCTION: STBC 0x005074e0 _$E476
-// FUNCTION: STBC 0x005074f0 _$E481
-// FUNCTION: STBC 0x00507500 _$E480
+// FUNCTION: STBC 0x00507410 _$E452
+// FUNCTION: STBC 0x00507420 _$E451
+// FUNCTION: STBC 0x00507430 _$E456
+// FUNCTION: STBC 0x00507440 _$E455
+// FUNCTION: STBC 0x00507450 _$E460
+// FUNCTION: STBC 0x00507460 _$E459
+// FUNCTION: STBC 0x00507470 _$E464
+// FUNCTION: STBC 0x00507480 _$E463
+// FUNCTION: STBC 0x00507490 _$E468
+// FUNCTION: STBC 0x005074a0 _$E467
+// FUNCTION: STBC 0x005074b0 _$E472
+// FUNCTION: STBC 0x005074c0 _$E471
+// FUNCTION: STBC 0x005074d0 _$E476
+// FUNCTION: STBC 0x005074e0 _$E475
+// FUNCTION: STBC 0x005074f0 _$E480
+// FUNCTION: STBC 0x00507500 _$E479
 // FUNCTION: STBC 0x00507510 _$E177
 // FUNCTION: STBC 0x00507520 _$E176
-// FUNCTION: STBC 0x00507530 _$E485
-// FUNCTION: STBC 0x00507540 _$E484
+// FUNCTION: STBC 0x00507530 _$E484
+// FUNCTION: STBC 0x00507540 _$E483
 // FUNCTION: STBC 0x00507550 _$E182
 // FUNCTION: STBC 0x00507560 _$E181
 // FUNCTION: STBC 0x00507570 _$E187
 // FUNCTION: STBC 0x00507580 _$E186
-// FUNCTION: STBC 0x005075c0 _$E489
-// FUNCTION: STBC 0x005075d0 _$E488
-// FUNCTION: STBC 0x005075e0 _$E494
-// FUNCTION: STBC 0x005075f0 _$E493
-// FUNCTION: STBC 0x00507600 _$E498
-// FUNCTION: STBC 0x00507610 _$E497
+// FUNCTION: STBC 0x005075c0 _$E488
+// FUNCTION: STBC 0x005075d0 _$E487
+// FUNCTION: STBC 0x005075e0 _$E493
+// FUNCTION: STBC 0x005075f0 _$E492
+// FUNCTION: STBC 0x00507600 _$E497
+// FUNCTION: STBC 0x00507610 _$E496
 
 // The scripts' module that builds the multiplayer menus and keeps their panes in globals.
 #define MULTIPLAYER_MENUS		"Multiplayer.MultiplayerMenus"
@@ -222,24 +222,24 @@
 #define PARAGRAPH_MARGIN			0.01f
 
 // The locale's ctype id initialiser and its exit-time destructor (<string>).
-// FUNCTION: STBC 0x005075b0 _$E512
-// FUNCTION: STBC 0x00507590 _$E513
+// FUNCTION: STBC 0x005075b0 _$E511
+// FUNCTION: STBC 0x00507590 _$E512
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00504160 _$E300
-// FUNCTION: STBC 0x00504180 _$E301
-// FUNCTION: STBC 0x00504170 _$E302
-// FUNCTION: STBC 0x00504150 _$E303
-// FUNCTION: STBC 0x005041a0 _$E306
-// FUNCTION: STBC 0x005041c0 _$E307
-// FUNCTION: STBC 0x005041b0 _$E308
-// FUNCTION: STBC 0x00504190 _$E309
+// FUNCTION: STBC 0x00504160 _$E299
+// FUNCTION: STBC 0x00504180 _$E300
+// FUNCTION: STBC 0x00504170 _$E301
+// FUNCTION: STBC 0x00504150 _$E302
+// FUNCTION: STBC 0x005041a0 _$E305
+// FUNCTION: STBC 0x005041c0 _$E306
+// FUNCTION: STBC 0x005041b0 _$E307
+// FUNCTION: STBC 0x00504190 _$E308
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00504320 _$E501
-// FUNCTION: STBC 0x00504340 _$E502
-// FUNCTION: STBC 0x00504330 _$E504
-// FUNCTION: STBC 0x00504310 _$E505
+// FUNCTION: STBC 0x00504320 _$E500
+// FUNCTION: STBC 0x00504340 _$E501
+// FUNCTION: STBC 0x00504330 _$E503
+// FUNCTION: STBC 0x00504310 _$E504
 // DATA: STBC 0x009872e0
 TGEventHandlerTable MultiplayerWindow::classHandlers;
 
@@ -474,11 +474,9 @@ ones is shown in the status message.
 ================
 */
 // FUNCTION: STBC 0x00504890
-// PARKED: register: retail compares the chosen server against its NULL address register (cmp eax, edi) where this build tests it, and schedules the password's address load after the GetTGStringValue call; declaring address in the else branch costs 7 points
 void MultiplayerWindow::StartGameHandler( TGEvent *event ) {
 	TGString dedicatedName( "" );
 	Game *game = Game::GetCurrentGame();
-	char *address = NULL;
 	if ( game != NULL ) {
 		if ( !g_kUtopiaModule.IsHost() && !directJoin && currentServer != NULL ) {
 			char *serverAddress = ServerGetAddress( (GServer)currentServer );
@@ -506,6 +504,9 @@ void MultiplayerWindow::StartGameHandler( TGEvent *event ) {
 		TGString *connecting = database->GetString( "Connecting" );
 		TGString status( "" );
 		status = *connecting;
+		// BUG: with no server chosen and none saved, address reaches InitializeNetwork uninitialised (0x504A9C reads its home, the slot of the event parameter)
+		// MATCH-PENDING: R17, only the registers (the zero kept in edi for the test at 0x504A80) show the value locals and the NULL at the end of the host's arm
+		char *address;
 		int port = 0x5655;
 		SetStatusMessage( &status );
 
@@ -515,8 +516,10 @@ void MultiplayerWindow::StartGameHandler( TGEvent *event ) {
 				dedicatedName.AssignC( "Dedicated Server0123" );
 				playerName = dedicatedName;
 			} else {
-				playerName = *g_kConfigMapping.GetTGStringValue( "Multiplayer Options", "Player Name" );
+				TGString *value = g_kConfigMapping.GetTGStringValue( "Multiplayer Options", "Player Name" );
+				playerName = *value;
 			}
+			address = NULL;
 		} else {
 			if ( directJoin ) {
 				address = g_kConfigMapping.GetTGStringValue( "Multiplayer Options", "Direct Join Address" )->GetCString();
@@ -526,12 +529,12 @@ void MultiplayerWindow::StartGameHandler( TGEvent *event ) {
 			} else if ( currentServer != NULL ) {
 				address = ServerGetAddress( (GServer)currentServer );
 				port = ServerGetQueryPort( (GServer)currentServer );
-			} else {
-				address = (char *)event;	// BUG: the event is taken for the address
 			}
-			playerName = *g_kConfigMapping.GetTGStringValue( "Multiplayer Options", "Player Name" );
+			TGString *value = g_kConfigMapping.GetTGStringValue( "Multiplayer Options", "Player Name" );
+			playerName = *value;
 		}
-		password = *g_kConfigMapping.GetTGStringValue( "Multiplayer Options", "Password" );
+		TGString *value = g_kConfigMapping.GetTGStringValue( "Multiplayer Options", "Password" );
+		password = *value;
 
 		int result = g_kUtopiaModule.InitializeNetwork( address, &password, port );
 		connected = false;
@@ -999,7 +1002,8 @@ script's GetMissionName, or the folder name without one.
 STMenu *MultiplayerWindow::BuildMissionMenu( STStylizedWindow *window ) {
 	chosenMissionButtonID = 0;
 	TGLocalizationDatabase *database = g_kLocalizationManager.Load( "data/TGL/Multiplayer.tgl", true );
-	database->GetString( "Select Mission" );
+	// looked up for a menu the function never makes; the loop below reuses the variable for the buttons
+	TGString *title = database->GetString( "Select Mission" );
 
 	TGDirectory *directory = new TGDirectory;
 	if ( directory->Read( "Scripts/Multiplayer/Episode", NULL, true ) ) {
@@ -1021,7 +1025,6 @@ STMenu *MultiplayerWindow::BuildMissionMenu( STStylizedWindow *window ) {
 
 			sprintf( module, "Multiplayer.Episode.%s.%sName", folder, folder );
 			PyObject *object;
-			TGString *title;
 			if ( PyEmbed::CallFunction( module, "GetMissionName", "O", &object, "()" ) == -1 ) {
 				PyErr_Print();
 				folderTitle.AssignC( folder );
@@ -1192,9 +1195,8 @@ description, and has GameSpy send its players.
 */
 // FUNCTION: STBC 0x00506200
 void MultiplayerWindow::SelectServerHandler( TGEvent *event ) {
-	GServer server = ( (ServerListEvent *)event )->GetServer();
-	if ( currentServer != server ) {
-		currentServer = server;
+	if ( currentServer != ( (ServerListEvent *)event )->GetServer() ) {
+		currentServer = ( (ServerListEvent *)event )->GetServer();
 		GameSpy *gameSpy = g_kUtopiaModule.GetGameSpy();
 
 		PyObject *object;
@@ -1216,46 +1218,47 @@ void MultiplayerWindow::SelectServerHandler( TGEvent *event ) {
 			int fragLimit;
 			char system[128];
 			char mission[128];
-			TGLocalizationDatabase *database;
 			if ( gameSpy != NULL &&
-				gameSpy->GetServerInfo( (GServer)currentServer, &timeLimit, &fragLimit, system, sizeof( system ) - 1, mission, sizeof( mission ) - 1 ) &&
-				( database = g_kLocalizationManager.Load( "data/TGL/Multiplayer.tgl", true ) ) != NULL ) {
-				char line[256];
-				if ( timeLimit == -1 ) {
-					info.AppendString( &( *database->GetString( "GameInfo Time Limit:" ) + *database->GetString( "None" ) + "\n" ) );
-				} else {
-					sprintf( line, "%d\n", timeLimit );
-					info.AppendString( &( *database->GetString( "GameInfo Time Limit:" ) + line ) );
-				}
-				if ( fragLimit == -1 ) {
-					info.AppendString( &( *database->GetString( "GameInfo Frag Limit:" ) + *database->GetString( "None" ) + "\n" ) );
-				} else if ( fragLimit == -2 ) {
-					info.AppendString( &( *database->GetString( "GameInfo Score Limit:" ) + *database->GetString( "None" ) + "\n" ) );
-				} else if ( fragLimit >= 10000 ) {
-					sprintf( line, "%d\n", fragLimit );
-					info.AppendString( &( *database->GetString( "GameInfo Score Limit:" ) + line ) );
-				} else {
-					sprintf( line, "%d\n", fragLimit );
-					info.AppendString( &( *database->GetString( "GameInfo Frag Limit:" ) + line ) );
-				}
+				gameSpy->GetServerInfo( (GServer)currentServer, &timeLimit, &fragLimit, system, sizeof( system ) - 1, mission, sizeof( mission ) - 1 ) ) {
+				TGLocalizationDatabase *database = g_kLocalizationManager.Load( "data/TGL/Multiplayer.tgl", true );
+				if ( database != NULL ) {
+					char line[256];
+					if ( timeLimit == -1 ) {
+						info.AppendString( &( *database->GetString( "GameInfo Time Limit:" ) + *database->GetString( "None" ) + "\n" ) );
+					} else {
+						sprintf( line, "%d\n", timeLimit );
+						info.AppendString( &( *database->GetString( "GameInfo Time Limit:" ) + line ) );
+					}
+					if ( fragLimit == -1 ) {
+						info.AppendString( &( *database->GetString( "GameInfo Frag Limit:" ) + *database->GetString( "None" ) + "\n" ) );
+					} else if ( fragLimit == -2 ) {
+						info.AppendString( &( *database->GetString( "GameInfo Score Limit:" ) + *database->GetString( "None" ) + "\n" ) );
+					} else if ( fragLimit >= 10000 ) {
+						sprintf( line, "%d\n", fragLimit );
+						info.AppendString( &( *database->GetString( "GameInfo Score Limit:" ) + line ) );
+					} else {
+						sprintf( line, "%d\n", fragLimit );
+						info.AppendString( &( *database->GetString( "GameInfo Frag Limit:" ) + line ) );
+					}
 
-				TGLocalizationDatabase *systems = g_kLocalizationManager.Load( "data/TGL/systems.tgl", true );
-				TGString *systemName = systems->GetString( system );
-				g_kLocalizationManager.Unload( systems );	// BUG: systemName is read below, after its database is unloaded
-				if ( systemName != NULL ) {
-					char *name = systemName->GetCString();
-					sprintf( line, "%s\n", name );
-					delete name;
-				} else {
-					sprintf( line, "%s\n", system );
-				}
-				info.AppendString( &( *database->GetString( "GameInfo System:" ) + line ) );
-				g_kLocalizationManager.Unload( database );
+					TGLocalizationDatabase *systems = g_kLocalizationManager.Load( "data/TGL/systems.tgl", true );
+					TGString *systemName = systems->GetString( system );
+					g_kLocalizationManager.Unload( systems );	// BUG: systemName is read below, after its database is unloaded
+					if ( systemName != NULL ) {
+						char *name = systemName->GetCString();
+						sprintf( line, "%s\n", name );
+						delete name;
+					} else {
+						sprintf( line, "%s\n", system );
+					}
+					info.AppendString( &( *database->GetString( "GameInfo System:" ) + line ) );
+					g_kLocalizationManager.Unload( database );
 
-				char module[1024];
-				sprintf( module, "%sName", mission );
-				if ( PyEmbed::CallFunction( module, "GetMissionDescription", "O", &object, "()" ) != -1 ) {
-					info.AppendString( (TGString *)PyEmbed::GetObjectPointer( object ) );
+					char module[1024];
+					sprintf( module, "%sName", mission );
+					if ( PyEmbed::CallFunction( module, "GetMissionDescription", "O", &object, "()" ) != -1 ) {
+						info.AppendString( (TGString *)PyEmbed::GetObjectPointer( object ) );
+					}
 				}
 			}
 			paragraph->SetString( &info );

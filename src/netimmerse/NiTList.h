@@ -486,11 +486,10 @@ template <class T> inline void NiTList<T>::AddHead( T element ) {
 	item->element = element;
 	item->prev = 0;
 	item->next = head;
-	if ( head ) {
+	if ( head )
 		head->prev = item;
-	} else {
+	else
 		tail = item;
-	}
 	head = item;
 	count++;
 }
@@ -498,6 +497,10 @@ template <class T> inline void NiTList<T>::AddHead( T element ) {
 /*
 ================
 NiTList::AddTail
+
+The if and else are unbraced as in Gamebryo's AddNodeTail (AddHead's as in
+AddNodeHead). ShipClass::SetAlertLevel (0x5B0110) expands its 13 AddTails
+with one unit of its inline budget to spare.
 ================
 */
 // FUNCTION: STBC 0x462950 ?AddTail@?$NiTList@PAVDisplayMode@Ni3DDeviceDesc@@@@QAEXPAVDisplayMode@Ni3DDeviceDesc@@@Z
@@ -518,11 +521,10 @@ template <class T> inline void NiTList<T>::AddTail( T element ) {
 	item->element = element;
 	item->next = 0;
 	item->prev = tail;
-	if ( tail ) {
+	if ( tail )
 		tail->next = item;
-	} else {
+	else
 		head = item;
-	}
 	tail = item;
 	count++;
 }
@@ -537,10 +539,10 @@ empty.
 Evidence: NiDDImage's slot 13 (0x7C51A0) and NiDDBufferImage's slot 13
 (0x7C70F0) inline it.
 
-The if and else are unbraced as in Gamebryo's NiTPointerListBase: braces
-would add four units to the inline cost, and ConditionalAI's destructor
-(0x478B60) then has too little budget left to expand NiTMap::RemoveAll
-after its four RemoveHead sites.
+The assert is NiTList.inl's (line 132, AnimOnly.exe 0x4101E0) and the if and
+else are unbraced as in Gamebryo's NiTPointerListBase. ConditionalAI's
+destructor (0x478B60) expands NiTMap::RemoveAll after its four RemoveHead
+sites with one unit to spare.
 ================
 */
 // FUNCTION: STBC 0x417830 ?RemoveHead@?$NiTList@PAVShipClass@@@@QAEPAVShipClass@@XZ @game/SetClass
@@ -557,9 +559,7 @@ after its four RemoveHead sites.
 // FUNCTION: STBC 0x4E9720 ?RemoveHead@?$NiTList@V?$NiPointer@VNiNode@@@@@@QAE?AV?$NiPointer@VNiNode@@@@XZ @game/PulsingLight
 // FUNCTION: STBC 0x486B20 ?RemoveHead@?$NiTList@PAVShipSubsystem@@@@QAEPAVShipSubsystem@@XZ @game/OptimizedFireScript
 template <class T> inline T NiTList<T>::RemoveHead() {
-	// NiTList.inl's "m_pHead" assert is left out: its 2 units a site leave
-	// ConditionalAI::~ConditionalAI 1 unit short of NiTMap::RemoveAll, and
-	// no spelling of that destructor is worth the unit
+	assert( head );
 	Node *item = head;
 	head = head->next;
 	if ( head )
@@ -616,7 +616,9 @@ NiTList::GetNext
 Returns the element at pos and advances pos; NULL when pos is at the end.
 T() rather than 0, as in Get: TGImageOverlay::Build (0x457680) walks its
 list of runs, a struct, with it (the expanded copy keeps the run on a NULL
-pos); the pointer instances compile alike either way.
+pos); the pointer instances compile alike either way. The braces are BC's own
+statement, not Gamebryo's assert, and RepairSubsystem::
+HandleRepairCannotBeCompleted (0x565A80) calls it only at their cost.
 ================
 */
 // FUNCTION: STBC 0x4629F0 ?GetNext@?$NiTList@PAVDisplayMode@Ni3DDeviceDesc@@@@QBEPAVDisplayMode@Ni3DDeviceDesc@@AAPAX@Z
@@ -676,6 +678,11 @@ Evidence: TGPane's insertion of a child at an index (0x72E400) walks to
 the position and links the new item before it in this order.
 ================
 */
+// RULE-EXCEPTION: R35, the one-statement tests have no braces, here and in
+// AddHead, AddTail, InsertAfter, FindPos and RemovePos, as in Gamebryo 1.1.2's NiTListBase.inl and
+// NiTPointerListBase.inl. The inline costs that leaves are retail's:
+// TGIconManager::DeleteIconGroup (0x72A210) expands all of Remove with them, and
+// with the asserts of RemoveHead and RemovePos it has no unit to spare.
 template <class T> inline NiTListIterator NiTList<T>::InsertBefore( NiTListIterator pos, T element ) {
 	Node *next = (Node *)pos;
 	Node *item;
@@ -683,11 +690,10 @@ template <class T> inline NiTListIterator NiTList<T>::InsertBefore( NiTListItera
 	item->element = element;
 	item->next = next;
 	item->prev = next->prev;
-	if ( next->prev ) {
+	if ( next->prev )
 		next->prev->next = item;
-	} else {
+	else
 		head = item;
-	}
 	next->prev = item;
 	count++;
 	return item;
@@ -705,11 +711,10 @@ template <class T> inline NiTListIterator NiTList<T>::InsertAfter( NiTListIterat
 	item->element = element;
 	item->prev = prev;
 	item->next = prev->next;
-	if ( prev->next ) {
+	if ( prev->next )
 		prev->next->prev = item;
-	} else {
+	else
 		tail = item;
-	}
 	prev->next = item;
 	count++;
 	return item;
@@ -732,14 +737,12 @@ NiTList<long> (0x5AA2B0) tests start first (Gamebryo lineage).
 // FUNCTION: STBC 0x55C1D0 ?FindPos@?$NiTList@PAUKeyBind@@@@QBEPAXPAUKeyBind@@PAX@Z @game/KeyboardBinding
 // FUNCTION: STBC 0x4E95C0 ?FindPos@?$NiTList@V?$NiPointer@VNiNode@@@@@@QBEPAXV?$NiPointer@VNiNode@@@@PAX@Z @game/PulsingLight
 template <class T> inline NiTListIterator NiTList<T>::FindPos( T element, NiTListIterator start ) const {
-	if ( start == 0 ) {
+	if ( start == 0 )
 		start = GetHeadPos();
-	}
 	while ( start ) {
 		NiTListIterator pos = start;
-		if ( element == GetNext( start ) ) {
+		if ( element == GetNext( start ) )
 			return pos;
-		}
 	}
 	return 0;
 }
@@ -755,7 +758,10 @@ Evidence: the out-of-line copy for TGEvent's lists (0x6D7100) advances
 pos and returns the element, branching to RemoveHead and RemoveTail at the
 ends. The TGObject fix-up pass (0x6F11B0) inlines RemoveHead's FreeNode
 on the head branch but calls FreeNode out of line on the tail and middle
-branches, so the head branch is a separate call site.
+branches, so the head branch is a separate call site. The assert is
+NiTList.inl's (line 175, AnimOnly.exe 0x410270): its two units and the
+unbraced tests go together (MetaSurfacePolygonizer::RemovePiece 0x4B9760
+needs the assert, DamageableObject::EnableCollisionsWith 0x5946F0 the tests).
 ================
 */
 // FUNCTION: STBC 0x4BB6C0 ?RemovePos@?$NiTList@PAVTriShapeInfo@@@@QAEPAVTriShapeInfo@@AAPAX@Z @game/VisibleDamageBuilder
@@ -779,10 +785,7 @@ branches, so the head branch is a separate call site.
 // FUNCTION: STBC 0x7094C0 ?RemovePos@?$NiTList@PAVTGPhonemeSequence@@@@QAEPAVTGPhonemeSequence@@AAPAX@Z @game/TGPhonemeSequence
 template <class T> inline T NiTList<T>::RemovePos( NiTListIterator &pos ) {
 	Node *item = (Node *)pos;
-	// NiTList.inl's "pNode" assert is left out: its 2 units take
-	// RemovePos 2 units past its share in
-	// DamageableObject::EnableCollisionsWith, and no spelling of that
-	// function is worth the 6 units of budget it would need
+	assert( item );
 	if ( item == head ) {
 		pos = item->next;
 		return RemoveHead();
@@ -794,12 +797,10 @@ template <class T> inline T NiTList<T>::RemovePos( NiTListIterator &pos ) {
 	Node *prev = item->prev;
 	Node *next = item->next;
 	pos = next;
-	if ( prev ) {
+	if ( prev )
 		prev->next = next;
-	}
-	if ( next ) {
+	if ( next )
 		next->prev = prev;
-	}
 	T element = item->element;
 	FreeNode( item );
 	count--;

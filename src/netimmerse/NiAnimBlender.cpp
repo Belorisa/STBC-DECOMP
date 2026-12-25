@@ -72,10 +72,6 @@
 // DATA: STBC 0x9A0220 ?rtti@NiAnimBlender@@2VNiRTTI@@B
 const NiRTTI NiAnimBlender::rtti( "NiAnimBlender", &NiTimeController::rtti );
 
-// the prefix of the text keys a morph may leave or join a sequence at
-// DATA: STBC 0x976068
-const char MORPH_PREFIX[] = "morph:";
-
 /*
 ================
 NiAnimBlender::RegisterLoader
@@ -775,13 +771,13 @@ void NiAnimBlender::FindMorphKeys( float time, int &next, int &previous, NiTextK
 	int i;
 	int iNumKeys = numKeys;	// named by AnimOnly.exe 0x481896's asserts
 	for ( i = 0; i < iNumKeys; i++ ) {
-		if ( keys[i].GetTime() > time && !strncmp( keys[i].GetText(), MORPH_PREFIX, 6 ) ) {
+		if ( keys[i].GetTime() > time && !strncmp( keys[i].GetText(), "morph:", 6 ) ) {
 			break;
 		}
 	}
 	if ( i == iNumKeys && cycleType != CLAMP ) {
 		for ( i = 0; i < iNumKeys; i++ ) {
-			if ( !strncmp( keys[i].GetText(), MORPH_PREFIX, 6 ) ) {
+			if ( !strncmp( keys[i].GetText(), "morph:", 6 ) ) {
 				break;
 			}
 		}
@@ -790,13 +786,13 @@ void NiAnimBlender::FindMorphKeys( float time, int &next, int &previous, NiTextK
 	next = i;
 
 	for ( i--; i >= 0; i-- ) {
-		if ( !strncmp( keys[i].GetText(), MORPH_PREFIX, 6 ) ) {
+		if ( !strncmp( keys[i].GetText(), "morph:", 6 ) ) {
 			break;
 		}
 	}
 	if ( i == -1 && cycleType != CLAMP ) {
 		for ( i = iNumKeys - 1; i >= 0; i-- ) {
-			if ( !strncmp( keys[i].GetText(), MORPH_PREFIX, 6 ) ) {
+			if ( !strncmp( keys[i].GetText(), "morph:", 6 ) ) {
 				break;
 			}
 		}

@@ -85,7 +85,8 @@ public:
 	void			SetRepairComplexity( float complexity ) { repairComplexity = complexity; }
 	float			GetDisabledPercentage( void ) { return disabledPercentage; }
 	void			SetDisabledPercentage( float percentage ) { disabledPercentage = percentage; }
-	float			GetRadius( void ) { return radius; }
+	// The parentheses are (invented): retail copies the radius through fld/fstp in the four UpdateDisplayModel.
+	float			GetRadius( void ) { return ( radius ); }
 	void			SetRadius( float radius_ ) { radius = radius_; }
 
 protected:

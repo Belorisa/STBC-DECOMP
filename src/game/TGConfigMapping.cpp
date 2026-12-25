@@ -543,8 +543,8 @@ line breaks.
 ================
 */
 // FUNCTION: STBC 0x0071dba0
-// DRAFT: same instructions but for the register pair: retail keeps the text in ebx and the length in ebp
 char *TGConfigMapping::CopyTrimmed( char *text ) {
+	// MATCH-PENDING: R17, the end is set beside the start, before the leading blanks are skipped: only the registers show that place
 	if ( text == NULL ) {
 		return NULL;
 	}
@@ -560,10 +560,10 @@ char *TGConfigMapping::CopyTrimmed( char *text ) {
 	}
 
 	unsigned int start = 0;
+	unsigned int end = length;
 	while ( start < length && text[start] == ' ' ) {
 		start++;
 	}
-	unsigned int end = length;
 	do {
 		end--;
 	} while ( text[end] == ' ' );

@@ -282,7 +282,7 @@ void TGAnimTrack::Update( float currentTime, TGAnimBlender *blender ) {
 	} else {
 		flags |= DONE;
 		if ( keyframeController ) {
-			keyframeController->ClearData();
+			keyframeController->SetData( NULL );
 		}
 	}
 }

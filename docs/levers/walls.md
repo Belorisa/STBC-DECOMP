@@ -24,8 +24,9 @@ entries are written.
   one that expands it doesn't place the copy). An out-of-line function counts from its definition (one defined
   between two callers frees only the second: the `new X` frame of class-model.md, constructors). The copies of the
   inlines of headers inside an automatic precompiled header (`/YX`, the compile that creates the `.pch`, which is
-  what our build does) are compiled at the end of the unit instead, so every caller keeps its states; headers after
-  the boundary behave as without a PCH. So retail's states at a site say which mode compiled its unit: a later caller
+  what our build does) are compiled later instead, once the unit's own code has passed the inline's offset in the
+  precompiled block (measured 2026-12-24; with a long block that is the end of the unit), so the callers before that
+  point keep their states; headers after the boundary behave as without a PCH. So retail's states at a site say which mode compiled its unit: a later caller
   that keeps a state for an inline an earlier function of the unit calls out of line (Nebula::CreateOverlay then
   MetaNebula::CreateExterior, both through SetBit and SetField) needs the deferred copies; one that drops it
   (MapWindow::ApplyMapProperties: SetBit non-throwing after CreateOrientationRings calls it, SetField still
@@ -77,10 +78,9 @@ entries are written.
 - **`object->IsKindOf( &T::rtti )` stays out of line (0x450530) in functions with many inline NiPointer and property
   sites,** where small functions expand it (UnshareTriShapeData, AddGlowPasses).
 - **NiPoint3 operators and constructors called out of line late in large functions while later sites still expand**
-  (TractorBeamProjector::TowTarget and DockTarget, ShipSubsystem::UpdateDamagePoint, all *(open)*): one falling budget
-  can't give it (inline.md, "A cheaper callee out of line while a dearer one after it expands"), so look for the
-  missing level or another visiting order before parking; one lead is that retail's NiPoint3 or TGModelUtils inlines
-  cost more per site than ours.
+  (TractorBeamProjector::DockTarget *(open)*): one falling budget can't give it (inline.md, "A cheaper callee out of
+  line while a dearer one after it expands"), so look for the missing level or another visiting order before parking.
+  In TowTarget the missing level was the vectors' own `Length()`, open-coded as `sqrtf` of the squares.
 
 ### Walls that are bounded: register, frame and schedule
 
@@ -102,7 +102,8 @@ entries are written.
   the setter). **A
   node ready one cycle early in retail** with an op 0x162 node on our chain means retail read the float without the
   hidden copy (the member itself, not a global object's accessor of a member at a non-zero offset, not a single-use
-  named local): TGIconGroup::GetIconScreenWidth's scale moved a cycle that way but still needs one more *(open)*.
+  named local). A divide retail issues before the epilogue's last pop needs BOTH operands named in locals before it; either
+  alone moves nothing (TGIconGroup::GetIconScreenWidth, GetIconScreenHeight: exact, pending).
   Many "schedule-only" cards are other walls on a closer look: a float copy (c2float), a frame slot (framemap) or a
   register choice come first in the diff.
 - **A schedule-only function: schedwant's class** (`tools/schedwant.py <addr>`, docs/c2-backend.md, "The
@@ -121,16 +122,19 @@ entries are written.
   through a pointer (`characterMenu->SetOwner( this )`, the pointer an earlier call got as `this`) WAW-aliases the
   stores of two NiPoint3 locals passed by address later in the same block, which lifts it one height level into a
   tie retail doesn't have; with the locals and their call in a block that doesn't enclose the earlier call (a bare
-  inner block, or the rest of the branch braced) the edges go and the function is exact. The block is the lever;
-  braces with no evidence (no EH state, no sibling) are MATCH-PENDING, so the card records it *(open)*. **height**: compare the two longest paths schedwant prints:
+  inner block, or the rest of the branch braced) the edges go. A bare block has no evidence and is MATCH-PENDING:
+  the two points built as temporaries in the call drop the same edges and are ordinary source, which closed it. Try
+  temporaries, an `else` arm or a loop body wherever a bare block helps. **height**: compare the two longest paths schedwant prints:
   where they join and which edge the rival's path has more says what retail's graph lacked (a value used again
   later, a chain through a store). **latency** with an op 0x162 node on the chain: drop it first (the member read
-  directly instead of through an accessor, no single-use float local); when `drop` isn't in the found list (as in
-  every x87 case of the open set), no accessor spelling closes it: park on the edge it names. The edge is the
+  directly instead of through an accessor, no single-use float local); when `drop` isn't in the found list, no accessor spelling closes it; try
+  a tuple without code at the store instead: one pair of parentheses around the one call or product whose float is stored
+  (ObjectClass::GetRelativePositionInfo, TractorBeamShape::SetDirection), the accessor returning `( x )`
+  (OptimizedFireScript::ShouldFirePhasers), or both operands in locals (above); all pending. Several such groupings in one
+  function only steer and are refused. The edge is the
   store's own: every edge into an `fstp` carries one cycle more than into an x87 operation (scratch probe with the
   traced graph: fld -> fstp 2, fmul/fadd -> fstp 4, push or `add esp` -> `fstp [esp]` 2, against fld -> fmul 1,
-  fsub -> fsub 3), and the open latency cases (ShouldFirePhasers, TractorBeamShape::SetDirection,
-  GetRelativePositionInfo, TGTextButton::TileFrame's two edges) all need exactly that cycle gone. Neither a
+  fsub -> fsub 3), and these latency cases all needed exactly that cycle gone. Neither a
   processor-model flag nor another build of the compiler gives that edge retail's latency: on the nine units of
   the open x87 cases, `/GB` and `/G4` change no byte, `/G6` and the Processor Pack back end lose a third to two
   thirds of each unit's matches, SP4 changes nothing and RTM only loses, and none makes its function exact.
@@ -138,9 +142,7 @@ entries are written.
   more or less before the 81-tuple cut (the entry below on the cap); a float parenthesis that only moves the cut is
   a carrier. **input**: move the statement that emits the moved node and trace the variant with
   `schedwant --trial <variant.cpp>` (it says whether the first diverging pair now goes in retail's order) before
-  compiling sets of them with trial.py. Examples on the cards of PlacementEditor::CreateSaveDialog (tie),
-  TriShapeOrientedParticles' constructor (memory), ShieldClass::ReadUpdateState (height), STButton::JustifyText
-  (latency), PhaserGraphic::Start (cut81), STMissionLog's constructor (input), all *(open)*.
+  compiling sets of them with trial.py. Examples on the cards of TriShapeOrientedParticles' constructor (memory), ShieldClass::ReadUpdateState (height), PhaserGraphic::Start (cut81), STMissionLog's constructor (input), all exact since.
 - **Register allocation** (ESI/EDI swapped, a result kept in a different register) and **frame slot order** of two
   temporaries: run `tools/framemap.py <addr>` first. A reading of "frame and callee-saved registers agree" means the
   difference is in scratch registers, the schedule or an expression, and declaration order is not the lever; other
@@ -168,11 +170,9 @@ entries are written.
 - **One x87 component flipping in an inlined NiPoint3 sum through two pointers follows a count of the function's own
   locals declared before the expression, period 8:** file-scope declarations don't move it, so `ctxscan` is blind to
   it; locals after the expression and unused ints don't count. Probe with k unused `const NiPoint3 &` locals above
-  the statement in a scratch copy; a window that lands is a lead to a real local the original had, never kept as a
-  dummy (PhaserBank::Fire: exact for k mod 8 = 1-6, wherever the extra local sits before the statement; it matched
-  with a named `WeaponSystem *system` for its cast, by the user's ruling, the doubt written at the code: the bytes fix
-  only the count, and the siblings and the demo build don't pick a local; WeaponHitEvent::GetWorldHitPoint: exact only
-  at k = 4 *(open)*). The source path length doesn't move VC6's state (0-40 extra characters flat at two window edges; no /Gi here).
+  the statement in a scratch copy; a window that lands is a lead, never kept as a dummy, and it need not be a local:
+  both examples closed with none added (PhaserBank::Fire calls through the cast parent in place, as its sibling
+  weapons do; WeaponHitEvent::GetWorldHitPoint returns early through a guard clause). The source path length doesn't move VC6's state (0-40 extra characters flat at two window edges; no /Gi here).
 - **Before reading a declaration-count flip, put the unit's definitions in retail's address order:** a string
   literal is numbered at its first use in the unit, so a function defined out of order moves the numbers of every
   string first used after it. PyEmbed::SaveModuleState matched once 0x6FA2F0-0x6FAFB0 were in address order
@@ -219,8 +219,8 @@ entries are written.
   above. Retail's unit saw a different count (its headers declared what ours don't, or the reverse); the state
   can't be steered honestly short of headers whose declarations are retail's, entity for entity. Dummy declarations
   that land a window are a fakematch. The mechanism is narrow: of the open register walls at 95 or more when it was
-  measured, only SaveModuleState had a state that a count reaches (MultiplayerWindow::BuildMissionMenu flips between
-  two wrong states); the NiTListBlock operand order below and the inline-budget flips (Editor::HighlightNode,
+  measured, only SaveModuleState had a state that a count reaches (MultiplayerWindow::BuildMissionMenu flipped too, until
+  its own source was corrected); the NiTListBlock operand order below and the inline-budget flips (Editor::HighlightNode,
   MetaNebula::CreateExterior) don't move with the count. A function whose bytes change when only another part of
   the unit changes: probe it with dummy externs above its definition (`tools/ctxscan.py <addr>`, scratch copies
   only) and read the pair with `tools/c2imm.py` before bisecting a header diff. A flip that moves with the checkout
@@ -228,6 +228,11 @@ entries are written.
   both states) is another, address-dependent mechanism *(open)*. Park it with a card; a lost match is accepted only under the
   declaration-sensitive rulings (AGENTS.md, Policies), and restored only by a real declaration or include with its
   evidence, never by tuning headers. Build the whole tree before keeping an include added to a widely included header.
+- **Header changes that each cost the same declaration-sensitive match can leave it exact together,** since the symbol count only
+  has to land in a window again: OBBForest's GetBox, its SetCallback and MetaVolumePool's GetVolumes with the builder's SetGrid keep
+  OptimizedSelectTarget's constructor (0x4888A0) one at a time and all three together, and lose it two at a time. A header lead
+  refused only for a match it cost is worth another measurement when other headers have moved, alone and with the leads waiting
+  beside it (NiQuaternion's lineage setters came back so). The headers are chosen on their own evidence, never to reach a count.
 - **The declaration count is not what holds the register walls:** `ctxscan` over every open register-wall function
   (392, k = 0..63, above the definition and at the top of the file) found more than one byte state in only 7, and an
   exact state in only three, all listed in `config/declaration_sensitive.txt` (PyEmbed::SaveModuleState and
@@ -307,7 +312,7 @@ entries are written.
 - **x87 operand order and scheduling.** `fadd`/ `fsub`/ `fmul` operand order, where a spill lands, whether a value
   stays on the FPU stack. Try the levers of "x87 operand order" (x87.md) and a named local once; then park. A stray FPU
   value ( `fld a; fld b; fadd st(1) ... fstp st(0)` against retail's `fld a; fadd b`) is the same residue
-  (STToggle::GetDesiredSize *(open)*; STTopLevelMenu::PlaceTitleRow closed with the member read into a named local
+  (STToggle::GetDesiredSize; STTopLevelMenu::PlaceTitleRow closed with the member read into a named local
   `top`, a copy retail shows as its own instruction: x87.md). An x-only flip in a commutative `a + b` (retail
   `fld right; fadd left`) survives every operand-order spelling tried (PlaceByDirectionMode::GetLookAtPosition's
   `position += fraction * movement` *(open)*) but moves with the numbering before it (x87.md, "A flip on the x
@@ -331,8 +336,10 @@ entries are written.
   STFileMenu::Refresh). A value that comes through two inline levels (or a named copy) is copied with fld/fstp:
   IsDisabled, AddPower and RoundToPixels are exact through an invented second level (a named local inside the
   accessor), marked `(invented)`; the copy is retail's own instruction, so they count as MATCH (docs/rulings.md,
-  "Invented helpers and invented text"); the rest are open (STFileMenu::Refresh). fld/fstp argument pushes into a call whose value is returned suggest the original had no `return`
-  there (the CreateFromTheme functions; an inference).
+  "Invented helpers and invented text"). In a function with a destructor object only `return ( x );` or two levels give
+  the copy (x87.md, "Three kinds of float accessor"; EngPowerCtrl::HandlePowerChange). fld/fstp argument
+  pushes into a call whose value is returned are such accessors too, not a missing `return`: the three CreateFromTheme
+  functions are exact with `return Create( ... )` and TGUITheme's scale getters returning `( x )`.
 
 ### Walls that are bounded: control flow
 
@@ -370,3 +377,6 @@ entries are written.
   load, so a binary search over it compiles to "the first probe hits" (`dec; js; sar`) with neither the key nor the
   element read. Retail's unreferenced TGSortedList<TGNetPlayer,int> overloads at 0x401880-0x401D50 have that shape:
   a body that reads none of its arguments needn't compare against a constant.
+- **A count-sensitive function can be so in the original: compare the demo's copy** (stbcdemo.exe). OptimizedSelectTarget's
+  constructor differs between the demo and retail in two swapped reloads only (0x488AD9, 0x488ADD), which are our two
+  states, so its source is right in both and no stable spelling is the original's.

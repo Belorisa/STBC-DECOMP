@@ -96,10 +96,6 @@ public:
 	virtual bool		FindBoxIntersections( NiTriShape *shape, const NiBox &box, NiTArray<TriCollection *> &lists, int depth,
 								Damage *callback, TriShapeInfo *&piece );
 
-	// the subnodes, NULL in a leaf (invented names)
-	OBBNode *			GetLeft( void ) const { return left; }
-	OBBNode *			GetRight( void ) const { return right; }
-
 protected:
 	// A triangle and the distance of its centroid along the box's longest
 	// axis, sorted to split a node's triangles in half. 8 bytes:
@@ -170,6 +166,10 @@ protected:
 	NiPoint3			center;				// 0x04
 	NiPoint3			axis[3];			// 0x10 unit length
 	float				extent[3];			// 0x34 half extents along the axes
+
+public:
+	// the subnodes, NULL in a leaf (invented names); OBBLeaf reads another
+	// node's directly (the pair test, 0x46A420)
 	OBBNode *			left;				// 0x40 owned subnode (invented name)
 	OBBNode *			right;				// 0x44 owned subnode (invented name)
 };

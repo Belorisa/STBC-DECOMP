@@ -34,8 +34,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x005284b0 _$E492
-// FUNCTION: STBC 0x005284d0 _$E491
+// FUNCTION: STBC 0x005284b0 _$E491
+// FUNCTION: STBC 0x005284d0 _$E490
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x005270a0 _$E40
@@ -66,128 +66,128 @@
 // FUNCTION: STBC 0x00527ec0 _$E201
 // FUNCTION: STBC 0x00527ed0 _$E209
 // FUNCTION: STBC 0x00527ee0 _$E208
-// FUNCTION: STBC 0x00527ef0 _$E309
-// FUNCTION: STBC 0x00527f00 _$E308
-// FUNCTION: STBC 0x00527f10 _$E313
-// FUNCTION: STBC 0x00527f20 _$E312
+// FUNCTION: STBC 0x00527ef0 _$E308
+// FUNCTION: STBC 0x00527f00 _$E307
+// FUNCTION: STBC 0x00527f10 _$E312
+// FUNCTION: STBC 0x00527f20 _$E311
 // FUNCTION: STBC 0x00527f30 _$E112
 // FUNCTION: STBC 0x00527f40 _$E111
-// FUNCTION: STBC 0x00527f50 _$E298
-// FUNCTION: STBC 0x00527f60 _$E297
-// FUNCTION: STBC 0x00527f70 _$E302
-// FUNCTION: STBC 0x00527f80 _$E301
-// FUNCTION: STBC 0x00527f90 _$E325
-// FUNCTION: STBC 0x00527fa0 _$E324
-// FUNCTION: STBC 0x00527fb0 _$E332
-// FUNCTION: STBC 0x00527fc0 _$E331
-// FUNCTION: STBC 0x00527fd0 _$E372
-// FUNCTION: STBC 0x00527fe0 _$E371
-// FUNCTION: STBC 0x00527ff0 _$E378
-// FUNCTION: STBC 0x00528000 _$E377
-// FUNCTION: STBC 0x00528010 _$E317
-// FUNCTION: STBC 0x00528020 _$E316
-// FUNCTION: STBC 0x00528030 _$E321
-// FUNCTION: STBC 0x00528040 _$E320
-// FUNCTION: STBC 0x00528050 _$E336
-// FUNCTION: STBC 0x00528060 _$E335
-// FUNCTION: STBC 0x00528070 _$E340
-// FUNCTION: STBC 0x00528080 _$E339
-// FUNCTION: STBC 0x00528090 _$E344
-// FUNCTION: STBC 0x005280a0 _$E343
-// FUNCTION: STBC 0x005280b0 _$E348
-// FUNCTION: STBC 0x005280c0 _$E347
-// FUNCTION: STBC 0x005280d0 _$E352
-// FUNCTION: STBC 0x005280e0 _$E351
-// FUNCTION: STBC 0x005280f0 _$E356
-// FUNCTION: STBC 0x00528100 _$E355
-// FUNCTION: STBC 0x00528110 _$E360
-// FUNCTION: STBC 0x00528120 _$E359
-// FUNCTION: STBC 0x00528130 _$E364
-// FUNCTION: STBC 0x00528140 _$E363
+// FUNCTION: STBC 0x00527f50 _$E297
+// FUNCTION: STBC 0x00527f60 _$E296
+// FUNCTION: STBC 0x00527f70 _$E301
+// FUNCTION: STBC 0x00527f80 _$E300
+// FUNCTION: STBC 0x00527f90 _$E324
+// FUNCTION: STBC 0x00527fa0 _$E323
+// FUNCTION: STBC 0x00527fb0 _$E331
+// FUNCTION: STBC 0x00527fc0 _$E330
+// FUNCTION: STBC 0x00527fd0 _$E371
+// FUNCTION: STBC 0x00527fe0 _$E370
+// FUNCTION: STBC 0x00527ff0 _$E377
+// FUNCTION: STBC 0x00528000 _$E376
+// FUNCTION: STBC 0x00528010 _$E316
+// FUNCTION: STBC 0x00528020 _$E315
+// FUNCTION: STBC 0x00528030 _$E320
+// FUNCTION: STBC 0x00528040 _$E319
+// FUNCTION: STBC 0x00528050 _$E335
+// FUNCTION: STBC 0x00528060 _$E334
+// FUNCTION: STBC 0x00528070 _$E339
+// FUNCTION: STBC 0x00528080 _$E338
+// FUNCTION: STBC 0x00528090 _$E343
+// FUNCTION: STBC 0x005280a0 _$E342
+// FUNCTION: STBC 0x005280b0 _$E347
+// FUNCTION: STBC 0x005280c0 _$E346
+// FUNCTION: STBC 0x005280d0 _$E351
+// FUNCTION: STBC 0x005280e0 _$E350
+// FUNCTION: STBC 0x005280f0 _$E355
+// FUNCTION: STBC 0x00528100 _$E354
+// FUNCTION: STBC 0x00528110 _$E359
+// FUNCTION: STBC 0x00528120 _$E358
+// FUNCTION: STBC 0x00528130 _$E363
+// FUNCTION: STBC 0x00528140 _$E362
 // FUNCTION: STBC 0x00528150 _$E117
 // FUNCTION: STBC 0x00528160 _$E116
-// FUNCTION: STBC 0x00528170 _$E368
-// FUNCTION: STBC 0x00528180 _$E367
+// FUNCTION: STBC 0x00528170 _$E367
+// FUNCTION: STBC 0x00528180 _$E366
 // FUNCTION: STBC 0x00528190 _$E122
 // FUNCTION: STBC 0x005281a0 _$E121
-// FUNCTION: STBC 0x005281b0 _$E382
-// FUNCTION: STBC 0x005281c0 _$E381
-// FUNCTION: STBC 0x005281d0 _$E386
-// FUNCTION: STBC 0x005281e0 _$E385
-// FUNCTION: STBC 0x005281f0 _$E390
-// FUNCTION: STBC 0x00528200 _$E389
-// FUNCTION: STBC 0x00528210 _$E394
-// FUNCTION: STBC 0x00528220 _$E393
+// FUNCTION: STBC 0x005281b0 _$E381
+// FUNCTION: STBC 0x005281c0 _$E380
+// FUNCTION: STBC 0x005281d0 _$E385
+// FUNCTION: STBC 0x005281e0 _$E384
+// FUNCTION: STBC 0x005281f0 _$E389
+// FUNCTION: STBC 0x00528200 _$E388
+// FUNCTION: STBC 0x00528210 _$E393
+// FUNCTION: STBC 0x00528220 _$E392
 // FUNCTION: STBC 0x00528230 _$E131
 // FUNCTION: STBC 0x00528240 _$E130
-// FUNCTION: STBC 0x00528250 _$E398
-// FUNCTION: STBC 0x00528260 _$E397
-// FUNCTION: STBC 0x00528270 _$E402
-// FUNCTION: STBC 0x00528280 _$E401
-// FUNCTION: STBC 0x00528290 _$E406
-// FUNCTION: STBC 0x005282a0 _$E405
+// FUNCTION: STBC 0x00528250 _$E397
+// FUNCTION: STBC 0x00528260 _$E396
+// FUNCTION: STBC 0x00528270 _$E401
+// FUNCTION: STBC 0x00528280 _$E400
+// FUNCTION: STBC 0x00528290 _$E405
+// FUNCTION: STBC 0x005282a0 _$E404
 // FUNCTION: STBC 0x005282b0 _$E137
 // FUNCTION: STBC 0x005282c0 _$E136
 // FUNCTION: STBC 0x005282d0 _$E142
 // FUNCTION: STBC 0x005282e0 _$E141
 // FUNCTION: STBC 0x005282f0 _$E152
 // FUNCTION: STBC 0x00528300 _$E151
-// FUNCTION: STBC 0x00528310 _$E410
-// FUNCTION: STBC 0x00528320 _$E409
+// FUNCTION: STBC 0x00528310 _$E409
+// FUNCTION: STBC 0x00528320 _$E408
 // FUNCTION: STBC 0x00528330 _$E157
 // FUNCTION: STBC 0x00528340 _$E156
-// FUNCTION: STBC 0x00528350 _$E414
-// FUNCTION: STBC 0x00528360 _$E413
-// FUNCTION: STBC 0x00528370 _$E418
-// FUNCTION: STBC 0x00528380 _$E417
+// FUNCTION: STBC 0x00528350 _$E413
+// FUNCTION: STBC 0x00528360 _$E412
+// FUNCTION: STBC 0x00528370 _$E417
+// FUNCTION: STBC 0x00528380 _$E416
 // FUNCTION: STBC 0x00528390 _$E162
 // FUNCTION: STBC 0x005283a0 _$E161
-// FUNCTION: STBC 0x005283b0 _$E422
-// FUNCTION: STBC 0x005283c0 _$E421
+// FUNCTION: STBC 0x005283b0 _$E421
+// FUNCTION: STBC 0x005283c0 _$E420
 // FUNCTION: STBC 0x005283d0 _$E147
 // FUNCTION: STBC 0x005283e0 _$E146
-// FUNCTION: STBC 0x005283f0 _$E426
-// FUNCTION: STBC 0x00528400 _$E425
-// FUNCTION: STBC 0x00528410 _$E430
-// FUNCTION: STBC 0x00528420 _$E429
+// FUNCTION: STBC 0x005283f0 _$E425
+// FUNCTION: STBC 0x00528400 _$E424
+// FUNCTION: STBC 0x00528410 _$E429
+// FUNCTION: STBC 0x00528420 _$E428
 // FUNCTION: STBC 0x00528430 _$E167
 // FUNCTION: STBC 0x00528440 _$E166
 // FUNCTION: STBC 0x00528450 _$E172
 // FUNCTION: STBC 0x00528460 _$E171
-// FUNCTION: STBC 0x00528470 _$E434
-// FUNCTION: STBC 0x00528480 _$E433
-// FUNCTION: STBC 0x00528490 _$E438
-// FUNCTION: STBC 0x005284a0 _$E437
-// FUNCTION: STBC 0x005284e0 _$E442
-// FUNCTION: STBC 0x005284f0 _$E441
-// FUNCTION: STBC 0x00528500 _$E446
-// FUNCTION: STBC 0x00528510 _$E445
-// FUNCTION: STBC 0x00528520 _$E450
-// FUNCTION: STBC 0x00528530 _$E449
-// FUNCTION: STBC 0x00528540 _$E454
-// FUNCTION: STBC 0x00528550 _$E453
-// FUNCTION: STBC 0x00528560 _$E458
-// FUNCTION: STBC 0x00528570 _$E457
-// FUNCTION: STBC 0x00528580 _$E462
-// FUNCTION: STBC 0x00528590 _$E461
+// FUNCTION: STBC 0x00528470 _$E433
+// FUNCTION: STBC 0x00528480 _$E432
+// FUNCTION: STBC 0x00528490 _$E437
+// FUNCTION: STBC 0x005284a0 _$E436
+// FUNCTION: STBC 0x005284e0 _$E441
+// FUNCTION: STBC 0x005284f0 _$E440
+// FUNCTION: STBC 0x00528500 _$E445
+// FUNCTION: STBC 0x00528510 _$E444
+// FUNCTION: STBC 0x00528520 _$E449
+// FUNCTION: STBC 0x00528530 _$E448
+// FUNCTION: STBC 0x00528540 _$E453
+// FUNCTION: STBC 0x00528550 _$E452
+// FUNCTION: STBC 0x00528560 _$E457
+// FUNCTION: STBC 0x00528570 _$E456
+// FUNCTION: STBC 0x00528580 _$E461
+// FUNCTION: STBC 0x00528590 _$E460
 // FUNCTION: STBC 0x005285a0 _$E177
 // FUNCTION: STBC 0x005285b0 _$E176
-// FUNCTION: STBC 0x005285c0 _$E466
-// FUNCTION: STBC 0x005285d0 _$E465
+// FUNCTION: STBC 0x005285c0 _$E465
+// FUNCTION: STBC 0x005285d0 _$E464
 // FUNCTION: STBC 0x005285e0 _$E182
 // FUNCTION: STBC 0x005285f0 _$E181
 // FUNCTION: STBC 0x00528600 _$E187
 // FUNCTION: STBC 0x00528610 _$E186
-// FUNCTION: STBC 0x00528620 _$E470
-// FUNCTION: STBC 0x00528630 _$E469
-// FUNCTION: STBC 0x00528640 _$E475
-// FUNCTION: STBC 0x00528650 _$E474
-// FUNCTION: STBC 0x00528660 _$E252
-// FUNCTION: STBC 0x00528670 _$E251
+// FUNCTION: STBC 0x00528620 _$E469
+// FUNCTION: STBC 0x00528630 _$E468
+// FUNCTION: STBC 0x00528640 _$E474
+// FUNCTION: STBC 0x00528650 _$E473
+// FUNCTION: STBC 0x00528660 _$E251
+// FUNCTION: STBC 0x00528670 _$E250
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x00525590 _$E484
-// FUNCTION: STBC 0x005255a0 _$E483
+// FUNCTION: STBC 0x00525590 _$E483
+// FUNCTION: STBC 0x005255a0 _$E482
 
 // DATA: STBC 0x008e2ffc
 float DEFAULT_ST_INDENT_HORIZ = 0.003f;
@@ -209,20 +209,20 @@ int STMenu::colorStates[2][2][2][2] = {
 };
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00526760 _$E284
-// FUNCTION: STBC 0x00526770 _$E281
-// FUNCTION: STBC 0x00526780 _$E283
-// FUNCTION: STBC 0x00526790 _$E282
-// FUNCTION: STBC 0x005267a0 _$E290
-// FUNCTION: STBC 0x005267b0 _$E287
-// FUNCTION: STBC 0x005267c0 _$E289
-// FUNCTION: STBC 0x005267d0 _$E288
+// FUNCTION: STBC 0x00526760 _$E283
+// FUNCTION: STBC 0x00526770 _$E280
+// FUNCTION: STBC 0x00526780 _$E282
+// FUNCTION: STBC 0x00526790 _$E281
+// FUNCTION: STBC 0x005267a0 _$E289
+// FUNCTION: STBC 0x005267b0 _$E286
+// FUNCTION: STBC 0x005267c0 _$E288
+// FUNCTION: STBC 0x005267d0 _$E287
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00525510 _$E481
-// FUNCTION: STBC 0x00525520 _$E477
-// FUNCTION: STBC 0x00525530 _$E480
-// FUNCTION: STBC 0x00525540 _$E478
+// FUNCTION: STBC 0x00525510 _$E480
+// FUNCTION: STBC 0x00525520 _$E476
+// FUNCTION: STBC 0x00525530 _$E479
+// FUNCTION: STBC 0x00525540 _$E477
 // DATA: STBC 0x009891a0
 TGEventHandlerTable STMenu::classHandlers;
 
@@ -508,14 +508,12 @@ caps; an open menu adds the sub pane below and is at least as wide.
 */
 // FUNCTION: STBC 0x00525e50
 void STMenu::GetDesiredSize( NiPoint2 *size ) {
-	// MATCH-PENDING: R17, the end cap's height is named in a single-use local only so its load precedes the size pointer's (the scheduler's tie on input order, tools/c2order.py); no evidence shows the local, and a reference or a pointer copy for size don't give the order
 	TGUIObject *text = TGPane::Cast( TGPane::GetNthChild( STMENU_TITLE_PANE ) )->GetFirstChild();
 	TGUIObject *leftEndCap = TGPane::GetNthChild( STMENU_LEFT_END_CAP );
 	// The right end cap is fetched, but the left one is counted twice.
 	TGUIObject *rightEndCap = TGPane::GetNthChild( STMENU_RIGHT_END_CAP );
 	TGUIObject *marker = TGPane::GetNthChild( STMENU_MARKER );
-	float height = leftEndCap->GetHeight();
-	size->y = height;
+	size->y = leftEndCap->GetHeight();
 	// the end caps' doubling is a double product: with 2.0f on both doubled terms
 	// VC6 factors them into ( width + MARKER_INDENT_HORIZ ) * 2, which retail doesn't
 	size->x = leftEndCap->GetWidth() * 2.0 + marker->GetWidth() + text->GetWidth()
@@ -640,7 +638,6 @@ can close.
 ================
 */
 // FUNCTION: STBC 0x00526120
-// PARKED: complete; residue is FPU stack scheduling of the height and scale temporaries
 void STMenu::SizeTitleRow( void ) {
 	TGPane *subPane = GetSubPane();
 	TGUIObject *text = TGPane::Cast( TGPane::GetNthChild( STMENU_TITLE_PANE ) )->GetFirstChild();
@@ -671,7 +668,11 @@ void STMenu::SizeTitleRow( void ) {
 	float parentWidth = parent->GetWidth();
 	float titleBarWidth = parentWidth - leftEndCap->GetWidth() - MARKER_INDENT_HORIZ * 2.0f - marker->GetWidth() - rightEndCap->GetWidth();
 	titleBar->Resize( titleBarWidth, height, false );
-	titlePane->Resize( ( IsUseEndCapSpace() == true ? rightEndCap->GetWidth() + titleBarWidth : titleBarWidth ) - DEFAULT_ST_INDENT_HORIZ, height, false );
+	if ( IsUseEndCapSpace() == true ) {
+		titlePane->Resize( rightEndCap->GetWidth() + titleBarWidth - DEFAULT_ST_INDENT_HORIZ, height, false );
+	} else {
+		titlePane->Resize( titleBarWidth - DEFAULT_ST_INDENT_HORIZ, height, false );
+	}
 	if ( !IsOpened() ) {
 		TGUIObject::Resize( parentWidth, titleBar->GetHeight(), false );
 		openedArrow->SetNotVisible( false );
@@ -707,7 +708,6 @@ no arrow; the sub pane shows while the menu is open.
 ================
 */
 // FUNCTION: STBC 0x00526480
-// PARKED: complete; the bounds read into named locals load straight from the objects as retail; residue: the title pane and text swap frame slots, the title pane y keeps its loads on the FPU, and retail places the marker's SetNotVisible arm out of line
 void STMenu::PlaceTitleRow( void ) {
 	if ( parent == NULL ) {
 		return;
@@ -726,38 +726,35 @@ void STMenu::PlaceTitleRow( void ) {
 	marker->SetPosition( leftEndCap->GetRight() + MARKER_INDENT_HORIZ, 0.0f, false );
 	titleBar->SetPosition( marker->GetRight() + MARKER_INDENT_HORIZ, 0.0f, false );
 	rightEndCap->SetPosition( titleBar->GetRight(), 0.0f, false );
-	// STTopLevelMenu::PlaceTitleRow names the title bar's left the same way
-	float left = titleBar->GetLeft();
-	titlePane->SetPosition( left + DEFAULT_ST_INDENT_HORIZ, ( titleBar->GetHeight() - text->GetHeight() ) * 0.5f + titleBar->GetTop(), false );
+	titlePane->SetPosition( titleBar->GetLeft() + DEFAULT_ST_INDENT_HORIZ, ( ( titleBar->GetHeight() - text->GetHeight() ) * 0.5f ) + titleBar->GetTop(), false );
 	float arrowOffset = GetArrowOffsetX( false );
-	float capWidth = leftEndCap->GetWidth();
-	float capLeft = leftEndCap->GetLeft();
-	openedArrow->SetPosition( capWidth * arrowOffset + capLeft,
+	openedArrow->SetPosition( leftEndCap->GetWidth() * arrowOffset + leftEndCap->GetLeft(),
 			( leftEndCap->GetBottom() + leftEndCap->GetTop() - openedArrow->GetHeight() ) * 0.5f, false );
-	float arrowLeft = openedArrow->GetLeft();
-	float arrowTop = openedArrow->GetTop();
-	closedArrow->SetPosition( arrowLeft, arrowTop, false );
+	closedArrow->SetPosition( openedArrow->GetLeft(), openedArrow->GetTop(), false );
 
 	TGRect clientArea = GetClientArea();
-	// Retail copies the top through fld/fstp into its argument slot and the
-	// left with integer moves: the copy level of this named local (the same in
-	// STMenu::PlaceTitleRow and STTopLevelMenu::PlaceTitleRow).
-	float top = clientArea.top;
-	subPane->SetPosition( clientArea.left, top, false );
+	subPane->SetPosition( clientArea.GetLeft(), clientArea.GetTop(), false );
 	leftEndCap->SetVisible( false );
 	rightEndCap->SetVisible( false );
 	if ( IsInTrueFocusPath() ) {
 		marker->SetVisible( true );
 		marker->SetColor( &g_kSTButtonMarkerDefault );
 	} else {
+		bool visible = false;
 		STStylizedWindow *window = GetContainingWindow();
-		TGUIObject *focus;
-		if ( window != NULL && !window->IsInTrueFocusPath() && ( focus = window->GetFocusLeaf() ) != NULL
-				&& ( focus->HasAncestor( this ) || focus == this ) ) {
+		TGUIObject *focus = NULL;
+		if ( window != NULL && !window->IsInTrueFocusPath() ) {
+			focus = window->GetFocusLeaf();
+		}
+		if ( focus != NULL && ( focus->HasAncestor( this ) || focus == this ) ) {
 			marker->SetColor( &g_kSTButtonMarkerGray );
-			marker->SetVisible( true );
+			visible = true;
 		} else {
 			marker->SetNotVisible( false );
+		}
+		// MATCH-PENDING: R17, the marker is shown by a second test of `visible`: only the block order shows it (retail lays the SetNotVisible arm out of line, 0x526719, because its exit jumps past that test; both calls in the gray arm 96.5)
+		if ( visible ) {
+			marker->SetVisible( true );
 		}
 	}
 	if ( GetNumChildren() == 0 ) {
@@ -781,7 +778,6 @@ and updates the menus in it.
 ================
 */
 // FUNCTION: STBC 0x005267e0
-// PARKED: complete; retail pushes the sub pane height before calling the indent, the compiler spills it first
 void STMenu::Resize( float width, float height, bool layout ) {
 	TGWindow::Resize( width, height, false );
 	TGPane *subPane = GetSubPane();

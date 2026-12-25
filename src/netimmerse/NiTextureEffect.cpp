@@ -324,7 +324,6 @@ filter and once after the clamp mode (a quirk of the original).
 ================
 */
 // FUNCTION: STBC 0x8096F0
-// PARKED: inline budget: retail calls SetAtGrow (0x7DDDF0) out of line for the coordinate mode's Add and expands the repeated texture type's; this build does the reverse
 void NiTextureEffect::GetViewerStrings( NiTArray<char *> *strings ) {
 	NiDynamicEffect::GetViewerStrings( strings );
 	strings->Add( NiGetViewerString( rtti.GetName() ) );

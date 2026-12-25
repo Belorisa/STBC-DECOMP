@@ -271,6 +271,18 @@ DamageVoxelGrid::DamageVoxelGrid( const unsigned char *source, const unsigned sh
 
 /*
 ================
+CellMiddle
+
+The middle of a cell along one axis, in cells (invented: only CreateLines'
+schedule shows that the half is added in an inline).
+================
+*/
+static inline float CellMiddle( unsigned short cell ) {
+	return cell + 0.5f;
+}
+
+/*
+================
 DamageVoxelGrid::CreateLines
 
 Three crossed diagonals inside each set cell, half a cell long, and the
@@ -279,8 +291,8 @@ A vertex's flag joins it to the next one (invented name).
 ================
 */
 // FUNCTION: STBC 0x004c5d00
-// PARKED: schedule: the cell body's first region sits at the 81-tuple cap and retail's cut falls one tuple elsewhere (the fifth connect store before its inc); parentheses, statement order, offset locals and the cellCenter spellings tried
 NiAVObject *DamageVoxelGrid::CreateLines( const NiColor *color ) {
+	// MATCH-PENDING: R17, the inline CellMiddle is invented: only the schedule shows it (retail 0x4C5FB7 stores the fifth connect flag before the count goes up, where a scheduling region is cut)
 	unsigned int setCells = 0;
 	unsigned short x, y, z;
 	for ( z = 0; z < size[2]; z++ ) {
@@ -302,8 +314,8 @@ NiAVObject *DamageVoxelGrid::CreateLines( const NiColor *color ) {
 		for ( y = 0; y < size[1]; y++ ) {
 			for ( x = 0; x < size[0]; x++ ) {
 				if ( cells.IsSet( GetIndex( x, y, z ) ) ) {
-					NiPoint3 cellCenter( ( x + 0.5f ) * cellSize + origin.x, ( y + 0.5f ) * cellSize + origin.y,
-										 ( z + 0.5f ) * cellSize + origin.z );
+					NiPoint3 cellCenter( CellMiddle( x ) * cellSize + origin.x, CellMiddle( y ) * cellSize + origin.y,
+										 CellMiddle( z ) * cellSize + origin.z );
 					float half = cellSize * 0.25f;
 					vertices[n] = cellCenter - NiPoint3( half, half, half );
 					connect[n++] = true;

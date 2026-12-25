@@ -152,10 +152,11 @@ public:
 	STMenu *		GetResolutionMenu( void );
 	void			ResetToggles( void );
 	// Empties the menu and gives it one sub pane of its size; unreferenced
-	// (invented name).
-	void			Unknown5547F0( void );
+	// (name invented).
+	void			ResetContents( void );
 	// Reloads and unloads the options strings with the parent detached;
-	// unreferenced (invented name).
+	// unreferenced. TODO identity: the net effect (the menu made the open
+	// one, the strings' count unchanged) shows no purpose to name it by.
 	void			Unknown554880( void );
 	// Sets the size and colour depth toggles from the current mode and what
 	// the device can do; nothing without a menu (invented name).

@@ -617,11 +617,7 @@ void NiParticleSystemController::SpawnParticle( const Particle &parent ) {
 		if ( sizes ) {
 			sizes[numParticles] = growFade;
 		} else if ( particleNodes[numParticles] ) {
-			if ( growFade > 0.0f ) {
-				particleNodes[numParticles]->SetScale( growFade );
-			} else {
-				particleNodes[numParticles]->SetScale( -growFade );
-			}
+			particleNodes[numParticles]->SetScale( growFade );
 		}
 	}
 
@@ -710,7 +706,6 @@ emitted, each one aged by the part of the step it has lived.
 ================
 */
 // FUNCTION: STBC 0x7B0330
-// PARKED: schedule: the spread-3 speed scaling of x and z is grouped ( random term * speed ) before the velocity, retail's order (stock 3.1, tms, multiplies the velocity first: Totally Games regrouped it); y in the stock text already sorts speed first here; the x statement's two op162 tuples put the 81-tuple region cut after z's lea ecx (retail's cut is one tuple later: mov edx, [esi+0xbc] joins z's fild), so z's address loads come after NiSymmetricRandom's subtraction; no spelling keeps x's order with one tuple fewer; the body follows AnimOnly's debug copy 0x49F6FF statement for statement
 void NiParticleSystemController::UpdateParticles( float time ) {
 	float scale;
 	NiPoint3 translate;
@@ -857,10 +852,7 @@ void NiParticleSystemController::UpdateParticles( float time ) {
 			if ( sizes )
 				sizes[i] = growFade;
 			else if ( particleNodes[i] ) {
-				if ( growFade > 0.0f )
-					particleNodes[i]->SetScale( growFade );
-				else
-					particleNodes[i]->SetScale( -growFade );
+				particleNodes[i]->SetScale( growFade );
 			}
 		}
 	}
@@ -914,9 +906,9 @@ void NiParticleSystemController::UpdateParticles( float time ) {
 					velocities[numParticles + i].y *= ( NiUnitRandom() * speedDelta + 1.0f ) * speed;
 					velocities[numParticles + i].z *= ( NiUnitRandom() * speedDelta + 1.0f ) * speed;
 				} else {
-					velocities[numParticles + i].x *= ( ( NiSymmetricRandom() * speedDelta + 1.0f ) * speed );
+					velocities[numParticles + i].x *= ( NiSymmetricRandom() * speedDelta + 1.0f ) * speed;
 					velocities[numParticles + i].y *= ( NiSymmetricRandom() * speedDelta + 1.0f ) * speed;
-					velocities[numParticles + i].z *= ( ( NiSymmetricRandom() * speedDelta + 1.0f ) * speed );
+					velocities[numParticles + i].z *= ( NiSymmetricRandom() * speedDelta + 1.0f ) * speed;
 				}
 			} else {
 				float u, v;
@@ -1026,10 +1018,7 @@ void NiParticleSystemController::UpdateParticles( float time ) {
 			if ( sizes )
 				sizes[numParticles + i] = growFade;
 			else if ( particleNodes[numParticles + i] ) {
-				if ( growFade > 0.0f )
-					particleNodes[numParticles + i]->SetScale( growFade );
-				else
-					particleNodes[numParticles + i]->SetScale( -growFade );
+				particleNodes[numParticles + i]->SetScale( growFade );
 			}
 		}
 	}
@@ -1210,9 +1199,11 @@ objects and the saved particles' objects.
 void NiParticleSystemController::CopyMembers( NiParticleSystemController *dest ) {
 	NiTimeController::CopyMembers( dest );
 
-	if ( colorData ) {
+	// RULE-EXCEPTION: R35, three one-statement tests have no braces: their six
+	// tuples of inline cost expand the DecRefCount in Particle's assignment,
+	// which retail calls out of line
+	if ( colorData )
 		dest->SetColorData( (NiColorData *)colorData->CreateClone() );
-	}
 	dest->SetUnknown10( GetUnknown10() );
 	dest->SetInitialSize( GetInitialSize() );
 	dest->SetSpeed( GetSpeed() );
@@ -1248,12 +1239,10 @@ void NiParticleSystemController::CopyMembers( NiParticleSystemController *dest )
 	dest->SetUnknown20( GetUnknown20() );
 	dest->SetMaxNumParticles( GetMaxNumParticles() );
 
-	if ( forces ) {
+	if ( forces )
 		dest->forces = (NiForce *)forces->Clone();
-	}
-	if ( colliders ) {
+	if ( colliders )
 		dest->colliders = (NiForce *)colliders->Clone();
-	}
 	if ( GetParticleObject() ) {
 		dest->SetParticleObject( (NiNode *)GetParticleObject()->Clone() );
 	}
@@ -1305,7 +1294,6 @@ SaveBinary writes the same way.
 ================
 */
 // FUNCTION: STBC 0x7B2460
-// PARKED: inline budget: the /Od body equals AnimOnly 0x4A20AC; retail calls the fourteenth read (normalJitter) out of line, where this build has a margin of 0 and expands it, and expands the saved particle's NiPointer constructor (4 units short here)
 void NiParticleSystemController::LoadBinary( NiStream &stream ) {
 	NiTimeController::LoadBinary( stream );
 
@@ -1399,7 +1387,6 @@ NiParticleSystemController::LinkObject
 ================
 */
 // FUNCTION: STBC 0x7B2910
-// PARKED: address-mode operand order: retail scales the link index once and reuses it ([esi+ecx]) and forms the saved particle's object address as offset + base
 void NiParticleSystemController::LinkObject( NiStream &stream ) {
 	NiTimeController::LinkObject( stream );
 

@@ -111,17 +111,6 @@ public:
 	// the key times bound the controller's time (Gamebryo lineage name)
 	void					ResetTimeExtrema();
 
-	// drops the keys and restarts the key searches (name invented; the
-	// game's animation code expands it)
-	void					ClearData() {
-								data = 0;
-								lastRotIndex = 0;
-								lastPosIndex = 0;
-								lastScaleIndex = 0;
-								loKeyTime = 0.0f;
-								hiKeyTime = 0.0f;
-							}
-
 	// the first keyframe controller of the object's list, or NULL (name
 	// invented; 0x792C90)
 	static NiKeyframeController *	FindKeyframeController( NiObjectNET *object );

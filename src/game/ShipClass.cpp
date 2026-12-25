@@ -132,8 +132,8 @@
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x005aa5e0 _$E73
 // FUNCTION: STBC 0x005aa5f0 _$E72
-// FUNCTION: STBC 0x005aa600 _$E292
-// FUNCTION: STBC 0x005aa610 _$E291
+// FUNCTION: STBC 0x005aa600 _$E291
+// FUNCTION: STBC 0x005aa610 _$E290
 // FUNCTION: STBC 0x005aa620 _$E77
 // FUNCTION: STBC 0x005aa630 _$E76
 // FUNCTION: STBC 0x005aa640 _$E81
@@ -144,234 +144,234 @@
 // FUNCTION: STBC 0x005aa690 _$E88
 // FUNCTION: STBC 0x005aa6a0 _$E104
 // FUNCTION: STBC 0x005aa6b0 _$E103
-// FUNCTION: STBC 0x005aa6c0 _$E299
-// FUNCTION: STBC 0x005aa6d0 _$E298
-// FUNCTION: STBC 0x005aa6e0 _$E312
-// FUNCTION: STBC 0x005aa6f0 _$E311
+// FUNCTION: STBC 0x005aa6c0 _$E298
+// FUNCTION: STBC 0x005aa6d0 _$E297
+// FUNCTION: STBC 0x005aa6e0 _$E311
+// FUNCTION: STBC 0x005aa6f0 _$E310
 // FUNCTION: STBC 0x005aa700 _$E109
 // FUNCTION: STBC 0x005aa710 _$E108
-// FUNCTION: STBC 0x005aa720 _$E384
-// FUNCTION: STBC 0x005aa730 _$E383
+// FUNCTION: STBC 0x005aa720 _$E383
+// FUNCTION: STBC 0x005aa730 _$E382
 // FUNCTION: STBC 0x005aa740 _$E113
 // FUNCTION: STBC 0x005aa750 _$E112
-// FUNCTION: STBC 0x005aa760 _$E388
-// FUNCTION: STBC 0x005aa770 _$E387
-// FUNCTION: STBC 0x005aa780 _$E395
-// FUNCTION: STBC 0x005aa790 _$E394
-// FUNCTION: STBC 0x005aa7a0 _$E456
-// FUNCTION: STBC 0x005aa7b0 _$E455
-// FUNCTION: STBC 0x005aa7c0 _$E460
-// FUNCTION: STBC 0x005aa7d0 _$E459
-// FUNCTION: STBC 0x005aa7e0 _$E317
-// FUNCTION: STBC 0x005aa7f0 _$E316
-// FUNCTION: STBC 0x005aa800 _$E431
-// FUNCTION: STBC 0x005aa810 _$E430
+// FUNCTION: STBC 0x005aa760 _$E387
+// FUNCTION: STBC 0x005aa770 _$E386
+// FUNCTION: STBC 0x005aa780 _$E394
+// FUNCTION: STBC 0x005aa790 _$E393
+// FUNCTION: STBC 0x005aa7a0 _$E455
+// FUNCTION: STBC 0x005aa7b0 _$E454
+// FUNCTION: STBC 0x005aa7c0 _$E459
+// FUNCTION: STBC 0x005aa7d0 _$E458
+// FUNCTION: STBC 0x005aa7e0 _$E316
+// FUNCTION: STBC 0x005aa7f0 _$E315
+// FUNCTION: STBC 0x005aa800 _$E430
+// FUNCTION: STBC 0x005aa810 _$E429
 // FUNCTION: STBC 0x005aa820 _$E137
 // FUNCTION: STBC 0x005aa830 _$E136
-// FUNCTION: STBC 0x005aa840 _$E584
-// FUNCTION: STBC 0x005aa850 _$E583
-// FUNCTION: STBC 0x005aa860 _$E588
-// FUNCTION: STBC 0x005aa870 _$E587
+// FUNCTION: STBC 0x005aa840 _$E583
+// FUNCTION: STBC 0x005aa850 _$E582
+// FUNCTION: STBC 0x005aa860 _$E587
+// FUNCTION: STBC 0x005aa870 _$E586
 // FUNCTION: STBC 0x005aa880 _$E141
 // FUNCTION: STBC 0x005aa890 _$E140
-// FUNCTION: STBC 0x005aa8a0 _$E592
-// FUNCTION: STBC 0x005aa8b0 _$E591
-// FUNCTION: STBC 0x005aa8c0 _$E615
-// FUNCTION: STBC 0x005aa8d0 _$E614
-// FUNCTION: STBC 0x005aa8e0 _$E606
-// FUNCTION: STBC 0x005aa8f0 _$E605
+// FUNCTION: STBC 0x005aa8a0 _$E591
+// FUNCTION: STBC 0x005aa8b0 _$E590
+// FUNCTION: STBC 0x005aa8c0 _$E614
+// FUNCTION: STBC 0x005aa8d0 _$E613
+// FUNCTION: STBC 0x005aa8e0 _$E605
+// FUNCTION: STBC 0x005aa8f0 _$E604
 // FUNCTION: STBC 0x005aa900 _$E145
 // FUNCTION: STBC 0x005aa910 _$E144
 // FUNCTION: STBC 0x005aa920 _$E152
 // FUNCTION: STBC 0x005aa930 _$E151
-// FUNCTION: STBC 0x005aa940 _$E619
-// FUNCTION: STBC 0x005aa950 _$E618
+// FUNCTION: STBC 0x005aa940 _$E618
+// FUNCTION: STBC 0x005aa950 _$E617
 // FUNCTION: STBC 0x005aa960 _$E156
 // FUNCTION: STBC 0x005aa970 _$E155
 // FUNCTION: STBC 0x005aa980 _$E162
 // FUNCTION: STBC 0x005aa990 _$E161
-// FUNCTION: STBC 0x005aa9a0 _$E623
-// FUNCTION: STBC 0x005aa9b0 _$E622
-// FUNCTION: STBC 0x005aa9c0 _$E692
-// FUNCTION: STBC 0x005aa9d0 _$E691
-// FUNCTION: STBC 0x005aa9e0 _$E695
-// FUNCTION: STBC 0x005aa9f0 _$E694
-// FUNCTION: STBC 0x005aaa00 _$E178
-// FUNCTION: STBC 0x005aaa10 _$E177
-// FUNCTION: STBC 0x005aaa20 _$E652
-// FUNCTION: STBC 0x005aaa30 _$E651
-// FUNCTION: STBC 0x005aaa40 _$E182
-// FUNCTION: STBC 0x005aaa50 _$E181
-// FUNCTION: STBC 0x005aaa60 _$E464
-// FUNCTION: STBC 0x005aaa70 _$E463
-// FUNCTION: STBC 0x005aaa80 _$E668
-// FUNCTION: STBC 0x005aaa90 _$E667
-// FUNCTION: STBC 0x005aaaa0 _$E468
-// FUNCTION: STBC 0x005aaab0 _$E467
-// FUNCTION: STBC 0x005aaac0 _$E472
-// FUNCTION: STBC 0x005aaad0 _$E471
-// FUNCTION: STBC 0x005aaae0 _$E627
-// FUNCTION: STBC 0x005aaaf0 _$E626
-// FUNCTION: STBC 0x005aab00 _$E476
-// FUNCTION: STBC 0x005aab10 _$E475
-// FUNCTION: STBC 0x005aab20 _$E675
-// FUNCTION: STBC 0x005aab30 _$E674
-// FUNCTION: STBC 0x005aab40 _$E210
-// FUNCTION: STBC 0x005aab50 _$E209
-// FUNCTION: STBC 0x005aab60 _$E678
-// FUNCTION: STBC 0x005aab70 _$E677
-// FUNCTION: STBC 0x005aab80 _$E480
-// FUNCTION: STBC 0x005aab90 _$E479
-// FUNCTION: STBC 0x005aaba0 _$E718
-// FUNCTION: STBC 0x005aabb0 _$E717
-// FUNCTION: STBC 0x005aabc0 _$E630
-// FUNCTION: STBC 0x005aabd0 _$E629
-// FUNCTION: STBC 0x005aabe0 _$E484
-// FUNCTION: STBC 0x005aabf0 _$E483
-// FUNCTION: STBC 0x005aac00 _$E633
-// FUNCTION: STBC 0x005aac10 _$E632
-// FUNCTION: STBC 0x005aac20 _$E636
-// FUNCTION: STBC 0x005aac30 _$E635
-// FUNCTION: STBC 0x005aac40 _$E419
-// FUNCTION: STBC 0x005aac50 _$E418
-// FUNCTION: STBC 0x005aac60 _$E488
-// FUNCTION: STBC 0x005aac70 _$E487
-// FUNCTION: STBC 0x005aac80 _$E322
-// FUNCTION: STBC 0x005aac90 _$E321
-// FUNCTION: STBC 0x005aaca0 _$E648
-// FUNCTION: STBC 0x005aacb0 _$E647
-// FUNCTION: STBC 0x005aacc0 _$E681
-// FUNCTION: STBC 0x005aacd0 _$E680
-// FUNCTION: STBC 0x005aace0 _$E492
-// FUNCTION: STBC 0x005aacf0 _$E491
-// FUNCTION: STBC 0x005aad00 _$E656
-// FUNCTION: STBC 0x005aad10 _$E655
-// FUNCTION: STBC 0x005aad20 _$E327
-// FUNCTION: STBC 0x005aad30 _$E326
-// FUNCTION: STBC 0x005aad40 _$E660
-// FUNCTION: STBC 0x005aad50 _$E659
-// FUNCTION: STBC 0x005aad60 _$E496
-// FUNCTION: STBC 0x005aad70 _$E495
-// FUNCTION: STBC 0x005aad80 _$E500
-// FUNCTION: STBC 0x005aad90 _$E499
-// FUNCTION: STBC 0x005aada0 _$E664
-// FUNCTION: STBC 0x005aadb0 _$E663
-// FUNCTION: STBC 0x005aadc0 _$E504
-// FUNCTION: STBC 0x005aadd0 _$E503
-// FUNCTION: STBC 0x005aade0 _$E722
-// FUNCTION: STBC 0x005aadf0 _$E721
-// FUNCTION: STBC 0x005aae00 _$E508
-// FUNCTION: STBC 0x005aae10 _$E507
-// FUNCTION: STBC 0x005aae20 _$E264
-// FUNCTION: STBC 0x005aae30 _$E263
-// FUNCTION: STBC 0x005aae40 _$E747
-// FUNCTION: STBC 0x005aae50 _$E746
-// FUNCTION: STBC 0x005aae60 _$E735
-// FUNCTION: STBC 0x005aae70 _$E734
-// FUNCTION: STBC 0x005aae80 _$E512
-// FUNCTION: STBC 0x005aae90 _$E511
-// FUNCTION: STBC 0x005aaea0 _$E516
-// FUNCTION: STBC 0x005aaeb0 _$E515
-// FUNCTION: STBC 0x005aaec0 _$E520
-// FUNCTION: STBC 0x005aaed0 _$E519
-// FUNCTION: STBC 0x005aaee0 _$E672
-// FUNCTION: STBC 0x005aaef0 _$E671
-// FUNCTION: STBC 0x005aaf00 _$E333
-// FUNCTION: STBC 0x005aaf10 _$E332
-// FUNCTION: STBC 0x005aaf20 _$E338
-// FUNCTION: STBC 0x005aaf30 _$E337
-// FUNCTION: STBC 0x005aaf40 _$E685
-// FUNCTION: STBC 0x005aaf50 _$E684
-// FUNCTION: STBC 0x005aaf60 _$E689
-// FUNCTION: STBC 0x005aaf70 _$E688
-// FUNCTION: STBC 0x005aaf80 _$E348
-// FUNCTION: STBC 0x005aaf90 _$E347
-// FUNCTION: STBC 0x005aafa0 _$E422
-// FUNCTION: STBC 0x005aafb0 _$E421
-// FUNCTION: STBC 0x005aafc0 _$E434
-// FUNCTION: STBC 0x005aafd0 _$E433
-// FUNCTION: STBC 0x005aafe0 _$E699
-// FUNCTION: STBC 0x005aaff0 _$E698
-// FUNCTION: STBC 0x005ab000 _$E707
-// FUNCTION: STBC 0x005ab010 _$E706
-// FUNCTION: STBC 0x005ab020 _$E711
-// FUNCTION: STBC 0x005ab030 _$E710
-// FUNCTION: STBC 0x005ab040 _$E715
-// FUNCTION: STBC 0x005ab050 _$E714
-// FUNCTION: STBC 0x005ab060 _$E703
-// FUNCTION: STBC 0x005ab070 _$E702
-// FUNCTION: STBC 0x005ab080 _$E731
-// FUNCTION: STBC 0x005ab090 _$E730
-// FUNCTION: STBC 0x005ab0a0 _$E524
-// FUNCTION: STBC 0x005ab0b0 _$E523
-// FUNCTION: STBC 0x005ab0c0 _$E353
-// FUNCTION: STBC 0x005ab0d0 _$E352
-// FUNCTION: STBC 0x005ab0e0 _$E727
-// FUNCTION: STBC 0x005ab0f0 _$E726
-// FUNCTION: STBC 0x005ab100 _$E528
-// FUNCTION: STBC 0x005ab110 _$E527
-// FUNCTION: STBC 0x005ab120 _$E532
-// FUNCTION: STBC 0x005ab130 _$E531
-// FUNCTION: STBC 0x005ab140 _$E358
-// FUNCTION: STBC 0x005ab150 _$E357
-// FUNCTION: STBC 0x005ab160 _$E536
-// FUNCTION: STBC 0x005ab170 _$E535
-// FUNCTION: STBC 0x005ab180 _$E739
-// FUNCTION: STBC 0x005ab190 _$E738
-// FUNCTION: STBC 0x005ab1a0 _$E343
-// FUNCTION: STBC 0x005ab1b0 _$E342
-// FUNCTION: STBC 0x005ab1c0 _$E743
-// FUNCTION: STBC 0x005ab1d0 _$E742
-// FUNCTION: STBC 0x005ab1e0 _$E750
-// FUNCTION: STBC 0x005ab1f0 _$E749
-// FUNCTION: STBC 0x005ab200 _$E753
-// FUNCTION: STBC 0x005ab210 _$E752
-// FUNCTION: STBC 0x005ab220 _$E540
-// FUNCTION: STBC 0x005ab230 _$E539
-// FUNCTION: STBC 0x005ab240 _$E544
-// FUNCTION: STBC 0x005ab250 _$E543
-// FUNCTION: STBC 0x005ab260 _$E757
-// FUNCTION: STBC 0x005ab270 _$E756
-// FUNCTION: STBC 0x005ab280 _$E761
-// FUNCTION: STBC 0x005ab290 _$E760
-// FUNCTION: STBC 0x005ab2a0 _$E363
-// FUNCTION: STBC 0x005ab2b0 _$E362
-// FUNCTION: STBC 0x005ab2c0 _$E368
-// FUNCTION: STBC 0x005ab2d0 _$E367
-// FUNCTION: STBC 0x005ab2e0 _$E548
-// FUNCTION: STBC 0x005ab2f0 _$E547
-// FUNCTION: STBC 0x005ab300 _$E552
-// FUNCTION: STBC 0x005ab310 _$E551
-// FUNCTION: STBC 0x005ab320 _$E556
-// FUNCTION: STBC 0x005ab330 _$E555
-// FUNCTION: STBC 0x005ab340 _$E560
-// FUNCTION: STBC 0x005ab350 _$E559
-// FUNCTION: STBC 0x005ab360 _$E564
-// FUNCTION: STBC 0x005ab370 _$E563
-// FUNCTION: STBC 0x005ab380 _$E568
-// FUNCTION: STBC 0x005ab390 _$E567
-// FUNCTION: STBC 0x005ab3a0 _$E572
-// FUNCTION: STBC 0x005ab3b0 _$E571
-// FUNCTION: STBC 0x005ab3c0 _$E576
-// FUNCTION: STBC 0x005ab3d0 _$E575
-// FUNCTION: STBC 0x005ab3e0 _$E373
-// FUNCTION: STBC 0x005ab3f0 _$E372
-// FUNCTION: STBC 0x005ab400 _$E580
-// FUNCTION: STBC 0x005ab410 _$E579
-// FUNCTION: STBC 0x005ab420 _$E259
-// FUNCTION: STBC 0x005ab430 _$E258
-// FUNCTION: STBC 0x005ab440 _$E378
-// FUNCTION: STBC 0x005ab450 _$E377
-// FUNCTION: STBC 0x005ab460 _$E640
-// FUNCTION: STBC 0x005ab470 _$E639
-// FUNCTION: STBC 0x005ab480 _$E644
-// FUNCTION: STBC 0x005ab490 _$E643
-// FUNCTION: STBC 0x005b21a0 _$E765
-// FUNCTION: STBC 0x005b21b0 _$E764
-// FUNCTION: STBC 0x005b27d0 _$E770
-// FUNCTION: STBC 0x005b27e0 _$E769
-// FUNCTION: STBC 0x005b27f0 _$E277
-// FUNCTION: STBC 0x005b2800 _$E276
+// FUNCTION: STBC 0x005aa9a0 _$E622
+// FUNCTION: STBC 0x005aa9b0 _$E621
+// FUNCTION: STBC 0x005aa9c0 _$E691
+// FUNCTION: STBC 0x005aa9d0 _$E690
+// FUNCTION: STBC 0x005aa9e0 _$E694
+// FUNCTION: STBC 0x005aa9f0 _$E693
+// FUNCTION: STBC 0x005aaa00 _$E177
+// FUNCTION: STBC 0x005aaa10 _$E176
+// FUNCTION: STBC 0x005aaa20 _$E651
+// FUNCTION: STBC 0x005aaa30 _$E650
+// FUNCTION: STBC 0x005aaa40 _$E181
+// FUNCTION: STBC 0x005aaa50 _$E180
+// FUNCTION: STBC 0x005aaa60 _$E463
+// FUNCTION: STBC 0x005aaa70 _$E462
+// FUNCTION: STBC 0x005aaa80 _$E667
+// FUNCTION: STBC 0x005aaa90 _$E666
+// FUNCTION: STBC 0x005aaaa0 _$E467
+// FUNCTION: STBC 0x005aaab0 _$E466
+// FUNCTION: STBC 0x005aaac0 _$E471
+// FUNCTION: STBC 0x005aaad0 _$E470
+// FUNCTION: STBC 0x005aaae0 _$E626
+// FUNCTION: STBC 0x005aaaf0 _$E625
+// FUNCTION: STBC 0x005aab00 _$E475
+// FUNCTION: STBC 0x005aab10 _$E474
+// FUNCTION: STBC 0x005aab20 _$E674
+// FUNCTION: STBC 0x005aab30 _$E673
+// FUNCTION: STBC 0x005aab40 _$E209
+// FUNCTION: STBC 0x005aab50 _$E208
+// FUNCTION: STBC 0x005aab60 _$E677
+// FUNCTION: STBC 0x005aab70 _$E676
+// FUNCTION: STBC 0x005aab80 _$E479
+// FUNCTION: STBC 0x005aab90 _$E478
+// FUNCTION: STBC 0x005aaba0 _$E717
+// FUNCTION: STBC 0x005aabb0 _$E716
+// FUNCTION: STBC 0x005aabc0 _$E629
+// FUNCTION: STBC 0x005aabd0 _$E628
+// FUNCTION: STBC 0x005aabe0 _$E483
+// FUNCTION: STBC 0x005aabf0 _$E482
+// FUNCTION: STBC 0x005aac00 _$E632
+// FUNCTION: STBC 0x005aac10 _$E631
+// FUNCTION: STBC 0x005aac20 _$E635
+// FUNCTION: STBC 0x005aac30 _$E634
+// FUNCTION: STBC 0x005aac40 _$E418
+// FUNCTION: STBC 0x005aac50 _$E417
+// FUNCTION: STBC 0x005aac60 _$E487
+// FUNCTION: STBC 0x005aac70 _$E486
+// FUNCTION: STBC 0x005aac80 _$E321
+// FUNCTION: STBC 0x005aac90 _$E320
+// FUNCTION: STBC 0x005aaca0 _$E647
+// FUNCTION: STBC 0x005aacb0 _$E646
+// FUNCTION: STBC 0x005aacc0 _$E680
+// FUNCTION: STBC 0x005aacd0 _$E679
+// FUNCTION: STBC 0x005aace0 _$E491
+// FUNCTION: STBC 0x005aacf0 _$E490
+// FUNCTION: STBC 0x005aad00 _$E655
+// FUNCTION: STBC 0x005aad10 _$E654
+// FUNCTION: STBC 0x005aad20 _$E326
+// FUNCTION: STBC 0x005aad30 _$E325
+// FUNCTION: STBC 0x005aad40 _$E659
+// FUNCTION: STBC 0x005aad50 _$E658
+// FUNCTION: STBC 0x005aad60 _$E495
+// FUNCTION: STBC 0x005aad70 _$E494
+// FUNCTION: STBC 0x005aad80 _$E499
+// FUNCTION: STBC 0x005aad90 _$E498
+// FUNCTION: STBC 0x005aada0 _$E663
+// FUNCTION: STBC 0x005aadb0 _$E662
+// FUNCTION: STBC 0x005aadc0 _$E503
+// FUNCTION: STBC 0x005aadd0 _$E502
+// FUNCTION: STBC 0x005aade0 _$E721
+// FUNCTION: STBC 0x005aadf0 _$E720
+// FUNCTION: STBC 0x005aae00 _$E507
+// FUNCTION: STBC 0x005aae10 _$E506
+// FUNCTION: STBC 0x005aae20 _$E263
+// FUNCTION: STBC 0x005aae30 _$E262
+// FUNCTION: STBC 0x005aae40 _$E746
+// FUNCTION: STBC 0x005aae50 _$E745
+// FUNCTION: STBC 0x005aae60 _$E734
+// FUNCTION: STBC 0x005aae70 _$E733
+// FUNCTION: STBC 0x005aae80 _$E511
+// FUNCTION: STBC 0x005aae90 _$E510
+// FUNCTION: STBC 0x005aaea0 _$E515
+// FUNCTION: STBC 0x005aaeb0 _$E514
+// FUNCTION: STBC 0x005aaec0 _$E519
+// FUNCTION: STBC 0x005aaed0 _$E518
+// FUNCTION: STBC 0x005aaee0 _$E671
+// FUNCTION: STBC 0x005aaef0 _$E670
+// FUNCTION: STBC 0x005aaf00 _$E332
+// FUNCTION: STBC 0x005aaf10 _$E331
+// FUNCTION: STBC 0x005aaf20 _$E337
+// FUNCTION: STBC 0x005aaf30 _$E336
+// FUNCTION: STBC 0x005aaf40 _$E684
+// FUNCTION: STBC 0x005aaf50 _$E683
+// FUNCTION: STBC 0x005aaf60 _$E688
+// FUNCTION: STBC 0x005aaf70 _$E687
+// FUNCTION: STBC 0x005aaf80 _$E347
+// FUNCTION: STBC 0x005aaf90 _$E346
+// FUNCTION: STBC 0x005aafa0 _$E421
+// FUNCTION: STBC 0x005aafb0 _$E420
+// FUNCTION: STBC 0x005aafc0 _$E433
+// FUNCTION: STBC 0x005aafd0 _$E432
+// FUNCTION: STBC 0x005aafe0 _$E698
+// FUNCTION: STBC 0x005aaff0 _$E697
+// FUNCTION: STBC 0x005ab000 _$E706
+// FUNCTION: STBC 0x005ab010 _$E705
+// FUNCTION: STBC 0x005ab020 _$E710
+// FUNCTION: STBC 0x005ab030 _$E709
+// FUNCTION: STBC 0x005ab040 _$E714
+// FUNCTION: STBC 0x005ab050 _$E713
+// FUNCTION: STBC 0x005ab060 _$E702
+// FUNCTION: STBC 0x005ab070 _$E701
+// FUNCTION: STBC 0x005ab080 _$E730
+// FUNCTION: STBC 0x005ab090 _$E729
+// FUNCTION: STBC 0x005ab0a0 _$E523
+// FUNCTION: STBC 0x005ab0b0 _$E522
+// FUNCTION: STBC 0x005ab0c0 _$E352
+// FUNCTION: STBC 0x005ab0d0 _$E351
+// FUNCTION: STBC 0x005ab0e0 _$E726
+// FUNCTION: STBC 0x005ab0f0 _$E725
+// FUNCTION: STBC 0x005ab100 _$E527
+// FUNCTION: STBC 0x005ab110 _$E526
+// FUNCTION: STBC 0x005ab120 _$E531
+// FUNCTION: STBC 0x005ab130 _$E530
+// FUNCTION: STBC 0x005ab140 _$E357
+// FUNCTION: STBC 0x005ab150 _$E356
+// FUNCTION: STBC 0x005ab160 _$E535
+// FUNCTION: STBC 0x005ab170 _$E534
+// FUNCTION: STBC 0x005ab180 _$E738
+// FUNCTION: STBC 0x005ab190 _$E737
+// FUNCTION: STBC 0x005ab1a0 _$E342
+// FUNCTION: STBC 0x005ab1b0 _$E341
+// FUNCTION: STBC 0x005ab1c0 _$E742
+// FUNCTION: STBC 0x005ab1d0 _$E741
+// FUNCTION: STBC 0x005ab1e0 _$E749
+// FUNCTION: STBC 0x005ab1f0 _$E748
+// FUNCTION: STBC 0x005ab200 _$E752
+// FUNCTION: STBC 0x005ab210 _$E751
+// FUNCTION: STBC 0x005ab220 _$E539
+// FUNCTION: STBC 0x005ab230 _$E538
+// FUNCTION: STBC 0x005ab240 _$E543
+// FUNCTION: STBC 0x005ab250 _$E542
+// FUNCTION: STBC 0x005ab260 _$E756
+// FUNCTION: STBC 0x005ab270 _$E755
+// FUNCTION: STBC 0x005ab280 _$E760
+// FUNCTION: STBC 0x005ab290 _$E759
+// FUNCTION: STBC 0x005ab2a0 _$E362
+// FUNCTION: STBC 0x005ab2b0 _$E361
+// FUNCTION: STBC 0x005ab2c0 _$E367
+// FUNCTION: STBC 0x005ab2d0 _$E366
+// FUNCTION: STBC 0x005ab2e0 _$E547
+// FUNCTION: STBC 0x005ab2f0 _$E546
+// FUNCTION: STBC 0x005ab300 _$E551
+// FUNCTION: STBC 0x005ab310 _$E550
+// FUNCTION: STBC 0x005ab320 _$E555
+// FUNCTION: STBC 0x005ab330 _$E554
+// FUNCTION: STBC 0x005ab340 _$E559
+// FUNCTION: STBC 0x005ab350 _$E558
+// FUNCTION: STBC 0x005ab360 _$E563
+// FUNCTION: STBC 0x005ab370 _$E562
+// FUNCTION: STBC 0x005ab380 _$E567
+// FUNCTION: STBC 0x005ab390 _$E566
+// FUNCTION: STBC 0x005ab3a0 _$E571
+// FUNCTION: STBC 0x005ab3b0 _$E570
+// FUNCTION: STBC 0x005ab3c0 _$E575
+// FUNCTION: STBC 0x005ab3d0 _$E574
+// FUNCTION: STBC 0x005ab3e0 _$E372
+// FUNCTION: STBC 0x005ab3f0 _$E371
+// FUNCTION: STBC 0x005ab400 _$E579
+// FUNCTION: STBC 0x005ab410 _$E578
+// FUNCTION: STBC 0x005ab420 _$E258
+// FUNCTION: STBC 0x005ab430 _$E257
+// FUNCTION: STBC 0x005ab440 _$E377
+// FUNCTION: STBC 0x005ab450 _$E376
+// FUNCTION: STBC 0x005ab460 _$E639
+// FUNCTION: STBC 0x005ab470 _$E638
+// FUNCTION: STBC 0x005ab480 _$E643
+// FUNCTION: STBC 0x005ab490 _$E642
+// FUNCTION: STBC 0x005b21a0 _$E764
+// FUNCTION: STBC 0x005b21b0 _$E763
+// FUNCTION: STBC 0x005b27d0 _$E769
+// FUNCTION: STBC 0x005b27e0 _$E768
+// FUNCTION: STBC 0x005b27f0 _$E276
+// FUNCTION: STBC 0x005b2800 _$E275
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x005aa560 _$E32
@@ -384,17 +384,22 @@
 // FUNCTION: STBC 0x005aa5d0 _$E36
 
 // A static of an included header: its initialiser with a guard byte, and the exit-time registration.
-// FUNCTION: STBC 0x005b3ba0 _$E786
-// FUNCTION: STBC 0x005b3bc0 _$E785
+// FUNCTION: STBC 0x005b3ba0 _$E785
+// FUNCTION: STBC 0x005b3bc0 _$E784
 
 // The class's handler table: its constructor, exit-time destructor and their guard.
-// FUNCTION: STBC 0x005ab4a0 _$E776
-// FUNCTION: STBC 0x005ab4b0 _$E772
-// FUNCTION: STBC 0x005ab4c0 _$E775
-// FUNCTION: STBC 0x005ab4d0 _$E773
+// FUNCTION: STBC 0x005ab4a0 _$E775
+// FUNCTION: STBC 0x005ab4b0 _$E771
+// FUNCTION: STBC 0x005ab4c0 _$E774
+// FUNCTION: STBC 0x005ab4d0 _$E772
 
 // DATA: STBC 0x0098e7a8
 TGEventHandlerTable ShipClass::classHandlers;
+
+// The cosine of the largest angle off the ship's heading it warps at in the
+// system without turning first: 15 degrees (invented name).
+// DATA: STBC 0x008942e0
+static const float IN_SYSTEM_WARP_FACING = 0.96592583f;
 
 // The signs of the seven corners of a box other than ( 1, 1, 1 ).
 // DATA: STBC 0x008942e4
@@ -728,8 +733,9 @@ model's scale.
 ================
 */
 // FUNCTION: STBC 0x005abac0
-// PARKED: inline budget: retail calls NiPoint3::operator= (0x414560) out of line for the two box copies (as in PhaserProperty::Copy), which this build expands; the rest follows
 void ShipClass::UpdateBox( void ) {
+	// MATCH-PENDING: R17, OBBForest's (invented) GetBox and the float square root are shown only by
+	// the inline budget (retail calls NiPoint3::operator= for both box copies)
 	if ( collisionModels.GetSize() >= 1 ) {
 		// BUG: model is left uninitialised when every entry is NULL (retail then reads the stack slot of the last GetAt temporary)
 		OBBForest *model;
@@ -740,10 +746,9 @@ void ShipClass::UpdateBox( void ) {
 			}
 		}
 		if ( model != NULL ) {
-			boxCenter = model->GetCenter();
 			NiPoint3 extent;
-			extent = model->GetHalfExtent();
-			double root3 = sqrt( 3.0 );
+			model->GetBox( &boxCenter, &extent );
+			double root3 = sqrtf( 3.0f );
 			boxExtent.x = extent.x * root3;
 			boxExtent.y = extent.y * root3;
 			boxExtent.z = extent.z * root3;
@@ -1135,7 +1140,6 @@ engines can give. A ship without engines keeps the acceleration it has.
 ================
 */
 // FUNCTION: STBC 0x005ac5e0
-// PARKED: x87 operand order inside the inlined Unitize and the final scale (retail multiplies the y component as inverse * y and passes the maximum through the FPU)
 void ShipClass::SetLimitedAcceleration( NiPoint3 requested ) {
 	ImpulseEngineSubsystem *engines = GetImpulseEngineSubsystem();
 	if ( engines != NULL ) {
@@ -1146,7 +1150,7 @@ void ShipClass::SetLimitedAcceleration( NiPoint3 requested ) {
 			requested.Unitize();
 			requested *= engines->GetCurMaxAccel();
 		}
-		acceleration = requested;
+		PhysicsObjectClass::SetAcceleration( requested );
 	}
 }
 
@@ -1164,106 +1168,112 @@ does not start (no impulse engines, too close, or blocked).
 ================
 */
 // FUNCTION: STBC 0x005ac6e0
-// PARKED: x87 residue as in StopInSystemWarp (retail spills the unitized length and reloads it, and orders the scale operands differently), and block layout: retail lays the StopInSystemWarp failure tail (with the Unitize zero branch) between the object loop and EndObjectIteration, where early returns give that place but lose the nested scopes' 0x60 frame; calls, constants and referents match
 bool ShipClass::InSystemWarp( ObjectClass *destination, float distance ) {
 	inSystemWarpTargetID = destination->GetObjID();
 	inSystemWarpDistance = distance;
 
-	if ( GetImpulseEngineSubsystem() != NULL && GetImpulseEngineSubsystem()->GetMaxAccel() > 0.0f ) {
-		NiPoint3 target = destination->GetWorldLocation() - GetWorldLocation();
-		float range = destination->GetRadius() + distance;
-		float length = target.Unitize();
-		if ( length > IN_SYSTEM_WARP_CLEARANCE && length > range ) {
-			// The stopping point.
-			float travel = length - range;
-			target.x *= travel;
-			target.y *= travel;
-			target.z *= travel;
-			target += GetWorldLocation();
+	if ( subsystems.GetImpulseEngineSubsystem() == NULL || subsystems.GetImpulseEngineSubsystem()->GetMaxAccel() <= 0.0f ) {
+		StopInSystemWarp();
+		return false;
+	}
+	NiPoint3 target = destination->GetWorldLocation() - GetWorldLocation();
+	float range = destination->GetRadius() + distance;
+	float length = target.Unitize();
+	if ( length <= IN_SYSTEM_WARP_CLEARANCE || length <= range ) {
+		StopInSystemWarp();
+		return false;
+	}
+	// The stopping point.
+	target *= length - range;
+	target += GetWorldLocation();
 
-			SetClass *set = GetContainingSet();
-			if ( set != NULL && set->GetProximityManager() != NULL ) {
-				ProximityManager *proximityManager = set->GetProximityManager();
-				bool clear = true;
-				int ignoredTypes[4] = { 0x80E2, CT_PLACEMENT, CT_PROXIMITY_CHECK, CT_NEBULA };
-				NiPoint3 start = GetWorldLocation();
-				ProximityManager::ObjectIterator *iterator = proximityManager->GetLineIntersectObjects( start, target, IN_SYSTEM_WARP_CLEARANCE, false );
-				for ( ObjectClass *object = proximityManager->GetNextObject( iterator ); object != NULL; object = proximityManager->GetNextObject( iterator ) ) {
-					if ( object->GetObjID() == GetObjID() ) {
-						continue;
-					}
-					bool ignored = false;
-					for ( unsigned int i = 0; i < sizeof( ignoredTypes ) / sizeof( ignoredTypes[0] ); i++ ) {
-						if ( object->IsTypeOf( ignoredTypes[i] ) ) {
-							ignored = true;
-							break;
-						}
-					}
-					if ( ignored ) {
-						continue;
-					}
+	SetClass *set = GetContainingSet();
+	if ( set == NULL || set->GetProximityManager() == NULL ) {
+		StopInSystemWarp();
+		return false;
+	}
+	ProximityManager *proximityManager = set->GetProximityManager();
+	bool clear = true;
+	int ignoredTypes[4] = { 0x80E2, CT_PLACEMENT, CT_PROXIMITY_CHECK, CT_NEBULA };
+	ProximityManager::ObjectIterator *iterator = proximityManager->GetLineIntersectObjects( (NiPoint3)GetWorldLocation(), target, IN_SYSTEM_WARP_CLEARANCE, false );
+	for ( ObjectClass *object = proximityManager->GetNextObject( iterator ); object != NULL; object = proximityManager->GetNextObject( iterator ) ) {
+		if ( object->GetObjID() == GetObjID() ) {
+			continue;
+		}
+		bool ignored = false;
+		for ( unsigned int i = 0; i < sizeof( ignoredTypes ) / sizeof( ignoredTypes[0] ); i++ ) {
+			if ( object->IsTypeOf( ignoredTypes[i] ) ) {
+				ignored = true;
+				break;
+			}
+		}
+		if ( ignored ) {
+			continue;
+		}
 
-					float radius = object->GetRadius() + IN_SYSTEM_WARP_CLEARANCE;
-					if ( ( object->GetWorldLocation() - GetWorldLocation() ).SqrLength() < radius * radius ) {
-						clear = false;
-						break;
-					}
+		float radius = object->GetRadius() + IN_SYSTEM_WARP_CLEARANCE;
+		NiPoint3 offset = object->GetWorldLocation() - GetWorldLocation();
+		if ( offset.SqrLength() < radius * radius ) {
+			clear = false;
+			break;
+		}
 
-					NiPoint3 path = target - GetWorldLocation();
-					NiPoint3 hit1;
-					NiPoint3 hit2;
-					if ( LineSphereIntersect( GetWorldLocation(), path, object->GetWorldLocation(), radius, &hit1, &hit2 ) >= 1
-							&& ( hit1 - target ).SqrLength() > 1.0f ) {
-						NiPoint3 toHit = hit1 - GetWorldLocation();
-						if ( toHit.SqrLength() < ( target - GetWorldLocation() ).SqrLength() ) {
-							target = hit1;
-						}
-					}
-				}
-				proximityManager->EndObjectIteration( iterator );
-
-				if ( clear ) {
-					if ( !doingInSystemWarp ) {
-						TGBoolEvent *event = new TGBoolEvent;
-						event->SetSource( this );
-						event->SetDestination( this );
-						event->SetBool( true );
-						event->SetEventType( ET_IN_SYSTEM_WARP );
-						g_kEventManager.AddEvent( event );
-					}
-					doingInSystemWarp = true;
-
-					if ( Game::GetCurrentPlayer() == this && g_kSoundManager.GetPlayingSound( "InSystemWarp" ) == NULL ) {
-						TGSound *sound = g_kSoundManager.GetSound( "InSystemWarp" );
-						if ( sound != NULL ) {
-							sound->SetLooping( true );
-							sound->Play( true );
-						}
-					}
-
-					TurnTowardLocation( target );
-					NiPoint3 direction = target - GetWorldLocation();
-					direction.Unitize();
-					if ( GetWorldForward().Dot( direction ) < IN_SYSTEM_WARP_FACING ) {
-						// Turn toward the stopping point first.
-						StopInSystemWarp();
-						NiPoint3 forward = TGPoint3::GetModelForward();
-						SetImpulse( 1.0f, forward, 0 );
-						return true;
-					}
-
-					NiPoint3 velocity = target - GetWorldLocation();
-					velocity.Unitize();
-					velocity *= IN_SYSTEM_WARP_SPEED;
-					SetVelocity( &velocity );
-					return true;
+		NiPoint3 path = target - GetWorldLocation();
+		NiPoint3 hit1;
+		NiPoint3 hit2;
+		// MATCH-PENDING: R17, the hits' count in a local and offset reused for the first hit's: only the operand orders of two
+		// lengths show them (retail 0x5AC772 and 0x5ACA5C); nor does more than the schedule show the engines' getter above
+		int numHits = LineSphereIntersect( GetWorldLocation(), path, object->GetWorldLocation(), radius, &hit1, &hit2 );
+		if ( numHits >= 1 ) {
+			offset = hit1 - target;
+			if ( offset.SqrLength() > 1.0f ) {
+				NiPoint3 toHit = hit1 - GetWorldLocation();
+				NiPoint3 toTarget = target - GetWorldLocation();
+				if ( toHit.SqrLength() < toTarget.SqrLength() ) {
+					target = hit1;
 				}
 			}
 		}
 	}
+	proximityManager->EndObjectIteration( iterator );
 
-	StopInSystemWarp();
-	return false;
+	if ( !clear ) {
+		StopInSystemWarp();
+		return false;
+	}
+	if ( !doingInSystemWarp ) {
+		TGBoolEvent *event = new TGBoolEvent;
+		event->SetSource( this );
+		event->SetDestination( this );
+		event->SetBool( true );
+		event->SetEventType( ET_IN_SYSTEM_WARP );
+		g_kEventManager.AddEvent( event );
+	}
+	doingInSystemWarp = true;
+
+	if ( Game::GetCurrentPlayer() == this && g_kSoundManager.GetPlayingSound( "InSystemWarp" ) == NULL ) {
+		TGSound *sound = g_kSoundManager.GetSound( "InSystemWarp" );
+		if ( sound != NULL ) {
+			sound->SetLooping( true );
+			sound->Play( true );
+		}
+	}
+
+	TurnTowardLocation( target );
+	NiPoint3 direction = target - GetWorldLocation();
+	direction.Unitize();
+	if ( GetWorldForward().Dot( direction ) < IN_SYSTEM_WARP_FACING ) {
+		// Turn toward the stopping point first.
+		StopInSystemWarp();
+		SetImpulse( 1.0f, TGPoint3::GetModelForward(), 0 );
+		return true;
+	}
+
+	NiPoint3 velocity = target - GetWorldLocation();
+	velocity.Unitize();
+	velocity *= IN_SYSTEM_WARP_SPEED;
+	SetVelocity( &velocity );
+	return true;
 }
 
 /*
@@ -1323,7 +1333,6 @@ velocity. Without impulse engines nothing changes.
 */
 // FUNCTION: STBC 0x005acfa0
 void ShipClass::SetLimitedAngularAcceleration( NiPoint3 acceleration_, int directionType ) {
-	// MATCH-PENDING: R17, exact only with ImpulseEngineSubsystem::GetCurMaxAngularAccel reading its member through a named local (the form GetCurMaxSpeed has), which no evidence beyond the bytes shows (user's ruling, 2026-12-08)
 	ImpulseEngineSubsystem *engines = GetImpulseEngineSubsystem();
 	if ( engines == NULL ) {
 		return;
@@ -1600,7 +1609,6 @@ hides it; retail copies the point out of line inside that inline.
 ================
 */
 // FUNCTION: STBC 0x005adbd0
-// PARKED: register residue in the temporaries (GetCurMaxAngularAccel's named local, taken by the 2026-12-08 ruling, gives retail's fld/fstp copy into maxAccel); the max speed is the left operand (retail reads it after the product), and NiSqrt's site puts the angular difference's NiPoint3 constructor out of line, as retail calls it
 void ShipClass::UpdateAcceleration( void ) {
 	ImpulseEngineSubsystem *engines = GetImpulseEngineSubsystem();
 	if ( engines == NULL || IsDead() ) {
@@ -1649,10 +1657,9 @@ void ShipClass::UpdateAcceleration( void ) {
 			if ( length > maxAccel ) {
 				if ( length > 0.0f ) {
 					accel *= maxAccel / length;
-					SetAngularAcceleration( &accel );
-					return;
+				} else {
+					accel = NiPoint3::ZERO;
 				}
-				accel = NiPoint3::ZERO;
 			}
 			SetAngularAcceleration( &accel );
 		}
@@ -2776,16 +2783,15 @@ A system turned on runs at its full power percentage.
 ================
 */
 // FUNCTION: STBC 0x005b0110
-// PARKED: inline budget: retail expands AddTail at 13 sites and calls GetNext out of line; every local/loop spelling tried expands 11-12 (getters at the call sites give 13 but no hoisted loads)
 void ShipClass::SetAlertLevel( int level ) {
-	PoweredSubsystem *torpedoes = GetTorpedoSystem();
-	PoweredSubsystem *pulseWeapons = GetPulseWeaponSystem();
-	PoweredSubsystem *tractorBeams = GetTractorBeamSystem();
-	PoweredSubsystem *shields = GetShields();
-	PoweredSubsystem *phasers = GetPhaserSystem();
-	PoweredSubsystem *impulseEngines = GetImpulseEngineSubsystem();
-	PoweredSubsystem *warpEngines = GetWarpEngineSubsystem();
-	PoweredSubsystem *sensors = GetSensorSubsystem();
+	TorpedoSystem *torpedoes = GetTorpedoSystem();
+	PulseWeaponSystem *pulseWeapons = GetPulseWeaponSystem();
+	TractorBeamSystem *tractorBeams = GetTractorBeamSystem();
+	ShieldClass *shields = GetShields();
+	PhaserSystem *phasers = GetPhaserSystem();
+	ImpulseEngineSubsystem *impulseEngines = GetImpulseEngineSubsystem();
+	WarpEngineSubsystem *warpEngines = GetWarpEngineSubsystem();
+	SensorSubsystem *sensors = GetSensorSubsystem();
 
 	NiTList<PoweredSubsystem *> turnOn( 2 );
 	NiTList<PoweredSubsystem *> turnOff( 2 );
@@ -2827,7 +2833,7 @@ void ShipClass::SetAlertLevel( int level ) {
 	}
 
 	NiTListIterator pos = turnOn.GetHeadPos();
-	while ( pos ) {
+	while ( pos != NULL ) {
 		PoweredSubsystem *system = turnOn.GetNext( pos );
 		if ( system != NULL && !system->IsOn() ) {
 			system->TurnOn();
@@ -2836,7 +2842,7 @@ void ShipClass::SetAlertLevel( int level ) {
 	}
 
 	pos = turnOff.GetHeadPos();
-	while ( pos ) {
+	while ( pos != NULL ) {
 		PoweredSubsystem *system = turnOff.GetNext( pos );
 		if ( system != NULL ) {
 			system->TurnOff();
@@ -2939,43 +2945,58 @@ system asks for it.
 ================
 */
 // FUNCTION: STBC 0x005b0900
-// PARKED: x87 operand order: at the three direct += elapsed sites retail loads the subsystem's timeSinceUpdate before the elapsed time (fld member; fadd arg), a converted (double) addend's order, where this build loads the argument first; the inlined TimeSlicedUpdate( double ) gives retail's order, but its elapsed and remainder take other frame slots (the cloak's elapsed joins the parameter's slot here)
 void ShipClass::UpdateSubsystems( float elapsed ) {
+	// MATCH-PENDING: R17, the warp engines' and the cloak's time slices are written out as the loop writes them, sharing one remainder and
+	// one time: only the frame shows it (retail gives both tails the same two slots, where an inline's locals get their own each time)
+	float remainder;
+	float time;
 	bool warpUpdated = false;
 	bool cloakUpdated = false;
 	WarpEngineSubsystem *warp = GetWarpEngineSubsystem();
 	CloakingSubsystem *cloak = GetCloakingSubsystem();
 
 	if ( warp != NULL && warp->GetWarpState() != 0 ) {
-		warp->timeSinceUpdate += elapsed;
-		warp->Update( warp->timeSinceUpdate );
-		warp->timeSinceUpdate = 0.0f;
+		warp->SetTimeSinceUpdate( warp->GetTimeSinceUpdate() + elapsed );
+		warp->Update( warp->GetTimeSinceUpdate() );
+		warp->SetTimeSinceUpdate( 0.0f );
 		warpUpdated = true;
 	}
 	if ( cloak != NULL && ( cloak->IsCloaking() || cloak->IsDecloaking() ) ) {
-		cloak->timeSinceUpdate += elapsed;
-		cloak->Update( cloak->timeSinceUpdate );
-		cloak->timeSinceUpdate = 0.0f;
+		cloak->SetTimeSinceUpdate( cloak->GetTimeSinceUpdate() + elapsed );
+		cloak->Update( cloak->GetTimeSinceUpdate() );
+		cloak->SetTimeSinceUpdate( 0.0f );
 		cloakUpdated = true;
 	}
 
 	NiTListIterator pos = subsystems.updateList.GetHeadPos();
 	while ( pos != NULL ) {
 		ShipSubsystem *system = subsystems.updateList.GetNext( pos );
-		system->timeSinceUpdate += elapsed;
+		system->SetTimeSinceUpdate( system->GetTimeSinceUpdate() + elapsed );
 		WeaponSystem *weapons = WeaponSystem::Cast( system );
-		if ( system->timeSinceUpdate > ShipSubsystem::UPDATE_INTERVAL || ( weapons != NULL && weapons->IsForceUpdate() == true ) ) {
-			float remainder = (float)fmod( system->timeSinceUpdate, ShipSubsystem::UPDATE_INTERVAL );
-			system->Update( system->timeSinceUpdate - remainder );
-			system->timeSinceUpdate = remainder;
+		if ( system->GetTimeSinceUpdate() > ShipSubsystem::UPDATE_INTERVAL || ( weapons != NULL && weapons->IsForceUpdate() == true ) ) {
+			remainder = (float)fmod( system->GetTimeSinceUpdate(), ShipSubsystem::UPDATE_INTERVAL );
+			system->Update( system->GetTimeSinceUpdate() - remainder );
+			system->SetTimeSinceUpdate( remainder );
 		}
 	}
 
 	if ( warp != NULL && !warpUpdated ) {
-		warp->TimeSlicedUpdate( elapsed );
+		warp->SetTimeSinceUpdate( warp->GetTimeSinceUpdate() + elapsed );
+		time = warp->GetTimeSinceUpdate();
+		if ( time > ShipSubsystem::UPDATE_INTERVAL ) {
+			remainder = (float)fmod( time, ShipSubsystem::UPDATE_INTERVAL );
+			warp->Update( time - remainder );
+			warp->SetTimeSinceUpdate( remainder );
+		}
 	}
 	if ( cloak != NULL && !cloakUpdated ) {
-		cloak->TimeSlicedUpdate( elapsed );
+		cloak->SetTimeSinceUpdate( cloak->GetTimeSinceUpdate() + elapsed );
+		time = cloak->GetTimeSinceUpdate();
+		if ( time > ShipSubsystem::UPDATE_INTERVAL ) {
+			remainder = (float)fmod( time, ShipSubsystem::UPDATE_INTERVAL );
+			cloak->Update( time - remainder );
+			cloak->SetTimeSinceUpdate( remainder );
+		}
 	}
 }
 
@@ -3407,9 +3428,8 @@ void ShipClass::Restore( void ) {
 	}
 }
 
-// The power percentages go out scaled to 0-255 from a range of 0 to 1.25.
-static const float POWER_PERCENTAGE_SCALE = 0.8f;
-static const float POWER_PERCENTAGE_UNSCALE = 1.25f / 255.0f;
+// The power percentages go out scaled to 0-255 from a range of 0 to this.
+#define MAX_POWER_PERCENTAGE	1.25f
 
 /*
 ================
@@ -3422,7 +3442,6 @@ bytes). The player's own ship is not described to the host's player.
 ================
 */
 // FUNCTION: STBC 0x005b17f0
-// DRAFT: retail's frame is 8 bytes larger and its slots and byte-flag registers differ throughout; retail copies the game time through the FPU; the 0x20 test's set block sits after both player-count arms in retail
 TGMessage *ShipClass::CreateUpdateMessage( MultiplayerPlayer *player ) {
 	if ( !IsUpdateDue( player ) ) {
 		return NULL;
@@ -3432,7 +3451,8 @@ TGMessage *ShipClass::CreateUpdateMessage( MultiplayerPlayer *player ) {
 		return NULL;
 	}
 
-	float now = g_kUtopiaModule.GetGameTime();
+	// The parentheses are (invented): retail copies the time through fld/fstp (0x5B1873, 0x5B1879).
+	float now = ( g_kUtopiaModule.GetGameTime() );
 	TGBufferStream stream;
 	unsigned char flags = 0;
 	bool playersShip = false;
@@ -3475,17 +3495,17 @@ TGMessage *ShipClass::CreateUpdateMessage( MultiplayerPlayer *player ) {
 	}
 
 	// the position last sent whole
-	float lastZ = record->sentPositionZ;
 	float lastX = record->sentPositionX;
 	float lastY = record->sentPositionY;
+	float lastZ = record->sentPositionZ;
 	NiPoint3 offset( position.x - lastX, position.y - lastY, position.z - lastZ );
+	char offsetX, offsetY, offsetZ;
+	unsigned short offsetLength;
+	char forwardX, forwardY, forwardZ;
+	char upX, upY, upZ;
 	if ( !playersShip && doNetUpdate ) {
-		char offsetX, offsetY, offsetZ;
-		unsigned short offsetLength;
 		stream.CompressVectorPackedLength( offset.x, offset.y, offset.z, &offsetX, &offsetY, &offsetZ, &offsetLength );
-		char forwardX, forwardY, forwardZ;
 		stream.CompressUnitVector( forward.x, forward.y, forward.z, &forwardX, &forwardY, &forwardZ );
-		char upX, upY, upZ;
 		stream.CompressUnitVector( up.x, up.y, up.z, &upX, &upY, &upZ );
 
 		if ( positionDue ) {
@@ -3506,14 +3526,14 @@ TGMessage *ShipClass::CreateUpdateMessage( MultiplayerPlayer *player ) {
 			record->sentOffsetLength = offsetLength;
 		}
 		if ( forwardX != record->sentForwardX || forwardY != record->sentForwardY || forwardZ != record->sentForwardZ || everything ) {
-			record->sentForwardX = forwardX;
 			flags |= 4;
+			record->sentForwardX = forwardX;
 			record->sentForwardY = forwardY;
 			record->sentForwardZ = forwardZ;
 		}
 		if ( upX != record->sentUpX || upY != record->sentUpY || upZ != record->sentUpZ || everything ) {
-			record->sentUpX = upX;
 			flags |= 8;
+			record->sentUpX = upX;
 			record->sentUpY = upY;
 			record->sentUpZ = upZ;
 		}
@@ -3526,16 +3546,29 @@ TGMessage *ShipClass::CreateUpdateMessage( MultiplayerPlayer *player ) {
 			unsigned char on = cloak->IsOn();
 			hasCloak = true;
 			if ( record->sentCloakOn != on || everything ) {
-				record->sentCloakOn = on;
 				flags |= 0x40;
+				record->sentCloakOn = on;
 			}
 		}
 	}
 
 	if ( !notHost ) {
-		if ( !g_kUtopiaModule.IsModemConnection() ||
-			 ( !g_kUtopiaModule.IsClient() ? ( ( (MultiplayerGame *)Game::GetCurrentGame() )->GetNumberPlayersInGame() < 2 || everything )
-										 : ( ( (MultiplayerGame *)Game::GetCurrentGame() )->GetNumberPlayersInGame() < 3 || everything ) ) ) {
+		// The subsystems' states go out in turns; over a modem only while few players are in the game or when
+		// everything is due.
+		// MATCH-PENDING: R17, the flag: the compiler threads it away, and only the place of the one 0x20 block, after
+		// both counts (retail 0x5B1CBC), shows it; the game's local is retail's own (loaded before the test, 0x5B1C8C)
+		bool sendState = true;
+		if ( g_kUtopiaModule.IsModemConnection() ) {
+			MultiplayerGame *game = (MultiplayerGame *)Game::GetCurrentGame();
+			if ( !g_kUtopiaModule.IsClient() ) {
+				if ( game->GetNumberPlayersInGame() >= 2 && !everything ) {
+					sendState = false;
+				}
+			} else if ( game->GetNumberPlayersInGame() >= 3 && !everything ) {
+				sendState = false;
+			}
+		}
+		if ( sendState ) {
 			flags |= 0x20;
 		}
 	} else {
@@ -3561,7 +3594,8 @@ TGMessage *ShipClass::CreateUpdateMessage( MultiplayerPlayer *player ) {
 		if ( notHost ) {
 			stream.WriteBool( true );
 			int checksum = subsystems.GetChecksum();
-			stream.WriteShort( (unsigned short)( checksum ^ ( checksum >> 16 ) ) );
+			checksum ^= checksum >> 16;
+			stream.WriteShort( (unsigned short)checksum );
 		} else {
 			stream.WriteBool( false );
 		}
@@ -3621,7 +3655,8 @@ TGMessage *ShipClass::CreateUpdateMessage( MultiplayerPlayer *player ) {
 					record->powerRecords.SetAt( subsystem->GetObjID(), sent );
 					added = true;
 				}
-				unsigned char percentage = (unsigned char)( ( (PoweredSubsystem *)subsystem )->GetPowerPercentageWanted() * POWER_PERCENTAGE_SCALE * 255.0f );
+				float power = ( (PoweredSubsystem *)subsystem )->GetPowerPercentageWanted() / MAX_POWER_PERCENTAGE;
+				unsigned char percentage = (unsigned char)( power * 255.0f );
 				if ( percentage != sent->percentage || added ) {
 					sent->percentage = percentage;
 					stream.WriteChar( record->nextPowerIndex );
@@ -3656,7 +3691,6 @@ settings that follow are handed to the subsystems they name.
 ================
 */
 // FUNCTION: STBC 0x005b21c0
-// PARKED: register and schedule: the checksum's low half sign-extends into edx (retail eax); the first-update block's scratch registers rotate eax/ecx/edx against retail's ecx/edx/eax; the PredictPosition time argument's fstp [esp] scheduled one place early (PhysicsObjectClass::ReadUpdateMessage's wall)
 void ShipClass::ReadUpdateMessage( TGMessage *message ) {
 	NetworkAI *ai = NetworkAI::Cast( GetAI() );
 	int length;
@@ -3677,7 +3711,8 @@ void ShipClass::ReadUpdateMessage( TGMessage *message ) {
 			int checksum = stream.ReadShort();
 			if ( g_kUtopiaModule.IsHost() ) {
 				int ours = subsystems.GetChecksum();
-				if ( ( (short)( ours >> 16 ) ^ (short)ours ) != checksum ) {
+				int hash = (short)( ours >> 16 ) ^ (short)ours;
+				if ( hash != checksum ) {
 					MultiplayerWindow *window = MultiplayerWindow::Cast( TopWindow::GetTopWindow()->FindMainWindow( MWT_MULTIPLAYER ) );
 					TGPlayerEvent *event = new TGPlayerEvent;
 					event->SetEventType( ET_PLAYER_BOOT_EVENT );
@@ -3706,7 +3741,8 @@ void ShipClass::ReadUpdateMessage( TGMessage *message ) {
 	if ( time - lastWholePositionTime > 1.0f && time - lastExtrapolationTime > 1.0f ) {
 		NiPoint3 velocity = GetVelocity();
 		NiPoint3 accel = acceleration;
-		netBasePosition = PredictPosition( netPosition, velocity, accel, time - lastPositionTime );
+		// MATCH-PENDING: R17, the parentheses around the elapsed time (invented): only the schedule shows them (the argument's store); the checksum's fold named hash (invented): only the scratch registers show it
+		netBasePosition = PredictPosition( netPosition, velocity, accel, ( time - lastPositionTime ) );
 		netPosition = netBasePosition;
 		lastExtrapolationTime = time;
 	}
@@ -3795,7 +3831,7 @@ void ShipClass::ReadUpdateMessage( TGMessage *message ) {
 				break;
 			}
 			if ( subsystem->IsTypeOf( CT_POWERED_SUBSYSTEM ) ) {
-				float power = percentage * POWER_PERCENTAGE_UNSCALE;
+				float power = percentage / 255.0f * MAX_POWER_PERCENTAGE;
 				( (PoweredSubsystem *)subsystem )->UpdatePowerPercentageWanted( power, time );
 			}
 		}
@@ -3897,7 +3933,6 @@ depth both go.
 ================
 */
 // FUNCTION: STBC 0x005b2bf0
-// PARKED: schedule: node's world rotation address is formed before the negated direction (retail after it, in eax: its argument evaluated last); a named inward point 86.5, parenthesised flat
 void ShipClass::UpdateAtmosphereEffect( float depth, NiPoint3 *direction ) {
 	TGSound *sound = g_kSoundManager.GetPlayingSound( rumbleSoundID );
 	float volume = depth * 2.0f;
@@ -3926,7 +3961,7 @@ void ShipClass::UpdateAtmosphereEffect( float depth, NiPoint3 *direction ) {
 	if ( depth > 0.0f ) {
 		// the effect's frame: its x axis into the atmosphere, in the model
 		// frame, and two axes across it
-		NiPoint3 forward = -*direction * node->GetWorldRotate();
+		NiPoint3 forward = TGModelUtils::WorldToLocalUnitVector( node, -*direction );
 		NiPoint3 side = forward.Perpendicular();
 		NiMatrix3 rotation;
 		rotation.SetCol( 0, forward );
@@ -4022,7 +4057,7 @@ void ShipClass::DamageRefreshed( void ) {
 		Damage *damage = visibleDamage.GetAt( 0 );
 		if ( damage != NULL ) {
 			NiTListIterator pos = subsystems.list.GetHeadPos();
-			if ( subsystems.list.GetHead()->damageCellX == 0xFFFF ) {
+			if ( subsystems.list.GetHead()->damageCell[0] == 0xFFFF ) {
 				while ( pos ) {
 					RecordDamageCells( damage, subsystems.list.GetNext( pos ) );
 				}
@@ -4076,7 +4111,7 @@ ShipClass::FindBrokenSubsystems
 // FUNCTION: STBC 0x005b3670
 void ShipClass::FindBrokenSubsystems( Damage *damage, ShipSubsystem *subsystem, NiTList<ShipSubsystem *> *found ) {
 	if ( !subsystem->IsInvincible() && subsystem->IsTargetable() == true && subsystem->GetCondition() > 0.0f
-		&& !damage->IsCellSet( subsystem->damageCellX, subsystem->damageCellY, subsystem->damageCellZ ) ) {
+		&& !damage->IsCellSet( subsystem->damageCell[0], subsystem->damageCell[1], subsystem->damageCell[2] ) ) {
 		found->AddTail( subsystem );
 	}
 	if ( subsystem->GetNumChildSubsystems() > 0 ) {
@@ -4093,7 +4128,6 @@ ShipClass::RecordDamageCells
 ================
 */
 // FUNCTION: STBC 0x005b3740
-// PARKED: inline budget: retail calls NiPoint3's constructor (0x414540) out of line for the scaled damage point and the translated sum (the ShipSubsystem damage-point transform wall); this build expands both. The cell search, frame and calls match
 void ShipClass::RecordDamageCells( Damage *damage, ShipSubsystem *subsystem ) {
 	NiPoint3 point = TGModelUtils::LocalToWorldPoint( GetNode(), subsystem->GetDamagePoint() );
 	unsigned short x;
@@ -4114,9 +4148,10 @@ void ShipClass::RecordDamageCells( Damage *damage, ShipSubsystem *subsystem ) {
 			}
 		}
 	}
-	subsystem->damageCellX = x;
-	subsystem->damageCellY = y;
-	subsystem->damageCellZ = z;
+	// MATCH-PENDING: R17, the cell is stored through the invented ShipSubsystem::GetDamageCell(): only the inline budget and the order of the stores show it
+	subsystem->GetDamageCell()[0] = x;
+	subsystem->GetDamageCell()[1] = y;
+	subsystem->GetDamageCell()[2] = z;
 	if ( subsystem->GetNumChildSubsystems() > 0 ) {
 		for ( int i = 0; i < subsystem->GetNumChildSubsystems(); i++ ) {
 			RecordDamageCells( damage, subsystem->GetChildSubsystem( i ) );

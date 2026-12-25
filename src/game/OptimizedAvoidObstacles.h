@@ -121,7 +121,7 @@ protected:
 	bool				IsDirectionSafe( const NiPoint3 &direction, NiTList<AvoidanceCandidate *> *candidates );
 
 	// Notes the object as one in the way, with the time (name invented).
-	void				NoteObstacle( TGObject *object );
+	void				NoteObstacle( ObjectClass *object );
 
 	// Whether two spheres, the first of the radius, each moving by the given
 	// step from its position, touch within the fraction maxTime of the step:

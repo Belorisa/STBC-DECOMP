@@ -341,7 +341,6 @@ Takes the next bit of the current packed byte.
 ================
 */
 // FUNCTION: STBC 0x006cf580
-// PARKED: VC6 keeps the packed byte, not its count, across the bit test; no source form found yet
 bool TGBufferStream::ReadBool( void ) {
 	if ( boolMask == 0 ) {
 		if ( position + 1 > size ) {
@@ -355,7 +354,13 @@ bool TGBufferStream::ReadBool( void ) {
 	}
 	unsigned char packed = buffer[boolPosition];
 	unsigned char count = packed >> MAX_PACKED_BOOLS;
-	bool value = ( boolMask & packed & 0x1F ) != 0;
+	packed &= 0x1F;
+	bool value;
+	if ( packed & boolMask ) {
+		value = true;
+	} else {
+		value = false;
+	}
 	unsigned char lastMask = 1 << count;
 	boolMask <<= 1;
 	if ( boolMask >= lastMask ) {

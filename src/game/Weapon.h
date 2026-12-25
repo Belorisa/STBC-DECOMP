@@ -78,7 +78,9 @@ public:
 
 	bool			IsFiring( void ) { return firing; }
 	void			SetFiring( bool firing_ ) { firing = firing_; }
-	float			GetOverallConditionPercentage( void ) { return parentSubsystem->GetConditionPercentage() * conditionPercentage; }
+	float			GetOverallConditionPercentage( void ) { return GetConditionPercentage() * GetParentSubsystem()->GetConditionPercentage(); }
+	float			GetTimeSinceFiringCheck( void ) { return timeSinceFiringCheck; }	// invented name
+	void			SetTimeSinceFiringCheck( float time ) { timeSinceFiringCheck = time; }	// invented name
 	int				GetTargetID( void ) { return target.targetID; }
 	void			SetTarget( long targetID, const NiPoint3 &offset ) { target.targetID = targetID; target.offset = offset; }	// invented name
 	void			SetTarget( WeaponSystemTarget newTarget );	// invented name
@@ -95,9 +97,6 @@ protected:
 public:
 	// A weapon's firing is checked once this much time has accumulated (invented name).
 	static const float	FIRING_INTERVAL;
-	// Retail copies the interval through fld/fstp (UpdateWeapon), so the read has a copy level of its own;
-	// the getter and its local are invented.
-	static float	GetFiringInterval( void ) { float interval = FIRING_INTERVAL; return interval; }
 };
 
 /*

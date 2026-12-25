@@ -60,9 +60,9 @@ public:
 	void			SetRadius( float radius_ ) { radius = radius_; }
 	void			SetPeriod( float period_ ) { period = period_; }
 	void			SetDuration( float duration_ ) { duration = duration_; }
-	float			GetRadius( void ) { return radius; }
-	float			GetPeriod( void ) { return period; }
-	float			GetDuration( void ) { return duration; }
+	float			GetRadius( void ) { return ( radius ); }	// parentheses (invented)
+	float			GetPeriod( void ) { return ( period ); }	// parentheses (invented)
+	float			GetDuration( void ) { return ( duration ); }	// parentheses (invented)
 	char *			GetTextureName( void ) { return textureName; }
 
 protected:

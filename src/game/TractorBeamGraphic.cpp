@@ -213,7 +213,6 @@ the texture's t coordinate are PhaserBeam's.
 ================
 */
 // FUNCTION: STBC 0x004f5e30
-// DRAFT: register picks (this in esi, retail ebp) and frame slots; retail keeps the ring counter and the core index in frame slots and interleaves the radii stores with the member stores; one SetField more out of line in retail (inline budget, as PhaserGlow)
 TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &color1, const NiColorA &color2, const NiColorA &color3,
 									int numSides_, float radius, float taperRadius, float coreScale, float taperRatio_, float taperMinLength_,
 									float taperMaxLength_, float endRadius_, float lengthTextureTilePerUnit_, float perimeterTile_, float textureSpeed_,
@@ -224,14 +223,14 @@ TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &colo
 	  fadePerVertex( true ), sideOnAlpha( 0.7f ), endOnAlpha( 1.0f ), mainRadius( radius ), endRadius( endRadius_ ), taperMinLength( taperMinLength_ ),
 	  taperRatio( taperRatio_ ), taperMaxLength( taperMaxLength_ ), lengthTextureTilePerUnit( lengthTextureTilePerUnit_ ), perimeterTile( perimeterTile_ ), textureSpeed( textureSpeed_ ),
 	  numSides( numSides_ ), sideAlphas( NULL ), sideTextureT( NULL ), textureOffset( 0.0f ) {
+	// MATCH-PENDING: R17, the ring counter declared per loop and the index locals (index, coreIndex, mirror, middleSide) are shown only by operand order, frame slots and the inline budget
 	int i;
-	int ring;
+	int count = 0;
 
 	NiTriShapeData *data = GetShapeData();
 	NiPoint3 *vertices = data->GetVertices();
 	NiColorA *colors = data->GetColors();
 	unsigned short *triangles = data->GetTriList();
-	int shellVertices = numSides_ * TRACTOR_BEAM_RINGS;	// the core's vertices follow the shell's
 
 	// the sides around half a turn of the beam's axis, the rings' radii
 	// along it
@@ -244,12 +243,13 @@ TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &colo
 	radii[3] = endRadius_;
 	radii[4] = endRadius_ * 0.5f;
 	radii[5] = 0.0f;
+	int shellVertices = numSides_ * TRACTOR_BEAM_RINGS;	// the core's vertices follow the shell's
 	sideAlphas = new float[numSides_ * TRACTOR_BEAM_RINGS * 2];
 	for ( i = 0; i < numSides; i++ ) {
 		float angle = i * step;
 		float cosine = (float)cos( angle );
 		float sine = (float)sin( angle );
-		for ( ring = 0; ring < TRACTOR_BEAM_RINGS; ring++ ) {
+		for ( int ring = 0; ring < TRACTOR_BEAM_RINGS; ring++ ) {
 			int index = ring * numSides_ + i;
 			vertices[index] = NiPoint3( cosine * radii[ring], 0.0f, sine * radii[ring] );
 			if ( ring == 5 ) {
@@ -259,14 +259,14 @@ TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &colo
 			} else {
 				sideAlphas[index] = sine;
 			}
-			index += shellVertices;
-			vertices[index] = NiPoint3( cosine * radii[ring] * coreScale, 0.0f, sine * radii[ring] * coreScale );
+			int coreIndex = ring * numSides_ + i + shellVertices;
+			vertices[coreIndex] = NiPoint3( cosine * radii[ring] * coreScale, 0.0f, sine * radii[ring] * coreScale );
 			if ( ring == 5 ) {
-				sideAlphas[index] = 0.0f;
+				sideAlphas[coreIndex] = 0.0f;
 			} else if ( ring == 4 ) {
-				sideAlphas[index] = sine * 0.5f;
+				sideAlphas[coreIndex] = sine * 0.5f;
 			} else {
-				sideAlphas[index] = sine;
+				sideAlphas[coreIndex] = sine;
 			}
 		}
 	}
@@ -279,11 +279,14 @@ TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &colo
 	for ( i = 0; i < halfSides; i++ ) {
 		NiColorA shellColor = color0 + shellStep * (float)i;
 		NiColorA coreColor = color2 + coreStep * (float)i;
-		for ( ring = 0; ring < TRACTOR_BEAM_RINGS; ring++ ) {
-			colors[ring * numSides_ + i] = shellColor;
-			colors[shellVertices + ring * numSides_ + i] = coreColor;
-			colors[( ring + 1 ) * numSides_ - 1 - i] = shellColor;
-			colors[shellVertices + ( ring + 1 ) * numSides_ - 1 - i] = coreColor;
+		for ( int ring = 0; ring < TRACTOR_BEAM_RINGS; ring++ ) {
+			int index = ring * numSides_ + i;
+			colors[index] = shellColor;
+			int coreIndex = ring * numSides_ + i + shellVertices;
+			colors[coreIndex] = coreColor;
+			int mirror = ( ring + 1 ) * numSides_ - 1 - i;
+			colors[mirror] = shellColor;
+			colors[mirror + shellVertices] = coreColor;
 		}
 	}
 	if ( numSides_ % 2 != 0 ) {
@@ -292,41 +295,37 @@ TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &colo
 		// the index before scaling it (an inc of halfSides, the colours
 		// addressed from .b), as PhaserBeam's twin does (name invented)
 		int middleSide = halfSides + 1;
-		for ( ring = 0; ring < TRACTOR_BEAM_RINGS; ring++ ) {
-			colors[ring * numSides_ + middleSide].r = color1.r;
-			colors[ring * numSides_ + middleSide].g = color1.g;
-			colors[ring * numSides_ + middleSide].b = color1.b;
-			colors[shellVertices + ring * numSides_ + middleSide].r = color3.r;
-			colors[shellVertices + ring * numSides_ + middleSide].g = color3.g;
-			colors[shellVertices + ring * numSides_ + middleSide].b = color3.b;
+		for ( int ring = 0; ring < TRACTOR_BEAM_RINGS; ring++ ) {
+			int index = ring * numSides_ + middleSide;
+			colors[index].r = color1.r;
+			colors[index].g = color1.g;
+			colors[index].b = color1.b;
+			colors[index + shellVertices].r = color3.r;
+			colors[index + shellVertices].g = color3.g;
+			colors[index + shellVertices].b = color3.b;
 		}
 	}
 
 	// two triangles between each pair of rings and sides, the shell's then
 	// the core's
-	int count = 0;
 	for ( i = 0; i < numSides_ - 1; i++ ) {
-		for ( ring = 0; ring < TRACTOR_BEAM_RINGS - 1; ring++ ) {
-			unsigned short a = ring * numSides_ + i;
-			unsigned short b = ( ring + 1 ) * numSides_ + i;
-			triangles[count++] = a;
-			triangles[count++] = b + 1;
-			triangles[count++] = a + 1;
-			triangles[count++] = b;
-			triangles[count++] = b + 1;
-			triangles[count++] = a;
+		for ( int ring = 0; ring < TRACTOR_BEAM_RINGS - 1; ring++ ) {
+			triangles[count++] = ring * numSides_ + i;
+			triangles[count++] = ( ring + 1 ) * numSides_ + i + 1;
+			triangles[count++] = ring * numSides_ + i + 1;
+			triangles[count++] = ( ring + 1 ) * numSides_ + i;
+			triangles[count++] = ( ring + 1 ) * numSides_ + i + 1;
+			triangles[count++] = ring * numSides_ + i;
 		}
 	}
 	for ( i = 0; i < numSides_ - 1; i++ ) {
-		for ( ring = 0; ring < TRACTOR_BEAM_RINGS - 1; ring++ ) {
-			unsigned short a = ring * numSides_ + shellVertices + i;
-			unsigned short b = ( ring + 1 ) * numSides_ + shellVertices + i;
-			triangles[count++] = a;
-			triangles[count++] = b + 1;
-			triangles[count++] = a + 1;
-			triangles[count++] = b;
-			triangles[count++] = b + 1;
-			triangles[count++] = a;
+		for ( int ring = 0; ring < TRACTOR_BEAM_RINGS - 1; ring++ ) {
+			triangles[count++] = ring * numSides_ + i + shellVertices;
+			triangles[count++] = ( ring + 1 ) * numSides_ + i + 1 + shellVertices;
+			triangles[count++] = ring * numSides_ + i + 1 + shellVertices;
+			triangles[count++] = ( ring + 1 ) * numSides_ + i + shellVertices;
+			triangles[count++] = ( ring + 1 ) * numSides_ + i + 1 + shellVertices;
+			triangles[count++] = ring * numSides_ + i + shellVertices;
 		}
 	}
 
@@ -334,7 +333,7 @@ TractorBeamShape::TractorBeamShape( const NiColorA &color0, const NiColorA &colo
 	sideTextureT = new float[numSides_ * TRACTOR_BEAM_RINGS * 2];
 	for ( i = 0; i < numSides_; i++ ) {
 		float t = (float)i / sides;
-		for ( ring = 0; ring < TRACTOR_BEAM_RINGS; ring++ ) {
+		for ( int ring = 0; ring < TRACTOR_BEAM_RINGS; ring++ ) {
 			sideTextureT[ring * numSides_ + i] = t * perimeterTile;
 			sideTextureT[shellVertices + ring * numSides_ + i] = t * perimeterTile;
 		}
@@ -400,8 +399,8 @@ of the tube gets the same height on each ring. The model bound is recomputed.
 ================
 */
 // FUNCTION: STBC 0x004f6c10
-// PARKED: schedule: retail tests the side count after the second ring store (fld; test; fstp), this build before it; declaration order of the vertex pointer, the core offset and the rings doesn't move it
 void TractorBeamShape::SetDirection( const NiPoint3 &direction_, float length_ ) {
+	// MATCH-PENDING: R17, halfFlare and the grouped ( endRadius * 0.75f ) are invented: only the schedule shows the first and only the operand order of the loop's imul the second
 	direction = direction_;
 	length = length_;
 
@@ -425,10 +424,11 @@ void TractorBeamShape::SetDirection( const NiPoint3 &direction_, float length_ )
 
 	float rings[TRACTOR_BEAM_RINGS];
 	rings[0] = 0.0f;
-	rings[1] = flare * 0.5f;
+	float halfFlare = flare * 0.5f;
+	rings[1] = halfFlare;
 	rings[2] = flare;
 	rings[3] = flare + middle;
-	rings[4] = endRadius * 0.75f + middle + flare;
+	rings[4] = ( endRadius * 0.75f ) + middle + flare;
 	rings[5] = endRadius + middle + flare;
 
 	NiPoint3 *vertices = GetShapeData()->GetVertices();
@@ -456,19 +456,20 @@ vertex) is seen end on.
 ================
 */
 // FUNCTION: STBC 0x004f6ea0
-// DRAFT: calls and branches as retail's; the frame is 0xC larger (retail packs viewAlpha, toEye's y and nearPlane differently), so the slots differ throughout; in the fade loop retail keeps toEye's x and z on the FPU and spills y, ours spills x and y
+// PARKED: register: one x87 operand order is left: retail sums the squares of toEye x, y, z (0x4F792A; ours y, z, x); calls, branches, frame and the rest are retail's. toEye.Unitize() gives retail's three loads and two pops, but takes 39 to 55 tuples of statements this source lacks
 void TractorBeamShape::OnPreDisplay( NiCamera *camera ) {
 	// cut the beam at the plane just past the eye
 	NiPlane nearPlane;
-	NiPoint3 ahead = camera->GetWorldDirection() + camera->GetWorldLocation();
-	nearPlane.SetConstant( camera->GetWorldDirection() * ahead );
+	nearPlane.SetConstant( camera->GetWorldDirection() * ( camera->GetWorldDirection() + camera->GetWorldLocation() ) );
 	nearPlane.SetNormal( camera->GetWorldDirection() );
 	NiPoint3 start = worldTranslate;
 	NiPoint3 end = start + direction * length;
 	float startSide = nearPlane.Distance( start );
 	float endSide = nearPlane.Distance( end );
 	if ( startSide < 0.0f || endSide < 0.0f ) {
-		NiPoint3 onPlane = nearPlane.GetNormal() * nearPlane.GetConstant();
+		// the constant read as a member (public in Gamebryo's NiPlane.h): retail
+		// loads each component of the normal before it
+		NiPoint3 onPlane = nearPlane.GetNormal() * nearPlane.constant;
 		NiPoint3 segment = end - start;
 		float t = -( ( nearPlane.GetNormal() * ( start - onPlane ) ) / ( nearPlane.GetNormal() * segment ) );
 		NiPoint3 cut = segment * t + start;
@@ -514,27 +515,29 @@ void TractorBeamShape::OnPreDisplay( NiCamera *camera ) {
 	}
 
 	// the world transform, turned about the axis to face the eye
+	const NiMatrix3 &rotate = localRotate;
+	const NiPoint3 &translate = localTranslate;
 	float scale = localScale;
 	NiMatrix3 faceRotate = NiMatrix3::IDENTITY;
-	NiPoint3 toCamera = ( 1.0f / scale ) * ( ( camera->GetWorldLocation() - localTranslate ) * localRotate );
+	NiPoint3 toCamera = ( 1.0f / scale ) * ( ( camera->GetWorldLocation() - translate ) * rotate );
 	float toCameraLength = sqrt( toCamera.x * toCamera.x + toCamera.z * toCamera.z );
 	if ( toCameraLength >= 1e-12f ) {
-		float invLength = 1.0f / toCameraLength;
-		toCamera.x *= invLength;
-		toCamera.z *= invLength;
+		toCameraLength = 1.0f / toCameraLength;	// RULE-EXCEPTION: R30, the reciprocal reuses the length (x87 keeps it on the stack)
+		toCamera.x *= toCameraLength;
+		toCamera.z *= toCameraLength;
 		faceRotate.SetCol( 0, toCamera.z, 0.0f, -toCamera.x );
 		faceRotate.SetCol( 1, 0.0f, 1.0f, 0.0f );
 		faceRotate.SetCol( 2, toCamera.x, 0.0f, toCamera.z );
 	}
-	worldRotate = localRotate * faceRotate;
-	worldTranslate = localTranslate;
+	worldRotate = rotate * faceRotate;
+	worldTranslate = translate;
 	worldScale = scale;
 
 	// the texture rolls with the view across the beam
 	NiPoint3 *vertices = modelData->GetVertices();
 	NiPoint2 *textures = modelData->GetTextures();
 	NiColorA *colors = modelData->GetColors();
-	NiPoint3 view = -camera->GetWorldDirection() * localRotate;
+	NiPoint3 view = -camera->GetWorldDirection() * rotate;
 	float roll;
 	if ( view.z >= 0.0f ) {
 		roll = (float)asin( view.x ) / NI_PI * perimeterTile;
@@ -544,11 +547,10 @@ void TractorBeamShape::OnPreDisplay( NiCamera *camera ) {
 
 	// the sides fade as they are seen end on
 	if ( fadePerVertex == true ) {
-		NiPoint3 eye = ( 1.0f / worldScale ) * ( ( camera->GetWorldLocation() - worldTranslate ) * worldRotate );
-		int vertexCount = modelData->GetVertexCount();
-		for ( int i = 0; i < vertexCount; i++ ) {
+		NiPoint3 eye = ( ( camera->GetWorldLocation() - worldTranslate ) * worldRotate ) * ( 1.0f / GetWorldScale() );
+		for ( int i = 0, vertexCount = modelData->GetVertexCount(); i < vertexCount; i++ ) {
 			NiPoint3 toEye = eye - vertices[i];
-			float distance = toEye.Length();
+			float distance = sqrt( toEye.SqrLength() );
 			float cosine;
 			if ( distance > 1e-06f ) {
 				cosine = ( 1.0f / distance ) * toEye.y;
@@ -563,8 +565,7 @@ void TractorBeamShape::OnPreDisplay( NiCamera *camera ) {
 	} else {
 		// one fade for every side, from the view
 		float viewAlpha = ( endOnAlpha - sideOnAlpha ) * (float)fabs( view.y ) + sideOnAlpha;
-		int vertexCount = modelData->GetVertexCount();
-		for ( int i = 0; i < vertexCount; i++ ) {
+		for ( int i = 0, vertexCount = modelData->GetVertexCount(); i < vertexCount; i++ ) {
 			float alpha = viewAlpha * sideAlphas[i];
 			colors[i].a = alpha * alpha;
 			textures[i].x = vertices[i].y * lengthTextureTilePerUnit + textureOffset;
@@ -763,7 +764,6 @@ beam's blue.
 ================
 */
 // FUNCTION: STBC 0x004f84c0
-// PARKED: as PhaserGraphic's constructor: retail pushes the property's beam width through fld/fstp in the beam's argument list, this build copies it with integer moves; the colour locals' frame slots follow from it
 TractorBeamGraphic::TractorBeamGraphic( TractorBeamProperty *property, ShipClass *ship_ ) : ship( ship_ ) {
 	NiColorA color( 0.4f, 0.4f, 1.0f, 1.0f );
 	AttachChild( new TractorBeamShape( color, color, color, color, 12, property->GetTractorBeamWidth() * 0.25f, 0.0f, 0.45f,

@@ -50,10 +50,10 @@
 
 // The handler table's dynamic initialiser, the registration of its exit-time
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x005a3bc0 _$E467
-// FUNCTION: STBC 0x005a3bd0 _$E463
-// FUNCTION: STBC 0x005a3be0 _$E466
-// FUNCTION: STBC 0x005a3bf0 _$E464
+// FUNCTION: STBC 0x005a3bc0 _$E466
+// FUNCTION: STBC 0x005a3bd0 _$E462
+// FUNCTION: STBC 0x005a3be0 _$E465
+// FUNCTION: STBC 0x005a3bf0 _$E463
 // DATA: STBC 0x0098e398
 TGEventHandlerTable Planet::classHandlers;
 
@@ -64,8 +64,7 @@ static const float FULL_DAMAGE_SPEED = 7.5f;
 // DATA: STBC 0x008942b4
 static const float NO_DAMAGE_SPEED = 0.5f;
 // The atmosphere a sun's flares reach without one of its own (invented name).
-// DATA: STBC 0x008942b8
-static const float DEFAULT_ATMOSPHERE_RADIUS = 125.0f;
+#define DEFAULT_ATMOSPHERE_RADIUS	125.0f
 
 /*
 ================
@@ -242,19 +241,20 @@ factor.
 ================
 */
 // FUNCTION: STBC 0x005a3f30
-// PARKED: inline budget and x87 locals: retail inlines the velocity product's NiPoint3 constructor (site 17.1 needs a share of 47, ours 46) and so calls the last operator= out of line; ours keeps distance on the FPU stack where retail keeps it in a frame slot (frame 8 bytes larger)
 float Planet::GetEnvironmentalDamage( float damage, ObjectClass *object, float *depth, NiPoint3 *direction ) {
 	*depth = 0.0f;
 	const NiPoint3 &objectLocation = object->GetNiObject()->GetWorldTranslate();
 	const NiPoint3 &location = GetNiObject()->GetWorldTranslate();
-	NiPoint3 offset = objectLocation - location;
-	float distanceSquared = offset.SqrLength();
-	float distance = radius;
+	float distanceSquared = ( objectLocation - location ).SqrLength();
+	float distance;
 	float speedFactor = 0.0f;
-	float outerRadius = atmosphereRadius + radius;
-	if ( distanceSquared < outerRadius * outerRadius && distance * distance < distanceSquared ) {
-		distance = sqrtf( distanceSquared );
-		*depth = 1.0f - ( distance - radius ) / atmosphereRadius;
+	float outerRadius = GetAtmosphereRadius() + radius;
+	// retail's copy, loaded and stored (0x5A3F95, 0x5A3FA0) before the first test's branch (0x5A3FCB); set before
+	// the outer radius it stays on the FPU and has no store
+	float innerRadius = radius;
+	if ( distanceSquared < outerRadius * outerRadius && innerRadius * innerRadius < distanceSquared ) {
+		distance = (float)sqrt( distanceSquared );
+		*depth = 1.0f - ( distance - radius ) / GetAtmosphereRadius();
 		float speed = object->GetNiObject()->GetWorldVelocity().Length();
 		if ( speed > NO_DAMAGE_SPEED ) {
 			if ( speed < FULL_DAMAGE_SPEED ) {
@@ -270,12 +270,12 @@ float Planet::GetEnvironmentalDamage( float damage, ObjectClass *object, float *
 		*depth = 0.0f;
 	}
 	if ( *depth > 0.0f ) {
-		*direction = -object->GetNiObject()->GetWorldVelocity() * speedFactor + ( objectLocation - location ) / distance * ( 1.0f - speedFactor );
+		*direction = speedFactor * -object->GetNiObject()->GetWorldVelocity() + ( 1.0f - speedFactor ) * ( ( objectLocation - location ) / distance );
 		direction->Unitize();
-		return damage * *depth;
+	} else {
+		*direction = -object->GetNiObject()->GetWorldVelocity();
+		*depth = 0.0f;
 	}
-	*direction = -object->GetNiObject()->GetWorldVelocity();
-	*depth = 0.0f;
 	return damage * *depth;
 }
 
@@ -331,29 +331,38 @@ An object that comes inside the planet radius sends a collision event; one that 
 ================
 */
 // FUNCTION: STBC 0x005a42c0
-// PARKED: block order: retail lays the damage block after the collision block (both share the AddEvent tail) and duplicates the CallNextHandler tail for the miss inside the atmosphere; ours keeps the damage block in place; the miss's explicit CallNextHandler; return; compiles the same as falling to the final call
 void Planet::AtmosphereProximityHandler( ProximityEvent *event ) {
 	DamageableObject *object = DamageableObject::Cast( event->GetObject() );
 	if ( object != NULL ) {
 		float reach = object->GetWorldBound().GetRadius() + radius;
+		// MATCH-PENDING: R17, the flag: the compiler threads it away, and only the order of the two events' blocks
+		// shows it; the early return is retail's own (0x5A43BD)
+		bool inAtmosphere = false;
 		if ( ( object->GetWorldLocation() - GetWorldLocation() ).SqrLength() >= reach * reach ) {
 			if ( atmosphereRadius > 0.0f ) {
 				reach = object->GetWorldBound().GetRadius() + radius;
 				reach += atmosphereRadius;
 				if ( ( object->GetWorldLocation() - GetWorldLocation() ).SqrLength() < reach * reach ) {
-					TGEvent *damage = new TGEvent;
-					damage->SetEventType( ET_ENVIRONMENT_DAMAGE );
-					damage->SetSource( this );
-					damage->SetDestination( object );
-					g_kEventManager.AddEvent( damage );
+					inAtmosphere = true;
 				}
 			}
-		} else {
+			if ( !inAtmosphere ) {
+				CallNextHandler( event );
+				return;
+			}
+		}
+		if ( !inAtmosphere ) {
 			TGEvent *collision = new TGEvent;
 			collision->SetEventType( ET_PLANET_COLLISION );
 			collision->SetSource( this );
 			collision->SetDestination( event->GetObject() );
 			g_kEventManager.AddEvent( collision );
+		} else {
+			TGEvent *damage = new TGEvent;
+			damage->SetEventType( ET_ENVIRONMENT_DAMAGE );
+			damage->SetSource( this );
+			damage->SetDestination( object );
+			g_kEventManager.AddEvent( damage );
 		}
 	}
 	CallNextHandler( event );
@@ -378,11 +387,7 @@ void Planet::CreateModel( void ) {
 	}
 	SetNiObject( model );
 	model->Update( 0.0f );
-	float scale = radius / model->GetWorldBound().GetRadius();
-	if ( scale <= 0.0f ) {
-		scale = -scale;
-	}
-	model->SetScale( scale );
+	model->SetScale( radius / model->GetWorldBound().GetRadius() );
 	model->Update( 0.0f );
 }
 
@@ -426,8 +431,8 @@ bool Planet::UnSerialize( TGStream *stream ) {
 }
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x005a50d0 _$E483
-// FUNCTION: STBC 0x005a50f0 _$E482
+// FUNCTION: STBC 0x005a50d0 _$E482
+// FUNCTION: STBC 0x005a50f0 _$E481
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x005a3b00 _$E32
@@ -450,138 +455,138 @@ bool Planet::UnSerialize( TGStream *stream ) {
 // FUNCTION: STBC 0x005a48c0 _$E88
 // FUNCTION: STBC 0x005a48d0 _$E104
 // FUNCTION: STBC 0x005a48e0 _$E103
-// FUNCTION: STBC 0x005a48f0 _$E205
-// FUNCTION: STBC 0x005a4900 _$E204
-// FUNCTION: STBC 0x005a4910 _$E218
-// FUNCTION: STBC 0x005a4920 _$E217
+// FUNCTION: STBC 0x005a48f0 _$E204
+// FUNCTION: STBC 0x005a4900 _$E203
+// FUNCTION: STBC 0x005a4910 _$E217
+// FUNCTION: STBC 0x005a4920 _$E216
 // FUNCTION: STBC 0x005a4930 _$E109
 // FUNCTION: STBC 0x005a4940 _$E108
-// FUNCTION: STBC 0x005a4950 _$E290
-// FUNCTION: STBC 0x005a4960 _$E289
+// FUNCTION: STBC 0x005a4950 _$E289
+// FUNCTION: STBC 0x005a4960 _$E288
 // FUNCTION: STBC 0x005a4970 _$E113
 // FUNCTION: STBC 0x005a4980 _$E112
-// FUNCTION: STBC 0x005a4990 _$E294
-// FUNCTION: STBC 0x005a49a0 _$E293
-// FUNCTION: STBC 0x005a49b0 _$E301
-// FUNCTION: STBC 0x005a49c0 _$E300
-// FUNCTION: STBC 0x005a49d0 _$E312
-// FUNCTION: STBC 0x005a49e0 _$E311
-// FUNCTION: STBC 0x005a49f0 _$E316
-// FUNCTION: STBC 0x005a4a00 _$E315
-// FUNCTION: STBC 0x005a4a10 _$E223
-// FUNCTION: STBC 0x005a4a20 _$E222
-// FUNCTION: STBC 0x005a4a30 _$E163
-// FUNCTION: STBC 0x005a4a40 _$E162
-// FUNCTION: STBC 0x005a4a50 _$E167
-// FUNCTION: STBC 0x005a4a60 _$E166
-// FUNCTION: STBC 0x005a4a70 _$E171
-// FUNCTION: STBC 0x005a4a80 _$E170
-// FUNCTION: STBC 0x005a4a90 _$E178
-// FUNCTION: STBC 0x005a4aa0 _$E177
-// FUNCTION: STBC 0x005a4ab0 _$E182
-// FUNCTION: STBC 0x005a4ac0 _$E181
-// FUNCTION: STBC 0x005a4ad0 _$E188
-// FUNCTION: STBC 0x005a4ae0 _$E187
-// FUNCTION: STBC 0x005a4af0 _$E320
-// FUNCTION: STBC 0x005a4b00 _$E319
-// FUNCTION: STBC 0x005a4b10 _$E324
-// FUNCTION: STBC 0x005a4b20 _$E323
-// FUNCTION: STBC 0x005a4b30 _$E328
-// FUNCTION: STBC 0x005a4b40 _$E327
-// FUNCTION: STBC 0x005a4b50 _$E332
-// FUNCTION: STBC 0x005a4b60 _$E331
-// FUNCTION: STBC 0x005a4b70 _$E336
-// FUNCTION: STBC 0x005a4b80 _$E335
-// FUNCTION: STBC 0x005a4b90 _$E340
-// FUNCTION: STBC 0x005a4ba0 _$E339
-// FUNCTION: STBC 0x005a4bb0 _$E344
-// FUNCTION: STBC 0x005a4bc0 _$E343
-// FUNCTION: STBC 0x005a4bd0 _$E348
-// FUNCTION: STBC 0x005a4be0 _$E347
-// FUNCTION: STBC 0x005a4bf0 _$E352
-// FUNCTION: STBC 0x005a4c00 _$E351
-// FUNCTION: STBC 0x005a4c10 _$E356
-// FUNCTION: STBC 0x005a4c20 _$E355
-// FUNCTION: STBC 0x005a4c30 _$E228
-// FUNCTION: STBC 0x005a4c40 _$E227
-// FUNCTION: STBC 0x005a4c50 _$E360
-// FUNCTION: STBC 0x005a4c60 _$E359
-// FUNCTION: STBC 0x005a4c70 _$E233
-// FUNCTION: STBC 0x005a4c80 _$E232
-// FUNCTION: STBC 0x005a4c90 _$E364
-// FUNCTION: STBC 0x005a4ca0 _$E363
-// FUNCTION: STBC 0x005a4cb0 _$E368
-// FUNCTION: STBC 0x005a4cc0 _$E367
-// FUNCTION: STBC 0x005a4cd0 _$E372
-// FUNCTION: STBC 0x005a4ce0 _$E371
-// FUNCTION: STBC 0x005a4cf0 _$E376
-// FUNCTION: STBC 0x005a4d00 _$E375
+// FUNCTION: STBC 0x005a4990 _$E293
+// FUNCTION: STBC 0x005a49a0 _$E292
+// FUNCTION: STBC 0x005a49b0 _$E300
+// FUNCTION: STBC 0x005a49c0 _$E299
+// FUNCTION: STBC 0x005a49d0 _$E311
+// FUNCTION: STBC 0x005a49e0 _$E310
+// FUNCTION: STBC 0x005a49f0 _$E315
+// FUNCTION: STBC 0x005a4a00 _$E314
+// FUNCTION: STBC 0x005a4a10 _$E222
+// FUNCTION: STBC 0x005a4a20 _$E221
+// FUNCTION: STBC 0x005a4a30 _$E162
+// FUNCTION: STBC 0x005a4a40 _$E161
+// FUNCTION: STBC 0x005a4a50 _$E166
+// FUNCTION: STBC 0x005a4a60 _$E165
+// FUNCTION: STBC 0x005a4a70 _$E170
+// FUNCTION: STBC 0x005a4a80 _$E169
+// FUNCTION: STBC 0x005a4a90 _$E177
+// FUNCTION: STBC 0x005a4aa0 _$E176
+// FUNCTION: STBC 0x005a4ab0 _$E181
+// FUNCTION: STBC 0x005a4ac0 _$E180
+// FUNCTION: STBC 0x005a4ad0 _$E187
+// FUNCTION: STBC 0x005a4ae0 _$E186
+// FUNCTION: STBC 0x005a4af0 _$E319
+// FUNCTION: STBC 0x005a4b00 _$E318
+// FUNCTION: STBC 0x005a4b10 _$E323
+// FUNCTION: STBC 0x005a4b20 _$E322
+// FUNCTION: STBC 0x005a4b30 _$E327
+// FUNCTION: STBC 0x005a4b40 _$E326
+// FUNCTION: STBC 0x005a4b50 _$E331
+// FUNCTION: STBC 0x005a4b60 _$E330
+// FUNCTION: STBC 0x005a4b70 _$E335
+// FUNCTION: STBC 0x005a4b80 _$E334
+// FUNCTION: STBC 0x005a4b90 _$E339
+// FUNCTION: STBC 0x005a4ba0 _$E338
+// FUNCTION: STBC 0x005a4bb0 _$E343
+// FUNCTION: STBC 0x005a4bc0 _$E342
+// FUNCTION: STBC 0x005a4bd0 _$E347
+// FUNCTION: STBC 0x005a4be0 _$E346
+// FUNCTION: STBC 0x005a4bf0 _$E351
+// FUNCTION: STBC 0x005a4c00 _$E350
+// FUNCTION: STBC 0x005a4c10 _$E355
+// FUNCTION: STBC 0x005a4c20 _$E354
+// FUNCTION: STBC 0x005a4c30 _$E227
+// FUNCTION: STBC 0x005a4c40 _$E226
+// FUNCTION: STBC 0x005a4c50 _$E359
+// FUNCTION: STBC 0x005a4c60 _$E358
+// FUNCTION: STBC 0x005a4c70 _$E232
+// FUNCTION: STBC 0x005a4c80 _$E231
+// FUNCTION: STBC 0x005a4c90 _$E363
+// FUNCTION: STBC 0x005a4ca0 _$E362
+// FUNCTION: STBC 0x005a4cb0 _$E367
+// FUNCTION: STBC 0x005a4cc0 _$E366
+// FUNCTION: STBC 0x005a4cd0 _$E371
+// FUNCTION: STBC 0x005a4ce0 _$E370
+// FUNCTION: STBC 0x005a4cf0 _$E375
+// FUNCTION: STBC 0x005a4d00 _$E374
 // FUNCTION: STBC 0x005a4d10 _$E133
 // FUNCTION: STBC 0x005a4d20 _$E132
-// FUNCTION: STBC 0x005a4d30 _$E380
-// FUNCTION: STBC 0x005a4d40 _$E379
-// FUNCTION: STBC 0x005a4d50 _$E384
-// FUNCTION: STBC 0x005a4d60 _$E383
-// FUNCTION: STBC 0x005a4d70 _$E388
-// FUNCTION: STBC 0x005a4d80 _$E387
-// FUNCTION: STBC 0x005a4d90 _$E239
-// FUNCTION: STBC 0x005a4da0 _$E238
-// FUNCTION: STBC 0x005a4db0 _$E244
-// FUNCTION: STBC 0x005a4dc0 _$E243
-// FUNCTION: STBC 0x005a4dd0 _$E254
-// FUNCTION: STBC 0x005a4de0 _$E253
-// FUNCTION: STBC 0x005a4df0 _$E392
-// FUNCTION: STBC 0x005a4e00 _$E391
-// FUNCTION: STBC 0x005a4e10 _$E259
-// FUNCTION: STBC 0x005a4e20 _$E258
-// FUNCTION: STBC 0x005a4e30 _$E396
-// FUNCTION: STBC 0x005a4e40 _$E395
-// FUNCTION: STBC 0x005a4e50 _$E400
-// FUNCTION: STBC 0x005a4e60 _$E399
-// FUNCTION: STBC 0x005a4e70 _$E264
-// FUNCTION: STBC 0x005a4e80 _$E263
-// FUNCTION: STBC 0x005a4e90 _$E404
-// FUNCTION: STBC 0x005a4ea0 _$E403
-// FUNCTION: STBC 0x005a4eb0 _$E249
-// FUNCTION: STBC 0x005a4ec0 _$E248
-// FUNCTION: STBC 0x005a4ed0 _$E408
-// FUNCTION: STBC 0x005a4ee0 _$E407
-// FUNCTION: STBC 0x005a4ef0 _$E412
-// FUNCTION: STBC 0x005a4f00 _$E411
-// FUNCTION: STBC 0x005a4f10 _$E269
-// FUNCTION: STBC 0x005a4f20 _$E268
-// FUNCTION: STBC 0x005a4f30 _$E274
-// FUNCTION: STBC 0x005a4f40 _$E273
-// FUNCTION: STBC 0x005a4f50 _$E416
-// FUNCTION: STBC 0x005a4f60 _$E415
-// FUNCTION: STBC 0x005a4f70 _$E420
-// FUNCTION: STBC 0x005a4f80 _$E419
-// FUNCTION: STBC 0x005a4f90 _$E424
-// FUNCTION: STBC 0x005a4fa0 _$E423
-// FUNCTION: STBC 0x005a4fb0 _$E428
-// FUNCTION: STBC 0x005a4fc0 _$E427
-// FUNCTION: STBC 0x005a4fd0 _$E432
-// FUNCTION: STBC 0x005a4fe0 _$E431
-// FUNCTION: STBC 0x005a4ff0 _$E436
-// FUNCTION: STBC 0x005a5000 _$E435
-// FUNCTION: STBC 0x005a5010 _$E440
-// FUNCTION: STBC 0x005a5020 _$E439
-// FUNCTION: STBC 0x005a5030 _$E444
-// FUNCTION: STBC 0x005a5040 _$E443
-// FUNCTION: STBC 0x005a5050 _$E279
-// FUNCTION: STBC 0x005a5060 _$E278
-// FUNCTION: STBC 0x005a5070 _$E448
-// FUNCTION: STBC 0x005a5080 _$E447
+// FUNCTION: STBC 0x005a4d30 _$E379
+// FUNCTION: STBC 0x005a4d40 _$E378
+// FUNCTION: STBC 0x005a4d50 _$E383
+// FUNCTION: STBC 0x005a4d60 _$E382
+// FUNCTION: STBC 0x005a4d70 _$E387
+// FUNCTION: STBC 0x005a4d80 _$E386
+// FUNCTION: STBC 0x005a4d90 _$E238
+// FUNCTION: STBC 0x005a4da0 _$E237
+// FUNCTION: STBC 0x005a4db0 _$E243
+// FUNCTION: STBC 0x005a4dc0 _$E242
+// FUNCTION: STBC 0x005a4dd0 _$E253
+// FUNCTION: STBC 0x005a4de0 _$E252
+// FUNCTION: STBC 0x005a4df0 _$E391
+// FUNCTION: STBC 0x005a4e00 _$E390
+// FUNCTION: STBC 0x005a4e10 _$E258
+// FUNCTION: STBC 0x005a4e20 _$E257
+// FUNCTION: STBC 0x005a4e30 _$E395
+// FUNCTION: STBC 0x005a4e40 _$E394
+// FUNCTION: STBC 0x005a4e50 _$E399
+// FUNCTION: STBC 0x005a4e60 _$E398
+// FUNCTION: STBC 0x005a4e70 _$E263
+// FUNCTION: STBC 0x005a4e80 _$E262
+// FUNCTION: STBC 0x005a4e90 _$E403
+// FUNCTION: STBC 0x005a4ea0 _$E402
+// FUNCTION: STBC 0x005a4eb0 _$E248
+// FUNCTION: STBC 0x005a4ec0 _$E247
+// FUNCTION: STBC 0x005a4ed0 _$E407
+// FUNCTION: STBC 0x005a4ee0 _$E406
+// FUNCTION: STBC 0x005a4ef0 _$E411
+// FUNCTION: STBC 0x005a4f00 _$E410
+// FUNCTION: STBC 0x005a4f10 _$E268
+// FUNCTION: STBC 0x005a4f20 _$E267
+// FUNCTION: STBC 0x005a4f30 _$E273
+// FUNCTION: STBC 0x005a4f40 _$E272
+// FUNCTION: STBC 0x005a4f50 _$E415
+// FUNCTION: STBC 0x005a4f60 _$E414
+// FUNCTION: STBC 0x005a4f70 _$E419
+// FUNCTION: STBC 0x005a4f80 _$E418
+// FUNCTION: STBC 0x005a4f90 _$E423
+// FUNCTION: STBC 0x005a4fa0 _$E422
+// FUNCTION: STBC 0x005a4fb0 _$E427
+// FUNCTION: STBC 0x005a4fc0 _$E426
+// FUNCTION: STBC 0x005a4fd0 _$E431
+// FUNCTION: STBC 0x005a4fe0 _$E430
+// FUNCTION: STBC 0x005a4ff0 _$E435
+// FUNCTION: STBC 0x005a5000 _$E434
+// FUNCTION: STBC 0x005a5010 _$E439
+// FUNCTION: STBC 0x005a5020 _$E438
+// FUNCTION: STBC 0x005a5030 _$E443
+// FUNCTION: STBC 0x005a5040 _$E442
+// FUNCTION: STBC 0x005a5050 _$E278
+// FUNCTION: STBC 0x005a5060 _$E277
+// FUNCTION: STBC 0x005a5070 _$E447
+// FUNCTION: STBC 0x005a5080 _$E446
 // FUNCTION: STBC 0x005a5090 _$E124
 // FUNCTION: STBC 0x005a50a0 _$E123
-// FUNCTION: STBC 0x005a50b0 _$E284
-// FUNCTION: STBC 0x005a50c0 _$E283
-// FUNCTION: STBC 0x005a5100 _$E452
-// FUNCTION: STBC 0x005a5110 _$E451
-// FUNCTION: STBC 0x005a5120 _$E457
-// FUNCTION: STBC 0x005a5130 _$E456
-// FUNCTION: STBC 0x005a5140 _$E461
-// FUNCTION: STBC 0x005a5150 _$E460
+// FUNCTION: STBC 0x005a50b0 _$E283
+// FUNCTION: STBC 0x005a50c0 _$E282
+// FUNCTION: STBC 0x005a5100 _$E451
+// FUNCTION: STBC 0x005a5110 _$E450
+// FUNCTION: STBC 0x005a5120 _$E456
+// FUNCTION: STBC 0x005a5130 _$E455
+// FUNCTION: STBC 0x005a5140 _$E460
+// FUNCTION: STBC 0x005a5150 _$E459
 
 /*
 ================
@@ -600,10 +605,10 @@ Sun *Sun::Cast( TGObject *object ) {
 
 // The handler table's dynamic initialiser, the registration of its exit-time
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x005a4600 _$E473
-// FUNCTION: STBC 0x005a4610 _$E469
-// FUNCTION: STBC 0x005a4620 _$E472
-// FUNCTION: STBC 0x005a4630 _$E470
+// FUNCTION: STBC 0x005a4600 _$E472
+// FUNCTION: STBC 0x005a4610 _$E468
+// FUNCTION: STBC 0x005a4620 _$E471
+// FUNCTION: STBC 0x005a4630 _$E469
 // DATA: STBC 0x0098e3c0
 TGEventHandlerTable Sun::classHandlers;
 
@@ -636,9 +641,12 @@ none), and makes it the object's.
 ================
 */
 // FUNCTION: STBC 0x005a4780
-// DRAFT: x87 order: retail loads radius before the branch and adds 125 or the atmosphere in each arm; this build loads the chosen addend and adds radius after
 void Sun::CreateSunModel( void ) {
-	SetNiObject( SunEffect::Create( baseTexture, flareTexture, radius + ( atmosphereRadius == 0.0f ? DEFAULT_ATMOSPHERE_RADIUS : atmosphereRadius ), radius ) );
+	if ( atmosphereRadius == 0.0f ) {
+		SetNiObject( SunEffect::Create( baseTexture, flareTexture, radius + DEFAULT_ATMOSPHERE_RADIUS, radius ) );
+	} else {
+		SetNiObject( SunEffect::Create( baseTexture, flareTexture, radius + atmosphereRadius, radius ) );
+	}
 }
 
 /*

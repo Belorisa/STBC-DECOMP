@@ -524,7 +524,6 @@ scale, over the screen's width.
 ================
 */
 // FUNCTION: STBC 0x0072c8a0 ?GetIconScreenWidth@TGIconGroup@@QAEMH@Z
-// PARKED: bytes match except the divide, which retail schedules before the last pop of the epilogue; operand order, a local for the size and a combined form tried
 float TGIconGroup::GetIconScreenWidth( int iconNum ) {
 	TGIconLocation *location;
 	if ( !icons.GetAt( iconNum, location ) ) {
@@ -533,7 +532,11 @@ float TGIconGroup::GetIconScreenWidth( int iconNum ) {
 	if ( location == NULL ) {
 		return 0.0f;
 	}
-	return g_kIconManager.GetScale() * location->pixelWidth / g_kIconManager.GetScreenWidth();
+	// MATCH-PENDING: R17, the two locals are shown only by the schedule (retail divides before the last
+	// pop, 0x72C8FD; with either written in the quotient the divide follows it)
+	float width = g_kIconManager.GetScale() * location->pixelWidth;
+	float screenWidth = g_kIconManager.GetScreenWidth();
+	return width / screenWidth;
 }
 
 /*
@@ -542,7 +545,6 @@ TGIconGroup::GetIconScreenHeight
 ================
 */
 // FUNCTION: STBC 0x0072c910 ?GetIconScreenHeight@TGIconGroup@@QAEMH@Z
-// PARKED: bytes match except the divide, which retail schedules before the last pop of the epilogue; operand order, a local for the size and a combined form tried
 float TGIconGroup::GetIconScreenHeight( int iconNum ) {
 	TGIconLocation *location;
 	if ( !icons.GetAt( iconNum, location ) ) {
@@ -551,7 +553,11 @@ float TGIconGroup::GetIconScreenHeight( int iconNum ) {
 	if ( location == NULL ) {
 		return 0.0f;
 	}
-	return g_kIconManager.GetScale() * location->pixelHeight / g_kIconManager.GetScreenHeight();
+	// MATCH-PENDING: R17, the two locals are shown only by the schedule (retail divides before the last
+	// pop, 0x72C96D; with either written in the quotient the divide follows it)
+	float height = g_kIconManager.GetScale() * location->pixelHeight;
+	float screenHeight = g_kIconManager.GetScreenHeight();
+	return height / screenHeight;
 }
 
 /*

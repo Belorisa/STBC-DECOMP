@@ -79,6 +79,7 @@ public:
 
 	int					Add( ObjectClass *object );
 	int					Find( ObjectClass *object );
+	int					GetSize( void ) { return numEntries; }	// the name in an assert of Tesla_pt.exe (m_kObjectInfoList.GetSize())
 	ObjectClass *		GetObject( int index ) { return entries[index].object; }
 	void				Remove( int index, ProximityManager *manager );
 
@@ -178,7 +179,12 @@ public:
 	// calls it per axis).
 	void				AddExtent( const ProximityEndpoint &lower, const ProximityEndpoint &upper, ProximityPairCounts *counts, ProximityObjectTable *table, std::list<ProximityPair> *touching );
 
-	ProximityEndpoint &	operator[]( int index );
+	// The two setters are Totally Games' own: the later TG build keeps both out of
+	// line and its ProximityManager constructor (Tesla_pt.exe 0xADD080) calls them
+	// for the three axes in this order (0xADD4D0 stores at 0x00, 0xADD520 at 0x10,
+	// the offsets of the two members here). Both names are invented.
+	void				SetAxis( int axis_ ) { axis = axis_; }
+	void				SetOwner( class ProximityManager *owner_ ) { owner = owner_; }
 
 	int					axis;			// 0x00 0, 1 or 2 (invented name)
 	ProximityEndpoint *	endpoints;		// 0x04 sorted by value
@@ -236,6 +242,12 @@ public:
 private:
 	void	UpdateEntryBounds( int index );			// invented name
 	void	SortAxis( int axisIndex );				// invented name
+	// Takes the pair of the two entries' objects off the touching list when
+	// their collision groups let them meet (name invented). Secret Weapons Over
+	// Normandy's Placement Tool build has it out of line (Tesla_pt.exe
+	// 0xAE1D20), called by its SortAxis (0xAE1E20) with the two endpoints'
+	// entries when the pair's count falls to 2.
+	void	RemoveTouchingPair( int indexA, int indexB );
 	void	CollideTouching( void );				// invented name
 	// Whether the two objects' collision groups let them meet (0x5A7890; invented name).
 	static bool	ObjectsInteract( ObjectClass *a, ObjectClass *b );
@@ -246,7 +258,7 @@ private:
 	void	AddCandidate( ProximityCandidate *candidates, int *numCandidates, ObjectClass *object );
 	// The corners of the box the segment from start to end spans (0x5A8290;
 	// invented name).
-	void	GetSegmentBounds( const NiPoint3 &start, const NiPoint3 &end, NiPoint3 *minimum, NiPoint3 *maximum );
+	void	GetSegmentBounds( const NiPoint3 &start, const NiPoint3 &end, float *minimum, float *maximum );
 	// Two damageable objects that touch (0x5A88E0; invented name).
 	void	CollideDamageables( class DamageableObject *a, class DamageableObject *b );
 

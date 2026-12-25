@@ -299,7 +299,7 @@ filled with triangles that fan to the midpoints.
 ================
 */
 // FUNCTION: STBC 0x835D90 ?Refine@NiBezierTriangle@@UAEXEEGG_NPAE@Z
-// PARKED: inline budget and frame: retail expands one more Get/Add pair late (more budget left), packs us below vs (frame packing key), and one load is scheduled earlier; the /Od body equals AnimOnly.exe 0x4DBD41 but for frame slots
+// PARKED: register: one reload at the side loop's back edge (0x835F16) stands one place later than retail's (the allocator's piece ids); calls, frame and every other instruction are retail's; the /Od body equals AnimOnly.exe 0x4DBD41 but for frame slots
 // The statements are the debug copy's (AnimOnly.exe 0x4DBD41).
 void NiBezierTriangle::Refine( unsigned char depth, unsigned char level_, unsigned short u, unsigned short v, bool inverted, unsigned char *corners ) {
 	unsigned short size = 1 << ( GetMaxLevel() - depth );

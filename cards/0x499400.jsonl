@@ -16,3 +16,4 @@
 {"date": "2026-12-06", "kind": "score", "lane": "fresh-look-12", "commit": "97c0e8261e", "from": 63.9, "to": 68.4, "status": "DIFF"}
 {"date": "2026-12-06", "kind": "try", "lane": "declorder-sweep", "by": "sonnet", "from": 68.4, "to": 80.5, "how": "declorder --getters: length after vertices, increment before endY, 68.4 -> 80.5"}
 {"date": "2026-12-06", "kind": "score", "lane": "declorder-sweep", "commit": "6760b00f8c", "from": 68.4, "to": 80.5, "status": "DIFF"}
+{"date": "2026-12-22", "kind": "score", "lane": "similar-8", "commit": "e9ae63eeaa", "from": 80.5, "to": 100.0, "status": "MATCH"}

@@ -39,170 +39,170 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00581dd0 _$E504
-// FUNCTION: STBC 0x00581df0 _$E503
+// FUNCTION: STBC 0x00581dd0 _$E503
+// FUNCTION: STBC 0x00581df0 _$E502
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0057e930 _$E69
-// FUNCTION: STBC 0x0057e940 _$E68
-// FUNCTION: STBC 0x0057e950 _$E210
-// FUNCTION: STBC 0x0057e960 _$E209
-// FUNCTION: STBC 0x0057e970 _$E73
-// FUNCTION: STBC 0x0057e980 _$E72
-// FUNCTION: STBC 0x0057e990 _$E77
-// FUNCTION: STBC 0x0057e9a0 _$E76
-// FUNCTION: STBC 0x0057e9b0 _$E81
-// FUNCTION: STBC 0x0057e9c0 _$E80
-// FUNCTION: STBC 0x0057e9d0 _$E85
-// FUNCTION: STBC 0x0057e9e0 _$E84
-// FUNCTION: STBC 0x0057e9f0 _$E102
-// FUNCTION: STBC 0x0057ea00 _$E101
-// FUNCTION: STBC 0x0057f270 _$E217
-// FUNCTION: STBC 0x0057f280 _$E216
-// FUNCTION: STBC 0x0057f560 _$E230
-// FUNCTION: STBC 0x0057f570 _$E229
-// FUNCTION: STBC 0x0057f7c0 _$E107
-// FUNCTION: STBC 0x0057f7d0 _$E106
-// FUNCTION: STBC 0x005808f0 _$E302
-// FUNCTION: STBC 0x00580900 _$E301
-// FUNCTION: STBC 0x00580d50 _$E111
-// FUNCTION: STBC 0x00580d60 _$E110
-// FUNCTION: STBC 0x00581530 _$E306
-// FUNCTION: STBC 0x00581540 _$E305
-// FUNCTION: STBC 0x00581690 _$E313
-// FUNCTION: STBC 0x005816a0 _$E312
-// FUNCTION: STBC 0x005816b0 _$E355
-// FUNCTION: STBC 0x005816c0 _$E354
-// FUNCTION: STBC 0x005816d0 _$E359
-// FUNCTION: STBC 0x005816e0 _$E358
-// FUNCTION: STBC 0x005816f0 _$E235
-// FUNCTION: STBC 0x00581700 _$E234
-// FUNCTION: STBC 0x00581710 _$E124
-// FUNCTION: STBC 0x00581720 _$E123
-// FUNCTION: STBC 0x00581730 _$E128
-// FUNCTION: STBC 0x00581740 _$E127
-// FUNCTION: STBC 0x00581750 _$E132
-// FUNCTION: STBC 0x00581760 _$E131
-// FUNCTION: STBC 0x00581770 _$E139
-// FUNCTION: STBC 0x00581780 _$E138
-// FUNCTION: STBC 0x00581790 _$E143
-// FUNCTION: STBC 0x005817a0 _$E142
-// FUNCTION: STBC 0x005817b0 _$E149
-// FUNCTION: STBC 0x005817c0 _$E148
-// FUNCTION: STBC 0x005817d0 _$E341
-// FUNCTION: STBC 0x005817e0 _$E340
-// FUNCTION: STBC 0x005817f0 _$E363
-// FUNCTION: STBC 0x00581800 _$E362
-// FUNCTION: STBC 0x00581810 _$E367
-// FUNCTION: STBC 0x00581820 _$E366
-// FUNCTION: STBC 0x00581830 _$E371
-// FUNCTION: STBC 0x00581840 _$E370
-// FUNCTION: STBC 0x00581850 _$E375
-// FUNCTION: STBC 0x00581860 _$E374
-// FUNCTION: STBC 0x00581870 _$E379
-// FUNCTION: STBC 0x00581880 _$E378
-// FUNCTION: STBC 0x00581890 _$E153
-// FUNCTION: STBC 0x005818a0 _$E152
-// FUNCTION: STBC 0x005818b0 _$E383
-// FUNCTION: STBC 0x005818c0 _$E382
-// FUNCTION: STBC 0x005818d0 _$E387
-// FUNCTION: STBC 0x005818e0 _$E386
-// FUNCTION: STBC 0x005818f0 _$E391
-// FUNCTION: STBC 0x00581900 _$E390
-// FUNCTION: STBC 0x00581910 _$E240
-// FUNCTION: STBC 0x00581920 _$E239
-// FUNCTION: STBC 0x00581930 _$E395
-// FUNCTION: STBC 0x00581940 _$E394
-// FUNCTION: STBC 0x00581950 _$E245
-// FUNCTION: STBC 0x00581960 _$E244
-// FUNCTION: STBC 0x00581970 _$E399
-// FUNCTION: STBC 0x00581980 _$E398
-// FUNCTION: STBC 0x00581990 _$E403
-// FUNCTION: STBC 0x005819a0 _$E402
-// FUNCTION: STBC 0x005819b0 _$E407
-// FUNCTION: STBC 0x005819c0 _$E406
-// FUNCTION: STBC 0x005819d0 _$E411
-// FUNCTION: STBC 0x005819e0 _$E410
-// FUNCTION: STBC 0x005819f0 _$E201
-// FUNCTION: STBC 0x00581a00 _$E200
-// FUNCTION: STBC 0x00581a10 _$E415
-// FUNCTION: STBC 0x00581a20 _$E414
-// FUNCTION: STBC 0x00581a30 _$E419
-// FUNCTION: STBC 0x00581a40 _$E418
-// FUNCTION: STBC 0x00581a50 _$E423
-// FUNCTION: STBC 0x00581a60 _$E422
-// FUNCTION: STBC 0x00581a70 _$E251
-// FUNCTION: STBC 0x00581a80 _$E250
-// FUNCTION: STBC 0x00581a90 _$E256
-// FUNCTION: STBC 0x00581aa0 _$E255
-// FUNCTION: STBC 0x00581ab0 _$E266
-// FUNCTION: STBC 0x00581ac0 _$E265
-// FUNCTION: STBC 0x00581ad0 _$E345
-// FUNCTION: STBC 0x00581ae0 _$E344
-// FUNCTION: STBC 0x00581af0 _$E271
-// FUNCTION: STBC 0x00581b00 _$E270
-// FUNCTION: STBC 0x00581b10 _$E427
-// FUNCTION: STBC 0x00581b20 _$E426
-// FUNCTION: STBC 0x00581b30 _$E431
-// FUNCTION: STBC 0x00581b40 _$E430
-// FUNCTION: STBC 0x00581b50 _$E276
-// FUNCTION: STBC 0x00581b60 _$E275
-// FUNCTION: STBC 0x00581b70 _$E435
-// FUNCTION: STBC 0x00581b80 _$E434
-// FUNCTION: STBC 0x00581b90 _$E261
-// FUNCTION: STBC 0x00581ba0 _$E260
-// FUNCTION: STBC 0x00581bb0 _$E439
-// FUNCTION: STBC 0x00581bc0 _$E438
-// FUNCTION: STBC 0x00581bd0 _$E443
-// FUNCTION: STBC 0x00581be0 _$E442
-// FUNCTION: STBC 0x00581bf0 _$E281
-// FUNCTION: STBC 0x00581c00 _$E280
-// FUNCTION: STBC 0x00581c10 _$E286
-// FUNCTION: STBC 0x00581c20 _$E285
-// FUNCTION: STBC 0x00581c30 _$E447
-// FUNCTION: STBC 0x00581c40 _$E446
-// FUNCTION: STBC 0x00581c50 _$E451
-// FUNCTION: STBC 0x00581c60 _$E450
-// FUNCTION: STBC 0x00581c70 _$E455
-// FUNCTION: STBC 0x00581c80 _$E454
-// FUNCTION: STBC 0x00581c90 _$E459
-// FUNCTION: STBC 0x00581ca0 _$E458
-// FUNCTION: STBC 0x00581cb0 _$E463
-// FUNCTION: STBC 0x00581cc0 _$E462
-// FUNCTION: STBC 0x00581cd0 _$E467
-// FUNCTION: STBC 0x00581ce0 _$E466
-// FUNCTION: STBC 0x00581cf0 _$E471
-// FUNCTION: STBC 0x00581d00 _$E470
-// FUNCTION: STBC 0x00581d10 _$E475
-// FUNCTION: STBC 0x00581d20 _$E474
-// FUNCTION: STBC 0x00581d30 _$E291
-// FUNCTION: STBC 0x00581d40 _$E290
-// FUNCTION: STBC 0x00581d50 _$E479
-// FUNCTION: STBC 0x00581d60 _$E478
-// FUNCTION: STBC 0x00581d70 _$E196
-// FUNCTION: STBC 0x00581d80 _$E195
-// FUNCTION: STBC 0x00581d90 _$E296
-// FUNCTION: STBC 0x00581da0 _$E295
-// FUNCTION: STBC 0x00581e00 _$E483
-// FUNCTION: STBC 0x00581e10 _$E482
-// FUNCTION: STBC 0x00581e20 _$E488
-// FUNCTION: STBC 0x00581e30 _$E487
-// FUNCTION: STBC 0x00581e40 _$E330
-// FUNCTION: STBC 0x00581e50 _$E329
+// FUNCTION: STBC 0x0057e930 _$E68
+// FUNCTION: STBC 0x0057e940 _$E67
+// FUNCTION: STBC 0x0057e950 _$E209
+// FUNCTION: STBC 0x0057e960 _$E208
+// FUNCTION: STBC 0x0057e970 _$E72
+// FUNCTION: STBC 0x0057e980 _$E71
+// FUNCTION: STBC 0x0057e990 _$E76
+// FUNCTION: STBC 0x0057e9a0 _$E75
+// FUNCTION: STBC 0x0057e9b0 _$E80
+// FUNCTION: STBC 0x0057e9c0 _$E79
+// FUNCTION: STBC 0x0057e9d0 _$E84
+// FUNCTION: STBC 0x0057e9e0 _$E83
+// FUNCTION: STBC 0x0057e9f0 _$E101
+// FUNCTION: STBC 0x0057ea00 _$E100
+// FUNCTION: STBC 0x0057f270 _$E216
+// FUNCTION: STBC 0x0057f280 _$E215
+// FUNCTION: STBC 0x0057f560 _$E229
+// FUNCTION: STBC 0x0057f570 _$E228
+// FUNCTION: STBC 0x0057f7c0 _$E106
+// FUNCTION: STBC 0x0057f7d0 _$E105
+// FUNCTION: STBC 0x005808f0 _$E301
+// FUNCTION: STBC 0x00580900 _$E300
+// FUNCTION: STBC 0x00580d50 _$E110
+// FUNCTION: STBC 0x00580d60 _$E109
+// FUNCTION: STBC 0x00581530 _$E305
+// FUNCTION: STBC 0x00581540 _$E304
+// FUNCTION: STBC 0x00581690 _$E312
+// FUNCTION: STBC 0x005816a0 _$E311
+// FUNCTION: STBC 0x005816b0 _$E354
+// FUNCTION: STBC 0x005816c0 _$E353
+// FUNCTION: STBC 0x005816d0 _$E358
+// FUNCTION: STBC 0x005816e0 _$E357
+// FUNCTION: STBC 0x005816f0 _$E234
+// FUNCTION: STBC 0x00581700 _$E233
+// FUNCTION: STBC 0x00581710 _$E123
+// FUNCTION: STBC 0x00581720 _$E122
+// FUNCTION: STBC 0x00581730 _$E127
+// FUNCTION: STBC 0x00581740 _$E126
+// FUNCTION: STBC 0x00581750 _$E131
+// FUNCTION: STBC 0x00581760 _$E130
+// FUNCTION: STBC 0x00581770 _$E138
+// FUNCTION: STBC 0x00581780 _$E137
+// FUNCTION: STBC 0x00581790 _$E142
+// FUNCTION: STBC 0x005817a0 _$E141
+// FUNCTION: STBC 0x005817b0 _$E148
+// FUNCTION: STBC 0x005817c0 _$E147
+// FUNCTION: STBC 0x005817d0 _$E340
+// FUNCTION: STBC 0x005817e0 _$E339
+// FUNCTION: STBC 0x005817f0 _$E362
+// FUNCTION: STBC 0x00581800 _$E361
+// FUNCTION: STBC 0x00581810 _$E366
+// FUNCTION: STBC 0x00581820 _$E365
+// FUNCTION: STBC 0x00581830 _$E370
+// FUNCTION: STBC 0x00581840 _$E369
+// FUNCTION: STBC 0x00581850 _$E374
+// FUNCTION: STBC 0x00581860 _$E373
+// FUNCTION: STBC 0x00581870 _$E378
+// FUNCTION: STBC 0x00581880 _$E377
+// FUNCTION: STBC 0x00581890 _$E152
+// FUNCTION: STBC 0x005818a0 _$E151
+// FUNCTION: STBC 0x005818b0 _$E382
+// FUNCTION: STBC 0x005818c0 _$E381
+// FUNCTION: STBC 0x005818d0 _$E386
+// FUNCTION: STBC 0x005818e0 _$E385
+// FUNCTION: STBC 0x005818f0 _$E390
+// FUNCTION: STBC 0x00581900 _$E389
+// FUNCTION: STBC 0x00581910 _$E239
+// FUNCTION: STBC 0x00581920 _$E238
+// FUNCTION: STBC 0x00581930 _$E394
+// FUNCTION: STBC 0x00581940 _$E393
+// FUNCTION: STBC 0x00581950 _$E244
+// FUNCTION: STBC 0x00581960 _$E243
+// FUNCTION: STBC 0x00581970 _$E398
+// FUNCTION: STBC 0x00581980 _$E397
+// FUNCTION: STBC 0x00581990 _$E402
+// FUNCTION: STBC 0x005819a0 _$E401
+// FUNCTION: STBC 0x005819b0 _$E406
+// FUNCTION: STBC 0x005819c0 _$E405
+// FUNCTION: STBC 0x005819d0 _$E410
+// FUNCTION: STBC 0x005819e0 _$E409
+// FUNCTION: STBC 0x005819f0 _$E200
+// FUNCTION: STBC 0x00581a00 _$E199
+// FUNCTION: STBC 0x00581a10 _$E414
+// FUNCTION: STBC 0x00581a20 _$E413
+// FUNCTION: STBC 0x00581a30 _$E418
+// FUNCTION: STBC 0x00581a40 _$E417
+// FUNCTION: STBC 0x00581a50 _$E422
+// FUNCTION: STBC 0x00581a60 _$E421
+// FUNCTION: STBC 0x00581a70 _$E250
+// FUNCTION: STBC 0x00581a80 _$E249
+// FUNCTION: STBC 0x00581a90 _$E255
+// FUNCTION: STBC 0x00581aa0 _$E254
+// FUNCTION: STBC 0x00581ab0 _$E265
+// FUNCTION: STBC 0x00581ac0 _$E264
+// FUNCTION: STBC 0x00581ad0 _$E344
+// FUNCTION: STBC 0x00581ae0 _$E343
+// FUNCTION: STBC 0x00581af0 _$E270
+// FUNCTION: STBC 0x00581b00 _$E269
+// FUNCTION: STBC 0x00581b10 _$E426
+// FUNCTION: STBC 0x00581b20 _$E425
+// FUNCTION: STBC 0x00581b30 _$E430
+// FUNCTION: STBC 0x00581b40 _$E429
+// FUNCTION: STBC 0x00581b50 _$E275
+// FUNCTION: STBC 0x00581b60 _$E274
+// FUNCTION: STBC 0x00581b70 _$E434
+// FUNCTION: STBC 0x00581b80 _$E433
+// FUNCTION: STBC 0x00581b90 _$E260
+// FUNCTION: STBC 0x00581ba0 _$E259
+// FUNCTION: STBC 0x00581bb0 _$E438
+// FUNCTION: STBC 0x00581bc0 _$E437
+// FUNCTION: STBC 0x00581bd0 _$E442
+// FUNCTION: STBC 0x00581be0 _$E441
+// FUNCTION: STBC 0x00581bf0 _$E280
+// FUNCTION: STBC 0x00581c00 _$E279
+// FUNCTION: STBC 0x00581c10 _$E285
+// FUNCTION: STBC 0x00581c20 _$E284
+// FUNCTION: STBC 0x00581c30 _$E446
+// FUNCTION: STBC 0x00581c40 _$E445
+// FUNCTION: STBC 0x00581c50 _$E450
+// FUNCTION: STBC 0x00581c60 _$E449
+// FUNCTION: STBC 0x00581c70 _$E454
+// FUNCTION: STBC 0x00581c80 _$E453
+// FUNCTION: STBC 0x00581c90 _$E458
+// FUNCTION: STBC 0x00581ca0 _$E457
+// FUNCTION: STBC 0x00581cb0 _$E462
+// FUNCTION: STBC 0x00581cc0 _$E461
+// FUNCTION: STBC 0x00581cd0 _$E466
+// FUNCTION: STBC 0x00581ce0 _$E465
+// FUNCTION: STBC 0x00581cf0 _$E470
+// FUNCTION: STBC 0x00581d00 _$E469
+// FUNCTION: STBC 0x00581d10 _$E474
+// FUNCTION: STBC 0x00581d20 _$E473
+// FUNCTION: STBC 0x00581d30 _$E290
+// FUNCTION: STBC 0x00581d40 _$E289
+// FUNCTION: STBC 0x00581d50 _$E478
+// FUNCTION: STBC 0x00581d60 _$E477
+// FUNCTION: STBC 0x00581d70 _$E195
+// FUNCTION: STBC 0x00581d80 _$E194
+// FUNCTION: STBC 0x00581d90 _$E295
+// FUNCTION: STBC 0x00581da0 _$E294
+// FUNCTION: STBC 0x00581e00 _$E482
+// FUNCTION: STBC 0x00581e10 _$E481
+// FUNCTION: STBC 0x00581e20 _$E487
+// FUNCTION: STBC 0x00581e30 _$E486
+// FUNCTION: STBC 0x00581e40 _$E329
+// FUNCTION: STBC 0x00581e50 _$E328
 
 // Standard streams, handler tables and other file-scope statics.
-// FUNCTION: STBC 0x0057e8b0 _$E179
-// FUNCTION: STBC 0x0057e8c0 _$E176
-// FUNCTION: STBC 0x0057e8d0 _$E178
-// FUNCTION: STBC 0x0057e8e0 _$E177
-// FUNCTION: STBC 0x0057e8f0 _$E185
-// FUNCTION: STBC 0x0057e900 _$E182
-// FUNCTION: STBC 0x0057e910 _$E184
-// FUNCTION: STBC 0x0057e920 _$E183
-// FUNCTION: STBC 0x0057ea10 _$E494
-// FUNCTION: STBC 0x0057ea20 _$E490
-// FUNCTION: STBC 0x0057ea30 _$E493
-// FUNCTION: STBC 0x0057ea40 _$E491
+// FUNCTION: STBC 0x0057e8b0 _$E178
+// FUNCTION: STBC 0x0057e8c0 _$E175
+// FUNCTION: STBC 0x0057e8d0 _$E177
+// FUNCTION: STBC 0x0057e8e0 _$E176
+// FUNCTION: STBC 0x0057e8f0 _$E184
+// FUNCTION: STBC 0x0057e900 _$E181
+// FUNCTION: STBC 0x0057e910 _$E183
+// FUNCTION: STBC 0x0057e920 _$E182
+// FUNCTION: STBC 0x0057ea10 _$E493
+// FUNCTION: STBC 0x0057ea20 _$E489
+// FUNCTION: STBC 0x0057ea30 _$E492
+// FUNCTION: STBC 0x0057ea40 _$E490
 
 /*
 ================
@@ -428,16 +428,16 @@ projector is firing.
 ================
 */
 // FUNCTION: STBC 0x0057ee30
-// PARKED: inline budget and tail merge: return IsFiring() puts the first LocalToWorldPoint's operator+ out of line as retail; both constructors of the second need one more inline site after it (share 477/2 -> 477/3); retail emits each early return with its own epilogue and sends the reach and hit failures back to the IsVisibleTarget failure block, where this build shares one trailing StopFiring block
+// PARKED: tail merge: calls and frame agree but for one StopFiring; the reach failure keeps a block of its own at the end (its vtable pointer in eax, the hit failure's in edx), where retail sends both back into the IsVisibleTarget failure block (0x57EE98) and so keeps the first return apart; and the x sum of the second transform is turned round (0x57F040)
 bool TractorBeamProjector::Fire( float time, bool playSound ) {
-	ShipClass *ship = parentSubsystem->GetParentShip();
+	ShipClass *ship = GetParentSubsystem()->GetParentShip();
 	if ( ship->GetContainingSet() == NULL ) {
 		return false;
 	}
 
 	ObjectClass *targetObject = NULL;
 	NiPoint3 targetPosition;
-	if ( !( (WeaponSystem *)parentSubsystem )->GetTargetPosition( &target, &targetPosition, &targetObject ) ) {
+	if ( !( (WeaponSystem *)GetParentSubsystem() )->GetTargetPosition( &target, &targetPosition, &targetObject ) ) {
 		StopFiring();
 		return false;
 	}
@@ -449,15 +449,20 @@ bool TractorBeamProjector::Fire( float time, bool playSound ) {
 	NiPoint3 localTarget = TGModelUtils::WorldToLocalPoint( ship->GetNode(), targetPosition );
 	NiPoint3 position = GetDamagePoint();
 	if ( CanReach( localTarget - position ) == true ) {
-		NiPoint3 start = TGModelUtils::LocalToWorldPoint( ship->GetNode(), position );
 		float distance;
-		if ( FindHitObject( &start, &targetPosition, &distance ) == targetObject ) {
-			UpdateBeam( TGModelUtils::LocalToWorldPoint( ship->GetNode(), position ), targetObject->GetWorldBound().GetCenter(), time, playSound );
+		if ( FindHitObject( TGModelUtils::LocalToWorldPoint( ship->GetNode(), position ), targetPosition, &distance ) == targetObject ) {
+			NiBound &bound = targetObject->GetWorldBound();
+			NiPoint3 beamStart = TGModelUtils::LocalToWorldPoint( ship->GetNode(), position );
+			UpdateBeam( beamStart, bound.GetCenter(), time, playSound );
 			return IsFiring();
+		} else {
+			StopFiring();
+			return false;
 		}
+	} else {
+		StopFiring();
+		return false;
 	}
-	StopFiring();
-	return false;
 }
 
 /*
@@ -527,7 +532,6 @@ limit, keeping it 1%.
 ================
 */
 // FUNCTION: STBC 0x0057f2b0
-// PARKED: register: the ship local gives retail's data flow (no reload after IsCloaked, the power subsystem in the ship's register), but its priority (26) beats this's (21), so ours keeps the ship in esi and this in edi where retail swaps them
 bool TractorBeamProjector::CanFire( void ) {
 	ShipClass *ship = parentShip;
 	if ( ship == NULL || ship->IsCloaked() != true ) {
@@ -550,20 +554,20 @@ bool TractorBeamProjector::CanFire( void ) {
 	return false;
 }
 
-// The charge that gives the beam its full range, and that range, which is
-// also the speed at which the graphic reaches out (invented names).
-// DATA: STBC 0x008936e0
-static const float FULL_CHARGE = 1.0f;
+// The beam's range at full charge, which is also the speed at which the
+// graphic reaches out, and that charge (invented names).
 // DATA: STBC 0x008936cc
 static const float FULL_CHARGE_RANGE = 500.0f;
-
-// How far a docking beam draws its target in a second (invented name).
-// DATA: STBC 0x008936ec
-static const float DOCK_SPEED = 1.0f;
+// DATA: STBC 0x008936e0
+static const float FULL_CHARGE = 1.0f;
 
 // How far a towing beam draws its target in a second (invented name).
 // DATA: STBC 0x008936e8
 static const float TOW_SPEED = 3.0f;
+
+// How far a docking beam draws its target in a second (invented name).
+// DATA: STBC 0x008936ec
+static const float DOCK_SPEED = 1.0f;
 
 // The share of a half turn within which a docking target is lined up with
 // the beam: twenty degrees (invented name).
@@ -700,10 +704,10 @@ moved ten units along the forward axis, and the ship's translation added.
 ================
 */
 // FUNCTION: STBC 0x0057f7e0
-// DRAFT: EH frame: the call set is retail's, but the forward's TGPoint3 temporary lives across the transform's calls here, where retail has no EH frame; with the offset in a statement of its own (no frame) the scaled point's constructor needs a share under 47 (one more site after the transform)
 NiPoint3 TractorBeamProjector::GetBeamOrigin( void ) {
-	ShipClass *ship = parentShip;
-	NiPoint3 origin = TGModelUtils::LocalToWorldPoint( ship->GetNode(), GetDamagePoint() + GetProperty()->GetOrientationForward() * 10.0f );
+	ShipClass *ship = GetParentShip();
+	NiPoint3 origin = GetDamagePoint() + GetProperty()->GetOrientationForward() * 10.0f;
+	origin = TGModelUtils::LocalToWorldPoint( ship->GetNode(), origin );
 	return origin;
 }
 
@@ -728,7 +732,7 @@ void TractorBeamProjector::UpdateTarget( float time ) {
 
 	float distance = 0.0f;
 	NiPoint3 end = payload.length * payload.direction + payload.start;
-	DamageableObject *hit = FindHitObject( &payload.start, &end, &distance );
+	DamageableObject *hit = FindHitObject( payload.start, end, &distance );
 	if ( hit != NULL ) {
 		payload.length = distance;
 		if ( hit->GetObjID() != payload.targetID ) {
@@ -800,7 +804,7 @@ segment hits.
 ================
 */
 // FUNCTION: STBC 0x0057fbb0
-DamageableObject *TractorBeamProjector::FindHitObject( const NiPoint3 *start, const NiPoint3 *end, float *distance ) {
+DamageableObject *TractorBeamProjector::FindHitObject( const NiPoint3 &start, const NiPoint3 &end, float *distance ) {
 	SetClass *set = GetParentShip()->GetContainingSet();
 	if ( set == NULL ) {
 		return NULL;
@@ -810,7 +814,7 @@ DamageableObject *TractorBeamProjector::FindHitObject( const NiPoint3 *start, co
 		return NULL;
 	}
 
-	ProximityManager::ObjectIterator *iterator = proximity->GetLineIntersectObjects( *start, *end, 0.0f, false );
+	ProximityManager::ObjectIterator *iterator = proximity->GetLineIntersectObjects( start, end, 0.0f, false );
 	DamageableObject *nearest = NULL;
 	float nearestSquared = NI_INFINITY;
 	for ( ObjectClass *object = proximity->GetNextObject( iterator ); object != NULL; object = proximity->GetNextObject( iterator ) ) {
@@ -818,8 +822,8 @@ DamageableObject *TractorBeamProjector::FindHitObject( const NiPoint3 *start, co
 			NiPoint3 hitPoint;
 			NiPoint3 hitNormal;
 			DamageableObject *damageable = (DamageableObject *)object;
-			if ( damageable->TestLineHit( start, end, &hitPoint, &hitNormal, false ) ) {
-				float distanceSquared = ( hitPoint - *start ).SqrLength();
+			if ( damageable->TestLineHit( &start, &end, &hitPoint, &hitNormal, false ) ) {
+				float distanceSquared = ( hitPoint - start ).SqrLength();
 				if ( distanceSquared < nearestSquared ) {
 					nearestSquared = distanceSquared;
 					nearest = damageable;
@@ -891,7 +895,6 @@ instead. Returns the damage left over.
 ================
 */
 // FUNCTION: STBC 0x0057ff60
-// DRAFT: inline budget: retail calls operator*( float ) and operator= out of line for the untouched step, which ours expands (budget 152 there, retail's under 57: 96 more units spent before it, or an own cost 48 lower); retail branches on the cost before the shared offset * distance, and its frame slots differ
 float TractorBeamProjector::TowTarget( PhysicsObjectClass *target, float damage, float time ) {
 	if ( target->IsStatic() == true ) {
 		return 0.0f;
@@ -934,7 +937,7 @@ float TractorBeamProjector::TowTarget( PhysicsObjectClass *target, float damage,
 		float targetSquared = toTarget.SqrLength();
 		float originSquared = toOrigin.SqrLength();
 		if ( targetSquared <= originSquared ) {
-			float angle = NiASin( toTarget.Dot( offset ) / ( sqrtf( targetSquared ) * sqrtf( originSquared ) ) );
+			float angle = NiASin( offset.Dot( toTarget ) / ( toTarget.Length() * toOrigin.Length() ) );
 			if ( fabs( angle ) < NI_PI * DOCK_ANGLE_SHARE ) {
 				system->SetMode( TractorBeamSystem::TBS_DOCK_STAGE_2 );
 				return damage;
@@ -1020,20 +1023,17 @@ damage left over.
 ================
 */
 // FUNCTION: STBC 0x00580910
-// DRAFT: call set and frame agree; retail keeps the factor on the FPU stack, copies one float slot through the FPU and pushes ebx in the prologue
 float TractorBeamProjector::DockTarget( PhysicsObjectClass *target, float damage, float time ) {
+	// MATCH-PENDING: R17, one step declared above the two arms and assigned in each, as in TowTarget: only the frame and the registers show it (the moved position in step's slot, 0x580C20; ebx pushed at entry); initialised in each arm 89.0
 	if ( target->IsStatic() == true ) {
 		return 0.0f;
 	}
 	NiPoint3 velocity = target->GetVelocity();
 	float momentum = velocity.Length() * target->GetMass();
 	if ( momentum > damage ) {
-		float factor = 1.0f - damage / momentum;
-		NiPoint3 slower = velocity * factor;
-		target->SetVelocity( &slower );
+		target->SetVelocity( &( velocity * ( 1.0f - damage / momentum ) ) );
 		int directionType = target->GetAngularDirectionType();
-		NiPoint3 angular = target->GetAngularVelocity() * factor;
-		target->SetAngularVelocity( &angular, directionType );
+		target->SetAngularVelocity( &( target->GetAngularVelocity() * ( 1.0f - damage / momentum ) ), directionType );
 		return 0.0f;
 	}
 	target->SetVelocity( &NiPoint3::ZERO );
@@ -1047,8 +1047,8 @@ float TractorBeamProjector::DockTarget( PhysicsObjectClass *target, float damage
 	NiPoint3 dockingPoint = system->GetDockingPoint();
 	NiPoint3 position = target->GetWorldLocation();
 	NiPoint3 offset = position - dockingPoint;
-	bool moving = false;
 	bool docked = false;
+	bool moving = false;
 	float distance = offset.Length();
 	if ( distance < 0.5f ) {
 		docked = true;
@@ -1060,14 +1060,15 @@ float TractorBeamProjector::DockTarget( PhysicsObjectClass *target, float damage
 	}
 	offset.Unitize();
 	float cost = target->GetMass() * distance;
+	NiPoint3 step;
 	if ( cost > damage ) {
-		NiPoint3 moved = position - offset * distance * damage / cost;
-		target->SetTranslate( &moved );
+		step = offset * distance * damage / cost;
+		target->SetTranslate( &( position - step ) );
 		damage = 0.0f;
 		moving = true;
 	} else {
-		NiPoint3 moved = position - offset * distance;
-		target->SetTranslate( &moved );
+		step = offset * distance;
+		target->SetTranslate( &( position - step ) );
 		damage -= cost;
 	}
 	if ( !moving || docked == true ) {
@@ -1197,7 +1198,6 @@ the height angle.
 ================
 */
 // FUNCTION: STBC 0x00581040
-// DRAFT: inline budget: retail expands the second Unitize (104 units needed where none are left after operator=: the late-undone UnitCross and four property getters charge 420); retail's frame is 0x18 smaller
 TGPoint3 TractorBeamProjector::CalculateRoughDirection( void ) {
 	// BUG: the centre of the arc is the minimum plus half the maximum, not the
 	// mean of the two (the same in the height angle below), as in PulseWeapon's.
@@ -1207,11 +1207,10 @@ TGPoint3 TractorBeamProjector::CalculateRoughDirection( void ) {
 	direction.Unitize();
 
 	float height = GetArcHeightAngleMin() + GetArcHeightAngleMax() * 0.5f;
-	float heightSin = sinf( height );
-	direction = cosf( height ) * direction + heightSin * GetProperty()->GetOrientationUp();
+	direction = direction * cosf( height ) + GetProperty()->GetOrientationUp() * sinf( height );
 	direction.Unitize();
 
-	return TGPoint3( GetParentShip()->GetWorldRotation() * TGPoint3( direction ) );
+	return TGPoint3( GetParentShip()->GetWorldRotation() * direction );
 }
 
 /*

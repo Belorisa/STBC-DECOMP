@@ -280,13 +280,13 @@ public:
 	DWORD					filterModes[6][3];	// D3DTFN_, D3DTFG_, D3DTFP_ per NetImmerse filter mode (name invented)
 	NiD3DTextureOps			textureOps[6];			// by texture apply mode (NiTextureModeProperty::APPLY_)
 	NiD3DTextureOps			multiTextureOps[5];		// stage 1's, by multitexture mode
-	unsigned int			unknown1E8;
+	unsigned int			unknown1E8;			// 0x1E8-0x1F0: nothing reads or writes them, here or in AnimOnly.exe's debug copy
 	unsigned int			unknown1EC;
 	unsigned int			unknown1F0;
 	// the passes of each multitexture mode by the pixel formats of the two
 	// stages' textures: SINGLE_PASS, or the blend passes (name invented)
 	unsigned char			multiTexturePasses[5][8][8];
-	unsigned int			unknown334;
+	unsigned int			unknown334;			// cleared by the constructor (AnimOnly.exe 0x524125 too); never read
 	NiPointer<NiAlphaProperty>	alphaProperties[6];	// one per blending setup, made at construction
 	D3DTextureManager *		textureManager;			// referenced at construction
 	unsigned int			stageLimit;				// the room in pipelineStages: 8, or 7 while the lights are added (name invented)
@@ -300,7 +300,7 @@ public:
 	// (D3DTexturePipeline.cpp, SetupRenderingPass) asserts
 	// m_pTexturesPerPass[m_uiCurrentPass]
 	unsigned int			texturesPerPass[8];
-	unsigned int			unknown524;
+	unsigned int			unknown524;			// nothing reads or writes it, here or in AnimOnly.exe's debug copy
 	unsigned int			currentPass;
 	unsigned int			passCount;				// the passes UpdatePipeline set up
 	TextureSettings		staticStages[8];		// InitStaticPipelineTexture's, for the property state's maps

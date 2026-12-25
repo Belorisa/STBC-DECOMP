@@ -143,7 +143,7 @@
 // FUNCTION: STBC 0x004107b0 _$E172
 // FUNCTION: STBC 0x004107c0 _$E171
 // FUNCTION: STBC 0x004126a0 _$E324
-// FUNCTION: STBC 0x004128a0 _$E562
+// FUNCTION: STBC 0x004128a0 _$E561
 // FUNCTION: STBC 0x004126b0 _$E323
 // FUNCTION: STBC 0x00412700 _$E177
 // FUNCTION: STBC 0x00412710 _$E176
@@ -223,14 +223,14 @@
 // FUNCTION: STBC 0x00417520 _$E434
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x0040cc30 _$E551
-// FUNCTION: STBC 0x0040cc40 _$E547
-// FUNCTION: STBC 0x0040cc50 _$E550
-// FUNCTION: STBC 0x0040cc60 _$E548
+// FUNCTION: STBC 0x0040cc30 _$E550
+// FUNCTION: STBC 0x0040cc40 _$E546
+// FUNCTION: STBC 0x0040cc50 _$E549
+// FUNCTION: STBC 0x0040cc60 _$E547
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00417cb0 _$E571
-// FUNCTION: STBC 0x00417cd0 _$E570
+// FUNCTION: STBC 0x00417cb0 _$E570
+// FUNCTION: STBC 0x00417cd0 _$E569
 // DATA: STBC 0x0097e7c0
 TGEventHandlerTable SetClass::classHandlers;
 
@@ -255,10 +255,10 @@ SetClass *SetClass::Cast( TGObject *object ) {
 	return NULL;
 }
 
-// FUNCTION: STBC 0x0040ccb0 _$E556
-// FUNCTION: STBC 0x0040ccc0 _$E553
-// FUNCTION: STBC 0x0040ccd0 _$E555
-// FUNCTION: STBC 0x0040cce0 _$E554
+// FUNCTION: STBC 0x0040ccb0 _$E555
+// FUNCTION: STBC 0x0040ccc0 _$E552
+// FUNCTION: STBC 0x0040ccd0 _$E554
+// FUNCTION: STBC 0x0040cce0 _$E553
 // DATA: STBC 0x0097e91c
 // The glow while it is enabled and the card can draw it. A file-scope static:
 // its exit destructor (0x40CCE0) has no guard, which a class static's has.
@@ -277,8 +277,8 @@ bool SetClass::glowEnabled;
 bool SetClass::splitLargeZRenders = true;
 
 // The nearest an engine sound is at full volume: an eighth of its range (invented name).
-// FUNCTION: STBC 0x0040cd10 _$E558
-// FUNCTION: STBC 0x0040cd00 _$E559
+// FUNCTION: STBC 0x0040cd10 _$E557
+// FUNCTION: STBC 0x0040cd00 _$E558
 // DATA: STBC 0x0097e780
 static float engineSoundMinDistance = ENGINE_SOUND_RANGE * 0.125f;
 
@@ -581,9 +581,7 @@ SetClass::~SetClass( void ) {
 	wireframe = NULL;
 	fog = NULL;
 	delete pick;
-	if ( proximityManager != NULL ) {
-		delete proximityManager;
-	}
+	delete proximityManager;
 	if ( distanceModifiers != NULL ) {
 		for ( int i = 0; i < numDistanceModifiers; i++ ) {
 			delete distanceModifiers[i];
@@ -1346,7 +1344,6 @@ deletion; then moves the set's sound region with the active camera.
 ================
 */
 // FUNCTION: STBC 0x0040ffb0
-// PARKED: register: in the cameras' inline DeleteAt retail loads the count into EDX and adds it to the shifted index in ECX (ebp + count); this build adds the index to the count in ECX, as retail's lights loop does; the rest is exact
 void SetClass::Update( float time ) {
 	float elapsed = time - lastUpdateTime;
 	float step = UtopiaApp::GetApp()->GetGameFrameStep();
@@ -1387,11 +1384,13 @@ void SetClass::Update( float time ) {
 	ShipClass **ships = ShipClass::GetClassObjects( this, &count );
 	for ( i = 0; i < count; i++ ) {
 		WeaponSystem::UpdateVisibleTargets( ships[i] );
-		if ( ships[i]->GetPhaserSystem() != NULL ) {
-			ships[i]->GetPhaserSystem()->Update( step );
+		PhaserSystem *phaserSystem = ships[i]->GetPhaserSystem();
+		if ( phaserSystem != NULL ) {
+			phaserSystem->Update( step );
 		}
-		if ( ships[i]->GetTractorBeamSystem() != NULL ) {
-			ships[i]->GetTractorBeamSystem()->Update( step );
+		TractorBeamSystem *tractorBeamSystem = ships[i]->GetTractorBeamSystem();
+		if ( tractorBeamSystem != NULL ) {
+			tractorBeamSystem->Update( step );
 		}
 	}
 	if ( proximityManager != NULL ) {
@@ -1612,18 +1611,29 @@ int CompareDepthEdges( const void *first, const void *second ) {
 	return 0;
 }
 
-/*
-================
-ReadRenderStats
+// Asks the renderer for its counts of the frame drawn, and drops them; Render
+// does it after each Click and after the icons. A macro (invented): retail
+// inlines the renderer's release at each use, as in statements of Render's own.
+#define READ_RENDER_STATS() \
+	{ \
+		unsigned int unused1, unused2, unused3, unused4, unused5; \
+		UtopiaApp::GetRenderer()->GetTextureStats( unused1, unused2, unused3, unused4, unused5 ); \
+	}
 
-Asks the renderer for its counts of the frame drawn, and drops them
-(invented name; Render does it after each Click and after the icons).
-================
-*/
-static inline void ReadRenderStats( void ) {
-	unsigned int unused1, unused2, unused3, unused4, unused5;
-	UtopiaApp::GetRenderer()->GetTextureStats( unused1, unused2, unused3, unused4, unused5 );
-}
+// Attaches the children taken out of the scene and effect roots again. A macro
+// (invented): retail's iterator shares a frame slot with nebulaDistance, so each
+// pair of walks has one of its own, and a helper function moves the inlining.
+#define REATTACH_CHILDREN( scene, effects ) \
+	{ \
+		NiTListIterator pos = ( scene ).GetHeadPos(); \
+		while ( pos != NULL ) { \
+			sceneRoot->AttachChild( ( scene ).GetNext( pos ), true ); \
+		} \
+		pos = ( effects ).GetHeadPos(); \
+		while ( pos != NULL ) { \
+			effectRoot->AttachChild( ( effects ).GetNext( pos ), true ); \
+		} \
+	}
 
 /*
 ================
@@ -1642,14 +1652,16 @@ buffers at the end (invented names).
 ================
 */
 // FUNCTION: STBC 0x004107d0
-// DRAFT: inline budget: retail destroys the detached child of the split loops through NiObject::DecRefCount (0x40CFE0) and inlines it in the plain loops, this build the reverse; game time is copied through the FPU in retail (one inline level more: UtopiaModule::GetGameTime's, whose header this unit doesn't include)
+// PARKED: register: only the base and index of the second plane read at 0x4110A4 differ, symbol numbers
 void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers, bool drawIcons ) {
 	if ( g_kMovieManager.IsForcedMoviePlaying() ) {
 		return;
 	}
 
+	float time;
 	if ( sceneUpdatePending ) {
-		sceneRoot->Update( UtopiaApp::GetApp()->GetGameTime() );
+		time = UtopiaApp::GetApp()->GetGameTime();
+		sceneRoot->Update( time );
 		sceneUpdatePending = false;
 	}
 	camera->SetScene( rootNode );
@@ -1663,7 +1675,7 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 	NiPoint3 cameraLoc = camera->GetWorldLocation();
 	// DATA: STBC 0x0097e758 _?wholeScreen@?L@??Render@SetClass@@UAEXPAVNiCamera@@_N11@Z@4V?$NiRect@M@@A
 	static NiRect<float> wholeScreen( 0.0f, 1.0f, 1.0f, 0.0f );
-	float time = UtopiaApp::GetApp()->GetGameTime();
+	time = ( UtopiaApp::GetApp()->GetGameTime() );
 
 	// the backdrops are centred on the eye
 	if ( backdropRoot != NULL ) {
@@ -1687,7 +1699,7 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 			unsigned int i;
 			for ( i = 0; i < count; i++ ) {
 				NiAVObject *child = sceneRoot->GetAt( i );
-				if ( child != NULL && child != nebula->GetNode() ) {
+				if ( child != NULL && nebula->GetNode() != child ) {
 					NiPoint3 center = child->GetWorldBound().center;
 					NiPoint3 direction = cameraLoc - center;
 					direction.Unitize();
@@ -1702,7 +1714,8 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 			for ( i = 0; i < count; i++ ) {
 				NiAVObject *child = effectRoot->GetAt( i );
 				if ( child != NULL ) {
-					if ( !nebula->CanSee( &child->GetWorldBound().center, &cameraLoc ) ) {
+					NiBound &bound = child->GetWorldBound();
+					if ( !nebula->CanSee( &bound.center, &cameraLoc ) ) {
 						hiddenEffects.AddTail( child );
 						effectRoot->DetachChildAt( i );
 					}
@@ -1729,61 +1742,7 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 	float splitDepth = minSplitDepth;
 
 	if ( !nearNebula ) {
-		if ( !splitAllowed || !splitLargeZRenders ) {
-			unsigned int count = sceneRoot->GetArrayCount();
-			unsigned int i;
-			for ( i = 0; i < count; i++ ) {
-				NiAVObject *child = sceneRoot->GetAt( i );
-				if ( child != NULL ) {
-					NiBound &bound = child->GetWorldBound();
-					bool visible = bound.WhichSide( camera->GetPlane( NiCamera::NEAR_PLANE ) ) != NiPlane::NEGATIVE_SIDE;
-					for ( int plane = NiCamera::LEFT_PLANE; visible && plane <= NiCamera::BOTTOM_PLANE; plane++ ) {
-						visible = bound.WhichSide( camera->GetPlane( plane ) ) != NiPlane::NEGATIVE_SIDE;
-					}
-					if ( visible ) {
-						float radius = bound.radius * 1.05f;
-						float depth = ( bound.center - cameraLoc ) * camera->GetWorldDirection();
-						if ( depth - radius < nebulaDistance ) {
-							if ( depth + radius > farthest ) {
-								farthest = depth + radius;
-							}
-						} else {
-							culledScene.AddTail( child );
-							sceneRoot->DetachChildAt( i );
-						}
-					} else {
-						culledScene.AddTail( child );
-						sceneRoot->DetachChildAt( i );
-					}
-				}
-			}
-			count = effectRoot->GetArrayCount();
-			for ( i = 0; i < count; i++ ) {
-				NiAVObject *child = effectRoot->GetAt( i );
-				if ( child != NULL ) {
-					NiBound &bound = child->GetWorldBound();
-					bool visible = bound.WhichSide( camera->GetPlane( NiCamera::NEAR_PLANE ) ) != NiPlane::NEGATIVE_SIDE;
-					for ( int plane = NiCamera::LEFT_PLANE; visible && plane < NiCamera::MAX_PLANES; plane++ ) {
-						visible = bound.WhichSide( camera->GetPlane( plane ) ) != NiPlane::NEGATIVE_SIDE;
-					}
-					if ( visible ) {
-						float radius = bound.radius * 1.05f;
-						float depth = ( bound.center - cameraLoc ) * camera->GetWorldDirection();
-						if ( depth - radius < nebulaDistance ) {
-							if ( depth + radius > farthest ) {
-								farthest = depth + radius;
-							}
-						} else {
-							culledEffects.AddTail( child );
-							effectRoot->DetachChildAt( i );
-						}
-					} else {
-						culledEffects.AddTail( child );
-						effectRoot->DetachChildAt( i );
-					}
-				}
-			}
-		} else {
+		if ( splitAllowed && splitLargeZRenders ) {
 			// the depth interval of each object in view
 			unsigned int numVisible = 0;
 			unsigned int count = sceneRoot->GetArrayCount();
@@ -1799,7 +1758,7 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 					numVisible++;
 				}
 			}
-			if ( depthEdgeCapacity < numVisible ) {
+			if ( numVisible > depthEdgeCapacity ) {
 				delete [] depthEdges;
 				depthEdges = new DepthEdge[numVisible * 2];
 				depthEdgeCapacity = numVisible;
@@ -1818,11 +1777,13 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 					if ( visible ) {
 						float radius = bound.radius * 1.05f;
 						float depth = ( bound.center - cameraLoc ) * camera->GetWorldDirection();
-						if ( depth - radius < nebulaDistance ) {
-							depthEdges[numVisible * 2].depth = depth - radius;
+						float nearest = depth - radius;
+						float furthest = depth + radius;
+						if ( nearest < nebulaDistance ) {
 							depthEdges[numVisible * 2].start = true;
-							depthEdges[numVisible * 2 + 1].depth = depth + radius;
+							depthEdges[numVisible * 2].depth = nearest;
 							depthEdges[numVisible * 2 + 1].start = false;
+							depthEdges[numVisible * 2 + 1].depth = furthest;
 							numVisible++;
 						} else {
 							culledScene.AddTail( child );
@@ -1846,11 +1807,13 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 					if ( visible ) {
 						float radius = bound.radius * 1.05f;
 						float depth = ( bound.center - cameraLoc ) * camera->GetWorldDirection();
-						if ( depth - radius < nebulaDistance ) {
-							depthEdges[numVisible * 2].depth = depth - radius;
+						float nearest = depth - radius;
+						float furthest = depth + radius;
+						if ( nearest < nebulaDistance ) {
 							depthEdges[numVisible * 2].start = true;
-							depthEdges[numVisible * 2 + 1].depth = depth + radius;
+							depthEdges[numVisible * 2].depth = nearest;
 							depthEdges[numVisible * 2 + 1].start = false;
+							depthEdges[numVisible * 2 + 1].depth = furthest;
 							numVisible++;
 						} else {
 							culledEffects.AddTail( child );
@@ -1865,43 +1828,97 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 
 			// split where no interval is open beyond minSplitDepth, when the
 			// whole is more than twice as deep as the near part
-			if ( numVisible == 0 ) {
-				farthest = backdropDepth;
-			} else {
+			if ( numVisible != 0 ) {
 				qsort( depthEdges, numVisible * 2, sizeof( DepthEdge ), CompareDepthEdges );
 				farthest = depthEdges[numVisible * 2 - 1].depth;
-				if ( farthest >= minSplitDepth + minSplitDepth ) {
+				if ( farthest < minSplitDepth + minSplitDepth ) {
+					split = false;
+				} else {
 					bool found = false;
 					int open = 0;
-					DepthEdge *edge = depthEdges;
-					for ( unsigned int k = 0; k < numVisible * 2; k++, edge++ ) {
-						if ( edge->start ) {
+					float edgeDepth = splitDepth;
+					for ( unsigned int k = 0; !found && k < numVisible * 2; k++ ) {
+						if ( depthEdges[k].start ) {
 							open++;
 						} else {
 							open--;
 						}
-						if ( open <= 0 && ( edge->depth > minSplitDepth || ( k < numVisible * 2 - 2 && edge[1].depth > minSplitDepth ) ) ) {
-							splitDepth = edge->depth;
+						if ( open <= 0 && ( depthEdges[k].depth > minSplitDepth || ( k < numVisible * 2 - 2 && depthEdges[k + 1].depth > minSplitDepth ) ) ) {
+							edgeDepth = depthEdges[k].depth;
 							found = true;
 						}
-						if ( found ) {
-							break;
-						}
 					}
-					if ( splitDepth + splitDepth < farthest ) {
+					splitDepth = edgeDepth;
+					if ( edgeDepth + edgeDepth < farthest ) {
 						split = true;
 					} else {
 						split = false;
 					}
-				} else {
-					split = false;
+				}
+			} else {
+				farthest = backdropDepth;
+			}
+		} else {
+			unsigned int count = sceneRoot->GetArrayCount();
+			unsigned int i;
+			for ( i = 0; i < count; i++ ) {
+				NiAVObject *child = sceneRoot->GetAt( i );
+				if ( child != NULL ) {
+					NiBound &bound = child->GetWorldBound();
+					bool visible = bound.WhichSide( camera->GetPlane( NiCamera::NEAR_PLANE ) ) != NiPlane::NEGATIVE_SIDE;
+					for ( int plane = NiCamera::LEFT_PLANE; visible && plane <= NiCamera::BOTTOM_PLANE; plane++ ) {
+						visible = bound.WhichSide( camera->GetPlane( plane ) ) != NiPlane::NEGATIVE_SIDE;
+					}
+					if ( visible ) {
+						float radius = bound.radius * 1.05f;
+						float depth = ( bound.center - cameraLoc ) * camera->GetWorldDirection();
+						float nearest = depth - radius;
+						float furthest = depth + radius;
+						if ( nearest < nebulaDistance ) {
+							if ( furthest > farthest ) {
+								farthest = furthest;
+							}
+						} else {
+							culledScene.AddTail( child );
+							sceneRoot->DetachChildAt( i );
+						}
+					} else {
+						culledScene.AddTail( child );
+						sceneRoot->DetachChildAt( i );
+					}
+				}
+			}
+			count = effectRoot->GetArrayCount();
+			for ( i = 0; i < count; i++ ) {
+				NiAVObject *child = effectRoot->GetAt( i );
+				if ( child != NULL ) {
+					NiBound &bound = child->GetWorldBound();
+					bool visible = bound.WhichSide( camera->GetPlane( NiCamera::NEAR_PLANE ) ) != NiPlane::NEGATIVE_SIDE;
+					for ( int plane = NiCamera::LEFT_PLANE; visible && plane < NiCamera::MAX_PLANES; plane++ ) {
+						visible = bound.WhichSide( camera->GetPlane( plane ) ) != NiPlane::NEGATIVE_SIDE;
+					}
+					if ( visible ) {
+						float radius = bound.radius * 1.05f;
+						float depth = ( bound.center - cameraLoc ) * camera->GetWorldDirection();
+						float nearest = depth - radius;
+						float furthest = depth + radius;
+						if ( nearest < nebulaDistance ) {
+							if ( furthest > farthest ) {
+								farthest = furthest;
+							}
+						} else {
+							culledEffects.AddTail( child );
+							effectRoot->DetachChildAt( i );
+						}
+					} else {
+						culledEffects.AddTail( child );
+						effectRoot->DetachChildAt( i );
+					}
 				}
 			}
 		}
-		if ( farthest > nebulaDistance ) {
-			farthest = nebulaDistance;
-		}
-	} else {
+	}
+	if ( nearNebula || farthest > nebulaDistance ) {
 		farthest = nebulaDistance;
 	}
 	if ( !split && farthest > 10000.0f ) {
@@ -1917,22 +1934,23 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 		DDSURFACEDESC2 desc;
 		desc.dwSize = sizeof( desc );
 		HRESULT result;
-		do {
+		while ( true ) {
 			result = surface->Lock( NULL, &desc, 0, NULL );
 			if ( result == DDERR_SURFACELOST ) {
 				break;
 			}
-		} while ( result == DDERR_WASSTILLDRAWING || result == DDERR_SURFACEBUSY || result == DDERR_SURFACEISOBSCURED );
-		if ( result != DDERR_SURFACELOST ) {
+			if ( result == DDERR_WASSTILLDRAWING || result == DDERR_SURFACEBUSY || result == DDERR_SURFACEISOBSCURED ) {
+				continue;
+			}
 			surface->Unlock( NULL );
+			break;
 		}
 	}
 
 	NiPointer<NiNode> detachedBackdrops;
 	if ( glow ) {
-		NiFogProperty *fogProperty = fog;
-		bool fogOn = fogProperty->GetFog();
-		fogProperty->SetFog( false );
+		bool fogOn = fog->GetFog();
+		fog->SetFog( false );
 		camera->SetViewPort( wholeScreen );
 		glowRenderer->SetIntensity( glowIntensity );
 		glowRenderer->BeginPass();
@@ -1957,7 +1975,11 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 		}
 		NiFrustum nearFrustum = frustum;
 		nearFrustum.nearDistance = 1.0f;
-		nearFrustum.farDistance = split ? splitDepth : farthest;
+		if ( split ) {
+			nearFrustum.farDistance = splitDepth;
+		} else {
+			nearFrustum.farDistance = farthest;
+		}
 		camera->SetViewFrustum( nearFrustum );
 		camera->Update( time );
 		glowRenderer->RenderPass( camera, first );
@@ -1967,7 +1989,6 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 	}
 
 	NiFrustum nearFrustum = frustum;
-	float nearFar;
 	if ( split ) {
 		if ( !inNebula ) {
 			camera->SetViewFrustum( NiFrustum( frustum.left, frustum.right, frustum.top, frustum.bottom, 1.0f, backdropDepth ) );
@@ -1978,31 +1999,37 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 		}
 		camera->GetRenderer()->SetBackgroundColor( fogColor );
 		camera->SetViewPort( wholeScreen );
-		camera->Clear( clearBackBuffer ? 5 : 4 );
+		if ( clearBackBuffer ) {
+			camera->Clear( 5 );
+		} else {
+			camera->Clear( 4 );
+		}
 		camera->SetViewPort( savedPort );
 		if ( !inNebula ) {
 			camera->Update( time );
 			camera->Click();
-			ReadRenderStats();
+			READ_RENDER_STATS();
 		}
 		camera->SetScene( rootNode );
 		camera->SetViewFrustum( NiFrustum( frustum.left, frustum.right, frustum.top, frustum.bottom, splitDepth, farthest ) );
 		camera->Update( time );
 		camera->Click();
-		ReadRenderStats();
+		READ_RENDER_STATS();
 		clearBackBuffer = false;
-		nearFar = splitDepth;
+		nearFrustum.farDistance = splitDepth;
 	} else {
 		if ( !inNebula && farthest < backdropDepth ) {
 			farthest = backdropDepth;
 		}
 		camera->GetRenderer()->SetBackgroundColor( fogColor );
-		nearFar = farthest;
+		nearFrustum.farDistance = farthest;
 	}
 	nearFrustum.nearDistance = 1.0f;
-	nearFrustum.farDistance = nearFar;
 	camera->SetViewFrustum( nearFrustum );
-	unsigned int clearFlags = clearBackBuffer ? 5 : 4;
+	unsigned int clearFlags = 4;
+	if ( clearBackBuffer ) {
+		clearFlags = 5;
+	}
 	camera->SetViewPort( wholeScreen );
 	camera->Update( time );
 	camera->Clear( clearFlags );
@@ -2010,29 +2037,15 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 	camera->SetScene( rootNode );
 	camera->Update( time );
 	camera->Click();
-	ReadRenderStats();
+	READ_RENDER_STATS();
 
 	// put back what was detached
 	if ( split ) {
 		rootNode->AttachChild( backdropRoot, true );
 	}
-	NiTListIterator pos = culledScene.GetHeadPos();
-	while ( pos != NULL ) {
-		sceneRoot->AttachChild( culledScene.GetNext( pos ), true );
-	}
-	pos = culledEffects.GetHeadPos();
-	while ( pos != NULL ) {
-		effectRoot->AttachChild( culledEffects.GetNext( pos ), true );
-	}
+	REATTACH_CHILDREN( culledScene, culledEffects );
 	if ( nebula != NULL ) {
-		pos = hiddenScene.GetHeadPos();
-		while ( pos != NULL ) {
-			sceneRoot->AttachChild( hiddenScene.GetNext( pos ), true );
-		}
-		pos = hiddenEffects.GetHeadPos();
-		while ( pos != NULL ) {
-			effectRoot->AttachChild( hiddenEffects.GetNext( pos ), true );
-		}
+		REATTACH_CHILDREN( hiddenScene, hiddenEffects );
 	}
 
 	if ( glow ) {
@@ -2040,7 +2053,7 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 	}
 	if ( drawIcons ) {
 		g_kIconManager.Draw();
-		ReadRenderStats();
+		READ_RENDER_STATS();
 	}
 	if ( swapBuffers ) {
 		camera->SwapBuffers();
@@ -2735,6 +2748,25 @@ void SetClass::UpdateEngineSounds( void ) {
 
 /*
 ================
+GetModeLookAtPosition
+
+(invented) The position a place-by-direction mode gives the camera for
+looking at the point; position stays as it is in any other mode.
+CharacterClass::LookAtMe has the same statements and stays exact with the
+helper. LookAtObject's inline budget shows the level: with it every inline
+decision is retail's.
+================
+*/
+static inline void GetModeLookAtPosition( CameraObjectClass *camera, const NiPoint3 &target, NiPoint3 &position ) {
+	CameraMode *mode = camera->GetCurrentCameraMode( true );
+	PlaceByDirectionMode *placeMode = PlaceByDirectionMode::Cast( mode );
+	if ( placeMode != NULL ) {
+		position = placeMode->GetLookAtPosition( target );
+	}
+}
+
+/*
+================
 SetClass::LookAtObject
 
 Turns the active camera to look at the object, from where the camera is
@@ -2742,25 +2774,19 @@ or, in a place-by-direction mode, from where the mode puts it.
 ================
 */
 // FUNCTION: STBC 0x00414270
-// PARKED: inline budget: retail expands the first UnitCross's cross product and Length (here Length gets a share of 82, needs 104) and calls its operator/ and zero constructor; the second UnitCross and up's assignment are out of line (here operator= keeps 59 units, needs under 57); right still gets its quotient in place, as retail
 void SetClass::LookAtObject( ObjectClass *object ) {
+	// MATCH-PENDING: R17, the invented GetModeLookAtPosition is shown only by the inline budget, and its mode local only by the first cross's operand order
 	NiBound bound;
 	CameraObjectClass *camera = GetActiveCamera();
 	NiPoint3 target = object->GetNiObject()->GetWorldTranslate();
 	// BUG: redundant: the object's bound is copied but never read
 	bound = object->GetWorldBound();
 	NiPoint3 position = camera->GetWorldLocation();
-	PlaceByDirectionMode *mode = PlaceByDirectionMode::Cast( camera->GetCurrentCameraMode( true ) );
-	if ( mode != NULL ) {
-		position = mode->GetLookAtPosition( target );
-	}
-	NiPoint3 forward;
-	forward = target - position;
+	GetModeLookAtPosition( camera, target, position );
+	NiPoint3 forward = target - position;
 	forward.Unitize();
-	NiPoint3 right;
 	NiPoint3 up;
-	right = forward.UnitCross( NiPoint3::UNIT_Z );
-	up = right.UnitCross( forward );
+	up = forward.UnitCross( NiPoint3::UNIT_Z ).UnitCross( forward );
 	camera->LookToward( &forward, &up, 1.0f );
 }
 
@@ -2795,7 +2821,7 @@ needs to put itself together again.
 ================
 */
 // FUNCTION: STBC 0x00414750
-// DRAFT: frame and calls as retail's; left: retail lays the objects loop's non-backdrop part after the loop's back edge (the AddTail falls into the increment), and keeps the child in EBX in the backdrop walk where this build keeps pos
+// PARKED: register: only scratch registers differ after 0x41493C: retail holds the item of the LOD model test in a variable (0x414932), this build in a temporary, which turns the rotation by one; with a damageable local and lodModelName read directly the function is exact, but that needs SetClass as DamageableObject's friend
 bool SetClass::Serialize( TGStream *stream ) {
 	char text[256];
 	int i;
@@ -2824,22 +2850,21 @@ bool SetClass::Serialize( TGStream *stream ) {
 	TGObject::Log( text );
 	ObjectClass **items = objects.GetItems();
 	int saved = 0;
-	for ( i = 0; i < count; i++, items++ ) {
-		if ( *items == NULL ) {
-			continue;
-		}
-		if ( (*items)->IsTypeOf( CT_BACKDROP ) ) {
-			backdrops.AddTail( *items );
-			continue;
-		}
-		if ( (*items)->GetName() != NULL && strcmp( (*items)->GetName(), "BackgroundModel" ) == 0 ) {
-			continue;
-		}
-		if ( !(*items)->IsTypeOf( CT_DAMAGEABLE_OBJECT ) || ( (DamageableObject *)*items )->GetLODModelName() != NULL ) {
-			stream->WriteBool( true );
-			saved++;
-			if ( !(*items)->Serialize( stream ) ) {
-				return false;
+	for ( i = 0; i < count; i++ ) {
+		if ( items[i] != NULL ) {
+			if ( items[i]->IsTypeOf( CT_BACKDROP ) ) {
+				backdrops.AddTail( items[i] );
+			} else {
+				if ( items[i]->GetName() != NULL && strcmp( items[i]->GetName(), "BackgroundModel" ) == 0 ) {
+					continue;
+				}
+				if ( !items[i]->IsTypeOf( CT_DAMAGEABLE_OBJECT ) || ( (DamageableObject *)items[i] )->GetLODModelName() != NULL ) {
+					stream->WriteBool( true );
+					saved++;
+					if ( !items[i]->Serialize( stream ) ) {
+						return false;
+					}
+				}
 			}
 		}
 	}
@@ -2855,7 +2880,9 @@ bool SetClass::Serialize( TGStream *stream ) {
 			while ( pos != NULL ) {
 				Backdrop *backdrop = (Backdrop *)backdrops.GetNext( pos );
 				if ( backdrop->GetNode() == child ) {
-					sprintf( text, "Saving backdrop type %s, ID %d\n", backdrop->GetClassName(), backdrop->GetObjID() );
+					int objectID = backdrop->GetObjID();
+					char *className = backdrop->GetClassName();
+					sprintf( text, "Saving backdrop type %s, ID %d\n", className, objectID );
 					TGObject::Log( text );
 					stream->WriteBool( true );
 					if ( !backdrop->Serialize( stream ) ) {

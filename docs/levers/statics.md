@@ -91,6 +91,15 @@ describes.
   list at 0x9861E0), and a guarded exit for a `NiPointer` static means a class static (NiDDImage, NiImage). An
   unguarded exit beside guarded ones in one constant group means namespace-scope globals mixed with class statics
   (TGPoint3's MODEL_* are `extern const` globals, ZERO and UNIT_X..UNIT_Z class statics on guard 0x980E00).
+- **A file static is copied to an inlined call's `this`, a class static is loaded straight into it:** retail's `mov ecx,
+  [s]; ...; mov edi, ecx` where ours has `mov edi, [s]` means the original declared a file static (TGEvent's
+  objectEventMap: AddObjectReference, RemoveObjectReference and RemoveObjectReferences; the class's eventTable loads
+  straight). Suspect it for a class static only its own unit uses.
+  The reverse holds too: file statics of ours that DamageTool.exe's symbols name `ms_*` are the class's
+  (NiD3DSelect::Callback and CreateRenderer).
+- **`.bss` order tells zero-initialised statics:** VC6 lays the statics written `= NULL` or `= 0` out in definition order
+  at the end of the unit's `.bss` (function statics after them) and scatters the uninitialised ones. An ordered tail in
+  retail gives both the kind and the order (MetaVolumePolygonizer's shared buffers, 0x984504-0x98454C: Terminate).
 - **The default-property init object:** a file-scope object whose constructor runs `new` and whose unguarded exit
   releases it (the 15 properties' `_<X>PropertyInit`, NiSoundSystem).
 - **A unit's registration objects are defined before its handler table and module;** `.text` follows definition order

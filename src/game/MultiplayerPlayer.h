@@ -34,6 +34,12 @@ public:
 	// (invented name).
 	void			Init( int playerNumber );
 
+	// (invented): MultiplayerGame's NewPlayerHandler loads the player's ID ahead of the
+	// event's, DeletePlayerHandler folds the event's into the comparison (0x6A0CD4) and
+	// ChecksumCompleteHandler calls the player list's GetItem out of line; the bare member gives none.
+	long			GetPlayerID( void ) { return playerID; }
+	long			GetShipID( void ) { return shipID; }		// (invented)
+
 	bool			inUse;					// 0x04
 	long			playerID;				// 0x08 the network ID
 	long			shipID;					// 0x0C the ID of the player's ship

@@ -72,7 +72,7 @@ written pixel by pixel when the buffers can't be had.
 ================
 */
 // FUNCTION: STBC 0x004588a0
-// DRAFT: the format is assigned from a temporary built by NiPixelDesc's field constructor (retail's 0x24-byte temporary, copied bits, shifts, losses as operator= does); left: retail's frame is 4 bytes larger (bottom and y in two slots) and it keeps the default constructor's zeroing stores of masks[1..2] and bits
+// PARKED: frame: retail gives the header 0x18 bytes, 4 more than its fields; exact with an unused last member, which is padding and is not kept; the 4 bytes are unexplained
 bool SaveTGAFile( const char *fileName, NiRawImageData *image ) {
 	if ( fileName == NULL || image == NULL ) {
 		return false;
@@ -112,8 +112,8 @@ bool SaveTGAFile( const char *fileName, NiRawImageData *image ) {
 	header.descriptor = 0;
 	fwrite( &header.descriptor, 1, sizeof( header.descriptor ), file );
 
-	unsigned int pixelStride = image->GetPixelStride();
-	unsigned int rowStride = image->GetRowStride();
+	int pixelStride = image->GetPixelStride();
+	int rowStride = image->GetRowStride();
 	unsigned char *pixels = new unsigned char[image->GetHeight() * rowStride];
 	unsigned char *row = new unsigned char[rowStride];
 	if ( pixels != NULL && row != NULL ) {
@@ -188,7 +188,6 @@ image's pixel format conversion.
 ================
 */
 // FUNCTION: STBC 0x00458e40
-// DRAFT: register: the row swap loop reloads row into EBX at the loop's top (entered by a jump past it) where retail reloads it at the end of the body
 bool SaveBMPFile( const char *fileName, NiRawImageData *image ) {
 	if ( fileName != NULL && image != NULL ) {
 		FILE *file = fopen( fileName, "w+b" );

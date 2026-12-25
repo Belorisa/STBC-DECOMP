@@ -49,8 +49,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00672070 _$E545
-// FUNCTION: STBC 0x00672090 _$E544
+// FUNCTION: STBC 0x00672070 _$E544
+// FUNCTION: STBC 0x00672090 _$E543
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00670fd0 _$E74
@@ -81,124 +81,124 @@
 // FUNCTION: STBC 0x00671940 _$E258
 // FUNCTION: STBC 0x00671950 _$E266
 // FUNCTION: STBC 0x00671960 _$E265
-// FUNCTION: STBC 0x00671970 _$E371
-// FUNCTION: STBC 0x00671980 _$E370
-// FUNCTION: STBC 0x00671990 _$E375
-// FUNCTION: STBC 0x006719a0 _$E374
+// FUNCTION: STBC 0x00671970 _$E370
+// FUNCTION: STBC 0x00671980 _$E369
+// FUNCTION: STBC 0x00671990 _$E374
+// FUNCTION: STBC 0x006719a0 _$E373
 // FUNCTION: STBC 0x006719b0 _$E187
 // FUNCTION: STBC 0x006719c0 _$E186
-// FUNCTION: STBC 0x006719d0 _$E360
-// FUNCTION: STBC 0x006719e0 _$E359
-// FUNCTION: STBC 0x006719f0 _$E364
-// FUNCTION: STBC 0x00671a00 _$E363
-// FUNCTION: STBC 0x00671a10 _$E387
-// FUNCTION: STBC 0x00671a20 _$E386
-// FUNCTION: STBC 0x00671a30 _$E394
-// FUNCTION: STBC 0x00671a40 _$E393
-// FUNCTION: STBC 0x00671a50 _$E434
-// FUNCTION: STBC 0x00671a60 _$E433
-// FUNCTION: STBC 0x00671a70 _$E440
-// FUNCTION: STBC 0x00671a80 _$E439
-// FUNCTION: STBC 0x00671a90 _$E379
-// FUNCTION: STBC 0x00671aa0 _$E378
-// FUNCTION: STBC 0x00671ab0 _$E383
-// FUNCTION: STBC 0x00671ac0 _$E382
-// FUNCTION: STBC 0x00671ad0 _$E398
-// FUNCTION: STBC 0x00671ae0 _$E397
-// FUNCTION: STBC 0x00671af0 _$E402
-// FUNCTION: STBC 0x00671b00 _$E401
-// FUNCTION: STBC 0x00671b10 _$E406
-// FUNCTION: STBC 0x00671b20 _$E405
-// FUNCTION: STBC 0x00671b30 _$E410
-// FUNCTION: STBC 0x00671b40 _$E409
-// FUNCTION: STBC 0x00671b50 _$E414
-// FUNCTION: STBC 0x00671b60 _$E413
-// FUNCTION: STBC 0x00671b70 _$E418
-// FUNCTION: STBC 0x00671b80 _$E417
-// FUNCTION: STBC 0x00671b90 _$E422
-// FUNCTION: STBC 0x00671ba0 _$E421
-// FUNCTION: STBC 0x00671bb0 _$E426
-// FUNCTION: STBC 0x00671bc0 _$E425
+// FUNCTION: STBC 0x006719d0 _$E359
+// FUNCTION: STBC 0x006719e0 _$E358
+// FUNCTION: STBC 0x006719f0 _$E363
+// FUNCTION: STBC 0x00671a00 _$E362
+// FUNCTION: STBC 0x00671a10 _$E386
+// FUNCTION: STBC 0x00671a20 _$E385
+// FUNCTION: STBC 0x00671a30 _$E393
+// FUNCTION: STBC 0x00671a40 _$E392
+// FUNCTION: STBC 0x00671a50 _$E433
+// FUNCTION: STBC 0x00671a60 _$E432
+// FUNCTION: STBC 0x00671a70 _$E439
+// FUNCTION: STBC 0x00671a80 _$E438
+// FUNCTION: STBC 0x00671a90 _$E378
+// FUNCTION: STBC 0x00671aa0 _$E377
+// FUNCTION: STBC 0x00671ab0 _$E382
+// FUNCTION: STBC 0x00671ac0 _$E381
+// FUNCTION: STBC 0x00671ad0 _$E397
+// FUNCTION: STBC 0x00671ae0 _$E396
+// FUNCTION: STBC 0x00671af0 _$E401
+// FUNCTION: STBC 0x00671b00 _$E400
+// FUNCTION: STBC 0x00671b10 _$E405
+// FUNCTION: STBC 0x00671b20 _$E404
+// FUNCTION: STBC 0x00671b30 _$E409
+// FUNCTION: STBC 0x00671b40 _$E408
+// FUNCTION: STBC 0x00671b50 _$E413
+// FUNCTION: STBC 0x00671b60 _$E412
+// FUNCTION: STBC 0x00671b70 _$E417
+// FUNCTION: STBC 0x00671b80 _$E416
+// FUNCTION: STBC 0x00671b90 _$E421
+// FUNCTION: STBC 0x00671ba0 _$E420
+// FUNCTION: STBC 0x00671bb0 _$E425
+// FUNCTION: STBC 0x00671bc0 _$E424
 // FUNCTION: STBC 0x00671bd0 _$E192
 // FUNCTION: STBC 0x00671be0 _$E191
-// FUNCTION: STBC 0x00671bf0 _$E430
-// FUNCTION: STBC 0x00671c00 _$E429
+// FUNCTION: STBC 0x00671bf0 _$E429
+// FUNCTION: STBC 0x00671c00 _$E428
 // FUNCTION: STBC 0x00671c10 _$E197
 // FUNCTION: STBC 0x00671c20 _$E196
-// FUNCTION: STBC 0x00671c30 _$E444
-// FUNCTION: STBC 0x00671c40 _$E443
-// FUNCTION: STBC 0x00671c50 _$E448
-// FUNCTION: STBC 0x00671c60 _$E447
-// FUNCTION: STBC 0x00671c70 _$E452
-// FUNCTION: STBC 0x00671c80 _$E451
-// FUNCTION: STBC 0x00671c90 _$E456
-// FUNCTION: STBC 0x00671ca0 _$E455
+// FUNCTION: STBC 0x00671c30 _$E443
+// FUNCTION: STBC 0x00671c40 _$E442
+// FUNCTION: STBC 0x00671c50 _$E447
+// FUNCTION: STBC 0x00671c60 _$E446
+// FUNCTION: STBC 0x00671c70 _$E451
+// FUNCTION: STBC 0x00671c80 _$E450
+// FUNCTION: STBC 0x00671c90 _$E455
+// FUNCTION: STBC 0x00671ca0 _$E454
 // FUNCTION: STBC 0x00671cb0 _$E142
 // FUNCTION: STBC 0x00671cc0 _$E141
-// FUNCTION: STBC 0x00671cd0 _$E460
-// FUNCTION: STBC 0x00671ce0 _$E459
-// FUNCTION: STBC 0x00671cf0 _$E464
-// FUNCTION: STBC 0x00671d00 _$E463
-// FUNCTION: STBC 0x00671d10 _$E468
-// FUNCTION: STBC 0x00671d20 _$E467
+// FUNCTION: STBC 0x00671cd0 _$E459
+// FUNCTION: STBC 0x00671ce0 _$E458
+// FUNCTION: STBC 0x00671cf0 _$E463
+// FUNCTION: STBC 0x00671d00 _$E462
+// FUNCTION: STBC 0x00671d10 _$E467
+// FUNCTION: STBC 0x00671d20 _$E466
 // FUNCTION: STBC 0x00671d30 _$E203
 // FUNCTION: STBC 0x00671d40 _$E202
 // FUNCTION: STBC 0x00671d50 _$E208
 // FUNCTION: STBC 0x00671d60 _$E207
 // FUNCTION: STBC 0x00671d70 _$E218
 // FUNCTION: STBC 0x00671d80 _$E217
-// FUNCTION: STBC 0x00671d90 _$E472
-// FUNCTION: STBC 0x00671da0 _$E471
+// FUNCTION: STBC 0x00671d90 _$E471
+// FUNCTION: STBC 0x00671da0 _$E470
 // FUNCTION: STBC 0x00671db0 _$E223
 // FUNCTION: STBC 0x00671dc0 _$E222
-// FUNCTION: STBC 0x00671dd0 _$E476
-// FUNCTION: STBC 0x00671de0 _$E475
-// FUNCTION: STBC 0x00671df0 _$E480
-// FUNCTION: STBC 0x00671e00 _$E479
+// FUNCTION: STBC 0x00671dd0 _$E475
+// FUNCTION: STBC 0x00671de0 _$E474
+// FUNCTION: STBC 0x00671df0 _$E479
+// FUNCTION: STBC 0x00671e00 _$E478
 // FUNCTION: STBC 0x00671e10 _$E228
 // FUNCTION: STBC 0x00671e20 _$E227
-// FUNCTION: STBC 0x00671e30 _$E484
-// FUNCTION: STBC 0x00671e40 _$E483
+// FUNCTION: STBC 0x00671e30 _$E483
+// FUNCTION: STBC 0x00671e40 _$E482
 // FUNCTION: STBC 0x00671e50 _$E213
 // FUNCTION: STBC 0x00671e60 _$E212
-// FUNCTION: STBC 0x00671e70 _$E488
-// FUNCTION: STBC 0x00671e80 _$E487
-// FUNCTION: STBC 0x00671e90 _$E492
-// FUNCTION: STBC 0x00671ea0 _$E491
+// FUNCTION: STBC 0x00671e70 _$E487
+// FUNCTION: STBC 0x00671e80 _$E486
+// FUNCTION: STBC 0x00671e90 _$E491
+// FUNCTION: STBC 0x00671ea0 _$E490
 // FUNCTION: STBC 0x00671eb0 _$E233
 // FUNCTION: STBC 0x00671ec0 _$E232
 // FUNCTION: STBC 0x00671ed0 _$E238
 // FUNCTION: STBC 0x00671ee0 _$E237
-// FUNCTION: STBC 0x00671ef0 _$E496
-// FUNCTION: STBC 0x00671f00 _$E495
-// FUNCTION: STBC 0x00671f10 _$E500
-// FUNCTION: STBC 0x00671f20 _$E499
-// FUNCTION: STBC 0x00671f30 _$E504
-// FUNCTION: STBC 0x00671f40 _$E503
-// FUNCTION: STBC 0x00671f50 _$E508
-// FUNCTION: STBC 0x00671f60 _$E507
-// FUNCTION: STBC 0x00671f70 _$E512
-// FUNCTION: STBC 0x00671f80 _$E511
-// FUNCTION: STBC 0x00671f90 _$E516
-// FUNCTION: STBC 0x00671fa0 _$E515
-// FUNCTION: STBC 0x00671fb0 _$E520
-// FUNCTION: STBC 0x00671fc0 _$E519
-// FUNCTION: STBC 0x00671fd0 _$E524
-// FUNCTION: STBC 0x00671fe0 _$E523
+// FUNCTION: STBC 0x00671ef0 _$E495
+// FUNCTION: STBC 0x00671f00 _$E494
+// FUNCTION: STBC 0x00671f10 _$E499
+// FUNCTION: STBC 0x00671f20 _$E498
+// FUNCTION: STBC 0x00671f30 _$E503
+// FUNCTION: STBC 0x00671f40 _$E502
+// FUNCTION: STBC 0x00671f50 _$E507
+// FUNCTION: STBC 0x00671f60 _$E506
+// FUNCTION: STBC 0x00671f70 _$E511
+// FUNCTION: STBC 0x00671f80 _$E510
+// FUNCTION: STBC 0x00671f90 _$E515
+// FUNCTION: STBC 0x00671fa0 _$E514
+// FUNCTION: STBC 0x00671fb0 _$E519
+// FUNCTION: STBC 0x00671fc0 _$E518
+// FUNCTION: STBC 0x00671fd0 _$E523
+// FUNCTION: STBC 0x00671fe0 _$E522
 // FUNCTION: STBC 0x00671ff0 _$E243
 // FUNCTION: STBC 0x00672000 _$E242
-// FUNCTION: STBC 0x00672010 _$E528
-// FUNCTION: STBC 0x00672020 _$E527
+// FUNCTION: STBC 0x00672010 _$E527
+// FUNCTION: STBC 0x00672020 _$E526
 // FUNCTION: STBC 0x00672030 _$E133
 // FUNCTION: STBC 0x00672040 _$E132
 // FUNCTION: STBC 0x00672050 _$E248
 // FUNCTION: STBC 0x00672060 _$E247
-// FUNCTION: STBC 0x006720a0 _$E532
-// FUNCTION: STBC 0x006720b0 _$E531
-// FUNCTION: STBC 0x006720c0 _$E537
-// FUNCTION: STBC 0x006720d0 _$E536
-// FUNCTION: STBC 0x006720e0 _$E341
-// FUNCTION: STBC 0x006720f0 _$E340
+// FUNCTION: STBC 0x006720a0 _$E531
+// FUNCTION: STBC 0x006720b0 _$E530
+// FUNCTION: STBC 0x006720c0 _$E536
+// FUNCTION: STBC 0x006720d0 _$E535
+// FUNCTION: STBC 0x006720e0 _$E340
+// FUNCTION: STBC 0x006720f0 _$E339
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0066f810 _$E32
@@ -439,7 +439,6 @@ character, its lip movements, in the character's queue of lines.
 ================
 */
 // FUNCTION: STBC 0x0066fe50
-// PARKED: frame: the stream (refs 35, size 28: key 1250) sorts after the four pointer slots of key 1500 (file, lipSequence, speakerName, character), retail places it first (needs >= 43 refs); and the voice load keeps flags in ECX where retail uses EDX
 void CharacterAction::Play( void ) {
 	TGAction::Play();
 
@@ -467,8 +466,8 @@ void CharacterAction::Play( void ) {
 	STMissionLog *missionLog = STMissionLog::GetMissionLog();
 	STStylizedWindow *logWindow = (STStylizedWindow *)missionLog->GetFirstChild();
 
-	CharacterClass *character = NULL;
 	TGString *speakerName = NULL;
+	CharacterClass *character = NULL;
 	if ( objectName != NULL && setName != NULL ) {
 		SetClass *set = g_kSetManager.GetSet( objectName );
 		if ( set != NULL ) {
@@ -502,120 +501,153 @@ void CharacterAction::Play( void ) {
 			sequence->AddAction( lookAtMe, NULL, 0.5f );
 			sequence->Play();
 			Completed();
-		} else if ( type == AT_LOOK_AT_ME_NOW ) {
+			return;
+		}
+		if ( type == AT_LOOK_AT_ME_NOW ) {
 			character->LookAtMe();
 			Completed();
-		} else if ( type == AT_WATCH_ME ) {
+			return;
+		}
+		if ( type == AT_WATCH_ME ) {
 			character->WatchMe();
 			Completed();
-		} else if ( type == AT_STOP_WATCHING_ME ) {
+			return;
+		}
+		if ( type == AT_STOP_WATCHING_ME ) {
 			character->StopWatchingMe();
 			Completed();
-		} else if ( type == AT_ENABLE_RANDOM_ANIMATIONS || type == AT_DISABLE_RANDOM_ANIMATIONS ) {
+			return;
+		}
+		if ( type == AT_ENABLE_RANDOM_ANIMATIONS || type == AT_DISABLE_RANDOM_ANIMATIONS ) {
 			character->SetRandomAnimationEnabled( type == AT_ENABLE_RANDOM_ANIMATIONS );
 			Completed();
-		} else if ( type == AT_BECOME_ACTIVE || type == AT_BECOME_INACTIVE ) {
+			return;
+		}
+		if ( type == AT_BECOME_ACTIVE || type == AT_BECOME_INACTIVE ) {
 			character->SetActive( type == AT_BECOME_ACTIVE );
 			Completed();
-		} else if ( type == AT_ENABLE_INITIATIVE || type == AT_DISABLE_INITIATIVE ) {
+			return;
+		}
+		if ( type == AT_ENABLE_INITIATIVE || type == AT_DISABLE_INITIATIVE ) {
 			character->SetInitiative( type == AT_ENABLE_INITIATIVE );
 			Completed();
-		} else if ( type == AT_ENABLE_MENU || type == AT_DISABLE_MENU ) {
+			return;
+		}
+		if ( type == AT_ENABLE_MENU || type == AT_DISABLE_MENU ) {
 			character->SetMenuEnabled( type == AT_ENABLE_MENU );
 			Completed();
-		} else if ( type == AT_MENU_DOWN ) {
+			return;
+		}
+		if ( type == AT_MENU_DOWN ) {
 			if ( character->IsMenuUp() ) {
 				character->MenuDown();
 			}
 			Completed();
-		} else if ( type == AT_MENU_UP ) {
+			return;
+		}
+		if ( type == AT_MENU_UP ) {
 			if ( !character->IsMenuUp() ) {
 				character->MenuUp();
 			}
 			Completed();
-		} else if ( type == AT_SET_AUDIO_MODE ) {
+			return;
+		}
+		if ( type == AT_SET_AUDIO_MODE ) {
 			character->SetAudioMode( priority );
 			Completed();
-		} else if ( type == AT_SET_STATUS ) {
+			return;
+		}
+		if ( type == AT_SET_STATUS ) {
 			character->SetStatus( *database->GetString( detail ) );
 			Completed();
-		} else if ( type == AT_SET_LOCATION ) {
+			return;
+		}
+		if ( type == AT_SET_LOCATION ) {
 			character->SetLocation( detail );
 			Completed();
-		} else if ( type == AT_SET_LOCATION_NAME ) {
+			return;
+		}
+		if ( type == AT_SET_LOCATION_NAME ) {
 			character->SetLocationName( detail );
 			Completed();
-		} else if ( type == AT_TURN_BACK_NOW || type == AT_TURN_BACK ) {
+			return;
+		}
+		if ( type == AT_TURN_BACK_NOW || type == AT_TURN_BACK ) {
 			character->TurnBack();
 			Completed();
-		} else if ( type == AT_TURN_NOW ) {
+			return;
+		}
+		if ( type == AT_TURN_NOW ) {
 			character->TurnTowards( detail );
 			Completed();
-		} else if ( type == AT_FORCE_BREATHE ) {
+			return;
+		}
+		if ( type == AT_FORCE_BREATHE ) {
 			character->ForceBreathe();
 			Completed();
-		} else {
-			// the character's action completes this one
-			TGObjPtrEvent *event = new TGObjPtrEvent;
-			event->SetEventType( ET_ACTION_COMPLETED );
-			event->SetDestination( &g_kTGActionManager );
-			event->SetObjPtr( this );
-			switch ( type ) {
-				case AT_MOVE:
-					if ( character->MoveTo( detail, event ) ) {
-						return;
-					}
-					break;
-				case AT_TURN:
-					if ( character->TurnTowards( detail, event ) ) {
-						return;
-					}
-					break;
-				case AT_TURN_BACK:
-					if ( character->TurnBack( event ) ) {
-						return;
-					}
-					break;
-				case AT_GLANCE_AT:
-					if ( character->GlanceAt( detail, event ) ) {
-						return;
-					}
-					break;
-				case AT_GLANCE_AWAY:
-					if ( character->GlanceAway( event ) ) {
-						return;
-					}
-					break;
-				case AT_DEFAULT:
-				case AT_BREATHE:
-					if ( character->Breathe( event ) ) {
-						return;
-					}
-					break;
-				case AT_PLAY_ANIMATION:
-					if ( character->PlayAnimation( detail, turnBack == 0, event ) ) {
-						return;
-					}
-					break;
-				case AT_PLAY_ANIMATION_FILE:
-					if ( character->PlayAnimationFile( detail, turnBack == 0, event ) ) {
-						return;
-					}
-					break;
-				case AT_SAY_LINE:
-					if ( character->SayLine( database, detail, to, turnBack, priority, subPriority, 0, event ) ) {
-						return;
-					}
-					break;
-				case AT_SAY_LINE_AFTER_TURN:
-					if ( character->SayLine( database, detail, to, turnBack, priority, subPriority, 1, event ) ) {
-						return;
-					}
-					break;
-			}
-			delete event;
-			Completed();
+			return;
 		}
+
+		// the character's action completes this one
+		TGObjPtrEvent *event = new TGObjPtrEvent;
+		event->SetEventType( ET_ACTION_COMPLETED );
+		event->SetDestination( &g_kTGActionManager );
+		event->SetObjPtr( this );
+		switch ( type ) {
+			case AT_MOVE:
+				if ( character->MoveTo( detail, event ) ) {
+					return;
+				}
+				break;
+			case AT_TURN:
+				if ( character->TurnTowards( detail, event ) ) {
+					return;
+				}
+				break;
+			case AT_TURN_BACK:
+				if ( character->TurnBack( event ) ) {
+					return;
+				}
+				break;
+			case AT_GLANCE_AT:
+				if ( character->GlanceAt( detail, event ) ) {
+					return;
+				}
+				break;
+			case AT_GLANCE_AWAY:
+				if ( character->GlanceAway( event ) ) {
+					return;
+				}
+				break;
+			case AT_DEFAULT:
+			case AT_BREATHE:
+				if ( character->Breathe( event ) ) {
+					return;
+				}
+				break;
+			case AT_PLAY_ANIMATION:
+				if ( character->PlayAnimation( detail, turnBack == 0, event ) ) {
+					return;
+				}
+				break;
+			case AT_PLAY_ANIMATION_FILE:
+				if ( character->PlayAnimationFile( detail, turnBack == 0, event ) ) {
+					return;
+				}
+				break;
+			case AT_SAY_LINE:
+				if ( character->SayLine( database, detail, to, turnBack, priority, subPriority, 0, event ) ) {
+					return;
+				}
+				break;
+			case AT_SAY_LINE_AFTER_TURN:
+				if ( character->SayLine( database, detail, to, turnBack, priority, subPriority, 1, event ) ) {
+					return;
+				}
+				break;
+		}
+		delete event;
+		Completed();
 		return;
 	}
 
@@ -697,14 +729,14 @@ void CharacterAction::Play( void ) {
 		if ( character != NULL ) {
 			if ( ( game->GetDatabase() != NULL && strcmp( database->GetName(), game->GetDatabase()->GetName() ) == 0 ) ||
 				 ( character->GetDatabase() != NULL && strcmp( database->GetName(), character->GetDatabase()->GetName() ) == 0 ) ) {
-				game->LoadSoundInGroup( database->GetFilename( detail ), detail, "LoadedOnDemand", flags );
+				game->LoadDatabaseSoundInGroup( database, detail, "LoadedOnDemand", flags );
 			}
 		}
 		if ( g_kSoundManager.GetSound( detail ) == NULL ) {
 			if ( episode->GetDatabase() != NULL && strcmp( database->GetName(), episode->GetDatabase()->GetName() ) == 0 ) {
-				episode->LoadSound( database->GetFilename( detail ), detail, flags );
+				episode->LoadDatabaseSound( database, detail, flags );
 			} else {
-				mission->LoadSound( database->GetFilename( detail ), detail, flags );
+				mission->LoadDatabaseSound( database, detail, flags );
 			}
 		}
 		if ( g_kSoundManager.GetSound( detail ) == NULL ) {

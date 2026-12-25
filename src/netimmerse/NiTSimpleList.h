@@ -97,22 +97,25 @@ template <class T> inline bool NiTSimpleList<T>::IsInList( T item_ ) const {
 NiTSimpleList::AddHead
 
 The embedded node takes the new item; its old item moves into a new heap
-node behind it. NULL is ignored.
+node behind it. NULL is ignored. Written as the debug copy's statements
+(AnimOnly.exe 0x418780), which stores the item in each arm.
 ================
 */
 // FUNCTION: STBC 0x416DE0 ?AddHead@?$NiTSimpleList@V?$NiPointer@VNiProperty@@@@@@QAEXV?$NiPointer@VNiProperty@@@@@Z @game/CharacterClass
-// PARKED: control-flow: retail jumps from the empty-node test past the self-compare and old-release to the store (jump threading through the inlined NiPointer operator=); early-return and both-arm-store spellings lose
 // FUNCTION: STBC 0x7E2840 ?AddHead@?$NiTSimpleList@PAVNiNode@@@@QAEXPAVNiNode@@@Z @netimmerse/NiDynamicEffect
 // FUNCTION: STBC 0x7E6380 ?AddHead@?$NiTSimpleList@PAVNiDynamicEffect@@@@QAEXPAVNiDynamicEffect@@@Z @netimmerse/NiNode
 // FUNCTION: STBC 0x7D78E0 ?AddHead@?$NiTSimpleList@PAVD3DTextureManager@@@@QAEXPAVD3DTextureManager@@@Z @netimmerse/renderer/D3DTextureManager
 // FUNCTION: STBC 0x8223F0 ?AddHead@?$NiTSimpleList@PAD@@QAEXPAD@Z @netimmerse/NiSortedObject
 template <class T> inline void NiTSimpleList<T>::AddHead( T item_ ) {
-	if ( item_ ) {
-		if ( item ) {
-			NiTSimpleList *list = new NiTSimpleList( item );
-			list->next = next;
-			next = list;
-		}
+	if ( item_ == 0 ) {
+		return;
+	}
+	if ( item != 0 ) {
+		NiTSimpleList *list = new NiTSimpleList( item );
+		list->next = next;
+		next = list;
+		item = item_;
+	} else {
 		item = item_;
 	}
 }

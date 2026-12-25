@@ -308,10 +308,10 @@ each new quad its two triangles.
 ================
 */
 // FUNCTION: STBC 0x00748ac0
-// PARKED: register: retail reads the growth into ax and adds the clamped value from its frame slot; this build keeps it in cx on the unclamped path and reloads it at the join
 void TGUIBatch::Grow( void ) {
 	unsigned short growth = maxIconPolys;
-	if ( growth == 0 ) {
+	// MATCH-PENDING: R17, the first test reads the member, the second the local: only the registers show it (growth stays in its frame slot, added from memory at 0x748B10)
+	if ( maxIconPolys == 0 ) {
 		growth = 8;
 	} else if ( growth > 64 ) {
 		growth = 64;

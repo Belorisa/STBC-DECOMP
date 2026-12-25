@@ -111,7 +111,7 @@ public:
 	void			SetPerimeterTile( float perimeterTile_ ) { perimeterTile = perimeterTile_; }
 	float			GetTextureSpeed( void ) { return textureSpeed; }
 	void			SetTextureSpeed( float textureSpeed_ ) { textureSpeed = textureSpeed_; }
-	float			GetTractorBeamWidth( void ) { return tractorBeamWidth; }
+	float			GetTractorBeamWidth( void ) { return ( tractorBeamWidth ); }	// parentheses (invented)
 	void			SetTractorBeamWidth( float tractorBeamWidth_ ) { tractorBeamWidth = tractorBeamWidth_; }
 
 protected:

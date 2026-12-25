@@ -294,13 +294,13 @@ void ViewScreenNode::SetStaticVariation( float low, float high ) {
 
 /*
 ================
-ViewScreenNode::VirtualSlot44
+ViewScreenNode::UpdateScreen
 
 Flickers the static's alpha while it is on, then updates the node.
 ================
 */
 // FUNCTION: STBC 0x00676570
-void ViewScreenNode::VirtualSlot44( float time ) {
+void ViewScreenNode::UpdateScreen( float time ) {
 	if ( staticIsOn && staticAlphaRange != 0.0f ) {
 		material->SetAlpha( rand() * staticAlphaRange * ( 1.0f / RAND_MAX ) + staticAlphaMin );
 	}
@@ -462,22 +462,21 @@ box's middle and half its size).
 ================
 */
 // FUNCTION: STBC 0x00676e50
-// PARKED: zero-extension: retail reads triList[0] with mov ax; and eax, 0xffff where this build pre-zeroes eax (xor; mov ax); the rest agrees
 void ViewScreenNode::MeasureScreen( void ) {
 	NiTriShape *shape = FindTriShape( GetAt( 0 ) );
 	if ( shape == NULL ) {
 		return;
 	}
-	VirtualSlot44( 0.0f );
+	UpdateScreen( 0.0f );
 
 	NiTriShapeData *data = shape->GetShapeData();
 	unsigned short *triList = data->GetTriList();
 	unsigned int count = data->GetVertexCount();
 	NiPoint3 *vertices = data->GetVertices();
 
-	NiPoint3 &first = vertices[triList[0]];
-	NiPoint3 edge1 = vertices[triList[1]] - first;
-	NiPoint3 edge2 = vertices[triList[2]] - first;
+	unsigned short firstIndex = triList[0];
+	NiPoint3 edge1 = vertices[triList[1]] - vertices[firstIndex];
+	NiPoint3 edge2 = vertices[triList[2]] - vertices[firstIndex];
 	screenNormal = edge1.Cross( edge2 );
 	screenNormal.Unitize();
 	screenNormal = -screenNormal;
@@ -518,7 +517,6 @@ the port; the port is then the camera's own. The screen camera is not used.
 ================
 */
 // FUNCTION: STBC 0x006771a0
-// DRAFT: corners exact; the port/size stores are scheduled differently: retail stores port.left after the width and the height before the bottom and the zeros
 bool ViewScreenNode::FindScreenPort( NiCamera *viewCamera, NiCamera *screenCamera ) {
 	port = viewCamera->GetViewPort();
 
@@ -572,12 +570,15 @@ bool ViewScreenNode::FindScreenPort( NiCamera *viewCamera, NiCamera *screenCamer
 		return false;
 	}
 
+	// MATCH-PENDING: R17, the size is worked out in two locals used once: only the schedule shows them (retail stores the width at 0x67744C and the height at 0x677468, each a cycle earlier than the subtraction written in the store)
+	float width = maxX - minX;
+	float height = maxY - minY;
 	port.left = minX;
 	port.right = maxX;
 	port.top = maxY;
 	port.bottom = minY;
-	clipExtents[4] = maxX - minX;
-	clipExtents[5] = maxY - minY;
+	clipExtents[4] = width;
+	clipExtents[5] = height;
 	clipExtents[0] = 0.0f;
 	clipExtents[1] = 0.0f;
 	clipExtents[2] = 0.0f;

@@ -64,8 +64,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00502220 _$E572
-// FUNCTION: STBC 0x00502240 _$E571
+// FUNCTION: STBC 0x00502220 _$E576
+// FUNCTION: STBC 0x00502240 _$E575
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004fe300 _$E32
@@ -106,130 +106,130 @@
 // FUNCTION: STBC 0x004fedf0 _$E225
 // FUNCTION: STBC 0x005008f0 _$E233
 // FUNCTION: STBC 0x00500900 _$E232
-// FUNCTION: STBC 0x00500910 _$E412
-// FUNCTION: STBC 0x00500920 _$E411
-// FUNCTION: STBC 0x00500930 _$E416
-// FUNCTION: STBC 0x00500940 _$E415
+// FUNCTION: STBC 0x00500910 _$E410
+// FUNCTION: STBC 0x00500920 _$E409
+// FUNCTION: STBC 0x00500930 _$E414
+// FUNCTION: STBC 0x00500940 _$E413
 // FUNCTION: STBC 0x00500950 _$E136
 // FUNCTION: STBC 0x00500960 _$E135
-// FUNCTION: STBC 0x00500b80 _$E274
-// FUNCTION: STBC 0x00500b90 _$E273
-// FUNCTION: STBC 0x00501360 _$E278
-// FUNCTION: STBC 0x00501370 _$E277
-// FUNCTION: STBC 0x005018b0 _$E290
-// FUNCTION: STBC 0x005018c0 _$E289
-// FUNCTION: STBC 0x005018d0 _$E297
-// FUNCTION: STBC 0x005018e0 _$E296
-// FUNCTION: STBC 0x00501980 _$E301
-// FUNCTION: STBC 0x00501990 _$E300
-// FUNCTION: STBC 0x00501aa0 _$E307
-// FUNCTION: STBC 0x00501ab0 _$E306
-// FUNCTION: STBC 0x00501ac0 _$E420
-// FUNCTION: STBC 0x00501ad0 _$E419
-// FUNCTION: STBC 0x00501ae0 _$E424
-// FUNCTION: STBC 0x00501af0 _$E423
-// FUNCTION: STBC 0x00501b00 _$E428
-// FUNCTION: STBC 0x00501b10 _$E427
-// FUNCTION: STBC 0x00501b20 _$E432
-// FUNCTION: STBC 0x00501b30 _$E431
-// FUNCTION: STBC 0x00501b40 _$E436
-// FUNCTION: STBC 0x00501b50 _$E435
-// FUNCTION: STBC 0x00501b60 _$E440
-// FUNCTION: STBC 0x00501b70 _$E439
-// FUNCTION: STBC 0x00501b80 _$E444
-// FUNCTION: STBC 0x00501b90 _$E443
-// FUNCTION: STBC 0x00501ba0 _$E448
-// FUNCTION: STBC 0x00501bb0 _$E447
-// FUNCTION: STBC 0x00501bc0 _$E452
-// FUNCTION: STBC 0x00501bd0 _$E451
-// FUNCTION: STBC 0x00501be0 _$E456
-// FUNCTION: STBC 0x00501bf0 _$E455
+// FUNCTION: STBC 0x00500b80 _$E272
+// FUNCTION: STBC 0x00500b90 _$E271
+// FUNCTION: STBC 0x00501360 _$E276
+// FUNCTION: STBC 0x00501370 _$E275
+// FUNCTION: STBC 0x005018b0 _$E288
+// FUNCTION: STBC 0x005018c0 _$E287
+// FUNCTION: STBC 0x005018d0 _$E295
+// FUNCTION: STBC 0x005018e0 _$E294
+// FUNCTION: STBC 0x00501980 _$E299
+// FUNCTION: STBC 0x00501990 _$E298
+// FUNCTION: STBC 0x00501aa0 _$E305
+// FUNCTION: STBC 0x00501ab0 _$E304
+// FUNCTION: STBC 0x00501ac0 _$E418
+// FUNCTION: STBC 0x00501ad0 _$E417
+// FUNCTION: STBC 0x00501ae0 _$E422
+// FUNCTION: STBC 0x00501af0 _$E421
+// FUNCTION: STBC 0x00501b00 _$E426
+// FUNCTION: STBC 0x00501b10 _$E425
+// FUNCTION: STBC 0x00501b20 _$E430
+// FUNCTION: STBC 0x00501b30 _$E429
+// FUNCTION: STBC 0x00501b40 _$E434
+// FUNCTION: STBC 0x00501b50 _$E433
+// FUNCTION: STBC 0x00501b60 _$E438
+// FUNCTION: STBC 0x00501b70 _$E437
+// FUNCTION: STBC 0x00501b80 _$E442
+// FUNCTION: STBC 0x00501b90 _$E441
+// FUNCTION: STBC 0x00501ba0 _$E446
+// FUNCTION: STBC 0x00501bb0 _$E445
+// FUNCTION: STBC 0x00501bc0 _$E450
+// FUNCTION: STBC 0x00501bd0 _$E449
+// FUNCTION: STBC 0x00501be0 _$E454
+// FUNCTION: STBC 0x00501bf0 _$E453
 // FUNCTION: STBC 0x00501c00 _$E141
 // FUNCTION: STBC 0x00501c10 _$E140
-// FUNCTION: STBC 0x00501c20 _$E460
-// FUNCTION: STBC 0x00501c30 _$E459
+// FUNCTION: STBC 0x00501c20 _$E458
+// FUNCTION: STBC 0x00501c30 _$E457
 // FUNCTION: STBC 0x00501c40 _$E146
 // FUNCTION: STBC 0x00501c50 _$E145
-// FUNCTION: STBC 0x00501c60 _$E464
-// FUNCTION: STBC 0x00501c70 _$E463
-// FUNCTION: STBC 0x00501c80 _$E468
-// FUNCTION: STBC 0x00501c90 _$E467
-// FUNCTION: STBC 0x00501ca0 _$E472
-// FUNCTION: STBC 0x00501cb0 _$E471
-// FUNCTION: STBC 0x00501cc0 _$E476
-// FUNCTION: STBC 0x00501cd0 _$E475
+// FUNCTION: STBC 0x00501c60 _$E462
+// FUNCTION: STBC 0x00501c70 _$E461
+// FUNCTION: STBC 0x00501c80 _$E466
+// FUNCTION: STBC 0x00501c90 _$E465
+// FUNCTION: STBC 0x00501ca0 _$E470
+// FUNCTION: STBC 0x00501cb0 _$E469
+// FUNCTION: STBC 0x00501cc0 _$E474
+// FUNCTION: STBC 0x00501cd0 _$E473
 // FUNCTION: STBC 0x00501ce0 _$E155
 // FUNCTION: STBC 0x00501cf0 _$E154
-// FUNCTION: STBC 0x00501d00 _$E282
-// FUNCTION: STBC 0x00501d10 _$E281
-// FUNCTION: STBC 0x00501d20 _$E286
-// FUNCTION: STBC 0x00501d30 _$E285
-// FUNCTION: STBC 0x00501d40 _$E480
-// FUNCTION: STBC 0x00501d50 _$E479
+// FUNCTION: STBC 0x00501d00 _$E280
+// FUNCTION: STBC 0x00501d10 _$E279
+// FUNCTION: STBC 0x00501d20 _$E284
+// FUNCTION: STBC 0x00501d30 _$E283
+// FUNCTION: STBC 0x00501d40 _$E478
+// FUNCTION: STBC 0x00501d50 _$E477
 // FUNCTION: STBC 0x00501d60 _$E161
 // FUNCTION: STBC 0x00501d70 _$E160
 // FUNCTION: STBC 0x00501d80 _$E166
 // FUNCTION: STBC 0x00501d90 _$E165
 // FUNCTION: STBC 0x00501da0 _$E176
 // FUNCTION: STBC 0x00501db0 _$E175
-// FUNCTION: STBC 0x00501dc0 _$E484
-// FUNCTION: STBC 0x00501dd0 _$E483
+// FUNCTION: STBC 0x00501dc0 _$E482
+// FUNCTION: STBC 0x00501dd0 _$E481
 // FUNCTION: STBC 0x00501de0 _$E181
 // FUNCTION: STBC 0x00501df0 _$E180
-// FUNCTION: STBC 0x00501e00 _$E488
-// FUNCTION: STBC 0x00501e10 _$E487
-// FUNCTION: STBC 0x00501e20 _$E492
-// FUNCTION: STBC 0x00501e30 _$E491
+// FUNCTION: STBC 0x00501e00 _$E486
+// FUNCTION: STBC 0x00501e10 _$E485
+// FUNCTION: STBC 0x00501e20 _$E490
+// FUNCTION: STBC 0x00501e30 _$E489
 // FUNCTION: STBC 0x00501e40 _$E186
 // FUNCTION: STBC 0x00501e50 _$E185
-// FUNCTION: STBC 0x00501e60 _$E496
-// FUNCTION: STBC 0x00501e70 _$E495
+// FUNCTION: STBC 0x00501e60 _$E494
+// FUNCTION: STBC 0x00501e70 _$E493
 // FUNCTION: STBC 0x00501e80 _$E171
 // FUNCTION: STBC 0x00501e90 _$E170
-// FUNCTION: STBC 0x00501ea0 _$E500
-// FUNCTION: STBC 0x00501eb0 _$E499
-// FUNCTION: STBC 0x00501ec0 _$E504
-// FUNCTION: STBC 0x00501ed0 _$E503
+// FUNCTION: STBC 0x00501ea0 _$E498
+// FUNCTION: STBC 0x00501eb0 _$E497
+// FUNCTION: STBC 0x00501ec0 _$E502
+// FUNCTION: STBC 0x00501ed0 _$E501
 // FUNCTION: STBC 0x00501ee0 _$E191
 // FUNCTION: STBC 0x00501ef0 _$E190
 // FUNCTION: STBC 0x00501f00 _$E196
 // FUNCTION: STBC 0x00501f10 _$E195
-// FUNCTION: STBC 0x00501f20 _$E508
-// FUNCTION: STBC 0x00501f30 _$E507
-// FUNCTION: STBC 0x00501f40 _$E512
-// FUNCTION: STBC 0x00501f50 _$E511
-// FUNCTION: STBC 0x00501f60 _$E516
-// FUNCTION: STBC 0x00501f70 _$E515
-// FUNCTION: STBC 0x00501f80 _$E520
-// FUNCTION: STBC 0x00501f90 _$E519
-// FUNCTION: STBC 0x00501fa0 _$E524
-// FUNCTION: STBC 0x00501fb0 _$E523
-// FUNCTION: STBC 0x00501fc0 _$E528
-// FUNCTION: STBC 0x00501fd0 _$E527
-// FUNCTION: STBC 0x00501fe0 _$E532
-// FUNCTION: STBC 0x00501ff0 _$E531
-// FUNCTION: STBC 0x00502000 _$E536
-// FUNCTION: STBC 0x00502010 _$E535
+// FUNCTION: STBC 0x00501f20 _$E506
+// FUNCTION: STBC 0x00501f30 _$E505
+// FUNCTION: STBC 0x00501f40 _$E510
+// FUNCTION: STBC 0x00501f50 _$E509
+// FUNCTION: STBC 0x00501f60 _$E514
+// FUNCTION: STBC 0x00501f70 _$E513
+// FUNCTION: STBC 0x00501f80 _$E518
+// FUNCTION: STBC 0x00501f90 _$E517
+// FUNCTION: STBC 0x00501fa0 _$E522
+// FUNCTION: STBC 0x00501fb0 _$E521
+// FUNCTION: STBC 0x00501fc0 _$E526
+// FUNCTION: STBC 0x00501fd0 _$E525
+// FUNCTION: STBC 0x00501fe0 _$E530
+// FUNCTION: STBC 0x00501ff0 _$E529
+// FUNCTION: STBC 0x00502000 _$E534
+// FUNCTION: STBC 0x00502010 _$E533
 // FUNCTION: STBC 0x00502020 _$E201
 // FUNCTION: STBC 0x00502030 _$E200
-// FUNCTION: STBC 0x00502040 _$E540
-// FUNCTION: STBC 0x00502050 _$E539
+// FUNCTION: STBC 0x00502040 _$E538
+// FUNCTION: STBC 0x00502050 _$E537
 // FUNCTION: STBC 0x00502060 _$E206
 // FUNCTION: STBC 0x00502070 _$E205
 // FUNCTION: STBC 0x00502080 _$E211
 // FUNCTION: STBC 0x00502090 _$E210
-// FUNCTION: STBC 0x00502280 _$E544
-// FUNCTION: STBC 0x00502290 _$E543
-// FUNCTION: STBC 0x005022a0 _$E549
-// FUNCTION: STBC 0x005022b0 _$E548
-// FUNCTION: STBC 0x005022c0 _$E553
-// FUNCTION: STBC 0x005022d0 _$E552
+// FUNCTION: STBC 0x00502280 _$E542
+// FUNCTION: STBC 0x00502290 _$E541
+// FUNCTION: STBC 0x005022a0 _$E547
+// FUNCTION: STBC 0x005022b0 _$E546
+// FUNCTION: STBC 0x005022c0 _$E551
+// FUNCTION: STBC 0x005022d0 _$E550
 
 // The handler table's dynamic initialiser, the registration of its exit-time destructor and the guarded destructor.
-// FUNCTION: STBC 0x004fe4e0 _$E559
-// FUNCTION: STBC 0x004fe4f0 _$E555
-// FUNCTION: STBC 0x004fe500 _$E558
-// FUNCTION: STBC 0x004fe510 _$E556
+// FUNCTION: STBC 0x004fe4e0 _$E557
+// FUNCTION: STBC 0x004fe4f0 _$E553
+// FUNCTION: STBC 0x004fe500 _$E556
+// FUNCTION: STBC 0x004fe510 _$E554
 // DATA: STBC 0x00986fd8
 TGEventHandlerTable MapWindow::classHandlers;
 
@@ -514,7 +514,6 @@ behind it with a margin of an eighth of its height.
 ================
 */
 // FUNCTION: STBC 0x004fee00
-// PARKED: floats copied through the FPU: retail copies the text's height and width into their locals with fld/fstp, this build with integer moves (TGUIObject::GetHeight/GetWidth, a NiPoint2 and operand orders tried); the rest matches
 void MapWindow::ShowSensorInterference( void ) {
 	TGPane *interference = (TGPane *)GetFirstChild();
 	if ( interference == NULL || interference->IsVisible() ) {
@@ -626,16 +625,18 @@ that is blended. The node holding them hangs under the player's node.
 ================
 */
 // FUNCTION: STBC 0x004ff0f0 ?CreateOrientationRings@MapWindow@@QAEXPAVShipClass@@@Z
-// DRAFT: the ring geometry in NiPoint3 operators (retail calls four more NiPoint3 constructors out of line among the eight-way products, c2trace [51]-[54] at shares 47-49, and expands the last NiPoint2::ZERO copy, the NiZBufferProperty constructor and both AttachProperty calls at the end, where this build has 11 units left); the ring triangles are retail's
 void MapWindow::CreateOrientationRings( ShipClass *player ) {
-	NiPoint3 *ringVertices = new NiPoint3[96];
-	NiPoint3 *ring2Vertices = new NiPoint3[96];
-	NiColorA *ringColors = new NiColorA[192];
-	NiColorA *ring2Colors = new NiColorA[192];
-	NiPoint2 *ringTextures = new NiPoint2[96];
-	NiPoint2 *ring2Textures = new NiPoint2[96];
-	unsigned short *ringTriangles = new unsigned short[576];
-	unsigned short *ring2Triangles = new unsigned short[576];
+	// MATCH-PENDING: R17, the rings' two counts, the scalar `inner` and the grouping of the angle's product are shown only by the inline budget, the x87 operand order and the schedule
+	int numRingVertices = 96;	// (name invented)
+	NiPoint3 *ringVertices = new NiPoint3[numRingVertices];
+	NiPoint3 *ring2Vertices = new NiPoint3[numRingVertices];
+	NiColorA *ringColors = new NiColorA[numRingVertices * 2];
+	NiColorA *ring2Colors = new NiColorA[numRingVertices * 2];
+	NiPoint2 *ringTextures = new NiPoint2[numRingVertices];
+	NiPoint2 *ring2Textures = new NiPoint2[numRingVertices];
+	int numRingTriangles = 192;	// (name invented)
+	unsigned short *ringTriangles = new unsigned short[numRingTriangles * 3];
+	unsigned short *ring2Triangles = new unsigned short[numRingTriangles * 3];
 	NiPoint3 *tickVertices = new NiPoint3[128];
 	NiColorA *tickColors = new NiColorA[256];
 	NiPoint2 *tickTextures = new NiPoint2[128];
@@ -651,12 +652,11 @@ void MapWindow::CreateOrientationRings( ShipClass *player ) {
 	discTextures[0] = NiPoint2::ZERO;
 
 	for ( int i = 0; i < 32; i++ ) {
-		float angle = i * RING_STEP * NI_TWO_PI;
-		float sine = sin( angle );
+		float angle = ( i * NI_TWO_PI ) / 32.0f;
 
 		// The point of each ring: the horizontal one between forward and right, the vertical one between forward and up.
-		NiPoint3 flat = ( cos( angle ) * TGPoint3::GetModelForward() + sine * TGPoint3::GetModelRight() ) * STALK_RANGE;
-		NiPoint3 upright = ( cos( angle ) * TGPoint3::GetModelForward() + sine * TGPoint3::GetModelUp() ) * STALK_RANGE;
+		NiPoint3 flat = ( NiCos( angle ) * TGPoint3::GetModelForward() + TGPoint3::GetModelRight() * NiSin( angle ) ) * STALK_RANGE;
+		NiPoint3 upright = ( NiCos( angle ) * TGPoint3::GetModelForward() + TGPoint3::GetModelUp() * NiSin( angle ) ) * STALK_RANGE;
 
 		NiPoint3 flatDirection = flat;
 		flatDirection.Unitize();
@@ -667,11 +667,11 @@ void MapWindow::CreateOrientationRings( ShipClass *player ) {
 
 		// The tube's section is a triangle: one corner above the point, two below it to either side.
 		NiPoint3 flatUp = up * STALK_WIDTH;
-		NiPoint3 flatDrop = -up * sin( NI_PI * ( 1.0f / 6.0f ) ) * STALK_WIDTH;
-		NiPoint3 flatSide = flatDirection * cos( NI_PI * ( 1.0f / 6.0f ) ) * STALK_WIDTH;
+		NiPoint3 flatDrop = -up * sin( NI_PI / 6.0f ) * STALK_WIDTH;
+		NiPoint3 flatSide = flatDirection * cos( NI_PI / 6.0f ) * STALK_WIDTH;
 		NiPoint3 uprightUp = uprightDirection * STALK_WIDTH;
-		NiPoint3 uprightDrop = -uprightDirection * sin( NI_PI * ( 1.0f / 6.0f ) ) * STALK_WIDTH;
-		NiPoint3 uprightSide = cos( NI_PI * ( 1.0f / 6.0f ) ) * right * STALK_WIDTH;
+		NiPoint3 uprightDrop = -uprightDirection * sin( NI_PI / 6.0f ) * STALK_WIDTH;
+		NiPoint3 uprightSide = cos( NI_PI / 6.0f ) * right * STALK_WIDTH;
 
 		ringVertices[i * 3] = flat + flatUp;
 		ringVertices[i * 3 + 1] = flat + flatDrop + flatSide;
@@ -693,14 +693,15 @@ void MapWindow::CreateOrientationRings( ShipClass *player ) {
 		NiMatrix3 turn;
 		turn.MakeRotation( angle, TGPoint3::GetModelUp() );
 		NiPoint3 across = turn * TGPoint3::GetModelRight();
-		tickVertices[i * 4] = flat * ( 1.0f - tick ) - flatDirection;
+		float inner = 1.0f - tick;	// (name invented)
+		tickVertices[i * 4] = flat * inner - flatDirection;
 		tickVertices[i * 4 + 1] = flat + flatUp;
 		tickVertices[i * 4 + 2] = flat + flatDrop - flatSide + across * STALK_WIDTH;
 		tickVertices[i * 4 + 3] = flat + flatDrop - flatSide - across * STALK_WIDTH;
 		discVertices[i + 1] = flat;
 
 		// The colours brighten with the cosine of the segment.
-		float shade = ( (float)cos( i * TWO_PI * RING_STEP ) + 1.0f ) * 0.5f;
+		float shade = ( NiCos( i * TWO_PI / 32.0f ) + 1.0f ) * 0.5f;
 		NiColorA color( shade, shade, 1.0f, 1.0f );
 		ringColors[i * 3] = color;
 		ringColors[i * 3 + 1] = color;
@@ -723,18 +724,12 @@ void MapWindow::CreateOrientationRings( ShipClass *player ) {
 		tickColors[128 + i * 4 + 2] = color;
 		tickColors[128 + i * 4 + 3] = color;
 		discColors[i + 1] = NiColorA( 0.375f, 0.375f, 0.375f, 0.5f );
-		ringTextures[i * 3].x = 0.0f;
-		ringTextures[i * 3].y = 0.0f;
-		ringTextures[i * 3 + 1].x = 0.0f;
-		ringTextures[i * 3 + 1].y = 0.0f;
-		ringTextures[i * 3 + 2].x = 0.0f;
-		ringTextures[i * 3 + 2].y = 0.0f;
-		ring2Textures[i * 3].x = 0.0f;
-		ring2Textures[i * 3].y = 0.0f;
-		ring2Textures[i * 3 + 1].x = 0.0f;
-		ring2Textures[i * 3 + 1].y = 0.0f;
-		ring2Textures[i * 3 + 2].x = 0.0f;
-		ring2Textures[i * 3 + 2].y = 0.0f;
+		ringTextures[i * 3] = NiPoint2( 0.0f, 0.0f );
+		ringTextures[i * 3 + 1] = NiPoint2( 0.0f, 0.0f );
+		ringTextures[i * 3 + 2] = NiPoint2( 0.0f, 0.0f );
+		ring2Textures[i * 3] = NiPoint2( 0.0f, 0.0f );
+		ring2Textures[i * 3 + 1] = NiPoint2( 0.0f, 0.0f );
+		ring2Textures[i * 3 + 2] = NiPoint2( 0.0f, 0.0f );
 		tickTextures[i * 4] = NiPoint2::ZERO;
 		tickTextures[i * 4 + 1] = NiPoint2::ZERO;
 		tickTextures[i * 4 + 2] = NiPoint2::ZERO;
@@ -742,54 +737,50 @@ void MapWindow::CreateOrientationRings( ShipClass *player ) {
 		discTextures[i + 1] = NiPoint2::ZERO;
 
 		// Each segment of a ring is joined to the next one's corners: this
-		// segment's are i * 3 to i * 3 + 2, the next one's the three after (mod 96).
-		ringTriangles[i * 18] = ( i * 3 + 3 ) % 96;
-		ringTriangles[i * 18 + 1] = ( i * 3 + 4 ) % 96;
+		// segment's are i * 3 to i * 3 + 2, the next one's from ( i + 1 ) * 3 (mod 96).
+		ringTriangles[i * 18] = ( ( i + 1 ) * 3 ) % 96;
+		ringTriangles[i * 18 + 1] = ( ( i + 1 ) * 3 + 1 ) % 96;
 		ringTriangles[i * 18 + 2] = ( i * 3 ) % 96;
-		ringTriangles[i * 18 + 3] = ( i * 3 + 4 ) % 96;
+		ringTriangles[i * 18 + 3] = ( ( i + 1 ) * 3 + 1 ) % 96;
 		ringTriangles[i * 18 + 4] = ( i * 3 + 1 ) % 96;
 		ringTriangles[i * 18 + 5] = ( i * 3 ) % 96;
-		ringTriangles[i * 18 + 6] = ( i * 3 + 4 ) % 96;
+		ringTriangles[i * 18 + 6] = ( ( i + 1 ) * 3 + 1 ) % 96;
 		ringTriangles[i * 18 + 7] = ( i * 3 + 2 ) % 96;
 		ringTriangles[i * 18 + 8] = ( i * 3 + 1 ) % 96;
-		ringTriangles[i * 18 + 9] = ( i * 3 + 4 ) % 96;
-		ringTriangles[i * 18 + 10] = ( i * 3 + 5 ) % 96;
+		ringTriangles[i * 18 + 9] = ( ( i + 1 ) * 3 + 1 ) % 96;
+		ringTriangles[i * 18 + 10] = ( ( i + 1 ) * 3 + 2 ) % 96;
 		ringTriangles[i * 18 + 11] = ( i * 3 + 2 ) % 96;
-		ringTriangles[i * 18 + 12] = ( i * 3 + 5 ) % 96;
-		ringTriangles[i * 18 + 13] = ( i * 3 + 3 ) % 96;
+		ringTriangles[i * 18 + 12] = ( ( i + 1 ) * 3 + 2 ) % 96;
+		ringTriangles[i * 18 + 13] = ( ( i + 1 ) * 3 ) % 96;
 		ringTriangles[i * 18 + 14] = ( i * 3 + 2 ) % 96;
-		ringTriangles[i * 18 + 15] = ( i * 3 + 3 ) % 96;
+		ringTriangles[i * 18 + 15] = ( ( i + 1 ) * 3 ) % 96;
 		ringTriangles[i * 18 + 16] = ( i * 3 ) % 96;
 		ringTriangles[i * 18 + 17] = ( i * 3 + 2 ) % 96;
 		for ( int k = 0; k < 18; k++ ) {
 			ring2Triangles[i * 18 + k] = ringTriangles[i * 18 + k];
 		}
 
-		unsigned short corner = i * 4;
-		unsigned short *tickTriangle = tickTriangles + i * 9;
-		tickTriangle[0] = corner;
-		tickTriangle[1] = corner + 2;
-		tickTriangle[2] = corner + 1;
-		tickTriangle[3] = corner;
-		tickTriangle[4] = corner + 3;
-		tickTriangle[5] = corner + 2;
-		tickTriangle[6] = corner;
-		tickTriangle[7] = corner + 1;
-		tickTriangle[8] = corner + 3;
+		tickTriangles[i * 9] = i * 4;
+		tickTriangles[i * 9 + 1] = i * 4 + 2;
+		tickTriangles[i * 9 + 2] = i * 4 + 1;
+		tickTriangles[i * 9 + 3] = i * 4;
+		tickTriangles[i * 9 + 4] = i * 4 + 3;
+		tickTriangles[i * 9 + 5] = i * 4 + 2;
+		tickTriangles[i * 9 + 6] = i * 4;
+		tickTriangles[i * 9 + 7] = i * 4 + 1;
+		tickTriangles[i * 9 + 8] = i * 4 + 3;
 
 		// The disc is a fan, drawn from both sides.
-		unsigned short nextEdge = ( i + 1 ) % 32 + 1;
-		unsigned short *fan = discTriangles + i * 6;
-		fan[0] = 0;
-		fan[1] = nextEdge;
-		fan[2] = i + 1;
-		fan[3] = 0;
-		fan[4] = i + 1;
-		fan[5] = nextEdge;
+		discTriangles[i * 6] = 0;
+		discTriangles[i * 6 + 1] = ( i + 1 ) % 32 + 1;
+		discTriangles[i * 6 + 2] = i + 1;
+		discTriangles[i * 6 + 3] = 0;
+		discTriangles[i * 6 + 4] = i + 1;
+		discTriangles[i * 6 + 5] = ( i + 1 ) % 32 + 1;
 	}
 
-	NiTriShape *ring = new NiTriShape( 96, ringVertices, NULL, ringColors, ringTextures, 192, ringTriangles );
-	NiTriShape *ring2 = new NiTriShape( 96, ring2Vertices, NULL, ring2Colors, ring2Textures, 192, ring2Triangles );
+	NiTriShape *ring = new NiTriShape( numRingVertices, ringVertices, NULL, ringColors, ringTextures, numRingTriangles, ringTriangles );
+	NiTriShape *ring2 = new NiTriShape( numRingVertices, ring2Vertices, NULL, ring2Colors, ring2Textures, numRingTriangles, ring2Triangles );
 	NiTriShape *ticks = new NiTriShape( 128, tickVertices, NULL, tickColors, tickTextures, 96, tickTriangles );
 	NiTriShape *disc = new NiTriShape( 33, discVertices, NULL, discColors, discTextures, 64, discTriangles );
 
@@ -856,7 +847,7 @@ which objects it can target.
 void MapWindow::UpdateStalks( ObjectClass *player, ObjectClass *target, int count, ObjectClass **ships ) {
 	// BUG: the player's set is read before the player is tested for NULL
 	SetClass *set = player->GetContainingSet();
-	if ( player == NULL || count < 1 || set == NULL ) {
+	if ( !player || count < 1 || !set ) {
 		RemoveStalks();
 		return;
 	}
@@ -902,7 +893,6 @@ The list is emptied.
 ================
 */
 // FUNCTION: STBC 0x00500f50 ?CreateStalkLines@MapWindow@@SAPAVNiLines@@PAV?$NiTList@PAUMapStalk@@@@@Z
-// PARKED: frame slots: the demo's copy of this code (stbcdemo 0x500BF0, same 1036 bytes) differs from retail only in two locals' frame slots and one register pick, so retail's slot order flips between builds; still open besides: with the loop as a for (own +5) the call counts are retail's, but retail expands the alpha AttachProperty's NiPointer and calls the texture one's (c2trace [22.1]/[24.1]: own +2..+4 more), and the vertex-flag stores walk a pointer one ahead
 NiLines *MapWindow::CreateStalkLines( NiTList<MapStalk *> *stalks ) {
 	int count = stalks->GetSize();
 	if ( count == 0 ) {
@@ -913,15 +903,17 @@ NiLines *MapWindow::CreateStalkLines( NiTList<MapStalk *> *stalks ) {
 	NiColorA *colors = new NiColorA[vertexCount];
 	NiPoint2 *textures = new NiPoint2[vertexCount];
 	bool *flags = new bool[vertexCount];
-	for ( int vertex = 0; stalks->GetSize() != 0; vertex += 2 ) {
+	int i = 0;
+	while ( stalks->GetSize() != 0 ) {
 		// BUG: the stalk is never freed.
 		MapStalk *stalk = stalks->RemoveHead();
-		vertices[vertex] = stalk->base;
-		vertices[vertex + 1] = stalk->tip;
-		colors[vertex] = stalk->baseColor;
-		colors[vertex + 1] = stalk->tipColor;
-		flags[vertex] = true;
-		flags[vertex + 1] = false;
+		vertices[i * 2] = stalk->base;
+		vertices[i * 2 + 1] = stalk->tip;
+		colors[i * 2] = stalk->baseColor;
+		colors[i * 2 + 1] = stalk->tipColor;
+		flags[i * 2] = true;
+		flags[i * 2 + 1] = false;
+		i++;
 	}
 
 	NiLines *lines = new NiLines( vertexCount, vertices, colors, textures, flags );
@@ -969,6 +961,24 @@ void MapWindow::RemoveStalks( void ) {
 
 /*
 ================
+IsMissionGroup
+
+True when the event is for one of the mission's three object groups: the
+friendly, the enemy or the neutral one (invented).
+================
+*/
+static inline bool IsMissionGroup( Mission *mission, TGEvent *event ) {
+	void *friendlyGroup = NULL;
+	PyEmbed::GetTypedObjectPointer( mission->GetFriendlyGroup(), &friendlyGroup, "ObjectGroup" );
+	void *enemyGroup = NULL;
+	PyEmbed::GetTypedObjectPointer( mission->GetEnemyGroup(), &enemyGroup, "ObjectGroup" );
+	void *neutralGroup = NULL;
+	PyEmbed::GetTypedObjectPointer( mission->GetNeutralGroup(), &neutralGroup, "ObjectGroup" );
+	return event->GetDestination() == friendlyGroup || event->GetDestination() == enemyGroup || event->GetDestination() == neutralGroup;
+}
+
+/*
+================
 MapWindow::GroupChangeHandler
 
 When one of the mission's affiliation groups changes, the reticles take the
@@ -976,20 +986,14 @@ colours of their ships again.
 ================
 */
 // FUNCTION: STBC 0x005013f0 ?GroupChangeHandler@MapWindow@@QAEXPAVTGEvent@@@Z
-// PARKED: 93.9, complete; scheduling: retail stores the NULL of the second and third group pointer after pushing their arguments and saves this after the player set test; declaration forms of the three pointers change nothing
 void MapWindow::GroupChangeHandler( TGEvent *event ) {
 	Game *game = Game::GetCurrentGame();
 	if ( game != NULL ) {
 		SetClass *playerSet = game->GetPlayerSet();
 		if ( playerSet != NULL ) {
 			Mission *mission = game->GetCurrentEpisode()->GetCurrentMission();
-			void *friendlyGroup = NULL;
-			PyEmbed::GetTypedObjectPointer( mission->GetFriendlyGroup(), &friendlyGroup, "ObjectGroup" );
-			void *enemyGroup = NULL;
-			PyEmbed::GetTypedObjectPointer( mission->GetEnemyGroup(), &enemyGroup, "ObjectGroup" );
-			void *neutralGroup = NULL;
-			PyEmbed::GetTypedObjectPointer( mission->GetNeutralGroup(), &neutralGroup, "ObjectGroup" );
-			if ( event->GetDestination() == friendlyGroup || event->GetDestination() == enemyGroup || event->GetDestination() == neutralGroup ) {
+			// MATCH-PENDING: R17, the three groups are compared in the invented helper IsMissionGroup, and the walk ends in its own CallNextHandler and return: only the schedule (the groups' late NULL stores, 0x50144C and 0x501467) and the place of edi's push (0x501401) show them
+			if ( IsMissionGroup( mission, event ) ) {
 				ReticleManagerWindow *manager = ReticleManagerWindow::GetReticleManagerWindow();
 				// BUG: the walk asks each reticle for its next sibling instead of the manager
 				for ( ReticleWindow *reticle = static_cast<ReticleWindow *>( manager->GetFirstChild() ); reticle != NULL; reticle = static_cast<ReticleWindow *>( reticle->GetNextChild( reticle ) ) ) {
@@ -999,6 +1003,8 @@ void MapWindow::GroupChangeHandler( TGEvent *event ) {
 						reticle->SetColor( &color );
 					}
 				}
+				CallNextHandler( event );
+				return;
 			}
 		}
 	}
@@ -1070,7 +1076,6 @@ lost goes away, a ship they gained gets one, and the map is laid out again.
 ================
 */
 // FUNCTION: STBC 0x00501610 ?PeriodicUpdateHandler@MapWindow@@QAEXPAVTGEvent@@@Z
-// DRAFT: register: retail keeps a zero in esi for the NULL tests (re-zeroed at the reticle loop top, pushed as GetObjectByID's NULL), the loop count in ebp and player in ebx; this, sensors and the count list slots swapped
 void MapWindow::PeriodicUpdateHandler( TGEvent *event ) {
 	if ( !IsWindowActive() ) {
 		CallNextHandler( event );
@@ -1101,11 +1106,8 @@ void MapWindow::PeriodicUpdateHandler( TGEvent *event ) {
 	int count;
 	ShipClass **ships = ShipClass::GetClassObjects( set, &count );
 	for ( int i = 0; i < count; i++ ) {
-		ShipClass *ship = ships[i];
-		if ( reticleShips.FindPos( ship ) == NULL ) {
-			if ( ship == player ) {
-				AddReticle( ship );
-			} else if ( sensors->IsObjectVisible( ship ) == true && ships[i]->IsTargetable() == true && ships[i] != player->GetTarget() ) {
+		if ( reticleShips.FindPos( ships[i] ) == NULL ) {
+			if ( ships[i] == player || ( sensors->IsObjectVisible( ships[i] ) == true && ships[i]->IsTargetable() == true && ships[i] != player->GetTarget() ) ) {
 				AddReticle( ships[i] );
 			}
 		}
@@ -1189,6 +1191,3 @@ const float MapWindow::STALK_RANGE = 250.0f;
 
 // DATA: STBC 0x0088e5f0
 const float MapWindow::STALK_WIDTH = 1.25f;
-
-// DATA: STBC 0x0088e5f8
-const float MapWindow::RING_STEP = 0.03125f;

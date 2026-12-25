@@ -247,16 +247,15 @@ creates on demand; the first font registered becomes the default.
 ================
 */
 // FUNCTION: STBC 0x00734a30
-// PARKED: retail keeps the family in a stack slot through the search and pushes ebp only in the creation path; the search spellings tried (break, a search helper, a loop condition) keep it in ebp
 void TGFontManager::RegisterFont( char *name, float size, char *module, char *function ) {
 	TGFontFamily *family = NULL;
 	NiTListIterator pos = families.GetHeadPos();
 	while ( pos ) {
-		TGFontFamily *candidate = families.GetNext( pos );
-		if ( strcmp( name, candidate->name ) == 0 ) {
-			family = candidate;
+		family = families.GetNext( pos );
+		if ( strcmp( name, family->name ) == 0 ) {
 			break;
 		}
+		family = NULL;
 	}
 	if ( family == NULL ) {
 		family = new TGFontFamily( name );
@@ -389,7 +388,6 @@ size asked for and handed to the font manager.
 ================
 */
 // FUNCTION: STBC 0x00734fe0
-// DRAFT: register residue only: retail swaps ECX/EDX in the inline GetNext and pushes ESI/EDI after the early return
 TGFontGroup *TGFontFamily::GetFontGroup( float size ) {
 	TGFontGroup *group = FindFontGroup( size );
 	if ( group != NULL ) {
@@ -405,7 +403,9 @@ TGFontGroup *TGFontFamily::GetFontGroup( float size ) {
 			break;
 		}
 		float twice = size * 2.0f;
-		if ( registration->size == twice || best == NULL || ( best->size != twice && registration->size > best->size ) ) {
+		if ( registration->size == twice ) {
+			best = registration;
+		} else if ( best == NULL || ( best->size != twice && registration->size > best->size ) ) {
 			best = registration;
 		}
 	}

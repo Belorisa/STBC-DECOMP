@@ -107,6 +107,10 @@ public:
 
 	static const NiRTTI		rtti;
 
+	// the grid's corners, and its points along each axis (invented, for
+	// MetaVolumePolygonizer::SetVoxelData)
+	void					GetBounds( NiPoint3 &min, NiPoint3 &max ) const { min = boundMin; max = boundMax; }
+	void					GetSize( unsigned short &x, unsigned short &y, unsigned short &z ) const { x = sizeX; y = sizeY; z = sizeZ; }
 	// the number of cells in the grid: one fewer than the grid points on
 	// each axis
 	int						GetCellCount() const { return ( sizeZ - 1 ) * ( sizeX - 1 ) * ( sizeY - 1 ); }
@@ -389,7 +393,12 @@ numbered from 1 on each axis.
 // FUNCTION: STBC 0x004ac360
 inline bool NiBinaryVoxelData::TestCellBit( unsigned short x, unsigned short y, unsigned short z ) {
 	if ( x > 0 && y > 0 && z > 0 && x < sizeX && y < sizeY && z < sizeZ ) {
-		unsigned int index = ( ( z - 1 ) * ( sizeY - 1 ) + y - 1 ) * ( sizeX - 1 ) + x - 1;
+		// the cell's place counted from 0; these locals, here and in the five bit helpers below, are (invented):
+		// only GetSurfaceCrossings' inline budget shows them, the out-of-line copies are exact without them
+		int cellX = x - 1;
+		int cellY = y - 1;
+		int cellZ = z - 1;
+		unsigned int index = ( cellZ * ( sizeY - 1 ) + cellY ) * ( sizeX - 1 ) + cellX;
 		unsigned int byteIndex = index >> 3;
 		unsigned char mask = 1 << ( index & 7 );
 		return ( cellBits[byteIndex] & mask ) != 0;
@@ -405,7 +414,10 @@ NiBinaryVoxelData::TestEdgeBit
 // FUNCTION: STBC 0x004ac3f0
 inline bool NiBinaryVoxelData::TestEdgeBit( int array, unsigned short x, unsigned short y, unsigned short z ) {
 	if ( x > 0 && y > 0 && z > 0 && x < sizeX && y < sizeY && z < sizeZ ) {
-		unsigned int index = ( ( z - 1 ) * ( sizeY - 1 ) + y - 1 ) * ( sizeX - 1 ) + x - 1;
+		int cellX = x - 1;
+		int cellY = y - 1;
+		int cellZ = z - 1;
+		unsigned int index = ( cellZ * ( sizeY - 1 ) + cellY ) * ( sizeX - 1 ) + cellX;
 		unsigned int byteIndex = index >> 3;
 		unsigned char mask = 1 << ( index & 7 );
 		return ( edgeBits[array][byteIndex] & mask ) != 0;
@@ -421,7 +433,10 @@ NiBinaryVoxelData::TestFaceBit
 // FUNCTION: STBC 0x004ac490
 inline bool NiBinaryVoxelData::TestFaceBit( int array, unsigned short x, unsigned short y, unsigned short z ) {
 	if ( x > 0 && y > 0 && z > 0 && x < sizeX && y < sizeY && z < sizeZ ) {
-		unsigned int index = ( ( z - 1 ) * ( sizeY - 1 ) + y - 1 ) * ( sizeX - 1 ) + x - 1;
+		int cellX = x - 1;
+		int cellY = y - 1;
+		int cellZ = z - 1;
+		unsigned int index = ( cellZ * ( sizeY - 1 ) + cellY ) * ( sizeX - 1 ) + cellX;
 		unsigned int byteIndex = index >> 3;
 		unsigned char mask = 1 << ( index & 7 );
 		return ( faceBits[array][byteIndex] & mask ) != 0;
@@ -438,7 +453,10 @@ Only BuildBits uses it, expanded.
 */
 inline void NiBinaryVoxelData::ClearCellBit( unsigned short x, unsigned short y, unsigned short z ) {
 	if ( x > 0 && y > 0 && z > 0 && x < sizeX && y < sizeY && z < sizeZ ) {
-		unsigned int index = ( ( z - 1 ) * ( sizeY - 1 ) + y - 1 ) * ( sizeX - 1 ) + x - 1;
+		int cellX = x - 1;
+		int cellY = y - 1;
+		int cellZ = z - 1;
+		unsigned int index = ( cellZ * ( sizeY - 1 ) + cellY ) * ( sizeX - 1 ) + cellX;
 		unsigned int byteIndex = index >> 3;
 		unsigned char mask = 1 << ( index & 7 );
 		cellBits[byteIndex] &= ~mask;
@@ -454,7 +472,10 @@ Only BuildBits uses it, expanded.
 */
 inline void NiBinaryVoxelData::ClearEdgeBit( int array, unsigned short x, unsigned short y, unsigned short z ) {
 	if ( x > 0 && y > 0 && z > 0 && x < sizeX && y < sizeY && z < sizeZ ) {
-		unsigned int index = ( ( z - 1 ) * ( sizeY - 1 ) + y - 1 ) * ( sizeX - 1 ) + x - 1;
+		int cellX = x - 1;
+		int cellY = y - 1;
+		int cellZ = z - 1;
+		unsigned int index = ( cellZ * ( sizeY - 1 ) + cellY ) * ( sizeX - 1 ) + cellX;
 		unsigned int byteIndex = index >> 3;
 		unsigned char mask = 1 << ( index & 7 );
 		edgeBits[array][byteIndex] &= ~mask;
@@ -470,7 +491,10 @@ Only BuildBits uses it, expanded.
 */
 inline void NiBinaryVoxelData::ClearFaceBit( int array, unsigned short x, unsigned short y, unsigned short z ) {
 	if ( x > 0 && y > 0 && z > 0 && x < sizeX && y < sizeY && z < sizeZ ) {
-		unsigned int index = ( ( z - 1 ) * ( sizeY - 1 ) + y - 1 ) * ( sizeX - 1 ) + x - 1;
+		int cellX = x - 1;
+		int cellY = y - 1;
+		int cellZ = z - 1;
+		unsigned int index = ( cellZ * ( sizeY - 1 ) + cellY ) * ( sizeX - 1 ) + cellX;
 		unsigned int byteIndex = index >> 3;
 		unsigned char mask = 1 << ( index & 7 );
 		faceBits[array][byteIndex] &= ~mask;

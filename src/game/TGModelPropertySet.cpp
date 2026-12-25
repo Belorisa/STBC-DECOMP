@@ -173,6 +173,16 @@
 
 /*
 ================
+TGModelPropertySet::TGModelPropertySet
+================
+*/
+// FUNCTION: STBC 0x006eb040 ??0TGModelPropertySet@@QAE@J@Z
+TGModelPropertySet::TGModelPropertySet( long id ) : TGObject( id ) {
+	lists = new NiTList<TGNamedModelPropertyList *>( 2 );
+}
+
+/*
+================
 TGModelPropertySet::~TGModelPropertySet
 
 Deletes the lists with their instances.

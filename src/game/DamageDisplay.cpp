@@ -42,8 +42,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00542180 _$E546
-// FUNCTION: STBC 0x005421a0 _$E545
+// FUNCTION: STBC 0x00542180 _$E545
+// FUNCTION: STBC 0x005421a0 _$E544
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x005403d0 _$E32
@@ -84,138 +84,138 @@
 // FUNCTION: STBC 0x00541950 _$E225
 // FUNCTION: STBC 0x00541960 _$E233
 // FUNCTION: STBC 0x00541970 _$E232
-// FUNCTION: STBC 0x00541980 _$E379
-// FUNCTION: STBC 0x00541990 _$E378
-// FUNCTION: STBC 0x005419a0 _$E383
-// FUNCTION: STBC 0x005419b0 _$E382
+// FUNCTION: STBC 0x00541980 _$E378
+// FUNCTION: STBC 0x00541990 _$E377
+// FUNCTION: STBC 0x005419a0 _$E382
+// FUNCTION: STBC 0x005419b0 _$E381
 // FUNCTION: STBC 0x005419c0 _$E136
 // FUNCTION: STBC 0x005419d0 _$E135
-// FUNCTION: STBC 0x005419e0 _$E264
-// FUNCTION: STBC 0x005419f0 _$E263
-// FUNCTION: STBC 0x00541a00 _$E268
-// FUNCTION: STBC 0x00541a10 _$E267
-// FUNCTION: STBC 0x00541a20 _$E272
-// FUNCTION: STBC 0x00541a30 _$E271
-// FUNCTION: STBC 0x00541a40 _$E279
-// FUNCTION: STBC 0x00541a50 _$E278
-// FUNCTION: STBC 0x00541a60 _$E283
-// FUNCTION: STBC 0x00541a70 _$E282
-// FUNCTION: STBC 0x00541a80 _$E289
-// FUNCTION: STBC 0x00541a90 _$E288
-// FUNCTION: STBC 0x00541aa0 _$E387
-// FUNCTION: STBC 0x00541ab0 _$E386
-// FUNCTION: STBC 0x00541ac0 _$E391
-// FUNCTION: STBC 0x00541ad0 _$E390
-// FUNCTION: STBC 0x00541ae0 _$E395
-// FUNCTION: STBC 0x00541af0 _$E394
-// FUNCTION: STBC 0x00541b00 _$E399
-// FUNCTION: STBC 0x00541b10 _$E398
-// FUNCTION: STBC 0x00541b20 _$E403
-// FUNCTION: STBC 0x00541b30 _$E402
-// FUNCTION: STBC 0x00541b40 _$E407
-// FUNCTION: STBC 0x00541b50 _$E406
-// FUNCTION: STBC 0x00541b60 _$E293
-// FUNCTION: STBC 0x00541b70 _$E292
-// FUNCTION: STBC 0x00541b80 _$E411
-// FUNCTION: STBC 0x00541b90 _$E410
-// FUNCTION: STBC 0x00541ba0 _$E415
-// FUNCTION: STBC 0x00541bb0 _$E414
-// FUNCTION: STBC 0x00541bc0 _$E419
-// FUNCTION: STBC 0x00541bd0 _$E418
+// FUNCTION: STBC 0x005419e0 _$E263
+// FUNCTION: STBC 0x005419f0 _$E262
+// FUNCTION: STBC 0x00541a00 _$E267
+// FUNCTION: STBC 0x00541a10 _$E266
+// FUNCTION: STBC 0x00541a20 _$E271
+// FUNCTION: STBC 0x00541a30 _$E270
+// FUNCTION: STBC 0x00541a40 _$E278
+// FUNCTION: STBC 0x00541a50 _$E277
+// FUNCTION: STBC 0x00541a60 _$E282
+// FUNCTION: STBC 0x00541a70 _$E281
+// FUNCTION: STBC 0x00541a80 _$E288
+// FUNCTION: STBC 0x00541a90 _$E287
+// FUNCTION: STBC 0x00541aa0 _$E386
+// FUNCTION: STBC 0x00541ab0 _$E385
+// FUNCTION: STBC 0x00541ac0 _$E390
+// FUNCTION: STBC 0x00541ad0 _$E389
+// FUNCTION: STBC 0x00541ae0 _$E394
+// FUNCTION: STBC 0x00541af0 _$E393
+// FUNCTION: STBC 0x00541b00 _$E398
+// FUNCTION: STBC 0x00541b10 _$E397
+// FUNCTION: STBC 0x00541b20 _$E402
+// FUNCTION: STBC 0x00541b30 _$E401
+// FUNCTION: STBC 0x00541b40 _$E406
+// FUNCTION: STBC 0x00541b50 _$E405
+// FUNCTION: STBC 0x00541b60 _$E292
+// FUNCTION: STBC 0x00541b70 _$E291
+// FUNCTION: STBC 0x00541b80 _$E410
+// FUNCTION: STBC 0x00541b90 _$E409
+// FUNCTION: STBC 0x00541ba0 _$E414
+// FUNCTION: STBC 0x00541bb0 _$E413
+// FUNCTION: STBC 0x00541bc0 _$E418
+// FUNCTION: STBC 0x00541bd0 _$E417
 // FUNCTION: STBC 0x00541be0 _$E141
 // FUNCTION: STBC 0x00541bf0 _$E140
-// FUNCTION: STBC 0x00541c00 _$E423
-// FUNCTION: STBC 0x00541c10 _$E422
+// FUNCTION: STBC 0x00541c00 _$E422
+// FUNCTION: STBC 0x00541c10 _$E421
 // FUNCTION: STBC 0x00541c20 _$E146
 // FUNCTION: STBC 0x00541c30 _$E145
-// FUNCTION: STBC 0x00541c40 _$E427
-// FUNCTION: STBC 0x00541c50 _$E426
-// FUNCTION: STBC 0x00541c60 _$E431
-// FUNCTION: STBC 0x00541c70 _$E430
-// FUNCTION: STBC 0x00541c80 _$E435
-// FUNCTION: STBC 0x00541c90 _$E434
-// FUNCTION: STBC 0x00541ca0 _$E439
-// FUNCTION: STBC 0x00541cb0 _$E438
+// FUNCTION: STBC 0x00541c40 _$E426
+// FUNCTION: STBC 0x00541c50 _$E425
+// FUNCTION: STBC 0x00541c60 _$E430
+// FUNCTION: STBC 0x00541c70 _$E429
+// FUNCTION: STBC 0x00541c80 _$E434
+// FUNCTION: STBC 0x00541c90 _$E433
+// FUNCTION: STBC 0x00541ca0 _$E438
+// FUNCTION: STBC 0x00541cb0 _$E437
 // FUNCTION: STBC 0x00541cc0 _$E155
 // FUNCTION: STBC 0x00541cd0 _$E154
-// FUNCTION: STBC 0x00541ce0 _$E443
-// FUNCTION: STBC 0x00541cf0 _$E442
-// FUNCTION: STBC 0x00541d00 _$E447
-// FUNCTION: STBC 0x00541d10 _$E446
-// FUNCTION: STBC 0x00541d20 _$E451
-// FUNCTION: STBC 0x00541d30 _$E450
+// FUNCTION: STBC 0x00541ce0 _$E442
+// FUNCTION: STBC 0x00541cf0 _$E441
+// FUNCTION: STBC 0x00541d00 _$E446
+// FUNCTION: STBC 0x00541d10 _$E445
+// FUNCTION: STBC 0x00541d20 _$E450
+// FUNCTION: STBC 0x00541d30 _$E449
 // FUNCTION: STBC 0x00541d40 _$E161
 // FUNCTION: STBC 0x00541d50 _$E160
 // FUNCTION: STBC 0x00541d60 _$E166
 // FUNCTION: STBC 0x00541d70 _$E165
 // FUNCTION: STBC 0x00541d80 _$E176
 // FUNCTION: STBC 0x00541d90 _$E175
-// FUNCTION: STBC 0x00541da0 _$E455
-// FUNCTION: STBC 0x00541db0 _$E454
+// FUNCTION: STBC 0x00541da0 _$E454
+// FUNCTION: STBC 0x00541db0 _$E453
 // FUNCTION: STBC 0x00541dc0 _$E181
 // FUNCTION: STBC 0x00541dd0 _$E180
-// FUNCTION: STBC 0x00541de0 _$E459
-// FUNCTION: STBC 0x00541df0 _$E458
-// FUNCTION: STBC 0x00541e00 _$E463
-// FUNCTION: STBC 0x00541e10 _$E462
+// FUNCTION: STBC 0x00541de0 _$E458
+// FUNCTION: STBC 0x00541df0 _$E457
+// FUNCTION: STBC 0x00541e00 _$E462
+// FUNCTION: STBC 0x00541e10 _$E461
 // FUNCTION: STBC 0x00541e20 _$E186
 // FUNCTION: STBC 0x00541e30 _$E185
-// FUNCTION: STBC 0x00541e40 _$E467
-// FUNCTION: STBC 0x00541e50 _$E466
+// FUNCTION: STBC 0x00541e40 _$E466
+// FUNCTION: STBC 0x00541e50 _$E465
 // FUNCTION: STBC 0x00541e60 _$E171
 // FUNCTION: STBC 0x00541e70 _$E170
-// FUNCTION: STBC 0x00541ec0 _$E471
-// FUNCTION: STBC 0x00541ed0 _$E470
-// FUNCTION: STBC 0x00541ee0 _$E475
-// FUNCTION: STBC 0x00541ef0 _$E474
+// FUNCTION: STBC 0x00541ec0 _$E470
+// FUNCTION: STBC 0x00541ed0 _$E469
+// FUNCTION: STBC 0x00541ee0 _$E474
+// FUNCTION: STBC 0x00541ef0 _$E473
 // FUNCTION: STBC 0x00541f00 _$E191
 // FUNCTION: STBC 0x00541f10 _$E190
 // FUNCTION: STBC 0x00541f20 _$E196
 // FUNCTION: STBC 0x00541f30 _$E195
-// FUNCTION: STBC 0x00541f40 _$E479
-// FUNCTION: STBC 0x00541f50 _$E478
-// FUNCTION: STBC 0x00541f60 _$E483
-// FUNCTION: STBC 0x00541f70 _$E482
-// FUNCTION: STBC 0x00541f80 _$E487
-// FUNCTION: STBC 0x00541f90 _$E486
-// FUNCTION: STBC 0x00541fa0 _$E491
-// FUNCTION: STBC 0x00541fb0 _$E490
-// FUNCTION: STBC 0x00541fc0 _$E495
-// FUNCTION: STBC 0x00541fd0 _$E494
-// FUNCTION: STBC 0x00541fe0 _$E499
-// FUNCTION: STBC 0x00541ff0 _$E498
-// FUNCTION: STBC 0x00542000 _$E503
-// FUNCTION: STBC 0x00542010 _$E502
-// FUNCTION: STBC 0x00542020 _$E507
-// FUNCTION: STBC 0x00542030 _$E506
+// FUNCTION: STBC 0x00541f40 _$E478
+// FUNCTION: STBC 0x00541f50 _$E477
+// FUNCTION: STBC 0x00541f60 _$E482
+// FUNCTION: STBC 0x00541f70 _$E481
+// FUNCTION: STBC 0x00541f80 _$E486
+// FUNCTION: STBC 0x00541f90 _$E485
+// FUNCTION: STBC 0x00541fa0 _$E490
+// FUNCTION: STBC 0x00541fb0 _$E489
+// FUNCTION: STBC 0x00541fc0 _$E494
+// FUNCTION: STBC 0x00541fd0 _$E493
+// FUNCTION: STBC 0x00541fe0 _$E498
+// FUNCTION: STBC 0x00541ff0 _$E497
+// FUNCTION: STBC 0x00542000 _$E502
+// FUNCTION: STBC 0x00542010 _$E501
+// FUNCTION: STBC 0x00542020 _$E506
+// FUNCTION: STBC 0x00542030 _$E505
 // FUNCTION: STBC 0x00542040 _$E201
 // FUNCTION: STBC 0x00542050 _$E200
-// FUNCTION: STBC 0x00542060 _$E511
-// FUNCTION: STBC 0x00542070 _$E510
+// FUNCTION: STBC 0x00542060 _$E510
+// FUNCTION: STBC 0x00542070 _$E509
 // FUNCTION: STBC 0x00542080 _$E206
 // FUNCTION: STBC 0x00542090 _$E205
 // FUNCTION: STBC 0x005420a0 _$E211
 // FUNCTION: STBC 0x005420b0 _$E210
-// FUNCTION: STBC 0x005421b0 _$E515
-// FUNCTION: STBC 0x005421c0 _$E514
-// FUNCTION: STBC 0x005421d0 _$E520
-// FUNCTION: STBC 0x005421e0 _$E519
-// FUNCTION: STBC 0x005421f0 _$E524
-// FUNCTION: STBC 0x00542200 _$E523
+// FUNCTION: STBC 0x005421b0 _$E514
+// FUNCTION: STBC 0x005421c0 _$E513
+// FUNCTION: STBC 0x005421d0 _$E519
+// FUNCTION: STBC 0x005421e0 _$E518
+// FUNCTION: STBC 0x005421f0 _$E523
+// FUNCTION: STBC 0x00542200 _$E522
 
 // The handler table's dynamic initialiser and its exit-time destructor.
-// FUNCTION: STBC 0x00540510 _$E530
-// FUNCTION: STBC 0x00540520 _$E526
-// FUNCTION: STBC 0x00540530 _$E529
-// FUNCTION: STBC 0x00540540 _$E527
+// FUNCTION: STBC 0x00540510 _$E529
+// FUNCTION: STBC 0x00540520 _$E525
+// FUNCTION: STBC 0x00540530 _$E528
+// FUNCTION: STBC 0x00540540 _$E526
 // DATA: STBC 0x0098a4e8
 TGEventHandlerTable DamageDisplay::classHandlers;
 
 // The handler table's dynamic initialiser and its exit-time destructor.
-// FUNCTION: STBC 0x00540560 _$E535
-// FUNCTION: STBC 0x00540570 _$E532
-// FUNCTION: STBC 0x00540580 _$E534
-// FUNCTION: STBC 0x00540590 _$E533
+// FUNCTION: STBC 0x00540560 _$E534
+// FUNCTION: STBC 0x00540570 _$E531
+// FUNCTION: STBC 0x00540580 _$E533
+// FUNCTION: STBC 0x00540590 _$E532
 // DATA: STBC 0x0098a580
 TGEventHandlerTable DamageIcon::classHandlers;
 
@@ -224,8 +224,11 @@ TGEventHandlerTable DamageIcon::classHandlers;
 static const float BLINK_TIME = 6.0f;
 // DATA: STBC 0x00891a20
 static const float BLINK_PERIOD = 1.0f;
+// The damage icons are drawn at this fraction of the ship icon (invented name).
+// Const, as retail keeps it in .rdata, and external: ResetPosition copies it
+// to a local, which a file static's readers don't (0x5408FA).
 // DATA: STBC 0x00891a24
-static float ICON_SCALE = 0.85f;	// the damage icons are drawn at this fraction of the ship icon (invented name)
+extern const float ICON_SCALE = 0.85f;
 
 /*
 ================
@@ -362,24 +365,32 @@ ship icon's centre.
 ================
 */
 // FUNCTION: STBC 0x005408b0 ?ResetPosition@DamageIcon@@QAEXXZ
-// DRAFT: the centring added into the position in place is retail's tail exactly; left: retail copies the scale into a frame slot and the screen width into a stack temporary before its fidiv (width/height or scale locals and GetCurrentMode() don't), and multiplies the x pixel count with the value consumed (fxch; fmul m32)
 void DamageIcon::ResetPosition( void ) {
 	if ( subsystem == NULL ) {
 		return;
 	}
 	SubsystemProperty *property = subsystem->GetProperty();
-	GraphicsModeInfo *mode = GraphicsModeInfo::currentMode;
 	NiPoint2 position;
 	property->GetPosition2D( &position.x, &position.y );
-	position.x /= mode->GetWidth();
-	position.y /= (unsigned int)mode->GetHeight();
-	position *= ICON_SCALE;
+	// MATCH-PENDING: R17, the two sizes and shipProperty as locals: only the operand order of the x alignment below shows
+	// them (retail 0x5409AB); the scale's copy is retail's own (0x5408FA)
+	int screenWidth = GraphicsModeInfo::GetCurrentMode()->GetWidth();
+	int screenHeight = GraphicsModeInfo::GetCurrentMode()->GetHeight();
+	position.x /= (unsigned int)screenWidth;
+	position.y /= (unsigned int)screenHeight;
+	float scale = ICON_SCALE;
+	position.x *= scale;
+	position.y *= scale;
 
 	ShipClass *ship = ( (DamageDisplay *)parent )->GetShip();
-	if ( ship == NULL || ship->GetShipProperty() == NULL ) {
+	if ( ship == NULL ) {
 		return;
 	}
-	int species = ship->GetShipProperty()->GetSpecies();
+	ShipProperty *shipProperty = ship->GetShipProperty();
+	if ( shipProperty == NULL ) {
+		return;
+	}
+	int species = shipProperty->GetSpecies();
 	TGIconGroup *group = g_kIconManager.GetIconGroup( "ShipIcons" );
 	float iconWidth = group->GetIconScreenWidth( species ) * ICON_SCALE;
 	float iconHeight = group->GetIconScreenHeight( species ) * ICON_SCALE;
@@ -616,7 +627,6 @@ removes what it adds).
 ================
 */
 // FUNCTION: STBC 0x005410B0
-// PARKED: schedule residue; retail stores the 1.0f delay after the event allocation's argument pushes, every spelling of the timer set-up stores it before them
 void DamageDisplay::AddEvents( void ) {
 	ShipClass *ship = GetShip();
 	if ( ship != NULL ) {
@@ -626,7 +636,9 @@ void DamageDisplay::AddEvents( void ) {
 		g_kEventManager.AddBroadcastMethodHandler( ET_SUBSYSTEM_DESTROYED, this, "DamageDisplay::HandleSubsystemEvents", ship );
 
 		TGTimer *timer = new TGTimer;
-		timer->SetTimerStart( g_kUtopiaModule.GetGameTime() );
+		// MATCH-PENDING: R17, the game time in a local used once: only the schedule shows it (the event's size is pushed at 0x54117A, after the timer's stores)
+		float now = g_kUtopiaModule.GetGameTime();
+		timer->SetTimerStart( now );
 		timer->SetDuration( TIMER_FOREVER );
 		timer->SetDelay( 1.0f );
 		TGEvent *event = new TGEvent;

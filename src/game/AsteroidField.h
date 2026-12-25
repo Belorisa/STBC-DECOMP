@@ -106,9 +106,9 @@ public:
 
 	float			GetOuterFieldRadius( void ) { return outerFieldRadius; }
 	float			GetInnerFieldRadius( void ) { return innerFieldRadius; }
-	float			GetTileSize( void ) { return innerFieldRadius * 2.0f / tilesAcross; }
+	float			GetTileSize( void ) { return ( ( innerFieldRadius * 2.0f ) / tilesAcross ); }	// parentheses (invented): only the schedules of CreateSlots and IsShipNearSlot show them
 	int				GetNumAsteroidsPerTile( void ) { return numAsteroidsPerTile; }
-	float			GetAsteroidSizeFactor( void ) { return asteroidSizeFactor; }
+	float			GetAsteroidSizeFactor( void ) { return ( asteroidSizeFactor ); }	// parentheses (invented)
 
 protected:
 	float			nearMargin;				// 0x68 added to the outer radius for the proximity check, and in IsShipNearSlot's reach (name invented)

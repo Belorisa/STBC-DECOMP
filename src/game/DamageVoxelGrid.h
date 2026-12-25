@@ -49,14 +49,23 @@ public:
 	const NiPoint3 &	GetOrigin() const { return origin; }
 	unsigned int		GetCellCount() const { return size[0] * size[1] * size[2]; }
 	unsigned int		GetIndex( unsigned short x, unsigned short y, unsigned short z ) const { return ( size[1] * z + y ) * size[0] + x; }
+	// the index in a local, as this class's and the polygonizer's other bit
+	// helpers have it: with it four callers (0x4B98B0, 0x4B9C80, 0x4C3680,
+	// 0x4C38C0) take the grid's address after the index, as retail (lea ecx,
+	// [edx+0x34] behind the push); the copy out of line is the same without it
 	// FUNCTION: STBC 0x004c4c10 ?IsSet@DamageVoxelGrid@@QBE_NGGG@Z @game/DamagePolygonizer
-	bool				IsSet( unsigned short x, unsigned short y, unsigned short z ) const { return cells.IsSet( ( size[1] * z + y ) * size[0] + x ); }
+	bool				IsSet( unsigned short x, unsigned short y, unsigned short z ) const {
+							unsigned int index = ( size[1] * z + y ) * size[0] + x;
+							return cells.IsSet( index );
+						}
 	// clears the cell's bit, counting it out when it was set. The index
 	// comes from GetIndex: its expansion spends the share both Polygonize
 	// functions give this body, so they call DamageBitArray::Clear out of
-	// line (0x4C4BE0), as retail does
+	// line (0x4C4BE0), as retail does. The index in a local, as IsSet has
+	// it: both then read the coordinates inside the sum (0x4BF7CA, 0x4BFF9F)
 	void				Clear( unsigned short x, unsigned short y, unsigned short z ) {
-							if ( cells.Clear( GetIndex( x, y, z ) ) ) {
+							unsigned int index = GetIndex( x, y, z );
+							if ( cells.Clear( index ) ) {
 								setCount--;
 							}
 						}

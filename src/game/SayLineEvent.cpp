@@ -20,8 +20,8 @@
 #include "TGStream.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00675bb0 _$E464
-// FUNCTION: STBC 0x00675bd0 _$E463
+// FUNCTION: STBC 0x00675bb0 _$E463
+// FUNCTION: STBC 0x00675bd0 _$E462
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00675870 _$E46

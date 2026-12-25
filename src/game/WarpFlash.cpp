@@ -358,7 +358,7 @@ WarpFlash::CreateFlash
 ================
 */
 // FUNCTION: STBC 0x004d4a40
-// PARKED: complete, call set as retail's; loop strength reduction: ours reduces the reverse loop's count - j - 1 to a decremented stack temporary (frame 4 bytes larger), retail recomputes count - i - 1 each pass
+// PARKED: two residues: the texture mode constructor's last SetField has a share of exactly its cost and is expanded, where retail calls it (0x4D4D94); and the reverse loop's count - j - 1 is reduced to a decremented stack temporary (frame 4 bytes larger), where retail recomputes it each pass (0x4D4E7F)
 NiNode *WarpFlash::CreateFlash( float time ) {
 	NiBillboardNode *node = new NiBillboardNode;
 

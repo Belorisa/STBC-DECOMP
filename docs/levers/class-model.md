@@ -85,7 +85,7 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   - direction;`, CharacterClass::Update; AsteroidTile::CreateAsteroid). A zeroed return-constructed flag or frame slot
   at entry in a function returning a vector by value means the return type is `TGPoint3` (CameraMode::GetAttrPoint,
   BaseObjectClass::GetNodeTranslate); a by-value argument copied with no EH state store is `NiPoint3`
-  (ShipClass::SetLimitedAcceleration *(open)*, from PlanetCollisionHandler), and so is a point returned by value into a local
+  (ShipClass::SetLimitedAcceleration, from PlanetCollisionHandler), and so is a point returned by value into a local
   with no destructor EH state (OptimizedFireScript::PredictTargetLocation, which fixed CheckGoodShot's state
   numbering) and a temporary with no unwind state of its own (ChaseCameraMode::GetIdealDirection's view offset). A
   handler copying an event's point into an EH-free local before a virtual call means the callee takes `NiPoint3 *`,
@@ -285,7 +285,7 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
 - **A large helper whose only copy sits in the caller's unit and is called out of line from every site** is a
   non-inline member defined in that .cpp, not a header inline (SimpleFeatureCollector::PushVert / PushTri).
 - **A retail function that nothing calls has external linkage:** VC6 drops an unreferenced `static` function, so
-  the dead helper is a plain free function (CharacterClass.cpp's texture-property walker 0x66D830 *(open)*).
+  the dead helper is a plain free function (CharacterClass.cpp's texture-property walker 0x66D830).
 - **Header math helpers seen whole inside SWIG wrappers** are inline statics of a utility class named by the SWIG
   strings (TGModelUtils, TGGeomUtils); where chained inline members stay a call, spell the whole body as one
   expression (LocalToLocalUnitVector).

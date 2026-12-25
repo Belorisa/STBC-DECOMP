@@ -478,9 +478,7 @@ void AnimTSParticleController::CreateTarget( char *textureAnimName ) {
 		}
 	}
 
-	TextureAnimContainer *container = NULL;
-	g_kTextureAnimManager.GetContainer( textureAnimName, container );
-	textureAnim = container;
+	textureAnim = g_kTextureAnimManager.GetContainer( textureAnimName );
 	if ( textureAnim == NULL || textureAnim->GetImage() == NULL ) {
 		return;
 	}

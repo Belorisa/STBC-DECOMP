@@ -46,13 +46,14 @@ public:
 	// NiNode
 	virtual void	AttachChild( NiAVObject *child, bool firstAvail );
 
-	// Flickers the static's alpha while it is on, then updates the node.
-	// TODO identity: the name is unknown. WarpTrail adds a slot 44 of the
+	// Flickers the static's alpha while it is on, then updates the node
+	// (name invented, from the body; MeasureScreen calls it with 0 before it
+	// reads the world vertices). WarpTrail adds a slot 44 of the
 	// same shape, but it is not one virtual of a common base: retail's NiNode
 	// (0x898F2C) and NiBillboardNode (0x88CD48) vtables, and those of eight
 	// other NiNode subclasses (TGAnimNode, LensFlareNode, PhaserGlow, ...),
 	// end at slot 43, so each class declares its own.
-	virtual void	VirtualSlot44( float time );
+	virtual void	UpdateScreen( float time );
 
 	void			SetIsOn( bool on );
 	bool			IsOn( void ) { return isOn; }

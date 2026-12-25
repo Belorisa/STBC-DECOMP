@@ -9,7 +9,7 @@
 	background panes, in the order of the SWIG constants RadarScope_*).
 	Update puts a RadarBlip in the blip pane for each object of the
 	player's set the sensors show; a weapon hit on the player puts a
-	bracket blip on the attacker for BRACKET_TIME seconds.
+	bracket blip on the attacker for bracketTime seconds.
 
 	Evidence: the constructor (0x543670) calls TGPane's with 0, builds the
 	list at 0x4C with 2 items per block, stores the vtable 0x891EBC

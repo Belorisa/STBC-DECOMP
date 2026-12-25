@@ -536,7 +536,6 @@ Shows the window, or has the options window show it when it closes.
 ================
 */
 // FUNCTION: STBC 0x00508000
-// PARKED: register allocation: retail keeps this in ebx and saves ebp/esi/edi after the first Resize; the same calls, inlines and blocks (IsOn, GetTopWindow, SetAtGrow and a shared Layout all move the inline budget)
 long SubtitleWindow::AddParagraph( TGParagraph *paragraph ) {
 	if ( !on ) {
 		return 0;
@@ -547,13 +546,12 @@ long SubtitleWindow::AddParagraph( TGParagraph *paragraph ) {
 	linePane->InsertChild( BIGGEST_POSITIVE_INT, paragraph, widthMinusTextWidth * 0.5f, linePane->GetHeight(), false );
 	lines.Add( paragraph );
 	if ( on ) {
-		OptionsWindow *options = (OptionsWindow *)TopWindow::topWindow->FindMainWindow( MWT_OPTIONS );
+		OptionsWindow *options = (OptionsWindow *)TopWindow::GetTopWindow()->FindMainWindow( MWT_OPTIONS );
 		if ( options->IsVisible() ) {
 			options->AddToPreviouslyVisible( this );
-			Layout();
-			return paragraph->GetObjID();
+		} else {
+			SetVisible();
 		}
-		SetVisible();
 		Layout();
 	}
 	return paragraph->GetObjID();

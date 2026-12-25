@@ -43,8 +43,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x005a3a70 _$E499
-// FUNCTION: STBC 0x005a3a90 _$E498
+// FUNCTION: STBC 0x005a3a70 _$E498
+// FUNCTION: STBC 0x005a3a90 _$E497
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0059fa80 _$E32
@@ -59,8 +59,8 @@
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0059fb00 _$E73
 // FUNCTION: STBC 0x0059fb10 _$E72
-// FUNCTION: STBC 0x0059fb20 _$E152
-// FUNCTION: STBC 0x0059fb30 _$E151
+// FUNCTION: STBC 0x0059fb20 _$E151
+// FUNCTION: STBC 0x0059fb30 _$E150
 // FUNCTION: STBC 0x0059fb40 _$E77
 // FUNCTION: STBC 0x0059fb50 _$E76
 // FUNCTION: STBC 0x0059ff00 _$E81
@@ -71,144 +71,144 @@
 // FUNCTION: STBC 0x005a0780 _$E88
 // FUNCTION: STBC 0x005a1130 _$E104
 // FUNCTION: STBC 0x005a1140 _$E103
-// FUNCTION: STBC 0x005a2bd0 _$E159
-// FUNCTION: STBC 0x005a2be0 _$E158
-// FUNCTION: STBC 0x005a3010 _$E172
-// FUNCTION: STBC 0x005a3020 _$E171
+// FUNCTION: STBC 0x005a2bd0 _$E158
+// FUNCTION: STBC 0x005a2be0 _$E157
+// FUNCTION: STBC 0x005a3010 _$E171
+// FUNCTION: STBC 0x005a3020 _$E170
 // FUNCTION: STBC 0x005a3030 _$E109
 // FUNCTION: STBC 0x005a3040 _$E108
-// FUNCTION: STBC 0x005a3050 _$E245
-// FUNCTION: STBC 0x005a3060 _$E244
+// FUNCTION: STBC 0x005a3050 _$E244
+// FUNCTION: STBC 0x005a3060 _$E243
 // FUNCTION: STBC 0x005a3070 _$E113
 // FUNCTION: STBC 0x005a3080 _$E112
-// FUNCTION: STBC 0x005a3090 _$E249
-// FUNCTION: STBC 0x005a30a0 _$E248
-// FUNCTION: STBC 0x005a30b0 _$E256
-// FUNCTION: STBC 0x005a30c0 _$E255
-// FUNCTION: STBC 0x005a30d0 _$E334
-// FUNCTION: STBC 0x005a30e0 _$E333
-// FUNCTION: STBC 0x005a30f0 _$E338
-// FUNCTION: STBC 0x005a3100 _$E337
-// FUNCTION: STBC 0x005a3110 _$E177
-// FUNCTION: STBC 0x005a3120 _$E176
-// FUNCTION: STBC 0x005a3130 _$E291
-// FUNCTION: STBC 0x005a3140 _$E290
-// FUNCTION: STBC 0x005a3150 _$E295
-// FUNCTION: STBC 0x005a3160 _$E294
-// FUNCTION: STBC 0x005a3170 _$E299
-// FUNCTION: STBC 0x005a3180 _$E298
-// FUNCTION: STBC 0x005a3190 _$E306
-// FUNCTION: STBC 0x005a31a0 _$E305
-// FUNCTION: STBC 0x005a31b0 _$E310
-// FUNCTION: STBC 0x005a31c0 _$E309
-// FUNCTION: STBC 0x005a31d0 _$E316
-// FUNCTION: STBC 0x005a31e0 _$E315
-// FUNCTION: STBC 0x005a31f0 _$E342
-// FUNCTION: STBC 0x005a3200 _$E341
-// FUNCTION: STBC 0x005a3210 _$E346
-// FUNCTION: STBC 0x005a3220 _$E345
-// FUNCTION: STBC 0x005a3230 _$E350
-// FUNCTION: STBC 0x005a3240 _$E349
-// FUNCTION: STBC 0x005a3250 _$E354
-// FUNCTION: STBC 0x005a3260 _$E353
-// FUNCTION: STBC 0x005a3270 _$E358
-// FUNCTION: STBC 0x005a3280 _$E357
-// FUNCTION: STBC 0x005a3290 _$E362
-// FUNCTION: STBC 0x005a32a0 _$E361
-// FUNCTION: STBC 0x005a32b0 _$E366
-// FUNCTION: STBC 0x005a32c0 _$E365
-// FUNCTION: STBC 0x005a32d0 _$E370
-// FUNCTION: STBC 0x005a32e0 _$E369
-// FUNCTION: STBC 0x005a32f0 _$E374
-// FUNCTION: STBC 0x005a3300 _$E373
-// FUNCTION: STBC 0x005a3310 _$E378
-// FUNCTION: STBC 0x005a3320 _$E377
-// FUNCTION: STBC 0x005a3330 _$E182
-// FUNCTION: STBC 0x005a3340 _$E181
-// FUNCTION: STBC 0x005a3350 _$E382
-// FUNCTION: STBC 0x005a3360 _$E381
-// FUNCTION: STBC 0x005a3370 _$E187
-// FUNCTION: STBC 0x005a3380 _$E186
-// FUNCTION: STBC 0x005a3390 _$E386
-// FUNCTION: STBC 0x005a33a0 _$E385
-// FUNCTION: STBC 0x005a33b0 _$E390
-// FUNCTION: STBC 0x005a33c0 _$E389
-// FUNCTION: STBC 0x005a33d0 _$E394
-// FUNCTION: STBC 0x005a33e0 _$E393
-// FUNCTION: STBC 0x005a33f0 _$E398
-// FUNCTION: STBC 0x005a3400 _$E397
+// FUNCTION: STBC 0x005a3090 _$E248
+// FUNCTION: STBC 0x005a30a0 _$E247
+// FUNCTION: STBC 0x005a30b0 _$E255
+// FUNCTION: STBC 0x005a30c0 _$E254
+// FUNCTION: STBC 0x005a30d0 _$E333
+// FUNCTION: STBC 0x005a30e0 _$E332
+// FUNCTION: STBC 0x005a30f0 _$E337
+// FUNCTION: STBC 0x005a3100 _$E336
+// FUNCTION: STBC 0x005a3110 _$E176
+// FUNCTION: STBC 0x005a3120 _$E175
+// FUNCTION: STBC 0x005a3130 _$E290
+// FUNCTION: STBC 0x005a3140 _$E289
+// FUNCTION: STBC 0x005a3150 _$E294
+// FUNCTION: STBC 0x005a3160 _$E293
+// FUNCTION: STBC 0x005a3170 _$E298
+// FUNCTION: STBC 0x005a3180 _$E297
+// FUNCTION: STBC 0x005a3190 _$E305
+// FUNCTION: STBC 0x005a31a0 _$E304
+// FUNCTION: STBC 0x005a31b0 _$E309
+// FUNCTION: STBC 0x005a31c0 _$E308
+// FUNCTION: STBC 0x005a31d0 _$E315
+// FUNCTION: STBC 0x005a31e0 _$E314
+// FUNCTION: STBC 0x005a31f0 _$E341
+// FUNCTION: STBC 0x005a3200 _$E340
+// FUNCTION: STBC 0x005a3210 _$E345
+// FUNCTION: STBC 0x005a3220 _$E344
+// FUNCTION: STBC 0x005a3230 _$E349
+// FUNCTION: STBC 0x005a3240 _$E348
+// FUNCTION: STBC 0x005a3250 _$E353
+// FUNCTION: STBC 0x005a3260 _$E352
+// FUNCTION: STBC 0x005a3270 _$E357
+// FUNCTION: STBC 0x005a3280 _$E356
+// FUNCTION: STBC 0x005a3290 _$E361
+// FUNCTION: STBC 0x005a32a0 _$E360
+// FUNCTION: STBC 0x005a32b0 _$E365
+// FUNCTION: STBC 0x005a32c0 _$E364
+// FUNCTION: STBC 0x005a32d0 _$E369
+// FUNCTION: STBC 0x005a32e0 _$E368
+// FUNCTION: STBC 0x005a32f0 _$E373
+// FUNCTION: STBC 0x005a3300 _$E372
+// FUNCTION: STBC 0x005a3310 _$E377
+// FUNCTION: STBC 0x005a3320 _$E376
+// FUNCTION: STBC 0x005a3330 _$E181
+// FUNCTION: STBC 0x005a3340 _$E180
+// FUNCTION: STBC 0x005a3350 _$E381
+// FUNCTION: STBC 0x005a3360 _$E380
+// FUNCTION: STBC 0x005a3370 _$E186
+// FUNCTION: STBC 0x005a3380 _$E185
+// FUNCTION: STBC 0x005a3390 _$E385
+// FUNCTION: STBC 0x005a33a0 _$E384
+// FUNCTION: STBC 0x005a33b0 _$E389
+// FUNCTION: STBC 0x005a33c0 _$E388
+// FUNCTION: STBC 0x005a33d0 _$E393
+// FUNCTION: STBC 0x005a33e0 _$E392
+// FUNCTION: STBC 0x005a33f0 _$E397
+// FUNCTION: STBC 0x005a3400 _$E396
 // FUNCTION: STBC 0x005a3410 _$E135
 // FUNCTION: STBC 0x005a3420 _$E134
-// FUNCTION: STBC 0x005a3430 _$E402
-// FUNCTION: STBC 0x005a3440 _$E401
-// FUNCTION: STBC 0x005a3450 _$E406
-// FUNCTION: STBC 0x005a3460 _$E405
-// FUNCTION: STBC 0x005a3470 _$E410
-// FUNCTION: STBC 0x005a3480 _$E409
-// FUNCTION: STBC 0x005a3490 _$E193
-// FUNCTION: STBC 0x005a34a0 _$E192
-// FUNCTION: STBC 0x005a34b0 _$E198
-// FUNCTION: STBC 0x005a34c0 _$E197
-// FUNCTION: STBC 0x005a34d0 _$E208
-// FUNCTION: STBC 0x005a34e0 _$E207
-// FUNCTION: STBC 0x005a34f0 _$E414
-// FUNCTION: STBC 0x005a3500 _$E413
-// FUNCTION: STBC 0x005a3510 _$E213
-// FUNCTION: STBC 0x005a3520 _$E212
-// FUNCTION: STBC 0x005a3530 _$E418
-// FUNCTION: STBC 0x005a3540 _$E417
-// FUNCTION: STBC 0x005a3550 _$E422
-// FUNCTION: STBC 0x005a3560 _$E421
-// FUNCTION: STBC 0x005a3570 _$E218
-// FUNCTION: STBC 0x005a3580 _$E217
-// FUNCTION: STBC 0x005a3590 _$E426
-// FUNCTION: STBC 0x005a35a0 _$E425
-// FUNCTION: STBC 0x005a35b0 _$E203
-// FUNCTION: STBC 0x005a35c0 _$E202
-// FUNCTION: STBC 0x005a35d0 _$E430
-// FUNCTION: STBC 0x005a35e0 _$E429
-// FUNCTION: STBC 0x005a35f0 _$E434
-// FUNCTION: STBC 0x005a3600 _$E433
-// FUNCTION: STBC 0x005a3610 _$E223
-// FUNCTION: STBC 0x005a3620 _$E222
-// FUNCTION: STBC 0x005a3630 _$E228
-// FUNCTION: STBC 0x005a3640 _$E227
-// FUNCTION: STBC 0x005a3650 _$E438
-// FUNCTION: STBC 0x005a3660 _$E437
-// FUNCTION: STBC 0x005a3670 _$E442
-// FUNCTION: STBC 0x005a3680 _$E441
-// FUNCTION: STBC 0x005a3690 _$E446
-// FUNCTION: STBC 0x005a36a0 _$E445
-// FUNCTION: STBC 0x005a36b0 _$E450
-// FUNCTION: STBC 0x005a36c0 _$E449
-// FUNCTION: STBC 0x005a36d0 _$E454
-// FUNCTION: STBC 0x005a36e0 _$E453
-// FUNCTION: STBC 0x005a3760 _$E458
-// FUNCTION: STBC 0x005a3770 _$E457
-// FUNCTION: STBC 0x005a37e0 _$E462
-// FUNCTION: STBC 0x005a37f0 _$E461
-// FUNCTION: STBC 0x005a3870 _$E466
-// FUNCTION: STBC 0x005a3880 _$E465
-// FUNCTION: STBC 0x005a3890 _$E233
-// FUNCTION: STBC 0x005a38a0 _$E232
-// FUNCTION: STBC 0x005a3910 _$E470
-// FUNCTION: STBC 0x005a3920 _$E469
+// FUNCTION: STBC 0x005a3430 _$E401
+// FUNCTION: STBC 0x005a3440 _$E400
+// FUNCTION: STBC 0x005a3450 _$E405
+// FUNCTION: STBC 0x005a3460 _$E404
+// FUNCTION: STBC 0x005a3470 _$E409
+// FUNCTION: STBC 0x005a3480 _$E408
+// FUNCTION: STBC 0x005a3490 _$E192
+// FUNCTION: STBC 0x005a34a0 _$E191
+// FUNCTION: STBC 0x005a34b0 _$E197
+// FUNCTION: STBC 0x005a34c0 _$E196
+// FUNCTION: STBC 0x005a34d0 _$E207
+// FUNCTION: STBC 0x005a34e0 _$E206
+// FUNCTION: STBC 0x005a34f0 _$E413
+// FUNCTION: STBC 0x005a3500 _$E412
+// FUNCTION: STBC 0x005a3510 _$E212
+// FUNCTION: STBC 0x005a3520 _$E211
+// FUNCTION: STBC 0x005a3530 _$E417
+// FUNCTION: STBC 0x005a3540 _$E416
+// FUNCTION: STBC 0x005a3550 _$E421
+// FUNCTION: STBC 0x005a3560 _$E420
+// FUNCTION: STBC 0x005a3570 _$E217
+// FUNCTION: STBC 0x005a3580 _$E216
+// FUNCTION: STBC 0x005a3590 _$E425
+// FUNCTION: STBC 0x005a35a0 _$E424
+// FUNCTION: STBC 0x005a35b0 _$E202
+// FUNCTION: STBC 0x005a35c0 _$E201
+// FUNCTION: STBC 0x005a35d0 _$E429
+// FUNCTION: STBC 0x005a35e0 _$E428
+// FUNCTION: STBC 0x005a35f0 _$E433
+// FUNCTION: STBC 0x005a3600 _$E432
+// FUNCTION: STBC 0x005a3610 _$E222
+// FUNCTION: STBC 0x005a3620 _$E221
+// FUNCTION: STBC 0x005a3630 _$E227
+// FUNCTION: STBC 0x005a3640 _$E226
+// FUNCTION: STBC 0x005a3650 _$E437
+// FUNCTION: STBC 0x005a3660 _$E436
+// FUNCTION: STBC 0x005a3670 _$E441
+// FUNCTION: STBC 0x005a3680 _$E440
+// FUNCTION: STBC 0x005a3690 _$E445
+// FUNCTION: STBC 0x005a36a0 _$E444
+// FUNCTION: STBC 0x005a36b0 _$E449
+// FUNCTION: STBC 0x005a36c0 _$E448
+// FUNCTION: STBC 0x005a36d0 _$E453
+// FUNCTION: STBC 0x005a36e0 _$E452
+// FUNCTION: STBC 0x005a3760 _$E457
+// FUNCTION: STBC 0x005a3770 _$E456
+// FUNCTION: STBC 0x005a37e0 _$E461
+// FUNCTION: STBC 0x005a37f0 _$E460
+// FUNCTION: STBC 0x005a3870 _$E465
+// FUNCTION: STBC 0x005a3880 _$E464
+// FUNCTION: STBC 0x005a3890 _$E232
+// FUNCTION: STBC 0x005a38a0 _$E231
+// FUNCTION: STBC 0x005a3910 _$E469
+// FUNCTION: STBC 0x005a3920 _$E468
 // FUNCTION: STBC 0x005a3930 _$E126
 // FUNCTION: STBC 0x005a3940 _$E125
-// FUNCTION: STBC 0x005a3950 _$E238
-// FUNCTION: STBC 0x005a3960 _$E237
-// FUNCTION: STBC 0x005a3aa0 _$E474
-// FUNCTION: STBC 0x005a3ab0 _$E473
-// FUNCTION: STBC 0x005a3ac0 _$E479
-// FUNCTION: STBC 0x005a3ad0 _$E478
-// FUNCTION: STBC 0x005a3ae0 _$E483
-// FUNCTION: STBC 0x005a3af0 _$E482
+// FUNCTION: STBC 0x005a3950 _$E237
+// FUNCTION: STBC 0x005a3960 _$E236
+// FUNCTION: STBC 0x005a3aa0 _$E473
+// FUNCTION: STBC 0x005a3ab0 _$E472
+// FUNCTION: STBC 0x005a3ac0 _$E478
+// FUNCTION: STBC 0x005a3ad0 _$E477
+// FUNCTION: STBC 0x005a3ae0 _$E482
+// FUNCTION: STBC 0x005a3af0 _$E481
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x0059fb60 _$E489
-// FUNCTION: STBC 0x0059fb70 _$E485
-// FUNCTION: STBC 0x0059fb80 _$E488
-// FUNCTION: STBC 0x0059fb90 _$E486
+// FUNCTION: STBC 0x0059fb60 _$E488
+// FUNCTION: STBC 0x0059fb70 _$E484
+// FUNCTION: STBC 0x0059fb80 _$E487
+// FUNCTION: STBC 0x0059fb90 _$E485
 // DATA: STBC 0x0098e250
 TGEventHandlerTable PhysicsObjectClass::classHandlers;
 
@@ -756,23 +756,21 @@ NiMatrix3 PhysicsObjectClass::GetPredictedRotation( float time ) {
 	return rotation;
 }
 
-// The third-order term's factor of the angular step.
-static const float ONE_SIXTH = 1.0f / 6.0f;
-
 /*
 ================
 PhysicsObjectClass::AdvanceRotation
 ================
 */
 // FUNCTION: STBC 0x005a0d80
-// PARKED: operand order: retail loads the time and divides it into 1.0 (fdivr); this build loads 1.0 first; / time, * ( 1.0f / time ) and ( 1.0f / time ) * ( ... ) compile alike
 void PhysicsObjectClass::AdvanceRotation( float time, NiPoint3 *angularAxis_, float *angularSpeed_, NiPoint3 *angularAcceleration_, NiPoint3 *angularAccelerationEnd_, float *angularAccelerationDuration_, NiMatrix3 *rotation ) {
 	NiPoint3 velocity = *angularSpeed_ * *angularAxis_;
 	NiPoint3 start, end;
 	InterpolateAngularAcceleration( &start, &end, time, angularAccelerationDuration_, angularAcceleration_, angularAccelerationEnd_ );
 	NiPoint3 half = start * 0.5f;
-	NiPoint3 change = ( end - start ) / time;
-	NiPoint3 turn = ( ( change * ONE_SIXTH * time + half ) * time + velocity ) * time;
+	// MATCH-PENDING: R17, the copy of the time (invented) is shown only by the order the division loads its operands in
+	float elapsed = time;
+	NiPoint3 change = ( end - start ) / elapsed;
+	NiPoint3 turn = ( ( change * ( 1.0f / 6.0f ) * time + half ) * time + velocity ) * time;
 	float angle = turn.Length();
 	if ( angle != 0.0f ) {
 		turn *= 1.0f / angle;
@@ -812,7 +810,7 @@ void PhysicsObjectClass::InterpolateAngularAcceleration( NiPoint3 *startOut, NiP
 }
 
 // Below this the angular acceleration's duration counts as spent.
-static const double DURATION_EPSILON = 1e-16;
+#define DURATION_EPSILON	1e-16
 
 /*
 ================
@@ -820,13 +818,15 @@ PhysicsObjectClass::AdvanceAngularVelocity
 ================
 */
 // FUNCTION: STBC 0x005a1240
-// PARKED: schedule: in the out-of-line NiPoint3 constructor call of ( ... ) * time, retail multiplies the x argument after the lea of the temporary, this build before the push; the operand orders of both products change the inline set (94.0) or the tail
 void PhysicsObjectClass::AdvanceAngularVelocity( float time, NiPoint3 *angularAxis_, float *angularSpeed_, NiPoint3 *angularAcceleration_, NiPoint3 *angularAccelerationEnd_, float *angularAccelerationDuration_ ) {
 	NiPoint3 velocity = *angularSpeed_ * *angularAxis_;
 	NiPoint3 start, end;
 	InterpolateAngularAcceleration( &start, &end, time, angularAccelerationDuration_, angularAcceleration_, angularAccelerationEnd_ );
-	NiPoint3 slope = ( end - start ) / ( time + time );
-	NiPoint3 turned = ( slope * time + start ) * time + velocity;
+	// MATCH-PENDING: R17, the copy of the time (as AdvanceRotation's) and the order of time * slope
+	// are shown only by the schedule and the sum of the length's squares
+	float elapsed = time;
+	NiPoint3 slope = ( end - start ) / ( 2.0f * elapsed );
+	NiPoint3 turned = ( time * slope + start ) * time + velocity;
 	float speed = turned.Length();
 	*angularSpeed_ = speed;
 	if ( speed != 0.0f ) {
@@ -1258,7 +1258,6 @@ Returns the stream position.
 ================
 */
 // FUNCTION: STBC 0x005a2060
-// PARKED: one instruction apart; retail delays the store of the last quaternion component until after the call arguments are set up
 int PhysicsObjectClass::ReadNetState( TGStream *stream ) {
 	NiPoint3 position;
 	NiQuaternion orientation;
@@ -1271,10 +1270,10 @@ int PhysicsObjectClass::ReadNetState( TGStream *stream ) {
 	position.x = stream->ReadFloat();
 	position.y = stream->ReadFloat();
 	position.z = stream->ReadFloat();
-	orientation.w = stream->ReadFloat();
-	orientation.x = stream->ReadFloat();
-	orientation.y = stream->ReadFloat();
-	orientation.z = stream->ReadFloat();
+	orientation.SetW( stream->ReadFloat() );
+	orientation.SetX( stream->ReadFloat() );
+	orientation.SetY( stream->ReadFloat() );
+	orientation.SetZ( stream->ReadFloat() );
 	orientation.ToRotation( rotation );
 	stream->ReadVector( &velocity.x, &velocity.y, &velocity.z, false );
 
@@ -1330,7 +1329,6 @@ longer; the record's time is snapped to the interval.
 ================
 */
 // FUNCTION: STBC 0x005a22a0
-// PARKED: x87 and registers: retail compares the elapsed time through fld interval/fxch/fcompp where this build uses fcomp, and picks eax/edx the other way round at two loads
 bool PhysicsObjectClass::IsUpdateDue( MultiplayerPlayer *player ) {
 	if ( GetNetType() == 0 ) {
 		return false;
@@ -1383,12 +1381,12 @@ bool PhysicsObjectClass::IsUpdateDue( MultiplayerPlayer *player ) {
 	}
 
 	float elapsed = now - record->lastUpdateTime;
-	if ( elapsed < interval ) {
+	float limit = interval;
+	if ( elapsed < limit ) {
 		return false;
 	}
 
-	float limit;
-	ShipClass *ship = ShipClass::GetObjectByID( NULL, player->shipID );
+	ShipClass *ship = ShipClass::GetObjectByID( NULL, player->GetShipID() );
 	if ( ship == NULL ) {
 		limit = 1.0f;
 	} else if ( ship->GetTarget() == this ) {
@@ -1451,7 +1449,6 @@ second all of them go. NULL when nothing changed.
 ================
 */
 // FUNCTION: STBC 0x005a26c0
-// DRAFT: retail copies the game time through the FPU (fld/fstp) where ours uses integer moves (an EH function: x87.md, "In a function with an EH frame"), and a scratch register pick follows it
 TGMessage *PhysicsObjectClass::CreateUpdateMessage( MultiplayerPlayer *player ) {
 	if ( !IsUpdateDue( player ) ) {
 		return NULL;
@@ -1461,7 +1458,8 @@ TGMessage *PhysicsObjectClass::CreateUpdateMessage( MultiplayerPlayer *player ) 
 		return NULL;
 	}
 
-	float now = g_kUtopiaModule.GetGameTime();
+	// The parentheses are (invented): retail copies the time through fld/fstp (0x5A2740, 0x5A2746).
+	float now = ( g_kUtopiaModule.GetGameTime() );
 	TGBufferStream stream;
 	unsigned char flags = 0;
 	bool everything = false;
@@ -1576,7 +1574,6 @@ and the acceleration.
 ================
 */
 // FUNCTION: STBC 0x005a2bf0
-// PARKED: schedule: the PredictPosition time argument's fstp [esp] ranks 0x44000 in ours (height 26 + the float-store bonus) and goes before the accel copy; retail's order needs 0x34000, the same store without the bonus
 void PhysicsObjectClass::ReadUpdateMessage( TGMessage *message ) {
 	NetworkAI *ai = NetworkAI::Cast( GetAI() );
 	if ( ai == NULL ) {
@@ -1613,7 +1610,8 @@ void PhysicsObjectClass::ReadUpdateMessage( TGMessage *message ) {
 	if ( time - lastWholePositionTime > 1.0f && time - lastExtrapolationTime > 1.0f && lastPositionTime > 0.0f ) {
 		NiPoint3 velocity = GetVelocity();
 		NiPoint3 accel = acceleration;
-		netBasePosition = PredictPosition( netPosition, velocity, accel, time - lastPositionTime );
+		// MATCH-PENDING: R17, the parentheses around the elapsed time (invented): only the schedule shows them (the argument's store)
+		netBasePosition = PredictPosition( netPosition, velocity, accel, ( time - lastPositionTime ) );
 		netPosition = netBasePosition;
 		lastExtrapolationTime = time;
 	}

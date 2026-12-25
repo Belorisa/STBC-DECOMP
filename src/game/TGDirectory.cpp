@@ -166,11 +166,11 @@ TGDirectory::Exists
 ================
 */
 // FUNCTION: STBC 0x0071f230
-// PARKED: complete; retail's find data takes 0x280 bytes of frame, twice a WIN32_FIND_DATA (a doubled buffer matches exactly; the real type is unknown)
 bool TGDirectory::Exists( char *path ) {
-	// TODO identity: retail's find data takes 0x280 bytes of frame, which matches no WIN32_FIND_DATA variant (A is 0x140, W 0x250); the real type is unknown (user's ruling, 2026-11-18: no type change)
-	WIN32_FIND_DATA data;
-	HANDLE handle = FindFirstFile( path, &data );
+	// MATCH-PENDING: R17, retail keeps 0x280 bytes for the find data, exactly two records, here and in Scan;
+	// the array is a guess at the real type, which is unknown
+	WIN32_FIND_DATA data[2];
+	HANDLE handle = FindFirstFile( path, data );
 	if ( handle == INVALID_HANDLE_VALUE ) {
 		return false;
 	}
@@ -215,13 +215,13 @@ filter, the subdirectories are listed again without it.
 ================
 */
 // FUNCTION: STBC 0x0071f340
-// PARKED: complete; as Exists, retail's find data takes 0x280 bytes (with a doubled WIN32_FIND_DATA the function matches exactly)
 bool TGDirectory::Scan( char *path_, char *filter, bool recurse ) {
 	bool first = true;
 	bool result = true;
 	char pattern[MAX_PATH];
-	// TODO identity: retail's find data takes 0x280 bytes of frame, which matches no WIN32_FIND_DATA variant (A is 0x140, W 0x250); the real type is unknown (user's ruling, 2026-11-18: no type change)
-	WIN32_FIND_DATA data;
+	// MATCH-PENDING: R17, retail keeps 0x280 bytes for the find data, exactly two records, here and in Exists;
+	// the array is a guess at the real type, which is unknown
+	WIN32_FIND_DATA data[2];
 	HANDLE handle;
 	char subPath[MAX_PATH];
 	char workingDirectory[MAX_PATH];
@@ -236,22 +236,22 @@ bool TGDirectory::Scan( char *path_, char *filter, bool recurse ) {
 	for ( ;; ) {
 		if ( first ) {
 			first = false;
-			handle = FindFirstFile( pattern, &data );
+			handle = FindFirstFile( pattern, data );
 			if ( handle == INVALID_HANDLE_VALUE ) {
 				result = false;
 				goto subdirectories;
 			}
 			SetPath( path_ );
-		} else if ( !FindNextFile( handle, &data ) ) {
+		} else if ( !FindNextFile( handle, data ) ) {
 			break;
 		}
-		if ( data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY ) {
-			if ( recurse == true && strcmp( data.cFileName, "." ) != 0 && strcmp( data.cFileName, ".." ) != 0 ) {
+		if ( data->dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY ) {
+			if ( recurse == true && strcmp( data->cFileName, "." ) != 0 && strcmp( data->cFileName, ".." ) != 0 ) {
 				TGDirectory *subdirectory = new TGDirectory;
-				subdirectory->SetName( data.cFileName );
+				subdirectory->SetName( data->cFileName );
 				strcpy( subPath, path_ );
 				strcat( subPath, "/" );
-				strcat( subPath, data.cFileName );
+				strcat( subPath, data->cFileName );
 				// BUG: sets this directory's path, not the subdirectory's;
 				// Read sets it back at the end
 				SetPath( subPath );
@@ -262,12 +262,12 @@ bool TGDirectory::Scan( char *path_, char *filter, bool recurse ) {
 			if ( file == NULL ) {
 				break;
 			}
-			file->name = new char[strlen( data.cFileName ) + 2];
+			file->name = new char[strlen( data->cFileName ) + 2];
 			if ( file->name == NULL ) {
 				delete file;
 				break;
 			}
-			strcpy( file->name, data.cFileName );
+			strcpy( file->name, data->cFileName );
 			AddFile( file );
 		}
 	}
@@ -281,17 +281,17 @@ subdirectories:
 			for ( ;; ) {
 				if ( first ) {
 					first = false;
-					handle = FindFirstFile( pattern, &data );
+					handle = FindFirstFile( pattern, data );
 					if ( handle == INVALID_HANDLE_VALUE ) {
 						break;
 					}
-				} else if ( !FindNextFile( handle, &data ) ) {
+				} else if ( !FindNextFile( handle, data ) ) {
 					break;
 				}
-				if ( ( data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY ) && strcmp( data.cFileName, "." ) != 0 &&
-						strcmp( data.cFileName, ".." ) != 0 ) {
+				if ( ( data->dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY ) && strcmp( data->cFileName, "." ) != 0 &&
+						strcmp( data->cFileName, ".." ) != 0 ) {
 					TGDirectory *subdirectory = new TGDirectory;
-					subdirectory->SetName( data.cFileName );
+					subdirectory->SetName( data->cFileName );
 					AddSubdirectory( subdirectory );
 				}
 			}

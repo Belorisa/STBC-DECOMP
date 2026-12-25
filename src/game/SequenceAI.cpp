@@ -501,19 +501,19 @@ Only a negative index is checked.
 ================
 */
 // FUNCTION: STBC 0x00492f60
-// PARKED: calls and logic match; retail keeps the NULL result in eax across the deactivation block (rematerialized after it) and saves edi only inside that block
 ArtificialIntelligence *SequenceAI::SetCurrentAI( int index ) {
+	ArtificialIntelligence *ai = NULL;
 	if ( current >= 0 && current < count ) {
-		ArtificialIntelligence *previous = ais[current];
-		if ( previous->HasFocus() ) {
-			previous->LostFocus();
+		ai = ais[current];
+		if ( ai->HasFocus() ) {
+			ai->LostFocus();
 		}
-		if ( previous->IsActive() ) {
-			previous->SetInactive();
+		if ( ai->IsActive() ) {
+			ai->SetInactive();
 		}
+		ai = NULL;
 	}
 	current = index;
-	ArtificialIntelligence *ai = NULL;
 	if ( index >= 0 ) {
 		ai = ais[index];
 		ai->Reset();

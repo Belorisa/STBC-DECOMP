@@ -486,7 +486,6 @@ first.
 ================
 */
 // FUNCTION: STBC 0x00697500
-// PARKED: retail passes the radius to CreateAxisLines through the FPU, this build with integer moves: the new-expressions' EH markers cut the forward substitution (without them the fld/fstp returns); no spelling that survives EH found (docs/c2-backend.md, "Under EH")
 void TractorBeamProperty::UpdateDisplayModel( NiNode *root ) {
 	float size = root->GetWorldBound().GetRadius() * 0.33f;
 	orientationRight = orientationForward.Cross( orientationUp );

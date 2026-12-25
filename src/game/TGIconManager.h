@@ -126,11 +126,12 @@ public:
 	// (invented name).
 	void	ReloadIconGroups( void );
 
-	// The named locals are (invented): retail's callers copy the screen size
-	// through fld/fstp, which needs a second copy level here; an inner inline, a
-	// named local or a value wrapper give the same code, so its spelling is unknown.
+	// The width's named local and the height's parentheses are (invented):
+	// retail's callers copy the screen size through fld/fstp, which a plain
+	// return doesn't give (TGUIModule::PixelAlignRect stores the height at
+	// 0x5CB6E2); the true spelling is unknown.
 	float	GetScreenWidth( void ) { float width = screenWidth; return width; }
-	float	GetScreenHeight( void ) { float height = screenHeight; return height; }
+	float	GetScreenHeight( void ) { return ( screenHeight ); }
 	void	SetScreenWidth( float width ) { screenWidth = width; }
 	void	SetScreenHeight( float height ) { screenHeight = height; }
 	// Both at once (invented name: no SWIG wrapper).

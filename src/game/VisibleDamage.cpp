@@ -29,10 +29,10 @@
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x004b21d0 _$E52
 // FUNCTION: STBC 0x004b21e0 _$E51
-// FUNCTION: STBC 0x004b21f0 _$E175
-// FUNCTION: STBC 0x004b2200 _$E174
-// FUNCTION: STBC 0x004b2210 _$E188
-// FUNCTION: STBC 0x004b2220 _$E187
+// FUNCTION: STBC 0x004b21f0 _$E159
+// FUNCTION: STBC 0x004b2200 _$E158
+// FUNCTION: STBC 0x004b2210 _$E172
+// FUNCTION: STBC 0x004b2220 _$E171
 // FUNCTION: STBC 0x004b2230 _$E63
 // FUNCTION: STBC 0x004b2240 _$E62
 // FUNCTION: STBC 0x004b2250 _$E67
@@ -41,8 +41,8 @@
 // FUNCTION: STBC 0x004b2430 _$E70
 // FUNCTION: STBC 0x004b2440 _$E75
 // FUNCTION: STBC 0x004b2450 _$E74
-// FUNCTION: STBC 0x004b2460 _$E193
-// FUNCTION: STBC 0x004b2470 _$E192
+// FUNCTION: STBC 0x004b2460 _$E177
+// FUNCTION: STBC 0x004b2470 _$E176
 // FUNCTION: STBC 0x004b25d0 _$E92
 // FUNCTION: STBC 0x004b25e0 _$E91
 // FUNCTION: STBC 0x004b25f0 _$E97
@@ -65,12 +65,12 @@
 // FUNCTION: STBC 0x004b2700 _$E142
 // FUNCTION: STBC 0x004b2710 _$E147
 // FUNCTION: STBC 0x004b2720 _$E146
-// FUNCTION: STBC 0x004b2730 _$E197
-// FUNCTION: STBC 0x004b2740 _$E196
+// FUNCTION: STBC 0x004b2730 _$E181
+// FUNCTION: STBC 0x004b2740 _$E180
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004b23f0 _$E205
-// FUNCTION: STBC 0x004b2410 _$E204
+// FUNCTION: STBC 0x004b23f0 _$E189
+// FUNCTION: STBC 0x004b2410 _$E188
 
 /*
 ================
@@ -113,7 +113,7 @@ Damage::~Damage
 // FUNCTION: STBC 0x004b13a0
 Damage::~Damage() {
 	if ( obbModel != NULL ) {
-		obbModel->callback = NULL;
+		obbModel->SetCallback( NULL );
 	}
 	delete polygonizer;
 	delete builder;
@@ -151,8 +151,9 @@ polygonizer.
 ================
 */
 // FUNCTION: STBC 0x004b1550
-// DRAFT: the volumes held by reference across the loop as retail's (ebx = &volumeList->objects), but that is one inline site fewer after GetBox, so GetBox's second NiPoint3 constructor now inlines where retail calls 0x414540 (retail needs 1 more site after it, or 52 more units spent before it); register picks around the builder's grid store and the SetDamageGeometryEnabled argument differ
 Damage *Damage::CloneGrid( DamageVoxelGrid *grid, MetaVolumePool *list ) {
+	// MATCH-PENDING: R17, MetaVolumePool's GetVolumes and the builder's SetGrid (both invented) are
+	// shown only by the inline budget and the registers around the grid's store
 	Damage *clone = new Damage;
 	if ( insideTexture != NULL ) {
 		clone->insideTexture = (NiTextureProperty *)insideTexture->Clone();
@@ -176,7 +177,7 @@ Damage *Damage::CloneGrid( DamageVoxelGrid *grid, MetaVolumePool *list ) {
 	clone->builder->SetDamageLevel( builder->GetDamageLevel() );
 	clone->builder->SetDamageRes( builder->GetDamageRes() );
 	clone->builder->SetGenerateHoleGeometry( builder->GetGenerateHoleGeometry() );
-	clone->builder->grid = clone->polygonizer->grid;
+	clone->builder->SetGrid( clone->polygonizer->grid );
 	clone->builder->SetDamageGeometryEnabled( builder->IsDamageGeometryEnabled() );
 	clone->SetSurfaceOBBs( new OBBForest( clone->model, 0 ) );
 	clone->polygonizer->SetBreakableComponentsEnabled( false );
@@ -188,7 +189,7 @@ Damage *Damage::CloneGrid( DamageVoxelGrid *grid, MetaVolumePool *list ) {
 	NiPoint3 boxMax;
 	grid->GetBox( boxMin, boxMax );
 
-	NiTArray< NiPointer<MetaVolume> > &volumes = volumeList->objects;
+	NiTArray< NiPointer<MetaVolume> > &volumes = volumeList->GetVolumes();
 	for ( unsigned int i = 0; i < volumes.GetSize(); i++ ) {
 		MetaVolume *volume = volumes.GetAt( i );
 		if ( volume->GetBoxMax().x > boxMin.x && volume->GetBoxMax().y > boxMin.y && volume->GetBoxMax().z > boxMin.z
@@ -486,11 +487,11 @@ Damage::SetSurfaceOBBs
 // FUNCTION: STBC 0x004b1f20
 void Damage::SetSurfaceOBBs( OBBForest *model_ ) {
 	if ( obbModel != NULL ) {
-		obbModel->callback = NULL;
+		obbModel->SetCallback( NULL );
 	}
 	obbModel = model_;
 	if ( obbModel != NULL ) {
-		obbModel->callback = this;
+		obbModel->SetCallback( this );
 	}
 	builder->obbModel = model_;
 }

@@ -94,13 +94,13 @@ the dot products and the squared distance.
 ================
 */
 // FUNCTION: STBC 0x79FE40
-// PARKED: register and x87 order: retail keeps position_ in edi, loaded after the pushes (ours ebx, at entry), and sums the surface dot product y, x, z where this build gives x, z, y
 bool NiSphericalCollider::Apply( NiPoint3 &position_, NiPoint3 &velocity, float &deltaTime, float time ) {
+	// MATCH-PENDING: R17, the parentheses around the surface test's two bounds are shown only by the operand order of the dot product after it (retail 0x79FEF8 sums y, x, z)
 	const float epsilon = 0.001f;
 
 	NiPoint3 toCentre = worldPosition - position_;
 	float value = toCentre.Length();
-	bool onSurface = value < radius + epsilon && value > radius - epsilon;
+	bool onSurface = value < ( radius + epsilon ) && value > ( radius - epsilon );
 	if ( onSurface ) {
 		toCentre /= value;
 		value = toCentre * velocity;

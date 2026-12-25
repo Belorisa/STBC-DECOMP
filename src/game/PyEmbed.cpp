@@ -1892,24 +1892,49 @@ bool PyEmbed::LoadModuleState( char *module, TGStream *stream ) {
 
 /*
 ================
+Matches
+
+Whether string starts with pattern, ignoring case. The first characters are
+compared before the loop (invented).
+================
+*/
+static inline bool Matches( char *string, char *pattern ) {
+	if ( tolower( *string ) != tolower( *pattern ) ) {
+		return false;
+	}
+	pattern++;
+	if ( *pattern == '\0' ) {
+		return true;
+	}
+	string++;
+	while ( true ) {
+		if ( tolower( *string ) != tolower( *pattern ) ) {
+			return false;
+		}
+		string++;
+		pattern++;
+		if ( *pattern == '\0' ) {
+			return true;
+		}
+	}
+}
+
+/*
+================
 PyEmbed::FindNoCase
 
 The first place pattern occurs in string, ignoring case; NULL if none.
 ================
 */
 // FUNCTION: STBC 0x006fa9f0
-// PARKED: same calls and blocks; retail lays both loops out with the found return between the outer latch and the NULL return (je exit; jmp top at each latch) and keeps string in edi across the outer loop; ours falls through to the NULL return
 char *PyEmbed::FindNoCase( char *string, char *pattern ) {
+	// MATCH-PENDING: R17, Matches (invented) compares the first characters apart from its loop: only the block layout shows it (retail has the compare twice)
 	if ( *pattern == '\0' ) {
 		return string;
 	}
 	for ( int i = 0; string[i] != '\0'; i++ ) {
-		int j = 0;
-		while ( tolower( string[i + j] ) == tolower( pattern[j] ) ) {
-			j++;
-			if ( pattern[j] == '\0' ) {
-				return &string[i];
-			}
+		if ( Matches( &string[i], pattern ) ) {
+			return &string[i];
 		}
 	}
 	return NULL;
@@ -1927,7 +1952,6 @@ invented.
 ================
 */
 // FUNCTION: STBC 0x006faa90
-// DRAFT: same calls and branches; retail keeps the module name in ebp and the save name in ebx (ours the other way), their frame slots swapped, and the extension pointer in ebp across the inline strcmp (ours ecx)
 bool PyEmbed::SaveModules( TGStream *stream, char *scriptsPath ) {
 	PyObject *modules = PyImport_GetModuleDict();
 	if ( modules == NULL ) {
@@ -1939,7 +1963,9 @@ bool PyEmbed::SaveModules( TGStream *stream, char *scriptsPath ) {
 	}
 	int count = PyList_Size( keys );
 	for ( int i = 0; i < count; i++ ) {
-		char *name = PyString_AsString( PyList_GetItem( keys, i ) );
+		// MATCH-PENDING: R17, exact only with the list item in a named local: only the registers show it
+		PyObject *key = PyList_GetItem( keys, i );
+		char *name = PyString_AsString( key );
 		if ( name == NULL ) {
 			return false;
 		}
@@ -1966,9 +1992,9 @@ bool PyEmbed::SaveModules( TGStream *stream, char *scriptsPath ) {
 			}
 			saveName = new char[strlen( relative ) + 1];
 			strcpy( saveName, relative );
-			for ( char *c = saveName; *c != '\0'; c++ ) {
-				if ( *c == '/' || *c == '\\' ) {
-					*c = '.';
+			for ( int j = 0; saveName[j] != '\0'; j++ ) {
+				if ( saveName[j] == '/' || saveName[j] == '\\' ) {
+					saveName[j] = '.';
 				}
 			}
 			int length = strlen( saveName );

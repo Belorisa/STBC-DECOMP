@@ -130,6 +130,11 @@ public:
 	// name)
 	int					GetCornerBits( unsigned short x, unsigned short y, unsigned short z );
 
+	// the cells of the voxel data's grid (invented)
+	int					GetCellCount() const { return size[2] * size[1] * size[0]; }
+	// the bytes of a buffer with a bit per cell (invented)
+	static int			GetBitBytes( int cells ) { return cells / 8 + 1; }
+
 	// whether a cell lies inside the voxel data's grid (invented)
 	bool				IsInGrid( int x, int y, int z ) const {
 							return x >= 0 && x < size[0] && y >= 0 && y < size[1] && z >= 0 && z < size[2];
@@ -191,7 +196,8 @@ public:
 	// out (invented name)
 	void				SetVoxelData( NiBinaryVoxelExtraData *data, bool clear );
 	// the voxel data's corners and cells along each axis (DamageTool.exe
-	// 0x415380, ?SetExtents@MetaVolumePolygonizer@@QAEXABVNiPoint3@@0GGG@Z)
+	// 0x415380, ?SetExtents@MetaVolumePolygonizer@@QAEXABVNiPoint3@@0GGG@Z);
+	// no caller in retail: SetVoxelData fits the voxel data's own getters better
 	void				SetExtents( const NiPoint3 &min, const NiPoint3 &max, unsigned short sizeX, unsigned short sizeY,
 									unsigned short sizeZ );
 
@@ -328,6 +334,11 @@ protected:
 		// new VertPool is none there). The SetAt copy (0x4C3E10) stores
 		// nothing before SetValue, so the constructor initialises nothing
 						VertexInfo() {}
+		// (invented) whether the vertex is placed, and the vertex just added
+		// to the mesh: Polygonize( Voxel & ) has two more inline sites
+		// between its two edge points, by the shares retail gives them
+		bool			IsPlaced() const { return placed == 1; }
+		void			Set( unsigned short index_ ) { index = index_; placed = 1; }
 		unsigned short	index;				// 0x00 the vertex in the mesh
 		unsigned short	placed;				// 0x02 1 once placed in this Refresh (name invented)
 	};
@@ -399,24 +410,8 @@ protected:
 
 	static FeatureCollector *	mesh;	// the shared mesh the volume damage geometry is built in
 	static NiColor		gridColors[5];		// the grids' line colours, in turn
-	static int			gridColorIndex;		// the next colour
-	static unsigned char *	cellBuffers[2];	// shared bit-per-cell blocks for groupCells and neighbourCells
-	static unsigned int	cellBufferSize;		// their bytes
 	static unsigned int	cubeEdges[256];		// the edges each corner pattern's surface crosses (BuildTables)
 	static unsigned int	cubeNeighbours[256];	// the neighbours of the 26 that share a corner of each pattern (BuildTables; name invented)
-	static DamageBitArray *	unknown984504;
-	static unsigned int *	runMasks;		// FloodRun's neighbour mask per cell of a row (name invented)
-	static unsigned short	runMaskCount;	// its entries
-	static unsigned char *	unknown984510;
-	static unsigned char *	pointBuffer;	// ClipPoints's scratch: a bit per inner grid point (name invented)
-	static unsigned int	pointBufferSize;	// its bytes
-	static float *		layerWeightBlocks[2];	// the shared blocks layerWeights point into (invented name)
-	static unsigned char *	layerWeighedBlocks[2];	// the shared blocks layerWeighed point into (invented name)
-	static int			layerBlockSize;		// their points (invented name)
-	static unsigned short *	remapBuffer;	// CollectFeatures's scratch: where each triangle, then each vertex, goes (invented name)
-	static int			remapBufferSize;	// its bytes
-	static unsigned char *	usedBuffer;		// CollectFeatures's scratch: whether each vertex is used (invented name)
-	static int			usedBufferSize;		// its bytes
 };
 
 /*

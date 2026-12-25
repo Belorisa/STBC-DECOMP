@@ -257,8 +257,7 @@ void NiKeyframeController::Update( float time ) {
 	NiFloatKey **scaleKeys = GetScaleAnim( numKeys, scaleKeyType );
 	if ( scaleKeys ) {
 		float scale = NiFloatKey::GenInterp( scaledTime, scaleKeys, scaleKeyType, numKeys, lastScaleIndex );
-		NiAVObject *avObject = (NiAVObject *)target;
-		avObject->SetScale( scale > 0.0f ? scale : -scale );
+		( (NiAVObject *)target )->SetScale( scale );
 	}
 }
 

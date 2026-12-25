@@ -43,6 +43,7 @@
 #include "MetaVolume.h"
 #include "OBBForest.h"
 
+class NiTextureProperty;
 class DamageVoxelGrid;
 class SimpleFeatureCollector;
 
@@ -111,6 +112,12 @@ public:
 
 	// whether the triangle's bit is set in touchedTriangles (invented name)
 	bool				IsTriangleTouched( unsigned short triangle ) const { return touchedTriangles.IsSet( triangle ); }
+	// sets the triangle's bit in touchedTriangles and lists it in touchedList,
+	// what RemoveTouched undoes (invented helper: AddVolume's inline budget)
+	void				AddTouched( unsigned short triangle ) {
+							touchedTriangles.Set( triangle );
+							touchedList[touchedCount++] = triangle;
+						}
 	// clears the triangle's bit in touchedTriangles and takes it out of
 	// touchedList, moving the last one into its place (name invented)
 	void				RemoveTouched( unsigned short triangle );
@@ -197,12 +204,9 @@ public:
 
 	// takes the damaged model: a piece for each of its triangle shapes, and
 	// the nodes and properties the damage is drawn with; the three
-	// properties come from Damage. The name is DamageTool.exe's
-	// (SetUpSceneGraph, 0x4119A0, with NiTextureProperty *
-	// arguments); with those this build expands the NiPointer<NiProperty>
-	// copy that retail calls out of line (0x42FD00), so retail's are
-	// NiProperty *
-	void				SetUpSceneGraph( NiNode *model_, NiProperty *property0, NiProperty *property1, NiProperty *property2 );
+	// properties come from Damage. The name and the argument types are
+	// DamageTool.exe's (0x4119A0)
+	void				SetUpSceneGraph( NiNode *model_, NiTextureProperty *property0, NiTextureProperty *property1, NiTextureProperty *property2 );
 	// adds to list the pieces whose shape's world bound, in model's frame,
 	// meets the box (no caller in retail; name invented)
 	void				GetPiecesInBox( NiTList<TriShapeInfo *> *list, NiNode *model, const NiPoint3 *boxMin, const NiPoint3 *boxMax );
@@ -237,6 +241,8 @@ public:
 	// builds the pieces' damage only with the damaged model's data at 0x20;
 	// named after DamageableObject's setting that Damage passes it
 	void				SetDamageGeometryEnabled( bool enable );
+	// (invented): only the registers of Damage::CloneGrid show it
+	void				SetGrid( DamageVoxelGrid *grid_ ) { grid = grid_; }
 
 	// sorts the pieces' triangles against the polygonizer's current grid
 	// (name invented, as the polygonizer's ClipToGrid, which Damage calls

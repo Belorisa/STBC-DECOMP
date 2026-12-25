@@ -59,6 +59,10 @@ public:
 	unsigned char	GetFlags( void ) { return flags; }
 	void			SetKeyframeController( NiKeyframeController *controller ) { keyframeController = controller; }
 	void			SetVisController( NiVisController *controller ) { visController = controller; }
+	// (invented) the inline budget of TGAnimationEntry's UseAnimation and
+	// BlendAnimation shows two more sites per track they start or stop
+	void			SetTime( float time_ ) { time = time_; }
+	void			SetDuration( float duration_ ) { duration = duration_; }
 
 	void			SetFrameCount( int frames );
 	void			Update( float time, TGAnimBlender *blender );

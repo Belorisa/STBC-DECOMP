@@ -233,7 +233,6 @@ colours is drawn as it is.
 ================
 */
 // FUNCTION: STBC 0x00456b70
-// PARKED: x87: retail stores the alpha to its local (fst) before the colour (fstp) and reloads it for the first test; every chain order, a named local and a function-scope alpha keep it on the FPU or copy it through eax
 void TGFuzzyTriShape::OnPreDisplay( NiCamera *camera ) {
 	NiPoint3 *normals = GetShapeData()->GetNormals();
 	NiColorA *colors = GetShapeData()->GetColors();
@@ -246,8 +245,9 @@ void TGFuzzyTriShape::OnPreDisplay( NiCamera *camera ) {
 		toCamera = toCamera * GetWorldRotate();
 		int count = GetVertexCount();
 		for ( int i = 0; i < count; i++ ) {
-			float alpha;
-			alpha = colors[i].a = ( toCamera * normals[i] ) * fuzziness[i];
+			// written out twice: retail stores the local and the colour from the FPU and loads the local back (0x456C37)
+			float alpha = ( toCamera * normals[i] ) * fuzziness[i];
+			colors[i].a = ( toCamera * normals[i] ) * fuzziness[i];
 			if ( alpha > 0.0f ) {
 				if ( alpha < 1.0f ) {
 					alpha = alpha * alpha;

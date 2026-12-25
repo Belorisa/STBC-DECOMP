@@ -17,3 +17,4 @@
 {"date": "2026-12-05", "kind": "rename", "lane": "names-swig-constants", "by": "opus", "from": 97.6, "to": 97.6, "how": "LOW_DETAIL/MEDIUM_DETAIL/HIGH_DETAIL -> LOW_IMAGE_DETAIL/MED_IMAGE_DETAIL/HIGH_IMAGE_DETAIL (App SWIG ImageManagerClass_*)"}
 {"date": "2026-12-06", "kind": "try", "lane": "accessors-open-rest", "by": "opus", "from": 97.6, "to": 97.6, "how": "accessorscan (own): the one site: no effect"}
 {"date": "2026-12-08", "kind": "try", "lane": "blind-fresh-k", "by": "opus", "from": 97.6, "to": 97.6, "how": "blind: uninitialised local with an explicit default after the cases: 97.2 (default arm mov ebx,ebp placed first in the chain); detailDirectory = path initialised before the strcpy: 97.6 unchanged", "wall": "register"}
+{"date": "2026-12-23", "kind": "score", "lane": "fresh-27", "commit": "06fbc9d0a2", "from": 97.6, "to": 100.0, "status": "MATCH"}

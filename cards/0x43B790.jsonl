@@ -10,3 +10,4 @@
 {"date": "2026-12-06", "kind": "try", "lane": "fresh-look-8", "by": "opus", "from": 90.1, "to": 90.1, "how": "fresh look 8 (no card): gameTime from UtopiaApp::GetApp()->GetGameTime() and g_kUtopiaModule.GetGameTime(): 90.1 unchanged (integer copy under the NiTList EH frame); rest of the diff is register picks after it", "wall": "register"}
 {"date": "2026-12-06", "kind": "try", "lane": "lever-tools", "by": "opus", "from": 90.1, "to": 94.2, "how": "declorder (declaration-order trials, nearest first) --getters: frameStep before gameTime 90.1 -> 94.2; kept", "wall": "register"}
 {"date": "2026-12-06", "kind": "score", "lane": "lever-tools", "commit": "2d7810d57c", "from": 90.1, "to": 94.2, "status": "DIFF"}
+{"date": "2026-12-22", "kind": "score", "lane": "float-copies-16", "commit": "4545fb2f44", "from": 94.2, "to": 100.0, "status": "MATCH"}

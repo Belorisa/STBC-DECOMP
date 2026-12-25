@@ -42,7 +42,7 @@ public:
 
 	void			SetSize( unsigned int maxSize_ );
 	void			SetAt( unsigned int index, T element );
-	unsigned int	SetAtGrow( unsigned int index, T element );
+	int				SetAtGrow( unsigned int index, T element );
 	void			Add( T element );
 	void			AddFirstEmpty( T element );
 	T				RemoveAt( unsigned int index );
@@ -229,14 +229,13 @@ while the /Ob2 NetImmerse units still expand it (NiBSPNode::CreateClone,
 // FUNCTION: STBC 0x7DDF10 ?SetSize@?$NiTArray@I@@QAEXI@Z @netimmerse/NiAVObject
 // FUNCTION: STBC 0x7B3850 ?SetSize@?$NiTArray@PAVNiForce@@@@QAEXI@Z @netimmerse/NiPSysController
 template <class T> void NiTArray<T>::SetSize( unsigned int maxSize_ ) {
-	// RULE-EXCEPTION: R35, the early return has no braces, unlike Gamebryo
-	// 1.1.2's text: the braces cost two tuples of inline cost, and only the
-	// cheaper body expands the third Add's SetAt in
-	// NiTransparentProperty::GetViewerStrings while keeping SetSize out of
-	// line in LODModel::AddGlowPassTexture's second Add (no other function
-	// moves); the same saving in SetAtGrow loses four matches
-	// NiTArray.inl's asserts here ("uiMaxSize > 0", "m_pBase") are left
-	// out: either one costs NiTransparentProperty::GetViewerStrings
+	// RULE-EXCEPTION: R35, the early return and the copy loop have no
+	// braces, unlike Gamebryo 1.1.2's text: a pair costs two tuples of
+	// inline cost, and with both of the debug build's asserts (AnimOnly.exe
+	// 0x40A250, NiTArray.inl lines 58 and 86) only a body two pairs cheaper
+	// is expanded in NiGeometryData::GetViewerStrings's seventh Add and
+	// called in LODModel::AddGlowPassTexture's second
+	assert( maxSize_ > 0 );
 	if ( maxSize_ == maxSize )
 		return;
 
@@ -254,9 +253,9 @@ template <class T> void NiTArray<T>::SetSize( unsigned int maxSize_ ) {
 	maxSize = maxSize_;
 	T *pSaveBase = base;
 	base = new T[maxSize];
-	for ( i = 0; i < size; i++ ) {
+	assert( base );
+	for ( i = 0; i < size; i++ )
 		base[i] = pSaveBase[i];
-	}
 	delete [] pSaveBase;
 }
 
@@ -304,11 +303,16 @@ which for a smart pointer element is a compare with a null NiPointer.
 // FUNCTION: STBC 0x7E6700 ?SetAt@?$NiTArray@PAVNiAVObject@@@@QAEXIPAVNiAVObject@@@Z @netimmerse/NiNode
 // FUNCTION: STBC 0x7B38D0 ?SetAt@?$NiTArray@PAVNiForce@@@@QAEXIPAVNiForce@@@Z @netimmerse/NiPSysController
 template <class T> inline void NiTArray<T>::SetAt( unsigned int index, T element ) {
-	// NiTArray.inl's "uiIndex < m_uiMaxSize" assert is left out: it costs
-	// NiMaterialProperty's and NiTransparentProperty's GetViewerStrings
-	if ( index >= maxSize ) {
+	// RULE-EXCEPTION: R35, the early return has no braces, as in SetSize:
+	// with the debug build's assert (AnimOnly.exe 0x40A380, NiTArray.inl line
+	// 111) the braces' two tuples of inline cost lose
+	// NiMaterialProperty::GetViewerStrings and
+	// NiTransparentProperty::GetViewerStrings; the last test has none either:
+	// NiMultiTextureProperty's constructor expands the call for its glow
+	// alpha slot only at that cost
+	assert( index < maxSize );
+	if ( index >= maxSize )
 		return;
-	}
 
 	if ( index >= size ) {
 		size = index + 1;
@@ -319,9 +323,8 @@ template <class T> inline void NiTArray<T>::SetAt( unsigned int index, T element
 		if ( base[index] == T( 0 ) ) {
 			eSize++;
 		}
-	} else if ( base[index] != T( 0 ) ) {
+	} else if ( base[index] != T( 0 ) )
 		eSize--;
-	}
 	base[index] = element;
 }
 
@@ -330,33 +333,37 @@ template <class T> inline void NiTArray<T>::SetAt( unsigned int index, T element
 NiTArray::SetAtGrow
 
 Stores an element, growing the block first when the index is past its end.
+The int result is DamageTool.exe's (?SetAtGrow@?$NiTArray@PAD@@QAEHIPAD@Z);
+its conversion is one tuple of the inline cost.
 ================
 */
-// FUNCTION: STBC 0x7B35C0 ?SetAtGrow@?$NiTArray@H@@QAEIIH@Z @netimmerse/NiPSysController
-// FUNCTION: STBC 0x7B36B0 ?SetAtGrow@?$NiTArray@PAVNiTriShape@@@@QAEIIPAVNiTriShape@@@Z @netimmerse/NiPSysController
-// FUNCTION: STBC 0x7E5F40 ?SetAtGrow@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QAEIIV?$NiPointer@VNiAVObject@@@@@Z
-// FUNCTION: STBC 0x596470 ?SetAtGrow@?$NiTArray@PAVNiPoint3@@@@QAEIIPAVNiPoint3@@@Z @game/DamageableObject
-// FUNCTION: STBC 0x454850 ?SetAtGrow@?$NiTArray@V?$NiPointer@VNiImage@@@@@@QAEIIV?$NiPointer@VNiImage@@@@@Z @game/LODModel
-// FUNCTION: STBC 0x454A00 ?SetAtGrow@?$NiTArray@V?$NiPointer@VOBBForest@@@@@@QAEIIV?$NiPointer@VOBBForest@@@@@Z @game/LODModel
-// FUNCTION: STBC 0x454B70 ?SetAtGrow@?$NiTArray@PAVDamage@@@@QAEIIPAVDamage@@@Z @game/LODModel
-// FUNCTION: STBC 0x7BCB80 ?SetAtGrow@?$NiTArray@V?$NiPointer@VNiScreenPolygon@@@@@@QAEIIV?$NiPointer@VNiScreenPolygon@@@@@Z
-// FUNCTION: STBC 0x4B2270 ?SetAtGrow@?$NiTArray@V?$NiPointer@VMetaVolume@@@@@@QAEIIV?$NiPointer@VMetaVolume@@@@@Z @game/MetaVolume
-// FUNCTION: STBC 0x7C7420 ?SetAtGrow@?$NiTArray@PBVNiDDPixelDesc@@@@QAEIIPBVNiDDPixelDesc@@@Z @netimmerse/renderer/NiDDImage
-// FUNCTION: STBC 0x7E6560 ?SetAtGrow@?$NiTArray@PAVRecord@NiPick@@@@QAEIIPAVRecord@NiPick@@@Z @netimmerse/NiNode
-// FUNCTION: STBC 0x7A4DF0 ?SetAtGrow@?$NiTArray@V?$NiPointer@VNiKeyframeController@@@@@@QAEIIV?$NiPointer@VNiKeyframeController@@@@@Z @netimmerse/NiKeyframeManager
-// FUNCTION: STBC 0x803320 ?SetAtGrow@?$NiTArray@PAVMap@NiMultiTextureProperty@@@@QAEIIPAVMap@NiMultiTextureProperty@@@Z @netimmerse/NiMultiTextureProperty
-// FUNCTION: STBC 0x7DDDF0 ?SetAtGrow@?$NiTArray@PAD@@QAEIIPAD@Z @netimmerse/NiAVObject
-// FUNCTION: STBC 0x818DF0 ?SetAtGrow@?$NiTArray@PAVNiObject@@@@QAEIIPAVNiObject@@@Z @netimmerse/NiStream
-// FUNCTION: STBC 0x46C6F0 ?SetAtGrow@?$NiTArray@PAUTriCollection@@@@QAEIIPAUTriCollection@@@Z @game/OBBRoot
-// FUNCTION: STBC 0x6659A0 ?SetAtGrow@?$NiTArray@PAUBridgeTexture@@@@QAEIIPAUBridgeTexture@@@Z @game/BridgeObjectClass
-// FUNCTION: STBC 0x4470C0 ?SetAtGrow@?$NiTArray@PAVTGEventHandlerTable@@@@QAEIIPAVTGEventHandlerTable@@@Z @game/UtopiaModule
-// FUNCTION: STBC 0x72D050 ?SetAtGrow@?$NiTArray@V?$NiPointer@VNiTextureProperty@@@@@@QAEIIV?$NiPointer@VNiTextureProperty@@@@@Z @game/TGIconGroup
-// FUNCTION: STBC 0x4C48B0 ?SetAtGrow@?$NiTArray@PAVVertPool@@@@QAEIIPAVVertPool@@@Z @game/DamagePolygonizer
-// FUNCTION: STBC 0x4C49A0 ?SetAtGrow@?$NiTArray@PAVTriPool@@@@QAEIIPAVTriPool@@@Z @game/DamagePolygonizer
-template <class T> inline unsigned int NiTArray<T>::SetAtGrow( unsigned int index, T element ) {
-	if ( index >= maxSize ) {
+// FUNCTION: STBC 0x7B35C0 ?SetAtGrow@?$NiTArray@H@@QAEHIH@Z @netimmerse/NiPSysController
+// FUNCTION: STBC 0x7B36B0 ?SetAtGrow@?$NiTArray@PAVNiTriShape@@@@QAEHIPAVNiTriShape@@@Z @netimmerse/NiPSysController
+// FUNCTION: STBC 0x7E5F40 ?SetAtGrow@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QAEHIV?$NiPointer@VNiAVObject@@@@@Z
+// FUNCTION: STBC 0x596470 ?SetAtGrow@?$NiTArray@PAVNiPoint3@@@@QAEHIPAVNiPoint3@@@Z @game/DamageableObject
+// FUNCTION: STBC 0x454850 ?SetAtGrow@?$NiTArray@V?$NiPointer@VNiImage@@@@@@QAEHIV?$NiPointer@VNiImage@@@@@Z @game/LODModel
+// FUNCTION: STBC 0x454A00 ?SetAtGrow@?$NiTArray@V?$NiPointer@VOBBForest@@@@@@QAEHIV?$NiPointer@VOBBForest@@@@@Z @game/LODModel
+// FUNCTION: STBC 0x454B70 ?SetAtGrow@?$NiTArray@PAVDamage@@@@QAEHIPAVDamage@@@Z @game/LODModel
+// FUNCTION: STBC 0x7BCB80 ?SetAtGrow@?$NiTArray@V?$NiPointer@VNiScreenPolygon@@@@@@QAEHIV?$NiPointer@VNiScreenPolygon@@@@@Z
+// FUNCTION: STBC 0x4B2270 ?SetAtGrow@?$NiTArray@V?$NiPointer@VMetaVolume@@@@@@QAEHIV?$NiPointer@VMetaVolume@@@@@Z @game/MetaVolume
+// FUNCTION: STBC 0x7C7420 ?SetAtGrow@?$NiTArray@PBVNiDDPixelDesc@@@@QAEHIPBVNiDDPixelDesc@@@Z @netimmerse/renderer/NiDDImage
+// FUNCTION: STBC 0x7E6560 ?SetAtGrow@?$NiTArray@PAVRecord@NiPick@@@@QAEHIPAVRecord@NiPick@@@Z @netimmerse/NiNode
+// FUNCTION: STBC 0x7A4DF0 ?SetAtGrow@?$NiTArray@V?$NiPointer@VNiKeyframeController@@@@@@QAEHIV?$NiPointer@VNiKeyframeController@@@@@Z @netimmerse/NiKeyframeManager
+// FUNCTION: STBC 0x803320 ?SetAtGrow@?$NiTArray@PAVMap@NiMultiTextureProperty@@@@QAEHIPAVMap@NiMultiTextureProperty@@@Z @netimmerse/NiMultiTextureProperty
+// FUNCTION: STBC 0x7DDDF0 ?SetAtGrow@?$NiTArray@PAD@@QAEHIPAD@Z @netimmerse/NiAVObject
+// FUNCTION: STBC 0x818DF0 ?SetAtGrow@?$NiTArray@PAVNiObject@@@@QAEHIPAVNiObject@@@Z @netimmerse/NiStream
+// FUNCTION: STBC 0x46C6F0 ?SetAtGrow@?$NiTArray@PAUTriCollection@@@@QAEHIPAUTriCollection@@@Z @game/OBBRoot
+// FUNCTION: STBC 0x6659A0 ?SetAtGrow@?$NiTArray@PAUBridgeTexture@@@@QAEHIPAUBridgeTexture@@@Z @game/BridgeObjectClass
+// FUNCTION: STBC 0x4470C0 ?SetAtGrow@?$NiTArray@PAVTGEventHandlerTable@@@@QAEHIPAVTGEventHandlerTable@@@Z @game/UtopiaModule
+// FUNCTION: STBC 0x72D050 ?SetAtGrow@?$NiTArray@V?$NiPointer@VNiTextureProperty@@@@@@QAEHIV?$NiPointer@VNiTextureProperty@@@@@Z @game/TGIconGroup
+// FUNCTION: STBC 0x4C48B0 ?SetAtGrow@?$NiTArray@PAVVertPool@@@@QAEHIPAVVertPool@@@Z @game/DamagePolygonizer
+// FUNCTION: STBC 0x4C49A0 ?SetAtGrow@?$NiTArray@PAVTriPool@@@@QAEHIPAVTriPool@@@Z @game/DamagePolygonizer
+template <class T> inline int NiTArray<T>::SetAtGrow( unsigned int index, T element ) {
+	// RULE-EXCEPTION: R35, no braces, unlike Gamebryo 1.1.2's text: their two
+	// tuples of inline cost lose NiGeometryData::GetViewerStrings,
+	// NiRawImageData::GetViewerStrings and NiTextureEffect::GetViewerStrings
+	if ( index >= maxSize )
 		SetSize( index + growBy );
-	}
 	SetAt( index, element );
 	return index;
 }
@@ -418,18 +425,17 @@ the last slot is emptied.
 // FUNCTION: STBC 0x72CF40 ?RemoveAt@?$NiTArray@V?$NiPointer@VNiTextureProperty@@@@@@QAE?AV?$NiPointer@VNiTextureProperty@@@@I@Z @game/TGIconGroup
 // FUNCTION: STBC 0x812150 ?RemoveAt@?$NiTArray@PAVRecord@NiPick@@@@QAEPAVRecord@NiPick@@I@Z @netimmerse/NiPick
 template <class T> inline T NiTArray<T>::RemoveAt( unsigned int index ) {
-	if ( index >= size ) {
+	// RULE-EXCEPTION: R35, no braces, as in SetAt: the braces' six tuples of
+	// inline cost lose NiKeyframeManager::Sequence::~Sequence
+	if ( index >= size )
 		return T( 0 );
-	}
 
 	T element = base[index];
 	base[index] = T( 0 );
-	if ( element != T( 0 ) ) {
+	if ( element != T( 0 ) )
 		eSize--;
-	}
-	if ( index == size - 1 ) {
+	if ( index == size - 1 )
 		size--;
-	}
 	return element;
 }
 

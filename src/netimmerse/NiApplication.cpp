@@ -19,7 +19,7 @@
 #include "NiMain.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007b7ff0 _$E420
+// FUNCTION: STBC 0x007b7ff0 _$E424
 // FUNCTION: STBC 0x007b7f20 _$E17
 // FUNCTION: STBC 0x007b7f40 _$E15
 // FUNCTION: STBC 0x007b7f50 _$E23
@@ -41,7 +41,7 @@
 // FUNCTION: STBC 0x007b8060 _$E199
 // FUNCTION: STBC 0x007b8070 _$E206
 // FUNCTION: STBC 0x007b80a0 _$E117
-// FUNCTION: STBC 0x007b8110 _$E235
+// FUNCTION: STBC 0x007b8110 _$E239
 // FUNCTION: STBC 0x007b81b0 _$E122
 // FUNCTION: STBC 0x007b81d0 _$E127
 // FUNCTION: STBC 0x007b8220 _$E132
@@ -56,46 +56,46 @@
 // FUNCTION: STBC 0x007b83c0 _$E178
 // FUNCTION: STBC 0x007b83e0 _$E183
 // FUNCTION: STBC 0x007b83f0 _$E188
-// FUNCTION: STBC 0x007b8080 _$E259
-// FUNCTION: STBC 0x007b8090 _$E263
-// FUNCTION: STBC 0x007b80b0 _$E248
-// FUNCTION: STBC 0x007b80c0 _$E252
-// FUNCTION: STBC 0x007b80d0 _$E271
-// FUNCTION: STBC 0x007b80e0 _$E278
-// FUNCTION: STBC 0x007b80f0 _$E318
-// FUNCTION: STBC 0x007b8100 _$E324
-// FUNCTION: STBC 0x007b8120 _$E267
-// FUNCTION: STBC 0x007b8130 _$E282
-// FUNCTION: STBC 0x007b8140 _$E286
-// FUNCTION: STBC 0x007b8150 _$E290
-// FUNCTION: STBC 0x007b8160 _$E294
-// FUNCTION: STBC 0x007b8170 _$E298
-// FUNCTION: STBC 0x007b8180 _$E302
-// FUNCTION: STBC 0x007b8190 _$E306
-// FUNCTION: STBC 0x007b81a0 _$E310
-// FUNCTION: STBC 0x007b81c0 _$E314
-// FUNCTION: STBC 0x007b81e0 _$E328
-// FUNCTION: STBC 0x007b81f0 _$E332
-// FUNCTION: STBC 0x007b8200 _$E336
-// FUNCTION: STBC 0x007b8210 _$E340
-// FUNCTION: STBC 0x007b8230 _$E344
-// FUNCTION: STBC 0x007b8240 _$E348
-// FUNCTION: STBC 0x007b8250 _$E352
-// FUNCTION: STBC 0x007b8290 _$E356
-// FUNCTION: STBC 0x007b82b0 _$E360
-// FUNCTION: STBC 0x007b82c0 _$E364
-// FUNCTION: STBC 0x007b82e0 _$E368
-// FUNCTION: STBC 0x007b8300 _$E372
-// FUNCTION: STBC 0x007b8310 _$E376
-// FUNCTION: STBC 0x007b8340 _$E380
-// FUNCTION: STBC 0x007b8350 _$E384
-// FUNCTION: STBC 0x007b8360 _$E388
-// FUNCTION: STBC 0x007b8370 _$E392
-// FUNCTION: STBC 0x007b8380 _$E396
-// FUNCTION: STBC 0x007b8390 _$E400
-// FUNCTION: STBC 0x007b83a0 _$E404
-// FUNCTION: STBC 0x007b83b0 _$E408
-// FUNCTION: STBC 0x007b83d0 _$E412
+// FUNCTION: STBC 0x007b8080 _$E263
+// FUNCTION: STBC 0x007b8090 _$E267
+// FUNCTION: STBC 0x007b80b0 _$E252
+// FUNCTION: STBC 0x007b80c0 _$E256
+// FUNCTION: STBC 0x007b80d0 _$E275
+// FUNCTION: STBC 0x007b80e0 _$E282
+// FUNCTION: STBC 0x007b80f0 _$E322
+// FUNCTION: STBC 0x007b8100 _$E328
+// FUNCTION: STBC 0x007b8120 _$E271
+// FUNCTION: STBC 0x007b8130 _$E286
+// FUNCTION: STBC 0x007b8140 _$E290
+// FUNCTION: STBC 0x007b8150 _$E294
+// FUNCTION: STBC 0x007b8160 _$E298
+// FUNCTION: STBC 0x007b8170 _$E302
+// FUNCTION: STBC 0x007b8180 _$E306
+// FUNCTION: STBC 0x007b8190 _$E310
+// FUNCTION: STBC 0x007b81a0 _$E314
+// FUNCTION: STBC 0x007b81c0 _$E318
+// FUNCTION: STBC 0x007b81e0 _$E332
+// FUNCTION: STBC 0x007b81f0 _$E336
+// FUNCTION: STBC 0x007b8200 _$E340
+// FUNCTION: STBC 0x007b8210 _$E344
+// FUNCTION: STBC 0x007b8230 _$E348
+// FUNCTION: STBC 0x007b8240 _$E352
+// FUNCTION: STBC 0x007b8250 _$E356
+// FUNCTION: STBC 0x007b8290 _$E360
+// FUNCTION: STBC 0x007b82b0 _$E364
+// FUNCTION: STBC 0x007b82c0 _$E368
+// FUNCTION: STBC 0x007b82e0 _$E372
+// FUNCTION: STBC 0x007b8300 _$E376
+// FUNCTION: STBC 0x007b8310 _$E380
+// FUNCTION: STBC 0x007b8340 _$E384
+// FUNCTION: STBC 0x007b8350 _$E388
+// FUNCTION: STBC 0x007b8360 _$E392
+// FUNCTION: STBC 0x007b8370 _$E396
+// FUNCTION: STBC 0x007b8380 _$E400
+// FUNCTION: STBC 0x007b8390 _$E404
+// FUNCTION: STBC 0x007b83a0 _$E408
+// FUNCTION: STBC 0x007b83b0 _$E412
+// FUNCTION: STBC 0x007b83d0 _$E416
 
 // DATA: STBC 0x9A09CC
 bool NiApplication::unknown9A09CC;
@@ -271,7 +271,6 @@ is reported in a message box.
 ================
 */
 // FUNCTION: STBC 0x7B77B0
-// PARKED: inline budget and tail merge: retail expands all four renderer = 0 releases and shares one tail among them; this build calls NiObject::DecRefCount (0x40CFE0) out of line in the last (the invalid-type branch), so the three before keep a tail each
 bool NiApplication::CreateRenderer() {
 	// Gamebryo 1.1.2's NiApplication::CreateRenderer picks the window with an if/else
 	HWND window;
@@ -298,7 +297,11 @@ bool NiApplication::CreateRenderer() {
 			}
 			Ni3DDeviceDesc *device;
 			if ( hardware ) {
-				device = fullscreen ? NiD3DRender::GetDefaultFullscreenDeviceDesc() : NiD3DRender::GetDefaultWindowedDeviceDesc();
+				if ( fullscreen ) {
+					device = NiD3DRender::GetDefaultFullscreenDeviceDesc();
+				} else {
+					device = NiD3DRender::GetDefaultWindowedDeviceDesc();
+				}
 			} else {
 				device = NiD3DRender::GetDefaultSoftwareDeviceDesc();
 			}
@@ -342,11 +345,12 @@ bool NiApplication::CreateRenderer() {
 		renderer = 0;
 	}
 
-	if ( !renderer ) {
+	NiRender *render = renderer;
+	if ( !render ) {
 		NiMessageBox( errorText, "Renderer Creation Failure" );
 		return false;
 	}
-	NiImage::AddRendererToPreloadList( renderer );
+	NiImage::AddRendererToPreloadList( render );
 	renderer->SetBackgroundColor( backgroundColor );
 	return true;
 }

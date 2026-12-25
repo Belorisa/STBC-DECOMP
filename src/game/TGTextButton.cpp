@@ -534,7 +534,6 @@ the rest, their textures repeated to keep the icons' scale.
 ================
 */
 // FUNCTION: STBC 0x0073b440
-// PARKED: complete; the bottom edge's x is stored after the argument pushes in retail, before them here
 void TGTextButton::WrapFrame( void ) {
 	TGIconGroup *iconGroup = g_kIconManager.GetIconGroup( iconGroupName );
 	if ( iconGroup == NULL ) {
@@ -562,23 +561,23 @@ void TGTextButton::WrapFrame( void ) {
 	TGRect bottomLeft( bounds.left, bounds.GetBottom() - height, width, height );
 	AddFramePoly( FRAME_BOTTOM_LEFT, &bottomLeft, true );
 
-	height = topLeft.GetBottom() - topLeft.GetTop();
-	TGRect top( topLeft.GetRight(), bounds.top, topRight.GetLeft() - topLeft.GetRight(), height );
+	height = topLeft.GetBottom() - topLeft.top;
+	TGRect top( topLeft.GetRight(), bounds.top, topRight.left - topLeft.GetRight(), height );
 	AddFramePoly( FRAME_TOP, &top, false );
 
-	height = bottomLeft.GetBottom() - bottomLeft.GetTop();
-	TGRect bottom( bottomLeft.GetRight(), bounds.GetBottom() - height, bottomRight.GetLeft() - bottomLeft.GetRight(), height );
+	height = bottomLeft.GetBottom() - bottomLeft.top;
+	TGRect bottom( bottomLeft.GetRight(), bounds.GetBottom() - height, bottomRight.left - bottomLeft.GetRight(), height );
 	AddFramePoly( FRAME_BOTTOM, &bottom, false );
 
-	width = topLeft.GetRight() - topLeft.GetLeft();
-	TGRect left( bounds.left, topLeft.GetBottom(), width, bottomLeft.GetTop() - topLeft.GetBottom() );
+	width = topLeft.GetRight() - topLeft.left;
+	TGRect left( bounds.left, topLeft.GetBottom(), width, bottomLeft.top - topLeft.GetBottom() );
 	AddFramePoly( FRAME_LEFT, &left, false );
 
-	width = topRight.GetRight() - topRight.GetLeft();
-	TGRect right( bounds.GetRight() - width, topRight.GetBottom(), width, bottomRight.GetTop() - topRight.GetBottom() );
+	width = topRight.GetRight() - topRight.left;
+	TGRect right( bounds.GetRight() - width, topRight.GetBottom(), width, bottomRight.top - topRight.GetBottom() );
 	AddFramePoly( FRAME_RIGHT, &right, false );
 
-	TGRect middle( topLeft.GetRight(), topLeft.GetBottom(), bottomRight.GetLeft() - bottomLeft.GetRight(), bottomRight.GetTop() - topLeft.GetBottom() );
+	TGRect middle( topLeft.GetRight(), topLeft.GetBottom(), bottomRight.left - bottomLeft.GetRight(), bottomRight.top - topLeft.GetBottom() );
 	AddFramePoly( FRAME_MIDDLE, &middle, false );
 
 	innerRect = middle;
@@ -594,7 +593,6 @@ clipped where it runs past the frame.
 ================
 */
 // FUNCTION: STBC 0x0073b8c0
-// PARKED: complete; the top edge's first argument is stored before the rectangle's address load in retail, after it here
 void TGTextButton::TileFrame( void ) {
 	TGIconGroup *iconGroup = g_kIconManager.GetIconGroup( iconGroupName );
 	if ( iconGroup == NULL ) {
@@ -629,7 +627,7 @@ void TGTextButton::TileFrame( void ) {
 	TGIconPoly *poly;
 
 	width = iconGroup->GetIconScreenWidth( iconNum + FRAME_TOP ) * iconScale;
-	height = topLeft.GetBottom() - topLeft.GetTop();
+	height = topLeft.GetBottom() - topLeft.top;
 	TGRect top( topLeft.GetRight(), bounds.top, width, height );
 	while ( top.left < topRight.left ) {
 		poly = AddFramePoly( FRAME_TOP, &top, true );
@@ -644,7 +642,7 @@ void TGTextButton::TileFrame( void ) {
 	}
 
 	width = iconGroup->GetIconScreenWidth( iconNum + FRAME_BOTTOM ) * iconScale;
-	height = bottomLeft.GetBottom() - bottomLeft.GetTop();
+	height = bottomLeft.GetBottom() - bottomLeft.top;
 	TGRect bottom( bottomLeft.GetRight(), bounds.GetBottom() - height, width, height );
 	while ( bottom.left < bottomRight.left ) {
 		poly = AddFramePoly( FRAME_BOTTOM, &bottom, true );
@@ -659,7 +657,7 @@ void TGTextButton::TileFrame( void ) {
 	}
 
 	height = iconGroup->GetIconScreenHeight( iconNum + FRAME_LEFT ) * iconScale;
-	width = topLeft.GetRight() - topLeft.GetLeft();
+	width = topLeft.GetRight() - topLeft.left;
 	TGRect left( bounds.left, topLeft.GetBottom(), width, height );
 	while ( left.top < bottomLeft.top ) {
 		poly = AddFramePoly( FRAME_LEFT, &left, true );
@@ -674,7 +672,7 @@ void TGTextButton::TileFrame( void ) {
 	}
 
 	height = iconGroup->GetIconScreenHeight( iconNum + FRAME_RIGHT ) * iconScale;
-	width = topRight.GetRight() - topRight.GetLeft();
+	width = topRight.GetRight() - topRight.left;
 	TGRect right( bounds.GetRight() - width, topRight.GetBottom(), width, height );
 	while ( right.top < bottomRight.top ) {
 		poly = AddFramePoly( FRAME_RIGHT, &right, true );
@@ -732,7 +730,6 @@ the rest.
 ================
 */
 // FUNCTION: STBC 0x0073c050
-// PARKED: complete; the bottom edge's x is stored after the argument pushes in retail, before them here
 void TGTextButton::StretchFrame( void ) {
 	TGIconGroup *iconGroup = g_kIconManager.GetIconGroup( iconGroupName );
 	if ( iconGroup == NULL ) {
@@ -760,23 +757,23 @@ void TGTextButton::StretchFrame( void ) {
 	TGRect bottomLeft( bounds.left, bounds.GetBottom() - height, width, height );
 	AddFramePoly( FRAME_BOTTOM_LEFT, &bottomLeft, true );
 
-	height = topLeft.GetBottom() - topLeft.GetTop();
-	TGRect top( topLeft.GetRight(), bounds.top, topRight.GetLeft() - topLeft.GetRight(), height );
+	height = topLeft.GetBottom() - topLeft.top;
+	TGRect top( topLeft.GetRight(), bounds.top, topRight.left - topLeft.GetRight(), height );
 	AddFramePoly( FRAME_TOP, &top, true );
 
-	height = bottomLeft.GetBottom() - bottomLeft.GetTop();
-	TGRect bottom( bottomLeft.GetRight(), bounds.GetBottom() - height, bottomRight.GetLeft() - bottomLeft.GetRight(), height );
+	height = bottomLeft.GetBottom() - bottomLeft.top;
+	TGRect bottom( bottomLeft.GetRight(), bounds.GetBottom() - height, bottomRight.left - bottomLeft.GetRight(), height );
 	AddFramePoly( FRAME_BOTTOM, &bottom, true );
 
-	width = topLeft.GetRight() - topLeft.GetLeft();
-	TGRect left( bounds.left, topLeft.GetBottom(), width, bottomLeft.GetTop() - topLeft.GetBottom() );
+	width = topLeft.GetRight() - topLeft.left;
+	TGRect left( bounds.left, topLeft.GetBottom(), width, bottomLeft.top - topLeft.GetBottom() );
 	AddFramePoly( FRAME_LEFT, &left, true );
 
-	width = topRight.GetRight() - topRight.GetLeft();
-	TGRect right( bounds.GetRight() - width, topRight.GetBottom(), width, bottomRight.GetTop() - topRight.GetBottom() );
+	width = topRight.GetRight() - topRight.left;
+	TGRect right( bounds.GetRight() - width, topRight.GetBottom(), width, bottomRight.top - topRight.GetBottom() );
 	AddFramePoly( FRAME_RIGHT, &right, true );
 
-	TGRect middle( topLeft.GetRight(), topLeft.GetBottom(), bottomRight.GetLeft() - bottomLeft.GetRight(), bottomRight.GetTop() - topRight.GetBottom() );
+	TGRect middle( topLeft.GetRight(), topLeft.GetBottom(), bottomRight.left - bottomLeft.GetRight(), bottomRight.top - topRight.GetBottom() );
 	AddFramePoly( FRAME_MIDDLE, &middle, true );
 
 	innerRect = middle;
@@ -792,8 +789,8 @@ to keep the icon's scale.
 ================
 */
 // FUNCTION: STBC 0x0073c4d0
-// PARKED: complete; register and slot residue: the frame icon sum's registers (eax/ecx swapped), the sum stored in the rect argument's slot in retail, and the repeat and size locals in swapped slots
 TGIconPoly *TGTextButton::AddFramePoly( int iconNum, TGRect *rect, bool stretch ) {
+	// MATCH-PENDING: R17, exact only through the invented TGIconPoly::GetBatch (TGIconPoly.h): only the registers show the accessor
 	TGRect clipRect;
 	GetClipRect( &clipRect );
 	int within = clipRect.GetContainment( rect );
@@ -802,8 +799,8 @@ TGIconPoly *TGTextButton::AddFramePoly( int iconNum, TGRect *rect, bool stretch 
 	}
 
 	// The number comes relative to the frame's first icon for the state.
-	iconNum += GetFrameIconNum();
-	TGIconPoly *poly = g_kIconManager.CreateIconPoly( GetBatches(), iconGroupName, iconNum, rect, NULL, 0 );
+	int frameIcon = GetFrameIconNum() + iconNum;
+	TGIconPoly *poly = g_kIconManager.CreateIconPoly( GetBatches(), iconGroupName, frameIcon, rect, NULL, 0 );
 	if ( poly == NULL ) {
 		return NULL;
 	}
@@ -811,8 +808,8 @@ TGIconPoly *TGTextButton::AddFramePoly( int iconNum, TGRect *rect, bool stretch 
 
 	if ( !stretch ) {
 		TGIconGroup *iconGroup = g_kIconManager.GetIconGroup( iconGroupName );
-		float iconWidth = iconGroup->GetIconScreenWidth( iconNum ) * iconScale;
-		float iconHeight = iconGroup->GetIconScreenHeight( iconNum ) * iconScale;
+		float iconWidth = iconGroup->GetIconScreenWidth( frameIcon ) * iconScale;
+		float iconHeight = iconGroup->GetIconScreenHeight( frameIcon ) * iconScale;
 		float repeatU = ( rect->GetRight() - rect->left ) / iconWidth;
 		float repeatV = ( rect->GetBottom() - rect->top ) / iconHeight;
 
@@ -821,7 +818,7 @@ TGIconPoly *TGTextButton::AddFramePoly( int iconNum, TGRect *rect, bool stretch 
 		float sizeV = coords[2].y - coords[0].y;
 		coords[1].x = coords[0].x = coords[0].x + sizeU * repeatU;
 		coords[3].y = coords[0].y = coords[0].y + sizeV * repeatV;
-		poly->batch->shape->GetShapeData()->IncRevisionID();
+		poly->TexturesChanged();
 	}
 
 	if ( within == PARTIALLY_WITHIN_RECT ) {

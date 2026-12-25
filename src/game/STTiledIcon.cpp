@@ -327,8 +327,8 @@ tile size, to the tile number without.
 ================
 */
 // FUNCTION: STBC 0x0053a930
-// PARKED: register: the final TexturesChanged reloads the poly's batch into ecx, retail eax (one temp of the inline IncRevisionID chain; c2trace --regs gives the rest retail's registers)
 void STTiledIcon::Layout( void ) {
+	// MATCH-PENDING: R17, exact only through the invented TGIconPoly::GetBatch (TGIconPoly.h): only the registers show the accessor
 	TGIcon::Layout();
 	TGIconPoly *poly = GetIconPoly();
 	if ( poly != NULL ) {
@@ -339,7 +339,7 @@ void STTiledIcon::Layout( void ) {
 		if ( IsTiling( DIRECTION_X ) == true ) {
 			if ( IsTileSize( DIRECTION_X ) == true ) {
 				float iconWidth = iconGroup->GetIconScreenWidth( GetIconNum() );
-				float repeatU = ( rect.GetRight() - rect.GetLeft() ) / iconWidth;
+				float repeatU = ( rect.GetRight() - rect.left ) / iconWidth;
 				float sizeU = coords[2].x - coords[0].x;
 				// The repeat less the span, times the span: what the right edge moves by.
 				float extraU = ( repeatU - sizeU ) * sizeU;
@@ -353,7 +353,7 @@ void STTiledIcon::Layout( void ) {
 		if ( IsTiling( DIRECTION_Y ) == true ) {
 			if ( IsTileSize( DIRECTION_Y ) == true ) {
 				float iconHeight = iconGroup->GetIconScreenHeight( GetIconNum() );
-				float repeatV = ( rect.GetBottom() - rect.GetTop() ) / iconHeight;
+				float repeatV = ( rect.GetBottom() - rect.top ) / iconHeight;
 				float sizeV = coords[2].y - coords[0].y;
 				float extraV = ( repeatV - sizeV ) * sizeV;
 				coords[1].y += extraV;

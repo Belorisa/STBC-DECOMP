@@ -248,17 +248,21 @@ centred on the box.
 ================
 */
 // FUNCTION: STBC 0x0051c340
-// PARKED: frame residue: retail keeps the two scales in swapped stack slots (the width's above the height's); separate float locals let the divisions sink past the box's resize
 void STCheckbox::Resize( float width, float height, bool layout ) {
 	TGIcon *box = TGIcon::Cast( GetNthChild( STCHECKBOX_BOX ) );
 	TGIcon *checkmark = TGIcon::Cast( GetNthChild( STCHECKBOX_CHECKMARK ) );
 	box->SizeToArtwork( false );
 	checkmark->SizeToArtwork( false );
-	NiPoint2 scale( width / box->GetWidth(), height / box->GetHeight() );
+	float scaleX = width / box->GetWidth();
+	float scaleY = height / box->GetHeight();
 	box->Resize( width, height, false );
-	checkmark->Resize( checkmark->GetWidth() * scale.x, checkmark->GetHeight() * scale.y, false );
-	checkmark->SetPosition( ( box->GetWidth() - checkmark->GetWidth() ) * 0.5f + box->GetLeft(),
-							( box->GetHeight() - checkmark->GetHeight() ) * 0.5f + box->GetTop(), false );
+	checkmark->Resize( checkmark->GetWidth() * scaleX, checkmark->GetHeight() * scaleY, false );
+	// MATCH-PENDING: R17, the position is named in two locals: only the schedule shows them (the vtable load of the last SetPosition; written in the call 97.9)
+	float x = ( box->GetWidth() - checkmark->GetWidth() ) * 0.5f;
+	x += box->GetLeft();
+	float y = ( box->GetHeight() - checkmark->GetHeight() ) * 0.5f;
+	y += box->GetTop();
+	checkmark->SetPosition( x, y, false );
 	TGUIObject::Resize( width, height, false );
 	if ( layout == true ) {
 		Layout();

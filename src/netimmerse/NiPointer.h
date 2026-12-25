@@ -167,23 +167,13 @@ protected:
 NiPointer::operator=
 
 Releases the old object and takes a reference to the new one. The
-reference is taken through the argument, not the member, though the SDK's
-debug NetImmerse 3.1 takes it through the member (AnimOnly.exe 0x491790,
-0x4910E0 and 46 more copies, byte-identical at /Od only in that form) and so
-does Gamebryo's text. Out of line both forms compile alike (0x46C4E0,
-0x4E1230 decide nothing); inline the member form costs 97 against 91, and
-retail's budgets need 91: SetClass's constructor and destructor (0x40D150,
-0x40DC00), NiFrameRate's constructor, Init, Shutdown and Update (0x7BB440,
-0x7BB7C0, 0x7BB9A0, 0x7BC5D0), DDDeviceObject::Create (0x7C7F80),
-DDFramebuffer::UseAppBuffers (0x7CA640), NiPropertyState::Reset (0x8205B0),
-NiMultiTextureProperty::LoadBinary (0x8029D0), CombineControllers (0x7A2690),
-MetaSurfacePolygonizer::SetUpSceneGraph (0x4B8EB0) and the copies 0x417270
-and 0x7CAF80, each already written as its debug copy where one exists. The
-member form matches NiRender::NiRender (0x7E2C40), LensFlare::UnSerialize,
-NiBezierRectangle::IsSideSegmentSplit, NiParticleSystemController::LinkObject and
-NiKeyframeManager::LinkObject's debug spelling instead.
+reference is taken through the member, as the SDK's debug NetImmerse 3.1
+does (AnimOnly.exe 0x491790, 0x4910E0 and 46 more copies, byte-identical at
+/Od only in that form) and Gamebryo 1.1.2's NiSmartPointer.h.
 ================
 */
+// RULE-EXCEPTION: R35, the inner tests have no braces, as in Gamebryo 1.1.2's
+// NiSmartPointer.h: the braces add four tuples to its inline cost (97 for 93)
 // FUNCTION: STBC 0x7BCE00 ??4?$NiPointer@VNiScreenPolygon@@@@QAEAAV0@ABV0@@Z @netimmerse/NiFrameRate
 // FUNCTION: STBC 0x7DB910 ??4?$NiPointer@VNiExtraData@@@@QAEAAV0@PAVNiExtraData@@@Z
 // FUNCTION: STBC 0x7AE690 ??4?$NiPointer@VNiPosData@@@@QAEAAV0@PAVNiPosData@@@Z @netimmerse/NiPathController
@@ -209,13 +199,11 @@ NiKeyframeManager::LinkObject's debug spelling instead.
 // FUNCTION: STBC 0x4E1320 ??4?$NiPointer@VNiPropertyState@@@@QAEAAV0@PAVNiPropertyState@@@Z @game/Glow
 template <class T> inline NiPointer<T> &NiPointer<T>::operator=( T *object_ ) {
 	if ( object != object_ ) {
-		if ( object ) {
+		if ( object )
 			object->DecRefCount();
-		}
 		object = object_;
-		if ( object_ ) {
-			object_->IncRefCount();
-		}
+		if ( object )
+			object->IncRefCount();
 	}
 	return *this;
 }
@@ -228,6 +216,9 @@ Reads ptr.object at each use: DDFramebuffer's constructor (0x7C9CE0)
 reloads it after the old object's release.
 ================
 */
+// RULE-EXCEPTION: R35, the inner tests have no braces, as in Gamebryo 1.1.2's
+// NiSmartPointer.h: the braces' four tuples of inline cost keep the assignment
+// out of line in ~NiCamera's RemoveAll (0x7E7DB0), where retail expands it
 // FUNCTION: STBC 0x7A5660 ??4?$NiPointer@VNiKeyframeController@@@@QAEAAV0@ABV0@@Z @netimmerse/NiKeyframeManager
 // FUNCTION: STBC 0x7E6520 ??4?$NiPointer@VNiAVObject@@@@QAEAAV0@ABV0@@Z @netimmerse/NiNode
 // FUNCTION: STBC 0x4B2590 ??4?$NiPointer@VMetaVolume@@@@QAEAAV0@ABV0@@Z @game/MetaVolume
@@ -237,13 +228,11 @@ reloads it after the old object's release.
 // FUNCTION: STBC 0x4549C0 ??4?$NiPointer@VOBBForest@@@@QAEAAV0@ABV0@@Z @game/LODModel
 template <class T> inline NiPointer<T> &NiPointer<T>::operator=( const NiPointer &ptr ) {
 	if ( object != ptr.object ) {
-		if ( object ) {
+		if ( object )
 			object->DecRefCount();
-		}
 		object = ptr.object;
-		if ( object ) {
+		if ( object )
 			object->IncRefCount();
-		}
 	}
 	return *this;
 }

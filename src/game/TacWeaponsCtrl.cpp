@@ -50,8 +50,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0054ab50 _$E543
-// FUNCTION: STBC 0x0054ab70 _$E542
+// FUNCTION: STBC 0x0054ab50 _$E542
+// FUNCTION: STBC 0x0054ab70 _$E541
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x005479b0 _$E40
@@ -82,144 +82,145 @@
 // FUNCTION: STBC 0x0054a110 _$E201
 // FUNCTION: STBC 0x0054a3f0 _$E209
 // FUNCTION: STBC 0x0054a400 _$E208
-// FUNCTION: STBC 0x0054a450 _$E389
-// FUNCTION: STBC 0x0054a460 _$E388
-// FUNCTION: STBC 0x0054a470 _$E393
-// FUNCTION: STBC 0x0054a480 _$E392
+// FUNCTION: STBC 0x0054a450 _$E388
+// FUNCTION: STBC 0x0054a460 _$E387
+// FUNCTION: STBC 0x0054a470 _$E392
+// FUNCTION: STBC 0x0054a480 _$E391
 // FUNCTION: STBC 0x0054a490 _$E112
 // FUNCTION: STBC 0x0054a4a0 _$E111
-// FUNCTION: STBC 0x0054a4b0 _$E276
-// FUNCTION: STBC 0x0054a4c0 _$E275
-// FUNCTION: STBC 0x0054a4d0 _$E280
-// FUNCTION: STBC 0x0054a4e0 _$E279
-// FUNCTION: STBC 0x0054a4f0 _$E284
-// FUNCTION: STBC 0x0054a500 _$E283
-// FUNCTION: STBC 0x0054a510 _$E291
-// FUNCTION: STBC 0x0054a520 _$E290
-// FUNCTION: STBC 0x0054a530 _$E295
-// FUNCTION: STBC 0x0054a540 _$E294
-// FUNCTION: STBC 0x0054a550 _$E301
-// FUNCTION: STBC 0x0054a560 _$E300
-// FUNCTION: STBC 0x0054a570 _$E310
-// FUNCTION: STBC 0x0054a580 _$E309
-// FUNCTION: STBC 0x0054a590 _$E314
-// FUNCTION: STBC 0x0054a5a0 _$E313
-// FUNCTION: STBC 0x0054a5b0 _$E397
-// FUNCTION: STBC 0x0054a5c0 _$E396
-// FUNCTION: STBC 0x0054a5d0 _$E401
-// FUNCTION: STBC 0x0054a5e0 _$E400
-// FUNCTION: STBC 0x0054a5f0 _$E405
-// FUNCTION: STBC 0x0054a600 _$E404
-// FUNCTION: STBC 0x0054a610 _$E409
-// FUNCTION: STBC 0x0054a620 _$E408
-// FUNCTION: STBC 0x0054a630 _$E356
-// FUNCTION: STBC 0x0054a640 _$E355
-// FUNCTION: STBC 0x0054a650 _$E413
-// FUNCTION: STBC 0x0054a660 _$E412
-// FUNCTION: STBC 0x0054a670 _$E417
-// FUNCTION: STBC 0x0054a680 _$E416
-// FUNCTION: STBC 0x0054a690 _$E421
-// FUNCTION: STBC 0x0054a6a0 _$E420
+// FUNCTION: STBC 0x0054a4b0 _$E275
+// FUNCTION: STBC 0x0054a4c0 _$E274
+// FUNCTION: STBC 0x0054a4d0 _$E279
+// FUNCTION: STBC 0x0054a4e0 _$E278
+// FUNCTION: STBC 0x0054a4f0 _$E283
+// FUNCTION: STBC 0x0054a500 _$E282
+// FUNCTION: STBC 0x0054a510 _$E290
+// FUNCTION: STBC 0x0054a520 _$E289
+// FUNCTION: STBC 0x0054a530 _$E294
+// FUNCTION: STBC 0x0054a540 _$E293
+// FUNCTION: STBC 0x0054a550 _$E300
+// FUNCTION: STBC 0x0054a560 _$E299
+// FUNCTION: STBC 0x0054a570 _$E309
+// FUNCTION: STBC 0x0054a580 _$E308
+// FUNCTION: STBC 0x0054a590 _$E313
+// FUNCTION: STBC 0x0054a5a0 _$E312
+// FUNCTION: STBC 0x0054a5b0 _$E396
+// FUNCTION: STBC 0x0054a5c0 _$E395
+// FUNCTION: STBC 0x0054a5d0 _$E400
+// FUNCTION: STBC 0x0054a5e0 _$E399
+// FUNCTION: STBC 0x0054a5f0 _$E404
+// FUNCTION: STBC 0x0054a600 _$E403
+// FUNCTION: STBC 0x0054a610 _$E408
+// FUNCTION: STBC 0x0054a620 _$E407
+// FUNCTION: STBC 0x0054a630 _$E355
+// FUNCTION: STBC 0x0054a640 _$E354
+// FUNCTION: STBC 0x0054a650 _$E412
+// FUNCTION: STBC 0x0054a660 _$E411
+// FUNCTION: STBC 0x0054a670 _$E416
+// FUNCTION: STBC 0x0054a680 _$E415
+// FUNCTION: STBC 0x0054a690 _$E420
+// FUNCTION: STBC 0x0054a6a0 _$E419
 // FUNCTION: STBC 0x0054a6b0 _$E117
 // FUNCTION: STBC 0x0054a6c0 _$E116
-// FUNCTION: STBC 0x0054a6d0 _$E425
-// FUNCTION: STBC 0x0054a6e0 _$E424
+// FUNCTION: STBC 0x0054a6d0 _$E424
+// FUNCTION: STBC 0x0054a6e0 _$E423
 // FUNCTION: STBC 0x0054a6f0 _$E122
 // FUNCTION: STBC 0x0054a700 _$E121
-// FUNCTION: STBC 0x0054a710 _$E429
-// FUNCTION: STBC 0x0054a720 _$E428
-// FUNCTION: STBC 0x0054a730 _$E433
-// FUNCTION: STBC 0x0054a740 _$E432
-// FUNCTION: STBC 0x0054a750 _$E437
-// FUNCTION: STBC 0x0054a760 _$E436
-// FUNCTION: STBC 0x0054a770 _$E441
-// FUNCTION: STBC 0x0054a780 _$E440
+// FUNCTION: STBC 0x0054a710 _$E428
+// FUNCTION: STBC 0x0054a720 _$E427
+// FUNCTION: STBC 0x0054a730 _$E432
+// FUNCTION: STBC 0x0054a740 _$E431
+// FUNCTION: STBC 0x0054a750 _$E436
+// FUNCTION: STBC 0x0054a760 _$E435
+// FUNCTION: STBC 0x0054a770 _$E440
+// FUNCTION: STBC 0x0054a780 _$E439
 // FUNCTION: STBC 0x0054a790 _$E131
 // FUNCTION: STBC 0x0054a7a0 _$E130
-// FUNCTION: STBC 0x0054a7b0 _$E445
-// FUNCTION: STBC 0x0054a7c0 _$E444
-// FUNCTION: STBC 0x0054a7d0 _$E449
-// FUNCTION: STBC 0x0054a7e0 _$E448
-// FUNCTION: STBC 0x0054a7f0 _$E453
-// FUNCTION: STBC 0x0054a800 _$E452
+// FUNCTION: STBC 0x0054a7b0 _$E444
+// FUNCTION: STBC 0x0054a7c0 _$E443
+// FUNCTION: STBC 0x0054a7d0 _$E448
+// FUNCTION: STBC 0x0054a7e0 _$E447
+// FUNCTION: STBC 0x0054a7f0 _$E452
+// FUNCTION: STBC 0x0054a800 _$E451
 // FUNCTION: STBC 0x0054a810 _$E137
 // FUNCTION: STBC 0x0054a820 _$E136
 // FUNCTION: STBC 0x0054a830 _$E142
 // FUNCTION: STBC 0x0054a840 _$E141
 // FUNCTION: STBC 0x0054a850 _$E152
 // FUNCTION: STBC 0x0054a860 _$E151
-// FUNCTION: STBC 0x0054a870 _$E457
-// FUNCTION: STBC 0x0054a880 _$E456
+// FUNCTION: STBC 0x0054a870 _$E456
+// FUNCTION: STBC 0x0054a880 _$E455
 // FUNCTION: STBC 0x0054a890 _$E157
 // FUNCTION: STBC 0x0054a8a0 _$E156
-// FUNCTION: STBC 0x0054a8b0 _$E461
-// FUNCTION: STBC 0x0054a8c0 _$E460
-// FUNCTION: STBC 0x0054a8d0 _$E465
-// FUNCTION: STBC 0x0054a8e0 _$E464
+// FUNCTION: STBC 0x0054a8b0 _$E460
+// FUNCTION: STBC 0x0054a8c0 _$E459
+// FUNCTION: STBC 0x0054a8d0 _$E464
+// FUNCTION: STBC 0x0054a8e0 _$E463
 // FUNCTION: STBC 0x0054a8f0 _$E162
 // FUNCTION: STBC 0x0054a900 _$E161
-// FUNCTION: STBC 0x0054a910 _$E469
-// FUNCTION: STBC 0x0054a920 _$E468
+// FUNCTION: STBC 0x0054a910 _$E468
+// FUNCTION: STBC 0x0054a920 _$E467
 // FUNCTION: STBC 0x0054a930 _$E147
 // FUNCTION: STBC 0x0054a940 _$E146
-// FUNCTION: STBC 0x0054a950 _$E473
-// FUNCTION: STBC 0x0054a960 _$E472
-// FUNCTION: STBC 0x0054a970 _$E477
-// FUNCTION: STBC 0x0054a980 _$E476
+// FUNCTION: STBC 0x0054a950 _$E472
+// FUNCTION: STBC 0x0054a960 _$E471
+// FUNCTION: STBC 0x0054a970 _$E476
+// FUNCTION: STBC 0x0054a980 _$E475
 // FUNCTION: STBC 0x0054a990 _$E167
 // FUNCTION: STBC 0x0054a9a0 _$E166
 // FUNCTION: STBC 0x0054a9b0 _$E172
 // FUNCTION: STBC 0x0054a9c0 _$E171
-// FUNCTION: STBC 0x0054a9d0 _$E481
-// FUNCTION: STBC 0x0054a9e0 _$E480
-// FUNCTION: STBC 0x0054a9f0 _$E485
-// FUNCTION: STBC 0x0054aa00 _$E484
-// FUNCTION: STBC 0x0054aa10 _$E489
-// FUNCTION: STBC 0x0054aa20 _$E488
-// FUNCTION: STBC 0x0054aa30 _$E493
-// FUNCTION: STBC 0x0054aa40 _$E492
-// FUNCTION: STBC 0x0054aa50 _$E497
-// FUNCTION: STBC 0x0054aa60 _$E496
-// FUNCTION: STBC 0x0054aa70 _$E501
-// FUNCTION: STBC 0x0054aa80 _$E500
-// FUNCTION: STBC 0x0054aa90 _$E505
-// FUNCTION: STBC 0x0054aaa0 _$E504
-// FUNCTION: STBC 0x0054aab0 _$E509
-// FUNCTION: STBC 0x0054aac0 _$E508
+// FUNCTION: STBC 0x0054a9d0 _$E480
+// FUNCTION: STBC 0x0054a9e0 _$E479
+// FUNCTION: STBC 0x0054a9f0 _$E484
+// FUNCTION: STBC 0x0054aa00 _$E483
+// FUNCTION: STBC 0x0054aa10 _$E488
+// FUNCTION: STBC 0x0054aa20 _$E487
+// FUNCTION: STBC 0x0054aa30 _$E492
+// FUNCTION: STBC 0x0054aa40 _$E491
+// FUNCTION: STBC 0x0054aa50 _$E496
+// FUNCTION: STBC 0x0054aa60 _$E495
+// FUNCTION: STBC 0x0054aa70 _$E500
+// FUNCTION: STBC 0x0054aa80 _$E499
+// FUNCTION: STBC 0x0054aa90 _$E504
+// FUNCTION: STBC 0x0054aaa0 _$E503
+// FUNCTION: STBC 0x0054aab0 _$E508
+// FUNCTION: STBC 0x0054aac0 _$E507
 // FUNCTION: STBC 0x0054aad0 _$E177
 // FUNCTION: STBC 0x0054aae0 _$E176
-// FUNCTION: STBC 0x0054aaf0 _$E513
-// FUNCTION: STBC 0x0054ab00 _$E512
+// FUNCTION: STBC 0x0054aaf0 _$E512
+// FUNCTION: STBC 0x0054ab00 _$E511
 // FUNCTION: STBC 0x0054ab10 _$E182
 // FUNCTION: STBC 0x0054ab20 _$E181
 // FUNCTION: STBC 0x0054ab30 _$E187
 // FUNCTION: STBC 0x0054ab40 _$E186
-// FUNCTION: STBC 0x0054ab80 _$E517
-// FUNCTION: STBC 0x0054ab90 _$E516
-// FUNCTION: STBC 0x0054aba0 _$E522
-// FUNCTION: STBC 0x0054abb0 _$E521
-// FUNCTION: STBC 0x0054abc0 _$E526
-// FUNCTION: STBC 0x0054abd0 _$E525
+// FUNCTION: STBC 0x0054ab80 _$E516
+// FUNCTION: STBC 0x0054ab90 _$E515
+// FUNCTION: STBC 0x0054aba0 _$E521
+// FUNCTION: STBC 0x0054abb0 _$E520
+// FUNCTION: STBC 0x0054abc0 _$E525
+// FUNCTION: STBC 0x0054abd0 _$E524
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00547930 _$E373
-// FUNCTION: STBC 0x00547940 _$E370
-// FUNCTION: STBC 0x00547950 _$E372
-// FUNCTION: STBC 0x00547960 _$E371
-// FUNCTION: STBC 0x00547970 _$E379
-// FUNCTION: STBC 0x00547980 _$E376
-// FUNCTION: STBC 0x00547990 _$E378
-// FUNCTION: STBC 0x005479a0 _$E377
+// FUNCTION: STBC 0x00547930 _$E372
+// FUNCTION: STBC 0x00547940 _$E369
+// FUNCTION: STBC 0x00547950 _$E371
+// FUNCTION: STBC 0x00547960 _$E370
+// FUNCTION: STBC 0x00547970 _$E378
+// FUNCTION: STBC 0x00547980 _$E375
+// FUNCTION: STBC 0x00547990 _$E377
+// FUNCTION: STBC 0x005479a0 _$E376
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00547a90 _$E532
-// FUNCTION: STBC 0x00547aa0 _$E528
-// FUNCTION: STBC 0x00547ab0 _$E531
-// FUNCTION: STBC 0x00547ac0 _$E529
+// FUNCTION: STBC 0x00547a90 _$E531
+// FUNCTION: STBC 0x00547aa0 _$E527
+// FUNCTION: STBC 0x00547ab0 _$E530
+// FUNCTION: STBC 0x00547ac0 _$E528
 
-// The delay of the control's first refresh (invented name).
+// The delay of the control's first refresh (invented name; retail keeps it in
+// .data, so it was not const).
 // DATA: STBC 0x008e40ec
-static const float REFRESH_DELAY = 1.0f;
+static float refreshDelay = 1.0f;
 
 // DATA: STBC 0x008e40f0
 float TAC_WEAPONS_CTRL_INDENT_HORIZ = 0.003f;
@@ -271,7 +272,7 @@ TacWeaponsCtrl::TacWeaponsCtrl( float width, float height ) : STStylizedWindow( 
 	event->SetEventType( ET_TIMER_CLOAK_TOGGLE_REFRESH );
 	event->SetDestination( this );
 	TGTimer *timer = new TGTimer;
-	timer->SetTimerStart( g_kUtopiaModule.GetGameTime() + REFRESH_DELAY );
+	timer->SetTimerStart( g_kUtopiaModule.GetGameTime() + refreshDelay );
 	timer->SetEvent( event );
 	timerID = timer->GetObjID();
 	g_kTimerManager.AddTimer( timer );
@@ -306,7 +307,6 @@ tractor and cloak toggles' and the third one (names invented).
 ================
 */
 // FUNCTION: STBC 0x00547e50
-// DRAFT: retail stores the third pane's y (the separator's height added to y) before the call to Unknown548E60; this build folds it into the AddChild argument
 void TacWeaponsCtrl::Init( void ) {
 	KillChildren();
 	GraphicsModeInfo *mode = GraphicsModeInfo::currentMode;
@@ -376,7 +376,7 @@ not read).
 ================
 */
 // FUNCTION: STBC 0x00548120 ?CreateTorpedoesPane@TacWeaponsCtrl@@IAEPAVTGUIObject@@PAD@Z
-// DRAFT: first pass from the disassembly; the y positions of the four children and the colour setters (retail: one out-of-line NiColorA::operator=) are not settled
+// PARKED: inline: retail calls the first toggle's NiColorA::operator= (0x548487), whose share is 77 here and must be 68 at most: 328 to 396 budget units less before it, or five more inline sites after it; and it keeps the database in EDI, where ours keeps the header font
 TGUIObject *TacWeaponsCtrl::CreateTorpedoesPane( char *lcars ) {
 	TGParagraph *label = NULL;
 	GraphicsModeInfo *mode = GraphicsModeInfo::currentMode;
@@ -439,12 +439,11 @@ TGUIObject *TacWeaponsCtrl::CreateTorpedoesPane( char *lcars ) {
 		int chainMode = torpedoes->GetFiringChainMode();
 		TGString *spreadCaption = database->GetString( "Spread:" );
 		STToggle *spread = new STToggle( spreadCaption, chainMode, 0, &chainNames[0], spreadEvent, &chainNames[1], spreadEvent, &chainNames[2], spreadEvent, &chainNames[3], spreadEvent );
-		if ( torpedoes->GetNumFiringChains() < 2 ) {
+		if ( torpedoes->GetNumFiringChains() <= 1 ) {
 			spread->SetNotVisible( true );
 		}
 		for ( i = torpedoes->GetNumFiringChains(); i < 4; i++ ) {
-			TGString blank( "" );
-			spread->SetStateValueW( i, &blank, NULL );
+			spread->SetStateValue( i, NULL, NULL );
 		}
 		spread->GetText()->SetFontGroup( headerFont, true );
 		spread->SetUseUIHeight( false );
@@ -472,11 +471,13 @@ TGUIObject *TacWeaponsCtrl::CreateTorpedoesPane( char *lcars ) {
 		}
 		g_kLocalizationManager.Unload( database );
 		pane->Resize( pane->GetWidth(), y, false );
+		TGPane *button = TGPane::Cast( typeToggle->GetNthChild( 0 ) );
 		NiPoint2 offset;
-		TGPane::Cast( typeToggle->GetNthChild( 0 ) )->GetScreenOffset( &offset );
+		button->GetScreenOffset( &offset );
 		label->SetPosition( offset.x + TAC_WEAPONS_CTRL_INDENT_HORIZ, label->GetTop(), false );
 		countText->SetPosition( pane->GetWidth() - ( pane->GetWidth() - label->GetRight() ) * 0.5f - countText->GetWidth() * 0.5f, 0.0f, false );
 		pane->SetFocus( typeToggle, true );
+		return pane;
 	}
 	return pane;
 }
@@ -492,7 +493,6 @@ is not read).
 ================
 */
 // FUNCTION: STBC 0x00548a00
-// PARKED: frame and forward substitution: y packs into gap's slot here (c2trace --frame: slot 2 with gap) where retail gives it state's (slot 0), and the last y = height + y, single-use, is substituted into Resize's argument past the Unload call; retail keeps y in memory and computes the sum before Unload, as if y had a second use or interfered with gap; no placement or naming of y moves either
 TGUIObject *TacWeaponsCtrl::CreatePhasersPane( char *lcars ) {
 	TGParagraph *label = NULL;
 	GraphicsModeInfo *mode = GraphicsModeInfo::currentMode;
@@ -549,6 +549,22 @@ TGUIObject *TacWeaponsCtrl::CreatePhasersPane( char *lcars ) {
 }
 /*
 ================
+GetButtonText
+
+A button's label, NULL when the button has no text pane (invented)
+================
+*/
+static inline TGParagraph *GetButtonText( STButton *button ) {
+	TGPane *textPane = TGPane::Cast( button->GetNthChild( 0 ) );
+	TGParagraph *text = NULL;
+	if ( textPane != NULL ) {
+		text = TGParagraph::Cast( textPane->GetFirstChild() );
+	}
+	return text;
+}
+
+/*
+================
 TacWeaponsCtrl::CreateTractorPane
 
 Builds the third pane: the tractor beam toggle (hidden for a ship without a
@@ -558,8 +574,8 @@ parameter, the icon group, is not read).
 ================
 */
 // FUNCTION: STBC 0x00548e60 ?CreateTractorPane@TacWeaponsCtrl@@IAEPAVTGUIObject@@PAD@Z
-// DRAFT: retail calls NiColorA::operator= (0x494c10) out of line for the normal, highlighted-text and selected colours and copies the other two inline (inline budget); this build copies all five inline
 TGUIObject *TacWeaponsCtrl::CreateTractorPane( char *lcars ) {
+	// MATCH-PENDING: R17, the label is read through GetButtonText (invented) and the toggles are held as STButton pointers: only the inline budget shows them
 	GraphicsModeInfo *mode = GraphicsModeInfo::currentMode;
 	float gap = 2 * mode->GetPixelHeight();
 	TGFontGroup *defaultFont = g_kFontManager.GetDefaultFont();
@@ -578,13 +594,9 @@ TGUIObject *TacWeaponsCtrl::CreateTractorPane( char *lcars ) {
 		TGString *offName = database->GetString( "Off" );
 		TGString *rangeName = database->GetString( "Out of Range" );
 		TGString *caption = database->GetString( "Tractor" );
-		STToggle *tractor = new STToggle( caption, 1, 0, rangeName, event, offName, event, NULL, NULL, NULL, NULL );
+		STButton *tractor = new STToggle( caption, 1, 0, rangeName, event, offName, event, NULL, NULL, NULL, NULL );
 		tractor->GetText()->SetFontGroup( headerFont, true );
-		TGPane *textPane = TGPane::Cast( tractor->GetNthChild( 0 ) );
-		TGParagraph *text = NULL;
-		if ( textPane != NULL ) {
-			text = TGParagraph::Cast( textPane->GetFirstChild() );
-		}
+		TGParagraph *text = GetButtonText( tractor );
 		tractor->SetUseUIHeight( false );
 		tractor->SetNormalColor( &g_kSTButtonColors[0][0] );
 		tractor->SetHighlightedTextColor( &g_kSTButtonColors[0][3] );
@@ -601,7 +613,7 @@ TGUIObject *TacWeaponsCtrl::CreateTractorPane( char *lcars ) {
 		tractor->Layout();
 		float y = tractor->GetHeight() + gap;
 
-		STToggle *cloak = NULL;
+		STButton *cloak = NULL;
 		if ( player->GetCloakingSubsystem() != NULL ) {
 			TGEvent *cloakEvent = new TGEvent;
 			cloakEvent->SetEventType( ET_OTHER_CLOAK_TOGGLE_CLICKED );
@@ -1054,7 +1066,7 @@ void TacWeaponsCtrl::HandleCloakToggleRefresh( TGEvent *event ) {
 	refresh->SetEventType( ET_TIMER_CLOAK_TOGGLE_REFRESH );
 	refresh->SetDestination( this );
 	TGTimer *timer = new TGTimer;
-	timer->SetTimerStart( g_kUtopiaModule.GetGameTime() + REFRESH_DELAY );
+	timer->SetTimerStart( g_kUtopiaModule.GetGameTime() + refreshDelay );
 	timer->SetEvent( refresh );
 	timerID = timer->GetObjID();
 	g_kTimerManager.AddTimer( timer );

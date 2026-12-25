@@ -146,16 +146,17 @@ public:
 	TGPane *		GetParent( void ) { return parent; }
 	TGPane *		GetConceptualParent( void );
 	void			GetBounds( TGRect *rect ) { *rect = bounds; }
+	const TGRect &	GetBounds( void ) const { return bounds; }	// (invented): TGParagraph::PlaceChar compares with the sizes in place
 	void			SetBounds( TGRect *rect, bool layout = true );
 	void			GetPosition( NiPoint2 *point ) { point->x = bounds.left; point->y = bounds.top; }
-	float			GetLeft( void ) { return bounds.GetLeft(); }
+	float			GetLeft( void ) { return ( bounds.GetLeft() ); }		// parentheses (invented)
 	// Whether a point in the object's own frame lies inside its size.
 	bool			IsWithin( NiPoint2 *point ) { return point->x >= 0.0f && point->x <= bounds.GetWidth() && point->y >= 0.0f && point->y <= bounds.GetHeight(); }
-	float			GetTop( void ) { return bounds.GetTop(); }
-	float			GetWidth( void ) { return bounds.GetWidth(); }
-	float			GetHeight( void ) { return bounds.GetHeight(); }
-	float			GetRight( void ) { return bounds.GetRight(); }		// TGUIObject_GetRight
-	float			GetBottom( void ) { return bounds.GetBottom(); }	// TGUIObject_GetBottom
+	float			GetTop( void ) { return ( bounds.GetTop() ); }		// parentheses (invented)
+	float			GetWidth( void ) { return ( bounds.GetWidth() ); }		// parentheses (invented)
+	float			GetHeight( void ) { return ( bounds.GetHeight() ); }	// parentheses (invented)
+	float			GetRight( void ) { return ( bounds.GetRight() ); }		// TGUIObject_GetRight (parentheses invented)
+	float			GetBottom( void ) { return ( bounds.GetBottom() ); }	// TGUIObject_GetBottom (parentheses invented)
 	void			GetScreenOffset( NiPoint2 *offset );
 	void			GetClipRect( TGRect *rect );
 	TGUIObject *	GetCommonAncestor( TGUIObject *object );

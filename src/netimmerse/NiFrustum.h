@@ -28,6 +28,9 @@ public:
 								nearDistance = near_; farDistance = far_;
 							}
 
+	// name and accessor invented; CameraMode::KeepClearOfObjects' inline budget shows a call here
+	float					GetNearDistance() const { return nearDistance; }
+
 	float					left;
 	float					right;
 	float					top;

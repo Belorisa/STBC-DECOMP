@@ -75,10 +75,10 @@
 // FUNCTION: STBC 0x00731400 _$E225
 // FUNCTION: STBC 0x00731410 _$E233
 // FUNCTION: STBC 0x00731420 _$E232
-// FUNCTION: STBC 0x00731430 _$E320
-// FUNCTION: STBC 0x00731440 _$E319
-// FUNCTION: STBC 0x00731450 _$E324
-// FUNCTION: STBC 0x00731460 _$E323
+// FUNCTION: STBC 0x00731430 _$E319
+// FUNCTION: STBC 0x00731440 _$E318
+// FUNCTION: STBC 0x00731450 _$E323
+// FUNCTION: STBC 0x00731460 _$E322
 // FUNCTION: STBC 0x00731470 _$E136
 // FUNCTION: STBC 0x00731480 _$E135
 // FUNCTION: STBC 0x00731490 _$E246
@@ -93,104 +93,104 @@
 // FUNCTION: STBC 0x00731520 _$E264
 // FUNCTION: STBC 0x00731530 _$E271
 // FUNCTION: STBC 0x00731540 _$E270
-// FUNCTION: STBC 0x00731550 _$E328
-// FUNCTION: STBC 0x00731560 _$E327
-// FUNCTION: STBC 0x00731570 _$E332
-// FUNCTION: STBC 0x00731580 _$E331
-// FUNCTION: STBC 0x00731590 _$E336
-// FUNCTION: STBC 0x007315a0 _$E335
-// FUNCTION: STBC 0x007315b0 _$E340
-// FUNCTION: STBC 0x007315c0 _$E339
-// FUNCTION: STBC 0x007315d0 _$E344
-// FUNCTION: STBC 0x007315e0 _$E343
-// FUNCTION: STBC 0x007315f0 _$E348
-// FUNCTION: STBC 0x00731600 _$E347
-// FUNCTION: STBC 0x00731610 _$E352
-// FUNCTION: STBC 0x00731620 _$E351
-// FUNCTION: STBC 0x00731630 _$E356
-// FUNCTION: STBC 0x00731640 _$E355
-// FUNCTION: STBC 0x00731650 _$E360
-// FUNCTION: STBC 0x00731660 _$E359
-// FUNCTION: STBC 0x00731670 _$E364
-// FUNCTION: STBC 0x00731680 _$E363
+// FUNCTION: STBC 0x00731550 _$E327
+// FUNCTION: STBC 0x00731560 _$E326
+// FUNCTION: STBC 0x00731570 _$E331
+// FUNCTION: STBC 0x00731580 _$E330
+// FUNCTION: STBC 0x00731590 _$E335
+// FUNCTION: STBC 0x007315a0 _$E334
+// FUNCTION: STBC 0x007315b0 _$E339
+// FUNCTION: STBC 0x007315c0 _$E338
+// FUNCTION: STBC 0x007315d0 _$E343
+// FUNCTION: STBC 0x007315e0 _$E342
+// FUNCTION: STBC 0x007315f0 _$E347
+// FUNCTION: STBC 0x00731600 _$E346
+// FUNCTION: STBC 0x00731610 _$E351
+// FUNCTION: STBC 0x00731620 _$E350
+// FUNCTION: STBC 0x00731630 _$E355
+// FUNCTION: STBC 0x00731640 _$E354
+// FUNCTION: STBC 0x00731650 _$E359
+// FUNCTION: STBC 0x00731660 _$E358
+// FUNCTION: STBC 0x00731670 _$E363
+// FUNCTION: STBC 0x00731680 _$E362
 // FUNCTION: STBC 0x00731690 _$E141
 // FUNCTION: STBC 0x007316a0 _$E140
-// FUNCTION: STBC 0x007316b0 _$E368
-// FUNCTION: STBC 0x007316c0 _$E367
+// FUNCTION: STBC 0x007316b0 _$E367
+// FUNCTION: STBC 0x007316c0 _$E366
 // FUNCTION: STBC 0x007316d0 _$E146
 // FUNCTION: STBC 0x007316e0 _$E145
-// FUNCTION: STBC 0x007316f0 _$E372
-// FUNCTION: STBC 0x00731700 _$E371
-// FUNCTION: STBC 0x00731710 _$E376
-// FUNCTION: STBC 0x00731720 _$E375
-// FUNCTION: STBC 0x00731730 _$E380
-// FUNCTION: STBC 0x00731740 _$E379
-// FUNCTION: STBC 0x00731750 _$E384
-// FUNCTION: STBC 0x00731760 _$E383
+// FUNCTION: STBC 0x007316f0 _$E371
+// FUNCTION: STBC 0x00731700 _$E370
+// FUNCTION: STBC 0x00731710 _$E375
+// FUNCTION: STBC 0x00731720 _$E374
+// FUNCTION: STBC 0x00731730 _$E379
+// FUNCTION: STBC 0x00731740 _$E378
+// FUNCTION: STBC 0x00731750 _$E383
+// FUNCTION: STBC 0x00731760 _$E382
 // FUNCTION: STBC 0x00731770 _$E155
 // FUNCTION: STBC 0x00731780 _$E154
-// FUNCTION: STBC 0x00731790 _$E388
-// FUNCTION: STBC 0x007317a0 _$E387
-// FUNCTION: STBC 0x007317b0 _$E392
-// FUNCTION: STBC 0x007317c0 _$E391
-// FUNCTION: STBC 0x007317d0 _$E396
-// FUNCTION: STBC 0x007317e0 _$E395
+// FUNCTION: STBC 0x00731790 _$E387
+// FUNCTION: STBC 0x007317a0 _$E386
+// FUNCTION: STBC 0x007317b0 _$E391
+// FUNCTION: STBC 0x007317c0 _$E390
+// FUNCTION: STBC 0x007317d0 _$E395
+// FUNCTION: STBC 0x007317e0 _$E394
 // FUNCTION: STBC 0x007317f0 _$E161
 // FUNCTION: STBC 0x00731800 _$E160
 // FUNCTION: STBC 0x00731810 _$E166
 // FUNCTION: STBC 0x00731820 _$E165
 // FUNCTION: STBC 0x00731830 _$E176
 // FUNCTION: STBC 0x00731840 _$E175
-// FUNCTION: STBC 0x00731850 _$E400
-// FUNCTION: STBC 0x00731860 _$E399
+// FUNCTION: STBC 0x00731850 _$E399
+// FUNCTION: STBC 0x00731860 _$E398
 // FUNCTION: STBC 0x00731870 _$E181
 // FUNCTION: STBC 0x00731880 _$E180
-// FUNCTION: STBC 0x00731890 _$E404
-// FUNCTION: STBC 0x007318a0 _$E403
-// FUNCTION: STBC 0x007318b0 _$E408
-// FUNCTION: STBC 0x007318c0 _$E407
+// FUNCTION: STBC 0x00731890 _$E403
+// FUNCTION: STBC 0x007318a0 _$E402
+// FUNCTION: STBC 0x007318b0 _$E407
+// FUNCTION: STBC 0x007318c0 _$E406
 // FUNCTION: STBC 0x007318d0 _$E186
 // FUNCTION: STBC 0x007318e0 _$E185
-// FUNCTION: STBC 0x007318f0 _$E412
-// FUNCTION: STBC 0x00731900 _$E411
+// FUNCTION: STBC 0x007318f0 _$E411
+// FUNCTION: STBC 0x00731900 _$E410
 // FUNCTION: STBC 0x00731910 _$E171
 // FUNCTION: STBC 0x00731920 _$E170
-// FUNCTION: STBC 0x00731930 _$E416
-// FUNCTION: STBC 0x00731940 _$E415
-// FUNCTION: STBC 0x00731950 _$E420
-// FUNCTION: STBC 0x00731960 _$E419
+// FUNCTION: STBC 0x00731930 _$E415
+// FUNCTION: STBC 0x00731940 _$E414
+// FUNCTION: STBC 0x00731950 _$E419
+// FUNCTION: STBC 0x00731960 _$E418
 // FUNCTION: STBC 0x00731970 _$E191
 // FUNCTION: STBC 0x00731980 _$E190
 // FUNCTION: STBC 0x00731990 _$E196
 // FUNCTION: STBC 0x007319a0 _$E195
-// FUNCTION: STBC 0x007319b0 _$E424
-// FUNCTION: STBC 0x007319c0 _$E423
-// FUNCTION: STBC 0x007319d0 _$E428
-// FUNCTION: STBC 0x007319e0 _$E427
-// FUNCTION: STBC 0x007319f0 _$E432
-// FUNCTION: STBC 0x00731a00 _$E431
-// FUNCTION: STBC 0x00731a10 _$E436
-// FUNCTION: STBC 0x00731a20 _$E435
-// FUNCTION: STBC 0x00731a30 _$E440
-// FUNCTION: STBC 0x00731a40 _$E439
-// FUNCTION: STBC 0x00731a50 _$E444
-// FUNCTION: STBC 0x00731a60 _$E443
-// FUNCTION: STBC 0x00731a70 _$E448
-// FUNCTION: STBC 0x00731a80 _$E447
-// FUNCTION: STBC 0x00731a90 _$E452
-// FUNCTION: STBC 0x00731aa0 _$E451
+// FUNCTION: STBC 0x007319b0 _$E423
+// FUNCTION: STBC 0x007319c0 _$E422
+// FUNCTION: STBC 0x007319d0 _$E427
+// FUNCTION: STBC 0x007319e0 _$E426
+// FUNCTION: STBC 0x007319f0 _$E431
+// FUNCTION: STBC 0x00731a00 _$E430
+// FUNCTION: STBC 0x00731a10 _$E435
+// FUNCTION: STBC 0x00731a20 _$E434
+// FUNCTION: STBC 0x00731a30 _$E439
+// FUNCTION: STBC 0x00731a40 _$E438
+// FUNCTION: STBC 0x00731a50 _$E443
+// FUNCTION: STBC 0x00731a60 _$E442
+// FUNCTION: STBC 0x00731a70 _$E447
+// FUNCTION: STBC 0x00731a80 _$E446
+// FUNCTION: STBC 0x00731a90 _$E451
+// FUNCTION: STBC 0x00731aa0 _$E450
 // FUNCTION: STBC 0x00731ab0 _$E201
 // FUNCTION: STBC 0x00731ac0 _$E200
-// FUNCTION: STBC 0x00731ad0 _$E456
-// FUNCTION: STBC 0x00731ae0 _$E455
+// FUNCTION: STBC 0x00731ad0 _$E455
+// FUNCTION: STBC 0x00731ae0 _$E454
 // FUNCTION: STBC 0x00731af0 _$E206
 // FUNCTION: STBC 0x00731b00 _$E205
 // FUNCTION: STBC 0x00731b10 _$E211
 // FUNCTION: STBC 0x00731b20 _$E210
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00733e60 _$E471
-// FUNCTION: STBC 0x00733e80 _$E470
+// FUNCTION: STBC 0x00733e60 _$E470
+// FUNCTION: STBC 0x00733e80 _$E469
 
 /*
 ================
@@ -590,7 +590,6 @@ and takes text, making it again when it was clipped.
 ================
 */
 // FUNCTION: STBC 0x00732550
-// PARKED: schedule: retail loads the old top and the old rectangle's address before it stores position.x (fld; mov ecx; lea; fst), this build stores it first (the fst's height 17 against the load's 16)
 void TGParagraph::PlaceCursorPoly( void ) {
 	if ( parent == NULL || !HasTrueFocus() || ( flags & TGPF_READ_ONLY ) ) {
 		return;
@@ -606,32 +605,30 @@ void TGParagraph::PlaceCursorPoly( void ) {
 	int within = GetCursorRect( &cursorRect, &clipRect );
 	if ( within == NOT_WITHIN_RECT ) {
 		return;
+	}
+	NiPoint2 position;
+	if ( cursorPoly != NULL ) {
+		cursorPoly->rect.GetPosition( &position );
+		oldRect.SetPosition( &position );
+		oldRect.SetWidth( cursorRect.width );
+		oldRect.SetHeight( cursorRect.height );
 	} else {
-		NiPoint2 position;
+		position.x = 0.0f;
+		position.y = 0.0f;
+	}
+	if ( cursorPoly == NULL || clipRect.GetContainment( &oldRect ) != COMPLETELY_WITHIN_RECT ) {
 		if ( cursorPoly != NULL ) {
-			cursorPoly->rect.GetPosition( &position );
-			oldRect.SetPosition( &position );
-			oldRect.SetWidth( cursorRect.width );
-			oldRect.SetHeight( cursorRect.height );
-		} else {
-			position.x = 0.0f;
-			position.y = 0.0f;
+			cursorPoly->batch->RemoveIconPoly( cursorPoly );
+			cursorPoly = NULL;
 		}
-		if ( cursorPoly == NULL || clipRect.GetContainment( &oldRect ) != COMPLETELY_WITHIN_RECT ) {
-			if ( cursorPoly != NULL ) {
-				cursorPoly->batch->RemoveIconPoly( cursorPoly );
-				cursorPoly = NULL;
-			}
-			CreateCursorPoly();
-		}
-		if ( cursorPoly != NULL ) {
-			NiPoint2 corner;
-			cursorRect.GetPosition( &corner );
-			position = corner - position;
-			cursorPoly->Move( &position );
-			if ( within == PARTIALLY_WITHIN_RECT ) {
-				cursorPoly->SetClipRect( &clipRect );
-			}
+		CreateCursorPoly();
+	}
+	if ( cursorPoly != NULL ) {
+		NiPoint2 corner;
+		cursorRect.GetPosition( &corner );
+		cursorPoly->Move( &( corner - position ) );
+		if ( within == PARTIALLY_WITHIN_RECT ) {
+			cursorPoly->SetClipRect( &clipRect );
 		}
 	}
 }
@@ -719,7 +716,6 @@ TGParagraph::PlaceChar
 ================
 */
 // FUNCTION: STBC 0x00732a00
-// DRAFT: the accessors after PixelAlignPoint give the sites that leave its NiPoint2 copy out of line, as retail; left: the two bounds tests read GetWidth()/GetHeight() into a temporary (fld; fld st(1); fcompp) where retail compares the member (fcom m32), and the members written directly leave too few sites (share 54, needs 44)
 bool TGParagraph::PlaceChar( unsigned int index, NiPoint2 *position, TGRect *rect, float *lineHeight, int child ) {
 	if ( fontGroup == NULL ) {
 		return true;
@@ -754,10 +750,11 @@ bool TGParagraph::PlaceChar( unsigned int index, NiPoint2 *position, TGRect *rec
 	position->y = rect->top;
 	*position = TGUIModule::PixelAlignPoint( *position );
 
-	if ( rect->GetRight() > GetWidth() ) {
+	// MATCH-PENDING: R17, exact only through the invented TGUIObject::GetBounds() reference (TGUIObject.h): retail compares with the size in place, where GetWidth and GetHeight load it first
+	if ( rect->GetRight() > GetBounds().width ) {
 		bounds.SetWidth( rect->GetRight() );
 	}
-	if ( rect->GetTop() + *lineHeight > GetHeight() ) {
+	if ( rect->GetTop() + *lineHeight > GetBounds().height ) {
 		bounds.SetHeight( rect->GetTop() + *lineHeight );
 	}
 	if ( c == '\r' || c == '\n' ) {
@@ -861,7 +858,6 @@ space or the character's icon.
 ================
 */
 // FUNCTION: STBC 0x00732ef0
-// PARKED: schedule: in the child branch retail issues two epilogue pops before the height's fstp [edx]; the trace gives that fstp the float-store bonus (prio 0x12000 against the pops' 0x6000/0x4000), retail's needs it under 0x4000
 void TGParagraph::GetCharSize( unsigned int index, NiPoint2 *position, float *width, float *height, TGUIObject *child ) {
 	if ( child != NULL ) {
 		*width = child->GetWidth();
@@ -1011,7 +1007,6 @@ are tested by their own bounds.
 ================
 */
 // FUNCTION: STBC 0x007331e0
-// PARKED: x87 schedule; retail loads left and top onto the FPU stack and compares the point against them there, this build compares against memory
 void TGParagraph::MouseHandler( TGMouseEvent *event ) {
 	if ( !IsVisible() ) {
 		return;
@@ -1036,28 +1031,28 @@ void TGParagraph::MouseHandler( TGMouseEvent *event ) {
 				continue;
 			}
 			if ( (unsigned int)poly > numPolys ) {
-				float left = poly->rect.GetLeft();
-				float top = poly->rect.GetTop();
-				if ( screenPoint.y < top ) {
+				NiPoint2 corner;
+				poly->rect.GetPosition( &corner );
+				if ( screenPoint.y < corner.y ) {
 					break;
 				}
-				if ( screenPoint.x >= left ) {
+				if ( screenPoint.x >= corner.x ) {
 					position = i;
 				}
-				if ( screenPoint.x >= left + poly->rect.GetWidth() * 0.5f ) {
+				if ( screenPoint.x >= corner.x + poly->rect.GetWidth() * 0.5f ) {
 					position = i + 1;
 				}
 			} else {
 				TGUIObject *child = GetNthChild( (int)poly - 1 );
-				float left = child->GetLeft();
-				float top = child->GetTop();
-				if ( point.y < top ) {
+				NiPoint2 corner;
+				child->GetPosition( &corner );
+				if ( point.y < corner.y ) {
 					break;
 				}
-				if ( point.x >= left ) {
+				if ( point.x >= corner.x ) {
 					position = i;
 				}
-				if ( point.x >= left + child->GetWidth() * 0.5f ) {
+				if ( point.x >= corner.x + child->GetWidth() * 0.5f ) {
 					position = i + 1;
 				}
 			}
@@ -1634,10 +1629,10 @@ TGTimer *TGParagraph::cursorTimer;
 TGIconPoly *TGParagraph::cursorPoly;
 
 // The class handler table's initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00731b30 _$E462
-// FUNCTION: STBC 0x00731b40 _$E458
-// FUNCTION: STBC 0x00731b50 _$E461
-// FUNCTION: STBC 0x00731b60 _$E459
+// FUNCTION: STBC 0x00731b30 _$E461
+// FUNCTION: STBC 0x00731b40 _$E457
+// FUNCTION: STBC 0x00731b50 _$E460
+// FUNCTION: STBC 0x00731b60 _$E458
 // DATA: STBC 0x0099d730
 TGEventHandlerTable TGParagraph::classHandlers;
 

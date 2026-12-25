@@ -42,12 +42,14 @@ public:
 	TGRect &		Copy( const TGRect &rect );	// a copy; nothing calls it (name invented)
 
 	void			Set( float left, float top, float width, float height ) { this->left = left; this->top = top; this->width = width; this->height = height; }
-	float			GetLeft( void ) const { return left; }
-	float			GetTop( void ) const { return top; }
-	float			GetWidth( void ) const { return width; }
-	float			GetHeight( void ) const { return height; }
-	float			GetRight( void ) const { return left + width; }
-	float			GetBottom( void ) const { return top + height; }
+	float			GetLeft( void ) const { return ( left ); }	// parentheses (invented)
+	float			GetTop( void ) const { return ( top ); }		// parentheses (invented)
+	float			GetWidth( void ) const { return ( width ); }	// parentheses (invented)
+	float			GetHeight( void ) const { return ( height ); }	// parentheses (invented)
+	// The parentheses are (invented): no copy shows them, but nine functions are exact only with them here and in
+	// TGUIObject.h, and the four accessors above have them on retail's own copies.
+	float			GetRight( void ) const { return ( left + width ); }
+	float			GetBottom( void ) const { return ( top + height ); }
 	bool			IsEmpty( void ) const { return width == 0.0f || height == 0.0f; }
 	void	SetLeft( float left_ ) { left = left_; }
 	void	SetWidth( float width_ ) { width = width_; }
@@ -61,6 +63,7 @@ public:
 
 	bool			DoesIntersect( TGRect *rect );
 	bool			IsWithin( float x, float y );
+	bool			IsWithin( NiPoint2 *point ) { return IsWithin( point->x, point->y ); }	// (invented)
 	int				GetContainment( TGRect *rect );			// RECT_*: how much of rect is within this one (name invented)
 	void			ClipTo( TGRect *rect );
 	void			Clear( void );

@@ -52,7 +52,7 @@ public:
 	void	CopyScaled( TGFontGroup *group, float size );	// the group's copy at another size (name invented)
 
 	char *	GetFontName( void ) { return fontName; }
-	float	GetFontSize( void ) { return fontSize; }
+	float	GetFontSize( void ) { return ( fontSize ); }	// parentheses (invented)
 	float	GetPixelMaxHeight( void ) { return maxHeight; }
 	float	GetScreenMaxHeight( void ) { return g_kIconManager.GetScale() * maxHeight / g_kIconManager.screenHeight; }
 	float	GetScreenHorizontalSpacing( void ) { return g_kIconManager.GetScale() * horizontalSpacing / g_kIconManager.screenWidth; }

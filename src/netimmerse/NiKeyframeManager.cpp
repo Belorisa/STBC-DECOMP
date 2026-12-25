@@ -115,7 +115,6 @@ NiKeyframeManager::Sequence::~Sequence
 ================
 */
 // FUNCTION: STBC 0x7A1890
-// PARKED: inline budget: since RemoveAt compares against T( 0 ) (which closes its out-of-line copy, 0x7A4F60), the inlined NiTArray<char *>::RemoveAt costs more and the final ~NiPointer of textKeys goes out of line (DecRefCount 0x40CFE0); retail expands it
 NiKeyframeManager::Sequence::~Sequence() {
 	textKeys = 0;
 	delete [] name;
@@ -498,23 +497,17 @@ bool NiKeyframeManager::Sequence::CombineControllers( NiAVObject *object, unsign
 
 	if ( !more ) {
 		return true;
-	} else {
-		if ( NiIsKindOf( NiNode, object ) ) {
-			NiNode *node = (NiNode *)object;
-			for ( unsigned int i = 0; i < node->GetChildCount(); i++ ) {
-				NiAVObject *child = node->GetAt( i );
-				// MATCH-PENDING: R17, the two elses (this one and the one after `return true` above) have no instruction
-				// of their own at /O2 or /Od (AnimOnly 0x48E935 reads the same without them); their tuples are what
-				// expands the first branch's ~NiPointer<NiObjectNET> DecRefCount inline, as retail does
-				if ( CombineControllers( child, firstIndex, secondIndex, first, second ) ) {
-					return true;
-				} else {
-					continue;
-				}
+	}
+	if ( NiIsKindOf( NiNode, object ) ) {
+		NiNode *node = (NiNode *)object;
+		for ( unsigned int i = 0; i < node->GetChildCount(); i++ ) {
+			NiAVObject *child = node->GetAt( i );
+			if ( CombineControllers( child, firstIndex, secondIndex, first, second ) ) {
+				return true;
 			}
 		}
-		return false;
 	}
+	return false;
 }
 
 /*
@@ -612,7 +605,7 @@ float NiKeyframeManager::Sequence::FindCorrespondingMorphFrame( Sequence *destin
 	NiTextKey *after = 0;
 	NiTextKey *lastMorph = 0;
 	for ( i = 0; i < numKeys; i++ ) {
-		if ( !strncmp( keys[i].GetText(), MORPH_PREFIX, 6 ) ) {
+		if ( !strncmp( keys[i].GetText(), "morph:", 6 ) ) {
 			lastMorph = &keys[i];
 			if ( !firstMorph ) {
 				firstMorph = lastMorph;
@@ -740,11 +733,7 @@ void NiKeyframeManager::Sequence::BlendControllers( float time, float weight ) {
 
 				target->SetTranslate( blendedTranslate );
 				target->SetRotate( blendedRotate );
-				if ( blendedScale > 0.0f ) {
-					target->SetScale( blendedScale );
-				} else {
-					target->SetScale( -blendedScale );
-				}
+				target->SetScale( blendedScale );
 			}
 		}
 	}
@@ -1308,14 +1297,8 @@ void NiKeyframeManager::LinkObject( NiStream &stream ) {
 		sequence->SetTextKeys( textKeys );
 		long numControllers = record->controllerCounts.GetAt( i );
 		while ( numControllers-- ) {
-			// AnimOnly.exe's copy (0x490284) reads GetAt( controllerIndex ) and then
-			// GetAt( controllerIndex++ ); retail scales one index for both reads,
-			// which only this shared k gives (that spelling: 99.2). The debug copy's
-			// two reads are exact only with NiPointer::operator=( T * ) taking the
-			// reference through the member (see NiPointer.h)
-			unsigned int k = controllerIndex++;
-			char *nodeName = record->controllerNames.GetAt( k );
-			NiKeyframeController *controllerID = record->controllerLinkIDs.GetAt( k );
+			char *nodeName = record->controllerNames.GetAt( controllerIndex );
+			NiKeyframeController *controllerID = record->controllerLinkIDs.GetAt( controllerIndex++ );
 			NiKeyframeController *controller = (NiKeyframeController *)stream.GetObjectFromLinkID( (unsigned int)controllerID );
 			sequence->AddNameControllerPair( nodeName, controller );
 			delete [] nodeName;

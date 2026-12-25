@@ -150,14 +150,11 @@ inline void NiMatrix3::SetCol( unsigned int col, const NiPoint3 &pt ) {
 	entry[2][col] = pt.z;
 }
 
-// through GetEntry, where Gamebryo 1.1.2 reads the entries directly: with the direct
-// reads NiCamera::UpdateWorldData (0x7E8780) calls its operator*( float, NiPoint3 )
-// where retail expands it
 inline void NiMatrix3::GetCol( unsigned int col, float &f0, float &f1, float &f2 ) const {
 	assert( col <= 2 );
-	f0 = GetEntry( 0, col );
-	f1 = GetEntry( 1, col );
-	f2 = GetEntry( 2, col );
+	f0 = entry[0][col];
+	f1 = entry[1][col];
+	f2 = entry[2][col];
 }
 
 inline void NiMatrix3::SetCol( unsigned int col, float f0, float f1, float f2 ) {

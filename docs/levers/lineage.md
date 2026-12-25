@@ -53,7 +53,7 @@ how entries are written.
   toward retail with it). NiMaterialProperty's setters call `SetChanged( true )` (NIMATERIALPROPERTY.INL; the user's ruling takes the
   lineage over the declaration-sensitive match it flipped): it matched TGAnimNode::UseWhiteMaterial and
   MetaVolumePolygonizer::SetUpSceneGraph (MATCH-PENDING on its invented SetDebugNode) and moved
-  CharacterClass::ReplaceBodyProperties *(open)* toward retail (SetBit out of line); Editor::HighlightNode, which it lost,
+  CharacterClass::ReplaceBodyProperties toward retail (SetBit out of line); Editor::HighlightNode, which it lost,
   matched again from its own NiPointer tests. Didn't help in: WarpTrail::WarpTrail (IncRevisionID;
   BridgeObjectClass::SetupLighting matched later from its own NiPointer test), and it dipped
   LightObjectClass::CreateNiSpotLight, PhaserBeam::PhaserBeam and MetaNebula::CreateExterior with their source
@@ -102,9 +102,10 @@ how entries are written.
   naming the deciding functions): UnitCross keeps its early return without 1.1.2's `else` (the `else` loses
   _wrap_NiPoint3_Perpendicular: retail tail-merges the zero result and calls Length out of line); NiACos has one
   `else` (Gamebryo's two lose PlaceByDirectionMode::Update, the form without one loses NiQuaternion::Squad);
-  NiMatrix3::GetCol( col, f0, f1, f2 ) reads through GetEntry (direct entries lose NiCamera::UpdateWorldData);
-  NiPoint2::Length keeps `sqrtf` (NiSqrt loses DisableGlossMaps' loop branch target); NiSymmetricRandom multiplies by
-  a folded 2/RAND_MAX; NiRect's viewer string uses `%f`; NiMatrix3::MakeZero and MakeRotation( angle, axis ) and the
+  NiMatrix3::GetCol( col, f0, f1, f2 ) once read through GetEntry for NiCamera::UpdateWorldData; no caller is left and it
+  reads the entries directly, as Gamebryo's;
+  NiPoint2::Length keeps `sqrtf` (NiSqrt loses DisableGlossMaps' loop branch target); NiSymmetricRandom has the
+  debug build's statement, which folds to a multiply by 2/RAND_MAX; NiRect's viewer string uses `%f`; NiMatrix3::MakeZero and MakeRotation( angle, axis ) and the
   NiQuaternion members are out of line in retail. NiTArray::SetSize stores the new maximum before it saves the old
   block (the store and the copy tie in the scheduler: TGIconGroup::TGIconGroup, TGUIModule::RegisterClasses,
   OTREventHandlerModule::Initialize) and writes its early return without braces (two tuples of inline cost:
@@ -117,10 +118,11 @@ how entries are written.
 
 - **A brace pair costs two tuples of inline cost, so a lineage body's unbraced `if`/`else` is the bytes' evidence, one
   body at a time.** NiTList::RemoveHead and RemoveTail are unbraced as in NiTPointerListBase (four units less:
-  ConditionalAI's destructor expands NiTMap::RemoveAll after four RemoveHead sites). The rest of the lineage's unbraced
-  bodies don't carry over: AddTail's if/else (gains UtopiaModule::AddStateFunctions, loses TGFontFamily::UnSerialize
-  and NiTListBlock's constructor copy), RemovePos's and FindPos's ifs (lose D3DLightState::RemoveLight) and
-  NiTMap::GetFirstPos's if (loses BridgeObjectClass::SetupLighting) stay braced. A compiled-out `assert` still costs
+  ConditionalAI's destructor expands NiTMap::RemoveAll after four RemoveHead sites). AddHead's and AddTail's if/else, the
+  one-statement tests of InsertBefore, InsertAfter, FindPos and RemovePos and NiTMap::GetFirstPos's are unbraced too. Each
+  first cost matches when tried alone (RemovePos lost D3DLightState::RemoveLight, AddTail left ShipClass::SetAlertLevel at
+  49.1); the losers' own sources were at fault, or another helper had to change with it. So a lineage form that costs a
+  match is first an open question about that caller. A compiled-out `assert` still costs
   two units (`((void)0)`), and a dead local costs its declaration and uses. Gamebryo's `const` on NiTMap's getters and
   hooks adds one unit each and moves nothing. NiTMap::SetAt is bounded at 195-196 units by LODModelManager::
   UnSerialize (out of line at its second site) and SetClass::UnSerialize (TGPointerMap's sites); Gamebryo's
@@ -134,11 +136,12 @@ how entries are written.
 
 - **The stock 3.1 engine in another game dates a difference** (`sibling.py --build tms`, Tennis Masters Series,
   built like retail; `--build daoc`, Camelot, other flags; `docs/evidence.md`). Where tms's copy differs from
-  retail's at one statement, Totally Games changed that statement: NiParticleSystemController::UpdateParticles
-  *(open)* scales its three spread components speed first where stock multiplies the velocity first;
+  retail's at one statement, Totally Games may have changed that statement, or another
+  header's cost moves the schedule around the stock text (NiParticleSystemController::UpdateParticles' speed scaling
+  looked regrouped and matched on the stock text);
   NiObject::DecRefCount keeps a copy of the count (it returns it) where stock's is `dec; mov; jne`, which is what
-  NiRender::NiRender *(open)* shows; D3DLRUTextureManager has one more 4-byte member from 0xA0 on
-  (FindTextureToEvict *(open)*); retail calls NiPoint3's constructor and `operator=` out of line where stock expands
+  NiRender::NiRender shows; D3DLRUTextureManager has one more 4-byte member from 0xA0 on
+  (FindTextureToEvict); retail calls NiPoint3's constructor and `operator=` out of line where stock expands
   them (NiTriStripData::CalculateNormals, NiSphericalCollider::Apply, both ExceedsFlatnessTolerance *(open)*). Where
   tms and retail agree against ours (a two-register address order, a loop's shape), the statements are confirmed
   and the wall is the compile context. A function identical in tms is the stock compile and gives no second view.
@@ -176,14 +179,14 @@ how entries are written.
   loop test folded into the `for` (CollapseVertices), D3DLightState::UpdateLights' `pos = 0; if ( effects )`,
   D3DLRUTextureManager::GetDestinationTextureSurface's first eviction through ReplaceExistingTextureSurfaces (expanded there, called for the second)
   and FindCooptableTextureSurface's `? true : false` for a comparison returned as `bool` (control-flow.md, "Bool results").
-  Transcribe the whole body before judging it: NiParticleSystemController::UpdateParticles came within a residue of
-  retail *(open)* only with every statement in (a first batch had moved it away): the class's own accessors where it read
+  Transcribe the whole body before judging it: NiParticleSystemController::UpdateParticles matched only
+  with every statement in (a first batch had moved it away): the class's own accessors where it read
   bits, NiParticles' GetSizes/SetRadius wrappers, NiUnitRandom (AnimOnly 0x4A3720) for every `rand() * ( 1.0f /
   RAND_MAX )`, NiSin/NiCos/NiAbs wrappers for the CRT calls, one loop index and one force pointer reused across the
   loops, the copy's operand order of the vector sums and a dead nested test the release drops.
-- **Where the copy calls through a wrapper retail's bytes contradict, keep retail's:** AnimOnly's NiAVObject::SetScale
-  carries a sign test (`assert( scale > 0 ); if ( scale > 0 ) ... else -scale`) that BC's SetScale lacks (its callers
-  match a plain store), so the particle step keeps the explicit `growFade > 0.0f` branch retail shows at the call.
+- **A test repeated at every caller of an engine inline belongs to the inline:** AnimOnly's NiAVObject::SetScale
+  (0x4042D0) is `assert( scale > 0.0f ); if ( scale > 0.0f ) localScale = scale; else localScale = -scale;`, and every
+  retail caller with a non-constant scale shows that test, so the callers' own copies of it are ours, not the original's.
 - **A statement in the debug copy that retail's bytes contradict is another revision; one they are silent on is the
   original's.** When the debug copy has statements retail lacks and adding them changes the release bytes (NiBox::
   CreateFromData's fabs and covariance difference, NiD3DRender::SetCurrentFramebuffer without the restore, both *(open)*),

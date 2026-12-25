@@ -102,7 +102,7 @@ the cache entry's timestamp and size isn't copied again.
     and section order; Nebula, PhaserProperty, PositionOrientationProperty, ViewScreenNode, PhaserGraphic,
     TractorBeamGraphic and ShieldPatchParticles (AtmosphereShockWave's EH state 3 inside the inlined
     NiVertexColorProperty constructor, SetBit judged possibly throwing; 35 -> 36, nothing lost) by retail's EH states and
-    matches, a doubt kept open, `docs/rulings.md`): build the module with VC6's automatic precompiled header, `/YX`, as the Developer Studio projects of the
+    matches; TGModelPropertySet by matches, 15 -> 16 of 16, and section order, 14 -> 15; a doubt kept open, `docs/rulings.md`): build the module with VC6's automatic precompiled header, `/YX`, as the Developer Studio projects of the
     time did. It is on because retail's `_$E` stub and inline-copy placement fits it (an explicit `/Yu` contradicts
     it): over the whole tree it gains MetaVolumePolygonizer::CreateUnknown138, ViewScreenNode::SetOffTexture,
     PositionOrientationProperty::UpdateAxisLines, NiBezierRectangle3::Unknown84ACF0 and NiFile::NiFile, and loses
@@ -111,8 +111,9 @@ the cache entry's timestamp and size isn't copied again.
     own functions, which decides when an inline is known not to throw (an EH state) and where its out-of-line copy
     lands. Under the switch `cl_args` adds `/YX /Fp<pch>`. Each compile creates its `.pch` afresh beside its object
     (`build/obj/<unit>.pch`, `build/gate/obj/<unit>.pch`) and deletes it afterwards, so parallel compiles never share
-    one. A `.pch` left by another compile is never used (VC6 recreates a `.pch` whose include list differs from the
-    unit's, a shorter prefix included, so a shared project `.pch` builds each unit as its own would). The fingerprint
+    one. VC6 does reuse an existing `.pch` whose include list is a prefix of the unit's, and the precompiled block then
+    ends where that list ends; it recreates one whose list is longer or differs (measured 2026-12-24). The block also ends
+    at the unit's first declaration or at `#pragma hdrstop`. The fingerprint
     covers the flag through the arguments (with the default path `build/pch/<unit>.pch`); the `.pch` content follows
     from the headers it already digests. `cl /E` runs without `/YX` (`cl_args(..., pch=False)`). The trace tools
     (`c2trace`, `c2dbg`, `framemap`, `ctxscan`, `c2il`, `ghidra/export_types.py`) pass the same flags with a `.pch`

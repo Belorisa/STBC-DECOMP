@@ -171,9 +171,10 @@ bool GlowAccumulator::RegisterObject( NiAVObject *geometry ) {
 }
 
 // The texel offsets of the samples each downsampling quad adds up: four
-// diagonal and four straight neighbours (invented name).
+// diagonal and four straight neighbours (invented name; retail keeps both
+// tables in .data, so they were not const).
 // DATA: STBC 0x008e0f6c
-static const float DOWNSAMPLE_OFFSETS[8][2] = {
+static float downsampleOffsets[8][2] = {
 	{ 0.5f, 0.5f }, { 0.5f, -0.5f }, { -0.5f, -0.5f }, { -0.5f, 0.5f },
 	{ 0.0f, 1.0f }, { 0.0f, -1.0f }, { 1.0f, 0.0f }, { -1.0f, 0.0f }
 };
@@ -181,7 +182,7 @@ static const float DOWNSAMPLE_OFFSETS[8][2] = {
 // The texel offsets of the blur quads' samples: the centre and the four
 // diagonals (invented name).
 // DATA: STBC 0x008e0fac
-static const float BLUR_OFFSETS[5][2] = {
+static float blurOffsets[5][2] = {
 	{ 0.0f, 0.0f }, { 1.0f, 1.0f }, { 1.0f, -1.0f }, { -1.0f, -1.0f }, { -1.0f, 1.0f }
 };
 
@@ -199,7 +200,6 @@ can't be made or drawn into.
 ================
 */
 // FUNCTION: STBC 0x004df510
-// PARKED: inline budget: retail expands the shrink loop's texture DecRefCount (site 185, share 66 against 68: >= 91 more budget left there, about +46 own cost, or two fewer sites after it); the source walkers' set-up is scheduled after the loop's own induction set-up in retail, and the blur alpha's flags take eax (or al) in retail, edx in ours
 GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 	GlowRenderer *glow = new GlowRenderer;
 	glow->renderer = NiDynamicCast( NiD3DRender, renderer_ );
@@ -354,8 +354,8 @@ GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 		material->SetEmittance( NiColor( 1.0f, 1.0f, 1.0f ) );
 		material->SetAlpha( 1.0f / samples * gain );
 		float size = 128.0f;
-		// each pass draws from the image of the frame buffer before it
-		NiPointer<NiImage> *shrinkSource = glow->images;
+		// the image a pass draws from: up through the smaller frame buffers here, back down in the blur
+		int source = 0;
 		for ( pass = 0; pass < 3; pass++ ) {
 			vertices = new NiPoint3[samples * 4];
 			textures = new NiPoint2[samples * 4];
@@ -367,8 +367,8 @@ GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 				vertices[vertex + 1] = NiPoint3( 1.0f, 0.0f, 1.0f );
 				vertices[vertex + 2] = NiPoint3( 1.0f, 1.0f, 1.0f );
 				vertices[vertex + 3] = NiPoint3( 0.0f, 1.0f, 1.0f );
-				float u = ( DOWNSAMPLE_OFFSETS[quad][0] + 0.5f ) / size;
-				float v = ( DOWNSAMPLE_OFFSETS[quad][1] + 0.5f ) / size;
+				float u = ( downsampleOffsets[quad][0] + 0.5f ) / size;
+				float v = ( downsampleOffsets[quad][1] + 0.5f ) / size;
 				textures[vertex] = NiPoint2( u, v + 1.0f );
 				textures[vertex + 1] = NiPoint2( u + 1.0f, v + 1.0f );
 				textures[vertex + 2] = NiPoint2( u + 1.0f, v );
@@ -389,7 +389,7 @@ GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 			glow->shapes[pass]->AttachProperty( material );
 			glow->shapes[pass]->AttachProperty( alpha );
 			NiPointer<NiTextureProperty> texture = new NiTextureProperty;
-			texture->SetImage( *shrinkSource++ );
+			texture->SetImage( glow->images[source++] );
 			glow->shapes[pass]->AttachProperty( texture );
 			glow->shapes[pass]->Update( 0.0f );
 			glow->shapes[pass]->UpdateProperties();
@@ -403,8 +403,6 @@ GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 			alpha->SetSrcBlendMode( NiAlphaProperty::ALPHA_SRCALPHA );
 			alpha->SetDestBlendMode( NiAlphaProperty::ALPHA_ONE );
 			int samples = 5;
-			// from the smallest image back up to the 128-pixel one
-			NiPointer<NiImage> *blurSource = &glow->images[3];
 			if ( is16Bit ) {
 				samples = 1;
 			}
@@ -419,8 +417,8 @@ GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 					vertices[vertex + 1] = NiPoint3( 1.0f, 0.0f, 1.0f );
 					vertices[vertex + 2] = NiPoint3( 1.0f, 1.0f, 1.0f );
 					vertices[vertex + 3] = NiPoint3( 0.0f, 1.0f, 1.0f );
-					float u = ( BLUR_OFFSETS[quad][0] + 0.5f ) * ( 1.0f / 256.0f );
-					float v = ( BLUR_OFFSETS[quad][1] + 0.5f ) * ( 1.0f / 256.0f );
+					float u = ( blurOffsets[quad][0] + 0.5f ) * ( 1.0f / 256.0f );
+					float v = ( blurOffsets[quad][1] + 0.5f ) * ( 1.0f / 256.0f );
 					textures[vertex] = NiPoint2( u, v + 1.0f );
 					textures[vertex + 1] = NiPoint2( u + 1.0f, v + 1.0f );
 					textures[vertex + 2] = NiPoint2( u + 1.0f, v );
@@ -449,8 +447,8 @@ GlowRenderer *GlowRenderer::Create( NiRender *renderer_ ) {
 				glow->shapes[pass + 3]->AttachProperty( textureMode );
 				glow->shapes[pass + 3]->AttachProperty( vertexColor );
 				NiPointer<NiTextureProperty> texture = new NiTextureProperty;
-				texture->SetImage( *blurSource );
-				blurSource--;
+				texture->SetImage( glow->images[source] );
+				source--;
 				glow->shapes[pass + 3]->AttachProperty( texture );
 				glow->shapes[pass + 3]->Update( 0.0f );
 				glow->shapes[pass + 3]->UpdateProperties();

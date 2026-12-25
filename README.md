@@ -6,11 +6,11 @@ the aim of a readable code base and a working game built from it.
 
 ## Where it stands
 
-**87.5% of the game's code** (22,458 functions) is rebuilt from source and compiles to exactly the original bytes.
+**90.5% of the game's code** (22,642 functions) is rebuilt from source and compiles to exactly the original bytes.
 
-98% of the game's functions are rebuilt exactly (87.5% of the code by volume). The rest is written and compiles: 
-those functions are on average 86% identical to the original, instruction for instruction, and most of them 
-already behave exactly like it.
+98.8% of the game's functions are rebuilt exactly (90.5% of the code by volume). The rest is written and compiles: 200
+functions already give the original bytes but are held back until their source is proven or reads properly, and the last
+68 are on average 93% identical to the original, instruction for instruction.
 
 That covers the game itself, the 3D engine it runs on (NetImmerse 3.1), the Python interpreter that runs its mission
 scripts, the bindings between the two, and the GameSpy networking code. The rest is still being worked on; the
@@ -21,7 +21,7 @@ movement, repair, cameras and warp, runs the original game and the rebuilt one s
 measures. 143 scenarios agree within the variation the original itself shows from run to run. The other 9, mostly AI
 fights that vary a lot on both sides, are being rechecked with more runs.
 
-for a more detailed reading you can look up the [RETROSPECTIVE.md](RETROSPECTIVE.md)
+For a more detailed reading, see [RETROSPECTIVE.md](RETROSPECTIVE.md).
 
 ## How "exactly the original bytes" works
 

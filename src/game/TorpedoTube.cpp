@@ -39,170 +39,170 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0057e820 _$E509
-// FUNCTION: STBC 0x0057e840 _$E508
+// FUNCTION: STBC 0x0057e820 _$E508
+// FUNCTION: STBC 0x0057e840 _$E507
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0057c250 _$E79
-// FUNCTION: STBC 0x0057c260 _$E78
-// FUNCTION: STBC 0x0057c270 _$E226
-// FUNCTION: STBC 0x0057c280 _$E225
-// FUNCTION: STBC 0x0057c290 _$E83
-// FUNCTION: STBC 0x0057c2a0 _$E82
-// FUNCTION: STBC 0x0057c2b0 _$E87
-// FUNCTION: STBC 0x0057c2c0 _$E86
-// FUNCTION: STBC 0x0057c2d0 _$E91
-// FUNCTION: STBC 0x0057c2e0 _$E90
-// FUNCTION: STBC 0x0057c2f0 _$E95
-// FUNCTION: STBC 0x0057c300 _$E94
-// FUNCTION: STBC 0x0057c310 _$E110
-// FUNCTION: STBC 0x0057c320 _$E109
-// FUNCTION: STBC 0x0057df00 _$E233
-// FUNCTION: STBC 0x0057df10 _$E232
-// FUNCTION: STBC 0x0057e060 _$E246
-// FUNCTION: STBC 0x0057e070 _$E245
-// FUNCTION: STBC 0x0057e080 _$E115
-// FUNCTION: STBC 0x0057e090 _$E114
-// FUNCTION: STBC 0x0057e0a0 _$E318
-// FUNCTION: STBC 0x0057e0b0 _$E317
-// FUNCTION: STBC 0x0057e0c0 _$E119
-// FUNCTION: STBC 0x0057e0d0 _$E118
-// FUNCTION: STBC 0x0057e0e0 _$E322
-// FUNCTION: STBC 0x0057e0f0 _$E321
-// FUNCTION: STBC 0x0057e100 _$E329
-// FUNCTION: STBC 0x0057e110 _$E328
-// FUNCTION: STBC 0x0057e120 _$E348
-// FUNCTION: STBC 0x0057e130 _$E347
-// FUNCTION: STBC 0x0057e140 _$E352
-// FUNCTION: STBC 0x0057e150 _$E351
-// FUNCTION: STBC 0x0057e160 _$E251
-// FUNCTION: STBC 0x0057e170 _$E250
-// FUNCTION: STBC 0x0057e180 _$E182
-// FUNCTION: STBC 0x0057e190 _$E181
-// FUNCTION: STBC 0x0057e1a0 _$E186
-// FUNCTION: STBC 0x0057e1b0 _$E185
-// FUNCTION: STBC 0x0057e1c0 _$E190
-// FUNCTION: STBC 0x0057e1d0 _$E189
-// FUNCTION: STBC 0x0057e1e0 _$E197
-// FUNCTION: STBC 0x0057e1f0 _$E196
-// FUNCTION: STBC 0x0057e200 _$E201
-// FUNCTION: STBC 0x0057e210 _$E200
-// FUNCTION: STBC 0x0057e220 _$E207
-// FUNCTION: STBC 0x0057e230 _$E206
-// FUNCTION: STBC 0x0057e240 _$E356
-// FUNCTION: STBC 0x0057e250 _$E355
-// FUNCTION: STBC 0x0057e260 _$E360
-// FUNCTION: STBC 0x0057e270 _$E359
-// FUNCTION: STBC 0x0057e280 _$E364
-// FUNCTION: STBC 0x0057e290 _$E363
-// FUNCTION: STBC 0x0057e2a0 _$E368
-// FUNCTION: STBC 0x0057e2b0 _$E367
-// FUNCTION: STBC 0x0057e2c0 _$E372
-// FUNCTION: STBC 0x0057e2d0 _$E371
-// FUNCTION: STBC 0x0057e2e0 _$E376
-// FUNCTION: STBC 0x0057e2f0 _$E375
-// FUNCTION: STBC 0x0057e300 _$E380
-// FUNCTION: STBC 0x0057e310 _$E379
-// FUNCTION: STBC 0x0057e320 _$E384
-// FUNCTION: STBC 0x0057e330 _$E383
-// FUNCTION: STBC 0x0057e340 _$E388
-// FUNCTION: STBC 0x0057e350 _$E387
-// FUNCTION: STBC 0x0057e360 _$E392
-// FUNCTION: STBC 0x0057e370 _$E391
-// FUNCTION: STBC 0x0057e380 _$E256
-// FUNCTION: STBC 0x0057e390 _$E255
-// FUNCTION: STBC 0x0057e3a0 _$E396
-// FUNCTION: STBC 0x0057e3b0 _$E395
-// FUNCTION: STBC 0x0057e3c0 _$E261
-// FUNCTION: STBC 0x0057e3d0 _$E260
-// FUNCTION: STBC 0x0057e3e0 _$E400
-// FUNCTION: STBC 0x0057e3f0 _$E399
-// FUNCTION: STBC 0x0057e400 _$E404
-// FUNCTION: STBC 0x0057e410 _$E403
-// FUNCTION: STBC 0x0057e420 _$E408
-// FUNCTION: STBC 0x0057e430 _$E407
-// FUNCTION: STBC 0x0057e440 _$E412
-// FUNCTION: STBC 0x0057e450 _$E411
-// FUNCTION: STBC 0x0057e460 _$E135
-// FUNCTION: STBC 0x0057e470 _$E134
-// FUNCTION: STBC 0x0057e480 _$E416
-// FUNCTION: STBC 0x0057e490 _$E415
-// FUNCTION: STBC 0x0057e4a0 _$E420
-// FUNCTION: STBC 0x0057e4b0 _$E419
-// FUNCTION: STBC 0x0057e4c0 _$E424
-// FUNCTION: STBC 0x0057e4d0 _$E423
-// FUNCTION: STBC 0x0057e4e0 _$E267
-// FUNCTION: STBC 0x0057e4f0 _$E266
-// FUNCTION: STBC 0x0057e500 _$E272
-// FUNCTION: STBC 0x0057e510 _$E271
-// FUNCTION: STBC 0x0057e520 _$E282
-// FUNCTION: STBC 0x0057e530 _$E281
-// FUNCTION: STBC 0x0057e540 _$E428
-// FUNCTION: STBC 0x0057e550 _$E427
-// FUNCTION: STBC 0x0057e560 _$E287
-// FUNCTION: STBC 0x0057e570 _$E286
-// FUNCTION: STBC 0x0057e580 _$E432
-// FUNCTION: STBC 0x0057e590 _$E431
-// FUNCTION: STBC 0x0057e5a0 _$E436
-// FUNCTION: STBC 0x0057e5b0 _$E435
-// FUNCTION: STBC 0x0057e5c0 _$E292
-// FUNCTION: STBC 0x0057e5d0 _$E291
-// FUNCTION: STBC 0x0057e5e0 _$E440
-// FUNCTION: STBC 0x0057e5f0 _$E439
-// FUNCTION: STBC 0x0057e600 _$E277
-// FUNCTION: STBC 0x0057e610 _$E276
-// FUNCTION: STBC 0x0057e620 _$E444
-// FUNCTION: STBC 0x0057e630 _$E443
-// FUNCTION: STBC 0x0057e640 _$E448
-// FUNCTION: STBC 0x0057e650 _$E447
-// FUNCTION: STBC 0x0057e660 _$E297
-// FUNCTION: STBC 0x0057e670 _$E296
-// FUNCTION: STBC 0x0057e680 _$E302
-// FUNCTION: STBC 0x0057e690 _$E301
-// FUNCTION: STBC 0x0057e6a0 _$E452
-// FUNCTION: STBC 0x0057e6b0 _$E451
-// FUNCTION: STBC 0x0057e6c0 _$E456
-// FUNCTION: STBC 0x0057e6d0 _$E455
-// FUNCTION: STBC 0x0057e6e0 _$E460
-// FUNCTION: STBC 0x0057e6f0 _$E459
-// FUNCTION: STBC 0x0057e700 _$E464
-// FUNCTION: STBC 0x0057e710 _$E463
-// FUNCTION: STBC 0x0057e720 _$E468
-// FUNCTION: STBC 0x0057e730 _$E467
-// FUNCTION: STBC 0x0057e740 _$E472
-// FUNCTION: STBC 0x0057e750 _$E471
-// FUNCTION: STBC 0x0057e760 _$E476
-// FUNCTION: STBC 0x0057e770 _$E475
-// FUNCTION: STBC 0x0057e780 _$E480
-// FUNCTION: STBC 0x0057e790 _$E479
-// FUNCTION: STBC 0x0057e7a0 _$E307
-// FUNCTION: STBC 0x0057e7b0 _$E306
-// FUNCTION: STBC 0x0057e7c0 _$E484
-// FUNCTION: STBC 0x0057e7d0 _$E483
-// FUNCTION: STBC 0x0057e7e0 _$E126
-// FUNCTION: STBC 0x0057e7f0 _$E125
-// FUNCTION: STBC 0x0057e800 _$E312
-// FUNCTION: STBC 0x0057e810 _$E311
-// FUNCTION: STBC 0x0057e850 _$E488
-// FUNCTION: STBC 0x0057e860 _$E487
-// FUNCTION: STBC 0x0057e870 _$E493
-// FUNCTION: STBC 0x0057e880 _$E492
-// FUNCTION: STBC 0x0057e890 _$E147
-// FUNCTION: STBC 0x0057e8a0 _$E146
+// FUNCTION: STBC 0x0057c250 _$E78
+// FUNCTION: STBC 0x0057c260 _$E77
+// FUNCTION: STBC 0x0057c270 _$E225
+// FUNCTION: STBC 0x0057c280 _$E224
+// FUNCTION: STBC 0x0057c290 _$E82
+// FUNCTION: STBC 0x0057c2a0 _$E81
+// FUNCTION: STBC 0x0057c2b0 _$E86
+// FUNCTION: STBC 0x0057c2c0 _$E85
+// FUNCTION: STBC 0x0057c2d0 _$E90
+// FUNCTION: STBC 0x0057c2e0 _$E89
+// FUNCTION: STBC 0x0057c2f0 _$E94
+// FUNCTION: STBC 0x0057c300 _$E93
+// FUNCTION: STBC 0x0057c310 _$E109
+// FUNCTION: STBC 0x0057c320 _$E108
+// FUNCTION: STBC 0x0057df00 _$E232
+// FUNCTION: STBC 0x0057df10 _$E231
+// FUNCTION: STBC 0x0057e060 _$E245
+// FUNCTION: STBC 0x0057e070 _$E244
+// FUNCTION: STBC 0x0057e080 _$E114
+// FUNCTION: STBC 0x0057e090 _$E113
+// FUNCTION: STBC 0x0057e0a0 _$E317
+// FUNCTION: STBC 0x0057e0b0 _$E316
+// FUNCTION: STBC 0x0057e0c0 _$E118
+// FUNCTION: STBC 0x0057e0d0 _$E117
+// FUNCTION: STBC 0x0057e0e0 _$E321
+// FUNCTION: STBC 0x0057e0f0 _$E320
+// FUNCTION: STBC 0x0057e100 _$E328
+// FUNCTION: STBC 0x0057e110 _$E327
+// FUNCTION: STBC 0x0057e120 _$E347
+// FUNCTION: STBC 0x0057e130 _$E346
+// FUNCTION: STBC 0x0057e140 _$E351
+// FUNCTION: STBC 0x0057e150 _$E350
+// FUNCTION: STBC 0x0057e160 _$E250
+// FUNCTION: STBC 0x0057e170 _$E249
+// FUNCTION: STBC 0x0057e180 _$E181
+// FUNCTION: STBC 0x0057e190 _$E180
+// FUNCTION: STBC 0x0057e1a0 _$E185
+// FUNCTION: STBC 0x0057e1b0 _$E184
+// FUNCTION: STBC 0x0057e1c0 _$E189
+// FUNCTION: STBC 0x0057e1d0 _$E188
+// FUNCTION: STBC 0x0057e1e0 _$E196
+// FUNCTION: STBC 0x0057e1f0 _$E195
+// FUNCTION: STBC 0x0057e200 _$E200
+// FUNCTION: STBC 0x0057e210 _$E199
+// FUNCTION: STBC 0x0057e220 _$E206
+// FUNCTION: STBC 0x0057e230 _$E205
+// FUNCTION: STBC 0x0057e240 _$E355
+// FUNCTION: STBC 0x0057e250 _$E354
+// FUNCTION: STBC 0x0057e260 _$E359
+// FUNCTION: STBC 0x0057e270 _$E358
+// FUNCTION: STBC 0x0057e280 _$E363
+// FUNCTION: STBC 0x0057e290 _$E362
+// FUNCTION: STBC 0x0057e2a0 _$E367
+// FUNCTION: STBC 0x0057e2b0 _$E366
+// FUNCTION: STBC 0x0057e2c0 _$E371
+// FUNCTION: STBC 0x0057e2d0 _$E370
+// FUNCTION: STBC 0x0057e2e0 _$E375
+// FUNCTION: STBC 0x0057e2f0 _$E374
+// FUNCTION: STBC 0x0057e300 _$E379
+// FUNCTION: STBC 0x0057e310 _$E378
+// FUNCTION: STBC 0x0057e320 _$E383
+// FUNCTION: STBC 0x0057e330 _$E382
+// FUNCTION: STBC 0x0057e340 _$E387
+// FUNCTION: STBC 0x0057e350 _$E386
+// FUNCTION: STBC 0x0057e360 _$E391
+// FUNCTION: STBC 0x0057e370 _$E390
+// FUNCTION: STBC 0x0057e380 _$E255
+// FUNCTION: STBC 0x0057e390 _$E254
+// FUNCTION: STBC 0x0057e3a0 _$E395
+// FUNCTION: STBC 0x0057e3b0 _$E394
+// FUNCTION: STBC 0x0057e3c0 _$E260
+// FUNCTION: STBC 0x0057e3d0 _$E259
+// FUNCTION: STBC 0x0057e3e0 _$E399
+// FUNCTION: STBC 0x0057e3f0 _$E398
+// FUNCTION: STBC 0x0057e400 _$E403
+// FUNCTION: STBC 0x0057e410 _$E402
+// FUNCTION: STBC 0x0057e420 _$E407
+// FUNCTION: STBC 0x0057e430 _$E406
+// FUNCTION: STBC 0x0057e440 _$E411
+// FUNCTION: STBC 0x0057e450 _$E410
+// FUNCTION: STBC 0x0057e460 _$E134
+// FUNCTION: STBC 0x0057e470 _$E133
+// FUNCTION: STBC 0x0057e480 _$E415
+// FUNCTION: STBC 0x0057e490 _$E414
+// FUNCTION: STBC 0x0057e4a0 _$E419
+// FUNCTION: STBC 0x0057e4b0 _$E418
+// FUNCTION: STBC 0x0057e4c0 _$E423
+// FUNCTION: STBC 0x0057e4d0 _$E422
+// FUNCTION: STBC 0x0057e4e0 _$E266
+// FUNCTION: STBC 0x0057e4f0 _$E265
+// FUNCTION: STBC 0x0057e500 _$E271
+// FUNCTION: STBC 0x0057e510 _$E270
+// FUNCTION: STBC 0x0057e520 _$E281
+// FUNCTION: STBC 0x0057e530 _$E280
+// FUNCTION: STBC 0x0057e540 _$E427
+// FUNCTION: STBC 0x0057e550 _$E426
+// FUNCTION: STBC 0x0057e560 _$E286
+// FUNCTION: STBC 0x0057e570 _$E285
+// FUNCTION: STBC 0x0057e580 _$E431
+// FUNCTION: STBC 0x0057e590 _$E430
+// FUNCTION: STBC 0x0057e5a0 _$E435
+// FUNCTION: STBC 0x0057e5b0 _$E434
+// FUNCTION: STBC 0x0057e5c0 _$E291
+// FUNCTION: STBC 0x0057e5d0 _$E290
+// FUNCTION: STBC 0x0057e5e0 _$E439
+// FUNCTION: STBC 0x0057e5f0 _$E438
+// FUNCTION: STBC 0x0057e600 _$E276
+// FUNCTION: STBC 0x0057e610 _$E275
+// FUNCTION: STBC 0x0057e620 _$E443
+// FUNCTION: STBC 0x0057e630 _$E442
+// FUNCTION: STBC 0x0057e640 _$E447
+// FUNCTION: STBC 0x0057e650 _$E446
+// FUNCTION: STBC 0x0057e660 _$E296
+// FUNCTION: STBC 0x0057e670 _$E295
+// FUNCTION: STBC 0x0057e680 _$E301
+// FUNCTION: STBC 0x0057e690 _$E300
+// FUNCTION: STBC 0x0057e6a0 _$E451
+// FUNCTION: STBC 0x0057e6b0 _$E450
+// FUNCTION: STBC 0x0057e6c0 _$E455
+// FUNCTION: STBC 0x0057e6d0 _$E454
+// FUNCTION: STBC 0x0057e6e0 _$E459
+// FUNCTION: STBC 0x0057e6f0 _$E458
+// FUNCTION: STBC 0x0057e700 _$E463
+// FUNCTION: STBC 0x0057e710 _$E462
+// FUNCTION: STBC 0x0057e720 _$E467
+// FUNCTION: STBC 0x0057e730 _$E466
+// FUNCTION: STBC 0x0057e740 _$E471
+// FUNCTION: STBC 0x0057e750 _$E470
+// FUNCTION: STBC 0x0057e760 _$E475
+// FUNCTION: STBC 0x0057e770 _$E474
+// FUNCTION: STBC 0x0057e780 _$E479
+// FUNCTION: STBC 0x0057e790 _$E478
+// FUNCTION: STBC 0x0057e7a0 _$E306
+// FUNCTION: STBC 0x0057e7b0 _$E305
+// FUNCTION: STBC 0x0057e7c0 _$E483
+// FUNCTION: STBC 0x0057e7d0 _$E482
+// FUNCTION: STBC 0x0057e7e0 _$E125
+// FUNCTION: STBC 0x0057e7f0 _$E124
+// FUNCTION: STBC 0x0057e800 _$E311
+// FUNCTION: STBC 0x0057e810 _$E310
+// FUNCTION: STBC 0x0057e850 _$E487
+// FUNCTION: STBC 0x0057e860 _$E486
+// FUNCTION: STBC 0x0057e870 _$E492
+// FUNCTION: STBC 0x0057e880 _$E491
+// FUNCTION: STBC 0x0057e890 _$E146
+// FUNCTION: STBC 0x0057e8a0 _$E145
 
 // Standard streams, handler tables and other file-scope statics.
-// FUNCTION: STBC 0x0057c1d0 _$E161
-// FUNCTION: STBC 0x0057c1e0 _$E158
-// FUNCTION: STBC 0x0057c1f0 _$E160
-// FUNCTION: STBC 0x0057c200 _$E159
-// FUNCTION: STBC 0x0057c210 _$E167
-// FUNCTION: STBC 0x0057c220 _$E164
-// FUNCTION: STBC 0x0057c230 _$E166
-// FUNCTION: STBC 0x0057c240 _$E165
-// FUNCTION: STBC 0x0057c430 _$E499
-// FUNCTION: STBC 0x0057c440 _$E495
-// FUNCTION: STBC 0x0057c450 _$E498
-// FUNCTION: STBC 0x0057c460 _$E496
+// FUNCTION: STBC 0x0057c1d0 _$E160
+// FUNCTION: STBC 0x0057c1e0 _$E157
+// FUNCTION: STBC 0x0057c1f0 _$E159
+// FUNCTION: STBC 0x0057c200 _$E158
+// FUNCTION: STBC 0x0057c210 _$E166
+// FUNCTION: STBC 0x0057c220 _$E163
+// FUNCTION: STBC 0x0057c230 _$E165
+// FUNCTION: STBC 0x0057c240 _$E164
+// FUNCTION: STBC 0x0057c430 _$E498
+// FUNCTION: STBC 0x0057c440 _$E494
+// FUNCTION: STBC 0x0057c450 _$E497
+// FUNCTION: STBC 0x0057c460 _$E495
 
 /*
 ================
@@ -626,7 +626,6 @@ outside multiplayer. The launch sound plays from the ship when asked.
 ================
 */
 // FUNCTION: STBC 0x0057cd90
-// PARKED: operand sort of the launch position's three fadds: retail loads the location first in x, y and z, ours the product; it needs the location's result temp numbered above the product's (docs/levers/x87.md, mod 8); the location as the left operand moves the GetWorldLocation call after the rotation (85.5)
 Torpedo *TorpedoTube::CreateTorpedo( bool playSound ) {
 	TorpedoSystem *system = (TorpedoSystem *)parentSubsystem;
 	ShipClass *ship = system->GetParentShip();
@@ -650,7 +649,9 @@ Torpedo *TorpedoTube::CreateTorpedo( bool playSound ) {
 	} else {
 		direction = ship->GetWorldRotation() * GetDirection();
 	}
-	velocity += direction * torpedo->GetLaunchSpeed();
+	// MATCH-PENDING: R17, the launch speed read into a local of its own (invented) is shown only by the operand order of the launch position's three additions
+	float launchSpeed = torpedo->GetLaunchSpeed();
+	velocity += direction * launchSpeed;
 	torpedo->SetVelocity( &velocity );
 
 	torpedo->SetParent( ship );
@@ -698,15 +699,14 @@ that cannot steer is pointed at where its target will be.
 ================
 */
 // FUNCTION: STBC 0x0057d110
-// PARKED: operand sort of the launch position's x fadd: retail loads the location first, ours the product (y and z agree); the x87 temp numbering CreateTorpedo's note describes
 Torpedo *TorpedoTube::CreateNetTorpedo( bool skewFire_, bool playSound, bool noTarget, int playerID, long targetID, const NiPoint3 &offset, const NiPoint3 &direction ) {
 	TorpedoSystem *system = (TorpedoSystem *)parentSubsystem;
-	if ( system == NULL ) {
+	if ( !system ) {
 		return NULL;
 	}
 	ShipClass *ship = system->GetParentShip();
 	SetClass *set = ship->GetContainingSet();
-	if ( set == NULL ) {
+	if ( !set ) {
 		return NULL;
 	}
 
@@ -724,10 +724,13 @@ Torpedo *TorpedoTube::CreateNetTorpedo( bool skewFire_, bool playSound, bool noT
 	} else {
 		launchDirection = ship->GetWorldRotation() * GetDirection();
 	}
-	velocity += launchDirection * torpedo->GetLaunchSpeed();
-	float launchSpeed = velocity.Length();
+	// MATCH-PENDING: R17, launchSpeed and distance in locals of their own and the plain pointer tests are
+	// shown only by the operand order of the launch position's x (0x57D1BC) and the inline budget
+	float launchSpeed = torpedo->GetLaunchSpeed();
+	velocity += launchDirection * launchSpeed;
+	float totalSpeed = velocity.Length();
 	velocity = direction;
-	velocity *= launchSpeed;
+	velocity *= totalSpeed;
 	torpedo->SetVelocity( &velocity );
 
 	torpedo->SetParent( ship );
@@ -736,14 +739,14 @@ Torpedo *TorpedoTube::CreateNetTorpedo( bool skewFire_, bool playSound, bool noT
 	torpedo->SetPlayerID( playerID );
 
 	char *launchSound = torpedo->GetLaunchSound();
-	if ( launchSound != NULL && playSound == true ) {
+	if ( launchSound && playSound == true ) {
 		TGSound *sound = g_kSoundManager.GetSound( launchSound );
-		if ( sound != NULL ) {
+		if ( sound ) {
 			if ( sound->GetParentNode() != ship->GetNode() ) {
 				sound->AttachToNode( ship->GetNode() );
 			}
 			TGSoundRegion *region = TGSoundRegion::GetRegion( set->GetName() );
-			if ( region != NULL ) {
+			if ( region ) {
 				region->AddSound( sound );
 			}
 			sound->Play( true );
@@ -761,7 +764,7 @@ Torpedo *TorpedoTube::CreateNetTorpedo( bool skewFire_, bool playSound, bool noT
 	float guidanceLifetime = torpedo->GetGuidanceLifeTime();
 	if ( maxAngularAccel == 0.0f || guidanceLifetime == 0.0f ) {
 		ShipClass *target = ShipClass::GetObjectByID( NULL, targetID );
-		if ( target != NULL ) {
+		if ( target ) {
 			NiPoint3 torpedoPosition = torpedo->GetTranslate();
 			NiPoint3 targetPosition = target->GetWorldLocation();
 			NiPoint3 torpedoVelocity = torpedo->GetVelocity();
@@ -770,7 +773,8 @@ Torpedo *TorpedoTube::CreateNetTorpedo( bool skewFire_, bool playSound, bool noT
 			NiPoint3 targetAcceleration = target->GetAcceleration();
 			if ( speed > 0.0f ) {
 				NiPoint3 offset = targetPosition - torpedoPosition;
-				float time = offset.Length() / speed;
+				float distance = offset.Length();
+				float time = distance / speed;
 				if ( time > 0.0f ) {
 					NiPoint3 predicted;
 					predicted = target->PredictPosition( targetPosition, targetVelocity, targetAcceleration, time );
@@ -800,7 +804,6 @@ passed since it fired, and it must not be disabled.
 ================
 */
 // FUNCTION: STBC 0x0057d780
-// PARKED: register: the inline GetOverallConditionPercentage takes the parent subsystem in eax in retail (this in ecx first, for GetDisabledPercentage), ecx here; PulseWeapon::CanFire (0x575180) has the same residue
 bool TorpedoTube::CanFire( void ) {
 	if ( numReady <= 0 ) {
 		return false;

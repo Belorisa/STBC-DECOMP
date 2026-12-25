@@ -56,8 +56,8 @@
 #include "NiTriShape.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0059c680 _$E515
-// FUNCTION: STBC 0x0059c6a0 _$E514
+// FUNCTION: STBC 0x0059c680 _$E514
+// FUNCTION: STBC 0x0059c6a0 _$E513
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00597330 _$E32
@@ -84,26 +84,26 @@
 // FUNCTION: STBC 0x0059ab70 _$E88
 // FUNCTION: STBC 0x0059b150 _$E104
 // FUNCTION: STBC 0x0059b160 _$E103
-// FUNCTION: STBC 0x0059bda0 _$E203
-// FUNCTION: STBC 0x0059bdb0 _$E202
-// FUNCTION: STBC 0x0059bdc0 _$E216
-// FUNCTION: STBC 0x0059bdd0 _$E215
+// FUNCTION: STBC 0x0059bda0 _$E202
+// FUNCTION: STBC 0x0059bdb0 _$E201
+// FUNCTION: STBC 0x0059bdc0 _$E215
+// FUNCTION: STBC 0x0059bdd0 _$E214
 // FUNCTION: STBC 0x0059bde0 _$E109
 // FUNCTION: STBC 0x0059bdf0 _$E108
-// FUNCTION: STBC 0x0059be00 _$E288
-// FUNCTION: STBC 0x0059be10 _$E287
+// FUNCTION: STBC 0x0059be00 _$E287
+// FUNCTION: STBC 0x0059be10 _$E286
 // FUNCTION: STBC 0x0059be20 _$E113
 // FUNCTION: STBC 0x0059be30 _$E112
-// FUNCTION: STBC 0x0059be40 _$E292
-// FUNCTION: STBC 0x0059be50 _$E291
-// FUNCTION: STBC 0x0059be60 _$E299
-// FUNCTION: STBC 0x0059be70 _$E298
-// FUNCTION: STBC 0x0059be80 _$E319
-// FUNCTION: STBC 0x0059be90 _$E318
-// FUNCTION: STBC 0x0059bea0 _$E323
-// FUNCTION: STBC 0x0059beb0 _$E322
-// FUNCTION: STBC 0x0059bec0 _$E221
-// FUNCTION: STBC 0x0059bed0 _$E220
+// FUNCTION: STBC 0x0059be40 _$E291
+// FUNCTION: STBC 0x0059be50 _$E290
+// FUNCTION: STBC 0x0059be60 _$E298
+// FUNCTION: STBC 0x0059be70 _$E297
+// FUNCTION: STBC 0x0059be80 _$E318
+// FUNCTION: STBC 0x0059be90 _$E317
+// FUNCTION: STBC 0x0059bea0 _$E322
+// FUNCTION: STBC 0x0059beb0 _$E321
+// FUNCTION: STBC 0x0059bec0 _$E220
+// FUNCTION: STBC 0x0059bed0 _$E219
 // FUNCTION: STBC 0x0059bee0 _$E156
 // FUNCTION: STBC 0x0059bef0 _$E155
 // FUNCTION: STBC 0x0059bf00 _$E160
@@ -116,106 +116,106 @@
 // FUNCTION: STBC 0x0059bf70 _$E174
 // FUNCTION: STBC 0x0059bf80 _$E181
 // FUNCTION: STBC 0x0059bf90 _$E180
-// FUNCTION: STBC 0x0059bfa0 _$E327
-// FUNCTION: STBC 0x0059bfb0 _$E326
-// FUNCTION: STBC 0x0059bfc0 _$E331
-// FUNCTION: STBC 0x0059bfd0 _$E330
-// FUNCTION: STBC 0x0059bfe0 _$E335
-// FUNCTION: STBC 0x0059bff0 _$E334
-// FUNCTION: STBC 0x0059c000 _$E339
-// FUNCTION: STBC 0x0059c010 _$E338
-// FUNCTION: STBC 0x0059c020 _$E343
-// FUNCTION: STBC 0x0059c030 _$E342
-// FUNCTION: STBC 0x0059c040 _$E347
-// FUNCTION: STBC 0x0059c050 _$E346
-// FUNCTION: STBC 0x0059c060 _$E351
-// FUNCTION: STBC 0x0059c070 _$E350
-// FUNCTION: STBC 0x0059c080 _$E355
-// FUNCTION: STBC 0x0059c090 _$E354
-// FUNCTION: STBC 0x0059c0a0 _$E359
-// FUNCTION: STBC 0x0059c0b0 _$E358
-// FUNCTION: STBC 0x0059c0c0 _$E363
-// FUNCTION: STBC 0x0059c0d0 _$E362
-// FUNCTION: STBC 0x0059c0e0 _$E226
-// FUNCTION: STBC 0x0059c0f0 _$E225
-// FUNCTION: STBC 0x0059c100 _$E367
-// FUNCTION: STBC 0x0059c110 _$E366
-// FUNCTION: STBC 0x0059c120 _$E231
-// FUNCTION: STBC 0x0059c130 _$E230
-// FUNCTION: STBC 0x0059c140 _$E371
-// FUNCTION: STBC 0x0059c150 _$E370
-// FUNCTION: STBC 0x0059c160 _$E375
-// FUNCTION: STBC 0x0059c170 _$E374
-// FUNCTION: STBC 0x0059c180 _$E379
-// FUNCTION: STBC 0x0059c190 _$E378
-// FUNCTION: STBC 0x0059c1a0 _$E383
-// FUNCTION: STBC 0x0059c1b0 _$E382
+// FUNCTION: STBC 0x0059bfa0 _$E326
+// FUNCTION: STBC 0x0059bfb0 _$E325
+// FUNCTION: STBC 0x0059bfc0 _$E330
+// FUNCTION: STBC 0x0059bfd0 _$E329
+// FUNCTION: STBC 0x0059bfe0 _$E334
+// FUNCTION: STBC 0x0059bff0 _$E333
+// FUNCTION: STBC 0x0059c000 _$E338
+// FUNCTION: STBC 0x0059c010 _$E337
+// FUNCTION: STBC 0x0059c020 _$E342
+// FUNCTION: STBC 0x0059c030 _$E341
+// FUNCTION: STBC 0x0059c040 _$E346
+// FUNCTION: STBC 0x0059c050 _$E345
+// FUNCTION: STBC 0x0059c060 _$E350
+// FUNCTION: STBC 0x0059c070 _$E349
+// FUNCTION: STBC 0x0059c080 _$E354
+// FUNCTION: STBC 0x0059c090 _$E353
+// FUNCTION: STBC 0x0059c0a0 _$E358
+// FUNCTION: STBC 0x0059c0b0 _$E357
+// FUNCTION: STBC 0x0059c0c0 _$E362
+// FUNCTION: STBC 0x0059c0d0 _$E361
+// FUNCTION: STBC 0x0059c0e0 _$E225
+// FUNCTION: STBC 0x0059c0f0 _$E224
+// FUNCTION: STBC 0x0059c100 _$E366
+// FUNCTION: STBC 0x0059c110 _$E365
+// FUNCTION: STBC 0x0059c120 _$E230
+// FUNCTION: STBC 0x0059c130 _$E229
+// FUNCTION: STBC 0x0059c140 _$E370
+// FUNCTION: STBC 0x0059c150 _$E369
+// FUNCTION: STBC 0x0059c160 _$E374
+// FUNCTION: STBC 0x0059c170 _$E373
+// FUNCTION: STBC 0x0059c180 _$E378
+// FUNCTION: STBC 0x0059c190 _$E377
+// FUNCTION: STBC 0x0059c1a0 _$E382
+// FUNCTION: STBC 0x0059c1b0 _$E381
 // FUNCTION: STBC 0x0059c1c0 _$E131
 // FUNCTION: STBC 0x0059c1d0 _$E130
-// FUNCTION: STBC 0x0059c1e0 _$E387
-// FUNCTION: STBC 0x0059c1f0 _$E386
-// FUNCTION: STBC 0x0059c200 _$E391
-// FUNCTION: STBC 0x0059c210 _$E390
-// FUNCTION: STBC 0x0059c220 _$E395
-// FUNCTION: STBC 0x0059c230 _$E394
-// FUNCTION: STBC 0x0059c240 _$E237
-// FUNCTION: STBC 0x0059c250 _$E236
-// FUNCTION: STBC 0x0059c260 _$E242
-// FUNCTION: STBC 0x0059c270 _$E241
-// FUNCTION: STBC 0x0059c280 _$E252
-// FUNCTION: STBC 0x0059c290 _$E251
-// FUNCTION: STBC 0x0059c2a0 _$E399
-// FUNCTION: STBC 0x0059c2b0 _$E398
-// FUNCTION: STBC 0x0059c2c0 _$E257
-// FUNCTION: STBC 0x0059c2d0 _$E256
-// FUNCTION: STBC 0x0059c2e0 _$E403
-// FUNCTION: STBC 0x0059c2f0 _$E402
-// FUNCTION: STBC 0x0059c300 _$E407
-// FUNCTION: STBC 0x0059c310 _$E406
-// FUNCTION: STBC 0x0059c320 _$E262
-// FUNCTION: STBC 0x0059c330 _$E261
-// FUNCTION: STBC 0x0059c340 _$E411
-// FUNCTION: STBC 0x0059c350 _$E410
-// FUNCTION: STBC 0x0059c360 _$E247
-// FUNCTION: STBC 0x0059c370 _$E246
-// FUNCTION: STBC 0x0059c3c0 _$E415
-// FUNCTION: STBC 0x0059c3d0 _$E414
-// FUNCTION: STBC 0x0059c3e0 _$E419
-// FUNCTION: STBC 0x0059c3f0 _$E418
-// FUNCTION: STBC 0x0059c400 _$E267
-// FUNCTION: STBC 0x0059c410 _$E266
-// FUNCTION: STBC 0x0059c420 _$E272
-// FUNCTION: STBC 0x0059c430 _$E271
-// FUNCTION: STBC 0x0059c440 _$E423
-// FUNCTION: STBC 0x0059c450 _$E422
-// FUNCTION: STBC 0x0059c460 _$E427
-// FUNCTION: STBC 0x0059c470 _$E426
-// FUNCTION: STBC 0x0059c480 _$E431
-// FUNCTION: STBC 0x0059c490 _$E430
-// FUNCTION: STBC 0x0059c4a0 _$E435
-// FUNCTION: STBC 0x0059c4b0 _$E434
-// FUNCTION: STBC 0x0059c4c0 _$E439
-// FUNCTION: STBC 0x0059c4d0 _$E438
-// FUNCTION: STBC 0x0059c4e0 _$E443
-// FUNCTION: STBC 0x0059c4f0 _$E442
-// FUNCTION: STBC 0x0059c500 _$E447
-// FUNCTION: STBC 0x0059c510 _$E446
-// FUNCTION: STBC 0x0059c520 _$E451
-// FUNCTION: STBC 0x0059c530 _$E450
-// FUNCTION: STBC 0x0059c540 _$E277
-// FUNCTION: STBC 0x0059c550 _$E276
-// FUNCTION: STBC 0x0059c560 _$E455
-// FUNCTION: STBC 0x0059c570 _$E454
+// FUNCTION: STBC 0x0059c1e0 _$E386
+// FUNCTION: STBC 0x0059c1f0 _$E385
+// FUNCTION: STBC 0x0059c200 _$E390
+// FUNCTION: STBC 0x0059c210 _$E389
+// FUNCTION: STBC 0x0059c220 _$E394
+// FUNCTION: STBC 0x0059c230 _$E393
+// FUNCTION: STBC 0x0059c240 _$E236
+// FUNCTION: STBC 0x0059c250 _$E235
+// FUNCTION: STBC 0x0059c260 _$E241
+// FUNCTION: STBC 0x0059c270 _$E240
+// FUNCTION: STBC 0x0059c280 _$E251
+// FUNCTION: STBC 0x0059c290 _$E250
+// FUNCTION: STBC 0x0059c2a0 _$E398
+// FUNCTION: STBC 0x0059c2b0 _$E397
+// FUNCTION: STBC 0x0059c2c0 _$E256
+// FUNCTION: STBC 0x0059c2d0 _$E255
+// FUNCTION: STBC 0x0059c2e0 _$E402
+// FUNCTION: STBC 0x0059c2f0 _$E401
+// FUNCTION: STBC 0x0059c300 _$E406
+// FUNCTION: STBC 0x0059c310 _$E405
+// FUNCTION: STBC 0x0059c320 _$E261
+// FUNCTION: STBC 0x0059c330 _$E260
+// FUNCTION: STBC 0x0059c340 _$E410
+// FUNCTION: STBC 0x0059c350 _$E409
+// FUNCTION: STBC 0x0059c360 _$E246
+// FUNCTION: STBC 0x0059c370 _$E245
+// FUNCTION: STBC 0x0059c3c0 _$E414
+// FUNCTION: STBC 0x0059c3d0 _$E413
+// FUNCTION: STBC 0x0059c3e0 _$E418
+// FUNCTION: STBC 0x0059c3f0 _$E417
+// FUNCTION: STBC 0x0059c400 _$E266
+// FUNCTION: STBC 0x0059c410 _$E265
+// FUNCTION: STBC 0x0059c420 _$E271
+// FUNCTION: STBC 0x0059c430 _$E270
+// FUNCTION: STBC 0x0059c440 _$E422
+// FUNCTION: STBC 0x0059c450 _$E421
+// FUNCTION: STBC 0x0059c460 _$E426
+// FUNCTION: STBC 0x0059c470 _$E425
+// FUNCTION: STBC 0x0059c480 _$E430
+// FUNCTION: STBC 0x0059c490 _$E429
+// FUNCTION: STBC 0x0059c4a0 _$E434
+// FUNCTION: STBC 0x0059c4b0 _$E433
+// FUNCTION: STBC 0x0059c4c0 _$E438
+// FUNCTION: STBC 0x0059c4d0 _$E437
+// FUNCTION: STBC 0x0059c4e0 _$E442
+// FUNCTION: STBC 0x0059c4f0 _$E441
+// FUNCTION: STBC 0x0059c500 _$E446
+// FUNCTION: STBC 0x0059c510 _$E445
+// FUNCTION: STBC 0x0059c520 _$E450
+// FUNCTION: STBC 0x0059c530 _$E449
+// FUNCTION: STBC 0x0059c540 _$E276
+// FUNCTION: STBC 0x0059c550 _$E275
+// FUNCTION: STBC 0x0059c560 _$E454
+// FUNCTION: STBC 0x0059c570 _$E453
 // FUNCTION: STBC 0x0059c580 _$E126
 // FUNCTION: STBC 0x0059c590 _$E125
-// FUNCTION: STBC 0x0059c5a0 _$E282
-// FUNCTION: STBC 0x0059c5b0 _$E281
-// FUNCTION: STBC 0x0059c700 _$E459
-// FUNCTION: STBC 0x0059c710 _$E458
-// FUNCTION: STBC 0x0059c720 _$E464
-// FUNCTION: STBC 0x0059c730 _$E463
-// FUNCTION: STBC 0x0059c740 _$E468
-// FUNCTION: STBC 0x0059c750 _$E467
+// FUNCTION: STBC 0x0059c5a0 _$E281
+// FUNCTION: STBC 0x0059c5b0 _$E280
+// FUNCTION: STBC 0x0059c700 _$E458
+// FUNCTION: STBC 0x0059c710 _$E457
+// FUNCTION: STBC 0x0059c720 _$E463
+// FUNCTION: STBC 0x0059c730 _$E462
+// FUNCTION: STBC 0x0059c740 _$E467
+// FUNCTION: STBC 0x0059c750 _$E466
 
 // DATA: STBC 0x98DE48 ?rtti@TGFuzzyClusterInnerGeom@@2VNiRTTI@@B
 #define MIN_SPIN	0.1f		// the least of the overlay controller's random spin, before its scale (invented name)
@@ -269,10 +269,10 @@ MetaNebula *MetaNebula::Cast( TGObject *object ) {
 }
 
 // The class's NiRTTI: its dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00597410 _$E494
-// FUNCTION: STBC 0x00597420 _$E490
-// FUNCTION: STBC 0x00597440 _$E493
-// FUNCTION: STBC 0x00597450 _$E491
+// FUNCTION: STBC 0x00597410 _$E493
+// FUNCTION: STBC 0x00597420 _$E489
+// FUNCTION: STBC 0x00597440 _$E492
+// FUNCTION: STBC 0x00597450 _$E490
 const NiRTTI TGFuzzyClusterInnerGeom::rtti( "TGFuzzyClusterInnerGeom", &NiTriShape::rtti );
 
 /*
@@ -318,10 +318,10 @@ protected:
 	NiMaterialProperty *	material;			// 0x50 the target's; its alpha fades
 };
 
-// FUNCTION: STBC 0x00597470 _$E500
-// FUNCTION: STBC 0x00597480 _$E496
-// FUNCTION: STBC 0x005974a0 _$E499
-// FUNCTION: STBC 0x005974b0 _$E497
+// FUNCTION: STBC 0x00597470 _$E499
+// FUNCTION: STBC 0x00597480 _$E495
+// FUNCTION: STBC 0x005974a0 _$E498
+// FUNCTION: STBC 0x005974b0 _$E496
 // DATA: STBC 0x98DE98 ?rtti@TGFuzzyClusterGeom@@2VNiRTTI@@B
 const NiRTTI TGFuzzyClusterGeom::rtti( "TGFuzzyClusterGeom", &TGFuzzyTriShape::rtti );
 
@@ -460,13 +460,6 @@ struct TextureTransform {
 	NiMatrix3	rotation;
 	NiPoint3	translation;
 
-	// CreateOverlay's identity: the scale stored before MakeIdentity's call,
-	// the point copied after it, as retail orders them
-	void		MakeIdentity( void ) {
-		scale = 1.0f;
-		rotation.MakeIdentity();
-		translation = NiPoint3::ZERO;
-	}
 	NiPoint3	operator*( const NiPoint3 &point ) const { return rotation * ( point * scale ) + translation; }
 };
 
@@ -481,7 +474,7 @@ the glow, which its controller keeps drifting within the overlay radius.
 ================
 */
 // FUNCTION: STBC 0x005976c0
-// DRAFT: inline set: everything up to the material's AttachProperty agrees; retail expands that site's NiPointer<NiProperty> constructor, which ours calls (0x42FD00: share 50, needs 53: 67 more units left at that site or 3 fewer sites after it, while the fog constructor's NiColor stays out of line at share 46 of 47); the scale's sign test loads the constant once before the branch where retail loads it in each arm
+// PARKED: inline budget: one NiPointer<NiProperty> constructor too many stays out of line (the material's AttachProperty, share 51 of 53). With the jitter drawn by NiUnitRandom() every call is retail's from 1613 own tuples (1588 in one expression, 1600 in two steps); nothing in retail shows the missing ones. The two reloads after the texture loop (0x597F80) then follow the count of symbols the headers declare: one more gives retail's order
 void Nebula::CreateOverlay( void ) {
 	SetNiObject( new NiNode );
 	overlayNode = new NiNode;
@@ -561,21 +554,19 @@ void Nebula::CreateOverlay( void ) {
 		// the texture coordinates: the vertices' x and y under a transform
 		// left at identity
 		TextureTransform transform;
-		transform.MakeIdentity();
+		transform.scale = 1.0f;
+		transform.rotation.MakeIdentity();
+		transform.translation = NiPoint3::ZERO;
 		NiGeometryData *data = geom->GetShapeData();
-		NiPoint3 *vertices = data->GetVertices();
 		NiPoint2 *textures = data->GetTextures();
+		NiPoint3 *vertices = data->GetVertices();
 		for ( unsigned int i = 0; i < geom->GetShapeData()->GetVertexCount(); i++ ) {
 			NiPoint3 mapped = transform * vertices[i];
 			textures[i].x = mapped.x;
 			textures[i].y = mapped.y;
 		}
 
-		if ( OVERLAY_RADIUS > 0.0f ) {
-			geom->SetScale( OVERLAY_RADIUS );
-		} else {
-			geom->SetScale( -OVERLAY_RADIUS );
-		}
+		geom->SetScale( OVERLAY_RADIUS );
 		overlayNode->AttachChild( geom, false );
 		innerGeom = geom;
 	}
@@ -646,7 +637,6 @@ as its normal and the colour, opaque.
 ================
 */
 // FUNCTION: STBC 0x005983c0
-// DRAFT: complete; the order of the table stores and the frame slots differ (faces at 0x38, retail 0x34), and the subdivision loop keeps other values in registers
 NiTriShape *Nebula::CreateSphere( float radius, unsigned int subdivisions, bool facingOut, const NiColor &color ) {
 	float golden = ( (float)sqrt( 5.0 ) + 1.0f ) * 0.5f;
 	NiPoint3 icosahedron[12] = {
@@ -697,11 +687,11 @@ NiTriShape *Nebula::CreateSphere( float radius, unsigned int subdivisions, bool 
 			unsigned short i0 = *in++;
 			unsigned short i1 = *in++;
 			unsigned short i2 = *in++;
-			vertices[numVertices] = vertices[i1] + vertices[i0];
+			vertices[numVertices] = vertices[i0] + vertices[i1];
 			vertices[numVertices].Unitize();
-			vertices[numVertices + 1] = vertices[i2] + vertices[i1];
+			vertices[numVertices + 1] = vertices[i1] + vertices[i2];
 			vertices[numVertices + 1].Unitize();
-			vertices[numVertices + 2] = vertices[i0] + vertices[i2];
+			vertices[numVertices + 2] = vertices[i2] + vertices[i0];
 			vertices[numVertices + 2].Unitize();
 			*out++ = i0;
 			*out++ = numVertices;
@@ -1269,10 +1259,10 @@ void MetaNebula::CreateExterior( void ) {
 	{
 		NiPointer<NiTriShape> sphere = CreateSphere( 1.0f, 2, false, color );
 		exterior = new TGFuzzyClusterInnerGeom( sphere->GetShapeData(), (NiNode *)GetNiObject() );
-		// the exterior is read before the scale's sign test: retail loads it ahead of that test's branch, and VC6's scheduler never moves a load above a branch (docs/c2-backend.md), so the original read it here (user's ruling, 2026-11-24)
+		// MATCH-PENDING: R17, exteriorObject, scale and clusters below are shown only by the inline budget (with any two of them the last pointer's destructor stays a call, 80.6)
 		NiAVObject *exteriorObject = exterior;
 		float scale = visibility * 0.8f;
-		exteriorObject->SetScale( scale > 0.0f ? scale : -scale );
+		exteriorObject->SetScale( scale );
 
 		NiPointer<NiZBufferProperty> zBuffer = new NiZBufferProperty;
 		zBuffer->SetZBufferTest( false );
@@ -1330,7 +1320,8 @@ void MetaNebula::CreateExterior( void ) {
 	niObject->AttachProperty( zBuffer );
 
 	niObject->UpdateProperties();
-	innerGeom->SetClusters( (NiNode *)GetNiObject() );
+	NiNode *clusters = (NiNode *)GetNiObject();
+	innerGeom->SetClusters( clusters );
 }
 
 /*
@@ -1530,7 +1521,6 @@ distance.
 ================
 */
 // FUNCTION: STBC 0x0059b2d0
-// DRAFT: inline budget: retail calls NiPoint3's three-float constructor out of line for the direction and for *end - hit1, and the last branch's operator=; visibility is read as the member: both of retail's compares load length first (fld length; fcomp visibility), the order an inline accessor never gives (its value is loaded first, and a NaN visibility then ends the loop where retail's goes on); a const float & accessor would give the order here but SetClass::Render's sites load the value first (fld [ecx+0x68]), so the accessor returns by value and these compares read the member; the two free sites the accessor supplied are still missing
 bool MetaNebula::CanSee( NiPoint3 *end, NiPoint3 *start ) {
 	NiPoint3 direction = *end - *start;
 	float length = 0.0f;
@@ -1553,8 +1543,11 @@ bool MetaNebula::CanSee( NiPoint3 *end, NiPoint3 *start ) {
 			}
 			length += inside.Length();
 		} else {
-			NiPoint3 toStart = sphere->center - *start;
-			NiPoint3 toEnd = sphere->center - *end;
+			// MATCH-PENDING: R17, the two offsets are declared first and assigned after, as inside is: only the inline budget shows it (retail calls the constructor at 0x59B3C7 and operator= at 0x59B4D4 out of line)
+			NiPoint3 toStart;
+			NiPoint3 toEnd;
+			toStart = sphere->center - *start;
+			toEnd = sphere->center - *end;
 			float startSqr = toStart * toStart;
 			float endSqr = toEnd * toEnd;
 			float radiusSqr = sphere->radius * sphere->radius;
@@ -1578,30 +1571,29 @@ modifier and for the nebula.
 ================
 */
 // FUNCTION: STBC 0x0059b520
-// DRAFT: complete, frame as retail's; retail calls the transform's vertex scaling (NiPoint3::operator*, 0x41CBD0) out of line where ours expands it (share 84, needs under 60: inlinewant asks 248 more units spent before the axis), and keeps this in ebp
 void MetaNebula::AddSphere( NiPoint3 *center, float radius ) {
 	NiPointer<NiTriShape> shape = CreateSphere( 1.0f, 2, true, NiColor::WHITE );
 	TGFuzzyClusterGeom *geom = new TGFuzzyClusterGeom( shape );
 	geom->AllocateFuzziness();
-	if ( radius > 0.0f ) {
-		geom->SetScale( radius );
-	} else {
-		geom->SetScale( -radius );
-	}
+	geom->SetScale( radius );
 	geom->SetTranslate( *center );
 
 	NiPoint3 axis( NiSymmetricRandom(), NiSymmetricRandom(), NiSymmetricRandom() );
 	axis.Unitize();
-	TextureTransform transform;
-	transform.scale = 1.0f;
-	transform.rotation.MakeRotation( rand() * NI_PI * ( 1.0f / RAND_MAX ), axis );
-	transform.translation = NiPoint3::ZERO;
-	NiPoint3 *vertices = geom->GetShapeData()->GetVertices();
-	NiPoint2 *textures = geom->GetShapeData()->GetTextures();
-	for ( unsigned int i = 0; i < geom->GetShapeData()->GetVertexCount(); i++ ) {
-		NiPoint3 texture = transform * vertices[i];
-		textures[i].x = texture.x;
-		textures[i].y = texture.y;
+	{
+		// MATCH-PENDING: R17, the bare block around the transform and its loop is shown only by the schedule (retail loads
+		// NiPoint3::ZERO's y first, 0x59B6D6); GetSpheres, on the modifier (invented) and here, only by the inline budget
+		TextureTransform transform;
+		transform.scale = 1.0f;
+		transform.rotation.MakeRotation( rand() * NI_PI * ( 1.0f / RAND_MAX ), axis );
+		transform.translation = NiPoint3::ZERO;
+		NiPoint2 *textures = geom->GetShapeData()->GetTextures();
+		NiPoint3 *vertices = geom->GetShapeData()->GetVertices();
+		for ( unsigned int i = 0; i < geom->GetShapeData()->GetVertexCount(); i++ ) {
+			NiPoint3 texture = transform * vertices[i];
+			textures[i].x = texture.x;
+			textures[i].y = texture.y;
+		}
 	}
 	geom->SetFadeDistance( GetVisibility() * 0.8f );
 
@@ -1614,12 +1606,12 @@ void MetaNebula::AddSphere( NiPoint3 *center, float radius ) {
 	DistanceSphere *sphere = new DistanceSphere;
 	sphere->radius = radius;
 	sphere->center = *center;
-	modifier->AddSphere( sphere );
+	modifier->GetSpheres()->AddTail( sphere );
 
 	sphere = new DistanceSphere;
 	sphere->radius = radius;
 	sphere->center = *center;
-	spheres.AddTail( sphere );
+	GetSpheres()->AddTail( sphere );
 }
 
 /*

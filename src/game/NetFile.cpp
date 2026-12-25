@@ -37,8 +37,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006a7650 _$E485
-// FUNCTION: STBC 0x006a7670 _$E484
+// FUNCTION: STBC 0x006a7650 _$E484
+// FUNCTION: STBC 0x006a7670 _$E483
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x006a5210 _$E32
@@ -79,133 +79,133 @@
 // FUNCTION: STBC 0x006a69b0 _$E246
 // FUNCTION: STBC 0x006a69c0 _$E254
 // FUNCTION: STBC 0x006a69d0 _$E253
-// FUNCTION: STBC 0x006a69e0 _$E301
-// FUNCTION: STBC 0x006a69f0 _$E300
-// FUNCTION: STBC 0x006a6a00 _$E305
-// FUNCTION: STBC 0x006a6a10 _$E304
+// FUNCTION: STBC 0x006a69e0 _$E300
+// FUNCTION: STBC 0x006a69f0 _$E299
+// FUNCTION: STBC 0x006a6a00 _$E304
+// FUNCTION: STBC 0x006a6a10 _$E303
 // FUNCTION: STBC 0x006a6a20 _$E157
 // FUNCTION: STBC 0x006a6a30 _$E156
-// FUNCTION: STBC 0x006a6a40 _$E290
-// FUNCTION: STBC 0x006a6a50 _$E289
-// FUNCTION: STBC 0x006a6a60 _$E294
-// FUNCTION: STBC 0x006a6a70 _$E293
-// FUNCTION: STBC 0x006a6a80 _$E317
-// FUNCTION: STBC 0x006a6a90 _$E316
-// FUNCTION: STBC 0x006a6aa0 _$E324
-// FUNCTION: STBC 0x006a6ab0 _$E323
-// FUNCTION: STBC 0x006a6ac0 _$E364
-// FUNCTION: STBC 0x006a6ad0 _$E363
-// FUNCTION: STBC 0x006a6ae0 _$E370
-// FUNCTION: STBC 0x006a6af0 _$E369
-// FUNCTION: STBC 0x006a6b00 _$E309
-// FUNCTION: STBC 0x006a6b10 _$E308
-// FUNCTION: STBC 0x006a6b20 _$E313
-// FUNCTION: STBC 0x006a6b30 _$E312
-// FUNCTION: STBC 0x006a6b60 _$E328
-// FUNCTION: STBC 0x006a6b70 _$E327
-// FUNCTION: STBC 0x006a6b80 _$E332
-// FUNCTION: STBC 0x006a6b90 _$E331
-// FUNCTION: STBC 0x006a6ba0 _$E336
-// FUNCTION: STBC 0x006a6bb0 _$E335
-// FUNCTION: STBC 0x006a6bc0 _$E340
-// FUNCTION: STBC 0x006a6bd0 _$E339
-// FUNCTION: STBC 0x006a6be0 _$E344
-// FUNCTION: STBC 0x006a6bf0 _$E343
-// FUNCTION: STBC 0x006a6c00 _$E348
-// FUNCTION: STBC 0x006a6c10 _$E347
-// FUNCTION: STBC 0x006a6c20 _$E352
-// FUNCTION: STBC 0x006a6c30 _$E351
-// FUNCTION: STBC 0x006a6c40 _$E356
-// FUNCTION: STBC 0x006a6c50 _$E355
+// FUNCTION: STBC 0x006a6a40 _$E289
+// FUNCTION: STBC 0x006a6a50 _$E288
+// FUNCTION: STBC 0x006a6a60 _$E293
+// FUNCTION: STBC 0x006a6a70 _$E292
+// FUNCTION: STBC 0x006a6a80 _$E316
+// FUNCTION: STBC 0x006a6a90 _$E315
+// FUNCTION: STBC 0x006a6aa0 _$E323
+// FUNCTION: STBC 0x006a6ab0 _$E322
+// FUNCTION: STBC 0x006a6ac0 _$E363
+// FUNCTION: STBC 0x006a6ad0 _$E362
+// FUNCTION: STBC 0x006a6ae0 _$E369
+// FUNCTION: STBC 0x006a6af0 _$E368
+// FUNCTION: STBC 0x006a6b00 _$E308
+// FUNCTION: STBC 0x006a6b10 _$E307
+// FUNCTION: STBC 0x006a6b20 _$E312
+// FUNCTION: STBC 0x006a6b30 _$E311
+// FUNCTION: STBC 0x006a6b60 _$E327
+// FUNCTION: STBC 0x006a6b70 _$E326
+// FUNCTION: STBC 0x006a6b80 _$E331
+// FUNCTION: STBC 0x006a6b90 _$E330
+// FUNCTION: STBC 0x006a6ba0 _$E335
+// FUNCTION: STBC 0x006a6bb0 _$E334
+// FUNCTION: STBC 0x006a6bc0 _$E339
+// FUNCTION: STBC 0x006a6bd0 _$E338
+// FUNCTION: STBC 0x006a6be0 _$E343
+// FUNCTION: STBC 0x006a6bf0 _$E342
+// FUNCTION: STBC 0x006a6c00 _$E347
+// FUNCTION: STBC 0x006a6c10 _$E346
+// FUNCTION: STBC 0x006a6c20 _$E351
+// FUNCTION: STBC 0x006a6c30 _$E350
+// FUNCTION: STBC 0x006a6c40 _$E355
+// FUNCTION: STBC 0x006a6c50 _$E354
 // FUNCTION: STBC 0x006a6c60 _$E162
 // FUNCTION: STBC 0x006a6c70 _$E161
-// FUNCTION: STBC 0x006a6c80 _$E360
-// FUNCTION: STBC 0x006a6c90 _$E359
+// FUNCTION: STBC 0x006a6c80 _$E359
+// FUNCTION: STBC 0x006a6c90 _$E358
 // FUNCTION: STBC 0x006a6ca0 _$E167
 // FUNCTION: STBC 0x006a6cb0 _$E166
-// FUNCTION: STBC 0x006a6cc0 _$E374
-// FUNCTION: STBC 0x006a6cd0 _$E373
-// FUNCTION: STBC 0x006a6ce0 _$E378
-// FUNCTION: STBC 0x006a6cf0 _$E377
-// FUNCTION: STBC 0x006a6d00 _$E382
-// FUNCTION: STBC 0x006a6d10 _$E381
-// FUNCTION: STBC 0x006a6d20 _$E386
-// FUNCTION: STBC 0x006a6d30 _$E385
+// FUNCTION: STBC 0x006a6cc0 _$E373
+// FUNCTION: STBC 0x006a6cd0 _$E372
+// FUNCTION: STBC 0x006a6ce0 _$E377
+// FUNCTION: STBC 0x006a6cf0 _$E376
+// FUNCTION: STBC 0x006a6d00 _$E381
+// FUNCTION: STBC 0x006a6d10 _$E380
+// FUNCTION: STBC 0x006a6d20 _$E385
+// FUNCTION: STBC 0x006a6d30 _$E384
 // FUNCTION: STBC 0x006a6d40 _$E176
 // FUNCTION: STBC 0x006a6d50 _$E175
-// FUNCTION: STBC 0x006a6d60 _$E390
-// FUNCTION: STBC 0x006a6d70 _$E389
-// FUNCTION: STBC 0x006a6d80 _$E394
-// FUNCTION: STBC 0x006a6d90 _$E393
-// FUNCTION: STBC 0x006a6da0 _$E398
-// FUNCTION: STBC 0x006a6db0 _$E397
+// FUNCTION: STBC 0x006a6d60 _$E389
+// FUNCTION: STBC 0x006a6d70 _$E388
+// FUNCTION: STBC 0x006a6d80 _$E393
+// FUNCTION: STBC 0x006a6d90 _$E392
+// FUNCTION: STBC 0x006a6da0 _$E397
+// FUNCTION: STBC 0x006a6db0 _$E396
 // FUNCTION: STBC 0x006a6dc0 _$E182
 // FUNCTION: STBC 0x006a6dd0 _$E181
 // FUNCTION: STBC 0x006a6eb0 _$E187
 // FUNCTION: STBC 0x006a6ec0 _$E186
 // FUNCTION: STBC 0x006a6fa0 _$E197
 // FUNCTION: STBC 0x006a6fb0 _$E196
-// FUNCTION: STBC 0x006a71f0 _$E402
-// FUNCTION: STBC 0x006a7200 _$E401
+// FUNCTION: STBC 0x006a71f0 _$E401
+// FUNCTION: STBC 0x006a7200 _$E400
 // FUNCTION: STBC 0x006a7210 _$E202
 // FUNCTION: STBC 0x006a7220 _$E201
-// FUNCTION: STBC 0x006a7230 _$E406
-// FUNCTION: STBC 0x006a7240 _$E405
-// FUNCTION: STBC 0x006a73d0 _$E410
-// FUNCTION: STBC 0x006a73e0 _$E409
+// FUNCTION: STBC 0x006a7230 _$E405
+// FUNCTION: STBC 0x006a7240 _$E404
+// FUNCTION: STBC 0x006a73d0 _$E409
+// FUNCTION: STBC 0x006a73e0 _$E408
 // FUNCTION: STBC 0x006a73f0 _$E207
 // FUNCTION: STBC 0x006a7400 _$E206
-// FUNCTION: STBC 0x006a7410 _$E414
-// FUNCTION: STBC 0x006a7420 _$E413
+// FUNCTION: STBC 0x006a7410 _$E413
+// FUNCTION: STBC 0x006a7420 _$E412
 // FUNCTION: STBC 0x006a7430 _$E192
 // FUNCTION: STBC 0x006a7440 _$E191
-// FUNCTION: STBC 0x006a7450 _$E418
-// FUNCTION: STBC 0x006a7460 _$E417
-// FUNCTION: STBC 0x006a7470 _$E422
-// FUNCTION: STBC 0x006a7480 _$E421
+// FUNCTION: STBC 0x006a7450 _$E417
+// FUNCTION: STBC 0x006a7460 _$E416
+// FUNCTION: STBC 0x006a7470 _$E421
+// FUNCTION: STBC 0x006a7480 _$E420
 // FUNCTION: STBC 0x006a7490 _$E212
 // FUNCTION: STBC 0x006a74a0 _$E211
 // FUNCTION: STBC 0x006a74b0 _$E217
 // FUNCTION: STBC 0x006a74c0 _$E216
-// FUNCTION: STBC 0x006a74d0 _$E426
-// FUNCTION: STBC 0x006a74e0 _$E425
-// FUNCTION: STBC 0x006a74f0 _$E430
-// FUNCTION: STBC 0x006a7500 _$E429
-// FUNCTION: STBC 0x006a7510 _$E434
-// FUNCTION: STBC 0x006a7520 _$E433
-// FUNCTION: STBC 0x006a7530 _$E438
-// FUNCTION: STBC 0x006a7540 _$E437
-// FUNCTION: STBC 0x006a7550 _$E442
-// FUNCTION: STBC 0x006a7560 _$E441
-// FUNCTION: STBC 0x006a7570 _$E446
-// FUNCTION: STBC 0x006a7580 _$E445
-// FUNCTION: STBC 0x006a7590 _$E450
-// FUNCTION: STBC 0x006a75a0 _$E449
-// FUNCTION: STBC 0x006a75b0 _$E454
-// FUNCTION: STBC 0x006a75c0 _$E453
+// FUNCTION: STBC 0x006a74d0 _$E425
+// FUNCTION: STBC 0x006a74e0 _$E424
+// FUNCTION: STBC 0x006a74f0 _$E429
+// FUNCTION: STBC 0x006a7500 _$E428
+// FUNCTION: STBC 0x006a7510 _$E433
+// FUNCTION: STBC 0x006a7520 _$E432
+// FUNCTION: STBC 0x006a7530 _$E437
+// FUNCTION: STBC 0x006a7540 _$E436
+// FUNCTION: STBC 0x006a7550 _$E441
+// FUNCTION: STBC 0x006a7560 _$E440
+// FUNCTION: STBC 0x006a7570 _$E445
+// FUNCTION: STBC 0x006a7580 _$E444
+// FUNCTION: STBC 0x006a7590 _$E449
+// FUNCTION: STBC 0x006a75a0 _$E448
+// FUNCTION: STBC 0x006a75b0 _$E453
+// FUNCTION: STBC 0x006a75c0 _$E452
 // FUNCTION: STBC 0x006a75d0 _$E222
 // FUNCTION: STBC 0x006a75e0 _$E221
-// FUNCTION: STBC 0x006a7630 _$E458
-// FUNCTION: STBC 0x006a7640 _$E457
+// FUNCTION: STBC 0x006a7630 _$E457
+// FUNCTION: STBC 0x006a7640 _$E456
 // FUNCTION: STBC 0x006a7680 _$E227
 // FUNCTION: STBC 0x006a7690 _$E226
 // FUNCTION: STBC 0x006a76a0 _$E232
 // FUNCTION: STBC 0x006a76b0 _$E231
-// FUNCTION: STBC 0x006a76c0 _$E462
-// FUNCTION: STBC 0x006a76d0 _$E461
-// FUNCTION: STBC 0x006a76e0 _$E467
-// FUNCTION: STBC 0x006a76f0 _$E466
-// FUNCTION: STBC 0x006a7700 _$E471
-// FUNCTION: STBC 0x006a7710 _$E470
+// FUNCTION: STBC 0x006a76c0 _$E461
+// FUNCTION: STBC 0x006a76d0 _$E460
+// FUNCTION: STBC 0x006a76e0 _$E466
+// FUNCTION: STBC 0x006a76f0 _$E465
+// FUNCTION: STBC 0x006a7700 _$E470
+// FUNCTION: STBC 0x006a7710 _$E469
 
 // winuser.h, through the includes above, renames GetMessage.
 #undef GetMessage
 
 // The class handler table's initialiser and exit-time destructor.
-// FUNCTION: STBC 0x006a3070 _$E477
-// FUNCTION: STBC 0x006a3080 _$E473
-// FUNCTION: STBC 0x006a3090 _$E476
-// FUNCTION: STBC 0x006a30a0 _$E474
+// FUNCTION: STBC 0x006a3070 _$E476
+// FUNCTION: STBC 0x006a3080 _$E472
+// FUNCTION: STBC 0x006a3090 _$E475
+// FUNCTION: STBC 0x006a30a0 _$E473
 // DATA: STBC 0x009948f0
 TGEventHandlerTable NetFile::classHandlers;
 
@@ -277,13 +277,29 @@ void NetFile::RegisterHandlers( void ) {
 
 /*
 ================
+IsPlayerConnected
+
+Whether the network has a player with the ID (invented helper: retail calls
+the player list's Find out of line in RequestSystemChecksum and expands it in
+RequestChecksums, which this body's inline cost gives in both).
+================
+*/
+static inline bool IsPlayerConnected( TGNetwork *network, int playerID ) {
+	TGNetPlayer *player = network->GetPlayerList()->GetPlayerByNetID( playerID );
+	if ( player != NULL ) {
+		return true;
+	}
+	return false;
+}
+
+/*
+================
 NetFile::RequestSystemChecksum
 
 A copy of the request is kept until the answer comes.
 ================
 */
 // FUNCTION: STBC 0x006a35b0
-// PARKED: inline budget wall: retail calls TGSortedList<TGNetPlayer, int>::Find (0x401CC0) out of line inside the player lookup, this build expands it; the rest is identical
 bool NetFile::RequestSystemChecksum( int playerID, char *directory, char *filter, bool recursive ) {
 	TGNetwork *network = g_kUtopiaModule.GetNetwork();
 	if ( network == NULL ) {
@@ -293,8 +309,9 @@ bool NetFile::RequestSystemChecksum( int playerID, char *directory, char *filter
 		return false;
 	}
 
+	// MATCH-PENDING: R17, exact only with the player lookup in the invented helper IsPlayerConnected: only the inline budget shows it
 	TGMessage *sent;
-	if ( sentMessages.GetAt( playerID, sent ) && network->GetPlayerList()->GetPlayerByNetID( playerID ) != NULL ) {
+	if ( sentMessages.GetAt( playerID, sent ) && IsPlayerConnected( network, playerID ) ) {
 		return false;
 	}
 
@@ -342,7 +359,7 @@ bool NetFile::RequestChecksums( int playerID ) {
 	}
 
 	NiTList<TGMessage *> *messageList;
-	if ( messageLists.GetAt( playerID, messageList ) && !messageList->IsEmpty() && network->GetPlayerList()->GetPlayerByNetID( playerID ) != NULL ) {
+	if ( messageLists.GetAt( playerID, messageList ) && !messageList->IsEmpty() && IsPlayerConnected( network, playerID ) ) {
 		return false;
 	}
 	NetFileNameList *fileList;
@@ -1100,7 +1117,6 @@ complete. With SkipChecksum the list is emptied without sending.
 ================
 */
 // FUNCTION: STBC 0x006a5860
-// PARKED: inline budget: under the two-level pooled operator new this build expands ~NiTList inside `delete list` and calls NiTList::Block's ??_G and RemoveAll out of line, where retail inlines ??_G and calls RemoveAll (0x478480, annotated as ~NiTList<long>: its bytes are RemoveAll's, and the unwind funclets name 0x434410 as the destructor); TGMessage::Create / TGPlayerEvent::Create for one or two of the three allocations change nothing (97.1), for all three 94.7
 void NetFile::SendNextFile( int playerID ) {
 	while ( true ) {
 		TGNetwork *network = g_kUtopiaModule.GetNetwork();
@@ -1141,16 +1157,17 @@ void NetFile::SendNextFile( int playerID ) {
 
 		bool done = false;
 		while ( true ) {
+			// MATCH-PENDING: R17, `done` is retail's own (set for both tests at 0x6A59ED, read at 0x6A5B1A), but its test below the two arms and the whole of `finished` are threaded away: only the inline budget shows them (the list's RemoveAll called at 0x6A5B7E, its block's destructor expanded above)
 			if ( list->IsEmpty() ) {
 				done = true;
-				break;
-			}
-			if ( skipChecksum ) {
+			} else if ( skipChecksum ) {
 				while ( !list->IsEmpty() ) {
 					delete list->GetHead();
 					list->RemoveHead();
 				}
 				done = true;
+			}
+			if ( done ) {
 				break;
 			}
 
@@ -1191,7 +1208,13 @@ void NetFile::SendNextFile( int playerID ) {
 			break;
 		}
 
-		if ( !list->IsEmpty() && !done ) {
+		bool finished = false;
+		if ( list->IsEmpty() ) {
+			finished = true;
+		} else if ( done ) {
+			finished = true;
+		}
+		if ( !finished ) {
 			return;
 		}
 		if ( list != NULL ) {

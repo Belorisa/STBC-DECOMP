@@ -218,16 +218,12 @@ ProximityManager::ProximityManager( void ) : set( NULL ), pairCounts( 0x80 ) {
 	axes[0].Reserve( 0x100 );
 	axes[1].Reserve( 0x100 );
 	axes[2].Reserve( 0x100 );
-	// MATCH-PENDING: R17, the axis numbers are stored through pointer locals only so the stores stay ahead of the owner stores: retail's order needs this's class unrefined by a second pointer into the object (c2trace memory disambiguation, the card's 2026-11-23 read), and these locals are one form of that pointer with no evidence for it (user's ruling, 2026-11-24: kept as MATCH-PENDING)
-	ProximityAxis *a0 = &axes[0];
-	ProximityAxis *a1 = &axes[1];
-	ProximityAxis *a2 = &axes[2];
-	a0->axis = 0;
-	a1->axis = 1;
-	a2->axis = 2;
-	axes[0].owner = this;
-	axes[1].owner = this;
-	axes[2].owner = this;
+	axes[0].SetAxis( 0 );
+	axes[1].SetAxis( 1 );
+	axes[2].SetAxis( 2 );
+	axes[0].SetOwner( this );
+	axes[1].SetOwner( this );
+	axes[2].SetOwner( this );
 }
 
 /*
@@ -250,20 +246,6 @@ ProximityAxis::~ProximityAxis
 // FUNCTION: STBC 0x005a7520
 ProximityAxis::~ProximityAxis( void ) {
 	delete endpoints;
-}
-
-/*
-================
-ProximityAxis::operator[]
-
-The endpoint at index; an index out of range aborts.
-================
-*/
-inline ProximityEndpoint &ProximityAxis::operator[]( int index ) {
-	if ( index < 0 || index >= numEndpoints ) {
-		abort();
-	}
-	return endpoints[index];
 }
 
 /*
@@ -450,7 +432,7 @@ char *			lineCounts = NULL;
 int				lineCountsSize = 0;
 
 // Larger than any extent of the box a segment spans.
-static const float	LARGE_EXTENT = 1e20f;
+#define LARGE_EXTENT	1e20f
 
 /*
 ================
@@ -460,37 +442,47 @@ Along the axis on which the segment's box is thinnest, counts the objects
 whose extent overlaps the box (lower ends below its top add one, upper ends
 below its bottom take one off); those left are measured by their bounds
 against the closest point of the segment. ProximityChecks are left out.
+
+Secret Weapons Over Normandy's Placement Tool build has the same function
+(Tesla_pt.exe 0xADFE40), whose debug code shows the box and its extent as
+plain float arrays (no NiPoint3 constructor or operator[] call), the axis
+variable set to the thinnest axis for the second loop, the table's size
+read through an accessor, and the object's radius in a local of its own.
 ================
 */
 // FUNCTION: STBC 0x005a7cf0
-// DRAFT: x87 order of the direction (retail stores y and z, keeps x) and the inlined push_back: retail also expands two of insert's size() calls (about 54 more budget units at the insert)
 ProximityManager::ObjectIterator *ProximityManager::GetLineIntersectObjects( const NiPoint3 &start, const NiPoint3 &end, float radius, bool includeAtmospheres ) {
-	if ( lineCountsSize < table.numEntries ) {
+	if ( lineCountsSize < table.GetSize() ) {
 		if ( lineCounts != NULL ) {
 			delete lineCounts;
 		}
-		lineCounts = new char[table.numEntries];
-		lineCountsSize = table.numEntries;
+		lineCounts = new char[table.GetSize()];
+		lineCountsSize = table.GetSize();
 	}
 	char *counts = lineCounts;
-	memset( counts, 0, table.numEntries );
+	memset( counts, 0, table.GetSize() );
 
 	ObjectIterator *iterator = new ObjectIterator;
 
-	NiPoint3 minimum, maximum;
-	GetSegmentBounds( start, end, &minimum, &maximum );
-	NiPoint3 extent = maximum - minimum;
+	float minimum[3], maximum[3];
+	GetSegmentBounds( start, end, minimum, maximum );
+	float extent[3];
+	extent[0] = maximum[0] - minimum[0];
+	extent[1] = maximum[1] - minimum[1];
+	extent[2] = maximum[2] - minimum[2];
 	int thinnest = 0;
+	int axisIndex;
 	float least = LARGE_EXTENT;
-	for ( int axisIndex = 0; axisIndex < 3; axisIndex++ ) {
+	for ( axisIndex = 0; axisIndex < 3; axisIndex++ ) {
 		if ( extent[axisIndex] < least ) {
 			least = extent[axisIndex];
 			thinnest = axisIndex;
 		}
 	}
 
-	for ( int i = 0; i < axes[thinnest].numEndpoints; i++ ) {
-		ProximityEndpoint &endpoint = axes[thinnest].endpoints[i];
+	axisIndex = thinnest;
+	for ( int i = 0; i < axes[axisIndex].numEndpoints; i++ ) {
+		ProximityEndpoint &endpoint = axes[axisIndex].endpoints[i];
 		ObjectClass *object = table.entries[endpoint.entry].object;
 		float atmosphere = 0.0f;
 		if ( includeAtmospheres ) {
@@ -500,11 +492,11 @@ ProximityManager::ObjectIterator *ProximityManager::GetLineIntersectObjects( con
 			}
 		}
 		if ( endpoint.isMin ) {
-			if ( endpoint.value - atmosphere <= maximum[thinnest] && !object->IsTypeOf( CT_PROXIMITY_CHECK ) ) {
+			if ( endpoint.value - atmosphere <= maximum[axisIndex] && !object->IsTypeOf( CT_PROXIMITY_CHECK ) ) {
 				counts[endpoint.entry]++;
 			}
 		} else {
-			if ( atmosphere + endpoint.value < minimum[thinnest] && !object->IsTypeOf( CT_PROXIMITY_CHECK ) ) {
+			if ( atmosphere + endpoint.value < minimum[axisIndex] && !object->IsTypeOf( CT_PROXIMITY_CHECK ) ) {
 				counts[endpoint.entry]--;
 			}
 		}
@@ -513,7 +505,7 @@ ProximityManager::ObjectIterator *ProximityManager::GetLineIntersectObjects( con
 	NiPoint3 direction = end - start;
 	float length = direction.Unitize();
 
-	for ( int entry = 0; entry < table.numEntries; entry++ ) {
+	for ( int entry = 0; entry < table.GetSize(); entry++ ) {
 		if ( counts[entry] == 0 ) {
 			continue;
 		}
@@ -526,18 +518,19 @@ ProximityManager::ObjectIterator *ProximityManager::GetLineIntersectObjects( con
 			}
 		}
 		NiBound &bound = object->GetWorldBound();
-		float along = ( bound.GetCenter() - start ) * direction;
+		float along = direction * ( bound.GetCenter() - start );
 		NiPoint3 closest;
 		if ( along >= 0.0f ) {
 			if ( along <= length ) {
-				closest = start + direction * along;
+				closest = direction * along + start;
 			} else {
 				closest = end;
 			}
 		} else {
 			closest = start;
 		}
-		float reach = bound.GetRadius() + atmosphere + radius;
+		float objectRadius = bound.GetRadius();
+		float reach = objectRadius + atmosphere + radius;
 		if ( ( bound.GetCenter() - closest ).SqrLength() <= reach * reach ) {
 			iterator->objects.push_back( object );
 		}
@@ -553,27 +546,27 @@ ProximityManager::GetSegmentBounds
 ================
 */
 // FUNCTION: STBC 0x005a8290
-void ProximityManager::GetSegmentBounds( const NiPoint3 &start, const NiPoint3 &end, NiPoint3 *minimum, NiPoint3 *maximum ) {
+void ProximityManager::GetSegmentBounds( const NiPoint3 &start, const NiPoint3 &end, float *minimum, float *maximum ) {
 	if ( start.x <= end.x ) {
-		minimum->x = start.x;
-		maximum->x = end.x;
+		minimum[0] = start.x;
+		maximum[0] = end.x;
 	} else {
-		minimum->x = end.x;
-		maximum->x = start.x;
+		minimum[0] = end.x;
+		maximum[0] = start.x;
 	}
 	if ( start.y <= end.y ) {
-		minimum->y = start.y;
-		maximum->y = end.y;
+		minimum[1] = start.y;
+		maximum[1] = end.y;
 	} else {
-		minimum->y = end.y;
-		maximum->y = start.y;
+		minimum[1] = end.y;
+		maximum[1] = start.y;
 	}
 	if ( start.z <= end.z ) {
-		minimum->z = start.z;
-		maximum->z = end.z;
+		minimum[2] = start.z;
+		maximum[2] = end.z;
 	} else {
-		minimum->z = end.z;
-		maximum->z = start.z;
+		minimum[2] = end.z;
+		maximum[2] = start.z;
 	}
 }
 
@@ -652,18 +645,44 @@ void ProximityManager::UpdateObject( ObjectClass *object ) {
 ================
 ProximityManager::UpdateEntryBounds
 
-Moves the object's endpoints on each axis to where its extents now are.
+Moves the object's endpoints on each axis to where its extents now are; an
+endpoint index out of range aborts. The later TG build's copy (Tesla_pt.exe
+0xAE0C70) checks each index in the loop the same way (0xAE1173-0xAE1231 and
+0xAE137C-0xAE1465, after a trace), with axes[i] at each use, as retail at
+0x5A84A7-0x5A84B0 and 0x5A84BE-0x5A84CB.
 ================
 */
 // FUNCTION: STBC 0x005a8470
-// PARKED: register: retail keeps this in esi and the entry pointer in edi; c2trace --regs: this (prio 42) and entry (prio 42) tie, and the endpoint cursor (prio 70) takes esi, so this goes to edi; retail needs this's last use (the axes base) before the cursor's definition
 void ProximityManager::UpdateEntryBounds( int index ) {
 	NiPoint3 minimum, maximum;
 	ProximityEntry *entry = &table.entries[index];
 	entry->object->GetExtents( &minimum, &maximum );
 	for ( int i = 0; i < 3; i++ ) {
-		axes[i][entry->endpoints[i][0]].value = minimum[i];
-		axes[i][entry->endpoints[i][1]].value = maximum[i];
+		int lower = entry->endpoints[i][0];
+		if ( lower < 0 || lower >= axes[i].numEndpoints ) {
+			abort();
+		}
+		axes[i].endpoints[lower].value = minimum[i];
+		int upper = entry->endpoints[i][1];
+		if ( upper < 0 || upper >= axes[i].numEndpoints ) {
+			abort();
+		}
+		axes[i].endpoints[upper].value = maximum[i];
+	}
+}
+
+/*
+================
+ProximityManager::RemoveTouchingPair
+
+Takes the two entries' pair off the touching list when their objects can meet.
+================
+*/
+inline void ProximityManager::RemoveTouchingPair( int indexA, int indexB ) {
+	ObjectClass *a = table.GetObject( indexA );
+	ObjectClass *b = table.GetObject( indexB );
+	if ( ObjectsInteract( a, b ) ) {
+		touching.remove( ProximityPair( a, b ) );
 	}
 }
 
@@ -678,14 +697,14 @@ goes on the list of touching pairs, and comes off it when the overlap ends.
 ================
 */
 // FUNCTION: STBC 0x005a8500
-// DRAFT: inline budget: retail calls list::erase out of line (0x5A9CA0) inside remove; c2trace: own cost 582 (budget 1164) leaves erase 172 of 126; retail needs own cost <= 500 and one more site after remove
 void ProximityManager::SortAxis( int axisIndex ) {
 	ProximityAxis &axis = axes[axisIndex];
-	int i = 0;
+	int restart = 0;
 	bool swapped;
 	do {
-		int restart = axis.numEndpoints;
 		swapped = false;
+		int i = restart;
+		restart = axis.numEndpoints;
 		for ( ; i + 1 < axis.numEndpoints; i++ ) {
 			if ( axis.endpoints[i].value > axis.endpoints[i + 1].value ) {
 				axis.Swap( i, i + 1, &table );
@@ -693,11 +712,7 @@ void ProximityManager::SortAxis( int axisIndex ) {
 				if ( axis.endpoints[i + 1].isMin ) {
 					if ( !axis.endpoints[i].isMin && axis.endpoints[i].entry != axis.endpoints[i + 1].entry
 						&& pairCounts.Decrement( axis.endpoints[i].entry, axis.endpoints[i + 1].entry ) == 2 ) {
-						ObjectClass *a = table.GetObject( axis.endpoints[i].entry );
-						ObjectClass *b = table.GetObject( axis.endpoints[i + 1].entry );
-						if ( ObjectsInteract( a, b ) ) {
-							touching.remove( ProximityPair( a, b ) );
-						}
+						RemoveTouchingPair( axis.endpoints[i].entry, axis.endpoints[i + 1].entry );
 					}
 				} else if ( axis.endpoints[i].isMin && axis.endpoints[i].entry != axis.endpoints[i + 1].entry
 					&& pairCounts.Increment( axis.endpoints[i].entry, axis.endpoints[i + 1].entry ) == 3 ) {
@@ -715,7 +730,6 @@ void ProximityManager::SortAxis( int axisIndex ) {
 		if ( restart > 0 ) {
 			restart--;
 		}
-		i = restart;
 	} while ( swapped );
 }
 

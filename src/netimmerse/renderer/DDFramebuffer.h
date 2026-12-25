@@ -146,7 +146,7 @@ public:
 	NiDDPixelDesc	pixelFormat;
 	unsigned int			height;
 	unsigned int			width;
-	IUnknown *				unknown50;
+	IUnknown *				unknown50;		// released by ReleaseBuffers; nothing sets it, here or in AnimOnly.exe's debug copy
 	LPDIRECTDRAWCLIPPER		clipper;		// set on the front surface before a blit
 	HWND					window;			// the window presented into
 	bool					flipped;		// set once a flip went through (name invented)

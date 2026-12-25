@@ -445,8 +445,8 @@ bool PhaserProperty::Copy( TGModelProperty *property ) {
 		SetWidth( phaser->GetWidth() );
 		NiPoint3 forward;
 		NiPoint3 up;
-		// MATCH-PENDING: R17, GetOrientation is an invented helper (an idiom of other classes, user's ruling
-		// 2026-12-03); with it and the SWIG pair accessors the call set and schedule are retail's
+		// An inline level is proven around the two axis copies: retail calls operator= (cost 57, 0x68654F and 0x68655F)
+		// and then expands SetOrientation (76); the top-level budget never rises (GetOrientation, name and extent invented).
 		phaser->GetOrientation( forward, up );
 		SetOrientation( forward, up );
 		float min;
@@ -488,7 +488,6 @@ them. Recomputes the right axis first.
 ================
 */
 // FUNCTION: STBC 0x006866f0
-// PARKED: retail passes the radius to CreateAxisLines through the FPU, this build with integer moves: the new-expressions' EH markers cut the forward substitution (without them the fld/fstp returns); no spelling that survives EH found (docs/c2-backend.md, "Under EH")
 void PhaserProperty::UpdateDisplayModel( NiNode *root ) {
 	float size = root->GetWorldBound().GetRadius() * 0.33f;
 	orientationRight = orientationForward.Cross( orientationUp );

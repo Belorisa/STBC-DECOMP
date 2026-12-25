@@ -154,7 +154,7 @@ public:
 								}
 							}
 
-	unsigned int			unknown04;
+	unsigned int			unknown04;			// nothing reads or writes it
 	// Member names invented from their uses, except where noted. The
 	// statistics follow the renderer's slots that read them: GetTextureStats'
 	// arguments in the Gamebryo lineage (Gamebryo 1.2.2: NiRenderer::

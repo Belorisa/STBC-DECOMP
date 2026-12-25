@@ -39,6 +39,8 @@ public:
 	virtual			~KeyArray() { delete [] keys; }
 
 	unsigned int	GetCount() const { return count; }
+	// the keys (invented)
+	T *				GetKeys() const { return keys; }
 	void			RemoveAll() { count = 0; }
 
 	// reallocates the elements for size_ keys, dropping the keys past it

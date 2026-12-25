@@ -49,8 +49,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004a0f70 _$E536
-// FUNCTION: STBC 0x004a0f90 _$E535
+// FUNCTION: STBC 0x004a0f70 _$E535
+// FUNCTION: STBC 0x004a0f90 _$E534
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0049b200 _$E32
@@ -91,130 +91,130 @@
 // FUNCTION: STBC 0x004a0770 _$E225
 // FUNCTION: STBC 0x004a0780 _$E233
 // FUNCTION: STBC 0x004a0790 _$E232
-// FUNCTION: STBC 0x004a07a0 _$E371
-// FUNCTION: STBC 0x004a07b0 _$E370
-// FUNCTION: STBC 0x004a07c0 _$E375
-// FUNCTION: STBC 0x004a07d0 _$E374
+// FUNCTION: STBC 0x004a07a0 _$E370
+// FUNCTION: STBC 0x004a07b0 _$E369
+// FUNCTION: STBC 0x004a07c0 _$E374
+// FUNCTION: STBC 0x004a07d0 _$E373
 // FUNCTION: STBC 0x004a07e0 _$E136
 // FUNCTION: STBC 0x004a07f0 _$E135
-// FUNCTION: STBC 0x004a0800 _$E290
-// FUNCTION: STBC 0x004a0810 _$E289
-// FUNCTION: STBC 0x004a0820 _$E294
-// FUNCTION: STBC 0x004a0830 _$E293
-// FUNCTION: STBC 0x004a0840 _$E298
-// FUNCTION: STBC 0x004a0850 _$E297
-// FUNCTION: STBC 0x004a0860 _$E305
-// FUNCTION: STBC 0x004a0870 _$E304
-// FUNCTION: STBC 0x004a0880 _$E309
-// FUNCTION: STBC 0x004a0890 _$E308
-// FUNCTION: STBC 0x004a08a0 _$E315
-// FUNCTION: STBC 0x004a08b0 _$E314
-// FUNCTION: STBC 0x004a08c0 _$E379
-// FUNCTION: STBC 0x004a08d0 _$E378
-// FUNCTION: STBC 0x004a08e0 _$E383
-// FUNCTION: STBC 0x004a08f0 _$E382
-// FUNCTION: STBC 0x004a0900 _$E387
-// FUNCTION: STBC 0x004a0910 _$E386
-// FUNCTION: STBC 0x004a0920 _$E391
-// FUNCTION: STBC 0x004a0930 _$E390
-// FUNCTION: STBC 0x004a0940 _$E395
-// FUNCTION: STBC 0x004a0950 _$E394
-// FUNCTION: STBC 0x004a0960 _$E399
-// FUNCTION: STBC 0x004a0970 _$E398
-// FUNCTION: STBC 0x004a0980 _$E403
-// FUNCTION: STBC 0x004a0990 _$E402
-// FUNCTION: STBC 0x004a09a0 _$E407
-// FUNCTION: STBC 0x004a09b0 _$E406
-// FUNCTION: STBC 0x004a09c0 _$E411
-// FUNCTION: STBC 0x004a09d0 _$E410
-// FUNCTION: STBC 0x004a09e0 _$E415
-// FUNCTION: STBC 0x004a09f0 _$E414
+// FUNCTION: STBC 0x004a0800 _$E289
+// FUNCTION: STBC 0x004a0810 _$E288
+// FUNCTION: STBC 0x004a0820 _$E293
+// FUNCTION: STBC 0x004a0830 _$E292
+// FUNCTION: STBC 0x004a0840 _$E297
+// FUNCTION: STBC 0x004a0850 _$E296
+// FUNCTION: STBC 0x004a0860 _$E304
+// FUNCTION: STBC 0x004a0870 _$E303
+// FUNCTION: STBC 0x004a0880 _$E308
+// FUNCTION: STBC 0x004a0890 _$E307
+// FUNCTION: STBC 0x004a08a0 _$E314
+// FUNCTION: STBC 0x004a08b0 _$E313
+// FUNCTION: STBC 0x004a08c0 _$E378
+// FUNCTION: STBC 0x004a08d0 _$E377
+// FUNCTION: STBC 0x004a08e0 _$E382
+// FUNCTION: STBC 0x004a08f0 _$E381
+// FUNCTION: STBC 0x004a0900 _$E386
+// FUNCTION: STBC 0x004a0910 _$E385
+// FUNCTION: STBC 0x004a0920 _$E390
+// FUNCTION: STBC 0x004a0930 _$E389
+// FUNCTION: STBC 0x004a0940 _$E394
+// FUNCTION: STBC 0x004a0950 _$E393
+// FUNCTION: STBC 0x004a0960 _$E398
+// FUNCTION: STBC 0x004a0970 _$E397
+// FUNCTION: STBC 0x004a0980 _$E402
+// FUNCTION: STBC 0x004a0990 _$E401
+// FUNCTION: STBC 0x004a09a0 _$E406
+// FUNCTION: STBC 0x004a09b0 _$E405
+// FUNCTION: STBC 0x004a09c0 _$E410
+// FUNCTION: STBC 0x004a09d0 _$E409
+// FUNCTION: STBC 0x004a09e0 _$E414
+// FUNCTION: STBC 0x004a09f0 _$E413
 // FUNCTION: STBC 0x004a0a00 _$E141
 // FUNCTION: STBC 0x004a0a10 _$E140
-// FUNCTION: STBC 0x004a0a20 _$E419
-// FUNCTION: STBC 0x004a0a30 _$E418
+// FUNCTION: STBC 0x004a0a20 _$E418
+// FUNCTION: STBC 0x004a0a30 _$E417
 // FUNCTION: STBC 0x004a0a40 _$E146
 // FUNCTION: STBC 0x004a0a50 _$E145
-// FUNCTION: STBC 0x004a0a60 _$E423
-// FUNCTION: STBC 0x004a0a70 _$E422
-// FUNCTION: STBC 0x004a0a80 _$E427
-// FUNCTION: STBC 0x004a0a90 _$E426
-// FUNCTION: STBC 0x004a0aa0 _$E431
-// FUNCTION: STBC 0x004a0ab0 _$E430
-// FUNCTION: STBC 0x004a0ac0 _$E435
-// FUNCTION: STBC 0x004a0ad0 _$E434
+// FUNCTION: STBC 0x004a0a60 _$E422
+// FUNCTION: STBC 0x004a0a70 _$E421
+// FUNCTION: STBC 0x004a0a80 _$E426
+// FUNCTION: STBC 0x004a0a90 _$E425
+// FUNCTION: STBC 0x004a0aa0 _$E430
+// FUNCTION: STBC 0x004a0ab0 _$E429
+// FUNCTION: STBC 0x004a0ac0 _$E434
+// FUNCTION: STBC 0x004a0ad0 _$E433
 // FUNCTION: STBC 0x004a0ae0 _$E155
 // FUNCTION: STBC 0x004a0af0 _$E154
-// FUNCTION: STBC 0x004a0b00 _$E439
-// FUNCTION: STBC 0x004a0b10 _$E438
-// FUNCTION: STBC 0x004a0b20 _$E443
-// FUNCTION: STBC 0x004a0b30 _$E442
-// FUNCTION: STBC 0x004a0b40 _$E447
-// FUNCTION: STBC 0x004a0b50 _$E446
+// FUNCTION: STBC 0x004a0b00 _$E438
+// FUNCTION: STBC 0x004a0b10 _$E437
+// FUNCTION: STBC 0x004a0b20 _$E442
+// FUNCTION: STBC 0x004a0b30 _$E441
+// FUNCTION: STBC 0x004a0b40 _$E446
+// FUNCTION: STBC 0x004a0b50 _$E445
 // FUNCTION: STBC 0x004a0b60 _$E161
 // FUNCTION: STBC 0x004a0b70 _$E160
 // FUNCTION: STBC 0x004a0b80 _$E166
 // FUNCTION: STBC 0x004a0b90 _$E165
 // FUNCTION: STBC 0x004a0ba0 _$E176
 // FUNCTION: STBC 0x004a0bb0 _$E175
-// FUNCTION: STBC 0x004a0bc0 _$E451
-// FUNCTION: STBC 0x004a0bd0 _$E450
+// FUNCTION: STBC 0x004a0bc0 _$E450
+// FUNCTION: STBC 0x004a0bd0 _$E449
 // FUNCTION: STBC 0x004a0be0 _$E181
 // FUNCTION: STBC 0x004a0bf0 _$E180
-// FUNCTION: STBC 0x004a0c00 _$E455
-// FUNCTION: STBC 0x004a0c10 _$E454
-// FUNCTION: STBC 0x004a0c20 _$E459
-// FUNCTION: STBC 0x004a0c30 _$E458
+// FUNCTION: STBC 0x004a0c00 _$E454
+// FUNCTION: STBC 0x004a0c10 _$E453
+// FUNCTION: STBC 0x004a0c20 _$E458
+// FUNCTION: STBC 0x004a0c30 _$E457
 // FUNCTION: STBC 0x004a0c40 _$E186
 // FUNCTION: STBC 0x004a0c50 _$E185
-// FUNCTION: STBC 0x004a0c60 _$E463
-// FUNCTION: STBC 0x004a0c70 _$E462
+// FUNCTION: STBC 0x004a0c60 _$E462
+// FUNCTION: STBC 0x004a0c70 _$E461
 // FUNCTION: STBC 0x004a0c80 _$E171
 // FUNCTION: STBC 0x004a0c90 _$E170
-// FUNCTION: STBC 0x004a0ca0 _$E467
-// FUNCTION: STBC 0x004a0cb0 _$E466
-// FUNCTION: STBC 0x004a0cc0 _$E471
-// FUNCTION: STBC 0x004a0cd0 _$E470
+// FUNCTION: STBC 0x004a0ca0 _$E466
+// FUNCTION: STBC 0x004a0cb0 _$E465
+// FUNCTION: STBC 0x004a0cc0 _$E470
+// FUNCTION: STBC 0x004a0cd0 _$E469
 // FUNCTION: STBC 0x004a0ce0 _$E191
 // FUNCTION: STBC 0x004a0cf0 _$E190
 // FUNCTION: STBC 0x004a0d00 _$E196
 // FUNCTION: STBC 0x004a0d10 _$E195
-// FUNCTION: STBC 0x004a0d20 _$E475
-// FUNCTION: STBC 0x004a0d30 _$E474
-// FUNCTION: STBC 0x004a0d40 _$E479
-// FUNCTION: STBC 0x004a0d50 _$E478
-// FUNCTION: STBC 0x004a0d60 _$E483
-// FUNCTION: STBC 0x004a0d70 _$E482
-// FUNCTION: STBC 0x004a0d80 _$E487
-// FUNCTION: STBC 0x004a0d90 _$E486
-// FUNCTION: STBC 0x004a0da0 _$E491
-// FUNCTION: STBC 0x004a0db0 _$E490
-// FUNCTION: STBC 0x004a0dc0 _$E495
-// FUNCTION: STBC 0x004a0dd0 _$E494
-// FUNCTION: STBC 0x004a0de0 _$E499
-// FUNCTION: STBC 0x004a0df0 _$E498
-// FUNCTION: STBC 0x004a0e00 _$E503
-// FUNCTION: STBC 0x004a0e10 _$E502
+// FUNCTION: STBC 0x004a0d20 _$E474
+// FUNCTION: STBC 0x004a0d30 _$E473
+// FUNCTION: STBC 0x004a0d40 _$E478
+// FUNCTION: STBC 0x004a0d50 _$E477
+// FUNCTION: STBC 0x004a0d60 _$E482
+// FUNCTION: STBC 0x004a0d70 _$E481
+// FUNCTION: STBC 0x004a0d80 _$E486
+// FUNCTION: STBC 0x004a0d90 _$E485
+// FUNCTION: STBC 0x004a0da0 _$E490
+// FUNCTION: STBC 0x004a0db0 _$E489
+// FUNCTION: STBC 0x004a0dc0 _$E494
+// FUNCTION: STBC 0x004a0dd0 _$E493
+// FUNCTION: STBC 0x004a0de0 _$E498
+// FUNCTION: STBC 0x004a0df0 _$E497
+// FUNCTION: STBC 0x004a0e00 _$E502
+// FUNCTION: STBC 0x004a0e10 _$E501
 // FUNCTION: STBC 0x004a0e20 _$E201
 // FUNCTION: STBC 0x004a0e30 _$E200
-// FUNCTION: STBC 0x004a0e40 _$E507
-// FUNCTION: STBC 0x004a0e50 _$E506
+// FUNCTION: STBC 0x004a0e40 _$E506
+// FUNCTION: STBC 0x004a0e50 _$E505
 // FUNCTION: STBC 0x004a0e60 _$E206
 // FUNCTION: STBC 0x004a0e70 _$E205
 // FUNCTION: STBC 0x004a0e80 _$E211
 // FUNCTION: STBC 0x004a0e90 _$E210
-// FUNCTION: STBC 0x004a0fa0 _$E511
-// FUNCTION: STBC 0x004a0fb0 _$E510
-// FUNCTION: STBC 0x004a0fc0 _$E516
-// FUNCTION: STBC 0x004a0fd0 _$E515
-// FUNCTION: STBC 0x004a0fe0 _$E520
-// FUNCTION: STBC 0x004a0ff0 _$E519
+// FUNCTION: STBC 0x004a0fa0 _$E510
+// FUNCTION: STBC 0x004a0fb0 _$E509
+// FUNCTION: STBC 0x004a0fc0 _$E515
+// FUNCTION: STBC 0x004a0fd0 _$E514
+// FUNCTION: STBC 0x004a0fe0 _$E519
+// FUNCTION: STBC 0x004a0ff0 _$E518
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x0049b2c0 _$E526
-// FUNCTION: STBC 0x0049b2d0 _$E522
-// FUNCTION: STBC 0x0049b2e0 _$E525
-// FUNCTION: STBC 0x0049b2f0 _$E523
+// FUNCTION: STBC 0x0049b2c0 _$E525
+// FUNCTION: STBC 0x0049b2d0 _$E521
+// FUNCTION: STBC 0x0049b2e0 _$E524
+// FUNCTION: STBC 0x0049b2f0 _$E522
 // DATA: STBC 0x009834f0
 TGEventHandlerTable PlacementEditor::classHandlers;
 
@@ -939,10 +939,11 @@ its dots made slashes, as the file name.
 ================
 */
 // FUNCTION: STBC 0x0049c9d0
-// PARKED: register allocation: retail's inline strcpy keeps its length in EAX and clears EAX again for the loop's strlen, this build uses EDX; one instruction differs
 void PlacementEditor::ShowSaveDialog( void ) {
-	char *module = g_kSetManager.GetRenderedSet()->GetRegionModule();
-	if ( module != NULL ) {
+	// MATCH-PENDING: R17, the rendered set is named in a local whose module is read for the test and again for the copy only because the strcpy's length then takes eax (0x49CA14, re-zeroed at 0x49CA21); only the registers show it
+	SetClass *set = g_kSetManager.GetRenderedSet();
+	if ( set->GetRegionModule() != NULL ) {
+		char *module = set->GetRegionModule();
 		char *fileName = new char[strlen( module ) + 12];
 		strcpy( fileName, "scripts/" );
 		unsigned int i;
@@ -1171,7 +1172,6 @@ name sits under it, read-only.
 ================
 */
 // FUNCTION: STBC 0x0049d020
-// PARKED: x87 schedule: retail adds the label's top before loading the dialog's vtable for AddChild, this build after; GetBottom, both operand orders and a named local tried
 void PlacementEditor::CreateSaveDialog( void ) {
 	saveDialog = TGStringDialog::CreateFromTheme( 0.35f, 0.3f, "Save", "Region filename:", "Region.py", NULL, NULL );
 	TGParagraph *label = new TGParagraph( "Mission placements filename:", 1.0f, NULL, "", 0.0f, 0x80000000 );
@@ -1230,7 +1230,6 @@ right edge.
 ================
 */
 // FUNCTION: STBC 0x0049d390
-// DRAFT: float copies (as ConfigureAsteroidField): retail copies each row's GetTop and the up button's x through a float slot (fld/fstp, then mov, the GetTops in y's slot) where this build moves them as integers, which costs it an extra frame slot (0xCC against 0xC4); y or a named top reassigned per row give fstp [esp]
 void PlacementEditor::ConfigureLight( char *title, LightPlacement *light ) {
 	TGDialogWindow *dialog = TGDialogWindow::CreateFromTheme( 0.25f, 0.15f, title, TGDialogWindow::DFT_DRAGGABLE, NULL );
 
@@ -1274,11 +1273,10 @@ void PlacementEditor::ConfigureLight( char *title, LightPlacement *light ) {
 	float y = label->GetBottom();
 
 	char text[64];
-	float *value = values;
-	for ( LightConfigRow *row = rows; row->label != NULL; row++, value++ ) {
-		label = new TGParagraph( row->label, 1.0f, NULL, "", 0.0f, 0x80000000 );
+	for ( int i = 0; rows[i].label != NULL; i++ ) {
+		label = new TGParagraph( rows[i].label, 1.0f, NULL, "", 0.0f, 0x80000000 );
 		dialog->AddChild( label, 0.0f, y );
-		sprintf( text, "%1.1f", *value );
+		sprintf( text, "%1.1f", values[i] );
 		TGParagraph *valueText = new TGParagraph( text, 1.0f, NULL, "", 0.0f, 0x80000000 );
 		valueText->SetReadOnly( false );
 		float x = 0.1f;
@@ -1297,7 +1295,7 @@ void PlacementEditor::ConfigureLight( char *title, LightPlacement *light ) {
 		event->SetSource( dialog );
 		event->SetDestination( this );
 		event->SetEventType( ET_PLACEMENT_LIGHT_CONFIG );
-		event->SetInt( row->down );
+		event->SetInt( rows[i].down );
 		down->SetActivationEvent( event );
 
 		TGTextButton *up = new TGTextButton( "+", "FrameButton", 0, 0.3f, 0, 0.01f, 0.005f );
@@ -1306,7 +1304,7 @@ void PlacementEditor::ConfigureLight( char *title, LightPlacement *light ) {
 		event->SetSource( dialog );
 		event->SetDestination( this );
 		event->SetEventType( ET_PLACEMENT_LIGHT_CONFIG );
-		event->SetInt( row->up );
+		event->SetInt( rows[i].up );
 		up->SetActivationEvent( event );
 
 		y = label->GetBottom();
@@ -1346,7 +1344,6 @@ and sits at the editor's right edge.
 ================
 */
 // FUNCTION: STBC 0x0049da50
-// PARKED: float copies: retail copies the Apply button's x (done's width) through a float slot of its own (fld/fstp, then mov) and the width for Resize through the FPU, this build with integer moves; a named local there gives fstp [esp] (Apply) or loads the width ahead of the height (Resize)
 void PlacementEditor::ConfigureAsteroidField( AsteroidFieldPlacement *field ) {
 	TGDialogWindow *dialog = TGDialogWindow::CreateFromTheme( 0.4f, 0.33f, "Edit Asteroid Field", TGDialogWindow::DFT_DRAGGABLE, NULL );
 	TGParagraph *value = new TGParagraph( field->GetName(), 1.0f, NULL, "", 0.0f, 0x80000000 );

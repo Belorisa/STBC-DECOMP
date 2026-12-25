@@ -70,10 +70,7 @@ public:
 	// returns with a plain ret, the loader's with ret 4).
 	// FUNCTION: STBC 0x005dea10 ??0TGModelPropertySet@@QAE@XZ @game/AppWrap
 					TGModelPropertySet( void ) { lists = new NiTList<TGNamedModelPropertyList *>( 2 ); }
-	// Create calls the out-of-line copy.
-	// FUNCTION: STBC 0x006eb040 ??0TGModelPropertySet@@QAE@J@Z @game/TGModelPropertySet
-	// DRAFT: retail places the NULL-new branch last with its own epilogue; ours joins it with a jmp
-					TGModelPropertySet( long id ) : TGObject( id ) { lists = new NiTList<TGNamedModelPropertyList *>( 2 ); }
+					TGModelPropertySet( long id );
 	virtual			~TGModelPropertySet( void );
 
 	// TGObject

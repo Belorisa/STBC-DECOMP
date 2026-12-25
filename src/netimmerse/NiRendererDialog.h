@@ -83,6 +83,11 @@ protected:
 	// runs the dialog once and reports the choice
 	static ReturnVal			Select( HWND window, bool &fullscreen, bool &deepZBuffer,
 										Ni3DDeviceDesc *&device, Ni3DDeviceDesc::DisplayMode *&mode );
+
+	static Ni3DDeviceDesc *		selectedDevice;
+	static Ni3DDeviceDesc::DisplayMode *	selectedMode;
+	static bool					fullscreenSelected;
+	static bool					deepZBufferSelected;
 };
 
 #endif /* !__NIRENDERERDIALOG_H__ */

@@ -238,8 +238,8 @@ track.
 ================
 */
 // FUNCTION: STBC 0x004d9950
-// PARKED: inline budget and register allocation: in the colourless loop retail expands the last quad's operator+= where this build calls it out of line, and keeps the particle count in a frame slot as TriShapeParticles::UpdateQuads does
 void AnimatedTriShapeParticles::UpdateQuads( NiCamera *camera ) {
+	// MATCH-PENDING: R17, the particle's track and frame are named in locals before their one use, and the pointer tests are explicit: only the inline budget shows them
 	NiTriShapeDynamicData *data = GetDynamicData();
 	unsigned short count = GetActiveParticleCount();
 	NiPoint3 *vertices = data->GetVertices();
@@ -249,7 +249,7 @@ void AnimatedTriShapeParticles::UpdateQuads( NiCamera *camera ) {
 	NiPoint3 direction = camera->GetWorldDirection() * GetWorldRotate();
 	unsigned short i;
 	unsigned short vertex;
-	if ( colors && particleColors ) {
+	if ( colors != NULL && particleColors != NULL ) {
 		vertex = 0;
 		for ( i = 0; i < count; i++ ) {
 			float halfSize = sizes[i] * 0.5f;
@@ -311,9 +311,11 @@ void AnimatedTriShapeParticles::UpdateQuads( NiCamera *camera ) {
 		}
 	}
 	NiPoint2 *textures = data->GetTextures();
-	if ( textures ) {
+	if ( textures != NULL ) {
 		for ( i = 0; i < count; i++ ) {
-			tracks[i]->GetFrameCorners( frames[i], &textures[i * 4] );
+			TextureAnimTrack *track = tracks[i];
+			unsigned short frame = frames[i];
+			track->GetFrameCorners( frame, &textures[i * 4] );
 		}
 	}
 	modelData->IncRevisionID();

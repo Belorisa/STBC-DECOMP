@@ -9,6 +9,7 @@
 #include <iostream>
 #include "WarpTrail.h"
 #include "ImageManagerClass.h"
+#include "ModelHelpers.h"
 #include "PyEmbed.h"
 #include "NiAlphaProperty.h"
 #include "NiTextureModeProperty.h"
@@ -50,10 +51,10 @@
 // FUNCTION: STBC 0x004d8ec0 _$E67
 // FUNCTION: STBC 0x004d8ed0 _$E90
 // FUNCTION: STBC 0x004d8ee0 _$E89
-// FUNCTION: STBC 0x004d8ef0 _$E140
-// FUNCTION: STBC 0x004d8f00 _$E139
-// FUNCTION: STBC 0x004d8f10 _$E153
-// FUNCTION: STBC 0x004d8f20 _$E152
+// FUNCTION: STBC 0x004d8ef0 _$E157
+// FUNCTION: STBC 0x004d8f00 _$E156
+// FUNCTION: STBC 0x004d8f10 _$E170
+// FUNCTION: STBC 0x004d8f20 _$E169
 // FUNCTION: STBC 0x004d8f30 _$E95
 // FUNCTION: STBC 0x004d8f40 _$E94
 // FUNCTION: STBC 0x004d8f50 _$E267
@@ -68,12 +69,12 @@
 // FUNCTION: STBC 0x004d8fe0 _$E287
 // FUNCTION: STBC 0x004d8ff0 _$E292
 // FUNCTION: STBC 0x004d9000 _$E291
-// FUNCTION: STBC 0x004d9010 _$E133
-// FUNCTION: STBC 0x004d9020 _$E132
-// FUNCTION: STBC 0x004d9030 _$E171
-// FUNCTION: STBC 0x004d9040 _$E170
-// FUNCTION: STBC 0x004d9070 _$E175
-// FUNCTION: STBC 0x004d9080 _$E174
+// FUNCTION: STBC 0x004d9010 _$E150
+// FUNCTION: STBC 0x004d9020 _$E149
+// FUNCTION: STBC 0x004d9030 _$E121
+// FUNCTION: STBC 0x004d9040 _$E120
+// FUNCTION: STBC 0x004d9070 _$E125
+// FUNCTION: STBC 0x004d9080 _$E124
 // FUNCTION: STBC 0x004d9090 _$E179
 // FUNCTION: STBC 0x004d90a0 _$E178
 // FUNCTION: STBC 0x004d90b0 _$E186
@@ -148,8 +149,8 @@
 // FUNCTION: STBC 0x004d9530 _$E379
 // FUNCTION: STBC 0x004d9540 _$E384
 // FUNCTION: STBC 0x004d9550 _$E383
-// FUNCTION: STBC 0x004d9560 _$E158
-// FUNCTION: STBC 0x004d9570 _$E157
+// FUNCTION: STBC 0x004d9560 _$E175
+// FUNCTION: STBC 0x004d9570 _$E174
 // FUNCTION: STBC 0x004d9580 _$E256
 // FUNCTION: STBC 0x004d9590 _$E255
 // FUNCTION: STBC 0x004d95a0 _$E388
@@ -198,7 +199,6 @@ buffer without writing it.
 ================
 */
 // FUNCTION: STBC 0x004d88e0
-// PARKED: inline budget: retail expands the texture mode constructor's SetClampMode SetField (or 0xC0; site 24's nested share 49 needs 50) and calls IncRevisionID (0x4D9050) out of line at the end; this build the reverse; retail's later verdicts bound site 24's budget to 1042..1052 (+47..57) and need >= 30 more units used after site 36, which no single construct of the body gives
 WarpTrail::WarpTrail() {
 	char *textureName = NULL;
 	float width = DEFAULT_TRAIL_WIDTH;
@@ -228,7 +228,8 @@ WarpTrail::WarpTrail() {
 	triList[5] = 3;
 
 	NiColorA *colors = new NiColorA[4];
-	for ( int i = 0; i < 4; i++ ) {
+	// MATCH-PENDING: R17, the unsigned short index and the MarkModelDataChanged helper: only the inline budget shows them
+	for ( unsigned short i = 0; i < 4; i++ ) {
 		colors[i] = NiColorA::WHITE;
 	}
 
@@ -260,7 +261,7 @@ WarpTrail::WarpTrail() {
 
 	AttachChild( shape, false );
 	shape->UpdateProperties();
-	shape->GetShapeData()->IncRevisionID();
+	MarkModelDataChanged( shape );
 }
 
 /*

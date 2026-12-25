@@ -64,8 +64,8 @@
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00666b00 _$E73
 // FUNCTION: STBC 0x00666b10 _$E72
-// FUNCTION: STBC 0x00666b20 _$E247
-// FUNCTION: STBC 0x00666b30 _$E246
+// FUNCTION: STBC 0x00666b20 _$E192
+// FUNCTION: STBC 0x00666b30 _$E191
 // FUNCTION: STBC 0x00666b40 _$E77
 // FUNCTION: STBC 0x00666b50 _$E76
 // FUNCTION: STBC 0x00666b60 _$E81
@@ -76,36 +76,36 @@
 // FUNCTION: STBC 0x00666bb0 _$E88
 // FUNCTION: STBC 0x00666bc0 _$E104
 // FUNCTION: STBC 0x00666bd0 _$E103
-// FUNCTION: STBC 0x00666be0 _$E401
-// FUNCTION: STBC 0x00666bf0 _$E400
-// FUNCTION: STBC 0x00666c00 _$E383
-// FUNCTION: STBC 0x00666c10 _$E382
-// FUNCTION: STBC 0x00666c20 _$E254
-// FUNCTION: STBC 0x00666c30 _$E253
-// FUNCTION: STBC 0x00666c40 _$E392
-// FUNCTION: STBC 0x00666c50 _$E391
-// FUNCTION: STBC 0x00666c60 _$E267
-// FUNCTION: STBC 0x00666c70 _$E266
-// FUNCTION: STBC 0x00666c80 _$E405
-// FUNCTION: STBC 0x00666c90 _$E404
-// FUNCTION: STBC 0x00666ca0 _$E410
-// FUNCTION: STBC 0x00666cb0 _$E409
+// FUNCTION: STBC 0x00666be0 _$E400
+// FUNCTION: STBC 0x00666bf0 _$E399
+// FUNCTION: STBC 0x00666c00 _$E382
+// FUNCTION: STBC 0x00666c10 _$E381
+// FUNCTION: STBC 0x00666c20 _$E199
+// FUNCTION: STBC 0x00666c30 _$E198
+// FUNCTION: STBC 0x00666c40 _$E391
+// FUNCTION: STBC 0x00666c50 _$E390
+// FUNCTION: STBC 0x00666c60 _$E212
+// FUNCTION: STBC 0x00666c70 _$E211
+// FUNCTION: STBC 0x00666c80 _$E404
+// FUNCTION: STBC 0x00666c90 _$E403
+// FUNCTION: STBC 0x00666ca0 _$E409
+// FUNCTION: STBC 0x00666cb0 _$E408
 // FUNCTION: STBC 0x00666cc0 _$E109
 // FUNCTION: STBC 0x00666cd0 _$E108
-// FUNCTION: STBC 0x006679b0 _$E339
-// FUNCTION: STBC 0x006679c0 _$E338
+// FUNCTION: STBC 0x006679b0 _$E294
+// FUNCTION: STBC 0x006679c0 _$E293
 // FUNCTION: STBC 0x00667b80 _$E113
 // FUNCTION: STBC 0x00667b90 _$E112
-// FUNCTION: STBC 0x006689e0 _$E343
-// FUNCTION: STBC 0x006689f0 _$E342
-// FUNCTION: STBC 0x00668ed0 _$E350
-// FUNCTION: STBC 0x00668ee0 _$E349
-// FUNCTION: STBC 0x00669460 _$E445
-// FUNCTION: STBC 0x00669470 _$E444
-// FUNCTION: STBC 0x00669630 _$E449
-// FUNCTION: STBC 0x00669640 _$E448
-// FUNCTION: STBC 0x00669650 _$E272
-// FUNCTION: STBC 0x00669660 _$E271
+// FUNCTION: STBC 0x006689e0 _$E298
+// FUNCTION: STBC 0x006689f0 _$E297
+// FUNCTION: STBC 0x00668ed0 _$E305
+// FUNCTION: STBC 0x00668ee0 _$E304
+// FUNCTION: STBC 0x00669460 _$E444
+// FUNCTION: STBC 0x00669470 _$E443
+// FUNCTION: STBC 0x00669630 _$E448
+// FUNCTION: STBC 0x00669640 _$E447
+// FUNCTION: STBC 0x00669650 _$E217
+// FUNCTION: STBC 0x00669660 _$E216
 // FUNCTION: STBC 0x00669ca0 _$E154
 // FUNCTION: STBC 0x00669cb0 _$E153
 // FUNCTION: STBC 0x0066a1e0 _$E158
@@ -118,106 +118,106 @@
 // FUNCTION: STBC 0x0066aaa0 _$E172
 // FUNCTION: STBC 0x0066aae0 _$E179
 // FUNCTION: STBC 0x0066aaf0 _$E178
-// FUNCTION: STBC 0x0066b170 _$E431
-// FUNCTION: STBC 0x0066b180 _$E430
-// FUNCTION: STBC 0x0066b390 _$E453
-// FUNCTION: STBC 0x0066b3a0 _$E452
-// FUNCTION: STBC 0x0066b3b0 _$E457
-// FUNCTION: STBC 0x0066b3c0 _$E456
-// FUNCTION: STBC 0x0066b5f0 _$E461
-// FUNCTION: STBC 0x0066b600 _$E460
-// FUNCTION: STBC 0x0066b740 _$E465
-// FUNCTION: STBC 0x0066b750 _$E464
-// FUNCTION: STBC 0x0066b820 _$E469
-// FUNCTION: STBC 0x0066b830 _$E468
-// FUNCTION: STBC 0x0066b970 _$E473
-// FUNCTION: STBC 0x0066b980 _$E472
+// FUNCTION: STBC 0x0066b170 _$E430
+// FUNCTION: STBC 0x0066b180 _$E429
+// FUNCTION: STBC 0x0066b390 _$E452
+// FUNCTION: STBC 0x0066b3a0 _$E451
+// FUNCTION: STBC 0x0066b3b0 _$E456
+// FUNCTION: STBC 0x0066b3c0 _$E455
+// FUNCTION: STBC 0x0066b5f0 _$E460
+// FUNCTION: STBC 0x0066b600 _$E459
+// FUNCTION: STBC 0x0066b740 _$E464
+// FUNCTION: STBC 0x0066b750 _$E463
+// FUNCTION: STBC 0x0066b820 _$E468
+// FUNCTION: STBC 0x0066b830 _$E467
+// FUNCTION: STBC 0x0066b970 _$E472
+// FUNCTION: STBC 0x0066b980 _$E471
 // FUNCTION: STBC 0x0066bb80 _$E188
 // FUNCTION: STBC 0x0066bb90 _$E187
-// FUNCTION: STBC 0x0066bcf0 _$E477
-// FUNCTION: STBC 0x0066bd00 _$E476
-// FUNCTION: STBC 0x0066c0a0 _$E481
-// FUNCTION: STBC 0x0066c0b0 _$E480
-// FUNCTION: STBC 0x0066c1c0 _$E277
-// FUNCTION: STBC 0x0066c1d0 _$E276
-// FUNCTION: STBC 0x0066c4f0 _$E485
-// FUNCTION: STBC 0x0066c500 _$E484
-// FUNCTION: STBC 0x0066c510 _$E282
-// FUNCTION: STBC 0x0066c520 _$E281
-// FUNCTION: STBC 0x0066c7a0 _$E489
-// FUNCTION: STBC 0x0066c7b0 _$E488
-// FUNCTION: STBC 0x0066c9a0 _$E493
-// FUNCTION: STBC 0x0066c9b0 _$E492
-// FUNCTION: STBC 0x0066c9c0 _$E497
-// FUNCTION: STBC 0x0066c9d0 _$E496
-// FUNCTION: STBC 0x0066cb70 _$E501
-// FUNCTION: STBC 0x0066cb80 _$E500
-// FUNCTION: STBC 0x0066cdd0 _$E218
-// FUNCTION: STBC 0x0066cde0 _$E217
-// FUNCTION: STBC 0x0066d170 _$E505
-// FUNCTION: STBC 0x0066d180 _$E504
-// FUNCTION: STBC 0x0066d1c0 _$E509
-// FUNCTION: STBC 0x0066d1d0 _$E508
-// FUNCTION: STBC 0x0066d330 _$E513
-// FUNCTION: STBC 0x0066d340 _$E512
-// FUNCTION: STBC 0x0066d430 _$E288
-// FUNCTION: STBC 0x0066d440 _$E287
-// FUNCTION: STBC 0x0066daa0 _$E293
-// FUNCTION: STBC 0x0066dab0 _$E292
-// FUNCTION: STBC 0x0066e200 _$E303
-// FUNCTION: STBC 0x0066e210 _$E302
-// FUNCTION: STBC 0x0066eed0 _$E517
-// FUNCTION: STBC 0x0066eee0 _$E516
-// FUNCTION: STBC 0x0066eef0 _$E308
-// FUNCTION: STBC 0x0066ef00 _$E307
-// FUNCTION: STBC 0x0066ef10 _$E435
-// FUNCTION: STBC 0x0066ef20 _$E434
-// FUNCTION: STBC 0x0066ef30 _$E521
-// FUNCTION: STBC 0x0066ef40 _$E520
-// FUNCTION: STBC 0x0066ef90 _$E313
-// FUNCTION: STBC 0x0066efa0 _$E312
-// FUNCTION: STBC 0x0066efc0 _$E525
-// FUNCTION: STBC 0x0066efd0 _$E524
-// FUNCTION: STBC 0x0066efe0 _$E298
-// FUNCTION: STBC 0x0066eff0 _$E297
-// FUNCTION: STBC 0x0066f000 _$E529
-// FUNCTION: STBC 0x0066f010 _$E528
-// FUNCTION: STBC 0x0066f020 _$E533
-// FUNCTION: STBC 0x0066f030 _$E532
-// FUNCTION: STBC 0x0066f040 _$E318
-// FUNCTION: STBC 0x0066f050 _$E317
-// FUNCTION: STBC 0x0066f060 _$E323
-// FUNCTION: STBC 0x0066f070 _$E322
-// FUNCTION: STBC 0x0066f080 _$E537
-// FUNCTION: STBC 0x0066f090 _$E536
-// FUNCTION: STBC 0x0066f0a0 _$E541
-// FUNCTION: STBC 0x0066f0b0 _$E540
-// FUNCTION: STBC 0x0066f0c0 _$E545
-// FUNCTION: STBC 0x0066f0d0 _$E544
-// FUNCTION: STBC 0x0066f0e0 _$E549
-// FUNCTION: STBC 0x0066f0f0 _$E548
-// FUNCTION: STBC 0x0066f100 _$E553
-// FUNCTION: STBC 0x0066f110 _$E552
-// FUNCTION: STBC 0x0066f120 _$E557
-// FUNCTION: STBC 0x0066f130 _$E556
-// FUNCTION: STBC 0x0066f140 _$E561
-// FUNCTION: STBC 0x0066f150 _$E560
-// FUNCTION: STBC 0x0066f160 _$E565
-// FUNCTION: STBC 0x0066f170 _$E564
-// FUNCTION: STBC 0x0066f180 _$E328
-// FUNCTION: STBC 0x0066f190 _$E327
-// FUNCTION: STBC 0x0066f1a0 _$E569
-// FUNCTION: STBC 0x0066f1b0 _$E568
-// FUNCTION: STBC 0x0066f1c0 _$E213
-// FUNCTION: STBC 0x0066f1d0 _$E212
-// FUNCTION: STBC 0x0066f1e0 _$E333
-// FUNCTION: STBC 0x0066f1f0 _$E332
-// FUNCTION: STBC 0x0066f4e0 _$E573
-// FUNCTION: STBC 0x0066f4f0 _$E572
-// FUNCTION: STBC 0x0066f500 _$E578
-// FUNCTION: STBC 0x0066f510 _$E577
-// FUNCTION: STBC 0x0066f520 _$E582
-// FUNCTION: STBC 0x0066f530 _$E581
+// FUNCTION: STBC 0x0066bcf0 _$E476
+// FUNCTION: STBC 0x0066bd00 _$E475
+// FUNCTION: STBC 0x0066c0a0 _$E480
+// FUNCTION: STBC 0x0066c0b0 _$E479
+// FUNCTION: STBC 0x0066c1c0 _$E222
+// FUNCTION: STBC 0x0066c1d0 _$E221
+// FUNCTION: STBC 0x0066c4f0 _$E484
+// FUNCTION: STBC 0x0066c500 _$E483
+// FUNCTION: STBC 0x0066c510 _$E227
+// FUNCTION: STBC 0x0066c520 _$E226
+// FUNCTION: STBC 0x0066c7a0 _$E488
+// FUNCTION: STBC 0x0066c7b0 _$E487
+// FUNCTION: STBC 0x0066c9a0 _$E492
+// FUNCTION: STBC 0x0066c9b0 _$E491
+// FUNCTION: STBC 0x0066c9c0 _$E496
+// FUNCTION: STBC 0x0066c9d0 _$E495
+// FUNCTION: STBC 0x0066cb70 _$E500
+// FUNCTION: STBC 0x0066cb80 _$E499
+// FUNCTION: STBC 0x0066cdd0 _$E232
+// FUNCTION: STBC 0x0066cde0 _$E231
+// FUNCTION: STBC 0x0066d170 _$E504
+// FUNCTION: STBC 0x0066d180 _$E503
+// FUNCTION: STBC 0x0066d1c0 _$E508
+// FUNCTION: STBC 0x0066d1d0 _$E507
+// FUNCTION: STBC 0x0066d330 _$E512
+// FUNCTION: STBC 0x0066d340 _$E511
+// FUNCTION: STBC 0x0066d430 _$E238
+// FUNCTION: STBC 0x0066d440 _$E237
+// FUNCTION: STBC 0x0066daa0 _$E243
+// FUNCTION: STBC 0x0066dab0 _$E242
+// FUNCTION: STBC 0x0066e200 _$E253
+// FUNCTION: STBC 0x0066e210 _$E252
+// FUNCTION: STBC 0x0066eed0 _$E516
+// FUNCTION: STBC 0x0066eee0 _$E515
+// FUNCTION: STBC 0x0066eef0 _$E258
+// FUNCTION: STBC 0x0066ef00 _$E257
+// FUNCTION: STBC 0x0066ef10 _$E434
+// FUNCTION: STBC 0x0066ef20 _$E433
+// FUNCTION: STBC 0x0066ef30 _$E520
+// FUNCTION: STBC 0x0066ef40 _$E519
+// FUNCTION: STBC 0x0066ef90 _$E263
+// FUNCTION: STBC 0x0066efa0 _$E262
+// FUNCTION: STBC 0x0066efc0 _$E524
+// FUNCTION: STBC 0x0066efd0 _$E523
+// FUNCTION: STBC 0x0066efe0 _$E248
+// FUNCTION: STBC 0x0066eff0 _$E247
+// FUNCTION: STBC 0x0066f000 _$E528
+// FUNCTION: STBC 0x0066f010 _$E527
+// FUNCTION: STBC 0x0066f020 _$E532
+// FUNCTION: STBC 0x0066f030 _$E531
+// FUNCTION: STBC 0x0066f040 _$E268
+// FUNCTION: STBC 0x0066f050 _$E267
+// FUNCTION: STBC 0x0066f060 _$E273
+// FUNCTION: STBC 0x0066f070 _$E272
+// FUNCTION: STBC 0x0066f080 _$E536
+// FUNCTION: STBC 0x0066f090 _$E535
+// FUNCTION: STBC 0x0066f0a0 _$E540
+// FUNCTION: STBC 0x0066f0b0 _$E539
+// FUNCTION: STBC 0x0066f0c0 _$E544
+// FUNCTION: STBC 0x0066f0d0 _$E543
+// FUNCTION: STBC 0x0066f0e0 _$E548
+// FUNCTION: STBC 0x0066f0f0 _$E547
+// FUNCTION: STBC 0x0066f100 _$E552
+// FUNCTION: STBC 0x0066f110 _$E551
+// FUNCTION: STBC 0x0066f120 _$E556
+// FUNCTION: STBC 0x0066f130 _$E555
+// FUNCTION: STBC 0x0066f140 _$E560
+// FUNCTION: STBC 0x0066f150 _$E559
+// FUNCTION: STBC 0x0066f160 _$E564
+// FUNCTION: STBC 0x0066f170 _$E563
+// FUNCTION: STBC 0x0066f180 _$E278
+// FUNCTION: STBC 0x0066f190 _$E277
+// FUNCTION: STBC 0x0066f1a0 _$E568
+// FUNCTION: STBC 0x0066f1b0 _$E567
+// FUNCTION: STBC 0x0066f1c0 _$E283
+// FUNCTION: STBC 0x0066f1d0 _$E282
+// FUNCTION: STBC 0x0066f1e0 _$E288
+// FUNCTION: STBC 0x0066f1f0 _$E287
+// FUNCTION: STBC 0x0066f4e0 _$E572
+// FUNCTION: STBC 0x0066f4f0 _$E571
+// FUNCTION: STBC 0x0066f500 _$E577
+// FUNCTION: STBC 0x0066f510 _$E576
+// FUNCTION: STBC 0x0066f520 _$E581
+// FUNCTION: STBC 0x0066f530 _$E580
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00666a80 _$E32
@@ -228,13 +228,13 @@
 // FUNCTION: STBC 0x00666ad0 _$E35
 // FUNCTION: STBC 0x00666ae0 _$E37
 // FUNCTION: STBC 0x00666af0 _$E36
-// FUNCTION: STBC 0x0066f790 _$E598
-// FUNCTION: STBC 0x0066f7b0 _$E597
+// FUNCTION: STBC 0x0066f790 _$E597
+// FUNCTION: STBC 0x0066f7b0 _$E596
 
 // The class handler table's construction and its destruction at exit.
-// FUNCTION: STBC 0x00666ce0 _$E588
-// FUNCTION: STBC 0x00666cf0 _$E584
-// FUNCTION: STBC 0x00666d00 _$E587
+// FUNCTION: STBC 0x00666ce0 _$E587
+// FUNCTION: STBC 0x00666cf0 _$E583
+// FUNCTION: STBC 0x00666d00 _$E586
 // DATA: STBC 0x00991ba0
 TGEventHandlerTable CharacterClass::classHandlers;
 
@@ -599,8 +599,7 @@ CharacterClass::~CharacterClass( void ) {
 		currentToolTipOwner = NULL;
 	overlayManager = NULL;
 	overlayController = NULL;
-	if ( animations != NULL )
-		delete animations;
+	delete animations;
 }
 
 // The skin controller flag MarkSkinControllers sets; its meaning is not
@@ -762,11 +761,7 @@ void CharacterClass::MorphBody( float scale, char *boneName ) {
 		bone = NiDynamicCast( NiNode, animNode->GetObjectByName( boneName ) );
 	}
 	if ( bone != NULL ) {
-		if ( scale > 0.0f ) {
-			bone->SetScale( scale );
-		} else {
-			bone->SetScale( -scale );
-		}
+		bone->SetScale( scale );
 	}
 }
 
@@ -805,15 +800,14 @@ properties in place of the ones its model came with.
 ================
 */
 // FUNCTION: STBC 0x00668000
-// PARKED: inline budget: retail calls NiColor::operator= (0x40DB40) out of line in the material setters except the black emittance copy, and expands the texture mode's two setters, its constructor's clamp SetField and SetSpecular, where this build calls them; the SetBit calls match
 void CharacterClass::ReplaceBodyProperties( TGAnimNode *body, TGAnimNode *head ) {
-	BaseObjectClass::RemovePropertyFromTree( body, NiVertexColorProperty::VERTEX_COLOR );
+	BaseObjectClass::RemovePropertyFromTree( body, NiVertexColorProperty::GetType() );
 	NiVertexColorProperty *vertexColor = new NiVertexColorProperty;
 	vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_IGNORE );
 	vertexColor->SetLightingMode( NiVertexColorProperty::LIGHTING_E_A_D );
 	body->AttachProperty( vertexColor );
 
-	BaseObjectClass::RemovePropertyFromTree( body, NiMaterialProperty::MATERIAL );
+	BaseObjectClass::RemovePropertyFromTree( body, NiMaterialProperty::GetType() );
 	NiMaterialProperty *material = new NiMaterialProperty;
 	material->SetAmbientColor( NiColor::WHITE );
 	material->SetDiffuseColor( NiColor::WHITE );
@@ -821,13 +815,13 @@ void CharacterClass::ReplaceBodyProperties( TGAnimNode *body, TGAnimNode *head )
 	material->SetSpecularColor( NiColor::WHITE );
 	body->AttachProperty( material );
 
-	BaseObjectClass::RemovePropertyFromTree( body, NiTextureModeProperty::TEXTURE_MODE );
+	BaseObjectClass::RemovePropertyFromTree( body, NiTextureModeProperty::GetType() );
 	NiTextureModeProperty *textureMode = new NiTextureModeProperty;
 	textureMode->SetApplyMode( NiTextureModeProperty::APPLY_MODULATE );
 	textureMode->SetFilterMode( NiTextureModeProperty::FILTER_BILERP );
 	body->AttachProperty( textureMode );
 
-	BaseObjectClass::RemovePropertyFromTree( body, NiSpecularProperty::SPECULAR );
+	BaseObjectClass::RemovePropertyFromTree( body, NiSpecularProperty::GetType() );
 	NiSpecularProperty *specular = new NiSpecularProperty;
 	specular->SetSpecular( false );
 	body->AttachProperty( specular );
@@ -852,8 +846,7 @@ void CharacterClass::AddLighting( TGAnimNode *body ) {
 			NiPointer<NiNode> lights = new NiNode;
 			lights->SetTranslate( -rootNode->GetWorldTranslate() );
 			lights->SetRotate( rootNode->GetWorldRotate().Transpose() );
-			float scale = 1.0f / rootNode->GetWorldScale();
-			lights->SetScale( scale > 0.0f ? scale : -scale );
+			lights->SetScale( 1.0f / rootNode->GetWorldScale() );
 			rootNode->AttachChild( lights, false );
 			for ( unsigned int i = 0; i < stream.GetObjectCount(); i++ ) {
 				NiPointer<NiAVObject> light = (NiAVObject *)stream.GetObjectAt( i )->CreateClone();
@@ -977,64 +970,62 @@ unless the body has a node of the target's own name.
 ================
 */
 // FUNCTION: STBC 0x00668a20
-// DRAFT: register picks: retail keeps the body in ebp and reuses its parameter slot for IsEmpty's NULL NiPointer (a frame 4 bytes smaller), where this build keeps 0 in ebp; and one GetProperty temporary of the texture test is released through an inline DecRefCount where retail calls NiObject::DecRefCount (0x40CFE0). The calls, the casts and the three passes agree
 void CharacterClass::FitHeadObject( TGAnimNode *body, NiAVObject *head ) {
+	// MATCH-PENDING: R17, the head's bone and the body's first bone are named in locals, and the one-statement ifs have no braces: only the registers and the inline budget show them
 	NiSkinController *skin = FindSkinController( head );
-	if ( skin != NULL ) {
+	if ( skin ) {
 		unsigned int boneCount = skin->GetBoneCount();
 		NiBone **bones = skin->GetBones();
 		for ( unsigned int i = 0; i < boneCount; i++ ) {
 			const char *name = bones[i]->GetName();
 			NiBone *bone = NiDynamicCast( NiBone, body->GetObjectByName( name ) );
-			if ( bone != NULL ) {
+			if ( bone ) {
 				bones[i] = bone;
 			} else {
-				const char *parentName = bones[i]->GetParent()->GetName();
+				NiBone *headBone = bones[i];
+				const char *parentName = headBone->GetParent()->GetName();
 				NiNode *parent = NiDynamicCast( NiNode, body->GetObjectByName( parentName ) );
-				if ( parent != NULL ) {
+				if ( parent )
 					parent->AttachChild( bones[i], false );
-				}
 			}
 		}
 
-		for ( NiPropertyList *list = &head->GetPropertyList(); list != NULL && !list->IsEmpty(); list = list->next ) {
+		for ( NiPropertyList *list = &head->GetPropertyList(); list && !list->IsEmpty(); list = list->next ) {
 			if ( NiIsKindOf( NiTextureProperty, list->GetItem() ) ) {
 				NiTextureProperty *texture = NiDynamicCast( NiTextureProperty, list->GetItem() );
-				if ( texture->GetImage()->GetURL() != NULL && strstr( texture->GetImage()->GetURL(), "head.tga" ) != NULL ) {
+				if ( texture->GetImage()->GetURL() && strstr( texture->GetImage()->GetURL(), "head.tga" ) )
 					ReplaceTextureImages( body, texture->GetImage(), "head.tga" );
-				}
 			}
 		}
 
 		NiTriShape *shape = NiDynamicCast( NiTriShape, skin->GetTarget() );
-		if ( shape != NULL ) {
-			FindBone( body )->GetParent()->AttachChild( shape, false );
+		if ( shape ) {
+			NiBone *firstBone = FindBone( body );
+			firstBone->GetParent()->AttachChild( shape, false );
 		}
 	} else {
 		NiKeyframeController *keyframes = FindKeyframeController( head );
-		if ( keyframes != NULL ) {
+		if ( keyframes ) {
 			NiObjectNET *target = keyframes->GetTarget();
 			const char *name = target->GetName();
-			if ( NiDynamicCast( NiNode, body->GetObjectByName( name ) ) == NULL ) {
+			if ( !NiDynamicCast( NiNode, body->GetObjectByName( name ) ) ) {
 				NiNode *targetNode = NiDynamicCast( NiNode, target );
-				if ( targetNode != NULL ) {
+				if ( targetNode ) {
 					const char *parentName = targetNode->GetParent()->GetName();
 					NiNode *parent = NiDynamicCast( NiNode, body->GetObjectByName( parentName ) );
-					if ( parent != NULL ) {
+					if ( parent )
 						parent->AttachChild( targetNode, false );
-					}
 				}
 			}
 		}
 	}
 
-	if ( head != NULL && head->IsKindOf( &NiNode::rtti ) ) {
+	if ( head && head->IsKindOf( &NiNode::rtti ) ) {
 		NiNode *node = (NiNode *)head;
 		for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
 			NiAVObject *child = node->GetAt( i );
-			if ( child != NULL && child->IsKindOf( &NiAVObject::rtti ) ) {
+			if ( child && child->IsKindOf( &NiAVObject::rtti ) )
 				FitHeadObject( body, child );
-			}
 		}
 	}
 }
@@ -1282,7 +1273,6 @@ wait is over, and lets an extra walk on or off the bridge.
 ================
 */
 // FUNCTION: STBC 0x00669680
-// DRAFT: the not-facing block is laid inside the head cast's IsKindOf blocks in retail (after the walk's back jump), after the facing block here; retail keeps axis.z on the FPU through the dot product (fmul st(2), fstp st(0) after the test)
 void CharacterClass::Update( float time ) {
 	float elapsed;
 	if ( lastUpdateTime < 0.0f ) {
@@ -1340,8 +1330,12 @@ void CharacterClass::Update( float time ) {
 		}
 	}
 	bool facing;
-	if ( containingSet != NULL && containingSet->IsRendered() == true && containingSet->GetDotProductToObject( this ) > 0.35f ) {
-		facing = true;
+	if ( containingSet != NULL && containingSet->IsRendered() == true ) {
+		facing = containingSet->GetDotProductToObject( this ) > 0.35f;
+	} else {
+		facing = false;
+	}
+	if ( facing ) {
 		TGAnimNode *animNode = GetAnimNode();
 		NiNode *head = NiDynamicCast( NiNode, animNode->GetObjectByName( "Bip01 Head" ) );
 		// true when the head's forward axis points along the line from the camera to the head: the face is turned away from the camera (name invented)
@@ -1351,9 +1345,15 @@ void CharacterClass::Update( float time ) {
 			NiPoint3 direction = camera->GetWorldLocation();
 			direction = head->GetWorldTranslate() - direction;
 			direction.Unitize();
-			NiPoint3 axis( 0.0f, 1.0f, 0.0f );
+			NiPoint3 axis;
+			axis.x = 0.0f;
+			axis.y = 1.0f;
+			axis.z = 0.0f;
 			axis = head->GetWorldRotate() * axis;
-			turnedAway = axis.Dot( direction ) > 0.0f;
+			// MATCH-PENDING: R17, the named product is shown only by the order of the sum (retail starts
+			// with y, 0x6699F8)
+			float dot = axis.Dot( direction );
+			turnedAway = dot > 0.0f;
 		}
 		if ( !turnedAway ) {
 			overlayManager->SetOverlaysEnabled( true );
@@ -1369,7 +1369,6 @@ void CharacterClass::Update( float time ) {
 			}
 		}
 	} else {
-		facing = false;
 		if ( !wasActive && !animating ) {
 			if ( IsSpeaking() ) {
 				overlayManager->SetOverlaysEnabled( true );
@@ -1403,7 +1402,7 @@ void CharacterClass::Update( float time ) {
 walkExtra:
 	if ( extra && !animating && extraWalkingEnabled ) {
 		if ( extraWalkTimer > 30.0f && walkingExtra == NULL
-			&& (float)(unsigned int)( g_kSystemWrapper.GetRandomNumber( 100 ) + 1 ) * 0.01f < extraWalkChance ) {
+			&& (float)(unsigned int)( g_kSystemWrapper.GetRandomNumber( 100 ) + 1 ) / 100.0f < extraWalkChance ) {
 			if ( node != NULL && node->GetAppCulled() ) {
 				if ( MoveTo( "G" ) ) {
 					extraWalkTimer = -(float)(unsigned int)g_kSystemWrapper.GetRandomNumber( 60 );
@@ -1443,7 +1442,6 @@ it in the status box; the scripts make the box on first use.
 ================
 */
 // FUNCTION: STBC 0x00669d10
-// PARKED: x87 residue: retail subtracts the line's size from the parent's straight from memory (fld/fsub), this build loads both sizes through the inline accessors and copies the widths to the frame; a local for the offset tried
 void CharacterClass::SetStatus( TGString status, int index ) {
 	if ( index > MAX_STATUS_INDEX ) {
 		return;
@@ -1471,7 +1469,7 @@ void CharacterClass::SetStatus( TGString status, int index ) {
 	line->SetWrapWidth( statusBox->GetWidth() - 0.05f );
 	TGPane *parent = line->GetParent();
 	if ( parent != NULL ) {
-		line->SetPosition( ( parent->GetWidth() - line->GetWidth() ) * 0.5f, ( parent->GetHeight() - line->GetHeight() ) * index * 0.2f );
+		line->SetPosition( ( parent->GetWidth() - line->GetWidth() ) * 0.5f, ( parent->GetHeight() - line->GetHeight() ) * index / MAX_STATUS_INDEX );
 	}
 }
 
@@ -2988,27 +2986,28 @@ active camera to the character's head, upright.
 ================
 */
 // FUNCTION: STBC 0x0066cf20
-// PARKED: frame: the call set agrees (forward and right assigned, not copy-initialised); retail keeps target and right in one frame slot (0x40 against 0x4C) and Unitize keeps forward's x and z on the FPU
 void CharacterClass::LookAtMe( void ) {
 	if ( !IsMenuUp() ) {
 		PyEmbed::CallFunction( "BridgeHandlers", "DropMenusTurnBack", NULL, NULL, NULL, NULL );
 	}
-	CameraObjectClass *camera = containingSet->GetActiveCamera();
+	CameraObjectClass *camera = GetContainingSet()->GetActiveCamera();
 	TGAnimNode *animNode = GetAnimNode();
 	NiNode *head = NiDynamicCast( NiNode, animNode->GetObjectByName( "Bip01 Head" ) );
-	NiPoint3 target = head->GetWorldTranslate();
+	NiPoint3 vector = head->GetWorldTranslate();
 	NiPoint3 position = camera->GetWorldLocation();
 	PlaceByDirectionMode *mode = PlaceByDirectionMode::Cast( camera->GetCurrentCameraMode( true ) );
 	if ( mode != NULL ) {
-		position = mode->GetLookAtPosition( target );
+		position = mode->GetLookAtPosition( vector );
 	}
-	NiPoint3 forward;
-	forward = target - position;
+	NiPoint3 forward = vector - position;
 	forward.Unitize();
-	NiPoint3 up( 0.0f, 0.0f, 1.0f );
-	NiPoint3 right;
-	right = forward.UnitCross( up );
-	NiPoint3 newUp = right.UnitCross( forward );
+	// MATCH-PENDING: R17, one variable holds the head's place, the up axis and the right axis. Retail stores the axis
+	// (0x66D0B1 to 0x66D0C1) only when it shares the head's variable, whose address GetLookAtPosition took: an `up` of
+	// its own is folded away. That the right axis (copied from the call's temporary, 0x66D123 to 0x66D133) shares it
+	// too is shown only by the frame (83.4 in a variable of its own)
+	vector = NiPoint3( 0.0f, 0.0f, 1.0f );
+	vector = forward.UnitCross( vector );
+	NiPoint3 newUp = vector.UnitCross( forward );
 	camera->LookToward( &forward, &newUp, 1.0f );
 	lookAtMeTimer = 1.0f;
 }
@@ -3241,7 +3240,6 @@ it, and it does nothing with what it finds (name invented).
 ================
 */
 // FUNCTION: STBC 0x0066d830
-// DRAFT: retail calls NiObject::IsKindOf (0x450530) out of line in the unused cast where this build expands it, with a frame 4 bytes smaller; the texture test's conditional form (flagged temporaries) is from the bytes, its original spelling (a macro?) unknown
 void VisitTextureProperties( NiObject *object ) {
 	if ( object == NULL ) {
 		return;
@@ -3249,11 +3247,13 @@ void VisitTextureProperties( NiObject *object ) {
 
 	if ( object->IsKindOf( &NiAVObject::rtti ) ) {
 		NiAVObject *avObject = (NiAVObject *)object;
-		for ( NiPropertyList *list = &avObject->GetPropertyList(); list != NULL && !list->IsEmpty(); list = list->next ) {
+		NiPropertyList *list = &avObject->GetPropertyList();
+		while ( list != NULL && !list->IsEmpty() ) {
 			if ( NiIsKindOf( NiTextureProperty, list->GetItem() ) ) {
 				// BUG: redundant: the texture property found is never used
 				NiTextureProperty *texture = NiDynamicCast( NiTextureProperty, list->GetItem() );
 			}
+			list = list->GetNext();
 		}
 	}
 

@@ -12,3 +12,4 @@
 {"date": "2026-12-06", "kind": "try", "lane": "lever-tools", "by": "opus", "from": 85.0, "to": 88.0, "how": "declorder (declaration-order trials, nearest first): duration before distance 85.0 -> 88.0; kept", "wall": "register"}
 {"date": "2026-12-06", "kind": "score", "lane": "lever-tools", "commit": "2d7810d57c", "from": 85.0, "to": 88.0, "status": "DIFF"}
 {"date": "2026-12-07", "kind": "try", "lane": "blind-8595-a", "by": "opus", "from": 88.0, "to": 88.0, "how": "blind lane: statement orders: distance before duration 85.0, fraction before duration 85.0, sine inline in the lerp (with and without duration first) 81.2/85.3/83.3/77.2, position before moveDuration = 0 86.0, duration from fraction-free order 87.1: none moves moveStart's copy ahead of the distance; source unchanged", "wall": "register"}
+{"date": "2026-12-22", "kind": "score", "lane": "similar-2", "commit": "def3c54b99", "from": 88.0, "to": 100.0, "status": "MATCH"}

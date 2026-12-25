@@ -176,7 +176,6 @@ Kind 3 fails with 9 even when it copied the device (an original quirk).
 ================
 */
 // FUNCTION: STBC 0x7C0160
-// PARKED: frame: the debug NetImmerse 3.1's statements (AnimOnly 0x50DB40); same instructions, retail's frame is 0x10 larger (two more 4-byte slots after the device list: framemap)
 int NiD3DRender::GetCompatibleDeviceDesc( IDirectDraw7 *directDraw, int mode, IDirectDrawSurface7 *front, IDirectDrawSurface7 *back,
 								int kind, Ni3DDeviceDesc &device ) {
 	if ( !back || !front ) {
@@ -186,51 +185,51 @@ int NiD3DRender::GetCompatibleDeviceDesc( IDirectDraw7 *directDraw, int mode, ID
 	NiTList<Ni3DDeviceDesc *> devices( 2 );
 	DDDeviceObject::CharacterizeDirectDrawObject( directDraw, 0, &devices );
 
-	Ni3DDeviceDesc *rgbDevice = 0;
-	Ni3DDeviceDesc *halDevice = 0;
-	Ni3DDeviceDesc *tnlHalDevice = 0;
-	Ni3DDeviceDesc *tnlOnlyDevice = 0;	// (name invented)
+	// the software device, the hardware one, and the transform and lighting one
+	// for kind 2 and for kind 3 (name invented)
+	// One array: retail reserves 16 bytes for the four, and the debug NetImmerse 3.1 (AnimOnly 0x50DB40) stores them in a row.
+	Ni3DDeviceDesc *found[4] = { 0, 0, 0, 0 };
 	NiTListIterator pos = devices.GetHeadPos();
 	while ( pos ) {
 		Ni3DDeviceDesc *candidate = devices.GetNext( pos );
 		if ( candidate->GetDeviceGuid() == &IID_IDirect3DHALDevice ) {
-			halDevice = candidate;
+			found[1] = candidate;
 		} else if ( candidate->GetDeviceGuid() == &IID_IDirect3DTnLHalDevice ) {
-			tnlHalDevice = candidate;
-			tnlOnlyDevice = candidate;
+			found[2] = candidate;
+			found[3] = candidate;
 		} else if ( candidate->GetDeviceGuid() == &IID_IDirect3DRGBDevice ) {
-			rgbDevice = candidate;
+			found[0] = candidate;
 		}
 	}
 
 	int error = 0;
 	switch ( kind ) {
 	case 0:
-		if ( rgbDevice ) {
-			device = *rgbDevice;
+		if ( found[0] ) {
+			device = *found[0];
 		} else {
 			error = 7;
 		}
 		break;
 	case 1:
-		if ( rgbDevice ) {
-			device = *rgbDevice;
+		if ( found[0] ) {
+			device = *found[0];
 		} else {
 			error = 8;
 		}
 		break;
 	case 2:
-		if ( tnlHalDevice ) {
-			device = *tnlHalDevice;
-		} else if ( halDevice ) {
-			device = *halDevice;
+		if ( found[2] ) {
+			device = *found[2];
+		} else if ( found[1] ) {
+			device = *found[1];
 		} else {
 			error = 8;
 		}
 		break;
 	case 3:
-		if ( tnlOnlyDevice ) {
-			device = *tnlOnlyDevice;
+		if ( found[3] ) {
+			device = *found[3];
 		}
 		error = 9;
 		break;

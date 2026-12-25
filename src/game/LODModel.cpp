@@ -235,12 +235,22 @@ bool LODModelManager::specularMapsEnabled = true;
 // DATA: STBC 0x008e103d
 bool LODModelManager::motionBlurEnabled = true;
 
-// The image details' texture subdirectories and the default shared texture
-// path (.rdata beside the unit's vtables, 0x88B6FC to 0x88B714; the names
-// are invented).
+// The textures a model's damage falls back on, the image details' texture
+// subdirectories and the default shared texture path (.rdata ahead of the
+// unit's vtables, in this order; the names are invented).
+// DATA: STBC 0x0088b6b4
+static const char DEFAULT_DAMAGE_TEXTURE[] = "data/Textures/Effects/Damage.tga";
+// DATA: STBC 0x0088b6d8
+static const char DEFAULT_DAMAGE_MAP[] = "data/Damage1.tga";
+// DATA: STBC 0x0088b6ec
+static const char DEFAULT_INSIDE_TEXTURE_GROUP[] = "DamageTextures";
+// DATA: STBC 0x0088b6fc
 static const char LOW_DETAIL_DIRECTORY[] = "/Low";
+// DATA: STBC 0x0088b704
 static const char MEDIUM_DETAIL_DIRECTORY[] = "/Medium";
+// DATA: STBC 0x0088b70c
 static const char HIGH_DETAIL_DIRECTORY[] = "/High";
+// DATA: STBC 0x0088b714
 static const char SHARED_TEXTURE_PATH[] = "data/Models/SharedTextures";
 
 /*
@@ -395,8 +405,8 @@ LODModelPart::LODModelPart( char *file_, int obbLeafSize_, float distance_, floa
 		damageTextureGroup = new char[strlen( damageTextureGroup_ ) + 1];
 		strcpy( damageTextureGroup, damageTextureGroup_ );
 	} else {
-		damageTexture = new char[strlen( "data/Textures/Effects/Damage.tga" ) + 1];
-		strcpy( damageTexture, "data/Textures/Effects/Damage.tga" );
+		damageTexture = new char[strlen( DEFAULT_DAMAGE_TEXTURE ) + 1];
+		strcpy( damageTexture, DEFAULT_DAMAGE_TEXTURE );
 	}
 
 	if ( damageMap_ != NULL ) {
@@ -406,8 +416,8 @@ LODModelPart::LODModelPart( char *file_, int obbLeafSize_, float distance_, floa
 		damageMapGroup = new char[strlen( damageMapGroup_ ) + 1];
 		strcpy( damageTexture, damageMapGroup_ );	// BUG: copies into damageTexture, not the new damageMapGroup
 	} else {
-		damageMap = new char[strlen( "data/Damage1.tga" ) + 1];
-		strcpy( damageMap, "data/Damage1.tga" );
+		damageMap = new char[strlen( DEFAULT_DAMAGE_MAP ) + 1];
+		strcpy( damageMap, DEFAULT_DAMAGE_MAP );
 	}
 
 	if ( insideTexture_ != NULL ) {
@@ -417,8 +427,8 @@ LODModelPart::LODModelPart( char *file_, int obbLeafSize_, float distance_, floa
 		insideTextureGroup = new char[strlen( insideTextureGroup_ ) + 1];
 		strcpy( insideTextureGroup, insideTextureGroup_ );
 	} else {
-		insideTextureGroup = new char[strlen( "DamageTextures" ) + 1];
-		strcpy( insideTextureGroup, "DamageTextures" );
+		insideTextureGroup = new char[strlen( DEFAULT_INSIDE_TEXTURE_GROUP ) + 1];
+		strcpy( insideTextureGroup, DEFAULT_INSIDE_TEXTURE_GROUP );
 	}
 
 	if ( unknown30_ != NULL ) {
@@ -620,9 +630,10 @@ the model with a specular and a motion blur pass. The float is not used.
 ================
 */
 // FUNCTION: STBC 0x00450580
-// DRAFT: calls and branches as retail but for the inline budget: retail calls NiObject::DecRefCount out of line once more than this build (eight against seven, with the single-statement bodies unbraced) in the merge block's smart pointer destructors (DetachChild's result, merged, child); child and merged share one slot in retail; ~NiPointer<NiAVObject> resolves to no address (retail takes LoadEpisodeAction's 0x401EA0)
 void LODModelPart::BuildModel( NiPointer<NiAVObject> &model, NiPointer<OBBForest> &collisionModel, Damage *&damage,
 								  float unknown, NiTArray<char *> &glowNames, NiTArray< NiPointer<NiImage> > &glowImages ) {
+	// MATCH-PENDING: R17, OBBForest's (invented) SetCallback is shown only by the scratch registers
+	// after it (retail holds *damage in a value of its own, 0x451115)
 	model = NULL;
 	collisionModel = NULL;
 	damage = NULL;
@@ -652,18 +663,15 @@ void LODModelPart::BuildModel( NiPointer<NiAVObject> &model, NiPointer<OBBForest
 	if ( hasVoxels ) {
 		if ( source == NULL )
 			source = g_kModelManager.GetModel( file );
-		NiBinaryVoxelExtraData *voxels = NULL;
 		NiExtraData *extra = source->GetExtraData();
+		NiBinaryVoxelExtraData *voxels = NULL;
 		if ( extra != NULL ) {
-			while ( true ) {
+			do {
 				if ( NiIsExactKindOf( NiBinaryVoxelExtraData, extra ) ) {
 					voxels = (NiBinaryVoxelExtraData *)extra;
 					break;
 				}
-				extra = extra->GetNext();
-				if ( extra == NULL )
-					break;
-			}
+			} while ( ( extra = extra->GetNext() ) != NULL );
 		}
 		if ( voxels == NULL ) {
 			NiFile voxelStream( voxelFile, NiFile::READ_ONLY, 0 );
@@ -672,15 +680,12 @@ void LODModelPart::BuildModel( NiPointer<NiAVObject> &model, NiPointer<OBBForest
 				TGAnimNode *voxelModel = g_kModelManager.GetModel( voxelFile );
 				extra = voxelModel->GetAt( 0 )->GetExtraData();
 				if ( extra != NULL ) {
-					while ( true ) {
+					do {
 						if ( NiIsExactKindOf( NiBinaryVoxelExtraData, extra ) ) {
 							voxels = (NiBinaryVoxelExtraData *)extra;
 							break;
 						}
-						extra = extra->GetNext();
-						if ( extra == NULL )
-							break;
-					}
+					} while ( ( extra = extra->GetNext() ) != NULL );
 				}
 				source->PrependExtraData( voxels );
 			} else {
@@ -702,14 +707,14 @@ void LODModelPart::BuildModel( NiPointer<NiAVObject> &model, NiPointer<OBBForest
 				{
 					NiPointer<NiNode> root = new NiNode;
 					root->SetName( "Scene Root" );
-					root->PrependExtraData( newVoxels );
+					root->PrependExtraData( keep );
 					NiStream stream;
 					stream.InsertObject( root );
 					voxelFile = GetVoxelFileName();
 					stream.Save( voxelFile );
-					root->RemoveExtraData( newVoxels );
+					root->RemoveExtraData( keep );
 				}
-				source->PrependExtraData( newVoxels );
+				source->PrependExtraData( keep );
 				delete voxelizer;
 			}
 		}
@@ -729,15 +734,12 @@ void LODModelPart::BuildModel( NiPointer<NiAVObject> &model, NiPointer<OBBForest
 	if ( hasVoxels ) {
 		NiExtraData *extra = clone->GetExtraData();
 		if ( extra != NULL ) {
-			while ( true ) {
+			do {
 				if ( NiIsExactKindOf( NiBinaryVoxelExtraData, extra ) ) {
 					cloneVoxels = (NiBinaryVoxelExtraData *)extra;
 					break;
 				}
-				extra = extra->GetNext();
-				if ( extra == NULL )
-					break;
-			}
+			} while ( ( extra = extra->GetNext() ) != NULL );
 		}
 	}
 
@@ -790,7 +792,7 @@ void LODModelPart::BuildModel( NiPointer<NiAVObject> &model, NiPointer<OBBForest
 		}
 		damage->SetSurfaceOBBs( collisionModel );
 		damage->SetSurfaceGeometry( NiDynamicCast( NiNode, clone->GetAt( 0 ) ) );
-		collisionModel->callback = damage;
+		collisionModel->SetCallback( damage );
 	}
 
 	clone->AttachChild( new SpecularPass( clone->GetAt( 0 ), 1.0f, 4.0f ), false );
@@ -991,9 +993,9 @@ last level, testDepth boxTestDepth.
 ================
 */
 // FUNCTION: STBC 0x00451ac0
-// DRAFT: inline budget: the level model's release in the level loop expands DecRefCount (share 71) where retail calls it (needs under 68); retail also keeps parts.GetSize() in a local from the level loop on (its bound, the range loop's count, the last range's level), which this source doesn't yet: written so, both releases and SetSize's nested sites move (own cost falls 7); retail's NiPointer<OBBForest> destructor call goes to 0x436D40 (an identity-TODO copy); the loader 0x450580 is a claim
 void LODModel::BuildModel( NiPointer<NiLODNode> &model, NiTArray< NiPointer<OBBForest> > &collisionModels,
 							  NiTArray<Damage *> &damages, int &refreshLevel, int &testDepth, float unknown ) {
+	// MATCH-PENDING: R17, the levels' distances are read through the invented LODModelPart::GetDistance: only the inline budget shows it (95.1 without)
 	Refer();
 	if ( parts.GetSize() == 0 ) {
 		return;
@@ -1012,11 +1014,14 @@ void LODModel::BuildModel( NiPointer<NiLODNode> &model, NiTArray< NiPointer<OBBF
 	collisionModels.SetSize( parts.GetSize() - drop );
 	damages.SetSize( parts.GetSize() - drop );
 
-	for ( int i = drop; i < (int)parts.GetSize(); i++ ) {
+	int numLevels = GetNumLevels();
+	int i;
+	for ( i = drop; i < numLevels; i++ ) {
+		LODModelPart *part = parts.GetAt( i );
 		NiPointer<NiAVObject> levelModel;
 		NiPointer<OBBForest> collisionModel;
 		Damage *damage;
-		parts.GetAt( i )->BuildModel( levelModel, collisionModel, damage, unknown, glowNames, glowImages );
+		part->BuildModel( levelModel, collisionModel, damage, unknown, glowNames, glowImages );
 		if ( g_kUtopiaModule.GetNetwork() != NULL ) {
 			g_kUtopiaModule.GetNetwork()->Update();
 		}
@@ -1029,20 +1034,16 @@ void LODModel::BuildModel( NiPointer<NiLODNode> &model, NiTArray< NiPointer<OBBF
 	// kept past the dropped ones
 	unsigned int level = 0;
 	float nearDistance = 0.0f;
-	for ( ; (int)level < (int)GetNumLevels() - 1 - drop; level++ ) {
+	for ( i = drop; i < numLevels - 1; i++ ) {
+		float farDistance = GetLevel( level )->GetDistance();
 		float scale = 1.0f / modelScale;
-		float farDistance = GetLevel( level )->distance;
-		lod->SetRange( scale * nearDistance, scale * farDistance, level );
+		lod->SetRange( scale * nearDistance, scale * farDistance, level++ );
 		nearDistance = farDistance;
 	}
 	float scale = 1.0f / modelScale;
-	lod->SetRange( scale * nearDistance, GetLevel( GetNumLevels() - 1 )->distance * scale, level );
+	lod->SetRange( scale * nearDistance, GetLevel( numLevels - 1 )->GetDistance() * scale, level );
 
-	float nodeScale = modelScale;
-	if ( nodeScale <= 0.0f ) {
-		nodeScale = -nodeScale;
-	}
-	lod->SetScale( nodeScale );
+	lod->SetScale( modelScale );
 	lod->Update( 0.0f );
 	lod->UpdateProperties();
 	lod->UpdateEffects();

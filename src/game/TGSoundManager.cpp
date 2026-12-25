@@ -29,8 +29,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x007120b0 _$E471
-// FUNCTION: STBC 0x007120d0 _$E470
+// FUNCTION: STBC 0x007120b0 _$E470
+// FUNCTION: STBC 0x007120d0 _$E469
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00711bb0 _$E32
@@ -191,14 +191,14 @@
 // FUNCTION: STBC 0x00712760 _$E445
 
 // The handler table's and the global manager's dynamic initialisers and exit-time destructors.
-// FUNCTION: STBC 0x0070edf0 _$E458
-// FUNCTION: STBC 0x0070ee00 _$E454
-// FUNCTION: STBC 0x0070ee10 _$E457
-// FUNCTION: STBC 0x0070ee20 _$E455
-// FUNCTION: STBC 0x0070ee40 _$E463
-// FUNCTION: STBC 0x0070ee50 _$E460
-// FUNCTION: STBC 0x0070ee60 _$E462
-// FUNCTION: STBC 0x0070ee70 _$E461
+// FUNCTION: STBC 0x0070edf0 _$E457
+// FUNCTION: STBC 0x0070ee00 _$E453
+// FUNCTION: STBC 0x0070ee10 _$E456
+// FUNCTION: STBC 0x0070ee20 _$E454
+// FUNCTION: STBC 0x0070ee40 _$E462
+// FUNCTION: STBC 0x0070ee50 _$E459
+// FUNCTION: STBC 0x0070ee60 _$E461
+// FUNCTION: STBC 0x0070ee70 _$E460
 
 // DATA: STBC 0x0099bae0
 TGEventHandlerTable TGSoundManager::classHandlers;

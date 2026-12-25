@@ -271,7 +271,6 @@ the title row activates it.
 ================
 */
 // FUNCTION: STBC 0x00527570
-// PARKED: x87 order: the title row's top is loaded after the right end cap's edges in retail, before them in ours, and point += position loads position.x first in ours (fld point.x; fadd position.x in retail)
 void STMenu::MouseHandler( TGMouseEvent *event ) {
 	if ( !IsCompletelyVisible() || !( flags & TGUIO_ENABLED ) ) {
 		if ( g_kRootWindow.GetMouseGrabOwner() == this ) {
@@ -286,12 +285,13 @@ void STMenu::MouseHandler( TGMouseEvent *event ) {
 	if ( ( event->GetFlags() & MEF_BUTTON_MASK ) && ( event->GetFlags() & MEF_BUTTON_LEFT ) ) {
 		g_kRootWindow.SetMouseObject( this );
 		TGPane *subPane = GetSubPane();
-		NiPoint2 point;
-		event->GetPosition( &point );
+		// MATCH-PENDING: R17, point's zero initialiser and the invented TGRect::IsWithin( NiPoint2 * ) are shown only by point += position's operand order
 		NiPoint2 position;
+		NiPoint2 point( 0.0f, 0.0f );
+		event->GetPosition( &point );
 		subPane->GetPosition( &position );
 		point -= position;
-		if ( point.x < 0.0f || subPane->GetWidth() < point.x || point.y < 0.0f || subPane->GetHeight() < point.y
+		if ( !subPane->IsWithin( &point )
 				|| g_kRootWindow.GetMouseGrabOwner() == this ) {
 			if ( event->GetFlags() & MEF_BUTTON_DOWN ) {
 				SetSelected( true );
@@ -305,10 +305,8 @@ void STMenu::MouseHandler( TGMouseEvent *event ) {
 				TGUIObject *rightEndCap = TGPane::GetNthChild( STMENU_RIGHT_END_CAP );
 				// The title row, from the left end cap's corner; the right
 				// end cap's right and bottom edges are passed as the size.
-				float left = leftEndCap->GetLeft();
-				float top = leftEndCap->GetTop();
-				TGRect titleRow( left, top, rightEndCap->GetRight(), rightEndCap->GetBottom() );
-				if ( titleRow.IsWithin( point.x, point.y ) ) {
+				TGRect titleRow( leftEndCap->GetLeft(), leftEndCap->GetTop(), rightEndCap->GetRight(), rightEndCap->GetBottom() );
+				if ( titleRow.IsWithin( &point ) ) {
 					Activate();
 				}
 			}

@@ -395,11 +395,17 @@ inline void NiAVObject::SetRotate( const NiQuaternion &quat ) {
 /*
 ================
 NiAVObject::SetScale
+
+A negative scale is stored as its magnitude: the SDK's debug build has the
+test under the assert (AnimOnly.exe 0x4042D0, niavobject.inl line 96).
 ================
 */
 inline void NiAVObject::SetScale( float scale ) {
 	assert( scale > 0.0f );
-	localScale = scale;
+	if ( scale > 0.0f )
+		localScale = scale;
+	else
+		localScale = -scale;
 }
 
 /*

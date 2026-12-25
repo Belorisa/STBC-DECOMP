@@ -31,12 +31,16 @@ cases they decided, by topic. Each keeps its date. A ruling that a later one rep
   correction (a signature, a type, a structure) recorded on the function's card; the merge report lists it. A
   dip from a spelling experiment is not covered, and lost matches stay under the rules above.
   Applied on 2026-12-05, on the user's word for each: NiBoundingVolume's lineage signatures (two callers' dips),
-  TractorBeamShape's middle side index, NiParticleSystemController::UpdateParticles' grouping,
+  TractorBeamShape's middle side index, NiParticleSystemController::UpdateParticles' grouping (taken
+  out again on 2026-12-23: the stock text matches),
   NiD3DSelect::Callback's lineage text, ShipClass::SetupProperty's TGPoint3 temporaries and TGObject::ResetNextID's
   statement order. While the user is away such a correction is kept on a `lane/held-<what>` branch in a commit of
   its own and not merged; a correction that makes an exact function disappear (a COMDAT copy the unit stops
   emitting) is a lost match and stays held (MetaVolumePolygonizer::GetEdgePoint's parameter order: it drops
   NiTMap<__int64, VertexInfo>::GetAt's copy).
+  Applied on 2026-12-24, on the user's word: MetaVolumePolygonizer::FloodGroup's row variables shared by its eight rows
+  (63.3 -> 57.5; retail's first four frame slots have their read and write counts). PhaserGraphic::UpdateChargeUp's
+  correction waits on `lane/held-updatechargeup`: exact without the unit's `/YX`, which PhaserGlow's constructor needs.
   Applied on 2026-12-06, on the user's word for each: ShipClass::UpdateAcceleration through GetAngularVelocity (71.6 ->
   69.0), TGAnimationEntry::AddNode's key time through GetTime (79.6 -> 78.6), AtmosphereStreaks' triangle count in the
   unit's own spelling (93.1 -> 91.2, against the 12-04 lane's verdict); and GraphicsMenu::ChangeDisplayMode's new
@@ -172,8 +176,10 @@ The cases ruled so far:
   ProcessDamageTri (0x4B8420); both stay MATCH-PENDING on EdgeKey, which only the budget shows.
 - `MATCH` on the copy level (2026-11-24): PhaserProperty::GetMainRadius's second level, from PhaserGraphic's
   fld/fstp radius copies across the glow getters' calls (0x4E6E90, 96.0 -> 98.7).
-- `MATCH-PENDING`, kept in the tree (2026-11-24): ProximityManager::ProximityManager's three axis pointer locals. The
-  back end shows a second pointer into the object, not its form.
+- `MATCH` (user's ruling, 2026-12-25, replacing the `MATCH-PENDING` of 2026-11-24): ProximityManager::ProximityManager
+  (0x5A7420) sets its axes through two inline setters, SetAxis for 0, 1, 2 and then SetOwner for 0, 1, 2. The later TG
+  build keeps both out of line (Tesla_pt.exe 0xADD4D0, 0xADD520) and its constructor calls them in that order (0xADD2DD to
+  0xADD351), retail's stores (0x5A74D6 to 0x5A74EF). Our three axis pointer locals are gone; the names are invented.
 - Identity warnings in the build (2026-11-24): `decomp.py build` warns, without failing, on a C++ name annotated at
   two or more addresses and on one retail address matched code reaches under two names (tools/twins.py). Three wrong
   identities (RemoveAll as ~NiTList, TGBufferedFileStream's overrides, NiColor's copy constructor) hid that way.
@@ -192,13 +198,13 @@ The cases ruled so far:
 - `MATCH-PENDING` on the count of locals (user's ruling, 2026-12-01, replacing the 2026-11-18 `MATCH`):
   PhaserBank::Fire (0x570FE0), whose named `WeaponSystem *system` follows another file's idiom
   (TractorBeamProjector::UpdateTarget) where the bytes fix only how many locals the function has. A habit counts
-  only inside its own file, and only with the register priorities beside it (the weakest row above).
+  only inside its own file, and only with the register priorities beside it (the weakest row above). (The function
+  counts since 2026-12-22 without the local, written as PulseWeapon::Fire and TorpedoTube::Fire.)
 - `MATCH-PENDING` on a local that only stops a tail call (user's ruling, 2026-11-29):
   TractorBeamSystem::GetNormalPowerWanted (0x582260) and PulseWeapon::GetPowerScaled (0x575230) hold a call's
   `float` result in a local before the return so VC6 emits retail's `call; ret`; no fld/fstp copy shows the local.
 - `MATCH-PENDING` on a merged variable only the frame shows (user's ruling, 2026-11-29): Torpedo::HitPlanet
-  (0x5791D0), the hit normal held in the start point's local, as STStylizedWindow::SetMaximumSize's `NiPoint2 size`
-  (0x531A10).
+  (0x5791D0), the hit normal held in the start point's local.
 - `MATCH-PENDING` on a permuter's spelling (user's ruling, 2026-11-23): CameraMode::UnSerialize (0x41F350), one
   loop of four written `0 <= i`; the compare is the same either way and only the symbol numbering moves.
 - `MATCH-PENDING` through an invented helper (2026-11-25): MetaVolume::GetSampleAt (0x4BAED0), whose out-of-line
@@ -239,36 +245,130 @@ The cases ruled so far:
 - **An idiom attested in other classes is not evidence for the helper** (user's ruling, 2026-12-03): a two-output
   `GetOrientation` on PhaserProperty and TractorBeamProperty, after TractorBeamProjector's and TGSound's, may be kept
   in the tree marked `(invented)`; the functions it closes are `MATCH-PENDING`.
+  The inline-level rule of 2026-12-06 overrides this and the other rulings by name of that day where its proof holds
+  (user's ruling, 2026-12-25): PhaserProperty::Copy (0x686500: operator=, 57, called at 0x68654F and 0x68655F, then
+  SetOrientation, 76, expanded) and LightObjectClass::CreateNiDirectionalLight (0x4332F0: Dot, 54, called at 0x4333C8,
+  then operator==, 60, expanded at 0x4333E1) are `MATCH`. TractorBeamProperty::Copy (0x697360) has no such pair found,
+  and CreateNiSpotLight (0x432F90) still rests on its bare block: both stay pending.
 - `MATCH` on an instruction only one access gives (user's ruling, 2026-12-03): DamageableObject::TestCollisionWith
   calls the stack test's slot 0 through its base type. Retail's `call [0x893F04]` is the binary's only call through
   a constant vtable slot, and a call on the object itself is direct and expanded; whether the base was reached by a
   pointer local, a reference or a cast is a free choice (all three are exact).
 - `MATCH-PENDING` (user's ruling, 2026-12-03): GraphicsModeInfo::operator= and UpdateCurrentMode stay pending. The
   class's two out-of-line setters (0x462890, 0x4628F0) show it had setters, not the five inline ones invented.
-- `MATCH-PENDING`, kept in the tree (user's ruling, 2026-12-03): ViewScreenObject::MenuEventHandler's bare block
-  around its two points and the LookToward call. Only the schedule asks for it (a memory edge to SetOwner's store);
-  NiPoint3 has no destructor, so no EH state shows it.
+- A bare block only the schedule asks for is `MATCH-PENDING` (user's ruling, 2026-12-03, on
+  ViewScreenObject::MenuEventHandler, which has since become exact without one and counts): NiPoint3 has no destructor,
+  so no EH state shows such a block.
 - `MATCH` with a `RULE-EXCEPTION` (user's ruling, 2026-12-03): the braceless parity loop of the three weapon
   properties' CreateArcLines. The braced form tips the inline budget in two of them, and the family's matched
   PhaserProperty::CreateAxisLines writes the same loop braceless.
 - Kept as ruled (2026-12-03): GetBottom's named local stays out (the 2026-11-24 entry above stands); its four
   functions wait for a spelling the temporaries or the schedule prove.
-- Kept out (user's ruling, 2026-12-08): parentheses in TGRect's `GetRight()` and `GetBottom()` (`return ( left +
-  width );`, group `hdr-tgrect-parens`), although they make TGTextButton's WrapFrame, TileFrame and StretchFrame and
-  PlacementEditor::CreateSaveDialog exact with no match lost: no-code tuples that only the schedule asks for, as the
-  GetBottom local above.
-- `MATCH-PENDING`, taken into the tree (user's ruling, 2026-12-08): ImpulseEngineSubsystem's `GetCurMaxAngularAccel`
-  through a named local, the form `GetCurMaxSpeed` already has (group `hdr-impulseengine`): it makes
-  ShipClass::SetLimitedAngularAcceleration exact and raises UpdateAcceleration, but the local is invented.
+- **Float accessors that return `( x )`** (user's rulings, 2026-12-22, replacing the 2026-12-08 one that kept TGRect's
+  out; group `hdr-float-parens`): every bounds accessor of TGRect and TGUIObject, and the accessors of PhaserProperty,
+  BlinkingLightProperty, TractorBeamProperty, SubsystemProperty, TGFloatEvent, TGFontGroup, ShieldClass and others marked
+  `(invented)` in their headers. The parentheses leave a tuple without code between the load and the store, so a copy
+  stays on the FPU (docs/c2-backend.md, "Float copies").
+  - Retail has the `fld`/`fstp` copy of that accessor's value, in the function or in another of its callers: `MATCH`.
+  - TGRect's and TGUIObject's `GetRight()` and `GetBottom()` count too: `MATCH` (user's ruling, 2026-12-22, later the same
+    day). Only the schedule shows their parentheses, but SWIG names all four accessors, they close nine functions in five
+    independent places (the ruling of 2026-12-03 on attested helpers), and the other accessors of both classes have
+    retail's copies.
+  - Only the schedule or the registers show it, in one function (GetCurShields, GetMaxShields, GetNormalPowerPerSecond):
+    `MATCH-PENDING`.
+  - Parentheses inside a caller's own expression that only the schedule shows: `MATCH-PENDING`.
+  - It is no general habit: TGApplication::GetGameTime, TGSystemWrapperClass::GetTimeInSeconds and others have integer
+    moves in retail. An accessor is switched only when a full build loses no match.
+- **Exact bytes with sensible source beat an open function** (user's ruling, 2026-12-22): a spelling a programmer
+  would type is kept as `MATCH-PENDING` when only the bytes support it, instead of leaving the function open. It is
+  no licence for tricks, and it doesn't overturn a ruling that kept a named change out.
+- `MATCH` on another caller's copy (user's ruling, 2026-12-22, replacing the 2026-12-08 one):
+  ShipClass::SetLimitedAngularAcceleration, through ImpulseEngineSubsystem's `GetCurMaxAngularAccel` with a named local.
+  ShipClass::UpdateAcceleration copies the same value through `fld`/`fstp` in retail (0x5ADECE, 0x5ADED4), so the second
+  copy level existed; the local's spelling stays marked `(invented)`.
+- `MATCH` through an accessor whose copy retail shows elsewhere (user's ruling, 2026-12-23): the CanFire of PulseWeapon,
+  TorpedoTube and TractorBeamProjector and PhaserBank::CalculateDamage, on ShipSubsystem::GetConditionPercentage returning
+  `( x )` (retail's copy: IsDisabled). `MATCH` too for CharacterClass::ReplaceBodyProperties on the engine's `GetType()`.
+- `MATCH-PENDING` (user's ruling, 2026-12-23): PyEmbed.h's `strcpy( entry->className = new char[...], className )`, for
+  UtopiaModule::AddStateFunctions; the form is used nowhere else. (Since 2026-12-24 the ordinary two statements are exact, on
+  NiTList::AddTail unbraced, so the form is gone and the function counts.)
+- `MATCH` (user's ruling, 2026-12-23): initialiser lists in place of separate assignments, as an ordinary spelling with
+  nothing added (OBBLeaf::FindRoughOBBIntersections); a value written out twice where retail stores it twice from the FPU
+  and loads it back (TGFuzzyTriShape::OnPreDisplay, `fst; fstp; fld` at 0x456C37); six pending functions that the engine
+  headers' new costs leave exact without their locals, empty elses or parentheses.
+- `MATCH-PENDING` (user's ruling, 2026-12-23): getters invented on ShipSubsystems under ShipClass's SWIG names
+  (GetChecksum, in place of eight locals). (ChooseTorpType's `(float)` counts since 2026-12-25, "An ordinary spelling".)
+- `MATCH` for TorpedoTubeProperty::UpdateDisplayModel through the invented inline `MarkModelDataChanged( NiGeometry * )`
+  (ModelHelpers.h; user's ruling, 2026-12-24, replacing the 2026-12-23 one that kept it pending): retail calls IncRevisionID and
+  then expands a release of the same cost, which only a call one level deeper gives, so the inline level existed (the
+  compiler rule of 2026-12-06 above). WarpTrail's constructor, where the index's type also rests on the budget, stays
+  `MATCH-PENDING`. The helper isn't applied to the callers that match without it. The voxel bit
+  helpers' locals are marked `(invented)`, and the helpers' own out-of-line copies keep counting (same day).
+- `MATCH-PENDING` (user's ruling, 2026-12-23): exact only through the place of a declaration among otherwise unchanged
+  statements (UtopiaApp::CreateRenderer). It counts when retail's own instructions show the order: CharacterAction::Play's
+  two pointers are cleared by two stores, speakerName's first (0x66FF94, 0x66FF98).
+  Also when the order decides whether retail's store exists (user's ruling, 2026-12-25): Planet::GetEnvironmentalDamage
+  (0x5A3F30) stores its copy of the radius (0x5A3FA0) only with `innerRadius` set after `outerRadius`; set before it, the
+  copy stays on the FPU and has no store (73.8). An order that only moves registers, slots or operands stays pending.
+- `MATCH` (user's ruling, 2026-12-23): a switch case moved to the place retail's layout shows, with nothing added
+  (NiEventHandler::WinProc: WM_MOUSEMOVE last before `default`, its handled-return kept apart at 0x7BAAB4).
+- `MATCH` (user's ruling, 2026-12-23): a return value retail holds in eax on every path to the `ret`, though no caller
+  confirms it (TGObject::ResetNextID returns nextID; the statement order accepted on 2026-12-05 stays).
+- NiAVObject::SetScale carries the debug build's sign test (AnimOnly 0x4042D0; user's ruling, 2026-12-23), one plain call at
+  each caller. MetaNebula::CreateExterior and PhaserGraphic::Start stay exact and became `MATCH-PENDING` (AddClonedModel
+  too, until the ruling of 2026-12-24 on ordinary spellings);
+  the dips of Nebula::CreateOverlay and TorpedoGraphic's constructor are accepted.
+- `MATCH-PENDING` (user's ruling, 2026-12-24, replacing the refusals of 2026-12-23): ShipClass::UpdateBox through
+  `OBBForest::GetBox`, LODModelPart::BuildModel through `OBBForest::SetCallback` and Damage::CloneGrid through
+  `MetaVolumePool::GetVolumes` and `MetaSurfacePolygonizer::SetGrid`, all invented. Any two of the three header changes cost
+  OptimizedSelectTarget's constructor (0x4888A0, declaration-sensitive) its match; the three together keep it.
+- Kept `MATCH-PENDING` (user's ruling, 2026-12-24): PyEmbed::FindNoCase's helper, which compares the first characters apart
+  from its loop. Left open, as BinaryVoxelizer::SetUp's four parentheses: PhysicsObjectClass::ReadNetState with its four
+  quaternion reads parenthesised, which only steers the schedule (it counts since, through the lineage setters).
+- Refused (user's ruling, 2026-12-24): a condition tested a second time right after the arms that tested it, only to steer
+  the block order (UtopiaApp::Initialize's second `hostMode == HOST_MODE_LISTENER`; refused in that form). A flag
+  the arms really set and one later test of it is `MATCH-PENDING` (STMenu::PlaceTitleRow; UtopiaApp::Initialize's `dedicated`, user's
+  ruling, 2026-12-25).
+- Refused (user's ruling, 2026-12-23): a struct member nothing reads or writes, added to give the frame retail's size
+  (SaveTGAFile, TGAFileHeader): padding, so the function stays open.
+- Refused (user's ruling, 2026-12-23): BinaryVoxelizer::SetUp's four parentheses, TriShapeParticles::RemoveAllParticles for
+  FlareController::CreateTarget (its twin loses), MultiplayerPlayer::GetShipID (BuildMissionMenu lost then; allowed on 2026-12-24, when it no longer did, and
+  counted the same day, below).
 - **An ordinary spelling chosen on budget arithmetic is a MATCH** (user's ruling, 2026-12-04, on the orchestrator's
   judgement): MapWindow::UpdateStalks tests its pointers plainly (`!playerShip`, `if ( stalkLines )`) and sums the
   squares itself, which keeps the stalk list's RemoveAll out of line (107 units against the 106 left). No helper, local
   or statement is added: either spelling is one a programmer types, so the function counts. An added helper, local or
   block on the same arithmetic stays MATCH-PENDING as above.
+  Applied on 2026-12-24 (user's ruling), whether the budget, the schedule or the registers choose between the spellings:
+  CameraObjectClass::StartTurn and DamageableObject::AddClonedModel (separate early returns for one `||` test),
+  AsteroidFieldPlacement::CreateFieldModel (a value computed in three statements), OptimizedAvoidObstacles::TestCourseOverride
+  (unbraced one-statement ifs, a conditional expression) and TGDialogWindow::MouseHandler (one shared `SetHandled()`).
+  Applied on 2026-12-25 (user's ruling, replacing two rulings by name of 2026-12-22 and 2026-12-23):
+  TargetCameraMode::GetIdealPosition (0x422E20: nested ifs for `&&`, a value computed in two statements),
+  VisitTextureProperties (0x66D830: a `while` walk stepping with `GetNext()` for a `for`) and
+  OptimizedFireScript::ChooseTorpType (0x483E50: an explicit `(float)` on a product the AI script spells the same way); and,
+  replacing a ruling by name of 2026-11-21, ChaseCameraMode's constructor (0x421E00: two constant points written
+  `TGPoint3( NiPoint3( ... ) )`, as the unit's other constructors write theirs).
+- `MATCH` for four functions by name (user's ruling, 2026-12-25): a value is named, tested and then used, where the only other
+  spelling writes the call twice and doesn't match retail: SetClass::Update (0x40FFB0, the phaser and tractor systems; 98.7),
+  WeaponSystem_GetTargetList (0x585F40, the parent ship; 99.5), ReplaceTextureImages (0x45D340, each image's `url`; 94.2) and
+  NiApplication::CreateRenderer (0x7B77B0, the created renderer). It is given for these four, not as a rule: another function
+  with such a local stays `MATCH-PENDING` until the user names it.
+- `MATCH` on the getters of MultiplayerPlayer (user's ruling, 2026-12-24): `GetPlayerID` and `GetShipID`, both `(invented)`.
+  Nothing outside the code names them, but functions of two files need them independently, and DeletePlayerHandler's folded
+  comparison (0x6A0CD4) is an instruction the bare member doesn't give. NewPlayerHandler, DeletePlayerHandler,
+  PhysicsObjectClass::IsUpdateDue and SendShipUpdates count; ReceiveCreateObjectMessage stays pending on its other local. It is
+  no general licence: a helper shown by several functions but by no instruction of its own goes to the user.
+- `MATCH-PENDING` on a body written out where the frame refutes the helper (user's ruling, 2026-12-24, replacing the choice of
+  2026-12-22 to keep the helper calls): ShipClass::UpdateSubsystems writes the warp engines' and the cloak's time slices out as its
+  own loop does. Retail gives both the same two frame slots, which the invented inline TimeSlicedUpdate can't.
+- `MATCH` on an array two builds show (user's ruling, 2026-12-24): NiD3DRender::GetCompatibleDeviceDesc's `found[4]`. Retail keeps
+  16 bytes of frame for four values of which two live in registers, and AnimOnly stores the four in a row (0x50DB40).
 - **A loop counter declared before the loop on budget arithmetic stays MATCH-PENDING** (user's ruling, 2026-12-05):
   PositionOrientationProperty::CreateAxisLines's `int i;` ahead of its loop is not cleared by the 2026-12-04 ruling
   on MapWindow::UpdateStalks, although nothing is added and the family's CreateArcLines declare the counter the
-  same way. It waits for other evidence of the declaration's place.
+  same way. It waits for other evidence of the declaration's place. (The function itself counts since 2026-12-22, with
+  the counter in the `for` and the bound read through the existing `GetModelBound()`.)
 - **An accessor called again beside a local that holds its value is MATCH-PENDING for now** (user's ruling,
   2026-12-05, on the orchestrator's doubt): GraphicsMenu::ResolutionChangePreHandler looks its dialog up through
   `TopWindow::GetTopWindow()` although `topWindow`, declared on the line above, holds it. Nothing is added and the
@@ -385,11 +485,24 @@ The cases ruled so far:
   evidence recorded in `docs/toolchain.md` (TGFontGroup: the only game unit whose `<iostream>` quads have /Ob2's merged shape; 75/75 initialisers,
   order 52/75 against 47/140). HullClass's size-optimisation pragma around its handler table (0x560400) is kept as
   MATCH-PENDING (bytes-only evidence), recorded in config/exceptions.md.
+- `/YX` for game/TGModelPropertySet (user's ruling, 2026-12-23): its constructor, defined first in the unit as retail places
+  it, is exact only under it; 16 of 16 functions, 15 instead of 14 in retail's order. Refused the same day for CameraMode
+  (TorpCameraMode::GetIdealDirection): the order gets worse and the precompiled block needed a dummy typedef to end it.
+- **The build mode stays as it is although the original's units probably shared one precompiled block** (user's ruling,
+  2026-12-24). Retail interleaves a unit's `_$E` stubs with its functions, which neither of our two modes does; one shared
+  `/YX` block that ends partway through each include list (`<iostream>`, NiMain.h, the audio headers, UtopiaApp and some
+  framework headers) puts about 1,700 of 4,616 such stubs at retail's exact place, against 10 today. Over 234 units it gains
+  one function (TorpCameraMode::GetIdealDirection 0x427550) and loses six (PhaserGlow's, TractorBeamGlow's and MetaNebula::
+  CreateExterior's EH states, ServerListCallBack, SelectServerHandler, SaveModuleState), four of which come back when the
+  units' include lists are moved toward retail's stub places. So it costs matches until those lists are corrected, and it
+  explains almost none of the open functions. GetIdealDirection and PhaserGraphic::UpdateChargeUp
+  (`lane/held-updatechargeup`) wait on it: don't look for a spelling.
 - **SpecularPass stays without /YX** (user's ruling, 2026-12-04): under it CreateShape reaches 99.6, not exact, so the
   unit gains no match to justify the flag.
-- **NiPointer.h keeps `operator=( T * )` in its current form** (user's ruling, 2026-12-04): the member form makes
-  LensFlare::UnSerialize and NiRender::NiRender exact but loses more across the tree (the A/B on the cards' group
-  `hdr-nipointer-assign-member`: +4, -14). The two functions stay open; the header is not tuned for them.
+- **NiPointer.h's `operator=( T * )` takes the reference through the member** (user's ruling, 2026-12-23, replacing the
+  2026-12-04 one that kept it out): the form of the SDK's debug build and of Gamebryo. With one-statement tests unbraced
+  there, in DecRefCount and in NiTArray's RemoveAt, it makes six functions exact and loses none (2026-12-04: +4, -14); the
+  dips it causes in open functions are accepted (VisitTextureProperties 89.4 to 75.6; group `hdr-nipointer-assign-member`).
 
 ## NetImmerse: the debug build and the Gamebryo lineage
 
@@ -398,12 +511,16 @@ The cases ruled so far:
   style (`m_pVertex` -> `vertex`, `m_pChunk` -> `chunk`; NiDDImage's `unknown58` -> `formatted`), in a rename lane run
   alone. Units take the original file names (NiD3DRender -> NiDirect3D, NiTextureManager -> D3DTextureManager,
   NiAutoNormalParticles -> NiAutoParticles...); class names stay as the engine's strings give them. NiTArray::Compact
-  takes the text its debug copy proves (Gamebryo's shape, locals `j` and `pSaveBase`), and the loss of
-  TGIconManager::DeleteIconGroup (0x72A210) that its inline cost causes is accepted at merge, PARKED with a card.
+  takes the text its debug copy proves (Gamebryo's shape, locals `j` and `pSaveBase`); TGIconManager::DeleteIconGroup
+  (0x72A210), lost to its inline cost, matches again since NiTList's change below.
   NiObject::DecRefCount likewise carries its proven `assert( count >= 0 )` (retail's costs need it: Terminate and
   RenderPass); SetClass's and BridgeObjectClass's destructors and ~NiTMap 0x417270 are accepted losses whose source
-  differs from the original somewhere. The proven asserts of NiTArray SetSize/SetAt (their losers are /Od-identical)
-  and NiTList RemoveHead/RemovePos stay out, each with its outcome at the code.
+  differs from the original somewhere. The proven asserts of NiTList RemoveHead/RemovePos are in, with the one-statement
+  tests of InsertBefore, InsertAfter, FindPos, RemovePos and NiTMap::GetFirstPos unbraced as in Gamebryo (user's ruling,
+  2026-12-23, replacing the one that kept the asserts out). AddHead and AddTail are unbraced too (user's ruling, 2026-12-24,
+  replacing the one that kept their braces): ShipClass::SetAlertLevel needs it, with its locals typed as their getters' classes. Those of NiTArray SetSize/SetAt are in, with SetAtGrow returning `int` as DamageTool.exe's symbol and the
+  one-statement bodies unbraced (user's ruling, 2026-12-23, replacing the one that kept them and the brace trade out):
+  three GetViewerStrings match and nothing is lost.
 - **A statement the debug build proves keeps its `// BUG: redundant:` label even where release drops it** (user's
   ruling, 2026-11-22): NiBezierCylinder::VirtualSlot49's second `split = true` (AnimOnly 0x4F40A1) stays, its note naming
   the debug copy as the instruction of its own; the label still never excuses a statement no build shows.
@@ -415,10 +532,15 @@ The cases ruled so far:
 - **Gamebryo lineage over a declaration-sensitive match** (user's ruling, 2026-11-16): the NiMaterialProperty setters
   call `SetChanged( true )` as NIMATERIALPROPERTY.INL does, and Editor::HighlightNode's resulting NiPointer-copy
   flip is accepted at merge like the declaration-sensitive losses above.
+- **NiQuaternion's SetX, SetY and SetZ are taken from Gamebryo 1.1.2** (user's ruling, 2026-12-24), declared in the class and
+  defined below it as NIQUATERNION.INL does; SetW and the getters stay where they were (all eight below the class cost two more
+  functions). PhysicsObjectClass::ReadNetState and SaveBMPFile are `MATCH` with them; the listed NiMorphController::CreateFromStream
+  goes to its other known state. MultiplayerWindow::SelectServerHandler loads its database in a statement of its own, as the
+  file's six other loads of Multiplayer.tgl, and keeps its match.
 - **Gamebryo's NiTimeController::GetStartTime is added** (user's ruling, 2026-11-18): NiMultiTextureProperty::CreateClone's
-  resulting flip joins `config/declaration_sensitive.txt`. The SetAtGrow brace trade and a NiColor copy constructor are
-  not taken. WarpEvent is header-only, its copies annotated `@game/UtopiaModule`. TGDirectory's 0x280-byte find data
-  stays an identity-TODO.
+  resulting flip joins `config/declaration_sensitive.txt`. A NiColor copy constructor is not taken. WarpEvent is header-only, its copies annotated `@game/UtopiaModule`. TGDirectory's 0x280-byte find data
+  is `WIN32_FIND_DATA data[2]` in Exists and Scan, both `MATCH-PENDING` (user's ruling, 2026-12-22, replacing the
+  identity-TODO): the size is retail's, the type a guess.
 
 - **A statement the engine's own text has is kept under a LINEAGE note** (user's ruling, 2026-11-26). Where the
   Gamebryo lineage source or the SDK's debug build shows a statement that compiles to nothing in retail, the
@@ -524,13 +646,11 @@ The cases ruled so far:
 - **Lane workers** (user's rulings, 2026-11-11 and 2026-11-16): a lane is never run on Fable; Opus takes structure,
   naming and hard walls, Sonnet plain matching. A worker spawns no agents, forks or workflows, writes only inside
   its slot, and never uses `git stash` (the stash list is shared across worktrees).
-- **A register-only residue gets one trace and two trials** (user's ruling, 2026-12-05). When a function's body is
-  complete and only a register, a frame slot or the order of independent instructions differs, a worker runs one
-  `c2trace`, writes what retail needed on the card, makes at most two trials the trace's numbers point to, then
-  records the try and moves on, in phase 3 too (the lane-worker definition has the wording). It doesn't apply
-  while a statement may still be wrong (a missing or extra instruction, another callee, operand or constant).
-  Decided after seven lanes in a row closed nothing on such residues and a sweep of single priority changes over
-  the 111 register walls at 95 or above found none exact.
+- **A register-only residue is worked under the lane's ordinary cap** (user's ruling, 2026-12-24, replacing the one of
+  2026-12-05 that allowed one trace and two trials). When a function's body is complete and only a register, a frame slot or
+  the order of independent instructions differs, a worker compares it with matched relatives, traces the deciding site and
+  tries up to the cap of its lane prompt: 15 compiled variants, 5 more when a trace names a definite target. What was tried
+  and what retail needs go on the card. Decided after rounds 76 and 77 closed five such functions in 3 to 12 variants.
 - **A third number, "behaves as retail"** (user's ruling, 2026-12-05). Beside "matched under the rules" and "bytes
   matched", the README reports how many open functions pass `tools/behave.py` (retail's bytes and ours run side by
   side) with at least half of their code exercised (`--min-reach`, default 0.5); weaker passes, differences and

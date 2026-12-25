@@ -213,7 +213,7 @@ the sides, perimeterTile times.
 ================
 */
 // FUNCTION: STBC 0x004e40a0
-// PARKED: register allocation (this in ebp, retail ebx; colors in esi, retail ebp; outerShellColor kept in ebx, retail reloads it; retail's frame 4 bytes larger) and the colour products' x87 operand order, which symbol keys decide (c2keys S162; NiColor.h is the lineage text); calls, statements and stores agree with retail
+// PARKED: complete; left: five instructions whose operand order the symbol keys decide (the mirrored core colour's lea at 0x4E47B6; i and shellVertices swapped in the second triangle loop): retail has one 32-key block fewer (about 30 temporaries) before them
 PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerShellColor, const NiColorA &outerCoreColor, const NiColorA &innerCoreColor,
 						int numSides_, float mainRadius_, float taperRadius_, float coreScale_, float taperRatio_,
 						float taperMinLength_, float taperMaxLength_, float lengthTextureTilePerUnit_, float perimeterTile_,
@@ -226,14 +226,15 @@ PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerSh
 	  lengthTextureTilePerUnit( lengthTextureTilePerUnit_ ), perimeterTile( perimeterTile_ ), textureSpeed( textureSpeed_ ),
 	  numSides( numSides_ ), sideAlphas( NULL ), sideTextureT( NULL ), sideDirections( new NiPoint3[numSides_] ), textureOffset( 0.0f ) {
 	int i;
-	int ring;
+	int count = 0;
 
-	// the sides' directions around half a turn of the beam's axis
-	float step = NI_PI / ( numSides - 1 );
 	NiTriShapeData *data = GetShapeData();
 	NiPoint3 *vertices = data->GetVertices();
 	NiColorA *colors = data->GetColors();
 	unsigned short *triangles = data->GetTriList();
+
+	// the sides' directions around half a turn of the beam's axis
+	float step = NI_PI / ( numSides - 1 );
 	int shellVertices = numSides_ * PHASER_BEAM_RINGS;	// the core's vertices follow the shell's
 	sideAlphas = new float[numSides_ * PHASER_BEAM_RINGS * 2];
 	for ( i = 0; i < numSides; i++ ) {
@@ -241,11 +242,13 @@ PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerSh
 		float cosine = (float)cos( angle );
 		float alpha = (float)sin( angle );
 		sideDirections[i] = NiPoint3( cosine, 0.0f, alpha );
-		for ( ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
-			vertices[ring * numSides_ + i] = NiPoint3( 0.0f, 0.0f, 0.0f );
-			sideAlphas[ring * numSides_ + i] = alpha;
-			vertices[shellVertices + ring * numSides_ + i] = NiPoint3( 0.0f, 0.0f, 0.0f );
-			sideAlphas[shellVertices + ring * numSides_ + i] = alpha;
+		for ( int ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
+			int index = ring * numSides_ + i;
+			vertices[index] = NiPoint3( 0.0f, 0.0f, 0.0f );
+			sideAlphas[index] = alpha;
+			int coreIndex = ring * numSides_ + i + shellVertices;
+			vertices[coreIndex] = NiPoint3( 0.0f, 0.0f, 0.0f );
+			sideAlphas[coreIndex] = alpha;
 		}
 	}
 
@@ -257,11 +260,14 @@ PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerSh
 	for ( i = 0; i < halfSides; i++ ) {
 		NiColorA shellColor = outerShellColor + shellStep * (float)i;
 		NiColorA coreColor = outerCoreColor + coreStep * (float)i;
-		for ( ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
-			colors[ring * numSides_ + i] = shellColor;
-			colors[shellVertices + ring * numSides_ + i] = coreColor;
-			colors[( ring + 1 ) * numSides_ - 1 - i] = shellColor;
-			colors[shellVertices + ( ring + 1 ) * numSides_ - 1 - i] = coreColor;
+		for ( int ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
+			int index = ring * numSides_ + i;
+			colors[index] = shellColor;
+			int coreIndex = ring * numSides_ + i + shellVertices;
+			colors[coreIndex] = coreColor;
+			int mirror = ( ring + 1 ) * numSides_ - 1 - i;
+			colors[mirror] = shellColor;
+			colors[mirror + shellVertices] = coreColor;
 		}
 	}
 	if ( numSides_ % 2 != 0 ) {
@@ -270,41 +276,37 @@ PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerSh
 		// the index before scaling it (an inc of halfSides, the colours
 		// addressed from .b), as TractorBeamShape's twin does (name invented)
 		int middleSide = halfSides + 1;
-		for ( ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
-			colors[ring * numSides_ + middleSide].r = innerShellColor.r;
-			colors[ring * numSides_ + middleSide].g = innerShellColor.g;
-			colors[ring * numSides_ + middleSide].b = innerShellColor.b;
-			colors[shellVertices + ring * numSides_ + middleSide].r = innerCoreColor.r;
-			colors[shellVertices + ring * numSides_ + middleSide].g = innerCoreColor.g;
-			colors[shellVertices + ring * numSides_ + middleSide].b = innerCoreColor.b;
+		for ( int ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
+			int index = ring * numSides_ + middleSide;
+			colors[index].r = innerShellColor.r;
+			colors[index].g = innerShellColor.g;
+			colors[index].b = innerShellColor.b;
+			colors[index + shellVertices].r = innerCoreColor.r;
+			colors[index + shellVertices].g = innerCoreColor.g;
+			colors[index + shellVertices].b = innerCoreColor.b;
 		}
 	}
 
 	// two triangles between each pair of rings and sides, the shell's then
 	// the core's
-	int index = 0;
 	for ( i = 0; i < numSides_ - 1; i++ ) {
-		for ( ring = 0; ring < PHASER_BEAM_RINGS - 1; ring++ ) {
-			unsigned short a = ring * numSides_ + i;
-			unsigned short b = ( ring + 1 ) * numSides_ + i;
-			triangles[index++] = a;
-			triangles[index++] = b + 1;
-			triangles[index++] = a + 1;
-			triangles[index++] = b;
-			triangles[index++] = b + 1;
-			triangles[index++] = a;
+		for ( int ring = 0; ring < PHASER_BEAM_RINGS - 1; ring++ ) {
+			triangles[count++] = ring * numSides_ + i;
+			triangles[count++] = ( ring + 1 ) * numSides_ + i + 1;
+			triangles[count++] = ring * numSides_ + i + 1;
+			triangles[count++] = ( ring + 1 ) * numSides_ + i;
+			triangles[count++] = ( ring + 1 ) * numSides_ + i + 1;
+			triangles[count++] = ring * numSides_ + i;
 		}
 	}
 	for ( i = 0; i < numSides_ - 1; i++ ) {
-		for ( ring = 0; ring < PHASER_BEAM_RINGS - 1; ring++ ) {
-			unsigned short a = ring * numSides_ + shellVertices + i;
-			unsigned short b = ( ring + 1 ) * numSides_ + shellVertices + i;
-			triangles[index++] = a;
-			triangles[index++] = b + 1;
-			triangles[index++] = a + 1;
-			triangles[index++] = b;
-			triangles[index++] = b + 1;
-			triangles[index++] = a;
+		for ( int ring = 0; ring < PHASER_BEAM_RINGS - 1; ring++ ) {
+			triangles[count++] = ring * numSides_ + i + shellVertices;
+			triangles[count++] = ( ring + 1 ) * numSides_ + i + 1 + shellVertices;
+			triangles[count++] = ring * numSides_ + i + 1 + shellVertices;
+			triangles[count++] = ( ring + 1 ) * numSides_ + i + shellVertices;
+			triangles[count++] = ( ring + 1 ) * numSides_ + i + 1 + shellVertices;
+			triangles[count++] = ring * numSides_ + i + shellVertices;
 		}
 	}
 
@@ -312,9 +314,11 @@ PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerSh
 	sideTextureT = new float[numSides_ * PHASER_BEAM_RINGS * 2];
 	for ( i = 0; i < numSides_; i++ ) {
 		float t = (float)i / ( numSides_ - 1 );
-		for ( ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
-			sideTextureT[ring * numSides_ + i] = t * perimeterTile;
-			sideTextureT[shellVertices + ring * numSides_ + i] = t * perimeterTile;
+		for ( int ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
+			int index = ring * numSides_ + i;
+			sideTextureT[index] = t * perimeterTile;
+			int coreIndex = ring * numSides_ + i + shellVertices;
+			sideTextureT[coreIndex] = t * perimeterTile;
 		}
 	}
 
@@ -414,7 +418,7 @@ eye, and its texture rolls with the view across it.
 ================
 */
 // FUNCTION: STBC 0x004e5040
-// DRAFT: inline budget: ours calls the NiPoint3 constructor out of line at three nested sites retail expands (the start-behind translate's difference, the eye's difference and the view's negation: c2trace [59.1], [79.1], [87.1], shares 45-46 against 47), retail's frame 0xC larger
+// PARKED: register: calls, frame and statements agree; left are the schedule of the cut radius's store (0x4E55A0: retail's sum is a float held in a register) and the ring loop's index and side loads (0x4E5E50)
 void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 	// the rings along the beam
 	float taper = ( length * 0.5f ) * taperRatio;
@@ -428,12 +432,13 @@ void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 		if ( taper > length ) {
 			taper = length * 0.8f;
 		}
+		float body = length - taper;
 		rings[0] = 0.0f;
 		rings[1] = taper * 0.5f;
 		rings[2] = taper;
-		rings[3] = ( length - taper ) + taper;
-		rings[4] = rings[3];
-		rings[5] = rings[3];
+		rings[3] = body + taper;
+		rings[4] = body + taper;
+		rings[5] = body + taper;
 	} else {
 		if ( taper + taper > length ) {
 			taper = length * 0.35f;
@@ -444,7 +449,7 @@ void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 		rings[2] = taper;
 		rings[3] = body + taper;
 		rings[4] = taper * 1.5f + body;
-		rings[5] = ( taper + taper ) + body;
+		rings[5] = taper + taper + body;
 	}
 
 	// each end's radius for its distance from the eye
@@ -486,7 +491,7 @@ void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 	// cut the beam at the plane just past the eye
 	NiNode *parentNode = GetParent();
 	NiPlane nearPlane;
-	nearPlane.SetConstant( ( camera->GetWorldDirection() + camera->GetWorldLocation() ) * camera->GetWorldDirection() );
+	nearPlane.SetConstant( ( camera->GetWorldLocation() + camera->GetWorldDirection() ) * camera->GetWorldDirection() );
 	nearPlane.SetNormal( camera->GetWorldDirection() );
 	NiPoint3 start = parentNode->GetWorldTranslate();
 	NiPoint3 end = start + length * direction;
@@ -494,11 +499,13 @@ void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 	float endSide = nearPlane.Distance( end );
 	NiMatrix3 restRotate( localRotate );
 	if ( startSide < 0.0f || endSide < 0.0f ) {
-		NiPoint3 onPlane = nearPlane.GetNormal() * nearPlane.GetConstant();
+		// the constant read as a member (public in Gamebryo's NiPlane.h): retail
+		// loads each component of the normal before it
+		NiPoint3 onPlane = nearPlane.GetNormal() * nearPlane.constant;
 		NiPoint3 segment = end - start;
-		float t = -( ( nearPlane.GetNormal() * ( start - onPlane ) ) / ( nearPlane.GetNormal() * segment ) );
+		float t = nearPlane.GetNormal() * ( start - onPlane ) / -( nearPlane.GetNormal() * segment );
 		NiPoint3 cut = segment * t + start;
-		float cutRadius = ( endRadius - startRadius ) * t + startRadius;
+		float cutRadius = startRadius + ( endRadius - startRadius ) * t;
 		if ( camera->GetPlane( 2 ).Distance( cut ) > -cutRadius && camera->GetPlane( 3 ).Distance( cut ) > -cutRadius
 			 && camera->GetPlane( 4 ).Distance( cut ) > -cutRadius && camera->GetPlane( 5 ).Distance( cut ) > -cutRadius ) {
 			const NiFrustum &frustum = camera->GetViewFrustum();
@@ -521,7 +528,8 @@ void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 				// the start is behind the eye: it moves to the cut
 				beamDirection = end - newStart;
 				beamDirection.Unitize();
-				SetTranslate( ( end - beamDirection * length ) - parentNode->GetWorldTranslate() );
+				NiPoint3 moved = ( end - beamDirection * length ) - parentNode->GetWorldTranslate();
+				SetTranslate( moved );
 			} else {
 				beamDirection = newStart - start;
 				beamDirection.Unitize();
@@ -553,11 +561,11 @@ void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 	float scale = parentScale * localScale;
 	NiMatrix3 faceRotate = NiMatrix3::IDENTITY;
 	NiPoint3 toCamera = ( 1.0f / scale ) * ( ( camera->GetWorldLocation() - translate ) * rotate );
-	float toCameraLength = sqrt( toCamera.x * toCamera.x + toCamera.z * toCamera.z );
+	float toCameraLength = sqrtf( toCamera.x * toCamera.x + toCamera.z * toCamera.z );
 	if ( toCameraLength >= 1e-12f ) {
-		float invLength = 1.0f / toCameraLength;
-		toCamera.x *= invLength;
-		toCamera.z *= invLength;
+		toCameraLength = 1.0f / toCameraLength;	// RULE-EXCEPTION: R30, the reciprocal reuses the length (x87 keeps it on the stack)
+		toCamera.x *= toCameraLength;
+		toCamera.z *= toCameraLength;
 		faceRotate.SetCol( 0, toCamera.z, 0.0f, -toCamera.x );
 		faceRotate.SetCol( 1, 0.0f, 1.0f, 0.0f );
 		faceRotate.SetCol( 2, toCamera.x, 0.0f, toCamera.z );
@@ -568,12 +576,13 @@ void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 	UpdateWorldBound();
 
 	// the texture rolls with the view across the beam
-	NiPoint3 view = -camera->GetWorldDirection() * rotate;
+	const NiPoint3 &cameraDirection = camera->GetWorldDirection();
+	NiPoint3 view = NiPoint3( -cameraDirection.x, -cameraDirection.y, -cameraDirection.z ) * rotate;
 	float roll;
 	if ( view.z >= 0.0f ) {
 		roll = (float)asin( view.x ) / NI_PI * perimeterTile;
 	} else {
-		roll = -( (float)asin( view.x ) / NI_PI * perimeterTile );
+		roll = -(float)asin( view.x ) / NI_PI * perimeterTile;
 	}
 
 	// the tube's vertices: the shell, then the core inside it
@@ -590,9 +599,10 @@ void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 	int coreOffset = numSides * 6;
 	for ( int i = 0; i < numSides; i++ ) {
 		for ( int ring = 0; ring < 6; ring++ ) {
-			float x = radii[ring] * sideDirections[i].x;
-			float z = sideDirections[i].z * radii[ring];
 			int index = ring * numSides + i;
+			const NiPoint3 &side = sideDirections[i];
+			float x = radii[ring] * side.x;
+			float z = side.z * radii[ring];
 			vertices[index].x = x;
 			vertices[index].y = rings[ring];
 			vertices[index].z = z;
@@ -603,9 +613,8 @@ void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 	}
 
 	// the edges fade as the beam is seen end on
-	int vertexCount = modelData->GetVertexCount();
-	float alpha = ( endOnAlpha - sideOnAlpha ) * NiAbs( view.y ) + sideOnAlpha;
-	for ( int j = 0; j < vertexCount; j++ ) {
+	float alpha = ( endOnAlpha - sideOnAlpha ) * (float)fabs( view.y ) + sideOnAlpha;
+	for ( int j = 0, vertexCount = modelData->GetVertexCount(); j < vertexCount; j++ ) {
 		float sideAlpha = alpha * sideAlphas[j];
 		colors[j].a = sideAlpha * sideAlpha;
 		textures[j].x = vertices[j].y * lengthTextureTilePerUnit + textureOffset;
@@ -853,7 +862,6 @@ Builds the beam from the property, a light and a glow for each end.
 ================
 */
 // FUNCTION: STBC 0x004e6ab0
-// PARKED: retail pushes the property's float getters through fld/fstp in the beam's argument list; this build first copies them to frame temporaries with integer moves (getters, direct members and pointer arguments tried)
 PhaserGraphic::PhaserGraphic( PhaserProperty *property_, ShipClass *ship_ ) : property( property_ ), ship( ship_ ) {
 	AttachChild( new PhaserBeam( property->GetOuterShellColor(), property->GetInnerShellColor(), property->GetOuterCoreColor(),
 		property->GetInnerCoreColor(), property->GetNumSides(), property->GetMainRadius(), property->GetTaperRadius(),
@@ -877,7 +885,6 @@ the ship's set at the beam's radius.
 ================
 */
 // FUNCTION: STBC 0x004e6e90
-// PARKED: schedule and temporaries: the first inner shell colour copy's lea of its temporary comes before the push in retail, after it here; the first scale test's fcomp before mov ecx, eax in retail; [edx+ecx-4] in the first Reset loop is temporary numbering
 void PhaserGraphic::StartChargeUp( float time, float duration_ ) {
 	SetTranslate( property->GetPosition() );
 
@@ -907,18 +914,8 @@ void PhaserGraphic::StartChargeUp( float time, float duration_ ) {
 	GetStartGlow()->SetSet( ship->GetContainingSet() );
 	GetEndGlow()->SetSet( ship->GetContainingSet() );
 
-	float scale = property->GetMainRadius();
-	PhaserGlow *glow = GetStartGlow();
-	if ( scale > 0.0f )
-		glow->SetScale( scale );
-	else
-		glow->SetScale( -scale );
-	scale = property->GetMainRadius();
-	glow = GetEndGlow();
-	if ( scale > 0.0f )
-		glow->SetScale( scale );
-	else
-		glow->SetScale( -scale );
+	GetStartGlow()->SetScale( property->GetMainRadius() );
+	GetEndGlow()->SetScale( property->GetMainRadius() );
 
 	GetStartGlow()->Reset();
 	GetEndGlow()->Reset();
@@ -937,7 +934,7 @@ charge-up is over and they meet.
 ================
 */
 // FUNCTION: STBC 0x004e7200
-// DRAFT: retail's EH table has two states (the Cross temporaries only): no state and no ~TGPoint3 site for the forward temporaries of the two sums, which costs the end half's scaled right vector its inline constructor (one site fewer would do); retail also keeps the second angle in widthAngle's slot
+// PARKED: build mode: retail has no EH state for the forward temporaries of the two sums (NiPoint3's constructor already compiled as non-throwing), which the unit's /YX rules out; besides, own cost about 30 more in retail and the second angle in widthAngle's slot
 bool PhaserGraphic::UpdateChargeUp( float time, float widthAngle ) {
 	float fraction = ( time - startTime ) / duration;
 	if ( fraction < 0.0f ) {
@@ -997,7 +994,6 @@ reach its end.
 ================
 */
 // FUNCTION: STBC 0x004e75b0
-// PARKED: schedule (region cut): the scheduler's third region ends at its 81-tuple cap on the end light's first `mov edx, [esi+0xe8]`, so its `add` runs before the `lea ecx`; retail's cut falls at least one tuple earlier and pairs the lea into the load's latency slot
 void PhaserGraphic::Start( float time, float duration_ ) {
 	GetStartGlow()->SetSet( ship->GetContainingSet() );
 	GetStartGlow()->Reset();
@@ -1030,13 +1026,10 @@ void PhaserGraphic::Start( float time, float duration_ ) {
 	GetEndLightNode()->SetSwitch( false );
 	GetEndGlow()->SetAppCulled( true );
 
+	// MATCH-PENDING: R17, the scale and glow locals are shown only by the inline budget (one plain call 87.0)
 	float scale = property->GetMainRadius() * 4.5f;
 	PhaserGlow *glow = GetEndGlow();
-	if ( scale > 0.0f ) {
-		glow->SetScale( scale );
-	} else {
-		glow->SetScale( -scale );
-	}
+	glow->SetScale( scale );
 }
 
 /*

@@ -275,27 +275,33 @@ inline int NiRand() {
 ================
 NiUnitRandom
 
-A random number in [0,1]: Gamebryo 1.1.2's NiMath.inl text. AnimOnly.exe
-calls it out of line (0x4A3720: fild, fdiv by RAND_MAX) from the particle
-system's step.
+A random number in [0,1]. Gamebryo 1.1.2's NiMath.inl and the SDK debug build
+(AnimOnly.exe 0x4A3720: fild, fdiv) divide by RAND_MAX; retail's text multiplies
+by the reciprocal. The compiler folds the two into literals of different names,
+and the linker keeps one address per name: NiPSysController's 0x7B0330, whose
+debug copy calls this function, reads 0x888DBC, the literal of the 23 game
+functions that write rand() * ( 1.0f / RAND_MAX ) (ObjectClass 0x436350 and
+AsteroidTile 0x41C6C0 among them), 14 of which don't match with a division.
 ================
 */
 inline float NiUnitRandom() {
-	return float( NiRand() ) / float( RAND_MAX );
+	return float( NiRand() ) * ( 1.0f / float( RAND_MAX ) );
 }
 
 /*
 ================
 NiSymmetricRandom
 
-A random number in [-1,1]. Gamebryo 1.1.2 keeps it in NiMath.inl; retail
-multiplies by 2 / RAND_MAX (0x888DB4) and subtracts 1, and calls in an
-argument list evaluate in the order an inline gives (SpinController's
-random axis, 0x4F2D78).
+A random number in [-1,1]: Gamebryo 1.1.2's NiMath.inl text, and the SDK
+debug build's statement (AnimOnly.exe 0x4A3750, byte-identical at /Od:
+the call doubled, divided by RAND_MAX and added to -1). Retail's callers
+hold it folded: a multiply by 2 / RAND_MAX (0x888DB4) and a subtraction of
+1. Calls in an argument list evaluate in the order an inline gives
+(SpinController's random axis, 0x4F2D78).
 ================
 */
 inline float NiSymmetricRandom() {
-	return rand() * ( 2.0f / RAND_MAX ) - 1.0f;
+	return -1.0f + 2.0f * float( NiRand() ) / float( RAND_MAX );
 }
 
 /*

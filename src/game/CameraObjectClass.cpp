@@ -61,8 +61,8 @@
 // FUNCTION: STBC 0x00429710 _$E321
 // FUNCTION: STBC 0x0042a9a0 _$E73
 // FUNCTION: STBC 0x0042a9b0 _$E72
-// FUNCTION: STBC 0x0042a9c0 _$E143
-// FUNCTION: STBC 0x0042a9d0 _$E142
+// FUNCTION: STBC 0x0042a9c0 _$E119
+// FUNCTION: STBC 0x0042a9d0 _$E118
 // FUNCTION: STBC 0x0042c1b0 _$E77
 // FUNCTION: STBC 0x0042c1c0 _$E76
 // FUNCTION: STBC 0x0042c8c0 _$E81
@@ -73,26 +73,26 @@
 // FUNCTION: STBC 0x0042d0c0 _$E88
 // FUNCTION: STBC 0x0042d450 _$E104
 // FUNCTION: STBC 0x0042d460 _$E103
-// FUNCTION: STBC 0x0042d470 _$E150
-// FUNCTION: STBC 0x0042d480 _$E149
-// FUNCTION: STBC 0x0042d490 _$E163
-// FUNCTION: STBC 0x0042d4a0 _$E162
+// FUNCTION: STBC 0x0042d470 _$E126
+// FUNCTION: STBC 0x0042d480 _$E125
+// FUNCTION: STBC 0x0042d490 _$E139
+// FUNCTION: STBC 0x0042d4a0 _$E138
 // FUNCTION: STBC 0x0042d4b0 _$E109
 // FUNCTION: STBC 0x0042d4c0 _$E108
-// FUNCTION: STBC 0x0042d4d0 _$E236
-// FUNCTION: STBC 0x0042d4e0 _$E235
+// FUNCTION: STBC 0x0042d4d0 _$E226
+// FUNCTION: STBC 0x0042d4e0 _$E225
 // FUNCTION: STBC 0x0042d4f0 _$E113
 // FUNCTION: STBC 0x0042d500 _$E112
-// FUNCTION: STBC 0x0042d510 _$E240
-// FUNCTION: STBC 0x0042d520 _$E239
-// FUNCTION: STBC 0x0042d530 _$E247
-// FUNCTION: STBC 0x0042d540 _$E246
+// FUNCTION: STBC 0x0042d510 _$E230
+// FUNCTION: STBC 0x0042d520 _$E229
+// FUNCTION: STBC 0x0042d530 _$E237
+// FUNCTION: STBC 0x0042d540 _$E236
 // FUNCTION: STBC 0x0042d550 _$E355
 // FUNCTION: STBC 0x0042d560 _$E354
 // FUNCTION: STBC 0x0042d570 _$E359
 // FUNCTION: STBC 0x0042d580 _$E358
-// FUNCTION: STBC 0x0042d590 _$E168
-// FUNCTION: STBC 0x0042d5a0 _$E167
+// FUNCTION: STBC 0x0042d590 _$E144
+// FUNCTION: STBC 0x0042d5a0 _$E143
 // FUNCTION: STBC 0x0042d5f0 _$E344
 // FUNCTION: STBC 0x0042d600 _$E343
 // FUNCTION: STBC 0x0042d610 _$E348
@@ -125,12 +125,12 @@
 // FUNCTION: STBC 0x0042d7c0 _$E405
 // FUNCTION: STBC 0x0042d7d0 _$E410
 // FUNCTION: STBC 0x0042d7e0 _$E409
-// FUNCTION: STBC 0x0042d7f0 _$E173
-// FUNCTION: STBC 0x0042d800 _$E172
+// FUNCTION: STBC 0x0042d7f0 _$E149
+// FUNCTION: STBC 0x0042d800 _$E148
 // FUNCTION: STBC 0x0042d810 _$E414
 // FUNCTION: STBC 0x0042d820 _$E413
-// FUNCTION: STBC 0x0042d830 _$E178
-// FUNCTION: STBC 0x0042d840 _$E177
+// FUNCTION: STBC 0x0042d830 _$E154
+// FUNCTION: STBC 0x0042d840 _$E153
 // FUNCTION: STBC 0x0042d850 _$E428
 // FUNCTION: STBC 0x0042d860 _$E427
 // FUNCTION: STBC 0x0042d870 _$E432
@@ -139,42 +139,42 @@
 // FUNCTION: STBC 0x0042d8a0 _$E435
 // FUNCTION: STBC 0x0042d910 _$E440
 // FUNCTION: STBC 0x0042d920 _$E439
-// FUNCTION: STBC 0x0042da60 _$E131
-// FUNCTION: STBC 0x0042da70 _$E130
+// FUNCTION: STBC 0x0042da60 _$E163
+// FUNCTION: STBC 0x0042da70 _$E162
 // FUNCTION: STBC 0x0042db40 _$E444
 // FUNCTION: STBC 0x0042db50 _$E443
 // FUNCTION: STBC 0x0042db60 _$E448
 // FUNCTION: STBC 0x0042db70 _$E447
 // FUNCTION: STBC 0x0042db80 _$E452
 // FUNCTION: STBC 0x0042db90 _$E451
-// FUNCTION: STBC 0x0042dba0 _$E184
-// FUNCTION: STBC 0x0042dbb0 _$E183
-// FUNCTION: STBC 0x0042dbc0 _$E189
-// FUNCTION: STBC 0x0042dbd0 _$E188
-// FUNCTION: STBC 0x0042dbe0 _$E199
-// FUNCTION: STBC 0x0042dbf0 _$E198
+// FUNCTION: STBC 0x0042dba0 _$E169
+// FUNCTION: STBC 0x0042dbb0 _$E168
+// FUNCTION: STBC 0x0042dbc0 _$E174
+// FUNCTION: STBC 0x0042dbd0 _$E173
+// FUNCTION: STBC 0x0042dbe0 _$E184
+// FUNCTION: STBC 0x0042dbf0 _$E183
 // FUNCTION: STBC 0x0042dc00 _$E456
 // FUNCTION: STBC 0x0042dc10 _$E455
-// FUNCTION: STBC 0x0042dc20 _$E204
-// FUNCTION: STBC 0x0042dc30 _$E203
+// FUNCTION: STBC 0x0042dc20 _$E189
+// FUNCTION: STBC 0x0042dc30 _$E188
 // FUNCTION: STBC 0x0042dc80 _$E460
 // FUNCTION: STBC 0x0042dc90 _$E459
 // FUNCTION: STBC 0x0042dd30 _$E464
 // FUNCTION: STBC 0x0042dd40 _$E463
-// FUNCTION: STBC 0x0042df30 _$E209
-// FUNCTION: STBC 0x0042df40 _$E208
+// FUNCTION: STBC 0x0042df30 _$E194
+// FUNCTION: STBC 0x0042df40 _$E193
 // FUNCTION: STBC 0x0042df60 _$E468
 // FUNCTION: STBC 0x0042df70 _$E467
-// FUNCTION: STBC 0x0042df80 _$E194
-// FUNCTION: STBC 0x0042df90 _$E193
+// FUNCTION: STBC 0x0042df80 _$E179
+// FUNCTION: STBC 0x0042df90 _$E178
 // FUNCTION: STBC 0x0042dfa0 _$E472
 // FUNCTION: STBC 0x0042dfb0 _$E471
 // FUNCTION: STBC 0x0042dfc0 _$E476
 // FUNCTION: STBC 0x0042dfd0 _$E475
-// FUNCTION: STBC 0x0042dfe0 _$E214
-// FUNCTION: STBC 0x0042dff0 _$E213
-// FUNCTION: STBC 0x0042e000 _$E219
-// FUNCTION: STBC 0x0042e010 _$E218
+// FUNCTION: STBC 0x0042dfe0 _$E199
+// FUNCTION: STBC 0x0042dff0 _$E198
+// FUNCTION: STBC 0x0042e000 _$E204
+// FUNCTION: STBC 0x0042e010 _$E203
 // FUNCTION: STBC 0x0042e020 _$E480
 // FUNCTION: STBC 0x0042e030 _$E479
 // FUNCTION: STBC 0x0042e040 _$E484
@@ -191,14 +191,14 @@
 // FUNCTION: STBC 0x0042e0f0 _$E503
 // FUNCTION: STBC 0x0042e100 _$E508
 // FUNCTION: STBC 0x0042e110 _$E507
-// FUNCTION: STBC 0x0042e1a0 _$E224
-// FUNCTION: STBC 0x0042e1b0 _$E223
+// FUNCTION: STBC 0x0042e1a0 _$E209
+// FUNCTION: STBC 0x0042e1b0 _$E208
 // FUNCTION: STBC 0x0042e1e0 _$E512
 // FUNCTION: STBC 0x0042e1f0 _$E511
-// FUNCTION: STBC 0x0042e200 _$E122
-// FUNCTION: STBC 0x0042e210 _$E121
-// FUNCTION: STBC 0x0042e2c0 _$E229
-// FUNCTION: STBC 0x0042e2d0 _$E228
+// FUNCTION: STBC 0x0042e200 _$E214
+// FUNCTION: STBC 0x0042e210 _$E213
+// FUNCTION: STBC 0x0042e2c0 _$E219
+// FUNCTION: STBC 0x0042e2d0 _$E218
 // FUNCTION: STBC 0x0042e6e0 _$E516
 // FUNCTION: STBC 0x0042e6f0 _$E515
 // FUNCTION: STBC 0x0042e700 _$E521
@@ -1083,57 +1083,62 @@ takes the turned up vector to the new one.
 ================
 */
 // FUNCTION: STBC 0x0042b540
-// DRAFT: inline budget: retail copies the turned up vector inline (ours calls NiPoint3::operator=), and sums the last cross length y, x, z; the turned direction (computed, never used) shares its slot with the cross temporary
 void CameraObjectClass::StartTurn( const NiPoint3 *fromForward, const NiPoint3 *fromUp, const NiPoint3 *forward, const NiPoint3 *up, const NiMatrix3 *rotation, float elapsed, float duration ) {
 	NiCamera *niCamera = camera;
 	if ( !turning ) {
 		turnCount++;
 	}
-	if ( fromForward->SqrLength() >= TURN_MIN_UNIT_LENGTH && fromForward->SqrLength() <= TURN_MAX_UNIT_LENGTH
-		&& fromUp->SqrLength() >= TURN_MIN_UNIT_LENGTH && fromUp->SqrLength() <= TURN_MAX_UNIT_LENGTH
-		&& forward->SqrLength() >= TURN_MIN_UNIT_LENGTH && forward->SqrLength() <= TURN_MAX_UNIT_LENGTH
-		&& up->SqrLength() >= TURN_MIN_UNIT_LENGTH && up->SqrLength() <= TURN_MAX_UNIT_LENGTH
-		&& fromForward->Cross( *fromUp ).Length() >= TURN_MIN_UNIT_LENGTH && fromForward->Cross( *fromUp ).Length() <= TURN_MAX_UNIT_LENGTH
-		&& forward->Cross( *up ).Length() >= TURN_MIN_UNIT_LENGTH && forward->Cross( *up ).Length() <= TURN_MAX_UNIT_LENGTH ) {
-		turning = true;
-		turnStart = *rotation;
-
-		// the vectors in the frame of the rotation the turn starts from
-		turnFromForward = *fromForward * niCamera->GetWorldRotate().Inverse() * niCamera->GetRotate() * turnStart.Inverse();
-		turnFromUp = *fromUp * niCamera->GetWorldRotate().Inverse() * niCamera->GetRotate() * turnStart.Inverse();
-		turnToForward = *forward * niCamera->GetWorldRotate().Inverse() * niCamera->GetRotate() * turnStart.Inverse();
-		turnToUp = *up * niCamera->GetWorldRotate().Inverse() * niCamera->GetRotate() * turnStart.Inverse();
-
-		// the turn that takes one direction to the other
-		turnAxis = turnToForward.Cross( turnFromForward );
-		turnAxis.Unitize();
-		if ( turnAxis == NiPoint3::ZERO ) {
-			turnAxis = turnFromUp;
-		}
-		turnAngle = NiACos( turnToForward.Dot( turnFromForward ) );
-
-		// the roll that then takes the turned up vector to the new one
-		NiMatrix3 turn;
-		NiPoint3 turnedForward;
-		NiPoint3 turnedUp;
-		turn.MakeRotation( -turnAngle, turnAxis );
-		turnedForward = turnFromForward * turn;	// BUG: redundant: never used
-		turnedUp = turnFromUp * turn;
-		rollAngle = NiACos( turnedUp.Dot( turnToUp ) );
-		NiPoint3 right;
-		right = turnToForward.Cross( turnToUp );
-		if ( right.Dot( turnedUp ) < 0.0f ) {
-			rollAngle = -rollAngle;
-		}
-
-		turnAxis = turnAxis * turnStart;
-		turnDuration = duration;
-		turnTime = elapsed;
-		turnFromForward = *fromForward;
-		turnFromUp = *fromUp;
-		turnToForward = *forward;
-		turnToUp = *up;
+	if ( fromForward->SqrLength() < TURN_MIN_UNIT_LENGTH || fromForward->SqrLength() > TURN_MAX_UNIT_LENGTH
+		|| fromUp->SqrLength() < TURN_MIN_UNIT_LENGTH || fromUp->SqrLength() > TURN_MAX_UNIT_LENGTH ) {
+		return;
 	}
+	if ( forward->SqrLength() < TURN_MIN_UNIT_LENGTH || forward->SqrLength() > TURN_MAX_UNIT_LENGTH
+		|| up->SqrLength() < TURN_MIN_UNIT_LENGTH || up->SqrLength() > TURN_MAX_UNIT_LENGTH ) {
+		return;
+	}
+	if ( fromForward->Cross( *fromUp ).Length() < TURN_MIN_UNIT_LENGTH || fromForward->Cross( *fromUp ).Length() > TURN_MAX_UNIT_LENGTH
+		|| forward->Cross( *up ).Length() < TURN_MIN_UNIT_LENGTH || forward->Cross( *up ).Length() > TURN_MAX_UNIT_LENGTH ) {
+		return;
+	}
+
+	turning = true;
+	turnStart = *rotation;
+
+	// the vectors in the frame of the rotation the turn starts from
+	turnFromForward = *fromForward * niCamera->GetWorldRotate().Inverse() * niCamera->GetRotate() * turnStart.Inverse();
+	turnFromUp = *fromUp * niCamera->GetWorldRotate().Inverse() * niCamera->GetRotate() * turnStart.Inverse();
+	turnToForward = *forward * niCamera->GetWorldRotate().Inverse() * niCamera->GetRotate() * turnStart.Inverse();
+	turnToUp = *up * niCamera->GetWorldRotate().Inverse() * niCamera->GetRotate() * turnStart.Inverse();
+
+	// the turn that takes one direction to the other
+	turnAxis = turnToForward.Cross( turnFromForward );
+	turnAxis.Unitize();
+	if ( turnAxis == NiPoint3::ZERO ) {
+		turnAxis = turnFromUp;
+	}
+	turnAngle = NiACos( turnToForward.Dot( turnFromForward ) );
+
+	// the roll that then takes the turned up vector to the new one
+	NiMatrix3 turn;
+	NiPoint3 turnedForward;
+	NiPoint3 turnedUp;
+	turn.MakeRotation( -turnAngle, turnAxis );
+	turnedForward = turnFromForward * turn;	// BUG: redundant: never used
+	turnedUp = turnFromUp * turn;
+	rollAngle = NiACos( turnedUp.Dot( turnToUp ) );
+	NiPoint3 right;
+	right = turnToForward.Cross( turnToUp );
+	if ( right.Dot( turnedUp ) < 0.0f ) {
+		rollAngle = -rollAngle;
+	}
+
+	turnAxis = turnAxis * turnStart;
+	turnTime = elapsed;
+	turnDuration = duration;
+	turnFromForward = *fromForward;
+	turnFromUp = *fromUp;
+	turnToForward = *forward;
+	turnToUp = *up;
 }
 
 /*

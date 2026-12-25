@@ -38,11 +38,10 @@
 #include "BaseObjectClass.h"
 #include "NiTList.h"
 #include "NiTStringMap.h"
+#include "NiCamera.h"
 
 class CameraMode;
-class NiCamera;
 class BezierCurve;
-class NiFrustum;
 class NiRender;
 class SetClass;
 class TGObject;
@@ -158,6 +157,8 @@ public:
 	bool			IsActive( void ) { return active; }		// invented name
 	void			SetActive( bool active_ ) { active = active_; }	// invented name
 	NiCamera *		GetNiCamera( void ) { return camera; }	// invented name
+	// name and accessor invented; CameraMode::KeepClearOfObjects reads the frustum through its address (0x420019)
+	const NiFrustum &	GetViewFrustum( void ) { return camera->GetViewFrustum(); }
 	// The object the sweep starts from, while there is a sweep (a mode's
 	// sweep reads its start from it); NULL otherwise (name invented)
 	TGObject *		GetSweepObject( void );

@@ -248,13 +248,14 @@ X, flat for Y and about X for Z.
 ================
 */
 // FUNCTION: STBC 0x00493dd0
-// PARKED: schedule tie at c2: the ( i - 20 ) spill store for fild (height 12) ties the NiPoint3::ZERO.z load (height 4 + memory read) at 0x18000 and loses on input order; retail needs one more height on the fild chain or the store earlier in the input, and no spelling of the distance or the copy gives either
 NiNode *AsteroidFieldPlacement::CreateFieldModel( void ) {
 	NiNode *node = new NiNode;
 	for ( int axis = 0; axis <= 2; axis++ ) {
 		for ( int i = 0; i < 40; i++ ) {
 			NiPoint3 offset = NiPoint3::ZERO;
-			float distance = ( ( i - 20 ) / 20.0f ) * fieldRadius;
+			float distance = i - 20;
+			distance /= 20.0f;
+			distance *= fieldRadius;
 			switch ( axis ) {
 				case 0:
 					offset.x += distance;
@@ -299,13 +300,12 @@ A circle of the radius in the XY plane, as 40 connected white points.
 ================
 */
 // FUNCTION: STBC 0x00493fd0
-// DRAFT: x87 operand order: in the loop's first sum (the cosine term plus the centre) retail loads the centre first for z and y; this build loads the product first for all three
 NiLines *AsteroidFieldPlacement::CreateCircle( float radius ) {
 	NiPoint3 *vertices = new NiPoint3[40];
 	NiPoint3 center = NiPoint3::ZERO;
 	NiPoint3 axis2 = NiPoint3::UNIT_Z;
 	NiPoint3 axis1 = NiPoint3::UNIT_X;
-	vertices[0] = axis1 * radius + center;
+	vertices[0] = center + axis1 * radius;
 	for ( int i = 1; i < 40; i++ ) {
 		// BUG: the angle lags a step: the second point repeats the first, and
 		// the circle stops two steps short of closing
@@ -313,7 +313,7 @@ NiLines *AsteroidFieldPlacement::CreateCircle( float radius ) {
 		float angle = fraction * PI * 2.0f;
 		float s = (float)sin( angle );
 		float c = (float)cos( angle );
-		vertices[i] = ( axis1 * c * radius + center ) + axis2 * s * radius;
+		vertices[i] = center + axis1 * c * radius + axis2 * s * radius;
 	}
 
 	NiColorA *colors = new NiColorA[40];

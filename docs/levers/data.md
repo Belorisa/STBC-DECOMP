@@ -7,12 +7,18 @@ here; the order to check things in is [triage.md](triage.md). Read `README.md` f
 
 ### Constants, data and referents: float and integer constants
 
+- **Read a constant's declaration from where retail keeps it.** A unit's file and class statics come first in its .rdata, in
+  definition order; its vtables and literals follow, in order of use. A constant among the literals was a literal (ProximityManager's
+  1e20, 0x8942D8), one ahead of them a file static (ShipClass's warp cosine, 0x8942E0), and a datum in .data was not const
+  (the refresh delays of TacWeaponsCtrl, EngPowerCtrl and WeaponsDisplay, Glow's offset tables). Two literal names of ours at one retail
+  address mean one spelling is wrong; one value at two addresses is two spellings (1 / 6: `x / 6.0f` at 0x88BACC, `( 1.0f / 6.0f )` at 0x894290).
+
 - **A float constant's home names its spelling.** A literal or `#define` gives an immediate ( `push 0x42FA0000`,
   Planet::Create) or the program-wide merged pool entry that every unit shares ( `return 0.0f` / `-1.0f` from
   0x888B54, about 1200 users; PhaserGlow and TractorBeamGlow OnPreDisplay). A value only this unit reads, in the
   unit's own `.rdata` beside its vtables or strings, is a unit or class `static const float` with a DATA annotation (
   `UPDATE_INTERVAL`, `AI_TURN_TIME`, `NiTriIntersect::epsilon`, Planet's 7.5 and 0.5 at 0x8942B0/B4, DamageIcon's
-  blink period, the refresh delays of TacWeaponsCtrl and EngPowerCtrl, WeaponsDisplay's). Adjacent equal values are separate statics
+  blink period). Adjacent equal values are separate statics
   (PhaserBank's discharge factors), and a PI next to a class's vtable is a per-unit `static const float PI`, which VC6
   doesn't fold. Check the xrefs before adding the DATA: a named static at an address other than the pooled entry makes
   matched neighbours that share the literal WRONG-REFERENT (0x893F28 against 0x88BF28, DamageableObject::
@@ -75,6 +81,8 @@ here; the order to check things in is [triage.md](triage.md). Read `README.md` f
   (KeyboardBinding::GenerateMappingFile: EVENT, BOOL, INT, FLOAT).
 - **A pointer to a string in .rdata beside the unit's vtables**, not in the 0x8Dxxxx literal pool, is a unit
   `static const char NAME[]` (LODModel's texture-path builder).
+  The casts it needs can tip a caller's inline budget: try the unit's own test style before anything else (SunEffect::Create).
+  A string in .data is a literal at each use (NetImmerse's "morph:", 0x976068).
 - **`""` pushed as 0x97DC28** is the shared empty string literal, not a global ( `TGString()` and
   `TGParagraph::SetString( "", ... )`).
 - **A counter read by one function only** is a function-local static (PyEmbed::SaveModuleState's `objectNumber`,

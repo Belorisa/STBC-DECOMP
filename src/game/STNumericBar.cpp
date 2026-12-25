@@ -72,146 +72,146 @@
 // FUNCTION: STBC 0x0052bec0 _$E201
 // FUNCTION: STBC 0x0052bed0 _$E209
 // FUNCTION: STBC 0x0052bee0 _$E208
-// FUNCTION: STBC 0x0052bef0 _$E290
-// FUNCTION: STBC 0x0052bf00 _$E289
-// FUNCTION: STBC 0x0052bf10 _$E294
-// FUNCTION: STBC 0x0052bf20 _$E293
+// FUNCTION: STBC 0x0052bef0 _$E289
+// FUNCTION: STBC 0x0052bf00 _$E288
+// FUNCTION: STBC 0x0052bf10 _$E293
+// FUNCTION: STBC 0x0052bf20 _$E292
 // FUNCTION: STBC 0x0052bf30 _$E112
 // FUNCTION: STBC 0x0052bf40 _$E111
-// FUNCTION: STBC 0x0052bf50 _$E279
-// FUNCTION: STBC 0x0052bf60 _$E278
-// FUNCTION: STBC 0x0052bf70 _$E283
-// FUNCTION: STBC 0x0052bf80 _$E282
-// FUNCTION: STBC 0x0052bf90 _$E306
-// FUNCTION: STBC 0x0052bfa0 _$E305
-// FUNCTION: STBC 0x0052bfb0 _$E313
-// FUNCTION: STBC 0x0052bfc0 _$E312
-// FUNCTION: STBC 0x0052bfd0 _$E353
-// FUNCTION: STBC 0x0052bfe0 _$E352
-// FUNCTION: STBC 0x0052bff0 _$E359
-// FUNCTION: STBC 0x0052c000 _$E358
-// FUNCTION: STBC 0x0052c010 _$E298
-// FUNCTION: STBC 0x0052c020 _$E297
-// FUNCTION: STBC 0x0052c030 _$E302
-// FUNCTION: STBC 0x0052c040 _$E301
-// FUNCTION: STBC 0x0052c050 _$E317
-// FUNCTION: STBC 0x0052c060 _$E316
-// FUNCTION: STBC 0x0052c070 _$E321
-// FUNCTION: STBC 0x0052c080 _$E320
-// FUNCTION: STBC 0x0052c090 _$E325
-// FUNCTION: STBC 0x0052c0a0 _$E324
-// FUNCTION: STBC 0x0052c0b0 _$E329
-// FUNCTION: STBC 0x0052c0c0 _$E328
-// FUNCTION: STBC 0x0052c0d0 _$E333
-// FUNCTION: STBC 0x0052c0e0 _$E332
-// FUNCTION: STBC 0x0052c0f0 _$E337
-// FUNCTION: STBC 0x0052c100 _$E336
-// FUNCTION: STBC 0x0052c110 _$E341
-// FUNCTION: STBC 0x0052c120 _$E340
-// FUNCTION: STBC 0x0052c130 _$E345
-// FUNCTION: STBC 0x0052c140 _$E344
+// FUNCTION: STBC 0x0052bf50 _$E278
+// FUNCTION: STBC 0x0052bf60 _$E277
+// FUNCTION: STBC 0x0052bf70 _$E282
+// FUNCTION: STBC 0x0052bf80 _$E281
+// FUNCTION: STBC 0x0052bf90 _$E305
+// FUNCTION: STBC 0x0052bfa0 _$E304
+// FUNCTION: STBC 0x0052bfb0 _$E312
+// FUNCTION: STBC 0x0052bfc0 _$E311
+// FUNCTION: STBC 0x0052bfd0 _$E352
+// FUNCTION: STBC 0x0052bfe0 _$E351
+// FUNCTION: STBC 0x0052bff0 _$E358
+// FUNCTION: STBC 0x0052c000 _$E357
+// FUNCTION: STBC 0x0052c010 _$E297
+// FUNCTION: STBC 0x0052c020 _$E296
+// FUNCTION: STBC 0x0052c030 _$E301
+// FUNCTION: STBC 0x0052c040 _$E300
+// FUNCTION: STBC 0x0052c050 _$E316
+// FUNCTION: STBC 0x0052c060 _$E315
+// FUNCTION: STBC 0x0052c070 _$E320
+// FUNCTION: STBC 0x0052c080 _$E319
+// FUNCTION: STBC 0x0052c090 _$E324
+// FUNCTION: STBC 0x0052c0a0 _$E323
+// FUNCTION: STBC 0x0052c0b0 _$E328
+// FUNCTION: STBC 0x0052c0c0 _$E327
+// FUNCTION: STBC 0x0052c0d0 _$E332
+// FUNCTION: STBC 0x0052c0e0 _$E331
+// FUNCTION: STBC 0x0052c0f0 _$E336
+// FUNCTION: STBC 0x0052c100 _$E335
+// FUNCTION: STBC 0x0052c110 _$E340
+// FUNCTION: STBC 0x0052c120 _$E339
+// FUNCTION: STBC 0x0052c130 _$E344
+// FUNCTION: STBC 0x0052c140 _$E343
 // FUNCTION: STBC 0x0052c150 _$E117
 // FUNCTION: STBC 0x0052c160 _$E116
-// FUNCTION: STBC 0x0052c170 _$E349
-// FUNCTION: STBC 0x0052c180 _$E348
+// FUNCTION: STBC 0x0052c170 _$E348
+// FUNCTION: STBC 0x0052c180 _$E347
 // FUNCTION: STBC 0x0052c190 _$E122
 // FUNCTION: STBC 0x0052c1a0 _$E121
-// FUNCTION: STBC 0x0052c1b0 _$E363
-// FUNCTION: STBC 0x0052c1c0 _$E362
-// FUNCTION: STBC 0x0052c1d0 _$E367
-// FUNCTION: STBC 0x0052c1e0 _$E366
-// FUNCTION: STBC 0x0052c1f0 _$E371
-// FUNCTION: STBC 0x0052c200 _$E370
-// FUNCTION: STBC 0x0052c210 _$E375
-// FUNCTION: STBC 0x0052c220 _$E374
+// FUNCTION: STBC 0x0052c1b0 _$E362
+// FUNCTION: STBC 0x0052c1c0 _$E361
+// FUNCTION: STBC 0x0052c1d0 _$E366
+// FUNCTION: STBC 0x0052c1e0 _$E365
+// FUNCTION: STBC 0x0052c1f0 _$E370
+// FUNCTION: STBC 0x0052c200 _$E369
+// FUNCTION: STBC 0x0052c210 _$E374
+// FUNCTION: STBC 0x0052c220 _$E373
 // FUNCTION: STBC 0x0052c230 _$E131
 // FUNCTION: STBC 0x0052c240 _$E130
-// FUNCTION: STBC 0x0052c250 _$E379
-// FUNCTION: STBC 0x0052c260 _$E378
-// FUNCTION: STBC 0x0052c270 _$E383
-// FUNCTION: STBC 0x0052c280 _$E382
-// FUNCTION: STBC 0x0052c290 _$E387
-// FUNCTION: STBC 0x0052c2a0 _$E386
+// FUNCTION: STBC 0x0052c250 _$E378
+// FUNCTION: STBC 0x0052c260 _$E377
+// FUNCTION: STBC 0x0052c270 _$E382
+// FUNCTION: STBC 0x0052c280 _$E381
+// FUNCTION: STBC 0x0052c290 _$E386
+// FUNCTION: STBC 0x0052c2a0 _$E385
 // FUNCTION: STBC 0x0052c2b0 _$E137
 // FUNCTION: STBC 0x0052c2c0 _$E136
 // FUNCTION: STBC 0x0052c2d0 _$E142
 // FUNCTION: STBC 0x0052c2e0 _$E141
 // FUNCTION: STBC 0x0052c2f0 _$E152
 // FUNCTION: STBC 0x0052c300 _$E151
-// FUNCTION: STBC 0x0052c340 _$E391
-// FUNCTION: STBC 0x0052c350 _$E390
+// FUNCTION: STBC 0x0052c340 _$E390
+// FUNCTION: STBC 0x0052c350 _$E389
 // FUNCTION: STBC 0x0052c360 _$E157
 // FUNCTION: STBC 0x0052c370 _$E156
-// FUNCTION: STBC 0x0052c380 _$E395
-// FUNCTION: STBC 0x0052c390 _$E394
-// FUNCTION: STBC 0x0052c3a0 _$E399
-// FUNCTION: STBC 0x0052c3b0 _$E398
+// FUNCTION: STBC 0x0052c380 _$E394
+// FUNCTION: STBC 0x0052c390 _$E393
+// FUNCTION: STBC 0x0052c3a0 _$E398
+// FUNCTION: STBC 0x0052c3b0 _$E397
 // FUNCTION: STBC 0x0052c3c0 _$E162
 // FUNCTION: STBC 0x0052c3d0 _$E161
-// FUNCTION: STBC 0x0052c3e0 _$E403
-// FUNCTION: STBC 0x0052c3f0 _$E402
+// FUNCTION: STBC 0x0052c3e0 _$E402
+// FUNCTION: STBC 0x0052c3f0 _$E401
 // FUNCTION: STBC 0x0052c400 _$E147
 // FUNCTION: STBC 0x0052c410 _$E146
-// FUNCTION: STBC 0x0052c420 _$E407
-// FUNCTION: STBC 0x0052c430 _$E406
-// FUNCTION: STBC 0x0052c440 _$E411
-// FUNCTION: STBC 0x0052c450 _$E410
+// FUNCTION: STBC 0x0052c420 _$E406
+// FUNCTION: STBC 0x0052c430 _$E405
+// FUNCTION: STBC 0x0052c440 _$E410
+// FUNCTION: STBC 0x0052c450 _$E409
 // FUNCTION: STBC 0x0052c460 _$E167
 // FUNCTION: STBC 0x0052c470 _$E166
 // FUNCTION: STBC 0x0052c480 _$E172
 // FUNCTION: STBC 0x0052c490 _$E171
-// FUNCTION: STBC 0x0052c4a0 _$E415
-// FUNCTION: STBC 0x0052c4b0 _$E414
-// FUNCTION: STBC 0x0052c4c0 _$E419
-// FUNCTION: STBC 0x0052c4d0 _$E418
-// FUNCTION: STBC 0x0052c4e0 _$E423
-// FUNCTION: STBC 0x0052c4f0 _$E422
-// FUNCTION: STBC 0x0052c500 _$E427
-// FUNCTION: STBC 0x0052c510 _$E426
-// FUNCTION: STBC 0x0052c520 _$E431
-// FUNCTION: STBC 0x0052c530 _$E430
-// FUNCTION: STBC 0x0052c540 _$E435
-// FUNCTION: STBC 0x0052c550 _$E434
-// FUNCTION: STBC 0x0052c560 _$E439
-// FUNCTION: STBC 0x0052c570 _$E438
-// FUNCTION: STBC 0x0052c580 _$E443
-// FUNCTION: STBC 0x0052c590 _$E442
+// FUNCTION: STBC 0x0052c4a0 _$E414
+// FUNCTION: STBC 0x0052c4b0 _$E413
+// FUNCTION: STBC 0x0052c4c0 _$E418
+// FUNCTION: STBC 0x0052c4d0 _$E417
+// FUNCTION: STBC 0x0052c4e0 _$E422
+// FUNCTION: STBC 0x0052c4f0 _$E421
+// FUNCTION: STBC 0x0052c500 _$E426
+// FUNCTION: STBC 0x0052c510 _$E425
+// FUNCTION: STBC 0x0052c520 _$E430
+// FUNCTION: STBC 0x0052c530 _$E429
+// FUNCTION: STBC 0x0052c540 _$E434
+// FUNCTION: STBC 0x0052c550 _$E433
+// FUNCTION: STBC 0x0052c560 _$E438
+// FUNCTION: STBC 0x0052c570 _$E437
+// FUNCTION: STBC 0x0052c580 _$E442
+// FUNCTION: STBC 0x0052c590 _$E441
 // FUNCTION: STBC 0x0052c5a0 _$E177
 // FUNCTION: STBC 0x0052c5b0 _$E176
-// FUNCTION: STBC 0x0052c5c0 _$E447
-// FUNCTION: STBC 0x0052c5d0 _$E446
+// FUNCTION: STBC 0x0052c5c0 _$E446
+// FUNCTION: STBC 0x0052c5d0 _$E445
 // FUNCTION: STBC 0x0052c5e0 _$E182
 // FUNCTION: STBC 0x0052c5f0 _$E181
 // FUNCTION: STBC 0x0052c600 _$E187
 // FUNCTION: STBC 0x0052c610 _$E186
-// FUNCTION: STBC 0x0052c640 _$E451
-// FUNCTION: STBC 0x0052c650 _$E450
-// FUNCTION: STBC 0x0052c660 _$E456
-// FUNCTION: STBC 0x0052c670 _$E455
-// FUNCTION: STBC 0x0052c680 _$E257
-// FUNCTION: STBC 0x0052c690 _$E256
+// FUNCTION: STBC 0x0052c640 _$E450
+// FUNCTION: STBC 0x0052c650 _$E449
+// FUNCTION: STBC 0x0052c660 _$E455
+// FUNCTION: STBC 0x0052c670 _$E454
+// FUNCTION: STBC 0x0052c680 _$E256
+// FUNCTION: STBC 0x0052c690 _$E255
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x0052bcb0 _$E265
-// FUNCTION: STBC 0x0052bcc0 _$E262
-// FUNCTION: STBC 0x0052bcd0 _$E264
-// FUNCTION: STBC 0x0052bce0 _$E263
-// FUNCTION: STBC 0x0052bcf0 _$E271
-// FUNCTION: STBC 0x0052bd00 _$E268
-// FUNCTION: STBC 0x0052bd10 _$E270
-// FUNCTION: STBC 0x0052bd20 _$E269
+// FUNCTION: STBC 0x0052bcb0 _$E264
+// FUNCTION: STBC 0x0052bcc0 _$E261
+// FUNCTION: STBC 0x0052bcd0 _$E263
+// FUNCTION: STBC 0x0052bce0 _$E262
+// FUNCTION: STBC 0x0052bcf0 _$E270
+// FUNCTION: STBC 0x0052bd00 _$E267
+// FUNCTION: STBC 0x0052bd10 _$E269
+// FUNCTION: STBC 0x0052bd20 _$E268
 
 // A click snaps to the nearest twentieth of a marker step (invented name): counted
 // in twentieths, and the count divided by 20 (retail's reciprocal copy of 0.05f, 0x88C288).
 #define SNAP_STEP	0.05f
 
 // Further static initialisers of the unit.
-// FUNCTION: STBC 0x0052c310 _$E471
-// FUNCTION: STBC 0x0052c330 _$E470
-// FUNCTION: STBC 0x00529e80 _$E462
-// FUNCTION: STBC 0x00529e90 _$E458
-// FUNCTION: STBC 0x00529ea0 _$E461
-// FUNCTION: STBC 0x00529eb0 _$E459
+// FUNCTION: STBC 0x0052c310 _$E470
+// FUNCTION: STBC 0x0052c330 _$E469
+// FUNCTION: STBC 0x00529e80 _$E461
+// FUNCTION: STBC 0x00529e90 _$E457
+// FUNCTION: STBC 0x00529ea0 _$E460
+// FUNCTION: STBC 0x00529eb0 _$E458
 
 // The icons of the bar's end while the bar is in the true focus path or not.
 #define STNUMERICBAR_ICON_BAR_END_FOCUSED		0x7DB
@@ -483,7 +483,6 @@ true focus path draws its colours brightened.
 ================
 */
 // FUNCTION: STBC 0x0052a9b0
-// PARKED: schedule residue: the span sum loads the second arrow's width first (operand sort by symbol number: the textual order never moves it), and the screen height's high dword and the useButtons load are scheduled later than retail's
 void STNumericBar::UpdateGauge( bool layout ) {
 	GraphicsModeInfo *mode = GraphicsModeInfo::GetCurrentMode();
 	TGPane *barPane = TGPane::Cast( GetNthChild( STNUMERICBAR_BAR_PANE ) );
@@ -583,8 +582,9 @@ void STNumericBar::UpdateGauge( bool layout ) {
 		sprintf( text, "%3d%%", percent );
 	}
 	caption->SetString( text, true );
+	// MATCH-PENDING: R17, the parentheses around the half height: a tuple with no code of its own that only the schedule shows (the vtable load goes after the fadd of the top)
 	caption->SetPosition( barPane->GetWidth() + barPane->GetLeft() - caption->GetWidth() - DEFAULT_ST_INDENT_HORIZ * 2.0f,
-		barPane->GetHeight() * 0.5f + barPane->GetTop() - caption->GetHeight() * 0.5f, false );
+		( barPane->GetHeight() * 0.5f ) + barPane->GetTop() - caption->GetHeight() * 0.5f, false );
 	if ( layout == true ) {
 		Layout();
 	}
@@ -647,7 +647,6 @@ bar pane and its icons between them, and the label left of the bar.
 ================
 */
 // FUNCTION: STBC 0x0052afd0
-// PARKED: register allocation: retail keeps the end icon and the first arrow in registers (ebp, ebx) and spills the second arrow; here both arrows take registers and the end icon is spilled, and retail leaves the icon height divisor on the FPU stack (fld; fdiv st(1); fstp st(0)); declaration order, named locals and the divide's spellings tried
 void STNumericBar::Resize( float width, float height, bool layout ) {
 	TGPane::Resize( width, height, false );
 
@@ -673,9 +672,10 @@ void STNumericBar::Resize( float width, float height, bool layout ) {
 	// BUG: the first arrow's name paragraph is looked up and never used.
 	TGParagraph::Cast( firstArrow->GetNthChild( 0 ) );
 	TGIconGroup *iconGroup = g_kIconManager.GetIconGroup( mode->GetLcarsString() );
-	float scale = height / iconGroup->GetIconScreenHeight( STNUMERICBAR_ICON_ARROW );
-	float firstWidth = ( iconGroup->GetIconScreenWidth( STNUMERICBAR_ICON_ARROW ) * 1.25f + DEFAULT_ST_INDENT_HORIZ * 2.0f ) * scale;
-	float secondWidth = ( iconGroup->GetIconScreenWidth( STNUMERICBAR_ICON_ARROW ) * 1.25f + DEFAULT_ST_INDENT_HORIZ * 2.0f ) * scale;
+	float iconHeight = iconGroup->GetIconScreenHeight( STNUMERICBAR_ICON_ARROW );
+	// MATCH-PENDING: R17, the parentheses around the products of the arrows' widths and the label's half heights, which only the schedule shows
+	float firstWidth = ( ( iconGroup->GetIconScreenWidth( STNUMERICBAR_ICON_ARROW ) * 1.25f ) + ( DEFAULT_ST_INDENT_HORIZ * 2.0f ) ) * ( height / iconHeight );
+	float secondWidth = ( ( iconGroup->GetIconScreenWidth( STNUMERICBAR_ICON_ARROW ) * 1.25f ) + ( DEFAULT_ST_INDENT_HORIZ * 2.0f ) ) * ( height / iconHeight );
 	float arrowHeight = barHeight * 0.8f;
 	firstArrow->Resize( firstWidth, arrowHeight, false );
 	secondArrow->Resize( secondWidth, arrowHeight, false );
@@ -695,7 +695,7 @@ void STNumericBar::Resize( float width, float height, bool layout ) {
 	barFrame->SetPosition( barPane->GetLeft(), barPane->GetTop(), false );
 
 	TGParagraph *label = TGParagraph::Cast( GetNthChild( STNUMERICBAR_LABEL ) );
-	label->SetPosition( DEFAULT_ST_INDENT_HORIZ * 4.0f + barPane->GetLeft(), GetHeight() * 0.5f - label->GetHeight() * 0.5f, false );
+	label->SetPosition( DEFAULT_ST_INDENT_HORIZ * 4.0f + barPane->GetLeft(), ( GetHeight() * 0.5f ) - ( label->GetHeight() * 0.5f ), false );
 	if ( layout ) {
 		Layout();
 	}
@@ -949,15 +949,12 @@ event with it.
 ================
 */
 // FUNCTION: STBC 0x0052b9c0
-// PARKED: x87: the value and the step are float locals (retail loads both before the branch); the down arm is fxch; fsub st(1) here, fsubr st(1) in retail (the result goes to the step's slot)
 void STNumericBar::Step( bool up ) {
-	float interval = keyInterval;
-	float current = value;
-	float next;
+	float next = GetValue();
 	if ( !up ) {
-		next = current - interval;
+		next -= GetKeyInterval();
 	} else {
-		next = current + interval;
+		next += GetKeyInterval();
 	}
 	if ( next < minValue ) {
 		next = minValue;

@@ -185,7 +185,7 @@ public:
 	// The class's handler table, for the modules that link the tables (invented name).
 	static TGEventHandlerTable *	GetClassTable( void ) { return &classHandlers; }
 	int	IsScrolling( void ) { return scrolling; }
-	float	GetScrollViewHeight( void ) { return scrollViewHeight; }
+	float	GetScrollViewHeight( void ) { return ( scrollViewHeight ); }	// parentheses (invented)
 	bool	IsUseFocusGlass( void ) { return useFocusGlass; }
 	void	SetScrollViewHeight( float scrollViewHeight_ ) { scrollViewHeight = scrollViewHeight_; }
 	float	GetTitleBarThickness( void ) { return titleBarThickness; }

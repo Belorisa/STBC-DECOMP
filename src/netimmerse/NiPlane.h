@@ -55,7 +55,7 @@ public:
 	void			SaveBinary( NiStream &stream );
 	char *			GetViewerString( const char *prefix ) const;
 
-protected:
+	// NDL internal use only, but public (Gamebryo 1.2.2 NiPlane.h)
 	NiPoint3		normal;
 	float			constant;
 };

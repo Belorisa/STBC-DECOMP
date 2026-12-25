@@ -52,7 +52,7 @@ public:
 	static PoweredSubsystemProperty *	Cast( TGModelProperty * );
 	static PoweredSubsystemProperty *	Create( char * );
 
-	float			GetNormalPowerPerSecond( void ) { return normalPowerPerSecond; }
+	float			GetNormalPowerPerSecond( void ) { return ( normalPowerPerSecond ); }	// parentheses (invented)
 	void			SetNormalPowerPerSecond( float power ) { normalPowerPerSecond = power; }
 
 private:

@@ -59,6 +59,7 @@ public:
 
 	// Replaces the piece's name with a copy (invented name).
 	void			SetMusicName( char *name ) { delete musicName; musicName = new char[strlen( name ) + 1]; strcpy( musicName, name ); }
+	char *			GetMusicName( void ) { return musicName; }	// invented accessor
 	void			SetStartPosition( float position ) { startPosition = position; }	// invented name
 	void			SetFadeTime( float time ) { fadeTime = time; }	// invented name
 	// The fade's volumes and length (invented names: TGMusic::HandleFadeEvent

@@ -115,18 +115,17 @@ public:
 	float			GetArcHeightAngleMin( void ) { return arcHeightAngleMin; }
 	float			GetArcHeightAngleMax( void ) { return arcHeightAngleMax; }
 	int				GetNumSides( void ) { return numSides; }
-	// The named local is (invented): PhaserGraphic's scale blocks (0x4E6E90)
-	// copy the radius through fld/fstp across the glow getters' calls, which
-	// needs a second copy level here (user's ruling, 2026-11-24).
-	float			GetMainRadius( void ) { float radius = mainRadius; return radius; }
-	float			GetTaperRadius( void ) { return taperRadius; }
-	float			GetCoreScale( void ) { return coreScale; }
-	float			GetTaperRatio( void ) { return taperRatio; }
-	float			GetTaperMinLength( void ) { return taperMinLength; }
-	float			GetTaperMaxLength( void ) { return taperMaxLength; }
-	float			GetLengthTextureTilePerUnit( void ) { return lengthTextureTilePerUnit; }
-	float			GetPerimeterTile( void ) { return perimeterTile; }
-	float			GetTextureSpeed( void ) { return textureSpeed; }
+	// The parentheses are (invented): PhaserGraphic's constructor and scale blocks
+	// copy these values through fld/fstp, which a plain return doesn't give.
+	float			GetMainRadius( void ) { return ( mainRadius ); }
+	float			GetTaperRadius( void ) { return ( taperRadius ); }
+	float			GetCoreScale( void ) { return ( coreScale ); }
+	float			GetTaperRatio( void ) { return ( taperRatio ); }
+	float			GetTaperMinLength( void ) { return ( taperMinLength ); }
+	float			GetTaperMaxLength( void ) { return ( taperMaxLength ); }
+	float			GetLengthTextureTilePerUnit( void ) { return ( lengthTextureTilePerUnit ); }
+	float			GetPerimeterTile( void ) { return ( perimeterTile ); }
+	float			GetTextureSpeed( void ) { return ( textureSpeed ); }
 	char *			GetTextureName( void ) { return textureName; }
 	TGPoint3		GetOrientationForward( void );
 	TGPoint3		GetOrientationUp( void );

@@ -121,14 +121,15 @@ whole graphic.
 ================
 */
 // FUNCTION: STBC 0x004f4630
-// DRAFT: inline budget: from the core's alpha property on retail calls the nested inlines out of line (NiProperty's constructor, SetBit/SetField, NiColor::operator=); the light's diffuse colour goes through the FPU in retail; frame 12 bytes smaller
 TorpedoGraphic::TorpedoGraphic( char *coreTexture, TGColorA *coreColor, float coreSize, float coreRotationSpeed,
 								char *glowTexture, TGColorA *glowColor, float glowPulseRate, float glowMinScale,
 								float glowMaxScale, char *flareTexture, TGColorA *flareColor, int numFlares,
 								float flareLength, float flareLife ) {
+	// MATCH-PENDING: R17, NiUnitRandom for the two angles and the numTriangles local are shown only by the inline budget (95.9 and 98.9 without them)
 	NiPointLight *light = new NiPointLight;
+	NiColor lightColor( glowColor->r, glowColor->g, glowColor->b );
 	light->SetAmbientColor( NiColor::BLACK );
-	light->SetDiffuseColor( NiColor( glowColor->GetR(), glowColor->GetG(), glowColor->GetB() ) );
+	light->SetDiffuseColor( lightColor );
 	light->SetConstantAttenuation( 0.0f );
 	light->SetLinearAttenuation( coreSize );
 	light->SetQuadraticAttenuation( 0.0f );
@@ -145,14 +146,10 @@ TorpedoGraphic::TorpedoGraphic( char *coreTexture, TGColorA *coreColor, float co
 	vertices[3] = NiPoint3( -0.5f, 0.5f, 0.0f );
 
 	NiPoint2 *textures = new NiPoint2[4];
-	textures[0].x = 0.0f;
-	textures[0].y = 0.0f;
-	textures[1].x = 0.0f;
-	textures[1].y = 1.0f;
-	textures[2].x = 1.0f;
-	textures[2].y = 1.0f;
-	textures[3].x = 1.0f;
-	textures[3].y = 0.0f;
+	textures[0] = NiPoint2( 0.0f, 0.0f );
+	textures[1] = NiPoint2( 0.0f, 1.0f );
+	textures[2] = NiPoint2( 1.0f, 1.0f );
+	textures[3] = NiPoint2( 1.0f, 0.0f );
 
 	unsigned short *triangles = new unsigned short[6];
 	triangles[0] = 0;
@@ -179,12 +176,12 @@ TorpedoGraphic::TorpedoGraphic( char *coreTexture, TGColorA *coreColor, float co
 	glow->AttachProperty( vertexColor );
 
 	NiMaterialProperty *material = new NiMaterialProperty;
-	material->SetEmittance( NiColor( glowColor->GetR(), glowColor->GetG(), glowColor->GetB() ) );
+	material->SetEmittance( NiColor( glowColor->r, glowColor->g, glowColor->b ) );
 	material->SetAlpha( 0.8f );
 	glow->AttachProperty( material );
 
 	material = new NiMaterialProperty;
-	material->SetEmittance( NiColor( glowColor->GetR(), glowColor->GetG(), glowColor->GetB() ) );
+	material->SetEmittance( NiColor( glowColor->r, glowColor->g, glowColor->b ) );
 	material->SetAlpha( 0.4f );
 	glowPass->properties.AddHead( material );
 
@@ -205,15 +202,11 @@ TorpedoGraphic::TorpedoGraphic( char *coreTexture, TGColorA *coreColor, float co
 	core->AttachProperty( alpha );
 
 	material = new NiMaterialProperty;
-	material->SetEmittance( NiColor( coreColor->GetR(), coreColor->GetG(), coreColor->GetB() ) );
+	material->SetEmittance( NiColor( coreColor->r, coreColor->g, coreColor->b ) );
 	material->SetAlpha( 1.0f );
 	core->AttachProperty( material );
 
-	if ( coreSize > 0.0f ) {
-		core->SetScale( coreSize );
-	} else {
-		core->SetScale( -coreSize );
-	}
+	core->SetScale( coreSize );
 
 	billboard->AttachChild( glow, false );
 	billboard->AttachChild( core, false );
@@ -224,80 +217,62 @@ TorpedoGraphic::TorpedoGraphic( char *coreTexture, TGColorA *coreColor, float co
 	NiColorA *colors = new NiColorA[numVertices];
 
 	float flareSize = coreSize * 0.4f;
-	NiPoint3 *vertex = vertices;
-	NiPoint2 *textureCoord = textures;
-	NiColorA *color = colors;
+	int count = 0;
 	for ( int i = 0; i < numFlares; i++ ) {
 		NiMatrix3 zRotation;
-		zRotation.MakeZRotation( rand() * NI_TWO_PI * ( 1.0f / RAND_MAX ) );
+		zRotation.MakeZRotation( NiUnitRandom() * NI_TWO_PI );
 		NiMatrix3 yRotation;
-		yRotation.MakeYRotation( rand() * NI_TWO_PI * ( 1.0f / RAND_MAX ) );
+		yRotation.MakeYRotation( NiUnitRandom() * NI_TWO_PI );
 
-		vertex->x = 0.0f;
-		vertex->y = -flareSize;
-		vertex->z = 0.0f;
-		*vertex = yRotation * *vertex;
-		*vertex = zRotation * *vertex;
-		*textureCoord = NiPoint2( 0.0f, 0.0f );
-		*color = *flareColor;
-		vertex++;
-		textureCoord++;
-		color++;
+		vertices[count] = NiPoint3( 0.0f, -flareSize, 0.0f );
+		vertices[count] = yRotation * vertices[count];
+		vertices[count] = zRotation * vertices[count];
+		textures[count] = NiPoint2( 0.0f, 0.0f );
+		colors[count] = *flareColor;
+		count++;
 
-		vertex->x = 0.0f;
-		vertex->y = -flareSize;
-		vertex->z = flareLength;
-		*vertex = yRotation * *vertex;
-		*vertex = zRotation * *vertex;
-		*textureCoord = NiPoint2( 0.0f, 1.0f );
-		*color = *flareColor;
-		vertex++;
-		textureCoord++;
-		color++;
+		vertices[count] = NiPoint3( 0.0f, -flareSize, flareLength );
+		vertices[count] = yRotation * vertices[count];
+		vertices[count] = zRotation * vertices[count];
+		textures[count] = NiPoint2( 0.0f, 1.0f );
+		colors[count] = *flareColor;
+		count++;
 
-		vertex->x = 0.0f;
-		vertex->y = flareSize;
-		vertex->z = flareLength;
-		*vertex = yRotation * *vertex;
-		*vertex = zRotation * *vertex;
-		*textureCoord = NiPoint2( 1.0f, 1.0f );
-		*color = *flareColor;
-		vertex++;
-		textureCoord++;
-		color++;
+		vertices[count] = NiPoint3( 0.0f, flareSize, flareLength );
+		vertices[count] = yRotation * vertices[count];
+		vertices[count] = zRotation * vertices[count];
+		textures[count] = NiPoint2( 1.0f, 1.0f );
+		colors[count] = *flareColor;
+		count++;
 
-		vertex->x = 0.0f;
-		vertex->y = flareSize;
-		vertex->z = 0.0f;
-		*vertex = yRotation * *vertex;
-		*vertex = zRotation * *vertex;
-		*textureCoord = NiPoint2( 1.0f, 0.0f );
-		*color = *flareColor;
-		vertex++;
-		textureCoord++;
-		color++;
+		vertices[count] = NiPoint3( 0.0f, flareSize, 0.0f );
+		vertices[count] = yRotation * vertices[count];
+		vertices[count] = zRotation * vertices[count];
+		textures[count] = NiPoint2( 1.0f, 0.0f );
+		colors[count] = *flareColor;
+		count++;
 	}
 
 	// both faces of each streak
-	triangles = new unsigned short[numFlares * 12];
-	unsigned short *triangle = triangles;
+	int numTriangles = numFlares * 4;
+	triangles = new unsigned short[numTriangles * 3];
+	count = 0;
 	for ( int j = 0; j < numFlares; j++ ) {
-		unsigned short first = j * 4;
-		*triangle++ = first;
-		*triangle++ = first + 1;
-		*triangle++ = first + 2;
-		*triangle++ = first;
-		*triangle++ = first + 2;
-		*triangle++ = first + 3;
-		*triangle++ = first;
-		*triangle++ = first + 2;
-		*triangle++ = first + 1;
-		*triangle++ = first;
-		*triangle++ = first + 3;
-		*triangle++ = first + 2;
+		triangles[count++] = j * 4;
+		triangles[count++] = j * 4 + 1;
+		triangles[count++] = j * 4 + 2;
+		triangles[count++] = j * 4;
+		triangles[count++] = j * 4 + 2;
+		triangles[count++] = j * 4 + 3;
+		triangles[count++] = j * 4;
+		triangles[count++] = j * 4 + 2;
+		triangles[count++] = j * 4 + 1;
+		triangles[count++] = j * 4;
+		triangles[count++] = j * 4 + 3;
+		triangles[count++] = j * 4 + 2;
 	}
 
-	NiTriShape *flares = new NiTriShape( numVertices, vertices, NULL, colors, textures, numFlares * 4, triangles );
+	NiTriShape *flares = new NiTriShape( numVertices, vertices, NULL, colors, textures, numTriangles, triangles );
 	texture = new NiTextureProperty;
 	// BUG: the flares are drawn with the core's texture; flareTexture is
 	// never used
@@ -438,13 +413,7 @@ void TorpedoController::Update( float time ) {
 	while ( pulsePhase > NI_PI ) {
 		pulsePhase -= NI_PI;
 	}
-	// the pulse object is read before the scale's sign test: retail loads it ahead of that test's branch, and VC6's scheduler never moves a load above a branch (docs/c2-backend.md), so the original read it here (user's ruling, 2026-11-24)
-	NiAVObject *pulse = pulseObject;
-	float scale = (float)sin( pulsePhase ) * ( maxScale - minScale ) + minScale;
-	if ( scale <= 0.0f ) {
-		scale = -scale;
-	}
-	pulse->SetScale( scale );
+	pulseObject->SetScale( (float)sin( pulsePhase ) * ( maxScale - minScale ) + minScale );
 
 	UpdateFlares( time );
 	lastTime = time;

@@ -316,7 +316,6 @@ buttons are built in the font size of the first button's text.
 ================
 */
 // FUNCTION: STBC 0x005211f0
-// PARKED: complete; retail copies the default font size into its local through the FPU (this build: integer moves, as for any inline float accessor into a local), keeps the file pointer in its frame slot where this build holds it in esi, and swaps esi/ebp for the index and the extension
 void STFileMenu::Refresh( void ) {
 	float defaultFontSize = g_kFontManager.GetDefaultFont()->GetFontSize();
 	if ( GetNumChildren() > 0 ) {
@@ -362,11 +361,10 @@ void STFileMenu::Refresh( void ) {
 				*extension = '\0';
 			}
 		}
-		char *fileName = file->name;
 		if ( i >= numButtons ) {
-			AddChild( new STButton( fileName, NULL, STBF_FILL_PARENT_WIDTH, 0.0f, 0.0f, NULL, 200 ) );
+			AddChild( STButton::Create( file->name, NULL, STBF_FILL_PARENT_WIDTH, 0.0f, 0.0f, NULL, 200 ) );
 		} else {
-			InsertChild( i, new STButton( fileName, NULL, STBF_FILL_PARENT_WIDTH, 0.0f, 0.0f, NULL, 200 ) );
+			InsertChild( i, STButton::Create( file->name, NULL, STBF_FILL_PARENT_WIDTH, 0.0f, 0.0f, NULL, 200 ) );
 		}
 		if ( extension ) {
 			*extension = '.';

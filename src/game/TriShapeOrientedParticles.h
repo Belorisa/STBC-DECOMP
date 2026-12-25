@@ -98,7 +98,7 @@ public:
 	NiPoint3 *				GetDirections();
 	NiPoint2 *				GetDimensions();
 	// every quad's size, when the data has no dimensions (name invented)
-	void					SetDefaultDimensions( float width_, float length_ ) { width = width_; length = length_; }
+	void					SetDefaultDimensions( const NiPoint2 &dimensions ) { defaultDimensions = dimensions; }
 
 	static const NiRTTI		rtti;
 
@@ -108,8 +108,7 @@ protected:
 
 	void					CopyMembers( TriShapeOrientedParticles *dest );
 
-	float					width;				// 0xE8 every quad's width, when the data has no dimensions
-	float					length;				// 0xEC every quad's length, when the data has no dimensions
+	NiPoint2				defaultDimensions;	// 0xE8 every quad's width (x) and length (y), when the data has no dimensions
 };
 
 #endif /* !__TRISHAPEORIENTEDPARTICLES_H__ */

@@ -237,33 +237,49 @@ void NiFrameRate::SetScreenPolyCoords() {
 
 /*
 ================
+CreateGlyphImage
+
+Draws a glyph's 16 rows into an 8x16 image, white where a bit is set and
+clear elsewhere (invented, name and extent). Retail shows the inline level:
+SetupProperties calls NiRawImageData::operator() (cost 47) out of line at
+0x7BBDA6 and then expands costlier inlines, glyphs[i]'s operator= (93,
+0x7BBE70) and NiAlphaProperty's constructor (138, 0x7BBEC5). The top-level
+budget never rises, so the call sat one level down; drawn in place,
+operator() is expanded. The NULL result has its own arm (0x7BBD73).
+================
+*/
+static NiRawImageData *CreateGlyphImage( unsigned short *rows ) {
+	NiRawImageData *raw = new NiRawImageData( NiRawImageData::FORMAT_RGBA, 8, 16 );
+	if ( !raw ) {
+		return NULL;
+	}
+	for ( unsigned short y = 0; y < 16; y++ ) {
+		unsigned short row = rows[y];
+		unsigned short bit = 1;
+		for ( unsigned short x = 0; x < 8; x++ ) {
+			unsigned char *pixel = ( *raw )( x, y );
+			if ( row & bit ) {
+				pixel[0] = pixel[1] = pixel[2] = pixel[3] = 0xFF;
+			} else {
+				pixel[0] = pixel[1] = pixel[2] = pixel[3] = 0;
+			}
+			bit <<= 1;
+		}
+	}
+	return raw;
+}
+
+/*
+================
 NiFrameRate::SetupProperties
 
-Draws each glyph into an 8x16 image, white where its bits are set and
-clear elsewhere, and makes the properties the polygons share.
+Makes a texture of each glyph and the properties the polygons share.
 ================
 */
 // FUNCTION: STBC 0x7BBD00
-// PARKED: inline budget: retail calls NiRawImageData::GetPixel (0x7BC990), NiTextureProperty's constructor (0x809FE0), NiPointer's constructor (0x7BC8A0) and NiPointer<NiImage>::operator= (0x45D9A0) out of line; this build inlines GetPixel and the constructor
 void NiFrameRate::SetupProperties() {
 	for ( int i = 0; i < GLYPHS; i++ ) {
-		NiRawImageData *raw = new NiRawImageData( NiRawImageData::FORMAT_RGBA, 8, 16 );
-		if ( raw ) {
-			for ( int y = 0; y < 16; y++ ) {
-				unsigned short row = digitGlyphs[i][y];
-				unsigned short bit = 1;
-				for ( int x = 0; x < 8; x++ ) {
-					unsigned char *pixel = ( *raw )( x, y );
-					if ( row & bit ) {
-						pixel[0] = pixel[1] = pixel[2] = pixel[3] = 0xFF;
-					} else {
-						pixel[0] = pixel[1] = pixel[2] = pixel[3] = 0;
-					}
-					bit <<= 1;
-				}
-			}
-		}
-
+		NiRawImageData *raw = CreateGlyphImage( digitGlyphs[i] );
 		NiTextureProperty *texture = NULL;
 		if ( raw ) {
 			texture = new NiTextureProperty;

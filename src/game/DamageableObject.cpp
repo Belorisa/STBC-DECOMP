@@ -70,8 +70,8 @@
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x005906b0 _$E73
 // FUNCTION: STBC 0x005906c0 _$E72
-// FUNCTION: STBC 0x005906d0 _$E175
-// FUNCTION: STBC 0x005906e0 _$E174
+// FUNCTION: STBC 0x005906d0 _$E174
+// FUNCTION: STBC 0x005906e0 _$E173
 // FUNCTION: STBC 0x005906f0 _$E77
 // FUNCTION: STBC 0x00590700 _$E76
 // FUNCTION: STBC 0x00590710 _$E81
@@ -82,30 +82,30 @@
 // FUNCTION: STBC 0x00590760 _$E88
 // FUNCTION: STBC 0x00590770 _$E104
 // FUNCTION: STBC 0x00590780 _$E103
-// FUNCTION: STBC 0x00590790 _$E365
-// FUNCTION: STBC 0x005907a0 _$E364
-// FUNCTION: STBC 0x005907b0 _$E369
-// FUNCTION: STBC 0x005907c0 _$E368
-// FUNCTION: STBC 0x005907d0 _$E182
-// FUNCTION: STBC 0x005907e0 _$E181
-// FUNCTION: STBC 0x005907f0 _$E195
-// FUNCTION: STBC 0x00590800 _$E194
+// FUNCTION: STBC 0x00590790 _$E364
+// FUNCTION: STBC 0x005907a0 _$E363
+// FUNCTION: STBC 0x005907b0 _$E368
+// FUNCTION: STBC 0x005907c0 _$E367
+// FUNCTION: STBC 0x005907d0 _$E181
+// FUNCTION: STBC 0x005907e0 _$E180
+// FUNCTION: STBC 0x005907f0 _$E194
+// FUNCTION: STBC 0x00590800 _$E193
 // FUNCTION: STBC 0x00590810 _$E109
 // FUNCTION: STBC 0x00590820 _$E108
-// FUNCTION: STBC 0x00590830 _$E277
-// FUNCTION: STBC 0x00590840 _$E276
+// FUNCTION: STBC 0x00590830 _$E276
+// FUNCTION: STBC 0x00590840 _$E275
 // FUNCTION: STBC 0x00590850 _$E113
 // FUNCTION: STBC 0x00590860 _$E112
-// FUNCTION: STBC 0x00590870 _$E281
-// FUNCTION: STBC 0x00590880 _$E280
-// FUNCTION: STBC 0x00590890 _$E288
-// FUNCTION: STBC 0x005908a0 _$E287
-// FUNCTION: STBC 0x005908b0 _$E399
-// FUNCTION: STBC 0x005908c0 _$E398
-// FUNCTION: STBC 0x005908d0 _$E403
-// FUNCTION: STBC 0x005908e0 _$E402
-// FUNCTION: STBC 0x005908f0 _$E200
-// FUNCTION: STBC 0x00590900 _$E199
+// FUNCTION: STBC 0x00590870 _$E280
+// FUNCTION: STBC 0x00590880 _$E279
+// FUNCTION: STBC 0x00590890 _$E287
+// FUNCTION: STBC 0x005908a0 _$E286
+// FUNCTION: STBC 0x005908b0 _$E382
+// FUNCTION: STBC 0x005908c0 _$E381
+// FUNCTION: STBC 0x005908d0 _$E386
+// FUNCTION: STBC 0x005908e0 _$E385
+// FUNCTION: STBC 0x005908f0 _$E199
+// FUNCTION: STBC 0x00590900 _$E198
 // FUNCTION: STBC 0x00590910 _$E137
 // FUNCTION: STBC 0x00590920 _$E136
 // FUNCTION: STBC 0x00590a10 _$E141
@@ -118,116 +118,116 @@
 // FUNCTION: STBC 0x00590c80 _$E155
 // FUNCTION: STBC 0x005911b0 _$E162
 // FUNCTION: STBC 0x005911c0 _$E161
-// FUNCTION: STBC 0x005918d0 _$E407
-// FUNCTION: STBC 0x005918e0 _$E406
-// FUNCTION: STBC 0x00591b40 _$E411
-// FUNCTION: STBC 0x00591b50 _$E410
-// FUNCTION: STBC 0x00591ea0 _$E415
-// FUNCTION: STBC 0x00591eb0 _$E414
-// FUNCTION: STBC 0x00591ec0 _$E419
-// FUNCTION: STBC 0x00591ed0 _$E418
-// FUNCTION: STBC 0x00592520 _$E423
-// FUNCTION: STBC 0x00592530 _$E422
-// FUNCTION: STBC 0x00592540 _$E427
-// FUNCTION: STBC 0x00592550 _$E426
-// FUNCTION: STBC 0x00592560 _$E431
-// FUNCTION: STBC 0x00592570 _$E430
-// FUNCTION: STBC 0x00592660 _$E435
-// FUNCTION: STBC 0x00592670 _$E434
-// FUNCTION: STBC 0x005927c0 _$E439
-// FUNCTION: STBC 0x005927d0 _$E438
-// FUNCTION: STBC 0x00592bc0 _$E443
-// FUNCTION: STBC 0x00592bd0 _$E442
-// FUNCTION: STBC 0x00592be0 _$E205
-// FUNCTION: STBC 0x00592bf0 _$E204
-// FUNCTION: STBC 0x00592e70 _$E447
-// FUNCTION: STBC 0x00592e80 _$E446
-// FUNCTION: STBC 0x00593080 _$E210
-// FUNCTION: STBC 0x00593090 _$E209
-// FUNCTION: STBC 0x00593230 _$E451
-// FUNCTION: STBC 0x00593240 _$E450
-// FUNCTION: STBC 0x00593250 _$E455
-// FUNCTION: STBC 0x00593260 _$E454
-// FUNCTION: STBC 0x00593530 _$E293
-// FUNCTION: STBC 0x00593540 _$E292
-// FUNCTION: STBC 0x00593630 _$E459
-// FUNCTION: STBC 0x00593640 _$E458
-// FUNCTION: STBC 0x00593bf0 _$E215
-// FUNCTION: STBC 0x00593c00 _$E214
-// FUNCTION: STBC 0x00593e30 _$E463
-// FUNCTION: STBC 0x00593e40 _$E462
-// FUNCTION: STBC 0x00593f10 _$E467
-// FUNCTION: STBC 0x00593f20 _$E466
-// FUNCTION: STBC 0x00594000 _$E297
-// FUNCTION: STBC 0x00594010 _$E296
-// FUNCTION: STBC 0x005942b0 _$E221
-// FUNCTION: STBC 0x005942c0 _$E220
-// FUNCTION: STBC 0x00594680 _$E226
-// FUNCTION: STBC 0x00594690 _$E225
-// FUNCTION: STBC 0x00595290 _$E236
-// FUNCTION: STBC 0x005952a0 _$E235
-// FUNCTION: STBC 0x00595e50 _$E471
-// FUNCTION: STBC 0x00595e60 _$E470
-// FUNCTION: STBC 0x00595e70 _$E241
-// FUNCTION: STBC 0x00595e80 _$E240
-// FUNCTION: STBC 0x00595e90 _$E475
-// FUNCTION: STBC 0x00595ea0 _$E474
-// FUNCTION: STBC 0x00595eb0 _$E479
-// FUNCTION: STBC 0x00595ec0 _$E478
-// FUNCTION: STBC 0x00595ed0 _$E246
-// FUNCTION: STBC 0x00595ee0 _$E245
-// FUNCTION: STBC 0x00595ef0 _$E483
-// FUNCTION: STBC 0x00595f00 _$E482
-// FUNCTION: STBC 0x00595f10 _$E231
-// FUNCTION: STBC 0x00595f20 _$E230
-// FUNCTION: STBC 0x00595f30 _$E487
-// FUNCTION: STBC 0x00595f40 _$E486
-// FUNCTION: STBC 0x00595f50 _$E491
-// FUNCTION: STBC 0x00595f60 _$E490
-// FUNCTION: STBC 0x00595f70 _$E251
-// FUNCTION: STBC 0x00595f80 _$E250
-// FUNCTION: STBC 0x00595f90 _$E256
-// FUNCTION: STBC 0x00595fa0 _$E255
-// FUNCTION: STBC 0x00595fb0 _$E495
-// FUNCTION: STBC 0x00595fc0 _$E494
-// FUNCTION: STBC 0x00595fd0 _$E499
-// FUNCTION: STBC 0x00595fe0 _$E498
-// FUNCTION: STBC 0x00595ff0 _$E503
-// FUNCTION: STBC 0x00596000 _$E502
-// FUNCTION: STBC 0x00596010 _$E507
-// FUNCTION: STBC 0x00596020 _$E506
-// FUNCTION: STBC 0x00596030 _$E511
-// FUNCTION: STBC 0x00596040 _$E510
-// FUNCTION: STBC 0x00596050 _$E515
-// FUNCTION: STBC 0x00596060 _$E514
-// FUNCTION: STBC 0x00596070 _$E519
-// FUNCTION: STBC 0x00596080 _$E518
-// FUNCTION: STBC 0x00596090 _$E523
-// FUNCTION: STBC 0x005960a0 _$E522
-// FUNCTION: STBC 0x005960b0 _$E261
-// FUNCTION: STBC 0x005960c0 _$E260
-// FUNCTION: STBC 0x005960d0 _$E527
-// FUNCTION: STBC 0x005960e0 _$E526
-// FUNCTION: STBC 0x005960f0 _$E266
-// FUNCTION: STBC 0x00596100 _$E265
-// FUNCTION: STBC 0x00596110 _$E271
-// FUNCTION: STBC 0x00596120 _$E270
-// FUNCTION: STBC 0x00596290 _$E531
-// FUNCTION: STBC 0x005962a0 _$E530
-// FUNCTION: STBC 0x005962b0 _$E536
-// FUNCTION: STBC 0x005962c0 _$E535
-// FUNCTION: STBC 0x005962d0 _$E540
-// FUNCTION: STBC 0x005962e0 _$E539
+// FUNCTION: STBC 0x005918d0 _$E390
+// FUNCTION: STBC 0x005918e0 _$E389
+// FUNCTION: STBC 0x00591b40 _$E394
+// FUNCTION: STBC 0x00591b50 _$E393
+// FUNCTION: STBC 0x00591ea0 _$E398
+// FUNCTION: STBC 0x00591eb0 _$E397
+// FUNCTION: STBC 0x00591ec0 _$E402
+// FUNCTION: STBC 0x00591ed0 _$E401
+// FUNCTION: STBC 0x00592520 _$E406
+// FUNCTION: STBC 0x00592530 _$E405
+// FUNCTION: STBC 0x00592540 _$E410
+// FUNCTION: STBC 0x00592550 _$E409
+// FUNCTION: STBC 0x00592560 _$E414
+// FUNCTION: STBC 0x00592570 _$E413
+// FUNCTION: STBC 0x00592660 _$E418
+// FUNCTION: STBC 0x00592670 _$E417
+// FUNCTION: STBC 0x005927c0 _$E422
+// FUNCTION: STBC 0x005927d0 _$E421
+// FUNCTION: STBC 0x00592bc0 _$E426
+// FUNCTION: STBC 0x00592bd0 _$E425
+// FUNCTION: STBC 0x00592be0 _$E204
+// FUNCTION: STBC 0x00592bf0 _$E203
+// FUNCTION: STBC 0x00592e70 _$E430
+// FUNCTION: STBC 0x00592e80 _$E429
+// FUNCTION: STBC 0x00593080 _$E209
+// FUNCTION: STBC 0x00593090 _$E208
+// FUNCTION: STBC 0x00593230 _$E434
+// FUNCTION: STBC 0x00593240 _$E433
+// FUNCTION: STBC 0x00593250 _$E438
+// FUNCTION: STBC 0x00593260 _$E437
+// FUNCTION: STBC 0x00593530 _$E292
+// FUNCTION: STBC 0x00593540 _$E291
+// FUNCTION: STBC 0x00593630 _$E442
+// FUNCTION: STBC 0x00593640 _$E441
+// FUNCTION: STBC 0x00593bf0 _$E214
+// FUNCTION: STBC 0x00593c00 _$E213
+// FUNCTION: STBC 0x00593e30 _$E446
+// FUNCTION: STBC 0x00593e40 _$E445
+// FUNCTION: STBC 0x00593f10 _$E450
+// FUNCTION: STBC 0x00593f20 _$E449
+// FUNCTION: STBC 0x00594000 _$E296
+// FUNCTION: STBC 0x00594010 _$E295
+// FUNCTION: STBC 0x005942b0 _$E220
+// FUNCTION: STBC 0x005942c0 _$E219
+// FUNCTION: STBC 0x00594680 _$E225
+// FUNCTION: STBC 0x00594690 _$E224
+// FUNCTION: STBC 0x00595290 _$E235
+// FUNCTION: STBC 0x005952a0 _$E234
+// FUNCTION: STBC 0x00595e50 _$E454
+// FUNCTION: STBC 0x00595e60 _$E453
+// FUNCTION: STBC 0x00595e70 _$E240
+// FUNCTION: STBC 0x00595e80 _$E239
+// FUNCTION: STBC 0x00595e90 _$E458
+// FUNCTION: STBC 0x00595ea0 _$E457
+// FUNCTION: STBC 0x00595eb0 _$E462
+// FUNCTION: STBC 0x00595ec0 _$E461
+// FUNCTION: STBC 0x00595ed0 _$E245
+// FUNCTION: STBC 0x00595ee0 _$E244
+// FUNCTION: STBC 0x00595ef0 _$E466
+// FUNCTION: STBC 0x00595f00 _$E465
+// FUNCTION: STBC 0x00595f10 _$E230
+// FUNCTION: STBC 0x00595f20 _$E229
+// FUNCTION: STBC 0x00595f30 _$E470
+// FUNCTION: STBC 0x00595f40 _$E469
+// FUNCTION: STBC 0x00595f50 _$E474
+// FUNCTION: STBC 0x00595f60 _$E473
+// FUNCTION: STBC 0x00595f70 _$E250
+// FUNCTION: STBC 0x00595f80 _$E249
+// FUNCTION: STBC 0x00595f90 _$E255
+// FUNCTION: STBC 0x00595fa0 _$E254
+// FUNCTION: STBC 0x00595fb0 _$E478
+// FUNCTION: STBC 0x00595fc0 _$E477
+// FUNCTION: STBC 0x00595fd0 _$E482
+// FUNCTION: STBC 0x00595fe0 _$E481
+// FUNCTION: STBC 0x00595ff0 _$E486
+// FUNCTION: STBC 0x00596000 _$E485
+// FUNCTION: STBC 0x00596010 _$E490
+// FUNCTION: STBC 0x00596020 _$E489
+// FUNCTION: STBC 0x00596030 _$E494
+// FUNCTION: STBC 0x00596040 _$E493
+// FUNCTION: STBC 0x00596050 _$E498
+// FUNCTION: STBC 0x00596060 _$E497
+// FUNCTION: STBC 0x00596070 _$E502
+// FUNCTION: STBC 0x00596080 _$E501
+// FUNCTION: STBC 0x00596090 _$E506
+// FUNCTION: STBC 0x005960a0 _$E505
+// FUNCTION: STBC 0x005960b0 _$E260
+// FUNCTION: STBC 0x005960c0 _$E259
+// FUNCTION: STBC 0x005960d0 _$E510
+// FUNCTION: STBC 0x005960e0 _$E509
+// FUNCTION: STBC 0x005960f0 _$E265
+// FUNCTION: STBC 0x00596100 _$E264
+// FUNCTION: STBC 0x00596110 _$E270
+// FUNCTION: STBC 0x00596120 _$E269
+// FUNCTION: STBC 0x00596290 _$E514
+// FUNCTION: STBC 0x005962a0 _$E513
+// FUNCTION: STBC 0x005962b0 _$E519
+// FUNCTION: STBC 0x005962c0 _$E518
+// FUNCTION: STBC 0x005962d0 _$E523
+// FUNCTION: STBC 0x005962e0 _$E522
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00590930 _$E546
-// FUNCTION: STBC 0x00590940 _$E542
-// FUNCTION: STBC 0x00590950 _$E545
-// FUNCTION: STBC 0x00590960 _$E543
+// FUNCTION: STBC 0x00590930 _$E529
+// FUNCTION: STBC 0x00590940 _$E525
+// FUNCTION: STBC 0x00590950 _$E528
+// FUNCTION: STBC 0x00590960 _$E526
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00596560 _$E557
-// FUNCTION: STBC 0x00596580 _$E556
+// FUNCTION: STBC 0x00596560 _$E540
+// FUNCTION: STBC 0x00596580 _$E539
 // DATA: STBC 0x0098dc38
 TGEventHandlerTable DamageableObject::classHandlers;
 
@@ -235,11 +235,7 @@ TGEventHandlerTable DamageableObject::classHandlers;
 float INFINITE_LIFE = FLT_MAX;
 
 // A dead object nearer than this to the camera (squared) is left alone.
-static const float KEEP_DEAD_OBJECT_DISTANCE_SQUARED = 90000.0f;
-
-// The damage radius per unit of collision force per unit of mass and point, in the unit's constants (retail
-// 0x893F28, a copy of 0.1 apart from the pooled literal) (invented name).
-static const float COLLISION_DAMAGE_RADIUS_SCALE = 0.1f;
+#define KEEP_DEAD_OBJECT_DISTANCE_SQUARED	90000.0f
 
 // DATA: STBC 0x008e5c1c
 bool DamageableObject::damageGeometryEnabled = true;
@@ -450,7 +446,7 @@ An object loaded by ID; only a multiplayer game gives it properties here.
 ================
 */
 // FUNCTION: STBC 0x00590ec0 ??0DamageableObject@@QAE@J@Z
-DamageableObject::DamageableObject( long id ) : PhysicsObjectClass( id ), lastTouchingIDs( 2 ), touchingIDs( 2 ), noCollisionIDs( 2 ), unknown1C8( 2 ) {
+DamageableObject::DamageableObject( long id ) : PhysicsObjectClass( id ), lastTouchingIDs( 2 ), touchingIDs( 2 ), noCollisionIDs( 2 ), voxelGrids( 2 ) {
 	InitObject();
 	if ( g_kUtopiaModule.IsMultiplayer() ) {
 		propertySet = new TGModelPropertySet;
@@ -515,7 +511,7 @@ An object showing a NetImmerse object.
 ================
 */
 // FUNCTION: STBC 0x00591200 ??0DamageableObject@@QAE@PAVNiAVObject@@@Z
-DamageableObject::DamageableObject( NiAVObject *object ) : PhysicsObjectClass( object ), lastTouchingIDs( 2 ), touchingIDs( 2 ), noCollisionIDs( 2 ), unknown1C8( 2 ) {
+DamageableObject::DamageableObject( NiAVObject *object ) : PhysicsObjectClass( object ), lastTouchingIDs( 2 ), touchingIDs( 2 ), noCollisionIDs( 2 ), voxelGrids( 2 ) {
 	InitObject();
 	propertySet = new TGModelPropertySet;
 }
@@ -528,7 +524,7 @@ An object showing a clone of the named model.
 ================
 */
 // FUNCTION: STBC 0x00591410 ??0DamageableObject@@QAE@PAD@Z
-DamageableObject::DamageableObject( char *modelName ) : lastTouchingIDs( 2 ), touchingIDs( 2 ), noCollisionIDs( 2 ), unknown1C8( 2 ) {
+DamageableObject::DamageableObject( char *modelName ) : lastTouchingIDs( 2 ), touchingIDs( 2 ), noCollisionIDs( 2 ), voxelGrids( 2 ) {
 	InitObject();
 	SetupModel( modelName );
 	propertySet = new TGModelPropertySet;
@@ -662,7 +658,7 @@ this object's centre, else a force pushes it away in a random direction.
 ================
 */
 // FUNCTION: STBC 0x00591ee0
-// DRAFT: left: retail's random vector takes its y from the first NiSymmetricRandom call and its x from the second (slots 0x10/0x14 swapped against ours) and spills the scaled y; the voxel count goes through ebp (grid's register) and the angular copies start at edx
+// PARKED: x87 operand order: one product of the random vector, where retail loads the radius first and multiplies by the first draw; the rest agrees
 void DamageableObject::BreakOffPiece( DamageVoxelGrid *grid, bool pushOut ) {
 	if ( GetContainingSet() == NULL ) {
 		return;
@@ -676,11 +672,7 @@ void DamageableObject::BreakOffPiece( DamageVoxelGrid *grid, bool pushOut ) {
 	float scale = GetNiObject()->GetScale();
 	NiNode *pieceNode = new NiNode;
 	pieceNode->SetTranslate( -grid->center * scale );
-	if ( scale > 0.0f ) {
-		pieceNode->SetScale( scale );
-	} else {
-		pieceNode->SetScale( -scale );
-	}
+	pieceNode->SetScale( scale );
 	piece->SetNiObject( pieceNode );
 	pieceNode->AttachChild( clone->GetModel(), false );
 
@@ -689,11 +681,12 @@ void DamageableObject::BreakOffPiece( DamageVoxelGrid *grid, bool pushOut ) {
 	piece->GetNode()->SetTranslate( piecePosition );
 	piece->GetNode()->SetRotate( GetNode()->GetRotate() );
 
-	float share = (float)grid->setCount / (float)damage->GetCellCount();
+	unsigned int count = grid->setCount;
+	float share = (float)count / (float)damage->GetCellCount();
 	piece->SetMass( share * mass );
 	piece->SetRotationalInertia( share * rotationalInertia );
 	piece->angularAxis = angularAxis;
-	piece->angularDirectionType = GetAngularDirectionType();
+	piece->angularDirectionType = angularDirectionType;
 	piece->angularSpeed = angularSpeed;
 	piece->isStatic = isStatic;
 	piece->SetDead();
@@ -710,7 +703,7 @@ void DamageableObject::BreakOffPiece( DamageVoxelGrid *grid, bool pushOut ) {
 
 	float radius = piece->GetWorldBound().radius;
 	if ( !pushOut ) {
-		NiPoint3 random = NiPoint3( NiSymmetricRandom(), NiSymmetricRandom(), NiSymmetricRandom() ) * radius;
+		NiPoint3 random( radius * NiSymmetricRandom(), radius * NiSymmetricRandom(), radius * NiSymmetricRandom() );
 		NiPoint3 direction = piecePosition - position;
 		direction += random;
 		direction.Unitize();
@@ -780,7 +773,6 @@ level or of the current one and of the one shown last.
 ================
 */
 // FUNCTION: STBC 0x00592680
-// PARKED: scratch registers: the no-LOD arm's vtable load and the all-levels loop's array base take edx and eax here, eax and edx in retail (two independent picks, not one rotation shift); every arm and loop spelling tried leaves them or loses more (cards)
 void DamageableObject::DamageRefresh( bool allLevels, bool ) {
 	if ( visibleDamage.GetSize() == 0 ) {
 		return;
@@ -789,12 +781,9 @@ void DamageableObject::DamageRefresh( bool allLevels, bool ) {
 	bool split = false;
 	if ( lod == NULL ) {
 		if ( RebuildDamage( visibleDamage.GetAt( 0 ), true, false ) ) {
-			DamageRefreshed();
+			split = true;
 		}
-		return;
-	}
-
-	if ( allLevels ) {
+	} else if ( allLevels ) {
 		for ( unsigned int i = 0; i < visibleDamage.GetSize(); i++ ) {
 			if ( RebuildDamage( visibleDamage.GetAt( i ), i == 0, false ) ) {
 				split = true;
@@ -1161,15 +1150,19 @@ its vertex colours; the model waits in clonedModel for RemoveClonedModel.
 ================
 */
 // FUNCTION: STBC 0x00593270
-// DRAFT: the clone NiPointer kept in memory in retail (its frame slot first, the reference increments loaded and stored), in a register here; frame slots of clone, scale and this differ
 void DamageableObject::AddClonedModel( void ) {
 	clonedModelCount++;
-	if ( niObject == NULL || clonedModel != NULL || clonedModelCount > 1 ) {
+	if ( niObject == NULL ) {
+		return;
+	}
+	if ( clonedModel != NULL ) {
+		return;
+	}
+	if ( clonedModelCount > 1 ) {
 		return;
 	}
 	NiPointer<NiAVObject> clone;
-	NiAVObject *object = niObject;		// NiDynamicCast evaluates its argument twice
-	NiLODNode *lod = NiDynamicCast( NiLODNode, object );
+	NiLODNode *lod = NiDynamicCast( NiLODNode, niObject );
 	float scale = 1.0f;
 	if ( lod != NULL ) {
 		int index = lod->GetIndex();
@@ -1183,24 +1176,19 @@ void DamageableObject::AddClonedModel( void ) {
 	}
 	if ( clone == NULL ) {
 		clone = (NiAVObject *)niObject->Clone();
-		if ( clone == NULL ) {
-			return;
-		}
 	}
-	UnshareTriShapeData( clone, true );
-	NiVertexColorProperty *vertexColor = new NiVertexColorProperty;
-	vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_AMB_DIFF );
-	vertexColor->SetLightingMode( NiVertexColorProperty::LIGHTING_E_A_D );
-	clone->AttachProperty( vertexColor );
-	clonedModel = GetNiObject();
-	if ( scale > 0.0f ) {
+	if ( clone != NULL ) {
+		UnshareTriShapeData( clone, true );
+		NiVertexColorProperty *vertexColor = new NiVertexColorProperty;
+		vertexColor->SetSourceMode( NiVertexColorProperty::SOURCE_AMB_DIFF );
+		vertexColor->SetLightingMode( NiVertexColorProperty::LIGHTING_E_A_D );
+		clone->AttachProperty( vertexColor );
+		clonedModel = GetNiObject();
 		clone->SetScale( scale );
-	} else {
-		clone->SetScale( -scale );
+		SetNiObject( clone );
+		clone->Update( UtopiaApp::GetApp()->GetGameTime() );
+		clone->UpdateEffects();
 	}
-	SetNiObject( clone );
-	clone->Update( UtopiaApp::GetApp()->GetGameTime() );
-	clone->UpdateEffects();
 }
 
 /*
@@ -1268,18 +1256,18 @@ its set.
 */
 // FUNCTION: STBC 0x005936f0
 void DamageableObject::ConvertToDeadHulk( TGStringEvent *event ) {
-	if ( GetContainingSet() != NULL ) {
+	if ( GetContainingSet() ) {
 		return;
 	}
 	DamageableObject *hulk = Cast( event->GetSource() );
-	if ( hulk == NULL ) {
+	if ( !hulk ) {
 		return;
 	}
 
 	char *setName = event->GetCString();
 	SetClass *set = g_kSetManager.GetSet( setName );
 	delete [] setName;
-	if ( set == NULL ) {
+	if ( !set ) {
 		TGEvent *deleteEvent = new TGEvent;
 		deleteEvent->SetEventType( ET_DELETE_OBJECT_PUBLIC );
 		deleteEvent->SetDestination( hulk );
@@ -1314,8 +1302,7 @@ void DamageableObject::ConvertToDeadHulk( TGStringEvent *event ) {
 		NiPoint3 newVelocity = velocity + sideways * drift;
 		hulk->SetVelocity( &newVelocity );
 		hulk->dead = true;
-		hulk->splashDamage = 0.0f;
-		hulk->splashDamageRadius = 1.0f;
+		hulk->SetSplashDamage( 0.0f, 1.0f );
 
 		hulk->lodModelName = lodModelName;
 		lodModelName = NULL;
@@ -1349,7 +1336,7 @@ take an equal share of it on each side first.
 ================
 */
 // FUNCTION: STBC 0x00593c10
-// PARKED: complete; retail passes the shield's new value through a frame slot (fstp, then push through eax: a 4-byte local ours lacks, frame 0x28 against 0x24), and the scratch and callee-saved picks around it follow; a named new value or shield -= share don't keep the slot
+// PARKED: one frame slot: retail keeps the shield's new value in a local (fstp, mov, push at 0x593DAF; frame 0x28 against 0x24); exact with any second use of that local that leaves no code (a dead test), which nothing shows
 void DamageableObject::ApplySplashDamage( float fraction ) {
 	if ( splashDamage <= 0.0f || splashDamageRadius <= 0.0f || containingSet == NULL ) {
 		return;
@@ -1360,8 +1347,7 @@ void DamageableObject::ApplySplashDamage( float fraction ) {
 	}
 
 	float radius = splashDamageRadius;
-	NiPoint3 position = GetWorldLocation();
-	ProximityManager::ObjectIterator *iterator = proximity->GetNearObjects( position, radius, false );
+	ProximityManager::ObjectIterator *iterator = proximity->GetNearObjects( GetWorldLocation(), radius, false );
 	while ( true ) {
 		ObjectClass *object = proximity->GetNextObject( iterator );
 		float damage = fraction * splashDamage;
@@ -1384,7 +1370,7 @@ void DamageableObject::ApplySplashDamage( float fraction ) {
 		if ( shields != NULL && shields->IsOn() && !shields->IsDisabled() ) {
 			for ( int i = 0; i < ShieldClass::NUM_SHIELDS; i++ ) {
 				float shield = shields->GetCurShields( i );
-				float share = damage * ( 1.0f / ShieldClass::NUM_SHIELDS );
+				float share = damage / ShieldClass::NUM_SHIELDS;
 				if ( shield < share ) {
 					share = shield;
 				}
@@ -1713,8 +1699,8 @@ force and the point of contact (the two farthest apart, for several).
 ================
 */
 // FUNCTION: STBC 0x00594840
-// DRAFT: frame: call set, EH states and frame size are retail's; retail keeps direction and first in separate slots and the GetState results, the walk's vectors and offset/b at other offsets (framemap), and loads the scale first in direction *= scale
 void DamageableObject::ApplyCollision( CollisionRecorder *recorder, DamageableObject *other, int index ) {
+	// MATCH-PENDING: R17, exact only with the two farthest points in one array (only the frame shows it: the walk's temporaries share no slot with them) and with the total mass and the second position named in locals
 	NiTList<NiPoint3 *> points( 2 );
 	if ( !recorder->GetPoints( &points, 2, this, other ) ) {
 		return;
@@ -1726,7 +1712,7 @@ void DamageableObject::ApplyCollision( CollisionRecorder *recorder, DamageableOb
 
 	CollisionState state = recorder->GetState( index );
 	CollisionState otherState = recorder->GetState( !index );
-	float totalMass = otherState.mass + state.mass;	// (name invented)
+	float totalMass = state.mass + otherState.mass;	// (name invented)
 	float share = ( 1.0f - state.mass / totalMass ) * 2.0f;
 
 	Force total;
@@ -1739,23 +1725,20 @@ void DamageableObject::ApplyCollision( CollisionRecorder *recorder, DamageableOb
 				distance = 0.01f;
 			}
 			float step = UtopiaApp::GetApp()->GetGameFrameStep();
-			float scale = ( GetRadius() + other->GetRadius() ) * step / distance * 0.25f;
-			direction *= scale;
+			direction *= ( GetRadius() + other->GetRadius() ) * step / distance * 0.25f;
 			direction *= share / (float)points.GetSize();
 
-			for ( NiTListIterator pos = points.GetHeadPos(); pos; pos = points.GetNextPos( pos ) ) {
+			for ( NiTListIterator pos = points.GetHeadPos(); pos != 0; pos = points.GetNextPos( pos ) ) {
 				NiPoint3 *point = points.Get( pos );
 				total += Force( *point, direction * GetMass(), NiPoint3::ZERO );
 			}
 		}
 	} else {
 		NiTListIterator pos = points.GetHeadPos();
-		while ( pos ) {
+		while ( pos != 0 ) {
 			NiPoint3 *point = points.GetNext( pos );
-			NiPoint3 offset = *point - GetWorldLocation();
-			NiPoint3 velocity = offset.Cross( state.angularVelocity ) + state.velocity;
-			NiPoint3 otherOffset = *point - GetWorldLocation();
-			NiPoint3 otherVelocity = otherOffset.Cross( otherState.angularVelocity ) + otherState.velocity;
+			NiPoint3 velocity = state.velocity + ( *point - GetWorldLocation() ).Cross( state.angularVelocity );
+			NiPoint3 otherVelocity = otherState.velocity + ( *point - GetWorldLocation() ).Cross( otherState.angularVelocity );
 			NiPoint3 relative = otherVelocity - velocity;
 
 			Force force;
@@ -1766,8 +1749,7 @@ void DamageableObject::ApplyCollision( CollisionRecorder *recorder, DamageableOb
 		}
 	}
 
-	NiPoint3 totalForce = total.GetForce();
-	float magnitude = totalForce.Length();
+	float magnitude = total.GetForce().Length();
 	CollisionEvent *event = new CollisionEvent;
 	event->SetEventType( ET_OBJECT_COLLISION );
 	event->SetSource( other );
@@ -1779,26 +1761,27 @@ void DamageableObject::ApplyCollision( CollisionRecorder *recorder, DamageableOb
 		// the two points farthest apart
 		NiTListIterator pos = points.GetHeadPos();
 		NiTListIterator next = points.GetNextPos( pos );
-		NiPoint3 first = *points.Get( pos );
-		NiPoint3 second = *points.Get( next );
-		float farthest = ( first - second ).SqrLength();
-		while ( pos ) {
+		NiPoint3 ends[2];
+		ends[0] = *points.Get( pos );
+		ends[1] = *points.Get( next );
+		float farthest = ( ends[0] - ends[1] ).SqrLength();
+		while ( pos != 0 ) {
 			NiPoint3 a = *points.Get( pos );
 			NiTListIterator inner = points.GetNextPos( pos );
-			while ( inner ) {
+			while ( inner != 0 ) {
 				NiPoint3 b = *points.Get( inner );
 				float distance = ( b - a ).SqrLength();
 				if ( distance > farthest ) {
-					first = a;
-					second = b;
+					ends[0] = a;
+					ends[1] = b;
 					farthest = distance;
 				}
 				inner = points.GetNextPos( inner );
 			}
 			pos = points.GetNextPos( pos );
 		}
-		event->AddPoint( first );
-		event->AddPoint( second );
+		event->AddPoint( ends[0] );
+		event->AddPoint( ends[1] );
 	}
 	g_kEventManager.AddEvent( event );
 	ApplyForce( &total );
@@ -1825,13 +1808,21 @@ of at most 0.5.
 ================
 */
 // FUNCTION: STBC 0x005952d0
-// PARKED: x87 schedule: retail pops the mass right after the first divide and compares the radius still on the stack (fst; fcomp), this build pops the mass after storing the radius and reloads it
 void DamageableObject::AddCollisionDamage( TGEvent *event ) {
 	CollisionEvent *collision = (CollisionEvent *)event;
+	float force = collision->GetCollisionForce();
 	float mass = GetMass();
-	float radius = collision->GetCollisionForce() / mass / collision->GetNumPoints() * COLLISION_DAMAGE_RADIUS_SCALE + 0.1f;
-	if ( radius > 0.5f ) {
-		radius = 0.5f;
+	float acceleration = force / mass;
+	float strength = acceleration / collision->GetNumPoints();
+	// The radius grows from the least to the most as the strength reaches 4.
+	// MATCH-PENDING: R17, the two radii as locals and the 4: retail's factor (0x893F28) is a constant the compiler folded,
+	// neither a literal 0.1 nor a reciprocal, but only its address shows it; the steps before are retail's own (it ends
+	// the quotient's statement at 0x5952FF and pops the mass at 0x595305)
+	float minRadius = 0.1f;
+	float maxRadius = 0.5f;
+	float radius = minRadius + ( maxRadius - minRadius ) * strength / 4.0f;
+	if ( radius > maxRadius ) {
+		radius = maxRadius;
 	}
 
 	for ( int i = 0; i < collision->GetNumPoints(); i++ ) {

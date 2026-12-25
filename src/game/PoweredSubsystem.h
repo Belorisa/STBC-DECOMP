@@ -88,10 +88,10 @@ public:
 	// fld/fstp, which needs a second copy level here; an inner inline, a named
 	// local or a value wrapper give the same code, so its spelling is unknown.
 	float			GetPowerPercentageWanted( void ) { float percentage = powerPercentageWanted; return percentage; }
-	// The two named locals are (invented): ImpulseEngineSubsystem::Update copies
-	// the percentage through fld/fstp into its spill before each call, which
-	// needs two copy levels here (one gives integer moves); the spelling is unknown.
-	float			GetPowerPercentage( void ) { float percentage = powerPercentage; float value = percentage; return value; }
+	// The parentheses are (invented): ImpulseEngineSubsystem::Update copies the
+	// percentage through fld/fstp into its spill before each call (0x561190),
+	// where a plain return or a single named local gives integer moves.
+	float			GetPowerPercentage( void ) { return ( powerPercentage ); }
 	float			GetNormalPowerPercentage( void ) { return normalPowerPercentage; }
 	bool			IsOn( void ) { return on; }
 	void			Turn( int on_ ) { if ( on_ ) { TurnOn(); } else { TurnOff(); } }

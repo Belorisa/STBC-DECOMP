@@ -250,11 +250,11 @@ alpha. The rows may be stored bottom up and interleaved.
 ================
 */
 // FUNCTION: STBC 0x824C70
-// PARKED: frame and registers: the call set is retail's (ReadHeader, GetMapEntry and GetPixelRGBA expanded, 9 byte reads and GetPixel24 out of line); retail's frame has one more 4-byte slot and stores trueRow and baseRow in each branch, but initialising them per branch costs 8 tuples and the budget at GetPixel24 allows 2 more
 bool NiReadTGA( NiFile &file, NiRawImageData *image ) {
+	// MATCH-PENDING: R17, ReadHeader is invented (user's ruling of 2026-11-22: undecided): only the inline budget shows it, netpbm's readtga() reads the header at this level
 	NiTGAHeader header;
 	bool alpha;
-	int row, col;
+	int row, col, realRow, trueRow, baseRow;
 
 	ReadHeader( file, &header );
 
@@ -327,11 +327,11 @@ bool NiReadTGA( NiFile &file, NiRawImageData *image ) {
 		return false;
 	}
 
-	int trueRow = 0;
-	int baseRow = 0;
 	if ( alpha ) {
+		trueRow = 0;
+		baseRow = 0;
 		for ( row = 0; row < rows; row++ ) {
-			int realRow = trueRow;
+			realRow = trueRow;
 			if ( header.originTop == 0 ) {
 				realRow = rows - realRow - 1;
 			}
@@ -350,8 +350,10 @@ bool NiReadTGA( NiFile &file, NiRawImageData *image ) {
 			}
 		}
 	} else {
+		trueRow = 0;
+		baseRow = 0;
 		for ( row = 0; row < rows; row++ ) {
-			int realRow = trueRow;
+			realRow = trueRow;
 			if ( header.originTop == 0 ) {
 				realRow = rows - realRow - 1;
 			}

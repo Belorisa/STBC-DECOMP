@@ -16,8 +16,8 @@
 // FUNCTION: STBC 0x006e3ec0 _$E35
 // FUNCTION: STBC 0x006e3ed0 _$E37
 // FUNCTION: STBC 0x006e3ee0 _$E36
-// FUNCTION: STBC 0x006e7c20 _$E459
-// FUNCTION: STBC 0x006e7c40 _$E458
+// FUNCTION: STBC 0x006e7c20 _$E458
+// FUNCTION: STBC 0x006e7c40 _$E457
 #include <iostream>
 #include <math.h>
 #include <string.h>
@@ -70,114 +70,114 @@
 // FUNCTION: STBC 0x006e4080 _$E219
 // FUNCTION: STBC 0x006e4090 _$E227
 // FUNCTION: STBC 0x006e40a0 _$E226
-// FUNCTION: STBC 0x006e40b0 _$E289
-// FUNCTION: STBC 0x006e40c0 _$E288
-// FUNCTION: STBC 0x006e40d0 _$E293
-// FUNCTION: STBC 0x006e40e0 _$E292
+// FUNCTION: STBC 0x006e40b0 _$E288
+// FUNCTION: STBC 0x006e40c0 _$E287
+// FUNCTION: STBC 0x006e40d0 _$E292
+// FUNCTION: STBC 0x006e40e0 _$E291
 // FUNCTION: STBC 0x006e40f0 _$E138
 // FUNCTION: STBC 0x006e4100 _$E137
-// FUNCTION: STBC 0x006e4110 _$E278
-// FUNCTION: STBC 0x006e4120 _$E277
-// FUNCTION: STBC 0x006e4130 _$E282
-// FUNCTION: STBC 0x006e4140 _$E281
-// FUNCTION: STBC 0x006e4150 _$E305
-// FUNCTION: STBC 0x006e4160 _$E304
-// FUNCTION: STBC 0x006e4170 _$E312
-// FUNCTION: STBC 0x006e4180 _$E311
-// FUNCTION: STBC 0x006e4190 _$E352
-// FUNCTION: STBC 0x006e41a0 _$E351
-// FUNCTION: STBC 0x006e41b0 _$E358
-// FUNCTION: STBC 0x006e41c0 _$E357
-// FUNCTION: STBC 0x006e41d0 _$E297
-// FUNCTION: STBC 0x006e41e0 _$E296
-// FUNCTION: STBC 0x006e41f0 _$E301
-// FUNCTION: STBC 0x006e4200 _$E300
-// FUNCTION: STBC 0x006e4210 _$E316
-// FUNCTION: STBC 0x006e4220 _$E315
-// FUNCTION: STBC 0x006e4230 _$E320
-// FUNCTION: STBC 0x006e4240 _$E319
-// FUNCTION: STBC 0x006e4250 _$E324
-// FUNCTION: STBC 0x006e4260 _$E323
-// FUNCTION: STBC 0x006e4270 _$E328
-// FUNCTION: STBC 0x006e4280 _$E327
-// FUNCTION: STBC 0x006e4290 _$E332
-// FUNCTION: STBC 0x006e42a0 _$E331
-// FUNCTION: STBC 0x006e42b0 _$E336
-// FUNCTION: STBC 0x006e42c0 _$E335
-// FUNCTION: STBC 0x006e42d0 _$E340
-// FUNCTION: STBC 0x006e42e0 _$E339
-// FUNCTION: STBC 0x006e42f0 _$E344
-// FUNCTION: STBC 0x006e4300 _$E343
+// FUNCTION: STBC 0x006e4110 _$E277
+// FUNCTION: STBC 0x006e4120 _$E276
+// FUNCTION: STBC 0x006e4130 _$E281
+// FUNCTION: STBC 0x006e4140 _$E280
+// FUNCTION: STBC 0x006e4150 _$E304
+// FUNCTION: STBC 0x006e4160 _$E303
+// FUNCTION: STBC 0x006e4170 _$E311
+// FUNCTION: STBC 0x006e4180 _$E310
+// FUNCTION: STBC 0x006e4190 _$E351
+// FUNCTION: STBC 0x006e41a0 _$E350
+// FUNCTION: STBC 0x006e41b0 _$E357
+// FUNCTION: STBC 0x006e41c0 _$E356
+// FUNCTION: STBC 0x006e41d0 _$E296
+// FUNCTION: STBC 0x006e41e0 _$E295
+// FUNCTION: STBC 0x006e41f0 _$E300
+// FUNCTION: STBC 0x006e4200 _$E299
+// FUNCTION: STBC 0x006e4210 _$E315
+// FUNCTION: STBC 0x006e4220 _$E314
+// FUNCTION: STBC 0x006e4230 _$E319
+// FUNCTION: STBC 0x006e4240 _$E318
+// FUNCTION: STBC 0x006e4250 _$E323
+// FUNCTION: STBC 0x006e4260 _$E322
+// FUNCTION: STBC 0x006e4270 _$E327
+// FUNCTION: STBC 0x006e4280 _$E326
+// FUNCTION: STBC 0x006e4290 _$E331
+// FUNCTION: STBC 0x006e42a0 _$E330
+// FUNCTION: STBC 0x006e42b0 _$E335
+// FUNCTION: STBC 0x006e42c0 _$E334
+// FUNCTION: STBC 0x006e42d0 _$E339
+// FUNCTION: STBC 0x006e42e0 _$E338
+// FUNCTION: STBC 0x006e42f0 _$E343
+// FUNCTION: STBC 0x006e4300 _$E342
 // FUNCTION: STBC 0x006e4310 _$E143
 // FUNCTION: STBC 0x006e4320 _$E142
-// FUNCTION: STBC 0x006e4330 _$E348
-// FUNCTION: STBC 0x006e4340 _$E347
+// FUNCTION: STBC 0x006e4330 _$E347
+// FUNCTION: STBC 0x006e4340 _$E346
 // FUNCTION: STBC 0x006e4350 _$E148
 // FUNCTION: STBC 0x006e4360 _$E147
-// FUNCTION: STBC 0x006e4370 _$E362
-// FUNCTION: STBC 0x006e4380 _$E361
-// FUNCTION: STBC 0x006e4390 _$E366
-// FUNCTION: STBC 0x006e43a0 _$E365
-// FUNCTION: STBC 0x006e43b0 _$E370
-// FUNCTION: STBC 0x006e43c0 _$E369
-// FUNCTION: STBC 0x006e43d0 _$E374
-// FUNCTION: STBC 0x006e43e0 _$E373
+// FUNCTION: STBC 0x006e4370 _$E361
+// FUNCTION: STBC 0x006e4380 _$E360
+// FUNCTION: STBC 0x006e4390 _$E365
+// FUNCTION: STBC 0x006e43a0 _$E364
+// FUNCTION: STBC 0x006e43b0 _$E369
+// FUNCTION: STBC 0x006e43c0 _$E368
+// FUNCTION: STBC 0x006e43d0 _$E373
+// FUNCTION: STBC 0x006e43e0 _$E372
 // FUNCTION: STBC 0x006e43f0 _$E153
 // FUNCTION: STBC 0x006e4400 _$E152
-// FUNCTION: STBC 0x006e4410 _$E378
-// FUNCTION: STBC 0x006e4420 _$E377
-// FUNCTION: STBC 0x006e4430 _$E382
-// FUNCTION: STBC 0x006e4440 _$E381
-// FUNCTION: STBC 0x006e4450 _$E386
-// FUNCTION: STBC 0x006e4460 _$E385
+// FUNCTION: STBC 0x006e4410 _$E377
+// FUNCTION: STBC 0x006e4420 _$E376
+// FUNCTION: STBC 0x006e4430 _$E381
+// FUNCTION: STBC 0x006e4440 _$E380
+// FUNCTION: STBC 0x006e4450 _$E385
+// FUNCTION: STBC 0x006e4460 _$E384
 // FUNCTION: STBC 0x006e4470 _$E159
 // FUNCTION: STBC 0x006e4480 _$E158
 // FUNCTION: STBC 0x006e4490 _$E164
 // FUNCTION: STBC 0x006e44a0 _$E163
 // FUNCTION: STBC 0x006e44b0 _$E174
 // FUNCTION: STBC 0x006e44c0 _$E173
-// FUNCTION: STBC 0x006e44d0 _$E390
-// FUNCTION: STBC 0x006e44e0 _$E389
+// FUNCTION: STBC 0x006e44d0 _$E389
+// FUNCTION: STBC 0x006e44e0 _$E388
 // FUNCTION: STBC 0x006e44f0 _$E179
 // FUNCTION: STBC 0x006e4500 _$E178
-// FUNCTION: STBC 0x006e4510 _$E394
-// FUNCTION: STBC 0x006e4520 _$E393
-// FUNCTION: STBC 0x006e4530 _$E398
-// FUNCTION: STBC 0x006e4540 _$E397
+// FUNCTION: STBC 0x006e4510 _$E393
+// FUNCTION: STBC 0x006e4520 _$E392
+// FUNCTION: STBC 0x006e4530 _$E397
+// FUNCTION: STBC 0x006e4540 _$E396
 // FUNCTION: STBC 0x006e4550 _$E184
 // FUNCTION: STBC 0x006e4560 _$E183
-// FUNCTION: STBC 0x006e4570 _$E402
-// FUNCTION: STBC 0x006e4580 _$E401
+// FUNCTION: STBC 0x006e4570 _$E401
+// FUNCTION: STBC 0x006e4580 _$E400
 // FUNCTION: STBC 0x006e4590 _$E169
 // FUNCTION: STBC 0x006e45a0 _$E168
-// FUNCTION: STBC 0x006e45b0 _$E406
-// FUNCTION: STBC 0x006e45c0 _$E405
-// FUNCTION: STBC 0x006e45d0 _$E410
-// FUNCTION: STBC 0x006e45e0 _$E409
+// FUNCTION: STBC 0x006e45b0 _$E405
+// FUNCTION: STBC 0x006e45c0 _$E404
+// FUNCTION: STBC 0x006e45d0 _$E409
+// FUNCTION: STBC 0x006e45e0 _$E408
 // FUNCTION: STBC 0x006e45f0 _$E189
 // FUNCTION: STBC 0x006e4600 _$E188
 // FUNCTION: STBC 0x006e4610 _$E194
 // FUNCTION: STBC 0x006e4620 _$E193
-// FUNCTION: STBC 0x006e4630 _$E414
-// FUNCTION: STBC 0x006e4640 _$E413
-// FUNCTION: STBC 0x006e4650 _$E418
-// FUNCTION: STBC 0x006e4660 _$E417
-// FUNCTION: STBC 0x006e4670 _$E422
-// FUNCTION: STBC 0x006e4680 _$E421
-// FUNCTION: STBC 0x006e4690 _$E426
-// FUNCTION: STBC 0x006e46a0 _$E425
-// FUNCTION: STBC 0x006e46b0 _$E430
-// FUNCTION: STBC 0x006e46c0 _$E429
-// FUNCTION: STBC 0x006e46d0 _$E434
-// FUNCTION: STBC 0x006e46e0 _$E433
-// FUNCTION: STBC 0x006e46f0 _$E438
-// FUNCTION: STBC 0x006e4700 _$E437
-// FUNCTION: STBC 0x006e4710 _$E442
-// FUNCTION: STBC 0x006e4720 _$E441
+// FUNCTION: STBC 0x006e4630 _$E413
+// FUNCTION: STBC 0x006e4640 _$E412
+// FUNCTION: STBC 0x006e4650 _$E417
+// FUNCTION: STBC 0x006e4660 _$E416
+// FUNCTION: STBC 0x006e4670 _$E421
+// FUNCTION: STBC 0x006e4680 _$E420
+// FUNCTION: STBC 0x006e4690 _$E425
+// FUNCTION: STBC 0x006e46a0 _$E424
+// FUNCTION: STBC 0x006e46b0 _$E429
+// FUNCTION: STBC 0x006e46c0 _$E428
+// FUNCTION: STBC 0x006e46d0 _$E433
+// FUNCTION: STBC 0x006e46e0 _$E432
+// FUNCTION: STBC 0x006e46f0 _$E437
+// FUNCTION: STBC 0x006e4700 _$E436
+// FUNCTION: STBC 0x006e4710 _$E441
+// FUNCTION: STBC 0x006e4720 _$E440
 // FUNCTION: STBC 0x006e4730 _$E199
 // FUNCTION: STBC 0x006e4740 _$E198
-// FUNCTION: STBC 0x006e4750 _$E446
-// FUNCTION: STBC 0x006e4760 _$E445
+// FUNCTION: STBC 0x006e4750 _$E445
+// FUNCTION: STBC 0x006e4760 _$E444
 // FUNCTION: STBC 0x006e4770 _$E204
 // FUNCTION: STBC 0x006e4780 _$E203
 // FUNCTION: STBC 0x006e4790 _$E209
@@ -185,12 +185,14 @@
 
 // A quarter turn: a cursor move follows a sine over it, fast at the start
 // and slowing to a stop.
-#define HALF_PI		( 3.1415927f / 2.0 )
+// The pi is a float step below the nearest one: retail's constant (0x896178) is
+// exactly half of 3.1415925f, not of 3.1415927f.
+#define HALF_PI		( 3.1415925f / 2.0 )
 
-// FUNCTION: STBC 0x006e47b0 _$E451
-// FUNCTION: STBC 0x006e47c0 _$E448
-// FUNCTION: STBC 0x006e47d0 _$E450
-// FUNCTION: STBC 0x006e47e0 _$E449
+// FUNCTION: STBC 0x006e47b0 _$E450
+// FUNCTION: STBC 0x006e47c0 _$E447
+// FUNCTION: STBC 0x006e47d0 _$E449
+// FUNCTION: STBC 0x006e47e0 _$E448
 // DATA: STBC 0x009992f0
 TGInputManager g_kInputManager;
 
@@ -1009,7 +1011,7 @@ posts each gamepad axis, hat direction and button that changed.
 ================
 */
 // FUNCTION: STBC 0x006e6430
-// DRAFT: retail tests the gamepad index against TGINPUT_GAMEPADS again when TGGamepad::Poll fails; the frame is 4 bytes larger and the event loop picks other registers
+// PARKED: control-flow, one block's place: retail lays the mouse loop's failed Acquire (count = 0) at 0x6E68EF, behind the first case of the event switch, where ours keeps it right after the loop; every other instruction is retail's
 void TGInputManager::Poll( void ) {
 	DWORD count = 0;
 	HRESULT result;
@@ -1121,48 +1123,47 @@ void TGInputManager::Poll( void ) {
 			float width = (float)NiApplication::application->GetAppWindow()->GetWidth();
 			float height = (float)NiApplication::application->GetAppWindow()->GetHeight();
 			for ( i = 0; i < count; i++ ) {
-				DIDEVICEOBJECTDATA *event = &events[i];
 				float delta;
-				switch ( event->dwOfs ) {
+				switch ( events[i].dwOfs ) {
 					case DIMOFS_X:
-						delta = (int)event->dwData / width;
+						delta = (int)events[i].dwData / width;
 						MouseEvent( 0, delta, 0, KS_MOVE_DELTA );
 						mouseDelta.x += delta;
 						break;
 					case DIMOFS_Y:
-						delta = (int)event->dwData / height;
+						delta = (int)events[i].dwData / height;
 						MouseEvent( 0, 0, delta, KS_MOVE_DELTA );
 						mouseDelta.y += delta;
 						break;
 					case DIMOFS_Z:
-						if ( (int)event->dwData > 0 ) {
+						if ( (int)events[i].dwData > 0 ) {
 							KeyEvent( KEY_MOUSE_WHEEL_UP, 0, KS_DOWN );
 							KeyEvent( KEY_MOUSE_WHEEL_UP, 0, KS_UP );
 							KeyEvent( KEY_MOUSE_WHEEL_UP, 0, KS_RELEASED );
-						} else if ( (int)event->dwData < 0 ) {
+						} else if ( (int)events[i].dwData < 0 ) {
 							KeyEvent( KEY_MOUSE_WHEEL_DOWN, 0, KS_DOWN );
 							KeyEvent( KEY_MOUSE_WHEEL_DOWN, 0, KS_UP );
 							KeyEvent( KEY_MOUSE_WHEEL_DOWN, 0, KS_RELEASED );
 						}
 						break;
 					case DIMOFS_BUTTON0:
-						if ( ( event->dwData & 0x80 ) && !mouseButtonsDown[MOUSE_BUTTON_LEFT] ) {
+						if ( ( events[i].dwData & 0x80 ) && !mouseButtonsDown[MOUSE_BUTTON_LEFT] ) {
 							MouseEvent( TG_LMBUTTON, cursor.x, cursor.y, KS_DOWN );
-						} else if ( !( event->dwData & 0x80 ) && mouseButtonsDown[MOUSE_BUTTON_LEFT] ) {
+						} else if ( !( events[i].dwData & 0x80 ) && mouseButtonsDown[MOUSE_BUTTON_LEFT] ) {
 							MouseEvent( TG_LMBUTTON, cursor.x, cursor.y, KS_UP );
 						}
 						break;
 					case DIMOFS_BUTTON2:
-						if ( ( event->dwData & 0x80 ) && !mouseButtonsDown[MOUSE_BUTTON_MIDDLE] ) {
+						if ( ( events[i].dwData & 0x80 ) && !mouseButtonsDown[MOUSE_BUTTON_MIDDLE] ) {
 							MouseEvent( TG_CMBUTTON, cursor.x, cursor.y, KS_DOWN );
-						} else if ( !( event->dwData & 0x80 ) && mouseButtonsDown[MOUSE_BUTTON_MIDDLE] ) {
+						} else if ( !( events[i].dwData & 0x80 ) && mouseButtonsDown[MOUSE_BUTTON_MIDDLE] ) {
 							MouseEvent( TG_CMBUTTON, cursor.x, cursor.y, KS_UP );
 						}
 						break;
 					case DIMOFS_BUTTON1:
-						if ( ( event->dwData & 0x80 ) && !mouseButtonsDown[MOUSE_BUTTON_RIGHT] ) {
+						if ( ( events[i].dwData & 0x80 ) && !mouseButtonsDown[MOUSE_BUTTON_RIGHT] ) {
 							MouseEvent( TG_RMBUTTON, cursor.x, cursor.y, KS_DOWN );
-						} else if ( !( event->dwData & 0x80 ) && mouseButtonsDown[MOUSE_BUTTON_RIGHT] ) {
+						} else if ( !( events[i].dwData & 0x80 ) && mouseButtonsDown[MOUSE_BUTTON_RIGHT] ) {
 							MouseEvent( TG_RMBUTTON, cursor.x, cursor.y, KS_UP );
 						}
 						break;
@@ -1194,7 +1195,8 @@ void TGInputManager::Poll( void ) {
 			if ( pad == NULL ) {
 				continue;
 			}
-			if ( !pad->Poll() ) {
+			// BUG: redundant: tests the loop's own bound again (0x6E6B70)
+			if ( !pad->Poll() && gamepad < TGINPUT_GAMEPADS ) {
 				continue;
 			}
 			const TGGamepadState *state = pad->GetState();
@@ -1254,22 +1256,21 @@ void TGInputManager::Poll( void ) {
 				}
 			}
 			if ( state->maximums[GAMEPAD_AXIS_POV] != 0 ) {
-				float pov;
 				if ( (float)state->values[GAMEPAD_AXIS_POV] != -1.0f ) {
-					pov = (float)state->values[GAMEPAD_AXIS_POV]
+					value = (float)state->values[GAMEPAD_AXIS_POV]
 						/ ( state->maximums[GAMEPAD_AXIS_POV] - state->minimums[GAMEPAD_AXIS_POV] + 1.0f );
 				} else {
-					pov = -1.0f;
+					value = -1.0f;
 				}
-				if ( pov != lastPov[gamepad] ) {
-					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV, pov, GAMEPAD_STATE_AXIS );
-					lastPov[gamepad] = pov;
+				if ( value != lastPov[gamepad] ) {
+					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV, value, GAMEPAD_STATE_AXIS );
+					lastPov[gamepad] = value;
 				}
 
 				// The hat's eighth of a turn, and from it the directions held:
 				// up, right, down, left.
-				int octant = (int)( pov * 8.0f );
 				int directions = 0;
+				int octant = (int)( value * 8.0f );
 				if ( octant == 7 || octant == 0 || octant == 1 ) {
 					directions = 1;
 				}
@@ -1283,31 +1284,32 @@ void TGInputManager::Poll( void ) {
 					directions |= 8;
 				}
 				if ( !( lastPovDirections[gamepad] & 1 ) && ( directions & 1 ) ) {
-					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV_UP, pov, KS_DOWN );
+					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV_UP, value, KS_DOWN );
 				} else if ( ( lastPovDirections[gamepad] & 1 ) && !( directions & 1 ) ) {
-					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV_UP, pov, KS_UP );
+					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV_UP, value, KS_UP );
 				}
 				if ( !( lastPovDirections[gamepad] & 2 ) && ( directions & 2 ) ) {
-					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV_RIGHT, pov, KS_DOWN );
+					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV_RIGHT, value, KS_DOWN );
 				} else if ( ( lastPovDirections[gamepad] & 2 ) && !( directions & 2 ) ) {
-					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV_RIGHT, pov, KS_UP );
+					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV_RIGHT, value, KS_UP );
 				}
 				if ( !( lastPovDirections[gamepad] & 4 ) && ( directions & 4 ) ) {
-					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV_DOWN, pov, KS_DOWN );
+					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV_DOWN, value, KS_DOWN );
 				} else if ( ( lastPovDirections[gamepad] & 4 ) && !( directions & 4 ) ) {
-					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV_DOWN, pov, KS_UP );
+					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV_DOWN, value, KS_UP );
 				}
 				if ( !( lastPovDirections[gamepad] & 8 ) && ( directions & 8 ) ) {
-					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV_LEFT, pov, KS_DOWN );
+					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV_LEFT, value, KS_DOWN );
 				} else if ( ( lastPovDirections[gamepad] & 8 ) && !( directions & 8 ) ) {
-					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV_LEFT, pov, KS_UP );
+					GamepadEvent( gamepad + 2, GAMEPAD_CONTROL_POV_LEFT, value, KS_UP );
 				}
 				lastPovDirections[gamepad] = directions;
 			}
 
 			for ( int button = 0; button < TGGAMEPAD_MAX_BUTTONS; button++ ) {
 				unsigned int bit = 1 << button;
-				float buttonValue = state->buttonStates[button < TGGAMEPAD_MAX_BUTTONS ? button : TGGAMEPAD_MAX_BUTTONS] * ( 1.0f / 255.0f );
+				int index = button < TGGAMEPAD_MAX_BUTTONS ? button : TGGAMEPAD_MAX_BUTTONS;
+				float buttonValue = state->buttonStates[index] * ( 1.0f / 255.0f );
 				if ( ( buttons & bit ) && gamepadButtonValues[gamepad][button] != buttonValue ) {
 					GamepadEvent( gamepad + 2, button, buttonValue, KS_DOWN );
 				} else if ( ( lastButtons[gamepad] & bit ) && !( buttons & bit ) ) {
@@ -1406,7 +1408,6 @@ there is one, hears of it.
 ================
 */
 // FUNCTION: STBC 0x006e71c0
-// PARKED: x87 schedule: retail copies moveStart (the left operand of operator+) before the distance's subtraction and keeps its x on the FPU stack; a start local, distance * fraction + moveStart, += and one expression all score lower
 void TGInputManager::UpdateMouseCursorMove( void ) {
 	if ( moveDuration == 0.0f ) {
 		return;
@@ -1419,11 +1420,13 @@ void TGInputManager::UpdateMouseCursorMove( void ) {
 	if ( moveElapsed > moveDuration ) {
 		moveElapsed = moveDuration;
 	}
-	float duration = moveDuration;
+	NiPoint2 position = moveStart;
 	NiPoint2 distance = moveEnd - moveStart;
 	float fraction = sin( moveElapsed / moveDuration * HALF_PI );
+	position += distance * fraction;
+
+	float duration = moveDuration;
 	moveDuration = 0.0f;
-	NiPoint2 position = moveStart + distance * fraction;
 	MouseEvent( 0, position.x, position.y, 0 );
 	moveDuration = duration;
 

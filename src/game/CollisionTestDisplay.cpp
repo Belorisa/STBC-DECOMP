@@ -210,13 +210,9 @@ static NiPointer<NiNode>	testDisplayRoot;	// invented name: the node the tested 
 // DATA: STBC 0x0098d5c8
 static int	trianglesSplit;		// invented name: the triangles the current test of two sides split
 
-// A triangle of a shape's model-space vertices (invented name).
-struct ShapeTriangle {
-	NiPoint3 *	corner[3];
-};
-
 static NiPointer<NiTriShape>	CreateBoxShape( const NiBox &box );
-bool						TestTriangle( NiTriShape *shape, const ShapeTriangle *triangle, DamageableObject *object, Damage *damage, CollisionRecorder *recorder );
+// triangle: the three model-space vertices of a shape's triangle
+bool						TestTriangle( NiTriShape *shape, NiPoint3 **triangle, DamageableObject *object, Damage *damage, CollisionRecorder *recorder );
 
 // DATA: STBC 0x0098d674
 static int	pointsTested;		// invented name: the points the current test of two sides tried
@@ -420,12 +416,12 @@ bool DamageCollisionTest::TestTriangles( DamageableObject *modelObject, OBBFores
 				if ( callback != NULL ) {
 					callback->Preprocess( list->shape, triangle, &corners[0], &corners[1], &corners[2], &piece );
 				}
-				ShapeTriangle points;
-				points.corner[0] = &vertices[corners[0]];
-				points.corner[1] = &vertices[corners[1]];
-				points.corner[2] = &vertices[corners[2]];
-				if ( points.corner[0] != NULL ) {
-					hit |= TestTriangle( list->shape, &points, modelObject, damage, recorder );
+				NiPoint3 *points[3];
+				points[0] = &vertices[corners[0]];
+				points[1] = &vertices[corners[1]];
+				points[2] = &vertices[corners[2]];
+				if ( points[0] != NULL ) {
+					hit |= TestTriangle( list->shape, points, modelObject, damage, recorder );
 				}
 			}
 		}
@@ -502,15 +498,15 @@ maxEdgeLength (invented name).
 ================
 */
 // FUNCTION: STBC 0x00589270
-bool IsTriangleLarge( const ShapeTriangle *triangle, float scale ) {
+bool IsTriangleLarge( NiPoint3 **triangle, float scale ) {
 	float limit = maxEdgeLengthSquared / ( scale * scale );
-	if ( ( *triangle->corner[1] - *triangle->corner[0] ).SqrLength() > limit ) {
+	if ( ( *triangle[1] - *triangle[0] ).SqrLength() > limit ) {
 		return true;
 	}
-	if ( ( *triangle->corner[2] - *triangle->corner[0] ).SqrLength() > limit ) {
+	if ( ( *triangle[2] - *triangle[0] ).SqrLength() > limit ) {
 		return true;
 	}
-	if ( ( *triangle->corner[2] - *triangle->corner[1] ).SqrLength() > limit ) {
+	if ( ( *triangle[2] - *triangle[1] ).SqrLength() > limit ) {
 		return true;
 	}
 	return false;
@@ -526,40 +522,41 @@ name).
 ================
 */
 // FUNCTION: STBC 0x00589340
-// DRAFT: complete; inline budget: retail calls the centre's first operator+ constructor out of line (share 48 here, retail's under 47: one more inline site after it, or about 20 tuples less own cost)
-bool TestTriangle( NiTriShape *shape, const ShapeTriangle *triangle, DamageableObject *object, Damage *damage, CollisionRecorder *recorder ) {
-	if ( !IsTriangleLarge( triangle, shape->GetWorldScale() ) ) {
-		NiPoint3 center = ( *triangle->corner[0] + *triangle->corner[1] + *triangle->corner[2] ) / 3.0f;
+bool TestTriangle( NiTriShape *shape, NiPoint3 **triangle, DamageableObject *object, Damage *damage, CollisionRecorder *recorder ) {
+	// MATCH-PENDING: R17, the local `large` and the unbraced one-statement test are shown only by symbol
+	// numbers (retail loads triangle[0]'s x first in the first middle, 0x58958E) and by the inline budget
+	bool large = IsTriangleLarge( triangle, shape->GetWorldScale() );
+	if ( !large ) {
+		NiPoint3 center = ( *triangle[0] + *triangle[1] + *triangle[2] ) / 3.0f;
 		center = TGModelUtils::LocalToWorldPoint( shape, center );
 		return TestPoint( damage, &center, recorder );
 	} else {
 		// split the longest edge
-		ShapeTriangle first = { triangle->corner[0], triangle->corner[1], triangle->corner[2] };
-		ShapeTriangle second = first;
+		NiPoint3 *first[3] = { triangle[0], triangle[1], triangle[2] };
+		NiPoint3 *second[3] = { triangle[0], triangle[1], triangle[2] };
 		NiPoint3 middle;
-		float edge01 = ( *triangle->corner[1] - *triangle->corner[0] ).SqrLength();
-		float edge02 = ( *triangle->corner[2] - *triangle->corner[0] ).SqrLength();
-		float edge12 = ( *triangle->corner[2] - *triangle->corner[1] ).SqrLength();
+		float edge01 = ( *triangle[1] - *triangle[0] ).SqrLength();
+		float edge02 = ( *triangle[2] - *triangle[0] ).SqrLength();
+		float edge12 = ( *triangle[2] - *triangle[1] ).SqrLength();
 		if ( edge02 < edge01 ) {
 			if ( edge12 < edge01 ) {
-				middle = ( *triangle->corner[1] + *triangle->corner[0] ) / 2.0f;
-				first.corner[0] = &middle;
-				second.corner[1] = &middle;
+				middle = ( *triangle[1] + *triangle[0] ) / 2.0f;
+				first[0] = &middle;
+				second[1] = &middle;
 			} else {
-				middle = ( *triangle->corner[2] + *triangle->corner[1] ) / 2.0f;
-				first.corner[2] = &middle;
-				second.corner[1] = &middle;
+				middle = ( *triangle[2] + *triangle[1] ) / 2.0f;
+				first[2] = &middle;
+				second[1] = &middle;
 			}
 		} else {
-			middle = ( *triangle->corner[2] + *triangle->corner[0] ) / 2.0f;
-			first.corner[2] = &middle;
-			second.corner[0] = &middle;
+			middle = ( *triangle[2] + *triangle[0] ) / 2.0f;
+			first[2] = &middle;
+			second[0] = &middle;
 		}
 		trianglesSplit++;
-		if ( TestTriangle( shape, &first, object, damage, recorder ) ) {
+		if ( TestTriangle( shape, first, object, damage, recorder ) )
 			return true;
-		}
-		return TestTriangle( shape, &second, object, damage, recorder ) == true;
+		return TestTriangle( shape, second, object, damage, recorder ) ? true : false;
 	}
 }
 

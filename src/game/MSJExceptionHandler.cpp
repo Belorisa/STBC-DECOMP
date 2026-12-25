@@ -321,7 +321,6 @@ the address, and the frame's first four parameters.
 ================
 */
 // FUNCTION: STBC 0x007172a0
-// PARKED: register: the no-line print loads its four arguments into other registers (eax, ecx, edx in retail; ecx, edx, eax here); the line search leaves for it with a goto as retail does
 void MSJExceptionHandler::ImagehlpStackWalk( PCONTEXT pContext, TGSymbolEngine *symbolEngine, HANDLE process ) {
 	_tprintf( _T( "\nCall stack:\n" ) );
 
@@ -372,23 +371,21 @@ void MSJExceptionHandler::ImagehlpStackWalk( PCONTEXT pContext, TGSymbolEngine *
 
 				DWORD address = sf.AddrPC.Offset;
 				DWORD back = 0;
-				while ( !symbolEngine->symGetLineFromAddr( symbolEngine->process, address - back, &lineDisplacement, &line ) ) {
-					back++;
-					if ( back == 100 ) {
-						goto noLine;
+				do {
+					if ( symbolEngine->symGetLineFromAddr( symbolEngine->process, address - back, &lineDisplacement, &line ) ) {
+						if ( back != 0 ) {
+							lineDisplacement = back;
+						}
+						_tprintf( _T( "%hs+%X (%s:%d) (Possible Params: %X %X %X %X)\n" ),
+							pSymbol->Name, symDisplacement, line.FileName, line.LineNumber,
+							sf.Params[0], sf.Params[1], sf.Params[2], sf.Params[3] );
+						goto nextFrame;
 					}
-				}
-
-				if ( back != 0 ) {
-					lineDisplacement = back;
-				}
-				_tprintf( _T( "%hs+%X (%s:%d) (Possible Params: %X %X %X %X)\n" ),
-					pSymbol->Name, symDisplacement, line.FileName, line.LineNumber,
-					sf.Params[0], sf.Params[1], sf.Params[2], sf.Params[3] );
-				continue;
-noLine:
+					back++;
+				} while ( back != 100 );
 				_tprintf( _T( "%hs+%X (Line Info Not Available) (Possible Params: %X %X %X %X)\n" ),
 					pSymbol->Name, symDisplacement, sf.Params[0], sf.Params[1], sf.Params[2], sf.Params[3] );
+nextFrame:
 				continue;
 			}
 		}

@@ -59,156 +59,156 @@
 // FUNCTION: STBC 0x005b5bd0 _$E36
 
 // A static of an included header: its initialiser with a guard byte, and the exit-time registration.
-// FUNCTION: STBC 0x005b7a90 _$E484
-// FUNCTION: STBC 0x005b7ab0 _$E483
+// FUNCTION: STBC 0x005b7a90 _$E483
+// FUNCTION: STBC 0x005b7ab0 _$E482
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005b5be0 _$E85
-// FUNCTION: STBC 0x005b5bf0 _$E84
-// FUNCTION: STBC 0x005b5c00 _$E216
-// FUNCTION: STBC 0x005b5c10 _$E215
-// FUNCTION: STBC 0x005b5c20 _$E89
-// FUNCTION: STBC 0x005b5c30 _$E88
-// FUNCTION: STBC 0x005b5c40 _$E93
-// FUNCTION: STBC 0x005b5c50 _$E92
-// FUNCTION: STBC 0x005b5c60 _$E97
-// FUNCTION: STBC 0x005b5c70 _$E96
-// FUNCTION: STBC 0x005b5c80 _$E101
-// FUNCTION: STBC 0x005b5c90 _$E100
-// FUNCTION: STBC 0x005b5ca0 _$E118
-// FUNCTION: STBC 0x005b5cb0 _$E117
-// FUNCTION: STBC 0x005b5cc0 _$E223
-// FUNCTION: STBC 0x005b5cd0 _$E222
-// FUNCTION: STBC 0x005b5ce0 _$E236
-// FUNCTION: STBC 0x005b5cf0 _$E235
-// FUNCTION: STBC 0x005b5d60 _$E123
-// FUNCTION: STBC 0x005b5d70 _$E122
-// FUNCTION: STBC 0x005b6bd0 _$E318
-// FUNCTION: STBC 0x005b6be0 _$E317
-// FUNCTION: STBC 0x005b6bf0 _$E143
-// FUNCTION: STBC 0x005b6c00 _$E142
-// FUNCTION: STBC 0x005b7140 _$E322
-// FUNCTION: STBC 0x005b7150 _$E321
-// FUNCTION: STBC 0x005b7370 _$E329
-// FUNCTION: STBC 0x005b7380 _$E328
-// FUNCTION: STBC 0x005b7390 _$E339
-// FUNCTION: STBC 0x005b73a0 _$E338
-// FUNCTION: STBC 0x005b73b0 _$E343
-// FUNCTION: STBC 0x005b73c0 _$E342
-// FUNCTION: STBC 0x005b73d0 _$E241
-// FUNCTION: STBC 0x005b73e0 _$E240
-// FUNCTION: STBC 0x005b73f0 _$E149
-// FUNCTION: STBC 0x005b7400 _$E148
-// FUNCTION: STBC 0x005b7410 _$E153
-// FUNCTION: STBC 0x005b7420 _$E152
-// FUNCTION: STBC 0x005b7430 _$E157
-// FUNCTION: STBC 0x005b7440 _$E156
-// FUNCTION: STBC 0x005b7450 _$E164
-// FUNCTION: STBC 0x005b7460 _$E163
-// FUNCTION: STBC 0x005b7470 _$E168
-// FUNCTION: STBC 0x005b7480 _$E167
-// FUNCTION: STBC 0x005b7490 _$E174
-// FUNCTION: STBC 0x005b74a0 _$E173
-// FUNCTION: STBC 0x005b74b0 _$E127
-// FUNCTION: STBC 0x005b74c0 _$E126
-// FUNCTION: STBC 0x005b74d0 _$E131
-// FUNCTION: STBC 0x005b74e0 _$E130
-// FUNCTION: STBC 0x005b74f0 _$E347
-// FUNCTION: STBC 0x005b7500 _$E346
-// FUNCTION: STBC 0x005b7510 _$E351
-// FUNCTION: STBC 0x005b7520 _$E350
-// FUNCTION: STBC 0x005b7530 _$E355
-// FUNCTION: STBC 0x005b7540 _$E354
-// FUNCTION: STBC 0x005b7550 _$E359
-// FUNCTION: STBC 0x005b7560 _$E358
-// FUNCTION: STBC 0x005b7570 _$E178
-// FUNCTION: STBC 0x005b7580 _$E177
-// FUNCTION: STBC 0x005b7590 _$E363
-// FUNCTION: STBC 0x005b75a0 _$E362
-// FUNCTION: STBC 0x005b75b0 _$E367
-// FUNCTION: STBC 0x005b75c0 _$E366
-// FUNCTION: STBC 0x005b75d0 _$E371
-// FUNCTION: STBC 0x005b75e0 _$E370
-// FUNCTION: STBC 0x005b75f0 _$E246
-// FUNCTION: STBC 0x005b7600 _$E245
-// FUNCTION: STBC 0x005b7610 _$E375
-// FUNCTION: STBC 0x005b7620 _$E374
-// FUNCTION: STBC 0x005b7630 _$E251
-// FUNCTION: STBC 0x005b7640 _$E250
-// FUNCTION: STBC 0x005b7650 _$E379
-// FUNCTION: STBC 0x005b7660 _$E378
-// FUNCTION: STBC 0x005b7670 _$E383
-// FUNCTION: STBC 0x005b7680 _$E382
-// FUNCTION: STBC 0x005b7690 _$E387
-// FUNCTION: STBC 0x005b76a0 _$E386
-// FUNCTION: STBC 0x005b76b0 _$E391
-// FUNCTION: STBC 0x005b76c0 _$E390
-// FUNCTION: STBC 0x005b76d0 _$E256
-// FUNCTION: STBC 0x005b76e0 _$E255
-// FUNCTION: STBC 0x005b76f0 _$E395
-// FUNCTION: STBC 0x005b7700 _$E394
-// FUNCTION: STBC 0x005b7710 _$E399
-// FUNCTION: STBC 0x005b7720 _$E398
-// FUNCTION: STBC 0x005b7730 _$E403
-// FUNCTION: STBC 0x005b7740 _$E402
-// FUNCTION: STBC 0x005b7750 _$E262
-// FUNCTION: STBC 0x005b7760 _$E261
-// FUNCTION: STBC 0x005b7770 _$E267
-// FUNCTION: STBC 0x005b7780 _$E266
-// FUNCTION: STBC 0x005b7790 _$E277
-// FUNCTION: STBC 0x005b77a0 _$E276
-// FUNCTION: STBC 0x005b77b0 _$E407
-// FUNCTION: STBC 0x005b77c0 _$E406
-// FUNCTION: STBC 0x005b77d0 _$E282
-// FUNCTION: STBC 0x005b77e0 _$E281
-// FUNCTION: STBC 0x005b77f0 _$E411
-// FUNCTION: STBC 0x005b7800 _$E410
-// FUNCTION: STBC 0x005b7810 _$E415
-// FUNCTION: STBC 0x005b7820 _$E414
-// FUNCTION: STBC 0x005b7830 _$E287
-// FUNCTION: STBC 0x005b7840 _$E286
-// FUNCTION: STBC 0x005b7850 _$E419
-// FUNCTION: STBC 0x005b7860 _$E418
-// FUNCTION: STBC 0x005b7870 _$E272
-// FUNCTION: STBC 0x005b7880 _$E271
-// FUNCTION: STBC 0x005b7890 _$E423
-// FUNCTION: STBC 0x005b78a0 _$E422
-// FUNCTION: STBC 0x005b78b0 _$E427
-// FUNCTION: STBC 0x005b78c0 _$E426
-// FUNCTION: STBC 0x005b78d0 _$E292
-// FUNCTION: STBC 0x005b78e0 _$E291
-// FUNCTION: STBC 0x005b78f0 _$E297
-// FUNCTION: STBC 0x005b7900 _$E296
-// FUNCTION: STBC 0x005b7910 _$E431
-// FUNCTION: STBC 0x005b7920 _$E430
-// FUNCTION: STBC 0x005b7930 _$E435
-// FUNCTION: STBC 0x005b7940 _$E434
-// FUNCTION: STBC 0x005b7950 _$E439
-// FUNCTION: STBC 0x005b7960 _$E438
-// FUNCTION: STBC 0x005b7970 _$E443
-// FUNCTION: STBC 0x005b7980 _$E442
-// FUNCTION: STBC 0x005b7990 _$E447
-// FUNCTION: STBC 0x005b79a0 _$E446
-// FUNCTION: STBC 0x005b79b0 _$E451
-// FUNCTION: STBC 0x005b79c0 _$E450
-// FUNCTION: STBC 0x005b79d0 _$E455
-// FUNCTION: STBC 0x005b79e0 _$E454
-// FUNCTION: STBC 0x005b79f0 _$E459
-// FUNCTION: STBC 0x005b7a00 _$E458
-// FUNCTION: STBC 0x005b7a10 _$E302
-// FUNCTION: STBC 0x005b7a20 _$E301
-// FUNCTION: STBC 0x005b7a30 _$E463
-// FUNCTION: STBC 0x005b7a40 _$E462
-// FUNCTION: STBC 0x005b7a50 _$E307
-// FUNCTION: STBC 0x005b7a60 _$E306
-// FUNCTION: STBC 0x005b7a70 _$E312
-// FUNCTION: STBC 0x005b7a80 _$E311
-// FUNCTION: STBC 0x005b7ac0 _$E467
-// FUNCTION: STBC 0x005b7ad0 _$E466
-// FUNCTION: STBC 0x005b7ae0 _$E472
-// FUNCTION: STBC 0x005b7af0 _$E471
-// FUNCTION: STBC 0x005b7b00 _$E476
-// FUNCTION: STBC 0x005b7b10 _$E475
+// FUNCTION: STBC 0x005b5be0 _$E84
+// FUNCTION: STBC 0x005b5bf0 _$E83
+// FUNCTION: STBC 0x005b5c00 _$E215
+// FUNCTION: STBC 0x005b5c10 _$E214
+// FUNCTION: STBC 0x005b5c20 _$E88
+// FUNCTION: STBC 0x005b5c30 _$E87
+// FUNCTION: STBC 0x005b5c40 _$E92
+// FUNCTION: STBC 0x005b5c50 _$E91
+// FUNCTION: STBC 0x005b5c60 _$E96
+// FUNCTION: STBC 0x005b5c70 _$E95
+// FUNCTION: STBC 0x005b5c80 _$E100
+// FUNCTION: STBC 0x005b5c90 _$E99
+// FUNCTION: STBC 0x005b5ca0 _$E117
+// FUNCTION: STBC 0x005b5cb0 _$E116
+// FUNCTION: STBC 0x005b5cc0 _$E222
+// FUNCTION: STBC 0x005b5cd0 _$E221
+// FUNCTION: STBC 0x005b5ce0 _$E235
+// FUNCTION: STBC 0x005b5cf0 _$E234
+// FUNCTION: STBC 0x005b5d60 _$E122
+// FUNCTION: STBC 0x005b5d70 _$E121
+// FUNCTION: STBC 0x005b6bd0 _$E317
+// FUNCTION: STBC 0x005b6be0 _$E316
+// FUNCTION: STBC 0x005b6bf0 _$E142
+// FUNCTION: STBC 0x005b6c00 _$E141
+// FUNCTION: STBC 0x005b7140 _$E321
+// FUNCTION: STBC 0x005b7150 _$E320
+// FUNCTION: STBC 0x005b7370 _$E328
+// FUNCTION: STBC 0x005b7380 _$E327
+// FUNCTION: STBC 0x005b7390 _$E338
+// FUNCTION: STBC 0x005b73a0 _$E337
+// FUNCTION: STBC 0x005b73b0 _$E342
+// FUNCTION: STBC 0x005b73c0 _$E341
+// FUNCTION: STBC 0x005b73d0 _$E240
+// FUNCTION: STBC 0x005b73e0 _$E239
+// FUNCTION: STBC 0x005b73f0 _$E148
+// FUNCTION: STBC 0x005b7400 _$E147
+// FUNCTION: STBC 0x005b7410 _$E152
+// FUNCTION: STBC 0x005b7420 _$E151
+// FUNCTION: STBC 0x005b7430 _$E156
+// FUNCTION: STBC 0x005b7440 _$E155
+// FUNCTION: STBC 0x005b7450 _$E163
+// FUNCTION: STBC 0x005b7460 _$E162
+// FUNCTION: STBC 0x005b7470 _$E167
+// FUNCTION: STBC 0x005b7480 _$E166
+// FUNCTION: STBC 0x005b7490 _$E173
+// FUNCTION: STBC 0x005b74a0 _$E172
+// FUNCTION: STBC 0x005b74b0 _$E126
+// FUNCTION: STBC 0x005b74c0 _$E125
+// FUNCTION: STBC 0x005b74d0 _$E130
+// FUNCTION: STBC 0x005b74e0 _$E129
+// FUNCTION: STBC 0x005b74f0 _$E346
+// FUNCTION: STBC 0x005b7500 _$E345
+// FUNCTION: STBC 0x005b7510 _$E350
+// FUNCTION: STBC 0x005b7520 _$E349
+// FUNCTION: STBC 0x005b7530 _$E354
+// FUNCTION: STBC 0x005b7540 _$E353
+// FUNCTION: STBC 0x005b7550 _$E358
+// FUNCTION: STBC 0x005b7560 _$E357
+// FUNCTION: STBC 0x005b7570 _$E177
+// FUNCTION: STBC 0x005b7580 _$E176
+// FUNCTION: STBC 0x005b7590 _$E362
+// FUNCTION: STBC 0x005b75a0 _$E361
+// FUNCTION: STBC 0x005b75b0 _$E366
+// FUNCTION: STBC 0x005b75c0 _$E365
+// FUNCTION: STBC 0x005b75d0 _$E370
+// FUNCTION: STBC 0x005b75e0 _$E369
+// FUNCTION: STBC 0x005b75f0 _$E245
+// FUNCTION: STBC 0x005b7600 _$E244
+// FUNCTION: STBC 0x005b7610 _$E374
+// FUNCTION: STBC 0x005b7620 _$E373
+// FUNCTION: STBC 0x005b7630 _$E250
+// FUNCTION: STBC 0x005b7640 _$E249
+// FUNCTION: STBC 0x005b7650 _$E378
+// FUNCTION: STBC 0x005b7660 _$E377
+// FUNCTION: STBC 0x005b7670 _$E382
+// FUNCTION: STBC 0x005b7680 _$E381
+// FUNCTION: STBC 0x005b7690 _$E386
+// FUNCTION: STBC 0x005b76a0 _$E385
+// FUNCTION: STBC 0x005b76b0 _$E390
+// FUNCTION: STBC 0x005b76c0 _$E389
+// FUNCTION: STBC 0x005b76d0 _$E255
+// FUNCTION: STBC 0x005b76e0 _$E254
+// FUNCTION: STBC 0x005b76f0 _$E394
+// FUNCTION: STBC 0x005b7700 _$E393
+// FUNCTION: STBC 0x005b7710 _$E398
+// FUNCTION: STBC 0x005b7720 _$E397
+// FUNCTION: STBC 0x005b7730 _$E402
+// FUNCTION: STBC 0x005b7740 _$E401
+// FUNCTION: STBC 0x005b7750 _$E261
+// FUNCTION: STBC 0x005b7760 _$E260
+// FUNCTION: STBC 0x005b7770 _$E266
+// FUNCTION: STBC 0x005b7780 _$E265
+// FUNCTION: STBC 0x005b7790 _$E276
+// FUNCTION: STBC 0x005b77a0 _$E275
+// FUNCTION: STBC 0x005b77b0 _$E406
+// FUNCTION: STBC 0x005b77c0 _$E405
+// FUNCTION: STBC 0x005b77d0 _$E281
+// FUNCTION: STBC 0x005b77e0 _$E280
+// FUNCTION: STBC 0x005b77f0 _$E410
+// FUNCTION: STBC 0x005b7800 _$E409
+// FUNCTION: STBC 0x005b7810 _$E414
+// FUNCTION: STBC 0x005b7820 _$E413
+// FUNCTION: STBC 0x005b7830 _$E286
+// FUNCTION: STBC 0x005b7840 _$E285
+// FUNCTION: STBC 0x005b7850 _$E418
+// FUNCTION: STBC 0x005b7860 _$E417
+// FUNCTION: STBC 0x005b7870 _$E271
+// FUNCTION: STBC 0x005b7880 _$E270
+// FUNCTION: STBC 0x005b7890 _$E422
+// FUNCTION: STBC 0x005b78a0 _$E421
+// FUNCTION: STBC 0x005b78b0 _$E426
+// FUNCTION: STBC 0x005b78c0 _$E425
+// FUNCTION: STBC 0x005b78d0 _$E291
+// FUNCTION: STBC 0x005b78e0 _$E290
+// FUNCTION: STBC 0x005b78f0 _$E296
+// FUNCTION: STBC 0x005b7900 _$E295
+// FUNCTION: STBC 0x005b7910 _$E430
+// FUNCTION: STBC 0x005b7920 _$E429
+// FUNCTION: STBC 0x005b7930 _$E434
+// FUNCTION: STBC 0x005b7940 _$E433
+// FUNCTION: STBC 0x005b7950 _$E438
+// FUNCTION: STBC 0x005b7960 _$E437
+// FUNCTION: STBC 0x005b7970 _$E442
+// FUNCTION: STBC 0x005b7980 _$E441
+// FUNCTION: STBC 0x005b7990 _$E446
+// FUNCTION: STBC 0x005b79a0 _$E445
+// FUNCTION: STBC 0x005b79b0 _$E450
+// FUNCTION: STBC 0x005b79c0 _$E449
+// FUNCTION: STBC 0x005b79d0 _$E454
+// FUNCTION: STBC 0x005b79e0 _$E453
+// FUNCTION: STBC 0x005b79f0 _$E458
+// FUNCTION: STBC 0x005b7a00 _$E457
+// FUNCTION: STBC 0x005b7a10 _$E301
+// FUNCTION: STBC 0x005b7a20 _$E300
+// FUNCTION: STBC 0x005b7a30 _$E462
+// FUNCTION: STBC 0x005b7a40 _$E461
+// FUNCTION: STBC 0x005b7a50 _$E306
+// FUNCTION: STBC 0x005b7a60 _$E305
+// FUNCTION: STBC 0x005b7a70 _$E311
+// FUNCTION: STBC 0x005b7a80 _$E310
+// FUNCTION: STBC 0x005b7ac0 _$E466
+// FUNCTION: STBC 0x005b7ad0 _$E465
+// FUNCTION: STBC 0x005b7ae0 _$E471
+// FUNCTION: STBC 0x005b7af0 _$E470
+// FUNCTION: STBC 0x005b7b00 _$E475
+// FUNCTION: STBC 0x005b7b10 _$E474
 
 /*
 ================
@@ -260,66 +260,66 @@ ShipSubsystems::GetChecksum
 ================
 */
 // FUNCTION: STBC 0x005b5eb0
-// PARKED: register allocation: retail rotates the scratch register that forms &checksum (ecx/edx/eax) differently from the sensors on, and loads the impulse engines before the property's register move; calls, loads and branches match
 int ShipSubsystems::GetChecksum( void ) {
 	int checksum = 0;
-	if ( hull != NULL ) {
-		AddToChecksum( GetSubsystemChecksum( hull ), &checksum );
+	// MATCH-PENDING: R17, the class's getters are invented (ShipSubsystems.h): only the scratch registers show them
+	if ( GetHull() != NULL ) {
+		AddToChecksum( GetSubsystemChecksum( GetHull() ), &checksum );
 	}
-	if ( shields != NULL ) {
-		ShieldProperty *shieldProperty = shields->GetProperty();
-		AddToChecksum( GetSubsystemChecksum( shields ), &checksum );
+	if ( GetShields() != NULL ) {
+		ShieldProperty *shieldProperty = GetShields()->GetProperty();
+		AddToChecksum( GetSubsystemChecksum( GetShields() ), &checksum );
 		for ( int i = 0; i < ShieldClass::NUM_SHIELDS; i++ ) {
 			AddToChecksum( shieldProperty->GetMaxShields( i ), &checksum );
 			AddToChecksum( shieldProperty->GetShieldChargePerSecond( i ), &checksum );
 		}
 	}
-	if ( powerSubsystem != NULL ) {
-		PowerProperty *powerProperty = powerSubsystem->GetProperty();
-		AddToChecksum( GetSubsystemChecksum( powerSubsystem ), &checksum );
+	if ( GetPowerSubsystem() != NULL ) {
+		PowerProperty *powerProperty = GetPowerSubsystem()->GetProperty();
+		AddToChecksum( GetSubsystemChecksum( GetPowerSubsystem() ), &checksum );
 		AddToChecksum( powerProperty->GetBackupBatteryLimit(), &checksum );
 		AddToChecksum( powerProperty->GetMainBatteryLimit(), &checksum );
 		AddToChecksum( powerProperty->GetBackupConduitCapacity(), &checksum );
 		AddToChecksum( powerProperty->GetMainConduitCapacity(), &checksum );
 		AddToChecksum( powerProperty->GetPowerOutput(), &checksum );
 	}
-	if ( sensorSubsystem != NULL ) {
-		SensorProperty *sensorProperty = sensorSubsystem->GetProperty();
-		AddToChecksum( GetSubsystemChecksum( sensorSubsystem ), &checksum );
+	if ( GetSensorSubsystem() != NULL ) {
+		SensorProperty *sensorProperty = GetSensorSubsystem()->GetProperty();
+		AddToChecksum( GetSubsystemChecksum( GetSensorSubsystem() ), &checksum );
 		AddToChecksum( sensorProperty->GetBaseSensorRange(), &checksum );
 	}
-	if ( impulseEngineSubsystem != NULL ) {
-		ImpulseEngineProperty *impulseProperty = impulseEngineSubsystem->GetProperty();
-		AddToChecksum( GetSubsystemChecksum( impulseEngineSubsystem ), &checksum );
+	if ( GetImpulseEngineSubsystem() != NULL ) {
+		ImpulseEngineProperty *impulseProperty = GetImpulseEngineSubsystem()->GetProperty();
+		AddToChecksum( GetSubsystemChecksum( GetImpulseEngineSubsystem() ), &checksum );
 		AddToChecksum( impulseProperty->GetMaxAccel(), &checksum );
 		AddToChecksum( impulseProperty->GetMaxAngularAccel(), &checksum );
 		AddToChecksum( impulseProperty->GetMaxAngularVelocity(), &checksum );
 		AddToChecksum( impulseProperty->GetMaxSpeed(), &checksum );
 	}
-	if ( warpEngineSubsystem != NULL ) {
-		AddToChecksum( GetSubsystemChecksum( warpEngineSubsystem ), &checksum );
+	if ( GetWarpEngineSubsystem() != NULL ) {
+		AddToChecksum( GetSubsystemChecksum( GetWarpEngineSubsystem() ), &checksum );
 	}
-	if ( repairSubsystem != NULL ) {
-		RepairSubsystemProperty *repairProperty = repairSubsystem->GetProperty();
-		AddToChecksum( GetSubsystemChecksum( repairSubsystem ), &checksum );
+	if ( GetRepairSubsystem() != NULL ) {
+		RepairSubsystemProperty *repairProperty = GetRepairSubsystem()->GetProperty();
+		AddToChecksum( GetSubsystemChecksum( GetRepairSubsystem() ), &checksum );
 		AddToChecksum( repairProperty->GetMaxRepairPoints(), &checksum );
 	}
-	if ( cloakingSubsystem != NULL ) {
+	if ( GetCloakingSubsystem() != NULL ) {
 		// BUG: redundant: the cloak's property is fetched and never used
 		cloakingSubsystem->GetProperty();
-		AddToChecksum( GetSubsystemChecksum( cloakingSubsystem ), &checksum );
+		AddToChecksum( GetSubsystemChecksum( GetCloakingSubsystem() ), &checksum );
 	}
-	if ( torpedoSystem != NULL ) {
-		AddToChecksum( GetWeaponSystemChecksum( torpedoSystem ), &checksum );
+	if ( GetTorpedoSystem() != NULL ) {
+		AddToChecksum( GetWeaponSystemChecksum( GetTorpedoSystem() ), &checksum );
 	}
-	if ( phaserSystem != NULL ) {
-		AddToChecksum( GetWeaponSystemChecksum( phaserSystem ), &checksum );
+	if ( GetPhaserSystem() != NULL ) {
+		AddToChecksum( GetWeaponSystemChecksum( GetPhaserSystem() ), &checksum );
 	}
-	if ( pulseWeaponSystem != NULL ) {
-		AddToChecksum( GetWeaponSystemChecksum( pulseWeaponSystem ), &checksum );
+	if ( GetPulseWeaponSystem() != NULL ) {
+		AddToChecksum( GetWeaponSystemChecksum( GetPulseWeaponSystem() ), &checksum );
 	}
-	if ( tractorBeamSystem != NULL ) {
-		AddToChecksum( GetWeaponSystemChecksum( tractorBeamSystem ), &checksum );
+	if ( GetTractorBeamSystem() != NULL ) {
+		AddToChecksum( GetWeaponSystemChecksum( GetTractorBeamSystem() ), &checksum );
 	}
 	return checksum;
 }
@@ -519,10 +519,8 @@ float ShipSubsystems::GetWeaponChecksum( Weapon *weapon ) {
 
 // The scales AddToChecksum applies to small figures before it truncates
 // them.
-// DATA: STBC 0x008944d8
-static const float CHECKSUM_SCALE = 8192.0f;
-// DATA: STBC 0x008944dc
-static const float CHECKSUM_FRACTION_SCALE = 65536.0f;
+#define CHECKSUM_SCALE			8192.0f
+#define CHECKSUM_FRACTION_SCALE	65536.0f
 
 /*
 ================

@@ -124,3 +124,42 @@ record only: workers and tools don't read this file. Each entry keeps its origin
 - **Seven EH vector-iterator calls pass 0x407DD0 as the element destructor** (a `~NiPointer` copy, from
   NiTArray<NiPointer<T>> `??_G`, `??1` and SetAtGrow). Never annotate a per-type `??1NiPointer<T>` copy there: it
   repins the referent and breaks matched users (DamageableObject::InitObject, ~MetaVolumePool).
+
+## contradicted by its own example: GlowRenderer::Create matches with `delete glow; return NULL;` written at each failing site (from control-flow.md)
+
+- **One shared `delete; return NULL` at the end is a `goto fail`, with the success part in a block;** section locals
+  left unbraced live to the end, and retail's end-of-function NiPointer releases and frame size show which sections
+  had no block (GlowRenderer::Create *(open)*).
+
+## its only example matches without such a temporary: AvoidObjects names its vectors, `NiPoint3 away` and `NiPoint3 cell` (from locals.md)
+
+- **A temporary bound to a const-reference argument shares its slot with earlier block locals; a named object with a
+  destructor doesn't:** retail's smaller frame points to the temporary (OptimizedAvoidObstacles::AvoidObjects
+  *(open)*).
+
+## rewritten in locals.md: GlowRenderer::Create matches with an index, `int source`, not a pointer
+
+- **An induction register set up apart from the loop's own and stepped at its use is a pointer of the source's:**
+  `NiPointer<NiImage> *source = glow->images; ... SetImage( *source++ );` where retail increments at the use, and
+  `SetImage( *source ); source--;` where it steps after the inlined `operator=` (`*source--` steps before it). One
+  pointer shared by two loops costs a frame slot: each loop has its own (GlowRenderer::Create's pass loops *(open)*).
+
+## wrong: every retail caller with a non-constant scale shows the test, so it is the inline's (rewritten in lineage.md)
+
+- **Where the copy calls through a wrapper retail's bytes contradict, keep retail's:** AnimOnly's NiAVObject::SetScale
+  carries a sign test (`assert( scale > 0 ); if ( scale > 0 ) ... else -scale`) that BC's SetScale lacks (its callers
+  match a plain store), so the particle step keeps the explicit `growFade > 0.0f` branch retail shows at the call.
+
+## superseded: FeatureCollector::SetVert matches with the difference written at both uses, no local at all (rewritten in locals.md)
+
+- **A temporary reduced in place moves the other arm's registers.** `slot = index - vertexCapacity; block = GetAt(
+  slot / VertPool::SIZE ); slot %= VertPool::SIZE;` in place of a separate second local made the in-capacity arm of
+  FeatureCollector::SetVert *(open)* retail's (index in eax, capacity in edx): one local fewer changes the numbering
+  of the rest.
+
+## contradicted by its own example: TractorBeamProjector::CalculateRoughDirection matches with `direction * cosf( height ) + up * sinf( height )` (from locals.md)
+
+- **A scalar-first `s * v` on a returned TGPoint3 temporary opens no EH state where `v * s` (the member operator on
+  the temporary) does:** TractorBeamProjector::CalculateRoughDirection's height sum `cosf( height ) * direction +
+  heightSin * GetProperty()->GetOrientationUp()` (PhaserBank's order) took retail's EH states *(open)*.
+  Not universal: GetBeamOrigin's `10.0f * forward` stayed byte-identical.

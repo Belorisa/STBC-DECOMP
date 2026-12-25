@@ -50,13 +50,15 @@ public:
 	void			SetDialogFrameName( char *name );
 
 	char *			GetThemeName( void ) { return themeName; }
-	float			GetWindowFrameScale( void ) { return windowFrameScale; }
+	// The three scales' parentheses are (invented): retail's CreateFromTheme functions copy them
+	// through fld/fstp into the argument (0x7452E1, 0x7452EC), which a plain return doesn't give.
+	float			GetWindowFrameScale( void ) { return ( windowFrameScale ); }
 	void			SetWindowFrameScale( float windowFrameScale_ ) { windowFrameScale = windowFrameScale_; }
 	char *			GetWindowFrameName( void ) { return windowFrameName; }
-	float			GetButtonFrameScale( void ) { return buttonFrameScale; }
+	float			GetButtonFrameScale( void ) { return ( buttonFrameScale ); }
 	void			SetButtonFrameScale( float buttonFrameScale_ ) { buttonFrameScale = buttonFrameScale_; }
 	char *			GetButtonFrameName( void ) { return buttonFrameName; }
-	float			GetDialogFrameScale( void ) { return dialogFrameScale; }
+	float			GetDialogFrameScale( void ) { return ( dialogFrameScale ); }
 	void			SetDialogFrameScale( float dialogFrameScale_ ) { dialogFrameScale = dialogFrameScale_; }
 	char *			GetDialogFrameName( void ) { return dialogFrameName; }
 

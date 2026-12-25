@@ -140,8 +140,12 @@ public:
 								return container;
 							}
 
-	// the container of that name, or false
-	bool					GetContainer( const char *name, TextureAnimContainer *&container ) { return containers.GetAt( name, container ); }
+	// the container of that name, or NULL (invented)
+	TextureAnimContainer *	GetContainer( const char *name ) {
+								TextureAnimContainer *container = NULL;
+								containers.GetAt( name, container );
+								return container;
+							}
 
 	// deletes every container of g_kTextureAnimManager, at shutdown
 	static void				DeleteAllContainers();

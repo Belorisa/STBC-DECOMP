@@ -97,8 +97,8 @@ public:
 	int				GetNumShields( void ) { return NUM_SHIELDS; }
 	FloatRangeWatcher *	GetShieldWatcher( int shield ) { return &shieldWatchers[shield]; }
 	float			GetSingleShieldPercentage( int shield ) { return shieldPercentages[shield]; }
-	float			GetCurShields( int shield ) { return curShields[shield]; }
-	float			GetMaxShields( int shield ) { return GetProperty()->GetMaxShields( shield ); }
+	float			GetCurShields( int shield ) { return ( curShields[shield] ); }	// parentheses (invented)
+	float			GetMaxShields( int shield ) { return ( GetProperty()->GetMaxShields( shield ) ); }	// parentheses (invented)
 	float			GetShieldChargePerSecond( int shield ) { return GetProperty()->GetShieldChargePerSecond( shield ); }
 	bool			IsShieldDamaged( int shield ) { return shieldDamaged[shield]; }
 	void			SetShieldDamaged( int shield, bool damaged ) { shieldDamaged[shield] = damaged; }

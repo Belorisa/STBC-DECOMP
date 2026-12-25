@@ -32,8 +32,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00516890 _$E508
-// FUNCTION: STBC 0x005168b0 _$E507
+// FUNCTION: STBC 0x00516890 _$E507
+// FUNCTION: STBC 0x005168b0 _$E506
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00514e70 _$E40
@@ -64,10 +64,10 @@
 // FUNCTION: STBC 0x00516160 _$E201
 // FUNCTION: STBC 0x00516170 _$E209
 // FUNCTION: STBC 0x00516180 _$E208
-// FUNCTION: STBC 0x00516190 _$E343
-// FUNCTION: STBC 0x005161a0 _$E342
-// FUNCTION: STBC 0x005161b0 _$E347
-// FUNCTION: STBC 0x005161c0 _$E346
+// FUNCTION: STBC 0x00516190 _$E342
+// FUNCTION: STBC 0x005161a0 _$E341
+// FUNCTION: STBC 0x005161b0 _$E346
+// FUNCTION: STBC 0x005161c0 _$E345
 // FUNCTION: STBC 0x005161d0 _$E112
 // FUNCTION: STBC 0x005161e0 _$E111
 // FUNCTION: STBC 0x005161f0 _$E278
@@ -82,106 +82,106 @@
 // FUNCTION: STBC 0x00516280 _$E296
 // FUNCTION: STBC 0x00516290 _$E303
 // FUNCTION: STBC 0x005162a0 _$E302
-// FUNCTION: STBC 0x005162b0 _$E351
-// FUNCTION: STBC 0x005162c0 _$E350
-// FUNCTION: STBC 0x005162d0 _$E355
-// FUNCTION: STBC 0x005162e0 _$E354
-// FUNCTION: STBC 0x005162f0 _$E359
-// FUNCTION: STBC 0x00516300 _$E358
-// FUNCTION: STBC 0x00516310 _$E363
-// FUNCTION: STBC 0x00516320 _$E362
-// FUNCTION: STBC 0x00516330 _$E367
-// FUNCTION: STBC 0x00516340 _$E366
-// FUNCTION: STBC 0x00516350 _$E371
-// FUNCTION: STBC 0x00516360 _$E370
-// FUNCTION: STBC 0x00516370 _$E375
-// FUNCTION: STBC 0x00516380 _$E374
-// FUNCTION: STBC 0x00516390 _$E379
-// FUNCTION: STBC 0x005163a0 _$E378
-// FUNCTION: STBC 0x005163b0 _$E383
-// FUNCTION: STBC 0x005163c0 _$E382
-// FUNCTION: STBC 0x005163d0 _$E387
-// FUNCTION: STBC 0x005163e0 _$E386
+// FUNCTION: STBC 0x005162b0 _$E350
+// FUNCTION: STBC 0x005162c0 _$E349
+// FUNCTION: STBC 0x005162d0 _$E354
+// FUNCTION: STBC 0x005162e0 _$E353
+// FUNCTION: STBC 0x005162f0 _$E358
+// FUNCTION: STBC 0x00516300 _$E357
+// FUNCTION: STBC 0x00516310 _$E362
+// FUNCTION: STBC 0x00516320 _$E361
+// FUNCTION: STBC 0x00516330 _$E366
+// FUNCTION: STBC 0x00516340 _$E365
+// FUNCTION: STBC 0x00516350 _$E370
+// FUNCTION: STBC 0x00516360 _$E369
+// FUNCTION: STBC 0x00516370 _$E374
+// FUNCTION: STBC 0x00516380 _$E373
+// FUNCTION: STBC 0x00516390 _$E378
+// FUNCTION: STBC 0x005163a0 _$E377
+// FUNCTION: STBC 0x005163b0 _$E382
+// FUNCTION: STBC 0x005163c0 _$E381
+// FUNCTION: STBC 0x005163d0 _$E386
+// FUNCTION: STBC 0x005163e0 _$E385
 // FUNCTION: STBC 0x005163f0 _$E117
 // FUNCTION: STBC 0x00516400 _$E116
-// FUNCTION: STBC 0x00516410 _$E391
-// FUNCTION: STBC 0x00516420 _$E390
+// FUNCTION: STBC 0x00516410 _$E390
+// FUNCTION: STBC 0x00516420 _$E389
 // FUNCTION: STBC 0x00516430 _$E122
 // FUNCTION: STBC 0x00516440 _$E121
-// FUNCTION: STBC 0x00516450 _$E395
-// FUNCTION: STBC 0x00516460 _$E394
-// FUNCTION: STBC 0x00516470 _$E399
-// FUNCTION: STBC 0x00516480 _$E398
-// FUNCTION: STBC 0x00516490 _$E403
-// FUNCTION: STBC 0x005164a0 _$E402
-// FUNCTION: STBC 0x005164b0 _$E407
-// FUNCTION: STBC 0x005164c0 _$E406
+// FUNCTION: STBC 0x00516450 _$E394
+// FUNCTION: STBC 0x00516460 _$E393
+// FUNCTION: STBC 0x00516470 _$E398
+// FUNCTION: STBC 0x00516480 _$E397
+// FUNCTION: STBC 0x00516490 _$E402
+// FUNCTION: STBC 0x005164a0 _$E401
+// FUNCTION: STBC 0x005164b0 _$E406
+// FUNCTION: STBC 0x005164c0 _$E405
 // FUNCTION: STBC 0x005164d0 _$E131
 // FUNCTION: STBC 0x005164e0 _$E130
-// FUNCTION: STBC 0x005164f0 _$E411
-// FUNCTION: STBC 0x00516500 _$E410
-// FUNCTION: STBC 0x00516510 _$E415
-// FUNCTION: STBC 0x00516520 _$E414
-// FUNCTION: STBC 0x00516530 _$E419
-// FUNCTION: STBC 0x00516540 _$E418
+// FUNCTION: STBC 0x005164f0 _$E410
+// FUNCTION: STBC 0x00516500 _$E409
+// FUNCTION: STBC 0x00516510 _$E414
+// FUNCTION: STBC 0x00516520 _$E413
+// FUNCTION: STBC 0x00516530 _$E418
+// FUNCTION: STBC 0x00516540 _$E417
 // FUNCTION: STBC 0x00516550 _$E137
 // FUNCTION: STBC 0x00516560 _$E136
 // FUNCTION: STBC 0x00516570 _$E142
 // FUNCTION: STBC 0x00516580 _$E141
 // FUNCTION: STBC 0x00516590 _$E152
 // FUNCTION: STBC 0x005165a0 _$E151
-// FUNCTION: STBC 0x005165b0 _$E423
-// FUNCTION: STBC 0x005165c0 _$E422
+// FUNCTION: STBC 0x005165b0 _$E422
+// FUNCTION: STBC 0x005165c0 _$E421
 // FUNCTION: STBC 0x005165d0 _$E157
 // FUNCTION: STBC 0x005165e0 _$E156
-// FUNCTION: STBC 0x005165f0 _$E427
-// FUNCTION: STBC 0x00516600 _$E426
-// FUNCTION: STBC 0x00516610 _$E431
-// FUNCTION: STBC 0x00516620 _$E430
+// FUNCTION: STBC 0x005165f0 _$E426
+// FUNCTION: STBC 0x00516600 _$E425
+// FUNCTION: STBC 0x00516610 _$E430
+// FUNCTION: STBC 0x00516620 _$E429
 // FUNCTION: STBC 0x00516630 _$E162
 // FUNCTION: STBC 0x00516640 _$E161
-// FUNCTION: STBC 0x00516650 _$E435
-// FUNCTION: STBC 0x00516660 _$E434
+// FUNCTION: STBC 0x00516650 _$E434
+// FUNCTION: STBC 0x00516660 _$E433
 // FUNCTION: STBC 0x00516670 _$E147
 // FUNCTION: STBC 0x00516680 _$E146
-// FUNCTION: STBC 0x00516690 _$E439
-// FUNCTION: STBC 0x005166a0 _$E438
-// FUNCTION: STBC 0x005166b0 _$E443
-// FUNCTION: STBC 0x005166c0 _$E442
+// FUNCTION: STBC 0x00516690 _$E438
+// FUNCTION: STBC 0x005166a0 _$E437
+// FUNCTION: STBC 0x005166b0 _$E442
+// FUNCTION: STBC 0x005166c0 _$E441
 // FUNCTION: STBC 0x005166d0 _$E167
 // FUNCTION: STBC 0x005166e0 _$E166
 // FUNCTION: STBC 0x005166f0 _$E172
 // FUNCTION: STBC 0x00516700 _$E171
-// FUNCTION: STBC 0x00516710 _$E447
-// FUNCTION: STBC 0x00516720 _$E446
-// FUNCTION: STBC 0x00516730 _$E451
-// FUNCTION: STBC 0x00516740 _$E450
-// FUNCTION: STBC 0x00516750 _$E455
-// FUNCTION: STBC 0x00516760 _$E454
-// FUNCTION: STBC 0x00516770 _$E459
-// FUNCTION: STBC 0x00516780 _$E458
-// FUNCTION: STBC 0x00516790 _$E463
-// FUNCTION: STBC 0x005167a0 _$E462
-// FUNCTION: STBC 0x005167b0 _$E467
-// FUNCTION: STBC 0x005167c0 _$E466
-// FUNCTION: STBC 0x005167d0 _$E471
-// FUNCTION: STBC 0x005167e0 _$E470
-// FUNCTION: STBC 0x005167f0 _$E475
-// FUNCTION: STBC 0x00516800 _$E474
+// FUNCTION: STBC 0x00516710 _$E446
+// FUNCTION: STBC 0x00516720 _$E445
+// FUNCTION: STBC 0x00516730 _$E450
+// FUNCTION: STBC 0x00516740 _$E449
+// FUNCTION: STBC 0x00516750 _$E454
+// FUNCTION: STBC 0x00516760 _$E453
+// FUNCTION: STBC 0x00516770 _$E458
+// FUNCTION: STBC 0x00516780 _$E457
+// FUNCTION: STBC 0x00516790 _$E462
+// FUNCTION: STBC 0x005167a0 _$E461
+// FUNCTION: STBC 0x005167b0 _$E466
+// FUNCTION: STBC 0x005167c0 _$E465
+// FUNCTION: STBC 0x005167d0 _$E470
+// FUNCTION: STBC 0x005167e0 _$E469
+// FUNCTION: STBC 0x005167f0 _$E474
+// FUNCTION: STBC 0x00516800 _$E473
 // FUNCTION: STBC 0x00516810 _$E177
 // FUNCTION: STBC 0x00516820 _$E176
-// FUNCTION: STBC 0x00516830 _$E479
-// FUNCTION: STBC 0x00516840 _$E478
+// FUNCTION: STBC 0x00516830 _$E478
+// FUNCTION: STBC 0x00516840 _$E477
 // FUNCTION: STBC 0x00516850 _$E182
 // FUNCTION: STBC 0x00516860 _$E181
 // FUNCTION: STBC 0x00516870 _$E187
 // FUNCTION: STBC 0x00516880 _$E186
-// FUNCTION: STBC 0x005168c0 _$E483
-// FUNCTION: STBC 0x005168d0 _$E482
-// FUNCTION: STBC 0x005168e0 _$E488
-// FUNCTION: STBC 0x005168f0 _$E487
-// FUNCTION: STBC 0x00516900 _$E492
-// FUNCTION: STBC 0x00516910 _$E491
+// FUNCTION: STBC 0x005168c0 _$E482
+// FUNCTION: STBC 0x005168d0 _$E481
+// FUNCTION: STBC 0x005168e0 _$E487
+// FUNCTION: STBC 0x005168f0 _$E486
+// FUNCTION: STBC 0x00516900 _$E491
+// FUNCTION: STBC 0x00516910 _$E490
 
 // The reticle's icons keep the clamp mode 3 (invented name).
 #define RETICLE_ICON_CLAMP			3
@@ -192,20 +192,20 @@
 #define DEFAULT_EMPTY_AREA_BOTTOM	0.72f
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00514df0 _$E327
-// FUNCTION: STBC 0x00514e00 _$E324
-// FUNCTION: STBC 0x00514e10 _$E326
-// FUNCTION: STBC 0x00514e20 _$E325
-// FUNCTION: STBC 0x00514e30 _$E333
-// FUNCTION: STBC 0x00514e40 _$E330
-// FUNCTION: STBC 0x00514e50 _$E332
-// FUNCTION: STBC 0x00514e60 _$E331
+// FUNCTION: STBC 0x00514df0 _$E326
+// FUNCTION: STBC 0x00514e00 _$E323
+// FUNCTION: STBC 0x00514e10 _$E325
+// FUNCTION: STBC 0x00514e20 _$E324
+// FUNCTION: STBC 0x00514e30 _$E332
+// FUNCTION: STBC 0x00514e40 _$E329
+// FUNCTION: STBC 0x00514e50 _$E331
+// FUNCTION: STBC 0x00514e60 _$E330
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00514eb0 _$E498
-// FUNCTION: STBC 0x00514ec0 _$E494
-// FUNCTION: STBC 0x00514ed0 _$E497
-// FUNCTION: STBC 0x00514ee0 _$E495
+// FUNCTION: STBC 0x00514eb0 _$E497
+// FUNCTION: STBC 0x00514ec0 _$E493
+// FUNCTION: STBC 0x00514ed0 _$E496
+// FUNCTION: STBC 0x00514ee0 _$E494
 // DATA: STBC 0x00987db8
 TGEventHandlerTable ReticleWindow::classHandlers;
 
@@ -219,7 +219,6 @@ in a pane of its own; hidden until it has an object.
 */
 // FUNCTION: STBC 0x00514f00
 ReticleWindow::ReticleWindow( void ) : TGPane( 1.0f, 1.0f ) {
-	// MATCH-PENDING: R17, the window's width and height are named in locals, and read again before the last corner, only so their loads precede each corner's reload (the scheduler's tie on input order, tools/c2order.py); no evidence shows the locals
 	targetID = 0;
 	g_kIconManager.GetIconGroup( "ReticleTextures" );
 
@@ -229,19 +228,15 @@ ReticleWindow::ReticleWindow( void ) : TGPane( 1.0f, 1.0f ) {
 
 	corners[1] = new TGIcon( "ReticleTextures", 1 );
 	corners[1]->SetClamp( RETICLE_ICON_CLAMP );
-	float width = GetWidth();
-	AddChild( corners[1], width - corners[1]->GetWidth(), 0.0f, false );
+	AddChild( corners[1], GetWidth() - corners[1]->GetWidth(), 0.0f, false );
 
 	corners[2] = new TGIcon( "ReticleTextures", 2 );
 	corners[2]->SetClamp( RETICLE_ICON_CLAMP );
-	float height = GetHeight();
-	AddChild( corners[2], 0.0f, height - corners[2]->GetHeight(), false );
+	AddChild( corners[2], 0.0f, GetHeight() - corners[2]->GetHeight(), false );
 
 	corners[3] = new TGIcon( "ReticleTextures", 3 );
 	corners[3]->SetClamp( RETICLE_ICON_CLAMP );
-	width = GetWidth();
-	height = GetHeight();
-	AddChild( corners[3], width - corners[3]->GetWidth(), height - corners[3]->GetHeight(), false );
+	AddChild( corners[3], GetWidth() - corners[3]->GetWidth(), GetHeight() - corners[3]->GetHeight(), false );
 
 	targetArrow = new TGIcon( "TargetArrow", 0 );
 	TGPane *arrowPane = new TGPane( 1.0f, 1.0f );
@@ -368,14 +363,15 @@ The player's targeted subsystem, when there is one, is the point aimed at.
 ================
 */
 // FUNCTION: STBC 0x00515310
-// DRAFT: the icon choice is retail's (each side's three-way test, the far third first), and so are the camera's right and up vectors copied into locals before they are scaled; left: frame 0x64 against retail's 0x60 (retail keeps cornerX in the object argument's slot as well), the order of x, y and arrowY in the frame, and the size limits, where retail keeps the height in memory and the limit on the FPU
 void ReticleWindow::PlaceOnObject( ObjectClass *object ) {
+	// MATCH-PENDING: R17, share and scale are named: only the x87 schedule of the size limit shows them
 	SetVisible();
 	NiCamera *camera = g_kIconManager.GetCamera();
 
 	NiPoint3 location = object->GetWorldLocation();
-	if ( Game::GetCurrentGame() != NULL && Game::GetCurrentGame()->GetPlayer() != NULL ) {
-		ShipSubsystem *subsystem = Game::GetCurrentGame()->GetPlayer()->GetTargetSubsystem();
+	Game *game = Game::GetCurrentGame();
+	if ( game != NULL && game->GetPlayer() != NULL ) {
+		ShipSubsystem *subsystem = game->GetPlayer()->GetTargetSubsystem();
 		if ( subsystem != NULL ) {
 			location = TGModelUtils::LocalToWorldPoint( object->GetNode(), subsystem->GetDamagePoint() );
 		}
@@ -485,68 +481,68 @@ void ReticleWindow::PlaceOnObject( ObjectClass *object ) {
 		reticleRect.width = targetArrow->GetWidth();
 		reticleRect.height = targetArrow->GetHeight();
 		targetArrow->SetPosition( arrowX, arrowY );
-		return;
-	}
+	} else {
+		// On the screen: the four corners around the object's bound.
+		if ( targetArrow->IsVisible() ) {
+			targetArrow->SetNotVisible();
+			corners[0]->SetVisible();
+			corners[1]->SetVisible();
+			corners[2]->SetVisible();
+			corners[3]->SetVisible();
+		}
+		float radius = object->GetWorldBound().GetRadius();
+		NiPoint3 right = camera->GetWorldRightVector();
+		NiPoint3 up = camera->GetWorldUpVector();
+		right *= radius;
+		up *= radius;
+		float width, height;
+		ProjectToViewPort( camera, location + right + up, width, height );
+		if ( manager->IsZoomed() ) {
+			width = ( width * frustumWidth - frustumLeft ) / ( port.right - port.left );
+			height = ( height * frustumHeight - frustumBottom ) / ( port.top - port.bottom );
+		}
+		width -= x;
+		height -= y;
+		float aspect = g_kIconManager.GetScreenHeight() / g_kIconManager.GetScreenWidth();
+		if ( manager->IsZoomed() ) {
+			aspect = ( port.right - port.left ) * aspect / ( port.top - port.bottom );
+		}
+		corners[0]->SizeToArtwork( true );
+		corners[1]->SizeToArtwork( true );
+		corners[2]->SizeToArtwork( true );
+		corners[3]->SizeToArtwork( true );
 
-	// On the screen: the four corners around the object's bound.
-	if ( targetArrow->IsVisible() ) {
-		targetArrow->SetNotVisible();
-		corners[0]->SetVisible();
-		corners[1]->SetVisible();
-		corners[2]->SetVisible();
-		corners[3]->SetVisible();
-	}
-	float radius = object->GetWorldBound().GetRadius();
-	NiPoint3 right = camera->GetWorldRightVector();
-	NiPoint3 up = camera->GetWorldUpVector();
-	right *= radius;
-	up *= radius;
-	float cornerX, cornerY;
-	ProjectToViewPort( camera, location + right + up, cornerX, cornerY );
-	if ( manager->IsZoomed() ) {
-		cornerX = ( cornerX * frustumWidth - frustumLeft ) / ( port.right - port.left );
-		cornerY = ( cornerY * frustumHeight - frustumBottom ) / ( port.top - port.bottom );
-	}
-	float width = cornerX - x;
-	float height = cornerY - y;
-	float aspect = g_kIconManager.GetScreenHeight() / g_kIconManager.GetScreenWidth();
-	if ( manager->IsZoomed() ) {
-		aspect = ( port.right - port.left ) * aspect / ( port.top - port.bottom );
-	}
-	corners[0]->SizeToArtwork( true );
-	corners[1]->SizeToArtwork( true );
-	corners[2]->SizeToArtwork( true );
-	corners[3]->SizeToArtwork( true );
-
-	// No wider than a quarter of the view, no narrower than four corners.
-	if ( manager->IsZoomed() ) {
-		height /= aspect;
-		float limit = frustumWidth / ( port.right - port.left ) * 0.25f;
-		if ( width > limit ) {
-			height = limit / width * height;
-			width = limit;
+		// No wider than a quarter of the view, no narrower than four corners.
+		if ( manager->IsZoomed() ) {
+			float share = frustumWidth / ( port.right - port.left );
+			height /= aspect;
+			if ( width > share * 0.25f ) {
+				float scale = share * 0.25f / width;
+				width = share * 0.25f;
+				height *= scale;
+			} else if ( width < corners[0]->GetWidth() * 4.0f ) {
+				width = corners[0]->GetWidth() * 4.0f;
+				height = corners[0]->GetHeight() * 8.0f;
+			}
+		} else if ( width > 0.25f ) {
+			width = 0.25f;
+			height = 0.25f / aspect;
 		} else if ( width < corners[0]->GetWidth() * 4.0f ) {
 			width = corners[0]->GetWidth() * 4.0f;
 			height = corners[0]->GetHeight() * 8.0f;
 		}
-	} else if ( width > 0.25f ) {
-		width = 0.25f;
-		height = 0.25f / aspect;
-	} else if ( width < corners[0]->GetWidth() * 4.0f ) {
-		width = corners[0]->GetWidth() * 4.0f;
-		height = corners[0]->GetHeight() * 8.0f;
-	}
 
-	reticleRect.width = width;
-	reticleRect.height = height;
-	float top = ( 1.0f - y ) - height * 0.5f;
-	float left = x - width * 0.5f;
-	reticleRect.left = left;
-	reticleRect.top = top;
-	corners[0]->SetPosition( left, top );
-	corners[1]->SetPosition( reticleRect.width + reticleRect.left - corners[1]->GetWidth(), reticleRect.top );
-	corners[2]->SetPosition( reticleRect.left, reticleRect.height + reticleRect.top - corners[2]->GetHeight() );
-	corners[3]->SetPosition( reticleRect.width + reticleRect.left - corners[3]->GetWidth(), reticleRect.height + reticleRect.top - corners[3]->GetHeight() );
+		reticleRect.width = width;
+		reticleRect.height = height;
+		float left = x - width * 0.5f;
+		reticleRect.left = left;
+		float top = ( 1.0f - y ) - height * 0.5f;
+		reticleRect.top = top;
+		corners[0]->SetPosition( left, top );
+		corners[1]->SetPosition( reticleRect.width + reticleRect.left - corners[1]->GetWidth(), reticleRect.top );
+		corners[2]->SetPosition( reticleRect.left, reticleRect.height + reticleRect.top - corners[2]->GetHeight() );
+		corners[3]->SetPosition( reticleRect.width + reticleRect.left - corners[3]->GetWidth(), reticleRect.height + reticleRect.top - corners[3]->GetHeight() );
+	}
 }
 
 /*

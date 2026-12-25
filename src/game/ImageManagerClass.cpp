@@ -67,6 +67,15 @@ static char imagePath[256];
 // DATA: STBC 0x00980504
 static char detailPath[256];
 
+// The details' texture subdirectories (retail keeps them in .rdata ahead of
+// the unit's vtables, so they are constants; names invented).
+// DATA: STBC 0x0088b674
+static const char LOW_DETAIL_DIRECTORY[] = "/Low";
+// DATA: STBC 0x0088b67c
+static const char MEDIUM_DETAIL_DIRECTORY[] = "/Medium";
+// DATA: STBC 0x0088b684
+static const char HIGH_DETAIL_DIRECTORY[] = "/High";
+
 // The image manager (the SWIG variable g_kImageManager).
 // FUNCTION: STBC 0x0044e2d0 _$E224
 // FUNCTION: STBC 0x0044e2e0 _$E221
@@ -139,19 +148,18 @@ static buffer.
 ================
 */
 // FUNCTION: STBC 0x0044e4c0 ?FindDetailPath@ImageManagerClass@@QAEPADPAD@Z
-// PARKED: register allocation: retail sets the unknown detail's path on the switch's no-case edge after the cases, re-read from the stack (mov ebx, [esp+14h]); the initialised local is set up front from ebp (an explicit default: 97.2, the compare chain falls into it)
 char *ImageManagerClass::FindDetailPath( char *path ) {
 	strcpy( imagePath, path );
-	char *detailDirectory = path;		// BUG: an unknown detail uses the path itself
+	const char *detailDirectory;	// BUG: left unset for an unknown detail (retail reads its slot, path's own, 0x44E50F: the path itself)
 	switch ( imageDetail ) {
 	case LOW_IMAGE_DETAIL:
-		detailDirectory = "/Low";
+		detailDirectory = LOW_DETAIL_DIRECTORY;
 		break;
 	case MED_IMAGE_DETAIL:
-		detailDirectory = "/Medium";
+		detailDirectory = MEDIUM_DETAIL_DIRECTORY;
 		break;
 	case HIGH_IMAGE_DETAIL:
-		detailDirectory = "/High";
+		detailDirectory = HIGH_DETAIL_DIRECTORY;
 		break;
 	}
 	char *separator = strrchr( imagePath, '/' );

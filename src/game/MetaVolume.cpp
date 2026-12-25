@@ -15,8 +15,8 @@
 #include "NiMain.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004bc9a0 _$E422
-// FUNCTION: STBC 0x004bc9c0 _$E421
+// FUNCTION: STBC 0x004bc9a0 _$E423
+// FUNCTION: STBC 0x004bc9c0 _$E422
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004bc920 _$E32
@@ -148,11 +148,7 @@ NiAVObject *MetaVolume::GetInfluenceGeometry( void ) const {
 	}
 	NiNode *node = new NiNode;
 	node->AttachChild( (NiAVObject *)sphereModel->Clone(), false );
-	float scale = radius;
-	if ( scale <= 0.0f ) {
-		scale = -scale;
-	}
-	node->SetScale( scale );
+	node->SetScale( radius );
 	node->Update( 0.0f );
 	node->UpdateProperties();
 	return node;
@@ -168,16 +164,17 @@ the unit sphere, drawn in wireframe.
 ================
 */
 // FUNCTION: STBC 0x004bbfd0
-// DRAFT: inline budget: this build calls NiProperty::SetBit out of line in the wireframe property's constructor (44 nested units short), where retail expands and folds it; vertexCount and vertices swap ebx and ebp; the face table's stores and the second and third edges' Length squares are ordered differently
 void MetaVolume::BuildUnitSphere( void ) {
+	// MATCH-PENDING: R17, the golden ratio and the number of subdivisions are named, as Nebula::CreateSphere names them: only the inline budget and the x87 operand order show them
 	// the icosahedron's faces, and its corners on three golden rectangles
+	float golden = 1.618034f;
 	NiPoint3 corners[12] = {
-		NiPoint3( 1.618034f, 1.0f, 0.0f ),	NiPoint3( -1.618034f, 1.0f, 0.0f ),
-		NiPoint3( 1.618034f, -1.0f, 0.0f ),	NiPoint3( -1.618034f, -1.0f, 0.0f ),
-		NiPoint3( 1.0f, 0.0f, 1.618034f ),	NiPoint3( 1.0f, 0.0f, -1.618034f ),
-		NiPoint3( -1.0f, 0.0f, 1.618034f ),	NiPoint3( -1.0f, 0.0f, -1.618034f ),
-		NiPoint3( 0.0f, 1.618034f, 1.0f ),	NiPoint3( 0.0f, -1.618034f, 1.0f ),
-		NiPoint3( 0.0f, 1.618034f, -1.0f ),	NiPoint3( 0.0f, -1.618034f, -1.0f )
+		NiPoint3( golden, 1.0f, 0.0f ),	NiPoint3( -golden, 1.0f, 0.0f ),
+		NiPoint3( golden, -1.0f, 0.0f ),	NiPoint3( -golden, -1.0f, 0.0f ),
+		NiPoint3( 1.0f, 0.0f, golden ),	NiPoint3( 1.0f, 0.0f, -golden ),
+		NiPoint3( -1.0f, 0.0f, golden ),	NiPoint3( -1.0f, 0.0f, -golden ),
+		NiPoint3( 0.0f, golden, 1.0f ),	NiPoint3( 0.0f, -golden, 1.0f ),
+		NiPoint3( 0.0f, golden, -1.0f ),	NiPoint3( 0.0f, -golden, -1.0f )
 	};
 	unsigned short faces[60] = {
 		0, 8, 4,	0, 5, 10,	2, 4, 9,	2, 11, 5,
@@ -187,47 +184,62 @@ void MetaVolume::BuildUnitSphere( void ) {
 		8, 6, 4,	9, 4, 6,	10, 5, 7,	11, 7, 5
 	};
 
-	int vertexCount = 12;
-	NiPoint3 *vertices = new NiPoint3[72];
-	unsigned short *oldFaces = new unsigned short[240];
-	unsigned short *newFaces = new unsigned short[240];
+	const unsigned int subdivisions = 1;
+	unsigned int i;
 
-	int i;
+	unsigned int vertexCount = 12;
+	unsigned int faceCount = 20;
+	unsigned int maxVertices = vertexCount;
+	unsigned int maxFaces = faceCount;
+	for ( i = 0; i < subdivisions; i++ ) {
+		maxVertices += maxFaces * 3;
+		maxFaces *= 4;
+	}
+
+	NiPoint3 *vertices = new NiPoint3[maxVertices];
+	unsigned short *triangles = new unsigned short[maxFaces * 3];
+	unsigned short *spare = new unsigned short[maxFaces * 3];
 	for ( i = 0; i < 12; i++ ) {
 		corners[i].Unitize();
 		vertices[i] = corners[i];
 	}
-	memcpy( oldFaces, faces, sizeof( faces ) );
+	memcpy( triangles, faces, sizeof( faces ) );
 
-	unsigned short *face = oldFaces;
-	unsigned short *newFace = newFaces;
-	for ( i = 0; i < 20; i++ ) {
-		unsigned short a = *face++;
-		unsigned short b = *face++;
-		unsigned short c = *face++;
-		vertices[vertexCount] = vertices[a] + vertices[b];
-		vertices[vertexCount].Unitize();
-		vertices[vertexCount + 1] = vertices[b] + vertices[c];
-		vertices[vertexCount + 1].Unitize();
-		vertices[vertexCount + 2] = vertices[a] + vertices[c];
-		vertices[vertexCount + 2].Unitize();
-		*newFace++ = a;
-		*newFace++ = vertexCount;
-		*newFace++ = vertexCount + 2;
-		*newFace++ = b;
-		*newFace++ = vertexCount + 1;
-		*newFace++ = vertexCount;
-		*newFace++ = c;
-		*newFace++ = vertexCount + 2;
-		*newFace++ = vertexCount + 1;
-		*newFace++ = vertexCount;
-		*newFace++ = vertexCount + 1;
-		*newFace++ = vertexCount + 2;
-		vertexCount += 3;
+	for ( unsigned int level = 0; level < subdivisions; level++ ) {
+		unsigned short *in = triangles;
+		unsigned short *out = spare;
+		for ( i = 0; i < faceCount; i++ ) {
+			unsigned short a = *in++;
+			unsigned short b = *in++;
+			unsigned short c = *in++;
+			vertices[vertexCount] = vertices[a] + vertices[b];
+			vertices[vertexCount].Unitize();
+			vertices[vertexCount + 1] = vertices[b] + vertices[c];
+			vertices[vertexCount + 1].Unitize();
+			vertices[vertexCount + 2] = vertices[c] + vertices[a];
+			vertices[vertexCount + 2].Unitize();
+			*out++ = a;
+			*out++ = vertexCount;
+			*out++ = vertexCount + 2;
+			*out++ = b;
+			*out++ = vertexCount + 1;
+			*out++ = vertexCount;
+			*out++ = c;
+			*out++ = vertexCount + 2;
+			*out++ = vertexCount + 1;
+			*out++ = vertexCount;
+			*out++ = vertexCount + 1;
+			*out++ = vertexCount + 2;
+			vertexCount += 3;
+		}
+		unsigned short *swap = triangles;
+		triangles = spare;
+		spare = swap;
+		faceCount *= 4;
 	}
 
-	NiTriShape *shape = new NiTriShape( vertexCount, vertices, NULL, NULL, NULL, 80, newFaces );
-	delete [] oldFaces;
+	NiTriShape *shape = new NiTriShape( vertexCount, vertices, NULL, NULL, NULL, faceCount, triangles );
+	delete [] spare;
 	shape->CollapseVertices( 0 );
 	sphereModel = shape;
 
@@ -268,24 +280,13 @@ invented, from what it sums).
 ================
 */
 // FUNCTION: STBC 0x004bc7c0
-// PARKED: x87 operand order: retail squares the offset's x, z, then y from its stack copy and scales y and x off the stack; this build keeps z on the stack top (c2trace --operands: x*x weighs h1 against h2 for y*y and z*z, a symbol-key order)
 float MetaVolume::GetSampleAndNormalAtPoint( const NiPoint3 *point, NiTArray< NiPointer<MetaVolume> > *volumes, NiPoint3 *direction ) {
+	// MATCH-PENDING: R17, exact only through the invented MetaVolume::GetSampleAndNormalAt (MetaVolume.h), modelled on GetSampleAt: only the x87 operand order shows it
 	float total = 0.0f;
 	NiPointer<MetaVolume> *volume = volumes->GetBase();
 	unsigned int count = volumes->GetSize();
 	do {
-		MetaVolume *metaVolume = *volume;
-		NiPoint3 offset = *point - metaVolume->center;
-		float distance = offset.SqrLength();
-		float volumeStrength;
-		if ( distance < metaVolume->radiusSquared ) {
-			float falloff = 1.0f - distance / metaVolume->radiusSquared;
-			volumeStrength = falloff * metaVolume->strength * falloff;
-			*direction += offset * volumeStrength;
-		} else {
-			volumeStrength = 0.0f;
-		}
-		total += volumeStrength;
+		total += ( *volume )->GetSampleAndNormalAt( *point, *direction );
 		volume++;
 	} while ( --count );
 	return total;

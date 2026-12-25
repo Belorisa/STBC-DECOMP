@@ -9,7 +9,7 @@
 #include "renderer/DDDevice.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007ba4c0 _$E219
+// FUNCTION: STBC 0x007ba4c0 _$E223
 // FUNCTION: STBC 0x007ba460 _$E17
 // FUNCTION: STBC 0x007ba480 _$E15
 // FUNCTION: STBC 0x007ba490 _$E23
@@ -17,28 +17,30 @@
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x007ba4e0 _$E37
-// FUNCTION: STBC 0x007ba4f0 _$E72
+// FUNCTION: STBC 0x007ba4f0 _$E76
 // FUNCTION: STBC 0x007ba500 _$E44
 // FUNCTION: STBC 0x007ba510 _$E57
-// FUNCTION: STBC 0x007ba520 _$E76
-// FUNCTION: STBC 0x007ba530 _$E80
-// FUNCTION: STBC 0x007ba540 _$E84
-// FUNCTION: STBC 0x007ba550 _$E88
-// FUNCTION: STBC 0x007ba560 _$E110
-// FUNCTION: STBC 0x007ba570 _$E115
-// FUNCTION: STBC 0x007ba580 _$E202
+// FUNCTION: STBC 0x007ba520 _$E80
+// FUNCTION: STBC 0x007ba530 _$E84
+// FUNCTION: STBC 0x007ba540 _$E88
+// FUNCTION: STBC 0x007ba550 _$E92
+// FUNCTION: STBC 0x007ba560 _$E114
+// FUNCTION: STBC 0x007ba570 _$E119
+// FUNCTION: STBC 0x007ba580 _$E206
 
+// The statics are the class's, as in DamageTool.exe (ms_pDesc, ms_pMode,
+// ms_bFullscreen and ms_b32BitZBuffer, protected there too).
 // DATA: STBC 0x9A0B34
-static Ni3DDeviceDesc *selectedDevice;
+Ni3DDeviceDesc *NiD3DSelect::selectedDevice;
 
 // DATA: STBC 0x9A0B38
-static Ni3DDeviceDesc::DisplayMode *selectedMode;
+Ni3DDeviceDesc::DisplayMode *NiD3DSelect::selectedMode;
 
 // DATA: STBC 0x9A0B3C
-static bool fullscreenSelected;
+bool NiD3DSelect::fullscreenSelected;
 
 // DATA: STBC 0x9A0B3D
-static bool deepZBufferSelected;
+bool NiD3DSelect::deepZBufferSelected;
 
 /*
 ================
@@ -155,7 +157,6 @@ The dialog procedure. A double click on a device accepts the dialog.
 ================
 */
 // FUNCTION: STBC 0x7B9B20
-// PARKED: branch threading: in the windowed-combo case retail keeps the flag in CL across the selection's if and compares at the join (jl to the cmp); this build threads the comparison into the if's body (cmp bl, al before the store) and compares memory on the other path
 BOOL CALLBACK NiD3DSelect::Callback( HWND dialog, UINT message, WPARAM wParam, LPARAM lParam ) {
 	switch ( message ) {
 		case WM_INITDIALOG: {
@@ -347,7 +348,6 @@ loses the stencil flag (a quirk of the original).
 ================
 */
 // FUNCTION: STBC 0x7BA2E0
-// PARKED: store forwarding: retail re-reads the fullscreen flag through the reference after the inlined Select; this build tests the global it just reloaded
 NiD3DRender *NiD3DSelect::CreateRenderer( HWND window, HWND renderWindow, bool stencil, bool &fullscreen ) {
 	RECT rect;
 	GetWindowRect( window, &rect );
@@ -356,7 +356,8 @@ NiD3DRender *NiD3DSelect::CreateRenderer( HWND window, HWND renderWindow, bool s
 	if ( stencil ) {
 		flags = RENDER_Z_BUFFER_STENCIL;
 	}
-	for ( ;; ) {
+	NiD3DRender *renderer = NULL;
+	while ( !renderer ) {
 		Ni3DDeviceDesc *device;
 		Ni3DDeviceDesc::DisplayMode *mode;
 		bool deepZBuffer;
@@ -370,7 +371,6 @@ NiD3DRender *NiD3DSelect::CreateRenderer( HWND window, HWND renderWindow, bool s
 			flags |= RENDER_Z_BUFFER;
 		}
 
-		NiD3DRender *renderer;
 		if ( fullscreen ) {
 			if ( mode ) {
 				switch ( mode->bitDepth ) {
@@ -389,14 +389,13 @@ NiD3DRender *NiD3DSelect::CreateRenderer( HWND window, HWND renderWindow, bool s
 		} else {
 			renderer = NiD3DRender::Create( RENDER_WINDOWED, 0, 0, flags, renderWindow, window, device );
 		}
-		if ( renderer ) {
-			return renderer;
+		if ( !renderer ) {
+			MoveWindow( window, rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top, TRUE );
+			char text[512];
+			sprintf( text, "D3D Render Creation Error\nError string from renderer was:\n\"%s\"\n", NiD3DRender::errorString );
+			NiMessageBox( text, "Renderer Creation Failure" );
+			flags = 0;
 		}
-
-		MoveWindow( window, rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top, TRUE );
-		char text[512];
-		sprintf( text, "D3D Render Creation Error\nError string from renderer was:\n\"%s\"\n", NiD3DRender::errorString );
-		NiMessageBox( text, "Renderer Creation Failure" );
-		flags = 0;
 	}
+	return renderer;
 }

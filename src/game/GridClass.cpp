@@ -40,8 +40,8 @@
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x004997b0 _$E73
 // FUNCTION: STBC 0x004997c0 _$E72
-// FUNCTION: STBC 0x004997d0 _$E169
-// FUNCTION: STBC 0x004997e0 _$E168
+// FUNCTION: STBC 0x004997d0 _$E144
+// FUNCTION: STBC 0x004997e0 _$E143
 // FUNCTION: STBC 0x004997f0 _$E77
 // FUNCTION: STBC 0x00499800 _$E76
 // FUNCTION: STBC 0x00499810 _$E81
@@ -52,30 +52,30 @@
 // FUNCTION: STBC 0x00499860 _$E88
 // FUNCTION: STBC 0x00499870 _$E104
 // FUNCTION: STBC 0x00499880 _$E103
-// FUNCTION: STBC 0x00499890 _$E176
-// FUNCTION: STBC 0x004998a0 _$E175
-// FUNCTION: STBC 0x004998b0 _$E189
-// FUNCTION: STBC 0x004998c0 _$E188
+// FUNCTION: STBC 0x00499890 _$E151
+// FUNCTION: STBC 0x004998a0 _$E150
+// FUNCTION: STBC 0x004998b0 _$E164
+// FUNCTION: STBC 0x004998c0 _$E163
 // FUNCTION: STBC 0x004998d0 _$E109
 // FUNCTION: STBC 0x004998e0 _$E108
-// FUNCTION: STBC 0x004998f0 _$E256
-// FUNCTION: STBC 0x00499900 _$E255
+// FUNCTION: STBC 0x004998f0 _$E237
+// FUNCTION: STBC 0x00499900 _$E236
 // FUNCTION: STBC 0x00499910 _$E113
 // FUNCTION: STBC 0x00499920 _$E112
-// FUNCTION: STBC 0x00499930 _$E260
-// FUNCTION: STBC 0x00499940 _$E259
-// FUNCTION: STBC 0x00499950 _$E267
-// FUNCTION: STBC 0x00499960 _$E266
+// FUNCTION: STBC 0x00499930 _$E241
+// FUNCTION: STBC 0x00499940 _$E240
+// FUNCTION: STBC 0x00499950 _$E248
+// FUNCTION: STBC 0x00499960 _$E247
 // FUNCTION: STBC 0x00499970 _$E277
 // FUNCTION: STBC 0x00499980 _$E276
 // FUNCTION: STBC 0x00499990 _$E281
 // FUNCTION: STBC 0x004999a0 _$E280
-// FUNCTION: STBC 0x004999b0 _$E194
-// FUNCTION: STBC 0x004999c0 _$E193
-// FUNCTION: STBC 0x004999d0 _$E153
-// FUNCTION: STBC 0x004999e0 _$E152
-// FUNCTION: STBC 0x004999f0 _$E157
-// FUNCTION: STBC 0x00499a00 _$E156
+// FUNCTION: STBC 0x004999b0 _$E169
+// FUNCTION: STBC 0x004999c0 _$E168
+// FUNCTION: STBC 0x004999d0 _$E255
+// FUNCTION: STBC 0x004999e0 _$E254
+// FUNCTION: STBC 0x004999f0 _$E259
+// FUNCTION: STBC 0x00499a00 _$E258
 // FUNCTION: STBC 0x00499a10 _$E293
 // FUNCTION: STBC 0x00499a20 _$E292
 // FUNCTION: STBC 0x00499a30 _$E300
@@ -104,12 +104,12 @@
 // FUNCTION: STBC 0x00499ba0 _$E327
 // FUNCTION: STBC 0x00499bb0 _$E332
 // FUNCTION: STBC 0x00499bc0 _$E331
-// FUNCTION: STBC 0x00499bd0 _$E199
-// FUNCTION: STBC 0x00499be0 _$E198
+// FUNCTION: STBC 0x00499bd0 _$E174
+// FUNCTION: STBC 0x00499be0 _$E173
 // FUNCTION: STBC 0x00499bf0 _$E336
 // FUNCTION: STBC 0x00499c00 _$E335
-// FUNCTION: STBC 0x00499c10 _$E204
-// FUNCTION: STBC 0x00499c20 _$E203
+// FUNCTION: STBC 0x00499c10 _$E179
+// FUNCTION: STBC 0x00499c20 _$E178
 // FUNCTION: STBC 0x00499c30 _$E350
 // FUNCTION: STBC 0x00499c40 _$E349
 // FUNCTION: STBC 0x00499c50 _$E354
@@ -120,40 +120,40 @@
 // FUNCTION: STBC 0x00499ca0 _$E361
 // FUNCTION: STBC 0x00499cb0 _$E132
 // FUNCTION: STBC 0x00499cc0 _$E131
-// FUNCTION: STBC 0x00499cd0 _$E161
-// FUNCTION: STBC 0x00499ce0 _$E160
-// FUNCTION: STBC 0x00499cf0 _$E165
-// FUNCTION: STBC 0x00499d00 _$E164
+// FUNCTION: STBC 0x00499cd0 _$E263
+// FUNCTION: STBC 0x00499ce0 _$E262
+// FUNCTION: STBC 0x00499cf0 _$E267
+// FUNCTION: STBC 0x00499d00 _$E266
 // FUNCTION: STBC 0x00499d10 _$E366
 // FUNCTION: STBC 0x00499d20 _$E365
-// FUNCTION: STBC 0x00499d30 _$E210
-// FUNCTION: STBC 0x00499d40 _$E209
-// FUNCTION: STBC 0x00499d50 _$E147
-// FUNCTION: STBC 0x00499d60 _$E146
-// FUNCTION: STBC 0x00499d70 _$E220
-// FUNCTION: STBC 0x00499d80 _$E219
+// FUNCTION: STBC 0x00499d30 _$E185
+// FUNCTION: STBC 0x00499d40 _$E184
+// FUNCTION: STBC 0x00499d50 _$E190
+// FUNCTION: STBC 0x00499d60 _$E189
+// FUNCTION: STBC 0x00499d70 _$E200
+// FUNCTION: STBC 0x00499d80 _$E199
 // FUNCTION: STBC 0x00499dc0 _$E370
 // FUNCTION: STBC 0x00499dd0 _$E369
-// FUNCTION: STBC 0x00499de0 _$E225
-// FUNCTION: STBC 0x00499df0 _$E224
+// FUNCTION: STBC 0x00499de0 _$E205
+// FUNCTION: STBC 0x00499df0 _$E204
 // FUNCTION: STBC 0x00499e00 _$E374
 // FUNCTION: STBC 0x00499e10 _$E373
 // FUNCTION: STBC 0x00499e20 _$E378
 // FUNCTION: STBC 0x00499e30 _$E377
-// FUNCTION: STBC 0x00499e40 _$E230
-// FUNCTION: STBC 0x00499e50 _$E229
+// FUNCTION: STBC 0x00499e40 _$E210
+// FUNCTION: STBC 0x00499e50 _$E209
 // FUNCTION: STBC 0x00499e60 _$E382
 // FUNCTION: STBC 0x00499e70 _$E381
-// FUNCTION: STBC 0x00499e80 _$E215
-// FUNCTION: STBC 0x00499e90 _$E214
+// FUNCTION: STBC 0x00499e80 _$E195
+// FUNCTION: STBC 0x00499e90 _$E194
 // FUNCTION: STBC 0x00499ea0 _$E386
 // FUNCTION: STBC 0x00499eb0 _$E385
 // FUNCTION: STBC 0x00499ec0 _$E390
 // FUNCTION: STBC 0x00499ed0 _$E389
-// FUNCTION: STBC 0x00499ee0 _$E235
-// FUNCTION: STBC 0x00499ef0 _$E234
-// FUNCTION: STBC 0x00499f00 _$E240
-// FUNCTION: STBC 0x00499f10 _$E239
+// FUNCTION: STBC 0x00499ee0 _$E215
+// FUNCTION: STBC 0x00499ef0 _$E214
+// FUNCTION: STBC 0x00499f00 _$E220
+// FUNCTION: STBC 0x00499f10 _$E219
 // FUNCTION: STBC 0x00499f20 _$E394
 // FUNCTION: STBC 0x00499f30 _$E393
 // FUNCTION: STBC 0x00499f40 _$E398
@@ -170,14 +170,14 @@
 // FUNCTION: STBC 0x00499ff0 _$E417
 // FUNCTION: STBC 0x0049a000 _$E422
 // FUNCTION: STBC 0x0049a010 _$E421
-// FUNCTION: STBC 0x0049a020 _$E245
-// FUNCTION: STBC 0x0049a030 _$E244
+// FUNCTION: STBC 0x0049a020 _$E225
+// FUNCTION: STBC 0x0049a030 _$E224
 // FUNCTION: STBC 0x0049a040 _$E426
 // FUNCTION: STBC 0x0049a050 _$E425
 // FUNCTION: STBC 0x0049a060 _$E123
 // FUNCTION: STBC 0x0049a070 _$E122
-// FUNCTION: STBC 0x0049a080 _$E250
-// FUNCTION: STBC 0x0049a090 _$E249
+// FUNCTION: STBC 0x0049a080 _$E230
+// FUNCTION: STBC 0x0049a090 _$E229
 // FUNCTION: STBC 0x0049a0a0 _$E430
 // FUNCTION: STBC 0x0049a0b0 _$E429
 // FUNCTION: STBC 0x0049a0c0 _$E435
@@ -524,44 +524,39 @@ it, with a bound of radius 50 around the point.
 ================
 */
 // FUNCTION: STBC 0x00499400
-// DRAFT: x87 and registers: retail keeps the end y and the increment on the FPU through the loop (this build stores both to the frame), the line count in EBP and the lines in a frame slot (this build EBP)
 void GridClass::UpdatePosition( NiPoint3 *position ) {
 	NiLines *lines = GetLines();
 	NiLinesData *data = lines->GetLinesData();
 	int stepSize = step;
 	int count = data->GetVertexCount();
 	NiPoint3 *vertices = data->GetVertices();
-	int length = lineLength;
 	float x = position->x;
 	float y = position->y;
-	float half = length / 2;
-	x = x - (int)x % stepSize - half;
-	y = y - (int)y % stepSize - half;
+	int length = lineLength;
+	x = x - (int)x % stepSize - length / 2;
+	y = y - (int)y % stepSize - length / 2;
 	float startX = x;
 	float startY = y;
-	float endX = startX + length;
-	float increment = stepSize;
-	float endY = startY + length;
 	for ( int i = 0; i < count / 4; i++ ) {
 		vertices[i * 4].x = startX;
 		vertices[i * 4].y = y;
 		vertices[i * 4].z = 0.0f;
-		vertices[i * 4 + 1].x = endX;
+		vertices[i * 4 + 1].x = startX + length;
 		vertices[i * 4 + 1].y = y;
 		vertices[i * 4 + 1].z = 0.0f;
 		vertices[i * 4 + 2].x = x;
 		vertices[i * 4 + 2].y = startY;
 		vertices[i * 4 + 2].z = 0.0f;
 		vertices[i * 4 + 3].x = x;
-		vertices[i * 4 + 3].y = endY;
+		vertices[i * 4 + 3].y = startY + length;
 		vertices[i * 4 + 3].z = 0.0f;
-		x += increment;
-		y += increment;
+		x += stepSize;
+		y += stepSize;
 	}
 
 	NiBound bound;
-	bound.SetCenter( *position );
 	bound.SetRadius( 50.0f );
+	bound.SetCenter( *position );
 	lines->GetLinesData()->GetBound() = bound;
 }
 
@@ -574,22 +569,22 @@ grid's plane; the rotation's third column is the plane's normal.
 ================
 */
 // FUNCTION: STBC 0x00499590 ?GetPlaneIntersection@GridClass@@QAE?AVNiPoint3@@V2@0@Z
-// PARKED: x87 order: in the plane's dot product ours keeps the center's x on the FPU (fmul st(2), popped later) where retail multiplies it in place by the normal's x from memory
+// PARKED: register: the two dot products of the line load the normal's x first, retail the argument's x (the operand sort reads symbol numbers; y and z agree)
 NiPoint3 GridClass::GetPlaneIntersection( NiPoint3 origin, NiPoint3 direction ) {
-	NiPoint3 normal( 0.0f, 0.0f, 1.0f );
-	normal = normal * NiMatrix3( GetWorldRotation() );
+	// The plane's normal, and at the end the point where the line crosses the plane.
+	NiPoint3 point( 0.0f, 0.0f, 1.0f );
+	point = point * NiMatrix3( GetWorldRotation() );
 	NiPoint3 center = GetWorldLocation();
-	float planeDistance = -( center * normal );
-	float denominator = planeDistance + normal * direction;
+	float planeDistance = -( center * point );
+	float denominator = planeDistance + point * direction;
 	if ( denominator == 0.0f ) {
 		denominator = 1e-06f;
 	}
-	float t = -( normal * origin ) / denominator;
-	NiPoint3 hit;
-	hit.x = direction.x * t + origin.x;
-	hit.y = direction.y * t + origin.y;
-	hit.z = direction.z * t + origin.z;
-	return hit;
+	float t = -( point * origin ) / denominator;
+	point.x = direction.x * t + origin.x;
+	point.y = direction.y * t + origin.y;
+	point.z = direction.z * t + origin.z;
+	return point;
 }
 
 /*

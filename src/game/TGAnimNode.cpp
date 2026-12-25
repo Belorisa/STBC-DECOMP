@@ -80,10 +80,10 @@
 // FUNCTION: STBC 0x006c5bf0 _$E308
 // FUNCTION: STBC 0x006c5c00 _$E173
 // FUNCTION: STBC 0x006c5c10 _$E172
-// FUNCTION: STBC 0x006c5c20 _$E294
-// FUNCTION: STBC 0x006c5c30 _$E293
-// FUNCTION: STBC 0x006c5c40 _$E298
-// FUNCTION: STBC 0x006c5c50 _$E297
+// FUNCTION: STBC 0x006c5c20 _$E291
+// FUNCTION: STBC 0x006c5c30 _$E290
+// FUNCTION: STBC 0x006c5c40 _$E295
+// FUNCTION: STBC 0x006c5c50 _$E294
 // FUNCTION: STBC 0x006c5c60 _$E321
 // FUNCTION: STBC 0x006c5c70 _$E320
 // FUNCTION: STBC 0x006c5c80 _$E328
@@ -558,7 +558,7 @@ objects under it.
 void TGAnimNode::ClearKeyframesUnder( NiAVObject *object ) {
 	NiKeyframeController *keyframeController = FindKeyframeController( object );
 	if ( keyframeController ) {
-		keyframeController->ClearData();
+		keyframeController->SetData( NULL );
 	}
 	// BUG: the visibility controller is looked up and never used
 	FindVisController( object );

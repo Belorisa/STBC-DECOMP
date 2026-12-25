@@ -513,7 +513,6 @@ NiGeometryData::GetViewerStrings
 ================
 */
 // FUNCTION: STBC 0x7ED730
-// PARKED: inline budget: retail expands NiTArray<char *>::SetSize at the texture-set count's Add (share 224, cost 225: 1 unit short) and so calls SetAt there; the register swap follows. Only NiTArray.h's SetAtGrow cost moves it
 void NiGeometryData::GetViewerStrings( NiTArray<char *> *strings ) {
 	NiObject::GetViewerStrings( strings );
 	strings->Add( NiGetViewerString( rtti.GetName() ) );

@@ -673,11 +673,13 @@ NiTMap::GetFirstPos
 The first item of the first non-empty bucket; NULL for an empty map.
 ================
 */
+// RULE-EXCEPTION: R35, the test has no braces, as in Gamebryo 1.1.2's
+// NiTMapBase.inl: their two units keep NiTMap::RemoveAll out of line in
+// ConditionalAI's destructor (0x478B60), where retail expands it
 template <class TKEY, class TVAL> inline NiTMapIterator NiTMap<TKEY, TVAL>::GetFirstPos() {
 	for ( unsigned int i = 0; i < hashSize; i++ ) {
-		if ( hashTable[i] ) {
+		if ( hashTable[i] )
 			return hashTable[i];
-		}
 	}
 	return 0;
 }

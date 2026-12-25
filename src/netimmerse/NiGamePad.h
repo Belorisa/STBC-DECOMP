@@ -75,8 +75,8 @@ protected:
 	PadAnalog *				GrabPadAnalog( AnalogStick stick );
 
 	float					lastProcessTime;		// 0x00 the time Process was last given (name invented)
-	int						unknown04;				// 0x04
-	int						unknown08;				// 0x08
+	int						unknown04;				// 0x04 cleared by the constructor; nothing reads it (DamageTool.exe's Process, 0x421EA0, is an empty stub)
+	int						unknown08;				// 0x08 the same
 	unsigned int			numButtons;				// 0x0C
 	PadButton **			buttons;				// 0x10
 	unsigned int			numSticks;				// 0x14

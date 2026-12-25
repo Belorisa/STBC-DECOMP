@@ -479,7 +479,7 @@ void EffectController::GetColor( float time, float &r, float &g, float &b ) {
 	if ( data->colorKeys.count == 0 ) {
 		return;
 	}
-	NiLinColorKey *key = data->colorKeys.keys;
+	NiLinColorKey *key = data->colorKeys.GetKeys();
 	int i;
 	for ( i = 0; i < data->colorKeys.count; i++ ) {
 		if ( key[i].GetTime() > time ) {
@@ -517,7 +517,7 @@ void EffectController::GetFloatValue( KeyArray<NiLinFloatKey> &keys, float time,
 	if ( keys.count == 0 ) {
 		return;
 	}
-	NiLinFloatKey *key = keys.keys;
+	NiLinFloatKey *key = keys.GetKeys();
 	int i;
 	for ( i = 0; i < keys.count; i++ ) {
 		if ( key[i].GetTime() > time ) {
@@ -574,7 +574,7 @@ jumps straight to the replacement, without testing the index again.
 void EffectController::AddColorKey( float time, float r, float g, float b ) {
 	NiColorA color( r, g, b );
 	int count = data->colorKeys.count;
-	NiLinColorKey *key = data->colorKeys.keys;
+	NiLinColorKey *key = data->colorKeys.GetKeys();
 	int i;
 	for ( i = 0; i < count; i++ ) {
 		if ( key[i].time == time ) {
@@ -596,7 +596,7 @@ Replaces the value of a key at the same time.
 */
 // FUNCTION: STBC 0x4CA5B0
 void EffectController::AddFloatKey( KeyArray<NiLinFloatKey> &keys, float time, float value ) {
-	NiLinFloatKey *key = keys.keys;
+	NiLinFloatKey *key = keys.GetKeys();
 	for ( int i = 0; i < keys.count; i++ ) {
 		if ( key[i].time == time ) {
 			key[i].value = value;
@@ -633,7 +633,7 @@ EffectController::RemoveColorKey
 */
 // FUNCTION: STBC 0x4CA780
 void EffectController::RemoveColorKey( float time ) {
-	NiLinColorKey *key = data->colorKeys.keys;
+	NiLinColorKey *key = data->colorKeys.GetKeys();
 	for ( int i = 0; i < data->colorKeys.count; i++ ) {
 		if ( key[i].time == time ) {
 			data->colorKeys.RemoveAt( i );
@@ -649,7 +649,7 @@ EffectController::RemoveFloatKey
 */
 // FUNCTION: STBC 0x4CA7F0
 void EffectController::RemoveFloatKey( KeyArray<NiLinFloatKey> &keys, float time ) {
-	NiLinFloatKey *key = keys.keys;
+	NiLinFloatKey *key = keys.GetKeys();
 	for ( int i = 0; i < keys.count; i++ ) {
 		if ( key[i].time == time ) {
 			keys.RemoveAt( i );

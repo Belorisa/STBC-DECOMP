@@ -150,10 +150,10 @@ protected:
 	NiTList<DistanceSphere *>	spheres;	// 0x0C owned
 
 public:
-	// takes over the sphere (invented name). Evidence: MetaNebula::AddSphere
-	// (0x59B520) expands an AddTail on the list at 0xC of its modifier, with
-	// the out-of-line AllocNode 0x59C5C0.
-	void			AddSphere( DistanceSphere *sphere ) { spheres.AddTail( sphere ); }
+	// the list itself (invented, named after MetaNebula::GetSpheres).
+	// Evidence: MetaNebula::AddSphere (0x59B520) expands an AddTail on the
+	// list at 0xC of its modifier, with the out-of-line AllocNode 0x59C5C0.
+	NiTList<DistanceSphere *> *	GetSpheres( void ) { return &spheres; }
 };
 
 #endif /* !__DISTANCEMODIFIER_H__ */

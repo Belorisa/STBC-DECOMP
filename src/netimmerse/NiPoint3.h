@@ -221,7 +221,7 @@ inline float NiPoint3::Unitize() {
 	return length;
 }
 
-// FUNCTION: STBC 0x42BC70 ?Cross@NiPoint3@@QBE?AV1@ABV1@@Z
+// FUNCTION: STBC 0x42BC70 ?Cross@NiPoint3@@QBE?AV1@ABV1@@Z @game/CameraObjectClass
 inline NiPoint3 NiPoint3::Cross( const NiPoint3 &pt ) const {
 	return NiPoint3( y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x );
 }

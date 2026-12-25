@@ -33,6 +33,9 @@ public:
 	float			GetY( void ) const { return y; }
 	float			GetZ( void ) const { return z; }
 	void			SetW( float w_ ) { w = w_; }
+	void			SetX( float x_ );
+	void			SetY( float y_ );
+	void			SetZ( float z_ );
 
 					NiQuaternion() {}
 					NiQuaternion( float w_, float x_, float y_, float z_ );
@@ -87,5 +90,18 @@ public:
 	// the cutoff for a sine near zero (Gamebryo 1.1.2: ms_fEpsilon)
 	static const float	epsilon;
 };
+
+// Defined below the class, as Gamebryo 1.1.2 does in NIQUATERNION.INL.
+inline void NiQuaternion::SetX( float x_ ) {
+	x = x_;
+}
+
+inline void NiQuaternion::SetY( float y_ ) {
+	y = y_;
+}
+
+inline void NiQuaternion::SetZ( float z_ ) {
+	z = z_;
+}
 
 #endif /* !__NIQUATERNION_H__ */

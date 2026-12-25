@@ -351,7 +351,7 @@ void TGCreditAction::Play( void ) {
 		pane->InsertChild( BIGGEST_POSITIVE_INT, paragraph, x, y );
 	}
 
-	SetDuration( duration + ( fadeIn + fadeOut ) );
+	duration += fadeIn + fadeOut;
 	TGTimedAction::Play();
 	duration -= fadeIn + fadeOut;
 }

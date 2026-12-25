@@ -299,8 +299,8 @@ protected:
 	TimeSliceProcess *	refreshProcess;		// 0x1C4 owned; the damage-refresh process (StartRefreshProcess; name invented)
 	// A list of voxel grids: the constructors' and the destructor's unwinds
 	// release it through 0x4C4220, NiTList<DamageVoxelGrid *>'s destructor
-	// (MetaVolumePolygonizer's grids).
-	NiTList<DamageVoxelGrid *>	unknown1C8;	// 0x1C8
+	// (MetaVolumePolygonizer's grids). Nothing else uses it.
+	NiTList<DamageVoxelGrid *>	voxelGrids;	// 0x1C8 (name invented, from its type)
 	int				clonedModelCount;	// 0x1E0
 
 	static TGEventHandlerTable	classHandlers;		// invented name

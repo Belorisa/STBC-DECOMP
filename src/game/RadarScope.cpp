@@ -51,8 +51,8 @@
 #include "TGModelUtils.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00545570 _$E533
-// FUNCTION: STBC 0x00545590 _$E532
+// FUNCTION: STBC 0x00545570 _$E532
+// FUNCTION: STBC 0x00545590 _$E531
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00542f70 _$E32
@@ -69,16 +69,16 @@
 // The handler table's dynamic initialiser and exit-time destructor.
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00543130 _$E518
-// FUNCTION: STBC 0x00543140 _$E514
-// FUNCTION: STBC 0x00543150 _$E517
-// FUNCTION: STBC 0x00543160 _$E515
+// FUNCTION: STBC 0x00543130 _$E517
+// FUNCTION: STBC 0x00543140 _$E513
+// FUNCTION: STBC 0x00543150 _$E516
+// FUNCTION: STBC 0x00543160 _$E514
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00543180 _$E523
-// FUNCTION: STBC 0x00543190 _$E520
-// FUNCTION: STBC 0x005431a0 _$E522
-// FUNCTION: STBC 0x005431b0 _$E521
+// FUNCTION: STBC 0x00543180 _$E522
+// FUNCTION: STBC 0x00543190 _$E519
+// FUNCTION: STBC 0x005431a0 _$E521
+// FUNCTION: STBC 0x005431b0 _$E520
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00542ff0 _$E64
@@ -109,10 +109,10 @@
 // FUNCTION: STBC 0x005440a0 _$E225
 // FUNCTION: STBC 0x005449e0 _$E233
 // FUNCTION: STBC 0x005449f0 _$E232
-// FUNCTION: STBC 0x00544b60 _$E363
-// FUNCTION: STBC 0x00544b70 _$E362
-// FUNCTION: STBC 0x00544c30 _$E367
-// FUNCTION: STBC 0x00544c40 _$E366
+// FUNCTION: STBC 0x00544b60 _$E362
+// FUNCTION: STBC 0x00544b70 _$E361
+// FUNCTION: STBC 0x00544c30 _$E366
+// FUNCTION: STBC 0x00544c40 _$E365
 // FUNCTION: STBC 0x00544cb0 _$E136
 // FUNCTION: STBC 0x00544cc0 _$E135
 // FUNCTION: STBC 0x00544cd0 _$E260
@@ -127,106 +127,106 @@
 // FUNCTION: STBC 0x00544d60 _$E278
 // FUNCTION: STBC 0x00544d70 _$E285
 // FUNCTION: STBC 0x00544d80 _$E284
-// FUNCTION: STBC 0x00544d90 _$E371
-// FUNCTION: STBC 0x00544da0 _$E370
-// FUNCTION: STBC 0x00544db0 _$E375
-// FUNCTION: STBC 0x00544dc0 _$E374
-// FUNCTION: STBC 0x00544dd0 _$E379
-// FUNCTION: STBC 0x00544de0 _$E378
-// FUNCTION: STBC 0x00544df0 _$E383
-// FUNCTION: STBC 0x00544e00 _$E382
-// FUNCTION: STBC 0x00544e10 _$E387
-// FUNCTION: STBC 0x00544e20 _$E386
-// FUNCTION: STBC 0x00544e30 _$E391
-// FUNCTION: STBC 0x00544e40 _$E390
-// FUNCTION: STBC 0x00544e50 _$E395
-// FUNCTION: STBC 0x00544e60 _$E394
-// FUNCTION: STBC 0x00544e70 _$E399
-// FUNCTION: STBC 0x00544e80 _$E398
-// FUNCTION: STBC 0x00544e90 _$E403
-// FUNCTION: STBC 0x00544ea0 _$E402
-// FUNCTION: STBC 0x00544eb0 _$E407
-// FUNCTION: STBC 0x00544ec0 _$E406
+// FUNCTION: STBC 0x00544d90 _$E370
+// FUNCTION: STBC 0x00544da0 _$E369
+// FUNCTION: STBC 0x00544db0 _$E374
+// FUNCTION: STBC 0x00544dc0 _$E373
+// FUNCTION: STBC 0x00544dd0 _$E378
+// FUNCTION: STBC 0x00544de0 _$E377
+// FUNCTION: STBC 0x00544df0 _$E382
+// FUNCTION: STBC 0x00544e00 _$E381
+// FUNCTION: STBC 0x00544e10 _$E386
+// FUNCTION: STBC 0x00544e20 _$E385
+// FUNCTION: STBC 0x00544e30 _$E390
+// FUNCTION: STBC 0x00544e40 _$E389
+// FUNCTION: STBC 0x00544e50 _$E394
+// FUNCTION: STBC 0x00544e60 _$E393
+// FUNCTION: STBC 0x00544e70 _$E398
+// FUNCTION: STBC 0x00544e80 _$E397
+// FUNCTION: STBC 0x00544e90 _$E402
+// FUNCTION: STBC 0x00544ea0 _$E401
+// FUNCTION: STBC 0x00544eb0 _$E406
+// FUNCTION: STBC 0x00544ec0 _$E405
 // FUNCTION: STBC 0x00544ed0 _$E141
 // FUNCTION: STBC 0x00544ee0 _$E140
-// FUNCTION: STBC 0x00544ef0 _$E411
-// FUNCTION: STBC 0x00544f00 _$E410
+// FUNCTION: STBC 0x00544ef0 _$E410
+// FUNCTION: STBC 0x00544f00 _$E409
 // FUNCTION: STBC 0x00544f10 _$E146
 // FUNCTION: STBC 0x00544f20 _$E145
-// FUNCTION: STBC 0x00544f30 _$E415
-// FUNCTION: STBC 0x00544f40 _$E414
-// FUNCTION: STBC 0x00544f50 _$E419
-// FUNCTION: STBC 0x00544f60 _$E418
-// FUNCTION: STBC 0x00544f70 _$E423
-// FUNCTION: STBC 0x00544f80 _$E422
-// FUNCTION: STBC 0x00544f90 _$E427
-// FUNCTION: STBC 0x00544fa0 _$E426
+// FUNCTION: STBC 0x00544f30 _$E414
+// FUNCTION: STBC 0x00544f40 _$E413
+// FUNCTION: STBC 0x00544f50 _$E418
+// FUNCTION: STBC 0x00544f60 _$E417
+// FUNCTION: STBC 0x00544f70 _$E422
+// FUNCTION: STBC 0x00544f80 _$E421
+// FUNCTION: STBC 0x00544f90 _$E426
+// FUNCTION: STBC 0x00544fa0 _$E425
 // FUNCTION: STBC 0x00544fb0 _$E155
 // FUNCTION: STBC 0x00544fc0 _$E154
-// FUNCTION: STBC 0x00544fd0 _$E431
-// FUNCTION: STBC 0x00544fe0 _$E430
-// FUNCTION: STBC 0x00544ff0 _$E435
-// FUNCTION: STBC 0x00545000 _$E434
-// FUNCTION: STBC 0x00545010 _$E439
-// FUNCTION: STBC 0x00545020 _$E438
+// FUNCTION: STBC 0x00544fd0 _$E430
+// FUNCTION: STBC 0x00544fe0 _$E429
+// FUNCTION: STBC 0x00544ff0 _$E434
+// FUNCTION: STBC 0x00545000 _$E433
+// FUNCTION: STBC 0x00545010 _$E438
+// FUNCTION: STBC 0x00545020 _$E437
 // FUNCTION: STBC 0x00545030 _$E161
 // FUNCTION: STBC 0x00545040 _$E160
 // FUNCTION: STBC 0x00545050 _$E166
 // FUNCTION: STBC 0x00545060 _$E165
 // FUNCTION: STBC 0x00545070 _$E176
 // FUNCTION: STBC 0x00545080 _$E175
-// FUNCTION: STBC 0x00545090 _$E443
-// FUNCTION: STBC 0x005450a0 _$E442
+// FUNCTION: STBC 0x00545090 _$E442
+// FUNCTION: STBC 0x005450a0 _$E441
 // FUNCTION: STBC 0x005450b0 _$E181
 // FUNCTION: STBC 0x005450c0 _$E180
-// FUNCTION: STBC 0x005450d0 _$E447
-// FUNCTION: STBC 0x005450e0 _$E446
-// FUNCTION: STBC 0x005450f0 _$E451
-// FUNCTION: STBC 0x00545100 _$E450
+// FUNCTION: STBC 0x005450d0 _$E446
+// FUNCTION: STBC 0x005450e0 _$E445
+// FUNCTION: STBC 0x005450f0 _$E450
+// FUNCTION: STBC 0x00545100 _$E449
 // FUNCTION: STBC 0x00545110 _$E186
 // FUNCTION: STBC 0x00545120 _$E185
-// FUNCTION: STBC 0x00545130 _$E455
-// FUNCTION: STBC 0x00545140 _$E454
+// FUNCTION: STBC 0x00545130 _$E454
+// FUNCTION: STBC 0x00545140 _$E453
 // FUNCTION: STBC 0x00545150 _$E171
 // FUNCTION: STBC 0x00545160 _$E170
-// FUNCTION: STBC 0x00545170 _$E459
-// FUNCTION: STBC 0x00545180 _$E458
-// FUNCTION: STBC 0x00545190 _$E463
-// FUNCTION: STBC 0x005451a0 _$E462
+// FUNCTION: STBC 0x00545170 _$E458
+// FUNCTION: STBC 0x00545180 _$E457
+// FUNCTION: STBC 0x00545190 _$E462
+// FUNCTION: STBC 0x005451a0 _$E461
 // FUNCTION: STBC 0x005451b0 _$E191
 // FUNCTION: STBC 0x005451c0 _$E190
 // FUNCTION: STBC 0x005451d0 _$E196
 // FUNCTION: STBC 0x005451e0 _$E195
-// FUNCTION: STBC 0x005451f0 _$E467
-// FUNCTION: STBC 0x00545200 _$E466
-// FUNCTION: STBC 0x00545210 _$E471
-// FUNCTION: STBC 0x00545220 _$E470
-// FUNCTION: STBC 0x00545230 _$E475
-// FUNCTION: STBC 0x00545240 _$E474
-// FUNCTION: STBC 0x00545250 _$E479
-// FUNCTION: STBC 0x00545260 _$E478
-// FUNCTION: STBC 0x00545270 _$E483
-// FUNCTION: STBC 0x00545280 _$E482
-// FUNCTION: STBC 0x00545290 _$E487
-// FUNCTION: STBC 0x005452a0 _$E486
-// FUNCTION: STBC 0x005452b0 _$E491
-// FUNCTION: STBC 0x005452c0 _$E490
-// FUNCTION: STBC 0x005452d0 _$E495
-// FUNCTION: STBC 0x005452e0 _$E494
+// FUNCTION: STBC 0x005451f0 _$E466
+// FUNCTION: STBC 0x00545200 _$E465
+// FUNCTION: STBC 0x00545210 _$E470
+// FUNCTION: STBC 0x00545220 _$E469
+// FUNCTION: STBC 0x00545230 _$E474
+// FUNCTION: STBC 0x00545240 _$E473
+// FUNCTION: STBC 0x00545250 _$E478
+// FUNCTION: STBC 0x00545260 _$E477
+// FUNCTION: STBC 0x00545270 _$E482
+// FUNCTION: STBC 0x00545280 _$E481
+// FUNCTION: STBC 0x00545290 _$E486
+// FUNCTION: STBC 0x005452a0 _$E485
+// FUNCTION: STBC 0x005452b0 _$E490
+// FUNCTION: STBC 0x005452c0 _$E489
+// FUNCTION: STBC 0x005452d0 _$E494
+// FUNCTION: STBC 0x005452e0 _$E493
 // FUNCTION: STBC 0x005452f0 _$E201
 // FUNCTION: STBC 0x00545300 _$E200
-// FUNCTION: STBC 0x00545310 _$E499
-// FUNCTION: STBC 0x00545320 _$E498
+// FUNCTION: STBC 0x00545310 _$E498
+// FUNCTION: STBC 0x00545320 _$E497
 // FUNCTION: STBC 0x00545330 _$E206
 // FUNCTION: STBC 0x00545340 _$E205
 // FUNCTION: STBC 0x00545350 _$E211
 // FUNCTION: STBC 0x00545360 _$E210
-// FUNCTION: STBC 0x005455a0 _$E503
-// FUNCTION: STBC 0x005455b0 _$E502
-// FUNCTION: STBC 0x005455c0 _$E508
-// FUNCTION: STBC 0x005455d0 _$E507
-// FUNCTION: STBC 0x005455e0 _$E512
-// FUNCTION: STBC 0x005455f0 _$E511
+// FUNCTION: STBC 0x005455a0 _$E502
+// FUNCTION: STBC 0x005455b0 _$E501
+// FUNCTION: STBC 0x005455c0 _$E507
+// FUNCTION: STBC 0x005455d0 _$E506
+// FUNCTION: STBC 0x005455e0 _$E511
+// FUNCTION: STBC 0x005455f0 _$E510
 
 // The icon of the ShipIcons group for a ship that is not known (invented name).
 #define DEFAULT_SHIP_ICON		0x65
@@ -250,9 +250,10 @@
 // DATA: STBC 0x008e3e44
 float RadarScope::unknown8E3E44 = 3.0f;
 
-// How long a bracket stays on a ship that hit the player, in seconds (invented name).
+// How long a bracket stays on a ship that hit the player, in seconds (invented name;
+// retail keeps it in .data, so it was not const).
 // DATA: STBC 0x008e3e48
-static const float BRACKET_TIME = 3.0f;
+static float bracketTime = 3.0f;
 
 // DATA: STBC 0x0098a7f0
 TGEventHandlerTable RadarBlip::classHandlers;
@@ -364,8 +365,11 @@ stretched to square pixels for the turn and back after it.
 ================
 */
 // FUNCTION: STBC 0x00543310 ?UpdateDirection@RadarBlip@@IAEXXZ
-// DRAFT: the call set matches (NiPoint3::Length out of line in Unitize, NiPoint3::operator*( float ) out of line, as retail); off: retail reads the local vector's x and y from memory for the dot and the length where this build keeps a copy in registers (and a frame slot for it). The heading needs a cast to NiPoint3 because TGPoint3 * NiMatrix3 is ambiguous with TGMatrix3's converting constructor. Retail converts the height and width each with fild qword and fdivp; this build divides with fidiv
 void RadarBlip::UpdateDirection( void ) {
+	// The screen's width is a float local: retail converts it with a fild of its own (0x543539), where the plain
+	// quotient has one fidiv.
+	// MATCH-PENDING: R17, the blip's centre is an NiPoint2 (only the frame's slots show it; two floats 97.3) and the
+	// height a float local (only the place of the fdivp shows it; 99.6 without)
 	if ( iconPoly == NULL || iconNum == BLIP_ICON_DOT ) {
 		return;
 	}
@@ -378,7 +382,9 @@ void RadarBlip::UpdateDirection( void ) {
 	TGPoint3 forward = ship->GetWorldForward();
 	forward.Unitize();
 	NiPoint3 local = TGModelUtils::WorldToLocalVector( player->GetNode(), forward );
-	NiPoint2 direction( local.x, local.y );
+	NiPoint2 direction;
+	direction.x = local.x;
+	direction.y = local.y;
 	float angle = -NiACos( NiPoint2::UNIT_Y * direction / direction.Length() );
 	if ( local.x > 0.0f ) {
 		angle = -angle;
@@ -388,17 +394,20 @@ void RadarBlip::UpdateDirection( void ) {
 
 	NiPoint3 *vertices = iconPoly->GetVertices();
 	GraphicsModeInfo *mode = GraphicsModeInfo::currentMode;
-	float centerX = ( vertices[3].x - vertices[0].x ) * 0.5f + vertices[0].x;
-	float centerY = ( vertices[1].y - vertices[0].y ) * 0.5f + vertices[0].y;
+	NiPoint2 center( ( vertices[3].x - vertices[0].x ) * 0.5f + vertices[0].x, ( vertices[1].y - vertices[0].y ) * 0.5f + vertices[0].y );
 	for ( int i = 0; i < 4; i++ ) {
 		NiPoint3 &vertex = vertices[i];
-		vertex.x -= centerX;
-		vertex.y -= centerY;
-		vertex.y /= (float)(unsigned int)mode->GetHeight() / (unsigned int)mode->GetWidth();
+		vertex.x -= center.x;
+		vertex.y -= center.y;
+		float height = (unsigned int)mode->GetHeight();
+		float width = (unsigned int)mode->GetWidth();
+		vertex.y /= height / width;
 		vertex = rotation * vertex;
-		vertex.y *= (float)(unsigned int)mode->GetHeight() / (unsigned int)mode->GetWidth();
-		vertex.x += centerX;
-		vertex.y += centerY;
+		height = (unsigned int)mode->GetHeight();
+		width = (unsigned int)mode->GetWidth();
+		vertex.y *= height / width;
+		vertex.x += center.x;
+		vertex.y += center.y;
 	}
 	// the same revision bump tells the renderer the vertices changed
 	iconPoly->TexturesChanged();
@@ -655,7 +664,7 @@ void RadarScope::SetPlayerHandler( TGObjPtrEvent *event ) {
 RadarScope::PlayerDamagedHandler
 
 Puts a bracket on the ship that hit the player, or keeps the one it has,
-for another BRACKET_TIME seconds.
+for another bracketTime seconds.
 ================
 */
 // FUNCTION: STBC 0x00543e50
@@ -684,7 +693,7 @@ void RadarScope::PlayerDamagedHandler( WeaponHitEvent *event ) {
 	expire->SetDestination( this );
 	expire->SetObjPtr( attacker );
 	TGTimer *timer = new TGTimer;
-	timer->SetTimerStart( g_kUtopiaModule.GetGameTime() + BRACKET_TIME );
+	timer->SetTimerStart( g_kUtopiaModule.GetGameTime() + bracketTime );
 	timer->SetEvent( expire );
 	g_kTimerManager.AddTimer( timer );
 
@@ -744,7 +753,6 @@ the last update are deleted.
 ================
 */
 // FUNCTION: STBC 0x00544200 ?Update@RadarScope@@QAEXXZ
-// DRAFT: structure and branches in place; off: the frame (0xB8 against retail's 0xB0), the PixelAlignValue stores (retail moves the screen size through the FPU) and register allocation across the loop
 void RadarScope::Update( void ) {
 	TGIcon *shipIcon = TGIcon::Cast( GetNthChild( SHIP_ICON ) );
 	ShipClass *player = Game::GetCurrentPlayer();
@@ -768,8 +776,8 @@ void RadarScope::Update( void ) {
 	float centerY = TGUIModule::PixelAlignValue( GetHeight() * 0.5f, false );
 	float sensorRange = sensors->GetSensorRange();
 
-	int numBlips = 0;
 	ObjectClass *object = set->GetFirstObject();
+	int numBlips = 0;
 	ObjectClass *first = object;
 	while ( object != NULL ) {
 		if ( object == player ) {
@@ -832,26 +840,31 @@ void RadarScope::Update( void ) {
 			// the object in the player's frame, with x to the right and y ahead
 			TGPoint3 location = object->GetWorldLocation();
 			NiPoint3 local = TGModelUtils::WorldToLocalPoint( player->GetNode(), location );
-			NiPoint2 direction( local.x, -local.y );
+			NiPoint2 direction;
+			direction.x = local.x;
+			direction.y = -local.y;
 			direction.Unitize();
 
-			float rimX = ( GetWidth() - shipIcon->GetWidth() * SHIP_ICON_MARGIN ) * 0.5f;
-			float rimY = ( GetHeight() - shipIcon->GetHeight() * SHIP_ICON_MARGIN ) * 0.5f;
+			// the way to the scope's rim, then to the blip
+			// MATCH-PENDING: R17, offsetX and offsetY hold both values and the blip's position is a point: only the frame's slots show them
+			float offsetX = ( GetWidth() - shipIcon->GetWidth() * SHIP_ICON_MARGIN ) * 0.5f;
+			float offsetY = ( GetHeight() - shipIcon->GetHeight() * SHIP_ICON_MARGIN ) * 0.5f;
 			float range = GetRange( 0.0f );
 			float distance = local.Length();
-			float offsetX;
-			float offsetY;
-			if ( distance > RADAR_NEAR_DISTANCE ) {
-				float fraction = ( 1.0f - ( range + 1.0f ) / distance ) * 0.25f + 0.75f;
-				offsetX = fraction * rimX;
-				offsetY = fraction * rimY;
+			if ( distance <= RADAR_NEAR_DISTANCE ) {
+				offsetX *= distance * ( 0.75f / RADAR_NEAR_DISTANCE );
+				offsetY *= distance * ( 0.75f / RADAR_NEAR_DISTANCE );
 			} else {
-				offsetX = distance * rimX * ( 0.75f / RADAR_NEAR_DISTANCE );
-				offsetY = distance * rimY * ( 0.75f / RADAR_NEAR_DISTANCE );
+				float fraction = ( 1.0f - ( range + 1.0f ) / distance ) * 0.25f + 0.75f;
+				offsetX *= fraction;
+				offsetY *= fraction;
 			}
-			float x = ( shipIcon->GetWidth() * SHIP_ICON_MARGIN * 0.5f + offsetX ) * direction.x + centerX;
-			float y = ( shipIcon->GetHeight() * SHIP_ICON_MARGIN * 0.5f + offsetY ) * direction.y + centerY;
-			blip->SetPosition( x - blip->GetWidth() * 0.5f, y - blip->GetHeight() * 0.5f, false );
+			NiPoint2 position;
+			float iconWidth = shipIcon->GetWidth() * SHIP_ICON_MARGIN;
+			position.x = ( iconWidth * 0.5f + offsetX ) * direction.x + centerX;
+			float iconHeight = shipIcon->GetHeight() * SHIP_ICON_MARGIN;
+			position.y = ( iconHeight * 0.5f + offsetY ) * direction.y + centerY;
+			blip->SetPosition( position.x - blip->GetWidth() * 0.5f, position.y - blip->GetHeight() * 0.5f, false );
 
 			float height = (float)fabs( local.z / sensorRange );
 			if ( height > 1.0f ) {
@@ -862,14 +875,14 @@ void RadarScope::Update( void ) {
 			blip->Layout();
 
 			if ( target != NULL && object == target ) {
-				targetBracket->SetPosition( x - targetBracket->GetWidth() * 0.5f, y - targetBracket->GetHeight() * 0.5f, false );
+				targetBracket->SetPosition( position.x - targetBracket->GetWidth() * 0.5f, position.y - targetBracket->GetHeight() * 0.5f, false );
 				( (RadarBlip *)targetBracket )->SetShipID( target->GetObjID() );
 				targetBracket->SetVisible( false );
 				targetBracket->Layout();
 			}
 			RadarBlip *bracketBlip = FindBracketBlip( object );
 			if ( bracketBlip != NULL ) {
-				bracketBlip->SetPosition( x - bracketBlip->GetWidth() * 0.5f, y - bracketBlip->GetHeight() * 0.5f, false );
+				bracketBlip->SetPosition( position.x - bracketBlip->GetWidth() * 0.5f, position.y - bracketBlip->GetHeight() * 0.5f, false );
 				bracketBlip->SetVisible( false );
 				bracketBlip->Layout();
 			}

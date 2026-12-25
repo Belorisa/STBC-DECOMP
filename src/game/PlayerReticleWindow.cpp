@@ -72,124 +72,124 @@
 // FUNCTION: STBC 0x00513520 _$E201
 // FUNCTION: STBC 0x00513530 _$E209
 // FUNCTION: STBC 0x00513540 _$E208
-// FUNCTION: STBC 0x00513550 _$E348
-// FUNCTION: STBC 0x00513560 _$E347
-// FUNCTION: STBC 0x00513570 _$E352
-// FUNCTION: STBC 0x00513580 _$E351
+// FUNCTION: STBC 0x00513550 _$E347
+// FUNCTION: STBC 0x00513560 _$E346
+// FUNCTION: STBC 0x00513570 _$E351
+// FUNCTION: STBC 0x00513580 _$E350
 // FUNCTION: STBC 0x00513590 _$E112
 // FUNCTION: STBC 0x005135a0 _$E111
-// FUNCTION: STBC 0x005135b0 _$E279
-// FUNCTION: STBC 0x005135c0 _$E278
-// FUNCTION: STBC 0x005135d0 _$E283
-// FUNCTION: STBC 0x005135e0 _$E282
-// FUNCTION: STBC 0x005135f0 _$E287
-// FUNCTION: STBC 0x00513600 _$E286
-// FUNCTION: STBC 0x00513610 _$E294
-// FUNCTION: STBC 0x00513620 _$E293
-// FUNCTION: STBC 0x00513630 _$E298
-// FUNCTION: STBC 0x00513640 _$E297
-// FUNCTION: STBC 0x00513650 _$E304
-// FUNCTION: STBC 0x00513660 _$E303
-// FUNCTION: STBC 0x00513670 _$E356
-// FUNCTION: STBC 0x00513680 _$E355
-// FUNCTION: STBC 0x00513690 _$E360
-// FUNCTION: STBC 0x005136a0 _$E359
-// FUNCTION: STBC 0x005136b0 _$E364
-// FUNCTION: STBC 0x005136c0 _$E363
-// FUNCTION: STBC 0x005136d0 _$E368
-// FUNCTION: STBC 0x005136e0 _$E367
-// FUNCTION: STBC 0x005136f0 _$E372
-// FUNCTION: STBC 0x00513700 _$E371
-// FUNCTION: STBC 0x00513710 _$E376
-// FUNCTION: STBC 0x00513720 _$E375
-// FUNCTION: STBC 0x00513730 _$E380
-// FUNCTION: STBC 0x00513740 _$E379
-// FUNCTION: STBC 0x00513750 _$E384
-// FUNCTION: STBC 0x00513760 _$E383
-// FUNCTION: STBC 0x00513770 _$E388
-// FUNCTION: STBC 0x00513780 _$E387
-// FUNCTION: STBC 0x00513790 _$E392
-// FUNCTION: STBC 0x005137a0 _$E391
+// FUNCTION: STBC 0x005135b0 _$E278
+// FUNCTION: STBC 0x005135c0 _$E277
+// FUNCTION: STBC 0x005135d0 _$E282
+// FUNCTION: STBC 0x005135e0 _$E281
+// FUNCTION: STBC 0x005135f0 _$E286
+// FUNCTION: STBC 0x00513600 _$E285
+// FUNCTION: STBC 0x00513610 _$E293
+// FUNCTION: STBC 0x00513620 _$E292
+// FUNCTION: STBC 0x00513630 _$E297
+// FUNCTION: STBC 0x00513640 _$E296
+// FUNCTION: STBC 0x00513650 _$E303
+// FUNCTION: STBC 0x00513660 _$E302
+// FUNCTION: STBC 0x00513670 _$E355
+// FUNCTION: STBC 0x00513680 _$E354
+// FUNCTION: STBC 0x00513690 _$E359
+// FUNCTION: STBC 0x005136a0 _$E358
+// FUNCTION: STBC 0x005136b0 _$E363
+// FUNCTION: STBC 0x005136c0 _$E362
+// FUNCTION: STBC 0x005136d0 _$E367
+// FUNCTION: STBC 0x005136e0 _$E366
+// FUNCTION: STBC 0x005136f0 _$E371
+// FUNCTION: STBC 0x00513700 _$E370
+// FUNCTION: STBC 0x00513710 _$E375
+// FUNCTION: STBC 0x00513720 _$E374
+// FUNCTION: STBC 0x00513730 _$E379
+// FUNCTION: STBC 0x00513740 _$E378
+// FUNCTION: STBC 0x00513750 _$E383
+// FUNCTION: STBC 0x00513760 _$E382
+// FUNCTION: STBC 0x00513770 _$E387
+// FUNCTION: STBC 0x00513780 _$E386
+// FUNCTION: STBC 0x00513790 _$E391
+// FUNCTION: STBC 0x005137a0 _$E390
 // FUNCTION: STBC 0x005137b0 _$E117
 // FUNCTION: STBC 0x005137c0 _$E116
-// FUNCTION: STBC 0x005137d0 _$E396
-// FUNCTION: STBC 0x005137e0 _$E395
+// FUNCTION: STBC 0x005137d0 _$E395
+// FUNCTION: STBC 0x005137e0 _$E394
 // FUNCTION: STBC 0x005137f0 _$E122
 // FUNCTION: STBC 0x00513800 _$E121
-// FUNCTION: STBC 0x00513810 _$E400
-// FUNCTION: STBC 0x00513820 _$E399
-// FUNCTION: STBC 0x00513830 _$E404
-// FUNCTION: STBC 0x00513840 _$E403
-// FUNCTION: STBC 0x00513850 _$E408
-// FUNCTION: STBC 0x00513860 _$E407
-// FUNCTION: STBC 0x00513870 _$E412
-// FUNCTION: STBC 0x00513880 _$E411
+// FUNCTION: STBC 0x00513810 _$E399
+// FUNCTION: STBC 0x00513820 _$E398
+// FUNCTION: STBC 0x00513830 _$E403
+// FUNCTION: STBC 0x00513840 _$E402
+// FUNCTION: STBC 0x00513850 _$E407
+// FUNCTION: STBC 0x00513860 _$E406
+// FUNCTION: STBC 0x00513870 _$E411
+// FUNCTION: STBC 0x00513880 _$E410
 // FUNCTION: STBC 0x00513890 _$E131
 // FUNCTION: STBC 0x005138a0 _$E130
-// FUNCTION: STBC 0x005138b0 _$E416
-// FUNCTION: STBC 0x005138c0 _$E415
-// FUNCTION: STBC 0x005138d0 _$E420
-// FUNCTION: STBC 0x005138e0 _$E419
-// FUNCTION: STBC 0x005138f0 _$E424
-// FUNCTION: STBC 0x00513900 _$E423
+// FUNCTION: STBC 0x005138b0 _$E415
+// FUNCTION: STBC 0x005138c0 _$E414
+// FUNCTION: STBC 0x005138d0 _$E419
+// FUNCTION: STBC 0x005138e0 _$E418
+// FUNCTION: STBC 0x005138f0 _$E423
+// FUNCTION: STBC 0x00513900 _$E422
 // FUNCTION: STBC 0x00513910 _$E137
 // FUNCTION: STBC 0x00513920 _$E136
 // FUNCTION: STBC 0x00513930 _$E142
 // FUNCTION: STBC 0x00513940 _$E141
 // FUNCTION: STBC 0x00513950 _$E152
 // FUNCTION: STBC 0x00513960 _$E151
-// FUNCTION: STBC 0x00513970 _$E428
-// FUNCTION: STBC 0x00513980 _$E427
+// FUNCTION: STBC 0x00513970 _$E427
+// FUNCTION: STBC 0x00513980 _$E426
 // FUNCTION: STBC 0x00513990 _$E157
 // FUNCTION: STBC 0x005139a0 _$E156
-// FUNCTION: STBC 0x005139b0 _$E432
-// FUNCTION: STBC 0x005139c0 _$E431
-// FUNCTION: STBC 0x005139d0 _$E436
-// FUNCTION: STBC 0x005139e0 _$E435
+// FUNCTION: STBC 0x005139b0 _$E431
+// FUNCTION: STBC 0x005139c0 _$E430
+// FUNCTION: STBC 0x005139d0 _$E435
+// FUNCTION: STBC 0x005139e0 _$E434
 // FUNCTION: STBC 0x005139f0 _$E162
 // FUNCTION: STBC 0x00513a00 _$E161
-// FUNCTION: STBC 0x00513a10 _$E440
-// FUNCTION: STBC 0x00513a20 _$E439
+// FUNCTION: STBC 0x00513a10 _$E439
+// FUNCTION: STBC 0x00513a20 _$E438
 // FUNCTION: STBC 0x00513a30 _$E147
 // FUNCTION: STBC 0x00513a40 _$E146
-// FUNCTION: STBC 0x00513a50 _$E444
-// FUNCTION: STBC 0x00513a60 _$E443
-// FUNCTION: STBC 0x00513a70 _$E448
-// FUNCTION: STBC 0x00513a80 _$E447
+// FUNCTION: STBC 0x00513a50 _$E443
+// FUNCTION: STBC 0x00513a60 _$E442
+// FUNCTION: STBC 0x00513a70 _$E447
+// FUNCTION: STBC 0x00513a80 _$E446
 // FUNCTION: STBC 0x00513a90 _$E167
 // FUNCTION: STBC 0x00513aa0 _$E166
 // FUNCTION: STBC 0x00513ab0 _$E172
 // FUNCTION: STBC 0x00513ac0 _$E171
-// FUNCTION: STBC 0x00513ad0 _$E452
-// FUNCTION: STBC 0x00513ae0 _$E451
-// FUNCTION: STBC 0x00513af0 _$E456
-// FUNCTION: STBC 0x00513b00 _$E455
-// FUNCTION: STBC 0x00513b10 _$E460
-// FUNCTION: STBC 0x00513b20 _$E459
-// FUNCTION: STBC 0x00513b30 _$E464
-// FUNCTION: STBC 0x00513b40 _$E463
-// FUNCTION: STBC 0x00513b50 _$E468
-// FUNCTION: STBC 0x00513b60 _$E467
-// FUNCTION: STBC 0x00513b70 _$E472
-// FUNCTION: STBC 0x00513b80 _$E471
-// FUNCTION: STBC 0x00513b90 _$E476
-// FUNCTION: STBC 0x00513ba0 _$E475
-// FUNCTION: STBC 0x00513bb0 _$E480
-// FUNCTION: STBC 0x00513bc0 _$E479
+// FUNCTION: STBC 0x00513ad0 _$E451
+// FUNCTION: STBC 0x00513ae0 _$E450
+// FUNCTION: STBC 0x00513af0 _$E455
+// FUNCTION: STBC 0x00513b00 _$E454
+// FUNCTION: STBC 0x00513b10 _$E459
+// FUNCTION: STBC 0x00513b20 _$E458
+// FUNCTION: STBC 0x00513b30 _$E463
+// FUNCTION: STBC 0x00513b40 _$E462
+// FUNCTION: STBC 0x00513b50 _$E467
+// FUNCTION: STBC 0x00513b60 _$E466
+// FUNCTION: STBC 0x00513b70 _$E471
+// FUNCTION: STBC 0x00513b80 _$E470
+// FUNCTION: STBC 0x00513b90 _$E475
+// FUNCTION: STBC 0x00513ba0 _$E474
+// FUNCTION: STBC 0x00513bb0 _$E479
+// FUNCTION: STBC 0x00513bc0 _$E478
 // FUNCTION: STBC 0x00513bd0 _$E177
 // FUNCTION: STBC 0x00513be0 _$E176
-// FUNCTION: STBC 0x00513bf0 _$E484
-// FUNCTION: STBC 0x00513c00 _$E483
+// FUNCTION: STBC 0x00513bf0 _$E483
+// FUNCTION: STBC 0x00513c00 _$E482
 // FUNCTION: STBC 0x00513c10 _$E182
 // FUNCTION: STBC 0x00513c20 _$E181
 // FUNCTION: STBC 0x00513c30 _$E187
 // FUNCTION: STBC 0x00513c40 _$E186
-// FUNCTION: STBC 0x00513cb0 _$E488
-// FUNCTION: STBC 0x00513cc0 _$E487
-// FUNCTION: STBC 0x00513cd0 _$E493
-// FUNCTION: STBC 0x00513ce0 _$E492
-// FUNCTION: STBC 0x00513cf0 _$E497
-// FUNCTION: STBC 0x00513d00 _$E496
+// FUNCTION: STBC 0x00513cb0 _$E487
+// FUNCTION: STBC 0x00513cc0 _$E486
+// FUNCTION: STBC 0x00513cd0 _$E492
+// FUNCTION: STBC 0x00513ce0 _$E491
+// FUNCTION: STBC 0x00513cf0 _$E496
+// FUNCTION: STBC 0x00513d00 _$E495
 
 // The unit's own copies of the angles, beside the class's vtable.
 // DATA: STBC 0x0088f358
@@ -208,24 +208,24 @@ static const float QUARTER_PI = 0.785398163f;
 #define RETICLE_FRAME_ICON		0x78
 
 // The locale's ctype id initialiser and its exit-time destructor (<string>).
-// FUNCTION: STBC 0x00513c50 _$E513
-// FUNCTION: STBC 0x00513c70 _$E512
+// FUNCTION: STBC 0x00513c50 _$E512
+// FUNCTION: STBC 0x00513c70 _$E511
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x005114d0 _$E332
-// FUNCTION: STBC 0x005114e0 _$E329
-// FUNCTION: STBC 0x005114f0 _$E331
-// FUNCTION: STBC 0x00511500 _$E330
-// FUNCTION: STBC 0x00511510 _$E338
-// FUNCTION: STBC 0x00511520 _$E335
-// FUNCTION: STBC 0x00511530 _$E337
-// FUNCTION: STBC 0x00511540 _$E336
+// FUNCTION: STBC 0x005114d0 _$E331
+// FUNCTION: STBC 0x005114e0 _$E328
+// FUNCTION: STBC 0x005114f0 _$E330
+// FUNCTION: STBC 0x00511500 _$E329
+// FUNCTION: STBC 0x00511510 _$E337
+// FUNCTION: STBC 0x00511520 _$E334
+// FUNCTION: STBC 0x00511530 _$E336
+// FUNCTION: STBC 0x00511540 _$E335
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00511630 _$E503
-// FUNCTION: STBC 0x00511640 _$E499
-// FUNCTION: STBC 0x00511650 _$E502
-// FUNCTION: STBC 0x00511660 _$E500
+// FUNCTION: STBC 0x00511630 _$E502
+// FUNCTION: STBC 0x00511640 _$E498
+// FUNCTION: STBC 0x00511650 _$E501
+// FUNCTION: STBC 0x00511660 _$E499
 // DATA: STBC 0x00987b18
 TGEventHandlerTable PlayerReticleWindow::classHandlers;
 
@@ -240,7 +240,7 @@ and eight frames; the subsystem marker goes in front of everything.
 ================
 */
 // FUNCTION: STBC 0x00511680
-// PARKED: inline budget: retail expands the first eight pool allocations and calls TGPoolManager::AllocateObject (0x40F030) for the rest, assigns the last colour through 0x494C10 and calls PrependChild's copy 0x513C80; that needs the budget left at the 8th allocation in [1050, 1053) (ours 1550), which no pool or pane header change gives without losing matches (docs/levers/inline.md, "The pooled operator new is two-level")
+// PARKED: inline budget: retail expands the first eight pool allocations and calls TGPoolManager::AllocateObject (0x40F030) for the rest, assigns the last colour through 0x494C10 (its temporary is the 0x10 bytes the frame is larger) and calls PrependChild's copy 0x513C80; ours spends too little before the 8th allocation (docs/levers/inline.md, "The pooled operator new is two-level")
 PlayerReticleWindow::PlayerReticleWindow( void ) {
 	frontPane = new TGPane( 1.0f, 1.0f );
 	frontPane->AddChild( new TGParagraph( "", 1.0f, NULL, "", 0.0f, TGPF_READ_ONLY ) );
@@ -380,7 +380,6 @@ zoomed, outside the set the view screen's remote camera shows.
 ================
 */
 // FUNCTION: STBC 0x00511da0
-// PARKED: register: the zoomed arm loads the rendered set into eax and the remote camera's set into ecx in retail (ours ecx, then eax/ecx swapped); the operands swapped, a BridgeSet or view screen local don't move it
 void PlayerReticleWindow::UpdateReticle( float time ) {
 	if ( Game::GetCurrentGame() == NULL ) {
 		SetNotVisible();
@@ -404,12 +403,13 @@ void PlayerReticleWindow::UpdateReticle( float time ) {
 			SetNotVisible();
 			return;
 		}
-		PlaceOnTarget( target, time );
-		return;
-	}
-	if ( ( (BridgeSet *)g_kSetManager.GetRenderedSet() )->GetViewScreen()->GetRemoteCam()->GetContainingSet() != target->GetContainingSet() ) {
-		SetNotVisible();
-		return;
+	} else {
+		// MATCH-PENDING: R17, the camera is named: only the registers and an unshared tail show it (without the local 71.5)
+		CameraObjectClass *camera = ( (BridgeSet *)g_kSetManager.GetRenderedSet() )->GetViewScreen()->GetRemoteCam();
+		if ( camera->GetContainingSet() != target->GetContainingSet() ) {
+			SetNotVisible();
+			return;
+		}
 	}
 	PlaceOnTarget( target, time );
 }
@@ -429,7 +429,7 @@ sound as they light.
 ================
 */
 // FUNCTION: STBC 0x00511e70
-// PARKED: register save: retail pushes EDI (the bars' loop counter) at entry, this build only around the blink (the aim point is fetched before the target subsystem, as retail calls them; the reverse order pushed EDI at entry by keeping the subsystem in it, a call order retail doesn't have); a counter declared at the top, a member inline and a file-static helper for the bar loops don't reproduce it (the helper moves every register)
+// PARKED: register: two x87 operand pairs only (Unitize's y and z squares, Dot's y and z products, loaded in the other order); their symbol numbers (c2keys S154: hash keys 520 and 526) order as retail's only five blocks of 32 later
 void PlayerReticleWindow::PlaceOnTarget( ObjectClass *target, float time ) {
 	PlaceWithName( target );
 	ShipClass *player = Game::GetCurrentGame()->GetPlayer();
@@ -496,6 +496,7 @@ void PlayerReticleWindow::PlaceOnTarget( ObjectClass *target, float time ) {
 				bar->SetColor( &color );
 			}
 			lockBarsLit = false;
+			lastBlinkTime = time;
 		} else {
 			g_kSoundManager.PlaySound( "UICrosshair" );
 			color.r = 0.0f;
@@ -507,8 +508,8 @@ void PlayerReticleWindow::PlaceOnTarget( ObjectClass *target, float time ) {
 				bar->SetColor( &color );
 			}
 			lockBarsLit = true;
+			lastBlinkTime = time;
 		}
-		lastBlinkTime = time;
 	}
 	LayOutLockBars( player, target, lock );
 }
@@ -536,7 +537,6 @@ lock the lock bars (icons 4 to 9) show and start blinking.
 ================
 */
 // FUNCTION: STBC 0x00512310
-// DRAFT: calls and branches agree; retail copies the text size through fld/fstp, divides 1.0 from memory, loads the offset vectors' components x first, and packs the many float locals into other slots
 void PlayerReticleWindow::LayOutLockBars( ShipClass *player, ObjectClass *target, float lock ) {
 	TGParagraph *name = (TGParagraph *)frontPane->GetNthChild( 0 );
 	NiPoint3 playerPosition = player->GetWorldLocation();
@@ -552,7 +552,8 @@ void PlayerReticleWindow::LayOutLockBars( ShipClass *player, ObjectClass *target
 	TGLocalizationDatabase *database = g_kLocalizationManager.Load( "data/TGL/Bridge Menus.TGL", true );
 	PhysicsObjectClass *physics = PhysicsObjectClass::Cast( target );
 	if ( physics != NULL ) {
-		int speed = (int)( UtopiaModule::ConvertGameUnitsToKilometers( physics->GetVelocity().Length() ) * 3600.0f );
+		NiPoint3 velocity = physics->GetVelocity();
+		int speed = (int)( UtopiaModule::ConvertGameUnitsToKilometers( velocity.Length() ) * 3600.0f );
 		sprintf( buffer, "%1.2f ", distance );
 		text.AssignC( buffer );
 		text.AppendString( database->GetString( "km" ) );
@@ -570,29 +571,31 @@ void PlayerReticleWindow::LayOutLockBars( ShipClass *player, ObjectClass *target
 	float textWidth = name->GetWidth();
 	float textHeight = name->GetHeight();
 	float pixelHeight = 1.0f / g_kIconManager.GetScreenHeight();
-	float pixelWidth = 1.0f / g_kIconManager.GetScreenWidth();
-	bool isShip = target->IsTypeOf( CT_SHIP );
+	// MATCH-PENDING: R17, the parentheses around the width are (invented): only the x87 schedule shows them (the one fdivr at 0x5125C2)
+	float pixelWidth = 1.0f / ( g_kIconManager.GetScreenWidth() );
+	bool isShip = target->IsTypeOf( CT_SHIP ) != false;
 	if ( targetArrow->IsVisible() ) {
 		// the text goes beside the arrow
-		float x = pixelWidth * RETICLE_TEXT_GAP;
+		float gap = pixelWidth * RETICLE_TEXT_GAP;
+		float x;
 		float y;
 		switch ( targetArrow->GetIconNum() ) {
 			case 0:
 			case 3:
-				x = reticleRect.width + reticleRect.left + x;
+				x = reticleRect.width + reticleRect.left + gap;
 				y = textHeight + reticleRect.top;
 				if ( isShip ) {
 					y += pixelHeight * RETICLE_NAME_RAISE;
 				}
 				break;
 			case 5:
-				x = reticleRect.width + reticleRect.left + x;
+				x = reticleRect.width + reticleRect.left + gap;
 				y = textHeight + reticleRect.top;
 				break;
 			case 1:
 			case 2:
 			case 4:
-				x = reticleRect.left - textWidth - x;
+				x = reticleRect.left - textWidth - gap;
 				y = textHeight + reticleRect.top;
 				if ( isShip ) {
 					y += pixelHeight * RETICLE_NAME_RAISE;
@@ -600,7 +603,7 @@ void PlayerReticleWindow::LayOutLockBars( ShipClass *player, ObjectClass *target
 				break;
 			case 6:
 			case 7:
-				x = reticleRect.left - textWidth - x;
+				x = reticleRect.left - textWidth - gap;
 				y = textHeight + reticleRect.top;
 				break;
 		}
@@ -609,7 +612,8 @@ void PlayerReticleWindow::LayOutLockBars( ShipClass *player, ObjectClass *target
 	} else {
 		// the text goes under the reticle, the side bars along it
 		barPane->SetVisible( true );
-		name->SetPosition( ( reticleRect.width - textWidth ) * 0.5f + reticleRect.left, pixelHeight * 2.0f + reticleRect.top + reticleRect.height, true );
+		float indent = ( reticleRect.width - textWidth ) * 0.5f;
+		name->SetPosition( indent + reticleRect.left, pixelHeight * 2.0f + reticleRect.top + reticleRect.height, true );
 
 		float cornerWidth = corners[0]->GetWidth();
 		float cornerHeight = corners[0]->GetHeight();
@@ -617,8 +621,8 @@ void PlayerReticleWindow::LayOutLockBars( ShipClass *player, ObjectClass *target
 		float top = reticleRect.top;
 		float right = left + reticleRect.width;
 		float bottom = top + reticleRect.height;
-		float barWidth = cornerWidth * 0.25f;
 		float barHeight = cornerHeight * 0.25f;
+		float barWidth = cornerWidth * 0.25f;
 		float spacing = ( reticleRect.height - cornerHeight * 2.0f ) * 0.125f;
 		float barY = spacing + top + cornerHeight;
 		float sideBarHeight = barHeight * 0.5f;
@@ -690,30 +694,31 @@ void PlayerReticleWindow::LayOutLockBars( ShipClass *player, ObjectClass *target
 			bracket27->SetPosition( left, y27, false );
 
 			// and their mirrors on the right
-			TGUIObject *bracket28 = barPane->GetNthChild( 28 );
-			TGUIObject *bracket29 = barPane->GetNthChild( 29 );
-			TGUIObject *bracket30 = barPane->GetNthChild( 30 );
-			TGUIObject *bracket31 = barPane->GetNthChild( 31 );
-			TGUIObject *bracket2 = barPane->GetNthChild( 2 );
-			TGUIObject *bracket3 = barPane->GetNthChild( 3 );
-			bracket2->SetVisible( false );
-			bracket3->SetVisible( false );
-			bracket28->SetVisible( false );
-			bracket29->SetVisible( false );
-			bracket30->SetVisible( false );
-			bracket31->SetVisible( false );
-			bracket2->Resize( barWidth, barHeight, false );
-			bracket3->Resize( barWidth, barHeight, false );
-			bracket28->Resize( barWidth, barHeight, false );
-			bracket29->Resize( barWidth, barHeight, false );
-			bracket30->Resize( barWidth, barHeight, false );
-			bracket31->Resize( barWidth, barHeight, false );
-			bracket2->SetPosition( rightX, y0, false );
-			bracket3->SetPosition( rightX, y1, false );
-			bracket28->SetPosition( rightX, y24, false );
-			bracket29->SetPosition( rightX, y25, false );
-			bracket30->SetPosition( rightX, y26, false );
-			bracket31->SetPosition( rightX, y27, false );
+			// MATCH-PENDING: R17, the brackets' variables are used again for the mirrors: only the frame's slots show it
+			bracket24 = barPane->GetNthChild( 28 );
+			bracket25 = barPane->GetNthChild( 29 );
+			bracket26 = barPane->GetNthChild( 30 );
+			bracket27 = barPane->GetNthChild( 31 );
+			bracket0 = barPane->GetNthChild( 2 );
+			bracket1 = barPane->GetNthChild( 3 );
+			bracket0->SetVisible( false );
+			bracket1->SetVisible( false );
+			bracket24->SetVisible( false );
+			bracket25->SetVisible( false );
+			bracket26->SetVisible( false );
+			bracket27->SetVisible( false );
+			bracket0->Resize( barWidth, barHeight, false );
+			bracket1->Resize( barWidth, barHeight, false );
+			bracket24->Resize( barWidth, barHeight, false );
+			bracket25->Resize( barWidth, barHeight, false );
+			bracket26->Resize( barWidth, barHeight, false );
+			bracket27->Resize( barWidth, barHeight, false );
+			bracket0->SetPosition( rightX, y0, false );
+			bracket1->SetPosition( rightX, y1, false );
+			bracket24->SetPosition( rightX, y24, false );
+			bracket25->SetPosition( rightX, y25, false );
+			bracket26->SetPosition( rightX, y26, false );
+			bracket27->SetPosition( rightX, y27, false );
 
 			if ( locked ) {
 				if ( !lockBlinking ) {
@@ -731,21 +736,21 @@ void PlayerReticleWindow::LayOutLockBars( ShipClass *player, ObjectClass *target
 				float thirdWidth = innerWidth / 3.0f;
 				topBar->Resize( thirdWidth, barHeight, false );
 				bottomBar->Resize( thirdWidth, barHeight, false );
-				topBar->SetPosition( reticleRect.width * 0.5f + left - innerWidth * ( 1.0f / 6.0f ), top, false );
-				bottomBar->SetPosition( reticleRect.width * 0.5f + left - innerWidth * ( 1.0f / 6.0f ), bottom - barHeight, false );
+				topBar->SetPosition( reticleRect.width * 0.5f + left - innerWidth / 6.0f, top, false );
+				bottomBar->SetPosition( reticleRect.width * 0.5f + left - innerWidth / 6.0f, bottom - barHeight, false );
 
 				TGUIObject *leftBar = barPane->GetNthChild( 6 );
 				TGUIObject *leftBar2 = barPane->GetNthChild( 7 );
 				leftBar->SetVisible( false );
 				leftBar2->SetVisible( false );
-				float lockBarWidth = cornerWidth * 0.75f;
 				float lockBarHeight = cornerHeight * 0.5f;
+				float lockBarWidth = cornerWidth * 0.75f;
 				leftBar->Resize( lockBarWidth, lockBarHeight, false );
 				leftBar2->Resize( lockBarWidth, lockBarHeight, false );
 				float inset = barWidth * 1.5f;
 				float leftX = inset + left;
-				leftBar->SetPosition( leftX, reticleRect.height * 0.5f + top - lockBarHeight, false );
-				leftBar2->SetPosition( leftX, reticleRect.height * 0.5f + top - 0.000833333f, false );
+				leftBar->SetPosition( leftX, reticleRect.GetHeight() * 0.5f + top - lockBarHeight, false );
+				leftBar2->SetPosition( leftX, reticleRect.GetHeight() * 0.5f + top - 0.000833333f, false );
 
 				TGUIObject *rightBar = barPane->GetNthChild( 8 );
 				TGUIObject *rightBar2 = barPane->GetNthChild( 9 );
@@ -754,8 +759,8 @@ void PlayerReticleWindow::LayOutLockBars( ShipClass *player, ObjectClass *target
 				rightBar->Resize( lockBarWidth, lockBarHeight, false );
 				rightBar2->Resize( lockBarWidth, lockBarHeight, false );
 				float rightBarX = right - inset - lockBarWidth;
-				rightBar->SetPosition( rightBarX, reticleRect.height * 0.5f + top - lockBarHeight, false );
-				rightBar2->SetPosition( rightBarX, reticleRect.height * 0.5f + top - 0.000833333f, false );
+				rightBar->SetPosition( rightBarX, reticleRect.GetHeight() * 0.5f + top - lockBarHeight, false );
+				rightBar2->SetPosition( rightBarX, reticleRect.GetHeight() * 0.5f + top - 0.000833333f, false );
 			} else {
 				lockBlinking = false;
 				for ( i = 4; i < 10; i++ ) {

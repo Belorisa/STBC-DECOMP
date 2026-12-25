@@ -318,7 +318,6 @@ FeatureCollector::SetVert
 ================
 */
 // FUNCTION: STBC 0x004b2f50
-// PARKED: register allocation in the pool arm: retail keeps the slot in EAX (shifted in place to the block number) and its remainder in EDX, the block in EAX after GetAt; this build keeps the block in EDI and the remainder in EAX
 void FeatureCollector::SetVert( unsigned short index, const NiPoint3 *vertex, const NiPoint2 *texture, const NiPoint3 *normal,
 									   const NiColorA *color ) {
 	if ( index < vertexCapacity ) {
@@ -333,9 +332,8 @@ void FeatureCollector::SetVert( unsigned short index, const NiPoint3 *vertex, co
 			colors[index] = *color;
 		}
 	} else {
-		unsigned int slot = index - vertexCapacity;
-		VertPool *block = vertexBlocks.GetAt( slot / VertPool::SIZE );
-		slot %= VertPool::SIZE;
+		unsigned int slot = (unsigned int)( index - vertexCapacity ) % VertPool::SIZE;
+		VertPool *block = vertexBlocks.GetAt( (unsigned int)( index - vertexCapacity ) / VertPool::SIZE );
 		block->vertices[slot] = *vertex;
 		if ( normal != NULL ) {
 			block->normals[slot] = *normal;

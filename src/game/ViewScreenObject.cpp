@@ -37,8 +37,8 @@
 #include <iostream>
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00679b20 _$E526
-// FUNCTION: STBC 0x00679b40 _$E525
+// FUNCTION: STBC 0x00679b20 _$E525
+// FUNCTION: STBC 0x00679b40 _$E524
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00678250 _$E28
@@ -181,28 +181,28 @@
 // FUNCTION: STBC 0x00679af0 _$E169
 // FUNCTION: STBC 0x00679b00 _$E175
 // FUNCTION: STBC 0x00679b10 _$E174
-// FUNCTION: STBC 0x00679b50 _$E448
-// FUNCTION: STBC 0x00679b60 _$E447
-// FUNCTION: STBC 0x00679b70 _$E453
-// FUNCTION: STBC 0x00679b80 _$E452
-// FUNCTION: STBC 0x00679b90 _$E457
-// FUNCTION: STBC 0x00679ba0 _$E456
+// FUNCTION: STBC 0x00679b50 _$E447
+// FUNCTION: STBC 0x00679b60 _$E446
+// FUNCTION: STBC 0x00679b70 _$E452
+// FUNCTION: STBC 0x00679b80 _$E451
+// FUNCTION: STBC 0x00679b90 _$E456
+// FUNCTION: STBC 0x00679ba0 _$E455
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x006781d0 _$E506
-// FUNCTION: STBC 0x006781e0 _$E503
-// FUNCTION: STBC 0x006781f0 _$E505
-// FUNCTION: STBC 0x00678200 _$E504
-// FUNCTION: STBC 0x00678210 _$E512
-// FUNCTION: STBC 0x00678220 _$E509
-// FUNCTION: STBC 0x00678230 _$E511
-// FUNCTION: STBC 0x00678240 _$E510
+// FUNCTION: STBC 0x006781d0 _$E505
+// FUNCTION: STBC 0x006781e0 _$E502
+// FUNCTION: STBC 0x006781f0 _$E504
+// FUNCTION: STBC 0x00678200 _$E503
+// FUNCTION: STBC 0x00678210 _$E511
+// FUNCTION: STBC 0x00678220 _$E508
+// FUNCTION: STBC 0x00678230 _$E510
+// FUNCTION: STBC 0x00678240 _$E509
 
 // The handler table's dynamic initialiser and its exit-time destructor.
-// FUNCTION: STBC 0x006782f0 _$E518
-// FUNCTION: STBC 0x00678300 _$E514
-// FUNCTION: STBC 0x00678310 _$E517
-// FUNCTION: STBC 0x00678320 _$E515
+// FUNCTION: STBC 0x006782f0 _$E517
+// FUNCTION: STBC 0x00678300 _$E513
+// FUNCTION: STBC 0x00678310 _$E516
+// FUNCTION: STBC 0x00678320 _$E514
 // DATA: STBC 0x009922e0
 TGEventHandlerTable ViewScreenObject::classHandlers;
 
@@ -768,12 +768,7 @@ void ViewScreenObject::MenuEventHandler( TGEvent *event ) {
 		STTopLevelMenu *characterMenu = (STTopLevelMenu *)menu;
 		characterMenu->SetVisible( true );
 		characterMenu->SetOwner( this );
-		// MATCH-PENDING: R17, the bare block has no evidence but the schedule: outside it the two address-taken points enclose SetVisible's call, SetOwner's store gets write-after-write edges to their six stores, and it lands two instructions late
-		{
-			NiPoint3 up( 0.0f, 0.0f, 1.0f );
-			NiPoint3 forward( 0.0f, -1.0f, 0.0f );
-			bridge->GetActiveCamera()->LookToward( &forward, &up, 1.0f );
-		}
+		bridge->GetActiveCamera()->LookToward( &NiPoint3( 0.0f, -1.0f, 0.0f ), &NiPoint3( 0.0f, 0.0f, 1.0f ), 1.0f );
 		ZoomCameraObjectClass *camera = ZoomCameraObjectClass::GetObject( bridge, "maincamera" );
 		if ( camera == NULL ) {
 			return;

@@ -127,9 +127,10 @@ left (the out-of-line copy 0x40CFE0 returns it).
 // FUNCTION: STBC 0x40CFE0 ?DecRefCount@NiObject@@QAEHXZ @game/SetClass
 inline int NiObject::DecRefCount() {
 	int count = --refCount;
-	if ( count == 0 ) {
+	// RULE-EXCEPTION: R35, no braces: their two tuples of inline cost lose
+	// NiKeyframeManager::Sequence::~Sequence and NiFrameRate::Init
+	if ( count == 0 )
 		delete this;
-	}
 	// the debug copy tests the local after the delete (AnimOnly.exe 0x403780); retail keeps it (user ruling 2026-11-20)
 	assert( count >= 0 );
 	return count;

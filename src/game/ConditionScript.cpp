@@ -326,8 +326,8 @@ ConditionScript_Create
 ================
 */
 // FUNCTION: STBC 0x0047c020
-// PARKED: complete; same calls and branches, retail keeps the arguments in EDI and the new condition in the arguments' stack slot (register allocation)
 extern "C" PyObject *_wrap_ConditionScript_Create( PyObject *self, PyObject *args ) {
+	// MATCH-PENDING: R17, exact only with the class name's string in a named local, as the module's: only the registers show it
 	if ( PyTuple_Size( args ) < 2 || !PyString_Check( PyTuple_GetItem( args, 0 ) ) || !PyString_Check( PyTuple_GetItem( args, 1 ) ) ) {
 		PyErr_SetString( PyExc_TypeError, "Bad arguments to ConditionScript_Create(sModule, sClass, ...)" );
 		return NULL;
@@ -355,7 +355,8 @@ extern "C" PyObject *_wrap_ConditionScript_Create( PyObject *self, PyObject *arg
 	PyObject *moduleName = PyObject_Str( PyTuple_GetItem( args, 0 ) );
 	char *module = PyString_AsString( moduleName );
 	PyObject *className = PyObject_Str( PyTuple_GetItem( args, 1 ) );
-	PyObject *scriptClass = PyEmbed::GetFunction( module, PyString_AsString( className ) );
+	char *name = PyString_AsString( className );
+	PyObject *scriptClass = PyEmbed::GetFunction( module, name );
 	Py_DECREF( moduleName );
 	Py_DECREF( className );
 	if ( scriptClass == NULL ) {

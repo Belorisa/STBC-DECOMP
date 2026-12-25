@@ -807,19 +807,16 @@ due.
 ================
 */
 // FUNCTION: STBC 0x006b0030
-// PARKED: register allocation: retail keeps 0 in ebp for the early NULL tests and spills the surface type, so its give-up returns get differently coloured NiPointer releases that VC6 does not cross-jump; this build colours them alike, shares the tails and rotates both retry loops
+// MATCH-PENDING: R17, both retry loops run on a `locked` flag, shown only by the layout (retail 0x6B017F and 0x6B0256 jump back over the give-up returns, and Unlock has one call site; with breaks 74.2), and only the inline budget shows the one-statement ifs without braces, as SwitchToMovieMode has them (with braces 94.8: the renderer's DecRefCount is inlined)
 void TGMovieManager::PlayForcedMovieFrame( void ) {
-	if ( forcedMovie == NULL ) {
+	if ( forcedMovie == NULL )
 		return;
-	}
 
 	NiD3DRender *renderer = (NiD3DRender *)(NiRender *)UtopiaApp::GetRenderer();
-	if ( renderer == NULL ) {
+	if ( renderer == NULL )
 		return;
-	}
 
-	// BUG: fetched as OpenBuffer does, and never used
-	IDirectDraw7 *directDraw = renderer->GetDirectDraw();
+	renderer->GetDirectDraw();
 	NiPointer<NiImage> image = (NiImage *)renderer->GetBuffer( 1 );
 	NiPointer<NiDDBufferImage> bufferImage = NiDynamicCast( NiDDBufferImage, image );
 
@@ -831,46 +828,42 @@ void TGMovieManager::PlayForcedMovieFrame( void ) {
 
 	BINK *bink = forcedMovie;
 	int waiting = BinkWait( bink );
-	if ( !waiting ) {
+	if ( !waiting )
 		BinkDoFrame( bink );
-	}
 
 	int lockTries = 0;
-	for ( ;; ) {
+	bool locked = false;
+	while ( !locked ) {
 		HRESULT result = surface->Lock( NULL, &desc, 0, NULL );
-		if ( result == DDERR_SURFACELOST ) {
+		if ( result == DDERR_SURFACELOST )
 			surface->Restore();
-		} else if ( result != DDERR_WASSTILLDRAWING && result != DDERR_SURFACEBUSY && result != DDERR_SURFACEISOBSCURED ) {
-			break;
-		}
-		if ( lockTries++ > 5 ) {
+		else if ( result != DDERR_WASSTILLDRAWING && result != DDERR_SURFACEBUSY && result != DDERR_SURFACEISOBSCURED )
+			locked = true;
+		if ( !locked && lockTries++ > 5 )
 			return;
-		}
 	}
 
+	void *bits = desc.lpSurface;
 	unsigned int height = renderer->GetBackbufferHeight();
 	unsigned int width = renderer->GetBackbufferWidth();
-	BinkCopyToBuffer( bink, desc.lpSurface, desc.lPitch, desc.dwHeight, ( width - bink->Width ) >> 1,
-					  ( height - bink->Height ) >> 1, surfaceType | BINKCOPYALL );
-	if ( bink->FrameNum == bink->Frames - 1 ) {
+	unsigned int x = ( width - bink->Width ) >> 1;
+	unsigned int y = ( height - bink->Height ) >> 1;
+	BinkCopyToBuffer( bink, bits, desc.lPitch, desc.dwHeight, x, y, surfaceType | BINKCOPYALL );
+	if ( bink->FrameNum == bink->Frames - 1 )
 		BinkGoto( bink, 0, 0 );
-	} else if ( !waiting ) {
+	else if ( !waiting )
 		BinkNextFrame( bink );
-	}
 
 	int unlockTries = 0;
-	for ( ;; ) {
-		if ( surface->Unlock( NULL ) == DD_OK ) {
-			break;
-		}
-		if ( unlockTries++ > 5 ) {
+	while ( locked ) {
+		if ( surface->Unlock( NULL ) == DD_OK )
+			locked = false;
+		else if ( unlockTries++ > 5 )
 			return;
-		}
 	}
 
-	if ( !waiting ) {
+	if ( !waiting )
 		NiApplication::application->GetCamera()->SwapBuffers();
-	}
 }
 
 /*

@@ -12,6 +12,7 @@
 
 #include "TorpedoTubeProperty.h"
 #include "DisplayModelExtraData.h"
+#include "ModelHelpers.h"
 #include "ModelPropertyViewer.h"
 #include "NiNode.h"
 #include "TGStream.h"
@@ -46,66 +47,66 @@
 // FUNCTION: STBC 0x00694740 _$E88
 // FUNCTION: STBC 0x00694750 _$E106
 // FUNCTION: STBC 0x00694760 _$E105
-// FUNCTION: STBC 0x00694770 _$E126
-// FUNCTION: STBC 0x00694780 _$E125
-// FUNCTION: STBC 0x00694790 _$E139
-// FUNCTION: STBC 0x006947a0 _$E138
-// FUNCTION: STBC 0x006947f0 _$E115
-// FUNCTION: STBC 0x00694800 _$E114
-// FUNCTION: STBC 0x00694890 _$E144
-// FUNCTION: STBC 0x006948a0 _$E143
-// FUNCTION: STBC 0x00694ab0 _$E149
-// FUNCTION: STBC 0x00694ac0 _$E148
-// FUNCTION: STBC 0x00694af0 _$E154
-// FUNCTION: STBC 0x00694b00 _$E153
-// FUNCTION: STBC 0x00694bc0 _$E163
-// FUNCTION: STBC 0x00694bd0 _$E162
-// FUNCTION: STBC 0x00694c40 _$E169
-// FUNCTION: STBC 0x00694c50 _$E168
-// FUNCTION: STBC 0x00694c60 _$E174
-// FUNCTION: STBC 0x00694c70 _$E173
-// FUNCTION: STBC 0x00694c80 _$E184
-// FUNCTION: STBC 0x00694c90 _$E183
-// FUNCTION: STBC 0x00694cc0 _$E189
-// FUNCTION: STBC 0x00694cd0 _$E188
-// FUNCTION: STBC 0x00694d20 _$E194
-// FUNCTION: STBC 0x00694d30 _$E193
-// FUNCTION: STBC 0x00694d60 _$E179
-// FUNCTION: STBC 0x00694d70 _$E178
-// FUNCTION: STBC 0x00694dc0 _$E199
-// FUNCTION: STBC 0x00694dd0 _$E198
-// FUNCTION: STBC 0x00694de0 _$E204
-// FUNCTION: STBC 0x00694df0 _$E203
-// FUNCTION: STBC 0x00694f00 _$E209
-// FUNCTION: STBC 0x00694f10 _$E208
-// FUNCTION: STBC 0x00694f40 _$E214
-// FUNCTION: STBC 0x00694f50 _$E213
-// FUNCTION: STBC 0x00694f60 _$E219
-// FUNCTION: STBC 0x00694f70 _$E218
+// FUNCTION: STBC 0x00694770 _$E140
+// FUNCTION: STBC 0x00694780 _$E139
+// FUNCTION: STBC 0x00694790 _$E153
+// FUNCTION: STBC 0x006947a0 _$E152
+// FUNCTION: STBC 0x006947f0 _$E129
+// FUNCTION: STBC 0x00694800 _$E128
+// FUNCTION: STBC 0x00694890 _$E158
+// FUNCTION: STBC 0x006948a0 _$E157
+// FUNCTION: STBC 0x00694ab0 _$E163
+// FUNCTION: STBC 0x00694ac0 _$E162
+// FUNCTION: STBC 0x00694af0 _$E168
+// FUNCTION: STBC 0x00694b00 _$E167
+// FUNCTION: STBC 0x00694bc0 _$E173
+// FUNCTION: STBC 0x00694bd0 _$E172
+// FUNCTION: STBC 0x00694c40 _$E179
+// FUNCTION: STBC 0x00694c50 _$E178
+// FUNCTION: STBC 0x00694c60 _$E184
+// FUNCTION: STBC 0x00694c70 _$E183
+// FUNCTION: STBC 0x00694c80 _$E194
+// FUNCTION: STBC 0x00694c90 _$E193
+// FUNCTION: STBC 0x00694cc0 _$E199
+// FUNCTION: STBC 0x00694cd0 _$E198
+// FUNCTION: STBC 0x00694d20 _$E204
+// FUNCTION: STBC 0x00694d30 _$E203
+// FUNCTION: STBC 0x00694d60 _$E189
+// FUNCTION: STBC 0x00694d70 _$E188
+// FUNCTION: STBC 0x00694dc0 _$E209
+// FUNCTION: STBC 0x00694dd0 _$E208
+// FUNCTION: STBC 0x00694de0 _$E214
+// FUNCTION: STBC 0x00694df0 _$E213
+// FUNCTION: STBC 0x00694f00 _$E219
+// FUNCTION: STBC 0x00694f10 _$E218
+// FUNCTION: STBC 0x00694f40 _$E224
+// FUNCTION: STBC 0x00694f50 _$E223
+// FUNCTION: STBC 0x00694f60 _$E229
+// FUNCTION: STBC 0x00694f70 _$E228
 // FUNCTION: STBC 0x00694f80 _$E417
 // FUNCTION: STBC 0x00694f90 _$E416
 // FUNCTION: STBC 0x00694fa0 _$E422
 // FUNCTION: STBC 0x00694fb0 _$E421
 // FUNCTION: STBC 0x00694fc0 _$E426
 // FUNCTION: STBC 0x00694fd0 _$E425
-// FUNCTION: STBC 0x006946b0 _$E119
-// FUNCTION: STBC 0x006946c0 _$E118
-// FUNCTION: STBC 0x006947b0 _$E111
-// FUNCTION: STBC 0x006947c0 _$E110
-// FUNCTION: STBC 0x006947d0 _$E226
-// FUNCTION: STBC 0x006947e0 _$E225
-// FUNCTION: STBC 0x00694810 _$E230
-// FUNCTION: STBC 0x00694820 _$E229
-// FUNCTION: STBC 0x00694830 _$E237
-// FUNCTION: STBC 0x00694840 _$E236
+// FUNCTION: STBC 0x006946b0 _$E133
+// FUNCTION: STBC 0x006946c0 _$E132
+// FUNCTION: STBC 0x006947b0 _$E125
+// FUNCTION: STBC 0x006947c0 _$E124
+// FUNCTION: STBC 0x006947d0 _$E235
+// FUNCTION: STBC 0x006947e0 _$E234
+// FUNCTION: STBC 0x00694810 _$E239
+// FUNCTION: STBC 0x00694820 _$E238
+// FUNCTION: STBC 0x00694830 _$E246
+// FUNCTION: STBC 0x00694840 _$E245
 // FUNCTION: STBC 0x00694850 _$E256
 // FUNCTION: STBC 0x00694860 _$E255
 // FUNCTION: STBC 0x00694870 _$E260
 // FUNCTION: STBC 0x00694880 _$E259
-// FUNCTION: STBC 0x006948b0 _$E245
-// FUNCTION: STBC 0x006948c0 _$E244
-// FUNCTION: STBC 0x006948d0 _$E249
-// FUNCTION: STBC 0x006948e0 _$E248
+// FUNCTION: STBC 0x006948b0 _$E116
+// FUNCTION: STBC 0x006948c0 _$E115
+// FUNCTION: STBC 0x006948d0 _$E120
+// FUNCTION: STBC 0x006948e0 _$E119
 // FUNCTION: STBC 0x006948f0 _$E272
 // FUNCTION: STBC 0x00694900 _$E271
 // FUNCTION: STBC 0x00694910 _$E279
@@ -330,7 +331,6 @@ the two lines to the present values.
 ================
 */
 // FUNCTION: STBC 0x00695560
-// DRAFT: structure and calls match; register allocation (retail keeps 0 in ebx and the flags in a frame slot), and the update branch's vertex copies and smart-pointer release differ in the inline budget (retail: out-of-line operator= and DecRefCount, this build: inline copies and the out-of-line ~NiPointer)
 void TorpedoTubeProperty::UpdateDisplayModel( NiNode *root ) {
 	float length = root->GetWorldBound().GetRadius() * 0.33f;
 	NiPoint3 origin = GetPosition();
@@ -339,7 +339,7 @@ void TorpedoTubeProperty::UpdateDisplayModel( NiNode *root ) {
 		vertices[0] = origin;
 		vertices[1] = length * direction + origin;
 		vertices[2] = origin;
-		vertices[3] = radius * right + origin;
+		vertices[3] = GetRadius() * right + origin;
 
 		NiColorA *colors = new NiColorA[4];
 		colors[0] = NiColorA( 1.0f, 0.0f, 0.0f, 1.0f );
@@ -368,15 +368,15 @@ void TorpedoTubeProperty::UpdateDisplayModel( NiNode *root ) {
 		debugNode->UpdateProperties();
 	} else {
 		NiPointer<NiLines> lines = (NiLines *)debugNode->GetAt( 0 );
-		NiPoint3 *vertices = lines->GetLinesData()->GetVertices();
+		NiPoint3 *vertices = lines->GetVertices();
 		vertices[0] = origin;
 		vertices[1] = length * direction + origin;
 		vertices[2] = origin;
-		vertices[3] = right * radius + origin;
-		NiBound &bound = lines->GetLinesData()->GetBound();
+		vertices[3] = origin + right * GetRadius();
+		NiBound &bound = lines->GetModelBound();
 		bound.radius = length;
 		bound.needUpdate = true;
-		lines->GetLinesData()->IncRevisionID();
+		MarkModelDataChanged( lines );
 		debugNode->Update( 0.0f );
 	}
 }

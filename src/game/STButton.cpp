@@ -31,8 +31,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0051b130 _$E469
-// FUNCTION: STBC 0x0051b150 _$E468
+// FUNCTION: STBC 0x0051b130 _$E468
+// FUNCTION: STBC 0x0051b150 _$E467
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0051aaf0 _$E40
@@ -63,140 +63,140 @@
 // FUNCTION: STBC 0x0051ac80 _$E201
 // FUNCTION: STBC 0x0051ac90 _$E209
 // FUNCTION: STBC 0x0051aca0 _$E208
-// FUNCTION: STBC 0x0051acb0 _$E289
-// FUNCTION: STBC 0x0051acc0 _$E288
-// FUNCTION: STBC 0x0051acd0 _$E293
-// FUNCTION: STBC 0x0051ace0 _$E292
+// FUNCTION: STBC 0x0051acb0 _$E288
+// FUNCTION: STBC 0x0051acc0 _$E287
+// FUNCTION: STBC 0x0051acd0 _$E292
+// FUNCTION: STBC 0x0051ace0 _$E291
 // FUNCTION: STBC 0x0051acf0 _$E112
 // FUNCTION: STBC 0x0051ad00 _$E111
-// FUNCTION: STBC 0x0051ad10 _$E278
-// FUNCTION: STBC 0x0051ad20 _$E277
-// FUNCTION: STBC 0x0051ad30 _$E282
-// FUNCTION: STBC 0x0051ad40 _$E281
-// FUNCTION: STBC 0x0051ad50 _$E305
-// FUNCTION: STBC 0x0051ad60 _$E304
-// FUNCTION: STBC 0x0051ad70 _$E312
-// FUNCTION: STBC 0x0051ad80 _$E311
-// FUNCTION: STBC 0x0051ad90 _$E352
-// FUNCTION: STBC 0x0051ada0 _$E351
-// FUNCTION: STBC 0x0051adb0 _$E358
-// FUNCTION: STBC 0x0051adc0 _$E357
-// FUNCTION: STBC 0x0051add0 _$E297
-// FUNCTION: STBC 0x0051ade0 _$E296
-// FUNCTION: STBC 0x0051adf0 _$E301
-// FUNCTION: STBC 0x0051ae00 _$E300
-// FUNCTION: STBC 0x0051ae10 _$E316
-// FUNCTION: STBC 0x0051ae20 _$E315
-// FUNCTION: STBC 0x0051ae30 _$E320
-// FUNCTION: STBC 0x0051ae40 _$E319
-// FUNCTION: STBC 0x0051ae50 _$E324
-// FUNCTION: STBC 0x0051ae60 _$E323
-// FUNCTION: STBC 0x0051ae70 _$E328
-// FUNCTION: STBC 0x0051ae80 _$E327
-// FUNCTION: STBC 0x0051ae90 _$E332
-// FUNCTION: STBC 0x0051aea0 _$E331
-// FUNCTION: STBC 0x0051aeb0 _$E336
-// FUNCTION: STBC 0x0051aec0 _$E335
-// FUNCTION: STBC 0x0051aed0 _$E340
-// FUNCTION: STBC 0x0051aee0 _$E339
-// FUNCTION: STBC 0x0051aef0 _$E344
-// FUNCTION: STBC 0x0051af00 _$E343
+// FUNCTION: STBC 0x0051ad10 _$E277
+// FUNCTION: STBC 0x0051ad20 _$E276
+// FUNCTION: STBC 0x0051ad30 _$E281
+// FUNCTION: STBC 0x0051ad40 _$E280
+// FUNCTION: STBC 0x0051ad50 _$E304
+// FUNCTION: STBC 0x0051ad60 _$E303
+// FUNCTION: STBC 0x0051ad70 _$E311
+// FUNCTION: STBC 0x0051ad80 _$E310
+// FUNCTION: STBC 0x0051ad90 _$E351
+// FUNCTION: STBC 0x0051ada0 _$E350
+// FUNCTION: STBC 0x0051adb0 _$E357
+// FUNCTION: STBC 0x0051adc0 _$E356
+// FUNCTION: STBC 0x0051add0 _$E296
+// FUNCTION: STBC 0x0051ade0 _$E295
+// FUNCTION: STBC 0x0051adf0 _$E300
+// FUNCTION: STBC 0x0051ae00 _$E299
+// FUNCTION: STBC 0x0051ae10 _$E315
+// FUNCTION: STBC 0x0051ae20 _$E314
+// FUNCTION: STBC 0x0051ae30 _$E319
+// FUNCTION: STBC 0x0051ae40 _$E318
+// FUNCTION: STBC 0x0051ae50 _$E323
+// FUNCTION: STBC 0x0051ae60 _$E322
+// FUNCTION: STBC 0x0051ae70 _$E327
+// FUNCTION: STBC 0x0051ae80 _$E326
+// FUNCTION: STBC 0x0051ae90 _$E331
+// FUNCTION: STBC 0x0051aea0 _$E330
+// FUNCTION: STBC 0x0051aeb0 _$E335
+// FUNCTION: STBC 0x0051aec0 _$E334
+// FUNCTION: STBC 0x0051aed0 _$E339
+// FUNCTION: STBC 0x0051aee0 _$E338
+// FUNCTION: STBC 0x0051aef0 _$E343
+// FUNCTION: STBC 0x0051af00 _$E342
 // FUNCTION: STBC 0x0051af10 _$E117
 // FUNCTION: STBC 0x0051af20 _$E116
-// FUNCTION: STBC 0x0051af30 _$E348
-// FUNCTION: STBC 0x0051af40 _$E347
+// FUNCTION: STBC 0x0051af30 _$E347
+// FUNCTION: STBC 0x0051af40 _$E346
 // FUNCTION: STBC 0x0051af50 _$E122
 // FUNCTION: STBC 0x0051af60 _$E121
-// FUNCTION: STBC 0x0051af70 _$E362
-// FUNCTION: STBC 0x0051af80 _$E361
-// FUNCTION: STBC 0x0051af90 _$E366
-// FUNCTION: STBC 0x0051afa0 _$E365
-// FUNCTION: STBC 0x0051afb0 _$E370
-// FUNCTION: STBC 0x0051afc0 _$E369
-// FUNCTION: STBC 0x0051afd0 _$E374
-// FUNCTION: STBC 0x0051afe0 _$E373
+// FUNCTION: STBC 0x0051af70 _$E361
+// FUNCTION: STBC 0x0051af80 _$E360
+// FUNCTION: STBC 0x0051af90 _$E365
+// FUNCTION: STBC 0x0051afa0 _$E364
+// FUNCTION: STBC 0x0051afb0 _$E369
+// FUNCTION: STBC 0x0051afc0 _$E368
+// FUNCTION: STBC 0x0051afd0 _$E373
+// FUNCTION: STBC 0x0051afe0 _$E372
 // FUNCTION: STBC 0x0051aff0 _$E131
 // FUNCTION: STBC 0x0051b000 _$E130
-// FUNCTION: STBC 0x0051b010 _$E378
-// FUNCTION: STBC 0x0051b020 _$E377
-// FUNCTION: STBC 0x0051b030 _$E382
-// FUNCTION: STBC 0x0051b040 _$E381
-// FUNCTION: STBC 0x0051b050 _$E386
-// FUNCTION: STBC 0x0051b060 _$E385
+// FUNCTION: STBC 0x0051b010 _$E377
+// FUNCTION: STBC 0x0051b020 _$E376
+// FUNCTION: STBC 0x0051b030 _$E381
+// FUNCTION: STBC 0x0051b040 _$E380
+// FUNCTION: STBC 0x0051b050 _$E385
+// FUNCTION: STBC 0x0051b060 _$E384
 // FUNCTION: STBC 0x0051b070 _$E137
 // FUNCTION: STBC 0x0051b080 _$E136
 // FUNCTION: STBC 0x0051b090 _$E142
 // FUNCTION: STBC 0x0051b0a0 _$E141
 // FUNCTION: STBC 0x0051b0b0 _$E152
 // FUNCTION: STBC 0x0051b0c0 _$E151
-// FUNCTION: STBC 0x0051b0d0 _$E390
-// FUNCTION: STBC 0x0051b0e0 _$E389
+// FUNCTION: STBC 0x0051b0d0 _$E389
+// FUNCTION: STBC 0x0051b0e0 _$E388
 // FUNCTION: STBC 0x0051b0f0 _$E157
 // FUNCTION: STBC 0x0051b100 _$E156
-// FUNCTION: STBC 0x0051b110 _$E394
-// FUNCTION: STBC 0x0051b120 _$E393
-// FUNCTION: STBC 0x0051b160 _$E398
-// FUNCTION: STBC 0x0051b170 _$E397
+// FUNCTION: STBC 0x0051b110 _$E393
+// FUNCTION: STBC 0x0051b120 _$E392
+// FUNCTION: STBC 0x0051b160 _$E397
+// FUNCTION: STBC 0x0051b170 _$E396
 // FUNCTION: STBC 0x0051b180 _$E162
 // FUNCTION: STBC 0x0051b190 _$E161
-// FUNCTION: STBC 0x0051b1a0 _$E402
-// FUNCTION: STBC 0x0051b1b0 _$E401
+// FUNCTION: STBC 0x0051b1a0 _$E401
+// FUNCTION: STBC 0x0051b1b0 _$E400
 // FUNCTION: STBC 0x0051b1c0 _$E147
 // FUNCTION: STBC 0x0051b1d0 _$E146
-// FUNCTION: STBC 0x0051b1e0 _$E406
-// FUNCTION: STBC 0x0051b1f0 _$E405
-// FUNCTION: STBC 0x0051b200 _$E410
-// FUNCTION: STBC 0x0051b210 _$E409
+// FUNCTION: STBC 0x0051b1e0 _$E405
+// FUNCTION: STBC 0x0051b1f0 _$E404
+// FUNCTION: STBC 0x0051b200 _$E409
+// FUNCTION: STBC 0x0051b210 _$E408
 // FUNCTION: STBC 0x0051b220 _$E167
 // FUNCTION: STBC 0x0051b230 _$E166
 // FUNCTION: STBC 0x0051b240 _$E172
 // FUNCTION: STBC 0x0051b250 _$E171
-// FUNCTION: STBC 0x0051b260 _$E414
-// FUNCTION: STBC 0x0051b270 _$E413
-// FUNCTION: STBC 0x0051b280 _$E418
-// FUNCTION: STBC 0x0051b290 _$E417
-// FUNCTION: STBC 0x0051b2a0 _$E422
-// FUNCTION: STBC 0x0051b2b0 _$E421
-// FUNCTION: STBC 0x0051b2c0 _$E426
-// FUNCTION: STBC 0x0051b2d0 _$E425
-// FUNCTION: STBC 0x0051b2e0 _$E430
-// FUNCTION: STBC 0x0051b2f0 _$E429
-// FUNCTION: STBC 0x0051b300 _$E434
-// FUNCTION: STBC 0x0051b310 _$E433
-// FUNCTION: STBC 0x0051b320 _$E438
-// FUNCTION: STBC 0x0051b330 _$E437
-// FUNCTION: STBC 0x0051b340 _$E442
-// FUNCTION: STBC 0x0051b350 _$E441
+// FUNCTION: STBC 0x0051b260 _$E413
+// FUNCTION: STBC 0x0051b270 _$E412
+// FUNCTION: STBC 0x0051b280 _$E417
+// FUNCTION: STBC 0x0051b290 _$E416
+// FUNCTION: STBC 0x0051b2a0 _$E421
+// FUNCTION: STBC 0x0051b2b0 _$E420
+// FUNCTION: STBC 0x0051b2c0 _$E425
+// FUNCTION: STBC 0x0051b2d0 _$E424
+// FUNCTION: STBC 0x0051b2e0 _$E429
+// FUNCTION: STBC 0x0051b2f0 _$E428
+// FUNCTION: STBC 0x0051b300 _$E433
+// FUNCTION: STBC 0x0051b310 _$E432
+// FUNCTION: STBC 0x0051b320 _$E437
+// FUNCTION: STBC 0x0051b330 _$E436
+// FUNCTION: STBC 0x0051b340 _$E441
+// FUNCTION: STBC 0x0051b350 _$E440
 // FUNCTION: STBC 0x0051b360 _$E177
 // FUNCTION: STBC 0x0051b370 _$E176
-// FUNCTION: STBC 0x0051b380 _$E446
-// FUNCTION: STBC 0x0051b390 _$E445
+// FUNCTION: STBC 0x0051b380 _$E445
+// FUNCTION: STBC 0x0051b390 _$E444
 // FUNCTION: STBC 0x0051b3a0 _$E182
 // FUNCTION: STBC 0x0051b3b0 _$E181
 // FUNCTION: STBC 0x0051b3c0 _$E187
 // FUNCTION: STBC 0x0051b3d0 _$E186
-// FUNCTION: STBC 0x0051b3f0 _$E450
-// FUNCTION: STBC 0x0051b400 _$E449
-// FUNCTION: STBC 0x0051b410 _$E455
-// FUNCTION: STBC 0x0051b420 _$E454
-// FUNCTION: STBC 0x0051b430 _$E256
-// FUNCTION: STBC 0x0051b440 _$E255
+// FUNCTION: STBC 0x0051b3f0 _$E449
+// FUNCTION: STBC 0x0051b400 _$E448
+// FUNCTION: STBC 0x0051b410 _$E454
+// FUNCTION: STBC 0x0051b420 _$E453
+// FUNCTION: STBC 0x0051b430 _$E255
+// FUNCTION: STBC 0x0051b440 _$E254
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x0051a400 _$E264
-// FUNCTION: STBC 0x0051a410 _$E261
-// FUNCTION: STBC 0x0051a420 _$E263
-// FUNCTION: STBC 0x0051a430 _$E262
-// FUNCTION: STBC 0x0051a480 _$E270
-// FUNCTION: STBC 0x0051a490 _$E267
-// FUNCTION: STBC 0x0051a4a0 _$E269
-// FUNCTION: STBC 0x0051a4b0 _$E268
+// FUNCTION: STBC 0x0051a400 _$E263
+// FUNCTION: STBC 0x0051a410 _$E260
+// FUNCTION: STBC 0x0051a420 _$E262
+// FUNCTION: STBC 0x0051a430 _$E261
+// FUNCTION: STBC 0x0051a480 _$E269
+// FUNCTION: STBC 0x0051a490 _$E266
+// FUNCTION: STBC 0x0051a4a0 _$E268
+// FUNCTION: STBC 0x0051a4b0 _$E267
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00518b60 _$E461
-// FUNCTION: STBC 0x00518b70 _$E457
-// FUNCTION: STBC 0x00518b80 _$E460
-// FUNCTION: STBC 0x00518b90 _$E458
+// FUNCTION: STBC 0x00518b60 _$E460
+// FUNCTION: STBC 0x00518b70 _$E456
+// FUNCTION: STBC 0x00518b80 _$E459
+// FUNCTION: STBC 0x00518b90 _$E457
 // DATA: STBC 0x00987fa0
 TGEventHandlerTable STButton::classHandlers;
 
@@ -246,7 +246,6 @@ quarter of the left cap's width, and the body icon.
 ================
 */
 // FUNCTION: STBC 0x00518fd0
-// PARKED: only residue is two dead stack copies of the checkbox constructor's float arguments (retail passes them with fld/fstp and one local slot); new STCheckbox, an inline Create and retyped locals tried
 void STButton::Init( TGString *name, TGEvent *event, unsigned int buttonFlags, float width, float height, char *iconGroupName, int bodyIconNum ) {
 	SetBatchChildPolys( false );
 	flags |= buttonFlags;
@@ -414,7 +413,6 @@ right end cap.
 ================
 */
 // FUNCTION: STBC 0x00519780
-// PARKED: schedule residue: the marker's MARKER_INDENT_HORIZ fadd issues before its vtable load (retail after) and the right end cap's left fadd after its this reload (an input-order tie); operands and calls match
 void STButton::Layout( void ) {
 	TGPane *textPane = TGPane::Cast( GetNthChild( STBUTTON_TEXT_PANE ) );
 	if ( textPane == NULL ) {
@@ -562,16 +560,16 @@ void STButton::JustifyText( bool layout ) {
 	if ( text == NULL ) {
 		return;
 	}
-	// MATCH-PENDING: R17, each centring difference has its two halves parenthesised only for the schedule: the float parenthesis tuples let each fsubp issue before the vtable load as retail's (a latency wall, tools/schedwant.py); no evidence shows the parentheses
+	// MATCH-PENDING: R17, each centring difference has its first half parenthesised only for the schedule: the float parenthesis tuple lets each fsubp issue before the vtable load as retail's (a latency wall, tools/schedwant.py); no evidence shows the parentheses
 	switch ( justification ) {
 		case STBUTTON_LEFT:
-			text->SetPosition( DEFAULT_ST_INDENT_HORIZ, ( textPane->GetHeight() * 0.5f ) - ( text->GetHeight() * 0.5f ), false );
+			text->SetPosition( DEFAULT_ST_INDENT_HORIZ, ( textPane->GetHeight() * 0.5f ) - text->GetHeight() * 0.5f, false );
 			break;
 		case STBUTTON_CENTER:
-			text->SetPosition( ( textPane->GetWidth() * 0.5f ) - ( text->GetWidth() * 0.5f ), ( textPane->GetHeight() * 0.5f ) - ( text->GetHeight() * 0.5f ), false );
+			text->SetPosition( ( textPane->GetWidth() * 0.5f ) - text->GetWidth() * 0.5f, ( textPane->GetHeight() * 0.5f ) - text->GetHeight() * 0.5f, false );
 			break;
 		case STBUTTON_RIGHT:
-			text->SetPosition( textPane->GetWidth() - text->GetWidth() - DEFAULT_ST_INDENT_HORIZ, ( textPane->GetHeight() * 0.5f ) - ( text->GetHeight() * 0.5f ), false );
+			text->SetPosition( textPane->GetWidth() - text->GetWidth() - DEFAULT_ST_INDENT_HORIZ, ( textPane->GetHeight() * 0.5f ) - text->GetHeight() * 0.5f, false );
 			break;
 	}
 	if ( layout == true ) {
@@ -630,7 +628,6 @@ window that does not.
 ================
 */
 // FUNCTION: STBC 0x00519f30
-// PARKED: register residue: the last two virtual calls load the vtable into EAX/EDX swapped; a gray flag with one tail, and its reversed test, tried
 void STButton::SetColorBasedOnFlags( void ) {
 	NiColorA *color = &normalColor;
 	if ( !IsEnabled() ) {
@@ -651,7 +648,12 @@ void STButton::SetColorBasedOnFlags( void ) {
 	STStylizedWindow *window = GetContainingWindow();
 	if ( window != NULL && !window->IsInTrueFocusPath() ) {
 		TGUIObject *focus = window->GetFocusLeaf();
-		if ( focus != NULL && ( focus->HasAncestor( this ) || focus == this ) ) {
+		// MATCH-PENDING: R17, exact only with the missing focus hiding the marker in a branch of its own: only the last two calls' registers show it
+		if ( focus == NULL ) {
+			marker->SetNotVisible( false );
+			return;
+		}
+		if ( focus->HasAncestor( this ) || focus == this ) {
 			marker->SetColor( &g_kSTButtonMarkerGray );
 			marker->SetVisible( true );
 			return;
