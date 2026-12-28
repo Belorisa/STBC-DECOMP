@@ -2,36 +2,36 @@
 
 #include "NiRTLib.h"
 #include "NiStream.h"
-#include "NiTriShapeDynamicData.h"
 #include "NiBezierTriangle2.h"
 #include "NiBezierTriangle3.h"
 #include "NiBezierTriangle4.h"
+#include "NiTriShapeDynamicData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
 // FUNCTION: STBC 0x0083d660 _$E17
 // FUNCTION: STBC 0x0083d680 _$E15
 // FUNCTION: STBC 0x0083d690 _$E23
 // FUNCTION: STBC 0x0083d6b0 _$E21
-// FUNCTION: STBC 0x0083d6c0 _$E138
+// FUNCTION: STBC 0x0083d6c0 _$E154
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0083a780 _$E128
-// FUNCTION: STBC 0x0083a7a0 _$E125
-// FUNCTION: STBC 0x0083a770 _$E122
-// FUNCTION: STBC 0x0083d6e0 _$E48
-// FUNCTION: STBC 0x0083d6f0 _$E72
-// FUNCTION: STBC 0x0083d700 _$E76
-// FUNCTION: STBC 0x0083d710 _$E80
-// FUNCTION: STBC 0x0083d720 _$E84
-// FUNCTION: STBC 0x0083d730 _$E99
-// FUNCTION: STBC 0x0083d740 _$E56
-// FUNCTION: STBC 0x0083d750 _$E60
-// FUNCTION: STBC 0x0083d760 _$E64
-// FUNCTION: STBC 0x0083d770 _$E68
-// FUNCTION: STBC 0x0083d780 _$E104
-// FUNCTION: STBC 0x0083d790 _$E110
-// FUNCTION: STBC 0x0083d7a0 _$E114
-// FUNCTION: STBC 0x0083d7f0 _$E118
+// FUNCTION: STBC 0x0083a780 _$E144
+// FUNCTION: STBC 0x0083a7a0 _$E141
+// FUNCTION: STBC 0x0083a770 _$E138
+// FUNCTION: STBC 0x0083d6e0 _$E53
+// FUNCTION: STBC 0x0083d6f0 _$E57
+// FUNCTION: STBC 0x0083d700 _$E61
+// FUNCTION: STBC 0x0083d710 _$E65
+// FUNCTION: STBC 0x0083d720 _$E69
+// FUNCTION: STBC 0x0083d730 _$E91
+// FUNCTION: STBC 0x0083d740 _$E103
+// FUNCTION: STBC 0x0083d750 _$E107
+// FUNCTION: STBC 0x0083d760 _$E111
+// FUNCTION: STBC 0x0083d770 _$E115
+// FUNCTION: STBC 0x0083d780 _$E120
+// FUNCTION: STBC 0x0083d790 _$E126
+// FUNCTION: STBC 0x0083d7a0 _$E130
+// FUNCTION: STBC 0x0083d7f0 _$E134
 
 // DATA: STBC 0x9B3120 ?rtti@NiBezierTriangle3@@2VNiRTTI@@B
 const NiRTTI NiBezierTriangle3::rtti( "NiBezierTriangle3", &NiBezierTriangle::rtti );
@@ -380,7 +380,7 @@ Tessellates at the loaded level unless the patch owns ctrlIndex.
 void NiBezierTriangle3::LoadBinary( NiStream &stream ) {
 	NiBezierTriangle::LoadBinary( stream );
 
-	if ( !GetCtrlIndex() ) {
+	if ( !ctrlIndex ) {
 		Tessellate( level );
 	}
 }

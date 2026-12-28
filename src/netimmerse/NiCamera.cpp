@@ -12,30 +12,30 @@
 #include "NiPoint2.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007eae30 _$E37
-// FUNCTION: STBC 0x007eae40 _$E41
-// FUNCTION: STBC 0x007eae80 _$E45
-// FUNCTION: STBC 0x007eaf00 _$E49
-// FUNCTION: STBC 0x007eaf30 _$E53
-// FUNCTION: STBC 0x007eaf40 _$E57
-// FUNCTION: STBC 0x007eb000 _$E79
-// FUNCTION: STBC 0x007eb190 _$E86
-// FUNCTION: STBC 0x007eb1a0 _$E99
-// FUNCTION: STBC 0x007eb1b0 _$E104
-// FUNCTION: STBC 0x007eb1c0 _$E191
-// FUNCTION: STBC 0x007eb1d0 _$E195
-// FUNCTION: STBC 0x007eb1e0 _$E199
-// FUNCTION: STBC 0x007eb270 _$E206
+// FUNCTION: STBC 0x007eae30 _$E53
+// FUNCTION: STBC 0x007eae40 _$E57
+// FUNCTION: STBC 0x007eae80 _$E61
+// FUNCTION: STBC 0x007eaf00 _$E65
+// FUNCTION: STBC 0x007eaf30 _$E69
+// FUNCTION: STBC 0x007eaf40 _$E73
+// FUNCTION: STBC 0x007eb000 _$E95
+// FUNCTION: STBC 0x007eb190 _$E102
+// FUNCTION: STBC 0x007eb1a0 _$E115
+// FUNCTION: STBC 0x007eb1b0 _$E120
+// FUNCTION: STBC 0x007eb1c0 _$E127
+// FUNCTION: STBC 0x007eb1d0 _$E131
+// FUNCTION: STBC 0x007eb1e0 _$E135
+// FUNCTION: STBC 0x007eb270 _$E142
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007eb100 _$E235
+// FUNCTION: STBC 0x007eb100 _$E162
 // FUNCTION: STBC 0x007eadd0 _$E17
 // FUNCTION: STBC 0x007eadf0 _$E15
 // FUNCTION: STBC 0x007eae00 _$E23
 // FUNCTION: STBC 0x007eae20 _$E21
 
-// FUNCTION: STBC 0x007e7960 _$E227
-// FUNCTION: STBC 0x007e7980 _$E224
+// FUNCTION: STBC 0x007e7960 _$E154
+// FUNCTION: STBC 0x007e7980 _$E151
 // DATA: STBC 0x9A1908 ?rtti@NiCamera@@2VNiRTTI@@B
 const NiRTTI NiCamera::rtti( "NiCamera", &NiAVObject::rtti );
 
@@ -121,9 +121,10 @@ Has the renderer clear the camera's port; the flags pass through.
 */
 // FUNCTION: STBC 0x7E7F70
 void NiCamera::Clear( unsigned int flags ) {
-	if ( renderer ) {
-		renderer->ClearBuffer( &port, flags );
+	if ( !renderer ) {
+		return;
 	}
+	renderer->ClearBuffer( &port, flags );
 }
 
 /*
@@ -147,10 +148,14 @@ void NiCamera::Click() {
 
 	if ( scene && scene->IsVisualObject() ) {
 		NiPointer<NiAccumulator> sorter = renderer->GetSorter();
-		if ( sorter && !sorter->StartAccumulating( this ) ) {
-			renderer->SetSorter( 0 );
+		if ( sorter ) {
+			if ( !sorter->StartAccumulating( this ) ) {
+				renderer->SetSorter( 0 );
+			}
 		}
 		scene->CullShow( this );
+		assert( maxPlanes == MAX_PLANES );
+		assert( disabledPlanes.IsZero() );
 		if ( renderer->GetSorter() ) {
 			renderer->GetSorter()->FinishAccumulating();
 		}
@@ -310,10 +315,13 @@ disabled now; the pool's new takes the release build's file and line.
 */
 // FUNCTION: STBC 0x7E8B10
 NiDrawableItem *NiCamera::CreateDrawable( NiAVObject *geometry ) {
-	NiDrawableItem *object = new( "UNKNOWN", 0 ) NiDrawableItem;
-	object->geometry = geometry;
-	object->disabledPlanes = disabledPlanes;
-	return object;
+	assert( geometry && renderer );
+
+	NiDrawableItem *item = new( "UNKNOWN", 0 ) NiDrawableItem;
+	assert( item );
+	item->SetGeometry( geometry );
+	item->SetDisabledPlanes( disabledPlanes );
+	return item;
 }
 
 /*
@@ -325,8 +333,10 @@ Draws a sorted object with the planes it was culled against disabled again.
 */
 // FUNCTION: STBC 0x7E8B90
 void NiCamera::DrawDrawable( NiDrawableItem *object ) {
+	assert( renderer );
+
 	NiBitVector saved = disabledPlanes;
-	disabledPlanes = object->disabledPlanes;
+	disabledPlanes = object->GetDisabledPlanes();
 	renderer->DrawDrawable( this, object );
 	disabledPlanes = saved;
 }
@@ -348,8 +358,8 @@ void NiCamera::WorldToCameraMatrix() {
 	float v13 = -worldUp * worldLoc;
 	float v23 = -worldDir * worldLoc;
 
-	float rpl = frustum.left + frustum.right;
-	float tpb = frustum.bottom + frustum.top;
+	float rpl = frustum.right + frustum.left;
+	float tpb = frustum.top + frustum.bottom;
 	float rml = 1.0f / ( frustum.right - frustum.left );
 	float tmb = 1.0f / ( frustum.top - frustum.bottom );
 	float fmn = 1.0f / ( frustum.farDistance - frustum.nearDistance );
@@ -583,7 +593,7 @@ NiCamera::ScreenSpaceBoundDrawable
 */
 // FUNCTION: STBC 0x7E9560
 void NiCamera::ScreenSpaceBoundDrawable( NiDrawableItem *object, NiPoint3 &min, NiPoint3 &max ) {
-	const NiBound &bound = object->geometry->GetWorldBound();
+	const NiBound &bound = object->GetGeometry()->GetWorldBound();
 	ScreenSpaceBoundBound( bound, min, max );
 }
 
@@ -609,11 +619,13 @@ bool NiCamera::WorldPtToScreenPt( const NiPoint3 &pt, float &x, float &y ) {
 		x *= invW;
 		y *= invW;
 		if ( x >= -1.0f && x <= 1.0f && y >= -1.0f && y <= 1.0f ) {
-			x = ( port.right - port.left ) * x * 0.5f;
-			y = ( port.top - port.bottom ) * y * 0.5f;
-			x += ( port.left + port.right ) * 0.5f;
-			y += ( port.bottom + port.top ) * 0.5f;
+			x = ( port.right - port.left ) * 0.5f * x;
+			y = ( port.top - port.bottom ) * 0.5f * y;
+			x += ( port.right + port.left ) * 0.5f;
+			y += ( port.top + port.bottom ) * 0.5f;
 			return true;
+		} else {
+			return false;
 		}
 	}
 	return false;
@@ -658,7 +670,8 @@ maxFarNearRatio below the far one and at least minNearPlaneDist. Gamebryo
 */
 // FUNCTION: STBC 0x7E97D0
 bool NiCamera::FitNearAndFarToBound( const NiBound &bound ) {
-	float distToCenter = ( bound.GetCenter() - worldLoc ) * worldDir;
+	const NiPoint3 &center = bound.GetCenter();
+	float distToCenter = ( center - worldLoc ) * worldDir;
 	float minDist = distToCenter - bound.GetRadius();
 	float maxDist = distToCenter + bound.GetRadius();
 	if ( maxDist <= 0.0f ) {
@@ -690,10 +703,10 @@ frame first, and the rotation turns the model's forward axis to the camera's.
 */
 // FUNCTION: STBC 0x7E98A0 ?LookAtWorldPoint@NiCamera@@QAE_NABVNiPoint3@@0@Z
 bool NiCamera::LookAtWorldPoint( const NiPoint3 &worldPt, const NiPoint3 &worldUp ) {
-	NiNode *parentNode = parent;
+	NiNode *parentNode = GetParent();
 
-	NiPoint3 direction = worldLoc - worldPt;
-	if ( direction * direction < 1e-10f ) {
+	NiPoint3 direction = GetWorldLocation() - worldPt;
+	if ( direction.SqrLength() < 1e-10f ) {
 		return false;
 	}
 	direction.Unitize();
@@ -722,9 +735,6 @@ bool NiCamera::LookAtWorldPoint( const NiPoint3 &worldPt, const NiPoint3 &worldU
 	}
 
 	NiMatrix3 look;
-	look.SetCol( 0, lookRight.x, lookRight.y, lookRight.z );
-	look.SetCol( 1, lookUp.x, lookUp.y, lookUp.z );
-	look.SetCol( 2, lookDirection.x, lookDirection.y, lookDirection.z );
 	NiMatrix3 modelToCamera;
 	modelToCamera.SetEntry( 0, 0, 0.0f );
 	modelToCamera.SetEntry( 0, 1, 0.0f );
@@ -735,7 +745,16 @@ bool NiCamera::LookAtWorldPoint( const NiPoint3 &worldPt, const NiPoint3 &worldU
 	modelToCamera.SetEntry( 2, 0, -1.0f );
 	modelToCamera.SetEntry( 2, 1, 0.0f );
 	modelToCamera.SetEntry( 2, 2, 0.0f );
-	localRotate = look * modelToCamera;
+	look.SetEntry( 0, 0, lookRight.x );
+	look.SetEntry( 1, 0, lookRight.y );
+	look.SetEntry( 2, 0, lookRight.z );
+	look.SetEntry( 0, 1, lookUp.x );
+	look.SetEntry( 1, 1, lookUp.y );
+	look.SetEntry( 2, 1, lookUp.z );
+	look.SetEntry( 0, 2, lookDirection.x );
+	look.SetEntry( 1, 2, lookDirection.y );
+	look.SetEntry( 2, 2, lookDirection.z );
+	SetRotate( look * modelToCamera );
 	UpdateWorldData();
 	UpdateWorldBound();
 	return true;
@@ -751,14 +770,14 @@ false when the point is outside the port. The name is invented.
 */
 // FUNCTION: STBC 0x7E9C90 ?MapBufferPointToViewPoint@NiCamera@@QAE_NMMAAM0@Z
 bool NiCamera::MapBufferPointToViewPoint( float x, float y, float &viewX, float &viewY ) {
-	float fractionY = ( y - port.bottom ) / ( port.top - port.bottom );
 	float fractionX = ( x - port.left ) / ( port.right - port.left );
+	float fractionY = ( y - port.bottom ) / ( port.top - port.bottom );
 	viewX = fractionX * ( frustum.right - frustum.left ) + frustum.left;
 	viewY = ( frustum.top - frustum.bottom ) * fractionY + frustum.bottom;
-	if ( x <= port.right && x >= port.left && y <= port.top && y >= port.bottom ) {
-		return true;
+	if ( x > port.right || x < port.left || y > port.top || y < port.bottom ) {
+		return false;
 	}
-	return false;
+	return true;
 }
 
 /*
@@ -772,9 +791,9 @@ this camera has no orthographic one).
 */
 // FUNCTION: STBC 0x7E9D50
 bool NiCamera::ViewPointToRay( float viewX, float viewY, NiPoint3 &origin, NiPoint3 &direction ) {
-	direction = worldDir + worldRight * viewX + worldUp * viewY;
+	direction = GetWorldDirection() + GetWorldRightVector() * viewX + GetWorldUpVector() * viewY;
 	direction.Unitize();
-	origin = worldLoc;
+	origin = GetWorldLocation();
 	return true;
 }
 
@@ -913,7 +932,7 @@ void NiCamera::LoadBinary( NiStream &stream ) {
 	unsigned int polygonCount;
 	NiStreamLoadBinary( stream, polygonCount );
 	for ( unsigned int i = 0; i < polygonCount; i++ ) {
-		unsigned long linkID;
+		NiScreenPolygon *linkID;
 		NiStreamLoadBinary( stream, linkID );
 		record->screenPolygonLinkIDs.Add( linkID );
 	}

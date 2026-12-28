@@ -5,19 +5,19 @@
 #include "NiLinesData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007fe860 _$E73
+// FUNCTION: STBC 0x007fe860 _$E89
 // FUNCTION: STBC 0x007fe880 _$E17
 // FUNCTION: STBC 0x007fe8a0 _$E15
 // FUNCTION: STBC 0x007fe8b0 _$E23
 // FUNCTION: STBC 0x007fe8d0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007fe8e0 _$E48
-// FUNCTION: STBC 0x007fe8f0 _$E56
-// FUNCTION: STBC 0x007fe930 _$E60
+// FUNCTION: STBC 0x007fe8e0 _$E64
+// FUNCTION: STBC 0x007fe8f0 _$E72
+// FUNCTION: STBC 0x007fe930 _$E76
 
-// FUNCTION: STBC 0x007fe1f0 _$E66
-// FUNCTION: STBC 0x007fe210 _$E63
+// FUNCTION: STBC 0x007fe1f0 _$E82
+// FUNCTION: STBC 0x007fe210 _$E79
 // DATA: STBC 0x9A2100 ?rtti@NiLinesData@@2VNiRTTI@@B
 const NiRTTI NiLinesData::rtti( "NiLinesData", &NiGeometryData::rtti );
 
@@ -37,13 +37,13 @@ Takes ownership of the arrays. Lines have no normals. Without flags, the
 vertices pair up: each even vertex connects to the next.
 ================
 */
-// FUNCTION: STBC 0x7FE380 ??0NiLinesData@@QAE@GPAVNiPoint3@@PAVNiColorA@@PAVNiPoint2@@PA_N@Z
-NiLinesData::NiLinesData( unsigned short vertexCount_, NiPoint3 *vertices_, NiColorA *colors_, NiPoint2 *textures_, bool *flags_ )
+// FUNCTION: STBC 0x7FE380 ??0NiLinesData@@QAE@GPAVNiPoint3@@PAVNiColorA@@PAVNiPoint2@@PAE@Z
+NiLinesData::NiLinesData( unsigned short vertexCount_, NiPoint3 *vertices_, NiColorA *colors_, NiPoint2 *textures_, unsigned char *flags_ )
 	: NiGeometryData( vertexCount_, vertices_, 0, colors_, textures_ ) {
 	if ( flags_ ) {
 		flags = flags_;
 	} else {
-		flags = new bool[vertexCount_];
+		flags = new unsigned char[vertexCount_];
 		assert( flags );
 		for ( unsigned short i = 0; i < vertexCount_; i++ ) {
 			flags[i] = ( i & 1 ) == 0;
@@ -78,7 +78,7 @@ NiLinesData::Replace
 ================
 */
 // FUNCTION: STBC 0x7FE470
-void NiLinesData::Replace( bool *flags_ ) {
+void NiLinesData::Replace( unsigned char *flags_ ) {
 	delete [] flags;
 	flags = flags_;
 }
@@ -89,7 +89,7 @@ NiLinesData::SetData
 ================
 */
 // FUNCTION: STBC 0x7FE490
-void NiLinesData::SetData( bool *flags_ ) {
+void NiLinesData::SetData( unsigned char *flags_ ) {
 	flags = flags_;
 }
 
@@ -143,7 +143,7 @@ than into the array SaveBinary writes; the bug is kept.
 void NiLinesData::LoadBinary( NiStream &stream ) {
 	NiGeometryData::LoadBinary( stream );
 
-	flags = new bool[vertexCount];
+	flags = new unsigned char[vertexCount];
 	assert( flags );
 	NiStreamLoadBinary( stream, flags );
 }

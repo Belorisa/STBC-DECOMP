@@ -45,9 +45,7 @@ float NiFastATan2( float y, float x ) {
 
 	float offset = 0.0f;
 	float ratio;
-	float absY = (float)fabs( y );
-	float absX = (float)fabs( x );
-	if ( absY > absX ) {
+	if ( NiAbs( y ) > NiAbs( x ) ) {
 		ratio = x / y;
 		if ( ratio > 0.0f ) {
 			offset = NI_HALF_PI;
@@ -59,7 +57,16 @@ float NiFastATan2( float y, float x ) {
 	}
 
 	float ratioSqr = ratio * ratio;
-	float angle = ratio * ( ( ( ( 0.0208351f * ratioSqr - 0.0851330f ) * ratioSqr + 0.1801410f ) * ratioSqr - 0.3302995f ) * ratioSqr + 0.9998660f );
+	float angle = 0.0208351f;
+	angle *= ratioSqr;
+	angle -= 0.0851330f;
+	angle *= ratioSqr;
+	angle += 0.1801410f;
+	angle *= ratioSqr;
+	angle -= 0.3302995f;
+	angle *= ratioSqr;
+	angle += 0.9998660f;
+	angle *= ratio;
 	if ( offset != 0.0f ) {
 		angle = offset - angle;
 	}

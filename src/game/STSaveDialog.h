@@ -74,7 +74,7 @@ public:
 	static STSaveDialog *	Create( float width, float height ) { return new STSaveDialog( width, height ); }	// the SWIG wrapper STSaveDialog_Create expands it
 
 protected:
-	// TODO identity: builds the save name's text field and the Save and
+	// Builds the save name's text field and the Save and
 	// Delete buttons in the dialog's panes (0x52F800, 1.4 KB; the
 	// constructor calls it; name invented).
 	void			CreateControls( void );

@@ -22,17 +22,12 @@
 #include "TGPhonemeAction.h"
 #include "TGOverlayAction.h"
 #include "TGPhoneme.h"
-#include "TGAnimNode.h"
 #include "TGPointerMap.h"
 #include "TGSequence.h"
 #include "TGObjPtrEvent.h"
 #include "TGActionManager.h"
 #include "TGStream.h"
-// Retail's run registers the image and texture property classes (0x7080A0-
-// 0x7080D0, 0x708160), as TGPhoneme's does; the header that brought them is
-// unknown.
-#include "renderer/NiImage.h"
-#include "NiTextureProperty.h"
+#include "TGAnimNode.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00708000 _$E32
@@ -45,40 +40,40 @@
 // FUNCTION: STBC 0x00708070 _$E36
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00709640 _$E153
-// FUNCTION: STBC 0x00709660 _$E152
+// FUNCTION: STBC 0x00709640 _$E169
+// FUNCTION: STBC 0x00709660 _$E168
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00708080 _$E59
-// FUNCTION: STBC 0x00708090 _$E58
-// FUNCTION: STBC 0x007080a0 _$E122
-// FUNCTION: STBC 0x007080b0 _$E121
-// FUNCTION: STBC 0x007080c0 _$E135
-// FUNCTION: STBC 0x007080d0 _$E134
-// FUNCTION: STBC 0x007080e0 _$E66
-// FUNCTION: STBC 0x007080f0 _$E65
-// FUNCTION: STBC 0x00708100 _$E70
-// FUNCTION: STBC 0x00708110 _$E69
-// FUNCTION: STBC 0x00708120 _$E74
-// FUNCTION: STBC 0x00708130 _$E73
-// FUNCTION: STBC 0x00708140 _$E78
-// FUNCTION: STBC 0x00708150 _$E77
-// FUNCTION: STBC 0x00708160 _$E140
-// FUNCTION: STBC 0x00708170 _$E139
-// FUNCTION: STBC 0x00708180 _$E100
-// FUNCTION: STBC 0x00708190 _$E99
-// FUNCTION: STBC 0x007081c0 _$E109
-// FUNCTION: STBC 0x007081d0 _$E108
+// FUNCTION: STBC 0x00708080 _$E75
+// FUNCTION: STBC 0x00708090 _$E74
+// FUNCTION: STBC 0x007080a0 _$E84
+// FUNCTION: STBC 0x007080b0 _$E83
+// FUNCTION: STBC 0x007080c0 _$E97
+// FUNCTION: STBC 0x007080d0 _$E96
+// FUNCTION: STBC 0x007080e0 _$E101
+// FUNCTION: STBC 0x007080f0 _$E100
+// FUNCTION: STBC 0x00708100 _$E105
+// FUNCTION: STBC 0x00708110 _$E104
+// FUNCTION: STBC 0x00708120 _$E109
+// FUNCTION: STBC 0x00708130 _$E108
+// FUNCTION: STBC 0x00708140 _$E113
+// FUNCTION: STBC 0x00708150 _$E112
+// FUNCTION: STBC 0x00708160 _$E118
+// FUNCTION: STBC 0x00708170 _$E117
+// FUNCTION: STBC 0x00708180 _$E146
+// FUNCTION: STBC 0x00708190 _$E145
+// FUNCTION: STBC 0x007081c0 _$E155
+// FUNCTION: STBC 0x007081d0 _$E154
 
 // The playing sequences' list: its dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x007081e0 _$E146
-// FUNCTION: STBC 0x007081f0 _$E142
-// FUNCTION: STBC 0x00708220 _$E145
-// FUNCTION: STBC 0x00708230 _$E143
+// FUNCTION: STBC 0x007081e0 _$E162
+// FUNCTION: STBC 0x007081f0 _$E158
+// FUNCTION: STBC 0x00708220 _$E161
+// FUNCTION: STBC 0x00708230 _$E159
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x007081a0 _$E105
-// FUNCTION: STBC 0x007081b0 _$E104
+// FUNCTION: STBC 0x007081a0 _$E151
+// FUNCTION: STBC 0x007081b0 _$E150
 
 // DATA: STBC 0x0099b698
 NiTList<TGPhonemeSequence *> TGPhonemeSequence::sequences( 2 );

@@ -2,34 +2,34 @@
 
 #include "NiRTLib.h"
 #include "NiStream.h"
-#include "NiTriShapeDynamicData.h"
 #include "NiBezierRectangle2.h"
 #include "NiBezierRectangle3.h"
+#include "NiTriShapeDynamicData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
 // FUNCTION: STBC 0x0084c8d0 _$E17
 // FUNCTION: STBC 0x0084c8f0 _$E15
 // FUNCTION: STBC 0x0084c900 _$E23
 // FUNCTION: STBC 0x0084c920 _$E21
-// FUNCTION: STBC 0x0084c930 _$E133
+// FUNCTION: STBC 0x0084c930 _$E149
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00849310 _$E124
-// FUNCTION: STBC 0x00849330 _$E121
-// FUNCTION: STBC 0x00849300 _$E118
-// FUNCTION: STBC 0x0084c950 _$E48
-// FUNCTION: STBC 0x0084c960 _$E72
-// FUNCTION: STBC 0x0084c970 _$E76
-// FUNCTION: STBC 0x0084c980 _$E80
-// FUNCTION: STBC 0x0084c990 _$E84
-// FUNCTION: STBC 0x0084c9a0 _$E99
-// FUNCTION: STBC 0x0084c9b0 _$E56
-// FUNCTION: STBC 0x0084c9c0 _$E60
-// FUNCTION: STBC 0x0084c9d0 _$E64
-// FUNCTION: STBC 0x0084c9e0 _$E68
-// FUNCTION: STBC 0x0084c9f0 _$E104
-// FUNCTION: STBC 0x0084ca00 _$E110
-// FUNCTION: STBC 0x0084ca10 _$E114
+// FUNCTION: STBC 0x00849310 _$E140
+// FUNCTION: STBC 0x00849330 _$E137
+// FUNCTION: STBC 0x00849300 _$E134
+// FUNCTION: STBC 0x0084c950 _$E53
+// FUNCTION: STBC 0x0084c960 _$E57
+// FUNCTION: STBC 0x0084c970 _$E61
+// FUNCTION: STBC 0x0084c980 _$E65
+// FUNCTION: STBC 0x0084c990 _$E69
+// FUNCTION: STBC 0x0084c9a0 _$E91
+// FUNCTION: STBC 0x0084c9b0 _$E103
+// FUNCTION: STBC 0x0084c9c0 _$E107
+// FUNCTION: STBC 0x0084c9d0 _$E111
+// FUNCTION: STBC 0x0084c9e0 _$E115
+// FUNCTION: STBC 0x0084c9f0 _$E120
+// FUNCTION: STBC 0x0084ca00 _$E126
+// FUNCTION: STBC 0x0084ca10 _$E130
 
 // DATA: STBC 0x9B3268 ?rtti@NiBezierRectangle3@@2VNiRTTI@@B
 const NiRTTI NiBezierRectangle3::rtti( "NiBezierRectangle3", &NiBezierRectangle::rtti );
@@ -197,7 +197,7 @@ NiBezierRectangle2 *NiBezierRectangle3::CreateRectangle2() {
 		for ( unsigned short set = 0; set < textureSets; set++ ) {
 			for ( row = 0; row < 3; row++ ) {
 				for ( column = 0; column < 3; column++ ) {
-					newTextures[set * 9 + row * 3 + column] = textureCoordinates->GetAt( set, row * 3 + column );
+					newTextures[set * 9 + column + row * 3] = textureCoordinates->GetAt( set, column + row * 3 );
 				}
 			}
 		}
@@ -210,7 +210,7 @@ NiBezierRectangle2 *NiBezierRectangle3::CreateRectangle2() {
 		newColors = new NiColorA[9];
 		for ( row = 0; row < 3; row++ ) {
 			for ( column = 0; column < 3; column++ ) {
-				newColors[row * 3 + column] = vertexColors->GetAt( row * 3 + column );
+				newColors[column + row * 3] = vertexColors->GetAt( column + row * 3 );
 			}
 		}
 	} else {

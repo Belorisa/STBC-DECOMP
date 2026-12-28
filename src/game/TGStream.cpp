@@ -12,13 +12,14 @@
 
 #include "TGStream.h"
 
-// The smallest vector length the compressed vectors normalize.
+// The smallest vector length the compressed vectors normalize (name invented).
 #define VECTOR_EPSILON		1.0e-6f
 
-// One axis of a compressed vector: a signed byte, 127 = 1.0.
+// One axis of a compressed vector: a signed byte, 127 = 1.0 (name invented).
 #define AXIS_SCALE			127.0f
 
-// A compressed length relative to its maximum: an unsigned byte, 255 = 1.0.
+// A compressed length relative to its maximum: an unsigned byte, 255 = 1.0
+// (name invented).
 #define LENGTH_SCALE		255.0f
 
 /*
@@ -276,7 +277,8 @@ Reads up to size - 1 wide characters, through terminator.
 // FUNCTION: STBC 0x006d2400
 void TGStream::ReadCWLine( unsigned short *buffer, int size, unsigned short terminator ) {
 	for ( int i = 0; i < size - 1 && !feof( file ); i++ ) {
-		unsigned short c = GetWChar();
+		unsigned short c;
+		fread( &c, sizeof( c ), 1, file );
 		buffer[i] = c;
 		if ( c == 0 ) {
 			return;
@@ -324,6 +326,7 @@ TGStream::ReadWChar
 */
 // FUNCTION: STBC 0x006d24f0
 short TGStream::ReadWChar( void ) {
+	// MATCH-PENDING: R17, the value is read through GetWChar (invented): only the frame slot it shares with the thrown pointer shows it
 	unsigned short value = GetWChar();
 	if ( ferror( file ) ) {
 		Fail( TGSTREAM_READ_FAILED );
@@ -640,7 +643,8 @@ void TGStream::CompressUnitVector( float x, float y, float z, char *outX, char *
 ================
 ExpandDirection
 
-The direction of a compressed vector: its axes, normalized again.
+The direction of a compressed vector: its axes, normalized again (name
+invented).
 ================
 */
 static inline void ExpandDirection( float *outX, float *outY, float *outZ, char x, char y, char z ) {

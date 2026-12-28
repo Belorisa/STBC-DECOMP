@@ -53,11 +53,6 @@ public:
 	virtual int				Type() { return SPECULAR; }
 	static int				GetType() { return SPECULAR; }
 
-	// the property's type number (Type, and GetType for the class)
-	enum {
-		SPECULAR			= 12
-	};
-
 							NiSpecularProperty() { SetSpecular( false ); }
 
 	void					SetSpecular( bool specular ) { SetBit( specular, SPECULAR_POS ); }

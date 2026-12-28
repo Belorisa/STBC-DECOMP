@@ -6,35 +6,24 @@
 
 #include "NiFogProperty.h"
 #include "NiStream.h"
-#include "NiAVObject.h"
-#include "NiAccumulator.h"
-#include "NiCamera.h"
-#include "NiDynamicEffect.h"
-#include "NiFltAnimationNode.h"
-#include "renderer/NiImage.h"
-#include "NiNode.h"
-#include "NiRawImageData.h"
-#include "renderer/NiRender.h"
-#include "NiScreenPolygon.h"
-#include "NiSwitchNode.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007fe190 _$E41
-// FUNCTION: STBC 0x007fe1a0 _$E45
-// FUNCTION: STBC 0x007fe1b0 _$E49
-// FUNCTION: STBC 0x007fe1c0 _$E53
-// FUNCTION: STBC 0x007fe1d0 _$E57
-// FUNCTION: STBC 0x007fe1e0 _$E62
+// FUNCTION: STBC 0x007fe190 _$E57
+// FUNCTION: STBC 0x007fe1a0 _$E61
+// FUNCTION: STBC 0x007fe1b0 _$E65
+// FUNCTION: STBC 0x007fe1c0 _$E69
+// FUNCTION: STBC 0x007fe1d0 _$E73
+// FUNCTION: STBC 0x007fe1e0 _$E78
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007fe110 _$E238
+// FUNCTION: STBC 0x007fe110 _$E102
 // FUNCTION: STBC 0x007fe130 _$E17
 // FUNCTION: STBC 0x007fe150 _$E15
 // FUNCTION: STBC 0x007fe160 _$E23
 // FUNCTION: STBC 0x007fe180 _$E21
 
-// FUNCTION: STBC 0x007fd890 _$E220
-// FUNCTION: STBC 0x007fd8b0 _$E217
+// FUNCTION: STBC 0x007fd890 _$E84
+// FUNCTION: STBC 0x007fd8b0 _$E81
 // DATA: STBC 0x9A20C8 ?rtti@NiFogProperty@@2VNiRTTI@@B
 const NiRTTI NiFogProperty::rtti( "NiFogProperty", &NiProperty::rtti );
 
@@ -46,8 +35,8 @@ NiFogProperty::RegisterLoader
 // FUNCTION: STBC 0x7FD8D0 ?RegisterLoader@NiFogProperty@@SAHXZ
 NiImplementRegister( NiFogProperty )
 
-// FUNCTION: STBC 0x007fda20 _$E226
-// FUNCTION: STBC 0x007fda40 _$E223
+// FUNCTION: STBC 0x007fda20 _$E90
+// FUNCTION: STBC 0x007fda40 _$E87
 // DATA: STBC 0x9A20D0
 NiPointer<NiFogProperty> NiFogProperty::defaultProperty;
 
@@ -68,8 +57,8 @@ public:
 	~_NiFogPropertyInit() { NiFogProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x007fda80 _$E231
-// FUNCTION: STBC 0x007fdb60 _$E229
+// FUNCTION: STBC 0x007fda80 _$E95
+// FUNCTION: STBC 0x007fdb60 _$E93
 static _NiFogPropertyInit init;
 
 /*

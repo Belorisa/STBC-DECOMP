@@ -8,41 +8,33 @@
 #include "NiBillboardNode.h"
 #include "NiCamera.h"
 #include "NiStream.h"
-#include "NiAutoParticles.h"
-#include "NiAutoParticlesData.h"
-#include "NiGeometry.h"
-#include "NiGeometryData.h"
-#include "NiParticles.h"
-#include "NiParticlesData.h"
-#include "NiTriBasedGeom.h"
-#include "NiTriBasedGeomData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f7190 _$E37
-// FUNCTION: STBC 0x007f71a0 _$E41
-// FUNCTION: STBC 0x007f71b0 _$E45
-// FUNCTION: STBC 0x007f71c0 _$E49
-// FUNCTION: STBC 0x007f71d0 _$E53
-// FUNCTION: STBC 0x007f71e0 _$E75
-// FUNCTION: STBC 0x007f71f0 _$E80
-// FUNCTION: STBC 0x007f7200 _$E84
-// FUNCTION: STBC 0x007f7210 _$E88
-// FUNCTION: STBC 0x007f7220 _$E92
-// FUNCTION: STBC 0x007f7230 _$E99
-// FUNCTION: STBC 0x007f7240 _$E112
-// FUNCTION: STBC 0x007f7250 _$E199
-// FUNCTION: STBC 0x007f7260 _$E203
-// FUNCTION: STBC 0x007f7270 _$E210
+// FUNCTION: STBC 0x007f7190 _$E53
+// FUNCTION: STBC 0x007f71a0 _$E57
+// FUNCTION: STBC 0x007f71b0 _$E61
+// FUNCTION: STBC 0x007f71c0 _$E65
+// FUNCTION: STBC 0x007f71d0 _$E69
+// FUNCTION: STBC 0x007f71e0 _$E91
+// FUNCTION: STBC 0x007f71f0 _$E96
+// FUNCTION: STBC 0x007f7200 _$E100
+// FUNCTION: STBC 0x007f7210 _$E104
+// FUNCTION: STBC 0x007f7220 _$E108
+// FUNCTION: STBC 0x007f7230 _$E115
+// FUNCTION: STBC 0x007f7240 _$E128
+// FUNCTION: STBC 0x007f7250 _$E135
+// FUNCTION: STBC 0x007f7260 _$E139
+// FUNCTION: STBC 0x007f7270 _$E146
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f7170 _$E262
+// FUNCTION: STBC 0x007f7170 _$E159
 // FUNCTION: STBC 0x007f7110 _$E17
 // FUNCTION: STBC 0x007f7130 _$E15
 // FUNCTION: STBC 0x007f7140 _$E23
 // FUNCTION: STBC 0x007f7160 _$E21
 
-// FUNCTION: STBC 0x007f6570 _$E255
-// FUNCTION: STBC 0x007f6590 _$E252
+// FUNCTION: STBC 0x007f6570 _$E152
+// FUNCTION: STBC 0x007f6590 _$E149
 // DATA: STBC 0x9A1DC8 ?rtti@NiBillboardNode@@2VNiRTTI@@B
 const NiRTTI NiBillboardNode::rtti( "NiBillboardNode", &NiNode::rtti );
 
@@ -69,10 +61,10 @@ its reciprocal in ROTATE_ABOUT_UP ("unitize NDz").
 // FUNCTION: STBC 0x7F6700
 void NiBillboardNode::RotateToCamera( NiCamera *camera ) {
 	// the parent's world transform
+	NiNode *parentNode = GetParent();
 	NiMatrix3 parentRotate;
 	NiPoint3 parentTranslate;
 	float parentScale;
-	NiNode *parentNode = GetParent();
 	if ( parentNode ) {
 		parentRotate = parentNode->GetWorldRotate();
 		parentTranslate = parentNode->GetWorldTranslate();
@@ -97,29 +89,42 @@ void NiBillboardNode::RotateToCamera( NiCamera *camera ) {
 		NiPoint3 cameraDir = camera->GetWorldDirection() * rotate;
 		NiPoint3 cameraUp = camera->GetWorldUpVector() * rotate;
 		NiPoint3 cameraRight = camera->GetWorldRightVector() * rotate;
-		float length = sqrtf( cameraRight.y * cameraRight.y + cameraUp.y * cameraUp.y );
+		float length = NiSqrt( cameraRight.y * cameraRight.y + cameraUp.y * cameraUp.y );
 		if ( length > 1e-06f ) {
 			float invLength = 1.0f / length;
-			float cosine = invLength * cameraUp.y;
-			float sine = -( invLength * cameraRight.y );
-			faceRotate.SetCol( 0, cosine * cameraRight.x + sine * cameraUp.x, sine * cameraUp.y + cosine * cameraRight.y, cosine * cameraRight.z + sine * cameraUp.z );
-			faceRotate.SetCol( 1, cosine * cameraUp.x - sine * cameraRight.x, cosine * cameraUp.y - sine * cameraRight.y, cosine * cameraUp.z - sine * cameraRight.z );
-			faceRotate.SetCol( 2, -cameraDir.x, -cameraDir.y, -cameraDir.z );
+			float cosine = cameraUp.y * invLength;
+			float sine = -cameraRight.y * invLength;
+			faceRotate.SetEntry( 0, 0, cosine * cameraRight.x + sine * cameraUp.x );
+			faceRotate.SetEntry( 1, 0, cosine * cameraRight.y + sine * cameraUp.y );
+			faceRotate.SetEntry( 2, 0, cosine * cameraRight.z + sine * cameraUp.z );
+			faceRotate.SetEntry( 0, 1, -sine * cameraRight.x + cosine * cameraUp.x );
+			faceRotate.SetEntry( 1, 1, -sine * cameraRight.y + cosine * cameraUp.y );
+			faceRotate.SetEntry( 2, 1, -sine * cameraRight.z + cosine * cameraUp.z );
+			faceRotate.SetEntry( 0, 2, -cameraDir.x );
+			faceRotate.SetEntry( 1, 2, -cameraDir.y );
+			faceRotate.SetEntry( 2, 2, -cameraDir.z );
 		}
 		break;
 	}
 	case ROTATE_ABOUT_UP: {
 		// turn about the up axis toward the eye
-		NiPoint3 toCamera = ( 1.0f / scale ) * ( ( camera->GetWorldLocation() - translate ) * rotate );
-		float length = sqrtf( toCamera.x * toCamera.x + toCamera.z * toCamera.z );
-		if ( length >= 1e-12f ) {
-			length = 1.0f / length;	// RULE-EXCEPTION: R30, the reciprocal reuses the length (x87 keeps it on the stack)
-			toCamera.x *= length;
-			toCamera.z *= length;
-			faceRotate.SetCol( 0, toCamera.z, 0.0f, -toCamera.x );
-			faceRotate.SetCol( 1, 0.0f, 1.0f, 0.0f );
-			faceRotate.SetCol( 2, toCamera.x, 0.0f, toCamera.z );
+		NiPoint3 toCamera = ( ( camera->GetWorldLocation() - translate ) * rotate ) / scale;
+		float length = NiSqrt( toCamera.x * toCamera.x + toCamera.z * toCamera.z );
+		if ( length < 1e-12f ) {
+			break;
 		}
+		length = 1.0f / length;	// RULE-EXCEPTION: R30, the reciprocal reuses the length (x87 keeps it on the stack)
+		toCamera.x *= length;
+		toCamera.z *= length;
+		faceRotate.SetEntry( 0, 0, toCamera.z );
+		faceRotate.SetEntry( 1, 0, 0.0f );
+		faceRotate.SetEntry( 2, 0, -toCamera.x );
+		faceRotate.SetEntry( 0, 1, 0.0f );
+		faceRotate.SetEntry( 1, 1, 1.0f );
+		faceRotate.SetEntry( 2, 1, 0.0f );
+		faceRotate.SetEntry( 0, 2, toCamera.x );
+		faceRotate.SetEntry( 1, 2, 0.0f );
+		faceRotate.SetEntry( 2, 2, toCamera.z );
 		break;
 	}
 	case RIGID_FACE_CAMERA: {
@@ -127,11 +132,20 @@ void NiBillboardNode::RotateToCamera( NiCamera *camera ) {
 		NiPoint3 cameraDir = camera->GetWorldDirection() * rotate;
 		NiPoint3 cameraUp = camera->GetWorldUpVector() * rotate;
 		NiPoint3 cameraRight = camera->GetWorldRightVector() * rotate;
-		faceRotate.SetCol( 0, cameraRight.x, cameraRight.y, cameraRight.z );
-		faceRotate.SetCol( 1, cameraUp.x, cameraUp.y, cameraUp.z );
-		faceRotate.SetCol( 2, cameraDir.x, cameraDir.y, cameraDir.z );
+		faceRotate.SetEntry( 0, 0, cameraRight.x );
+		faceRotate.SetEntry( 1, 0, cameraRight.y );
+		faceRotate.SetEntry( 2, 0, cameraRight.z );
+		faceRotate.SetEntry( 0, 1, cameraUp.x );
+		faceRotate.SetEntry( 1, 1, cameraUp.y );
+		faceRotate.SetEntry( 2, 1, cameraUp.z );
+		faceRotate.SetEntry( 0, 2, cameraDir.x );
+		faceRotate.SetEntry( 1, 2, cameraDir.y );
+		faceRotate.SetEntry( 2, 2, cameraDir.z );
 		break;
 	}
+	default:
+		assert( 0 );
+		break;
 	}
 
 	worldRotate = rotate * faceRotate;
@@ -183,12 +197,9 @@ that holds it, so that it holds the subtree however it turns.
 */
 // FUNCTION: STBC 0x7F6BE0
 void NiBillboardNode::UpdateWorldBound() {
-	if ( children.GetEffectiveSize() ) {
-		NiPoint3 offset = worldBound.center - worldTranslate;
-		float radius = offset.Length() + worldBound.radius;
-		worldBound.center = worldTranslate;
-		worldBound.radius = radius;
-		worldBound.needUpdate = false;
+	if ( GetChildCount() ) {
+		NiPoint3 offset = worldBound.GetCenter() - worldTranslate;
+		worldBound.SetCenterAndRadius( worldTranslate, worldBound.GetRadius() + offset.Length() );
 	}
 }
 

@@ -61,14 +61,16 @@ public:
 	NiAVObject::LinkRecord
 
 	The link IDs of the attached properties, read by LoadBinary (0x7DD480)
-	and resolved by LinkObject (0x7DD5F0). The class name is DamageTool.exe's.
+	and resolved by LinkObject (0x7DD5F0). The class name is DamageTool.exe's, and
+	so is the array's type (NiTArray<NiProperty *>, 0x431BF0 there); its vtable is
+	0x88B914.
 	================
 	*/
 	// FUNCTION: STBC 0x7E6810 ??1LinkRecord@NiAVObject@@UAE@XZ @netimmerse/NiNode
 	// FUNCTION: STBC 0x7E6830 ??_GLinkRecord@NiAVObject@@UAEPAXI@Z @netimmerse/NiNode
 	class LinkRecord : public NiObjectNET::LinkRecord {
 	public:
-		NiTArray<unsigned int>	propertyLinkIDs;
+		NiTArray<NiProperty *>	propertyLinkIDs;
 	};
 
 	// registers the class's loader once; every unit that includes this
@@ -170,17 +172,17 @@ public:
 	void					UpdateEffects();
 	void					AttachParent( NiNode *parent_ );
 
-	// TODO identity: unless app-culled, tests the world bound against the
-	// camera's active culling planes and hands the visible object to
-	// Display with the camera (0x7DCB80; NiCamera::Click's call)
+	// unless app-culled, tests the world bound against the camera's active
+	// culling planes and hands the visible object to Display with the camera
+	// (0x7DCB80; NiCamera::Click's call; DamageTool.exe's name)
 	void					CullShow( NiCamera *camera );
-	// TODO identity: the renderer's key for the object's property and effect
-	// states (NiRender::ValidateRenderState), 0x800000 without a renderer; nothing
-	// in retail calls it (0x7DCC80)
+	// the renderer's key for the object's property and effect states
+	// (NiRender::ValidateRenderState), 0x800000 without a renderer; nothing
+	// in retail calls it (0x7DCC80; DamageTool.exe's name)
 	unsigned int			ValidateRenderState( NiRender *renderer );
 protected:
-	// TODO identity: CullShow's two halves on their own (ViewScreen's
-	// 0x6763B0 calls them): disables the camera planes the world bound lies
+	// CullShow's two halves on their own (ViewScreen's 0x6763B0 calls them;
+	// DamageTool.exe's names): disables the camera planes the world bound lies
 	// wholly in front of, recording them in the mask, and is true when the
 	// bound is wholly behind one (0x7DCA70); enables again the planes of the
 	// mask (0x7DCB00)
@@ -217,6 +219,8 @@ public:
 	// properties
 	void					AttachProperty( NiProperty *property );
 	void					DetachProperty( NiProperty *property );	// Gamebryo lineage
+	// (Gamebryo 1.1.2's NiAVObject.inl; AnimOnly.exe 0x417890)
+	void					DetachAllProperties() { properties.RemoveAll(); }
 	NiPointer<NiProperty>	GetProperty( int type );
 	NiPointer<NiProperty>	RemoveProperty( int type );
 
@@ -243,6 +247,8 @@ public:
 	// lineage: NiDeclareFlags)
 	// FUNCTION: STBC 0x4D4F90 ?SetField@NiAVObject@@QAEXGGG@Z @game/WarpFlash
 	void					SetField( unsigned short value, unsigned short mask, unsigned short pos ) { flags = ( flags & ~( mask << pos ) ) | ( value << pos ); }
+	// (AnimOnly.exe 0x417A30)
+	unsigned short			GetField( unsigned short mask, unsigned short pos ) const { return ( flags >> pos ) & mask; }
 	// one bit of the flags (NiDeclareFlags, as NiProperty's; AnimOnly.exe
 	// 0x417470, 0x4174F0)
 	void					SetBit( bool value, unsigned short pos ) { if ( value ) { flags |= 1 << pos; } else { flags &= ~( 1 << pos ); } }

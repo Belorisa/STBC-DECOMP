@@ -34,12 +34,12 @@ struct NiD3DTextureFormatSearch {
 
 class D3DLRUTextureManager : public D3DTextureManager {
 public:
-	virtual unsigned int	GetTextureFormat( NiImage *image );
+	virtual unsigned int	GetTextureFormat( NiDDImage *image );
 	virtual bool			PreloadTexture( NiDDImage *image );
 	virtual bool			PrecacheTexture( NiDDImage *image, bool forceLoad, bool locked, int table );
-	virtual IDirectDrawSurface7 *	CreateTestTexture( unsigned int format, int stage );
-	virtual bool			PurgeTextures( NiImage *image, bool purgeLocked, int table );
-	virtual bool			PrepareTextureForRendering( int table, NiImage *image, NiPointer<NiImage> &current, IDirectDrawSurface7 *&surface,
+	virtual IDirectDrawSurface7 *	CreateTestTexture( NiImage::TexFormat format, int stage );
+	virtual bool			PurgeTextures( NiDDImage *image, bool purgeLocked, int table );
+	virtual bool			PrepareTextureForRendering( int table, NiDDImage *image, NiPointer<NiDDImage> &current, IDirectDrawSurface7 *&surface,
 										  bool &changed, bool &mipmapped );
 	virtual void			LostSurfaceRestore();
 protected:
@@ -136,29 +136,10 @@ protected:
 							D3DLRUTextureManager();
 public:
 
-	// the manager of a DirectDraw object, shared when the renderer asks for
-	// multitexturing (DamageTool.exe's name)
-	static D3DLRUTextureManager *	Create( bool multitexture, bool trueColor, IDirectDraw7 *directDraw,
-											IDirect3DDevice7 *device, D3DDEVICEDESC7 &deviceDesc, bool hardware );
-
-protected:
-	// finds the device's format of each kind, keeping and registering it;
-	// false when the device has none or a query fails (DamageTool.exe's name, after
-	// its error message)
-	bool					TextureFormatInit( IDirect3DDevice7 *device );
-public:
-
-
 	// makes a manager; cdecl (DamageTool.exe's name, after its "Attempting to create
 	// texture manager" message)
 	static D3DLRUTextureManager *	Create( bool multitexture, bool trueColor, IDirectDraw7 *directDraw,
 												   IDirect3DDevice7 *device, D3DDEVICEDESC7 &deviceDesc );
-
-	// the managers of each DirectDraw object, by Create's last argument;
-	// D3DTextureManager's destructor (0x7D46A0) removes a manager from both
-	// (names invented)
-	static NiTMap<IDirectDraw7 *, D3DLRUTextureManager *>	hardwareManagers;
-	static NiTMap<IDirectDraw7 *, D3DLRUTextureManager *>	softwareManagers;
 
 	_DPSetupTexture **	tables[2];		// 256 buckets each, by bits 11-18 of the key: the first entry of each
 	// lockedEntries-noEviction: names invented from their uses; staged is
@@ -176,143 +157,5 @@ public:
 
 	static unsigned int		nextId;			// the next table id (name invented)
 };
-
-/*
-================
-D3DLRUTextureManager::TextureFreeTexture
-================
-*/
-// FUNCTION: STBC 0x7D73A0
-inline void D3DLRUTextureManager::TextureFreeTexture( _DPSetupTexture *entry ) {
-	if ( entry ) {
-		entry->revisionID = 0;
-		entry->next = freeEntries;
-		entry->prev = NULL;
-		freeEntries = entry;
-		entry->image = NULL;
-	}
-}
-
-/*
-================
-D3DLRUTextureManager::TextureRemoveFromActive
-
-Unlinks an entry from its bucket, or from the list of flagged entries.
-================
-*/
-// FUNCTION: STBC 0x7D73D0
-inline void D3DLRUTextureManager::TextureRemoveFromActive( _DPSetupTexture *entry ) {
-	if ( entry ) {
-		unsigned int table = entry->table;
-		if ( entry->flags & _DPSetupTexture::TEXT_LOCKED ) {
-			if ( entry == lockedEntries[table] ) {
-				lockedEntries[table] = entry->next;
-				if ( entry->next ) {
-					entry->next->prev = NULL;
-				}
-			} else {
-				entry->prev->next = entry->next;
-				if ( entry->next ) {
-					entry->next->prev = entry->prev;
-				}
-			}
-		} else {
-			loadedTextures--;
-			unsigned int bucket = ( entry->key >> 11 ) & 0xFF;
-			if ( entry == tableTails[table][bucket] ) {
-				if ( entry == tables[table][bucket] ) {
-					tableTails[table][bucket] = NULL;
-					tables[table][bucket] = NULL;
-				} else {
-					tableTails[table][bucket] = entry->prev;
-					tableTails[table][bucket]->next = NULL;
-				}
-			} else if ( entry == tables[table][bucket] ) {
-				tables[table][bucket] = entry->next;
-				if ( entry->next ) {
-					entry->next->prev = NULL;
-				}
-			} else {
-				entry->next->prev = entry->prev;
-				entry->prev->next = entry->next;
-			}
-			groupCounts[table][bucket >> 4]--;
-		}
-	}
-}
-
-/*
-================
-D3DLRUTextureManager::UnloadTexture
-
-Retail keeps an out-of-line copy at 0x7D6650 for the callers that do
-not inline it.
-================
-*/
-// FUNCTION: STBC 0x7D6650
-inline void D3DLRUTextureManager::UnloadTexture( _DPSetupTexture *entry ) {
-	if ( entry ) {
-		currentStage = entry->table;
-		entry->image->SetRendererData( ids[entry->table], NULL );
-		textureBytes[currentStage] -= entry->byteCount;
-		entry->destSurf->Release();
-		entry->destSurf = NULL;
-		TextureRemoveFromActive( entry );
-		TextureFreeTexture( entry );
-		evictedTextures++;
-	}
-}
-
-/*
-================
-D3DLRUTextureManager::LinkEntry
-
-The counterpart of TextureRemoveFromActive for an entry outside the flagged list.
-================
-*/
-inline void D3DLRUTextureManager::LinkEntry( _DPSetupTexture *entry ) {
-	if ( entry ) {
-		unsigned int table = entry->table;
-		loadedTextures++;
-		unsigned int bucket = ( entry->key >> 11 ) & 0xFF;
-		if ( tables[table][bucket] ) {
-			entry->next = NULL;
-			entry->prev = tableTails[table][bucket];
-			tableTails[table][bucket]->next = entry;
-			tableTails[table][bucket] = entry;
-		} else {
-			tableTails[table][bucket] = entry;
-			tables[table][bucket] = entry;
-			entry->prev = NULL;
-			entry->next = NULL;
-		}
-		groupCounts[table][bucket >> 4]++;
-	}
-}
-
-/*
-================
-D3DLRUTextureManager::MoveEntryToEnd
-================
-*/
-inline void D3DLRUTextureManager::MoveEntryToEnd( _DPSetupTexture *entry ) {
-	if ( entry && !( entry->flags & _DPSetupTexture::TEXT_LOCKED ) && entry->next ) {
-		unsigned int table = entry->table;
-		unsigned int bucket = ( entry->key >> 11 ) & 0xFF;
-		if ( entry == tables[table][bucket] ) {
-			tables[table][bucket] = entry->next;
-			if ( entry->next ) {
-				entry->next->prev = NULL;
-			}
-		} else {
-			entry->next->prev = entry->prev;
-			entry->prev->next = entry->next;
-		}
-		entry->next = NULL;
-		entry->prev = tableTails[table][bucket];
-		tableTails[table][bucket]->next = entry;
-		tableTails[table][bucket] = entry;
-	}
-}
 
 #endif /* !__NID3DTEXTUREMANAGER_H__ */

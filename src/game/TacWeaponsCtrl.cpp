@@ -6,6 +6,8 @@
 ===============================================================================
 */
 
+#include <iostream>
+#include "NiMain.h"
 #include <stdio.h>
 
 #include "TacWeaponsCtrl.h"
@@ -41,181 +43,179 @@
 #include "TGTimerManager.h"
 #include "TractorBeamProjector.h"
 #include "UtopiaModule.h"
-#include <iostream>
 #include "TGLocalizationManager.h"
 #include "TGLocalizationDatabase.h"
-#include "NiMain.h"
 #include "NiListener.h"
 #include "NiSoundSystem.h"
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0054ab50 _$E542
-// FUNCTION: STBC 0x0054ab70 _$E541
+// FUNCTION: STBC 0x0054ab50 _$E558
+// FUNCTION: STBC 0x0054ab70 _$E557
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x005479b0 _$E40
-// FUNCTION: STBC 0x005479c0 _$E39
-// FUNCTION: STBC 0x005479d0 _$E44
-// FUNCTION: STBC 0x005479e0 _$E43
-// FUNCTION: STBC 0x005479f0 _$E48
-// FUNCTION: STBC 0x00547a00 _$E47
-// FUNCTION: STBC 0x00547a10 _$E52
-// FUNCTION: STBC 0x00547a20 _$E51
-// FUNCTION: STBC 0x00547a30 _$E56
-// FUNCTION: STBC 0x00547a40 _$E55
-// FUNCTION: STBC 0x00547a50 _$E60
-// FUNCTION: STBC 0x00547a60 _$E59
-// FUNCTION: STBC 0x00547a70 _$E82
-// FUNCTION: STBC 0x00547a80 _$E81
-// FUNCTION: STBC 0x005489c0 _$E89
-// FUNCTION: STBC 0x005489d0 _$E88
-// FUNCTION: STBC 0x005489e0 _$E102
-// FUNCTION: STBC 0x005489f0 _$E101
-// FUNCTION: STBC 0x00548e40 _$E107
-// FUNCTION: STBC 0x00548e50 _$E106
-// FUNCTION: STBC 0x00549900 _$E194
-// FUNCTION: STBC 0x00549910 _$E193
-// FUNCTION: STBC 0x00549aa0 _$E198
-// FUNCTION: STBC 0x00549ab0 _$E197
-// FUNCTION: STBC 0x0054a100 _$E202
-// FUNCTION: STBC 0x0054a110 _$E201
-// FUNCTION: STBC 0x0054a3f0 _$E209
-// FUNCTION: STBC 0x0054a400 _$E208
-// FUNCTION: STBC 0x0054a450 _$E388
-// FUNCTION: STBC 0x0054a460 _$E387
-// FUNCTION: STBC 0x0054a470 _$E392
-// FUNCTION: STBC 0x0054a480 _$E391
-// FUNCTION: STBC 0x0054a490 _$E112
-// FUNCTION: STBC 0x0054a4a0 _$E111
-// FUNCTION: STBC 0x0054a4b0 _$E275
-// FUNCTION: STBC 0x0054a4c0 _$E274
-// FUNCTION: STBC 0x0054a4d0 _$E279
-// FUNCTION: STBC 0x0054a4e0 _$E278
-// FUNCTION: STBC 0x0054a4f0 _$E283
-// FUNCTION: STBC 0x0054a500 _$E282
-// FUNCTION: STBC 0x0054a510 _$E290
-// FUNCTION: STBC 0x0054a520 _$E289
-// FUNCTION: STBC 0x0054a530 _$E294
-// FUNCTION: STBC 0x0054a540 _$E293
-// FUNCTION: STBC 0x0054a550 _$E300
-// FUNCTION: STBC 0x0054a560 _$E299
-// FUNCTION: STBC 0x0054a570 _$E309
-// FUNCTION: STBC 0x0054a580 _$E308
-// FUNCTION: STBC 0x0054a590 _$E313
-// FUNCTION: STBC 0x0054a5a0 _$E312
-// FUNCTION: STBC 0x0054a5b0 _$E396
-// FUNCTION: STBC 0x0054a5c0 _$E395
-// FUNCTION: STBC 0x0054a5d0 _$E400
-// FUNCTION: STBC 0x0054a5e0 _$E399
-// FUNCTION: STBC 0x0054a5f0 _$E404
-// FUNCTION: STBC 0x0054a600 _$E403
-// FUNCTION: STBC 0x0054a610 _$E408
-// FUNCTION: STBC 0x0054a620 _$E407
-// FUNCTION: STBC 0x0054a630 _$E355
-// FUNCTION: STBC 0x0054a640 _$E354
-// FUNCTION: STBC 0x0054a650 _$E412
-// FUNCTION: STBC 0x0054a660 _$E411
-// FUNCTION: STBC 0x0054a670 _$E416
-// FUNCTION: STBC 0x0054a680 _$E415
-// FUNCTION: STBC 0x0054a690 _$E420
-// FUNCTION: STBC 0x0054a6a0 _$E419
-// FUNCTION: STBC 0x0054a6b0 _$E117
-// FUNCTION: STBC 0x0054a6c0 _$E116
-// FUNCTION: STBC 0x0054a6d0 _$E424
-// FUNCTION: STBC 0x0054a6e0 _$E423
-// FUNCTION: STBC 0x0054a6f0 _$E122
-// FUNCTION: STBC 0x0054a700 _$E121
-// FUNCTION: STBC 0x0054a710 _$E428
-// FUNCTION: STBC 0x0054a720 _$E427
-// FUNCTION: STBC 0x0054a730 _$E432
-// FUNCTION: STBC 0x0054a740 _$E431
-// FUNCTION: STBC 0x0054a750 _$E436
-// FUNCTION: STBC 0x0054a760 _$E435
-// FUNCTION: STBC 0x0054a770 _$E440
-// FUNCTION: STBC 0x0054a780 _$E439
-// FUNCTION: STBC 0x0054a790 _$E131
-// FUNCTION: STBC 0x0054a7a0 _$E130
-// FUNCTION: STBC 0x0054a7b0 _$E444
-// FUNCTION: STBC 0x0054a7c0 _$E443
-// FUNCTION: STBC 0x0054a7d0 _$E448
-// FUNCTION: STBC 0x0054a7e0 _$E447
-// FUNCTION: STBC 0x0054a7f0 _$E452
-// FUNCTION: STBC 0x0054a800 _$E451
-// FUNCTION: STBC 0x0054a810 _$E137
-// FUNCTION: STBC 0x0054a820 _$E136
-// FUNCTION: STBC 0x0054a830 _$E142
-// FUNCTION: STBC 0x0054a840 _$E141
-// FUNCTION: STBC 0x0054a850 _$E152
-// FUNCTION: STBC 0x0054a860 _$E151
-// FUNCTION: STBC 0x0054a870 _$E456
-// FUNCTION: STBC 0x0054a880 _$E455
-// FUNCTION: STBC 0x0054a890 _$E157
-// FUNCTION: STBC 0x0054a8a0 _$E156
-// FUNCTION: STBC 0x0054a8b0 _$E460
-// FUNCTION: STBC 0x0054a8c0 _$E459
-// FUNCTION: STBC 0x0054a8d0 _$E464
-// FUNCTION: STBC 0x0054a8e0 _$E463
-// FUNCTION: STBC 0x0054a8f0 _$E162
-// FUNCTION: STBC 0x0054a900 _$E161
-// FUNCTION: STBC 0x0054a910 _$E468
-// FUNCTION: STBC 0x0054a920 _$E467
-// FUNCTION: STBC 0x0054a930 _$E147
-// FUNCTION: STBC 0x0054a940 _$E146
-// FUNCTION: STBC 0x0054a950 _$E472
-// FUNCTION: STBC 0x0054a960 _$E471
-// FUNCTION: STBC 0x0054a970 _$E476
-// FUNCTION: STBC 0x0054a980 _$E475
-// FUNCTION: STBC 0x0054a990 _$E167
-// FUNCTION: STBC 0x0054a9a0 _$E166
-// FUNCTION: STBC 0x0054a9b0 _$E172
-// FUNCTION: STBC 0x0054a9c0 _$E171
-// FUNCTION: STBC 0x0054a9d0 _$E480
-// FUNCTION: STBC 0x0054a9e0 _$E479
-// FUNCTION: STBC 0x0054a9f0 _$E484
-// FUNCTION: STBC 0x0054aa00 _$E483
-// FUNCTION: STBC 0x0054aa10 _$E488
-// FUNCTION: STBC 0x0054aa20 _$E487
-// FUNCTION: STBC 0x0054aa30 _$E492
-// FUNCTION: STBC 0x0054aa40 _$E491
-// FUNCTION: STBC 0x0054aa50 _$E496
-// FUNCTION: STBC 0x0054aa60 _$E495
-// FUNCTION: STBC 0x0054aa70 _$E500
-// FUNCTION: STBC 0x0054aa80 _$E499
-// FUNCTION: STBC 0x0054aa90 _$E504
-// FUNCTION: STBC 0x0054aaa0 _$E503
-// FUNCTION: STBC 0x0054aab0 _$E508
-// FUNCTION: STBC 0x0054aac0 _$E507
-// FUNCTION: STBC 0x0054aad0 _$E177
-// FUNCTION: STBC 0x0054aae0 _$E176
-// FUNCTION: STBC 0x0054aaf0 _$E512
-// FUNCTION: STBC 0x0054ab00 _$E511
-// FUNCTION: STBC 0x0054ab10 _$E182
-// FUNCTION: STBC 0x0054ab20 _$E181
-// FUNCTION: STBC 0x0054ab30 _$E187
-// FUNCTION: STBC 0x0054ab40 _$E186
-// FUNCTION: STBC 0x0054ab80 _$E516
-// FUNCTION: STBC 0x0054ab90 _$E515
-// FUNCTION: STBC 0x0054aba0 _$E521
-// FUNCTION: STBC 0x0054abb0 _$E520
-// FUNCTION: STBC 0x0054abc0 _$E525
-// FUNCTION: STBC 0x0054abd0 _$E524
+// FUNCTION: STBC 0x005479b0 _$E68
+// FUNCTION: STBC 0x005479c0 _$E67
+// FUNCTION: STBC 0x005479d0 _$E72
+// FUNCTION: STBC 0x005479e0 _$E71
+// FUNCTION: STBC 0x005479f0 _$E76
+// FUNCTION: STBC 0x00547a00 _$E75
+// FUNCTION: STBC 0x00547a10 _$E80
+// FUNCTION: STBC 0x00547a20 _$E79
+// FUNCTION: STBC 0x00547a30 _$E84
+// FUNCTION: STBC 0x00547a40 _$E83
+// FUNCTION: STBC 0x00547a50 _$E88
+// FUNCTION: STBC 0x00547a60 _$E87
+// FUNCTION: STBC 0x00547a70 _$E110
+// FUNCTION: STBC 0x00547a80 _$E109
+// FUNCTION: STBC 0x005489c0 _$E117
+// FUNCTION: STBC 0x005489d0 _$E116
+// FUNCTION: STBC 0x005489e0 _$E130
+// FUNCTION: STBC 0x005489f0 _$E129
+// FUNCTION: STBC 0x00548e40 _$E135
+// FUNCTION: STBC 0x00548e50 _$E134
+// FUNCTION: STBC 0x00549900 _$E142
+// FUNCTION: STBC 0x00549910 _$E141
+// FUNCTION: STBC 0x00549aa0 _$E146
+// FUNCTION: STBC 0x00549ab0 _$E145
+// FUNCTION: STBC 0x0054a100 _$E150
+// FUNCTION: STBC 0x0054a110 _$E149
+// FUNCTION: STBC 0x0054a3f0 _$E157
+// FUNCTION: STBC 0x0054a400 _$E156
+// FUNCTION: STBC 0x0054a450 _$E167
+// FUNCTION: STBC 0x0054a460 _$E166
+// FUNCTION: STBC 0x0054a470 _$E171
+// FUNCTION: STBC 0x0054a480 _$E170
+// FUNCTION: STBC 0x0054a490 _$E176
+// FUNCTION: STBC 0x0054a4a0 _$E175
+// FUNCTION: STBC 0x0054a4b0 _$E188
+// FUNCTION: STBC 0x0054a4c0 _$E187
+// FUNCTION: STBC 0x0054a4d0 _$E192
+// FUNCTION: STBC 0x0054a4e0 _$E191
+// FUNCTION: STBC 0x0054a4f0 _$E196
+// FUNCTION: STBC 0x0054a500 _$E195
+// FUNCTION: STBC 0x0054a510 _$E203
+// FUNCTION: STBC 0x0054a520 _$E202
+// FUNCTION: STBC 0x0054a530 _$E207
+// FUNCTION: STBC 0x0054a540 _$E206
+// FUNCTION: STBC 0x0054a550 _$E213
+// FUNCTION: STBC 0x0054a560 _$E212
+// FUNCTION: STBC 0x0054a570 _$E217
+// FUNCTION: STBC 0x0054a580 _$E216
+// FUNCTION: STBC 0x0054a590 _$E221
+// FUNCTION: STBC 0x0054a5a0 _$E220
+// FUNCTION: STBC 0x0054a5b0 _$E225
+// FUNCTION: STBC 0x0054a5c0 _$E224
+// FUNCTION: STBC 0x0054a5d0 _$E229
+// FUNCTION: STBC 0x0054a5e0 _$E228
+// FUNCTION: STBC 0x0054a5f0 _$E233
+// FUNCTION: STBC 0x0054a600 _$E232
+// FUNCTION: STBC 0x0054a610 _$E237
+// FUNCTION: STBC 0x0054a620 _$E236
+// FUNCTION: STBC 0x0054a630 _$E241
+// FUNCTION: STBC 0x0054a640 _$E240
+// FUNCTION: STBC 0x0054a650 _$E245
+// FUNCTION: STBC 0x0054a660 _$E244
+// FUNCTION: STBC 0x0054a670 _$E249
+// FUNCTION: STBC 0x0054a680 _$E248
+// FUNCTION: STBC 0x0054a690 _$E253
+// FUNCTION: STBC 0x0054a6a0 _$E252
+// FUNCTION: STBC 0x0054a6b0 _$E258
+// FUNCTION: STBC 0x0054a6c0 _$E257
+// FUNCTION: STBC 0x0054a6d0 _$E262
+// FUNCTION: STBC 0x0054a6e0 _$E261
+// FUNCTION: STBC 0x0054a6f0 _$E267
+// FUNCTION: STBC 0x0054a700 _$E266
+// FUNCTION: STBC 0x0054a710 _$E271
+// FUNCTION: STBC 0x0054a720 _$E270
+// FUNCTION: STBC 0x0054a730 _$E275
+// FUNCTION: STBC 0x0054a740 _$E274
+// FUNCTION: STBC 0x0054a750 _$E279
+// FUNCTION: STBC 0x0054a760 _$E278
+// FUNCTION: STBC 0x0054a770 _$E283
+// FUNCTION: STBC 0x0054a780 _$E282
+// FUNCTION: STBC 0x0054a790 _$E288
+// FUNCTION: STBC 0x0054a7a0 _$E287
+// FUNCTION: STBC 0x0054a7b0 _$E292
+// FUNCTION: STBC 0x0054a7c0 _$E291
+// FUNCTION: STBC 0x0054a7d0 _$E296
+// FUNCTION: STBC 0x0054a7e0 _$E295
+// FUNCTION: STBC 0x0054a7f0 _$E300
+// FUNCTION: STBC 0x0054a800 _$E299
+// FUNCTION: STBC 0x0054a810 _$E306
+// FUNCTION: STBC 0x0054a820 _$E305
+// FUNCTION: STBC 0x0054a830 _$E311
+// FUNCTION: STBC 0x0054a840 _$E310
+// FUNCTION: STBC 0x0054a850 _$E316
+// FUNCTION: STBC 0x0054a860 _$E315
+// FUNCTION: STBC 0x0054a870 _$E320
+// FUNCTION: STBC 0x0054a880 _$E319
+// FUNCTION: STBC 0x0054a890 _$E325
+// FUNCTION: STBC 0x0054a8a0 _$E324
+// FUNCTION: STBC 0x0054a8b0 _$E329
+// FUNCTION: STBC 0x0054a8c0 _$E328
+// FUNCTION: STBC 0x0054a8d0 _$E333
+// FUNCTION: STBC 0x0054a8e0 _$E332
+// FUNCTION: STBC 0x0054a8f0 _$E338
+// FUNCTION: STBC 0x0054a900 _$E337
+// FUNCTION: STBC 0x0054a910 _$E342
+// FUNCTION: STBC 0x0054a920 _$E341
+// FUNCTION: STBC 0x0054a930 _$E347
+// FUNCTION: STBC 0x0054a940 _$E346
+// FUNCTION: STBC 0x0054a950 _$E351
+// FUNCTION: STBC 0x0054a960 _$E350
+// FUNCTION: STBC 0x0054a970 _$E355
+// FUNCTION: STBC 0x0054a980 _$E354
+// FUNCTION: STBC 0x0054a990 _$E360
+// FUNCTION: STBC 0x0054a9a0 _$E359
+// FUNCTION: STBC 0x0054a9b0 _$E365
+// FUNCTION: STBC 0x0054a9c0 _$E364
+// FUNCTION: STBC 0x0054a9d0 _$E369
+// FUNCTION: STBC 0x0054a9e0 _$E368
+// FUNCTION: STBC 0x0054a9f0 _$E373
+// FUNCTION: STBC 0x0054aa00 _$E372
+// FUNCTION: STBC 0x0054aa10 _$E377
+// FUNCTION: STBC 0x0054aa20 _$E376
+// FUNCTION: STBC 0x0054aa30 _$E381
+// FUNCTION: STBC 0x0054aa40 _$E380
+// FUNCTION: STBC 0x0054aa50 _$E385
+// FUNCTION: STBC 0x0054aa60 _$E384
+// FUNCTION: STBC 0x0054aa70 _$E389
+// FUNCTION: STBC 0x0054aa80 _$E388
+// FUNCTION: STBC 0x0054aa90 _$E393
+// FUNCTION: STBC 0x0054aaa0 _$E392
+// FUNCTION: STBC 0x0054aab0 _$E397
+// FUNCTION: STBC 0x0054aac0 _$E396
+// FUNCTION: STBC 0x0054aad0 _$E402
+// FUNCTION: STBC 0x0054aae0 _$E401
+// FUNCTION: STBC 0x0054aaf0 _$E406
+// FUNCTION: STBC 0x0054ab00 _$E405
+// FUNCTION: STBC 0x0054ab10 _$E411
+// FUNCTION: STBC 0x0054ab20 _$E410
+// FUNCTION: STBC 0x0054ab30 _$E416
+// FUNCTION: STBC 0x0054ab40 _$E415
+// FUNCTION: STBC 0x0054ab80 _$E532
+// FUNCTION: STBC 0x0054ab90 _$E531
+// FUNCTION: STBC 0x0054aba0 _$E537
+// FUNCTION: STBC 0x0054abb0 _$E536
+// FUNCTION: STBC 0x0054abc0 _$E541
+// FUNCTION: STBC 0x0054abd0 _$E540
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00547930 _$E372
-// FUNCTION: STBC 0x00547940 _$E369
-// FUNCTION: STBC 0x00547950 _$E371
-// FUNCTION: STBC 0x00547960 _$E370
-// FUNCTION: STBC 0x00547970 _$E378
-// FUNCTION: STBC 0x00547980 _$E375
-// FUNCTION: STBC 0x00547990 _$E377
-// FUNCTION: STBC 0x005479a0 _$E376
+// FUNCTION: STBC 0x00547930 _$E32
+// FUNCTION: STBC 0x00547940 _$E29
+// FUNCTION: STBC 0x00547950 _$E31
+// FUNCTION: STBC 0x00547960 _$E30
+// FUNCTION: STBC 0x00547970 _$E38
+// FUNCTION: STBC 0x00547980 _$E35
+// FUNCTION: STBC 0x00547990 _$E37
+// FUNCTION: STBC 0x005479a0 _$E36
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00547a90 _$E531
-// FUNCTION: STBC 0x00547aa0 _$E527
-// FUNCTION: STBC 0x00547ab0 _$E530
-// FUNCTION: STBC 0x00547ac0 _$E528
+// FUNCTION: STBC 0x00547a90 _$E547
+// FUNCTION: STBC 0x00547aa0 _$E543
+// FUNCTION: STBC 0x00547ab0 _$E546
+// FUNCTION: STBC 0x00547ac0 _$E544
 
 // The delay of the control's first refresh (invented name; retail keeps it in
 // .data, so it was not const).
@@ -376,8 +376,8 @@ not read).
 ================
 */
 // FUNCTION: STBC 0x00548120 ?CreateTorpedoesPane@TacWeaponsCtrl@@IAEPAVTGUIObject@@PAD@Z
-// PARKED: inline: retail calls the first toggle's NiColorA::operator= (0x548487), whose share is 77 here and must be 68 at most: 328 to 396 budget units less before it, or five more inline sites after it; and it keeps the database in EDI, where ours keeps the header font
 TGUIObject *TacWeaponsCtrl::CreateTorpedoesPane( char *lcars ) {
+	// MATCH-PENDING: R17, the texts and toggles come from the classes' own Create, CreateW and CreateUnsizedW where the game's other C++ writes new (only the inline budget needs them), and the count is read through ammoType, set again before the toggle, and y starts at 0.0f (only the registers and the budget show them)
 	TGParagraph *label = NULL;
 	GraphicsModeInfo *mode = GraphicsModeInfo::currentMode;
 	float gap = 2 * mode->GetPixelHeight();
@@ -392,12 +392,12 @@ TGUIObject *TacWeaponsCtrl::CreateTorpedoesPane( char *lcars ) {
 	if ( player != NULL && player->GetTorpedoSystem() != NULL ) {
 		TorpedoSystem *torpedoes = player->GetTorpedoSystem();
 		TGLocalizationDatabase *database = g_kLocalizationManager.Load( "data/TGL/Bridge Menus.tgl", true );
-		TGString *title = database->GetString( "Torpedoes" );
-		label = new TGParagraph( title, 1.0f, &g_kTacWeaponsCtrlHeaderTextColor, "", 0.0f, 0x80000000 );
+		label = TGParagraph::CreateW( database->GetString( "Torpedoes" ), 1.0f, &g_kTacWeaponsCtrlHeaderTextColor );
 		label->SetFontGroup( headerFont, true );
 		char count[64];
-		sprintf( count, "%d", torpedoes->GetNumAvailableTorps( torpedoes->GetCurrentAmmoTypeNumber() ) );
-		TGParagraph *countText = new TGParagraph( count, 1.0f, NULL, "", 0.0f, 0x80000000 );
+		int ammoType = torpedoes->GetCurrentAmmoTypeNumber();
+		sprintf( count, "%d", torpedoes->GetNumAvailableTorps( ammoType ) );
+		TGParagraph *countText = TGParagraph::Create( count );
 		countText->SetFontGroup( headerFont, true );
 		countText->SetColor( &g_kTacWeaponsCtrlHeaderTextColor );
 
@@ -408,10 +408,8 @@ TGUIObject *TacWeaponsCtrl::CreateTorpedoesPane( char *lcars ) {
 		spreadEvent->SetEventType( ET_TORP_SPREAD_TOGGLE_CLICKED );
 		spreadEvent->SetDestination( this );
 
-		int ammoType = torpedoes->GetCurrentAmmoTypeNumber();
-		TGString *typeValue = database->GetString( "Type:" );
-		TGString *typeCaption = database->GetString( "Type:" );
-		STToggle *typeToggle = new STToggle( typeCaption, ammoType, 0, typeValue, typeEvent, NULL, NULL, NULL, NULL, NULL, NULL );
+		ammoType = torpedoes->GetCurrentAmmoTypeNumber();
+		STToggle *typeToggle = STToggle::CreateUnsizedW( database->GetString( "Type:" ), ammoType, database->GetString( "Type:" ), typeEvent, NULL, NULL, NULL, NULL, NULL, NULL );
 		typeToggle->GetText()->SetFontGroup( headerFont, true );
 		typeToggle->SetUseUIHeight( false );
 		// The toggles take the button colours of the third menu depth.
@@ -436,9 +434,7 @@ TGUIObject *TacWeaponsCtrl::CreateTorpedoesPane( char *lcars ) {
 		}
 		g_kLocalizationManager.Unload( subsystems );
 
-		int chainMode = torpedoes->GetFiringChainMode();
-		TGString *spreadCaption = database->GetString( "Spread:" );
-		STToggle *spread = new STToggle( spreadCaption, chainMode, 0, &chainNames[0], spreadEvent, &chainNames[1], spreadEvent, &chainNames[2], spreadEvent, &chainNames[3], spreadEvent );
+		STToggle *spread = STToggle::CreateUnsizedW( database->GetString( "Spread:" ), torpedoes->GetFiringChainMode(), &chainNames[0], spreadEvent, &chainNames[1], spreadEvent, &chainNames[2], spreadEvent, &chainNames[3], spreadEvent );
 		if ( torpedoes->GetNumFiringChains() <= 1 ) {
 			spread->SetNotVisible( true );
 		}

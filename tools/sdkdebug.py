@@ -63,7 +63,7 @@ frame slots (the frame order, which the original's local names decide), the seco
 `search` finds the debug copy of a
 function the map hasn't paired by ranking every debug function against our /Od body, best first over upper bounds
 (instruction bags, then a bit-parallel longest common subsequence, then difflib's ratio), which gives the result of a
-full scan; confirmed hits go in config/sdkdebug_pairs.txt, which `map` adds after its own rounds.
+full scan; confirmed hits go in config/sdkdebug_pairs.txt, which `map` takes before its own rounds.
 
 RTTI. `rtti` reads a /GR build's complete object locators and class hierarchy descriptors (the SDK's DamageTool.exe
 and ModelPropertyEditor_s.exe; retail is built without /GR) and lists each class's direct bases against ours.
@@ -524,7 +524,7 @@ class Mapper:
     def __init__(self, dbg, ret, confirmed=None):
         self.dbg, self.ret = dbg, ret
         self.confirmed = confirmed
-        self.conflicts = []    # [(retail, debug, why)]: confirmed pairs the map's own pairs contradict
+        self.conflicts = []    # [(retail, debug, why)]: confirmed pairs that contradict each other or name no function
         self.drtti = Rtti(dbg.img, dbg.thunks)
         self.pairs = {}        # debug start -> retail start
         self.rpairs = {}
@@ -643,8 +643,9 @@ class Mapper:
 
     def by_confirmed(self):
         """The pairs config/sdkdebug_pairs.txt (or `map --pairs`) confirms (`search` hits read side by side). They
-        come after the map's own evidence and add to it: one that disagrees with a pair already made is left out and
-        listed (`conflicts`), for a reader to settle."""
+        come first, so a pair read by hand holds against the map's own rules: NiD3DRender's slot order, which three
+        virtuals retail added shift, paired 36 functions wrongly. A line that contradicts an earlier line, or names no
+        function start, is left out and listed (`conflicts`)."""
         for r, d in confirmed_pairs(self.confirmed):
             if self.pairs.get(d) == r:
                 continue
@@ -666,12 +667,10 @@ class Mapper:
                 break
 
     def run(self):
+        self.by_confirmed()
         self.by_vtables()
         self.by_creation()
         self.by_strings()
-        self.fixpoint()
-        # the confirmed pairs anchor a second round: a vote they would split earlier stays the map's own
-        self.by_confirmed()
         self.fixpoint()
         return self
 
@@ -1398,26 +1397,43 @@ def const_text(mnemonic, size, raw):
     return None
 
 
+class Jump(str):
+    """A listing's jump line, `jge <label>`, that also knows where it goes: `target`, the index of the listing line it
+    jumps to, or None when that isn't a line of the listing."""
+    target = None
+
+
+class Call(str):
+    """A listing's call line that also knows its callee: our object's symbol, or the debug image's address."""
+    callee = None
+
+
 def listing(code, addr, names=None, relocs=None, data=None):
     """A function's instructions as text that compares across the two builds: jump targets and addresses blanked,
     calls by name (`relocs`, {offset: symbol}, names our object's; `names` the debug image's). `data(where, n)`
     reads the `n` bytes of read-only data an absolute operand points to (where: the debug image's address, or the
     offset of our object's relocated field), or None: such an operand shows its value, `fdiv dword ptr [=90.0]`,
-    which `normalize` reads as `[<addr>]` again."""
+    which `normalize` reads as `[<addr>]` again. A jump's line is a `Jump`: jumps_differ compares where they go."""
     md = disassembler()
     out = []
+    index, jumps = {}, []       # address -> line; (line, target address)
     for ins in md.disasm(code, addr):
+        index[ins.address] = len(out)
         text = "%s %s" % (ins.mnemonic, ins.op_str)
         sized = SIZED.search(text)
         size = OPERAND_SIZE[sized.group(1)] if sized else 4
         if ins.mnemonic == "call":
             off = ins.address - addr + 1
             if relocs is not None and off in relocs:
-                text = "call " + relocs[off]
+                text = Call("call " + relocs[off])
+                text.callee = relocs[off]
             elif ins.op_str.startswith("0x"):
-                text = "call " + (names or {}).get(int(ins.op_str, 16), "?")
+                text = Call("call " + (names or {}).get(int(ins.op_str, 16), "?"))
+                text.callee = int(ins.op_str, 16)
         elif ins.mnemonic.startswith("j"):
-            text = ins.mnemonic + " <label>"
+            text = Jump(ins.mnemonic + " <label>")
+            if re.fullmatch(r"0x[0-9a-f]+|[0-9]", ins.op_str):      # capstone writes a target under 10 in decimal
+                jumps.append((text, int(ins.op_str, 0)))
         else:
             if relocs is None and data is not None:
                 m = re.search(r"\[(0x[0-9a-f]{5,})\]", text)
@@ -1440,6 +1456,8 @@ def listing(code, addr, names=None, relocs=None, data=None):
                 else:
                     text = re.sub(r"(?<![\w\[])(%s|%d)(?![\w\]])" % (hex(v), v), "<addr>", text, count=1)
         out.append(text)
+    for text, target in jumps:
+        text.target = index.get(target)
     # An assert's line operand is layout (see object_functions): `push <line>` three instructions before the call.
     for i, text in enumerate(out):
         if i >= 3 and text in ("call __assert", "call _assert") and out[i - 3].startswith("push 0x"):
@@ -1762,19 +1780,119 @@ def cmd_cmp(args):
         masked, unmasked, smm, smu = compare(ours, theirs)
         score = (masked, unmasked) if mask else (unmasked, masked)
         if best is None or score > best[0]:
-            best = (score, gz, back, ours, masked, unmasked, smm if mask else smu)
+            best = (score, gz, back, ours, masked, unmasked, smm if mask else smu, smm)
     if best is None:
         sys.exit("%s does not compile at /Od, or doesn't define %s" % (p["unit"], p["symbol"]))
-    _, gz, back, ours, masked, unmasked, sm = best
+    _, gz, back, ours, masked, unmasked, sm, smm = best
     print("%s %s: debug 0x%06X (%s), ours at %s: %.1f%% alike, %.1f%% with frame slots%s" % (
         p["retail"], p["name"], d, short(p["file"]) if p.get("file") else "-", variant_name(gz, back),
         pct(masked), pct(unmasked), "" if mask else " (shown with frame slots)"))
     print_diff(ours, theirs, sm, args.all)
+    jumps = jumps_differ(ours, theirs, smm)
+    if jumps:
+        print("jumps the comparison reads alike that go to different places (lines of our listing): a block, often a "
+              "loop, stands inside an `if` on one side and after it on the other:")
+        for i, a, b in jumps:
+            print("  * line %d %s: ours to line %d, theirs to %s" % (
+                i, ours[i], a, "line %d" % b if b is not None else "a line of theirs that ours lacks"))
     differ = constants_differ(ours, theirs, sm)
     if differ:
         print("constants that differ on lines the comparison reads alike (both read from read-only data):")
         for o, t in differ:
             print("  * %-52s | %s" % (o[:52], t))
+
+
+def call_sites(ours, theirs, sm):
+    """[(our callee's symbol, the debug address called there)] along the alignment's equal runs."""
+    out = []
+    for tag, a0, a1, b0, _ in sm.get_opcodes():
+        if tag == "equal":
+            for k in range(a1 - a0):
+                a, b = getattr(ours[a0 + k], "callee", None), getattr(theirs[b0 + k], "callee", None)
+                if a is not None and b is not None:
+                    out.append((a, b))
+    return out
+
+
+def callee_conflicts(sites):
+    """The calls whose callees can't all be right: a linked image gives a function one address and an address one
+    name. `sites`: [(caller, our callee, debug address)]. Returns (by address, by name), each
+    [(key, {the other side: [callers]})] for the keys with more than one, the most used first."""
+    by_addr, by_name = defaultdict(lambda: defaultdict(list)), defaultdict(lambda: defaultdict(list))
+    for caller, ours, theirs in sites:
+        by_addr[theirs][ours].append(caller)
+        by_name[ours][theirs].append(caller)
+    pick = lambda d: sorted(((k, dict(v)) for k, v in d.items() if len(v) > 1),
+                            key=lambda kv: (-sum(map(len, kv[1].values())), str(kv[0])))
+    return pick(by_addr), pick(by_name)
+
+
+def cmd_calls(args):
+    """Every paired function's calls against its debug copy's, callee by callee. `cmp` and `od` read any two calls
+    alike, so `fabsf` where the original calls NiAbs shows as 100%; here the two callees must agree over the whole
+    image. Reads the objects of the last `od`."""
+    dbg = load(args.exe)
+    pairs = [p for p in load_pairs() if p.get("symbol") and p["unit"].startswith(args.module)]
+    by_unit = defaultdict(list)
+    for p in pairs:
+        by_unit[p["unit"]].append(p)
+    dl = DebugListings(dbg)
+    sites, missing = [], 0
+    for unit, ps in sorted(by_unit.items()):
+        fns = []
+        for gz, back in od_variants(unit, pairs):
+            obj = OUT / "od" / (("gz" if gz else "plain") + ("-" + back if back else "")) / (unit + ".obj")
+            if obj.exists():
+                fns.append(object_listings(obj, {p["symbol"] for p in ps}))
+        for p in ps:
+            theirs, best = dl.raw(int(p["debug"], 16)), None
+            for f in fns:
+                if p["symbol"] in f:
+                    ratio, _, sm, _ = compare(f[p["symbol"]], theirs)
+                    if best is None or ratio > best[0]:
+                        best = (ratio, f[p["symbol"]], sm)
+                        if ratio == 1.0:
+                            break
+            if best is None or best[0] < args.least:
+                missing += 1
+                continue
+            for ours, addr in call_sites(best[1], theirs, best[2]):
+                addr = dbg.thunks.get(addr, addr)
+                sites.append(("%s %s" % (p["retail"], p["name"]), ours, addr))
+    by_addr, by_name = callee_conflicts(sites)
+    print("%d calls of %d paired functions compared (%d left out: not compiled or under %d%% alike)" % (
+        len(sites), len(pairs) - missing, missing, round(100 * args.least)))
+    show = lambda callers: "%d: %s%s" % (len(callers), ", ".join(sorted(set(callers))[:args.top]),
+                                         ", ..." if len(set(callers)) > args.top else "")
+    print("one debug function under several of our names: %d" % len(by_addr))
+    for addr, names in by_addr:
+        print("  0x%06X  %s" % (addr, dl.names.get(addr, "?")))
+        for n, callers in sorted(names.items(), key=lambda kv: -len(kv[1])):
+            print("      %-60s %s" % (n, show(callers)))
+    print("one of our functions at several debug addresses: %d" % len(by_name))
+    for n, addrs in by_name:
+        print("  %s" % n)
+        for a, callers in sorted(addrs.items(), key=lambda kv: -len(kv[1])):
+            print("      0x%06X %-40s %s" % (a, dl.names.get(a, "?")[:40], show(callers)))
+
+
+def jumps_differ(ours, theirs, sm):
+    """[(our line, our target, the line their jump goes to, in our numbering or None)] of the jumps the alignment reads
+    alike that go to different places. The comparison blanks jump targets, so a loop nested in the `if` before it
+    reads 100% alike to one that follows the `if`: only the failed test's target tells them apart
+    (NiBezierCylinder::RefineStrip). A jump whose own target lies outside the aligned runs says nothing."""
+    to_theirs, to_ours = {}, {}
+    for tag, a0, a1, b0, _ in sm.get_opcodes():
+        if tag == "equal":
+            for k in range(a1 - a0):
+                to_theirs[a0 + k], to_ours[b0 + k] = b0 + k, a0 + k
+    out = []
+    for i, j in sorted(to_theirs.items()):
+        a, b = getattr(ours[i], "target", None), getattr(theirs[j], "target", None)
+        if a is None or b is None or a not in to_theirs or to_theirs[a] == b:
+            continue
+        out.append((i, a, to_ours.get(b)))
+    return out
 
 
 def constants_differ(ours, theirs, sm):
@@ -2080,6 +2198,10 @@ def main(argv=None):
     p.add_argument("--all", action="store_true")
     p.add_argument("--debug", help="the debug function to compare against (one the map hasn't paired)")
     p.add_argument("--no-mask-frame", action="store_true", help="rank and show with frame slots")
+    p = sub.add_parser("calls")
+    p.add_argument("--module", default="netimmerse/")
+    p.add_argument("--least", type=float, default=0.8, help="leave out pairs less alike than this (0.8)")
+    p.add_argument("--top", type=int, default=6, help="callers shown per callee")
     p = sub.add_parser("search")
     p.add_argument("target", nargs="*", help="a retail address, or a unit and a symbol substring")
     p.add_argument("--file", help="a regex over the debug objects' files: search their runs only")
@@ -2099,7 +2221,7 @@ def main(argv=None):
     p.add_argument("--unit", help="a regex over unit names")
     p.add_argument("--no-mask-frame", action="store_true", help="compare the differing pairs with frame slots")
     args = ap.parse_args(argv)
-    {"asserts": cmd_asserts, "files": cmd_files, "fn": cmd_fn, "map": cmd_map, "find": cmd_find, "od": cmd_od, "cmp": cmd_cmp, "search": cmd_search, "rtti": cmd_rtti}.get(args.cmd or "files")(args)
+    {"asserts": cmd_asserts, "files": cmd_files, "fn": cmd_fn, "map": cmd_map, "find": cmd_find, "od": cmd_od, "cmp": cmd_cmp, "calls": cmd_calls, "search": cmd_search, "rtti": cmd_rtti}.get(args.cmd or "files")(args)
 
 
 if __name__ == "__main__":

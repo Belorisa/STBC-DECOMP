@@ -261,12 +261,12 @@ protected:
 	float			connectionTimeout;	// 0xB8 SetConnectionTimeout
 	float			lastHostPingTime;	// 0xBC the clock at the host's last ping (invented name)
 	float			lastSendToHostTime;	// 0xC0 the clock when a message last went to the host (invented name)
-	TGLinkedList<TGMessage>	unknownC4;	// 0xC4
+	TGLinkedList<TGMessage>	unknownC4;	// 0xC4 emptied by Disconnect; nothing adds to it
 	TGString		password;			// 0xE0
 	TGEncrypt *		encryptor;			// 0xF0 owned
 	TGSortedList<TGNetGroup, char *>	groups;	// 0xF4 owned, by name (TGNetwork_GetGroup searches it)
 	int				bootReason;			// 0x100 (TGNetwork_GetBootReason, SetBootReason)
-	int				unknown104;			// 0x104
+	int				unknown104;			// 0x104 nothing reads or writes it
 	int				nextPlayerID;		// 0x108 where GetNewPlayerID starts looking (invented name)
 	bool			sendEnabled;		// 0x10C true from the constructor; SendMessages does nothing without it (invented name)
 	bool			connectionClosed;	// 0x10D our own or the host's disconnect, a boot, a closed socket: Update disconnects (invented name)

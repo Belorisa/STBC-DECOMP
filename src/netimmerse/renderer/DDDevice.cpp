@@ -7,32 +7,32 @@
 #include "NiRTLib.h"
 #include <stdio.h>
 
-#include "DDDevice.h"
 #include "NiDirect3D.h"
+#include "DDDevice.h"
 #include "NiDDImage.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007c9500 _$E230
+// FUNCTION: STBC 0x007c9500 _$E162
 // FUNCTION: STBC 0x007c92d0 _$E17
 // FUNCTION: STBC 0x007c92f0 _$E15
 // FUNCTION: STBC 0x007c9300 _$E23
 // FUNCTION: STBC 0x007c9320 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007c9520 _$E37
-// FUNCTION: STBC 0x007c9580 _$E72
-// FUNCTION: STBC 0x007c9630 _$E44
-// FUNCTION: STBC 0x007c9640 _$E57
-// FUNCTION: STBC 0x007c9650 _$E76
-// FUNCTION: STBC 0x007c9660 _$E80
-// FUNCTION: STBC 0x007c9670 _$E84
-// FUNCTION: STBC 0x007c9680 _$E88
-// FUNCTION: STBC 0x007c9690 _$E110
-// FUNCTION: STBC 0x007c96a0 _$E115
-// FUNCTION: STBC 0x007c96b0 _$E202
+// FUNCTION: STBC 0x007c9520 _$E53
+// FUNCTION: STBC 0x007c9580 _$E57
+// FUNCTION: STBC 0x007c9630 _$E64
+// FUNCTION: STBC 0x007c9640 _$E77
+// FUNCTION: STBC 0x007c9650 _$E81
+// FUNCTION: STBC 0x007c9660 _$E85
+// FUNCTION: STBC 0x007c9670 _$E89
+// FUNCTION: STBC 0x007c9680 _$E93
+// FUNCTION: STBC 0x007c9690 _$E115
+// FUNCTION: STBC 0x007c96a0 _$E120
+// FUNCTION: STBC 0x007c96b0 _$E127
 
-// FUNCTION: STBC 0x007c7bc0 _$E218
-// FUNCTION: STBC 0x007c7c00 _$E215
+// FUNCTION: STBC 0x007c7bc0 _$E150
+// FUNCTION: STBC 0x007c7c00 _$E147
 // DATA: STBC 0x9A1268 ?objects@DDDeviceObject@@2V?$NiTList@PAVDDDeviceObject@@@@A
 NiTList<DDDeviceObject *> DDDeviceObject::objects( 2 );
 
@@ -52,8 +52,7 @@ DirectDrawCreateExFunction DDDeviceObject::directDrawCreateEx;
 Ni3DDeviceDescCleanup
 
 Deletes the enumerated display devices at exit (the class name is
-invented). The software device keeps its dangling pointer (an original
-quirk).
+invented).
 ================
 */
 class Ni3DDeviceDescCleanup {
@@ -68,11 +67,12 @@ public:
 		}
 		DDDeviceObject::defFullscreenDev = 0;
 		DDDeviceObject::defWindowedDev = 0;
+		// BUG: defSoftwareDev isn't cleared, and points to a deleted device
 	}
 };
 
-// FUNCTION: STBC 0x007c7c70 _$E223
-// FUNCTION: STBC 0x007c7c80 _$E221
+// FUNCTION: STBC 0x007c7c70 _$E155
+// FUNCTION: STBC 0x007c7c80 _$E153
 static Ni3DDeviceDescCleanup displayDeviceCleanup;
 
 /*
@@ -401,7 +401,7 @@ static HRESULT CALLBACK D3DDeviceEnumCallback( LPSTR description, LPSTR name, LP
 			hardware = false;
 		}
 
-		bool windowed = !enumContext->driverGuid && ( enumContext->driverCaps->dwCaps2 & DDCAPS2_CANRENDERWINDOWED );
+		bool windowed = ( !enumContext->driverGuid && ( enumContext->driverCaps->dwCaps2 & DDCAPS2_CANRENDERWINDOWED ) ) ? true : false;
 
 		DDDEVICEIDENTIFIER2 identifier;
 		enumContext->directDraw->GetDeviceIdentifier( &identifier, 0 );
@@ -432,11 +432,13 @@ DDDeviceObject::DirectDrawEnumCallbackEx
 */
 // FUNCTION: STBC 0x7C8C70
 BOOL WINAPI DDDeviceObject::DirectDrawEnumCallbackEx( GUID *guid, LPSTR description, LPSTR name, LPVOID context, HMONITOR monitor ) {
+	NiTList<Ni3DDeviceDesc *> *driverDevices = (NiTList<Ni3DDeviceDesc *> *)context;	// (name invented)
 	IDirectDraw7 *driver;
-	if ( IsDirectDrawCreateEx() && directDrawCreateEx( guid, (LPVOID *)&driver, IID_IDirectDraw7, 0 ) == DD_OK ) {
-		CharacterizeDirectDrawObject( driver, guid, (NiTList<Ni3DDeviceDesc *> *)context );
-		driver->Release();
+	if ( !IsDirectDrawCreateEx() || directDrawCreateEx( guid, (LPVOID *)&driver, IID_IDirectDraw7, 0 ) != DD_OK ) {
+		return DDENUMRET_OK;
 	}
+	CharacterizeDirectDrawObject( driver, guid, driverDevices );
+	driver->Release();
 	return DDENUMRET_OK;
 }
 
@@ -447,12 +449,7 @@ DDDeviceObject::DirectDrawEnumCallback
 */
 // FUNCTION: STBC 0x7C8D90
 BOOL WINAPI DDDeviceObject::DirectDrawEnumCallback( GUID *guid, LPSTR description, LPSTR name, LPVOID context ) {
-	IDirectDraw7 *driver;
-	if ( IsDirectDrawCreateEx() && directDrawCreateEx( guid, (LPVOID *)&driver, IID_IDirectDraw7, 0 ) == DD_OK ) {
-		CharacterizeDirectDrawObject( driver, guid, (NiTList<Ni3DDeviceDesc *> *)context );
-		driver->Release();
-	}
-	return DDENUMRET_OK;
+	return DirectDrawEnumCallbackEx( guid, description, name, context, 0 );
 }
 
 /*
@@ -496,34 +493,34 @@ NiTList<Ni3DDeviceDesc *> *DDDeviceObject::GetDeviceDescriptions() {
 		pos = devices->GetHeadPos();
 		while ( pos ) {
 			Ni3DDeviceDesc *device = devices->GetNext( pos );
-			if ( device->windowed && !device->driverGuid ) {
-				if ( device->flags & DEVICE_DESC_TRANSFORM_AND_LIGHT ) {
+			if ( device->IsWindowed() && !device->GetDriverGuid() ) {
+				if ( device->GetFlags() & DEVICE_DESC_TRANSFORM_AND_LIGHT ) {
 					defWindowedDev = device;
 					break;
 				}
-				if ( device->hardware ) {
+				if ( device->IsHardware() ) {
 					defWindowedDev = device;
 				}
 			}
 		}
 
-		if ( defWindowedDev && defWindowedDev->fullscreen ) {
+		if ( defWindowedDev && defWindowedDev->IsFullscreen() ) {
 			defFullscreenDev = defWindowedDev;
 		}
 
 		pos = devices->GetHeadPos();
 		while ( pos ) {
 			Ni3DDeviceDesc *device = devices->GetNext( pos );
-			if ( device->fullscreen ) {
-				if ( !device->driverGuid ) {
-					if ( device->flags & DEVICE_DESC_TRANSFORM_AND_LIGHT ) {
+			if ( device->IsFullscreen() ) {
+				if ( !device->GetDriverGuid() ) {
+					if ( device->GetFlags() & DEVICE_DESC_TRANSFORM_AND_LIGHT ) {
 						defFullscreenDev = device;
 						break;
 					}
-					if ( device->hardware && !( defFullscreenDev->flags & DEVICE_DESC_TRANSFORM_AND_LIGHT ) ) {
+					if ( device->IsHardware() && !( defFullscreenDev->GetFlags() & DEVICE_DESC_TRANSFORM_AND_LIGHT ) ) {
 						defFullscreenDev = device;
 					}
-				} else if ( !device->windowed && !( defFullscreenDev->flags & DEVICE_DESC_TRANSFORM_AND_LIGHT ) ) {
+				} else if ( !device->IsWindowed() && !( defFullscreenDev->GetFlags() & DEVICE_DESC_TRANSFORM_AND_LIGHT ) ) {
 					defFullscreenDev = device;
 				}
 			}
@@ -549,19 +546,19 @@ bool DDDeviceObject::SetDisplayMode( HWND window_, bool fullscreen_, unsigned in
 	window = window_;
 
 	if ( fullscreen_ ) {
-		if ( !window_ ) {
+		if ( !window ) {
 			NiD3DRender::Error( "Creation failed: Fullscreen renderer requires a non-NULL top-level window handle" );
 			return false;
 		}
 		if ( objects.GetSize() <= 1 ) {
-			if ( directDraw->SetCooperativeLevel( window_, DDSCL_FULLSCREEN | DDSCL_ALLOWREBOOT | DDSCL_EXCLUSIVE
+			if ( directDraw->SetCooperativeLevel( window, DDSCL_FULLSCREEN | DDSCL_ALLOWREBOOT | DDSCL_EXCLUSIVE
 					| DDSCL_MULTITHREADED ) != DD_OK ) {
 				NiD3DRender::Error( "Creation failed: Set Cooperative Level failed" );
 				return false;
 			}
 		} else {
 			// several displays: the multi-monitor exclusive level
-			if ( directDraw->SetCooperativeLevel( window_, DDSCL_FULLSCREEN | DDSCL_ALLOWREBOOT | DDSCL_EXCLUSIVE
+			if ( directDraw->SetCooperativeLevel( window, DDSCL_FULLSCREEN | DDSCL_ALLOWREBOOT | DDSCL_EXCLUSIVE
 					| DDSCL_SETFOCUSWINDOW | DDSCL_CREATEDEVICEWINDOW | DDSCL_MULTITHREADED ) != DD_OK ) {
 				NiD3DRender::Error( "Creation failed: Set Multimon Cooperative Level failed" );
 				return false;
@@ -571,9 +568,9 @@ bool DDDeviceObject::SetDisplayMode( HWND window_, bool fullscreen_, unsigned in
 
 		if ( displayDevice ) {
 			bool supported = false;
-			NiTListIterator pos = displayDevice->modes->GetHeadPos();
+			NiTListIterator pos = displayDevice->GetDisplayModes()->GetHeadPos();
 			while ( pos ) {
-				Ni3DDeviceDesc::DisplayMode *mode = displayDevice->modes->GetNext( pos );
+				Ni3DDeviceDesc::DisplayMode *mode = displayDevice->GetDisplayModes()->GetNext( pos );
 				if ( mode->height == height && mode->width == width && mode->bitDepth == bitDepth_ ) {
 					supported = true;
 					break;
@@ -591,22 +588,21 @@ bool DDDeviceObject::SetDisplayMode( HWND window_, bool fullscreen_, unsigned in
 		}
 		bitDepth = bitDepth_;
 		fullscreen = true;
-		return true;
+	} else {
+		if ( directDraw->SetCooperativeLevel( window, DDSCL_NORMAL | DDSCL_MULTITHREADED ) != DD_OK ) {
+			NiD3DRender::Error( "Creation failed: Set Cooperative Level failed" );
+			goto failed;
+		}
+		displayModeSet = true;
+		DDSURFACEDESC2 desc;
+		memset( &desc, 0, sizeof( desc ) );
+		desc.dwSize = sizeof( desc );
+		if ( directDraw->GetDisplayMode( &desc ) != DD_OK ) {
+			NiD3DRender::Error( "Creation failed: Get Display Mode failed" );
+			goto failed;
+		}
+		bitDepth = desc.ddpfPixelFormat.dwRGBBitCount;
 	}
-
-	if ( directDraw->SetCooperativeLevel( window_, DDSCL_NORMAL | DDSCL_MULTITHREADED ) != DD_OK ) {
-		NiD3DRender::Error( "Creation failed: Set Cooperative Level failed" );
-		goto failed;
-	}
-	DDSURFACEDESC2 desc;
-	memset( &desc, 0, sizeof( desc ) );
-	displayModeSet = true;
-	desc.dwSize = sizeof( desc );
-	if ( directDraw->GetDisplayMode( &desc ) != DD_OK ) {
-		NiD3DRender::Error( "Creation failed: Get Display Mode failed" );
-		goto failed;
-	}
-	bitDepth = desc.ddpfPixelFormat.dwRGBBitCount;
 	return true;
 
 failed:
@@ -646,7 +642,7 @@ void DDDeviceObject::SetPrimarySurface( IDirectDrawSurface7 *surface, NiDDBuffer
 		return;
 	}
 	primarySurface = surface;
-	surface->AddRef();
+	primarySurface->AddRef();
 	if ( image ) {
 		primaryImage = image;
 	} else {

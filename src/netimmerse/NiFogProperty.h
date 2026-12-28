@@ -55,10 +55,6 @@ public:
 	virtual int				Type() { return FOG; }
 	static int				GetType() { return FOG; }
 
-	enum {
-		FOG					= 2
-	};
-
 	// the fields of the flags
 	enum {
 		FOG_ENABLE_MASK		= 0x0002,

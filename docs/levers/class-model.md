@@ -125,8 +125,8 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   reader that advances one base by 6 compiles the same under both types and doesn't decide it).
 - **A C++ class named Optimized* may be a port of a shipped script:** OptimizedAvoidObstacles follows the SDK's
   `AI/Preprocessors.py` (`docs/evidence.md`), with the script's locals, its quadratic and its root choice
-  (OptimizedAvoidObstacles::WillCollide; OptimizedAvoidObstacles::CalculateDirectionAppeal *(open)*: an `appeal` local per term added to the rating in
-  each branch, as the script, keeps the arms' `* weight` tails apart).
+  (OptimizedAvoidObstacles::WillCollide; OptimizedAvoidObstacles::CalculateDirectionAppeal: an `appeal` local per term added to the rating in
+  each branch but the blocked arm, as the script, keeps the arms' `* weight` tails apart).
 
 ### The class model: vtables and slots
 
@@ -224,7 +224,8 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
 - **A default argument shows in a closure:** retail's default-constructor closure for an array calling `TGString("")`
   means the constructor was declared `TGString( char *string = "" )`.
 - **`delete [] elems` over 4-byte elements through the vector-delete helper with `0x402020`** is an array of
-  `NiPointer<...>`: 0x402020 is every NiPointer's destructor body (TGIconGroup), *(open: this tree's headers don't emit retail's shared copy, so the annotation sits on ~NiPointer<NiTextureProperty> and the function is NO-SYMBOL)*.
+  `NiPointer<NiTextureProperty>` (TGIconGroup's textures): 0x402020 is that pointer's destructor, and each other
+  `NiPointer<T>` has a copy of its own at another address (the linker folds nothing).
 - **The TG message family:** the type slot (an inline returning the type), Serialize and GetBufferSpaceRequired in the
   NameChange shape, and a copy constructor that copies only TGMessage; Copy is `new X( *this )`, then copies the
   class's own members (TGBootPlayerMessage's `bootReason`).
@@ -290,8 +291,8 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   strings (TGModelUtils, TGGeomUtils); where chained inline members stay a call, spell the whole body as one
   expression (LocalToLocalUnitVector).
 - **A cross with constants folded in** ( `y - 0.0`, `0.0 - x`, z an immediate 0) is a local `NiPoint3 up( 0, 0, 1 )`
-  passed to an inline UnitCross (CharacterClass::UpdateWatching; CharacterClass::LookAtMe *(open)*, where retail calls
-  Length out of line).
+  passed to an inline UnitCross (CharacterClass::UpdateWatching). In
+  CharacterClass::LookAtMe the axis shares the variable of the head's place, so its stores show (MATCH-PENDING).
 - **A delete wrapper or `Create` copying float arguments to stack temporaries before another call** is an inline
   `static Create` wrapper: `STRoundedButton::CreateW( text, event, w, h, false )` (STLoadDialog::CreateButtons).
 - **`NiTList::FindPos( T, NiTListIterator start = 0 )` keeps the lineage's `start` argument:** retail's copy tests it
@@ -338,7 +339,7 @@ starts here; the order to check things in is [triage.md](triage.md). Read `READM
   for a TGPoint3 temporary BEFORE the GetWorldLocation call, where ours stored it after, was the conversion written
   explicitly: `ship->GetWorldRotation() * GetDamagePoint()` (the implicit conversion through
   `TGMatrix3::operator*( const TGPoint3 & )`) places it as retail does, where `TGPoint3( GetDamagePoint() )` does
-  not (TorpedoTube::CreateTorpedo, CreateNetTorpedo, PulseWeapon::CreatePulse, CreateNetPulse *(open)*). The state
+  not (TorpedoTube::CreateTorpedo, CreateNetTorpedo, PulseWeapon::CreatePulse, CreateNetPulse). The state
   numbers and their stores record which destructible objects exist, in what order and scope: compare them
   (`tools/ehcompare.py --addr`, `behave.py`'s per-call EH states) before reading such a function as a register wall.
 - **A difference in the NUMBER of unwind states is usually an inline boundary, not a source object.** The nine

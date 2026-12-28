@@ -28,7 +28,8 @@ float NiGetCurrentTimeInSec() {
 	LARGE_INTEGER counter;
 	QueryPerformanceFrequency( &frequency );
 	QueryPerformanceCounter( &counter );
-	return (float)counter.QuadPart / (float)frequency.QuadPart;
+	float seconds = (float)counter.QuadPart / (float)frequency.QuadPart;	// (name invented)
+	return seconds;
 }
 
 /*
@@ -122,7 +123,8 @@ NiGetFileSize
 // FUNCTION: STBC 0x86E4A0
 unsigned int NiGetFileSize( const char *name ) {
 	struct _stat status;
-	if ( _stat( name, &status ) != 0 ) {
+	int result = _stat( name, &status );	// (name invented)
+	if ( result != 0 ) {
 		return 0;
 	}
 	return status.st_size;

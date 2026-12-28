@@ -15,49 +15,50 @@
 #include <windows.h>
 
 #include "ImageUtils.h"
+// the order of retail's initialisers (0x459390-0x459590)
+#include <iostream>
+#include "renderer/NiRender.h"
 #include "NiRawImageData.h"
 #include "renderer/NiImage.h"
 #include "renderer/NiD3DPixelFormat.h"
-#include <iostream>
-#include "renderer/NiRender.h"
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x00459390 _$E67
-// FUNCTION: STBC 0x004593a0 _$E64
-// FUNCTION: STBC 0x004593b0 _$E66
-// FUNCTION: STBC 0x004593c0 _$E65
-// FUNCTION: STBC 0x004593d0 _$E73
-// FUNCTION: STBC 0x004593e0 _$E70
-// FUNCTION: STBC 0x004593f0 _$E72
-// FUNCTION: STBC 0x00459400 _$E71
+// FUNCTION: STBC 0x00459390 _$E32
+// FUNCTION: STBC 0x004593a0 _$E29
+// FUNCTION: STBC 0x004593b0 _$E31
+// FUNCTION: STBC 0x004593c0 _$E30
+// FUNCTION: STBC 0x004593d0 _$E38
+// FUNCTION: STBC 0x004593e0 _$E35
+// FUNCTION: STBC 0x004593f0 _$E37
+// FUNCTION: STBC 0x00459400 _$E36
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00459410 _$E214
-// FUNCTION: STBC 0x00459430 _$E213
+// FUNCTION: STBC 0x00459410 _$E150
+// FUNCTION: STBC 0x00459430 _$E149
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00459440 _$E28
-// FUNCTION: STBC 0x00459450 _$E27
-// FUNCTION: STBC 0x00459460 _$E77
-// FUNCTION: STBC 0x00459470 _$E76
-// FUNCTION: STBC 0x00459490 _$E35
-// FUNCTION: STBC 0x004594a0 _$E34
-// FUNCTION: STBC 0x004594b0 _$E48
-// FUNCTION: STBC 0x004594c0 _$E47
-// FUNCTION: STBC 0x004594d0 _$E81
-// FUNCTION: STBC 0x004594e0 _$E80
-// FUNCTION: STBC 0x004594f0 _$E85
-// FUNCTION: STBC 0x00459500 _$E84
-// FUNCTION: STBC 0x00459510 _$E89
-// FUNCTION: STBC 0x00459520 _$E88
-// FUNCTION: STBC 0x00459530 _$E93
-// FUNCTION: STBC 0x00459540 _$E92
-// FUNCTION: STBC 0x00459550 _$E115
-// FUNCTION: STBC 0x00459560 _$E114
-// FUNCTION: STBC 0x00459570 _$E120
-// FUNCTION: STBC 0x00459580 _$E119
-// FUNCTION: STBC 0x00459590 _$E207
-// FUNCTION: STBC 0x004595a0 _$E206
+// FUNCTION: STBC 0x00459440 _$E68
+// FUNCTION: STBC 0x00459450 _$E67
+// FUNCTION: STBC 0x00459460 _$E72
+// FUNCTION: STBC 0x00459470 _$E71
+// FUNCTION: STBC 0x00459490 _$E79
+// FUNCTION: STBC 0x004594a0 _$E78
+// FUNCTION: STBC 0x004594b0 _$E92
+// FUNCTION: STBC 0x004594c0 _$E91
+// FUNCTION: STBC 0x004594d0 _$E96
+// FUNCTION: STBC 0x004594e0 _$E95
+// FUNCTION: STBC 0x004594f0 _$E100
+// FUNCTION: STBC 0x00459500 _$E99
+// FUNCTION: STBC 0x00459510 _$E104
+// FUNCTION: STBC 0x00459520 _$E103
+// FUNCTION: STBC 0x00459530 _$E108
+// FUNCTION: STBC 0x00459540 _$E107
+// FUNCTION: STBC 0x00459550 _$E130
+// FUNCTION: STBC 0x00459560 _$E129
+// FUNCTION: STBC 0x00459570 _$E135
+// FUNCTION: STBC 0x00459580 _$E134
+// FUNCTION: STBC 0x00459590 _$E142
+// FUNCTION: STBC 0x004595a0 _$E141
 
 // The TGA file's footer: no extension or developer area, and the signature.
 static const char TGA_SIGNATURE[] = "TRUEVISION-XFILE.";
@@ -349,7 +350,7 @@ ApplyColorTable
 void ApplyColorTable( NiImage *image, const unsigned char *table ) {
 	if ( image != NULL ) {
 		ApplyColorTable( image->GetRawImageData(), table );
-		image->changeCount++;
+		image->IncChangeCount();
 		image->ReloadFromSource();
 	}
 }

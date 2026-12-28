@@ -48,8 +48,8 @@ public:
 								// FUNCTION: STBC 0x7A9820 ??0LinkRecord@NiTimeController@@QAE@XZ @netimmerse/NiMorphController
 								LinkRecord() { targetLinkID = 0; nextLinkID = 0; }
 
-		unsigned int			targetLinkID;
-		unsigned int			nextLinkID;
+		NiObjectNET *			targetLinkID;
+		NiTimeController *		nextLinkID;
 	};
 
 	// registers the class's loader once; every unit that includes this

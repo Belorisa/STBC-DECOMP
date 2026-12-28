@@ -4,7 +4,7 @@
 	TGMatrix3.cpp
 
 	TGMatrix3 repeats NiMatrix3's own methods: the same code, compiled again
-	in this unit (0x459670..), not calls into NetImmerse (0x813490..).
+	in this unit, not calls into NetImmerse.
 
 ===============================================================================
 */
@@ -32,156 +32,156 @@
 // FUNCTION: STBC 0x0045b830 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0045b840 _$E63
-// FUNCTION: STBC 0x0045b850 _$E62
-// FUNCTION: STBC 0x0045b860 _$E67
-// FUNCTION: STBC 0x0045b870 _$E66
-// FUNCTION: STBC 0x0045b880 _$E71
-// FUNCTION: STBC 0x0045b890 _$E70
-// FUNCTION: STBC 0x0045b8a0 _$E75
-// FUNCTION: STBC 0x0045b8b0 _$E74
-// FUNCTION: STBC 0x0045b8c0 _$E79
-// FUNCTION: STBC 0x0045b8d0 _$E78
-// FUNCTION: STBC 0x0045b8e0 _$E83
-// FUNCTION: STBC 0x0045b8f0 _$E82
-// FUNCTION: STBC 0x0045b900 _$E98
-// FUNCTION: STBC 0x0045b910 _$E97
-// FUNCTION: STBC 0x0045b920 _$E105
-// FUNCTION: STBC 0x0045b930 _$E104
-// FUNCTION: STBC 0x0045b940 _$E118
-// FUNCTION: STBC 0x0045b950 _$E117
-// FUNCTION: STBC 0x0045b960 _$E123
-// FUNCTION: STBC 0x0045b970 _$E122
-// FUNCTION: STBC 0x0045b980 _$E210
-// FUNCTION: STBC 0x0045b990 _$E209
-// FUNCTION: STBC 0x0045b9a0 _$E214
-// FUNCTION: STBC 0x0045b9b0 _$E213
-// FUNCTION: STBC 0x0045b9c0 _$E218
-// FUNCTION: STBC 0x0045b9d0 _$E217
-// FUNCTION: STBC 0x0045b9e0 _$E225
-// FUNCTION: STBC 0x0045b9f0 _$E224
-// FUNCTION: STBC 0x0045ba00 _$E247
-// FUNCTION: STBC 0x0045ba10 _$E246
-// FUNCTION: STBC 0x0045ba20 _$E251
-// FUNCTION: STBC 0x0045ba30 _$E250
-// FUNCTION: STBC 0x0045ba40 _$E128
-// FUNCTION: STBC 0x0045ba50 _$E127
-// FUNCTION: STBC 0x0045ba60 _$E236
-// FUNCTION: STBC 0x0045ba70 _$E235
-// FUNCTION: STBC 0x0045ba80 _$E240
-// FUNCTION: STBC 0x0045ba90 _$E239
-// FUNCTION: STBC 0x0045baa0 _$E263
-// FUNCTION: STBC 0x0045bab0 _$E262
-// FUNCTION: STBC 0x0045bac0 _$E270
-// FUNCTION: STBC 0x0045bad0 _$E269
-// FUNCTION: STBC 0x0045bae0 _$E310
-// FUNCTION: STBC 0x0045baf0 _$E309
-// FUNCTION: STBC 0x0045bb00 _$E316
-// FUNCTION: STBC 0x0045bb10 _$E315
-// FUNCTION: STBC 0x0045bb20 _$E255
-// FUNCTION: STBC 0x0045bb30 _$E254
-// FUNCTION: STBC 0x0045bb40 _$E259
-// FUNCTION: STBC 0x0045bb50 _$E258
-// FUNCTION: STBC 0x0045bb60 _$E274
-// FUNCTION: STBC 0x0045bb70 _$E273
-// FUNCTION: STBC 0x0045bb80 _$E278
-// FUNCTION: STBC 0x0045bb90 _$E277
-// FUNCTION: STBC 0x0045bba0 _$E282
-// FUNCTION: STBC 0x0045bbb0 _$E281
-// FUNCTION: STBC 0x0045bbc0 _$E286
-// FUNCTION: STBC 0x0045bbd0 _$E285
-// FUNCTION: STBC 0x0045bbe0 _$E290
-// FUNCTION: STBC 0x0045bbf0 _$E289
-// FUNCTION: STBC 0x0045bc00 _$E294
-// FUNCTION: STBC 0x0045bc10 _$E293
-// FUNCTION: STBC 0x0045bc20 _$E298
-// FUNCTION: STBC 0x0045bc30 _$E297
-// FUNCTION: STBC 0x0045bc40 _$E302
-// FUNCTION: STBC 0x0045bc50 _$E301
-// FUNCTION: STBC 0x0045bc60 _$E133
-// FUNCTION: STBC 0x0045bc70 _$E132
-// FUNCTION: STBC 0x0045bc80 _$E306
-// FUNCTION: STBC 0x0045bc90 _$E305
-// FUNCTION: STBC 0x0045bca0 _$E138
-// FUNCTION: STBC 0x0045bcb0 _$E137
-// FUNCTION: STBC 0x0045bcc0 _$E320
-// FUNCTION: STBC 0x0045bcd0 _$E319
-// FUNCTION: STBC 0x0045bce0 _$E324
-// FUNCTION: STBC 0x0045bcf0 _$E323
-// FUNCTION: STBC 0x0045bd00 _$E328
-// FUNCTION: STBC 0x0045bd10 _$E327
-// FUNCTION: STBC 0x0045bd20 _$E332
-// FUNCTION: STBC 0x0045bd30 _$E331
-// FUNCTION: STBC 0x0045bd40 _$E147
-// FUNCTION: STBC 0x0045bd50 _$E146
-// FUNCTION: STBC 0x0045bd60 _$E336
-// FUNCTION: STBC 0x0045bd70 _$E335
-// FUNCTION: STBC 0x0045bd80 _$E340
-// FUNCTION: STBC 0x0045bd90 _$E339
-// FUNCTION: STBC 0x0045bda0 _$E344
-// FUNCTION: STBC 0x0045bdb0 _$E343
-// FUNCTION: STBC 0x0045bdc0 _$E153
-// FUNCTION: STBC 0x0045bdd0 _$E152
-// FUNCTION: STBC 0x0045bde0 _$E158
-// FUNCTION: STBC 0x0045bdf0 _$E157
-// FUNCTION: STBC 0x0045be30 _$E168
-// FUNCTION: STBC 0x0045be40 _$E167
-// FUNCTION: STBC 0x0045be50 _$E348
-// FUNCTION: STBC 0x0045be60 _$E347
-// FUNCTION: STBC 0x0045be70 _$E173
-// FUNCTION: STBC 0x0045be80 _$E172
-// FUNCTION: STBC 0x0045be90 _$E352
-// FUNCTION: STBC 0x0045bea0 _$E351
-// FUNCTION: STBC 0x0045beb0 _$E356
-// FUNCTION: STBC 0x0045bec0 _$E355
-// FUNCTION: STBC 0x0045bed0 _$E178
-// FUNCTION: STBC 0x0045bee0 _$E177
-// FUNCTION: STBC 0x0045bef0 _$E360
-// FUNCTION: STBC 0x0045bf00 _$E359
-// FUNCTION: STBC 0x0045bf10 _$E163
-// FUNCTION: STBC 0x0045bf20 _$E162
-// FUNCTION: STBC 0x0045bf30 _$E364
-// FUNCTION: STBC 0x0045bf40 _$E363
-// FUNCTION: STBC 0x0045bf50 _$E368
-// FUNCTION: STBC 0x0045bf60 _$E367
-// FUNCTION: STBC 0x0045bf70 _$E183
-// FUNCTION: STBC 0x0045bf80 _$E182
-// FUNCTION: STBC 0x0045bf90 _$E188
-// FUNCTION: STBC 0x0045bfa0 _$E187
-// FUNCTION: STBC 0x0045bfb0 _$E372
-// FUNCTION: STBC 0x0045bfc0 _$E371
-// FUNCTION: STBC 0x0045bfd0 _$E376
-// FUNCTION: STBC 0x0045bfe0 _$E375
-// FUNCTION: STBC 0x0045bff0 _$E380
-// FUNCTION: STBC 0x0045c000 _$E379
-// FUNCTION: STBC 0x0045c010 _$E384
-// FUNCTION: STBC 0x0045c020 _$E383
-// FUNCTION: STBC 0x0045c030 _$E388
-// FUNCTION: STBC 0x0045c040 _$E387
-// FUNCTION: STBC 0x0045c050 _$E392
-// FUNCTION: STBC 0x0045c060 _$E391
-// FUNCTION: STBC 0x0045c070 _$E396
-// FUNCTION: STBC 0x0045c080 _$E395
-// FUNCTION: STBC 0x0045c090 _$E400
-// FUNCTION: STBC 0x0045c0a0 _$E399
-// FUNCTION: STBC 0x0045c0b0 _$E193
-// FUNCTION: STBC 0x0045c0c0 _$E192
-// FUNCTION: STBC 0x0045c0d0 _$E404
-// FUNCTION: STBC 0x0045c0e0 _$E403
-// FUNCTION: STBC 0x0045c0f0 _$E198
-// FUNCTION: STBC 0x0045c100 _$E197
-// FUNCTION: STBC 0x0045c110 _$E203
-// FUNCTION: STBC 0x0045c120 _$E202
-// FUNCTION: STBC 0x0045c130 _$E408
-// FUNCTION: STBC 0x0045c140 _$E407
-// FUNCTION: STBC 0x0045c150 _$E413
-// FUNCTION: STBC 0x0045c160 _$E412
-// FUNCTION: STBC 0x0045c170 _$E417
-// FUNCTION: STBC 0x0045c180 _$E416
+// FUNCTION: STBC 0x0045b840 _$E79
+// FUNCTION: STBC 0x0045b850 _$E78
+// FUNCTION: STBC 0x0045b860 _$E83
+// FUNCTION: STBC 0x0045b870 _$E82
+// FUNCTION: STBC 0x0045b880 _$E87
+// FUNCTION: STBC 0x0045b890 _$E86
+// FUNCTION: STBC 0x0045b8a0 _$E91
+// FUNCTION: STBC 0x0045b8b0 _$E90
+// FUNCTION: STBC 0x0045b8c0 _$E95
+// FUNCTION: STBC 0x0045b8d0 _$E94
+// FUNCTION: STBC 0x0045b8e0 _$E99
+// FUNCTION: STBC 0x0045b8f0 _$E98
+// FUNCTION: STBC 0x0045b900 _$E114
+// FUNCTION: STBC 0x0045b910 _$E113
+// FUNCTION: STBC 0x0045b920 _$E121
+// FUNCTION: STBC 0x0045b930 _$E120
+// FUNCTION: STBC 0x0045b940 _$E134
+// FUNCTION: STBC 0x0045b950 _$E133
+// FUNCTION: STBC 0x0045b960 _$E139
+// FUNCTION: STBC 0x0045b970 _$E138
+// FUNCTION: STBC 0x0045b980 _$E146
+// FUNCTION: STBC 0x0045b990 _$E145
+// FUNCTION: STBC 0x0045b9a0 _$E150
+// FUNCTION: STBC 0x0045b9b0 _$E149
+// FUNCTION: STBC 0x0045b9c0 _$E154
+// FUNCTION: STBC 0x0045b9d0 _$E153
+// FUNCTION: STBC 0x0045b9e0 _$E161
+// FUNCTION: STBC 0x0045b9f0 _$E160
+// FUNCTION: STBC 0x0045ba00 _$E171
+// FUNCTION: STBC 0x0045ba10 _$E170
+// FUNCTION: STBC 0x0045ba20 _$E175
+// FUNCTION: STBC 0x0045ba30 _$E174
+// FUNCTION: STBC 0x0045ba40 _$E180
+// FUNCTION: STBC 0x0045ba50 _$E179
+// FUNCTION: STBC 0x0045ba60 _$E192
+// FUNCTION: STBC 0x0045ba70 _$E191
+// FUNCTION: STBC 0x0045ba80 _$E196
+// FUNCTION: STBC 0x0045ba90 _$E195
+// FUNCTION: STBC 0x0045baa0 _$E200
+// FUNCTION: STBC 0x0045bab0 _$E199
+// FUNCTION: STBC 0x0045bac0 _$E207
+// FUNCTION: STBC 0x0045bad0 _$E206
+// FUNCTION: STBC 0x0045bae0 _$E211
+// FUNCTION: STBC 0x0045baf0 _$E210
+// FUNCTION: STBC 0x0045bb00 _$E217
+// FUNCTION: STBC 0x0045bb10 _$E216
+// FUNCTION: STBC 0x0045bb20 _$E221
+// FUNCTION: STBC 0x0045bb30 _$E220
+// FUNCTION: STBC 0x0045bb40 _$E225
+// FUNCTION: STBC 0x0045bb50 _$E224
+// FUNCTION: STBC 0x0045bb60 _$E229
+// FUNCTION: STBC 0x0045bb70 _$E228
+// FUNCTION: STBC 0x0045bb80 _$E233
+// FUNCTION: STBC 0x0045bb90 _$E232
+// FUNCTION: STBC 0x0045bba0 _$E237
+// FUNCTION: STBC 0x0045bbb0 _$E236
+// FUNCTION: STBC 0x0045bbc0 _$E241
+// FUNCTION: STBC 0x0045bbd0 _$E240
+// FUNCTION: STBC 0x0045bbe0 _$E245
+// FUNCTION: STBC 0x0045bbf0 _$E244
+// FUNCTION: STBC 0x0045bc00 _$E249
+// FUNCTION: STBC 0x0045bc10 _$E248
+// FUNCTION: STBC 0x0045bc20 _$E253
+// FUNCTION: STBC 0x0045bc30 _$E252
+// FUNCTION: STBC 0x0045bc40 _$E257
+// FUNCTION: STBC 0x0045bc50 _$E256
+// FUNCTION: STBC 0x0045bc60 _$E262
+// FUNCTION: STBC 0x0045bc70 _$E261
+// FUNCTION: STBC 0x0045bc80 _$E266
+// FUNCTION: STBC 0x0045bc90 _$E265
+// FUNCTION: STBC 0x0045bca0 _$E271
+// FUNCTION: STBC 0x0045bcb0 _$E270
+// FUNCTION: STBC 0x0045bcc0 _$E275
+// FUNCTION: STBC 0x0045bcd0 _$E274
+// FUNCTION: STBC 0x0045bce0 _$E279
+// FUNCTION: STBC 0x0045bcf0 _$E278
+// FUNCTION: STBC 0x0045bd00 _$E283
+// FUNCTION: STBC 0x0045bd10 _$E282
+// FUNCTION: STBC 0x0045bd20 _$E287
+// FUNCTION: STBC 0x0045bd30 _$E286
+// FUNCTION: STBC 0x0045bd40 _$E292
+// FUNCTION: STBC 0x0045bd50 _$E291
+// FUNCTION: STBC 0x0045bd60 _$E296
+// FUNCTION: STBC 0x0045bd70 _$E295
+// FUNCTION: STBC 0x0045bd80 _$E300
+// FUNCTION: STBC 0x0045bd90 _$E299
+// FUNCTION: STBC 0x0045bda0 _$E304
+// FUNCTION: STBC 0x0045bdb0 _$E303
+// FUNCTION: STBC 0x0045bdc0 _$E310
+// FUNCTION: STBC 0x0045bdd0 _$E309
+// FUNCTION: STBC 0x0045bde0 _$E315
+// FUNCTION: STBC 0x0045bdf0 _$E314
+// FUNCTION: STBC 0x0045be30 _$E320
+// FUNCTION: STBC 0x0045be40 _$E319
+// FUNCTION: STBC 0x0045be50 _$E324
+// FUNCTION: STBC 0x0045be60 _$E323
+// FUNCTION: STBC 0x0045be70 _$E329
+// FUNCTION: STBC 0x0045be80 _$E328
+// FUNCTION: STBC 0x0045be90 _$E333
+// FUNCTION: STBC 0x0045bea0 _$E332
+// FUNCTION: STBC 0x0045beb0 _$E337
+// FUNCTION: STBC 0x0045bec0 _$E336
+// FUNCTION: STBC 0x0045bed0 _$E342
+// FUNCTION: STBC 0x0045bee0 _$E341
+// FUNCTION: STBC 0x0045bef0 _$E346
+// FUNCTION: STBC 0x0045bf00 _$E345
+// FUNCTION: STBC 0x0045bf10 _$E351
+// FUNCTION: STBC 0x0045bf20 _$E350
+// FUNCTION: STBC 0x0045bf30 _$E355
+// FUNCTION: STBC 0x0045bf40 _$E354
+// FUNCTION: STBC 0x0045bf50 _$E359
+// FUNCTION: STBC 0x0045bf60 _$E358
+// FUNCTION: STBC 0x0045bf70 _$E364
+// FUNCTION: STBC 0x0045bf80 _$E363
+// FUNCTION: STBC 0x0045bf90 _$E369
+// FUNCTION: STBC 0x0045bfa0 _$E368
+// FUNCTION: STBC 0x0045bfb0 _$E373
+// FUNCTION: STBC 0x0045bfc0 _$E372
+// FUNCTION: STBC 0x0045bfd0 _$E377
+// FUNCTION: STBC 0x0045bfe0 _$E376
+// FUNCTION: STBC 0x0045bff0 _$E381
+// FUNCTION: STBC 0x0045c000 _$E380
+// FUNCTION: STBC 0x0045c010 _$E385
+// FUNCTION: STBC 0x0045c020 _$E384
+// FUNCTION: STBC 0x0045c030 _$E389
+// FUNCTION: STBC 0x0045c040 _$E388
+// FUNCTION: STBC 0x0045c050 _$E393
+// FUNCTION: STBC 0x0045c060 _$E392
+// FUNCTION: STBC 0x0045c070 _$E397
+// FUNCTION: STBC 0x0045c080 _$E396
+// FUNCTION: STBC 0x0045c090 _$E401
+// FUNCTION: STBC 0x0045c0a0 _$E400
+// FUNCTION: STBC 0x0045c0b0 _$E406
+// FUNCTION: STBC 0x0045c0c0 _$E405
+// FUNCTION: STBC 0x0045c0d0 _$E410
+// FUNCTION: STBC 0x0045c0e0 _$E409
+// FUNCTION: STBC 0x0045c0f0 _$E415
+// FUNCTION: STBC 0x0045c100 _$E414
+// FUNCTION: STBC 0x0045c110 _$E420
+// FUNCTION: STBC 0x0045c120 _$E419
+// FUNCTION: STBC 0x0045c130 _$E424
+// FUNCTION: STBC 0x0045c140 _$E423
+// FUNCTION: STBC 0x0045c150 _$E429
+// FUNCTION: STBC 0x0045c160 _$E428
+// FUNCTION: STBC 0x0045c170 _$E433
+// FUNCTION: STBC 0x0045c180 _$E432
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0045be00 _$E425
-// FUNCTION: STBC 0x0045be20 _$E424
+// FUNCTION: STBC 0x0045be00 _$E441
+// FUNCTION: STBC 0x0045be20 _$E440
 
 /*
 ================
@@ -213,17 +213,11 @@ Copies a NetImmerse matrix, a column at a time.
 // FUNCTION: STBC 0x00459600 ??0TGMatrix3@@QAE@ABVNiMatrix3@@@Z
 TGMatrix3::TGMatrix3( const NiMatrix3 &mat ) {
 	TGPoint3 col;
-	col.x = mat.entry[0][0];
-	col.y = mat.entry[1][0];
-	col.z = mat.entry[2][0];
+	mat.GetCol( 0, col );
 	SetCol( 0, &col );
-	col.x = mat.entry[0][1];
-	col.y = mat.entry[1][1];
-	col.z = mat.entry[2][1];
+	mat.GetCol( 1, col );
 	SetCol( 1, &col );
-	col.x = mat.entry[0][2];
-	col.y = mat.entry[1][2];
-	col.z = mat.entry[2][2];
+	mat.GetCol( 2, col );
 	SetCol( 2, &col );
 }
 
@@ -280,8 +274,8 @@ TGMatrix3::MakeXRotation
 */
 // FUNCTION: STBC 0x004596e0
 void TGMatrix3::MakeXRotation( float angle ) {
-	float cs = (float)cos( angle );
-	float sn = (float)sin( angle );
+	float cs = NiCos( angle );
+	float sn = NiSin( angle );
 
 	entry[0][0] = 1.0f;
 	entry[0][1] = 0.0f;
@@ -301,8 +295,8 @@ TGMatrix3::MakeYRotation
 */
 // FUNCTION: STBC 0x00459720
 void TGMatrix3::MakeYRotation( float angle ) {
-	float cs = (float)cos( angle );
-	float sn = (float)sin( angle );
+	float cs = NiCos( angle );
+	float sn = NiSin( angle );
 
 	entry[0][0] = cs;
 	entry[0][1] = 0.0f;
@@ -322,8 +316,8 @@ TGMatrix3::MakeZRotation
 */
 // FUNCTION: STBC 0x00459760
 void TGMatrix3::MakeZRotation( float angle ) {
-	float cs = (float)cos( angle );
-	float sn = (float)sin( angle );
+	float cs = NiCos( angle );
+	float sn = NiSin( angle );
 
 	entry[0][0] = cs;
 	entry[0][1] = sn;
@@ -343,8 +337,8 @@ TGMatrix3::MakeRotation
 */
 // FUNCTION: STBC 0x004597a0 ?MakeRotation@TGMatrix3@@QAEXMMMM@Z
 void TGMatrix3::MakeRotation( float angle, float x, float y, float z ) {
-	float cs = (float)cos( angle );
-	float sn = (float)sin( angle );
+	float cs = NiCos( angle );
+	float sn = NiSin( angle );
 	float omcs = 1.0f - cs;
 	float x2 = x * x;
 	float y2 = y * y;
@@ -532,7 +526,7 @@ bool TGMatrix3::Inverse( TGMatrix3 &inv ) const {
 	inv.entry[2][2] = entry[0][0] * entry[1][1] - entry[0][1] * entry[1][0];
 
 	float det = entry[0][0] * inv.entry[0][0] + entry[0][1] * inv.entry[1][0] + entry[0][2] * inv.entry[2][0];
-	if ( (float)fabs( det ) <= 1e-06f ) {
+	if ( NiAbs( det ) <= 1e-06f ) {
 		return false;
 	}
 
@@ -588,8 +582,7 @@ leaves the axis fixed.
 // FUNCTION: STBC 0x00459f90
 void TGMatrix3::ExtractAngleAndAxis( float *angle, float *x, float *y, float *z ) {
 	float trace = entry[0][0] + entry[1][1] + entry[2][2];
-	float cs = 0.5f * ( trace - 1.0f );
-	*angle = NiACos( cs );
+	*angle = NiACos( 0.5f * ( trace - 1.0f ) );
 
 	*x = entry[1][2] - entry[2][1];
 	*y = entry[2][0] - entry[0][2];
@@ -763,15 +756,15 @@ TGMatrix3 TGMatrix3::Congruence( const TGMatrix3 &mat ) const {
 ================
 TGMatrix3::TransformVertices
 
-out[i] = rot * in[i] + trans.
+out[i] = trans + rot * in[i].
 ================
 */
 // FUNCTION: STBC 0x0045a690
-void TGMatrix3::TransformVertices( TGMatrix3 *rot, TGPoint3 *trans, int count, TGPoint3 *in, TGPoint3 *out ) {
+void TGMatrix3::TransformVertices( TGMatrix3 *rot, TGPoint3 *trans, unsigned int count, TGPoint3 *in, TGPoint3 *out ) {
 	for ( unsigned int i = 0; i < count; i++ ) {
-		out[i].x = rot->entry[0][0] * in[i].x + rot->entry[0][1] * in[i].y + rot->entry[0][2] * in[i].z + trans->x;
-		out[i].y = rot->entry[1][0] * in[i].x + rot->entry[1][1] * in[i].y + rot->entry[1][2] * in[i].z + trans->y;
-		out[i].z = rot->entry[2][0] * in[i].x + rot->entry[2][1] * in[i].y + rot->entry[2][2] * in[i].z + trans->z;
+		out[i].x = trans->x + rot->entry[0][0] * in[i].x + rot->entry[0][1] * in[i].y + rot->entry[0][2] * in[i].z;
+		out[i].y = trans->y + rot->entry[1][0] * in[i].x + rot->entry[1][1] * in[i].y + rot->entry[1][2] * in[i].z;
+		out[i].z = trans->z + rot->entry[2][0] * in[i].x + rot->entry[2][1] * in[i].y + rot->entry[2][2] * in[i].z;
 	}
 }
 
@@ -783,7 +776,7 @@ out[i] = in[i] * rot, the row vectors times the matrix.
 ================
 */
 // FUNCTION: STBC 0x0045a720
-void TGMatrix3::TransformNormals( TGMatrix3 *rot, int count, TGPoint3 *in, TGPoint3 *out ) {
+void TGMatrix3::TransformNormals( TGMatrix3 *rot, unsigned int count, TGPoint3 *in, TGPoint3 *out ) {
 	for ( unsigned int i = 0; i < count; i++ ) {
 		out[i].x = rot->entry[0][0] * in[i].x + rot->entry[1][0] * in[i].y + rot->entry[2][0] * in[i].z;
 		out[i].y = rot->entry[0][1] * in[i].x + rot->entry[1][1] * in[i].y + rot->entry[2][1] * in[i].z;
@@ -799,11 +792,11 @@ TransformVertices and TransformNormals in one pass.
 ================
 */
 // FUNCTION: STBC 0x0045a7a0
-void TGMatrix3::TransformVerticesAndNormals( TGMatrix3 *rot, TGPoint3 *trans, int count, TGPoint3 *inVertices, TGPoint3 *outVertices, TGPoint3 *inNormals, TGPoint3 *outNormals ) {
+void TGMatrix3::TransformVerticesAndNormals( TGMatrix3 *rot, TGPoint3 *trans, unsigned int count, TGPoint3 *inVertices, TGPoint3 *outVertices, TGPoint3 *inNormals, TGPoint3 *outNormals ) {
 	for ( unsigned int i = 0; i < count; i++ ) {
-		outVertices[i].x = rot->entry[0][0] * inVertices[i].x + rot->entry[0][1] * inVertices[i].y + rot->entry[0][2] * inVertices[i].z + trans->x;
-		outVertices[i].y = rot->entry[1][0] * inVertices[i].x + rot->entry[1][1] * inVertices[i].y + rot->entry[1][2] * inVertices[i].z + trans->y;
-		outVertices[i].z = rot->entry[2][0] * inVertices[i].x + rot->entry[2][1] * inVertices[i].y + rot->entry[2][2] * inVertices[i].z + trans->z;
+		outVertices[i].x = trans->x + rot->entry[0][0] * inVertices[i].x + rot->entry[0][1] * inVertices[i].y + rot->entry[0][2] * inVertices[i].z;
+		outVertices[i].y = trans->y + rot->entry[1][0] * inVertices[i].x + rot->entry[1][1] * inVertices[i].y + rot->entry[1][2] * inVertices[i].z;
+		outVertices[i].z = trans->z + rot->entry[2][0] * inVertices[i].x + rot->entry[2][1] * inVertices[i].y + rot->entry[2][2] * inVertices[i].z;
 		outNormals[i].x = rot->entry[0][0] * inNormals[i].x + rot->entry[1][0] * inNormals[i].y + rot->entry[2][0] * inNormals[i].z;
 		outNormals[i].y = rot->entry[0][1] * inNormals[i].x + rot->entry[1][1] * inNormals[i].y + rot->entry[2][1] * inNormals[i].z;
 		outNormals[i].z = rot->entry[0][2] * inNormals[i].x + rot->entry[1][2] * inNormals[i].y + rot->entry[2][2] * inNormals[i].z;
@@ -851,6 +844,7 @@ orthogonal transform.
 */
 // FUNCTION: STBC 0x0045a9c0
 void TGMatrix3::Tridiagonal( float *diag, float *subDiag ) {
+	const float epsilon = 1e-08f;
 	float a = entry[0][0];
 	float b = entry[0][1];
 	float c = entry[0][2];
@@ -860,8 +854,8 @@ void TGMatrix3::Tridiagonal( float *diag, float *subDiag ) {
 
 	diag[0] = a;
 	subDiag[2] = 0.0f;
-	if ( (float)fabs( c ) >= 1e-08f ) {
-		float length = sqrtf( b * b + c * c );
+	if ( NiAbs( c ) >= epsilon ) {
+		float length = NiSqrt( b * b + c * c );
 		b /= length;
 		c /= length;
 		float q = 2.0f * b * e + c * ( f - d );
@@ -902,7 +896,7 @@ TGMatrix3::QLAlgorithm
 QL iteration with implicit shifting, from tridiagonal (diag, subDiag) to
 diagonal form, accumulating the rotations into the matrix. False when an
 eigenvalue fails to converge in 32 iterations. The same tqli as
-NiMatrix3::QLAlgorithm (0x8147B0), with its NiSqrt and its
+NiMatrix3::QLAlgorithm, with its NiSqrt and its
 cs *= ( sn = 1.0f / r ) form.
 ================
 */
@@ -923,44 +917,44 @@ int TGMatrix3::QLAlgorithm( float *diag, float *subDiag ) {
 				break;
 			}
 
-			float tmp0 = ( diag[i0 + 1] - diag[i0] ) / ( 2.0f * subDiag[i0] );
-			float tmp1 = NiSqrt( tmp0 * tmp0 + 1.0f );
-			if ( tmp0 < 0.0f ) {
-				tmp0 = diag[i1] - diag[i0] + subDiag[i0] / ( tmp0 - tmp1 );
+			float g = ( diag[i0 + 1] - diag[i0] ) / ( 2.0f * subDiag[i0] );
+			float r = NiSqrt( g * g + 1.0f );
+			if ( g < 0.0f ) {
+				g = diag[i1] - diag[i0] + subDiag[i0] / ( g - r );
 			} else {
-				tmp0 = diag[i1] - diag[i0] + subDiag[i0] / ( tmp0 + tmp1 );
+				g = diag[i1] - diag[i0] + subDiag[i0] / ( g + r );
 			}
 			float sn = 1.0f;
 			float cs = 1.0f;
-			float tmp2 = 0.0f;
+			float p = 0.0f;
 			for ( int i2 = i1 - 1; i2 >= i0; i2-- ) {
-				float tmp3 = sn * subDiag[i2];
-				float tmp4 = cs * subDiag[i2];
-				if ( NiAbs( tmp3 ) >= NiAbs( tmp0 ) ) {
-					cs = tmp0 / tmp3;
-					tmp1 = NiSqrt( cs * cs + 1.0f );
-					subDiag[i2 + 1] = tmp3 * tmp1;
-					cs *= ( sn = 1.0f / tmp1 );
+				float f = sn * subDiag[i2];
+				float b = cs * subDiag[i2];
+				if ( NiAbs( f ) >= NiAbs( g ) ) {
+					cs = g / f;
+					r = NiSqrt( cs * cs + 1.0f );
+					subDiag[i2 + 1] = f * r;
+					cs *= ( sn = 1.0f / r );
 				} else {
-					sn = tmp3 / tmp0;
-					tmp1 = NiSqrt( sn * sn + 1.0f );
-					subDiag[i2 + 1] = tmp0 * tmp1;
-					sn *= ( cs = 1.0f / tmp1 );
+					sn = f / g;
+					r = NiSqrt( sn * sn + 1.0f );
+					subDiag[i2 + 1] = g * r;
+					sn *= ( cs = 1.0f / r );
 				}
-				tmp0 = diag[i2 + 1] - tmp2;
-				tmp1 = ( diag[i2] - tmp0 ) * sn + 2.0f * tmp4 * cs;
-				tmp2 = sn * tmp1;
-				diag[i2 + 1] = tmp0 + tmp2;
-				tmp0 = cs * tmp1 - tmp4;
+				g = diag[i2 + 1] - p;
+				r = ( diag[i2] - g ) * sn + 2.0f * b * cs;
+				p = sn * r;
+				diag[i2 + 1] = g + p;
+				g = cs * r - b;
 
 				for ( int row = 0; row < 3; row++ ) {
-					tmp3 = entry[row][i2 + 1];
-					entry[row][i2 + 1] = sn * entry[row][i2] + cs * tmp3;
-					entry[row][i2] = cs * entry[row][i2] - sn * tmp3;
+					f = entry[row][i2 + 1];
+					entry[row][i2 + 1] = sn * entry[row][i2] + cs * f;
+					entry[row][i2] = cs * entry[row][i2] - sn * f;
 				}
 			}
-			diag[i0] -= tmp2;
-			subDiag[i0] = tmp0;
+			diag[i0] -= p;
+			subDiag[i0] = g;
 			subDiag[i1] = 0.0f;
 		}
 

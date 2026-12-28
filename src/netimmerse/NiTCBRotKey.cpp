@@ -3,12 +3,10 @@
 #include "NiRTLib.h"
 #include "NiTCBRotKey.h"
 #include "NiStream.h"
-#include "NiPosKey.h"
-#include "NiTCBPosKey.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007b5a50 _$E73
-// FUNCTION: STBC 0x007b5a70 _$E72
+// FUNCTION: STBC 0x007b5a50 _$E72
+// FUNCTION: STBC 0x007b5a70 _$E71
 // FUNCTION: STBC 0x007b5a80 _$E17
 // FUNCTION: STBC 0x007b5a90 _$E14
 // FUNCTION: STBC 0x007b5aa0 _$E16
@@ -61,14 +59,8 @@ bool NiTCBRotKey::Equal( NiRotKey *key0, NiRotKey *key1 ) {
 	return tcbKey0->tension == tcbKey1->tension
 		&& tcbKey0->continuity == tcbKey1->continuity
 		&& tcbKey0->bias == tcbKey1->bias
-		&& tcbKey0->a.w == tcbKey1->a.w
-		&& tcbKey0->a.x == tcbKey1->a.x
-		&& tcbKey0->a.y == tcbKey1->a.y
-		&& tcbKey0->a.z == tcbKey1->a.z
-		&& tcbKey0->b.w == tcbKey1->b.w
-		&& tcbKey0->b.x == tcbKey1->b.x
-		&& tcbKey0->b.y == tcbKey1->b.y
-		&& tcbKey0->b.z == tcbKey1->b.z;
+		&& tcbKey0->a == tcbKey1->a
+		&& tcbKey0->b == tcbKey1->b;
 }
 
 /*
@@ -82,7 +74,7 @@ is set.
 // FUNCTION: STBC 0x7B55C0
 NiRotKey *NiTCBRotKey::Copy( NiRotKey *key ) {
 	NiTCBRotKey *tcbKey = (NiTCBRotKey *)key;
-	NiTCBRotKey *copy = new NiTCBRotKey( tcbKey->time, tcbKey->quat );
+	NiTCBRotKey *copy = new NiTCBRotKey( tcbKey->GetTime(), tcbKey->GetQuaternion() );
 	copy->tension = tcbKey->tension;
 	copy->continuity = tcbKey->continuity;
 	copy->bias = tcbKey->bias;

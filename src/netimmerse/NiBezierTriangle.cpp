@@ -2,42 +2,42 @@
 
 #include "NiRTLib.h"
 #include "NiStream.h"
-#include "NiBezierTriangle.h"
+// retail's run registers it before NiAccumulator, NiCamera.h's first (0x8D7F10)
+#include "NiNode.h"
 #include "NiCamera.h"
 #include "renderer/NiRender.h"
-#include "NiBezierMesh.h"
-#include "NiBezierSkinController.h"
+#include "NiBezierTriangle.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
 // FUNCTION: STBC 0x00838b60 _$E17
 // FUNCTION: STBC 0x00838b80 _$E15
 // FUNCTION: STBC 0x00838b90 _$E23
 // FUNCTION: STBC 0x00838bb0 _$E21
-// FUNCTION: STBC 0x00838d20 _$E263
+// FUNCTION: STBC 0x00838d20 _$E191
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008351b0 _$E255
-// FUNCTION: STBC 0x008351d0 _$E252
-// FUNCTION: STBC 0x00838bc0 _$E37
-// FUNCTION: STBC 0x00838bd0 _$E41
-// FUNCTION: STBC 0x00838be0 _$E45
-// FUNCTION: STBC 0x00838bf0 _$E49
-// FUNCTION: STBC 0x00838c00 _$E53
-// FUNCTION: STBC 0x00838c90 _$E75
-// FUNCTION: STBC 0x00838ca0 _$E139
-// FUNCTION: STBC 0x00838cb0 _$E226
-// FUNCTION: STBC 0x00838d10 _$E114
-// FUNCTION: STBC 0x00838d40 _$E121
-// FUNCTION: STBC 0x00838d50 _$E134
-// FUNCTION: STBC 0x00838d60 _$E222
-// FUNCTION: STBC 0x00838d70 _$E230
-// FUNCTION: STBC 0x00838d80 _$E237
-// FUNCTION: STBC 0x00838dc0 _$E87
-// FUNCTION: STBC 0x00838dd0 _$E91
-// FUNCTION: STBC 0x00838de0 _$E95
-// FUNCTION: STBC 0x00838df0 _$E99
-// FUNCTION: STBC 0x00838e00 _$E104
-// FUNCTION: STBC 0x00838e40 _$E110
+// FUNCTION: STBC 0x008351b0 _$E183
+// FUNCTION: STBC 0x008351d0 _$E180
+// FUNCTION: STBC 0x00838bc0 _$E53
+// FUNCTION: STBC 0x00838bd0 _$E57
+// FUNCTION: STBC 0x00838be0 _$E61
+// FUNCTION: STBC 0x00838bf0 _$E65
+// FUNCTION: STBC 0x00838c00 _$E69
+// FUNCTION: STBC 0x00838c90 _$E91
+// FUNCTION: STBC 0x00838ca0 _$E96
+// FUNCTION: STBC 0x00838cb0 _$E100
+// FUNCTION: STBC 0x00838d10 _$E104
+// FUNCTION: STBC 0x00838d40 _$E111
+// FUNCTION: STBC 0x00838d50 _$E124
+// FUNCTION: STBC 0x00838d60 _$E131
+// FUNCTION: STBC 0x00838d70 _$E135
+// FUNCTION: STBC 0x00838d80 _$E142
+// FUNCTION: STBC 0x00838dc0 _$E154
+// FUNCTION: STBC 0x00838dd0 _$E158
+// FUNCTION: STBC 0x00838de0 _$E162
+// FUNCTION: STBC 0x00838df0 _$E166
+// FUNCTION: STBC 0x00838e00 _$E171
+// FUNCTION: STBC 0x00838e40 _$E177
 
 // DATA: STBC 0x9B3098 ?current@NiBezierTriangle@@1PAV1@A
 NiBezierTriangle *NiBezierTriangle::current;
@@ -73,16 +73,18 @@ NiBezierTriangle::NiBezierTriangle( unsigned short degree_, NiPoint3 *vertices_,
 	columnLengthSquared = 0;
 	diagonalLengthSquared = 0;
 	tessellationPass = 0;
-	sideBits[0] = new char[17];
-	sideBits[1] = new char[17];
-	sideBits[2] = new char[17];
+	unsigned char sideSize = 17;	// (name invented)
+	sideBits[0] = new char[sideSize];
+	sideBits[1] = new char[sideSize];
+	sideBits[2] = new char[sideSize];
 }
 
 /*
 ================
 NiBezierTriangle::NiBezierTriangle
 
-A patch of the given degree that owns ctrlIndex (TODO identity).
+A patch of the given degree that owns ctrlIndex (AnimOnly.exe 0x4DB178,
+NiBezierTriangle.cpp).
 ================
 */
 // FUNCTION: STBC 0x835410 ??0NiBezierTriangle@@QAE@GPAGPAVNiPoint3@@PAVNiPoint2@@PAVNiColorA@@_NG@Z
@@ -95,9 +97,10 @@ NiBezierTriangle::NiBezierTriangle( unsigned short degree_, unsigned short *ctrl
 	columnLengthSquared = 0;
 	diagonalLengthSquared = 0;
 	tessellationPass = 0;
-	sideBits[0] = new char[17];
-	sideBits[1] = new char[17];
-	sideBits[2] = new char[17];
+	unsigned char sideSize = 17;	// (name invented)
+	sideBits[0] = new char[sideSize];
+	sideBits[1] = new char[sideSize];
+	sideBits[2] = new char[sideSize];
 }
 
 /*
@@ -114,9 +117,10 @@ NiBezierTriangle::NiBezierTriangle() {
 	columnLengthSquared = 0;
 	diagonalLengthSquared = 0;
 	tessellationPass = 0;
-	sideBits[0] = new char[17];
-	sideBits[1] = new char[17];
-	sideBits[2] = new char[17];
+	unsigned char sideSize = 17;	// (name invented)
+	sideBits[0] = new char[sideSize];
+	sideBits[1] = new char[sideSize];
+	sideBits[2] = new char[sideSize];
 }
 
 /*
@@ -205,8 +209,8 @@ NiBezierTriangle::TessellateAdaptive
 Tessellates the patch adaptively: evaluates the three corners into the
 vertex cache, keeps the squared lengths of the control triangle's sides,
 has slot 47 refine from the corners, then records per side which points of
-its edge the refinement made. The statements before the side loop are the
-debug copy's (AnimOnly.exe 0x4DB803).
+its edge the refinement made. The statements are the debug copy's
+(AnimOnly.exe 0x4DB803).
 ================
 */
 // FUNCTION: STBC 0x8359F0
@@ -256,15 +260,16 @@ void NiBezierTriangle::TessellateAdaptive( unsigned char level_ ) {
 		unsigned char firstColumn = 0;
 		unsigned char diagonal = 0;
 		for ( j = 0; j < 8; j++ ) {
-			unsigned short point = i * 8 + j;
+			unsigned short point = j + i * 8;
+			unsigned short index;
 			if ( point < GRID_ROW ) {
-				if ( vertexCache->IsSet( point ) ) {
+				if ( vertexCache->Get( point, index ) ) {
 					firstRow |= 1 << j;
 				}
-				if ( vertexCache->IsSet( rowStart ) ) {
+				if ( vertexCache->Get( rowStart, index ) ) {
 					firstColumn |= 1 << j;
 				}
-				if ( vertexCache->IsSet( rowEnd ) ) {
+				if ( vertexCache->Get( rowEnd, index ) ) {
 					diagonal |= 1 << j;
 				}
 				rowStart = rowEnd + 1;
@@ -299,7 +304,6 @@ filled with triangles that fan to the midpoints.
 ================
 */
 // FUNCTION: STBC 0x835D90 ?Refine@NiBezierTriangle@@UAEXEEGG_NPAE@Z
-// PARKED: register: one reload at the side loop's back edge (0x835F16) stands one place later than retail's (the allocator's piece ids); calls, frame and every other instruction are retail's; the /Od body equals AnimOnly.exe 0x4DBD41 but for frame slots
 // The statements are the debug copy's (AnimOnly.exe 0x4DBD41).
 void NiBezierTriangle::Refine( unsigned char depth, unsigned char level_, unsigned short u, unsigned short v, bool inverted, unsigned char *corners ) {
 	unsigned short size = 1 << ( GetMaxLevel() - depth );
@@ -330,23 +334,10 @@ void NiBezierTriangle::Refine( unsigned char depth, unsigned char level_, unsign
 	index[5] = first + sideHalf + halfStep;
 
 	// the segments run from point k to point k + 2
-	unsigned short us[5];
-	us[0] = u;
-	us[1] = u;
-	us[2] = u + sizeStep;
-	us[3] = u;
-	us[4] = u;
-	unsigned short vs[5];
-	vs[0] = v;
-	vs[1] = v;
-	vs[2] = v;
-	vs[3] = v + sizeStep;
-	vs[4] = v + sizeStep;
+	unsigned short us[5] = { u, u, u + sizeStep, u, u };
+	unsigned short vs[5] = { v, v, v, v + sizeStep, v + sizeStep };
 
-	unsigned char split[3];
-	split[0] = 0;
-	split[1] = 0;
-	split[2] = 0;
+	unsigned char split[3] = { 0, 0, 0 };
 
 	if ( depth < GetMaxLevel() ) {
 		unsigned short vertex;
@@ -1021,82 +1012,90 @@ depths.
 ================
 */
 // FUNCTION: STBC 0x8381F0
+// The statements are the debug copy's (AnimOnly.exe 0x4DE9D8).
 bool NiBezierTriangle::ExceedsScreenTolerance( unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1 ) {
 	if ( !lodCamera ) {
 		return false;
 	}
 
-	int i;
+	NiPoint3 point0;
+	NiPoint3 point1;
 	unsigned short index0 = 0;
 	unsigned short index1 = 0;
 	if ( current == this ) {
-		vertexCache->Get( ( ( 2 * GRID_ROW + 1 - v0 ) * v0 >> 1 ) + u0, index0 );
-		vertexCache->Get( ( ( 2 * GRID_ROW + 1 - v1 ) * v1 >> 1 ) + u1, index1 );
+		vertexCache->Get( u0 + ( v0 * ( 2 * GRID_ROW - v0 + 1 ) >> 1 ), index0 );
+		vertexCache->Get( u1 + ( v1 * ( 2 * GRID_ROW - v1 + 1 ) >> 1 ), index1 );
 	}
 
-	NiPoint3 point0;
 	if ( index0 != 0xFFFF && ( index0 != 0 || u0 + v0 == 0 ) ) {
 		point0 = positions->GetAt( index0 );
 	} else {
-		ComputeWeights( u0 * GRID_STEP, v0 * GRID_STEP );
+		float s = u0 * GRID_STEP;
+		float t = v0 * GRID_STEP;
+		ComputeWeights( s, t );
+		NiPoint3 vertex;
+		float weight;
 		if ( ctrlIndex ) {
-			NiPoint3 vertex = ctrlPoint[ctrlIndex[0]];
-			float weight = weights[0];
-			point0.x = vertex.x * weight;
-			point0.y = vertex.y * weight;
-			point0.z = vertex.z * weight;
-			for ( i = 1; i < controlPointCount; i++ ) {
+			vertex = ctrlPoint[ctrlIndex[0]];
+			weight = weights[0];
+			point0.x = weight * vertex.x;
+			point0.y = weight * vertex.y;
+			point0.z = weight * vertex.z;
+			for ( int i = 1; i < controlPointCount; i++ ) {
 				vertex = ctrlPoint[ctrlIndex[i]];
 				weight = weights[i];
-				point0.x += vertex.x * weight;
-				point0.y += vertex.y * weight;
-				point0.z += vertex.z * weight;
+				point0.x += weight * vertex.x;
+				point0.y += weight * vertex.y;
+				point0.z += weight * vertex.z;
 			}
 		} else {
-			NiPoint3 vertex = ctrlPoint[0];
-			float weight = weights[0];
-			point0.x = vertex.x * weight;
-			point0.y = vertex.y * weight;
-			point0.z = vertex.z * weight;
-			for ( i = 1; i < controlPointCount; i++ ) {
+			vertex = ctrlPoint[0];
+			weight = weights[0];
+			point0.x = weight * vertex.x;
+			point0.y = weight * vertex.y;
+			point0.z = weight * vertex.z;
+			for ( int i = 1; i < controlPointCount; i++ ) {
 				vertex = ctrlPoint[i];
 				weight = weights[i];
-				point0.x += vertex.x * weight;
-				point0.y += vertex.y * weight;
-				point0.z += vertex.z * weight;
+				point0.x += weight * vertex.x;
+				point0.y += weight * vertex.y;
+				point0.z += weight * vertex.z;
 			}
 		}
 	}
-	NiPoint3 point1;
 	if ( index1 != 0xFFFF && ( index1 != 0 || u1 + v1 == 0 ) ) {
 		point1 = positions->GetAt( index1 );
 	} else {
-		ComputeWeights( u1 * GRID_STEP, v1 * GRID_STEP );
+		float s = u1 * GRID_STEP;
+		float t = v1 * GRID_STEP;
+		ComputeWeights( s, t );
+		NiPoint3 vertex;
+		float weight;
 		if ( ctrlIndex ) {
-			NiPoint3 vertex = ctrlPoint[ctrlIndex[0]];
-			float weight = weights[0];
-			point1.x = vertex.x * weight;
-			point1.y = vertex.y * weight;
-			point1.z = vertex.z * weight;
-			for ( i = 1; i < controlPointCount; i++ ) {
+			vertex = ctrlPoint[ctrlIndex[0]];
+			weight = weights[0];
+			point1.x = weight * vertex.x;
+			point1.y = weight * vertex.y;
+			point1.z = weight * vertex.z;
+			for ( int i = 1; i < controlPointCount; i++ ) {
 				vertex = ctrlPoint[ctrlIndex[i]];
 				weight = weights[i];
-				point1.x += vertex.x * weight;
-				point1.y += vertex.y * weight;
-				point1.z += vertex.z * weight;
+				point1.x += weight * vertex.x;
+				point1.y += weight * vertex.y;
+				point1.z += weight * vertex.z;
 			}
 		} else {
-			NiPoint3 vertex = ctrlPoint[0];
-			float weight = weights[0];
-			point1.x = vertex.x * weight;
-			point1.y = vertex.y * weight;
-			point1.z = vertex.z * weight;
-			for ( i = 1; i < controlPointCount; i++ ) {
+			vertex = ctrlPoint[0];
+			weight = weights[0];
+			point1.x = weight * vertex.x;
+			point1.y = weight * vertex.y;
+			point1.z = weight * vertex.z;
+			for ( int i = 1; i < controlPointCount; i++ ) {
 				vertex = ctrlPoint[i];
 				weight = weights[i];
-				point1.x += vertex.x * weight;
-				point1.y += vertex.y * weight;
-				point1.z += vertex.z * weight;
+				point1.x += weight * vertex.x;
+				point1.y += weight * vertex.y;
+				point1.z += weight * vertex.z;
 			}
 		}
 	}
@@ -1104,29 +1103,37 @@ bool NiBezierTriangle::ExceedsScreenTolerance( unsigned short u0, unsigned short
 	NiPoint3 world0 = GetWorldScale() * ( GetWorldRotate() * point0 ) + GetWorldTranslate();
 	NiPoint3 world1 = GetWorldScale() * ( GetWorldRotate() * point1 ) + GetWorldTranslate();
 
-	// the depth sums its products z, x, y: the order retail's FPU code has
-	NiCamera *camera = lodCamera;
-	float w0 = world0.z * camera->worldToCam[3][2] + world0.x * camera->worldToCam[3][0] + world0.y * camera->worldToCam[3][1] + camera->worldToCam[3][3];
-	float x0 = world0.x * camera->worldToCam[0][0] + world0.y * camera->worldToCam[0][1] + world0.z * camera->worldToCam[0][2] + camera->worldToCam[0][3];
-	float y0 = world0.x * camera->worldToCam[1][0] + world0.y * camera->worldToCam[1][1] + world0.z * camera->worldToCam[1][2] + camera->worldToCam[1][3];
-	float w1 = world1.z * camera->worldToCam[3][2] + world1.x * camera->worldToCam[3][0] + world1.y * camera->worldToCam[3][1] + camera->worldToCam[3][3];
-	float x1 = world1.x * camera->worldToCam[0][0] + world1.y * camera->worldToCam[0][1] + world1.z * camera->worldToCam[0][2] + camera->worldToCam[0][3];
-	float y1 = world1.x * camera->worldToCam[1][0] + world1.y * camera->worldToCam[1][1] + world1.z * camera->worldToCam[1][2] + camera->worldToCam[1][3];
+	// project both ends through the camera's world-to-camera rows 0, 1 and 3
+	const float *matrix = lodCamera->GetWorldToCameraMatrix();
+	const float *row1 = matrix + 4;
+	const float *row3 = matrix + 12;
+	float px0 = world0.x;
+	float py0 = world0.y;
+	float pz0 = world0.z;
+	float w0 = px0 * row3[0] + py0 * row3[1] + pz0 * row3[2] + row3[3];
+	float x0 = px0 * matrix[0] + py0 * matrix[1] + pz0 * matrix[2] + matrix[3];
+	float y0 = px0 * row1[0] + py0 * row1[1] + pz0 * row1[2] + row1[3];
+	float px1 = world1.x;
+	float py1 = world1.y;
+	float pz1 = world1.z;
+	float w1 = px1 * row3[0] + py1 * row3[1] + pz1 * row3[2] + row3[3];
+	float x1 = px1 * matrix[0] + py1 * matrix[1] + pz1 * matrix[2] + matrix[3];
+	float y1 = px1 * row1[0] + py1 * row1[1] + pz1 * row1[2] + row1[3];
 
 	if ( ( x0 < -w0 || x0 > w0 || y0 < -w0 || y0 > w0 ) && ( x1 < -w1 || x1 > w1 || y1 < -w1 || y1 > w1 ) ) {
 		return false;
 	}
 
-	NiRect<float> port = camera->GetViewPort();
-	float dx = ( x1 - x0 ) * ( ( port.right - port.left ) * camera->GetRenderer()->GetBackbufferWidth() );
+	NiRect<float> port = lodCamera->GetViewPort();
+	float dx = ( x1 - x0 ) * ( port.right - port.left ) * lodCamera->GetRenderer()->GetBackbufferWidth();
 	if ( dx < 0.0f ) {
 		dx = -dx;
 	}
-	float dy = ( y1 - y0 ) * ( ( port.top - port.bottom ) * lodCamera->GetRenderer()->GetBackbufferHeight() );
+	float dy = ( y1 - y0 ) * ( port.top - port.bottom ) * lodCamera->GetRenderer()->GetBackbufferHeight();
 	if ( dy < 0.0f ) {
 		dy = -dy;
 	}
-	float threshold = ( w1 + w0 ) * screenTolerance;
+	float threshold = ( w0 + w1 ) * screenTolerance;
 	return dx > threshold || dy > threshold;
 }
 
@@ -1174,14 +1181,14 @@ void NiBezierTriangle::CreateFromStream( NiStream &stream, NiObject *&object ) {
 ================
 NiBezierTriangle::LoadBinary
 
-The neighbour pointers are read back as they were saved, not as link IDs
-(a quirk of the original: they are never relinked).
+The neighbour pointers are read back as they were saved.
 ================
 */
 // FUNCTION: STBC 0x838A60
 void NiBezierTriangle::LoadBinary( NiStream &stream ) {
 	NiBezierPatch::LoadBinary( stream );
 
+	// BUG: the saved addresses are read back as they are, not as link IDs, and never relinked
 	NiStreamLoadBinary( stream, neighbors, 3 );
 	NiStreamLoadBinary( stream, neighborEdges, 3 );
 }
@@ -1236,7 +1243,10 @@ bool NiBezierTriangle::IsEqual( NiObject *object ) {
 
 	NiBezierTriangle *triangle = (NiBezierTriangle *)object;
 	for ( unsigned int i = 0; i < 3; i++ ) {
-		if ( neighbors[i] != triangle->neighbors[i] || neighborEdges[i] != triangle->neighborEdges[i] ) {
+		if ( neighbors[i] != triangle->neighbors[i] ) {
+			return false;
+		}
+		if ( neighborEdges[i] != triangle->neighborEdges[i] ) {
 			return false;
 		}
 	}

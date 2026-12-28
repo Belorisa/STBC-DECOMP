@@ -118,7 +118,7 @@ protected:
 	NiTArray<AsteroidTileEntry *>	tiles;	// 0x78 every tile made, placed or not (invented name)
 	NiTArray<AsteroidTileSlot *>	slots;	// 0x90 (invented name)
 	NiTList<ShipClass *>	shipsInRange;		// 0xA8 the ships inside the proximity check (HandleProximityEvent) (name invented); each is tested against the slots (IsShipNearSlot). Its AddTail/AddHead call AllocNode 0x417BF0, SetClass::UpdateEngineSounds's NiTList<ShipClass *> copy
-	int				unknownC0;				// 0xC0
+	int				unknownC0;				// 0xC0 0 at first; only saved and loaded
 	int				tilesAcross;			// 0xC4 tiles across the inner field: GetTileSize divides its width by it (invented name)
 	int				numAsteroidsPerTile;	// 0xC8
 	float			asteroidSizeFactor;		// 0xCC

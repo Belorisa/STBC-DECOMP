@@ -94,6 +94,13 @@ public:
 	void					SetEmitFrequencyVariance( float emitFrequencyVariance_ ) { emitFrequencyVariance = emitFrequencyVariance_; }
 	void					SetDamping( float damping_ ) { damping = damping_; }
 
+	// a particle's velocity by its index (both invented)
+	NiPoint3 &				GetVelocity( int index ) { return velocities[index]; }
+	void					AddVelocity( int index, const NiPoint3 &velocity ) { velocities[index] += velocity; }
+
+	// a direction relative to the emit direction, in the target's model space (invented)
+	NiPoint3				GetModelDirection( const NiPoint3 &direction ) const { return modelEmitDirection * direction; }
+
 	static const NiRTTI		rtti;
 
 protected:

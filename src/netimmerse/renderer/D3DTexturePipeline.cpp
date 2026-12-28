@@ -11,34 +11,37 @@
 #include "D3DTextureManager.h"
 #include "NiRawImageData.h"
 #include "NiTextureEffect.h"
+// retail's run registers NiFogProperty (0x7D0F40)
+#include "NiFogProperty.h"
+#include "NiTextureProperty.h"
 #include "NiDDImage.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007d0e50 _$E223
+// FUNCTION: STBC 0x007d0e50 _$E189
 // FUNCTION: STBC 0x007cfcd0 _$E17
 // FUNCTION: STBC 0x007cfcf0 _$E15
 // FUNCTION: STBC 0x007cfd00 _$E23
 // FUNCTION: STBC 0x007cfd20 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007d0720 _$E37
-// FUNCTION: STBC 0x007d0890 _$E66
-// FUNCTION: STBC 0x007d0da0 _$E70
-// FUNCTION: STBC 0x007d0db0 _$E74
-// FUNCTION: STBC 0x007d0dc0 _$E78
-// FUNCTION: STBC 0x007d0dd0 _$E83
-// FUNCTION: STBC 0x007d0de0 _$E100
-// FUNCTION: STBC 0x007d0df0 _$E109
-// FUNCTION: STBC 0x007d0e00 _$E44
-// FUNCTION: STBC 0x007d0e10 _$E57
-// FUNCTION: STBC 0x007d0e40 _$E124
-// FUNCTION: STBC 0x007d0e70 _$E129
-// FUNCTION: STBC 0x007d0e80 _$E196
-// FUNCTION: STBC 0x007d0e90 _$E95
-// FUNCTION: STBC 0x007d0ea0 _$E105
-// FUNCTION: STBC 0x007d0ed0 _$E216
-// FUNCTION: STBC 0x007d0f40 _$E148
-// FUNCTION: STBC 0x007d0f50 _$E169
+// FUNCTION: STBC 0x007d0720 _$E53
+// FUNCTION: STBC 0x007d0890 _$E57
+// FUNCTION: STBC 0x007d0da0 _$E61
+// FUNCTION: STBC 0x007d0db0 _$E65
+// FUNCTION: STBC 0x007d0dc0 _$E69
+// FUNCTION: STBC 0x007d0dd0 _$E74
+// FUNCTION: STBC 0x007d0de0 _$E79
+// FUNCTION: STBC 0x007d0df0 _$E83
+// FUNCTION: STBC 0x007d0e00 _$E90
+// FUNCTION: STBC 0x007d0e10 _$E103
+// FUNCTION: STBC 0x007d0e40 _$E125
+// FUNCTION: STBC 0x007d0e70 _$E130
+// FUNCTION: STBC 0x007d0e80 _$E137
+// FUNCTION: STBC 0x007d0e90 _$E149
+// FUNCTION: STBC 0x007d0ea0 _$E154
+// FUNCTION: STBC 0x007d0ed0 _$E168
+// FUNCTION: STBC 0x007d0f40 _$E177
+// FUNCTION: STBC 0x007d0f50 _$E182
 
 /*
 ================
@@ -53,7 +56,7 @@ description.
 // FUNCTION: STBC 0x7CBE60
 D3DTexturePipeline::D3DTexturePipeline( IDirect3DDevice7 *device_, const D3DDEVICEDESC7 &deviceDesc_,
 											D3DRenderState *renderState_, D3DTextureManager *textureManager_ ) {
-	int i;
+	unsigned int i;
 
 	device = device_;
 	device->AddRef();
@@ -125,11 +128,12 @@ D3DTexturePipeline::D3DTexturePipeline( IDirect3DDevice7 *device_, const D3DDEVI
 
 	NiPointer<NiRawImageData> raw = new NiRawImageData( NiRawImageData::FORMAT_RGB, 2, 1 );
 	unsigned char *pixels = raw->GetPixels();
-	pixels[3] = pixels[4] = pixels[5] = 0xFF;
 	pixels[0] = pixels[1] = pixels[2] = 0;
+	pixels[3] = pixels[4] = pixels[5] = 0xFF;
 	clipperImage = (NiDDImage *)NiImage::Create( raw, 0, 7, 2 );
 
 	unsigned int texture = textureManager->GetTextureFormat( clipperImage );
+	assert( texture != 7 );
 	for ( i = 0; i < 8; i++ ) {
 		lightClippers[i].image = clipperImage;
 		lightClippers[i].textureFormat = texture;
@@ -163,10 +167,12 @@ D3DTexturePipeline::D3DTexturePipeline( IDirect3DDevice7 *device_, const D3DDEVI
 	clippedShadowCount = 0;
 
 	textureTransformFlags = D3DTTFF_COUNT2;
-	deviceDesc = deviceDesc_;
+	memcpy( &deviceDesc, &deviceDesc_, sizeof( deviceDesc ) );
 	flags = 0;
 	stageLimit = 8;
-	memset( texturesPerPass, 0, sizeof( texturesPerPass ) );
+	for ( i = 0; i < 8; i++ ) {
+		texturesPerPass[i] = 0;
+	}
 	currentPass = 0;
 	passCount = 0;
 	cameraRotate = NiMatrix3::IDENTITY;
@@ -648,7 +654,7 @@ bool D3DTexturePipeline::UpdatePipeline( const NiPropertyState &state, const NiD
 	NiMultiTextureProperty *maps = multiTexture;
 	NiImage *image = texture->GetImage();
 	applyMode = mode->GetApplyMode();
-	bool vertexColor = mode->GetApplyMode() != NiTextureModeProperty::APPLY_REPLACE;
+	bool vertexColor = mode->GetApplyMode() ? true : false;
 	D3DTexturePipeline::TextureSettings *baseStage = InitStaticPipelineTexture( (NiDDImage *)image, mode->GetClampMode(), mode->GetFilterMode(),
 		BLEND_MULTIPLY, 0, texture );
 	stageCount = 0;
@@ -659,16 +665,19 @@ bool D3DTexturePipeline::UpdatePipeline( const NiPropertyState &state, const NiD
 		D3DTexturePipeline::TextureSettings *detailStage = NULL;
 		D3DTexturePipeline::TextureSettings *glowStage = NULL;
 		D3DTexturePipeline::TextureSettings *glowAlphaStage = NULL;
+		NiMultiTextureProperty::Map *dark;
 		NiMultiTextureProperty::Map *gloss;
 		NiMultiTextureProperty::Map *glow;
+		NiMultiTextureProperty::Map *glowAlpha;
+		NiMultiTextureProperty::Map *detail;
 		unsigned int decals;
 		if ( textureSets ) {
 			decals = maps->GetDecalMapCount();
-			NiMultiTextureProperty::Map *dark = maps->GetDarkMap();
+			dark = maps->GetDarkMap();
 			gloss = maps->GetGlossMap();
 			glow = maps->GetGlowMap();
-			NiMultiTextureProperty::Map *glowAlpha = maps->GetGlowAlphaMap();
-			NiMultiTextureProperty::Map *detail = maps->GetDetailMap();
+			glowAlpha = maps->GetGlowAlphaMap();
+			detail = maps->GetDetailMap();
 			if ( detail ) {
 				unsigned int texCoord = detail->GetTextureIndex();
 				detailStage = InitStaticPipelineTexture( (NiDDImage *)detail->GetImage(), detail->GetClampMode(), detail->GetFilterMode(), 4,
@@ -691,38 +700,15 @@ bool D3DTexturePipeline::UpdatePipeline( const NiPropertyState &state, const NiD
 			}
 		} else {
 			decals = 0;
+			dark = NULL;
 			gloss = NULL;
 			glow = NULL;
+			glowAlpha = NULL;
+			detail = NULL;
 		}
 
 		stageCount = 0;
-		if ( !projectedLightCount && !clippedLightCount ) {
-			if ( glowAlphaStage ) {
-				AddTextureToPipeline( darkStage );
-				unsigned int added = AddTexturePairToPipelineConditional( baseStage, glowAlphaStage, true );
-				if ( !added ) {
-					AddTexturePairToPipelineConditional( &emptyStage, glowAlphaStage, false );
-				} else if ( added & 1 ) {
-					baseStage->vertexColor = vertexColor;
-				}
-			} else if ( detailStage ) {
-				AddTextureToPipeline( darkStage );
-				if ( !AddTexturePairToPipelineConditional( baseStage, detailStage, true ) ) {
-					AddTextureToPipeline( &emptyStage );
-				} else {
-					baseStage->vertexColor = vertexColor;
-				}
-			} else {
-				unsigned int added = AddTexturePairToPipelineConditional( baseStage, darkStage, false );
-				if ( added & 1 ) {
-					baseStage->vertexColor = vertexColor;
-				} else if ( added == 2 ) {
-					darkStage->vertexColor = vertexColor;
-				} else {
-					AddTextureToPipeline( &emptyStage );
-				}
-			}
-		} else {
+		if ( projectedLightCount || clippedLightCount ) {
 			stageLimit = 7;
 			if ( projectedLightCount ) {
 				i = 0;
@@ -751,6 +737,30 @@ bool D3DTexturePipeline::UpdatePipeline( const NiPropertyState &state, const NiD
 				AddTextureToPipeline( &emptyStage );
 			} else {
 				baseStage->vertexColor = vertexColor;
+			}
+		} else if ( glowAlphaStage ) {
+			AddTextureToPipeline( darkStage );
+			unsigned int added = AddTexturePairToPipelineConditional( baseStage, glowAlphaStage, true );
+			if ( !added ) {
+				AddTexturePairToPipelineConditional( &emptyStage, glowAlphaStage, false );
+			} else if ( added & 1 ) {
+				baseStage->vertexColor = vertexColor;
+			}
+		} else if ( detailStage ) {
+			AddTextureToPipeline( darkStage );
+			if ( !AddTexturePairToPipelineConditional( baseStage, detailStage, true ) ) {
+				AddTextureToPipeline( &emptyStage );
+			} else {
+				baseStage->vertexColor = vertexColor;
+			}
+		} else {
+			unsigned int added = AddTexturePairToPipelineConditional( baseStage, darkStage, false );
+			if ( added & 1 ) {
+				baseStage->vertexColor = vertexColor;
+			} else if ( added == 2 ) {
+				darkStage->vertexColor = vertexColor;
+			} else {
+				AddTextureToPipeline( &emptyStage );
 			}
 		}
 
@@ -822,7 +832,7 @@ bool D3DTexturePipeline::UpdatePipeline( const NiPropertyState &state, const NiD
 	passCount = currentPass;
 	nextStage = 0;
 	currentPass = 0;
-	return passCount > 1 && result ? true : false;
+	return ( passCount > 1 && result ) ? true : false;
 }
 
 /*
@@ -847,10 +857,10 @@ bool D3DTexturePipeline::SetupRenderingPass() {
 		ConfigureStage1( pipelineStages[nextStage + 1]->blend );
 		LoadTwoTextures( nextStage, nextStage + 1 );
 		if ( IsFlagSet( VERTEX_COLOR_LAST ) ) {
-			ConfigureStage0( 0, stageStates[0].texture != NULL, vertexColor );
+			ConfigureStage0( NiTextureModeProperty::APPLY_REPLACE, stageStates[0].texture ? true : false, vertexColor );
 			ConfigureStage2( applyMode, vertexColor );
 		} else {
-			ConfigureStage0( applyMode, stageStates[0].texture != NULL, vertexColor );
+			ConfigureStage0( applyMode, stageStates[0].texture ? true : false, vertexColor );
 		}
 		nextStage += 2;
 	} else {
@@ -858,14 +868,14 @@ bool D3DTexturePipeline::SetupRenderingPass() {
 		ConfigureMultipass();
 		bool vertexColor = pipelineStages[nextStage]->vertexColor;
 		LoadSingleTexture( nextStage );
-		ConfigureStage0( applyMode, stageStates[0].texture != NULL, vertexColor );
+		ConfigureStage0( applyMode, stageStates[0].texture ? true : false, vertexColor );
 		nextStage++;
 	}
 	currentPass++;
-	if ( nextStage < stageCount ) {
-		return true;
+	if ( nextStage >= stageCount ) {
+		return false;
 	}
-	return false;
+	return true;
 }
 
 /*
@@ -1255,8 +1265,8 @@ bool D3DTexturePipeline::ValidateMultitexturing( bool test ) {
 		IDirectDrawSurface7 *textures0[8];
 		IDirectDrawSurface7 *textures1[8];
 		for ( format = 0; format < 7; format++ ) {
-			textures0[format] = textureManager->CreateTestTexture( format, memory0 );
-			textures1[format] = textureManager->CreateTestTexture( format, memory1 );
+			textures0[format] = textureManager->CreateTestTexture( (NiImage::TexFormat)format, memory0 );
+			textures1[format] = textureManager->CreateTestTexture( (NiImage::TexFormat)format, memory1 );
 		}
 		textures0[7] = NULL;
 		textures1[7] = NULL;
@@ -1286,8 +1296,7 @@ bool D3DTexturePipeline::ValidateMultitexturing( bool test ) {
 				ConfigureStage1( mode );
 				for ( i = 0; i < 8; i++ ) {
 					for ( j = 0; j < 8; j++ ) {
-						// the original tests stage 0's texture of the second
-						// format, then sets stage 1's
+						// BUG: tests stage 0's texture of the second format, then sets stage 1's
 						if ( textures0[i] && textures0[j] ) {
 							device->SetTexture( 0, textures0[i] );
 							device->SetTexture( 1, textures1[j] );
@@ -1296,7 +1305,7 @@ bool D3DTexturePipeline::ValidateMultitexturing( bool test ) {
 							continue;
 						}
 						// LINEAGE: unused: the SDK's debug NetImmerse 3.1 (AnimOnly.exe 0x5279AC) computes it too
-						bool alphaFormat = ( i == 4 || i == 3 || i == 5 );		// (name invented)
+						bool alphaFormat = ( i == 4 || i == 3 || i == 5 ) ? true : false;		// (name invented)
 						if ( IsFlagSet( VERTEX_COLOR_LAST ) ) {
 							ConfigureStage2( NiTextureModeProperty::APPLY_MODULATE, true );
 							ConfigureStage0( NiTextureModeProperty::APPLY_REPLACE, true, true );
@@ -1363,31 +1372,33 @@ bool D3DTexturePipeline::ValidateMultitexturing( bool test ) {
 			break;
 		}
 
+		// the order of the vertex color kept (name invented)
+		unsigned int best;
 		if ( singlePass[0] > singlePass[1] ) {
-			order = 0;
+			best = 0;
 			ClearFlag( VERTEX_COLOR_LAST );
 			NiD3DRender::Message( "(Creation): Device supports more single-pass vertex-first than vertex-last modes" );
 		} else if ( singlePass[0] == singlePass[1] ) {
-			order = 0;
+			best = 0;
 			ClearFlag( VERTEX_COLOR_LAST );
 			NiD3DRender::Message( "(Creation): Device supports an equal number ofsingle-pass vertex-first and vertex-last modes" );
 		} else if ( !singlePass[0] && !singlePass[1] ) {
-			order = 0;
+			best = 0;
 			ClearFlag( VERTEX_COLOR_LAST );
 			NiD3DRender::Message( "(Creation): Device supports no single-pass modes" );
 		} else {
-			order = 1;
+			best = 1;
 			SetFlag( VERTEX_COLOR_LAST );
 			NiD3DRender::Message( "(Creation): Device supports more single-pass vertex-last than vertex-first modes" );
 		}
-		memcpy( multiTexturePasses, modes[order], sizeof( multiTexturePasses ) );
+		memcpy( multiTexturePasses, modes[best], sizeof( multiTexturePasses ) );
 
 		char message[256];
-		sprintf( message, "(Creation): Number of available single-pass multitexture modes: %u", singlePass[order] );
+		sprintf( message, "(Creation): Number of available single-pass multitexture modes: %u", singlePass[best] );
 		NiD3DRender::Message( message );
-		sprintf( message, "(Creation): Number of available multi-pass multitexture modes: %u", multiPass[order] );
+		sprintf( message, "(Creation): Number of available multi-pass multitexture modes: %u", multiPass[best] );
 		NiD3DRender::Message( message );
-		sprintf( message, "(Creation): Number of available invalid multitexture modes: %u", invalid[order] );
+		sprintf( message, "(Creation): Number of available invalid multitexture modes: %u", invalid[best] );
 		NiD3DRender::Message( message );
 
 		if ( textures0[1] && textures1[1] ) {
@@ -1540,19 +1551,24 @@ trilinear filtering the modes that blend mipmaps take the nearest one.
 */
 // FUNCTION: STBC 0x7CF7D0
 void D3DTexturePipeline::ApplyFiltering( bool mipmapped, bool trilinear, unsigned int stage, unsigned int index ) {
-	unsigned int filterMode = pipelineStages[index]->filterMode;
+	unsigned int stageFilter = pipelineStages[index]->filterMode;	// (name invented)
+	unsigned int filterMode;
 	if ( mipmapped ) {
-		if ( !trilinear ) {
-			if ( filterMode == NiTextureModeProperty::FILTER_TRILERP ) {
-				filterMode = NiTextureModeProperty::FILTER_BILERP_MIPNEAREST;
-			} else if ( filterMode == NiTextureModeProperty::FILTER_NEAREST_MIPLERP ) {
-				filterMode = NiTextureModeProperty::FILTER_NEAREST_MIPNEAREST;
-			}
+		if ( trilinear ) {
+			filterMode = stageFilter;
+		} else if ( stageFilter == NiTextureModeProperty::FILTER_TRILERP ) {
+			filterMode = NiTextureModeProperty::FILTER_BILERP_MIPNEAREST;
+		} else if ( stageFilter == NiTextureModeProperty::FILTER_NEAREST_MIPLERP ) {
+			filterMode = NiTextureModeProperty::FILTER_NEAREST_MIPNEAREST;
+		} else {
+			filterMode = stageFilter;
 		}
-	} else if ( filterMode == NiTextureModeProperty::FILTER_NEAREST_MIPNEAREST || filterMode == NiTextureModeProperty::FILTER_NEAREST_MIPLERP ) {
+	} else if ( stageFilter == NiTextureModeProperty::FILTER_NEAREST_MIPNEAREST || stageFilter == NiTextureModeProperty::FILTER_NEAREST_MIPLERP ) {
 		filterMode = NiTextureModeProperty::FILTER_NEAREST;
-	} else if ( filterMode == NiTextureModeProperty::FILTER_BILERP_MIPNEAREST || filterMode == NiTextureModeProperty::FILTER_TRILERP ) {
+	} else if ( stageFilter == NiTextureModeProperty::FILTER_BILERP_MIPNEAREST || stageFilter == NiTextureModeProperty::FILTER_TRILERP ) {
 		filterMode = NiTextureModeProperty::FILTER_BILERP;
+	} else {
+		filterMode = stageFilter;
 	}
 
 	if ( stageStates[stage].filterMode != filterMode ) {
@@ -1579,7 +1595,7 @@ bool D3DTexturePipeline::PushProjectedTexture( const NiTextureEffect *effect, D3
 	if ( !effect->GetSwitch() ) {
 		return false;
 	}
-	NiImage *image = effect->GetEffectTexture();
+	NiDDImage *image = static_cast<NiDDImage *>( effect->GetEffectTexture() );
 	if ( !image ) {
 		return false;
 	}
@@ -1589,11 +1605,13 @@ bool D3DTexturePipeline::PushProjectedTexture( const NiTextureEffect *effect, D3
 	}
 
 	stage->texCoordIndex = 1;
-	( this->*coordGenFunctions[effect->GetTextureCoordGen()] )( effect->GetWorldProjectionMatrix(), effect->GetWorldProjectionTranslation(), stage );
+	const NiMatrix3 &rotate = effect->GetWorldProjectionMatrix();
+	const NiPoint3 &translate = effect->GetWorldProjectionTranslation();
+	( this->*coordGenFunctions[effect->GetTextureCoordGen()] )( rotate, translate, stage );
 	effectStageCount++;
-	stage->image = (NiDDImage *)image;
-	stage->source = effect;
+	stage->image = image;
 	stage->textureFormat = texture;
+	stage->source = effect;
 	stage->vertexColor = false;
 	SetFiltering( effect->GetTextureFilter(), stage );
 	SetClamping( effect->GetTextureClamp(), stage );
@@ -1613,13 +1631,16 @@ half texel row in front of it.
 bool D3DTexturePipeline::PushLightClipper( const NiTextureEffect *effect ) {
 	D3DTexturePipeline::TextureSettings *stage = &lightClippers[clippedLightCount];
 	const NiPlane &plane = effect->GetWorldClippingPlane();
-	NiPoint3 normal = plane.GetNormal();
+	float x = plane.GetNormal().x;
+	float y = plane.GetNormal().y;
+	float z = plane.GetNormal().z;
 	float constant = plane.GetConstant();
 
-	stage->transform._11 = cameraRotate.GetEntry( 0, 0 ) * normal.x + cameraRotate.GetEntry( 1, 0 ) * normal.y + cameraRotate.GetEntry( 2, 0 ) * normal.z;
-	stage->transform._21 = cameraRotate.GetEntry( 0, 1 ) * normal.x + cameraRotate.GetEntry( 1, 1 ) * normal.y + cameraRotate.GetEntry( 2, 1 ) * normal.z;
-	stage->transform._31 = cameraRotate.GetEntry( 0, 2 ) * normal.x + cameraRotate.GetEntry( 1, 2 ) * normal.y + cameraRotate.GetEntry( 2, 2 ) * normal.z;
-	stage->transform._41 = normal.x * cameraTranslate.x + normal.y * cameraTranslate.y + normal.z * cameraTranslate.z + 0.5f - constant;
+	D3DMATRIX &transform = stage->transform;
+	transform._11 = cameraRotate.GetEntry( 0, 0 ) * x + cameraRotate.GetEntry( 1, 0 ) * y + cameraRotate.GetEntry( 2, 0 ) * z;
+	transform._21 = cameraRotate.GetEntry( 0, 1 ) * x + cameraRotate.GetEntry( 1, 1 ) * y + cameraRotate.GetEntry( 2, 1 ) * z;
+	transform._31 = cameraRotate.GetEntry( 0, 2 ) * x + cameraRotate.GetEntry( 1, 2 ) * y + cameraRotate.GetEntry( 2, 2 ) * z;
+	transform._41 = 0.5f + x * cameraTranslate.x + y * cameraTranslate.y + z * cameraTranslate.z - constant;
 	effectStageCount++;
 	stage->source = effect;
 	return true;
@@ -1637,13 +1658,16 @@ the other way.
 bool D3DTexturePipeline::PushShadowClipper( const NiTextureEffect *effect ) {
 	D3DTexturePipeline::TextureSettings *stage = &shadowClippers[clippedShadowCount];
 	const NiPlane &plane = effect->GetWorldClippingPlane();
-	NiPoint3 normal = -plane.GetNormal();
+	float x = -plane.GetNormal().x;
+	float y = -plane.GetNormal().y;
+	float z = -plane.GetNormal().z;
 	float constant = -plane.GetConstant();
 
-	stage->transform._11 = cameraRotate.GetEntry( 0, 0 ) * normal.x + cameraRotate.GetEntry( 1, 0 ) * normal.y + cameraRotate.GetEntry( 2, 0 ) * normal.z;
-	stage->transform._21 = cameraRotate.GetEntry( 0, 1 ) * normal.x + cameraRotate.GetEntry( 1, 1 ) * normal.y + cameraRotate.GetEntry( 2, 1 ) * normal.z;
-	stage->transform._31 = cameraRotate.GetEntry( 0, 2 ) * normal.x + cameraRotate.GetEntry( 1, 2 ) * normal.y + cameraRotate.GetEntry( 2, 2 ) * normal.z;
-	stage->transform._41 = normal.x * cameraTranslate.x + normal.y * cameraTranslate.y + normal.z * cameraTranslate.z + 0.5f - constant;
+	D3DMATRIX &transform = stage->transform;
+	transform._11 = cameraRotate.GetEntry( 0, 0 ) * x + cameraRotate.GetEntry( 1, 0 ) * y + cameraRotate.GetEntry( 2, 0 ) * z;
+	transform._21 = cameraRotate.GetEntry( 0, 1 ) * x + cameraRotate.GetEntry( 1, 1 ) * y + cameraRotate.GetEntry( 2, 1 ) * z;
+	transform._31 = cameraRotate.GetEntry( 0, 2 ) * x + cameraRotate.GetEntry( 1, 2 ) * y + cameraRotate.GetEntry( 2, 2 ) * z;
+	transform._41 = 0.5f + x * cameraTranslate.x + y * cameraTranslate.y + z * cameraTranslate.z - constant;
 	effectStageCount++;
 	stage->source = effect;
 	return true;
@@ -1664,13 +1688,7 @@ void D3DTexturePipeline::UpdateProjectedTextures( const NiDynamicEffectState *ef
 		return;
 	}
 
-	projectedLightCount = 0;
-	clippedLightCount = 0;
-	projectedShadowCount = 0;
-	clippedShadowCount = 0;
-	hasEnvironmentMap = false;
-	hasFogMap = false;
-	effectStageCount = 0;
+	ClearProjectedTextures();
 	if ( !effects ) {
 		return;
 	}
@@ -1702,11 +1720,13 @@ void D3DTexturePipeline::UpdateProjectedTextures( const NiDynamicEffectState *ef
 		}
 	}
 
-	if ( effects->GetEnvironmentMap() ) {
-		hasEnvironmentMap = PushProjectedTexture( effects->GetEnvironmentMap(), &environmentMap );
+	NiTextureEffect *map = effects->GetEnvironmentMap();
+	if ( map ) {
+		hasEnvironmentMap = PushProjectedTexture( map, &environmentMap );
 	}
-	if ( effects->GetFogMap() ) {
-		hasFogMap = PushProjectedTexture( effects->GetFogMap(), &fogMap );
+	map = effects->GetFogMap();
+	if ( map ) {
+		hasFogMap = PushProjectedTexture( map, &fogMap );
 	}
 }
 
@@ -1739,40 +1759,78 @@ texture wrapping of the first two coordinate sets cleared.
 */
 // FUNCTION: STBC 0x7CFD60
 void D3DTexturePipeline::InitPipeline() {
-	stageStates[0].Set( D3DTOP_SELECTARG1, D3DTA_TEXTURE, D3DTA_DIFFUSE, D3DTOP_SELECTARG1, D3DTA_TEXTURE, D3DTA_DIFFUSE, 0 );
-	stageStates[1].Set( D3DTOP_DISABLE, D3DTA_TEXTURE, D3DTA_CURRENT, D3DTOP_DISABLE, D3DTA_TEXTURE, D3DTA_CURRENT, 1 );
-	stageStates[2].Set( D3DTOP_DISABLE, D3DTA_CURRENT, D3DTA_DIFFUSE, D3DTOP_DISABLE, D3DTA_CURRENT, D3DTA_DIFFUSE, 0 );
+	DeviceStage &stage0 = stageStates[0];
+	stage0.colorOp = D3DTOP_SELECTARG1;
+	stage0.colorArg1 = D3DTA_TEXTURE;
+	stage0.colorArg2 = D3DTA_DIFFUSE;
+	stage0.alphaOp = D3DTOP_SELECTARG1;
+	stage0.alphaArg1 = D3DTA_TEXTURE;
+	stage0.alphaArg2 = D3DTA_DIFFUSE;
+	stage0.texture = NULL;
+	stage0.texCoordIndex = 0;
+	stage0.addressU = D3DTADDRESS_WRAP;
+	stage0.addressV = D3DTADDRESS_WRAP;
+	stage0.filterMode = 0;
+	stage0.transformMode = 0;
 
-	device->SetTextureStageState( 0, D3DTSS_COLOROP, stageStates[0].colorOp );
-	device->SetTextureStageState( 0, D3DTSS_COLORARG1, stageStates[0].colorArg1 );
-	device->SetTextureStageState( 0, D3DTSS_COLORARG2, stageStates[0].colorArg2 );
-	device->SetTextureStageState( 0, D3DTSS_ALPHAOP, stageStates[0].alphaOp );
-	device->SetTextureStageState( 0, D3DTSS_ALPHAARG1, stageStates[0].alphaArg1 );
-	device->SetTextureStageState( 0, D3DTSS_ALPHAARG2, stageStates[0].alphaArg2 );
-	device->SetTextureStageState( 0, D3DTSS_TEXCOORDINDEX, stageStates[0].texCoordIndex );
-	device->SetTextureStageState( 0, D3DTSS_ADDRESS, stageStates[0].addressU );
-	device->SetTextureStageState( 0, D3DTSS_MAGFILTER, filterModes[stageStates[0].filterMode][1] );
-	device->SetTextureStageState( 0, D3DTSS_MINFILTER, filterModes[stageStates[0].filterMode][0] );
-	device->SetTextureStageState( 0, D3DTSS_MIPFILTER, filterModes[stageStates[0].filterMode][2] );
+	DeviceStage &stage1 = stageStates[1];
+	stage1.colorOp = D3DTOP_DISABLE;
+	stage1.colorArg1 = D3DTA_TEXTURE;
+	stage1.colorArg2 = D3DTA_CURRENT;
+	stage1.alphaOp = D3DTOP_DISABLE;
+	stage1.alphaArg1 = D3DTA_TEXTURE;
+	stage1.alphaArg2 = D3DTA_CURRENT;
+	stage1.texture = NULL;
+	stage1.texCoordIndex = 1;
+	stage1.addressU = D3DTADDRESS_WRAP;
+	stage1.addressV = D3DTADDRESS_WRAP;
+	stage1.filterMode = 0;
+	stage1.transformMode = 0;
 
-	device->SetTextureStageState( 1, D3DTSS_COLOROP, stageStates[1].colorOp );
-	device->SetTextureStageState( 1, D3DTSS_COLORARG1, stageStates[1].colorArg1 );
-	device->SetTextureStageState( 1, D3DTSS_COLORARG2, stageStates[1].colorArg2 );
-	device->SetTextureStageState( 1, D3DTSS_ALPHAOP, stageStates[1].alphaOp );
-	device->SetTextureStageState( 1, D3DTSS_ALPHAARG1, stageStates[1].alphaArg1 );
-	device->SetTextureStageState( 1, D3DTSS_ALPHAARG2, stageStates[1].alphaArg2 );
-	device->SetTextureStageState( 1, D3DTSS_TEXCOORDINDEX, stageStates[1].texCoordIndex );
-	device->SetTextureStageState( 1, D3DTSS_ADDRESS, stageStates[1].addressU );
-	device->SetTextureStageState( 1, D3DTSS_MAGFILTER, filterModes[stageStates[1].filterMode][1] );
-	device->SetTextureStageState( 1, D3DTSS_MINFILTER, filterModes[stageStates[1].filterMode][0] );
-	device->SetTextureStageState( 1, D3DTSS_MIPFILTER, filterModes[stageStates[1].filterMode][2] );
+	DeviceStage &stage2 = stageStates[2];
+	stage2.colorOp = D3DTOP_DISABLE;
+	stage2.colorArg1 = D3DTA_CURRENT;
+	stage2.colorArg2 = D3DTA_DIFFUSE;
+	stage2.alphaOp = D3DTOP_DISABLE;
+	stage2.alphaArg1 = D3DTA_CURRENT;
+	stage2.alphaArg2 = D3DTA_DIFFUSE;
+	stage2.texture = NULL;
+	stage2.texCoordIndex = 0;
+	stage2.addressU = D3DTADDRESS_WRAP;
+	stage2.addressV = D3DTADDRESS_WRAP;
+	stage2.filterMode = 0;
+	stage2.transformMode = 0;
 
-	device->SetTextureStageState( 2, D3DTSS_COLOROP, stageStates[2].colorOp );
-	device->SetTextureStageState( 2, D3DTSS_COLORARG1, stageStates[2].colorArg1 );
-	device->SetTextureStageState( 2, D3DTSS_COLORARG2, stageStates[2].colorArg2 );
-	device->SetTextureStageState( 2, D3DTSS_ALPHAOP, stageStates[2].alphaOp );
-	device->SetTextureStageState( 2, D3DTSS_ALPHAARG1, stageStates[2].alphaArg1 );
-	device->SetTextureStageState( 2, D3DTSS_ALPHAARG2, stageStates[2].alphaArg2 );
+	device->SetTextureStageState( 0, D3DTSS_COLOROP, stage0.colorOp );
+	device->SetTextureStageState( 0, D3DTSS_COLORARG1, stage0.colorArg1 );
+	device->SetTextureStageState( 0, D3DTSS_COLORARG2, stage0.colorArg2 );
+	device->SetTextureStageState( 0, D3DTSS_ALPHAOP, stage0.alphaOp );
+	device->SetTextureStageState( 0, D3DTSS_ALPHAARG1, stage0.alphaArg1 );
+	device->SetTextureStageState( 0, D3DTSS_ALPHAARG2, stage0.alphaArg2 );
+	device->SetTextureStageState( 0, D3DTSS_TEXCOORDINDEX, stage0.texCoordIndex );
+	device->SetTextureStageState( 0, D3DTSS_ADDRESS, stage0.addressU );
+	device->SetTextureStageState( 0, D3DTSS_MAGFILTER, filterModes[stage0.filterMode][1] );
+	device->SetTextureStageState( 0, D3DTSS_MINFILTER, filterModes[stage0.filterMode][0] );
+	device->SetTextureStageState( 0, D3DTSS_MIPFILTER, filterModes[stage0.filterMode][2] );
+
+	device->SetTextureStageState( 1, D3DTSS_COLOROP, stage1.colorOp );
+	device->SetTextureStageState( 1, D3DTSS_COLORARG1, stage1.colorArg1 );
+	device->SetTextureStageState( 1, D3DTSS_COLORARG2, stage1.colorArg2 );
+	device->SetTextureStageState( 1, D3DTSS_ALPHAOP, stage1.alphaOp );
+	device->SetTextureStageState( 1, D3DTSS_ALPHAARG1, stage1.alphaArg1 );
+	device->SetTextureStageState( 1, D3DTSS_ALPHAARG2, stage1.alphaArg2 );
+	device->SetTextureStageState( 1, D3DTSS_TEXCOORDINDEX, stage1.texCoordIndex );
+	device->SetTextureStageState( 1, D3DTSS_ADDRESS, stage1.addressU );
+	device->SetTextureStageState( 1, D3DTSS_MAGFILTER, filterModes[stage1.filterMode][1] );
+	device->SetTextureStageState( 1, D3DTSS_MINFILTER, filterModes[stage1.filterMode][0] );
+	device->SetTextureStageState( 1, D3DTSS_MIPFILTER, filterModes[stage1.filterMode][2] );
+
+	device->SetTextureStageState( 2, D3DTSS_COLOROP, stage2.colorOp );
+	device->SetTextureStageState( 2, D3DTSS_COLORARG1, stage2.colorArg1 );
+	device->SetTextureStageState( 2, D3DTSS_COLORARG2, stage2.colorArg2 );
+	device->SetTextureStageState( 2, D3DTSS_ALPHAOP, stage2.alphaOp );
+	device->SetTextureStageState( 2, D3DTSS_ALPHAARG1, stage2.alphaArg1 );
+	device->SetTextureStageState( 2, D3DTSS_ALPHAARG2, stage2.alphaArg2 );
 
 	device->SetTextureStageState( 3, D3DTSS_COLOROP, D3DTOP_DISABLE );
 	device->SetTextureStageState( 3, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
@@ -1860,9 +1918,7 @@ void D3DTexturePipeline::UpdateCameraTransforms( const NiPoint3 &direction, cons
 	cameraRotate.SetCol( 0, right.x, right.y, right.z );
 	cameraRotate.SetCol( 1, up.x, up.y, up.z );
 	cameraRotate.SetCol( 2, direction.x, direction.y, direction.z );
-	cameraTranslate.x = x;
-	cameraTranslate.y = y;
-	cameraTranslate.z = z;
+	cameraTranslate = NiPoint3( x, y, z );
 }
 
 /*
@@ -1876,9 +1932,9 @@ cameraTranslate).
 */
 // FUNCTION: STBC 0x7D03A0
 void D3DTexturePipeline::PackWorldParallelEffect( const NiMatrix3 &rotate, const NiPoint3 &translate, D3DTexturePipeline::TextureSettings *stage ) {
-	D3DMATRIX &transform = stage->transform;
 	stage->texCoordIndex = D3DTSS_TCI_CAMERASPACEPOSITION;
 	stage->projected = false;
+	D3DMATRIX &transform = stage->transform;
 	transform._11 = rotate.GetEntry( 0, 0 ) * cameraRotate.GetEntry( 0, 0 ) + rotate.GetEntry( 0, 1 ) * cameraRotate.GetEntry( 1, 0 )
 		+ rotate.GetEntry( 0, 2 ) * cameraRotate.GetEntry( 2, 0 );
 	transform._21 = rotate.GetEntry( 0, 0 ) * cameraRotate.GetEntry( 0, 1 ) + rotate.GetEntry( 0, 1 ) * cameraRotate.GetEntry( 1, 1 )
@@ -1897,11 +1953,11 @@ void D3DTexturePipeline::PackWorldParallelEffect( const NiMatrix3 &rotate, const
 		+ rotate.GetEntry( 2, 2 ) * cameraRotate.GetEntry( 2, 1 );
 	transform._33 = rotate.GetEntry( 2, 0 ) * cameraRotate.GetEntry( 0, 2 ) + rotate.GetEntry( 2, 1 ) * cameraRotate.GetEntry( 1, 2 )
 		+ rotate.GetEntry( 2, 2 ) * cameraRotate.GetEntry( 2, 2 );
-	transform._41 = rotate.GetEntry( 0, 0 ) * cameraTranslate.x + rotate.GetEntry( 0, 1 ) * cameraTranslate.y + rotate.GetEntry( 0, 2 ) * cameraTranslate.z
+	transform._41 = rotate.GetEntry( 0, 0 ) * cameraTranslate[0] + rotate.GetEntry( 0, 1 ) * cameraTranslate[1] + rotate.GetEntry( 0, 2 ) * cameraTranslate[2]
 		+ translate.x;
-	transform._42 = rotate.GetEntry( 1, 0 ) * cameraTranslate.x + rotate.GetEntry( 1, 1 ) * cameraTranslate.y + rotate.GetEntry( 1, 2 ) * cameraTranslate.z
+	transform._42 = rotate.GetEntry( 1, 0 ) * cameraTranslate[0] + rotate.GetEntry( 1, 1 ) * cameraTranslate[1] + rotate.GetEntry( 1, 2 ) * cameraTranslate[2]
 		+ translate.y;
-	transform._43 = rotate.GetEntry( 2, 0 ) * cameraTranslate.x + rotate.GetEntry( 2, 1 ) * cameraTranslate.y + rotate.GetEntry( 2, 2 ) * cameraTranslate.z
+	transform._43 = rotate.GetEntry( 2, 0 ) * cameraTranslate[0] + rotate.GetEntry( 2, 1 ) * cameraTranslate[1] + rotate.GetEntry( 2, 2 ) * cameraTranslate[2]
 		+ translate.z;
 }
 
@@ -1914,9 +1970,9 @@ As PackWorldParallelEffect, with the stage's projected set.
 */
 // FUNCTION: STBC 0x7D0560
 void D3DTexturePipeline::PackWorldPerspectiveEffect( const NiMatrix3 &rotate, const NiPoint3 &translate, D3DTexturePipeline::TextureSettings *stage ) {
-	D3DMATRIX &transform = stage->transform;
 	stage->texCoordIndex = D3DTSS_TCI_CAMERASPACEPOSITION;
 	stage->projected = true;
+	D3DMATRIX &transform = stage->transform;
 	transform._11 = rotate.GetEntry( 0, 0 ) * cameraRotate.GetEntry( 0, 0 ) + rotate.GetEntry( 0, 1 ) * cameraRotate.GetEntry( 1, 0 )
 		+ rotate.GetEntry( 0, 2 ) * cameraRotate.GetEntry( 2, 0 );
 	transform._21 = rotate.GetEntry( 0, 0 ) * cameraRotate.GetEntry( 0, 1 ) + rotate.GetEntry( 0, 1 ) * cameraRotate.GetEntry( 1, 1 )
@@ -1935,11 +1991,11 @@ void D3DTexturePipeline::PackWorldPerspectiveEffect( const NiMatrix3 &rotate, co
 		+ rotate.GetEntry( 2, 2 ) * cameraRotate.GetEntry( 2, 1 );
 	transform._33 = rotate.GetEntry( 2, 0 ) * cameraRotate.GetEntry( 0, 2 ) + rotate.GetEntry( 2, 1 ) * cameraRotate.GetEntry( 1, 2 )
 		+ rotate.GetEntry( 2, 2 ) * cameraRotate.GetEntry( 2, 2 );
-	transform._41 = rotate.GetEntry( 0, 0 ) * cameraTranslate.x + rotate.GetEntry( 0, 1 ) * cameraTranslate.y + rotate.GetEntry( 0, 2 ) * cameraTranslate.z
+	transform._41 = rotate.GetEntry( 0, 0 ) * cameraTranslate[0] + rotate.GetEntry( 0, 1 ) * cameraTranslate[1] + rotate.GetEntry( 0, 2 ) * cameraTranslate[2]
 		+ translate.x;
-	transform._42 = rotate.GetEntry( 1, 0 ) * cameraTranslate.x + rotate.GetEntry( 1, 1 ) * cameraTranslate.y + rotate.GetEntry( 1, 2 ) * cameraTranslate.z
+	transform._42 = rotate.GetEntry( 1, 0 ) * cameraTranslate[0] + rotate.GetEntry( 1, 1 ) * cameraTranslate[1] + rotate.GetEntry( 1, 2 ) * cameraTranslate[2]
 		+ translate.y;
-	transform._43 = rotate.GetEntry( 2, 0 ) * cameraTranslate.x + rotate.GetEntry( 2, 1 ) * cameraTranslate.y + rotate.GetEntry( 2, 2 ) * cameraTranslate.z
+	transform._43 = rotate.GetEntry( 2, 0 ) * cameraTranslate[0] + rotate.GetEntry( 2, 1 ) * cameraTranslate[1] + rotate.GetEntry( 2, 2 ) * cameraTranslate[2]
 		+ translate.z;
 }
 
@@ -1954,9 +2010,9 @@ then the given translation.
 */
 // FUNCTION: STBC 0x7D0730
 void D3DTexturePipeline::PackWorldSphereEffect( const NiMatrix3 &rotate, const NiPoint3 &translate, D3DTexturePipeline::TextureSettings *stage ) {
-	D3DMATRIX &transform = stage->transform;
 	stage->texCoordIndex = D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR;
 	stage->projected = false;
+	D3DMATRIX &transform = stage->transform;
 	transform._11 = rotate.GetEntry( 0, 0 ) * cameraRotate.GetEntry( 0, 0 ) + rotate.GetEntry( 0, 1 ) * cameraRotate.GetEntry( 1, 0 )
 		+ rotate.GetEntry( 0, 2 ) * cameraRotate.GetEntry( 2, 0 );
 	transform._21 = rotate.GetEntry( 0, 0 ) * cameraRotate.GetEntry( 0, 1 ) + rotate.GetEntry( 0, 1 ) * cameraRotate.GetEntry( 1, 1 )
@@ -1992,13 +2048,13 @@ and y, scaled by a half and moved to the middle of the texture.
 void D3DTexturePipeline::PackCameraSphereEffect( const NiMatrix3 &rotate, const NiPoint3 &translate, D3DTexturePipeline::TextureSettings *stage ) {
 	stage->texCoordIndex = D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR;
 	stage->projected = false;
-	stage->transform._11 = stage->transform._12 = stage->transform._13 = stage->transform._21 = stage->transform._23
-		= stage->transform._32 = stage->transform._33 = 0.0f;
-	stage->transform._22 = 0.5f;
-	stage->transform._31 = 0.5f;
-	stage->transform._41 = 0.5f;
-	stage->transform._42 = 0.5f;
-	stage->transform._43 = 0.0f;
+	D3DMATRIX &transform = stage->transform;
+	transform._11 = transform._12 = transform._13 = transform._21 = transform._23 = transform._32 = transform._33 = 0.0f;
+	transform._22 = 0.5f;
+	transform._31 = 0.5f;
+	transform._41 = 0.5f;
+	transform._42 = 0.5f;
+	transform._43 = 0.0f;
 }
 
 /*
@@ -2011,15 +2067,15 @@ set up from it.
 */
 // FUNCTION: STBC 0x7D08E0
 bool D3DTexturePipeline::IsMapDropped( const NiMultiTextureProperty::Map *map ) {
-	if ( !map || !map->image ) {
-		return false;
-	}
-	for ( unsigned int i = 0; i < stageCount; i++ ) {
-		if ( pipelineStages[i]->source == map ) {
-			return false;
+	if ( map && map->GetImage() ) {
+		for ( unsigned int i = 0; i < stageCount; i++ ) {
+			if ( pipelineStages[i]->source == map ) {
+				return false;
+			}
 		}
+		return true;
 	}
-	return true;
+	return false;
 }
 
 /*
@@ -2035,38 +2091,42 @@ its kind.
 */
 // FUNCTION: STBC 0x7D0920
 bool D3DTexturePipeline::IsDynamicMapDropped( const NiTextureEffect *effect, bool &clipperDropped, bool &projected ) {
-	if ( !effect || !effect->GetSwitch() || !effect->GetEffectTexture() ) {
-		return false;
-	}
-	for ( unsigned int i = 0; i < stageCount; i++ ) {
-		if ( pipelineStages[i]->source == effect ) {
-			if ( effect->GetTextureCoordGen() == NiTextureEffect::WORLD_PERSPECTIVE ) {
-				projected = true;
-			}
-			if ( effect->GetClippingPlaneEnable() ) {
-				if ( i < stageCount - 1 ) {
-					D3DTexturePipeline::TextureSettings *next = pipelineStages[i + 1];
-					unsigned int j;
-					if ( effect->GetEffectType() == NiDynamicEffect::AMBIENT_LIGHT ) {
-						for ( j = 0; j < 8; j++ ) {
-							if ( &lightClippers[j] == next ) {
-								return false;
+	if ( effect && effect->GetSwitch() && effect->GetEffectTexture() ) {
+		for ( unsigned int i = 0; i < stageCount; i++ ) {
+			if ( pipelineStages[i]->source == effect ) {
+				if ( effect->GetTextureCoordGen() == NiTextureEffect::WORLD_PERSPECTIVE ) {
+					projected = true;
+				}
+				if ( effect->GetClippingPlaneEnable() ) {
+					bool dropped = true;	// (name invented)
+					if ( i < stageCount - 1 ) {
+						D3DTexturePipeline::TextureSettings *next = pipelineStages[i + 1];
+						if ( effect->GetEffectType() == NiDynamicEffect::AMBIENT_LIGHT ) {
+							for ( unsigned int j = 0; j < 8; j++ ) {
+								if ( &lightClippers[j] == next ) {
+									dropped = false;
+									break;
+								}
 							}
-						}
-					} else {
-						for ( j = 0; j < 8; j++ ) {
-							if ( &shadowClippers[j] == next ) {
-								return false;
+						} else {
+							for ( unsigned int j = 0; j < 8; j++ ) {
+								if ( &shadowClippers[j] == next ) {
+									dropped = false;
+									break;
+								}
 							}
 						}
 					}
+					if ( dropped ) {
+						clipperDropped = true;
+					}
 				}
-				clipperDropped = true;
+				return false;
 			}
-			return false;
 		}
+		return true;
 	}
-	return true;
+	return false;
 }
 
 /*
@@ -2083,6 +2143,7 @@ effect stages are cleared again for the next object.
 // FUNCTION: STBC 0x7D0A00
 unsigned int D3DTexturePipeline::ValidateRenderState( const NiPropertyState &state, const NiDynamicEffectState *effects ) {
 	NiMultiTextureProperty *multiTexture = state.GetMultiTexture();
+	NiTextureProperty *texture = state.GetTexture();	// LINEAGE: AnimOnly.exe 0x52B2C5 (D3DTexturePipeline.cpp) reads it here too, unused
 	unsigned int result = 0;
 	unsigned int i;
 
@@ -2119,13 +2180,15 @@ unsigned int D3DTexturePipeline::ValidateRenderState( const NiPropertyState &sta
 		}
 		NiDynamicEffectState::ListItem *pos = effects->GetProjLightHeadPos();
 		while ( pos ) {
-			if ( IsDynamicMapDropped( effects->GetNextProjLight( pos ), clipperDropped, projected ) ) {
+			NiTextureEffect *effect = effects->GetNextProjLight( pos );
+			if ( IsDynamicMapDropped( effect, clipperDropped, projected ) ) {
 				result |= 0x200;
 			}
 		}
 		pos = effects->GetProjShadowHeadPos();
 		while ( pos ) {
-			if ( IsDynamicMapDropped( effects->GetNextProjShadow( pos ), clipperDropped, projected ) ) {
+			NiTextureEffect *effect = effects->GetNextProjShadow( pos );
+			if ( IsDynamicMapDropped( effect, clipperDropped, projected ) ) {
 				result |= 0x400;
 			}
 		}
@@ -2172,13 +2235,7 @@ unsigned int D3DTexturePipeline::ValidateRenderState( const NiPropertyState &sta
 		result |= 0x100;
 	}
 
-	projectedLightCount = 0;
-	clippedLightCount = 0;
-	projectedShadowCount = 0;
-	clippedShadowCount = 0;
-	hasEnvironmentMap = false;
-	hasFogMap = false;
-	effectStageCount = 0;
+	ClearProjectedTextures();
 	effectState = NULL;
 	return result;
 }

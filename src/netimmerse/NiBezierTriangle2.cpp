@@ -2,35 +2,34 @@
 
 #include "NiRTLib.h"
 #include "NiStream.h"
-#include "NiTriShapeDynamicData.h"
 #include "NiBezierTriangle2.h"
 #include "NiBezierTriangle3.h"
-#include "NiBezierTriangle4.h"
+#include "NiTriShapeDynamicData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
 // FUNCTION: STBC 0x0083a4c0 _$E17
 // FUNCTION: STBC 0x0083a4e0 _$E15
 // FUNCTION: STBC 0x0083a4f0 _$E23
 // FUNCTION: STBC 0x0083a510 _$E21
-// FUNCTION: STBC 0x0083a580 _$E137
+// FUNCTION: STBC 0x0083a580 _$E149
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00838e60 _$E128
-// FUNCTION: STBC 0x00838e80 _$E125
-// FUNCTION: STBC 0x0083a5a0 _$E48
-// FUNCTION: STBC 0x0083a5b0 _$E72
-// FUNCTION: STBC 0x0083a5c0 _$E76
-// FUNCTION: STBC 0x0083a5d0 _$E80
-// FUNCTION: STBC 0x0083a5e0 _$E84
-// FUNCTION: STBC 0x0083a5f0 _$E99
-// FUNCTION: STBC 0x0083a600 _$E56
-// FUNCTION: STBC 0x0083a610 _$E60
-// FUNCTION: STBC 0x0083a620 _$E64
-// FUNCTION: STBC 0x0083a630 _$E68
-// FUNCTION: STBC 0x0083a640 _$E104
-// FUNCTION: STBC 0x0083a700 _$E110
-// FUNCTION: STBC 0x0083a750 _$E114
-// FUNCTION: STBC 0x0083a760 _$E118
+// FUNCTION: STBC 0x00838e60 _$E140
+// FUNCTION: STBC 0x00838e80 _$E137
+// FUNCTION: STBC 0x0083a5a0 _$E53
+// FUNCTION: STBC 0x0083a5b0 _$E57
+// FUNCTION: STBC 0x0083a5c0 _$E61
+// FUNCTION: STBC 0x0083a5d0 _$E65
+// FUNCTION: STBC 0x0083a5e0 _$E69
+// FUNCTION: STBC 0x0083a5f0 _$E91
+// FUNCTION: STBC 0x0083a600 _$E103
+// FUNCTION: STBC 0x0083a610 _$E107
+// FUNCTION: STBC 0x0083a620 _$E111
+// FUNCTION: STBC 0x0083a630 _$E115
+// FUNCTION: STBC 0x0083a640 _$E120
+// FUNCTION: STBC 0x0083a700 _$E126
+// FUNCTION: STBC 0x0083a750 _$E130
+// FUNCTION: STBC 0x0083a760 _$E134
 
 // DATA: STBC 0x9B30D8 ?rtti@NiBezierTriangle2@@2VNiRTTI@@B
 const NiRTTI NiBezierTriangle2::rtti( "NiBezierTriangle2", &NiBezierTriangle::rtti );

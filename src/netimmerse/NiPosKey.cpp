@@ -5,8 +5,8 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007919b0 _$E59
-// FUNCTION: STBC 0x007919d0 _$E58
+// FUNCTION: STBC 0x007919b0 _$E75
+// FUNCTION: STBC 0x007919d0 _$E74
 // FUNCTION: STBC 0x007919e0 _$E17
 // FUNCTION: STBC 0x007919f0 _$E14
 // FUNCTION: STBC 0x00791a00 _$E16
@@ -21,8 +21,8 @@
 // FUNCTION: STBC 0x00791a70 _$E41
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x007914a0 _$E52
-// FUNCTION: STBC 0x007914b0 _$E51
+// FUNCTION: STBC 0x007914a0 _$E68
+// FUNCTION: STBC 0x007914b0 _$E67
 
 // DATA: STBC 0x99FEC8 ?curvatureFunctions@NiPosKey@@2PAP6AMPAPAV1@I@ZA
 NiPosKey::CurvatureFunction NiPosKey::curvatureFunctions[NUMKEYTYPES];
@@ -83,27 +83,27 @@ went back before it.
 */
 // FUNCTION: STBC 0x7914D0
 NiPoint3 NiPosKey::GenInterp( float time, NiPosKey **keys, KeyType keyType, unsigned int numKeys, unsigned int &lastIndex ) {
-	if ( keys[0]->time >= time ) {
+	if ( keys[0]->GetTime() >= time ) {
 		lastIndex = 0;
-		return keys[0]->pos;
+		return keys[0]->GetPos();
 	}
 
 	unsigned int last = numKeys - 1;
-	if ( keys[last]->time <= time ) {
+	if ( keys[last]->GetTime() <= time ) {
 		lastIndex = last;
-		return keys[last]->pos;
+		return keys[last]->GetPos();
 	}
 
-	float lastTime = keys[lastIndex]->time;
+	float lastTime = keys[lastIndex]->GetTime();
 	if ( time < lastTime ) {
 		lastIndex = 0;
-		lastTime = keys[0]->time;
+		lastTime = keys[0]->GetTime();
 	}
 
 	unsigned int next;
 	float nextTime;
 	for ( next = lastIndex + 1; next <= last; next++ ) {
-		nextTime = keys[next]->time;
+		nextTime = keys[next]->GetTime();
 		if ( time < nextTime ) {
 			break;
 		}
@@ -112,7 +112,8 @@ NiPoint3 NiPosKey::GenInterp( float time, NiPosKey **keys, KeyType keyType, unsi
 	}
 
 	float t = ( time - lastTime ) / ( nextTime - lastTime );
-	InterpFunction interp = interpFunctions[keyType];
+	InterpFunction interp = GetInterpFunction( keyType );
+	assert( interp );
 	return interp( t, keys[lastIndex], keys[next] );
 }
 
@@ -125,6 +126,7 @@ There are no NOINTERP keys to copy.
 */
 // FUNCTION: STBC 0x791600
 NiPosKey *NiPosKey::Copy( NiPosKey *key ) {
+	assert( false );
 	return 0;
 }
 
@@ -135,10 +137,7 @@ NiPosKey::Equal
 */
 // FUNCTION: STBC 0x791610
 bool NiPosKey::Equal( NiPosKey *key0, NiPosKey *key1 ) {
-	return key0->time == key1->time
-		&& key0->pos.x == key1->pos.x
-		&& key0->pos.y == key1->pos.y
-		&& key0->pos.z == key1->pos.z;
+	return key0->time == key1->time && key0->pos == key1->pos;
 }
 
 /*
@@ -153,8 +152,8 @@ direction across the tangent.
 */
 // FUNCTION: STBC 0x791660
 void NiPosKey::CoordinateFrame( float t, NiPosKey *key0, NiPosKey *key1, KeyType keyType, NiPoint3 &tangent, NiPoint3 &normal, NiPoint3 &binormal, float &curvature ) {
-	InterpFunction interpD1 = interpD1Functions[keyType];
-	InterpFunction interpD2 = interpD2Functions[keyType];
+	InterpFunction interpD1 = GetInterpD1Function( keyType );
+	InterpFunction interpD2 = GetInterpD2Function( keyType );
 	NiPoint3 d1 = interpD1( t, key0, key1 );
 	NiPoint3 d2 = interpD2( t, key0, key1 );
 
@@ -168,11 +167,12 @@ void NiPosKey::CoordinateFrame( float t, NiPosKey *key0, NiPosKey *key1, KeyType
 	NiPoint3 cross = d1.Cross( d2 );
 	curvature = cross.Length() * invLength * invLength;
 
-	if ( NiAbs( curvature ) > 1e-06f ) {
+	const float tolerance = 1e-06f;	// (name invented)
+	if ( NiAbs( curvature ) > tolerance ) {
 		normal = lengthSqr * d2 - d1.Dot( d2 ) * d1;
 	} else {
 		curvature = 0.0f;
-		if ( NiAbs( tangent.x ) > 1e-06f || NiAbs( tangent.y ) > 1e-06f ) {
+		if ( NiAbs( tangent.x ) > tolerance || NiAbs( tangent.y ) > tolerance ) {
 			normal.x = tangent.y;
 			normal.y = -tangent.x;
 			normal.z = 0.0f;
@@ -195,6 +195,7 @@ There are no NOINTERP keys to read.
 */
 // FUNCTION: STBC 0x791940
 NiPosKey *NiPosKey::Create( NiStream &stream ) {
+	assert( false );
 	return 0;
 }
 

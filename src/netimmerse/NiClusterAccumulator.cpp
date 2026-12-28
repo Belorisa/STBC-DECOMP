@@ -6,31 +6,31 @@
 #include "NiCamera.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007eba10 _$E37
-// FUNCTION: STBC 0x007eba20 _$E41
-// FUNCTION: STBC 0x007eba50 _$E45
-// FUNCTION: STBC 0x007eba60 _$E49
-// FUNCTION: STBC 0x007eba70 _$E53
-// FUNCTION: STBC 0x007eba80 _$E57
-// FUNCTION: STBC 0x007eba90 _$E79
-// FUNCTION: STBC 0x007ebaa0 _$E86
-// FUNCTION: STBC 0x007ebab0 _$E99
-// FUNCTION: STBC 0x007ebac0 _$E104
-// FUNCTION: STBC 0x007ebad0 _$E191
-// FUNCTION: STBC 0x007ebae0 _$E195
-// FUNCTION: STBC 0x007ebaf0 _$E199
-// FUNCTION: STBC 0x007ebb00 _$E206
-// FUNCTION: STBC 0x007ebb40 _$E228
+// FUNCTION: STBC 0x007eba10 _$E53
+// FUNCTION: STBC 0x007eba20 _$E57
+// FUNCTION: STBC 0x007eba50 _$E61
+// FUNCTION: STBC 0x007eba60 _$E65
+// FUNCTION: STBC 0x007eba70 _$E69
+// FUNCTION: STBC 0x007eba80 _$E73
+// FUNCTION: STBC 0x007eba90 _$E95
+// FUNCTION: STBC 0x007ebaa0 _$E102
+// FUNCTION: STBC 0x007ebab0 _$E115
+// FUNCTION: STBC 0x007ebac0 _$E120
+// FUNCTION: STBC 0x007ebad0 _$E127
+// FUNCTION: STBC 0x007ebae0 _$E131
+// FUNCTION: STBC 0x007ebaf0 _$E135
+// FUNCTION: STBC 0x007ebb00 _$E142
+// FUNCTION: STBC 0x007ebb40 _$E152
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007eba30 _$E241
+// FUNCTION: STBC 0x007eba30 _$E165
 // FUNCTION: STBC 0x007eb9b0 _$E17
 // FUNCTION: STBC 0x007eb9d0 _$E15
 // FUNCTION: STBC 0x007eb9e0 _$E23
 // FUNCTION: STBC 0x007eba00 _$E21
 
-// FUNCTION: STBC 0x007eb2b0 _$E234
-// FUNCTION: STBC 0x007eb2d0 _$E231
+// FUNCTION: STBC 0x007eb2b0 _$E158
+// FUNCTION: STBC 0x007eb2d0 _$E155
 // DATA: STBC 0x9A1960 ?rtti@NiClusterAccumulator@@2VNiRTTI@@B
 const NiRTTI NiClusterAccumulator::rtti( "NiClusterAccumulator", &NiAccumulator::rtti );
 

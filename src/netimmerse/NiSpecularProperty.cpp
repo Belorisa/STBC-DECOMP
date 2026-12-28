@@ -3,34 +3,24 @@
 #include "NiRTLib.h"
 #include "NiSpecularProperty.h"
 #include "NiStream.h"
-#include "NiAVObject.h"
-#include "NiAccumulator.h"
-#include "NiCamera.h"
-#include "NiDynamicEffect.h"
-#include "renderer/NiImage.h"
-#include "NiNode.h"
-#include "NiRawImageData.h"
-#include "renderer/NiRender.h"
-#include "NiScreenPolygon.h"
-#include "NiSortAdjustNode.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00806a00 _$E234
+// FUNCTION: STBC 0x00806a00 _$E98
 // FUNCTION: STBC 0x00806a20 _$E17
 // FUNCTION: STBC 0x00806a40 _$E15
 // FUNCTION: STBC 0x00806a50 _$E23
 // FUNCTION: STBC 0x00806a70 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00806a80 _$E37
-// FUNCTION: STBC 0x00806a90 _$E41
-// FUNCTION: STBC 0x00806aa0 _$E45
-// FUNCTION: STBC 0x00806ab0 _$E49
-// FUNCTION: STBC 0x00806ac0 _$E53
-// FUNCTION: STBC 0x00806ad0 _$E58
+// FUNCTION: STBC 0x00806a80 _$E53
+// FUNCTION: STBC 0x00806a90 _$E57
+// FUNCTION: STBC 0x00806aa0 _$E61
+// FUNCTION: STBC 0x00806ab0 _$E65
+// FUNCTION: STBC 0x00806ac0 _$E69
+// FUNCTION: STBC 0x00806ad0 _$E74
 
-// FUNCTION: STBC 0x008063c0 _$E216
-// FUNCTION: STBC 0x008063e0 _$E213
+// FUNCTION: STBC 0x008063c0 _$E80
+// FUNCTION: STBC 0x008063e0 _$E77
 // DATA: STBC 0x9A23B0 ?rtti@NiSpecularProperty@@2VNiRTTI@@B
 const NiRTTI NiSpecularProperty::rtti( "NiSpecularProperty", &NiProperty::rtti );
 
@@ -42,8 +32,8 @@ NiSpecularProperty::RegisterLoader
 // FUNCTION: STBC 0x806400 ?RegisterLoader@NiSpecularProperty@@SAHXZ
 NiImplementRegister( NiSpecularProperty )
 
-// FUNCTION: STBC 0x00806550 _$E222
-// FUNCTION: STBC 0x00806570 _$E219
+// FUNCTION: STBC 0x00806550 _$E86
+// FUNCTION: STBC 0x00806570 _$E83
 // DATA: STBC 0x9A23AC
 NiPointer<NiSpecularProperty> NiSpecularProperty::defaultProperty;
 
@@ -64,8 +54,8 @@ public:
 	~_NiSpecularPropertyInit() { NiSpecularProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x008065b0 _$E227
-// FUNCTION: STBC 0x00806670 _$E225
+// FUNCTION: STBC 0x008065b0 _$E91
+// FUNCTION: STBC 0x00806670 _$E89
 static _NiSpecularPropertyInit init;
 
 /*

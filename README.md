@@ -6,11 +6,11 @@ the aim of a readable code base and a working game built from it.
 
 ## Where it stands
 
-**90.5% of the game's code** (22,642 functions) is rebuilt from source and compiles to exactly the original bytes.
+**91.6% of the game's code** (22,669 functions) is rebuilt from source and compiles to exactly the original bytes.
 
-98.8% of the game's functions are rebuilt exactly (90.5% of the code by volume). The rest is written and compiles: 200
+98.9% of the game's functions are rebuilt exactly (91.6% of the code by volume). The rest is written and compiles: 216
 functions already give the original bytes but are held back until their source is proven or reads properly, and the last
-68 are on average 93% identical to the original, instruction for instruction.
+28 are on average 94% identical to the original, instruction for instruction.
 
 That covers the game itself, the 3D engine it runs on (NetImmerse 3.1), the Python interpreter that runs its mission
 scripts, the bindings between the two, and the GameSpy networking code. The rest is still being worked on; the
@@ -19,7 +19,8 @@ per-module counts are in [docs/project-status.md](docs/project-status.md).
 The rebuilt code already links into a playable `stbc.exe`. An independent test harness, 152 scenarios of combat,
 movement, repair, cameras and warp, runs the original game and the rebuilt one side by side and compares what it
 measures. 143 scenarios agree within the variation the original itself shows from run to run. The other 9, mostly AI
-fights that vary a lot on both sides, are being rechecked with more runs.
+fights that vary a lot on both sides, need more runs to settle. In an emulator, none of the 28 unfinished functions was
+seen to do anything the original doesn't, though the test reaches only a small part of four of them.
 
 For a more detailed reading, see [RETROSPECTIVE.md](RETROSPECTIVE.md).
 

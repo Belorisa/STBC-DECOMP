@@ -8,19 +8,19 @@
 #include "NiVertWeightsExtraData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00810620 _$E58
+// FUNCTION: STBC 0x00810620 _$E74
 // FUNCTION: STBC 0x00810640 _$E17
 // FUNCTION: STBC 0x00810660 _$E15
 // FUNCTION: STBC 0x00810670 _$E23
 // FUNCTION: STBC 0x00810690 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008106a0 _$E37
-// FUNCTION: STBC 0x008106b0 _$E41
-// FUNCTION: STBC 0x008106f0 _$E45
+// FUNCTION: STBC 0x008106a0 _$E53
+// FUNCTION: STBC 0x008106b0 _$E57
+// FUNCTION: STBC 0x008106f0 _$E61
 
-// FUNCTION: STBC 0x0080ff60 _$E51
-// FUNCTION: STBC 0x0080ff80 _$E48
+// FUNCTION: STBC 0x0080ff60 _$E67
+// FUNCTION: STBC 0x0080ff80 _$E64
 // DATA: STBC 0x9A2780 ?rtti@NiVertWeightsExtraData@@2VNiRTTI@@B
 const NiRTTI NiVertWeightsExtraData::rtti( "NiVertWeightsExtraData", &NiExtraData::rtti );
 
@@ -57,12 +57,11 @@ void NiVertWeightsExtraData::SetWeights( unsigned short vertexCount_, const floa
 	weights = 0;
 	vertexCount = 0;
 	if ( weights_ && vertexCount_ ) {
-		unsigned int bytes = vertexCount_ * sizeof( float );
 		weights = new float[vertexCount_];
 		assert( weights );
-		memcpy( weights, weights_, bytes );
+		memcpy( weights, weights_, vertexCount_ * sizeof( float ) );
 		vertexCount = vertexCount_;
-		size = bytes + sizeof( unsigned short );
+		size = vertexCount * sizeof( float ) + sizeof( unsigned short );
 	}
 }
 

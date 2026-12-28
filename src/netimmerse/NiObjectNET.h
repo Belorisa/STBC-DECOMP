@@ -44,8 +44,8 @@ public:
 							// FUNCTION: STBC 0x7F7C50 ??0LinkRecord@NiObjectNET@@QAE@XZ @netimmerse/NiBone
 							LinkRecord() { extraLinkID = 0; controllersLinkID = 0; }
 
-		unsigned int		extraLinkID;
-		unsigned int		controllersLinkID;
+		NiExtraData *		extraLinkID;
+		NiTimeController *	controllersLinkID;
 	};
 
 	// FUNCTION: STBC 0x7DBA40 ?GetRTTI@NiObjectNET@@UBEPBVNiRTTI@@XZ

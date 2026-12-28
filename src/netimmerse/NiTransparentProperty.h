@@ -55,12 +55,6 @@ public:
 	virtual int				Type() { return TRANSPARENCY; }
 	static int				GetType() { return TRANSPARENCY; }
 
-	// the property's type number (Type, and GetType for the class); not TRANSPARENT, which
-	// windows.h defines
-	enum {
-		TRANSPARENCY		= 7
-	};
-
 							NiTransparentProperty() { SetTransparent( false ); color = 0; }
 
 	void					SetTransparent( bool transparent ) { SetBit( transparent, TRANSPARENT_POS ); }

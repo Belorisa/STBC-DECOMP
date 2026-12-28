@@ -12,11 +12,11 @@
 #include "TGMovieAction.h"
 #include "TGMovieManager.h"
 #include "TGStream.h"
-#include "NiAVObject.h"
 #include "NiAccumulator.h"
+#include "renderer/NiImage.h"
+#include "NiAVObject.h"
 #include "NiDynamicEffect.h"
 #include "NiExtraData.h"
-#include "renderer/NiImage.h"
 #include "NiObject.h"
 #include "NiObjectNET.h"
 #include "NiProperty.h"
@@ -25,8 +25,8 @@
 #include "NiTimeController.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006b1130 _$E220
-// FUNCTION: STBC 0x006b1150 _$E219
+// FUNCTION: STBC 0x006b1130 _$E156
+// FUNCTION: STBC 0x006b1150 _$E155
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x006b0440 _$E32
@@ -39,28 +39,28 @@
 // FUNCTION: STBC 0x006b04b0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006b04c0 _$E59
-// FUNCTION: STBC 0x006b04d0 _$E58
-// FUNCTION: STBC 0x006b04e0 _$E101
-// FUNCTION: STBC 0x006b04f0 _$E100
-// FUNCTION: STBC 0x006b0500 _$E113
-// FUNCTION: STBC 0x006b0510 _$E112
-// FUNCTION: STBC 0x006b0520 _$E126
-// FUNCTION: STBC 0x006b0530 _$E125
-// FUNCTION: STBC 0x006b0540 _$E63
-// FUNCTION: STBC 0x006b0550 _$E62
-// FUNCTION: STBC 0x006b0560 _$E67
-// FUNCTION: STBC 0x006b0570 _$E66
-// FUNCTION: STBC 0x006b0580 _$E71
-// FUNCTION: STBC 0x006b0590 _$E70
-// FUNCTION: STBC 0x006b05a0 _$E75
-// FUNCTION: STBC 0x006b05b0 _$E74
-// FUNCTION: STBC 0x006b05c0 _$E97
-// FUNCTION: STBC 0x006b05d0 _$E96
-// FUNCTION: STBC 0x006b05e0 _$E106
-// FUNCTION: STBC 0x006b05f0 _$E105
-// FUNCTION: STBC 0x006b0600 _$E213
-// FUNCTION: STBC 0x006b0610 _$E212
+// FUNCTION: STBC 0x006b04c0 _$E75
+// FUNCTION: STBC 0x006b04d0 _$E74
+// FUNCTION: STBC 0x006b04e0 _$E79
+// FUNCTION: STBC 0x006b04f0 _$E78
+// FUNCTION: STBC 0x006b0500 _$E86
+// FUNCTION: STBC 0x006b0510 _$E85
+// FUNCTION: STBC 0x006b0520 _$E99
+// FUNCTION: STBC 0x006b0530 _$E98
+// FUNCTION: STBC 0x006b0540 _$E103
+// FUNCTION: STBC 0x006b0550 _$E102
+// FUNCTION: STBC 0x006b0560 _$E107
+// FUNCTION: STBC 0x006b0570 _$E106
+// FUNCTION: STBC 0x006b0580 _$E111
+// FUNCTION: STBC 0x006b0590 _$E110
+// FUNCTION: STBC 0x006b05a0 _$E115
+// FUNCTION: STBC 0x006b05b0 _$E114
+// FUNCTION: STBC 0x006b05c0 _$E137
+// FUNCTION: STBC 0x006b05d0 _$E136
+// FUNCTION: STBC 0x006b05e0 _$E142
+// FUNCTION: STBC 0x006b05f0 _$E141
+// FUNCTION: STBC 0x006b0600 _$E149
+// FUNCTION: STBC 0x006b0610 _$E148
 
 /*
 ================

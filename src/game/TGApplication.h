@@ -100,7 +100,7 @@ public:
 protected:
 	bool					NonClientToClient( int &x, int &y );
 
-	int						unknown7C;				// 0x7C
+	int						unknown7C;				// 0x7C nothing reads or writes it
 	HMODULE					vtuneLibrary;			// 0x80 "vtuneapi.dll"
 	FARPROC					vtResumeSampling;		// 0x84 "VtResumeSampling" (the constructor looks it up first)
 	FARPROC					vtPauseSampling;		// 0x88 "VtPauseSampling"

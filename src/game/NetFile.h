@@ -221,7 +221,7 @@ protected:
 	void			DeleteMessageList( int playerID );
 
 	bool			receiveFileWarned;	// 0x14 the "Receive File Warning" dialog was shown for this check; a checksum request clears it (name invented)
-	bool			unknown15;			// 0x15
+	bool			unknown15;			// 0x15 cleared by the constructor; nothing reads it
 	NiTMap<int, TGMessage *>	sentMessages;		// 0x18 by player: the copy of the last message sent it (owned)
 	NiTMap<int, NiTList<TGMessage *> *>	messageLists;	// 0x28 by player (owned lists of owned messages)
 	NiTMap<int, NetFileNameList *>	fileLists;		// 0x38 by player: the files still to send it (owned)

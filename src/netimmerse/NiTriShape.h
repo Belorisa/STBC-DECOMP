@@ -70,8 +70,8 @@ public:
 	// builds the bounding box tree
 	virtual void			CreateOBB( int unknown );
 
-	// TODO identity: slot 31 draws the shape through the renderer at the
-	// argument's 0x188 and counts the shapes, triangles and vertices drawn
+	// draws the shape through the camera's renderer and counts the shapes,
+	// triangles and vertices drawn (DamageTool.exe's name)
 	virtual void			Display( NiCamera *camera );
 
 	virtual void			GetModelTriangle( unsigned short index, NiPoint3 *&vertex0, NiPoint3 *&vertex1, NiPoint3 *&vertex2 );

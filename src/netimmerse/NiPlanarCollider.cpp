@@ -3,11 +3,10 @@
 #include "NiRTLib.h"
 #include "NiPlanarCollider.h"
 #include "NiMatrix3.h"
-#include "NiSphericalCollider.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007a12f0 _$E69
-// FUNCTION: STBC 0x007a1310 _$E68
+// FUNCTION: STBC 0x007a12f0 _$E81
+// FUNCTION: STBC 0x007a1310 _$E80
 // FUNCTION: STBC 0x007a1320 _$E17
 // FUNCTION: STBC 0x007a1330 _$E14
 // FUNCTION: STBC 0x007a1340 _$E16
@@ -18,17 +17,17 @@
 // FUNCTION: STBC 0x007a1390 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007a13a0 _$E37
-// FUNCTION: STBC 0x007a13b0 _$E36
-// FUNCTION: STBC 0x007a13c0 _$E41
-// FUNCTION: STBC 0x007a13d0 _$E40
-// FUNCTION: STBC 0x007a1420 _$E50
-// FUNCTION: STBC 0x007a1430 _$E49
+// FUNCTION: STBC 0x007a13a0 _$E53
+// FUNCTION: STBC 0x007a13b0 _$E52
+// FUNCTION: STBC 0x007a13c0 _$E57
+// FUNCTION: STBC 0x007a13d0 _$E56
+// FUNCTION: STBC 0x007a1420 _$E66
+// FUNCTION: STBC 0x007a1430 _$E65
 
-// FUNCTION: STBC 0x007a0670 _$E62
-// FUNCTION: STBC 0x007a0680 _$E58
-// FUNCTION: STBC 0x007a06a0 _$E61
-// FUNCTION: STBC 0x007a06b0 _$E59
+// FUNCTION: STBC 0x007a0670 _$E74
+// FUNCTION: STBC 0x007a0680 _$E70
+// FUNCTION: STBC 0x007a06a0 _$E73
+// FUNCTION: STBC 0x007a06b0 _$E71
 // DATA: STBC 0x9A03B0 ?rtti@NiPlanarCollider@@2VNiRTTI@@B
 const NiRTTI NiPlanarCollider::rtti( "NiPlanarCollider", &NiForce::rtti );
 
@@ -71,7 +70,7 @@ void NiPlanarCollider::UpdateWorld( const NiMatrix3 &rotate, const NiPoint3 &tra
 	worldNormal = rotate * worldNormal;
 	worldXAxis = rotate * worldXAxis;
 	worldYAxis = rotate * worldYAxis;
-	worldConstant = ( -worldNormal ).Dot( worldPosition );
+	worldConstant = -worldNormal * worldPosition;
 }
 
 /*
@@ -113,7 +112,7 @@ bool NiPlanarCollider::Apply( NiPoint3 &position_, NiPoint3 &velocity, float &de
 	NiPoint3 step;
 
 	float distance = worldNormal * position_ + worldConstant;
-	bool front = distance > 0.0f;
+	bool front = distance > 0.0f ? true : false;
 	float toPlane = -distance;
 
 	step = deltaTime * velocity;
@@ -137,7 +136,7 @@ bool NiPlanarCollider::Apply( NiPoint3 &position_, NiPoint3 &velocity, float &de
 	}
 
 	hitPoint = position_ + hitFraction * step;
-	bool hitFront = ( distance = worldNormal * hitPoint + worldConstant ) > 0.0f;
+	bool hitFront = ( distance = worldNormal * hitPoint + worldConstant ) > 0.0f ? true : false;
 	if ( front != hitFront ) {
 		if ( front ) {
 			hitPoint = hitPoint + epsilon * worldNormal;
@@ -145,7 +144,7 @@ bool NiPlanarCollider::Apply( NiPoint3 &position_, NiPoint3 &velocity, float &de
 			hitPoint = hitPoint - epsilon * worldNormal;
 		}
 #ifdef _DEBUG
-		hitFront = ( distance = worldNormal * hitPoint + worldConstant ) > 0.0f;
+		hitFront = ( distance = worldNormal * hitPoint + worldConstant ) > 0.0f ? true : false;
 		assert( front == hitFront );
 #endif
 	}
@@ -168,10 +167,10 @@ bool NiPlanarCollider::Apply( NiPoint3 &position_, NiPoint3 &velocity, float &de
 	position_ = hitPoint;
 
 #ifdef _DEBUG
-	hitFront = ( distance = worldNormal * position_ + worldConstant ) > 0.0f;
+	hitFront = ( distance = worldNormal * position_ + worldConstant ) > 0.0f ? true : false;
 	assert( front == hitFront );
 	hitPoint = position_ + deltaTime * velocity;
-	hitFront = ( distance = worldNormal * hitPoint + worldConstant ) > 0.0f;
+	hitFront = ( distance = worldNormal * hitPoint + worldConstant ) > 0.0f ? true : false;
 	assert( front == hitFront );
 #endif
 	return true;

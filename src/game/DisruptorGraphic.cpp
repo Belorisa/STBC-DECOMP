@@ -10,16 +10,19 @@
 #include "DisruptorGraphic.h"
 #include "TGColorA.h"
 #include "NiMath.h"
+// retail's registration run has only these engine classes, in this order: no NiMain.h
+#include "NiTextureProperty.h"
+#include "NiTextureModeProperty.h"
 #include "NiVertexColorProperty.h"
 #include "NiZBufferProperty.h"
 #include "NiAlphaProperty.h"
+#include "NiMaterialProperty.h"
 #include "NiFogProperty.h"
 #include <math.h>
-#include "NiMain.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004ddc30 _$E418
-// FUNCTION: STBC 0x004ddc50 _$E417
+// FUNCTION: STBC 0x004ddc30 _$E217
+// FUNCTION: STBC 0x004ddc50 _$E216
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004ddbb0 _$E32
@@ -32,54 +35,54 @@
 // FUNCTION: STBC 0x004ddc20 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004ddc60 _$E52
-// FUNCTION: STBC 0x004ddc70 _$E51
-// FUNCTION: STBC 0x004ddc80 _$E56
-// FUNCTION: STBC 0x004ddc90 _$E55
-// FUNCTION: STBC 0x004ddca0 _$E60
-// FUNCTION: STBC 0x004ddcb0 _$E59
-// FUNCTION: STBC 0x004ddcc0 _$E64
-// FUNCTION: STBC 0x004ddcd0 _$E63
-// FUNCTION: STBC 0x004ddce0 _$E68
-// FUNCTION: STBC 0x004ddcf0 _$E67
-// FUNCTION: STBC 0x004ddd00 _$E90
-// FUNCTION: STBC 0x004ddd10 _$E89
-// FUNCTION: STBC 0x004ddd20 _$E103
-// FUNCTION: STBC 0x004ddd30 _$E102
-// FUNCTION: STBC 0x004ddd40 _$E107
-// FUNCTION: STBC 0x004ddd50 _$E106
-// FUNCTION: STBC 0x004ddd60 _$E111
-// FUNCTION: STBC 0x004ddd70 _$E110
-// FUNCTION: STBC 0x004ddd80 _$E118
-// FUNCTION: STBC 0x004ddd90 _$E117
-// FUNCTION: STBC 0x004ddda0 _$E122
-// FUNCTION: STBC 0x004dddb0 _$E121
-// FUNCTION: STBC 0x004dddc0 _$E128
-// FUNCTION: STBC 0x004dddd0 _$E127
-// FUNCTION: STBC 0x004dddf0 _$E161
-// FUNCTION: STBC 0x004dde00 _$E160
-// FUNCTION: STBC 0x004dde10 _$E174
-// FUNCTION: STBC 0x004dde20 _$E173
-// FUNCTION: STBC 0x004dde30 _$E225
-// FUNCTION: STBC 0x004dde40 _$E224
-// FUNCTION: STBC 0x004dde50 _$E200
-// FUNCTION: STBC 0x004dde60 _$E199
-// FUNCTION: STBC 0x004dde70 _$E135
-// FUNCTION: STBC 0x004dde80 _$E134
-// FUNCTION: STBC 0x004dde90 _$E140
-// FUNCTION: STBC 0x004ddea0 _$E139
-// FUNCTION: STBC 0x004ddeb0 _$E145
-// FUNCTION: STBC 0x004ddec0 _$E144
-// FUNCTION: STBC 0x004dded0 _$E195
-// FUNCTION: STBC 0x004ddee0 _$E194
-// FUNCTION: STBC 0x004ddef0 _$E150
-// FUNCTION: STBC 0x004ddf00 _$E149
+// FUNCTION: STBC 0x004ddc60 _$E68
+// FUNCTION: STBC 0x004ddc70 _$E67
+// FUNCTION: STBC 0x004ddc80 _$E72
+// FUNCTION: STBC 0x004ddc90 _$E71
+// FUNCTION: STBC 0x004ddca0 _$E76
+// FUNCTION: STBC 0x004ddcb0 _$E75
+// FUNCTION: STBC 0x004ddcc0 _$E80
+// FUNCTION: STBC 0x004ddcd0 _$E79
+// FUNCTION: STBC 0x004ddce0 _$E84
+// FUNCTION: STBC 0x004ddcf0 _$E83
+// FUNCTION: STBC 0x004ddd00 _$E106
+// FUNCTION: STBC 0x004ddd10 _$E105
+// FUNCTION: STBC 0x004ddd20 _$E119
+// FUNCTION: STBC 0x004ddd30 _$E118
+// FUNCTION: STBC 0x004ddd40 _$E123
+// FUNCTION: STBC 0x004ddd50 _$E122
+// FUNCTION: STBC 0x004ddd60 _$E127
+// FUNCTION: STBC 0x004ddd70 _$E126
+// FUNCTION: STBC 0x004ddd80 _$E134
+// FUNCTION: STBC 0x004ddd90 _$E133
+// FUNCTION: STBC 0x004ddda0 _$E138
+// FUNCTION: STBC 0x004dddb0 _$E137
+// FUNCTION: STBC 0x004dddc0 _$E144
+// FUNCTION: STBC 0x004dddd0 _$E143
+// FUNCTION: STBC 0x004dddf0 _$E153
+// FUNCTION: STBC 0x004dde00 _$E152
+// FUNCTION: STBC 0x004dde10 _$E166
+// FUNCTION: STBC 0x004dde20 _$E165
+// FUNCTION: STBC 0x004dde30 _$E171
+// FUNCTION: STBC 0x004dde40 _$E170
+// FUNCTION: STBC 0x004dde50 _$E176
+// FUNCTION: STBC 0x004dde60 _$E175
+// FUNCTION: STBC 0x004dde70 _$E181
+// FUNCTION: STBC 0x004dde80 _$E180
+// FUNCTION: STBC 0x004dde90 _$E186
+// FUNCTION: STBC 0x004ddea0 _$E185
+// FUNCTION: STBC 0x004ddeb0 _$E191
+// FUNCTION: STBC 0x004ddec0 _$E190
+// FUNCTION: STBC 0x004dded0 _$E197
+// FUNCTION: STBC 0x004ddee0 _$E196
+// FUNCTION: STBC 0x004ddef0 _$E202
+// FUNCTION: STBC 0x004ddf00 _$E201
 
 // The NiRTTI's dynamic initialiser, the registration of its exit-time destructor and the guarded destructor.
-// FUNCTION: STBC 0x004dd1f0 _$E408
-// FUNCTION: STBC 0x004dd200 _$E404
-// FUNCTION: STBC 0x004dd220 _$E407
-// FUNCTION: STBC 0x004dd230 _$E405
+// FUNCTION: STBC 0x004dd1f0 _$E208
+// FUNCTION: STBC 0x004dd200 _$E204
+// FUNCTION: STBC 0x004dd220 _$E207
+// FUNCTION: STBC 0x004dd230 _$E205
 // DATA: STBC 0x985F18 ?rtti@DisruptorGraphic@@2VNiRTTI@@B
 const NiRTTI DisruptorGraphic::rtti( "DisruptorGraphic", &TGFuzzyTriShape::rtti );
 
@@ -102,34 +105,36 @@ colours unlit and blended additively, without writing depth or fog.
 ================
 */
 // FUNCTION: STBC 0x004dd250
-// PARKED: complete; left: one one-instruction schedule shift (an 81-tuple region cut: retail has one more tuple without code before the tip vertex; parentheses around the half length give it) and the operand order of ring * segments in the shell loop (the ring temporary needs a hash number about 22 higher)
 DisruptorGraphic::DisruptorGraphic( TGColorA *shellColor, TGColorA *coreColor, int segments, float length, float radius,
 									float coreRadiusScale, float coreLengthScale ) :
 	TGFuzzyTriShape( segments * 8 + 4, new NiPoint3[segments * 8 + 4], NULL, new NiColorA[segments * 8 + 4], NULL, segments * 16,
 					 new unsigned short[segments * 48] ) {
+	// MATCH-PENDING: R17, only the schedule shows the parentheses round the half length (the load at 0x4DD42F ahead of 0x4DD433; 99.8 without them)
 	NiTriShapeData *data = GetShapeData();
 	NiPoint3 *vertices = data->GetVertices();
 	NiColorA *colors = data->GetColors();
 	unsigned short *triangles = data->GetTriList();
 
-	float halfLength = length * 0.5f;
+	float halfLength = ( length * 0.5f );
 	// tip, rings, tail: the rings 0.4, 1.5, 4 and 15 back from the tip of a
 	// 55-long beam, and radii 0.5, 1 and 0.85 of 1.3 (retail's folded
 	// constants are these quotients, not 54.6 / 55 or 8.5 / 13, one ulp away)
-	float profileY[PROFILE_COUNT];
-	profileY[0] = length - halfLength;
-	profileY[1] = length * ( 1.0f - 0.4f / 55.0f ) - halfLength;
-	profileY[2] = length * ( 1.0f - 1.5f / 55.0f ) - halfLength;
-	profileY[3] = length * ( 1.0f - 4.0f / 55.0f ) - halfLength;
-	profileY[4] = length * ( 1.0f - 15.0f / 55.0f ) - halfLength;
-	profileY[5] = -halfLength;
-	float profileRadius[PROFILE_COUNT];
-	profileRadius[0] = 0.0f;
-	profileRadius[1] = radius * ( 0.5f / 1.3f );
-	profileRadius[2] = radius * ( 1.0f / 1.3f );
-	profileRadius[3] = radius;
-	profileRadius[4] = radius * ( 0.85f / 1.3f );
-	profileRadius[5] = 0.0f;
+	float profileY[PROFILE_COUNT] = {
+		length - halfLength,
+		length * ( 1.0f - 0.4f / 55.0f ) - halfLength,
+		length * ( 1.0f - 1.5f / 55.0f ) - halfLength,
+		length * ( 1.0f - 4.0f / 55.0f ) - halfLength,
+		length * ( 1.0f - 15.0f / 55.0f ) - halfLength,
+		-halfLength
+	};
+	float profileRadius[PROFILE_COUNT] = {
+		0.0f,
+		radius * ( 0.5f / 1.3f ),
+		radius * ( 1.0f / 1.3f ),
+		radius,
+		radius * ( 0.85f / 1.3f ),
+		0.0f
+	};
 	float coreOffset = ( 1.0f - coreLengthScale ) * halfLength;
 
 	int k = 0;
@@ -198,7 +203,7 @@ DisruptorGraphic::DisruptorGraphic( TGColorA *shellColor, TGColorA *coreColor, i
 		triangles[k++] = coreTip + shellTail - i - 1;
 	}
 
-	GetShapeData()->CalculateNormals();
+	CalculateNormals();
 	GetShapeData()->bound.needUpdate = true;
 
 	NiVertexColorProperty *vertexColor = new NiVertexColorProperty;

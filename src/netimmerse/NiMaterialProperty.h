@@ -58,25 +58,21 @@ public:
 	virtual int				Type() { return MATERIAL; }
 	static int				GetType() { return MATERIAL; }
 
-	enum {
-		MATERIAL			= 3
-	};
-
 							NiMaterialProperty();
 
 	// accessors (Gamebryo lineage names)
-	int						GetKey() const { return key; }
+	int						GetIndex() const { return index; }
 	const NiColor &			GetAmbientColor() const { return ambient; }
 	const NiColor &			GetDiffuseColor() const { return diffuse; }
 	const NiColor &			GetSpecularColor() const { return specular; }
 	const NiColor &			GetEmittance() const { return emissive; }
 	float					GetShineness() const { return shininess; }
 	float					GetAlpha() const { return alpha; }
-	unsigned int			GetRevisionID() const { return revision; }
-	void					IncRevisionID() { revision++; }
+	unsigned int			GetRevisionID() const { return revID; }
+	void					SetRevisionID( unsigned int revision_ ) { revID = revision_; }	// AnimOnly.exe 0x459E60
 	// set by every setter; NiPropertyState::GetMaterial turns it into a new revision
-	bool					GetChanged() const { return GetBit( UNKNOWN_FLAG_POS ); }
-	void					SetChanged( bool changed ) { SetBit( changed, UNKNOWN_FLAG_POS ); }
+	bool					GetChanged() const { return GetBit( CHANGED_POS ); }
+	void					SetChanged( bool changed ) { SetBit( changed, CHANGED_POS ); }
 	void					SetAlpha( float alpha_ ) { alpha = alpha_; SetChanged( true ); }	// NiAlphaController::Update (0x7959D0)
 	// the colour setters of NiMaterialColorController::Update (0x7AC3B0)
 	// FUNCTION: STBC 0x004a3dd0 ?SetAmbientColor@NiMaterialProperty@@QAEXABVNiColor@@@Z @game/PlacementObject
@@ -102,20 +98,20 @@ public:
 
 protected:
 	void					CopyMembers( NiMaterialProperty *dest );
-	int						key;			// TODO identity: the renderer's material cache key
+	int						index;			// the renderer's material cache key (Gamebryo 1.1.2: m_iIndex)
 	NiColor					ambient;
 	NiColor					diffuse;
 	NiColor					specular;
 	NiColor					emissive;
 	float					shininess;
 	float					alpha;
-	unsigned int			revision;		// TODO identity: the renderer compares it with its cached copy
+	unsigned int			revID;			// the renderer compares it with its cached copy's (Gamebryo 1.1.2: m_uiRevID)
 
-	static int				nextKey;		// the key of the next material; name invented
+	static int				nextIndex;		// the index of the next material (DamageTool.exe's ms_iNextIndex, 0x4CC888)
 
 	// the fields of the flags
 	enum {
-		UNKNOWN_FLAG_POS	= 0			// TODO identity: set by the constructor; no reader known
+		CHANGED_POS			= 0			// GetChanged's and SetChanged's (name invented, after them)
 	};
 };
 

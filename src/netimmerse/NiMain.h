@@ -4,13 +4,14 @@
 	NiMain.h
 
 	The NetImmerse core library's umbrella header: the scene graph, property,
-	geometry, light and particle classes, in alphabetical order.
+	geometry, light and particle classes, in alphabetical order but for
+	NiTriShape.h.
 
 	Evidence: units that include it carry the 73 class registrations of these
-	headers (NiStreamMacros.h) in the order alphabetical includes give, each
-	header's own includes first (SetClass's run from 0x40CA80, ScriptObject's
+	headers (NiStreamMacros.h) in the order this list gives, each header's own
+	includes first (SetClass's run from 0x40CA80, ScriptObject's
 	at 0x40A600). Gamebryo 1.1.2 keeps the header under this name with the
-	same alphabetical list.
+	list, in alphabetical order throughout.
 
 ===============================================================================
 */
@@ -21,6 +22,8 @@
 #include "NiAccumulator.h"
 #include "NiAlphaAccumulator.h"
 #include "NiAlphaProperty.h"
+// out of the alphabet: all 341 retail runs of this header have NiTriShape before NiLight
+#include "NiTriShape.h"
 #include "NiAmbientLight.h"
 #include "NiAutoParticles.h"
 #include "NiAVObject.h"
@@ -64,7 +67,6 @@
 #include "NiTextureProperty.h"
 #include "NiTransparentProperty.h"
 #include "NiTriangles.h"
-#include "NiTriShape.h"
 #include "NiTriShapeDynamicData.h"
 #include "NiTriShapeSkinController.h"
 #include "NiTriStrip.h"

@@ -257,7 +257,9 @@ In the lane's slot:
      that another unit changed, and nothing else would notice. Score dips in unchanged functions that were not
      exact are informational. The user can accept a lost match explicitly (a wrong claim corrected elsewhere
      that shows an old match was false).
-   - A regression is fixed in the lane, or the user adjudicates it before the merge.
+   - A regression is fixed in the lane, or the user adjudicates it before the merge. A project may accept the losses of a
+     change with strong evidence by a standing ruling (`AGENTS.md`, "Policies"): accept only what that ruling covers, and
+     list it.
    - Formatting-only and naming commits are gated too: `__LINE__`, line information, stringized names and RTTI
      can move bytes (R23, R7).
 3. **Run the byte gate from a clean rebuild** of the rebased lane (`AGENTS.md`, "The byte gate"). Batch the

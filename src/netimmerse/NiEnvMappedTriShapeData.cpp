@@ -3,28 +3,23 @@
 #include "NiRTLib.h"
 #include <assert.h>
 #include "NiEnvMappedTriShapeData.h"
-#include "NiDitherProperty.h"
-#include "NiExtraData.h"
-#include "NiObjectNET.h"
-#include "NiProperty.h"
-#include "NiTimeController.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007faf80 _$E102
+// FUNCTION: STBC 0x007faf80 _$E97
 // FUNCTION: STBC 0x007fafa0 _$E17
 // FUNCTION: STBC 0x007fafc0 _$E15
 // FUNCTION: STBC 0x007fafd0 _$E23
 // FUNCTION: STBC 0x007faff0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007fb000 _$E48
-// FUNCTION: STBC 0x007fb010 _$E56
-// FUNCTION: STBC 0x007fb020 _$E60
-// FUNCTION: STBC 0x007fb030 _$E64
-// FUNCTION: STBC 0x007fb080 _$E68
+// FUNCTION: STBC 0x007fb000 _$E64
+// FUNCTION: STBC 0x007fb010 _$E72
+// FUNCTION: STBC 0x007fb020 _$E76
+// FUNCTION: STBC 0x007fb030 _$E80
+// FUNCTION: STBC 0x007fb080 _$E84
 
-// FUNCTION: STBC 0x007fab20 _$E95
-// FUNCTION: STBC 0x007fab40 _$E92
+// FUNCTION: STBC 0x007fab20 _$E90
+// FUNCTION: STBC 0x007fab40 _$E87
 // DATA: STBC 0x9A1F88 ?rtti@NiEnvMappedTriShapeData@@2VNiRTTI@@B
 const NiRTTI NiEnvMappedTriShapeData::rtti( "NiEnvMappedTriShapeData", &NiTriShapeData::rtti );
 

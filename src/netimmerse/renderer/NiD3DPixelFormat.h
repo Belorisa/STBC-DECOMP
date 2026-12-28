@@ -66,6 +66,12 @@ public:
 	// palettized formats are all equal; others compare their masks
 	bool					operator==( const NiPixelDesc &format ) const;
 
+	// the pixel's size (name after the member; AnimOnly.exe 0x5185A0, which
+	// D3DTextureManager's format search and NiDDImage's surface creation call)
+	unsigned char			GetBitsPerPixel() const { return bitsPerPixel; }
+	// a channel's bit count (name after GetMask; AnimOnly.exe 0x5317B0, which
+	// the texture format callbacks call)
+	unsigned char			GetBits( unsigned int channel ) const { return bits[channel]; }
 	// a channel's mask (name invented; AnimOnly.exe 0x40E550, which
 	// NiRawImageData.cpp's conversions call)
 	unsigned int			GetMask( unsigned int channel ) const { return masks[channel]; }
@@ -140,27 +146,28 @@ NiPixelDesc::NiPixelDesc
 */
 // FUNCTION: STBC 0x7C7520 ??0NiPixelDesc@@QAE@ABV0@@Z @netimmerse/renderer/NiDDImage
 inline NiPixelDesc::NiPixelDesc( const NiPixelDesc &format ) {
-	if ( this != &format ) {
-		palettized = format.palettized;
-		bitsPerPixel = format.bitsPerPixel;
-		masks[0] = format.masks[0];
-		masks[1] = format.masks[1];
-		masks[2] = format.masks[2];
-		masks[3] = format.masks[3];
-		bits[0] = format.bits[0];
-		bits[1] = format.bits[1];
-		bits[2] = format.bits[2];
-		bits[3] = format.bits[3];
-		losses[0] = format.losses[0];
-		losses[1] = format.losses[1];
-		losses[2] = format.losses[2];
-		losses[3] = format.losses[3];
-		shifts[0] = format.shifts[0];
-		shifts[1] = format.shifts[1];
-		shifts[2] = format.shifts[2];
-		shifts[3] = format.shifts[3];
-		textureFormat = format.textureFormat;
+	if ( this == &format ) {
+		return;
 	}
+	palettized = format.palettized;
+	bitsPerPixel = format.bitsPerPixel;
+	masks[0] = format.masks[0];
+	masks[1] = format.masks[1];
+	masks[2] = format.masks[2];
+	masks[3] = format.masks[3];
+	bits[0] = format.bits[0];
+	bits[1] = format.bits[1];
+	bits[2] = format.bits[2];
+	bits[3] = format.bits[3];
+	losses[0] = format.losses[0];
+	losses[1] = format.losses[1];
+	losses[2] = format.losses[2];
+	losses[3] = format.losses[3];
+	shifts[0] = format.shifts[0];
+	shifts[1] = format.shifts[1];
+	shifts[2] = format.shifts[2];
+	shifts[3] = format.shifts[3];
+	textureFormat = format.textureFormat;
 }
 
 /*
@@ -173,14 +180,15 @@ DDFramebuffer::UseAppBuffers, which does not inline it.
 */
 // FUNCTION: STBC 0x7CAF80 ??4NiPixelDesc@@QAEAAV0@ABV0@@Z @netimmerse/renderer/DDFramebuffer
 inline NiPixelDesc &NiPixelDesc::operator=( const NiPixelDesc &format ) {
-	if ( this != &format ) {
-		palettized = format.palettized;
-		bitsPerPixel = format.bitsPerPixel;
-		memcpy( masks, format.masks, sizeof( masks ) );
-		memcpy( bits, format.bits, sizeof( bits ) );
-		memcpy( shifts, format.shifts, sizeof( shifts ) );
-		memcpy( losses, format.losses, sizeof( losses ) );
+	if ( this == &format ) {
+		return *this;
 	}
+	palettized = format.palettized;
+	bitsPerPixel = format.bitsPerPixel;
+	memcpy( masks, format.masks, sizeof( masks ) );
+	memcpy( bits, format.bits, sizeof( bits ) );
+	memcpy( shifts, format.shifts, sizeof( shifts ) );
+	memcpy( losses, format.losses, sizeof( losses ) );
 	return *this;
 }
 
@@ -204,8 +212,9 @@ public:
 	// surface is NULL or does not give its format
 							NiDDPixelDesc( IDirectDrawSurface7 *surface );
 
-	// the DirectDraw form of the format (name invented)
-	void					GetDDPixelFormat( DDPIXELFORMAT *format ) const;
+	// the DirectDraw form of a format (name invented; AnimOnly.exe 0x5184C0,
+	// which takes both from the stack)
+	static void				GetDDPixelFormat( const NiDDPixelDesc *desc, DDPIXELFORMAT *format );
 
 	// the index in the table (name invented; AnimOnly.exe 0x5185C0, which
 	// NiDDImage.cpp's surface functions call)
@@ -227,11 +236,11 @@ class NiDDPixelDescTable {
 public:
 	// the format's index, adding a copy of it when no entry is equal
 	static unsigned int		Register( const NiDDPixelDesc &desc );
+	// the format of an index (name invented; AnimOnly.exe 0x5185E0, which
+	// NiDDImage::WriteFormattedData calls)
+	static const NiDDPixelDesc *	Get( unsigned int index ) { return descs.GetAt( index ); }
 
 protected:
-	// NiDDImage::WriteFormattedData reads an entry directly (retail 0x7C6650 indexes the
-	// array inline), so the class grants it access (friend invented)
-	friend class NiDDImage;
 	// deletes the entries at exit (NiD3DPixelFormat.cpp; friend invented)
 	friend class NiDDPixelDescTableCleanup;
 
@@ -243,7 +252,7 @@ protected:
 NiDDPixelDesc::GetDDPixelFormat
 ================
 */
-inline void NiDDPixelDesc::GetDDPixelFormat( DDPIXELFORMAT *format ) const {
+inline void NiDDPixelDesc::GetDDPixelFormat( const NiDDPixelDesc *desc, DDPIXELFORMAT *format ) {
 	if ( !format ) {
 		return;
 	}
@@ -251,17 +260,17 @@ inline void NiDDPixelDesc::GetDDPixelFormat( DDPIXELFORMAT *format ) const {
 	memset( format, 0, sizeof( *format ) );
 	format->dwSize = sizeof( *format );
 	format->dwFlags = DDPF_RGB;
-	if ( palettized ) {
-		format->dwFlags = DDPF_RGB | DDPF_PALETTEINDEXED8;
+	if ( desc->palettized ) {
+		format->dwFlags |= DDPF_PALETTEINDEXED8;
 	}
-	if ( masks[3] ) {
+	if ( desc->masks[3] ) {
 		format->dwFlags |= DDPF_ALPHAPIXELS;
 	}
-	format->dwRGBBitCount = bitsPerPixel;
-	format->dwRBitMask = masks[0];
-	format->dwGBitMask = masks[1];
-	format->dwBBitMask = masks[2];
-	format->dwRGBAlphaBitMask = masks[3];
+	format->dwRGBBitCount = desc->bitsPerPixel;
+	format->dwRBitMask = desc->masks[0];
+	format->dwGBitMask = desc->masks[1];
+	format->dwBBitMask = desc->masks[2];
+	format->dwRGBAlphaBitMask = desc->masks[3];
 }
 
 /*

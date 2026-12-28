@@ -14,21 +14,21 @@
 #include "NiTimeController.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0082e010 _$E93
+// FUNCTION: STBC 0x0082e010 _$E109
 // FUNCTION: STBC 0x0082df80 _$E17
 // FUNCTION: STBC 0x0082dfa0 _$E15
 // FUNCTION: STBC 0x0082dfb0 _$E23
 // FUNCTION: STBC 0x0082dfd0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0082dfe0 _$E46
-// FUNCTION: STBC 0x0082dff0 _$E50
-// FUNCTION: STBC 0x0082e000 _$E54
-// FUNCTION: STBC 0x0082e030 _$E58
-// FUNCTION: STBC 0x0082e040 _$E62
-// FUNCTION: STBC 0x0082e050 _$E77
-// FUNCTION: STBC 0x0082e060 _$E82
-// FUNCTION: STBC 0x0082e070 _$E86
+// FUNCTION: STBC 0x0082dfe0 _$E62
+// FUNCTION: STBC 0x0082dff0 _$E66
+// FUNCTION: STBC 0x0082e000 _$E70
+// FUNCTION: STBC 0x0082e030 _$E74
+// FUNCTION: STBC 0x0082e040 _$E78
+// FUNCTION: STBC 0x0082e050 _$E93
+// FUNCTION: STBC 0x0082e060 _$E98
+// FUNCTION: STBC 0x0082e070 _$E102
 
 // DATA: STBC 0x89A7D4
 const float NiOBBox::PARALLEL_EPSILON = 1.0e-07f;
@@ -746,32 +746,33 @@ int NiOBBox::FindIntersection( const NiOBBox &box, float &time, NiPoint3 &point 
 NiOBBox::ComputeNormal
 
 A box that is thin along an axis has that axis as its normal everywhere.
-Otherwise the normal is the gradient of the box's ellipsoid at the point;
-it is left in the box's axis coordinates and never rotated back into world
-space (the original's quirk, kept).
+Otherwise the normal is the gradient of the box's ellipsoid at the point,
+in the box's axis coordinates.
 ================
 */
 // FUNCTION: STBC 0x82DA30
 void NiOBBox::ComputeNormal( const NiPoint3 &point, NiPoint3 &normal ) const {
 	NiPoint3 shape( worldExtent[0], worldExtent[1], worldExtent[2] );
 	shape.Unitize();
-	if ( shape.x <= 1.0e-04f ) {
+	const float tolerance = 1.0e-04f;	// (name invented)
+	if ( shape.x <= tolerance ) {
 		normal = worldAxis[0];
 		return;
 	}
-	if ( shape.y <= 1.0e-04f ) {
+	if ( shape.y <= tolerance ) {
 		normal = worldAxis[1];
 		return;
 	}
-	if ( shape.z <= 1.0e-04f ) {
+	if ( shape.z <= tolerance ) {
 		normal = worldAxis[2];
 		return;
 	}
 
+	// BUG: left in the box's axis coordinates, never rotated back into world space
 	NiPoint3 diff = point - worldCenter;
-	normal.x = diff.Dot( worldAxis[0] ) / ( worldExtent[0] * worldExtent[0] );
-	normal.y = diff.Dot( worldAxis[1] ) / ( worldExtent[1] * worldExtent[1] );
-	normal.z = diff.Dot( worldAxis[2] ) / ( worldExtent[2] * worldExtent[2] );
+	normal.x = diff * worldAxis[0] / ( worldExtent[0] * worldExtent[0] );
+	normal.y = diff * worldAxis[1] / ( worldExtent[1] * worldExtent[1] );
+	normal.z = diff * worldAxis[2] / ( worldExtent[2] * worldExtent[2] );
 	normal.Unitize();
 }
 
@@ -787,16 +788,16 @@ Narrows the ray's parameter interval by each pair of face planes.
 int NiOBBox::TestIntersection( const NiPoint3 &origin, const NiPoint3 &direction ) {
 	float tMin = -MAX_DISTANCE;
 	float tMax = MAX_DISTANCE;
+	const NiPoint3 *axes = GetWorldBasis();
 	float absExtent[3];
-	absExtent[0] = NiAbs( worldExtent[0] );
-	absExtent[1] = NiAbs( worldExtent[1] );
-	absExtent[2] = NiAbs( worldExtent[2] );
-	NiPoint3 diff = worldCenter - origin;
-	const NiPoint3 *axes = worldAxis;
+	absExtent[0] = NiAbs( GetWorldExtent()[0] );
+	absExtent[1] = NiAbs( GetWorldExtent()[1] );
+	absExtent[2] = NiAbs( GetWorldExtent()[2] );
+	NiPoint3 diff = GetWorldCenter() - origin;
 
 	for ( int i = 0; i < 3; i++ ) {
-		float e = axes[i].Dot( diff );
-		float f = axes[i].Dot( direction );
+		float e = axes[i] * diff;
+		float f = axes[i] * direction;
 		if ( NiAbs( f ) > PARALLEL_EPSILON ) {
 			float invF = 1.0f / f;
 			float t1 = ( e + absExtent[i] ) * invF;
@@ -837,17 +838,17 @@ int NiOBBox::FindIntersection( const NiPoint3 &origin, const NiPoint3 &direction
 	float tMin = -MAX_DISTANCE;
 	float tMax = MAX_DISTANCE;
 	float absExtent[3];
-	absExtent[0] = NiAbs( worldExtent[0] );
-	absExtent[1] = NiAbs( worldExtent[1] );
-	absExtent[2] = NiAbs( worldExtent[2] );
-	NiPoint3 diff = worldCenter - origin;
-	const NiPoint3 *axes = worldAxis;
+	absExtent[0] = NiAbs( GetWorldExtent()[0] );
+	absExtent[1] = NiAbs( GetWorldExtent()[1] );
+	absExtent[2] = NiAbs( GetWorldExtent()[2] );
+	NiPoint3 diff = GetWorldCenter() - origin;
+	const NiPoint3 *axes = GetWorldBasis();
 	int minAxis = -1;
 	int maxAxis = -1;
 
 	for ( int i = 0; i < 3; i++ ) {
-		float e = axes[i].Dot( diff );
-		float f = axes[i].Dot( direction );
+		float e = axes[i] * diff;
+		float f = axes[i] * direction;
 		if ( NiAbs( f ) > PARALLEL_EPSILON ) {
 			float invF = 1.0f / f;
 			float t1 = ( e + absExtent[i] ) * invF;

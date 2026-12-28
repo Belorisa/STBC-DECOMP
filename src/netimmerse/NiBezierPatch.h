@@ -178,14 +178,19 @@ public:
 	NiPoint3 *				GetWorldNormals();
 
 	// flag 0x08, the constructors' flag argument: the patch tessellates
-	// normals too (CreateSets adds SETS_NORMALS for it; name invented)
-	bool					GetComputeNormals() const { return ( flags >> UNKNOWN_08_POS ) & 1; }
+	// normals too (CreateSets adds SETS_NORMALS for it; name invented;
+	// AnimOnly.exe 0x4D4C90: GetBit( 3 ))
+	bool					GetComputeNormals() const { return GetBit( UNKNOWN_08_POS ); }
 	// the constructors' setter (AnimOnly.exe 0x4D4C30: SetBit( value, 3 ))
 	void					SetComputeNormals( bool value ) { SetBit( value, UNKNOWN_08_POS ); }
+	// the ADAPTIVE field as SetAdaptive( int ) takes it (name invented;
+	// AnimOnly.exe 0x4D4C60: GetField( 1, 4 ), called by SetAdaptive,
+	// Tessellate and IsEqual)
+	int						GetAdaptive() const { return GetField( ADAPTIVE_BITS, ADAPTIVE_POS ); }
 
 	// flags, past NiAVObject's
 	enum {
-		ADAPTIVE_MASK		= 0x0010,	// picks TessellateAdaptive over TessellateUniform (name invented)
+		ADAPTIVE_BITS		= 0x0001,	// SetField's width mask; picks TessellateAdaptive over TessellateUniform (name invented)
 		ADAPTIVE_POS		= 4
 	};
 

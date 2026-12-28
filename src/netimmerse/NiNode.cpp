@@ -4,6 +4,12 @@
 #include <assert.h>
 #include <stdio.h>
 
+// retail's run registers it before NiAVObject (0x7E60B0)
+#include "NiAlphaProperty.h"
+// retail's run registers it before NiAccumulator, and NiNode after NiRender
+// (0x8D6AE0-0x8D6AF8); Gamebryo 1.2.2's NiNode.cpp lists it after NiAlphaProperty.h too
+#include "NiAVObject.h"
+#include "NiClusterAccumulator.h"
 #include "NiNode.h"
 #include "NiCollisionRecord.h"
 #include "NiPick.h"
@@ -11,40 +17,39 @@
 #include "NiStream.h"
 #include "NiCloneExtraData.h"
 #include "NiDynamicEffectState.h"
-#include "NiClusterAccumulator.h"
 #include "NiTriBasedGeom.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007e5d50 _$E37
-// FUNCTION: STBC 0x007e5d60 _$E41
-// FUNCTION: STBC 0x007e5d70 _$E45
-// FUNCTION: STBC 0x007e5de0 _$E49
-// FUNCTION: STBC 0x007e5f30 _$E53
-// FUNCTION: STBC 0x007e60b0 _$E122
-// FUNCTION: STBC 0x007e6510 _$E75
-// FUNCTION: STBC 0x007e6650 _$E97
-// FUNCTION: STBC 0x007e6770 _$E104
-// FUNCTION: STBC 0x007e6780 _$E117
-// FUNCTION: STBC 0x007e6790 _$E80
-// FUNCTION: STBC 0x007e67c0 _$E199
-// FUNCTION: STBC 0x007e67f0 _$E84
-// FUNCTION: STBC 0x007e6800 _$E203
-// FUNCTION: STBC 0x007e6850 _$E210
-// FUNCTION: STBC 0x007e6860 _$E229
-// FUNCTION: STBC 0x007e6870 _$E218
-// FUNCTION: STBC 0x007e6880 _$E222
-// FUNCTION: STBC 0x007e6890 _$E233
-// FUNCTION: STBC 0x007e68a0 _$E240
+// FUNCTION: STBC 0x007e5d50 _$E53
+// FUNCTION: STBC 0x007e5d60 _$E57
+// FUNCTION: STBC 0x007e5d70 _$E61
+// FUNCTION: STBC 0x007e5de0 _$E65
+// FUNCTION: STBC 0x007e5f30 _$E69
+// FUNCTION: STBC 0x007e60b0 _$E74
+// FUNCTION: STBC 0x007e6510 _$E96
+// FUNCTION: STBC 0x007e6650 _$E100
+// FUNCTION: STBC 0x007e6770 _$E107
+// FUNCTION: STBC 0x007e6780 _$E120
+// FUNCTION: STBC 0x007e6790 _$E125
+// FUNCTION: STBC 0x007e67c0 _$E132
+// FUNCTION: STBC 0x007e67f0 _$E136
+// FUNCTION: STBC 0x007e6800 _$E140
+// FUNCTION: STBC 0x007e6850 _$E147
+// FUNCTION: STBC 0x007e6860 _$E157
+// FUNCTION: STBC 0x007e6870 _$E170
+// FUNCTION: STBC 0x007e6880 _$E174
+// FUNCTION: STBC 0x007e6890 _$E178
+// FUNCTION: STBC 0x007e68a0 _$E185
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007e6660 _$E255
+// FUNCTION: STBC 0x007e6660 _$E200
 // FUNCTION: STBC 0x007e5cb0 _$E17
 // FUNCTION: STBC 0x007e5cd0 _$E15
 // FUNCTION: STBC 0x007e5ce0 _$E23
 // FUNCTION: STBC 0x007e5d00 _$E21
 
-// FUNCTION: STBC 0x007e3630 _$E246
-// FUNCTION: STBC 0x007e3650 _$E243
+// FUNCTION: STBC 0x007e3630 _$E191
+// FUNCTION: STBC 0x007e3650 _$E188
 // DATA: STBC 0x9A1870 ?rtti@NiNode@@2VNiRTTI@@B
 const NiRTTI NiNode::rtti( "NiNode", &NiAVObject::rtti );
 
@@ -464,10 +469,11 @@ already lists.
 */
 // FUNCTION: STBC 0x7E4770
 void NiNode::AttachEffect( NiDynamicEffect *effect ) {
-	if ( !effects.IsInList( effect ) ) {
-		effects.AddHead( effect );
-		effect->AttachAffectedNode( this );
+	if ( effects.IsInList( effect ) ) {
+		return;
 	}
+	effects.AddHead( effect );
+	effect->AttachAffectedNode( this );
 }
 
 /*
@@ -477,10 +483,11 @@ NiNode::DetachEffect
 */
 // FUNCTION: STBC 0x7E47C0
 void NiNode::DetachEffect( NiDynamicEffect *effect ) {
-	if ( effects.IsInList( effect ) ) {
-		effects.Remove( effect );
-		effect->DetachAffectedNode( this );
+	if ( !effects.IsInList( effect ) ) {
+		return;
 	}
+	effects.Remove( effect );
+	effect->DetachAffectedNode( this );
 }
 
 /*
@@ -493,7 +500,7 @@ Takes the effects off the list one by one, each forgetting this node.
 // FUNCTION: STBC 0x7E4870
 void NiNode::DetachAllEffects() {
 	while ( !effects.IsEmpty() ) {
-		NiDynamicEffect *effect = effects.item;
+		NiDynamicEffect *effect = effects.GetItem();
 		effects.Remove( effect );
 		effect->DetachAffectedNode( this );
 	}
@@ -952,13 +959,13 @@ void NiNode::LinkObject( NiStream &stream ) {
 	NiNode::LinkRecord *record = (NiNode::LinkRecord *)stream.GetLoadRecord();
 	unsigned int i;
 	for ( i = 0; i < record->childLinkIDs.GetSize(); i++ ) {
-		unsigned int childLinkID = (unsigned int)record->childLinkIDs.GetAt( i );	// (name invented; fits the /Od frame order)
+		NiAVObject *childLinkID = record->childLinkIDs.GetAt( i );	// (name invented; fits the /Od frame order)
 		NiAVObject *child = (NiAVObject *)stream.GetObjectFromLinkID( childLinkID );
 		SetAt( i, child );
 	}
 	int linkIDCount = record->effectLinkIDs.GetSize();	// (name invented; fits the /Od frame order)
 	for ( int j = linkIDCount - 1; j >= 0; j-- ) {
-		NiDynamicEffect *effect = (NiDynamicEffect *)stream.GetObjectFromLinkID( (unsigned int)record->effectLinkIDs.GetAt( j ) );
+		NiDynamicEffect *effect = (NiDynamicEffect *)stream.GetObjectFromLinkID( record->effectLinkIDs.GetAt( j ) );
 		AttachEffect( effect );
 	}
 }

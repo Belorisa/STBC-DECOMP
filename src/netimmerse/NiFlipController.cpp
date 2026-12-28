@@ -8,8 +8,8 @@
 #include "NiObjectNET.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x00794540 _$E97
-// FUNCTION: STBC 0x00794560 _$E96
+// FUNCTION: STBC 0x00794540 _$E113
+// FUNCTION: STBC 0x00794560 _$E112
 // FUNCTION: STBC 0x007944c0 _$E17
 // FUNCTION: STBC 0x007944d0 _$E14
 // FUNCTION: STBC 0x007944e0 _$E16
@@ -20,29 +20,29 @@
 // FUNCTION: STBC 0x00794530 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00794570 _$E37
-// FUNCTION: STBC 0x00794580 _$E36
+// FUNCTION: STBC 0x00794570 _$E53
+// FUNCTION: STBC 0x00794580 _$E52
 // FUNCTION: STBC 0x00794590 _$E60
 // FUNCTION: STBC 0x007945a0 _$E59
 // FUNCTION: STBC 0x007945b0 _$E73
 // FUNCTION: STBC 0x007945c0 _$E72
-// FUNCTION: STBC 0x007945d0 _$E45
-// FUNCTION: STBC 0x007945e0 _$E44
-// FUNCTION: STBC 0x007945f0 _$E41
-// FUNCTION: STBC 0x00794600 _$E40
-// FUNCTION: STBC 0x00794610 _$E49
-// FUNCTION: STBC 0x00794620 _$E48
-// FUNCTION: STBC 0x00794630 _$E53
-// FUNCTION: STBC 0x00794640 _$E52
-// FUNCTION: STBC 0x00794650 _$E78
-// FUNCTION: STBC 0x00794660 _$E77
-// FUNCTION: STBC 0x00794720 _$E82
-// FUNCTION: STBC 0x00794730 _$E81
+// FUNCTION: STBC 0x007945d0 _$E77
+// FUNCTION: STBC 0x007945e0 _$E76
+// FUNCTION: STBC 0x007945f0 _$E81
+// FUNCTION: STBC 0x00794600 _$E80
+// FUNCTION: STBC 0x00794610 _$E85
+// FUNCTION: STBC 0x00794620 _$E84
+// FUNCTION: STBC 0x00794630 _$E89
+// FUNCTION: STBC 0x00794640 _$E88
+// FUNCTION: STBC 0x00794650 _$E94
+// FUNCTION: STBC 0x00794660 _$E93
+// FUNCTION: STBC 0x00794720 _$E98
+// FUNCTION: STBC 0x00794730 _$E97
 
-// FUNCTION: STBC 0x00793870 _$E88
-// FUNCTION: STBC 0x00793880 _$E84
-// FUNCTION: STBC 0x007938a0 _$E87
-// FUNCTION: STBC 0x007938b0 _$E85
+// FUNCTION: STBC 0x00793870 _$E104
+// FUNCTION: STBC 0x00793880 _$E100
+// FUNCTION: STBC 0x007938a0 _$E103
+// FUNCTION: STBC 0x007938b0 _$E101
 // DATA: STBC 0x9A00D0 ?rtti@NiFlipController@@2VNiRTTI@@B
 const NiRTTI NiFlipController::rtti( "NiFlipController", &NiTimeController::rtti );
 
@@ -156,7 +156,7 @@ NiFlipController::SetStartTime
 void NiFlipController::SetStartTime( float startTime_ ) {
 	startTime = startTime_;
 	loKeyTime = startTime_;
-	hiKeyTime = startTime_ + duration;
+	hiKeyTime = startTime + duration;
 }
 
 /*
@@ -276,7 +276,7 @@ void NiFlipController::LinkObject( NiStream &stream ) {
 		NiFlipController::LinkRecord *record = (NiFlipController::LinkRecord *)stream.GetLoadRecord();
 		unsigned int count = record->imageLinkIDs.GetSize();
 		for ( unsigned int i = 0; i < count; i++ ) {
-			unsigned int linkID = (unsigned int)record->imageLinkIDs.GetAt( i );
+			NiImage *linkID = record->imageLinkIDs.GetAt( i );
 			if ( linkID ) {
 				images.SetAtGrow( i, (NiImage *)stream.GetObjectFromLinkID( linkID ) );
 			} else {

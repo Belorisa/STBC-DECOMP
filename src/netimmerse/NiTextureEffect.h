@@ -28,6 +28,9 @@
 #ifndef __NITEXTUREEFFECT_H__
 #define __NITEXTUREEFFECT_H__
 
+// Retail registers it before NiTextureModeProperty (0x8D7B40, 0x8D7B44);
+// Gamebryo 1.1.2's header reads its NiTexture.h first too.
+#include "renderer/NiImage.h"
 #include "NiDynamicEffect.h"
 #include "NiDynamicEffectState.h"
 #include "NiMatrix3.h"
@@ -35,7 +38,6 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiTextureModeProperty.h"
-#include "renderer/NiImage.h"
 #include "NiStreamMacros.h"
 
 class NiTextureEffect : public NiDynamicEffect {
@@ -53,7 +55,7 @@ public:
 	// FUNCTION: STBC 0x809240 ??1LinkRecord@NiTextureEffect@@UAE@XZ @netimmerse/NiTextureEffect
 	class LinkRecord : public NiDynamicEffect::LinkRecord {
 	public:
-		unsigned int			imageLinkID;
+		NiImage *				imageLinkID;
 	};
 
 	// FUNCTION: STBC 0x809C90 ?GetRTTI@NiTextureEffect@@UBEPBVNiRTTI@@XZ
@@ -142,7 +144,7 @@ protected:
 	// two flags streamed after l and k from "3.04" on; nothing else reads
 	// them (Gamebryo 1.2.2: NiTextureEffect::LoadBinary reads them from older
 	// files into a discarded NiBool abManual[2])
-	bool					manual[2];
+	NiBool					manual[2];
 };
 
 NiRegisterStream( NiTextureEffect );

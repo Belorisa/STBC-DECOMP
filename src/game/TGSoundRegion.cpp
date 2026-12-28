@@ -6,6 +6,7 @@
 ===============================================================================
 */
 
+#include <iostream>
 #include <stdio.h>
 #include <string.h>
 
@@ -16,49 +17,48 @@
 #include "TGSound.h"
 #include "TGSoundRegion.h"
 #include "TGStream.h"
-#include <iostream>
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0070ec00 _$E135
-// FUNCTION: STBC 0x0070ec20 _$E134
+// FUNCTION: STBC 0x0070ec00 _$E151
+// FUNCTION: STBC 0x0070ec20 _$E150
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0070ec90 _$E28
-// FUNCTION: STBC 0x0070eca0 _$E27
-// FUNCTION: STBC 0x0070ecb0 _$E32
-// FUNCTION: STBC 0x0070ecc0 _$E31
-// FUNCTION: STBC 0x0070ecd0 _$E36
-// FUNCTION: STBC 0x0070ece0 _$E35
-// FUNCTION: STBC 0x0070ecf0 _$E40
-// FUNCTION: STBC 0x0070ed00 _$E39
-// FUNCTION: STBC 0x0070ed10 _$E44
-// FUNCTION: STBC 0x0070ed20 _$E43
-// FUNCTION: STBC 0x0070ed30 _$E66
-// FUNCTION: STBC 0x0070ed40 _$E65
-// FUNCTION: STBC 0x0070ed50 _$E70
-// FUNCTION: STBC 0x0070ed60 _$E69
-// FUNCTION: STBC 0x0070ed70 _$E75
-// FUNCTION: STBC 0x0070ed80 _$E74
-// FUNCTION: STBC 0x0070ed90 _$E79
-// FUNCTION: STBC 0x0070eda0 _$E78
-// FUNCTION: STBC 0x0070edb0 _$E84
-// FUNCTION: STBC 0x0070edc0 _$E83
-// FUNCTION: STBC 0x0070edd0 _$E88
-// FUNCTION: STBC 0x0070ede0 _$E87
+// FUNCTION: STBC 0x0070ec90 _$E68
+// FUNCTION: STBC 0x0070eca0 _$E67
+// FUNCTION: STBC 0x0070ecb0 _$E72
+// FUNCTION: STBC 0x0070ecc0 _$E71
+// FUNCTION: STBC 0x0070ecd0 _$E76
+// FUNCTION: STBC 0x0070ece0 _$E75
+// FUNCTION: STBC 0x0070ecf0 _$E80
+// FUNCTION: STBC 0x0070ed00 _$E79
+// FUNCTION: STBC 0x0070ed10 _$E84
+// FUNCTION: STBC 0x0070ed20 _$E83
+// FUNCTION: STBC 0x0070ed30 _$E106
+// FUNCTION: STBC 0x0070ed40 _$E105
+// FUNCTION: STBC 0x0070ed50 _$E110
+// FUNCTION: STBC 0x0070ed60 _$E109
+// FUNCTION: STBC 0x0070ed70 _$E115
+// FUNCTION: STBC 0x0070ed80 _$E114
+// FUNCTION: STBC 0x0070ed90 _$E119
+// FUNCTION: STBC 0x0070eda0 _$E118
+// FUNCTION: STBC 0x0070edb0 _$E124
+// FUNCTION: STBC 0x0070edc0 _$E123
+// FUNCTION: STBC 0x0070edd0 _$E128
+// FUNCTION: STBC 0x0070ede0 _$E127
 
 // The unit's static initialisers and exit-time registrations (<iostream> and header statics).
-// FUNCTION: STBC 0x0070e7e0 _$E116
-// FUNCTION: STBC 0x0070e7f0 _$E113
-// FUNCTION: STBC 0x0070e800 _$E115
-// FUNCTION: STBC 0x0070e810 _$E114
-// FUNCTION: STBC 0x0070e820 _$E122
-// FUNCTION: STBC 0x0070e830 _$E119
-// FUNCTION: STBC 0x0070e840 _$E121
-// FUNCTION: STBC 0x0070e850 _$E120
-// FUNCTION: STBC 0x0070dcd0 _$E128
-// FUNCTION: STBC 0x0070dce0 _$E124
-// FUNCTION: STBC 0x0070dcf0 _$E127
-// FUNCTION: STBC 0x0070dd00 _$E125
+// FUNCTION: STBC 0x0070e7e0 _$E32
+// FUNCTION: STBC 0x0070e7f0 _$E29
+// FUNCTION: STBC 0x0070e800 _$E31
+// FUNCTION: STBC 0x0070e810 _$E30
+// FUNCTION: STBC 0x0070e820 _$E38
+// FUNCTION: STBC 0x0070e830 _$E35
+// FUNCTION: STBC 0x0070e840 _$E37
+// FUNCTION: STBC 0x0070e850 _$E36
+// FUNCTION: STBC 0x0070dcd0 _$E144
+// FUNCTION: STBC 0x0070dce0 _$E140
+// FUNCTION: STBC 0x0070dcf0 _$E143
+// FUNCTION: STBC 0x0070dd00 _$E141
 
 // DATA: STBC 0x0099b988
 NiTStringMap<TGSoundRegion *> TGSoundRegion::regions;
@@ -347,7 +347,7 @@ Loads the regions SaveRegions saved.
 // FUNCTION: STBC 0x0070e6d0
 bool TGSoundRegion::LoadRegions( TGStream *stream ) {
 	while ( stream->ReadBool() == true ) {
-		TGObject::LoadObject( stream, 0 );
+		TGObject::UnSerializeObject( stream, 0 );
 	}
 	return true;
 }

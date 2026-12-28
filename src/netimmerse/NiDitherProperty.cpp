@@ -3,32 +3,24 @@
 #include "NiRTLib.h"
 #include "NiDitherProperty.h"
 #include "NiStream.h"
-#include "NiAVObject.h"
-#include "NiAccumulator.h"
-#include "NiDirectionalLight.h"
-#include "NiDynamicEffect.h"
-#include "renderer/NiImage.h"
-#include "NiLight.h"
-#include "NiRawImageData.h"
-#include "renderer/NiRender.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007faa40 _$E223
+// FUNCTION: STBC 0x007faa40 _$E98
 // FUNCTION: STBC 0x007faa60 _$E17
 // FUNCTION: STBC 0x007faa80 _$E15
 // FUNCTION: STBC 0x007faa90 _$E23
 // FUNCTION: STBC 0x007faab0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007faac0 _$E37
-// FUNCTION: STBC 0x007faad0 _$E41
-// FUNCTION: STBC 0x007faae0 _$E45
-// FUNCTION: STBC 0x007faaf0 _$E49
-// FUNCTION: STBC 0x007fab00 _$E53
-// FUNCTION: STBC 0x007fab10 _$E58
+// FUNCTION: STBC 0x007faac0 _$E53
+// FUNCTION: STBC 0x007faad0 _$E57
+// FUNCTION: STBC 0x007faae0 _$E61
+// FUNCTION: STBC 0x007faaf0 _$E65
+// FUNCTION: STBC 0x007fab00 _$E69
+// FUNCTION: STBC 0x007fab10 _$E74
 
-// FUNCTION: STBC 0x007fa400 _$E205
-// FUNCTION: STBC 0x007fa420 _$E202
+// FUNCTION: STBC 0x007fa400 _$E80
+// FUNCTION: STBC 0x007fa420 _$E77
 // DATA: STBC 0x9A1F70 ?rtti@NiDitherProperty@@2VNiRTTI@@B
 const NiRTTI NiDitherProperty::rtti( "NiDitherProperty", &NiProperty::rtti );
 
@@ -40,8 +32,8 @@ NiDitherProperty::RegisterLoader
 // FUNCTION: STBC 0x7FA440 ?RegisterLoader@NiDitherProperty@@SAHXZ
 NiImplementRegister( NiDitherProperty )
 
-// FUNCTION: STBC 0x007fa590 _$E211
-// FUNCTION: STBC 0x007fa5b0 _$E208
+// FUNCTION: STBC 0x007fa590 _$E86
+// FUNCTION: STBC 0x007fa5b0 _$E83
 // DATA: STBC 0x9A1F54
 NiPointer<NiDitherProperty> NiDitherProperty::defaultProperty;
 
@@ -62,8 +54,8 @@ public:
 	~_NiDitherPropertyInit() { NiDitherProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x007fa5f0 _$E216
-// FUNCTION: STBC 0x007fa6b0 _$E214
+// FUNCTION: STBC 0x007fa5f0 _$E91
+// FUNCTION: STBC 0x007fa6b0 _$E89
 static _NiDitherPropertyInit init;
 
 /*

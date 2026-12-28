@@ -188,7 +188,7 @@ public:
 
 		int					count;			// 0x00 cells
 		int					offset;			// 0x04 the first root's index once written; -1 before
-		int					unknown08;		// 0x08
+		int					unknown08;		// 0x08 nothing reads or writes it
 		BspChunk *			head;			// 0x0C owned
 		BspChunk *			tail;			// 0x10 the block being filled
 

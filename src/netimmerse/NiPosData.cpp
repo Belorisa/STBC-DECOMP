@@ -3,17 +3,10 @@
 #include "NiRTLib.h"
 #include <assert.h>
 #include "NiPosData.h"
-#include "NiFloatKey.h"
-#include "NiKeyframeController.h"
-#include "NiKeyframeData.h"
-#include "NiKeyframeManager.h"
-#include "NiSequenceStreamHelper.h"
-#include "NiStringExtraData.h"
-#include "NiTextKeyExtraData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007a6350 _$E148
-// FUNCTION: STBC 0x007a6370 _$E147
+// FUNCTION: STBC 0x007a6350 _$E89
+// FUNCTION: STBC 0x007a6370 _$E88
 // FUNCTION: STBC 0x007a6380 _$E17
 // FUNCTION: STBC 0x007a6390 _$E14
 // FUNCTION: STBC 0x007a63a0 _$E16
@@ -24,17 +17,17 @@
 // FUNCTION: STBC 0x007a63f0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007a6400 _$E37
-// FUNCTION: STBC 0x007a6410 _$E36
-// FUNCTION: STBC 0x007a6420 _$E56
-// FUNCTION: STBC 0x007a6430 _$E55
-// FUNCTION: STBC 0x007a6470 _$E60
-// FUNCTION: STBC 0x007a6480 _$E59
+// FUNCTION: STBC 0x007a6400 _$E53
+// FUNCTION: STBC 0x007a6410 _$E52
+// FUNCTION: STBC 0x007a6420 _$E72
+// FUNCTION: STBC 0x007a6430 _$E71
+// FUNCTION: STBC 0x007a6470 _$E76
+// FUNCTION: STBC 0x007a6480 _$E75
 
-// FUNCTION: STBC 0x007a5c80 _$E141
-// FUNCTION: STBC 0x007a5c90 _$E137
-// FUNCTION: STBC 0x007a5cb0 _$E140
-// FUNCTION: STBC 0x007a5cc0 _$E138
+// FUNCTION: STBC 0x007a5c80 _$E82
+// FUNCTION: STBC 0x007a5c90 _$E78
+// FUNCTION: STBC 0x007a5cb0 _$E81
+// FUNCTION: STBC 0x007a5cc0 _$E79
 // DATA: STBC 0x9A0438 ?rtti@NiPosData@@2VNiRTTI@@B
 const NiRTTI NiPosData::rtti( "NiPosData", &NiObject::rtti );
 

@@ -3,40 +3,29 @@
 #include "NiRTLib.h"
 #include "NiMaterialProperty.h"
 #include "NiStream.h"
-#include "NiAVObject.h"
-#include "NiAccumulator.h"
-#include "NiCamera.h"
-#include "NiDynamicEffect.h"
-#include "renderer/NiImage.h"
-#include "NiLODNode.h"
-#include "NiNode.h"
-#include "NiRawImageData.h"
-#include "renderer/NiRender.h"
-#include "NiScreenPolygon.h"
-#include "NiSwitchNode.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00800fb0 _$E238
+// FUNCTION: STBC 0x00800fb0 _$E103
 // FUNCTION: STBC 0x00800fd0 _$E17
 // FUNCTION: STBC 0x00800ff0 _$E15
 // FUNCTION: STBC 0x00801000 _$E23
 // FUNCTION: STBC 0x00801020 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00801030 _$E41
-// FUNCTION: STBC 0x00801040 _$E45
-// FUNCTION: STBC 0x00801050 _$E49
-// FUNCTION: STBC 0x00801060 _$E53
-// FUNCTION: STBC 0x00801070 _$E57
-// FUNCTION: STBC 0x008010c0 _$E63
+// FUNCTION: STBC 0x00801030 _$E57
+// FUNCTION: STBC 0x00801040 _$E61
+// FUNCTION: STBC 0x00801050 _$E65
+// FUNCTION: STBC 0x00801060 _$E69
+// FUNCTION: STBC 0x00801070 _$E73
+// FUNCTION: STBC 0x008010c0 _$E79
 
-// FUNCTION: STBC 0x00800640 _$E220
-// FUNCTION: STBC 0x00800660 _$E217
+// FUNCTION: STBC 0x00800640 _$E85
+// FUNCTION: STBC 0x00800660 _$E82
 // DATA: STBC 0x9A21E0 ?rtti@NiMaterialProperty@@2VNiRTTI@@B
 const NiRTTI NiMaterialProperty::rtti( "NiMaterialProperty", &NiProperty::rtti );
 
 // DATA: STBC 0x978B3C
-int NiMaterialProperty::nextKey = 1;
+int NiMaterialProperty::nextIndex = 1;
 
 /*
 ================
@@ -46,8 +35,8 @@ NiMaterialProperty::RegisterLoader
 // FUNCTION: STBC 0x800680 ?RegisterLoader@NiMaterialProperty@@SAHXZ
 NiImplementRegister( NiMaterialProperty )
 
-// FUNCTION: STBC 0x008007d0 _$E226
-// FUNCTION: STBC 0x008007f0 _$E223
+// FUNCTION: STBC 0x008007d0 _$E91
+// FUNCTION: STBC 0x008007f0 _$E88
 // DATA: STBC 0x9A21F8
 NiPointer<NiMaterialProperty> NiMaterialProperty::defaultProperty;
 
@@ -68,8 +57,8 @@ public:
 	~_NiMaterialPropertyInit() { NiMaterialProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x00800830 _$E231
-// FUNCTION: STBC 0x008008e0 _$E229
+// FUNCTION: STBC 0x00800830 _$E96
+// FUNCTION: STBC 0x008008e0 _$E94
 static _NiMaterialPropertyInit init;
 
 /*
@@ -88,9 +77,9 @@ NiMaterialProperty::NiMaterialProperty() {
 	emissive.r = emissive.g = emissive.b = 0.0f;
 	shininess = 4.0f;
 	alpha = 1.0f;
-	key = nextKey++;
+	index = nextIndex++;
 	SetChanged( true );
-	revision = 1;
+	revID = 1;
 }
 
 /*

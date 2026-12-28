@@ -47,7 +47,7 @@ public:
 	public:
 								LinkRecord() { boneLinkIDs = 0; }
 
-		unsigned int *			boneLinkIDs;	// heap array of boneCount link IDs
+		NiBone **				boneLinkIDs;	// heap array of boneCount link IDs
 	};
 
 	/*
@@ -63,6 +63,9 @@ public:
 		// (AnimOnly.exe 0x44A3D0 and 0x44A390; names invented)
 		NiPoint3			GetOffset() const { return offset; }
 		float				GetWeight() const { return weight; }
+		// (AnimOnly.exe 0x44A3B0 and 0x44A370; names invented)
+		void				SetOffset( const NiPoint3 &offset_ ) { offset = offset_; }
+		void				SetWeight( float weight_ ) { weight = weight_; }
 
 		NiPoint3			offset;
 		float				weight;

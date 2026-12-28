@@ -2,35 +2,35 @@
 
 #include "NiRTLib.h"
 #include <assert.h>
-#include "NiMorphData.h"
-#include "NiBezFloatKey.h"
+#include "NiMorphKey.h"
 #include "NiKeyType6FloatKey.h"
 #include "NiLinFloatKey.h"
-#include "NiMorphKey.h"
+#include "NiBezFloatKey.h"
+#include "NiMorphData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007aab10 _$E46
-// FUNCTION: STBC 0x007aab20 _$E45
-// FUNCTION: STBC 0x007aab30 _$E61
-// FUNCTION: STBC 0x007aab40 _$E60
-// FUNCTION: STBC 0x007aab50 _$E64
-// FUNCTION: STBC 0x007aab60 _$E63
-// FUNCTION: STBC 0x007aab70 _$E73
-// FUNCTION: STBC 0x007aab80 _$E72
-// FUNCTION: STBC 0x007aab90 _$E67
-// FUNCTION: STBC 0x007aaba0 _$E66
-// FUNCTION: STBC 0x007aabb0 _$E70
-// FUNCTION: STBC 0x007aabc0 _$E69
-// FUNCTION: STBC 0x007aabd0 _$E58
-// FUNCTION: STBC 0x007aabe0 _$E57
-// FUNCTION: STBC 0x007aabf0 _$E37
-// FUNCTION: STBC 0x007aac00 _$E36
-// FUNCTION: STBC 0x007aac40 _$E55
-// FUNCTION: STBC 0x007aac50 _$E54
+// FUNCTION: STBC 0x007aab10 _$E32
+// FUNCTION: STBC 0x007aab20 _$E31
+// FUNCTION: STBC 0x007aab30 _$E35
+// FUNCTION: STBC 0x007aab40 _$E34
+// FUNCTION: STBC 0x007aab50 _$E38
+// FUNCTION: STBC 0x007aab60 _$E37
+// FUNCTION: STBC 0x007aab70 _$E41
+// FUNCTION: STBC 0x007aab80 _$E40
+// FUNCTION: STBC 0x007aab90 _$E44
+// FUNCTION: STBC 0x007aaba0 _$E43
+// FUNCTION: STBC 0x007aabb0 _$E47
+// FUNCTION: STBC 0x007aabc0 _$E46
+// FUNCTION: STBC 0x007aabd0 _$E50
+// FUNCTION: STBC 0x007aabe0 _$E49
+// FUNCTION: STBC 0x007aabf0 _$E80
+// FUNCTION: STBC 0x007aac00 _$E79
+// FUNCTION: STBC 0x007aac40 _$E89
+// FUNCTION: STBC 0x007aac50 _$E88
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007aaa60 _$E88
-// FUNCTION: STBC 0x007aaa80 _$E87
+// FUNCTION: STBC 0x007aaa60 _$E104
+// FUNCTION: STBC 0x007aaa80 _$E103
 // FUNCTION: STBC 0x007aaa90 _$E17
 // FUNCTION: STBC 0x007aaaa0 _$E14
 // FUNCTION: STBC 0x007aaab0 _$E16
@@ -40,10 +40,10 @@
 // FUNCTION: STBC 0x007aaaf0 _$E22
 // FUNCTION: STBC 0x007aab00 _$E21
 
-// FUNCTION: STBC 0x007a9e60 _$E79
-// FUNCTION: STBC 0x007a9e70 _$E75
-// FUNCTION: STBC 0x007a9e90 _$E78
-// FUNCTION: STBC 0x007a9ea0 _$E76
+// FUNCTION: STBC 0x007a9e60 _$E95
+// FUNCTION: STBC 0x007a9e70 _$E91
+// FUNCTION: STBC 0x007a9e90 _$E94
+// FUNCTION: STBC 0x007a9ea0 _$E92
 // DATA: STBC 0x9A05D0 ?rtti@NiMorphData@@2VNiRTTI@@B
 const NiRTTI NiMorphData::rtti( "NiMorphData", &NiObject::rtti );
 
@@ -158,7 +158,7 @@ void NiMorphData::SetAndAdjustRelativeTargets( bool relativeTargets_ ) {
 	if ( relativeTargets == relativeTargets_ ) {
 		return;
 	}
-	relativeTargets = relativeTargets_;
+	SetRelativeTargets( relativeTargets_ );
 	if ( !targets ) {
 		return;
 	}
@@ -218,7 +218,7 @@ void NiMorphData::LoadBinary( NiStream &stream ) {
 
 	NiStreamLoadBinary( stream, numTargets );
 	NiStreamLoadBinary( stream, numVertsPerTarget );
-	bool relative;
+	unsigned char relative;
 	NiStreamLoadBinary( stream, relative );
 	relativeTargets = ( relative == true );
 
@@ -278,7 +278,7 @@ void NiMorphData::SaveBinary( NiStream &stream ) {
 
 	NiStreamSaveBinary( stream, numTargets );
 	NiStreamSaveBinary( stream, numVertsPerTarget );
-	bool relative = relativeTargets;
+	unsigned char relative = relativeTargets;
 	NiStreamSaveBinary( stream, relative );
 
 	for ( unsigned int i = 0; i < numTargets; i++ ) {

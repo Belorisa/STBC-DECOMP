@@ -6,15 +6,15 @@
 #include "NiImageFile.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00824670 _$E54
+// FUNCTION: STBC 0x00824670 _$E70
 // FUNCTION: STBC 0x00824690 _$E17
 // FUNCTION: STBC 0x008246b0 _$E15
 // FUNCTION: STBC 0x008246c0 _$E23
 // FUNCTION: STBC 0x008246e0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008246f0 _$E40
-// FUNCTION: STBC 0x00824700 _$E47
+// FUNCTION: STBC 0x008246f0 _$E56
+// FUNCTION: STBC 0x00824700 _$E63
 
 // the SGI image file's magic number
 #define SGI_MAGIC				474
@@ -57,7 +57,7 @@ The file's numbers are big-endian.
 */
 static unsigned char GetByte( NiFile &file ) {
 	unsigned char value;
-	file.Read( &value, sizeof( value ) );
+	NiStreamLoadBinary( file, value );
 	return value;
 }
 
@@ -68,7 +68,7 @@ GetShort
 */
 static unsigned short GetShort( NiFile &file ) {
 	unsigned char bytes[2];
-	file.Read( bytes, sizeof( bytes ) );
+	NiStreamLoadBinary( file, bytes, sizeof( bytes ) );
 	return ( bytes[0] << 8 ) + bytes[1];
 }
 
@@ -79,7 +79,7 @@ GetLong
 */
 static unsigned int GetLong( NiFile &file ) {
 	unsigned char bytes[4];
-	file.Read( bytes, sizeof( bytes ) );
+	NiStreamLoadBinary( file, bytes, sizeof( bytes ) );
 	return ( ( ( ( ( bytes[0] << 8 ) + bytes[1] ) << 8 ) + bytes[2] ) << 8 ) + bytes[3];
 }
 
@@ -107,9 +107,8 @@ A 16 bit value, scaled down to a byte (as 255 to 1).
 // FUNCTION: STBC 0x824510
 static unsigned char GetWordPixel( unsigned char *&cursor ) {
 	unsigned short value;
-	unsigned char *bytes = (unsigned char *)&value;
-	bytes[1] = *cursor++;
-	bytes[0] = *cursor++;
+	( (unsigned char *)&value )[1] = *cursor++;
+	( (unsigned char *)&value )[0] = *cursor++;
 	return value / 255;
 }
 
@@ -147,11 +146,11 @@ value repeated that many times. A zero byte ends the row.
 // FUNCTION: STBC 0x824590
 static void ProcessRLERow( unsigned char *dest, int row, int channel, _SGIHeader *header,
 	unsigned long *starts, NiSGIGetChannel getChannel, unsigned char *&cursor, int stride ) {
-	// MATCH-PENDING: R17, dest's copy: retail keeps count in dest's own parameter slot (0x8245EC), so the pointer that
-	// moves is another variable, but only the frame and the registers show it
+	// a copy of dest moves, as in the debug NetImmerse 3.1 (AnimOnly 0x465054 stores the parameter into a local first);
+	// retail keeps count in dest's own parameter slot (0x8245EC)
 	unsigned char *out = dest;
-	int offset = starts[header->ysize * channel + row]
-		- ( header->ysize * header->zsize * 2 * sizeof( unsigned int ) + SGI_HEADER_SIZE );
+	int dataStart = header->ysize * header->zsize * sizeof( unsigned int ) * 2 + SGI_HEADER_SIZE;	// (name invented)
+	int offset = starts[row + channel * header->ysize] - dataStart;
 	while ( true ) {
 		unsigned char pixel = cursor[offset];
 		if ( !pixel ) {
@@ -178,6 +177,18 @@ static void ProcessRLERow( unsigned char *dest, int row, int channel, _SGIHeader
 
 /*
 ================
+ResetImage
+
+Gives the image the size of the header, with or without alpha (name
+invented; AnimOnly.exe 0x46518A, which only NiReadSGI calls).
+================
+*/
+static bool ResetImage( _SGIHeader *header, bool alpha, NiRawImageData *image ) {
+	return image->Reset( alpha ? NiRawImageData::FORMAT_RGBA : NiRawImageData::FORMAT_RGB, header->xsize, header->ysize );
+}
+
+/*
+================
 NiReadSGI
 
 Reads an SGI image of 1 to 4 channels, verbatim or run-length encoded,
@@ -190,9 +201,12 @@ up.
 bool NiReadSGI( NiFile &file, NiRawImageData *image ) {
 	unsigned long *starts = NULL;
 	unsigned char *data = NULL;
+	int dataSize = 0;
+	int tableSize = 0;
 	bool result = false;
 	unsigned char *buffer = NULL;
-	int dataSize = 0;
+	unsigned char *pixels = NULL;
+	unsigned int stride = 0;
 	_SGIHeader header;
 	NiSGIReadRow readRow;
 
@@ -226,7 +240,7 @@ bool NiReadSGI( NiFile &file, NiRawImageData *image ) {
 
 	if ( header.storage == SGI_STORAGE_RLE ) {
 		// the start table, then the length table, a row of a channel each
-		int tableSize = header.ysize * header.zsize;
+		tableSize = header.ysize * header.zsize;
 		if ( header.bpc != 1 ) {
 			return false;
 		}
@@ -244,29 +258,29 @@ bool NiReadSGI( NiFile &file, NiRawImageData *image ) {
 		}
 		readRow = ProcessRLERow;
 	} else {
-		readRow = ProcessNormalRow;
 		dataSize = header.xsize * header.ysize * header.zsize * header.bpc;
+		readRow = ProcessNormalRow;
 	}
 
 	bool alpha = header.zsize > 3 || header.zsize == 2;
-	if ( image->Reset( alpha ? NiRawImageData::FORMAT_RGBA : NiRawImageData::FORMAT_RGB, header.xsize, header.ysize ) ) {
-		int channels = header.zsize < 3 ? 1 : 3;
+	if ( ResetImage( &header, alpha, image ) ) {
+		int channels = header.zsize >= 3 ? 3 : 1;
 		NiSGIGetChannel getChannel = header.bpc == 2 ? GetWordPixel : GetBytePixel;
 		data = new unsigned char[dataSize];
 		if ( data ) {
 			if ( header.bpc == 1 ) {
-				file.Read( data, dataSize );
+				NiStreamLoadBinary( file, data, dataSize );
 			} else {
 				unsigned short *sample = (unsigned short *)data;
-				for ( int count = dataSize >> 1; count > 0; count-- ) {
+				for ( int i = 0; i < dataSize >> 1; i++ ) {
 					*sample++ = GetShort( file );
 				}
 			}
 			// AnimOnly.exe 0x4648D0 reads the image through its accessors, the
 			// buffer kept between the two
-			unsigned int stride = image->GetRowStride();
+			stride = image->GetRowStride();
 			buffer = data;
-			unsigned char *pixels = image->GetPixels();
+			pixels = image->GetPixels();
 			int pixelSize = alpha ? 4 : 3;
 			int channel, row;
 			for ( channel = 0; channel < 3; channel++ ) {
@@ -275,13 +289,15 @@ bool NiReadSGI( NiFile &file, NiRawImageData *image ) {
 					data = buffer;
 				}
 				for ( row = 0; row < header.ysize; row++ ) {
-					readRow( pixels + ( header.ysize - row - 1 ) * stride + channel, row,
+					unsigned char *dest = pixels + stride * ( header.ysize - row - 1 ) + channel;	// (name invented)
+					readRow( dest, row,
 						channels == 3 ? channel : 0, &header, starts, getChannel, data, pixelSize );
 				}
 			}
 			if ( alpha ) {
 				for ( row = 0; row < header.ysize; row++ ) {
-					readRow( pixels + ( header.ysize - row - 1 ) * stride + 3, row,
+					unsigned char *dest = pixels + stride * ( header.ysize - row - 1 ) + 3;	// (name invented)
+					readRow( dest, row,
 						channels, &header, starts, getChannel, data, pixelSize );
 				}
 			}

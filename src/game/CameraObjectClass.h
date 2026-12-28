@@ -133,9 +133,9 @@ public:
 	void	Turn( float upAngle, float rightAngle );
 	// The rotation with its columns taken from the rows of the matrix,
 	// in the orders 2, 0, 1 and 1, 2, 0; nothing in retail calls them
-	// (0x42C030 and 0x42C0B0).
-	static NiMatrix3	Unknown42C030( const NiMatrix3 &rotation );
-	static NiMatrix3	Unknown42C0B0( const NiMatrix3 &rotation );
+	// (0x42C030 and 0x42C0B0; names invented).
+	static NiMatrix3	ColumnsFromRows201( const NiMatrix3 &rotation );
+	static NiMatrix3	ColumnsFromRows120( const NiMatrix3 &rotation );
 	// Projects the world point onto the screen through the NetImmerse
 	// camera; false without one (0x42C130; invented name, after NiCamera's).
 	bool	WorldPtToScreenPt( const NiPoint3 &point, float &x, float &y );
@@ -221,8 +221,8 @@ public:
 	// the scripts' form, which the SWIG wrapper CameraObjectClass_LookToward
 	// calls (TGPoint3 is an NiPoint3; the casts pick the NiPoint3 form)
 	void	LookToward( TGPoint3 *forward, TGPoint3 *up, float time ) { LookToward( (NiPoint3 *)forward, (NiPoint3 *)up, time ); }
-	// TODO identity: moves the camera from where its NetImmerse camera is
-	// to the position over the time, through 0x42B2E0 (0x42B360)
+	// Moves the camera from where its NetImmerse camera is to the position
+	// over the time, through StartSweep (0x42B360; name invented)
 	void	SweepTo( NiPoint3 *position, float time );
 };
 

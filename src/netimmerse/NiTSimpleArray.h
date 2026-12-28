@@ -62,10 +62,12 @@ NiTSimpleArray::NiTSimpleArray
 ================
 */
 template <class T> inline NiTSimpleArray<T>::NiTSimpleArray( unsigned int maxSize_, unsigned int growBy_ ) {
+	assert( maxSize_ > 0 );
 	maxSize = maxSize_;
 	growBy = growBy_;
 	size = 0;
 	base = new T[maxSize];
+	assert( base );
 }
 
 /*
@@ -73,7 +75,9 @@ template <class T> inline NiTSimpleArray<T>::NiTSimpleArray( unsigned int maxSiz
 NiTSimpleArray::Realloc
 
 Moves the elements into a block of newMaxSize, unless that is the current
-size or would not hold them (Gamebryo lineage name).
+size or would not hold them (Gamebryo lineage name). The statements are the
+debug copies' (AnimOnly.exe 0x4DA040, 0x4F6F30, 0x4F7080); the one-statement
+tests are unbraced as in NiTArray and NiTList.
 ================
 */
 // (retail keeps the NiBezierCylinder unit's copies of the NiPoint3 and
@@ -82,21 +86,17 @@ size or would not hold them (Gamebryo lineage name).
 // FUNCTION: STBC 0x850FE0 ?Realloc@?$NiTSimpleArray@VNiColorA@@@@QAEXI@Z @netimmerse/NiBezierCylinder
 // FUNCTION: STBC 0x838CC0 ?Realloc@?$NiTSimpleArray@G@@QAEXI@Z @netimmerse/NiBezierTriangle
 template <class T> inline void NiTSimpleArray<T>::Realloc( unsigned int newMaxSize ) {
-	// the size test nested, as Gamebryo 1.1.2 NiTSet's (whose inner test is an
-	// assert); the nesting sets the inline cost that NiBezierCylinder's and
-	// NiBezierRectangle's VirtualSlot44 expand it by
-	// maxSize is stored before the old block is saved: the standalone copies
-	// read the same either way, NiBezierMesh::AddQuarticTriangle's inlined Adds
-	// store it first
-	if ( newMaxSize != maxSize ) {
-		if ( newMaxSize >= size ) {
-			maxSize = newMaxSize;
-			T *oldBase = base;
-			base = new T[maxSize];
-			memcpy( base, oldBase, size * sizeof( T ) );
-			delete [] oldBase;
-		}
-	}
+	assert( newMaxSize > 0 );
+	if ( newMaxSize == maxSize )
+		return;
+	if ( newMaxSize < size )
+		return;
+	maxSize = newMaxSize;
+	T *oldBase = base;
+	base = new T[maxSize];
+	assert( base );
+	memcpy( base, oldBase, size * sizeof( T ) );
+	delete [] oldBase;
 }
 
 /*
@@ -111,9 +111,8 @@ returns its index.
 // FUNCTION: STBC 0x850E20 ?Add@?$NiTSimpleArray@VNiColorA@@@@QAEIVNiColorA@@@Z @netimmerse/NiBezierCylinder
 // FUNCTION: STBC 0x838C10 ?Add@?$NiTSimpleArray@G@@QAEIG@Z @netimmerse/NiBezierTriangle
 template <class T> inline unsigned int NiTSimpleArray<T>::Add( T item ) {
-	while ( size >= maxSize ) {
+	while ( size >= maxSize )
 		Realloc( size * growBy );
-	}
 	base[size] = item;
 	return size++;
 }

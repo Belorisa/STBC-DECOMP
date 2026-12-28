@@ -25,7 +25,6 @@
 #define __NIALPHAACCUMULATOR_H__
 
 #include "NiClusterAccumulator.h"
-#include "NiAlphaProperty.h"
 #include "NiCamera.h"
 #include "NiStreamMacros.h"
 
@@ -81,6 +80,9 @@ protected:
 };
 
 NiRegisterStream( NiAlphaAccumulator );
+
+// for the inline below only: retail registers NiAlphaProperty after this class
+#include "NiAlphaProperty.h"
 
 /*
 ================

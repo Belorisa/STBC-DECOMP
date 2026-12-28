@@ -161,7 +161,7 @@ protected:
 	bool	usePerformanceCounter;		// 0x1C set: GetTimeSinceFrameStart uses the performance counter (invented name)
 	__int64	frameStartCount;			// 0x20 the counter at the frame start (invented name)
 	__int64	countFrequency;				// 0x28 the counter's frequency (invented name)
-	int		unknown30;					// 0x30
+	int		unknown30;					// 0x30 nothing reads or writes it
 	bool	firstUpdate;				// 0x34 set until the first UpdateTime starts the clock (invented name)
 	int		updateNumber;				// 0x38 frames so far
 	int		profileID;					// 0x3C PFID_INVALID from the constructor, read nowhere (name invented)

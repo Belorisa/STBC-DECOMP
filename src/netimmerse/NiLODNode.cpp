@@ -6,38 +6,34 @@
 #include "NiCollisionRecord.h"
 #include "NiCamera.h"
 #include "NiStream.h"
-#include "NiGeometry.h"
-#include "NiGeometryData.h"
-#include "NiLines.h"
-#include "NiLinesData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00800500 _$E247
+// FUNCTION: STBC 0x00800500 _$E163
 // FUNCTION: STBC 0x008003f0 _$E17
 // FUNCTION: STBC 0x00800410 _$E15
 // FUNCTION: STBC 0x00800420 _$E23
 // FUNCTION: STBC 0x00800440 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008004f0 _$E37
-// FUNCTION: STBC 0x00800520 _$E45
-// FUNCTION: STBC 0x00800530 _$E49
-// FUNCTION: STBC 0x00800540 _$E53
-// FUNCTION: STBC 0x00800550 _$E57
-// FUNCTION: STBC 0x00800560 _$E79
-// FUNCTION: STBC 0x00800570 _$E41
-// FUNCTION: STBC 0x00800580 _$E86
-// FUNCTION: STBC 0x00800590 _$E99
-// FUNCTION: STBC 0x008005b0 _$E191
-// FUNCTION: STBC 0x008005c0 _$E195
-// FUNCTION: STBC 0x008005d0 _$E199
-// FUNCTION: STBC 0x008005e0 _$E206
-// FUNCTION: STBC 0x008005f0 _$E210
-// FUNCTION: STBC 0x00800630 _$E214
-// FUNCTION: STBC 0x008005a0 _$E104
+// FUNCTION: STBC 0x008004f0 _$E53
+// FUNCTION: STBC 0x00800520 _$E61
+// FUNCTION: STBC 0x00800530 _$E65
+// FUNCTION: STBC 0x00800540 _$E69
+// FUNCTION: STBC 0x00800550 _$E73
+// FUNCTION: STBC 0x00800560 _$E95
+// FUNCTION: STBC 0x00800570 _$E57
+// FUNCTION: STBC 0x00800580 _$E102
+// FUNCTION: STBC 0x00800590 _$E115
+// FUNCTION: STBC 0x008005b0 _$E127
+// FUNCTION: STBC 0x008005c0 _$E131
+// FUNCTION: STBC 0x008005d0 _$E135
+// FUNCTION: STBC 0x008005e0 _$E142
+// FUNCTION: STBC 0x008005f0 _$E146
+// FUNCTION: STBC 0x00800630 _$E150
+// FUNCTION: STBC 0x008005a0 _$E120
 
-// FUNCTION: STBC 0x007ff0e0 _$E240
-// FUNCTION: STBC 0x007ff100 _$E237
+// FUNCTION: STBC 0x007ff0e0 _$E156
+// FUNCTION: STBC 0x007ff100 _$E153
 // DATA: STBC 0x9A21B0 ?rtti@NiLODNode@@2VNiRTTI@@B
 const NiRTTI NiLODNode::rtti( "NiLODNode", &NiSwitchNode::rtti );
 
@@ -69,7 +65,8 @@ NiLODNode::~NiLODNode
 // FUNCTION: STBC 0x7FF2F0
 NiLODNode::~NiLODNode() {
 	for ( unsigned int i = 0; i < ranges.GetSize(); i++ ) {
-		delete ranges.GetAt( i );
+		Range *range = ranges.GetAt( i );
+		delete range;
 	}
 }
 
@@ -105,8 +102,8 @@ void NiLODNode::UpdateRangeWorldLocations() {
 		Range *range = ranges.GetAt( i );
 		if ( range ) {
 			range->worldLocation = worldRotate * ( worldScale * range->location ) + worldTranslate;
-			range->worldNearDistance = range->nearDistance * worldScale;
-			range->worldFarDistance = range->farDistance * worldScale;
+			range->worldNearDistance = worldScale * range->nearDistance;
+			range->worldFarDistance = worldScale * range->farDistance;
 		}
 	}
 }
@@ -183,7 +180,7 @@ NiLODNode::OnPostDisplay
 */
 // FUNCTION: STBC 0x7FF8B0
 void NiLODNode::OnPostDisplay( NiCamera *camera ) {
-	if ( children.GetSize() > 0 && GetIndex() >= 0 ) {
+	if ( children.GetSize() > 0 && index >= 0 ) {
 		NiSwitchNode::OnPostDisplay( camera );
 	}
 }

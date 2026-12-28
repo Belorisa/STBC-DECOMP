@@ -62,8 +62,8 @@ public:
 	virtual void			UpdateWorldVertices();
 	virtual void			UpdateWorldNormals();
 
-	// TODO identity: slot 31 draws the particles through the renderer at the
-	// argument's 0x188 and counts the shapes, triangles and vertices drawn
+	// draws the particles through the camera's renderer and counts the
+	// shapes, triangles and vertices drawn (DamageTool.exe's name)
 	virtual void			Display( NiCamera *camera );
 
 	// particles take no part in NiTriBasedGeom's slot 34

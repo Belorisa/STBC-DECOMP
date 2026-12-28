@@ -6,21 +6,15 @@
 
 #include "NiColor.h"
 #include "NiStream.h"
-#include "NiExtraData.h"
-#include "NiObject.h"
-#include "NiObjectNET.h"
-#include "NiProperty.h"
-#include "NiTimeController.h"
-#include "NiZBufferProperty.h"
 
 // The four colour constants' dynamic initialisers.
-// FUNCTION: STBC 0x008115a0 _$E65
-// FUNCTION: STBC 0x008115c0 _$E68
-// FUNCTION: STBC 0x008115e0 _$E71
-// FUNCTION: STBC 0x00811610 _$E74
+// FUNCTION: STBC 0x008115a0 _$E53
+// FUNCTION: STBC 0x008115c0 _$E56
+// FUNCTION: STBC 0x008115e0 _$E59
+// FUNCTION: STBC 0x00811610 _$E62
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00811960 _$E81
+// FUNCTION: STBC 0x00811960 _$E69
 // FUNCTION: STBC 0x00811980 _$E17
 // FUNCTION: STBC 0x008119a0 _$E15
 // FUNCTION: STBC 0x008119b0 _$E23

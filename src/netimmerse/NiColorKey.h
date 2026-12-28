@@ -48,6 +48,7 @@ public:
 	};
 
 	float					GetTime() const { return time; }
+	const NiColorA &		GetColor() const { return color; }	// Gamebryo lineage name (AnimOnly.exe 0x487E60)
 
 	// the color at time, searching from the key the last call found
 	// (0x79D4F0; Gamebryo lineage name)
@@ -69,6 +70,7 @@ public:
 
 	// a type's functions, as the other classes read them (Gamebryo lineage
 	// names)
+	static InterpFunction	GetInterpFunction( KeyType type ) { return interpFunctions[type]; }	// AnimOnly.exe 0x487EE0
 	static CreateFunction	GetCreateFunction( KeyType type ) { return createFunctions[type]; }
 	static EqualFunction	GetEqualFunction( KeyType type ) { return equalFunctions[type]; }
 	static SaveFunction	GetSaveFunction( KeyType type ) { return saveFunctions[type]; }

@@ -6,39 +6,24 @@
 
 #include "NiVertexColorProperty.h"
 #include "NiStream.h"
-#include "NiAVObject.h"
-#include "NiAccumulator.h"
-#include "NiCamera.h"
-#include "NiDynamicEffect.h"
-#include "NiGeometry.h"
-#include "NiGeometryData.h"
-#include "renderer/NiImage.h"
-#include "NiNode.h"
-#include "NiRawImageData.h"
-#include "renderer/NiRender.h"
-#include "NiScreenPolygon.h"
-#include "NiTriBasedGeom.h"
-#include "NiTriBasedGeomData.h"
-#include "NiTriStrips.h"
-#include "NiTriStripsData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0080fe80 _$E261
+// FUNCTION: STBC 0x0080fe80 _$E98
 // FUNCTION: STBC 0x0080fea0 _$E17
 // FUNCTION: STBC 0x0080fec0 _$E15
 // FUNCTION: STBC 0x0080fed0 _$E23
 // FUNCTION: STBC 0x0080fef0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080ff00 _$E37
-// FUNCTION: STBC 0x0080ff10 _$E41
-// FUNCTION: STBC 0x0080ff20 _$E45
-// FUNCTION: STBC 0x0080ff30 _$E49
-// FUNCTION: STBC 0x0080ff40 _$E53
-// FUNCTION: STBC 0x0080ff50 _$E58
+// FUNCTION: STBC 0x0080ff00 _$E53
+// FUNCTION: STBC 0x0080ff10 _$E57
+// FUNCTION: STBC 0x0080ff20 _$E61
+// FUNCTION: STBC 0x0080ff30 _$E65
+// FUNCTION: STBC 0x0080ff40 _$E69
+// FUNCTION: STBC 0x0080ff50 _$E74
 
-// FUNCTION: STBC 0x0080f690 _$E243
-// FUNCTION: STBC 0x0080f6b0 _$E240
+// FUNCTION: STBC 0x0080f690 _$E80
+// FUNCTION: STBC 0x0080f6b0 _$E77
 // DATA: STBC 0x9A2758 ?rtti@NiVertexColorProperty@@2VNiRTTI@@B
 const NiRTTI NiVertexColorProperty::rtti( "NiVertexColorProperty", &NiProperty::rtti );
 
@@ -50,8 +35,8 @@ NiVertexColorProperty::RegisterLoader
 // FUNCTION: STBC 0x80F6D0 ?RegisterLoader@NiVertexColorProperty@@SAHXZ
 NiImplementRegister( NiVertexColorProperty )
 
-// FUNCTION: STBC 0x0080f820 _$E249
-// FUNCTION: STBC 0x0080f840 _$E246
+// FUNCTION: STBC 0x0080f820 _$E86
+// FUNCTION: STBC 0x0080f840 _$E83
 // DATA: STBC 0x9A2750
 NiPointer<NiVertexColorProperty> NiVertexColorProperty::defaultProperty;
 
@@ -72,8 +57,8 @@ public:
 	~_NiVertexColorPropertyInit() { NiVertexColorProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x0080f880 _$E254
-// FUNCTION: STBC 0x0080f950 _$E252
+// FUNCTION: STBC 0x0080f880 _$E91
+// FUNCTION: STBC 0x0080f950 _$E89
 static _NiVertexColorPropertyInit init;
 
 /*

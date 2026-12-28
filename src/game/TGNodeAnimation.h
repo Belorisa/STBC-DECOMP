@@ -52,10 +52,6 @@ public:
 	// top-level assignment has budget to expand, so it is one level down
 	void			SetKeyframeData( NiKeyframeData *data ) { keyframeData = data; }
 	void			SetVisData( NiVisData *data ) { visData = data; }
-	void			SetRotate( const NiMatrix3 &rotate_ ) { rotate = rotate_; }
-	void			SetTranslate( const NiPoint3 &translate_ ) { translate = translate_; }
-	void			SetScale( float scale_ ) { scale = scale_; }
-	void			SetAppCulled( bool appCulled_ ) { appCulled = appCulled_; }
 
 	// The node's translation and scale, through a copy (invented; names
 	// invented): BlendAnimation's blend branch copies both through the FPU

@@ -77,7 +77,7 @@ protected:
 	float					radius;
 	float					radiusSquared;
 	float					bounce;			// the share of the velocity kept after a hit
-	float					unknown18;
+	float					unknown18;		// both 0 after construction; only streamed, copied and compared
 	float					unknown1C;
 	NiPoint3				position;		// the centre, model space
 	NiPoint3				worldPosition;	// set by UpdateWorld

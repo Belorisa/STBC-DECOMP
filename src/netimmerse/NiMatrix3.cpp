@@ -10,14 +10,14 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x008158d0 _$E50
+// FUNCTION: STBC 0x008158d0 _$E66
 // FUNCTION: STBC 0x00815870 _$E17
 // FUNCTION: STBC 0x00815890 _$E15
 // FUNCTION: STBC 0x008158a0 _$E23
 // FUNCTION: STBC 0x008158c0 _$E21
 
-// FUNCTION: STBC 0x00813360 _$E40
-// FUNCTION: STBC 0x008133c0 _$E43
+// FUNCTION: STBC 0x00813360 _$E56
+// FUNCTION: STBC 0x008133c0 _$E59
 // DATA: STBC 0x9A2900 ?ZERO@NiMatrix3@@2V1@B
 const NiMatrix3 NiMatrix3::ZERO( NiPoint3( 0.0f, 0.0f, 0.0f ), NiPoint3( 0.0f, 0.0f, 0.0f ), NiPoint3( 0.0f, 0.0f, 0.0f ) );
 // DATA: STBC 0x9A2928 ?IDENTITY@NiMatrix3@@2V1@B
@@ -100,8 +100,8 @@ NiMatrix3::MakeXRotation
 */
 // FUNCTION: STBC 0x813500
 void NiMatrix3::MakeXRotation( float angle ) {
-	float cs = (float)cos( angle );
-	float sn = (float)sin( angle );
+	float cs = NiCos( angle );
+	float sn = NiSin( angle );
 
 	entry[0][0] = 1.0f;
 	entry[0][1] = 0.0f;
@@ -121,8 +121,8 @@ NiMatrix3::MakeYRotation
 */
 // FUNCTION: STBC 0x813540
 void NiMatrix3::MakeYRotation( float angle ) {
-	float cs = (float)cos( angle );
-	float sn = (float)sin( angle );
+	float cs = NiCos( angle );
+	float sn = NiSin( angle );
 
 	entry[0][0] = cs;
 	entry[0][1] = 0.0f;
@@ -142,8 +142,8 @@ NiMatrix3::MakeZRotation
 */
 // FUNCTION: STBC 0x813580
 void NiMatrix3::MakeZRotation( float angle ) {
-	float cs = (float)cos( angle );
-	float sn = (float)sin( angle );
+	float cs = NiCos( angle );
+	float sn = NiSin( angle );
 
 	entry[0][0] = cs;
 	entry[0][1] = sn;
@@ -165,8 +165,8 @@ Rotation by angle about the unit axis (x, y, z).
 */
 // FUNCTION: STBC 0x8135C0 ?MakeRotation@NiMatrix3@@QAEXMMMM@Z
 void NiMatrix3::MakeRotation( float angle, float x, float y, float z ) {
-	float cs = (float)cos( angle );
-	float sn = (float)sin( angle );
+	float cs = NiCos( angle );
+	float sn = NiSin( angle );
 	float omcs = 1.0f - cs;
 	float x2 = x * x;
 	float y2 = y * y;
@@ -357,7 +357,7 @@ bool NiMatrix3::Inverse( NiMatrix3 &inv ) const {
 	inv.entry[2][2] = entry[0][0] * entry[1][1] - entry[0][1] * entry[1][0];
 
 	float det = entry[0][0] * inv.entry[0][0] + entry[0][1] * inv.entry[1][0] + entry[0][2] * inv.entry[2][0];
-	if ( (float)fabs( det ) <= 1e-06f ) {
+	if ( NiAbs( det ) <= 1e-06f ) {
 		return false;
 	}
 
@@ -415,13 +415,12 @@ leaves the axis fixed.
 // FUNCTION: STBC 0x813CB0
 void NiMatrix3::ExtractAngleAndAxis( float &angle, float &x, float &y, float &z ) const {
 	float trace = entry[0][0] + entry[1][1] + entry[2][2];
-	float cs = 0.5f * ( trace - 1.0f );
-	angle = NiACos( cs );
+	angle = NiACos( 0.5f * ( trace - 1.0f ) );
 
 	x = entry[1][2] - entry[2][1];
 	y = entry[2][0] - entry[0][2];
 	z = entry[0][1] - entry[1][0];
-	float length = sqrtf( x * x + y * y + z * z );
+	float length = NiSqrt( x * x + y * y + z * z );
 	const float epsilon = 1e-06f;
 	if ( length > epsilon ) {
 		float invLength = 1.0f / length;
@@ -430,41 +429,41 @@ void NiMatrix3::ExtractAngleAndAxis( float &angle, float &x, float &y, float &z 
 		z *= invLength;
 	} else if ( angle > 1.0f ) {
 		// the angle is pi
-		x = sqrtf( 0.5f * ( 1.0f + entry[0][0] ) );
-		y = sqrtf( 0.5f * ( 1.0f + entry[1][1] ) );
-		z = sqrtf( 0.5f * ( 1.0f + entry[2][2] ) );
+		x = NiSqrt( 0.5f * ( 1.0f + entry[0][0] ) );
+		y = NiSqrt( 0.5f * ( 1.0f + entry[1][1] ) );
+		z = NiSqrt( 0.5f * ( 1.0f + entry[2][2] ) );
 
 		float tx, ty, tz;
-		tx = x * entry[0][0] + y * entry[0][1] + z * entry[0][2] - x;
-		ty = x * entry[1][0] + y * entry[1][1] + z * entry[1][2] - y;
-		tz = x * entry[2][0] + y * entry[2][1] + z * entry[2][2] - z;
+		tx = entry[0][0] * x + entry[0][1] * y + entry[0][2] * z - x;
+		ty = entry[1][0] * x + entry[1][1] * y + entry[1][2] * z - y;
+		tz = entry[2][0] * x + entry[2][1] * y + entry[2][2] * z - z;
 		length = tx * tx + ty * ty + tz * tz;
 		if ( length < epsilon ) {
 			return;
 		}
 
 		y = -y;
-		tx = x * entry[0][0] + y * entry[0][1] + z * entry[0][2] - x;
-		ty = x * entry[1][0] + y * entry[1][1] + z * entry[1][2] - y;
-		tz = x * entry[2][0] + y * entry[2][1] + z * entry[2][2] - z;
+		tx = entry[0][0] * x + entry[0][1] * y + entry[0][2] * z - x;
+		ty = entry[1][0] * x + entry[1][1] * y + entry[1][2] * z - y;
+		tz = entry[2][0] * x + entry[2][1] * y + entry[2][2] * z - z;
 		length = tx * tx + ty * ty + tz * tz;
 		if ( length < epsilon ) {
 			return;
 		}
 
 		z = -z;
-		tx = x * entry[0][0] + y * entry[0][1] + z * entry[0][2] - x;
-		ty = x * entry[1][0] + y * entry[1][1] + z * entry[1][2] - y;
-		tz = x * entry[2][0] + y * entry[2][1] + z * entry[2][2] - z;
+		tx = entry[0][0] * x + entry[0][1] * y + entry[0][2] * z - x;
+		ty = entry[1][0] * x + entry[1][1] * y + entry[1][2] * z - y;
+		tz = entry[2][0] * x + entry[2][1] * y + entry[2][2] * z - z;
 		length = tx * tx + ty * ty + tz * tz;
 		if ( length < epsilon ) {
 			return;
 		}
 
 		y = -y;
-		tx = x * entry[0][0] + y * entry[0][1] + z * entry[0][2] - x;
-		ty = x * entry[1][0] + y * entry[1][1] + z * entry[1][2] - y;
-		tz = x * entry[2][0] + y * entry[2][1] + z * entry[2][2] - z;
+		tx = entry[0][0] * x + entry[0][1] * y + entry[0][2] * z - x;
+		ty = entry[1][0] * x + entry[1][1] * y + entry[1][2] * z - y;
+		tz = entry[2][0] * x + entry[2][1] * y + entry[2][2] * z - z;
 		length = tx * tx + ty * ty + tz * tz;
 		if ( length < epsilon ) {
 			return;
@@ -594,15 +593,15 @@ NiMatrix3 NiMatrix3::Congruence( const NiMatrix3 &rot ) const {
 ================
 NiMatrix3::TransformVertices
 
-out[i] = rot * in[i] + trans.
+out[i] = trans + rot * in[i].
 ================
 */
 // FUNCTION: STBC 0x814360
 void NiMatrix3::TransformVertices( const NiMatrix3 &rot, const NiPoint3 &trans, unsigned int count, const NiPoint3 *in, NiPoint3 *out ) {
 	for ( unsigned int i = 0; i < count; i++ ) {
-		out[i].x = rot.entry[0][0] * in[i].x + rot.entry[0][1] * in[i].y + rot.entry[0][2] * in[i].z + trans.x;
-		out[i].y = rot.entry[1][0] * in[i].x + rot.entry[1][1] * in[i].y + rot.entry[1][2] * in[i].z + trans.y;
-		out[i].z = rot.entry[2][0] * in[i].x + rot.entry[2][1] * in[i].y + rot.entry[2][2] * in[i].z + trans.z;
+		out[i].x = trans.x + rot.entry[0][0] * in[i].x + rot.entry[0][1] * in[i].y + rot.entry[0][2] * in[i].z;
+		out[i].y = trans.y + rot.entry[1][0] * in[i].x + rot.entry[1][1] * in[i].y + rot.entry[1][2] * in[i].z;
+		out[i].z = trans.z + rot.entry[2][0] * in[i].x + rot.entry[2][1] * in[i].y + rot.entry[2][2] * in[i].z;
 	}
 }
 
@@ -635,9 +634,9 @@ void NiMatrix3::TransformVerticesAndNormals( const NiMatrix3 &rot, const NiPoint
 											 const NiPoint3 *inVertex, NiPoint3 *outVertex, const NiPoint3 *inNormal,
 											 NiPoint3 *outNormal ) {
 	for ( unsigned int i = 0; i < count; i++ ) {
-		outVertex[i].x = rot.entry[0][0] * inVertex[i].x + rot.entry[0][1] * inVertex[i].y + rot.entry[0][2] * inVertex[i].z + trans.x;
-		outVertex[i].y = rot.entry[1][0] * inVertex[i].x + rot.entry[1][1] * inVertex[i].y + rot.entry[1][2] * inVertex[i].z + trans.y;
-		outVertex[i].z = rot.entry[2][0] * inVertex[i].x + rot.entry[2][1] * inVertex[i].y + rot.entry[2][2] * inVertex[i].z + trans.z;
+		outVertex[i].x = trans.x + rot.entry[0][0] * inVertex[i].x + rot.entry[0][1] * inVertex[i].y + rot.entry[0][2] * inVertex[i].z;
+		outVertex[i].y = trans.y + rot.entry[1][0] * inVertex[i].x + rot.entry[1][1] * inVertex[i].y + rot.entry[1][2] * inVertex[i].z;
+		outVertex[i].z = trans.z + rot.entry[2][0] * inVertex[i].x + rot.entry[2][1] * inVertex[i].y + rot.entry[2][2] * inVertex[i].z;
 		outNormal[i].x = rot.entry[0][0] * inNormal[i].x + rot.entry[1][0] * inNormal[i].y + rot.entry[2][0] * inNormal[i].z;
 		outNormal[i].y = rot.entry[0][1] * inNormal[i].x + rot.entry[1][1] * inNormal[i].y + rot.entry[2][1] * inNormal[i].z;
 		outNormal[i].z = rot.entry[0][2] * inNormal[i].x + rot.entry[1][2] * inNormal[i].y + rot.entry[2][2] * inNormal[i].z;
@@ -679,6 +678,7 @@ NiMatrix3::Tridiagonal
 */
 // FUNCTION: STBC 0x814680
 void NiMatrix3::Tridiagonal( float diag[3], float subd[3] ) {
+	const float epsilon = 1e-08f;
 	float a = entry[0][0];
 	float b = entry[0][1];
 	float c = entry[0][2];
@@ -688,8 +688,8 @@ void NiMatrix3::Tridiagonal( float diag[3], float subd[3] ) {
 
 	diag[0] = a;
 	subd[2] = 0.0f;
-	if ( (float)fabs( c ) >= 1e-08f ) {
-		float length = (float)sqrt( b * b + c * c );
+	if ( NiAbs( c ) >= epsilon ) {
+		float length = NiSqrt( b * b + c * c );
 		b /= length;
 		c /= length;
 		float q = 2.0f * b * e + c * ( f - d );
@@ -815,12 +815,12 @@ bool NiMatrix3::ToEulerAnglesXYZ( float &xAngle, float &yAngle, float &zAngle ) 
 		// not unique: any zAngle works with the matching xAngle
 		float angle = NiFastATan2( entry[1][0], entry[1][1] );
 		zAngle = 0.0f;
-		xAngle = angle;
+		xAngle = angle - zAngle;
 		return false;
 	}
 	float angle = NiFastATan2( entry[1][0], entry[1][1] );
 	zAngle = 0.0f;
-	xAngle = -angle;
+	xAngle = zAngle - angle;
 	return false;
 }
 
@@ -844,12 +844,12 @@ bool NiMatrix3::ToEulerAnglesXZY( float &xAngle, float &zAngle, float &yAngle ) 
 		// not unique: any yAngle works with the matching xAngle
 		float angle = NiFastATan2( -entry[2][0], entry[2][2] );
 		yAngle = 0.0f;
-		xAngle = angle;
+		xAngle = angle - yAngle;
 		return false;
 	}
 	float angle = NiFastATan2( -entry[2][0], entry[2][2] );
 	yAngle = 0.0f;
-	xAngle = -angle;
+	xAngle = yAngle - angle;
 	return false;
 }
 
@@ -873,12 +873,12 @@ bool NiMatrix3::ToEulerAnglesYXZ( float &yAngle, float &xAngle, float &zAngle ) 
 		// not unique: any zAngle works with the matching yAngle
 		float angle = NiFastATan2( -entry[0][1], entry[0][0] );
 		zAngle = 0.0f;
-		yAngle = angle;
+		yAngle = angle - zAngle;
 		return false;
 	}
 	float angle = NiFastATan2( -entry[0][1], entry[0][0] );
 	zAngle = 0.0f;
-	yAngle = -angle;
+	yAngle = zAngle - angle;
 	return false;
 }
 
@@ -902,12 +902,12 @@ bool NiMatrix3::ToEulerAnglesYZX( float &yAngle, float &zAngle, float &xAngle ) 
 		// not unique: any xAngle works with the matching yAngle
 		float angle = NiFastATan2( entry[2][1], entry[2][2] );
 		xAngle = 0.0f;
-		yAngle = angle;
+		yAngle = angle - xAngle;
 		return false;
 	}
 	float angle = NiFastATan2( entry[2][1], entry[2][2] );
 	xAngle = 0.0f;
-	yAngle = -angle;
+	yAngle = xAngle - angle;
 	return false;
 }
 
@@ -931,12 +931,12 @@ bool NiMatrix3::ToEulerAnglesZXY( float &zAngle, float &xAngle, float &yAngle ) 
 		// not unique: any yAngle works with the matching zAngle
 		float angle = NiFastATan2( entry[0][2], entry[0][0] );
 		yAngle = 0.0f;
-		zAngle = angle;
+		zAngle = angle - yAngle;
 		return false;
 	}
 	float angle = NiFastATan2( entry[0][2], entry[0][0] );
 	yAngle = 0.0f;
-	zAngle = -angle;
+	zAngle = yAngle - angle;
 	return false;
 }
 
@@ -960,12 +960,12 @@ bool NiMatrix3::ToEulerAnglesZYX( float &zAngle, float &yAngle, float &xAngle ) 
 		// not unique: any xAngle works with the matching zAngle
 		float angle = NiFastATan2( -entry[0][1], entry[0][2] );
 		xAngle = 0.0f;
-		zAngle = angle;
+		zAngle = angle - xAngle;
 		return false;
 	}
 	float angle = NiFastATan2( -entry[0][1], entry[0][2] );
 	xAngle = 0.0f;
-	zAngle = -angle;
+	zAngle = xAngle - angle;
 	return false;
 }
 

@@ -50,11 +50,10 @@ public:
 	*/
 	class LinkRecord : public NiAVObject::LinkRecord {
 	public:
-		// TODO identity: the element type; a 4-byte type whose array vtable
-		// differs from those of NiTArray<unsigned int> (0x88B914) and
-		// NiTArray<unsigned long> (0x8990D8). The particle system controller's
-		// record (0x7B2320) has another array of the same type.
-		NiTArray<int>			affectedNodeLinkIDs;
+		// NiNode pointers: DamageTool.exe's NiDirectionalLight unit has the
+		// array's destructor (NiTArray<NiNode *>, 0x431CC0 there). The particle
+		// system controller's record (0x7B2320) has another array of the type.
+		NiTArray<NiNode *>		affectedNodeLinkIDs;
 	};
 
 	// FUNCTION: STBC 0x7E2970 ?GetRTTI@NiDynamicEffect@@UBEPBVNiRTTI@@XZ

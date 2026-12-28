@@ -10,7 +10,8 @@
 	VC6 basic_string<unsigned short> code inlined. 16 bytes.
 
 	Only SetString, CompareC, Compare, Find, FindC, GetLength and Append are
-	named by the SWIG wrappers; the other names are invented.
+	named by the SWIG wrappers, and DebugPrint by SWON's build
+	(Tesla_pt.exe); the other names are invented.
 
 ===============================================================================
 */

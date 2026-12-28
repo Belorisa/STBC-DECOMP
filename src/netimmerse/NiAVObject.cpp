@@ -11,30 +11,30 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007ddee0 _$E219
+// FUNCTION: STBC 0x007ddee0 _$E155
 // FUNCTION: STBC 0x007ddd30 _$E17
 // FUNCTION: STBC 0x007ddd50 _$E15
 // FUNCTION: STBC 0x007ddd60 _$E23
 // FUNCTION: STBC 0x007ddd80 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007dddb0 _$E37
-// FUNCTION: STBC 0x007dddc0 _$E41
-// FUNCTION: STBC 0x007dddd0 _$E45
-// FUNCTION: STBC 0x007ddde0 _$E49
-// FUNCTION: STBC 0x007ddf00 _$E53
-// FUNCTION: STBC 0x007ddfc0 _$E75
-// FUNCTION: STBC 0x007ddfd0 _$E79
-// FUNCTION: STBC 0x007ddfe0 _$E86
-// FUNCTION: STBC 0x007ddff0 _$E99
-// FUNCTION: STBC 0x007de010 _$E191
-// FUNCTION: STBC 0x007de020 _$E195
-// FUNCTION: STBC 0x007de030 _$E199
-// FUNCTION: STBC 0x007de040 _$E206
-// FUNCTION: STBC 0x007de000 _$E104
+// FUNCTION: STBC 0x007dddb0 _$E53
+// FUNCTION: STBC 0x007dddc0 _$E57
+// FUNCTION: STBC 0x007dddd0 _$E61
+// FUNCTION: STBC 0x007ddde0 _$E65
+// FUNCTION: STBC 0x007ddf00 _$E69
+// FUNCTION: STBC 0x007ddfc0 _$E91
+// FUNCTION: STBC 0x007ddfd0 _$E95
+// FUNCTION: STBC 0x007ddfe0 _$E102
+// FUNCTION: STBC 0x007ddff0 _$E115
+// FUNCTION: STBC 0x007de010 _$E127
+// FUNCTION: STBC 0x007de020 _$E131
+// FUNCTION: STBC 0x007de030 _$E135
+// FUNCTION: STBC 0x007de040 _$E142
+// FUNCTION: STBC 0x007de000 _$E120
 
-// FUNCTION: STBC 0x007dbf30 _$E212
-// FUNCTION: STBC 0x007dbf50 _$E209
+// FUNCTION: STBC 0x007dbf30 _$E148
+// FUNCTION: STBC 0x007dbf50 _$E145
 // DATA: STBC 0x9A1578 ?rtti@NiAVObject@@2VNiRTTI@@B
 const NiRTTI NiAVObject::rtti( "NiAVObject", &NiObjectNET::rtti );
 
@@ -78,10 +78,7 @@ NiAVObject::~NiAVObject
 */
 // FUNCTION: STBC 0x7DC210
 NiAVObject::~NiAVObject() {
-	// AnimOnly.exe 0x414986 calls Gamebryo's DetachAllProperties here (0x417890);
-	// declaring it in NiAVObject.h loses AILogScope::Report (0x474FD0, a
-	// declaration-count flip), so the list is emptied in place
-	properties.RemoveAll();
+	DetachAllProperties();
 	delete modelABV;
 	delete worldABV;
 }
@@ -95,8 +92,9 @@ Leaves the old parent's children first.
 */
 // FUNCTION: STBC 0x7DC330
 void NiAVObject::AttachParent( NiNode *parent_ ) {
-	if ( parent ) {
-		parent->DetachChild( this );
+	NiNode *oldParent = GetParent();	// (name invented)
+	if ( oldParent ) {
+		oldParent->DetachChild( this );
 	}
 	parent = parent_;
 }
@@ -263,8 +261,8 @@ NiAVObject::UpdateEffects
 Rebuilds the effect states of the subtree from the parent's; the shared
 last state lives only for the pass.
 
-Retail releases the last state out of line (0x4E1580) at the first clear
-and inline at the second; this build inlines both: not exact yet.
+The compiler releases the last state out of line at the first clear and
+inline at the second.
 ================
 */
 // FUNCTION: STBC 0x7DC950
@@ -438,19 +436,23 @@ bool NiAVObject::BoundingVolumeTestIntersect( float deltaTime, NiAVObject *other
 		if ( !other->modelABV ) {
 			return NiBound::TestIntersect( deltaTime, worldBound, worldVelocity, other->worldBound, other->worldVelocity );
 		}
+		assert( other->worldABV );
 		other->worldABV->UpdateWorldData( *other->modelABV, other->worldRotate, other->worldTranslate, other->worldScale );
-		// the volume around the bound is never deleted
+		// BUG: the volume made around the bound is never deleted
 		return NiBoundingVolume::TestIntersect( deltaTime, *NiBoundingVolume::ConvertToSphereBV( worldBound ), worldVelocity,
 												*other->worldABV, other->worldVelocity );
 	}
 
 	if ( other->modelABV ) {
+		assert( worldABV );
+		assert( other->worldABV );
 		worldABV->UpdateWorldData( *modelABV, worldRotate, worldTranslate, worldScale );
 		other->worldABV->UpdateWorldData( *other->modelABV, other->worldRotate, other->worldTranslate, other->worldScale );
 		return NiBoundingVolume::TestIntersect( deltaTime, *worldABV, worldVelocity, *other->worldABV, other->worldVelocity );
 	}
+	assert( worldABV );
 	worldABV->UpdateWorldData( *modelABV, worldRotate, worldTranslate, worldScale );
-	// the volume around the bound is never deleted
+	// BUG: the volume made around the bound is never deleted
 	return NiBoundingVolume::TestIntersect( deltaTime, *worldABV, worldVelocity,
 											*NiBoundingVolume::ConvertToSphereBV( other->worldBound ), other->worldVelocity );
 }
@@ -468,20 +470,24 @@ bool NiAVObject::BoundingVolumeFindIntersect( float deltaTime, NiAVObject *other
 			return NiBound::FindIntersect( deltaTime, worldBound, worldVelocity, other->worldBound, other->worldVelocity,
 										   time, point, calcNormals, normal0, normal1 );
 		}
+		assert( other->worldABV );
 		other->worldABV->UpdateWorldData( *other->modelABV, other->worldRotate, other->worldTranslate, other->worldScale );
-		// the volume around the bound is never deleted
+		// BUG: the volume made around the bound is never deleted
 		return NiBoundingVolume::FindIntersect( deltaTime, *NiBoundingVolume::ConvertToSphereBV( worldBound ), worldVelocity,
 												*other->worldABV, other->worldVelocity, time, point, calcNormals, normal0, normal1 );
 	}
 
 	if ( other->modelABV ) {
+		assert( worldABV );
+		assert( other->worldABV );
 		worldABV->UpdateWorldData( *modelABV, worldRotate, worldTranslate, worldScale );
 		other->worldABV->UpdateWorldData( *other->modelABV, other->worldRotate, other->worldTranslate, other->worldScale );
 		return NiBoundingVolume::FindIntersect( deltaTime, *worldABV, worldVelocity, *other->worldABV, other->worldVelocity,
 												time, point, calcNormals, normal0, normal1 );
 	}
+	assert( worldABV );
 	worldABV->UpdateWorldData( *modelABV, worldRotate, worldTranslate, worldScale );
-	// the volume around the bound is never deleted
+	// BUG: the volume made around the bound is never deleted
 	return NiBoundingVolume::FindIntersect( deltaTime, *worldABV, worldVelocity,
 											*NiBoundingVolume::ConvertToSphereBV( other->worldBound ), other->worldVelocity,
 											time, point, calcNormals, normal0, normal1 );
@@ -500,30 +506,33 @@ int NiAVObject::CollisionCallback( NiCollisionIntersect &intersect ) {
 	int result0 = 0;
 	int result1 = 0;
 
-	if ( intersect.root0 && intersect.root0->GetCollideCallback() ) {
-		result0 = intersect.root0->GetCollideCallback()( intersect );
+	if ( intersect.root0 ) {
+		CollideCallback callback0 = intersect.root0->GetCollideCallback();
+		if ( callback0 ) {
+			result0 = callback0( intersect );
+		}
 	}
 
 	if ( intersect.root1 ) {
-		CollideCallback callback = intersect.root1->GetCollideCallback();
-		if ( callback ) {
+		CollideCallback callback1 = intersect.root1->GetCollideCallback();
+		if ( callback1 ) {
 			NiAVObject *root = intersect.root0;
 			intersect.root0 = intersect.root1;
 			intersect.root1 = root;
 			NiPoint3 normal = intersect.normal0;
 			intersect.normal0 = intersect.normal1;
 			intersect.normal1 = normal;
-			result1 = callback( intersect );
+			result1 = callback1( intersect );
 			root = intersect.root0;
 			intersect.root0 = intersect.root1;
 			intersect.root1 = root;
 		}
 	}
 
-	if ( result0 || result1 ) {
-		return 1;
+	if ( !result0 && !result1 ) {
+		return 0;
 	}
-	return 0;
+	return 1;
 }
 
 /*
@@ -536,16 +545,18 @@ toward the bound's centre and passes within its radius.
 */
 // FUNCTION: STBC 0x7DD170
 bool NiAVObject::FindBoundIntersect( const NiPoint3 &origin, const NiPoint3 &dir ) {
-	NiPoint3 diff = origin - worldBound.center;
-	float c = diff.SqrLength() - worldBound.radius * worldBound.radius;
+	NiPoint3 diff = origin - worldBound.GetCenter();
+	float radius = worldBound.GetRadius();
+	float c = diff * diff - radius * radius;
 	if ( c <= 0.0f ) {
 		return true;
 	}
-	float b = dir.Dot( diff );
+	float b = dir * diff;
 	if ( b >= 0.0f ) {
 		return false;
 	}
-	return b * b >= c * dir.SqrLength();
+	float dirSqrLength = dir * dir;
+	return b * b >= c * dirSqrLength;
 }
 
 /*
@@ -560,7 +571,10 @@ NiAVObject *NiAVObject::GetObjectByName( const char *name_ ) {
 	if ( !name_ || !GetName() ) {
 		return 0;
 	}
-	return strcmp( name_, GetName() ) == 0 ? this : 0;
+	if ( strcmp( name_, GetName() ) == 0 ) {
+		return this;
+	}
+	return 0;
 }
 
 /*
@@ -572,6 +586,7 @@ NiAVObject itself is never cloned; the derived classes create the clone.
 */
 // FUNCTION: STBC 0x7DD2B0
 NiObject *NiAVObject::CreateClone() {
+	assert( false );
 	return 0;
 }
 
@@ -585,11 +600,13 @@ original's order.
 */
 // FUNCTION: STBC 0x7DD2C0
 void NiAVObject::CloneProperties( NiAVObject *dest, NiPropertyList *list ) {
-	if ( list ) {
-		CloneProperties( dest, list->GetNext() );
-		NiProperty *property = list->GetItem();
-		dest->properties.AddHead( (NiProperty *)property->CreateClone() );
+	if ( !list ) {
+		return;
 	}
+
+	CloneProperties( dest, list->GetNext() );
+	NiProperty *property = list->GetItem();
+	dest->AttachProperty( (NiProperty *)property->CreateClone() );
 }
 
 /*
@@ -683,7 +700,7 @@ void NiAVObject::LoadBinary( NiStream &stream ) {
 	unsigned int uiListSize;
 	NiStreamLoadBinary( stream, uiListSize );
 	for ( unsigned int i = 0; i < uiListSize; i++ ) {
-		unsigned int linkID;
+		NiProperty *linkID;
 		NiStreamLoadBinary( stream, linkID );
 		linkRecord->propertyLinkIDs.Add( linkID );
 	}

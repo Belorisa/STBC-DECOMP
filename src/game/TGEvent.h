@@ -117,7 +117,8 @@ public:
 	// the count, then serializes each, reporting "TGEvent::SerializeCollection: ERROR:
 	// pEvent->Serialize returned false" on a failure, as this does.
 	static bool		SerializeCollection( TGStream *stream );
-	static bool		LoadEvents( TGStream *stream );				// invented name
+	// Named after TGTimer::UnSerializeCollection, its twin: no string names this one (name invented).
+	static bool		UnSerializeCollection( TGStream *stream );
 	static void		ReleaseEventTable( void );					// invented name
 	static void		RemoveAllEvents( void );					// invented name
 	static void		DeleteAllEvents( void );					// invented name

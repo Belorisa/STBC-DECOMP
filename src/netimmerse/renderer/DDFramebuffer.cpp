@@ -4,26 +4,26 @@
 #include <assert.h>
 #include <string.h>
 
+#include "NiDirect3D.h"
 #include "DDFramebuffer.h"
 #include "DDDevice.h"
-#include "NiDirect3D.h"
 #include "NiDDImage.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007cb210 _$E37
-// FUNCTION: STBC 0x007cb220 _$E73
-// FUNCTION: STBC 0x007cb230 _$E44
-// FUNCTION: STBC 0x007cb240 _$E57
-// FUNCTION: STBC 0x007cb250 _$E77
-// FUNCTION: STBC 0x007cb260 _$E81
-// FUNCTION: STBC 0x007cb270 _$E85
-// FUNCTION: STBC 0x007cb280 _$E89
-// FUNCTION: STBC 0x007cb290 _$E111
-// FUNCTION: STBC 0x007cb2a0 _$E116
-// FUNCTION: STBC 0x007cb2b0 _$E203
+// FUNCTION: STBC 0x007cb210 _$E53
+// FUNCTION: STBC 0x007cb220 _$E57
+// FUNCTION: STBC 0x007cb230 _$E64
+// FUNCTION: STBC 0x007cb240 _$E77
+// FUNCTION: STBC 0x007cb250 _$E81
+// FUNCTION: STBC 0x007cb260 _$E85
+// FUNCTION: STBC 0x007cb270 _$E89
+// FUNCTION: STBC 0x007cb280 _$E93
+// FUNCTION: STBC 0x007cb290 _$E115
+// FUNCTION: STBC 0x007cb2a0 _$E120
+// FUNCTION: STBC 0x007cb2b0 _$E127
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007cb1f0 _$E219
+// FUNCTION: STBC 0x007cb1f0 _$E151
 // FUNCTION: STBC 0x007caee0 _$E17
 // FUNCTION: STBC 0x007caf00 _$E15
 // FUNCTION: STBC 0x007caf10 _$E23
@@ -125,20 +125,22 @@ bool DDFramebuffer::CreateBackBuffer( bool videoMemory, bool texture, IDirect3DD
 	desc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH;
 	desc.dwWidth = width;
 	desc.dwHeight = height;
-	desc.ddsCaps.dwCaps = videoMemory ? DDSCAPS_3DDEVICE | DDSCAPS_VIDEOMEMORY | DDSCAPS_LOCALVIDMEM
-		: DDSCAPS_3DDEVICE | DDSCAPS_SYSTEMMEMORY;
+	desc.ddsCaps.dwCaps = DDSCAPS_3DDEVICE;
+	if ( videoMemory ) {
+		desc.ddsCaps.dwCaps |= DDSCAPS_VIDEOMEMORY | DDSCAPS_LOCALVIDMEM;
+	} else {
+		desc.ddsCaps.dwCaps |= DDSCAPS_SYSTEMMEMORY;
+	}
 	if ( texture ) {
 		desc.ddsCaps.dwCaps |= DDSCAPS_TEXTURE;
 	}
 	IDirectDrawSurface7 *surface;
-	if ( directDraw->directDraw->CreateSurface( &desc, &surface, 0 ) != DD_OK ) {
+	if ( directDraw->GetDirectDraw()->CreateSurface( &desc, &surface, 0 ) != DD_OK ) {
 		NiD3DRender::Error( "Creation failed: Back Buffer Surface Creation failed" );
 		return false;
 	}
 
-	memset( &desc, 0, sizeof( desc ) );
-	desc.dwSize = sizeof( desc );
-	surface->GetSurfaceDesc( &desc );
+	GetSurfaceDesc( surface, desc );
 	if ( videoMemory && texture && ( desc.ddsCaps.dwCaps & DDSCAPS_NONLOCALVIDMEM ) ) {
 		NiD3DRender::Error( "Creation failed: Offscreen Video RAM Back Buffer Surface Creation failed" );
 		surface->Release();
@@ -522,8 +524,7 @@ bool DDFramebuffer::UseAppBuffers( int mode_, HWND window_, IDirectDrawSurface7 
 		}
 		frontImage = NiDDBufferImage::Create( front, ddraw );
 		directDraw->SetPrimarySurface( frontSurface, frontImage );
-		// the dimensions come from the front surface, though the error names
-		// the back buffer (an original quirk)
+		// BUG: the dimensions come from the front surface, though the error names the back buffer
 		if ( !GetSurfaceDims( frontSurface, &width, &height ) ) {
 			NiD3DRender::Error( "Creation failed: Cannot get dimensions from app-supplied back buffer" );
 			return false;
@@ -723,10 +724,10 @@ bool DDFramebuffer::SwapBuffers() {
 	}
 
 	if ( frontImage ) {
-		frontImage->changeCount++;
+		frontImage->IncChangeCount();
 	}
 	if ( backImage ) {
-		backImage->changeCount++;
+		backImage->IncChangeCount();
 	}
 	return true;
 }
@@ -761,6 +762,6 @@ bool DDFramebuffer::Restore() {
 	if ( zBuffer && zBuffer->Restore() != DD_OK ) {
 		return false;
 	}
-	directDraw->directDraw->RestoreAllSurfaces();
+	directDraw->GetDirectDraw()->RestoreAllSurfaces();
 	return true;
 }

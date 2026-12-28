@@ -57,10 +57,6 @@ public:
 	virtual int				Type() { return VERTEX_COLOR; }
 	static int				GetType() { return VERTEX_COLOR; }
 
-	enum {
-		VERTEX_COLOR		= 11
-	};
-
 	enum SourceVertexMode {
 		SOURCE_IGNORE,
 		SOURCE_EMISSIVE,

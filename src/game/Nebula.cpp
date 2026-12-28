@@ -17,6 +17,13 @@
 */
 
 #include <iostream>
+// NiMain.h comes before every header that registers a class: retail's run of class registrations is NiObject (0x5982A0),
+// NiAccumulator (0x598D40), NiExtraData (0x599FA0), the order of NiMain.h's own first includes; with
+// Nebula.h first NiAccumulator's came after NiNode's
+#include "NiMain.h"
+#include "NiListener.h"
+#include "NiSoundSystem.h"
+#include "NiSource.h"
 #include "Nebula.h"
 #include "MetaNebula.h"
 #include "SetClass.h"
@@ -46,18 +53,14 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
-#include "NiMain.h"
-#include "NiListener.h"
-#include "NiSoundSystem.h"
-#include "NiSource.h"
 #include "TGModelUtils.h"
 #include "PyEmbed.h"
 #include "TGPoint3.h"
 #include "NiTriShape.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0059c680 _$E514
-// FUNCTION: STBC 0x0059c6a0 _$E513
+// FUNCTION: STBC 0x0059c680 _$E530
+// FUNCTION: STBC 0x0059c6a0 _$E529
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00597330 _$E32
@@ -70,152 +73,152 @@
 // FUNCTION: STBC 0x005973a0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00598290 _$E73
-// FUNCTION: STBC 0x005982a0 _$E72
-// FUNCTION: STBC 0x00598d30 _$E143
-// FUNCTION: STBC 0x00598d40 _$E142
-// FUNCTION: STBC 0x00599f90 _$E77
-// FUNCTION: STBC 0x00599fa0 _$E76
-// FUNCTION: STBC 0x0059a070 _$E81
-// FUNCTION: STBC 0x0059a080 _$E80
-// FUNCTION: STBC 0x0059aa60 _$E85
-// FUNCTION: STBC 0x0059aa70 _$E84
-// FUNCTION: STBC 0x0059ab60 _$E89
-// FUNCTION: STBC 0x0059ab70 _$E88
-// FUNCTION: STBC 0x0059b150 _$E104
-// FUNCTION: STBC 0x0059b160 _$E103
-// FUNCTION: STBC 0x0059bda0 _$E202
-// FUNCTION: STBC 0x0059bdb0 _$E201
-// FUNCTION: STBC 0x0059bdc0 _$E215
-// FUNCTION: STBC 0x0059bdd0 _$E214
-// FUNCTION: STBC 0x0059bde0 _$E109
-// FUNCTION: STBC 0x0059bdf0 _$E108
-// FUNCTION: STBC 0x0059be00 _$E287
-// FUNCTION: STBC 0x0059be10 _$E286
-// FUNCTION: STBC 0x0059be20 _$E113
-// FUNCTION: STBC 0x0059be30 _$E112
-// FUNCTION: STBC 0x0059be40 _$E291
-// FUNCTION: STBC 0x0059be50 _$E290
-// FUNCTION: STBC 0x0059be60 _$E298
-// FUNCTION: STBC 0x0059be70 _$E297
-// FUNCTION: STBC 0x0059be80 _$E318
-// FUNCTION: STBC 0x0059be90 _$E317
-// FUNCTION: STBC 0x0059bea0 _$E322
-// FUNCTION: STBC 0x0059beb0 _$E321
-// FUNCTION: STBC 0x0059bec0 _$E220
-// FUNCTION: STBC 0x0059bed0 _$E219
-// FUNCTION: STBC 0x0059bee0 _$E156
-// FUNCTION: STBC 0x0059bef0 _$E155
-// FUNCTION: STBC 0x0059bf00 _$E160
-// FUNCTION: STBC 0x0059bf10 _$E159
-// FUNCTION: STBC 0x0059bf20 _$E164
-// FUNCTION: STBC 0x0059bf30 _$E163
-// FUNCTION: STBC 0x0059bf40 _$E171
-// FUNCTION: STBC 0x0059bf50 _$E170
-// FUNCTION: STBC 0x0059bf60 _$E175
-// FUNCTION: STBC 0x0059bf70 _$E174
-// FUNCTION: STBC 0x0059bf80 _$E181
-// FUNCTION: STBC 0x0059bf90 _$E180
-// FUNCTION: STBC 0x0059bfa0 _$E326
-// FUNCTION: STBC 0x0059bfb0 _$E325
-// FUNCTION: STBC 0x0059bfc0 _$E330
-// FUNCTION: STBC 0x0059bfd0 _$E329
-// FUNCTION: STBC 0x0059bfe0 _$E334
-// FUNCTION: STBC 0x0059bff0 _$E333
-// FUNCTION: STBC 0x0059c000 _$E338
-// FUNCTION: STBC 0x0059c010 _$E337
-// FUNCTION: STBC 0x0059c020 _$E342
-// FUNCTION: STBC 0x0059c030 _$E341
-// FUNCTION: STBC 0x0059c040 _$E346
-// FUNCTION: STBC 0x0059c050 _$E345
-// FUNCTION: STBC 0x0059c060 _$E350
-// FUNCTION: STBC 0x0059c070 _$E349
-// FUNCTION: STBC 0x0059c080 _$E354
-// FUNCTION: STBC 0x0059c090 _$E353
-// FUNCTION: STBC 0x0059c0a0 _$E358
-// FUNCTION: STBC 0x0059c0b0 _$E357
-// FUNCTION: STBC 0x0059c0c0 _$E362
-// FUNCTION: STBC 0x0059c0d0 _$E361
-// FUNCTION: STBC 0x0059c0e0 _$E225
-// FUNCTION: STBC 0x0059c0f0 _$E224
-// FUNCTION: STBC 0x0059c100 _$E366
-// FUNCTION: STBC 0x0059c110 _$E365
-// FUNCTION: STBC 0x0059c120 _$E230
-// FUNCTION: STBC 0x0059c130 _$E229
-// FUNCTION: STBC 0x0059c140 _$E370
-// FUNCTION: STBC 0x0059c150 _$E369
-// FUNCTION: STBC 0x0059c160 _$E374
-// FUNCTION: STBC 0x0059c170 _$E373
-// FUNCTION: STBC 0x0059c180 _$E378
-// FUNCTION: STBC 0x0059c190 _$E377
-// FUNCTION: STBC 0x0059c1a0 _$E382
-// FUNCTION: STBC 0x0059c1b0 _$E381
-// FUNCTION: STBC 0x0059c1c0 _$E131
-// FUNCTION: STBC 0x0059c1d0 _$E130
-// FUNCTION: STBC 0x0059c1e0 _$E386
-// FUNCTION: STBC 0x0059c1f0 _$E385
-// FUNCTION: STBC 0x0059c200 _$E390
-// FUNCTION: STBC 0x0059c210 _$E389
-// FUNCTION: STBC 0x0059c220 _$E394
-// FUNCTION: STBC 0x0059c230 _$E393
-// FUNCTION: STBC 0x0059c240 _$E236
-// FUNCTION: STBC 0x0059c250 _$E235
-// FUNCTION: STBC 0x0059c260 _$E241
-// FUNCTION: STBC 0x0059c270 _$E240
-// FUNCTION: STBC 0x0059c280 _$E251
-// FUNCTION: STBC 0x0059c290 _$E250
-// FUNCTION: STBC 0x0059c2a0 _$E398
-// FUNCTION: STBC 0x0059c2b0 _$E397
-// FUNCTION: STBC 0x0059c2c0 _$E256
-// FUNCTION: STBC 0x0059c2d0 _$E255
-// FUNCTION: STBC 0x0059c2e0 _$E402
-// FUNCTION: STBC 0x0059c2f0 _$E401
-// FUNCTION: STBC 0x0059c300 _$E406
-// FUNCTION: STBC 0x0059c310 _$E405
-// FUNCTION: STBC 0x0059c320 _$E261
-// FUNCTION: STBC 0x0059c330 _$E260
-// FUNCTION: STBC 0x0059c340 _$E410
-// FUNCTION: STBC 0x0059c350 _$E409
-// FUNCTION: STBC 0x0059c360 _$E246
-// FUNCTION: STBC 0x0059c370 _$E245
-// FUNCTION: STBC 0x0059c3c0 _$E414
-// FUNCTION: STBC 0x0059c3d0 _$E413
-// FUNCTION: STBC 0x0059c3e0 _$E418
-// FUNCTION: STBC 0x0059c3f0 _$E417
-// FUNCTION: STBC 0x0059c400 _$E266
-// FUNCTION: STBC 0x0059c410 _$E265
-// FUNCTION: STBC 0x0059c420 _$E271
-// FUNCTION: STBC 0x0059c430 _$E270
-// FUNCTION: STBC 0x0059c440 _$E422
-// FUNCTION: STBC 0x0059c450 _$E421
-// FUNCTION: STBC 0x0059c460 _$E426
-// FUNCTION: STBC 0x0059c470 _$E425
-// FUNCTION: STBC 0x0059c480 _$E430
-// FUNCTION: STBC 0x0059c490 _$E429
-// FUNCTION: STBC 0x0059c4a0 _$E434
-// FUNCTION: STBC 0x0059c4b0 _$E433
-// FUNCTION: STBC 0x0059c4c0 _$E438
-// FUNCTION: STBC 0x0059c4d0 _$E437
-// FUNCTION: STBC 0x0059c4e0 _$E442
-// FUNCTION: STBC 0x0059c4f0 _$E441
-// FUNCTION: STBC 0x0059c500 _$E446
-// FUNCTION: STBC 0x0059c510 _$E445
-// FUNCTION: STBC 0x0059c520 _$E450
-// FUNCTION: STBC 0x0059c530 _$E449
-// FUNCTION: STBC 0x0059c540 _$E276
-// FUNCTION: STBC 0x0059c550 _$E275
-// FUNCTION: STBC 0x0059c560 _$E454
-// FUNCTION: STBC 0x0059c570 _$E453
-// FUNCTION: STBC 0x0059c580 _$E126
-// FUNCTION: STBC 0x0059c590 _$E125
-// FUNCTION: STBC 0x0059c5a0 _$E281
-// FUNCTION: STBC 0x0059c5b0 _$E280
-// FUNCTION: STBC 0x0059c700 _$E458
-// FUNCTION: STBC 0x0059c710 _$E457
-// FUNCTION: STBC 0x0059c720 _$E463
-// FUNCTION: STBC 0x0059c730 _$E462
-// FUNCTION: STBC 0x0059c740 _$E467
-// FUNCTION: STBC 0x0059c750 _$E466
+// FUNCTION: STBC 0x00598290 _$E68
+// FUNCTION: STBC 0x005982a0 _$E67
+// FUNCTION: STBC 0x00598d30 _$E72
+// FUNCTION: STBC 0x00598d40 _$E71
+// FUNCTION: STBC 0x00599f90 _$E76
+// FUNCTION: STBC 0x00599fa0 _$E75
+// FUNCTION: STBC 0x0059a070 _$E80
+// FUNCTION: STBC 0x0059a080 _$E79
+// FUNCTION: STBC 0x0059aa60 _$E84
+// FUNCTION: STBC 0x0059aa70 _$E83
+// FUNCTION: STBC 0x0059ab60 _$E88
+// FUNCTION: STBC 0x0059ab70 _$E87
+// FUNCTION: STBC 0x0059b150 _$E110
+// FUNCTION: STBC 0x0059b160 _$E109
+// FUNCTION: STBC 0x0059bda0 _$E117
+// FUNCTION: STBC 0x0059bdb0 _$E116
+// FUNCTION: STBC 0x0059bdc0 _$E130
+// FUNCTION: STBC 0x0059bdd0 _$E129
+// FUNCTION: STBC 0x0059bde0 _$E135
+// FUNCTION: STBC 0x0059bdf0 _$E134
+// FUNCTION: STBC 0x0059be00 _$E142
+// FUNCTION: STBC 0x0059be10 _$E141
+// FUNCTION: STBC 0x0059be20 _$E146
+// FUNCTION: STBC 0x0059be30 _$E145
+// FUNCTION: STBC 0x0059be40 _$E150
+// FUNCTION: STBC 0x0059be50 _$E149
+// FUNCTION: STBC 0x0059be60 _$E157
+// FUNCTION: STBC 0x0059be70 _$E156
+// FUNCTION: STBC 0x0059be80 _$E167
+// FUNCTION: STBC 0x0059be90 _$E166
+// FUNCTION: STBC 0x0059bea0 _$E171
+// FUNCTION: STBC 0x0059beb0 _$E170
+// FUNCTION: STBC 0x0059bec0 _$E176
+// FUNCTION: STBC 0x0059bed0 _$E175
+// FUNCTION: STBC 0x0059bee0 _$E188
+// FUNCTION: STBC 0x0059bef0 _$E187
+// FUNCTION: STBC 0x0059bf00 _$E192
+// FUNCTION: STBC 0x0059bf10 _$E191
+// FUNCTION: STBC 0x0059bf20 _$E196
+// FUNCTION: STBC 0x0059bf30 _$E195
+// FUNCTION: STBC 0x0059bf40 _$E203
+// FUNCTION: STBC 0x0059bf50 _$E202
+// FUNCTION: STBC 0x0059bf60 _$E207
+// FUNCTION: STBC 0x0059bf70 _$E206
+// FUNCTION: STBC 0x0059bf80 _$E213
+// FUNCTION: STBC 0x0059bf90 _$E212
+// FUNCTION: STBC 0x0059bfa0 _$E217
+// FUNCTION: STBC 0x0059bfb0 _$E216
+// FUNCTION: STBC 0x0059bfc0 _$E221
+// FUNCTION: STBC 0x0059bfd0 _$E220
+// FUNCTION: STBC 0x0059bfe0 _$E225
+// FUNCTION: STBC 0x0059bff0 _$E224
+// FUNCTION: STBC 0x0059c000 _$E229
+// FUNCTION: STBC 0x0059c010 _$E228
+// FUNCTION: STBC 0x0059c020 _$E233
+// FUNCTION: STBC 0x0059c030 _$E232
+// FUNCTION: STBC 0x0059c040 _$E237
+// FUNCTION: STBC 0x0059c050 _$E236
+// FUNCTION: STBC 0x0059c060 _$E241
+// FUNCTION: STBC 0x0059c070 _$E240
+// FUNCTION: STBC 0x0059c080 _$E245
+// FUNCTION: STBC 0x0059c090 _$E244
+// FUNCTION: STBC 0x0059c0a0 _$E249
+// FUNCTION: STBC 0x0059c0b0 _$E248
+// FUNCTION: STBC 0x0059c0c0 _$E253
+// FUNCTION: STBC 0x0059c0d0 _$E252
+// FUNCTION: STBC 0x0059c0e0 _$E258
+// FUNCTION: STBC 0x0059c0f0 _$E257
+// FUNCTION: STBC 0x0059c100 _$E262
+// FUNCTION: STBC 0x0059c110 _$E261
+// FUNCTION: STBC 0x0059c120 _$E267
+// FUNCTION: STBC 0x0059c130 _$E266
+// FUNCTION: STBC 0x0059c140 _$E271
+// FUNCTION: STBC 0x0059c150 _$E270
+// FUNCTION: STBC 0x0059c160 _$E275
+// FUNCTION: STBC 0x0059c170 _$E274
+// FUNCTION: STBC 0x0059c180 _$E279
+// FUNCTION: STBC 0x0059c190 _$E278
+// FUNCTION: STBC 0x0059c1a0 _$E283
+// FUNCTION: STBC 0x0059c1b0 _$E282
+// FUNCTION: STBC 0x0059c1c0 _$E288
+// FUNCTION: STBC 0x0059c1d0 _$E287
+// FUNCTION: STBC 0x0059c1e0 _$E292
+// FUNCTION: STBC 0x0059c1f0 _$E291
+// FUNCTION: STBC 0x0059c200 _$E296
+// FUNCTION: STBC 0x0059c210 _$E295
+// FUNCTION: STBC 0x0059c220 _$E300
+// FUNCTION: STBC 0x0059c230 _$E299
+// FUNCTION: STBC 0x0059c240 _$E306
+// FUNCTION: STBC 0x0059c250 _$E305
+// FUNCTION: STBC 0x0059c260 _$E311
+// FUNCTION: STBC 0x0059c270 _$E310
+// FUNCTION: STBC 0x0059c280 _$E316
+// FUNCTION: STBC 0x0059c290 _$E315
+// FUNCTION: STBC 0x0059c2a0 _$E320
+// FUNCTION: STBC 0x0059c2b0 _$E319
+// FUNCTION: STBC 0x0059c2c0 _$E325
+// FUNCTION: STBC 0x0059c2d0 _$E324
+// FUNCTION: STBC 0x0059c2e0 _$E329
+// FUNCTION: STBC 0x0059c2f0 _$E328
+// FUNCTION: STBC 0x0059c300 _$E333
+// FUNCTION: STBC 0x0059c310 _$E332
+// FUNCTION: STBC 0x0059c320 _$E338
+// FUNCTION: STBC 0x0059c330 _$E337
+// FUNCTION: STBC 0x0059c340 _$E342
+// FUNCTION: STBC 0x0059c350 _$E341
+// FUNCTION: STBC 0x0059c360 _$E347
+// FUNCTION: STBC 0x0059c370 _$E346
+// FUNCTION: STBC 0x0059c3c0 _$E351
+// FUNCTION: STBC 0x0059c3d0 _$E350
+// FUNCTION: STBC 0x0059c3e0 _$E355
+// FUNCTION: STBC 0x0059c3f0 _$E354
+// FUNCTION: STBC 0x0059c400 _$E360
+// FUNCTION: STBC 0x0059c410 _$E359
+// FUNCTION: STBC 0x0059c420 _$E365
+// FUNCTION: STBC 0x0059c430 _$E364
+// FUNCTION: STBC 0x0059c440 _$E369
+// FUNCTION: STBC 0x0059c450 _$E368
+// FUNCTION: STBC 0x0059c460 _$E373
+// FUNCTION: STBC 0x0059c470 _$E372
+// FUNCTION: STBC 0x0059c480 _$E377
+// FUNCTION: STBC 0x0059c490 _$E376
+// FUNCTION: STBC 0x0059c4a0 _$E381
+// FUNCTION: STBC 0x0059c4b0 _$E380
+// FUNCTION: STBC 0x0059c4c0 _$E385
+// FUNCTION: STBC 0x0059c4d0 _$E384
+// FUNCTION: STBC 0x0059c4e0 _$E389
+// FUNCTION: STBC 0x0059c4f0 _$E388
+// FUNCTION: STBC 0x0059c500 _$E393
+// FUNCTION: STBC 0x0059c510 _$E392
+// FUNCTION: STBC 0x0059c520 _$E397
+// FUNCTION: STBC 0x0059c530 _$E396
+// FUNCTION: STBC 0x0059c540 _$E402
+// FUNCTION: STBC 0x0059c550 _$E401
+// FUNCTION: STBC 0x0059c560 _$E406
+// FUNCTION: STBC 0x0059c570 _$E405
+// FUNCTION: STBC 0x0059c580 _$E411
+// FUNCTION: STBC 0x0059c590 _$E410
+// FUNCTION: STBC 0x0059c5a0 _$E416
+// FUNCTION: STBC 0x0059c5b0 _$E415
+// FUNCTION: STBC 0x0059c700 _$E420
+// FUNCTION: STBC 0x0059c710 _$E419
+// FUNCTION: STBC 0x0059c720 _$E425
+// FUNCTION: STBC 0x0059c730 _$E424
+// FUNCTION: STBC 0x0059c740 _$E429
+// FUNCTION: STBC 0x0059c750 _$E428
 
 // DATA: STBC 0x98DE48 ?rtti@TGFuzzyClusterInnerGeom@@2VNiRTTI@@B
 #define MIN_SPIN	0.1f		// the least of the overlay controller's random spin, before its scale (invented name)
@@ -269,10 +272,10 @@ MetaNebula *MetaNebula::Cast( TGObject *object ) {
 }
 
 // The class's NiRTTI: its dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00597410 _$E493
-// FUNCTION: STBC 0x00597420 _$E489
-// FUNCTION: STBC 0x00597440 _$E492
-// FUNCTION: STBC 0x00597450 _$E490
+// FUNCTION: STBC 0x00597410 _$E509
+// FUNCTION: STBC 0x00597420 _$E505
+// FUNCTION: STBC 0x00597440 _$E508
+// FUNCTION: STBC 0x00597450 _$E506
 const NiRTTI TGFuzzyClusterInnerGeom::rtti( "TGFuzzyClusterInnerGeom", &NiTriShape::rtti );
 
 /*
@@ -304,9 +307,6 @@ public:
 
 							TGFuzzyClusterInnerController() : fadeStart( -NI_INFINITY ), material( NULL ) {}
 
-	// the material whose alpha fades (invented name)
-	void					SetMaterial( NiMaterialProperty *material_ ) { material = material_; }
-
 	// Picks a new spin and puts the target at the position.
 	void					Reset( const NiPoint3 &position );
 
@@ -315,13 +315,15 @@ protected:
 	NiPoint3				spinAxis;			// 0x34
 	float					fadeStart;			// 0x40 the time the fade in began
 	NiPoint3				lastPosition;		// 0x44 where the target's parent was at the last update
-	NiMaterialProperty *	material;			// 0x50 the target's; its alpha fades
+
+public:
+	NiMaterialProperty *	material;			// 0x50 the target's; its alpha fades (set by Nebula::CreateOverlay)
 };
 
-// FUNCTION: STBC 0x00597470 _$E499
-// FUNCTION: STBC 0x00597480 _$E495
-// FUNCTION: STBC 0x005974a0 _$E498
-// FUNCTION: STBC 0x005974b0 _$E496
+// FUNCTION: STBC 0x00597470 _$E515
+// FUNCTION: STBC 0x00597480 _$E511
+// FUNCTION: STBC 0x005974a0 _$E514
+// FUNCTION: STBC 0x005974b0 _$E512
 // DATA: STBC 0x98DE98 ?rtti@TGFuzzyClusterGeom@@2VNiRTTI@@B
 const NiRTTI TGFuzzyClusterGeom::rtti( "TGFuzzyClusterGeom", &TGFuzzyTriShape::rtti );
 
@@ -474,8 +476,9 @@ the glow, which its controller keeps drifting within the overlay radius.
 ================
 */
 // FUNCTION: STBC 0x005976c0
-// PARKED: inline budget: one NiPointer<NiProperty> constructor too many stays out of line (the material's AttachProperty, share 51 of 53). With the jitter drawn by NiUnitRandom() every call is retail's from 1613 own tuples (1588 in one expression, 1600 in two steps); nothing in retail shows the missing ones. The two reloads after the texture loop (0x597F80) then follow the count of symbols the headers declare: one more gives retail's order
 void Nebula::CreateOverlay( void ) {
+	// MATCH-PENDING: R17, only the inline budget shows two spellings: the controller's material stored directly (no setter; retail 0x597DF1)
+	// and each clamp's second test as an if inside the else (0x597BF1, 0x597C25, 0x597C55)
 	SetNiObject( new NiNode );
 	overlayNode = new NiNode;
 
@@ -513,23 +516,29 @@ void Nebula::CreateOverlay( void ) {
 
 	{
 		NiColor sphereColor;
-		sphereColor.r = color.r + rand() * ( 0.2f / RAND_MAX ) - 0.1f;
-		sphereColor.g = color.g + rand() * ( 0.2f / RAND_MAX ) - 0.1f;
-		sphereColor.b = color.b + rand() * ( 0.2f / RAND_MAX ) - 0.1f;
+		sphereColor.r = color.r + NiUnitRandom() * 0.2f - 0.1f;
+		sphereColor.g = color.g + NiUnitRandom() * 0.2f - 0.1f;
+		sphereColor.b = color.b + NiUnitRandom() * 0.2f - 0.1f;
 		if ( sphereColor.r > 1.0f ) {
 			sphereColor.r = 1.0f;
-		} else if ( sphereColor.r < 0.0f ) {
-			sphereColor.r = 0.0f;
+		} else {
+			if ( sphereColor.r < 0.0f ) {
+				sphereColor.r = 0.0f;
+			}
 		}
 		if ( sphereColor.g > 1.0f ) {
 			sphereColor.g = 1.0f;
-		} else if ( sphereColor.r < 0.0f ) {	// BUG: tests the red component, not the green
-			sphereColor.g = 0.0f;
+		} else {
+			if ( sphereColor.r < 0.0f ) {	// BUG: tests the red component, not the green
+				sphereColor.g = 0.0f;
+			}
 		}
 		if ( sphereColor.b > 1.0f ) {
 			sphereColor.b = 1.0f;
-		} else if ( sphereColor.r < 0.0f ) {	// BUG: tests the red component, not the blue
-			sphereColor.b = 0.0f;
+		} else {
+			if ( sphereColor.r < 0.0f ) {	// BUG: tests the red component, not the blue
+				sphereColor.b = 0.0f;
+			}
 		}
 		NiPointer<NiTriShape> sphere = CreateSphere( 1.0f, 2, false, sphereColor );
 
@@ -542,7 +551,7 @@ void Nebula::CreateOverlay( void ) {
 
 		TGFuzzyClusterInnerController *controller = new TGFuzzyClusterInnerController;
 		controller->SetTarget( geom );
-		controller->SetMaterial( material );
+		controller->material = material;
 		NiPoint3 position;
 		do {
 			position.x = NiSymmetricRandom() * OVERLAY_RADIUS * 0.8f;
@@ -1543,7 +1552,6 @@ bool MetaNebula::CanSee( NiPoint3 *end, NiPoint3 *start ) {
 			}
 			length += inside.Length();
 		} else {
-			// MATCH-PENDING: R17, the two offsets are declared first and assigned after, as inside is: only the inline budget shows it (retail calls the constructor at 0x59B3C7 and operator= at 0x59B4D4 out of line)
 			NiPoint3 toStart;
 			NiPoint3 toEnd;
 			toStart = sphere->center - *start;
@@ -1645,7 +1653,7 @@ bool MetaNebula::IsObjectInside( ObjectClass *object ) {
 		TGFuzzyClusterGeom *geom = NiDynamicCast( TGFuzzyClusterGeom, clusters->GetAt( i ) );
 		if ( geom != NULL ) {
 			float radius = geom->GetWorldBound().GetRadius();
-			float range = object->GetWorldBound().GetRadius() + radius;
+			float range = object->GetRadius() + radius;
 			if ( ( location - geom->GetWorldTranslate() ).SqrLength() <= range * range ) {
 				return true;
 			}

@@ -35,4 +35,23 @@ public:
 	unsigned int			PutS( const char *buffer );
 };
 
+/*
+================
+NiStreamLoadBinary
+
+Read one value, or count values, of plain data straight from a binary
+stream, through NiStream.h's NiBinaryStreamLoad (Gamebryo 1.1.2:
+NiBinaryStream.h). The image readers call them: the SDK's debug NetImmerse
+3.1's copies are AnimOnly.exe 0x465290 and 0x465C40 (one value), 0x4652B0
+and 0x465CA0 (several).
+================
+*/
+template <class T> inline void NiStreamLoadBinary( NiBinaryStream &binstream, T &value ) {
+	NiBinaryStreamLoad( binstream, &value, 1 );
+}
+
+template <class T> inline void NiStreamLoadBinary( NiBinaryStream &binstream, T *values, unsigned int count ) {
+	NiBinaryStreamLoad( binstream, values, count );
+}
+
 #endif /* !__NIBINARYSTREAM_H__ */

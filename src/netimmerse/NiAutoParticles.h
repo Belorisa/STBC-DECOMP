@@ -57,10 +57,9 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// TODO identity: slot 31 sets every normal of the data to the reversed
-	// direction of the camera at the argument, then draws the particles
-	// through the renderer at the argument's 0x188 (its slot 49) and counts
-	// the shapes, triangles and vertices drawn
+	// sets every normal of the data to the camera's reversed direction, then
+	// draws the particles through the camera's renderer (its slot 49) and
+	// counts the shapes, triangles and vertices drawn
 	virtual void			Display( NiCamera *camera );
 
 							NiAutoNormalParticles( unsigned short vertexCount_, NiPoint3 *vertices_, NiColorA *colors_ );

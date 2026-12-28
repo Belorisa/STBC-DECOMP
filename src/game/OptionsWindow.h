@@ -107,7 +107,7 @@ public:
 
 protected:
 	// TODO identity: the element type. The array's vtable (0x88EF44) and its SetAt copy (0x50FCA0) are the unit's
-	// own, unlike those of NiTArray<int>, <long>, <unsigned int> and <unsigned long>; the elements are the panes' IDs
+	// own, unlike those of the other 4-byte element types; the elements are the panes' IDs
 	// (compared with the pane's ID at 0x4), taken here as the pointer type they stand for, as NiNode::LinkRecord's are.
 	NiTArray<TGUIObject *>	previouslyVisible;	// 0x50 the IDs of the panes to show again (invented name)
 	long			hasFocusObjectID;		// 0x68 SetHasFocusObject's object (invented name)

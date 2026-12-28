@@ -2,15 +2,14 @@
 //
 // Retail keeps these in a unit of their own after D3DTextureManager's: the
 // table's statics, its NiTArray copy, the locale pair and the <iostream> quads
-// (0x7D7B70-0x7D7D20). D3DTextureManager::NextFrame is the unit's only
-// code, ahead of its statics.
+// (0x7D7BB0-0x7D7D20). It has no other code: D3DTextureManager::NextFrame
+// right before them (0x7D7B70) is the texture manager's last inline copy.
 
 #include "NiRTLib.h"
-#include "D3DTextureManager.h"
 #include "NiD3DPixelFormat.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007d7ca0 _$E43
+// FUNCTION: STBC 0x007d7ca0 _$E42
 // FUNCTION: STBC 0x007d7cc0 _$E17
 // FUNCTION: STBC 0x007d7ce0 _$E15
 // FUNCTION: STBC 0x007d7cf0 _$E23
@@ -18,8 +17,8 @@
 
 // built by this unit's static initializer (0x7D7BB0); another of its initialisers
 // (0x7D7C20) registers the exit-time cleanup that deletes every entry
-// FUNCTION: STBC 0x007d7bb0 _$E31
-// FUNCTION: STBC 0x007d7bf0 _$E28
+// FUNCTION: STBC 0x007d7bb0 _$E30
+// FUNCTION: STBC 0x007d7bf0 _$E27
 // DATA: STBC 0x9A1430 ?descs@NiDDPixelDescTable@@1V?$NiTArray@PBVNiDDPixelDesc@@@@A
 NiTArray<const NiDDPixelDesc *> NiDDPixelDescTable::descs;
 
@@ -43,23 +42,6 @@ public:
 	}
 };
 
-// FUNCTION: STBC 0x007d7c20 _$E36
-// FUNCTION: STBC 0x007d7c30 _$E34
+// FUNCTION: STBC 0x007d7c20 _$E35
+// FUNCTION: STBC 0x007d7c30 _$E33
 static NiDDPixelDescTableCleanup cleanup;
-
-/*
-================
-D3DTextureManager::NextFrame
-
-Starts a new frame: clears the per-frame counters.
-================
-*/
-// FUNCTION: STBC 0x7D7B70
-void D3DTextureManager::NextFrame() {
-	status = 1;
-	frameCount++;
-	stateChanges = 0;
-	newTextures = 0;
-	usedTextures = 0;
-	evictedTextures = 0;
-}

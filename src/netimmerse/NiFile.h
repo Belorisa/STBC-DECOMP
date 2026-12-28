@@ -63,7 +63,7 @@ protected:
 	char *					buffer;
 	unsigned int			bufferAllocSize;	// the buffer's size
 	unsigned int			bufferReadSize;		// the bytes read into the buffer
-	unsigned int			unknown14;			// TODO identity: never read or written by the class
+	unsigned int			unknown14;			// TODO identity: never read or written by the class (Gamebryo 1.1.2's NiFile has m_uiPos right after m_uiBufferReadSize)
 	unsigned int			pos;				// the position in the buffer
 	bool					reading;			// opened READ_ONLY
 	bool					good;				// opened, and no transfer has failed

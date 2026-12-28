@@ -3,12 +3,10 @@
 #include "NiRTLib.h"
 #include "NiBezRotKey.h"
 #include "NiStream.h"
-#include "NiBezPosKey.h"
-#include "NiPosKey.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0079d3b0 _$E73
-// FUNCTION: STBC 0x0079d3d0 _$E72
+// FUNCTION: STBC 0x0079d3b0 _$E72
+// FUNCTION: STBC 0x0079d3d0 _$E71
 // FUNCTION: STBC 0x0079d3e0 _$E17
 // FUNCTION: STBC 0x0079d3f0 _$E14
 // FUNCTION: STBC 0x0079d400 _$E16
@@ -58,10 +56,7 @@ bool NiBezRotKey::Equal( NiRotKey *key0, NiRotKey *key1 ) {
 
 	NiBezRotKey *bezKey0 = (NiBezRotKey *)key0;
 	NiBezRotKey *bezKey1 = (NiBezRotKey *)key1;
-	return bezKey0->intQuat.w == bezKey1->intQuat.w
-		&& bezKey0->intQuat.x == bezKey1->intQuat.x
-		&& bezKey0->intQuat.y == bezKey1->intQuat.y
-		&& bezKey0->intQuat.z == bezKey1->intQuat.z;
+	return bezKey0->intQuat == bezKey1->intQuat;
 }
 
 /*
@@ -75,7 +70,7 @@ set.
 // FUNCTION: STBC 0x79D180
 NiRotKey *NiBezRotKey::Copy( NiRotKey *key ) {
 	NiBezRotKey *bezKey = (NiBezRotKey *)key;
-	NiBezRotKey *copy = new NiBezRotKey( bezKey->time, bezKey->quat );
+	NiBezRotKey *copy = new NiBezRotKey( bezKey->GetTime(), bezKey->GetQuaternion() );
 	copy->intQuat = bezKey->intQuat;
 	return copy;
 }

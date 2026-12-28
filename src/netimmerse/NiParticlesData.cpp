@@ -5,20 +5,20 @@
 #include "NiParticlesData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f4cc0 _$E77
+// FUNCTION: STBC 0x007f4cc0 _$E93
 // FUNCTION: STBC 0x007f4ce0 _$E17
 // FUNCTION: STBC 0x007f4d00 _$E15
 // FUNCTION: STBC 0x007f4d10 _$E23
 // FUNCTION: STBC 0x007f4d30 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f4d40 _$E48
-// FUNCTION: STBC 0x007f4d50 _$E56
-// FUNCTION: STBC 0x007f4d60 _$E60
-// FUNCTION: STBC 0x007f4da0 _$E64
+// FUNCTION: STBC 0x007f4d40 _$E64
+// FUNCTION: STBC 0x007f4d50 _$E72
+// FUNCTION: STBC 0x007f4d60 _$E76
+// FUNCTION: STBC 0x007f4da0 _$E80
 
-// FUNCTION: STBC 0x007f4560 _$E70
-// FUNCTION: STBC 0x007f4580 _$E67
+// FUNCTION: STBC 0x007f4560 _$E86
+// FUNCTION: STBC 0x007f4580 _$E83
 // DATA: STBC 0x9A1C80 ?rtti@NiParticlesData@@2VNiRTTI@@B
 const NiRTTI NiParticlesData::rtti( "NiParticlesData", &NiTriBasedGeomData::rtti );
 
@@ -41,8 +41,8 @@ base's triangle count is the particle count.
 // FUNCTION: STBC 0x7F46F0 ??0NiParticlesData@@QAE@GPAVNiPoint3@@0PAVNiColorA@@@Z
 NiParticlesData::NiParticlesData( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint3 *normals_, NiColorA *colors_ )
 	: NiTriBasedGeomData( vertexCount_, vertices_, normals_, colors_, 0, vertexCount_ ) {
-	activeVertexCount = vertexCount_;
 	radius = 1.0f;
+	activeVertexCount = vertexCount_;
 	sizes = new float[vertexCount_];
 	for ( unsigned int i = 0; i < vertexCount_; i++ ) {
 		sizes[i] = 1.0f;

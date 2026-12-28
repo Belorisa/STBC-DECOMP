@@ -278,6 +278,16 @@ called, inside `C::C` defined after `inline_depth()` it is expanded).
   reference cost is 0 or 1 by the tuple's operand kinds) only in outline: the costs above are measured, not traced.
   Source terms that pay: docs/levers/locals.md, "the zero register".
 
+### How a popped web is cut (`sub_107216F1`, `sub_107223D5`)
+
+With at least 3 webs emptied in one round and at least 100 blocks, `sub_107216F1` walks the blocks in layout order, and each joins the
+first neighbour's group that still shares a free register with it; the cuts fall on the groups' borders. Otherwise `sub_107223D5` splits
+one web at a time. A cut needs no other value in the last common register, though one is enough: "first" is the order of the block's predecessor list, so
+an empty block before a join changes the groups (UtopiaModule::ProcessSave: the join then belongs to the failed open's group, not to the
+save's; docs/levers/control-flow.md, "Checks that leave a `do { ... } while ( false )`"). Below 100 blocks the other routine runs
+(MetaVolumePolygonizer::Polygonize, 87; read, not validated: it grows each region from the first live block through successors while one
+register stays free in all of them).
+
 ### Forcing a register
 
 `c2trace --force NAME[#K]=REG` and `--force-retail` (`tools/c2regs.py`) answer "would the global allocator's choice
@@ -315,6 +325,8 @@ from C2.DLL (disassembly of the 8966 image):
   holding it), not in a rebuilt set, or the candidate left in memory. Two values framemap pairs with one retail
   register often interfere in ours: the second force is refused as taken, which says the original's webs differ
   (one variable where ours has two, or a narrower live range), not only their order.
+- **One value forced is not the need.** Force the neighbours too, and compare which register each takes: in MetaVolumePolygonizer::Polygonize
+  `this` lowered alone gave 95.4, the key's halves raised to a tie 99.6, and the source moved the key.
 - **Identity.** A candidate is named by its source name (or `const`, `temp`, `var`) and its pop rank among those.
   The tool checks that the unforced sequence (key, rank, priority, spill cost) is the same across two compiles, and
   says when the forced compile popped another sequence (a neighbour whose set a force empties takes another path in
@@ -418,6 +430,15 @@ back end 13.00.9044 (NoahBPeterson/c2scope, MIT: `docs/c2/symkeys.md` 11.5, "The
   reloads of one edge stand in the tuples in ascending piece id; traced in every group of the four functions below
   (eight groups whose reloads survive to the frame walk), and it is c2scope's reading of 13.10 and 14.00 (`regalloc.md`
   3.6.9, 3.6.11).
+- **Sixteen-bit locals take their ids late.** They get new 32-bit records (`sub_10703BA0`, reached from `0x1071F2FA`) in the order their
+  definitions stand in the code, from the free list at `0x1079BC84`, last freed first (`sub_107017EB`). What is on it: the parameters of
+  calls already inlined (`sub_10706247`, called at `0x1075C534`: `this`, then the parameters in order); a callee's locals are never
+  freed, and a parameter given a computed expression was usually kept. So the inline calls before a loop, and how many parameters
+  they have, set the order in which its 16-bit variables reload (MetaVolumePolygonizer::WalkVoxels, exact; DamageVoxelGrid::Overlaps
+  *(open)*: eight freed records wanted, six there).
+- **An edge reload can come out as a register copy** (a reading, from forced runs on TGMessage::UnSerialize *(open)*): made before the
+  block's first tuple, it is `mov eax, edi` while the predecessor's register still holds the value; a reload in place after that register
+  changed stays a load. The saved value seems to need two uses in the block.
 - **The frame list takes no id.** No routine creates a spill home: a variable or temporary in memory is its own symbol.
   After allocation `sub_10733E75` walks the blocks in order and each instruction's destinations, then its sources, and
   calls `sub_1073C7E4` (ecx the local, edx 1; ebx holds the instruction) for every operand that reads a local in memory
@@ -582,13 +603,16 @@ different slots. Over the 105 register walls at 95% or more (`openwork walls reg
   second read adds. A named local used once does not do it (it is propagated into its use and the load is a temporary
   again), and neither does any spelling of the inline (an accessor, a parent local, a float local, the operands
   swapped). The source retail needs is therefore the value used twice in one available range (no call or store
-  between) with the second use leaving no instruction of its own; no such construct with evidence is known yet.
+  between) with the second use leaving no instruction of its own; no such construct with evidence is known yet. One exception, measured
+  in one function and not explained: `entry->GetAI()->GetID()` read inside an inline helper gives such a pick (AIManager::UpdateAI,
+  0x4724E1), where the bare member doesn't.
 - **A key sort as one shared wall.** SetClass::Update 0x40FFB0 and `_wrap_TGNetGroup_Validate` 0x5E6B50 share the
   operand sort of `count - (index + 1)` in the inline DeleteAt: the count's memory leaf `[temp]` weighs
   `7 + ((key mod 4) << 14)` and sorts before the index temporary (`(key << 6) & 0xFFFF`), where retail has the index
   first in 0x40FFB0 and the count first in 0x5E6B50. The count's address temporary is a value-numbering (hash)
   temporary, so `c2keys --flip` gives each need as more hash temporaries before it: distinct expressions in the
-  optimiser's value-numbering walk, not frame or plain temporaries. 0x40FFB0 needs one more (mod 4) between hash
+  optimiser's value-numbering walk, not frame or plain temporaries. 0x5E6B50 is exact since
+  (Find's early return merges two tests of the items, one hash temporary fewer). 0x40FFB0 (exact too) needed one more (mod 4) between hash
   temporaries #525 and #642 (after the elapsed-time computation, before the cameras loop's count; it also flips that
   loop's `i < count` compare), 0x5E6B50 two or three more between #224 and #276 (it also flips S78 and S85). One wall
   in kind, two needs in amount: a change inside the shared inline adds the same number to both and cannot give 1 in
@@ -641,6 +665,18 @@ boundary. A key-sorted operand order shared by several functions (the DeleteAt s
   inlined `int pixels` out of `dx`'s fixed slot (it interferes there); `float alignedDx = PixelAlignValue( dx );`
   leaves `dx` dead after its read, and both the pixel count and `alignedDx` join `dx`'s slot, retail's
   `mov [esp+0x40], eax; fild [esp+0x40]` in TGIcon::Move and TGUIObject::Move.
+- **A call reaches the address-taken locals of its own scope chain only** (`0x1074AC4C`, `0x1074B107`), and none of them when C2 has
+  already compiled the callee and knows it reads no memory. So a smaller frame than retail's, with temporaries sharing slots, can come
+  from an inline copy compiled before the function, which `/YX` defers to the unit's end (MetaSurfacePolygonizer::SubdivideTri:
+  0x13C, retail and `/YX` 0x154). The flag is the user's (docs/rulings.md).
+- **A temporary's slot is free again at its destructor,** whatever the statement's form. The exception found: a local pointer that takes
+  its value inside the temporary's full expression and is dereferenced later keeps it live (UtopiaModule::Update's `renderer`).
+  ProcessInternalLoad *(open)* needs one such conflict and nothing else: forced in the packer it matches, and it is the only single
+  change that does.
+- **Each `return` adds a reference to a local with a destructor,** counted before the tails are merged (ProcessInternalLoad's file, 70 to
+  71 with an explicit `return;`, the same bytes).
+- **Before parking a function on a frame slot, compile its unit with `/YX` in a scratch object:** NiBinaryVoxelData::CreateEdgeLines was
+  exact so with its source unchanged. Repeat it after the unit's texts change; the flag itself is the user's.
 - `c2trace --frame` prints the list in packing order, every slot as the packer leaves it (size, references, sort
   key, members) and each local's final offset; inlined copies of one callee's local show as several locals of one
   name.
@@ -893,6 +929,10 @@ tuples. `tools/c2float.py <unit|file.cpp> <function> [--il]` prints the statemen
   without a destructor object, in the copy or only in the schedule (14 matched functions, among them
   STMenu::GetActualHeight), so test an accessor on its real callers.
 
+- **`invariant - iv` is strength-reduced only as a signed int** (sub_10745e9a rewrites it as `iv * -1 + invariant` first): where retail
+  subtracts on every pass, an unsigned index reaches the call without a conversion. WarpFlash::CreateFlash: `count - i - 1` passed to
+  a parameter of ours that was `int` (83.5; exact as `unsigned int`). A pointer converted to its base on return costs 3 own tuples.
+
 ## Float constants the back end folds
 
 A float constant C1 writes is named for its float value (`1.0f / 255.0f` in the source: `__real@4@3ff78080810000000000`);
@@ -1055,9 +1095,9 @@ our builds). `c2trace --sched` prints every decision below as it happens (`tools
   change of the graph that makes the replay above give retail's order. The classes, by what has to differ:
   - **tie**: the sequence numbers alone (retail's code generator emitted the two in the other order); `--probe`
     checks it on the real scheduler. **tie-loads**: the tied nodes are the allocator's loads (head loads, reloads
-    after a call), emitted by variable or piece id: they move with the declarations the unit sees (both such cases
-    in the open set, WeaponSystem_GetTargetList and NiMultiTextureProperty::CreateClone, are in
-    `config/declaration_sensitive.txt`);
+    after a call), emitted by variable or piece id: they move with the declarations the unit sees (the two cases
+    seen: WeaponSystem_GetTargetList, in `config/declaration_sensitive.txt`, and NiMultiTextureProperty::CreateClone, whose
+    order came back when a wrong include left its header);
   - **memory**: an edge the disambiguation made or didn't (`unalias`, `alias`): TriShapeOrientedParticles'
     constructor needs its vptr store ordered before the size stores (a store through a second pointer into the
     object), ObjectClass::GetRelativePositionInfo the argument's `fstp [esp]` before a tuple item's store;
@@ -1094,7 +1134,7 @@ our builds). `c2trace --sched` prints every decision below as it happens (`tools
   TGActionModule::RegisterClasses and four other module registrations), while the same Add through an inline
   accessor returning `&tables` (pointer or reference) reloads the maximum first. The order of the statements inside
   the inlines doesn't move it.
-- **Loads at a block's head go in ascending variable id** (read). The global allocator inserts the loads of the
+- **Loads at a block's head go in ascending variable id** (read; for 16-bit locals the late ids of "Candidate ids"). The global allocator inserts the loads of the
   values a block holds in registers on entry, each before a fixed position, so they reach the scheduler in insertion
   order, and they tie (no predecessor in the region, priority 0x14000): the input order decides. `sub_10724689`
   (block, mode), for each edge into the block: the set of candidates in registers at the block's entry
@@ -1108,10 +1148,10 @@ our builds). `c2trace --sched` prints every decision below as it happens (`tools
   front end's evaluation order counts (`a = x < y ? x : y` numbered `y`, `a`, `x`; `a = x > y ? x : y` `a`, `x`, `y`). A load hoisted out of a loop by
   the global optimiser (`sub_1074775C`) is a separate tuple inserted earlier, ahead of the head loads.
   `c2order` names the ids a head-load tie needs. DamageVoxelGrid::Overlaps: after the x loop ours reloads toY (#16),
-  z (#22), y (#23) in that order, retail y, toY, z: retail's y was first referenced before toY and z after it, which
-  no loop or declaration order of this body gives *(open)*. MetaSurfacePolygonizer::ProcessMesh: ours hoists the
+  z (#22), y (#23) in that order, retail y, toY, z: no loop or declaration order of this body gives it,
+  because these are 16-bit locals: the free list numbers them, not the first reference ("Candidate ids") *(open)*. MetaSurfacePolygonizer::ProcessMesh: ours hoists the
   loads of params #9 and #10 and head-loads #5 after them; retail's order (#9, #5, #10) is one hoisted load and two
-  head loads in ascending id, i.e. retail kept #10 a register candidate across the loop *(open)*.
+  head loads in ascending id, i.e. retail kept #10 a register candidate across the loop (exact since, with another text).
 - **Two null tests on one position merge only when the second tests the caller's own variable:** FocusManager's
   list walks load the next item and the element under one test when `GetNextPos( item )` comes first and
   `item != NULL ? Get( item ) : 0` second (the inline's test is on its parameter copy); written the other way round
@@ -1248,6 +1288,17 @@ differ it says so. `tools/comdat.py order <unit>` compares a unit's order with r
 
 - **What doesn't change the order**: bw1-decomp found RTTI order follows the front end's heap addresses (the checkout
   path's length moves it); we build without `/GR`, so there is no RTTI to order.
+
+## Where a loop's exits are placed
+
+Traced on TGInputManager::Poll (0x6E6430), the block order read after each pass of `sub_10757FC2`.
+
+- `sub_107053DE` takes the blocks that leave a loop out of it (`sub_10743B90`) and puts them behind the loop's last block.
+- **A do-while:** its closing `jne top` is then turned round (`sub_10710E7C`: `sub_1071DC8F` adds `jmp exit`, `sub_10744789` inverts the
+  pair to `je exit; jmp top`). No jump to the exit stands before the moved block, so it stays right behind the loop.
+- **A loop tested at the top:** `sub_107447AD` copies the test to the bottom and adds a block of its own, `jmp exit`. The first loop of
+  `sub_1073663C` then deletes that jump, brings the exit code up, and puts what stood between behind the exit code's first
+  unconditional jump.
 
 ## The threading memo and the path's length (`sub_1073CDF8`)
 

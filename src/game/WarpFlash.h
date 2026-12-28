@@ -33,7 +33,7 @@
 #include "ObjectClass.h"
 
 class BaseObjectClass;
-class NiNode;
+class NiBillboardNode;
 class SetClass;
 class TGMatrix3;
 class TGPoint3;
@@ -84,7 +84,7 @@ protected:
 	// a billboard quad of the scaled radius that flips through the
 	// "WarpFlashTextures" icons forward, then back, over the time (invented
 	// name)
-	NiNode *		CreateFlash( float time );
+	NiBillboardNode *	CreateFlash( float time );
 
 	float			startTime;				// 0x68 the game time at construction (invented name)
 	float			endTime;				// 0x6C startTime plus the time (invented name)

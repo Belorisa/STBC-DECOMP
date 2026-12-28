@@ -6,34 +6,34 @@
 #include <float.h>
 
 #include "D3DLightState.h"
+#include "NiTextureModeProperty.h"
+#include "NiVertexColorProperty.h"
 #include "NiAmbientLight.h"
 #include "NiDirectionalLight.h"
 #include "NiSpotLight.h"
 #include "NiMath.h"
 #include "NiLight.h"
 #include "NiPointer.h"
-#include "NiTextureModeProperty.h"
 #include "NiDynamicEffectState.h"
-#include "NiVertexColorProperty.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007d1f10 _$E41
-// FUNCTION: STBC 0x007d1f20 _$E45
-// FUNCTION: STBC 0x007d1f30 _$E49
-// FUNCTION: STBC 0x007d1f40 _$E53
-// FUNCTION: STBC 0x007d1f50 _$E57
-// FUNCTION: STBC 0x007d1f60 _$E109
-// FUNCTION: STBC 0x007d1f70 _$E115
-// FUNCTION: STBC 0x007d1f80 _$E79
-// FUNCTION: STBC 0x007d1f90 _$E84
-// FUNCTION: STBC 0x007d1fa0 _$E88
-// FUNCTION: STBC 0x007d1fb0 _$E92
-// FUNCTION: STBC 0x007d1fc0 _$E96
-// FUNCTION: STBC 0x007d1fd0 _$E100
-// FUNCTION: STBC 0x007d1fe0 _$E104
+// FUNCTION: STBC 0x007d1f10 _$E53
+// FUNCTION: STBC 0x007d1f20 _$E57
+// FUNCTION: STBC 0x007d1f30 _$E61
+// FUNCTION: STBC 0x007d1f40 _$E65
+// FUNCTION: STBC 0x007d1f50 _$E69
+// FUNCTION: STBC 0x007d1f60 _$E74
+// FUNCTION: STBC 0x007d1f70 _$E79
+// FUNCTION: STBC 0x007d1f80 _$E105
+// FUNCTION: STBC 0x007d1f90 _$E110
+// FUNCTION: STBC 0x007d1fa0 _$E114
+// FUNCTION: STBC 0x007d1fb0 _$E118
+// FUNCTION: STBC 0x007d1fc0 _$E122
+// FUNCTION: STBC 0x007d1fd0 _$E126
+// FUNCTION: STBC 0x007d1fe0 _$E130
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007d1ef0 _$E125
+// FUNCTION: STBC 0x007d1ef0 _$E141
 // FUNCTION: STBC 0x007d1df0 _$E17
 // FUNCTION: STBC 0x007d1e10 _$E15
 // FUNCTION: STBC 0x007d1e20 _$E23
@@ -87,7 +87,7 @@ bool D3DLightState::LightObj::Update( const NiLight &source ) {
 		}
 		case NiDynamicEffect::POINT_LIGHT: {
 			light.dltType = D3DLIGHT_POINT;
-			const NiPoint3 &kPos = ( (NiPointLight *)&source )->GetWorldTranslate();
+			const NiPoint3 &kPos = ( (NiPointLight *)&source )->GetWorldLocation();
 			light.dvPosition.x = kPos.x;
 			light.dvPosition.y = kPos.y;
 			light.dvPosition.z = kPos.z;
@@ -97,7 +97,7 @@ bool D3DLightState::LightObj::Update( const NiLight &source ) {
 		case NiDynamicEffect::SPOT_LIGHT: {
 			light.dltType = D3DLIGHT_SPOT;
 			NiSpotLight *pkSpot = (NiSpotLight *)&source;
-			const NiPoint3 &kPos = pkSpot->GetWorldTranslate();
+			const NiPoint3 &kPos = pkSpot->GetWorldLocation();
 			const NiPoint3 &kDir = pkSpot->GetWorldDirection();
 			light.dvPosition.x = kPos.x;
 			light.dvPosition.y = kPos.y;
@@ -154,7 +154,7 @@ D3DLightState::D3DLightState( IDirect3DDevice7 *device_ ) : lights( 2 ) {
 	device_->AddRef();
 
 	ambient = 0;
-	device->SetRenderState( D3DRENDERSTATE_AMBIENT, 0 );
+	device->SetRenderState( D3DRENDERSTATE_AMBIENT, ambient );
 	device->SetRenderState( D3DRENDERSTATE_LIGHTING, FALSE );
 
 	applyMode = 0;
@@ -190,7 +190,7 @@ D3DLightState::~D3DLightState() {
 		delete entry;
 	}
 
-	while ( !lights.IsEmpty() ) {
+	while ( lights.GetSize() ) {
 		lights.RemoveHead();
 	}
 }
@@ -294,26 +294,27 @@ void D3DLightState::SetState( NiDynamicEffectState *effects, bool textured, cons
 		return;
 	}
 
-	bool lit = false;
 	NiVertexColorProperty::SourceVertexMode source = vertexColor->GetSourceMode();
-	if ( vertexColor->GetLightingMode() == NiVertexColorProperty::LIGHTING_E ) {
+	NiVertexColorProperty::LightingMode lightingMode = vertexColor->GetLightingMode();
+	bool lit = false;
+	if ( lightingMode == NiVertexColorProperty::LIGHTING_E ) {
 		switch ( source ) {
 		case NiVertexColorProperty::SOURCE_IGNORE:
 		case NiVertexColorProperty::SOURCE_AMB_DIFF:
+			lit = true;
 			useLights = false;
 			if ( materialSource == 1 ) {
-				// the original sets the emissive source three times, where the
-				// ambient and diffuse sources are meant
+				// BUG: sets the emissive source three times, where the ambient and diffuse sources are meant
 				device->SetRenderState( D3DRENDERSTATE_EMISSIVEMATERIALSOURCE, D3DMCS_MATERIAL );
 				device->SetRenderState( D3DRENDERSTATE_EMISSIVEMATERIALSOURCE, D3DMCS_MATERIAL );
 				device->SetRenderState( D3DRENDERSTATE_EMISSIVEMATERIALSOURCE, D3DMCS_MATERIAL );
 				materialSource = 0;
 			}
-			lit = true;
 			break;
 		case NiVertexColorProperty::SOURCE_EMISSIVE:
 			// emissive vertex colors that light only the emissive term
-			// leave nothing for the lights to do
+			// leave nothing for the lights to do (the debug copy, AnimOnly.exe
+			// 0x521C27, only breaks here; retail tests lit again after the store)
 			lit = false;
 			break;
 		}
@@ -325,21 +326,21 @@ void D3DLightState::SetState( NiDynamicEffectState *effects, bool textured, cons
 				device->SetRenderState( D3DRENDERSTATE_AMBIENTMATERIALSOURCE, D3DMCS_MATERIAL );
 				device->SetRenderState( D3DRENDERSTATE_DIFFUSEMATERIALSOURCE, D3DMCS_MATERIAL );
 				break;
-			case NiVertexColorProperty::SOURCE_EMISSIVE:
-				device->SetRenderState( D3DRENDERSTATE_EMISSIVEMATERIALSOURCE, D3DMCS_COLOR1 );
-				device->SetRenderState( D3DRENDERSTATE_AMBIENTMATERIALSOURCE, D3DMCS_MATERIAL );
-				device->SetRenderState( D3DRENDERSTATE_DIFFUSEMATERIALSOURCE, D3DMCS_MATERIAL );
-				break;
 			case NiVertexColorProperty::SOURCE_AMB_DIFF:
 				device->SetRenderState( D3DRENDERSTATE_EMISSIVEMATERIALSOURCE, D3DMCS_MATERIAL );
 				device->SetRenderState( D3DRENDERSTATE_AMBIENTMATERIALSOURCE, D3DMCS_COLOR1 );
 				device->SetRenderState( D3DRENDERSTATE_DIFFUSEMATERIALSOURCE, D3DMCS_COLOR1 );
 				break;
+			case NiVertexColorProperty::SOURCE_EMISSIVE:
+				device->SetRenderState( D3DRENDERSTATE_EMISSIVEMATERIALSOURCE, D3DMCS_COLOR1 );
+				device->SetRenderState( D3DRENDERSTATE_AMBIENTMATERIALSOURCE, D3DMCS_MATERIAL );
+				device->SetRenderState( D3DRENDERSTATE_DIFFUSEMATERIALSOURCE, D3DMCS_MATERIAL );
+				break;
 			}
 			materialSource = source;
 		}
-		useLights = true;
 		lit = true;
+		useLights = true;
 	}
 
 	if ( lit ) {

@@ -238,7 +238,7 @@ bool TGCondition::LoadConditions( TGStream *stream ) {
 	bool loaded = true;
 	int count = stream->ReadInt();
 	for ( int i = count - 1; i >= 0 && loaded; i-- ) {
-		if ( LoadObject( stream, 0 ) == NULL ) {
+		if ( UnSerializeObject( stream, 0 ) == NULL ) {
 			loaded = false;
 		}
 	}

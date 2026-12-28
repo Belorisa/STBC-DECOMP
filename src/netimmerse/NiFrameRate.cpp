@@ -12,27 +12,27 @@
 #include "NiRawImageData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007bc8c0 _$E37
-// FUNCTION: STBC 0x007bc8d0 _$E45
-// FUNCTION: STBC 0x007bc8e0 _$E49
-// FUNCTION: STBC 0x007bc8f0 _$E53
-// FUNCTION: STBC 0x007bc900 _$E57
-// FUNCTION: STBC 0x007bc910 _$E109
-// FUNCTION: STBC 0x007bc940 _$E139
-// FUNCTION: STBC 0x007bc950 _$E174
-// FUNCTION: STBC 0x007bc960 _$E79
-// FUNCTION: STBC 0x007bc970 _$E41
-// FUNCTION: STBC 0x007bc980 _$E86
-// FUNCTION: STBC 0x007bc9b0 _$E99
-// FUNCTION: STBC 0x007bc9c0 _$E104
-// FUNCTION: STBC 0x007bc9d0 _$E191
-// FUNCTION: STBC 0x007bc9e0 _$E195
-// FUNCTION: STBC 0x007bc9f0 _$E199
-// FUNCTION: STBC 0x007bca00 _$E206
-// FUNCTION: STBC 0x007bcf40 _$E164
+// FUNCTION: STBC 0x007bc8c0 _$E53
+// FUNCTION: STBC 0x007bc8d0 _$E61
+// FUNCTION: STBC 0x007bc8e0 _$E65
+// FUNCTION: STBC 0x007bc8f0 _$E69
+// FUNCTION: STBC 0x007bc900 _$E73
+// FUNCTION: STBC 0x007bc910 _$E147
+// FUNCTION: STBC 0x007bc940 _$E156
+// FUNCTION: STBC 0x007bc950 _$E166
+// FUNCTION: STBC 0x007bc960 _$E95
+// FUNCTION: STBC 0x007bc970 _$E57
+// FUNCTION: STBC 0x007bc980 _$E102
+// FUNCTION: STBC 0x007bc9b0 _$E115
+// FUNCTION: STBC 0x007bc9c0 _$E120
+// FUNCTION: STBC 0x007bc9d0 _$E127
+// FUNCTION: STBC 0x007bc9e0 _$E131
+// FUNCTION: STBC 0x007bc9f0 _$E135
+// FUNCTION: STBC 0x007bca00 _$E142
+// FUNCTION: STBC 0x007bcf40 _$E161
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007bc920 _$E219
+// FUNCTION: STBC 0x007bc920 _$E179
 // FUNCTION: STBC 0x007bc840 _$E17
 // FUNCTION: STBC 0x007bc860 _$E15
 // FUNCTION: STBC 0x007bc870 _$E23
@@ -56,7 +56,7 @@ static unsigned short digitGlyphs[NiFrameRate::GLYPHS][16] = {
 
 // the texture coordinates of a polygon's corners; the glyphs' bit order
 // mirrors them
-// FUNCTION: STBC 0x007bb3e0 _$E212
+// FUNCTION: STBC 0x007bb3e0 _$E172
 // DATA: STBC 0x9A0C90
 static NiPoint2 digitTextureCoords[4] = {
 	NiPoint2( 1.0f, 1.0f ),

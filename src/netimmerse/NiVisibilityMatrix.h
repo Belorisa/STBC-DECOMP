@@ -51,7 +51,7 @@ protected:
 
 	int						maxItems;		// the arrays' size
 	int						maxEdges;		// maxItems squared, the matrix's size
-	bool *					matrix;			// count by count: matrix[from * count + to]
+	char *					matrix;			// count by count: matrix[from * count + to], 1 for an edge
 	int *					numBehind;		// per item, the edges into it; -1 once taken
 	int *					numDepend;		// per item, the edges out of it
 	NiBoxSortableItem **	unsorted;		// the items while they are ordered

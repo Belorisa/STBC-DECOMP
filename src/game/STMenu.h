@@ -223,13 +223,13 @@ public:
 	STStylizedWindow *	GetContainingWindow( void );
 	void	ForceUpdate( bool layout = true );
 
-	bool			IsUseEndCapSpace( void ) { return ~( flags >> 24 ) & 1; }	// invented name
-	bool			IsChosen( void ) { return ( flags >> 25 ) & 1; }
-	bool			IsOpened( void ) { return ( flags >> 26 ) & 1; }
-	bool			IsClickedOnce( void ) { return ( flags >> 27 ) & 1; }
-	bool			IsAutoChoose( void ) { return ( flags >> 28 ) & 1; }		// invented name
-	bool			IsCloseable( void ) { return ( flags >> 29 ) & 1; }		// invented name
-	bool			IsOpenable( void ) { return ( flags >> 30 ) & 1; }		// invented name
+	bool			IsUseEndCapSpace( void ) { return ( flags & STMF_DONT_USE_END_CAP_SPACE ) == 0; }	// invented name
+	bool			IsChosen( void ) { return ( flags & STMF_CHOSEN ) != 0; }
+	bool			IsOpened( void ) { return ( flags & STMF_OPENED ) != 0; }
+	bool			IsClickedOnce( void ) { return ( flags & STMF_CLICKED_ONCE ) != 0; }
+	bool			IsAutoChoose( void ) { return ( flags & STMF_AUTO_CHOOSE ) != 0; }		// invented name
+	bool			IsCloseable( void ) { return ( flags & STMF_CLOSEABLE ) != 0; }		// invented name
+	bool			IsOpenable( void ) { return ( flags & STMF_OPENABLE ) != 0; }		// invented name
 
 	void			SetAutoChoose( bool autoChoose ) {
 						if ( autoChoose ) {

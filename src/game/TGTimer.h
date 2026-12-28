@@ -80,7 +80,9 @@ public:
 	// every registered timer whose event is saved, then a false, reporting
 	// "TGTimer::SerializeCollection: ERROR: pTimer->Serialize returned FALSE.", as this does.
 	static bool		SerializeCollection( TGStream *stream );
-	static bool		LoadTimers( TGStream *stream );				// invented name
+	// SWON's name: Tesla_pt.exe 0xD37EA6 (TGTimer.cpp) reads them back with the same statements, reporting
+	// "TGTimer::UnSerializeCollection: ERROR: TGObject::UnSerializeObject returned NULL."
+	static bool		UnSerializeCollection( TGStream *stream );
 	static void		ReleaseTimerTable( void );					// invented name
 	static void		RemoveAllTimers( void );					// invented name
 	static void		DeleteAllTimers( void );					// invented name

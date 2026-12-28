@@ -79,6 +79,7 @@ public:
 
 	// a type's functions, as the other classes read them (Gamebryo lineage
 	// names; AnimOnly.exe 0x479E30, 0x479E60, 0x479E40, 0x479E50)
+	static InterpFunction	GetInterpFunction( KeyType type ) { return interpFunctions[type]; }	// AnimOnly.exe 0x479560
 	static CreateFunction	GetCreateFunction( KeyType type ) { return createFunctions[type]; }
 	static FillDerivedValuesFunction	GetFillDerivedFunction( KeyType type ) { return fillDerivedValuesFunctions[type]; }
 	static EqualFunction	GetEqualFunction( KeyType type ) { return equalFunctions[type]; }
@@ -102,5 +103,11 @@ public:
 };
 
 NiRegisterStream( NiFloatKey );
+
+// Retail registers NiFloatKey ahead of the <iostream> objects and every other key
+// class behind them, in the seven float and rotation key units, NiKeyframeData's
+// and NiKeyframeController's (NiLinFloatKey's from 0x8D599C), so <iostream> comes
+// in here, below the registration. Gamebryo 1.1.2's NiFloatKey.h has no such line.
+#include <iostream>
 
 #endif /* !__NIFLOATKEY_H__ */

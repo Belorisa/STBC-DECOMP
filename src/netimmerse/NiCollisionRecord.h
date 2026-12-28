@@ -62,7 +62,7 @@ public:
 	// and CreateOBB the binSize (NiOBBRoot's iBinSize)
 	int						maxDepth;		// passed on to the children's records
 	int						binSize;		// passed on to the children's records
-	int						unknown10;		// TODO identity: 0 for a node's children, -1 for a switch's active child
+	int						unknown10;		// TODO identity: 0 for a node's children, -1 for a switch's active child; nothing reads it (Gamebryo 1.1.2's Record ends at m_iBinSize)
 };
 
 /*

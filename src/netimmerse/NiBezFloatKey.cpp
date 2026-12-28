@@ -1,28 +1,25 @@
 // NiBezFloatKey.cpp -- float keys on a Bezier curve
 
-#include "NiRTLib.h"
 #include "NiBezFloatKey.h"
+#include "NiRTLib.h"
 #include "NiInterpolation.h"
 #include "NiStream.h"
-#include "NiKeyType4FloatKey.h"
-#include "NiMorphKey.h"
-#include "NiTCBFloatKey.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0079c870 _$E58
-// FUNCTION: STBC 0x0079c890 _$E57
-// FUNCTION: STBC 0x0079c8a0 _$E17
-// FUNCTION: STBC 0x0079c8b0 _$E14
-// FUNCTION: STBC 0x0079c8c0 _$E16
-// FUNCTION: STBC 0x0079c8d0 _$E15
-// FUNCTION: STBC 0x0079c8e0 _$E23
-// FUNCTION: STBC 0x0079c8f0 _$E20
-// FUNCTION: STBC 0x0079c900 _$E22
-// FUNCTION: STBC 0x0079c910 _$E21
+// FUNCTION: STBC 0x0079c870 _$E65
+// FUNCTION: STBC 0x0079c890 _$E64
+// FUNCTION: STBC 0x0079c8a0 _$E26
+// FUNCTION: STBC 0x0079c8b0 _$E23
+// FUNCTION: STBC 0x0079c8c0 _$E25
+// FUNCTION: STBC 0x0079c8d0 _$E24
+// FUNCTION: STBC 0x0079c8e0 _$E32
+// FUNCTION: STBC 0x0079c8f0 _$E29
+// FUNCTION: STBC 0x0079c900 _$E31
+// FUNCTION: STBC 0x0079c910 _$E30
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0079c850 _$E32
-// FUNCTION: STBC 0x0079c860 _$E31
+// FUNCTION: STBC 0x0079c850 _$E8
+// FUNCTION: STBC 0x0079c860 _$E7
 // FUNCTION: STBC 0x0079c920 _$E35
 // FUNCTION: STBC 0x0079c930 _$E34
 
@@ -131,9 +128,8 @@ NiBezFloatKey::Save
 */
 // FUNCTION: STBC 0x79C810
 void NiBezFloatKey::Save( NiStream &stream, NiFloatKey *key, int unknown ) {
-	NiFloatKey::Save( stream, key, unknown );
-
 	NiBezFloatKey *bezKey = (NiBezFloatKey *)key;
+	NiFloatKey::Save( stream, key, unknown );
 	NiStreamSaveBinary( stream, bezKey->inTangent );
 	NiStreamSaveBinary( stream, bezKey->outTangent );
 }

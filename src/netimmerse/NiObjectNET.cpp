@@ -8,26 +8,22 @@
 #include "NiObjectNET.h"
 #include "NiCloneExtraData.h"
 #include "NiStream.h"
-#include "NiAVObject.h"
-#include "NiDynamicEffect.h"
-#include "NiNode.h"
-#include "NiProperty.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007db9f0 _$E98
+// FUNCTION: STBC 0x007db9f0 _$E79
 // FUNCTION: STBC 0x007db990 _$E17
 // FUNCTION: STBC 0x007db9b0 _$E15
 // FUNCTION: STBC 0x007db9c0 _$E23
 // FUNCTION: STBC 0x007db9e0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007dba10 _$E37
-// FUNCTION: STBC 0x007dba20 _$E41
-// FUNCTION: STBC 0x007dba30 _$E45
-// FUNCTION: STBC 0x007dba70 _$E49
+// FUNCTION: STBC 0x007dba10 _$E53
+// FUNCTION: STBC 0x007dba20 _$E57
+// FUNCTION: STBC 0x007dba30 _$E61
+// FUNCTION: STBC 0x007dba70 _$E65
 
-// FUNCTION: STBC 0x007daaf0 _$E91
-// FUNCTION: STBC 0x007dab10 _$E88
+// FUNCTION: STBC 0x007daaf0 _$E72
+// FUNCTION: STBC 0x007dab10 _$E69
 // DATA: STBC 0x9A1500 ?rtti@NiObjectNET@@2VNiRTTI@@B
 const NiRTTI NiObjectNET::rtti( "NiObjectNET", &NiObject::rtti );
 
@@ -101,13 +97,9 @@ void NiObjectNET::CopyMembers( NiObjectNET *dest ) {
 		delete [] buffer;
 	}
 
-	// AnimOnly.exe 0x4133B5 (NiObjectNET.cpp) walks the list with a for
-	// loop; retail's inline budget needs the while loop's cost
 	if ( extra ) {
-		NiExtraData *extraData = extra;
-		while ( extraData ) {
+		for ( NiExtraData *extraData = extra; extraData; extraData = extraData->GetNext() ) {
 			dest->PrependExtraData( (NiExtraData *)extraData->CreateClone() );
-			extraData = extraData->GetNext();
 		}
 	}
 
@@ -119,7 +111,7 @@ void NiObjectNET::CopyMembers( NiObjectNET *dest ) {
 	}
 
 	if ( controllers ) {
-		dest->controllers = (NiTimeController *)controllers->CreateClone();
+		dest->SetControllers( (NiTimeController *)controllers->CreateClone() );
 	}
 }
 

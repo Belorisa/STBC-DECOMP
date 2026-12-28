@@ -25,6 +25,12 @@
 #ifndef __TGPHONEME_H__
 #define __TGPHONEME_H__
 
+// Retail registers the image and texture property classes together ahead of the
+// unit's other headers in TGPhoneme's and TGPhonemeSequence's units (0x8D2650-
+// 0x8D2668, 0x8D2688-0x8D26A0) and behind NiNode in TGOverlayManager's and
+// TGActionModule's (0x8D2548-0x8D2550, 0x8D1DFC-0x8D1E04).
+#include "renderer/NiImage.h"
+#include "NiTextureProperty.h"
 #include "NiTList.h"
 
 class TGStream;

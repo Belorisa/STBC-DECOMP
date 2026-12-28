@@ -36,38 +36,38 @@
 // FUNCTION: STBC 0x004c6540 _$E36
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004c6550 _$E144
-// FUNCTION: STBC 0x004c6570 _$E143
+// FUNCTION: STBC 0x004c6550 _$E160
+// FUNCTION: STBC 0x004c6570 _$E159
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004c6580 _$E57
-// FUNCTION: STBC 0x004c6590 _$E56
-// FUNCTION: STBC 0x004c65a0 _$E61
-// FUNCTION: STBC 0x004c65b0 _$E60
-// FUNCTION: STBC 0x004c65c0 _$E65
-// FUNCTION: STBC 0x004c65d0 _$E64
-// FUNCTION: STBC 0x004c65e0 _$E69
-// FUNCTION: STBC 0x004c65f0 _$E68
-// FUNCTION: STBC 0x004c6600 _$E73
-// FUNCTION: STBC 0x004c6610 _$E72
-// FUNCTION: STBC 0x004c6620 _$E90
-// FUNCTION: STBC 0x004c6630 _$E89
-// FUNCTION: STBC 0x004c6640 _$E103
-// FUNCTION: STBC 0x004c6650 _$E102
-// FUNCTION: STBC 0x004c6660 _$E107
-// FUNCTION: STBC 0x004c6670 _$E106
-// FUNCTION: STBC 0x004c6680 _$E111
-// FUNCTION: STBC 0x004c6690 _$E110
-// FUNCTION: STBC 0x004c66a0 _$E115
-// FUNCTION: STBC 0x004c66b0 _$E114
-// FUNCTION: STBC 0x004c66c0 _$E121
-// FUNCTION: STBC 0x004c66d0 _$E120
-// FUNCTION: STBC 0x004c66e0 _$E126
-// FUNCTION: STBC 0x004c66f0 _$E125
-// FUNCTION: STBC 0x004c6700 _$E131
-// FUNCTION: STBC 0x004c6710 _$E130
-// FUNCTION: STBC 0x004c6720 _$E136
-// FUNCTION: STBC 0x004c6730 _$E135
+// FUNCTION: STBC 0x004c6580 _$E73
+// FUNCTION: STBC 0x004c6590 _$E72
+// FUNCTION: STBC 0x004c65a0 _$E77
+// FUNCTION: STBC 0x004c65b0 _$E76
+// FUNCTION: STBC 0x004c65c0 _$E81
+// FUNCTION: STBC 0x004c65d0 _$E80
+// FUNCTION: STBC 0x004c65e0 _$E85
+// FUNCTION: STBC 0x004c65f0 _$E84
+// FUNCTION: STBC 0x004c6600 _$E89
+// FUNCTION: STBC 0x004c6610 _$E88
+// FUNCTION: STBC 0x004c6620 _$E106
+// FUNCTION: STBC 0x004c6630 _$E105
+// FUNCTION: STBC 0x004c6640 _$E119
+// FUNCTION: STBC 0x004c6650 _$E118
+// FUNCTION: STBC 0x004c6660 _$E123
+// FUNCTION: STBC 0x004c6670 _$E122
+// FUNCTION: STBC 0x004c6680 _$E127
+// FUNCTION: STBC 0x004c6690 _$E126
+// FUNCTION: STBC 0x004c66a0 _$E131
+// FUNCTION: STBC 0x004c66b0 _$E130
+// FUNCTION: STBC 0x004c66c0 _$E137
+// FUNCTION: STBC 0x004c66d0 _$E136
+// FUNCTION: STBC 0x004c66e0 _$E142
+// FUNCTION: STBC 0x004c66f0 _$E141
+// FUNCTION: STBC 0x004c6700 _$E147
+// FUNCTION: STBC 0x004c6710 _$E146
+// FUNCTION: STBC 0x004c6720 _$E152
+// FUNCTION: STBC 0x004c6730 _$E151
 
 /*
 ================
@@ -78,7 +78,7 @@ the way Intersect searches it (invented name; retail has no caller).
 ================
 */
 // FUNCTION: STBC 0x004c5210
-// PARKED: reload order at the x loop's exit: the five spilled values reload in their web numbers' order (ours z #17, toY #19, y #21; ties at 0x14000 go by input), retail's last three come y, toY, z; no declaration or loop spelling tried renumbers the webs
+// PARKED: reload order at the x loop's exit: ours toY, z, y (webs #13, #14, #15), retail y, toY, z. The webs' numbers follow the records freed by the inlined IsSet calls' parameters, taken in the order fromX .. toZ, z, y, x: y before toY needs eight freed records, these two calls leave six (a reading, replayed in the trace)
 bool DamageVoxelGrid::Overlaps( DamageVoxelGrid *other ) {
 	if ( other->lower[0] < upper[0] && other->lower[1] < upper[1] && other->lower[2] < upper[2]
 	  && other->upper[0] > lower[0] && other->upper[1] > lower[1] && other->upper[2] > lower[2] ) {
@@ -259,9 +259,7 @@ DamageVoxelGrid::DamageVoxelGrid( const unsigned char *source, const unsigned sh
 	if ( source != NULL ) {
 		memcpy( cells.bits, source, cells.GetByteCount() );
 	} else if ( setCount_ == 0 ) {
-		if ( cells.bits != NULL ) {
-			memset( cells.bits, 0, cells.GetByteCount() );
-		}
+		cells.ClearAll();
 	} else if ( setCount_ == GetCellCount() ) {
 		if ( cells.bits != NULL ) {
 			memset( cells.bits, 0xFF, cells.GetByteCount() );
@@ -307,7 +305,7 @@ NiAVObject *DamageVoxelGrid::CreateLines( const NiColor *color ) {
 
 	// six vertices per cell, sixteen for the box
 	NiPoint3 *vertices = new NiPoint3[setCells * 6 + 16];
-	bool *connect = new bool[setCells * 6 + 16];
+	unsigned char *connect = new unsigned char[setCells * 6 + 16];
 	unsigned int n = 0;
 
 	for ( z = 0; z < size[2]; z++ ) {

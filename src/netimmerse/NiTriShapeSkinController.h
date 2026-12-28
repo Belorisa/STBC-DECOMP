@@ -46,12 +46,12 @@ public:
 
 	// flags, past NiTimeController's
 	enum {
-		UNKNOWN_10_POS		= 4		// slot 15 recomputes the target's normals, when it has some (TODO identity)
+		UPDATE_NORMALS_POS	= 4		// OnPreDisplay recomputes the target's normals, when it has some (name invented)
 	};
 
 	// whether slot 15 recomputes the normals (name invented; AnimOnly.exe
 	// 0x452270)
-	bool					GetUpdateNormals() const { return GetBit( UNKNOWN_10_POS ); }
+	bool					GetUpdateNormals() const { return GetBit( UPDATE_NORMALS_POS ); }
 
 	// FUNCTION: STBC 0x80CF50 ?GetRTTI@NiTriShapeSkinController@@UBEPBVNiRTTI@@XZ
 	virtual const NiRTTI *	GetRTTI() const { return &rtti; }

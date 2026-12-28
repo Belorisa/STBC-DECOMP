@@ -19,8 +19,8 @@ describes.
   ArtificialIntelligence's aiMap): the higher number of a body/`jmp` pair is the `jmp`.
 - **Runs of `jmp; call NiXxx::RegisterLoader; mov [static], eax; ret` are the NetImmerse headers' class registrations**
   (`NiRegisterStream` in NiStreamMacros.h, a header static per streamable class; Gamebryo 1.1.2 keeps the form in
-  NiAnimationKeyMacros.h). A unit's run is the post-order of its NetImmerse includes; NiMain.h gives the alphabetical
-  full set (140 slots). The stubs are byte-identical and `.bss` resolves at retail's address, so a byte match doesn't
+  NiAnimationKeyMacros.h). A unit's run is the post-order of its NetImmerse includes; NiMain.h gives the
+  full set (140 slots), alphabetical but for NiTriShape. The stubs are byte-identical and `.bss` resolves at retail's address, so a byte match doesn't
   prove placement. Registration runs give header include order: NiNode.h includes NiDynamicEffect.h; NiCamera.h
   includes NiRender.h, NiNode.h, then NiScreenPolygon.h (Gamebryo 1.2.2 agrees).
 - **NiAVObject.h includes no property headers** (Gamebryo 1.1.2's declares NiPropertyState and NiRenderer): a unit
@@ -28,10 +28,14 @@ describes.
   registration in such a unit's retail run that its code doesn't explain is an include of its own, written with the
   run's address beside it (DamageVoxelGrid's NiAlphaProperty, TorpedoGraphic's NiFogProperty, NiSoundSystem's
   NiMaterialProperty, TGPhonemeSequence's NiImage and NiTextureProperty).
+- **NiPropertyState.h declares the fifteen property classes and includes none of them** (Gamebryo 1.1.2's does the
+  same, with the type numbers in NiProperty's enum). NiRender.h and NiScreenPolygon.h include it, so a unit that reaches
+  one of them without NiMain.h registers no property class by that; DamageTool.exe's symbol table shows it too (36 of its
+  52 objects that register NiRender or NiScreenPolygon register none of the fifteen).
 - **Run sizes name the headers:** a 70-stub NetImmerse run is NiMain.h; 73 adds NiListener/NiSoundSystem/NiSource;
   117-120 add NiAnimation.h. A run the unit's `.bss` owns but its object fits only in part means the unit lacks one
   of those includes. A UI or ST unit whose registration run has holes
-  is missing `#include "NiMain.h"`; add it after the unit's includes and run `statics.py place-all --units ...`. The
+  is missing `#include "NiMain.h"`; add it where the run's first classes put it ("NiMain.h comes before the game headers" below) and run `statics.py place-all --units ...`. The
   NiListener / NiSoundSystem / NiSource triple follows the NiMain run, so those headers go after NiMain.h; included
   earlier, the triple lands on the neighbouring unit's (ModalDialogWindow 0x5040F0). A class's parameter types can
   explain a small registration block: `NiRotKey::KeyType` parameters in TGAnimationEntry.h give
@@ -52,7 +56,7 @@ describes.
   MATCH-PENDING (user's ruling; `config/exceptions.md`).
 - **`??_H` (vector constructor iterator) is emitted wherever a local array or `new[]` of a class with a constructor
   and no destructor is compiled, even when the empty constructor's loop is inlined away** (CameraMode's
-  `NiPoint3 points[4]` in IdealControlledCameraMode::SweepToIdealPosition, itself *(open)* on a register wall; the inline
+  `NiPoint3 points[4]` in IdealControlledCameraMode::SweepToIdealPosition; the inline
   constructors of NiOBBox.h and TextureAnimManager.h's TextureAnimTrack): the object retail kept it from had such
   code (ChangeRenderedSetAction's copy at 0x401DC0, which nothing in that unit now explains).
 - **`_$E` numbers count every static initialiser a unit sees, its headers' included,** so they shift whenever a header
@@ -144,16 +148,37 @@ describes.
   ones included, among one unit's code is an explicit instantiation in that unit: `template class
   TGSortedList<TGNetPlayer, int>;` in ChangeRenderedSetAction.cpp (0x401630-0x401DB2; user's ruling), the placement
   evidence stated in a comment at the line, the original file that held it unknown.
-- **A `NiPointer<T>` vector deleting destructor (`??_E`) with its `~NiPointer<T>` in a unit's tail places a header in
-  the unit's include order:** a unit that compiles an inline building or deleting an `NiTArray<NiPointer<T> >` emits
+- **A registration retail lacks is a wrong include, and it can be proved class by class.** Retail's NiMultiTextureProperty unit
+  registers nine classes and no NiStencilProperty; ours had it from `NiMultiTextureProperty.h`. The include taken out, CreateClone went from 99.4 to
+  exact and nothing was lost. Compare the unit's run with retail's, take out the include that brings the extra class, give the
+  units that use the class their own include, and `statics.py renumber`. The registrations are the evidence; a match gained is not.
+- **NiMain.h comes before the game headers in most units:** 322 of the 341 retail runs of its size begin NiObject,
+  NiAccumulator, NiExtraData, the order NiMain.h itself gives; a run that begins otherwise names the NetImmerse header the
+  unit reaches first. In Nebula.cpp the order decided two reloads (Nebula::CreateOverlay).
+- **A unit's `#include` order can be read off retail's `.CRT$XCU` run and put right without a score.** List the unit's own
+  `.CRT$XCU` relocations, give each `_$E` its annotated address and that address its index in retail's table: an index lower
+  than the one before it marks a header read too late or too early. Sort the units by cause first, since a few causes explain
+  most: `<iostream>` or NiMain.h not first; a property or NiAVObject header after the class's own; a header's own includes
+  in the wrong order (the controllers' headers, which Gamebryo 1.1.2 orders as retail does). `<string>` does not bring the `<iostream>`
+  initialisers, so a simulation that lets it promises NiMain.h where `<iostream>` alone is enough. Keep a unit's change only
+  when the whole unit is in order. An entry of the unit's own statics out of place (DisplayModelExtraData, GameSpy,
+  TGDialogWindow) is no include. The table shows only headers that register something: where the others stand stays ours to choose.
+- **A static object retail gives no initialiser has a class without a constructor.** The game's NiFrustum at 0x97EFE8 has none, and
+  the debug engine's NiCamera constructor calls none (AnimOnly 0x42571E): NiFrustum has neither a default nor a six-float
+  constructor, and its users fill a named object. An empty `NiFrustum() {}` of ours made an initialiser retail lacks.
+- **A `NiPointer<T>` vector deleting destructor (`??_E`) with its `~NiPointer<T>` in a unit's tail shows a header the
+  unit includes, and its order among the unit's other template copies:** a unit that compiles an inline building or deleting an `NiTArray<NiPointer<T> >` emits
   the pair, and it lands among the unit's `_$E` initialisers and header copies in the order the headers came in. Game
   keeps NiPointer<NiImage>'s pair (0x407CD0, 0x407D40; LODModel.h's inline constructors build the glow images'
   array) between NiCamera.h's copies and MetaVolume.h's pair (0x407D60, 0x407DD0), with `_$E` stubs before and
-  after: LODModel.h came in on Game's include path there. The pair proves the position, not the includer:
+  after: LODModel.h came in on Game's include path there. The pair proves the header, not the includer:
   DamageableObject.h includes LODModel.h as a best guess at the host, with a comment at the include saying so, kept by
   the user's ruling until the real includer is found ("An include that retail's COMDAT order proves"). Read an
   unexplained `??_E`/`~NiPointer` pair in a unit's run as a missing include before annotating it to another unit.
-  *Evidence required:* retail's pair at that place in the unit's run; one worked example (Game) so far.
+  Its place among the `_$E` registration stubs proves nothing: a template copy falls at other places of the same run from unit to unit
+  (the locale id pair at about 40). ChangeRenderedSetAction's NiPointer<NiTextureProperty> pair (0x401FB0, 0x402020) stood inside
+  NiGeometry.h's stretch and came from TGIconGroup.h: read who uses the array's vtable instead.
+  *Evidence required:* retail's pair in the unit's run and the header's own users; two worked examples (Game, ChangeRenderedSetAction).
 - **A unit's run sits either before its code or after it; read which from the evidence, not from the layout.** Both
   orders occur among game units: run first (SetClass, Episode, ModelHelpers' neighbours in the property units) and
   code first, the run after the last function or before the last few (ScriptObject, SetObjectTable, TGNetPlayer, whose

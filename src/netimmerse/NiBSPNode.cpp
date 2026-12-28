@@ -5,34 +5,33 @@
 #include "NiBSPNode.h"
 #include "NiCamera.h"
 #include "NiStream.h"
-#include "NiBone.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f8b90 _$E37
-// FUNCTION: STBC 0x007f8ba0 _$E41
-// FUNCTION: STBC 0x007f8bb0 _$E45
-// FUNCTION: STBC 0x007f8bc0 _$E49
-// FUNCTION: STBC 0x007f8bd0 _$E53
-// FUNCTION: STBC 0x007f8be0 _$E75
-// FUNCTION: STBC 0x007f8bf0 _$E80
-// FUNCTION: STBC 0x007f8c00 _$E84
-// FUNCTION: STBC 0x007f8c50 _$E88
-// FUNCTION: STBC 0x007f8c60 _$E92
-// FUNCTION: STBC 0x007f8c70 _$E99
-// FUNCTION: STBC 0x007f8c80 _$E112
-// FUNCTION: STBC 0x007f8c90 _$E199
-// FUNCTION: STBC 0x007f8ca0 _$E203
-// FUNCTION: STBC 0x007f8cb0 _$E210
+// FUNCTION: STBC 0x007f8b90 _$E53
+// FUNCTION: STBC 0x007f8ba0 _$E57
+// FUNCTION: STBC 0x007f8bb0 _$E61
+// FUNCTION: STBC 0x007f8bc0 _$E65
+// FUNCTION: STBC 0x007f8bd0 _$E69
+// FUNCTION: STBC 0x007f8be0 _$E91
+// FUNCTION: STBC 0x007f8bf0 _$E96
+// FUNCTION: STBC 0x007f8c00 _$E100
+// FUNCTION: STBC 0x007f8c50 _$E104
+// FUNCTION: STBC 0x007f8c60 _$E108
+// FUNCTION: STBC 0x007f8c70 _$E115
+// FUNCTION: STBC 0x007f8c80 _$E128
+// FUNCTION: STBC 0x007f8c90 _$E135
+// FUNCTION: STBC 0x007f8ca0 _$E139
+// FUNCTION: STBC 0x007f8cb0 _$E146
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f8b70 _$E228
+// FUNCTION: STBC 0x007f8b70 _$E160
 // FUNCTION: STBC 0x007f8b10 _$E17
 // FUNCTION: STBC 0x007f8b30 _$E15
 // FUNCTION: STBC 0x007f8b40 _$E23
 // FUNCTION: STBC 0x007f8b60 _$E21
 
-// FUNCTION: STBC 0x007f7d10 _$E220
-// FUNCTION: STBC 0x007f7d30 _$E217
+// FUNCTION: STBC 0x007f7d10 _$E152
+// FUNCTION: STBC 0x007f7d30 _$E149
 // DATA: STBC 0x9A1E68 ?rtti@NiBSPNode@@2VNiRTTI@@B
 const NiRTTI NiBSPNode::rtti( "NiBSPNode", &NiNode::rtti );
 
@@ -52,7 +51,7 @@ NiBSPNode::UpdateWorldPlane
 // FUNCTION: STBC 0x7F7EA0
 void NiBSPNode::UpdateWorldPlane() {
 	NiPoint3 normal = worldRotate * modelPlane.GetNormal();
-	float constant = modelPlane.GetConstant() * worldScale + normal.Dot( worldTranslate );
+	float constant = modelPlane.GetConstant() * worldScale + normal * worldTranslate;
 	worldPlane.SetNormal( normal );
 	worldPlane.SetConstant( constant );
 }

@@ -231,7 +231,7 @@ protected:
 	// instantiation than the map at 0x68 (vtable 0x894268).
 	NiTMap<long, long>	replacedAIs;		// 0xF4
 	bool			isStatic;			// 0x104
-	bool			unknown105;			// 0x105
+	bool			unknown105;			// 0x105 cleared by SetStatic; nothing reads it
 
 	static TGEventHandlerTable	classHandlers;		// invented name
 };

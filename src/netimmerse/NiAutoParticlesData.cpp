@@ -2,33 +2,33 @@
 
 #include "NiRTLib.h"
 #include <assert.h>
-#include "NiAutoParticlesData.h"
 #include "NiParticles.h"
+#include "NiAutoParticlesData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f5be0 _$E128
+// FUNCTION: STBC 0x007f5be0 _$E144
 // FUNCTION: STBC 0x007f5b80 _$E17
 // FUNCTION: STBC 0x007f5ba0 _$E15
 // FUNCTION: STBC 0x007f5bb0 _$E23
 // FUNCTION: STBC 0x007f5bd0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f5c00 _$E48
-// FUNCTION: STBC 0x007f5c10 _$E72
-// FUNCTION: STBC 0x007f5c20 _$E76
-// FUNCTION: STBC 0x007f5c30 _$E80
-// FUNCTION: STBC 0x007f5c40 _$E84
-// FUNCTION: STBC 0x007f5c50 _$E99
-// FUNCTION: STBC 0x007f5c60 _$E56
-// FUNCTION: STBC 0x007f5c70 _$E104
-// FUNCTION: STBC 0x007f5c80 _$E60
-// FUNCTION: STBC 0x007f5c90 _$E111
-// FUNCTION: STBC 0x007f5ca0 _$E64
-// FUNCTION: STBC 0x007f5cb0 _$E115
-// FUNCTION: STBC 0x007f5d00 _$E68
+// FUNCTION: STBC 0x007f5c00 _$E53
+// FUNCTION: STBC 0x007f5c10 _$E57
+// FUNCTION: STBC 0x007f5c20 _$E61
+// FUNCTION: STBC 0x007f5c30 _$E65
+// FUNCTION: STBC 0x007f5c40 _$E69
+// FUNCTION: STBC 0x007f5c50 _$E91
+// FUNCTION: STBC 0x007f5c60 _$E104
+// FUNCTION: STBC 0x007f5c70 _$E108
+// FUNCTION: STBC 0x007f5c80 _$E112
+// FUNCTION: STBC 0x007f5c90 _$E119
+// FUNCTION: STBC 0x007f5ca0 _$E123
+// FUNCTION: STBC 0x007f5cb0 _$E127
+// FUNCTION: STBC 0x007f5d00 _$E131
 
-// FUNCTION: STBC 0x007f5740 _$E121
-// FUNCTION: STBC 0x007f5760 _$E118
+// FUNCTION: STBC 0x007f5740 _$E137
+// FUNCTION: STBC 0x007f5760 _$E134
 // DATA: STBC 0x9A1D18 ?rtti@NiAutoNormalParticlesData@@2VNiRTTI@@B
 const NiRTTI NiAutoNormalParticlesData::rtti( "NiAutoNormalParticlesData", &NiParticlesData::rtti );
 

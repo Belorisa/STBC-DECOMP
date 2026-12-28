@@ -15,63 +15,63 @@
 
 #include "ShieldPatchParticles.h"
 #include "GlowPass.h"
+#include "NiVertexColorProperty.h"
+#include "NiAlphaProperty.h"
 #include "NiDynamicEffect.h"
 #include "NiMaterialProperty.h"
 #include "NiMath.h"
 #include "NiMatrix3.h"
 #include "TGStream.h"
-#include "NiAlphaProperty.h"
 #include "NiPointer.h"
-#include "NiTextureModeProperty.h"
 #include "NiTextureProperty.h"
-#include "NiVertexColorProperty.h"
+#include "NiTextureModeProperty.h"
 #include "NiZBufferProperty.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004ec6e0 _$E52
-// FUNCTION: STBC 0x004ec6f0 _$E51
-// FUNCTION: STBC 0x004ec700 _$E56
-// FUNCTION: STBC 0x004ec710 _$E55
-// FUNCTION: STBC 0x004ec720 _$E60
-// FUNCTION: STBC 0x004ec730 _$E59
-// FUNCTION: STBC 0x004ec770 _$E64
-// FUNCTION: STBC 0x004ec780 _$E63
-// FUNCTION: STBC 0x004ec790 _$E68
-// FUNCTION: STBC 0x004ec7a0 _$E67
-// FUNCTION: STBC 0x004ec7b0 _$E90
-// FUNCTION: STBC 0x004ec7c0 _$E89
-// FUNCTION: STBC 0x004ec7d0 _$E95
-// FUNCTION: STBC 0x004ec7e0 _$E94
-// FUNCTION: STBC 0x004ec7f0 _$E99
-// FUNCTION: STBC 0x004ec800 _$E98
-// FUNCTION: STBC 0x004ec810 _$E112
-// FUNCTION: STBC 0x004ec820 _$E111
-// FUNCTION: STBC 0x004ec830 _$E116
-// FUNCTION: STBC 0x004ec840 _$E115
-// FUNCTION: STBC 0x004ec850 _$E120
-// FUNCTION: STBC 0x004ec860 _$E119
-// FUNCTION: STBC 0x004ec870 _$E127
-// FUNCTION: STBC 0x004ec880 _$E126
-// FUNCTION: STBC 0x004ec890 _$E131
-// FUNCTION: STBC 0x004ec8a0 _$E130
-// FUNCTION: STBC 0x004ec8b0 _$E137
-// FUNCTION: STBC 0x004ec8c0 _$E136
-// FUNCTION: STBC 0x004ec8e0 _$E185
-// FUNCTION: STBC 0x004ec8f0 _$E184
-// FUNCTION: STBC 0x004ec900 _$E150
-// FUNCTION: STBC 0x004ec910 _$E149
-// FUNCTION: STBC 0x004ec920 _$E145
-// FUNCTION: STBC 0x004ec930 _$E144
-// FUNCTION: STBC 0x004ec940 _$E162
-// FUNCTION: STBC 0x004ec950 _$E161
-// FUNCTION: STBC 0x004ec960 _$E175
-// FUNCTION: STBC 0x004ec970 _$E174
-// FUNCTION: STBC 0x004ec980 _$E180
-// FUNCTION: STBC 0x004ec990 _$E179
-// FUNCTION: STBC 0x004ec9a0 _$E155
-// FUNCTION: STBC 0x004ec9b0 _$E154
-// FUNCTION: STBC 0x004ec9c0 _$E190
-// FUNCTION: STBC 0x004ec9d0 _$E189
+// FUNCTION: STBC 0x004ec6e0 _$E68
+// FUNCTION: STBC 0x004ec6f0 _$E67
+// FUNCTION: STBC 0x004ec700 _$E72
+// FUNCTION: STBC 0x004ec710 _$E71
+// FUNCTION: STBC 0x004ec720 _$E76
+// FUNCTION: STBC 0x004ec730 _$E75
+// FUNCTION: STBC 0x004ec770 _$E80
+// FUNCTION: STBC 0x004ec780 _$E79
+// FUNCTION: STBC 0x004ec790 _$E84
+// FUNCTION: STBC 0x004ec7a0 _$E83
+// FUNCTION: STBC 0x004ec7b0 _$E106
+// FUNCTION: STBC 0x004ec7c0 _$E105
+// FUNCTION: STBC 0x004ec7d0 _$E111
+// FUNCTION: STBC 0x004ec7e0 _$E110
+// FUNCTION: STBC 0x004ec7f0 _$E115
+// FUNCTION: STBC 0x004ec800 _$E114
+// FUNCTION: STBC 0x004ec810 _$E128
+// FUNCTION: STBC 0x004ec820 _$E127
+// FUNCTION: STBC 0x004ec830 _$E132
+// FUNCTION: STBC 0x004ec840 _$E131
+// FUNCTION: STBC 0x004ec850 _$E136
+// FUNCTION: STBC 0x004ec860 _$E135
+// FUNCTION: STBC 0x004ec870 _$E143
+// FUNCTION: STBC 0x004ec880 _$E142
+// FUNCTION: STBC 0x004ec890 _$E147
+// FUNCTION: STBC 0x004ec8a0 _$E146
+// FUNCTION: STBC 0x004ec8b0 _$E153
+// FUNCTION: STBC 0x004ec8c0 _$E152
+// FUNCTION: STBC 0x004ec8e0 _$E160
+// FUNCTION: STBC 0x004ec8f0 _$E159
+// FUNCTION: STBC 0x004ec900 _$E165
+// FUNCTION: STBC 0x004ec910 _$E164
+// FUNCTION: STBC 0x004ec920 _$E171
+// FUNCTION: STBC 0x004ec930 _$E170
+// FUNCTION: STBC 0x004ec940 _$E178
+// FUNCTION: STBC 0x004ec950 _$E177
+// FUNCTION: STBC 0x004ec960 _$E191
+// FUNCTION: STBC 0x004ec970 _$E190
+// FUNCTION: STBC 0x004ec980 _$E196
+// FUNCTION: STBC 0x004ec990 _$E195
+// FUNCTION: STBC 0x004ec9a0 _$E201
+// FUNCTION: STBC 0x004ec9b0 _$E200
+// FUNCTION: STBC 0x004ec9c0 _$E206
+// FUNCTION: STBC 0x004ec9d0 _$E205
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004ec660 _$E32
@@ -84,19 +84,19 @@
 // FUNCTION: STBC 0x004ec6d0 _$E36
 
 // The guard of std::ctype<unsigned short>::id and its exit-time thunk (<iostream>).
-// FUNCTION: STBC 0x004ec740 _$E213
-// FUNCTION: STBC 0x004ec760 _$E212
+// FUNCTION: STBC 0x004ec740 _$E229
+// FUNCTION: STBC 0x004ec760 _$E228
 
-// how long a patch stays lit, in seconds
+// how long a patch stays lit, in seconds (name invented)
 // DATA: STBC 0x88D658
 static const float PATCH_LIFE = 3.0f;
 
 // The RTTI's dynamic initialiser, its construction, the registration of its
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x004e9c00 _$E196
-// FUNCTION: STBC 0x004e9c10 _$E192
-// FUNCTION: STBC 0x004e9c30 _$E195
-// FUNCTION: STBC 0x004e9c40 _$E193
+// FUNCTION: STBC 0x004e9c00 _$E212
+// FUNCTION: STBC 0x004e9c10 _$E208
+// FUNCTION: STBC 0x004e9c30 _$E211
+// FUNCTION: STBC 0x004e9c40 _$E209
 // DATA: STBC 0x9865C8 ?rtti@PatchInstance@ShieldPatchParticles@@2VNiRTTI@@B
 const NiRTTI ShieldPatchParticles::PatchInstance::rtti( "ShieldPatchParticles::PatchInstance", &NiTriShape::rtti );
 
@@ -719,7 +719,7 @@ void AtmosphereShockWave::Update( float time_ ) {
 	NiPoint2 *textures = data->GetTextures();
 	NiColorA *colors = data->GetColors();
 	NiPoint3 *vertices = data->GetVertices();
-	float random = rand() * ( 1.0f / RAND_MAX );
+	float random = NiUnitRandom();
 	Fill( GetScale(), NI_TWO_PI * random, GetColor(), vertices, colors, textures );
 	shape->GetShapeData()->IncRevisionID();
 }
@@ -826,7 +826,7 @@ AtmosphereStreaks::AtmosphereStreaks( float time_, float intensity_, const NiPoi
 	NiPoint3 *vertices = new NiPoint3[vertexCount];
 	NiPoint2 *textures = new NiPoint2[vertexCount];
 	NiColorA *colors = new NiColorA[vertexCount];
-	float random = rand() * ( 1.0f / RAND_MAX );
+	float random = NiUnitRandom();
 	Fill( GetScale(), random * NI_TWO_PI, GetLength(), GetColor(), vertices, colors, textures );
 
 	shape = new NiTriShape( vertexCount, vertices, NULL, colors, textures, triangleCount * 2, triList );
@@ -936,7 +936,7 @@ void AtmosphereStreaks::Set( float time_, float intensity_, const NiPoint3 &exte
 	NiPoint2 *textures = data->GetTextures();
 	NiColorA *colors = data->GetColors();
 	NiPoint3 *vertices = data->GetVertices();
-	float random = rand() * ( 1.0f / RAND_MAX );
+	float random = NiUnitRandom();
 	Fill( GetScale(), NI_TWO_PI * random, GetLength(), GetColor(), vertices, colors, textures );
 	shape->GetShapeData()->IncRevisionID();
 }
@@ -952,7 +952,7 @@ void AtmosphereStreaks::Update( float time_ ) {
 	NiPoint2 *textures = data->GetTextures();
 	NiColorA *colors = data->GetColors();
 	NiPoint3 *vertices = data->GetVertices();
-	float random = rand() * ( 1.0f / RAND_MAX );
+	float random = NiUnitRandom();
 	Fill( GetScale(), NI_TWO_PI * random, GetLength(), GetColor(), vertices, colors, textures );
 	shape->GetShapeData()->IncRevisionID();
 }

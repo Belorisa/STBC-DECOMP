@@ -10,45 +10,44 @@
 #include "NiPoint2.h"
 #include "NiCamera.h"
 #include "renderer/NiRender.h"
-#include "NiBezierCylinder.h"
 #include "NiDynamicEffect.h"
 #include "NiNode.h"
 #include "NiPick.h"
 #include "NiTriBasedGeom.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00834c00 _$E274
+// FUNCTION: STBC 0x00834c00 _$E210
 // FUNCTION: STBC 0x008321e0 _$E17
 // FUNCTION: STBC 0x00832200 _$E15
 // FUNCTION: STBC 0x00832210 _$E23
 // FUNCTION: STBC 0x00832230 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00832320 _$E252
-// FUNCTION: STBC 0x00832340 _$E249
-// FUNCTION: STBC 0x008324b0 _$E257
-// FUNCTION: STBC 0x008324d0 _$E255
-// FUNCTION: STBC 0x00832170 _$E37
-// FUNCTION: STBC 0x00832180 _$E41
-// FUNCTION: STBC 0x00832190 _$E45
-// FUNCTION: STBC 0x008321a0 _$E49
-// FUNCTION: STBC 0x008321b0 _$E53
-// FUNCTION: STBC 0x008321c0 _$E75
-// FUNCTION: STBC 0x008321d0 _$E108
-// FUNCTION: STBC 0x00832240 _$E115
-// FUNCTION: STBC 0x00832250 _$E128
-// FUNCTION: STBC 0x00832260 _$E133
-// FUNCTION: STBC 0x00832270 _$E216
-// FUNCTION: STBC 0x00832280 _$E220
-// FUNCTION: STBC 0x00832290 _$E224
-// FUNCTION: STBC 0x008322a0 _$E231
-// FUNCTION: STBC 0x008322b0 _$E87
-// FUNCTION: STBC 0x008322c0 _$E239
-// FUNCTION: STBC 0x008322d0 _$E91
-// FUNCTION: STBC 0x008322e0 _$E246
-// FUNCTION: STBC 0x008322f0 _$E95
-// FUNCTION: STBC 0x00832300 _$E99
-// FUNCTION: STBC 0x00832310 _$E104
+// FUNCTION: STBC 0x00832320 _$E188
+// FUNCTION: STBC 0x00832340 _$E185
+// FUNCTION: STBC 0x008324b0 _$E193
+// FUNCTION: STBC 0x008324d0 _$E191
+// FUNCTION: STBC 0x00832170 _$E53
+// FUNCTION: STBC 0x00832180 _$E57
+// FUNCTION: STBC 0x00832190 _$E61
+// FUNCTION: STBC 0x008321a0 _$E65
+// FUNCTION: STBC 0x008321b0 _$E69
+// FUNCTION: STBC 0x008321c0 _$E91
+// FUNCTION: STBC 0x008321d0 _$E124
+// FUNCTION: STBC 0x00832240 _$E131
+// FUNCTION: STBC 0x00832250 _$E144
+// FUNCTION: STBC 0x00832260 _$E149
+// FUNCTION: STBC 0x00832270 _$E156
+// FUNCTION: STBC 0x00832280 _$E160
+// FUNCTION: STBC 0x00832290 _$E164
+// FUNCTION: STBC 0x008322a0 _$E171
+// FUNCTION: STBC 0x008322b0 _$E103
+// FUNCTION: STBC 0x008322c0 _$E175
+// FUNCTION: STBC 0x008322d0 _$E107
+// FUNCTION: STBC 0x008322e0 _$E182
+// FUNCTION: STBC 0x008322f0 _$E111
+// FUNCTION: STBC 0x00832300 _$E115
+// FUNCTION: STBC 0x00832310 _$E120
 
 // DATA: STBC 0x9B2F98 ?rtti@NiBezierPatch@@2VNiRTTI@@B
 const NiRTTI NiBezierPatch::rtti( "NiBezierPatch", &NiAVObject::rtti );
@@ -134,7 +133,7 @@ NiBezierPatch::NiBezierPatch( unsigned short degree_, unsigned short controlPoin
 ================
 NiBezierPatch::NiBezierPatch
 
-A patch that owns ctrlIndex (TODO identity).
+A patch that owns ctrlIndex (AnimOnly.exe 0x4D1914, NiBezierPatch.cpp).
 ================
 */
 // FUNCTION: STBC 0x8326D0 ??0NiBezierPatch@@QAE@GGPAGPAVNiPoint3@@PAVNiPoint2@@PAVNiColorA@@_NG@Z
@@ -241,7 +240,7 @@ NiBezierPatch::~NiBezierPatch() {
 
 	if ( data ) {
 		data->SetData( 0 );
-		data->NiGeometryData::SetData( 0, 0, 0, 0, 0 );
+		( (NiGeometryData *)data )->SetData( 0, 0, 0, 0, 0 );
 	}
 	data = 0;
 }
@@ -266,10 +265,12 @@ NiBezierPatch::SetAdaptive
 */
 // FUNCTION: STBC 0x832BF0
 void NiBezierPatch::SetAdaptive( int adaptive ) {
-	if ( adaptive != ( ( flags >> ADAPTIVE_POS ) & 1 ) ) {
-		flags = ( flags & ~ADAPTIVE_MASK ) | ( adaptive << ADAPTIVE_POS );
-		Tessellate( level );
+	if ( adaptive == GetAdaptive() ) {
+		return;
 	}
+
+	SetField( adaptive, ADAPTIVE_BITS, ADAPTIVE_POS );
+	Tessellate( level );
 }
 
 /*
@@ -357,19 +358,20 @@ arrays of the one the patch has.
 */
 // FUNCTION: STBC 0x8330E0
 void NiBezierPatch::Tessellate( unsigned char level_ ) {
-	if ( !( flags & ADAPTIVE_MASK ) ) {
+	if ( !GetAdaptive() ) {
 		TessellateUniform( level_ );
 	} else {
 		TessellateAdaptive( level_ );
 	}
 
-	if ( !data ) {
+	if ( data == 0 ) {
+		NiPoint3 *newVertices = 0;
 		NiPoint3 *newNormals = 0;
 		NiColorA *newColors = 0;
 		NiPoint2 *newTextures = 0;
 		unsigned short *newTriangles = 0;
-		unsigned int maxVertices = positions->GetMaxSize();
-		NiPoint3 *newVertices = positions->GetBase();
+		unsigned short maxVertices = positions->GetMaxSize();
+		newVertices = positions->GetBase();
 		if ( normals ) {
 			newNormals = normals->GetBase();
 		}
@@ -377,7 +379,7 @@ void NiBezierPatch::Tessellate( unsigned char level_ ) {
 			newColors = vertexColors->GetBase();
 		}
 		if ( textureCoordinates ) {
-			newTextures = textureCoordinates->GetBase();
+			newTextures = textureCoordinates->GetBase( 0 );
 		}
 		if ( triangles ) {
 			newTriangles = triangles->GetBase();
@@ -385,11 +387,13 @@ void NiBezierPatch::Tessellate( unsigned char level_ ) {
 		data = new NiTriShapeDynamicData( maxVertices, newVertices, newNormals, newColors, newTextures, triangleCount, newTriangles, vertexCount, triangleCount );
 		data->SetTextureSets( textureSets );
 	} else {
+		NiPoint3 *newVertices = 0;
 		NiPoint3 *newNormals = 0;
 		NiColorA *newColors = 0;
 		NiPoint2 *newTextures = 0;
-		unsigned int maxVertices = positions->GetMaxSize();
-		NiPoint3 *newVertices = positions->GetBase();
+		unsigned short *newTriangles = 0;	// LINEAGE: AnimOnly.exe 0x4D288F (NiBezierPatch.cpp) sets it here too, unread
+		unsigned short maxVertices = positions->GetMaxSize();
+		newVertices = positions->GetBase();
 		if ( normals ) {
 			newNormals = normals->GetBase();
 		}
@@ -397,10 +401,13 @@ void NiBezierPatch::Tessellate( unsigned char level_ ) {
 			newColors = vertexColors->GetBase();
 		}
 		if ( textureCoordinates ) {
-			newTextures = textureCoordinates->GetBase();
+			newTextures = textureCoordinates->GetBase( 0 );
 		}
-		data->NiGeometryData::SetData( maxVertices, newVertices, newNormals, newColors, newTextures );
-		data->SetTriangleCount( triangleCount );
+		if ( triangles ) {
+			newTriangles = triangles->GetBase();
+		}
+		( (NiGeometryData *)data )->SetData( maxVertices, newVertices, newNormals, newColors, newTextures );
+		( (NiTriBasedGeomData *)data )->SetTriangleCount( triangleCount );
 		data->SetData( triangles ? triangles->GetBase() : 0 );
 		data->SetActiveVertexCount( vertexCount );
 		data->SetActiveTriangleCount( triangleCount );
@@ -915,7 +922,7 @@ bool NiBezierPatch::IsEqual( NiObject *object ) {
 
 	NiBezierPatch *patch = (NiBezierPatch *)object;
 	if ( degree != patch->degree
-		|| ( flags & ADAPTIVE_MASK ) != ( patch->flags & ADAPTIVE_MASK )
+		|| GetAdaptive() != patch->GetAdaptive()
 		|| controlPointCount != patch->controlPointCount
 		|| GetComputeNormals() != patch->GetComputeNormals()
 		|| textureSets != patch->textureSets

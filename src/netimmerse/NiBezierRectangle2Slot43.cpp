@@ -6,27 +6,26 @@
 
 #include "NiRTLib.h"
 #include "NiStream.h"
-#include "NiTriShapeDynamicData.h"
 #include "NiBezierRectangle2.h"
-#include "NiBezierRectangle3.h"
+#include "NiTriShapeDynamicData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00855070 _$E48
-// FUNCTION: STBC 0x00855080 _$E72
-// FUNCTION: STBC 0x00855090 _$E76
-// FUNCTION: STBC 0x008550a0 _$E80
-// FUNCTION: STBC 0x008550b0 _$E84
-// FUNCTION: STBC 0x008550c0 _$E99
-// FUNCTION: STBC 0x008550d0 _$E56
-// FUNCTION: STBC 0x008550e0 _$E60
-// FUNCTION: STBC 0x008550f0 _$E64
-// FUNCTION: STBC 0x00855100 _$E68
-// FUNCTION: STBC 0x00855110 _$E104
-// FUNCTION: STBC 0x00855120 _$E110
-// FUNCTION: STBC 0x00855130 _$E114
+// FUNCTION: STBC 0x00855070 _$E53
+// FUNCTION: STBC 0x00855080 _$E57
+// FUNCTION: STBC 0x00855090 _$E61
+// FUNCTION: STBC 0x008550a0 _$E65
+// FUNCTION: STBC 0x008550b0 _$E69
+// FUNCTION: STBC 0x008550c0 _$E91
+// FUNCTION: STBC 0x008550d0 _$E103
+// FUNCTION: STBC 0x008550e0 _$E107
+// FUNCTION: STBC 0x008550f0 _$E111
+// FUNCTION: STBC 0x00855100 _$E115
+// FUNCTION: STBC 0x00855110 _$E120
+// FUNCTION: STBC 0x00855120 _$E126
+// FUNCTION: STBC 0x00855130 _$E130
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00854ff0 _$E126
+// FUNCTION: STBC 0x00854ff0 _$E138
 // FUNCTION: STBC 0x00855010 _$E17
 // FUNCTION: STBC 0x00855030 _$E15
 // FUNCTION: STBC 0x00855040 _$E23
@@ -48,16 +47,16 @@ void NiBezierRectangle2::ComputeWeights( float u, float v ) {
 	float basisU[3];
 	float basisV[3];
 	basisU[0] = omu * omu;
-	basisU[1] = 2.0f * ( omu * u );
+	basisU[1] = 2.0f * u * omu;
 	basisU[2] = u * u;
 	basisV[0] = omv * omv;
-	basisV[1] = 2.0f * ( omv * v );
+	basisV[1] = 2.0f * v * omv;
 	basisV[2] = v * v;
 
 	int i;
 	int j;
-	int index = 0;
-	for ( j = 0; j < 3; j++ ) {
+	int index;
+	for ( j = 0, index = 0; j < 3; j++ ) {
 		for ( i = 0; i < 3; i++ ) {
 			weights[index++] = basisU[i] * basisV[j];
 		}
@@ -68,21 +67,19 @@ void NiBezierRectangle2::ComputeWeights( float u, float v ) {
 		float twoV = 2.0f * v;
 		float slopeU[3];
 		float slopeV[3];
-		slopeU[0] = omu * -2.0f;
+		slopeU[0] = -2.0f * omu;
 		slopeU[1] = 2.0f * ( 1.0f - twoU );
 		slopeU[2] = twoU;
-		slopeV[0] = omv * -2.0f;
+		slopeV[0] = -2.0f * omv;
 		slopeV[1] = 2.0f * ( 1.0f - twoV );
 		slopeV[2] = twoV;
 
-		index = 0;
-		for ( j = 0; j < 3; j++ ) {
+		for ( j = 0, index = 0; j < 3; j++ ) {
 			for ( i = 0; i < 3; i++ ) {
 				duWeight[index++] = slopeU[i] * basisV[j];
 			}
 		}
-		index = 0;
-		for ( j = 0; j < 3; j++ ) {
+		for ( j = 0, index = 0; j < 3; j++ ) {
 			for ( i = 0; i < 3; i++ ) {
 				dvWeight[index++] = basisU[i] * slopeV[j];
 			}

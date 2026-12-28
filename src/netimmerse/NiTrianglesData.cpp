@@ -5,20 +5,20 @@
 #include "NiTrianglesData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0080b710 _$E77
+// FUNCTION: STBC 0x0080b710 _$E93
 // FUNCTION: STBC 0x0080b730 _$E17
 // FUNCTION: STBC 0x0080b750 _$E15
 // FUNCTION: STBC 0x0080b760 _$E23
 // FUNCTION: STBC 0x0080b780 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080b790 _$E48
-// FUNCTION: STBC 0x0080b7a0 _$E56
-// FUNCTION: STBC 0x0080b7b0 _$E60
-// FUNCTION: STBC 0x0080b800 _$E64
+// FUNCTION: STBC 0x0080b790 _$E64
+// FUNCTION: STBC 0x0080b7a0 _$E72
+// FUNCTION: STBC 0x0080b7b0 _$E76
+// FUNCTION: STBC 0x0080b800 _$E80
 
-// FUNCTION: STBC 0x0080b130 _$E70
-// FUNCTION: STBC 0x0080b150 _$E67
+// FUNCTION: STBC 0x0080b130 _$E86
+// FUNCTION: STBC 0x0080b150 _$E83
 // DATA: STBC 0x9A2540 ?rtti@NiTrianglesData@@2VNiRTTI@@B
 const NiRTTI NiTrianglesData::rtti( "NiTrianglesData", &NiTriBasedGeomData::rtti );
 

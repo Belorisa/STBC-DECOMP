@@ -17,39 +17,39 @@
 #include "NiPoint2.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00832000 _$E185
+// FUNCTION: STBC 0x00832000 _$E201
 // FUNCTION: STBC 0x00831e70 _$E17
 // FUNCTION: STBC 0x00831e90 _$E15
 // FUNCTION: STBC 0x00831ea0 _$E23
 // FUNCTION: STBC 0x00831ec0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0082e080 _$E167
-// FUNCTION: STBC 0x0082e0a0 _$E164
-// FUNCTION: STBC 0x00831f10 _$E37
-// FUNCTION: STBC 0x00831f20 _$E41
-// FUNCTION: STBC 0x00831f50 _$E45
-// FUNCTION: STBC 0x00831fa0 _$E49
-// FUNCTION: STBC 0x00831fb0 _$E53
-// FUNCTION: STBC 0x00831ff0 _$E75
-// FUNCTION: STBC 0x00832020 _$E80
-// FUNCTION: STBC 0x00832030 _$E84
-// FUNCTION: STBC 0x00832040 _$E96
-// FUNCTION: STBC 0x00832050 _$E100
-// FUNCTION: STBC 0x00832060 _$E104
-// FUNCTION: STBC 0x00832070 _$E108
-// FUNCTION: STBC 0x00832080 _$E113
-// FUNCTION: STBC 0x008320c0 _$E117
-// FUNCTION: STBC 0x008320d0 _$E121
-// FUNCTION: STBC 0x008320e0 _$E125
-// FUNCTION: STBC 0x008320f0 _$E131
-// FUNCTION: STBC 0x00832100 _$E135
-// FUNCTION: STBC 0x00832110 _$E139
-// FUNCTION: STBC 0x00832120 _$E143
-// FUNCTION: STBC 0x00832130 _$E149
-// FUNCTION: STBC 0x00832140 _$E153
-// FUNCTION: STBC 0x00832150 _$E157
-// FUNCTION: STBC 0x00832160 _$E161
+// FUNCTION: STBC 0x0082e080 _$E183
+// FUNCTION: STBC 0x0082e0a0 _$E180
+// FUNCTION: STBC 0x00831f10 _$E53
+// FUNCTION: STBC 0x00831f20 _$E57
+// FUNCTION: STBC 0x00831f50 _$E61
+// FUNCTION: STBC 0x00831fa0 _$E65
+// FUNCTION: STBC 0x00831fb0 _$E69
+// FUNCTION: STBC 0x00831ff0 _$E91
+// FUNCTION: STBC 0x00832020 _$E96
+// FUNCTION: STBC 0x00832030 _$E100
+// FUNCTION: STBC 0x00832040 _$E112
+// FUNCTION: STBC 0x00832050 _$E116
+// FUNCTION: STBC 0x00832060 _$E120
+// FUNCTION: STBC 0x00832070 _$E124
+// FUNCTION: STBC 0x00832080 _$E129
+// FUNCTION: STBC 0x008320c0 _$E133
+// FUNCTION: STBC 0x008320d0 _$E137
+// FUNCTION: STBC 0x008320e0 _$E141
+// FUNCTION: STBC 0x008320f0 _$E147
+// FUNCTION: STBC 0x00832100 _$E151
+// FUNCTION: STBC 0x00832110 _$E155
+// FUNCTION: STBC 0x00832120 _$E159
+// FUNCTION: STBC 0x00832130 _$E165
+// FUNCTION: STBC 0x00832140 _$E169
+// FUNCTION: STBC 0x00832150 _$E173
+// FUNCTION: STBC 0x00832160 _$E177
 
 // DATA: STBC 0x9B2F28 ?rtti@NiBezierMesh@@2VNiRTTI@@B
 const NiRTTI NiBezierMesh::rtti( "NiBezierMesh", &NiNode::rtti );
@@ -104,6 +104,7 @@ A mesh on the given control vertex arrays, which it takes.
 */
 // FUNCTION: STBC 0x82E210 ??0NiBezierMesh@@QAE@GPAVNiPoint3@@PAVNiPoint2@@PAVNiColorA@@_N@Z
 NiBezierMesh::NiBezierMesh( unsigned short vertexCount_, NiPoint3 *vertices_, NiPoint2 *textures_, NiColorA *colors_, bool computeNormals ) {
+	assert( vertexCount_ >= 3 && vertices_ );
 	vertexCount = vertexCount_;
 	edgeCount = 0;
 	maxTrianglePatchSides = 0;
@@ -206,30 +207,27 @@ void NiBezierMesh::AddQuarticTriangle( unsigned short degree, unsigned short *po
 	assert( degree == 3 );
 
 	unsigned short *indices = new unsigned short[15];
-	bool found[3] = { false, false, false };
 	indices[0] = points[0];
 	indices[4] = points[3];
 	indices[6] = points[5];
 	indices[7] = points[6];
 	indices[10] = points[9];
 	indices[14] = points[11];
-	for ( unsigned short i = 0; i < edgeCount * 4; i += 4 ) {
-		if ( found[0] && found[1] && found[2] ) {
-			break;
-		}
+	bool found[3] = { false, false, false };
+	for ( unsigned short i = 0; i < edgeCount * 4 && ( !found[0] || !found[1] || !found[2] ); i += 4 ) {
 		unsigned short edge0 = maxTrianglePatchSides->GetAt( i );
 		unsigned short edge1 = maxTrianglePatchSides->GetAt( i + 1 );
 		unsigned short edge2 = maxTrianglePatchSides->GetAt( i + 2 );
 		unsigned short edge3 = maxTrianglePatchSides->GetAt( i + 3 );
 		if ( !found[0] ) {
 			if ( points[0] == edge0 && points[1] == edge1 && points[2] == edge2 && points[3] == edge3 ) {
-				unsigned short first = i * 3 / 4 + vertexCount;
+				unsigned short first = vertexCount + i * 3 / 4;
 				indices[1] = first;
 				indices[2] = first + 1;
 				indices[3] = first + 2;
 				found[0] = true;
 			} else if ( points[3] == edge0 && points[2] == edge1 && points[1] == edge2 && points[0] == edge3 ) {
-				unsigned short first = i * 3 / 4 + vertexCount;
+				unsigned short first = vertexCount + i * 3 / 4;
 				indices[3] = first;
 				indices[2] = first + 1;
 				indices[1] = first + 2;
@@ -238,13 +236,13 @@ void NiBezierMesh::AddQuarticTriangle( unsigned short degree, unsigned short *po
 		}
 		if ( !found[1] ) {
 			if ( points[0] == edge0 && points[4] == edge1 && points[8] == edge2 && points[11] == edge3 ) {
-				unsigned short first = i * 3 / 4 + vertexCount;
+				unsigned short first = vertexCount + i * 3 / 4;
 				indices[5] = first;
 				indices[9] = first + 1;
 				indices[12] = first + 2;
 				found[1] = true;
 			} else if ( points[11] == edge0 && points[8] == edge1 && points[4] == edge2 && points[0] == edge3 ) {
-				unsigned short first = i * 3 / 4 + vertexCount;
+				unsigned short first = vertexCount + i * 3 / 4;
 				indices[12] = first;
 				indices[9] = first + 1;
 				indices[5] = first + 2;
@@ -253,13 +251,13 @@ void NiBezierMesh::AddQuarticTriangle( unsigned short degree, unsigned short *po
 		}
 		if ( !found[2] ) {
 			if ( points[3] == edge0 && points[7] == edge1 && points[10] == edge2 && points[11] == edge3 ) {
-				unsigned short first = i * 3 / 4 + vertexCount;
+				unsigned short first = vertexCount + i * 3 / 4;
 				indices[8] = first;
 				indices[11] = first + 1;
 				indices[13] = first + 2;
 				found[2] = true;
 			} else if ( points[11] == edge0 && points[10] == edge1 && points[7] == edge2 && points[3] == edge3 ) {
-				unsigned short first = i * 3 / 4 + vertexCount;
+				unsigned short first = vertexCount + i * 3 / 4;
 				indices[13] = first;
 				indices[11] = first + 1;
 				indices[8] = first + 2;
@@ -269,7 +267,7 @@ void NiBezierMesh::AddQuarticTriangle( unsigned short degree, unsigned short *po
 	}
 
 	if ( !found[0] ) {
-		unsigned short first = maxTrianglePatchSides->GetSize() * 3 / 4 + vertexCount;
+		unsigned short first = vertexCount + maxTrianglePatchSides->GetSize() * 3 / 4;
 		indices[1] = first;
 		indices[2] = first + 1;
 		indices[3] = first + 2;
@@ -280,7 +278,7 @@ void NiBezierMesh::AddQuarticTriangle( unsigned short degree, unsigned short *po
 		edgeCount++;
 	}
 	if ( !found[1] ) {
-		unsigned short first = maxTrianglePatchSides->GetSize() * 3 / 4 + vertexCount;
+		unsigned short first = vertexCount + maxTrianglePatchSides->GetSize() * 3 / 4;
 		indices[5] = first;
 		indices[9] = first + 1;
 		indices[12] = first + 2;
@@ -291,7 +289,7 @@ void NiBezierMesh::AddQuarticTriangle( unsigned short degree, unsigned short *po
 		edgeCount++;
 	}
 	if ( !found[2] ) {
-		unsigned short first = maxTrianglePatchSides->GetSize() * 3 / 4 + vertexCount;
+		unsigned short first = vertexCount + maxTrianglePatchSides->GetSize() * 3 / 4;
 		indices[8] = first;
 		indices[11] = first + 1;
 		indices[13] = first + 2;
@@ -346,15 +344,17 @@ NiBezierMesh::SetTextureSets
 */
 // FUNCTION: STBC 0x82F400
 void NiBezierMesh::SetTextureSets( unsigned short textureSets_ ) {
-	if ( textureSets_ != textureSets ) {
-		for ( unsigned int i = 0; i < GetArrayCount(); i++ ) {
-			NiPointer<NiBezierPatch> patch = NiDynamicCast( NiBezierPatch, GetAt( i ) );
-			if ( patch ) {
-				patch->SetTextureSets( textureSets_ );
-			}
-		}
-		textureSets = textureSets_;
+	if ( textureSets_ == textureSets ) {
+		return;
 	}
+
+	for ( unsigned int i = 0; i < GetArrayCount(); i++ ) {
+		NiPointer<NiBezierPatch> patch = NiDynamicCast( NiBezierPatch, GetAt( i ) );
+		if ( patch ) {
+			patch->SetTextureSets( textureSets_ );
+		}
+	}
+	textureSets = textureSets_;
 }
 
 /*
@@ -398,15 +398,17 @@ the two may be one function of the original's.
 */
 // FUNCTION: STBC 0x82F730 ?SetAdaptive@NiBezierMesh@@QAEXH@Z
 void NiBezierMesh::SetAdaptive( int adaptive ) {
-	if ( ( ( flags & ADAPTIVE_MASK ) >> ADAPTIVE_POS ) != adaptive ) {
-		for ( unsigned int i = 0; i < GetArrayCount(); i++ ) {
-			NiPointer<NiBezierPatch> patch = NiDynamicCast( NiBezierPatch, GetAt( i ) );
-			if ( patch ) {
-				patch->SetAdaptive( adaptive );
-			}
-		}
-		flags = ( flags & ~ADAPTIVE_MASK ) | ( adaptive << ADAPTIVE_POS );
+	if ( GetAdaptive() == adaptive ) {
+		return;
 	}
+
+	for ( unsigned int i = 0; i < GetArrayCount(); i++ ) {
+		NiPointer<NiBezierPatch> patch = NiDynamicCast( NiBezierPatch, GetAt( i ) );
+		if ( patch ) {
+			patch->SetAdaptive( adaptive );
+		}
+	}
+	SetField( adaptive, ADAPTIVE_BITS, ADAPTIVE_POS );
 }
 
 /*
@@ -615,8 +617,9 @@ void NiBezierMesh::AddEdgePoints() {
 		return;
 	}
 
-	NiPoint2 *newTextures = 0;
 	unsigned short newCount = vertexCount + 3 * edgeCount;
+	NiPoint2 *newTextures = 0;
+	NiColorA *newColors = 0;
 	NiPoint3 *newVertices = new NiPoint3[newCount];
 	memcpy( newVertices, ctrlPoint, vertexCount * sizeof( NiPoint3 ) );
 	delete [] ctrlPoint;
@@ -627,7 +630,6 @@ void NiBezierMesh::AddEdgePoints() {
 		delete [] ctrlTexture;
 	}
 
-	NiColorA *newColors = 0;
 	if ( ctrlColor ) {
 		// BUG: the grown colors are copied into a block that is never
 		// stored: it leaks, and the mesh is left without colors
@@ -731,7 +733,8 @@ void NiBezierMesh::CopyMembers( NiBezierMesh *dest ) {
 		dest->maxTrianglePatchSides = new NiTSimpleArray<unsigned short>( edgeCount, 2 );
 		assert( dest->maxTrianglePatchSides );
 		for ( unsigned short i = 0; i < edgeCount * 4; i++ ) {
-			dest->maxTrianglePatchSides->Add( maxTrianglePatchSides->GetAt( i ) );
+			unsigned short index = maxTrianglePatchSides->GetAt( i );
+			dest->maxTrianglePatchSides->Add( index );
 		}
 	}
 	dest->edgeCount = edgeCount;
@@ -747,10 +750,10 @@ clone's level.
 */
 // FUNCTION: STBC 0x8313D0
 void NiBezierMesh::ProcessClone( NiObject *clone ) {
-	NiNode::ProcessClone( clone );
-
 	assert( NiIsKindOf( NiBezierMesh, clone ) );
 	NiBezierMesh *mesh = (NiBezierMesh *)clone;
+	NiNode::ProcessClone( clone );
+
 	for ( unsigned int i = 0; i < mesh->GetArrayCount(); i++ ) {
 		NiPointer<NiBezierPatch> patch = NiDynamicCast( NiBezierPatch, mesh->GetAt( i ) );
 		if ( patch ) {
@@ -905,7 +908,7 @@ bool NiBezierMesh::IsEqual( NiObject *object ) {
 	}
 
 	NiBezierMesh *mesh = (NiBezierMesh *)object;
-	if ( ( flags & ADAPTIVE_MASK ) != ( mesh->flags & ADAPTIVE_MASK )
+	if ( GetAdaptive() != mesh->GetAdaptive()
 		|| vertexCount != mesh->vertexCount
 		|| GetComputeNormals() != mesh->GetComputeNormals()
 		|| level != mesh->level

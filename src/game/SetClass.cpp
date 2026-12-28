@@ -7,9 +7,9 @@
 */
 
 #include <iostream>
+#include "NiMain.h"
 #include "SetClass.h"
 #include "TGTrace.h"
-#include "NiMain.h"
 #include "NiListener.h"
 #include "NiSoundSystem.h"
 #include "NiSource.h"
@@ -74,163 +74,163 @@
 // FUNCTION: STBC 0x0040ca60 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0040ca70 _$E73
-// FUNCTION: STBC 0x0040ca80 _$E72
-// FUNCTION: STBC 0x0040ca90 _$E142
-// FUNCTION: STBC 0x0040caa0 _$E141
-// FUNCTION: STBC 0x0040cab0 _$E77
-// FUNCTION: STBC 0x0040cac0 _$E76
-// FUNCTION: STBC 0x0040cad0 _$E81
-// FUNCTION: STBC 0x0040cae0 _$E80
-// FUNCTION: STBC 0x0040caf0 _$E85
-// FUNCTION: STBC 0x0040cb00 _$E84
-// FUNCTION: STBC 0x0040cb10 _$E89
-// FUNCTION: STBC 0x0040cb20 _$E88
-// FUNCTION: STBC 0x0040cb30 _$E104
-// FUNCTION: STBC 0x0040cb40 _$E103
-// FUNCTION: STBC 0x0040cb50 _$E149
-// FUNCTION: STBC 0x0040cb60 _$E148
-// FUNCTION: STBC 0x0040cb70 _$E162
-// FUNCTION: STBC 0x0040cb80 _$E161
-// FUNCTION: STBC 0x0040cb90 _$E109
-// FUNCTION: STBC 0x0040cba0 _$E108
-// FUNCTION: STBC 0x0040cbb0 _$E235
-// FUNCTION: STBC 0x0040cbc0 _$E234
-// FUNCTION: STBC 0x0040cbd0 _$E113
-// FUNCTION: STBC 0x0040cbe0 _$E112
-// FUNCTION: STBC 0x0040cbf0 _$E239
-// FUNCTION: STBC 0x0040cc00 _$E238
-// FUNCTION: STBC 0x0040cc10 _$E246
-// FUNCTION: STBC 0x0040cc20 _$E245
-// FUNCTION: STBC 0x0040cd40 _$E265
-// FUNCTION: STBC 0x0040cd50 _$E264
-// FUNCTION: STBC 0x0040d000 _$E269
-// FUNCTION: STBC 0x0040d010 _$E268
-// FUNCTION: STBC 0x0040d130 _$E167
-// FUNCTION: STBC 0x0040d140 _$E166
-// FUNCTION: STBC 0x0040dbb0 _$E254
-// FUNCTION: STBC 0x0040dbc0 _$E253
-// FUNCTION: STBC 0x0040df60 _$E258
-// FUNCTION: STBC 0x0040df70 _$E257
-// FUNCTION: STBC 0x0040e510 _$E281
-// FUNCTION: STBC 0x0040e520 _$E280
-// FUNCTION: STBC 0x0040e7f0 _$E288
-// FUNCTION: STBC 0x0040e800 _$E287
-// FUNCTION: STBC 0x0040ec70 _$E328
-// FUNCTION: STBC 0x0040ec80 _$E327
-// FUNCTION: STBC 0x0040f050 _$E334
-// FUNCTION: STBC 0x0040f060 _$E333
-// FUNCTION: STBC 0x0040f690 _$E273
-// FUNCTION: STBC 0x0040f6a0 _$E272
-// FUNCTION: STBC 0x0040f820 _$E277
-// FUNCTION: STBC 0x0040f830 _$E276
-// FUNCTION: STBC 0x0040f8a0 _$E292
-// FUNCTION: STBC 0x0040f8b0 _$E291
-// FUNCTION: STBC 0x0040fb50 _$E296
-// FUNCTION: STBC 0x0040fb60 _$E295
-// FUNCTION: STBC 0x0040fcb0 _$E300
-// FUNCTION: STBC 0x0040fcc0 _$E299
-// FUNCTION: STBC 0x0040fe60 _$E304
-// FUNCTION: STBC 0x0040fe70 _$E303
-// FUNCTION: STBC 0x0040ff80 _$E308
-// FUNCTION: STBC 0x0040ff90 _$E307
-// FUNCTION: STBC 0x00410350 _$E312
-// FUNCTION: STBC 0x00410360 _$E311
-// FUNCTION: STBC 0x00410370 _$E316
-// FUNCTION: STBC 0x00410380 _$E315
-// FUNCTION: STBC 0x004106a0 _$E320
-// FUNCTION: STBC 0x004106b0 _$E319
-// FUNCTION: STBC 0x004107b0 _$E172
-// FUNCTION: STBC 0x004107c0 _$E171
-// FUNCTION: STBC 0x004126a0 _$E324
-// FUNCTION: STBC 0x004128a0 _$E561
-// FUNCTION: STBC 0x004126b0 _$E323
-// FUNCTION: STBC 0x00412700 _$E177
-// FUNCTION: STBC 0x00412710 _$E176
-// FUNCTION: STBC 0x00412730 _$E338
-// FUNCTION: STBC 0x00412740 _$E337
-// FUNCTION: STBC 0x00412750 _$E342
-// FUNCTION: STBC 0x00412760 _$E341
-// FUNCTION: STBC 0x00412770 _$E346
-// FUNCTION: STBC 0x00412780 _$E345
-// FUNCTION: STBC 0x00412790 _$E350
-// FUNCTION: STBC 0x004127a0 _$E349
-// FUNCTION: STBC 0x004127f0 _$E129
-// FUNCTION: STBC 0x00412800 _$E128
-// FUNCTION: STBC 0x00412820 _$E354
-// FUNCTION: STBC 0x00412830 _$E353
-// FUNCTION: STBC 0x00412840 _$E358
-// FUNCTION: STBC 0x00412850 _$E357
-// FUNCTION: STBC 0x00412860 _$E362
-// FUNCTION: STBC 0x00412870 _$E361
-// FUNCTION: STBC 0x00412880 _$E183
-// FUNCTION: STBC 0x00412890 _$E182
-// FUNCTION: STBC 0x00412af0 _$E188
-// FUNCTION: STBC 0x00412b00 _$E187
-// FUNCTION: STBC 0x00412fb0 _$E198
-// FUNCTION: STBC 0x00412fc0 _$E197
-// FUNCTION: STBC 0x00414e70 _$E366
-// FUNCTION: STBC 0x00414e80 _$E365
-// FUNCTION: STBC 0x00415a90 _$E203
-// FUNCTION: STBC 0x00415aa0 _$E202
-// FUNCTION: STBC 0x00415ab0 _$E370
-// FUNCTION: STBC 0x00415ac0 _$E369
-// FUNCTION: STBC 0x00415c40 _$E374
-// FUNCTION: STBC 0x00415c50 _$E373
-// FUNCTION: STBC 0x00415eb0 _$E208
-// FUNCTION: STBC 0x00415ec0 _$E207
-// FUNCTION: STBC 0x00415ed0 _$E378
-// FUNCTION: STBC 0x00415ee0 _$E377
-// FUNCTION: STBC 0x00416120 _$E193
-// FUNCTION: STBC 0x00416130 _$E192
-// FUNCTION: STBC 0x004162e0 _$E382
-// FUNCTION: STBC 0x004162f0 _$E381
-// FUNCTION: STBC 0x00416300 _$E386
-// FUNCTION: STBC 0x00416310 _$E385
-// FUNCTION: STBC 0x00416320 _$E213
-// FUNCTION: STBC 0x00416330 _$E212
-// FUNCTION: STBC 0x00416340 _$E218
-// FUNCTION: STBC 0x00416350 _$E217
-// FUNCTION: STBC 0x00416360 _$E390
-// FUNCTION: STBC 0x00416370 _$E389
-// FUNCTION: STBC 0x00416380 _$E394
-// FUNCTION: STBC 0x00416390 _$E393
-// FUNCTION: STBC 0x004163a0 _$E398
-// FUNCTION: STBC 0x004163b0 _$E397
-// FUNCTION: STBC 0x004163c0 _$E402
-// FUNCTION: STBC 0x004163d0 _$E401
-// FUNCTION: STBC 0x004163e0 _$E406
-// FUNCTION: STBC 0x004163f0 _$E405
-// FUNCTION: STBC 0x00416400 _$E410
-// FUNCTION: STBC 0x00416410 _$E409
-// FUNCTION: STBC 0x00416420 _$E414
-// FUNCTION: STBC 0x00416430 _$E413
-// FUNCTION: STBC 0x00416440 _$E418
-// FUNCTION: STBC 0x00416450 _$E417
-// FUNCTION: STBC 0x00416460 _$E223
-// FUNCTION: STBC 0x00416470 _$E222
-// FUNCTION: STBC 0x00416480 _$E422
-// FUNCTION: STBC 0x00416490 _$E421
-// FUNCTION: STBC 0x004164e0 _$E120
-// FUNCTION: STBC 0x004164f0 _$E119
-// FUNCTION: STBC 0x00416550 _$E228
-// FUNCTION: STBC 0x00416560 _$E227
-// FUNCTION: STBC 0x004174d0 _$E426
-// FUNCTION: STBC 0x004174e0 _$E425
-// FUNCTION: STBC 0x004174f0 _$E431
-// FUNCTION: STBC 0x00417500 _$E430
-// FUNCTION: STBC 0x00417510 _$E435
-// FUNCTION: STBC 0x00417520 _$E434
+// FUNCTION: STBC 0x0040ca70 _$E68
+// FUNCTION: STBC 0x0040ca80 _$E67
+// FUNCTION: STBC 0x0040ca90 _$E72
+// FUNCTION: STBC 0x0040caa0 _$E71
+// FUNCTION: STBC 0x0040cab0 _$E76
+// FUNCTION: STBC 0x0040cac0 _$E75
+// FUNCTION: STBC 0x0040cad0 _$E80
+// FUNCTION: STBC 0x0040cae0 _$E79
+// FUNCTION: STBC 0x0040caf0 _$E84
+// FUNCTION: STBC 0x0040cb00 _$E83
+// FUNCTION: STBC 0x0040cb10 _$E88
+// FUNCTION: STBC 0x0040cb20 _$E87
+// FUNCTION: STBC 0x0040cb30 _$E110
+// FUNCTION: STBC 0x0040cb40 _$E109
+// FUNCTION: STBC 0x0040cb50 _$E117
+// FUNCTION: STBC 0x0040cb60 _$E116
+// FUNCTION: STBC 0x0040cb70 _$E130
+// FUNCTION: STBC 0x0040cb80 _$E129
+// FUNCTION: STBC 0x0040cb90 _$E135
+// FUNCTION: STBC 0x0040cba0 _$E134
+// FUNCTION: STBC 0x0040cbb0 _$E142
+// FUNCTION: STBC 0x0040cbc0 _$E141
+// FUNCTION: STBC 0x0040cbd0 _$E146
+// FUNCTION: STBC 0x0040cbe0 _$E145
+// FUNCTION: STBC 0x0040cbf0 _$E150
+// FUNCTION: STBC 0x0040cc00 _$E149
+// FUNCTION: STBC 0x0040cc10 _$E157
+// FUNCTION: STBC 0x0040cc20 _$E156
+// FUNCTION: STBC 0x0040cd40 _$E167
+// FUNCTION: STBC 0x0040cd50 _$E166
+// FUNCTION: STBC 0x0040d000 _$E171
+// FUNCTION: STBC 0x0040d010 _$E170
+// FUNCTION: STBC 0x0040d130 _$E176
+// FUNCTION: STBC 0x0040d140 _$E175
+// FUNCTION: STBC 0x0040dbb0 _$E188
+// FUNCTION: STBC 0x0040dbc0 _$E187
+// FUNCTION: STBC 0x0040df60 _$E192
+// FUNCTION: STBC 0x0040df70 _$E191
+// FUNCTION: STBC 0x0040e510 _$E196
+// FUNCTION: STBC 0x0040e520 _$E195
+// FUNCTION: STBC 0x0040e7f0 _$E203
+// FUNCTION: STBC 0x0040e800 _$E202
+// FUNCTION: STBC 0x0040ec70 _$E207
+// FUNCTION: STBC 0x0040ec80 _$E206
+// FUNCTION: STBC 0x0040f050 _$E213
+// FUNCTION: STBC 0x0040f060 _$E212
+// FUNCTION: STBC 0x0040f690 _$E217
+// FUNCTION: STBC 0x0040f6a0 _$E216
+// FUNCTION: STBC 0x0040f820 _$E221
+// FUNCTION: STBC 0x0040f830 _$E220
+// FUNCTION: STBC 0x0040f8a0 _$E225
+// FUNCTION: STBC 0x0040f8b0 _$E224
+// FUNCTION: STBC 0x0040fb50 _$E229
+// FUNCTION: STBC 0x0040fb60 _$E228
+// FUNCTION: STBC 0x0040fcb0 _$E233
+// FUNCTION: STBC 0x0040fcc0 _$E232
+// FUNCTION: STBC 0x0040fe60 _$E237
+// FUNCTION: STBC 0x0040fe70 _$E236
+// FUNCTION: STBC 0x0040ff80 _$E241
+// FUNCTION: STBC 0x0040ff90 _$E240
+// FUNCTION: STBC 0x00410350 _$E245
+// FUNCTION: STBC 0x00410360 _$E244
+// FUNCTION: STBC 0x00410370 _$E249
+// FUNCTION: STBC 0x00410380 _$E248
+// FUNCTION: STBC 0x004106a0 _$E253
+// FUNCTION: STBC 0x004106b0 _$E252
+// FUNCTION: STBC 0x004107b0 _$E258
+// FUNCTION: STBC 0x004107c0 _$E257
+// FUNCTION: STBC 0x004126a0 _$E262
+// FUNCTION: STBC 0x004128a0 _$E576
+// FUNCTION: STBC 0x004126b0 _$E261
+// FUNCTION: STBC 0x00412700 _$E267
+// FUNCTION: STBC 0x00412710 _$E266
+// FUNCTION: STBC 0x00412730 _$E271
+// FUNCTION: STBC 0x00412740 _$E270
+// FUNCTION: STBC 0x00412750 _$E275
+// FUNCTION: STBC 0x00412760 _$E274
+// FUNCTION: STBC 0x00412770 _$E279
+// FUNCTION: STBC 0x00412780 _$E278
+// FUNCTION: STBC 0x00412790 _$E283
+// FUNCTION: STBC 0x004127a0 _$E282
+// FUNCTION: STBC 0x004127f0 _$E288
+// FUNCTION: STBC 0x00412800 _$E287
+// FUNCTION: STBC 0x00412820 _$E292
+// FUNCTION: STBC 0x00412830 _$E291
+// FUNCTION: STBC 0x00412840 _$E296
+// FUNCTION: STBC 0x00412850 _$E295
+// FUNCTION: STBC 0x00412860 _$E300
+// FUNCTION: STBC 0x00412870 _$E299
+// FUNCTION: STBC 0x00412880 _$E306
+// FUNCTION: STBC 0x00412890 _$E305
+// FUNCTION: STBC 0x00412af0 _$E311
+// FUNCTION: STBC 0x00412b00 _$E310
+// FUNCTION: STBC 0x00412fb0 _$E316
+// FUNCTION: STBC 0x00412fc0 _$E315
+// FUNCTION: STBC 0x00414e70 _$E320
+// FUNCTION: STBC 0x00414e80 _$E319
+// FUNCTION: STBC 0x00415a90 _$E325
+// FUNCTION: STBC 0x00415aa0 _$E324
+// FUNCTION: STBC 0x00415ab0 _$E329
+// FUNCTION: STBC 0x00415ac0 _$E328
+// FUNCTION: STBC 0x00415c40 _$E333
+// FUNCTION: STBC 0x00415c50 _$E332
+// FUNCTION: STBC 0x00415eb0 _$E338
+// FUNCTION: STBC 0x00415ec0 _$E337
+// FUNCTION: STBC 0x00415ed0 _$E342
+// FUNCTION: STBC 0x00415ee0 _$E341
+// FUNCTION: STBC 0x00416120 _$E347
+// FUNCTION: STBC 0x00416130 _$E346
+// FUNCTION: STBC 0x004162e0 _$E351
+// FUNCTION: STBC 0x004162f0 _$E350
+// FUNCTION: STBC 0x00416300 _$E355
+// FUNCTION: STBC 0x00416310 _$E354
+// FUNCTION: STBC 0x00416320 _$E360
+// FUNCTION: STBC 0x00416330 _$E359
+// FUNCTION: STBC 0x00416340 _$E365
+// FUNCTION: STBC 0x00416350 _$E364
+// FUNCTION: STBC 0x00416360 _$E369
+// FUNCTION: STBC 0x00416370 _$E368
+// FUNCTION: STBC 0x00416380 _$E373
+// FUNCTION: STBC 0x00416390 _$E372
+// FUNCTION: STBC 0x004163a0 _$E377
+// FUNCTION: STBC 0x004163b0 _$E376
+// FUNCTION: STBC 0x004163c0 _$E381
+// FUNCTION: STBC 0x004163d0 _$E380
+// FUNCTION: STBC 0x004163e0 _$E385
+// FUNCTION: STBC 0x004163f0 _$E384
+// FUNCTION: STBC 0x00416400 _$E389
+// FUNCTION: STBC 0x00416410 _$E388
+// FUNCTION: STBC 0x00416420 _$E393
+// FUNCTION: STBC 0x00416430 _$E392
+// FUNCTION: STBC 0x00416440 _$E397
+// FUNCTION: STBC 0x00416450 _$E396
+// FUNCTION: STBC 0x00416460 _$E402
+// FUNCTION: STBC 0x00416470 _$E401
+// FUNCTION: STBC 0x00416480 _$E406
+// FUNCTION: STBC 0x00416490 _$E405
+// FUNCTION: STBC 0x004164e0 _$E411
+// FUNCTION: STBC 0x004164f0 _$E410
+// FUNCTION: STBC 0x00416550 _$E416
+// FUNCTION: STBC 0x00416560 _$E415
+// FUNCTION: STBC 0x004174d0 _$E442
+// FUNCTION: STBC 0x004174e0 _$E441
+// FUNCTION: STBC 0x004174f0 _$E447
+// FUNCTION: STBC 0x00417500 _$E446
+// FUNCTION: STBC 0x00417510 _$E451
+// FUNCTION: STBC 0x00417520 _$E450
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x0040cc30 _$E550
-// FUNCTION: STBC 0x0040cc40 _$E546
-// FUNCTION: STBC 0x0040cc50 _$E549
-// FUNCTION: STBC 0x0040cc60 _$E547
+// FUNCTION: STBC 0x0040cc30 _$E565
+// FUNCTION: STBC 0x0040cc40 _$E561
+// FUNCTION: STBC 0x0040cc50 _$E564
+// FUNCTION: STBC 0x0040cc60 _$E562
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00417cb0 _$E570
-// FUNCTION: STBC 0x00417cd0 _$E569
+// FUNCTION: STBC 0x00417cb0 _$E585
+// FUNCTION: STBC 0x00417cd0 _$E584
 // DATA: STBC 0x0097e7c0
 TGEventHandlerTable SetClass::classHandlers;
 
@@ -255,10 +255,10 @@ SetClass *SetClass::Cast( TGObject *object ) {
 	return NULL;
 }
 
-// FUNCTION: STBC 0x0040ccb0 _$E555
-// FUNCTION: STBC 0x0040ccc0 _$E552
-// FUNCTION: STBC 0x0040ccd0 _$E554
-// FUNCTION: STBC 0x0040cce0 _$E553
+// FUNCTION: STBC 0x0040ccb0 _$E570
+// FUNCTION: STBC 0x0040ccc0 _$E567
+// FUNCTION: STBC 0x0040ccd0 _$E569
+// FUNCTION: STBC 0x0040cce0 _$E568
 // DATA: STBC 0x0097e91c
 // The glow while it is enabled and the card can draw it. A file-scope static:
 // its exit destructor (0x40CCE0) has no guard, which a class static's has.
@@ -277,8 +277,8 @@ bool SetClass::glowEnabled;
 bool SetClass::splitLargeZRenders = true;
 
 // The nearest an engine sound is at full volume: an eighth of its range (invented name).
-// FUNCTION: STBC 0x0040cd10 _$E557
-// FUNCTION: STBC 0x0040cd00 _$E558
+// FUNCTION: STBC 0x0040cd10 _$E572
+// FUNCTION: STBC 0x0040cd00 _$E573
 // DATA: STBC 0x0097e780
 static float engineSoundMinDistance = ENGINE_SOUND_RANGE * 0.125f;
 
@@ -1652,8 +1652,9 @@ buffers at the end (invented names).
 ================
 */
 // FUNCTION: STBC 0x004107d0
-// PARKED: register: only the base and index of the second plane read at 0x4110A4 differ, symbol numbers
+// PARKED: register: one address reads edi + edx where retail has edx + edi (0x4110A4), a symbol number's order. Exact, it is MATCH-PENDING for the two macros below
 void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers, bool drawIcons ) {
+	// The invented macros REATTACH_CHILDREN (only the frame shows its scope) and READ_RENDER_STATS (only the inlining and the frame show it)
 	if ( g_kMovieManager.IsForcedMoviePlaying() ) {
 		return;
 	}
@@ -1682,7 +1683,7 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 		backdropRoot->SetTranslate( cameraLoc );
 		backdropRoot->Update( time );
 	}
-	float backdropDepth = backdropRoot->GetWorldBound().radius * 1.05f;
+	float backdropDepth = backdropRoot->GetWorldBound().GetRadius() * 1.05f;
 
 	// out of a nebula's view, what it hides is detached
 	float nebulaDistance = NI_INFINITY;
@@ -1699,14 +1700,16 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 			unsigned int i;
 			for ( i = 0; i < count; i++ ) {
 				NiAVObject *child = sceneRoot->GetAt( i );
-				if ( child != NULL && nebula->GetNode() != child ) {
-					NiPoint3 center = child->GetWorldBound().center;
-					NiPoint3 direction = cameraLoc - center;
-					direction.Unitize();
-					NiPoint3 nearest = direction * child->GetWorldBound().radius + center;
-					if ( !nebula->CanSee( &nearest, &cameraLoc ) ) {
-						hiddenScene.AddTail( child );
-						sceneRoot->DetachChildAt( i );
+				if ( child != NULL ) {
+					if ( nebula->GetNode() != child ) {
+						NiPoint3 center = child->GetWorldBound().center;
+						NiPoint3 direction = cameraLoc - center;
+						direction.Unitize();
+						NiPoint3 nearest = direction * child->GetWorldBound().GetRadius() + center;
+						if ( !nebula->CanSee( &nearest, &cameraLoc ) ) {
+							hiddenScene.AddTail( child );
+							sceneRoot->DetachChildAt( i );
+						}
 					}
 				}
 			}
@@ -1775,7 +1778,7 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 						visible = bound.WhichSide( camera->GetPlane( plane ) ) != NiPlane::NEGATIVE_SIDE;
 					}
 					if ( visible ) {
-						float radius = bound.radius * 1.05f;
+						float radius = bound.GetRadius() * 1.05f;
 						float depth = ( bound.center - cameraLoc ) * camera->GetWorldDirection();
 						float nearest = depth - radius;
 						float furthest = depth + radius;
@@ -1805,7 +1808,7 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 						visible = bound.WhichSide( camera->GetPlane( plane ) ) != NiPlane::NEGATIVE_SIDE;
 					}
 					if ( visible ) {
-						float radius = bound.radius * 1.05f;
+						float radius = bound.GetRadius() * 1.05f;
 						float depth = ( bound.center - cameraLoc ) * camera->GetWorldDirection();
 						float nearest = depth - radius;
 						float furthest = depth + radius;
@@ -1870,7 +1873,7 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 						visible = bound.WhichSide( camera->GetPlane( plane ) ) != NiPlane::NEGATIVE_SIDE;
 					}
 					if ( visible ) {
-						float radius = bound.radius * 1.05f;
+						float radius = bound.GetRadius() * 1.05f;
 						float depth = ( bound.center - cameraLoc ) * camera->GetWorldDirection();
 						float nearest = depth - radius;
 						float furthest = depth + radius;
@@ -1898,7 +1901,7 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 						visible = bound.WhichSide( camera->GetPlane( plane ) ) != NiPlane::NEGATIVE_SIDE;
 					}
 					if ( visible ) {
-						float radius = bound.radius * 1.05f;
+						float radius = bound.GetRadius() * 1.05f;
 						float depth = ( bound.center - cameraLoc ) * camera->GetWorldDirection();
 						float nearest = depth - radius;
 						float furthest = depth + radius;
@@ -1959,14 +1962,20 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 			if ( !inNebula ) {
 				detachedBackdrops = backdropRoot;
 				rootNode->DetachChild( backdropRoot );
-				camera->SetViewFrustum( NiFrustum( frustum.left, frustum.right, frustum.top, frustum.bottom, 1.0f, backdropDepth ) );
+				NiFrustum backdropFrustum = frustum;
+				backdropFrustum.nearDistance = 1.0f;
+				backdropFrustum.farDistance = backdropDepth;
+				camera->SetViewFrustum( backdropFrustum );
 				camera->SetScene( backdropRoot );
 				camera->Update( time );
 				glowRenderer->RenderPass( camera, true );
 				first = false;
 			}
 			camera->SetScene( rootNode );
-			camera->SetViewFrustum( NiFrustum( frustum.left, frustum.right, frustum.top, frustum.bottom, splitDepth, farthest ) );
+			NiFrustum farFrustum = frustum;
+			farFrustum.nearDistance = splitDepth;
+			farFrustum.farDistance = farthest;
+			camera->SetViewFrustum( farFrustum );
 			camera->Update( time );
 			glowRenderer->RenderPass( camera, first );
 			first = false;
@@ -1991,7 +2000,10 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 	NiFrustum nearFrustum = frustum;
 	if ( split ) {
 		if ( !inNebula ) {
-			camera->SetViewFrustum( NiFrustum( frustum.left, frustum.right, frustum.top, frustum.bottom, 1.0f, backdropDepth ) );
+			NiFrustum backdropFrustum = frustum;
+			backdropFrustum.nearDistance = 1.0f;
+			backdropFrustum.farDistance = backdropDepth;
+			camera->SetViewFrustum( backdropFrustum );
 			camera->SetScene( backdropRoot );
 			camera->Update( time );
 			detachedBackdrops = backdropRoot;
@@ -2011,7 +2023,10 @@ void SetClass::Render( NiCamera *camera, bool clearBackBuffer, bool swapBuffers,
 			READ_RENDER_STATS();
 		}
 		camera->SetScene( rootNode );
-		camera->SetViewFrustum( NiFrustum( frustum.left, frustum.right, frustum.top, frustum.bottom, splitDepth, farthest ) );
+		NiFrustum farFrustum = frustum;
+		farFrustum.nearDistance = splitDepth;
+		farFrustum.farDistance = farthest;
+		camera->SetViewFrustum( farFrustum );
 		camera->Update( time );
 		camera->Click();
 		READ_RENDER_STATS();
@@ -2648,7 +2663,7 @@ the ships that have left that group; any other set stops its sounds.
 ================
 */
 // FUNCTION: STBC 0x00413cb0
-// DRAFT: complete; the engine sound's name takes ebx where retail keeps ebx at zero and the name in edi (register allocation)
+// PARKED: register: the engine sound's name takes ebx and the region edi, the reverse of retail (0x414188, 0x41419C): the region's priority is 40 against 34; one more register candidate in the block that reads and tests the name would be enough, and no spelling found puts one there without code
 void SetClass::UpdateEngineSounds( void ) {
 	int i;
 	if ( g_kSetManager.GetRenderedSet() != this ) {
@@ -2821,8 +2836,8 @@ needs to put itself together again.
 ================
 */
 // FUNCTION: STBC 0x00414750
-// PARKED: register: only scratch registers differ after 0x41493C: retail holds the item of the LOD model test in a variable (0x414932), this build in a temporary, which turns the rotation by one; with a damageable local and lodModelName read directly the function is exact, but that needs SetClass as DamageableObject's friend
 bool SetClass::Serialize( TGStream *stream ) {
+	// MATCH-PENDING: R17, the locals isDamageable and damageable in the first save loop are shown only by the registers (0x414932, 0x41493C)
 	char text[256];
 	int i;
 
@@ -2858,12 +2873,17 @@ bool SetClass::Serialize( TGStream *stream ) {
 				if ( items[i]->GetName() != NULL && strcmp( items[i]->GetName(), "BackgroundModel" ) == 0 ) {
 					continue;
 				}
-				if ( !items[i]->IsTypeOf( CT_DAMAGEABLE_OBJECT ) || ( (DamageableObject *)items[i] )->GetLODModelName() != NULL ) {
-					stream->WriteBool( true );
-					saved++;
-					if ( !items[i]->Serialize( stream ) ) {
-						return false;
+				bool isDamageable = items[i]->IsTypeOf( CT_DAMAGEABLE_OBJECT );
+				if ( isDamageable ) {
+					DamageableObject *damageable = (DamageableObject *)items[i];
+					if ( damageable->GetLODModelName() == NULL ) {
+						continue;
 					}
+				}
+				stream->WriteBool( true );
+				saved++;
+				if ( !items[i]->Serialize( stream ) ) {
+					return false;
 				}
 			}
 		}
@@ -2999,7 +3019,7 @@ bool SetClass::UnSerialize( TGStream *stream ) {
 	sprintf( text, "Loading Objects\n" );
 	TGObject::Log( text );
 	while ( stream->ReadBool() == true ) {
-		ObjectClass *object = (ObjectClass *)TGObject::LoadObject( stream, 0 );
+		ObjectClass *object = (ObjectClass *)TGObject::UnSerializeObject( stream, 0 );
 		if ( object == NULL ) {
 			return false;
 		}
@@ -3017,7 +3037,7 @@ bool SetClass::UnSerialize( TGStream *stream ) {
 	sprintf( text, "Loading %d New Objects\n", count );
 	TGObject::Log( text );
 	for ( i = 0; i < count; i++ ) {
-		ObjectClass *object = (ObjectClass *)TGObject::LoadObject( stream, 0 );
+		ObjectClass *object = (ObjectClass *)TGObject::UnSerializeObject( stream, 0 );
 		if ( object == NULL ) {
 			return false;
 		}
@@ -3034,7 +3054,7 @@ bool SetClass::UnSerialize( TGStream *stream ) {
 	sprintf( text, "Loading %d Cameras\n", count );
 	TGObject::Log( text );
 	for ( i = 0; i < count; i++ ) {
-		CameraObjectClass *camera = (CameraObjectClass *)TGObject::LoadObject( stream, 0 );
+		CameraObjectClass *camera = (CameraObjectClass *)TGObject::UnSerializeObject( stream, 0 );
 		if ( camera == NULL ) {
 			return false;
 		}
@@ -3049,7 +3069,7 @@ bool SetClass::UnSerialize( TGStream *stream ) {
 	sprintf( text, "Loading %d Lights\n", count );
 	TGObject::Log( text );
 	for ( i = 0; i < count; i++ ) {
-		LightObjectClass *light = (LightObjectClass *)TGObject::LoadObject( stream, 0 );
+		LightObjectClass *light = (LightObjectClass *)TGObject::UnSerializeObject( stream, 0 );
 		if ( light == NULL ) {
 			return false;
 		}
@@ -3084,7 +3104,7 @@ bool SetClass::UnSerialize( TGStream *stream ) {
 	if ( stream->ReadBool() == true ) {
 		proximityManager = new ProximityManager;
 		while ( stream->ReadBool() == true ) {
-			proximityManager->AddObject( (ObjectClass *)TGObject::LoadObject( stream, 0 ) );
+			proximityManager->AddObject( (ObjectClass *)TGObject::UnSerializeObject( stream, 0 ) );
 		}
 	} else {
 		proximityManager = NULL;

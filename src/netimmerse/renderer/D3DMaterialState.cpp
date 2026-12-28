@@ -5,19 +5,19 @@
 #include "NiMaterialProperty.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007d83b0 _$E70
+// FUNCTION: STBC 0x007d83b0 _$E86
 // FUNCTION: STBC 0x007d83d0 _$E17
 // FUNCTION: STBC 0x007d83f0 _$E15
 // FUNCTION: STBC 0x007d8400 _$E23
 // FUNCTION: STBC 0x007d8420 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007d8430 _$E41
-// FUNCTION: STBC 0x007d8440 _$E45
-// FUNCTION: STBC 0x007d8450 _$E49
-// FUNCTION: STBC 0x007d8460 _$E53
-// FUNCTION: STBC 0x007d8470 _$E57
-// FUNCTION: STBC 0x007d8480 _$E63
+// FUNCTION: STBC 0x007d8430 _$E57
+// FUNCTION: STBC 0x007d8440 _$E61
+// FUNCTION: STBC 0x007d8450 _$E65
+// FUNCTION: STBC 0x007d8460 _$E69
+// FUNCTION: STBC 0x007d8470 _$E73
+// FUNCTION: STBC 0x007d8480 _$E79
 
 /*
 ================
@@ -28,30 +28,36 @@ Every color takes the property's alpha.
 */
 // FUNCTION: STBC 0x7D7D40
 bool D3DMaterialState::MaterialObj::Update( const NiMaterialProperty &property ) {
-	if ( revision != property.GetRevisionID() ) {
-		revision = property.GetRevisionID();
+	unsigned int revisionID = property.GetRevisionID();	// (name invented)
+	if ( revision != revisionID ) {
+		revision = revisionID;
 
-		float alpha = property.GetAlpha();
 		const NiColor &emissive = property.GetEmittance();
+		const NiColor &ambient = property.GetAmbientColor();
+		const NiColor &diffuse = property.GetDiffuseColor();
+		const NiColor &specular = property.GetSpecularColor();
+		float alpha = property.GetAlpha();
+
 		material.dcvEmissive.r = emissive.r;
 		material.dcvEmissive.g = emissive.g;
 		material.dcvEmissive.b = emissive.b;
 		material.dcvEmissive.a = alpha;
-		const NiColor &ambient = property.GetAmbientColor();
+
 		material.dcvAmbient.r = ambient.r;
 		material.dcvAmbient.g = ambient.g;
 		material.dcvAmbient.b = ambient.b;
 		material.dcvAmbient.a = alpha;
-		const NiColor &diffuse = property.GetDiffuseColor();
+
 		material.dcvDiffuse.r = diffuse.r;
 		material.dcvDiffuse.g = diffuse.g;
 		material.dcvDiffuse.b = diffuse.b;
 		material.dcvDiffuse.a = alpha;
-		const NiColor &specular = property.GetSpecularColor();
+
 		material.dcvSpecular.r = specular.r;
 		material.dcvSpecular.g = specular.g;
 		material.dcvSpecular.b = specular.b;
 		material.dcvSpecular.a = alpha;
+
 		material.dvPower = property.GetShineness();
 		return true;
 	}
@@ -100,11 +106,12 @@ Finds or makes the property's entry, by its key, and brings it up to date.
 */
 // FUNCTION: STBC 0x7D8130
 void D3DMaterialState::SetCurrentMaterial( const NiMaterialProperty &property ) {
-	D3DMaterialState::MaterialObj *entry;
-	if ( !entries.GetAt( property.GetKey(), entry ) ) {
+	D3DMaterialState::MaterialObj *entry = NULL;
+	if ( !entries.GetAt( property.GetIndex(), entry ) ) {
 		entry = new D3DMaterialState::MaterialObj( property );
-		entries.SetAt( property.GetKey(), entry );
+		entries.SetAt( property.GetIndex(), entry );
 	}
+	assert( entry );
 	if ( entry->Update( property ) ) {
 		changed = true;
 	}
@@ -122,7 +129,8 @@ D3DMaterialState::UpdateToDevice
 // FUNCTION: STBC 0x7D8240
 void D3DMaterialState::UpdateToDevice( IDirect3DDevice7 *device ) {
 	if ( changed ) {
+		assert( current );
 		changed = false;
-		device->SetMaterial( &current->material );
+		device->SetMaterial( current->GetMaterial() );
 	}
 }

@@ -7,8 +7,8 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007b6e00 _$E37
-// FUNCTION: STBC 0x007b6e20 _$E36
+// FUNCTION: STBC 0x007b6e00 _$E53
+// FUNCTION: STBC 0x007b6e20 _$E52
 // FUNCTION: STBC 0x007b6e30 _$E17
 // FUNCTION: STBC 0x007b6e40 _$E14
 // FUNCTION: STBC 0x007b6e50 _$E16
@@ -55,6 +55,7 @@ void NiTextKey::SetText( const char *text_ ) {
 	}
 	if ( text_ ) {
 		text = new char[strlen( text_ ) + 1];
+		assert( text );
 		strcpy( text, text_ );
 	}
 }

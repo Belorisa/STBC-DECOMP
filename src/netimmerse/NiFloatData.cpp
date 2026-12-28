@@ -3,9 +3,6 @@
 #include "NiRTLib.h"
 #include <assert.h>
 #include "NiFloatData.h"
-#include "NiExtraData.h"
-#include "NiFloatController.h"
-#include "NiObjectNET.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
 // FUNCTION: STBC 0x007956c0 _$E79
@@ -20,12 +17,12 @@
 // FUNCTION: STBC 0x00795760 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00795770 _$E37
-// FUNCTION: STBC 0x00795780 _$E36
-// FUNCTION: STBC 0x00795790 _$E46
-// FUNCTION: STBC 0x007957a0 _$E45
-// FUNCTION: STBC 0x007957b0 _$E50
-// FUNCTION: STBC 0x007957c0 _$E49
+// FUNCTION: STBC 0x00795770 _$E53
+// FUNCTION: STBC 0x00795780 _$E52
+// FUNCTION: STBC 0x00795790 _$E62
+// FUNCTION: STBC 0x007957a0 _$E61
+// FUNCTION: STBC 0x007957b0 _$E66
+// FUNCTION: STBC 0x007957c0 _$E65
 
 // FUNCTION: STBC 0x00794fb0 _$E72
 // FUNCTION: STBC 0x00794fc0 _$E68
@@ -122,7 +119,7 @@ void NiFloatData::LoadBinary( NiStream &stream ) {
 	NiStreamLoadBinary( stream, count );
 	if ( count > 0 ) {
 		NiFloatKey::KeyType eType;	// (name invented; fits the /Od frame order)
-		NiStreamLoadBinary( stream, eType );
+		NiStreamLoadEnum( stream, eType );
 
 		NiFloatKey **ppKeys = new NiFloatKey *[count];
 		assert( ppKeys );

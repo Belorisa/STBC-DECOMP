@@ -89,7 +89,7 @@ public:
 	char *					damageMapGroup;		// 0x24 the alternative to damageMap, as damageTextureGroup is to damageTexture (name invented)
 	char *					insideTexture;		// 0x28 the image file of the damage's inside texture (Damage::SetInsideTexture; name invented)
 	char *					insideTextureGroup;	// 0x2C without insideTexture, the icon group the inside texture flips through; "DamageTextures" by default (name invented)
-	char *					unknown30;			// 0x30
+	char *					unknown30;			// 0x30 owned copy of AddLOD's last argument; only saved and loaded
 	char *					textureSharePath;	// 0x34 the model's (not owned)
 	float					surfaceDamageRes;	// 0x38 the damage's Damage::SetSurfaceDamageRes (name invented, after it)
 	float					voxelCellSize;		// 0x3C the voxelizer's cell size (SetCellSize); positive: the level has a voxel file (name invented)

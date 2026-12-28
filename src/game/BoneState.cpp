@@ -9,28 +9,27 @@
 #include <iostream>
 #include "BoneState.h"
 #include "NiAVObject.h"
-#include "NiKeyframeController.h"
 #include "NiBone.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0065f7b0 _$E56
 // FUNCTION: STBC 0x0065f7c0 _$E55
-// FUNCTION: STBC 0x0065f7d0 _$E70
-// FUNCTION: STBC 0x0065f7e0 _$E69
-// FUNCTION: STBC 0x0065f7f0 _$E74
-// FUNCTION: STBC 0x0065f800 _$E73
-// FUNCTION: STBC 0x0065f810 _$E78
-// FUNCTION: STBC 0x0065f820 _$E77
-// FUNCTION: STBC 0x0065f830 _$E82
-// FUNCTION: STBC 0x0065f840 _$E81
-// FUNCTION: STBC 0x0065f850 _$E86
-// FUNCTION: STBC 0x0065f860 _$E85
-// FUNCTION: STBC 0x0065f870 _$E99
-// FUNCTION: STBC 0x0065f880 _$E98
-// FUNCTION: STBC 0x0065f8b0 _$E139
-// FUNCTION: STBC 0x0065f8c0 _$E138
-// FUNCTION: STBC 0x0065f8d0 _$E143
-// FUNCTION: STBC 0x0065f8e0 _$E142
+// FUNCTION: STBC 0x0065f7d0 _$E86
+// FUNCTION: STBC 0x0065f7e0 _$E85
+// FUNCTION: STBC 0x0065f7f0 _$E90
+// FUNCTION: STBC 0x0065f800 _$E89
+// FUNCTION: STBC 0x0065f810 _$E94
+// FUNCTION: STBC 0x0065f820 _$E93
+// FUNCTION: STBC 0x0065f830 _$E98
+// FUNCTION: STBC 0x0065f840 _$E97
+// FUNCTION: STBC 0x0065f850 _$E102
+// FUNCTION: STBC 0x0065f860 _$E101
+// FUNCTION: STBC 0x0065f870 _$E115
+// FUNCTION: STBC 0x0065f880 _$E114
+// FUNCTION: STBC 0x0065f8b0 _$E124
+// FUNCTION: STBC 0x0065f8c0 _$E123
+// FUNCTION: STBC 0x0065f8d0 _$E128
+// FUNCTION: STBC 0x0065f8e0 _$E127
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0065f700 _$E32
@@ -43,12 +42,12 @@
 // FUNCTION: STBC 0x0065f770 _$E36
 
 // The locale-id pair (std::ctype<unsigned short>::id's guard and exit-time registration).
-// FUNCTION: STBC 0x0065f780 _$E150
-// FUNCTION: STBC 0x0065f7a0 _$E149
+// FUNCTION: STBC 0x0065f780 _$E135
+// FUNCTION: STBC 0x0065f7a0 _$E134
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x0065f890 _$E135
-// FUNCTION: STBC 0x0065f8a0 _$E134
+// FUNCTION: STBC 0x0065f890 _$E120
+// FUNCTION: STBC 0x0065f8a0 _$E119
 
 /*
 ================

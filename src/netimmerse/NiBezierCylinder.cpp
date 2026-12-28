@@ -5,8 +5,6 @@
 
 #include "NiStream.h"
 #include "NiBezierCylinder.h"
-#include "NiBezierRectangle.h"
-#include "NiBezierRectangle2.h"
 #include "NiNode.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
@@ -14,25 +12,25 @@
 // FUNCTION: STBC 0x00850ce0 _$E15
 // FUNCTION: STBC 0x00850cf0 _$E23
 // FUNCTION: STBC 0x00850d10 _$E21
-// FUNCTION: STBC 0x00851070 _$E144
+// FUNCTION: STBC 0x00851070 _$E150
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0084ca20 _$E133
-// FUNCTION: STBC 0x0084ca40 _$E130
-// FUNCTION: STBC 0x00850e80 _$E37
-// FUNCTION: STBC 0x00850e90 _$E41
-// FUNCTION: STBC 0x00850ea0 _$E45
-// FUNCTION: STBC 0x00850eb0 _$E49
-// FUNCTION: STBC 0x00851060 _$E53
-// FUNCTION: STBC 0x00851090 _$E75
-// FUNCTION: STBC 0x00851130 _$E87
-// FUNCTION: STBC 0x00851140 _$E91
-// FUNCTION: STBC 0x00851150 _$E95
-// FUNCTION: STBC 0x00851160 _$E99
-// FUNCTION: STBC 0x00851170 _$E104
-// FUNCTION: STBC 0x008511b0 _$E108
-// FUNCTION: STBC 0x008511c0 _$E123
-// FUNCTION: STBC 0x008511d0 _$E127
+// FUNCTION: STBC 0x0084ca20 _$E139
+// FUNCTION: STBC 0x0084ca40 _$E136
+// FUNCTION: STBC 0x00850e80 _$E53
+// FUNCTION: STBC 0x00850e90 _$E57
+// FUNCTION: STBC 0x00850ea0 _$E61
+// FUNCTION: STBC 0x00850eb0 _$E65
+// FUNCTION: STBC 0x00851060 _$E69
+// FUNCTION: STBC 0x00851090 _$E91
+// FUNCTION: STBC 0x00851130 _$E103
+// FUNCTION: STBC 0x00851140 _$E107
+// FUNCTION: STBC 0x00851150 _$E111
+// FUNCTION: STBC 0x00851160 _$E115
+// FUNCTION: STBC 0x00851170 _$E120
+// FUNCTION: STBC 0x008511b0 _$E124
+// FUNCTION: STBC 0x008511c0 _$E129
+// FUNCTION: STBC 0x008511d0 _$E133
 
 // DATA: STBC 0x9B32C0 ?rtti@NiBezierCylinder@@2VNiRTTI@@B
 const NiRTTI NiBezierCylinder::rtti( "NiBezierCylinder", &NiBezierPatch::rtti );
@@ -178,9 +176,11 @@ NiBezierCylinder::SetLevel
 */
 // FUNCTION: STBC 0x84CF80
 void NiBezierCylinder::SetLevel( unsigned char level_ ) {
-	if ( level != level_ && level_ <= GetMaxLevel() ) {
+	if ( level == level_ || level_ > GetMaxLevel() ) {
+		SetInnerRows( innerRows );
+	} else {
 		level = level_;
-		Tessellate( level_ );
+		Tessellate( level );
 	}
 }
 
@@ -435,8 +435,9 @@ alternating from cell to cell.
 ================
 */
 // FUNCTION: STBC 0x84DF60
-// PARKED: register: /Od identical to the debug copy but for frame slots; retail packs the first loop's index array 0x10 higher and the row bounds one slot apart, and orders the base and index of two Sets' stores and the grow product of several Adds the other way (symbol numbering); this build keeps one more Get call after cross-jumping
 // The statements are the debug copy's (AnimOnly.exe 0x4F40A1).
+// RULE-EXCEPTION: R35, four one-statement bodies are unbraced, as in NiBezierHash and the array templates it calls: braced,
+// their eight units of inline cost keep one NiBezierHash::Get in line that retail calls
 void NiBezierCylinder::RefineStrip( unsigned char depth, unsigned char level_, unsigned short first, unsigned short *columns ) {
 	unsigned short rows = innerRows + 1;
 	unsigned short size = 1 << ( GetMaxLevel() - depth );
@@ -469,11 +470,11 @@ void NiBezierCylinder::RefineStrip( unsigned char depth, unsigned char level_, u
 				vertexCache->Set( columns[middle], AddVertex( s, t ) );
 			}
 		}
-	} else if ( depth >= GetMaxLevel() ) {
+	} else if ( depth >= GetMaxLevel() )
 		split = false;
-	} else {
+	else {
 		unsigned int row;
-		for ( row = 0; row < edgePoints; row++ ) {
+		for ( row = 0; row < edgePoints; row++ )
 			if ( ExceedsFlatnessTolerance( columns[row] % curvePoints, columns[row] / curvePoints, columns[row + edgePoints] % curvePoints, columns[row + edgePoints] / curvePoints ) ) {
 				unsigned short middle = row + 2 * edgePoints;
 				if ( !vertexCache->Get( columns[middle], vertex ) ) {
@@ -485,12 +486,11 @@ void NiBezierCylinder::RefineStrip( unsigned char depth, unsigned char level_, u
 				split = false;
 				break;
 			}
-		}
 		upper = row;
 		lower = upper;
 		if ( lower != edgePoints ) {
 			unsigned int back;	// (name invented)
-			for ( back = rows; back > lower; back-- ) {
+			for ( back = rows; back > lower; back-- )
 				if ( ExceedsFlatnessTolerance( columns[back] % curvePoints, columns[back] / curvePoints, columns[back + edgePoints] % curvePoints, columns[back + edgePoints] / curvePoints ) ) {
 					unsigned short middle = back + 2 * edgePoints;
 					if ( !vertexCache->Get( columns[middle], vertex ) ) {
@@ -498,10 +498,8 @@ void NiBezierCylinder::RefineStrip( unsigned char depth, unsigned char level_, u
 						float t = back * vStep;
 						vertexCache->Set( columns[middle], AddVertex( s, t ) );
 					}
-				} else {
+				} else
 					break;
-				}
-			}
 			upper = back;
 		}
 	}
@@ -514,13 +512,8 @@ void NiBezierCylinder::RefineStrip( unsigned char depth, unsigned char level_, u
 	} else {
 		// the cells between rows split from the first one
 		for ( int i = 0; i < lower - 1; i++ ) {
-			unsigned short index[6];		// the cell's first, middle and last grid points in row i, then in row i + 1
-			index[0] = i;
-			index[1] = i + 2 * edgePoints;
-			index[2] = edgePoints + i;
-			index[3] = i + 1;
-			index[4] = i + 2 * edgePoints + 1;
-			index[5] = edgePoints + i + 1;
+			// the cell's first, middle and last grid points in row i, then in row i + 1
+			unsigned short index[6] = { i, i + 2 * edgePoints, edgePoints + i, i + 1, i + 2 * edgePoints + 1, edgePoints + i + 1 };
 			if ( i % 2 ) {
 				vertexCache->Get( columns[index[0]], vertex );
 				triangles->Add( vertex );
@@ -574,85 +567,65 @@ void NiBezierCylinder::RefineStrip( unsigned char depth, unsigned char level_, u
 			}
 		}
 
-		// the cells between unsplit rows, after the one that meets the last row
-		// split from the first one
-		if ( i < upper ) {
-			if ( i == lower - 1 ) {
-				unsigned short seam[6];		// as index, for the cell where a split row meets an unsplit one
-				seam[0] = i;
-				seam[1] = i + 2 * edgePoints;
-				seam[2] = edgePoints + i;
-				seam[3] = i + 1;
-				seam[4] = i + 2 * edgePoints + 1;
-				seam[5] = edgePoints + i + 1;
-				vertexCache->Get( columns[seam[0]], vertex );
+		// the cell that meets the last row split from the first one, then the
+		// cells between unsplit rows
+		if ( i < upper && i == lower - 1 ) {
+			unsigned short seam[6] = { i, i + 2 * edgePoints, edgePoints + i, i + 1, i + 2 * edgePoints + 1, edgePoints + i + 1 };
+			vertexCache->Get( columns[seam[0]], vertex );
+			triangles->Add( vertex );
+			vertexCache->Get( columns[seam[1]], vertex );
+			triangles->Add( vertex );
+			vertexCache->Get( columns[seam[3]], vertex );
+			triangles->Add( vertex );
+			vertexCache->Get( columns[seam[5]], vertex );
+			triangles->Add( vertex );
+			vertexCache->Get( columns[seam[3]], vertex );
+			triangles->Add( vertex );
+			vertexCache->Get( columns[seam[1]], vertex );
+			triangles->Add( vertex );
+			vertexCache->Get( columns[seam[2]], vertex );
+			triangles->Add( vertex );
+			vertexCache->Get( columns[seam[5]], vertex );
+			triangles->Add( vertex );
+			vertexCache->Get( columns[seam[1]], vertex );
+			triangles->Add( vertex );
+			i++;
+		}
+		for ( ; i < upper; i++ ) {
+			unsigned short index[6] = { i, i + 2 * edgePoints, edgePoints + i, i + 1, i + 2 * edgePoints + 1, edgePoints + i + 1 };
+			if ( i % 2 ) {
+				vertexCache->Get( columns[index[0]], vertex );
 				triangles->Add( vertex );
-				vertexCache->Get( columns[seam[1]], vertex );
+				vertexCache->Get( columns[index[2]], vertex );
 				triangles->Add( vertex );
-				vertexCache->Get( columns[seam[3]], vertex );
+				vertexCache->Get( columns[index[3]], vertex );
 				triangles->Add( vertex );
-				vertexCache->Get( columns[seam[5]], vertex );
+				vertexCache->Get( columns[index[5]], vertex );
 				triangles->Add( vertex );
-				vertexCache->Get( columns[seam[3]], vertex );
+				vertexCache->Get( columns[index[3]], vertex );
 				triangles->Add( vertex );
-				vertexCache->Get( columns[seam[1]], vertex );
+				vertexCache->Get( columns[index[2]], vertex );
 				triangles->Add( vertex );
-				vertexCache->Get( columns[seam[2]], vertex );
+			} else {
+				vertexCache->Get( columns[index[3]], vertex );
 				triangles->Add( vertex );
-				vertexCache->Get( columns[seam[5]], vertex );
+				vertexCache->Get( columns[index[0]], vertex );
 				triangles->Add( vertex );
-				vertexCache->Get( columns[seam[1]], vertex );
+				vertexCache->Get( columns[index[5]], vertex );
 				triangles->Add( vertex );
-				i++;
-			}
-			for ( ; i < upper; i++ ) {
-				unsigned short index[6];
-				index[0] = i;
-				index[1] = i + 2 * edgePoints;
-				index[2] = edgePoints + i;
-				index[3] = i + 1;
-				index[4] = i + 2 * edgePoints + 1;
-				index[5] = edgePoints + i + 1;
-				if ( i % 2 ) {
-					vertexCache->Get( columns[index[0]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[2]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[3]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[5]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[3]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[2]], vertex );
-					triangles->Add( vertex );
-				} else {
-					vertexCache->Get( columns[index[3]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[0]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[5]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[2]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[5]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[0]], vertex );
-					triangles->Add( vertex );
-				}
+				vertexCache->Get( columns[index[2]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[5]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[0]], vertex );
+				triangles->Add( vertex );
 			}
 		}
 
-		// the cell that meets the first row split back from the last one, and
+		// the cell that meets the first row split back from the last one, then
 		// the cells after it
 		if ( i < rows ) {
-			unsigned short seam[6];		// as index, for the cell where a split row meets an unsplit one
-			seam[0] = i;
-			seam[1] = i + 2 * edgePoints;
-			seam[2] = edgePoints + i;
-			seam[3] = i + 1;
-			seam[4] = i + 2 * edgePoints + 1;
-			seam[5] = edgePoints + i + 1;
+			unsigned short seam[6] = { i, i + 2 * edgePoints, edgePoints + i, i + 1, i + 2 * edgePoints + 1, edgePoints + i + 1 };
 			vertexCache->Get( columns[seam[3]], vertex );
 			triangles->Add( vertex );
 			vertexCache->Get( columns[seam[0]], vertex );
@@ -672,65 +645,59 @@ void NiBezierCylinder::RefineStrip( unsigned char depth, unsigned char level_, u
 			vertexCache->Get( columns[seam[2]], vertex );
 			triangles->Add( vertex );
 			i++;
-			for ( ; i < rows; i++ ) {
-				unsigned short index[6];
-				index[0] = i;
-				index[1] = i + 2 * edgePoints;
-				index[2] = edgePoints + i;
-				index[3] = i + 1;
-				index[4] = i + 2 * edgePoints + 1;
-				index[5] = edgePoints + i + 1;
-				if ( i % 2 ) {
-					vertexCache->Get( columns[index[0]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[1]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[3]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[4]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[3]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[1]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[4]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[1]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[5]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[2]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[5]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[1]], vertex );
-					triangles->Add( vertex );
-				} else {
-					vertexCache->Get( columns[index[3]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[0]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[4]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[1]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[4]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[0]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[1]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[2]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[4]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[5]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[4]], vertex );
-					triangles->Add( vertex );
-					vertexCache->Get( columns[index[2]], vertex );
-					triangles->Add( vertex );
-				}
+		}
+		for ( ; i < rows; i++ ) {
+			unsigned short index[6] = { i, i + 2 * edgePoints, edgePoints + i, i + 1, i + 2 * edgePoints + 1, edgePoints + i + 1 };
+			if ( i % 2 ) {
+				vertexCache->Get( columns[index[0]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[1]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[3]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[4]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[3]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[1]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[4]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[1]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[5]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[2]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[5]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[1]], vertex );
+				triangles->Add( vertex );
+			} else {
+				vertexCache->Get( columns[index[3]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[0]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[4]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[1]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[4]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[0]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[1]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[2]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[4]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[5]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[4]], vertex );
+				triangles->Add( vertex );
+				vertexCache->Get( columns[index[2]], vertex );
+				triangles->Add( vertex );
 			}
 		}
 	}
@@ -830,9 +797,7 @@ NiObject *NiBezierCylinder::CreateClone() {
 ================
 NiBezierCylinder::CopyMembers
 
-A bug of the original: after copying innerRows it rebuilds the tables and
-the tessellation of the original, not of the clone, so the clone keeps no
-tables and the original leaks its old ones.
+Copies innerRows and rebuilds the tables and the tessellation.
 ================
 */
 // FUNCTION: STBC 0x850990
@@ -840,6 +805,8 @@ void NiBezierCylinder::CopyMembers( NiBezierCylinder *dest ) {
 	NiBezierPatch::CopyMembers( dest );
 
 	dest->innerRows = innerRows;
+	// BUG: rebuilds this cylinder's tables, not the clone's: the clone keeps
+	// none, and this one leaks its old ones
 	order = degree + 1;
 	bendOrder = degree - 1;
 	AllocatePowers();

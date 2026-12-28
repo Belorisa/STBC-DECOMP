@@ -3,12 +3,10 @@
 #include "NiRTLib.h"
 #include <assert.h>
 #include "NiVisData.h"
-#include "NiRotKey.h"
-#include "NiTCBRotKey.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007b61b0 _$E73
-// FUNCTION: STBC 0x007b61d0 _$E72
+// FUNCTION: STBC 0x007b61b0 _$E70
+// FUNCTION: STBC 0x007b61d0 _$E69
 // FUNCTION: STBC 0x007b61e0 _$E17
 // FUNCTION: STBC 0x007b61f0 _$E14
 // FUNCTION: STBC 0x007b6200 _$E16
@@ -19,15 +17,15 @@
 // FUNCTION: STBC 0x007b6250 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007b6260 _$E37
-// FUNCTION: STBC 0x007b6270 _$E36
-// FUNCTION: STBC 0x007b6280 _$E41
-// FUNCTION: STBC 0x007b6290 _$E40
+// FUNCTION: STBC 0x007b6260 _$E53
+// FUNCTION: STBC 0x007b6270 _$E52
+// FUNCTION: STBC 0x007b6280 _$E57
+// FUNCTION: STBC 0x007b6290 _$E56
 
-// FUNCTION: STBC 0x007b5b40 _$E66
-// FUNCTION: STBC 0x007b5b50 _$E62
-// FUNCTION: STBC 0x007b5b70 _$E65
-// FUNCTION: STBC 0x007b5b80 _$E63
+// FUNCTION: STBC 0x007b5b40 _$E63
+// FUNCTION: STBC 0x007b5b50 _$E59
+// FUNCTION: STBC 0x007b5b70 _$E62
+// FUNCTION: STBC 0x007b5b80 _$E60
 // DATA: STBC 0x9A0858 ?rtti@NiVisData@@2VNiRTTI@@B
 const NiRTTI NiVisData::rtti( "NiVisData", &NiObject::rtti );
 

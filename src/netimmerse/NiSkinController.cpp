@@ -10,26 +10,26 @@
 #include "NiObjectNET.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00805940 _$E37
-// FUNCTION: STBC 0x00805950 _$E41
-// FUNCTION: STBC 0x00805990 _$E52
-// FUNCTION: STBC 0x008059a0 _$E56
-// FUNCTION: STBC 0x008059b0 _$E60
-// FUNCTION: STBC 0x008059c0 _$E64
-// FUNCTION: STBC 0x008059d0 _$E79
-// FUNCTION: STBC 0x008059e0 _$E84
-// FUNCTION: STBC 0x008059f0 _$E88
-// FUNCTION: STBC 0x00805a00 _$E92
+// FUNCTION: STBC 0x00805940 _$E53
+// FUNCTION: STBC 0x00805950 _$E57
+// FUNCTION: STBC 0x00805990 _$E68
+// FUNCTION: STBC 0x008059a0 _$E72
+// FUNCTION: STBC 0x008059b0 _$E76
+// FUNCTION: STBC 0x008059c0 _$E80
+// FUNCTION: STBC 0x008059d0 _$E95
+// FUNCTION: STBC 0x008059e0 _$E100
+// FUNCTION: STBC 0x008059f0 _$E104
+// FUNCTION: STBC 0x00805a00 _$E108
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00805920 _$E113
+// FUNCTION: STBC 0x00805920 _$E129
 // FUNCTION: STBC 0x008058c0 _$E17
 // FUNCTION: STBC 0x008058e0 _$E15
 // FUNCTION: STBC 0x008058f0 _$E23
 // FUNCTION: STBC 0x00805910 _$E21
 
-// FUNCTION: STBC 0x00804810 _$E99
-// FUNCTION: STBC 0x00804830 _$E96
+// FUNCTION: STBC 0x00804810 _$E115
+// FUNCTION: STBC 0x00804830 _$E112
 // DATA: STBC 0x9A2320 ?rtti@NiSkinController@@2VNiRTTI@@B
 const NiRTTI NiSkinController::rtti( "NiSkinController", &NiTimeController::rtti );
 
@@ -233,13 +233,14 @@ void NiSkinController::ProcessClone( NiObject *clone ) {
 	NiBone **cloneBones = new NiBone *[boneCount];
 	assert( cloneBones );
 	for ( unsigned int i = 0; i < boneCount; i++ ) {
-		NiCloneExtraData *extra = (NiCloneExtraData *)bones[i]->GetExtraData();
+		NiExtraData *extra = bones[i]->GetExtraData();
 		assert( extra && NiIsExactKindOf( NiCloneExtraData, extra ) );
-		NiObject *newObject = extra->GetClone();
+		NiCloneExtraData *cloneExtra = (NiCloneExtraData *)extra;
+		NiObject *newObject = cloneExtra->GetClone();
 		assert( NiIsExactKindOf( NiBone, newObject ) );
 		cloneBones[i] = (NiBone *)newObject;
 	}
-	skinClone->bones = cloneBones;
+	skinClone->SetBones( cloneBones );
 }
 
 /*
@@ -249,9 +250,6 @@ NiSkinController::Collapse
 Rebuilds the vertex arrays for the new vertex numbering. Each bone's new
 arrays are newVertexCount long and indexed by the new vertex index; every
 bone's vertex count becomes newVertexCount.
-
-Quirk: the entries of vertices a bone did not move are never written, so
-each bone keeps uninitialised weights and offsets for them.
 ================
 */
 // FUNCTION: STBC 0x8050D0
@@ -268,18 +266,23 @@ void NiSkinController::Collapse( unsigned short oldVertexCount, int *unknown, un
 	unsigned short **newVertexIndices = new unsigned short *[boneCount];
 	unsigned short i, j;
 	for ( i = 0; i < boneCount; i++ ) {
+		// BUG: the entries of vertices the bone doesn't move are never written, and their weights and
+		// offsets stay uninitialised
 		newBoneVertices[i] = new BoneVertex[newVertexCount];
 		newVertexIndices[i] = new unsigned short[newVertexCount];
 		for ( j = 0; j < vertexCounts[i]; j++ ) {
 			unsigned short index = vertexIndices[i][j];
-			NiPoint3 offset = boneVertices[i][j].offset;
-			float weight = boneVertices[i][j].weight;
-			if ( newIndices[index] >= 0 ) {
-				unsigned short newIndex = (unsigned short)newIndices[index];
-				newBoneVertices[i][newIndex].weight = weight;
-				newBoneVertices[i][newIndex].offset = offset;
-				newVertexIndices[i][newIndex] = newIndex;
+			float weight = boneVertices[i][j].GetWeight();
+			NiPoint3 offset = boneVertices[i][j].GetOffset();
+			if ( newIndices[index] < 0 ) {
+				continue;
 			}
+
+			unsigned short newIndex = (unsigned short)newIndices[index];
+			assert( newIndex < newVertexCount );
+			newBoneVertices[i][newIndex].SetWeight( weight );
+			newBoneVertices[i][newIndex].SetOffset( offset );
+			newVertexIndices[i][newIndex] = newIndex;
 		}
 	}
 
@@ -310,9 +313,7 @@ void NiSkinController::Collapse( unsigned short oldVertexCount, int *unknown, un
 	for ( k = 0; k < boneCount; k++ ) {
 		vertexCounts[k] = newVertexCount;
 	}
-	vertexIndices = newVertexIndices;
-	boneVertices = newBoneVertices;
-	ComputeBoneBounds();
+	SetBoneVertices( newBoneVertices, newVertexIndices );
 }
 
 /*
@@ -348,10 +349,9 @@ void NiSkinController::LoadBinary( NiStream &stream ) {
 	for ( i = 0; i < boneCount; i++ ) {
 		NiStreamLoadBinary( stream, loadedVertexCounts[i] );
 	}
-	vertexCounts = loadedVertexCounts;
-	ComputeBoneBounds();
+	SetVertexCounts( loadedVertexCounts );
 
-	unsigned int *boneLinkIDs = new unsigned int[boneCount];
+	NiBone **boneLinkIDs = new NiBone *[boneCount];
 	assert( boneLinkIDs );
 	for ( i = 0; i < boneCount; i++ ) {
 		NiStreamLoadBinary( stream, boneLinkIDs[i] );
@@ -377,13 +377,11 @@ void NiSkinController::LoadBinary( NiStream &stream ) {
 			NiStreamLoadBinary( stream, offset.y );
 			NiStreamLoadBinary( stream, offset.z );
 			loadedVertexIndices[i][j] = index;
-			loadedBoneVertices[i][j].offset = offset;
-			loadedBoneVertices[i][j].weight = weight;
+			loadedBoneVertices[i][j].SetOffset( offset );
+			loadedBoneVertices[i][j].SetWeight( weight );
 		}
 	}
-	vertexIndices = loadedVertexIndices;
-	boneVertices = loadedBoneVertices;
-	ComputeBoneBounds();
+	SetBoneVertices( loadedBoneVertices, loadedVertexIndices );
 }
 
 /*

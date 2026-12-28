@@ -48,7 +48,7 @@ public:
 	public:
 								LinkRecord() { modelDataLinkID = 0; }
 
-		unsigned int			modelDataLinkID;
+		NiGeometryData *		modelDataLinkID;
 	};
 
 	// FUNCTION: STBC 0x007EEAA0 ?GetRTTI@NiGeometry@@UBEPBVNiRTTI@@XZ
@@ -82,9 +82,8 @@ public:
 	virtual NiPointer<NiPropertyState>	GetPropertyState();
 	virtual NiPointer<NiDynamicEffectState>	GetEffectState();
 protected:
-	// TODO identity: slot 35 takes the object whose 0x188 holds the
-	// renderer (a camera?); this override hands the renderer the property
-	// and effect states
+	// hands the camera's renderer the property and effect states
+	// (DamageTool.exe's name)
 	virtual void			OnPreDisplay( NiCamera *camera );
 	virtual void			UpdateWorldData();
 	virtual void			UpdateWorldBound();
@@ -120,6 +119,9 @@ public:
 	unsigned short			GetVertexCount() const;
 	NiPoint3 *				GetVertices() const;
 	NiPoint3 *				GetNormals() const;
+	// (Gamebryo 1.1.2: NiGeometry.inl; AnimOnly.exe 0x435830, called by
+	// NiTriShape::Display)
+	unsigned short			GetActiveVertexCount() const;
 	// (Gamebryo lineage names; AnimOnly.exe 0x4358F0, 0x435910, 0x435950)
 	NiColorA *				GetColors() const;
 	unsigned short			GetTextureSets() const;
@@ -144,6 +146,8 @@ public:
 protected:
 	// TODO identity: BaseObjectClass::MarkGeometryChanged (0x431910) reads
 	// the model data member directly, not through the virtual GetPackedModelData
+	// (GetModelDataPointer above reads it the same way, and the debug build
+	// calls it from the morph controllers: these friends may have called it)
 	friend class BaseObjectClass;
 	// TODO identity: so does NiTriShapeSkinController (0x80CB00, 0x80CBC0,
 	// 0x80CC60)
@@ -188,6 +192,15 @@ NiGeometry::GetVertexCount
 */
 inline unsigned short NiGeometry::GetVertexCount() const {
 	return modelData->GetVertexCount();
+}
+
+/*
+================
+NiGeometry::GetActiveVertexCount
+================
+*/
+inline unsigned short NiGeometry::GetActiveVertexCount() const {
+	return modelData->GetActiveVertexCount();
 }
 
 /*

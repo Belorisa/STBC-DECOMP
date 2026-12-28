@@ -108,7 +108,7 @@ extern const TGPoint3	MODEL_LEFT;
 ================
 TGPoint3::GetModelForward
 
-The linker folded this copy with an identical one emitted elsewhere.
+Several units emit a copy; the linker kept one of another unit.
 ================
 */
 // FUNCTION: STBC 0x00434cd0
@@ -130,7 +130,7 @@ inline TGPoint3 TGPoint3::GetModelBackward( void ) {
 ================
 TGPoint3::GetModelUp
 
-The linker folded this copy with an identical one emitted elsewhere.
+Several units emit a copy; the linker kept one of another unit.
 ================
 */
 // FUNCTION: STBC 0x005022e0
@@ -152,7 +152,7 @@ inline TGPoint3 TGPoint3::GetModelDown( void ) {
 ================
 TGPoint3::GetModelRight
 
-The linker folded this copy with an identical one emitted elsewhere.
+Several units emit a copy; the linker kept one of another unit.
 ================
 */
 // FUNCTION: STBC 0x00502310

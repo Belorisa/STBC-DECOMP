@@ -31,7 +31,6 @@
 #include "NiAVObject.h"
 #include "NiFloatKey.h"
 #include "NiTimeController.h"
-#include "NiTriBasedGeom.h"
 #include "NiStreamMacros.h"
 
 class NiBound;

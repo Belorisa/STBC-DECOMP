@@ -57,11 +57,10 @@ public:
 	virtual bool			IsEqual( NiObject *object );
 	virtual void			GetViewerStrings( NiTArray<char *> *strings );
 
-	// TODO identity: slot 31 draws the lines through the renderer at the
-	// argument's 0x188
+	// draws the lines through the camera's renderer (DamageTool.exe's name)
 	virtual void			Display( NiCamera *camera );
 
-							NiLines( unsigned short vertexCount_, NiPoint3 *vertices_, NiColorA *colors_, NiPoint2 *textures_, bool *flags_ );
+							NiLines( unsigned short vertexCount_, NiPoint3 *vertices_, NiColorA *colors_, NiPoint2 *textures_, unsigned char *flags_ );
 							NiLines( NiLinesData *data );
 protected:
 							NiLines();

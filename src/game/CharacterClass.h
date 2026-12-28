@@ -109,7 +109,7 @@ An animation the character may play at random, chosen by weight
 */
 struct RandomAnimation {
 	char *			name;			// 0x00 owned copy
-	int				unknown04;		// 0x04
+	int				unknown04;		// 0x04 only saved and loaded
 	int				weight;			// 0x08 the running total of the weights up to this one
 	bool			whenActive;		// 0x0C AddRandomAnimation's last argument was 1: an active character may play it too (name invented)
 };
@@ -127,7 +127,7 @@ struct PositionZoom {
 	char *			position;		// 0x00 owned copy
 	float			zoom;			// 0x04
 	char *			lookAtName;		// 0x08 owned copy; NULL without one
-	int				unknown0C;		// 0x0C
+	int				unknown0C;		// 0x0C-0x14: nothing reads or writes them
 	int				unknown10;		// 0x10
 	int				unknown14;		// 0x14
 };

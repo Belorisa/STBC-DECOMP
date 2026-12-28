@@ -14,34 +14,34 @@
 #include "NiDynamicEffect.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00854150 _$E37
-// FUNCTION: STBC 0x00854160 _$E41
-// FUNCTION: STBC 0x00854170 _$E45
-// FUNCTION: STBC 0x00854180 _$E49
-// FUNCTION: STBC 0x00854190 _$E53
-// FUNCTION: STBC 0x008541d0 _$E75
-// FUNCTION: STBC 0x00854210 _$E120
-// FUNCTION: STBC 0x00854240 _$E127
-// FUNCTION: STBC 0x00854250 _$E140
-// FUNCTION: STBC 0x00854260 _$E145
-// FUNCTION: STBC 0x00854270 _$E227
-// FUNCTION: STBC 0x00854280 _$E231
-// FUNCTION: STBC 0x00854290 _$E235
-// FUNCTION: STBC 0x008542a0 _$E242
-// FUNCTION: STBC 0x008542b0 _$E87
-// FUNCTION: STBC 0x008542c0 _$E109
-// FUNCTION: STBC 0x008542d0 _$E91
-// FUNCTION: STBC 0x008542e0 _$E116
-// FUNCTION: STBC 0x008542f0 _$E95
-// FUNCTION: STBC 0x00854300 _$E99
-// FUNCTION: STBC 0x00854310 _$E104
+// FUNCTION: STBC 0x00854150 _$E53
+// FUNCTION: STBC 0x00854160 _$E57
+// FUNCTION: STBC 0x00854170 _$E61
+// FUNCTION: STBC 0x00854180 _$E65
+// FUNCTION: STBC 0x00854190 _$E69
+// FUNCTION: STBC 0x008541d0 _$E91
+// FUNCTION: STBC 0x00854210 _$E136
+// FUNCTION: STBC 0x00854240 _$E143
+// FUNCTION: STBC 0x00854250 _$E156
+// FUNCTION: STBC 0x00854260 _$E161
+// FUNCTION: STBC 0x00854270 _$E167
+// FUNCTION: STBC 0x00854280 _$E171
+// FUNCTION: STBC 0x00854290 _$E175
+// FUNCTION: STBC 0x008542a0 _$E182
+// FUNCTION: STBC 0x008542b0 _$E103
+// FUNCTION: STBC 0x008542c0 _$E125
+// FUNCTION: STBC 0x008542d0 _$E107
+// FUNCTION: STBC 0x008542e0 _$E132
+// FUNCTION: STBC 0x008542f0 _$E111
+// FUNCTION: STBC 0x00854300 _$E115
+// FUNCTION: STBC 0x00854310 _$E120
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
 // FUNCTION: STBC 0x008540f0 _$E17
 // FUNCTION: STBC 0x00854110 _$E15
 // FUNCTION: STBC 0x00854120 _$E23
 // FUNCTION: STBC 0x00854140 _$E21
-// FUNCTION: STBC 0x00854220 _$E261
+// FUNCTION: STBC 0x00854220 _$E201
 
 
 /*
@@ -124,28 +124,28 @@ unsigned int NiBezierPatch::EvaluatePT( float u, float v ) {
 	unsigned short set;
 
 	NiPoint3 vertex = ctrlPoint[0];
-	float weight = weights[0];
 	NiPoint3 position;
-	position.x = vertex.x * weight;
-	position.y = vertex.y * weight;
-	position.z = vertex.z * weight;
-	NiPoint2 *coords = new NiPoint2[textureSets];
 	NiPoint2 texture;
+	float weight = weights[0];
+	position.x = weight * vertex.x;
+	position.y = weight * vertex.y;
+	position.z = weight * vertex.z;
+	NiPoint2 *coords = new NiPoint2[textureSets];
 	for ( set = 0; set < textureSets; set++ ) {
 		texture = ctrlTexture[set * ctrlArraySize];
-		coords[set].x = texture.x * weight;
-		coords[set].y = texture.y * weight;
+		coords[set].x = weight * texture.x;
+		coords[set].y = weight * texture.y;
 	}
 	for ( i = 1; i < controlPointCount; i++ ) {
 		vertex = ctrlPoint[i];
 		weight = weights[i];
-		position.x += vertex.x * weight;
-		position.y += vertex.y * weight;
-		position.z += vertex.z * weight;
+		position.x += weight * vertex.x;
+		position.y += weight * vertex.y;
+		position.z += weight * vertex.z;
 		for ( set = 0; set < textureSets; set++ ) {
-			texture = ctrlTexture[set * ctrlArraySize + i];
-			coords[set].x += texture.x * weight;
-			coords[set].y += texture.y * weight;
+			texture = ctrlTexture[i + set * ctrlArraySize];
+			coords[set].x += weight * texture.x;
+			coords[set].y += weight * texture.y;
 		}
 	}
 	for ( set = 0; set < textureSets; set++ ) {
@@ -200,30 +200,30 @@ unsigned int NiBezierPatch::EvaluatePTC( float u, float v ) {
 	unsigned short set;
 
 	NiPoint3 vertex = ctrlPoint[0];
+	NiPoint3 position;
+	NiPoint2 texture;
 	float weight = weights[0];
 	NiColorA color = weight * ctrlColor[0];
-	NiPoint3 position;
-	position.x = vertex.x * weight;
-	position.y = vertex.y * weight;
-	position.z = vertex.z * weight;
+	position.x = weight * vertex.x;
+	position.y = weight * vertex.y;
+	position.z = weight * vertex.z;
 	NiPoint2 *coords = new NiPoint2[textureSets];
-	NiPoint2 texture;
 	for ( set = 0; set < textureSets; set++ ) {
 		texture = ctrlTexture[set * ctrlArraySize];
-		coords[set].x = texture.x * weight;
-		coords[set].y = texture.y * weight;
+		coords[set].x = weight * texture.x;
+		coords[set].y = weight * texture.y;
 	}
 	for ( i = 1; i < controlPointCount; i++ ) {
 		vertex = ctrlPoint[i];
 		weight = weights[i];
-		position.x += vertex.x * weight;
-		position.y += vertex.y * weight;
-		position.z += vertex.z * weight;
+		position.x += weight * vertex.x;
+		position.y += weight * vertex.y;
+		position.z += weight * vertex.z;
 		color += weight * ctrlColor[i];
 		for ( set = 0; set < textureSets; set++ ) {
-			texture = ctrlTexture[set * ctrlArraySize + i];
-			coords[set].x += texture.x * weight;
-			coords[set].y += texture.y * weight;
+			texture = ctrlTexture[i + set * ctrlArraySize];
+			coords[set].x += weight * texture.x;
+			coords[set].y += weight * texture.y;
 		}
 	}
 	for ( set = 0; set < textureSets; set++ ) {
@@ -248,35 +248,42 @@ unsigned int NiBezierPatch::EvaluatePN( float u, float v ) {
 	int i;
 
 	NiPoint3 vertex = ctrlPoint[0];
-	float weight = weights[0];
-	float uWeight = duWeight[0];
-	float vWeight = dvWeight[0];
 	NiPoint3 position;
 	NiPoint3 uTangent;
 	NiPoint3 vTangent;
-	position.x = vertex.x * weight;
-	uTangent.x = vertex.x * uWeight;
-	vTangent.x = vertex.x * vWeight;
-	position.y = vertex.y * weight;
-	uTangent.y = vertex.y * uWeight;
-	vTangent.y = vertex.y * vWeight;
-	position.z = vertex.z * weight;
-	uTangent.z = vertex.z * uWeight;
-	vTangent.z = vertex.z * vWeight;
+	float weight = weights[0];
+	float uWeight = duWeight[0];
+	float vWeight = dvWeight[0];
+	float component;	// (name invented)
+	component = vertex.x;
+	position.x = weight * component;
+	uTangent.x = uWeight * component;
+	vTangent.x = vWeight * component;
+	component = vertex.y;
+	position.y = weight * component;
+	uTangent.y = uWeight * component;
+	vTangent.y = vWeight * component;
+	component = vertex.z;
+	position.z = weight * component;
+	uTangent.z = uWeight * component;
+	vTangent.z = vWeight * component;
 	for ( i = 1; i < controlPointCount; i++ ) {
 		vertex = ctrlPoint[i];
 		weight = weights[i];
 		uWeight = duWeight[i];
 		vWeight = dvWeight[i];
-		position.x += vertex.x * weight;
-		uTangent.x += vertex.x * uWeight;
-		vTangent.x += vertex.x * vWeight;
-		position.y += vertex.y * weight;
-		uTangent.y += vertex.y * uWeight;
-		vTangent.y += vertex.y * vWeight;
-		position.z += vertex.z * weight;
-		uTangent.z += vertex.z * uWeight;
-		vTangent.z += vertex.z * vWeight;
+		component = vertex.x;
+		position.x += weight * component;
+		uTangent.x += uWeight * component;
+		vTangent.x += vWeight * component;
+		component = vertex.y;
+		position.y += weight * component;
+		uTangent.y += uWeight * component;
+		vTangent.y += vWeight * component;
+		component = vertex.z;
+		position.z += weight * component;
+		uTangent.z += uWeight * component;
+		vTangent.z += vWeight * component;
 	}
 	normals->Add( uTangent.UnitCross( vTangent ) );
 	return positions->Add( position );
@@ -296,46 +303,53 @@ unsigned int NiBezierPatch::EvaluatePNT( float u, float v ) {
 	unsigned short set;
 
 	NiPoint3 vertex = ctrlPoint[0];
-	float weight = weights[0];
-	float uWeight = duWeight[0];
-	float vWeight = dvWeight[0];
 	NiPoint3 position;
 	NiPoint3 uTangent;
 	NiPoint3 vTangent;
-	position.x = vertex.x * weight;
-	uTangent.x = vertex.x * uWeight;
-	vTangent.x = vertex.x * vWeight;
-	position.y = vertex.y * weight;
-	uTangent.y = vertex.y * uWeight;
-	vTangent.y = vertex.y * vWeight;
-	position.z = vertex.z * weight;
-	uTangent.z = vertex.z * uWeight;
-	vTangent.z = vertex.z * vWeight;
-	NiPoint2 *coords = new NiPoint2[textureSets];
 	NiPoint2 texture;
+	float weight = weights[0];
+	float uWeight = duWeight[0];
+	float vWeight = dvWeight[0];
+	float component;	// (name invented)
+	component = vertex.x;
+	position.x = weight * component;
+	uTangent.x = uWeight * component;
+	vTangent.x = vWeight * component;
+	component = vertex.y;
+	position.y = weight * component;
+	uTangent.y = uWeight * component;
+	vTangent.y = vWeight * component;
+	component = vertex.z;
+	position.z = weight * component;
+	uTangent.z = uWeight * component;
+	vTangent.z = vWeight * component;
+	NiPoint2 *coords = new NiPoint2[textureSets];
 	for ( set = 0; set < textureSets; set++ ) {
 		texture = ctrlTexture[set * ctrlArraySize];
-		coords[set].x = texture.x * weight;
-		coords[set].y = texture.y * weight;
+		coords[set].x = weight * texture.x;
+		coords[set].y = weight * texture.y;
 	}
 	for ( i = 1; i < controlPointCount; i++ ) {
 		vertex = ctrlPoint[i];
 		weight = weights[i];
 		uWeight = duWeight[i];
 		vWeight = dvWeight[i];
-		position.x += vertex.x * weight;
-		uTangent.x += vertex.x * uWeight;
-		vTangent.x += vertex.x * vWeight;
-		position.y += vertex.y * weight;
-		uTangent.y += vertex.y * uWeight;
-		vTangent.y += vertex.y * vWeight;
-		position.z += vertex.z * weight;
-		uTangent.z += vertex.z * uWeight;
-		vTangent.z += vertex.z * vWeight;
+		component = vertex.x;
+		position.x += weight * component;
+		uTangent.x += uWeight * component;
+		vTangent.x += vWeight * component;
+		component = vertex.y;
+		position.y += weight * component;
+		uTangent.y += uWeight * component;
+		vTangent.y += vWeight * component;
+		component = vertex.z;
+		position.z += weight * component;
+		uTangent.z += uWeight * component;
+		vTangent.z += vWeight * component;
 		for ( set = 0; set < textureSets; set++ ) {
-			texture = ctrlTexture[set * ctrlArraySize + i];
-			coords[set].x += texture.x * weight;
-			coords[set].y += texture.y * weight;
+			texture = ctrlTexture[i + set * ctrlArraySize];
+			coords[set].x += weight * texture.x;
+			coords[set].y += weight * texture.y;
 		}
 	}
 	for ( set = 0; set < textureSets; set++ ) {
@@ -521,29 +535,29 @@ unsigned int NiBezierPatch::EvaluateIndexedPT( float u, float v ) {
 
 	unsigned short index = ctrlIndex[0];
 	NiPoint3 vertex = ctrlPoint[index];
-	float weight = weights[0];
 	NiPoint3 position;
-	position.x = vertex.x * weight;
-	position.y = vertex.y * weight;
-	position.z = vertex.z * weight;
-	NiPoint2 *coords = new NiPoint2[textureSets];
 	NiPoint2 texture;
+	float weight = weights[0];
+	position.x = weight * vertex.x;
+	position.y = weight * vertex.y;
+	position.z = weight * vertex.z;
+	NiPoint2 *coords = new NiPoint2[textureSets];
 	for ( set = 0; set < textureSets; set++ ) {
-		texture = ctrlTexture[set * ctrlArraySize + index];
-		coords[set].x = texture.x * weight;
-		coords[set].y = texture.y * weight;
+		texture = ctrlTexture[index + set * ctrlArraySize];
+		coords[set].x = weight * texture.x;
+		coords[set].y = weight * texture.y;
 	}
 	for ( i = 1; i < controlPointCount; i++ ) {
 		index = ctrlIndex[i];
 		vertex = ctrlPoint[index];
 		weight = weights[i];
-		position.x += vertex.x * weight;
-		position.y += vertex.y * weight;
-		position.z += vertex.z * weight;
+		position.x += weight * vertex.x;
+		position.y += weight * vertex.y;
+		position.z += weight * vertex.z;
 		for ( set = 0; set < textureSets; set++ ) {
-			texture = ctrlTexture[set * ctrlArraySize + index];
-			coords[set].x += texture.x * weight;
-			coords[set].y += texture.y * weight;
+			texture = ctrlTexture[index + set * ctrlArraySize];
+			coords[set].x += weight * texture.x;
+			coords[set].y += weight * texture.y;
 		}
 	}
 	for ( set = 0; set < textureSets; set++ ) {
@@ -600,31 +614,31 @@ unsigned int NiBezierPatch::EvaluateIndexedPTC( float u, float v ) {
 
 	unsigned short index = ctrlIndex[0];
 	NiPoint3 vertex = ctrlPoint[index];
+	NiPoint3 position;
+	NiPoint2 texture;
 	float weight = weights[0];
 	NiColorA color = weight * ctrlColor[index];
-	NiPoint3 position;
-	position.x = vertex.x * weight;
-	position.y = vertex.y * weight;
-	position.z = vertex.z * weight;
+	position.x = weight * vertex.x;
+	position.y = weight * vertex.y;
+	position.z = weight * vertex.z;
 	NiPoint2 *coords = new NiPoint2[textureSets];
-	NiPoint2 texture;
 	for ( set = 0; set < textureSets; set++ ) {
-		texture = ctrlTexture[set * ctrlArraySize + index];
-		coords[set].x = texture.x * weight;
-		coords[set].y = texture.y * weight;
+		texture = ctrlTexture[index + set * ctrlArraySize];
+		coords[set].x = weight * texture.x;
+		coords[set].y = weight * texture.y;
 	}
 	for ( i = 1; i < controlPointCount; i++ ) {
 		index = ctrlIndex[i];
 		vertex = ctrlPoint[index];
 		weight = weights[i];
-		position.x += vertex.x * weight;
-		position.y += vertex.y * weight;
-		position.z += vertex.z * weight;
+		position.x += weight * vertex.x;
+		position.y += weight * vertex.y;
+		position.z += weight * vertex.z;
 		color += weight * ctrlColor[index];
 		for ( set = 0; set < textureSets; set++ ) {
-			texture = ctrlTexture[set * ctrlArraySize + index];
-			coords[set].x += texture.x * weight;
-			coords[set].y += texture.y * weight;
+			texture = ctrlTexture[index + set * ctrlArraySize];
+			coords[set].x += weight * texture.x;
+			coords[set].y += weight * texture.y;
 		}
 	}
 	for ( set = 0; set < textureSets; set++ ) {
@@ -648,36 +662,43 @@ unsigned int NiBezierPatch::EvaluateIndexedPN( float u, float v ) {
 
 	unsigned short index = ctrlIndex[0];
 	NiPoint3 vertex = ctrlPoint[index];
-	float weight = weights[0];
-	float uWeight = duWeight[0];
-	float vWeight = dvWeight[0];
 	NiPoint3 position;
 	NiPoint3 uTangent;
 	NiPoint3 vTangent;
-	position.x = vertex.x * weight;
-	uTangent.x = vertex.x * uWeight;
-	vTangent.x = vertex.x * vWeight;
-	position.y = vertex.y * weight;
-	uTangent.y = vertex.y * uWeight;
-	vTangent.y = vertex.y * vWeight;
-	position.z = vertex.z * weight;
-	uTangent.z = vertex.z * uWeight;
-	vTangent.z = vertex.z * vWeight;
+	float weight = weights[0];
+	float uWeight = duWeight[0];
+	float vWeight = dvWeight[0];
+	float component;	// (name invented)
+	component = vertex.x;
+	position.x = weight * component;
+	uTangent.x = uWeight * component;
+	vTangent.x = vWeight * component;
+	component = vertex.y;
+	position.y = weight * component;
+	uTangent.y = uWeight * component;
+	vTangent.y = vWeight * component;
+	component = vertex.z;
+	position.z = weight * component;
+	uTangent.z = uWeight * component;
+	vTangent.z = vWeight * component;
 	for ( i = 1; i < controlPointCount; i++ ) {
 		index = ctrlIndex[i];
 		vertex = ctrlPoint[index];
 		weight = weights[i];
 		uWeight = duWeight[i];
 		vWeight = dvWeight[i];
-		position.x += vertex.x * weight;
-		uTangent.x += vertex.x * uWeight;
-		vTangent.x += vertex.x * vWeight;
-		position.y += vertex.y * weight;
-		uTangent.y += vertex.y * uWeight;
-		vTangent.y += vertex.y * vWeight;
-		position.z += vertex.z * weight;
-		uTangent.z += vertex.z * uWeight;
-		vTangent.z += vertex.z * vWeight;
+		component = vertex.x;
+		position.x += weight * component;
+		uTangent.x += uWeight * component;
+		vTangent.x += vWeight * component;
+		component = vertex.y;
+		position.y += weight * component;
+		uTangent.y += uWeight * component;
+		vTangent.y += vWeight * component;
+		component = vertex.z;
+		position.z += weight * component;
+		uTangent.z += uWeight * component;
+		vTangent.z += vWeight * component;
 	}
 	normals->Add( uTangent.UnitCross( vTangent ) );
 	return positions->Add( position );
@@ -697,27 +718,31 @@ unsigned int NiBezierPatch::EvaluateIndexedPNT( float u, float v ) {
 
 	unsigned short index = ctrlIndex[0];
 	NiPoint3 vertex = ctrlPoint[index];
-	float weight = weights[0];
-	float uWeight = duWeight[0];
-	float vWeight = dvWeight[0];
 	NiPoint3 position;
 	NiPoint3 uTangent;
 	NiPoint3 vTangent;
-	position.x = vertex.x * weight;
-	uTangent.x = vertex.x * uWeight;
-	vTangent.x = vertex.x * vWeight;
-	position.y = vertex.y * weight;
-	uTangent.y = vertex.y * uWeight;
-	vTangent.y = vertex.y * vWeight;
-	position.z = vertex.z * weight;
-	uTangent.z = vertex.z * uWeight;
-	vTangent.z = vertex.z * vWeight;
-	NiPoint2 *coords = new NiPoint2[textureSets];
 	NiPoint2 texture;
+	float weight = weights[0];
+	float uWeight = duWeight[0];
+	float vWeight = dvWeight[0];
+	float component;	// (name invented)
+	component = vertex.x;
+	position.x = weight * component;
+	uTangent.x = uWeight * component;
+	vTangent.x = vWeight * component;
+	component = vertex.y;
+	position.y = weight * component;
+	uTangent.y = uWeight * component;
+	vTangent.y = vWeight * component;
+	component = vertex.z;
+	position.z = weight * component;
+	uTangent.z = uWeight * component;
+	vTangent.z = vWeight * component;
+	NiPoint2 *coords = new NiPoint2[textureSets];
 	for ( set = 0; set < textureSets; set++ ) {
-		texture = ctrlTexture[set * ctrlArraySize + index];
-		coords[set].x = texture.x * weight;
-		coords[set].y = texture.y * weight;
+		texture = ctrlTexture[index + set * ctrlArraySize];
+		coords[set].x = weight * texture.x;
+		coords[set].y = weight * texture.y;
 	}
 	for ( i = 1; i < controlPointCount; i++ ) {
 		index = ctrlIndex[i];
@@ -725,19 +750,22 @@ unsigned int NiBezierPatch::EvaluateIndexedPNT( float u, float v ) {
 		weight = weights[i];
 		uWeight = duWeight[i];
 		vWeight = dvWeight[i];
-		position.x += vertex.x * weight;
-		uTangent.x += vertex.x * uWeight;
-		vTangent.x += vertex.x * vWeight;
-		position.y += vertex.y * weight;
-		uTangent.y += vertex.y * uWeight;
-		vTangent.y += vertex.y * vWeight;
-		position.z += vertex.z * weight;
-		uTangent.z += vertex.z * uWeight;
-		vTangent.z += vertex.z * vWeight;
+		component = vertex.x;
+		position.x += weight * component;
+		uTangent.x += uWeight * component;
+		vTangent.x += vWeight * component;
+		component = vertex.y;
+		position.y += weight * component;
+		uTangent.y += uWeight * component;
+		vTangent.y += vWeight * component;
+		component = vertex.z;
+		position.z += weight * component;
+		uTangent.z += uWeight * component;
+		vTangent.z += vWeight * component;
 		for ( set = 0; set < textureSets; set++ ) {
-			texture = ctrlTexture[set * ctrlArraySize + index];
-			coords[set].x += texture.x * weight;
-			coords[set].y += texture.y * weight;
+			texture = ctrlTexture[index + set * ctrlArraySize];
+			coords[set].x += weight * texture.x;
+			coords[set].y += weight * texture.y;
 		}
 	}
 	for ( set = 0; set < textureSets; set++ ) {

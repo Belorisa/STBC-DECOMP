@@ -10,6 +10,7 @@
 #include <string.h>
 
 #include "TGAnimationManagerClass.h"
+#include "TGAnimationEntry.h"
 #include "NiFile.h"
 #include "NiSystem.h"
 #include "TGStream.h"
@@ -30,12 +31,12 @@
 // FUNCTION: STBC 0x006c8de0 _$E91
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006c8df0 _$E77
-// FUNCTION: STBC 0x006c8e00 _$E76
-// FUNCTION: STBC 0x006c8e10 _$E66
-// FUNCTION: STBC 0x006c8e20 _$E65
-// FUNCTION: STBC 0x006c8e30 _$E47
-// FUNCTION: STBC 0x006c8e40 _$E46
+// FUNCTION: STBC 0x006c8df0 _$E54
+// FUNCTION: STBC 0x006c8e00 _$E53
+// FUNCTION: STBC 0x006c8e10 _$E68
+// FUNCTION: STBC 0x006c8e20 _$E67
+// FUNCTION: STBC 0x006c8e30 _$E77
+// FUNCTION: STBC 0x006c8e40 _$E76
 
 // The class handler table's initialiser and exit-time destructor.
 // FUNCTION: STBC 0x006c7d90 _$E85

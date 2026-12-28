@@ -44,7 +44,7 @@ public:
 	// FUNCTION: STBC 0x805FA0 ??1LinkRecord@NiSortAdjustNode@@UAE@XZ
 	class LinkRecord : public NiNode::LinkRecord {
 	public:
-		unsigned int			accumulatorLinkID;
+		NiAccumulator *			accumulatorLinkID;
 	};
 
 	// FUNCTION: STBC 0x806310 ?GetRTTI@NiSortAdjustNode@@UBEPBVNiRTTI@@XZ

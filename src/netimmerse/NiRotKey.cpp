@@ -3,18 +3,10 @@
 #include "NiRTLib.h"
 #include "NiRotKey.h"
 #include "NiStream.h"
-#include "NiAVObject.h"
-#include "NiExtraData.h"
-#include "NiListener.h"
-#include "NiObject.h"
-#include "NiObjectNET.h"
-#include "NiProperty.h"
-#include "NiSoundSystem.h"
-#include "NiTimeController.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x00791340 _$E100
-// FUNCTION: STBC 0x00791360 _$E99
+// FUNCTION: STBC 0x00791340 _$E69
+// FUNCTION: STBC 0x00791360 _$E68
 // FUNCTION: STBC 0x00791370 _$E17
 // FUNCTION: STBC 0x00791380 _$E14
 // FUNCTION: STBC 0x00791390 _$E16
@@ -75,31 +67,32 @@ it.
 // FUNCTION: STBC 0x791070
 NiQuaternion NiRotKey::GenInterp( float time, NiRotKey **keys, KeyType keyType, unsigned int numKeys, unsigned int &lastIndex ) {
 	if ( keyType == EULERKEY ) {
-		InterpFunction interp = interpFunctions[EULERKEY];
+		InterpFunction interp = GetInterpFunction( keyType );
+		assert( interp );
 		return interp( time, keys[0], 0 );
 	}
 
-	if ( keys[0]->time >= time ) {
+	if ( keys[0]->GetTime() >= time ) {
 		lastIndex = 0;
-		return keys[0]->quat;
+		return keys[0]->GetQuaternion();
 	}
 
 	unsigned int last = numKeys - 1;
-	if ( keys[last]->time <= time ) {
+	if ( keys[last]->GetTime() <= time ) {
 		lastIndex = last;
-		return keys[last]->quat;
+		return keys[last]->GetQuaternion();
 	}
 
-	float lastTime = keys[lastIndex]->time;
+	float lastTime = keys[lastIndex]->GetTime();
 	if ( time < lastTime ) {
 		lastIndex = 0;
-		lastTime = keys[0]->time;
+		lastTime = keys[0]->GetTime();
 	}
 
 	unsigned int next;
 	float nextTime;
 	for ( next = lastIndex + 1; next <= last; next++ ) {
-		nextTime = keys[next]->time;
+		nextTime = keys[next]->GetTime();
 		if ( time < nextTime ) {
 			break;
 		}
@@ -108,7 +101,8 @@ NiQuaternion NiRotKey::GenInterp( float time, NiRotKey **keys, KeyType keyType, 
 	}
 
 	float t = ( time - lastTime ) / ( nextTime - lastTime );
-	InterpFunction interp = interpFunctions[keyType];
+	InterpFunction interp = GetInterpFunction( keyType );
+	assert( interp );
 	return interp( t, keys[lastIndex], keys[next] );
 }
 
@@ -121,6 +115,7 @@ Keys that do not interpolate stay at the identity.
 */
 // FUNCTION: STBC 0x7911C0
 NiQuaternion NiRotKey::Interpolate( float t, NiRotKey *key0, NiRotKey *key1 ) {
+	assert( false );
 	return NiQuaternion( 1.0f, 0.0f, 0.0f, 0.0f );
 }
 
@@ -131,11 +126,7 @@ NiRotKey::Equal
 */
 // FUNCTION: STBC 0x7911E0
 bool NiRotKey::Equal( NiRotKey *key0, NiRotKey *key1 ) {
-	return key0->time == key1->time
-		&& key0->quat.w == key1->quat.w
-		&& key0->quat.x == key1->quat.x
-		&& key0->quat.y == key1->quat.y
-		&& key0->quat.z == key1->quat.z;
+	return key0->time == key1->time && key0->quat == key1->quat;
 }
 
 /*
@@ -158,11 +149,12 @@ void NiRotKey::FillDerivedValues( NiRotKey **keys, unsigned int numKeys ) {
 	}
 
 	for ( i = 0; i < numKeys; i++ ) {
-		float w = keys[i]->quat.w;
+		NiRotKey *key = keys[i];
+		float w = key->quat.GetW();
 		if ( w < -1.0f ) {
-			keys[i]->quat.w = -1.0f;
+			key->quat.SetW( -1.0f );
 		} else if ( w > 1.0f ) {
-			keys[i]->quat.w = 1.0f;
+			key->quat.SetW( 1.0f );
 		}
 	}
 }

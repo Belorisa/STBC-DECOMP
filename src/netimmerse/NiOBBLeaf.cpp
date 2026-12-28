@@ -15,21 +15,21 @@
 // FUNCTION: STBC 0x00827ef0 _$E15
 // FUNCTION: STBC 0x00827f00 _$E23
 // FUNCTION: STBC 0x00827f20 _$E21
-// FUNCTION: STBC 0x00827f30 _$E121
+// FUNCTION: STBC 0x00827f30 _$E137
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00827f50 _$E37
-// FUNCTION: STBC 0x00827f60 _$E41
-// FUNCTION: STBC 0x00827f70 _$E45
-// FUNCTION: STBC 0x00827f80 _$E49
-// FUNCTION: STBC 0x00827f90 _$E53
-// FUNCTION: STBC 0x00827fa0 _$E75
-// FUNCTION: STBC 0x00827fb0 _$E82
-// FUNCTION: STBC 0x00827fc0 _$E86
-// FUNCTION: STBC 0x00827ff0 _$E99
-// FUNCTION: STBC 0x00828000 _$E103
-// FUNCTION: STBC 0x00828010 _$E107
-// FUNCTION: STBC 0x00828020 _$E114
+// FUNCTION: STBC 0x00827f50 _$E53
+// FUNCTION: STBC 0x00827f60 _$E57
+// FUNCTION: STBC 0x00827f70 _$E61
+// FUNCTION: STBC 0x00827f80 _$E65
+// FUNCTION: STBC 0x00827f90 _$E69
+// FUNCTION: STBC 0x00827fa0 _$E91
+// FUNCTION: STBC 0x00827fb0 _$E98
+// FUNCTION: STBC 0x00827fc0 _$E102
+// FUNCTION: STBC 0x00827ff0 _$E115
+// FUNCTION: STBC 0x00828000 _$E119
+// FUNCTION: STBC 0x00828010 _$E123
+// FUNCTION: STBC 0x00828020 _$E130
 
 /*
 ================
@@ -45,6 +45,7 @@ NiOBBLeaf::NiOBBLeaf( NiOBBRoot *root, const unsigned short *triList, const NiPo
 					  const NiPoint3 *worldVertices, unsigned short triangle ) {
 	left = 0;
 	right = 0;
+	assert( worldVertices );
 
 	unsigned short start = 3 * triangle;
 
@@ -62,9 +63,9 @@ NiOBBLeaf::NiOBBLeaf( NiOBBRoot *root, const unsigned short *triList, const NiPo
 	vertex[2] = &worldVertices[index];
 	const NiPoint3 &v2 = vertices[index];
 
-	NiPoint3 &center = box.center;
-	NiPoint3 *axis = box.axis;
-	float *extent = box.extent;
+	NiPoint3 &center = box.GetCenter();
+	NiPoint3 *axis = box.GetBasis();
+	float *extent = box.GetExtent();
 
 	center = ( v0 + v1 + v2 ) / 3.0f;
 
@@ -72,7 +73,7 @@ NiOBBLeaf::NiOBBLeaf( NiOBBRoot *root, const unsigned short *triList, const NiPo
 	axis[0].Unitize();
 
 	axis[1] = v2 - v0;
-	float projection = axis[0].Dot( axis[1] );
+	float projection = axis[0] * axis[1];
 	axis[1] -= projection * axis[0];
 	axis[1].Unitize();
 
@@ -87,25 +88,25 @@ NiOBBLeaf::NiOBBLeaf( NiOBBRoot *root, const unsigned short *triList, const NiPo
 	float x, y, z;
 
 	diff = v0 - center;
-	x = axis[0].Dot( diff );
-	y = axis[1].Dot( diff );
-	z = axis[2].Dot( diff );
+	x = axis[0] * diff;
+	y = axis[1] * diff;
+	z = axis[2] * diff;
 	if ( x < lower.x ) lower.x = x; else if ( x > upper.x ) upper.x = x;
 	if ( y < lower.y ) lower.y = y; else if ( y > upper.y ) upper.y = y;
 	if ( z < lower.z ) lower.z = z; else if ( z > upper.z ) upper.z = z;
 
 	diff = v1 - center;
-	x = axis[0].Dot( diff );
-	y = axis[1].Dot( diff );
-	z = axis[2].Dot( diff );
+	x = axis[0] * diff;
+	y = axis[1] * diff;
+	z = axis[2] * diff;
 	if ( x < lower.x ) lower.x = x; else if ( x > upper.x ) upper.x = x;
 	if ( y < lower.y ) lower.y = y; else if ( y > upper.y ) upper.y = y;
 	if ( z < lower.z ) lower.z = z; else if ( z > upper.z ) upper.z = z;
 
 	diff = v2 - center;
-	x = axis[0].Dot( diff );
-	y = axis[1].Dot( diff );
-	z = axis[2].Dot( diff );
+	x = axis[0] * diff;
+	y = axis[1] * diff;
+	z = axis[2] * diff;
 	if ( x < lower.x ) lower.x = x; else if ( x > upper.x ) upper.x = x;
 	if ( y < lower.y ) lower.y = y; else if ( y > upper.y ) upper.y = y;
 	if ( z < lower.z ) lower.z = z; else if ( z > upper.z ) upper.z = z;
@@ -135,11 +136,11 @@ void NiOBBLeaf::ComputeBarycenter( const NiPoint3 &v0, const NiPoint3 &v1, const
 	NiPoint3 edge0 = v0 - v2;
 	NiPoint3 edge1 = v1 - v2;
 	NiPoint3 diff = point - v2;
-	float a00 = edge0.Dot( edge0 );
-	float a01 = edge0.Dot( edge1 );
-	float a11 = edge1.Dot( edge1 );
-	float b0 = diff.Dot( edge0 );
-	float b1 = diff.Dot( edge1 );
+	float a00 = edge0 * edge0;
+	float a01 = edge0 * edge1;
+	float a11 = edge1 * edge1;
+	float b0 = diff * edge0;
+	float b1 = diff * edge1;
 	float invDet = 1.0f / ( a00 * a11 - a01 * a01 );
 	barycenter[0] = ( a11 * b0 - a01 * b1 ) * invDet;
 	barycenter[1] = ( a00 * b1 - a01 * b0 ) * invDet;
@@ -166,10 +167,10 @@ int NiOBBLeaf::TentativeCollision( float deltaTime, const NiPoint3 &normal, floa
 
 	// the signed distances of the ends from the plane, at the start and the
 	// end of the step
-	float distance00 = normal.Dot( end0 + minTime * velocity ) - constant;
-	float distance10 = normal.Dot( end1 + minTime * velocity ) - constant;
-	float distance01 = normal.Dot( end0 + maxTime * velocity ) - constant;
-	float distance11 = normal.Dot( end1 + maxTime * velocity ) - constant;
+	float distance00 = normal * ( end0 + minTime * velocity ) - constant;
+	float distance10 = normal * ( end1 + minTime * velocity ) - constant;
+	float distance01 = normal * ( end0 + maxTime * velocity ) - constant;
+	float distance11 = normal * ( end1 + maxTime * velocity ) - constant;
 
 	float s, t;
 	NiPoint3 point;
@@ -398,8 +399,9 @@ int NiOBBLeaf::FindIntersection( const NiPoint3 *edges[3], const NiPoint3 *trian
 	NiPoint3 edge1 = *triangle[1] - *triangle[0];
 	NiPoint3 edge2 = *triangle[2] - *triangle[0];
 	NiPoint3 normal = edge1.Cross( edge2 );
-	float constant = normal.Dot( *triangle[0] );
-	int found = TestEdgeTri( *edges[0], *edges[1], triangle, normal, constant, velocity, deltaTime, time, point );
+	float constant = normal * *triangle[0];
+	int found = 0;
+	found |= TestEdgeTri( *edges[0], *edges[1], triangle, normal, constant, velocity, deltaTime, time, point );
 	found |= TestEdgeTri( *edges[0], *edges[2], triangle, normal, constant, velocity, deltaTime, time, point );
 	found |= TestEdgeTri( *edges[1], *edges[2], triangle, normal, constant, velocity, deltaTime, time, point );
 	return found;

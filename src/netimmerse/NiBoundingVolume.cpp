@@ -6,7 +6,7 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00822170 _$E51
+// FUNCTION: STBC 0x00822170 _$E67
 // FUNCTION: STBC 0x00822190 _$E17
 // FUNCTION: STBC 0x008221b0 _$E15
 // FUNCTION: STBC 0x008221c0 _$E23
@@ -36,14 +36,18 @@ NiBoundingVolume::TestIntersect
 bool NiBoundingVolume::TestIntersect( float deltaTime, const NiBoundingVolume &volume0, const NiPoint3 &velocity0,
 	const NiBoundingVolume &volume1, const NiPoint3 &velocity1 ) {
 	TestFunction test = testFunctions[volume0.GetType() * MAX_TYPES + volume1.GetType()];
+	bool swapped = false;	// (name invented)
 	if ( !test ) {
 		test = testFunctions[volume1.GetType() * MAX_TYPES + volume0.GetType()];
-		if ( test ) {
-			return test( deltaTime, volume1, velocity1, volume0, velocity0 );
-		}
+		swapped = true;
 	}
+	assert( test );
 	if ( test ) {
-		return test( deltaTime, volume0, velocity0, volume1, velocity1 );
+		if ( swapped ) {
+			return test( deltaTime, volume1, velocity1, volume0, velocity0 );
+		} else {
+			return test( deltaTime, volume0, velocity0, volume1, velocity1 );
+		}
 	}
 	return false;
 }
@@ -58,14 +62,18 @@ bool NiBoundingVolume::FindIntersect( float deltaTime, const NiBoundingVolume &v
 	const NiBoundingVolume &volume1, const NiPoint3 &velocity1, float &time, NiPoint3 &point,
 	bool calcNormals, NiPoint3 &normal0, NiPoint3 &normal1 ) {
 	FindFunction find = findFunctions[volume0.GetType() * MAX_TYPES + volume1.GetType()];
+	bool swapped = false;	// (name invented)
 	if ( !find ) {
 		find = findFunctions[volume1.GetType() * MAX_TYPES + volume0.GetType()];
-		if ( find ) {
-			return find( deltaTime, volume1, velocity1, volume0, velocity0, time, point, calcNormals, normal1, normal0 );
-		}
+		swapped = true;
 	}
+	assert( find );
 	if ( find ) {
-		return find( deltaTime, volume0, velocity0, volume1, velocity1, time, point, calcNormals, normal0, normal1 );
+		if ( swapped ) {
+			return find( deltaTime, volume1, velocity1, volume0, velocity0, time, point, calcNormals, normal1, normal0 );
+		} else {
+			return find( deltaTime, volume0, velocity0, volume1, velocity1, time, point, calcNormals, normal0, normal1 );
+		}
 	}
 	return false;
 }
@@ -79,6 +87,7 @@ NiBoundingVolume::TestTriIntersect
 bool NiBoundingVolume::TestTriIntersect( float deltaTime, const NiBoundingVolume &volume, const NiPoint3 &velocity0,
 	const NiPoint3 &vertex0, const NiPoint3 &vertex1, const NiPoint3 &vertex2, const NiPoint3 &velocity1 ) {
 	TestTriFunction test = testTriFunctions[volume.GetType()];
+	assert( test );
 	if ( test ) {
 		return test( deltaTime, volume, velocity0, vertex0, vertex1, vertex2, velocity1 );
 	}
@@ -95,6 +104,7 @@ bool NiBoundingVolume::FindTriIntersect( float deltaTime, const NiBoundingVolume
 	const NiPoint3 &vertex0, const NiPoint3 &vertex1, const NiPoint3 &vertex2, const NiPoint3 &velocity1,
 	float &time, NiPoint3 &point, bool calcNormals, NiPoint3 &normal0, NiPoint3 &normal1 ) {
 	FindTriFunction find = findTriFunctions[volume.GetType()];
+	assert( find );
 	if ( find ) {
 		return find( deltaTime, volume, velocity0, vertex0, vertex1, vertex2, velocity1, time, point, calcNormals, normal0, normal1 );
 	}
@@ -138,11 +148,13 @@ The type, then the volume its loader reads; NULL for a type out of range.
 NiBoundingVolume *NiBoundingVolume::CreateFromStream( NiStream &stream ) {
 	int type;
 	NiStreamLoadBinary( stream, type );
-	if ( type >= 0 && type < MAX_TYPES ) {
-		LoadFunction load = loaders[type];
-		return load( stream );
+	assert( type != -1 && type < MAX_TYPES );
+	if ( type < 0 || type >= MAX_TYPES ) {
+		return 0;
 	}
-	return 0;
+	LoadFunction load = loaders[type];
+	assert( load );
+	return load( stream );
 }
 
 /*

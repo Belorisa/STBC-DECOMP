@@ -30,8 +30,10 @@
 
 #include "NiTimeController.h"
 #include "TGSortedList.h"
-#include "TGAnimNode.h"
+// retail registers its key classes before NiNode's in TGAnimBlender's unit
+// (0x8CF324-0x8CF330)
 #include "TGAnimTrack.h"
+#include "TGAnimNode.h"
 #include "TGPoolManager.h"
 
 class NiAVObject;

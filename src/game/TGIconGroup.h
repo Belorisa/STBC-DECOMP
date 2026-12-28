@@ -100,7 +100,9 @@ public:
 	// name invented).
 	void	CopyTo( TGIconGroup *group );
 	// The texture the icon lies in; NULL for an icon the group lacks (invented name).
-	NiTextureProperty *	GetIconTexture( int iconNum );
+	// The number is unsigned: WarpFlash::CreateFlash subtracts its reverse index anew on each
+	// pass (0x4D4E7F), which VC6 does only when the index isn't converted to int.
+	NiTextureProperty *	GetIconTexture( unsigned int iconNum );
 	float	GetIconPixelWidth( int );
 	float	GetIconPixelHeight( int );
 	float	GetIconScreenWidth( int );

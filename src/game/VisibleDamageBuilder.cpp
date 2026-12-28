@@ -14,26 +14,27 @@
 #include "NiTriShapeData.h"
 #include "DamageMesh.h"
 #include "DamagePolygonizer.h"
-#include "NiAlphaProperty.h"
-#include "NiMaterialProperty.h"
-#include "NiMultiTextureProperty.h"
+// retail's registration run has only these engine classes, in this order: no NiMain.h
 #include "NiTextureProperty.h"
+// retail's run registers NiFlipController (0x4BBC30)
+#include "NiFlipController.h"
 #include "NiTextureModeProperty.h"
+#include "NiMultiTextureProperty.h"
+#include "NiMaterialProperty.h"
 #include "NiVertexColorProperty.h"
+#include "NiAlphaProperty.h"
+#include "NiZBufferProperty.h"
 #include "OBBNode.h"
 
 #include <string.h>
-#include "NiMain.h"
-// retail's run registers NiFlipController (0x4BBC30)
-#include "NiFlipController.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004bb990 _$E446
-// FUNCTION: STBC 0x004bb9b0 _$E445
+// FUNCTION: STBC 0x004bb990 _$E246
+// FUNCTION: STBC 0x004bb9b0 _$E245
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004bbc30 _$E420
-// FUNCTION: STBC 0x004bbc40 _$E419
+// FUNCTION: STBC 0x004bbc30 _$E189
+// FUNCTION: STBC 0x004bbc40 _$E188
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004b83a0 _$E32
@@ -46,52 +47,52 @@
 // FUNCTION: STBC 0x004b8410 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004b9c60 _$E52
-// FUNCTION: STBC 0x004b9c70 _$E51
-// FUNCTION: STBC 0x004bae30 _$E56
-// FUNCTION: STBC 0x004bae40 _$E55
-// FUNCTION: STBC 0x004bae50 _$E60
-// FUNCTION: STBC 0x004bae60 _$E59
-// FUNCTION: STBC 0x004bae70 _$E64
-// FUNCTION: STBC 0x004bae80 _$E63
-// FUNCTION: STBC 0x004bae90 _$E68
-// FUNCTION: STBC 0x004baea0 _$E67
-// FUNCTION: STBC 0x004baeb0 _$E90
-// FUNCTION: STBC 0x004baec0 _$E89
-// FUNCTION: STBC 0x004bafe0 _$E103
-// FUNCTION: STBC 0x004baff0 _$E102
-// FUNCTION: STBC 0x004bb080 _$E107
-// FUNCTION: STBC 0x004bb090 _$E106
-// FUNCTION: STBC 0x004bb0a0 _$E111
-// FUNCTION: STBC 0x004bb0b0 _$E110
-// FUNCTION: STBC 0x004bb0c0 _$E118
-// FUNCTION: STBC 0x004bb0d0 _$E117
-// FUNCTION: STBC 0x004bb100 _$E122
-// FUNCTION: STBC 0x004bb110 _$E121
-// FUNCTION: STBC 0x004bb120 _$E128
-// FUNCTION: STBC 0x004bb130 _$E127
-// FUNCTION: STBC 0x004bb350 _$E133
-// FUNCTION: STBC 0x004bb360 _$E132
-// FUNCTION: STBC 0x004bb370 _$E137
-// FUNCTION: STBC 0x004bb380 _$E136
-// FUNCTION: STBC 0x004bbbd0 _$E180
-// FUNCTION: STBC 0x004bbbe0 _$E179
-// FUNCTION: STBC 0x004bbbf0 _$E193
-// FUNCTION: STBC 0x004bbc00 _$E192
-// FUNCTION: STBC 0x004bbc10 _$E203
-// FUNCTION: STBC 0x004bbc20 _$E202
-// FUNCTION: STBC 0x004bbc50 _$E168
-// FUNCTION: STBC 0x004bbc60 _$E167
-// FUNCTION: STBC 0x004bbc70 _$E198
-// FUNCTION: STBC 0x004bbc80 _$E197
-// FUNCTION: STBC 0x004bbc90 _$E163
-// FUNCTION: STBC 0x004bbca0 _$E162
-// FUNCTION: STBC 0x004bbcb0 _$E208
-// FUNCTION: STBC 0x004bbcc0 _$E207
-// FUNCTION: STBC 0x004bbcd0 _$E157
-// FUNCTION: STBC 0x004bbce0 _$E156
-// FUNCTION: STBC 0x004bbcf0 _$E253
-// FUNCTION: STBC 0x004bbd00 _$E252
+// FUNCTION: STBC 0x004b9c60 _$E68
+// FUNCTION: STBC 0x004b9c70 _$E67
+// FUNCTION: STBC 0x004bae30 _$E72
+// FUNCTION: STBC 0x004bae40 _$E71
+// FUNCTION: STBC 0x004bae50 _$E76
+// FUNCTION: STBC 0x004bae60 _$E75
+// FUNCTION: STBC 0x004bae70 _$E80
+// FUNCTION: STBC 0x004bae80 _$E79
+// FUNCTION: STBC 0x004bae90 _$E84
+// FUNCTION: STBC 0x004baea0 _$E83
+// FUNCTION: STBC 0x004baeb0 _$E106
+// FUNCTION: STBC 0x004baec0 _$E105
+// FUNCTION: STBC 0x004bafe0 _$E119
+// FUNCTION: STBC 0x004baff0 _$E118
+// FUNCTION: STBC 0x004bb080 _$E123
+// FUNCTION: STBC 0x004bb090 _$E122
+// FUNCTION: STBC 0x004bb0a0 _$E127
+// FUNCTION: STBC 0x004bb0b0 _$E126
+// FUNCTION: STBC 0x004bb0c0 _$E134
+// FUNCTION: STBC 0x004bb0d0 _$E133
+// FUNCTION: STBC 0x004bb100 _$E138
+// FUNCTION: STBC 0x004bb110 _$E137
+// FUNCTION: STBC 0x004bb120 _$E144
+// FUNCTION: STBC 0x004bb130 _$E143
+// FUNCTION: STBC 0x004bb350 _$E149
+// FUNCTION: STBC 0x004bb360 _$E148
+// FUNCTION: STBC 0x004bb370 _$E153
+// FUNCTION: STBC 0x004bb380 _$E152
+// FUNCTION: STBC 0x004bbbd0 _$E167
+// FUNCTION: STBC 0x004bbbe0 _$E166
+// FUNCTION: STBC 0x004bbbf0 _$E180
+// FUNCTION: STBC 0x004bbc00 _$E179
+// FUNCTION: STBC 0x004bbc10 _$E185
+// FUNCTION: STBC 0x004bbc20 _$E184
+// FUNCTION: STBC 0x004bbc50 _$E194
+// FUNCTION: STBC 0x004bbc60 _$E193
+// FUNCTION: STBC 0x004bbc70 _$E199
+// FUNCTION: STBC 0x004bbc80 _$E198
+// FUNCTION: STBC 0x004bbc90 _$E205
+// FUNCTION: STBC 0x004bbca0 _$E204
+// FUNCTION: STBC 0x004bbcb0 _$E210
+// FUNCTION: STBC 0x004bbcc0 _$E209
+// FUNCTION: STBC 0x004bbcd0 _$E215
+// FUNCTION: STBC 0x004bbce0 _$E214
+// FUNCTION: STBC 0x004bbcf0 _$E220
+// FUNCTION: STBC 0x004bbd00 _$E219
 
 // DATA: STBC 0x00983bc4
 SimpleFeatureCollector *MetaSurfacePolygonizer::meshes[3];
@@ -132,7 +133,6 @@ longest edge is longer than twice the builder's damage resolution.
 ================
 */
 // FUNCTION: STBC 0x004b3710
-// PARKED: address operand order: only the first load of a triangle's corners is left, [edx + eax] where retail has [eax + edx] (triList against i * 6): two or three more distinct expressions before the loop, or one or two fewer, give it
 TriShapeInfo::TriShapeInfo( NiTriShape *shape_, NiNode *model, float damageRes )
 	: volumes( 2 ),
 	  touchedTriangles( shape_->GetShapeData()->GetTriangleCount() ),
@@ -710,8 +710,8 @@ void MetaSurfacePolygonizer::Refresh( bool force ) {
 	needsRefresh = false;
 }
 // The exit-time destructors of the two static bit arrays.
-// FUNCTION: STBC 0x004b5620 _$E428
-// FUNCTION: STBC 0x004b5630 _$E427
+// FUNCTION: STBC 0x004b5620 _$E229
+// FUNCTION: STBC 0x004b5630 _$E228
 
 /*
 ================
@@ -839,15 +839,15 @@ of this shape, as this is.
 ================
 */
 // FUNCTION: STBC 0x004b5ed0
-// DRAFT: one constructor short of retail's calls (the grid row's stepV * row, 1 unit; an own cost of 10 to 25 tuples more closes it), and the frame is 0x20 larger: retail's grid row texture shares texture1's slot with the step quotients, and edges1 shares normal0's
 bool MetaSurfacePolygonizer::SubdivideTri( unsigned short *remap0, unsigned short *remap1, unsigned short *remap2, bool inGrid,
 										  const unsigned short *triangle, unsigned short *flags, const NiPoint3 *vertices, const NiPoint2 *textures,
 										  const NiPoint3 *normals, unsigned int volumeCount, MetaVolume **volumes ) {
+	// MATCH-PENDING: R17, the bare block around the tail is shown only by the frame: it opens the edge maps' scope after the sampling loops, where edges1 shares normal0's slot
 	int corner0 = triangle[0];
-	int corner1 = triangle[1];
-	int corner2 = triangle[2];
 	const NiPoint3 &vertex0 = vertices[corner0];
+	int corner1 = triangle[1];
 	const NiPoint3 &vertex1 = vertices[corner1];
+	int corner2 = triangle[2];
 	const NiPoint3 &vertex2 = vertices[corner2];
 	NiPoint3 normal0;
 	NiPoint3 normal1;
@@ -886,19 +886,17 @@ bool MetaSurfacePolygonizer::SubdivideTri( unsigned short *remap0, unsigned shor
 		return false;
 	}
 	int count = (int)( sqrtf( longest ) / damageRes );
-	int bits = 0;
-	while ( count != 0 ) {
+	for ( int bits = 0; count != 0; bits++ ) {
 		count /= 2;
-		bits++;
 	}
 	int steps = 1 << ( bits - 1 );
-	unsigned int sampleCount = ( ( steps + 1 ) * ( steps + 1 ) + 1 + steps ) / 2;
+	int sampleCount = ( ( steps + 1 ) * ( steps + 1 ) + 1 + steps ) / 2;
 
 	// DATA: STBC 0x00983be4 _?sampleWeights@?BH@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBG0PBVNiPoint3@@PBVNiPoint2@@3IPAPAVMetaVolume@@@Z@4PAMA
 	static float *sampleWeights;
 	// DATA: STBC 0x00983be8 _?sampleWeightCapacity@?BH@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBG0PBVNiPoint3@@PBVNiPoint2@@3IPAPAVMetaVolume@@@Z@4HA
 	static int sampleWeightCapacity;
-	if ( sampleWeightCapacity < (int)sampleCount ) {
+	if ( sampleWeightCapacity < sampleCount ) {
 		delete [] sampleWeights;
 		sampleWeights = new float[sampleCount];
 		sampleWeightCapacity = sampleCount;
@@ -925,7 +923,7 @@ bool MetaSurfacePolygonizer::SubdivideTri( unsigned short *remap0, unsigned shor
 	static int sampleCapacity;
 	// DATA: STBC 0x00983bfc _?sampleClasses@?BN@??SubdivideTri@MetaSurfacePolygonizer@@IAE_NPAG00_NPBG0PBVNiPoint3@@PBVNiPoint2@@3IPAPAVMetaVolume@@@Z@4PAEA
 	static unsigned char *sampleClasses;
-	if ( sampleCapacity < (int)sampleCount ) {
+	if ( sampleCapacity < sampleCount ) {
 		delete [] sampleBuffer;
 		sampleBuffer = new unsigned char[sampleCount * 38];
 		sampleCapacity = sampleCount;
@@ -942,17 +940,17 @@ bool MetaSurfacePolygonizer::SubdivideTri( unsigned short *remap0, unsigned shor
 	NiPoint3 stepV = ( vertex2 - vertex0 ) / stepCount;
 	NiPoint2 textureStepU = ( texture1 - texture0 ) / stepCount;
 	NiPoint2 textureStepV = ( texture2 - texture0 ) / stepCount;
-	*flags = 1;
 	NiPoint3 normalStepU = ( normal1 - normal0 ) / stepCount;
 	NiPoint3 normalStepV = ( normal2 - normal0 ) / stepCount;
 	int sample = 0;
+	*flags = 1;
 	int i;
 	if ( !inGrid ) {
 		for ( i = 0; i < steps + 1; i++ ) {
 			float row = (float)i;
-			NiPoint3 point = stepV * row + vertex0;
-			NiPoint2 texture = textureStepV * row + texture0;
-			NiPoint3 normal = normalStepV * row + normal0;
+			NiPoint3 point = vertex0 + stepV * row;
+			NiPoint2 texture = texture0 + textureStepV * row;
+			NiPoint3 normal = normal0 + normalStepV * row;
 			for ( int j = 0; j < steps + 1 - i; j++, sample++ ) {
 				weights[sample] = MetaVolume::SumStrengths( point, volumeCount, volumes );
 				points[sample] = point;
@@ -977,20 +975,19 @@ bool MetaSurfacePolygonizer::SubdivideTri( unsigned short *remap0, unsigned shor
 		}
 		if ( *flags == 1 ) {
 			return false;
-		}
-		if ( *flags == 4 || *flags == 8 || *flags == 2 ) {
+		} else if ( *flags == 4 || *flags == 8 || *flags == 2 ) {
 			return false;
 		}
 	} else {
 		NiPoint3 cell = ( vertex0 - grid->GetOrigin() ) / grid->GetCellSize();
-		NiPoint3 cellStepU = stepU / grid->GetCellSize();
 		NiPoint3 cellStepV = stepV / grid->GetCellSize();
+		NiPoint3 cellStepU = stepU / grid->GetCellSize();
 		for ( i = 0; i < steps + 1; i++ ) {
 			float row = (float)i;
-			NiPoint3 point = stepV * row + vertex0;
-			NiPoint2 texture = textureStepV * row + texture0;
-			NiPoint3 normal = normalStepV * row + normal0;
-			NiPoint3 cellPoint = cellStepV * row + cell;
+			NiPoint3 point = vertex0 + stepV * row;
+			NiPoint2 texture = texture0 + textureStepV * row;
+			NiPoint3 normal = normal0 + normalStepV * row;
+			NiPoint3 cellPoint = cell + cellStepV * row;
 			for ( int j = 0; j < steps + 1 - i; j++, sample++ ) {
 				if ( !grid->IsSet( (unsigned short)cellPoint.x, (unsigned short)cellPoint.y, (unsigned short)cellPoint.z ) ) {
 					weights[sample] = damageLevel * 1.1f;
@@ -1022,49 +1019,53 @@ bool MetaSurfacePolygonizer::SubdivideTri( unsigned short *remap0, unsigned shor
 		}
 	}
 
-	// the small triangles, row by row
-	int index = 0;
-	int corner = 0;
-	for ( i = 0; i < steps + 1; i++ ) {
-		int rowLength = steps + 1 - i;
-		for ( int j = 0; j < rowLength; j++, index++ ) {
-			if ( i < steps && j < rowLength - 1 ) {
-				sampleTriangle[corner++] = index;
-				sampleTriangle[corner++] = index + 1;
-				sampleTriangle[corner++] = index + rowLength;
-				if ( j < rowLength - 2 ) {
-					sampleTriangle[corner++] = index + 1;
-					sampleTriangle[corner++] = index + 1 + rowLength;
-					sampleTriangle[corner++] = index + rowLength;
+	{
+		// the small triangles, row by row
+		int index = 0;
+		int corner = 0;
+		for ( i = 0; i < steps + 1; i++ ) {
+			int rowLength = steps + 1 - i;
+			for ( int j = 0; j < rowLength; index++, j++ ) {
+				if ( i < steps ) {
+					if ( j < rowLength - 1 ) {
+						sampleTriangle[corner++] = index;
+						sampleTriangle[corner++] = index + 1;
+						sampleTriangle[corner++] = index + rowLength;
+						if ( j < rowLength - 2 ) {
+							sampleTriangle[corner++] = index + 1;
+							sampleTriangle[corner++] = index + 1 + rowLength;
+							sampleTriangle[corner++] = index + rowLength;
+						}
+					}
 				}
 			}
 		}
-	}
 
-	unsigned short *sampleRemap0 = (unsigned short *)( sampleBuffer + sampleCount * ( sizeof( NiPoint3 ) * 2 + sizeof( NiPoint2 ) ) );
-	memset( sampleRemap0, 0xFF, sampleCount * 3 * sizeof( unsigned short ) );
-	unsigned short *sampleRemap1 = sampleRemap0 + sampleCount;
-	unsigned short *sampleRemap2 = sampleRemap1 + sampleCount;
-	sampleRemap0[0] = remap0[triangle[0]];
-	sampleRemap1[0] = remap1[triangle[0]];
-	sampleRemap2[0] = remap2[triangle[0]];
-	sampleRemap0[sampleCount - 1] = remap0[triangle[2]];
-	sampleRemap1[sampleCount - 1] = remap1[triangle[2]];
-	sampleRemap2[sampleCount - 1] = remap2[triangle[2]];
-	// BUG: the second corner's sample is the row's last, steps, not steps - 1
-	sampleRemap0[steps - 1] = remap0[triangle[1]];
-	sampleRemap1[steps - 1] = remap1[triangle[1]];
-	sampleRemap2[steps - 1] = remap2[triangle[1]];
+		unsigned short *sampleRemap0 = (unsigned short *)( sampleBuffer + sampleCount * ( sizeof( NiPoint3 ) * 2 + sizeof( NiPoint2 ) ) );
+		memset( sampleRemap0, 0xFF, sampleCount * 3 * sizeof( unsigned short ) );
+		unsigned short *sampleRemap1 = sampleRemap0 + sampleCount;
+		unsigned short *sampleRemap2 = sampleRemap1 + sampleCount;
+		sampleRemap0[0] = remap0[triangle[0]];
+		sampleRemap1[0] = remap1[triangle[0]];
+		sampleRemap2[0] = remap2[triangle[0]];
+		sampleRemap0[sampleCount - 1] = remap0[triangle[2]];
+		sampleRemap1[sampleCount - 1] = remap1[triangle[2]];
+		sampleRemap2[sampleCount - 1] = remap2[triangle[2]];
+		// BUG: the second corner's sample is the row's last, steps, not steps - 1
+		sampleRemap0[steps - 1] = remap0[triangle[1]];
+		sampleRemap1[steps - 1] = remap1[triangle[1]];
+		sampleRemap2[steps - 1] = remap2[triangle[1]];
 
-	EdgeMap edges0;
-	EdgeMap edges1;
-	EdgeMap edges2;
-	for ( unsigned short t = 0; t < triangleCount; t++ ) {
-		ProcessTri( sampleRemap0, sampleRemap1, sampleRemap2, &edges0, &edges1, &edges2, sampleTriangle, weights, points,
-					   sampleTextures, sampleNormals );
-		sampleTriangle += 3;
+		EdgeMap edges0;
+		EdgeMap edges1;
+		EdgeMap edges2;
+		for ( unsigned short t = 0; t < triangleCount; t++ ) {
+			ProcessTri( sampleRemap0, sampleRemap1, sampleRemap2, &edges0, &edges1, &edges2, sampleTriangle, weights, points,
+						   sampleTextures, sampleNormals );
+			sampleTriangle += 3;
+		}
+		return true;
 	}
-	return true;
 }
 
 /*
@@ -1075,7 +1076,7 @@ A triangle's six points: corner k at 2k, the point where the edge from
 corner k to corner k + 1 crosses the threshold at 2k + 1. Indexed by the
 bits of the corners below the threshold: which edges cross it, and the up
 to two triangles that cover the part below it (0xFFFF after the last).
-The complement's entry covers the part above.
+The complement's entry covers the part above (name invented).
 ================
 */
 // DATA: STBC 0x0088c620
@@ -1203,7 +1204,7 @@ unsigned short MetaSurfacePolygonizer::ProcessTri( unsigned short *remap0, unsig
 													EdgeMap *edges0, EdgeMap *edges1, EdgeMap *edges2,
 													const unsigned short *triangle, const float *weights, const NiPoint3 *vertices, const NiPoint2 *textures,
 													const NiPoint3 *normals ) {
-	// MATCH-PENDING: R17, exact through the invented EdgeKey (budget only: written out in place 68.1), as ProcessDamageAndHoleTri. CutEdge's level and its order are shown by retail: both weights copied by fld/fstp into frame slots (0x4B7483, 0x4B7491), the outputs' addresses taken last (0x4B74D1 to 0x4B7504)
+	// MATCH-PENDING: R17, exact through the invented EdgeKey (budget only: written out in place 58.7), as ProcessDamageAndHoleTri. CutEdge's level and its order are shown by retail: both weights copied by fld/fstp into frame slots (0x4B7483, 0x4B7491), the outputs' addresses taken last (0x4B74D1 to 0x4B7504)
 	unsigned short result = 0;
 	unsigned int below = 0;
 	if ( weights[triangle[0]] < scorchLevel ) {
@@ -1824,7 +1825,7 @@ void MetaSurfacePolygonizer::ClipToGrid( void ) {
 		goneTriangles.ClearAll();
 
 		int triangleCount = shape->GetShapeData()->GetTriangleCount();
-		// MATCH-PENDING: R17, the pointer local is shown only by the bytes (a symbol numbered before IsSet's byteIndex puts byteIndex first in the address sort: retail's [esi + eax], c2trace --addr S12); OBBRoot's collision test holds the same array through a DamageBitArray pointer of this name
+		// MATCH-PENDING: R17, the pointer local is shown only by the bytes (its address is one distinct expression more before the test, which puts IsSet's byteIndex first in the address sort: retail's [esi + eax]); OBBRoot's collision test holds the same array through a DamageBitArray pointer of this name
 		DamageBitArray *removedTriangles = &piece->removedTriangles;
 		int i;
 		for ( i = 0; i < triangleCount; triList += 3, i++ ) {

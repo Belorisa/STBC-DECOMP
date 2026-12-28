@@ -98,6 +98,9 @@ public:
 	static int				RegisterLoader();
 
 	bool					GetComputeNormals() const { return ( flags >> COMPUTE_NORMALS_POS ) & 1; }
+	// the ADAPTIVE field as SetAdaptive( int ) takes it (name invented;
+	// AnimOnly.exe 0x4DA4D0, called by SetAdaptive and IsEqual)
+	int						GetAdaptive() const { return GetField( ADAPTIVE_BITS, ADAPTIVE_POS ); }
 	unsigned char			GetLevel() const { return level; }
 	unsigned short			GetVertexCount() const { return vertexCount; }
 	NiPoint3 *				GetVertices() const { return ctrlPoint; }

@@ -49,7 +49,7 @@ public:
 
 protected:
 	char *			line;					// 0x28 owned (invented name)
-	char			unknown2C;				// 0x2C
+	char			unknown2C;				// 0x2C a flag, 0 at first; only copied, saved and loaded
 };
 
 #endif /* !__SAYLINEEVENT_H__ */

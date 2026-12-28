@@ -8,6 +8,10 @@
 
 #include <iostream>
 
+#include "NiMain.h"
+#include "NiListener.h"
+#include "NiSoundSystem.h"
+#include "NiSource.h"
 #include "CharacterClass.h"
 #include "Game.h"
 #include "ShipClass.h"
@@ -56,168 +60,164 @@
 #include "NiSkinController.h"
 #include "NiStream.h"
 #include "NiTriShape.h"
-#include "NiMain.h"
-#include "NiListener.h"
-#include "NiSoundSystem.h"
-#include "NiSource.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00666b00 _$E73
-// FUNCTION: STBC 0x00666b10 _$E72
-// FUNCTION: STBC 0x00666b20 _$E192
-// FUNCTION: STBC 0x00666b30 _$E191
-// FUNCTION: STBC 0x00666b40 _$E77
-// FUNCTION: STBC 0x00666b50 _$E76
-// FUNCTION: STBC 0x00666b60 _$E81
-// FUNCTION: STBC 0x00666b70 _$E80
-// FUNCTION: STBC 0x00666b80 _$E85
-// FUNCTION: STBC 0x00666b90 _$E84
-// FUNCTION: STBC 0x00666ba0 _$E89
-// FUNCTION: STBC 0x00666bb0 _$E88
-// FUNCTION: STBC 0x00666bc0 _$E104
-// FUNCTION: STBC 0x00666bd0 _$E103
-// FUNCTION: STBC 0x00666be0 _$E400
-// FUNCTION: STBC 0x00666bf0 _$E399
-// FUNCTION: STBC 0x00666c00 _$E382
-// FUNCTION: STBC 0x00666c10 _$E381
-// FUNCTION: STBC 0x00666c20 _$E199
-// FUNCTION: STBC 0x00666c30 _$E198
-// FUNCTION: STBC 0x00666c40 _$E391
-// FUNCTION: STBC 0x00666c50 _$E390
-// FUNCTION: STBC 0x00666c60 _$E212
-// FUNCTION: STBC 0x00666c70 _$E211
-// FUNCTION: STBC 0x00666c80 _$E404
-// FUNCTION: STBC 0x00666c90 _$E403
-// FUNCTION: STBC 0x00666ca0 _$E409
-// FUNCTION: STBC 0x00666cb0 _$E408
-// FUNCTION: STBC 0x00666cc0 _$E109
-// FUNCTION: STBC 0x00666cd0 _$E108
-// FUNCTION: STBC 0x006679b0 _$E294
-// FUNCTION: STBC 0x006679c0 _$E293
-// FUNCTION: STBC 0x00667b80 _$E113
-// FUNCTION: STBC 0x00667b90 _$E112
-// FUNCTION: STBC 0x006689e0 _$E298
-// FUNCTION: STBC 0x006689f0 _$E297
-// FUNCTION: STBC 0x00668ed0 _$E305
-// FUNCTION: STBC 0x00668ee0 _$E304
-// FUNCTION: STBC 0x00669460 _$E444
-// FUNCTION: STBC 0x00669470 _$E443
-// FUNCTION: STBC 0x00669630 _$E448
-// FUNCTION: STBC 0x00669640 _$E447
-// FUNCTION: STBC 0x00669650 _$E217
-// FUNCTION: STBC 0x00669660 _$E216
-// FUNCTION: STBC 0x00669ca0 _$E154
-// FUNCTION: STBC 0x00669cb0 _$E153
-// FUNCTION: STBC 0x0066a1e0 _$E158
-// FUNCTION: STBC 0x0066a1f0 _$E157
-// FUNCTION: STBC 0x0066a680 _$E162
-// FUNCTION: STBC 0x0066a690 _$E161
-// FUNCTION: STBC 0x0066a7d0 _$E169
-// FUNCTION: STBC 0x0066a7e0 _$E168
-// FUNCTION: STBC 0x0066aa90 _$E173
-// FUNCTION: STBC 0x0066aaa0 _$E172
-// FUNCTION: STBC 0x0066aae0 _$E179
-// FUNCTION: STBC 0x0066aaf0 _$E178
-// FUNCTION: STBC 0x0066b170 _$E430
-// FUNCTION: STBC 0x0066b180 _$E429
-// FUNCTION: STBC 0x0066b390 _$E452
-// FUNCTION: STBC 0x0066b3a0 _$E451
-// FUNCTION: STBC 0x0066b3b0 _$E456
-// FUNCTION: STBC 0x0066b3c0 _$E455
-// FUNCTION: STBC 0x0066b5f0 _$E460
-// FUNCTION: STBC 0x0066b600 _$E459
-// FUNCTION: STBC 0x0066b740 _$E464
-// FUNCTION: STBC 0x0066b750 _$E463
-// FUNCTION: STBC 0x0066b820 _$E468
-// FUNCTION: STBC 0x0066b830 _$E467
-// FUNCTION: STBC 0x0066b970 _$E472
-// FUNCTION: STBC 0x0066b980 _$E471
-// FUNCTION: STBC 0x0066bb80 _$E188
-// FUNCTION: STBC 0x0066bb90 _$E187
-// FUNCTION: STBC 0x0066bcf0 _$E476
-// FUNCTION: STBC 0x0066bd00 _$E475
-// FUNCTION: STBC 0x0066c0a0 _$E480
-// FUNCTION: STBC 0x0066c0b0 _$E479
-// FUNCTION: STBC 0x0066c1c0 _$E222
-// FUNCTION: STBC 0x0066c1d0 _$E221
-// FUNCTION: STBC 0x0066c4f0 _$E484
-// FUNCTION: STBC 0x0066c500 _$E483
-// FUNCTION: STBC 0x0066c510 _$E227
-// FUNCTION: STBC 0x0066c520 _$E226
-// FUNCTION: STBC 0x0066c7a0 _$E488
-// FUNCTION: STBC 0x0066c7b0 _$E487
-// FUNCTION: STBC 0x0066c9a0 _$E492
-// FUNCTION: STBC 0x0066c9b0 _$E491
-// FUNCTION: STBC 0x0066c9c0 _$E496
-// FUNCTION: STBC 0x0066c9d0 _$E495
-// FUNCTION: STBC 0x0066cb70 _$E500
-// FUNCTION: STBC 0x0066cb80 _$E499
-// FUNCTION: STBC 0x0066cdd0 _$E232
-// FUNCTION: STBC 0x0066cde0 _$E231
-// FUNCTION: STBC 0x0066d170 _$E504
-// FUNCTION: STBC 0x0066d180 _$E503
-// FUNCTION: STBC 0x0066d1c0 _$E508
-// FUNCTION: STBC 0x0066d1d0 _$E507
-// FUNCTION: STBC 0x0066d330 _$E512
-// FUNCTION: STBC 0x0066d340 _$E511
-// FUNCTION: STBC 0x0066d430 _$E238
-// FUNCTION: STBC 0x0066d440 _$E237
-// FUNCTION: STBC 0x0066daa0 _$E243
-// FUNCTION: STBC 0x0066dab0 _$E242
-// FUNCTION: STBC 0x0066e200 _$E253
-// FUNCTION: STBC 0x0066e210 _$E252
-// FUNCTION: STBC 0x0066eed0 _$E516
-// FUNCTION: STBC 0x0066eee0 _$E515
-// FUNCTION: STBC 0x0066eef0 _$E258
-// FUNCTION: STBC 0x0066ef00 _$E257
-// FUNCTION: STBC 0x0066ef10 _$E434
-// FUNCTION: STBC 0x0066ef20 _$E433
-// FUNCTION: STBC 0x0066ef30 _$E520
-// FUNCTION: STBC 0x0066ef40 _$E519
-// FUNCTION: STBC 0x0066ef90 _$E263
-// FUNCTION: STBC 0x0066efa0 _$E262
-// FUNCTION: STBC 0x0066efc0 _$E524
-// FUNCTION: STBC 0x0066efd0 _$E523
-// FUNCTION: STBC 0x0066efe0 _$E248
-// FUNCTION: STBC 0x0066eff0 _$E247
-// FUNCTION: STBC 0x0066f000 _$E528
-// FUNCTION: STBC 0x0066f010 _$E527
-// FUNCTION: STBC 0x0066f020 _$E532
-// FUNCTION: STBC 0x0066f030 _$E531
-// FUNCTION: STBC 0x0066f040 _$E268
-// FUNCTION: STBC 0x0066f050 _$E267
-// FUNCTION: STBC 0x0066f060 _$E273
-// FUNCTION: STBC 0x0066f070 _$E272
-// FUNCTION: STBC 0x0066f080 _$E536
-// FUNCTION: STBC 0x0066f090 _$E535
-// FUNCTION: STBC 0x0066f0a0 _$E540
-// FUNCTION: STBC 0x0066f0b0 _$E539
-// FUNCTION: STBC 0x0066f0c0 _$E544
-// FUNCTION: STBC 0x0066f0d0 _$E543
-// FUNCTION: STBC 0x0066f0e0 _$E548
-// FUNCTION: STBC 0x0066f0f0 _$E547
-// FUNCTION: STBC 0x0066f100 _$E552
-// FUNCTION: STBC 0x0066f110 _$E551
-// FUNCTION: STBC 0x0066f120 _$E556
-// FUNCTION: STBC 0x0066f130 _$E555
-// FUNCTION: STBC 0x0066f140 _$E560
-// FUNCTION: STBC 0x0066f150 _$E559
-// FUNCTION: STBC 0x0066f160 _$E564
-// FUNCTION: STBC 0x0066f170 _$E563
-// FUNCTION: STBC 0x0066f180 _$E278
-// FUNCTION: STBC 0x0066f190 _$E277
-// FUNCTION: STBC 0x0066f1a0 _$E568
-// FUNCTION: STBC 0x0066f1b0 _$E567
-// FUNCTION: STBC 0x0066f1c0 _$E283
-// FUNCTION: STBC 0x0066f1d0 _$E282
-// FUNCTION: STBC 0x0066f1e0 _$E288
-// FUNCTION: STBC 0x0066f1f0 _$E287
-// FUNCTION: STBC 0x0066f4e0 _$E572
-// FUNCTION: STBC 0x0066f4f0 _$E571
-// FUNCTION: STBC 0x0066f500 _$E577
-// FUNCTION: STBC 0x0066f510 _$E576
-// FUNCTION: STBC 0x0066f520 _$E581
-// FUNCTION: STBC 0x0066f530 _$E580
+// FUNCTION: STBC 0x00666b00 _$E68
+// FUNCTION: STBC 0x00666b10 _$E67
+// FUNCTION: STBC 0x00666b20 _$E72
+// FUNCTION: STBC 0x00666b30 _$E71
+// FUNCTION: STBC 0x00666b40 _$E76
+// FUNCTION: STBC 0x00666b50 _$E75
+// FUNCTION: STBC 0x00666b60 _$E80
+// FUNCTION: STBC 0x00666b70 _$E79
+// FUNCTION: STBC 0x00666b80 _$E84
+// FUNCTION: STBC 0x00666b90 _$E83
+// FUNCTION: STBC 0x00666ba0 _$E88
+// FUNCTION: STBC 0x00666bb0 _$E87
+// FUNCTION: STBC 0x00666bc0 _$E110
+// FUNCTION: STBC 0x00666bd0 _$E109
+// FUNCTION: STBC 0x00666be0 _$E547
+// FUNCTION: STBC 0x00666bf0 _$E546
+// FUNCTION: STBC 0x00666c00 _$E561
+// FUNCTION: STBC 0x00666c10 _$E560
+// FUNCTION: STBC 0x00666c20 _$E117
+// FUNCTION: STBC 0x00666c30 _$E116
+// FUNCTION: STBC 0x00666c40 _$E570
+// FUNCTION: STBC 0x00666c50 _$E569
+// FUNCTION: STBC 0x00666c60 _$E130
+// FUNCTION: STBC 0x00666c70 _$E129
+// FUNCTION: STBC 0x00666c80 _$E574
+// FUNCTION: STBC 0x00666c90 _$E573
+// FUNCTION: STBC 0x00666ca0 _$E579
+// FUNCTION: STBC 0x00666cb0 _$E578
+// FUNCTION: STBC 0x00666cc0 _$E135
+// FUNCTION: STBC 0x00666cd0 _$E134
+// FUNCTION: STBC 0x006679b0 _$E142
+// FUNCTION: STBC 0x006679c0 _$E141
+// FUNCTION: STBC 0x00667b80 _$E146
+// FUNCTION: STBC 0x00667b90 _$E145
+// FUNCTION: STBC 0x006689e0 _$E150
+// FUNCTION: STBC 0x006689f0 _$E149
+// FUNCTION: STBC 0x00668ed0 _$E157
+// FUNCTION: STBC 0x00668ee0 _$E156
+// FUNCTION: STBC 0x00669460 _$E167
+// FUNCTION: STBC 0x00669470 _$E166
+// FUNCTION: STBC 0x00669630 _$E171
+// FUNCTION: STBC 0x00669640 _$E170
+// FUNCTION: STBC 0x00669650 _$E176
+// FUNCTION: STBC 0x00669660 _$E175
+// FUNCTION: STBC 0x00669ca0 _$E188
+// FUNCTION: STBC 0x00669cb0 _$E187
+// FUNCTION: STBC 0x0066a1e0 _$E192
+// FUNCTION: STBC 0x0066a1f0 _$E191
+// FUNCTION: STBC 0x0066a680 _$E196
+// FUNCTION: STBC 0x0066a690 _$E195
+// FUNCTION: STBC 0x0066a7d0 _$E203
+// FUNCTION: STBC 0x0066a7e0 _$E202
+// FUNCTION: STBC 0x0066aa90 _$E207
+// FUNCTION: STBC 0x0066aaa0 _$E206
+// FUNCTION: STBC 0x0066aae0 _$E213
+// FUNCTION: STBC 0x0066aaf0 _$E212
+// FUNCTION: STBC 0x0066b170 _$E217
+// FUNCTION: STBC 0x0066b180 _$E216
+// FUNCTION: STBC 0x0066b390 _$E221
+// FUNCTION: STBC 0x0066b3a0 _$E220
+// FUNCTION: STBC 0x0066b3b0 _$E225
+// FUNCTION: STBC 0x0066b3c0 _$E224
+// FUNCTION: STBC 0x0066b5f0 _$E229
+// FUNCTION: STBC 0x0066b600 _$E228
+// FUNCTION: STBC 0x0066b740 _$E233
+// FUNCTION: STBC 0x0066b750 _$E232
+// FUNCTION: STBC 0x0066b820 _$E237
+// FUNCTION: STBC 0x0066b830 _$E236
+// FUNCTION: STBC 0x0066b970 _$E241
+// FUNCTION: STBC 0x0066b980 _$E240
+// FUNCTION: STBC 0x0066bb80 _$E245
+// FUNCTION: STBC 0x0066bb90 _$E244
+// FUNCTION: STBC 0x0066bcf0 _$E249
+// FUNCTION: STBC 0x0066bd00 _$E248
+// FUNCTION: STBC 0x0066c0a0 _$E253
+// FUNCTION: STBC 0x0066c0b0 _$E252
+// FUNCTION: STBC 0x0066c1c0 _$E258
+// FUNCTION: STBC 0x0066c1d0 _$E257
+// FUNCTION: STBC 0x0066c4f0 _$E262
+// FUNCTION: STBC 0x0066c500 _$E261
+// FUNCTION: STBC 0x0066c510 _$E267
+// FUNCTION: STBC 0x0066c520 _$E266
+// FUNCTION: STBC 0x0066c7a0 _$E271
+// FUNCTION: STBC 0x0066c7b0 _$E270
+// FUNCTION: STBC 0x0066c9a0 _$E275
+// FUNCTION: STBC 0x0066c9b0 _$E274
+// FUNCTION: STBC 0x0066c9c0 _$E279
+// FUNCTION: STBC 0x0066c9d0 _$E278
+// FUNCTION: STBC 0x0066cb70 _$E283
+// FUNCTION: STBC 0x0066cb80 _$E282
+// FUNCTION: STBC 0x0066cdd0 _$E288
+// FUNCTION: STBC 0x0066cde0 _$E287
+// FUNCTION: STBC 0x0066d170 _$E292
+// FUNCTION: STBC 0x0066d180 _$E291
+// FUNCTION: STBC 0x0066d1c0 _$E296
+// FUNCTION: STBC 0x0066d1d0 _$E295
+// FUNCTION: STBC 0x0066d330 _$E300
+// FUNCTION: STBC 0x0066d340 _$E299
+// FUNCTION: STBC 0x0066d430 _$E306
+// FUNCTION: STBC 0x0066d440 _$E305
+// FUNCTION: STBC 0x0066daa0 _$E311
+// FUNCTION: STBC 0x0066dab0 _$E310
+// FUNCTION: STBC 0x0066e200 _$E316
+// FUNCTION: STBC 0x0066e210 _$E315
+// FUNCTION: STBC 0x0066eed0 _$E320
+// FUNCTION: STBC 0x0066eee0 _$E319
+// FUNCTION: STBC 0x0066eef0 _$E325
+// FUNCTION: STBC 0x0066ef00 _$E324
+// FUNCTION: STBC 0x0066ef10 _$E329
+// FUNCTION: STBC 0x0066ef20 _$E328
+// FUNCTION: STBC 0x0066ef30 _$E333
+// FUNCTION: STBC 0x0066ef40 _$E332
+// FUNCTION: STBC 0x0066ef90 _$E338
+// FUNCTION: STBC 0x0066efa0 _$E337
+// FUNCTION: STBC 0x0066efc0 _$E342
+// FUNCTION: STBC 0x0066efd0 _$E341
+// FUNCTION: STBC 0x0066efe0 _$E347
+// FUNCTION: STBC 0x0066eff0 _$E346
+// FUNCTION: STBC 0x0066f000 _$E351
+// FUNCTION: STBC 0x0066f010 _$E350
+// FUNCTION: STBC 0x0066f020 _$E355
+// FUNCTION: STBC 0x0066f030 _$E354
+// FUNCTION: STBC 0x0066f040 _$E360
+// FUNCTION: STBC 0x0066f050 _$E359
+// FUNCTION: STBC 0x0066f060 _$E365
+// FUNCTION: STBC 0x0066f070 _$E364
+// FUNCTION: STBC 0x0066f080 _$E369
+// FUNCTION: STBC 0x0066f090 _$E368
+// FUNCTION: STBC 0x0066f0a0 _$E373
+// FUNCTION: STBC 0x0066f0b0 _$E372
+// FUNCTION: STBC 0x0066f0c0 _$E377
+// FUNCTION: STBC 0x0066f0d0 _$E376
+// FUNCTION: STBC 0x0066f0e0 _$E381
+// FUNCTION: STBC 0x0066f0f0 _$E380
+// FUNCTION: STBC 0x0066f100 _$E385
+// FUNCTION: STBC 0x0066f110 _$E384
+// FUNCTION: STBC 0x0066f120 _$E389
+// FUNCTION: STBC 0x0066f130 _$E388
+// FUNCTION: STBC 0x0066f140 _$E393
+// FUNCTION: STBC 0x0066f150 _$E392
+// FUNCTION: STBC 0x0066f160 _$E397
+// FUNCTION: STBC 0x0066f170 _$E396
+// FUNCTION: STBC 0x0066f180 _$E402
+// FUNCTION: STBC 0x0066f190 _$E401
+// FUNCTION: STBC 0x0066f1a0 _$E406
+// FUNCTION: STBC 0x0066f1b0 _$E405
+// FUNCTION: STBC 0x0066f1c0 _$E411
+// FUNCTION: STBC 0x0066f1d0 _$E410
+// FUNCTION: STBC 0x0066f1e0 _$E416
+// FUNCTION: STBC 0x0066f1f0 _$E415
+// FUNCTION: STBC 0x0066f4e0 _$E420
+// FUNCTION: STBC 0x0066f4f0 _$E419
+// FUNCTION: STBC 0x0066f500 _$E425
+// FUNCTION: STBC 0x0066f510 _$E424
+// FUNCTION: STBC 0x0066f520 _$E429
+// FUNCTION: STBC 0x0066f530 _$E428
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00666a80 _$E32
@@ -228,13 +228,13 @@
 // FUNCTION: STBC 0x00666ad0 _$E35
 // FUNCTION: STBC 0x00666ae0 _$E37
 // FUNCTION: STBC 0x00666af0 _$E36
-// FUNCTION: STBC 0x0066f790 _$E597
-// FUNCTION: STBC 0x0066f7b0 _$E596
+// FUNCTION: STBC 0x0066f790 _$E612
+// FUNCTION: STBC 0x0066f7b0 _$E611
 
 // The class handler table's construction and its destruction at exit.
-// FUNCTION: STBC 0x00666ce0 _$E587
-// FUNCTION: STBC 0x00666cf0 _$E583
-// FUNCTION: STBC 0x00666d00 _$E586
+// FUNCTION: STBC 0x00666ce0 _$E602
+// FUNCTION: STBC 0x00666cf0 _$E598
+// FUNCTION: STBC 0x00666d00 _$E601
 // DATA: STBC 0x00991ba0
 TGEventHandlerTable CharacterClass::classHandlers;
 
@@ -1020,11 +1020,11 @@ void CharacterClass::FitHeadObject( TGAnimNode *body, NiAVObject *head ) {
 		}
 	}
 
-	if ( head && head->IsKindOf( &NiNode::rtti ) ) {
+	if ( NiIsKindOf( NiNode, head ) ) {
 		NiNode *node = (NiNode *)head;
 		for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
 			NiAVObject *child = node->GetAt( i );
-			if ( child && child->IsKindOf( &NiAVObject::rtti ) )
+			if ( NiIsKindOf( NiAVObject, child ) )
 				FitHeadObject( body, child );
 		}
 	}
@@ -1152,7 +1152,7 @@ void CharacterClass::StartAnimation( CharacterAnimation *animation ) {
 		if ( animation->type == CAT_TURN ) {
 			turnTowardsLocation = new char[strlen( animation->name ) + 1];
 			strcpy( turnTowardsLocation, animation->name );
-			if ( IsStateSet( CS_GLANCING ) ) {
+			if ( IsGlancing() ) {
 				if ( glanceAtLocation != NULL ) {
 					delete glanceAtLocation;
 				}
@@ -1244,7 +1244,7 @@ void CharacterClass::PlayNextAnimation( void ) {
 				}
 			}
 			currentAnimation = animation;
-			if ( currentToolTipOwner == this && IsStateSet( CS_UI_DISABLED ) ) {
+			if ( currentToolTipOwner == this && IsUIDisabled() ) {
 				PyEmbed::CallFunction( "BridgeHandlers", "DropCharacterToolTips", NULL, NULL, NULL, NULL );
 			}
 		}
@@ -1381,13 +1381,13 @@ void CharacterClass::Update( float time ) {
 			overlayManager->SetOverlaysEnabled( false );
 		}
 	}
-	if ( !animating && !hasQueued && !IsStateSet( CS_TURNED ) && !IsStateSet( CS_GLANCING ) && ( facing || wasActive ) ) {
+	if ( !animating && !hasQueued && !IsTurned() && !IsGlancing() && ( facing || wasActive ) ) {
 		randomAnimationDelay -= elapsed;
 		if ( active ) {
 			randomAnimationDelay -= elapsed;
 		}
 		if ( randomAnimationDelay <= 0.0f ) {
-			if ( !speakingQueue->IsReadyToSpeak() && !IsStateSet( CS_TURNED ) && !IsStateSet( CS_GLANCING ) && !IsAnimating()
+			if ( !speakingQueue->IsReadyToSpeak() && !IsTurned() && !IsGlancing() && !IsAnimating()
 				&& ( randomAnimationEnabled || wasActive ) && ( facing || wasActive ) ) {
 				TGSequence *sequence = CreateRandomAnimation();
 				if ( sequence != NULL ) {
@@ -1509,7 +1509,7 @@ interface is disabled or the box is already the shown one.
 */
 // FUNCTION: STBC 0x0066a080
 void CharacterClass::ToolTip( void ) {
-	if ( statusBox == NULL || IsStateSet( CS_UI_DISABLED ) || currentToolTipOwner == this ) {
+	if ( statusBox == NULL || IsUIDisabled() || currentToolTipOwner == this ) {
 		return;
 	}
 	TGSequence *sequence = new TGSequence;
@@ -1700,7 +1700,7 @@ CharacterClass::SetInitiative
 void CharacterClass::SetInitiative( bool initiative ) {
 	if ( initiative ) {
 		SetFlags( CS_INITIATIVE );
-	} else if ( IsStateSet( CS_INITIATIVE ) ) {
+	} else if ( IsInitiativeOn() ) {
 		ClearFlags( CS_INITIATIVE );
 	}
 }
@@ -2132,14 +2132,14 @@ bool CharacterClass::SetLocation( char *location_ ) {
 		delete turnTowardsLocation;
 	}
 	turnTowardsLocation = NULL;
-	if ( IsStateSet( CS_TURNED ) ) {
+	if ( IsTurned() ) {
 		ClearFlags( CS_TURNED );
 	}
 	if ( glanceAtLocation != NULL ) {
 		delete glanceAtLocation;
 	}
 	glanceAtLocation = NULL;
-	if ( IsStateSet( CS_GLANCING ) ) {
+	if ( IsGlancing() ) {
 		ClearFlags( CS_GLANCING );
 	}
 
@@ -2190,9 +2190,7 @@ bool CharacterClass::MoveTo( char *destination, TGEvent *event ) {
 		action->AddCompletedEvent( event );
 	}
 	SetCurrentAnimation( action, CAT_NON_INTERRUPTABLE, CS_UI_DISABLED );
-	if ( node != NULL ) {
-		node->SetAppCulled( false );
-	}
+	SetHidden( false );
 	return true;
 }
 
@@ -2380,7 +2378,7 @@ breathing animation, else the plain one.
 */
 // FUNCTION: STBC 0x0066bd10
 bool CharacterClass::Breathe( TGEvent *event ) {
-	if ( IsAnimating() || !queuedAnimations.IsEmpty() || IsStateSet( CS_TURNED ) || IsStateSet( CS_GLANCING ) ) {
+	if ( IsAnimating() || !queuedAnimations.IsEmpty() || IsTurned() || IsGlancing() ) {
 		return false;
 	}
 	char animationName[256];
@@ -2545,7 +2543,7 @@ void CharacterClass::SetFlags( int flags_ ) {
 		if ( !IsStateSet( flags_ ) ) {
 			flags |= flags_;
 		}
-		if ( IsStateSet( CS_UI_DISABLED ) && IsMenuUp() ) {
+		if ( IsUIDisabled() && IsMenuUp() ) {
 			MenuDown();
 		}
 	}
@@ -2891,7 +2889,7 @@ TGSequence *CharacterClass::CreateRandomAnimation( void ) {
 				break;
 			}
 		}
-	} else if ( IsStateSet( CS_STANDING ) ) {
+	} else if ( IsStanding() ) {
 		if ( standingRandomWeight > 0 ) {
 			int choice = g_kSystemWrapper.GetRandomNumber( standingRandomWeight );
 			int count = standingRandomAnimations.GetSize();
@@ -2944,7 +2942,7 @@ cannot be opened.
 */
 // FUNCTION: STBC 0x0066cdf0
 bool CharacterClass::MenuUp( void ) {
-	if ( menu == NULL || IsStateSet( CS_UI_DISABLED ) || IsHidden() || !menuEnabled || !( menu->GetFlags() & TGUIO_ENABLED ) ) {
+	if ( menu == NULL || IsUIDisabled() || IsHidden() || !menuEnabled || !( menu->GetFlags() & TGUIO_ENABLED ) ) {
 		return false;
 	}
 	TGBoolEvent *event = new TGBoolEvent;
@@ -3175,7 +3173,7 @@ void CharacterClass::MenuEventHandler( TGEvent *event ) {
 		if ( !( GetMenu()->GetFlags() & TGUIO_ENABLED ) ) {
 			return;
 		}
-		if ( IsStateSet( CS_UI_DISABLED ) ) {
+		if ( IsUIDisabled() ) {
 			return;
 		}
 	}
@@ -3261,7 +3259,7 @@ void VisitTextureProperties( NiObject *object ) {
 		NiNode *node = (NiNode *)object;
 		for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
 			NiAVObject *child = node->GetAt( i );
-			if ( child != NULL && child->IsKindOf( &NiAVObject::rtti ) ) {
+			if ( NiIsKindOf( NiAVObject, child ) ) {
 				VisitTextureProperties( child );
 			}
 		}
@@ -3303,7 +3301,7 @@ NiBone *CharacterClass::FindBone( NiAVObject *object ) {
 	if ( node != NULL ) {
 		for ( unsigned int i = 0; i < node->GetArrayCount(); i++ ) {
 			NiAVObject *child = node->GetAt( i );
-			if ( child != NULL && child->IsKindOf( &NiAVObject::rtti ) ) {
+			if ( NiIsKindOf( NiAVObject, child ) ) {
 				NiBone *bone = FindBone( child );
 				if ( bone != NULL ) {
 					return bone;
@@ -3516,7 +3514,7 @@ bool CharacterClass::UnSerialize( TGStream *stream ) {
 	gender = stream->ReadLong();
 	flags = stream->ReadLong();
 	audioMode = stream->ReadLong();
-	speakingQueue = (CharacterSpeakingQueue *)TGObject::LoadObject( stream, 0 );
+	speakingQueue = (CharacterSpeakingQueue *)TGObject::UnSerializeObject( stream, 0 );
 	if ( speakingQueue == NULL ) {
 		return false;
 	}
@@ -3639,7 +3637,7 @@ bool CharacterClass::UnSerialize( TGStream *stream ) {
 
 	statusBox = (TGPane *)stream->ReadID();
 	if ( statusBox != NULL && stream->ReadBool() ) {
-		TGObject::LoadObject( stream, 0 );
+		TGObject::UnSerializeObject( stream, 0 );
 	}
 	for ( i = 0; i < MAX_STATUS_INDEX; i++ ) {
 		long statusID = stream->ReadID();

@@ -5,24 +5,24 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00810d60 _$E82
+// FUNCTION: STBC 0x00810d60 _$E98
 // FUNCTION: STBC 0x00810d80 _$E17
 // FUNCTION: STBC 0x00810da0 _$E15
 // FUNCTION: STBC 0x00810db0 _$E23
 // FUNCTION: STBC 0x00810dd0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00810e30 _$E58
+// FUNCTION: STBC 0x00810e30 _$E74
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00810de0 _$E37
-// FUNCTION: STBC 0x00810df0 _$E41
-// FUNCTION: STBC 0x00810e00 _$E45
-// FUNCTION: STBC 0x00810e10 _$E49
-// FUNCTION: STBC 0x00810e20 _$E53
+// FUNCTION: STBC 0x00810de0 _$E53
+// FUNCTION: STBC 0x00810df0 _$E57
+// FUNCTION: STBC 0x00810e00 _$E61
+// FUNCTION: STBC 0x00810e10 _$E65
+// FUNCTION: STBC 0x00810e20 _$E69
 
-// FUNCTION: STBC 0x00810720 _$E64
-// FUNCTION: STBC 0x00810740 _$E61
+// FUNCTION: STBC 0x00810720 _$E80
+// FUNCTION: STBC 0x00810740 _$E77
 // DATA: STBC 0x9A27A8 ?rtti@NiWireframeProperty@@2VNiRTTI@@B
 const NiRTTI NiWireframeProperty::rtti( "NiWireframeProperty", &NiProperty::rtti );
 
@@ -34,8 +34,8 @@ NiWireframeProperty::RegisterLoader
 // FUNCTION: STBC 0x810760 ?RegisterLoader@NiWireframeProperty@@SAHXZ
 NiImplementRegister( NiWireframeProperty )
 
-// FUNCTION: STBC 0x008108b0 _$E70
-// FUNCTION: STBC 0x008108d0 _$E67
+// FUNCTION: STBC 0x008108b0 _$E86
+// FUNCTION: STBC 0x008108d0 _$E83
 // DATA: STBC 0x9A27A4
 NiPointer<NiWireframeProperty> NiWireframeProperty::defaultProperty;
 
@@ -56,8 +56,8 @@ public:
 	~_NiWireframePropertyInit() { NiWireframeProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x00810910 _$E75
-// FUNCTION: STBC 0x008109d0 _$E73
+// FUNCTION: STBC 0x00810910 _$E91
+// FUNCTION: STBC 0x008109d0 _$E89
 static _NiWireframePropertyInit init;
 
 /*

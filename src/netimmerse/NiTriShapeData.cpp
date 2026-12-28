@@ -7,20 +7,20 @@
 #include "NiTriShapeData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f1da0 _$E79
+// FUNCTION: STBC 0x007f1da0 _$E95
 // FUNCTION: STBC 0x007f1dc0 _$E17
 // FUNCTION: STBC 0x007f1de0 _$E15
 // FUNCTION: STBC 0x007f1df0 _$E23
 // FUNCTION: STBC 0x007f1e10 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f1e20 _$E48
-// FUNCTION: STBC 0x007f1e30 _$E56
-// FUNCTION: STBC 0x007f1e40 _$E60
-// FUNCTION: STBC 0x007f1e80 _$E64
+// FUNCTION: STBC 0x007f1e20 _$E64
+// FUNCTION: STBC 0x007f1e30 _$E72
+// FUNCTION: STBC 0x007f1e40 _$E76
+// FUNCTION: STBC 0x007f1e80 _$E80
 
-// FUNCTION: STBC 0x007f1270 _$E70
-// FUNCTION: STBC 0x007f1290 _$E67
+// FUNCTION: STBC 0x007f1270 _$E86
+// FUNCTION: STBC 0x007f1290 _$E83
 // DATA: STBC 0x9A1B40 ?rtti@NiTriShapeData@@2VNiRTTI@@B
 const NiRTTI NiTriShapeData::rtti( "NiTriShapeData", &NiTriBasedGeomData::rtti );
 
@@ -145,6 +145,7 @@ void NiTriShapeData::LetVerticesShareNormal( unsigned short index0, unsigned sho
 	unsigned short *array1 = sharedNormals[index1].GetArray();
 	for ( i = 0; i < maxCount1; i++ ) {
 		if ( array1[i] == index0 ) {
+			assert( 0 );
 			delete [] result;
 			return;
 		}
@@ -153,6 +154,7 @@ void NiTriShapeData::LetVerticesShareNormal( unsigned short index0, unsigned sho
 
 	result[count++] = index0;
 	result[count++] = index1;
+	assert( count == maxCount0 + maxCount1 + 2 );
 
 	// each member shares with the others
 	for ( i = 0; i < count; i++ ) {
@@ -164,6 +166,7 @@ void NiTriShapeData::LetVerticesShareNormal( unsigned short index0, unsigned sho
 				newArray[newCount++] = result[j];
 			}
 		}
+		assert( newCount == count - 1 );
 		sharedNormals[index].SetArray( newCount, newArray );
 	}
 

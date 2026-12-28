@@ -25,9 +25,9 @@
 
 #include "NiObject.h"
 #include "NiStream.h"
+#include "NiRotKey.h"
 #include "NiPosKey.h"
 #include "NiFloatKey.h"
-#include "NiRotKey.h"
 #include "NiStreamMacros.h"
 
 // FUNCTION: STBC 0x00792AA0 ??_GNiKeyframeData@@UAEPAXI@Z

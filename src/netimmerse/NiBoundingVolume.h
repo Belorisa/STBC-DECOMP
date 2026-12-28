@@ -34,8 +34,7 @@ class NiStream;
 
 class NiBoundingVolume {
 public:
-	// TODO identity: slot 0 is presumed to be LoadBinary, the empty
-	// function (0x822130) beside the base SaveBinary
+	// empty (0x822130; DamageTool.exe 0x472680, beside SaveBinary)
 	virtual void				LoadBinary( NiStream &stream );
 	virtual void				SaveBinary( NiStream &stream );
 	virtual						~NiBoundingVolume() {}

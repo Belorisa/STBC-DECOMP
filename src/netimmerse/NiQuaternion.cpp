@@ -11,14 +11,14 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x008165d0 _$E49
+// FUNCTION: STBC 0x008165d0 _$E65
 // FUNCTION: STBC 0x008165f0 _$E17
 // FUNCTION: STBC 0x00816610 _$E15
 // FUNCTION: STBC 0x00816620 _$E23
 // FUNCTION: STBC 0x00816640 _$E21
 
 // DATA: STBC 0x9A2950 ?IDENTITY@NiQuaternion@@2V1@B
-// FUNCTION: STBC 0x008158f0 _$E42
+// FUNCTION: STBC 0x008158f0 _$E58
 const NiQuaternion NiQuaternion::IDENTITY( 1.0f, 0.0f, 0.0f, 0.0f );
 
 // DATA: STBC 0x89A748 ?epsilon@NiQuaternion@@2MB
@@ -46,12 +46,7 @@ The rotation by angle about the unit axis.
 */
 // FUNCTION: STBC 0x815940 ??0NiQuaternion@@QAE@MABVNiPoint3@@@Z
 NiQuaternion::NiQuaternion( float angle, const NiPoint3 &axis ) {
-	float halfAngle = angle * 0.5f;
-	float sn = (float)sin( halfAngle );
-	w = (float)cos( halfAngle );
-	x = sn * axis.x;
-	y = sn * axis.y;
-	z = sn * axis.z;
+	FromAngleAxis( angle, axis );
 }
 
 /*
@@ -123,13 +118,8 @@ sine is too small to divide by and the axis is taken as it is.
 // FUNCTION: STBC 0x815AD0
 NiQuaternion NiQuaternion::Log( const NiQuaternion &q ) {
 	float angle = NiACos( q.w );
-	float sn = (float)sin( angle );
-	float coeff;
-	if ( fabsf( sn ) < epsilon ) {
-		coeff = 1.0f;
-	} else {
-		coeff = angle / sn;
-	}
+	float sn = NiSin( angle );
+	float coeff = NiAbs( sn ) < epsilon ? 1.0f : angle / sn;
 	return NiQuaternion( 0.0f, coeff * q.x, coeff * q.y, coeff * q.z );
 }
 
@@ -142,14 +132,15 @@ Answers p itself when the two are too close for the sine to divide by.
 */
 // FUNCTION: STBC 0x815B80
 NiQuaternion NiQuaternion::Slerp( float t, const NiQuaternion &p, const NiQuaternion &q ) {
-	float angle = NiACos( Dot( p, q ) );
-	float sn = (float)sin( angle );
+	float dot = Dot( p, q );
+	float angle = NiACos( dot );
+	float sn = NiSin( angle );
 	if ( sn < epsilon ) {
 		return p;
 	}
 	float invSn = 1.0f / sn;
-	float coeff0 = (float)sin( ( 1.0f - t ) * angle ) * invSn;
-	float coeff1 = (float)sin( t * angle ) * invSn;
+	float coeff0 = NiSin( ( 1.0f - t ) * angle ) * invSn;
+	float coeff1 = NiSin( t * angle ) * invSn;
 	return coeff0 * p + coeff1 * q;
 }
 
@@ -188,8 +179,8 @@ NiQuaternion::FromAngleAxis
 // FUNCTION: STBC 0x8161A0
 void NiQuaternion::FromAngleAxis( float angle, const NiPoint3 &axis ) {
 	float halfAngle = angle * 0.5f;
-	float sn = (float)sin( halfAngle );
-	w = (float)cos( halfAngle );
+	float sn = NiSin( halfAngle );
+	w = NiCos( halfAngle );
 	x = sn * axis.x;
 	y = sn * axis.y;
 	z = sn * axis.z;
@@ -239,15 +230,9 @@ void NiQuaternion::ToRotation( NiMatrix3 &rot ) const {
 	float tyz = tz * y;
 	float tzz = tz * z;
 
-	rot.SetEntry( 0, 0, 1.0f - ( tyy + tzz ) );
-	rot.SetEntry( 1, 0, txy + twz );
-	rot.SetEntry( 2, 0, txz - twy );
-	rot.SetEntry( 0, 1, txy - twz );
-	rot.SetEntry( 1, 1, 1.0f - ( txx + tzz ) );
-	rot.SetEntry( 2, 1, tyz + twx );
-	rot.SetEntry( 0, 2, txz + twy );
-	rot.SetEntry( 1, 2, tyz - twx );
-	rot.SetEntry( 2, 2, 1.0f - ( txx + tyy ) );
+	rot.SetCol( 0, 1.0f - ( tyy + tzz ), txy + twz, txz - twy );
+	rot.SetCol( 1, txy - twz, 1.0f - ( txx + tzz ), tyz + twx );
+	rot.SetCol( 2, txz + twy, tyz - twx, 1.0f - ( txx + tyy ) );
 }
 
 /*
@@ -264,7 +249,7 @@ void NiQuaternion::FromRotation( const NiMatrix3 &rot ) {
 	float root;
 
 	if ( trace > 0.0f ) {
-		root = sqrtf( trace + 1.0f );
+		root = NiSqrt( trace + 1.0f );
 		w = 0.5f * root;
 		root = 0.5f / root;
 		x = ( rot.GetEntry( 2, 1 ) - rot.GetEntry( 1, 2 ) ) * root;
@@ -282,7 +267,7 @@ void NiQuaternion::FromRotation( const NiMatrix3 &rot ) {
 		int j = next[i];
 		int k = next[j];
 
-		root = sqrtf( rot.GetEntry( i, i ) - rot.GetEntry( j, j ) - rot.GetEntry( k, k ) + 1.0f );
+		root = NiSqrt( rot.GetEntry( i, i ) - rot.GetEntry( j, j ) - rot.GetEntry( k, k ) + 1.0f );
 		float *quat[3] = { &x, &y, &z };
 		*quat[i] = 0.5f * root;
 		root = 0.5f / root;

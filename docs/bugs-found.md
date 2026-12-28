@@ -12,7 +12,7 @@ kinds, and the difference matters:
 ## Why our mistakes can slip past the byte check
 
 A function counts as matched only when it compiles to exactly the original bytes, so a matched function can't hide a
-mistake. But about 380 functions are not matched yet: their source is written and compiles to *almost* the original
+mistake. But a few functions (28 on 2026-12-28) are not matched yet: their source is written and compiles to *almost* the original
 code. "Almost" usually means the compiler made a different choice (a register, an order), but sometimes it means the
 source really says something different. The byte check can't tell those two apart, so two other checks look for
 behaviour:
@@ -56,8 +56,8 @@ an order, a sign. That is exactly the kind of difference a reader would never no
 The last row is a lesson of its own: changes made only to get closer to the original bytes can quietly change
 behaviour. The behaviour checker now runs after every round of work.
 
-Of the 379 functions still not matched, 314 behave like the original under the checker. Most of the rest are
-differences the checker can't settle on its own, not known mistakes.
+On 2026-12-28 the checker found no difference in any of the 28 functions still not matched. Its trials reached less
+than a third of the code in four of them, so for those it says little.
 
 ## Our mistakes, found by playing the rebuilt game
 
@@ -100,7 +100,7 @@ These are described in full, with how to reproduce them, in [original-bugs.md](o
 
 While rebuilding the code we found many smaller defects, too small to notice in play or harmless in practice. Each one
 is kept exactly as the original has it and marked in the source with a comment starting `// BUG:`, so anyone can find
-them with a search. There are 361 such notes in 184 files. About 66 of them mark code that is merely redundant (the
+them with a search. There are 398 such notes in 201 files. 68 of them mark code that is merely redundant (the
 original does the same thing twice); the rest are real defects, for example:
 
 - memory that is never freed on an error path (a directory listing, a dialogue line, a copied key);

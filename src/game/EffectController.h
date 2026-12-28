@@ -25,9 +25,7 @@
 #ifndef __EFFECTCONTROLLER_H__
 #define __EFFECTCONTROLLER_H__
 
-#include "NiTimeController.h"
-#include "NiLinColorKey.h"
-#include "NiLinFloatKey.h"
+#include "NiAnimation.h"	// every retail unit that includes this header registers its whole list
 #include "KeyArray.h"
 
 class NiAVObject;

@@ -202,8 +202,8 @@ public:
 								PopScreenPolyTransform();
 							}
 
-	// TODO identity: draws a cluster-sorted object with its own properties
-	// and effects (0x7E2FD0); NiCamera's 0x7E8B90 calls it
+	// draws a cluster-sorted object with its own properties and effects
+	// (0x7E2FD0; DamageTool.exe's name); NiCamera's 0x7E8B90 calls it
 	void					DrawDrawable( NiCamera *camera, NiDrawableItem *object );
 
 protected:

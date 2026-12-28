@@ -61,11 +61,6 @@ public:
 	virtual int				Type() { return TEXTURE_MODE; }
 	static int				GetType() { return TEXTURE_MODE; }
 
-	// the property's type number (Type, and GetType for the class)
-	enum {
-		TEXTURE_MODE		= 5
-	};
-
 	// how the texture combines with the surface colour, as the viewer
 	// strings name the values
 	enum ApplyMode {
@@ -132,7 +127,7 @@ public:
 protected:
 	void					CopyMembers( NiTextureModeProperty *dest );
 
-	short					l;				// TODO identity: mipmap level-of-detail values ("m_sL", "m_sK")
+	short					l;				// the PS2 mipmap level selection's L and K ("m_sL", "m_sK"; Gamebryo 1.2.2's NiTexturingProperty.h: "PS2 ONLY: mip-map LOD selection parameters")
 	short					k;
 
 	// the fields of the flags

@@ -8,51 +8,51 @@
 
 #include <iostream>
 
-#include "NiBinaryVoxelData.h"
+// retail's registration run has only these engine classes, in this order: no NiMain.h
 #include "NiBinaryVoxelExtraData.h"
+#include "NiBinaryVoxelData.h"
 #include "NiStream.h"
-#include "NiNode.h"
 #include "NiLines.h"
-#include "NiMaterialProperty.h"
+#include "NiNode.h"
 #include "NiAlphaProperty.h"
+#include "NiMaterialProperty.h"
 #include "NiVertexColorProperty.h"
-#include "NiMain.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004abeb0 _$E52
-// FUNCTION: STBC 0x004abec0 _$E51
-// FUNCTION: STBC 0x004ac1e0 _$E65
-// FUNCTION: STBC 0x004ac1f0 _$E64
-// FUNCTION: STBC 0x004ac530 _$E61
-// FUNCTION: STBC 0x004ac540 _$E60
-// FUNCTION: STBC 0x004ac580 _$E69
-// FUNCTION: STBC 0x004ac590 _$E68
-// FUNCTION: STBC 0x004ac5a0 _$E73
-// FUNCTION: STBC 0x004ac5b0 _$E72
-// FUNCTION: STBC 0x004ac5c0 _$E77
-// FUNCTION: STBC 0x004ac5d0 _$E76
-// FUNCTION: STBC 0x004ac5e0 _$E81
-// FUNCTION: STBC 0x004ac5f0 _$E80
-// FUNCTION: STBC 0x004ac600 _$E98
-// FUNCTION: STBC 0x004ac610 _$E97
-// FUNCTION: STBC 0x004ac620 _$E120
-// FUNCTION: STBC 0x004ac630 _$E119
-// FUNCTION: STBC 0x004ac640 _$E124
-// FUNCTION: STBC 0x004ac650 _$E123
-// FUNCTION: STBC 0x004ac750 _$E128
-// FUNCTION: STBC 0x004ac760 _$E127
-// FUNCTION: STBC 0x004ac770 _$E132
-// FUNCTION: STBC 0x004ac780 _$E131
-// FUNCTION: STBC 0x004ac790 _$E103
-// FUNCTION: STBC 0x004ac7a0 _$E102
-// FUNCTION: STBC 0x004ac7b0 _$E107
-// FUNCTION: STBC 0x004ac7c0 _$E106
-// FUNCTION: STBC 0x004ac7d0 _$E143
-// FUNCTION: STBC 0x004ac7e0 _$E142
-// FUNCTION: STBC 0x004ac7f0 _$E138
-// FUNCTION: STBC 0x004ac800 _$E137
-// FUNCTION: STBC 0x004ac810 _$E148
-// FUNCTION: STBC 0x004ac820 _$E147
+// FUNCTION: STBC 0x004abeb0 _$E68
+// FUNCTION: STBC 0x004abec0 _$E67
+// FUNCTION: STBC 0x004ac1e0 _$E72
+// FUNCTION: STBC 0x004ac1f0 _$E71
+// FUNCTION: STBC 0x004ac530 _$E81
+// FUNCTION: STBC 0x004ac540 _$E80
+// FUNCTION: STBC 0x004ac580 _$E85
+// FUNCTION: STBC 0x004ac590 _$E84
+// FUNCTION: STBC 0x004ac5a0 _$E89
+// FUNCTION: STBC 0x004ac5b0 _$E88
+// FUNCTION: STBC 0x004ac5c0 _$E93
+// FUNCTION: STBC 0x004ac5d0 _$E92
+// FUNCTION: STBC 0x004ac5e0 _$E97
+// FUNCTION: STBC 0x004ac5f0 _$E96
+// FUNCTION: STBC 0x004ac600 _$E114
+// FUNCTION: STBC 0x004ac610 _$E113
+// FUNCTION: STBC 0x004ac620 _$E127
+// FUNCTION: STBC 0x004ac630 _$E126
+// FUNCTION: STBC 0x004ac640 _$E131
+// FUNCTION: STBC 0x004ac650 _$E130
+// FUNCTION: STBC 0x004ac750 _$E135
+// FUNCTION: STBC 0x004ac760 _$E134
+// FUNCTION: STBC 0x004ac770 _$E139
+// FUNCTION: STBC 0x004ac780 _$E138
+// FUNCTION: STBC 0x004ac790 _$E144
+// FUNCTION: STBC 0x004ac7a0 _$E143
+// FUNCTION: STBC 0x004ac7b0 _$E148
+// FUNCTION: STBC 0x004ac7c0 _$E147
+// FUNCTION: STBC 0x004ac7d0 _$E153
+// FUNCTION: STBC 0x004ac7e0 _$E152
+// FUNCTION: STBC 0x004ac7f0 _$E159
+// FUNCTION: STBC 0x004ac800 _$E158
+// FUNCTION: STBC 0x004ac810 _$E164
+// FUNCTION: STBC 0x004ac820 _$E163
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004aa770 _$E32
@@ -64,18 +64,18 @@
 // FUNCTION: STBC 0x004aa7d0 _$E37
 // FUNCTION: STBC 0x004aa7e0 _$E36
 // and the locale facet id's pair that <iostream> brings
-// FUNCTION: STBC 0x004ac720 _$E435
-// FUNCTION: STBC 0x004ac740 _$E434
+// FUNCTION: STBC 0x004ac720 _$E190
+// FUNCTION: STBC 0x004ac740 _$E189
 
 // The initialisers and exit-time destructors of the two classes' NiRTTI.
-// FUNCTION: STBC 0x004a7a80 _$E414
-// FUNCTION: STBC 0x004a7a90 _$E410
-// FUNCTION: STBC 0x004a7ab0 _$E413
-// FUNCTION: STBC 0x004a7ac0 _$E411
-// FUNCTION: STBC 0x004abed0 _$E426
-// FUNCTION: STBC 0x004abee0 _$E422
-// FUNCTION: STBC 0x004abf00 _$E425
-// FUNCTION: STBC 0x004abf10 _$E423
+// FUNCTION: STBC 0x004a7a80 _$E170
+// FUNCTION: STBC 0x004a7a90 _$E166
+// FUNCTION: STBC 0x004a7ab0 _$E169
+// FUNCTION: STBC 0x004a7ac0 _$E167
+// FUNCTION: STBC 0x004abed0 _$E182
+// FUNCTION: STBC 0x004abee0 _$E178
+// FUNCTION: STBC 0x004abf00 _$E181
+// FUNCTION: STBC 0x004abf10 _$E179
 
 // How far from a tree's plane a point still counts as on it.
 static const float EPSILON = 0.0001f;
@@ -356,8 +356,8 @@ side as one or two triangles.
 ================
 */
 // FUNCTION: STBC 0x004a6090
-// PARKED: schedule: in three crossings retail has one more tuple without code before the crossing's constructor call: the numerator's store after Dot's call (0x4A6AD7) comes a cycle later, and two scheduling regions end one instruction earlier (0x4A66C2, 0x4A6A4B); parentheses around the numerator give the tuple but change the dots' operand order
 bool NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside( VoxelPackedBsp *nodes, NiPlane *planes, const NiPoint3 *point0, const NiPoint3 *point1, const NiPoint3 *point2 ) {
+	// MATCH-PENDING: R17, only the schedule, the operand order and the inlining show the local `side`, the parentheses round the first dot in all six crossings, and that a crossing from the back to the front names the quotient's halves where one from the front to the back is one expression, the same in all three edges
 	NiPlane &splitter = planes[plane];
 	float distance0 = splitter.Distance( *point0 );
 	float distance1 = splitter.Distance( *point1 );
@@ -390,35 +390,37 @@ bool NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside( VoxelPackedBsp *nodes,
 	bool isOnPlane1 = (float)fabs( distance1 ) <= EPSILON;
 	bool isOnPlane2 = (float)fabs( distance2 ) <= EPSILON;
 
+	float side;
 	// the edge from point0 to point1
 	if ( isOnPlane0 || isOnPlane1 ) {
 		if ( isOnPlane0 && isOnPlane1 ) {
 			backPoints[backCount++] = *point1;
 			frontPoints[frontCount++] = *point1;
-		} else if ( ( isOnPlane0 ? distance1 : distance0 ) <= 0.0f ) {
-			backPoints[backCount++] = *point1;
 		} else {
-			frontPoints[frontCount++] = *point1;
+			side = isOnPlane0 ? distance1 : distance0;
+			if ( side <= 0.0f ) {
+				backPoints[backCount++] = *point1;
+			} else {
+				frontPoints[frontCount++] = *point1;
+			}
 		}
 	} else if ( distance1 >= 0.0f ) {
 		if ( distance0 >= 0.0f ) {
 			frontPoints[frontCount++] = *point1;
 		} else {
 			NiPoint3 direction = *point1 - *point0;
-			float numerator = ( *point0 - onPlane ).Dot( normal );
+			float numerator = ( normal.Dot( *point0 - onPlane ) );
 			float denominator = 0.0f - normal.Dot( direction );
 			float t = numerator / denominator;
-			NiPoint3 crossing = direction * t + *point0;
+			NiPoint3 crossing = *point0 + t * direction;
 			frontPoints[frontCount++] = crossing;
 			frontPoints[frontCount++] = *point1;
 			backPoints[backCount++] = crossing;
 		}
 	} else if ( distance0 >= 0.0f ) {
 		NiPoint3 direction = *point1 - *point0;
-		float numerator = ( *point0 - onPlane ).Dot( normal );
-		float denominator = 0.0f - normal.Dot( direction );
-		float t = numerator / denominator;
-		NiPoint3 crossing = direction * t + *point0;
+		float t = ( normal.Dot( *point0 - onPlane ) ) / ( 0.0f - normal.Dot( direction ) );
+		NiPoint3 crossing = *point0 + t * direction;
 		frontPoints[frontCount++] = crossing;
 		backPoints[backCount++] = crossing;
 		backPoints[backCount++] = *point1;
@@ -431,30 +433,31 @@ bool NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside( VoxelPackedBsp *nodes,
 		if ( isOnPlane1 && isOnPlane2 ) {
 			backPoints[backCount++] = *point2;
 			frontPoints[frontCount++] = *point2;
-		} else if ( ( isOnPlane1 ? distance2 : distance1 ) <= 0.0f ) {
-			backPoints[backCount++] = *point2;
 		} else {
-			frontPoints[frontCount++] = *point2;
+			side = isOnPlane1 ? distance2 : distance1;
+			if ( side <= 0.0f ) {
+				backPoints[backCount++] = *point2;
+			} else {
+				frontPoints[frontCount++] = *point2;
+			}
 		}
 	} else if ( distance2 >= 0.0f ) {
 		if ( distance1 >= 0.0f ) {
 			frontPoints[frontCount++] = *point2;
 		} else {
 			NiPoint3 direction = *point2 - *point1;
-			float numerator = ( *point1 - onPlane ).Dot( normal );
+			float numerator = ( normal.Dot( *point1 - onPlane ) );
 			float denominator = 0.0f - normal.Dot( direction );
 			float t = numerator / denominator;
-			NiPoint3 crossing = direction * t + *point1;
+			NiPoint3 crossing = *point1 + t * direction;
 			frontPoints[frontCount++] = crossing;
 			frontPoints[frontCount++] = *point2;
 			backPoints[backCount++] = crossing;
 		}
 	} else if ( distance1 >= 0.0f ) {
 		NiPoint3 direction = *point2 - *point1;
-		float numerator = ( *point1 - onPlane ).Dot( normal );
-		float denominator = 0.0f - normal.Dot( direction );
-		float t = numerator / denominator;
-		NiPoint3 crossing = direction * t + *point1;
+		float t = ( normal.Dot( *point1 - onPlane ) ) / ( 0.0f - normal.Dot( direction ) );
+		NiPoint3 crossing = *point1 + t * direction;
 		frontPoints[frontCount++] = crossing;
 		backPoints[backCount++] = crossing;
 		backPoints[backCount++] = *point2;
@@ -467,30 +470,31 @@ bool NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside( VoxelPackedBsp *nodes,
 		if ( isOnPlane2 && isOnPlane0 ) {
 			backPoints[backCount++] = *point0;
 			frontPoints[frontCount++] = *point0;
-		} else if ( ( isOnPlane2 ? distance0 : distance2 ) <= 0.0f ) {
-			backPoints[backCount++] = *point0;
 		} else {
-			frontPoints[frontCount++] = *point0;
+			side = isOnPlane2 ? distance0 : distance2;
+			if ( side <= 0.0f ) {
+				backPoints[backCount++] = *point0;
+			} else {
+				frontPoints[frontCount++] = *point0;
+			}
 		}
 	} else if ( distance0 >= 0.0f ) {
 		if ( distance2 >= 0.0f ) {
 			frontPoints[frontCount++] = *point0;
 		} else {
 			NiPoint3 direction = *point0 - *point2;
-			float numerator = ( *point2 - onPlane ).Dot( normal );
+			float numerator = ( normal.Dot( *point2 - onPlane ) );
 			float denominator = 0.0f - normal.Dot( direction );
 			float t = numerator / denominator;
-			NiPoint3 crossing = direction * t + *point2;
+			NiPoint3 crossing = *point2 + t * direction;
 			frontPoints[frontCount++] = crossing;
 			frontPoints[frontCount++] = *point0;
 			backPoints[backCount++] = crossing;
 		}
 	} else if ( distance2 >= 0.0f ) {
-		// retail's out-of-line calls here take the normal as Dot's object and the scale first
+		// retail's out-of-line calls here show the spelling of the dots and of the sum
 		NiPoint3 direction = *point0 - *point2;
-		float numerator = normal.Dot( *point2 - onPlane );
-		float denominator = 0.0f - normal.Dot( direction );
-		float t = numerator / denominator;
+		float t = ( normal.Dot( *point2 - onPlane ) ) / ( 0.0f - normal.Dot( direction ) );
 		NiPoint3 crossing = *point2 + t * direction;
 		frontPoints[frontCount++] = crossing;
 		backPoints[backCount++] = crossing;
@@ -845,8 +849,8 @@ that give edges to a cell with nothing in it. The name is invented.
 ================
 */
 // FUNCTION: STBC 0x004a7bd0
-// PARKED: operand sort in the second pass's bit clears where the z argument is z + 1: retail multiplies with z's term first; both terms have the same size, so the 16-bit hash of sizeY - 1's temporary decides (key 455 mod 1024 here, retail's in 6 to about 84: 18 to 20 more blocks of 32 keys)
 void NiBinaryVoxelData::BuildBits() {
+	// MATCH-PENDING: R17, the invented accessors GetSizeX, GetSizeY and GetSizeZ and IsInGrid under the Clear helpers, and their `bits = bits & ~mask`, are shown only by the operand order of the clears at z + 1 (0x4A8D26, 0x4A8DB4)
 	int bitBytes = GetCellCount() / 8 + 1;
 	cellBits = new unsigned char[bitBytes];
 	memset( cellBits, 0, bitBytes );
@@ -1307,7 +1311,6 @@ centre towards each neighbour whose bit GetSurfaceCrossings sets.
 ================
 */
 // FUNCTION: STBC 0x004a9a40
-// PARKED: register, one frame slot: every instruction and call is retail's; retail's emittance colour shares the slot of the 0x40 direction's offset (-0x6C), here the last direction's sum's, which reorders the 12-byte temporaries
 NiNode *NiBinaryVoxelData::CreateEdgeLines() {
 	NiNode *node = new NiNode;
 	float reach = cellSize * 0.4f;
@@ -1329,7 +1332,7 @@ NiNode *NiBinaryVoxelData::CreateEdgeLines() {
 					}
 				}
 				NiPoint3 *vertices = new NiPoint3[count * 2];
-				bool *flags = new bool[count * 2];
+				unsigned char *flags = new unsigned char[count * 2];
 				int vertex = 0;
 				if ( edges & 0x1 ) {
 					vertices[vertex] = centre;
@@ -1638,7 +1641,7 @@ NiAVObject *NiBinaryVoxelData::GetVoxelGridVisualRep() const {
 	int linesXY = ( sizeX + 1 ) * ( sizeY + 1 );
 	int count = linesXY + linesXZ + linesYZ;
 	NiPoint3 *vertices = new NiPoint3[count * 2];
-	bool *flags = new bool[count * 2];
+	unsigned char *flags = new unsigned char[count * 2];
 	NiColorA *colors = new NiColorA[count * 2];
 	int vertex = 0;
 	int i;
@@ -1846,7 +1849,7 @@ and its cells are size wide.
 // FUNCTION: STBC 0x004ab200
 NiAVObject *NiBinaryVoxelData::Inside::GetVisualRep( const NiPoint3 &origin, float size ) const {
 	NiPoint3 *vertices = new NiPoint3[count * SOLID_SPAN_VERTICES];
-	bool *flags = new bool[count * SOLID_SPAN_VERTICES];
+	unsigned char *flags = new unsigned char[count * SOLID_SPAN_VERTICES];
 	int i;
 	for ( i = 0; i < count; i++ ) {
 		const unsigned short &start = spans[i].start;
@@ -1882,7 +1885,7 @@ NiAVObject *NiBinaryVoxelData::Inside::GetVisualRep( const NiPoint3 &origin, flo
 		corner[15] = origin + NiPoint3( end * size, 0.0f, size );
 	}
 	for ( i = 0; i < count; i++ ) {
-		bool *connect = &flags[i * SOLID_SPAN_VERTICES];
+		unsigned char *connect = &flags[i * SOLID_SPAN_VERTICES];
 		connect[0] = true;
 		connect[1] = false;
 		connect[2] = true;
@@ -1913,7 +1916,7 @@ A line along each run of the row.
 // FUNCTION: STBC 0x004ab690
 NiAVObject *NiBinaryVoxelData::Boundary::GetVisualRep( const NiPoint3 &origin, float size ) const {
 	NiPoint3 *vertices = new NiPoint3[count * 2];
-	bool *flags = new bool[count * 2];
+	unsigned char *flags = new unsigned char[count * 2];
 	int i;
 	for ( i = 0; i < count; i++ ) {
 		vertices[i * 2] = origin;
@@ -2207,7 +2210,7 @@ void NiBinaryVoxelExtraData::LinkObject( NiStream &stream ) {
 	NiExtraData::LinkObject( stream );
 	NiBinaryVoxelExtraDataLoadRecord *record = (NiBinaryVoxelExtraDataLoadRecord *)stream.GetLoadRecord();
 	if ( record->voxelDataLinkID ) {
-		voxelData = (NiBinaryVoxelData *)stream.GetObjectFromLinkID( record->voxelDataLinkID );
+		voxelData = (NiBinaryVoxelData *)stream.GetObjectFromLinkID( (NiObject *)record->voxelDataLinkID );
 	}
 }
 

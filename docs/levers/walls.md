@@ -56,12 +56,11 @@ entries are written.
   (or the reverse). Try the levers of "The inline budget" (inline.md) once, and `tools/callset.py fn <addr>` to see
   which shared inline disagrees; then park. The camera mode constructors looked like this wall for NiTMap::SetAt and
   were an inline wrapper instead (inline.md, "Leading calls of one helper out of line"): read the order of the
-  out-of-line sites before parking. ShipSubsystem damage-point transforms keep NiPoint3's constructor and
-  `operator+` out of line (PlayerReticleWindow::PlaceSubsystemMarker, ReticleWindow::PlaceOnObject, both *(open)*): a
-  by-value or reference GetDamagePoint, a member or friend `operator*` and a named copy all failed.
+  out-of-line sites before parking. ShipSubsystem damage-point transforms that keep NiPoint3's constructor and `operator+` out of line are not
+  this wall: they are `TGModelUtils::LocalToWorldPoint( target->GetNode(), subsystem->GetDamagePoint() )`
+  (PlayerReticleWindow::PlaceSubsystemMarker, ReticleWindow::PlaceOnObject).
   ShipSubsystem::GetWorldLocation, the same shape, closed as a budget (inline.md, "A transform whose sum constructor
-  sits one level deeper than LocalToWorldPoint's"). The pool helper 0x40F030, called out of line after 8 inline allocations (PlayerReticleWindow's
-  constructor *(open)*), is TGPOOL_ALLOCATION's `operator new` budget, now the two-level form (inline.md, "The pooled
+  sits one level deeper than LocalToWorldPoint's"). The pool helper 0x40F030, called out of line after 8 inline allocations (PlayerReticleWindow's constructor), is TGPOOL_ALLOCATION's `operator new` budget, now the two-level form (inline.md, "The pooled
   `operator new` is two-level"): what is left is each caller's own budget. An inline NiTArray<NiPointer> RemoveAll whose null temporary retail keeps in memory and
   destroys out of line (0x401EA0; MetaVolumePolygonizer::Polygonize), and the player list's Get called out of line once
   and expanded in a loop of the same function (MultiplayerGame::ChecksumCompleteHandler) are the same wall. One
@@ -78,7 +77,7 @@ entries are written.
 - **`object->IsKindOf( &T::rtti )` stays out of line (0x450530) in functions with many inline NiPointer and property
   sites,** where small functions expand it (UnshareTriShapeData, AddGlowPasses).
 - **NiPoint3 operators and constructors called out of line late in large functions while later sites still expand**
-  (TractorBeamProjector::DockTarget *(open)*): one falling budget can't give it (inline.md, "A cheaper callee out of
+  (TractorBeamProjector::DockTarget): one falling budget can't give it (inline.md, "A cheaper callee out of
   line while a dearer one after it expands"), so look for the missing level or another visiting order before parking.
   In TowTarget the missing level was the vectors' own `Length()`, open-coded as `sqrtf` of the squares.
 
@@ -160,7 +159,7 @@ entries are written.
   2 references), not the order they are declared in. Read a swapped pair as one more or one fewer reference, or
   another first use (WeaponsDisplay::UpdateWeaponTargeting: `localTarget` had 5 references in ours, 4 in retail's;
   CanHitTarget's output direction was a local of its own, not `localTarget`, and the function matched). Reordering
-  twelve declarations (STFileDialog::CreateScreenshotArea *(open)*) or struct locals never moved the layout: read
+  twelve declarations (STFileDialog::CreateScreenshotArea) or struct locals never moved the layout: read
   `c2trace --frame` before reordering anything; ProximityManager::AddObject's, which no reordering moved, closed as
   one array (locals.md, "Arrays and structs pack as one block").
 - **How VC6 SP5 picks registers** (scratch compiles): priority is weighted references; a value live across a call
@@ -219,7 +218,7 @@ entries are written.
   above. Retail's unit saw a different count (its headers declared what ours don't, or the reverse); the state
   can't be steered honestly short of headers whose declarations are retail's, entity for entity. Dummy declarations
   that land a window are a fakematch. The mechanism is narrow: of the open register walls at 95 or more when it was
-  measured, only SaveModuleState had a state that a count reaches (MultiplayerWindow::BuildMissionMenu flipped too, until
+  measured first, only SaveModuleState had a state that a count reaches (MultiplayerWindow::BuildMissionMenu flipped too, until
   its own source was corrected); the NiTListBlock operand order below and the inline-budget flips (Editor::HighlightNode,
   MetaNebula::CreateExterior) don't move with the count. A function whose bytes change when only another part of
   the unit changes: probe it with dummy externs above its definition (`tools/ctxscan.py <addr>`, scratch copies
@@ -233,25 +232,35 @@ entries are written.
   OptimizedSelectTarget's constructor (0x4888A0) one at a time and all three together, and lose it two at a time. A header lead
   refused only for a match it cost is worth another measurement when other headers have moved, alone and with the leads waiting
   beside it (NiQuaternion's lineage setters came back so). The headers are chosen on their own evidence, never to reach a count.
+  The losses don't add up: of five proven header corrections (NiPropertyState.h's declarations, NiStream's statics, three helpers) every one alone
+  lost two to four functions, four together lost three, all five two, and the next lanes' headers brought back Nebula::CreateOverlay, SaveBMPFile
+  and OptimizedSelectTarget's constructor while AtmosphereShockWave's went. So write every correction on its evidence first, measure
+  the whole set, and take the count as it falls.
+- **A shift that suits several count-decided functions is a coincidence until the exact ones agree.** MapWindow::CreateStalkLines,
+  PyEmbed::SaveModuleState and AIManager::UpdateAI are each exact with 14 to 20 more declarations at the top of their file, which looks
+  like one header short of the original's. It isn't: every header the three share is also read by ObjectGroup, Nebula and
+  MultiplayerWindow, whose exact functions no such shift keeps. Scan the exact count-decided functions of the units that read the
+  same headers (`ctxscan.py --top`) before looking for a missing header.
 - **The declaration count is not what holds the register walls:** `ctxscan` over every open register-wall function
   (392, k = 0..63, above the definition and at the top of the file) found more than one byte state in only 7, and an
   exact state in only three, all listed in `config/declaration_sensitive.txt` (PyEmbed::SaveModuleState and
-  NiMultiTextureProperty::CreateClone *(open)* in their other byte state, WeaponSystem_GetTargetList exact). Don't scan a register wall for a count again
+  NiMultiTextureProperty::CreateClone, exact since a wrong include left its header, WeaponSystem_GetTargetList exact). Don't scan a register wall for a count again
   unless a header change is seen to flip it; start from `tools/c2order.py` and `c2trace --regs` instead.
-- **A unit's registrations and unrelated includes don't move its functions:** making DamageVoxelGrid's,
+- **A unit's registrations and unrelated includes seldom move its functions:** making DamageVoxelGrid's,
   TorpedoGraphic's and TGModelManager's `_$E` registrations equal retail's run in count and order (NiPropertyState.h
   forward-declaring its fifteen property classes as Gamebryo's NIPROPERTYSTATE.H does, unit includes reordered) left
   every open function there byte-identical, register, control-flow and inline walls alike (TorpedoGraphic's
   constructor still inlines NiProperty::SetField and SetBit where retail calls them). Don't chase a frame, register
   or inline wall through include sets unless the included declarations change something the function uses (an
-  inline body, a member, a signature); the only context effect seen is the declaration count above.
+  inline body, a member, a signature); the only context effect seen is the declaration count above
+  (NiMultiTextureProperty::CreateClone's reloads: exact without the include whose registration retail lacks).
 - **NiTListBlock's inlined constructor operand order (`items[...]` base/index) is compiler state, not source:** retail
   shows both orders for the same template, even within one loop (LensFlare, CameraMode::UnSerialize,
   OptimizedFireScript's constructor), and it flips per caller. The lineage pointer walk (Gamebryo 1.1.2 CreateFreeMem's
   `item = &items[i]; item->next = item + 1`, which breaks 11 exact functions) and four index spellings were A/B'd over
   six units; the current spelling matches the most sites. Park the near misses as compiler state
-  (LensFlare::UnSerialize 0x4E2E30, OptimizedFireScript::OptimizedFireScript 0x481CC0,
-  OptimizedSelectTarget::OptimizedSelectTarget 0x48A340, all *(open)*), unless a real spelling of the function
+  (OptimizedFireScript::OptimizedFireScript 0x481CC0
+  *(open)*; LensFlare::UnSerialize 0x4E2E30 and OptimizedSelectTarget::OptimizedSelectTarget 0x48A340 are exact now), unless a real spelling of the function
   itself changes the numbering: CharacterClass::UnSerialize (0x66E220) matched once its random-animation loop indexed
   the member array directly instead of through an array local (one symbol fewer before the site), and
   CameraMode::UnSerialize (0x41F350) is exact only through a comparison written `0 <= i`, MATCH-PENDING.
@@ -295,7 +304,7 @@ entries are written.
   holds a value ours has no saved-register value for, or only ours holds an extra one. Those are candidates for a
   source question, and the first lane over them showed which kind pays: a value TAKEN BEFORE A CALL OR A BRANCH (an
   address, a call's result, a member float) was a named local or a statement in another place (TGTraceStream::
-  SetOutputs exact; DamageableObject::BreakOffPiece, TGNetwork::HandleConnectMessage and RadarScope::Update *(open)*
+  SetOutputs exact; DamageableObject::BreakOffPiece, TGNetwork::HandleConnectMessage and RadarScope::Update
   raised), while a constant held in a register and a member ours reads again were the compiler's pick each time (the
   same number of uses on both sides). The tool prints each value's lifetime, the form it has in ours and our lines,
   and `build/missingvalue/census.txt` groups them by signature. Run `missingvalue.py <addr>` before any priority
@@ -350,6 +359,8 @@ entries are written.
   (control-flow.md, "A false branch that jumps past the increment"). Not a wall either: a value computed before a NULL test that ours sinks below
   it is a statement placed by the region rule (an if/else assignment where ours had `state = depth != 16`;
   GraphicsMenu::UpdateToggles; docs/rulings.md, "a proven compiler rule").
+- **A header change is measured at main's path too.** A slot's whole-tree build can lose nothing and the merge still move
+  DisableGlossMaps (next entry): say so when a header lane reports that nothing moved.
 - **A branch target that flips with the checkout path or a header name, not with the source** (DisableGlossMaps,
   0x45CD20): the same instructions, one conditional branch threaded one step further on one side (a loop's back
   edge to the block behind an inlined bounds test, against the test's own `jcc`). The back end's jcc threading keeps

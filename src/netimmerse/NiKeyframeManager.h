@@ -40,12 +40,12 @@ public:
 	What NiKeyframeManager::LoadBinary reads for LinkObject: per sequence its
 	name, the 0x40 value and the text keys' link ID, and per controller of the
 	sequence the node name and the controller's link ID. The record's vtable is
-	0x898514. TODO identity: the element types. Each array's vtable has its own
-	scalar deleting destructor (0x7A54F0, 0x7A5520, 0x7A5550): the sequence
-	values and the controller counts share the first, the text key link IDs
-	have the second and the controller link IDs the third, so none is the
-	unsigned int, unsigned long or int of the other records. The class name follows
-	DamageTool.exe's records (no build shows this one).
+	0x898514. Each array's vtable has its own scalar deleting destructor
+	(0x7A54F0, 0x7A5520, 0x7A5550): the sequence values and the controller counts
+	share the first with NiSwitchNode's revision IDs (AnimOnly.exe's three call one
+	Add, 0x43FD10, and read the values as unsigned ints, 0x40E6F0), the text key
+	link IDs have the second and the controller link IDs the third. The class name
+	follows DamageTool.exe's records (no build shows this one).
 	================
 	*/
 	// FUNCTION: STBC 0x7A4110 ??_GLinkRecord@NiKeyframeManager@@UAEPAXI@Z
@@ -53,9 +53,9 @@ public:
 	class LinkRecord : public NiTimeController::LinkRecord {
 	public:
 		NiTArray<char *>			sequenceNames;		// 0x10 owned strings
-		NiTArray<long>				sequenceValues;		// 0x28 the 0x40 value of each sequence
+		NiTArray<unsigned int>		sequenceValues;		// 0x28 the 0x40 value of each sequence
 		NiTArray<NiTextKeyExtraData *>	textKeyLinkIDs;	// 0x40 the sequences' 0x3C link IDs
-		NiTArray<long>				controllerCounts;	// 0x58 controllers per sequence
+		NiTArray<unsigned int>		controllerCounts;	// 0x58 controllers per sequence
 		NiTArray<char *>			controllerNames;	// 0x70 owned strings, the controllers in sequence order
 		NiTArray<NiKeyframeController *>	controllerLinkIDs;	// 0x88 the controllers' link IDs
 	};
@@ -171,6 +171,9 @@ public:
 		// (0x7A1FE0; Gamebryo 1.1.2: NiSequence::GetTimeAt)
 		float					GetTimeAt( const char *name_, float time );
 		bool					CombineControllers( NiAVObject *object, unsigned int &firstIndex, unsigned int &secondIndex, Sequence *first, Sequence *second );
+		// the sequence's manager (Gamebryo 1.1.2: NiSequence::GetOwner;
+		// AnimOnly.exe 0x492FC0, called by CombineSequences)
+		NiKeyframeManager *		GetOwner() const { return manager; }
 		// a manager takes a sequence only while it has none (Gamebryo 1.1.2:
 		// NiSequence::SetOwner)
 		bool					SetOwner( NiKeyframeManager *manager_ ) {

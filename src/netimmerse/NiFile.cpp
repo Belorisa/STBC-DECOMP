@@ -1,6 +1,7 @@
 // NiFile.cpp -- buffered disk files
 
 #include <new>
+#include <assert.h>
 #include <string.h>
 #include "NiRTLib.h"
 #include "NiFile.h"
@@ -28,14 +29,17 @@ Opens the file; the buffer is allocated only for an open file.
 */
 // FUNCTION: STBC 0x86E550
 NiFile::NiFile( const char *name, OpenMode mode, unsigned int bufferSize ) {
+	assert( mode == READ_ONLY || mode == WRITE_ONLY );
 	reading = ( mode == READ_ONLY );
-	file = fopen( name, reading ? "rb" : "wb" );
+	const char *access = reading ? "rb" : "wb";	// (name invented; AnimOnly.exe 0x555770 keeps it in a local)
+	file = fopen( name, access );
 	good = ( file != 0 );
 	bufferAllocSize = bufferSize;
 	bufferReadSize = 0;
 	pos = 0;
 	if ( good && bufferSize > 0 ) {
-		buffer = new char[bufferSize];
+		buffer = new char[bufferAllocSize];
+		assert( buffer != NULL );
 	} else {
 		buffer = 0;
 	}
@@ -72,22 +76,21 @@ NiFile::Seek
 */
 // FUNCTION: STBC 0x86E6A0
 void NiFile::Seek( int offset, int whence ) {
-	if ( !good ) {
-		return;
-	}
-
-	if ( whence == SEEK_CUR ) {
-		int newPos = (int)pos + offset;
-		if ( newPos >= 0 && newPos < (int)bufferReadSize ) {
-			pos = newPos;
-			return;
+	assert( whence == seekSet || whence == seekCur || whence == seekEnd );
+	if ( good ) {
+		if ( whence == seekCur ) {
+			int newPos = pos + offset;
+			if ( newPos >= 0 && newPos < (int)bufferReadSize ) {
+				pos = newPos;
+				return;
+			}
+			// the file is ahead of the buffer position by the unread bytes
+			offset -= bufferReadSize - pos;
 		}
-		// the file is ahead of the buffer position by the unread bytes
-		offset += pos - bufferReadSize;
-	}
 
-	Flush();
-	good = ( fseek( file, offset, whence ) == 0 );
+		Flush();
+		good = ( fseek( file, offset, whence ) == 0 );
+	}
 }
 
 /*
@@ -101,8 +104,8 @@ goes straight to the disk. Returns the bytes read.
 // FUNCTION: STBC 0x86E740
 unsigned int NiFile::Read( void *buffer_, unsigned int bytes ) {
 	if ( good ) {
-		unsigned int available = bufferReadSize - pos;
 		unsigned int bytesRead = 0;
+		unsigned int available = bufferReadSize - pos;
 		if ( bytes > available ) {
 			if ( available > 0 ) {
 				memcpy( buffer_, buffer + pos, available );
@@ -139,9 +142,10 @@ buffer goes straight to the disk. Returns the bytes written.
 */
 // FUNCTION: STBC 0x86E860
 unsigned int NiFile::Write( const void *buffer_, unsigned int bytes ) {
+	assert( bytes != 0 );
 	if ( good ) {
-		unsigned int available = bufferAllocSize - pos;
 		unsigned int bytesWritten = 0;
+		unsigned int available = bufferAllocSize - pos;
 		if ( bytes > available ) {
 			if ( available > 0 ) {
 				memcpy( buffer + pos, buffer_, available );
@@ -193,6 +197,7 @@ NiFile::Flush
 */
 // FUNCTION: STBC 0x86E9A0
 bool NiFile::Flush() {
+	assert( good );
 	if ( reading ) {
 		bufferReadSize = 0;
 	} else if ( pos > 0 ) {

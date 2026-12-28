@@ -36,7 +36,7 @@ NiTriIntersect::NiTriIntersect( NiPoint3 *p_[3], const NiPoint3 &velocity0_, NiP
 	memcpy( p, p_, 3 * sizeof( NiPoint3 * ) );
 	memcpy( q, q_, 3 * sizeof( NiPoint3 * ) );
 
-	velocity = velocity1 - velocity0;
+	velocity = velocity1_ - velocity0_;
 	e0 = *p[1] - *p[0];
 	e1 = *p[2] - *p[0];
 	f0 = *q[1] - *q[0];
@@ -97,7 +97,7 @@ bool NiTriIntersect::Test( float deltaTime_ ) {
 			return false;
 		}
 	} else {
-		if ( fabsf( nDotVelocity ) > epsilon ) {
+		if ( NiAbs( nDotVelocity ) > epsilon ) {
 			float time = -nDotDiff / nDotVelocity;
 			diff += time * velocity;
 			velocity = NiPoint3::ZERO;
@@ -167,7 +167,7 @@ bool NiTriIntersect::Find( float deltaTime_, float &time, NiPoint3 &point, bool 
 		if ( !FindE2xF2() )
 			return false;
 	} else {
-		if ( fabsf( nDotVelocity ) > epsilon ) {
+		if ( NiAbs( nDotVelocity ) > epsilon ) {
 			float planeTime = -nDotDiff / nDotVelocity;
 			diff += planeTime * velocity;
 			velocity = NiPoint3::ZERO;
@@ -792,8 +792,8 @@ bool NiTriIntersect::FindE0xF2() {
 	float projection0_[3], projection1_[3];
 	int order0_[3], order1_[3];
 	Sort( 0.0f, 0.0f, -nDotF2, projection0_, order0_ );
-	float dist = e0xF2DotDiff;
-	Sort( dist, dist - mDotE0, dist - mDotE0, projection1_, order1_ );
+	float dist = e0xF2DotDiff - mDotE0;
+	Sort( e0xF2DotDiff, dist, dist, projection1_, order1_ );
 	return FindIntervals( AXIS_E0XF2, projection0_, order0_, projection1_, order1_, e0xF2DotVelocity );
 }
 
@@ -846,8 +846,8 @@ bool NiTriIntersect::FindE1xF2() {
 	float projection0_[3], projection1_[3];
 	int order0_[3], order1_[3];
 	Sort( 0.0f, nDotF2, 0.0f, projection0_, order0_ );
-	float dist = e1xF2DotDiff;
-	Sort( dist, dist - mDotE1, dist - mDotE1, projection1_, order1_ );
+	float dist = e1xF2DotDiff - mDotE1;
+	Sort( e1xF2DotDiff, dist, dist, projection1_, order1_ );
 	return FindIntervals( AXIS_E1XF2, projection0_, order0_, projection1_, order1_, e1xF2DotVelocity );
 }
 
@@ -899,8 +899,8 @@ bool NiTriIntersect::FindE2xF2() {
 	float projection0_[3], projection1_[3];
 	int order0_[3], order1_[3];
 	Sort( 0.0f, nDotF2, nDotF2, projection0_, order0_ );
-	float dist = e2xF2DotDiff;
-	Sort( dist, dist - mDotE2, dist - mDotE2, projection1_, order1_ );
+	float dist = e2xF2DotDiff - mDotE2;
+	Sort( e2xF2DotDiff, dist, dist, projection1_, order1_ );
 	return FindIntervals( AXIS_E2XF2, projection0_, order0_, projection1_, order1_, e2xF2DotVelocity );
 }
 
@@ -1062,7 +1062,7 @@ void NiTriIntersect::PEdgeQEdgeIntersect( const NiPoint3 &end00, const NiPoint3 
 	NiPoint3 move = firstTime * velocity;
 	NiPoint3 startOffset = end10 + move - end00;
 	float dot = m.Dot( edge );
-	if ( fabsf( dot ) > epsilon ) {
+	if ( NiAbs( dot ) > epsilon ) {
 		dot = m.Dot( startOffset ) / dot;	// u, in the denominator's variable as Gamebryo 1.2.2 has it
 		contactPoint = end00 + firstTime * velocity0 + dot * edge;
 	} else {
@@ -1143,7 +1143,7 @@ void NiTriIntersect::PEdgeQFaceIntersect( const NiPoint3 &end0, const NiPoint3 &
 			contactPoint = *q[0] + firstTime * velocity1 + r * f0;
 			return;
 		}
-	} else if ( fabsf( m.Dot( diff0 ) ) <= epsilon ) {
+	} else if ( NiAbs( m.Dot( diff0 ) ) <= epsilon ) {
 		// parallel edges: the face's first vertex approximates the contact
 		contactPoint = *q[0] + firstTime * velocity1;
 	}
@@ -1163,9 +1163,11 @@ void NiTriIntersect::PEdgeQFaceIntersect( const NiPoint3 &end0, const NiPoint3 &
 			contactPoint = *q[0] + firstTime * velocity1 + s * f1;
 			return;
 		}
-	} else if ( fabsf( m.Dot( diff0 ) ) <= epsilon ) {
+	} else if ( NiAbs( m.Dot( diff0 ) ) <= epsilon ) {
 		contactPoint = *q[0] + firstTime * velocity1;
 	}
+
+	assert( 0 );
 }
 
 /*
@@ -1224,7 +1226,7 @@ void NiTriIntersect::PFaceQEdgeIntersect( const NiPoint3 &end0, const NiPoint3 &
 			contactPoint = *p[0] + firstTime * velocity0 + r * e0;
 			return;
 		}
-	} else if ( fabsf( n.Dot( diff0 ) ) <= epsilon ) {
+	} else if ( NiAbs( n.Dot( diff0 ) ) <= epsilon ) {
 		// parallel edges: the face's first vertex approximates the contact
 		contactPoint = *p[0] + firstTime * velocity0;
 	}
@@ -1244,9 +1246,11 @@ void NiTriIntersect::PFaceQEdgeIntersect( const NiPoint3 &end0, const NiPoint3 &
 			contactPoint = *p[0] + firstTime * velocity0 + s * e1;
 			return;
 		}
-	} else if ( fabsf( n.Dot( diff0 ) ) <= epsilon ) {
+	} else if ( NiAbs( n.Dot( diff0 ) ) <= epsilon ) {
 		contactPoint = *p[0] + firstTime * velocity0;
 	}
+
+	assert( 0 );
 }
 
 /*
@@ -1329,7 +1333,7 @@ void NiTriIntersect::PFaceQFaceIntersect() {
 				return;
 			}
 		}
-	} else if ( fabsf( a1 ) <= epsilon ) {
+	} else if ( NiAbs( a1 ) <= epsilon ) {
 		if ( b00 > 0.0f ) {
 			r = ( a0 >= 0.0f ? a0 : a0 + b00 );
 		} else if ( b00 < 0.0f ) {
@@ -1364,7 +1368,7 @@ void NiTriIntersect::PFaceQFaceIntersect() {
 				return;
 			}
 		}
-	} else if ( fabsf( a0 ) <= epsilon ) {
+	} else if ( NiAbs( a0 ) <= epsilon ) {
 		if ( b10 > 0.0f ) {
 			s = ( a1 >= 0.0f ? a1 : a1 + b10 );
 		} else if ( b10 < 0.0f ) {
@@ -1399,7 +1403,7 @@ void NiTriIntersect::PFaceQFaceIntersect() {
 				return;
 			}
 		}
-	} else if ( fabsf( a1 ) <= epsilon ) {
+	} else if ( NiAbs( a1 ) <= epsilon ) {
 		if ( b01 > 0.0f ) {
 			r = ( a0 >= 0.0f ? a0 : a0 + b01 );
 		} else if ( b01 < 0.0f ) {
@@ -1434,7 +1438,7 @@ void NiTriIntersect::PFaceQFaceIntersect() {
 				return;
 			}
 		}
-	} else if ( fabsf( a0 ) <= epsilon ) {
+	} else if ( NiAbs( a0 ) <= epsilon ) {
 		if ( b11 > 0.0f ) {
 			s = ( a1 >= 0.0f ? a1 : a1 + b11 );
 		} else if ( b11 < 0.0f ) {
@@ -1474,7 +1478,7 @@ void NiTriIntersect::PFaceQFaceIntersect() {
 				return;
 			}
 		}
-	} else if ( fabsf( a1PlusB11 ) <= epsilon ) {
+	} else if ( NiAbs( a1PlusB11 ) <= epsilon ) {
 		if ( b00MinusB01 > 0.0f ) {
 			r = ( a0PlusB01 >= 0.0f ? a0PlusB01 : a0PlusB01 + b00MinusB01 );
 		} else if ( b00MinusB01 < 0.0f ) {
@@ -1508,7 +1512,7 @@ void NiTriIntersect::PFaceQFaceIntersect() {
 				return;
 			}
 		}
-	} else if ( fabsf( a0PlusB01 ) <= epsilon ) {
+	} else if ( NiAbs( a0PlusB01 ) <= epsilon ) {
 		if ( b10MinusB11 > 0.0f ) {
 			s = ( a1PlusB11 >= 0.0f ? a1PlusB11 : a1PlusB11 + b10MinusB11 );
 		} else if ( b10MinusB11 < 0.0f ) {

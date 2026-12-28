@@ -15,24 +15,24 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007daa30 _$E98
+// FUNCTION: STBC 0x007daa30 _$E114
 // FUNCTION: STBC 0x007da9d0 _$E17
 // FUNCTION: STBC 0x007da9f0 _$E15
 // FUNCTION: STBC 0x007daa00 _$E23
 // FUNCTION: STBC 0x007daa20 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007daa50 _$E37
-// FUNCTION: STBC 0x007daa80 _$E41
-// FUNCTION: STBC 0x007daa90 _$E45
-// FUNCTION: STBC 0x007daaa0 _$E50
-// FUNCTION: STBC 0x007daab0 _$E54
-// FUNCTION: STBC 0x007daac0 _$E76
-// FUNCTION: STBC 0x007daae0 _$E85
-// FUNCTION: STBC 0x007daad0 _$E81
+// FUNCTION: STBC 0x007daa50 _$E53
+// FUNCTION: STBC 0x007daa80 _$E57
+// FUNCTION: STBC 0x007daa90 _$E61
+// FUNCTION: STBC 0x007daaa0 _$E66
+// FUNCTION: STBC 0x007daab0 _$E70
+// FUNCTION: STBC 0x007daac0 _$E92
+// FUNCTION: STBC 0x007daae0 _$E101
+// FUNCTION: STBC 0x007daad0 _$E97
 
-// FUNCTION: STBC 0x007d99d0 _$E91
-// FUNCTION: STBC 0x007d99f0 _$E88
+// FUNCTION: STBC 0x007d99d0 _$E107
+// FUNCTION: STBC 0x007d99f0 _$E104
 // DATA: STBC 0x9A14E0 ?rtti@NiTimeController@@2VNiRTTI@@B
 const NiRTTI NiTimeController::rtti( "NiTimeController", &NiObject::rtti );
 
@@ -53,7 +53,10 @@ A new controller is active and clamps, in application time.
 */
 // FUNCTION: STBC 0x7D9B60
 NiTimeController::NiTimeController() {
-	flags = ACTIVE_MASK | ( CLAMP << CYCLETYPE_POS );
+	flags = 0;
+	SetAnimType( APP_TIME );
+	SetCycleType( CLAMP );
+	SetActive( true );
 	frequency = 1.0f;
 	phase = 0.0f;
 	loKeyTime = NI_INFINITY;

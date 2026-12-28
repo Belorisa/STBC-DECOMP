@@ -274,6 +274,37 @@ class Constants(unittest.TestCase):
         self.assertEqual(sdkdebug.constants_differ(ours, theirs, sm), [(ours[1], theirs[1])])
 
 
+class Jumps(unittest.TestCase):
+    # cmp eax, ecx; jge <target>; inc eax; jmp test; inc edx; test: cmp eax, ecx; jl back to `inc eax`; ret
+    @staticmethod
+    def code(first):
+        return bytes([0x3B, 0xC1, 0x7D, first, 0x40, 0xEB, 0x01, 0x42, 0x3B, 0xC1, 0x7C, 0xF8, 0xC3])
+
+    def differ(self, a, b):
+        x, y = sdkdebug.listing(self.code(a), 0x1000), sdkdebug.listing(self.code(b), 0x500000)
+        ratio, _, sm, _ = sdkdebug.compare(x, y)
+        self.assertEqual(ratio, 1.0)
+        return x, sdkdebug.jumps_differ(x, y, sm)
+
+    def test_a_jump_line_knows_the_line_it_goes_to(self):
+        x = sdkdebug.listing(self.code(4), 0x1000)
+        self.assertEqual([t for t in x if t.startswith("j")], ["jge <label>", "jmp <label>", "jl <label>"])
+        self.assertEqual([t.target for t in x if t.startswith("j")], [5, 5, 2])
+
+    def test_the_same_targets_at_another_address_agree(self):
+        self.assertEqual(self.differ(4, 4)[1], [])
+
+    def test_a_failed_test_that_skips_the_loop_is_reported(self):
+        # ours jumps past the loop (to ret, line 7), theirs to the loop's own test (line 5)
+        self.assertEqual(self.differ(8, 4)[1], [(1, 7, 5)])
+
+    def test_a_target_under_ten_is_read(self):
+        self.assertEqual([t.target for t in sdkdebug.listing(self.code(4), 0) if t.startswith("j")], [5, 5, 2])
+
+    def test_a_target_outside_the_listing_says_nothing(self):
+        self.assertEqual(self.differ(0x40, 4)[1], [])
+
+
 class JumpTables(unittest.TestCase):
     """/Od puts a switch's jump tables after the function's last instruction."""
 
@@ -422,6 +453,23 @@ class CandidatePairs(unittest.TestCase):
         self.assertEqual(got, [("0x1", "0x100"), ("0x7", "0x800")])
 
 
+class CalleeConflicts(unittest.TestCase):
+    def test_one_address_under_two_names_and_one_name_at_two_addresses(self):
+        sites = [("f", "_fabsf", 0x10), ("g", "NiAbs", 0x10), ("h", "NiAbs", 0x10), ("f", "Dot", 0x20),
+                 ("g", "Set", 0x30), ("h", "Set", 0x40)]
+        by_addr, by_name = sdkdebug.callee_conflicts(sites)
+        self.assertEqual(by_addr, [(0x10, {"_fabsf": ["f"], "NiAbs": ["g", "h"]})])
+        self.assertEqual(by_name, [("Set", {0x30: ["g"], 0x40: ["h"]})])
+
+    def test_a_call_line_knows_its_callee_and_still_compares_as_a_call(self):
+        code = b"\xE8\x05\x00\x00\x00\xC3"      # call +5; ret
+        theirs = sdkdebug.listing(code, 0x1000, names={})
+        ours = sdkdebug.listing(b"\xE8\x00\x00\x00\x00\xC3", 0, relocs={1: "_fabsf"})
+        ratio, _, sm, _ = sdkdebug.compare(ours, theirs)
+        self.assertEqual(ratio, 1.0)
+        self.assertEqual(sdkdebug.call_sites(ours, theirs, sm), [("_fabsf", 0x100A)])
+
+
 class ConfirmedPairs(unittest.TestCase):
     def test_reads_retail_and_debug_with_comments(self):
         import tempfile
@@ -431,6 +479,34 @@ class ConfirmedPairs(unittest.TestCase):
                                        "0x7d0f90 0x5212a1"]))
             self.assertEqual(sdkdebug.confirmed_pairs(path), [(0x7C3290, 0x51128D), (0x7D0F90, 0x5212A1)])
             self.assertEqual(sdkdebug.confirmed_pairs(Path(d) / "missing.txt"), [])
+
+    def mapper(self, lines, d):
+        from types import SimpleNamespace as NS
+        path = Path(d) / "pairs.txt"
+        path.write_text("\n".join(lines))
+        # a class whose retail table has one virtual more (0x20) after the first: slot order pairs 0x200 with 0x20
+        rtti = lambda slots: NS(classes={"C"}, vtables={"C": [1]}, slots={1: slots}, base={})
+        m = sdkdebug.Mapper.__new__(sdkdebug.Mapper)
+        m.dbg = NS(start_set={0x100, 0x200, 0x300})
+        m.ret = NS(rows={r: {"name": "f%X" % r} for r in (0x10, 0x20, 0x30, 0x40)}, rtti=rtti([0x10, 0x20, 0x30, 0x40]))
+        m.drtti = rtti([0x100, 0x200, 0x300])
+        m.confirmed, m.conflicts, m.pairs, m.rpairs, m.how, m.vtable_notes = path, [], {}, {}, {}, {}
+        m.by_creation = m.by_strings = m.fixpoint = lambda: None
+        return m.run()
+
+    def test_a_confirmed_pair_holds_against_the_slot_order(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            m = self.mapper(["0x30 0x200", "0x40 0x300"], d)
+            self.assertEqual(m.pairs, {0x100: 0x10, 0x200: 0x30, 0x300: 0x40})
+            self.assertEqual((m.how[0x200], m.conflicts), ("confirmed", []))
+
+    def test_a_line_that_contradicts_an_earlier_one_is_listed(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            m = self.mapper(["0x30 0x200", "0x20 0x200", "0x40 0x999"], d)
+            self.assertEqual(m.pairs[0x200], 0x30)
+            self.assertEqual([c[:2] for c in m.conflicts], [(0x20, 0x200), (0x40, 0x999)])
 
 
 if __name__ == "__main__":

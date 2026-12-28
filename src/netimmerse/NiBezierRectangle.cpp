@@ -2,44 +2,41 @@
 
 #include "NiRTLib.h"
 #include "NiStream.h"
-#include "NiBezierRectangle.h"
+#include "NiNode.h"
 #include "NiCamera.h"
 #include "renderer/NiRender.h"
-#include "NiBezierTriangle.h"
-#include "NiBezierTriangle2.h"
-#include "NiBezierTriangle3.h"
-#include "NiNode.h"
+#include "NiBezierRectangle.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
 // FUNCTION: STBC 0x00847da0 _$E17
 // FUNCTION: STBC 0x00847dc0 _$E15
 // FUNCTION: STBC 0x00847dd0 _$E23
 // FUNCTION: STBC 0x00847df0 _$E21
-// FUNCTION: STBC 0x00847e90 _$E265
+// FUNCTION: STBC 0x00847e90 _$E191
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00842280 _$E257
-// FUNCTION: STBC 0x008422a0 _$E254
-// FUNCTION: STBC 0x00847e00 _$E37
-// FUNCTION: STBC 0x00847e10 _$E41
-// FUNCTION: STBC 0x00847e20 _$E45
-// FUNCTION: STBC 0x00847e30 _$E49
-// FUNCTION: STBC 0x00847e40 _$E53
-// FUNCTION: STBC 0x00847e50 _$E75
-// FUNCTION: STBC 0x00847e60 _$E139
-// FUNCTION: STBC 0x00847e70 _$E226
-// FUNCTION: STBC 0x00847e80 _$E114
-// FUNCTION: STBC 0x00847eb0 _$E121
-// FUNCTION: STBC 0x00847ec0 _$E134
-// FUNCTION: STBC 0x00847ed0 _$E222
-// FUNCTION: STBC 0x00847ee0 _$E230
-// FUNCTION: STBC 0x00847ef0 _$E237
-// FUNCTION: STBC 0x00847f00 _$E87
-// FUNCTION: STBC 0x00847f10 _$E91
-// FUNCTION: STBC 0x00847f20 _$E95
-// FUNCTION: STBC 0x00847f30 _$E99
-// FUNCTION: STBC 0x00847f40 _$E104
-// FUNCTION: STBC 0x00847f80 _$E110
+// FUNCTION: STBC 0x00842280 _$E183
+// FUNCTION: STBC 0x008422a0 _$E180
+// FUNCTION: STBC 0x00847e00 _$E53
+// FUNCTION: STBC 0x00847e10 _$E57
+// FUNCTION: STBC 0x00847e20 _$E61
+// FUNCTION: STBC 0x00847e30 _$E65
+// FUNCTION: STBC 0x00847e40 _$E69
+// FUNCTION: STBC 0x00847e50 _$E91
+// FUNCTION: STBC 0x00847e60 _$E96
+// FUNCTION: STBC 0x00847e70 _$E100
+// FUNCTION: STBC 0x00847e80 _$E104
+// FUNCTION: STBC 0x00847eb0 _$E111
+// FUNCTION: STBC 0x00847ec0 _$E124
+// FUNCTION: STBC 0x00847ed0 _$E131
+// FUNCTION: STBC 0x00847ee0 _$E135
+// FUNCTION: STBC 0x00847ef0 _$E142
+// FUNCTION: STBC 0x00847f00 _$E154
+// FUNCTION: STBC 0x00847f10 _$E158
+// FUNCTION: STBC 0x00847f20 _$E162
+// FUNCTION: STBC 0x00847f30 _$E166
+// FUNCTION: STBC 0x00847f40 _$E171
+// FUNCTION: STBC 0x00847f80 _$E177
 
 // DATA: STBC 0x9B3208 ?current@NiBezierRectangle@@1PAV1@A
 NiBezierRectangle *NiBezierRectangle::current;
@@ -73,17 +70,19 @@ NiBezierRectangle::NiBezierRectangle( unsigned short degree_, NiPoint3 *vertices
 	neighborEdges[2] = 0;
 	neighborEdges[3] = 0;
 	tessellationPass = 0;
-	sideBits[0] = new char[9];
-	sideBits[1] = new char[9];
-	sideBits[2] = new char[9];
-	sideBits[3] = new char[9];
+	unsigned char sideSize = 9;	// (name invented)
+	sideBits[0] = new char[sideSize];
+	sideBits[1] = new char[sideSize];
+	sideBits[2] = new char[sideSize];
+	sideBits[3] = new char[sideSize];
 }
 
 /*
 ================
 NiBezierRectangle::NiBezierRectangle
 
-A patch of the given degree that owns ctrlIndex (TODO identity).
+A patch of the given degree that owns ctrlIndex (AnimOnly.exe 0x4E878D,
+NiBezierRectangle.cpp).
 ================
 */
 // FUNCTION: STBC 0x8424D0 ??0NiBezierRectangle@@QAE@GPAGPAVNiPoint3@@PAVNiPoint2@@PAVNiColorA@@_NG@Z
@@ -94,10 +93,11 @@ NiBezierRectangle::NiBezierRectangle( unsigned short degree_, unsigned short *ct
 	neighborEdges[2] = 0;
 	neighborEdges[3] = 0;
 	tessellationPass = 0;
-	sideBits[0] = new char[9];
-	sideBits[1] = new char[9];
-	sideBits[2] = new char[9];
-	sideBits[3] = new char[9];
+	unsigned char sideSize = 9;	// (name invented)
+	sideBits[0] = new char[sideSize];
+	sideBits[1] = new char[sideSize];
+	sideBits[2] = new char[sideSize];
+	sideBits[3] = new char[sideSize];
 }
 
 /*
@@ -112,10 +112,11 @@ NiBezierRectangle::NiBezierRectangle() {
 	neighborEdges[2] = 0;
 	neighborEdges[3] = 0;
 	tessellationPass = 0;
-	sideBits[0] = new char[9];
-	sideBits[1] = new char[9];
-	sideBits[2] = new char[9];
-	sideBits[3] = new char[9];
+	unsigned char sideSize = 9;	// (name invented)
+	sideBits[0] = new char[sideSize];
+	sideBits[1] = new char[sideSize];
+	sideBits[2] = new char[sideSize];
+	sideBits[3] = new char[sideSize];
 }
 
 /*
@@ -204,7 +205,7 @@ points of its edge the refinement made.
 ================
 */
 // FUNCTION: STBC 0x842A50
-// The statements before the side loop are the debug copy's (AnimOnly.exe 0x4E8DDA).
+// The statements are the debug copy's (AnimOnly.exe 0x4E8DDA).
 void NiBezierRectangle::TessellateAdaptive( unsigned char level_ ) {
 	unsigned short segments = 1 << level_;
 	unsigned int i;
@@ -239,24 +240,26 @@ void NiBezierRectangle::TessellateAdaptive( unsigned char level_ ) {
 	memset( sideBits[3], 0, sideBytes );
 	Refine( 0, level_, 0, corners );
 
+	unsigned short lastRowStart = GRID_SEGMENTS * GRID_ROW;	// (name invented)
 	for ( i = 0; i < sideBytes; i++ ) {
 		unsigned char firstRow = 0;
 		unsigned char firstColumn = 0;
 		unsigned char lastColumn = 0;
 		unsigned char lastRow = 0;
 		for ( j = 0; j < 8; j++ ) {
-			unsigned short point = i * 8 + j;
+			unsigned short point = j + i * 8;
+			unsigned short index;
 			if ( point < GRID_ROW ) {
-				if ( vertexCache->IsSet( point ) ) {
+				if ( vertexCache->Get( point, index ) ) {
 					firstRow |= 1 << j;
 				}
-				if ( vertexCache->IsSet( point * GRID_ROW ) ) {
+				if ( vertexCache->Get( point * GRID_ROW, index ) ) {
 					firstColumn |= 1 << j;
 				}
-				if ( vertexCache->IsSet( point * GRID_ROW + GRID_SEGMENTS ) ) {
+				if ( vertexCache->Get( ( point + 1 ) * GRID_ROW - 1, index ) ) {
 					lastColumn |= 1 << j;
 				}
-				if ( vertexCache->IsSet( GRID_SEGMENTS * GRID_ROW + point ) ) {
+				if ( vertexCache->Get( lastRowStart + point, index ) ) {
 					lastRow |= 1 << j;
 				}
 			}
@@ -291,7 +294,6 @@ split, with two triangles.
 ================
 */
 // FUNCTION: STBC 0x842D50 ?Refine@NiBezierRectangle@@UAEXEEGPAE@Z
-// PARKED: register: the call set is retail's and /Od is identical to the debug copy (AnimOnly.exe 0x4E922E) but for frame slots; left are the base and index of the first Set's stores, the grow product's register in two Adds, and the tail of the second, which retail keeps in place where this build jumps to a shared one (all symbol numbering)
 void NiBezierRectangle::Refine( unsigned char depth, unsigned char level_, unsigned short first, unsigned char *corners ) {
 	unsigned short size = 1 << ( GetMaxLevel() - depth );
 	unsigned short half = size >> 1;
@@ -316,26 +318,10 @@ void NiBezierRectangle::Refine( unsigned char depth, unsigned char level_, unsig
 	unsigned short u = column;
 
 	// the sides run from point k to point k + 2
-	unsigned short us[6];
-	us[0] = u;
-	us[1] = u;
-	us[2] = u + size;
-	us[3] = u;
-	us[4] = u + size;
-	us[5] = u + size;
-	unsigned short vs[6];
-	vs[0] = v;
-	vs[1] = v;
-	vs[2] = v;
-	vs[3] = v + size;
-	vs[4] = v + size;
-	vs[5] = v + size;
+	unsigned short us[6] = { u, u, u + size, u, u + size, u + size };
+	unsigned short vs[6] = { v, v, v, v + size, v + size, v + size };
 
-	unsigned char split[4];
-	split[0] = 0;
-	split[1] = 0;
-	split[2] = 0;
-	split[3] = 0;
+	unsigned char split[4] = { 0, 0, 0, 0 };
 
 	unsigned short vertex;
 	if ( depth < GetMaxLevel() ) {
@@ -1429,7 +1415,7 @@ The clone shares the neighbours of the original.
 void NiBezierRectangle::CopyMembers( NiBezierRectangle *dest ) {
 	NiBezierPatch::CopyMembers( dest );
 
-	for ( unsigned int i = 0; i < 4; i++ ) {
+	for ( unsigned short i = 0; i < 4; i++ ) {
 		dest->neighbors[i] = neighbors[i];
 		dest->neighborEdges[i] = neighborEdges[i];
 	}
@@ -1451,14 +1437,14 @@ void NiBezierRectangle::CreateFromStream( NiStream &stream, NiObject *&object ) 
 ================
 NiBezierRectangle::LoadBinary
 
-The neighbour pointers are read back as they were saved, not as link IDs
-(a quirk of the original: they are never relinked).
+The neighbour pointers are read back as they were saved.
 ================
 */
 // FUNCTION: STBC 0x847CA0
 void NiBezierRectangle::LoadBinary( NiStream &stream ) {
 	NiBezierPatch::LoadBinary( stream );
 
+	// BUG: the saved addresses are read back as they are, not as link IDs, and never relinked
 	NiStreamLoadBinary( stream, neighbors, 4 );
 	NiStreamLoadBinary( stream, neighborEdges, 4 );
 }
@@ -1513,7 +1499,10 @@ bool NiBezierRectangle::IsEqual( NiObject *object ) {
 
 	NiBezierRectangle *rectangle = (NiBezierRectangle *)object;
 	for ( unsigned int i = 0; i < 4; i++ ) {
-		if ( neighbors[i] != rectangle->neighbors[i] || neighborEdges[i] != rectangle->neighborEdges[i] ) {
+		if ( neighbors[i] != rectangle->neighbors[i] ) {
+			return false;
+		}
+		if ( neighborEdges[i] != rectangle->neighborEdges[i] ) {
 			return false;
 		}
 	}

@@ -6,30 +6,30 @@
 #include "NiDynamicEffect.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00822440 _$E236
+// FUNCTION: STBC 0x00822440 _$E160
 // FUNCTION: STBC 0x00822460 _$E17
 // FUNCTION: STBC 0x00822480 _$E15
 // FUNCTION: STBC 0x00822490 _$E23
 // FUNCTION: STBC 0x008224b0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008224c0 _$E37
-// FUNCTION: STBC 0x008224d0 _$E96
-// FUNCTION: STBC 0x008224e0 _$E103
-// FUNCTION: STBC 0x008224f0 _$E116
-// FUNCTION: STBC 0x00822500 _$E41
-// FUNCTION: STBC 0x00822510 _$E45
-// FUNCTION: STBC 0x00822520 _$E49
-// FUNCTION: STBC 0x00822530 _$E53
-// FUNCTION: STBC 0x00822540 _$E75
-// FUNCTION: STBC 0x00822560 _$E203
-// FUNCTION: STBC 0x00822550 _$E121
-// FUNCTION: STBC 0x00822570 _$E207
+// FUNCTION: STBC 0x008224c0 _$E53
+// FUNCTION: STBC 0x008224d0 _$E57
+// FUNCTION: STBC 0x008224e0 _$E102
+// FUNCTION: STBC 0x008224f0 _$E115
+// FUNCTION: STBC 0x00822500 _$E61
+// FUNCTION: STBC 0x00822510 _$E65
+// FUNCTION: STBC 0x00822520 _$E69
+// FUNCTION: STBC 0x00822530 _$E73
+// FUNCTION: STBC 0x00822540 _$E95
+// FUNCTION: STBC 0x00822560 _$E127
+// FUNCTION: STBC 0x00822550 _$E120
+// FUNCTION: STBC 0x00822570 _$E131
 
 // DATA: STBC 0x9A2D60 ?freeList@NiDrawableItem@@2PAV1@A
 NiDrawableItem *NiDrawableItem::freeList;
 
-// FUNCTION: STBC 0x008222c0 _$E224
+// FUNCTION: STBC 0x008222c0 _$E148
 // DATA: STBC 0x9A2D40 ?blocks@NiDrawableItem@@2V?$NiTSimpleList@PAD@@A
 NiTSimpleList<char *> NiDrawableItem::blocks;
 
@@ -55,8 +55,8 @@ public:
 	}
 };
 
-// FUNCTION: STBC 0x008222d0 _$E229
-// FUNCTION: STBC 0x008222e0 _$E227
+// FUNCTION: STBC 0x008222d0 _$E153
+// FUNCTION: STBC 0x008222e0 _$E151
 static NiDrawableItemShutdown shutdown;
 
 // DATA: STBC 0x9797B8 ?blockSize@NiDrawableItem@@2HA
@@ -73,7 +73,7 @@ when it is empty. Other sizes go to the heap.
 // FUNCTION: STBC 0x822300 ??2NiDrawableItem@@SAPAXIPBDH@Z
 void *NiDrawableItem::operator new( size_t size, const char *file, int line ) {
 	if ( size != sizeof( NiDrawableItem ) ) {
-		return ::operator new( size );
+		return new char[size];
 	}
 
 	NiDrawableItem *object = freeList;
@@ -83,7 +83,7 @@ void *NiDrawableItem::operator new( size_t size, const char *file, int line ) {
 		// a new block: the first object is returned, the others chained into
 		// the free list
 		size_t blockBytes = sizeof( NiDrawableItem ) * blockSize;
-		object = (NiDrawableItem *)::operator new( blockBytes );
+		object = (NiDrawableItem *)new char[blockBytes];
 		if ( !object ) {
 			return 0;
 		}

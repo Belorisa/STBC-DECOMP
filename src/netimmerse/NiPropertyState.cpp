@@ -2,37 +2,52 @@
 
 #include "NiRTLib.h"
 #include "NiPropertyState.h"
+#include "NiAlphaProperty.h"
+#include "NiCorrectionProperty.h"
+#include "NiFogProperty.h"
+#include "NiMaterialProperty.h"
+#include "NiShadeProperty.h"
+#include "NiTextureModeProperty.h"
+#include "NiTextureProperty.h"
+#include "NiTransparentProperty.h"
+#include "NiWireframeProperty.h"
+#include "NiZBufferProperty.h"
+#include "NiDitherProperty.h"
+#include "NiVertexColorProperty.h"
+#include "NiSpecularProperty.h"
+#include "NiMultiTextureProperty.h"
+#include "NiStencilProperty.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00820ae0 _$E161
+// FUNCTION: STBC 0x00820ae0 _$E177
 // FUNCTION: STBC 0x00820a80 _$E17
 // FUNCTION: STBC 0x00820aa0 _$E15
 // FUNCTION: STBC 0x00820ab0 _$E23
 // FUNCTION: STBC 0x00820ad0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00820b00 _$E37
-// FUNCTION: STBC 0x00820b10 _$E41
-// FUNCTION: STBC 0x00820b20 _$E45
-// FUNCTION: STBC 0x00820b30 _$E49
-// FUNCTION: STBC 0x00820b40 _$E53
-// FUNCTION: STBC 0x00820b50 _$E58
-// FUNCTION: STBC 0x00820b80 _$E63
-// FUNCTION: STBC 0x00820bb0 _$E77
-// FUNCTION: STBC 0x00820be0 _$E83
-// FUNCTION: STBC 0x00820bf0 _$E123
-// FUNCTION: STBC 0x00820c20 _$E88
-// FUNCTION: STBC 0x00820c50 _$E100
-// FUNCTION: STBC 0x00820c60 _$E113
-// FUNCTION: STBC 0x00820c70 _$E133
-// FUNCTION: STBC 0x00820ca0 _$E138
-// FUNCTION: STBC 0x00820cd0 _$E148
-// FUNCTION: STBC 0x00820d00 _$E153
-// FUNCTION: STBC 0x00820d30 _$E68
-// FUNCTION: STBC 0x00820d60 _$E143
-// FUNCTION: STBC 0x00820d90 _$E128
-// FUNCTION: STBC 0x00820dc0 _$E118
-// FUNCTION: STBC 0x00820dd0 _$E93
+// FUNCTION: STBC 0x00820b00 _$E53
+// FUNCTION: STBC 0x00820b10 _$E57
+// FUNCTION: STBC 0x00820b20 _$E61
+// FUNCTION: STBC 0x00820b30 _$E65
+// FUNCTION: STBC 0x00820b40 _$E69
+// FUNCTION: STBC 0x00820b50 _$E75
+// FUNCTION: STBC 0x00820b80 _$E80
+// FUNCTION: STBC 0x00820bb0 _$E89
+// FUNCTION: STBC 0x00820be0 _$E95
+// FUNCTION: STBC 0x00820bf0 _$E100
+// FUNCTION: STBC 0x00820c20 _$E105
+// FUNCTION: STBC 0x00820c50 _$E112
+// FUNCTION: STBC 0x00820c60 _$E125
+// FUNCTION: STBC 0x00820c70 _$E130
+// FUNCTION: STBC 0x00820ca0 _$E135
+// FUNCTION: STBC 0x00820cd0 _$E140
+// FUNCTION: STBC 0x00820d00 _$E145
+// FUNCTION: STBC 0x00820d30 _$E150
+// FUNCTION: STBC 0x00820d60 _$E155
+// FUNCTION: STBC 0x00820d90 _$E160
+// FUNCTION: STBC 0x00820dc0 _$E165
+// FUNCTION: STBC 0x00820dd0 _$E170
 
 // DATA: STBC 0x9A2C70 ?states@NiPropertyState@@1IA
 unsigned int NiPropertyState::states;
@@ -147,10 +162,10 @@ the last call, so the renderer refreshes its cached copy.
 */
 // FUNCTION: STBC 0x8209A0 ?GetMaterial@NiPropertyState@@QBEPAVNiMaterialProperty@@XZ
 NiMaterialProperty *NiPropertyState::GetMaterial() const {
-	NiMaterialProperty *material = (NiMaterialProperty *)(NiProperty *)properties[NiMaterialProperty::MATERIAL];
+	NiMaterialProperty *material = (NiMaterialProperty *)(NiProperty *)properties[NiProperty::MATERIAL];
 	if ( material->GetChanged() ) {
 		material->SetChanged( false );
-		material->IncRevisionID();
+		material->SetRevisionID( material->GetRevisionID() + 1 );
 	}
 	return material;
 }

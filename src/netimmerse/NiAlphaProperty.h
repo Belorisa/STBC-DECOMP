@@ -92,11 +92,6 @@ public:
 		TEST_MAX_MODES
 	};
 
-	// the property's type number (Type, and GetType for the class)
-	enum {
-		ALPHA				= 0
-	};
-
 							// FUNCTION: STBC 0x500970 ??0NiAlphaProperty@@QAE@XZ @game/MapWindow
 							NiAlphaProperty() {
 								SetAlphaBlending( false );

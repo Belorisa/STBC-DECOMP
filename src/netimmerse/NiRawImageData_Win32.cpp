@@ -9,15 +9,15 @@
 #include "NiRawImageData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00822220 _$E51
+// FUNCTION: STBC 0x00822220 _$E67
 // FUNCTION: STBC 0x00822240 _$E17
 // FUNCTION: STBC 0x00822260 _$E15
 // FUNCTION: STBC 0x00822270 _$E23
 // FUNCTION: STBC 0x00822290 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008222a0 _$E37
-// FUNCTION: STBC 0x008222b0 _$E44
+// FUNCTION: STBC 0x008222a0 _$E53
+// FUNCTION: STBC 0x008222b0 _$E60
 
 /*
 ================
@@ -29,6 +29,7 @@ The pixel buffer, of a size in bytes.
 // FUNCTION: STBC 0x8221F0
 void NiRawImageData::AllocateImage( unsigned int size ) {
 	data = new unsigned char[size];
+	assert( data != NULL );
 }
 
 /*

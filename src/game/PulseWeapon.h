@@ -64,7 +64,7 @@ public:
 	virtual TGPoint3	CalculateRoughDirection( void );
 	virtual float	CalculateWeaponAppeal( void );
 
-	virtual float	VirtualSlot37( void );
+	virtual float	VirtualSlot37( void );	// 1.0; which code asks for it is not known
 
 	static PulseWeapon *	Create( void ) { return new PulseWeapon; }
 	static PulseWeapon *	Cast( TGObject * );

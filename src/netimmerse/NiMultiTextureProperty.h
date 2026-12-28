@@ -27,10 +27,9 @@
 #ifndef __NIMULTITEXTUREPROPERTY_H__
 #define __NIMULTITEXTUREPROPERTY_H__
 
-#include "NiTextureModeProperty.h"
-#include "NiStencilProperty.h"
-#include "NiTArray.h"
 #include "renderer/NiImage.h"
+#include "NiTextureModeProperty.h"
+#include "NiTArray.h"
 #include "NiStreamMacros.h"
 
 // FUNCTION: STBC 0x803720 ??_GNiMultiTextureProperty@@UAEPAXI@Z
@@ -62,7 +61,7 @@ public:
 		NiTArray<NiImage *>		imageLinkIDs;
 	};
 
-	// one texture map (the class name is invented)
+	// one texture map (DamageTool.exe's name: ?IsEqual@Map@NiMultiTextureProperty@@QAE_NPAV12@@Z, 0x45ACA0)
 	class Map {
 	public:
 		NiPointer<NiImage>		image;
@@ -71,8 +70,11 @@ public:
 		unsigned int			texCoord;		// the texture coordinate set
 		short					l;				// as NiTextureModeProperty's
 		short					k;
-		unsigned char			unknown14;
-		unsigned char			unknown15;
+		// two flags streamed after l and k from "3.04" on; nothing else reads
+		// them (Gamebryo 1.2.2: NiTexturingProperty::Map::LoadBinary reads them
+		// from older files into a discarded NiBool abManual[2])
+		unsigned char			manual0;
+		unsigned char			manual1;
 
 		// an image's map; its out-of-line copy (0x453D80) comes from a game
 		// unit (Gamebryo lineage order: image, texture set, clamp, filter)
@@ -84,8 +86,8 @@ public:
 									texCoord = texCoord_;
 									l = 0;
 									k = -75;
-									unknown14 = 0;
-									unknown15 = 0;
+									manual0 = 0;
+									manual1 = 0;
 								}
 
 		// the members, as the SDK's debug NetImmerse 3.1 reads them
@@ -107,8 +109,8 @@ public:
 									texCoord = 0;
 									l = 0;
 									k = -75;
-									unknown14 = 0;
-									unknown15 = 0;
+									manual0 = 0;
+									manual1 = 0;
 								}
 
 		// a copy of a map, sharing its image (CopyMembers expands it)
@@ -119,8 +121,8 @@ public:
 									texCoord = map.texCoord;
 									l = map.l;
 									k = map.k;
-									unknown14 = map.unknown14;
-									unknown15 = map.unknown15;
+									manual0 = map.manual0;
+									manual1 = map.manual1;
 								}
 
 		// the image as its link ID, then the members (names invented); the
@@ -164,11 +166,6 @@ public:
 	// FUNCTION: STBC 0x803750 ?Type@NiMultiTextureProperty@@UAEHXZ
 	virtual int				Type() { return MULTI_TEXTURE; }
 	static int				GetType() { return MULTI_TEXTURE; }
-
-	// the property's type number (Type, and GetType for the class)
-	enum {
-		MULTI_TEXTURE		= 13
-	};
 
 							NiMultiTextureProperty();
 							~NiMultiTextureProperty();

@@ -8,28 +8,28 @@
 #include "NiSortedObject.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007e3480 _$E37
-// FUNCTION: STBC 0x007e3490 _$E41
-// FUNCTION: STBC 0x007e34a0 _$E65
-// FUNCTION: STBC 0x007e34b0 _$E69
-// FUNCTION: STBC 0x007e34c0 _$E73
-// FUNCTION: STBC 0x007e34d0 _$E77
-// FUNCTION: STBC 0x007e34e0 _$E99
-// FUNCTION: STBC 0x007e34f0 _$E48
-// FUNCTION: STBC 0x007e3500 _$E61
-// FUNCTION: STBC 0x007e3510 _$E104
-// FUNCTION: STBC 0x007e35d0 _$E191
-// FUNCTION: STBC 0x007e3620 _$E207
+// FUNCTION: STBC 0x007e3480 _$E53
+// FUNCTION: STBC 0x007e3490 _$E57
+// FUNCTION: STBC 0x007e34a0 _$E81
+// FUNCTION: STBC 0x007e34b0 _$E85
+// FUNCTION: STBC 0x007e34c0 _$E89
+// FUNCTION: STBC 0x007e34d0 _$E93
+// FUNCTION: STBC 0x007e34e0 _$E115
+// FUNCTION: STBC 0x007e34f0 _$E64
+// FUNCTION: STBC 0x007e3500 _$E77
+// FUNCTION: STBC 0x007e3510 _$E120
+// FUNCTION: STBC 0x007e35d0 _$E127
+// FUNCTION: STBC 0x007e3620 _$E131
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007e3460 _$E240
+// FUNCTION: STBC 0x007e3460 _$E164
 // FUNCTION: STBC 0x007e3340 _$E17
 // FUNCTION: STBC 0x007e3360 _$E15
 // FUNCTION: STBC 0x007e3370 _$E23
 // FUNCTION: STBC 0x007e3390 _$E21
 
-// FUNCTION: STBC 0x007e2a00 _$E227
-// FUNCTION: STBC 0x007e2a20 _$E224
+// FUNCTION: STBC 0x007e2a00 _$E151
+// FUNCTION: STBC 0x007e2a20 _$E148
 // DATA: STBC 0x9A1720 ?rtti@NiRender@@2VNiRTTI@@B
 const NiRTTI NiRender::rtti( "NiRender", &NiObject::rtti );
 
@@ -43,8 +43,8 @@ NiImplementRegister( NiRender )
 
 // Defined after RegisterLoader: its initialisers follow RegisterLoader in retail (0x7E2B90),
 // and its exit guard is bit 1 of a byte of its own (0x9A16ED).
-// FUNCTION: STBC 0x007e2b90 _$E233
-// FUNCTION: STBC 0x007e2bd0 _$E230
+// FUNCTION: STBC 0x007e2b90 _$E157
+// FUNCTION: STBC 0x007e2bd0 _$E154
 // DATA: STBC 0x9A16F0 ?allRenderers@NiRender@@2V?$NiTList@PAVNiRender@@@@A
 NiTList<NiRender *> NiRender::allRenderers( 2 );
 
@@ -113,7 +113,7 @@ NiRender::RemoveEffect
 // FUNCTION: STBC 0x7E2EF0
 void NiRender::RemoveEffect( NiDynamicEffect *effect ) {
 	NiTListIterator pos = allRenderers.GetHeadPos();
-	NiRender *render;
+	NiRender *render = NULL;
 	while ( ( render = allRenderers.GetNext( pos ) ) != 0 ) {
 		render->PurgeEffect( effect );
 	}
@@ -127,7 +127,7 @@ NiRender::RemoveGeometryData
 // FUNCTION: STBC 0x7E2F20
 void NiRender::RemoveGeometryData( NiGeometryData *data ) {
 	NiTListIterator pos = allRenderers.GetHeadPos();
-	NiRender *render;
+	NiRender *render = NULL;
 	while ( ( render = allRenderers.GetNext( pos ) ) != 0 ) {
 		render->PurgeGeometryData( data );
 	}
@@ -163,9 +163,9 @@ void NiRender::DrawDrawable( NiCamera *camera, NiDrawableItem *object ) {
 	NiPointer<NiAccumulator> savedSorter = sorter;
 	sorter = 0;
 	NiPointer<NiDynamicEffectState> savedEffects = GetEffectState();
-	SetEffectState( object->geometry->GetEffectState() );
+	SetEffectState( object->GetGeometry()->GetEffectState() );
 	NiPointer<NiPropertyState> savedProperties = GetPropertyState();
-	SetPropertyState( object->geometry->GetPropertyState() );
+	SetPropertyState( object->GetGeometry()->GetPropertyState() );
 
 	object->DisplaySorted( camera );
 

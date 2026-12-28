@@ -200,7 +200,7 @@ protected:
 	char *					filename;		// owned copy of the stream's file name
 	char *					localName;		// freed by the destructor (Gamebryo 1.1.2: NiAudioSource's m_pcLocalName, after m_pcFilename)
 	SourceType				type;
-	int						unknownD4;
+	int						unknownD4;		// nothing reads or writes it (Gamebryo 1.1.2's m_iLoopCount stands here, but this version streams a loop flag it drops)
 	NiProvider_Info *		provider;		// the provider of a 3D sample
 	void *					fileImage;		// the sample's file image, owned by the caller
 	void *					handle;			// the Miles sample or stream

@@ -5,8 +5,8 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007b70d0 _$E37
-// FUNCTION: STBC 0x007b70f0 _$E36
+// FUNCTION: STBC 0x007b70d0 _$E53
+// FUNCTION: STBC 0x007b70f0 _$E52
 // FUNCTION: STBC 0x007b7100 _$E17
 // FUNCTION: STBC 0x007b7110 _$E14
 // FUNCTION: STBC 0x007b7120 _$E16
@@ -27,24 +27,24 @@ time went back before it.
 */
 // FUNCTION: STBC 0x7B6F70
 bool NiVisKey::GenInterp( float time, NiVisKey **keys, unsigned int numKeys, unsigned int &lastIndex ) {
-	if ( keys[0]->time >= time ) {
+	if ( keys[0]->GetTime() >= time ) {
 		lastIndex = 0;
-		return keys[0]->visible;
+		return keys[0]->GetVisible();
 	}
 
 	unsigned int last = numKeys - 1;
-	if ( keys[last]->time <= time ) {
+	if ( keys[last]->GetTime() <= time ) {
 		lastIndex = last;
-		return keys[last]->visible;
+		return keys[last]->GetVisible();
 	}
 
-	if ( keys[lastIndex]->time > time ) {
+	if ( keys[lastIndex]->GetTime() > time ) {
 		lastIndex = 0;
 	}
 
 	for ( unsigned int i = lastIndex + 1; i <= last; i++ ) {
-		if ( keys[i]->time > time ) {
-			return keys[lastIndex]->visible;
+		if ( keys[i]->GetTime() > time ) {
+			return keys[lastIndex]->GetVisible();
 		}
 		lastIndex++;
 	}

@@ -16,18 +16,19 @@
 #include "TGModelManager.h"
 #include "NiKeyframeController.h"
 #include "NiVisController.h"
+#include "renderer/NiImage.h"
 #include "NiNode.h"
 #include "NiStream.h"
 #include "NiMath.h"
 #include "TGAnimTrack.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006cc7e0 _$E279
-// FUNCTION: STBC 0x006cc800 _$E278
+// FUNCTION: STBC 0x006cc7e0 _$E192
+// FUNCTION: STBC 0x006cc800 _$E191
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006cc940 _$E135
-// FUNCTION: STBC 0x006cc950 _$E134
+// FUNCTION: STBC 0x006cc940 _$E151
+// FUNCTION: STBC 0x006cc950 _$E150
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x006cc5b0 _$E32
@@ -40,38 +41,38 @@
 // FUNCTION: STBC 0x006cc620 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006cc6e0 _$E77
-// FUNCTION: STBC 0x006cc6f0 _$E76
-// FUNCTION: STBC 0x006cc700 _$E66
-// FUNCTION: STBC 0x006cc710 _$E65
-// FUNCTION: STBC 0x006cc7b0 _$E47
-// FUNCTION: STBC 0x006cc7c0 _$E46
-// FUNCTION: STBC 0x006cc810 _$E93
-// FUNCTION: STBC 0x006cc820 _$E92
-// FUNCTION: STBC 0x006cc830 _$E97
-// FUNCTION: STBC 0x006cc840 _$E96
-// FUNCTION: STBC 0x006cc880 _$E101
-// FUNCTION: STBC 0x006cc890 _$E100
-// FUNCTION: STBC 0x006cc8a0 _$E105
-// FUNCTION: STBC 0x006cc8b0 _$E104
-// FUNCTION: STBC 0x006cc8c0 _$E109
-// FUNCTION: STBC 0x006cc8d0 _$E108
-// FUNCTION: STBC 0x006cc8e0 _$E113
-// FUNCTION: STBC 0x006cc8f0 _$E112
-// FUNCTION: STBC 0x006cc900 _$E117
-// FUNCTION: STBC 0x006cc910 _$E116
-// FUNCTION: STBC 0x006cc920 _$E130
-// FUNCTION: STBC 0x006cc930 _$E129
-// FUNCTION: STBC 0x006cc960 _$E139
-// FUNCTION: STBC 0x006cc970 _$E138
-// FUNCTION: STBC 0x006cc980 _$E268
-// FUNCTION: STBC 0x006cc990 _$E267
-// FUNCTION: STBC 0x006cc9a0 _$E272
-// FUNCTION: STBC 0x006cc9b0 _$E271
-// FUNCTION: STBC 0x006cc9c0 _$E152
-// FUNCTION: STBC 0x006cc9d0 _$E151
-// FUNCTION: STBC 0x006cc9e0 _$E165
-// FUNCTION: STBC 0x006cc9f0 _$E164
+// FUNCTION: STBC 0x006cc6e0 _$E54
+// FUNCTION: STBC 0x006cc6f0 _$E53
+// FUNCTION: STBC 0x006cc700 _$E68
+// FUNCTION: STBC 0x006cc710 _$E67
+// FUNCTION: STBC 0x006cc7b0 _$E77
+// FUNCTION: STBC 0x006cc7c0 _$E76
+// FUNCTION: STBC 0x006cc810 _$E109
+// FUNCTION: STBC 0x006cc820 _$E108
+// FUNCTION: STBC 0x006cc830 _$E113
+// FUNCTION: STBC 0x006cc840 _$E112
+// FUNCTION: STBC 0x006cc880 _$E117
+// FUNCTION: STBC 0x006cc890 _$E116
+// FUNCTION: STBC 0x006cc8a0 _$E121
+// FUNCTION: STBC 0x006cc8b0 _$E120
+// FUNCTION: STBC 0x006cc8c0 _$E125
+// FUNCTION: STBC 0x006cc8d0 _$E124
+// FUNCTION: STBC 0x006cc8e0 _$E129
+// FUNCTION: STBC 0x006cc8f0 _$E128
+// FUNCTION: STBC 0x006cc900 _$E133
+// FUNCTION: STBC 0x006cc910 _$E132
+// FUNCTION: STBC 0x006cc920 _$E146
+// FUNCTION: STBC 0x006cc930 _$E145
+// FUNCTION: STBC 0x006cc960 _$E155
+// FUNCTION: STBC 0x006cc970 _$E154
+// FUNCTION: STBC 0x006cc980 _$E161
+// FUNCTION: STBC 0x006cc990 _$E160
+// FUNCTION: STBC 0x006cc9a0 _$E165
+// FUNCTION: STBC 0x006cc9b0 _$E164
+// FUNCTION: STBC 0x006cc9c0 _$E172
+// FUNCTION: STBC 0x006cc9d0 _$E171
+// FUNCTION: STBC 0x006cc9e0 _$E185
+// FUNCTION: STBC 0x006cc9f0 _$E184
 
 /*
 ================
@@ -126,7 +127,7 @@ int TGAnimationEntry::Load( char *file ) {
 		return 0;
 	}
 	NiObject *object = stream.GetObjectAt( 0 );
-	if ( object != NULL && object->IsKindOf( &NiNode::rtti ) ) {
+	if ( NiIsKindOf( NiNode, object ) ) {
 		root = (NiNode *)object;
 	}
 	LoadFromNode( root );
@@ -156,7 +157,6 @@ copied and that is named "Bip01" makes the animation move the pelvis.
 ================
 */
 // FUNCTION: STBC 0x006cab00 ?AddNode@TGAnimationEntry@@QAEXPAVNiAVObject@@@Z
-// PARKED: schedule tie only: after SetAppCulled's call retail reloads numVisKeys before object (0x6CB06B), this build object first
 void TGAnimationEntry::AddNode( NiAVObject *object ) {
 	TGNodeAnimation *node = NULL;
 	unsigned int i;
@@ -179,12 +179,12 @@ void TGAnimationEntry::AddNode( NiAVObject *object ) {
 		node->SetKeyframeData( copy );
 		node->SetName( name );
 		nodes.Insert( node );
-		node->SetRotate( object->GetRotate() );
-		node->SetTranslate( object->GetTranslate() );
-		node->SetScale( object->GetScale() );
+		node->rotate = object->GetRotate();
+		node->translate = object->GetTranslate();
+		node->scale = object->GetScale();
 
 		if ( rotKeys != NULL ) {
-			NiRotKey::CopyFunction copyKey = NiRotKey::copyFunctions[rotKeyType];
+			NiRotKey::CopyFunction copyKey = NiRotKey::GetCopyFunction( rotKeyType );
 			NiRotKey **keys = new NiRotKey *[numRotKeys];
 			for ( i = 0; i < numRotKeys; i++ ) {
 				keys[i] = copyKey( rotKeys[i] );
@@ -194,7 +194,7 @@ void TGAnimationEntry::AddNode( NiAVObject *object ) {
 			copy->ReplaceRotAnim( NULL, 0, NiRotKey::NOINTERP );
 		}
 		if ( posKeys != NULL ) {
-			NiPosKey::CopyFunction copyKey = NiPosKey::copyFunctions[posKeyType];
+			NiPosKey::CopyFunction copyKey = NiPosKey::GetCopyFunction( posKeyType );
 			NiPosKey **keys = new NiPosKey *[numPosKeys];
 			for ( i = 0; i < numPosKeys; i++ ) {
 				keys[i] = copyKey( posKeys[i] );
@@ -207,7 +207,7 @@ void TGAnimationEntry::AddNode( NiAVObject *object ) {
 			copy->ReplacePosAnim( NULL, 0, NiPosKey::NOINTERP );
 		}
 		if ( scaleKeys != NULL ) {
-			NiFloatKey::CopyFunction copyKey = NiFloatKey::copyFunctions[scaleKeyType];
+			NiFloatKey::CopyFunction copyKey = NiFloatKey::GetCopyFunction( scaleKeyType );
 			NiFloatKey **keys = new NiFloatKey *[numKeys];
 			for ( i = 0; i < numKeys; i++ ) {
 				keys[i] = copyKey( scaleKeys[i], 0 );
@@ -228,7 +228,7 @@ void TGAnimationEntry::AddNode( NiAVObject *object ) {
 			node->SetKeyframeData( NULL );	// BUG: redundant: the constructor cleared it
 			node->SetName( name );
 			nodes.Insert( node );
-			node->SetAppCulled( object->GetAppCulled() );
+			node->appCulled = object->GetAppCulled();
 		}
 		NiVisData *copy = new NiVisData;
 		node->SetVisData( copy );
@@ -339,8 +339,8 @@ is set, the blender's other animations stop the track. Always 1.
 ================
 */
 // FUNCTION: STBC 0x006cb450 ?BlendAnimation@TGAnimationEntry@@QAEHPAVTGAnimBlender@@MM_N11PAD@Z
-// DRAFT: the calls and branches are retail's; registers: retail gives the keyframe data esi and the track pointer edi, and in the blend branches keeps this in ebx and the duration in esi, with the scale result in bl; this build gives ebx to the rotation result and edi to the scale keys
 int TGAnimationEntry::BlendAnimation( TGAnimBlender *blender, float start, float duration, bool looping, bool exclusive, bool useDefault, char *nextAnimation ) {
+	// MATCH-PENDING: R17, useDefault is tested once for each kind of key; retail runs the three tests as two straight chains of calls, so no instruction shows the second and the third, only the registers and the scale's frame slot, shared with rotKeys (0x6CB5B4, 0x6CB61A); one test around the three calls gives 64.9
 	int count = blender->GetTrackCount();
 	TGAnimTrack **tracks = blender->GetTracks();
 	for ( int i = 0; i < count; i++ ) {
@@ -381,13 +381,19 @@ int TGAnimationEntry::BlendAnimation( TGAnimBlender *blender, float start, float
 					NiQuaternion rotation;
 					rotation.FromRotation( rotate );
 					rotBlended = BlendRotKeys( tracks[i], rotKeys, numRotKeys, rotKeyType, duration, &rotation );
+				} else {
+					rotBlended = BlendRotKeys( tracks[i], rotKeys, numRotKeys, rotKeyType, duration, NULL );
+				}
+				if ( useDefault ) {
 					NiPoint3 translate = node->GetTranslate();
 					posBlended = BlendPosKeys( tracks[i], posKeys, numPosKeys, posKeyType, duration, &translate );
+				} else {
+					posBlended = BlendPosKeys( tracks[i], posKeys, numPosKeys, posKeyType, duration, NULL );
+				}
+				if ( useDefault ) {
 					float scale = node->GetScale();
 					scaleBlended = BlendScaleKeys( tracks[i], scaleKeys, numScaleKeys, scaleKeyType, duration, &scale );
 				} else {
-					rotBlended = BlendRotKeys( tracks[i], rotKeys, numRotKeys, rotKeyType, duration, NULL );
-					posBlended = BlendPosKeys( tracks[i], posKeys, numPosKeys, posKeyType, duration, NULL );
 					scaleBlended = BlendScaleKeys( tracks[i], scaleKeys, numScaleKeys, scaleKeyType, duration, NULL );
 				}
 				if ( !rotBlended && !posBlended && !scaleBlended ) {
@@ -631,7 +637,7 @@ int TGAnimationEntry::UseDefault( TGAnimBlender *blender ) {
 		}
 		if ( keyframeData != NULL ) {
 			NiObjectNET *target = keyframes->GetTarget();
-			if ( target == NULL || !target->IsKindOf( &NiAVObject::rtti ) ) {
+			if ( !NiIsKindOf( NiAVObject, target ) ) {
 				continue;
 			}
 			NiAVObject *object = NiDynamicCast( NiAVObject, target );
@@ -642,7 +648,7 @@ int TGAnimationEntry::UseDefault( TGAnimBlender *blender ) {
 		}
 		if ( visData != NULL ) {
 			NiObjectNET *target = visibility->GetTarget();
-			if ( target == NULL || !target->IsKindOf( &NiAVObject::rtti ) ) {
+			if ( !NiIsKindOf( NiAVObject, target ) ) {
 				continue;
 			}
 			NiAVObject *object = NiDynamicCast( NiAVObject, target );
@@ -803,7 +809,7 @@ int TGAnimationEntry::PositionUsingAnimation( TGAnimBlender *blender ) {
 			NiKeyframeData *data = node->keyframeData;
 			if ( data != NULL ) {
 				NiObjectNET *target = keyframes->GetTarget();
-				if ( target != NULL && target->IsKindOf( &NiAVObject::rtti ) ) {
+				if ( NiIsKindOf( NiAVObject, target ) ) {
 					NiAVObject *object = NiDynamicCast( NiAVObject, target );
 					NiMatrix3 rotate = node->rotate;
 					object->SetRotate( rotate );

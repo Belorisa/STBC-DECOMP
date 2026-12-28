@@ -8,13 +8,13 @@
 #include "NiTriShapeData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008217f0 _$E48
-// FUNCTION: STBC 0x00821800 _$E56
-// FUNCTION: STBC 0x00821810 _$E60
-// FUNCTION: STBC 0x00821820 _$E64
+// FUNCTION: STBC 0x008217f0 _$E64
+// FUNCTION: STBC 0x00821800 _$E72
+// FUNCTION: STBC 0x00821810 _$E76
+// FUNCTION: STBC 0x00821820 _$E80
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00821770 _$E71
+// FUNCTION: STBC 0x00821770 _$E87
 // FUNCTION: STBC 0x00821790 _$E17
 // FUNCTION: STBC 0x008217b0 _$E15
 // FUNCTION: STBC 0x008217c0 _$E23

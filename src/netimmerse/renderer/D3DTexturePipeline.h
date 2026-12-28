@@ -24,11 +24,16 @@
 #ifndef __D3DTEXTUREPIPELINE_H__
 #define __D3DTEXTUREPIPELINE_H__
 
+// Retail registers the alpha and stencil properties ahead of NiRender.h's run in
+// this class's unit (0x8D6778-0x8D6794), and one after the other in NiDirect3D's
+// too (0x8D6674, 0x8D6678).
+#include "NiAlphaProperty.h"
+#include "NiStencilProperty.h"
+#include "NiRender.h"
 #include "NiD3D7.h"
 #include "NiPointer.h"
 #include "NiImage.h"
 #include "NiDDImage.h"
-#include "NiAlphaProperty.h"
 #include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include "NiMultiTextureProperty.h"
@@ -51,7 +56,7 @@ A texture mode's stage operations. The name is invented.
 ================
 */
 struct NiD3DTextureOps {
-	unsigned int			unknown00;
+	unsigned int			unknown00;		// nothing reads or writes it
 	DWORD					colorOp;		// D3DTOP_
 	DWORD					alphaOp;		// D3DTOP_
 };
@@ -90,18 +95,13 @@ public:
 	// FUNCTION: STBC 0x7CCA50 ??1DeviceStage@D3DTexturePipeline@@QAE@XZ
 	class DeviceStage {
 	public:
-		// a stage's operations and coordinate set, with the texture cleared
-		// and the addressing and filtering at their defaults (name invented)
-		void					Set( DWORD colorOp_, DWORD colorArg1_, DWORD colorArg2_, DWORD alphaOp_, DWORD alphaArg1_,
-									 DWORD alphaArg2_, DWORD texCoordIndex_ );
-
 		DWORD					colorOp;		// D3DTOP_
 		DWORD					colorArg1;		// D3DTA_
 		DWORD					colorArg2;		// D3DTA_
 		DWORD					alphaOp;		// D3DTOP_
 		DWORD					alphaArg1;		// D3DTA_
 		DWORD					alphaArg2;		// D3DTA_
-		NiPointer<NiImage>		texture;		// set on the device stage
+		NiPointer<NiDDImage>	texture;		// set on the device stage
 		DWORD					texCoordIndex;	// D3DTSS_TEXCOORDINDEX
 		DWORD					addressU;		// D3DTADDRESS_; set on the device for both directions
 		DWORD					addressV;		// D3DTADDRESS_
@@ -270,6 +270,9 @@ public:
 	// resets the pass state, at the start of each frame and after each
 	// object drawn in passes (name invented)
 	void					ResetPasses() { effectState = NULL; ClearProjectedTextures(); }
+	// how the sphere-mapped effects get their coordinates, in world space or
+	// in the camera's (name invented; AnimOnly.exe 0x513EA0)
+	void					SetWorldSpaceSphereMapping( bool worldSpace ) { coordGenFunctions[2] = worldSpace ? &D3DTexturePipeline::PackWorldSphereEffect : &D3DTexturePipeline::PackCameraSphereEffect; }
 
 	IDirect3DDevice7 *		device;					// referenced at construction
 	D3DDEVICEDESC7			deviceDesc;				// copied at construction
@@ -351,27 +354,6 @@ inline D3DTexturePipeline::TextureSettings::TextureSettings() {
 	projected = false;
 	vertexColor = true;
 	source = NULL;
-}
-
-/*
-================
-D3DTexturePipeline::DeviceStage::Set
-================
-*/
-inline void D3DTexturePipeline::DeviceStage::Set( DWORD colorOp_, DWORD colorArg1_, DWORD colorArg2_, DWORD alphaOp_, DWORD alphaArg1_,
-										  DWORD alphaArg2_, DWORD texCoordIndex_ ) {
-	colorOp = colorOp_;
-	colorArg1 = colorArg1_;
-	colorArg2 = colorArg2_;
-	alphaOp = alphaOp_;
-	alphaArg1 = alphaArg1_;
-	alphaArg2 = alphaArg2_;
-	texture = NULL;
-	texCoordIndex = texCoordIndex_;
-	addressU = D3DTADDRESS_WRAP;
-	addressV = D3DTADDRESS_WRAP;
-	filterMode = 0;
-	transformMode = 0;
 }
 
 #endif /* !__D3DTEXTUREPIPELINE_H__ */

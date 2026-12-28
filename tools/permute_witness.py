@@ -7,8 +7,9 @@ An exact candidate makes retail's bytes; so may many spellings. A witness is ano
 - **AnimOnly** (tools/sdkdebug.py): the SDK's /Od debug build of NetImmerse 3.1. /Od keeps statements nearly literal
   (no scheduling, every operand in source order), so a reordered statement or swapped comparison shows. The base and
   the candidate are both compiled at /Od (the /Od variant that reads AnimOnly's copy best for the base) and compared
-  with AnimOnly's copy of the function (its map pair) by the masked ratio `sdkdebug cmp` prints. The candidate is
-  **refuted** when it reads AnimOnly's copy worse than the base does, **supported** when better, neutral when equal.
+  with AnimOnly's copy of the function (its map pair) by the masked ratio `sdkdebug cmp` prints, then by the number of
+  jumps that go to another place (the ratio blanks targets). The candidate is **refuted** when it reads AnimOnly's
+  copy worse than the base does, **supported** when better, neutral when equal.
 - **Sibling builds** (tools/sibling.py: demo, the 1.0 executable, DamageTool, MPE): release builds of nearly the same
   source, with the same compiler. When a sibling's copy is the base's code (instructions equal with addresses
   masked) and not retail's, that build compiled the base's spelling into what ours makes: retail's difference comes
@@ -91,22 +92,26 @@ def animonly(se, base_text, cand_text, workdir):
         ours = od_listing(se, base_text, gz, back, workdir / "base")
         if ours is None:
             continue
-        r = sdkdebug.compare(ours, theirs)[0]
-        if best is None or r > best[0]:
-            best = (r, gz, back)
+        r, _, sm, _ = sdkdebug.compare(ours, theirs)
+        j = len(sdkdebug.jumps_differ(ours, theirs, sm))
+        if best is None or (r, -j) > (best[0], -best[3]):
+            best = (r, gz, back, j)
     if best is None:
         return None, "the base doesn't compile at /Od"
-    rb, gz, back = best
+    rb, gz, back, jb = best
     cand = od_listing(se, cand_text, gz, back, workdir / "cand")
     if cand is None:
         return None, "the candidate doesn't compile at /Od"
-    rc = sdkdebug.compare(cand, theirs)[0]
+    rc, _, sm, _ = sdkdebug.compare(cand, theirs)
+    jc = len(sdkdebug.jumps_differ(cand, theirs, sm))
     detail = "AnimOnly 0x%s at %s: base %.1f%%, candidate %.1f%%" % (p["debug"][2:].upper(),
                                                                     sdkdebug.variant_name(gz, back),
                                                                     100 * rb, 100 * rc)
-    if rc + 1e-9 < rb:
+    if jb or jc:
+        detail += "; jumps that go elsewhere: base %d, candidate %d" % (jb, jc)
+    if rc + 1e-9 < rb or abs(rc - rb) <= 1e-9 and jc > jb:
         return "refuted", detail
-    if rc > rb + 1e-9:
+    if rc > rb + 1e-9 or jc < jb:
         return "supported", detail
     return "neutral", detail
 

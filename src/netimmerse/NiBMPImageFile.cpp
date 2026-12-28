@@ -9,15 +9,15 @@
 #include "NiImageFile.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00824bd0 _$E54
+// FUNCTION: STBC 0x00824bd0 _$E70
 // FUNCTION: STBC 0x00824bf0 _$E17
 // FUNCTION: STBC 0x00824c10 _$E15
 // FUNCTION: STBC 0x00824c20 _$E23
 // FUNCTION: STBC 0x00824c40 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00824c50 _$E40
-// FUNCTION: STBC 0x00824c60 _$E47
+// FUNCTION: STBC 0x00824c50 _$E56
+// FUNCTION: STBC 0x00824c60 _$E63
 
 // the bitmap file's signature, "BM"
 #define BMP_SIGNATURE			0x4D42
@@ -51,7 +51,7 @@ bool NiReadBMP( NiFile &file, NiRawImageData *image ) {
 	unsigned short bitCount;
 	unsigned int size;
 	unsigned int compression;
-	unsigned int width;
+	int width;
 	int height;
 	unsigned int dataOffset;
 	int xPelsPerMeter, yPelsPerMeter;
@@ -60,28 +60,28 @@ bool NiReadBMP( NiFile &file, NiRawImageData *image ) {
 	unsigned int imageHeight = 0;
 	bool bottomUp = false;
 
-	NiBinaryStreamLoad( file, &signature, 1 );
+	NiStreamLoadBinary( file, signature );
 	if ( signature != BMP_SIGNATURE ) {
 		return false;
 	}
 
 	// the file header: the size and the reserved words are skipped
-	NiBinaryStreamLoad( file, &size, 1 );
+	NiStreamLoadBinary( file, size );
 	file.Seek( 4, NiFile::seekCur );
-	NiBinaryStreamLoad( file, &dataOffset, 1 );
+	NiStreamLoadBinary( file, dataOffset );
 
 	// the info header
-	NiBinaryStreamLoad( file, &size, 1 );
-	NiBinaryStreamLoad( file, &width, 1 );
-	NiBinaryStreamLoad( file, &height, 1 );
-	NiBinaryStreamLoad( file, &planes, 1 );
-	NiBinaryStreamLoad( file, &bitCount, 1 );
-	NiBinaryStreamLoad( file, &compression, 1 );
-	NiBinaryStreamLoad( file, &imageSize, 1 );
-	NiBinaryStreamLoad( file, &xPelsPerMeter, 1 );
-	NiBinaryStreamLoad( file, &yPelsPerMeter, 1 );
-	NiBinaryStreamLoad( file, &colorsUsed, 1 );
-	NiBinaryStreamLoad( file, &colorsImportant, 1 );
+	NiStreamLoadBinary( file, size );
+	NiStreamLoadBinary( file, width );
+	NiStreamLoadBinary( file, height );
+	NiStreamLoadBinary( file, planes );
+	NiStreamLoadBinary( file, bitCount );
+	NiStreamLoadBinary( file, compression );
+	NiStreamLoadBinary( file, imageSize );
+	NiStreamLoadBinary( file, xPelsPerMeter );
+	NiStreamLoadBinary( file, yPelsPerMeter );
+	NiStreamLoadBinary( file, colorsUsed );
+	NiStreamLoadBinary( file, colorsImportant );
 
 	if ( size == 4 ) {
 		return false;
@@ -128,7 +128,7 @@ bool NiReadBMP( NiFile &file, NiRawImageData *image ) {
 	if ( format == NiRawImageData::FORMAT_PALETTIZED ) {
 		assert( image->GetPalette() );
 		if ( colorsUsed ) {
-			NiBinaryStreamLoad( file, (unsigned char *)image->GetPalette(), colorsUsed * 4 );
+			NiStreamLoadBinary( file, (char *)image->GetPalette(), colorsUsed * 4 );
 		}
 		NiPaletteEntry *entry = image->GetPalette();
 		for ( unsigned int i = 0; i < colorsUsed; i++, entry++ ) {
@@ -157,9 +157,9 @@ bool NiReadBMP( NiFile &file, NiRawImageData *image ) {
 		if ( bottomUp ) {
 			unsigned int stride = image->GetRowStride();
 			unsigned int rows = image->GetHeight();
-			unsigned char *row = image->GetPixels() + ( image->GetHeight() - 1 ) * stride;
+			unsigned char *row = image->GetPixels() + stride * ( image->GetHeight() - 1 );
 			for ( unsigned int y = 0; y < rows; y++, row -= stride ) {
-				NiBinaryStreamLoad( file, buffer, rowBytes + padding );
+				NiStreamLoadBinary( file, buffer, rowBytes + padding );
 				unsigned char *pixel = row;
 				unsigned char *source = buffer;
 				for ( unsigned int x = 0; x < rowBytes; x++ ) {
@@ -173,7 +173,7 @@ bool NiReadBMP( NiFile &file, NiRawImageData *image ) {
 			unsigned int rows = image->GetHeight();
 			unsigned char *row = image->GetPixels();
 			for ( unsigned int y = 0; y < rows; y++, row += stride ) {
-				NiBinaryStreamLoad( file, buffer, rowBytes + padding );
+				NiStreamLoadBinary( file, buffer, rowBytes + padding );
 				unsigned char *pixel = row;
 				unsigned char *source = buffer;
 				for ( unsigned int x = 0; x < rowBytes; x++ ) {
@@ -191,12 +191,12 @@ bool NiReadBMP( NiFile &file, NiRawImageData *image ) {
 		if ( stride & 3 ) {
 			padding = 4 - ( stride & 3 );
 		}
-		unsigned char *row = image->GetPixels() + ( image->GetHeight() - 1 ) * stride;
+		unsigned char *row = image->GetPixels() + stride * ( image->GetHeight() - 1 );
 		for ( unsigned int y = 0; y < rows; y++, row -= stride ) {
-			NiBinaryStreamLoad( file, row, stride );
+			NiStreamLoadBinary( file, row, stride );
 			if ( padding ) {
 				unsigned char pad[4];
-				NiBinaryStreamLoad( file, pad, padding );
+				NiStreamLoadBinary( file, pad, padding );
 			}
 		}
 	} else {
@@ -207,16 +207,16 @@ bool NiReadBMP( NiFile &file, NiRawImageData *image ) {
 			unsigned int padding = 0;
 			padding = 4 - ( stride & 3 );
 			// BUG: a top-down image with padded rows is read bottom-up
-			unsigned char *row = image->GetPixels() + ( image->GetHeight() - 1 ) * stride;
+			unsigned char *row = image->GetPixels() + stride * ( image->GetHeight() - 1 );
 			for ( unsigned int y = 0; y < rows; y++, row -= stride ) {
-				NiBinaryStreamLoad( file, row, stride );
+				NiStreamLoadBinary( file, row, stride );
 				if ( padding ) {
 					unsigned char pad[4];
-					NiBinaryStreamLoad( file, pad, padding );
+					NiStreamLoadBinary( file, pad, padding );
 				}
 			}
 		} else {
-			NiBinaryStreamLoad( file, image->GetPixels(), imageSize );
+			NiStreamLoadBinary( file, image->GetPixels(), imageSize );
 		}
 	}
 

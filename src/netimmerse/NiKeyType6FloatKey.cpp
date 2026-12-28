@@ -1,29 +1,27 @@
 // NiKeyType6FloatKey.cpp -- TCB float keys that pick a morph target
 
+#include "NiKeyType6FloatKey.h"
 #include "NiRTLib.h"
+#include <assert.h>
 #include <string.h>
 
-#include "NiKeyType6FloatKey.h"
 #include "NiInterpolation.h"
-#include "NiColorData.h"
-#include "NiColorKey.h"
-#include "NiObject.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0079e200 _$E78
-// FUNCTION: STBC 0x0079e220 _$E77
-// FUNCTION: STBC 0x0079e230 _$E17
-// FUNCTION: STBC 0x0079e240 _$E14
-// FUNCTION: STBC 0x0079e250 _$E16
-// FUNCTION: STBC 0x0079e260 _$E15
-// FUNCTION: STBC 0x0079e270 _$E23
-// FUNCTION: STBC 0x0079e280 _$E20
-// FUNCTION: STBC 0x0079e290 _$E22
-// FUNCTION: STBC 0x0079e2a0 _$E21
+// FUNCTION: STBC 0x0079e200 _$E48
+// FUNCTION: STBC 0x0079e220 _$E47
+// FUNCTION: STBC 0x0079e230 _$E26
+// FUNCTION: STBC 0x0079e240 _$E23
+// FUNCTION: STBC 0x0079e250 _$E25
+// FUNCTION: STBC 0x0079e260 _$E24
+// FUNCTION: STBC 0x0079e270 _$E32
+// FUNCTION: STBC 0x0079e280 _$E29
+// FUNCTION: STBC 0x0079e290 _$E31
+// FUNCTION: STBC 0x0079e2a0 _$E30
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0079e1e0 _$E32
-// FUNCTION: STBC 0x0079e1f0 _$E31
+// FUNCTION: STBC 0x0079e1e0 _$E8
+// FUNCTION: STBC 0x0079e1f0 _$E7
 // FUNCTION: STBC 0x0079e2b0 _$E35
 // FUNCTION: STBC 0x0079e2c0 _$E34
 // FUNCTION: STBC 0x0079e2d0 _$E38
@@ -110,6 +108,7 @@ splits the weight instead.
 */
 // FUNCTION: STBC 0x79E0E0
 float NiKeyType6FloatKey::Interpolate( float t, NiFloatKey *key0, NiFloatKey *key1 ) {
+	assert( false );
 	return 0.0f;
 }
 
@@ -120,15 +119,14 @@ NiKeyType6FloatKey::InterpolateValues
 */
 // FUNCTION: STBC 0x79E0F0
 float *NiKeyType6FloatKey::InterpolateValues( float t, NiFloatKey *key0, NiFloatKey *key1, unsigned int numValues ) {
-	float *values = new float[numValues];
-	memset( values, 0, numValues * sizeof( float ) );
-	NiKeyType6FloatKey *tcb0 = (NiKeyType6FloatKey *)key0;
-	NiKeyType6FloatKey *tcb1 = (NiKeyType6FloatKey *)key1;
-	float target = NiHermiteInterp( t, tcb0->value, tcb0->dd, tcb1->value, tcb1->ds );
-	float weight = ( target - tcb0->value ) / ( tcb1->value - tcb0->value );
-	values[(int)tcb0->value] = 1.0f - weight;
-	values[(int)tcb1->value] = weight;
-	return values;
+	float *results = new float[numValues];
+	assert( results );
+	memset( results, 0, numValues * sizeof( float ) );
+	float weight = NiHermiteInterp( t, key0->value, ( (NiKeyType6FloatKey *)key0 )->dd, key1->value, ( (NiKeyType6FloatKey *)key1 )->ds );
+	weight = ( weight - key0->value ) / ( key1->value - key0->value );
+	results[(int)key0->value] = 1.0f - weight;
+	results[(int)key1->value] = weight;
+	return results;
 }
 
 /*

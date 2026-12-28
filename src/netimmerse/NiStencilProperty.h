@@ -46,10 +46,6 @@ public:
 	virtual int				Type() { return STENCIL; }
 	static int				GetType() { return STENCIL; }
 
-	enum {
-		STENCIL				= 14
-	};
-
 	enum TestFunc {
 		TEST_NEVER,
 		TEST_LESS,

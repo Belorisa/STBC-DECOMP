@@ -179,7 +179,7 @@ protected:
 	int				kills;					// 0x40
 	int				torpsFired;				// 0x44
 	int				torpsHit;				// 0x48
-	float			unknown4C;				// 0x4C
+	float			unknown4C;				// 0x4C 0 at first; only saved and loaded
 	char *			lastSavedGame;			// 0x50 a heap copy
 	ShipClass *		player;					// 0x54 an ID between UnSerialize and PostFixUp
 	ObjectGroup *	playerGroup;			// 0x58 owned; likewise an ID while loading

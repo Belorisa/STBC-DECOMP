@@ -54,11 +54,6 @@ public:
 	virtual int				Type() { return CORRECTION; }
 	static int				GetType() { return CORRECTION; }
 
-	// the property's type number (Type, and GetType for the class)
-	enum {
-		CORRECTION			= 1
-	};
-
 							NiCorrectionProperty() { SetCorrect( true ); }
 
 	void					SetCorrect( bool correct ) { SetBit( correct, CORRECT_POS ); }

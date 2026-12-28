@@ -43,10 +43,10 @@
 #include "D3DTextureManager.h"
 #include "NiD3DTextureManager.h"
 #include "D3DRenderState.h"
-#include "D3DTexturePipeline.h"
-
 #include "D3DLightState.h"
 #include "D3DVBManager.h"
+
+class D3DTexturePipeline;
 
 // the corners of the particle billboards slot 49 draws, with normals
 // (D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_DIFFUSE | D3DFVF_TEX1) and without
@@ -187,8 +187,7 @@ public:
 	// ModeType and HW3DClass enums)
 	static int				GetCompatibleDeviceDesc( IDirectDraw7 *directDraw, int mode, IDirectDrawSurface7 *front,
 										  IDirectDrawSurface7 *back, int kind, Ni3DDeviceDesc &device );
-	// queries the Direct3D interface (name invented)
-	bool					QueryDirect3D( DDDeviceObject *directDraw );
+
 protected:
 	// finds the device's z-buffer formats of each kind (DamageTool.exe's name)
 	void					GetZBufferFormats( const GUID *deviceGuid );
@@ -254,13 +253,20 @@ public:
 	static void				Message( const char *text );
 	static void				Warning( const char *text );
 	static void				Error( const char *text );
+	// keeps the text as the last error, or none (name invented; AnimOnly.exe
+	// 0x514140, which Error calls)
+	static void				SetErrorString( const char *text ) {
+								if ( text ) {
+									strncpy( errorString, text, sizeof( errorString ) - 1 );
+								} else {
+									errorString[0] = '\0';
+								}
+							}
 
 	static const NiRTTI		rtti;
 	static char				errorString[256];	// the last error, read by the game when creation fails
 
 protected:
-	unsigned int			AddFrameBuffer( DDFramebuffer *buffer, DDDeviceObject *directDraw );
-
 	IDirect3D7 *			direct3D;		// queried from the DirectDraw object
 	IDirect3DDevice7 *		device;			// "(Shutdown): Releasing D3D device"
 	NiTArray<DDFramebuffer *>	frameBuffers;	// "(Shutdown): Destroying framebuffers"

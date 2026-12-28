@@ -44,8 +44,8 @@ the description it was created from. The class name is DamageTool.exe's
 Evidence: the manager's buffer lookup (0x7CB570) allocates 0x2C bytes,
 clears both buffers and both descriptions and starts at buffer 0; it
 grows the current buffer's description to the vertex count it needs and
-toggles the current index after each use. The destructor (0x7CB370)
-releases both buffers before freeing the entry.
+toggles the current index after each use. ~D3DVBManager (0x7CB370) expands
+the entry's destructor.
 ================
 */
 class D3DVBManager {
@@ -57,6 +57,18 @@ public:
 									vertexBuffers[0] = NULL;
 									memset( descs, 0, sizeof( descs ) );
 									current = 0;
+								}
+								// releases both buffers (AnimOnly.exe 0x52D7D0, which
+								// ~D3DVBManager's delete calls through 0x52CFD0)
+								~ManagerItem() {
+									if ( vertexBuffers[0] ) {
+										vertexBuffers[0]->Release();
+										vertexBuffers[0] = NULL;
+									}
+									if ( vertexBuffers[1] ) {
+										vertexBuffers[1]->Release();
+										vertexBuffers[1] = NULL;
+									}
 								}
 
 		IDirect3DVertexBuffer7 *	vertexBuffers[2];

@@ -118,10 +118,8 @@ protected:
 	int						index;				// the active child, -1 for none
 	float					savedTime;			// the time of the last update
 	unsigned int			revisionID;			// advanced by each update of the active child alone
-	// TODO identity: the element type; a 4-byte integer whose array vtable
-	// (0x898518) differs from those of NiTArray<unsigned int> (0x88B914),
-	// NiTArray<int> (0x8987F0) and NiTArray<unsigned long> (0x8990D8)
-	NiTArray<long>			childRevisionIDs;	// the revision each child was last updated at
+	// (NiTArray<unsigned int> is DamageTool.exe's, in this unit: 0x4556C0 there)
+	NiTArray<unsigned int>	childRevisionIDs;	// the revision each child was last updated at
 	NiBound					modelBound;
 };
 

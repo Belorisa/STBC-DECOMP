@@ -28,8 +28,8 @@
 #ifndef __NIFLIPCONTROLLER_H__
 #define __NIFLIPCONTROLLER_H__
 
-#include "NiTimeController.h"
 #include "NiTextureProperty.h"
+#include "NiTimeController.h"
 #include "NiStreamMacros.h"
 
 // FUNCTION: STBC 0x00794680 ??_GNiFlipController@@UAEPAXI@Z @netimmerse/NiFlipController

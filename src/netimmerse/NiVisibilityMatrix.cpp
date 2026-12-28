@@ -5,6 +5,7 @@
 // asserts on the members at 0xC-0x14.
 
 #include "NiRTLib.h"
+#include <assert.h>
 #include "NiVisibilityMatrix.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
@@ -23,10 +24,14 @@ NiVisibilityMatrix::NiVisibilityMatrix
 NiVisibilityMatrix::NiVisibilityMatrix( int maxItems_ ) {
 	maxItems = maxItems_;
 	maxEdges = maxItems_ * maxItems_;
-	matrix = new bool[maxEdges];
+	matrix = new char[maxEdges];
+	assert( matrix );
 	numBehind = new int[maxItems];
+	assert( numBehind );
 	numDepend = new int[maxItems];
+	assert( numDepend );
 	unsorted = new NiBoxSortableItem *[maxItems];
+	assert( unsorted );
 }
 
 /*
@@ -56,10 +61,14 @@ bool NiVisibilityMatrix::SortItems( NiBoxSortableItem **items, int count, NiTopo
 		delete [] numBehind;
 		delete [] numDepend;
 		delete [] unsorted;
-		matrix = new bool[maxEdges];
+		matrix = new char[maxEdges];
+		assert( matrix );
 		numBehind = new int[maxItems];
+		assert( numBehind );
 		numDepend = new int[maxItems];
+		assert( numDepend );
 		unsorted = new NiBoxSortableItem *[maxItems];
+		assert( unsorted );
 	}
 
 	ComputeMatrix( items, count, compare, data );
@@ -88,7 +97,7 @@ void NiVisibilityMatrix::ComputeMatrix( NiBoxSortableItem **items, int count, Ni
 		*behind++ = 0;
 		*depend++ = 0;
 		*node++ = *item++;
-		matrix[i * ( count + 1 )] = false;
+		matrix[i * ( count + 1 )] = 0;
 	}
 
 	for ( i = 0; i < count; i++ ) {
@@ -97,16 +106,16 @@ void NiVisibilityMatrix::ComputeMatrix( NiBoxSortableItem **items, int count, Ni
 			NiBoxSortableItem *b = unsorted[j];
 			int order = compare( a, b, data );
 			if ( order == 0 ) {
-				matrix[i + j * count] = false;
-				matrix[j + i * count] = false;
+				matrix[i + j * count] = 0;
+				matrix[j + i * count] = 0;
 			} else if ( order < 0 ) {
-				matrix[i + j * count] = true;
-				matrix[j + i * count] = false;
+				matrix[i + j * count] = 1;
+				matrix[j + i * count] = 0;
 				numBehind[i]++;
 				numDepend[j]++;
 			} else {
-				matrix[i + j * count] = false;
-				matrix[j + i * count] = true;
+				matrix[i + j * count] = 0;
+				matrix[j + i * count] = 1;
 				numBehind[j]++;
 				numDepend[i]++;
 			}
@@ -141,15 +150,14 @@ bool NiVisibilityMatrix::TraverseMatrix( NiBoxSortableItem **items, int count ) 
 			int fewestIn = count + 1;
 			int mostOut;
 			for ( int j = 0; j < count; j++ ) {
-				int in = numBehind[j];
-				if ( in > 0 && in <= fewestIn ) {
-					if ( in == fewestIn ) {
+				if ( numBehind[j] > 0 && numBehind[j] <= fewestIn ) {
+					if ( numBehind[j] == fewestIn ) {
 						if ( numDepend[j] > mostOut ) {
 							mostOut = numDepend[j];
 							i = j;
 						}
 					} else {
-						fewestIn = in;
+						fewestIn = numBehind[j];
 						mostOut = numDepend[j];
 						i = j;
 					}
@@ -159,7 +167,7 @@ bool NiVisibilityMatrix::TraverseMatrix( NiBoxSortableItem **items, int count ) 
 
 		items[k] = unsorted[i];
 		for ( int j = 0; j < count; j++ ) {
-			if ( matrix[i * count + j] ) {
+			if ( matrix[j + i * count] ) {
 				numBehind[j]--;
 			}
 		}

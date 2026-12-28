@@ -57,7 +57,7 @@ when it is empty. Other sizes go to the heap.
 // FUNCTION: STBC 0x825C30 ??2NiBoxSortableItem@@SAPAXIPBDH@Z
 void *NiBoxSortableItem::operator new( size_t size, const char *file, int line ) {
 	if ( size != sizeof( NiBoxSortableItem ) ) {
-		return ::operator new( size );
+		return new char[size];
 	}
 
 	NiBoxSortableItem *entry = freeList;
@@ -67,7 +67,7 @@ void *NiBoxSortableItem::operator new( size_t size, const char *file, int line )
 		// a new block: the first entry is returned, the others chained into
 		// the free list
 		size_t blockBytes = sizeof( NiBoxSortableItem ) * blockSize;
-		entry = (NiBoxSortableItem *)::operator new( blockBytes );
+		entry = (NiBoxSortableItem *)new char[blockBytes];
 		if ( !entry ) {
 			return 0;
 		}

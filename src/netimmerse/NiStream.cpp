@@ -14,12 +14,12 @@
 #include <string.h>
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00818de0 _$E37
-// FUNCTION: STBC 0x00818f00 _$E44
-// FUNCTION: STBC 0x00818f10 _$E57
+// FUNCTION: STBC 0x00818de0 _$E53
+// FUNCTION: STBC 0x00818f00 _$E60
+// FUNCTION: STBC 0x00818f10 _$E73
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00818ee0 _$E75
+// FUNCTION: STBC 0x00818ee0 _$E91
 // FUNCTION: STBC 0x00818d00 _$E17
 // FUNCTION: STBC 0x00818d20 _$E15
 // FUNCTION: STBC 0x00818d30 _$E23
@@ -27,11 +27,11 @@
 
 // DATA: STBC 0x9A2B98 ?loaders@NiStream@@2PAV?$NiTStringMap@P6AXAAVNiStream@@AAPAVNiObject@@@Z@@A
 NiTStringMap<NiStream::CreateFunction> *NiStream::loaders;
-// DATA: STBC 0x9A2B9C ?searchPath@NiStream@@2PADA
-char *NiStream::searchPath;
+// DATA: STBC 0x9A2B9C ?envPath@NiStream@@2PADA
+char *NiStream::envPath;
 
-// the header's lines, each saved with a line end
-static char *headerLines[] = {
+// DATA: STBC 0x979498
+const char *NiStream::nifHeader[] = {
 	"NetImmerse File Format, Version 3.1",
 	"Numerical Design Limited, Chapel Hill, NC 27514",
 	"Copyright (c) 1996-2000",
@@ -39,69 +39,83 @@ static char *headerLines[] = {
 };
 
 // DATA: STBC 0x9794A8
-unsigned int NiStream::linkIDHashSize = 32768;
+unsigned int NiStream::hashTableSize = 32768;
 
-// the markers between the objects
-static char topLevelObjectMarker[] = "Top Level Object";
-static char endOfFileMarker[] = "End Of File";
+// DATA: STBC 0x9794AC
+char NiStream::topLevelObject[] = "Top Level Object";
+// DATA: STBC 0x9794C0
+char NiStream::endOfFile[] = "End Of File";
 
-// the bytes a LoadChunk reads by default (name invented). It and headerSize
-// are the unit's own, not NiStream statics: a static data member added to
-// NiStream changes VC6's code for NiTriStrips::GetPickInfo.
-static unsigned int defaultChunkSize = 1024;
+// DATA: STBC 0x9794CC
+unsigned int NiStream::defaultChunkSize = 1024;
+
+// DATA: STBC 0x9794D0
+char NiStream::streamOkay[] = "stream okay";
+// DATA: STBC 0x9794DC
+char NiStream::fileNotLoaded[] = "cannot load file";
+// DATA: STBC 0x9794F0
+char NiStream::notNifFile[] = "is not a NIF file";
+// DATA: STBC 0x979504
+char NiStream::olderVersion[] = "is older version, expecting";
+// DATA: STBC 0x979520
+char NiStream::laterVersion[] = "is later version, expecting";
+// DATA: STBC 0x97953C
+char NiStream::noCreateFunction[] = "cannot find create function";
+
+// DATA: STBC 0x89A74C
+const unsigned int NiStream::nifVersionNumber = 32;
+// DATA: STBC 0x89A750
+const char NiStream::nifMinVersion[] = "3.0";
+// DATA: STBC 0x89A754
+const char NiStream::nifMaxVersion[] = "3.1";
+// DATA: STBC 0x89A758
+const unsigned int NiStream::nifHeaderCount = 4;
+
 // The two hash constants are one declaration: retail initialises both in one
 // function (0x816BB0), which VC6 emits per declaration.
-// FUNCTION: STBC 0x00816bb0 _$E63
+// FUNCTION: STBC 0x00816bb0 _$E79
 // DATA: STBC 0x9A2A80
-double NiStream::linkIDHashScale = NiStream::linkIDHashSize,
+double NiStream::doubleHashTableSize = NiStream::hashTableSize,
 // DATA: STBC 0x9A2978
-	NiStream::linkIDHashMultiplier = ( sqrt( 5.0 ) - 1.0 ) * 0.5;
+	NiStream::hashMultiplier = ( sqrt( 5.0 ) - 1.0 ) * 0.5;
+
+// DATA: STBC 0x9A2980
+char NiStream::lastLoadedRTTI[256];
 
 // DATA: STBC 0x9A2A8C
-unsigned int NiStream::errorCode;
+unsigned int NiStream::lastError;
 // DATA: STBC 0x9A2A94
-char NiStream::errorMessage[256];
+char NiStream::lastErrorMessage[256];
 
-// the header's bytes, line ends included (name invented); the unit's static
-// initializer (0x816BF0) sums the header lines into it
-static unsigned int headerSize;
+// the unit's static initializer (0x816BF0) sums the header lines into it
+// DATA: STBC 0x9A2B94
+unsigned int NiStream::nifHeaderSize;
 
 // The unit's start-up and shut-down: an object at file scope (its exit
 // destructor has no guard) whose constructor measures the header and clears
 // the error, and whose destructor frees the loader map and the search path.
-// The class and the object are invented names (invented).
+// The class and the object are ours (invented).
 class NiStreamStatics {
 public:
 	NiStreamStatics() {
-		headerSize = 0;
-		for ( unsigned int i = 0; i < sizeof( headerLines ) / sizeof( headerLines[0] ); i++ ) {
-			headerSize += strlen( headerLines[i] ) + 1;
+		NiStream::nifHeaderSize = 0;
+		for ( unsigned int i = 0; i < NiStream::nifHeaderCount; i++ ) {
+			NiStream::nifHeaderSize += strlen( NiStream::nifHeader[i] ) + 1;
 		}
-		NiStream::errorCode = 0;
-		NiStream::errorMessage[0] = 0;
+		NiStream::ResetLastErrorInfo();
 	}
 	~NiStreamStatics() {
 		delete NiStream::loaders;
-		delete [] NiStream::searchPath;
+		delete [] NiStream::envPath;
 	}
 };
 
-// FUNCTION: STBC 0x00816bf0 _$E68
-// FUNCTION: STBC 0x00816c40 _$E66
+// FUNCTION: STBC 0x00816bf0 _$E84
+// FUNCTION: STBC 0x00816c40 _$E82
 static NiStreamStatics streamStatics;
-
-// the oldest and the current format version
-static const char oldestVersion[] = "3.0";
-static const char currentVersion[] = "3.1";
-
-// the format line up to the version: "NetImmerse File Format, Version "
-#define VERSION_OFFSET		32
 
 // the size of the files' read and write buffers
 #define FILE_BUFFER_SIZE	10240
-
-// the class name of the object loaded last
-static char lastClassName[256];
 
 /*
 ================
@@ -123,17 +137,16 @@ NiStream::NiStream() : linkIDs( 1024, 1024 ) {
 	loadBufferLeft = 0;
 	loadState = LOAD_DONE;
 	buffer = 0;
-	hash = new NiLinkIDItem *[linkIDHashSize];
+	hash = new NiLinkIDItem *[hashTableSize];
 	assert( hash );
-	memset( hash, 0, linkIDHashSize * sizeof( NiLinkIDItem * ) );
+	memset( hash, 0, hashTableSize * sizeof( NiLinkIDItem * ) );
 	linkIDCount = 0;
 	debugLoad = false;
 	fileName = 0;
 	ownsImagePalette = true;
 	imagePalette = new NiTStringMap<NiPointer<NiImage> >;
 	loadRecord = 0;
-	errorCode = 0;
-	errorMessage[0] = 0;
+	ResetLastErrorInfo();
 }
 
 /*
@@ -243,8 +256,8 @@ NiStream::HashFunction
 */
 // FUNCTION: STBC 0x817120
 unsigned int NiStream::HashFunction( unsigned int linkID ) {
-	double fraction = fmod( linkID * linkIDHashMultiplier, 1.0 );
-	return (unsigned int)floor( linkIDHashScale * fraction );
+	double fraction = fmod( linkID * hashMultiplier, 1.0 );
+	return (unsigned int)floor( doubleHashTableSize * fraction );
 }
 
 /*
@@ -255,15 +268,16 @@ Enters an object under its link ID, with the current load record; false
 when the link ID is already in the map.
 ================
 */
-// FUNCTION: STBC 0x817170 ?InsertHashObject@NiStream@@QAE_NIPAVNiObject@@@Z
-bool NiStream::InsertHashObject( unsigned int linkID, NiObject *object ) {
+// FUNCTION: STBC 0x817170 ?InsertHashObject@NiStream@@QAE_NPAVNiObject@@0@Z
+bool NiStream::InsertHashObject( NiObject *linkID, NiObject *object ) {
 	assert( object );
-	unsigned int index = HashFunction( linkID );
-	NiLinkIDItem *item;
-	for ( item = hash[index]; item; item = item->next ) {
+	unsigned int index = HashFunction( (unsigned int)linkID );
+	NiLinkIDItem *item = hash[index];
+	while ( item ) {
 		if ( linkID == item->linkID ) {
 			return false;
 		}
+		item = item->next;
 	}
 
 	item = new NiLinkIDItem;
@@ -286,10 +300,10 @@ Replaces the object entered under linkID, which must be in the map.
 ================
 */
 // FUNCTION: STBC 0x817220
-void NiStream::ChangeHashObject( unsigned int linkID, NiObject *object ) {
+void NiStream::ChangeHashObject( NiObject *linkID, NiObject *object ) {
 	assert( object );
 	// (uiIndex: name invented; fits the /Od frame order; pItem is the debug copy's assert text)
-	unsigned int uiIndex = HashFunction( linkID );
+	unsigned int uiIndex = HashFunction( (unsigned int)linkID );
 	NiLinkIDItem *pItem = hash[uiIndex];
 	assert( pItem );
 	while ( linkID != pItem->linkID ) {
@@ -308,7 +322,7 @@ Empties the link ID map, deleting the items' load records.
 */
 // FUNCTION: STBC 0x8172A0
 void NiStream::RemoveAllHashObjects() {
-	for ( unsigned int i = 0; i < linkIDHashSize; i++ ) {
+	for ( unsigned int i = 0; i < hashTableSize; i++ ) {
 		while ( hash[i] ) {
 			NiLinkIDItem *next = hash[i]->next;
 			delete hash[i]->record;
@@ -330,8 +344,8 @@ assert( pItem ), AnimOnly.exe 0x419DCB, NiStream.cpp).
 */
 // FUNCTION: STBC 0x817320
 NiObject *NiStream::GetLinkObject( unsigned int index ) {
-	unsigned int linkID = (unsigned int)linkIDs.GetAt( index );
-	unsigned int hashIndex = HashFunction( linkID );
+	NiObject *linkID = linkIDs.GetAt( index );
+	unsigned int hashIndex = HashFunction( (unsigned int)linkID );
 	NiLinkIDItem *item = hash[hashIndex];
 	while ( item && item->linkID != linkID ) {
 		item = item->next;
@@ -349,11 +363,14 @@ The loaded object saved under linkID; NULL when there is none.
 ================
 */
 // FUNCTION: STBC 0x8173A0
-NiObject *NiStream::GetObjectFromLinkID( unsigned int linkID ) {
-	for ( NiLinkIDItem *item = hash[HashFunction( linkID )]; item; item = item->next ) {
+NiObject *NiStream::GetObjectFromLinkID( NiObject *linkID ) {
+	unsigned int index = HashFunction( (unsigned int)linkID );
+	NiLinkIDItem *item = hash[index];
+	while ( item ) {
 		if ( linkID == item->linkID ) {
 			return item->object;
 		}
+		item = item->next;
 	}
 	return 0;
 }
@@ -365,9 +382,6 @@ NiStream::LoadHeader
 The format line must match up to the version, and the version must lie
 between the oldest and the current one; a version of three characters
 gets a "0" (3.1 reads as 3.10). The copyright lines are only measured.
-
-Quirk: the "expecting" part of a version error starts where the format
-lines first differ, not at the version.
 ================
 */
 // FUNCTION: STBC 0x817420
@@ -376,42 +390,43 @@ bool NiStream::LoadHeader() {
 	char lineBuffer[LINE_SIZE];	// (name invented; fits the /Od frame order)
 	unsigned int i;
 	istr->GetLine( lineBuffer, LINE_SIZE );
-	if ( strcmp( lineBuffer, headerLines[0] ) != 0 ) {
-		unsigned int length = strlen( headerLines[0] );
+	if ( strcmp( lineBuffer, nifHeader[0] ) != 0 ) {
+		unsigned int length = strlen( nifHeader[0] );
 		for ( i = 0; i < length; i++ ) {
-			if ( lineBuffer[i] != headerLines[0][i] ) {
+			if ( lineBuffer[i] != nifHeader[0][i] ) {
 				break;
 			}
 		}
-		if ( i < VERSION_OFFSET ) {
-			errorCode = 2;
-			strcpy( errorMessage, "is not a NIF file" );
+		if ( i < nifVersionNumber ) {
+			lastError = 2;
+			strcpy( lastErrorMessage, notNifFile );
 			return false;
 		}
 
-		strcpy( fileVersion, &lineBuffer[VERSION_OFFSET] );
+		strcpy( fileVersion, &lineBuffer[nifVersionNumber] );
 		if ( strlen( fileVersion ) == 3 ) {
 			strcat( fileVersion, "0" );
 		}
-		if ( strcmp( oldestVersion, fileVersion ) > 0 ) {
-			errorCode = 3;
-			sprintf( errorMessage, "%s %s %s", fileVersion, "is older version, expecting", &headerLines[0][i] );
+		// BUG: the "expecting" part of both messages starts where the format lines first differ, not at the version
+		if ( strcmp( nifMinVersion, fileVersion ) > 0 ) {
+			lastError = 3;
+			sprintf( lastErrorMessage, "%s %s %s", fileVersion, olderVersion, &nifHeader[0][i] );
 			return false;
 		}
-		if ( strcmp( fileVersion, currentVersion ) > 0 ) {
-			errorCode = 4;
-			sprintf( errorMessage, "%s %s %s", fileVersion, "is later version, expecting", &headerLines[0][i] );
+		if ( strcmp( fileVersion, nifMaxVersion ) > 0 ) {
+			lastError = 4;
+			sprintf( lastErrorMessage, "%s %s %s", fileVersion, laterVersion, &nifHeader[0][i] );
 			return false;
 		}
 	} else {
-		strcpy( fileVersion, currentVersion );
+		strcpy( fileVersion, nifMaxVersion );
 	}
 
-	for ( i = 1; i < 4; i++ ) {
+	for ( i = 1; i < nifHeaderCount; i++ ) {
 		istr->GetLine( lineBuffer, LINE_SIZE );
-		if ( strlen( lineBuffer ) != strlen( headerLines[i] ) ) {
-			errorCode = 2;
-			strcpy( errorMessage, "is not a NIF file" );
+		if ( strlen( lineBuffer ) != strlen( nifHeader[i] ) ) {
+			lastError = 2;
+			strcpy( lastErrorMessage, notNifFile );
 			return false;
 		}
 	}
@@ -441,17 +456,17 @@ bool NiStream::LoadStream() {
 	while ( true ) {
 		char *name;
 		LoadInitialString( name );
-		if ( strcmp( name, endOfFileMarker ) == 0 ) {
+		if ( strcmp( name, endOfFile ) == 0 ) {
 			delete [] name;
 			break;
 		}
 
-		bool topLevel = strcmp( name, topLevelObjectMarker ) == 0;
+		bool topLevel = strcmp( name, topLevelObject ) == 0;
 		if ( topLevel ) {
 			delete [] name;
 			LoadInitialString( name );
 		}
-		strcpy( lastClassName, name );
+		strcpy( lastLoadedRTTI, name );
 
 		CreateFunction create;
 		bool found = loaders->GetAt( name, create );
@@ -464,8 +479,8 @@ bool NiStream::LoadStream() {
 			NiOutputDebugString( "* Make sure one of your source files " );
 			NiOutputDebugString( "includes the top level header file for " );
 			NiOutputDebugString( "that library\n\n" );
-			errorCode = 5;
-			sprintf( errorMessage, "%s %s", "cannot find create function", name );
+			lastError = 5;
+			sprintf( lastErrorMessage, "%s %s", noCreateFunction, name );
 			delete [] name;
 			return false;
 		}
@@ -513,15 +528,15 @@ bool NiStream::Load( const char *file ) {
 
 	istr = new NiFile( fileName, NiFile::READ_ONLY, FILE_BUFFER_SIZE );
 	if ( !istr ) {
-		errorCode = 1;
-		sprintf( errorMessage, "%s %s", file, "cannot load file" );
+		lastError = 1;
+		sprintf( lastErrorMessage, "%s %s", file, fileNotLoaded );
 		return false;
 	}
 	if ( !*istr ) {
 		delete istr;
 		istr = 0;
-		errorCode = 1;
-		sprintf( errorMessage, "%s %s", file, "cannot load file" );
+		lastError = 1;
+		sprintf( lastErrorMessage, "%s %s", file, fileNotLoaded );
 		return false;
 	}
 	bool result = LoadStream();
@@ -555,8 +570,8 @@ NiStream::SaveHeader
 // FUNCTION: STBC 0x817C00
 void NiStream::SaveHeader() {
 	assert( ostr );
-	for ( unsigned int i = 0; i < 4; i++ ) {
-		ostr->PutS( headerLines[i] );
+	for ( unsigned int i = 0; i < nifHeaderCount; i++ ) {
+		ostr->PutS( nifHeader[i] );
 		ostr->PutS( "\n" );
 	}
 }
@@ -586,11 +601,11 @@ bool NiStream::SaveStream() {
 	for ( i = 0; i < linkIDs.GetSize(); i++ ) {
 		object = linkIDs.GetAt( i );
 		if ( IsTopLevelObject( object ) ) {
-			SaveCString( topLevelObjectMarker );
+			SaveCString( topLevelObject );
 		}
 		object->SaveBinary( *this );
 	}
-	SaveCString( endOfFileMarker );
+	SaveCString( endOfFile );
 
 	RemoveAllHashObjects();
 	return true;
@@ -688,7 +703,7 @@ bool NiStream::IncrementalLoad( const char *file ) {
 	RemoveAllObjects();
 	loadRecord = 0;
 
-	loadBufferSize = fileSize - headerSize;
+	loadBufferSize = fileSize - nifHeaderSize;
 	if ( fileVersion[3] == '0' ) {
 		loadBufferSize++;
 	}
@@ -707,8 +722,6 @@ NiStream::IncrementalLoadObject
 
 As LoadStream's loop, for one object.
 
-Quirk: a class without a creation function is not caught.
-
 The class names are read through LoadInitialString, as the SDK's debug
 NetImmerse 3.1 reads them here and in LoadStream (AnimOnly.exe 0x41AD44,
 0x41A10E).
@@ -719,7 +732,7 @@ bool NiStream::IncrementalLoadObject() {
 	if ( creatingObjects ) {
 		char *pName;	// (name invented; fits the /Od frame order)
 		LoadInitialString( pName );
-		if ( strcmp( pName, endOfFileMarker ) == 0 ) {
+		if ( strcmp( pName, endOfFile ) == 0 ) {
 			delete [] pName;
 			creatingObjects = false;
 			linkingObjects = true;
@@ -727,12 +740,12 @@ bool NiStream::IncrementalLoadObject() {
 			return creatingObjects;
 		}
 
-		bool bTopLevel = strcmp( pName, topLevelObjectMarker ) == 0;	// (name invented; fits the /Od frame order)
+		bool bTopLevel = strcmp( pName, topLevelObject ) == 0;	// (name invented; fits the /Od frame order)
 		if ( bTopLevel ) {
 			delete [] pName;
 			LoadInitialString( pName );
 		}
-		strcpy( lastClassName, pName );
+		strcpy( lastLoadedRTTI, pName );
 
 		CreateFunction create;
 		bool bFound = loaders->GetAt( pName, create );
@@ -740,6 +753,7 @@ bool NiStream::IncrementalLoadObject() {
 		delete [] pName;
 
 		NiObject *object = 0;
+		// BUG: in the release build a class without a creation function isn't caught, and create is garbage
 		create( *this, object );
 		if ( bTopLevel ) {
 			InsertObject( object );
@@ -855,47 +869,52 @@ bool NiStream::ResolveFilePath( char *&path ) {
 	NiStandardizeFilePath( fullPath );
 	if ( NiAccess( fullPath, 0 ) == 0 ) {
 		found = true;
-	} else {
+	}
+	if ( !found ) {
 		filename.SetDrive( "" );
 		filename.SetDir( "" );
 		filename.GetFullPath( fullPath );
 		if ( NiAccess( fullPath, 0 ) == 0 ) {
 			found = true;
-		} else {
-			filename.SetDir( streamDir );
+		}
+	}
+	if ( !found ) {
+		filename.SetDir( streamDir );
+		filename.GetFullPath( fullPath );
+		if ( NiAccess( fullPath, 0 ) == 0 ) {
+			found = true;
+		}
+	}
+	if ( !found && envPath ) {
+		// the entries are cut out in place, and the separators put back
+		char *dir = envPath;
+		bool last = false;
+		do {
+			char *separator = strchr( dir, ';' );
+			if ( separator ) {
+				*separator = 0;
+			} else {
+				last = true;
+			}
+			filename.SetDir( dir );
 			filename.GetFullPath( fullPath );
 			if ( NiAccess( fullPath, 0 ) == 0 ) {
 				found = true;
-			} else if ( searchPath ) {
-				// the entries are cut out in place, and the separators put back
-				char *dir = searchPath;
-				bool last = false;
-				do {
-					char *separator = strchr( dir, ';' );
-					if ( separator ) {
-						*separator = 0;
-					} else {
-						last = true;
-					}
-					filename.SetDir( dir );
-					filename.GetFullPath( fullPath );
-					if ( NiAccess( fullPath, 0 ) == 0 ) {
-						found = true;
-						last = true;
-					}
-					if ( separator ) {
-						*separator = ';';
-						dir = separator + 1;
-					}
-				} while ( !last );
+				last = true;
 			}
-		}
+			if ( separator ) {
+				*separator = ';';
+				dir = separator + 1;
+			}
+		} while ( !last );
 	}
 
 	if ( found ) {
 		delete [] path;
 		path = new char[strlen( fullPath ) + 1];
 		strcpy( path, fullPath );
+	} else {
+		assert( found );
 	}
 	delete [] fullPath;
 	delete [] streamDir;
@@ -911,11 +930,11 @@ An empty or NULL list clears the search path.
 */
 // FUNCTION: STBC 0x818990
 void NiStream::SetEnvFilePath( const char *searchPath_ ) {
-	delete [] searchPath;
-	searchPath = 0;
+	delete [] envPath;
+	envPath = 0;
 	if ( searchPath_ && strlen( searchPath_ ) > 0 ) {
-		searchPath = new char[strlen( searchPath_ ) + 1];
-		strcpy( searchPath, searchPath_ );
+		envPath = new char[strlen( searchPath_ ) + 1];
+		strcpy( envPath, searchPath_ );
 	}
 }
 
@@ -960,8 +979,8 @@ void NiStream::LoadInitialString( char *&string ) {
 	assert( string );
 	istr->Read( string, length );
 	string[length] = 0;
-	assert( ( string[0] == 'N' && string[1] == 'i' ) || ( strcmp( string, topLevelObjectMarker ) == 0 )
-			|| ( strcmp( string, endOfFileMarker ) == 0 ) );
+	assert( ( string[0] == 'N' && string[1] == 'i' ) || ( strcmp( string, topLevelObject ) == 0 )
+			|| ( strcmp( string, endOfFile ) == 0 ) );
 }
 
 /*
@@ -992,20 +1011,19 @@ its map), or with NULL goes back to a map of its own, created anew.
 */
 // FUNCTION: STBC 0x818B00
 void NiStream::SetImagePalette( NiTStringMap<NiPointer<NiImage> > *map ) {
-	if ( imagePalette != map ) {
-		if ( map != NULL ) {
-			if ( ownsImagePalette ) {
-				delete imagePalette;
-			}
-			ownsImagePalette = false;
-		} else {
-			if ( ownsImagePalette ) {
-				return;
-			}
-			ownsImagePalette = true;
-			map = new NiTStringMap<NiPointer<NiImage> >;
+	if ( imagePalette == map ) {
+		return;
+	}
+
+	if ( map ) {
+		if ( ownsImagePalette ) {
+			delete imagePalette;
 		}
+		ownsImagePalette = false;
 		imagePalette = map;
+	} else if ( !ownsImagePalette ) {
+		ownsImagePalette = true;
+		imagePalette = new NiTStringMap<NiPointer<NiImage> >;
 	}
 }
 
@@ -1046,11 +1064,13 @@ False at the first object that differs from its original.
 */
 // FUNCTION: STBC 0x818CB0
 bool NiStream::DebugLoadSuccessful() {
-	for ( unsigned int i = 0; i < linkIDHashSize; i++ ) {
-		for ( NiLinkIDItem *item = hash[i]; item; item = item->next ) {
-			if ( !( (NiObject *)item->linkID )->IsEqual( item->object ) ) {
+	for ( unsigned int i = 0; i < hashTableSize; i++ ) {
+		NiLinkIDItem *item = hash[i];
+		while ( item ) {
+			if ( !item->linkID->IsEqual( item->object ) ) {
 				return false;
 			}
+			item = item->next;
 		}
 	}
 	return true;

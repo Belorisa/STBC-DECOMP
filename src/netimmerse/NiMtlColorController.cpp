@@ -6,28 +6,28 @@
 #include "NiObjectNET.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007ac970 _$E37
-// FUNCTION: STBC 0x007ac980 _$E36
-// FUNCTION: STBC 0x007ac990 _$E72
-// FUNCTION: STBC 0x007ac9a0 _$E71
-// FUNCTION: STBC 0x007ac9b0 _$E41
-// FUNCTION: STBC 0x007ac9c0 _$E40
-// FUNCTION: STBC 0x007ac9d0 _$E76
-// FUNCTION: STBC 0x007ac9e0 _$E75
-// FUNCTION: STBC 0x007ac9f0 _$E80
-// FUNCTION: STBC 0x007aca00 _$E79
-// FUNCTION: STBC 0x007aca10 _$E86
-// FUNCTION: STBC 0x007aca20 _$E85
-// FUNCTION: STBC 0x007aca30 _$E60
-// FUNCTION: STBC 0x007aca40 _$E59
-// FUNCTION: STBC 0x007aca50 _$E64
-// FUNCTION: STBC 0x007aca60 _$E63
-// FUNCTION: STBC 0x007acad0 _$E90
-// FUNCTION: STBC 0x007acae0 _$E89
+// FUNCTION: STBC 0x007ac970 _$E57
+// FUNCTION: STBC 0x007ac980 _$E56
+// FUNCTION: STBC 0x007ac990 _$E61
+// FUNCTION: STBC 0x007ac9a0 _$E60
+// FUNCTION: STBC 0x007ac9b0 _$E65
+// FUNCTION: STBC 0x007ac9c0 _$E64
+// FUNCTION: STBC 0x007ac9d0 _$E69
+// FUNCTION: STBC 0x007ac9e0 _$E68
+// FUNCTION: STBC 0x007ac9f0 _$E73
+// FUNCTION: STBC 0x007aca00 _$E72
+// FUNCTION: STBC 0x007aca10 _$E79
+// FUNCTION: STBC 0x007aca20 _$E78
+// FUNCTION: STBC 0x007aca30 _$E98
+// FUNCTION: STBC 0x007aca40 _$E97
+// FUNCTION: STBC 0x007aca50 _$E102
+// FUNCTION: STBC 0x007aca60 _$E101
+// FUNCTION: STBC 0x007acad0 _$E106
+// FUNCTION: STBC 0x007acae0 _$E105
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007ac8c0 _$E103
-// FUNCTION: STBC 0x007ac8e0 _$E102
+// FUNCTION: STBC 0x007ac8c0 _$E119
+// FUNCTION: STBC 0x007ac8e0 _$E118
 // FUNCTION: STBC 0x007ac8f0 _$E17
 // FUNCTION: STBC 0x007ac900 _$E14
 // FUNCTION: STBC 0x007ac910 _$E16
@@ -37,10 +37,10 @@
 // FUNCTION: STBC 0x007ac950 _$E22
 // FUNCTION: STBC 0x007ac960 _$E21
 
-// FUNCTION: STBC 0x007abfc0 _$E96
-// FUNCTION: STBC 0x007abfd0 _$E92
-// FUNCTION: STBC 0x007abff0 _$E95
-// FUNCTION: STBC 0x007ac000 _$E93
+// FUNCTION: STBC 0x007abfc0 _$E112
+// FUNCTION: STBC 0x007abfd0 _$E108
+// FUNCTION: STBC 0x007abff0 _$E111
+// FUNCTION: STBC 0x007ac000 _$E109
 // DATA: STBC 0x9A06D0 ?rtti@NiMaterialColorController@@2VNiRTTI@@B
 const NiRTTI NiMaterialColorController::rtti( "NiMaterialColorController", &NiTimeController::rtti );
 
@@ -77,8 +77,8 @@ A new controller animates the ambient colour.
 */
 // FUNCTION: STBC 0x7AC1C0
 NiMaterialColorController::NiMaterialColorController( NiPosData *data_ ) : data( data_ ) {
-	SetField( AMB );
 	lastIndex = 0;
+	SetField( AMB );
 }
 
 /*

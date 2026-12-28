@@ -8,25 +8,25 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00803670 _$E112
+// FUNCTION: STBC 0x00803670 _$E123
 // FUNCTION: STBC 0x00803410 _$E17
 // FUNCTION: STBC 0x00803430 _$E15
 // FUNCTION: STBC 0x00803440 _$E23
 // FUNCTION: STBC 0x00803460 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00803690 _$E37
-// FUNCTION: STBC 0x008036a0 _$E70
-// FUNCTION: STBC 0x008036b0 _$E83
-// FUNCTION: STBC 0x008036c0 _$E41
-// FUNCTION: STBC 0x008036d0 _$E45
-// FUNCTION: STBC 0x008036e0 _$E49
-// FUNCTION: STBC 0x008036f0 _$E53
-// FUNCTION: STBC 0x00803700 _$E58
-// FUNCTION: STBC 0x00803740 _$E88
+// FUNCTION: STBC 0x00803690 _$E53
+// FUNCTION: STBC 0x008036a0 _$E60
+// FUNCTION: STBC 0x008036b0 _$E73
+// FUNCTION: STBC 0x008036c0 _$E77
+// FUNCTION: STBC 0x008036d0 _$E81
+// FUNCTION: STBC 0x008036e0 _$E85
+// FUNCTION: STBC 0x008036f0 _$E89
+// FUNCTION: STBC 0x00803700 _$E94
+// FUNCTION: STBC 0x00803740 _$E99
 
-// FUNCTION: STBC 0x00801cf0 _$E94
-// FUNCTION: STBC 0x00801d10 _$E91
+// FUNCTION: STBC 0x00801cf0 _$E105
+// FUNCTION: STBC 0x00801d10 _$E102
 // DATA: STBC 0x9A2268 ?rtti@NiMultiTextureProperty@@2VNiRTTI@@B
 const NiRTTI NiMultiTextureProperty::rtti( "NiMultiTextureProperty", &NiProperty::rtti );
 
@@ -38,8 +38,8 @@ NiMultiTextureProperty::RegisterLoader
 // FUNCTION: STBC 0x801D30 ?RegisterLoader@NiMultiTextureProperty@@SAHXZ
 NiImplementRegister( NiMultiTextureProperty )
 
-// FUNCTION: STBC 0x00801e80 _$E100
-// FUNCTION: STBC 0x00801ea0 _$E97
+// FUNCTION: STBC 0x00801e80 _$E111
+// FUNCTION: STBC 0x00801ea0 _$E108
 // DATA: STBC 0x9A2260
 NiPointer<NiMultiTextureProperty> NiMultiTextureProperty::defaultProperty;
 
@@ -60,8 +60,8 @@ public:
 	~_NiMultiTexturePropertyInit() { NiMultiTextureProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x00801ee0 _$E105
-// FUNCTION: STBC 0x00802050 _$E103
+// FUNCTION: STBC 0x00801ee0 _$E116
+// FUNCTION: STBC 0x00802050 _$E114
 static _NiMultiTexturePropertyInit init;
 
 /*
@@ -103,7 +103,6 @@ NiMultiTextureProperty::CreateClone
 ================
 */
 // FUNCTION: STBC 0x8022A0 ?CreateClone@NiMultiTextureProperty@@UAEPAVNiObject@@XZ
-// PARKED: declaration-sensitive (config/declaration_sensitive.txt): exact or a register/order shift with the NetImmerse declarations it sees; NiRawImageData.h's three static NiPixelDescs flip it (user's ruling 2026-11-22, card group hdr-nirawimagedata-descs)
 NiObject *NiMultiTextureProperty::CreateClone() {
 	NiMultiTextureProperty *clone = new NiMultiTextureProperty;
 	CopyMembers( clone );
@@ -163,8 +162,8 @@ void NiMultiTextureProperty::Map::LoadBinary( NiStream &stream, unsigned int ind
 	if ( strcmp( stream.GetFileVersion(), "3.04" ) >= 0 ) {
 		NiStreamLoadBinary( stream, l );
 		NiStreamLoadBinary( stream, k );
-		NiStreamLoadBinary( stream, unknown14 );
-		NiStreamLoadBinary( stream, unknown15 );
+		NiStreamLoadBinary( stream, manual0 );
+		NiStreamLoadBinary( stream, manual1 );
 	}
 
 	NiMultiTextureProperty::LinkRecord *record = (NiMultiTextureProperty::LinkRecord *)stream.GetLoadRecord();
@@ -220,7 +219,7 @@ void NiMultiTextureProperty::LinkObject( NiStream &stream ) {
 
 	NiMultiTextureProperty::LinkRecord *record = (NiMultiTextureProperty::LinkRecord *)stream.GetLoadRecord();
 	for ( unsigned int i = 0; i < record->imageLinkIDs.GetSize(); i++ ) {
-		unsigned int linkID = (unsigned int)record->imageLinkIDs.GetAt( i );
+		NiImage *linkID = record->imageLinkIDs.GetAt( i );
 		if ( linkID ) {
 			assert( maps.GetAt( i ) );
 			// BUG: LoadBinary records each link ID under its own map's index,
@@ -249,8 +248,8 @@ bool NiMultiTextureProperty::RegisterStreamables( NiStream &stream ) {
 	for ( unsigned int i = 0; i < maps.GetSize(); i++ ) {
 		if ( i != GLOW_ALPHA_INDEX ) {
 			Map *map = maps.GetAt( i );
-			if ( map && map->image ) {
-				map->image->RegisterStreamables( stream );
+			if ( map && map->GetImage() ) {
+				map->GetImage()->RegisterStreamables( stream );
 			}
 		}
 	}
@@ -270,8 +269,8 @@ void NiMultiTextureProperty::Map::SaveBinary( NiStream &stream ) {
 	NiStreamSaveBinary( stream, texCoord );
 	NiStreamSaveBinary( stream, l );
 	NiStreamSaveBinary( stream, k );
-	NiStreamSaveBinary( stream, unknown14 );
-	NiStreamSaveBinary( stream, unknown15 );
+	NiStreamSaveBinary( stream, manual0 );
+	NiStreamSaveBinary( stream, manual1 );
 }
 
 /*
@@ -411,7 +410,7 @@ bool NiMultiTextureProperty::Map::IsEqual( Map *map ) {
 	}
 	if ( clamp != map->clamp || filter != map->filter || texCoord != map->texCoord
 		|| l != map->l || k != map->k
-		|| unknown14 != map->unknown14 || unknown15 != map->unknown15 ) {
+		|| manual0 != map->manual0 || manual1 != map->manual1 ) {
 		return false;
 	}
 	return true;

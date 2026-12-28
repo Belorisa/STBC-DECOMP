@@ -57,15 +57,15 @@ public:
 	virtual void			CalculateNormals();
 
 	// without flags, every other vertex starts a line to the next
-							NiLinesData( unsigned short vertexCount_, NiPoint3 *vertices_, NiColorA *colors_, NiPoint2 *textures_, bool *flags_ );
+							NiLinesData( unsigned short vertexCount_, NiPoint3 *vertices_, NiColorA *colors_, NiPoint2 *textures_, unsigned char *flags_ );
 							NiLinesData();
 
-	bool *					GetFlags() const;
+	unsigned char *			GetFlags() const;
 
 	// replaces the flags, freeing the old ones
-	void					Replace( bool *flags_ );
-	// takes the flags without freeing the old ones (name invented)
-	void					SetData( bool *flags_ );
+	void					Replace( unsigned char *flags_ );
+	// takes the flags without freeing the old ones (DamageTool.exe's name)
+	void					SetData( unsigned char *flags_ );
 
 	// stream registration
 	static void				CreateFromStream( NiStream &stream, NiObject *&object );
@@ -76,7 +76,7 @@ public:
 protected:
 	void					CopyMembers( NiLinesData *dest );
 
-	bool *					flags;		// per vertex: connected to the next
+	unsigned char *			flags;		// per vertex: connected to the next
 };
 
 NiRegisterStream( NiLinesData );
@@ -86,7 +86,7 @@ NiRegisterStream( NiLinesData );
 NiLinesData::GetFlags
 ================
 */
-inline bool *NiLinesData::GetFlags() const {
+inline unsigned char *NiLinesData::GetFlags() const {
 	return flags;
 }
 

@@ -3,32 +3,24 @@
 #include "NiRTLib.h"
 #include "NiShadeProperty.h"
 #include "NiStream.h"
-#include "NiAVObject.h"
-#include "NiAccumulator.h"
-#include "NiDynamicEffect.h"
-#include "renderer/NiImage.h"
-#include "NiLight.h"
-#include "NiPointLight.h"
-#include "NiRawImageData.h"
-#include "renderer/NiRender.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x008046e0 _$E223
+// FUNCTION: STBC 0x008046e0 _$E98
 // FUNCTION: STBC 0x00804700 _$E17
 // FUNCTION: STBC 0x00804720 _$E15
 // FUNCTION: STBC 0x00804730 _$E23
 // FUNCTION: STBC 0x00804750 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00804760 _$E37
-// FUNCTION: STBC 0x00804770 _$E41
-// FUNCTION: STBC 0x00804780 _$E45
-// FUNCTION: STBC 0x00804790 _$E49
-// FUNCTION: STBC 0x008047a0 _$E53
-// FUNCTION: STBC 0x008047f0 _$E58
+// FUNCTION: STBC 0x00804760 _$E53
+// FUNCTION: STBC 0x00804770 _$E57
+// FUNCTION: STBC 0x00804780 _$E61
+// FUNCTION: STBC 0x00804790 _$E65
+// FUNCTION: STBC 0x008047a0 _$E69
+// FUNCTION: STBC 0x008047f0 _$E74
 
-// FUNCTION: STBC 0x008040a0 _$E205
-// FUNCTION: STBC 0x008040c0 _$E202
+// FUNCTION: STBC 0x008040a0 _$E80
+// FUNCTION: STBC 0x008040c0 _$E77
 // DATA: STBC 0x9A22F0 ?rtti@NiShadeProperty@@2VNiRTTI@@B
 const NiRTTI NiShadeProperty::rtti( "NiShadeProperty", &NiProperty::rtti );
 
@@ -40,8 +32,8 @@ NiShadeProperty::RegisterLoader
 // FUNCTION: STBC 0x8040E0 ?RegisterLoader@NiShadeProperty@@SAHXZ
 NiImplementRegister( NiShadeProperty )
 
-// FUNCTION: STBC 0x00804230 _$E211
-// FUNCTION: STBC 0x00804250 _$E208
+// FUNCTION: STBC 0x00804230 _$E86
+// FUNCTION: STBC 0x00804250 _$E83
 // DATA: STBC 0x9A22DC
 NiPointer<NiShadeProperty> NiShadeProperty::defaultProperty;
 
@@ -62,8 +54,8 @@ public:
 	~_NiShadePropertyInit() { NiShadeProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x00804290 _$E216
-// FUNCTION: STBC 0x00804350 _$E214
+// FUNCTION: STBC 0x00804290 _$E91
+// FUNCTION: STBC 0x00804350 _$E89
 static _NiShadePropertyInit init;
 
 /*

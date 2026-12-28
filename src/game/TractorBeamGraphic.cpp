@@ -7,6 +7,7 @@
 */
 
 #include <iostream>
+#include "NiMain.h"
 #include "TractorBeamGraphic.h"
 #include "TractorBeamProperty.h"
 #include "ShipClass.h"
@@ -25,162 +26,161 @@
 #include "NiZBufferProperty.h"
 #include "NiFogProperty.h"
 #include <math.h>
-#include "NiMain.h"
 #include "NiListener.h"
 #include "NiSoundSystem.h"
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004f9360 _$E472
-// FUNCTION: STBC 0x004f9380 _$E471
+// FUNCTION: STBC 0x004f9360 _$E488
+// FUNCTION: STBC 0x004f9380 _$E487
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004f7b60 _$E52
-// FUNCTION: STBC 0x004f7b70 _$E51
-// FUNCTION: STBC 0x004f7b80 _$E188
-// FUNCTION: STBC 0x004f7b90 _$E187
-// FUNCTION: STBC 0x004f8230 _$E56
-// FUNCTION: STBC 0x004f8240 _$E55
-// FUNCTION: STBC 0x004f8250 _$E60
-// FUNCTION: STBC 0x004f8260 _$E59
-// FUNCTION: STBC 0x004f8810 _$E64
-// FUNCTION: STBC 0x004f8820 _$E63
-// FUNCTION: STBC 0x004f8b10 _$E68
-// FUNCTION: STBC 0x004f8b20 _$E67
-// FUNCTION: STBC 0x004f8b60 _$E90
-// FUNCTION: STBC 0x004f8b70 _$E89
-// FUNCTION: STBC 0x004f8b80 _$E195
-// FUNCTION: STBC 0x004f8b90 _$E194
-// FUNCTION: STBC 0x004f8ba0 _$E208
-// FUNCTION: STBC 0x004f8bb0 _$E207
-// FUNCTION: STBC 0x004f8bc0 _$E95
-// FUNCTION: STBC 0x004f8bd0 _$E94
-// FUNCTION: STBC 0x004f8be0 _$E290
-// FUNCTION: STBC 0x004f8bf0 _$E289
-// FUNCTION: STBC 0x004f8c00 _$E99
-// FUNCTION: STBC 0x004f8c10 _$E98
-// FUNCTION: STBC 0x004f8c20 _$E294
-// FUNCTION: STBC 0x004f8c30 _$E293
-// FUNCTION: STBC 0x004f8c40 _$E301
-// FUNCTION: STBC 0x004f8c50 _$E300
-// FUNCTION: STBC 0x004f8c60 _$E316
-// FUNCTION: STBC 0x004f8c70 _$E315
-// FUNCTION: STBC 0x004f8c80 _$E320
-// FUNCTION: STBC 0x004f8c90 _$E319
-// FUNCTION: STBC 0x004f8ca0 _$E213
-// FUNCTION: STBC 0x004f8cb0 _$E212
-// FUNCTION: STBC 0x004f8cc0 _$E112
-// FUNCTION: STBC 0x004f8cd0 _$E111
-// FUNCTION: STBC 0x004f8ce0 _$E116
-// FUNCTION: STBC 0x004f8cf0 _$E115
-// FUNCTION: STBC 0x004f8d00 _$E120
-// FUNCTION: STBC 0x004f8d10 _$E119
-// FUNCTION: STBC 0x004f8d20 _$E127
-// FUNCTION: STBC 0x004f8d30 _$E126
-// FUNCTION: STBC 0x004f8d40 _$E131
-// FUNCTION: STBC 0x004f8d50 _$E130
-// FUNCTION: STBC 0x004f8d60 _$E137
-// FUNCTION: STBC 0x004f8d70 _$E136
-// FUNCTION: STBC 0x004f8d80 _$E176
-// FUNCTION: STBC 0x004f8d90 _$E175
-// FUNCTION: STBC 0x004f8da0 _$E324
-// FUNCTION: STBC 0x004f8db0 _$E323
-// FUNCTION: STBC 0x004f8dc0 _$E328
-// FUNCTION: STBC 0x004f8dd0 _$E327
-// FUNCTION: STBC 0x004f8de0 _$E332
-// FUNCTION: STBC 0x004f8df0 _$E331
-// FUNCTION: STBC 0x004f8e00 _$E336
-// FUNCTION: STBC 0x004f8e10 _$E335
-// FUNCTION: STBC 0x004f8e20 _$E340
-// FUNCTION: STBC 0x004f8e30 _$E339
-// FUNCTION: STBC 0x004f8e40 _$E141
-// FUNCTION: STBC 0x004f8e50 _$E140
-// FUNCTION: STBC 0x004f8e60 _$E344
-// FUNCTION: STBC 0x004f8e70 _$E343
-// FUNCTION: STBC 0x004f8e80 _$E348
-// FUNCTION: STBC 0x004f8e90 _$E347
-// FUNCTION: STBC 0x004f8ea0 _$E352
-// FUNCTION: STBC 0x004f8eb0 _$E351
-// FUNCTION: STBC 0x004f8ec0 _$E218
-// FUNCTION: STBC 0x004f8ed0 _$E217
-// FUNCTION: STBC 0x004f8ee0 _$E356
-// FUNCTION: STBC 0x004f8ef0 _$E355
-// FUNCTION: STBC 0x004f8f00 _$E223
-// FUNCTION: STBC 0x004f8f10 _$E222
-// FUNCTION: STBC 0x004f8f20 _$E360
-// FUNCTION: STBC 0x004f8f30 _$E359
-// FUNCTION: STBC 0x004f8f40 _$E364
-// FUNCTION: STBC 0x004f8f50 _$E363
-// FUNCTION: STBC 0x004f8f60 _$E368
-// FUNCTION: STBC 0x004f8f70 _$E367
-// FUNCTION: STBC 0x004f8f80 _$E372
-// FUNCTION: STBC 0x004f8f90 _$E371
-// FUNCTION: STBC 0x004f8fa0 _$E228
-// FUNCTION: STBC 0x004f8fb0 _$E227
-// FUNCTION: STBC 0x004f8fc0 _$E376
-// FUNCTION: STBC 0x004f8fd0 _$E375
-// FUNCTION: STBC 0x004f8fe0 _$E380
-// FUNCTION: STBC 0x004f8ff0 _$E379
-// FUNCTION: STBC 0x004f9000 _$E384
-// FUNCTION: STBC 0x004f9010 _$E383
-// FUNCTION: STBC 0x004f9020 _$E234
-// FUNCTION: STBC 0x004f9030 _$E233
-// FUNCTION: STBC 0x004f9040 _$E239
-// FUNCTION: STBC 0x004f9050 _$E238
-// FUNCTION: STBC 0x004f9060 _$E249
-// FUNCTION: STBC 0x004f9070 _$E248
-// FUNCTION: STBC 0x004f9080 _$E180
-// FUNCTION: STBC 0x004f9090 _$E179
-// FUNCTION: STBC 0x004f90a0 _$E254
-// FUNCTION: STBC 0x004f90b0 _$E253
-// FUNCTION: STBC 0x004f90c0 _$E388
-// FUNCTION: STBC 0x004f90d0 _$E387
-// FUNCTION: STBC 0x004f90e0 _$E392
-// FUNCTION: STBC 0x004f90f0 _$E391
-// FUNCTION: STBC 0x004f9100 _$E259
-// FUNCTION: STBC 0x004f9110 _$E258
-// FUNCTION: STBC 0x004f9120 _$E396
-// FUNCTION: STBC 0x004f9130 _$E395
-// FUNCTION: STBC 0x004f9140 _$E244
-// FUNCTION: STBC 0x004f9150 _$E243
-// FUNCTION: STBC 0x004f9160 _$E400
-// FUNCTION: STBC 0x004f9170 _$E399
-// FUNCTION: STBC 0x004f9180 _$E404
-// FUNCTION: STBC 0x004f9190 _$E403
-// FUNCTION: STBC 0x004f91a0 _$E264
-// FUNCTION: STBC 0x004f91b0 _$E263
-// FUNCTION: STBC 0x004f91c0 _$E269
-// FUNCTION: STBC 0x004f91d0 _$E268
-// FUNCTION: STBC 0x004f91e0 _$E408
-// FUNCTION: STBC 0x004f91f0 _$E407
-// FUNCTION: STBC 0x004f9200 _$E412
-// FUNCTION: STBC 0x004f9210 _$E411
-// FUNCTION: STBC 0x004f9220 _$E416
-// FUNCTION: STBC 0x004f9230 _$E415
-// FUNCTION: STBC 0x004f9240 _$E420
-// FUNCTION: STBC 0x004f9250 _$E419
-// FUNCTION: STBC 0x004f9260 _$E424
-// FUNCTION: STBC 0x004f9270 _$E423
-// FUNCTION: STBC 0x004f9280 _$E428
-// FUNCTION: STBC 0x004f9290 _$E427
-// FUNCTION: STBC 0x004f92a0 _$E432
-// FUNCTION: STBC 0x004f92b0 _$E431
-// FUNCTION: STBC 0x004f92c0 _$E436
-// FUNCTION: STBC 0x004f92d0 _$E435
-// FUNCTION: STBC 0x004f92e0 _$E274
-// FUNCTION: STBC 0x004f92f0 _$E273
-// FUNCTION: STBC 0x004f9300 _$E440
-// FUNCTION: STBC 0x004f9310 _$E439
-// FUNCTION: STBC 0x004f9320 _$E279
-// FUNCTION: STBC 0x004f9330 _$E278
-// FUNCTION: STBC 0x004f9340 _$E284
-// FUNCTION: STBC 0x004f9350 _$E283
-// FUNCTION: STBC 0x004f9390 _$E444
-// FUNCTION: STBC 0x004f93a0 _$E443
-// FUNCTION: STBC 0x004f93b0 _$E449
-// FUNCTION: STBC 0x004f93c0 _$E448
-// FUNCTION: STBC 0x004f93d0 _$E453
-// FUNCTION: STBC 0x004f93e0 _$E452
+// FUNCTION: STBC 0x004f7b60 _$E68
+// FUNCTION: STBC 0x004f7b70 _$E67
+// FUNCTION: STBC 0x004f7b80 _$E72
+// FUNCTION: STBC 0x004f7b90 _$E71
+// FUNCTION: STBC 0x004f8230 _$E76
+// FUNCTION: STBC 0x004f8240 _$E75
+// FUNCTION: STBC 0x004f8250 _$E80
+// FUNCTION: STBC 0x004f8260 _$E79
+// FUNCTION: STBC 0x004f8810 _$E84
+// FUNCTION: STBC 0x004f8820 _$E83
+// FUNCTION: STBC 0x004f8b10 _$E88
+// FUNCTION: STBC 0x004f8b20 _$E87
+// FUNCTION: STBC 0x004f8b60 _$E110
+// FUNCTION: STBC 0x004f8b70 _$E109
+// FUNCTION: STBC 0x004f8b80 _$E117
+// FUNCTION: STBC 0x004f8b90 _$E116
+// FUNCTION: STBC 0x004f8ba0 _$E130
+// FUNCTION: STBC 0x004f8bb0 _$E129
+// FUNCTION: STBC 0x004f8bc0 _$E135
+// FUNCTION: STBC 0x004f8bd0 _$E134
+// FUNCTION: STBC 0x004f8be0 _$E142
+// FUNCTION: STBC 0x004f8bf0 _$E141
+// FUNCTION: STBC 0x004f8c00 _$E146
+// FUNCTION: STBC 0x004f8c10 _$E145
+// FUNCTION: STBC 0x004f8c20 _$E150
+// FUNCTION: STBC 0x004f8c30 _$E149
+// FUNCTION: STBC 0x004f8c40 _$E157
+// FUNCTION: STBC 0x004f8c50 _$E156
+// FUNCTION: STBC 0x004f8c60 _$E167
+// FUNCTION: STBC 0x004f8c70 _$E166
+// FUNCTION: STBC 0x004f8c80 _$E171
+// FUNCTION: STBC 0x004f8c90 _$E170
+// FUNCTION: STBC 0x004f8ca0 _$E176
+// FUNCTION: STBC 0x004f8cb0 _$E175
+// FUNCTION: STBC 0x004f8cc0 _$E188
+// FUNCTION: STBC 0x004f8cd0 _$E187
+// FUNCTION: STBC 0x004f8ce0 _$E192
+// FUNCTION: STBC 0x004f8cf0 _$E191
+// FUNCTION: STBC 0x004f8d00 _$E196
+// FUNCTION: STBC 0x004f8d10 _$E195
+// FUNCTION: STBC 0x004f8d20 _$E203
+// FUNCTION: STBC 0x004f8d30 _$E202
+// FUNCTION: STBC 0x004f8d40 _$E207
+// FUNCTION: STBC 0x004f8d50 _$E206
+// FUNCTION: STBC 0x004f8d60 _$E213
+// FUNCTION: STBC 0x004f8d70 _$E212
+// FUNCTION: STBC 0x004f8d80 _$E217
+// FUNCTION: STBC 0x004f8d90 _$E216
+// FUNCTION: STBC 0x004f8da0 _$E221
+// FUNCTION: STBC 0x004f8db0 _$E220
+// FUNCTION: STBC 0x004f8dc0 _$E225
+// FUNCTION: STBC 0x004f8dd0 _$E224
+// FUNCTION: STBC 0x004f8de0 _$E229
+// FUNCTION: STBC 0x004f8df0 _$E228
+// FUNCTION: STBC 0x004f8e00 _$E233
+// FUNCTION: STBC 0x004f8e10 _$E232
+// FUNCTION: STBC 0x004f8e20 _$E237
+// FUNCTION: STBC 0x004f8e30 _$E236
+// FUNCTION: STBC 0x004f8e40 _$E241
+// FUNCTION: STBC 0x004f8e50 _$E240
+// FUNCTION: STBC 0x004f8e60 _$E245
+// FUNCTION: STBC 0x004f8e70 _$E244
+// FUNCTION: STBC 0x004f8e80 _$E249
+// FUNCTION: STBC 0x004f8e90 _$E248
+// FUNCTION: STBC 0x004f8ea0 _$E253
+// FUNCTION: STBC 0x004f8eb0 _$E252
+// FUNCTION: STBC 0x004f8ec0 _$E258
+// FUNCTION: STBC 0x004f8ed0 _$E257
+// FUNCTION: STBC 0x004f8ee0 _$E262
+// FUNCTION: STBC 0x004f8ef0 _$E261
+// FUNCTION: STBC 0x004f8f00 _$E267
+// FUNCTION: STBC 0x004f8f10 _$E266
+// FUNCTION: STBC 0x004f8f20 _$E271
+// FUNCTION: STBC 0x004f8f30 _$E270
+// FUNCTION: STBC 0x004f8f40 _$E275
+// FUNCTION: STBC 0x004f8f50 _$E274
+// FUNCTION: STBC 0x004f8f60 _$E279
+// FUNCTION: STBC 0x004f8f70 _$E278
+// FUNCTION: STBC 0x004f8f80 _$E283
+// FUNCTION: STBC 0x004f8f90 _$E282
+// FUNCTION: STBC 0x004f8fa0 _$E288
+// FUNCTION: STBC 0x004f8fb0 _$E287
+// FUNCTION: STBC 0x004f8fc0 _$E292
+// FUNCTION: STBC 0x004f8fd0 _$E291
+// FUNCTION: STBC 0x004f8fe0 _$E296
+// FUNCTION: STBC 0x004f8ff0 _$E295
+// FUNCTION: STBC 0x004f9000 _$E300
+// FUNCTION: STBC 0x004f9010 _$E299
+// FUNCTION: STBC 0x004f9020 _$E306
+// FUNCTION: STBC 0x004f9030 _$E305
+// FUNCTION: STBC 0x004f9040 _$E311
+// FUNCTION: STBC 0x004f9050 _$E310
+// FUNCTION: STBC 0x004f9060 _$E316
+// FUNCTION: STBC 0x004f9070 _$E315
+// FUNCTION: STBC 0x004f9080 _$E320
+// FUNCTION: STBC 0x004f9090 _$E319
+// FUNCTION: STBC 0x004f90a0 _$E325
+// FUNCTION: STBC 0x004f90b0 _$E324
+// FUNCTION: STBC 0x004f90c0 _$E329
+// FUNCTION: STBC 0x004f90d0 _$E328
+// FUNCTION: STBC 0x004f90e0 _$E333
+// FUNCTION: STBC 0x004f90f0 _$E332
+// FUNCTION: STBC 0x004f9100 _$E338
+// FUNCTION: STBC 0x004f9110 _$E337
+// FUNCTION: STBC 0x004f9120 _$E342
+// FUNCTION: STBC 0x004f9130 _$E341
+// FUNCTION: STBC 0x004f9140 _$E347
+// FUNCTION: STBC 0x004f9150 _$E346
+// FUNCTION: STBC 0x004f9160 _$E351
+// FUNCTION: STBC 0x004f9170 _$E350
+// FUNCTION: STBC 0x004f9180 _$E355
+// FUNCTION: STBC 0x004f9190 _$E354
+// FUNCTION: STBC 0x004f91a0 _$E360
+// FUNCTION: STBC 0x004f91b0 _$E359
+// FUNCTION: STBC 0x004f91c0 _$E365
+// FUNCTION: STBC 0x004f91d0 _$E364
+// FUNCTION: STBC 0x004f91e0 _$E369
+// FUNCTION: STBC 0x004f91f0 _$E368
+// FUNCTION: STBC 0x004f9200 _$E373
+// FUNCTION: STBC 0x004f9210 _$E372
+// FUNCTION: STBC 0x004f9220 _$E377
+// FUNCTION: STBC 0x004f9230 _$E376
+// FUNCTION: STBC 0x004f9240 _$E381
+// FUNCTION: STBC 0x004f9250 _$E380
+// FUNCTION: STBC 0x004f9260 _$E385
+// FUNCTION: STBC 0x004f9270 _$E384
+// FUNCTION: STBC 0x004f9280 _$E389
+// FUNCTION: STBC 0x004f9290 _$E388
+// FUNCTION: STBC 0x004f92a0 _$E393
+// FUNCTION: STBC 0x004f92b0 _$E392
+// FUNCTION: STBC 0x004f92c0 _$E397
+// FUNCTION: STBC 0x004f92d0 _$E396
+// FUNCTION: STBC 0x004f92e0 _$E402
+// FUNCTION: STBC 0x004f92f0 _$E401
+// FUNCTION: STBC 0x004f9300 _$E406
+// FUNCTION: STBC 0x004f9310 _$E405
+// FUNCTION: STBC 0x004f9320 _$E411
+// FUNCTION: STBC 0x004f9330 _$E410
+// FUNCTION: STBC 0x004f9340 _$E416
+// FUNCTION: STBC 0x004f9350 _$E415
+// FUNCTION: STBC 0x004f9390 _$E460
+// FUNCTION: STBC 0x004f93a0 _$E459
+// FUNCTION: STBC 0x004f93b0 _$E465
+// FUNCTION: STBC 0x004f93c0 _$E464
+// FUNCTION: STBC 0x004f93d0 _$E469
+// FUNCTION: STBC 0x004f93e0 _$E468
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004f7ae0 _$E32
@@ -194,10 +194,10 @@
 
 // The NiRTTI's static initialiser, its exit-time thunk, the exit-time
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x004f5dd0 _$E459
-// FUNCTION: STBC 0x004f5de0 _$E455
-// FUNCTION: STBC 0x004f5e00 _$E458
-// FUNCTION: STBC 0x004f5e10 _$E456
+// FUNCTION: STBC 0x004f5dd0 _$E475
+// FUNCTION: STBC 0x004f5de0 _$E471
+// FUNCTION: STBC 0x004f5e00 _$E474
+// FUNCTION: STBC 0x004f5e10 _$E472
 // DATA: STBC 0x986A10 ?rtti@TractorBeamGraphic@@2VNiRTTI@@B
 const NiRTTI TractorBeamGraphic::rtti( "TractorBeamGraphic", &NiNode::rtti );
 
@@ -400,7 +400,7 @@ of the tube gets the same height on each ring. The model bound is recomputed.
 */
 // FUNCTION: STBC 0x004f6c10
 void TractorBeamShape::SetDirection( const NiPoint3 &direction_, float length_ ) {
-	// MATCH-PENDING: R17, halfFlare and the grouped ( endRadius * 0.75f ) are invented: only the schedule shows the first and only the operand order of the loop's imul the second
+	// MATCH-PENDING: R17, halfFlare is invented: only the schedule shows it
 	direction = direction_;
 	length = length_;
 
@@ -420,7 +420,8 @@ void TractorBeamShape::SetDirection( const NiPoint3 &direction_, float length_ )
 	if ( flare + endRadius > length_ ) {
 		flare = length_ * 0.35f;
 	}
-	float middle = length_ - flare - endRadius;
+	float middle = length_ - flare;
+	middle -= endRadius;
 
 	float rings[TRACTOR_BEAM_RINGS];
 	rings[0] = 0.0f;
@@ -428,7 +429,7 @@ void TractorBeamShape::SetDirection( const NiPoint3 &direction_, float length_ )
 	rings[1] = halfFlare;
 	rings[2] = flare;
 	rings[3] = flare + middle;
-	rings[4] = ( endRadius * 0.75f ) + middle + flare;
+	rings[4] = endRadius * 0.75f + middle + flare;
 	rings[5] = endRadius + middle + flare;
 
 	NiPoint3 *vertices = GetShapeData()->GetVertices();
@@ -456,8 +457,8 @@ vertex) is seen end on.
 ================
 */
 // FUNCTION: STBC 0x004f6ea0
-// PARKED: register: one x87 operand order is left: retail sums the squares of toEye x, y, z (0x4F792A; ours y, z, x); calls, branches, frame and the rest are retail's. toEye.Unitize() gives retail's three loads and two pops, but takes 39 to 55 tuples of statements this source lacks
 void TractorBeamShape::OnPreDisplay( NiCamera *camera ) {
+	// MATCH-PENDING: R17, the view's negation is written out by component from a reference to the camera's direction, as PhaserBeam::OnPreDisplay has it, where -camera->GetWorldDirection() would do: only the inline budget shows it
 	// cut the beam at the plane just past the eye
 	NiPlane nearPlane;
 	nearPlane.SetConstant( camera->GetWorldDirection() * ( camera->GetWorldDirection() + camera->GetWorldLocation() ) );
@@ -537,7 +538,8 @@ void TractorBeamShape::OnPreDisplay( NiCamera *camera ) {
 	NiPoint3 *vertices = modelData->GetVertices();
 	NiPoint2 *textures = modelData->GetTextures();
 	NiColorA *colors = modelData->GetColors();
-	NiPoint3 view = -camera->GetWorldDirection() * rotate;
+	const NiPoint3 &cameraDirection = camera->GetWorldDirection();
+	NiPoint3 view = NiPoint3( -cameraDirection.x, -cameraDirection.y, -cameraDirection.z ) * rotate;
 	float roll;
 	if ( view.z >= 0.0f ) {
 		roll = (float)asin( view.x ) / NI_PI * perimeterTile;
@@ -550,15 +552,9 @@ void TractorBeamShape::OnPreDisplay( NiCamera *camera ) {
 		NiPoint3 eye = ( ( camera->GetWorldLocation() - worldTranslate ) * worldRotate ) * ( 1.0f / GetWorldScale() );
 		for ( int i = 0, vertexCount = modelData->GetVertexCount(); i < vertexCount; i++ ) {
 			NiPoint3 toEye = eye - vertices[i];
-			float distance = sqrt( toEye.SqrLength() );
-			float cosine;
-			if ( distance > 1e-06f ) {
-				cosine = ( 1.0f / distance ) * toEye.y;
-			} else {
-				cosine = 0.0f;
-			}
-			float alpha = ( ( endOnAlpha - sideOnAlpha ) * (float)fabs( cosine ) + sideOnAlpha ) * sideAlphas[i];
-			colors[i].a = alpha * alpha;
+			toEye.Unitize();
+			float alpha = ( endOnAlpha - sideOnAlpha ) * (float)fabs( toEye.y ) + sideOnAlpha;
+			colors[i].a = ( alpha * sideAlphas[i] ) * ( alpha * sideAlphas[i] );
 			textures[i].x = vertices[i].y * lengthTextureTilePerUnit + textureOffset;
 			textures[i].y = roll + sideTextureT[i];
 		}
@@ -566,8 +562,7 @@ void TractorBeamShape::OnPreDisplay( NiCamera *camera ) {
 		// one fade for every side, from the view
 		float viewAlpha = ( endOnAlpha - sideOnAlpha ) * (float)fabs( view.y ) + sideOnAlpha;
 		for ( int i = 0, vertexCount = modelData->GetVertexCount(); i < vertexCount; i++ ) {
-			float alpha = viewAlpha * sideAlphas[i];
-			colors[i].a = alpha * alpha;
+			colors[i].a = ( viewAlpha * sideAlphas[i] ) * ( viewAlpha * sideAlphas[i] );
 			textures[i].x = vertices[i].y * lengthTextureTilePerUnit + textureOffset;
 			textures[i].y = roll + sideTextureT[i];
 		}
@@ -698,7 +693,7 @@ TractorBeamGlow::TractorBeamGlow( SetClass *set_, ShipClass *ship_, const NiColo
 	AttachChild( glowShape, false );
 }
 
-// how much a glow brightens (or, hidden, dims) at each draw
+// how much a glow brightens (or, hidden, dims) at each draw (name invented)
 #define GLOW_FADE_STEP		0.15f
 
 /*

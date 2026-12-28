@@ -71,12 +71,9 @@ A non-matching function on that path can behave differently from retail without 
   (0x7D6800) then marks the entry as up to date anyway, so the texture stays unfilled (black) until something marks it
   again. A second loss during the re-upload would give exactly the logged pattern.
 - **All of this is matched code,** so retail behaves the same.
-- **The non-matching functions near the path:**
-  - NiD3DRender::SetCurrentFramebuffer 0x7C3290 (DIFF 90.3): the third caller of IsLost and LostSurfaceRestore, and
-    the first function to check (behave/replay) if the bug returns;
-  - CreateDeviceAndBuffers 0x7C3480;
-  - GetCompatibleDeviceDesc 0x7C0160;
-  - D3DLRUTextureManager::FindTextureToEvict 0x7D57F0 (LRU eviction, if video memory is short after a restore).
+- **The other functions near the path** (SetCurrentFramebuffer 0x7C3290, CreateDeviceAndBuffers 0x7C3480,
+  GetCompatibleDeviceDesc 0x7C0160, D3DLRUTextureManager::FindTextureToEvict 0x7D57F0) didn't match retail when this was
+  seen. All four are exact now, so if it returns, retail's own behaviour is the likelier cause.
 - **A forced restore:** `crashprobe --lose T ...` makes the renderer take the restore path on demand, retail's image
   included. Windowed, `--lose 55 65`: ours and retail both logged 2 recoveries and 0 upload failures, so the re-upload
   itself behaves alike. A real loss (a fullscreen mode switch, or a second loss during the re-upload) wasn't tried.

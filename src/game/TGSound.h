@@ -191,7 +191,7 @@ protected:
 	float			outerConeVolume;	// 0x48 1 at first
 	float			pitch;				// 0x4C 1 at first (SetPitch; invented name)
 	bool			silenced;			// 0x50 the sound regions' filter 1 (invented name)
-	bool			unknown51;			// 0x51
+	bool			unknown51;			// 0x51 cleared by Init; only the copy constructor reads it, before Init clears its own
 	bool			paused;			// 0x52 set by Pause, cleared by Unpause
 	bool			singleShot;		// 0x53 Stop posts the event that deletes the sound (invented name)
 	bool			hasPlayPosition;	// 0x54 SetPlayPositionSeconds ran while there was no source (invented name)

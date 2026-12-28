@@ -5,27 +5,26 @@
 #include "NiStream.h"
 #include <stdio.h>
 #include <string.h>
-#include "NiTextureEffect.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0080a7a0 _$E139
+// FUNCTION: STBC 0x0080a7a0 _$E118
 // FUNCTION: STBC 0x0080a7c0 _$E17
 // FUNCTION: STBC 0x0080a7e0 _$E15
 // FUNCTION: STBC 0x0080a7f0 _$E23
 // FUNCTION: STBC 0x0080a810 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080a820 _$E37
+// FUNCTION: STBC 0x0080a820 _$E53
 // FUNCTION: STBC 0x0080a830 _$E60
 // FUNCTION: STBC 0x0080a840 _$E73
-// FUNCTION: STBC 0x0080a850 _$E41
-// FUNCTION: STBC 0x0080a860 _$E45
-// FUNCTION: STBC 0x0080a870 _$E49
-// FUNCTION: STBC 0x0080a880 _$E53
-// FUNCTION: STBC 0x0080a8c0 _$E78
+// FUNCTION: STBC 0x0080a850 _$E77
+// FUNCTION: STBC 0x0080a860 _$E81
+// FUNCTION: STBC 0x0080a870 _$E85
+// FUNCTION: STBC 0x0080a880 _$E89
+// FUNCTION: STBC 0x0080a8c0 _$E94
 
-// FUNCTION: STBC 0x00809ce0 _$E121
-// FUNCTION: STBC 0x00809d00 _$E118
+// FUNCTION: STBC 0x00809ce0 _$E100
+// FUNCTION: STBC 0x00809d00 _$E97
 // DATA: STBC 0x9A24D8 ?rtti@NiTextureProperty@@2VNiRTTI@@B
 const NiRTTI NiTextureProperty::rtti( "NiTextureProperty", &NiProperty::rtti );
 
@@ -37,8 +36,8 @@ NiTextureProperty::RegisterLoader
 // FUNCTION: STBC 0x809D20 ?RegisterLoader@NiTextureProperty@@SAHXZ
 NiImplementRegister( NiTextureProperty )
 
-// FUNCTION: STBC 0x00809e70 _$E127
-// FUNCTION: STBC 0x00809e90 _$E124
+// FUNCTION: STBC 0x00809e70 _$E106
+// FUNCTION: STBC 0x00809e90 _$E103
 // DATA: STBC 0x9A24E8
 NiPointer<NiTextureProperty> NiTextureProperty::defaultProperty;
 
@@ -59,8 +58,8 @@ public:
 	~_NiTexturePropertyInit() { NiTextureProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x00809ed0 _$E132
-// FUNCTION: STBC 0x00809fb0 _$E130
+// FUNCTION: STBC 0x00809ed0 _$E111
+// FUNCTION: STBC 0x00809fb0 _$E109
 static _NiTexturePropertyInit init;
 
 /*
@@ -166,7 +165,7 @@ void NiTextureProperty::LoadBinary( NiStream &stream ) {
 	NiStreamLoadBinary( stream, record->imageLinkID );
 
 	if ( strcmp( stream.GetFileVersion(), "3.04" ) < 0 ) {
-		unsigned int unused;
+		int unused;
 		NiStreamLoadBinary( stream, unused );
 		NiStreamLoadBinary( stream, unused );
 	}

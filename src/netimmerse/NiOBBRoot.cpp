@@ -7,17 +7,17 @@
 #include "NiDynamicEffect.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00823950 _$E44
-// FUNCTION: STBC 0x00823960 _$E48
-// FUNCTION: STBC 0x00823970 _$E52
-// FUNCTION: STBC 0x00823980 _$E56
-// FUNCTION: STBC 0x00823990 _$E60
-// FUNCTION: STBC 0x008239a0 _$E75
-// FUNCTION: STBC 0x008239b0 _$E82
-// FUNCTION: STBC 0x008239c0 _$E86
+// FUNCTION: STBC 0x00823950 _$E60
+// FUNCTION: STBC 0x00823960 _$E64
+// FUNCTION: STBC 0x00823970 _$E68
+// FUNCTION: STBC 0x00823980 _$E72
+// FUNCTION: STBC 0x00823990 _$E76
+// FUNCTION: STBC 0x008239a0 _$E91
+// FUNCTION: STBC 0x008239b0 _$E98
+// FUNCTION: STBC 0x008239c0 _$E102
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x008238d0 _$E93
+// FUNCTION: STBC 0x008238d0 _$E109
 // FUNCTION: STBC 0x008238f0 _$E17
 // FUNCTION: STBC 0x00823910 _$E15
 // FUNCTION: STBC 0x00823920 _$E23
@@ -33,11 +33,13 @@ A single triangle is a leaf; more are split into a tree of nodes.
 // FUNCTION: STBC 0x8235F0
 NiOBBRoot::NiOBBRoot( unsigned short triangleCount, const unsigned short *triList, const NiPoint3 *vertices,
 					  const NiPoint3 *worldVertices, int binSize ) {
+	assert( binSize >= 1 );
 	if ( triangleCount > 1 ) {
 		tree = new NiOBBNode( this, triangleCount, triList, vertices, worldVertices, binSize );
 	} else {
 		tree = new NiOBBLeaf( this, triList, vertices, worldVertices, 0 );
 	}
+	assert( tree );
 	deltaTime = 0.0f;
 	velocity = NiPoint3::ZERO;
 	rotate = NiMatrix3::IDENTITY;
@@ -77,18 +79,6 @@ void NiOBBRoot::Transform( const NiMatrix3 &rotate_, const NiPoint3 &translate_,
 
 /*
 ================
-NiOBBRoot::UpdateTree
-================
-*/
-inline void NiOBBRoot::UpdateTree() {
-	if ( transformChanged ) {
-		transformChanged = false;
-		tree->Transform( rotate, translate, scale );
-	}
-}
-
-/*
-================
 NiOBBRoot::TestCollision
 
 A shape does not collide with itself.
@@ -99,8 +89,15 @@ bool NiOBBRoot::TestCollision( NiOBBRoot *other, int depth, int otherDepth ) {
 	if ( this == other ) {
 		return false;
 	}
-	other->UpdateTree();
-	UpdateTree();
+
+	if ( other->transformChanged ) {
+		other->transformChanged = false;
+		other->tree->Transform( other->rotate, other->translate, other->scale );
+	}
+	if ( transformChanged ) {
+		transformChanged = false;
+		tree->Transform( rotate, translate, scale );
+	}
 	return tree->TestCollision( other->tree, depth, otherDepth );
 }
 

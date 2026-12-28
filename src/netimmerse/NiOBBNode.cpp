@@ -8,28 +8,24 @@
 #include "NiAVObject.h"
 #include "NiCollisionRecord.h"
 #include "NiDynamicEffect.h"
-#include "NiGeometry.h"
-#include "NiGeometryData.h"
 #include "NiNode.h"
-#include "NiTriBasedGeom.h"
-#include "NiTriBasedGeomData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00829680 _$E122
+// FUNCTION: STBC 0x00829680 _$E110
 // FUNCTION: STBC 0x00829620 _$E17
 // FUNCTION: STBC 0x00829640 _$E15
 // FUNCTION: STBC 0x00829650 _$E23
 // FUNCTION: STBC 0x00829670 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008296a0 _$E37
-// FUNCTION: STBC 0x008296b0 _$E41
-// FUNCTION: STBC 0x008296c0 _$E45
-// FUNCTION: STBC 0x008296d0 _$E49
-// FUNCTION: STBC 0x008296e0 _$E53
-// FUNCTION: STBC 0x008296f0 _$E75
-// FUNCTION: STBC 0x00829700 _$E82
-// FUNCTION: STBC 0x00829710 _$E103
+// FUNCTION: STBC 0x008296a0 _$E53
+// FUNCTION: STBC 0x008296b0 _$E57
+// FUNCTION: STBC 0x008296c0 _$E61
+// FUNCTION: STBC 0x008296d0 _$E65
+// FUNCTION: STBC 0x008296e0 _$E69
+// FUNCTION: STBC 0x008296f0 _$E91
+// FUNCTION: STBC 0x00829700 _$E98
+// FUNCTION: STBC 0x00829710 _$E102
 
 /*
 ================
@@ -44,7 +40,9 @@ all of them.
 NiOBBNode::NiOBBNode( NiOBBRoot *root, unsigned short triangleCount, const unsigned short *triList,
 					  const NiPoint3 *vertices, const NiPoint3 *worldVertices, int binSize ) {
 	float *areas = new float[triangleCount];
+	assert( areas );
 	NiPoint3 *centroids = new NiPoint3[triangleCount];
+	assert( centroids );
 
 	unsigned short i, j;
 	for ( i = 0, j = 0; i < triangleCount; i++ ) {
@@ -59,10 +57,12 @@ NiOBBNode::NiOBBNode( NiOBBRoot *root, unsigned short triangleCount, const unsig
 	}
 
 	int *indices = new int[triangleCount];
+	assert( indices );
 	for ( int k = 0; k < triangleCount; k++ ) {
 		indices[k] = k;
 	}
 	int *scratch = new int[triangleCount];
+	assert( scratch );
 
 	CreateRecursive( root, triList, vertices, worldVertices, areas, centroids, 0, triangleCount - 1, indices, scratch, binSize );
 
@@ -83,6 +83,7 @@ A node has both subtrees or neither.
 // FUNCTION: STBC 0x8282C0
 NiOBBNode::~NiOBBNode() {
 	if ( left ) {
+		assert( right );
 		delete left;
 		delete right;
 	}
@@ -113,16 +114,24 @@ void NiOBBNode::CreateRecursive( NiOBBRoot *root, const unsigned short *triList,
 
 	if ( i0 < j0 ) {
 		left = new NiOBBNode;
+		assert( left );
 		left->CreateRecursive( root, triList, vertices, worldVertices, areas, centroids, i0, j0, scratch, indices, binSize );
 	} else if ( i0 == j0 ) {
 		left = new NiOBBLeaf( root, triList, vertices, worldVertices, scratch[i0] );
+		assert( left );
+	} else {
+		assert( i0 <= j0 );
 	}
 
 	if ( j1 < i1 ) {
 		right = new NiOBBNode;
+		assert( right );
 		right->CreateRecursive( root, triList, vertices, worldVertices, areas, centroids, j1, i1, scratch, indices, binSize );
 	} else if ( j1 == i1 ) {
 		right = new NiOBBLeaf( root, triList, vertices, worldVertices, scratch[i1] );
+		assert( right );
+	} else {
+		assert( j1 <= i1 );
 	}
 }
 
@@ -135,9 +144,9 @@ NiOBBNode::ComputeOBB
 // Gamebryo 1.2.2: NiOBBNode::ComputeOBB
 void NiOBBNode::ComputeOBB( NiOBBRoot *root, const unsigned short *triList, const NiPoint3 *vertices, float *areas,
 						NiPoint3 *centroids, int i0, int i1, int *indices ) {
-	NiPoint3 &center = box.center;
-	NiPoint3 *axis = box.axis;
-	float *extent = box.extent;
+	NiPoint3 &center = box.GetCenter();
+	NiPoint3 *axis = box.GetBasis();
+	float *extent = box.GetExtent();
 
 	NiMatrix3 covariance = ComputeCovarianceAndMean( triList, vertices, areas, centroids, i0, i1, indices );
 	float eigenvalue[3];
@@ -155,28 +164,29 @@ void NiOBBNode::ComputeOBB( NiOBBRoot *root, const unsigned short *triList, cons
 		const NiPoint3 &v1 = vertices[triList[j++]];
 		const NiPoint3 &v2 = vertices[triList[j++]];
 
-		NiPoint3 diff = v0 - center;
+		NiPoint3 diff;
 		float x, y, z;
 
-		x = axis[0].Dot( diff );
-		y = axis[1].Dot( diff );
-		z = axis[2].Dot( diff );
+		diff = v0 - center;
+		x = axis[0] * diff;
+		y = axis[1] * diff;
+		z = axis[2] * diff;
 		if ( x < lower.x ) lower.x = x; else if ( x > upper.x ) upper.x = x;
 		if ( y < lower.y ) lower.y = y; else if ( y > upper.y ) upper.y = y;
 		if ( z < lower.z ) lower.z = z; else if ( z > upper.z ) upper.z = z;
 
 		diff = v1 - center;
-		x = axis[0].Dot( diff );
-		y = axis[1].Dot( diff );
-		z = axis[2].Dot( diff );
+		x = axis[0] * diff;
+		y = axis[1] * diff;
+		z = axis[2] * diff;
 		if ( x < lower.x ) lower.x = x; else if ( x > upper.x ) upper.x = x;
 		if ( y < lower.y ) lower.y = y; else if ( y > upper.y ) upper.y = y;
 		if ( z < lower.z ) lower.z = z; else if ( z > upper.z ) upper.z = z;
 
 		diff = v2 - center;
-		x = axis[0].Dot( diff );
-		y = axis[1].Dot( diff );
-		z = axis[2].Dot( diff );
+		x = axis[0] * diff;
+		y = axis[1] * diff;
+		z = axis[2] * diff;
 		if ( x < lower.x ) lower.x = x; else if ( x > upper.x ) upper.x = x;
 		if ( y < lower.y ) lower.y = y; else if ( y > upper.y ) upper.y = y;
 		if ( z < lower.z ) lower.z = z; else if ( z > upper.z ) upper.z = z;
@@ -231,7 +241,7 @@ NiMatrix3 NiOBBNode::ComputeCovarianceAndMean( const unsigned short *triList, co
 	float invTotalArea = 1.0f / totalArea;
 	float scale = 0.25f * invTotalArea;
 
-	NiPoint3 &center = box.center;
+	NiPoint3 &center = box.GetCenter();
 	center = invTotalArea * sum;
 
 	NiMatrix3 covariance;
@@ -264,8 +274,8 @@ void NiOBBNode::DivideTriangles( NiPoint3 *centroids, int i0, int i1, int *indic
 	j0 = i0 - 1;
 	j1 = i1 + 1;
 
-	const NiPoint3 &center = box.center;
-	NiPoint3 *axis = box.axis;
+	const NiPoint3 &center = box.GetCenter();
+	NiPoint3 *axis = box.GetBasis();
 	int axisIndex;
 	for ( axisIndex = 0; axisIndex < 3 && ( j0 < i0 || j1 > i1 ); axisIndex++ ) {
 		// try splitting along this axis
@@ -275,7 +285,7 @@ void NiOBBNode::DivideTriangles( NiPoint3 *centroids, int i0, int i1, int *indic
 		for ( i = i0; i <= i1; i++ ) {
 			int triangle = indices[i];
 
-			float distance = axis[axisIndex].Dot( centroids[triangle] - center );
+			float distance = axis[axisIndex] * ( centroids[triangle] - center );
 			if ( distance > 0.0f ) {
 				scratch[++j0] = triangle;
 			} else if ( distance < 0.0f ) {
@@ -323,8 +333,11 @@ int NiOBBNode::CollisionCallback( NiCollisionIntersect &intersect ) {
 	int result0 = 0;
 	int result1 = 0;
 
-	if ( intersect.root0 && intersect.root0->GetCollideCallback() ) {
-		result0 = intersect.root0->GetCollideCallback()( intersect );
+	if ( intersect.root0 ) {
+		NiAVObject::CollideCallback callback = intersect.root0->GetCollideCallback();
+		if ( callback ) {
+			result0 = callback( intersect );
+		}
 	}
 
 	if ( intersect.root1 ) {
@@ -340,10 +353,10 @@ int NiOBBNode::CollisionCallback( NiCollisionIntersect &intersect ) {
 		}
 	}
 
-	if ( result0 || result1 ) {
-		return 1;
+	if ( !result0 && !result1 ) {
+		return 0;
 	}
-	return 0;
+	return 1;
 }
 
 /*
@@ -368,11 +381,14 @@ int NiOBBNode::BoxBoxCollision( NiOBBNode *other, NiAVObject *root0, NiAVObject 
 	int intersects = 0;
 	if ( velocity0 == NiPoint3::ZERO && velocity1 == NiPoint3::ZERO ) {
 		// boxes at rest
-		const NiPoint3 &center0 = box.worldCenter;
-		const NiPoint3 &center1 = other->box.worldCenter;
+		const NiPoint3 &center0 = box.GetWorldCenter();
+		const NiPoint3 &center1 = other->box.GetWorldCenter();
 		intersects = 1;
 		intersect.time = 0.0f;
 		intersect.point = 0.5f * ( center0 + center1 );
+		// LINEAGE: AnimOnly.exe 0x46A87D (NiOBBNode.cpp) sets the two velocities here too, unread
+		velocity0 = intersect.point - center0;
+		velocity1 = intersect.point - center1;
 	} else {
 		intersects = box.FindIntersection( other->box, intersect.time, intersect.point );
 	}

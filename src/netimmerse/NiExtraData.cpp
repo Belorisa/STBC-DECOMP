@@ -6,21 +6,20 @@
 
 #include "NiExtraData.h"
 #include "NiStream.h"
-#include "NiAccumulator.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007d9950 _$E37
-// FUNCTION: STBC 0x007d99c0 _$E41
+// FUNCTION: STBC 0x007d9950 _$E53
+// FUNCTION: STBC 0x007d99c0 _$E57
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007d98d0 _$E58
+// FUNCTION: STBC 0x007d98d0 _$E70
 // FUNCTION: STBC 0x007d98f0 _$E17
 // FUNCTION: STBC 0x007d9910 _$E15
 // FUNCTION: STBC 0x007d9920 _$E23
 // FUNCTION: STBC 0x007d9940 _$E21
 
-// FUNCTION: STBC 0x007d9030 _$E51
-// FUNCTION: STBC 0x007d9050 _$E48
+// FUNCTION: STBC 0x007d9030 _$E63
+// FUNCTION: STBC 0x007d9050 _$E60
 // DATA: STBC 0x9A14A8 ?rtti@NiExtraData@@2VNiRTTI@@B
 const NiRTTI NiExtraData::rtti( "NiExtraData", &NiObject::rtti );
 
@@ -131,8 +130,8 @@ own; the bytes are read only for an object of exactly this class.
 // FUNCTION: STBC 0x7D9510
 void NiExtraData::LoadBinary( NiStream &stream ) {
 	NiObject::LoadBinary( stream );
-	NiStream::LinkRecord *record = stream.GetLoadRecord();
-	NiStreamLoadBinary( stream, record->linkID );
+	NiExtraData::LinkRecord *record = (NiExtraData::LinkRecord *)stream.GetLoadRecord();
+	NiStreamLoadBinary( stream, record->nextLinkID );
 	NiStreamLoadBinary( stream, size );
 	if ( size > 0 && NiIsExactKindOf( NiExtraData, this ) ) {
 		chunk = new char[size];
@@ -151,10 +150,10 @@ is not called.
 */
 // FUNCTION: STBC 0x7D9580
 void NiExtraData::LinkObject( NiStream &stream ) {
-	NiStream::LinkRecord *record = stream.GetLoadRecord();
+	NiExtraData::LinkRecord *record = (NiExtraData::LinkRecord *)stream.GetLoadRecord();
 	assert( record );
-	if ( record->linkID ) {
-		next = (NiExtraData *)stream.GetObjectFromLinkID( record->linkID );
+	if ( record->nextLinkID ) {
+		next = (NiExtraData *)stream.GetObjectFromLinkID( record->nextLinkID );
 	}
 }
 

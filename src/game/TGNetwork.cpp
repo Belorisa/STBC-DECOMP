@@ -29,8 +29,8 @@
 #include "NiMain.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006b7cb0 _$E437
-// FUNCTION: STBC 0x006b7cd0 _$E436
+// FUNCTION: STBC 0x006b7cb0 _$E453
+// FUNCTION: STBC 0x006b7cd0 _$E452
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x006b6c40 _$E32
@@ -43,160 +43,160 @@
 // FUNCTION: STBC 0x006b6cb0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006b7750 _$E70
-// FUNCTION: STBC 0x006b7760 _$E69
-// FUNCTION: STBC 0x006b7770 _$E74
-// FUNCTION: STBC 0x006b7780 _$E73
-// FUNCTION: STBC 0x006b7790 _$E78
-// FUNCTION: STBC 0x006b77a0 _$E77
-// FUNCTION: STBC 0x006b77b0 _$E82
-// FUNCTION: STBC 0x006b77c0 _$E81
-// FUNCTION: STBC 0x006b77d0 _$E86
-// FUNCTION: STBC 0x006b77e0 _$E85
-// FUNCTION: STBC 0x006b77f0 _$E90
-// FUNCTION: STBC 0x006b7800 _$E89
-// FUNCTION: STBC 0x006b7810 _$E112
-// FUNCTION: STBC 0x006b7820 _$E111
-// FUNCTION: STBC 0x006b7830 _$E119
-// FUNCTION: STBC 0x006b7840 _$E118
-// FUNCTION: STBC 0x006b7850 _$E132
-// FUNCTION: STBC 0x006b7860 _$E131
-// FUNCTION: STBC 0x006b7870 _$E137
-// FUNCTION: STBC 0x006b7880 _$E136
-// FUNCTION: STBC 0x006b7890 _$E224
-// FUNCTION: STBC 0x006b78a0 _$E223
-// FUNCTION: STBC 0x006b78b0 _$E228
-// FUNCTION: STBC 0x006b78c0 _$E227
-// FUNCTION: STBC 0x006b7970 _$E232
-// FUNCTION: STBC 0x006b7980 _$E231
-// FUNCTION: STBC 0x006b7990 _$E239
-// FUNCTION: STBC 0x006b79a0 _$E238
-// FUNCTION: STBC 0x006b7a00 _$E261
-// FUNCTION: STBC 0x006b7a10 _$E260
-// FUNCTION: STBC 0x006b7a70 _$E265
-// FUNCTION: STBC 0x006b7a80 _$E264
-// FUNCTION: STBC 0x006b7a90 _$E142
-// FUNCTION: STBC 0x006b7aa0 _$E141
-// FUNCTION: STBC 0x006b7ab0 _$E250
-// FUNCTION: STBC 0x006b7ac0 _$E249
-// FUNCTION: STBC 0x006b7ad0 _$E254
-// FUNCTION: STBC 0x006b7ae0 _$E253
-// FUNCTION: STBC 0x006b7af0 _$E277
-// FUNCTION: STBC 0x006b7b00 _$E276
-// FUNCTION: STBC 0x006b7b10 _$E284
-// FUNCTION: STBC 0x006b7b20 _$E283
-// FUNCTION: STBC 0x006b7b30 _$E324
-// FUNCTION: STBC 0x006b7b40 _$E323
-// FUNCTION: STBC 0x006b7b50 _$E330
-// FUNCTION: STBC 0x006b7b60 _$E329
-// FUNCTION: STBC 0x006b7b70 _$E269
-// FUNCTION: STBC 0x006b7b80 _$E268
-// FUNCTION: STBC 0x006b7b90 _$E273
-// FUNCTION: STBC 0x006b7ba0 _$E272
-// FUNCTION: STBC 0x006b7bb0 _$E288
-// FUNCTION: STBC 0x006b7bc0 _$E287
-// FUNCTION: STBC 0x006b7c70 _$E292
-// FUNCTION: STBC 0x006b7c80 _$E291
-// FUNCTION: STBC 0x006b7c90 _$E296
-// FUNCTION: STBC 0x006b7ca0 _$E295
-// FUNCTION: STBC 0x006b7ce0 _$E300
-// FUNCTION: STBC 0x006b7cf0 _$E299
-// FUNCTION: STBC 0x006b7d00 _$E304
-// FUNCTION: STBC 0x006b7d10 _$E303
-// FUNCTION: STBC 0x006b7d20 _$E308
-// FUNCTION: STBC 0x006b7d30 _$E307
-// FUNCTION: STBC 0x006b7d40 _$E312
-// FUNCTION: STBC 0x006b7d50 _$E311
-// FUNCTION: STBC 0x006b7d60 _$E316
-// FUNCTION: STBC 0x006b7d70 _$E315
-// FUNCTION: STBC 0x006b7d80 _$E147
-// FUNCTION: STBC 0x006b7d90 _$E146
-// FUNCTION: STBC 0x006b7da0 _$E320
-// FUNCTION: STBC 0x006b7db0 _$E319
-// FUNCTION: STBC 0x006b7dc0 _$E152
-// FUNCTION: STBC 0x006b7dd0 _$E151
-// FUNCTION: STBC 0x006b7de0 _$E334
-// FUNCTION: STBC 0x006b7df0 _$E333
-// FUNCTION: STBC 0x006b7e00 _$E338
-// FUNCTION: STBC 0x006b7e10 _$E337
-// FUNCTION: STBC 0x006b7e20 _$E342
-// FUNCTION: STBC 0x006b7e30 _$E341
-// FUNCTION: STBC 0x006b7e40 _$E346
-// FUNCTION: STBC 0x006b7e50 _$E345
-// FUNCTION: STBC 0x006b7e60 _$E161
-// FUNCTION: STBC 0x006b7e70 _$E160
-// FUNCTION: STBC 0x006b7e80 _$E350
-// FUNCTION: STBC 0x006b7e90 _$E349
-// FUNCTION: STBC 0x006b7ea0 _$E354
-// FUNCTION: STBC 0x006b7eb0 _$E353
-// FUNCTION: STBC 0x006b7ec0 _$E358
-// FUNCTION: STBC 0x006b7ed0 _$E357
-// FUNCTION: STBC 0x006b7ee0 _$E167
-// FUNCTION: STBC 0x006b7ef0 _$E166
-// FUNCTION: STBC 0x006b7f00 _$E172
-// FUNCTION: STBC 0x006b7f10 _$E171
-// FUNCTION: STBC 0x006b7f20 _$E182
-// FUNCTION: STBC 0x006b7f30 _$E181
-// FUNCTION: STBC 0x006b7f40 _$E362
-// FUNCTION: STBC 0x006b7f50 _$E361
-// FUNCTION: STBC 0x006b7f60 _$E187
-// FUNCTION: STBC 0x006b7f70 _$E186
-// FUNCTION: STBC 0x006b7f80 _$E366
-// FUNCTION: STBC 0x006b7f90 _$E365
-// FUNCTION: STBC 0x006b7fa0 _$E370
-// FUNCTION: STBC 0x006b7fb0 _$E369
-// FUNCTION: STBC 0x006b7fc0 _$E192
-// FUNCTION: STBC 0x006b7fd0 _$E191
-// FUNCTION: STBC 0x006b7fe0 _$E374
-// FUNCTION: STBC 0x006b7ff0 _$E373
-// FUNCTION: STBC 0x006b8000 _$E177
-// FUNCTION: STBC 0x006b8010 _$E176
-// FUNCTION: STBC 0x006b8020 _$E378
-// FUNCTION: STBC 0x006b8030 _$E377
-// FUNCTION: STBC 0x006b8040 _$E382
-// FUNCTION: STBC 0x006b8050 _$E381
-// FUNCTION: STBC 0x006b8060 _$E197
-// FUNCTION: STBC 0x006b8070 _$E196
-// FUNCTION: STBC 0x006b8080 _$E202
-// FUNCTION: STBC 0x006b8090 _$E201
-// FUNCTION: STBC 0x006b80a0 _$E386
-// FUNCTION: STBC 0x006b80b0 _$E385
-// FUNCTION: STBC 0x006b80c0 _$E390
-// FUNCTION: STBC 0x006b80d0 _$E389
-// FUNCTION: STBC 0x006b80e0 _$E394
-// FUNCTION: STBC 0x006b80f0 _$E393
-// FUNCTION: STBC 0x006b8100 _$E398
-// FUNCTION: STBC 0x006b8110 _$E397
-// FUNCTION: STBC 0x006b8120 _$E402
-// FUNCTION: STBC 0x006b8130 _$E401
-// FUNCTION: STBC 0x006b8140 _$E406
-// FUNCTION: STBC 0x006b8150 _$E405
-// FUNCTION: STBC 0x006b8160 _$E410
-// FUNCTION: STBC 0x006b8170 _$E409
-// FUNCTION: STBC 0x006b8180 _$E414
-// FUNCTION: STBC 0x006b8190 _$E413
-// FUNCTION: STBC 0x006b81a0 _$E207
-// FUNCTION: STBC 0x006b81b0 _$E206
-// FUNCTION: STBC 0x006b81c0 _$E418
-// FUNCTION: STBC 0x006b81d0 _$E417
-// FUNCTION: STBC 0x006b81e0 _$E212
-// FUNCTION: STBC 0x006b81f0 _$E211
-// FUNCTION: STBC 0x006b8200 _$E217
-// FUNCTION: STBC 0x006b8210 _$E216
+// FUNCTION: STBC 0x006b7750 _$E86
+// FUNCTION: STBC 0x006b7760 _$E85
+// FUNCTION: STBC 0x006b7770 _$E90
+// FUNCTION: STBC 0x006b7780 _$E89
+// FUNCTION: STBC 0x006b7790 _$E94
+// FUNCTION: STBC 0x006b77a0 _$E93
+// FUNCTION: STBC 0x006b77b0 _$E98
+// FUNCTION: STBC 0x006b77c0 _$E97
+// FUNCTION: STBC 0x006b77d0 _$E102
+// FUNCTION: STBC 0x006b77e0 _$E101
+// FUNCTION: STBC 0x006b77f0 _$E106
+// FUNCTION: STBC 0x006b7800 _$E105
+// FUNCTION: STBC 0x006b7810 _$E128
+// FUNCTION: STBC 0x006b7820 _$E127
+// FUNCTION: STBC 0x006b7830 _$E135
+// FUNCTION: STBC 0x006b7840 _$E134
+// FUNCTION: STBC 0x006b7850 _$E148
+// FUNCTION: STBC 0x006b7860 _$E147
+// FUNCTION: STBC 0x006b7870 _$E153
+// FUNCTION: STBC 0x006b7880 _$E152
+// FUNCTION: STBC 0x006b7890 _$E160
+// FUNCTION: STBC 0x006b78a0 _$E159
+// FUNCTION: STBC 0x006b78b0 _$E164
+// FUNCTION: STBC 0x006b78c0 _$E163
+// FUNCTION: STBC 0x006b7970 _$E168
+// FUNCTION: STBC 0x006b7980 _$E167
+// FUNCTION: STBC 0x006b7990 _$E175
+// FUNCTION: STBC 0x006b79a0 _$E174
+// FUNCTION: STBC 0x006b7a00 _$E185
+// FUNCTION: STBC 0x006b7a10 _$E184
+// FUNCTION: STBC 0x006b7a70 _$E189
+// FUNCTION: STBC 0x006b7a80 _$E188
+// FUNCTION: STBC 0x006b7a90 _$E194
+// FUNCTION: STBC 0x006b7aa0 _$E193
+// FUNCTION: STBC 0x006b7ab0 _$E206
+// FUNCTION: STBC 0x006b7ac0 _$E205
+// FUNCTION: STBC 0x006b7ad0 _$E210
+// FUNCTION: STBC 0x006b7ae0 _$E209
+// FUNCTION: STBC 0x006b7af0 _$E214
+// FUNCTION: STBC 0x006b7b00 _$E213
+// FUNCTION: STBC 0x006b7b10 _$E221
+// FUNCTION: STBC 0x006b7b20 _$E220
+// FUNCTION: STBC 0x006b7b30 _$E225
+// FUNCTION: STBC 0x006b7b40 _$E224
+// FUNCTION: STBC 0x006b7b50 _$E231
+// FUNCTION: STBC 0x006b7b60 _$E230
+// FUNCTION: STBC 0x006b7b70 _$E235
+// FUNCTION: STBC 0x006b7b80 _$E234
+// FUNCTION: STBC 0x006b7b90 _$E239
+// FUNCTION: STBC 0x006b7ba0 _$E238
+// FUNCTION: STBC 0x006b7bb0 _$E243
+// FUNCTION: STBC 0x006b7bc0 _$E242
+// FUNCTION: STBC 0x006b7c70 _$E247
+// FUNCTION: STBC 0x006b7c80 _$E246
+// FUNCTION: STBC 0x006b7c90 _$E251
+// FUNCTION: STBC 0x006b7ca0 _$E250
+// FUNCTION: STBC 0x006b7ce0 _$E255
+// FUNCTION: STBC 0x006b7cf0 _$E254
+// FUNCTION: STBC 0x006b7d00 _$E259
+// FUNCTION: STBC 0x006b7d10 _$E258
+// FUNCTION: STBC 0x006b7d20 _$E263
+// FUNCTION: STBC 0x006b7d30 _$E262
+// FUNCTION: STBC 0x006b7d40 _$E267
+// FUNCTION: STBC 0x006b7d50 _$E266
+// FUNCTION: STBC 0x006b7d60 _$E271
+// FUNCTION: STBC 0x006b7d70 _$E270
+// FUNCTION: STBC 0x006b7d80 _$E276
+// FUNCTION: STBC 0x006b7d90 _$E275
+// FUNCTION: STBC 0x006b7da0 _$E280
+// FUNCTION: STBC 0x006b7db0 _$E279
+// FUNCTION: STBC 0x006b7dc0 _$E285
+// FUNCTION: STBC 0x006b7dd0 _$E284
+// FUNCTION: STBC 0x006b7de0 _$E289
+// FUNCTION: STBC 0x006b7df0 _$E288
+// FUNCTION: STBC 0x006b7e00 _$E293
+// FUNCTION: STBC 0x006b7e10 _$E292
+// FUNCTION: STBC 0x006b7e20 _$E297
+// FUNCTION: STBC 0x006b7e30 _$E296
+// FUNCTION: STBC 0x006b7e40 _$E301
+// FUNCTION: STBC 0x006b7e50 _$E300
+// FUNCTION: STBC 0x006b7e60 _$E306
+// FUNCTION: STBC 0x006b7e70 _$E305
+// FUNCTION: STBC 0x006b7e80 _$E310
+// FUNCTION: STBC 0x006b7e90 _$E309
+// FUNCTION: STBC 0x006b7ea0 _$E314
+// FUNCTION: STBC 0x006b7eb0 _$E313
+// FUNCTION: STBC 0x006b7ec0 _$E318
+// FUNCTION: STBC 0x006b7ed0 _$E317
+// FUNCTION: STBC 0x006b7ee0 _$E324
+// FUNCTION: STBC 0x006b7ef0 _$E323
+// FUNCTION: STBC 0x006b7f00 _$E329
+// FUNCTION: STBC 0x006b7f10 _$E328
+// FUNCTION: STBC 0x006b7f20 _$E334
+// FUNCTION: STBC 0x006b7f30 _$E333
+// FUNCTION: STBC 0x006b7f40 _$E338
+// FUNCTION: STBC 0x006b7f50 _$E337
+// FUNCTION: STBC 0x006b7f60 _$E343
+// FUNCTION: STBC 0x006b7f70 _$E342
+// FUNCTION: STBC 0x006b7f80 _$E347
+// FUNCTION: STBC 0x006b7f90 _$E346
+// FUNCTION: STBC 0x006b7fa0 _$E351
+// FUNCTION: STBC 0x006b7fb0 _$E350
+// FUNCTION: STBC 0x006b7fc0 _$E356
+// FUNCTION: STBC 0x006b7fd0 _$E355
+// FUNCTION: STBC 0x006b7fe0 _$E360
+// FUNCTION: STBC 0x006b7ff0 _$E359
+// FUNCTION: STBC 0x006b8000 _$E365
+// FUNCTION: STBC 0x006b8010 _$E364
+// FUNCTION: STBC 0x006b8020 _$E369
+// FUNCTION: STBC 0x006b8030 _$E368
+// FUNCTION: STBC 0x006b8040 _$E373
+// FUNCTION: STBC 0x006b8050 _$E372
+// FUNCTION: STBC 0x006b8060 _$E378
+// FUNCTION: STBC 0x006b8070 _$E377
+// FUNCTION: STBC 0x006b8080 _$E383
+// FUNCTION: STBC 0x006b8090 _$E382
+// FUNCTION: STBC 0x006b80a0 _$E387
+// FUNCTION: STBC 0x006b80b0 _$E386
+// FUNCTION: STBC 0x006b80c0 _$E391
+// FUNCTION: STBC 0x006b80d0 _$E390
+// FUNCTION: STBC 0x006b80e0 _$E395
+// FUNCTION: STBC 0x006b80f0 _$E394
+// FUNCTION: STBC 0x006b8100 _$E399
+// FUNCTION: STBC 0x006b8110 _$E398
+// FUNCTION: STBC 0x006b8120 _$E403
+// FUNCTION: STBC 0x006b8130 _$E402
+// FUNCTION: STBC 0x006b8140 _$E407
+// FUNCTION: STBC 0x006b8150 _$E406
+// FUNCTION: STBC 0x006b8160 _$E411
+// FUNCTION: STBC 0x006b8170 _$E410
+// FUNCTION: STBC 0x006b8180 _$E415
+// FUNCTION: STBC 0x006b8190 _$E414
+// FUNCTION: STBC 0x006b81a0 _$E420
+// FUNCTION: STBC 0x006b81b0 _$E419
+// FUNCTION: STBC 0x006b81c0 _$E424
+// FUNCTION: STBC 0x006b81d0 _$E423
+// FUNCTION: STBC 0x006b81e0 _$E429
+// FUNCTION: STBC 0x006b81f0 _$E428
+// FUNCTION: STBC 0x006b8200 _$E434
+// FUNCTION: STBC 0x006b8210 _$E433
 
 // The class handler table's initialiser and exit-time destructor.
-// FUNCTION: STBC 0x006b3890 _$E424
-// FUNCTION: STBC 0x006b38a0 _$E420
-// FUNCTION: STBC 0x006b38b0 _$E423
-// FUNCTION: STBC 0x006b38c0 _$E421
+// FUNCTION: STBC 0x006b3890 _$E440
+// FUNCTION: STBC 0x006b38a0 _$E436
+// FUNCTION: STBC 0x006b38b0 _$E439
+// FUNCTION: STBC 0x006b38c0 _$E437
 // DATA: STBC 0x00995e80
 TGEventHandlerTable TGNetwork::classHandlers;
 
 // Its initialiser and guarded exit-time destructor.
-// FUNCTION: STBC 0x006b38e0 _$E429
-// FUNCTION: STBC 0x006b38f0 _$E426
-// FUNCTION: STBC 0x006b3920 _$E428
-// FUNCTION: STBC 0x006b3930 _$E427
+// FUNCTION: STBC 0x006b38e0 _$E445
+// FUNCTION: STBC 0x006b38f0 _$E442
+// FUNCTION: STBC 0x006b3920 _$E444
+// FUNCTION: STBC 0x006b3930 _$E443
 // DATA: STBC 0x00995e48
 TGNetworkListType TGNetwork::networkList;
 
@@ -800,7 +800,7 @@ int TGNetwork::SendTGMessageToGroup( char *groupName, TGMessage *message ) {
 	if ( connectStatus != TGNETWORK_CONNECTED && connectStatus != TGNETWORK_CONNECT_IN_PROGRESS ) {
 		return TGNETWORK_ERROR_NOT_CONNECTED;
 	}
-	TGNetGroup *group = groups.GetItem( groupName );
+	TGNetGroup *group = GetGroup( groupName );
 	if ( group != NULL ) {
 		return SendTGMessageToGroup( group, message );
 	}
@@ -1055,7 +1055,7 @@ TGString *TGNetwork::GetHostName( void ) {
 	if ( connectStatus == TGNETWORK_CONNECTED ) {
 		TGNetPlayer *player = playerList.GetPlayerByNetID( hostID );
 		if ( player != NULL ) {
-			return &player->name;
+			return player->GetName();
 		}
 	}
 	return NULL;
@@ -1261,8 +1261,8 @@ guaranteed and filed in its queue.
 ================
 */
 // FUNCTION: STBC 0x006b5c90
-// PARKED: one register: retail loads the player's connect address into ebx for the sameAddress compare (0x6B5D7A), this build into eax: in retail that compare and the UID compare are one block, with the missing player's CreatePlayer ahead of it
 void TGNetwork::ReceiveMessages( void ) {
+	// MATCH-PENDING: R17, `newPlayer` (invented) is set in the missing player's arm and tested once below both arms: the compiler threads it away, so retail has no instruction for it; only a register shows it (ebx for the player's connect address at 0x6B5D7A)
 	while ( true ) {
 		TGNetPlayer *player = NULL;
 		int length;
@@ -1296,14 +1296,16 @@ void TGNetwork::ReceiveMessages( void ) {
 						if ( player == NULL ) {
 							player = playerList.GetPlayerFromAddress( connectAddress );
 						}
-						bool sameAddress = false;
-						if ( player != NULL ) {
-							sameAddress = player->GetConnectAddress() == connectAddress;
-						}
+						bool sameAddress;
+						bool newPlayer = false;
 						if ( player == NULL ) {
 							player = CreatePlayer( -1, address );
 							player->SetConnectAddress( connectAddress );
-						} else if ( player->GetConnectUID() != connectUID ) {
+							newPlayer = true;
+						} else {
+							sameAddress = player->GetConnectAddress() == connectAddress;
+						}
+						if ( !newPlayer && player->GetConnectUID() != connectUID ) {
 							if ( sameAddress ) {
 								DisconnectPlayer( player->GetNetID() );
 								DeletePlayer( player->GetNetID() );
@@ -1438,7 +1440,7 @@ void TGNetwork::ProcessMessages( void ) {
 				HandleDisconnectMessage( message, player );
 				break;
 		}
-		delete list->RemoveAt( list->GetCursorIndex() );
+		list->DeleteAt( list->GetCursorIndex() );
 	}
 }
 
@@ -1545,7 +1547,7 @@ void TGNetwork::HandleAckMessage( TGAckMessage *ack, TGNetPlayer *player ) {
 					return;
 				}
 			} else if ( !sent->IsMultiPart() && !ack->IsMultiPart() ) {
-				delete player->unacknowledgedMessages.RemoveAt( player->unacknowledgedMessages.GetCursorIndex() );
+				player->unacknowledgedMessages.DeleteAt( player->unacknowledgedMessages.GetCursorIndex() );
 				return;
 			}
 		}
@@ -1816,7 +1818,7 @@ TGMessage *TGNetwork::AssembleMultiPart( TGMessage *message ) {
 		if ( queued->IsMultiPart() && queued->GetSequenceNumber() == message->GetSequenceNumber() ) {
 			// BUG: the index is the user queue's walk position, even when
 			// the parts are in the system queue.
-			delete list->RemoveAt( receivedGuaranteedMessages.GetCursorIndex() );
+			list->DeleteAt( receivedGuaranteedMessages.GetCursorIndex() );
 		}
 	}
 	return message;
@@ -1839,7 +1841,7 @@ void TGNetwork::RemoveOverriddenMessages( TGMessage *message ) {
 	}
 	for ( TGMessage *queued = list->GetFirst(); queued != NULL; queued = list->GetNext() ) {
 		if ( queued->GetType() == message->GetType() && message->Merge( queued ) ) {
-			delete list->RemoveAt( list->GetCursorIndex() );
+			list->DeleteAt( list->GetCursorIndex() );
 		}
 	}
 }
@@ -1882,7 +1884,7 @@ Adds the group unless one of its name is already there.
 */
 // FUNCTION: STBC 0x006b70d0
 bool TGNetwork::AddGroup( TGNetGroup *group ) {
-	if ( groups.GetItem( group->GetName() ) != NULL ) {
+	if ( GetGroup( group->GetName() ) != NULL ) {
 		return false;
 	}
 	groups.Insert( group );

@@ -1,32 +1,25 @@
 // NiTCBFloatKey.cpp -- float keys on a Kochanek-Bartels spline
 
-#include "NiRTLib.h"
 #include "NiTCBFloatKey.h"
+#include "NiRTLib.h"
 #include "NiInterpolation.h"
 #include "NiStream.h"
-#include "NiAnimBlender.h"
-#include "NiEulerRotKey.h"
-#include "NiKeyframeController.h"
-#include "NiKeyframeData.h"
-#include "NiLinPosKey.h"
-#include "NiLinRotKey.h"
-#include "NiTextKeyExtraData.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0079bcd0 _$E143
-// FUNCTION: STBC 0x0079bcf0 _$E142
-// FUNCTION: STBC 0x0079bd00 _$E17
-// FUNCTION: STBC 0x0079bd10 _$E14
-// FUNCTION: STBC 0x0079bd20 _$E16
-// FUNCTION: STBC 0x0079bd30 _$E15
-// FUNCTION: STBC 0x0079bd40 _$E23
-// FUNCTION: STBC 0x0079bd50 _$E20
-// FUNCTION: STBC 0x0079bd60 _$E22
-// FUNCTION: STBC 0x0079bd70 _$E21
+// FUNCTION: STBC 0x0079bcd0 _$E65
+// FUNCTION: STBC 0x0079bcf0 _$E64
+// FUNCTION: STBC 0x0079bd00 _$E26
+// FUNCTION: STBC 0x0079bd10 _$E23
+// FUNCTION: STBC 0x0079bd20 _$E25
+// FUNCTION: STBC 0x0079bd30 _$E24
+// FUNCTION: STBC 0x0079bd40 _$E32
+// FUNCTION: STBC 0x0079bd50 _$E29
+// FUNCTION: STBC 0x0079bd60 _$E31
+// FUNCTION: STBC 0x0079bd70 _$E30
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0079bcb0 _$E32
-// FUNCTION: STBC 0x0079bcc0 _$E31
+// FUNCTION: STBC 0x0079bcb0 _$E8
+// FUNCTION: STBC 0x0079bcc0 _$E7
 // FUNCTION: STBC 0x0079bd80 _$E35
 // FUNCTION: STBC 0x0079bd90 _$E34
 
@@ -89,14 +82,13 @@ float NiTCBFloatKey::Interpolate( float t, NiFloatKey *key0, NiFloatKey *key1 ) 
 /*
 ================
 NiTCBFloatKey::Copy
-
-The copy is not checked for a failed allocation before its tangents are set.
 ================
 */
 // FUNCTION: STBC 0x79BA30
 NiFloatKey *NiTCBFloatKey::Copy( NiFloatKey *key, int unknown ) {
 	NiTCBFloatKey *tcbKey = (NiTCBFloatKey *)key;
 	NiTCBFloatKey *copy = new NiTCBFloatKey( tcbKey->time, tcbKey->value, tcbKey->tension, tcbKey->continuity, tcbKey->bias );
+	// BUG: a failed allocation of the copy is written to
 	copy->ds = tcbKey->ds;
 	copy->dd = tcbKey->dd;
 	return copy;
@@ -115,15 +107,20 @@ the length of its own interval against the mean of the two.
 void NiTCBFloatKey::CalculateDVals( NiTCBFloatKey *key, float prevValue, float nextValue, float prevLength, float nextLength ) {
 	float prevDiff = key->GetValue() - prevValue;
 	float nextDiff = nextValue - key->GetValue();
+	float onePlusContinuity = 1.0f + key->GetContinuity();
+	float oneMinusContinuity = 1.0f - key->GetContinuity();
 	float onePlusBias = 1.0f + key->GetBias();
 	float oneMinusBias = 1.0f - key->GetBias();
 	float tensionWeight = ( 1.0f - key->GetTension() ) * 0.5f;
-	float plusContinuityWeight = ( 1.0f + key->GetContinuity() ) * tensionWeight;
-	float minusContinuityWeight = ( 1.0f - key->GetContinuity() ) * tensionWeight;
-	float scale = 2.0f / ( prevLength + nextLength );
+	float plusContinuityWeight = tensionWeight * onePlusContinuity;
+	float minusContinuityWeight = tensionWeight * oneMinusContinuity;
 
-	key->ds = ( plusContinuityWeight * oneMinusBias * nextDiff + minusContinuityWeight * onePlusBias * prevDiff ) * scale * prevLength;
-	key->dd = ( minusContinuityWeight * oneMinusBias * nextDiff + plusContinuityWeight * onePlusBias * prevDiff ) * scale * nextLength;
+	key->ds = minusContinuityWeight * onePlusBias * prevDiff + plusContinuityWeight * oneMinusBias * nextDiff;
+	key->dd = plusContinuityWeight * onePlusBias * prevDiff + minusContinuityWeight * oneMinusBias * nextDiff;
+
+	float scale = 2.0f / ( prevLength + nextLength );
+	key->ds *= prevLength * scale;
+	key->dd *= nextLength * scale;
 }
 
 /*
@@ -135,22 +132,20 @@ The end keys take a mirrored neighbour and unit intervals.
 */
 // FUNCTION: STBC 0x79BB20
 void NiTCBFloatKey::FillDerivedValues( NiFloatKey **keys, unsigned int numKeys, int unknown ) {
-	if ( numKeys < 2 ) {
-		return;
-	}
-
 	NiTCBFloatKey **tcbKeys = (NiTCBFloatKey **)keys;
-	CalculateDVals( tcbKeys[0], 2.0f * tcbKeys[0]->value - tcbKeys[1]->value, tcbKeys[1]->value, 1.0f, 1.0f );
 
-	unsigned int last = numKeys - 1;
-	for ( unsigned int i = 1; i < last; i++ ) {
-		CalculateDVals( tcbKeys[i], tcbKeys[i - 1]->value, tcbKeys[i + 1]->value,
-			tcbKeys[i]->time - tcbKeys[i - 1]->time, tcbKeys[i + 1]->time - tcbKeys[i]->time );
+	if ( numKeys >= 2 ) {
+		CalculateDVals( tcbKeys[0], tcbKeys[0]->value * 2.0f - tcbKeys[1]->value, tcbKeys[1]->value, 1.0f, 1.0f );
+
+		unsigned int last = numKeys - 1;
+		for ( unsigned int i = 1; i < last; i++ ) {
+			CalculateDVals( tcbKeys[i], tcbKeys[i - 1]->value, tcbKeys[i + 1]->value,
+				tcbKeys[i]->time - tcbKeys[i - 1]->time, tcbKeys[i + 1]->time - tcbKeys[i]->time );
+		}
+
+		unsigned int nextToLast = numKeys - 2;
+		CalculateDVals( tcbKeys[last], tcbKeys[nextToLast]->value, 2.0f * tcbKeys[last]->value - tcbKeys[nextToLast]->value, 1.0f, 1.0f );
 	}
-
-	NiTCBFloatKey *lastKey = tcbKeys[last];
-	float prevValue = tcbKeys[numKeys - 2]->value;
-	CalculateDVals( lastKey, prevValue, 2.0f * lastKey->value - prevValue, 1.0f, 1.0f );
 }
 
 /*

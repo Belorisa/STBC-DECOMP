@@ -45,8 +45,11 @@ class NiLinkIDItem;
 	(0x7D8820) stores the object's own link ID at 0x04 of whatever record is
 	current, the extra-data records included. NiObject's record (vtable
 	0x88C578, constructor 0x7A4D00) clears that link ID at construction; the
-	extra-data records (NiExtraData.h) do not derive from it: their
-	constructors leave it unset and their destructors clear it.
+	extra-data records (NiExtraData.h) do not derive from it: they have the
+	next block's link ID there, unset at construction and cleared at
+	destruction. The two are members of their own: AnimOnly.exe reads the
+	first through 0x409DF0 and the second through 0x411510, two instances of
+	NiStreamLoadBinary.
 
 ===============================================================================
 */
@@ -57,8 +60,6 @@ public:
 	class LinkRecord {
 	public:
 		virtual				~LinkRecord() {}
-
-		unsigned int		linkID;		// the object's own link ID
 	};
 
 	// creates an object of a registered class and loads its members
@@ -108,8 +109,8 @@ public:
 	// strings: a length, then the characters without the terminator
 	void				LoadCString( char *&string );
 protected:
-	// TODO identity: LoadCString without the empty case, a new block even
-	// for a zero length; nothing in retail calls it
+	// LoadCString without the empty case, a new block even for a zero
+	// length; nothing in retail calls it (DamageTool.exe's name)
 	void				LoadInitialString( char *&string );
 public:
 	void				SaveCString( const char *string );
@@ -126,17 +127,20 @@ public:
 	// adds a top-level object, once (Gamebryo 1.1.2's name; DamageTool.exe
 	// 0x434480 ?InsertObject@NiStream@@QAEXPAVNiObject@@@Z, identical masked)
 	void				InsertObject( NiObject *object );
-	// drops one (Gamebryo lineage name); TODO identity: whether one is a
-	// top-level object (0x8170F0)
+	// drops one (Gamebryo lineage name); IsTopLevelObject below is whether
+	// one is a top-level object (0x8170F0; DamageTool.exe's name)
 	void				RemoveObject( NiObject *object );
 protected:
 	bool				IsTopLevelObject( NiObject *object );
 public:
 
-	// the link ID map: false when the link ID is already registered
-	bool				InsertHashObject( unsigned int linkID, NiObject *object );
-	NiObject *			GetObjectFromLinkID( unsigned int linkID );
-	void				ChangeHashObject( unsigned int linkID, NiObject *object );	// DamageTool.exe's name
+	// the link ID map: false when the link ID is already registered. A link
+	// ID is held as the pointer it was when the object was saved, and passed
+	// as an NiObject pointer (names and types: DamageTool.exe 0x4356E0,
+	// 0x435910 and 0x435790)
+	bool				InsertHashObject( NiObject *linkID, NiObject *object );
+	NiObject *			GetObjectFromLinkID( NiObject *linkID );
+	void				ChangeHashObject( NiObject *linkID, NiObject *object );
 protected:
 	NiObject *			GetLinkObject( unsigned int index );	// DamageTool.exe's name
 public:
@@ -147,14 +151,15 @@ protected:
 	void				RemoveAllHashObjects();	// DamageTool.exe's name
 public:
 
-	// TODO identity: finds the file at path, trying the directory at
-	// fileName and then each directory of the search path; replaces path
-	// with the one found and returns true, or false (0x818680)
+	// finds the file at path, trying the directory at fileName and then
+	// each directory of the search path; replaces path with the one found
+	// and returns true, or false (0x818680; DamageTool.exe's name)
 	bool				ResolveFilePath( char *&path );
 
 	// the ';'-separated directories ResolveFilePath searches; the game reads
-	// the list to skip setting it again (names invented)
-	static char *		searchPath;
+	// the list to skip setting it again (names: DamageTool.exe's ms_pcEnvPath,
+	// protected there, and SetEnvFilePath, 0x436E80)
+	static char *		envPath;
 	static void			SetEnvFilePath( const char *searchPath_ );
 
 	// the external images kept by file name in the map imagePalette, so that
@@ -166,25 +171,54 @@ public:
 protected:
 	// The link ID map hashes by multiplication (Knuth): the fraction of
 	// linkID times the golden ratio, scaled to the bucket count.
+	// DamageTool.exe (0x435690) takes the link ID as an NiObject *; retail's
+	// LoadStream calls it where that form's cast, one unit dearer, expands it.
 	unsigned int		HashFunction( unsigned int linkID );
-public:
 
-	static unsigned int	linkIDHashSize;		// buckets of the link ID map
-	static double		linkIDHashScale;	// linkIDHashSize as a double
-	static double		linkIDHashMultiplier;	// ( sqrt( 5 ) - 1 ) / 2
+	static unsigned int	hashTableSize;		// buckets of the link ID map (DamageTool.exe's ms_uiHashTableSize)
+	static double		doubleHashTableSize;	// hashTableSize as a double (DamageTool.exe's ms_dHashTableSize)
+	static double		hashMultiplier;		// ( sqrt( 5 ) - 1 ) / 2 (DamageTool.exe's ms_dHashMultiplier)
 
-protected:
-	// TODO identity: compares each loaded object with the object at its link
-	// ID, the address it was saved from (NiObject::IsEqual); LoadStream calls
-	// it when debugLoad is set
+	static unsigned int	defaultChunkSize;	// the bytes a LoadChunk reads by default (DamageTool.exe's ms_uiDefaultChunkSize)
+	static unsigned int	nifHeaderSize;	// the header's bytes, line ends included (DamageTool.exe's ms_uiNifHeaderSize)
+
+	// the file format's texts and numbers, in the order of their data in
+	// retail (0x979498, 0x89A74C) and in DamageTool.exe, whose symbols name
+	// them (ms_pNifHeader, ms_uiNifHeaderCount, ms_pTopLevelObject, ...).
+	// Retail reads neither nifHeaderCount and nifVersionNumber, which VC6
+	// folds, nor streamOkay.
+	static const char *	nifHeader[];			// the header's lines, each saved with a line end
+	static char			topLevelObject[];		// the marker before a top-level object
+	static char			endOfFile[];			// the marker after the last object
+	static char			streamOkay[];			// the texts of the last error
+	static char			fileNotLoaded[];
+	static char			notNifFile[];
+	static char			olderVersion[];
+	static char			laterVersion[];
+	static char			noCreateFunction[];
+	static const unsigned int	nifVersionNumber;	// where the version starts in the format line
+	static const char	nifMinVersion[];		// the oldest and the current format version
+	static const char	nifMaxVersion[];
+	static const unsigned int	nifHeaderCount;
+	static char			lastLoadedRTTI[];		// the class name of the object loaded last
+
+	// the unit's start-up object, which measures the header (NiStream.cpp;
+	// the class is ours, invented)
+	friend class NiStreamStatics;
+
+	// compares each loaded object with the object at its link ID, the
+	// address it was saved from (NiObject::IsEqual); LoadStream calls it
+	// when debugLoad is set (DamageTool.exe's name)
 	bool				DebugLoadSuccessful();
-public:
 
 	// the last load error: the version check (0x817420) sets a code (2: not
-	// a NIF file, 3: older version, 4: later version) and its message. The
-	// names are invented.
-	static unsigned int	errorCode;
-	static char			errorMessage[256];
+	// a NIF file, 3: older version, 4: later version) and its message
+	// (DamageTool.exe's ms_uiLastError and ms_pLastErrorMessage)
+	static unsigned int	lastError;
+	static char			lastErrorMessage[256];
+public:
+	// (Gamebryo 1.1.2's NiStream.inl; AnimOnly.exe 0x41BCF0)
+	static void			ResetLastErrorInfo() { lastError = 0; lastErrorMessage[0] = 0; }
 
 protected:
 	// the header: the format line ("NetImmerse File Format, Version 3.1")
@@ -222,7 +256,7 @@ protected:
 	NiTArray<NiObject *>	topObjects;	// the top-level objects (referenced; Gamebryo lineage name)
 	LinkRecord *		loadRecord;	// the record of the object being loaded
 	unsigned int		linkIDCount;	// items in the link ID map
-	NiLinkIDItem **		hash;			// heap block of linkIDHashSize chain heads (AnimOnly.exe 0x4196CC, NiStream.cpp: m_hash)
+	NiLinkIDItem **		hash;			// heap block of hashTableSize chain heads (AnimOnly.exe 0x4196CC, NiStream.cpp: m_hash)
 	bool				ownsImagePalette;	// the stream made imagePalette and deletes it (name invented)
 	// the external images by file name (DamageTool.exe's SetImagePalette and
 	// GetImagePalette, 0x435FF0 and 0x4360C0, set and return it); deleted by
@@ -240,7 +274,7 @@ was saved with, and its load record. The class name is invented.
 */
 class NiLinkIDItem {
 public:
-	unsigned int		linkID;
+	NiObject *			linkID;
 	NiObject *			object;
 	NiStream::LinkRecord *	record;
 	bool				unknown0C;	// cleared by InsertHashObject
@@ -258,7 +292,9 @@ static initializer.
 
 The registry code is part of the macro, not an inline function: VC6 never
 inlines a function whose new-expression needs an unwind state, yet every
-RegisterLoader in retail creates the registry in its own body.
+RegisterLoader in retail creates the registry in its own body. The assert is
+the debug build's, in every class's (122 sites of AnimOnly.exe, NiObject's at
+0x4096E5).
 ================
 */
 #define NiImplementRegister( classname ) \
@@ -270,6 +306,7 @@ RegisterLoader in retail creates the registry in its own body.
 		registered = true; \
 		if ( !NiStream::loaders ) { \
 			NiStream::loaders = new NiTStringMap<NiStream::CreateFunction>; \
+			assert( NiStream::loaders ); \
 		} \
 		NiStream::loaders->SetAt( #classname, classname::CreateFromStream ); \
 		return 1; \

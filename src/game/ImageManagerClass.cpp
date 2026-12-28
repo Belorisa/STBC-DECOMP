@@ -12,13 +12,10 @@
 #include "ImageManagerClass.h"
 #include "renderer/NiImage.h"
 #include "renderer/NiRender.h"
-#include "NiListener.h"
-#include "NiSoundSystem.h"
-#include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0044f170 _$E231
-// FUNCTION: STBC 0x0044f190 _$E230
+// FUNCTION: STBC 0x0044f170 _$E164
+// FUNCTION: STBC 0x0044f190 _$E163
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0044ef20 _$E32
@@ -31,37 +28,37 @@
 // FUNCTION: STBC 0x0044ef90 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0044f1a0 _$E52
-// FUNCTION: STBC 0x0044f1b0 _$E51
-// FUNCTION: STBC 0x0044f1c0 _$E80
-// FUNCTION: STBC 0x0044f1d0 _$E79
-// FUNCTION: STBC 0x0044f1e0 _$E93
-// FUNCTION: STBC 0x0044f1f0 _$E92
-// FUNCTION: STBC 0x0044f200 _$E56
-// FUNCTION: STBC 0x0044f210 _$E55
-// FUNCTION: STBC 0x0044f220 _$E60
-// FUNCTION: STBC 0x0044f230 _$E59
-// FUNCTION: STBC 0x0044f240 _$E64
-// FUNCTION: STBC 0x0044f250 _$E63
-// FUNCTION: STBC 0x0044f260 _$E68
-// FUNCTION: STBC 0x0044f270 _$E67
-// FUNCTION: STBC 0x0044f280 _$E179
-// FUNCTION: STBC 0x0044f290 _$E178
-// FUNCTION: STBC 0x0044f2a0 _$E73
-// FUNCTION: STBC 0x0044f2b0 _$E72
-// FUNCTION: STBC 0x0044f2c0 _$E97
-// FUNCTION: STBC 0x0044f2d0 _$E96
-// FUNCTION: STBC 0x0044f2e0 _$E119
-// FUNCTION: STBC 0x0044f2f0 _$E118
-// FUNCTION: STBC 0x0044f320 _$E206
-// FUNCTION: STBC 0x0044f330 _$E205
+// FUNCTION: STBC 0x0044f1a0 _$E68
+// FUNCTION: STBC 0x0044f1b0 _$E67
+// FUNCTION: STBC 0x0044f1c0 _$E75
+// FUNCTION: STBC 0x0044f1d0 _$E74
+// FUNCTION: STBC 0x0044f1e0 _$E88
+// FUNCTION: STBC 0x0044f1f0 _$E87
+// FUNCTION: STBC 0x0044f200 _$E92
+// FUNCTION: STBC 0x0044f210 _$E91
+// FUNCTION: STBC 0x0044f220 _$E96
+// FUNCTION: STBC 0x0044f230 _$E95
+// FUNCTION: STBC 0x0044f240 _$E100
+// FUNCTION: STBC 0x0044f250 _$E99
+// FUNCTION: STBC 0x0044f260 _$E104
+// FUNCTION: STBC 0x0044f270 _$E103
+// FUNCTION: STBC 0x0044f280 _$E109
+// FUNCTION: STBC 0x0044f290 _$E108
+// FUNCTION: STBC 0x0044f2a0 _$E114
+// FUNCTION: STBC 0x0044f2b0 _$E113
+// FUNCTION: STBC 0x0044f2c0 _$E118
+// FUNCTION: STBC 0x0044f2d0 _$E117
+// FUNCTION: STBC 0x0044f2e0 _$E140
+// FUNCTION: STBC 0x0044f2f0 _$E139
+// FUNCTION: STBC 0x0044f320 _$E152
+// FUNCTION: STBC 0x0044f330 _$E151
 
 // The path of the image being looked up, and the path of its version at the
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x0044f300 _$E124
-// FUNCTION: STBC 0x0044f310 _$E123
-// current detail (the string FindDetailPath returns).
+// FUNCTION: STBC 0x0044f300 _$E145
+// FUNCTION: STBC 0x0044f310 _$E144
+// current detail (the string FindDetailPath returns) (names invented).
 // DATA: STBC 0x00980644
 static char imagePath[256];
 // DATA: STBC 0x00980504
@@ -77,10 +74,10 @@ static const char MEDIUM_DETAIL_DIRECTORY[] = "/Medium";
 static const char HIGH_DETAIL_DIRECTORY[] = "/High";
 
 // The image manager (the SWIG variable g_kImageManager).
-// FUNCTION: STBC 0x0044e2d0 _$E224
-// FUNCTION: STBC 0x0044e2e0 _$E221
-// FUNCTION: STBC 0x0044e2f0 _$E223
-// FUNCTION: STBC 0x0044e300 _$E222
+// FUNCTION: STBC 0x0044e2d0 _$E157
+// FUNCTION: STBC 0x0044e2e0 _$E154
+// FUNCTION: STBC 0x0044e2f0 _$E156
+// FUNCTION: STBC 0x0044e300 _$E155
 // DATA: STBC 0x00980618
 ImageManagerClass	g_kImageManager;
 
@@ -246,7 +243,7 @@ void ImageManagerClass::SetMipmapSkipLevel( unsigned int level ) {
 			const char *name;
 			NiPointer<NiImage> image;
 			images.GetNext( pos, name, image );
-			image->changeCount++;
+			image->IncChangeCount();
 		}
 	}
 }

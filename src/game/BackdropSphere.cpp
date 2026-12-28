@@ -588,16 +588,17 @@ NiPointer<NiTriShape> BackdropSphere::CreateMesh( void ) {
 	NiPoint3 *normals = new NiPoint3[vertexCount];
 	unsigned short *triList = new unsigned short[triangleCount * 3];
 
-	// MATCH-PENDING: R17, the parentheses around the step's angle and around the two quotients, and the detail map as a
-	// local: only the schedule (retail's fidiv at 0x58DC06) and the operand order of the detail products (0x58E133) show them
+	// MATCH-PENDING: R17, the detail map as a local: only the operand order of the detail products (0x58E133) shows it
 	float verticalAngle = NI_PI * verticalSpan;
 	float theta = NI_HALF_PI - verticalAngle * 0.5f;
-	float phiStep = ( NI_TWO_PI * horizontalSpan ) / ( across - 1 );
+	float phiStep = NI_TWO_PI * horizontalSpan;
+	phiStep /= across - 1;
 	float thetaStep = verticalAngle / ( down - 1 );
 	int triangle = 0;
 	for ( int row = 0; row < down; row++ ) {
 		float phi = -( NI_TWO_PI * horizontalSpan * 0.5f );
-		float v = ( (float)row / ( down - 1 ) ) * textureVTile;
+		float v = (float)row / ( down - 1 );
+		v *= textureVTile;
 		float cosTheta = (float)cos( theta );
 		float sinTheta = (float)sin( theta );
 		for ( int column = 0; column < across; column++ ) {
@@ -605,7 +606,7 @@ NiPointer<NiTriShape> BackdropSphere::CreateMesh( void ) {
 			int index = row * across + column;
 			normals[index] = NiPoint3( sinPhi * sinTheta, (float)cos( phi ) * sinTheta, cosTheta );
 			vertices[index] = sphereRadius * normals[index];
-			textures[index] = NiPoint2( ( (float)column / ( across - 1 ) ) * textureHTile, v );
+			textures[index] = NiPoint2( (float)column / ( across - 1 ) * textureHTile, v );
 			if ( row > 0 && column > 0 ) {
 				int above = index - across;
 				triList[triangle++] = index;

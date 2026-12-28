@@ -105,8 +105,8 @@ public:
 	// Copies the mode ("openplaying", "debriefing") into the game mode the
 	// queries report, at 0x14 (invented name, after SetGameModeHandler).
 	void			SetGameMode( char *mode );
-	// UtopiaApp::OnIdle slows the idle turns while it is clear
-	bool			GetUnknownEC( void ) const { return listIdle; }
+	// UtopiaApp::OnIdle slows the idle turns while it is clear (name invented)
+	bool			IsListIdle( void ) const { return listIdle; }
 
 	// The server list (invented names): RefreshServerList asks the master
 	// (or the LAN) for the servers; StopServerList halts and frees the list;
@@ -146,7 +146,7 @@ protected:
 	char			gameMode[0xC8];			// 0x14 the mode the queries report (invented name)
 	qr_t			queryReporting;			// 0xDC the hosted game's query reporting (invented name)
 	GServerList		serverList;				// 0xE0 the client's server list (invented name)
-	float			lastUpdateTime;			// 0xE4 the time VirtualSlot21 last ran (invented name)
+	float			lastUpdateTime;			// 0xE4 the time Update last ran (invented name)
 	TGLocalizationDatabase *	database;	// 0xE8 Multiplayer.tgl, loaded by the constructor (invented name)
 	bool			listIdle;				// 0xEC true while no list update runs (invented name)
 	bool			started;				// 0xED the reporting or the list is running (invented name)

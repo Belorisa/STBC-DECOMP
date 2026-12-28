@@ -7,13 +7,13 @@
 */
 
 #include <iostream>
+#include "NiMain.h"
 #include "PhaserGraphic.h"
 #include "PhaserProperty.h"
 #include "ShipClass.h"
 #include "UtopiaApp.h"
 #include "NiPointLight.h"
 #include "NiMath.h"
-#include "NiMain.h"
 #include "NiListener.h"
 #include "NiSoundSystem.h"
 #include "NiSource.h"
@@ -31,152 +31,152 @@
 #include <math.h>
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004e4000 _$E52
-// FUNCTION: STBC 0x004e4010 _$E51
-// FUNCTION: STBC 0x004e4020 _$E176
-// FUNCTION: STBC 0x004e4030 _$E175
-// FUNCTION: STBC 0x004e5fe0 _$E56
-// FUNCTION: STBC 0x004e5ff0 _$E55
-// FUNCTION: STBC 0x004e6000 _$E60
-// FUNCTION: STBC 0x004e6010 _$E59
-// FUNCTION: STBC 0x004e6760 _$E64
-// FUNCTION: STBC 0x004e6770 _$E63
-// FUNCTION: STBC 0x004e6780 _$E68
-// FUNCTION: STBC 0x004e6790 _$E67
-// FUNCTION: STBC 0x004e6a90 _$E90
-// FUNCTION: STBC 0x004e6aa0 _$E89
-// FUNCTION: STBC 0x004e7b30 _$E183
-// FUNCTION: STBC 0x004e7b40 _$E182
-// FUNCTION: STBC 0x004e7b50 _$E196
-// FUNCTION: STBC 0x004e7b60 _$E195
-// FUNCTION: STBC 0x004e7b70 _$E95
-// FUNCTION: STBC 0x004e7b80 _$E94
-// FUNCTION: STBC 0x004e7b90 _$E278
-// FUNCTION: STBC 0x004e7ba0 _$E277
-// FUNCTION: STBC 0x004e7bb0 _$E99
-// FUNCTION: STBC 0x004e7bc0 _$E98
-// FUNCTION: STBC 0x004e7bd0 _$E282
-// FUNCTION: STBC 0x004e7be0 _$E281
-// FUNCTION: STBC 0x004e7bf0 _$E289
-// FUNCTION: STBC 0x004e7c00 _$E288
-// FUNCTION: STBC 0x004e7c10 _$E313
-// FUNCTION: STBC 0x004e7c20 _$E312
-// FUNCTION: STBC 0x004e7c30 _$E317
-// FUNCTION: STBC 0x004e7c40 _$E316
-// FUNCTION: STBC 0x004e7c50 _$E201
-// FUNCTION: STBC 0x004e7c60 _$E200
-// FUNCTION: STBC 0x004e7c70 _$E112
-// FUNCTION: STBC 0x004e7c80 _$E111
-// FUNCTION: STBC 0x004e7c90 _$E116
-// FUNCTION: STBC 0x004e7ca0 _$E115
-// FUNCTION: STBC 0x004e7cb0 _$E120
-// FUNCTION: STBC 0x004e7cc0 _$E119
-// FUNCTION: STBC 0x004e7cd0 _$E127
-// FUNCTION: STBC 0x004e7ce0 _$E126
-// FUNCTION: STBC 0x004e7cf0 _$E131
-// FUNCTION: STBC 0x004e7d00 _$E130
-// FUNCTION: STBC 0x004e7d30 _$E137
-// FUNCTION: STBC 0x004e7d40 _$E136
-// FUNCTION: STBC 0x004e7d50 _$E299
-// FUNCTION: STBC 0x004e7d60 _$E298
-// FUNCTION: STBC 0x004e7d70 _$E321
-// FUNCTION: STBC 0x004e7d80 _$E320
-// FUNCTION: STBC 0x004e7d90 _$E325
-// FUNCTION: STBC 0x004e7da0 _$E324
-// FUNCTION: STBC 0x004e7db0 _$E329
-// FUNCTION: STBC 0x004e7dc0 _$E328
-// FUNCTION: STBC 0x004e7dd0 _$E333
-// FUNCTION: STBC 0x004e7de0 _$E332
-// FUNCTION: STBC 0x004e7df0 _$E337
-// FUNCTION: STBC 0x004e7e00 _$E336
-// FUNCTION: STBC 0x004e7e10 _$E141
-// FUNCTION: STBC 0x004e7e20 _$E140
-// FUNCTION: STBC 0x004e7e30 _$E341
-// FUNCTION: STBC 0x004e7e40 _$E340
-// FUNCTION: STBC 0x004e7e50 _$E345
-// FUNCTION: STBC 0x004e7e60 _$E344
-// FUNCTION: STBC 0x004e7e70 _$E349
-// FUNCTION: STBC 0x004e7e80 _$E348
-// FUNCTION: STBC 0x004e7e90 _$E206
-// FUNCTION: STBC 0x004e7ea0 _$E205
-// FUNCTION: STBC 0x004e7eb0 _$E353
-// FUNCTION: STBC 0x004e7ec0 _$E352
-// FUNCTION: STBC 0x004e7ed0 _$E211
-// FUNCTION: STBC 0x004e7ee0 _$E210
-// FUNCTION: STBC 0x004e7ef0 _$E357
-// FUNCTION: STBC 0x004e7f00 _$E356
-// FUNCTION: STBC 0x004e7f10 _$E361
-// FUNCTION: STBC 0x004e7f20 _$E360
-// FUNCTION: STBC 0x004e7f30 _$E365
-// FUNCTION: STBC 0x004e7f40 _$E364
-// FUNCTION: STBC 0x004e7f50 _$E369
-// FUNCTION: STBC 0x004e7f60 _$E368
-// FUNCTION: STBC 0x004e7f70 _$E216
-// FUNCTION: STBC 0x004e7f80 _$E215
-// FUNCTION: STBC 0x004e7f90 _$E373
-// FUNCTION: STBC 0x004e7fa0 _$E372
-// FUNCTION: STBC 0x004e7fb0 _$E377
-// FUNCTION: STBC 0x004e7fc0 _$E376
-// FUNCTION: STBC 0x004e7fd0 _$E381
-// FUNCTION: STBC 0x004e7fe0 _$E380
-// FUNCTION: STBC 0x004e7ff0 _$E222
-// FUNCTION: STBC 0x004e8000 _$E221
-// FUNCTION: STBC 0x004e8010 _$E227
-// FUNCTION: STBC 0x004e8020 _$E226
-// FUNCTION: STBC 0x004e8030 _$E237
-// FUNCTION: STBC 0x004e8040 _$E236
-// FUNCTION: STBC 0x004e8050 _$E303
-// FUNCTION: STBC 0x004e8060 _$E302
-// FUNCTION: STBC 0x004e8070 _$E242
-// FUNCTION: STBC 0x004e8080 _$E241
-// FUNCTION: STBC 0x004e8090 _$E385
-// FUNCTION: STBC 0x004e80a0 _$E384
-// FUNCTION: STBC 0x004e80b0 _$E389
-// FUNCTION: STBC 0x004e80c0 _$E388
-// FUNCTION: STBC 0x004e80d0 _$E247
-// FUNCTION: STBC 0x004e80e0 _$E246
-// FUNCTION: STBC 0x004e80f0 _$E393
-// FUNCTION: STBC 0x004e8100 _$E392
-// FUNCTION: STBC 0x004e8110 _$E232
-// FUNCTION: STBC 0x004e8120 _$E231
-// FUNCTION: STBC 0x004e8130 _$E397
-// FUNCTION: STBC 0x004e8140 _$E396
-// FUNCTION: STBC 0x004e8150 _$E401
-// FUNCTION: STBC 0x004e8160 _$E400
-// FUNCTION: STBC 0x004e8170 _$E252
-// FUNCTION: STBC 0x004e8180 _$E251
-// FUNCTION: STBC 0x004e8190 _$E257
-// FUNCTION: STBC 0x004e81a0 _$E256
-// FUNCTION: STBC 0x004e81b0 _$E405
-// FUNCTION: STBC 0x004e81c0 _$E404
-// FUNCTION: STBC 0x004e81d0 _$E409
-// FUNCTION: STBC 0x004e81e0 _$E408
-// FUNCTION: STBC 0x004e81f0 _$E413
-// FUNCTION: STBC 0x004e8200 _$E412
-// FUNCTION: STBC 0x004e8210 _$E417
-// FUNCTION: STBC 0x004e8220 _$E416
-// FUNCTION: STBC 0x004e8230 _$E421
-// FUNCTION: STBC 0x004e8240 _$E420
-// FUNCTION: STBC 0x004e8250 _$E425
-// FUNCTION: STBC 0x004e8260 _$E424
-// FUNCTION: STBC 0x004e8270 _$E429
-// FUNCTION: STBC 0x004e8280 _$E428
-// FUNCTION: STBC 0x004e8290 _$E433
-// FUNCTION: STBC 0x004e82a0 _$E432
-// FUNCTION: STBC 0x004e82b0 _$E262
-// FUNCTION: STBC 0x004e82c0 _$E261
-// FUNCTION: STBC 0x004e82d0 _$E437
-// FUNCTION: STBC 0x004e82e0 _$E436
-// FUNCTION: STBC 0x004e82f0 _$E267
-// FUNCTION: STBC 0x004e8300 _$E266
-// FUNCTION: STBC 0x004e8310 _$E272
-// FUNCTION: STBC 0x004e8320 _$E271
-// FUNCTION: STBC 0x004e8360 _$E441
-// FUNCTION: STBC 0x004e8370 _$E440
-// FUNCTION: STBC 0x004e8380 _$E446
-// FUNCTION: STBC 0x004e8390 _$E445
-// FUNCTION: STBC 0x004e83a0 _$E450
-// FUNCTION: STBC 0x004e83b0 _$E449
+// FUNCTION: STBC 0x004e4000 _$E68
+// FUNCTION: STBC 0x004e4010 _$E67
+// FUNCTION: STBC 0x004e4020 _$E72
+// FUNCTION: STBC 0x004e4030 _$E71
+// FUNCTION: STBC 0x004e5fe0 _$E76
+// FUNCTION: STBC 0x004e5ff0 _$E75
+// FUNCTION: STBC 0x004e6000 _$E80
+// FUNCTION: STBC 0x004e6010 _$E79
+// FUNCTION: STBC 0x004e6760 _$E84
+// FUNCTION: STBC 0x004e6770 _$E83
+// FUNCTION: STBC 0x004e6780 _$E88
+// FUNCTION: STBC 0x004e6790 _$E87
+// FUNCTION: STBC 0x004e6a90 _$E110
+// FUNCTION: STBC 0x004e6aa0 _$E109
+// FUNCTION: STBC 0x004e7b30 _$E117
+// FUNCTION: STBC 0x004e7b40 _$E116
+// FUNCTION: STBC 0x004e7b50 _$E130
+// FUNCTION: STBC 0x004e7b60 _$E129
+// FUNCTION: STBC 0x004e7b70 _$E135
+// FUNCTION: STBC 0x004e7b80 _$E134
+// FUNCTION: STBC 0x004e7b90 _$E142
+// FUNCTION: STBC 0x004e7ba0 _$E141
+// FUNCTION: STBC 0x004e7bb0 _$E146
+// FUNCTION: STBC 0x004e7bc0 _$E145
+// FUNCTION: STBC 0x004e7bd0 _$E150
+// FUNCTION: STBC 0x004e7be0 _$E149
+// FUNCTION: STBC 0x004e7bf0 _$E157
+// FUNCTION: STBC 0x004e7c00 _$E156
+// FUNCTION: STBC 0x004e7c10 _$E167
+// FUNCTION: STBC 0x004e7c20 _$E166
+// FUNCTION: STBC 0x004e7c30 _$E171
+// FUNCTION: STBC 0x004e7c40 _$E170
+// FUNCTION: STBC 0x004e7c50 _$E176
+// FUNCTION: STBC 0x004e7c60 _$E175
+// FUNCTION: STBC 0x004e7c70 _$E188
+// FUNCTION: STBC 0x004e7c80 _$E187
+// FUNCTION: STBC 0x004e7c90 _$E192
+// FUNCTION: STBC 0x004e7ca0 _$E191
+// FUNCTION: STBC 0x004e7cb0 _$E196
+// FUNCTION: STBC 0x004e7cc0 _$E195
+// FUNCTION: STBC 0x004e7cd0 _$E203
+// FUNCTION: STBC 0x004e7ce0 _$E202
+// FUNCTION: STBC 0x004e7cf0 _$E207
+// FUNCTION: STBC 0x004e7d00 _$E206
+// FUNCTION: STBC 0x004e7d30 _$E213
+// FUNCTION: STBC 0x004e7d40 _$E212
+// FUNCTION: STBC 0x004e7d50 _$E217
+// FUNCTION: STBC 0x004e7d60 _$E216
+// FUNCTION: STBC 0x004e7d70 _$E221
+// FUNCTION: STBC 0x004e7d80 _$E220
+// FUNCTION: STBC 0x004e7d90 _$E225
+// FUNCTION: STBC 0x004e7da0 _$E224
+// FUNCTION: STBC 0x004e7db0 _$E229
+// FUNCTION: STBC 0x004e7dc0 _$E228
+// FUNCTION: STBC 0x004e7dd0 _$E233
+// FUNCTION: STBC 0x004e7de0 _$E232
+// FUNCTION: STBC 0x004e7df0 _$E237
+// FUNCTION: STBC 0x004e7e00 _$E236
+// FUNCTION: STBC 0x004e7e10 _$E241
+// FUNCTION: STBC 0x004e7e20 _$E240
+// FUNCTION: STBC 0x004e7e30 _$E245
+// FUNCTION: STBC 0x004e7e40 _$E244
+// FUNCTION: STBC 0x004e7e50 _$E249
+// FUNCTION: STBC 0x004e7e60 _$E248
+// FUNCTION: STBC 0x004e7e70 _$E253
+// FUNCTION: STBC 0x004e7e80 _$E252
+// FUNCTION: STBC 0x004e7e90 _$E258
+// FUNCTION: STBC 0x004e7ea0 _$E257
+// FUNCTION: STBC 0x004e7eb0 _$E262
+// FUNCTION: STBC 0x004e7ec0 _$E261
+// FUNCTION: STBC 0x004e7ed0 _$E267
+// FUNCTION: STBC 0x004e7ee0 _$E266
+// FUNCTION: STBC 0x004e7ef0 _$E271
+// FUNCTION: STBC 0x004e7f00 _$E270
+// FUNCTION: STBC 0x004e7f10 _$E275
+// FUNCTION: STBC 0x004e7f20 _$E274
+// FUNCTION: STBC 0x004e7f30 _$E279
+// FUNCTION: STBC 0x004e7f40 _$E278
+// FUNCTION: STBC 0x004e7f50 _$E283
+// FUNCTION: STBC 0x004e7f60 _$E282
+// FUNCTION: STBC 0x004e7f70 _$E288
+// FUNCTION: STBC 0x004e7f80 _$E287
+// FUNCTION: STBC 0x004e7f90 _$E292
+// FUNCTION: STBC 0x004e7fa0 _$E291
+// FUNCTION: STBC 0x004e7fb0 _$E296
+// FUNCTION: STBC 0x004e7fc0 _$E295
+// FUNCTION: STBC 0x004e7fd0 _$E300
+// FUNCTION: STBC 0x004e7fe0 _$E299
+// FUNCTION: STBC 0x004e7ff0 _$E306
+// FUNCTION: STBC 0x004e8000 _$E305
+// FUNCTION: STBC 0x004e8010 _$E311
+// FUNCTION: STBC 0x004e8020 _$E310
+// FUNCTION: STBC 0x004e8030 _$E316
+// FUNCTION: STBC 0x004e8040 _$E315
+// FUNCTION: STBC 0x004e8050 _$E320
+// FUNCTION: STBC 0x004e8060 _$E319
+// FUNCTION: STBC 0x004e8070 _$E325
+// FUNCTION: STBC 0x004e8080 _$E324
+// FUNCTION: STBC 0x004e8090 _$E329
+// FUNCTION: STBC 0x004e80a0 _$E328
+// FUNCTION: STBC 0x004e80b0 _$E333
+// FUNCTION: STBC 0x004e80c0 _$E332
+// FUNCTION: STBC 0x004e80d0 _$E338
+// FUNCTION: STBC 0x004e80e0 _$E337
+// FUNCTION: STBC 0x004e80f0 _$E342
+// FUNCTION: STBC 0x004e8100 _$E341
+// FUNCTION: STBC 0x004e8110 _$E347
+// FUNCTION: STBC 0x004e8120 _$E346
+// FUNCTION: STBC 0x004e8130 _$E351
+// FUNCTION: STBC 0x004e8140 _$E350
+// FUNCTION: STBC 0x004e8150 _$E355
+// FUNCTION: STBC 0x004e8160 _$E354
+// FUNCTION: STBC 0x004e8170 _$E360
+// FUNCTION: STBC 0x004e8180 _$E359
+// FUNCTION: STBC 0x004e8190 _$E365
+// FUNCTION: STBC 0x004e81a0 _$E364
+// FUNCTION: STBC 0x004e81b0 _$E369
+// FUNCTION: STBC 0x004e81c0 _$E368
+// FUNCTION: STBC 0x004e81d0 _$E373
+// FUNCTION: STBC 0x004e81e0 _$E372
+// FUNCTION: STBC 0x004e81f0 _$E377
+// FUNCTION: STBC 0x004e8200 _$E376
+// FUNCTION: STBC 0x004e8210 _$E381
+// FUNCTION: STBC 0x004e8220 _$E380
+// FUNCTION: STBC 0x004e8230 _$E385
+// FUNCTION: STBC 0x004e8240 _$E384
+// FUNCTION: STBC 0x004e8250 _$E389
+// FUNCTION: STBC 0x004e8260 _$E388
+// FUNCTION: STBC 0x004e8270 _$E393
+// FUNCTION: STBC 0x004e8280 _$E392
+// FUNCTION: STBC 0x004e8290 _$E397
+// FUNCTION: STBC 0x004e82a0 _$E396
+// FUNCTION: STBC 0x004e82b0 _$E402
+// FUNCTION: STBC 0x004e82c0 _$E401
+// FUNCTION: STBC 0x004e82d0 _$E406
+// FUNCTION: STBC 0x004e82e0 _$E405
+// FUNCTION: STBC 0x004e82f0 _$E411
+// FUNCTION: STBC 0x004e8300 _$E410
+// FUNCTION: STBC 0x004e8310 _$E416
+// FUNCTION: STBC 0x004e8320 _$E415
+// FUNCTION: STBC 0x004e8360 _$E457
+// FUNCTION: STBC 0x004e8370 _$E456
+// FUNCTION: STBC 0x004e8380 _$E462
+// FUNCTION: STBC 0x004e8390 _$E461
+// FUNCTION: STBC 0x004e83a0 _$E466
+// FUNCTION: STBC 0x004e83b0 _$E465
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004e3f80 _$E32
@@ -189,15 +189,15 @@
 // FUNCTION: STBC 0x004e3ff0 _$E36
 
 // The guard of std::ctype<unsigned short>::id and its exit-time thunk (<iostream>).
-// FUNCTION: STBC 0x004e8330 _$E479
-// FUNCTION: STBC 0x004e8350 _$E478
+// FUNCTION: STBC 0x004e8330 _$E495
+// FUNCTION: STBC 0x004e8350 _$E494
 
 // The NiRTTI's static initialiser, its exit-time thunk, the exit-time
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x004e4040 _$E465
-// FUNCTION: STBC 0x004e4050 _$E461
-// FUNCTION: STBC 0x004e4070 _$E464
-// FUNCTION: STBC 0x004e4080 _$E462
+// FUNCTION: STBC 0x004e4040 _$E481
+// FUNCTION: STBC 0x004e4050 _$E477
+// FUNCTION: STBC 0x004e4070 _$E480
+// FUNCTION: STBC 0x004e4080 _$E478
 // DATA: STBC 0x986368 ?rtti@PhaserGraphic@@2VNiRTTI@@B
 const NiRTTI PhaserGraphic::rtti( "PhaserGraphic", &NiNode::rtti );
 
@@ -213,7 +213,7 @@ the sides, perimeterTile times.
 ================
 */
 // FUNCTION: STBC 0x004e40a0
-// PARKED: complete; left: five instructions whose operand order the symbol keys decide (the mirrored core colour's lea at 0x4E47B6; i and shellVertices swapped in the second triangle loop): retail has one 32-key block fewer (about 30 temporaries) before them
+// PARKED: register: only the mirrored core colour's lea is left (0x4E47B6: mirror as the base, here shellVertices), decided by symbol numbers: mirror * 16 has #3025 and needs #3062 to #3071, that is 5 to 8 more numbered expressions before it and 8 to 15 more temporaries, the frame symbols unchanged
 PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerShellColor, const NiColorA &outerCoreColor, const NiColorA &innerCoreColor,
 						int numSides_, float mainRadius_, float taperRadius_, float coreScale_, float taperRatio_,
 						float taperMinLength_, float taperMaxLength_, float lengthTextureTilePerUnit_, float perimeterTile_,
@@ -226,12 +226,12 @@ PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerSh
 	  lengthTextureTilePerUnit( lengthTextureTilePerUnit_ ), perimeterTile( perimeterTile_ ), textureSpeed( textureSpeed_ ),
 	  numSides( numSides_ ), sideAlphas( NULL ), sideTextureT( NULL ), sideDirections( new NiPoint3[numSides_] ), textureOffset( 0.0f ) {
 	int i;
+	int ring;
 	int count = 0;
 
-	NiTriShapeData *data = GetShapeData();
-	NiPoint3 *vertices = data->GetVertices();
-	NiColorA *colors = data->GetColors();
-	unsigned short *triangles = data->GetTriList();
+	NiPoint3 *vertices = GetShapeData()->GetVertices();
+	NiColorA *colors = GetShapeData()->GetColors();
+	unsigned short *triangles = GetShapeData()->GetTriList();
 
 	// the sides' directions around half a turn of the beam's axis
 	float step = NI_PI / ( numSides - 1 );
@@ -242,11 +242,11 @@ PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerSh
 		float cosine = (float)cos( angle );
 		float alpha = (float)sin( angle );
 		sideDirections[i] = NiPoint3( cosine, 0.0f, alpha );
-		for ( int ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
+		for ( ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
 			int index = ring * numSides_ + i;
 			vertices[index] = NiPoint3( 0.0f, 0.0f, 0.0f );
 			sideAlphas[index] = alpha;
-			int coreIndex = ring * numSides_ + i + shellVertices;
+			int coreIndex = index + shellVertices;
 			vertices[coreIndex] = NiPoint3( 0.0f, 0.0f, 0.0f );
 			sideAlphas[coreIndex] = alpha;
 		}
@@ -256,14 +256,13 @@ PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerSh
 	// the middle side
 	NiColorA shellStep = ( innerShellColor - outerShellColor ) / (float)( numSides_ / 2 - 1 );
 	NiColorA coreStep = ( innerCoreColor - outerCoreColor ) / (float)( numSides_ / 2 - 1 );
-	int halfSides = numSides_ / 2;
-	for ( i = 0; i < halfSides; i++ ) {
+	for ( i = 0; i < numSides_ / 2; i++ ) {
 		NiColorA shellColor = outerShellColor + shellStep * (float)i;
 		NiColorA coreColor = outerCoreColor + coreStep * (float)i;
-		for ( int ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
+		for ( ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
 			int index = ring * numSides_ + i;
 			colors[index] = shellColor;
-			int coreIndex = ring * numSides_ + i + shellVertices;
+			int coreIndex = index + shellVertices;
 			colors[coreIndex] = coreColor;
 			int mirror = ( ring + 1 ) * numSides_ - 1 - i;
 			colors[mirror] = shellColor;
@@ -272,12 +271,10 @@ PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerSh
 	}
 	if ( numSides_ % 2 != 0 ) {
 		// BUG: one side past the middle one, which the loop above has
-		// already coloured: the middle side keeps no colour. Retail computes
-		// the index before scaling it (an inc of halfSides, the colours
-		// addressed from .b), as TractorBeamShape's twin does (name invented)
-		int middleSide = halfSides + 1;
-		for ( int ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
-			int index = ring * numSides_ + middleSide;
+		// already coloured: the middle side keeps no colour
+		i = numSides_ / 2 + 1;
+		for ( ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
+			int index = ring * numSides_ + i;
 			colors[index].r = innerShellColor.r;
 			colors[index].g = innerShellColor.g;
 			colors[index].b = innerShellColor.b;
@@ -290,7 +287,7 @@ PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerSh
 	// two triangles between each pair of rings and sides, the shell's then
 	// the core's
 	for ( i = 0; i < numSides_ - 1; i++ ) {
-		for ( int ring = 0; ring < PHASER_BEAM_RINGS - 1; ring++ ) {
+		for ( ring = 0; ring < PHASER_BEAM_RINGS - 1; ring++ ) {
 			triangles[count++] = ring * numSides_ + i;
 			triangles[count++] = ( ring + 1 ) * numSides_ + i + 1;
 			triangles[count++] = ring * numSides_ + i + 1;
@@ -300,7 +297,7 @@ PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerSh
 		}
 	}
 	for ( i = 0; i < numSides_ - 1; i++ ) {
-		for ( int ring = 0; ring < PHASER_BEAM_RINGS - 1; ring++ ) {
+		for ( ring = 0; ring < PHASER_BEAM_RINGS - 1; ring++ ) {
 			triangles[count++] = ring * numSides_ + i + shellVertices;
 			triangles[count++] = ( ring + 1 ) * numSides_ + i + 1 + shellVertices;
 			triangles[count++] = ring * numSides_ + i + 1 + shellVertices;
@@ -314,19 +311,17 @@ PhaserBeam::PhaserBeam( const NiColorA &outerShellColor, const NiColorA &innerSh
 	sideTextureT = new float[numSides_ * PHASER_BEAM_RINGS * 2];
 	for ( i = 0; i < numSides_; i++ ) {
 		float t = (float)i / ( numSides_ - 1 );
-		for ( int ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
+		for ( ring = 0; ring < PHASER_BEAM_RINGS; ring++ ) {
 			int index = ring * numSides_ + i;
 			sideTextureT[index] = t * perimeterTile;
-			int coreIndex = ring * numSides_ + i + shellVertices;
+			int coreIndex = index + shellVertices;
 			sideTextureT[coreIndex] = t * perimeterTile;
 		}
 	}
 
 	NiBound &bound = GetShapeData()->GetBound();
-	bound.center.x = 0.0f;
-	bound.center.y = 0.0f;
-	bound.center.z = 0.0f;
-	bound.radius = mainRadius;
+	bound.SetCenter( NiPoint3( 0.0f, 0.0f, 0.0f ) );
+	bound.SetRadius( mainRadius );
 
 	NiTextureProperty *texture = new NiTextureProperty;
 	texture->SetImage( g_kImageManager.GetImage( textureName, true, true ) );
@@ -418,8 +413,8 @@ eye, and its texture rolls with the view across it.
 ================
 */
 // FUNCTION: STBC 0x004e5040
-// PARKED: register: calls, frame and statements agree; left are the schedule of the cut radius's store (0x4E55A0: retail's sum is a float held in a register) and the ring loop's index and side loads (0x4E5E50)
 void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
+	// MATCH-PENDING: R17, only the schedule shows the parentheses round the cut radius's sum (its store at 0x4E55A0), and only the inline budget the counter declared before the sides' loop, as the constructor has it
 	// the rings along the beam
 	float taper = ( length * 0.5f ) * taperRatio;
 	if ( taper < taperMinLength ) {
@@ -505,7 +500,7 @@ void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 		NiPoint3 segment = end - start;
 		float t = nearPlane.GetNormal() * ( start - onPlane ) / -( nearPlane.GetNormal() * segment );
 		NiPoint3 cut = segment * t + start;
-		float cutRadius = startRadius + ( endRadius - startRadius ) * t;
+		float cutRadius = ( startRadius + ( endRadius - startRadius ) * t );
 		if ( camera->GetPlane( 2 ).Distance( cut ) > -cutRadius && camera->GetPlane( 3 ).Distance( cut ) > -cutRadius
 			 && camera->GetPlane( 4 ).Distance( cut ) > -cutRadius && camera->GetPlane( 5 ).Distance( cut ) > -cutRadius ) {
 			const NiFrustum &frustum = camera->GetViewFrustum();
@@ -597,12 +592,12 @@ void PhaserBeam::OnPreDisplay( NiCamera *camera ) {
 	NiPoint2 *textures = modelData->GetTextures();
 	NiColorA *colors = modelData->GetColors();
 	int coreOffset = numSides * 6;
-	for ( int i = 0; i < numSides; i++ ) {
+	int i;
+	for ( i = 0; i < numSides; i++ ) {
 		for ( int ring = 0; ring < 6; ring++ ) {
 			int index = ring * numSides + i;
-			const NiPoint3 &side = sideDirections[i];
-			float x = radii[ring] * side.x;
-			float z = side.z * radii[ring];
+			float x = radii[ring] * sideDirections[i].x;
+			float z = sideDirections[i].z * radii[ring];
 			vertices[index].x = x;
 			vertices[index].y = rings[ring];
 			vertices[index].z = z;
@@ -778,8 +773,9 @@ PhaserGlow::PhaserGlow( SetClass *set_, ShipClass *ship_, float scale, const NiC
 }
 
 // the shortest time between two visibility tests of a glow, in seconds
+// (name invented)
 #define GLOW_UPDATE_INTERVAL	( 1.0f / 15.0f )
-// how fast a glow fades in or out, in full brightness a second
+// how fast a glow fades in or out, in full brightness a second (name invented)
 #define GLOW_FADE_RATE			5.0f
 
 /*

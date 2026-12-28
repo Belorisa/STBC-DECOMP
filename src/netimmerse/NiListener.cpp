@@ -1,14 +1,14 @@
 // NiListener.cpp -- the Miles 3D listeners
 
 #include "NiRTLib.h"
+#include "NiSoundSystem.h"
 #include "NiListener.h"
 #include "NiProvider_Info.h"
-#include "NiSoundSystem.h"
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0078d500 _$E98
-// FUNCTION: STBC 0x0078d520 _$E97
+// FUNCTION: STBC 0x0078d500 _$E114
+// FUNCTION: STBC 0x0078d520 _$E113
 // FUNCTION: STBC 0x0078d480 _$E17
 // FUNCTION: STBC 0x0078d490 _$E14
 // FUNCTION: STBC 0x0078d4a0 _$E16
@@ -19,28 +19,28 @@
 // FUNCTION: STBC 0x0078d4f0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0078d530 _$E37
-// FUNCTION: STBC 0x0078d540 _$E36
-// FUNCTION: STBC 0x0078d550 _$E85
-// FUNCTION: STBC 0x0078d560 _$E84
-// FUNCTION: STBC 0x0078d570 _$E41
-// FUNCTION: STBC 0x0078d580 _$E40
-// FUNCTION: STBC 0x0078d590 _$E45
-// FUNCTION: STBC 0x0078d5a0 _$E44
-// FUNCTION: STBC 0x0078d5b0 _$E49
-// FUNCTION: STBC 0x0078d5c0 _$E48
-// FUNCTION: STBC 0x0078d5d0 _$E53
-// FUNCTION: STBC 0x0078d5e0 _$E52
-// FUNCTION: STBC 0x0078d5f0 _$E75
-// FUNCTION: STBC 0x0078d600 _$E74
-// FUNCTION: STBC 0x0078d620 _$E79
-// FUNCTION: STBC 0x0078d630 _$E78
+// FUNCTION: STBC 0x0078d530 _$E53
+// FUNCTION: STBC 0x0078d540 _$E52
+// FUNCTION: STBC 0x0078d550 _$E58
+// FUNCTION: STBC 0x0078d560 _$E57
+// FUNCTION: STBC 0x0078d570 _$E62
+// FUNCTION: STBC 0x0078d580 _$E61
+// FUNCTION: STBC 0x0078d590 _$E66
+// FUNCTION: STBC 0x0078d5a0 _$E65
+// FUNCTION: STBC 0x0078d5b0 _$E70
+// FUNCTION: STBC 0x0078d5c0 _$E69
+// FUNCTION: STBC 0x0078d5d0 _$E74
+// FUNCTION: STBC 0x0078d5e0 _$E73
+// FUNCTION: STBC 0x0078d5f0 _$E96
+// FUNCTION: STBC 0x0078d600 _$E95
+// FUNCTION: STBC 0x0078d620 _$E100
+// FUNCTION: STBC 0x0078d630 _$E99
 
 // The rtti's construction and exit destruction.
-// FUNCTION: STBC 0x0078cb70 _$E91
-// FUNCTION: STBC 0x0078cb80 _$E87
-// FUNCTION: STBC 0x0078cba0 _$E90
-// FUNCTION: STBC 0x0078cbb0 _$E88
+// FUNCTION: STBC 0x0078cb70 _$E107
+// FUNCTION: STBC 0x0078cb80 _$E103
+// FUNCTION: STBC 0x0078cba0 _$E106
+// FUNCTION: STBC 0x0078cbb0 _$E104
 // DATA: STBC 0x99FD60 ?rtti@NiListener@@2VNiRTTI@@B
 const NiRTTI NiListener::rtti( "NiListener", &NiAVObject::rtti );
 
@@ -116,10 +116,10 @@ void NiListener::Update() {
 		return;
 	}
 
-	NiPoint3 position = worldTranslate;
-	NiPoint3 dir = worldRotate * direction;
-	NiPoint3 upDir = worldRotate * up;
-	NiPoint3 velocity = worldVelocity;
+	NiPoint3 position = GetWorldTranslate();
+	NiPoint3 dir = GetWorldRotate() * direction;
+	NiPoint3 upDir = GetWorldRotate() * up;
+	NiPoint3 velocity = GetWorldVelocity();
 	// Miles wants metres per millisecond, and its z axis points the other way
 	// (the statements are Gamebryo 1.2.2's NiMilesListener/NiMilesSource::Update)
 	float unitsPerMeter = NiSoundSystem::GetSoundSystem()->GetUnitsPerMeter();
@@ -202,6 +202,7 @@ Loads into the sound system's listener rather than a new object.
 // FUNCTION: STBC 0x78D250
 void NiListener::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiListener *listener = NiSoundSystem::GetSoundSystem()->GetListener();
+	assert( listener );
 	stream.SetLoadRecord( new NiListener::LinkRecord );
 	listener->LoadBinary( stream );
 	object = listener;

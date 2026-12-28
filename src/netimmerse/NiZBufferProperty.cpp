@@ -5,22 +5,22 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x008114c0 _$E82
+// FUNCTION: STBC 0x008114c0 _$E98
 // FUNCTION: STBC 0x008114e0 _$E17
 // FUNCTION: STBC 0x00811500 _$E15
 // FUNCTION: STBC 0x00811510 _$E23
 // FUNCTION: STBC 0x00811530 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00811540 _$E37
-// FUNCTION: STBC 0x00811550 _$E41
-// FUNCTION: STBC 0x00811560 _$E45
-// FUNCTION: STBC 0x00811570 _$E49
-// FUNCTION: STBC 0x00811580 _$E53
-// FUNCTION: STBC 0x00811590 _$E58
+// FUNCTION: STBC 0x00811540 _$E53
+// FUNCTION: STBC 0x00811550 _$E57
+// FUNCTION: STBC 0x00811560 _$E61
+// FUNCTION: STBC 0x00811570 _$E65
+// FUNCTION: STBC 0x00811580 _$E69
+// FUNCTION: STBC 0x00811590 _$E74
 
-// FUNCTION: STBC 0x00810e40 _$E64
-// FUNCTION: STBC 0x00810e60 _$E61
+// FUNCTION: STBC 0x00810e40 _$E80
+// FUNCTION: STBC 0x00810e60 _$E77
 // DATA: STBC 0x9A27E8 ?rtti@NiZBufferProperty@@2VNiRTTI@@B
 const NiRTTI NiZBufferProperty::rtti( "NiZBufferProperty", &NiProperty::rtti );
 
@@ -32,8 +32,8 @@ NiZBufferProperty::RegisterLoader
 // FUNCTION: STBC 0x810E80 ?RegisterLoader@NiZBufferProperty@@SAHXZ
 NiImplementRegister( NiZBufferProperty )
 
-// FUNCTION: STBC 0x00810fd0 _$E70
-// FUNCTION: STBC 0x00810ff0 _$E67
+// FUNCTION: STBC 0x00810fd0 _$E86
+// FUNCTION: STBC 0x00810ff0 _$E83
 // DATA: STBC 0x9A27D4
 NiPointer<NiZBufferProperty> NiZBufferProperty::defaultProperty;
 
@@ -54,8 +54,8 @@ public:
 	~_NiZBufferPropertyInit() { NiZBufferProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x00811030 _$E75
-// FUNCTION: STBC 0x008110f0 _$E73
+// FUNCTION: STBC 0x00811030 _$E91
+// FUNCTION: STBC 0x008110f0 _$E89
 static _NiZBufferPropertyInit init;
 
 /*

@@ -58,10 +58,15 @@ invented.
 class NiBitVector {
 public:
 							NiBitVector() { memset( bits, 0, sizeof( bits ) ); }
+							// (AnimOnly.exe 0x429700 and 0x429780)
+							NiBitVector( const NiBitVector &v ) { memcpy( bits, v.bits, sizeof( bits ) ); }
+	NiBitVector &			operator=( const NiBitVector &v ) { memcpy( bits, v.bits, sizeof( bits ) ); return *this; }
 
 	bool					IsSet( unsigned int index ) const { return ( bits[index >> 5] & ( 1 << ( index & 31 ) ) ) != 0; }
 	void					Set( unsigned int index ) { bits[index >> 5] |= 1 << ( index & 31 ); }
 	void					Clear( unsigned int index ) { bits[index >> 5] &= ~( 1 << ( index & 31 ) ); }
+	// (AnimOnly.exe 0x4299D0; the name is in NiCamera::Click's assert)
+	bool					IsZero() const { return bits[0] == 0 && bits[1] == 0 && bits[2] == 0 && bits[3] == 0; }
 
 	unsigned int			bits[4];
 };
@@ -74,8 +79,8 @@ public:
 
 	The link IDs of the scene, the renderer and the screen polygons, read by
 	LoadBinary (0x7EA3F0) and resolved by LinkObject (0x7EA5C0). The class name
-	is DamageTool.exe's. The link ID array is not an NiTArray<unsigned int>: its vtable
-	(0x8990D8) differs from that of NiAVObject::LinkRecord's array (0x88B914).
+	is DamageTool.exe's, and so is the array's type (NiTArray<NiScreenPolygon *>,
+	0x43D2F0 there); its vtable is 0x8990D8.
 	================
 	*/
 	// FUNCTION: STBC 0x007eb220 ??_GLinkRecord@NiCamera@@UAEPAXI@Z @netimmerse/NiCamera
@@ -83,9 +88,9 @@ public:
 	public:
 								LinkRecord() { sceneLinkID = 0; rendererLinkID = 0; }
 
-		unsigned int			sceneLinkID;
-		unsigned int			rendererLinkID;
-		NiTArray<unsigned long>	screenPolygonLinkIDs;
+		NiNode *				sceneLinkID;
+		NiRender *				rendererLinkID;
+		NiTArray<NiScreenPolygon *>	screenPolygonLinkIDs;
 	};
 
 	// FUNCTION: STBC 0x7EB1F0 ?GetRTTI@NiCamera@@UBEPBVNiRTTI@@XZ
@@ -110,7 +115,7 @@ protected:
 	virtual void			UpdateWorldData();
 	// a camera has no extent: its world bound is the eye point
 	// FUNCTION: STBC 0x7E8AF0 ?UpdateWorldBound@NiCamera@@MAEXXZ
-	virtual void			UpdateWorldBound() { worldBound.center = worldTranslate; }
+	virtual void			UpdateWorldBound() { worldBound.SetCenter( worldTranslate ); }
 public:
 
 							NiCamera();
@@ -156,8 +161,9 @@ public:
 	void					DrawDrawable( NiDrawableItem *object );
 
 	// the box a world bound covers in the view, screen x and y and depth z
-	// (Gamebryo 1.2.2 name; 0x7E8E80); TODO identity: the box of a sorted
-	// object's geometry (0x7E9560), which the cluster sorter takes
+	// (Gamebryo 1.2.2 name; 0x7E8E80); ScreenSpaceBoundDrawable below is the
+	// box of a sorted object's geometry (0x7E9560, DamageTool.exe's name),
+	// which the cluster sorter takes
 	void					ScreenSpaceBoundBound( const NiBound &bound, NiPoint3 &min, NiPoint3 &max ) const;
 	// the size it covers, not clipped (Gamebryo 1.2.2 name; 0x7E94D0)
 	void					ScreenSpaceBoundSize( const NiBound &bound, NiPoint2 &size ) const;
@@ -203,8 +209,8 @@ public:
 	// eye; false when it lies wholly behind (Gamebryo 1.2.2 name; 0x7E97D0)
 	bool					FitNearAndFarToBound( const NiBound &bound );
 
-	// TODO identity: callers in game code; they pass through to renderer
-	// slots 18 (a rect and flags) and 17
+	// called by game code; they pass through to renderer slots 18 (a rect
+	// and flags) and 17 (DamageTool.exe's names)
 	void					Clear( unsigned int flags );
 	void					SwapBuffers();
 

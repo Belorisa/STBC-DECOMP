@@ -160,9 +160,9 @@ public:
 	virtual void	ClearError( void );
 
 protected:
-	void			Fail( int code );
-	void			PutWChar( unsigned short c );
-	unsigned short	GetWChar( void );
+	void			Fail( int code );				// (invented)
+	void			PutWChar( unsigned short c );	// (invented)
+	unsigned short	GetWChar( void );				// (invented)
 
 	TGStreamException *	exception;		// 0x04 thrown on every failure
 	FILE *			file;			// 0x08
@@ -176,7 +176,7 @@ protected:
 ================
 TGStream::Fail
 
-Records code in the stream's exception and throws it.
+Records code in the stream's exception and throws it (invented).
 ================
 */
 inline void TGStream::Fail( int code ) {
@@ -188,7 +188,9 @@ inline void TGStream::Fail( int code ) {
 ================
 TGStream::PutWChar
 
-Writes one wide character, unchecked.
+Writes one wide character, unchecked. The name is invented, the helper is
+not: WriteWChar loads its argument and stores it back before the fwrite
+(0x6D2770: mov eax, [esp+8]; mov [esp+8], eax), the inline's parameter.
 ================
 */
 inline void TGStream::PutWChar( unsigned short c ) {
@@ -199,7 +201,9 @@ inline void TGStream::PutWChar( unsigned short c ) {
 ================
 TGStream::GetWChar
 
-Reads one wide character, unchecked.
+Reads one wide character, unchecked (invented). Only ReadWChar's frame
+shows it: its value and the thrown pointer share one slot, where the
+written-out ReadShort keeps two.
 ================
 */
 inline unsigned short TGStream::GetWChar( void ) {

@@ -10,10 +10,10 @@
 
 #include "TGEncrypt.h"
 
-// The key every network starts with.
+// The key every network starts with (name invented).
 #define TGENCRYPT_KEY		"AlbyRules!"
 
-// PC1's key length in bytes (80 bits).
+// PC1's key length in bytes (80 bits) (name invented).
 #define TGENCRYPT_KEY_LENGTH	10
 
 /*

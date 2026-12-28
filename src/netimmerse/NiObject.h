@@ -35,6 +35,8 @@ public:
 	public:
 		// FUNCTION: STBC 0x7A4D00 ??0LinkRecord@NiObject@@QAE@XZ @netimmerse/NiKeyframeManager
 							LinkRecord() { linkID = 0; }
+
+		NiObject *			linkID;		// the object's own link ID, its address when it was saved
 	};
 
 	// registers the class's loader once; every unit that includes this

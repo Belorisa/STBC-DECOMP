@@ -36,7 +36,7 @@ import cards  # noqa: E402
 import statics  # noqa: E402
 
 MAIN = Path(__file__).resolve().parent.parent
-TRAILER = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+TRAILER = "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 
 
 class Stop(Exception):

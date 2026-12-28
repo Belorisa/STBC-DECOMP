@@ -19,9 +19,9 @@
 #ifndef __NIMTLCOLORCONTROLLER_H__
 #define __NIMTLCOLORCONTROLLER_H__
 
+#include "NiMaterialProperty.h"
 #include "NiTimeController.h"
 #include "NiPosData.h"
-#include "NiMaterialProperty.h"
 #include "NiStreamMacros.h"
 
 // FUNCTION: STBC 0x007aca80 ??_GNiMaterialColorController@@UAEPAXI@Z @netimmerse/NiMtlColorController
@@ -41,7 +41,7 @@ public:
 	public:
 								LinkRecord() { dataLinkID = 0; }
 
-		unsigned int			dataLinkID;
+		NiPosData *				dataLinkID;
 	};
 
 	// FUNCTION: STBC 0x7ACA70 ?GetRTTI@NiMaterialColorController@@UBEPBVNiRTTI@@XZ

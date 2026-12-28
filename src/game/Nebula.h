@@ -137,7 +137,7 @@ protected:
 	NiPointer<NiNode>	overlayNode;		// 0x70 attached under the set's foreground root
 	NiColor			color;					// 0x74 the fog's
 	TGFuzzyClusterInnerGeom *	innerGeom;	// 0x80 the overlay's shape, owned by the overlay node
-	int				unknown84;				// 0x84
+	int				unknown84;				// 0x84 nothing reads or writes it
 	char *			textureName;			// 0x88 the overlay's texture, owned
 	NiTList<long>	objectIDs;				// 0x8C the IDs of the objects inside
 	float			damage;					// 0xA4 SetupDamage's first value

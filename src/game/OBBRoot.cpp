@@ -14,12 +14,15 @@
 #include <iostream>
 #include "OBBRoot.h"
 #include "OBBForest.h"
-#include "NiMain.h"
+// retail's registration run has only these engine classes, in this order: no NiMain.h
 #include "NiNode.h"
 #include "NiPick.h"
 #include "NiPlane.h"
 #include "NiTriShapeData.h"
 #include "NiTriShape.h"
+#include "NiWireframeProperty.h"
+#include "NiVertexColorProperty.h"
+#include "NiMaterialProperty.h"
 #include "NiMath.h"
 #include "OBBNode.h"
 #include "OBBLeaf.h"
@@ -45,44 +48,44 @@
 // FUNCTION: STBC 0x00467aa0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0046ac40 _$E52
-// FUNCTION: STBC 0x0046ac50 _$E51
-// FUNCTION: STBC 0x0046b000 _$E56
-// FUNCTION: STBC 0x0046b010 _$E55
-// FUNCTION: STBC 0x0046b560 _$E67
-// FUNCTION: STBC 0x0046b570 _$E66
-// FUNCTION: STBC 0x0046b580 _$E71
-// FUNCTION: STBC 0x0046b590 _$E70
-// FUNCTION: STBC 0x0046c210 _$E75
-// FUNCTION: STBC 0x0046c220 _$E74
-// FUNCTION: STBC 0x0046c230 _$E90
-// FUNCTION: STBC 0x0046c240 _$E89
-// FUNCTION: STBC 0x0046c2c0 _$E103
-// FUNCTION: STBC 0x0046c2d0 _$E102
-// FUNCTION: STBC 0x0046c2e0 _$E107
-// FUNCTION: STBC 0x0046c2f0 _$E106
-// FUNCTION: STBC 0x0046c300 _$E111
-// FUNCTION: STBC 0x0046c310 _$E110
-// FUNCTION: STBC 0x0046c320 _$E118
-// FUNCTION: STBC 0x0046c330 _$E117
-// FUNCTION: STBC 0x0046c340 _$E122
-// FUNCTION: STBC 0x0046c350 _$E121
-// FUNCTION: STBC 0x0046c360 _$E128
-// FUNCTION: STBC 0x0046c370 _$E127
-// FUNCTION: STBC 0x0046c420 _$E159
-// FUNCTION: STBC 0x0046c430 _$E158
-// FUNCTION: STBC 0x0046c520 _$E245
-// FUNCTION: STBC 0x0046c530 _$E244
-// FUNCTION: STBC 0x0046c5f0 _$E230
-// FUNCTION: STBC 0x0046c600 _$E229
-// FUNCTION: STBC 0x0046c660 _$E225
-// FUNCTION: STBC 0x0046c670 _$E224
-// FUNCTION: STBC 0x0046c6b0 _$E185
-// FUNCTION: STBC 0x0046c6c0 _$E184
+// FUNCTION: STBC 0x0046ac40 _$E68
+// FUNCTION: STBC 0x0046ac50 _$E67
+// FUNCTION: STBC 0x0046b000 _$E72
+// FUNCTION: STBC 0x0046b010 _$E71
+// FUNCTION: STBC 0x0046b560 _$E83
+// FUNCTION: STBC 0x0046b570 _$E82
+// FUNCTION: STBC 0x0046b580 _$E87
+// FUNCTION: STBC 0x0046b590 _$E86
+// FUNCTION: STBC 0x0046c210 _$E91
+// FUNCTION: STBC 0x0046c220 _$E90
+// FUNCTION: STBC 0x0046c230 _$E106
+// FUNCTION: STBC 0x0046c240 _$E105
+// FUNCTION: STBC 0x0046c2c0 _$E119
+// FUNCTION: STBC 0x0046c2d0 _$E118
+// FUNCTION: STBC 0x0046c2e0 _$E123
+// FUNCTION: STBC 0x0046c2f0 _$E122
+// FUNCTION: STBC 0x0046c300 _$E127
+// FUNCTION: STBC 0x0046c310 _$E126
+// FUNCTION: STBC 0x0046c320 _$E134
+// FUNCTION: STBC 0x0046c330 _$E133
+// FUNCTION: STBC 0x0046c340 _$E138
+// FUNCTION: STBC 0x0046c350 _$E137
+// FUNCTION: STBC 0x0046c360 _$E144
+// FUNCTION: STBC 0x0046c370 _$E143
+// FUNCTION: STBC 0x0046c420 _$E151
+// FUNCTION: STBC 0x0046c430 _$E150
+// FUNCTION: STBC 0x0046c520 _$E155
+// FUNCTION: STBC 0x0046c530 _$E154
+// FUNCTION: STBC 0x0046c5f0 _$E160
+// FUNCTION: STBC 0x0046c600 _$E159
+// FUNCTION: STBC 0x0046c660 _$E165
+// FUNCTION: STBC 0x0046c670 _$E164
+// FUNCTION: STBC 0x0046c6b0 _$E171
+// FUNCTION: STBC 0x0046c6c0 _$E170
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0046c7e0 _$E440
-// FUNCTION: STBC 0x0046c800 _$E439
+// FUNCTION: STBC 0x0046c7e0 _$E208
+// FUNCTION: STBC 0x0046c800 _$E207
 
 /*
 ================
@@ -148,10 +151,10 @@ NiPointer<NiTriShape> BuildVolume( const NiBox &box ) {
 }
 
 // The run-time type's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00463f60 _$E428
-// FUNCTION: STBC 0x00463f70 _$E424
-// FUNCTION: STBC 0x00463f90 _$E427
-// FUNCTION: STBC 0x00463fa0 _$E425
+// FUNCTION: STBC 0x00463f60 _$E197
+// FUNCTION: STBC 0x00463f70 _$E193
+// FUNCTION: STBC 0x00463f90 _$E196
+// FUNCTION: STBC 0x00463fa0 _$E194
 
 // DATA: STBC 0x00981330
 const NiRTTI OBBRoot::rtti( "OBBRoot", &NiExtraData::rtti );
@@ -331,7 +334,7 @@ bool OBBForest::FindRayIntersections( const NiPoint3 &origin, const NiPoint3 &di
 		NiExtraData *extra = shape->GetExtraData();
 		if ( extra != NULL ) {
 			while ( true ) {
-				if ( extra->GetRTTI() == &OBBRoot::rtti ) {
+				if ( extra->IsExactKindOf( &OBBRoot::rtti ) ) {
 					hit |= static_cast<OBBRoot *>( extra )->FindRayIntersections( shape, origin, direction, pick, callback );
 					break;
 				}
@@ -361,7 +364,7 @@ bool OBBForest::FindSegmentIntersections( const NiPoint3 &origin, const NiPoint3
 		NiExtraData *extra = shape->GetExtraData();
 		if ( extra != NULL ) {
 			while ( true ) {
-				if ( extra->GetRTTI() == &OBBRoot::rtti ) {
+				if ( extra->IsExactKindOf( &OBBRoot::rtti ) ) {
 					hit |= static_cast<OBBRoot *>( extra )->FindSegmentIntersections( shape, origin, direction, pick, callback );
 					break;
 				}
@@ -391,7 +394,7 @@ bool OBBForest::FindSphereIntersections( const NiPoint3 &center, float radius, N
 		NiExtraData *extra = shape->GetExtraData();
 		if ( extra != NULL ) {
 			while ( true ) {
-				if ( extra->GetRTTI() == &OBBRoot::rtti ) {
+				if ( extra->IsExactKindOf( &OBBRoot::rtti ) ) {
 					hit |= static_cast<OBBRoot *>( extra )->FindSphereIntersections( shape, center, radius, lists );
 					break;
 				}
@@ -423,13 +426,13 @@ bool OBBForest::FindRoughOBBIntersections( OBBForest *other, CollisionRecorder *
 		NiExtraData *extra = shape->GetExtraData();
 		if ( extra != NULL ) {
 			while ( true ) {
-				if ( extra->GetRTTI() == &OBBRoot::rtti ) {
+				if ( extra->IsExactKindOf( &OBBRoot::rtti ) ) {
 					for ( unsigned int j = 0; j < other->shapes.GetSize(); j++ ) {
 						NiTriShape *otherShape = other->shapes.GetAt( j );
 						NiExtraData *otherExtra = otherShape->GetExtraData();
 						if ( otherExtra != NULL ) {
 							while ( true ) {
-								if ( otherExtra->GetRTTI() == &OBBRoot::rtti ) {
+								if ( otherExtra->IsExactKindOf( &OBBRoot::rtti ) ) {
 									hit |= static_cast<OBBRoot *>( extra )->FindRoughOBBIntersections( shape, otherShape, static_cast<OBBRoot *>( otherExtra ), recorder, callback, other->callback );
 									break;
 								}
@@ -471,7 +474,7 @@ bool OBBForest::FindBoxIntersections( const NiBox &box, NiTArray<TriCollection *
 		NiExtraData *extra = shape->GetExtraData();
 		if ( extra != NULL ) {
 			while ( true ) {
-				if ( extra->GetRTTI() == &OBBRoot::rtti ) {
+				if ( extra->IsExactKindOf( &OBBRoot::rtti ) ) {
 					hit |= static_cast<OBBRoot *>( extra )->FindBoxIntersections( shape, box, lists, depth - 1, callback );
 					break;
 				}

@@ -19,6 +19,7 @@
 #define __NIVISCONTROLLER_H__
 
 #include "NiTimeController.h"
+#include "NiAVObject.h"
 #include "NiVisData.h"
 #include "NiStreamMacros.h"
 
@@ -39,7 +40,7 @@ public:
 	public:
 								LinkRecord() { dataLinkID = 0; }
 
-		unsigned int			dataLinkID;
+		NiVisData *				dataLinkID;
 	};
 
 	// FUNCTION: STBC 0x7B6C10 ?GetRTTI@NiVisController@@UBEPBVNiRTTI@@XZ

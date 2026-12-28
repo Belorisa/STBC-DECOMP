@@ -45,17 +45,16 @@ public:
 	Evidence: the creation functions of NiNode's subclasses (NiBone's 0x7F7990,
 	NiBezierMesh's 0x831510) allocate 0x58 bytes and build NiAVObject's record,
 	then two arrays at 0x28 (vtable 0x898FE8) and 0x40 (vtable 0x898FF0), each
-	with the default sizes; both vtables differ from that of
-	NiTArray<unsigned int> (0x88B914).
+	with the default sizes. DamageTool.exe names both array types
+	(NiTArray<NiAVObject *>, 0x434CE0 there, and NiTArray<NiDynamicEffect *>,
+	0x434D10): the old stream format saved the objects' addresses as their link
+	IDs, and the records hold them as the pointers they stand for.
 	================
 	*/
 	// FUNCTION: STBC 0x7E55D0 ??_GLinkRecord@NiNode@@UAEPAXI@Z @netimmerse/NiNode
 	// FUNCTION: STBC 0x7E55F0 ??1LinkRecord@NiNode@@UAE@XZ @netimmerse/NiNode
 	class LinkRecord : public NiAVObject::LinkRecord {
 	public:
-		// TODO identity: the element types; two distinct 4-byte types, taken
-		// here as the pointer types the IDs stand for (the old stream format
-		// saved the objects' addresses as their link IDs)
 		NiTArray<NiAVObject *>	childLinkIDs;
 		NiTArray<NiDynamicEffect *>	effectLinkIDs;
 	};

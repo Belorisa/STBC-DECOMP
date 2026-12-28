@@ -54,11 +54,6 @@ public:
 	virtual int				Type() { return SHADE; }
 	static int				GetType() { return SHADE; }
 
-	// the property's type number (Type, and GetType for the class)
-	enum {
-		SHADE				= 4
-	};
-
 							NiShadeProperty() { SetSmooth( true ); }
 
 	void					SetSmooth( bool smooth ) { SetBit( smooth, SMOOTH_POS ); }

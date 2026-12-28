@@ -34,7 +34,7 @@ void NiPoint3::UnitizeVectors( NiPoint3 *vectors, unsigned int count ) {
 	// the length's bits, worked on in place
 	unsigned int *rep = (unsigned int *)&length;
 
-	for ( unsigned int i = 0; i < count; i++ ) {
+	for ( unsigned int i = 0; i < count; i++, vectors++ ) {
 		length = vectors->x * vectors->x + vectors->y * vectors->y + vectors->z * vectors->z;
 
 		if ( !( *rep ) ) {
@@ -53,6 +53,5 @@ void NiPoint3::UnitizeVectors( NiPoint3 *vectors, unsigned int count ) {
 		vectors->x *= length;
 		vectors->y *= length;
 		vectors->z *= length;
-		vectors++;
 	}
 }

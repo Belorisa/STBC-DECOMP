@@ -192,7 +192,7 @@ protected:
 	bool					fullscreen;				// 0x2C a bit depth was given, or the "full" option
 	bool					hardware;				// 0x2D the default device is the hardware one; set from the renderer's flag 8 (name invented)
 	bool					stencil;				// 0x2E asks for stencil bits (Gamebryo lineage: m_bStencil; NiD3DSelect's argument)
-	bool					unknown2F;				// 0x2F
+	bool					unknown2F;				// 0x2F cleared by the constructor; nothing reads it
 	bool					multitexture;			// 0x30 false adds RENDER_NO_MULTITEXTURE (name invented)
 	bool					rendererDialog;			// 0x31 the renderer comes from NiD3DSelect's dialog (Gamebryo lineage: m_bRendererDialog, true by default)
 	unsigned int			bitDepth;				// 0x34

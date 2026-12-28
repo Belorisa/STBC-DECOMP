@@ -9,14 +9,14 @@
 #include <iostream>
 #include <string.h>
 #include "MetaVolume.h"
+// retail's registration run has only these engine classes, in this order: no NiMain.h
 #include "NiNode.h"
 #include "NiTriShape.h"
 #include "NiWireframeProperty.h"
-#include "NiMain.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004bc9a0 _$E423
-// FUNCTION: STBC 0x004bc9c0 _$E422
+// FUNCTION: STBC 0x004bc9a0 _$E180
+// FUNCTION: STBC 0x004bc9c0 _$E179
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004bc920 _$E32
@@ -29,49 +29,49 @@
 // FUNCTION: STBC 0x004bc990 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004bc9d0 _$E52
-// FUNCTION: STBC 0x004bc9e0 _$E51
-// FUNCTION: STBC 0x004bc9f0 _$E63
-// FUNCTION: STBC 0x004bca00 _$E62
-// FUNCTION: STBC 0x004bca10 _$E67
-// FUNCTION: STBC 0x004bca20 _$E66
-// FUNCTION: STBC 0x004bca30 _$E71
-// FUNCTION: STBC 0x004bca40 _$E70
-// FUNCTION: STBC 0x004bca50 _$E75
-// FUNCTION: STBC 0x004bca60 _$E74
-// FUNCTION: STBC 0x004bca70 _$E92
-// FUNCTION: STBC 0x004bca80 _$E91
-// FUNCTION: STBC 0x004bcaa0 _$E97
-// FUNCTION: STBC 0x004bcab0 _$E96
-// FUNCTION: STBC 0x004bcac0 _$E101
-// FUNCTION: STBC 0x004bcad0 _$E100
-// FUNCTION: STBC 0x004bcae0 _$E114
-// FUNCTION: STBC 0x004bcaf0 _$E113
-// FUNCTION: STBC 0x004bcb00 _$E118
-// FUNCTION: STBC 0x004bcb10 _$E117
-// FUNCTION: STBC 0x004bcb20 _$E122
-// FUNCTION: STBC 0x004bcb30 _$E121
-// FUNCTION: STBC 0x004bcb40 _$E129
-// FUNCTION: STBC 0x004bcb50 _$E128
-// FUNCTION: STBC 0x004bcb60 _$E133
-// FUNCTION: STBC 0x004bcb70 _$E132
-// FUNCTION: STBC 0x004bcb80 _$E139
-// FUNCTION: STBC 0x004bcb90 _$E138
-// FUNCTION: STBC 0x004bcba0 _$E144
-// FUNCTION: STBC 0x004bcbb0 _$E143
+// FUNCTION: STBC 0x004bc9d0 _$E68
+// FUNCTION: STBC 0x004bc9e0 _$E67
+// FUNCTION: STBC 0x004bc9f0 _$E79
+// FUNCTION: STBC 0x004bca00 _$E78
+// FUNCTION: STBC 0x004bca10 _$E83
+// FUNCTION: STBC 0x004bca20 _$E82
+// FUNCTION: STBC 0x004bca30 _$E87
+// FUNCTION: STBC 0x004bca40 _$E86
+// FUNCTION: STBC 0x004bca50 _$E91
+// FUNCTION: STBC 0x004bca60 _$E90
+// FUNCTION: STBC 0x004bca70 _$E108
+// FUNCTION: STBC 0x004bca80 _$E107
+// FUNCTION: STBC 0x004bcaa0 _$E113
+// FUNCTION: STBC 0x004bcab0 _$E112
+// FUNCTION: STBC 0x004bcac0 _$E117
+// FUNCTION: STBC 0x004bcad0 _$E116
+// FUNCTION: STBC 0x004bcae0 _$E130
+// FUNCTION: STBC 0x004bcaf0 _$E129
+// FUNCTION: STBC 0x004bcb00 _$E134
+// FUNCTION: STBC 0x004bcb10 _$E133
+// FUNCTION: STBC 0x004bcb20 _$E138
+// FUNCTION: STBC 0x004bcb30 _$E137
+// FUNCTION: STBC 0x004bcb40 _$E145
+// FUNCTION: STBC 0x004bcb50 _$E144
+// FUNCTION: STBC 0x004bcb60 _$E149
+// FUNCTION: STBC 0x004bcb70 _$E148
+// FUNCTION: STBC 0x004bcb80 _$E155
+// FUNCTION: STBC 0x004bcb90 _$E154
+// FUNCTION: STBC 0x004bcba0 _$E160
+// FUNCTION: STBC 0x004bcbb0 _$E159
 
 // The class's NiRTTI: its dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x004bbd10 _$E408
-// FUNCTION: STBC 0x004bbd20 _$E404
-// FUNCTION: STBC 0x004bbd40 _$E407
-// FUNCTION: STBC 0x004bbd50 _$E405
+// FUNCTION: STBC 0x004bbd10 _$E166
+// FUNCTION: STBC 0x004bbd20 _$E162
+// FUNCTION: STBC 0x004bbd40 _$E165
+// FUNCTION: STBC 0x004bbd50 _$E163
 // DATA: STBC 0x983C10 ?rtti@MetaVolume@@2VNiRTTI@@B
 const NiRTTI MetaVolume::rtti( "MetaVolume", &NiObject::rtti );
 
-// FUNCTION: STBC 0x004bbd70 _$E413
-// FUNCTION: STBC 0x004bbd80 _$E410
-// FUNCTION: STBC 0x004bbd90 _$E412
-// FUNCTION: STBC 0x004bbda0 _$E411
+// FUNCTION: STBC 0x004bbd70 _$E171
+// FUNCTION: STBC 0x004bbd80 _$E168
+// FUNCTION: STBC 0x004bbd90 _$E170
+// FUNCTION: STBC 0x004bbda0 _$E169
 // DATA: STBC 0x00983c28
 NiPointer<NiTriShape> MetaVolume::sphereModel;
 

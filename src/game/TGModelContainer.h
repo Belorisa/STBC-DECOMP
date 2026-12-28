@@ -27,8 +27,8 @@
 #define __TGMODELCONTAINER_H__
 
 #include "NiPointer.h"
-#include "NiCamera.h"
 #include "TGAnimNode.h"
+#include "NiCamera.h"
 #include "TGPoolManager.h"
 
 class NiStream;

@@ -21,9 +21,9 @@
 #ifndef __NILIGHTCOLORCONTROLLER_H__
 #define __NILIGHTCOLORCONTROLLER_H__
 
+#include "NiLight.h"
 #include "NiTimeController.h"
 #include "NiPosData.h"
-#include "NiLight.h"
 #include "NiStreamMacros.h"
 
 // FUNCTION: STBC 0x007a7050 ??_GNiLightColorController@@UAEPAXI@Z @netimmerse/NiLightColorController
@@ -43,7 +43,7 @@ public:
 	public:
 								LinkRecord() { dataLinkID = 0; }
 
-		unsigned int			dataLinkID;
+		NiPosData *				dataLinkID;
 	};
 
 	// FUNCTION: STBC 0x7A7040 ?GetRTTI@NiLightColorController@@UBEPBVNiRTTI@@XZ

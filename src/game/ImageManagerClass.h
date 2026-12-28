@@ -18,6 +18,9 @@
 #ifndef __IMAGEMANAGERCLASS_H__
 #define __IMAGEMANAGERCLASS_H__
 
+// retail registers NiTextureProperty before NiTextureModeProperty in this
+// class's unit (0x44F280) and in TextureAnimManager's (0x4F4590)
+#include "NiTextureProperty.h"
 #include "NiTextureModeProperty.h"
 #include "NiTStringMap.h"
 #include "NiPointer.h"

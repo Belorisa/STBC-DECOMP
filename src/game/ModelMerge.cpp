@@ -16,64 +16,63 @@
 // FUNCTION: STBC 0x0046edb0 _$E35
 // FUNCTION: STBC 0x0046edc0 _$E37
 // FUNCTION: STBC 0x0046edd0 _$E36
-// FUNCTION: STBC 0x0046efe0 _$E197
-// FUNCTION: STBC 0x0046f000 _$E196
+// FUNCTION: STBC 0x0046efe0 _$E208
+// FUNCTION: STBC 0x0046f000 _$E207
 #include <iostream>
 #include <string.h>
 
 #include "ModelMerge.h"
-#include "renderer/NiImage.h"
-#include "NiMaterialProperty.h"
-#include "NiNode.h"
-#include "NiTextureModeProperty.h"
-#include "NiTextureProperty.h"
 #include "NiTriShape.h"
 #include "NiTriShapeData.h"
-#include "NiVertexColorProperty.h"
-#include "NiZBufferProperty.h"
+#include "NiNode.h"
 #include "NiDynamicEffect.h"
+#include "renderer/NiImage.h"
+#include "NiTextureProperty.h"
+#include "NiVertexColorProperty.h"
+#include "NiMaterialProperty.h"
+#include "NiTextureModeProperty.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0046f060 _$E52
-// FUNCTION: STBC 0x0046f070 _$E51
-// FUNCTION: STBC 0x0046f080 _$E80
-// FUNCTION: STBC 0x0046f090 _$E79
-// FUNCTION: STBC 0x0046f0a0 _$E84
-// FUNCTION: STBC 0x0046f0b0 _$E83
-// FUNCTION: STBC 0x0046f0c0 _$E88
-// FUNCTION: STBC 0x0046f0d0 _$E87
-// FUNCTION: STBC 0x0046f0e0 _$E92
-// FUNCTION: STBC 0x0046f0f0 _$E91
-// FUNCTION: STBC 0x0046f100 _$E120
-// FUNCTION: STBC 0x0046f110 _$E119
-// FUNCTION: STBC 0x0046f120 _$E148
-// FUNCTION: STBC 0x0046f130 _$E147
-// FUNCTION: STBC 0x0046f140 _$E152
-// FUNCTION: STBC 0x0046f150 _$E151
-// FUNCTION: STBC 0x0046f160 _$E156
-// FUNCTION: STBC 0x0046f170 _$E155
-// FUNCTION: STBC 0x0046f180 _$E163
-// FUNCTION: STBC 0x0046f190 _$E162
-// FUNCTION: STBC 0x0046f1a0 _$E167
-// FUNCTION: STBC 0x0046f1b0 _$E166
-// FUNCTION: STBC 0x0046f1c0 _$E173
-// FUNCTION: STBC 0x0046f1d0 _$E172
-// FUNCTION: STBC 0x0046f200 _$E129
-// FUNCTION: STBC 0x0046f210 _$E128
-// FUNCTION: STBC 0x0046f220 _$E59
-// FUNCTION: STBC 0x0046f230 _$E58
-// FUNCTION: STBC 0x0046f240 _$E72
-// FUNCTION: STBC 0x0046f250 _$E71
-// FUNCTION: STBC 0x0046f260 _$E139
-// FUNCTION: STBC 0x0046f270 _$E138
-// FUNCTION: STBC 0x0046f280 _$E178
-// FUNCTION: STBC 0x0046f290 _$E177
-// FUNCTION: STBC 0x0046f2a0 _$E98
-// FUNCTION: STBC 0x0046f2b0 _$E97
-// FUNCTION: STBC 0x0046f2c0 _$E134
-// FUNCTION: STBC 0x0046f2d0 _$E133
-// FUNCTION: STBC 0x0046f1e0 _$E125
-// FUNCTION: STBC 0x0046f1f0 _$E124
+// FUNCTION: STBC 0x0046f060 _$E68
+// FUNCTION: STBC 0x0046f070 _$E67
+// FUNCTION: STBC 0x0046f080 _$E72
+// FUNCTION: STBC 0x0046f090 _$E71
+// FUNCTION: STBC 0x0046f0a0 _$E76
+// FUNCTION: STBC 0x0046f0b0 _$E75
+// FUNCTION: STBC 0x0046f0c0 _$E80
+// FUNCTION: STBC 0x0046f0d0 _$E79
+// FUNCTION: STBC 0x0046f0e0 _$E84
+// FUNCTION: STBC 0x0046f0f0 _$E83
+// FUNCTION: STBC 0x0046f100 _$E106
+// FUNCTION: STBC 0x0046f110 _$E105
+// FUNCTION: STBC 0x0046f120 _$E119
+// FUNCTION: STBC 0x0046f130 _$E118
+// FUNCTION: STBC 0x0046f140 _$E123
+// FUNCTION: STBC 0x0046f150 _$E122
+// FUNCTION: STBC 0x0046f160 _$E127
+// FUNCTION: STBC 0x0046f170 _$E126
+// FUNCTION: STBC 0x0046f180 _$E134
+// FUNCTION: STBC 0x0046f190 _$E133
+// FUNCTION: STBC 0x0046f1a0 _$E138
+// FUNCTION: STBC 0x0046f1b0 _$E137
+// FUNCTION: STBC 0x0046f1c0 _$E144
+// FUNCTION: STBC 0x0046f1d0 _$E143
+// FUNCTION: STBC 0x0046f200 _$E153
+// FUNCTION: STBC 0x0046f210 _$E152
+// FUNCTION: STBC 0x0046f220 _$E160
+// FUNCTION: STBC 0x0046f230 _$E159
+// FUNCTION: STBC 0x0046f240 _$E173
+// FUNCTION: STBC 0x0046f250 _$E172
+// FUNCTION: STBC 0x0046f260 _$E178
+// FUNCTION: STBC 0x0046f270 _$E177
+// FUNCTION: STBC 0x0046f280 _$E183
+// FUNCTION: STBC 0x0046f290 _$E182
+// FUNCTION: STBC 0x0046f2a0 _$E189
+// FUNCTION: STBC 0x0046f2b0 _$E188
+// FUNCTION: STBC 0x0046f2c0 _$E194
+// FUNCTION: STBC 0x0046f2d0 _$E193
+// FUNCTION: STBC 0x0046f1e0 _$E149
+// FUNCTION: STBC 0x0046f1f0 _$E148
 
 /*
 ================
@@ -137,7 +136,7 @@ colour, material and texture mode properties.
 ================
 */
 // FUNCTION: STBC 0x0046dcd0
-// PARKED: frame slots: every instruction is retail's but the homes of three locals of the welding arm: retail has triangleCount at [esp+54h], vertexCount at [esp+58h] and textures at [esp+34h], this build textures, triangleCount and vertexCount
+// PARKED: frame slots: every instruction is retail's but the homes of three locals of the welding arm: retail has triangleCount at [esp+54h], vertexCount at [esp+58h] and textures at [esp+34h], this build textures, triangleCount and vertexCount. The slots follow the reloads at the welding loop's exit: textures' piece takes the free id 89, before triangleCount's 97 and vertexCount's 138, where retail makes it last (a reading)
 NiAVObject *ModelMerge_Merge( NiAVObject *root ) {
 	NiTList<NiTriShape *> shapes( 2 );
 	ModelMerge_FindShapes( root, &shapes );

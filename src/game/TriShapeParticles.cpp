@@ -20,23 +20,20 @@
 #include "TriShapeOrientedParticles.h"
 #include "ModelHelpers.h"
 #include "NiCamera.h"
-#include "NiListener.h"
-#include "NiSoundSystem.h"
-#include "NiSource.h"
 
 // The class's NiRTTI: its dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x004f93f0 _$E281
-// FUNCTION: STBC 0x004f9400 _$E277
-// FUNCTION: STBC 0x004f9420 _$E280
-// FUNCTION: STBC 0x004f9430 _$E278
+// FUNCTION: STBC 0x004f93f0 _$E208
+// FUNCTION: STBC 0x004f9400 _$E204
+// FUNCTION: STBC 0x004f9420 _$E207
+// FUNCTION: STBC 0x004f9430 _$E205
 // DATA: STBC 0x986B50 ?rtti@TriShapeParticlesData@@2VNiRTTI@@B
 const NiRTTI TriShapeParticlesData::rtti( "TriShapeParticlesData", &NiTriShapeDynamicData::rtti );
 
 // The class's NiRTTI: its dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x004f9450 _$E286
-// FUNCTION: STBC 0x004f9460 _$E283
-// FUNCTION: STBC 0x004f9480 _$E285
-// FUNCTION: STBC 0x004f9490 _$E284
+// FUNCTION: STBC 0x004f9450 _$E213
+// FUNCTION: STBC 0x004f9460 _$E210
+// FUNCTION: STBC 0x004f9480 _$E212
+// FUNCTION: STBC 0x004f9490 _$E211
 // DATA: STBC 0x986B30 ?rtti@TriShapeParticles@@2VNiRTTI@@B
 const NiRTTI TriShapeParticles::rtti( "TriShapeParticles", &NiTriShape::rtti );
 
@@ -127,9 +124,9 @@ void TriShapeParticles::CopyMembers( TriShapeParticles *dest ) {
 	dest->size = size;
 	// BUG: builds this shape's triangle list, not the copy's, which keeps the new data's uninitialised list
 	BuildTriangleList();
-	if ( modelData->GetTextures() && dest->modelData->GetTextures() ) {
+	if ( GetTextures() && dest->GetTextures() ) {
 		// BUG: copies one coordinate per particle where each has four
-		memcpy( dest->modelData->GetTextures(), modelData->GetTextures(), count * sizeof( NiPoint2 ) );
+		memcpy( dest->GetTextures(), GetTextures(), count * sizeof( NiPoint2 ) );
 	}
 	BuildTriangleList();
 }
@@ -145,7 +142,7 @@ TriShapeParticlesData *TriShapeParticles::CreateData() {
 	return new TriShapeParticlesData( count,
 		GetParticleNormals() ? new NiPoint3[count] : NULL,
 		GetParticleColors() ? new NiColorA[count] : NULL,
-		modelData->GetTextures() ? new NiPoint2[count * 4] : NULL,
+		GetTextures() ? new NiPoint2[count * 4] : NULL,
 		GetSizes() ? new float[count] : NULL );
 }
 
@@ -181,10 +178,10 @@ Gives each particle's quad the whole texture: its four corners take (0, 1),
 */
 // FUNCTION: STBC 0x004f9b30
 void TriShapeParticles::SetTextureCoordinates() {
-	NiPoint2 *textures = modelData->GetTextures();
+	NiPoint2 *textures = GetTextures();
 	if ( textures ) {
 		int i = 0;
-		int count = modelData->GetVertexCount();
+		int count = GetVertexCount();
 		while ( i < count ) {
 			textures[i++] = NiPoint2::UNIT_Y;
 			textures[i++] = NiPoint2::UNIT_Y + NiPoint2::UNIT_X;
@@ -203,7 +200,7 @@ TriShapeParticles::SetActiveParticleCount
 void TriShapeParticles::SetActiveParticleCount( unsigned short count ) {
 	GetParticleData()->SetActiveTriangleCount( count * 2 );
 	GetParticleData()->SetActiveVertexCount( count * 4 );
-	modelData->GetBound().needUpdate = true;
+	GetModelBound().needUpdate = true;
 }
 
 /*
@@ -362,7 +359,7 @@ TriShapeParticles::InvalidateBound
 */
 // FUNCTION: STBC 0x004fa320
 void TriShapeParticles::InvalidateBound() {
-	modelData->GetBound().needUpdate = true;
+	GetModelBound().needUpdate = true;
 }
 
 /*
@@ -383,7 +380,7 @@ TriShapeParticles::UpdateWorldBound
 */
 // FUNCTION: STBC 0x004fa350
 void TriShapeParticles::UpdateWorldBound() {
-	NiBound &modelBound = modelData->GetBound();
+	NiBound &modelBound = GetModelBound();
 	if ( modelBound.needUpdate ) {
 		modelBound.ComputeFromData( GetActiveParticleCount(), GetPositions() );
 	}
@@ -391,8 +388,8 @@ void TriShapeParticles::UpdateWorldBound() {
 }
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004fb380 _$E323
-// FUNCTION: STBC 0x004fb3a0 _$E322
+// FUNCTION: STBC 0x004fb380 _$E250
+// FUNCTION: STBC 0x004fb3a0 _$E249
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004fb2c0 _$E32
@@ -405,64 +402,64 @@ void TriShapeParticles::UpdateWorldBound() {
 // FUNCTION: STBC 0x004fb330 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004fb340 _$E52
-// FUNCTION: STBC 0x004fb350 _$E51
-// FUNCTION: STBC 0x004fb360 _$E56
-// FUNCTION: STBC 0x004fb370 _$E55
-// FUNCTION: STBC 0x004fb3b0 _$E60
-// FUNCTION: STBC 0x004fb3c0 _$E59
-// FUNCTION: STBC 0x004fb3d0 _$E64
-// FUNCTION: STBC 0x004fb3e0 _$E63
-// FUNCTION: STBC 0x004fb3f0 _$E68
-// FUNCTION: STBC 0x004fb400 _$E67
-// FUNCTION: STBC 0x004fb410 _$E90
-// FUNCTION: STBC 0x004fb420 _$E89
-// FUNCTION: STBC 0x004fb430 _$E103
-// FUNCTION: STBC 0x004fb440 _$E102
-// FUNCTION: STBC 0x004fb460 _$E107
-// FUNCTION: STBC 0x004fb470 _$E106
-// FUNCTION: STBC 0x004fb480 _$E111
-// FUNCTION: STBC 0x004fb490 _$E110
-// FUNCTION: STBC 0x004fb4a0 _$E118
-// FUNCTION: STBC 0x004fb4b0 _$E117
-// FUNCTION: STBC 0x004fb4c0 _$E122
-// FUNCTION: STBC 0x004fb4d0 _$E121
-// FUNCTION: STBC 0x004fb4e0 _$E128
-// FUNCTION: STBC 0x004fb4f0 _$E127
-// FUNCTION: STBC 0x004fb590 _$E132
-// FUNCTION: STBC 0x004fb5a0 _$E131
-// FUNCTION: STBC 0x004fb5d0 _$E140
-// FUNCTION: STBC 0x004fb5e0 _$E139
-// FUNCTION: STBC 0x004fb5f0 _$E147
-// FUNCTION: STBC 0x004fb600 _$E146
-// FUNCTION: STBC 0x004fb610 _$E160
-// FUNCTION: STBC 0x004fb620 _$E159
-// FUNCTION: STBC 0x004fb650 _$E247
-// FUNCTION: STBC 0x004fb660 _$E246
-// FUNCTION: STBC 0x004fb690 _$E255
-// FUNCTION: STBC 0x004fb6a0 _$E254
-// FUNCTION: STBC 0x004fb6b0 _$E262
-// FUNCTION: STBC 0x004fb6c0 _$E261
+// FUNCTION: STBC 0x004fb340 _$E68
+// FUNCTION: STBC 0x004fb350 _$E67
+// FUNCTION: STBC 0x004fb360 _$E72
+// FUNCTION: STBC 0x004fb370 _$E71
+// FUNCTION: STBC 0x004fb3b0 _$E76
+// FUNCTION: STBC 0x004fb3c0 _$E75
+// FUNCTION: STBC 0x004fb3d0 _$E80
+// FUNCTION: STBC 0x004fb3e0 _$E79
+// FUNCTION: STBC 0x004fb3f0 _$E84
+// FUNCTION: STBC 0x004fb400 _$E83
+// FUNCTION: STBC 0x004fb410 _$E106
+// FUNCTION: STBC 0x004fb420 _$E105
+// FUNCTION: STBC 0x004fb430 _$E119
+// FUNCTION: STBC 0x004fb440 _$E118
+// FUNCTION: STBC 0x004fb460 _$E123
+// FUNCTION: STBC 0x004fb470 _$E122
+// FUNCTION: STBC 0x004fb480 _$E127
+// FUNCTION: STBC 0x004fb490 _$E126
+// FUNCTION: STBC 0x004fb4a0 _$E134
+// FUNCTION: STBC 0x004fb4b0 _$E133
+// FUNCTION: STBC 0x004fb4c0 _$E138
+// FUNCTION: STBC 0x004fb4d0 _$E137
+// FUNCTION: STBC 0x004fb4e0 _$E144
+// FUNCTION: STBC 0x004fb4f0 _$E143
+// FUNCTION: STBC 0x004fb590 _$E148
+// FUNCTION: STBC 0x004fb5a0 _$E147
+// FUNCTION: STBC 0x004fb5d0 _$E156
+// FUNCTION: STBC 0x004fb5e0 _$E155
+// FUNCTION: STBC 0x004fb5f0 _$E163
+// FUNCTION: STBC 0x004fb600 _$E162
+// FUNCTION: STBC 0x004fb610 _$E176
+// FUNCTION: STBC 0x004fb620 _$E175
+// FUNCTION: STBC 0x004fb650 _$E187
+// FUNCTION: STBC 0x004fb660 _$E186
+// FUNCTION: STBC 0x004fb690 _$E195
+// FUNCTION: STBC 0x004fb6a0 _$E194
+// FUNCTION: STBC 0x004fb6b0 _$E202
+// FUNCTION: STBC 0x004fb6c0 _$E201
 
 // The class's NiRTTI: its dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x004fa3a0 _$E302
-// FUNCTION: STBC 0x004fa3b0 _$E298
-// FUNCTION: STBC 0x004fa3d0 _$E301
-// FUNCTION: STBC 0x004fa3e0 _$E299
+// FUNCTION: STBC 0x004fa3a0 _$E229
+// FUNCTION: STBC 0x004fa3b0 _$E225
+// FUNCTION: STBC 0x004fa3d0 _$E228
+// FUNCTION: STBC 0x004fa3e0 _$E226
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x004fb630 _$E165
-// FUNCTION: STBC 0x004fb640 _$E164
-// FUNCTION: STBC 0x004fb670 _$E251
-// FUNCTION: STBC 0x004fb680 _$E250
+// FUNCTION: STBC 0x004fb630 _$E181
+// FUNCTION: STBC 0x004fb640 _$E180
+// FUNCTION: STBC 0x004fb670 _$E191
+// FUNCTION: STBC 0x004fb680 _$E190
 // DATA: STBC 0x986B40 ?rtti@TriShapeOrientedParticlesData@@2VNiRTTI@@B
 const NiRTTI TriShapeOrientedParticlesData::rtti( "TriShapeOrientedParticlesData", &TriShapeParticlesData::rtti );
 
 // The class's NiRTTI: its dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x004fa400 _$E307
-// FUNCTION: STBC 0x004fa410 _$E304
-// FUNCTION: STBC 0x004fa430 _$E306
-// FUNCTION: STBC 0x004fa440 _$E305
+// FUNCTION: STBC 0x004fa400 _$E234
+// FUNCTION: STBC 0x004fa410 _$E231
+// FUNCTION: STBC 0x004fa430 _$E233
+// FUNCTION: STBC 0x004fa440 _$E232
 // DATA: STBC 0x986B08 ?rtti@TriShapeOrientedParticles@@2VNiRTTI@@B
 const NiRTTI TriShapeOrientedParticles::rtti( "TriShapeOrientedParticles", &TriShapeParticles::rtti );
 
@@ -543,7 +540,7 @@ TriShapeParticlesData *TriShapeOrientedParticles::CreateData() {
 	return new TriShapeOrientedParticlesData( count,
 		GetParticleNormals() ? new NiPoint3[count] : NULL,
 		GetParticleColors() ? new NiColorA[count] : NULL,
-		modelData->GetTextures() ? new NiPoint2[count * 4] : NULL,
+		GetTextures() ? new NiPoint2[count * 4] : NULL,
 		GetDimensions() ? new NiPoint2[count] : NULL );
 }
 
@@ -579,7 +576,6 @@ camera leaves the quad collapsed on its particle.
 ================
 */
 // FUNCTION: STBC 0x004fa960
-// PARKED: register: in the first loop side.x is loaded and multiplied by the length's reciprocal, retail loads the reciprocal first (0x4FAAD6)
 void TriShapeOrientedParticles::UpdateQuads( NiCamera *camera ) {
 	unsigned short count = GetActiveParticleCount();
 	if ( count == 0 ) {
@@ -602,7 +598,7 @@ void TriShapeOrientedParticles::UpdateQuads( NiCamera *camera ) {
 			NiPoint3 side = directions[i].Cross( -direction );
 			float sideLength = side.Length();
 			if ( sideLength > 1e-06f ) {
-				side *= 1.0f / sideLength;
+				side /= sideLength;
 				NiPoint3 normal = directions[i].Cross( side );
 				NiMatrix3 rotation;
 				rotation.SetCol( 0, directions[i] );
@@ -643,7 +639,7 @@ void TriShapeOrientedParticles::UpdateQuads( NiCamera *camera ) {
 			NiPoint3 side = directions[i].Cross( -direction );
 			float sideLength = side.Length();
 			if ( sideLength > 1e-06f ) {
-				side *= 1.0f / sideLength;
+				side /= sideLength;
 				NiPoint3 normal = side.Cross( directions[i] );
 				NiMatrix3 rotation;
 				rotation.SetCol( 0, directions[i] );
@@ -676,26 +672,30 @@ void TriShapeOrientedParticles::UpdateQuads( NiCamera *camera ) {
 			vertex++;
 		}
 	}
-	if ( data->particleColors != NULL && data->GetColors() != NULL ) {
-		NiColorA *particleColors = data->particleColors;
-		NiColorA *colors = data->GetColors();
-		vertex = 0;
-		for ( i = 0; i < count; i++ ) {
-			colors[vertex++] = particleColors[i];
-			colors[vertex++] = particleColors[i];
-			colors[vertex++] = particleColors[i];
-			colors[vertex++] = particleColors[i];
+	if ( data->particleColors != NULL ) {
+		if ( data->GetColors() != NULL ) {
+			NiColorA *particleColors = data->particleColors;
+			NiColorA *colors = data->GetColors();
+			vertex = 0;
+			for ( i = 0; i < count; i++ ) {
+				colors[vertex++] = particleColors[i];
+				colors[vertex++] = particleColors[i];
+				colors[vertex++] = particleColors[i];
+				colors[vertex++] = particleColors[i];
+			}
 		}
 	}
-	if ( data->particleNormals != NULL && data->GetNormals() != NULL ) {
-		NiPoint3 *particleNormals = data->particleNormals;
-		NiPoint3 *normals = data->GetNormals();
-		vertex = 0;
-		for ( i = 0; i < count; i++ ) {
-			normals[vertex++] = particleNormals[i];
-			normals[vertex++] = particleNormals[i];
-			normals[vertex++] = particleNormals[i];
-			normals[vertex++] = particleNormals[i];
+	if ( data->particleNormals != NULL ) {
+		if ( data->GetNormals() != NULL ) {
+			NiPoint3 *particleNormals = data->particleNormals;
+			NiPoint3 *normals = data->GetNormals();
+			vertex = 0;
+			for ( i = 0; i < count; i++ ) {
+				normals[vertex++] = particleNormals[i];
+				normals[vertex++] = particleNormals[i];
+				normals[vertex++] = particleNormals[i];
+				normals[vertex++] = particleNormals[i];
+			}
 		}
 	}
 	modelData->IncRevisionID();

@@ -57,7 +57,7 @@ Closes the stream and frees its buffer.
 void TGBufferStream::CloseBuffer( void ) {
 	char *data = buffer;
 	Close();
-	delete data;
+	delete [] data;
 }
 
 /*

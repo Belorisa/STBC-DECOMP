@@ -28,6 +28,13 @@
 
 #include "NiTimeController.h"
 #include "NiKeyframeController.h"
+// Retail registers these key classes between NiKeyframeController and
+// NiAnimBlender in this class's unit (0x8D576C-0x8D5778), as in every unit that
+// reads NiAnimation.h.
+#include "NiLinPosKey.h"
+#include "NiLinRotKey.h"
+#include "NiEulerRotKey.h"
+#include "NiTextKeyExtraData.h"
 #include "NiPosKey.h"
 #include "NiRotKey.h"
 #include "NiTextKey.h"
@@ -55,9 +62,16 @@ public:
 	public:
 								LinkRecord() { rootLinkID = 0; nodeLinkIDs = 0; controllerLinkIDs = 0; }
 
-		unsigned int			rootLinkID;
-		unsigned int *			nodeLinkIDs;		// heap array of numNodes link IDs
-		unsigned int *			controllerLinkIDs;	// heap array of numNodes link IDs
+		// Link IDs, held as the pointers they stand for (the old stream format
+		// saved the objects' addresses). AnimOnly.exe's LoadBinary (0x4836B6)
+		// reads the root's and the nodes' through the stream template's copy
+		// 0x418920, whose other callers read NiCamera's scene,
+		// NiDynamicEffect's affected nodes and NiParticleSystemController's
+		// particle nodes: NiNode pointers all; and the controllers' through
+		// 0x485320, which reads NiKeyframeManager's controllers.
+		NiNode *				rootLinkID;
+		NiNode **				nodeLinkIDs;		// heap array of numNodes link IDs
+		NiKeyframeController **	controllerLinkIDs;	// heap array of numNodes link IDs
 	};
 
 	// FUNCTION: STBC 0x79B870 ?GetRTTI@NiAnimBlender@@UBEPBVNiRTTI@@XZ

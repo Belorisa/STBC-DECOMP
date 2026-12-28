@@ -11,31 +11,31 @@
 #include <string.h>
 
 // Static objects' construction and exit-time destruction.
-// FUNCTION: STBC 0x007d3290 _$E236
-// FUNCTION: STBC 0x007d32e0 _$E233
-// FUNCTION: STBC 0x007d3370 _$E241
-// FUNCTION: STBC 0x007d33c0 _$E239
-// FUNCTION: STBC 0x007d3450 _$E230
+// FUNCTION: STBC 0x007d3290 _$E168
+// FUNCTION: STBC 0x007d32e0 _$E165
+// FUNCTION: STBC 0x007d3370 _$E173
+// FUNCTION: STBC 0x007d33c0 _$E171
+// FUNCTION: STBC 0x007d3450 _$E162
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007d7a70 _$E248
+// FUNCTION: STBC 0x007d7a70 _$E180
 // FUNCTION: STBC 0x007d7790 _$E32
 // FUNCTION: STBC 0x007d77b0 _$E30
 // FUNCTION: STBC 0x007d77c0 _$E38
 // FUNCTION: STBC 0x007d77e0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007d7840 _$E53
-// FUNCTION: STBC 0x007d7850 _$E85
-// FUNCTION: STBC 0x007d7860 _$E60
-// FUNCTION: STBC 0x007d7870 _$E73
-// FUNCTION: STBC 0x007d7a90 _$E89
-// FUNCTION: STBC 0x007d7aa0 _$E93
-// FUNCTION: STBC 0x007d7ab0 _$E97
-// FUNCTION: STBC 0x007d7ac0 _$E101
-// FUNCTION: STBC 0x007d7ad0 _$E123
-// FUNCTION: STBC 0x007d7ae0 _$E128
-// FUNCTION: STBC 0x007d7af0 _$E215
+// FUNCTION: STBC 0x007d7840 _$E68
+// FUNCTION: STBC 0x007d7850 _$E101
+// FUNCTION: STBC 0x007d7860 _$E75
+// FUNCTION: STBC 0x007d7870 _$E88
+// FUNCTION: STBC 0x007d7a90 _$E105
+// FUNCTION: STBC 0x007d7aa0 _$E109
+// FUNCTION: STBC 0x007d7ab0 _$E113
+// FUNCTION: STBC 0x007d7ac0 _$E117
+// FUNCTION: STBC 0x007d7ad0 _$E139
+// FUNCTION: STBC 0x007d7ae0 _$E144
+// FUNCTION: STBC 0x007d7af0 _$E151
 
 // DATA: STBC 0x9A1400 ?managerList@D3DTextureManager@@2V?$NiTSimpleList@PAVD3DTextureManager@@@@A
 NiTextureManagerList D3DTextureManager::managerList;
@@ -49,6 +49,27 @@ static HRESULT CALLBACK FindRGBA5551TextureFormatCallback( LPDDPIXELFORMAT pixel
 static HRESULT CALLBACK FindRGBA4444TextureFormatCallback( LPDDPIXELFORMAT pixelFormat, LPVOID context );
 static HRESULT CALLBACK FindRGBA8888TextureFormatCallback( LPDDPIXELFORMAT pixelFormat, LPVOID context );
 static HRESULT CALLBACK Find8BitTextureFormatCallback( LPDDPIXELFORMAT pixelFormat, LPVOID context );
+
+/*
+================
+GetSizeShift
+
+Log2 of the bytes of a pixel. A function of this file in the debug
+NetImmerse 3.1 (AnimOnly.exe 0x52E8D5; name invented).
+================
+*/
+static unsigned int GetSizeShift( unsigned int bitsPerPixel ) {
+	switch ( bitsPerPixel ) {
+	case 8:
+		return 0;
+	case 16:
+		return 1;
+	case 24:
+	case 32:
+		return 2;
+	}
+	return 2;
+}
 
 /*
 ================
@@ -69,36 +90,20 @@ failed when the query fails. (name invented)
 		textureFormats[type] = search.format;									\
 		NiDDPixelDescTable::Register( *search.format );					\
 		search.format->textureFormat = type;									\
-		unsigned int sizeShift;												\
-		switch ( search.format->bitsPerPixel ) {							\
-		case 8:																\
-			sizeShift = 0;													\
-			break;															\
-		case 16:															\
-			sizeShift = 1;													\
-			break;															\
-		case 24:															\
-		case 32:															\
-			sizeShift = 2;													\
-			break;															\
-		default:															\
-			sizeShift = 2;													\
-			break;															\
-		}																	\
-		sizeShifts[type] = sizeShift;										\
+		sizeShifts[type] = GetSizeShift( search.format->GetBitsPerPixel() );		\
 		formatAvailable[type] = true;												\
 		found = true;														\
 	}
 
 /*
 ================
-D3DLRUTextureManager::TextureFormatInit
+D3DTextureManager::TextureFormatInit
 
 Asks the device for one format of each kind, alpha formats first.
 ================
 */
 // FUNCTION: STBC 0x7D3460
-bool D3DLRUTextureManager::TextureFormatInit( IDirect3DDevice7 *device ) {
+bool D3DTextureManager::TextureFormatInit( IDirect3DDevice7 *device ) {
 	bool found = false;
 	NiD3DTextureFormatSearch search;
 
@@ -129,13 +134,13 @@ The name is DamageTool.exe's (0x4AA2A0, a file-local function in its symbol tabl
 */
 // FUNCTION: STBC 0x7D3960
 static HRESULT CALLBACK Find8BitTextureFormatCallback( LPDDPIXELFORMAT pixelFormat, LPVOID context ) {
-	if ( !( pixelFormat->dwFlags & DDPF_PALETTEINDEXED8 ) || ( pixelFormat->dwFlags & DDPF_ALPHAPIXELS ) ) {
-		return D3DENUMRET_OK;
-	}
 	NiD3DTextureFormatSearch *search = (NiD3DTextureFormatSearch *)context;
-	search->found = true;
-	search->format = new NiDDPixelDesc( pixelFormat );
-	return D3DENUMRET_CANCEL;
+	if ( ( pixelFormat->dwFlags & DDPF_PALETTEINDEXED8 ) && !( pixelFormat->dwFlags & DDPF_ALPHAPIXELS ) ) {
+		search->found = true;
+		search->format = new NiDDPixelDesc( pixelFormat );
+		return D3DENUMRET_CANCEL;
+	}
+	return D3DENUMRET_OK;
 }
 
 #undef QUERY_TEXTURE_FORMAT
@@ -149,18 +154,18 @@ The name is DamageTool.exe's (0x4AA4A0, a file-local function in its symbol tabl
 */
 // FUNCTION: STBC 0x7D3B60
 static HRESULT CALLBACK FindRGB555TextureFormatCallback( LPDDPIXELFORMAT pixelFormat, LPVOID context ) {
-	if ( !( pixelFormat->dwFlags & DDPF_RGB ) || ( pixelFormat->dwFlags & DDPF_PALETTEINDEXED8 )
-		|| pixelFormat->dwRGBBitCount != 16 || ( pixelFormat->dwFlags & DDPF_ALPHAPIXELS ) ) {
-		return D3DENUMRET_OK;
-	}
-	NiDDPixelDesc format( pixelFormat );
-	if ( format.bits[0] != 5 || format.bits[1] != 5 || format.bits[2] != 5 ) {
-		return D3DENUMRET_OK;
-	}
 	NiD3DTextureFormatSearch *search = (NiD3DTextureFormatSearch *)context;
-	search->found = true;
-	search->format = new NiDDPixelDesc( format );
-	return D3DENUMRET_CANCEL;
+	if ( ( pixelFormat->dwFlags & DDPF_RGB ) && !( pixelFormat->dwFlags & DDPF_PALETTEINDEXED8 )
+		&& pixelFormat->dwRGBBitCount == 16 && !( pixelFormat->dwFlags & DDPF_ALPHAPIXELS ) ) {
+		NiDDPixelDesc format( pixelFormat );
+		if ( format.GetBits( 0 ) != 5 || format.GetBits( 1 ) != 5 || format.GetBits( 2 ) != 5 ) {
+			return D3DENUMRET_OK;
+		}
+		search->found = true;
+		search->format = new NiDDPixelDesc( format );
+		return D3DENUMRET_CANCEL;
+	}
+	return D3DENUMRET_OK;
 }
 
 /*
@@ -172,18 +177,18 @@ The name is DamageTool.exe's (0x4AA660, a file-local function in its symbol tabl
 */
 // FUNCTION: STBC 0x7D3D20
 static HRESULT CALLBACK FindRGB565TextureFormatCallback( LPDDPIXELFORMAT pixelFormat, LPVOID context ) {
-	if ( !( pixelFormat->dwFlags & DDPF_RGB ) || ( pixelFormat->dwFlags & DDPF_PALETTEINDEXED8 )
-		|| pixelFormat->dwRGBBitCount != 16 || ( pixelFormat->dwFlags & DDPF_ALPHAPIXELS ) ) {
-		return D3DENUMRET_OK;
-	}
-	NiDDPixelDesc format( pixelFormat );
-	if ( format.bits[0] != 5 || format.bits[1] != 6 || format.bits[2] != 5 ) {
-		return D3DENUMRET_OK;
-	}
 	NiD3DTextureFormatSearch *search = (NiD3DTextureFormatSearch *)context;
-	search->found = true;
-	search->format = new NiDDPixelDesc( format );
-	return D3DENUMRET_CANCEL;
+	if ( ( pixelFormat->dwFlags & DDPF_RGB ) && !( pixelFormat->dwFlags & DDPF_PALETTEINDEXED8 )
+		&& pixelFormat->dwRGBBitCount == 16 && !( pixelFormat->dwFlags & DDPF_ALPHAPIXELS ) ) {
+		NiDDPixelDesc format( pixelFormat );
+		if ( format.GetBits( 0 ) != 5 || format.GetBits( 1 ) != 6 || format.GetBits( 2 ) != 5 ) {
+			return D3DENUMRET_OK;
+		}
+		search->found = true;
+		search->format = new NiDDPixelDesc( format );
+		return D3DENUMRET_CANCEL;
+	}
+	return D3DENUMRET_OK;
 }
 
 /*
@@ -195,18 +200,18 @@ The name is DamageTool.exe's (0x4AA820, a file-local function in its symbol tabl
 */
 // FUNCTION: STBC 0x7D3EE0
 static HRESULT CALLBACK FindRGB888TextureFormatCallback( LPDDPIXELFORMAT pixelFormat, LPVOID context ) {
-	if ( !( pixelFormat->dwFlags & DDPF_RGB ) || ( pixelFormat->dwFlags & DDPF_PALETTEINDEXED8 )
-		|| pixelFormat->dwRGBBitCount != 32 || ( pixelFormat->dwFlags & DDPF_ALPHAPIXELS ) ) {
-		return D3DENUMRET_OK;
-	}
-	NiDDPixelDesc format( pixelFormat );
-	if ( format.bits[0] != 8 || format.bits[1] != 8 || format.bits[2] != 8 ) {
-		return D3DENUMRET_OK;
-	}
 	NiD3DTextureFormatSearch *search = (NiD3DTextureFormatSearch *)context;
-	search->found = true;
-	search->format = new NiDDPixelDesc( format );
-	return D3DENUMRET_CANCEL;
+	if ( ( pixelFormat->dwFlags & DDPF_RGB ) && !( pixelFormat->dwFlags & DDPF_PALETTEINDEXED8 )
+		&& pixelFormat->dwRGBBitCount == 32 && !( pixelFormat->dwFlags & DDPF_ALPHAPIXELS ) ) {
+		NiDDPixelDesc format( pixelFormat );
+		if ( format.GetBits( 0 ) != 8 || format.GetBits( 1 ) != 8 || format.GetBits( 2 ) != 8 ) {
+			return D3DENUMRET_OK;
+		}
+		search->found = true;
+		search->format = new NiDDPixelDesc( format );
+		return D3DENUMRET_CANCEL;
+	}
+	return D3DENUMRET_OK;
 }
 
 /*
@@ -218,17 +223,17 @@ The name is DamageTool.exe's (0x4AA9E0, a file-local function in its symbol tabl
 */
 // FUNCTION: STBC 0x7D40A0
 static HRESULT CALLBACK FindRGBA4444TextureFormatCallback( LPDDPIXELFORMAT pixelFormat, LPVOID context ) {
-	if ( !( pixelFormat->dwFlags & DDPF_RGB ) || !( pixelFormat->dwFlags & DDPF_ALPHAPIXELS ) || pixelFormat->dwRGBBitCount != 16 ) {
-		return D3DENUMRET_OK;
-	}
-	NiDDPixelDesc format( pixelFormat );
-	if ( format.bits[0] != 4 || format.bits[1] != 4 || format.bits[2] != 4 || format.bits[3] != 4 ) {
-		return D3DENUMRET_OK;
-	}
 	NiD3DTextureFormatSearch *search = (NiD3DTextureFormatSearch *)context;
-	search->found = true;
-	search->format = new NiDDPixelDesc( format );
-	return D3DENUMRET_CANCEL;
+	if ( ( pixelFormat->dwFlags & DDPF_RGB ) && ( pixelFormat->dwFlags & DDPF_ALPHAPIXELS ) && pixelFormat->dwRGBBitCount == 16 ) {
+		NiDDPixelDesc format( pixelFormat );
+		if ( format.GetBits( 0 ) != 4 || format.GetBits( 1 ) != 4 || format.GetBits( 2 ) != 4 || format.GetBits( 3 ) != 4 ) {
+			return D3DENUMRET_OK;
+		}
+		search->found = true;
+		search->format = new NiDDPixelDesc( format );
+		return D3DENUMRET_CANCEL;
+	}
+	return D3DENUMRET_OK;
 }
 
 /*
@@ -240,17 +245,17 @@ The name is DamageTool.exe's (0x4AABA0, a file-local function in its symbol tabl
 */
 // FUNCTION: STBC 0x7D4260
 static HRESULT CALLBACK FindRGBA5551TextureFormatCallback( LPDDPIXELFORMAT pixelFormat, LPVOID context ) {
-	if ( !( pixelFormat->dwFlags & DDPF_RGB ) || !( pixelFormat->dwFlags & DDPF_ALPHAPIXELS ) || pixelFormat->dwRGBBitCount != 16 ) {
-		return D3DENUMRET_OK;
-	}
-	NiDDPixelDesc format( pixelFormat );
-	if ( format.bits[0] != 5 || format.bits[1] != 5 || format.bits[2] != 5 || format.bits[3] != 1 ) {
-		return D3DENUMRET_OK;
-	}
 	NiD3DTextureFormatSearch *search = (NiD3DTextureFormatSearch *)context;
-	search->found = true;
-	search->format = new NiDDPixelDesc( format );
-	return D3DENUMRET_CANCEL;
+	if ( ( pixelFormat->dwFlags & DDPF_RGB ) && ( pixelFormat->dwFlags & DDPF_ALPHAPIXELS ) && pixelFormat->dwRGBBitCount == 16 ) {
+		NiDDPixelDesc format( pixelFormat );
+		if ( format.GetBits( 0 ) != 5 || format.GetBits( 1 ) != 5 || format.GetBits( 2 ) != 5 || format.GetBits( 3 ) != 1 ) {
+			return D3DENUMRET_OK;
+		}
+		search->found = true;
+		search->format = new NiDDPixelDesc( format );
+		return D3DENUMRET_CANCEL;
+	}
+	return D3DENUMRET_OK;
 }
 
 /*
@@ -262,17 +267,17 @@ The name is DamageTool.exe's (0x4AAD60, a file-local function in its symbol tabl
 */
 // FUNCTION: STBC 0x7D4420
 static HRESULT CALLBACK FindRGBA8888TextureFormatCallback( LPDDPIXELFORMAT pixelFormat, LPVOID context ) {
-	if ( !( pixelFormat->dwFlags & DDPF_RGB ) || !( pixelFormat->dwFlags & DDPF_ALPHAPIXELS ) || pixelFormat->dwRGBBitCount != 32 ) {
-		return D3DENUMRET_OK;
-	}
-	NiDDPixelDesc format( pixelFormat );
-	if ( format.bits[0] != 8 || format.bits[1] != 8 || format.bits[2] != 8 || format.bits[3] != 8 ) {
-		return D3DENUMRET_OK;
-	}
 	NiD3DTextureFormatSearch *search = (NiD3DTextureFormatSearch *)context;
-	search->found = true;
-	search->format = new NiDDPixelDesc( format );
-	return D3DENUMRET_CANCEL;
+	if ( ( pixelFormat->dwFlags & DDPF_RGB ) && ( pixelFormat->dwFlags & DDPF_ALPHAPIXELS ) && pixelFormat->dwRGBBitCount == 32 ) {
+		NiDDPixelDesc format( pixelFormat );
+		if ( format.GetBits( 0 ) != 8 || format.GetBits( 1 ) != 8 || format.GetBits( 2 ) != 8 || format.GetBits( 3 ) != 8 ) {
+			return D3DENUMRET_OK;
+		}
+		search->found = true;
+		search->format = new NiDDPixelDesc( format );
+		return D3DENUMRET_CANCEL;
+	}
+	return D3DENUMRET_OK;
 }
 
 /*
@@ -301,7 +306,7 @@ D3DTextureManager::D3DTextureManager() {
 		formatAvailable[i] = false;
 		textureFormats[i] = NULL;
 	}
-	flags = 0;
+	ResetFlags();
 	frameCount = 0;
 	refCount = 0;
 	managerList.AddHead( this );
@@ -320,12 +325,12 @@ pixel formats and releases the DirectDraw object and the device.
 D3DTextureManager::~D3DTextureManager() {
 	managerList.Remove( this );
 
-	D3DLRUTextureManager *manager;
-	if ( D3DLRUTextureManager::hardwareManagers.GetAt( directDraw, manager ) && this == manager ) {
-		D3DLRUTextureManager::hardwareManagers.RemoveAt( directDraw );
+	D3DTextureManager *manager = NULL;
+	if ( hardwareManagers.GetAt( directDraw, manager ) && this == manager ) {
+		hardwareManagers.RemoveAt( directDraw );
 	}
-	if ( D3DLRUTextureManager::softwareManagers.GetAt( directDraw, manager ) && this == manager ) {
-		D3DLRUTextureManager::softwareManagers.RemoveAt( directDraw );
+	if ( softwareManagers.GetAt( directDraw, manager ) && this == manager ) {
+		softwareManagers.RemoveAt( directDraw );
 	}
 
 	for ( unsigned int i = 0; i < 7; i++ ) {
@@ -345,20 +350,20 @@ D3DTextureManager::~D3DTextureManager() {
 
 /*
 ================
-D3DLRUTextureManager::Create
+D3DTextureManager::Create
 
 Shares the manager of a DirectDraw object, making it on first use, and
 takes a reference to it.
 ================
 */
-// FUNCTION: STBC 0x7D4950 ?Create@D3DLRUTextureManager@@SAPAV1@_N0PAUIDirectDraw7@@PAUIDirect3DDevice7@@AAU_D3DDeviceDesc7@@0@Z
-D3DLRUTextureManager *D3DLRUTextureManager::Create( bool multitexture, bool trueColor, IDirectDraw7 *directDraw,
+// FUNCTION: STBC 0x7D4950 ?Create@D3DTextureManager@@SAPAV1@_N0PAUIDirectDraw7@@PAUIDirect3DDevice7@@AAU_D3DDeviceDesc7@@0@Z
+D3DTextureManager *D3DTextureManager::Create( bool multitexture, bool trueColor, IDirectDraw7 *directDraw,
 												  IDirect3DDevice7 *device, D3DDEVICEDESC7 &deviceDesc, bool hardware ) {
 	// LINEAGE: AnimOnly.exe 0x52EC0C (D3DTextureManager.cpp) stores the NULL; release drops it
-	D3DLRUTextureManager *manager = NULL;
+	D3DTextureManager *manager = NULL;
 	if ( hardware ) {
 		if ( !hardwareManagers.GetAt( directDraw, manager ) ) {
-			manager = Create( multitexture, trueColor, directDraw, device, deviceDesc );
+			manager = D3DLRUTextureManager::Create( multitexture, trueColor, directDraw, device, deviceDesc );
 			if ( !manager ) {
 				return NULL;
 			}
@@ -366,7 +371,7 @@ D3DLRUTextureManager *D3DLRUTextureManager::Create( bool multitexture, bool true
 		}
 	} else {
 		if ( !softwareManagers.GetAt( directDraw, manager ) ) {
-			manager = Create( multitexture, trueColor, directDraw, device, deviceDesc );
+			manager = D3DLRUTextureManager::Create( multitexture, trueColor, directDraw, device, deviceDesc );
 			if ( !manager ) {
 				return NULL;
 			}
@@ -379,11 +384,11 @@ D3DLRUTextureManager *D3DLRUTextureManager::Create( bool multitexture, bool true
 
 // The hardware map is built first: its initialiser (0x7D3290) and its
 // destructor's guard bit come before the software map's.
-// DATA: STBC 0x9A1408 ?hardwareManagers@D3DLRUTextureManager@@2V?$NiTMap@PAUIDirectDraw7@@PAVD3DLRUTextureManager@@@@A
-NiTMap<IDirectDraw7 *, D3DLRUTextureManager *> D3DLRUTextureManager::hardwareManagers;
+// DATA: STBC 0x9A1408 ?hardwareManagers@D3DTextureManager@@2V?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@A
+NiTMap<IDirectDraw7 *, D3DTextureManager *> D3DTextureManager::hardwareManagers;
 
-// DATA: STBC 0x9A13F0 ?softwareManagers@D3DLRUTextureManager@@2V?$NiTMap@PAUIDirectDraw7@@PAVD3DLRUTextureManager@@@@A
-NiTMap<IDirectDraw7 *, D3DLRUTextureManager *> D3DLRUTextureManager::softwareManagers;
+// DATA: STBC 0x9A13F0 ?softwareManagers@D3DTextureManager@@2V?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@A
+NiTMap<IDirectDraw7 *, D3DTextureManager *> D3DTextureManager::softwareManagers;
 
 // DATA: STBC 0x977EC8 ?nextId@D3DLRUTextureManager@@2IA
 unsigned int D3DLRUTextureManager::nextId = 1;
@@ -399,7 +404,14 @@ tables; the tables themselves are made later.
 // FUNCTION: STBC 0x7D4B90
 D3DLRUTextureManager::D3DLRUTextureManager() {
 	entryBlocks = new NiTList<_DPSetupTexture *>( 2 );
+	// LINEAGE: AnimOnly.exe 0x52ECF1 (D3DTextureManager.cpp 536 and 543) asserts 0 inside both tests; release drops them
+	if ( !entryBlocks ) {
+		assert( 0 );
+	}
 	freeEntries = (_DPSetupTexture *)calloc( ENTRY_BLOCK_SIZE, sizeof( _DPSetupTexture ) );
+	if ( !freeEntries ) {
+		assert( 0 );
+	}
 	entryBlocks->AddHead( freeEntries );
 	for ( unsigned int i = 1; i < ENTRY_BLOCK_SIZE; i++ ) {
 		freeEntries[i - 1].next = &freeEntries[i];
@@ -500,19 +512,19 @@ D3DLRUTextureManager *D3DLRUTextureManager::Create( bool multitexture, bool true
 	manager->maxTextureWidth = manager->deviceMaxTextureWidth = deviceDesc.dwMaxTextureWidth;
 	manager->maxTextureHeight = manager->deviceMaxTextureHeight = deviceDesc.dwMaxTextureHeight;
 	if ( deviceDesc.dwDevCaps & D3DDEVCAPS_TEXTUREVIDEOMEMORY ) {
-		manager->flags |= TEXTURE_MANAGER_VIDEO_MEMORY;
+		manager->SetFlags( TEXTURE_MANAGER_VIDEO_MEMORY );
 	} else {
-		manager->flags &= ~TEXTURE_MANAGER_VIDEO_MEMORY;
+		manager->ClearFlags( TEXTURE_MANAGER_VIDEO_MEMORY );
 	}
 	if ( deviceDesc.dpcTriCaps.dwTextureCaps & D3DPTEXTURECAPS_SQUAREONLY ) {
-		manager->flags |= TEXTURE_MANAGER_SQUARE;
+		manager->SetFlags( TEXTURE_MANAGER_SQUARE );
 	} else {
-		manager->flags &= ~TEXTURE_MANAGER_SQUARE;
+		manager->ClearFlags( TEXTURE_MANAGER_SQUARE );
 	}
 	if ( trueColor ) {
-		manager->flags |= TEXTURE_MANAGER_TRUE_COLOR;
+		manager->SetFlags( TEXTURE_MANAGER_TRUE_COLOR );
 	} else {
-		manager->flags &= ~TEXTURE_MANAGER_TRUE_COLOR;
+		manager->ClearFlags( TEXTURE_MANAGER_TRUE_COLOR );
 	}
 
 	if ( !manager->TextureFormatInit( device ) ) {
@@ -560,10 +572,10 @@ The pixel format value (textureFormat) of the image's surface, 7 without one.
 ================
 */
 // FUNCTION: STBC 0x7D52B0
-unsigned int D3DLRUTextureManager::GetTextureFormat( NiImage *image ) {
+unsigned int D3DLRUTextureManager::GetTextureFormat( NiDDImage *image ) {
 	IDirectDrawSurface7 *ddSurface;	// (name invented; fits the /Od frame order)
 	NiDDPixelDesc *format;
-	if ( !image || !static_cast<NiDDImage *>( image )->GetDDSurface( directDraw, textureFormats, TestFlags( TEXTURE_MANAGER_TRUE_COLOR ), true, ddSurface, format )
+	if ( !image || !image->GetDDSurface( directDraw, textureFormats, TestFlags( TEXTURE_MANAGER_TRUE_COLOR ), true, ddSurface, format )
 		 || !ddSurface || !format ) {
 		return 7;
 	}
@@ -596,14 +608,16 @@ void D3DLRUTextureManager::UploadTexture( IDirect3DDevice7 *device, IDirectDrawS
 	texture->GetSurfaceDesc( &desc );
 	unsigned int textureWidth = desc.dwWidth;
 
-	while ( sourceWidth > textureWidth ) {
-		IDirectDrawSurface7 *level;
-		if ( source->GetAttachedSurface( &caps, &level ) != DD_OK ) {
-			level = NULL;
-		}
-		source->Release();
-		source = level;
-		sourceWidth >>= 1;
+	if ( sourceWidth > textureWidth ) {
+		do {
+			IDirectDrawSurface7 *level;
+			if ( source->GetAttachedSurface( &caps, &level ) != DD_OK ) {
+				level = NULL;
+			}
+			source->Release();
+			source = level;
+			sourceWidth >>= 1;
+		} while ( sourceWidth > textureWidth );
 	}
 
 	do {
@@ -684,7 +698,7 @@ bool D3DLRUTextureManager::AllocateNewTextureSurface( NiDDImage *image, unsigned
 	}
 
 	UploadTexture( device, surface, entry->destSurf );
-	entry->byteCount = ( desc.ddpfPixelFormat.dwRGBBitCount >> 3 ) * desc.dwWidth * desc.dwHeight;
+	entry->byteCount = desc.dwHeight * desc.dwWidth * ( desc.ddpfPixelFormat.dwRGBBitCount >> 3 );
 	textureBytes[currentStage] += entry->byteCount;
 	return true;
 }
@@ -728,7 +742,7 @@ bool D3DLRUTextureManager::CooptGivenTextureSurface( NiDDImage *image, IDirectDr
 	// the debug copy's assert names flag 2 TEXT_LOCKED (AnimOnly.exe 0x52FB7E, D3DTextureManager.cpp)
 	assert( !( entry->flags & _DPSetupTexture::TEXT_LOCKED ) );
 	entry->revisionID = image->GetRevisionID();
-	entry->changeCount = image->changeCount;
+	entry->changeCount = image->GetChangeCount();
 	entry->image = image;
 	image->SetRendererData( ids[entry->table], entry );
 	UploadTexture( device, surface, entry->destSurf );
@@ -887,28 +901,24 @@ of the lists of locked entries (lockedEntries) go only when asked.
 ================
 */
 // FUNCTION: STBC 0x7D5E50
-bool D3DLRUTextureManager::PurgeTextures( NiImage *image, bool purgeLocked, int table ) {
+bool D3DLRUTextureManager::PurgeTextures( NiDDImage *image, bool purgeLocked, int table ) {
 	if ( !staged ) {
 		table = 0;
 	}
 
 	if ( image ) {
-		NiDDImage *ddImage = static_cast<NiDDImage *>( image );
-		_DPSetupTexture *entry = ddImage->GetEntry( ids[0] );
+		_DPSetupTexture *entry = image->GetEntry( ids[0] );
 		if ( entry && entry->revisionID == image->GetRevisionID() ) {
 			UnloadTexture( entry );
 		}
 		if ( staged ) {
-			entry = ddImage->GetEntry( ids[1] );
+			entry = image->GetEntry( ids[1] );
 			if ( entry && entry->revisionID == image->GetRevisionID() ) {
 				UnloadTexture( entry );
 			}
 		}
-		return true;
-	}
-
-	unsigned int i;
-	if ( table == -1 ) {
+	} else if ( table == -1 ) {
+		unsigned int i;
 		currentStage = 0;
 		for ( i = 0; i < 256; i++ ) {
 			while ( tables[0][i] ) {
@@ -931,18 +941,17 @@ bool D3DLRUTextureManager::PurgeTextures( NiImage *image, bool purgeLocked, int 
 				UnloadTexture( lockedEntries[1] );
 			}
 		}
-		return true;
-	}
-
-	currentStage = table;
-	for ( i = 0; i < 256; i++ ) {
-		while ( tables[currentStage][i] ) {
-			UnloadTexture( tables[currentStage][i] );
+	} else {
+		currentStage = table;
+		for ( unsigned int i = 0; i < 256; i++ ) {
+			while ( tables[currentStage][i] ) {
+				UnloadTexture( tables[currentStage][i] );
+			}
 		}
-	}
-	if ( purgeLocked ) {
-		while ( lockedEntries[currentStage] ) {
-			UnloadTexture( lockedEntries[currentStage] );
+		if ( purgeLocked ) {
+			while ( lockedEntries[currentStage] ) {
+				UnloadTexture( lockedEntries[currentStage] );
+			}
 		}
 	}
 	return true;
@@ -958,16 +967,19 @@ Marks every entry of the tables in use.
 // FUNCTION: STBC 0x7D6240
 void D3DLRUTextureManager::LostSurfaceRestore() {
 	unsigned int i;
-	_DPSetupTexture *entry;
 	for ( i = 0; i < 256; i++ ) {
-		for ( entry = tables[0][i]; entry; entry = entry->next ) {
+		_DPSetupTexture *entry = tables[0][i];
+		while ( entry ) {
 			entry->changeCount = -1;
+			entry = entry->next;
 		}
 	}
 	if ( staged ) {
 		for ( i = 0; i < 256; i++ ) {
-			for ( entry = tables[1][i]; entry; entry = entry->next ) {
+			_DPSetupTexture *entry = tables[1][i];
+			while ( entry ) {
 				entry->changeCount = -1;
+				entry = entry->next;
 			}
 		}
 	}
@@ -1126,7 +1138,7 @@ bool D3DLRUTextureManager::PrepareTextureForLoading( NiDDImage *image, IDirectDr
 		return false;
 	}
 
-	key = MakeKey( widthLog, heightLog, format->textureFormat, ( desc.ddsCaps.dwCaps & DDSCAPS_MIPMAP ) != 0 );
+	key = MakeKey( widthLog, heightLog, format->textureFormat, ( desc.ddsCaps.dwCaps & DDSCAPS_MIPMAP ) ? true : false );
 	return true;
 }
 
@@ -1164,6 +1176,31 @@ bool D3DLRUTextureManager::LoadTexture( NiDDImage *image ) {
 	newTextures++;
 	return true;
 }
+
+/*
+================
+D3DLRUTextureManager::UnloadTexture
+
+Retail keeps an out-of-line copy at 0x7D6650 for the callers that do
+not inline it.
+================
+*/
+// FUNCTION: STBC 0x7D6650
+void D3DLRUTextureManager::UnloadTexture( _DPSetupTexture *entry ) {
+	if ( entry ) {
+		currentStage = entry->table;
+		entry->image->SetRendererData( ids[entry->table], NULL );
+		assert( !currentStage || staged );
+		textureBytes[currentStage] -= entry->byteCount;
+		assert( entry->destSurf );
+		entry->destSurf->Release();
+		entry->destSurf = NULL;
+		TextureRemoveFromActive( entry );
+		TextureFreeTexture( entry );
+		evictedTextures++;
+	}
+}
+
 /*
 ================
 D3DLRUTextureManager::UpdateTexture
@@ -1185,34 +1222,33 @@ bool D3DLRUTextureManager::UpdateTexture( _DPSetupTexture *entry, NiDDImage *ima
 
 	if ( entry->key == key ) {
 		UploadTexture( device, surface, entry->destSurf );
-		entry->changeCount = image->changeCount;
-		return true;
-	}
-
-	bool kept = ( entry->flags >> 1 ) & 1;
-	UnloadTexture( entry );
-
-	if ( desc.ddsCaps.dwCaps & DDSCAPS_MIPMAP ) {
-		desc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH | DDSD_PIXELFORMAT | DDSD_MIPMAPCOUNT;
-		desc.ddsCaps.dwCaps = DDSCAPS_TEXTURE | DDSCAPS_COMPLEX | DDSCAPS_MIPMAP;
+		entry->changeCount = image->GetChangeCount();
 	} else {
-		desc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH | DDSD_PIXELFORMAT;
-		desc.ddsCaps.dwCaps = DDSCAPS_TEXTURE;
-	}
-	desc.ddsCaps.dwCaps |= TestFlags( TEXTURE_MANAGER_VIDEO_MEMORY ) ? DDSCAPS_VIDEOMEMORY : DDSCAPS_SYSTEMMEMORY;
-	if ( !GetDestinationTextureSurface( image, surface, desc, key, entry ) ) {
-		return false;
-	}
+		bool kept = ( entry->flags & _DPSetupTexture::TEXT_LOCKED ) ? true : false;
+		UnloadTexture( entry );
 
-	if ( kept ) {
-		TextureRemoveFromActive( entry );
-		if ( lockedEntries[currentStage] ) {
-			lockedEntries[currentStage]->prev = entry;
+		if ( desc.ddsCaps.dwCaps & DDSCAPS_MIPMAP ) {
+			desc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH | DDSD_PIXELFORMAT | DDSD_MIPMAPCOUNT;
+			desc.ddsCaps.dwCaps = DDSCAPS_TEXTURE | DDSCAPS_COMPLEX | DDSCAPS_MIPMAP;
+		} else {
+			desc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH | DDSD_PIXELFORMAT;
+			desc.ddsCaps.dwCaps = DDSCAPS_TEXTURE;
 		}
-		lockedEntries[currentStage] = entry;
-		entry->prev = NULL;
+		desc.ddsCaps.dwCaps |= TestFlags( TEXTURE_MANAGER_VIDEO_MEMORY ) ? DDSCAPS_VIDEOMEMORY : DDSCAPS_SYSTEMMEMORY;
+		if ( !GetDestinationTextureSurface( image, surface, desc, key, entry ) ) {
+			return false;
+		}
+
+		if ( kept ) {
+			TextureRemoveFromActive( entry );
+			if ( lockedEntries[currentStage] ) {
+				lockedEntries[currentStage]->prev = entry;
+			}
+			lockedEntries[currentStage] = entry;
+			entry->prev = NULL;
+		}
+		newTextures++;
 	}
-	newTextures++;
 	return true;
 }
 
@@ -1229,10 +1265,10 @@ and moved to the end of its bucket as the most recently used.
 ================
 */
 // FUNCTION: STBC 0x7D6B50
-bool D3DLRUTextureManager::PrepareTextureForRendering( int table, NiImage *image, NiPointer<NiImage> &current, IDirectDrawSurface7 *&surface,
+bool D3DLRUTextureManager::PrepareTextureForRendering( int table, NiDDImage *image, NiPointer<NiDDImage> &current, IDirectDrawSurface7 *&surface,
 										 bool &changed, bool &mipmapped ) {
 	// AnimOnly.exe 0x530C40 (D3DTextureManager.cpp)
-	NiImage *previous = current;
+	NiDDImage *previous = current;
 	_DPSetupTexture *entry = NULL;
 	changed = false;
 	mipmapped = false;
@@ -1257,28 +1293,27 @@ bool D3DLRUTextureManager::PrepareTextureForRendering( int table, NiImage *image
 			return true;
 		}
 
-		NiDDImage *ddImage = static_cast<NiDDImage *>( image );
 		if ( !staged ) {
-			entry = ddImage->GetEntry( ids[0] );
+			entry = image->GetEntry( ids[0] );
 			currentStage = 0;
 		} else if ( table == -1 ) {
-			entry = ddImage->GetEntry( ids[0] );
+			entry = image->GetEntry( ids[0] );
 			currentStage = 0;
 			if ( !entry ) {
-				entry = ddImage->GetEntry( ids[1] );
+				entry = image->GetEntry( ids[1] );
 				currentStage = 1;
 				if ( !entry ) {
 					currentStage = textureBytes[0] >= textureBytes[1];
 				}
 			}
 		} else {
-			entry = ddImage->GetEntry( ids[table] );
+			entry = image->GetEntry( ids[table] );
 			currentStage = table;
 		}
 
 		if ( !entry ) {
-			if ( !TextureApply( ddImage ) ) {
-				ddImage->SetRendererData( ids[currentStage], invalidTexture );
+			if ( !TextureApply( image ) ) {
+				image->SetRendererData( ids[currentStage], invalidTexture );
 				surface = NULL;
 				return false;
 			}
@@ -1288,20 +1323,20 @@ bool D3DLRUTextureManager::PrepareTextureForRendering( int table, NiImage *image
 		}
 
 		if ( !entry || entry->revisionID != image->GetRevisionID() ) {
-			if ( !LoadTexture( ddImage ) ) {
+			if ( !LoadTexture( image ) ) {
 				surface = NULL;
 				return false;
 			}
 			changed = true;
 		} else {
-			if ( entry->changeCount != image->changeCount && !UpdateTexture( entry, ddImage ) ) {
+			if ( entry->changeCount != image->GetChangeCount() && !UpdateTexture( entry, image ) ) {
 				surface = NULL;
 				return false;
 			}
 			MoveEntryToEnd( entry );
 		}
 
-		entry = ddImage->GetEntry( ids[currentStage] );
+		entry = image->GetEntry( ids[currentStage] );
 		if ( entry && entry->lastUsedFrame < frameCount ) {
 			entry->lastUsedFrame = frameCount;
 			usedTextures++;
@@ -1309,7 +1344,7 @@ bool D3DLRUTextureManager::PrepareTextureForRendering( int table, NiImage *image
 	}
 
 	if ( entry ) {
-		mipmapped = ( entry->flags & 1 ) != 0;
+		mipmapped = ( entry->flags & 1 ) ? true : false;
 		surface = entry->destSurf;
 	} else {
 		surface = NULL;
@@ -1404,9 +1439,8 @@ bool D3DLRUTextureManager::PrecacheTexture( NiDDImage *image, bool forceLoad, bo
 ================
 D3DLRUTextureManager::TextureAllocTexture
 
-The block allocated here chains only its first 31 entries: the loop stops
-one entry short of the constructor's, so the last entry of every later
-block is never handed out (an original bug, kept).
+Takes the first free entry for an image, allocating a new block of entries
+when none is left.
 ================
 */
 // FUNCTION: STBC 0x7D7240
@@ -1418,6 +1452,7 @@ D3DTextureManager::_DPSetupTexture *D3DLRUTextureManager::TextureAllocTexture( N
 		}
 		entryBlocks->AddHead( freeEntries );
 		memset( freeEntries, 0, ENTRY_BLOCK_SIZE * sizeof( _DPSetupTexture ) );
+		// BUG: stops one entry short of the constructor's loop, so a later block's last entry is never handed out
 		for ( unsigned int i = 1; i < ENTRY_BLOCK_SIZE - 1; i++ ) {
 			freeEntries[i - 1].next = &freeEntries[i];
 		}
@@ -1425,18 +1460,143 @@ D3DTextureManager::_DPSetupTexture *D3DLRUTextureManager::TextureAllocTexture( N
 	}
 
 	_DPSetupTexture *entry = freeEntries;
-	freeEntries = entry->next;
+	freeEntries = freeEntries->next;
 	entry->next = NULL;
 	entry->image = image;
 	image->SetRendererData( ids[table], entry );
 	entry->table = table;
 	entry->revisionID = image->GetRevisionID();
-	entry->changeCount = image->changeCount;
+	entry->changeCount = image->GetChangeCount();
 	entry->lastUsedFrame = 0;
 	entry->flags = 0;
-	entry->destSurf = NULL;
 	entry->key = key;
+	entry->destSurf = NULL;
 	return entry;
+}
+
+/*
+================
+D3DLRUTextureManager::TextureFreeTexture
+================
+*/
+// FUNCTION: STBC 0x7D73A0
+inline void D3DLRUTextureManager::TextureFreeTexture( _DPSetupTexture *entry ) {
+	if ( !entry ) {
+		return;
+	}
+	entry->revisionID = 0;
+	entry->next = freeEntries;
+	entry->prev = NULL;
+	freeEntries = entry;
+	entry->image = NULL;
+}
+
+/*
+================
+D3DLRUTextureManager::LinkEntry
+
+The counterpart of TextureRemoveFromActive for an entry outside the flagged list.
+================
+*/
+inline void D3DLRUTextureManager::LinkEntry( _DPSetupTexture *entry ) {
+	if ( !entry ) {
+		return;
+	}
+	unsigned int table = entry->table;
+	assert( table == currentStage );
+	assert( !( entry->flags & _DPSetupTexture::TEXT_LOCKED ) );
+	loadedTextures++;
+	unsigned int bucket = GetBucket( entry->key );
+	if ( tables[table][bucket] ) {
+		entry->next = NULL;
+		entry->prev = tableTails[table][bucket];
+		tableTails[table][bucket]->next = entry;
+		tableTails[table][bucket] = entry;
+	} else {
+		tableTails[table][bucket] = entry;
+		tables[table][bucket] = entry;
+		entry->prev = NULL;
+		entry->next = NULL;
+	}
+	groupCounts[table][bucket >> 4]++;
+}
+
+/*
+================
+D3DLRUTextureManager::TextureRemoveFromActive
+
+Unlinks an entry from its bucket, or from the list of flagged entries.
+================
+*/
+// FUNCTION: STBC 0x7D73D0
+inline void D3DLRUTextureManager::TextureRemoveFromActive( _DPSetupTexture *entry ) {
+	if ( !entry ) {
+		return;
+	}
+	unsigned int table = entry->table;
+	if ( entry->flags & _DPSetupTexture::TEXT_LOCKED ) {
+		if ( entry == lockedEntries[table] ) {
+			lockedEntries[table] = entry->next;
+			if ( entry->next ) {
+				entry->next->prev = NULL;
+			}
+		} else {
+			entry->prev->next = entry->next;
+			if ( entry->next ) {
+				entry->next->prev = entry->prev;
+			}
+		}
+	} else {
+		loadedTextures--;
+		unsigned int bucket = GetBucket( entry->key );
+		if ( entry == tableTails[table][bucket] ) {
+			if ( entry == tables[table][bucket] ) {
+				tableTails[table][bucket] = NULL;
+				tables[table][bucket] = NULL;
+			} else {
+				tableTails[table][bucket] = entry->prev;
+				tableTails[table][bucket]->next = NULL;
+			}
+		} else if ( entry == tables[table][bucket] ) {
+			tables[table][bucket] = entry->next;
+			if ( entry->next ) {
+				entry->next->prev = NULL;
+			}
+		} else {
+			entry->next->prev = entry->prev;
+			entry->prev->next = entry->next;
+		}
+		groupCounts[table][bucket >> 4]--;
+	}
+}
+
+/*
+================
+D3DLRUTextureManager::MoveEntryToEnd
+================
+*/
+inline void D3DLRUTextureManager::MoveEntryToEnd( _DPSetupTexture *entry ) {
+	if ( !entry || ( entry->flags & _DPSetupTexture::TEXT_LOCKED ) ) {
+		return;
+	}
+	if ( entry->next ) {
+		unsigned int bucket = GetBucket( entry->key );
+		unsigned int table = entry->table;
+		if ( entry == tables[table][bucket] ) {
+			tables[table][bucket] = entry->next;
+			if ( entry->next ) {
+				entry->next->prev = NULL;
+			}
+		} else {
+			assert( entry->prev );
+			entry->next->prev = entry->prev;
+			entry->prev->next = entry->next;
+		}
+		entry->next = NULL;
+		entry->prev = tableTails[table][bucket];
+		tableTails[table][bucket]->next = entry;
+		tableTails[table][bucket] = entry;
+	}
 }
 
 /*
@@ -1479,7 +1639,7 @@ unsigned int D3DLRUTextureManager::CreateTextureFormatIDFromSurfaceDesc( DDSURFA
 			break;
 	}
 
-	bool mipmapped = ( desc.ddsCaps.dwCaps & DDSCAPS_MIPMAP ) != 0;
+	bool mipmapped = ( desc.ddsCaps.dwCaps & DDSCAPS_MIPMAP ) ? true : false;
 
 	int aspect = widthLog - heightLog;
 	unsigned int aspectBits;
@@ -1491,7 +1651,7 @@ unsigned int D3DLRUTextureManager::CreateTextureFormatIDFromSurfaceDesc( DDSURFA
 		aspectBits = ( aspect + 4 ) << 12;
 	}
 
-	int bias = bytes + heightLog + widthLog - 8;
+	int bias = bytes + widthLog + heightLog - 8;
 	unsigned int biasBits;
 	if ( bias < 0 ) {
 		biasBits = 0;
@@ -1501,7 +1661,7 @@ unsigned int D3DLRUTextureManager::CreateTextureFormatIDFromSurfaceDesc( DDSURFA
 		biasBits = ( bias & 15 ) << 15;
 	}
 
-	return ( mipmapped ? 0x100 : 0 ) | widthLog << 4 | biasBits | aspectBits | heightLog;
+	return biasBits | aspectBits | ( mipmapped ? 0x100 : 0 ) | ( widthLog << 4 ) | heightLog;
 }
 
 /*
@@ -1514,8 +1674,8 @@ palette.
 ================
 */
 // FUNCTION: STBC 0x7D75E0
-IDirectDrawSurface7 *D3DLRUTextureManager::CreateTestTexture( unsigned int format, int stage ) {
-	const NiDDPixelDesc *entry = textureFormats[format];
+IDirectDrawSurface7 *D3DLRUTextureManager::CreateTestTexture( NiImage::TexFormat format, int stage ) {
+	const NiDDPixelDesc *entry = GetPixelDesc( format );
 	if ( !entry ) {
 		return NULL;
 	}
@@ -1523,9 +1683,10 @@ IDirectDrawSurface7 *D3DLRUTextureManager::CreateTestTexture( unsigned int forma
 	DDSURFACEDESC2 desc;
 	memset( &desc, 0, sizeof( desc ) );
 	desc.dwSize = sizeof( desc );
-	entry->GetDDPixelFormat( &desc.ddpfPixelFormat );
+	NiDDPixelDesc::GetDDPixelFormat( entry, &desc.ddpfPixelFormat );
 	desc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH | DDSD_PIXELFORMAT;
-	desc.ddsCaps.dwCaps = ( TestFlags( TEXTURE_MANAGER_VIDEO_MEMORY ) ? DDSCAPS_VIDEOMEMORY : DDSCAPS_SYSTEMMEMORY ) | DDSCAPS_TEXTURE;
+	desc.ddsCaps.dwCaps = TestFlags( TEXTURE_MANAGER_VIDEO_MEMORY ) ? DDSCAPS_VIDEOMEMORY : DDSCAPS_SYSTEMMEMORY;
+	desc.ddsCaps.dwCaps |= DDSCAPS_TEXTURE;
 	if ( !entry->palettized ) {
 		desc.ddsCaps.dwCaps |= DDSCAPS_COMPLEX | DDSCAPS_MIPMAP;
 	}
@@ -1554,5 +1715,3 @@ IDirectDrawSurface7 *D3DLRUTextureManager::CreateTestTexture( unsigned int forma
 	}
 	return surface;
 }
-
-

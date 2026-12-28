@@ -18,8 +18,8 @@
 #ifndef __NILOOKATCONTROLLER_H__
 #define __NILOOKATCONTROLLER_H__
 
-#include "NiTimeController.h"
 #include "NiAVObject.h"
+#include "NiTimeController.h"
 #include "NiStreamMacros.h"
 
 // FUNCTION: STBC 0x007a8200 ??_GNiLookAtController@@UAEPAXI@Z @netimmerse/NiLookAtController
@@ -39,7 +39,7 @@ public:
 	public:
 								LinkRecord() { lookAtLinkID = 0; }
 
-		unsigned int			lookAtLinkID;
+		NiAVObject *			lookAtLinkID;
 	};
 
 	// FUNCTION: STBC 0x7A81F0 ?GetRTTI@NiLookAtController@@UBEPBVNiRTTI@@XZ

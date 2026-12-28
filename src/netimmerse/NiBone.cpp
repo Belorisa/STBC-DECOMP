@@ -4,30 +4,27 @@
 #include "NiBone.h"
 #include "NiCloneExtraData.h"
 #include "NiStream.h"
-#include "NiCamera.h"
-#include "renderer/NiRender.h"
-#include "NiScreenPolygon.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f7c20 _$E37
-// FUNCTION: STBC 0x007f7c30 _$E41
-// FUNCTION: STBC 0x007f7c40 _$E45
-// FUNCTION: STBC 0x007f7c70 _$E49
-// FUNCTION: STBC 0x007f7c80 _$E53
-// FUNCTION: STBC 0x007f7c90 _$E75
-// FUNCTION: STBC 0x007f7ca0 _$E80
-// FUNCTION: STBC 0x007f7cb0 _$E84
-// FUNCTION: STBC 0x007f7d00 _$E88
+// FUNCTION: STBC 0x007f7c20 _$E53
+// FUNCTION: STBC 0x007f7c30 _$E57
+// FUNCTION: STBC 0x007f7c40 _$E61
+// FUNCTION: STBC 0x007f7c70 _$E65
+// FUNCTION: STBC 0x007f7c80 _$E69
+// FUNCTION: STBC 0x007f7c90 _$E91
+// FUNCTION: STBC 0x007f7ca0 _$E96
+// FUNCTION: STBC 0x007f7cb0 _$E100
+// FUNCTION: STBC 0x007f7d00 _$E104
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f7c00 _$E224
+// FUNCTION: STBC 0x007f7c00 _$E118
 // FUNCTION: STBC 0x007f7ba0 _$E17
 // FUNCTION: STBC 0x007f7bc0 _$E15
 // FUNCTION: STBC 0x007f7bd0 _$E23
 // FUNCTION: STBC 0x007f7bf0 _$E21
 
-// FUNCTION: STBC 0x007f7280 _$E217
-// FUNCTION: STBC 0x007f72a0 _$E214
+// FUNCTION: STBC 0x007f7280 _$E111
+// FUNCTION: STBC 0x007f72a0 _$E108
 // DATA: STBC 0x9A1E08 ?rtti@NiBone@@2VNiRTTI@@B
 const NiRTTI NiBone::rtti( "NiBone", &NiNode::rtti );
 
@@ -66,10 +63,7 @@ tests the whole register.
 // FUNCTION: STBC 0x7F7490
 int NiBone::IsRootBone() const {
 	NiNode *parentNode = GetParent();
-	if ( parentNode && NiIsExactKindOf( NiBone, parentNode ) ) {
-		return 0;
-	}
-	return 1;
+	return !( parentNode && NiIsExactKindOf( NiBone, parentNode ) );
 }
 
 

@@ -10,19 +10,20 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "Voxelizer.h"
 #include "NiMath.h"
+// retail's registration run has only these engine classes, in this order: no NiMain.h
 #include "NiNode.h"
 #include "NiPlane.h"
 #include "NiTriShape.h"
 #include "NiTriShapeData.h"
+#include "Voxelizer.h"
 #include "NiBinaryVoxelExtraData.h"
+#include "NiLines.h"
 #include "OBBNode.h"
-#include "NiMain.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004b0fa0 _$E427
-// FUNCTION: STBC 0x004b0fc0 _$E426
+// FUNCTION: STBC 0x004b0fa0 _$E187
+// FUNCTION: STBC 0x004b0fc0 _$E186
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004b08c0 _$E32
@@ -35,47 +36,47 @@
 // FUNCTION: STBC 0x004b0930 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004b0e10 _$E52
-// FUNCTION: STBC 0x004b0e20 _$E51
-// FUNCTION: STBC 0x004b0e30 _$E67
-// FUNCTION: STBC 0x004b0e40 _$E66
-// FUNCTION: STBC 0x004b0e50 _$E71
-// FUNCTION: STBC 0x004b0e60 _$E70
-// FUNCTION: STBC 0x004b0e70 _$E75
-// FUNCTION: STBC 0x004b0e80 _$E74
-// FUNCTION: STBC 0x004b0e90 _$E79
-// FUNCTION: STBC 0x004b0ea0 _$E78
-// FUNCTION: STBC 0x004b0eb0 _$E96
-// FUNCTION: STBC 0x004b0ec0 _$E95
-// FUNCTION: STBC 0x004b0ed0 _$E101
-// FUNCTION: STBC 0x004b0ee0 _$E100
-// FUNCTION: STBC 0x004b0ef0 _$E105
-// FUNCTION: STBC 0x004b0f00 _$E104
-// FUNCTION: STBC 0x004b0f30 _$E118
-// FUNCTION: STBC 0x004b0f40 _$E117
-// FUNCTION: STBC 0x004b0fd0 _$E122
-// FUNCTION: STBC 0x004b0fe0 _$E121
-// FUNCTION: STBC 0x004b0ff0 _$E126
-// FUNCTION: STBC 0x004b1000 _$E125
-// FUNCTION: STBC 0x004b1010 _$E133
-// FUNCTION: STBC 0x004b1020 _$E132
-// FUNCTION: STBC 0x004b1030 _$E137
-// FUNCTION: STBC 0x004b1040 _$E136
-// FUNCTION: STBC 0x004b1050 _$E143
-// FUNCTION: STBC 0x004b1060 _$E142
-// FUNCTION: STBC 0x004b1070 _$E61
-// FUNCTION: STBC 0x004b1080 _$E60
-// FUNCTION: STBC 0x004b1090 _$E147
-// FUNCTION: STBC 0x004b10a0 _$E146
-// FUNCTION: STBC 0x004b1280 _$E343
-// FUNCTION: STBC 0x004b1290 _$E342
-// FUNCTION: STBC 0x004b12a0 _$E347
-// FUNCTION: STBC 0x004b12b0 _$E346
+// FUNCTION: STBC 0x004b0e10 _$E68
+// FUNCTION: STBC 0x004b0e20 _$E67
+// FUNCTION: STBC 0x004b0e30 _$E72
+// FUNCTION: STBC 0x004b0e40 _$E71
+// FUNCTION: STBC 0x004b0e50 _$E76
+// FUNCTION: STBC 0x004b0e60 _$E75
+// FUNCTION: STBC 0x004b0e70 _$E80
+// FUNCTION: STBC 0x004b0e80 _$E79
+// FUNCTION: STBC 0x004b0e90 _$E84
+// FUNCTION: STBC 0x004b0ea0 _$E83
+// FUNCTION: STBC 0x004b0eb0 _$E106
+// FUNCTION: STBC 0x004b0ec0 _$E105
+// FUNCTION: STBC 0x004b0ed0 _$E111
+// FUNCTION: STBC 0x004b0ee0 _$E110
+// FUNCTION: STBC 0x004b0ef0 _$E115
+// FUNCTION: STBC 0x004b0f00 _$E114
+// FUNCTION: STBC 0x004b0f30 _$E128
+// FUNCTION: STBC 0x004b0f40 _$E127
+// FUNCTION: STBC 0x004b0fd0 _$E132
+// FUNCTION: STBC 0x004b0fe0 _$E131
+// FUNCTION: STBC 0x004b0ff0 _$E136
+// FUNCTION: STBC 0x004b1000 _$E135
+// FUNCTION: STBC 0x004b1010 _$E143
+// FUNCTION: STBC 0x004b1020 _$E142
+// FUNCTION: STBC 0x004b1030 _$E147
+// FUNCTION: STBC 0x004b1040 _$E146
+// FUNCTION: STBC 0x004b1050 _$E153
+// FUNCTION: STBC 0x004b1060 _$E152
+// FUNCTION: STBC 0x004b1070 _$E157
+// FUNCTION: STBC 0x004b1080 _$E156
+// FUNCTION: STBC 0x004b1090 _$E163
+// FUNCTION: STBC 0x004b10a0 _$E162
+// FUNCTION: STBC 0x004b1280 _$E167
+// FUNCTION: STBC 0x004b1290 _$E166
+// FUNCTION: STBC 0x004b12a0 _$E171
+// FUNCTION: STBC 0x004b12b0 _$E170
 
 char *BinaryVoxelizer::fileName;
 FILE *BinaryVoxelizer::debugFile;
 
-// a corner this close to a splitting plane lies on it
+// a corner this close to a splitting plane lies on it (name invented)
 // DATA: STBC 0x0088c5b4
 static const float SPLIT_EPSILON = 0.002f;
 
@@ -327,7 +328,7 @@ both sides is split where it crosses, and each half is tried on its side.
 ================
 */
 // FUNCTION: STBC 0x004acf00
-// PARKED: inline: the one-child crossing's three NiPoint3 constructors (end - start, start - origin, + start) are out of line in retail and inline here: about 200 more budget units before it give that (an invented helper for the pair of recursions with its result in a reference parameter reaches 94.5, not kept: it reads worse and one constructor still disagrees)
+// PARKED: inline: the one-child crossing's three NiPoint3 constructors (end - start, start - origin, + start) are out of line in retail and inline here: 211 to 233 more budget units before it give that; the order of its two dots' products (y, z, x at 0x4AD246) is a second difference, which probably (a reading of the allocator, not proven) means the original's text expanded more here; nothing in the bytes shows what
 bool BinaryVoxelizer::VoxelBspNode::IsSegmentInside( const NiPoint3 &start, const NiPoint3 &end, NiPlane *planes ) {
 	bool inside = false;
 	NiPlane &splitter = planes[plane];
@@ -460,7 +461,6 @@ bool BinaryVoxelizer::InsideData::operator==( const InsideData &row ) {
 	InsideData::InsideChunk *other = row.head;
 	int i;
 	int j;
-	// MATCH-PENDING: R17, exact only with the block count in a named local, as the class's other functions have it: only the register choice shows it here
 	int blocks = count / 8;
 	for ( i = 0; i < blocks; i++ ) {
 		for ( j = 0; j < 16; j++ ) {
@@ -1610,6 +1610,20 @@ plain member read gives integer moves.
 
 /*
 ================
+CROSS_LOW, CROSS_HIGH
+
+How far along the edge between two corners it crosses a bound, from 0 at
+from to 1 at to: CROSS_LOW for a lower bound, CROSS_HIGH for an upper one.
+Macros and names invented, in EXTEND_RANGE's manner: each negates one half
+of the quotient as retail does (0x4AF9D0, 0x4B050A), and only the numbers
+the compiler gives its temporaries show the parentheses.
+================
+*/
+#define CROSS_LOW( from, to, limit )	( ( 0.0f - ( ( from ) - ( limit ) ) ) / ( ( to ) - ( from ) ) )
+#define CROSS_HIGH( from, to, limit )	( ( ( from ) - ( limit ) ) / ( 0.0f - ( ( to ) - ( from ) ) ) )
+
+/*
+================
 BinaryVoxelizer::Build
 
 Slices one row of cells, the one at rowY and rowZ: the model's
@@ -1626,8 +1640,8 @@ pointer give the same code here and in the one caller (0x450580).
 ================
 */
 // FUNCTION: STBC 0x004af4f0
-// PARKED: register: calls, branches, inline set, frame and callee-saved registers are retail's; left are symbol numbers (the last x crossing multiplies t by each part, 0x4B0536, as when the parts' numbers wrap at 2048: 87 more symbols than ours; the first x pass's address order) and six small schedules (0x4AF8C9, 0x4AFAC1, 0x4AFC35, 0x4AFD84, 0x4B07B4, 0x4B0831)
 bool BinaryVoxelizer::Build( float &progress ) {
+	// MATCH-PENDING: R17, CROSS_LOW and CROSS_HIGH are invented; only the operand orders (0x4B0536, 0x4B02D9, 0x4AFF33), DecRefCount's inlining (0x4AFFFD) and the schedule (0x4B07B4, 0x4B0831) show their parentheses, the previous corner written out in each crossing, the corner arrays' place in the inner blocks (0x4AF8C9) and the sum with the box's center second
 	if ( state == 0 || state == 3 ) {
 		SetUp();
 		state = 1;
@@ -1659,8 +1673,6 @@ bool BinaryVoxelizer::Build( float &progress ) {
 
 		// the triangles clipped to the box, in the model's frame
 		ClipPoly *polygons = new ClipPoly[triangleCount];
-		NiPoint3 corners[9];
-		NiPoint3 clipped[9];
 		for ( l = 0; l < listCount; l++ ) {
 			int doubleSided = 0;
 			TriCollection *list = lists.GetAt( l );
@@ -1669,6 +1681,8 @@ bool BinaryVoxelizer::Build( float &progress ) {
 			NiPoint3 *vertices = shape->GetWorldVertices();
 			unsigned short *triList = shape->GetShapeData()->GetTriList();
 			for ( int triangle = 0; triangle < count; triangle++ ) {
+				NiPoint3 corners[9];
+				NiPoint3 clipped[9];
 				unsigned short corner = list->triangles[triangle] * 3;
 				corners[0] = vertices[triList[corner++]];
 				corners[1] = vertices[triList[corner++]];
@@ -1717,15 +1731,15 @@ bool BinaryVoxelizer::Build( float &progress ) {
 							if ( last.y >= low ) {
 								clipped[cornerCount++] = corners[i];
 							} else {
-								t = ( 0.0f - ( last.y - low ) ) / ( corners[i].y - last.y );
-								clipped[cornerCount++] = ( corners[i] - last ) * t + last;
+								t = CROSS_LOW( last.y, corners[i].y, low );
+								clipped[cornerCount++] = ( corners[i] - corners[prev] ) * t + corners[prev];
 								clipped[cornerCount++] = corners[i];
 							}
 						} else {
 							NiPoint3 &last = corners[prev];
 							if ( last.y >= low ) {
-								t = ( 0.0f - ( last.y - low ) ) / ( corners[i].y - last.y );
-								clipped[cornerCount++] = ( corners[i] - last ) * t + last;
+								t = CROSS_LOW( last.y, corners[i].y, low );
+								clipped[cornerCount++] = ( corners[i] - corners[prev] ) * t + corners[prev];
 							}
 						}
 					}
@@ -1737,15 +1751,15 @@ bool BinaryVoxelizer::Build( float &progress ) {
 							if ( last.y <= half ) {
 								corners[cornerCount++] = clipped[i];
 							} else {
-								t = ( last.y - half ) / ( 0.0f - ( clipped[i].y - last.y ) );
-								corners[cornerCount++] = ( clipped[i] - last ) * t + last;
+								t = CROSS_HIGH( last.y, clipped[i].y, half );
+								corners[cornerCount++] = ( clipped[i] - clipped[prev] ) * t + clipped[prev];
 								corners[cornerCount++] = clipped[i];
 							}
 						} else {
 							NiPoint3 &last = clipped[prev];
 							if ( last.y <= half ) {
-								t = ( last.y - half ) / ( 0.0f - ( clipped[i].y - last.y ) );
-								corners[cornerCount++] = ( clipped[i] - last ) * t + last;
+								t = CROSS_HIGH( last.y, clipped[i].y, half );
+								corners[cornerCount++] = ( clipped[i] - clipped[prev] ) * t + clipped[prev];
 							}
 						}
 					}
@@ -1757,15 +1771,15 @@ bool BinaryVoxelizer::Build( float &progress ) {
 							if ( last.z >= low ) {
 								clipped[cornerCount++] = corners[i];
 							} else {
-								t = ( 0.0f - ( last.z - low ) ) / ( corners[i].z - last.z );
-								clipped[cornerCount++] = ( corners[i] - last ) * t + last;
+								t = CROSS_LOW( last.z, corners[i].z, low );
+								clipped[cornerCount++] = ( corners[i] - corners[prev] ) * t + corners[prev];
 								clipped[cornerCount++] = corners[i];
 							}
 						} else {
 							NiPoint3 &last = corners[prev];
 							if ( last.z >= low ) {
-								t = ( 0.0f - ( last.z - low ) ) / ( corners[i].z - last.z );
-								clipped[cornerCount++] = ( corners[i] - last ) * t + last;
+								t = CROSS_LOW( last.z, corners[i].z, low );
+								clipped[cornerCount++] = ( corners[i] - corners[prev] ) * t + corners[prev];
 							}
 						}
 					}
@@ -1777,15 +1791,15 @@ bool BinaryVoxelizer::Build( float &progress ) {
 							if ( last.z <= half ) {
 								corners[cornerCount++] = clipped[i];
 							} else {
-								t = ( last.z - half ) / ( 0.0f - ( clipped[i].z - last.z ) );
-								corners[cornerCount++] = ( clipped[i] - last ) * t + last;
+								t = CROSS_HIGH( last.z, clipped[i].z, half );
+								corners[cornerCount++] = ( clipped[i] - clipped[prev] ) * t + clipped[prev];
 								corners[cornerCount++] = clipped[i];
 							}
 						} else {
 							NiPoint3 &last = clipped[prev];
 							if ( last.z <= half ) {
-								t = ( last.z - half ) / ( 0.0f - ( clipped[i].z - last.z ) );
-								corners[cornerCount++] = ( clipped[i] - last ) * t + last;
+								t = CROSS_HIGH( last.z, clipped[i].z, half );
+								corners[cornerCount++] = ( clipped[i] - clipped[prev] ) * t + clipped[prev];
 							}
 						}
 					}
@@ -1794,7 +1808,7 @@ bool BinaryVoxelizer::Build( float &progress ) {
 						polygons[polygon].maxX = -NI_INFINITY;
 						polygons[polygon].count = cornerCount;
 						for ( int c = 0; c < cornerCount; c++ ) {
-							polygons[polygon].corners[c] = box.center + corners[c];
+							polygons[polygon].corners[c] = corners[c] + box.center;
 							EXTEND_RANGE( polygons[polygon].corners[c].x, polygons[polygon].minX, polygons[polygon].maxX )
 						}
 						polygon++;
@@ -1848,6 +1862,8 @@ bool BinaryVoxelizer::Build( float &progress ) {
 				int cellCount = 0;
 				for ( int k = polygon; k < next; k++ ) {
 					if ( polygons[k].minX < cellMax && polygons[k].maxX > cellMin ) {
+						NiPoint3 corners[9];
+						NiPoint3 clipped[9];
 						NiPoint3 *polygonCorners = polygons[k].corners;
 						int count = polygons[k].count;
 						float t;
@@ -1856,31 +1872,39 @@ bool BinaryVoxelizer::Build( float &progress ) {
 						int clippedCount = 0;
 						for ( i = 0, prev = count - 1; i < count; prev = i, i++ ) {
 							if ( polygonCorners[i].x >= cellMin ) {
-								if ( polygonCorners[prev].x >= cellMin ) {
+								NiPoint3 &last = polygonCorners[prev];
+								if ( last.x >= cellMin ) {
 									clipped[clippedCount++] = polygonCorners[i];
 								} else {
-									t = ( 0.0f - ( polygonCorners[prev].x - cellMin ) ) / ( polygonCorners[i].x - polygonCorners[prev].x );
+									t = CROSS_LOW( last.x, polygonCorners[i].x, cellMin );
 									clipped[clippedCount++] = ( polygonCorners[i] - polygonCorners[prev] ) * t + polygonCorners[prev];
 									clipped[clippedCount++] = polygonCorners[i];
 								}
-							} else if ( polygonCorners[prev].x >= cellMin ) {
-								t = ( 0.0f - ( polygonCorners[prev].x - cellMin ) ) / ( polygonCorners[i].x - polygonCorners[prev].x );
-								clipped[clippedCount++] = ( polygonCorners[i] - polygonCorners[prev] ) * t + polygonCorners[prev];
+							} else {
+								NiPoint3 &last = polygonCorners[prev];
+								if ( last.x >= cellMin ) {
+									t = CROSS_LOW( last.x, polygonCorners[i].x, cellMin );
+									clipped[clippedCount++] = ( polygonCorners[i] - polygonCorners[prev] ) * t + polygonCorners[prev];
+								}
 							}
 						}
 						int cornerCount = 0;
 						for ( i = 0, prev = clippedCount - 1; i < clippedCount; prev = i, i++ ) {
 							if ( clipped[i].x <= cellMax ) {
-								if ( clipped[prev].x <= cellMax ) {
+								NiPoint3 &last = clipped[prev];
+								if ( last.x <= cellMax ) {
 									corners[cornerCount++] = clipped[i];
 								} else {
-									t = ( clipped[prev].x - cellMax ) / ( 0.0f - ( clipped[i].x - clipped[prev].x ) );
+									t = CROSS_HIGH( last.x, clipped[i].x, cellMax );
 									corners[cornerCount++] = ( clipped[i] - clipped[prev] ) * t + clipped[prev];
 									corners[cornerCount++] = clipped[i];
 								}
-							} else if ( clipped[prev].x <= cellMax ) {
-								t = ( clipped[prev].x - cellMax ) / ( 0.0f - ( clipped[i].x - clipped[prev].x ) );
-								corners[cornerCount++] = ( clipped[i] - clipped[prev] ) * t + clipped[prev];
+							} else {
+								NiPoint3 &last = clipped[prev];
+								if ( last.x <= cellMax ) {
+									t = CROSS_HIGH( last.x, clipped[i].x, cellMax );
+									corners[cornerCount++] = ( clipped[i] - clipped[prev] ) * t + clipped[prev];
+								}
 							}
 						}
 						cellPolygons[cellCount].count = cornerCount;
@@ -1977,10 +2001,9 @@ void BinaryVoxelizer::Finalize() {
 	char *block = new char[size];
 	voxelData->block = block;
 	voxelData->blockSize = size;
-	// MATCH-PENDING: R17, exact only with the references' size in a named local ahead of the store: only the order of the instructions shows it
-	int refsSize = cellsZ * sizeof( NiBinaryVoxelData::Dim3 );
+	size = cellsZ * sizeof( NiBinaryVoxelData::Dim3 );
 	voxelData->sliceRefs = (NiBinaryVoxelData::Dim3 *)block;
-	block += refsSize;
+	block += size;
 	voxelData->slices = (NiBinaryVoxelData::Slice *)block;
 	voxelData->rows = block + sliceSize;
 	voxelData->surfaceRows = block + sliceSize + solidRowSize;
@@ -2062,7 +2085,7 @@ after.
 */
 // FUNCTION: STBC 0x004b0cf0
 int BinaryVoxelizer::GetDataSizes( unsigned int &sliceSize, unsigned int &solidRowSize, unsigned int &surfaceRowSize ) const {
-	// MATCH-PENDING: R17, exact only with the references' size in a local taken before the loops, as Finalize names it: only the sum's order (the separate lea at 0x4B0DCF) and the registers show it
+	// MATCH-PENDING: R17, exact only with the references' size in a local taken before the loops: only the sum's order (the separate lea at 0x4B0DCF) and the registers show it
 	unsigned int count = cellsZ;
 	sliceSize = 0;
 	solidRowSize = 0;

@@ -9,8 +9,8 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x00790b10 _$E102
-// FUNCTION: STBC 0x00790b30 _$E101
+// FUNCTION: STBC 0x00790b10 _$E118
+// FUNCTION: STBC 0x00790b30 _$E117
 // FUNCTION: STBC 0x00790a90 _$E17
 // FUNCTION: STBC 0x00790aa0 _$E14
 // FUNCTION: STBC 0x00790ab0 _$E16
@@ -21,29 +21,29 @@
 // FUNCTION: STBC 0x00790b00 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00790b40 _$E37
-// FUNCTION: STBC 0x00790b50 _$E36
-// FUNCTION: STBC 0x00790b60 _$E41
-// FUNCTION: STBC 0x00790b70 _$E40
-// FUNCTION: STBC 0x00790b80 _$E45
-// FUNCTION: STBC 0x00790b90 _$E44
-// FUNCTION: STBC 0x00790ba0 _$E49
-// FUNCTION: STBC 0x00790bb0 _$E48
-// FUNCTION: STBC 0x00790bc0 _$E53
-// FUNCTION: STBC 0x00790bd0 _$E52
-// FUNCTION: STBC 0x00790be0 _$E75
-// FUNCTION: STBC 0x00790bf0 _$E74
-// FUNCTION: STBC 0x00790c20 _$E85
-// FUNCTION: STBC 0x00790c30 _$E84
-// FUNCTION: STBC 0x00790c70 _$E89
-// FUNCTION: STBC 0x00790c80 _$E88
-// FUNCTION: STBC 0x00790c00 _$E79
-// FUNCTION: STBC 0x00790c10 _$E78
+// FUNCTION: STBC 0x00790b40 _$E53
+// FUNCTION: STBC 0x00790b50 _$E52
+// FUNCTION: STBC 0x00790b60 _$E57
+// FUNCTION: STBC 0x00790b70 _$E56
+// FUNCTION: STBC 0x00790b80 _$E61
+// FUNCTION: STBC 0x00790b90 _$E60
+// FUNCTION: STBC 0x00790ba0 _$E65
+// FUNCTION: STBC 0x00790bb0 _$E64
+// FUNCTION: STBC 0x00790bc0 _$E69
+// FUNCTION: STBC 0x00790bd0 _$E68
+// FUNCTION: STBC 0x00790be0 _$E91
+// FUNCTION: STBC 0x00790bf0 _$E90
+// FUNCTION: STBC 0x00790c20 _$E101
+// FUNCTION: STBC 0x00790c30 _$E100
+// FUNCTION: STBC 0x00790c70 _$E105
+// FUNCTION: STBC 0x00790c80 _$E104
+// FUNCTION: STBC 0x00790c00 _$E95
+// FUNCTION: STBC 0x00790c10 _$E94
 
-// FUNCTION: STBC 0x0078f1d0 _$E95
-// FUNCTION: STBC 0x0078f1e0 _$E91
-// FUNCTION: STBC 0x0078f200 _$E94
-// FUNCTION: STBC 0x0078f210 _$E92
+// FUNCTION: STBC 0x0078f1d0 _$E111
+// FUNCTION: STBC 0x0078f1e0 _$E107
+// FUNCTION: STBC 0x0078f200 _$E110
+// FUNCTION: STBC 0x0078f210 _$E108
 // DATA: STBC 0x99FDF4 ?rtti@NiSource@@2VNiRTTI@@B
 const NiRTTI NiSource::rtti( "NiSource", &NiAVObject::rtti );
 
@@ -650,8 +650,8 @@ void NiSource::Update() {
 		return;
 	}
 
-	NiPoint3 position = worldTranslate;
-	NiPoint3 velocity = worldVelocity;
+	NiPoint3 position = GetWorldTranslate();
+	NiPoint3 velocity = GetWorldVelocity();
 	// Miles wants metres per millisecond, and its z axis points the other way
 	// (the statements are Gamebryo 1.2.2's NiMilesListener/NiMilesSource::Update)
 	float unitsPerMeter = NiSoundSystem::GetSoundSystem()->GetUnitsPerMeter();
@@ -664,8 +664,8 @@ void NiSource::Update() {
 	AIL_set_3D_velocity_vector( handle, velocity.x, velocity.y, velocity.z );
 
 	if ( GetBit( CONE_POS ) ) {
-		NiPoint3 dir = worldRotate * direction;
-		NiPoint3 upDir = worldRotate * up;
+		NiPoint3 dir = GetWorldRotate() * direction;
+		NiPoint3 upDir = GetWorldRotate() * up;
 		dir.z *= -1.0;
 		upDir.z *= -1.0;
 		AIL_set_3D_orientation( handle, dir.x, dir.y, dir.z, upDir.x, upDir.y, upDir.z );
@@ -760,13 +760,14 @@ NiSource::GetSourcePosition
 */
 // FUNCTION: STBC 0x790200
 NiPoint3 NiSource::GetSourcePosition() {
-	if ( handle && type == TYPE_3D ) {
-		NiPoint3 position;
-		AIL_3D_position( handle, &position.x, &position.y, &position.z );
-		position.z *= -1.0;
-		return position;
+	if ( !handle || type != TYPE_3D ) {
+		return NiPoint3::ZERO;
 	}
-	return NiPoint3::ZERO;
+
+	NiPoint3 position;
+	AIL_3D_position( handle, &position.x, &position.y, &position.z );
+	position.z *= -1.0;
+	return position;
 }
 
 /*
@@ -776,11 +777,13 @@ NiSource::GetSourceOrientation
 */
 // FUNCTION: STBC 0x790280
 void NiSource::GetSourceOrientation( NiPoint3 &dir, NiPoint3 &upDir ) {
-	if ( handle && type == TYPE_3D ) {
-		AIL_3D_orientation( handle, &dir.x, &dir.y, &dir.z, &upDir.x, &upDir.y, &upDir.z );
-		dir.z *= -1.0;
-		upDir.z *= -1.0;
+	if ( !handle || type != TYPE_3D ) {
+		return;
 	}
+
+	AIL_3D_orientation( handle, &dir.x, &dir.y, &dir.z, &upDir.x, &upDir.y, &upDir.z );
+	dir.z *= -1.0;
+	upDir.z *= -1.0;
 }
 
 /*
@@ -790,15 +793,16 @@ NiSource::GetSourceVelocity
 */
 // FUNCTION: STBC 0x7902E0
 NiPoint3 NiSource::GetSourceVelocity() {
-	if ( handle && type == TYPE_3D ) {
-		NiPoint3 velocity;
-		AIL_3D_velocity( handle, &velocity.x, &velocity.y, &velocity.z );
-		float scale = NiSoundSystem::GetSoundSystem()->GetUnitsPerMeter() * 1000.0f;
-		velocity = velocity * scale;
-		velocity.z = -velocity.z;
-		return velocity;
+	if ( !handle || type != TYPE_3D ) {
+		return NiPoint3::ZERO;
 	}
-	return NiPoint3::ZERO;
+
+	NiPoint3 velocity;
+	AIL_3D_velocity( handle, &velocity.x, &velocity.y, &velocity.z );
+	float scale = NiSoundSystem::GetSoundSystem()->GetUnitsPerMeter() * 1000.0f;
+	velocity = velocity * scale;
+	velocity.z = -velocity.z;
+	return velocity;
 }
 
 /*

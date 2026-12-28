@@ -66,10 +66,6 @@ public:
 	unsigned int			GetChangeStamp() const { return changeStamp; }
 
 protected:
-	// moves the tree's boxes into world space if the transform changed
-	// since they were last moved
-	void					UpdateTree();
-
 	float					deltaTime;			// the time step the velocity moves over
 	NiOBBNode *				tree;				// owned
 	bool					transformChanged;	// the tree's boxes lag the transform

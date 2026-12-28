@@ -7,23 +7,13 @@
 #include "D3DVBManager.h"
 #include "NiGeometryData.h"
 #include "NiPoint3.h"
-#include "NiAVObject.h"
-#include "NiAccumulator.h"
-#include "NiDynamicEffect.h"
-#include "NiExtraData.h"
-#include "renderer/NiImage.h"
-#include "NiObjectNET.h"
-#include "NiProperty.h"
-#include "NiRawImageData.h"
-#include "renderer/NiRender.h"
-#include "NiTimeController.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007cbe40 _$E48
-// FUNCTION: STBC 0x007cbe50 _$E56
+// FUNCTION: STBC 0x007cbe40 _$E64
+// FUNCTION: STBC 0x007cbe50 _$E72
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007cbdc0 _$E206
+// FUNCTION: STBC 0x007cbdc0 _$E79
 // FUNCTION: STBC 0x007cbde0 _$E17
 // FUNCTION: STBC 0x007cbe00 _$E15
 // FUNCTION: STBC 0x007cbe10 _$E23
@@ -39,6 +29,7 @@ gets its buffers in system memory.
 */
 // FUNCTION: STBC 0x7CB2C0
 D3DVBManager::D3DVBManager( IDirect3D7 *direct3D_, IDirect3DDevice7 *device_, bool softwareVertices ) {
+	assert( direct3D_ );
 	direct3D = direct3D_;
 	direct3D->AddRef();
 	device = device_;
@@ -71,18 +62,10 @@ D3DVBManager::~D3DVBManager() {
 	while ( entries.GetCount() ) {
 		NiTMapIterator pos = entries.GetFirstPos();
 		unsigned int fvf;
-		D3DVBManager::ManagerItem *entry;
+		D3DVBManager::ManagerItem *entry = NULL;
 		entries.GetNext( pos, fvf, entry );
 		if ( entry ) {
 			entries.RemoveAt( fvf );
-			if ( entry->vertexBuffers[0] ) {
-				entry->vertexBuffers[0]->Release();
-				entry->vertexBuffers[0] = NULL;
-			}
-			if ( entry->vertexBuffers[1] ) {
-				entry->vertexBuffers[1]->Release();
-				entry->vertexBuffers[1] = NULL;
-			}
 			delete entry;
 		}
 	}
@@ -174,10 +157,9 @@ IDirect3DVertexBuffer7 *D3DVBManager::PackScreenPolyVB( unsigned short vertexCou
 	unsigned char *vertex = bits + positionOffset;
 	for ( i = 0; i < vertexCount; i++, vertex += stride, vertices++ ) {
 		float depth = depthRange * vertices->z + nearDistance;
-		NiPoint3 *position = (NiPoint3 *)vertex;
-		position->x = depth * vertices->x;
-		position->y = depth * vertices->y;
-		position->z = depth;
+		( (NiPoint3 *)vertex )->x = depth * vertices->x;
+		( (NiPoint3 *)vertex )->y = depth * vertices->y;
+		( (NiPoint3 *)vertex )->z = depth;
 	}
 	if ( colors ) {
 		vertex = bits + colorOffset;
@@ -261,55 +243,53 @@ IDirect3DVertexBuffer7 *D3DVBManager::PackUntransformedVB( NiGeometryData *data,
 		desc.dwCaps = capabilities;
 		desc.dwFVF = fvf;
 		desc.dwNumVertices = vertexCount;
-		if ( direct3D->CreateVertexBuffer( &desc, &vertexBuffer, 0 ) != D3D_OK ) {
+		HRESULT result = direct3D->CreateVertexBuffer( &desc, &vertexBuffer, 0 );	// (name invented)
+		if ( result != D3D_OK ) {
 			return NULL;
 		}
 	}
 
 	unsigned char *bits = NULL;
-	if ( !vertexBuffer ) {
-		return NULL;
-	}
-	if ( vertexBuffer->Lock( DDLOCK_WAIT | DDLOCK_WRITEONLY | DDLOCK_DISCARDCONTENTS, (void **)&bits, NULL ) == D3D_OK ) {
-		unsigned int i;
-		unsigned char *vertex = bits + positionOffset;
-		for ( i = 0; i < vertexCount; i++, vertex += stride, vertices++ ) {
-			memcpy( vertex, vertices, sizeof( NiPoint3 ) );
-		}
-		if ( normals ) {
-			vertex = bits + normalOffset;
-			for ( i = 0; i < vertexCount; i++, vertex += stride, normals++ ) {
-				memcpy( vertex, normals, sizeof( NiPoint3 ) );
-			}
-		}
-		if ( colors ) {
-			vertex = bits + colorOffset;
-			for ( i = 0; i < vertexCount; i++, vertex += stride, colors++ ) {
-				*(D3DCOLOR *)vertex = ( FloatToInt( colors->a * 255.0f ) << 24 ) | ( FloatToInt( colors->r * 255.0f ) << 16 )
-					| ( FloatToInt( colors->g * 255.0f ) << 8 ) | FloatToInt( colors->b * 255.0f );
-			}
-		}
-		for ( unsigned int set = 0; set < textureSets; set++ ) {
-			vertex = bits + textureOffset + set * 2 * sizeof( float );
-			NiPoint2 *textures = data->GetTextureSet( set );
-			for ( i = 0; i < vertexCount; i++, vertex += stride, textures++ ) {
-				memcpy( vertex, textures, sizeof( NiPoint2 ) );
-			}
-		}
-
-		if ( vertexBuffer->Unlock() == D3D_OK ) {
-			return vertexBuffer;
-		}
-		if ( vertexBuffer != reuse ) {
+	if ( !vertexBuffer || vertexBuffer->Lock( DDLOCK_WAIT | DDLOCK_WRITEONLY | DDLOCK_DISCARDCONTENTS, (void **)&bits, NULL ) != D3D_OK ) {
+		if ( vertexBuffer && vertexBuffer != reuse ) {
 			vertexBuffer->Release();
 		}
 		return NULL;
 	}
 
-	if ( vertexBuffer && vertexBuffer != reuse ) {
-		vertexBuffer->Release();
+	unsigned int i;
+	unsigned char *vertex = bits + positionOffset;
+	for ( i = 0; i < vertexCount; i++, vertex += stride, vertices++ ) {
+		memcpy( vertex, vertices, sizeof( NiPoint3 ) );
 	}
-	return NULL;
+	if ( normals ) {
+		vertex = bits + normalOffset;
+		for ( i = 0; i < vertexCount; i++, vertex += stride, normals++ ) {
+			memcpy( vertex, normals, sizeof( NiPoint3 ) );
+		}
+	}
+	if ( colors ) {
+		vertex = bits + colorOffset;
+		for ( i = 0; i < vertexCount; i++, vertex += stride, colors++ ) {
+			*(D3DCOLOR *)vertex = ( FloatToInt( colors->a * 255.0f ) << 24 ) | ( FloatToInt( colors->r * 255.0f ) << 16 )
+				| ( FloatToInt( colors->g * 255.0f ) << 8 ) | FloatToInt( colors->b * 255.0f );
+		}
+	}
+	for ( unsigned int set = 0; set < textureSets; set++ ) {
+		vertex = bits + textureOffset + set * 2 * sizeof( float );
+		NiPoint2 *textures = data->GetTextureSet( set );
+		for ( i = 0; i < vertexCount; i++, vertex += stride, textures++ ) {
+			memcpy( vertex, textures, sizeof( NiPoint2 ) );
+		}
+	}
+
+	if ( vertexBuffer->Unlock() != D3D_OK ) {
+		if ( vertexBuffer != reuse ) {
+			vertexBuffer->Release();
+		}
+		return NULL;
+	}
+	return vertexBuffer;
 }
 
 /*
@@ -322,7 +302,11 @@ unsigned short *D3DVBManager::ResizeTempLineConnectivity( unsigned int count ) {
 	if ( count >= lineConnectivitySize ) {
 		delete [] lineConnectivity;
 		lineConnectivity = new unsigned short[count];
-		lineConnectivitySize = lineConnectivity ? count : 0;
+		if ( lineConnectivity ) {
+			lineConnectivitySize = count;
+		} else {
+			lineConnectivitySize = 0;
+		}
 	}
 	return lineConnectivity;
 }

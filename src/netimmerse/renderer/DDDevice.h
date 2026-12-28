@@ -96,6 +96,8 @@ public:
 	// DDDeviceObject::Create's debug copy)
 	GUID *					GetDriverGuid() const { return driverGuid; }
 	unsigned int			GetFlags() const { return flags; }
+	// (name invented; AnimOnly.exe 0x51C440)
+	NiTList<DisplayMode *> *	GetDisplayModes() const { return modes; }
 
 	char *					name;			// "%s on %s": the Direct3D device on the driver
 	bool					windowed;		// the primary driver, and it can render into a window
@@ -222,8 +224,7 @@ inline Ni3DDeviceDesc &Ni3DDeviceDesc::operator=( const Ni3DDeviceDesc &device )
 ================
 Ni3DDeviceDesc::~Ni3DDeviceDesc
 
-The modes are deleted twice over: the second pass finds the list empty
-(an original quirk).
+Frees what the constructors allocated.
 ================
 */
 // FUNCTION: STBC 0x462A90 ??_GNi3DDeviceDesc@@UAEPAXI@Z
@@ -236,7 +237,7 @@ inline Ni3DDeviceDesc::~Ni3DDeviceDesc() {
 	while ( !modes->IsEmpty() ) {
 		delete modes->RemoveHead();
 	}
-	if ( modes ) {
+	if ( modes ) {	// BUG: redundant: repeats the loop above, which emptied the list and would have crashed without one
 		while ( !modes->IsEmpty() ) {
 			delete modes->RemoveHead();
 		}
@@ -272,7 +273,12 @@ public:
 
 	// a frame buffer's reference; the last one released deletes the object
 	void					IncRefCount() { refCount++; }
-	void					DecRefCount() { if ( --refCount == 0 ) delete this; }
+	void					DecRefCount() {
+								assert( refCount > 0 );
+								if ( --refCount == 0 ) {
+									delete this;
+								}
+							}
 
 	// the total and free texture memory (name invented)
 	bool					GetTextureMemory( unsigned int *total, unsigned int *free ) const;

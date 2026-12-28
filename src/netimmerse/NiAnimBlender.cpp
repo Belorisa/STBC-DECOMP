@@ -16,46 +16,46 @@
 #include "NiTextKeyExtraData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0079b620 _$E37
-// FUNCTION: STBC 0x0079b630 _$E36
-// FUNCTION: STBC 0x0079b640 _$E41
-// FUNCTION: STBC 0x0079b650 _$E40
-// FUNCTION: STBC 0x0079b660 _$E92
-// FUNCTION: STBC 0x0079b670 _$E91
-// FUNCTION: STBC 0x0079b680 _$E96
-// FUNCTION: STBC 0x0079b690 _$E95
-// FUNCTION: STBC 0x0079b6a0 _$E100
-// FUNCTION: STBC 0x0079b6b0 _$E99
-// FUNCTION: STBC 0x0079b6c0 _$E115
-// FUNCTION: STBC 0x0079b6d0 _$E114
-// FUNCTION: STBC 0x0079b6e0 _$E135
-// FUNCTION: STBC 0x0079b6f0 _$E134
-// FUNCTION: STBC 0x0079b700 _$E139
-// FUNCTION: STBC 0x0079b710 _$E138
-// FUNCTION: STBC 0x0079b720 _$E80
-// FUNCTION: STBC 0x0079b730 _$E79
-// FUNCTION: STBC 0x0079b740 _$E60
-// FUNCTION: STBC 0x0079b750 _$E59
-// FUNCTION: STBC 0x0079b760 _$E69
-// FUNCTION: STBC 0x0079b770 _$E68
-// FUNCTION: STBC 0x0079b780 _$E84
-// FUNCTION: STBC 0x0079b790 _$E83
-// FUNCTION: STBC 0x0079b7a0 _$E88
-// FUNCTION: STBC 0x0079b7b0 _$E87
-// FUNCTION: STBC 0x0079b7f0 _$E123
-// FUNCTION: STBC 0x0079b800 _$E122
-// FUNCTION: STBC 0x0079b810 _$E126
-// FUNCTION: STBC 0x0079b820 _$E125
-// FUNCTION: STBC 0x0079b830 _$E130
-// FUNCTION: STBC 0x0079b840 _$E129
-// FUNCTION: STBC 0x0079b850 _$E143
-// FUNCTION: STBC 0x0079b860 _$E142
-// FUNCTION: STBC 0x0079b8d0 _$E119
-// FUNCTION: STBC 0x0079b8e0 _$E118
+// FUNCTION: STBC 0x0079b620 _$E53
+// FUNCTION: STBC 0x0079b630 _$E52
+// FUNCTION: STBC 0x0079b640 _$E57
+// FUNCTION: STBC 0x0079b650 _$E56
+// FUNCTION: STBC 0x0079b660 _$E61
+// FUNCTION: STBC 0x0079b670 _$E60
+// FUNCTION: STBC 0x0079b680 _$E65
+// FUNCTION: STBC 0x0079b690 _$E64
+// FUNCTION: STBC 0x0079b6a0 _$E69
+// FUNCTION: STBC 0x0079b6b0 _$E68
+// FUNCTION: STBC 0x0079b6c0 _$E91
+// FUNCTION: STBC 0x0079b6d0 _$E90
+// FUNCTION: STBC 0x0079b6e0 _$E96
+// FUNCTION: STBC 0x0079b6f0 _$E95
+// FUNCTION: STBC 0x0079b700 _$E100
+// FUNCTION: STBC 0x0079b710 _$E99
+// FUNCTION: STBC 0x0079b720 _$E109
+// FUNCTION: STBC 0x0079b730 _$E108
+// FUNCTION: STBC 0x0079b740 _$E123
+// FUNCTION: STBC 0x0079b750 _$E122
+// FUNCTION: STBC 0x0079b760 _$E132
+// FUNCTION: STBC 0x0079b770 _$E131
+// FUNCTION: STBC 0x0079b780 _$E136
+// FUNCTION: STBC 0x0079b790 _$E135
+// FUNCTION: STBC 0x0079b7a0 _$E140
+// FUNCTION: STBC 0x0079b7b0 _$E139
+// FUNCTION: STBC 0x0079b7f0 _$E143
+// FUNCTION: STBC 0x0079b800 _$E142
+// FUNCTION: STBC 0x0079b810 _$E146
+// FUNCTION: STBC 0x0079b820 _$E145
+// FUNCTION: STBC 0x0079b830 _$E150
+// FUNCTION: STBC 0x0079b840 _$E149
+// FUNCTION: STBC 0x0079b850 _$E154
+// FUNCTION: STBC 0x0079b860 _$E153
+// FUNCTION: STBC 0x0079b8d0 _$E158
+// FUNCTION: STBC 0x0079b8e0 _$E157
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0079b7c0 _$E171
-// FUNCTION: STBC 0x0079b7e0 _$E170
+// FUNCTION: STBC 0x0079b7c0 _$E187
+// FUNCTION: STBC 0x0079b7e0 _$E186
 // FUNCTION: STBC 0x0079b280 _$E17
 // FUNCTION: STBC 0x0079b290 _$E14
 // FUNCTION: STBC 0x0079b2a0 _$E16
@@ -65,10 +65,10 @@
 // FUNCTION: STBC 0x0079b2e0 _$E22
 // FUNCTION: STBC 0x0079b2f0 _$E21
 
-// FUNCTION: STBC 0x00797600 _$E149
-// FUNCTION: STBC 0x00797610 _$E145
-// FUNCTION: STBC 0x00797630 _$E148
-// FUNCTION: STBC 0x00797640 _$E146
+// FUNCTION: STBC 0x00797600 _$E165
+// FUNCTION: STBC 0x00797610 _$E161
+// FUNCTION: STBC 0x00797630 _$E164
+// FUNCTION: STBC 0x00797640 _$E162
 // DATA: STBC 0x9A0220 ?rtti@NiAnimBlender@@2VNiRTTI@@B
 const NiRTTI NiAnimBlender::rtti( "NiAnimBlender", &NiTimeController::rtti );
 
@@ -266,8 +266,7 @@ root's tree alongside, checked only by asserts. Without copyKeys the
 sequence shares the controllers' key arrays; a node without keys gets one
 linear key at its current transform. Statements, asserts and the linear
 key classes as the debug copy has them (AnimOnly.exe 0x47F900,
-NiAnimBlender.cpp), which reads the copy functions through accessors this
-tree's NiPosKey and NiRotKey don't declare yet.
+NiAnimBlender.cpp).
 ================
 */
 // FUNCTION: STBC 0x797F30
@@ -559,32 +558,21 @@ NiAnimBlender::SequencesConnect
 */
 // FUNCTION: STBC 0x798EA0
 bool NiAnimBlender::SequencesConnect( int from, int to ) {
+	const float tolerance = 0.0001f;	// (name invented)
 	for ( unsigned int i = 0; i < numNodes; i++ ) {
+		unsigned int lastKey = numPosKeys[from][i] - 1;	// (name invented)
 		NiPoint3 first = posKeys[to][i][0]->GetPos();
-		NiPoint3 last = posKeys[from][i][numPosKeys[from][i] - 1]->GetPos();
-		if ( fabsf( last.x - first.x ) >= 0.0001f ) {
-			return false;
-		}
-		if ( fabsf( last.y - first.y ) >= 0.0001f ) {
-			return false;
-		}
-		if ( fabsf( last.z - first.z ) >= 0.0001f ) {
+		NiPoint3 last = posKeys[from][i][lastKey]->GetPos();
+		if ( NiAbs( last.x - first.x ) >= tolerance || NiAbs( last.y - first.y ) >= tolerance
+			|| NiAbs( last.z - first.z ) >= tolerance ) {
 			return false;
 		}
 
-		unsigned int lastRot = numRotKeys[from][i] - 1;
+		lastKey = numRotKeys[from][i] - 1;
 		NiQuaternion firstQuat = rotKeys[to][i][0]->GetQuaternion();
-		NiQuaternion lastQuat = rotKeys[from][i][lastRot]->GetQuaternion();
-		if ( fabsf( lastQuat.x - firstQuat.x ) >= 0.0001f ) {
-			return false;
-		}
-		if ( fabsf( lastQuat.y - firstQuat.y ) >= 0.0001f ) {
-			return false;
-		}
-		if ( fabsf( lastQuat.z - firstQuat.z ) >= 0.0001f ) {
-			return false;
-		}
-		if ( fabsf( lastQuat.w - firstQuat.w ) >= 0.0001f ) {
+		NiQuaternion lastQuat = rotKeys[from][i][lastKey]->GetQuaternion();
+		if ( NiAbs( lastQuat.GetX() - firstQuat.GetX() ) >= tolerance || NiAbs( lastQuat.GetY() - firstQuat.GetY() ) >= tolerance
+			|| NiAbs( lastQuat.GetZ() - firstQuat.GetZ() ) >= tolerance || NiAbs( lastQuat.GetW() - firstQuat.GetW() ) >= tolerance ) {
 			return false;
 		}
 	}
@@ -649,22 +637,22 @@ NiAnimBlender::SetBlendDestination
 // FUNCTION: STBC 0x7991E0
 void NiAnimBlender::SetBlendDestination( const char *textKey ) {
 	if ( textKey ) {
-		unsigned int numKeys = numNoteKeys[blendSequence];
 		unsigned int i;
-		for ( i = 0; i < numKeys; i++ ) {
+		for ( i = 0; i < numNoteKeys[blendSequence]; i++ ) {
 			if ( !strcmp( textKeys[blendSequence][i].GetText(), textKey ) ) {
 				break;
 			}
 		}
+		assert( i != numNoteKeys[blendSequence] );
 		float time = textKeys[blendSequence][i].GetTime();
 		SamplePose( time, blendSequence, destinationPos, destinationRot );
 		blendDestinationTime = time;
 	} else {
 		for ( unsigned int i = 0; i < numNodes; i++ ) {
-			destinationPos[i].time = 1.0f;
-			destinationPos[i].pos = posKeys[blendSequence][i][0]->GetPos();
-			destinationRot[i].time = 1.0f;
-			destinationRot[i].quat = rotKeys[blendSequence][i][0]->GetQuaternion();
+			destinationPos[i].SetTime( 1.0f );
+			destinationPos[i].SetPos( posKeys[blendSequence][i][0]->GetPos() );
+			destinationRot[i].SetTime( 1.0f );
+			destinationRot[i].SetQuaternion( rotKeys[blendSequence][i][0]->GetQuaternion() );
 		}
 		blendDestinationTime = 0.0f;
 	}
@@ -678,12 +666,12 @@ NiAnimBlender::CapturePose
 // FUNCTION: STBC 0x799320
 void NiAnimBlender::CapturePose() {
 	for ( unsigned int i = 0; i < numNodes; i++ ) {
-		sourcePos[i].time = 0.0f;
-		sourcePos[i].pos = node[i]->GetTranslate();
+		sourcePos[i].SetTime( 0.0f );
+		sourcePos[i].SetPos( node[i]->GetTranslate() );
 		NiQuaternion quat;
 		node[i]->GetRotate( quat );
-		sourceRot[i].time = 0.0f;
-		sourceRot[i].quat = quat;
+		sourceRot[i].SetTime( 0.0f );
+		sourceRot[i].SetQuaternion( quat );
 		AlignRotation( &sourceRot[i], &destinationRot[i] );
 	}
 }
@@ -714,6 +702,8 @@ plays on from the destination time.
 */
 // FUNCTION: STBC 0x799410
 void NiAnimBlender::UpdateBlend( float time ) {
+	assert( blending == true );
+	assert( morphing == false );
 	float t = time - blendStartTime;
 	if ( t < -0.0001f ) {
 		return;
@@ -724,20 +714,23 @@ void NiAnimBlender::UpdateBlend( float time ) {
 	t /= blendDuration;
 
 	if ( animID >= 0 ) {
-		StopAnimations( root );
+		StopAnimations( GetRoot() );
 		SetActiveSequence( -1 );
 		CapturePose();
 	}
+	assert( animID < 0 );
 
 	if ( t >= 1.0f ) {
 		SetActiveSequence( blendSequence );
-		StartAnimations( root, blendDuration + blendStartTime - blendDestinationTime );
+		StartAnimations( GetRoot(), blendStartTime + blendDuration - blendDestinationTime );
 		blending = false;
 		return;
 	}
 
-	NiPosKey::InterpFunction posInterp = NiPosKey::interpFunctions[NiPosKey::LINKEY];
-	NiRotKey::InterpFunction rotInterp = NiRotKey::interpFunctions[NiRotKey::LINKEY];
+	NiPosKey::InterpFunction posInterp = NiPosKey::GetInterpFunction( NiPosKey::LINKEY );
+	assert( posInterp );
+	NiRotKey::InterpFunction rotInterp = NiRotKey::GetInterpFunction( NiRotKey::LINKEY );
+	assert( rotInterp );
 	for ( unsigned int i = 0; i < numNodes; i++ ) {
 		NiPoint3 translate = posInterp( t, &sourcePos[i], &destinationPos[i] );
 		node[i]->SetTranslate( translate );
@@ -845,12 +838,16 @@ NiAnimBlender::GetTimeToTextKey
 Written as the SDK's debug NetImmerse 3.1 compiles it (AnimOnly.exe
 0x481B7E): the start time in a local, the key count read at each test, the
 search stepping i in the loop's increment, and one return of a result; the
-sequence argument only fed an assert there.
+sequence argument only feeds an assert.
 ================
 */
 // FUNCTION: STBC 0x799830
 float NiAnimBlender::GetTimeToTextKey( int sequence, float time, const char *name ) {
+	assert( 0 <= animID && animID < (int)numAnims );
+	assert( numNoteKeys[animID] );
+	assert( animID == sequence );
 	float start = controllers[0]->GetStartTime();
+	assert( time > start );
 	float phase = NiFmod( time - start, sequenceLengths[animID] );
 
 	unsigned int i;
@@ -867,6 +864,7 @@ float NiAnimBlender::GetTimeToTextKey( int sequence, float time, const char *nam
 			break;
 		}
 	}
+	assert( tries != numNoteKeys[animID] );
 
 	float result;
 	if ( textKeys[animID][i].GetTime() > phase ) {
@@ -1236,10 +1234,11 @@ void NiAnimBlender::LoadBinary( NiStream &stream ) {
 	NiTimeController::LoadBinary( stream );
 
 	NiAnimBlender::LinkRecord *record = (NiAnimBlender::LinkRecord *)stream.GetLoadRecord();
+	assert( record );
 	NiStreamLoadBinary( stream, record->rootLinkID );
 	NiStreamLoadBinary( stream, numNodes );
-	record->nodeLinkIDs = new unsigned int[numNodes];
-	record->controllerLinkIDs = new unsigned int[numNodes];
+	record->nodeLinkIDs = new NiNode *[numNodes];
+	record->controllerLinkIDs = new NiKeyframeController *[numNodes];
 
 	unsigned int i, j, k;
 
@@ -1280,6 +1279,7 @@ void NiAnimBlender::LoadBinary( NiStream &stream ) {
 					posKeys[i][j][k] = create( stream );
 				}
 				NiPosKey::FillDerivedValuesFunction fill = NiPosKey::GetFillDerivedFunction( keyType );
+				assert( fill );
 				fill( posKeys[i][j], numPosKeys[i][j] );
 			}
 		}
@@ -1313,6 +1313,7 @@ void NiAnimBlender::LoadBinary( NiStream &stream ) {
 					rotKeys[i][j][k] = create( stream );
 				}
 				NiRotKey::FillDerivedValuesFunction fill = NiRotKey::GetFillDerivedFunction( keyType );
+				assert( fill );
 				fill( rotKeys[i][j], numRotKeys[i][j] );
 			}
 		}
@@ -1328,14 +1329,13 @@ void NiAnimBlender::LoadBinary( NiStream &stream ) {
 	}
 	textKeys = new NiTextKey *[numAnims];
 	for ( i = 0; i < numAnims; i++ ) {
-		unsigned int numKeys = numNoteKeys[i];
-		if ( !numKeys ) {
+		if ( !numNoteKeys[i] ) {
 			textKeys[i] = 0;
-		} else {
-			textKeys[i] = new NiTextKey[numKeys];
-			for ( j = 0; j < numNoteKeys[i]; j++ ) {
-				textKeys[i][j].LoadBinary( stream );
-			}
+			continue;
+		}
+		textKeys[i] = new NiTextKey[numNoteKeys[i]];
+		for ( j = 0; j < numNoteKeys[i]; j++ ) {
+			textKeys[i][j].LoadBinary( stream );
 		}
 	}
 	cycleTypes = new CycleType[numAnims];
@@ -1515,26 +1515,22 @@ bool NiAnimBlender::IsEqual( NiObject *object ) {
 
 	for ( i = 0; i < numAnims; i++ ) {
 		for ( j = 0; j < numNodes; j++ ) {
-			if ( numPosKeys[i][j] != blender->numPosKeys[i][j] ) {
+			if ( numPosKeys[i][j] != blender->numPosKeys[i][j] || posKeyTypes[i][j] != blender->posKeyTypes[i][j] ) {
 				return false;
 			}
-			if ( posKeyTypes[i][j] != blender->posKeyTypes[i][j] ) {
-				return false;
-			}
-			if ( numRotKeys[i][j] != blender->numRotKeys[i][j] ) {
-				return false;
-			}
-			if ( rotKeyTypes[i][j] != blender->rotKeyTypes[i][j] ) {
+			if ( numRotKeys[i][j] != blender->numRotKeys[i][j] || rotKeyTypes[i][j] != blender->rotKeyTypes[i][j] ) {
 				return false;
 			}
 
 			NiPosKey::EqualFunction posEqual = NiPosKey::GetEqualFunction( posKeyTypes[i][j] );
+			assert( posEqual );
 			for ( k = 0; k < numPosKeys[i][j]; k++ ) {
 				if ( !posEqual( posKeys[i][j][k], blender->posKeys[i][j][k] ) ) {
 					return false;
 				}
 			}
 			NiRotKey::EqualFunction rotEqual = NiRotKey::GetEqualFunction( rotKeyTypes[i][j] );
+			assert( rotEqual );
 			for ( k = 0; k < numRotKeys[i][j]; k++ ) {
 				if ( !rotEqual( rotKeys[i][j][k], blender->rotKeys[i][j][k] ) ) {
 					return false;
@@ -1542,10 +1538,7 @@ bool NiAnimBlender::IsEqual( NiObject *object ) {
 			}
 
 			for ( k = 0; k < numNoteKeys[i]; k++ ) {
-				if ( textKeys[i][k].time != blender->textKeys[i][k].time ) {
-					return false;
-				}
-				if ( strcmp( textKeys[i][k].text, blender->textKeys[i][k].text ) ) {
+				if ( textKeys[i][k] != blender->textKeys[i][k] ) {
 					return false;
 				}
 			}

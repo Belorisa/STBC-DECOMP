@@ -218,7 +218,7 @@ public:
 
 protected:
 	MultiplayerPlayer	players[MAX_PLAYERS];	// 0x74 by player number
-	int					unknown1F4;				// 0x1F4
+	int					unknown1F4;				// 0x1F4 nothing reads or writes it
 	bool				readyForNewPlayers;		// 0x1F8
 	int					maxPlayers;				// 0x1FC
 

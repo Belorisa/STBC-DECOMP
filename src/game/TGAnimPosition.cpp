@@ -6,6 +6,7 @@
 ===============================================================================
 */
 
+#include <iostream>
 #include <windows.h>
 #include <string.h>
 
@@ -16,42 +17,41 @@
 #include "TGAnimationManagerClass.h"
 #include "TGPointerMap.h"
 #include "TGStream.h"
-#include <iostream>
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x007045b0 _$E133
-// FUNCTION: STBC 0x007045c0 _$E130
-// FUNCTION: STBC 0x007045d0 _$E132
-// FUNCTION: STBC 0x007045e0 _$E131
-// FUNCTION: STBC 0x007045f0 _$E139
-// FUNCTION: STBC 0x00704600 _$E136
-// FUNCTION: STBC 0x00704610 _$E138
-// FUNCTION: STBC 0x00704620 _$E137
+// FUNCTION: STBC 0x007045b0 _$E32
+// FUNCTION: STBC 0x007045c0 _$E29
+// FUNCTION: STBC 0x007045d0 _$E31
+// FUNCTION: STBC 0x007045e0 _$E30
+// FUNCTION: STBC 0x007045f0 _$E38
+// FUNCTION: STBC 0x00704600 _$E35
+// FUNCTION: STBC 0x00704610 _$E37
+// FUNCTION: STBC 0x00704620 _$E36
 
 // The unit's static initialisers and exit-time registrations (<iostream> and header statics).
 
-// FUNCTION: STBC 0x00704a20 _$E146
-// FUNCTION: STBC 0x00704a40 _$E145
+// FUNCTION: STBC 0x00704a20 _$E130
+// FUNCTION: STBC 0x00704a40 _$E129
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00704630 _$E35
-// FUNCTION: STBC 0x00704640 _$E34
-// FUNCTION: STBC 0x00704650 _$E39
-// FUNCTION: STBC 0x00704660 _$E38
-// FUNCTION: STBC 0x00704670 _$E43
-// FUNCTION: STBC 0x00704680 _$E42
-// FUNCTION: STBC 0x00704690 _$E47
-// FUNCTION: STBC 0x007046a0 _$E46
-// FUNCTION: STBC 0x007046b0 _$E51
-// FUNCTION: STBC 0x007046c0 _$E50
-// FUNCTION: STBC 0x007046d0 _$E73
-// FUNCTION: STBC 0x007046e0 _$E72
-// FUNCTION: STBC 0x00704710 _$E82
-// FUNCTION: STBC 0x00704720 _$E81
+// FUNCTION: STBC 0x00704630 _$E75
+// FUNCTION: STBC 0x00704640 _$E74
+// FUNCTION: STBC 0x00704650 _$E79
+// FUNCTION: STBC 0x00704660 _$E78
+// FUNCTION: STBC 0x00704670 _$E83
+// FUNCTION: STBC 0x00704680 _$E82
+// FUNCTION: STBC 0x00704690 _$E87
+// FUNCTION: STBC 0x007046a0 _$E86
+// FUNCTION: STBC 0x007046b0 _$E91
+// FUNCTION: STBC 0x007046c0 _$E90
+// FUNCTION: STBC 0x007046d0 _$E113
+// FUNCTION: STBC 0x007046e0 _$E112
+// FUNCTION: STBC 0x00704710 _$E122
+// FUNCTION: STBC 0x00704720 _$E121
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x007046f0 _$E78
-// FUNCTION: STBC 0x00704700 _$E77
+// FUNCTION: STBC 0x007046f0 _$E118
+// FUNCTION: STBC 0x00704700 _$E117
 
 /*
 ================

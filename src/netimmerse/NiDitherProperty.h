@@ -53,11 +53,6 @@ public:
 	virtual int				Type() { return DITHER; }
 	static int				GetType() { return DITHER; }
 
-	// the property's type number (Type, and GetType for the class)
-	enum {
-		DITHER				= 10
-	};
-
 							NiDitherProperty() { SetDithering( false ); }
 
 	void					SetDithering( bool dither ) { SetBit( dither, DITHER_POS ); }

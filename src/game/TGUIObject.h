@@ -199,7 +199,7 @@ protected:
 
 	TGPane *		parent;					// 0x14 NULL, or UI_NO_PARENT
 	TGRect			bounds;					// 0x18 relative to the parent
-	unsigned int	flags;					// 0x28 TGUIO_*
+	int				flags;					// 0x28 TGUIO_*; signed: STMenu::Init masks the old flags before the or (0x525852), an unsigned one after it
 	TGUIBatch *		batches;				// 0x2C the polygons drawn for the object and the children that use its batch
 
 	static TGEventHandlerTable	classHandlers;		// invented name

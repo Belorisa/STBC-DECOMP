@@ -29,7 +29,6 @@
 
 #include <stddef.h>
 #include "NiPointer.h"
-#include "NiGeometry.h"
 #include "NiCamera.h"
 #include "NiTSimpleList.h"
 
@@ -44,6 +43,12 @@ public:
 	// runs the geometry's first controller's slot 15 and displays the
 	// geometry
 	void					DisplaySorted( NiCamera *camera );
+
+	// (names invented; AnimOnly.exe 0x419620, 0x42A3B0, 0x42A3F0, 0x42A3D0)
+	NiAVObject *			GetGeometry() const { return geometry; }
+	void					SetGeometry( NiAVObject *geometry_ ) { geometry = geometry_; }
+	const NiBitVector &		GetDisabledPlanes() const { return disabledPlanes; }
+	void					SetDisabledPlanes( const NiBitVector &disabledPlanes_ ) { disabledPlanes = disabledPlanes_; }
 
 	unsigned int			unknown00;		// TODO identity: never written by the camera or the accumulator
 	NiPointer<NiAVObject>	geometry;

@@ -25,21 +25,26 @@
 
 #include "NiPointer.h"
 #include "NiProperty.h"
-#include "NiAlphaProperty.h"
-#include "NiCorrectionProperty.h"
-#include "NiDitherProperty.h"
-#include "NiFogProperty.h"
-#include "NiMaterialProperty.h"
-#include "NiMultiTextureProperty.h"
-#include "NiShadeProperty.h"
-#include "NiSpecularProperty.h"
-#include "NiStencilProperty.h"
-#include "NiTextureModeProperty.h"
-#include "NiTextureProperty.h"
-#include "NiTransparentProperty.h"
-#include "NiVertexColorProperty.h"
-#include "NiWireframeProperty.h"
-#include "NiZBufferProperty.h"
+
+// Gamebryo 1.1.2's NiPropertyState.h declares the property classes and
+// includes none of them. Retail's registration runs agree: units that include
+// this header without NiMain.h register only the property classes they
+// include for themselves.
+class NiAlphaProperty;
+class NiCorrectionProperty;
+class NiDitherProperty;
+class NiFogProperty;
+class NiMaterialProperty;
+class NiMultiTextureProperty;
+class NiShadeProperty;
+class NiSpecularProperty;
+class NiStencilProperty;
+class NiTextureProperty;
+class NiTextureModeProperty;
+class NiTransparentProperty;
+class NiVertexColorProperty;
+class NiWireframeProperty;
+class NiZBufferProperty;
 
 // FUNCTION: STBC 0x004e15d0 ??_GNiPropertyState@@QAEPAXI@Z @game/Glow
 class NiPropertyState {
@@ -71,20 +76,20 @@ public:
 	void					GetProperties( NiProperty ** const properties_ );
 
 	// the property of each type (Gamebryo lineage names)
-	NiAlphaProperty *	GetAlpha() const { return (NiAlphaProperty *)(NiProperty *)properties[NiAlphaProperty::ALPHA]; }
-	NiCorrectionProperty *	GetCorrection() const { return (NiCorrectionProperty *)(NiProperty *)properties[NiCorrectionProperty::CORRECTION]; }
-	NiDitherProperty *	GetDither() const { return (NiDitherProperty *)(NiProperty *)properties[NiDitherProperty::DITHER]; }
-	NiFogProperty *	GetFog() const { return (NiFogProperty *)(NiProperty *)properties[NiFogProperty::FOG]; }
-	NiMultiTextureProperty *	GetMultiTexture() const { return (NiMultiTextureProperty *)(NiProperty *)properties[NiMultiTextureProperty::MULTI_TEXTURE]; }
-	NiShadeProperty *	GetShade() const { return (NiShadeProperty *)(NiProperty *)properties[NiShadeProperty::SHADE]; }
-	NiSpecularProperty *	GetSpecular() const { return (NiSpecularProperty *)(NiProperty *)properties[NiSpecularProperty::SPECULAR]; }
-	NiStencilProperty *	GetStencil() const { return (NiStencilProperty *)(NiProperty *)properties[NiStencilProperty::STENCIL]; }
-	NiTextureModeProperty *	GetTextureMode() const { return (NiTextureModeProperty *)(NiProperty *)properties[NiTextureModeProperty::TEXTURE_MODE]; }
-	NiTextureProperty *	GetTexture() const { return (NiTextureProperty *)(NiProperty *)properties[NiTextureProperty::TEXTURE]; }
-	NiTransparentProperty *	GetTransparent() const { return (NiTransparentProperty *)(NiProperty *)properties[NiTransparentProperty::TRANSPARENCY]; }
-	NiVertexColorProperty *	GetVertexColor() const { return (NiVertexColorProperty *)(NiProperty *)properties[NiVertexColorProperty::VERTEX_COLOR]; }
-	NiWireframeProperty *	GetWireframe() const { return (NiWireframeProperty *)(NiProperty *)properties[NiWireframeProperty::WIREFRAME]; }
-	NiZBufferProperty *	GetZBuffer() const { return (NiZBufferProperty *)(NiProperty *)properties[NiZBufferProperty::ZBUFFER]; }
+	NiAlphaProperty *	GetAlpha() const { return (NiAlphaProperty *)(NiProperty *)properties[NiProperty::ALPHA]; }
+	NiCorrectionProperty *	GetCorrection() const { return (NiCorrectionProperty *)(NiProperty *)properties[NiProperty::CORRECTION]; }
+	NiDitherProperty *	GetDither() const { return (NiDitherProperty *)(NiProperty *)properties[NiProperty::DITHER]; }
+	NiFogProperty *	GetFog() const { return (NiFogProperty *)(NiProperty *)properties[NiProperty::FOG]; }
+	NiMultiTextureProperty *	GetMultiTexture() const { return (NiMultiTextureProperty *)(NiProperty *)properties[NiProperty::MULTI_TEXTURE]; }
+	NiShadeProperty *	GetShade() const { return (NiShadeProperty *)(NiProperty *)properties[NiProperty::SHADE]; }
+	NiSpecularProperty *	GetSpecular() const { return (NiSpecularProperty *)(NiProperty *)properties[NiProperty::SPECULAR]; }
+	NiStencilProperty *	GetStencil() const { return (NiStencilProperty *)(NiProperty *)properties[NiProperty::STENCIL]; }
+	NiTextureModeProperty *	GetTextureMode() const { return (NiTextureModeProperty *)(NiProperty *)properties[NiProperty::TEXTURE_MODE]; }
+	NiTextureProperty *	GetTexture() const { return (NiTextureProperty *)(NiProperty *)properties[NiProperty::TEXTURE]; }
+	NiTransparentProperty *	GetTransparent() const { return (NiTransparentProperty *)(NiProperty *)properties[NiProperty::TRANSPARENCY]; }
+	NiVertexColorProperty *	GetVertexColor() const { return (NiVertexColorProperty *)(NiProperty *)properties[NiProperty::VERTEX_COLOR]; }
+	NiWireframeProperty *	GetWireframe() const { return (NiWireframeProperty *)(NiProperty *)properties[NiProperty::WIREFRAME]; }
+	NiZBufferProperty *	GetZBuffer() const { return (NiZBufferProperty *)(NiProperty *)properties[NiProperty::ZBUFFER]; }
 
 	// the material; a change to it since the last call (flag bit 0) is
 	// consumed and counted in its revision (DamageTool.exe's name)

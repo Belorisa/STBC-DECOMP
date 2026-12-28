@@ -111,6 +111,15 @@ public:
 	// MetaVolumePolygonizer::SetVoxelData)
 	void					GetBounds( NiPoint3 &min, NiPoint3 &max ) const { min = boundMin; max = boundMax; }
 	void					GetSize( unsigned short &x, unsigned short &y, unsigned short &z ) const { x = sizeX; y = sizeY; z = sizeZ; }
+	// the grid points along one axis, and whether x, y, z is a cell of the
+	// grid (invented): only the operand order in BuildBits' bit clears shows
+	// them
+	unsigned short			GetSizeX() const { return sizeX; }
+	unsigned short			GetSizeY() const { return sizeY; }
+	unsigned short			GetSizeZ() const { return sizeZ; }
+	bool					IsInGrid( unsigned short x, unsigned short y, unsigned short z ) const {
+		return x > 0 && y > 0 && z > 0 && x < GetSizeX() && y < GetSizeY() && z < GetSizeZ();
+	}
 	// the number of cells in the grid: one fewer than the grid points on
 	// each axis
 	int						GetCellCount() const { return ( sizeZ - 1 ) * ( sizeX - 1 ) * ( sizeY - 1 ); }
@@ -393,7 +402,7 @@ numbered from 1 on each axis.
 // FUNCTION: STBC 0x004ac360
 inline bool NiBinaryVoxelData::TestCellBit( unsigned short x, unsigned short y, unsigned short z ) {
 	if ( x > 0 && y > 0 && z > 0 && x < sizeX && y < sizeY && z < sizeZ ) {
-		// the cell's place counted from 0; these locals, here and in the five bit helpers below, are (invented):
+		// the cell's place counted from 0; these locals, here and in the two tests below, are (invented):
 		// only GetSurfaceCrossings' inline budget shows them, the out-of-line copies are exact without them
 		int cellX = x - 1;
 		int cellY = y - 1;
@@ -452,14 +461,11 @@ Only BuildBits uses it, expanded.
 ================
 */
 inline void NiBinaryVoxelData::ClearCellBit( unsigned short x, unsigned short y, unsigned short z ) {
-	if ( x > 0 && y > 0 && z > 0 && x < sizeX && y < sizeY && z < sizeZ ) {
-		int cellX = x - 1;
-		int cellY = y - 1;
-		int cellZ = z - 1;
-		unsigned int index = ( cellZ * ( sizeY - 1 ) + cellY ) * ( sizeX - 1 ) + cellX;
+	if ( IsInGrid( x, y, z ) ) {
+		unsigned int index = ( ( z - 1 ) * ( GetSizeY() - 1 ) + y - 1 ) * ( GetSizeX() - 1 ) + x - 1;
 		unsigned int byteIndex = index >> 3;
 		unsigned char mask = 1 << ( index & 7 );
-		cellBits[byteIndex] &= ~mask;
+		cellBits[byteIndex] = cellBits[byteIndex] & ~mask;
 	}
 }
 
@@ -471,14 +477,11 @@ Only BuildBits uses it, expanded.
 ================
 */
 inline void NiBinaryVoxelData::ClearEdgeBit( int array, unsigned short x, unsigned short y, unsigned short z ) {
-	if ( x > 0 && y > 0 && z > 0 && x < sizeX && y < sizeY && z < sizeZ ) {
-		int cellX = x - 1;
-		int cellY = y - 1;
-		int cellZ = z - 1;
-		unsigned int index = ( cellZ * ( sizeY - 1 ) + cellY ) * ( sizeX - 1 ) + cellX;
+	if ( IsInGrid( x, y, z ) ) {
+		unsigned int index = ( ( z - 1 ) * ( GetSizeY() - 1 ) + y - 1 ) * ( GetSizeX() - 1 ) + x - 1;
 		unsigned int byteIndex = index >> 3;
 		unsigned char mask = 1 << ( index & 7 );
-		edgeBits[array][byteIndex] &= ~mask;
+		edgeBits[array][byteIndex] = edgeBits[array][byteIndex] & ~mask;
 	}
 }
 
@@ -490,14 +493,11 @@ Only BuildBits uses it, expanded.
 ================
 */
 inline void NiBinaryVoxelData::ClearFaceBit( int array, unsigned short x, unsigned short y, unsigned short z ) {
-	if ( x > 0 && y > 0 && z > 0 && x < sizeX && y < sizeY && z < sizeZ ) {
-		int cellX = x - 1;
-		int cellY = y - 1;
-		int cellZ = z - 1;
-		unsigned int index = ( cellZ * ( sizeY - 1 ) + cellY ) * ( sizeX - 1 ) + cellX;
+	if ( IsInGrid( x, y, z ) ) {
+		unsigned int index = ( ( z - 1 ) * ( GetSizeY() - 1 ) + y - 1 ) * ( GetSizeX() - 1 ) + x - 1;
 		unsigned int byteIndex = index >> 3;
 		unsigned char mask = 1 << ( index & 7 );
-		faceBits[array][byteIndex] &= ~mask;
+		faceBits[array][byteIndex] = faceBits[array][byteIndex] & ~mask;
 	}
 }
 

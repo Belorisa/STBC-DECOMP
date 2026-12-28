@@ -7,36 +7,36 @@
 #include "NiTriangles.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0080c0d0 _$E44
-// FUNCTION: STBC 0x0080c0e0 _$E52
-// FUNCTION: STBC 0x0080c0f0 _$E56
-// FUNCTION: STBC 0x0080c100 _$E60
-// FUNCTION: STBC 0x0080c110 _$E64
-// FUNCTION: STBC 0x0080c120 _$E79
-// FUNCTION: STBC 0x0080c130 _$E48
-// FUNCTION: STBC 0x0080c140 _$E86
-// FUNCTION: STBC 0x0080c150 _$E99
-// FUNCTION: STBC 0x0080c160 _$E104
-// FUNCTION: STBC 0x0080c170 _$E191
-// FUNCTION: STBC 0x0080c180 _$E195
-// FUNCTION: STBC 0x0080c190 _$E199
-// FUNCTION: STBC 0x0080c1a0 _$E206
-// FUNCTION: STBC 0x0080c1b0 _$E214
-// FUNCTION: STBC 0x0080c1c0 _$E218
-// FUNCTION: STBC 0x0080c1d0 _$E222
-// FUNCTION: STBC 0x0080c1e0 _$E229
-// FUNCTION: STBC 0x0080c1f0 _$E233
-// FUNCTION: STBC 0x0080c240 _$E237
+// FUNCTION: STBC 0x0080c0d0 _$E60
+// FUNCTION: STBC 0x0080c0e0 _$E68
+// FUNCTION: STBC 0x0080c0f0 _$E72
+// FUNCTION: STBC 0x0080c100 _$E76
+// FUNCTION: STBC 0x0080c110 _$E80
+// FUNCTION: STBC 0x0080c120 _$E95
+// FUNCTION: STBC 0x0080c130 _$E64
+// FUNCTION: STBC 0x0080c140 _$E102
+// FUNCTION: STBC 0x0080c150 _$E115
+// FUNCTION: STBC 0x0080c160 _$E120
+// FUNCTION: STBC 0x0080c170 _$E127
+// FUNCTION: STBC 0x0080c180 _$E131
+// FUNCTION: STBC 0x0080c190 _$E135
+// FUNCTION: STBC 0x0080c1a0 _$E142
+// FUNCTION: STBC 0x0080c1b0 _$E154
+// FUNCTION: STBC 0x0080c1c0 _$E158
+// FUNCTION: STBC 0x0080c1d0 _$E162
+// FUNCTION: STBC 0x0080c1e0 _$E169
+// FUNCTION: STBC 0x0080c1f0 _$E173
+// FUNCTION: STBC 0x0080c240 _$E177
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x0080c0b0 _$E250
+// FUNCTION: STBC 0x0080c0b0 _$E190
 // FUNCTION: STBC 0x0080c050 _$E17
 // FUNCTION: STBC 0x0080c070 _$E15
 // FUNCTION: STBC 0x0080c080 _$E23
 // FUNCTION: STBC 0x0080c0a0 _$E21
 
-// FUNCTION: STBC 0x0080b880 _$E243
-// FUNCTION: STBC 0x0080b8a0 _$E240
+// FUNCTION: STBC 0x0080b880 _$E183
+// FUNCTION: STBC 0x0080b8a0 _$E180
 // DATA: STBC 0x9A2598 ?rtti@NiTriangles@@2VNiRTTI@@B
 const NiRTTI NiTriangles::rtti( "NiTriangles", &NiTriBasedGeom::rtti );
 
@@ -102,11 +102,11 @@ NULL vertices when there is no world copy.
 // FUNCTION: STBC 0x80BB10
 void NiTriangles::GetWorldTriangle( unsigned short index, NiPoint3 *&vertex0, NiPoint3 *&vertex1, NiPoint3 *&vertex2 ) {
 	assert( index < GetTriangleCount() );
-	if ( GetWorldVertices() ) {
+	if ( worldVertices ) {
 		unsigned short i = 3 * index;
-		vertex0 = &GetWorldVertices()[i++];
-		vertex1 = &GetWorldVertices()[i++];
-		vertex2 = &GetWorldVertices()[i];
+		vertex0 = &worldVertices[i++];
+		vertex1 = &worldVertices[i++];
+		vertex2 = &worldVertices[i];
 	} else {
 		vertex0 = 0;
 		vertex1 = 0;

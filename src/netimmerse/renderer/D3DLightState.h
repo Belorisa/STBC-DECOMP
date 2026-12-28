@@ -37,9 +37,9 @@
 #include "NiTMap.h"
 #include "NiTList.h"
 #include "NiD3D7.h"
-#include "NiLight.h"
 
 class NiDynamicEffectState;
+class NiLight;
 class NiTextureModeProperty;
 class NiVertexColorProperty;
 

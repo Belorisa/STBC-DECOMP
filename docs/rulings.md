@@ -6,6 +6,23 @@ cases they decided, by topic. Each keeps its date. A ruling that a later one rep
 
 ## Merge acceptance: lost matches and dips
 
+- **A change with strong evidence goes in, the matches it costs included** (user's ruling, 2026-12-28, replacing the rule
+  that every lost match waits for the user). The evidence decides:
+
+  | evidence | what happens |
+  |---|---|
+  | strong: retail itself (its instructions, its tables such as `.CRT$XCU`), or an original build that retail doesn't contradict (DamageTool.exe's symbols, the SDK debug build's statements) | the change goes in; its lost matches and dips are accepted at merge (`--accept`) |
+  | medium: the Gamebryo text alone, or two sources that disagree | the user decides |
+  | weak: only the inline budget, the registers or the schedule fit it | it never costs a match |
+
+  Its limits:
+  - Retail's bytes win. The debug build is older than retail: where a function can't match in any reasonable form with the
+    change, the evidence doesn't apply to it.
+  - A lost function goes back on the open list with a `// PARKED:` note and a card entry naming the change that cost it. It
+    is worked again on the new base; the change is never undone, and no header tuned, to get it back.
+  - One commit per cause. The user sees every loss in a table, after the merge.
+  - **The brake:** a cause that costs more than five exact functions (pending ones count) stops and goes to the user first.
+  - A lost match without such a change behind it goes to the user as before, under the rulings below.
 - **A declaration-sensitive lost match of a function not yet on the list goes to the user** (user's rulings,
   2026-11-11 and 2026-11-26). Some functions' frame-slot order flips with the declarations their unit sees. For a
   function that `config/declaration_sensitive.txt` doesn't list, the user decides: the loss is accepted with
@@ -190,7 +207,7 @@ The cases ruled so far:
   elsewhere: TGSoundManager::OpenReservedProviders (`soundSystem`, as six other functions of the file) and
   TopWindow::ForceBridgeVisible (`cinematicWindow`, as ToggleCinematicWindow). Without such a habit the priorities
   alone don't show which reference the original had, and the local stays MATCH-PENDING (SetFloatVarEvent::SetName
-  and ExplodeParticleController::SetSceneRoot's `length`, RestorePersistentTarget's `object`,
+  and ExplodeParticleController::SetSceneRoot's `length`, RestorePersistentTarget's `object` until 2026-12-25,
   TacticalControlWindow::Update's `target`).
 - `MATCH-PENDING`, evidence-free (2026-11-18, 2026-11-22): GraphicsModeInfo's setters,
   StartFiringEvent::GetTargetID, DamagePolygonizer's debugNode accessor, the Property::Copy
@@ -228,6 +245,9 @@ The cases ruled so far:
   (0x720B50) is `TGTraceFileName : public std::string`, name invented. Retail's own destructor copy for the class
   proves it exists; whether it derives from or holds the string rests on inline-budget arithmetic, a type shape the
   bytes don't decide, so it doesn't hold the match back.
+- `MATCH` on a later TG build's statement shape (user's ruling, 2026-12-27): TGSortedList's early returns for an empty array, as Tesla_pt.exe's
+  copies of the template have them (0x87A380, 0x87A410, 0x87A4E0, 0x87A6D0, 0x87A7B0); DeleteAt and Delete( KEY ), which it lacks, follow by
+  analogy. They close the TGNetGroup_Validate wrapper (0x5E6B50).
 - `MATCH` through a later TG build's out-of-line helper (user's ruling, 2026-12-02): Tesla_pt.exe, SWON's Placement
   Tool build of Totally Games' later TG framework, counts as "a sibling or debug build shows it" when the same header
   keeps the helper out of line and its own caller has retail's call pattern. ProximityManager::RemoveObject
@@ -325,12 +345,27 @@ The cases ruled so far:
 - Kept `MATCH-PENDING` (user's ruling, 2026-12-24): PyEmbed::FindNoCase's helper, which compares the first characters apart
   from its loop. Left open, as BinaryVoxelizer::SetUp's four parentheses: PhysicsObjectClass::ReadNetState with its four
   quaternion reads parenthesised, which only steers the schedule (it counts since, through the lineage setters).
+- Left open (user's ruling, 2026-12-26): SpaceCamera::UpdateSpaceDust (0x42EEC0), byte-exact only with each of its five
+  `Distance` calls in parentheses: like SetUp's four, they do nothing a reader could see. The text is on its card.
 - Refused (user's ruling, 2026-12-24): a condition tested a second time right after the arms that tested it, only to steer
   the block order (UtopiaApp::Initialize's second `hostMode == HOST_MODE_LISTENER`; refused in that form). A flag
   the arms really set and one later test of it is `MATCH-PENDING` (STMenu::PlaceTitleRow; UtopiaApp::Initialize's `dedicated`, user's
   ruling, 2026-12-25).
+- `MATCH-PENDING` (user's ruling, 2026-12-25): one condition tested once for each kind of data, each test guarding its own
+  call and its own local, when no retail instruction shows the later tests (TGAnimationEntry::BlendAnimation's three
+  `useDefault` tests).
 - Refused (user's ruling, 2026-12-23): a struct member nothing reads or writes, added to give the frame retail's size
   (SaveTGAFile, TGAFileHeader): padding, so the function stays open.
+- `MATCH-PENDING` (user's ruling, 2026-12-27): VoxelPackedBsp::IsTriangleInside with one form per direction for its crossings, the same in
+  all three edges, and parentheses round the first dot in all six. The refusals of BinaryVoxelizer::SetUp's four parentheses and
+  SpaceCamera::UpdateSpaceDust's five stand.
+- Refused (user's ruling, 2026-12-27): a spelling put in some copies of a repeated block and not in the others, chosen by the
+  bytes, with nothing in retail that sets those copies apart (NiBinaryVoxelData::VoxelPackedBsp::IsTriangleInside, the numerator
+  copied into `t` in four of its six crossings; the text is on its card).
+- `MATCH-PENDING` (user's ruling, 2026-12-27): invented accessors and tests inside a family of helpers, written alike in all of
+  them (NiBinaryVoxelData's three Clear helpers through `IsInGrid` and the size accessors, BuildBits), though the family beside
+  it keeps another form; VertPool's four array accessors in FeatureCollector::PushVert, for MetaVolumePolygonizer::Polygonize
+  (PushVert itself stays `MATCH`); `MultiplayerPlayer::IsInUse` at the one site whose bytes show it.
 - Refused (user's ruling, 2026-12-23): BinaryVoxelizer::SetUp's four parentheses, TriShapeParticles::RemoveAllParticles for
   FlareController::CreateTarget (its twin loses), MultiplayerPlayer::GetShipID (BuildMissionMenu lost then; allowed on 2026-12-24, when it no longer did, and
   counted the same day, below).
@@ -348,12 +383,32 @@ The cases ruled so far:
   VisitTextureProperties (0x66D830: a `while` walk stepping with `GetNext()` for a `for`) and
   OptimizedFireScript::ChooseTorpType (0x483E50: an explicit `(float)` on a product the AI script spells the same way); and,
   replacing a ruling by name of 2026-11-21, ChaseCameraMode's constructor (0x421E00: two constant points written
-  `TGPoint3( NiPoint3( ... ) )`, as the unit's other constructors write theirs).
+  `TGPoint3( NiPoint3( ... ) )`, as the unit's other constructors write theirs); and, replacing the ruling of 2026-11-23,
+  STTargetMenu::RestorePersistentTarget (0x538FC0: the object goes into `target` and is cast on the next line, as the function does
+  for its subsystem; the extra local `object` is gone); and PulseWeapon::CreateNetPulse (0x5762B0: the ship through
+  `GetParentShip()`, which the file uses elsewhere, and two early returns as plain tests) and PulseWeapon::CanHitTarget
+  (0x575610, 2026-12-26: `GetLaunchSpeed()` for the member, in place of a one-use `distance` local) and
+  DamageableObject::BreakOffPiece (0x591EE0, 2026-12-26: `GetRadius()` for `GetWorldBound().radius`, as the game reads a radius elsewhere);
+  and SpecularPass::Display (0x4EDDE0, 2026-12-27: the normals' dot product written out by component in both colour loops for `Dot`) and
+  TriShapeOrientedParticles::UpdateQuads (0x4FA960, 2026-12-27: nested ifs for `&&` in both of its blocks, `side /= sideLength`);
+  and TractorBeamProjector::DockTarget (0x580910, 2026-12-27: one `step` declared above the two arms and set in each, its neighbour
+  TowTarget's text) and MetaNebula::CanSee (0x59B2D0, 2026-12-27: two offsets declared and then set, as `inside` is in the same loop).
+- `MATCH` (user's ruling, 2026-12-27): NiD3DRender::CreateDeviceAndBuffers (0x7C3480) with `goto failed` to its one `return
+  false`, two locals declared ahead of the gotos, in place of the `do { } while ( 0 )` kept pending since 2026-12-06. The debug
+  copy (AnimOnly.exe 0x511517) jumps to one shared exit too; both spellings compile alike, so that doesn't prove the `goto`.
+- `MATCH-PENDING` for now (user's ruling, 2026-12-26): STNumericBar::HandleMouse's `( point - barPosition ).x`, an ordinary spelling
+  that adds nothing, but one no other code of the tree uses. The user looks at such cases again once every function is matched
+  or pending. The same for OptimizedAvoidObstacles::CalculateDirectionAppeal: one term added directly where the function's other
+  four go through a local.
 - `MATCH` for four functions by name (user's ruling, 2026-12-25): a value is named, tested and then used, where the only other
   spelling writes the call twice and doesn't match retail: SetClass::Update (0x40FFB0, the phaser and tractor systems; 98.7),
   WeaponSystem_GetTargetList (0x585F40, the parent ship; 99.5), ReplaceTextureImages (0x45D340, each image's `url`; 94.2) and
   NiApplication::CreateRenderer (0x7B77B0, the created renderer). It is given for these four, not as a rule: another function
   with such a local stays `MATCH-PENDING` until the user names it.
+- `MATCH` for two functions by name on the file's habit (user's ruling, 2026-12-25), without the register count the table's row asks
+  for; the row is not widened: BinaryVoxelizer::InsideData::operator== (0x4AD3F0, `int blocks = count / 8;`, the line six other
+  functions of the class have) and PyEmbed::SaveModules (0x6FAA90, `PyObject *key = PyList_GetItem( keys, i );`, the line of
+  SaveModuleState).
 - `MATCH` on the getters of MultiplayerPlayer (user's ruling, 2026-12-24): `GetPlayerID` and `GetShipID`, both `(invented)`.
   Nothing outside the code names them, but functions of two files need them independently, and DeletePlayerHandler's folded
   comparison (0x6A0CD4) is an instruction the bare member doesn't give. NewPlayerHandler, DeletePlayerHandler,
@@ -374,9 +429,12 @@ The cases ruled so far:
   `TopWindow::GetTopWindow()` although `topWindow`, declared on the line above, holds it. Nothing is added and the
   unit's other dialog lookup is spelled that way, but here only the registers show it. It counts once more than the
   registers supports the spelling.
-- Undecided, kept as it is (2026-11-22): NiReadTGA's static `ReadHeader` (NiTGAReader.cpp), marked invented. netpbm's `readtga()`,
-  which the reader appears to follow, is not ruled a lineage source; if NiReadTGA becomes exact before a ruling it is
-  `MATCH-PENDING`.
+- `MATCH` (user's ruling, 2026-12-27, settling the question left open on 2026-11-22): NiReadTGA (0x824C70) with its static
+  `ReadHeader` (NiTGAReader.cpp). The debug engine has that function on its own (AnimOnly.exe 0x4661D2, called by its NiReadTGA,
+  0x465CE0); only its name is invented.
+- `MATCH` (user's ruling, 2026-12-28): ProcessRLERow (0x824590, NiSGIReader.cpp) with its local copy of `dest`, which only the
+  frame and the registers show in retail: the debug engine's copy (AnimOnly.exe 0x465054) stores the parameter into a local as its
+  first statement.
 
 - **A loop whose body compiles to nothing is a release-empty trace macro** (user's ruling, 2026-11-16): one invented,
   marked macro in a shared game header that expands to nothing in the release build, used as the original's
@@ -497,6 +555,20 @@ The cases ruled so far:
   units' include lists are moved toward retail's stub places. So it costs matches until those lists are corrected, and it
   explains almost none of the open functions. GetIdealDirection and PhaserGraphic::UpdateChargeUp
   (`lane/held-updatechargeup`) wait on it: don't look for a spelling.
+  Kept again on a second measurement (user's ruling, 2026-12-27; study buildmode-170). One block fits 235 of the 396 game units: with it
+  about 2,300 of 6,244 stubs between functions stand at retail's exact place, 40 today; 90 units show no block at all, so it was not
+  one mode for the whole game. GetIdealDirection is exact with its source unchanged and UpdateChargeUp with the held text; ServerListCallBack,
+  SelectServerHandler, DisableGlossMaps, UpdateAI and MetaNebula::CreateExterior are lost, or held only by includes nothing supports:
+  22,665 matches against 22,666, and none of 12 pending functions became exact without its element. A switch would rewrite 235
+  include lists and renumber some 39,000 `_$E` annotations. To be looked at again if the inline code the original NetImmerse headers held
+  between NiAVObject.h and NiRawImageData.h is found.
+- `/YX` for game/VisibleDamageBuilder (user's ruling, 2026-12-25): MetaSurfacePolygonizer::SubdivideTri is byte-exact only
+  under it, and stays `MATCH-PENDING` for its bare block; the unit's other functions keep their results. Functions in
+  retail's order stay 54 of 63, static initialisers go from 46 to 48 of 60. Admitted on a pending match and the
+  initialisers' order: it is not a precedent for a unit without a proof of its own.
+- `/YX` for game/NiBinaryVoxelData (user's ruling, 2026-12-26): NiBinaryVoxelData::CreateEdgeLines (0x4A9A40) is exact with its
+  source unchanged only under it, a full `MATCH`; 79 of 81 functions instead of 78, none lost. Static initialisers in
+  retail's order go from 34 to 38 of 52, functions stay 60 of 63.
 - **SpecularPass stays without /YX** (user's ruling, 2026-12-04): under it CreateShape reaches 99.6, not exact, so the
   unit gains no match to justify the flag.
 - **NiPointer.h's `operator=( T * )` takes the reference through the member** (user's ruling, 2026-12-23, replacing the
@@ -521,6 +593,12 @@ The cases ruled so far:
   replacing the one that kept their braces): ShipClass::SetAlertLevel needs it, with its locals typed as their getters' classes. Those of NiTArray SetSize/SetAt are in, with SetAtGrow returning `int` as DamageTool.exe's symbol and the
   one-statement bodies unbraced (user's ruling, 2026-12-23, replacing the one that kept them and the brace trade out):
   three GetViewerStrings match and nothing is lost.
+- **NiFrustum has no constructor** (user's ruling, 2026-12-28): the debug engine calls none (AnimOnly 0x42571E) and retail has no
+  initialiser for the game's static one (0x97EFE8), so its users fill a named frustum. SetClass::Render (pending when exact),
+  MapWindow::CreateStalkLines and PyEmbed::SaveModuleState are accepted losses. The Bezier array templates (NiTSimpleArray.h,
+  NiTSimpleMultArray.h) return early and assert as their debug copies, and they and NiBezierHash have unbraced one-statement
+  tests like NiTArray and NiTList; NiBezierCylinder::RefineStrip counts with four unbraced bodies of its own under a
+  `RULE-EXCEPTION` (R35).
 - **A statement the debug build proves keeps its `// BUG: redundant:` label even where release drops it** (user's
   ruling, 2026-11-22): NiBezierCylinder::VirtualSlot49's second `split = true` (AnimOnly 0x4F40A1) stays, its note naming
   the debug copy as the instruction of its own; the label still never excuses a statement no build shows.

@@ -5,8 +5,8 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007963a0 _$E56
-// FUNCTION: STBC 0x007963c0 _$E55
+// FUNCTION: STBC 0x007963a0 _$E72
+// FUNCTION: STBC 0x007963c0 _$E71
 // FUNCTION: STBC 0x007963d0 _$E17
 // FUNCTION: STBC 0x007963e0 _$E14
 // FUNCTION: STBC 0x007963f0 _$E16
@@ -60,7 +60,9 @@ NiLinRotKey::Copy
 */
 // FUNCTION: STBC 0x796260
 NiRotKey *NiLinRotKey::Copy( NiRotKey *key ) {
-	return new NiLinRotKey( key->time, key->quat );
+	NiLinRotKey *copy = new NiLinRotKey( key->GetTime(), key->GetQuaternion() );
+	assert( copy );
+	return copy;
 }
 
 /*
@@ -70,7 +72,7 @@ NiLinRotKey::Interpolate
 */
 // FUNCTION: STBC 0x7962C0
 NiQuaternion NiLinRotKey::Interpolate( float t, NiRotKey *key0, NiRotKey *key1 ) {
-	return NiQuaternion::Slerp( t, key0->quat, key1->quat );
+	return NiQuaternion::Slerp( t, key0->GetQuaternion(), key1->GetQuaternion() );
 }
 
 /*

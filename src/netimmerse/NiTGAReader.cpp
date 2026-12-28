@@ -10,15 +10,15 @@
 #include "NiImageFile.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00825750 _$E54
+// FUNCTION: STBC 0x00825750 _$E70
 // FUNCTION: STBC 0x00825770 _$E17
 // FUNCTION: STBC 0x00825790 _$E15
 // FUNCTION: STBC 0x008257a0 _$E23
 // FUNCTION: STBC 0x008257c0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008257d0 _$E40
-// FUNCTION: STBC 0x008257e0 _$E47
+// FUNCTION: STBC 0x008257d0 _$E56
+// FUNCTION: STBC 0x008257e0 _$E63
 
 // the image types
 #define TGA_MAP				1
@@ -62,7 +62,7 @@ struct NiTGAHeader {
 
 // a color map entry packed red, green, blue, alpha from the low byte up;
 // the readers take its bytes in memory order
-#define TGA_PACK( r, g, b, a )	( ( ( ( ( ( a ) << 8 ) | ( b ) ) << 8 | ( g ) ) << 8 ) | ( r ) )
+#define TGA_PACK( r, g, b, a )	( ( r ) | ( ( g ) << 8 ) | ( ( b ) << 16 ) | ( ( a ) << 24 ) )
 #define TGA_RED( p )			( ( (unsigned char *)&( p ) )[0] )
 #define TGA_GREEN( p )			( ( (unsigned char *)&( p ) )[1] )
 #define TGA_BLUE( p )			( ( (unsigned char *)&( p ) )[2] )
@@ -81,13 +81,14 @@ static void GetPixel24( NiFile &file, unsigned char *dest, int size );
 ================
 GetByte
 
-One byte of the file, through NiStream.h's NiBinaryStreamLoad: retail
-calls its unsigned char copy (0x803650) where VC6 stops expanding it.
+One byte of the file, through NiBinaryStream.h's NiStreamLoadBinary (AnimOnly.exe
+0x4663DE); retail calls the unsigned char copy (0x803650) of the
+NiBinaryStreamLoad under it where VC6 stops expanding it.
 ================
 */
 static unsigned char GetByte( NiFile &file ) {
 	unsigned char value;
-	NiBinaryStreamLoad( file, &value, 1 );
+	NiStreamLoadBinary( file, &value, 1 );
 	return value;
 }
 
@@ -114,7 +115,7 @@ static void GetMapEntry( NiFile &file, unsigned int *value, int size ) {
 		k = GetByte( file );
 		r = ( k & 0x7C ) << 1;
 		g = ( ( k & 0x03 ) << 6 ) + ( ( j & 0xE0 ) >> 2 );
-		b = j << 3;
+		b = ( j & 0x1F ) << 3;
 		a = 255;
 		break;
 	case 32:
@@ -179,7 +180,7 @@ static void GetPixelRGBA( NiFile &file, unsigned char *dest, int size ) {
 		index = ( (unsigned int)k << 8 ) + j;
 		red = ( k & 0x7C ) << 1;
 		green = ( ( k & 0x03 ) << 6 ) + ( ( j & 0xE0 ) >> 2 );
-		blue = j << 3;
+		blue = ( j & 0x1F ) << 3;
 		alpha = 255;
 		break;
 	// 32 before 24, as in GetPixel24: retail expands the 24 bit reads and
@@ -222,8 +223,10 @@ ReadHeader
 
 Reads the file header and splits its flags byte; skips the image id.
 netpbm's tgatoppm, which the reader follows, reads it in its own static
-readtga( ifp, tgaP ); retail's call set needs this level (it moves 106
-tuples out of the reader's own cost). The name is invented.
+readtga( ifp, tgaP ), and the SDK's debug NetImmerse 3.1 has it as a
+function of its own too (AnimOnly.exe 0x4661D2, called by NiReadTGA's copy
+0x465CE0); retail's call set needs this level (it moves 106 tuples out of
+the reader's own cost). The name is invented.
 ================
 */
 static void ReadHeader( NiFile &file, NiTGAHeader *header ) {
@@ -247,11 +250,14 @@ NiReadTGA
 Reads a color-mapped, true-color or grey Targa image, plain or run-length
 encoded, of 8, 15, 16, 24 or 32 bits a pixel; a 32 bit image keeps its
 alpha. The rows may be stored bottom up and interleaved.
+The debug copy (AnimOnly.exe 0x465CE0) also keeps netpbm's maxval (255 or
+31) in the two size switches and tests it against 255, and makes alpha with
+a conditional expression; retail's call set doesn't bear either (50.2 and
+44.3 with them).
 ================
 */
 // FUNCTION: STBC 0x824C70
 bool NiReadTGA( NiFile &file, NiRawImageData *image ) {
-	// MATCH-PENDING: R17, ReadHeader is invented (user's ruling of 2026-11-22: undecided): only the inline budget shows it, netpbm's readtga() reads the header at this level
 	NiTGAHeader header;
 	bool alpha;
 	int row, col, realRow, trueRow, baseRow;
@@ -425,7 +431,7 @@ static void GetPixel24( NiFile &file, unsigned char *dest, int size ) {
 		index = ( (unsigned int)k << 8 ) + j;
 		red = ( k & 0x7C ) << 1;
 		green = ( ( k & 0x03 ) << 6 ) + ( ( j & 0xE0 ) >> 2 );
-		blue = j << 3;
+		blue = ( j & 0x1F ) << 3;
 		break;
 	case 32:
 		blue = GetByte( file );
@@ -448,7 +454,7 @@ encode:
 		unsigned char *entry = (unsigned char *)&colorMap[index];
 		dest[0] = *entry++;
 		dest[1] = *entry++;
-		dest[2] = *entry;
+		dest[2] = *entry++;
 	} else {
 		dest[0] = red;
 		dest[1] = green;

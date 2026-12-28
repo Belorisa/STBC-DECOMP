@@ -40,7 +40,7 @@
 #include "DamageBitArray.h"
 #include "MetaVolume.h"
 #include "DamageMesh.h"
-#include "NiBinaryVoxelExtraData.h"
+#include "NiTriShape.h"
 #include "NiNode.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -48,14 +48,15 @@
 #include "NiTArray.h"
 #include "NiTList.h"
 #include "NiTMap.h"
-#include "NiTriShape.h"
 #include "NiColor.h"
 #include "DamageVoxelGrid.h"
 
 #include <math.h>
 #include <string.h>
 
+class NiBinaryVoxelExtraData;
 class NiTextureProperty;
+class VoxelBsp;
 
 /*
 ================
@@ -122,6 +123,13 @@ public:
 							unsigned int index = ( ( size[1] + 1 ) * z + y ) * ( size[0] + 1 ) + x;
 							intactPoints[index >> 3] &= ~( 1 << ( index & 7 ) );
 						}
+	// marks the cell walked in this Refresh; true when it was marked already
+	// (invented)
+	bool				MarkVisited( unsigned short x, unsigned short y, unsigned short z ) {
+							return visitedCells.TestAndSet( ( size[1] * z + y ) * size[0] + x );
+						}
+	// empties a layer's visited marks (invented)
+	static void			ClearBuffer( unsigned char *buffer, int count ) { memset( buffer, 0, count ); }
 	// the neighbours of the cell, set in the current grid, that both the
 	// voxel data and the intact corners' pattern give; 0 otherwise (name
 	// invented: FloodRun keeps it per cell of the run as the run's mask)
@@ -349,7 +357,8 @@ protected:
 	// keeps no copy: its one caller expands it)
 	void				PopVoxelClipedTris( __int64 key ) {
 							IndexChunk *chunk;
-							if ( clippedVoxelTris.GetAt( key, chunk ) ) {
+							bool found = clippedVoxelTris.GetAt( key, chunk );
+							if ( found ) {
 								delete chunk;
 								clippedVoxelTris.RemoveAt( key );
 							}
@@ -388,7 +397,7 @@ protected:
 	NiTList<DamageCell>	floodQueue;			// 0xAC the cells FloodGroup has still to visit (name invented)
 	unsigned int		seedCount;			// 0xC4 the cells set in seedCells (name invented)
 	DamageBitArray		seedCells;			// 0xC8 a bit per cell the damage cut through; each group is flooded from one (name invented)
-	int					unknownD0;			// 0xD0
+	int					unknownD0;			// 0xD0, 0xD4: nothing reads or writes them
 	unsigned short		unknownD4;			// 0xD4
 	unsigned short		searchLower[3];		// 0xD6 the box FindSetCell searches
 	unsigned short		searchUpper[3];		// 0xDC past it
@@ -408,9 +417,9 @@ protected:
 	NiTList<DamageVoxelGrid *>	grids;		// 0x120 owned
 	NiPointer<NiNode>	gridLinesNode;		// 0x138 a node with z-buffered properties: the grids' lines hang under it (name invented)
 
-	static FeatureCollector *	mesh;	// the shared mesh the volume damage geometry is built in
-	static NiColor		gridColors[5];		// the grids' line colours, in turn
-	static unsigned int	cubeEdges[256];		// the edges each corner pattern's surface crosses (BuildTables)
+	static FeatureCollector *	featureCollector;	// the shared mesh the volume damage geometry is built in (DamageTool.exe's ms_FeatureCollector, 0x4D2FB0, which its Initialize and Terminate make and delete likewise)
+	static NiColor		gridColors[5];		// the grids' line colours, in turn (name invented)
+	static unsigned int	cubeEdges[256];		// the edges each corner pattern's surface crosses (BuildTables; name invented)
 	static unsigned int	cubeNeighbours[256];	// the neighbours of the 26 that share a corner of each pattern (BuildTables; name invented)
 };
 

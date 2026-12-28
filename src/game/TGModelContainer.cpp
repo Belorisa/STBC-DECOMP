@@ -27,40 +27,40 @@
 // FUNCTION: STBC 0x006c99c0 _$E35
 // FUNCTION: STBC 0x006c99d0 _$E37
 // FUNCTION: STBC 0x006c99e0 _$E36
-// FUNCTION: STBC 0x006c99f0 _$E231
-// FUNCTION: STBC 0x006c9a10 _$E230
+// FUNCTION: STBC 0x006c99f0 _$E167
+// FUNCTION: STBC 0x006c9a10 _$E166
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006c9a20 _$E52
-// FUNCTION: STBC 0x006c9a30 _$E51
-// FUNCTION: STBC 0x006c9a40 _$E60
-// FUNCTION: STBC 0x006c9a50 _$E59
-// FUNCTION: STBC 0x006c9a60 _$E64
-// FUNCTION: STBC 0x006c9a70 _$E63
-// FUNCTION: STBC 0x006c9a80 _$E68
-// FUNCTION: STBC 0x006c9a90 _$E67
-// FUNCTION: STBC 0x006c9aa0 _$E72
-// FUNCTION: STBC 0x006c9ab0 _$E71
-// FUNCTION: STBC 0x006c9ac0 _$E94
-// FUNCTION: STBC 0x006c9ad0 _$E93
-// FUNCTION: STBC 0x006c9b00 _$E210
-// FUNCTION: STBC 0x006c9b10 _$E209
-// FUNCTION: STBC 0x006c9b20 _$E56
-// FUNCTION: STBC 0x006c9b30 _$E55
-// FUNCTION: STBC 0x006c9b40 _$E101
-// FUNCTION: STBC 0x006c9b50 _$E100
-// FUNCTION: STBC 0x006c9b60 _$E114
-// FUNCTION: STBC 0x006c9b70 _$E113
-// FUNCTION: STBC 0x006c9b80 _$E206
-// FUNCTION: STBC 0x006c9b90 _$E205
-// FUNCTION: STBC 0x006c9ba0 _$E214
-// FUNCTION: STBC 0x006c9bb0 _$E213
-// FUNCTION: STBC 0x006c9bc0 _$E221
-// FUNCTION: STBC 0x006c9bd0 _$E220
+// FUNCTION: STBC 0x006c9a20 _$E68
+// FUNCTION: STBC 0x006c9a30 _$E67
+// FUNCTION: STBC 0x006c9a40 _$E72
+// FUNCTION: STBC 0x006c9a50 _$E71
+// FUNCTION: STBC 0x006c9a60 _$E76
+// FUNCTION: STBC 0x006c9a70 _$E75
+// FUNCTION: STBC 0x006c9a80 _$E80
+// FUNCTION: STBC 0x006c9a90 _$E79
+// FUNCTION: STBC 0x006c9aa0 _$E84
+// FUNCTION: STBC 0x006c9ab0 _$E83
+// FUNCTION: STBC 0x006c9ac0 _$E106
+// FUNCTION: STBC 0x006c9ad0 _$E105
+// FUNCTION: STBC 0x006c9b00 _$E115
+// FUNCTION: STBC 0x006c9b10 _$E114
+// FUNCTION: STBC 0x006c9b20 _$E120
+// FUNCTION: STBC 0x006c9b30 _$E119
+// FUNCTION: STBC 0x006c9b40 _$E127
+// FUNCTION: STBC 0x006c9b50 _$E126
+// FUNCTION: STBC 0x006c9b60 _$E140
+// FUNCTION: STBC 0x006c9b70 _$E139
+// FUNCTION: STBC 0x006c9b80 _$E147
+// FUNCTION: STBC 0x006c9b90 _$E146
+// FUNCTION: STBC 0x006c9ba0 _$E151
+// FUNCTION: STBC 0x006c9bb0 _$E150
+// FUNCTION: STBC 0x006c9bc0 _$E158
+// FUNCTION: STBC 0x006c9bd0 _$E157
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x006c9ae0 _$E119
-// FUNCTION: STBC 0x006c9af0 _$E118
+// FUNCTION: STBC 0x006c9ae0 _$E111
+// FUNCTION: STBC 0x006c9af0 _$E110
 
 /*
 ================
@@ -176,7 +176,7 @@ bool TGModelContainer::Load( char *file_, char *texturePath_ ) {
 	if ( manager != NULL ) {
 		loader.SetImagePalette( &manager->sharedImages );
 	}
-	if ( texturePath != NULL && ( NiStream::searchPath == NULL || strcmp( NiStream::searchPath, texturePath ) != 0 ) ) {
+	if ( texturePath != NULL && ( NiStream::envPath == NULL || strcmp( NiStream::envPath, texturePath ) != 0 ) ) {
 		NiStream::SetEnvFilePath( texturePath );
 	}
 	if ( !loader.Load( file ) || !ExtractModel( &loader ) ) {
@@ -201,7 +201,7 @@ bool TGModelContainer::DoIncrementalLoad( void ) {
 	if ( file != NULL ) {
 		if ( stream == NULL ) {
 			stream = new NiStream;
-			if ( texturePath != NULL && ( NiStream::searchPath == NULL || strcmp( NiStream::searchPath, texturePath ) != 0 ) ) {
+			if ( texturePath != NULL && ( NiStream::envPath == NULL || strcmp( NiStream::envPath, texturePath ) != 0 ) ) {
 				NiStream::SetEnvFilePath( texturePath );
 			}
 			if ( manager != NULL ) {

@@ -34,6 +34,10 @@ public:
 
 	float					GetInTangent() const { return inTangent; }
 	float					GetOutTangent() const { return outTangent; }
+	// (Gamebryo 1.1.2: NiBezFloatKey.inl; AnimOnly.exe 0x49AA90 and
+	// 0x49AAB0, called by NiMorpherController::LoadBinary)
+	void					SetInTan( float inTangent_ ) { inTangent = inTangent_; }
+	void					SetOutTan( float outTangent_ ) { outTangent = outTangent_; }
 
 	// fills in the BEZKEY entries of the tables, once; 1 on the first call
 	// (name invented)

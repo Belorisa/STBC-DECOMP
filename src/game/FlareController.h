@@ -134,7 +134,7 @@ protected:
 	float					flareLife;				// 0x68 seconds
 	float					flareLifeVariance;		// 0x6C
 	float					emitTimer;				// 0x70 the time owed to the next flare
-	float					unknown74;				// 0x74
+	float					unknown74;				// 0x74 nothing reads or writes it
 	float					emitFrequency;			// 0x78 seconds between flares
 	float					emitFrequencyVariance;	// 0x7C
 	int						numActive;				// 0x80 the live flares

@@ -6,11 +6,10 @@
 
 #include "NiParticleBomb.h"
 #include "NiMatrix3.h"
-#include "NiGravity.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0079fa50 _$E69
-// FUNCTION: STBC 0x0079fa70 _$E68
+// FUNCTION: STBC 0x0079fa50 _$E81
+// FUNCTION: STBC 0x0079fa70 _$E80
 // FUNCTION: STBC 0x0079fa80 _$E17
 // FUNCTION: STBC 0x0079fa90 _$E14
 // FUNCTION: STBC 0x0079faa0 _$E16
@@ -21,17 +20,17 @@
 // FUNCTION: STBC 0x0079faf0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0079fb00 _$E37
-// FUNCTION: STBC 0x0079fb10 _$E36
-// FUNCTION: STBC 0x0079fb20 _$E41
-// FUNCTION: STBC 0x0079fb30 _$E40
-// FUNCTION: STBC 0x0079fb80 _$E50
-// FUNCTION: STBC 0x0079fb90 _$E49
+// FUNCTION: STBC 0x0079fb00 _$E53
+// FUNCTION: STBC 0x0079fb10 _$E52
+// FUNCTION: STBC 0x0079fb20 _$E57
+// FUNCTION: STBC 0x0079fb30 _$E56
+// FUNCTION: STBC 0x0079fb80 _$E66
+// FUNCTION: STBC 0x0079fb90 _$E65
 
-// FUNCTION: STBC 0x0079f0b0 _$E62
-// FUNCTION: STBC 0x0079f0c0 _$E58
-// FUNCTION: STBC 0x0079f0e0 _$E61
-// FUNCTION: STBC 0x0079f0f0 _$E59
+// FUNCTION: STBC 0x0079f0b0 _$E74
+// FUNCTION: STBC 0x0079f0c0 _$E70
+// FUNCTION: STBC 0x0079f0e0 _$E73
+// FUNCTION: STBC 0x0079f0f0 _$E71
 // DATA: STBC 0x9A0368 ?rtti@NiParticleBomb@@2VNiRTTI@@B
 const NiRTTI NiParticleBomb::rtti( "NiParticleBomb", &NiForce::rtti );
 
@@ -91,7 +90,10 @@ NiParticleBomb::Apply
 
 Pushes the particle for the part of the step that overlaps the bomb's
 duration, away from the point, the axis or the plane, by deltaV per
-second weakened by the decay.
+second weakened by the decay. The debug copy (AnimOnly.exe 0x48B402)
+clamps the overlap to zero and nests the rest under the two tests;
+retail's bytes hold the early returns (its negated direction calls the
+NiPoint3 constructor, which the nested form expands).
 ================
 */
 // FUNCTION: STBC 0x79F3C0
@@ -142,7 +144,7 @@ bool NiParticleBomb::Apply( NiPoint3 &position_, NiPoint3 &velocity, float &delt
 	} else if ( decayType == EXPONENTIAL ) {
 		falloff = 1.0f / NiExp( distance / decay );
 	}
-	velocity += dir * ( falloff * deltaV * overlap );
+	velocity += ( falloff * deltaV * overlap ) * dir;
 	return false;
 }
 

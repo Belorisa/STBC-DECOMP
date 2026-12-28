@@ -57,20 +57,19 @@ Counted by `python tools/decomp.py gate` (see `AGENTS.md`).
 | module | matched under the rules | bytes matched | MATCH-PENDING |
 |---|---|---|---|
 | Python 1.5.2 | 1490 | 1490 | 0 |
-| SWIG `App` wrappers (`game/AppWrap`) | 5579 | 5579 | 0 |
-| Totally Games framework (`src/game`, other units) | 11081 | 11277 | 196 |
+| SWIG `App` wrappers (`game/AppWrap`) | 5580 | 5580 | 0 |
+| Totally Games framework (`src/game`, other units) | 11099 | 11314 | 215 |
 | MSVC6 C runtime (LIBCMT and LIBCPMT C members, `src/crt`) | 492 | 492 | 0 |
 | MSVC6 C++ runtime (LIBCPMT and LIBCMT C++ members, `src/cpprt`) | 214 | 214 | 0 |
-| NetImmerse 3.1 | 3652 | 3656 | 4 |
+| NetImmerse 3.1 | 3660 | 3661 | 1 |
 | GameSpy SDK (`src/gamespy`) | 134 | 134 | 0 |
-| **total** | **22642** | **22842** | **200** |
+| **total** | **22669** | **22885** | **216** |
 
-`.text` built from source: 4,294,866 of 4,745,714 bytes (90.500%) under the rules; bytes matched: 4,470,333 (94.197%).
+`.text` built from source: 4,347,442 of 4,745,714 bytes (91.608%) under the rules; bytes matched: 4,568,221 (96.260%).
 Compiler-generated static initialisers (`_$E`), counted apart: 60,251 of 60,255 matched, 4 MATCH-PENDING.
-Open work: 68 functions not yet exact, 200 MATCH-PENDING, 3 that don't compile or resolve.
-Behaves as retail (not byte-exact, never counted as matched): 383 of the 447 functions open at the run of 2026-12-06
-pass `tools/behave.py` with at least half of their code exercised; 45 more pass with less, 11 differ or probably differ,
-8 are inconclusive. Refreshed on request (`python tools/behave.py --all`), not at every merge.
+Open work: 28 functions not yet exact, 216 MATCH-PENDING, 0 that don't compile or resolve.
+Behaves as retail (not byte-exact, never counted as matched): of the 28 functions open on 2026-12-28, 24 pass
+`tools/behave.py` with at least half of their code exercised and 4 with less; none differs. Refreshed on request (`python tools/behave.py --all`), not at every merge.
 MATCH-PENDING functions (exact bytes, held back by a [match] rule) are listed in `config/exceptions.md`; what is
 open, by class and wall, is `python tools/openwork.py phases` and `triage`, the placeholder names still to give
 `python tools/names.py --summary`, and the playtest sightings `docs/issues/README.md`.

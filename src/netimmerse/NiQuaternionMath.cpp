@@ -84,15 +84,10 @@ the sine is too small to divide by and the vector is taken as it is.
 */
 // FUNCTION: STBC 0x816740
 NiQuaternion NiQuaternion::Exp( const NiQuaternion &q ) {
-	float angle = sqrtf( q.x * q.x + q.y * q.y + q.z * q.z );
-	float cs = (float)cos( angle );
-	float sn = (float)sin( angle );
-	float coeff;
-	if ( fabsf( sn ) < epsilon ) {
-		coeff = 1.0f;
-	} else {
-		coeff = sn / angle;
-	}
+	float angle = NiSqrt( q.x * q.x + q.y * q.y + q.z * q.z );
+	float cs = NiCos( angle );
+	float sn = NiSin( angle );
+	float coeff = NiAbs( sn ) < epsilon ? 1.0f : sn / angle;
 	NiQuaternion result( cs, coeff * q.x, coeff * q.y, coeff * q.z );
 	return result;
 }

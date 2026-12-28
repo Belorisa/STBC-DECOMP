@@ -6,18 +6,18 @@
 #include "NiStream.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007d9010 _$E37
-// FUNCTION: STBC 0x007d9020 _$E41
+// FUNCTION: STBC 0x007d9010 _$E53
+// FUNCTION: STBC 0x007d9020 _$E57
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007d8f90 _$E54
+// FUNCTION: STBC 0x007d8f90 _$E70
 // FUNCTION: STBC 0x007d8fb0 _$E17
 // FUNCTION: STBC 0x007d8fd0 _$E15
 // FUNCTION: STBC 0x007d8fe0 _$E23
 // FUNCTION: STBC 0x007d9000 _$E21
 
-// FUNCTION: STBC 0x007d8d30 _$E47
-// FUNCTION: STBC 0x007d8d50 _$E44
+// FUNCTION: STBC 0x007d8d30 _$E63
+// FUNCTION: STBC 0x007d8d50 _$E60
 // DATA: STBC 0x9A1490 ?rtti@NiAccumulator@@2VNiRTTI@@B
 const NiRTTI NiAccumulator::rtti( "NiAccumulator", &NiObject::rtti );
 

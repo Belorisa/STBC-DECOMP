@@ -173,7 +173,7 @@ NiTMap::~NiTMap
 // FUNCTION: STBC 0x7D8260 ??1?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@UAE@XZ
 // FUNCTION: STBC 0x7D8330 ??_G?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@UAEPAXI@Z
 // FUNCTION: STBC 0x44EFA0 ??_G?$NiTMap@PBDV?$NiPointer@VNiImage@@@@@@UAEPAXI@Z
-// FUNCTION: STBC 0x7D7930 ??_G?$NiTMap@PAUIDirectDraw7@@PAVD3DLRUTextureManager@@@@UAEPAXI@Z
+// FUNCTION: STBC 0x7D7930 ??_G?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@UAEPAXI@Z
 // FUNCTION: STBC 0x7CBC70 ??1?$NiTMap@IPAVManagerItem@D3DVBManager@@@@UAE@XZ
 // FUNCTION: STBC 0x7CBD40 ??_G?$NiTMap@IPAVManagerItem@D3DVBManager@@@@UAEPAXI@Z
 // FUNCTION: STBC 0x6F6B10 ?KeyToHashIndex@?$NiTMap@HM@@MBEIH@Z @game/TGAttrTable
@@ -274,7 +274,7 @@ The key's value modulo the hash size.
 // FUNCTION: STBC 0x7D1D50 ?KeyToHashIndex@?$NiTMap@HPAVLightObj@D3DLightState@@@@MBEIH@Z
 // FUNCTION: STBC 0x7D82D0 ?KeyToHashIndex@?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@MBEIH@Z
 // FUNCTION: STBC 0x44ECE0 ?KeyToHashIndex@?$NiTMap@PBDV?$NiPointer@VNiImage@@@@@@MBEIPBD@Z
-// FUNCTION: STBC 0x7D7880 ?KeyToHashIndex@?$NiTMap@PAUIDirectDraw7@@PAVD3DLRUTextureManager@@@@MBEIPAUIDirectDraw7@@@Z
+// FUNCTION: STBC 0x7D7880 ?KeyToHashIndex@?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@MBEIPAUIDirectDraw7@@@Z
 // FUNCTION: STBC 0x7CBCE0 ?KeyToHashIndex@?$NiTMap@IPAVManagerItem@D3DVBManager@@@@MBEII@Z
 // FUNCTION: STBC 0x6EFCD0 ?KeyToHashIndex@?$NiTMap@JPAX@@MBEIJ@Z @game/TGObjectModule
 // FUNCTION: STBC 0x70A570 ?KeyToHashIndex@?$NiTMap@PBDPAVTGSound@@@@MBEIPBD@Z @game/TGSoundModule
@@ -338,7 +338,7 @@ NiTMap::IsKeysEqual
 // FUNCTION: STBC 0x7D1D60 ?IsKeysEqual@?$NiTMap@HPAVLightObj@D3DLightState@@@@MBE_NHH@Z
 // FUNCTION: STBC 0x7D82E0 ?IsKeysEqual@?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@MBE_NHH@Z
 // FUNCTION: STBC 0x44ECF0 ?IsKeysEqual@?$NiTMap@PBDV?$NiPointer@VNiImage@@@@@@MBE_NPBD0@Z
-// FUNCTION: STBC 0x7D7890 ?IsKeysEqual@?$NiTMap@PAUIDirectDraw7@@PAVD3DLRUTextureManager@@@@MBE_NPAUIDirectDraw7@@0@Z
+// FUNCTION: STBC 0x7D7890 ?IsKeysEqual@?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@MBE_NPAUIDirectDraw7@@0@Z
 // FUNCTION: STBC 0x7CBCF0 ?IsKeysEqual@?$NiTMap@IPAVManagerItem@D3DVBManager@@@@MBE_NII@Z
 // FUNCTION: STBC 0x6EFCE0 ?IsKeysEqual@?$NiTMap@JPAX@@MBE_NJJ@Z @game/TGObjectModule
 // FUNCTION: STBC 0x70A580 ?IsKeysEqual@?$NiTMap@PBDPAVTGSound@@@@MBE_NPBD0@Z @game/TGSoundModule
@@ -404,7 +404,7 @@ Fills a new or reused item.
 // FUNCTION: STBC 0x7D1D80 ?SetValue@?$NiTMap@HPAVLightObj@D3DLightState@@@@MAEXPAV?$NiTMapItem@HPAVLightObj@D3DLightState@@@@HPAVLightObj@D3DLightState@@@Z
 // FUNCTION: STBC 0x7D8300 ?SetValue@?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@MAEXPAV?$NiTMapItem@HPAVMaterialObj@D3DMaterialState@@@@HPAVMaterialObj@D3DMaterialState@@@Z
 // FUNCTION: STBC 0x44ED10 ?SetValue@?$NiTMap@PBDV?$NiPointer@VNiImage@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VNiImage@@@@@@PBDV?$NiPointer@VNiImage@@@@@Z
-// FUNCTION: STBC 0x7D78B0 ?SetValue@?$NiTMap@PAUIDirectDraw7@@PAVD3DLRUTextureManager@@@@MAEXPAV?$NiTMapItem@PAUIDirectDraw7@@PAVD3DLRUTextureManager@@@@PAUIDirectDraw7@@PAVD3DLRUTextureManager@@@Z
+// FUNCTION: STBC 0x7D78B0 ?SetValue@?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@MAEXPAV?$NiTMapItem@PAUIDirectDraw7@@PAVD3DTextureManager@@@@PAUIDirectDraw7@@PAVD3DTextureManager@@@Z
 // FUNCTION: STBC 0x7CBD10 ?SetValue@?$NiTMap@IPAVManagerItem@D3DVBManager@@@@MAEXPAV?$NiTMapItem@IPAVManagerItem@D3DVBManager@@@@IPAVManagerItem@D3DVBManager@@@Z
 // FUNCTION: STBC 0x6EFD00 ?SetValue@?$NiTMap@JPAX@@MAEXPAV?$NiTMapItem@JPAX@@JPAX@Z @game/TGObjectModule
 // FUNCTION: STBC 0x70A5A0 ?SetValue@?$NiTMap@PBDPAVTGSound@@@@MAEXPAV?$NiTMapItem@PBDPAVTGSound@@@@PBDPAVTGSound@@@Z @game/TGSoundModule
@@ -470,7 +470,7 @@ Releases what SetValue took for an item; nothing for plain keys.
 // FUNCTION: STBC 0x7D1DA0 ?ClearValue@?$NiTMap@HPAVLightObj@D3DLightState@@@@MAEXPAV?$NiTMapItem@HPAVLightObj@D3DLightState@@@@@Z
 // FUNCTION: STBC 0x7D8320 ?ClearValue@?$NiTMap@HPAVMaterialObj@D3DMaterialState@@@@MAEXPAV?$NiTMapItem@HPAVMaterialObj@D3DMaterialState@@@@@Z
 // FUNCTION: STBC 0x44EDA0 ?ClearValue@?$NiTMap@PBDV?$NiPointer@VNiImage@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VNiImage@@@@@@@Z
-// FUNCTION: STBC 0x7D78D0 ?ClearValue@?$NiTMap@PAUIDirectDraw7@@PAVD3DLRUTextureManager@@@@MAEXPAV?$NiTMapItem@PAUIDirectDraw7@@PAVD3DLRUTextureManager@@@@@Z
+// FUNCTION: STBC 0x7D78D0 ?ClearValue@?$NiTMap@PAUIDirectDraw7@@PAVD3DTextureManager@@@@MAEXPAV?$NiTMapItem@PAUIDirectDraw7@@PAVD3DTextureManager@@@@@Z
 // FUNCTION: STBC 0x7CBD30 ?ClearValue@?$NiTMap@IPAVManagerItem@D3DVBManager@@@@MAEXPAV?$NiTMapItem@IPAVManagerItem@D3DVBManager@@@@@Z
 // FUNCTION: STBC 0x6EFD20 ?ClearValue@?$NiTMap@JPAX@@MAEXPAV?$NiTMapItem@JPAX@@@Z @game/TGObjectModule
 // FUNCTION: STBC 0x70A5C0 ?ClearValue@?$NiTMap@PBDPAVTGSound@@@@MAEXPAV?$NiTMapItem@PBDPAVTGSound@@@@@Z @game/TGSoundModule

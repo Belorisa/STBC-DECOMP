@@ -10,38 +10,39 @@
 #include <string.h>
 
 #include "TGModelManager.h"
+#include "TGModelContainer.h"
 #include "ModelHelpers.h"
 #include "TGStream.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006c4700 _$E52
-// FUNCTION: STBC 0x006c4710 _$E51
-// FUNCTION: STBC 0x006c4720 _$E60
-// FUNCTION: STBC 0x006c4730 _$E59
-// FUNCTION: STBC 0x006c4740 _$E64
-// FUNCTION: STBC 0x006c4750 _$E63
-// FUNCTION: STBC 0x006c4790 _$E68
-// FUNCTION: STBC 0x006c47a0 _$E67
-// FUNCTION: STBC 0x006c47b0 _$E72
-// FUNCTION: STBC 0x006c47c0 _$E71
-// FUNCTION: STBC 0x006c47d0 _$E94
-// FUNCTION: STBC 0x006c47e0 _$E93
-// FUNCTION: STBC 0x006c47f0 _$E119
-// FUNCTION: STBC 0x006c4800 _$E118
-// FUNCTION: STBC 0x006c4810 _$E210
-// FUNCTION: STBC 0x006c4820 _$E209
-// FUNCTION: STBC 0x006c4830 _$E56
-// FUNCTION: STBC 0x006c4840 _$E55
-// FUNCTION: STBC 0x006c4850 _$E101
-// FUNCTION: STBC 0x006c4860 _$E100
-// FUNCTION: STBC 0x006c4870 _$E114
-// FUNCTION: STBC 0x006c4880 _$E113
-// FUNCTION: STBC 0x006c4890 _$E206
-// FUNCTION: STBC 0x006c48a0 _$E205
-// FUNCTION: STBC 0x006c48b0 _$E214
-// FUNCTION: STBC 0x006c48c0 _$E213
-// FUNCTION: STBC 0x006c48d0 _$E221
-// FUNCTION: STBC 0x006c48e0 _$E220
+// FUNCTION: STBC 0x006c4700 _$E68
+// FUNCTION: STBC 0x006c4710 _$E67
+// FUNCTION: STBC 0x006c4720 _$E72
+// FUNCTION: STBC 0x006c4730 _$E71
+// FUNCTION: STBC 0x006c4740 _$E76
+// FUNCTION: STBC 0x006c4750 _$E75
+// FUNCTION: STBC 0x006c4790 _$E80
+// FUNCTION: STBC 0x006c47a0 _$E79
+// FUNCTION: STBC 0x006c47b0 _$E84
+// FUNCTION: STBC 0x006c47c0 _$E83
+// FUNCTION: STBC 0x006c47d0 _$E106
+// FUNCTION: STBC 0x006c47e0 _$E105
+// FUNCTION: STBC 0x006c47f0 _$E111
+// FUNCTION: STBC 0x006c4800 _$E110
+// FUNCTION: STBC 0x006c4810 _$E115
+// FUNCTION: STBC 0x006c4820 _$E114
+// FUNCTION: STBC 0x006c4830 _$E120
+// FUNCTION: STBC 0x006c4840 _$E119
+// FUNCTION: STBC 0x006c4850 _$E127
+// FUNCTION: STBC 0x006c4860 _$E126
+// FUNCTION: STBC 0x006c4870 _$E140
+// FUNCTION: STBC 0x006c4880 _$E139
+// FUNCTION: STBC 0x006c4890 _$E147
+// FUNCTION: STBC 0x006c48a0 _$E146
+// FUNCTION: STBC 0x006c48b0 _$E151
+// FUNCTION: STBC 0x006c48c0 _$E150
+// FUNCTION: STBC 0x006c48d0 _$E158
+// FUNCTION: STBC 0x006c48e0 _$E157
 
 // The standard streams' initialisers and exit-time destructors (<iostream>):
 // retail lays them out after the unit's code, among its template copies.
@@ -55,14 +56,14 @@
 // FUNCTION: STBC 0x006c4510 _$E36
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006c4760 _$E247
-// FUNCTION: STBC 0x006c4780 _$E246
+// FUNCTION: STBC 0x006c4760 _$E187
+// FUNCTION: STBC 0x006c4780 _$E186
 
 // Its construction and exit-time destruction.
-// FUNCTION: STBC 0x006c3200 _$E240
-// FUNCTION: STBC 0x006c3210 _$E237
-// FUNCTION: STBC 0x006c3220 _$E239
-// FUNCTION: STBC 0x006c3230 _$E238
+// FUNCTION: STBC 0x006c3200 _$E180
+// FUNCTION: STBC 0x006c3210 _$E177
+// FUNCTION: STBC 0x006c3220 _$E179
+// FUNCTION: STBC 0x006c3230 _$E178
 // DATA: STBC 0x009976b0
 TGModelManager g_kModelManager;
 
@@ -250,10 +251,7 @@ Deletes the model of the file, whoever still uses it.
 */
 // FUNCTION: STBC 0x006c3c30 ?FreeModel@TGModelManager@@QAEXPAD@Z
 void TGModelManager::FreeModel( char *file ) {
-	int index = entries.Find( file );
-	if ( index >= 0 ) {
-		entries.DeleteAt( index );
-	}
+	entries.Delete( file );
 }
 
 /*

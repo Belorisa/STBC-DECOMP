@@ -38,7 +38,7 @@ public:
 	public:
 								LinkRecord() { dataLinkID = 0; }
 
-		unsigned int			dataLinkID;
+		NiFloatData *			dataLinkID;
 	};
 
 	// FUNCTION: STBC 0x4DB130 ?GetRTTI@NiFloatController@@UBEPBVNiRTTI@@XZ

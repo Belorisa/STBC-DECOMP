@@ -10,11 +10,11 @@
 #include <stddef.h>
 
 #include "TGModule.h"
-#include "NiAVObject.h"
 #include "NiAccumulator.h"
+#include "renderer/NiImage.h"
+#include "NiAVObject.h"
 #include "NiDynamicEffect.h"
 #include "NiExtraData.h"
-#include "renderer/NiImage.h"
 #include "NiObject.h"
 #include "NiObjectNET.h"
 #include "NiProperty.h"
@@ -23,8 +23,8 @@
 #include "NiTimeController.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0071e4e0 _$E215
-// FUNCTION: STBC 0x0071e500 _$E214
+// FUNCTION: STBC 0x0071e4e0 _$E151
+// FUNCTION: STBC 0x0071e500 _$E150
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0071e590 _$E32
@@ -37,28 +37,28 @@
 // FUNCTION: STBC 0x0071e600 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0071e610 _$E54
-// FUNCTION: STBC 0x0071e620 _$E53
-// FUNCTION: STBC 0x0071e630 _$E96
-// FUNCTION: STBC 0x0071e640 _$E95
-// FUNCTION: STBC 0x0071e650 _$E108
-// FUNCTION: STBC 0x0071e660 _$E107
-// FUNCTION: STBC 0x0071e670 _$E121
-// FUNCTION: STBC 0x0071e680 _$E120
-// FUNCTION: STBC 0x0071e690 _$E58
-// FUNCTION: STBC 0x0071e6a0 _$E57
-// FUNCTION: STBC 0x0071e6b0 _$E62
-// FUNCTION: STBC 0x0071e6c0 _$E61
-// FUNCTION: STBC 0x0071e6d0 _$E66
-// FUNCTION: STBC 0x0071e6e0 _$E65
-// FUNCTION: STBC 0x0071e6f0 _$E70
-// FUNCTION: STBC 0x0071e700 _$E69
-// FUNCTION: STBC 0x0071e710 _$E92
-// FUNCTION: STBC 0x0071e720 _$E91
-// FUNCTION: STBC 0x0071e730 _$E101
-// FUNCTION: STBC 0x0071e740 _$E100
-// FUNCTION: STBC 0x0071e750 _$E208
-// FUNCTION: STBC 0x0071e760 _$E207
+// FUNCTION: STBC 0x0071e610 _$E70
+// FUNCTION: STBC 0x0071e620 _$E69
+// FUNCTION: STBC 0x0071e630 _$E74
+// FUNCTION: STBC 0x0071e640 _$E73
+// FUNCTION: STBC 0x0071e650 _$E81
+// FUNCTION: STBC 0x0071e660 _$E80
+// FUNCTION: STBC 0x0071e670 _$E94
+// FUNCTION: STBC 0x0071e680 _$E93
+// FUNCTION: STBC 0x0071e690 _$E98
+// FUNCTION: STBC 0x0071e6a0 _$E97
+// FUNCTION: STBC 0x0071e6b0 _$E102
+// FUNCTION: STBC 0x0071e6c0 _$E101
+// FUNCTION: STBC 0x0071e6d0 _$E106
+// FUNCTION: STBC 0x0071e6e0 _$E105
+// FUNCTION: STBC 0x0071e6f0 _$E110
+// FUNCTION: STBC 0x0071e700 _$E109
+// FUNCTION: STBC 0x0071e710 _$E132
+// FUNCTION: STBC 0x0071e720 _$E131
+// FUNCTION: STBC 0x0071e730 _$E137
+// FUNCTION: STBC 0x0071e740 _$E136
+// FUNCTION: STBC 0x0071e750 _$E144
+// FUNCTION: STBC 0x0071e760 _$E143
 
 // DATA: STBC 0x0099c8a4
 TGModule *TGModule::first;

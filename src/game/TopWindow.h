@@ -163,7 +163,7 @@ public:
 
 protected:
 	bool			editMode;				// 0x4C
-	bool			unknown4D;				// 0x4D
+	bool			unknown4D;				// 0x4D only saved and loaded
 	bool			mouseWasLocked;			// 0x4E "fLockMouse" was set when the options menu came up (invented name)
 	TGParagraph *	badConnectionText;		// 0x50 shown by ShowBadConnectionText (invented name)
 	bool			keyboardInputAllowed;	// 0x54
@@ -178,7 +178,7 @@ protected:
 	long			fadeIconID;				// 0x70 the icon of the screen fade (invented name)
 	float			fadeEndTime;			// 0x74 the game time the fade reaches its colour (invented name)
 	NiColorA		fadeColor;				// 0x78 black for FadeOut, clear for FadeIn (invented name)
-	bool			unknown88;				// 0x88
+	bool			unknown88;				// 0x88 only saved and loaded
 	bool			optionsMenuDisabled;	// 0x89 set by DisableOptionsMenu (invented name)
 	long			lastRenderedSetID;		// 0x8C (invented name)
 

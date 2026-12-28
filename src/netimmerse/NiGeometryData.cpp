@@ -9,28 +9,28 @@
 #include "renderer/NiRender.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007eda20 _$E48
-// FUNCTION: STBC 0x007eda60 _$E56
-// FUNCTION: STBC 0x007eda90 _$E60
-// FUNCTION: STBC 0x007edaa0 _$E67
-// FUNCTION: STBC 0x007edab0 _$E80
-// FUNCTION: STBC 0x007edac0 _$E84
-// FUNCTION: STBC 0x007edad0 _$E88
-// FUNCTION: STBC 0x007edae0 _$E92
-// FUNCTION: STBC 0x007edaf0 _$E96
-// FUNCTION: STBC 0x007edb00 _$E111
-// FUNCTION: STBC 0x007edb10 _$E116
-// FUNCTION: STBC 0x007edb20 _$E199
+// FUNCTION: STBC 0x007eda20 _$E64
+// FUNCTION: STBC 0x007eda60 _$E72
+// FUNCTION: STBC 0x007eda90 _$E76
+// FUNCTION: STBC 0x007edaa0 _$E83
+// FUNCTION: STBC 0x007edab0 _$E96
+// FUNCTION: STBC 0x007edac0 _$E100
+// FUNCTION: STBC 0x007edad0 _$E104
+// FUNCTION: STBC 0x007edae0 _$E108
+// FUNCTION: STBC 0x007edaf0 _$E112
+// FUNCTION: STBC 0x007edb00 _$E127
+// FUNCTION: STBC 0x007edb10 _$E132
+// FUNCTION: STBC 0x007edb20 _$E139
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007eda00 _$E222
+// FUNCTION: STBC 0x007eda00 _$E162
 // FUNCTION: STBC 0x007ed9a0 _$E17
 // FUNCTION: STBC 0x007ed9c0 _$E15
 // FUNCTION: STBC 0x007ed9d0 _$E23
 // FUNCTION: STBC 0x007ed9f0 _$E21
 
-// FUNCTION: STBC 0x007ec9b0 _$E205
-// FUNCTION: STBC 0x007ec9d0 _$E202
+// FUNCTION: STBC 0x007ec9b0 _$E145
+// FUNCTION: STBC 0x007ec9d0 _$E142
 // DATA: STBC 0x9A1A60 ?rtti@NiGeometryData@@2VNiRTTI@@B
 const NiRTTI NiGeometryData::rtti( "NiGeometryData", &NiObject::rtti );
 
@@ -60,7 +60,7 @@ NiGeometryData::NiGeometryData( unsigned short vertexCount_, NiPoint3 *vertex_, 
 	normal = normal_;
 	color = color_;
 	texture = texture_;
-	if ( vertexCount > 0 && vertex ) {
+	if ( vertexCount_ > 0 && vertex ) {
 		bound.ComputeFromData( vertexCount, vertex );
 	}
 	id = nextID;
@@ -164,7 +164,7 @@ void NiGeometryData::CreateTextures( bool initialize, unsigned short sets ) {
 		delete [] texture;
 		texture = 0;
 	}
-	unsigned short count = vertexCount * sets;
+	unsigned short count = sets * vertexCount;
 	if ( !texture ) {
 		texture = new NiPoint2[count];
 		textureSets = sets;
@@ -213,19 +213,20 @@ first set when there are none. The name is invented.
 // FUNCTION: STBC 0x7ECF60
 void NiGeometryData::AppendTextureSet( NiPoint2 *set ) {
 	assert( set );
+	unsigned short i;
 	if ( texture == NULL ) {
 		texture = new NiPoint2[vertexCount];
 		assert( texture );
 		textureSets = 1;
-		for ( unsigned short i = 0; i < vertexCount; i++ ) {
+		for ( i = 0; i < vertexCount; i++ ) {
 			texture[i] = set[i];
 		}
 		return;
 	}
 
 	unsigned short count = vertexCount * textureSets;
-	NiPoint2 *newTextures = new NiPoint2[vertexCount + count];
-	for ( unsigned short i = 0; i < count; i++ ) {
+	NiPoint2 *newTextures = new NiPoint2[count + vertexCount];
+	for ( i = 0; i < count; i++ ) {
 		newTextures[i] = texture[i];
 	}
 	delete [] texture;
@@ -243,11 +244,21 @@ NiGeometryData::Replace
 */
 // FUNCTION: STBC 0x7ED080
 void NiGeometryData::Replace( unsigned short vertexCount_, NiPoint3 *vertex_, NiPoint3 *normal_, NiColorA *color_, NiPoint2 *texture_ ) {
+	assert( vertex_ );
 	delete [] vertex;
 	delete [] normal;
 	delete [] color;
 	delete [] texture;
-	SetData( vertexCount_, vertex_, normal_, color_, texture_ );
+
+	vertexCount = vertexCount_;
+	textureSets = texture_ ? 1 : 0;
+	vertex = vertex_;
+	normal = normal_;
+	if ( vertexCount_ > 0 ) {
+		bound.ComputeFromData( vertexCount, vertex );
+	}
+	color = color_;
+	texture = texture_;
 }
 
 /*
@@ -477,7 +488,7 @@ bool NiGeometryData::IsEqual( NiObject *object ) {
 		return false;
 	}
 
-	// NOTE: the second half tests the texture coordinates where the colours
+	// BUG: the second half tests the texture coordinates where the colours
 	// were meant: data with colours on one side only can compare equal
 	if ( ( color && !data->color ) || ( !texture && data->texture ) ) {
 		return false;

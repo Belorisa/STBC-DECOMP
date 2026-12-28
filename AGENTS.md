@@ -133,7 +133,8 @@ compiled. Generated output goes to `build/` (ignored): `build/obj/`, `build/repo
   one of them is wrong in our source: a local's or member's type, or the annotation. The callers' evidence decides
   which side is fixed.
 - `// MATCH-PENDING: <rule>, <reason>` inside a function records a reviewer's verdict the checker can't see (for
-  example an unused local kept only to reproduce a frame slot): the checker reports it as a [match] finding.
+  example an unused local kept only to reproduce a frame slot): the checker reports it as a [match] finding. It goes on the
+  body's first line: a note below an inner `// DATA:` annotation belongs to that datum and isn't read.
 - `// PARKED: <one-line reason>` directly under a `FUNCTION` annotation marks a bounded stop.
 - `// DRAFT: <what is still off>` directly under a `FUNCTION` annotation marks a phase 1 draft: structure from
   evidence, score short of exact, budget spent (orchestrator skill, "Phases"). Like any non-exact function it stays
@@ -171,7 +172,12 @@ section before relying on one (a merge acceptance, an invented helper, a flag, a
   `config/declaration_sensitive.txt`, `.claude/`, `AGENTS.md`, `docs/rulings.md`) unless the orchestrator has read
   that diff (`--allow-tooling`), and lists how much the lane changed `config/symbols.txt`, `config/vtables.txt` and
   `config/exceptions.md`.
-- **Lost matches go to the user**, with the standing exceptions `docs/rulings.md` lists, each accepted at merge
+- **A change with strong evidence goes in, the matches it costs included** (user's ruling, 2026-12-28): strong is retail
+  itself or an original build retail doesn't contradict; Gamebryo's text alone, or sources that disagree, go to the
+  user; what only budget, registers or schedule fit never costs a match. One commit per cause, each loss parked with a
+  card and shown to the user in a table after the merge; more than five exact functions lost to one cause go to the
+  user first (`docs/rulings.md`, "Merge acceptance"). The change is never undone to get a function back.
+- **Any other lost match goes to the user**, with the standing exceptions `docs/rulings.md` lists, each accepted at merge
   and listed. A function in `config/declaration_sensitive.txt` (only the user adds one) may flip between its known
   byte states when its source is unchanged: the states are recorded on its line by hash, and a state not recorded
   is a regression that goes to the user. A score dip in an edited, non-matching function is accepted with
@@ -240,7 +246,8 @@ These are the generic rules' load-bearing lines (the template has them in full).
   answer. A dip is not a rejection: keep a change that moves codegen toward retail's shape.
 - **Keep every exact match, and count it honestly**: a style rule the bytes defeat gets a `RULE-EXCEPTION` and the
   function counts; a [match] rule makes it `MATCH-PENDING`, kept and listed as open work.
-- **`historical > best`** in `config/baseline.json` is a lost match: recover it from version control before
+- **`historical > best`** in `config/baseline.json` is a lost match: unless its card names the evidence-backed change
+  that cost it, recover it from version control before
   inventing anything new.
 - **One class, one definition**, in a shared header; each function and global in its evidence-backed owner; access
   through typed members, never offset casts. Unclear identity: chase the evidence, else leave an identity-TODO,

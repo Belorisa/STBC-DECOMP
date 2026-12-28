@@ -4,20 +4,16 @@
 #include <assert.h>
 #include "NiForce.h"
 #include "NiStream.h"
-#include "NiFloatKey.h"
-#include "NiKeyType4FloatKey.h"
-#include "NiKeyType6FloatKey.h"
-#include "NiTCBFloatKey.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0079e620 _$E37
-// FUNCTION: STBC 0x0079e630 _$E36
-// FUNCTION: STBC 0x0079e640 _$E41
-// FUNCTION: STBC 0x0079e650 _$E40
+// FUNCTION: STBC 0x0079e620 _$E53
+// FUNCTION: STBC 0x0079e630 _$E52
+// FUNCTION: STBC 0x0079e640 _$E57
+// FUNCTION: STBC 0x0079e650 _$E56
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0079e570 _$E72
-// FUNCTION: STBC 0x0079e590 _$E71
+// FUNCTION: STBC 0x0079e570 _$E70
+// FUNCTION: STBC 0x0079e590 _$E69
 // FUNCTION: STBC 0x0079e5a0 _$E17
 // FUNCTION: STBC 0x0079e5b0 _$E14
 // FUNCTION: STBC 0x0079e5c0 _$E16
@@ -27,10 +23,10 @@
 // FUNCTION: STBC 0x0079e600 _$E22
 // FUNCTION: STBC 0x0079e610 _$E21
 
-// FUNCTION: STBC 0x0079e310 _$E65
-// FUNCTION: STBC 0x0079e320 _$E61
-// FUNCTION: STBC 0x0079e340 _$E64
-// FUNCTION: STBC 0x0079e350 _$E62
+// FUNCTION: STBC 0x0079e310 _$E63
+// FUNCTION: STBC 0x0079e320 _$E59
+// FUNCTION: STBC 0x0079e340 _$E62
+// FUNCTION: STBC 0x0079e350 _$E60
 // DATA: STBC 0x9A0318 ?rtti@NiForce@@2VNiRTTI@@B
 const NiRTTI NiForce::rtti( "NiForce", &NiObject::rtti );
 
@@ -52,7 +48,7 @@ Callers test the chain for NULL first.
 // FUNCTION: STBC 0x79E4C0
 unsigned int NiForce::GetChainLength() {
 	unsigned int length = 0;
-	for ( NiForce *force = this; force; force = force->next ) {
+	for ( NiForce *force = this; force; force = force->GetNext() ) {
 		length++;
 	}
 	return length;

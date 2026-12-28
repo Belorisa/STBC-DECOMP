@@ -1,6 +1,7 @@
 // NiClusterSorter.cpp -- the cluster sort behind NiClusterAccumulator
 
 #include "NiRTLib.h"
+#include <assert.h>
 #include <stdlib.h>
 
 #include "NiClusterSorter.h"
@@ -10,27 +11,27 @@
 #include "NiDynamicEffect.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00822e30 _$E231
+// FUNCTION: STBC 0x00822e30 _$E155
 // FUNCTION: STBC 0x00822dd0 _$E17
 // FUNCTION: STBC 0x00822df0 _$E15
 // FUNCTION: STBC 0x00822e00 _$E23
 // FUNCTION: STBC 0x00822e20 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00822e50 _$E45
-// FUNCTION: STBC 0x00822e60 _$E53
-// FUNCTION: STBC 0x00822e70 _$E57
-// FUNCTION: STBC 0x00822e80 _$E61
-// FUNCTION: STBC 0x00822e90 _$E65
-// FUNCTION: STBC 0x00822ea0 _$E82
-// FUNCTION: STBC 0x00822eb0 _$E49
-// FUNCTION: STBC 0x00822ec0 _$E89
-// FUNCTION: STBC 0x00822ed0 _$E102
-// FUNCTION: STBC 0x00822ee0 _$E107
-// FUNCTION: STBC 0x00822ef0 _$E194
-// FUNCTION: STBC 0x00822f00 _$E198
-// FUNCTION: STBC 0x00822f10 _$E202
-// FUNCTION: STBC 0x00822f20 _$E209
+// FUNCTION: STBC 0x00822e50 _$E61
+// FUNCTION: STBC 0x00822e60 _$E69
+// FUNCTION: STBC 0x00822e70 _$E73
+// FUNCTION: STBC 0x00822e80 _$E77
+// FUNCTION: STBC 0x00822e90 _$E81
+// FUNCTION: STBC 0x00822ea0 _$E98
+// FUNCTION: STBC 0x00822eb0 _$E65
+// FUNCTION: STBC 0x00822ec0 _$E105
+// FUNCTION: STBC 0x00822ed0 _$E118
+// FUNCTION: STBC 0x00822ee0 _$E123
+// FUNCTION: STBC 0x00822ef0 _$E130
+// FUNCTION: STBC 0x00822f00 _$E134
+// FUNCTION: STBC 0x00822f10 _$E138
+// FUNCTION: STBC 0x00822f20 _$E145
 
 /*
 ================
@@ -78,13 +79,16 @@ void NiClusterSorter::SortNewList( NiTList<NiDrawableItem *> *objects ) {
 		delete [] flags;
 		entryMax = entryCount;
 		items = new NiBoxSortableItem *[entryMax];
+		assert( items );
 		flags = new int[entryMax];
+		assert( flags );
 	}
 
 	NiTListIterator pos = objects->GetHeadPos();
 	for ( int i = 0; i < entryCount; i++ ) {
 		NiDrawableItem *object = objects->GetNext( pos );
 		NiBoxSortableItem *entry = new( "UNKNOWN", 0 ) NiBoxSortableItem;
+		assert( entry );
 		entry->unknown20 = false;
 		entry->object = object;
 		camera->ScreenSpaceBoundDrawable( object, entry->min, entry->max );
@@ -121,10 +125,7 @@ The objects from the last entry to the first; NULL after the first.
 */
 // FUNCTION: STBC 0x822840
 NiDrawableItem *NiClusterSorter::GetNextDrawable() {
-	if ( iterator ) {
-		return items[--iterator]->object;
-	}
-	return 0;
+	return iterator ? items[--iterator]->object : 0;
 }
 
 /*
@@ -156,10 +157,14 @@ void NiClusterSorter::ClusterX() {
 	while ( start < entryCount ) {
 		float maxX = items[start]->max.x;
 		int i;
-		for ( i = start + 1; i < clusterEnd && items[i]->min.x <= maxX; i++ ) {
-			float boxMax = items[i]->max.x;
-			if ( boxMax > maxX ) {
-				maxX = boxMax;
+		for ( i = start + 1; i < clusterEnd; i++ ) {
+			if ( items[i]->min.x <= maxX ) {
+				float boxMax = items[i]->max.x;
+				if ( boxMax > maxX ) {
+					maxX = boxMax;
+				}
+			} else {
+				break;
 			}
 		}
 		flags[start] = i - start;
@@ -185,10 +190,14 @@ void NiClusterSorter::ClusterY() {
 	while ( start < entryCount ) {
 		float maxY = items[start]->max.y;
 		int i;
-		for ( i = start + 1; i < clusterEnd && items[i]->min.y <= maxY; i++ ) {
-			float boxMax = items[i]->max.y;
-			if ( boxMax > maxY ) {
-				maxY = boxMax;
+		for ( i = start + 1; i < clusterEnd; i++ ) {
+			if ( items[i]->min.y <= maxY ) {
+				float boxMax = items[i]->max.y;
+				if ( boxMax > maxY ) {
+					maxY = boxMax;
+				}
+			} else {
+				break;
 			}
 		}
 		flags[start] = i - start;
@@ -214,10 +223,14 @@ void NiClusterSorter::ClusterZ() {
 	while ( start < entryCount ) {
 		float maxZ = items[start]->max.z;
 		int i;
-		for ( i = start + 1; i < clusterEnd && items[i]->min.z <= maxZ; i++ ) {
-			float boxMax = items[i]->max.z;
-			if ( boxMax > maxZ ) {
-				maxZ = boxMax;
+		for ( i = start + 1; i < clusterEnd; i++ ) {
+			if ( items[i]->min.z <= maxZ ) {
+				float boxMax = items[i]->max.z;
+				if ( boxMax > maxZ ) {
+					maxZ = boxMax;
+				}
+			} else {
+				break;
 			}
 		}
 		flags[start] = i - start;
@@ -242,13 +255,7 @@ The qsort comparison of two entries by their box minimum's x.
 int NiClusterSorter::XMinCompare( const void *a, const void *b ) {
 	float xA = ( *(NiBoxSortableItem **)a )->min.x;
 	float xB = ( *(NiBoxSortableItem **)b )->min.x;
-	if ( xA < xB ) {
-		return -1;
-	}
-	if ( xA > xB ) {
-		return 1;
-	}
-	return 0;
+	return ( xA < xB ) ? -1 : ( ( xA > xB ) ? 1 : 0 );
 }
 
 /*
@@ -260,13 +267,7 @@ NiClusterSorter::YMinCompare
 int NiClusterSorter::YMinCompare( const void *a, const void *b ) {
 	float yA = ( *(NiBoxSortableItem **)a )->min.y;
 	float yB = ( *(NiBoxSortableItem **)b )->min.y;
-	if ( yA < yB ) {
-		return -1;
-	}
-	if ( yA > yB ) {
-		return 1;
-	}
-	return 0;
+	return ( yA < yB ) ? -1 : ( ( yA > yB ) ? 1 : 0 );
 }
 
 /*
@@ -278,13 +279,7 @@ NiClusterSorter::ZMinCompare
 int NiClusterSorter::ZMinCompare( const void *a, const void *b ) {
 	float zA = ( *(NiBoxSortableItem **)a )->min.z;
 	float zB = ( *(NiBoxSortableItem **)b )->min.z;
-	if ( zA < zB ) {
-		return -1;
-	}
-	if ( zA > zB ) {
-		return 1;
-	}
-	return 0;
+	return ( zA < zB ) ? -1 : ( ( zA > zB ) ? 1 : 0 );
 }
 
 /*
@@ -295,8 +290,9 @@ NiClusterSorter::SortClustersX
 // FUNCTION: STBC 0x822B10
 void NiClusterSorter::SortClustersX() {
 	NiBoxSortableItem **cluster = items;
+	int *size = flags;
 	int *end = flags + entryCount;
-	for ( int *size = flags; size < end; ) {
+	while ( size < end ) {
 		int count = *size;
 		qsort( cluster, count, sizeof( NiBoxSortableItem * ), XMinCompare );
 		cluster += count;
@@ -312,8 +308,9 @@ NiClusterSorter::SortClustersY
 // FUNCTION: STBC 0x822B50
 void NiClusterSorter::SortClustersY() {
 	NiBoxSortableItem **cluster = items;
+	int *size = flags;
 	int *end = flags + entryCount;
-	for ( int *size = flags; size < end; ) {
+	while ( size < end ) {
 		int count = *size;
 		qsort( cluster, count, sizeof( NiBoxSortableItem * ), YMinCompare );
 		cluster += count;
@@ -329,8 +326,9 @@ NiClusterSorter::SortClustersZ
 // FUNCTION: STBC 0x822B90
 void NiClusterSorter::SortClustersZ() {
 	NiBoxSortableItem **cluster = items;
+	int *size = flags;
 	int *end = flags + entryCount;
-	for ( int *size = flags; size < end; ) {
+	while ( size < end ) {
 		int count = *size;
 		qsort( cluster, count, sizeof( NiBoxSortableItem * ), ZMinCompare );
 		cluster += count;
@@ -363,21 +361,17 @@ int NiClusterSorter::Comparator( NiBoxSortableItem *entryA, NiBoxSortableItem *e
 		return 1;
 	}
 
-	const NiBound &boundA = entryA->object->geometry->GetWorldBound();
-	const NiBound &boundB = entryB->object->geometry->GetWorldBound();
+	const NiBound &boundA = entryA->object->GetGeometry()->GetWorldBound();
+	const NiBound &boundB = entryB->object->GetGeometry()->GetWorldBound();
 	float t;
-	if ( boundA.radius == 0.0f && boundB.radius == 0.0f ) {
+	if ( boundA.GetRadius() == 0.0f && boundB.GetRadius() == 0.0f ) {
 		t = 1.0f;
 	} else {
-		float radiusA = boundA.radius;
-		float radiusB = boundB.radius;
-		t = radiusB / ( radiusA + radiusB );
+		t = boundB.GetRadius() / ( boundA.GetRadius() + boundB.GetRadius() );
 	}
-	NiPoint3 diff = boundA.center - boundB.center;
-	if ( ( eye - diff * t - boundB.center ).Dot( diff ) > 0.0f ) {
-		return -1;
-	}
-	return 1;
+	NiPoint3 diff = boundA.GetCenter() - boundB.GetCenter();
+	NiPoint3 toEye = eye - t * diff - boundB.GetCenter();	// (name invented; a local in AnimOnly.exe 0x45CF57)
+	return ( diff * toEye > 0.0f ) ? -1 : 1;
 }
 
 /*

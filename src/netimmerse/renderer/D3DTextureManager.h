@@ -23,15 +23,17 @@
 #ifndef __D3DTEXTUREMANAGER_H__
 #define __D3DTEXTUREMANAGER_H__
 
+#include <assert.h>
 #include <stddef.h>
 
 #include "NiD3D7.h"
+#include "NiImage.h"
 #include "NiPointer.h"
+#include "NiTMap.h"
 #include "NiTSimpleList.h"
 
 class NiDDImage;
 class NiDDPixelDesc;
-class NiImage;
 class NiObject;
 
 class D3DTextureManager;
@@ -95,26 +97,35 @@ public:
 	virtual void			NextFrame();
 	// the texture of an image, made on first use (0x7D52B0 in the Direct3D
 	// manager)
-	virtual unsigned int	GetTextureFormat( NiImage *image ) = 0;
+	virtual unsigned int	GetTextureFormat( NiDDImage *image ) = 0;
 	virtual bool			PreloadTexture( NiDDImage *image ) = 0;
 	virtual bool			PrecacheTexture( NiDDImage *image, bool forceLoad, bool locked, int table ) = 0;
 	// a small texture of one of the pixel formats (textureFormats), NULL when
 	// there is none; the pipeline tests multitexturing with them
-	virtual IDirectDrawSurface7 *	CreateTestTexture( unsigned int format, int stage ) = 0;
+	virtual IDirectDrawSurface7 *	CreateTestTexture( NiImage::TexFormat format, int stage ) = 0;
 	// purges what the manager holds for an image, or for every image when
 	// it is NULL (see Release, NiD3DRender::PurgeImage)
-	virtual bool			PurgeTextures( NiImage *image, bool purgeLocked, int table ) = 0;
+	virtual bool			PurgeTextures( NiDDImage *image, bool purgeLocked, int table ) = 0;
 	// the texture of an image for a device stage, given the stage's current
 	// texture: whether the stage needs it set, and whether it has mipmaps;
 	// false when there is none (see D3DTexturePipeline::LoadTwoTextures)
-	virtual bool			PrepareTextureForRendering( int table, NiImage *image, NiPointer<NiImage> &current, IDirectDrawSurface7 *&surface,
+	virtual bool			PrepareTextureForRendering( int table, NiDDImage *image, NiPointer<NiDDImage> &current, IDirectDrawSurface7 *&surface,
 										  bool &changed, bool &mipmapped ) = 0;
 	virtual void			LostSurfaceRestore() = 0;
 protected:
 	virtual					~D3DTextureManager();
 
 							D3DTextureManager();
+
+	// finds the device's format of each kind, keeping and registering it;
+	// false when the device has none or a query fails (DamageTool.exe's name, 0x4A9DA0)
+	bool					TextureFormatInit( IDirect3DDevice7 *device );
 public:
+
+	// the manager of a DirectDraw object, shared when the renderer asks for
+	// multitexturing (DamageTool.exe's name, 0x4AB290)
+	static D3DTextureManager *	Create( bool multitexture, bool trueColor, IDirectDraw7 *directDraw,
+										IDirect3DDevice7 *device, D3DDEVICEDESC7 &deviceDesc, bool hardware );
 
 	// releases an owner's reference: the last one deletes the manager, any
 	// other purges every texture the manager holds (name invented)
@@ -128,12 +139,28 @@ public:
 	// 0x513F50, which D3DTextureManager.cpp and NiD3DRender::CreateDeviceAndBuffers
 	// call with one TEXTURE_MANAGER_ bit)
 	bool					TestFlags( unsigned int mask ) const { return ( flags & mask ) != 0; }
+	// (names invented; AnimOnly.exe 0x531990, 0x531960)
+	void					SetFlags( unsigned int mask ) { flags |= mask; }
+	void					ClearFlags( unsigned int mask ) { flags &= ~mask; }
+	void					ResetFlags() { flags = 0; }		// (AnimOnly.exe 0x531840; name after NiImage's)
+
+	// whether the device has a texture format with alpha (name invented;
+	// AnimOnly.exe 0x513F00)
+	bool					SupportsAlpha() const {
+								return formatAvailable[TEXTURE_FORMAT_4444] || formatAvailable[TEXTURE_FORMAT_1555]
+									|| formatAvailable[TEXTURE_FORMAT_8888];
+							}
+
+	// every texture manager (name invented; AnimOnly.exe 0x513DF0)
+	static NiTextureManagerList *	GetManagerList() { return &managerList; }
 
 	// the renderer's reads and writes of the manager (names invented;
 	// AnimOnly.exe 0x513B80, 0x513DD0, 0x513D80): the device's pixel format
 	// of each kind, mipmapSkipLevel, and maxTextureWidth and maxTextureHeight set together
 	// where the value does not exceed their limits
 	const NiDDPixelDesc **	GetTextureFormats() { return textureFormats; }
+	// (AnimOnly.exe 0x5321E0, which CreateTestTexture calls)
+	const NiDDPixelDesc *	GetPixelDesc( unsigned int format ) const { return textureFormats[format]; }
 	unsigned int			GetMipmapSkipLevel() const { return mipmapSkipLevel; }
 	// (names invented; AnimOnly.exe 0x513D40, 0x513D60, 0x513CF0)
 	unsigned int			GetStatus() const { return status; }
@@ -184,14 +211,43 @@ public:
 	int						refCount;
 
 	static NiTextureManagerList	managerList;	// every texture manager
+
+	// the managers of each DirectDraw object, by Create's last argument; the
+	// destructor (0x7D46A0) removes a manager from both (names invented; the
+	// maps hold D3DTextureManager pointers in DamageTool.exe, 0x4AE1A0)
+	static NiTMap<IDirectDraw7 *, D3DTextureManager *>	hardwareManagers;
+	static NiTMap<IDirectDraw7 *, D3DTextureManager *>	softwareManagers;
 };
 
 /*
 ================
+D3DTextureManager::NextFrame
+
+Starts a new frame: clears the per-frame counters. Inline: AnimOnly.exe keeps
+its copy (0x5317D0, slot 0 of the vtable 0x6B0F40) among D3DTextureManager.cpp's
+inline copies, beside the deleting destructor's.
+================
+*/
+// FUNCTION: STBC 0x7D7B70 ?NextFrame@D3DTextureManager@@UAEXXZ
+inline void D3DTextureManager::NextFrame() {
+	frameCount++;
+	stateChanges = 0;
+	newTextures = 0;
+	usedTextures = 0;
+	evictedTextures = 0;
+	status = 1;
+}
+
+/*
+================
 D3DTextureManager::Release
+
+Its assert is the debug NetImmerse 3.1's (AnimOnly.exe 0x5135D0,
+D3DTextureManager.h line 38).
 ================
 */
 inline void D3DTextureManager::Release() {
+	assert( refCount > 0 );
 	if ( --refCount == 0 ) {
 		delete this;
 	} else {

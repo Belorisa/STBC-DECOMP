@@ -60,7 +60,7 @@ public:
 
 protected:
 	long			targetID;			// 0x28 the target's ID (invented name)
-	int				unknown2C;			// 0x2C
+	int				unknown2C;			// 0x2C cleared by the constructor; nothing reads it
 	NiPoint3		offset;				// 0x30 where on the target to fire (invented name)
 };
 

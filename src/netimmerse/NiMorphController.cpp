@@ -3,143 +3,136 @@
 #include "NiRTLib.h"
 #include <string.h>
 
+// in the order of retail's initialisers (.CRT$XCU run of this unit)
+#include "NiAVObject.h"
+#include "NiKeyType4FloatKey.h"
 #include "NiMorphController.h"
-#include "NiBezFloatKey.h"
+#include "NiBound.h"
+#include "NiTriShape.h"
+#include "NiMorpherController.h"
+#include "NiLinPosKey.h"
 #include "NiBezPosKey.h"
+#include "NiTCBPosKey.h"
+#include "NiLinRotKey.h"
 #include "NiBezRotKey.h"
-#include "NiBezierCylinder.h"
-#include "NiBezierMesh.h"
-#include "NiBezierPatch.h"
-#include "NiBezierRectangle.h"
-#include "NiBezierRectangle2.h"
-#include "NiBezierRectangle3.h"
+#include "NiTCBRotKey.h"
+#include "NiEulerRotKey.h"
+#include "NiLinFloatKey.h"
+#include "NiBezFloatKey.h"
+#include "NiLinColorKey.h"
+#include "NiMorphKey.h"
+#include "NiKeyType6FloatKey.h"
 #include "NiBezierSkinController.h"
 #include "NiBezierTriangle.h"
 #include "NiBezierTriangle2.h"
 #include "NiBezierTriangle3.h"
 #include "NiBezierTriangle4.h"
-#include "NiBound.h"
-#include "NiColorKey.h"
-#include "NiDynamicEffect.h"
-#include "NiEulerRotKey.h"
-#include "NiKeyType6FloatKey.h"
-#include "NiLinColorKey.h"
-#include "NiLinFloatKey.h"
-#include "NiLinPosKey.h"
-#include "NiLinRotKey.h"
-#include "NiMorphKey.h"
-#include "NiMorpherController.h"
-#include "NiNode.h"
-#include "NiPosKey.h"
-#include "NiRotKey.h"
-#include "NiSkinController.h"
-#include "NiTCBFloatKey.h"
-#include "NiTCBPosKey.h"
-#include "NiTCBRotKey.h"
-#include "NiTriShape.h"
-#include "NiTriShapeDynamicData.h"
+#include "NiBezierRectangle.h"
+#include "NiBezierRectangle2.h"
+#include "NiBezierRectangle3.h"
+#include "NiBezierCylinder.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007a97e0 _$E37
-// FUNCTION: STBC 0x007a97f0 _$E36
-// FUNCTION: STBC 0x007a9800 _$E41
-// FUNCTION: STBC 0x007a9810 _$E40
-// FUNCTION: STBC 0x007a9840 _$E45
-// FUNCTION: STBC 0x007a9850 _$E44
-// FUNCTION: STBC 0x007a9860 _$E49
-// FUNCTION: STBC 0x007a9870 _$E48
-// FUNCTION: STBC 0x007a9880 _$E53
-// FUNCTION: STBC 0x007a9890 _$E52
-// FUNCTION: STBC 0x007a98a0 _$E75
-// FUNCTION: STBC 0x007a98b0 _$E74
-// FUNCTION: STBC 0x007a98c0 _$E84
-// FUNCTION: STBC 0x007a98d0 _$E83
-// FUNCTION: STBC 0x007a98e0 _$E233
-// FUNCTION: STBC 0x007a98f0 _$E232
-// FUNCTION: STBC 0x007a9900 _$E236
-// FUNCTION: STBC 0x007a9910 _$E235
-// FUNCTION: STBC 0x007a9950 _$E116
-// FUNCTION: STBC 0x007a9960 _$E115
-// FUNCTION: STBC 0x007a99a0 _$E97
-// FUNCTION: STBC 0x007a99b0 _$E96
-// FUNCTION: STBC 0x007a99c0 _$E101
-// FUNCTION: STBC 0x007a99d0 _$E100
-// FUNCTION: STBC 0x007a99e0 _$E105
-// FUNCTION: STBC 0x007a99f0 _$E104
-// FUNCTION: STBC 0x007a9a00 _$E112
-// FUNCTION: STBC 0x007a9a10 _$E111
-// FUNCTION: STBC 0x007a9a20 _$E152
-// FUNCTION: STBC 0x007a9a30 _$E151
-// FUNCTION: STBC 0x007a9a40 _$E274
-// FUNCTION: STBC 0x007a9a50 _$E273
-// FUNCTION: STBC 0x007a9a60 _$E258
-// FUNCTION: STBC 0x007a9a70 _$E257
-// FUNCTION: STBC 0x007a9a80 _$E262
-// FUNCTION: STBC 0x007a9a90 _$E261
-// FUNCTION: STBC 0x007a9aa0 _$E133
-// FUNCTION: STBC 0x007a9ab0 _$E132
-// FUNCTION: STBC 0x007a9ac0 _$E248
-// FUNCTION: STBC 0x007a9ad0 _$E247
-// FUNCTION: STBC 0x007a9ae0 _$E136
-// FUNCTION: STBC 0x007a9af0 _$E135
-// FUNCTION: STBC 0x007a9b00 _$E265
-// FUNCTION: STBC 0x007a9b10 _$E264
-// FUNCTION: STBC 0x007a9b20 _$E145
-// FUNCTION: STBC 0x007a9b30 _$E144
-// FUNCTION: STBC 0x007a9b40 _$E251
-// FUNCTION: STBC 0x007a9b50 _$E250
-// FUNCTION: STBC 0x007a9b60 _$E148
-// FUNCTION: STBC 0x007a9b70 _$E147
-// FUNCTION: STBC 0x007a9b80 _$E268
-// FUNCTION: STBC 0x007a9b90 _$E267
-// FUNCTION: STBC 0x007a9ba0 _$E230
-// FUNCTION: STBC 0x007a9bb0 _$E229
-// FUNCTION: STBC 0x007a9bc0 _$E245
-// FUNCTION: STBC 0x007a9bd0 _$E244
-// FUNCTION: STBC 0x007a9be0 _$E119
-// FUNCTION: STBC 0x007a9bf0 _$E118
-// FUNCTION: STBC 0x007a9c00 _$E226
-// FUNCTION: STBC 0x007a9c10 _$E225
-// FUNCTION: STBC 0x007a9c20 _$E242
-// FUNCTION: STBC 0x007a9c30 _$E241
-// FUNCTION: STBC 0x007a9c40 _$E254
-// FUNCTION: STBC 0x007a9c50 _$E253
-// FUNCTION: STBC 0x007a9c60 _$E239
-// FUNCTION: STBC 0x007a9c70 _$E238
-// FUNCTION: STBC 0x007a9c80 _$E196
-// FUNCTION: STBC 0x007a9c90 _$E195
-// FUNCTION: STBC 0x007a9ca0 _$E170
-// FUNCTION: STBC 0x007a9cb0 _$E169
-// FUNCTION: STBC 0x007a9cc0 _$E174
-// FUNCTION: STBC 0x007a9cd0 _$E173
-// FUNCTION: STBC 0x007a9ce0 _$E156
-// FUNCTION: STBC 0x007a9cf0 _$E155
-// FUNCTION: STBC 0x007a9d00 _$E161
-// FUNCTION: STBC 0x007a9d10 _$E160
-// FUNCTION: STBC 0x007a9d20 _$E178
-// FUNCTION: STBC 0x007a9d30 _$E177
-// FUNCTION: STBC 0x007a9d40 _$E200
-// FUNCTION: STBC 0x007a9d50 _$E199
-// FUNCTION: STBC 0x007a9d60 _$E206
-// FUNCTION: STBC 0x007a9d70 _$E205
-// FUNCTION: STBC 0x007a9d80 _$E210
-// FUNCTION: STBC 0x007a9d90 _$E209
-// FUNCTION: STBC 0x007a9da0 _$E214
-// FUNCTION: STBC 0x007a9db0 _$E213
-// FUNCTION: STBC 0x007a9dc0 _$E218
-// FUNCTION: STBC 0x007a9dd0 _$E217
-// FUNCTION: STBC 0x007a9de0 _$E184
-// FUNCTION: STBC 0x007a9df0 _$E183
-// FUNCTION: STBC 0x007a9e00 _$E188
-// FUNCTION: STBC 0x007a9e10 _$E187
-// FUNCTION: STBC 0x007a9e20 _$E192
-// FUNCTION: STBC 0x007a9e30 _$E191
-// FUNCTION: STBC 0x007a9e40 _$E165
-// FUNCTION: STBC 0x007a9e50 _$E164
+// FUNCTION: STBC 0x007a97e0 _$E53
+// FUNCTION: STBC 0x007a97f0 _$E52
+// FUNCTION: STBC 0x007a9800 _$E57
+// FUNCTION: STBC 0x007a9810 _$E56
+// FUNCTION: STBC 0x007a9840 _$E61
+// FUNCTION: STBC 0x007a9850 _$E60
+// FUNCTION: STBC 0x007a9860 _$E65
+// FUNCTION: STBC 0x007a9870 _$E64
+// FUNCTION: STBC 0x007a9880 _$E69
+// FUNCTION: STBC 0x007a9890 _$E68
+// FUNCTION: STBC 0x007a98a0 _$E91
+// FUNCTION: STBC 0x007a98b0 _$E90
+// FUNCTION: STBC 0x007a98c0 _$E100
+// FUNCTION: STBC 0x007a98d0 _$E99
+// FUNCTION: STBC 0x007a98e0 _$E103
+// FUNCTION: STBC 0x007a98f0 _$E102
+// FUNCTION: STBC 0x007a9900 _$E106
+// FUNCTION: STBC 0x007a9910 _$E105
+// FUNCTION: STBC 0x007a9950 _$E110
+// FUNCTION: STBC 0x007a9960 _$E109
+// FUNCTION: STBC 0x007a99a0 _$E123
+// FUNCTION: STBC 0x007a99b0 _$E122
+// FUNCTION: STBC 0x007a99c0 _$E127
+// FUNCTION: STBC 0x007a99d0 _$E126
+// FUNCTION: STBC 0x007a99e0 _$E131
+// FUNCTION: STBC 0x007a99f0 _$E130
+// FUNCTION: STBC 0x007a9a00 _$E138
+// FUNCTION: STBC 0x007a9a10 _$E137
+// FUNCTION: STBC 0x007a9a20 _$E142
+// FUNCTION: STBC 0x007a9a30 _$E141
+// FUNCTION: STBC 0x007a9a40 _$E148
+// FUNCTION: STBC 0x007a9a50 _$E147
+// FUNCTION: STBC 0x007a9a60 _$E152
+// FUNCTION: STBC 0x007a9a70 _$E151
+// FUNCTION: STBC 0x007a9a80 _$E156
+// FUNCTION: STBC 0x007a9a90 _$E155
+// FUNCTION: STBC 0x007a9aa0 _$E170
+// FUNCTION: STBC 0x007a9ab0 _$E169
+// FUNCTION: STBC 0x007a9ac0 _$E173
+// FUNCTION: STBC 0x007a9ad0 _$E172
+// FUNCTION: STBC 0x007a9ae0 _$E176
+// FUNCTION: STBC 0x007a9af0 _$E175
+// FUNCTION: STBC 0x007a9b00 _$E179
+// FUNCTION: STBC 0x007a9b10 _$E178
+// FUNCTION: STBC 0x007a9b20 _$E188
+// FUNCTION: STBC 0x007a9b30 _$E187
+// FUNCTION: STBC 0x007a9b40 _$E191
+// FUNCTION: STBC 0x007a9b50 _$E190
+// FUNCTION: STBC 0x007a9b60 _$E194
+// FUNCTION: STBC 0x007a9b70 _$E193
+// FUNCTION: STBC 0x007a9b80 _$E197
+// FUNCTION: STBC 0x007a9b90 _$E196
+// FUNCTION: STBC 0x007a9ba0 _$E201
+// FUNCTION: STBC 0x007a9bb0 _$E200
+// FUNCTION: STBC 0x007a9bc0 _$E204
+// FUNCTION: STBC 0x007a9bd0 _$E203
+// FUNCTION: STBC 0x007a9be0 _$E207
+// FUNCTION: STBC 0x007a9bf0 _$E206
+// FUNCTION: STBC 0x007a9c00 _$E215
+// FUNCTION: STBC 0x007a9c10 _$E214
+// FUNCTION: STBC 0x007a9c20 _$E218
+// FUNCTION: STBC 0x007a9c30 _$E217
+// FUNCTION: STBC 0x007a9c40 _$E221
+// FUNCTION: STBC 0x007a9c50 _$E220
+// FUNCTION: STBC 0x007a9c60 _$E224
+// FUNCTION: STBC 0x007a9c70 _$E223
+// FUNCTION: STBC 0x007a9c80 _$E228
+// FUNCTION: STBC 0x007a9c90 _$E227
+// FUNCTION: STBC 0x007a9ca0 _$E233
+// FUNCTION: STBC 0x007a9cb0 _$E232
+// FUNCTION: STBC 0x007a9cc0 _$E237
+// FUNCTION: STBC 0x007a9cd0 _$E236
+// FUNCTION: STBC 0x007a9ce0 _$E241
+// FUNCTION: STBC 0x007a9cf0 _$E240
+// FUNCTION: STBC 0x007a9d00 _$E246
+// FUNCTION: STBC 0x007a9d10 _$E245
+// FUNCTION: STBC 0x007a9d20 _$E250
+// FUNCTION: STBC 0x007a9d30 _$E249
+// FUNCTION: STBC 0x007a9d40 _$E254
+// FUNCTION: STBC 0x007a9d50 _$E253
+// FUNCTION: STBC 0x007a9d60 _$E260
+// FUNCTION: STBC 0x007a9d70 _$E259
+// FUNCTION: STBC 0x007a9d80 _$E264
+// FUNCTION: STBC 0x007a9d90 _$E263
+// FUNCTION: STBC 0x007a9da0 _$E268
+// FUNCTION: STBC 0x007a9db0 _$E267
+// FUNCTION: STBC 0x007a9dc0 _$E272
+// FUNCTION: STBC 0x007a9dd0 _$E271
+// FUNCTION: STBC 0x007a9de0 _$E278
+// FUNCTION: STBC 0x007a9df0 _$E277
+// FUNCTION: STBC 0x007a9e00 _$E282
+// FUNCTION: STBC 0x007a9e10 _$E281
+// FUNCTION: STBC 0x007a9e20 _$E286
+// FUNCTION: STBC 0x007a9e30 _$E285
+// FUNCTION: STBC 0x007a9e40 _$E290
+// FUNCTION: STBC 0x007a9e50 _$E289
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007a97b0 _$E292
-// FUNCTION: STBC 0x007a97d0 _$E291
+// FUNCTION: STBC 0x007a97b0 _$E308
+// FUNCTION: STBC 0x007a97d0 _$E307
 // FUNCTION: STBC 0x007a9730 _$E17
 // FUNCTION: STBC 0x007a9740 _$E14
 // FUNCTION: STBC 0x007a9750 _$E16
@@ -149,10 +142,10 @@
 // FUNCTION: STBC 0x007a9790 _$E22
 // FUNCTION: STBC 0x007a97a0 _$E21
 
-// FUNCTION: STBC 0x007a82f0 _$E280
-// FUNCTION: STBC 0x007a8300 _$E276
-// FUNCTION: STBC 0x007a8320 _$E279
-// FUNCTION: STBC 0x007a8330 _$E277
+// FUNCTION: STBC 0x007a82f0 _$E296
+// FUNCTION: STBC 0x007a8300 _$E292
+// FUNCTION: STBC 0x007a8320 _$E295
+// FUNCTION: STBC 0x007a8330 _$E293
 // DATA: STBC 0x9A0558 ?rtti@NiMorphController@@2VNiRTTI@@B
 const NiRTTI NiMorphController::rtti( "NiMorphController", &NiTimeController::rtti );
 
@@ -549,7 +542,6 @@ timing and, once the old one is released, nothing else.
 ================
 */
 // FUNCTION: STBC 0x7A8DD0
-// PARKED: declaration count: the frame slots flip with the declarations the unit sees (ctxscan: exact only at 13, 26-33 and 39-60 more; listed in config/declaration_sensitive.txt)
 void NiMorphController::CreateFromStream( NiStream &stream, NiObject *&object ) {
 	NiMorphController *controller = new NiMorphController;
 	stream.SetLoadRecord( new NiMorphController::LinkRecord );
@@ -607,7 +599,7 @@ void NiMorphController::CreateFromStream( NiStream &stream, NiObject *&object ) 
 	morpher->SetBeginKeyTime( controller->GetBeginKeyTime() );
 	morpher->SetEndKeyTime( controller->GetEndKeyTime() );
 	object = morpher;
-	NiStream::LinkRecord *record = stream.GetLoadRecord();
+	NiObject::LinkRecord *record = (NiObject::LinkRecord *)stream.GetLoadRecord();
 	stream.ChangeHashObject( record->linkID, object );
 	delete controller;
 }

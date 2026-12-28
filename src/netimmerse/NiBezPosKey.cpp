@@ -3,12 +3,10 @@
 #include "NiRTLib.h"
 #include "NiBezPosKey.h"
 #include "NiStream.h"
-#include "NiBezFloatKey.h"
-#include "NiFloatKey.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0079cfd0 _$E71
-// FUNCTION: STBC 0x0079cff0 _$E70
+// FUNCTION: STBC 0x0079cfd0 _$E75
+// FUNCTION: STBC 0x0079cff0 _$E74
 // FUNCTION: STBC 0x0079d000 _$E17
 // FUNCTION: STBC 0x0079d010 _$E14
 // FUNCTION: STBC 0x0079d020 _$E16
@@ -67,15 +65,13 @@ bool NiBezPosKey::Equal( NiPosKey *key0, NiPosKey *key1 ) {
 /*
 ================
 NiBezPosKey::Copy
-
-The copy is not checked for a failed allocation before its coefficients are
-set.
 ================
 */
 // FUNCTION: STBC 0x79CA40
 NiPosKey *NiBezPosKey::Copy( NiPosKey *key ) {
 	NiBezPosKey *bezKey = (NiBezPosKey *)key;
 	NiBezPosKey *copy = new NiBezPosKey( bezKey->time, bezKey->pos, bezKey->inTangent, bezKey->outTangent );
+	// BUG: a failed allocation of the copy is written to
 	copy->a = bezKey->a;
 	copy->b = bezKey->b;
 	return copy;
@@ -89,7 +85,7 @@ NiBezPosKey::Interpolate
 // FUNCTION: STBC 0x79CAF0
 NiPoint3 NiBezPosKey::Interpolate( float t, NiPosKey *key0, NiPosKey *key1 ) {
 	NiBezPosKey *bezKey0 = (NiBezPosKey *)key0;
-	return ( ( t * bezKey0->b + bezKey0->a ) * t + bezKey0->outTangent ) * t + bezKey0->pos;
+	return bezKey0->GetPos() + ( bezKey0->outTangent + ( bezKey0->a + bezKey0->b * t ) * t ) * t;
 }
 
 /*
@@ -100,7 +96,7 @@ NiBezPosKey::InterpolateD1
 // FUNCTION: STBC 0x79CBA0
 NiPoint3 NiBezPosKey::InterpolateD1( float t, NiPosKey *key0, NiPosKey *key1 ) {
 	NiBezPosKey *bezKey0 = (NiBezPosKey *)key0;
-	return ( 2.0f * bezKey0->a + 3.0f * t * bezKey0->b ) * t + bezKey0->outTangent;
+	return bezKey0->outTangent + ( 2.0f * bezKey0->a + bezKey0->b * ( 3.0f * t ) ) * t;
 }
 
 /*
@@ -111,7 +107,7 @@ NiBezPosKey::InterpolateD2
 // FUNCTION: STBC 0x79CC40
 NiPoint3 NiBezPosKey::InterpolateD2( float t, NiPosKey *key0, NiPosKey *key1 ) {
 	NiBezPosKey *bezKey0 = (NiBezPosKey *)key0;
-	return 2.0f * bezKey0->a + 6.0f * t * bezKey0->b;
+	return 2.0f * bezKey0->a + bezKey0->b * ( 6.0f * t );
 }
 
 /*
@@ -128,7 +124,7 @@ void NiBezPosKey::FillDerivedValues( NiPosKey **keys, unsigned int numKeys ) {
 	for ( unsigned int i = 0; i < numKeys - 1; i++ ) {
 		NiBezPosKey *key0 = bezKeys[i];
 		NiBezPosKey *key1 = bezKeys[i + 1];
-		key0->a = ( key1->pos - key0->pos ) * 3.0f - ( key0->outTangent * 2.0f + key1->inTangent );
+		key0->a = 3.0f * ( key1->pos - key0->pos ) - ( key1->inTangent + 2.0f * key0->outTangent );
 		key0->b = key0->outTangent + key1->inTangent - 2.0f * ( key1->pos - key0->pos );
 	}
 }
@@ -142,12 +138,13 @@ Samples the curvature of every segment at sampleSegments + 1 points.
 */
 // FUNCTION: STBC 0x79CE10
 float NiBezPosKey::ComputeMaxCurvature( NiPosKey **keys, unsigned int numKeys ) {
+	NiBezPosKey **bezKeys = (NiBezPosKey **)keys;
 	float maxCurvature = 0.0f;
 	for ( unsigned int i = 0; i < numKeys - 1; i++ ) {
-		NiPosKey *key0 = keys[i];
-		NiPosKey *key1 = keys[i + 1];
+		NiBezPosKey *key0 = bezKeys[i];
+		NiBezPosKey *key1 = bezKeys[i + 1];
 		for ( int j = 0; j <= sampleSegments; j++ ) {
-			float t = j * sampleDelta;
+			float t = j * GetMaxCurvatureSampleDelta();
 			NiPoint3 d1 = InterpolateD1( t, key0, key1 );
 			NiPoint3 d2 = InterpolateD2( t, key0, key1 );
 			float curvature = d1.Cross( d2 ).Length() / d1.SqrLength();

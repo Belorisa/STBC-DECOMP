@@ -21,8 +21,8 @@
 #ifndef __NITEXTUREPROPERTY_H__
 #define __NITEXTUREPROPERTY_H__
 
-#include "NiProperty.h"
 #include "renderer/NiImage.h"
+#include "NiProperty.h"
 #include "NiStreamMacros.h"
 
 // FUNCTION: STBC 0x0080a8a0 ??_GNiTextureProperty@@UAEPAXI@Z @netimmerse/NiTextureProperty
@@ -40,7 +40,7 @@ public:
 	// FUNCTION: STBC 0x0080a450 ??_GLinkRecord@NiTextureProperty@@UAEPAXI@Z @netimmerse/NiTextureProperty
 	class LinkRecord : public NiObjectNET::LinkRecord {
 	public:
-		unsigned int			imageLinkID;	// not cleared: LoadBinary always reads it
+		NiImage *				imageLinkID;	// not cleared: LoadBinary always reads it
 	};
 
 	// FUNCTION: STBC 0x80A890 ?GetRTTI@NiTextureProperty@@UBEPBVNiRTTI@@XZ
@@ -60,11 +60,6 @@ public:
 	// FUNCTION: STBC 0x80A8D0 ?Type@NiTextureProperty@@UAEHXZ
 	virtual int				Type() { return TEXTURE; }
 	static int				GetType() { return TEXTURE; }
-
-	// the property's type number (Type, and GetType for the class)
-	enum {
-		TEXTURE				= 6
-	};
 
 							NiTextureProperty();
 	// the image of the file, mipmapped in the default format

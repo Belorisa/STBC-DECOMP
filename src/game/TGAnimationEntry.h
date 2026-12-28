@@ -27,9 +27,9 @@
 #include <string.h>
 
 #include "TGSortedList.h"
-#include "NiFloatKey.h"
-#include "NiPosKey.h"
 #include "NiRotKey.h"
+#include "NiPosKey.h"
+#include "NiFloatKey.h"
 #include "TGPoolManager.h"
 
 class NiAVObject;

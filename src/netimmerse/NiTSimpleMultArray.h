@@ -48,7 +48,9 @@ public:
 							}
 	virtual					~NiTSimpleMultArray() { delete [] sizes; delete [] base; }
 
-	T *						GetBase() const { return base; }
+	// where the array starts (AnimOnly.exe 0x4D4CC0, called by
+	// NiBezierPatch::Tessellate with 0; name after NiTSimpleArray's)
+	T *						GetBase( unsigned int set ) const { return &base[set * maxSize]; }
 	// the element at the index of the array
 	// (out of line at 0x83A520, the NiBezierTriangle2 unit's copy)
 	// FUNCTION: STBC 0x83A520 ?GetAt@?$NiTSimpleMultArray@VNiPoint2@@@@QBE?AVNiPoint2@@II@Z @netimmerse/NiBezierTriangle2
@@ -62,13 +64,14 @@ public:
 	// (out of line at 0x83A680, the NiBezierTriangle2 unit's copy)
 	// FUNCTION: STBC 0x83A680 ?Reset@?$NiTSimpleMultArray@VNiPoint2@@@@QAEXI@Z @netimmerse/NiBezierTriangle2
 	void					Reset( unsigned int setCount_ ) {
-								if ( setCount_ ) {
+								if ( setCount_ )
 									setCount = setCount_;
-								}
 								delete [] base;
-								base = new T[setCount * maxSize];
+								base = new T[maxSize * setCount];
+								assert( base );
 								delete [] sizes;
 								sizes = new unsigned int[setCount];
+								assert( sizes );
 								memset( sizes, 0, setCount * sizeof( unsigned int ) );
 							}
 
@@ -87,10 +90,9 @@ NiTSimpleMultArray::Add
 */
 // FUNCTION: STBC 0x850D50 ?Add@?$NiTSimpleMultArray@VNiPoint2@@@@QAEIIVNiPoint2@@@Z @netimmerse/NiBezierCylinder
 template <class T> inline unsigned int NiTSimpleMultArray<T>::Add( unsigned int set, T item ) {
-	while ( sizes[set] >= maxSize ) {
+	while ( sizes[set] >= maxSize )
 		Realloc( sizes[set] * growBy );
-	}
-	base[set * maxSize + sizes[set]] = item;
+	base[sizes[set] + maxSize * set] = item;
 	return sizes[set]++;
 }
 
@@ -99,23 +101,28 @@ template <class T> inline unsigned int NiTSimpleMultArray<T>::Add( unsigned int 
 NiTSimpleMultArray::Realloc
 
 Moves each array into a block of newMaxSize elements, unless that is the
-current size or would not hold the first array.
+current size or would not hold the first array. The statements are the debug
+copy's (AnimOnly.exe 0x4F6D90).
 ================
 */
 // FUNCTION: STBC 0x850EC0 ?Realloc@?$NiTSimpleMultArray@VNiPoint2@@@@QAEXI@Z @netimmerse/NiBezierCylinder
 template <class T> inline void NiTSimpleMultArray<T>::Realloc( unsigned int newMaxSize ) {
+	assert( newMaxSize > 0 );
+	if ( newMaxSize == maxSize )
+		return;
 	// BUG: only the first array's count is checked; a newMaxSize below a
 	// later array's count overruns that array's new block in the copy
-	if ( newMaxSize != maxSize && newMaxSize >= sizes[0] ) {
-		unsigned int oldMaxSize = maxSize;
-		maxSize = newMaxSize;
-		T *oldBase = base;
-		base = new T[setCount * maxSize];
-		for ( unsigned int i = 0; i < setCount; i++ ) {
-			memcpy( base + i * maxSize, oldBase + i * oldMaxSize, sizes[i] * sizeof( T ) );
-		}
-		delete [] oldBase;
+	if ( newMaxSize < sizes[0] )
+		return;
+	unsigned int oldMaxSize = maxSize;
+	maxSize = newMaxSize;
+	T *oldBase = base;
+	base = new T[maxSize * setCount];
+	assert( base );
+	for ( unsigned int i = 0; i < setCount; i++ ) {
+		memcpy( &base[i * maxSize], &oldBase[i * oldMaxSize], sizes[i] * sizeof( T ) );
 	}
+	delete [] oldBase;
 }
 
 #endif /* !__NITSIMPLEMULTARRAY_H__ */

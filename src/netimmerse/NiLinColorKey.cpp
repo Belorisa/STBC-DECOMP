@@ -6,8 +6,8 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007a72c0 _$E52
-// FUNCTION: STBC 0x007a72e0 _$E51
+// FUNCTION: STBC 0x007a72c0 _$E68
+// FUNCTION: STBC 0x007a72e0 _$E67
 // FUNCTION: STBC 0x007a72f0 _$E17
 // FUNCTION: STBC 0x007a7300 _$E14
 // FUNCTION: STBC 0x007a7310 _$E16
@@ -52,7 +52,7 @@ NiLinColorKey::Copy
 */
 // FUNCTION: STBC 0x7A7140
 NiColorKey *NiLinColorKey::Copy( NiColorKey *key ) {
-	return new NiLinColorKey( key->time, key->color );
+	return new NiLinColorKey( key->GetTime(), key->GetColor() );
 }
 
 /*
@@ -64,9 +64,7 @@ The colour a fraction t of the way from the first key's to the second's.
 */
 // FUNCTION: STBC 0x7A7180
 NiColorA NiLinColorKey::Interpolate( float t, NiColorKey *key0, NiColorKey *key1 ) {
-	NiColorA from = key0->color * ( 1.0f - t );
-	NiColorA to = key1->color * t;
-	return from + to;
+	return t * key1->GetColor() + ( 1.0f - t ) * key0->GetColor();
 }
 
 /*

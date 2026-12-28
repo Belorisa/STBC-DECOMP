@@ -1,40 +1,40 @@
 // NiKeyframeData.cpp -- the rotation, position and scale keys of a transform animation
 
+#include "NiEulerRotKey.h"
+#include "NiKeyframeData.h"
 #include "NiRTLib.h"
 #include <assert.h>
-#include "NiKeyframeData.h"
-#include "NiEulerRotKey.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x00792960 _$E97
-// FUNCTION: STBC 0x00792980 _$E96
-// FUNCTION: STBC 0x00792990 _$E17
-// FUNCTION: STBC 0x007929a0 _$E14
-// FUNCTION: STBC 0x007929b0 _$E16
-// FUNCTION: STBC 0x007929c0 _$E15
-// FUNCTION: STBC 0x007929d0 _$E23
-// FUNCTION: STBC 0x007929e0 _$E20
-// FUNCTION: STBC 0x007929f0 _$E22
-// FUNCTION: STBC 0x00792a00 _$E21
+// FUNCTION: STBC 0x00792960 _$E113
+// FUNCTION: STBC 0x00792980 _$E112
+// FUNCTION: STBC 0x00792990 _$E26
+// FUNCTION: STBC 0x007929a0 _$E23
+// FUNCTION: STBC 0x007929b0 _$E25
+// FUNCTION: STBC 0x007929c0 _$E24
+// FUNCTION: STBC 0x007929d0 _$E32
+// FUNCTION: STBC 0x007929e0 _$E29
+// FUNCTION: STBC 0x007929f0 _$E31
+// FUNCTION: STBC 0x00792a00 _$E30
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00792520 _$E65
-// FUNCTION: STBC 0x00792530 _$E64
-// FUNCTION: STBC 0x00792a10 _$E76
-// FUNCTION: STBC 0x00792a20 _$E75
-// FUNCTION: STBC 0x00792a30 _$E84
-// FUNCTION: STBC 0x00792a40 _$E83
-// FUNCTION: STBC 0x00792a50 _$E37
-// FUNCTION: STBC 0x00792a60 _$E36
-// FUNCTION: STBC 0x00792a70 _$E56
-// FUNCTION: STBC 0x00792a80 _$E55
-// FUNCTION: STBC 0x00792ac0 _$E80
-// FUNCTION: STBC 0x00792ad0 _$E79
+// FUNCTION: STBC 0x00792520 _$E8
+// FUNCTION: STBC 0x00792530 _$E7
+// FUNCTION: STBC 0x00792a10 _$E48
+// FUNCTION: STBC 0x00792a20 _$E47
+// FUNCTION: STBC 0x00792a30 _$E52
+// FUNCTION: STBC 0x00792a40 _$E51
+// FUNCTION: STBC 0x00792a50 _$E82
+// FUNCTION: STBC 0x00792a60 _$E81
+// FUNCTION: STBC 0x00792a70 _$E96
+// FUNCTION: STBC 0x00792a80 _$E95
+// FUNCTION: STBC 0x00792ac0 _$E100
+// FUNCTION: STBC 0x00792ad0 _$E99
 
-// FUNCTION: STBC 0x00791de0 _$E90
-// FUNCTION: STBC 0x00791df0 _$E86
-// FUNCTION: STBC 0x00791e10 _$E89
-// FUNCTION: STBC 0x00791e20 _$E87
+// FUNCTION: STBC 0x00791de0 _$E106
+// FUNCTION: STBC 0x00791df0 _$E102
+// FUNCTION: STBC 0x00791e10 _$E105
+// FUNCTION: STBC 0x00791e20 _$E103
 // DATA: STBC 0x9A0028 ?rtti@NiKeyframeData@@2VNiRTTI@@B
 const NiRTTI NiKeyframeData::rtti( "NiKeyframeData", &NiObject::rtti );
 
@@ -219,7 +219,7 @@ void NiKeyframeData::LoadBinary( NiStream &stream ) {
 	NiStreamLoadBinary( stream, count );
 	if ( count > 0 ) {
 		NiRotKey::KeyType type;
-		NiStreamLoadBinary( stream, type );
+		NiStreamLoadEnum( stream, type );
 
 		NiRotKey **loaded = new NiRotKey *[count];
 		assert( loaded );
@@ -238,7 +238,7 @@ void NiKeyframeData::LoadBinary( NiStream &stream ) {
 	NiStreamLoadBinary( stream, count );
 	if ( count > 0 ) {
 		NiPosKey::KeyType type;
-		NiStreamLoadBinary( stream, type );
+		NiStreamLoadEnum( stream, type );
 
 		NiPosKey **loaded = new NiPosKey *[count];
 		assert( loaded );
@@ -256,7 +256,7 @@ void NiKeyframeData::LoadBinary( NiStream &stream ) {
 	NiStreamLoadBinary( stream, count );
 	if ( count > 0 ) {
 		NiFloatKey::KeyType type;
-		NiStreamLoadBinary( stream, type );
+		NiStreamLoadEnum( stream, type );
 
 		NiFloatKey **loaded = new NiFloatKey *[count];
 		assert( loaded );

@@ -7,42 +7,34 @@
 #include "NiPick.h"
 #include "NiStream.h"
 #include "NiCamera.h"
-#include "NiEnvMappedTriShape.h"
-#include "NiEnvMappedTriShapeData.h"
-#include "NiGeometry.h"
-#include "NiGeometryData.h"
 #include "NiScreenPolygon.h"
-#include "NiTriBasedGeom.h"
-#include "NiTriBasedGeomData.h"
-#include "NiTriShape.h"
-#include "NiTriShapeData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007fcd60 _$E37
-// FUNCTION: STBC 0x007fcd70 _$E45
-// FUNCTION: STBC 0x007fcd80 _$E49
-// FUNCTION: STBC 0x007fcd90 _$E53
-// FUNCTION: STBC 0x007fcda0 _$E57
-// FUNCTION: STBC 0x007fcdb0 _$E79
-// FUNCTION: STBC 0x007fcdc0 _$E41
-// FUNCTION: STBC 0x007fcdd0 _$E86
-// FUNCTION: STBC 0x007fcde0 _$E99
-// FUNCTION: STBC 0x007fcdf0 _$E104
-// FUNCTION: STBC 0x007fce00 _$E191
-// FUNCTION: STBC 0x007fce10 _$E195
-// FUNCTION: STBC 0x007fce20 _$E199
-// FUNCTION: STBC 0x007fce30 _$E206
-// FUNCTION: STBC 0x007fcee0 _$E210
+// FUNCTION: STBC 0x007fcd60 _$E53
+// FUNCTION: STBC 0x007fcd70 _$E61
+// FUNCTION: STBC 0x007fcd80 _$E65
+// FUNCTION: STBC 0x007fcd90 _$E69
+// FUNCTION: STBC 0x007fcda0 _$E73
+// FUNCTION: STBC 0x007fcdb0 _$E95
+// FUNCTION: STBC 0x007fcdc0 _$E57
+// FUNCTION: STBC 0x007fcdd0 _$E102
+// FUNCTION: STBC 0x007fcde0 _$E115
+// FUNCTION: STBC 0x007fcdf0 _$E120
+// FUNCTION: STBC 0x007fce00 _$E127
+// FUNCTION: STBC 0x007fce10 _$E131
+// FUNCTION: STBC 0x007fce20 _$E135
+// FUNCTION: STBC 0x007fce30 _$E142
+// FUNCTION: STBC 0x007fcee0 _$E146
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007fcd40 _$E264
+// FUNCTION: STBC 0x007fcd40 _$E166
 // FUNCTION: STBC 0x007fcce0 _$E17
 // FUNCTION: STBC 0x007fcd00 _$E15
 // FUNCTION: STBC 0x007fcd10 _$E23
 // FUNCTION: STBC 0x007fcd30 _$E21
 
-// FUNCTION: STBC 0x007fbaa0 _$E257
-// FUNCTION: STBC 0x007fbac0 _$E254
+// FUNCTION: STBC 0x007fbaa0 _$E159
+// FUNCTION: STBC 0x007fbac0 _$E156
 // DATA: STBC 0x9A2030 ?rtti@NiSwitchNode@@2VNiRTTI@@B
 const NiRTTI NiSwitchNode::rtti( "NiSwitchNode", &NiNode::rtti );
 

@@ -15,17 +15,17 @@
 #include "NiDynamicEffect.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008132e0 _$E46
-// FUNCTION: STBC 0x008132f0 _$E50
-// FUNCTION: STBC 0x00813300 _$E54
-// FUNCTION: STBC 0x00813310 _$E58
-// FUNCTION: STBC 0x00813320 _$E62
-// FUNCTION: STBC 0x00813330 _$E75
-// FUNCTION: STBC 0x00813340 _$E80
-// FUNCTION: STBC 0x00813350 _$E84
+// FUNCTION: STBC 0x008132e0 _$E62
+// FUNCTION: STBC 0x008132f0 _$E66
+// FUNCTION: STBC 0x00813300 _$E70
+// FUNCTION: STBC 0x00813310 _$E74
+// FUNCTION: STBC 0x00813320 _$E78
+// FUNCTION: STBC 0x00813330 _$E91
+// FUNCTION: STBC 0x00813340 _$E96
+// FUNCTION: STBC 0x00813350 _$E100
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00813260 _$E91
+// FUNCTION: STBC 0x00813260 _$E107
 // FUNCTION: STBC 0x00813280 _$E17
 // FUNCTION: STBC 0x008132a0 _$E15
 // FUNCTION: STBC 0x008132b0 _$E23
@@ -98,7 +98,7 @@ otherwise the sphere across both along the line of their centers.
 // Gamebryo 1.2.2: NiBound::Merge (NiBound_Win32.cpp)
 void NiBound::Merge( const NiBound *bound ) {
 	NiPoint3 diff = center - bound->center;
-	float lengthSqr = diff.SqrLength();
+	float lengthSqr = diff * diff;
 	float radiusDiff = bound->radius - radius;
 	float radiusDiffSqr = radiusDiff * radiusDiff;
 	float length, coeff;
@@ -109,20 +109,20 @@ void NiBound::Merge( const NiBound *bound ) {
 			center = bound->center;
 			radius = bound->radius;
 		} else {
-			length = sqrtf( lengthSqr );
+			length = NiSqrt( lengthSqr );
 			if ( length > tolerance ) {
 				coeff = ( length - radiusDiff ) / ( 2.0f * length );
 				center = bound->center + coeff * diff;
 			}
-			radius = 0.5f * ( bound->radius + length + radius );
+			radius = 0.5f * ( length + bound->radius + radius );
 		}
 	} else if ( radiusDiffSqr < lengthSqr ) {
-		length = sqrtf( lengthSqr );
+		length = NiSqrt( lengthSqr );
 		if ( length > tolerance ) {
 			coeff = ( length - radiusDiff ) / ( 2.0f * length );
 			center = bound->center + coeff * diff;
 		}
-		radius = 0.5f * ( bound->radius + length + radius );
+		radius = 0.5f * ( length + bound->radius + radius );
 	}
 	// else this sphere holds bound
 }

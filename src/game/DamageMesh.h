@@ -61,6 +61,12 @@ public:
 
 						VertPool( bool hasTextures, bool hasNormals, bool hasColors );
 						~VertPool() { delete [] vertices; delete [] textures; delete [] normals; delete [] colors; }
+
+	// the arrays (invented): FeatureCollector::PushVert reads them through these
+	NiPoint3 *			GetVertices() const { return vertices; }
+	NiPoint2 *			GetTextures() const { return textures; }
+	NiPoint3 *			GetNormals() const { return normals; }
+	NiColorA *			GetColors() const { return colors; }
 };
 
 // the triangles of a mesh past its first array, 32 to a block, three
@@ -227,15 +233,15 @@ inline unsigned short FeatureCollector::PushVert( const NiPoint3 *vertex, const 
 		} else {
 			block = vertexBlocks.GetAt( blockIndex );
 		}
-		block->vertices[slot] = *vertex;
+		block->GetVertices()[slot] = *vertex;
 		if ( texture != NULL ) {
-			block->textures[slot] = *texture;
+			block->GetTextures()[slot] = *texture;
 		}
 		if ( normal != NULL ) {
-			block->normals[slot] = *normal;
+			block->GetNormals()[slot] = *normal;
 		}
 		if ( color != NULL ) {
-			block->colors[slot] = *color;
+			block->GetColors()[slot] = *color;
 		}
 	}
 	vertexCount++;

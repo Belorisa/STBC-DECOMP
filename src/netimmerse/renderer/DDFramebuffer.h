@@ -111,6 +111,8 @@ public:
 	unsigned int			GetWidth() const { return width; }
 	unsigned int			GetHeight() const { return height; }
 	NiDDPixelDesc *	GetPixelFormat() { return &pixelFormat; }
+	// the back surface's image (name invented; AnimOnly.exe 0x5138A0)
+	NiDDBufferImage *		GetBackImage() const { return backImage; }
 	// the back (1) or front (2) image; a frame buffer without a front image
 	// gives its back image (name invented; AnimOnly.exe 0x513980)
 	bool					GetImage( int which, NiImage *&image ) {

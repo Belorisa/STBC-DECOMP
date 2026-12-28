@@ -129,7 +129,7 @@ public:
 	static void		RegisterHandlers( void );			// invented name
 	void			ObjectExitedSet( TGEvent *event );
 
-	// TODO identity: run for each ship of a set as the set steps (SetClass::
+	// Run for each ship of a set as the set steps (SetClass::
 	// Update 0x40FFB0) before the ship's phasers and tractor beams; it
 	// empties a static list at 0x98D328 and walks the ship's torpedoes,
 	// phasers, pulse weapons, sensors and tractor beams (0x5856D0). Its class
@@ -162,7 +162,7 @@ protected:
 
 	bool			tryingToFire;			// 0xA8
 	bool			firing;					// 0xA9
-	bool			unknownAA;				// 0xAA
+	bool			unknownAA;				// 0xAA only saved and loaded
 	bool			canFire;				// 0xAB
 	bool			forceUpdate;			// 0xAC
 	int				groupFireMode;			// 0xB0

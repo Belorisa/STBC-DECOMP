@@ -72,10 +72,27 @@ public:
 
 							NiProperty();
 
-	// Type returns 0 .. MAX_TYPES - 1 (NiAVObject's property lookups
-	// reject anything else)
+	// the property classes' type numbers, which Type and GetType return, kept
+	// here as Gamebryo 1.1.2's NiProperty.h keeps them: NiPropertyState needs
+	// them without the classes. NiAVObject's property lookups reject anything
+	// from MAX_TYPES up.
 	enum {
-		MAX_TYPES			= 15
+		ALPHA,
+		CORRECTION,
+		FOG,
+		MATERIAL,
+		SHADE,
+		TEXTURE_MODE,
+		TEXTURE,
+		TRANSPARENCY,		// not TRANSPARENT, which windows.h defines
+		WIREFRAME,
+		ZBUFFER,
+		DITHER,
+		VERTEX_COLOR,
+		SPECULAR,
+		MULTI_TEXTURE,
+		STENCIL,
+		MAX_TYPES
 	};
 
 	static const NiRTTI		rtti;

@@ -7,17 +7,17 @@
 #include "NiDynamicEffect.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00812240 _$E49
-// FUNCTION: STBC 0x00812250 _$E53
-// FUNCTION: STBC 0x00812260 _$E57
-// FUNCTION: STBC 0x00812270 _$E61
-// FUNCTION: STBC 0x00812280 _$E65
-// FUNCTION: STBC 0x00812290 _$E82
-// FUNCTION: STBC 0x008122a0 _$E87
-// FUNCTION: STBC 0x008122b0 _$E91
+// FUNCTION: STBC 0x00812240 _$E65
+// FUNCTION: STBC 0x00812250 _$E69
+// FUNCTION: STBC 0x00812260 _$E73
+// FUNCTION: STBC 0x00812270 _$E77
+// FUNCTION: STBC 0x00812280 _$E81
+// FUNCTION: STBC 0x00812290 _$E98
+// FUNCTION: STBC 0x008122a0 _$E103
+// FUNCTION: STBC 0x008122b0 _$E107
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00812220 _$E98
+// FUNCTION: STBC 0x00812220 _$E114
 // FUNCTION: STBC 0x008121c0 _$E17
 // FUNCTION: STBC 0x008121e0 _$E15
 // FUNCTION: STBC 0x008121f0 _$E23
@@ -67,8 +67,7 @@ NiPick::ClearResultsArray
 void NiPick::ClearResultsArray() {
 	if ( results.GetSize() ) {
 		for ( unsigned int i = 0; i < results.GetSize(); i++ ) {
-			Record *record = results.RemoveAt( i );
-			delete record;
+			delete results.RemoveAt( i );
 		}
 	}
 }

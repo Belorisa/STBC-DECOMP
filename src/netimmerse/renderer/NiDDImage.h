@@ -124,12 +124,16 @@ protected:
 	// copies raw pixels into a surface and its mipmap levels
 	bool					CopyExtRawDataToDDSurface( NiRawImageData *raw, const NiDDPixelDesc &format, IDirectDrawSurface7 *surface );
 
-	// fills a marked surface again from the image's pixels
-	bool					ReloadDDFromSource( const NiDDPixelDesc *format, IDirectDrawSurface7 *surface, bool unknown );
+	// fills a marked surface again from the image's pixels; preferRaw takes
+	// the raw pixels in memory before the image file (name invented)
+	bool					ReloadDDFromSource( const NiDDPixelDesc *format, IDirectDrawSurface7 *surface, bool preferRaw );
 public:
 
 	// NiImage's creation function (0x7C6490)
 	static NiImage *		CreateDDImage();
+	// has NiImage create images of this class (name invented; AnimOnly.exe
+	// 0x5130B0, which NiD3DRender's InitImageCreator calls)
+	static void				SetImageCreator() { imageCreator = CreateDDImage; }
 	// an image read from a file of raw pixels (DamageTool.exe's name)
 	static NiDDImage *		CreateFromFormattedData( const char *filename );
 
@@ -203,6 +207,8 @@ inline D3DTextureManager::_DPSetupTexture *NiDDImage::GetEntry( unsigned int id 
 /*
 ================
 NiDDImage::SetRendererData
+
+The walk is a while, as in the SDK's debug copy (AnimOnly.exe 0x531A20).
 ================
 */
 // FUNCTION: STBC 0x7D7B00
@@ -212,12 +218,13 @@ inline void NiDDImage::SetRendererData( unsigned int id, D3DTextureManager::_DPS
 		return;
 	}
 	if ( entries.entryId ) {
-		NiDDImageBlock *block;
-		for ( block = entries.next; block; block = block->next ) {
+		NiDDImageBlock *block = entries.next;
+		while ( block ) {
 			if ( id == block->entryId ) {
 				block->entry = entry_;
 				return;
 			}
+			block = block->next;
 		}
 		block = new NiDDImageBlock;
 		block->next = entries.next;

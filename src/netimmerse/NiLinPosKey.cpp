@@ -5,8 +5,8 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007960c0 _$E59
-// FUNCTION: STBC 0x007960e0 _$E58
+// FUNCTION: STBC 0x007960c0 _$E75
+// FUNCTION: STBC 0x007960e0 _$E74
 // FUNCTION: STBC 0x007960f0 _$E17
 // FUNCTION: STBC 0x00796100 _$E14
 // FUNCTION: STBC 0x00796110 _$E16
@@ -65,7 +65,9 @@ NiLinPosKey::Copy
 */
 // FUNCTION: STBC 0x795F80
 NiPosKey *NiLinPosKey::Copy( NiPosKey *key ) {
-	return new NiLinPosKey( key->time, key->pos );
+	NiLinPosKey *copy = new NiLinPosKey( key->GetTime(), key->GetPos() );
+	assert( copy );
+	return copy;
 }
 
 /*
@@ -75,7 +77,7 @@ NiLinPosKey::Interpolate
 */
 // FUNCTION: STBC 0x795FB0
 NiPoint3 NiLinPosKey::Interpolate( float t, NiPosKey *key0, NiPosKey *key1 ) {
-	return t * key1->pos + ( 1.0f - t ) * key0->pos;
+	return t * key1->GetPos() + ( 1.0f - t ) * key0->GetPos();
 }
 
 /*
@@ -85,7 +87,7 @@ NiLinPosKey::InterpolateD1
 */
 // FUNCTION: STBC 0x796020
 NiPoint3 NiLinPosKey::InterpolateD1( float t, NiPosKey *key0, NiPosKey *key1 ) {
-	return key1->pos - key0->pos;
+	return key1->GetPos() - key0->GetPos();
 }
 
 /*

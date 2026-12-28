@@ -1,38 +1,25 @@
 // NiLinFloatKey.cpp -- linearly interpolated float keys
 
-#include "NiRTLib.h"
 #include "NiLinFloatKey.h"
+#include "NiRTLib.h"
 #include "NiInterpolation.h"
 #include "NiStream.h"
-#include "NiAVObject.h"
-#include "NiColorKey.h"
-#include "NiDynamicEffect.h"
-#include "NiExtraData.h"
-#include "NiLight.h"
-#include "NiLightColorController.h"
-#include "NiLinColorKey.h"
-#include "NiObject.h"
-#include "NiObjectNET.h"
-#include "NiPosData.h"
-#include "NiPosKey.h"
-#include "NiProperty.h"
-#include "NiTimeController.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007a7540 _$E140
-// FUNCTION: STBC 0x007a7560 _$E139
-// FUNCTION: STBC 0x007a7570 _$E17
-// FUNCTION: STBC 0x007a7580 _$E14
-// FUNCTION: STBC 0x007a7590 _$E16
-// FUNCTION: STBC 0x007a75a0 _$E15
-// FUNCTION: STBC 0x007a75b0 _$E23
-// FUNCTION: STBC 0x007a75c0 _$E20
-// FUNCTION: STBC 0x007a75d0 _$E22
-// FUNCTION: STBC 0x007a75e0 _$E21
+// FUNCTION: STBC 0x007a7540 _$E65
+// FUNCTION: STBC 0x007a7560 _$E64
+// FUNCTION: STBC 0x007a7570 _$E26
+// FUNCTION: STBC 0x007a7580 _$E23
+// FUNCTION: STBC 0x007a7590 _$E25
+// FUNCTION: STBC 0x007a75a0 _$E24
+// FUNCTION: STBC 0x007a75b0 _$E32
+// FUNCTION: STBC 0x007a75c0 _$E29
+// FUNCTION: STBC 0x007a75d0 _$E31
+// FUNCTION: STBC 0x007a75e0 _$E30
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007a7520 _$E32
-// FUNCTION: STBC 0x007a7530 _$E31
+// FUNCTION: STBC 0x007a7520 _$E8
+// FUNCTION: STBC 0x007a7530 _$E7
 // FUNCTION: STBC 0x007a75f0 _$E35
 // FUNCTION: STBC 0x007a7600 _$E34
 
@@ -93,7 +80,9 @@ NiLinFloatKey::Copy
 */
 // FUNCTION: STBC 0x7A7490
 NiFloatKey *NiLinFloatKey::Copy( NiFloatKey *key, int unknown ) {
-	return new NiLinFloatKey( key->time, key->value );
+	NiLinFloatKey *copy = new NiLinFloatKey( key->GetTime(), key->GetValue() );
+	assert( copy );
+	return copy;
 }
 
 /*

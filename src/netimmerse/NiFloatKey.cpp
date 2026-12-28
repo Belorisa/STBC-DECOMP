@@ -5,8 +5,8 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x00791d30 _$E46
-// FUNCTION: STBC 0x00791d50 _$E45
+// FUNCTION: STBC 0x00791d30 _$E62
+// FUNCTION: STBC 0x00791d50 _$E61
 // FUNCTION: STBC 0x00791d60 _$E17
 // FUNCTION: STBC 0x00791d70 _$E14
 // FUNCTION: STBC 0x00791d80 _$E16
@@ -65,27 +65,27 @@ back before it.
 */
 // FUNCTION: STBC 0x791B80
 float NiFloatKey::GenInterp( float time, NiFloatKey **keys, KeyType keyType, unsigned int numKeys, unsigned int &lastIndex ) {
-	if ( keys[0]->time >= time ) {
+	if ( keys[0]->GetTime() >= time ) {
 		lastIndex = 0;
-		return keys[0]->value;
+		return keys[0]->GetValue();
 	}
 
 	unsigned int last = numKeys - 1;
-	if ( keys[last]->time <= time ) {
+	if ( keys[last]->GetTime() <= time ) {
 		lastIndex = last;
-		return keys[last]->value;
+		return keys[last]->GetValue();
 	}
 
-	float lastTime = keys[lastIndex]->time;
+	float lastTime = keys[lastIndex]->GetTime();
 	if ( time < lastTime ) {
 		lastIndex = 0;
-		lastTime = keys[0]->time;
+		lastTime = keys[0]->GetTime();
 	}
 
 	unsigned int next;
 	float nextTime;
 	for ( next = lastIndex + 1; next <= last; next++ ) {
-		nextTime = keys[next]->time;
+		nextTime = keys[next]->GetTime();
 		if ( time < nextTime ) {
 			break;
 		}
@@ -94,7 +94,8 @@ float NiFloatKey::GenInterp( float time, NiFloatKey **keys, KeyType keyType, uns
 	}
 
 	float t = ( time - lastTime ) / ( nextTime - lastTime );
-	InterpFunction interp = interpFunctions[keyType];
+	InterpFunction interp = GetInterpFunction( keyType );
+	assert( interp );
 	return interp( t, keys[lastIndex], keys[next] );
 }
 
@@ -105,6 +106,7 @@ NiFloatKey::FillDerivedValues
 */
 // FUNCTION: STBC 0x791C60
 void NiFloatKey::FillDerivedValues( NiFloatKey **keys, unsigned int numKeys, int unknown ) {
+	assert( false );
 }
 
 /*
@@ -116,6 +118,7 @@ There are no NOINTERP keys to copy.
 */
 // FUNCTION: STBC 0x791C70
 NiFloatKey *NiFloatKey::Copy( NiFloatKey *key, int unknown ) {
+	assert( false );
 	return 0;
 }
 
@@ -138,6 +141,7 @@ Keys that do not interpolate stay at zero.
 */
 // FUNCTION: STBC 0x791CB0
 float NiFloatKey::Interpolate( float t, NiFloatKey *key0, NiFloatKey *key1 ) {
+	assert( false );
 	return 0.0f;
 }
 
@@ -150,6 +154,7 @@ There are no NOINTERP keys to read.
 */
 // FUNCTION: STBC 0x791CC0
 NiFloatKey *NiFloatKey::Create( NiStream &stream, int unknown ) {
+	assert( false );
 	return 0;
 }
 

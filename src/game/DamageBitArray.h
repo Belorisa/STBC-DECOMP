@@ -33,7 +33,7 @@ struct DamageBitArray {
 						DamageBitArray( unsigned int bitCount = 0 ) {
 							count = bitCount;
 							if ( bitCount > 0 ) {
-								bits = new unsigned char[GetByteCount( bitCount )];
+								bits = new unsigned char[GetByteCount()];
 							} else {
 								bits = NULL;
 							}

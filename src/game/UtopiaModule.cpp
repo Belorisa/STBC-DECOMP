@@ -13,6 +13,7 @@
 #include <windows.h>
 #include <direct.h>
 
+#include "NiMain.h"
 #include "UtopiaModule.h"
 #include "Game.h"
 #include "GameSpy.h"
@@ -195,7 +196,6 @@
 #include "TGFontManager.h"
 #include "TGModule.h"
 #include "TGIcon.h"
-#include "NiMain.h"
 #include "NiListener.h"
 #include "NiSoundSystem.h"
 #include "NiSource.h"
@@ -213,162 +213,162 @@
 // FUNCTION: STBC 0x00439bd0 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00439be0 _$E59
-// FUNCTION: STBC 0x00439bf0 _$E58
-// FUNCTION: STBC 0x00439c00 _$E110
-// FUNCTION: STBC 0x00439c10 _$E109
-// FUNCTION: STBC 0x00439c20 _$E63
-// FUNCTION: STBC 0x00439c30 _$E62
-// FUNCTION: STBC 0x00439c40 _$E67
-// FUNCTION: STBC 0x00439c50 _$E66
-// FUNCTION: STBC 0x00439c60 _$E71
-// FUNCTION: STBC 0x00439c70 _$E70
-// FUNCTION: STBC 0x00439c80 _$E75
-// FUNCTION: STBC 0x00439c90 _$E74
-// FUNCTION: STBC 0x00439ca0 _$E97
-// FUNCTION: STBC 0x00439cb0 _$E96
+// FUNCTION: STBC 0x00439be0 _$E68
+// FUNCTION: STBC 0x00439bf0 _$E67
+// FUNCTION: STBC 0x00439c00 _$E72
+// FUNCTION: STBC 0x00439c10 _$E71
+// FUNCTION: STBC 0x00439c20 _$E76
+// FUNCTION: STBC 0x00439c30 _$E75
+// FUNCTION: STBC 0x00439c40 _$E80
+// FUNCTION: STBC 0x00439c50 _$E79
+// FUNCTION: STBC 0x00439c60 _$E84
+// FUNCTION: STBC 0x00439c70 _$E83
+// FUNCTION: STBC 0x00439c80 _$E88
+// FUNCTION: STBC 0x00439c90 _$E87
+// FUNCTION: STBC 0x00439ca0 _$E110
+// FUNCTION: STBC 0x00439cb0 _$E109
 // FUNCTION: STBC 0x00439cc0 _$E117
 // FUNCTION: STBC 0x00439cd0 _$E116
 // FUNCTION: STBC 0x00439ce0 _$E130
 // FUNCTION: STBC 0x00439cf0 _$E129
-// FUNCTION: STBC 0x00439d00 _$E102
-// FUNCTION: STBC 0x00439d10 _$E101
-// FUNCTION: STBC 0x00439d20 _$E213
-// FUNCTION: STBC 0x00439d30 _$E212
-// FUNCTION: STBC 0x00439d40 _$E106
-// FUNCTION: STBC 0x00439d50 _$E105
-// FUNCTION: STBC 0x00439d60 _$E217
-// FUNCTION: STBC 0x00439d70 _$E216
-// FUNCTION: STBC 0x00439d80 _$E224
-// FUNCTION: STBC 0x00439d90 _$E223
-// FUNCTION: STBC 0x00439da0 _$E590
-// FUNCTION: STBC 0x00439db0 _$E589
-// FUNCTION: STBC 0x00439dc0 _$E594
-// FUNCTION: STBC 0x00439dd0 _$E593
-// FUNCTION: STBC 0x00439de0 _$E135
-// FUNCTION: STBC 0x00439df0 _$E134
-// FUNCTION: STBC 0x00439e00 _$E318
-// FUNCTION: STBC 0x00439e10 _$E317
-// FUNCTION: STBC 0x00439e20 _$E322
-// FUNCTION: STBC 0x00439e30 _$E321
-// FUNCTION: STBC 0x00439e40 _$E326
-// FUNCTION: STBC 0x00439e50 _$E325
-// FUNCTION: STBC 0x00439e60 _$E333
-// FUNCTION: STBC 0x00439e70 _$E332
-// FUNCTION: STBC 0x00439e80 _$E369
-// FUNCTION: STBC 0x00439e90 _$E368
-// FUNCTION: STBC 0x00439ea0 _$E375
-// FUNCTION: STBC 0x00439eb0 _$E374
-// FUNCTION: STBC 0x00439ec0 _$E406
-// FUNCTION: STBC 0x00439ed0 _$E405
-// FUNCTION: STBC 0x00439ee0 _$E410
-// FUNCTION: STBC 0x00439ef0 _$E409
-// FUNCTION: STBC 0x00439f00 _$E337
-// FUNCTION: STBC 0x00439f10 _$E336
-// FUNCTION: STBC 0x00439f20 _$E341
-// FUNCTION: STBC 0x00439f30 _$E340
-// FUNCTION: STBC 0x00439f40 _$E598
-// FUNCTION: STBC 0x00439f50 _$E597
-// FUNCTION: STBC 0x00439f60 _$E602
-// FUNCTION: STBC 0x00439f70 _$E601
-// FUNCTION: STBC 0x00439f80 _$E420
-// FUNCTION: STBC 0x00439f90 _$E419
-// FUNCTION: STBC 0x00439fa0 _$E606
-// FUNCTION: STBC 0x00439fb0 _$E605
-// FUNCTION: STBC 0x00439fc0 _$E610
-// FUNCTION: STBC 0x00439fd0 _$E609
-// FUNCTION: STBC 0x00439fe0 _$E614
-// FUNCTION: STBC 0x00439ff0 _$E613
-// FUNCTION: STBC 0x0043a000 _$E140
-// FUNCTION: STBC 0x0043a010 _$E139
-// FUNCTION: STBC 0x0043a020 _$E618
-// FUNCTION: STBC 0x0043a030 _$E617
-// FUNCTION: STBC 0x0043a040 _$E145
-// FUNCTION: STBC 0x0043a050 _$E144
-// FUNCTION: STBC 0x0043a060 _$E622
-// FUNCTION: STBC 0x0043a070 _$E621
-// FUNCTION: STBC 0x0043a080 _$E626
-// FUNCTION: STBC 0x0043a090 _$E625
-// FUNCTION: STBC 0x0043a0a0 _$E630
-// FUNCTION: STBC 0x0043a0b0 _$E629
-// FUNCTION: STBC 0x0043a0c0 _$E634
-// FUNCTION: STBC 0x0043a0d0 _$E633
-// FUNCTION: STBC 0x0043a0e0 _$E150
-// FUNCTION: STBC 0x0043a0f0 _$E149
-// FUNCTION: STBC 0x0043a100 _$E638
-// FUNCTION: STBC 0x0043a110 _$E637
-// FUNCTION: STBC 0x0043a120 _$E642
-// FUNCTION: STBC 0x0043a130 _$E641
-// FUNCTION: STBC 0x0043a140 _$E646
-// FUNCTION: STBC 0x0043a150 _$E645
-// FUNCTION: STBC 0x0043a160 _$E156
-// FUNCTION: STBC 0x0043a170 _$E155
-// FUNCTION: STBC 0x0043a180 _$E161
-// FUNCTION: STBC 0x0043a190 _$E160
-// FUNCTION: STBC 0x0043a1a0 _$E171
-// FUNCTION: STBC 0x0043a1b0 _$E170
-// FUNCTION: STBC 0x0043a1c0 _$E650
-// FUNCTION: STBC 0x0043a1d0 _$E649
-// FUNCTION: STBC 0x0043a1e0 _$E176
-// FUNCTION: STBC 0x0043a1f0 _$E175
-// FUNCTION: STBC 0x0043a200 _$E654
-// FUNCTION: STBC 0x0043a210 _$E653
-// FUNCTION: STBC 0x0043a220 _$E658
-// FUNCTION: STBC 0x0043a230 _$E657
-// FUNCTION: STBC 0x0043a240 _$E181
-// FUNCTION: STBC 0x0043a250 _$E180
-// FUNCTION: STBC 0x0043a260 _$E662
-// FUNCTION: STBC 0x0043a270 _$E661
-// FUNCTION: STBC 0x0043a280 _$E166
-// FUNCTION: STBC 0x0043a290 _$E165
-// FUNCTION: STBC 0x0043a2a0 _$E666
-// FUNCTION: STBC 0x0043a2b0 _$E665
-// FUNCTION: STBC 0x0043a2c0 _$E670
-// FUNCTION: STBC 0x0043a2d0 _$E669
-// FUNCTION: STBC 0x0043a2e0 _$E186
-// FUNCTION: STBC 0x0043a2f0 _$E185
-// FUNCTION: STBC 0x0043a300 _$E191
-// FUNCTION: STBC 0x0043a310 _$E190
-// FUNCTION: STBC 0x0043a320 _$E674
-// FUNCTION: STBC 0x0043a330 _$E673
-// FUNCTION: STBC 0x0043a340 _$E678
-// FUNCTION: STBC 0x0043a350 _$E677
-// FUNCTION: STBC 0x0043a360 _$E682
-// FUNCTION: STBC 0x0043a370 _$E681
-// FUNCTION: STBC 0x0043a380 _$E686
-// FUNCTION: STBC 0x0043a390 _$E685
-// FUNCTION: STBC 0x0043a3a0 _$E690
-// FUNCTION: STBC 0x0043a3b0 _$E689
-// FUNCTION: STBC 0x0043a3c0 _$E694
-// FUNCTION: STBC 0x0043a3d0 _$E693
-// FUNCTION: STBC 0x0043a3e0 _$E698
-// FUNCTION: STBC 0x0043a3f0 _$E697
-// FUNCTION: STBC 0x0043a400 _$E702
-// FUNCTION: STBC 0x0043a410 _$E701
-// FUNCTION: STBC 0x0043a420 _$E196
-// FUNCTION: STBC 0x0043a430 _$E195
-// FUNCTION: STBC 0x0043a440 _$E706
-// FUNCTION: STBC 0x0043a450 _$E705
-// FUNCTION: STBC 0x0043a460 _$E201
-// FUNCTION: STBC 0x0043a470 _$E200
-// FUNCTION: STBC 0x0043a480 _$E206
-// FUNCTION: STBC 0x0043a490 _$E205
-// FUNCTION: STBC 0x0043a9d0 _$E710
-// FUNCTION: STBC 0x0043a9e0 _$E709
-// FUNCTION: STBC 0x0043a9f0 _$E715
-// FUNCTION: STBC 0x0043aa00 _$E714
-// FUNCTION: STBC 0x0043aa10 _$E719
-// FUNCTION: STBC 0x0043aa20 _$E718
-// FUNCTION: STBC 0x0043aa30 _$E723
-// FUNCTION: STBC 0x0043aa40 _$E722
-// FUNCTION: STBC 0x0043aa50 _$E727
-// FUNCTION: STBC 0x0043aa60 _$E726
+// FUNCTION: STBC 0x00439d00 _$E135
+// FUNCTION: STBC 0x00439d10 _$E134
+// FUNCTION: STBC 0x00439d20 _$E142
+// FUNCTION: STBC 0x00439d30 _$E141
+// FUNCTION: STBC 0x00439d40 _$E146
+// FUNCTION: STBC 0x00439d50 _$E145
+// FUNCTION: STBC 0x00439d60 _$E150
+// FUNCTION: STBC 0x00439d70 _$E149
+// FUNCTION: STBC 0x00439d80 _$E157
+// FUNCTION: STBC 0x00439d90 _$E156
+// FUNCTION: STBC 0x00439da0 _$E167
+// FUNCTION: STBC 0x00439db0 _$E166
+// FUNCTION: STBC 0x00439dc0 _$E171
+// FUNCTION: STBC 0x00439dd0 _$E170
+// FUNCTION: STBC 0x00439de0 _$E176
+// FUNCTION: STBC 0x00439df0 _$E175
+// FUNCTION: STBC 0x00439e00 _$E188
+// FUNCTION: STBC 0x00439e10 _$E187
+// FUNCTION: STBC 0x00439e20 _$E192
+// FUNCTION: STBC 0x00439e30 _$E191
+// FUNCTION: STBC 0x00439e40 _$E196
+// FUNCTION: STBC 0x00439e50 _$E195
+// FUNCTION: STBC 0x00439e60 _$E203
+// FUNCTION: STBC 0x00439e70 _$E202
+// FUNCTION: STBC 0x00439e80 _$E207
+// FUNCTION: STBC 0x00439e90 _$E206
+// FUNCTION: STBC 0x00439ea0 _$E213
+// FUNCTION: STBC 0x00439eb0 _$E212
+// FUNCTION: STBC 0x00439ec0 _$E217
+// FUNCTION: STBC 0x00439ed0 _$E216
+// FUNCTION: STBC 0x00439ee0 _$E221
+// FUNCTION: STBC 0x00439ef0 _$E220
+// FUNCTION: STBC 0x00439f00 _$E225
+// FUNCTION: STBC 0x00439f10 _$E224
+// FUNCTION: STBC 0x00439f20 _$E229
+// FUNCTION: STBC 0x00439f30 _$E228
+// FUNCTION: STBC 0x00439f40 _$E233
+// FUNCTION: STBC 0x00439f50 _$E232
+// FUNCTION: STBC 0x00439f60 _$E237
+// FUNCTION: STBC 0x00439f70 _$E236
+// FUNCTION: STBC 0x00439f80 _$E241
+// FUNCTION: STBC 0x00439f90 _$E240
+// FUNCTION: STBC 0x00439fa0 _$E245
+// FUNCTION: STBC 0x00439fb0 _$E244
+// FUNCTION: STBC 0x00439fc0 _$E249
+// FUNCTION: STBC 0x00439fd0 _$E248
+// FUNCTION: STBC 0x00439fe0 _$E253
+// FUNCTION: STBC 0x00439ff0 _$E252
+// FUNCTION: STBC 0x0043a000 _$E258
+// FUNCTION: STBC 0x0043a010 _$E257
+// FUNCTION: STBC 0x0043a020 _$E262
+// FUNCTION: STBC 0x0043a030 _$E261
+// FUNCTION: STBC 0x0043a040 _$E267
+// FUNCTION: STBC 0x0043a050 _$E266
+// FUNCTION: STBC 0x0043a060 _$E271
+// FUNCTION: STBC 0x0043a070 _$E270
+// FUNCTION: STBC 0x0043a080 _$E275
+// FUNCTION: STBC 0x0043a090 _$E274
+// FUNCTION: STBC 0x0043a0a0 _$E279
+// FUNCTION: STBC 0x0043a0b0 _$E278
+// FUNCTION: STBC 0x0043a0c0 _$E283
+// FUNCTION: STBC 0x0043a0d0 _$E282
+// FUNCTION: STBC 0x0043a0e0 _$E288
+// FUNCTION: STBC 0x0043a0f0 _$E287
+// FUNCTION: STBC 0x0043a100 _$E292
+// FUNCTION: STBC 0x0043a110 _$E291
+// FUNCTION: STBC 0x0043a120 _$E296
+// FUNCTION: STBC 0x0043a130 _$E295
+// FUNCTION: STBC 0x0043a140 _$E300
+// FUNCTION: STBC 0x0043a150 _$E299
+// FUNCTION: STBC 0x0043a160 _$E306
+// FUNCTION: STBC 0x0043a170 _$E305
+// FUNCTION: STBC 0x0043a180 _$E311
+// FUNCTION: STBC 0x0043a190 _$E310
+// FUNCTION: STBC 0x0043a1a0 _$E316
+// FUNCTION: STBC 0x0043a1b0 _$E315
+// FUNCTION: STBC 0x0043a1c0 _$E320
+// FUNCTION: STBC 0x0043a1d0 _$E319
+// FUNCTION: STBC 0x0043a1e0 _$E325
+// FUNCTION: STBC 0x0043a1f0 _$E324
+// FUNCTION: STBC 0x0043a200 _$E329
+// FUNCTION: STBC 0x0043a210 _$E328
+// FUNCTION: STBC 0x0043a220 _$E333
+// FUNCTION: STBC 0x0043a230 _$E332
+// FUNCTION: STBC 0x0043a240 _$E338
+// FUNCTION: STBC 0x0043a250 _$E337
+// FUNCTION: STBC 0x0043a260 _$E342
+// FUNCTION: STBC 0x0043a270 _$E341
+// FUNCTION: STBC 0x0043a280 _$E347
+// FUNCTION: STBC 0x0043a290 _$E346
+// FUNCTION: STBC 0x0043a2a0 _$E351
+// FUNCTION: STBC 0x0043a2b0 _$E350
+// FUNCTION: STBC 0x0043a2c0 _$E355
+// FUNCTION: STBC 0x0043a2d0 _$E354
+// FUNCTION: STBC 0x0043a2e0 _$E360
+// FUNCTION: STBC 0x0043a2f0 _$E359
+// FUNCTION: STBC 0x0043a300 _$E365
+// FUNCTION: STBC 0x0043a310 _$E364
+// FUNCTION: STBC 0x0043a320 _$E369
+// FUNCTION: STBC 0x0043a330 _$E368
+// FUNCTION: STBC 0x0043a340 _$E373
+// FUNCTION: STBC 0x0043a350 _$E372
+// FUNCTION: STBC 0x0043a360 _$E377
+// FUNCTION: STBC 0x0043a370 _$E376
+// FUNCTION: STBC 0x0043a380 _$E381
+// FUNCTION: STBC 0x0043a390 _$E380
+// FUNCTION: STBC 0x0043a3a0 _$E385
+// FUNCTION: STBC 0x0043a3b0 _$E384
+// FUNCTION: STBC 0x0043a3c0 _$E389
+// FUNCTION: STBC 0x0043a3d0 _$E388
+// FUNCTION: STBC 0x0043a3e0 _$E393
+// FUNCTION: STBC 0x0043a3f0 _$E392
+// FUNCTION: STBC 0x0043a400 _$E397
+// FUNCTION: STBC 0x0043a410 _$E396
+// FUNCTION: STBC 0x0043a420 _$E402
+// FUNCTION: STBC 0x0043a430 _$E401
+// FUNCTION: STBC 0x0043a440 _$E406
+// FUNCTION: STBC 0x0043a450 _$E405
+// FUNCTION: STBC 0x0043a460 _$E411
+// FUNCTION: STBC 0x0043a470 _$E410
+// FUNCTION: STBC 0x0043a480 _$E416
+// FUNCTION: STBC 0x0043a490 _$E415
+// FUNCTION: STBC 0x0043a9d0 _$E693
+// FUNCTION: STBC 0x0043a9e0 _$E692
+// FUNCTION: STBC 0x0043a9f0 _$E698
+// FUNCTION: STBC 0x0043aa00 _$E697
+// FUNCTION: STBC 0x0043aa10 _$E702
+// FUNCTION: STBC 0x0043aa20 _$E701
+// FUNCTION: STBC 0x0043aa30 _$E706
+// FUNCTION: STBC 0x0043aa40 _$E705
+// FUNCTION: STBC 0x0043aa50 _$E710
+// FUNCTION: STBC 0x0043aa60 _$E709
 
 // The first event type GetNextEventType hands out, and the number of
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00447310 _$E742
-// FUNCTION: STBC 0x00447330 _$E741
+// FUNCTION: STBC 0x00447310 _$E725
+// FUNCTION: STBC 0x00447330 _$E724
 // types it cycles through.
 #define FIRST_MODULE_EVENT_TYPE		0x80110D	// invented name
 #define NUM_MODULE_EVENT_TYPES		0x4000		// invented name
@@ -543,10 +543,10 @@ float UtopiaModule::gameUnitConversionFactor = 0.175f;
 char *UtopiaModule::gameVersion = "60";
 
 // g_kUtopiaModule's construction and its destruction at exit.
-// FUNCTION: STBC 0x0043aa70 _$E732
-// FUNCTION: STBC 0x0043aa80 _$E729
-// FUNCTION: STBC 0x0043aa90 _$E731
-// FUNCTION: STBC 0x0043aaa0 _$E730
+// FUNCTION: STBC 0x0043aa70 _$E715
+// FUNCTION: STBC 0x0043aa80 _$E712
+// FUNCTION: STBC 0x0043aa90 _$E714
+// FUNCTION: STBC 0x0043aaa0 _$E713
 // DATA: STBC 0x0097fa00
 UtopiaModule g_kUtopiaModule;
 
@@ -2836,8 +2836,8 @@ ET_GAME_SAVED either way.
 ================
 */
 // FUNCTION: STBC 0x00443ac0
-// PARKED: register: statements, calls and branches agree; retail cuts this into pieces (ebp for the writes, edi from 0x444257, a load per block of the clean-up) and keeps its frame slot, here it stays in ebp to the end, which costs a reload with its jmp before file.Close() and shares the slot
 void UtopiaModule::ProcessSave( void ) {
+	// MATCH-PENDING: R17, only this's register pieces (ebp, edi from 0x444257, a load per block of the clean-up from 0x444347) and its frame slot show the do { } while ( false ); a goto at each check gives other bytes
 	if ( saveToFileName == NULL ) {
 		return;
 	}
@@ -2927,25 +2927,30 @@ void UtopiaModule::ProcessSave( void ) {
 		file.WriteAllocatedString( soundsEpisode );
 		file.WriteAllocatedString( soundsMission );
 
-		if ( PyEmbed::StartSave( &file ) &&
-			TGTimer::SerializeCollection( &file ) &&
-			g_kLocalizationManager.Serialize( &file ) &&
-			g_kTimerManager.Serialize( &file ) &&
-			g_kRealtimeTimerManager.Serialize( &file ) &&
-			TGEvent::SerializeCollection( &file ) &&
-			g_kEventManager.Serialize( &file ) &&
-			g_kLODModelManager.Serialize( &file ) &&
-			g_kTGActionManager.Serialize( &file ) &&
-			g_kSoundManager.Serialize( &file ) &&
-			g_kMusicManager.Serialize( &file ) &&
-			TGSoundRegion::SaveRegions( &file ) &&
-			g_kRootWindow.Serialize( &file ) &&
-			g_kMovieManager.Serialize( &file ) &&
-			g_kInputManager.Serialize( &file ) &&
-			TGParagraph::WriteCursorTimer( &file ) ) {
+		// every check that fails leaves the block for the one file.Close() below
+		do {
+			if ( !( PyEmbed::StartSave( &file ) &&
+				TGTimer::SerializeCollection( &file ) &&
+				g_kLocalizationManager.Serialize( &file ) &&
+				g_kTimerManager.Serialize( &file ) &&
+				g_kRealtimeTimerManager.Serialize( &file ) &&
+				TGEvent::SerializeCollection( &file ) &&
+				g_kEventManager.Serialize( &file ) &&
+				g_kLODModelManager.Serialize( &file ) &&
+				g_kTGActionManager.Serialize( &file ) &&
+				g_kSoundManager.Serialize( &file ) &&
+				g_kMusicManager.Serialize( &file ) &&
+				TGSoundRegion::SaveRegions( &file ) &&
+				g_kRootWindow.Serialize( &file ) &&
+				g_kMovieManager.Serialize( &file ) &&
+				g_kInputManager.Serialize( &file ) &&
+				TGParagraph::WriteCursorTimer( &file ) ) ) {
+				break;
+			}
+
 			Game *game = Game::GetCurrentGame();
 			file.WriteBool( game != NULL );
-			if ( ( game == NULL || game->Serialize( &file ) ) &&
+			if ( !( ( game == NULL || game->Serialize( &file ) ) &&
 				g_kSetManager.Serialize( &file ) &&
 				PlacementObject::SaveStatics( &file ) &&
 				CameraMode::SaveModes( &file ) &&
@@ -2960,37 +2965,40 @@ void UtopiaModule::ProcessSave( void ) {
 				LensFlare::SaveStatics( &file ) &&
 				WarpFlash::SaveStatics( &file ) &&
 				AsteroidTile::WriteStaticData( &file ) &&
-				ConditionEventCreator::SaveConditionEventCreators( &file ) ) {
-				char timeText[256];
-				sprintf( timeText, "Saving Utopia time, %f\n", GetGameTime() );
-				TGObject::Log( timeText );
-				file.WriteFloat( GetGameTime() );
-				file.WriteFloat( UtopiaApp::GetApp()->GetGameFrameStep() );
-				file.WriteLong( pauseCount );
-				file.WriteLong( GraphicsModeInfo::GetCurrentMode()->GetCurrentResolution() );
-
-				SetClass *renderedSet = g_kSetManager.GetRenderedSet();
-				if ( renderedSet != NULL ) {
-					file.WriteID( renderedSet->GetObjID() );
-					CameraObjectClass *camera = renderedSet->GetActiveCamera();
-					file.WriteID( camera != NULL ? camera->GetObjID() : 0 );
-				} else {
-					file.WriteID( 0 );
-				}
-				g_kInterfaceModule.Serialize( &file );
-				captainName.Serialize( &file );
-
-				int viewscreenOn;
-				if ( PyEmbed::CallFunction( "MissionLib", "IsViewscreenOn", "i", &viewscreenOn, NULL, 0 ) == -1 ) {
-					PyErr_Print();
-				}
-				file.WriteBool( viewscreenOn != 0 );
-				WriteTempMissionSaves( &file );
-				if ( PyEmbed::FinishSave( &file ) ) {
-					saved = true;
-				}
+				ConditionEventCreator::SaveConditionEventCreators( &file ) ) ) {
+				break;
 			}
-		}
+
+			char timeText[256];
+			sprintf( timeText, "Saving Utopia time, %f\n", GetGameTime() );
+			TGObject::Log( timeText );
+			file.WriteFloat( GetGameTime() );
+			file.WriteFloat( UtopiaApp::GetApp()->GetGameFrameStep() );
+			file.WriteLong( pauseCount );
+			file.WriteLong( GraphicsModeInfo::GetCurrentMode()->GetCurrentResolution() );
+
+			SetClass *renderedSet = g_kSetManager.GetRenderedSet();
+			if ( renderedSet != NULL ) {
+				file.WriteID( renderedSet->GetObjID() );
+				CameraObjectClass *camera = renderedSet->GetActiveCamera();
+				file.WriteID( camera != NULL ? camera->GetObjID() : 0 );
+			} else {
+				file.WriteID( 0 );
+			}
+			g_kInterfaceModule.Serialize( &file );
+			captainName.Serialize( &file );
+
+			int viewscreenOn;
+			if ( PyEmbed::CallFunction( "MissionLib", "IsViewscreenOn", "i", &viewscreenOn, NULL, 0 ) == -1 ) {
+				PyErr_Print();
+			}
+			file.WriteBool( viewscreenOn != 0 );
+			WriteTempMissionSaves( &file );
+			if ( !PyEmbed::FinishSave( &file ) ) {
+				break;
+			}
+			saved = true;
+		} while ( false );
 	}
 	file.Close();
 
@@ -3129,7 +3137,7 @@ what was read and offers to exit.
 ================
 */
 // FUNCTION: STBC 0x00444840
-// PARKED: register, one frame slot: every instruction is retail's; the smart pointer GetRenderer returns has a slot of its own in retail (-0x210) and shares one here with the real time and the volume, which moves the file by 4 bytes
+// PARKED: register, one frame slot: every instruction is retail's; the smart pointer GetRenderer returns has a slot of its own in retail (-0x210) and shares one here with the real time and the volume, which moves the file by 4 bytes. One conflict between that pointer and the real time (forced in C2's packer) gives retail's bytes; no source for it is known
 void UtopiaModule::ProcessInternalLoad( void ) {
 	if ( internalLoadFileName == NULL ) {
 		return;
@@ -3249,7 +3257,7 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( !TGTimer::LoadTimers( &file ) ) {
+			if ( !TGTimer::UnSerializeCollection( &file ) ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
@@ -3265,7 +3273,7 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( !TGEvent::LoadEvents( &file ) ) {
+			if ( !TGEvent::UnSerializeCollection( &file ) ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
@@ -3278,15 +3286,15 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 			}
 			// The action manager, the sound manager and the music.
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( TGObject::LoadObject( &file, 0 ) == NULL ) {
+			if ( TGObject::UnSerializeObject( &file, 0 ) == NULL ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( TGObject::LoadObject( &file, 0 ) == NULL ) {
+			if ( TGObject::UnSerializeObject( &file, 0 ) == NULL ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( TGObject::LoadObject( &file, 0 ) == NULL ) {
+			if ( TGObject::UnSerializeObject( &file, 0 ) == NULL ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
@@ -3295,7 +3303,7 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 			}
 			// The root window.
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( TGObject::LoadObject( &file, 0 ) == NULL ) {
+			if ( TGObject::UnSerializeObject( &file, 0 ) == NULL ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();
@@ -3312,7 +3320,7 @@ void UtopiaModule::ProcessInternalLoad( void ) {
 			}
 			// The game, when there was one.
 			g_kMovieManager.PlayForcedMovieFrame();
-			if ( file.ReadBool() == true && TGObject::LoadObject( &file, 0 ) == NULL ) {
+			if ( file.ReadBool() == true && TGObject::UnSerializeObject( &file, 0 ) == NULL ) {
 				goto fileRead;
 			}
 			g_kMovieManager.PlayForcedMovieFrame();

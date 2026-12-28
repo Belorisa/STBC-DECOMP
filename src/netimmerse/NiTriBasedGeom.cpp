@@ -13,28 +13,28 @@
 #include "NiTriIntersect.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f1110 _$E42
-// FUNCTION: STBC 0x007f1120 _$E46
-// FUNCTION: STBC 0x007f1130 _$E50
-// FUNCTION: STBC 0x007f1140 _$E54
-// FUNCTION: STBC 0x007f1150 _$E58
-// FUNCTION: STBC 0x007f1160 _$E75
-// FUNCTION: STBC 0x007f1170 _$E80
-// FUNCTION: STBC 0x007f1180 _$E84
-// FUNCTION: STBC 0x007f11f0 _$E97
-// FUNCTION: STBC 0x007f1200 _$E101
-// FUNCTION: STBC 0x007f1210 _$E105
-// FUNCTION: STBC 0x007f1250 _$E112
+// FUNCTION: STBC 0x007f1110 _$E58
+// FUNCTION: STBC 0x007f1120 _$E62
+// FUNCTION: STBC 0x007f1130 _$E66
+// FUNCTION: STBC 0x007f1140 _$E70
+// FUNCTION: STBC 0x007f1150 _$E74
+// FUNCTION: STBC 0x007f1160 _$E91
+// FUNCTION: STBC 0x007f1170 _$E96
+// FUNCTION: STBC 0x007f1180 _$E100
+// FUNCTION: STBC 0x007f11f0 _$E113
+// FUNCTION: STBC 0x007f1200 _$E117
+// FUNCTION: STBC 0x007f1210 _$E121
+// FUNCTION: STBC 0x007f1250 _$E128
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f10f0 _$E126
+// FUNCTION: STBC 0x007f10f0 _$E142
 // FUNCTION: STBC 0x007f0f90 _$E17
 // FUNCTION: STBC 0x007f0fb0 _$E15
 // FUNCTION: STBC 0x007f0fc0 _$E23
 // FUNCTION: STBC 0x007f0fe0 _$E21
 
-// FUNCTION: STBC 0x007ef0a0 _$E119
-// FUNCTION: STBC 0x007ef0c0 _$E116
+// FUNCTION: STBC 0x007ef0a0 _$E135
+// FUNCTION: STBC 0x007ef0c0 _$E132
 // DATA: STBC 0x9A1AF8 ?rtti@NiTriBasedGeom@@2VNiRTTI@@B
 const NiRTTI NiTriBasedGeom::rtti( "NiTriBasedGeom", &NiGeometry::rtti );
 
@@ -136,46 +136,47 @@ behind the origin, or the triangle is degenerate.
 bool NiTriBasedGeom::IntersectTriangle( const NiPoint3 &origin, const NiPoint3 &dir, const NiPoint3 &vertex0,
 										const NiPoint3 &vertex1, const NiPoint3 &vertex2, bool frontOnly,
 										NiPoint3 &intersect, float &distance, float &u, float &v ) {
-	const float tolerance = 1e-05f;
-
 	NiPlane plane( vertex0, vertex1, vertex2 );
+	const float tolerance = 1e-05f;
 	float denom = plane.GetNormal() * dir;
 	if ( frontOnly && denom > tolerance ) {
 		return false;
 	}
-	if ( fabsf( denom ) <= tolerance ) {
+	if ( NiAbs( denom ) <= tolerance ) {
 		return false;
 	}
 	distance = -plane.Distance( origin ) / denom;
 	if ( distance < 0.0f ) {
 		return false;
 	}
-	intersect = distance * dir + origin;
+	intersect = origin + distance * dir;
 
 	NiPoint3 edge1 = vertex1 - vertex0;
 	NiPoint3 edge2 = vertex2 - vertex0;
-	float edgeDot = edge2 * edge1;
-	float invLength1 = 1.0f / ( edge1 * edge1 );
-	float invLength2 = 1.0f / ( edge2 * edge2 );
-	float ratio1 = invLength1 * edgeDot;
-	float ratio2 = invLength2 * edgeDot;
-	float det = fabsf( 1.0f - ratio2 * ratio1 );
-	if ( fabsf( det ) < tolerance ) {
+	float lengthSqr1 = edge1 * edge1;	// (name invented)
+	float edgeDot = edge1 * edge2;
+	float lengthSqr2 = edge2 * edge2;	// (name invented)
+	float invLength1 = 1.0f / lengthSqr1;
+	float invLength2 = 1.0f / lengthSqr2;
+	float ratio1 = edgeDot * invLength1;
+	float ratio2 = edgeDot * invLength2;
+	float det = NiAbs( 1.0f - ratio1 * ratio2 );
+	if ( NiAbs( det ) < tolerance ) {
 		return false;
 	}
 
 	NiPoint3 diff = vertex0 - intersect;
-	float along1 = ( diff * edge1 ) * invLength1;
+	float along1 = ( edge1 * diff ) * invLength1;
 	float along2 = ( edge2 * diff ) * invLength2;
-	u = along2 * ratio1 - along1;
-	v = along1 * ratio2 - along2;
-	if ( u < 0.0f || v < 0.0f || v + u > det ) {
-		return false;
+	u = ratio1 * along2 - along1;
+	v = ratio2 * along1 - along2;
+	if ( u >= 0.0f && v >= 0.0f && u + v <= det ) {
+		float invDet = 1.0f / det;
+		u *= invDet;
+		v *= invDet;
+		return true;
 	}
-	float invDet = 1.0f / det;
-	u *= invDet;
-	v *= invDet;
-	return true;
+	return false;
 }
 
 /*
@@ -224,7 +225,7 @@ bool NiTriBasedGeom::FindIntersections( const NiPoint3 &origin, const NiPoint3 &
 	NiPoint3 modelDir = dir * worldRotate * invWorldScale;
 
 	bool found = false;
-	unsigned short triangles = ( (NiTriBasedGeomData *)GetPackedModelData() )->GetActiveTriangleCount();
+	unsigned short triangles = GetActiveTriangleCount();
 
 	for ( unsigned short i = 0; i < triangles; i++ ) {
 		unsigned short i0, i1, i2;

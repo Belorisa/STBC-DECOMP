@@ -142,7 +142,7 @@ public:
 	NiPointer<NiTriShape>	shape;			// 0x00 the shape the piece belongs to
 	NiTList<MetaVolume *>	volumes;		// 0x04 the damage volumes that touch the shape
 	int					flags;				// 0x1C bit 0: a volume touched the piece since its last build (name invented)
-	int					unknown20;			// 0x20
+	int					unknown20;			// 0x20-0x34: only CopyTo touches these six, copying each
 	int					unknown24;			// 0x24
 	int					unknown28;			// 0x28
 	int					unknown2C;			// 0x2C

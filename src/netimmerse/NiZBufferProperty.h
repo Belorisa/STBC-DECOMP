@@ -56,11 +56,6 @@ public:
 	virtual int				Type() { return ZBUFFER; }
 	static int				GetType() { return ZBUFFER; }
 
-	// the property's type number (Type, and GetType for the class)
-	enum {
-		ZBUFFER				= 9
-	};
-
 							NiZBufferProperty() {
 								SetZBufferTest( false );
 								SetZBufferWrite( false );

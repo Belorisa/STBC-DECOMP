@@ -15,27 +15,27 @@
 #include "NiSystem.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007e1e70 _$E37
-// FUNCTION: STBC 0x007e1f60 _$E44
-// FUNCTION: STBC 0x007e1fd0 _$E57
-// FUNCTION: STBC 0x007e1ff0 _$E61
-// FUNCTION: STBC 0x007e2000 _$E65
-// FUNCTION: STBC 0x007e2010 _$E69
-// FUNCTION: STBC 0x007e2020 _$E73
-// FUNCTION: STBC 0x007e2030 _$E77
-// FUNCTION: STBC 0x007e2040 _$E99
-// FUNCTION: STBC 0x007e2050 _$E104
-// FUNCTION: STBC 0x007e2060 _$E191
+// FUNCTION: STBC 0x007e1e70 _$E53
+// FUNCTION: STBC 0x007e1f60 _$E60
+// FUNCTION: STBC 0x007e1fd0 _$E73
+// FUNCTION: STBC 0x007e1ff0 _$E77
+// FUNCTION: STBC 0x007e2000 _$E81
+// FUNCTION: STBC 0x007e2010 _$E85
+// FUNCTION: STBC 0x007e2020 _$E89
+// FUNCTION: STBC 0x007e2030 _$E93
+// FUNCTION: STBC 0x007e2040 _$E115
+// FUNCTION: STBC 0x007e2050 _$E120
+// FUNCTION: STBC 0x007e2060 _$E127
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007e1f40 _$E218
+// FUNCTION: STBC 0x007e1f40 _$E154
 // FUNCTION: STBC 0x007e1e10 _$E17
 // FUNCTION: STBC 0x007e1e30 _$E15
 // FUNCTION: STBC 0x007e1e40 _$E23
 // FUNCTION: STBC 0x007e1e60 _$E21
 
-// FUNCTION: STBC 0x007e0950 _$E200
-// FUNCTION: STBC 0x007e0970 _$E197
+// FUNCTION: STBC 0x007e0950 _$E136
+// FUNCTION: STBC 0x007e0970 _$E133
 // DATA: STBC 0x9A1648 ?rtti@NiImage@@2VNiRTTI@@B
 const NiRTTI NiImage::rtti( "NiImage", &NiObject::rtti );
 
@@ -68,14 +68,14 @@ NiImage::RegisterLoader
 // FUNCTION: STBC 0x7e0990 ?RegisterLoader@NiImage@@SAHXZ
 NiImplementRegister( NiImage )
 
-// FUNCTION: STBC 0x007e0ae0 _$E206
-// FUNCTION: STBC 0x007e0b00 _$E202
-// FUNCTION: STBC 0x007e0b60 _$E203
+// FUNCTION: STBC 0x007e0ae0 _$E142
+// FUNCTION: STBC 0x007e0b00 _$E138
+// FUNCTION: STBC 0x007e0b60 _$E139
 // DATA: STBC 0x9A165C ?tempRaw@NiImage@@2V?$NiPointer@VNiRawImageData@@@@A
 NiPointer<NiRawImageData> NiImage::tempRaw = new NiRawImageData;
 
-// FUNCTION: STBC 0x007e0ba0 _$E211
-// FUNCTION: STBC 0x007e0be0 _$E209
+// FUNCTION: STBC 0x007e0ba0 _$E147
+// FUNCTION: STBC 0x007e0be0 _$E145
 // DATA: STBC 0x9A1660 ?preloadRenderers@NiImage@@2V?$NiTList@PAVNiRender@@@@A
 NiTList<NiRender *> NiImage::preloadRenderers( 2 );
 
@@ -94,6 +94,7 @@ NiImage *NiImage::Create( const char *file, int mipmap, int format, int compress
 		return 0;
 	}
 	if ( !imageCreator ) {
+		assert( imageCreator );
 		return 0;
 	}
 	NiImage *image = imageCreator();
@@ -102,12 +103,7 @@ NiImage *NiImage::Create( const char *file, int mipmap, int format, int compress
 		return 0;
 	}
 
-	if ( image->url ) {
-		delete [] image->url;
-	}
-	image->url = new char[strlen( file ) + 1];
-	strcpy( image->url, file );
-	NiStandardizeFilePath( image->url );
+	image->SetURL( file );
 	if ( mipmap == 1 || ( mipmap == 2 && defMipmap ) ) {
 		image->AddFlags( 2 );
 	}
@@ -138,6 +134,7 @@ NiImage *NiImage::Create( NiPointer<NiRawImageData> raw, int mipmap, int format,
 		return 0;
 	}
 	if ( !imageCreator ) {
+		assert( imageCreator );
 		return 0;
 	}
 	NiImage *image = imageCreator();
@@ -296,7 +293,7 @@ next serial number.
 NiImage::NiImage() : url( 0 ), raw( 0 ), width( 0 ), height( 0 ), mipLevels( 0 ), changeCount( 0 ), flags( 0 ),
 	imageScale( 128.5f ) {
 	revisionID = lastID++;
-	flags = 0;		// cleared a second time; the preferred format is left unset (both as retail)
+	ResetFlags();		// cleared a second time; the preferred format is left unset (both as retail)
 }
 
 /*
@@ -362,7 +359,8 @@ NiImage::CreateNiImage
 */
 // FUNCTION: STBC 0x7E1500
 NiImage *NiImage::CreateNiImage() {
-	return new NiImage;
+	NiImage *image = new NiImage;
+	return image;
 }
 
 /*
@@ -372,7 +370,10 @@ NiImage::ReadImageFile
 */
 // FUNCTION: STBC 0x7E15A0
 NiRawImageData *NiImage::ReadImageFile( const char *file ) {
-	return NiImageFilter::ReadImageFile( file, tempRaw ) ? (NiRawImageData *)tempRaw : 0;
+	if ( !NiImageFilter::ReadImageFile( file, tempRaw ) ) {
+		return 0;
+	}
+	return tempRaw;
 }
 
 /*
@@ -389,25 +390,31 @@ unsigned int NiImage::ComputeNumMipmapLevels( unsigned int width, unsigned int h
 		return 0;
 	}
 
-	unsigned int widthLog = 0;
+	unsigned int levels = 0;
 	while ( !( width & 1 ) ) {
+		levels++;
 		width >>= 1;
-		widthLog++;
 	}
-	if ( width & ~1 ) {
+	width >>= 1;
+	if ( width ) {
 		return 0;
 	}
 
-	unsigned int heightLog = 0;
+	unsigned int widthLevels = levels;
+	levels = 0;
 	while ( !( height & 1 ) ) {
+		levels++;
 		height >>= 1;
-		heightLog++;
 	}
-	if ( height & ~1 ) {
+	height >>= 1;
+	if ( height ) {
 		return 0;
 	}
 
-	return heightLog < widthLog ? heightLog : widthLog;
+	if ( levels < widthLevels ) {
+		return levels;
+	}
+	return widthLevels;
 }
 
 /*
@@ -433,7 +440,7 @@ Copies nothing: images are not cloned. The name is DamageTool.exe's
 */
 // FUNCTION: STBC 0x7E1620
 void NiImage::CopyMembers( NiImage *dest ) {
-	NiObject::CopyMembers( dest );
+	assert( false );
 }
 
 /*
@@ -564,17 +571,17 @@ void NiImage::SaveBinary( NiStream &stream ) {
 	NiStreamSaveBinary( stream, this );	// the link ID: AnimOnly.exe 0x40F960 (NiImage.cpp)
 
 	if ( saveURL && url ) {
-		NiStreamSaveBinary( stream, true );
+		NiStreamSaveBinary( stream, (unsigned char)true );
 		stream.SaveCString( url );
 	} else if ( raw ) {
-		NiStreamSaveBinary( stream, false );
+		NiStreamSaveBinary( stream, (unsigned char)false );
 		NiStreamSaveBinary( stream, raw );
 	} else if ( url ) {
-		NiStreamSaveBinary( stream, true );
+		NiStreamSaveBinary( stream, (unsigned char)true );
 		stream.SaveCString( url );
 	} else {
 		assert( 0 );
-		NiStreamSaveBinary( stream, true );
+		NiStreamSaveBinary( stream, (unsigned char)true );
 		stream.SaveCString( "" );
 	}
 

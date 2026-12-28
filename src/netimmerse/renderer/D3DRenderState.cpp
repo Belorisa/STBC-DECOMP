@@ -3,55 +3,51 @@
 #include "NiRTLib.h"
 #include <assert.h>
 #include "D3DRenderState.h"
+#include "NiAlphaProperty.h"
+#include "NiStencilProperty.h"
 #include "NiDirect3D.h"
 #include "NiColor.h"
 #include "NiPropertyState.h"
 #include "NiTextureModeProperty.h"
-#include "NiAlphaProperty.h"
-#include "NiStencilProperty.h"
 #include "NiFogProperty.h"
-#include "NiCorrectionProperty.h"
 #include "NiDitherProperty.h"
+#include "NiTransparentProperty.h"
+#include "NiCorrectionProperty.h"
 #include "NiShadeProperty.h"
 #include "NiSpecularProperty.h"
 #include "NiWireframeProperty.h"
-#include "NiTransparentProperty.h"
 #include "NiZBufferProperty.h"
-#include "NiAmbientLight.h"
-#include "NiDirectionalLight.h"
-#include "NiPointLight.h"
-#include "NiSpotLight.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007d3130 _$E235
+// FUNCTION: STBC 0x007d3130 _$E210
 // FUNCTION: STBC 0x007d30b0 _$E17
 // FUNCTION: STBC 0x007d30d0 _$E15
 // FUNCTION: STBC 0x007d30e0 _$E23
 // FUNCTION: STBC 0x007d3100 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007d3110 _$E37
-// FUNCTION: STBC 0x007d3120 _$E65
-// FUNCTION: STBC 0x007d3150 _$E69
-// FUNCTION: STBC 0x007d3160 _$E73
-// FUNCTION: STBC 0x007d3170 _$E77
-// FUNCTION: STBC 0x007d3180 _$E109
-// FUNCTION: STBC 0x007d3190 _$E144
-// FUNCTION: STBC 0x007d31a0 _$E41
-// FUNCTION: STBC 0x007d31b0 _$E48
-// FUNCTION: STBC 0x007d31c0 _$E61
-// FUNCTION: STBC 0x007d31d0 _$E99
-// FUNCTION: STBC 0x007d31e0 _$E104
-// FUNCTION: STBC 0x007d31f0 _$E191
-// FUNCTION: STBC 0x007d3200 _$E139
-// FUNCTION: STBC 0x007d3210 _$E128
-// FUNCTION: STBC 0x007d3220 _$E119
-// FUNCTION: STBC 0x007d3230 _$E169
-// FUNCTION: STBC 0x007d3240 _$E114
-// FUNCTION: STBC 0x007d3250 _$E154
-// FUNCTION: STBC 0x007d3260 _$E159
-// FUNCTION: STBC 0x007d3270 _$E179
-// FUNCTION: STBC 0x007d3280 _$E184
+// FUNCTION: STBC 0x007d3110 _$E53
+// FUNCTION: STBC 0x007d3120 _$E57
+// FUNCTION: STBC 0x007d3150 _$E61
+// FUNCTION: STBC 0x007d3160 _$E65
+// FUNCTION: STBC 0x007d3170 _$E69
+// FUNCTION: STBC 0x007d3180 _$E74
+// FUNCTION: STBC 0x007d3190 _$E79
+// FUNCTION: STBC 0x007d31a0 _$E83
+// FUNCTION: STBC 0x007d31b0 _$E90
+// FUNCTION: STBC 0x007d31c0 _$E103
+// FUNCTION: STBC 0x007d31d0 _$E125
+// FUNCTION: STBC 0x007d31e0 _$E130
+// FUNCTION: STBC 0x007d31f0 _$E137
+// FUNCTION: STBC 0x007d3200 _$E163
+// FUNCTION: STBC 0x007d3210 _$E168
+// FUNCTION: STBC 0x007d3220 _$E173
+// FUNCTION: STBC 0x007d3230 _$E178
+// FUNCTION: STBC 0x007d3240 _$E183
+// FUNCTION: STBC 0x007d3250 _$E188
+// FUNCTION: STBC 0x007d3260 _$E193
+// FUNCTION: STBC 0x007d3270 _$E198
+// FUNCTION: STBC 0x007d3280 _$E203
 
 /*
 ================
@@ -121,7 +117,7 @@ D3DRenderState::D3DRenderState( IDirect3DDevice7 *device_, const D3DDEVICEDESC7 
 	maxFogValue = 1.0f;
 	fogProperty = 0;
 
-	deviceDesc = deviceDesc_;
+	memcpy( &deviceDesc, &deviceDesc_, sizeof( deviceDesc ) );
 	flags = 0;
 	normalizeNormals = false;
 }
@@ -215,23 +211,25 @@ Collects the features of a property state the device can't render.
 // FUNCTION: STBC 0x7D23C0
 unsigned int D3DRenderState::ValidateRenderState( const NiPropertyState &state ) {
 	unsigned int unsupported = 0;
+	const D3DPRIMCAPS &caps = deviceDesc.dpcTriCaps;	// (name invented)
 
 	NiAlphaProperty *alpha = state.GetAlpha();
 	if ( alpha->GetAlphaBlending() ) {
 		if ( !( sourceBlendModes & ( 1 << alpha->GetSrcBlendMode() ) ) || !( destBlendModes & ( 1 << alpha->GetDestBlendMode() ) ) ) {
-			unsupported = 2;
+			unsupported |= 2;
 		}
 	}
 
 	NiTextureModeProperty *textureMode = state.GetTextureMode();
-	if ( textureMode->GetApplyMode() == NiTextureModeProperty::APPLY_MODULATE && !( deviceDesc.dpcTriCaps.dwTextureBlendCaps & D3DPTBLENDCAPS_MODULATEALPHA ) ) {
+	if ( textureMode->GetApplyMode() == NiTextureModeProperty::APPLY_MODULATE && !( caps.dwTextureBlendCaps & D3DPTBLENDCAPS_MODULATEALPHA ) ) {
 		unsupported |= 4;
 	}
 	if ( textureMode->GetApplyMode() == NiTextureModeProperty::APPLY_HILIGHT || textureMode->GetApplyMode() == NiTextureModeProperty::APPLY_HILIGHT2 ) {
 		unsupported |= 4;
 	}
 
-	if ( state.GetStencil()->GetStencilOn() && !IsFlagSet( STENCIL ) ) {
+	NiStencilProperty *stencil = state.GetStencil();
+	if ( stencil->GetStencilOn() && !IsFlagSet( STENCIL ) ) {
 		unsupported |= 0x200000;
 	}
 	return unsupported;
@@ -341,14 +339,14 @@ from one; the other arguments are unused.
 */
 // FUNCTION: STBC 0x7D2940
 void D3DRenderState::SetModelTransform( float scale, const NiMatrix3 &rotate, const NiPoint3 &translate ) {
-	if ( scale < 0.99f || scale > 1.01f ) {
-		if ( !normalizeNormals ) {
-			device->SetRenderState( D3DRENDERSTATE_NORMALIZENORMALS, TRUE );
-			normalizeNormals = true;
+	if ( scale >= 0.99f && scale <= 1.01f ) {
+		if ( normalizeNormals ) {
+			device->SetRenderState( D3DRENDERSTATE_NORMALIZENORMALS, FALSE );
+			normalizeNormals = false;
 		}
-	} else if ( normalizeNormals ) {
-		device->SetRenderState( D3DRENDERSTATE_NORMALIZENORMALS, FALSE );
-		normalizeNormals = false;
+	} else if ( !normalizeNormals ) {
+		device->SetRenderState( D3DRENDERSTATE_NORMALIZENORMALS, TRUE );
+		normalizeNormals = true;
 	}
 }
 
@@ -381,7 +379,8 @@ void D3DRenderState::ApplyAlpha( const NiAlphaProperty *property ) {
 	}
 	alphaProperty = property;
 
-	if ( property->GetAlphaBlending() ) {
+	bool blending = property->GetAlphaBlending();	// (name invented)
+	if ( blending ) {
 		if ( !alphaBlend ) {
 			device->SetRenderState( D3DRENDERSTATE_ALPHABLENDENABLE, TRUE );
 			alphaBlend = true;
@@ -509,7 +508,7 @@ D3DRenderState::ApplyFogColor
 */
 // FUNCTION: STBC 0x7D2D10
 void D3DRenderState::ApplyFogColor( const NiColor &color ) {
-	D3DCOLOR fog = RGB_MAKE( (unsigned char)( color.r * 255.0f ), (unsigned char)( color.g * 255.0f ), (unsigned char)( color.b * 255.0f ) );
+	D3DCOLOR fog = RGB_MAKE( (unsigned char)( 255.0f * color.r ), (unsigned char)( 255.0f * color.g ), (unsigned char)( 255.0f * color.b ) );
 	if ( fog != fogColor ) {
 		device->SetRenderState( D3DRENDERSTATE_FOGCOLOR, fog );
 		fogColor = fog;

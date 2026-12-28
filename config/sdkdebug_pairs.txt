@@ -323,7 +323,7 @@
 0x7E2DA0 0x418CF6  # NiRender::~NiRender: search 100% masked, 100% with frame slots, next 76%, in our unit's file
 0x7E2EB0 0x418D86  # NiRender::SortObject: search 100% masked, 100% with frame slots, next 75%, in our unit's file
 0x7E2F50 0x418E7A  # NiRender::MapWindowPointToBufferPoint: search 100% masked, 86% with frame slots, next 50%, in our unit's file
-0x7D4950 0x52EC0C  # D3DLRUTextureManager::Create: search 99% masked, 99% with frame slots, next 49%
+0x7D4950 0x52EC0C  # D3DTextureManager::Create: search 99% masked, 99% with frame slots, next 49%
 0x7D6F30 0x530F74  # D3DLRUTextureManager::PreloadTexture: search 100% masked, 87% with frame slots, next 80%, in our unit's file
 0x7D6F70 0x530FDE  # D3DLRUTextureManager::PrecacheTexture: search 100% masked, 100% with frame slots, next 51%, in our unit's file
 0x7D77F0 0x5188D0  # NiDDPixelDesc::MaskToValues: search 99% masked, 99% with frame slots, next 45%
@@ -402,3 +402,694 @@
 0x825910 0x466DD2  # NiVisibilityMatrix::ComputeMatrix: cmp at /Od 100% masked after the rewrite from it; closed the release match
 0x820980 0x4598AD  # NiPropertyState::GetProperties: cmp at /Od 100/100 with Gamebryo's unsigned index, next to operator= in the debug copy
 0x8326D0 0x4D1914  # NiBezierPatch::NiBezierPatch: cmp at /Od 100/100 after its assert and SetUnknown08 (NiBezierPatch.cpp(128) assert)
+# NiD3DRender's virtual functions, 2026-12-27: `map` pairs them slot by slot, but the slot order doesn't hold. Retail's
+# table has three virtuals the SDK's lacks, ValidateProperties (slot 16), GetBackbufferBitsPerPixel (21) and
+# GetMaxTextureSize (37), so the debug slot is one, two or three lower from there on. With that shift every pair below
+# falls in place, and both files define the functions in the same order. The figure is `cmp --debug` at /Od.
+0x7C1480 0x50E8C0  # NiD3DRender::SwapBuffers: slot 17, debug slot 16
+0x7C1490 0x50E8E7  # NiD3DRender::ClearBuffer: slot 18, debug slot 17, 77.0% alike
+0x7C1670 0x50EBB0  # NiD3DRender::GetBackbufferWidth: slot 19, debug slot 18, 100%
+0x7C1680 0x50EBD7  # NiD3DRender::GetBackbufferHeight: slot 20, debug slot 19, 100%
+0x7C1630 0x50EB5F  # NiD3DRender::GetBuffer: slot 22, debug slot 20, 100%
+0x7C2B70 0x510ACC  # NiD3DRender::ImageBlt: slot 23, debug slot 21, 100%
+0x7C15D0 0x50EAD0  # NiD3DRender::SetBackgroundColor: slot 24, debug slot 22, 69.6%
+0x7C1620 0x50EB3F  # NiD3DRender::SetStencilClear: slot 25, debug slot 23, 100%
+0x7C1420 0x50E866  # NiD3DRender::GetMaxFogValue: slot 26, debug slot 24, 100%
+0x7C1430 0x50E890  # NiD3DRender::SetMaxFogValue: slot 27, debug slot 25, 100%
+0x7C2A70 0x5108CE  # NiD3DRender::PrecacheTexture: slot 28, debug slot 26, 100%
+0x7C2AD0 0x510944  # NiD3DRender::PurgeAllTextures: slot 29, debug slot 27, 100%
+0x7C2AF0 0x51098C  # NiD3DRender::PurgeTexture: slot 30, debug slot 28, 100%
+0x7C2D50 0x510DEC  # NiD3DRender::GetTextureMemoryStats: slot 31, debug slot 29, 90.9%
+0x7C2DC0 0x510E2D  # NiD3DRender::GetTextureStats: slot 32, debug slot 30, 100%
+0x7C2E00 0x510E69  # NiD3DRender::GetTextureManagerStatus: slot 33, debug slot 31, 100%
+0x7C2E10 0x510E93  # NiD3DRender::SetMipmapSkipLevel: slot 34, debug slot 32, 100%
+0x7C2EA0 0x510EF5  # NiD3DRender::GetMipmapSkipLevel: slot 35, debug slot 33, 100%
+0x7C2E30 0x510EC5  # NiD3DRender::SetMaxTextureSize: slot 36, debug slot 34, 100%
+0x7C1330 0x50E6C5  # NiD3DRender::BeginPaint: slot 38, debug slot 35, 94.6%
+0x7C13A0 0x50E787  # NiD3DRender::EndPaint: slot 39, debug slot 36, 81.3%
+0x7C16A0 0x50EBFE  # NiD3DRender::PurgeEffect: slot 40, debug slot 37, 100%
+0x7C16F0 0x50EC69  # NiD3DRender::SetCameraData: slot 41, debug slot 38, 85.9%
+0x7C1A80 0x50F129  # NiD3DRender::SetModelTransform: slot 42, debug slot 39, 92.6%
+0x7C1BF0 0x50F2D7  # NiD3DRender::PushScreenPolyTransform: slot 43, debug slot 40, 98.3%
+0x7C1C70 0x50F3D9  # NiD3DRender::PopScreenPolyTransform: slot 44, debug slot 41, 100%
+0x7C1CA0 0x50F444  # NiD3DRender::RenderShape: slot 45, debug slot 42, 72.7%
+0x7C1D10 0x50F526  # NiD3DRender::RenderTriangles: slot 46, debug slot 43, 70.2%
+0x7C1D60 0x50F5BB  # NiD3DRender::RenderTristrip: slot 47, debug slot 44, 69.5%
+0x7C1DB0 0x50F64D  # NiD3DRender::RenderTristrips: slot 48, debug slot 45, 72.2%
+0x7C1E10 0x50F70F  # NiD3DRender::RenderPoints: slot 49, debug slot 46, 67.2%
+0x7C28A0 0x5105F9  # NiD3DRender::RenderLines: slot 50, debug slot 47, 44.2%
+0x7C2960 0x510788  # NiD3DRender::RenderScreenPolyAlreadyPushedTransform: slot 51, debug slot 48, 98.9%
+0x7C1A60 0x50F105  # NiD3DRender::UseClipPlanes: slot 52, debug slot 49, 96.0%
+0x7C2A10 0x510862  # NiD3DRender::PreloadTexture: slot 53, debug slot 50, 100%
+0x7C44C0 0x512B1E  # NiD3DRender::PurgeGeometryData: slot 54, debug slot 51, 93.3%
+# The same file's functions that aren't virtual, in definition order with the ones above; the callee or string that
+# settles each.
+0x7C1320 0x50E697  # NiD3DRender::GetDirectDraw: before BeginPaint in both files, two accessors where ours reads members
+0x7C13E0 0x50E806  # NiD3DRender::SetAntiAliasing: 100%, calls D3DRenderState::SetAntiAlias
+0x7C1400 0x50E836  # NiD3DRender::SetWBuffering: 100%, calls D3DRenderState::SetWBuffer
+0x7C2EB0 0x510F1F  # NiD3DRender::PurgeImage: the manager list's walk, PurgeTextures( image, true, -1 )
+0x7C2EE0 0x510F91  # NiD3DRender::GetCurrentDeviceDesc: calls DDDeviceObject::GetDisplayDevice
+0x7C2EF0 0x510FC8  # NiD3DRender::GetDeviceDescriptions: 100%, calls DDDeviceObject::GetDeviceDescriptions
+0x7C2F00 0x510FD9  # NiD3DRender::GetDefaultWindowedDeviceDesc: 100%, first of the three wrappers in both files
+0x7C2F20 0x510FEA  # NiD3DRender::GetDefaultFullscreenDeviceDesc: 100%, second of the three
+0x7C2F40 0x510FFB  # NiD3DRender::GetDefaultSoftwareDeviceDesc: 100%, third of the three
+0x7C2F60 0x51100C  # NiD3DRender::CreateOffscreenFramebuffer: calls DDFramebuffer::Create and CreateZBuffer, two sizes
+0x7C30C0 0x511116  # NiD3DRender::CreateWindowedFramebuffer: the same calls, one window
+0x7C3E50 0x511FA3  # NiD3DRender::GetZBufferFormats: 100%
+0x7C3DA0 0x51204B  # EnumZBufferCallback: the callback 0x511FA3 passes
+0x7C3EB0 0x51218E  # NiD3DRender::TestRequiredCaps: 100%
+0x7C3ED0 0x5121C6  # NiD3DRender::GetVertexBuffer: 95.0%
+0x7C40D0 0x51244F  # NiD3DRender::DrawPrimitive: called by RenderShape and RenderLines
+0x7C42C0 0x5127BC  # NiD3DRender::DrawMultiPrimitive: called by RenderTristrips
+0x7C4880 0x512F5E  # NiD3DRender::Warning: 100%, "NI D3D Renderer WARNING: %s"
+0x7C48B0 0x512FB8  # NiD3DRender::Error: 88.2%, "NI D3D Renderer ERROR: %s"
+0x7C4850 0x512F04  # NiD3DRender::Message: 100%, "NI D3D Renderer: %s" (`map` gives the debug function to _snprintf)
+0x7BFCF0 0x50D5DA  # NiD3DRender::RegisterLoader: 93.5%, its assert (NiDirect3D.cpp 42)
+0x7CBE60 0x523A04  # D3DTexturePipeline::D3DTexturePipeline: its assert (D3DTexturePipeline.cpp 289), the file's first function
+0x7D08A0 0x52B005  # D3DTexturePipeline::PackCameraSphereEffect: the constructor's third coordinate setup, after 0x52AACC
+0x7D08E0 0x52B0B3  # D3DTexturePipeline::IsMapDropped: called by 0x52B2C5 for each map, as retail's 0x7D0A00 does
+0x7D0920 0x52B12D  # D3DTexturePipeline::IsDynamicMapDropped: called by 0x52B2C5 for each effect
+0x7D0A00 0x52B2C5  # D3DTexturePipeline::ValidateRenderState: called by NiD3DRender::ValidateRenderState, 0x510816
+0x7D3960 0x52DFDB  # Find8BitTextureFormatCallback: the first of the seven callbacks in both files, tests DDPF_PALETTEINDEXED8
+0x7D3B60 0x52E098  # FindRGB555TextureFormatCallback: the second, tests 5, 5, 5
+0x7D3D20 0x52E1F6  # FindRGB565TextureFormatCallback: the third, tests 5, 6, 5
+0x7D3EE0 0x52E354  # FindRGB888TextureFormatCallback: the fourth, 32 bits, tests 8, 8, 8
+0x7D40A0 0x52E4B2  # FindRGBA4444TextureFormatCallback: the fifth, tests 4, 4, 4, 4
+0x7D4260 0x52E613  # FindRGBA5551TextureFormatCallback: the sixth, tests 5, 5, 5, 1
+0x7D4420 0x52E774  # FindRGBA8888TextureFormatCallback: the seventh, tests 8, 8, 8, 8
+0x7D45E0 0x52E94B  # D3DTextureManager::D3DTextureManager: cmp at /Od 93.0%, before the destructor in both files
+0x7D46A0 0x52EA86  # D3DTextureManager::~D3DTextureManager: cmp at /Od 100%
+0x7D4B90 0x52ECF1  # D3DLRUTextureManager::D3DLRUTextureManager: its asserts (D3DTextureManager.cpp 536, 543)
+0x7D4DB0 0x52EF4A  # D3DLRUTextureManager::~D3DLRUTextureManager: cmp at /Od 98.5%
+0x7D7240 0x531253  # D3DLRUTextureManager::TextureAllocTexture: called by 0x52F880 (AllocateNewTextureSurface)
+0x7D73A0 0x531C90  # D3DLRUTextureManager::TextureFreeTexture: called last by 0x530926 (UnloadTexture)
+0x7D73D0 0x531E80  # D3DLRUTextureManager::TextureRemoveFromActive: called by 0x530926 before 0x531C90
+0x7D74E0 0x5313DA  # D3DLRUTextureManager::CreateTextureFormatIDFromSurfaceDesc: after TextureAllocTexture, before CreateTestTexture
+0x7D75E0 0x531579  # D3DLRUTextureManager::CreateTestTexture: cmp at /Od 92.8%, virtual slot 4
+0x7D7B00 0x531A20  # NiDDImage::SetRendererData: called by 0x530926 with the id of the entry's table and NULL
+0x7CAE80 0x51ECA1  # DDFramebuffer::Restore: cmp at /Od 88.1%, the file's last function
+0x7C8C70 0x51B486  # DDDeviceObject::DirectDrawEnumCallbackEx: the callback 0x51B53C hands DirectDrawEnumerateExA
+0x7C8D90 0x51B517  # DDDeviceObject::DirectDrawEnumCallback: the callback 0x51B53C hands DirectDrawEnumerateA; it calls 0x51B486
+0x7C9230 0x51BBEE  # DDDeviceObject::SetPrimarySurface: cmp at /Od 94.1%
+0x7C7D40 0x51A2C8  # DDDeviceObject::DDDeviceObject: cmp at /Od 100%, before the destructor in both files
+0x7C9330 0x51C190  # Ni3DDeviceDesc::AddDisplayMode: cmp at /Od 91.5%, fill aside
+# Lane debug-178, 2026-12-27: the animation, particle and image units' pairs that `map` made by definition order, calls
+# or vtable slot, read statement by statement; the figure is `cmp` at /Od after the statements were written.
+# Corrected: `map` gave the copy constructor Slerp's copy and NiBinaryStreamLoad the wrapper that calls its copy.
+0x7A3770 0x48F892  # NiKeyframeManager::BlendActivate: cmp at /Od 100.0%
+0x7A2270 0x48E57E  # NiKeyframeManager::Sequence::AddControllers: cmp at /Od 100.0%
+0x7A2B40 0x48EDF9  # NiKeyframeManager::Sequence::PerformMorph: cmp at /Od 100.0%
+0x7A2AA0 0x48ED51  # NiKeyframeManager::Sequence::PerformBlend: cmp at /Od 100.0%
+0x7A3740 0x48F864  # NiKeyframeManager::Activate: cmp at /Od 100.0%
+0x7A1DB0 0x48DFEA  # NiKeyframeManager::Sequence::CombineSequences: its assert (NiKeyframeManager.cpp 157); only GetOwner differs
+0x7A36E0 0x48F825  # NiKeyframeManager::Activate: cmp at /Od 100.0%
+0x7A24B0 0x48E782  # NiKeyframeManager::Sequence::RemoveControllers: cmp at /Od 100.0%
+0x7A2EC0 0x48F29E  # NiKeyframeManager::Sequence::BlendControllers: cmp at /Od 99.5%
+0x7A1A70 0x48DB71  # NiKeyframeManager::Sequence::Load: its four asserts (NiKeyframeManager.cpp 79-113)
+0x7A1FE0 0x48E1A0  # NiKeyframeManager::Sequence::GetTimeAt: cmp at /Od 99.1%
+0x7A3390 0x48F72A  # NiKeyframeManager::Add: cmp at /Od 100.0%
+0x79B300 0x484AB0  # NiAnimBlender::IsEqual: cmp at /Od 99.5%
+0x79A6D0 0x4836B6  # NiAnimBlender::LoadBinary: cmp at /Od 99.6%
+0x799830 0x481B7E  # NiAnimBlender::GetTimeToTextKey: cmp at /Od 97.4%
+0x7B4D10 0x4A61A6  # NiTCBPosKey::CalculateDVals: cmp at /Od 100.0%
+0x7B4EF0 0x4A6333  # NiTCBPosKey::FillDerivedValues: cmp at /Od 100.0%
+0x7B4C00 0x4A60E1  # NiTCBPosKey::InterpolateD1: cmp at /Od 100.0%
+0x7B4B50 0x4A606D  # NiTCBPosKey::Interpolate: cmp at /Od 100.0%
+0x7B4CA0 0x4A6153  # NiTCBPosKey::InterpolateD2: cmp at /Od 100.0%
+0x7B51C0 0x4A658C  # NiTCBPosKey::ComputeMaxCurvature: cmp at /Od 95.0%
+0x79CCB0 0x4871B5  # NiBezPosKey::FillDerivedValues: cmp at /Od 100.0%
+0x79CBA0 0x4870F0  # NiBezPosKey::InterpolateD1: cmp at /Od 100.0%
+0x79CAF0 0x487078  # NiBezPosKey::Interpolate: cmp at /Od 100.0%
+0x79CC40 0x487162  # NiBezPosKey::InterpolateD2: cmp at /Od 100.0%
+0x79CE10 0x4872C2  # NiBezPosKey::ComputeMaxCurvature: cmp at /Od 95.0%
+0x79BB20 0x48595E  # NiTCBFloatKey::FillDerivedValues: cmp at /Od 100.0%
+0x79BA80 0x48586A  # NiTCBFloatKey::CalculateDVals: cmp at /Od 100.0%
+0x791230 0x47B2CD  # NiRotKey::FillDerivedValues: cmp at /Od 100.0%
+0x79C090 0x486097  # NiMorphKey::Equal: cmp at /Od 100.0%
+0x816740 0x556E93  # NiQuaternion::Exp: cmp at /Od 100.0%
+0x816650 0x556D50  # NiQuaternion::NiQuaternion: cmp at /Od 100%, called by Slerp's copy 0x5564BB to return its first quaternion
+0x7AA1B0 0x498482  # NiMorphData::SetAndAdjustRelativeTargets: cmp at /Od 100.0%
+0x7A8880 0x4960F9  # NiMorphController::GenMorphInterp: cmp at /Od 99.0%
+0x7AB420 0x499942  # NiMorpherController::LoadBinary: vtable slot 4, its nine asserts (NiMorpherController.cpp 205-274)
+0x7AB190 0x4995C5  # NiMorpherController::GenMorphInterp: vtable class file, same callees; key data in locals there
+0x792FF0 0x477715  # NiKeyframeController::ResetTimeExtrema: cmp at /Od 100.0%
+0x793D90 0x488FDA  # NiFlipController::SetStartTime: cmp at /Od 100.0%
+0x7D9CB0 0x4119E2  # NiTimeController::ItemsInList: cmp at /Od 95.4%
+0x7AFE10 0x49F0BC  # NiParticleSystemController::SpawnParticle: cmp at /Od 100.0%
+0x7B19A0 0x4A1431  # NiParticleSystemController::ResetParticles: cmp at /Od 100.0%
+0x7B0200 0x49F5D5  # NiParticleSystemController::GetColor: cmp at /Od 100.0%
+0x7AF270 0x49E339  # NiParticleSystemController::GetParticleObjectAt: cmp at /Od 100.0%
+0x7B1AB0 0x4A1597  # NiParticleSystemController::GetWorldTransform: cmp at /Od 100.0%
+0x7B0140 0x49F4E4  # NiParticleSystemController::GetGrowFade: cmp at /Od 100.0%
+0x7AF310 0x49E3C8  # NiParticleSystemController::SetNumParticleObjects: cmp at /Od 100.0%
+0x7AFC30 0x49EF06  # NiParticleSystemController::RemoveParticle: cmp at /Od 100.0%
+0x7B1B90 0x4A1679  # NiParticleSystemController::Update: cmp at /Od 99.3%
+0x7B37A0 0x40E7B0  # NiBinaryStreamLoad: cmp at /Od identical, fill aside; called by 0x40E6F0, NiStreamLoadBinary's copy for an unsigned int, as NiStream.h writes it
+0x79F3C0 0x48B402  # NiParticleBomb::Apply: vtable slot 12, its callees and members
+0x7F46F0 0x436E2E  # NiParticlesData::NiParticlesData: cmp at /Od 100.0%
+0x7A0A60 0x48CB8D  # NiPlanarCollider::Apply: cmp at /Od 98.9%
+0x79FE40 0x48BFD7  # NiSphericalCollider::Apply: cmp at /Od 99.1%
+0x7DF9A0 0x40CB79  # NiRawImageData::ConvertFromFormattedData: cmp at /Od 99.8%
+0x7DEEE0 0x40BC86  # NiRawImageData::ConvertToFormattedData: cmp at /Od 99.7%
+0x7DE6E0 0x40B0BB  # NiRawImageData::Copy: cmp at /Od 100.0%
+0x7DE640 0x40B003  # NiRawImageData::Downsize: cmp at /Od 100.0%
+0x7DE760 0x40B197  # NiRawImageData::Resize: cmp at /Od 100.0%
+0x7E0310 0x40DCEF  # NiRawImageData::CopyMembers: cmp at /Od 93.3%
+0x7DFFF0 0x40D793  # NiRawImageData::Blt: cmp at /Od 100.0%
+0x7DE990 0x40B4A7  # NiRawImageData::Halve: cmp at /Od 100.0%
+0x8254E0 0x4663FB  # GetPixel24: cmp at /Od 98.8%, called by 0x465CE0 for three bytes a pixel
+0x7F2C70 0x434A47  # NiTriShape::RemoveUnusedVertices: cmp at /Od 99.1%
+0x7F29F0 0x434664  # NiTriShape::IndexSort: cmp at /Od 97.9%
+0x7F2630 0x43413E  # NiTriShape::VertexCompare: cmp at /Od 99.3%
+0x7F2540 0x433F17  # NiTriShape::RemoveDegenerateTriangles: its three asserts (NiTriShape.cpp 199-218)
+0x7F2280 0x433C02  # NiTriShape::Display: its assert (NiTriShape.cpp 99), vtable slot 31
+0x7F2110 0x433980  # NiTriShape::GetWorldTriangle: cmp at /Od 98.7%
+0x7F21C0 0x433A8D  # NiTriShape::GetModelTriangle: cmp at /Od 98.5%
+0x815B80 0x5564BB  # NiQuaternion::Slerp: calls NiACos, NiSin and Dot as retail's Slerp, between Log and Intermediate in both files
+# lane debug-179, 2026-12-27: pairs the map made by order, calls or a vtable slot, right once read, and six it had wrong
+0x7CB770 0x52C5D6  # D3DVBManager::PackScreenPolyVB: /Od statements identical
+0x7D29C0 0x52020B  # D3DRenderState::ApplyAlpha: /Od statements identical
+0x7D2D10 0x520857  # D3DRenderState::ApplyFogColor: /Od statements identical
+0x7D8560 0x4095B2  # NiObject::CreateDeepCopy: /Od statements identical
+0x7DAE10 0x4133B5  # NiObjectNET::CopyMembers: /Od statements identical
+0x7DC330 0x414A5C  # NiAVObject::AttachParent: /Od statements identical
+0x7DD0C0 0x415A31  # NiAVObject::CollisionCallback: /Od statements identical
+0x7DD2B0 0x415C1E  # NiAVObject::CreateClone: /Od statements identical
+0x7DD2C0 0x415C48  # NiAVObject::CloneProperties: /Od statements identical
+0x7E1500 0x40F3B0  # NiImage::CreateNiImage: /Od statements identical
+0x7E15A0 0x40F41D  # NiImage::ReadImageFile: /Od statements identical
+0x7E15C0 0x40F450  # NiImage::ComputeNumMipmapLevels: /Od statements identical
+0x7ECF60 0x42D052  # NiGeometryData::AppendTextureSet: /Od statements identical
+0x7EF350 0x430003  # NiTriBasedGeom::IntersectTriangle: /Od statements identical
+0x7FB3F0 0x43E263  # NiEnvMappedTriShape::UpdateReflection: /Od statements identical
+0x7FF530 0x442741  # NiLODNode::UpdateRangeWorldLocations: /Od statements identical
+0x7FF8B0 0x442A93  # NiLODNode::OnPostDisplay: /Od statements identical
+0x805080 0x4490A1  # NiSkinController::ProcessClone: /Od statements identical
+0x80BB10 0x450898  # NiTriangles::GetWorldTriangle: /Od statements identical
+0x8101A0 0x455AF0  # NiVertWeightsExtraData::SetWeights: /Od statements identical
+0x812300 0x45853F  # NiBound::ComputeFromData: /Od statements identical
+0x8124F0 0x4587C3  # NiBound::WhichSide: /Od statements identical
+0x813070 0x45B7C3  # NiBound::Merge: /Od statements identical
+0x813CB0 0x421C94  # NiMatrix3::ExtractAngleAndAxis: /Od statements identical
+0x815940 0x5561E7  # NiQuaternion::NiQuaternion: /Od statements identical
+0x8161A0 0x556688  # NiQuaternion::FromAngleAxis: /Od statements identical
+0x816C60 0x4196CC  # NiStream::NiStream: /Od statements identical
+0x817170 0x419B74  # NiStream::InsertHashObject: /Od statements identical
+0x81C060 0x460088  # NiTriIntersect::FindE0xF2: /Od statements identical
+0x81C350 0x46032A  # NiTriIntersect::FindE1xF2: /Od statements identical
+0x81C550 0x460592  # NiTriIntersect::FindE2xF2: /Od statements identical
+0x821020 0x45AA4E  # NiDynamicEffectState::AddEffect: /Od statements identical
+0x8210B0 0x45AAFF  # NiDynamicEffectState::RemoveEffect: /Od statements identical
+0x8237E0 0x45DD9D  # NiOBBRoot::TestCollision: /Od statements identical
+0x827520 0x46869C  # NiOBBLeaf::FindIntersection: /Od statements identical
+0x828F10 0x46A7AD  # NiOBBNode::CollisionCallback: /Od statements identical
+0x82DA30 0x46FD1C  # NiOBBox::ComputeNormal: /Od statements identical
+0x82E770 0x4D5DCD  # NiBezierMesh::AddQuarticTriangle: /Od statements identical
+0x8308D0 0x4D7F34  # NiBezierMesh::AddEdgePoints: /Od statements identical
+0x8310E0 0x4D865F  # NiBezierMesh::CopyMembers: /Od statements identical
+0x8313D0 0x4D8A49  # NiBezierMesh::ProcessClone: /Od statements identical
+0x8359F0 0x4DB803  # NiBezierTriangle::TessellateAdaptive: /Od statements identical
+0x8381F0 0x4DE9D8  # NiBezierTriangle::ExceedsScreenTolerance: /Od statements identical
+0x838B00 0x4DF6C3  # NiBezierTriangle::IsEqual: /Od statements identical
+0x83D5F0 0x4E40A8  # NiBezierTriangle3::LoadBinary: /Od statements identical
+0x842A50 0x4E8DDA  # NiBezierRectangle::TessellateAdaptive: /Od statements identical
+0x847C50 0x4EDE9F  # NiBezierRectangle::CopyMembers: /Od statements identical
+0x847D40 0x4EE050  # NiBezierRectangle::IsEqual: /Od statements identical
+0x84ACF0 0x4F0D4F  # NiBezierRectangle3::CreateRectangle2: /Od statements identical
+0x84CF80 0x4F300D  # NiBezierCylinder::SetLevel: /Od statements identical
+0x851400 0x4F799C  # NiBezierPatch::EvaluatePT: /Od statements identical
+0x851840 0x4F7E41  # NiBezierPatch::EvaluatePTC: /Od statements identical
+0x851B80 0x4F81E3  # NiBezierPatch::EvaluatePN: /Od statements identical
+0x851D90 0x4F83FC  # NiBezierPatch::EvaluatePNT: /Od statements identical
+0x852A80 0x4F9129  # NiBezierPatch::EvaluateIndexedPT: /Od statements identical
+0x852F00 0x4F9661  # NiBezierPatch::EvaluateIndexedPTC: /Od statements identical
+0x853260 0x4F9A72  # NiBezierPatch::EvaluateIndexedPN: /Od statements identical
+0x8534B0 0x4F9CC2  # NiBezierPatch::EvaluateIndexedPNT: /Od statements identical
+0x854E80 0x4FBC20  # NiBezierRectangle2::ComputeWeights: /Od statements identical
+0x855150 0x4FC137  # NiBezierRectangle3::ComputeWeights: /Od statements identical
+0x816A20 0x45C38D  # NiPlane::operator==: /Od identical; the map took 0x43B7F0, which is operator!=
+0x7E1E80 0x410670  # NiTList::AllocNode in the NiImage unit: /Od identical; the map took 0x410170, which is AddTail
+0x7E35F0 0x419570  # NiRender::GetTextureMemoryStats: returns false, two arguments (ret 8), before GetTextureStats
+0x7E3600 0x419580  # NiRender::GetTextureStats: returns false, five arguments (ret 0x14)
+0x7E3610 0x419590  # NiRender::GetTextureManagerStatus: returns 0, no arguments, after GetTextureStats
+0x414540 0x416EC0  # NiPoint3::NiPoint3 with three floats: /Od identical; the map took operator= at 0x4041A0
+0x414560 0x4041A0  # NiPoint3::operator=: the same three copies, from a /GZ unit; the map took NiAbs at 0x423C40
+0x7E8B10 0x42636C  # NiCamera::CreateDrawable: its asserts (NiCamera.cpp 227, 230), the same pool new and stores
+0x7E8B90 0x426448  # NiCamera::DrawDrawable: its assert (NiCamera.cpp 240), calls NiRender::DrawDrawable
+0x8239D0 0x4640C0  # NiSkinController::Deform: /Od identical with the rotation held by reference
+0x805330 0x44964A  # NiSkinController::LoadBinary: its asserts (NiSkinController.cpp 363-399); /Od 97.5%, two setters aside
+0x8050D0 0x449222  # NiSkinController::Collapse: its assert (NiSkinController.cpp 290); the same statements, setters aside
+0x8027A0 0x446650  # NiMultiTextureProperty::LinkRecord's scalar deleting destructor: calls 0x446680, which destroys the array at 0x10, then NiProperty's record; the map took 0x446BD0, an array's
+0x8027D0 0x446680  # NiMultiTextureProperty::LinkRecord::~LinkRecord: destroys the array at 0x10, then calls 0x42C3C0
+0x8027F0 0x42C3E0  # NiProperty::LinkRecord's scalar deleting destructor: calls 0x42C3C0; the map took 0x446C00, the maps array's
+0x8027C0 0x42C3C0  # NiProperty::LinkRecord::~LinkRecord: the base destructor every property's link record calls
+0x803470 0x446C00  # NiTArray<NiMultiTextureProperty::Map *>'s scalar deleting destructor: calls 0x4468C0, the destructor ~NiMultiTextureProperty (0x44576E) calls for its maps; the map took 0x446650
+0x82DD60 0x46FFEC  # NiOBBox::FindIntersection (ray): follows TestIntersection (0x46FE41) as in retail; the same slab test with the two axis indices, then the normal turned by Dot
+# lane review-184: the matched engine functions `search --all-unpaired` still listed. Byte-identical /Od copies and clear hits;
+# the one registration body of its shape in each class's own file; and the copies read statement by statement (percentages of
+# 2026-12-28, after our text took the debug copy's statements)
+0x797D70 0x47F64F  # NiAnimBlender::SetRoot: search 100% masked, 93% with frame slots, next 43%, in our unit's file
+0x797F30 0x47F900  # NiAnimBlender::GatherKeys: search 100% masked, 96% with frame slots, next 26%, in our unit's file
+0x7988E0 0x480324  # NiAnimBlender::AddSequence: search 100% masked, 83% with frame slots, next 29%, in our unit's file
+0x7E7AF0 0x42571E  # NiCamera::NiCamera: search 99% masked, 99% with frame slots, next 42%, in our unit's file
+0x7E81B0 0x425E77  # NiCamera::SwapBuffers: search 100% masked, 100% with frame slots, next 90%, in our unit's file
+0x7E9560 0x42713D  # NiCamera::ScreenSpaceBoundDrawable: follows ScreenSpaceBoundSize (0x42708E) as in retail; the item's geometry, its GetWorldBound, ScreenSpaceBoundBound
+0x7E9710 0x427366  # NiCamera::UpdateRenderClipPlanes: search 100% masked, 87% with frame slots, next 45%, in our unit's file
+0x7EB440 0x42A53E  # NiClusterAccumulator::NiClusterAccumulator: search 100% masked, 100% with frame slots, next 77%, in our unit's file
+0x86EDC0 0x555E1E  # NiMemStream::NiMemStream: search 100% masked, 100% with frame slots, next 65%, in our unit's file
+0x7AD0F0 0x49BC30  # NiPathController::GetTotalPathLength: search 100% masked, 100% with frame slots, next 47%, in our unit's file
+0x824550 0x464FFC  # ProcessNormalRow: search 100% masked, 80% with frame slots, next 54%
+0x78E090 0x471A56  # NiSoundSystem::RemoveSource: search 96% masked, 96% with frame slots, next 66%
+0x7C5C60 0x5168C8  # NiDDImage::CreateDDFromSource: search 98% masked, 89% with frame slots, next 45%, in our unit's file
+0x7C6080 0x516F46  # NiDDImage::ReloadDDFromSource: search 100% masked, 88% with frame slots, next 44%, in our unit's file
+0x7DC0C0 0x4147DE  # NiAVObject::NiAVObject: /Od body byte-identical (od.json), one copy
+0x7DDCC0 0x416706  # NiAVObject::GetViewerString: /Od body byte-identical (od.json), one copy
+0x7977B0 0x47ED70  # NiAnimBlender::NiAnimBlender: /Od body byte-identical (od.json), one copy
+0x797880 0x47EF08  # NiAnimBlender::~NiAnimBlender: /Od body byte-identical (od.json), one copy
+0x797B70 0x47F46C  # NiAnimBlender::CountNodes: /Od body byte-identical (od.json), one copy
+0x797BF0 0x47F4F4  # NiAnimBlender::GatherNodes: /Od body byte-identical (od.json), one copy
+0x798D70 0x480BDE  # NiAnimBlender::ClearSequence: /Od body byte-identical (od.json), one copy
+0x798DD0 0x480C7A  # NiAnimBlender::ApplyActiveSequence: /Od body byte-identical (od.json), one copy
+0x799010 0x480FC4  # NiAnimBlender::AlignRotation: /Od body byte-identical (od.json), one copy
+0x7990B0 0x481087  # NiAnimBlender::SamplePose: /Od body byte-identical (od.json), one copy
+0x7993E0 0x481525  # NiAnimBlender::BlendToSequence: /Od body byte-identical (od.json), one copy
+0x7B8470 0x419530  # NiApplication::OnWindowCreate: /Od body byte-identical (od.json), one copy
+0x79D300 0x487922  # NiBezRotKey::Create: /Od body byte-identical (od.json), one copy
+0x850D20 0x4DFCF0  # Set: /Od body byte-identical (od.json), one copy
+0x850DC0 0x4F6C90  # Add: /Od body byte-identical (od.json), one copy
+0x850E20 0x4F6D10  # Add: /Od body byte-identical (od.json), one copy
+0x82E3B0 0x4D58B5  # NiBezierMesh::NiBezierMesh: /Od body byte-identical (od.json), one copy
+0x8342A0 0x432070  # NiColorA::operator+: /Od body byte-identical (od.json), one copy
+0x8541A0 0x4D5070  # GetAt: /Od body byte-identical (od.json), one copy
+0x835590 0x4DB408  # NiBezierTriangle::~NiBezierTriangle: /Od body byte-identical (od.json), one copy
+0x838D90 0x4DFD40  # Get: /Od body byte-identical (od.json), one copy
+0x83A550 0x4D51C0  # GetAt: /Od body byte-identical (od.json), one copy
+0x83D9A0 0x4E4790  # NiBezierTriangle4::NiBezierTriangle4: /Od body byte-identical (od.json), one copy
+0x83DA10 0x4E47D4  # NiBezierTriangle4::NiBezierTriangle4: /Od body byte-identical (od.json), one copy
+0x7F6B90 0x439970  # NiBillboardNode::OnPreDisplay: /Od body byte-identical (od.json), one copy
+0x7F70A0 0x439CB6  # NiBillboardNode::GetViewerString: /Od body byte-identical (od.json), one copy
+0x86ECB0 0x555644  # NiBinaryStream::PutS: /Od body byte-identical (od.json), one copy
+0x8220A0 0x45A6A6  # NiBoundingVolume::ConvertToSphereBV: /Od body byte-identical (od.json), one copy
+0x8220D0 0x45A6D6  # NiBoundingVolume::ConvertToBoxBV: /Od body byte-identical (od.json), one copy
+0x7E81C0 0x425EB2  # NiCamera::GetNearPlane: /Od body byte-identical (od.json), one copy
+0x7E8240 0x425F0C  # NiCamera::GetFarPlane: /Od body byte-identical (od.json), one copy
+0x7E82E0 0x425F6F  # NiCamera::GetLeftPlane: /Od body byte-identical (od.json), one copy
+0x7E8400 0x425FEB  # NiCamera::GetRightPlane: /Od body byte-identical (od.json), one copy
+0x7E8530 0x426070  # NiCamera::GetTopPlane: /Od body byte-identical (od.json), one copy
+0x7E8650 0x4260EC  # NiCamera::GetBottomPlane: /Od body byte-identical (od.json), one copy
+0x7EB290 0x42A350  # NiDrawableItem::NiDrawableItem: /Od body byte-identical (od.json), one copy
+0x822830 0x45C898  # NiClusterSorter::BrowseSortedDrawables: /Od body byte-identical (od.json), one copy
+0x822BD0 0x45CE65  # NiClusterSorter::SortClustersTiebreaker: /Od body byte-identical (od.json), one copy
+0x7FB730 0x43E52E  # NiEnvMappedTriShape::LinkObject: /Od body byte-identical (od.json), one copy
+0x796860 0x47DBBE  # NiEulerRotKey::Create: /Od body byte-identical (od.json), one copy
+0x7D91C0 0x410CAE  # NiExtraData::NiExtraData: /Od body byte-identical (od.json), one copy
+0x86EB20 0x55531D  # NiFilename::GetMaxPathLen: /Od body byte-identical (od.json), one copy
+0x793A70 0x488D7C  # NiFlipController::NiFlipController: /Od body byte-identical (od.json), one copy
+0x791C80 0x4793BC  # NiFloatKey::Equal: /Od body byte-identical (od.json), one copy
+0x7FDAA0 0x441100  # _NiFogPropertyInit: /Od body byte-identical (od.json), one copy
+0x7FE0A0 0x440F34  # NiFogProperty::GetViewerString: /Od body byte-identical (od.json), one copy
+0x7ECB40 0x42C9AE  # NiGeometryData::NiGeometryData: /Od body byte-identical (od.json), one copy
+0x79E810 0x48A720  # NiGravity::NiGravity: /Od body byte-identical (od.json), one copy
+0x792CE0 0x4773EC  # NiKeyframeController::NiKeyframeController: /Od body byte-identical (od.json), one copy
+0x7FF270 0x44254E  # NiLODNode::NiLODNode: /Od body byte-identical (od.json), one copy
+0x7A74B0 0x494C12  # NiLinFloatKey::Create: /Od body byte-identical (od.json), one copy
+0x796070 0x47D03E  # NiLinPosKey::Create: /Od body byte-identical (od.json), one copy
+0x78D380 0x470AFE  # NiListener::RegisterStreamables: /Od body byte-identical (od.json), one copy
+0x800850 0x4444C0  # _NiMaterialPropertyInit: /Od body byte-identical (od.json), one copy
+0x800910 0x443D9B  # NiMaterialProperty::NiMaterialProperty: /Od body byte-identical (od.json), one copy
+0x86ED70 0x555DD0  # NiMemStream::NiMemStream: /Od body byte-identical (od.json), one copy
+0x7A84F0 0x495BAC  # NiMorphController::NiMorphController: /Od body byte-identical (od.json), one copy
+0x7A8530 0x495C59  # NiMorphController::~NiMorphController: /Od body byte-identical (od.json), one copy
+0x79C020 0x485FFC  # NiMorphKey::NiMorphKey: /Od body byte-identical (od.json), one copy
+0x79C470 0x4867BB  # NiMorphKey::Create: /Od body byte-identical (od.json), one copy
+0x7AAE60 0x49923C  # NiMorpherController::NiMorpherController: /Od body byte-identical (od.json), one copy
+0x7AAF70 0x499328  # NiMorpherController::ReplaceTargets: /Od body byte-identical (od.json), one copy
+0x7AB030 0x4993E2  # NiMorpherController::ResetTimeExtrema: /Od body byte-identical (od.json), one copy
+0x7E4870 0x41D7DE  # NiNode::DetachAllEffects: /Od body byte-identical (od.json), one copy
+0x827FD0 0x469230  # NiOBBox: /Od body byte-identical (od.json), one copy
+0x823740 0x45DCD0  # NiOBBRoot::~NiOBBRoot: /Od body byte-identical (od.json), one copy
+0x7D8520 0x409563  # NiObject::SetAppendCharacter: /Od body byte-identical (od.json), one copy
+0x7D8530 0x409570  # NiObject::GetAppendCharacter: /Od body byte-identical (od.json), one copy
+0x7DAC80 0x41326E  # NiObjectNET::NiObjectNET: /Od body byte-identical (od.json), one copy
+0x7AEB70 0x49DBFC  # NiParticleSystemController::NiParticleSystemController: /Od body byte-identical (od.json), one copy
+0x79F260 0x48B2A0  # NiParticleBomb::NiParticleBomb: /Od body byte-identical (od.json), one copy
+0x7ACD20 0x49B89C  # NiPathController::NiPathController: /Od body byte-identical (od.json), one copy
+0x7ACDB0 0x49B9A5  # NiPathController::~NiPathController: /Od body byte-identical (od.json), one copy
+0x7ACEA0 0x49BA3D  # NiPathController::ReplacePathData: /Od body byte-identical (od.json), one copy
+0x7AD020 0x49BB5C  # NiPathController::ReplacePctData: /Od body byte-identical (od.json), one copy
+0x7AD180 0x49BD56  # NiPathController::SetConstantVelocityData: /Od body byte-identical (od.json), one copy
+0x7A0820 0x48C970  # NiPlanarCollider::NiPlanarCollider: /Od body byte-identical (od.json), one copy
+0x7E0810 0x40E14C  # NiRawImageData::GetViewerString: /Od body byte-identical (od.json), one copy
+0x822210 0x457914  # NiRawImageData::FreeImage: /Od body byte-identical (od.json), one copy
+0x7E6FE0 0x4251A0  # NiScreenPolygon::LinkRecord::~LinkRecord: /Od body byte-identical (od.json), one copy
+0x806350 0x44AEE0  # ~NiSortAdjustNode: /Od body byte-identical (od.json), one copy
+0x8223A0 0x45B30F  # NiDrawableItem::operatordelete: /Od body byte-identical (od.json), one copy
+0x8223C0 0x45B331  # NiDrawableItem::DisplaySorted: /Od body byte-identical (od.json), one copy
+0x78EE00 0x474C10  # ??0Node@?$NiTList@V?$NiPointer@VNiSource@@@@@@QAE@XZ: /Od body byte-identical (od.json), one copy
+0x78EB60 0x4745F0  # ??_ENode@?$NiTList@V?$NiPointer@VNiSource@@@@@@QAEPAXI@Z: /Od body byte-identical (od.json), one copy
+0x78EE20 0x474C50  # RemoveHead: /Od body byte-identical (od.json), one copy
+0x78EC80 0x474720  # RemovePos: /Od body byte-identical (od.json), one copy
+0x78E8D0 0x473D20  # Remove: /Od body byte-identical (od.json), one copy
+0x79FD50 0x48BED0  # NiSphericalCollider::NiSphericalCollider: /Od body byte-identical (od.json), one copy
+0x808A00 0x44D5D0  # NiStringExtraData::~NiStringExtraData: /Od body byte-identical (od.json), one copy
+0x7FCE70 0x43FF50  # NiSwitchNode::~NiSwitchNode: /Od body byte-identical (od.json), one copy
+0x86E3D0 0x555449  # NiWriteToStdErr: /Od body byte-identical (od.json), one copy
+0x7B6CC0 0x4A7B90  # NiTextKey::NiTextKey: /Od body byte-identical (od.json), one copy
+0x7B6CF0 0x4A7BBE  # NiTextKey::~NiTextKey: /Od body byte-identical (od.json), one copy
+0x797530 0x47EB30  # ~NiTextKeyExtraData: /Od body byte-identical (od.json), one copy
+0x808BB0 0x44D73E  # NiTextureEffect::NiTextureEffect: /Od body byte-identical (od.json), one copy
+0x808CB0 0x44D880  # NiTextureEffect::~NiTextureEffect: /Od body byte-identical (od.json), one copy
+0x809AE0 0x44E67D  # NiTextureEffect::GetViewerString: /Od body byte-identical (od.json), one copy
+0x8019D0 0x444D0B  # NiTextureModeProperty::GetViewerString: /Od body byte-identical (od.json), one copy
+0x801AA0 0x444DF3  # NiTextureModeProperty::GetViewerString: /Od body byte-identical (od.json), one copy
+0x7DA900 0x4128AD  # NiTimeController::GetViewerString: /Od body byte-identical (od.json), one copy
+0x7DA960 0x41291B  # NiTimeController::GetViewerString: /Od body byte-identical (od.json), one copy
+0x4BAFB0 0x432220  # NiPoint2::operator*: /Od body byte-identical (od.json), one copy
+0x7EEC70 0x42FA2E  # NiTriBasedGeomData::NiTriBasedGeomData: /Od body byte-identical (od.json), one copy
+0x7F1E90 0x4335E0  # NiTriShapeData::SharedNormalArray::SharedNormalArray: /Od body byte-identical (od.json), one copy
+0x80D150 0x45247E  # NiTriStripData::NiTriStripData: /Od body byte-identical (od.json), one copy
+0x80B2C0 0x44FF8E  # NiTrianglesData::NiTrianglesData: /Od body byte-identical (od.json), one copy
+0x810700 0x456170  # NiVertWeightsExtraData::~NiVertWeightsExtraData: /Od body byte-identical (od.json), one copy
+0x80F8A0 0x455590  # _NiVertexColorPropertyInit: /Od body byte-identical (od.json), one copy
+0x80FDB0 0x455355  # NiVertexColorProperty::GetViewerString: /Od body byte-identical (od.json), one copy
+0x80FE20 0x4553E0  # NiVertexColorProperty::GetViewerString: /Od body byte-identical (od.json), one copy
+0x7B64A0 0x47866C  # NiVisController::NiVisController: /Od body byte-identical (od.json), one copy
+0x7B6570 0x478738  # NiVisController::ResetTimeExtrema: /Od body byte-identical (od.json), one copy
+0x7B65D0 0x4787D9  # NiVisController::ReplaceKeys: /Od body byte-identical (od.json), one copy
+0x7B5CF0 0x4A7280  # NiVisData::~NiVisData: /Od body byte-identical (od.json), one copy
+0x7B7020 0x4A79A4  # NiVisKey::Copy: /Od body byte-identical (od.json), one copy
+0x825840 0x466BDD  # NiVisibilityMatrix::~NiVisibilityMatrix: /Od body byte-identical (od.json), one copy
+0x7D7DC0 0x533504  # D3DMaterialState::D3DMaterialState: /Od body byte-identical (od.json), one copy
+0x7D21D0 0x51F6D3  # D3DRenderState::~D3DRenderState: /Od body byte-identical (od.json), one copy
+0x7D2460 0x51FAD6  # D3DRenderState::InitRenderModes: /Od body byte-identical (od.json), one copy
+0x7D26F0 0x520036  # D3DRenderState::UpdateRenderState: /Od body byte-identical (od.json), one copy
+0x7CCA40 0x52B880  # D3DTexturePipeline::DeviceStage::DeviceStage: /Od body byte-identical (od.json), one copy
+0x7D0EE0 0x52B790  # D3DTexturePipeline::TextureSettings::TextureSettings: /Od body byte-identical (od.json), one copy
+0x7CAF40 0x518670  # NiPixelDesc::NiPixelDesc: /Od body byte-identical (od.json), one copy
+0x7C4F50 0x515B6D  # NiDDImage::~NiDDImage: /Od body byte-identical (od.json), one copy
+0x7BFE40 0x50D6C1  # NiD3DRender::NiD3DRender: /Od body byte-identical (od.json), one copy
+0x7E1150 0x40F058  # NiImage::DeleteRendererFromPreloadList: /Od body byte-identical (od.json), one copy
+0x7DBF70 0x414716  # NiAVObject::RegisterLoader: the only registration body of that shape in NiAVObject.cpp, /Od identical
+0x7D8D70 0x40A696  # NiAccumulator::RegisterLoader: the only registration body of that shape in NiAccumulator.cpp, /Od identical
+0x7EBB90 0x42B306  # NiAlphaAccumulator::RegisterLoader: the only registration body of that shape in NiAlphaAccumulator.cpp, /Od identical
+0x795830 0x47A7F8  # NiAlphaController::RegisterLoader: the only registration body of that shape in NiAlphaController.cpp, /Od identical
+0x7EC080 0x42BB26  # NiAlphaProperty::RegisterLoader: the only registration body of that shape in NiAlphaProperty.cpp, /Od identical
+0x7F3E70 0x4363F6  # NiAmbientLight::RegisterLoader: the only registration body of that shape in NiAmbientLight.cpp, /Od identical
+0x797660 0x47ECA8  # NiAnimBlender::RegisterLoader: the only registration body of that shape in NiAnimBlender.cpp, /Od identical
+0x7F7D50 0x43AC96  # NiBSPNode::RegisterLoader: the only registration body of that shape in NiBSPNode.cpp, /Od identical
+0x84CA60 0x4F28A2  # NiBezierCylinder::RegisterLoader: the only registration body of that shape in NiBezierCylinder.cpp, /Od identical
+0x82E0C0 0x4D56B2  # NiBezierMesh::RegisterLoader: the only registration body of that shape in NiBezierMesh.cpp, /Od identical
+0x832360 0x4D153B  # NiBezierPatch::RegisterLoader: the only registration body of that shape in NiBezierPatch.cpp, /Od identical
+0x8422C0 0x4E8542  # NiBezierRectangle::RegisterLoader: the only registration body of that shape in NiBezierRectangle.cpp, /Od identical
+0x847FE0 0x4EE542  # NiBezierRectangle2::RegisterLoader: the only registration body of that shape in NiBezierRectangle2.cpp, /Od identical
+0x849350 0x4EF979  # NiBezierRectangle3::RegisterLoader: the only registration body of that shape in NiBezierRectangle3.cpp, /Od identical
+0x834C60 0x4DA5A2  # NiBezierSkinController::RegisterLoader: the only registration body of that shape in NiBezierSkinController.cpp, /Od identical
+0x8351F0 0x4DAF32  # NiBezierTriangle::RegisterLoader: the only registration body of that shape in NiBezierTriangle.cpp, /Od identical
+0x838EA0 0x4DFEE2  # NiBezierTriangle2::RegisterLoader: the only registration body of that shape in NiBezierTriangle2.cpp, /Od identical
+0x83A7C0 0x4E1969  # NiBezierTriangle3::RegisterLoader: the only registration body of that shape in NiBezierTriangle3.cpp, /Od identical
+0x83D850 0x4E46A9  # NiBezierTriangle4::RegisterLoader: the only registration body of that shape in NiBezierTriangle4.cpp, /Od identical
+0x7F65B0 0x4391A6  # NiBillboardNode::RegisterLoader: the only registration body of that shape in NiBillboardNode.cpp, /Od identical
+0x7F72C0 0x43A1B6  # NiBone::RegisterLoader: the only registration body of that shape in NiBone.cpp, /Od identical
+0x7E79A0 0x425656  # NiCamera::RegisterLoader: the only registration body of that shape in NiCamera.cpp, /Od identical
+0x7EB2F0 0x42A476  # NiClusterAccumulator::RegisterLoader: the only registration body of that shape in NiClusterAccumulator.cpp, /Od identical
+0x7F8D00 0x43BA66  # NiCollisionSwitch::RegisterLoader: the only registration body of that shape in NiCollisionSwitch.cpp, /Od identical
+0x79D860 0x487F58  # NiColorData::RegisterLoader: the only registration body of that shape in NiColorData.cpp, /Od identical
+0x7F94B0 0x43C1C6  # NiCorrectionProperty::RegisterLoader: the only registration body of that shape in NiCorrectionProperty.cpp, /Od identical
+0x7F9C20 0x43C9F6  # NiDirectionalLight::RegisterLoader: the only registration body of that shape in NiDirectionalLight.cpp, /Od identical
+0x7FA440 0x43D1E6  # NiDitherProperty::RegisterLoader: the only registration body of that shape in NiDitherProperty.cpp, /Od identical
+0x7E20B0 0x417E86  # NiDynamicEffect::RegisterLoader: the only registration body of that shape in NiDynamicEffect.cpp, /Od identical
+0x7FB0D0 0x43DF76  # NiEnvMappedTriShape::RegisterLoader: the only registration body of that shape in NiEnvMappedTriShape.cpp, /Od identical
+0x7FAB60 0x43DA16  # NiEnvMappedTriShapeData::RegisterLoader: the only registration body of that shape in NiEnvMappedTriShapeData.cpp, /Od identical
+0x7D9070 0x410BE6  # NiExtraData::RegisterLoader: the only registration body of that shape in NiExtraData.cpp, /Od identical
+0x7938D0 0x488C58  # NiFlipController::RegisterLoader: the only registration body of that shape in NiFlipController.cpp, /Od identical
+0x794810 0x479F58  # NiFloatController::RegisterLoader: the only registration body of that shape in NiFloatController.cpp, /Od identical
+0x795010 0x4795D8  # NiFloatData::RegisterLoader: the only registration body of that shape in NiFloatData.cpp, /Od identical
+0x7FCF30 0x440056  # NiFltAnimationNode::RegisterLoader: the only registration body of that shape in NiFltAnimationNode.cpp, /Od identical
+0x7FD8D0 0x440A66  # NiFogProperty::RegisterLoader: the only registration body of that shape in NiFogProperty.cpp, /Od identical
+0x79E370 0x48A308  # NiForce::RegisterLoader: the only registration body of that shape in NiForce.cpp, /Od identical
+0x7EDB70 0x42E336  # NiGeometry::RegisterLoader: the only registration body of that shape in NiGeometry.cpp, /Od identical
+0x7EC9F0 0x42C8E6  # NiGeometryData::RegisterLoader: the only registration body of that shape in NiGeometryData.cpp, /Od identical
+0x79E6C0 0x48A658  # NiGravity::RegisterLoader: the only registration body of that shape in NiGravity.cpp, /Od identical
+0x792B40 0x4772C8  # NiKeyframeController::RegisterLoader: the only registration body of that shape in NiKeyframeController.cpp, /Od identical
+0x791E40 0x47BD18  # NiKeyframeData::RegisterLoader: the only registration body of that shape in NiKeyframeData.cpp, /Od identical
+0x7A14A0 0x48D7F8  # NiKeyframeManager::RegisterLoader: the only registration body of that shape in NiKeyframeManager.cpp, /Od identical
+0x7FF120 0x442486  # NiLODNode::RegisterLoader: the only registration body of that shape in NiLODNode.cpp, /Od identical
+0x7F3650 0x435B56  # NiLight::RegisterLoader: the only registration body of that shape in NiLight.cpp, /Od identical
+0x7A64F0 0x4939C8  # NiLightColorController::RegisterLoader: the only registration body of that shape in NiLightColorController.cpp, /Od identical
+0x7FE990 0x441C86  # NiLines::RegisterLoader: the only registration body of that shape in NiLines.cpp, /Od identical
+0x7FE230 0x4414A6  # NiLinesData::RegisterLoader: the only registration body of that shape in NiLinesData.cpp, /Od identical
+0x7A7670 0x494E48  # NiLookAtController::RegisterLoader: the only registration body of that shape in NiLookAtController.cpp, /Od identical
+0x800680 0x443C36  # NiMaterialProperty::RegisterLoader: the only registration body of that shape in NiMaterialProperty.cpp, /Od identical
+0x7A8350 0x495A88  # NiMorphController::RegisterLoader: the only registration body of that shape in NiMorphController.cpp, /Od identical
+0x7A9EC0 0x498168  # NiMorphData::RegisterLoader: the only registration body of that shape in NiMorphData.cpp, /Od identical
+0x7AACC0 0x499118  # NiMorpherController::RegisterLoader: the only registration body of that shape in NiMorpherController.cpp, /Od identical
+0x7AC020 0x49AB38  # NiMaterialColorController::RegisterLoader: the only registration body of that shape in NiMtlColorController.cpp, /Od identical
+0x801D30 0x445546  # NiMultiTextureProperty::RegisterLoader: the only registration body of that shape in NiMultiTextureProperty.cpp, /Od identical
+0x7E3670 0x41C5E6  # NiNode::RegisterLoader: the only registration body of that shape in NiNode.cpp, /Od identical
+0x7DAB30 0x4131A6  # NiObjectNET::RegisterLoader: the only registration body of that shape in NiObjectNET.cpp, /Od identical
+0x7AE9D0 0x49DAD8  # NiParticleSystemController::RegisterLoader: the only registration body of that shape in NiPSysController.cpp, /Od identical
+0x79F110 0x48B1D8  # NiParticleBomb::RegisterLoader: the only registration body of that shape in NiParticleBomb.cpp, /Od identical
+0x7F4E00 0x437706  # NiParticles::RegisterLoader: the only registration body of that shape in NiParticles.cpp, /Od identical
+0x7F45A0 0x436D66  # NiParticlesData::RegisterLoader: the only registration body of that shape in NiParticlesData.cpp, /Od identical
+0x7ACB80 0x49B778  # NiPathController::RegisterLoader: the only registration body of that shape in NiPathController.cpp, /Od identical
+0x7A06D0 0x48C8A8  # NiPlanarCollider::RegisterLoader: the only registration body of that shape in NiPlanarCollider.cpp, /Od identical
+0x8037A0 0x447496  # NiPointLight::RegisterLoader: the only registration body of that shape in NiPointLight.cpp, /Od identical
+0x7A5CE0 0x493168  # NiPosData::RegisterLoader: the only registration body of that shape in NiPosData.cpp, /Od identical
+0x7DBB00 0x414346  # NiProperty::RegisterLoader: the only registration body of that shape in NiProperty.cpp, /Od identical
+0x7DE090 0x40AA46  # NiRawImageData::RegisterLoader: the only registration body of that shape in NiRawImageData.cpp, /Od identical
+0x7B3D10 0x4A5288  # NiRollController::RegisterLoader: the only registration body of that shape in NiRollController.cpp, /Od identical
+0x7E68F0 0x423F36  # NiScreenPolygon::RegisterLoader: the only registration body of that shape in NiScreenPolygon.cpp, /Od identical
+0x7B4500 0x4A59F8  # NiSequenceStreamHelper::RegisterLoader: the only registration body of that shape in NiSequenceStreamHelper.cpp, /Od identical
+0x8040E0 0x447D86  # NiShadeProperty::RegisterLoader: the only registration body of that shape in NiShadeProperty.cpp, /Od identical
+0x804850 0x4485B6  # NiSkinController::RegisterLoader: the only registration body of that shape in NiSkinController.cpp, /Od identical
+0x805A50 0x44A456  # NiSortAdjustNode::RegisterLoader: the only registration body of that shape in NiSortAdjustNode.cpp, /Od identical
+0x806400 0x44AFA6  # NiSpecularProperty::RegisterLoader: the only registration body of that shape in NiSpecularProperty.cpp, /Od identical
+0x79FC00 0x48BE08  # NiSphericalCollider::RegisterLoader: the only registration body of that shape in NiSphericalCollider.cpp, /Od identical
+0x806B20 0x44B7D6  # NiSpotLight::RegisterLoader: the only registration body of that shape in NiSpotLight.cpp, /Od identical
+0x807570 0x44C106  # NiStencilProperty::RegisterLoader: the only registration body of that shape in NiStencilProperty.cpp, /Od identical
+0x8081F0 0x44CF26  # NiStringExtraData::RegisterLoader: the only registration body of that shape in NiStringExtraData.cpp, /Od identical
+0x7FBAE0 0x43EA16  # NiSwitchNode::RegisterLoader: the only registration body of that shape in NiSwitchNode.cpp, /Od identical
+0x796C50 0x47E178  # NiTextKeyExtraData::RegisterLoader: the only registration body of that shape in NiTextKeyExtraData.cpp, /Od identical
+0x808A60 0x44D676  # NiTextureEffect::RegisterLoader: the only registration body of that shape in NiTextureEffect.cpp, /Od identical
+0x801120 0x444766  # NiTextureModeProperty::RegisterLoader: the only registration body of that shape in NiTextureModeProperty.cpp, /Od identical
+0x809D20 0x44EB46  # NiTextureProperty::RegisterLoader: the only registration body of that shape in NiTextureProperty.cpp, /Od identical
+0x7D9A10 0x4117C6  # NiTimeController::RegisterLoader: the only registration body of that shape in NiTimeController.cpp, /Od identical
+0x80A920 0x44F636  # NiTransparentProperty::RegisterLoader: the only registration body of that shape in NiTransparentProperty.cpp, /Od identical
+0x7EF0E0 0x42FDF6  # NiTriBasedGeom::RegisterLoader: the only registration body of that shape in NiTriBasedGeom.cpp, /Od identical
+0x7EEB20 0x42F966  # NiTriBasedGeomData::RegisterLoader: the only registration body of that shape in NiTriBasedGeomData.cpp, /Od identical
+0x7F1EF0 0x4337D5  # NiTriShape::RegisterLoader: the only registration body of that shape in NiTriShape.cpp, /Od identical
+0x7F12B0 0x432606  # NiTriShapeData::RegisterLoader: the only registration body of that shape in NiTriShapeData.cpp, /Od identical
+0x80C290 0x4512D6  # NiTriShapeDynamicData::RegisterLoader: the only registration body of that shape in NiTriShapeDynamicData.cpp, /Od identical
+0x80C960 0x451986  # NiTriShapeSkinController::RegisterLoader: the only registration body of that shape in NiTriShapeSkinController.cpp, /Od identical
+0x80DA40 0x452CA6  # NiTriStrip::RegisterLoader: the only registration body of that shape in NiTriStrip.cpp, /Od identical
+0x80D000 0x4523B6  # NiTriStripData::RegisterLoader: the only registration body of that shape in NiTriStripData.cpp, /Od identical
+0x80EC30 0x454236  # NiTriStrips::RegisterLoader: the only registration body of that shape in NiTriStrips.cpp, /Od identical
+0x80E490 0x4539C6  # NiTriStripsData::RegisterLoader: the only registration body of that shape in NiTriStripsData.cpp, /Od identical
+0x80B8C0 0x4506B6  # NiTriangles::RegisterLoader: the only registration body of that shape in NiTriangles.cpp, /Od identical
+0x80B170 0x44FEC6  # NiTrianglesData::RegisterLoader: the only registration body of that shape in NiTrianglesData.cpp, /Od identical
+0x80FFA0 0x4559B6  # NiVertWeightsExtraData::RegisterLoader: the only registration body of that shape in NiVertWeightsExtraData.cpp, /Od identical
+0x80F6D0 0x454EF6  # NiVertexColorProperty::RegisterLoader: the only registration body of that shape in NiVertexColorProperty.cpp, /Od identical
+0x7B6300 0x478548  # NiVisController::RegisterLoader: the only registration body of that shape in NiVisController.cpp, /Od identical
+0x7B5BA0 0x4A71B8  # NiVisData::RegisterLoader: the only registration body of that shape in NiVisData.cpp, /Od identical
+0x810760 0x456216  # NiWireframeProperty::RegisterLoader: the only registration body of that shape in NiWireframeProperty.cpp, /Od identical
+0x810E80 0x456A46  # NiZBufferProperty::RegisterLoader: the only registration body of that shape in NiZBufferProperty.cpp, /Od identical
+0x7E0990 0x40E966  # NiImage::RegisterLoader: the only registration body of that shape in NiImage.cpp, /Od identical
+0x7E2A40 0x418B36  # NiRender::RegisterLoader: the only registration body of that shape in NiRender.cpp, /Od identical
+0x8324F0 0x4D167D  # NiBezierPatch::NiBezierPatch: read with cmp, /Od 100% alike; NiBezierPatch.cpp, its asserts
+0x7CBBE0 0x52CD3A  # D3DVBManager::ResizeTempPointConnectivity: read with cmp, /Od 100% alike; D3DVBManager.cpp
+0x815060 0x423721  # NiMatrix3::FromEulerAnglesXYZ: read with cmp, /Od 100% alike; its place among its neighbours
+0x815190 0x4237A1  # NiMatrix3::FromEulerAnglesXZY: read with cmp, /Od 100% alike; its place among its neighbours
+0x8152C0 0x423821  # NiMatrix3::FromEulerAnglesYXZ: read with cmp, /Od 100% alike; its place among its neighbours
+0x8153F0 0x4238A1  # NiMatrix3::FromEulerAnglesYZX: read with cmp, /Od 100% alike; its place among its neighbours
+0x815520 0x423921  # NiMatrix3::FromEulerAnglesZXY: read with cmp, /Od 100% alike; its place among its neighbours
+0x815650 0x4239A1  # NiMatrix3::FromEulerAnglesZYX: read with cmp, /Od 100% alike; its place among its neighbours
+0x814A30 0x42314D  # NiMatrix3::ToEulerAnglesXYZ: read with cmp, /Od 100% alike; its place among its neighbours
+0x814B40 0x423247  # NiMatrix3::ToEulerAnglesXZY: read with cmp, /Od 100% alike; its place among its neighbours
+0x814C40 0x42333F  # NiMatrix3::ToEulerAnglesYXZ: read with cmp, /Od 100% alike; its place among its neighbours
+0x814D40 0x423436  # NiMatrix3::ToEulerAnglesYZX: read with cmp, /Od 100% alike; its place among its neighbours
+0x814E50 0x423530  # NiMatrix3::ToEulerAnglesZXY: read with cmp, /Od 100% alike; its place among its neighbours
+0x814F60 0x423629  # NiMatrix3::ToEulerAnglesZYX: read with cmp, /Od 100% alike; its place among its neighbours
+0x822860 0x45C8F4  # NiClusterSorter::FinishedWithList: read with cmp, /Od 100% alike; NiClusterSorter.cpp
+0x8228A0 0x45C94F  # NiClusterSorter::ClusterX: read with cmp, /Od 100% alike; NiClusterSorter.cpp
+0x822930 0x45CA33  # NiClusterSorter::ClusterY: read with cmp, /Od 100% alike; NiClusterSorter.cpp
+0x8229C0 0x45CB17  # NiClusterSorter::ClusterZ: read with cmp, /Od 100% alike; NiClusterSorter.cpp
+0x822A50 0x45CBFB  # NiClusterSorter::XMinCompare: read with cmp, /Od 100% alike; NiClusterSorter.cpp
+0x822A90 0x45CC57  # NiClusterSorter::YMinCompare: read with cmp, /Od 100% alike; NiClusterSorter.cpp
+0x822AD0 0x45CCB3  # NiClusterSorter::ZMinCompare: read with cmp, /Od 100% alike; NiClusterSorter.cpp
+0x822B10 0x45CD0F  # NiClusterSorter::SortClustersX: read with cmp, /Od 100% alike; NiClusterSorter.cpp
+0x822B50 0x45CD81  # NiClusterSorter::SortClustersY: read with cmp, /Od 100% alike; NiClusterSorter.cpp
+0x822B90 0x45CDF3  # NiClusterSorter::SortClustersZ: read with cmp, /Od 100% alike; NiClusterSorter.cpp
+0x822840 0x45C8AF  # NiClusterSorter::GetNextDrawable: read with cmp, /Od 100% alike; NiClusterSorter.cpp
+0x822C60 0x45CF57  # NiClusterSorter::Comparator: the three interval tests, both geometries' bounds and the plane between them, line for line
+0x822690 0x45C65D  # NiClusterSorter::SortNewList: read with cmp, /Od 84% alike, 95% with registers masked; NiClusterSorter.cpp, its asserts
+0x86E740 0x5559ED  # NiFile::Read: read with cmp, /Od 100% alike; NiFile.cpp
+0x86E860 0x555AF9  # NiFile::Write: read with cmp, /Od 100% alike; NiFile.cpp, its asserts
+0x86E9A0 0x555C53  # NiFile::Flush: read with cmp, /Od 100% alike; NiFile.cpp, its asserts
+0x86E6A0 0x555940  # NiFile::Seek: read with cmp, /Od 100% alike; NiFile.cpp, its asserts
+0x7E2330 0x41803C  # NiDynamicEffect::AttachAffectedNode: read with cmp, /Od 100% alike; NiDynamicEffect.cpp
+0x7E2380 0x418084  # NiDynamicEffect::DetachAffectedNode: read with cmp, /Od 100% alike; NiDynamicEffect.cpp
+0x7E2430 0x4180CC  # NiDynamicEffect::DetachAllAffectedNodes: read with cmp, /Od 100% alike; NiDynamicEffect.cpp
+0x7E4770 0x41D74E  # NiNode::AttachEffect: read with cmp, /Od 100% alike; NiNode.cpp
+0x7E47C0 0x41D796  # NiNode::DetachEffect: read with cmp, /Od 100% alike; NiNode.cpp
+0x7E2EF0 0x418DE8  # NiRender::RemoveEffect: read with cmp, /Od 100% alike; NiRender.cpp
+0x7E2F20 0x418E31  # NiRender::RemoveGeometryData: read with cmp, /Od 100% alike; NiRender.cpp
+0x7C6F00 0x5180C7  # NiDDBufferImage::~NiDDBufferImage: read with cmp, /Od 96% alike; NiDDImage.cpp
+0x78E230 0x471501  # NiSoundSystem::GetFirstSource: read with cmp, /Od 96% alike; NiA3dSoundSystem.cpp
+0x78E310 0x47160A  # NiSoundSystem::GetNextSource: read with cmp, /Od 97% alike; NiA3dSoundSystem.cpp
+0x78DF20 0x471A2A  # NiSoundSystem::AddSource: read with cmp, /Od 94% alike; NiA3dSoundSystem.cpp
+0x78E110 0x471E43  # NiSoundSystem::PlaySources: read with cmp, /Od 95% alike; NiA3dSoundSystem.cpp
+0x78E170 0x471ECA  # NiSoundSystem::StopSources: read with cmp, /Od 95% alike; NiA3dSoundSystem.cpp
+0x78E1D0 0x471DBC  # NiSoundSystem::UpdateSources: read with cmp, /Od 95% alike; NiA3dSoundSystem.cpp
+0x78D9E0 0x471426  # NiSoundSystem::~NiSoundSystem: read with cmp, /Od 93% alike; NiA3dSoundSystem.cpp
+0x78D8B0 0x4712BD  # NiSoundSystem::NiSoundSystem: read with cmp, /Od 70% alike, 78% with registers masked; NiA3dSoundSystem.cpp, its asserts
+0x78E6E0 0x472C11  # NiSoundSystem::CreateFromStream: read with cmp, /Od 98% alike; NiA3dSoundSystem.cpp, its asserts
+0x78CD20 0x47050E  # NiListener::NiListener: read with cmp, /Od 81% alike; NiA3dListener.cpp
+0x78CE10 0x47063E  # NiListener::~NiListener: read with cmp, /Od 88% alike; NiA3dListener.cpp
+0x78CFA0 0x470793  # NiListener::Update: read with cmp, /Od 56% alike, 67% with registers masked; NiA3dListener.cpp
+0x7BF980 0x4C610D  # NiBox::SaveBinary: read with cmp, /Od 100% alike; NiBox.cpp
+0x7BF5C0 0x4C5BBD  # NiBox::CreateFromData: read with cmp, /Od 96% alike, 98% with registers masked; NiBox.cpp, its asserts
+0x7E97D0 0x4274AA  # NiCamera::FitNearAndFarToBound: read with cmp, /Od 100% alike; NiCamera.cpp
+0x7E7FA0 0x425B1B  # NiCamera::Click: read with cmp, /Od 97% alike, 98% with registers masked; NiCamera.cpp, its asserts
+0x7E9590 0x427179  # NiCamera::WorldPtToScreenPt: read with cmp, /Od 99% alike; NiCamera.cpp
+0x7E7F70 0x425ACE  # NiCamera::Clear: read with cmp, /Od 100% alike; NiCamera.cpp
+0x7E9D50 0x427981  # NiCamera::ViewPointToRay: read with cmp, /Od 100% alike; NiCamera.cpp
+0x7E9C90 0x427894  # NiCamera::MapBufferPointToViewPoint: read with cmp, /Od 100% alike; NiCamera.cpp
+0x7E98A0 0x42758A  # NiCamera::LookAtWorldPoint: read with cmp, /Od 100% alike; NiCamera.cpp
+0x80D870 0x450450  # NiPoint3::UnitizeVector: read with cmp, /Od 94% alike, 100% with registers masked; its place among its neighbours
+0x821830 0x4643A0  # NiPoint3::UnitizeVectors: read with cmp, /Od 100% alike; its place among its neighbours
+0x811BE0 0x4590EE  # NiPoint3::InitSqrtTable: read with cmp, /Od 100% alike; its place among its neighbours
+0x7CB8E0 0x52C88E  # D3DVBManager::PackUntransformedVB: read with cmp, /Od 68% alike, 96% with registers masked; D3DVBManager.cpp
+0x7CBBA0 0x52CCAE  # D3DVBManager::ResizeTempLineConnectivity: read with cmp, /Od 100% alike; D3DVBManager.cpp
+0x7CB370 0x52C233  # D3DVBManager::~D3DVBManager: read with cmp, /Od 73% alike, 83% with registers masked; D3DVBManager.cpp
+0x7CB2C0 0x52C130  # D3DVBManager::D3DVBManager: read with cmp, /Od 100% alike; D3DVBManager.cpp, its asserts
+0x7AC1C0 0x49AC5C  # NiMaterialColorController::NiMaterialColorController: read with cmp, /Od 100% alike; NiMtlColorController.cpp
+0x7FF2F0 0x4425BA  # NiLODNode::~NiLODNode: read with cmp, /Od 100% alike; NiLODNode.cpp
+0x7D1FF0 0x51F3D0  # D3DRenderState::D3DRenderState: read with cmp, /Od 100% alike; its place among its neighbours
+0x7C7520 0x518B20  # NiPixelDesc::NiPixelDesc: read with cmp, /Od 93% alike, 98% with registers masked; its place among its neighbours
+0x7CAF80 0x51EE80  # NiPixelDesc::operator=: read with cmp, /Od 88% alike, 97% with registers masked; its place among its neighbours
+0x7B55C0 0x4A6AA4  # NiTCBRotKey::Copy: read with cmp, /Od 100% alike; its place among its neighbours
+0x7B5500 0x4A69EC  # NiTCBRotKey::Equal: read with cmp, /Od 55% alike, 63% with registers masked; its place among its neighbours
+0x7B4980 0x4A5E9A  # NiTCBPosKey::Equal: read with cmp, /Od 93% alike, 100% with registers masked; its place among its neighbours
+0x79D630 0x487CD1  # NiColorKey::Equal: read with cmp, /Od 92% alike, 100% with registers masked; NiColorKey.cpp
+0x8209A0 0x4598EE  # NiPropertyState::GetMaterial: read with cmp, /Od 92% alike; its place among its neighbours
+0x7FE380 0x44156E  # NiLinesData::NiLinesData: read with cmp, /Od 91% alike, 97% with registers masked; NiLinesData.cpp, its asserts
+0x7C4DF0 0x515A91  # NiDDImage::NiDDImage: read with cmp, /Od 100% alike; NiDDImage.cpp, its asserts
+0x7D9B60 0x41188E  # NiTimeController::NiTimeController: read with cmp, /Od 100% alike; NiTimeController.cpp
+0x86E3A0 0x555420  # NiGetCurrentTimeInSec: read with cmp, /Od 100% alike; its place among its neighbours
+0x86E4A0 0x5554E2  # NiGetFileSize: read with cmp, /Od 100% alike; its place among its neighbours
+0x79C6D0 0x486B01  # NiBezFloatKey::Equal: read with cmp, /Od 90% alike, 100% with registers masked; its place among its neighbours
+0x79C810 0x486D0B  # NiBezFloatKey::Save: read with cmp, /Od 100% alike; its place among its neighbours
+0x79D180 0x487731  # NiBezRotKey::Copy: read with cmp, /Od 100% alike; its place among its neighbours
+0x7966F0 0x47D97F  # NiEulerRotKey::Copy: read with cmp, /Od 100% alike; NiEulerRotKey.cpp, its asserts
+0x7969F0 0x47DD8D  # NiEulerRotKey::Save: read with cmp, /Od 100% alike; NiEulerRotKey.cpp, its asserts
+0x796900 0x47DC37  # NiEulerRotKey::LoadBinary: read with cmp, /Od 100% alike; NiEulerRotKey.cpp, its asserts
+0x796820 0x47DB34  # NiEulerRotKey::FillDerivedValues: read with cmp, /Od 100% alike; NiEulerRotKey.cpp, its asserts
+0x7C6370 0x5174C6  # NiDDImage::GetDDSurface: read with cmp, /Od 100% alike; NiDDImage.cpp, its asserts
+0x7C6270 0x517307  # NiDDImage::GetDDSurface: read with cmp, /Od 100% alike; NiDDImage.cpp, its asserts
+0x7C59E0 0x516532  # NiDDImage::CreateDDFromFormatted: read with cmp, /Od 80% alike, 99% with registers masked; NiDDImage.cpp, its asserts
+0x835410 0x4DB178  # NiBezierTriangle::NiBezierTriangle: read with cmp, /Od 100% alike; NiBezierTriangle.cpp
+0x835340 0x4DB019  # NiBezierTriangle::NiBezierTriangle: read with cmp, /Od 100% alike; NiBezierTriangle.cpp
+0x8354F0 0x4DB2E0  # NiBezierTriangle::NiBezierTriangle: read with cmp, /Od 100% alike; NiBezierTriangle.cpp
+0x8424D0 0x4E878D  # NiBezierRectangle::NiBezierRectangle: read with cmp, /Od 100% alike; NiBezierRectangle.cpp
+0x842410 0x4E8629  # NiBezierRectangle::NiBezierRectangle: read with cmp, /Od 100% alike; NiBezierRectangle.cpp
+0x8425A0 0x4E88F5  # NiBezierRectangle::NiBezierRectangle: read with cmp, /Od 100% alike; NiBezierRectangle.cpp
+0x824590 0x465054  # ProcessRLERow: read with cmp, /Od 100% alike; its place among its neighbours
+0x823F60 0x4648D0  # NiReadSGI: read with cmp, /Od 97% alike; its place among its neighbours
+0x824510 0x464FB6  # GetWordPixel: read with cmp, /Od 100% alike; its place among its neighbours
+0x7E0D60 0x40EC54  # NiImage::Create: read with cmp, /Od 100% alike; NiImage.cpp, its asserts
+0x7E0C50 0x40EB4B  # NiImage::Create: read with cmp, /Od 100% alike; NiImage.cpp, its asserts
+0x821FF0 0x45A5C8  # NiBoundingVolume::TestTriIntersect: read with cmp, /Od 100% alike; NiBoundingVolume.cpp, its asserts
+0x822040 0x45A62D  # NiBoundingVolume::FindTriIntersect: read with cmp, /Od 100% alike; NiBoundingVolume.cpp, its asserts
+0x821EA0 0x45A400  # NiBoundingVolume::TestIntersect: read with cmp, /Od 100% alike; NiBoundingVolume.cpp, its asserts
+0x821F30 0x45A4D0  # NiBoundingVolume::FindIntersect: read with cmp, /Od 100% alike; NiBoundingVolume.cpp, its asserts
+0x7B6D00 0x4A7BE9  # NiTextKey::SetText: read with cmp, /Od 100% alike; NiTextKey.cpp, its asserts
+0x7AE740 0x49D520  # NiMatrix3::GetCol: read with cmp, /Od 84% alike, 100% with registers masked; NiMatrix3.inl, its asserts
+0x7D8130 0x53367F  # D3DMaterialState::SetCurrentMaterial: read with cmp, /Od 100% alike; D3DMaterialState.cpp, its asserts
+0x7D8240 0x53379B  # D3DMaterialState::UpdateToDevice: read with cmp, /Od 84% alike, 96% with registers masked; D3DMaterialState.cpp, its asserts
+0x7D7D40 0x5333B4  # D3DMaterialState::MaterialObj::Update: read with cmp, /Od 100% alike; D3DMaterialState.cpp
+0x79B980 0x4856CC  # NiTCBFloatKey::Equal: read with cmp, /Od 84% alike, 100% with registers masked; its place among its neighbours
+0x7AF9C0 0x49EC07  # NiParticleSystemController::AddParticle: read with cmp, /Od 100% alike; NiPSysController.cpp
+0x812D80 0x457E5D  # NiFastATan2: read with cmp, /Od 100% alike; its place among its neighbours
+0x79C4F0 0x4868A9  # NiMorphKey::Save: read with cmp, /Od 100% alike; NiBaryMorphKey.cpp
+0x79C4B0 0x486838  # NiMorphKey::LoadBinary: read with cmp, /Od 100% alike; NiBaryMorphKey.cpp, its asserts
+0x79C120 0x48616C  # NiMorphKey::Copy: read with cmp, /Od 100% alike; NiBaryMorphKey.cpp, its asserts
+0x79C220 0x486318  # NiMorphKey::FillDerivedValues: read with cmp, /Od 100% alike; NiBaryMorphKey.cpp, its asserts
+0x79C400 0x486714  # NiMorphKey::InterpolateValues: read with cmp, /Od 100% alike; NiBaryMorphKey.cpp, its asserts
+0x79E0F0 0x48894C  # NiKeyType6FloatKey::InterpolateValues: read with cmp, /Od 64% alike, 90% with registers masked; NiCubicMorphKey.cpp, its asserts
+0x818B00 0x41B6F2  # NiStream::SetImagePalette: read with cmp, /Od 100% alike; NiStream.cpp
+0x818CB0 0x41B8AE  # NiStream::DebugLoadSuccessful: read with cmp, /Od 100% alike; NiStream.cpp
+0x7A3510 0x48F7A7  # NiKeyframeManager::Remove: read with cmp, /Od 100% alike; NiKeyframeManager.cpp
+0x8282F0 0x46988B  # NiOBBNode::CreateRecursive: read with cmp, /Od 100% alike; NiOBBNode.cpp, its asserts
+0x828030 0x4693F0  # NiOBBNode::NiOBBNode: read with cmp, /Od 100% alike; NiOBBNode.cpp, its asserts
+0x8235F0 0x45DB20  # NiOBBRoot::NiOBBRoot: read with cmp, /Od 100% alike; NiOBBRoot.cpp, its asserts
+0x825D60 0x467470  # NiOBBLeaf::NiOBBLeaf: read with cmp, /Od 100% alike; NiOBBLeaf.cpp, its asserts
+0x8221F0 0x4578D0  # NiRawImageData::AllocateImage: read with cmp, /Od 100% alike; NiRawImageData_Win32.cpp, its asserts
+0x7D23C0 0x51F9A3  # D3DRenderState::ValidateRenderState: read with cmp, /Od 100% alike; D3DRenderState.cpp
+0x7D2940 0x520127  # D3DRenderState::SetModelTransform: read with cmp, /Od 100% alike; D3DRenderState.cpp
+0x819310 0x45E070  # NiTriIntersect::NiTriIntersect: read with cmp, /Od 100% alike; its place among its neighbours
+0x79E4C0 0x48A3D0  # NiForce::GetChainLength: read with cmp, /Od 100% alike; NiForce.cpp
+0x7F6700 0x43926E  # NiBillboardNode::RotateToCamera: read with cmp, /Od 100% alike; NiBillboardNode.cpp, its asserts
+0x825870 0x466C3E  # NiVisibilityMatrix::SortItems: read with cmp, /Od 74% alike, 86% with registers masked; NiVisibilityMatrix.cpp, its asserts
+0x8257F0 0x466AD0  # NiVisibilityMatrix::NiVisibilityMatrix: read with cmp, /Od 63% alike, 77% with registers masked; NiVisibilityMatrix.cpp, its asserts
+0x825A70 0x466FF2  # NiVisibilityMatrix::TraverseMatrix: read with cmp, /Od 97% alike, 98% with registers masked; NiVisibilityMatrix.cpp
+0x818F20 0x457290  # NiRTTI::NiRTTI: read with cmp, /Od 100% alike; NiRTTI.cpp, its asserts
+0x798EA0 0x480DA5  # NiAnimBlender::SequencesConnect: read with cmp, /Od 100% alike; NiAnimBlender.cpp
+0x799320 0x481443  # NiAnimBlender::CapturePose: read with cmp, /Od 100% alike; NiAnimBlender.cpp
+0x799410 0x48158B  # NiAnimBlender::UpdateBlend: read with cmp, /Od 100% alike; NiAnimBlender.cpp, its asserts
+0x7991E0 0x481294  # NiAnimBlender::SetBlendDestination: read with cmp, /Od 99% alike; NiAnimBlender.cpp, its asserts
+0x83A680 0x4DA1D0  # Reset: read with cmp, /Od 74% alike, 90% with registers masked; NiTSimpleMultArray.inl, its asserts
+0x795FB0 0x47CFB1  # NiLinPosKey::Interpolate: read with cmp, /Od 100% alike; NiLinPosKey.cpp
+0x821220 0x45AC71  # NiDynamicEffectState::ListInsertSorted: read with cmp, /Od 100% alike; NiDynamicEffectState.cpp, its asserts
+0x8212A0 0x45AD9A  # NiDynamicEffectState::ListRemove: read with cmp, /Od 100% alike; NiDynamicEffectState.cpp, its asserts
+0x78F380 0x47511D  # NiSource::NiSource: read with cmp, /Od 72% alike, 76% with registers masked; NiA3dSource.cpp
+0x82E210 0x4D5799  # NiBezierMesh::NiBezierMesh: read with cmp, /Od 100% alike; NiBezierMesh.cpp, its asserts
+0x850EC0 0x4F6D90  # Realloc: read with cmp, /Od 69% alike, 90% with registers masked; NiTSimpleMultArray.inl, its asserts
+0x850F70 0x4F6F30  # Realloc: read with cmp, /Od 67% alike, 89% with registers masked; NiTSimpleArray.inl, its asserts
+0x850FE0 0x4F7080  # Realloc: read with cmp, /Od 67% alike, 89% with registers masked; NiTSimpleArray.inl, its asserts
+0x850D50 0x4F6BE0  # Add: read with cmp, /Od 62% alike, 92% with registers masked; its place among its neighbours
+0x838CC0 0x4DA040  # Realloc: read with cmp, /Od 63% alike, 84% with registers masked; NiTSimpleArray.inl, its asserts
+0x825C30 0x467290  # NiBoxSortableItem::operatornew: read with cmp, /Od 100% alike; its place among its neighbours
+0x822300 0x45B230  # NiDrawableItem::operatornew: read with cmp, /Od 100% alike; its place among its neighbours
+0x7B6ED0 0x4A7E19  # NiBezierInterp: read with cmp, /Od 100% alike; its place among its neighbours
+0x7B6F20 0x4A7E65  # NiHermiteInterp: read with cmp, /Od 78% alike, 100% with registers masked; its place among its neighbours
+0x791070 0x47B07C  # NiRotKey::GenInterp: read with cmp, /Od 100% alike; NiRotKey.cpp, its asserts
+0x7914D0 0x47B67B  # NiPosKey::GenInterp: read with cmp, /Od 95% alike, 100% with registers masked; NiPosKey.cpp, its asserts
+0x79D4F0 0x487B52  # NiColorKey::GenInterp: read with cmp, /Od 57% alike, 97% with registers masked; NiColorKey.cpp, its asserts
+0x791B80 0x479225  # NiFloatKey::GenInterp: read with cmp, /Od 93% alike, 98% with registers masked; NiFloatKey.cpp, its asserts
+0x7B6F70 0x4A78B0  # NiVisKey::GenInterp: read with cmp, /Od 53% alike, 96% with registers masked; its place among its neighbours
+0x791660 0x47B862  # NiPosKey::CoordinateFrame: read with cmp, /Od 54% alike, 99% with registers masked; NiPosKey.cpp
+0x7F37A0 0x435C1E  # NiLight::NiLight: read with cmp, /Od 100% alike; NiLight.cpp
+0x824710 0x4652D0  # NiReadBMP: read with cmp, /Od 100% alike; NiBMPImageFile.cpp, its asserts
+0x7905E0 0x476A6F  # NiSource::LoadBinary: read with cmp, /Od 55% alike, 67% with registers masked; NiA3dSource.cpp
+0x790790 0x476C75  # NiSource::SaveBinary: read with cmp, /Od 66% alike, 72% with registers masked; NiA3dSource.cpp
+0x7908A0 0x476E21  # NiSource::IsEqual: read with cmp, /Od 45% alike, 70% with registers masked; NiA3dSource.cpp
+0x78FF80 0x476542  # NiSource::Update: read with cmp, /Od 58% alike, 72% with registers masked; NiA3dSource.cpp
+0x7911E0 0x47B286  # NiRotKey::Equal: read with cmp, /Od 54% alike, 56% with registers masked; NiRotKey.cpp
+0x791610 0x47B81B  # NiPosKey::Equal: read with cmp, /Od 92% alike, 100% with registers masked; NiPosKey.cpp
+0x7A7140 0x4947B2  # NiLinColorKey::Copy: read with cmp, /Od 89% alike, 97% with registers masked; its place among its neighbours
+0x7A7180 0x49482E  # NiLinColorKey::Interpolate: read with cmp, /Od 69% alike, 94% with registers masked; its place among its neighbours
+0x796260 0x47D301  # NiLinRotKey::Copy: read with cmp, /Od 100% alike; NiLinRotKey.cpp, its asserts
+0x7962C0 0x47D39D  # NiLinRotKey::Interpolate: read with cmp, /Od 100% alike; NiLinRotKey.cpp
+0x795F80 0x47CF15  # NiLinPosKey::Copy: read with cmp, /Od 100% alike; NiLinPosKey.cpp, its asserts
+0x796020 0x47D005  # NiLinPosKey::InterpolateD1: read with cmp, /Od 100% alike; NiLinPosKey.cpp
+0x7A7490 0x494B73  # NiLinFloatKey::Copy: read with cmp, /Od 100% alike; NiLinFloatKey.cpp, its asserts
+0x79D120 0x4876EC  # NiBezRotKey::Equal: read with cmp, /Od 55% alike; its place among its neighbours
+0x80E5E0 0x453A8E  # NiTriStripsData::NiTriStripsData: read with cmp, /Od 67% alike; NiTriStripsData.cpp, its asserts
+0x7C6490 0x5176B2  # NiDDImage::CreateDDImage: read with cmp, /Od 100% alike; NiDDImage.cpp
+0x86EC40 0x5555C4  # NiBinaryStream::GetLine: read with cmp, /Od 52% alike, 91% with registers masked; NiBinaryStream.cpp, its asserts
+0x8282C0 0x4697E5  # NiOBBNode::~NiOBBNode: read with cmp, /Od 100% alike; NiOBBNode.cpp, its asserts
+0x78D250 0x4709F5  # NiListener::CreateFromStream: read with cmp, /Od 100% alike; NiA3dListener.cpp, its asserts
+0x7904C0 0x4769A2  # NiSource::CreateFromStream: read with cmp, /Od 97% alike; NiA3dSource.cpp
+0x7D7B70 0x5317D0  # D3DTextureManager::NextFrame: read with cmp, /Od 85% alike, 100% with registers masked; D3DTextureManager.cpp
+0x79BE00 0x485DEC  # NiKeyType4FloatKey::FillDerivedValues: assert( false ), NiMorphKey.cpp line 22, in the class's order
+0x79BE50 0x485E39  # NiKeyType4FloatKey::Interpolate: assert( false ), NiMorphKey.cpp line 41, in the class's order
+0x79BE60 0x485E5E  # NiKeyType4FloatKey::Create: assert( false ), NiMorphKey.cpp line 52, in the class's order
+0x79C3F0 0x4866EC  # NiMorphKey::Interpolate: assert( false ), before InterpolateValues 0x486714 as in retail
+0x79D680 0x487D18  # NiColorKey::Create: assert( false ), after Equal 0x487CD1 as in retail
+0x7911C0 0x47B251  # NiRotKey::Interpolate: assert( false ), then the unit quaternion
+0x78D0F0 0x470884  # NiListener::GetListenerPosition: read with cmp; three component addresses, ZERO without a listener
+0x78D170 0x470977  # NiListener::GetListenerVelocity: read with cmp; as the position, the next interface method; `map` had paired the orientation's
+0x78D200 0x470902  # NiListener::GetListenerOrientation: read with cmp; two reference parameters, ret 8; `map` had paired the velocity's
+0x790200 0x476647  # NiSource::GetSourcePosition: read with cmp; as NiListener's, NiA3dSource.cpp
+0x790280 0x4766C5  # NiSource::GetSourceOrientation: read with cmp; two reference parameters, ret 8, NiA3dSource.cpp
+0x7902E0 0x47673A  # NiSource::GetSourceVelocity: read with cmp; as NiListener's, NiA3dSource.cpp

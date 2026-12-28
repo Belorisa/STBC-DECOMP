@@ -23,6 +23,9 @@
 
 #include "TGIEvent.h"
 #include "NiPoint2.h"
+// retail registers it before NiAccumulator, NiMain.h's first, in TGMouseEvent's
+// and TGInputModule's units (0x8D0C9C, 0x8D0A4C)
+#include "NiAVObject.h"
 
 class NiCamera;
 class NiPoint3;

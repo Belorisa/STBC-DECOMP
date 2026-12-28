@@ -47,9 +47,9 @@ public:
 	public:
 								LinkRecord() { rawLinkID = 0; external = true; sharedImage = 0; }
 
-		bool					external;		// the image names a file rather than linking raw pixels
+		unsigned char			external;		// a bool, saved as a byte: the image names a file rather than linking raw pixels
 		NiImage *				sharedImage;	// the stream's image of the same file, NULL for the first
-		unsigned int			rawLinkID;
+		NiRawImageData *		rawLinkID;
 	};
 
 	// registers the class's loader once; every unit that includes this
@@ -105,12 +105,19 @@ public:
 	// the serial number (Gamebryo lineage name, as NiPixelData's;
 	// AnimOnly.exe 0x5319E0, which D3DTextureManager.cpp calls)
 	unsigned int			GetRevisionID() const { return revisionID; }
+	// the pixels changed (name invented; AnimOnly.exe 0x513870, which
+	// NiD3DRender::EndPaint and DDFramebuffer::SwapBuffers call)
+	unsigned int			GetChangeCount() const { return changeCount; }	// (name invented; AnimOnly.exe 0x531A00)
+	unsigned int			IncChangeCount() { return ++changeCount; }
 	// whether any of the flag bits are set: bit 1 asks for mipmaps (name
 	// invented; AnimOnly.exe 0x518490, which CreateSurface and
 	// NiDDImage::CreateDDFromSource call with 2)
 	bool					TestFlags( unsigned int mask ) const { return ( flags & mask ) != 0; }
 	// sets flag bits (name invented; AnimOnly.exe 0x410B10)
 	void					AddFlags( unsigned int flags_ ) { flags |= flags_; }
+	// clears the flag bits (name invented; AnimOnly.exe 0x410AF0, which the
+	// constructor calls)
+	void					ResetFlags() { flags = 0; }
 
 	static const NiRTTI		rtti;
 
@@ -169,8 +176,9 @@ public:
 	static void				AddRendererToPreloadList( NiRender *renderer );
 	// (Gamebryo lineage name; UtopiaModule's ReleaseRenderer calls it)
 	static void				DeleteRendererFromPreloadList( NiRender *renderer );
-	// TODO identity: drops every renderer (0x7E1260), and walks them through
-	// preloadIter: from the first (0x7E12C0), the next or NULL (0x7E12D0)
+	// drops every renderer (0x7E1260), and walks them through preloadIter:
+	// from the first (0x7E12C0), the next or NULL (0x7E12D0) (DamageTool.exe's
+	// names)
 	static void				ClearPreloadList();
 	static void				BrowsePreloadList();
 	static NiRender *		NextPreloaded();

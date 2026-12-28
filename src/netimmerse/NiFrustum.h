@@ -14,6 +14,10 @@
 	{ -1, 1, 1, -1, 0.1, 1 } to the renderer's slot 41. The member names
 	follow the viewer string's letters.
 
+	It has no constructor: AnimOnly.exe's debug NiCamera constructor (0x42571E)
+	calls none for its member, and retail has no initialiser for the game's
+	static one (0x97EFE8).
+
 ===============================================================================
 */
 
@@ -22,12 +26,6 @@
 
 class NiFrustum {
 public:
-							NiFrustum() {}
-							NiFrustum( float left_, float right_, float top_, float bottom_, float near_, float far_ ) {
-								left = left_; right = right_; top = top_; bottom = bottom_;
-								nearDistance = near_; farDistance = far_;
-							}
-
 	// name and accessor invented; CameraMode::KeepClearOfObjects' inline budget shows a call here
 	float					GetNearDistance() const { return nearDistance; }
 

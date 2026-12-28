@@ -3,12 +3,10 @@
 #include "NiRTLib.h"
 #include "NiColorKey.h"
 #include "NiStream.h"
-#include "NiBezRotKey.h"
-#include "NiRotKey.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x0079d6f0 _$E68
-// FUNCTION: STBC 0x0079d710 _$E67
+// FUNCTION: STBC 0x0079d6f0 _$E65
+// FUNCTION: STBC 0x0079d710 _$E64
 // FUNCTION: STBC 0x0079d720 _$E17
 // FUNCTION: STBC 0x0079d730 _$E14
 // FUNCTION: STBC 0x0079d740 _$E16
@@ -64,27 +62,27 @@ went back before it.
 */
 // FUNCTION: STBC 0x79D4F0
 NiColorA NiColorKey::GenInterp( float time, NiColorKey **keys, KeyType keyType, unsigned int numKeys, unsigned int &lastIndex ) {
-	if ( keys[0]->time >= time ) {
+	if ( keys[0]->GetTime() >= time ) {
 		lastIndex = 0;
-		return keys[0]->color;
+		return keys[0]->GetColor();
 	}
 
 	unsigned int last = numKeys - 1;
-	if ( keys[last]->time <= time ) {
+	if ( keys[last]->GetTime() <= time ) {
 		lastIndex = last;
-		return keys[last]->color;
+		return keys[last]->GetColor();
 	}
 
-	float lastTime = keys[lastIndex]->time;
+	float lastTime = keys[lastIndex]->GetTime();
 	if ( time < lastTime ) {
 		lastIndex = 0;
-		lastTime = keys[0]->time;
+		lastTime = keys[0]->GetTime();
 	}
 
 	unsigned int next;
 	float nextTime;
 	for ( next = lastIndex + 1; next <= last; next++ ) {
-		nextTime = keys[next]->time;
+		nextTime = keys[next]->GetTime();
 		if ( time < nextTime ) {
 			break;
 		}
@@ -93,7 +91,8 @@ NiColorA NiColorKey::GenInterp( float time, NiColorKey **keys, KeyType keyType, 
 	}
 
 	float t = ( time - lastTime ) / ( nextTime - lastTime );
-	InterpFunction interp = interpFunctions[keyType];
+	InterpFunction interp = GetInterpFunction( keyType );
+	assert( interp );
 	return interp( t, keys[lastIndex], keys[next] );
 }
 
@@ -114,6 +113,7 @@ NiColorKey::Create
 */
 // FUNCTION: STBC 0x79D680
 NiColorKey *NiColorKey::Create( NiStream &stream ) {
+	assert( false );
 	return 0;
 }
 

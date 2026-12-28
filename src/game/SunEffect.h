@@ -23,7 +23,7 @@ public:
 	// outerRadius (parameter names invented)
 	static NiAVObject *	Create( char *baseTexture, char *flareTexture, float outerRadius, float radius );
 
-	// TODO identity: a unit sphere of the texture, rings * 8 by rings * 16
+	// A unit sphere of the texture, rings * 8 by rings * 16
 	// vertices, the texture tiled uTile by vTile; a TGFuzzyTriShape with
 	// white vertex colours when fuzzy, a lit NiTriShape otherwise (0x4F06D0;
 	// only Create calls it: the class, name and parameters are invented)

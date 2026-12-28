@@ -4,42 +4,33 @@
 #include <assert.h>
 #include "NiLight.h"
 #include "NiStream.h"
-#include "NiCamera.h"
-#include "NiGeometry.h"
-#include "NiGeometryData.h"
 #include "NiNode.h"
 #include "renderer/NiRender.h"
-#include "NiScreenPolygon.h"
-#include "NiSkinController.h"
-#include "NiTriBasedGeom.h"
-#include "NiTriBasedGeomData.h"
-#include "NiTriShape.h"
-#include "NiTriShapeData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f3d30 _$E41
-// FUNCTION: STBC 0x007f3d40 _$E45
-// FUNCTION: STBC 0x007f3d50 _$E49
-// FUNCTION: STBC 0x007f3d60 _$E53
-// FUNCTION: STBC 0x007f3d70 _$E57
-// FUNCTION: STBC 0x007f3d80 _$E79
-// FUNCTION: STBC 0x007f3d90 _$E84
-// FUNCTION: STBC 0x007f3dd0 _$E88
-// FUNCTION: STBC 0x007f3de0 _$E199
-// FUNCTION: STBC 0x007f3df0 _$E92
-// FUNCTION: STBC 0x007f3e00 _$E99
-// FUNCTION: STBC 0x007f3e10 _$E112
-// FUNCTION: STBC 0x007f3e20 _$E195
+// FUNCTION: STBC 0x007f3d30 _$E57
+// FUNCTION: STBC 0x007f3d40 _$E61
+// FUNCTION: STBC 0x007f3d50 _$E65
+// FUNCTION: STBC 0x007f3d60 _$E69
+// FUNCTION: STBC 0x007f3d70 _$E73
+// FUNCTION: STBC 0x007f3d80 _$E95
+// FUNCTION: STBC 0x007f3d90 _$E100
+// FUNCTION: STBC 0x007f3dd0 _$E104
+// FUNCTION: STBC 0x007f3de0 _$E108
+// FUNCTION: STBC 0x007f3df0 _$E112
+// FUNCTION: STBC 0x007f3e00 _$E119
+// FUNCTION: STBC 0x007f3e10 _$E132
+// FUNCTION: STBC 0x007f3e20 _$E139
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f3d10 _$E260
+// FUNCTION: STBC 0x007f3d10 _$E152
 // FUNCTION: STBC 0x007f3cb0 _$E17
 // FUNCTION: STBC 0x007f3cd0 _$E15
 // FUNCTION: STBC 0x007f3ce0 _$E23
 // FUNCTION: STBC 0x007f3d00 _$E21
 
-// FUNCTION: STBC 0x007f3610 _$E253
-// FUNCTION: STBC 0x007f3630 _$E250
+// FUNCTION: STBC 0x007f3610 _$E145
+// FUNCTION: STBC 0x007f3630 _$E142
 // DATA: STBC 0x9A1BF8 ?rtti@NiLight@@2VNiRTTI@@B
 const NiRTTI NiLight::rtti( "NiLight", &NiDynamicEffect::rtti );
 
@@ -61,10 +52,16 @@ A light has no extent: its world bound keeps a zero radius.
 // FUNCTION: STBC 0x7F37A0
 NiLight::NiLight() {
 	dimmer = 1.0f;
-	ambient = NiColor( 1.0f, 1.0f, 1.0f );
-	diffuse = NiColor( 1.0f, 1.0f, 1.0f );
-	specular = NiColor( 1.0f, 1.0f, 1.0f );
-	worldBound.radius = 0.0f;
+	ambient.r = 1.0f;
+	ambient.g = 1.0f;
+	ambient.b = 1.0f;
+	diffuse.r = 1.0f;
+	diffuse.g = 1.0f;
+	diffuse.b = 1.0f;
+	specular.r = 1.0f;
+	specular.g = 1.0f;
+	specular.b = 1.0f;
+	worldBound.SetRadius( 0.0f );
 }
 
 /*

@@ -3,28 +3,24 @@
 #include "NiRTLib.h"
 #include "NiCorrectionProperty.h"
 #include "NiStream.h"
-#include "NiAVObject.h"
-#include "NiCollisionSwitch.h"
-#include "NiDynamicEffect.h"
-#include "NiNode.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f9ab0 _$E117
+// FUNCTION: STBC 0x007f9ab0 _$E98
 // FUNCTION: STBC 0x007f9ad0 _$E17
 // FUNCTION: STBC 0x007f9af0 _$E15
 // FUNCTION: STBC 0x007f9b00 _$E23
 // FUNCTION: STBC 0x007f9b20 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f9b30 _$E37
-// FUNCTION: STBC 0x007f9b40 _$E41
-// FUNCTION: STBC 0x007f9b50 _$E45
-// FUNCTION: STBC 0x007f9b60 _$E49
-// FUNCTION: STBC 0x007f9b70 _$E53
-// FUNCTION: STBC 0x007f9bc0 _$E58
+// FUNCTION: STBC 0x007f9b30 _$E53
+// FUNCTION: STBC 0x007f9b40 _$E57
+// FUNCTION: STBC 0x007f9b50 _$E61
+// FUNCTION: STBC 0x007f9b60 _$E65
+// FUNCTION: STBC 0x007f9b70 _$E69
+// FUNCTION: STBC 0x007f9bc0 _$E74
 
-// FUNCTION: STBC 0x007f9470 _$E99
-// FUNCTION: STBC 0x007f9490 _$E96
+// FUNCTION: STBC 0x007f9470 _$E80
+// FUNCTION: STBC 0x007f9490 _$E77
 // DATA: STBC 0x9A1ED0 ?rtti@NiCorrectionProperty@@2VNiRTTI@@B
 const NiRTTI NiCorrectionProperty::rtti( "NiCorrectionProperty", &NiProperty::rtti );
 
@@ -36,8 +32,8 @@ NiCorrectionProperty::RegisterLoader
 // FUNCTION: STBC 0x7F94B0 ?RegisterLoader@NiCorrectionProperty@@SAHXZ
 NiImplementRegister( NiCorrectionProperty )
 
-// FUNCTION: STBC 0x007f9600 _$E105
-// FUNCTION: STBC 0x007f9620 _$E102
+// FUNCTION: STBC 0x007f9600 _$E86
+// FUNCTION: STBC 0x007f9620 _$E83
 // DATA: STBC 0x9A1EEC
 NiPointer<NiCorrectionProperty> NiCorrectionProperty::defaultProperty;
 
@@ -58,8 +54,8 @@ public:
 	~_NiCorrectionPropertyInit() { NiCorrectionProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x007f9660 _$E110
-// FUNCTION: STBC 0x007f9720 _$E108
+// FUNCTION: STBC 0x007f9660 _$E91
+// FUNCTION: STBC 0x007f9720 _$E89
 // DATA: STBC 0x9A1ED8
 static _NiCorrectionPropertyInit init;
 

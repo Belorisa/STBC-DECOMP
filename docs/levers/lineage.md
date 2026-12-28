@@ -170,6 +170,23 @@ how entries are written.
   copy gives each its own slot, release shares one (retail's frame holds only the larger). The debug copy's `shr` on a
   widened byte channel is an `(unsigned int)` cast, the constant `0xFF` included, and its rows are `bits + pitch * y`,
   not a stepped row pointer (NiRawImageData::ConvertToFormattedData, from AnimOnly 0x40BC86).
+- **An exact engine function can still have the wrong statements: compare it at /Od.** `sdkdebug.py od` lists the pairs that differ,
+  `cmp` shows where. Of the rows read, two thirds and more had a real difference, and nearly all of those stayed exact in the debug
+  copy's text at the first try: an early return for a nest, an accessor for a member, a helper written out by hand
+  (NiDDImage::WriteFormattedData calls GetNextMipmapLevel), NiSqrt for `(float)sqrt`, `weight * v` for `v * weight`, a case order,
+  a missing assert, an invented helper the original doesn't have. Not a difference: /GZ's frame fill, the Processor Pack's float compares, an
+  assert's line. AnimOnly is of April 2001: where retail's bytes refuse its text (NiD3DRender::SetCameraData's far plane product,
+  NiParticleBomb::Apply's clamp), retail's stays, with a comment.
+- **Check the pair before the difference when a class's vtable grew.** The map pairs virtuals slot by slot. Retail's NiD3DRender has three
+  virtuals the debug build lacks, so 36 of its functions sat beside a neighbour, at 1 to 60% alike. A run of low ratios in one class is
+  the sign; the right copy shows at once in `sdkdebug.py search`. A pair in `config/sdkdebug_pairs.txt` holds against the slot order.
+- **100% alike doesn't check the callees: `sdkdebug.py calls` does.** A linked image gives an address one name and a function one
+  address, so our two names at one debug address, or our one name at two, is a wrong callee, a wrong template type or a wrong pair. One
+  caller against many in a body that isn't fully alike is usually the alignment.
+- **A stream template's debug copies give the types of what it reads.** /Od has one copy of NiStreamLoadBinary per type: the saved links that
+  all read as `unsigned int` go through some twenty copies, one per pointer type (0x418920 `NiNode *`, 0x4171C0 `NiProperty *`, 0x446AD0
+  `NiImage *`). Read a copy's callers together: the one type that fits them all is the member's (NiCamera's, NiDynamicEffect's
+  and the controllers' link records). DamageTool's symbols name the arrays (`NiTArray<NiProperty *>`), and retail's separate array vtables agree.
 - **Write the debug copy's statements first, then read the release diff.** `sdkdebug.py cmp <retail> --debug <addr>`
   with the copy's listing beside it (callees and constants read from AnimOnly) closed release walls that looked like
   register, x87 or loop residue, because a statement the release bytes can't see moves the inline costs and the
@@ -189,7 +206,7 @@ how entries are written.
   retail caller with a non-constant scale shows that test, so the callers' own copies of it are ours, not the original's.
 - **A statement in the debug copy that retail's bytes contradict is another revision; one they are silent on is the
   original's.** When the debug copy has statements retail lacks and adding them changes the release bytes (NiBox::
-  CreateFromData's fabs and covariance difference, NiD3DRender::SetCurrentFramebuffer without the restore, both *(open)*),
+  CreateFromData's fabs and covariance difference, NiD3DRender::SetCurrentFramebuffer without the restore),
   the copy is another revision there: compare the release call set before adopting one. A redundant statement the
   debug copy proves and the release build drops without a byte of difference stays, with its `// BUG: redundant:`
   note naming the debug copy as its instruction (user's ruling: NiBezierCylinder::RefineStrip's second `split =
@@ -203,8 +220,8 @@ how entries are written.
   IsEqual in one condition, as AnimOnly 0x4462FE has it, keeps its own bytes but expands into NiMultiTextureProperty::
   IsEqual (0x802ED0), which retail calls it from: compare the callers' call sets (`build -s`) before keeping a
   matched function's debug spelling. Likewise a lineage inline added to a shared header for one call
-  (NiAVObject::DetachAllProperties, AnimOnly 0x417890) can flip a declaration-count function elsewhere
-  (AILogScope::Report, 0x474FD0).
+  (NiAVObject::DetachAllProperties, AnimOnly 0x417890) can flip a declaration-count function elsewhere: walls.md, "Header
+  changes that each cost".
 - **Header inlines have debug copies too: check the ones `od` doesn't find.** /Od emits every inline out of line, so a
   header helper whose COMDAT copy in `build/sdkdebug/od/` has no byte-identical body in AnimOnly (`od.json`'s `found`)
   either differs in statements, carries an assert ours leaves out, or reads a member at another offset; rank it with

@@ -118,18 +118,20 @@ public:
 	static void		Log( const char *text );				// invented name
 
 	// Saved games: an object of the given type from its registered creator,
-	// and an object read back from a stream with its ID moved by idOffset.
+	// and an object read back from a stream with its ID moved by idOffset (SWON's
+	// name: Tesla_pt.exe 0xD47F51 reports "TGObject::UnSerializeObject:
+	// pObject->UnSerialize returned an error value.").
 	static TGObject *	CreateObject( int type, long id );			// invented name
 	// Files the creator of a type for CreateObject (invented name).
 	static void		RegisterCreator( int type, TGObjectCreator creator ) { creators.SetAt( type, creator ); }
-	static TGObject *	LoadObject( TGStream *stream, long idOffset );	// invented name
+	static TGObject *	UnSerializeObject( TGStream *stream, long idOffset );
 	static bool		FixUpObject( TGObject *object );				// invented name
 	static bool		FixUpLoadedObjects( void );						// invented name
 	static bool		AddFixUpCallback( bool ( *function )( void *, void * ), void *argument1, void *argument2 );	// invented name
 
 	// Every live object, by ID.
 	static NiTMap<long, TGObject *> *	objectTable;
-	// The objects LoadObject read, waiting for the fix-up pass.
+	// The objects UnSerializeObject read, waiting for the fix-up pass.
 	static NiTList<TGObject *>	pendingObjects;					// invented name
 	// The calls AddFixUpCallback queued for the end of the load.
 	static NiTList<TGFixUpCallback *>	fixUpCallbacks;			// invented name
@@ -148,8 +150,8 @@ protected:
 ================
 TGObject::IsTypeOf
 
-Derived classes inline it into their own IsTypeOf. The out-of-line copy is
-folded by the linker with an identical body at 0x518AB0.
+Derived classes inline it into their own IsTypeOf. Several units emit an
+out-of-line copy, of which the linker kept one.
 ================
 */
 // FUNCTION: STBC 0x00518ab0

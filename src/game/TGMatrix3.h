@@ -18,7 +18,7 @@
 #include "TGPoint3.h"
 
 // The SWIG interface derives TGMatrix3 from NiMatrix3. Its methods are its
-// own (0x459670..), not NiMatrix3's (0x813420..).
+// own, not NiMatrix3's.
 class TGMatrix3 : public NiMatrix3 {
 public:
 			TGMatrix3( void ) {}
@@ -36,12 +36,12 @@ public:
 
 	void	MakeZero( void );
 	void	MakeIdentity( void );
-	void	MakeDiagonal( float, float, float );
-	void	MakeXRotation( float );
-	void	MakeYRotation( float );
-	void	MakeZRotation( float );
+	void	MakeDiagonal( float d0, float d1, float d2 );
+	void	MakeXRotation( float angle );
+	void	MakeYRotation( float angle );
+	void	MakeZRotation( float angle );
 	void	MakeRotation( float angle, float x, float y, float z );
-	void	MakeRotation( float, TGPoint3 * );
+	void	MakeRotation( float angle, TGPoint3 *axis );
 	int		operator==( const TGMatrix3 &matrix ) const;
 	TGMatrix3	operator+( const TGMatrix3 &mat ) const;
 	TGMatrix3	operator-( const TGMatrix3 &mat ) const;
@@ -61,23 +61,23 @@ public:
 	TGMatrix3	MultMatrixLeft( const TGMatrix3 &matrix ) const { return matrix * *this; }
 	TGMatrix3 &	operator=( const TGMatrix3 &matrix );
 	void	Set( TGMatrix3 *matrix ) { *this = *matrix; }
-	void	ExtractAngleAndAxis( float *, float *, float *, float * );
-	bool	ToEulerAnglesXYZ( float *, float *, float * );
-	bool	ToEulerAnglesXZY( float *, float *, float * );
-	bool	ToEulerAnglesYXZ( float *, float *, float * );
-	bool	ToEulerAnglesYZX( float *, float *, float * );
-	bool	ToEulerAnglesZXY( float *, float *, float * );
-	bool	ToEulerAnglesZYX( float *, float *, float * );
-	void	FromEulerAnglesXYZ( float, float, float );
-	void	FromEulerAnglesXZY( float, float, float );
-	void	FromEulerAnglesYXZ( float, float, float );
-	void	FromEulerAnglesYZX( float, float, float );
-	void	FromEulerAnglesZXY( float, float, float );
-	void	FromEulerAnglesZYX( float, float, float );
+	void	ExtractAngleAndAxis( float *angle, float *x, float *y, float *z );
+	bool	ToEulerAnglesXYZ( float *xAngle, float *yAngle, float *zAngle );
+	bool	ToEulerAnglesXZY( float *xAngle, float *zAngle, float *yAngle );
+	bool	ToEulerAnglesYXZ( float *yAngle, float *xAngle, float *zAngle );
+	bool	ToEulerAnglesYZX( float *yAngle, float *zAngle, float *xAngle );
+	bool	ToEulerAnglesZXY( float *zAngle, float *xAngle, float *yAngle );
+	bool	ToEulerAnglesZYX( float *zAngle, float *yAngle, float *xAngle );
+	void	FromEulerAnglesXYZ( float xAngle, float yAngle, float zAngle );
+	void	FromEulerAnglesXZY( float xAngle, float zAngle, float yAngle );
+	void	FromEulerAnglesYXZ( float yAngle, float xAngle, float zAngle );
+	void	FromEulerAnglesYZX( float yAngle, float zAngle, float xAngle );
+	void	FromEulerAnglesZXY( float zAngle, float xAngle, float yAngle );
+	void	FromEulerAnglesZYX( float zAngle, float yAngle, float xAngle );
 	bool	Reorthogonalize( void );
-	static void	TransformVertices( TGMatrix3 *, TGPoint3 *, int, TGPoint3 *, TGPoint3 * );
-	static void	TransformNormals( TGMatrix3 *, int, TGPoint3 *, TGPoint3 * );
-	static void	TransformVerticesAndNormals( TGMatrix3 *, TGPoint3 *, int, TGPoint3 *, TGPoint3 *, TGPoint3 *, TGPoint3 * );
+	static void	TransformVertices( TGMatrix3 *rot, TGPoint3 *trans, unsigned int count, TGPoint3 *in, TGPoint3 *out );
+	static void	TransformNormals( TGMatrix3 *rot, unsigned int count, TGPoint3 *in, TGPoint3 *out );
+	static void	TransformVerticesAndNormals( TGMatrix3 *rot, TGPoint3 *trans, unsigned int count, TGPoint3 *inVertices, TGPoint3 *outVertices, TGPoint3 *inNormals, TGPoint3 *outNormals );
 	TGMatrix3	Congruence( const TGMatrix3 &mat ) const;
 	void	EigenSolveSymmetric( float *eigenvalues, TGPoint3 *eigenvectors );
 

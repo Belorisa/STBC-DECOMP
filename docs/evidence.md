@@ -90,7 +90,8 @@ Read this before naming a class, member or function, claiming an identity, or ad
   TGEventHandlerObject, TGEventHandlerTable, TGEventManager, TGTimerManager, TGString, TGStream, TGBufferStream,
   TGLocalizationDatabase, TGSoundManager, TGUIObject, TGButton, TGIcon, TGParagraph, TGApplication, ...), and it
   names 39 of our 175 TG classes. VC7.0 code: no byte comparison; evidence for the framework's names, members, file
-  names and assert-visible statements, never for a spelling the bytes decide. Read like the demo: never run, copied
+  names and assert-visible statements, and for the statement shape of the templates and inlines it shares with ours (docs/rulings.md, 2026-12-27);
+  where retail's bytes decide a spelling, they win. Read like the demo: never run, copied
   or committed.
 - **The BC SDK's debug NetImmerse** (`C:/Recomp/bcsdk-1.1/Tools/AnimOnly/AnimOnly.exe`, VC6 linker, April 2001;
   `tools/sdkdebug.py`): the SDK's animation viewer, linked against a DEBUG build of "NetImmerse Version 3.1" from
@@ -166,7 +167,7 @@ Read this before naming a class, member or function, claiming an identity, or ad
   NiDirect3D and NiSurface at "NetImmerse Version 3.1"; its data are NIFs of 3.0, 3.03 and 3.1, like the game's. No
   engine symbols, asserts or paths (its own code names `P:\Common\...` files). Unlike Camelot's, its engine code is
   built like retail's (inline SEH prologues): about 6,600 functions pair and 5,400 are identical when masked, among
-  them open functions of ours (NiBezierTriangle::Refine, NiBezierRectangle::Refine, NiBezierCylinder::RefineStrip,
+  them functions that were long open here (NiBezierTriangle::Refine, NiBezierRectangle::Refine, NiBezierCylinder::RefineStrip,
   NiRawImageData::GetViewerStrings, NiGeometryData::GetViewerStrings, NiReadTGA, ProcessRLERow). A function identical
   there is the stock engine's own compile, untouched by Totally Games: its shape comes from the engine's source and
   build, not from anything the game added, and the sibling gives no second set of inputs for it (as the exporter).

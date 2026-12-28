@@ -120,15 +120,14 @@ once the queued ones have run.
 // FUNCTION: STBC 0x0050ef90
 void OptionsWindow::QuitHandler( TGIntEvent *event ) {
 	TopWindow *topWindow = TopWindow::GetTopWindow();
-	MainWindow *dialog = topWindow->FindMainWindow( MWT_MODAL_DIALOG );
+	ModalDialogWindow *dialog = (ModalDialogWindow *)topWindow->FindMainWindow( MWT_MODAL_DIALOG );
 	if ( !( IsWindowActive() && IsCompletelyVisible() ) && dialog != NULL && !dialog->IsWindowActive() ) {
 		CallNextHandler( event );
 		return;
 	}
 	if ( event->GetInt() == 0 && ( !g_kConfigMapping.HasValue( "Annoyances", "Quit Game Confirmation" ) || g_kConfigMapping.GetIntValue( "Annoyances", "Quit Game Confirmation" ) != 0 ) ) {
-		// MATCH-PENDING: R17, exact only with the modal dialog named in a local, as the other callers name it: only the registers show it here
-		ModalDialogWindow *quitDialog = (ModalDialogWindow *)topWindow->FindMainWindow( MWT_MODAL_DIALOG );
-		quitDialog->RunQuitDialog();
+		dialog = (ModalDialogWindow *)topWindow->FindMainWindow( MWT_MODAL_DIALOG );
+		dialog->RunQuitDialog();
 	} else if ( g_kEventManager.GetNumQueuedEvents() == 0 ) {
 		NiApplication::application->QuitApplication();
 	} else {

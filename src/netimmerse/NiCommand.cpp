@@ -47,9 +47,6 @@ NiCommand::NiCommand
 Splits a copy of the command line into arguments at spaces and tabs; a
 double quote starts an argument that runs to the next quote. The program
 name is not on the command line: argument 0 is the copy itself.
-
-Bug: an empty command line leaves the copy and the match flags unset,
-and the destructor frees them.
 ================
 */
 // FUNCTION: STBC 0x7B8E00 ??0NiCommand@@QAE@PAD@Z
@@ -64,6 +61,7 @@ NiCommand::NiCommand( char *commandLine_ ) {
 	quantity = 0;
 	arguments = 0;
 	if ( commandLine_ == 0 || strlen( commandLine_ ) == 0 ) {
+		// BUG: leaves the copy and the match flags unset, and the destructor frees them
 		return;
 	}
 
@@ -400,7 +398,7 @@ int NiCommand::Double( char *option, double &value ) {
 ================
 NiCommand::String
 
-Copies the argument after "-option" into value, which must be largeLimit
+Copies the argument after "-option" into value, which must be large
 enough.
 ================
 */
@@ -437,7 +435,7 @@ int NiCommand::String( char *option, char *value ) {
 NiCommand::Filename
 
 Copies the first unmatched argument that is not an option into name,
-which must be largeLimit enough.
+which must be large enough.
 ================
 */
 // FUNCTION: STBC 0x7B9770

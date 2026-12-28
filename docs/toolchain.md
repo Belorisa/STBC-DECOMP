@@ -102,7 +102,11 @@ the cache entry's timestamp and size isn't copied again.
     and section order; Nebula, PhaserProperty, PositionOrientationProperty, ViewScreenNode, PhaserGraphic,
     TractorBeamGraphic and ShieldPatchParticles (AtmosphereShockWave's EH state 3 inside the inlined
     NiVertexColorProperty constructor, SetBit judged possibly throwing; 35 -> 36, nothing lost) by retail's EH states and
-    matches; TGModelPropertySet by matches, 15 -> 16 of 16, and section order, 14 -> 15; a doubt kept open, `docs/rulings.md`): build the module with VC6's automatic precompiled header, `/YX`, as the Developer Studio projects of the
+    matches; TGModelPropertySet by matches, 15 -> 16 of 16, and section order, 14 -> 15; VisibleDamageBuilder by
+    SubdivideTri, exact and pending, whose frame is retail's 0x154 only when NiPoint3's constructor (0x414540) is compiled
+    after it, and by the initialisers' order, 46 -> 48 of 60, the functions' unchanged at 54 of 63; NiBinaryVoxelData by
+    CreateEdgeLines, 78 -> 79 of 81, exact with its source unchanged, and by the initialisers' order, 34 -> 38 of 52, the
+    functions' unchanged at 60 of 63; a doubt kept open, `docs/rulings.md`): build the module with VC6's automatic precompiled header, `/YX`, as the Developer Studio projects of the
     time did. It is on because retail's `_$E` stub and inline-copy placement fits it (an explicit `/Yu` contradicts
     it): over the whole tree it gains MetaVolumePolygonizer::CreateUnknown138, ViewScreenNode::SetOffTexture,
     PositionOrientationProperty::UpdateAxisLines, NiBezierRectangle3::Unknown84ACF0 and NiFile::NiFile, and loses
@@ -747,7 +751,8 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   after the tables starts a function the start scan missed), ours at the lowest place the function's own
   relocations point forward to; `od`'s instruction compare checks the tables apart. A constant read from read-only
   data shows its value (`fdiv dword ptr [=90.0]`; the comparison still reads it as an address), and `cmp` lists the
-  lines it reads alike whose constants differ. `od` sets each differing pair's two ratios in `od.json` (`differs`) and counts the pairs identical
+  lines it reads alike whose constants differ, and the jumps it reads alike that go to different places (targets are
+  blanked in the ratio, so a block inside an `if` and one after it read 100% alike). `od` sets each differing pair's two ratios in `od.json` (`differs`) and counts the pairs identical
   but for frame slots. `search` compiles one of our functions at /Od (every variant) and ranks every debug function
   of `--file` (a regex over the object runs' files), `--range LO HI` or the whole image against it, printing the best
   `--top` with both ratios, their file, whether that is a file of our unit's pairs, and any pair the debug function
@@ -758,8 +763,11 @@ The options and procedures behind `AGENTS.md`'s adapter table.
   `build/sdkdebug/search_pairs.txt`: the clear hits (95% alike masked or more, 5 points ahead of the next, a debug
   function no pair or other hit holds) and the unpaired functions whose /Od body `od` found at one address only. A hit
   read with `cmp <retail> --debug <addr>` and confirmed goes in `config/sdkdebug_pairs.txt` (`0x<retail> 0x<debug>
-  # evidence`); `map` adds those pairs after its own rounds and runs calls and order again from them, listing any its
-  own pairs contradict (`map --pairs F` tries another file, with `--json` to keep `map.json`). `find` compiles a scratch file under `--flags` and looks for its functions (`#line N` before an assert
+  # evidence`); `map` takes those pairs before its own rounds, so they hold against a slot order or a string it would
+  pair otherwise, and lists a line that contradicts an earlier one (`map --pairs F` tries another file, with `--json` to keep `map.json`). `calls [--least R] [--top N]` checks what `cmp` and `od` can't: they read any two calls alike, so our `fabsf` where the original calls
+  NiAbs shows as 100%. It aligns every paired function (the last `od`'s objects) and lists the debug functions our calls name in two
+  ways and our functions called at two debug addresses: one side of each is a wrong callee, a wrong template type or a wrong pair.
+  `find` compiles a scratch file under `--flags` and looks for its functions (`#line N` before an assert
   gives the original's line operand); a function with no byte hit is looked up frame-masked, and one identical but
   for frame slots is listed with its addresses. `rtti` reads a `/GR` build's class hierarchy descriptors (`--exe` DamageTool.exe or
   ModelPropertyEditor_s.exe) against our classes. A `/Od` body pins what release bytes can't: the order of
@@ -935,7 +943,7 @@ The options and procedures behind `AGENTS.md`'s adapter table.
     first line names the mode, its reason and the counts cut;
   - *witnesses* (`tools/permute_witness.py <addr> variant.cpp ...` alone) for every exact candidate: a NetImmerse
     function with an AnimOnly pair is compiled at /Od, base and candidate, and a candidate that reads AnimOnly's copy
-    worse than the base (`sdkdebug cmp`'s masked ratio) is refuted; a sibling build (demo, 1.0, DamageTool, MPE) whose
+    worse than the base (`sdkdebug cmp`'s masked ratio, then the jumps that go elsewhere) is refuted; a sibling build (demo, 1.0, DamageTool, MPE) whose
     paired copy is the base's code and not retail's refutes it too (that build compiled the base's spelling into ours'
     code: the difference is outside the text). Refuted candidates are printed and the search goes on. The first check
     after a `build` or `match` re-pairs the siblings (`sibling.py` caches against build/report.json): minutes, once;

@@ -67,6 +67,8 @@ public:
 
 							NiPointLight() { constantAttenuation = 0.0f; linearAttenuation = 1.0f; quadraticAttenuation = 0.0f; }
 
+	// (Gamebryo lineage name; AnimOnly.exe 0x523610)
+	const NiPoint3 &		GetWorldLocation() const { return worldTranslate; }
 	float					GetConstantAttenuation() const { return constantAttenuation; }
 	float					GetLinearAttenuation() const { return linearAttenuation; }
 	float					GetQuadraticAttenuation() const { return quadraticAttenuation; }

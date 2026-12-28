@@ -120,7 +120,7 @@ protected:
 	static ReticleManagerWindow *	reticleManagerWindow;	// set by the constructor; invented name
 	static TGEventHandlerTable	classHandlers;		// invented name
 
-	int				unknown4C;				// 0x4C
+	int				unknown4C;				// 0x4C nothing reads or writes it
 	NiPointer<NiCamera>	savedCamera;		// 0x50 the icon manager's camera while zoomed (invented name)
 	float			savedScreenWidth;		// 0x54 the icon manager's while zoomed (invented name)
 	float			savedScreenHeight;		// 0x58

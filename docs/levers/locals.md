@@ -8,12 +8,18 @@ reported as `register` starts here or in x87.md; the order to check things in is
 
 ### Locals and evaluation order: named locals and call order
 
+- **A one-use local can give way to a variable that is there,** where its name fits the value: a second lookup assigned back
+  (`dialog = ...FindMainWindow( ... );`: OptionsWindow::QuitHandler), an object held in the variable before its cast
+  (STTargetMenu::RestorePersistentTarget), the next size in the size variable that is free (BinaryVoxelizer::Finalize).
+- **`mov [p], r32; mov r8, r8'` and a store of r8' means the source reads `*p` again** after storing it (TGMessage::BreakUpMessage,
+  0x6B88D0). `c2trace --temps` shows the byte's own pick. When a card calls a right form worse, look for a second residue first.
+
 - **An argument loaded into a callee-saved register before another argument's call and pushed after it** was a named local, and so was
-  the call's result (SetClass::Serialize *(open)*, 0x414A49 and 0x414A51). The effect can be the place of a far block.
+  the call's result (SetClass::Serialize, 0x414A49 and 0x414A51). The effect can be the place of a far block.
 - **A load from a slot the function never writes, or from a parameter's home, can be an uninitialised local:** drop our initialiser and
   look for the arm that sets it (MultiplayerWindow::StartGameHandler, 0x504A9C; ImageManagerClass::FindDetailPath).
 - **The last push of a constructor call is its first parameter:** read which of two equal lookups is which from the pushes
-  (TacWeaponsCtrl::CreateTorpedoesPane *(open)*, 0x54842D and 0x548431).
+  (TacWeaponsCtrl::CreateTorpedoesPane, 0x54842D and 0x548431).
 
 - **A value cleared between a call and the test of its result (`call; xor ebp, ebp; test al, al`) is a hit test kept in a
   bool local** with the clear as its own statement before the `if`: `bool intersects = Test( ... ); Record *record =
@@ -59,7 +65,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
   float local before its `new NiRotKey`); a table load scheduled before a CRT call
   (GetDetailTexturePath); a lookup scheduled before the error code's load (TGNetwork::SendTGMessage); a function-pointer
   table entry read into a local before the allocation call gives retail's `mov ebp,[table]` (TGAnimTrack::CopyFrom); a
-  member read retail does before the lookups (the current ammo type in TacWeaponsCtrl::CreateTorpedoesPane *(open)*); a
+  member read retail does before the lookups (the current ammo type in TacWeaponsCtrl::CreateTorpedoesPane); a
   hoisted id before a list walk (`long id = object->GetObjID();`, CameraMode::GetLaggedRotation); a `TGPane *container =
   GetParent();` declared after the first calls gave retail's early `[this+0x14]` load (EngRepairPane::
   HandleSelectOption); `PyObject *x = NULL;` just before `CallFunction` (CharacterClass::SetStatus). A global
@@ -69,7 +75,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
   run: TGSystemWrapperClass::DeleteDirectoryContents, CopyDirectory). A float getter's result passed to
   `stream->WriteFloat` goes through a named local (fstp, mov, push; BridgeSet::Serialize). A property named before
   its float getter ( `X *prop = p->GetProperty();`) gives retail's fld/fstp where the chained call gives integer moves
-  (ShipSubsystems::GetSubsystemChecksum *(open)*). The local must mean something; an unnamed temporary is R17 fake code.
+  (ShipSubsystems::GetSubsystemChecksum). The local must mean something; an unnamed temporary is R17 fake code.
 - **A word member read through an inline accessor is extended at each use; a direct read fuses the extension into
   the load.** Retail's `mov di, word ptr [ecx]` with the raw word spilled and `and edi, 0xffff` at each use (and
   `mov r16, [m]` ... `and r32, 0xffff` for a second word) is an `unsigned short Get...() const` accessor whose result
@@ -141,7 +147,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
   TractorBeamProjector::UpdateTarget). A post-increment argument read before a later argument's call and stored only
   after it (the counter read, the call, then a reload, `inc` and store just before the outer call) is the argument list
   of an inline helper that makes the outer call, whose call is the sequence point; `sprintf( text, fmt, ...,
-  numSaved++ )` stores at once. TGObject::Serialize and LoadObject are exact that way (FormatSaving/FormatLoading,
+  numSaved++ )` stores at once. TGObject::Serialize and UnSerializeObject are exact that way (FormatSaving/FormatLoading,
   invented names, with the member read directly, `id` rather than `GetObjID()`, to place its load after the call) but
   MATCH-PENDING, since nothing outside the bytes shows the helper (docs/rulings.md, "Invented helpers and invented
   text").
@@ -164,8 +170,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
 - **Two loads ours makes above an `&&` where retail tests the first before reading the second** (`branchload.py`'s
   `ours-above`) **are locals named before the `if`:** the condition reads the members and the locals are named inside
   it, `if ( data->particleColors && data->GetColors() ) { NiColorA *particleColors = data->particleColors; NiColorA
-  *colors = data->GetColors(); ...` (TriShapeParticles::UpdateQuads, TriShapeOrientedParticles::UpdateQuads
-  *(open)*).
+  *colors = data->GetColors(); ...` (TriShapeParticles::UpdateQuads, TriShapeOrientedParticles::UpdateQuads).
 - **Members copied to the frame with integer moves right after a member store** are locals taken from them there,
   `lastUpdate = time; float waveRate = rate; float waveAmplitude = amplitude;`, and the expression that uses them is
   written inline at each use, not through one more local (LensFlareController::Update). Likewise values retail loads
@@ -199,6 +204,36 @@ reported as `register` starts here or in x87.md; the order to check things in is
 
 ### Locals and evaluation order: the zero register
 
+- **A long-lived value short of its register by a point or two: look at the blocks it only crosses.** Where retail holds a value there in
+  a rotation register (ecx, edx) and ours has a global candidate in eax, that candidate is the point. A variable set twice took it
+  away where a one-use local didn't (`ammoType`, TacWeaponsCtrl::CreateTorpedoesPane).
+- **`xor r, r; cmp eax, r` after a call means the result went through a variable** (a local or an accessor's result) and the constant's
+  web starts there; the plain test gives `test eax, eax` (AIManager::UpdateAI, 0x4722FB).
+- **A call's result named in a local is one more register candidate in its block,** enough to turn a small priority gap between two
+  others (AIManager::UpdateAI, `ship` in the log block: 2 points). It takes a new variable: reusing an earlier one dissolves that
+  one's web. Shown by registers only, so MATCH-PENDING.
+  A named `bool` result is two: the local and the 0 its test reads (`bool found = GetAt( key, chunk ); if ( found )`). Each value with
+  two references in that block gains 8 outside a loop (MetaVolumePolygonizer::Polygonize, the key's halves from 21 to 29), each value
+  that only crosses it loses 1, or 2 in a loop (SetClass::Serialize, `isDamageable`). A bool holding a plain comparison is none.
+  A bool live across a call inside a loop can only have ebx, and it puts 400 on ebx for every other web, so its neighbours go to ebp:
+  retail's pair of registers there asks for a bool set on separate paths (CameraLagTracker::AddSample, MATCH-PENDING; the
+  same condition in one initialised bool is threaded away).
+  Didn't help in: SetClass::UpdateEngineSounds, MetaVolumePolygonizer::FloodGroup, NiBinaryVoxelData::BuildBits,
+  UtopiaModule::ProcessInternalLoad, ShipClass::SetupProperty, TGInputManager::Poll.
+- **A result with two definitions is a register candidate too,** and so is the constant it is compared with, although the back end threads
+  the other arm away and no instruction shows it: `if ( p != NULL ? p->IsReady() : false )` for the `&&`
+  (TimeSliceProcess::UpdatePriority, 80.9 to exact). MATCH-PENDING. Where the result is a pointer the join can survive and show an epilogue
+  retail lacks (SetClass::UpdateEngineSounds *(open)*).
+- **An accessor inside an inline function makes its result a candidate of the global allocator,** which prefers its base pointer's
+  register; a bare member read there is only a temporary. The sign is `mov ebp, [ebp]` in retail where ours has `mov edx, [ebp]`
+  (FeatureCollector::PushVert's `GetVertices()`, seen in MetaVolumePolygonizer::Polygonize). Called straight from the function's own
+  text it did nothing there.
+- **Reloads at one edge in another order than retail's: count what is freed before the pieces are made** (docs/c2-backend.md, "Reloads at
+  an edge"). Two sources of one more freed id: a flag tested through an inline accessor in place of the member (freed late;
+  `players[i].IsInUse()`, MultiplayerGame::ChecksumCompleteHandler), and, for 16-bit locals, an inline with parameters in place of the
+  open-coded statement (`MarkVisited( x, y, z )` and `ClearBuffer( buffer, count )`, MetaVolumePolygonizer::WalkVoxels). Moving
+  declarations does nothing. Only the order shows them, so MATCH-PENDING. Didn't help in: DamageVoxelGrid::Overlaps, ModelMerge_Merge,
+  TGAnimationEntry::AddNode.
 - **Retail keeps zero in a register only when the constant's spill cost pays for it** (`docs/c2-backend.md`,
   "Constants compete like locals"): spill 1 or more in a scratch register or in a callee-saved register another
   candidate already takes (a loop counter starting at 0 shares it: `i = 0` is a copy and costs nothing), and spill 3
@@ -244,6 +279,8 @@ reported as `register` starts here or in x87.md; the order to check things in is
 
 ### Locals and evaluation order: declaration order and frame slots
 
+- **Byte locals of equal size are packed in the order they reach their last reference,** so the order of a function's final stores
+  decides who takes a parameter's home (TGMessage::UnSerialize *(open)*). Not checked on larger locals.
 - **Which of two float locals is set first can decide whether retail's store exists:** the later one gets a slot, the earlier stays on
   the FPU (Planet::GetEnvironmentalDamage, 0x5A3FA0).
 
@@ -260,9 +297,9 @@ reported as `register` starts here or in x87.md; the order to check things in is
 - **An address-taken local whose frame slot retail shares with an early temporary lives in a block that opens after
   that temporary:** such a local interferes from the start of its enclosing block, so the tail that uses it sits inside
   a test (`if ( change > max ) { ...; return true; } return false;`) rather than after an early return
-  (IdealControlledCameraMode::PlaceWithLimitedUpTurn *(open)*).
+  (IdealControlledCameraMode::PlaceWithLimitedUpTurn).
 - **An out-parameter whose address retail takes at different slots in two loops is declared in each loop's body**,
-  not once at function scope (NiBinaryVoxelData::BuildBits' `cell` *(open)*).
+  not once at function scope (NiBinaryVoxelData::BuildBits' `cell`).
 - **Two same-shaped calls in one sum are ordered by their symbol numbers, which follow the class's declaration
   order:** in `CountInsideSliceRanges() + CountBoundarySliceRanges()`, swapping the operands in the source changes
   nothing; a header-only A/B of the two declarations flips the call order. Reordering real declarations for one
@@ -282,7 +319,10 @@ reported as `register` starts here or in x87.md; the order to check things in is
   returned the pointer:** a call's alias class reaches every address-taken local of the blocks enclosing it, so with
   `TGRect lastBounds;` after an early return (`if ( last == NULL ) { return; }`) the copy `last->GetBounds(
   &lastBounds )` keeps each store before the next load, as retail does; declared inside `if ( last != NULL ) { ... }`
-  the loads hoist above the stores (TGConsole::KeepInView; docs/c2-backend.md, "Memory dependences"). Read
+  the loads hoist above the stores (TGConsole::KeepInView; docs/c2-backend.md, "Memory dependences"). The other direction, a load that sinks
+  below stores into a local where retail has it first: put the work in `if ( p != NULL ) { ... }` instead of an early `continue`
+  (MotionBlurPass::Display *(open)*, that residue closed), or declare the array in a block that doesn't enclose the `new` or the call
+  (BinaryVoxelizer::Build). Read
   `c2trace --sched`'s memory list: the local's storage must be in the load's class.
 - **A loop's reloads at a block's head follow the variables' first reference, not their declaration:** the allocator
   emits them in ascending variable id and the ids count first references in statement order (docs/c2-backend.md,
@@ -313,7 +353,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
   before inventing a local for it. Only the frame shows the struct, so a function it closes is MATCH-PENDING
   (docs/rulings.md, the frame-size row). {asm: fstp dword ptr [esp + 8]}
 - **`framemap` read and write counts are evidence of roles:** a retail slot with more reads is a different variable used
-  at those sites (STFileDialog::CreateScreenshotArea's bars sized to `blockHeight` *(open)*); a slot written as an
+  at those sites (STFileDialog::CreateScreenshotArea's bars sized to `blockHeight`); a slot written as an
   integer copy is the copy, not the computed value (TractorBeamProjector::HoldTarget: `strength` the product, `needed`
   its copy).
 - **`str + " "` (the implicit TGString conversion) and `str + TGString( " " )`** give different temporary slots; the
@@ -325,7 +365,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
 - **Two same-size buffers in swapped slots can be a missing statement, not a declaration order.** Past 0x80 bytes the
   packer sorts by references per byte (`c2trace --frame`; walls.md, "How VC6 SP5 orders frame slots"), so one more
   reference moves a buffer: retail's lone `mov byte ptr [buffer + 0x20], 0` was `name[32] = 0;` (the player name cut
-  to 32 characters), and with it `name` sorted before `address` as retail's frame has it (UtopiaApp::Initialize *(open)*). Read the stores only retail makes
+  to 32 characters), and with it `name` sorted before `address` as retail's frame has it (UtopiaApp::Initialize). Read the stores only retail makes
   into a buffer before calling its slot a wall. An initialiser retail stores after a guarded early return is declared
   after the guard (`int hostMode = HOST_MODE_NONE;` at the command-line test, same function).
 - **Stores scheduled in retail's order come from statement order:** `float previousTime = 0.0f;` declared before
@@ -373,13 +413,13 @@ reported as `register` starts here or in x87.md; the order to check things in is
   inline budget instead (NiBezierTriangle3::CreateTriangle2).
 - **Parameter slots reused for locals.** VC6 reuses a parameter's stack home for a local once the parameter is dead or
   in a register (the BMP bottom-up flag, the TGA flags; TriShapeInfo's constructor and
-  MetaSurfacePolygonizer::IsTriangleOutsideGrid, both *(open)*): a frame offset in
+  MetaSurfacePolygonizer::IsTriangleOutsideGrid): a frame offset in
   the parameter area is not a parameter, nor a sign that the source reused the parameter. A float local whose address
   goes to a call can live in a dead reference parameter's stack slot: a frame smaller than the sum of its locals by
   exactly that local's size means this, not a missing local (GetTurnBetweenFrames' `angle`). A parameter's stack slot
   receiving a callee's out-pointer means a local reuses that slot; the test after the call is on the parameter itself
   (EngRepairPane::AddSubsystem).
-- **Several arrays read into locals before a run of `memcpy`s** give retail's frame (TGUIBatch::Grow *(open)*).
+- **Several arrays read into locals before a run of `memcpy`s** give retail's frame (TGUIBatch::Grow).
 - **Local char arrays with an element list compile to per-element stores**; read the array base from the call's
   `lea`, adjusted for the pushes already made (TGLocalizationDatabase::WriteSample's "ID1" keys).
 - **A local struct array walked with `i < sizeof( a ) / sizeof( a[0] )`** gives retail's unsigned `jb` bound
@@ -389,8 +429,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
   vertex index and `numSides` for the bound (PhaserBeam, TractorBeamShape *(open)*).
 
 - **A loop invariant retail computes before the outer loop's entry test, after the other entry stores, is declared
-  inside the outer loop body:** VC6 hoists it (`float halfTile = tileSize * 0.5f;`, AsteroidField::CreateSlots
-  *(open)*).
+  inside the outer loop body:** VC6 hoists it (`float halfTile = tileSize * 0.5f;`, AsteroidField::CreateSlots).
 
 - **Register roles follow first-use order:** a pointer fetched once before a branch takes the other callee-saved
   register from the same fetch made inside each arm (VC6 merges the two loads); retail's "size compare first, entry
@@ -400,7 +439,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
   in ecx/edx as a bare member read (Torpedo::WriteNetState; its twin StartFiringEvent::WriteToNetStream is exact only
   through an invented `GetTargetID`, MATCH-PENDING by the user's ruling).
 - **Components set one per nested loop into one `NiPoint3` local, then copied whole,** give each component its own
-  frame slot, where three float locals let the innermost share a temporary's slot (AsteroidField::CreateSlots *(open)*).
+  frame slot, where three float locals let the innermost share a temporary's slot (AsteroidField::CreateSlots).
 - **Each call's result tested in its own arm, jumping straight into a shared block,** is `if ( Call() ) flag = true;`
   per arm then `if ( flag )`; `flag = Call();` per arm leaves one shared test (WeaponsDisplay::UpdateWeaponTargeting).
 
@@ -431,21 +470,21 @@ reported as `register` starts here or in x87.md; the order to check things in is
   TGLogFileOutput( fileName )`: TGTraceStream::SetOutputs, MATCH, the proven-rule row).
 - **A loop counter retail counts in the register of the variable it starts from** (no `mov esi, ebx` copy before the
   loop) is that variable itself: `for ( ; numBlips < n; numBlips++ )`, not `for ( int i = numBlips; ...)`
-  (RadarScope::Update *(open)*).
+  (RadarScope::Update).
 - **A member float copied to a frame slot by integer moves right after the call that returns its owner, before the
   next call,** is a named local read there (`float objectRadius = GetNiObject()->GetWorldBound().radius;` before
   `rand()`): ours otherwise keeps the owner pointer in a callee-saved register across the call and reads the field
-  in the `fmul` (DamageableObject::BreakOffPiece *(open)*).
+  in the `fmul` (DamageableObject::BreakOffPiece).
 - **A pointer argument stored to a frame slot at entry** is a local initialised from it before the calls
   (`polyColor = color; if ( !polyColor ) polyColor = white;`: TGIconManager::CreateIconPoly).
 - **A global retail reloads after external calls has external linkage,** where a `static` would be hoisted
   (TorpedoController::UpdateFlares: MATCH).
 - **A `push` inside a loop shifts every `[esp+N]` by 4:** check it before reading a loop variable as a mystery value
-  (TractorBeamShape::SetDirection *(open)*).
+  (TractorBeamShape::SetDirection).
 
 - **A local that only renames a loop index or a member** can decide the register census (removing it closed
   TGStringToStringMap::AddMapping); it isn't universal (removing it made ImpulseEngineSubsystem::GetMaxAngularAccel
-  and TGUIBatch::Grow *(open)* worse).
+  and TGUIBatch::Grow worse).
 - **A store written by hand into both arms of an if/else is written once after it:** VC6 tail-duplicates it itself,
   and the register pick then matches (WeaponSystem::Update).
 
@@ -471,7 +510,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
   before it.
 - **`NiPoint3 p = obj->GetWorldLocation(); offset = p - origin;`** keeps the copy on the FPU: retail's "load x, y, z,
   then subtract z, y, x" (BridgeObjectClass::DoCrewReactions, PlayerReticleWindow::LayOutLockBars,
-  AsteroidField::IsShipNearSlot, all *(open)*); the one-line `obj->GetWorldLocation() - origin` doesn't.
+  AsteroidField::IsShipNearSlot); the one-line `obj->GetWorldLocation() - origin` doesn't.
 - **One pointer plus a per-row `(src - dst)` in retail** is one int offset indexing both images,
   `dst[off] = f( src[off] ); off += stride;` (BridgeObjectClass::ApplyAlphaTable).
 - **A shared subexpression retail spills to a named slot** (`vertex - numColumns - 1`) is a named local,
@@ -522,7 +561,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
   Blink coexist (CharacterClass::Update).
 - **A slot-order wall where one variable is reassigned in a nested block can be that block's own same-named local,**
   which splits the reference count the packer sorts by (walls.md, "How VC6 SP5 orders frame slots";
-  NamedReticleWindow::LayOutName *(open)*).
+  NamedReticleWindow::LayOutName).
 
 
 - **One of our locals pairing 50/50 with two retail slots (framemap) is two variables** (two HKEYs:
@@ -546,9 +585,9 @@ reported as `register` starts here or in x87.md; the order to check things in is
 - **A per-row address `(T *)bits + y * pitch`** loads the row after the zero-trip test and frees the counter's slot; a
   pointer advanced with `row += pitch` doesn't (NiRawImageData::ConvertFromFormattedData).
 - **A scratch NiColor/NiColorA filled member by member** gives integer-move copies where the constructor gives fld/fstp;
-  one pair reused for two colours gives retail's shared slots (STNumericBar::UpdateGauge *(open)*).
+  one pair reused for two colours gives retail's shared slots (STNumericBar::UpdateGauge).
 - **A separate down-counter on a constant-3 loop** follows the arrays' base expression (pointer locals give it, but as
-  single-use renames they are R17) (MetaVolumePolygonizer::ClipPoints, OBBNode::DivideTriangles *(open)*).
+  single-use renames they are R17) (MetaVolumePolygonizer::ClipPoints, OBBNode::DivideTriangles).
 
 - **An output-pointer argument passed a live local:** check whether the callee writes it; a framemap 50/50 pairing
   plus retail passing the argument from a slot of its own means a separate output local
@@ -571,6 +610,14 @@ reported as `register` starts here or in x87.md; the order to check things in is
 
 ### Locals and evaluation order: elements, pointers and references
 
+- **A value read back right after its store adds one value-numbering expression and no instruction,** which turns an address's operand
+  order: `upper[n] = lower[n]` where both come from the same value (MetaVolumePolygonizer::Refresh), an accessor called just after
+  its member is set (DamageBitArray's constructor sizing its block with `GetByteCount()`: TriShapeInfo's constructor). It moves only
+  sites decided by value-numbering keys, not by the reader's temporaries (`c2keys` prints which).
+- **One reader temporary fewer can turn an address the shift table says is far away:** a 16-bit view reuses the last freed key. A signed
+  local read without casts, in place of an unsigned one read through `(int)`, frees one (MetaSurfacePolygonizer::SubdivideTri).
+- **`( a & ~M ) | b` keeps its mask before the or only on a signed member;** on an unsigned one the clear moves past it (STMenu::Init,
+  0x525852). A one-bit test is then `( flags & X ) != 0`: `( flags >> n ) & 1` gives `sar`.
 - **A reference local to a member struct is a register temporary (`add eax, 0xc` once, then loads off it); retail
   folding the offset into each load's displacement had no reference.** Where dropping it also loses a spill slot of
   `this`, the chain's start is a named local: `NiTriShape *shape = piece->shape;` then
@@ -583,8 +630,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
   index, `int source = 0; ... SetImage( glow->images[source++] );`, where retail increments at the use, and
   `SetImage( glow->images[source] ); source--;` where it steps after the inlined `operator=` (GlowRenderer::Create).
 - **Indices retail computes at their first store, with some stores on inductions of their own, are written in each
-  store:** `ring[i * 18 + 2] = ( i * 3 ) % 96;` for every corner, not six corner locals and a pointer (the triangle
-  block of MapWindow::CreateOrientationRings *(open)* then matches instruction for instruction).
+  store:** `ring[i * 18 + 2] = ( i * 3 ) % 96;` for every corner, not six corner locals and a pointer (the triangle block of MapWindow::CreateOrientationRings; TractorBeamShape's constructor, where 16-bit corner locals had looked right).
 - **A base pointer kept apart from its index is a value of its own, indexed more than once.** C2 folds
   `&(&p[a])[b]` into one scaled term, `(a + b) * size`, whenever `p` is a single-use expression: through an inline's
   result, a Range method's `this`, a `char *` cast or a local used once alike. Retail's `lea base, [this + a*12 + 4];
@@ -599,7 +645,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
 
 - **Two arrays written with one index compile to one pointer plus a constant difference** (`mov [esi+ecx], ...;
   mov [ecx], ...; add ecx, 4`, ESI holding the arrays' distance). Where retail shows that shape, spell it `a[i] = ...;
-  b[i] = ...; i++`, not two `*p++` walks (LensFlare::Build *(open)*).
+  b[i] = ...; i++`, not two `*p++` walks (LensFlare::Build).
 
 - **Element and pointer locals.** A per-loop element local ( `entry = entries[i];`) gives one load where
   `entries[i]->` twice reloads it; keep a loaded element in a local ( `ShipClass *ship = ships[j];`) when retail
@@ -611,7 +657,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
   element passed to a call with `&count` is named first ( `SetClass *set = sets[i];`,
   MultiplayerGame::ReceiveClientReadyMessage). A member assigned from `new` and then called through is a local first (
   `TGPane *bars = new TGPane( ... ); unknown88 = bars; bars->AddChild( ... );`): retail keeps the pointer in a
-  register (PlayerReticleWindow::PlayerReticleWindow *(open)*).
+  register (PlayerReticleWindow::PlayerReticleWindow).
 - **A reference local to an array element (`T &e = arr[i]`) blocks retail's hoisting of a common load;** index at each
   use (ProximityAxis::UpdateEntry).
 - **Members reached through reference and pointer locals** ( `NiPoint3 &boxCenter = center; NiPoint3 *boxAxis = axis;`)
@@ -624,7 +670,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
   copy-out written `result[i++] = RemoveHead()` puts the pointer copy after the loop's entry test, where `*out++`
   puts it before (SetClass::GetTargetableObjects). The same holds outside `unsigned short` loops: retail stepping a
   local pointer (or a count) after each store (`*corner++ = v`, `array[count++] = v`) is the post-increment in the
-  source (MetaSurfacePolygonizer::SubdivideTri *(open)*). `array[corner++]` with a counter from 0 can be right where a
+  source (MetaSurfacePolygonizer::SubdivideTri). `array[corner++]` with a counter from 0 can be right where a
   stepped pointer looks as good: MetaVolumePolygonizer::CollectFeatures is exact only with the index (0x4BE9A9).
 - **`xor reg, reg; mov reg16, [...]`** is an `int` local loaded from an `unsigned short` array ( `int triangle =
   order[i];`); `mov reg16; and 0xFFFF` is the element used as it is. {asm: xor; mov word}
@@ -640,10 +686,10 @@ reported as `register` starts here or in x87.md; the order to check things in is
   (BridgeObjectClass::ApplyGamma, PrepareGamma).
 - **Two arrays walked in one loop that retail keeps as two pointers** (ours merges them into one index, `sub ecx,
   esi` then `[ecx + esi]`) were written with a pointer of their own for one of them, `refs++` in the loop's increment
-  (BinaryVoxelizer::Finalize *(open)*).
+  (BinaryVoxelizer::Finalize).
 - **An inline `strcmp` reads its first argument through eax and the second through esi:** where retail reads a
   literal through eax the original wrote the literal first, `strcmp( ".py", &name[length - 3] )`
-  (PyEmbed::SaveModules *(open)*).
+  (PyEmbed::SaveModules).
 - **A `unsigned short` count read as `xor ebx, ebx; mov bx, [..]`** (not `mov bx; and ebx, 0xFFFF`) is an `int`
   local, as the matched twin writes it (BridgeObjectClass::PrepareGamma, as ApplyGamma). {asm: xor ebx, ebx; mov bx, word}
 - **An `unsigned short` loop counter shows as `inc; and eax, 0xffff; cmp eax, end`** before each compare, and a
@@ -661,17 +707,13 @@ reported as `register` starts here or in x87.md; the order to check things in is
   spells it moved MotionBlurPass::Display and MetaSurfacePolygonizer::ClipToGrid toward retail *(open)*; IsSet spelled
   so too closed DamageVoxelGrid::Intersect once the copies it moved were placed (inline.md, "A helper's cost decides
   out-of-line copies two levels away"). {asm: shl bl, cl}
-- **A 16-bit index into an `unsigned short` index store keeps its multiply:** when retail reloads spilled values as
-  words (`mov dx, word ptr [esp+N]`) and keeps `ring * n` as an `imul` each pass where ours strength-reduces it, the
-  index locals are `unsigned short` (PhaserBeam::PhaserBeam, TractorBeamShape::TractorBeamShape, both *(open)*). A census of signed/unsigned jumps, movsx/movzx and 16-bit operands, ours against retail, finds
-  these sites over every DIFF function.
 
 ### Locals and evaluation order: vectors and copies
 
 - **A `Force`-style constructor's eax pushed straight as the argument is `&Force( ... )` passed as a temporary,** not
-  a named local's address (DamageableObject::BreakOffPiece *(open)*, as ShipClass passes it).
+  a named local's address (DamageableObject::BreakOffPiece, as ShipClass passes it).
 - **`share * mass` gives `fld st(0); fmul [mem]`; `share * GetMass()` loads the member first** (`fld mem; fmul
-  st(1)`): read the member directly where the neighbouring products do (DamageableObject::BreakOffPiece *(open)*).
+  st(1)`): read the member directly where the neighbouring products do (DamageableObject::BreakOffPiece).
 - **Two `add reg, 6` in a loop filling unsigned short triangles are `t[0..2] = ...; t += 3;` written twice,** not six
   `*t++` (GlowRenderer::Create).
 
@@ -680,7 +722,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
   (LightPlacement::WriteScriptProperties), where three getter calls in the arguments load each field late.
 - **A 12-byte scratch colour in a 16-byte home, sorted before the NiColorA beside it, is an NiColorA product whose
   alpha is dead:** `NiColorA rgb = normalColor * 1.2f;` (the game's habit: RadarScope, PhaserGraphic). Filling an
-  NiColorA member by member gets the size but its reference count sorts it wrong (STNumericBar::UpdateGauge *(open)*).
+  NiColorA member by member gets the size but its reference count sorts it wrong (STNumericBar::UpdateGauge).
 
 - **Copy construction versus member-wise assignment:** `TGPoint3 pt = *this;` (copy constructor) and
   `TGPoint3 pt; pt.x = x; pt.y = y; pt.z = z;` compile differently; the second closed TGPoint3::MultMatrix, and
@@ -718,8 +760,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
 
 - **A velocity local whose x and y are copied by integer moves before its `Length()` (z through `fld; fst`) is
   reused later as the call's out-of-line argument:** `velocity = aim * speed; SetVelocity( &velocity );` keeps it in
-  one frame slot, where a fresh `aimedVelocity` local lets the first copy live on the FPU (Torpedo::ReadNetState
-  *(open)*; PulseWeapon::CreateNetPulse's aim block has the same shape). When retail unitizes the aim
+  one frame slot, where a fresh `aimedVelocity` local lets the first copy live on the FPU (Torpedo::ReadNetState; PulseWeapon::CreateNetPulse's aim block has the same shape). When retail unitizes the aim
   straight into the velocity's slot and copies the scaled product back through a temporary, the aim itself is that
   local: `velocity = Predict( ... ) - position; velocity.Unitize(); velocity = velocity * speed;` (`*=` scales in
   place with no temporary): Torpedo::ReadNetState, PulseWeapon::CreateNetPulse and TorpedoTube::CreateNetTorpedo
@@ -789,7 +830,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
 - **Retail's EH states show where a temporary dies:** split the statement there (ChaseCameraMode::GetIdealDirection).
 - **Destructor order shows the scope of smart-pointer locals.** When retail releases a group of `NiPointer` locals
   before a later statement, the original had a `{ }` block there, and the block reproduces it
-  (MetaNebula::CreateExterior; Nebula::CreateOverlay *(open)*).
+  (MetaNebula::CreateExterior; Nebula::CreateOverlay).
 - **A vector sum retail keeps on the FPU is a named intermediate** ( `NiPoint3 lookAt = a + b; forward = lookAt -
   r;`, not `a + b - r`); the tell is a TGPoint3 temporary whose EH state ends after the sum
   (PlacementWatchMode::Update).
@@ -806,7 +847,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
 - **Retail's EH states decide argument temporaries against named locals:** states that open and close around the
   argument temporaries only (0-1, then 2-3) show `NiPoint3 turn = TGPoint3( a ).GetPerpendicularComponent( TGPoint3( b ) );`
   with no named TGPoint3 result locals; removing those locals also lowered the own cost by 8
-  (OptimizedAvoidObstacles::CalculateDirectionAppeal *(open: inline)*).
+  (OptimizedAvoidObstacles::CalculateDirectionAppeal).
 - **An address retail holds across a loop of calls is a reference local.** `&volumeList->objects` kept in ebx through
   Damage::CloneGrid's loop is a reference to the pool's array, `NiTArray< NiPointer<MetaVolume> > &volumes`, the idiom
   DamageableObject::Serialize and SendDamageVolumes use. The reference removes one inline site from the caller,
@@ -819,13 +860,14 @@ reported as `register` starts here or in x87.md; the order to check things in is
   (MetaSurfacePolygonizer::ProcessDamageAndHoleTri, exact and MATCH-PENDING on other grounds); the other order reloads.
 - **A pointer retail computes again from a static buffer was written from the buffer again.** After a call (a
   memset), `weighed` addressed from the static `vertexBuffer` once more gives retail's reload of the static, where
-  deriving it from the previous pointer keeps a register (MetaSurfacePolygonizer::Refresh; SubdivideTri *(open)*).
+  deriving it from the previous pointer keeps a register (MetaSurfacePolygonizer::Refresh; SubdivideTri).
 - **A bit-array index declared `unsigned short` stops one bit mask being shared.** With a 32-bit index VC6 builds
   the mask once (`mov bl, 1; shl bl, cl`) for every IsSet and Set on that index in a loop; an `unsigned short` index
-  rebuilds it. That was 31 points on MetaSurfacePolygonizer::ClipToGrid *(open)*. The reverse sign: `mov r16, [m];
+  rebuilds it. It doesn't prove the original's type: MetaSurfacePolygonizer::ClipToGrid gained by it and is
+  exact with an `int` index. The reverse sign: `mov r16, [m];
   and r32, 0FFFFh` after a load (not an `xor` before it) is an `unsigned short` local (MetaSurfacePolygonizer::Refresh),
-  and a dead store of an `__int64`'s high dword to a slot of its own is an `__int64` local the original
-  had (`__int64 x = xy >> 16`, MetaVolumePolygonizer::ClipToGrid *(open)*: the frame and EH states then agree).
+  and a dead store of an `__int64`'s high dword to a slot of its own is an `__int64` variable shifted in place (`key >>= 16;`
+  twice on IsCellSet's parameter, MetaVolumePolygonizer::ClipToGrid, MATCH-PENDING).
   {asm: mov top, word ptr top; and top, 0xffff}
 - **A table row read by index keeps the row variable live; a stepped pointer doesn't.** Retail reloading `below`
   after each call of a loop and testing `~below & 7` later means the loop reads `cutTriangles[below][i][0..2]`, not a
@@ -853,7 +895,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
   ...; count++;`), not a pointer stepped per array (TorpedoGraphic's constructor, 80.1 to 97.6; 0x4F4DC4, 0x4F508A).
 - **One variable for a value and what it becomes** shows in the frame's slots: `pattern = ~pattern & 0xFF;`
   (MetaVolumePolygonizer::Polygonize), `offsetX *= fraction;` (RadarScope::Update), one out-parameter passed to three getters
-  and copied after each (TGAnimationEntry::AddNode *(open: a schedule tie)*). Replay the frame packer before guessing: locals
+  and copied after each (TGAnimationEntry::AddNode *(open)*). Replay the frame packer before guessing: locals
   by references, then last use, each into the newest slot it doesn't meet.
 - **An inline helper's outputs come first in its parameter list when retail computes the destinations' addresses last**
   (arguments are evaluated right to left): CutEdge in MetaSurfacePolygonizer::ProcessTri, 64.1 to 99.0 by the order alone.
@@ -874,9 +916,9 @@ reported as `register` starts here or in x87.md; the order to check things in is
 - **A vector declared above two arms and assigned in each** leaves its value in a statement temporary later constructor calls don't
   reach, so the next temporary can share its slot; declared and initialised per arm it can't (TractorBeamProjector::DockTarget).
 - **An inline helper's named result starts its life at its own call and leaves no copy** (OBBNode::BoxIntersectsBox 0x466E40 *(open)*); an argument
-  temporary that has a slot of its own in retail is a named local holding the whole argument (PhaserBeam::OnPreDisplay *(open)*). A slot also
+  temporary that has a slot of its own in retail is a named local holding the whole argument (PhaserBeam::OnPreDisplay). A slot also
   refutes a helper: one whose locals would share where retail's don't (SetClass::LookAtObject's `up`, ShipClass::UpdateSubsystems).
 - **A copy set before an intermediate loop** (`end = length`) crosses that loop and loses register priority; a value named in a loop block
   that also reads the losing variable raises it, 2 x the block's weight a reference (TGConfigMapping::CopyTrimmed, CharacterClass::FitHeadObject).
 - **An uninitialised local declared in a loop and used after an inner loop is live over the whole body** and can hold a callee-saved
-  register: look for retail's `xor reg, reg` (BinaryVoxelizer::Build *(open)*).
+  register: look for retail's `xor reg, reg` (BinaryVoxelizer::Build).

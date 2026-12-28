@@ -36,9 +36,6 @@ class TGObject;
 // GetObjType's value for a WarpSequence (the type its Cast checks).
 #define CT_WARP_SEQUENCE		0x80FE
 
-// The event that deletes its destination (the SWIG constant of the App module).
-#define ET_DELETE_OBJECT_PUBLIC	1
-
 // The pieces GetWarpSequencePiece answers (the SWIG constants WarpSequence_*).
 enum warpSequencePiece_t {
 	PRE_WARP_SEQUENCE,

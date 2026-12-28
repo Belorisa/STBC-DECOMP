@@ -46,6 +46,9 @@ public:
 
 	NiQuaternion &	operator=( const NiQuaternion &q );
 
+	// inline (AnimOnly.exe 0x47B510, which the rotation keys' Equal functions call)
+	bool			operator==( const NiQuaternion &q ) const;
+
 	NiQuaternion	operator+( const NiQuaternion &q ) const;
 	NiQuaternion	operator-( const NiQuaternion &q ) const;
 	NiQuaternion	operator-() const;
@@ -92,6 +95,10 @@ public:
 };
 
 // Defined below the class, as Gamebryo 1.1.2 does in NIQUATERNION.INL.
+inline bool NiQuaternion::operator==( const NiQuaternion &q ) const {
+	return w == q.w && x == q.x && y == q.y && z == q.z;
+}
+
 inline void NiQuaternion::SetX( float x_ ) {
 	x = x_;
 }

@@ -4,30 +4,27 @@
 #include "NiCollisionSwitch.h"
 #include "NiPick.h"
 #include "NiStream.h"
-#include "NiCamera.h"
-#include "renderer/NiRender.h"
-#include "NiScreenPolygon.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007f9380 _$E226
+// FUNCTION: STBC 0x007f9380 _$E124
 // FUNCTION: STBC 0x007f9320 _$E17
 // FUNCTION: STBC 0x007f9340 _$E15
 // FUNCTION: STBC 0x007f9350 _$E23
 // FUNCTION: STBC 0x007f9370 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007f93a0 _$E37
-// FUNCTION: STBC 0x007f93b0 _$E41
-// FUNCTION: STBC 0x007f93c0 _$E45
-// FUNCTION: STBC 0x007f93d0 _$E49
-// FUNCTION: STBC 0x007f93e0 _$E53
-// FUNCTION: STBC 0x007f93f0 _$E75
-// FUNCTION: STBC 0x007f9410 _$E84
-// FUNCTION: STBC 0x007f9460 _$E88
-// FUNCTION: STBC 0x007f9400 _$E80
+// FUNCTION: STBC 0x007f93a0 _$E53
+// FUNCTION: STBC 0x007f93b0 _$E57
+// FUNCTION: STBC 0x007f93c0 _$E61
+// FUNCTION: STBC 0x007f93d0 _$E65
+// FUNCTION: STBC 0x007f93e0 _$E69
+// FUNCTION: STBC 0x007f93f0 _$E91
+// FUNCTION: STBC 0x007f9410 _$E100
+// FUNCTION: STBC 0x007f9460 _$E104
+// FUNCTION: STBC 0x007f9400 _$E96
 
-// FUNCTION: STBC 0x007f8cc0 _$E219
-// FUNCTION: STBC 0x007f8ce0 _$E216
+// FUNCTION: STBC 0x007f8cc0 _$E117
+// FUNCTION: STBC 0x007f8ce0 _$E114
 // DATA: STBC 0x9A1E98 ?rtti@NiCollisionSwitch@@2VNiRTTI@@B
 const NiRTTI NiCollisionSwitch::rtti( "NiCollisionSwitch", &NiNode::rtti );
 

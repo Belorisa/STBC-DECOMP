@@ -67,9 +67,9 @@ source decides and which ones its unit's context decides. Read `README.md` for h
   DamageTool's 0x438770, byte-identical to retail's 0x498250). A copy that differs (the damage code's Clip, Build,
   SetUpSceneGraph, ProcessTri's parameter counts) is an older revision: take nothing from it without retail's own
   pushes, `ret N` or loads. Making `this` const or non-const can move a body's registers in this tree even though the
-  original's const-ness is proven: NiTriStrips::GetPickInfo (0x80EF80) matches const and loses its match
-  non-const, while DamageTool's byte-identical copy is non-const, so its body differs from the original's
-  somewhere. Keep a match over such a change and note it at the declaration.
+  original's const-ness is proven. The proven signature goes in all the same (docs/rulings.md, "Merge acceptance"): a match it
+  costs says the body differs from the original's somewhere, or that other headers still do. NiTriStrips::GetPickInfo
+  (0x80EF80) matched only as const once and is exact non-const, as DamageTool has it, since the headers around it moved.
 
 ## A later build of the same framework
 
@@ -79,5 +79,18 @@ source decides and which ones its unit's context decides. Read `README.md` for h
   counterpart's loop is often exact in place of ours: a table indexed by record (TGLocalizationDatabase::BuildEntries), a range check
   written in the loop (ProximityManager::UpdateEntryBounds), float arrays, a reused loop variable and a named radius
   (ProximityManager::GetLineIntersectObjects). Replace what is ours and not the counterpart's, statement by statement.
+- **It has the framework's templates out of line, so they can be read as typed:** TGSortedList's GetItem, Find, Remove and RemoveAt return
+  early on an empty list (0x87A380, 0x87A410, 0x87A4E0, 0x87A6D0, 0x87A7B0), which closed _wrap_TGNetGroup_Validate after 23 blind texts.
+  Our `if ( items != NULL ) { ... }` under a caller's `!items` made two expressions, `!= 0` and `== 0`, of one test. Where retail's bytes
+  disagree they win (its Insert searches by halves, retail's from the front).
+- **`X::Create` passes the file and line to operator new there** (0x8A27F0, 0x8A2630, 0xD618F0): 6 units more a call, charged where the plain
+  form is free. ShipClass::SetupProperty *(open)* gets every call verdict of retail's from it; it costs two other functions their bytes
+  through the overload's own declaration, so it isn't in the headers.
 - **In a debug build a missing constructor call on a three-float local means a `float[3]`.** `&&` and nested ifs look alike there.
 - **What it lacks:** NetImmerse, UI frames, icons, batches, animation, network, stream vectors, config mapping, directories.
+- **Setters show in its constructors.** Where retail keeps stores through an embedded object ahead of stores through `this`, look for
+  setters there and try all of them together: one alone changes nothing (ProximityManager's constructor, 0xADD4D0 and 0xADD520).
+- **It holds the original names of address-taken and aggregate locals:** a function built with stack checks passes a descriptor
+  (`lea edx, [table]`: count, then offset, size and name of each) before it returns. Scalars whose address is never taken aren't listed.
+- **Its camera, input, AI manager and icon code is another design,** and its OBB, physics and projectile code has no counterpart of our
+  drawing, tree, collision response or shield code.

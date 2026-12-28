@@ -7,34 +7,34 @@
 #include "NiLines.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007fef80 _$E37
-// FUNCTION: STBC 0x007fef90 _$E45
-// FUNCTION: STBC 0x007fefa0 _$E49
-// FUNCTION: STBC 0x007fefb0 _$E53
-// FUNCTION: STBC 0x007fefc0 _$E57
-// FUNCTION: STBC 0x007fefd0 _$E79
-// FUNCTION: STBC 0x007fefe0 _$E41
-// FUNCTION: STBC 0x007feff0 _$E86
-// FUNCTION: STBC 0x007ff000 _$E99
-// FUNCTION: STBC 0x007ff010 _$E104
-// FUNCTION: STBC 0x007ff020 _$E191
-// FUNCTION: STBC 0x007ff030 _$E195
-// FUNCTION: STBC 0x007ff040 _$E199
-// FUNCTION: STBC 0x007ff050 _$E206
-// FUNCTION: STBC 0x007ff060 _$E214
-// FUNCTION: STBC 0x007ff070 _$E218
-// FUNCTION: STBC 0x007ff080 _$E222
-// FUNCTION: STBC 0x007ff0d0 _$E226
+// FUNCTION: STBC 0x007fef80 _$E53
+// FUNCTION: STBC 0x007fef90 _$E61
+// FUNCTION: STBC 0x007fefa0 _$E65
+// FUNCTION: STBC 0x007fefb0 _$E69
+// FUNCTION: STBC 0x007fefc0 _$E73
+// FUNCTION: STBC 0x007fefd0 _$E95
+// FUNCTION: STBC 0x007fefe0 _$E57
+// FUNCTION: STBC 0x007feff0 _$E102
+// FUNCTION: STBC 0x007ff000 _$E115
+// FUNCTION: STBC 0x007ff010 _$E120
+// FUNCTION: STBC 0x007ff020 _$E127
+// FUNCTION: STBC 0x007ff030 _$E131
+// FUNCTION: STBC 0x007ff040 _$E135
+// FUNCTION: STBC 0x007ff050 _$E142
+// FUNCTION: STBC 0x007ff060 _$E154
+// FUNCTION: STBC 0x007ff070 _$E158
+// FUNCTION: STBC 0x007ff080 _$E162
+// FUNCTION: STBC 0x007ff0d0 _$E166
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007fef60 _$E239
+// FUNCTION: STBC 0x007fef60 _$E179
 // FUNCTION: STBC 0x007fef00 _$E17
 // FUNCTION: STBC 0x007fef20 _$E15
 // FUNCTION: STBC 0x007fef30 _$E23
 // FUNCTION: STBC 0x007fef50 _$E21
 
-// FUNCTION: STBC 0x007fe950 _$E232
-// FUNCTION: STBC 0x007fe970 _$E229
+// FUNCTION: STBC 0x007fe950 _$E172
+// FUNCTION: STBC 0x007fe970 _$E169
 // DATA: STBC 0x9A2130 ?rtti@NiLines@@2VNiRTTI@@B
 const NiRTTI NiLines::rtti( "NiLines", &NiGeometry::rtti );
 
@@ -53,8 +53,8 @@ NiLines::NiLines
 Creates the data, which takes ownership of the arrays.
 ================
 */
-// FUNCTION: STBC 0x7FEAE0 ??0NiLines@@QAE@GPAVNiPoint3@@PAVNiColorA@@PAVNiPoint2@@PA_N@Z
-NiLines::NiLines( unsigned short vertexCount_, NiPoint3 *vertices_, NiColorA *colors_, NiPoint2 *textures_, bool *flags_ )
+// FUNCTION: STBC 0x7FEAE0 ??0NiLines@@QAE@GPAVNiPoint3@@PAVNiColorA@@PAVNiPoint2@@PAE@Z
+NiLines::NiLines( unsigned short vertexCount_, NiPoint3 *vertices_, NiColorA *colors_, NiPoint2 *textures_, unsigned char *flags_ )
 	: NiGeometry( new NiLinesData( vertexCount_, vertices_, colors_, textures_, flags_ ) ) {
 }
 

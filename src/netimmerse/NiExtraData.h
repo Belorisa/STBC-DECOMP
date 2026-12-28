@@ -39,7 +39,9 @@ public:
 	// FUNCTION: STBC 0x007D9990 ??_GLinkRecord@NiExtraData@@UAEPAXI@Z
 	class LinkRecord : public NiStream::LinkRecord {
 	public:
-		virtual				~LinkRecord() { linkID = 0; }
+		virtual				~LinkRecord() { nextLinkID = 0; }
+
+		NiExtraData *		nextLinkID;
 	};
 
 	// registers the class's loader once; every unit that includes this

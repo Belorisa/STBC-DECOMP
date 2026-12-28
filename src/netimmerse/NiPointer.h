@@ -84,9 +84,9 @@ public:
 					// 0x402020 is the NiTextureProperty pointer's: the vector deleting destructor
 					// before it (0x401FB0) passes it to the iterator, and NiPropertyState::Reset's
 					// unwind reaches it for NiTextureProperty::GetDefault's pointer. Retail keeps
-					// the first unit's copies of both, which this tree's ChangeRenderedSetAction
-					// doesn't emit yet (a NetImmerse header between NiGeometryData's and
-					// NiGeometry's registrations instantiated them there).
+					// the first unit's copies of both: ChangeRenderedSetAction emits them
+					// through TGIconGroup.h, whose inline constructor builds the array of
+					// texture properties.
 					// FUNCTION: STBC 0x402020 ??1?$NiPointer@VNiTextureProperty@@@@QAE@XZ @game/ChangeRenderedSetAction
 					// FUNCTION: STBC 0x6CCCC0 ??1?$NiPointer@VNiVisData@@@@QAE@XZ @game/TGNodeAnimation
 					// FUNCTION: STBC 0x407DD0 ??1?$NiPointer@VMetaVolume@@@@QAE@XZ @game/Game

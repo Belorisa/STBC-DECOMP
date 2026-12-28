@@ -1,60 +1,60 @@
 // NiKeyframeController.cpp -- transform animation
 
+#include "NiEulerRotKey.h"
+#include "NiKeyframeController.h"
 #include "NiRTLib.h"
 #include <assert.h>
 #include <float.h>
 
-#include "NiKeyframeController.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
-#include "NiEulerRotKey.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00793390 _$E69
-// FUNCTION: STBC 0x007933a0 _$E68
-// FUNCTION: STBC 0x00793640 _$E80
-// FUNCTION: STBC 0x00793650 _$E79
-// FUNCTION: STBC 0x00793660 _$E128
-// FUNCTION: STBC 0x00793670 _$E127
-// FUNCTION: STBC 0x00793680 _$E37
-// FUNCTION: STBC 0x00793690 _$E36
-// FUNCTION: STBC 0x007936a0 _$E92
-// FUNCTION: STBC 0x007936b0 _$E91
-// FUNCTION: STBC 0x007936c0 _$E41
-// FUNCTION: STBC 0x007936d0 _$E40
-// FUNCTION: STBC 0x007936e0 _$E96
-// FUNCTION: STBC 0x007936f0 _$E95
-// FUNCTION: STBC 0x00793700 _$E100
-// FUNCTION: STBC 0x00793710 _$E99
-// FUNCTION: STBC 0x00793720 _$E115
-// FUNCTION: STBC 0x00793730 _$E114
-// FUNCTION: STBC 0x00793740 _$E120
-// FUNCTION: STBC 0x00793750 _$E119
-// FUNCTION: STBC 0x00793760 _$E124
-// FUNCTION: STBC 0x00793770 _$E123
-// FUNCTION: STBC 0x00793780 _$E60
-// FUNCTION: STBC 0x00793790 _$E59
-// FUNCTION: STBC 0x007937a0 _$E84
-// FUNCTION: STBC 0x007937b0 _$E83
-// FUNCTION: STBC 0x00793820 _$E88
-// FUNCTION: STBC 0x00793830 _$E87
+// FUNCTION: STBC 0x00793390 _$E8
+// FUNCTION: STBC 0x007933a0 _$E7
+// FUNCTION: STBC 0x00793640 _$E48
+// FUNCTION: STBC 0x00793650 _$E47
+// FUNCTION: STBC 0x00793660 _$E52
+// FUNCTION: STBC 0x00793670 _$E51
+// FUNCTION: STBC 0x00793680 _$E82
+// FUNCTION: STBC 0x00793690 _$E81
+// FUNCTION: STBC 0x007936a0 _$E86
+// FUNCTION: STBC 0x007936b0 _$E85
+// FUNCTION: STBC 0x007936c0 _$E90
+// FUNCTION: STBC 0x007936d0 _$E89
+// FUNCTION: STBC 0x007936e0 _$E94
+// FUNCTION: STBC 0x007936f0 _$E93
+// FUNCTION: STBC 0x00793700 _$E98
+// FUNCTION: STBC 0x00793710 _$E97
+// FUNCTION: STBC 0x00793720 _$E113
+// FUNCTION: STBC 0x00793730 _$E112
+// FUNCTION: STBC 0x00793740 _$E118
+// FUNCTION: STBC 0x00793750 _$E117
+// FUNCTION: STBC 0x00793760 _$E122
+// FUNCTION: STBC 0x00793770 _$E121
+// FUNCTION: STBC 0x00793780 _$E136
+// FUNCTION: STBC 0x00793790 _$E135
+// FUNCTION: STBC 0x007937a0 _$E140
+// FUNCTION: STBC 0x007937b0 _$E139
+// FUNCTION: STBC 0x00793820 _$E144
+// FUNCTION: STBC 0x00793830 _$E143
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x00793610 _$E141
-// FUNCTION: STBC 0x00793630 _$E140
-// FUNCTION: STBC 0x00793590 _$E17
-// FUNCTION: STBC 0x007935a0 _$E14
-// FUNCTION: STBC 0x007935b0 _$E16
-// FUNCTION: STBC 0x007935c0 _$E15
-// FUNCTION: STBC 0x007935d0 _$E23
-// FUNCTION: STBC 0x007935e0 _$E20
-// FUNCTION: STBC 0x007935f0 _$E22
-// FUNCTION: STBC 0x00793600 _$E21
+// FUNCTION: STBC 0x00793610 _$E157
+// FUNCTION: STBC 0x00793630 _$E156
+// FUNCTION: STBC 0x00793590 _$E26
+// FUNCTION: STBC 0x007935a0 _$E23
+// FUNCTION: STBC 0x007935b0 _$E25
+// FUNCTION: STBC 0x007935c0 _$E24
+// FUNCTION: STBC 0x007935d0 _$E32
+// FUNCTION: STBC 0x007935e0 _$E29
+// FUNCTION: STBC 0x007935f0 _$E31
+// FUNCTION: STBC 0x00793600 _$E30
 
-// FUNCTION: STBC 0x00792ae0 _$E134
-// FUNCTION: STBC 0x00792af0 _$E130
-// FUNCTION: STBC 0x00792b10 _$E133
-// FUNCTION: STBC 0x00792b20 _$E131
+// FUNCTION: STBC 0x00792ae0 _$E150
+// FUNCTION: STBC 0x00792af0 _$E146
+// FUNCTION: STBC 0x00792b10 _$E149
+// FUNCTION: STBC 0x00792b20 _$E147
 // DATA: STBC 0x9A0058 ?rtti@NiKeyframeController@@2VNiRTTI@@B
 const NiRTTI NiKeyframeController::rtti( "NiKeyframeController", &NiTimeController::rtti );
 
@@ -171,6 +171,7 @@ void NiKeyframeController::ResetTimeExtrema() {
 	hiKeyTime = -FLT_MAX;
 
 	unsigned int numKeys;
+	unsigned int last;
 
 	NiRotKey::KeyType rotKeyType;
 	NiRotKey **rotKeys = GetRotAnim( numKeys, rotKeyType );
@@ -184,8 +185,9 @@ void NiKeyframeController::ResetTimeExtrema() {
 					if ( axisKeys[0]->GetTime() < loKeyTime ) {
 						loKeyTime = axisKeys[0]->GetTime();
 					}
-					if ( axisKeys[numAxisKeys - 1]->GetTime() > hiKeyTime ) {
-						hiKeyTime = axisKeys[numAxisKeys - 1]->GetTime();
+					unsigned int lastAxisKey = numAxisKeys - 1;
+					if ( axisKeys[lastAxisKey]->GetTime() > hiKeyTime ) {
+						hiKeyTime = axisKeys[lastAxisKey]->GetTime();
 					}
 				}
 			}
@@ -193,8 +195,9 @@ void NiKeyframeController::ResetTimeExtrema() {
 			if ( rotKeys[0]->GetTime() < loKeyTime ) {
 				loKeyTime = rotKeys[0]->GetTime();
 			}
-			if ( rotKeys[numKeys - 1]->GetTime() > hiKeyTime ) {
-				hiKeyTime = rotKeys[numKeys - 1]->GetTime();
+			last = numKeys - 1;
+			if ( rotKeys[last]->GetTime() > hiKeyTime ) {
+				hiKeyTime = rotKeys[last]->GetTime();
 			}
 		}
 	}
@@ -205,8 +208,9 @@ void NiKeyframeController::ResetTimeExtrema() {
 		if ( posKeys[0]->GetTime() < loKeyTime ) {
 			loKeyTime = posKeys[0]->GetTime();
 		}
-		if ( posKeys[numKeys - 1]->GetTime() > hiKeyTime ) {
-			hiKeyTime = posKeys[numKeys - 1]->GetTime();
+		last = numKeys - 1;
+		if ( posKeys[last]->GetTime() > hiKeyTime ) {
+			hiKeyTime = posKeys[last]->GetTime();
 		}
 	}
 
@@ -216,8 +220,9 @@ void NiKeyframeController::ResetTimeExtrema() {
 		if ( scaleKeys[0]->GetTime() < loKeyTime ) {
 			loKeyTime = scaleKeys[0]->GetTime();
 		}
-		if ( scaleKeys[numKeys - 1]->GetTime() > hiKeyTime ) {
-			hiKeyTime = scaleKeys[numKeys - 1]->GetTime();
+		last = numKeys - 1;
+		if ( scaleKeys[last]->GetTime() > hiKeyTime ) {
+			hiKeyTime = scaleKeys[last]->GetTime();
 		}
 	}
 }

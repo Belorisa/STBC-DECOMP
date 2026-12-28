@@ -1,6 +1,6 @@
 # Rebuilding Star Trek: Bridge Commander — what worked and what we learned
 
-This is the story of the project so far, from 26 October to 10 December 2026, written for anyone curious about how it
+This is the story of the project so far, from 26 October to 28 December 2026, written for anyone curious about how it
 was done and especially for people starting a similar project. It covers what produced results, what didn't, what
 fooled us, and what we would do differently. If you read only one section, read "The biggest lesson: do the research
 before you start".
@@ -26,9 +26,9 @@ A few words used below:
 
 ## The numbers over time
 
-98.8% of the game's functions are rebuilt exactly (90.5% of the code by volume). The rest is written and compiles: 200
+98.9% of the game's functions are rebuilt exactly (91.6% of the code by volume). The rest is written and compiles: 216
 functions already give the original bytes but are held back until their source is proven or reads properly, and the last
-68 are on average 93% identical to the original, instruction for instruction.
+28 are on average 94% identical to the original, instruction for instruction.
 
 | date | functions matched | share of the code rebuilt | what drove it |
 |---|---|---|---|
@@ -40,13 +40,16 @@ functions already give the original bytes but are held back until their source i
 | 6 Dec | 22,414 | 87.0% | the hardest leftovers, one at a time |
 | 10 Dec | 22,458 | 87.5% | behaviour fixes; the rebuilt game tested against the original |
 | 25 Dec | 22,642 | 90.5% | a newer worker model, one compiler mechanism at a time; the engine's published text; a later game's tool build |
+| 28 Dec | 22,669 | 91.6% | the last unfinished functions two or three at a time; matched code reread against the engine's debug build |
 
-The repository has about 10,300 commits and 960 merged lanes. The curve has three phases:
+The repository has about 10,800 commits and 1,040 merged lanes. The curve has four phases:
 
 - **The first week:** 1,000 to 4,500 functions a day, whole modules at a time, wherever an existing source or a code
   generator could produce them.
 - **Mid-November:** 100 to 1,700 a day, drafting the rest of the program function by function.
 - **From late November:** about 10 a day, with empty days. Every function left had already beaten at least one worker.
+- **Since 27 December:** the count hardly moves, by design. The work went into making matched code say what the original
+  said (see "When the count stops being the goal").
 
 ## The biggest lesson: do the research before you start
 
@@ -97,8 +100,9 @@ address the code refers to. Only what it prints as matched counts as matched.
 
 Around it:
 
-- **Nothing that was matched can be lost silently.** Every merge is checked against the record of matched functions,
-  and any loss goes to the project owner to decide.
+- **Nothing that was matched can be lost silently.** Every merge is checked against the record of matched functions.
+  A loss is accepted only when strong evidence shows that the change behind it is right; anything else goes to the
+  project owner to decide.
 - **Workers can't change what judges them.** A hook stops them from editing the checker, the record or the compiler,
   and the merge refuses a lane that tried.
 - **A rule checker catches fakematches.** A function with the right bytes but suspicious source is kept and marked as
@@ -120,7 +124,7 @@ anything by hand, look for whatever a generator or a published source produced.
 
 - **A one-file brief per function** ("packet"): its current source, what still differs, the closest known compiler
   behaviours, and the identity of everything it calls. The first lane using these went 10 for 10.
-- **A notebook of compiler behaviours** ("levers"): about 800 short entries, one per thing the compiler decides
+- **A notebook of compiler behaviours** ("levers"): about 950 short entries, one per thing the compiler decides
   (inlining, register choice, floating point, data layout…), each with the instruction pattern that reveals it.
   It is reviewed every nine merges; the first review retired about 130 stale entries, one of which had sent a worker
   chasing a wall that didn't exist.
@@ -187,6 +191,28 @@ Four of the first five findings were the same mistake: our source read a member 
 called a small accessor function. Both give the same value, but the call changes the compiler's decisions just enough
 that the cards had blamed registers or inlining. A scanning tool found every such place, and lanes working from its
 list matched 10 functions in a day, after several rounds of zero.
+
+## When the count stops being the goal
+
+By late December almost everything matched, and the interesting question changed from "does it give the same bytes?" to
+"is this what they wrote?". Identical bytes don't answer that: many different sources compile to the same code.
+
+- **Compare matched code with a second build.** The engine's debug build was compiled without optimisation, so it keeps
+  nearly every statement the programmers wrote. We compiled our own source the same way and compared the two. About
+  3,000 of the engine's functions could be paired; some 2,570 now give the same code there too. Hundreds of functions
+  that had "matched" for weeks were rewritten on the way: a missing check, a helper written out by hand, a variable we
+  had made up.
+- **The program itself records which headers each file read, and in what order.** The original's start-up table lists
+  every class in the order its header came in. Checked against it, 202 of our files had their includes in another order;
+  29 are left. Nobody had thought of the table as evidence about source files until late in the project.
+- **A right change can cost a match.** Some functions change their machine code when an unrelated header declares one
+  thing more or less. Correcting a header on good evidence broke a few functions whose own source was untouched, and
+  later corrections brought most of them back. For weeks such corrections were held back to protect the count. The rule
+  now is the reverse: strong evidence goes in, the losses are listed, and the lost functions are worked again on the
+  better base.
+- **What stays unproven is listed, not claimed.** 216 functions give the right bytes but contain something the original
+  doesn't show, usually a named variable or a small helper. They are sorted by the kind of doubt, so that one decision
+  can settle a whole group.
 
 ## The history cards: helpful early, harmful late
 
@@ -257,6 +283,7 @@ What that taught us:
 | One compiler-behaviour change applied to 111 register problems | none matched |
 | Lanes that only studied compiler internals on near-misses | 6 lanes, no matches |
 | Scanning the whole code base for a pattern found once | 0 or 1 more each time |
+| Trying the plain version of about 100 held-back functions again after the headers had improved | none matched |
 
 The common thread: a method that changes one thing across many functions finds the few functions sensitive to that
 one thing. After that it finds nothing, and only a new kind of evidence (another build, a symbol table, a text) or a
@@ -288,10 +315,11 @@ new pattern gets things moving again.
 
 ## Where it stands
 
-On 25 December: 22,642 functions matched (90.5% of the program's code rebuilt from source), 200 more with the right
-bytes but held back until their source is proven or reads properly, and 68 still unfinished. The rebuilt source links into a game that plays, agrees
-with the original on 143 of 152 measured scenarios, and has its first list of the original game's own bugs. Next: the
-rechecks of the remaining 9 scenarios, and a pass that records which unfinished functions those scenarios exercise.
+On 28 December: 22,669 functions matched (91.6% of the program's code rebuilt from source), 216 more with the right
+bytes but held back until their source is proven or reads properly, and 28 still unfinished. The rebuilt source links
+into a game that plays, agrees with the original on 143 of 152 measured scenarios, and has its first list of the
+original game's own bugs. Next: the remaining corrections the other builds prove, the held-back functions, group by
+group, and more runs of the 9 scenarios still unsettled.
 
-We expect a few more matches a day from here, and perhaps 100 to 200 functions that will never match without a
-trick, because the decision that set their bytes left no evidence of what the original code said.
+The count will move little from here, and sometimes down when a correction costs a match. Some of the last functions may
+never match without a trick, because the decision that set their bytes left no evidence of what the original code said.

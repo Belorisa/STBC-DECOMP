@@ -10,51 +10,50 @@
 #include <string.h>
 
 #include "TGAnimTrack.h"
-#include "TGAnimBlender.h"
+// retail's run registers it before NiLinRotKey (0x8CF4D4)
+#include "NiTimeController.h"
 #include "NiLinRotKey.h"
 #include "NiLinPosKey.h"
 #include "NiLinFloatKey.h"
+#include "TGAnimBlender.h"
 #include "NiKeyframeController.h"
 #include "NiVisController.h"
-#include "NiCamera.h"
-#include "renderer/NiRender.h"
-#include "NiScreenPolygon.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006ca620 _$E52
-// FUNCTION: STBC 0x006ca630 _$E51
-// FUNCTION: STBC 0x006ca640 _$E91
-// FUNCTION: STBC 0x006ca650 _$E90
-// FUNCTION: STBC 0x006ca660 _$E71
-// FUNCTION: STBC 0x006ca670 _$E70
-// FUNCTION: STBC 0x006ca680 _$E80
-// FUNCTION: STBC 0x006ca690 _$E79
-// FUNCTION: STBC 0x006ca6a0 _$E95
-// FUNCTION: STBC 0x006ca6b0 _$E94
-// FUNCTION: STBC 0x006ca6c0 _$E99
-// FUNCTION: STBC 0x006ca6d0 _$E98
-// FUNCTION: STBC 0x006ca6e0 _$E140
-// FUNCTION: STBC 0x006ca6f0 _$E139
-// FUNCTION: STBC 0x006ca700 _$E143
-// FUNCTION: STBC 0x006ca710 _$E142
-// FUNCTION: STBC 0x006ca720 _$E146
-// FUNCTION: STBC 0x006ca730 _$E145
-// FUNCTION: STBC 0x006ca740 _$E103
-// FUNCTION: STBC 0x006ca750 _$E102
-// FUNCTION: STBC 0x006ca760 _$E107
-// FUNCTION: STBC 0x006ca770 _$E106
-// FUNCTION: STBC 0x006ca780 _$E111
-// FUNCTION: STBC 0x006ca790 _$E110
-// FUNCTION: STBC 0x006ca7a0 _$E126
-// FUNCTION: STBC 0x006ca7b0 _$E125
-// FUNCTION: STBC 0x006ca7e0 _$E135
-// FUNCTION: STBC 0x006ca7f0 _$E134
-// FUNCTION: STBC 0x006ca800 _$E150
-// FUNCTION: STBC 0x006ca810 _$E149
-// FUNCTION: STBC 0x006ca820 _$E154
-// FUNCTION: STBC 0x006ca830 _$E153
-// FUNCTION: STBC 0x006ca840 _$E158
-// FUNCTION: STBC 0x006ca850 _$E157
+// FUNCTION: STBC 0x006ca620 _$E68
+// FUNCTION: STBC 0x006ca630 _$E67
+// FUNCTION: STBC 0x006ca640 _$E84
+// FUNCTION: STBC 0x006ca650 _$E83
+// FUNCTION: STBC 0x006ca660 _$E98
+// FUNCTION: STBC 0x006ca670 _$E97
+// FUNCTION: STBC 0x006ca680 _$E107
+// FUNCTION: STBC 0x006ca690 _$E106
+// FUNCTION: STBC 0x006ca6a0 _$E111
+// FUNCTION: STBC 0x006ca6b0 _$E110
+// FUNCTION: STBC 0x006ca6c0 _$E115
+// FUNCTION: STBC 0x006ca6d0 _$E114
+// FUNCTION: STBC 0x006ca6e0 _$E118
+// FUNCTION: STBC 0x006ca6f0 _$E117
+// FUNCTION: STBC 0x006ca700 _$E121
+// FUNCTION: STBC 0x006ca710 _$E120
+// FUNCTION: STBC 0x006ca720 _$E124
+// FUNCTION: STBC 0x006ca730 _$E123
+// FUNCTION: STBC 0x006ca740 _$E128
+// FUNCTION: STBC 0x006ca750 _$E127
+// FUNCTION: STBC 0x006ca760 _$E132
+// FUNCTION: STBC 0x006ca770 _$E131
+// FUNCTION: STBC 0x006ca780 _$E136
+// FUNCTION: STBC 0x006ca790 _$E135
+// FUNCTION: STBC 0x006ca7a0 _$E151
+// FUNCTION: STBC 0x006ca7b0 _$E150
+// FUNCTION: STBC 0x006ca7e0 _$E160
+// FUNCTION: STBC 0x006ca7f0 _$E159
+// FUNCTION: STBC 0x006ca800 _$E166
+// FUNCTION: STBC 0x006ca810 _$E165
+// FUNCTION: STBC 0x006ca820 _$E170
+// FUNCTION: STBC 0x006ca830 _$E169
+// FUNCTION: STBC 0x006ca840 _$E174
+// FUNCTION: STBC 0x006ca850 _$E173
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x006ca570 _$E32
@@ -67,12 +66,12 @@
 // FUNCTION: STBC 0x006ca5e0 _$E36
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006ca5f0 _$E287
-// FUNCTION: STBC 0x006ca610 _$E286
+// FUNCTION: STBC 0x006ca5f0 _$E181
+// FUNCTION: STBC 0x006ca610 _$E180
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x006ca7c0 _$E131
-// FUNCTION: STBC 0x006ca7d0 _$E130
+// FUNCTION: STBC 0x006ca7c0 _$E156
+// FUNCTION: STBC 0x006ca7d0 _$E155
 
 /*
 ================

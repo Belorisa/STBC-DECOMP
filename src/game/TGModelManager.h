@@ -29,12 +29,12 @@
 #include "NiPointer.h"
 #include "NiObject.h"
 #include "TGSortedList.h"
-#include "TGModelContainer.h"
 
 class NiImage;
 
 class NiCamera;
 class TGAnimNode;
+class TGModelContainer;
 class TGStream;
 
 class TGModelManager {

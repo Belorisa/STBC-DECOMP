@@ -6,33 +6,24 @@
 
 #include "NiStencilProperty.h"
 #include "NiStream.h"
-#include "NiAVObject.h"
-#include "NiAccumulator.h"
-#include "NiDynamicEffect.h"
-#include "renderer/NiImage.h"
-#include "NiLight.h"
-#include "NiPointLight.h"
-#include "NiRawImageData.h"
-#include "renderer/NiRender.h"
-#include "NiSpotLight.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00808080 _$E227
+// FUNCTION: STBC 0x00808080 _$E98
 // FUNCTION: STBC 0x008080a0 _$E17
 // FUNCTION: STBC 0x008080c0 _$E15
 // FUNCTION: STBC 0x008080d0 _$E23
 // FUNCTION: STBC 0x008080f0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00808100 _$E37
-// FUNCTION: STBC 0x00808110 _$E41
-// FUNCTION: STBC 0x00808120 _$E45
-// FUNCTION: STBC 0x00808130 _$E49
-// FUNCTION: STBC 0x00808140 _$E53
-// FUNCTION: STBC 0x00808180 _$E58
+// FUNCTION: STBC 0x00808100 _$E53
+// FUNCTION: STBC 0x00808110 _$E57
+// FUNCTION: STBC 0x00808120 _$E61
+// FUNCTION: STBC 0x00808130 _$E65
+// FUNCTION: STBC 0x00808140 _$E69
+// FUNCTION: STBC 0x00808180 _$E74
 
-// FUNCTION: STBC 0x00807530 _$E209
-// FUNCTION: STBC 0x00807550 _$E206
+// FUNCTION: STBC 0x00807530 _$E80
+// FUNCTION: STBC 0x00807550 _$E77
 // DATA: STBC 0x9A2438 ?rtti@NiStencilProperty@@2VNiRTTI@@B
 const NiRTTI NiStencilProperty::rtti( "NiStencilProperty", &NiProperty::rtti );
 
@@ -44,8 +35,8 @@ NiStencilProperty::RegisterLoader
 // FUNCTION: STBC 0x807570 ?RegisterLoader@NiStencilProperty@@SAHXZ
 NiImplementRegister( NiStencilProperty )
 
-// FUNCTION: STBC 0x008076c0 _$E215
-// FUNCTION: STBC 0x008076e0 _$E212
+// FUNCTION: STBC 0x008076c0 _$E86
+// FUNCTION: STBC 0x008076e0 _$E83
 // DATA: STBC 0x9A241C
 NiPointer<NiStencilProperty> NiStencilProperty::defaultProperty;
 
@@ -66,8 +57,8 @@ public:
 	~_NiStencilPropertyInit() { NiStencilProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x00807720 _$E220
-// FUNCTION: STBC 0x00807800 _$E218
+// FUNCTION: STBC 0x00807720 _$E91
+// FUNCTION: STBC 0x00807800 _$E89
 static _NiStencilPropertyInit init;
 
 /*

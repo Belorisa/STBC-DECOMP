@@ -20,10 +20,10 @@
 
 #include "NiTStringMap.h"
 #include "TGSortedList.h"
-#include "TGAnimationEntry.h"
 
 class NiNode;
 class TGAnimBlender;
+class TGAnimationEntry;
 class TGStream;
 
 class TGAnimationManagerClass {

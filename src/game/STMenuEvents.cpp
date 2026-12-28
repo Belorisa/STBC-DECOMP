@@ -186,7 +186,7 @@ enabled, opened and highlighted flags.
 */
 // FUNCTION: STBC 0x005273f0
 void STMenu::UpdateStateColors( void ) {
-	int state = colorStates[IsOpenable()][flags & TGUIO_ENABLED][IsOpened()][( flags >> 2 ) & 1];
+	int state = colorStates[IsOpenable()][flags & TGUIO_ENABLED][IsOpened()][( flags & TGUIO_HIGHLIGHTED ) != 0];
 	if ( flags & TGUIO_SELECTED ) {
 		state = STMENU_STATE_SELECTED;
 	}

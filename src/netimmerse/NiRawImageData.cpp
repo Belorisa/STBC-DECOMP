@@ -6,27 +6,21 @@
 #include <string.h>
 
 #include "NiRawImageData.h"
-#include "NiCamera.h"
-#include "NiDynamicEffect.h"
 #include "renderer/NiD3DPixelFormat.h"
-#include "renderer/NiImage.h"
-#include "NiNode.h"
-#include "renderer/NiRender.h"
-#include "NiScreenPolygon.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007e0930 _$E236
+// FUNCTION: STBC 0x007e0930 _$E90
 // FUNCTION: STBC 0x007e0880 _$E17
 // FUNCTION: STBC 0x007e08a0 _$E15
 // FUNCTION: STBC 0x007e08b0 _$E23
 // FUNCTION: STBC 0x007e08d0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007e08e0 _$E37
-// FUNCTION: STBC 0x007e0920 _$E44
+// FUNCTION: STBC 0x007e08e0 _$E53
+// FUNCTION: STBC 0x007e0920 _$E60
 
-// FUNCTION: STBC 0x007de050 _$E213
-// FUNCTION: STBC 0x007de070 _$E210
+// FUNCTION: STBC 0x007de050 _$E67
+// FUNCTION: STBC 0x007de070 _$E64
 // DATA: STBC 0x9A15D0 ?rtti@NiRawImageData@@2VNiRTTI@@B
 const NiRTTI NiRawImageData::rtti( "NiRawImageData", &NiObject::rtti );
 
@@ -38,16 +32,16 @@ NiRawImageData::RegisterLoader
 // FUNCTION: STBC 0x7DE090 ?RegisterLoader@NiRawImageData@@SAHXZ
 NiImplementRegister( NiRawImageData )
 
-// FUNCTION: STBC 0x007de1e0 _$E219
-// FUNCTION: STBC 0x007de260 _$E216
+// FUNCTION: STBC 0x007de1e0 _$E73
+// FUNCTION: STBC 0x007de260 _$E70
 // DATA: STBC 0x9A15D8 ?PALETTIZED_DESC@NiRawImageData@@2VNiPixelDesc@@B
 const NiPixelDesc NiRawImageData::PALETTIZED_DESC( 8, true, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 );
-// FUNCTION: STBC 0x007de280 _$E224
-// FUNCTION: STBC 0x007de310 _$E222
+// FUNCTION: STBC 0x007de280 _$E78
+// FUNCTION: STBC 0x007de310 _$E76
 // DATA: STBC 0x9A15A8 ?RGB_DESC@NiRawImageData@@2VNiPixelDesc@@B
 const NiPixelDesc NiRawImageData::RGB_DESC( 24, false, 0xFF, 0xFF00, 0xFF0000, 0, 8, 8, 8, 0, 0, 8, 16, 0 );
-// FUNCTION: STBC 0x007de330 _$E229
-// FUNCTION: STBC 0x007de3c0 _$E227
+// FUNCTION: STBC 0x007de330 _$E83
+// FUNCTION: STBC 0x007de3c0 _$E81
 // DATA: STBC 0x9A1608 ?RGBA_DESC@NiRawImageData@@2VNiPixelDesc@@B
 const NiPixelDesc NiRawImageData::RGBA_DESC( 24, false, 0xFF, 0xFF00, 0xFF0000, 0xFF000000, 8, 8, 8, 8, 0, 8, 16, 24 );
 
@@ -170,9 +164,9 @@ bool NiRawImageData::Downsize( unsigned int width_, unsigned int height_ ) {
 	if ( width * height < width_ * height_ ) {
 		return false;
 	}
-	height = height_;
 	width = width_;
-	rowStride = pixelStride * width_;
+	height = height_;
+	rowStride = pixelStride * width;
 	return true;
 }
 
@@ -201,13 +195,13 @@ bool NiRawImageData::Copy( const NiRawImageData *source ) {
 		return false;
 	}
 
-	unsigned int size = source->pixelStride * source->height * source->width;
 	const unsigned char *sourceData = source->data;
 	unsigned char *destData = data;
+	unsigned int size = source->width * source->height * source->pixelStride;
 	if ( format == FORMAT_PALETTIZED ) {
 		const NiPaletteEntry *sourceEntry = source->palette;
 		NiPaletteEntry *destEntry = palette;
-		for ( int i = 0; i < 256; i++ ) {
+		for ( unsigned int i = 0; i < 256; i++ ) {
 			*destEntry++ = *sourceEntry++;
 		}
 	}
@@ -259,7 +253,7 @@ bool NiRawImageData::Resize( const NiRawImageData *source, unsigned int newWidth
 			srcY = y * srcHeight / newHeight;
 			for ( x = 0; x < newWidth; x++ ) {
 				srcX = x * srcWidth / newWidth;
-				*dest++ = src[srcWidth * srcY + srcX];
+				*dest++ = *( src + srcWidth * srcY + srcX );
 			}
 		}
 		break;
@@ -320,14 +314,17 @@ bool NiRawImageData::Halve( const NiRawImageData *source ) {
 	unsigned char *dest = data;
 	unsigned char *src = source->data;
 	switch ( source->format ) {
-	case FORMAT_RGBA:
+	case FORMAT_PALETTIZED:
 		for ( y = 0; y < height; y++ ) {
 			for ( x = 0; x < width; x++ ) {
-				*dest++ = ( src[0] + src[4] + src[source->rowStride] + src[source->rowStride + 4] ) / 4u;
-				*dest++ = ( src[1] + src[5] + src[source->rowStride + 1] + src[source->rowStride + 5] ) / 4u;
-				*dest++ = ( src[2] + src[6] + src[source->rowStride + 2] + src[source->rowStride + 6] ) / 4u;
-				*dest++ = ( src[3] + src[7] + src[source->rowStride + 3] + src[source->rowStride + 7] ) / 4u;
-				src += 8;
+				NiPaletteEntry *entry00 = &source->palette[src[0]];
+				NiPaletteEntry *entry01 = &source->palette[src[1]];
+				NiPaletteEntry *entry10 = &source->palette[src[source->rowStride]];
+				NiPaletteEntry *entry11 = &source->palette[src[source->rowStride + 1]];
+				*dest++ = ( entry00->red + entry01->red + entry10->red + entry11->red ) / 4u;
+				*dest++ = ( entry00->green + entry01->green + entry10->green + entry11->green ) / 4u;
+				*dest++ = ( entry00->blue + entry01->blue + entry10->blue + entry11->blue ) / 4u;
+				src += 2;
 			}
 			src += source->rowStride;
 		}
@@ -343,17 +340,14 @@ bool NiRawImageData::Halve( const NiRawImageData *source ) {
 			src += source->rowStride;
 		}
 		break;
-	case FORMAT_PALETTIZED:
+	case FORMAT_RGBA:
 		for ( y = 0; y < height; y++ ) {
 			for ( x = 0; x < width; x++ ) {
-				NiPaletteEntry *entry00 = &source->palette[src[0]];
-				NiPaletteEntry *entry01 = &source->palette[src[1]];
-				NiPaletteEntry *entry10 = &source->palette[src[source->rowStride]];
-				NiPaletteEntry *entry11 = &source->palette[src[source->rowStride + 1]];
-				src += 2;
-				*dest++ = ( entry00->red + entry01->red + entry10->red + entry11->red ) / 4u;
-				*dest++ = ( entry00->green + entry01->green + entry10->green + entry11->green ) / 4u;
-				*dest++ = ( entry00->blue + entry01->blue + entry10->blue + entry11->blue ) / 4u;
+				*dest++ = ( src[0] + src[4] + src[source->rowStride] + src[source->rowStride + 4] ) / 4u;
+				*dest++ = ( src[1] + src[5] + src[source->rowStride + 1] + src[source->rowStride + 5] ) / 4u;
+				*dest++ = ( src[2] + src[6] + src[source->rowStride + 2] + src[source->rowStride + 6] ) / 4u;
+				*dest++ = ( src[3] + src[7] + src[source->rowStride + 3] + src[source->rowStride + 7] ) / 4u;
+				src += 8;
 			}
 			src += source->rowStride;
 		}
@@ -692,8 +686,7 @@ or, with an alpha mask, to RGBA by the masks, shifts and losses of its
 pixel format; a twenty-four bit one without alpha is copied as it is if
 red comes first, or with red and blue exchanged if blue does. False for
 any other format. Statements as the debug copy has them (AnimOnly.exe
-0x40CB79, NiRawImageData.cpp), which reads the masks through an accessor
-(0x40E550) this tree's NiPixelDesc doesn't declare yet.
+0x40CB79, NiRawImageData.cpp).
 
 Named by DamageTool.exe (0x43FD40).
 ================
@@ -927,108 +920,115 @@ Named by DamageTool.exe (0x440390: its symbol follows ConvertColorkeyToAlpha, as
 */
 // FUNCTION: STBC 0x7DFFF0
 bool NiRawImageData::Blt( const NiRawImageData *source, unsigned int x, unsigned int y, float alpha ) {
-	if ( !source || format == FORMAT_PALETTIZED ) {
+	if ( !source || GetFormat() == FORMAT_PALETTIZED ) {
 		return false;
 	}
 
 	unsigned char alphaByte = (unsigned char)( alpha * 255.0f );
-	unsigned char *dstRow = data;
-	if ( x >= source->width || y >= source->height ) {
+	unsigned char *dstRow = GetPixels();
+	const unsigned char *srcRow = source->GetPixels();
+	if ( x >= source->GetWidth() || y >= source->GetHeight() ) {
 		return false;
 	}
 
-	const unsigned char *srcRow = ( *source )( x, y );
-	unsigned int columns = source->width - x;
-	unsigned int rows = source->height - y;
-	if ( columns > width ) {
-		columns = width;
+	srcRow += source->GetRowStride() * y;
+	srcRow += x * source->GetPixelStride();
+	unsigned int columns = source->GetWidth() - x;
+	unsigned int rows = source->GetHeight() - y;
+	if ( columns > GetWidth() ) {
+		columns = GetWidth();
 	}
-	if ( rows > height ) {
-		rows = height;
+	if ( rows > GetHeight() ) {
+		rows = GetHeight();
 	}
 
-	if ( format == FORMAT_RGBA ) {
-		switch ( source->format ) {
-		case FORMAT_RGBA: {
-			for ( unsigned int j = 0; j < rows; j++ ) {
-				memcpy( dstRow, srcRow, columns * 4 );
-				srcRow += source->rowStride;
-				dstRow += rowStride;
-			}
-			break;
-		}
-		case FORMAT_RGB: {
-			for ( unsigned int j = 0; j < rows; j++ ) {
-				unsigned char *dst = dstRow;
-				const unsigned char *src = srcRow;
-				for ( unsigned int i = 0; i < columns; i++ ) {
-					*dst++ = *src++;
-					*dst++ = *src++;
-					*dst++ = *src++;
-					*dst++ = alphaByte;
-				}
-				srcRow += source->rowStride;
-				dstRow += rowStride;
-			}
-			break;
-		}
-		case FORMAT_PALETTIZED: {
-			for ( unsigned int j = 0; j < rows; j++ ) {
-				unsigned char *dst = dstRow;
-				const unsigned char *src = srcRow;
-				for ( unsigned int i = 0; i < columns; i++ ) {
+	unsigned char *dst;
+	const unsigned char *src;
+	unsigned int i;
+	unsigned int j;
+
+	if ( GetFormat() == FORMAT_RGBA ) {
+		switch ( source->GetFormat() ) {
+		case FORMAT_PALETTIZED:
+			for ( j = 0; j < rows; j++ ) {
+				dst = dstRow;
+				src = srcRow;
+				for ( i = 0; i < columns; i++ ) {
 					NiPaletteEntry *entry = &source->palette[*src++];
 					*dst++ = entry->red;
 					*dst++ = entry->green;
 					*dst++ = entry->blue;
 					*dst++ = alphaByte;
 				}
-				srcRow += source->rowStride;
-				dstRow += rowStride;
+				srcRow += source->GetRowStride();
+				dstRow += GetRowStride();
+			}
+			break;
+		case FORMAT_RGB:
+			for ( j = 0; j < rows; j++ ) {
+				dst = dstRow;
+				src = srcRow;
+				for ( i = 0; i < columns; i++ ) {
+					*dst++ = *src++;
+					*dst++ = *src++;
+					*dst++ = *src++;
+					*dst++ = alphaByte;
+				}
+				srcRow += source->GetRowStride();
+				dstRow += GetRowStride();
+			}
+			break;
+		case FORMAT_RGBA:
+			for ( j = 0; j < rows; j++ ) {
+				// LINEAGE: AnimOnly.exe 0x40D793 (NiRawImageData.cpp) sets the two pointers here too, unread
+				dst = dstRow;
+				src = srcRow;
+				memcpy( dstRow, srcRow, columns * 4 );
+				srcRow += source->GetRowStride();
+				dstRow += GetRowStride();
 			}
 			break;
 		}
-		}
 	} else {
-		switch ( source->format ) {
-		case FORMAT_RGBA: {
-			for ( unsigned int j = 0; j < rows; j++ ) {
-				unsigned char *dst = dstRow;
-				const unsigned char *src = srcRow;
-				for ( unsigned int i = 0; i < columns; i++ ) {
+		switch ( source->GetFormat() ) {
+		case FORMAT_PALETTIZED:
+			for ( j = 0; j < rows; j++ ) {
+				dst = dstRow;
+				src = srcRow;
+				for ( i = 0; i < columns; i++ ) {
+					NiPaletteEntry *entry = &source->palette[*src++];
+					*dst++ = entry->red;
+					*dst++ = entry->green;
+					*dst++ = entry->blue;
+				}
+				srcRow += source->GetRowStride();
+				dstRow += GetRowStride();
+			}
+			break;
+		case FORMAT_RGB:
+			for ( j = 0; j < rows; j++ ) {
+				// LINEAGE: AnimOnly.exe 0x40D793 (NiRawImageData.cpp) sets the two pointers here too, unread
+				dst = dstRow;
+				src = srcRow;
+				memcpy( dstRow, srcRow, columns * 3 );
+				srcRow += source->GetRowStride();
+				dstRow += GetRowStride();
+			}
+			break;
+		case FORMAT_RGBA:
+			for ( j = 0; j < rows; j++ ) {
+				dst = dstRow;
+				src = srcRow;
+				for ( i = 0; i < columns; i++ ) {
 					*dst++ = *src++;
 					*dst++ = *src++;
 					*dst++ = *src++;
 					src++;
 				}
-				srcRow += source->rowStride;
-				dstRow += rowStride;
+				srcRow += source->GetRowStride();
+				dstRow += GetRowStride();
 			}
 			break;
-		}
-		case FORMAT_RGB: {
-			for ( unsigned int j = 0; j < rows; j++ ) {
-				memcpy( dstRow, srcRow, columns * 3 );
-				srcRow += source->rowStride;
-				dstRow += rowStride;
-			}
-			break;
-		}
-		case FORMAT_PALETTIZED: {
-			for ( unsigned int j = 0; j < rows; j++ ) {
-				unsigned char *dst = dstRow;
-				const unsigned char *src = srcRow;
-				for ( unsigned int i = 0; i < columns; i++ ) {
-					NiPaletteEntry *entry = &source->palette[*src++];
-					*dst++ = entry->red;
-					*dst++ = entry->green;
-					*dst++ = entry->blue;
-				}
-				srcRow += source->rowStride;
-				dstRow += rowStride;
-			}
-			break;
-		}
 		}
 	}
 	return true;
@@ -1050,13 +1050,13 @@ NiObject *NiRawImageData::CreateClone() {
 ================
 NiRawImageData::CopyMembers
 
-Copies nothing: an image is shared by its clones. The name is
+Never called: an image is shared by its clones. The name is
 DamageTool.exe's (0x4406B0).
 ================
 */
 // FUNCTION: STBC 0x7E0310
 void NiRawImageData::CopyMembers( NiRawImageData *dest ) {
-	NiObject::CopyMembers( dest );
+	assert( false );
 }
 
 /*

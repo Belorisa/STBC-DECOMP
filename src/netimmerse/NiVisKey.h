@@ -29,6 +29,7 @@ public:
 	bool					operator!=( const NiVisKey &key ) const { return !( *this == key ); }
 
 	float					GetTime() const { return time; }
+	bool					GetVisible() const { return visible; }	// name after the member (AnimOnly.exe 0x4A7B70)
 
 	NiVisKey *				Copy() const;		// name invented
 

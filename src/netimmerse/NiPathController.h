@@ -24,6 +24,7 @@
 #ifndef __NIPATHCONTROLLER_H__
 #define __NIPATHCONTROLLER_H__
 
+#include "NiAVObject.h"
 #include "NiTimeController.h"
 #include "NiPosData.h"
 #include "NiFloatData.h"
@@ -48,8 +49,8 @@ public:
 	public:
 								LinkRecord() { pathDataLinkID = 0; pctDataLinkID = 0; }
 
-		unsigned int			pathDataLinkID;
-		unsigned int			pctDataLinkID;
+		NiPosData *				pathDataLinkID;
+		NiFloatData *			pctDataLinkID;
 	};
 
 	// FUNCTION: STBC 0x7AE8C0 ?GetRTTI@NiPathController@@UBEPBVNiRTTI@@XZ

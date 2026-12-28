@@ -26,7 +26,6 @@
 #define __NIPSYSCONTROLLER_H__
 
 #include "NiColorData.h"
-#include "NiForce.h"
 #include "NiObjectNET.h"
 #include "NiMatrix3.h"
 #include "NiPoint3.h"
@@ -35,6 +34,9 @@
 #include "NiStreamMacros.h"
 
 class NiAVObject;
+// declared only: retail registers NiForce behind this class in its unit (0x8D5C54,
+// 0x8D5C58)
+class NiForce;
 class NiNode;
 class NiParticles;
 class NiTriShape;
@@ -61,17 +63,15 @@ public:
 									colorDataLinkID = 0;
 								}
 
-		unsigned int			particleObjectLinkID;
-		unsigned int			colorDataLinkID;
-		// TODO identity: the element types. The arrays' vtables differ from
-		// those of NiTArray<unsigned int> (0x88B914) and NiTArray<unsigned
-		// long> (0x8990D8); the first (0x8987F0) is NiDynamicEffect::LinkRecord's
-		// NiTArray<int>; the second (0x88BA2C, destructors 0x46C540 and
+		NiNode *				particleObjectLinkID;
+		NiColorData *			colorDataLinkID;
+		// The first array's vtable (0x8987F0) is NiDynamicEffect::LinkRecord's
+		// NiTArray<NiNode *>; the second (0x88BA2C, destructors 0x46C540 and
 		// 0x46C630) is OBBForest's array of triangle shapes (built at 0x463FC0),
 		// so it is an NiTArray<NiTriShape *>; the force and collider arrays
 		// share the third (0x8987EC), taken as the pointer type the IDs stand
 		// for, as NiNode::LinkRecord's are
-		NiTArray<int>			particleObjectLinkIDs;
+		NiTArray<NiNode *>		particleObjectLinkIDs;
 		NiTArray<NiTriShape *>	savedParticleLinkIDs;
 		NiTArray<NiForce *>		forceLinkIDs;
 		NiTArray<NiForce *>		colliderLinkIDs;
@@ -301,7 +301,7 @@ protected:
 	// compares them
 	float					emitterDepth;
 	float					lifeSpanVar;
-	int						unknown54;
+	int						unknown54;			// both 0 after construction; only streamed, copied and compared
 	int						unknown58;
 	unsigned int			numParticleObjects;
 	unsigned int			maxNumParticles;
@@ -335,7 +335,7 @@ protected:
 	float					rotationPeriod;
 	float					rotationPeriodVar;
 	int						useRotationAxis;
-	float					unknown108;
+	float					unknown108;			// 0 after construction; only streamed, copied and compared
 	NiPoint3				rotationAxis;		// NiPoint3::UNIT_X after construction
 	// the time ResetParticles runs the system for before the start, five
 	// steps a second (name invented, after the lineage's "run-up")

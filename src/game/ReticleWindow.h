@@ -109,7 +109,7 @@ protected:
 	long			targetID;				// 0x4C the object the reticle follows; 0 for none (invented name)
 	TGIcon *		corners[4];				// 0x50 "ReticleTextures" icons 0 to 3, one in each corner (invented name)
 	TGIcon *		targetArrow;			// 0x60 the "TargetArrow" icon, alone in a pane (invented name)
-	float			unknown64;				// 0x64
+	float			unknown64;				// 0x64 only saved and loaded, as 0x68
 	float			unknown68;				// 0x68
 	TGRect			reticleRect;			// 0x6C where PlaceOnObject put the reticle or the target arrow, on the screen (invented name)
 

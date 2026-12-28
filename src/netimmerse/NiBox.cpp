@@ -6,8 +6,8 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007bf9c0 _$E44
-// FUNCTION: STBC 0x007bf9e0 _$E43
+// FUNCTION: STBC 0x007bf9c0 _$E60
+// FUNCTION: STBC 0x007bf9e0 _$E59
 // FUNCTION: STBC 0x007bf9f0 _$E17
 // FUNCTION: STBC 0x007bfa00 _$E14
 // FUNCTION: STBC 0x007bfa10 _$E16
@@ -72,6 +72,7 @@ adds a degenerate-case check.
 */
 // FUNCTION: STBC 0x7BF5C0
 void NiBox::CreateFromData( unsigned short count, const NiPoint3 *points ) {
+	assert( count > 0 && points );
 	center = points[0];
 	unsigned short i;
 	for ( i = 1; i < count; i++ ) {
@@ -167,5 +168,5 @@ void NiBox::SaveBinary( NiStream &stream ) {
 	for ( int i = 0; i < 3; i++ ) {
 		axis[i].SaveBinary( stream );
 	}
-	NiBinaryStreamSave( *stream.GetOstr(), extent, 3 );
+	NiStreamSaveBinary( stream, extent, 3 );
 }

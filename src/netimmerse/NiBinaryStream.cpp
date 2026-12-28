@@ -1,6 +1,7 @@
 // NiBinaryStream.cpp -- the abstract byte stream
 
 #include "NiRTLib.h"
+#include <assert.h>
 #include "NiBinaryStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
@@ -33,11 +34,10 @@ Quirk: a line cut at maxBytes - 1 loses its last byte to the terminator.
 // FUNCTION: STBC 0x86EC40
 unsigned int NiBinaryStream::GetLine( char *buffer, unsigned int maxBytes ) {
 	unsigned int i = 0;
+	assert( maxBytes > 0 );
 	while ( i + 1 < maxBytes ) {
-		if ( Read( &buffer[i], 1 ) != 1 ) {
-			break;
-		}
-		if ( buffer[i++] == '\n' ) {
+		unsigned int bytesRead = Read( &buffer[i], 1 );	// (name invented)
+		if ( bytesRead != 1 || buffer[i++] == '\n' ) {
 			break;
 		}
 	}

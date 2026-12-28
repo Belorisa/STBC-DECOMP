@@ -8,7 +8,7 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00816b30 _$E42
+// FUNCTION: STBC 0x00816b30 _$E58
 // FUNCTION: STBC 0x00816b50 _$E17
 // FUNCTION: STBC 0x00816b70 _$E15
 // FUNCTION: STBC 0x00816b80 _$E23
@@ -48,7 +48,7 @@ The plane with the given normal through a point.
 // FUNCTION: STBC 0x8168B0 ??0NiPlane@@QAE@ABVNiPoint3@@0@Z
 NiPlane::NiPlane( const NiPoint3 &normal_, const NiPoint3 &point ) {
 	normal = normal_;
-	constant = normal_.Dot( point );
+	constant = normal_ * point;
 }
 
 /*
@@ -64,7 +64,7 @@ NiPlane::NiPlane( const NiPoint3 &point0, const NiPoint3 &point1, const NiPoint3
 	NiPoint3 edge0 = point1 - point0;
 	NiPoint3 edge1 = point2 - point1;
 	normal = edge0.UnitCross( edge1 );
-	constant = normal.Dot( point0 );
+	constant = normal * point0;
 }
 
 /*

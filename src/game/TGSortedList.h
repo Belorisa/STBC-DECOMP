@@ -122,23 +122,23 @@ public:
 	// FUNCTION: STBC 0x006a2e60 ?DeleteAt@?$TGSortedList@UTGGroupPlayer@@H@@QAEXH@Z @game/TGNetwork
 	// FUNCTION: STBC 0x006a2f60 ?DeleteAt@?$TGSortedList@VTGNetGroup@@PAD@@QAEXH@Z @game/MultiplayerGame
 	void			DeleteAt( int index ) {
-						if ( index < count && items != NULL ) {
-							delete items[index];
-							memmove( &items[index], &items[index + 1], ( count - ( index + 1 ) ) * sizeof( T * ) );
-							count--;
-						}
+						if ( index >= count || items == NULL ) return;
+						delete items[index];
+						memmove( &items[index], &items[index + 1], ( count - ( index + 1 ) ) * sizeof( T * ) );
+						count--;
 					}
 
 	// Takes the element at the index out of the array; it is not deleted.
+	// The early return is Tesla_pt.exe's (0x87A4E0), as in its Remove( KEY )
+	// (0x87A410); DeleteAt and Delete( KEY ), which it lacks, follow them.
 	// The index must not be negative.
 	// FUNCTION: STBC 0x004017e0 ?RemoveAt@?$TGSortedList@VTGNetPlayer@@H@@QAEXH@Z @game/ChangeRenderedSetAction
 	// FUNCTION: STBC 0x00417120 ?RemoveAt@?$TGSortedList@VObjectClass@@J@@QAEXH@Z @game/SetClass
 	// FUNCTION: STBC 0x004a3b20 ?RemoveAt@?$TGSortedList@VPlacementObject@@J@@QAEXH@Z @game/PlacementObject
 	void			RemoveAt( int index ) {
-						if ( index < count && items != NULL ) {
-							memmove( &items[index], &items[index + 1], ( count - ( index + 1 ) ) * sizeof( T * ) );
-							count--;
-						}
+						if ( index >= count || items == NULL ) return;
+						memmove( &items[index], &items[index + 1], ( count - ( index + 1 ) ) * sizeof( T * ) );
+						count--;
 					}
 
 	// The element with the key; NULL when there is none. The name is the
@@ -169,16 +169,15 @@ public:
 	// Deletes the element with the key and takes it out of the array.
 	// The array test before the search is the original's: retail tests the
 	// items ahead of the out-of-line Find in MultiplayerGame's forwards
-	// (0x69FDA0). Written `if ( items )`: its cost (67, two units under the
-	// `!= NULL` form) is what spends MultiplayerGame::DeletePlayerHandler's
+	// (0x69FDA0). Written `!items`: its cost (two units under the
+	// `== NULL` form) is what spends MultiplayerGame::DeletePlayerHandler's
 	// inline budget as retail does (member Find expanded, DeleteAt called).
 	// FUNCTION: STBC 0x004018c0 ?Delete@?$TGSortedList@VTGNetPlayer@@H@@QAEXH@Z @game/ChangeRenderedSetAction
 	void			Delete( KEY key ) {
-						if ( items ) {
-							int index = Find( key );
-							if ( index >= 0 ) {
-								DeleteAt( index );
-							}
+						if ( !items ) return;
+						int index = Find( key );
+						if ( index >= 0 ) {
+							DeleteAt( index );
 						}
 					}
 
@@ -194,11 +193,10 @@ public:
 	// Takes the element with the key out of the array; it is not deleted.
 	// FUNCTION: STBC 0x00401ab0 ?Remove@?$TGSortedList@VTGNetPlayer@@H@@QAEXH@Z @game/ChangeRenderedSetAction
 	void			Remove( KEY key ) {
-						if ( items != NULL ) {
-							int index = Find( key );
-							if ( index >= 0 ) {
-								RemoveAt( index );
-							}
+						if ( items == NULL ) return;
+						int index = Find( key );
+						if ( index >= 0 ) {
+							RemoveAt( index );
 						}
 					}
 
@@ -234,7 +232,15 @@ public:
 	// FUNCTION: STBC 0x00401cb0 ?RemoveAll@?$TGSortedList@VTGNetPlayer@@H@@QAEXXZ @game/ChangeRenderedSetAction
 	void			RemoveAll( void ) { count = 0; }
 
-	// The index of the element with the key; -1 when there is none.
+	// The index of the element with the key; -1 when there is none. The early
+	// return for an empty array is Tesla_pt.exe's own (a debug build: 0x87A6D0,
+	// and 0x87A7B0 for the element's Find: `cmp [items], 0; jne; or eax, -1;
+	// jmp` to the end), as in its GetItem (0x87A380); nested inside
+	// `if ( items != NULL )` the TGNetGroup_Validate wrapper's (0x5E6B50)
+	// inlined DeleteAt adds the count and the index in the other order. Which
+	// spelling of the test it was only the inline budget shows: `!items`
+	// expands one more Find in TGNetwork::SendTGMessageToGroup (0x6B4EC0)
+	// than retail does.
 	// FUNCTION: STBC 0x00401cc0 ?Find@?$TGSortedList@VTGNetPlayer@@H@@QAEHH@Z @game/TGNetwork
 	// FUNCTION: STBC 0x006cc730 ?Find@?$TGSortedList@VTGNodeAnimation@@PBD@@QAEHPBD@Z @game/TGAnimationEntry
 	// FUNCTION: STBC 0x004055a0 ?Find@?$TGSortedList@VSetClass@@PAD@@QAEHPAD@Z @game/ExplodeParticleController
@@ -244,20 +250,19 @@ public:
 	// FUNCTION: STBC 0x00417170 ?Find@?$TGSortedList@VObjectClass@@J@@QAEHJ@Z @game/SetClass
 	// FUNCTION: STBC 0x00417a30 ?Find@?$TGSortedList@VCameraObjectClass@@J@@QAEHJ@Z @game/SetClass
 	int				Find( KEY key ) {
-						if ( items != NULL ) {
-							int high = count - 1;
-							int low = 0;
-							while ( high >= low ) {
-								int middle = ( low + high ) >> 1;
-								int result = items[middle]->CompareKey( key );
-								if ( result == 0 ) {
-									return middle;
-								}
-								if ( result > 0 ) {
-									low = middle + 1;
-								} else {
-									high = middle - 1;
-								}
+						if ( items == NULL ) return -1;
+						int high = count - 1;
+						int low = 0;
+						while ( high >= low ) {
+							int middle = ( low + high ) >> 1;
+							int result = items[middle]->CompareKey( key );
+							if ( result == 0 ) {
+								return middle;
+							}
+							if ( result > 0 ) {
+								low = middle + 1;
+							} else {
+								high = middle - 1;
 							}
 						}
 						return -1;
@@ -267,20 +272,19 @@ public:
 	// there is none.
 	// FUNCTION: STBC 0x00401d70 ?Find@?$TGSortedList@VTGNetPlayer@@H@@QAEHPAVTGNetPlayer@@@Z @game/ChangeRenderedSetAction
 	int				Find( T *item ) {
-						if ( items != NULL ) {
-							int high = count - 1;
-							int low = 0;
-							while ( high >= low ) {
-								int middle = ( low + high ) >> 1;
-								int result = items[middle]->Compare( item );
-								if ( result == 0 ) {
-									return middle;
-								}
-								if ( result > 0 ) {
-									low = middle + 1;
-								} else {
-									high = middle - 1;
-								}
+						if ( items == NULL ) return -1;
+						int high = count - 1;
+						int low = 0;
+						while ( high >= low ) {
+							int middle = ( low + high ) >> 1;
+							int result = items[middle]->Compare( item );
+							if ( result == 0 ) {
+								return middle;
+							}
+							if ( result > 0 ) {
+								low = middle + 1;
+							} else {
+								high = middle - 1;
 							}
 						}
 						return -1;

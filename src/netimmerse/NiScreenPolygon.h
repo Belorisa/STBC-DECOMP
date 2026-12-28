@@ -57,7 +57,7 @@ public:
 	// FUNCTION: STBC 0x7E6FE0 ??1LinkRecord@NiScreenPolygon@@UAE@XZ
 	class LinkRecord : public NiObject::LinkRecord {
 	public:
-		NiTArray<unsigned int>	propertyLinkIDs;
+		NiTArray<NiProperty *>	propertyLinkIDs;
 	};
 
 	// FUNCTION: STBC 0x7E7920 ?GetRTTI@NiScreenPolygon@@UBEPBVNiRTTI@@XZ

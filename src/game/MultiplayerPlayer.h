@@ -39,6 +39,8 @@ public:
 	// ChecksumCompleteHandler calls the player list's GetItem out of line; the bare member gives none.
 	long			GetPlayerID( void ) { return playerID; }
 	long			GetShipID( void ) { return shipID; }		// (invented)
+	// (invented): only the order of ChecksumCompleteHandler's reloads shows it (0x6A1C7A)
+	bool			IsInUse( void ) { return inUse; }
 
 	bool			inUse;					// 0x04
 	long			playerID;				// 0x08 the network ID

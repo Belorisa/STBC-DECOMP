@@ -53,11 +53,6 @@ public:
 	virtual int				Type() { return WIREFRAME; }
 	static int				GetType() { return WIREFRAME; }
 
-	// the property's type number (Type, and GetType for the class)
-	enum {
-		WIREFRAME			= 8
-	};
-
 							// FUNCTION: STBC 0x46C610 ??0NiWireframeProperty@@QAE@XZ @game/OBBRoot
 							NiWireframeProperty() { SetWireframe( false ); }
 

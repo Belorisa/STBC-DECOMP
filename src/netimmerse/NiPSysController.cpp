@@ -4,88 +4,88 @@
 #include <math.h>
 #include <stdlib.h>
 
-#include "NiPSysController.h"
+#include "NiAutoParticles.h"
+#include "NiTriShape.h"
 #include "NiNode.h"
+#include "NiPSysController.h"
+#include "NiForce.h"
+#include "NiGravity.h"
+#include "NiParticleBomb.h"
+#include "NiSphericalCollider.h"
+#include "NiPlanarCollider.h"
+#include "NiPosKey.h"
+#include "NiLinColorKey.h"
 #include "NiParticles.h"
 #include "NiParticlesData.h"
 #include "NiMath.h"
-#include "NiAutoParticles.h"
 #include "NiAutoParticlesData.h"
 #include "NiColorData.h"
 #include "NiColorKey.h"
-#include "NiForce.h"
-#include "NiGravity.h"
-#include "NiLinColorKey.h"
-#include "NiParticleBomb.h"
-#include "NiPlanarCollider.h"
-#include "NiPosKey.h"
-#include "NiSphericalCollider.h"
-#include "NiTriShape.h"
 #include "NiTriShapeData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007b33c0 _$E37
-// FUNCTION: STBC 0x007b33d0 _$E36
-// FUNCTION: STBC 0x007b33e0 _$E61
-// FUNCTION: STBC 0x007b33f0 _$E60
-// FUNCTION: STBC 0x007b3400 _$E65
-// FUNCTION: STBC 0x007b3410 _$E64
-// FUNCTION: STBC 0x007b3420 _$E69
-// FUNCTION: STBC 0x007b3430 _$E68
-// FUNCTION: STBC 0x007b3440 _$E85
-// FUNCTION: STBC 0x007b3450 _$E84
-// FUNCTION: STBC 0x007b3460 _$E100
-// FUNCTION: STBC 0x007b3470 _$E99
-// FUNCTION: STBC 0x007b3800 _$E118
-// FUNCTION: STBC 0x007b3810 _$E117
-// FUNCTION: STBC 0x007b3940 _$E122
-// FUNCTION: STBC 0x007b3950 _$E121
-// FUNCTION: STBC 0x007b3960 _$E126
-// FUNCTION: STBC 0x007b3970 _$E125
-// FUNCTION: STBC 0x007b3980 _$E133
-// FUNCTION: STBC 0x007b3990 _$E132
-// FUNCTION: STBC 0x007b39a0 _$E137
-// FUNCTION: STBC 0x007b39b0 _$E136
-// FUNCTION: STBC 0x007b39c0 _$E141
-// FUNCTION: STBC 0x007b39d0 _$E140
-// FUNCTION: STBC 0x007b3a60 _$E105
-// FUNCTION: STBC 0x007b3a70 _$E104
-// FUNCTION: STBC 0x007b3a80 _$E109
-// FUNCTION: STBC 0x007b3a90 _$E108
-// FUNCTION: STBC 0x007b3aa0 _$E49
-// FUNCTION: STBC 0x007b3ab0 _$E48
-// FUNCTION: STBC 0x007b3ac0 _$E53
-// FUNCTION: STBC 0x007b3ad0 _$E52
-// FUNCTION: STBC 0x007b3b80 _$E81
-// FUNCTION: STBC 0x007b3b90 _$E80
-// FUNCTION: STBC 0x007b3bd0 _$E57
-// FUNCTION: STBC 0x007b3be0 _$E56
+// FUNCTION: STBC 0x007b33c0 _$E53
+// FUNCTION: STBC 0x007b33d0 _$E52
+// FUNCTION: STBC 0x007b33e0 _$E57
+// FUNCTION: STBC 0x007b33f0 _$E56
+// FUNCTION: STBC 0x007b3400 _$E61
+// FUNCTION: STBC 0x007b3410 _$E60
+// FUNCTION: STBC 0x007b3420 _$E65
+// FUNCTION: STBC 0x007b3430 _$E64
+// FUNCTION: STBC 0x007b3440 _$E69
+// FUNCTION: STBC 0x007b3450 _$E68
+// FUNCTION: STBC 0x007b3460 _$E91
+// FUNCTION: STBC 0x007b3470 _$E90
+// FUNCTION: STBC 0x007b3800 _$E104
+// FUNCTION: STBC 0x007b3810 _$E103
+// FUNCTION: STBC 0x007b3940 _$E108
+// FUNCTION: STBC 0x007b3950 _$E107
+// FUNCTION: STBC 0x007b3960 _$E112
+// FUNCTION: STBC 0x007b3970 _$E111
+// FUNCTION: STBC 0x007b3980 _$E119
+// FUNCTION: STBC 0x007b3990 _$E118
+// FUNCTION: STBC 0x007b39a0 _$E123
+// FUNCTION: STBC 0x007b39b0 _$E122
+// FUNCTION: STBC 0x007b39c0 _$E127
+// FUNCTION: STBC 0x007b39d0 _$E126
+// FUNCTION: STBC 0x007b3a60 _$E150
+// FUNCTION: STBC 0x007b3a70 _$E149
+// FUNCTION: STBC 0x007b3a80 _$E154
+// FUNCTION: STBC 0x007b3a90 _$E153
+// FUNCTION: STBC 0x007b3aa0 _$E162
+// FUNCTION: STBC 0x007b3ab0 _$E161
+// FUNCTION: STBC 0x007b3ac0 _$E166
+// FUNCTION: STBC 0x007b3ad0 _$E165
+// FUNCTION: STBC 0x007b3b80 _$E171
+// FUNCTION: STBC 0x007b3b90 _$E170
+// FUNCTION: STBC 0x007b3bd0 _$E175
+// FUNCTION: STBC 0x007b3be0 _$E174
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007b39e0 _$E145
-// FUNCTION: STBC 0x007b39f0 _$E144
-// FUNCTION: STBC 0x007b3a00 _$E149
-// FUNCTION: STBC 0x007b3a10 _$E148
-// FUNCTION: STBC 0x007b3a20 _$E186
-// FUNCTION: STBC 0x007b3a30 _$E185
-// FUNCTION: STBC 0x007b3a40 _$E192
-// FUNCTION: STBC 0x007b3a50 _$E191
-// FUNCTION: STBC 0x007b3bf0 _$E153
-// FUNCTION: STBC 0x007b3c00 _$E152
-// FUNCTION: STBC 0x007b3c10 _$E160
-// FUNCTION: STBC 0x007b3c20 _$E159
-// FUNCTION: STBC 0x007b3c30 _$E182
-// FUNCTION: STBC 0x007b3c40 _$E181
-// FUNCTION: STBC 0x007b3c50 _$E164
-// FUNCTION: STBC 0x007b3c60 _$E163
-// FUNCTION: STBC 0x007b3c70 _$E178
-// FUNCTION: STBC 0x007b3c80 _$E177
-// FUNCTION: STBC 0x007b3c90 _$E156
-// FUNCTION: STBC 0x007b3ca0 _$E155
+// FUNCTION: STBC 0x007b39e0 _$E131
+// FUNCTION: STBC 0x007b39f0 _$E130
+// FUNCTION: STBC 0x007b3a00 _$E135
+// FUNCTION: STBC 0x007b3a10 _$E134
+// FUNCTION: STBC 0x007b3a20 _$E139
+// FUNCTION: STBC 0x007b3a30 _$E138
+// FUNCTION: STBC 0x007b3a40 _$E145
+// FUNCTION: STBC 0x007b3a50 _$E144
+// FUNCTION: STBC 0x007b3bf0 _$E179
+// FUNCTION: STBC 0x007b3c00 _$E178
+// FUNCTION: STBC 0x007b3c10 _$E183
+// FUNCTION: STBC 0x007b3c20 _$E182
+// FUNCTION: STBC 0x007b3c30 _$E187
+// FUNCTION: STBC 0x007b3c40 _$E186
+// FUNCTION: STBC 0x007b3c50 _$E191
+// FUNCTION: STBC 0x007b3c60 _$E190
+// FUNCTION: STBC 0x007b3c70 _$E205
+// FUNCTION: STBC 0x007b3c80 _$E204
+// FUNCTION: STBC 0x007b3c90 _$E208
+// FUNCTION: STBC 0x007b3ca0 _$E207
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007b3820 _$E212
-// FUNCTION: STBC 0x007b3840 _$E211
+// FUNCTION: STBC 0x007b3820 _$E228
+// FUNCTION: STBC 0x007b3840 _$E227
 // FUNCTION: STBC 0x007b3240 _$E17
 // FUNCTION: STBC 0x007b3250 _$E14
 // FUNCTION: STBC 0x007b3260 _$E16
@@ -95,10 +95,10 @@
 // FUNCTION: STBC 0x007b32a0 _$E22
 // FUNCTION: STBC 0x007b32b0 _$E21
 
-// FUNCTION: STBC 0x007ae970 _$E198
-// FUNCTION: STBC 0x007ae980 _$E194
-// FUNCTION: STBC 0x007ae9a0 _$E197
-// FUNCTION: STBC 0x007ae9b0 _$E195
+// FUNCTION: STBC 0x007ae970 _$E214
+// FUNCTION: STBC 0x007ae980 _$E210
+// FUNCTION: STBC 0x007ae9a0 _$E213
+// FUNCTION: STBC 0x007ae9b0 _$E211
 // DATA: STBC 0x9A0770 ?rtti@NiParticleSystemController@@2VNiRTTI@@B
 const NiRTTI NiParticleSystemController::rtti( "NiParticleSystemController", &NiTimeController::rtti );
 
@@ -239,11 +239,11 @@ NiParticleSystemController::~NiParticleSystemController() {
 		delete force;
 		force = next;
 	}
-	NiForce *collider = colliders;
-	while ( collider ) {
-		NiForce *next = collider->GetNext();
-		delete collider;
-		collider = next;
+	force = colliders;
+	while ( force ) {
+		NiForce *next = force->GetNext();
+		delete force;
+		force = next;
 	}
 
 	colorData = 0;
@@ -283,10 +283,7 @@ NiParticleSystemController::GetParticleObjectAt
 */
 // FUNCTION: STBC 0x7AF270
 NiAVObject *NiParticleSystemController::GetParticleObjectAt( unsigned int index ) {
-	if ( index < numParticleObjects ) {
-		return particleObjects[index];
-	}
-	return 0;
+	return index < numParticleObjects ? (NiNode *)particleObjects[index] : 0;
 }
 
 /*
@@ -322,7 +319,7 @@ void NiParticleSystemController::SetNumParticleObjects( unsigned int count ) {
 
 	numParticleObjects = count;
 	if ( numParticleObjects > 0 ) {
-		particleObjects = new NiPointer<NiNode>[numParticleObjects];
+		particleObjects = new NiPointer<NiNode>[count];
 		for ( i = 0; i < numParticleObjects; i++ ) {
 			particleObjects[i] = 0;
 		}
@@ -468,8 +465,13 @@ void NiParticleSystemController::AddParticle( const Particle &particle ) {
 		return;
 	}
 
-	float speedDelta = rand() * speedRandom * ( 1.0f / RAND_MAX ) - speedRandom * 0.5f;
-	NiPoint3 *vertices = particles ? particles->modelData->vertex : positions;
+	float speedDelta = NiUnitRandom() * speedRandom - 0.5f * speedRandom;
+	NiPoint3 *vertices;
+	if ( particles ) {
+		vertices = particles->GetVertices();
+	} else {
+		vertices = positions;
+	}
 	vertices[numParticles] = particle.position;
 	velocities[numParticles] = ( speedDelta + speed ) * particle.direction;
 	rotations[numParticles] = particle.rotation;
@@ -493,15 +495,10 @@ void NiParticleSystemController::AddParticle( const Particle &particle ) {
 
 	numParticles++;
 	if ( particles ) {
-		NiParticlesData *data = (NiParticlesData *)(NiGeometryData *)particles->modelData;
-		if ( (unsigned short)numParticles <= data->vertexCount ) {
-			data->activeVertexCount = (unsigned short)numParticles;
-		} else {
-			data->activeVertexCount = data->vertexCount;
-		}
+		particles->SetActiveParticleCount( (unsigned short)numParticles );
 	}
 	if ( particles ) {
-		particles->modelData->bound.needUpdate = true;
+		particles->GetModelBound().SetNeedUpdate( true );
 	}
 }
 
@@ -534,7 +531,13 @@ NiParticleSystemController::RemoveParticle
 */
 // FUNCTION: STBC 0x7AFC30
 void NiParticleSystemController::RemoveParticle( unsigned int index ) {
-	NiPoint3 *vertices = particles ? particles->modelData->vertex : positions;
+	NiPoint3 *vertices;
+	if ( particles ) {
+		vertices = particles->GetVertices();
+	} else {
+		vertices = positions;
+	}
+
 	unsigned int last = numParticles - 1;
 	ages[index] = ages[last];
 	generations[index] = generations[last];
@@ -623,12 +626,7 @@ void NiParticleSystemController::SpawnParticle( const Particle &parent ) {
 
 	numParticles++;
 	if ( particles ) {
-		NiParticlesData *data = (NiParticlesData *)(NiGeometryData *)particles->modelData;
-		if ( (unsigned short)numParticles <= data->vertexCount ) {
-			data->activeVertexCount = (unsigned short)numParticles;
-		} else {
-			data->activeVertexCount = data->vertexCount;
-		}
+		particles->SetActiveParticleCount( (unsigned short)numParticles );
 	}
 }
 
@@ -639,23 +637,21 @@ NiParticleSystemController::GetGrowFade
 */
 // FUNCTION: STBC 0x7B0140
 float NiParticleSystemController::GetGrowFade( float age, int generation ) {
+	float factor;
 	if ( generation == 0 && growTime != 0.0f && age <= growTime ) {
 		if ( age < 0.0f ) {
 			age = 0.0f;
 		}
-		return age / growTime;
-	}
-
-	if ( generation >= numGenerations && fadeTime != 0.0f ) {
-		float fadeStart = lifeSpan - fadeTime;
-		if ( age > fadeStart ) {
-			if ( age > lifeSpan ) {
-				age = lifeSpan;
-			}
-			return 1.0f - ( age - fadeStart ) / fadeTime;
+		factor = age / growTime;
+	} else if ( generation >= numGenerations && fadeTime != 0.0f && age > lifeSpan - fadeTime ) {
+		if ( age > lifeSpan ) {
+			age = lifeSpan;
 		}
+		factor = 1.0f - ( age - ( lifeSpan - fadeTime ) ) / fadeTime;
+	} else {
+		factor = 1.0f;
 	}
-	return 1.0f;
+	return factor;
 }
 
 /*
@@ -668,7 +664,8 @@ NiColorA NiParticleSystemController::GetColor( float age ) {
 	unsigned int numKeys;
 	NiColorKey::KeyType keyType;
 	NiColorKey **keys = GetAnim( numKeys, keyType );
-	NiColorA keyColor = NiColorKey::GenInterp( age / lifeSpan, keys, keyType, numKeys, lastColorIndex );
+	float t = age / lifeSpan;
+	NiColorA keyColor = NiColorKey::GenInterp( t, keys, keyType, numKeys, lastColorIndex );
 
 	if ( keyColor.r < 0.0f ) {
 		keyColor.r = 0.0f;
@@ -708,8 +705,8 @@ emitted, each one aged by the part of the step it has lived.
 // FUNCTION: STBC 0x7B0330
 void NiParticleSystemController::UpdateParticles( float time ) {
 	float scale;
-	NiPoint3 translate;
 	NiMatrix3 rotate;
+	NiPoint3 translate;
 	if ( GetUnknown20() ) {
 		if ( particles )
 			GetWorldTransform( particles, scale, translate, rotate );
@@ -1047,29 +1044,30 @@ void NiParticleSystemController::ResetParticles() {
 		AddParticle( particleReset[i] );
 	}
 
-	NiForce *collider;
-	for ( collider = colliders; collider; collider = collider->GetNext() ) {
-		collider->UpdateWorldIdentity();
-	}
 	NiForce *force;
+	for ( force = colliders; force; force = force->GetNext() ) {
+		force->UpdateWorldIdentity();
+	}
 	for ( force = forces; force; force = force->GetNext() ) {
 		force->UpdateWorldIdentity();
 	}
 
-	if ( runUpTime > 0.0f ) {
-		int steps = (int)( runUpTime * 5.0f );
-		if ( steps < 1 ) {
-			steps = 1;
-		}
-		float step = runUpTime / steps;
-		float saveLastTime = lastTime;
-		lastTime = loKeyTime - runUpTime;
-		for ( int j = 0; j < steps; j++ ) {
-			UpdateParticles( step + lastTime );
-			lastTime = step + lastTime;
-		}
-		lastTime = saveLastTime;
+	if ( runUpTime <= 0.0f ) {
+		return;
 	}
+
+	int steps = (int)( 5.0f * runUpTime );
+	if ( steps < 1 ) {
+		steps = 1;
+	}
+	float saveLastTime = lastTime;
+	float step = runUpTime / steps;
+	lastTime = loKeyTime - runUpTime;
+	for ( int j = 0; j < steps; j++ ) {
+		UpdateParticles( step + lastTime );
+		lastTime = step + lastTime;
+	}
+	lastTime = saveLastTime;
 }
 
 /*
@@ -1081,10 +1079,9 @@ NiParticleSystemController::GetWorldTransform
 void NiParticleSystemController::GetWorldTransform( NiAVObject *object, float &scale, NiPoint3 &translate, NiMatrix3 &rotate ) {
 	NiNode *parent = object->GetParent();
 	if ( parent ) {
-		scale = object->GetScale() * parent->GetWorldScale();
+		scale = parent->GetWorldScale() * object->GetScale();
 		rotate = parent->GetWorldRotate() * object->GetRotate();
-		float parentScale = parent->GetWorldScale();
-		translate = parentScale * ( parent->GetWorldRotate() * object->GetTranslate() ) + parent->GetWorldTranslate();
+		translate = parent->GetWorldTranslate() + parent->GetWorldScale() * ( parent->GetWorldRotate() * object->GetTranslate() );
 	} else {
 		scale = object->GetScale();
 		rotate = object->GetRotate();
@@ -1107,26 +1104,27 @@ void NiParticleSystemController::Update( float time ) {
 	}
 
 	float scaledTime = ComputeScaledTime( time );
-	if ( lastTime > 0.0f && time != 0.0f ) {
-		if ( fabsf( scaledTime - lastTime ) < epsilon ) {
-			return;
-		}
-		if ( scaledTime < lastTime ) {
-			while ( numParticles ) {
-				RemoveParticle( numParticles - 1 );
-			}
-			lastTime = loKeyTime;
-			if ( particles ) {
-				GetWorldTransform( particles, worldScale, worldTranslate, worldRotate );
-			} else {
-				GetWorldTransform( node2, worldScale, worldTranslate, worldRotate );
-			}
-			ResetParticles();
-		}
-		UpdateParticles( scaledTime );
+	if ( lastTime <= 0.0f || time == 0.0f ) {
 		lastTime = scaledTime;
-	} else {
-		lastTime = scaledTime;
+		if ( particles ) {
+			GetWorldTransform( particles, worldScale, worldTranslate, worldRotate );
+		} else {
+			assert( node2 );
+			GetWorldTransform( node2, worldScale, worldTranslate, worldRotate );
+		}
+		ResetParticles();
+		return;
+	}
+
+	float elapsed = scaledTime - lastTime;
+	if ( NiAbs( elapsed ) < epsilon ) {
+		return;
+	}
+	if ( scaledTime < lastTime ) {
+		while ( numParticles ) {
+			RemoveParticle( numParticles - 1 );
+		}
+		lastTime = loKeyTime;
 		if ( particles ) {
 			GetWorldTransform( particles, worldScale, worldTranslate, worldRotate );
 		} else {
@@ -1134,6 +1132,8 @@ void NiParticleSystemController::Update( float time ) {
 		}
 		ResetParticles();
 	}
+	UpdateParticles( scaledTime );
+	lastTime = scaledTime;
 }
 
 /*
@@ -1338,15 +1338,15 @@ void NiParticleSystemController::LoadBinary( NiStream &stream ) {
 		NiStreamLoadBinary( stream, i );
 		SetNumParticleObjects( i );
 		for ( i = 0; i < numParticleObjects; i++ ) {
-			unsigned int linkID;
+			NiNode *linkID;
 			NiStreamLoadBinary( stream, linkID );
 			linkRecord->particleObjectLinkIDs.Add( linkID );
 		}
 	}
 
-	unsigned int hasSavedParticles;
-	NiStreamLoadBinary( stream, hasSavedParticles );
-	if ( hasSavedParticles ) {
+	Particle *savedParticles;	// the saved pointer only tells whether particles follow (name invented)
+	NiStreamLoadBinary( stream, savedParticles );
+	if ( savedParticles ) {
 		for ( i = 0; i < maxNumParticles; i++ ) {
 			Particle particle;
 			NiStreamLoadBinary( stream, particle.rotationSpeed );
@@ -1403,16 +1403,16 @@ void NiParticleSystemController::LinkObject( NiStream &stream ) {
 
 	if ( particleReset ) {
 		for ( i = 0; i < maxNumParticles; i++ ) {
-			particleReset[i].object = (NiTriShape *)stream.GetObjectFromLinkID( (unsigned int)linkRecord->savedParticleLinkIDs.GetAt( i ) );
+			particleReset[i].object = (NiTriShape *)stream.GetObjectFromLinkID( linkRecord->savedParticleLinkIDs.GetAt( i ) );
 		}
 	}
 
 	for ( i = 0; i < linkRecord->forceLinkIDs.GetSize(); i++ ) {
-		forceOrCollider = (NiForce *)stream.GetObjectFromLinkID( (unsigned int)linkRecord->forceLinkIDs.GetAt( i ) );
+		forceOrCollider = (NiForce *)stream.GetObjectFromLinkID( linkRecord->forceLinkIDs.GetAt( i ) );
 		AddForce( forceOrCollider );
 	}
 	for ( i = 0; i < linkRecord->colliderLinkIDs.GetSize(); i++ ) {
-		forceOrCollider = (NiForce *)stream.GetObjectFromLinkID( (unsigned int)linkRecord->colliderLinkIDs.GetAt( i ) );
+		forceOrCollider = (NiForce *)stream.GetObjectFromLinkID( linkRecord->colliderLinkIDs.GetAt( i ) );
 		if ( forceOrCollider ) {
 			AddCollider( forceOrCollider );
 		}

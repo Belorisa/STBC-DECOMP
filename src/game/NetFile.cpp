@@ -37,8 +37,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006a7650 _$E484
-// FUNCTION: STBC 0x006a7670 _$E483
+// FUNCTION: STBC 0x006a7650 _$E500
+// FUNCTION: STBC 0x006a7670 _$E499
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x006a5210 _$E32
@@ -51,161 +51,161 @@
 // FUNCTION: STBC 0x006a5280 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006a6170 _$E85
-// FUNCTION: STBC 0x006a6180 _$E84
-// FUNCTION: STBC 0x006a62d0 _$E89
-// FUNCTION: STBC 0x006a62e0 _$E88
-// FUNCTION: STBC 0x006a6860 _$E93
-// FUNCTION: STBC 0x006a6870 _$E92
-// FUNCTION: STBC 0x006a6880 _$E97
-// FUNCTION: STBC 0x006a6890 _$E96
-// FUNCTION: STBC 0x006a68a0 _$E101
-// FUNCTION: STBC 0x006a68b0 _$E100
-// FUNCTION: STBC 0x006a68c0 _$E105
-// FUNCTION: STBC 0x006a68d0 _$E104
-// FUNCTION: STBC 0x006a68e0 _$E127
-// FUNCTION: STBC 0x006a68f0 _$E126
-// FUNCTION: STBC 0x006a6900 _$E134
-// FUNCTION: STBC 0x006a6910 _$E133
-// FUNCTION: STBC 0x006a6920 _$E147
-// FUNCTION: STBC 0x006a6930 _$E146
-// FUNCTION: STBC 0x006a6940 _$E152
-// FUNCTION: STBC 0x006a6950 _$E151
-// FUNCTION: STBC 0x006a6960 _$E239
-// FUNCTION: STBC 0x006a6970 _$E238
-// FUNCTION: STBC 0x006a6980 _$E243
-// FUNCTION: STBC 0x006a6990 _$E242
-// FUNCTION: STBC 0x006a69a0 _$E247
-// FUNCTION: STBC 0x006a69b0 _$E246
-// FUNCTION: STBC 0x006a69c0 _$E254
-// FUNCTION: STBC 0x006a69d0 _$E253
-// FUNCTION: STBC 0x006a69e0 _$E300
-// FUNCTION: STBC 0x006a69f0 _$E299
-// FUNCTION: STBC 0x006a6a00 _$E304
-// FUNCTION: STBC 0x006a6a10 _$E303
-// FUNCTION: STBC 0x006a6a20 _$E157
-// FUNCTION: STBC 0x006a6a30 _$E156
-// FUNCTION: STBC 0x006a6a40 _$E289
-// FUNCTION: STBC 0x006a6a50 _$E288
-// FUNCTION: STBC 0x006a6a60 _$E293
-// FUNCTION: STBC 0x006a6a70 _$E292
-// FUNCTION: STBC 0x006a6a80 _$E316
-// FUNCTION: STBC 0x006a6a90 _$E315
-// FUNCTION: STBC 0x006a6aa0 _$E323
-// FUNCTION: STBC 0x006a6ab0 _$E322
-// FUNCTION: STBC 0x006a6ac0 _$E363
-// FUNCTION: STBC 0x006a6ad0 _$E362
-// FUNCTION: STBC 0x006a6ae0 _$E369
-// FUNCTION: STBC 0x006a6af0 _$E368
-// FUNCTION: STBC 0x006a6b00 _$E308
-// FUNCTION: STBC 0x006a6b10 _$E307
-// FUNCTION: STBC 0x006a6b20 _$E312
-// FUNCTION: STBC 0x006a6b30 _$E311
-// FUNCTION: STBC 0x006a6b60 _$E327
-// FUNCTION: STBC 0x006a6b70 _$E326
-// FUNCTION: STBC 0x006a6b80 _$E331
-// FUNCTION: STBC 0x006a6b90 _$E330
-// FUNCTION: STBC 0x006a6ba0 _$E335
-// FUNCTION: STBC 0x006a6bb0 _$E334
-// FUNCTION: STBC 0x006a6bc0 _$E339
-// FUNCTION: STBC 0x006a6bd0 _$E338
-// FUNCTION: STBC 0x006a6be0 _$E343
-// FUNCTION: STBC 0x006a6bf0 _$E342
-// FUNCTION: STBC 0x006a6c00 _$E347
-// FUNCTION: STBC 0x006a6c10 _$E346
-// FUNCTION: STBC 0x006a6c20 _$E351
-// FUNCTION: STBC 0x006a6c30 _$E350
-// FUNCTION: STBC 0x006a6c40 _$E355
-// FUNCTION: STBC 0x006a6c50 _$E354
-// FUNCTION: STBC 0x006a6c60 _$E162
-// FUNCTION: STBC 0x006a6c70 _$E161
-// FUNCTION: STBC 0x006a6c80 _$E359
-// FUNCTION: STBC 0x006a6c90 _$E358
-// FUNCTION: STBC 0x006a6ca0 _$E167
-// FUNCTION: STBC 0x006a6cb0 _$E166
-// FUNCTION: STBC 0x006a6cc0 _$E373
-// FUNCTION: STBC 0x006a6cd0 _$E372
-// FUNCTION: STBC 0x006a6ce0 _$E377
-// FUNCTION: STBC 0x006a6cf0 _$E376
-// FUNCTION: STBC 0x006a6d00 _$E381
-// FUNCTION: STBC 0x006a6d10 _$E380
-// FUNCTION: STBC 0x006a6d20 _$E385
-// FUNCTION: STBC 0x006a6d30 _$E384
-// FUNCTION: STBC 0x006a6d40 _$E176
-// FUNCTION: STBC 0x006a6d50 _$E175
-// FUNCTION: STBC 0x006a6d60 _$E389
-// FUNCTION: STBC 0x006a6d70 _$E388
-// FUNCTION: STBC 0x006a6d80 _$E393
-// FUNCTION: STBC 0x006a6d90 _$E392
-// FUNCTION: STBC 0x006a6da0 _$E397
-// FUNCTION: STBC 0x006a6db0 _$E396
-// FUNCTION: STBC 0x006a6dc0 _$E182
-// FUNCTION: STBC 0x006a6dd0 _$E181
-// FUNCTION: STBC 0x006a6eb0 _$E187
-// FUNCTION: STBC 0x006a6ec0 _$E186
-// FUNCTION: STBC 0x006a6fa0 _$E197
-// FUNCTION: STBC 0x006a6fb0 _$E196
-// FUNCTION: STBC 0x006a71f0 _$E401
-// FUNCTION: STBC 0x006a7200 _$E400
-// FUNCTION: STBC 0x006a7210 _$E202
-// FUNCTION: STBC 0x006a7220 _$E201
-// FUNCTION: STBC 0x006a7230 _$E405
-// FUNCTION: STBC 0x006a7240 _$E404
-// FUNCTION: STBC 0x006a73d0 _$E409
-// FUNCTION: STBC 0x006a73e0 _$E408
-// FUNCTION: STBC 0x006a73f0 _$E207
-// FUNCTION: STBC 0x006a7400 _$E206
-// FUNCTION: STBC 0x006a7410 _$E413
-// FUNCTION: STBC 0x006a7420 _$E412
-// FUNCTION: STBC 0x006a7430 _$E192
-// FUNCTION: STBC 0x006a7440 _$E191
-// FUNCTION: STBC 0x006a7450 _$E417
-// FUNCTION: STBC 0x006a7460 _$E416
-// FUNCTION: STBC 0x006a7470 _$E421
-// FUNCTION: STBC 0x006a7480 _$E420
-// FUNCTION: STBC 0x006a7490 _$E212
-// FUNCTION: STBC 0x006a74a0 _$E211
-// FUNCTION: STBC 0x006a74b0 _$E217
-// FUNCTION: STBC 0x006a74c0 _$E216
-// FUNCTION: STBC 0x006a74d0 _$E425
-// FUNCTION: STBC 0x006a74e0 _$E424
-// FUNCTION: STBC 0x006a74f0 _$E429
-// FUNCTION: STBC 0x006a7500 _$E428
-// FUNCTION: STBC 0x006a7510 _$E433
-// FUNCTION: STBC 0x006a7520 _$E432
-// FUNCTION: STBC 0x006a7530 _$E437
-// FUNCTION: STBC 0x006a7540 _$E436
-// FUNCTION: STBC 0x006a7550 _$E441
-// FUNCTION: STBC 0x006a7560 _$E440
-// FUNCTION: STBC 0x006a7570 _$E445
-// FUNCTION: STBC 0x006a7580 _$E444
-// FUNCTION: STBC 0x006a7590 _$E449
-// FUNCTION: STBC 0x006a75a0 _$E448
-// FUNCTION: STBC 0x006a75b0 _$E453
-// FUNCTION: STBC 0x006a75c0 _$E452
-// FUNCTION: STBC 0x006a75d0 _$E222
-// FUNCTION: STBC 0x006a75e0 _$E221
-// FUNCTION: STBC 0x006a7630 _$E457
-// FUNCTION: STBC 0x006a7640 _$E456
-// FUNCTION: STBC 0x006a7680 _$E227
-// FUNCTION: STBC 0x006a7690 _$E226
-// FUNCTION: STBC 0x006a76a0 _$E232
-// FUNCTION: STBC 0x006a76b0 _$E231
-// FUNCTION: STBC 0x006a76c0 _$E461
-// FUNCTION: STBC 0x006a76d0 _$E460
-// FUNCTION: STBC 0x006a76e0 _$E466
-// FUNCTION: STBC 0x006a76f0 _$E465
-// FUNCTION: STBC 0x006a7700 _$E470
-// FUNCTION: STBC 0x006a7710 _$E469
+// FUNCTION: STBC 0x006a6170 _$E101
+// FUNCTION: STBC 0x006a6180 _$E100
+// FUNCTION: STBC 0x006a62d0 _$E105
+// FUNCTION: STBC 0x006a62e0 _$E104
+// FUNCTION: STBC 0x006a6860 _$E109
+// FUNCTION: STBC 0x006a6870 _$E108
+// FUNCTION: STBC 0x006a6880 _$E113
+// FUNCTION: STBC 0x006a6890 _$E112
+// FUNCTION: STBC 0x006a68a0 _$E117
+// FUNCTION: STBC 0x006a68b0 _$E116
+// FUNCTION: STBC 0x006a68c0 _$E121
+// FUNCTION: STBC 0x006a68d0 _$E120
+// FUNCTION: STBC 0x006a68e0 _$E143
+// FUNCTION: STBC 0x006a68f0 _$E142
+// FUNCTION: STBC 0x006a6900 _$E150
+// FUNCTION: STBC 0x006a6910 _$E149
+// FUNCTION: STBC 0x006a6920 _$E163
+// FUNCTION: STBC 0x006a6930 _$E162
+// FUNCTION: STBC 0x006a6940 _$E168
+// FUNCTION: STBC 0x006a6950 _$E167
+// FUNCTION: STBC 0x006a6960 _$E175
+// FUNCTION: STBC 0x006a6970 _$E174
+// FUNCTION: STBC 0x006a6980 _$E179
+// FUNCTION: STBC 0x006a6990 _$E178
+// FUNCTION: STBC 0x006a69a0 _$E183
+// FUNCTION: STBC 0x006a69b0 _$E182
+// FUNCTION: STBC 0x006a69c0 _$E190
+// FUNCTION: STBC 0x006a69d0 _$E189
+// FUNCTION: STBC 0x006a69e0 _$E231
+// FUNCTION: STBC 0x006a69f0 _$E230
+// FUNCTION: STBC 0x006a6a00 _$E235
+// FUNCTION: STBC 0x006a6a10 _$E234
+// FUNCTION: STBC 0x006a6a20 _$E240
+// FUNCTION: STBC 0x006a6a30 _$E239
+// FUNCTION: STBC 0x006a6a40 _$E245
+// FUNCTION: STBC 0x006a6a50 _$E244
+// FUNCTION: STBC 0x006a6a60 _$E249
+// FUNCTION: STBC 0x006a6a70 _$E248
+// FUNCTION: STBC 0x006a6a80 _$E253
+// FUNCTION: STBC 0x006a6a90 _$E252
+// FUNCTION: STBC 0x006a6aa0 _$E260
+// FUNCTION: STBC 0x006a6ab0 _$E259
+// FUNCTION: STBC 0x006a6ac0 _$E264
+// FUNCTION: STBC 0x006a6ad0 _$E263
+// FUNCTION: STBC 0x006a6ae0 _$E270
+// FUNCTION: STBC 0x006a6af0 _$E269
+// FUNCTION: STBC 0x006a6b00 _$E274
+// FUNCTION: STBC 0x006a6b10 _$E273
+// FUNCTION: STBC 0x006a6b20 _$E278
+// FUNCTION: STBC 0x006a6b30 _$E277
+// FUNCTION: STBC 0x006a6b60 _$E282
+// FUNCTION: STBC 0x006a6b70 _$E281
+// FUNCTION: STBC 0x006a6b80 _$E286
+// FUNCTION: STBC 0x006a6b90 _$E285
+// FUNCTION: STBC 0x006a6ba0 _$E290
+// FUNCTION: STBC 0x006a6bb0 _$E289
+// FUNCTION: STBC 0x006a6bc0 _$E294
+// FUNCTION: STBC 0x006a6bd0 _$E293
+// FUNCTION: STBC 0x006a6be0 _$E298
+// FUNCTION: STBC 0x006a6bf0 _$E297
+// FUNCTION: STBC 0x006a6c00 _$E302
+// FUNCTION: STBC 0x006a6c10 _$E301
+// FUNCTION: STBC 0x006a6c20 _$E306
+// FUNCTION: STBC 0x006a6c30 _$E305
+// FUNCTION: STBC 0x006a6c40 _$E310
+// FUNCTION: STBC 0x006a6c50 _$E309
+// FUNCTION: STBC 0x006a6c60 _$E315
+// FUNCTION: STBC 0x006a6c70 _$E314
+// FUNCTION: STBC 0x006a6c80 _$E319
+// FUNCTION: STBC 0x006a6c90 _$E318
+// FUNCTION: STBC 0x006a6ca0 _$E324
+// FUNCTION: STBC 0x006a6cb0 _$E323
+// FUNCTION: STBC 0x006a6cc0 _$E328
+// FUNCTION: STBC 0x006a6cd0 _$E327
+// FUNCTION: STBC 0x006a6ce0 _$E332
+// FUNCTION: STBC 0x006a6cf0 _$E331
+// FUNCTION: STBC 0x006a6d00 _$E336
+// FUNCTION: STBC 0x006a6d10 _$E335
+// FUNCTION: STBC 0x006a6d20 _$E340
+// FUNCTION: STBC 0x006a6d30 _$E339
+// FUNCTION: STBC 0x006a6d40 _$E345
+// FUNCTION: STBC 0x006a6d50 _$E344
+// FUNCTION: STBC 0x006a6d60 _$E349
+// FUNCTION: STBC 0x006a6d70 _$E348
+// FUNCTION: STBC 0x006a6d80 _$E353
+// FUNCTION: STBC 0x006a6d90 _$E352
+// FUNCTION: STBC 0x006a6da0 _$E357
+// FUNCTION: STBC 0x006a6db0 _$E356
+// FUNCTION: STBC 0x006a6dc0 _$E363
+// FUNCTION: STBC 0x006a6dd0 _$E362
+// FUNCTION: STBC 0x006a6eb0 _$E368
+// FUNCTION: STBC 0x006a6ec0 _$E367
+// FUNCTION: STBC 0x006a6fa0 _$E373
+// FUNCTION: STBC 0x006a6fb0 _$E372
+// FUNCTION: STBC 0x006a71f0 _$E377
+// FUNCTION: STBC 0x006a7200 _$E376
+// FUNCTION: STBC 0x006a7210 _$E382
+// FUNCTION: STBC 0x006a7220 _$E381
+// FUNCTION: STBC 0x006a7230 _$E386
+// FUNCTION: STBC 0x006a7240 _$E385
+// FUNCTION: STBC 0x006a73d0 _$E390
+// FUNCTION: STBC 0x006a73e0 _$E389
+// FUNCTION: STBC 0x006a73f0 _$E395
+// FUNCTION: STBC 0x006a7400 _$E394
+// FUNCTION: STBC 0x006a7410 _$E399
+// FUNCTION: STBC 0x006a7420 _$E398
+// FUNCTION: STBC 0x006a7430 _$E404
+// FUNCTION: STBC 0x006a7440 _$E403
+// FUNCTION: STBC 0x006a7450 _$E408
+// FUNCTION: STBC 0x006a7460 _$E407
+// FUNCTION: STBC 0x006a7470 _$E412
+// FUNCTION: STBC 0x006a7480 _$E411
+// FUNCTION: STBC 0x006a7490 _$E417
+// FUNCTION: STBC 0x006a74a0 _$E416
+// FUNCTION: STBC 0x006a74b0 _$E422
+// FUNCTION: STBC 0x006a74c0 _$E421
+// FUNCTION: STBC 0x006a74d0 _$E426
+// FUNCTION: STBC 0x006a74e0 _$E425
+// FUNCTION: STBC 0x006a74f0 _$E430
+// FUNCTION: STBC 0x006a7500 _$E429
+// FUNCTION: STBC 0x006a7510 _$E434
+// FUNCTION: STBC 0x006a7520 _$E433
+// FUNCTION: STBC 0x006a7530 _$E438
+// FUNCTION: STBC 0x006a7540 _$E437
+// FUNCTION: STBC 0x006a7550 _$E442
+// FUNCTION: STBC 0x006a7560 _$E441
+// FUNCTION: STBC 0x006a7570 _$E446
+// FUNCTION: STBC 0x006a7580 _$E445
+// FUNCTION: STBC 0x006a7590 _$E450
+// FUNCTION: STBC 0x006a75a0 _$E449
+// FUNCTION: STBC 0x006a75b0 _$E454
+// FUNCTION: STBC 0x006a75c0 _$E453
+// FUNCTION: STBC 0x006a75d0 _$E459
+// FUNCTION: STBC 0x006a75e0 _$E458
+// FUNCTION: STBC 0x006a7630 _$E463
+// FUNCTION: STBC 0x006a7640 _$E462
+// FUNCTION: STBC 0x006a7680 _$E468
+// FUNCTION: STBC 0x006a7690 _$E467
+// FUNCTION: STBC 0x006a76a0 _$E473
+// FUNCTION: STBC 0x006a76b0 _$E472
+// FUNCTION: STBC 0x006a76c0 _$E477
+// FUNCTION: STBC 0x006a76d0 _$E476
+// FUNCTION: STBC 0x006a76e0 _$E482
+// FUNCTION: STBC 0x006a76f0 _$E481
+// FUNCTION: STBC 0x006a7700 _$E486
+// FUNCTION: STBC 0x006a7710 _$E485
 
 // winuser.h, through the includes above, renames GetMessage.
 #undef GetMessage
 
 // The class handler table's initialiser and exit-time destructor.
-// FUNCTION: STBC 0x006a3070 _$E476
-// FUNCTION: STBC 0x006a3080 _$E472
-// FUNCTION: STBC 0x006a3090 _$E475
-// FUNCTION: STBC 0x006a30a0 _$E473
+// FUNCTION: STBC 0x006a3070 _$E492
+// FUNCTION: STBC 0x006a3080 _$E488
+// FUNCTION: STBC 0x006a3090 _$E491
+// FUNCTION: STBC 0x006a30a0 _$E489
 // DATA: STBC 0x009948f0
 TGEventHandlerTable NetFile::classHandlers;
 
@@ -369,7 +369,7 @@ bool NetFile::RequestChecksums( int playerID ) {
 
 	DeleteMessageList( playerID );
 
-	struct ChecksumDirectory {
+	struct ChecksumDirectory {		// (names invented)
 		char *	directory;
 		char *	filter;
 		bool	recursive;
@@ -1156,56 +1156,54 @@ void NetFile::SendNextFile( int playerID ) {
 		}
 
 		bool done = false;
-		while ( true ) {
-			// MATCH-PENDING: R17, `done` is retail's own (set for both tests at 0x6A59ED, read at 0x6A5B1A), but its test below the two arms and the whole of `finished` are threaded away: only the inline budget shows them (the list's RemoveAll called at 0x6A5B7E, its block's destructor expanded above)
+		while ( !done ) {
+			// MATCH-PENDING: R17, the whole of `finished` below is threaded away: only the inline budget shows it (the list's RemoveAll called at 0x6A5B7E, its block's destructor expanded above; own cost 1002, 998 needed), as it does the emptying loop's `name` (5 of it). `done` is retail's own (set for both tests at 0x6A59ED, read at 0x6A5B1A)
 			if ( list->IsEmpty() ) {
 				done = true;
 			} else if ( skipChecksum ) {
 				while ( !list->IsEmpty() ) {
-					delete list->GetHead();
+					char *name = list->GetHead();
+					delete name;
 					list->RemoveHead();
 				}
 				done = true;
-			}
-			if ( done ) {
+			} else {
+				char *name = list->GetHead();
+				FILE *file = g_kSystemWrapper.FileOpen( name, "rb" );
+				if ( file == NULL ) {
+					delete name;
+					list->RemoveHead();
+					continue;
+				}
+
+				int size = strlen( name ) + 3;
+				int fileLength = g_kSystemWrapper.FileLength( file );
+				size += fileLength;
+				char *buffer = new char[size];
+				if ( buffer == NULL ) {
+					delete name;
+					list->RemoveHead();
+					continue;
+				}
+
+				TGBufferStream stream;
+				stream.AttachBuffer( buffer, size );
+				stream.WriteChar( FILE_MESSAGE );
+				stream.WriteShort( strlen( name ) );
+				stream.Write( name, strlen( name ) );
+				char *contents = buffer + stream.GetPos();
+				g_kSystemWrapper.FileRead( file, contents, fileLength );
+				g_kSystemWrapper.FileClose( file );
+
+				TGMessage *message = new TGMessage;
+				message->SetGuaranteed( true );
+				message->SetDataNoCopy( buffer, size );
+				network->SendTGMessage( playerID, message, 0 );
+
+				delete name;
+				list->RemoveHead();
 				break;
 			}
-
-			char *name = list->GetHead();
-			FILE *file = g_kSystemWrapper.FileOpen( name, "rb" );
-			if ( file == NULL ) {
-				delete name;
-				list->RemoveHead();
-				continue;
-			}
-
-			int size = strlen( name ) + 3;
-			int fileLength = g_kSystemWrapper.FileLength( file );
-			size += fileLength;
-			char *buffer = new char[size];
-			if ( buffer == NULL ) {
-				delete name;
-				list->RemoveHead();
-				continue;
-			}
-
-			TGBufferStream stream;
-			stream.AttachBuffer( buffer, size );
-			stream.WriteChar( FILE_MESSAGE );
-			stream.WriteShort( strlen( name ) );
-			stream.Write( name, strlen( name ) );
-			char *contents = buffer + stream.GetPos();
-			g_kSystemWrapper.FileRead( file, contents, fileLength );
-			g_kSystemWrapper.FileClose( file );
-
-			TGMessage *message = new TGMessage;
-			message->SetGuaranteed( true );
-			message->SetDataNoCopy( buffer, size );
-			network->SendTGMessage( playerID, message, 0 );
-
-			delete name;
-			list->RemoveHead();
-			break;
 		}
 
 		bool finished = false;

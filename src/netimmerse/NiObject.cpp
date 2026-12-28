@@ -7,18 +7,18 @@
 #include "NiStream.h"
 
 // Two dynamic initialisers of the unit's statics.
-// FUNCTION: STBC 0x007d84c0 _$E43
-// FUNCTION: STBC 0x007d84e0 _$E40
+// FUNCTION: STBC 0x007d84c0 _$E59
+// FUNCTION: STBC 0x007d84e0 _$E56
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007d8d10 _$E50
+// FUNCTION: STBC 0x007d8d10 _$E66
 // FUNCTION: STBC 0x007d8cb0 _$E17
 // FUNCTION: STBC 0x007d8cd0 _$E15
 // FUNCTION: STBC 0x007d8ce0 _$E23
 // FUNCTION: STBC 0x007d8d00 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007d84b0 _$E37
+// FUNCTION: STBC 0x007d84b0 _$E53
 
 // DATA: STBC 0x9A1468 ?rtti@NiObject@@2VNiRTTI@@B
 const NiRTTI NiObject::rtti( "NiObject", 0 );
@@ -100,7 +100,8 @@ NiPointer<NiObject> NiObject::CreateDeepCopy() {
 
 	char *buffer = 0;
 	int size = 0;
-	stream.Save( buffer, size );
+	bool successful = stream.Save( buffer, size );
+	assert( successful );
 
 	stream.Load( buffer, size );
 	NiPointer<NiObject> copy = stream.GetObjectAt( 0 );
@@ -160,11 +161,11 @@ the object's load record.
 */
 // FUNCTION: STBC 0x7D8820
 void NiObject::LoadBinary( NiStream &stream ) {
-	unsigned int linkID;
+	NiObject *linkID;
 	NiStreamLoadBinary( stream, linkID );
 	stream.InsertHashObject( linkID, this );
-	stream.AddLinkedObject( (NiObject *)linkID );
-	NiStream::LinkRecord *record = stream.GetLoadRecord();
+	stream.AddLinkedObject( linkID );
+	NiObject::LinkRecord *record = (NiObject::LinkRecord *)stream.GetLoadRecord();
 	record->linkID = linkID;
 }
 
@@ -189,7 +190,7 @@ is already there, so that shared objects are saved once.
 */
 // FUNCTION: STBC 0x7D8940
 bool NiObject::RegisterStreamables( NiStream &stream ) {
-	if ( !stream.InsertHashObject( (unsigned int)this, this ) ) {
+	if ( !stream.InsertHashObject( this, this ) ) {
 		return false;
 	}
 	stream.AddLinkedObject( this );

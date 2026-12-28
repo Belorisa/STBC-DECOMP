@@ -61,8 +61,8 @@ public:
 	// strips build no bounding box tree
 	virtual void			CreateOBB( int unknown );
 
-	// TODO identity: slot 31 draws the strips through the renderer at the
-	// argument's 0x188 and counts the shapes, triangles and vertices drawn
+	// draws the strips through the camera's renderer and counts the shapes,
+	// triangles and vertices drawn (DamageTool.exe's name)
 	virtual void			Display( NiCamera *camera );
 
 	// the model data's normals from its strips

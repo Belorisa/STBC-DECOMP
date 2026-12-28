@@ -10,28 +10,28 @@
 #include "renderer/NiRender.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007e28f0 _$E209
+// FUNCTION: STBC 0x007e28f0 _$E145
 // FUNCTION: STBC 0x007e2890 _$E17
 // FUNCTION: STBC 0x007e28b0 _$E15
 // FUNCTION: STBC 0x007e28c0 _$E23
 // FUNCTION: STBC 0x007e28e0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007e2910 _$E37
-// FUNCTION: STBC 0x007e2920 _$E41
-// FUNCTION: STBC 0x007e2930 _$E45
-// FUNCTION: STBC 0x007e2940 _$E49
-// FUNCTION: STBC 0x007e2950 _$E53
-// FUNCTION: STBC 0x007e2960 _$E75
-// FUNCTION: STBC 0x007e29a0 _$E80
-// FUNCTION: STBC 0x007e29b0 _$E85
-// FUNCTION: STBC 0x007e29c0 _$E89
-// FUNCTION: STBC 0x007e29d0 _$E96
-// FUNCTION: STBC 0x007e29e0 _$E109
-// FUNCTION: STBC 0x007e29f0 _$E196
+// FUNCTION: STBC 0x007e2910 _$E53
+// FUNCTION: STBC 0x007e2920 _$E57
+// FUNCTION: STBC 0x007e2930 _$E61
+// FUNCTION: STBC 0x007e2940 _$E65
+// FUNCTION: STBC 0x007e2950 _$E69
+// FUNCTION: STBC 0x007e2960 _$E91
+// FUNCTION: STBC 0x007e29a0 _$E96
+// FUNCTION: STBC 0x007e29b0 _$E101
+// FUNCTION: STBC 0x007e29c0 _$E105
+// FUNCTION: STBC 0x007e29d0 _$E112
+// FUNCTION: STBC 0x007e29e0 _$E125
+// FUNCTION: STBC 0x007e29f0 _$E132
 
-// FUNCTION: STBC 0x007e2070 _$E202
-// FUNCTION: STBC 0x007e2090 _$E199
+// FUNCTION: STBC 0x007e2070 _$E138
+// FUNCTION: STBC 0x007e2090 _$E135
 // DATA: STBC 0x9A16C8 ?rtti@NiDynamicEffect@@2VNiRTTI@@B
 const NiRTTI NiDynamicEffect::rtti( "NiDynamicEffect", &NiAVObject::rtti );
 
@@ -80,10 +80,11 @@ already lists.
 */
 // FUNCTION: STBC 0x7E2330
 void NiDynamicEffect::AttachAffectedNode( NiNode *node ) {
-	if ( !affectedNodes.IsInList( node ) ) {
-		affectedNodes.AddHead( node );
-		node->AttachEffect( this );
+	if ( affectedNodes.IsInList( node ) ) {
+		return;
 	}
+	affectedNodes.AddHead( node );
+	node->AttachEffect( this );
 }
 
 /*
@@ -93,10 +94,11 @@ NiDynamicEffect::DetachAffectedNode
 */
 // FUNCTION: STBC 0x7E2380
 void NiDynamicEffect::DetachAffectedNode( NiNode *node ) {
-	if ( affectedNodes.IsInList( node ) ) {
-		affectedNodes.Remove( node );
-		node->DetachEffect( this );
+	if ( !affectedNodes.IsInList( node ) ) {
+		return;
 	}
+	affectedNodes.Remove( node );
+	node->DetachEffect( this );
 }
 
 /*
@@ -107,7 +109,7 @@ NiDynamicEffect::DetachAllAffectedNodes
 // FUNCTION: STBC 0x7E2430
 void NiDynamicEffect::DetachAllAffectedNodes() {
 	while ( !affectedNodes.IsEmpty() ) {
-		NiNode *node = affectedNodes.item;
+		NiNode *node = affectedNodes.GetItem();
 		affectedNodes.Remove( node );
 		node->DetachEffect( this );
 	}
@@ -185,7 +187,7 @@ void NiDynamicEffect::LoadBinary( NiStream &stream ) {
 	int count;
 	NiStreamLoadBinary( stream, count );
 	for ( int i = 0; i < count; i++ ) {
-		unsigned int linkID;
+		NiNode *linkID;
 		NiStreamLoadBinary( stream, linkID );
 	}
 }

@@ -11,76 +11,76 @@
 #include <math.h>
 
 #include "TorpedoGraphic.h"
-#include "NiPointLight.h"
 #include "NiTriShapeData.h"
 #include "NiMath.h"
-#include "NiBillboardNode.h"
 #include "GlowPass.h"
 #include "ImageManagerClass.h"
 #include "TGColorA.h"
+#include "NiBillboardNode.h"
+#include "NiVertexColorProperty.h"
+#include "NiZBufferProperty.h"
 #include "NiAlphaProperty.h"
+#include "NiMaterialProperty.h"
 // Nothing here uses the fog property, but retail's run registers it, after the
 // material property (0x4F5D70); the header that brought it is unknown.
 #include "NiFogProperty.h"
-#include "NiMaterialProperty.h"
+#include "NiPointLight.h"
 #include "NiTextureModeProperty.h"
 #include "NiTextureProperty.h"
-#include "NiVertexColorProperty.h"
-#include "NiZBufferProperty.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x004f59d0 _$E52
-// FUNCTION: STBC 0x004f59e0 _$E51
-// FUNCTION: STBC 0x004f59f0 _$E56
-// FUNCTION: STBC 0x004f5a00 _$E55
-// FUNCTION: STBC 0x004f5a10 _$E60
-// FUNCTION: STBC 0x004f5a20 _$E59
-// FUNCTION: STBC 0x004f5a30 _$E64
-// FUNCTION: STBC 0x004f5a40 _$E63
-// FUNCTION: STBC 0x004f5a50 _$E68
-// FUNCTION: STBC 0x004f5a60 _$E67
-// FUNCTION: STBC 0x004f5a70 _$E90
-// FUNCTION: STBC 0x004f5a80 _$E89
-// FUNCTION: STBC 0x004f5a90 _$E95
-// FUNCTION: STBC 0x004f5aa0 _$E94
-// FUNCTION: STBC 0x004f5ab0 _$E99
-// FUNCTION: STBC 0x004f5ac0 _$E98
-// FUNCTION: STBC 0x004f5ad0 _$E112
-// FUNCTION: STBC 0x004f5ae0 _$E111
-// FUNCTION: STBC 0x004f5af0 _$E116
-// FUNCTION: STBC 0x004f5b00 _$E115
-// FUNCTION: STBC 0x004f5b10 _$E120
-// FUNCTION: STBC 0x004f5b20 _$E119
-// FUNCTION: STBC 0x004f5b30 _$E127
-// FUNCTION: STBC 0x004f5b40 _$E126
-// FUNCTION: STBC 0x004f5b50 _$E131
-// FUNCTION: STBC 0x004f5b60 _$E130
-// FUNCTION: STBC 0x004f5b70 _$E137
-// FUNCTION: STBC 0x004f5b80 _$E136
-// FUNCTION: STBC 0x004f5c50 _$E179
-// FUNCTION: STBC 0x004f5c60 _$E178
-// FUNCTION: STBC 0x004f5c70 _$E192
-// FUNCTION: STBC 0x004f5c80 _$E191
-// FUNCTION: STBC 0x004f5c90 _$E197
-// FUNCTION: STBC 0x004f5ca0 _$E196
-// FUNCTION: STBC 0x004f5cb0 _$E156
-// FUNCTION: STBC 0x004f5cc0 _$E155
-// FUNCTION: STBC 0x004f5cd0 _$E150
-// FUNCTION: STBC 0x004f5ce0 _$E149
-// FUNCTION: STBC 0x004f5cf0 _$E202
-// FUNCTION: STBC 0x004f5d00 _$E201
-// FUNCTION: STBC 0x004f5d10 _$E207
-// FUNCTION: STBC 0x004f5d20 _$E206
-// FUNCTION: STBC 0x004f5d30 _$E161
-// FUNCTION: STBC 0x004f5d40 _$E160
-// FUNCTION: STBC 0x004f5d50 _$E172
-// FUNCTION: STBC 0x004f5d60 _$E171
-// FUNCTION: STBC 0x004f5d70 _$E166
-// FUNCTION: STBC 0x004f5d80 _$E165
-// FUNCTION: STBC 0x004f5d90 _$E142
-// FUNCTION: STBC 0x004f5da0 _$E141
-// FUNCTION: STBC 0x004f5db0 _$E146
-// FUNCTION: STBC 0x004f5dc0 _$E145
+// FUNCTION: STBC 0x004f59d0 _$E68
+// FUNCTION: STBC 0x004f59e0 _$E67
+// FUNCTION: STBC 0x004f59f0 _$E72
+// FUNCTION: STBC 0x004f5a00 _$E71
+// FUNCTION: STBC 0x004f5a10 _$E76
+// FUNCTION: STBC 0x004f5a20 _$E75
+// FUNCTION: STBC 0x004f5a30 _$E80
+// FUNCTION: STBC 0x004f5a40 _$E79
+// FUNCTION: STBC 0x004f5a50 _$E84
+// FUNCTION: STBC 0x004f5a60 _$E83
+// FUNCTION: STBC 0x004f5a70 _$E106
+// FUNCTION: STBC 0x004f5a80 _$E105
+// FUNCTION: STBC 0x004f5a90 _$E111
+// FUNCTION: STBC 0x004f5aa0 _$E110
+// FUNCTION: STBC 0x004f5ab0 _$E115
+// FUNCTION: STBC 0x004f5ac0 _$E114
+// FUNCTION: STBC 0x004f5ad0 _$E128
+// FUNCTION: STBC 0x004f5ae0 _$E127
+// FUNCTION: STBC 0x004f5af0 _$E132
+// FUNCTION: STBC 0x004f5b00 _$E131
+// FUNCTION: STBC 0x004f5b10 _$E136
+// FUNCTION: STBC 0x004f5b20 _$E135
+// FUNCTION: STBC 0x004f5b30 _$E143
+// FUNCTION: STBC 0x004f5b40 _$E142
+// FUNCTION: STBC 0x004f5b50 _$E147
+// FUNCTION: STBC 0x004f5b60 _$E146
+// FUNCTION: STBC 0x004f5b70 _$E153
+// FUNCTION: STBC 0x004f5b80 _$E152
+// FUNCTION: STBC 0x004f5c50 _$E162
+// FUNCTION: STBC 0x004f5c60 _$E161
+// FUNCTION: STBC 0x004f5c70 _$E175
+// FUNCTION: STBC 0x004f5c80 _$E174
+// FUNCTION: STBC 0x004f5c90 _$E180
+// FUNCTION: STBC 0x004f5ca0 _$E179
+// FUNCTION: STBC 0x004f5cb0 _$E185
+// FUNCTION: STBC 0x004f5cc0 _$E184
+// FUNCTION: STBC 0x004f5cd0 _$E189
+// FUNCTION: STBC 0x004f5ce0 _$E188
+// FUNCTION: STBC 0x004f5cf0 _$E194
+// FUNCTION: STBC 0x004f5d00 _$E193
+// FUNCTION: STBC 0x004f5d10 _$E199
+// FUNCTION: STBC 0x004f5d20 _$E198
+// FUNCTION: STBC 0x004f5d30 _$E204
+// FUNCTION: STBC 0x004f5d40 _$E203
+// FUNCTION: STBC 0x004f5d50 _$E210
+// FUNCTION: STBC 0x004f5d60 _$E209
+// FUNCTION: STBC 0x004f5d70 _$E215
+// FUNCTION: STBC 0x004f5d80 _$E214
+// FUNCTION: STBC 0x004f5d90 _$E219
+// FUNCTION: STBC 0x004f5da0 _$E218
+// FUNCTION: STBC 0x004f5db0 _$E223
+// FUNCTION: STBC 0x004f5dc0 _$E222
 
 // The standard streams' initialisers and exit-time destructors (<iostream>),
 // and the guard of std::ctype<unsigned short>::id with its exit-time thunk.
@@ -92,15 +92,15 @@
 // FUNCTION: STBC 0x004f5970 _$E35
 // FUNCTION: STBC 0x004f5980 _$E37
 // FUNCTION: STBC 0x004f5990 _$E36
-// FUNCTION: STBC 0x004f59a0 _$E223
-// FUNCTION: STBC 0x004f59c0 _$E222
+// FUNCTION: STBC 0x004f59a0 _$E239
+// FUNCTION: STBC 0x004f59c0 _$E238
 
 // The NiRTTI's static initialiser, its exit-time thunk, the exit-time
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x004f45d0 _$E213
-// FUNCTION: STBC 0x004f45e0 _$E209
-// FUNCTION: STBC 0x004f4600 _$E212
-// FUNCTION: STBC 0x004f4610 _$E210
+// FUNCTION: STBC 0x004f45d0 _$E229
+// FUNCTION: STBC 0x004f45e0 _$E225
+// FUNCTION: STBC 0x004f4600 _$E228
+// FUNCTION: STBC 0x004f4610 _$E226
 // DATA: STBC 0x986970 ?rtti@TorpedoGraphic@@2VNiRTTI@@B
 const NiRTTI TorpedoGraphic::rtti( "TorpedoGraphic", &NiNode::rtti );
 
@@ -349,7 +349,7 @@ void TorpedoController::UpdateFlares( float time ) {
 		if ( age > flareLife ) {
 			age -= flareLife;
 			if ( age > flareLifeVariance + flareLife ) {
-				float random = rand() * ( 1.0f / RAND_MAX );
+				float random = NiUnitRandom();
 				age = ( flareLifeVariance + flareLife ) * random;
 			}
 			flareTimes[i] = ( ( rand() * ( 1.0f / RAND_MAX ) ) * flareLifeVariance * 0.5f ) + ( flareLifeVariance * 0.5f ) - age + time;

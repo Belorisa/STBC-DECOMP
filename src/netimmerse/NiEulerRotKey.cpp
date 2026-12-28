@@ -1,37 +1,37 @@
 // NiEulerRotKey.cpp -- rotation keys as three animated Euler angles
 
+#include "NiEulerRotKey.h"
 #include "NiRTLib.h"
 #include <string.h>
 
-#include "NiEulerRotKey.h"
 #include "NiStream.h"
 #include "NiLinFloatKey.h"
 #include "NiBezFloatKey.h"
 #include "NiTCBFloatKey.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x00796aa0 _$E75
-// FUNCTION: STBC 0x00796ac0 _$E74
-// FUNCTION: STBC 0x00796ad0 _$E17
-// FUNCTION: STBC 0x00796ae0 _$E14
-// FUNCTION: STBC 0x00796af0 _$E16
-// FUNCTION: STBC 0x00796b00 _$E15
-// FUNCTION: STBC 0x00796b10 _$E23
-// FUNCTION: STBC 0x00796b20 _$E20
-// FUNCTION: STBC 0x00796b30 _$E22
-// FUNCTION: STBC 0x00796b40 _$E21
+// FUNCTION: STBC 0x00796aa0 _$E91
+// FUNCTION: STBC 0x00796ac0 _$E90
+// FUNCTION: STBC 0x00796ad0 _$E26
+// FUNCTION: STBC 0x00796ae0 _$E23
+// FUNCTION: STBC 0x00796af0 _$E25
+// FUNCTION: STBC 0x00796b00 _$E24
+// FUNCTION: STBC 0x00796b10 _$E32
+// FUNCTION: STBC 0x00796b20 _$E29
+// FUNCTION: STBC 0x00796b30 _$E31
+// FUNCTION: STBC 0x00796b40 _$E30
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00796b90 _$E62
-// FUNCTION: STBC 0x00796ba0 _$E61
-// FUNCTION: STBC 0x00796bb0 _$E65
-// FUNCTION: STBC 0x00796bc0 _$E64
-// FUNCTION: STBC 0x00796bd0 _$E68
-// FUNCTION: STBC 0x00796be0 _$E67
+// FUNCTION: STBC 0x00796b90 _$E78
+// FUNCTION: STBC 0x00796ba0 _$E77
+// FUNCTION: STBC 0x00796bb0 _$E81
+// FUNCTION: STBC 0x00796bc0 _$E80
+// FUNCTION: STBC 0x00796bd0 _$E84
+// FUNCTION: STBC 0x00796be0 _$E83
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00796a80 _$E32
-// FUNCTION: STBC 0x00796a90 _$E31
+// FUNCTION: STBC 0x00796a80 _$E8
+// FUNCTION: STBC 0x00796a90 _$E7
 // FUNCTION: STBC 0x00796b50 _$E48
 // FUNCTION: STBC 0x00796b60 _$E47
 // FUNCTION: STBC 0x00796b70 _$E52
@@ -95,8 +95,7 @@ NiEulerRotKey::Interpolate
 
 The one key holds the whole animation: t is the time itself and key1 is
 unused (asserted). An axis without keys keeps a zero angle. As the debug
-copy has it (AnimOnly.exe 0x47D725, NiEulerRotKey.cpp), which reads the
-axis order through an accessor this tree's class doesn't declare yet.
+copy has it (AnimOnly.exe 0x47D725, NiEulerRotKey.cpp).
 ================
 */
 // FUNCTION: STBC 0x796560
@@ -178,7 +177,9 @@ NiRotKey *NiEulerRotKey::Copy( NiRotKey *key ) {
 		unsigned int count = euler->numKeys[i];
 		if ( count ) {
 			copy->keys[i] = new NiFloatKey *[count];
-			NiFloatKey::CopyFunction copyKey = NiFloatKey::copyFunctions[euler->keyTypes[i]];
+			assert( copy->keys[i] );
+			NiFloatKey::CopyFunction copyKey = NiFloatKey::GetCopyFunction( euler->keyTypes[i] );
+			assert( copyKey );
 			for ( unsigned int j = 0; j < count; j++ ) {
 				copy->keys[i][j] = copyKey( euler->keys[i][j], 0 );
 			}
@@ -195,9 +196,11 @@ NiEulerRotKey::FillDerivedValues
 // FUNCTION: STBC 0x796820
 void NiEulerRotKey::FillDerivedValues( NiRotKey **keys, unsigned int numKeys ) {
 	NiEulerRotKey *euler = (NiEulerRotKey *)keys[0];
-	for ( int i = 0; i < 3; i++ ) {
+	for ( unsigned int i = 0; i < 3; i++ ) {
 		if ( euler->keys[i] ) {
-			NiFloatKey::GetFillDerivedFunction( euler->keyTypes[i] )( euler->keys[i], euler->numKeys[i], 0 );
+			NiFloatKey::FillDerivedValuesFunction fillDerived = NiFloatKey::GetFillDerivedFunction( euler->keyTypes[i] );
+			assert( fillDerived );
+			fillDerived( euler->keys[i], euler->numKeys[i], 0 );
 		}
 	}
 }
@@ -228,18 +231,17 @@ void NiEulerRotKey::LoadBinary( NiStream &stream ) {
 		NiStreamLoadBinary( stream, order );
 		axisOrder = order;
 	} else {
-		int order;
-		NiStreamLoadBinary( stream, order );
-		axisOrder = order;
+		NiStreamLoadEnum( stream, axisOrder );
 	}
 
-	for ( int i = 0; i < 3; i++ ) {
+	for ( unsigned int i = 0; i < 3; i++ ) {
 		NiStreamLoadBinary( stream, numKeys[i] );
 		if ( numKeys[i] > 0 ) {
 			NiFloatKey::KeyType keyType;
 			NiStreamLoadEnum( stream, keyType );
 			keyTypes[i] = keyType;
 			keys[i] = new NiFloatKey *[numKeys[i]];
+			assert( keys[i] );
 			NiFloatKey::CreateFunction create = NiFloatKey::GetCreateFunction( keyType );
 			for ( unsigned int j = 0; j < numKeys[i]; j++ ) {
 				keys[i][j] = create( stream, 0 );
@@ -256,12 +258,13 @@ NiEulerRotKey::Save
 // FUNCTION: STBC 0x7969F0
 void NiEulerRotKey::Save( NiStream &stream, NiRotKey *key ) {
 	NiEulerRotKey *euler = (NiEulerRotKey *)key;
-	NiStreamSaveBinary( stream, euler->axisOrder );
-	for ( int i = 0; i < 3; i++ ) {
+	NiStreamSaveEnum( stream, euler->axisOrder );
+	for ( unsigned int i = 0; i < 3; i++ ) {
 		NiStreamSaveBinary( stream, euler->numKeys[i] );
 		if ( euler->numKeys[i] > 0 ) {
-			NiStreamSaveBinary( stream, euler->keyTypes[i] );
+			NiStreamSaveEnum( stream, euler->keyTypes[i] );
 			NiFloatKey::SaveFunction save = NiFloatKey::GetSaveFunction( euler->keyTypes[i] );
+			assert( save );
 			for ( unsigned int j = 0; j < euler->numKeys[i]; j++ ) {
 				save( stream, euler->keys[i][j], 0 );
 			}

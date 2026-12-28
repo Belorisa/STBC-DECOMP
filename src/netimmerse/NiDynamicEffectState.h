@@ -93,7 +93,7 @@ protected:
 
 	// whole lists (Gamebryo 1.1.2 names)
 	static void				ListDelete( ListItem *&list );
-	static void				ListCopy( ListItem *&dest, const ListItem *source );
+	static void				ListCopy( const ListItem *source, ListItem *&dest );
 	static bool				ListsEqual( const ListItem *list0, const ListItem *list1 );
 
 	int						refCount;
@@ -156,20 +156,28 @@ inline void NiDynamicEffectState::ListDelete( ListItem *&list ) {
 ================
 NiDynamicEffectState::ListCopy
 
-Builds dest as a copy of the non-empty list source.
+Builds dest as a copy of the list source; leaves it alone when source is
+empty (Gamebryo 1.1.2: NiDynamicEffectState.inl; AnimOnly.exe 0x45B130).
 ================
 */
-inline void NiDynamicEffectState::ListCopy( ListItem *&dest, const ListItem *source ) {
-	dest = new ListItem;
-	dest->effect = source->effect;
-	ListItem *item = dest;
-	while ( source->next ) {
-		item->next = new ListItem;
-		source = source->next;
-		item = item->next;
-		item->effect = source->effect;
+inline void NiDynamicEffectState::ListCopy( const ListItem *source, ListItem *&dest ) {
+	if ( source ) {
+		dest = new ListItem;
+		dest->effect = source->effect;
+
+		const ListItem *sourceItem = source;
+		ListItem *destItem = dest;
+		while ( sourceItem->next ) {
+			destItem->next = new ListItem;
+
+			destItem = destItem->next;
+			sourceItem = sourceItem->next;
+
+			destItem->effect = sourceItem->effect;
+		}
+
+		destItem->next = 0;
 	}
-	item->next = 0;
 }
 
 /*

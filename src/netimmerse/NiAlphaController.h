@@ -18,8 +18,8 @@
 #ifndef __NIALPHACONTROLLER_H__
 #define __NIALPHACONTROLLER_H__
 
-#include "NiFloatController.h"
 #include "NiMaterialProperty.h"
+#include "NiFloatController.h"
 #include "NiStreamMacros.h"
 
 // FUNCTION: STBC 0x004db170 ??_GNiAlphaController@@UAEPAXI@Z @netimmerse/NiAlphaController

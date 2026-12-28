@@ -62,8 +62,8 @@ public:
 	// builds the bounding box tree from the strip's triangle list
 	virtual void			CreateOBB( int unknown );
 
-	// TODO identity: slot 31 draws the strip through the renderer at the
-	// argument's 0x188 and counts the shapes, triangles and vertices drawn
+	// draws the strip through the camera's renderer and counts the shapes,
+	// triangles and vertices drawn (DamageTool.exe's name)
 	virtual void			Display( NiCamera *camera );
 
 	virtual void			GetModelTriangle( unsigned short index, NiPoint3 *&vertex0, NiPoint3 *&vertex1, NiPoint3 *&vertex2 );
@@ -85,6 +85,18 @@ public:
 
 protected:
 	void					CopyMembers( NiTriStrip *dest );
+
+	// the class's own active counts, which read the member where the base
+	// classes' go through the virtual accessor (AnimOnly.exe 0x453930 and
+	// 0x453900, in NiTriStrip.cpp, called by Display)
+	unsigned short			GetActiveTriangleCount() const {
+								NiTriStripData *data = NiSmartPointerCast( NiTriStripData, modelData );
+								return data->GetActiveTriangleCount();
+							}
+	unsigned short			GetActiveVertexCount() const {
+								NiTriStripData *data = NiSmartPointerCast( NiTriStripData, modelData );
+								return data->GetActiveVertexCount();
+							}
 
 	// the model data as what it is (name invented)
 	NiTriStripData *		GetStripData() const { return (NiTriStripData *)(NiGeometryData *)modelData; }

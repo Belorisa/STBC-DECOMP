@@ -9,6 +9,8 @@
 ===============================================================================
 */
 
+#include <iostream>
+#include "NiMain.h"
 #include "ReticleWindow.h"
 #include "BridgeSet.h"
 #include "CameraObjectClass.h"
@@ -36,160 +38,158 @@
 #include "Planet.h"
 #include <stdio.h>
 #include "NiDynamicEffect.h"
-#include <iostream>
-#include "NiMain.h"
 #include "NiListener.h"
 #include "NiSoundSystem.h"
 #include "NiSource.h"
 #include "TGModelUtils.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00511550 _$E40
-// FUNCTION: STBC 0x00511560 _$E39
-// FUNCTION: STBC 0x00511570 _$E44
-// FUNCTION: STBC 0x00511580 _$E43
-// FUNCTION: STBC 0x00511590 _$E48
-// FUNCTION: STBC 0x005115a0 _$E47
-// FUNCTION: STBC 0x005115b0 _$E52
-// FUNCTION: STBC 0x005115c0 _$E51
-// FUNCTION: STBC 0x005115d0 _$E56
-// FUNCTION: STBC 0x005115e0 _$E55
-// FUNCTION: STBC 0x005115f0 _$E60
-// FUNCTION: STBC 0x00511600 _$E59
-// FUNCTION: STBC 0x00511610 _$E82
-// FUNCTION: STBC 0x00511620 _$E81
-// FUNCTION: STBC 0x00512fc0 _$E89
-// FUNCTION: STBC 0x00512fd0 _$E88
-// FUNCTION: STBC 0x00512fe0 _$E102
-// FUNCTION: STBC 0x00512ff0 _$E101
-// FUNCTION: STBC 0x00513000 _$E107
-// FUNCTION: STBC 0x00513010 _$E106
-// FUNCTION: STBC 0x005134d0 _$E194
-// FUNCTION: STBC 0x005134e0 _$E193
-// FUNCTION: STBC 0x005134f0 _$E198
-// FUNCTION: STBC 0x00513500 _$E197
-// FUNCTION: STBC 0x00513510 _$E202
-// FUNCTION: STBC 0x00513520 _$E201
-// FUNCTION: STBC 0x00513530 _$E209
-// FUNCTION: STBC 0x00513540 _$E208
-// FUNCTION: STBC 0x00513550 _$E347
-// FUNCTION: STBC 0x00513560 _$E346
-// FUNCTION: STBC 0x00513570 _$E351
-// FUNCTION: STBC 0x00513580 _$E350
-// FUNCTION: STBC 0x00513590 _$E112
-// FUNCTION: STBC 0x005135a0 _$E111
-// FUNCTION: STBC 0x005135b0 _$E278
-// FUNCTION: STBC 0x005135c0 _$E277
-// FUNCTION: STBC 0x005135d0 _$E282
-// FUNCTION: STBC 0x005135e0 _$E281
-// FUNCTION: STBC 0x005135f0 _$E286
-// FUNCTION: STBC 0x00513600 _$E285
-// FUNCTION: STBC 0x00513610 _$E293
-// FUNCTION: STBC 0x00513620 _$E292
-// FUNCTION: STBC 0x00513630 _$E297
-// FUNCTION: STBC 0x00513640 _$E296
-// FUNCTION: STBC 0x00513650 _$E303
-// FUNCTION: STBC 0x00513660 _$E302
-// FUNCTION: STBC 0x00513670 _$E355
-// FUNCTION: STBC 0x00513680 _$E354
-// FUNCTION: STBC 0x00513690 _$E359
-// FUNCTION: STBC 0x005136a0 _$E358
-// FUNCTION: STBC 0x005136b0 _$E363
-// FUNCTION: STBC 0x005136c0 _$E362
-// FUNCTION: STBC 0x005136d0 _$E367
-// FUNCTION: STBC 0x005136e0 _$E366
-// FUNCTION: STBC 0x005136f0 _$E371
-// FUNCTION: STBC 0x00513700 _$E370
-// FUNCTION: STBC 0x00513710 _$E375
-// FUNCTION: STBC 0x00513720 _$E374
-// FUNCTION: STBC 0x00513730 _$E379
-// FUNCTION: STBC 0x00513740 _$E378
-// FUNCTION: STBC 0x00513750 _$E383
-// FUNCTION: STBC 0x00513760 _$E382
-// FUNCTION: STBC 0x00513770 _$E387
-// FUNCTION: STBC 0x00513780 _$E386
-// FUNCTION: STBC 0x00513790 _$E391
-// FUNCTION: STBC 0x005137a0 _$E390
-// FUNCTION: STBC 0x005137b0 _$E117
-// FUNCTION: STBC 0x005137c0 _$E116
-// FUNCTION: STBC 0x005137d0 _$E395
-// FUNCTION: STBC 0x005137e0 _$E394
-// FUNCTION: STBC 0x005137f0 _$E122
-// FUNCTION: STBC 0x00513800 _$E121
-// FUNCTION: STBC 0x00513810 _$E399
-// FUNCTION: STBC 0x00513820 _$E398
-// FUNCTION: STBC 0x00513830 _$E403
-// FUNCTION: STBC 0x00513840 _$E402
-// FUNCTION: STBC 0x00513850 _$E407
-// FUNCTION: STBC 0x00513860 _$E406
-// FUNCTION: STBC 0x00513870 _$E411
-// FUNCTION: STBC 0x00513880 _$E410
-// FUNCTION: STBC 0x00513890 _$E131
-// FUNCTION: STBC 0x005138a0 _$E130
-// FUNCTION: STBC 0x005138b0 _$E415
-// FUNCTION: STBC 0x005138c0 _$E414
-// FUNCTION: STBC 0x005138d0 _$E419
-// FUNCTION: STBC 0x005138e0 _$E418
-// FUNCTION: STBC 0x005138f0 _$E423
-// FUNCTION: STBC 0x00513900 _$E422
-// FUNCTION: STBC 0x00513910 _$E137
-// FUNCTION: STBC 0x00513920 _$E136
-// FUNCTION: STBC 0x00513930 _$E142
-// FUNCTION: STBC 0x00513940 _$E141
-// FUNCTION: STBC 0x00513950 _$E152
-// FUNCTION: STBC 0x00513960 _$E151
-// FUNCTION: STBC 0x00513970 _$E427
-// FUNCTION: STBC 0x00513980 _$E426
-// FUNCTION: STBC 0x00513990 _$E157
-// FUNCTION: STBC 0x005139a0 _$E156
-// FUNCTION: STBC 0x005139b0 _$E431
-// FUNCTION: STBC 0x005139c0 _$E430
-// FUNCTION: STBC 0x005139d0 _$E435
-// FUNCTION: STBC 0x005139e0 _$E434
-// FUNCTION: STBC 0x005139f0 _$E162
-// FUNCTION: STBC 0x00513a00 _$E161
-// FUNCTION: STBC 0x00513a10 _$E439
-// FUNCTION: STBC 0x00513a20 _$E438
-// FUNCTION: STBC 0x00513a30 _$E147
-// FUNCTION: STBC 0x00513a40 _$E146
-// FUNCTION: STBC 0x00513a50 _$E443
-// FUNCTION: STBC 0x00513a60 _$E442
-// FUNCTION: STBC 0x00513a70 _$E447
-// FUNCTION: STBC 0x00513a80 _$E446
-// FUNCTION: STBC 0x00513a90 _$E167
-// FUNCTION: STBC 0x00513aa0 _$E166
-// FUNCTION: STBC 0x00513ab0 _$E172
-// FUNCTION: STBC 0x00513ac0 _$E171
-// FUNCTION: STBC 0x00513ad0 _$E451
-// FUNCTION: STBC 0x00513ae0 _$E450
-// FUNCTION: STBC 0x00513af0 _$E455
-// FUNCTION: STBC 0x00513b00 _$E454
-// FUNCTION: STBC 0x00513b10 _$E459
-// FUNCTION: STBC 0x00513b20 _$E458
-// FUNCTION: STBC 0x00513b30 _$E463
-// FUNCTION: STBC 0x00513b40 _$E462
-// FUNCTION: STBC 0x00513b50 _$E467
-// FUNCTION: STBC 0x00513b60 _$E466
-// FUNCTION: STBC 0x00513b70 _$E471
-// FUNCTION: STBC 0x00513b80 _$E470
-// FUNCTION: STBC 0x00513b90 _$E475
-// FUNCTION: STBC 0x00513ba0 _$E474
-// FUNCTION: STBC 0x00513bb0 _$E479
-// FUNCTION: STBC 0x00513bc0 _$E478
-// FUNCTION: STBC 0x00513bd0 _$E177
-// FUNCTION: STBC 0x00513be0 _$E176
-// FUNCTION: STBC 0x00513bf0 _$E483
-// FUNCTION: STBC 0x00513c00 _$E482
-// FUNCTION: STBC 0x00513c10 _$E182
-// FUNCTION: STBC 0x00513c20 _$E181
-// FUNCTION: STBC 0x00513c30 _$E187
-// FUNCTION: STBC 0x00513c40 _$E186
-// FUNCTION: STBC 0x00513cb0 _$E487
-// FUNCTION: STBC 0x00513cc0 _$E486
-// FUNCTION: STBC 0x00513cd0 _$E492
-// FUNCTION: STBC 0x00513ce0 _$E491
-// FUNCTION: STBC 0x00513cf0 _$E496
-// FUNCTION: STBC 0x00513d00 _$E495
+// FUNCTION: STBC 0x00511550 _$E68
+// FUNCTION: STBC 0x00511560 _$E67
+// FUNCTION: STBC 0x00511570 _$E72
+// FUNCTION: STBC 0x00511580 _$E71
+// FUNCTION: STBC 0x00511590 _$E76
+// FUNCTION: STBC 0x005115a0 _$E75
+// FUNCTION: STBC 0x005115b0 _$E80
+// FUNCTION: STBC 0x005115c0 _$E79
+// FUNCTION: STBC 0x005115d0 _$E84
+// FUNCTION: STBC 0x005115e0 _$E83
+// FUNCTION: STBC 0x005115f0 _$E88
+// FUNCTION: STBC 0x00511600 _$E87
+// FUNCTION: STBC 0x00511610 _$E110
+// FUNCTION: STBC 0x00511620 _$E109
+// FUNCTION: STBC 0x00512fc0 _$E117
+// FUNCTION: STBC 0x00512fd0 _$E116
+// FUNCTION: STBC 0x00512fe0 _$E130
+// FUNCTION: STBC 0x00512ff0 _$E129
+// FUNCTION: STBC 0x00513000 _$E135
+// FUNCTION: STBC 0x00513010 _$E134
+// FUNCTION: STBC 0x005134d0 _$E142
+// FUNCTION: STBC 0x005134e0 _$E141
+// FUNCTION: STBC 0x005134f0 _$E146
+// FUNCTION: STBC 0x00513500 _$E145
+// FUNCTION: STBC 0x00513510 _$E150
+// FUNCTION: STBC 0x00513520 _$E149
+// FUNCTION: STBC 0x00513530 _$E157
+// FUNCTION: STBC 0x00513540 _$E156
+// FUNCTION: STBC 0x00513550 _$E167
+// FUNCTION: STBC 0x00513560 _$E166
+// FUNCTION: STBC 0x00513570 _$E171
+// FUNCTION: STBC 0x00513580 _$E170
+// FUNCTION: STBC 0x00513590 _$E176
+// FUNCTION: STBC 0x005135a0 _$E175
+// FUNCTION: STBC 0x005135b0 _$E188
+// FUNCTION: STBC 0x005135c0 _$E187
+// FUNCTION: STBC 0x005135d0 _$E192
+// FUNCTION: STBC 0x005135e0 _$E191
+// FUNCTION: STBC 0x005135f0 _$E196
+// FUNCTION: STBC 0x00513600 _$E195
+// FUNCTION: STBC 0x00513610 _$E203
+// FUNCTION: STBC 0x00513620 _$E202
+// FUNCTION: STBC 0x00513630 _$E207
+// FUNCTION: STBC 0x00513640 _$E206
+// FUNCTION: STBC 0x00513650 _$E213
+// FUNCTION: STBC 0x00513660 _$E212
+// FUNCTION: STBC 0x00513670 _$E217
+// FUNCTION: STBC 0x00513680 _$E216
+// FUNCTION: STBC 0x00513690 _$E221
+// FUNCTION: STBC 0x005136a0 _$E220
+// FUNCTION: STBC 0x005136b0 _$E225
+// FUNCTION: STBC 0x005136c0 _$E224
+// FUNCTION: STBC 0x005136d0 _$E229
+// FUNCTION: STBC 0x005136e0 _$E228
+// FUNCTION: STBC 0x005136f0 _$E233
+// FUNCTION: STBC 0x00513700 _$E232
+// FUNCTION: STBC 0x00513710 _$E237
+// FUNCTION: STBC 0x00513720 _$E236
+// FUNCTION: STBC 0x00513730 _$E241
+// FUNCTION: STBC 0x00513740 _$E240
+// FUNCTION: STBC 0x00513750 _$E245
+// FUNCTION: STBC 0x00513760 _$E244
+// FUNCTION: STBC 0x00513770 _$E249
+// FUNCTION: STBC 0x00513780 _$E248
+// FUNCTION: STBC 0x00513790 _$E253
+// FUNCTION: STBC 0x005137a0 _$E252
+// FUNCTION: STBC 0x005137b0 _$E258
+// FUNCTION: STBC 0x005137c0 _$E257
+// FUNCTION: STBC 0x005137d0 _$E262
+// FUNCTION: STBC 0x005137e0 _$E261
+// FUNCTION: STBC 0x005137f0 _$E267
+// FUNCTION: STBC 0x00513800 _$E266
+// FUNCTION: STBC 0x00513810 _$E271
+// FUNCTION: STBC 0x00513820 _$E270
+// FUNCTION: STBC 0x00513830 _$E275
+// FUNCTION: STBC 0x00513840 _$E274
+// FUNCTION: STBC 0x00513850 _$E279
+// FUNCTION: STBC 0x00513860 _$E278
+// FUNCTION: STBC 0x00513870 _$E283
+// FUNCTION: STBC 0x00513880 _$E282
+// FUNCTION: STBC 0x00513890 _$E288
+// FUNCTION: STBC 0x005138a0 _$E287
+// FUNCTION: STBC 0x005138b0 _$E292
+// FUNCTION: STBC 0x005138c0 _$E291
+// FUNCTION: STBC 0x005138d0 _$E296
+// FUNCTION: STBC 0x005138e0 _$E295
+// FUNCTION: STBC 0x005138f0 _$E300
+// FUNCTION: STBC 0x00513900 _$E299
+// FUNCTION: STBC 0x00513910 _$E306
+// FUNCTION: STBC 0x00513920 _$E305
+// FUNCTION: STBC 0x00513930 _$E311
+// FUNCTION: STBC 0x00513940 _$E310
+// FUNCTION: STBC 0x00513950 _$E316
+// FUNCTION: STBC 0x00513960 _$E315
+// FUNCTION: STBC 0x00513970 _$E320
+// FUNCTION: STBC 0x00513980 _$E319
+// FUNCTION: STBC 0x00513990 _$E325
+// FUNCTION: STBC 0x005139a0 _$E324
+// FUNCTION: STBC 0x005139b0 _$E329
+// FUNCTION: STBC 0x005139c0 _$E328
+// FUNCTION: STBC 0x005139d0 _$E333
+// FUNCTION: STBC 0x005139e0 _$E332
+// FUNCTION: STBC 0x005139f0 _$E338
+// FUNCTION: STBC 0x00513a00 _$E337
+// FUNCTION: STBC 0x00513a10 _$E342
+// FUNCTION: STBC 0x00513a20 _$E341
+// FUNCTION: STBC 0x00513a30 _$E347
+// FUNCTION: STBC 0x00513a40 _$E346
+// FUNCTION: STBC 0x00513a50 _$E351
+// FUNCTION: STBC 0x00513a60 _$E350
+// FUNCTION: STBC 0x00513a70 _$E355
+// FUNCTION: STBC 0x00513a80 _$E354
+// FUNCTION: STBC 0x00513a90 _$E360
+// FUNCTION: STBC 0x00513aa0 _$E359
+// FUNCTION: STBC 0x00513ab0 _$E365
+// FUNCTION: STBC 0x00513ac0 _$E364
+// FUNCTION: STBC 0x00513ad0 _$E369
+// FUNCTION: STBC 0x00513ae0 _$E368
+// FUNCTION: STBC 0x00513af0 _$E373
+// FUNCTION: STBC 0x00513b00 _$E372
+// FUNCTION: STBC 0x00513b10 _$E377
+// FUNCTION: STBC 0x00513b20 _$E376
+// FUNCTION: STBC 0x00513b30 _$E381
+// FUNCTION: STBC 0x00513b40 _$E380
+// FUNCTION: STBC 0x00513b50 _$E385
+// FUNCTION: STBC 0x00513b60 _$E384
+// FUNCTION: STBC 0x00513b70 _$E389
+// FUNCTION: STBC 0x00513b80 _$E388
+// FUNCTION: STBC 0x00513b90 _$E393
+// FUNCTION: STBC 0x00513ba0 _$E392
+// FUNCTION: STBC 0x00513bb0 _$E397
+// FUNCTION: STBC 0x00513bc0 _$E396
+// FUNCTION: STBC 0x00513bd0 _$E402
+// FUNCTION: STBC 0x00513be0 _$E401
+// FUNCTION: STBC 0x00513bf0 _$E406
+// FUNCTION: STBC 0x00513c00 _$E405
+// FUNCTION: STBC 0x00513c10 _$E411
+// FUNCTION: STBC 0x00513c20 _$E410
+// FUNCTION: STBC 0x00513c30 _$E416
+// FUNCTION: STBC 0x00513c40 _$E415
+// FUNCTION: STBC 0x00513cb0 _$E503
+// FUNCTION: STBC 0x00513cc0 _$E502
+// FUNCTION: STBC 0x00513cd0 _$E508
+// FUNCTION: STBC 0x00513ce0 _$E507
+// FUNCTION: STBC 0x00513cf0 _$E512
+// FUNCTION: STBC 0x00513d00 _$E511
 
 // The unit's own copies of the angles, beside the class's vtable.
 // DATA: STBC 0x0088f358
@@ -208,24 +208,24 @@ static const float QUARTER_PI = 0.785398163f;
 #define RETICLE_FRAME_ICON		0x78
 
 // The locale's ctype id initialiser and its exit-time destructor (<string>).
-// FUNCTION: STBC 0x00513c50 _$E512
-// FUNCTION: STBC 0x00513c70 _$E511
+// FUNCTION: STBC 0x00513c50 _$E528
+// FUNCTION: STBC 0x00513c70 _$E527
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
-// FUNCTION: STBC 0x005114d0 _$E331
-// FUNCTION: STBC 0x005114e0 _$E328
-// FUNCTION: STBC 0x005114f0 _$E330
-// FUNCTION: STBC 0x00511500 _$E329
-// FUNCTION: STBC 0x00511510 _$E337
-// FUNCTION: STBC 0x00511520 _$E334
-// FUNCTION: STBC 0x00511530 _$E336
-// FUNCTION: STBC 0x00511540 _$E335
+// FUNCTION: STBC 0x005114d0 _$E32
+// FUNCTION: STBC 0x005114e0 _$E29
+// FUNCTION: STBC 0x005114f0 _$E31
+// FUNCTION: STBC 0x00511500 _$E30
+// FUNCTION: STBC 0x00511510 _$E38
+// FUNCTION: STBC 0x00511520 _$E35
+// FUNCTION: STBC 0x00511530 _$E37
+// FUNCTION: STBC 0x00511540 _$E36
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00511630 _$E502
-// FUNCTION: STBC 0x00511640 _$E498
-// FUNCTION: STBC 0x00511650 _$E501
-// FUNCTION: STBC 0x00511660 _$E499
+// FUNCTION: STBC 0x00511630 _$E518
+// FUNCTION: STBC 0x00511640 _$E514
+// FUNCTION: STBC 0x00511650 _$E517
+// FUNCTION: STBC 0x00511660 _$E515
 // DATA: STBC 0x00987b18
 TGEventHandlerTable PlayerReticleWindow::classHandlers;
 
@@ -240,47 +240,47 @@ and eight frames; the subsystem marker goes in front of everything.
 ================
 */
 // FUNCTION: STBC 0x00511680
-// PARKED: inline budget: retail expands the first eight pool allocations and calls TGPoolManager::AllocateObject (0x40F030) for the rest, assigns the last colour through 0x494C10 (its temporary is the 0x10 bytes the frame is larger) and calls PrependChild's copy 0x513C80; ours spends too little before the 8th allocation (docs/levers/inline.md, "The pooled operator new is two-level")
 PlayerReticleWindow::PlayerReticleWindow( void ) {
+	// MATCH-PENDING: R17, two spellings only the inline budget shows: every icon by TGIcon::Create (the game's other C++ writes new), and the
+	// six bars added with InsertChild, the rest with AddChild (0x51193A, 0x511BB7, 0x511BF9)
 	frontPane = new TGPane( 1.0f, 1.0f );
 	frontPane->AddChild( new TGParagraph( "", 1.0f, NULL, "", 0.0f, TGPF_READ_ONLY ) );
 
 	char *lcarsGroup = GraphicsModeInfo::GetCurrentMode()->GetLcarsString();
-	frameIcon = new TGIcon( lcarsGroup, RETICLE_FRAME_ICON );
+	frameIcon = TGIcon::Create( lcarsGroup, RETICLE_FRAME_ICON );
 	frontPane->AddChild( frameIcon );
-	TGPane *bars = new TGPane( 1.0f, 1.0f );
-	barPane = bars;
+	barPane = new TGPane( 1.0f, 1.0f );
+	TGPane *bars = barPane;
 	frontPane->AddChild( bars, 0.0f, 0.0f, false );
 
 	NiColorA color( 0.0f, 1.0f, 0.3f, 0.75f );
-	bars->AddChild( new TGIcon( lcarsGroup, RETICLE_BAR_ICON, &color ), 0.0f, 0.0f, false );
-	bars->AddChild( new TGIcon( lcarsGroup, RETICLE_BAR_ICON, &color ), 0.0f, 0.0f, false );
-	bars->AddChild( new TGIcon( lcarsGroup, RETICLE_BAR_ICON, &color ), 0.0f, 0.0f, false );
-	bars->AddChild( new TGIcon( lcarsGroup, RETICLE_BAR_ICON, &color ), 0.0f, 0.0f, false );
-	bars->AddChild( new TGIcon( lcarsGroup, RETICLE_BAR_ICON, &color ), 0.0f, 0.0f, false );
-	bars->AddChild( new TGIcon( lcarsGroup, RETICLE_BAR_ICON, &color ), 0.0f, 0.0f, false );
+	bars->InsertChild( BIGGEST_POSITIVE_INT, TGIcon::Create( lcarsGroup, RETICLE_BAR_ICON, &color ), 0.0f, 0.0f, false );
+	bars->InsertChild( BIGGEST_POSITIVE_INT, TGIcon::Create( lcarsGroup, RETICLE_BAR_ICON, &color ), 0.0f, 0.0f, false );
+	bars->InsertChild( BIGGEST_POSITIVE_INT, TGIcon::Create( lcarsGroup, RETICLE_BAR_ICON, &color ), 0.0f, 0.0f, false );
+	bars->InsertChild( BIGGEST_POSITIVE_INT, TGIcon::Create( lcarsGroup, RETICLE_BAR_ICON, &color ), 0.0f, 0.0f, false );
+	bars->InsertChild( BIGGEST_POSITIVE_INT, TGIcon::Create( lcarsGroup, RETICLE_BAR_ICON, &color ), 0.0f, 0.0f, false );
+	bars->InsertChild( BIGGEST_POSITIVE_INT, TGIcon::Create( lcarsGroup, RETICLE_BAR_ICON, &color ), 0.0f, 0.0f, false );
 
-	TGIcon *left = new TGIcon( "ReticleTextures", 5, &color );
-	TGIcon *right = new TGIcon( "ReticleTextures", 7, &color );
+	TGIcon *left = TGIcon::Create( "ReticleTextures", 5, &color );
+	TGIcon *right = TGIcon::Create( "ReticleTextures", 7, &color );
 	bars->AddChild( left, 0.0f, 0.0f, false );
 	bars->AddChild( right, 0.0f, 0.0f, false );
-	left = new TGIcon( "ReticleTextures", 6, &color );
-	right = new TGIcon( "ReticleTextures", 8, &color );
+	left = TGIcon::Create( "ReticleTextures", 6, &color );
+	right = TGIcon::Create( "ReticleTextures", 8, &color );
 	bars->AddChild( left, 0.0f, 0.0f, false );
 	bars->AddChild( right, 0.0f, 0.0f, false );
 
 	color = NiColorA( 1.0f, 1.0f, 1.0f, 0.2f );
-	int i;
-	for ( i = 0; i < 14; i++ ) {
-		bars->AddChild( new TGIcon( lcarsGroup, RETICLE_BAR_ICON, &color ), 0.0f, 0.0f, false );
+	for ( int i = 0; i < 14; i++ ) {
+		bars->AddChild( TGIcon::Create( lcarsGroup, RETICLE_BAR_ICON, &color ), 0.0f, 0.0f, false );
 	}
 	for ( i = 0; i < 8; i++ ) {
-		bars->AddChild( new TGIcon( lcarsGroup, RETICLE_FRAME_ICON ), 0.0f, 0.0f, false );
+		bars->AddChild( TGIcon::Create( lcarsGroup, RETICLE_FRAME_ICON ), 0.0f, 0.0f, false );
 	}
 	PrependChild( frontPane );
 
 	color = NiColorA( 1.0f, 1.0f, 0.0f, 0.5f );
-	subsystemMarker = new TGIcon( "ReticleTextures", 4, &color );
+	subsystemMarker = TGIcon::Create( "ReticleTextures", 4, &color );
 	PrependChild( subsystemMarker );
 
 	lockBlinking = false;
@@ -429,33 +429,35 @@ sound as they light.
 ================
 */
 // FUNCTION: STBC 0x00511e70
-// PARKED: register: two x87 operand pairs only (Unitize's y and z squares, Dot's y and z products, loaded in the other order); their symbol numbers (c2keys S154: hash keys 520 and 526) order as retail's only five blocks of 32 later
 void PlayerReticleWindow::PlaceOnTarget( ObjectClass *target, float time ) {
+	// MATCH-PENDING: R17, the target's location is a local of its own (name invented), apart from the aim vector: only the
+	// x87 operand order shows it (0x51207F, 0x512100)
 	PlaceWithName( target );
 	ShipClass *player = Game::GetCurrentGame()->GetPlayer();
-	// the aim point is fetched before the target subsystem: retail makes the
+	// the location is fetched before the target subsystem: retail makes the
 	// two calls in this order (GetWorldLocation through the vtable at
 	// 0x511E8F, then GetTargetSubsystem at 0x511EAB)
-	NiPoint3 aim = target->GetWorldLocation();
+	NiPoint3 location = target->GetWorldLocation();
 	ShipSubsystem *subsystem = player->GetTargetSubsystem();
 	if ( subsystem != NULL ) {
 		NiPoint3 point = subsystem->GetDamagePoint();
 		NiMatrix3 rotation = target->GetRotation();
 		point = rotation * point;
-		aim += point;
+		location += point;
 	}
 	NiPoint3 velocity = NiPoint3::ZERO;
 	PhysicsObjectClass *physics = PhysicsObjectClass::Cast( target );
 	if ( physics != NULL ) {
 		velocity = physics->GetVelocity();
 	}
-	aim = aim - player->GetWorldLocation();
+	NiPoint3 aim;
+	aim = location - player->GetWorldLocation();
 	float distance = aim.Length();
 	float speed;
 	TorpedoSystem *torpedoes = player->GetTorpedoSystem();
 	if ( torpedoes != NULL ) {
 		speed = torpedoes->GetCurrentAmmoType()->GetLaunchSpeed();
-		aim = velocity * ( distance / speed ) + aim;
+		aim = aim + velocity * ( distance / speed );
 	} else {
 		speed = 0.0f;
 	}
@@ -515,11 +517,11 @@ void PlayerReticleWindow::PlaceOnTarget( ObjectClass *target, float time ) {
 }
 
 // the lock at which the bars close in fully, and how fast they close in
-// from there to a half
+// from there to a half (names invented)
 #define FULL_LOCK				0.1f
 #define LOCK_CLOSE_RATE			2.5f
 // as NamedReticleWindow's: the gap between the arrow and the text, and how
-// far the text drops for a ship, in pixels
+// far the text drops for a ship, in pixels (names invented)
 #define RETICLE_TEXT_GAP		3.0f
 #define RETICLE_NAME_RAISE		7.0f
 

@@ -45,7 +45,7 @@ public:
 	public:
 								LinkRecord() { dataLinkID = 0; }
 
-		unsigned int			dataLinkID;
+		NiMorphData *			dataLinkID;
 	};
 
 	// flags, past NiTimeController's

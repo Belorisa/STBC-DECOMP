@@ -3,15 +3,10 @@
 #include "NiRTLib.h"
 #include "NiTCBPosKey.h"
 #include "NiStream.h"
-#include "NiExtraData.h"
-#include "NiObject.h"
-#include "NiObjectNET.h"
-#include "NiSequenceStreamHelper.h"
-#include "NiTimeController.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id pair.
-// FUNCTION: STBC 0x007b53b0 _$E82
-// FUNCTION: STBC 0x007b53d0 _$E81
+// FUNCTION: STBC 0x007b53b0 _$E75
+// FUNCTION: STBC 0x007b53d0 _$E74
 // FUNCTION: STBC 0x007b53e0 _$E17
 // FUNCTION: STBC 0x007b53f0 _$E14
 // FUNCTION: STBC 0x007b5400 _$E16
@@ -78,15 +73,13 @@ bool NiTCBPosKey::Equal( NiPosKey *key0, NiPosKey *key1 ) {
 /*
 ================
 NiTCBPosKey::Copy
-
-The copy is not checked for a failed allocation before its derived values
-are set.
 ================
 */
 // FUNCTION: STBC 0x7B4A80
 NiPosKey *NiTCBPosKey::Copy( NiPosKey *key ) {
 	NiTCBPosKey *tcbKey = (NiTCBPosKey *)key;
 	NiTCBPosKey *copy = new NiTCBPosKey( tcbKey->time, tcbKey->pos, tcbKey->tension, tcbKey->continuity, tcbKey->bias );
+	// BUG: a failed allocation of the copy is written to
 	copy->ds = tcbKey->ds;
 	copy->dd = tcbKey->dd;
 	copy->a = tcbKey->a;
@@ -102,7 +95,7 @@ NiTCBPosKey::Interpolate
 // FUNCTION: STBC 0x7B4B50
 NiPoint3 NiTCBPosKey::Interpolate( float t, NiPosKey *key0, NiPosKey *key1 ) {
 	NiTCBPosKey *tcbKey0 = (NiTCBPosKey *)key0;
-	return ( ( t * tcbKey0->b + tcbKey0->a ) * t + tcbKey0->dd ) * t + tcbKey0->pos;
+	return tcbKey0->pos + ( tcbKey0->dd + ( tcbKey0->a + tcbKey0->b * t ) * t ) * t;
 }
 
 /*
@@ -113,7 +106,7 @@ NiTCBPosKey::InterpolateD1
 // FUNCTION: STBC 0x7B4C00
 NiPoint3 NiTCBPosKey::InterpolateD1( float t, NiPosKey *key0, NiPosKey *key1 ) {
 	NiTCBPosKey *tcbKey0 = (NiTCBPosKey *)key0;
-	return ( 2.0f * tcbKey0->a + 3.0f * t * tcbKey0->b ) * t + tcbKey0->dd;
+	return tcbKey0->dd + ( 2.0f * tcbKey0->a + tcbKey0->b * ( 3.0f * t ) ) * t;
 }
 
 /*
@@ -124,7 +117,7 @@ NiTCBPosKey::InterpolateD2
 // FUNCTION: STBC 0x7B4CA0
 NiPoint3 NiTCBPosKey::InterpolateD2( float t, NiPosKey *key0, NiPosKey *key1 ) {
 	NiTCBPosKey *tcbKey0 = (NiTCBPosKey *)key0;
-	return 2.0f * tcbKey0->a + 6.0f * t * tcbKey0->b;
+	return 2.0f * tcbKey0->a + tcbKey0->b * ( 6.0f * t );
 }
 
 /*
@@ -140,18 +133,20 @@ for the length of its own interval against the mean of the two.
 void NiTCBPosKey::CalculateDVals( const NiPoint3 &prevPos, const NiPoint3 &nextPos, float prevLength, float nextLength ) {
 	NiPoint3 prevDiff = pos - prevPos;
 	NiPoint3 nextDiff = nextPos - pos;
+	float onePlusContinuity = 1.0f + continuity;
+	float oneMinusContinuity = 1.0f - continuity;
 	float onePlusBias = 1.0f + bias;
 	float oneMinusBias = 1.0f - bias;
 	float tensionWeight = ( 1.0f - tension ) * 0.5f;
-	float plusContinuityWeight = ( 1.0f + continuity ) * tensionWeight;
-	float minusContinuityWeight = ( 1.0f - continuity ) * tensionWeight;
+	float plusContinuityWeight = tensionWeight * onePlusContinuity;
+	float minusContinuityWeight = tensionWeight * oneMinusContinuity;
 
 	ds = ( minusContinuityWeight * onePlusBias ) * prevDiff + ( plusContinuityWeight * oneMinusBias ) * nextDiff;
 	dd = ( plusContinuityWeight * onePlusBias ) * prevDiff + ( minusContinuityWeight * oneMinusBias ) * nextDiff;
 
 	float scale = 2.0f / ( prevLength + nextLength );
-	ds *= scale * prevLength;
-	dd *= scale * nextLength;
+	ds *= prevLength * scale;
+	dd *= nextLength * scale;
 }
 
 /*
@@ -177,13 +172,14 @@ void NiTCBPosKey::FillDerivedValues( NiPosKey **keys, unsigned int numKeys ) {
 			NiTCBPosKey *next = tcbKeys[i + 1];
 			key->CalculateDVals( prev->pos, next->pos, key->time - prev->time, next->time - key->time );
 		}
-		tcbKeys[last]->CalculateDVals( tcbKeys[numKeys - 2]->pos, 2.0f * tcbKeys[last]->pos - tcbKeys[numKeys - 2]->pos, 1.0f, 1.0f );
+		unsigned int nextToLast = numKeys - 2;
+		tcbKeys[last]->CalculateDVals( tcbKeys[nextToLast]->pos, 2.0f * tcbKeys[last]->pos - tcbKeys[nextToLast]->pos, 1.0f, 1.0f );
 	}
 
 	for ( i = 0; i < last; i++ ) {
 		NiTCBPosKey *key0 = tcbKeys[i];
 		NiTCBPosKey *key1 = tcbKeys[i + 1];
-		key0->a = 3.0f * ( key1->pos - key0->pos ) - ( 2.0f * key0->dd + key1->ds );
+		key0->a = 3.0f * ( key1->pos - key0->pos ) - ( key1->ds + 2.0f * key0->dd );
 		key0->b = key0->dd + key1->ds - 2.0f * ( key1->pos - key0->pos );
 	}
 }
@@ -197,12 +193,13 @@ Samples the curvature of every segment at sampleSegments + 1 points.
 */
 // FUNCTION: STBC 0x7B51C0
 float NiTCBPosKey::ComputeMaxCurvature( NiPosKey **keys, unsigned int numKeys ) {
+	NiTCBPosKey **tcbKeys = (NiTCBPosKey **)keys;
 	float maxCurvature = 0.0f;
 	for ( unsigned int i = 0; i < numKeys - 1; i++ ) {
-		NiPosKey *key0 = keys[i];
-		NiPosKey *key1 = keys[i + 1];
+		NiTCBPosKey *key0 = tcbKeys[i];
+		NiTCBPosKey *key1 = tcbKeys[i + 1];
 		for ( int j = 0; j <= sampleSegments; j++ ) {
-			float t = j * sampleDelta;
+			float t = j * GetMaxCurvatureSampleDelta();
 			NiPoint3 d1 = InterpolateD1( t, key0, key1 );
 			NiPoint3 d2 = InterpolateD2( t, key0, key1 );
 			float curvature = d1.Cross( d2 ).Length() / d1.SqrLength();

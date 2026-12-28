@@ -19,6 +19,7 @@
 #ifndef __NIKEYFRAMECONTROLLER_H__
 #define __NIKEYFRAMECONTROLLER_H__
 
+#include "NiNode.h"
 #include "NiTimeController.h"
 #include "NiKeyframeData.h"
 #include "NiStreamMacros.h"
@@ -40,7 +41,7 @@ public:
 	public:
 								LinkRecord() { dataLinkID = 0; }
 
-		unsigned int			dataLinkID;
+		NiKeyframeData *		dataLinkID;
 	};
 
 	// FUNCTION: STBC 0x7937C0 ?GetRTTI@NiKeyframeController@@UBEPBVNiRTTI@@XZ

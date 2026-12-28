@@ -3,35 +3,35 @@
 #include "NiRTLib.h"
 #include "NiCloneExtraData.h"
 #include "NiStream.h"
-#include "NiTextureEffect.h"
 #include "renderer/NiRender.h"
+#include "NiTextureEffect.h"
 #include <stdio.h>
 #include <string.h>
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00809bd0 _$E209
+// FUNCTION: STBC 0x00809bd0 _$E150
 // FUNCTION: STBC 0x00809b50 _$E17
 // FUNCTION: STBC 0x00809b70 _$E15
 // FUNCTION: STBC 0x00809b80 _$E23
 // FUNCTION: STBC 0x00809ba0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00809bb0 _$E37
-// FUNCTION: STBC 0x00809bc0 _$E41
-// FUNCTION: STBC 0x00809bf0 _$E115
-// FUNCTION: STBC 0x00809c00 _$E94
-// FUNCTION: STBC 0x00809c10 _$E107
-// FUNCTION: STBC 0x00809c20 _$E46
-// FUNCTION: STBC 0x00809c30 _$E50
-// FUNCTION: STBC 0x00809c40 _$E54
-// FUNCTION: STBC 0x00809c50 _$E76
-// FUNCTION: STBC 0x00809c60 _$E81
-// FUNCTION: STBC 0x00809c70 _$E196
-// FUNCTION: STBC 0x00809c80 _$E87
-// FUNCTION: STBC 0x00809cc0 _$E111
+// FUNCTION: STBC 0x00809bb0 _$E53
+// FUNCTION: STBC 0x00809bc0 _$E57
+// FUNCTION: STBC 0x00809bf0 _$E62
+// FUNCTION: STBC 0x00809c00 _$E69
+// FUNCTION: STBC 0x00809c10 _$E82
+// FUNCTION: STBC 0x00809c20 _$E86
+// FUNCTION: STBC 0x00809c30 _$E90
+// FUNCTION: STBC 0x00809c40 _$E94
+// FUNCTION: STBC 0x00809c50 _$E116
+// FUNCTION: STBC 0x00809c60 _$E121
+// FUNCTION: STBC 0x00809c70 _$E128
+// FUNCTION: STBC 0x00809c80 _$E133
+// FUNCTION: STBC 0x00809cc0 _$E137
 
-// FUNCTION: STBC 0x00808a20 _$E202
-// FUNCTION: STBC 0x00808a40 _$E199
+// FUNCTION: STBC 0x00808a20 _$E143
+// FUNCTION: STBC 0x00808a40 _$E140
 // DATA: STBC 0x9A2498 ?rtti@NiTextureEffect@@2VNiRTTI@@B
 const NiRTTI NiTextureEffect::rtti( "NiTextureEffect", &NiDynamicEffect::rtti );
 
@@ -110,7 +110,7 @@ void NiTextureEffect::UpdateProjection() {
 	}
 
 	NiPoint3 worldNormal = worldRotate * modelPlane.GetNormal();
-	float worldConstant = modelPlane.GetConstant() * worldScale + worldNormal.Dot( worldTranslate );
+	float worldConstant = modelPlane.GetConstant() * worldScale + worldNormal * worldTranslate;
 	worldPlane.SetNormal( worldNormal );
 	worldPlane.SetConstant( worldConstant );
 	IncRevisionID();

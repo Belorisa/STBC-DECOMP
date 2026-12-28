@@ -97,9 +97,14 @@ public:
 	static CurvatureFunction	GetCurvatureFunction( KeyType type ) { return curvatureFunctions[type]; }
 	static InterpFunction	GetInterpFunction( KeyType type ) { return interpFunctions[type]; }
 	static InterpFunction	GetInterpD1Function( KeyType type ) { return interpD1Functions[type]; }
+	static InterpFunction	GetInterpD2Function( KeyType type ) { return interpD2Functions[type]; }	// AnimOnly.exe 0x47BCA0
 	static FillDerivedValuesFunction	GetFillDerivedFunction( KeyType type ) { return fillDerivedValuesFunctions[type]; }
 	static EqualFunction	GetEqualFunction( KeyType type ) { return equalFunctions[type]; }
 	static SaveFunction	GetSaveFunction( KeyType type ) { return saveFunctions[type]; }
+
+	// the parameter step the curvature is sampled at (Gamebryo 1.1.2:
+	// NiPosKey.inl; AnimOnly.exe 0x487580, called by both ComputeMaxCurvature)
+	static float			GetMaxCurvatureSampleDelta() { return sampleDelta; }
 
 	// the number of segments a curve is sampled in, and the parameter step
 	// of one segment (names invented)

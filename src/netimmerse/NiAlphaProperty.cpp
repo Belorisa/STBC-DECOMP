@@ -8,22 +8,22 @@
 #include "NiStream.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007ec8d0 _$E82
+// FUNCTION: STBC 0x007ec8d0 _$E98
 // FUNCTION: STBC 0x007ec8f0 _$E17
 // FUNCTION: STBC 0x007ec910 _$E15
 // FUNCTION: STBC 0x007ec920 _$E23
 // FUNCTION: STBC 0x007ec940 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007ec950 _$E37
-// FUNCTION: STBC 0x007ec960 _$E41
-// FUNCTION: STBC 0x007ec970 _$E45
-// FUNCTION: STBC 0x007ec980 _$E49
-// FUNCTION: STBC 0x007ec990 _$E53
-// FUNCTION: STBC 0x007ec9a0 _$E58
+// FUNCTION: STBC 0x007ec950 _$E53
+// FUNCTION: STBC 0x007ec960 _$E57
+// FUNCTION: STBC 0x007ec970 _$E61
+// FUNCTION: STBC 0x007ec980 _$E65
+// FUNCTION: STBC 0x007ec990 _$E69
+// FUNCTION: STBC 0x007ec9a0 _$E74
 
-// FUNCTION: STBC 0x007ec040 _$E64
-// FUNCTION: STBC 0x007ec060 _$E61
+// FUNCTION: STBC 0x007ec040 _$E80
+// FUNCTION: STBC 0x007ec060 _$E77
 // DATA: STBC 0x9A1A10 ?rtti@NiAlphaProperty@@2VNiRTTI@@B
 const NiRTTI NiAlphaProperty::rtti( "NiAlphaProperty", &NiProperty::rtti );
 
@@ -35,8 +35,8 @@ NiAlphaProperty::RegisterLoader
 // FUNCTION: STBC 0x7EC080 ?RegisterLoader@NiAlphaProperty@@SAHXZ
 NiImplementRegister( NiAlphaProperty )
 
-// FUNCTION: STBC 0x007ec1d0 _$E70
-// FUNCTION: STBC 0x007ec1f0 _$E67
+// FUNCTION: STBC 0x007ec1d0 _$E86
+// FUNCTION: STBC 0x007ec1f0 _$E83
 // DATA: STBC 0x9A19F8
 NiPointer<NiAlphaProperty> NiAlphaProperty::defaultProperty;
 
@@ -57,8 +57,8 @@ public:
 	~_NiAlphaPropertyInit() { NiAlphaProperty::defaultProperty = 0; }
 };
 
-// FUNCTION: STBC 0x007ec230 _$E75
-// FUNCTION: STBC 0x007ec2f0 _$E73
+// FUNCTION: STBC 0x007ec230 _$E91
+// FUNCTION: STBC 0x007ec2f0 _$E89
 static _NiAlphaPropertyInit init;
 
 /*

@@ -9,15 +9,15 @@
 #include "NiImageFile.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x00819270 _$E54
+// FUNCTION: STBC 0x00819270 _$E70
 // FUNCTION: STBC 0x00819290 _$E17
 // FUNCTION: STBC 0x008192b0 _$E15
 // FUNCTION: STBC 0x008192c0 _$E23
 // FUNCTION: STBC 0x008192e0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x008192f0 _$E40
-// FUNCTION: STBC 0x00819300 _$E47
+// FUNCTION: STBC 0x008192f0 _$E56
+// FUNCTION: STBC 0x00819300 _$E63
 
 /*
 ================

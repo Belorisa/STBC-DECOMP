@@ -4,42 +4,36 @@
 #include <assert.h>
 #include <string.h>
 
+#include "renderer/NiRender.h"
 #include "NiScreenPolygon.h"
 #include "NiColor.h"
 #include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "NiProperty.h"
-#include "renderer/NiRender.h"
-#include "NiCamera.h"
-#include "NiClusterAccumulator.h"
-#include "NiGeometry.h"
-#include "NiGeometryData.h"
-#include "NiTriBasedGeom.h"
-#include "NiTriBasedGeomData.h"
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007e7870 _$E37
-// FUNCTION: STBC 0x007e7880 _$E170
-// FUNCTION: STBC 0x007e7890 _$E100
-// FUNCTION: STBC 0x007e78a0 _$E113
-// FUNCTION: STBC 0x007e78b0 _$E41
-// FUNCTION: STBC 0x007e78c0 _$E45
-// FUNCTION: STBC 0x007e78d0 _$E49
-// FUNCTION: STBC 0x007e78e0 _$E53
-// FUNCTION: STBC 0x007e78f0 _$E187
-// FUNCTION: STBC 0x007e7900 _$E192
-// FUNCTION: STBC 0x007e7910 _$E198
-// FUNCTION: STBC 0x007e7950 _$E158
+// FUNCTION: STBC 0x007e7870 _$E53
+// FUNCTION: STBC 0x007e7880 _$E57
+// FUNCTION: STBC 0x007e7890 _$E64
+// FUNCTION: STBC 0x007e78a0 _$E77
+// FUNCTION: STBC 0x007e78b0 _$E81
+// FUNCTION: STBC 0x007e78c0 _$E85
+// FUNCTION: STBC 0x007e78d0 _$E89
+// FUNCTION: STBC 0x007e78e0 _$E93
+// FUNCTION: STBC 0x007e78f0 _$E115
+// FUNCTION: STBC 0x007e7900 _$E120
+// FUNCTION: STBC 0x007e7910 _$E127
+// FUNCTION: STBC 0x007e7950 _$E131
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007e7850 _$E258
+// FUNCTION: STBC 0x007e7850 _$E157
 // FUNCTION: STBC 0x007e77f0 _$E17
 // FUNCTION: STBC 0x007e7810 _$E15
 // FUNCTION: STBC 0x007e7820 _$E23
 // FUNCTION: STBC 0x007e7840 _$E21
 
-// FUNCTION: STBC 0x007e68b0 _$E245
-// FUNCTION: STBC 0x007e68d0 _$E242
+// FUNCTION: STBC 0x007e68b0 _$E144
+// FUNCTION: STBC 0x007e68d0 _$E141
 // DATA: STBC 0x9A18D0 ?rtti@NiScreenPolygon@@2VNiRTTI@@B
 const NiRTTI NiScreenPolygon::rtti( "NiScreenPolygon", &NiObject::rtti );
 
@@ -199,7 +193,7 @@ void NiScreenPolygon::LoadBinary( NiStream &stream ) {
 	unsigned int numProps;	// (name invented; fits the /Od frame order)
 	NiStreamLoadBinary( stream, numProps );
 	for ( unsigned int l = 0; l < numProps; l++ ) {
-		unsigned int linkID;
+		NiProperty *linkID;
 		NiStreamLoadBinary( stream, linkID );
 		record->propertyLinkIDs.Add( linkID );
 	}

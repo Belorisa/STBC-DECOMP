@@ -3,30 +3,30 @@
 #include "NiRTLib.h"
 #include <stdio.h>
 
-#include "NiRendererDialog.h"
-#include "NiSystem.h"
 #include "renderer/NiDirect3D.h"
 #include "renderer/DDDevice.h"
+#include "NiRendererDialog.h"
+#include "NiSystem.h"
 
 // The <iostream> quads (ios_base::Init, _Winit) and the locale-id guard.
-// FUNCTION: STBC 0x007ba4c0 _$E223
+// FUNCTION: STBC 0x007ba4c0 _$E155
 // FUNCTION: STBC 0x007ba460 _$E17
 // FUNCTION: STBC 0x007ba480 _$E15
 // FUNCTION: STBC 0x007ba490 _$E23
 // FUNCTION: STBC 0x007ba4b0 _$E21
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x007ba4e0 _$E37
-// FUNCTION: STBC 0x007ba4f0 _$E76
-// FUNCTION: STBC 0x007ba500 _$E44
-// FUNCTION: STBC 0x007ba510 _$E57
-// FUNCTION: STBC 0x007ba520 _$E80
-// FUNCTION: STBC 0x007ba530 _$E84
-// FUNCTION: STBC 0x007ba540 _$E88
-// FUNCTION: STBC 0x007ba550 _$E92
-// FUNCTION: STBC 0x007ba560 _$E114
-// FUNCTION: STBC 0x007ba570 _$E119
-// FUNCTION: STBC 0x007ba580 _$E206
+// FUNCTION: STBC 0x007ba4e0 _$E53
+// FUNCTION: STBC 0x007ba4f0 _$E57
+// FUNCTION: STBC 0x007ba500 _$E64
+// FUNCTION: STBC 0x007ba510 _$E77
+// FUNCTION: STBC 0x007ba520 _$E81
+// FUNCTION: STBC 0x007ba530 _$E85
+// FUNCTION: STBC 0x007ba540 _$E89
+// FUNCTION: STBC 0x007ba550 _$E93
+// FUNCTION: STBC 0x007ba560 _$E115
+// FUNCTION: STBC 0x007ba570 _$E120
+// FUNCTION: STBC 0x007ba580 _$E127
 
 // The statics are the class's, as in DamageTool.exe (ms_pDesc, ms_pMode,
 // ms_bFullscreen and ms_b32BitZBuffer, protected there too).

@@ -57,6 +57,14 @@ public:
 	int						FindIntersection( const NiPoint3 &origin, const NiPoint3 &direction, float &distance,
 												 NiPoint3 &normal );
 
+	// (Gamebryo 1.1.2 names; AnimOnly.exe 0x469160, 0x469170, 0x469190,
+	// 0x46B320, 0x4703A0 and 0x4703C0)
+	NiPoint3 &				GetCenter() { return center; }
+	NiPoint3 *				GetBasis() { return axis; }
+	float *					GetExtent() { return extent; }
+	const NiPoint3 &		GetWorldCenter() const { return worldCenter; }
+	const NiPoint3 *		GetWorldBasis() const { return worldAxis; }
+	const float *			GetWorldExtent() const { return worldExtent; }
 	NiOBBRoot *				GetRoot() const { return root; }
 	void					SetRoot( NiOBBRoot *root_ ) { root = root_; }
 

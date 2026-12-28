@@ -49,6 +49,9 @@ public:
 		// they were copied (DamageTool.exe's name)
 		bool					Update( const NiMaterialProperty &property );
 
+		// (name after the member; AnimOnly.exe 0x534170, which UpdateToDevice calls)
+		D3DMATERIAL7 *			GetMaterial() { return &material; }
+
 		D3DMATERIAL7			material;		// passed to SetMaterial
 		unsigned int			revision;		// the property's revision it was made from
 	};

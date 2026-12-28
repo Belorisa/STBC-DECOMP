@@ -38,6 +38,7 @@
 
 #include "TGTimedAction.h"
 #include "TGOverlayManager.h"
+#include "TGPhoneme.h"
 #include "NiPointer.h"
 #include "NiTArray.h"
 #include "NiTList.h"

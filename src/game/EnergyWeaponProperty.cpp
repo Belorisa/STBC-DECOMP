@@ -29,14 +29,14 @@
 // FUNCTION: STBC 0x006810f0 _$E36
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00681050 _$E83
-// FUNCTION: STBC 0x00681070 _$E82
+// FUNCTION: STBC 0x00681050 _$E99
+// FUNCTION: STBC 0x00681070 _$E98
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00681100 _$E72
-// FUNCTION: STBC 0x00681110 _$E71
-// FUNCTION: STBC 0x00681120 _$E76
-// FUNCTION: STBC 0x00681130 _$E75
+// FUNCTION: STBC 0x00681100 _$E88
+// FUNCTION: STBC 0x00681110 _$E87
+// FUNCTION: STBC 0x00681120 _$E92
+// FUNCTION: STBC 0x00681130 _$E91
 
 /*
 ================

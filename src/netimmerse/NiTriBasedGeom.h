@@ -72,8 +72,8 @@ public:
 	// deletes the bounding box tree
 	virtual void			DestroyOBB();
 
-	// TODO identity: the collision tests against another object, through
-	// the bounding box trees or the triangles
+	// the collision tests against another object, through the bounding box
+	// trees or the triangles (DamageTool.exe's names)
 	virtual bool			TestCollision( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
 	virtual int				FindCollisions( float deltaTime, NiCollisionRecord &record0, NiCollisionRecord &record1 );
 	virtual bool			FindIntersections( const NiPoint3 &origin, const NiPoint3 &dir, NiPick &pick );
@@ -131,15 +131,11 @@ protected:
 								NiTriBasedGeomData *data = NiSmartPointerCast( NiTriBasedGeomData, modelData );
 								return data->GetTriangleCount();
 							}
-	// the active counts, written the same way (Gamebryo lineage names;
-	// AnimOnly.exe 0x451210, 0x451240)
+	// the active triangle count, through the virtual accessor (Gamebryo 1.1.2:
+	// NiTriBasedGeom.inl; AnimOnly.exe 0x432560, called by FindIntersections
+	// and NiTriShape::Display)
 	unsigned short			GetActiveTriangleCount() const {
-								NiTriBasedGeomData *data = NiSmartPointerCast( NiTriBasedGeomData, modelData );
-								return data->GetActiveTriangleCount();
-							}
-	unsigned short			GetActiveVertexCount() const {
-								NiTriBasedGeomData *data = NiSmartPointerCast( NiTriBasedGeomData, modelData );
-								return data->GetActiveVertexCount();
+								return ( (NiTriBasedGeomData *)GetPackedModelData() )->GetActiveTriangleCount();
 							}
 
 public:

@@ -163,3 +163,10 @@ record only: workers and tools don't read this file. Each entry keeps its origin
   the temporary) does:** TractorBeamProjector::CalculateRoughDirection's height sum `cosf( height ) * direction +
   heightSin * GetProperty()->GetOrientationUp()` (PhaserBank's order) took retail's EH states *(open)*.
   Not universal: GetBeamOrigin's `10.0f * forward` stayed byte-identical.
+
+## superseded: both constructors have `int` indices now, and TractorBeamShape's is exact with the corners written out in each store
+
+- **A 16-bit index into an `unsigned short` index store keeps its multiply:** when retail reloads spilled values as
+  words (`mov dx, word ptr [esp+N]`) and keeps `ring * n` as an `imul` each pass where ours strength-reduces it, the
+  index locals are `unsigned short` (PhaserBeam::PhaserBeam, TractorBeamShape::TractorBeamShape, both *(open)*). A census of signed/unsigned jumps, movsx/movzx and 16-bit operands, ours against retail, finds
+  these sites over every DIFF function.
