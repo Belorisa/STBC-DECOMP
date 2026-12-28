@@ -23,7 +23,8 @@ the rules that always apply. Read the rest when the task needs it:
 | `docs/levers/README.md` | a wall the packet's quoted levers don't explain: the index of what earlier lanes learned, one file per compiler decision |
 | `docs/toolchain.md` | a unit doesn't compile, a unit's flags or compiler are in question, setting up or removing a worktree, syncing names into Ghidra, a tool's options |
 | `docs/c2-backend.md` | an inline, register or frame wall: the rules VC6's back end follows (inline cost and budget, register priorities, frame packing), read from `C2.DLL` and `C1XX.DLL`, and how to read `tools/c2trace.py`'s output |
-| `docs/rulings.md` | relying on a policy below: accepting a lost match or a dip, an invented helper or name, a flag or precompiled-header question, a declaration-sensitive function, what is listed apart, a NetImmerse name or statement: the user's rulings in force and the cases they decided, by topic |
+| `docs/rulings.md` | relying on a policy below: accepting a lost match or a dip, an invented helper or name, a flag or precompiled-header question, a declaration-sensitive function, what is listed apart, a NetImmerse name or statement: the user's rules in force, by topic, in two pages |
+| `docs/rulings-cases.md` | a function, header or unit that a ruling names: the decisions behind the rules, with dates and reasons |
 | `docs/evidence.md` | naming a class, member or function, claiming an identity, adopting code from Python, the CRT, GameSpy, Gamebryo or nif.xml |
 | the `orchestrator` skill | launching, reviewing or merging lanes, the baseline and the progress numbers |
 | `docs/project-status.md` | the target binary, its modules and the per-module counts, the toolchain's provenance (the README is the overview for human readers) |
@@ -68,8 +69,8 @@ compiled. Generated output goes to `build/` (ignored): `build/obj/`, `build/repo
   comparison, so it fails until the referent is recorded). The gate fails on one.
 - `REFERENT`: bytes identical, but a referent's identity isn't recorded yet (`unknown referent _Name (retail
   0x...)`). Record it (see "Referents") and it becomes `MATCH`. Not counted until then.
-- `WRONG-REFERENT`: bytes identical, but a referent resolves to the wrong address or holds different content.
-  A defect.
+- `WRONG-REFERENT`: bytes identical, but a referent resolves to the wrong address or holds different content, or an
+  address is typed in as a number (retail's base relocations say which dwords are addresses). A defect.
 - `DIFF <score>`: navigation score (instruction-sequence similarity). `NO-SYMBOL`/`NO-OBJ`: an annotation or
   compile problem. Under a `DIFF` row, `wall: <class> (<what differs>)` is the wall-identifier's first routing step
   read from the two disassemblies (`tools/walls.py`): where to look first, not a verdict that the wall is bounded.
@@ -147,8 +148,8 @@ compiled. Generated output goes to `build/` (ignored): `build/obj/`, `build/repo
 
 ### Policies
 
-The principles. The user's rulings behind them, with the cases each decided, are in `docs/rulings.md`: read its
-section before relying on one (a merge acceptance, an invented helper, a flag, a NetImmerse name).
+The principles. The user's rules behind them are in `docs/rulings.md` (the cases each came from:
+`docs/rulings-cases.md`): read its section before relying on one (a merge acceptance, an invented helper, a flag, a NetImmerse name).
 
 - Ghidra, decompiler included, is allowed for analysis. Its output is evidence, never source to paste.
 - Running the game is allowed for behaviour questions.
@@ -169,7 +170,7 @@ section before relying on one (a merge acceptance, an invented helper, a flag, a
   and `git apply`, `git am` and `patch`, and it refuses when it fails. A lane that
   needs one changed reports it. The merge is the
   backstop: it stops on a lane that changes what judges it (`tools/`, `config/project.json`, `upstream/`,
-  `config/declaration_sensitive.txt`, `.claude/`, `AGENTS.md`, `docs/rulings.md`) unless the orchestrator has read
+  `config/declaration_sensitive.txt`, `.claude/`, `AGENTS.md`, `docs/rulings.md`, `docs/rulings-cases.md`) unless the orchestrator has read
   that diff (`--allow-tooling`), and lists how much the lane changed `config/symbols.txt`, `config/vtables.txt` and
   `config/exceptions.md`.
 - **A change with strong evidence goes in, the matches it costs included** (user's ruling, 2026-12-28): strong is retail
@@ -309,7 +310,8 @@ style rule loses to them; and a function counts as matched only when its bytes m
 R13, R17 and R18, else it is `MATCH-PENDING`. Naming (R7) is not required for a match.
 
 Progress reports two numbers: **matched under the rules** (the headline) and **bytes matched**. Both count written
-functions. The `.text` percentage is given the same two ways: the headline's leaves out the bytes of the functions a
+functions. The build shows how many of the headline's functions count only by the user's ruling on that function
+(`RULED-MATCH`; `docs/rulings.md`, "How a function counts"). The `.text` percentage is given the same two ways: the headline's leaves out the bytes of the functions a
 [match] rule holds back (user's ruling, 2026-11-26). Compiler-generated `_$E` static initialisers (the `<iostream>` quads, handler tables, the NetImmerse
 headers' class registrations) are counted apart, on a line of their own, and `.text` from source includes their bytes
 (user's ruling, 2026-11-09).
@@ -329,7 +331,8 @@ headers' class registrations) are counted apart, on a line of their own, and `.t
 
 ### Ledgers
 
-- **Exceptions and pending matches:** `config/exceptions.md` (function, rule, deviation, status).
+- **Exceptions and pending matches:** `config/exceptions.md` (function, rule, deviation, status). It decides
+  what a function counts as today: one status per function, and the build warns where it disagrees.
 - **Score baseline:** `config/baseline.json` (current score, best for the current source, historical best).
 - **Function cards:** `cards/<addr>.jsonl` (each open function's score moves and recorded tries).
 - **Referent identities without source:** `config/symbols.txt`.

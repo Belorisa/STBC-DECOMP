@@ -332,6 +332,7 @@ taken from the LCARS module's REPAIR_ST_INDENT_HORIZ.
 */
 // FUNCTION: STBC 0x0052cba0
 void STRepairButton::Layout( void ) {
+	// MATCH-PENDING: R17, the parentheses of the bounds accessors GetRight() and GetBottom() (TGRect.h, TGUIObject.h; invented) decide it: retail has no copy of their value, only the schedule shows them (measured: 97.3 without)
 	TGPane *textPane = TGPane::Cast( GetNthChild( STBUTTON_TEXT_PANE ) );
 	if ( textPane == NULL ) {
 		return;

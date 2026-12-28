@@ -43,8 +43,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x005a3a70 _$E513
-// FUNCTION: STBC 0x005a3a90 _$E512
+// FUNCTION: STBC 0x005a3a70 _$E530
+// FUNCTION: STBC 0x005a3a90 _$E529
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0059fa80 _$E32
@@ -197,18 +197,18 @@
 // FUNCTION: STBC 0x005a3940 _$E410
 // FUNCTION: STBC 0x005a3950 _$E416
 // FUNCTION: STBC 0x005a3960 _$E415
-// FUNCTION: STBC 0x005a3aa0 _$E488
-// FUNCTION: STBC 0x005a3ab0 _$E487
-// FUNCTION: STBC 0x005a3ac0 _$E493
-// FUNCTION: STBC 0x005a3ad0 _$E492
-// FUNCTION: STBC 0x005a3ae0 _$E497
-// FUNCTION: STBC 0x005a3af0 _$E496
+// FUNCTION: STBC 0x005a3aa0 _$E505
+// FUNCTION: STBC 0x005a3ab0 _$E504
+// FUNCTION: STBC 0x005a3ac0 _$E510
+// FUNCTION: STBC 0x005a3ad0 _$E509
+// FUNCTION: STBC 0x005a3ae0 _$E514
+// FUNCTION: STBC 0x005a3af0 _$E513
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x0059fb60 _$E503
-// FUNCTION: STBC 0x0059fb70 _$E499
-// FUNCTION: STBC 0x0059fb80 _$E502
-// FUNCTION: STBC 0x0059fb90 _$E500
+// FUNCTION: STBC 0x0059fb60 _$E520
+// FUNCTION: STBC 0x0059fb70 _$E516
+// FUNCTION: STBC 0x0059fb80 _$E519
+// FUNCTION: STBC 0x0059fb90 _$E517
 // DATA: STBC 0x0098e250
 TGEventHandlerTable PhysicsObjectClass::classHandlers;
 
@@ -1330,6 +1330,7 @@ longer; the record's time is snapped to the interval.
 */
 // FUNCTION: STBC 0x005a22a0
 bool PhysicsObjectClass::IsUpdateDue( MultiplayerPlayer *player ) {
+	// MATCH-PENDING: R17, the ship's ID is read through MultiplayerPlayer's (invented) GetShipID(), which no instruction of retail shows (measured: 98.0 with the bare member)
 	if ( GetNetType() == 0 ) {
 		return false;
 	}

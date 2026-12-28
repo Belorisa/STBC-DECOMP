@@ -475,9 +475,9 @@ Each volume adds strength * ( 1 - d^2 / r^2 )^2 within its radius.
 ================
 */
 // FUNCTION: STBC 0x004b49b0
-bool MetaSurfacePolygonizer::PointInHole( TriShapeInfo *piece, const NiPoint3 *point ) {
+bool MetaSurfacePolygonizer::PointInHole( TriShapeInfo *piece, NiPoint3 &point ) {
 	NiAVObject *object = piece->shape;
-	NiPoint3 world = object->GetWorldRotate() * ( object->GetWorldScale() * *point ) + object->GetWorldTranslate();
+	NiPoint3 world = object->GetWorldRotate() * ( object->GetWorldScale() * point ) + object->GetWorldTranslate();
 	float scale = model->GetWorldScale();
 	NiPoint3 local = ( 1.0f / scale ) * ( ( world - model->GetWorldTranslate() ) * model->GetWorldRotate() );
 	float total = 0.0f;

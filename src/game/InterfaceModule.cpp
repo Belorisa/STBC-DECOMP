@@ -99,10 +99,10 @@
 // FUNCTION: STBC 0x005553f0 _$E36
 
 // The global object's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00555900 _$E621
-// FUNCTION: STBC 0x00555910 _$E618
-// FUNCTION: STBC 0x00555920 _$E620
-// FUNCTION: STBC 0x00555930 _$E619
+// FUNCTION: STBC 0x00555900 _$E638
+// FUNCTION: STBC 0x00555910 _$E635
+// FUNCTION: STBC 0x00555920 _$E637
+// FUNCTION: STBC 0x00555930 _$E636
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00555400 _$E68
@@ -253,8 +253,8 @@
 // FUNCTION: STBC 0x005597e0 _$E428
 
 // The guard of std::ctype<unsigned short>::id and its exit-time thunk (<iostream>).
-// FUNCTION: STBC 0x005597f0 _$E630
-// FUNCTION: STBC 0x00559810 _$E629
+// FUNCTION: STBC 0x005597f0 _$E647
+// FUNCTION: STBC 0x00559810 _$E646
 
 // The module's priority among the TGModules (invented name).
 #define INTERFACE_MODULE_PRIORITY	0x20000000

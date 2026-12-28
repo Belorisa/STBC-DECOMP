@@ -29,8 +29,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004d8850 _$E507
-// FUNCTION: STBC 0x004d8870 _$E506
+// FUNCTION: STBC 0x004d8850 _$E524
+// FUNCTION: STBC 0x004d8870 _$E523
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004d7630 _$E32
@@ -183,18 +183,18 @@
 // FUNCTION: STBC 0x004d8820 _$E410
 // FUNCTION: STBC 0x004d8830 _$E416
 // FUNCTION: STBC 0x004d8840 _$E415
-// FUNCTION: STBC 0x004d8880 _$E482
-// FUNCTION: STBC 0x004d8890 _$E481
-// FUNCTION: STBC 0x004d88a0 _$E487
-// FUNCTION: STBC 0x004d88b0 _$E486
-// FUNCTION: STBC 0x004d88c0 _$E491
-// FUNCTION: STBC 0x004d88d0 _$E490
+// FUNCTION: STBC 0x004d8880 _$E499
+// FUNCTION: STBC 0x004d8890 _$E498
+// FUNCTION: STBC 0x004d88a0 _$E504
+// FUNCTION: STBC 0x004d88b0 _$E503
+// FUNCTION: STBC 0x004d88c0 _$E508
+// FUNCTION: STBC 0x004d88d0 _$E507
 
 // The handler table's dynamic initialiser, the registration of its exit-time destructor and the guarded destructor.
-// FUNCTION: STBC 0x004d7710 _$E497
-// FUNCTION: STBC 0x004d7720 _$E493
-// FUNCTION: STBC 0x004d7730 _$E496
-// FUNCTION: STBC 0x004d7740 _$E494
+// FUNCTION: STBC 0x004d7710 _$E514
+// FUNCTION: STBC 0x004d7720 _$E510
+// FUNCTION: STBC 0x004d7730 _$E513
+// FUNCTION: STBC 0x004d7740 _$E511
 // DATA: STBC 0x00985870
 TGEventHandlerTable WarpSet::classHandlers;
 

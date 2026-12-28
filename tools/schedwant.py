@@ -682,7 +682,7 @@ LEVERS = {
                "the class's own accessor where retail reads a member through it elsewhere (a matched twin decides)"]),
     "cut": ("The region's instructions don't sit in one region of retail's at the same offsets: a region boundary "
             "differs.",
-            ["the source's statement order across a branch or join (MATCH: docs/rulings.md, 2026-11-24)",
+            ["the source's statement order across a branch or join (MATCH: docs/rulings-cases.md, 2026-11-24)",
              "the 81-tuple cut: a tuple more or less before it moves the boundary (docs/levers/locals.md)"]),
     "registers": ("The instructions match only with registers masked: the registers rotate with the order or the "
                   "allocation differs (c2trace --regs).",

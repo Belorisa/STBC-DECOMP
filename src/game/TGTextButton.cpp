@@ -535,6 +535,7 @@ the rest, their textures repeated to keep the icons' scale.
 */
 // FUNCTION: STBC 0x0073b440
 void TGTextButton::WrapFrame( void ) {
+	// MATCH-PENDING: R17, the parentheses of the bounds accessors GetRight() and GetBottom() (TGRect.h, TGUIObject.h; invented) decide it: retail has no copy of their value, only the schedule shows them (measured: 99.1 without)
 	TGIconGroup *iconGroup = g_kIconManager.GetIconGroup( iconGroupName );
 	if ( iconGroup == NULL ) {
 		return;
@@ -594,6 +595,7 @@ clipped where it runs past the frame.
 */
 // FUNCTION: STBC 0x0073b8c0
 void TGTextButton::TileFrame( void ) {
+	// MATCH-PENDING: R17, the parentheses of the bounds accessors GetRight() and GetBottom() (TGRect.h, TGUIObject.h; invented) decide it: retail has no copy of their value, only the schedule shows them (measured: 99.8 without)
 	TGIconGroup *iconGroup = g_kIconManager.GetIconGroup( iconGroupName );
 	if ( iconGroup == NULL ) {
 		return;
@@ -731,6 +733,7 @@ the rest.
 */
 // FUNCTION: STBC 0x0073c050
 void TGTextButton::StretchFrame( void ) {
+	// MATCH-PENDING: R17, the parentheses of the bounds accessors GetRight() and GetBottom() (TGRect.h, TGUIObject.h; invented) decide it: retail has no copy of their value, only the schedule shows them (measured: 99.1 without)
 	TGIconGroup *iconGroup = g_kIconManager.GetIconGroup( iconGroupName );
 	if ( iconGroup == NULL ) {
 		return;

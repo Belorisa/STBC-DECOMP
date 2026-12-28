@@ -26,8 +26,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0056f7c0 _$E506
-// FUNCTION: STBC 0x0056f7e0 _$E505
+// FUNCTION: STBC 0x0056f7c0 _$E523
+// FUNCTION: STBC 0x0056f7e0 _$E522
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0056ddb0 _$E104
@@ -170,12 +170,12 @@
 // FUNCTION: STBC 0x0056f790 _$E436
 // FUNCTION: STBC 0x0056f7a0 _$E442
 // FUNCTION: STBC 0x0056f7b0 _$E441
-// FUNCTION: STBC 0x0056f7f0 _$E481
-// FUNCTION: STBC 0x0056f800 _$E480
-// FUNCTION: STBC 0x0056f810 _$E486
-// FUNCTION: STBC 0x0056f820 _$E485
-// FUNCTION: STBC 0x0056f830 _$E490
-// FUNCTION: STBC 0x0056f840 _$E489
+// FUNCTION: STBC 0x0056f7f0 _$E498
+// FUNCTION: STBC 0x0056f800 _$E497
+// FUNCTION: STBC 0x0056f810 _$E503
+// FUNCTION: STBC 0x0056f820 _$E502
+// FUNCTION: STBC 0x0056f830 _$E507
+// FUNCTION: STBC 0x0056f840 _$E506
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0056dd30 _$E32
@@ -188,10 +188,10 @@
 // FUNCTION: STBC 0x0056dda0 _$E36
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x0056ddf0 _$E496
-// FUNCTION: STBC 0x0056de00 _$E492
-// FUNCTION: STBC 0x0056de10 _$E495
-// FUNCTION: STBC 0x0056de20 _$E493
+// FUNCTION: STBC 0x0056ddf0 _$E513
+// FUNCTION: STBC 0x0056de00 _$E509
+// FUNCTION: STBC 0x0056de10 _$E512
+// FUNCTION: STBC 0x0056de20 _$E510
 
 // DATA: STBC 0x008e5328
 float WarpEngineSubsystem::warpEffectTime = 2.0f;

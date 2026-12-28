@@ -27,8 +27,8 @@
 #include "NiTList.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006ff630 _$E463
-// FUNCTION: STBC 0x006ff650 _$E462
+// FUNCTION: STBC 0x006ff630 _$E480
+// FUNCTION: STBC 0x006ff650 _$E479
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x006fdb70 _$E32
@@ -183,14 +183,14 @@
 // FUNCTION: STBC 0x006fe4a0 _$E431
 
 // The class handler table's initialiser and exit-time destructor.
-// FUNCTION: STBC 0x006fe4b0 _$E450
-// FUNCTION: STBC 0x006fe4c0 _$E446
-// FUNCTION: STBC 0x006fe4d0 _$E449
-// FUNCTION: STBC 0x006fe4e0 _$E447
+// FUNCTION: STBC 0x006fe4b0 _$E467
+// FUNCTION: STBC 0x006fe4c0 _$E463
+// FUNCTION: STBC 0x006fe4d0 _$E466
+// FUNCTION: STBC 0x006fe4e0 _$E464
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x006fe530 _$E455
-// FUNCTION: STBC 0x006fe540 _$E452
+// FUNCTION: STBC 0x006fe530 _$E472
+// FUNCTION: STBC 0x006fe540 _$E469
 // DATA: STBC 0x0099af78
 TGEventHandlerTable TGActionManager::classHandlers;
 

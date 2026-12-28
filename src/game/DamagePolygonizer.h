@@ -223,15 +223,15 @@ public:
 	// (invented name)
 	void				GetCell( const NiPoint3 *point, unsigned short *x, unsigned short *y, unsigned short *z );
 
-	// With the volume damage geometry on, marches from origin + t * direction
+	// With the volume damage geometry on, marches from origin + distance * direction
 	// along direction in quarter cells through the current grid, in the
 	// debug node's frame: true at the first cell set, false on leaving the
 	// grid; true when it is off. The two are the callbacks of Damage's
 	// RayIntersectsTriangle and SegmentIntersectsTriangle and have the same
-	// body, and are named after them. The unused parameters' types are
-	// unproven (names invented).
-	bool				RayIntersectsGrid( const NiPoint3 *origin, const NiPoint3 *direction, const NiPoint3 *point, int, const float *t, int, int );
-	bool				SegmentIntersectsGrid( const NiPoint3 *origin, const NiPoint3 *direction, const NiPoint3 *point, int, const float *t, int, int );
+	// body, and are named after them (names invented); point, normal, shape
+	// and triangle are not used.
+	bool				RayIntersectsGrid( const NiPoint3 &origin, const NiPoint3 &direction, NiPoint3 &point, NiPoint3 &normal, float &distance, NiTriShape *&shape, unsigned int &triangle );
+	bool				SegmentIntersectsGrid( const NiPoint3 &origin, const NiPoint3 &direction, NiPoint3 &point, NiPoint3 &normal, float &distance, NiTriShape *&shape, unsigned int &triangle );
 
 	// the shared mesh and the marching-cube tables, made at startup and
 	// freed at shutdown (DamageTool.exe's Initialize and Terminate,

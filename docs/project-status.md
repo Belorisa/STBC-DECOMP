@@ -58,23 +58,28 @@ Counted by `python tools/decomp.py gate` (see `AGENTS.md`).
 |---|---|---|---|
 | Python 1.5.2 | 1490 | 1490 | 0 |
 | SWIG `App` wrappers (`game/AppWrap`) | 5580 | 5580 | 0 |
-| Totally Games framework (`src/game`, other units) | 11099 | 11314 | 215 |
+| Totally Games framework (`src/game`, other units) | 11077 | 11314 | 237 |
 | MSVC6 C runtime (LIBCMT and LIBCPMT C members, `src/crt`) | 492 | 492 | 0 |
 | MSVC6 C++ runtime (LIBCPMT and LIBCMT C++ members, `src/cpprt`) | 214 | 214 | 0 |
-| NetImmerse 3.1 | 3660 | 3661 | 1 |
+| NetImmerse 3.1 | 3659 | 3661 | 2 |
 | GameSpy SDK (`src/gamespy`) | 134 | 134 | 0 |
-| **total** | **22669** | **22885** | **216** |
+| **total** | **22646** | **22885** | **239** |
 
-`.text` built from source: 4,347,442 of 4,745,714 bytes (91.608%) under the rules; bytes matched: 4,568,221 (96.260%).
+`.text` built from source: 4,325,634 of 4,745,714 bytes (91.148%) under the rules; bytes matched: 4,567,309 (96.241%).
 Compiler-generated static initialisers (`_$E`), counted apart: 60,251 of 60,255 matched, 4 MATCH-PENDING.
-Open work: 28 functions not yet exact, 216 MATCH-PENDING, 0 that don't compile or resolve.
+Counted as matched: 22,646 by the general rules, 0 by the user's ruling on the function itself (`RULED-MATCH`).
+Open work: 28 functions not yet exact, 239 MATCH-PENDING, 0 that don't compile or resolve.
 Behaves as retail (not byte-exact, never counted as matched): of the 28 functions open on 2026-12-28, 24 pass
 `tools/behave.py` with at least half of their code exercised and 4 with less; none differs. Refreshed on request (`python tools/behave.py --all`), not at every merge.
+A pass can rest on few completed trials: most of some functions' trials end in a fault or at the step limit on both sides
+(MetaVolumePolygonizer::FloodGroup: 1 of 40 completes).
+Outside those counts: NetFile::GetFileChecksum (0x6A62F0, ORIGINAL-ASM, 73.1) isn't exact, and about 30 pieces of code
+(some 1.2 KB) have no source; `openwork.py gaps` lists only the 4 of 64 bytes or more (480 bytes).
 MATCH-PENDING functions (exact bytes, held back by a [match] rule) are listed in `config/exceptions.md`; what is
 open, by class and wall, is `python tools/openwork.py phases` and `triage`, the placeholder names still to give
 `python tools/names.py --summary`, and the playtest sightings `docs/issues/README.md`.
 ORIGINAL-ASM (listed apart, not counted): the 53 MASM objects of the CRT, and the annotated functions written with
-inline `__asm` or as naked functions (compared and spliced by the gate, not counted).
+inline `__asm` or as naked functions (compared, spliced by the gate when exact, not counted).
 
 ## Toolchain status
 

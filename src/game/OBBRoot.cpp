@@ -1936,15 +1936,11 @@ bool OBBLeaf::FindRayIntersections( NiTriShape *shape, const NiPoint3 &localOrig
 		}
 
 		if ( taken ) {
-			// identity-TODO: VisibleDamage.h declares slot 1's shape, origin,
-			// normal and triangle parameters as int (slot2's header): they
-			// are the addresses of the hit shape, the ray in model space, the
-			// normal and the triangle index, which the callback fills
 			NiTriShape *hitShape = shape;
 			NiPoint3 normal;
 			unsigned int triangle = 0;
-			int result = callback->RayIntersectsTriangle( (int)&hitShape, (int)&localOrigin, (int)&localDirection, &origin, &direction,
-												  &point, &distance, (int)&normal, (int)&triangle, piece );
+			int result = callback->RayIntersectsTriangle( hitShape, localOrigin, localDirection, origin, direction,
+												  point, distance, normal, triangle, piece );
 			if ( result == 0 ) {
 				continue;
 			}
@@ -2051,12 +2047,11 @@ bool OBBLeaf::FindSegmentIntersections( NiTriShape *shape, const NiPoint3 &local
 		}
 
 		if ( taken ) {
-			// identity-TODO: as slot 1's call
 			NiTriShape *hitShape = shape;
 			NiPoint3 normal;
 			unsigned int triangle = 0;
-			int result = callback->SegmentIntersectsTriangle( (int)&hitShape, (int)&localOrigin, (int)&localDirection, &origin, &direction,
-												  &point, &distance, (int)&normal, (int)&triangle, piece );
+			int result = callback->SegmentIntersectsTriangle( hitShape, localOrigin, localDirection, origin, direction,
+												  point, distance, normal, triangle, piece );
 			if ( result == 0 ) {
 				continue;
 			}

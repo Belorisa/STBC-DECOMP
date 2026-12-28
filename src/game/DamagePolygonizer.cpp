@@ -2324,15 +2324,15 @@ MetaVolumePolygonizer::RayIntersectsGrid
 ================
 */
 // FUNCTION: STBC 0x004c3680
-bool MetaVolumePolygonizer::RayIntersectsGrid( const NiPoint3 *origin, const NiPoint3 *direction, const NiPoint3 *, int, const float *t, int, int ) {
+bool MetaVolumePolygonizer::RayIntersectsGrid( const NiPoint3 &origin, const NiPoint3 &direction, NiPoint3 &, NiPoint3 &, float &distance, NiTriShape *&, unsigned int & ) {
 	// MATCH-PENDING: R17, only the inline budget shows the invented IsInGrid (Length and operator+= out of line as in retail), and only the registers DamageVoxelGrid::IsSet's index local
 	if ( !volumeDamageGeometryEnabled ) {
 		return true;
 	}
 	NiNode *node = grid->debugNode;
 	float scale = 1.0f / node->GetWorldScale();
-	NiPoint3 cell = ( scale * ( ( *t * *direction + *origin - node->GetWorldTranslate() ) * node->GetWorldRotate() ) - boundMin ) / cellSize;
-	NiPoint3 step = *direction * node->GetWorldRotate();
+	NiPoint3 cell = ( scale * ( ( distance * direction + origin - node->GetWorldTranslate() ) * node->GetWorldRotate() ) - boundMin ) / cellSize;
+	NiPoint3 step = direction * node->GetWorldRotate();
 	step.Unitize();
 	step *= 0.25f;
 	while ( true ) {
@@ -2358,15 +2358,15 @@ MetaVolumePolygonizer::SegmentIntersectsGrid
 ================
 */
 // FUNCTION: STBC 0x004c38c0
-bool MetaVolumePolygonizer::SegmentIntersectsGrid( const NiPoint3 *origin, const NiPoint3 *direction, const NiPoint3 *, int, const float *t, int, int ) {
+bool MetaVolumePolygonizer::SegmentIntersectsGrid( const NiPoint3 &origin, const NiPoint3 &direction, NiPoint3 &, NiPoint3 &, float &distance, NiTriShape *&, unsigned int & ) {
 	// MATCH-PENDING: R17, only the inline budget shows the invented IsInGrid (Length and operator+= out of line as in retail), and only the registers DamageVoxelGrid::IsSet's index local
 	if ( !volumeDamageGeometryEnabled ) {
 		return true;
 	}
 	NiNode *node = grid->debugNode;
 	float scale = 1.0f / node->GetWorldScale();
-	NiPoint3 cell = ( scale * ( ( *t * *direction + *origin - node->GetWorldTranslate() ) * node->GetWorldRotate() ) - boundMin ) / cellSize;
-	NiPoint3 step = *direction * node->GetWorldRotate();
+	NiPoint3 cell = ( scale * ( ( distance * direction + origin - node->GetWorldTranslate() ) * node->GetWorldRotate() ) - boundMin ) / cellSize;
+	NiPoint3 step = direction * node->GetWorldRotate();
 	step.Unitize();
 	step *= 0.25f;
 	while ( true ) {

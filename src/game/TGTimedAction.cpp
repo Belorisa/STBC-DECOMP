@@ -175,8 +175,8 @@
 
 // The unit's static initialisers and exit-time registrations (<iostream> and header statics).
 
-// FUNCTION: STBC 0x007025d0 _$E450
-// FUNCTION: STBC 0x007025f0 _$E449
+// FUNCTION: STBC 0x007025d0 _$E467
+// FUNCTION: STBC 0x007025f0 _$E466
 
 /*
 ================

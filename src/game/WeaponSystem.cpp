@@ -1225,6 +1225,7 @@ objects still in the ship's set; empty when the ship is in no set.
 */
 // FUNCTION: STBC 0x00585f40
 PyObject *WeaponSystem_GetTargetList( PyObject *self, PyObject *args ) {
+	// MATCH-PENDING: R17, the parent ship is held in a named local, tested and then used: no instruction shows the local, only that the call written twice doesn't match
 	PyObject *instance = NULL;
 	if ( PyArg_ParseTuple( args, "O", &instance ) == -1 ) {
 		return NULL;

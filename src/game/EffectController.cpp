@@ -18,8 +18,8 @@
 #include "UtopiaApp.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004cb350 _$E655
-// FUNCTION: STBC 0x004cb370 _$E654
+// FUNCTION: STBC 0x004cb350 _$E672
+// FUNCTION: STBC 0x004cb370 _$E671
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004c9870 _$E32
@@ -272,18 +272,18 @@
 // FUNCTION: STBC 0x004cb3d0 _$E428
 
 // The NiRTTI's dynamic initialiser, the registration of its exit-time destructor and the guarded destructor.
-// FUNCTION: STBC 0x004c9b90 _$E640
-// FUNCTION: STBC 0x004c9ba0 _$E636
-// FUNCTION: STBC 0x004c9bc0 _$E639
-// FUNCTION: STBC 0x004c9bd0 _$E637
+// FUNCTION: STBC 0x004c9b90 _$E657
+// FUNCTION: STBC 0x004c9ba0 _$E653
+// FUNCTION: STBC 0x004c9bc0 _$E656
+// FUNCTION: STBC 0x004c9bd0 _$E654
 // DATA: STBC 0x984A18 ?rtti@EffectControllerData@@2VNiRTTI@@B
 const NiRTTI EffectControllerData::rtti( "EffectControllerData", &NiObject::rtti );
 
 // Its initialisers, as EffectControllerData's (the second bit of the same guard byte).
-// FUNCTION: STBC 0x004c9bf0 _$E645
-// FUNCTION: STBC 0x004c9c00 _$E642
-// FUNCTION: STBC 0x004c9c20 _$E644
-// FUNCTION: STBC 0x004c9c30 _$E643
+// FUNCTION: STBC 0x004c9bf0 _$E662
+// FUNCTION: STBC 0x004c9c00 _$E659
+// FUNCTION: STBC 0x004c9c20 _$E661
+// FUNCTION: STBC 0x004c9c30 _$E660
 // DATA: STBC 0x9849D8 ?rtti@EffectController@@2VNiRTTI@@B
 const NiRTTI EffectController::rtti( "EffectController", &NiTimeController::rtti );
 

@@ -48,8 +48,8 @@ struct BuilderAIBlock {
 };
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00478600 _$E494
-// FUNCTION: STBC 0x00478620 _$E493
+// FUNCTION: STBC 0x00478600 _$E511
+// FUNCTION: STBC 0x00478620 _$E510
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00477ad0 _$E32
@@ -202,15 +202,15 @@ struct BuilderAIBlock {
 // FUNCTION: STBC 0x00478960 _$E434
 // FUNCTION: STBC 0x00478970 _$E440
 // FUNCTION: STBC 0x00478980 _$E439
-// FUNCTION: STBC 0x00478990 _$E474
-// FUNCTION: STBC 0x004789a0 _$E473
-// FUNCTION: STBC 0x004789b0 _$E479
-// FUNCTION: STBC 0x004789c0 _$E478
-// FUNCTION: STBC 0x004789d0 _$E483
-// FUNCTION: STBC 0x004789e0 _$E482
+// FUNCTION: STBC 0x00478990 _$E491
+// FUNCTION: STBC 0x004789a0 _$E490
+// FUNCTION: STBC 0x004789b0 _$E496
+// FUNCTION: STBC 0x004789c0 _$E495
+// FUNCTION: STBC 0x004789d0 _$E500
+// FUNCTION: STBC 0x004789e0 _$E499
 
-// FUNCTION: STBC 0x00475f50 _$E486
-// FUNCTION: STBC 0x00475f60 _$E485
+// FUNCTION: STBC 0x00475f50 _$E503
+// FUNCTION: STBC 0x00475f60 _$E502
 static AICreateFunctionRegistration builderAIRegistration( AI_TYPE_BUILDER, BuilderAI::Create );
 
 /*

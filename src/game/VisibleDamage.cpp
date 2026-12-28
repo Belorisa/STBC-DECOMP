@@ -348,12 +348,12 @@ Damage::RayIntersectsTriangle
 ================
 */
 // FUNCTION: STBC 0x004b1c20
-int Damage::RayIntersectsTriangle( int unknown1, int, int, const NiPoint3 *origin, const NiPoint3 *direction, const NiPoint3 *point,
-								 const float *t, int unknown8, int unknown9, TriShapeInfo *piece ) {
+int Damage::RayIntersectsTriangle( NiTriShape *&shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection, const NiPoint3 &origin,
+								 const NiPoint3 &direction, NiPoint3 &point, float &distance, NiPoint3 &normal, unsigned int &triangle, TriShapeInfo *piece ) {
 	if ( !builder->PointInHole( piece, point ) ) {
 		return 1;
 	}
-	return polygonizer->RayIntersectsGrid( origin, direction, point, unknown8, t, unknown1, unknown9 ) ? 2 : 0;
+	return polygonizer->RayIntersectsGrid( origin, direction, point, normal, distance, shape, triangle ) ? 2 : 0;
 }
 
 /*
@@ -362,12 +362,12 @@ Damage::SegmentIntersectsTriangle
 ================
 */
 // FUNCTION: STBC 0x004b1c80
-int Damage::SegmentIntersectsTriangle( int unknown1, int, int, const NiPoint3 *origin, const NiPoint3 *direction, const NiPoint3 *point,
-								 const float *t, int unknown8, int unknown9, TriShapeInfo *piece ) {
+int Damage::SegmentIntersectsTriangle( NiTriShape *&shape, const NiPoint3 &localOrigin, const NiPoint3 &localDirection, const NiPoint3 &origin,
+								 const NiPoint3 &direction, NiPoint3 &point, float &distance, NiPoint3 &normal, unsigned int &triangle, TriShapeInfo *piece ) {
 	if ( !builder->PointInHole( piece, point ) ) {
 		return 1;
 	}
-	return polygonizer->SegmentIntersectsGrid( origin, direction, point, unknown8, t, unknown1, unknown9 ) ? 2 : 0;
+	return polygonizer->SegmentIntersectsGrid( origin, direction, point, normal, distance, shape, triangle ) ? 2 : 0;
 }
 
 /*

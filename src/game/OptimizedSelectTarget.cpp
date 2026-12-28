@@ -35,8 +35,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0048b3f0 _$E546
-// FUNCTION: STBC 0x0048b410 _$E545
+// FUNCTION: STBC 0x0048b3f0 _$E563
+// FUNCTION: STBC 0x0048b410 _$E562
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004881f0 _$E32
@@ -189,34 +189,34 @@
 // FUNCTION: STBC 0x0048b210 _$E446
 // FUNCTION: STBC 0x0048b220 _$E452
 // FUNCTION: STBC 0x0048b230 _$E451
-// FUNCTION: STBC 0x0048b490 _$E510
-// FUNCTION: STBC 0x0048b4a0 _$E509
-// FUNCTION: STBC 0x0048b4b0 _$E515
-// FUNCTION: STBC 0x0048b4c0 _$E514
-// FUNCTION: STBC 0x0048b4d0 _$E519
-// FUNCTION: STBC 0x0048b4e0 _$E518
+// FUNCTION: STBC 0x0048b490 _$E527
+// FUNCTION: STBC 0x0048b4a0 _$E526
+// FUNCTION: STBC 0x0048b4b0 _$E532
+// FUNCTION: STBC 0x0048b4c0 _$E531
+// FUNCTION: STBC 0x0048b4d0 _$E536
+// FUNCTION: STBC 0x0048b4e0 _$E535
 
-// FUNCTION: STBC 0x004882b0 _$E522
-// FUNCTION: STBC 0x004882c0 _$E521
+// FUNCTION: STBC 0x004882b0 _$E539
+// FUNCTION: STBC 0x004882c0 _$E538
 static AICreateFunctionRegistration selectTargetRegistration( AI_TYPE_OPTIMIZED_SELECT_TARGET, OptimizedSelectTarget::Create );
 
-// FUNCTION: STBC 0x00488310 _$E525
-// FUNCTION: STBC 0x00488320 _$E524
+// FUNCTION: STBC 0x00488310 _$E542
+// FUNCTION: STBC 0x00488320 _$E541
 static OptimizedVersionRegistration selectTargetVersion( "SelectTarget", OptimizedSelectTarget::CreateFromScript );
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x004883e0 _$E531
-// FUNCTION: STBC 0x004883f0 _$E527
-// FUNCTION: STBC 0x00488400 _$E530
-// FUNCTION: STBC 0x00488410 _$E528
+// FUNCTION: STBC 0x004883e0 _$E548
+// FUNCTION: STBC 0x004883f0 _$E544
+// FUNCTION: STBC 0x00488400 _$E547
+// FUNCTION: STBC 0x00488410 _$E545
 // DATA: STBC 0x00982668
 TGEventHandlerTable OSTEventHandler::classHandlers;
 
 // The module's construction and exit-time destruction.
-// FUNCTION: STBC 0x00488430 _$E536
-// FUNCTION: STBC 0x00488440 _$E533
-// FUNCTION: STBC 0x004887b0 _$E535
-// FUNCTION: STBC 0x004887c0 _$E534
+// FUNCTION: STBC 0x00488430 _$E553
+// FUNCTION: STBC 0x00488440 _$E550
+// FUNCTION: STBC 0x004887b0 _$E552
+// FUNCTION: STBC 0x004887c0 _$E551
 // DATA: STBC 0x009825f8
 OSTEventHandlerModule ostEventHandlerModule;		// invented name
 

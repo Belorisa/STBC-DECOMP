@@ -21,8 +21,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006a8600 _$E449
-// FUNCTION: STBC 0x006a8620 _$E448
+// FUNCTION: STBC 0x006a8600 _$E466
+// FUNCTION: STBC 0x006a8620 _$E465
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x006a8280 _$E32
@@ -175,12 +175,12 @@
 // FUNCTION: STBC 0x006a8bc0 _$E410
 // FUNCTION: STBC 0x006a8bd0 _$E416
 // FUNCTION: STBC 0x006a8be0 _$E415
-// FUNCTION: STBC 0x006a8bf0 _$E432
-// FUNCTION: STBC 0x006a8c00 _$E431
-// FUNCTION: STBC 0x006a8c10 _$E437
-// FUNCTION: STBC 0x006a8c20 _$E436
-// FUNCTION: STBC 0x006a8c30 _$E441
-// FUNCTION: STBC 0x006a8c40 _$E440
+// FUNCTION: STBC 0x006a8bf0 _$E449
+// FUNCTION: STBC 0x006a8c00 _$E448
+// FUNCTION: STBC 0x006a8c10 _$E454
+// FUNCTION: STBC 0x006a8c20 _$E453
+// FUNCTION: STBC 0x006a8c30 _$E458
+// FUNCTION: STBC 0x006a8c40 _$E457
 
 typedef DWORD ( APIENTRY *RasGetConnectStatusFunction )( HRASCONN, LPRASCONNSTATUSA );
 typedef DWORD ( APIENTRY *RasEnumConnectionsFunction )( LPRASCONNA, LPDWORD, LPDWORD );

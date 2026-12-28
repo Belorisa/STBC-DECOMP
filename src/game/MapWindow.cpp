@@ -64,8 +64,8 @@
 #include "TGRect.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00502220 _$E592
-// FUNCTION: STBC 0x00502240 _$E591
+// FUNCTION: STBC 0x00502220 _$E609
+// FUNCTION: STBC 0x00502240 _$E608
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004fe300 _$E32
@@ -226,10 +226,10 @@
 // FUNCTION: STBC 0x005022d0 _$E428
 
 // The handler table's dynamic initialiser, the registration of its exit-time destructor and the guarded destructor.
-// FUNCTION: STBC 0x004fe4e0 _$E573
-// FUNCTION: STBC 0x004fe4f0 _$E569
-// FUNCTION: STBC 0x004fe500 _$E572
-// FUNCTION: STBC 0x004fe510 _$E570
+// FUNCTION: STBC 0x004fe4e0 _$E590
+// FUNCTION: STBC 0x004fe4f0 _$E586
+// FUNCTION: STBC 0x004fe500 _$E589
+// FUNCTION: STBC 0x004fe510 _$E587
 // DATA: STBC 0x00986fd8
 TGEventHandlerTable MapWindow::classHandlers;
 

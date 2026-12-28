@@ -20,8 +20,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0048e000 _$E489
-// FUNCTION: STBC 0x0048e020 _$E488
+// FUNCTION: STBC 0x0048e000 _$E506
+// FUNCTION: STBC 0x0048e020 _$E505
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0048d880 _$E32
@@ -174,12 +174,12 @@
 // FUNCTION: STBC 0x0048e1c0 _$E447
 // FUNCTION: STBC 0x0048e1d0 _$E453
 // FUNCTION: STBC 0x0048e1e0 _$E452
-// FUNCTION: STBC 0x0048e1f0 _$E469
-// FUNCTION: STBC 0x0048e200 _$E468
-// FUNCTION: STBC 0x0048e210 _$E474
-// FUNCTION: STBC 0x0048e220 _$E473
-// FUNCTION: STBC 0x0048e230 _$E478
-// FUNCTION: STBC 0x0048e240 _$E477
+// FUNCTION: STBC 0x0048e1f0 _$E486
+// FUNCTION: STBC 0x0048e200 _$E485
+// FUNCTION: STBC 0x0048e210 _$E491
+// FUNCTION: STBC 0x0048e220 _$E490
+// FUNCTION: STBC 0x0048e230 _$E495
+// FUNCTION: STBC 0x0048e240 _$E494
 
 // DATA: STBC 0x008dba58
 char *PlainAI::updateMethod = "Update";
@@ -208,8 +208,8 @@ char *PlainAI::registerExternalFunctionsMethod = "RegisterExternalFunctions";
 // DATA: STBC 0x008dba78
 char *PlainAI::getStatusInfoMethod = "GetStatusInfo";
 
-// FUNCTION: STBC 0x0048cbe0 _$E481
-// FUNCTION: STBC 0x0048cbf0 _$E480
+// FUNCTION: STBC 0x0048cbe0 _$E498
+// FUNCTION: STBC 0x0048cbf0 _$E497
 static AICreateFunctionRegistration plainAIRegistration( AI_TYPE_PLAIN, PlainAI::Create );
 
 /*

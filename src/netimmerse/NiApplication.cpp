@@ -278,6 +278,7 @@ is reported in a message box.
 */
 // FUNCTION: STBC 0x7B77B0
 bool NiApplication::CreateRenderer() {
+	// MATCH-PENDING: R17, the created renderer is held in a named local, tested and then used: no instruction shows the local, only that the call written twice doesn't match
 	// Gamebryo 1.1.2's NiApplication::CreateRenderer picks the window with an if/else
 	HWND window;
 	if ( fullscreen ) {

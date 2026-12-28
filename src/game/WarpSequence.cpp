@@ -29,8 +29,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004d75a0 _$E528
-// FUNCTION: STBC 0x004d75c0 _$E527
+// FUNCTION: STBC 0x004d75a0 _$E545
+// FUNCTION: STBC 0x004d75c0 _$E544
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004d5990 _$E32
@@ -183,12 +183,12 @@
 // FUNCTION: STBC 0x004d7570 _$E410
 // FUNCTION: STBC 0x004d7580 _$E416
 // FUNCTION: STBC 0x004d7590 _$E415
-// FUNCTION: STBC 0x004d75d0 _$E508
-// FUNCTION: STBC 0x004d75e0 _$E507
-// FUNCTION: STBC 0x004d75f0 _$E513
-// FUNCTION: STBC 0x004d7600 _$E512
-// FUNCTION: STBC 0x004d7610 _$E517
-// FUNCTION: STBC 0x004d7620 _$E516
+// FUNCTION: STBC 0x004d75d0 _$E525
+// FUNCTION: STBC 0x004d75e0 _$E524
+// FUNCTION: STBC 0x004d75f0 _$E530
+// FUNCTION: STBC 0x004d7600 _$E529
+// FUNCTION: STBC 0x004d7610 _$E534
+// FUNCTION: STBC 0x004d7620 _$E533
 
 /*
 ================

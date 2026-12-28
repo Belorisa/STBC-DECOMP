@@ -51,8 +51,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0054f7e0 _$E529
-// FUNCTION: STBC 0x0054f800 _$E528
+// FUNCTION: STBC 0x0054f7e0 _$E546
+// FUNCTION: STBC 0x0054f800 _$E545
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0054ceb0 _$E68
@@ -195,12 +195,12 @@
 // FUNCTION: STBC 0x0054f5d0 _$E410
 // FUNCTION: STBC 0x0054f640 _$E416
 // FUNCTION: STBC 0x0054f650 _$E415
-// FUNCTION: STBC 0x0054f810 _$E504
-// FUNCTION: STBC 0x0054f820 _$E503
-// FUNCTION: STBC 0x0054f830 _$E509
-// FUNCTION: STBC 0x0054f840 _$E508
-// FUNCTION: STBC 0x0054f850 _$E513
-// FUNCTION: STBC 0x0054f860 _$E512
+// FUNCTION: STBC 0x0054f810 _$E521
+// FUNCTION: STBC 0x0054f820 _$E520
+// FUNCTION: STBC 0x0054f830 _$E526
+// FUNCTION: STBC 0x0054f840 _$E525
+// FUNCTION: STBC 0x0054f850 _$E530
+// FUNCTION: STBC 0x0054f860 _$E529
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0054ce30 _$E32
@@ -213,10 +213,10 @@
 // FUNCTION: STBC 0x0054cea0 _$E36
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x0054cf90 _$E519
-// FUNCTION: STBC 0x0054cfa0 _$E515
-// FUNCTION: STBC 0x0054cfb0 _$E518
-// FUNCTION: STBC 0x0054cfc0 _$E516
+// FUNCTION: STBC 0x0054cf90 _$E536
+// FUNCTION: STBC 0x0054cfa0 _$E532
+// FUNCTION: STBC 0x0054cfb0 _$E535
+// FUNCTION: STBC 0x0054cfc0 _$E533
 
 // The delay of the control's first refresh (invented name; retail keeps it in
 // .data, so it was not const).
@@ -325,6 +325,7 @@ the power scale, every fifth one twice as wide (name invented).
 */
 // FUNCTION: STBC 0x0054d410 ?RebuildBars@EngPowerCtrl@@IAEXPAVShipClass@@@Z
 void EngPowerCtrl::RebuildBars( ShipClass *ship ) {
+	// MATCH-PENDING: R17, the parentheses of the bounds accessors GetRight() and GetBottom() (TGRect.h, TGUIObject.h; invented) decide it: retail has no copy of their value, only the schedule shows them (measured: 99.5 without)
 	KillChildren();
 	barSubsystemIDs.RemoveAll();
 

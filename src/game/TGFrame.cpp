@@ -329,6 +329,7 @@ way. The middle's rectangle is kept in innerRect.
 */
 // FUNCTION: STBC 0x00741930
 void TGFrame::WrapFrame( void ) {
+	// MATCH-PENDING: R17, the parentheses of the bounds accessors GetRight() and GetBottom() (TGRect.h, TGUIObject.h; invented) decide it: retail has no copy of their value, only the schedule shows them (measured: 99.7 without)
 	TGIconGroup *iconGroup = g_kIconManager.GetIconGroup( iconGroupName );
 
 	float width = iconGroup->GetIconScreenWidth( firstIconNum ) * scale;
@@ -383,6 +384,7 @@ rectangle. The middle's rectangle after tiling is kept in innerRect.
 */
 // FUNCTION: STBC 0x00741e10
 void TGFrame::TileFrame( void ) {
+	// MATCH-PENDING: R17, the parentheses of the bounds accessors GetRight() and GetBottom() (TGRect.h, TGUIObject.h; invented) decide it: retail has no copy of their value, only the schedule shows them (measured: 99.5 without)
 	TGIconGroup *iconGroup = g_kIconManager.GetIconGroup( iconGroupName );
 	NiPoint2 offset;
 	GetScreenOffset( &offset );
@@ -508,6 +510,7 @@ stretching their icons' textures over their rectangles.
 */
 // FUNCTION: STBC 0x00742600
 void TGFrame::StretchFrame( void ) {
+	// MATCH-PENDING: R17, the parentheses of the bounds accessors GetRight() and GetBottom() (TGRect.h, TGUIObject.h; invented) decide it: retail has no copy of their value, only the schedule shows them (measured: 99.5 without)
 	TGIconGroup *iconGroup = g_kIconManager.GetIconGroup( iconGroupName );
 
 	float width = iconGroup->GetIconScreenWidth( firstIconNum ) * scale;

@@ -1072,7 +1072,8 @@ class Resolver:
             return "referent %s: %s" % (sym.name, problems[0])
         retail = self.img.read(base + start, end - start)
         if retail == bytes(data):
-            return None
+            problem = relocation_problem(self.img, obj, sec, start, end, base + start)
+            return "referent %s: %s" % (sym.name, problem) if problem else None
         return "referent %s at 0x%X differs from retail" % (sym.name, base + start)
 
     def relocate(self, u, sec, start, end, addr, depth=0, unresolved=None, trusted=None):
@@ -1396,6 +1397,30 @@ def prepare_copies(res, objs, cache=True):
     return res.copy_conflicts
 
 
+ABSOLUTE_SYMBOLS = ("__except_list",)   # `fs:[__except_list]`: an absolute symbol, so the linker emits no base relocation
+
+
+def relocation_problem(img, obj, sec, start, end, addr):
+    """None when section bytes [start, end), placed at addr, hold an absolute address exactly where retail's base
+    relocations say it does; else what is wrong. An address typed into the source as a number gives retail's bytes
+    without naming what lives there: the bytes compare equal, and only the missing relocation shows it."""
+    relocs = getattr(img, "relocs", None)
+    if relocs is None:
+        return None   # a test's stub image: pe.Image always has the set
+    table = getattr(img, "_sorted_relocs", None)
+    if table is None:
+        table = img._sorted_relocs = sorted(relocs)
+    theirs = set(table[bisect.bisect_left(table, addr):bisect.bisect_left(table, addr + end - start)])
+    ours = {addr + off - start for off, symidx, typ in sec.relocs
+            if start <= off < end and typ == coff.IMAGE_REL_I386_DIR32
+            and obj.symbols[symidx].name not in ABSOLUTE_SYMBOLS}
+    if theirs - ours:
+        return "hard-coded address: retail relocates the dword at 0x%X, ours is a plain number" % min(theirs - ours)
+    if ours - theirs:
+        return "address where retail has a plain number: retail doesn't relocate the dword at 0x%X" % min(ours - theirs)
+    return None
+
+
 def padding_ok(img, addr, size, align=16):
     """Retail bytes between the function's end and its section's next alignment boundary must be fill."""
     end = addr + size
@@ -1616,6 +1641,9 @@ def compare_bytes(res, u, e):
     retail = res.img.read(e.addr, len(data))
     row["size"] = len(data)
     if retail == bytes(data) and padding_ok(res.img, e.addr, len(data), sec.alignment):
+        problem = relocation_problem(res.img, u.obj, sec, start, end, e.addr)
+        if problem:
+            problems = problems + [problem]
         if any(not pending_problem(p) for p in problems):
             row.update(status="WRONG-REFERENT", score=99.9, problems=sorted(set(problems)), wall="referent")
             return row, None
@@ -1672,6 +1700,9 @@ def verify_data(res, u, e):
     real = [p for p in problems if not pending_problem(p)]
     if real:
         return real[0]
+    problem = relocation_problem(res.img, u.obj, sec, start, end, e.addr)
+    if problem:
+        return problem
     if problems:
         return "%d pointer(s) not verified, record the referent: %s" % (len(problems), sorted(set(problems))[0])
     return None
@@ -1857,6 +1888,9 @@ def rule_findings(units, rows, cache=True, objdir=None, res=None):
 # ORIGINAL-ASM: a CRT routine VC6 assembled from its .asm sources; an annotated function under an `// ORIGINAL-ASM`
 # note (C with an inline __asm block, or naked) is compared and spliced like any other and counted with them. IMPORT-THUNK: a 6-byte `jmp [__imp_X]` stub an import library supplies. LIBRARY-DATA: a
 # library object's data linked into .text (dinput.lib's DIOBJECTDATAFORMAT tables), its bytes the row's "<N> bytes".
+# RULED-MATCH: an exact function that counts by the user's ruling on it, not by a general rule: in the headline, and in a
+# number of its own.
+RULED_MATCH = "RULED-MATCH"
 LISTED_APART = ("ORIGINAL-ASM", "IMPORT-THUNK", "LIBRARY-DATA")
 THUNK_BYTES = 6
 
@@ -1925,6 +1959,7 @@ def summarize(rows, img, ledger=None):
     rows = [r for r in rows if not r.get("static") and r["status"] != "PATCHED"]
     exact = [r for r in rows if r["status"] == "MATCH"]
     clean = [r for r in exact if not pending(r)]
+    by_ruling = {a for a, st in ledger_rows(ledger).items() if RULED_MATCH in st}
     text_bytes = img.text[2]
     listed = declaration_sensitive_listed()
     sensitive = [r for r in rows if int(r["addr"], 16) in listed]
@@ -1949,6 +1984,8 @@ def summarize(rows, img, ledger=None):
         "library_data_bytes": sum(size for _, size in library.values()),
         "functions": len(rows),
         "matched_rules": len(clean),
+        # of them, the functions that count only by the user's ruling on the function itself (docs/rulings.md)
+        "ruled_matched": len([r for r in clean if int(r["addr"], 16) in by_ruling]),
         "bytes_matched": len(exact),
         "match_pending": [r["addr"] for r in exact if pending(r)],
         "referent": len([r for r in rows if r["status"] == "REFERENT"]),
@@ -1965,6 +2002,9 @@ def print_summary(s, prefix=""):
           "diff %d, broken %d, of %d annotated)" % (
               prefix, s["matched_rules"], s["bytes_matched"], len(s["match_pending"]), s["referent"],
               s["diff"], s["broken"], s["functions"]))
+    if s.get("ruled_matched"):
+        print("%sof them, matched by the general rules: %d; by the user's ruling on the function itself (RULED-MATCH in "
+              "config/exceptions.md): %d" % (prefix, s["matched_rules"] - s["ruled_matched"], s["ruled_matched"]))
     if s.get("statics"):
         print("%scompiler-generated static initialisers (_$E, counted apart): %d of %d matched%s" % (
             prefix, s["statics_matched"], s["statics"],
@@ -2104,7 +2144,8 @@ def note_warnings(rows, ledger=None):
     an exact function it is false text (a note several annotations share, a template's instances, stands while one
     of them is open; a listed declaration-sensitive function keeps its note across its flips). And the ledger
     follows the source: a MATCH-PENDING function and an annotated ORIGINAL-ASM function each have their row in
-    config/exceptions.md, and a MATCH-PENDING row names a function that is pending."""
+    config/exceptions.md, and a MATCH-PENDING row names a function that is pending. A RULED-MATCH row names a function
+    that counts, and one address has one status there: the ledger decides what a function counts as."""
     out = []
     listed = declaration_sensitive_listed()
     open_notes = {r.get(k) for r in rows for k in ("parked", "draft") if r.get(k) and r["status"] != "MATCH"}
@@ -2124,6 +2165,13 @@ def note_warnings(rows, ledger=None):
             out.append("%s %s is MATCH-PENDING without a row in config/exceptions.md" % (r["addr"], r["name"]))
     by_addr = {int(r["addr"], 16): r for r in rows}
     for a, statuses in sorted(led.items()):
+        if len(statuses) > 1:
+            out.append("config/exceptions.md gives 0x%X two statuses: %s" % (a, ", ".join(sorted(statuses))))
+        if RULED_MATCH in statuses and a not in listed:
+            r = by_addr.get(a)
+            if r is None or r["status"] != "MATCH" or a in pending:
+                out.append("config/exceptions.md lists 0x%X as RULED-MATCH: %s" % (
+                    a, "no such annotated function" if r is None else "%s doesn't count as matched" % r["name"]))
         if "MATCH-PENDING" in statuses and a not in pending:
             r = by_addr.get(a)
             out.append("config/exceptions.md lists 0x%X as MATCH-PENDING: %s" % (

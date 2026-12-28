@@ -184,12 +184,12 @@
 // FUNCTION: STBC 0x00513c20 _$E410
 // FUNCTION: STBC 0x00513c30 _$E416
 // FUNCTION: STBC 0x00513c40 _$E415
-// FUNCTION: STBC 0x00513cb0 _$E503
-// FUNCTION: STBC 0x00513cc0 _$E502
-// FUNCTION: STBC 0x00513cd0 _$E508
-// FUNCTION: STBC 0x00513ce0 _$E507
-// FUNCTION: STBC 0x00513cf0 _$E512
-// FUNCTION: STBC 0x00513d00 _$E511
+// FUNCTION: STBC 0x00513cb0 _$E520
+// FUNCTION: STBC 0x00513cc0 _$E519
+// FUNCTION: STBC 0x00513cd0 _$E525
+// FUNCTION: STBC 0x00513ce0 _$E524
+// FUNCTION: STBC 0x00513cf0 _$E529
+// FUNCTION: STBC 0x00513d00 _$E528
 
 // The unit's own copies of the angles, beside the class's vtable.
 // DATA: STBC 0x0088f358
@@ -208,8 +208,8 @@ static const float QUARTER_PI = 0.785398163f;
 #define RETICLE_FRAME_ICON		0x78
 
 // The locale's ctype id initialiser and its exit-time destructor (<string>).
-// FUNCTION: STBC 0x00513c50 _$E528
-// FUNCTION: STBC 0x00513c70 _$E527
+// FUNCTION: STBC 0x00513c50 _$E545
+// FUNCTION: STBC 0x00513c70 _$E544
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x005114d0 _$E32
@@ -222,10 +222,10 @@ static const float QUARTER_PI = 0.785398163f;
 // FUNCTION: STBC 0x00511540 _$E36
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00511630 _$E518
-// FUNCTION: STBC 0x00511640 _$E514
-// FUNCTION: STBC 0x00511650 _$E517
-// FUNCTION: STBC 0x00511660 _$E515
+// FUNCTION: STBC 0x00511630 _$E535
+// FUNCTION: STBC 0x00511640 _$E531
+// FUNCTION: STBC 0x00511650 _$E534
+// FUNCTION: STBC 0x00511660 _$E532
 // DATA: STBC 0x00987b18
 TGEventHandlerTable PlayerReticleWindow::classHandlers;
 

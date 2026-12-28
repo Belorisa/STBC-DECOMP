@@ -31,8 +31,8 @@
 #include "CameraObjectClass.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00677e60 _$E472
-// FUNCTION: STBC 0x00677e80 _$E471
+// FUNCTION: STBC 0x00677e60 _$E489
+// FUNCTION: STBC 0x00677e80 _$E488
 
 // The standard streams' initialisers and exit-time destructors (<iostream>):
 // they and the run below come after the unit's functions, as SayLineEvent's do.
@@ -46,8 +46,8 @@
 // FUNCTION: STBC 0x00677820 _$E36
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006761c0 _$E446
-// FUNCTION: STBC 0x006761d0 _$E445
+// FUNCTION: STBC 0x006761c0 _$E463
+// FUNCTION: STBC 0x006761d0 _$E462
 // FUNCTION: STBC 0x00677830 _$E68
 // FUNCTION: STBC 0x00677840 _$E67
 // FUNCTION: STBC 0x00677850 _$E72

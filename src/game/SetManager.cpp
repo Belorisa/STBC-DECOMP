@@ -26,8 +26,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004190c0 _$E526
-// FUNCTION: STBC 0x004190e0 _$E525
+// FUNCTION: STBC 0x004190c0 _$E543
+// FUNCTION: STBC 0x004190e0 _$E542
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00418950 _$E32
@@ -180,20 +180,20 @@
 // FUNCTION: STBC 0x004192e0 _$E410
 // FUNCTION: STBC 0x004192f0 _$E416
 // FUNCTION: STBC 0x00419300 _$E415
-// FUNCTION: STBC 0x00419310 _$E502
-// FUNCTION: STBC 0x00419320 _$E501
-// FUNCTION: STBC 0x00419330 _$E507
-// FUNCTION: STBC 0x00419340 _$E506
-// FUNCTION: STBC 0x00419350 _$E511
-// FUNCTION: STBC 0x00419360 _$E510
+// FUNCTION: STBC 0x00419310 _$E519
+// FUNCTION: STBC 0x00419320 _$E518
+// FUNCTION: STBC 0x00419330 _$E524
+// FUNCTION: STBC 0x00419340 _$E523
+// FUNCTION: STBC 0x00419350 _$E528
+// FUNCTION: STBC 0x00419360 _$E527
 
 // The game's set manager and its dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00417e00 _$E513
-// FUNCTION: STBC 0x00417e10 _$E515
-// FUNCTION: STBC 0x00417e20 _$E514
+// FUNCTION: STBC 0x00417e00 _$E530
+// FUNCTION: STBC 0x00417e10 _$E532
+// FUNCTION: STBC 0x00417e20 _$E531
 
 // Further static initialisers and exit-time registrations, as retail's .CRT$XCU table names them.
-// FUNCTION: STBC 0x00417df0 _$E516
+// FUNCTION: STBC 0x00417df0 _$E533
 // DATA: STBC 0x0097e9c0
 SetManager g_kSetManager;
 

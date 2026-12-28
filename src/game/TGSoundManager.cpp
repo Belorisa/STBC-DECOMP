@@ -1179,6 +1179,7 @@ no sample was reserved.
 */
 // FUNCTION: STBC 0x007107d0
 bool TGSoundManager::OpenReservedProviders( void ) {
+	// MATCH-PENDING: R17, `soundSystem` is a named local on the file's habit; beside the habit only the register priorities ask for it
 	bool result = true;
 	int numSamples = 0;
 	// the sound system in a local, the spelling of six other functions of this file (user's ruling, 2026-11-23)

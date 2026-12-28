@@ -12,8 +12,6 @@
 #ifndef __MODELHELPERS_H__
 #define __MODELHELPERS_H__
 
-#include "NiGeometry.h"
-
 class NiAVObject;
 
 // Drops the glow alpha map of every multi-texture property in the tree
@@ -76,14 +74,5 @@ void	RemovePropertyFromTree( NiAVObject *object, int type );
 // (invented name, after DisableGlowAlphaMaps; LOD models pass their parts'
 // glow suffix, BridgeObjectClass's light setup NULL).
 void	EnableGlowAlphaMaps( NiAVObject *object, const char *suffix );
-
-// Marks a geometry's model data changed, so the renderer reads it again
-// (invented, name included): an inline between its callers and IncRevisionID.
-// TorpedoTubeProperty::UpdateDisplayModel (0x695560) calls IncRevisionID out
-// of line (0x4D9050) and then expands the lines' smart pointer release, which
-// costs the same: no inline budget gives both at one level.
-inline void	MarkModelDataChanged( NiGeometry *geometry ) {
-	geometry->GetModelDataPointer()->IncRevisionID();
-}
 
 #endif /* !__MODELHELPERS_H__ */

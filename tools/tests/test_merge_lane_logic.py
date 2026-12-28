@@ -81,7 +81,8 @@ class Judges(unittest.TestCase):
         run(root, "init", "-q", "-b", "main")
         run(root, "config", "user.email", "t@example.invalid")
         run(root, "config", "user.name", "t")
-        for rel in ("src/a.cpp", "tools/decomp.py", "config/baseline.json", "AGENTS.md", "docs/rulings.md"):
+        for rel in ("src/a.cpp", "tools/decomp.py", "config/baseline.json", "AGENTS.md", "docs/rulings.md",
+                    "docs/rulings-cases.md"):
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
             (root / rel).write_text("one\n")
         run(root, "add", "-A")
@@ -96,7 +97,7 @@ class Judges(unittest.TestCase):
             merge_lane.require_judges(self.lane(d, "src/a.cpp"), "main", False)
 
     def test_judge_paths_need_allow_tooling(self):
-        for path in ("tools/decomp.py", "AGENTS.md", "docs/rulings.md"):
+        for path in ("tools/decomp.py", "AGENTS.md", "docs/rulings.md", "docs/rulings-cases.md"):
             with tempfile.TemporaryDirectory() as d:
                 root = self.lane(d, path)
                 with self.assertRaises(merge_lane.Stop):

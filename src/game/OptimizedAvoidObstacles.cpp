@@ -32,8 +32,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004817c0 _$E531
-// FUNCTION: STBC 0x004817e0 _$E530
+// FUNCTION: STBC 0x004817c0 _$E548
+// FUNCTION: STBC 0x004817e0 _$E547
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0047f080 _$E32
@@ -186,12 +186,12 @@
 // FUNCTION: STBC 0x00481610 _$E434
 // FUNCTION: STBC 0x00481620 _$E440
 // FUNCTION: STBC 0x00481630 _$E439
-// FUNCTION: STBC 0x00481820 _$E506
-// FUNCTION: STBC 0x00481830 _$E505
-// FUNCTION: STBC 0x00481840 _$E511
-// FUNCTION: STBC 0x00481850 _$E510
-// FUNCTION: STBC 0x00481860 _$E515
-// FUNCTION: STBC 0x00481870 _$E514
+// FUNCTION: STBC 0x00481820 _$E523
+// FUNCTION: STBC 0x00481830 _$E522
+// FUNCTION: STBC 0x00481840 _$E528
+// FUNCTION: STBC 0x00481850 _$E527
+// FUNCTION: STBC 0x00481860 _$E532
+// FUNCTION: STBC 0x00481870 _$E531
 
 // The seconds between two looks while the ship steers around an object,
 // and while the way is clear: the script's fMinimumUpdateDelay and
@@ -238,12 +238,12 @@ static const float AVOIDING_POWER_PERCENTAGE = 1.25f;
 // savedPowerPercentage when no setting is saved (invented name).
 #define NO_POWER_PERCENTAGE		-1.0f
 
-// FUNCTION: STBC 0x0047f140 _$E518
-// FUNCTION: STBC 0x0047f150 _$E517
+// FUNCTION: STBC 0x0047f140 _$E535
+// FUNCTION: STBC 0x0047f150 _$E534
 static AICreateFunctionRegistration avoidObstaclesRegistration( AI_TYPE_AVOID_OBSTACLES, OptimizedAvoidObstacles::Create );
 
-// FUNCTION: STBC 0x0047f1a0 _$E521
-// FUNCTION: STBC 0x0047f1b0 _$E520
+// FUNCTION: STBC 0x0047f1a0 _$E538
+// FUNCTION: STBC 0x0047f1b0 _$E537
 static OptimizedVersionRegistration avoidObstaclesVersion( "AvoidObstacles", OptimizedAvoidObstacles::CreateFromScript );
 
 /*

@@ -303,7 +303,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
 - **Two same-shaped calls in one sum are ordered by their symbol numbers, which follow the class's declaration
   order:** in `CountInsideSliceRanges() + CountBoundarySliceRanges()`, swapping the operands in the source changes
   nothing; a header-only A/B of the two declarations flips the call order. Reordering real declarations for one
-  function's bytes is MATCH-PENDING unless other evidence shows the order (docs/rulings.md, "A member declaration
+  function's bytes is MATCH-PENDING unless other evidence shows the order (docs/rulings-cases.md, "A member declaration
   order that only the function's own bytes show"; BinaryVoxelizer::SliceData::GetSize). A sibling build that expands
   the two callees inline can't decide that order: both orders compile alike there (DamageTool's GetSize, 0x408940).
 - **The written order of an integer product's factors never reaches the bytes:** the front end puts `a * b` and
@@ -351,7 +351,7 @@ reported as `register` starts here or in x87.md; the order to check things in is
   locals, ternaries, separate pixel ints or results written back to the parameters all leave the slot out or move the
   rounded width into a parameter's slot). Read an untouched slot next to a float local as the struct's other member
   before inventing a local for it. Only the frame shows the struct, so a function it closes is MATCH-PENDING
-  (docs/rulings.md, the frame-size row). {asm: fstp dword ptr [esp + 8]}
+  (docs/rulings-cases.md, the frame-size row). {asm: fstp dword ptr [esp + 8]}
 - **`framemap` read and write counts are evidence of roles:** a retail slot with more reads is a different variable used
   at those sites (STFileDialog::CreateScreenshotArea's bars sized to `blockHeight`); a slot written as an
   integer copy is the copy, not the computed value (TractorBeamProjector::HoldTarget: `strength` the product, `needed`

@@ -189,8 +189,8 @@
 // FUNCTION: STBC 0x00731b20 _$E415
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00733e60 _$E486
-// FUNCTION: STBC 0x00733e80 _$E485
+// FUNCTION: STBC 0x00733e60 _$E503
+// FUNCTION: STBC 0x00733e80 _$E502
 
 /*
 ================
@@ -1628,10 +1628,10 @@ TGTimer *TGParagraph::cursorTimer;
 TGIconPoly *TGParagraph::cursorPoly;
 
 // The class handler table's initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00731b30 _$E477
-// FUNCTION: STBC 0x00731b40 _$E473
-// FUNCTION: STBC 0x00731b50 _$E476
-// FUNCTION: STBC 0x00731b60 _$E474
+// FUNCTION: STBC 0x00731b30 _$E494
+// FUNCTION: STBC 0x00731b40 _$E490
+// FUNCTION: STBC 0x00731b50 _$E493
+// FUNCTION: STBC 0x00731b60 _$E491
 // DATA: STBC 0x0099d730
 TGEventHandlerTable TGParagraph::classHandlers;
 

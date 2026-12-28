@@ -11,8 +11,10 @@ kinds, and the difference matters:
 
 ## Why our mistakes can slip past the byte check
 
-A function counts as matched only when it compiles to exactly the original bytes, so a matched function can't hide a
-mistake. But a few functions (28 on 2026-12-28) are not matched yet: their source is written and compiles to *almost* the original
+A function counts as matched only when it compiles to exactly the original bytes, so a matched function's own
+instructions are right. It can still hide a mistake in what the bytes don't show, such as which object a variable
+belongs to: some of the bugs found by playing, below, were of that kind. And a few functions (29 on 2026-12-28) are not matched yet:
+their source is written and compiles to *almost* the original
 code. "Almost" usually means the compiler made a different choice (a register, an order), but sometimes it means the
 source really says something different. The byte check can't tell those two apart, so two other checks look for
 behaviour:
@@ -56,8 +58,9 @@ an order, a sign. That is exactly the kind of difference a reader would never no
 The last row is a lesson of its own: changes made only to get closer to the original bytes can quietly change
 behaviour. The behaviour checker now runs after every round of work.
 
-On 2026-12-28 the checker found no difference in any of the 28 functions still not matched. Its trials reached less
-than a third of the code in four of them, so for those it says little.
+On 2026-12-28 the checker found no difference in any of the 29 functions still not matched. Its trials reached less
+than a third of the code in four of them, so for those it says little. In some others most trials ended early on both
+sides (a fault, or the step limit): in `MetaVolumePolygonizer::FloodGroup` only 1 of 40 ran to the end.
 
 ## Our mistakes, found by playing the rebuilt game
 

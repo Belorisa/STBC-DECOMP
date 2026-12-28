@@ -46,6 +46,26 @@ class Summary(unittest.TestCase):
         self.assertEqual(s["original_asm_unmatched"], ["0x405000"])
 
 
+    def test_ruled_match_is_a_number_inside_the_headline(self):
+        ledger = "| 0x401000 | `A` | - | by name | RULED-MATCH |\n| 0x402000 | `B` | - | by name | RULED-MATCH |\n"
+        rows = [row(0x401000), row(0x402000, rules=PENDING), row(0x403000)]
+        s = decomp.summarize(rows, Image, ledger=ledger)
+        self.assertEqual((s["matched_rules"], s["ruled_matched"]), (2, 1))
+
+
+class RuledMatch(unittest.TestCase):
+    ROW = "| 0x401000 | `A` | - | by name | RULED-MATCH |\n"
+
+    def test_a_row_names_a_function_that_counts(self):
+        self.assertEqual(decomp.note_warnings([row(0x401000)], self.ROW), [])
+        for r in ([row(0x401000, "DIFF")], []):
+            self.assertIn("RULED-MATCH", decomp.note_warnings(r, self.ROW)[0])
+
+    def test_two_statuses_for_one_address(self):
+        got = decomp.note_warnings([row(0x401000, rules=PENDING)], self.ROW + self.ROW.replace("RULED-MATCH", "MATCH-PENDING"))
+        self.assertTrue(any("two statuses" in w for w in got))
+
+
 class Notes(unittest.TestCase):
     def warnings(self, rows, ledger=LEDGER):
         return decomp.note_warnings(rows, ledger)

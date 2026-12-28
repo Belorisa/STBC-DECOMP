@@ -31,8 +31,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x004326b0 _$E488
-// FUNCTION: STBC 0x004326d0 _$E487
+// FUNCTION: STBC 0x004326b0 _$E505
+// FUNCTION: STBC 0x004326d0 _$E504
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00431fa0 _$E32
@@ -185,17 +185,17 @@
 // FUNCTION: STBC 0x00432930 _$E410
 // FUNCTION: STBC 0x00432940 _$E416
 // FUNCTION: STBC 0x00432950 _$E415
-// FUNCTION: STBC 0x00432960 _$E465
-// FUNCTION: STBC 0x00432970 _$E464
-// FUNCTION: STBC 0x00432980 _$E470
-// FUNCTION: STBC 0x00432990 _$E469
-// FUNCTION: STBC 0x004329a0 _$E474
-// FUNCTION: STBC 0x004329b0 _$E473
+// FUNCTION: STBC 0x00432960 _$E482
+// FUNCTION: STBC 0x00432970 _$E481
+// FUNCTION: STBC 0x00432980 _$E487
+// FUNCTION: STBC 0x00432990 _$E486
+// FUNCTION: STBC 0x004329a0 _$E491
+// FUNCTION: STBC 0x004329b0 _$E490
 
-// FUNCTION: STBC 0x00430650 _$E480
-// FUNCTION: STBC 0x00430660 _$E476
-// FUNCTION: STBC 0x00430670 _$E479
-// FUNCTION: STBC 0x00430680 _$E477
+// FUNCTION: STBC 0x00430650 _$E497
+// FUNCTION: STBC 0x00430660 _$E493
+// FUNCTION: STBC 0x00430670 _$E496
+// FUNCTION: STBC 0x00430680 _$E494
 // DATA: STBC 0x0097f358
 TGEventHandlerTable BaseObjectClass::classHandlers;
 
@@ -1028,7 +1028,7 @@ void BaseObjectClass::MarkGeometryChanged( NiAVObject *object ) {
 	}
 	NiGeometry *geometry = NiDynamicCast( NiGeometry, object );
 	if ( geometry != NULL ) {
-		geometry->modelData->IncRevisionID();
+		geometry->GetModelDataPointer()->IncRevisionID();
 	}
 	NiNode *parent = NiDynamicCast( NiNode, object );
 	if ( parent != NULL ) {

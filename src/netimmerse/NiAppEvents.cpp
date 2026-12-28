@@ -314,7 +314,7 @@ NiApplication::OnKeyPress
 ================
 */
 // FUNCTION: STBC 0x7B8700
-bool NiApplication::OnKeyPress( unsigned int key, unsigned int modifiers ) {
+bool NiApplication::OnKeyPress( NiKeyboard::KeyCode key, long modifiers ) {
 	return false;
 }
 
@@ -324,7 +324,7 @@ NiApplication::OnKeyRelease
 ================
 */
 // FUNCTION: STBC 0x7B8710
-bool NiApplication::OnKeyRelease( unsigned int key, unsigned int modifiers ) {
+bool NiApplication::OnKeyRelease( NiKeyboard::KeyCode key, long modifiers ) {
 	return false;
 }
 
@@ -344,7 +344,7 @@ NiApplication::OnMousePress
 ================
 */
 // FUNCTION: STBC 0x7B8730
-bool NiApplication::OnMousePress( unsigned int x, unsigned int y, unsigned int button, unsigned int modifiers ) {
+bool NiApplication::OnMousePress( int x, int y, NiMouse::Button button, long modifiers ) {
 	return false;
 }
 
@@ -354,7 +354,7 @@ NiApplication::OnMouseRelease
 ================
 */
 // FUNCTION: STBC 0x7B8740
-bool NiApplication::OnMouseRelease( unsigned int x, unsigned int y, unsigned int button, unsigned int modifiers ) {
+bool NiApplication::OnMouseRelease( int x, int y, NiMouse::Button button, long modifiers ) {
 	return false;
 }
 
@@ -364,7 +364,7 @@ NiApplication::OnMouseMove
 ================
 */
 // FUNCTION: STBC 0x7B8750
-bool NiApplication::OnMouseMove( unsigned int x, unsigned int y, unsigned int modifiers ) {
+bool NiApplication::OnMouseMove( int x, int y, long modifiers ) {
 	return false;
 }
 

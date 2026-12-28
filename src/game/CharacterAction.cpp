@@ -49,8 +49,8 @@
 #include "UtopiaApp.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00672070 _$E528
-// FUNCTION: STBC 0x00672090 _$E527
+// FUNCTION: STBC 0x00672070 _$E545
+// FUNCTION: STBC 0x00672090 _$E544
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00670fd0 _$E76

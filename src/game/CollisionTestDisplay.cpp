@@ -351,9 +351,8 @@ bool DamageCollisionTest::TestVertices( DamageableObject *modelObject, OBBForest
 	for ( unsigned int i = 0; i < model->shapes.GetSize(); i++ ) {
 		NiTriShape *shape = model->shapes.GetAt( i );
 		if ( shape != NULL ) {
-			NiGeometryData *data = shape->modelData;
-			unsigned short vertexCount = data->GetVertexCount();
-			NiPoint3 *vertices = data->GetVertices();
+			unsigned short vertexCount = shape->GetVertexCount();
+			NiPoint3 *vertices = shape->GetVertices();
 			for ( unsigned short v = 0; v < vertexCount; v++ ) {
 				NiPoint3 point = shape->GetWorldRotate() * ( shape->GetWorldScale() * vertices[v] ) + shape->GetWorldTranslate();
 				hit = TestPoint( damage, &point, recorder );

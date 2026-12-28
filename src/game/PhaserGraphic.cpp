@@ -171,12 +171,12 @@
 // FUNCTION: STBC 0x004e8300 _$E410
 // FUNCTION: STBC 0x004e8310 _$E416
 // FUNCTION: STBC 0x004e8320 _$E415
-// FUNCTION: STBC 0x004e8360 _$E457
-// FUNCTION: STBC 0x004e8370 _$E456
-// FUNCTION: STBC 0x004e8380 _$E462
-// FUNCTION: STBC 0x004e8390 _$E461
-// FUNCTION: STBC 0x004e83a0 _$E466
-// FUNCTION: STBC 0x004e83b0 _$E465
+// FUNCTION: STBC 0x004e8360 _$E474
+// FUNCTION: STBC 0x004e8370 _$E473
+// FUNCTION: STBC 0x004e8380 _$E479
+// FUNCTION: STBC 0x004e8390 _$E478
+// FUNCTION: STBC 0x004e83a0 _$E483
+// FUNCTION: STBC 0x004e83b0 _$E482
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004e3f80 _$E32
@@ -189,15 +189,15 @@
 // FUNCTION: STBC 0x004e3ff0 _$E36
 
 // The guard of std::ctype<unsigned short>::id and its exit-time thunk (<iostream>).
-// FUNCTION: STBC 0x004e8330 _$E495
-// FUNCTION: STBC 0x004e8350 _$E494
+// FUNCTION: STBC 0x004e8330 _$E512
+// FUNCTION: STBC 0x004e8350 _$E511
 
 // The NiRTTI's static initialiser, its exit-time thunk, the exit-time
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x004e4040 _$E481
-// FUNCTION: STBC 0x004e4050 _$E477
-// FUNCTION: STBC 0x004e4070 _$E480
-// FUNCTION: STBC 0x004e4080 _$E478
+// FUNCTION: STBC 0x004e4040 _$E498
+// FUNCTION: STBC 0x004e4050 _$E494
+// FUNCTION: STBC 0x004e4070 _$E497
+// FUNCTION: STBC 0x004e4080 _$E495
 // DATA: STBC 0x986368 ?rtti@PhaserGraphic@@2VNiRTTI@@B
 const NiRTTI PhaserGraphic::rtti( "PhaserGraphic", &NiNode::rtti );
 

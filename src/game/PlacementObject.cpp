@@ -496,7 +496,7 @@ name).
 void PlacementObject::SetColors( const NiColorA *partColors ) {
 	NiNode *model = NiDynamicCast( NiNode, niObject );
 	NiTriangles *shape = NiDynamicCast( NiTriangles, model->GetAt( 0 ) );
-	NiGeometryData *data = shape->modelData;
+	NiGeometryData *data = shape->GetModelDataPointer();
 	ApplyColors( data->GetColors(), partColors );
 	data->IncRevisionID();
 }

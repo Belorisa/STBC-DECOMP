@@ -44,8 +44,8 @@
 #include "TGModelUtils.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00436fc0 _$E514
-// FUNCTION: STBC 0x00436fe0 _$E513
+// FUNCTION: STBC 0x00436fc0 _$E531
+// FUNCTION: STBC 0x00436fe0 _$E530
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x004361d0 _$E32
@@ -198,20 +198,20 @@
 // FUNCTION: STBC 0x00437180 _$E410
 // FUNCTION: STBC 0x00437190 _$E416
 // FUNCTION: STBC 0x004371a0 _$E415
-// FUNCTION: STBC 0x00437280 _$E491
-// FUNCTION: STBC 0x00437290 _$E490
-// FUNCTION: STBC 0x004372a0 _$E496
-// FUNCTION: STBC 0x004372b0 _$E495
-// FUNCTION: STBC 0x004372c0 _$E500
-// FUNCTION: STBC 0x004372d0 _$E499
+// FUNCTION: STBC 0x00437280 _$E508
+// FUNCTION: STBC 0x00437290 _$E507
+// FUNCTION: STBC 0x004372a0 _$E513
+// FUNCTION: STBC 0x004372b0 _$E512
+// FUNCTION: STBC 0x004372c0 _$E517
+// FUNCTION: STBC 0x004372d0 _$E516
 
 // DATA: STBC 0x008d97c4
 int ObjectClass::maximumNumberOfLights = 8;
 
-// FUNCTION: STBC 0x00434d00 _$E506
-// FUNCTION: STBC 0x00434d10 _$E502
-// FUNCTION: STBC 0x00434d20 _$E505
-// FUNCTION: STBC 0x00434d30 _$E503
+// FUNCTION: STBC 0x00434d00 _$E523
+// FUNCTION: STBC 0x00434d10 _$E519
+// FUNCTION: STBC 0x00434d20 _$E522
+// FUNCTION: STBC 0x00434d30 _$E520
 // DATA: STBC 0x0097f5b0
 TGEventHandlerTable ObjectClass::classHandlers;
 
@@ -659,6 +659,7 @@ PyObject *ObjectClass_GetRelativePositionInfo( PyObject *self, PyObject *args ) 
 // their callers.
 bool	GetRandomVertex( NiAVObject *object, NiGeometry **geometry, NiPoint3 **vertex, NiPoint3 **normal );
 int		CountVertices( NiAVObject *object );
+bool	FindVertex( int *index, NiAVObject *object, NiGeometry **geometry, NiPoint3 **vertex, NiPoint3 **normal );
 
 /*
 ================
@@ -799,11 +800,11 @@ geometry. Not found, *index is left counting the vertices still to skip
 bool FindVertex( int *index, NiAVObject *object, NiGeometry **geometry, NiPoint3 **vertex, NiPoint3 **normal ) {
 	NiGeometry *shape = NiDynamicCast( NiGeometry, object );
 	if ( shape != NULL ) {
-		NiGeometryData *data = shape->modelData;
+		NiGeometryData *data = shape->GetModelDataPointer();
 		if ( *index < data->GetVertexCount() ) {
 			*vertex = &data->GetVertices()[*index];
 			if ( normal != NULL ) {
-				NiPoint3 *normals = shape->modelData->GetNormals();
+				NiPoint3 *normals = shape->GetModelDataPointer()->GetNormals();
 				if ( normals != NULL ) {
 					*normal = &normals[*index];
 				} else {

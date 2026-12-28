@@ -278,7 +278,7 @@ In the lane's slot:
    - `RULE-EXCEPTION`s that excuse fake code.
 
    A lane that changes what judges it (`tools/`, `config/project.json`, `upstream/`,
-   `config/declaration_sensitive.txt`, `.claude/`, `AGENTS.md`, `docs/rulings.md`) merges only with
+   `config/declaration_sensitive.txt`, `.claude/`, `AGENTS.md`, `docs/rulings.md`, `docs/rulings-cases.md`) merges only with
    `--allow-tooling`: read that diff first, since the lane's own tools, flags and exemptions then judge it. A lane
    never changes `config/baseline.json`. Read the diff of each ledger the merge lists as changed
    (`config/symbols.txt`, `config/vtables.txt`, `config/exceptions.md`).
@@ -315,7 +315,8 @@ Never commit or build in a half-finished rebase: check `git status` for unmerged
     and counted neither way.
 
   Never leave such a decision unrecorded.
-- **Rule changes:** tightening or relaxing a rule is the user's ruling. It is recorded in `docs/rulings.md` with
+- **Rule changes:** tightening or relaxing a rule is the user's ruling. A general rule is recorded in `docs/rulings.md`,
+  a decision about one function, header or unit in `docs/rulings-cases.md`, with
   its date and reason (and in `AGENTS.md` where it changes a principle), and the checker changes in the same
   commit. A ruling is written there the day it is given: one that lives only in a commit subject or a ledger row
   is lost to the next session.

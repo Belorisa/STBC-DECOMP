@@ -13,7 +13,7 @@
 #include "TorpedoTubeProperty.h"
 #include "NiMain.h"
 #include "DisplayModelExtraData.h"
-#include "ModelHelpers.h"
+#include "GeometryHelpers.h"
 #include "ModelPropertyViewer.h"
 #include "NiNode.h"
 #include "TGStream.h"

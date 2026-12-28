@@ -39,8 +39,8 @@
 #include "TGModelUtils.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00577220 _$E543
-// FUNCTION: STBC 0x00577240 _$E542
+// FUNCTION: STBC 0x00577220 _$E560
+// FUNCTION: STBC 0x00577240 _$E559
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00574dd0 _$E132
@@ -199,10 +199,10 @@
 // FUNCTION: STBC 0x00574da0 _$E35
 // FUNCTION: STBC 0x00574db0 _$E37
 // FUNCTION: STBC 0x00574dc0 _$E36
-// FUNCTION: STBC 0x00574eb0 _$E533
-// FUNCTION: STBC 0x00574ec0 _$E529
-// FUNCTION: STBC 0x00574ed0 _$E532
-// FUNCTION: STBC 0x00574ee0 _$E530
+// FUNCTION: STBC 0x00574eb0 _$E550
+// FUNCTION: STBC 0x00574ec0 _$E546
+// FUNCTION: STBC 0x00574ed0 _$E549
+// FUNCTION: STBC 0x00574ee0 _$E547
 
 // How urgently a launch sound plays (names invented).
 #define PULSE_LAUNCH_PRIORITY			0.5f

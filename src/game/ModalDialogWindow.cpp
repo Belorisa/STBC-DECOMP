@@ -38,8 +38,8 @@
 #include "UtopiaModule.h"
 
 // The locale's ctype id initialiser and its exit-time destructor (<string>).
-// FUNCTION: STBC 0x00503e40 _$E517
-// FUNCTION: STBC 0x00503e20 _$E518
+// FUNCTION: STBC 0x00503e40 _$E534
+// FUNCTION: STBC 0x00503e20 _$E535
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00503390 _$E29
@@ -52,10 +52,10 @@
 // FUNCTION: STBC 0x005035c0 _$E38
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00502350 _$E506
-// FUNCTION: STBC 0x00502370 _$E507
-// FUNCTION: STBC 0x00502360 _$E509
-// FUNCTION: STBC 0x00502340 _$E510
+// FUNCTION: STBC 0x00502350 _$E523
+// FUNCTION: STBC 0x00502370 _$E524
+// FUNCTION: STBC 0x00502360 _$E526
+// FUNCTION: STBC 0x00502340 _$E527
 // DATA: STBC 0x00987168
 TGEventHandlerTable ModalDialogWindow::classHandlers;
 

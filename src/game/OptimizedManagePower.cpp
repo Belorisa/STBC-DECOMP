@@ -23,8 +23,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00487fe0 _$E526
-// FUNCTION: STBC 0x00488000 _$E525
+// FUNCTION: STBC 0x00487fe0 _$E543
+// FUNCTION: STBC 0x00488000 _$E542
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00486df0 _$E32
@@ -177,12 +177,12 @@
 // FUNCTION: STBC 0x00488160 _$E434
 // FUNCTION: STBC 0x00488170 _$E440
 // FUNCTION: STBC 0x00488180 _$E439
-// FUNCTION: STBC 0x00488190 _$E501
-// FUNCTION: STBC 0x004881a0 _$E500
-// FUNCTION: STBC 0x004881b0 _$E506
-// FUNCTION: STBC 0x004881c0 _$E505
-// FUNCTION: STBC 0x004881d0 _$E510
-// FUNCTION: STBC 0x004881e0 _$E509
+// FUNCTION: STBC 0x00488190 _$E518
+// FUNCTION: STBC 0x004881a0 _$E517
+// FUNCTION: STBC 0x004881b0 _$E523
+// FUNCTION: STBC 0x004881c0 _$E522
+// FUNCTION: STBC 0x004881d0 _$E527
+// FUNCTION: STBC 0x004881e0 _$E526
 
 // The seconds between two sharings of the power (the script's
 // GetNextUpdateTime).
@@ -191,12 +191,12 @@ static const float UPDATE_INTERVAL = 3.0f;
 // The most a subsystem is asked for, as a fraction of its normal power.
 static const float MAX_POWER_PERCENTAGE = 1.25f;
 
-// FUNCTION: STBC 0x00486e70 _$E513
-// FUNCTION: STBC 0x00486e80 _$E512
+// FUNCTION: STBC 0x00486e70 _$E530
+// FUNCTION: STBC 0x00486e80 _$E529
 static AICreateFunctionRegistration managePowerRegistration( AI_TYPE_MANAGE_POWER, OptimizedManagePower::Create );
 
-// FUNCTION: STBC 0x00486ed0 _$E516
-// FUNCTION: STBC 0x00486ee0 _$E515
+// FUNCTION: STBC 0x00486ed0 _$E533
+// FUNCTION: STBC 0x00486ee0 _$E532
 static OptimizedVersionRegistration managePowerVersion( "ManagePower", OptimizedManagePower::CreateFromScript );
 
 /*

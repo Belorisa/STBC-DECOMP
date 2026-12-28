@@ -51,8 +51,8 @@
 #include "TGModelUtils.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00545570 _$E548
-// FUNCTION: STBC 0x00545590 _$E547
+// FUNCTION: STBC 0x00545570 _$E565
+// FUNCTION: STBC 0x00545590 _$E564
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00542f70 _$E32
@@ -69,16 +69,16 @@
 // The handler table's dynamic initialiser and exit-time destructor.
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00543130 _$E533
-// FUNCTION: STBC 0x00543140 _$E529
-// FUNCTION: STBC 0x00543150 _$E532
-// FUNCTION: STBC 0x00543160 _$E530
+// FUNCTION: STBC 0x00543130 _$E550
+// FUNCTION: STBC 0x00543140 _$E546
+// FUNCTION: STBC 0x00543150 _$E549
+// FUNCTION: STBC 0x00543160 _$E547
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00543180 _$E538
-// FUNCTION: STBC 0x00543190 _$E535
-// FUNCTION: STBC 0x005431a0 _$E537
-// FUNCTION: STBC 0x005431b0 _$E536
+// FUNCTION: STBC 0x00543180 _$E555
+// FUNCTION: STBC 0x00543190 _$E552
+// FUNCTION: STBC 0x005431a0 _$E554
+// FUNCTION: STBC 0x005431b0 _$E553
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00542ff0 _$E68
@@ -221,12 +221,12 @@
 // FUNCTION: STBC 0x00545340 _$E410
 // FUNCTION: STBC 0x00545350 _$E416
 // FUNCTION: STBC 0x00545360 _$E415
-// FUNCTION: STBC 0x005455a0 _$E518
-// FUNCTION: STBC 0x005455b0 _$E517
-// FUNCTION: STBC 0x005455c0 _$E523
-// FUNCTION: STBC 0x005455d0 _$E522
-// FUNCTION: STBC 0x005455e0 _$E527
-// FUNCTION: STBC 0x005455f0 _$E526
+// FUNCTION: STBC 0x005455a0 _$E535
+// FUNCTION: STBC 0x005455b0 _$E534
+// FUNCTION: STBC 0x005455c0 _$E540
+// FUNCTION: STBC 0x005455d0 _$E539
+// FUNCTION: STBC 0x005455e0 _$E544
+// FUNCTION: STBC 0x005455f0 _$E543
 
 // The icon of the ShipIcons group for a ship that is not known (invented name).
 #define DEFAULT_SHIP_ICON		0x65

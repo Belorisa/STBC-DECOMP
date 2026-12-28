@@ -144,34 +144,6 @@ public:
 
 
 protected:
-	// TODO identity: BaseObjectClass::MarkGeometryChanged (0x431910) reads
-	// the model data member directly, not through the virtual GetPackedModelData
-	// (GetModelDataPointer above reads it the same way, and the debug build
-	// calls it from the morph controllers: these friends may have called it)
-	friend class BaseObjectClass;
-	// TODO identity: so does NiTriShapeSkinController (0x80CB00, 0x80CBC0,
-	// 0x80CC60)
-	friend class NiTriShapeSkinController;
-	// TODO identity: and BridgeObjectClass's gamma functions (0x662640,
-	// 0x663A40)
-	friend class BridgeObjectClass;
-	// TODO identity: and NiMorpherController (0x7AB0E0, 0x7AB190)
-	friend class NiMorpherController;
-	// TODO identity: and NiParticleSystemController (0x7AF450, 0x7AF9C0)
-	friend class NiParticleSystemController;
-	// TODO identity: and TGIconPoly (0x740A30, 0x740AE0, 0x740C30), which edits a UI batch's quads in place
-	friend class TGIconPoly;
-	// TODO identity: and the game's ClearRevisionIDs (0x45D2A0)
-	friend void ClearRevisionIDs( NiAVObject *object );
-	// TODO identity: and AsteroidFieldPlacement's ring builder (0x493DD0)
-	friend class AsteroidFieldPlacement;
-	// TODO identity: and DamageCollisionTest's vertex test (0x588280)
-	friend class DamageCollisionTest;
-	// TODO identity: and ObjectClass's vertex search (0x435C50)
-	friend bool FindVertex( int *index, NiAVObject *object, NiGeometry **geometry, NiPoint3 **vertex, NiPoint3 **normal );
-	// TODO identity: and PlacementObject::SetColors (0x4A2190), which recolours its model's data in place
-	friend class PlacementObject;
-
 	void					CopyMembers( NiGeometry *dest );
 
 	NiPointer<NiPropertyState>	propertyState;

@@ -26,9 +26,10 @@ A few words used below:
 
 ## The numbers over time
 
-98.9% of the game's functions are rebuilt exactly (91.6% of the code by volume). The rest is written and compiles: 216
-functions already give the original bytes but are held back until their source is proven or reads properly, and the last
-28 are on average 94% identical to the original, instruction for instruction.
+98.8% of the functions written so far are rebuilt exactly (91.1% of the code by volume). Of the others, 239 already give
+the original bytes but are held back until their source is proven or reads properly, and 28 are on average 94% identical
+to the original, instruction for instruction. One routine with inline assembly, listed apart, isn't exact either, and
+about 30 very small pieces of code have no source yet.
 
 | date | functions matched | share of the code rebuilt | what drove it |
 |---|---|---|---|
@@ -40,7 +41,7 @@ functions already give the original bytes but are held back until their source i
 | 6 Dec | 22,414 | 87.0% | the hardest leftovers, one at a time |
 | 10 Dec | 22,458 | 87.5% | behaviour fixes; the rebuilt game tested against the original |
 | 25 Dec | 22,642 | 90.5% | a newer worker model, one compiler mechanism at a time; the engine's published text; a later game's tool build |
-| 28 Dec | 22,669 | 91.6% | the last unfinished functions two or three at a time; matched code reread against the engine's debug build |
+| 28 Dec | 22,646 | 91.1% | the last unfinished functions two or three at a time; matched code reread against the engine's debug build |
 
 The repository has about 10,800 commits and 1,040 merged lanes. The curve has four phases:
 
@@ -150,7 +151,8 @@ The sources from the research section did their best work in specific ways: the 
 statement was spelled whenever two spellings compiled differently there; the symbol table gave the damage system its
 real names in one pass; the other engine games showed whether a function was the engine's stock code or the studio's
 change. Lanes that had the engine's later versions as text matched about three times as much as lanes without it.
-All of it was read as evidence, never pasted: where the original's bytes disagree with a later text, the bytes win.
+Nearly all of it was read as evidence. A few small engine members, such as NiQuaternion's setters, were taken from the
+later engine's text; where the original's bytes disagree with a later text, the bytes win.
 
 ### Read the compiler itself
 
@@ -210,7 +212,7 @@ By late December almost everything matched, and the interesting question changed
   later corrections brought most of them back. For weeks such corrections were held back to protect the count. The rule
   now is the reverse: strong evidence goes in, the losses are listed, and the lost functions are worked again on the
   better base.
-- **What stays unproven is listed, not claimed.** 216 functions give the right bytes but contain something the original
+- **What stays unproven is listed, not claimed.** 239 functions give the right bytes but contain something the original
   doesn't show, usually a named variable or a small helper. They are sorted by the kind of doubt, so that one decision
   can settle a whole group.
 
@@ -242,14 +244,15 @@ not conclusions.
 ## Testing the rebuilt game against the original
 
 In the last days we ran an independent measurement harness, 152 scenarios of combat, movement, repair, cameras and
-warp, against both the original game and ours. 143 agree, including all 43 weapon scenarios. The other 9, mostly AI
-fights that vary a lot on both sides, are being rechecked. The harness is someone else's project under a different
+warp, against both the original game and ours. With the build of 10 December, 151 agree, including all
+43 weapon scenarios. The other one, a long AI fight, gave different damage totals. The code has changed since and the
+comparison hasn't been repeated. The harness is someone else's project under a different
 licence, so it runs only as a separate program and we read only its results: nothing of it is copied into this
 repository.
 
 What that taught us:
 
-- **One run proves nothing.** After a single run, 29 scenarios seemed to differ. With two to four runs on each side, 20
+- **One run proves nothing.** After a single run, 29 scenarios seemed to differ. With more runs on each side, 28
   of them turned out to be noise, including one difference that looked convincing. The original game also gives different
   results on different machines. Compare ranges over several runs, never single values.
 - **Watching changes the result.** Our crash-catching probe slowed the game enough to change how a fight went: the
@@ -308,18 +311,18 @@ new pattern gets things moving again.
 - **Let long runs work without you.** Tests that needed the game window in front broke every time the owner sat down.
   Making the game believe it was in front, from inside its own process, let the tests run in the background with
   identical results.
-- **Keep the tests of the tools themselves current.** Two now fail because the facts they check have moved on; they
+- **Keep the tests of the tools themselves current.** One now fails because the facts it checks have moved on; they
   need the same regular review as the notebook.
 - **Write for two audiences.** The README is for people; `AGENTS.md` and `docs/project-status.md` hold the detail
   agents need.
 
 ## Where it stands
 
-On 28 December: 22,669 functions matched (91.6% of the program's code rebuilt from source), 216 more with the right
+On 28 December: 22,646 functions matched (91.1% of the program's code rebuilt from source), 239 more with the right
 bytes but held back until their source is proven or reads properly, and 28 still unfinished. The rebuilt source links
-into a game that plays, agrees with the original on 143 of 152 measured scenarios, and has its first list of the
+into a game that plays, agreed with the original on 151 of 152 measured scenarios on 10 December, and has its first list of the
 original game's own bugs. Next: the remaining corrections the other builds prove, the held-back functions, group by
-group, and more runs of the 9 scenarios still unsettled.
+group, and a new comparison of the current build with the original.
 
 The count will move little from here, and sometimes down when a correction costs a match. Some of the last functions may
 never match without a trick, because the decision that set their bytes left no evidence of what the original code said.

@@ -183,22 +183,22 @@
 // FUNCTION: STBC 0x00715d30 _$E443
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x007155b0 _$E474
-// FUNCTION: STBC 0x007155d0 _$E473
+// FUNCTION: STBC 0x007155b0 _$E491
+// FUNCTION: STBC 0x007155d0 _$E490
 
 // The music player's construction and exit-time destruction.
-// FUNCTION: STBC 0x007136d0 _$E460
-// FUNCTION: STBC 0x007136e0 _$E457
-// FUNCTION: STBC 0x007136f0 _$E459
-// FUNCTION: STBC 0x00713700 _$E458
+// FUNCTION: STBC 0x007136d0 _$E477
+// FUNCTION: STBC 0x007136e0 _$E474
+// FUNCTION: STBC 0x007136f0 _$E476
+// FUNCTION: STBC 0x00713700 _$E475
 // DATA: STBC 0x0099bda0
 TGMusic g_kMusicManager;
 
 // The class handler table's initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00713710 _$E466
-// FUNCTION: STBC 0x00713720 _$E462
-// FUNCTION: STBC 0x00713730 _$E465
-// FUNCTION: STBC 0x00713740 _$E463
+// FUNCTION: STBC 0x00713710 _$E483
+// FUNCTION: STBC 0x00713720 _$E479
+// FUNCTION: STBC 0x00713730 _$E482
+// FUNCTION: STBC 0x00713740 _$E480
 // DATA: STBC 0x0099be88
 TGEventHandlerTable TGMusic::classHandlers;
 

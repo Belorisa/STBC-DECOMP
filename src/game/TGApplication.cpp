@@ -175,11 +175,6 @@
 // FUNCTION: STBC 0x006ce410 _$E440
 // FUNCTION: STBC 0x006ce430 _$E439
 
-// NiMouse's buttons, as the message loop numbers them (invented names).
-#define NIMOUSE_BUTTON_LEFT		1
-#define NIMOUSE_BUTTON_MIDDLE	2
-#define NIMOUSE_BUTTON_RIGHT	3
-
 // The wheel message and its unit, which VC6's headers give only for
 // Windows NT 4 and later.
 #ifndef WM_MOUSEWHEEL
@@ -414,7 +409,7 @@ manager reads the keyboard through DirectInput.
 ================
 */
 // FUNCTION: STBC 0x006cddd0
-bool TGApplication::OnKeyPress( unsigned int key, unsigned int modifiers ) {
+bool TGApplication::OnKeyPress( NiKeyboard::KeyCode key, long modifiers ) {
 	if ( g_kInputManager.keyboard == NULL ) {
 		return g_kInputManager.KeyEvent( key, modifiers, TGInputManager::KS_DOWN );
 	}
@@ -430,7 +425,7 @@ normal-up event (KS_RELEASED), and report success only if both took the key.
 ================
 */
 // FUNCTION: STBC 0x006cde00
-bool TGApplication::OnKeyRelease( unsigned int key, unsigned int modifiers ) {
+bool TGApplication::OnKeyRelease( NiKeyboard::KeyCode key, long modifiers ) {
 	if ( g_kInputManager.keyboard == NULL ) {
 		bool handled = true;
 		handled &= g_kInputManager.KeyEvent( key, modifiers, TGInputManager::KS_UP );
@@ -450,7 +445,7 @@ unless the input manager reads the mouse through DirectInput.
 ================
 */
 // FUNCTION: STBC 0x006cde50
-bool TGApplication::OnMousePress( unsigned int, unsigned int, unsigned int button, unsigned int ) {
+bool TGApplication::OnMousePress( int, int, NiMouse::Button button, long ) {
 	if ( g_kInputManager.mouse == NULL ) {
 		// the message arrives at whatever position the mouse was last at
 		NiPoint2 position = g_kInputManager.GetMousePos();
@@ -458,13 +453,13 @@ bool TGApplication::OnMousePress( unsigned int, unsigned int, unsigned int butto
 		// else gets 4, a code with no name
 		int inputButton;
 		switch ( button ) {
-		case TGInputManager::TG_RMBUTTON:
+		case NiMouse::NIM_RIGHT:
 			inputButton = TGInputManager::TG_RMBUTTON;
 			break;
-		case TGInputManager::TG_CMBUTTON:
+		case NiMouse::NIM_MIDDLE:
 			inputButton = TGInputManager::TG_CMBUTTON;
 			break;
-		case TGInputManager::TG_LMBUTTON:
+		case NiMouse::NIM_LEFT:
 			inputButton = TGInputManager::TG_LMBUTTON;
 			break;
 		default:
@@ -486,7 +481,7 @@ manager as a release unless the input manager reads the mouse through DirectInpu
 ================
 */
 // FUNCTION: STBC 0x006cdec0
-bool TGApplication::OnMouseRelease( unsigned int, unsigned int, unsigned int button, unsigned int ) {
+bool TGApplication::OnMouseRelease( int, int, NiMouse::Button button, long ) {
 	if ( g_kInputManager.mouse == NULL ) {
 		// the message arrives at whatever position the mouse was last at
 		NiPoint2 position = g_kInputManager.GetMousePos();
@@ -494,13 +489,13 @@ bool TGApplication::OnMouseRelease( unsigned int, unsigned int, unsigned int but
 		// else gets 4, a code with no name
 		int inputButton;
 		switch ( button ) {
-		case TGInputManager::TG_RMBUTTON:
+		case NiMouse::NIM_RIGHT:
 			inputButton = TGInputManager::TG_RMBUTTON;
 			break;
-		case TGInputManager::TG_CMBUTTON:
+		case NiMouse::NIM_MIDDLE:
 			inputButton = TGInputManager::TG_CMBUTTON;
 			break;
-		case TGInputManager::TG_LMBUTTON:
+		case NiMouse::NIM_LEFT:
 			inputButton = TGInputManager::TG_LMBUTTON;
 			break;
 		default:
@@ -522,7 +517,7 @@ button, unless the input manager reads the mouse through DirectInput.
 ================
 */
 // FUNCTION: STBC 0x006cdf30
-bool TGApplication::OnMouseMove( unsigned int, unsigned int, unsigned int ) {
+bool TGApplication::OnMouseMove( int, int, long ) {
 	if ( g_kInputManager.mouse == NULL ) {
 		NiPoint2 position = g_kInputManager.GetMousePos();
 		return g_kInputManager.MouseEvent( TGInputManager::TG_NO_BUTTONS, position.x, position.y, TGInputManager::KS_MOVE );
@@ -578,7 +573,7 @@ bool TGApplication::OnDefault( NiEventRecord *event ) {
 	int x = LOWORD( event->lParam );
 	int y = HIWORD( event->lParam );
 	bool inClient = NonClientToClient( x, y );
-	unsigned int modifiers;
+	long modifiers;
 
 	switch ( event->uiMsg ) {
 		case WM_NCLBUTTONDOWN:
@@ -586,25 +581,25 @@ bool TGApplication::OnDefault( NiEventRecord *event ) {
 				return false;
 			}
 			modifiers = event->wParam;
-			return OnMousePress( x, y, NIMOUSE_BUTTON_LEFT, modifiers );
+			return OnMousePress( x, y, NiMouse::NIM_LEFT, modifiers );
 		case WM_NCLBUTTONUP:
 			if ( !inClient ) {
 				return false;
 			}
 			modifiers = event->wParam;
-			return OnMouseRelease( x, y, NIMOUSE_BUTTON_LEFT, modifiers );
+			return OnMouseRelease( x, y, NiMouse::NIM_LEFT, modifiers );
 		case WM_NCRBUTTONDOWN:
 			if ( !inClient ) {
 				return false;
 			}
 			modifiers = event->wParam;
-			return OnMousePress( x, y, NIMOUSE_BUTTON_RIGHT, modifiers );
+			return OnMousePress( x, y, NiMouse::NIM_RIGHT, modifiers );
 		case WM_NCRBUTTONUP:
 			if ( !inClient ) {
 				return false;
 			}
 			modifiers = event->wParam;
-			return OnMouseRelease( x, y, NIMOUSE_BUTTON_RIGHT, modifiers );
+			return OnMouseRelease( x, y, NiMouse::NIM_RIGHT, modifiers );
 		case WM_NCMBUTTONDOWN:
 		// BUG: the middle button's release is passed on as a press.
 		case WM_NCMBUTTONUP:
@@ -612,7 +607,7 @@ bool TGApplication::OnDefault( NiEventRecord *event ) {
 				return false;
 			}
 			modifiers = event->wParam;
-			return OnMousePress( x, y, NIMOUSE_BUTTON_MIDDLE, modifiers );
+			return OnMousePress( x, y, NiMouse::NIM_MIDDLE, modifiers );
 		case WM_NCMOUSEMOVE:
 			if ( !inClient ) {
 				return false;
@@ -624,7 +619,7 @@ bool TGApplication::OnDefault( NiEventRecord *event ) {
 			NiEventRecord record = *event;
 			modifiers |= GetMouseModifiers( &record ) << 16;
 			mouse->RecordButtonPress( NiMouse::NIM_MIDDLE );
-			return OnMousePress( x, y, NIMOUSE_BUTTON_MIDDLE, modifiers );
+			return OnMousePress( x, y, NiMouse::NIM_MIDDLE, modifiers );
 		}
 		case WM_MOUSEWHEEL: {
 			// BUG: the wheel's delta is the high word of wParam; dividing the
@@ -641,7 +636,7 @@ bool TGApplication::OnDefault( NiEventRecord *event ) {
 			NiEventRecord record = *event;
 			modifiers |= GetMouseModifiers( &record ) << 16;
 			mouse->RecordButtonRelease( NiMouse::NIM_MIDDLE );
-			return OnMouseRelease( x, y, NIMOUSE_BUTTON_MIDDLE, modifiers );
+			return OnMouseRelease( x, y, NiMouse::NIM_MIDDLE, modifiers );
 		}
 	}
 	return false;

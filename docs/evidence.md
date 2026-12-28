@@ -90,7 +90,7 @@ Read this before naming a class, member or function, claiming an identity, or ad
   TGEventHandlerObject, TGEventHandlerTable, TGEventManager, TGTimerManager, TGString, TGStream, TGBufferStream,
   TGLocalizationDatabase, TGSoundManager, TGUIObject, TGButton, TGIcon, TGParagraph, TGApplication, ...), and it
   names 39 of our 175 TG classes. VC7.0 code: no byte comparison; evidence for the framework's names, members, file
-  names and assert-visible statements, and for the statement shape of the templates and inlines it shares with ours (docs/rulings.md, 2026-12-27);
+  names and assert-visible statements, and for the statement shape of the templates and inlines it shares with ours (docs/rulings-cases.md, 2026-12-27);
   where retail's bytes decide a spelling, they win. Read like the demo: never run, copied
   or committed.
 - **The BC SDK's debug NetImmerse** (`C:/Recomp/bcsdk-1.1/Tools/AnimOnly/AnimOnly.exe`, VC6 linker, April 2001;

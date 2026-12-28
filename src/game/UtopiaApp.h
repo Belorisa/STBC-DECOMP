@@ -27,6 +27,10 @@
 #ifndef __UTOPIAAPP_H__
 #define __UTOPIAAPP_H__
 
+// The renderer first: retail's .CRT$XCU runs of TGMovieModule (0x8CDC60) and
+// TGSystemModule (0x8D2D08) register NiAccumulator, NiRawImageData and
+// NiImage before NiExtraData.
+#include "renderer/NiDirect3D.h"
 #include "TGApplication.h"
 
 // The destructor is the implicit one: its copy (0x438280) only jumps to

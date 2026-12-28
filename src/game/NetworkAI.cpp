@@ -168,16 +168,16 @@
 // FUNCTION: STBC 0x0047eff0 _$E413
 // FUNCTION: STBC 0x0047f000 _$E419
 // FUNCTION: STBC 0x0047f010 _$E418
-// FUNCTION: STBC 0x0047f020 _$E466
-// FUNCTION: STBC 0x0047f030 _$E465
-// FUNCTION: STBC 0x0047f040 _$E471
-// FUNCTION: STBC 0x0047f050 _$E470
-// FUNCTION: STBC 0x0047f060 _$E475
-// FUNCTION: STBC 0x0047f070 _$E474
+// FUNCTION: STBC 0x0047f020 _$E483
+// FUNCTION: STBC 0x0047f030 _$E482
+// FUNCTION: STBC 0x0047f040 _$E488
+// FUNCTION: STBC 0x0047f050 _$E487
+// FUNCTION: STBC 0x0047f060 _$E492
+// FUNCTION: STBC 0x0047f070 _$E491
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0047ed70 _$E485
-// FUNCTION: STBC 0x0047ed90 _$E484
+// FUNCTION: STBC 0x0047ed70 _$E502
+// FUNCTION: STBC 0x0047ed90 _$E501
 
 // How far ahead the object looks while it turns: the target is where the
 // reported motion takes it in this many seconds (the names are invented).

@@ -454,6 +454,7 @@ Whether the rows hold the same runs.
 */
 // FUNCTION: STBC 0x004ad3f0 ??8InsideData@BinaryVoxelizer@@QAE_NABV01@@Z
 bool BinaryVoxelizer::InsideData::operator==( const InsideData &row ) {
+	// MATCH-PENDING: R17, `blocks` is a named local on the file's habit; the register priorities show no need for it
 	if ( count != row.count ) {
 		return false;
 	}

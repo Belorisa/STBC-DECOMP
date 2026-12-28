@@ -81,7 +81,7 @@ def unmerged(cwd):
 # list of functions whose lost match is accepted by itself (only the user adds one), the hook's registration and the
 # agents' own instructions, and the rules and rulings (only the user changes a ruling).
 JUDGE_PATHS = ("tools", "config/project.json", "upstream", "config/declaration_sensitive.txt", ".claude",
-               "AGENTS.md", "docs/rulings.md")
+               "AGENTS.md", "docs/rulings.md", "docs/rulings-cases.md")
 # Ledgers a lane does write, which change what counts (an identity claim turns REFERENT into MATCH, a vtable row
 # drives R13, an exceptions row moves a routine out of the open work): the merge lists how much each changed.
 LISTED_PATHS = ("config/symbols.txt", "config/vtables.txt", "config/exceptions.md")
@@ -334,6 +334,9 @@ def readme_counts(checkout):
                    r"(?:, \d+ MATCH-PENDING)?\.", lambda m: line, t)
     else:
         t = re.sub(r"(`\.text` built from source: [^\n]*\n)", lambda m: m.group(1) + line + "\n", t, count=1)
+    by_ruling = s.get("ruled_matched", 0)
+    t = re.sub(r"Counted as matched: [^\n]*", lambda _: "Counted as matched: {:,} by the general rules, {:,} by the user's "
+               "ruling on the function itself (`RULED-MATCH`).".format(s["matched_rules"] - by_ruling, by_ruling), t)
     t = re.sub(r"Open work: [^\n]*", lambda _: open_work_line(report, checkout), t)
     path.write_text(t, encoding="utf-8", newline="\n")
     # the README's one plain-language line: the share of .text under the rules, and the function count
@@ -806,7 +809,7 @@ def notes_lines(notes, shown=INVENTED_SHOWN):
         for path, line, kind, text in reviewed:
             out.append("    %s:%d  %s%s" % (path, line, "[removed] " if kind.startswith("removed") else "", text[:150]))
     # A declaration-count function may be restored by a real include or declaration only, each listed at merge
-    # (docs/rulings.md, "Declaration-count functions"): every include the lane adds is named, for the reviewer to
+    # (docs/rulings.md, "Declaration-sensitive and declaration-count functions"): every include the lane adds is named, for the reviewer to
     # ask what proves it.
     if not includes:
         out.append("  #include lines added: none")

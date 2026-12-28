@@ -61,14 +61,14 @@
 #include "NiBinaryVoxelExtraData.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00407df0 _$E596
-// FUNCTION: STBC 0x00407e10 _$E595
+// FUNCTION: STBC 0x00407df0 _$E613
+// FUNCTION: STBC 0x00407e10 _$E612
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00405820 _$E576
-// FUNCTION: STBC 0x00405830 _$E575
-// FUNCTION: STBC 0x00405840 _$E580
-// FUNCTION: STBC 0x00405850 _$E579
+// FUNCTION: STBC 0x00405820 _$E593
+// FUNCTION: STBC 0x00405830 _$E592
+// FUNCTION: STBC 0x00405840 _$E597
+// FUNCTION: STBC 0x00405850 _$E596
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x004058e0 _$E85
@@ -229,10 +229,10 @@
 // FUNCTION: STBC 0x004058d0 _$E36
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00405a80 _$E586
-// FUNCTION: STBC 0x00405a90 _$E582
-// FUNCTION: STBC 0x00405aa0 _$E585
-// FUNCTION: STBC 0x00405ab0 _$E583
+// FUNCTION: STBC 0x00405a80 _$E603
+// FUNCTION: STBC 0x00405a90 _$E599
+// FUNCTION: STBC 0x00405aa0 _$E602
+// FUNCTION: STBC 0x00405ab0 _$E600
 // DATA: STBC 0x0097e150
 TGEventHandlerTable Game::classHandlers;
 

@@ -1173,6 +1173,7 @@ name sits under it, read-only.
 */
 // FUNCTION: STBC 0x0049d020
 void PlacementEditor::CreateSaveDialog( void ) {
+	// MATCH-PENDING: R17, the parentheses of the bounds accessors GetRight() and GetBottom() (TGRect.h, TGUIObject.h; invented) decide it: retail has no copy of their value, only the schedule shows them (measured: 98.3 without)
 	saveDialog = TGStringDialog::CreateFromTheme( 0.35f, 0.3f, "Save", "Region filename:", "Region.py", NULL, NULL );
 	TGParagraph *label = new TGParagraph( "Mission placements filename:", 1.0f, NULL, "", 0.0f, 0x80000000 );
 	saveDialog->AddChild( label, 0.0f, 0.08f, false );
@@ -1231,6 +1232,7 @@ right edge.
 */
 // FUNCTION: STBC 0x0049d390
 void PlacementEditor::ConfigureLight( char *title, LightPlacement *light ) {
+	// MATCH-PENDING: R17, the parentheses of the bounds accessors GetRight() and GetBottom() (TGRect.h, TGUIObject.h; invented) decide it: retail has no copy of their value, only the schedule shows them (measured: 99.6 without)
 	TGDialogWindow *dialog = TGDialogWindow::CreateFromTheme( 0.25f, 0.15f, title, TGDialogWindow::DFT_DRAGGABLE, NULL );
 
 	// a row's label and the values its buttons send (names invented)

@@ -1345,6 +1345,7 @@ deletion; then moves the set's sound region with the active camera.
 */
 // FUNCTION: STBC 0x0040ffb0
 void SetClass::Update( float time ) {
+	// MATCH-PENDING: R17, each of the phaser and tractor systems is held in a named local, tested and then used: no instruction shows the local, only that the call written twice doesn't match
 	float elapsed = time - lastUpdateTime;
 	float step = UtopiaApp::GetApp()->GetGameFrameStep();
 	if ( step < 0.001f ) {

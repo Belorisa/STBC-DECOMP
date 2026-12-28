@@ -200,7 +200,7 @@ public:
 	// 0x40D640 ?PointInHole@MetaSurfacePolygonizer@@QAE_NPAVNiTriShape@@AAVNiPoint3@@@Z:
 	// the same place and opening, there taking the shape and summing
 	// through MetaVolumePool::GetSampleAtPoint)
-	bool				PointInHole( TriShapeInfo *piece, const NiPoint3 *point );
+	bool				PointInHole( TriShapeInfo *piece, NiPoint3 &point );
 
 	// takes the damaged model: a piece for each of its triangle shapes, and
 	// the nodes and properties the damage is drawn with; the three

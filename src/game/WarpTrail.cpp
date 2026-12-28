@@ -10,7 +10,7 @@
 #include "NiMain.h"
 #include "WarpTrail.h"
 #include "ImageManagerClass.h"
-#include "ModelHelpers.h"
+#include "GeometryHelpers.h"
 #include "PyEmbed.h"
 #include "NiAlphaProperty.h"
 #include "NiTextureModeProperty.h"

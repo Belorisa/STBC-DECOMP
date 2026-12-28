@@ -45,8 +45,8 @@
 #include "TGModelUtils.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0054cda0 _$E572
-// FUNCTION: STBC 0x0054cdc0 _$E571
+// FUNCTION: STBC 0x0054cda0 _$E589
+// FUNCTION: STBC 0x0054cdc0 _$E588
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0054abe0 _$E32
@@ -199,28 +199,28 @@
 // FUNCTION: STBC 0x0054cc70 _$E410
 // FUNCTION: STBC 0x0054cc80 _$E416
 // FUNCTION: STBC 0x0054cc90 _$E415
-// FUNCTION: STBC 0x0054cdd0 _$E541
-// FUNCTION: STBC 0x0054cde0 _$E540
-// FUNCTION: STBC 0x0054cdf0 _$E546
-// FUNCTION: STBC 0x0054ce00 _$E545
-// FUNCTION: STBC 0x0054ce10 _$E550
-// FUNCTION: STBC 0x0054ce20 _$E549
+// FUNCTION: STBC 0x0054cdd0 _$E558
+// FUNCTION: STBC 0x0054cde0 _$E557
+// FUNCTION: STBC 0x0054cdf0 _$E563
+// FUNCTION: STBC 0x0054ce00 _$E562
+// FUNCTION: STBC 0x0054ce10 _$E567
+// FUNCTION: STBC 0x0054ce20 _$E566
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x0054ada0 _$E556
-// FUNCTION: STBC 0x0054adb0 _$E552
-// FUNCTION: STBC 0x0054adc0 _$E555
-// FUNCTION: STBC 0x0054add0 _$E553
+// FUNCTION: STBC 0x0054ada0 _$E573
+// FUNCTION: STBC 0x0054adb0 _$E569
+// FUNCTION: STBC 0x0054adc0 _$E572
+// FUNCTION: STBC 0x0054add0 _$E570
 
 // DATA: STBC 0x0098ac98
 TGEventHandlerTable WeaponsDisplay::classHandlers;
 
 // The colors of a torpedo tube's icon that STColors doesn't hold (invented names),
 // and their dynamic initialisers.
-// FUNCTION: STBC 0x0054ae20 _$E559
-// FUNCTION: STBC 0x0054ae30 _$E558
-// FUNCTION: STBC 0x0054ae60 _$E562
-// FUNCTION: STBC 0x0054ae70 _$E561
+// FUNCTION: STBC 0x0054ae20 _$E576
+// FUNCTION: STBC 0x0054ae30 _$E575
+// FUNCTION: STBC 0x0054ae60 _$E579
+// FUNCTION: STBC 0x0054ae70 _$E578
 static NiColorA	tubeDestroyedColor( 0.0f, 0.0f, 0.0f, 1.0f );
 static NiColorA	tubeDisabledColor( 0.25f, 0.25f, 0.25f, 1.0f );
 

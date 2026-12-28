@@ -171,8 +171,8 @@
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 
 // A static of an included header: its initialiser with a guard byte, and the exit-time registration.
-// FUNCTION: STBC 0x00700f40 _$E450
-// FUNCTION: STBC 0x00700f60 _$E449
+// FUNCTION: STBC 0x00700f40 _$E467
+// FUNCTION: STBC 0x00700f60 _$E466
 
 /*
 ================

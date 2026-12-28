@@ -60,11 +60,11 @@ public:
 
 	// NiApplication
 	virtual bool			OnWindowResize( int width, int height, unsigned int sizeType, HWND window );
-	virtual bool			OnKeyPress( unsigned int key, unsigned int modifiers );
-	virtual bool			OnKeyRelease( unsigned int key, unsigned int modifiers );
-	virtual bool			OnMousePress( unsigned int x, unsigned int y, unsigned int button, unsigned int modifiers );
-	virtual bool			OnMouseRelease( unsigned int x, unsigned int y, unsigned int button, unsigned int modifiers );
-	virtual bool			OnMouseMove( unsigned int x, unsigned int y, unsigned int modifiers );
+	virtual bool			OnKeyPress( NiKeyboard::KeyCode key, long modifiers );
+	virtual bool			OnKeyRelease( NiKeyboard::KeyCode key, long modifiers );
+	virtual bool			OnMousePress( int x, int y, NiMouse::Button button, long modifiers );
+	virtual bool			OnMouseRelease( int x, int y, NiMouse::Button button, long modifiers );
+	virtual bool			OnMouseMove( int x, int y, long modifiers );
 	virtual bool			OnDefault( NiEventRecord *event );
 	virtual void			OnIdle();
 	virtual void			MeasureTime();

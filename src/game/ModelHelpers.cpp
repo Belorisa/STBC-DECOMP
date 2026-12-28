@@ -544,7 +544,7 @@ void ClearRevisionIDs( NiAVObject *object ) {
 
 	NiGeometry *geometry = NiDynamicCast( NiGeometry, object );
 	if ( geometry != NULL ) {
-		geometry->modelData->SetRevisionID( 0 );
+		geometry->GetModelDataPointer()->SetRevisionID( 0 );
 	}
 
 	NiNode *node = NiDynamicCast( NiNode, object );
@@ -568,6 +568,7 @@ invented.
 */
 // FUNCTION: STBC 0x0045d340
 void ReplaceTextureImages( NiAVObject *object, NiImage *image, const char *name ) {
+	// MATCH-PENDING: R17, each image's `url` is held in a named local, tested and then used: no instruction shows the local, only that the call written twice doesn't match
 	NiPointer<NiTextureProperty> texture = NiDynamicCast( NiTextureProperty, object->GetProperty( NiTextureProperty::TEXTURE ) );
 	if ( texture != NULL && texture->GetImage() != NULL ) {
 		const char *url = texture->GetImage()->GetURL();

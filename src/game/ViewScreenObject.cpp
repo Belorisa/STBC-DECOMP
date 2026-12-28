@@ -37,8 +37,8 @@
 #include <string.h>
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00679b20 _$E540
-// FUNCTION: STBC 0x00679b40 _$E539
+// FUNCTION: STBC 0x00679b20 _$E557
+// FUNCTION: STBC 0x00679b40 _$E556
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00678250 _$E68
@@ -199,10 +199,10 @@
 // FUNCTION: STBC 0x00678240 _$E36
 
 // The handler table's dynamic initialiser and its exit-time destructor.
-// FUNCTION: STBC 0x006782f0 _$E532
-// FUNCTION: STBC 0x00678300 _$E528
-// FUNCTION: STBC 0x00678310 _$E531
-// FUNCTION: STBC 0x00678320 _$E529
+// FUNCTION: STBC 0x006782f0 _$E549
+// FUNCTION: STBC 0x00678300 _$E545
+// FUNCTION: STBC 0x00678310 _$E548
+// FUNCTION: STBC 0x00678320 _$E546
 // DATA: STBC 0x009922e0
 TGEventHandlerTable ViewScreenObject::classHandlers;
 

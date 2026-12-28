@@ -35,8 +35,8 @@
 #include "TGModelUtils.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0057ad80 _$E528
-// FUNCTION: STBC 0x0057ada0 _$E527
+// FUNCTION: STBC 0x0057ad80 _$E545
+// FUNCTION: STBC 0x0057ada0 _$E544
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00577ec0 _$E68
@@ -179,12 +179,12 @@
 // FUNCTION: STBC 0x0057ad50 _$E410
 // FUNCTION: STBC 0x0057ad60 _$E416
 // FUNCTION: STBC 0x0057ad70 _$E415
-// FUNCTION: STBC 0x0057ade0 _$E498
-// FUNCTION: STBC 0x0057adf0 _$E497
-// FUNCTION: STBC 0x0057ae00 _$E503
-// FUNCTION: STBC 0x0057ae10 _$E502
-// FUNCTION: STBC 0x0057ae20 _$E507
-// FUNCTION: STBC 0x0057ae30 _$E506
+// FUNCTION: STBC 0x0057ade0 _$E515
+// FUNCTION: STBC 0x0057adf0 _$E514
+// FUNCTION: STBC 0x0057ae00 _$E520
+// FUNCTION: STBC 0x0057ae10 _$E519
+// FUNCTION: STBC 0x0057ae20 _$E524
+// FUNCTION: STBC 0x0057ae30 _$E523
 
 // Standard streams, handler tables and other file-scope statics.
 // FUNCTION: STBC 0x00577e40 _$E32
@@ -198,17 +198,17 @@
 // A pick the unit constructs at startup and destroys at exit; no code in retail
 // reads it (only its initialiser 0x577F10 and exit destructor 0x577F30 name
 // 0x98CBB8). File scope: the exit destructor has no guard (invented name).
-// FUNCTION: STBC 0x00577f00 _$E512
-// FUNCTION: STBC 0x00577f10 _$E509
-// FUNCTION: STBC 0x00577f20 _$E511
-// FUNCTION: STBC 0x00577f30 _$E510
+// FUNCTION: STBC 0x00577f00 _$E529
+// FUNCTION: STBC 0x00577f10 _$E526
+// FUNCTION: STBC 0x00577f20 _$E528
+// FUNCTION: STBC 0x00577f30 _$E527
 // DATA: STBC 0x0098cbb8
 static NiPick unusedPick;
 
-// FUNCTION: STBC 0x00577f40 _$E518
-// FUNCTION: STBC 0x00577f50 _$E514
-// FUNCTION: STBC 0x00577f60 _$E517
-// FUNCTION: STBC 0x00577f70 _$E515
+// FUNCTION: STBC 0x00577f40 _$E535
+// FUNCTION: STBC 0x00577f50 _$E531
+// FUNCTION: STBC 0x00577f60 _$E534
+// FUNCTION: STBC 0x00577f70 _$E532
 
 // What a torpedo with guidance gets when it is read from a stream: a sharper turn
 // and a longer guided life (names invented).

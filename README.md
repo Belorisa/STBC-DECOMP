@@ -6,11 +6,12 @@ the aim of a readable code base and a working game built from it.
 
 ## Where it stands
 
-**91.6% of the game's code** (22,669 functions) is rebuilt from source and compiles to exactly the original bytes.
+**91.1% of the game's code** (22,646 functions) is rebuilt from source and compiles to exactly the original bytes.
 
-98.9% of the game's functions are rebuilt exactly (91.6% of the code by volume). The rest is written and compiles: 216
-functions already give the original bytes but are held back until their source is proven or reads properly, and the last
-28 are on average 94% identical to the original, instruction for instruction.
+98.8% of the functions written so far are rebuilt exactly (91.1% of the code by volume). Of the others, 239 already give
+the original bytes but are held back until their source is proven or reads properly, and 28 are on average 94% identical
+to the original, instruction for instruction. Two things stand outside those counts: a file checksum routine with inline
+assembly that isn't exact yet, and about 30 very small pieces of code (some 1.2 KB together) that have no source yet.
 
 That covers the game itself, the 3D engine it runs on (NetImmerse 3.1), the Python interpreter that runs its mission
 scripts, the bindings between the two, and the GameSpy networking code. The rest is still being worked on; the
@@ -18,9 +19,11 @@ per-module counts are in [docs/project-status.md](docs/project-status.md).
 
 The rebuilt code already links into a playable `stbc.exe`. An independent test harness, 152 scenarios of combat,
 movement, repair, cameras and warp, runs the original game and the rebuilt one side by side and compares what it
-measures. 143 scenarios agree within the variation the original itself shows from run to run. The other 9, mostly AI
-fights that vary a lot on both sides, need more runs to settle. In an emulator, none of the 28 unfinished functions was
-seen to do anything the original doesn't, though the test reaches only a small part of four of them.
+measures. In the last full comparison, of the build of 10 December 2026, 151 scenarios agree within the variation the original
+itself shows from run to run; the other one, a long AI fight, gave different damage totals. The code has changed since,
+and the comparison hasn't been repeated. In an emulator, none of the unfinished functions was seen to do anything the
+original doesn't, but that is limited evidence: the test reaches only a small part of four of them, and for some others
+few of its runs finish.
 
 For a more detailed reading, see [RETROSPECTIVE.md](RETROSPECTIVE.md).
 
@@ -32,8 +35,10 @@ instruction. A function counts only when the two are identical. This is called a
 the rewritten source is faithful, down to the order of operations and the way data is laid out, rather than merely
 doing something similar.
 
-Matching bytes are not the whole goal. The code also has to read like code a person wrote: real names, real types,
-the original classes, no tricks that only exist to fool the compiler. A function that matches through such tricks is
+Matching bytes are not the whole goal. The code also has to read like code a person wrote: meaningful names, real types,
+the original classes, no tricks that only exist to fool the compiler. Names come from the game's own strings, its
+scripts and related programs wherever those show them. Where nothing does, the name (and sometimes a small helper
+function) is ours, and the code says so: about 3,000 lines are marked `invented`. A function that matches through such tricks is
 held back until it is written properly.
 
 The original game's own bugs are kept as they are and labelled in the code, so this version behaves like the one
@@ -52,7 +57,8 @@ function must pass and where everything else is documented.
 ## What you need
 
 - **Your own copy of the game.** No game files are included here. The project targets the patched 1.1 release
-  (the GOG version is the same program).
+  (the GOG version is the same program); `stbc.exe` has SHA-1
+  `f3f9932a5b0f9de353ba9a87e430818a4f61e59d`.
 - **Microsoft Visual C++ 6.0 with Service Pack 5**, to build anything. It is not included either.
   [docs/toolchain.md](docs/toolchain.md) explains the setup.
 - Python 3 for the tools, and optionally Ghidra for studying the program.

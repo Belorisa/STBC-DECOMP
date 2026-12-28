@@ -65,8 +65,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x006a3040 _$E568
-// FUNCTION: STBC 0x006a3060 _$E567
+// FUNCTION: STBC 0x006a3040 _$E585
+// FUNCTION: STBC 0x006a3060 _$E584
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0069e0b0 _$E32
@@ -219,22 +219,22 @@
 // FUNCTION: STBC 0x006a2d60 _$E428
 // FUNCTION: STBC 0x006a2d70 _$E434
 // FUNCTION: STBC 0x006a2d80 _$E433
-// FUNCTION: STBC 0x006a2eb0 _$E543
-// FUNCTION: STBC 0x006a2ec0 _$E542
-// FUNCTION: STBC 0x006a2ed0 _$E548
-// FUNCTION: STBC 0x006a2ee0 _$E547
-// FUNCTION: STBC 0x006a2ef0 _$E552
-// FUNCTION: STBC 0x006a2f00 _$E551
+// FUNCTION: STBC 0x006a2eb0 _$E560
+// FUNCTION: STBC 0x006a2ec0 _$E559
+// FUNCTION: STBC 0x006a2ed0 _$E565
+// FUNCTION: STBC 0x006a2ee0 _$E564
+// FUNCTION: STBC 0x006a2ef0 _$E569
+// FUNCTION: STBC 0x006a2f00 _$E568
 
 // UtopiaApp.h brings in windows.h, whose GetMessage macro would rename
 // TGMessageEvent::GetMessage.
 #undef GetMessage
 
 // The class handler table's initialiser and exit-time destructor.
-// FUNCTION: STBC 0x0069e510 _$E558
-// FUNCTION: STBC 0x0069e520 _$E554
-// FUNCTION: STBC 0x0069e530 _$E557
-// FUNCTION: STBC 0x0069e540 _$E555
+// FUNCTION: STBC 0x0069e510 _$E575
+// FUNCTION: STBC 0x0069e520 _$E571
+// FUNCTION: STBC 0x0069e530 _$E574
+// FUNCTION: STBC 0x0069e540 _$E572
 // DATA: STBC 0x00994788
 TGEventHandlerTable MultiplayerGame::classHandlers;
 
@@ -414,6 +414,7 @@ MultiplayerGame::SendShipUpdates
 */
 // FUNCTION: STBC 0x0069ee50
 void MultiplayerGame::SendShipUpdates( void ) {
+	// MATCH-PENDING: R17, the ship's ID is read through MultiplayerPlayer's (invented) GetShipID(), which no instruction of retail shows (measured: 90.9 with the bare member)
 	TGNetwork *network = g_kUtopiaModule.GetNetwork();
 	if ( network == NULL ) {
 		return;
@@ -1319,6 +1320,7 @@ player's ship; the place is emptied and the player leaves the groups.
 */
 // FUNCTION: STBC 0x006a0ca0
 void MultiplayerGame::DeletePlayerHandler( TGPlayerEvent *event ) {
+	// MATCH-PENDING: R17, the ship's ID is read through MultiplayerPlayer's (invented) GetShipID(), which no instruction of retail shows (measured: 96.7 with the bare member)
 	for ( int i = 0; i < MAX_PLAYERS; i++ ) {
 		if ( players[i].inUse && players[i].GetPlayerID() == event->GetPlayerID() ) {
 			ShipClass *ship = ShipClass::GetObjectByID( NULL, players[i].GetShipID() );

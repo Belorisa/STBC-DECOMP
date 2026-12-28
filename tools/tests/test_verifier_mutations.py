@@ -203,6 +203,30 @@ class Mutations(unittest.TestCase):
             struct.pack_into("<I", d, rawptr + ref[0], (value + 4) & 0xFFFFFFFF)
         self.assertNotMatch(self.statuses(UNIT, self.mutated("addend", edit)), CTOR)
 
+    def test_hard_coded_address(self):
+        """A DIR32 relocation dropped and retail's address written in its field, as an address typed into the source
+        as a number compiles: the bytes are retail's, and only the missing base relocation shows it."""
+        sym, sec, start, end, relocs = self.function(CTOR)
+        ref = next(r for r in relocs if r[2] == DIR32)
+        value = decomp.pe.Image(decomp.target_image()).dword(CTOR + ref[0] - start)
+        _, rawptr, relptr, _ = section_header(self.objs[UNIT].read_bytes(), sym.section)
+        k = sec.relocs.index(ref)
+
+        def edit(d):
+            struct.pack_into("<I", d, rawptr + ref[0], value)
+            # the relocation becomes an absolute one (type 0), which the linker ignores
+            struct.pack_into("<H", d, relptr + 10 * k + 8, 0)
+        real = decomp.Resolver._relocate_site
+
+        def site(res, u, off, symidx, typ, *rest):
+            return None if typ == 0 else real(res, u, off, symidx, typ, *rest)
+        decomp.Resolver._relocate_site = site     # as the linker: a type 0 relocation does nothing
+        try:
+            got = self.statuses(UNIT, self.mutated("hard_coded", edit))
+        finally:
+            decomp.Resolver._relocate_site = real
+        self.assertEqual(got.get(CTOR), "WRONG-REFERENT")
+
     def test_constant_redirected(self):
         """A read of a unit-local float constant (`__real@...`, placed at retail's address and verified by content)
         pointed at another constant of the object with a different value."""

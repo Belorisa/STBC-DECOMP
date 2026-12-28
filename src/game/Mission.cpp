@@ -46,14 +46,14 @@
 #include "NiBinaryVoxelExtraData.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00409c40 _$E553
-// FUNCTION: STBC 0x00409c60 _$E552
+// FUNCTION: STBC 0x00409c40 _$E570
+// FUNCTION: STBC 0x00409c60 _$E569
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00407e80 _$E533
-// FUNCTION: STBC 0x00407e90 _$E532
-// FUNCTION: STBC 0x00407ea0 _$E537
-// FUNCTION: STBC 0x00407eb0 _$E536
+// FUNCTION: STBC 0x00407e80 _$E550
+// FUNCTION: STBC 0x00407e90 _$E549
+// FUNCTION: STBC 0x00407ea0 _$E554
+// FUNCTION: STBC 0x00407eb0 _$E553
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00407f40 _$E87
@@ -196,12 +196,12 @@
 // FUNCTION: STBC 0x00409bd0 _$E429
 // FUNCTION: STBC 0x00409c20 _$E435
 // FUNCTION: STBC 0x00409c30 _$E434
-// FUNCTION: STBC 0x00409c70 _$E520
-// FUNCTION: STBC 0x00409c80 _$E519
-// FUNCTION: STBC 0x00409c90 _$E525
-// FUNCTION: STBC 0x00409ca0 _$E524
-// FUNCTION: STBC 0x00409cb0 _$E529
-// FUNCTION: STBC 0x00409cc0 _$E528
+// FUNCTION: STBC 0x00409c70 _$E537
+// FUNCTION: STBC 0x00409c80 _$E536
+// FUNCTION: STBC 0x00409c90 _$E542
+// FUNCTION: STBC 0x00409ca0 _$E541
+// FUNCTION: STBC 0x00409cb0 _$E546
+// FUNCTION: STBC 0x00409cc0 _$E545
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00407ec0 _$E32
@@ -214,10 +214,10 @@
 // FUNCTION: STBC 0x00407f30 _$E36
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00408020 _$E543
-// FUNCTION: STBC 0x00408030 _$E539
-// FUNCTION: STBC 0x00408040 _$E542
-// FUNCTION: STBC 0x00408050 _$E540
+// FUNCTION: STBC 0x00408020 _$E560
+// FUNCTION: STBC 0x00408030 _$E556
+// FUNCTION: STBC 0x00408040 _$E559
+// FUNCTION: STBC 0x00408050 _$E557
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 

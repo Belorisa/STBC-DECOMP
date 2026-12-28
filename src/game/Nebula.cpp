@@ -59,8 +59,8 @@
 #include "NiTriShape.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0059c680 _$E530
-// FUNCTION: STBC 0x0059c6a0 _$E529
+// FUNCTION: STBC 0x0059c680 _$E547
+// FUNCTION: STBC 0x0059c6a0 _$E546
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00597330 _$E32
@@ -272,10 +272,10 @@ MetaNebula *MetaNebula::Cast( TGObject *object ) {
 }
 
 // The class's NiRTTI: its dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00597410 _$E509
-// FUNCTION: STBC 0x00597420 _$E505
-// FUNCTION: STBC 0x00597440 _$E508
-// FUNCTION: STBC 0x00597450 _$E506
+// FUNCTION: STBC 0x00597410 _$E526
+// FUNCTION: STBC 0x00597420 _$E522
+// FUNCTION: STBC 0x00597440 _$E525
+// FUNCTION: STBC 0x00597450 _$E523
 const NiRTTI TGFuzzyClusterInnerGeom::rtti( "TGFuzzyClusterInnerGeom", &NiTriShape::rtti );
 
 /*
@@ -320,10 +320,10 @@ public:
 	NiMaterialProperty *	material;			// 0x50 the target's; its alpha fades (set by Nebula::CreateOverlay)
 };
 
-// FUNCTION: STBC 0x00597470 _$E515
-// FUNCTION: STBC 0x00597480 _$E511
-// FUNCTION: STBC 0x005974a0 _$E514
-// FUNCTION: STBC 0x005974b0 _$E512
+// FUNCTION: STBC 0x00597470 _$E532
+// FUNCTION: STBC 0x00597480 _$E528
+// FUNCTION: STBC 0x005974a0 _$E531
+// FUNCTION: STBC 0x005974b0 _$E529
 // DATA: STBC 0x98DE98 ?rtti@TGFuzzyClusterGeom@@2VNiRTTI@@B
 const NiRTTI TGFuzzyClusterGeom::rtti( "TGFuzzyClusterGeom", &TGFuzzyTriShape::rtti );
 

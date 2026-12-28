@@ -39,8 +39,8 @@
 #include "WeaponSystem.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0057e820 _$E524
-// FUNCTION: STBC 0x0057e840 _$E523
+// FUNCTION: STBC 0x0057e820 _$E541
+// FUNCTION: STBC 0x0057e840 _$E540
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0057c250 _$E103
@@ -199,10 +199,10 @@
 // FUNCTION: STBC 0x0057c220 _$E35
 // FUNCTION: STBC 0x0057c230 _$E37
 // FUNCTION: STBC 0x0057c240 _$E36
-// FUNCTION: STBC 0x0057c430 _$E514
-// FUNCTION: STBC 0x0057c440 _$E510
-// FUNCTION: STBC 0x0057c450 _$E513
-// FUNCTION: STBC 0x0057c460 _$E511
+// FUNCTION: STBC 0x0057c430 _$E531
+// FUNCTION: STBC 0x0057c440 _$E527
+// FUNCTION: STBC 0x0057c450 _$E530
+// FUNCTION: STBC 0x0057c460 _$E528
 
 /*
 ================

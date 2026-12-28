@@ -1,6 +1,6 @@
 """A load on the other side of a branch: retail reads a value in the block before a conditional jump where ours
 reads it in the block after it (or the reverse). docs/c2-backend.md, "Scheduling": VC6's scheduler never moves a
-load across a branch, so such a load sits where the source read it (docs/rulings.md, 2026-11-24, "MATCH on a proven
+load across a branch, so such a load sits where the source read it (docs/rulings-cases.md, 2026-11-24, "MATCH on a proven
 compiler rule").
 
     python tools/branchload.py 0x4F5780 [0x... ...]      # each function's crossing loads

@@ -28,8 +28,8 @@
 #include "TGModelUtils.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00583100 _$E504
-// FUNCTION: STBC 0x00583120 _$E503
+// FUNCTION: STBC 0x00583100 _$E521
+// FUNCTION: STBC 0x00583120 _$E520
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00581f40 _$E32
@@ -182,12 +182,12 @@
 // FUNCTION: STBC 0x005830f0 _$E435
 // FUNCTION: STBC 0x00583130 _$E441
 // FUNCTION: STBC 0x00583140 _$E440
-// FUNCTION: STBC 0x00583150 _$E479
-// FUNCTION: STBC 0x00583160 _$E478
-// FUNCTION: STBC 0x00583170 _$E484
-// FUNCTION: STBC 0x00583180 _$E483
-// FUNCTION: STBC 0x00583190 _$E488
-// FUNCTION: STBC 0x005831a0 _$E487
+// FUNCTION: STBC 0x00583150 _$E496
+// FUNCTION: STBC 0x00583160 _$E495
+// FUNCTION: STBC 0x00583170 _$E501
+// FUNCTION: STBC 0x00583180 _$E500
+// FUNCTION: STBC 0x00583190 _$E505
+// FUNCTION: STBC 0x005831a0 _$E504
 
 /*
 ================
@@ -219,10 +219,10 @@ TractorBeamSystem::TractorBeamSystem( long id ) : WeaponSystem( id ) {
 }
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00582000 _$E494
-// FUNCTION: STBC 0x00582010 _$E490
-// FUNCTION: STBC 0x00582020 _$E493
-// FUNCTION: STBC 0x00582030 _$E491
+// FUNCTION: STBC 0x00582000 _$E511
+// FUNCTION: STBC 0x00582010 _$E507
+// FUNCTION: STBC 0x00582020 _$E510
+// FUNCTION: STBC 0x00582030 _$E508
 // DATA: STBC 0x0098d098
 TGEventHandlerTable TractorBeamSystem::classHandlers;
 

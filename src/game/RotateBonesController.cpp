@@ -163,8 +163,8 @@
 // FUNCTION: STBC 0x00675520 _$E426
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x00675530 _$E437
-// FUNCTION: STBC 0x00675540 _$E436
+// FUNCTION: STBC 0x00675530 _$E454
+// FUNCTION: STBC 0x00675540 _$E453
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00674a50 _$E32
@@ -175,15 +175,15 @@
 // FUNCTION: STBC 0x00674aa0 _$E35
 // FUNCTION: STBC 0x00674ab0 _$E37
 // FUNCTION: STBC 0x00674ac0 _$E36
-// FUNCTION: STBC 0x00674c30 _$E451
-// FUNCTION: STBC 0x00674c50 _$E450
+// FUNCTION: STBC 0x00674c30 _$E468
+// FUNCTION: STBC 0x00674c50 _$E467
 
 // The NiRTTI's static initialiser, its exit-time thunk, the exit-time
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x00673530 _$E443
-// FUNCTION: STBC 0x00673540 _$E439
-// FUNCTION: STBC 0x00673560 _$E442
-// FUNCTION: STBC 0x00673570 _$E440
+// FUNCTION: STBC 0x00673530 _$E460
+// FUNCTION: STBC 0x00673540 _$E456
+// FUNCTION: STBC 0x00673560 _$E459
+// FUNCTION: STBC 0x00673570 _$E457
 // DATA: STBC 0x992040 ?rtti@RotateBonesController@@2VNiRTTI@@B
 const NiRTTI RotateBonesController::rtti( "RotateBonesController", &NiTimeController::rtti );
 

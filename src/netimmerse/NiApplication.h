@@ -46,6 +46,7 @@
 #include "NiCamera.h"
 #include "renderer/NiRender.h"
 #include "NiKeyboard.h"
+#include "NiMouse.h"
 #include "NiGamePad.h"
 
 // winbase.h's GetCurrentTime() macro (GetTickCount) would rename the
@@ -55,7 +56,6 @@
 class NiAppWindow;
 class NiCommand;
 class NiEventHandler;
-class NiMouse;
 class NiFrameRate;
 
 // a window message as the window procedure hands it to the application
@@ -89,10 +89,6 @@ public:
 	// 1.1.2's for the events, commands and window messages, and named from
 	// what the window procedure passes them for the keyboard, mouse and pad
 	// handlers (names invented)
-	// TODO DamageTool: OnKeyPress and OnKeyRelease take ( NiKeyboard::KeyCode,
-	// long ), OnMousePress and OnMouseRelease ( int, int, NiMouse::Button,
-	// long ), OnMouseMove ( int, int, long ); TGApplication overrides them
-	// with the types below, so they change with its header
 	virtual bool			OnHighLevelEvent( NiEventRecord *event );
 	virtual bool			OnOSEvent( NiEventRecord *event );
 	virtual bool			OnDiskEvent( int message );
@@ -110,12 +106,12 @@ public:
 	virtual bool			OnSystemKeyPress( NiKeyboard::KeyCode key, long modifiers );	// WM_SYSKEYDOWN
 	virtual bool			OnSystemKeyRelease( NiKeyboard::KeyCode key, long modifiers );	// WM_SYSKEYUP
 	virtual bool			OnCharPress( char key, long modifiers );	// WM_CHAR
-	virtual bool			OnKeyPress( unsigned int key, unsigned int modifiers );
-	virtual bool			OnKeyRelease( unsigned int key, unsigned int modifiers );
+	virtual bool			OnKeyPress( NiKeyboard::KeyCode key, long modifiers );
+	virtual bool			OnKeyRelease( NiKeyboard::KeyCode key, long modifiers );
 	virtual short			GetMouseModifiers( NiEventRecord *event );					// mouse messages: the modifiers' high word
-	virtual bool			OnMousePress( unsigned int x, unsigned int y, unsigned int button, unsigned int modifiers );
-	virtual bool			OnMouseRelease( unsigned int x, unsigned int y, unsigned int button, unsigned int modifiers );
-	virtual bool			OnMouseMove( unsigned int x, unsigned int y, unsigned int modifiers );
+	virtual bool			OnMousePress( int x, int y, NiMouse::Button button, long modifiers );
+	virtual bool			OnMouseRelease( int x, int y, NiMouse::Button button, long modifiers );
+	virtual bool			OnMouseMove( int x, int y, long modifiers );
 	virtual short			GetGamePadModifiers( NiEventRecord *event );
 	virtual bool			OnPadButtonPress( NiGamePad::Button button, long modifiers );
 	virtual bool			OnPadButtonRelease( NiGamePad::Button button, long modifiers );

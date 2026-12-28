@@ -50,8 +50,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0054ab50 _$E558
-// FUNCTION: STBC 0x0054ab70 _$E557
+// FUNCTION: STBC 0x0054ab50 _$E575
+// FUNCTION: STBC 0x0054ab70 _$E574
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x005479b0 _$E68
@@ -194,12 +194,12 @@
 // FUNCTION: STBC 0x0054ab20 _$E410
 // FUNCTION: STBC 0x0054ab30 _$E416
 // FUNCTION: STBC 0x0054ab40 _$E415
-// FUNCTION: STBC 0x0054ab80 _$E532
-// FUNCTION: STBC 0x0054ab90 _$E531
-// FUNCTION: STBC 0x0054aba0 _$E537
-// FUNCTION: STBC 0x0054abb0 _$E536
-// FUNCTION: STBC 0x0054abc0 _$E541
-// FUNCTION: STBC 0x0054abd0 _$E540
+// FUNCTION: STBC 0x0054ab80 _$E549
+// FUNCTION: STBC 0x0054ab90 _$E548
+// FUNCTION: STBC 0x0054aba0 _$E554
+// FUNCTION: STBC 0x0054abb0 _$E553
+// FUNCTION: STBC 0x0054abc0 _$E558
+// FUNCTION: STBC 0x0054abd0 _$E557
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00547930 _$E32
@@ -212,10 +212,10 @@
 // FUNCTION: STBC 0x005479a0 _$E36
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00547a90 _$E547
-// FUNCTION: STBC 0x00547aa0 _$E543
-// FUNCTION: STBC 0x00547ab0 _$E546
-// FUNCTION: STBC 0x00547ac0 _$E544
+// FUNCTION: STBC 0x00547a90 _$E564
+// FUNCTION: STBC 0x00547aa0 _$E560
+// FUNCTION: STBC 0x00547ab0 _$E563
+// FUNCTION: STBC 0x00547ac0 _$E561
 
 // The delay of the control's first refresh (invented name; retail keeps it in
 // .data, so it was not const).

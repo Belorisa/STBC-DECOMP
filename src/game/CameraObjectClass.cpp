@@ -35,8 +35,8 @@
 #include "TGIconManager.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0042e660 _$E560
-// FUNCTION: STBC 0x0042e680 _$E559
+// FUNCTION: STBC 0x0042e660 _$E577
+// FUNCTION: STBC 0x0042e680 _$E576
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00429720 _$E32
@@ -208,14 +208,14 @@
 
 // The dynamic initialisers of the list of cameras and of the handler
 // table, and their exit-time destructors.
-// FUNCTION: STBC 0x004297a0 _$E547
-// FUNCTION: STBC 0x004297b0 _$E543
-// FUNCTION: STBC 0x004297e0 _$E546
-// FUNCTION: STBC 0x004297f0 _$E544
-// FUNCTION: STBC 0x00429860 _$E552
-// FUNCTION: STBC 0x00429870 _$E549
-// FUNCTION: STBC 0x00429880 _$E551
-// FUNCTION: STBC 0x00429890 _$E550
+// FUNCTION: STBC 0x004297a0 _$E564
+// FUNCTION: STBC 0x004297b0 _$E560
+// FUNCTION: STBC 0x004297e0 _$E563
+// FUNCTION: STBC 0x004297f0 _$E561
+// FUNCTION: STBC 0x00429860 _$E569
+// FUNCTION: STBC 0x00429870 _$E566
+// FUNCTION: STBC 0x00429880 _$E568
+// FUNCTION: STBC 0x00429890 _$E567
 // DATA: STBC 0x0097f038
 NiTList<CameraObjectClass *> CameraObjectClass::cameras( 2 );
 

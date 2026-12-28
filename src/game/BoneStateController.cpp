@@ -17,12 +17,12 @@
 #include "NiKeyframeController.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0065fd40 _$E480
-// FUNCTION: STBC 0x0065fd60 _$E479
+// FUNCTION: STBC 0x0065fd40 _$E497
+// FUNCTION: STBC 0x0065fd60 _$E496
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x006605f0 _$E435
-// FUNCTION: STBC 0x00660600 _$E434
+// FUNCTION: STBC 0x006605f0 _$E452
+// FUNCTION: STBC 0x00660600 _$E451
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0065fcb0 _$E68
@@ -167,14 +167,14 @@
 // FUNCTION: STBC 0x006605c0 _$E420
 // FUNCTION: STBC 0x006605d0 _$E426
 // FUNCTION: STBC 0x006605e0 _$E425
-// FUNCTION: STBC 0x00660610 _$E449
-// FUNCTION: STBC 0x00660620 _$E448
-// FUNCTION: STBC 0x00660630 _$E458
-// FUNCTION: STBC 0x00660640 _$E457
-// FUNCTION: STBC 0x00660650 _$E462
-// FUNCTION: STBC 0x00660660 _$E461
-// FUNCTION: STBC 0x00660670 _$E466
-// FUNCTION: STBC 0x00660680 _$E465
+// FUNCTION: STBC 0x00660610 _$E466
+// FUNCTION: STBC 0x00660620 _$E465
+// FUNCTION: STBC 0x00660630 _$E475
+// FUNCTION: STBC 0x00660640 _$E474
+// FUNCTION: STBC 0x00660650 _$E479
+// FUNCTION: STBC 0x00660660 _$E478
+// FUNCTION: STBC 0x00660670 _$E483
+// FUNCTION: STBC 0x00660680 _$E482
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0065fc30 _$E32
@@ -188,10 +188,10 @@
 
 // The NiRTTI's static initialiser, its exit-time thunk, the exit-time
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x0065f8f0 _$E472
-// FUNCTION: STBC 0x0065f900 _$E468
-// FUNCTION: STBC 0x0065f920 _$E471
-// FUNCTION: STBC 0x0065f930 _$E469
+// FUNCTION: STBC 0x0065f8f0 _$E489
+// FUNCTION: STBC 0x0065f900 _$E485
+// FUNCTION: STBC 0x0065f920 _$E488
+// FUNCTION: STBC 0x0065f930 _$E486
 // DATA: STBC 0x9916E0 ?rtti@BoneStateController@@2VNiRTTI@@B
 const NiRTTI BoneStateController::rtti( "BoneStateController", &NiTimeController::rtti );
 

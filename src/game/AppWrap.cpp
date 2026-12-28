@@ -1327,10 +1327,10 @@ static swig_type_info *swig_types[349];
 // FUNCTION: STBC 0x005bbb50 _$E424
 // FUNCTION: STBC 0x005bbb60 _$E429
 // FUNCTION: STBC 0x005bbb70 _$E428
-// FUNCTION: STBC 0x005bbb80 _$E979
-// FUNCTION: STBC 0x005bbb90 _$E978
-// FUNCTION: STBC 0x005bbba0 _$E983
-// FUNCTION: STBC 0x005bbbb0 _$E982
+// FUNCTION: STBC 0x005bbb80 _$E996
+// FUNCTION: STBC 0x005bbb90 _$E995
+// FUNCTION: STBC 0x005bbba0 _$E1000
+// FUNCTION: STBC 0x005bbbb0 _$E999
 // FUNCTION: STBC 0x005bbbc0 _$E438
 // FUNCTION: STBC 0x005bbbd0 _$E437
 // FUNCTION: STBC 0x005bbbe0 _$E442
@@ -1425,8 +1425,8 @@ static swig_type_info *swig_types[349];
 // FUNCTION: STBC 0x005bc170 _$E624
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0065f070 _$E1013
-// FUNCTION: STBC 0x0065f090 _$E1012
+// FUNCTION: STBC 0x0065f070 _$E1030
+// FUNCTION: STBC 0x0065f090 _$E1029
 
 // Classes the wrappers name that have no header yet.
 class CollisionEvent;
@@ -82674,8 +82674,8 @@ _swigt__p_HWND,
 
 /* -------- TYPE CONVERSION AND EQUIVALENCE RULES (END) -------- */
 
-// FUNCTION: STBC 0x0064C570 _$E986
-// FUNCTION: STBC 0x0064C580 _$E985
+// FUNCTION: STBC 0x0064C570 _$E1003
+// FUNCTION: STBC 0x0064C580 _$E1002
 static swig_const_info swig_const_table[] = {
 { SWIG_PY_INT,     (char *) "UTOPIA_MAJOR_VERSION_NUMBER", (long) 2, 0, 0, 0},
 { SWIG_PY_INT,     (char *) "UTOPIA_MINOR_VERSION_NUMBER", (long) 0, 0, 0, 0},

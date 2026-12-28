@@ -1769,7 +1769,6 @@ not written at all.
 ================
 */
 // FUNCTION: STBC 0x006fa560
-// PARKED: declaration-sensitive frame slots and registers (config/declaration_sensitive.txt); source unchanged since it was exact
 bool PyEmbed::SaveModuleState( char *module, TGStream *stream, bool unknownFlag ) {
 	bool success = true;
 	char message[256];
@@ -1955,6 +1954,7 @@ invented.
 */
 // FUNCTION: STBC 0x006faa90
 bool PyEmbed::SaveModules( TGStream *stream, char *scriptsPath ) {
+	// MATCH-PENDING: R17, `key` is a named local on the file's habit; the register priorities show no need for it
 	PyObject *modules = PyImport_GetModuleDict();
 	if ( modules == NULL ) {
 		return false;

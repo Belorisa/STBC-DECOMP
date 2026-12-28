@@ -168,12 +168,12 @@
 // FUNCTION: STBC 0x005aa3a0 _$E417
 // FUNCTION: STBC 0x005aa3b0 _$E423
 // FUNCTION: STBC 0x005aa3c0 _$E422
-// FUNCTION: STBC 0x005aa500 _$E482
-// FUNCTION: STBC 0x005aa510 _$E481
-// FUNCTION: STBC 0x005aa520 _$E487
-// FUNCTION: STBC 0x005aa530 _$E486
-// FUNCTION: STBC 0x005aa540 _$E491
-// FUNCTION: STBC 0x005aa550 _$E490
+// FUNCTION: STBC 0x005aa500 _$E499
+// FUNCTION: STBC 0x005aa510 _$E498
+// FUNCTION: STBC 0x005aa520 _$E504
+// FUNCTION: STBC 0x005aa530 _$E503
+// FUNCTION: STBC 0x005aa540 _$E508
+// FUNCTION: STBC 0x005aa550 _$E507
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x005a7300 _$E32
@@ -199,8 +199,8 @@
 // FUNCTION: STBC 0x005aa3f0 ?_Construct@std@@YAXPAPAVObjectClass@@ABQAV2@@Z
 
 // A static of an included header: its initialiser with a guard byte, and the exit-time registration.
-// FUNCTION: STBC 0x005aa4d0 _$E504
-// FUNCTION: STBC 0x005aa4f0 _$E503
+// FUNCTION: STBC 0x005aa4d0 _$E521
+// FUNCTION: STBC 0x005aa4f0 _$E520
 
 // DATA: STBC 0x008e5f58
 bool ProximityManager::playerCollisionsEnabled = true;

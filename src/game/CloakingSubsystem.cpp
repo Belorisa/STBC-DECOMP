@@ -34,8 +34,8 @@
 #include "TGStream.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00560370 _$E517
-// FUNCTION: STBC 0x00560390 _$E516
+// FUNCTION: STBC 0x00560370 _$E534
+// FUNCTION: STBC 0x00560390 _$E533
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0055e160 _$E32
@@ -198,10 +198,10 @@
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x0055e230 _$E506
-// FUNCTION: STBC 0x0055e240 _$E502
-// FUNCTION: STBC 0x0055e250 _$E505
-// FUNCTION: STBC 0x0055e260 _$E503
+// FUNCTION: STBC 0x0055e230 _$E523
+// FUNCTION: STBC 0x0055e240 _$E519
+// FUNCTION: STBC 0x0055e250 _$E522
+// FUNCTION: STBC 0x0055e260 _$E520
 
 // DATA: STBC 0x008e4e1c
 float CloakingSubsystem::cloakTime = 5.0f;

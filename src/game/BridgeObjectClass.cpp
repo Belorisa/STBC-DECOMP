@@ -315,13 +315,13 @@
 // FUNCTION: STBC 0x00665890 _$E428
 
 // The class handler table's construction and its destruction at exit.
-// FUNCTION: STBC 0x00661030 _$E726
-// FUNCTION: STBC 0x00661040 _$E722
-// FUNCTION: STBC 0x00661050 _$E725
+// FUNCTION: STBC 0x00661030 _$E743
+// FUNCTION: STBC 0x00661040 _$E739
+// FUNCTION: STBC 0x00661050 _$E742
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00665ae0 _$E736
-// FUNCTION: STBC 0x00665b00 _$E735
+// FUNCTION: STBC 0x00665ae0 _$E753
+// FUNCTION: STBC 0x00665b00 _$E752
 // DATA: STBC 0x00991928
 TGEventHandlerTable BridgeObjectClass::classHandlers;
 
@@ -848,10 +848,10 @@ void BridgeObjectClass::PrepareGamma( NiAVObject *object ) {
 			bytes[i * 3 + 2] = (unsigned char)( oldColors[i].b * 255.0f );
 		}
 		delete oldColors;
-		NiGeometryData *data = shape->modelData;
+		NiGeometryData *data = shape->GetModelDataPointer();
 		unsigned short textureSets = data->GetTextureSets();
 		data->SetData( count, data->GetVertices(), data->GetNormals(), colors, data->GetTextures() );
-		shape->modelData->SetTextureSets( textureSets );
+		shape->GetModelDataPointer()->SetTextureSets( textureSets );
 	}
 
 	NiNode *parent = NiDynamicCast( NiNode, object );
@@ -1238,7 +1238,7 @@ void BridgeObjectClass::ApplyGamma( NiAVObject *object, unsigned char *table ) {
 			colors[i].g = table[bytes[i * 3 + 1]] / 255.0f;
 			colors[i].b = table[bytes[i * 3 + 2]] / 255.0f;
 		}
-		shape->modelData->IncRevisionID();
+		shape->GetModelDataPointer()->IncRevisionID();
 	}
 
 	NiNode *parent = NiDynamicCast( NiNode, object );

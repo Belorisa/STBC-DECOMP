@@ -961,6 +961,7 @@ cutscene, the subtitles move back to their cinematic place.
 */
 // FUNCTION: STBC 0x0050d8d0
 void TopWindow::ForceBridgeVisible( void ) {
+	// MATCH-PENDING: R17, `cinematicWindow` is a named local on the file's habit; beside the habit only the register priorities ask for it
 	bool fromCinematic = false;
 	// the cinematic window in a local, as ToggleCinematicWindow spells it (user's ruling, 2026-11-23)
 	MainWindow *cinematicWindow = FindMainWindow( MWT_CINEMATIC );

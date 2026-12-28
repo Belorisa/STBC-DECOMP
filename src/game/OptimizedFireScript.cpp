@@ -203,16 +203,16 @@
 // FUNCTION: STBC 0x00486370 _$E440
 // FUNCTION: STBC 0x00486380 _$E446
 // FUNCTION: STBC 0x00486390 _$E445
-// FUNCTION: STBC 0x00486940 _$E540
-// FUNCTION: STBC 0x00486950 _$E539
-// FUNCTION: STBC 0x00486960 _$E545
-// FUNCTION: STBC 0x00486970 _$E544
-// FUNCTION: STBC 0x00486980 _$E549
-// FUNCTION: STBC 0x00486990 _$E548
+// FUNCTION: STBC 0x00486940 _$E557
+// FUNCTION: STBC 0x00486950 _$E556
+// FUNCTION: STBC 0x00486960 _$E562
+// FUNCTION: STBC 0x00486970 _$E561
+// FUNCTION: STBC 0x00486980 _$E566
+// FUNCTION: STBC 0x00486990 _$E565
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00486cc0 _$E573
-// FUNCTION: STBC 0x00486ce0 _$E572
+// FUNCTION: STBC 0x00486cc0 _$E590
+// FUNCTION: STBC 0x00486ce0 _$E589
 
 // A quarter turn, in radians.
 static const float HALF_PI = 1.5707964f;
@@ -223,8 +223,8 @@ static const float UPDATE_INTERVAL = 0.1f;
 // How fast phaserUse rises while the phasers fire, per second, and how fast
 // it falls while they rest (names invented).
 static const float PHASER_USE_RISE = 0.05f;
-// FUNCTION: STBC 0x00481ac0 _$E552
-// FUNCTION: STBC 0x00481ad0 _$E551
+// FUNCTION: STBC 0x00481ac0 _$E569
+// FUNCTION: STBC 0x00481ad0 _$E568
 static const float PHASER_USE_FALL = PHASER_USE_RISE * 0.5f;
 
 // What the shield, phaser use and distance factors must pass together for the
@@ -239,19 +239,19 @@ static const float PHASER_FIRE_THRESHOLD = 1.75f;
 #define PP_LOW				0
 #define PP_HIGH				2
 
-// FUNCTION: STBC 0x00481af0 _$E555
-// FUNCTION: STBC 0x00481b00 _$E554
+// FUNCTION: STBC 0x00481af0 _$E572
+// FUNCTION: STBC 0x00481b00 _$E571
 static AICreateFunctionRegistration fireScriptRegistration( AI_TYPE_FIRE_SCRIPT, OptimizedFireScript::Create );
 
-// FUNCTION: STBC 0x00481b50 _$E558
-// FUNCTION: STBC 0x00481b60 _$E557
+// FUNCTION: STBC 0x00481b50 _$E575
+// FUNCTION: STBC 0x00481b60 _$E574
 static OptimizedVersionRegistration fireScriptVersion( "FireScript", OptimizedFireScript::CreateFromScript );
 
 // The module's construction and exit-time destruction.
-// FUNCTION: STBC 0x00481c20 _$E563
-// FUNCTION: STBC 0x00481c30 _$E560
-// FUNCTION: STBC 0x00481c90 _$E562
-// FUNCTION: STBC 0x00481ca0 _$E561
+// FUNCTION: STBC 0x00481c20 _$E580
+// FUNCTION: STBC 0x00481c30 _$E577
+// FUNCTION: STBC 0x00481c90 _$E579
+// FUNCTION: STBC 0x00481ca0 _$E578
 OptimizedFireScriptModule optimizedFireScriptModule;		// invented name
 
 /*

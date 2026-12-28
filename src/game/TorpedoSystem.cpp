@@ -26,8 +26,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0057c140 _$E516
-// FUNCTION: STBC 0x0057c160 _$E515
+// FUNCTION: STBC 0x0057c140 _$E533
+// FUNCTION: STBC 0x0057c160 _$E532
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0057aec0 _$E110
@@ -170,12 +170,12 @@
 // FUNCTION: STBC 0x0057c110 _$E444
 // FUNCTION: STBC 0x0057c120 _$E450
 // FUNCTION: STBC 0x0057c130 _$E449
-// FUNCTION: STBC 0x0057c170 _$E491
-// FUNCTION: STBC 0x0057c180 _$E490
-// FUNCTION: STBC 0x0057c190 _$E496
-// FUNCTION: STBC 0x0057c1a0 _$E495
-// FUNCTION: STBC 0x0057c1b0 _$E500
-// FUNCTION: STBC 0x0057c1c0 _$E499
+// FUNCTION: STBC 0x0057c170 _$E508
+// FUNCTION: STBC 0x0057c180 _$E507
+// FUNCTION: STBC 0x0057c190 _$E513
+// FUNCTION: STBC 0x0057c1a0 _$E512
+// FUNCTION: STBC 0x0057c1b0 _$E517
+// FUNCTION: STBC 0x0057c1c0 _$E516
 
 // Standard streams, handler tables and other file-scope statics.
 // FUNCTION: STBC 0x0057ae40 _$E32
@@ -186,10 +186,10 @@
 // FUNCTION: STBC 0x0057ae90 _$E35
 // FUNCTION: STBC 0x0057aea0 _$E37
 // FUNCTION: STBC 0x0057aeb0 _$E36
-// FUNCTION: STBC 0x0057afa0 _$E506
-// FUNCTION: STBC 0x0057afb0 _$E502
-// FUNCTION: STBC 0x0057afc0 _$E505
-// FUNCTION: STBC 0x0057afd0 _$E503
+// FUNCTION: STBC 0x0057afa0 _$E523
+// FUNCTION: STBC 0x0057afb0 _$E519
+// FUNCTION: STBC 0x0057afc0 _$E522
+// FUNCTION: STBC 0x0057afd0 _$E520
 
 /*
 ================

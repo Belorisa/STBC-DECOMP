@@ -1059,7 +1059,7 @@ our builds). `c2trace --sched` prints every decision below as it happens (`tools
   in a diff (MetaNebula::CreateExterior's exterior before its fabs ternary's sign test). The `mov al` / `test al` pair
   is fused into `test byte [mem], imm` after scheduling when nothing lands between them.
   The same holds for any instruction across a branch or a join (a store, a `setne`): regions end at both, so the
-  instruction's side is the source's statement order, except where a region was cut at 81 tuples (docs/rulings.md,
+  instruction's side is the source's statement order, except where a region was cut at 81 tuples (docs/rulings-cases.md,
   2026-11-24, widened).
   The rule doesn't decide a single-use local: the optimiser substitutes it at its use below the test, so a load of
   a global retail has above the test comes from the allocator keeping it in a register (TGObject::ResetNextID's

@@ -38,8 +38,8 @@
 #include "WeaponSystem.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00573b80 _$E535
-// FUNCTION: STBC 0x00573ba0 _$E534
+// FUNCTION: STBC 0x00573b80 _$E552
+// FUNCTION: STBC 0x00573ba0 _$E551
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x005709d0 _$E68
@@ -182,12 +182,12 @@
 // FUNCTION: STBC 0x00573b30 _$E410
 // FUNCTION: STBC 0x00573b40 _$E416
 // FUNCTION: STBC 0x00573b50 _$E415
-// FUNCTION: STBC 0x00573bb0 _$E496
-// FUNCTION: STBC 0x00573bc0 _$E495
-// FUNCTION: STBC 0x00573bd0 _$E501
-// FUNCTION: STBC 0x00573be0 _$E500
-// FUNCTION: STBC 0x00573bf0 _$E505
-// FUNCTION: STBC 0x00573c00 _$E504
+// FUNCTION: STBC 0x00573bb0 _$E513
+// FUNCTION: STBC 0x00573bc0 _$E512
+// FUNCTION: STBC 0x00573bd0 _$E518
+// FUNCTION: STBC 0x00573be0 _$E517
+// FUNCTION: STBC 0x00573bf0 _$E522
+// FUNCTION: STBC 0x00573c00 _$E521
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00570950 _$E32
@@ -415,10 +415,10 @@ int PhaserBank::GetObjType( void ) {
 }
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00570ad0 _$E525
-// FUNCTION: STBC 0x00570ae0 _$E521
-// FUNCTION: STBC 0x00570af0 _$E524
-// FUNCTION: STBC 0x00570b00 _$E522
+// FUNCTION: STBC 0x00570ad0 _$E542
+// FUNCTION: STBC 0x00570ae0 _$E538
+// FUNCTION: STBC 0x00570af0 _$E541
+// FUNCTION: STBC 0x00570b00 _$E539
 // DATA: STBC 0x0098c728
 TGEventHandlerTable PhaserBank::classHandlers;
 

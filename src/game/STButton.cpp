@@ -414,6 +414,7 @@ right end cap.
 */
 // FUNCTION: STBC 0x00519780
 void STButton::Layout( void ) {
+	// MATCH-PENDING: R17, the parentheses of the bounds accessors GetRight() and GetBottom() (TGRect.h, TGUIObject.h; invented) decide it: retail has no copy of their value, only the schedule shows them (measured: 97.7 without)
 	TGPane *textPane = TGPane::Cast( GetNthChild( STBUTTON_TEXT_PANE ) );
 	if ( textPane == NULL ) {
 		return;

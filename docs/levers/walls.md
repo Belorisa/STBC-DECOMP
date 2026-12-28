@@ -358,7 +358,7 @@ entries are written.
   GraphicsMenu::GetResolutionMenu, once parked on it, closed when its counter was incremented inside the `if`
   (control-flow.md, "A false branch that jumps past the increment"). Not a wall either: a value computed before a NULL test that ours sinks below
   it is a statement placed by the region rule (an if/else assignment where ours had `state = depth != 16`;
-  GraphicsMenu::UpdateToggles; docs/rulings.md, "a proven compiler rule").
+  GraphicsMenu::UpdateToggles; docs/rulings-cases.md, "a proven compiler rule").
 - **A header change is measured at main's path too.** A slot's whole-tree build can lose nothing and the merge still move
   DisableGlossMaps (next entry): say so when a header lane reports that nothing moved.
 - **A branch target that flips with the checkout path or a header name, not with the source** (DisableGlossMaps,

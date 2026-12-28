@@ -284,7 +284,7 @@ NiNode *AsteroidFieldPlacement::CreateFieldModel( void ) {
 			}
 			circle->SetRotate( rotation );
 			circle->SetTranslate( circle->GetTranslate() + offset );
-			NiDynamicCast( NiGeometry, circle )->modelData->IncRevisionID();
+			NiDynamicCast( NiGeometry, circle )->GetModelDataPointer()->IncRevisionID();
 			node->AttachChild( circle, false );
 		}
 	}

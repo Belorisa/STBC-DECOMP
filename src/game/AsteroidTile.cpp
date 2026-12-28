@@ -35,16 +35,16 @@
 #include "NiBinaryVoxelExtraData.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x0041d6c0 _$E510
-// FUNCTION: STBC 0x0041d6e0 _$E509
+// FUNCTION: STBC 0x0041d6c0 _$E527
+// FUNCTION: STBC 0x0041d6e0 _$E526
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0041bde0 _$E494
-// FUNCTION: STBC 0x0041bdf0 _$E493
+// FUNCTION: STBC 0x0041bde0 _$E511
+// FUNCTION: STBC 0x0041bdf0 _$E510
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
-// FUNCTION: STBC 0x0041bd40 _$E490
-// FUNCTION: STBC 0x0041bd50 _$E489
+// FUNCTION: STBC 0x0041bd40 _$E507
+// FUNCTION: STBC 0x0041bd50 _$E506
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x0041bd60 _$E32
@@ -197,12 +197,12 @@
 // FUNCTION: STBC 0x0041d690 _$E410
 // FUNCTION: STBC 0x0041d6a0 _$E416
 // FUNCTION: STBC 0x0041d6b0 _$E415
-// FUNCTION: STBC 0x0041d6f0 _$E477
-// FUNCTION: STBC 0x0041d700 _$E476
-// FUNCTION: STBC 0x0041d710 _$E482
-// FUNCTION: STBC 0x0041d720 _$E481
-// FUNCTION: STBC 0x0041d730 _$E486
-// FUNCTION: STBC 0x0041d740 _$E485
+// FUNCTION: STBC 0x0041d6f0 _$E494
+// FUNCTION: STBC 0x0041d700 _$E493
+// FUNCTION: STBC 0x0041d710 _$E499
+// FUNCTION: STBC 0x0041d720 _$E498
+// FUNCTION: STBC 0x0041d730 _$E503
+// FUNCTION: STBC 0x0041d740 _$E502
 
 // A full turn, the App constant TWO_PI. A variable, as CameraMode's: HandleEnterSet
 // multiplies each random angle by it from memory (0x41C517), where a literal
@@ -212,10 +212,10 @@ static const float TWO_PI = 6.2831855f;
 
 // The handler table's dynamic initialiser, the registration of its exit-time
 // destructor and the guarded destructor.
-// FUNCTION: STBC 0x0041be00 _$E500
-// FUNCTION: STBC 0x0041be10 _$E496
-// FUNCTION: STBC 0x0041be20 _$E499
-// FUNCTION: STBC 0x0041be30 _$E497
+// FUNCTION: STBC 0x0041be00 _$E517
+// FUNCTION: STBC 0x0041be10 _$E513
+// FUNCTION: STBC 0x0041be20 _$E516
+// FUNCTION: STBC 0x0041be30 _$E514
 // DATA: STBC 0x0097ece8
 TGEventHandlerTable AsteroidTile::classHandlers;
 

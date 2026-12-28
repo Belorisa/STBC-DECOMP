@@ -24,8 +24,8 @@
 #include "NiSource.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00564e60 _$E501
-// FUNCTION: STBC 0x00564e80 _$E500
+// FUNCTION: STBC 0x00564e60 _$E518
+// FUNCTION: STBC 0x00564e80 _$E517
 
 // The standard streams' initialisers and exit-time destructors (<iostream>).
 // FUNCTION: STBC 0x00563380 _$E32
@@ -38,10 +38,10 @@
 // FUNCTION: STBC 0x005633f0 _$E36
 
 // The handler table's dynamic initialiser and exit-time destructor.
-// FUNCTION: STBC 0x00563420 _$E491
-// FUNCTION: STBC 0x00563430 _$E487
-// FUNCTION: STBC 0x00563440 _$E490
-// FUNCTION: STBC 0x00563450 _$E488
+// FUNCTION: STBC 0x00563420 _$E508
+// FUNCTION: STBC 0x00563430 _$E504
+// FUNCTION: STBC 0x00563440 _$E507
+// FUNCTION: STBC 0x00563450 _$E505
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x00563400 _$E105
@@ -184,12 +184,12 @@
 // FUNCTION: STBC 0x00564e30 _$E439
 // FUNCTION: STBC 0x00564e40 _$E445
 // FUNCTION: STBC 0x00564e50 _$E444
-// FUNCTION: STBC 0x00564ee0 _$E476
-// FUNCTION: STBC 0x00564ef0 _$E475
-// FUNCTION: STBC 0x00564f00 _$E481
-// FUNCTION: STBC 0x00564f10 _$E480
-// FUNCTION: STBC 0x00564f20 _$E485
-// FUNCTION: STBC 0x00564f30 _$E484
+// FUNCTION: STBC 0x00564ee0 _$E493
+// FUNCTION: STBC 0x00564ef0 _$E492
+// FUNCTION: STBC 0x00564f00 _$E498
+// FUNCTION: STBC 0x00564f10 _$E497
+// FUNCTION: STBC 0x00564f20 _$E502
+// FUNCTION: STBC 0x00564f30 _$E501
 
 // DATA: STBC 0x00892e20
 const float PowerSubsystem::POWER_UPDATE_INTERVAL = 1.0f;

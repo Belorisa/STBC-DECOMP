@@ -39,8 +39,8 @@
 #include "NiScreenPolygon.h"
 
 // The locale-id pair: std::ctype<unsigned short>::id's guard byte and its exit-time registration.
-// FUNCTION: STBC 0x00581dd0 _$E519
-// FUNCTION: STBC 0x00581df0 _$E518
+// FUNCTION: STBC 0x00581dd0 _$E536
+// FUNCTION: STBC 0x00581df0 _$E535
 
 // The NetImmerse headers' class registrations (NiRegisterStream, NiStreamMacros.h).
 // FUNCTION: STBC 0x0057e930 _$E68
@@ -199,10 +199,10 @@
 // FUNCTION: STBC 0x0057e900 _$E35
 // FUNCTION: STBC 0x0057e910 _$E37
 // FUNCTION: STBC 0x0057e920 _$E36
-// FUNCTION: STBC 0x0057ea10 _$E509
-// FUNCTION: STBC 0x0057ea20 _$E505
-// FUNCTION: STBC 0x0057ea30 _$E508
-// FUNCTION: STBC 0x0057ea40 _$E506
+// FUNCTION: STBC 0x0057ea10 _$E526
+// FUNCTION: STBC 0x0057ea20 _$E522
+// FUNCTION: STBC 0x0057ea30 _$E525
+// FUNCTION: STBC 0x0057ea40 _$E523
 
 /*
 ================

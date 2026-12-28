@@ -193,7 +193,7 @@ void TGIconPoly::SetClipRect( TGRect *clipRect ) {
 	float height = GetHeight();
 	unsigned short vertex = index << 2;
 	NiTriShape *shape = batch->shape;
-	NiGeometryData *data = shape->modelData;
+	NiGeometryData *data = shape->GetModelDataPointer();
 	NiPoint2 *textures = data->GetTextures();
 	NiPoint2 horizontal = textures[vertex + 2] - textures[vertex + 1];
 	NiPoint2 vertical = textures[vertex + 1] - textures[vertex];
@@ -251,7 +251,7 @@ top left, bottom left, bottom right and top right.
 */
 // FUNCTION: STBC 0x00740A30
 void TGIconPoly::UpdateVertices( void ) {
-	NiGeometryData *data = batch->shape->modelData;
+	NiGeometryData *data = batch->shape->GetModelDataPointer();
 	unsigned short vertex = index << 2;
 	float left = rect.GetLeft() + g_kIconManager.screenCenterAdjX;
 	float top = rect.GetTop() + g_kIconManager.screenCenterAdjY;
@@ -284,7 +284,7 @@ Gives the quad's four vertices the colour.
 // FUNCTION: STBC 0x00740AE0
 void TGIconPoly::SetColor( NiColorA *color ) {
 	unsigned short vertex = index << 2;
-	NiGeometryData *data = batch->shape->modelData;
+	NiGeometryData *data = batch->shape->GetModelDataPointer();
 	NiColorA *colors = data->GetColors();
 
 	colors[vertex++] = *color;
@@ -304,7 +304,7 @@ Copies the four texture coordinates into the quad's.
 // FUNCTION: STBC 0x00740BB0
 void TGIconPoly::SetTextureCoords( NiPoint2 *coords ) {
 	unsigned short vertex = index << 2;
-	NiGeometryData *data = batch->shape->modelData;
+	NiGeometryData *data = batch->shape->GetModelDataPointer();
 	NiPoint2 *textures = data->GetTextures();
 	for ( int i = 0; i < 4; i++ ) {
 		textures[vertex + i] = coords[i];
@@ -321,7 +321,7 @@ The quad's four vertices.
 */
 // FUNCTION: STBC 0x00740C10
 NiPoint3 *TGIconPoly::GetVertices( void ) {
-	return batch->shape->modelData->GetVertices() + index * 4;
+	return batch->shape->GetModelDataPointer()->GetVertices() + index * 4;
 }
 
 /*
@@ -333,5 +333,5 @@ The quad's four texture coordinates.
 */
 // FUNCTION: STBC 0x00740C30
 NiPoint2 *TGIconPoly::GetTextureCoords( void ) {
-	return batch->shape->modelData->GetTextures() + index * 4;
+	return batch->shape->GetModelDataPointer()->GetTextures() + index * 4;
 }
